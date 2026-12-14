@@ -1,6 +1,6 @@
 # 哲學原典形式化 / Formalizing Philosophical Texts
 
-這是一個持續擴充的哲學原典論證資料庫。主專案把不同哲學著作中的論證轉寫成形式邏輯與 Lean，讓讀者對照原典解讀、所採用的前提，以及從這些前提可以推出的結論。**康德三大批判專論是由主專案延伸出的獨立研究，不是整個資料庫。**
+這是一個持續擴充的哲學原典論證資料庫。主專案把不同哲學著作中的論證轉寫成形式邏輯與 Lean，讓讀者對照原典解讀、所採用的前提，以及從這些前提可以推出的結論。**針對康德的哲學體系，有康德的專論
 
 This growing research project reconstructs arguments from philosophical texts in formal logic and Lean. The cross-text corpus is the main project. The study of Kant’s three Critiques is a standalone research offshoot.
 
