@@ -1,0 +1,12 @@
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.toc
+paper/*.synctex.gz
+paper/*.xdv
+.DS_Store

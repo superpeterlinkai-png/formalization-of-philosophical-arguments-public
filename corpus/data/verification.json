@@ -1,0 +1,26 @@
+{
+  "lean": "4.8.0",
+  "base_corpus": {
+    "axiom_occurrences": {
+      "Classical.choice": 1183,
+      "Quot.sound": 1378,
+      "propext": 1715
+    },
+    "edges": 5389,
+    "modules": 17,
+    "no_axioms": 2642,
+    "theorems": 4391,
+    "with_axioms": 1749
+  },
+  "article": {
+    "axiom_occurrences": {
+      "Classical.choice": 22,
+      "Quot.sound": 27,
+      "propext": 24
+    },
+    "no_axioms": 9,
+    "theorems": 37,
+    "with_axioms": 28
+  },
+  "supplement_selection": 56
+}

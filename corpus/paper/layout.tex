@@ -1,0 +1,27 @@
+% Shared layout for a single-column manuscript and its technical supplement.
+\usepackage[a4paper,textwidth=140mm,textheight=233mm,centering,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage{booktabs,needspace,microtype}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdfauthor={},pdfstartview=FitH}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\frenchspacing
+\urlstyle{same}
+\newcommand\articleheading[2]{%
+\begingroup\centering
+{\LARGE\bfseries #1\par}\vspace{.6em}
+{\large\itshape #2\par}\endgroup\vspace{.7em}}
+\newcommand\keywords[1]{\par\medskip\noindent{\itshape Keywords}\quad #1\par}
+\newenvironment{references}{\begin{list}{}{\setlength{\leftmargin}{1.4em}%
+ \setlength{\itemindent}{-1.4em}\setlength{\itemsep}{.45em}%
+ \setlength{\parsep}{0pt}\setlength{\topsep}{.5em}}\small}{\end{list}}
+\newcommand\backsection[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}

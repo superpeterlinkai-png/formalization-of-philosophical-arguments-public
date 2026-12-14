@@ -1,0 +1,217 @@
+'KantActivity.localToBox' does not depend on any axioms
+'KantActivity.Rebuild.proveQ01' does not depend on any axioms
+'KantActivity.Rebuild.proveQ02' does not depend on any axioms
+'KantActivity.Rebuild.proveQ03' does not depend on any axioms
+'KantActivity.Rebuild.proveQ04' does not depend on any axioms
+'KantActivity.Rebuild.proveQ05' does not depend on any axioms
+'KantActivity.Rebuild.proveQ06' does not depend on any axioms
+'KantActivity.Rebuild.proveQ06_2' does not depend on any axioms
+'KantActivity.Rebuild.proveQ07' does not depend on any axioms
+'KantActivity.Rebuild.proveQ07_2' does not depend on any axioms
+'KantActivity.Rebuild.proveQ07_3' does not depend on any axioms
+'KantActivity.Rebuild.proveQ07_4' does not depend on any axioms
+'KantActivity.Rebuild.proveQ08' does not depend on any axioms
+'KantActivity.Rebuild.proveQ08_2' does not depend on any axioms
+'KantActivity.Rebuild.proveQ08_3' does not depend on any axioms
+'KantActivity.Rebuild.proveQ08_4' does not depend on any axioms
+'KantActivity.Rebuild.proveQ09' does not depend on any axioms
+'KantActivity.Rebuild.proveQ10' does not depend on any axioms
+'KantActivity.Rebuild.proveQ11' does not depend on any axioms
+'KantActivity.Rebuild.proveQ11_2' does not depend on any axioms
+'KantActivity.Rebuild.proveQ11_3' does not depend on any axioms
+'KantActivity.Rebuild.proveQ11_4' does not depend on any axioms
+'KantActivity.Rebuild.proveQ12' does not depend on any axioms
+'KantActivity.Rebuild.proveQ12_2' does not depend on any axioms
+'KantActivity.Rebuild.proveQ12_3' does not depend on any axioms
+'KantActivity.Rebuild.proveQ12_4' does not depend on any axioms
+'KantActivity.Rebuild.proveQ13' does not depend on any axioms
+'KantActivity.Rebuild.proveQ13_2' does not depend on any axioms
+'KantActivity.Rebuild.proveQ14' does not depend on any axioms
+'KantActivity.Rebuild.proveQ15' does not depend on any axioms
+'KantActivity.Rebuild.proveQ16' does not depend on any axioms
+'KantActivity.Rebuild.proveQ16_2' does not depend on any axioms
+'KantActivity.Rebuild.proveQ16_3' does not depend on any axioms
+'KantActivity.Rebuild.proveQ16_4' does not depend on any axioms
+'KantActivity.Rebuild.proveQ16_5' does not depend on any axioms
+'KantActivity.Rebuild.proveQ16_6' does not depend on any axioms
+'KantActivity.Rebuild.proveQ16_7' does not depend on any axioms
+'KantActivity.Rebuild.proveQ16_8' does not depend on any axioms
+'KantActivity.Rebuild.proveQ17' does not depend on any axioms
+'KantActivity.Rebuild.proveQ18' does not depend on any axioms
+'KantActivity.Rebuild.proveQ19' does not depend on any axioms
+'KantActivity.Rebuild.proveQ20' does not depend on any axioms
+'KantActivity.Rebuild.proveQ21' does not depend on any axioms
+'KantActivity.Rebuild.proveQ21_2' does not depend on any axioms
+'KantActivity.Rebuild.proveQ21_3' does not depend on any axioms
+'KantActivity.Rebuild.proveQ21_4' does not depend on any axioms
+'KantActivity.Rebuild.matching' does not depend on any axioms
+'KantActivity.Scope.boxedQ01' does not depend on any axioms
+'KantActivity.Scope.boxedQ02' does not depend on any axioms
+'KantActivity.Scope.boxedQ03' does not depend on any axioms
+'KantActivity.Scope.boxedQ04' does not depend on any axioms
+'KantActivity.Scope.boxedQ05' does not depend on any axioms
+'KantActivity.Scope.boxedQ06' does not depend on any axioms
+'KantActivity.Scope.boxedQ07' does not depend on any axioms
+'KantActivity.Scope.boxedQ08' does not depend on any axioms
+'KantActivity.Scope.boxedQ09' does not depend on any axioms
+'KantActivity.Scope.boxedQ10' does not depend on any axioms
+'KantActivity.Scope.boxedQ11' does not depend on any axioms
+'KantActivity.Scope.boxedQ12' does not depend on any axioms
+'KantActivity.Scope.boxedQ13' does not depend on any axioms
+'KantActivity.Scope.boxedQ14' does not depend on any axioms
+'KantActivity.Scope.boxedQ15' does not depend on any axioms
+'KantActivity.Scope.boxedQ16' does not depend on any axioms
+'KantActivity.Scope.boxedQ17' does not depend on any axioms
+'KantActivity.Scope.boxedQ18' does not depend on any axioms
+'KantActivity.Scope.boxedQ19' does not depend on any axioms
+'KantActivity.Scope.boxedQ20' does not depend on any axioms
+'KantActivity.Scope.boxedQ21' does not depend on any axioms
+'KantActivity.Activity.finiteFrom' depends on axioms: [propext]
+'KantActivity.Activity.finiteJoint' depends on axioms: [propext]
+'KantActivity.Activity.screen' depends on axioms: [propext]
+'KantActivity.Activity.finiteCandidates' depends on axioms: [Classical.choice, propext, Quot.sound]
+'KantActivity.Activity.pairwiseNotJoint' does not depend on any axioms
+'KantActivity.Activity.openEnded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantActivity.Activity.finiteNotExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantActivity.Activity.fromIThink' depends on axioms: [propext]
+'KantActivity.Activity.p1p2NotP3' does not depend on any axioms
+'KantActivity.Activity.pureForm' depends on axioms: [propext]
+'KantActivity.Activity.thirdSource' does not depend on any axioms
+'KantActivity.Activity.uniformNotSelf' does not depend on any axioms
+'KantActivity.Activity.reflective' depends on axioms: [propext]
+'KantActivity.Activity.splitMethods' does not depend on any axioms
+'KantActivity.Activity.localMethodOnly' does not depend on any axioms
+'KantActivity.Activity.noAutomaticTransition' does not depend on any axioms
+'KantActivity.Join.newA2' depends on axioms: [propext]
+'KantActivity.Join.newQ07' depends on axioms: [propext]
+'KantActivity.Join.newQ13' depends on axioms: [propext]
+'KantActivity.Join.passVia' does not depend on any axioms
+'KantActivity.Join.priorNotRecipe' does not depend on any axioms
+'KantActivity.Join.promoteGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantActivity.Join.postulates' does not depend on any axioms
+'KantActivity.Join.factNotBox' does not depend on any axioms
+'KantActivity.Join.noPrivilege' does not depend on any axioms
+'KantActivity.Join.orderGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantActivity.Join.manyPlans' does not depend on any axioms
+'KantActivity.Merge.stepFromFuse' does not depend on any axioms
+'KantActivity.Merge.finiteMine' depends on axioms: [propext]
+'KantActivity.Merge.fullDeduction' depends on axioms: [propext]
+'KantActivity.Merge.extendNotFuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantActivity.Contrast.extensionUnderdeterminesSource' does not depend on any axioms
+'KantActivity.Contrast.presupposeMeans' does not depend on any axioms
+'KantActivity.Contrast.invariant' does not depend on any axioms
+'KantActivity.Contrast.stableWitness' does not depend on any axioms
+'KantActivity.Contrast.roleOnly' does not depend on any axioms
+'KantActivity.Whole.project' does not depend on any axioms
+'KantActivity.Whole.jointThree' depends on axioms: [propext, Quot.sound]
+'KantActivity.Whole.localNotGlobal' depends on axioms: [propext]
+'KantActivity.Whole.finiteIff' depends on axioms: [propext]
+'KantActivity.Whole.compose' does not depend on any axioms
+'KantActivity.Whole.commuteKeeps' does not depend on any axioms
+'KantActivity.Whole.idemNotEnough' does not depend on any axioms
+'KantActivity.Whole.triangular' does not depend on any axioms
+'KantActivity.Whole.generate' does not depend on any axioms
+'KantActivity.Whole.oneWay' does not depend on any axioms
+'KantTree.Root.extension' does not depend on any axioms
+'KantTree.Root.carry' does not depend on any axioms
+'KantTree.Root.works' depends on axioms: [propext]
+'KantTree.Root.exactTest' depends on axioms: [propext]
+'KantTree.Root.localTest' depends on axioms: [propext]
+'KantTree.Root.keepTail' depends on axioms: [propext]
+'KantTree.Root.orderedRun' depends on axioms: [propext]
+'KantTree.Root.solutionNotProcedure' depends on axioms: [propext]
+'KantTree.Root.realLaw' depends on axioms: [Quot.sound, propext]
+'KantTree.Root.commonRefinement' does not depend on any axioms
+'KantTree.Root.twoLevels' does not depend on any axioms
+'KantTree.shared' depends on axioms: [propext]
+'KantTree.conditionalForm' does not depend on any axioms
+'KantTree.side' does not depend on any axioms
+'KantTree.a2From' does not depend on any axioms
+'KantTree.categoryFrom' does not depend on any axioms
+'KantTree.analogy' does not depend on any axioms
+'KantTree.firstAnalogy' does not depend on any axioms
+'KantTree.secondAnalogy' does not depend on any axioms
+'KantTree.thirdAnalogy' does not depend on any axioms
+'KantTree.selfLawAt' does not depend on any axioms
+'KantTree.lawFrom' depends on axioms: [propext]
+'KantTree.humanity' does not depend on any axioms
+'KantTree.highest' does not depend on any axioms
+'KantTree.postulate' does not depend on any axioms
+'KantTree.postulates' does not depend on any axioms
+'KantTree.religion' does not depend on any axioms
+'KantTree.ownUse' does not depend on any axioms
+'KantTree.reflection' depends on axioms: [propext]
+'KantTree.transition' does not depend on any axioms
+'KantTree.onOneState' depends on axioms: [propext]
+'KantTree.fromRuns' depends on axioms: [propext]
+'KantTree.tree' depends on axioms: [propext]
+'KantTree.smallerTree' depends on axioms: [propext]
+'KantTree.growToPassage' depends on axioms: [propext]
+'KantTree.orderedPassage' depends on axioms: [propext]
+'KantTree.oneTree' depends on axioms: [propext]
+'KantTree.Cuts.once' depends on axioms: [propext]
+'KantTree.Cuts.whenAll' depends on axioms: [propext]
+'KantTree.Cuts.both' does not depend on any axioms
+'KantTree.Cuts.background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantTree.Cuts.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantTree.Cuts.exactPattern' depends on axioms: [Quot.sound, propext]
+'KantTree.Cuts.rootAlone' depends on axioms: [propext, Quot.sound]
+'KantTree.Cuts.threeRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantTree.Cuts.sixBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantTree.Alternatives.throughFreedom' does not depend on any axioms
+'KantTree.Alternatives.twoShortcuts' does not depend on any axioms
+'KantTree.Alternatives.fallbackTheory' does not depend on any axioms
+'KantTree.Alternatives.allShortcuts' does not depend on any axioms
+'KantTree.Alternatives.separateOK' depends on axioms: [propext]
+'KantTree.Alternatives.sepContext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantTree.Alternatives.allDoNotRecoverJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantTree.Alternatives.legalScope' does not depend on any axioms
+'KantTree.Alternatives.conditionalNotActual' does not depend on any axioms
+'KantTree.Alternatives.noIntermediate' does not depend on any axioms
+'KantTree.Alternatives.catalogueOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantTree.Alternatives.genuineSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantTree.Alternatives.sharedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantTree.Origin.realization' depends on axioms: [Classical.choice, propext, Quot.sound]
+'KantTree.Origin.differentProcedure' depends on axioms: [propext]
+'KantTree.Origin.contextFrom' depends on axioms: [propext, Quot.sound]
+'KantTree.Origin.fromOriginal' depends on axioms: [Classical.choice, propext, Quot.sound]
+'KantTree.Origin.point' does not depend on any axioms
+'KantTree.Origin.localCover' depends on axioms: [propext]
+'KantTree.Origin.localPassage' depends on axioms: [propext]
+'KantTree.Origin.localIff' depends on axioms: [propext]
+'Critiques.aesthetic' does not depend on any axioms
+'Critiques.apperception' does not depend on any axioms
+'Critiques.deduction' does not depend on any axioms
+'Critiques.category' does not depend on any axioms
+'Critiques.objectiveValidity' does not depend on any axioms
+'Critiques.ruleOfTime' does not depend on any axioms
+'Critiques.persistence' does not depend on any axioms
+'Critiques.succession' does not depend on any axioms
+'Critiques.simultaneity' does not depend on any axioms
+'Critiques.regress' does not depend on any axioms
+'Critiques.theoretical' does not depend on any axioms
+'Critiques.freedom' does not depend on any axioms
+'Critiques.autonomyKpV' does not depend on any axioms
+'Critiques.autonomy' does not depend on any axioms
+'Critiques.highestGood' does not depend on any axioms
+'Critiques.conditionsOfHighestGood' does not depend on any axioms
+'Critiques.immortality' does not depend on any axioms
+'Critiques.god' does not depend on any axioms
+'Critiques.postulates' does not depend on any axioms
+'Critiques.religion' does not depend on any axioms
+'Critiques.practical' does not depend on any axioms
+'Critiques.humanity' does not depend on any axioms
+'Critiques.right' does not depend on any axioms
+'Critiques.supplements' does not depend on any axioms
+'Critiques.purposiveness' does not depend on any axioms
+'Critiques.taste' does not depend on any axioms
+'Critiques.genius' does not depend on any axioms
+'Critiques.naturalEnd' does not depend on any axioms
+'Critiques.sameSubstrate' does not depend on any axioms
+'Critiques.transition' does not depend on any axioms
+'Critiques.judgment' does not depend on any axioms
+'Critiques.chapters' does not depend on any axioms
+'Critiques.all21' does not depend on any axioms
+'Article.localIffSharedPass' depends on axioms: [propext]
+'Article.extensionWithoutTargets' depends on axioms: [propext, Quot.sound]
+'Article.singletonExpansion' does not depend on any axioms

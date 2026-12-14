@@ -1,0 +1,311 @@
+\documentclass[12pt,a4paper]{article}
+% Set the byline here only after authorship has been confirmed.
+\newcommand{\paperauthor}{}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{etoolbox,amsmath,amssymb,amsthm,booktabs,geometry,titlesec,needspace}
+\usepackage[unicode,pdflang={en-US},hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\geometry{left=30 mm,right=30 mm,top=25mm,bottom=28mm,footskip=13mm}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\linespread{1.105}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\predisplaypenalty=7000
+\raggedbottom
+\titleformat{\section}{\raggedright\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\raggedright\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .6ex minus .3ex}{.95ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.55ex}
+\newcommand{\qid}[1]{\hyperlink{q#1}{\mbox{Q#1}}}
+\newcommand{\paperTitle}[2]{%
+ \hypersetup{pdftitle={#1. #2},pdfauthor={\paperauthor}}%
+ \begingroup\centering
+ {\fontsize{18.5}{25}\selectfont\bfseries #1\par}\vspace{5pt}
+ {\fontsize{14}{17}\selectfont #2\par}
+ \ifx\paperauthor\empty\else\vspace{9pt}{\normalsize\paperauthor\par}\fi
+ \vspace{7pt}{\small Preprint, December 2026\par}\endgroup\vspace{9pt}}
+\renewenvironment{abstract}{\begingroup\small
+ \begin{list}{}{\leftmargin=1.6em\rightmargin=1.6em\parsep=0pt\topsep=1pt}
+ \item\relax\textbf{Abstract}\enspace\ignorespaces}{\end{list}\endgroup}
+\newcommand{\keywords}[1]{\par\vspace{5pt}\begingroup\small\leftskip=1.6em\rightskip=1.6em plus 1em\noindent\textit{Keywords}\enspace #1\par\endgroup\vspace{.5ex}}
+\theoremstyle{definition}
+\newtheorem{prop}{Proposition}
+\BeforeBeginEnvironment{prop}{\Needspace{6\baselineskip}}
+\AtBeginDocument{\renewcommand{\proofname}{Proof}}
+\newcommand{\work}[2]{\noindent\makebox[3.8em][l]{#1}\emph{#2}\par}
+\newcommand{\entry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par\smallskip}
+\begin{document}
+\paperTitle{Systematic Unity in Kant's Three Critiques}{A Formal Test of a Common Principle of Activity}
+\begin{abstract}
+Kant places the understanding, the power of judgment and reason in one system while assigning them different kinds of legislation. Could the synthetic unity of apperception, autonomy and heautonomy be derived from a single principle of the subject's activity? This paper reconstructs twenty-one propositions in Lean and tests a candidate principle under which a further requirement can be met while preserving those already satisfied. Two results turn on which parts of the interpretation are fixed. Given the operations and the interpretive premises, local extension on a finite list is equivalent to the existence of one state meeting the joint demands. All twenty-one propositions can hold without such a state. If the interpretation of activity can instead be chosen freely, every model of the direct premises admits a one-state expansion. The explanatory burden therefore falls on the grounds for identifying what each activity must preserve. The identity of the supersensible substratum in the third \emph{Critique} secures continuity of reference across two ways of thinking. It does not entail joint satisfaction.
+\end{abstract}
+\keywords{Kant, systematic unity, apperception, autonomy, heautonomy, Lean}
+\section{The unity of a system and the unity of its ground}\label{sec:intro}
+In the Architectonic of Pure Reason, Kant assigns nature and freedom to two systems of laws and brings both within one philosophical system (KrV~A840/B868). What makes this possible is already at issue in the definition of a system a few pages earlier. The idea of the whole determines the scope of the parts and their relative positions (A832--833/B860--861). Knowing where a principle belongs in the whole can explain why an inquiry needs it. It need not supply a proof of the principle.
+
+The distinction becomes acute when Kant divides philosophy into two parts but finds room for a third critique of our higher cognitive faculties. The understanding legislates for nature as an object of possible experience. Reason legislates through the concept of freedom. The power of judgment has no third domain of objects over which to legislate. In reflection it nonetheless requires a principle of its own (KU, AA~5:175--179, 198). A tempting explanation traces all three to an activity in which a subject brings a manifold under a rule. That description leaves undecided what makes a rule valid for an object, binding on a will, or necessary for reflection. A derivation must account for the differences in authority it sets out to unify.
+
+Guyer (2000, 20--21) locates the demand for unity in the practical necessity of thinking nature as receptive to the highest good. Bowman (2021) asks how a principle already at work in the search for empirical laws can contribute to the transition. On her reading, the idea of an intelligent author of nature invoked in reflection accords with the practical postulate of a moral author. Guyer asks what must be possible for the moral end, Bowman what reflection contributes to the thought of that possibility. The compressed argument at AA~5:196 offers a way of assessing the difference. If the reference to one substratum already does work in the argument, a reconstruction can make explicit what it must assume there and ask whether the postulate of God figures in that particular inference.
+
+The test uses two reconstructions of the same set of claims. The first follows the reasons offered for each claim. The second introduces a common principle of extension, denoted by \(U_+\), and specifies how to interpret its requirements in each domain. The extension principle is proposed here as a hypothesis about the argument. It has no counterpart stated in these terms in the three \emph{Critiques}. Keeping the conclusions fixed makes it possible to compare proofs and also to ask what the conclusions leave open.
+
+The selection comprises eight claims about theoretical cognition, five about practical reason and religion, three about humanity and right, and five about judgment. It includes the branches needed to distinguish what follows through the highest good from what uses universal legislation together with further premises. The Third Analogy is treated separately as a comparison with the proof of succession. The identifiers \qid{01}--\qid{21} refer to the formulas in Appendix~\ref{app:claims}. They carry no implication about priority.
+
+The formal method takes up Fuenmayor and Benzmüller's (2019, 1--2) distinction between validating an argument and preserving the role that it plays among other arguments. A change of premise can leave a conclusion intact while changing that role. The proofs use dependent types in Lean 4 (de Moura and Ullrich 2021). A model supplies interpretations of predicates over separate types for subjects, contents, ends and inquiries, among others. For a fixed subject, predicates such as the obligation to promote an end retain their normative interpretation as assumptions. No general calculus of obligation or of transcendental necessity is presupposed. What can be checked is the use of those assumptions in a derivation and the failure of proposed inferences in explicitly constructed models.
+
+\section{The unity of apperception and the temporal order of appearances}\label{sec:krv}
+
+Kant puts the example of a house to two different uses. In \S~26 of the Transcendental Deduction, tracing the shape of a house illustrates how the synthesis of apprehension conforms to the category of magnitude (KrV~B162). In the Second Analogy, the order in which one apprehends the parts of the house leaves their temporal relation undetermined (KrV~A189--193/B234--238). The same perception that exemplifies categorial unity in the Deduction exposes a limit to what can be inferred from that unity in the Analogies. This difference bears directly on the proposal to derive the principles of cognition from a single activity of the subject.
+
+\subsection{The manifold in one consciousness}
+
+The house must be given in intuition if it is to be cognized as an actual object. The concept through which it is thought supplies no such givenness. For human cognition this restricts the object to possible experience and hence to the form of time (\qid{01}). An outer appearance is subject to space directly and to time indirectly, since even a representation of an outer thing belongs to the inner state of the mind (\qid{02}). Transcendental ideality limits the scope of these claims. The validity of space and time for appearances supplies no warrant for ascribing either form to things in themselves (\qid{17}, KrV~A23--36/B38--53, A50--51/B74--76, B146--148).
+
+A further distinction concerns what it means for the representations to be mine. Read distributively, the requirement that the “I think” be able to accompany each of them leaves open whether I can combine them in one consciousness. Kant appeals to the identity of consciousness across the manifold. In order to represent that identity to myself I must be able to add one representation to another and be conscious of their synthesis (KrV~B131--136). The reconstruction takes the resulting condition on the unity of an intuition as a substantive premise, A2. It would be illegitimate to obtain it merely by interchanging the quantifiers in a claim about individual representations.
+
+For a fixed subject, let \(E(x)\) mean that \(x\) is an object of possible experience, \(F(x)\) that its apprehension requires synthesis, \(I(x)\) that the manifold has unity in one intuition, and \(A(x)\) that it stands under the original synthetic unity of apperception. The argument of \S~26 about apprehension and about space and time as formal intuitions supplies the first two steps of the following reconstruction. The third expresses the condition of \S~17 (KrV~B136--137, B159--161).
+\[
+ E(x)\xrightarrow{\mathrm{D1}} F(x)
+     \xrightarrow{\mathrm{D2}} I(x)
+     \xrightarrow{\mathrm{A2}} A(x).
+\]
+Bringing the manifold to the objective unity of apperception involves a function of judgment \(f\) (D3). The same function, insofar as it determines the synthesis of an intuition, yields the corresponding category \(\kappa(f)\) (D4, KrV~A79/B104--105, B141--143). Writing \(J\) for the exercise of a function and \(K\) for the application of a category, we obtain
+\[
+ E(x)\longrightarrow \exists f\,\bigl(J(f,x)\land K(\kappa(f),x)\bigr).
+\]
+The weaker conclusion \(\exists c\,K(c,x)\) for each such \(x\) (\qid{03}) no longer identifies the function. The principle that necessary formal conditions of experience hold a priori for its objects (\qid{18}, KrV~A158/B197) gives the scope of their validity. Neither claim singles out causality.
+
+\subsection{The determination of succession}
+
+One can inspect the house from the roof down or from the foundations up. A ship drifting downstream, by contrast, occupies its lower position after its higher one on this passage. Apprehension is successive in both cases. What requires explanation is why reversing the order in the second case would change the event represented.
+
+The B-edition proof invokes the First Analogy (KrV~B232--233). Since time itself cannot be perceived, the determination of change requires a persistent reference in appearance. The persistence of the real in time is the schema of substance. The reconstruction captures the persistence of substance (\qid{19}) and leaves aside the conservation of the quantity of substance (KrV~A144/B183, A182--184/B224--227). The two states can now be ascribed to the same bearer. The decisive premise of the Second Analogy, recorded as \texttt{Time\allowbreak{}Links.\allowbreak{}order}, is that under the general conditions of objective time determination a determinate succession of states of this bearer requires something antecedent upon which the later state follows according to a rule (KrV~A193--195/B238--240). This premise gives the temporal schema through which causality applies to alteration (\qid{04}). The example isolates the difference in order. The inference to a rule rests on Kant's account of what makes an order objective.
+
+Conversely, the possibility of apprehending two substances in either order does not establish that they coexist. The Third Analogy introduces a further condition for judging them to be simultaneous in space, namely their direct or mediated interaction (KrV~A211--215/B256--262). Its proof accordingly has a distinct antecedent.
+
+Reason's demand for completeness directs the regress from each conditioned appearance to its conditions (\qid{05}, KrV~A307/B364, A508--509/B536--537). It licenses no inference to a first event exempt from causal law. The resolution of the Third Antinomy instead distinguishes the empirical determination of an action from its conceivable intelligible ground. Restricting temporal determination to appearances removes the contradiction while leaving both the actuality and the real possibility of freedom unproved (KrV~A532--558/B560--586). An affirmative judgment about freedom will require a distinct ground.
+
+\section{Autonomy and the object of pure practical reason}\label{sec:kpv}
+
+In the preface to the second \emph{Critique}, Kant distinguishes two senses in which a practical argument can establish a condition. Freedom conditions the moral law itself. Immortality and the existence of God condition the necessary object of a will already determined by that law (KpV, AA~5:4). What warrants the practical affirmation of freedom must therefore be sought in the way pure reason determines our will. It must be available before any judgment about the ultimate consequences of moral action.
+
+\subsection{The fact of reason and universal legislation}
+
+The two problems Kant poses in sections 5 and 6 of the Analytic are conditional. If legislative form alone can serve as law for a will, that will must be free. Conversely, given a free will, what can necessarily determine it? An object of desire can determine choice through the pleasure expected from it. Such pleasure is known through experience, so even unanimous agreement in desire would lack the necessity of a practical law. Once empirical matter is excluded as a determining ground, a will still determinable by law can be determined necessarily only by its legislative form (KpV, AA~5:19--21, 27--29).
+
+Neither conditional supplies its own antecedent. Kant calls consciousness of the fundamental law a fact of reason (KpV, AA~5:30--31). In the reconstruction, P0 affirms this consciousness, P1 takes it to disclose the sufficiency of pure reason to determine the will, and P2 applies the first conditional. The resulting practical affirmation of freedom (\qid{06}) preserves the asymmetry in Kant's note at AA~5:4. Freedom is the \emph{ratio essendi} of the moral law, the law the \emph{ratio cognoscendi} of freedom. Only the latter direction licenses the inference here.
+
+The argument of section 6, read with section 8, identifies reason's own legislation as positive freedom. Autonomy requires that a maxim be fit to serve at the same time as a principle of universal legislation (\qid{07}, KpV, AA~5:30, 33). The \emph{Groundwork} reaches autonomy by treating freedom as a causality independent of determination by alien causes yet subject to laws (GMS, AA~4:446--447). The proof admits either argument. Both presuppose a conception of determination by law that the mere unity of a subject's activity leaves unspecified.
+
+\subsection{The highest good, religion and right}
+
+In the Dialectic, virtue is the supreme good because it makes a person worthy of happiness. The complete good of a possible world also requires happiness in proportion to virtue (KpV, AA~5:110). For human beings, who act with ends in view, Kant takes the moral law to prescribe the promotion of this whole (\qid{11}). Premise G1 expresses the additional commitment. Kant himself calls the requirement to adopt the highest good as one's final end synthetic. It adds a consequence to duties that bind independently of their effects (RGV, AA~6:5--7, especially the note beginning at 6:6).
+
+A second step occurs in a parenthesis at AA~5:125. In requiring us to seek to promote the highest good, Kant takes the good itself to be possible. The distinction matters because one might contribute to an end at every stage without the completed whole ever being attainable. A principle relating obligation to ability would immediately concern the act of promotion. G2 extends the practical presupposition of possibility to its object. Kant's reason for taking this stronger step emerges in the antinomy of practical reason. If the necessary connection of virtue and happiness were impossible, Kant holds that the law enjoining us to promote this good would itself be false. His argument turns on the inseparability of the law and its necessary object (KpV, AA~5:113--115).
+
+The two conditions of this object yield different arguments for the postulates (\qid{12}). Progress without end toward complete conformity to the law requires the continued existence of the same person. To think happiness apportioned to virtue, Kant assumes an author of nature endowed with understanding and will (KpV, AA~5:122--126). Only the latter argument enters the derivation of \qid{21}. With G8, the postulate of God permits recognition as divine commands of duties whose authority already rests on autonomy (KpV, AA~5:129).
+
+Two further arguments reveal how much depends on the object of legislation. In the \emph{Groundwork}, Kant expressly postulates that every other rational being represents its existence as an end on the same rational ground as I do (GMS, AA~4:428--429). That each regards herself as an end would be compatible with each regarding only herself as an end. H2 gives the shared rational ground authority for every legislator in relation to every other. It follows by H3 that I must always treat humanity in another also as an end (\qid{08}).
+
+The \emph{Doctrine of Right} concerns the external coexistence of choices under universal law. Coercion is rightful insofar as it hinders a hindrance to such freedom (\qid{09}). Where interaction is unavoidable, the absence of a public judge with binding authority grounds the duty to enter a civil condition (\qid{10}, MS, AA~6:230--231, 307, 312). These juridical arguments require neither postulate of \qid{12}. They specify relations among agents while leaving open how nature can be thought to admit the realization of ends prescribed by freedom.
+
+\section{The heautonomy of judgment and the transition from nature to freedom}\label{sec:ku}
+
+The end that the law of freedom prescribes is to be realized in the sensible world. This demand bears on how we must be able to think nature. It leaves open how a principle for judging nature could have any bearing on freedom. Kant makes the difficulty especially acute in the Introduction to the third \emph{Critique}. The power of judgment presupposes the condition for the possibility of the final end in nature \emph{ohne Rücksicht auf das Praktische}, independently of any practical consideration (KU, AA~5:196). Its principle must therefore have a ground that can be identified before its role in the transition is explained.
+
+\subsection{The specification of universal laws}
+
+The Second Analogy requires that an alteration follow a rule of causal succession. It leaves undetermined how many different kinds of causality we must invoke to explain the effects we observe. Kant imagines that the laws governing these effects might vary so widely that a principle explaining one kind of phenomenon would never help us to understand another (KU, AA~5:185). The difficulty would persist even if each event were fully determined by a law. What would elude us is the order of the laws themselves.
+
+Where only the particular is given, the reflecting power of judgment must seek the universal under which it falls (KU, AA~5:179--180). In an inquiry $\ell$ into empirical laws this means seeking higher principles under which distinct laws can be brought together (J1). To undertake that search we must presuppose that nature, in specifying its universal laws, admits of an order accessible to our understanding (J2). The conclusion of \qid{13} concerns what the inquirer presupposes. A successful classification can confirm the expectation of order, but the search for a classification already depends on it. Kant calls this legislation \emph{heautonomy} because judgment gives the law to its own reflection. The particular laws of nature remain to be discovered (KU, AA~5:185--186).
+
+The other uses of purposiveness bring out the limits of this inference. In a pure judgment of taste, the universal communicability of cognition warrants presupposing a shared attunement of our cognitive powers. A claim to everyone's assent further requires that the particular case be correctly subsumed under the shared subjective conditions of judging (\qid{14}, KU, AA~5:238--239, 290--291). The formal argument folds correct application into its interpretation of a pure case. It does not test this application separately. In fine art the question concerns the source of a rule of production. Given that no procedure specified by concepts can secure beauty, Kant locates this source in the artist's natural endowment, genius (\qid{20}, KU, AA~5:306--308). An organism presents a different problem. One wheel of a watch moves another without producing it. In the organism the parts depend for their form on the whole and reciprocally produce one another. This second condition is decisive for judging the product as a natural end (\qid{15}, KU, AA~5:373--376). None of these three arguments enters the proof of the transition. The judgment that a living thing is a natural end would still leave open whether nature can accommodate an end that a free agent ought to realize.
+
+\subsection{Determinability and practical determination}
+
+In section IX of the Introduction, Kant says that reason gives its determination to \emph{eben demselben}, the very same substratum to which judgment affords determinability (KU, AA~5:196). The force of this anaphora emerges if the two claims are separated. There could be something determinable by the intellectual faculty and something practically determined by reason without the two descriptions picking out the same thing. The reconstruction keeps the reference fixed by using $b=\mathrm{base}(\ell)$ throughout a given inquiry.
+
+The practical argument takes from \qid{07} only the requirement of universal legislation. Together with $\mathrm{Aim}(e)$, the premise that the law of freedom prescribes $e$ as an end, this requirement yields by M1 the obligation to realize $e$. By M2 we must be able to think the lawfulness of nature as compatible with its realization (KU, AA~5:175--176). On the theoretical side, the understanding leaves $b$ undetermined. This restriction enters separately as \texttt{limit}. Together with the presupposition obtained in \qid{13}, it yields the determinability of $b$ by \texttt{open\allowbreak{}To}. The premise \texttt{same} then relates this determinability and the practical requirement of compatibility to reason's determination of $b$ with respect to $e$. Finally, \texttt{link} takes determinability and practical determination together to license the transition (\qid{16}).
+\[
+  \forall \ell\,\forall e\,\bigl[(R(\ell)\land \mathrm{Aim}(e))
+      \to \mathrm{Pass}(\ell,e)\bigr].
+\]
+
+The argument fixes a referent within each instance of reflection $R(\ell)$. It does not establish that all inquiries refer to a numerically unique substratum. A further distinction concerns the conclusion itself. $\mathrm{Pass}(\ell,e)$ expresses the possibility of moving between two ways of thinking. It specifies no state in which the demands of cognition, action and reflection are jointly satisfied. A principle intended to secure such a state assumes a further burden of proof.
+
+\section{A common principle of activity}\label{sec:model}
+\subsection{The direct argument and its alternative}
+Let \(\Gamma_T,\Gamma_P,\Gamma_S,\Gamma_J\) be the premises of the theoretical, practical, supplementary and reflective arguments, respectively. The third group concerns humanity and right. Write \(\Gamma\) for their conjunction and \(Q\) for the conjunction of the twenty-one propositions. The direct argument gives
+\begin{equation}\label{eq:direct}
+  \Gamma_T,\Gamma_P,\Gamma_S,\Gamma_J\ \vdash\ Q
+  \qquad Q=\bigwedge_{i=1}^{21} Q_i .
+\end{equation}
+The proof of \qid{16} uses \qid{07} and \qid{13} together with the premises concerning the transition. It does not use \qid{12}. This fact about the proof has a limited but precise bearing on Bowman's interpretation. The concordance between the two ideas of an author of nature could help justify a premise such as \texttt{same}. Here that premise is supplied independently. The proof locates where the theological argument could enter without deciding whether Kant can ultimately dispense with it.
+
+The alternative begins from a feature common to the three arguments. The subject must be able to take up a further representation without losing the unity already achieved. A principle of choice that depends upon an incentive loses its claim to unconditional validity when that incentive is withdrawn. A principle for seeking empirical laws must remain usable as particular classifications are revised. The demand for preservation concerns a different object in each case. To isolate what the form of preservation contributes, let \(G\) be a nonempty type of admissible states of assessment and let \(C(g,i)\) mean that state \(g\) meets requirement \(i\) of type \(I\). The proposed principle is
+\begin{equation}\label{eq:ext}
+ U_+(C)\ \equiv\ \forall g\,\forall i\,\exists h\,
+ \bigl[C(h,i)\land\forall j\,(C(g,j)\to C(h,j))\bigr].
+\end{equation}
+The successor may depend on both the initial state and the new requirement. The formula gives no criterion for membership in \(I\). In particular, the obligation to adopt an end and the possibility of thinking nature as hospitable to that end cannot be obtained by instantiating its quantifiers alone.
+
+\begin{prop}[Representation by operations]\label{prop:repr}
+\(U_+(C)\) holds exactly when there are operations \(u_i:G\to G\) such that for all \(g,i,j\)
+\begin{equation}\label{eq:repr}
+ \begin{aligned}
+ C(g,i)&\ \longleftrightarrow\ u_i(g)=g,\\
+ u_i(u_i(g))&=u_i(g),\\
+ u_j(g)=g&\ \Longrightarrow\ u_j(u_i(g))=u_i(g).
+ \end{aligned}
+\end{equation}
+\end{prop}
+\begin{proof}
+If \(C(g,i)\) already holds, choose \(u_i(g)=g\). Otherwise choose a witness \(h\) in \eqref{eq:ext}. Its satisfaction of \(i\) implies \(h\ne g\). Thus the fixed points of \(u_i\) are exactly the states satisfying \(i\). The chosen output is such a point, and any previously satisfied \(j\) still holds there. The family is selected by classical choice. Conversely \(h=u_i(g)\) witnesses \eqref{eq:ext} by idempotence and preservation. This is the proof of \texttt{Origin.\allowbreak{}realization}.
+\end{proof}
+The existential quantifier over operations matters. An independently specified procedure may destroy a previous fixed point even if some other procedure realizes \(C\) while preserving it. Nor is an infinite completion implicit in the principle. On the natural numbers, \(C(g,i)\) defined by \(i\leq g\) admits the extension \(\max(g,i)\), although no natural number satisfies every requirement.
+
+\subsection{The force of a finite extension}
+Fix operations \(u\) with an initial state and put \(C_u(g,i)\) iff \(u_i(g)=g\). For a content \(x\) and an inquiry \(\ell\), let \(L=L(x,\ell)\) consist of a nonempty finite list of representation indices, two requirements on reflection and two on practical determination. Write \(\operatorname{Loc}_L(C_u)\) for \eqref{eq:ext} with \emph{both} \(i\) and \(j\) restricted to \(L\). The successor is still existentially quantified. In particular, the local condition does not require that the given \(u_i\) itself produce it.
+
+The premises denoted by \(\Delta\) are the fields of \texttt{Kant\allowbreak{}Tree.\allowbreak{}Context}. They specify what satisfaction is to count as. Given unity in one intuition, joint fixation of its representations warrants the attribution of apperception. The two practical tests exclude dependence on matter and on an alien decree. An exhaustive division of grounds leaves legislative form, which together with freedom supports autonomy. The two reflective tests exclude borrowing the rule from an inquiry already completed and dictating a determinate law to nature. The remaining alternatives give judgment a rule for its own use. The premises for time determination, freedom, the transition and the subsidiary arguments are retained. In particular, the fact of reason is still required.
+
+Let \(\Sigma(x,\ell,e)\) abbreviate \texttt{Shared\allowbreak{}Pass}. It requires one state \(y\) satisfying every member of \(L\), exhibiting legislative form and meeting the two positive conditions on reflection. Its other conjuncts record apperception, a function of judgment with its category, autonomy, universal legislation, the presupposition of purposiveness, the three determinations concerning \(b\), and the transition with respect to \(e\). These conjuncts concern the original subject and inquiry. They are not predicates of \(y\). In particular \(y\) and the supersensible substratum \(b\) have different types.
+
+\begin{prop}[The fixed interpretation]\label{prop:loc}
+Assume \(\Delta\), \(E(x)\), \(R(\ell)\) and \(\mathrm{Aim}(e)\). Then
+\begin{equation}\label{eq:local}
+ \operatorname{Loc}_L(C_u)\ \longleftrightarrow\
+ \bigl(\exists y\,\forall i\in L\quad u_i(y)=y\bigr)
+ \ \longleftrightarrow\ \Sigma(x,\ell,e).
+\end{equation}
+\end{prop}
+\begin{proof}
+Start at the initial state and extend along the list. Induction on the length of the processed prefix shows that all its members remain satisfied, since each belongs to \(L\). Conversely a common witness serves as successor for every state and every member of \(L\). This proves the first equivalence. For the second, apply the three readings in \(\Delta\) at that very witness. The practical and reflective conclusions, with the transition premises of Section~\ref{sec:ku}, supply the remaining conjuncts. Projection recovers the witness in the reverse direction (\texttt{Article.\allowbreak{}local\allowbreak{}Iff\allowbreak{}Shared\allowbreak{}Pass}).
+\end{proof}
+For a fixed finite inquiry, local extension thus has exactly the existential force that a derivation of joint satisfaction would need to explain. A proof of preservation for operations specified on independent grounds would contribute more. It would show \emph{how} the witness is reached. The condition that it can be reached by some choice of successors leaves this open.
+
+\subsection{The scope of the derivation from a common principle}
+The two results combine in a conditional derivation. Write \(\mathcal R(C)\) for the interpretive data \texttt{Reading}. They state the conditions in terms of \(C\) before any operations have been selected. For instance, they connect the simultaneous satisfaction of the representation requirements first with unity and then with synthesis. They also identify the synthesis of a manifold united in one intuition with a condition sufficient for apperception. Thus the connection with the Kantian concepts is exposed to separate assessment.
+
+Let \(H(x,\ell,e)\) abbreviate the three case premises in Proposition~\ref{prop:loc}, \(T_3\) the Third Analogy, and \(\mathcal D(u,C)\) the three clauses of \eqref{eq:repr}. With an initial state given, the result of \texttt{Origin.\allowbreak{}from\allowbreak{}Original} is
+\begin{equation}\label{eq:positive}
+\begin{aligned}
+ U_+(C),\,\mathcal R(C)\ \vdash\ & Q\land T_3\land\exists u\,\bigl[\mathcal D(u,C)\\
+ &{}\land\forall x,\ell,e\,\bigl(H(x,\ell,e)\to\Sigma_u(x,\ell,e)\bigr)\bigr].
+\end{aligned}
+\end{equation}
+Proposition~\ref{prop:repr} supplies one family of operations. Translating the satisfaction clauses along the fixed-point equivalence yields \(\Delta\) for this family. Preservation now gives the separate runs from which \(Q\) and \(T_3\) follow, as well as a common fixed point for each finite list. Proposition~\ref{prop:loc} converts the latter into the joint conclusion. The operations are chosen once. The state witnessing \(\Sigma_u\) can vary between cases. This order of quantification gives a precise sense in which a single principle can operate across the three arguments without supplying the content of their premises.
+
+\section{Two countermodels and an expansion}\label{sec:sep}
+The distinction between the original interpretation and its extension by activities allows three claims to be tested separately. The first concerns what follows from the form of extension alone. The second concerns recovery of a common state for given operations. The third permits the operations and their interpretation to vary.
+
+\begin{prop}[Extension without interpretation]\label{prop:bare}
+There is a model in which \(U_+(C)\) holds and every one of \qid{01}--\qid{21} fails.
+\end{prop}
+\begin{proof}
+Take six Boolean coordinates, two for each of the three groups. Each operation sets its designated coordinate to one and leaves all other coordinates unchanged. The fixed-point interpretation satisfies Proposition~\ref{prop:repr}. Independently, make the relevant antecedents true, including experience of an object, alteration, reflection and the prescription of an end. Interpret their target predicates as false and deny freedom and autonomy. For example, an experienced object falls under no category, and reflection carries no presupposition of purposiveness. The assignment in \texttt{Cuts.\allowbreak{}empty\allowbreak{}Interpretation} falsifies each target, as verified by \texttt{Article.\allowbreak{}extension\allowbreak{}Without\allowbreak{}Targets}.
+\end{proof}
+This model deliberately omits the premises that connect satisfaction with the philosophical vocabulary. It shows why those premises must be stated. It does not test their truth. The second model retains the interpretive premises and tests whether separate success suffices for joint satisfaction.
+
+\begin{prop}[Separate satisfaction]\label{prop:sep}
+There is a system satisfying \(\Delta\), \(Q\), the Third Analogy and the three case premises in Proposition~\ref{prop:loc}. Each group succeeds separately, yet \(\Sigma(x,\ell,e)\) fails.
+\end{prop}
+\begin{proof}
+Take \(G=\{0,1\}\) with initial state \(0\). Both representation operations return \(0\). Both practical operations return \(1\). The two reflective operations are identities. Each group, run separately, leaves all its own requirements satisfied. The interpretation makes legislative form hold at \(1\), and the positive conditions on reflection at both states. The remaining premises are witnessed by \texttt{Alternatives.\allowbreak{}sep\allowbreak{}Context}. The three separate runs yield \(Q\), including \qid{16}. A common fixed point would equal both \(0\) and \(1\) (\texttt{Alternatives.\allowbreak{}genuine\allowbreak{}Separation}).
+\end{proof}
+The failure occurs at the exchange of quantifiers. Writing \(B_k(y)\) for satisfaction of group \(k\) in state \(y\), one has \(\forall k\,\exists y\,B_k(y)\) but not \(\exists y\,\forall k\,B_k(y)\). Even the claim that an inquiry and a moral end concern the same substratum survives this countermodel. What fails is the stronger demand that the specified operations preserve a common outcome.
+
+\begin{prop}[Free expansion]\label{prop:exp}
+Every interpretation satisfying \(\Gamma\) admits an expansion with a singleton type of states satisfying \(U_+\) and the interpretive premises \texttt{Reading}, with the original interpretation unchanged.
+\end{prop}
+\begin{proof}
+Take \(G=\{*\}\) and let \(C(*,i)\) hold for every \(i\). Give each content the single representation index \(0\). Interpret unity and synthesis in the auxiliary vocabulary by apperception itself. A2 then supplies the requisite implication. Let material and alien grounds, borrowing and dictation be false, and legislative form, self-prescription and restriction to one's own use true. For the practical interpretation use the direct proof of autonomy, and for the reflective one use J2. All remaining premises are taken from \(\Gamma\) (\texttt{Article.\allowbreak{}singleton\allowbreak{}Expansion}).
+\end{proof}
+The construction is intentionally uninformative about the process of synthesis. It uses the result of the practical argument to interpret the new vocabulary. Reasoning back from this expansion to an independent foundation of autonomy would therefore be circular. In conjunction with \texttt{Origin.\allowbreak{}from\allowbreak{}Original}, the construction gives an expansion admitting the joint conclusion for every applicable case. This leaves Proposition~\ref{prop:sep} intact. That proposition specifies the operations before asking whether a common state exists.
+
+The difference can also be seen in the finite models of \texttt{Cuts}. Keep the three pairs of coordinates, but let the second operation in a selected pair erase the first mark. In this family the number of target propositions that hold falls from twenty-one to eighteen when preservation fails in the theoretical pair, to fifteen for the practical pair, and to nineteen for the reflective pair. Losing both practical and reflective preservation leaves fourteen, since the transition depends on both. These counts describe the chosen interpretations. They cannot establish that the corresponding conclusions have no other proof.
+
+\section{Consequences for the unity of the Critiques}\label{sec:end}
+The reference to the same substratum at AA~5:196 requires us to keep a term fixed as we move from determinability to practical determination. No state of an inquiry figures in that identity claim. The second countermodel allows the identity to stand while showing exactly where a further demand on the subject's activity would enter. Whoever seeks to explain the transition through a single activity must justify why the operations that retain a manifold also preserve what counts as a sufficient ground for willing and as a legitimate rule of reflection.
+
+The converse difficulty appears in the singleton expansion. If anything may count as an operation, unity can be imposed after the philosophical work is done. The three arguments themselves suggest criteria by which to resist that move. The order of apprehending the house can vary while the represented object remains the same. Dependence on the expected pleasure of an action disqualifies a ground of unconditional obligation. Revising a classification need not withdraw the presupposition that nature is amenable to systematic investigation. What is allowed to vary, and what must survive the variation, differs across the three cases.
+
+The result is a qualified answer to the proposal of a common ground. Extension gives a precise condition for combining independently interpreted demands. It does not generate the differences between objective validity, practical obligation and a maxim of reflection. Kant's architectonic claim retains its force here. The relation of each part to the end of the whole explains why a critique of judgment is needed where the two domains of legislation meet. A derivation from one principle of activity would also have to explain why just these different forms of validity belong there.
+
+\clearpage
+\appendix
+\section{The twenty-one propositions}\label{app:claims}
+\begingroup\small
+\noindent For a fixed subject, free individual variables are universally quantified within their respective types. The last column names the theorem in the namespace \texttt{Critiques}. A repeated name indicates a proof of a conjunction.\par
+\medskip
+\begingroup
+\fontsize{9.6}{13.2}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.31}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+ID & Proposition & Formula & Lean 4\\
+\midrule
+\hypertarget{q01}{Q01} & Conditions of cognition & \(\mathrm{Know}(x)\to \mathrm{Think}(x)\land E(x)\land \mathrm{Time}(x)\) & \texttt{aesthetic}\\
+\hypertarget{q02}{Q02} & Forms of appearances & \(\mathrm{Out}(x)\to \mathrm{Time}(x)\land \mathrm{Sp}(x)\) & \texttt{aesthetic}\\
+\hypertarget{q17}{Q17} & Ideality of space and time & \(\mathrm{ST}(z)\to \mathrm{Limit}(z)\) & \texttt{aesthetic}\\
+\hypertarget{q03}{Q03} & Validity of categories & \(E(x)\to\exists c\,K(c,x)\) & \texttt{category}\\
+\hypertarget{q18}{Q18} & A priori validity & \(\mathrm{Need}(p)\to \mathrm{Valid}(p)\) & \texttt{objective\allowbreak{}Validity}\\
+\hypertarget{q19}{Q19} & Persistence of substance & \(\mathrm{Ch}(x)\to \mathrm{Sub}(x)\) & \texttt{persistence}\\
+\hypertarget{q04}{Q04} & Causality and succession & \(\mathrm{Ch}(x)\to \mathrm{Caus}(x)\) & \texttt{succession}\\
+\hypertarget{q05}{Q05} & Regress to conditions & \(\mathrm{Cond}(b)\to \mathrm{Next}(b)\) & \texttt{regress}\\
+\midrule
+\hypertarget{q06}{Q06} & Reality of freedom & \(\mathrm{Free}\) & \texttt{freedom}\\
+\hypertarget{q07}{Q07} & Autonomy & \(\mathrm{Aut}\land \mathrm{Test}\) & \texttt{autonomy\allowbreak{}Kp\allowbreak{}V}\\
+\hypertarget{q11}{Q11} & The highest good & \(\mathrm{Fin}\to \mathrm{Duty}\) & \texttt{highest\allowbreak{}Good}\\
+\hypertarget{q12}{Q12} & The two postulates & \(\mathrm{Fin}\to \mathrm{Imm}\land \mathrm{God}\) & \texttt{postulates}\\
+\hypertarget{q21}{Q21} & Divine commands & \(\mathrm{Fin}\to \mathrm{Divine}\) & \texttt{religion}\\
+\midrule
+\hypertarget{q08}{Q08} & Humanity as an end & \(\mathrm{Other}(y)\to \mathrm{Respect}(y)\) & \texttt{humanity}\\
+\hypertarget{q09}{Q09} & Right and coercion & \(\mathrm{Resist}(a)\to \mathrm{Right}(a)\) & \texttt{right}\\
+\hypertarget{q10}{Q10} & Civil condition & \(\mathrm{Priv}(v)\to \mathrm{Civil}(v)\) & \texttt{right}\\
+\midrule
+\hypertarget{q13}{Q13} & Formal purposiveness & \(R(\ell)\to Z(\ell)\) & \texttt{purposiveness}\\
+\hypertarget{q14}{Q14} & Judgments of taste & \(\mathrm{Taste}(t)\land \mathrm{Comm}\to \mathrm{Claim}(t)\) & \texttt{taste}\\
+\hypertarget{q20}{Q20} & Genius and art & \(\mathrm{Art}(h)\to \mathrm{Genius}(h)\) & \texttt{genius}\\
+\hypertarget{q15}{Q15} & Natural ends & \(\mathrm{Org}(o)\to \mathrm{End}(o)\) & \texttt{natural\allowbreak{}End}\\
+\hypertarget{q16}{Q16} & Nature and freedom & \(R(\ell)\land \mathrm{Aim}(e)\to \mathrm{Pass}(\ell,e)\) & \texttt{transition}\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\medskip
+\noindent \(\mathrm{ST}\) denotes a human form of intuition, \(\mathrm{Limit}\) the restriction to appearances. \(\mathrm{Next}\) calls for further regress and \(\mathrm{Resist}\) for the counteraction of a hindrance to right. \(\mathrm{Fin}\) denotes the premise concerning finite agents who act for ends. \(\mathrm{Imm}\) and \(\mathrm{God}\) denote practical postulates. \(\mathrm{Comm}\) concerns the universal communicability of cognition. The alternative proof of \qid{07} from GMS is \texttt{autonomy}. The Third Analogy is \texttt{simultaneity}.
+\par\endgroup
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\section*{References}
+\begingroup\small
+\subsection*{Primary texts}
+\noindent References to the \emph{Critique of Pure Reason} use the pagination of the first (A, 1781) and second (B, 1787) editions. Other references give volume and page of the Akademie edition (AA). Translations of short German phrases are supplied here.
+
+\medskip
+\entry{Kant, Immanuel. 1900--. \emph{Gesammelte Schriften}. Herausgegeben von der Königlich Preußischen Akademie der Wissenschaften und ihren Nachfolgern. Berlin. \href{https://www.korpora.org/Kant/}{\emph{Bonner Kant-Korpus}}.}
+\begingroup\small
+\work{KrV}{Kritik der reinen Vernunft}%
+\work{GMS}{Grundlegung zur Metaphysik der Sitten}%
+\work{KpV}{Kritik der praktischen Vernunft}%
+\work{KU}{Kritik der Urteilskraft}%
+\work{RGV}{Die Religion innerhalb der Grenzen der bloßen Vernunft}%
+\work{MS}{Die Metaphysik der Sitten}
+\endgroup
+\subsection*{Secondary literature}
+\entry{Bowman, Caroline. 2021. \href{https://www.carolinebowman.org/wp-content/uploads/2022/07/Purposiveness-the-Idea-of-God-and-the-Transition-from-Nature-to-Freedom-in-the-Critique-of-Judgment.pdf}{“Purposiveness, the Idea of God, and the Transition from Nature to Freedom in the \emph{Critique of Judgment}.”} In \emph{The Court of Reason: Proceedings of the 13th International Kant Congress}, edited by Beatrix Himmelmann and Camilla Serck-Hanssen, 931--940. Berlin and Boston: De Gruyter.}
+\entry{de Moura, Leonardo, and Sebastian Ullrich. 2021. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{“The Lean 4 Theorem Prover and Programming Language.”} In \emph{Automated Deduction---CADE 28}, edited by André Platzer and Geoff Sutcliffe, 625--635. Cham: Springer.}
+\entry{Fuenmayor, David, and Christoph Benzmüller. 2019. “A Computational-Hermeneutic Approach for Conceptual Explicitation.” \href{https://arxiv.org/abs/1906.06582}{arXiv:1906.06582}.}
+\entry{Guyer, Paul. 2000. \href{https://doi.org/10.1017/CBO9780511527265.002}{“The Unity of Nature and Freedom: Kant's Conception of the System of Philosophy.”} In \emph{The Reception of Kant's Critical Philosophy: Fichte, Schelling, and Hegel}, edited by Sally Sedgwick, 19--53. Cambridge: Cambridge University Press.}
+\subsection*{Formal proofs and accompanying material}
+\setlength{\rightskip}{0pt plus 2em}\noindent The direct derivation is \texttt{Critiques.\allowbreak{}all21}. The representation result and the equivalence for a given interpretation are \texttt{Origin.\allowbreak{}realization} and \texttt{Article.\allowbreak{}local\allowbreak{}Iff\allowbreak{}Shared\allowbreak{}Pass}. The countermodels and the expansion are proved in \texttt{Article.\allowbreak{}extension\allowbreak{}Without\allowbreak{}Targets}, \texttt{Alternatives.\allowbreak{}genuine\allowbreak{}Separation} and \texttt{Article.\allowbreak{}singleton\allowbreak{}Expansion}. The accompanying \texttt{Proof\allowbreak{}Index.\allowbreak{}csv} records the premises for each derivation and \texttt{Formulas.\allowbreak{}csv} the typed statements. The 217 theorems checked with Lean 4.8.0 include intermediate lemmas, alternative proofs and countermodels. The philosophical premises remain parameters of the theorems.
+\par\endgroup
+
+\end{document}

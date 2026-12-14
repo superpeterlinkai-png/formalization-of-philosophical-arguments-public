@@ -1,0 +1,310 @@
+\documentclass[12pt,a4paper]{article}
+% Set the byline here only after authorship has been confirmed.
+\newcommand{\paperauthor}{}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold},ItalicFont={Noto Serif CJK TC}]
+\setCJKmonofont{Noto Serif CJK TC}
+\xeCJKsetup{PunctStyle=quanjiao}
+\usepackage{etoolbox,amsmath,amssymb,amsthm,booktabs,geometry,titlesec,needspace}
+\usepackage[unicode,pdflang={zh-Hant},hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\geometry{left=27 mm,right=27 mm,top=25mm,bottom=28mm,footskip=13mm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\linespread{1.265}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\predisplaypenalty=7000
+\raggedbottom
+\titleformat{\section}{\raggedright\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\raggedright\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .6ex minus .3ex}{.95ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.55ex}
+\newcommand{\qid}[1]{\hyperlink{q#1}{\mbox{Q#1}}}
+\newcommand{\paperTitle}[2]{%
+ \hypersetup{pdftitle={#1. #2},pdfauthor={\paperauthor}}%
+ \begingroup\centering
+ {\fontsize{19}{25}\selectfont\bfseries #1\par}\vspace{5pt}
+ {\fontsize{14}{17}\selectfont #2\par}
+ \ifx\paperauthor\empty\else\vspace{9pt}{\normalsize\paperauthor\par}\fi
+ \vspace{7pt}{\small 預印本，2026 年 12 月\par}\endgroup\vspace{9pt}}
+\renewenvironment{abstract}{\begingroup\small
+ \begin{list}{}{\leftmargin=1.6em\rightmargin=1.6em\parsep=0pt\topsep=1pt}
+ \item\relax\textbf{摘要}\enspace\ignorespaces}{\end{list}\endgroup}
+\newcommand{\keywords}[1]{\par\vspace{5pt}\begingroup\small\leftskip=1.6em\rightskip=1.6em plus 1em\noindent\textbf{關鍵詞}\enspace #1\par\endgroup\vspace{.5ex}}
+\theoremstyle{definition}
+\newtheorem{prop}{命題}
+\BeforeBeginEnvironment{prop}{\Needspace{6\baselineskip}}
+\AtBeginDocument{\renewcommand{\proofname}{證明}}
+\newcommand{\work}[2]{\noindent\makebox[3.8em][l]{#1}\emph{#2}\par}
+\newcommand{\entry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par\smallskip}
+\begin{document}
+\paperTitle{康德三大批判中的系統統一}{對主體活動共同原則的形式檢驗}
+\begin{abstract}
+康德將知性、判斷力與理性置於同一體系，又區分三者的立法方式。統覺的綜合統一、意志的自律與反思判斷力的自身立法，能否由同一主體活動原則推出？本文以 Lean 重構二十一項命題，考察一條接續原則，即主體能在保留已滿足條件的情況下滿足下一項要求。論證的結果取決於哪些條件已經給定。若操作及其解釋已經給定，在相應前提下，有限項要求的局部接續與存在一個共同滿足它們的狀態等價。二十一項命題可以全部成立而沒有這樣的狀態。若容許自由選取活動的解釋，每個滿足直接推導前提的模型都可以擴充為一個只有單一活動狀態的模型。因此，共同原則的解釋力取決於我們能否獨立說明各種活動必須保存什麼。《判斷力批判》導論對同一超感性基底的回指使兩種思維方式保持同一所指，卻不蘊涵各項要求可以共同滿足。
+\end{abstract}
+\keywords{康德、系統統一、統覺、自律、自身立法、Lean}
+\section{體系的統一與根據的統一}\label{sec:intro}
+《純粹理性批判》〈純粹理性的建築術〉將自然法則和道德法則分屬兩個體系，又將二者合於一個哲學體系之中（KrV~A840/B868）。康德在稍早處界定系統時，已交代這種統一的一項條件。整體的理念規定各部分的範圍及其相互位置（A832--833/B860--861）。確定一條原則在整體中的位置，可以說明某項探究為何需要它。至於這條原則據何成立，還須考察它在論證中所依據的前提。
+
+哲學分為理論與實踐兩部，對高級認識能力的批判卻有三部。知性為作為可能經驗對象的自然立法，理性則通過自由概念立法。判斷力沒有第三個可供立法的對象領域，卻又在反思時需要一條自身的原則（KU, AA~5:175--179, 198）。將這三者都追溯到主體依規則統一雜多的活動，乍看之下足以解釋其共同根據。然而，一條規則對對象具有客觀效力、對意志具有約束力、對反思具有必然性，分別根據什麼而成立，尚不能從這一描述中得知。若要由共同根據生成三者，就須一併說明它們何以有不同的效力。
+
+Guyer（2000, 20--21）把統一的要求追溯到一項實踐上的必然性。人必須能將自然思為容許最高善在其中實現。Bowman（2021）則考察先已作用於經驗規律之探究的原則如何有助於從自然過渡到自由。按她的解釋，反思所援用的關於一位具有理智的自然創始者的理念，與實踐理性所懸設的道德創始者相契合。Guyer 著眼於道德目的的實現須具備哪些條件，Bowman 則追究反思如何使人能夠設想這種可能性。《判斷力批判》導論第九節有一段極為簡短的推論，可用來辨析這個差別。只要弄清其中關於同一基底的回指承擔了哪一步推論，就能檢查這一步究竟預設了什麼，是否已經用到上帝存在的懸設。
+
+本文對同一組命題作兩次重構。第一次逐項考察各項命題所依據的理由。第二次引入一條共同的接續原則 \(U_+\)，並分別規定如何在各領域解讀它所涉及的要求。\(U_+\) 是本文為考察康德論證的結構而提出的假設。固定兩次重構所要推出的結論，便可比較兩種證明，也可檢查接受這些結論以後還有哪些事情沒有決定。
+
+所選命題包括理論認識八項、實踐理性與宗教五項、人性與法權三項、判斷力五項。將最高善、人性公式和法權一併納入，可以辨明哪些推論須經過最高善，哪些以普遍立法為前提而另有其據。第三類比另作考察，用來與客觀相繼的論證比較。附錄~\ref{app:claims} 中的 \qid{01} 至 \qid{21} 是命題的識別編號，不表示推論次序。
+
+形式分析借用 Fuenmayor 與 Benzmüller（2019, 1--2）對論證有效性及論證在其他論證中所起作用的區分。替換一項前提後，結論可以保持不變，該論證在整個體系中的作用卻可能隨之改變。本文以 Lean 4 的依值類型表達證明（de Moura and Ullrich 2021）。模型分別給定主體、內容、目的、探究等類型，並解釋其上的謂詞。對固定的主體而言，促進某一目的的義務等謂詞，其規範意義由解釋前提給出。本文沒有預設一套關於義務或先驗必然性的一般演算。證明所檢查的是各項前提在推論中如何運用，以及哪些推論在明確構造的模型中失敗。
+
+\section{統覺的統一與顯象的時間秩序}\label{sec:krv}
+
+康德兩次以房屋為例，所要說明的問題各有不同。在〈先驗演繹〉第 26 節，觀看房屋的人彷彿勾勒出它的形狀。康德藉此說明把握綜合如何符合量的範疇（KrV~B162）。到了第二類比，觀看房屋各部分的先後次序卻無法決定這些部分在時間中的關係（KrV~A189--193/B234--238）。同一知覺在演繹中顯示範疇所賦予的統一，在經驗類比中又顯出由這種統一所能推出的結論有其限度。若要從主體的一種基本活動推出認識的諸原則，就須說明這兩處論證所需的條件有何不同。
+
+\subsection{雜多在一個意識中的統一}
+
+要認識一座實際存在的房屋，房屋必須在直觀中被給予。單憑我用來思維房屋的概念，房屋尚未被給予我。就人類的認識而言，這項要求將對象限定在可能經驗之內，使之受時間形式制約（\qid{01}）。外部顯象直接受空間形式制約，又由於外物的表象也屬於心靈的內在狀態，間接受時間形式制約（\qid{02}）。時空的先驗觀念性為上述判斷劃定了範圍。不能由時空形式對顯象的客觀效力推斷它們也是物自身的規定（\qid{17}，KrV~A23--36/B38--53，A50--51/B74--76，B146--148）。
+
+稱這些表象為“我的”還涉及另一層區分。若將“我思”必須能伴隨我的一切表象這項要求逐一分配給每個表象，我能否在一個意識中聯結它們仍未得到說明。康德訴諸我在諸表象中的意識同一性。要將這種同一性表象給自己，我就必須能把一個表象加到另一個表象上，並意識到它們的綜合（KrV~B131--136）。形式重構將由此提出的直觀統一條件列為實質前提 A2。單憑交換量詞的次序，不能從關於個別表象的命題取得這一條件。
+
+固定主體後，以 \(E(x)\) 表示 \(x\) 是可能經驗的對象，\(F(x)\) 表示對它的把握要求綜合，\(I(x)\) 表示雜多在一個直觀中具有統一，\(A(x)\) 表示這份雜多服從統覺的本源綜合統一。下式前兩步取自第 26 節關於把握綜合及時空作為形式直觀的論述。第三步表達第 17 節提出的條件（KrV~B136--137，B159--161）。
+\[
+ E(x)\xrightarrow{\mathrm{D1}} F(x)
+     \xrightarrow{\mathrm{D2}} I(x)
+     \xrightarrow{\mathrm{A2}} A(x).
+\]
+將雜多帶入統覺的客觀統一，須運用某個判斷機能 \(f\)（D3）。同一機能就其規定直觀雜多的綜合而言，給出相應的範疇 \(\kappa(f)\)（D4，KrV~A79/B104--105，B141--143）。以 \(J\) 表示判斷機能的運用，\(K\) 表示範疇的適用，可得
+\[
+ E(x)\longrightarrow \exists f\,\bigl(J(f,x)\land K(\kappa(f),x)\bigr).
+\]
+對於每個這樣的 \(x\)，較弱的結論 \(\exists c\,K(c,x)\)（\qid{03}）已略去判斷機能與範疇的對應。經驗所必需的形式條件對經驗對象具有先天效力（\qid{18}，KrV~A158/B197），這一原則界定其效力範圍。這兩項命題都未指明某一場合下必須運用因果性範疇。
+
+\subsection{相繼的客觀規定}
+
+觀看一座房屋可以從屋頂看到地基，也可以從地基看到屋頂。一艘船順流而下，就這一次航行而言，船在下游的狀態必定後於它在上游的狀態。兩次把握都依次進行。須解釋的是何以在船的例子中顛倒次序就改變了所表象的事件。
+
+第二類比的 B 版證明回用了第一類比（KrV~B232--233）。時間本身不能被知覺，故要規定變化就須在顯象中找到一個持存的參照。實在者在時間中的持存是實體的圖式。\qid{19} 只重構持存這一點，略去了實體的量不增不減的主張（KrV~A144/B183，A182--184/B224--227）。兩個狀態由此可以歸於同一基底。第二類比的關鍵前提在形式化中記為 \texttt{Time\allowbreak{}Links.\allowbreak{}order}。在客觀規定時間的一般條件下，若同一基底的狀態有確定的相繼次序，先行者之中便須有一條件，後態依規則隨之發生（KrV~A193--195/B238--240）。這項前提給出因果性適用於變化的時間圖式（\qid{04}）。房屋與船的對照顯示次序的差別。從確定次序推至規則，則有賴於康德對次序何以具有客觀性的說明。
+
+反過來說，可以依任一次序把握兩個實體，也不足以證明它們同時存在。第三類比為判斷兩實體在空間中同時存在提出另一項條件，即兩者之間直接或間接的交互作用（KrV~A211--215/B256--262）。這項證明遂有其獨立的前件。
+
+理性要求條件系列的完備性，指引我們從每一個有條件的顯象回溯其條件（\qid{05}，KrV~A307/B364，A508--509/B536--537）。這項要求不能證成一個不受因果律支配的最初事件。第三二律背反的解決區分了同一行動的經驗性規定與可設想的智思根據。將時間規定的效力限於顯象，矛盾便可消解。自由的現實性乃至實在可能性仍未得到證明（KrV~A532--558/B560--586）。對自由的肯定另須有其根據。
+
+\section{意志自律與純粹實踐理性的對象}\label{sec:kpv}
+
+康德在《實踐理性批判》序言中區分了兩類條件。自由是道德法則本身的條件。意志一經道德法則規定便必然指向一個對象，靈魂不朽與上帝存在則是這一對象的條件（KpV, AA~5:4）。在實踐上肯定自由的根據，須從純粹理性規定意志的方式中尋求。這個根據必須能在我們判斷道德行動最終會有何種結果之前確立。
+
+\subsection{理性的事實與普遍立法}
+
+分析論第 5、6 節各從一項假定出發。若僅憑立法形式便能為意志立法，這一意志必定自由。反過來假定意志自由，康德便須指出何者足以必然地規定它。人若因期待某一對象能帶來愉快而採取行動，規定其選擇的便是這種期待。對象能否帶來愉快只能從經驗得知。即便人人的欲求恰好一致，這種一致仍缺少實踐法則所要求的必然性。自由意志獨立於經驗質料的規定，又須能受法則規定。既然法則中除質料之外只有立法形式，就只有這一形式能必然規定自由意志（KpV, AA~5:19--21, 27--29）。
+
+兩個條件句都不能自行確立各自的前件。康德把我們對基本法則的意識稱為理性的事實（KpV, AA~5:30--31）。在本文的重構中，P0 肯定我們意識到這一法則，P1 認為這一意識表明純粹理性本身足以規定意志，P2 則運用第一個條件句。在實踐上肯定自由（\qid{06}）的這一推論，依據的是康德在 AA~5:4 註中所作的區分。自由是道德法則的存在根據（\emph{ratio essendi}），道德法則是自由的認識根據（\emph{ratio cognoscendi}）。只有認識根據指明了此處推論的方向。
+
+合讀第 6 節與第 8 節可知，積極意義的自由在於理性為自身立法。意志自律要求準則同時能作為普遍立法的原則（\qid{07}，KpV, AA~5:30, 33）。《道德形而上學奠基》則從因果性的概念說明自律。自由的因果性獨立於外來原因的規定，卻仍須遵循法則（GMS, AA~4:446--447）。形式證明容許採用其中任一論證。兩者都預設了對意志如何受法則規定的理解。僅憑主體活動的統一，尚無從確定這種規定的性質。
+
+\subsection{最高善、宗教與法權}
+
+辯證論把德性視為配享幸福的條件，故稱之為至上之善。一個可能世界中的完滿之善還包含與德性相稱的幸福（KpV, AA~5:110）。人的行動總涉及目的。康德認為道德法則要求人促進由德性與幸福共同構成的最高善（\qid{11}）。G1 表達了這一步增加的前提。康德自己把以最高善為終極目的的要求稱為綜合命題。義務的約束力原本不依賴行動的效果，這一命題卻為義務增添了一項結果（RGV, AA~6:5--7，尤見始於 6:6 的註）。
+
+在《實踐理性批判》AA~5:125，康德寫到我們應當力求促進最高善時，在括號中補上一個判斷，認為最高善本身必定可能。一個人可以在每個階段都使某項事業有所進展，整項事業卻始終無法完成。從應當做某事推至能夠做某事，直接涉及的只是促進最高善的行動。G2 把實踐上對可能性的預設推及這一行動的對象。康德作此推論的理由見於實踐理性的二律背反。若德性與幸福之間不可能有必然的聯繫，則要求促進最高善的法則本身也將是錯誤的。此論證有賴於道德法則與其必然對象之間不可分離的關係（KpV, AA~5:113--115）。
+
+這一對象的兩項條件分別引出兩項懸設（\qid{12}）。意志要向著與法則完全相合的目標無限進展，同一人格就必須無限延續。為了設想幸福依德性的程度而分配，康德則懸設一位具有知性與意志的自然創始者（KpV, AA~5:122--126）。在這兩項論證中，\qid{21} 只用到後一項。依 G8，上帝存在的懸設使我們能將那些已由自律取得約束力的義務理解為神的命令（KpV, AA~5:129）。
+
+《奠基》明言，其他理性存在者也都依據對我有效的同一理性根據，把自己的存在表象為目的自身。康德把這一命題列為懸設（GMS, AA~4:428--429）。每個人都把自己當作目的，並不排除每個人都只把自己當作目的。H2 規定，每一立法者在對待任何他人時都受這一共同根據約束。再依 H3，我便有義務始終同時把他人身上的人性當作目的（\qid{08}）。
+
+《法權論》所考察的則是各人的選擇如何在外在關係中依普遍法則並存。一項行為妨礙了依普遍法則並存的自由，強制就其制止這一妨礙而言便合乎法權（\qid{09}）。在交往不可避免而又缺少有權作出約束性裁決的公共裁判者時，各人有義務共同進入公民狀態（\qid{10}，MS, AA~6:230--231, 307, 312）。這兩項法權論證都無須採用 \qid{12} 的兩項懸設。它們規定了行動者之間的關係。至於我們如何能將自然思為容許自由法則所要求的目的在其中實現，則有待判斷力的批判加以說明。
+
+\section{判斷力的自身立法與從自然到自由的過渡}\label{sec:ku}
+
+自由法則所規定的目的應當在感性世界中實現。這項要求涉及我們必須能以何種方式設想自然。至於一條評判自然的原則何以能與自由發生關係，困難恰好出在《判斷力批判》導論第九節的一句話。康德說，判斷力預設終極目的在自然中得以實現的條件時，並未顧及實踐（\emph{ohne Rücksicht auf das Praktische}，KU, AA~5:196）。要說明判斷力的原則如何使過渡成為可能，便須先在實踐要求之外找到它的根據。
+
+\subsection{自然之普遍法則的特殊化}
+
+第二類比要求一切變化都遵循因果相繼的規則。要解釋我們觀察到的種種結果，究竟需要區分多少種因果作用，第二類比並無規定。康德設想，各種結果所遵循的規律可能如此歧異，以致能解釋一類現象的原則對理解另一類現象毫無幫助（KU, AA~5:185）。在這種情況下，每一事件都可以完全由規律所規定，規律之間的秩序卻仍超出我們的理解能力。
+
+當所給予的只有特殊者時，反思判斷力須尋找能涵攝它的普遍者（KU, AA~5:179--180）。就經驗規律的探究 $\ell$ 而言，這意味著要為不同的規律尋求共同的上位原則（J1）。要從事這種探究，就須預設自然在其普遍法則的特殊化中容許一種我們的知性能把握的秩序（J2）。\qid{13} 的結論所說的是探究者的這項預設。一次成功的分類可以印證我們對秩序的預期，著手尋找分類的根據時卻已預用了這項預期。判斷力在這裡為自己的反思立法，康德稱之為自身立法（\emph{Heautonomie}）。自然有哪些特殊規律仍有待發現（KU, AA~5:185--186）。
+
+合目的性的其他用法可以顯出這一推論的限度。在純粹鑑賞判斷中，認識的普遍可傳達性使我們有根據預設諸認識能力之間的協調為人人所共有。要對某一個案要求普遍贊同，還須把該個案正確地涵攝在評判所共有的主觀條件之下（\qid{14}，KU, AA~5:238--239, 290--291）。形式重構把正確涵攝列入對純粹個案的解釋，沒有另設謂詞檢驗這一步。論及美的藝術時，康德考察的是製作規則的來源。既然無從依確定概念給出保證作品美的製作程序，他便把規則的來源歸於藝術家的自然稟賦，即天才（\qid{20}，KU, AA~5:306--308）。有機體又提出另一個問題。鐘錶的一個齒輪能帶動另一個齒輪，卻不能製造它。有機體各部分的形式取決於整體，各部分又相互產生。第二項條件對於將這種產物評判為自然目的具有決定意義（\qid{15}，KU, AA~5:373--376）。過渡的證明並未援引這三項論證。從某一生物應被評判為自然目的，推不出自然容許自由行動者實現道德法則所要求的目的。
+
+\subsection{超感性基底的可規定性與實踐規定}
+
+康德在導論第九節說，理性所規定的“正是同一個”（\emph{eben demselben}）基底，即判斷力賦予可規定性的那個超感性基底（KU, AA~5:196）。把兩句話分開，便能看出這一回指在論證中的作用。“有某物可由理智能力規定”與“有某物受到理性的實踐規定”可以同時為真，兩個“某物”卻可以各有所指。形式重構在一次探究中始終使用 $b=\mathrm{base}(\ell)$，藉此保持指稱的同一。
+
+實踐方面的論證只取用 \qid{07} 中普遍立法的要求。以 $\mathrm{Aim}(e)$ 表示 $e$ 是自由法則所規定的目的。結合這一前提與普遍立法的要求，依 M1 可得實現 $e$ 的義務。依 M2，我們必須能把自然的合規律性設想為與 $e$ 的實現相容（KU, AA~5:175--176）。在理論方面，知性對 $b$ 未作規定。證明將知性的這一限制列為獨立前提 \texttt{limit}。由此限制與 \qid{13} 所得的預設，依 \texttt{open\allowbreak{}To} 可得 $b$ 的可規定性。\texttt{same} 再把這項可規定性與實踐上對相容性的要求聯繫起來，由二者推出理性就 $e$ 而對 $b$ 作出的實踐規定。最後，\texttt{link} 以同一基底的可規定性與實踐規定為據，推出兩種思維方式之間過渡的可能性（\qid{16}）。
+\[
+  \forall \ell\,\forall e\,\bigl[(R(\ell)\land \mathrm{Aim}(e))
+      \to \mathrm{Pass}(\ell,e)\bigr].
+\]
+
+這項論證在每一次反思 $R(\ell)$ 之內固定了所指。所有探究是否都指向數目上同一的基底，證明並未裁定。結論的形式還帶出另一項區別。$\mathrm{Pass}(\ell,e)$ 表達兩種思維方式之間可以過渡。要斷定認識、行動與反思三方面的要求能在同一狀態下得到滿足，還須另行論證。
+
+\section{主體活動的共同原則}\label{sec:model}
+\subsection{直接推導與接續原則}
+以 \(\Gamma_T,\Gamma_P,\Gamma_S,\Gamma_J\) 分別記理論、實踐、補論與判斷力的前提組。第三組涉及人性與法權。用 \(\Gamma\) 表示四組前提的合取，\(Q\) 表示二十一項命題的合取。直接推導所得為
+\begin{equation}\label{eq:direct}
+  \Gamma_T,\Gamma_P,\Gamma_S,\Gamma_J\ \vdash\ Q
+  \qquad Q=\bigwedge_{i=1}^{21} Q_i .
+\end{equation}
+\qid{16} 的證明用到 \qid{07}、\qid{13} 及過渡的前提，沒有用到 \qid{12}。這一點有助於確定 Bowman 的解釋對本文有何意義。兩種自然創始者理念之間的契合，或可為 \texttt{same} 這樣的前提提供理由。本文在這一步獨立給出該前提。因此可以指明神學論證可能在何處介入，尚不能由此斷言康德最終可以免去這項論證。
+
+第二種重構從三條論證共有的一種要求出發。主體須能將新的表象納入已經取得的統一。若選擇的原則有賴某一動機，撤去這個動機就會使該原則喪失無條件有效的資格。尋求經驗規律的原則則須在具體分類受到修訂時仍然適用。這三種活動各有所須保存的東西。為了考察單憑保存的形式能夠推出什麼，設 \(G\) 為非空的考察狀態類型，\(I\) 為要求的類型，\(C(g,i)\) 表示狀態 \(g\) 滿足要求 \(i\)。接續原則寫作
+\begin{equation}\label{eq:ext}
+ U_+(C)\ \equiv\ \forall g\,\forall i\,\exists h\,
+ \bigl[C(h,i)\land\forall j\,(C(g,j)\to C(h,j))\bigr].
+\end{equation}
+後繼狀態可以隨原有狀態與新要求而異。公式沒有給出判定某項要求是否屬於 \(I\) 的準則。採納某一目的的義務，以及把自然設想為與這一目的之實現相容的可能性，都無法僅憑量詞的實例化取得。
+
+\begin{prop}[操作表示]\label{prop:repr}
+\(U_+(C)\) 成立，當且僅當存在一族操作 \(u_i:G\to G\)，對一切 \(g,i,j\) 滿足
+\begin{equation}\label{eq:repr}
+ \begin{aligned}
+ C(g,i)&\ \longleftrightarrow\ u_i(g)=g,\\
+ u_i(u_i(g))&=u_i(g),\\
+ u_j(g)=g&\ \Longrightarrow\ u_j(u_i(g))=u_i(g).
+ \end{aligned}
+\end{equation}
+\end{prop}
+\begin{proof}
+若 \(C(g,i)\) 已成立，令 \(u_i(g)=g\)。否則取式~\eqref{eq:ext} 中的 \(h\) 作為輸出。由於 \(h\) 滿足 \(i\)，必有 \(h\ne g\)。故 \(u_i\) 的不動點恰為滿足 \(i\) 的狀態。每次操作的輸出都是這樣的不動點，且已滿足的任一要求 \(j\) 在操作後依舊成立。選取整族操作時使用了古典選擇原理。反之，由冪等性和保持條件，令 \(h=u_i(g)\) 即可滿足式~\eqref{eq:ext}（\texttt{Origin.\allowbreak{}realization}）。
+\end{proof}
+這裡量化的是操作族的存在。能找到一套保留既有不動點的操作，尚不能保證某一套另外指定的操作也能做到。接續原則也沒有要求完成無窮多項任務。以自然數為狀態和要求，規定 \(C(g,i)\) 當且僅當 \(i\leq g\)。取 \(\max(g,i)\) 即可接續，但沒有一個自然數能同時滿足全部要求。
+
+\subsection{有限項要求的共同滿足}
+給定操作 \(u\) 和初始狀態，規定 \(C_u(g,i)\) 當且僅當 \(u_i(g)=g\)。對內容 \(x\) 和探究 \(\ell\)，令 \(L=L(x,\ell)\) 包含一列非空的有限表象索引、兩項反思要求和兩項實踐要求。將式~\eqref{eq:ext} 中的 \(i\) 與 \(j\) 都限於 \(L\)，所得條件記作 \(\operatorname{Loc}_L(C_u)\)。後繼狀態仍由存在量詞約束。這一局部條件並未指定必須由既定的 \(u_i\) 本身產生後繼狀態。
+
+以 \(\Delta\) 表示 \texttt{Kant\allowbreak{}Tree.\allowbreak{}Context} 所列的解釋前提。對於在一個直觀中具有統一的雜多，若同一狀態是各項表象操作的不動點，理論方面的前提允許我們將這份雜多歸於統覺的統一。兩項實踐檢驗分別排除對質料與外來命令的依賴。根據所列的窮盡劃分，餘下的規定根據是立法形式，結合自由的前提便可推至自律。兩項反思檢驗分別排除從已完成的探究借取規則，以及向自然指定一條確定的規律。餘下的選項使判斷力取得僅適用於自身運用的規則。時間規定、自由、過渡與各支論證的前提仍然保留，尤其仍須以理性的事實為前提。
+
+以 \(\Sigma(x,\ell,e)\) 略記 \texttt{Shared\allowbreak{}Pass}。它要求存在同一狀態 \(y\)，使 \(L\) 中各項都得到滿足，立法形式以及反思的兩項積極條件也在此成立。其餘合取項記錄統覺、判斷機能及其相應範疇、自律、普遍立法、合目的性的預設、關於 \(b\) 的三項規定及就目的 \(e\) 所作的過渡。這些合取項仍以原來的主體和探究為所指。尤其要區分考察狀態 \(y\) 和超感性基底 \(b\)，二者在形式語言中屬於不同類型。
+
+\begin{prop}[已給定的解釋]\label{prop:loc}
+在 \(\Delta\)、\(E(x)\)、\(R(\ell)\) 與 \(\mathrm{Aim}(e)\) 成立的條件下，有
+\begin{equation}\label{eq:local}
+ \operatorname{Loc}_L(C_u)\ \longleftrightarrow\
+ \bigl(\exists y\,\forall i\in L\quad u_i(y)=y\bigr)
+ \ \longleftrightarrow\ \Sigma(x,\ell,e).
+\end{equation}
+\end{prop}
+\begin{proof}
+從初始狀態出發，按序接續。對已處理的項數作歸納，先前各項均屬於 \(L\)，故新增一項時仍滿足所有先前各項。反之，若有一個狀態滿足全部要求，無論從何種狀態開始、選取何項要求，都可用它作為後繼狀態。第一個等價式得證。再將 \(\Delta\) 中的三組解釋用於同一個狀態。由實踐與反思的結論，結合第~\ref{sec:ku} 節的過渡前提，取得其餘合取項。反向只須取出原有的共同狀態（\texttt{Article.\allowbreak{}local\allowbreak{}Iff\allowbreak{}Shared\allowbreak{}Pass}）。
+\end{proof}
+對一項給定的有限探究而言，局部接續已經具有與共同滿足同等的存在要求。若能獨立給出各種操作，再證明它們保持已滿足的要求，便能多說明一件事，即共同狀態如何由這些操作取得。單憑可以選取某個後繼狀態，這一點尚未決定。
+
+\subsection{共同原則的推導範圍}
+以上兩項結果可以合成一項有條件的推導。以 \(\mathcal R(C)\) 表示 \texttt{Reading} 所列的解釋條件。它們在尚未選取任何操作之前，直接用 \(C\) 表達。例如，理論方面的條件把各項表象要求的共同滿足先聯繫於統一，再由統一引向綜合。對於在一個直觀中具有統一的雜多，又以這樣的綜合作為足以歸於統覺的條件。接續原則與康德概念之間的這幾步聯繫，遂可各自接受檢查。
+
+令 \(H(x,\ell,e)\) 略記命題~\ref{prop:loc} 的三項個案前提，\(T_3\) 表示第三類比，\(\mathcal D(u,C)\) 表示式~\eqref{eq:repr} 的三個條件。給定初始狀態後，\texttt{Origin.\allowbreak{}from\allowbreak{}Original} 的結論為
+\begin{equation}\label{eq:positive}
+\begin{aligned}
+ U_+(C),\,\mathcal R(C)\ \vdash\ & Q\land T_3\land\exists u\,\bigl[\mathcal D(u,C)\\
+ &{}\land\forall x,\ell,e\,\bigl(H(x,\ell,e)\to\Sigma_u(x,\ell,e)\bigr)\bigr].
+\end{aligned}
+\end{equation}
+由命題~\ref{prop:repr} 選出一族操作。利用滿足關係與不動點之間的等價，將各項解釋條件轉寫為這族操作的 \(\Delta\)。由保持條件可使三組操作分別完成，推出 \(Q\) 和 \(T_3\)，也可為每一列有限要求取得一個共同不動點。再由命題~\ref{prop:loc} 得共同滿足的結論。整族操作只選取一次，滿足 \(\Sigma_u\) 的狀態則可以隨個案改變。量詞的這一次序說明了同一條原則可以如何貫穿三組論證，而各組前提的內容仍須分別給出。
+
+\section{兩個反模型與單一狀態的擴充}\label{sec:sep}
+將原有解釋與加入活動所作的擴充分開，便可以分別檢查三種主張。首先考察單憑接續的形式能推出什麼。其次固定操作，檢查能否從各分支的結論反推出共同狀態。最後容許操作及其解釋隨模型選定。
+
+\begin{prop}[不含解釋前提的接續原則]\label{prop:bare}
+存在一個滿足 \(U_+(C)\) 的模型，其中 \qid{01} 至 \qid{21} 逐項為假。
+\end{prop}
+\begin{proof}
+取六個布林座標，三組各佔兩個。各操作將相應座標置為一，其餘座標不變。以不動點解釋滿足關係，即符合命題~\ref{prop:repr} 的條件。另將各條件句的相關前件解釋為真，包括有經驗對象、發生變化、從事反思及有法則所規定的目的。將相應的結論謂詞解釋為假，並令自由與自律為假。於是經驗對象不適用任何範疇，反思也不預設合目的性。\texttt{Cuts.\allowbreak{}empty\allowbreak{}Interpretation} 給出逐項賦值，\texttt{Article.\allowbreak{}extension\allowbreak{}Without\allowbreak{}Targets} 證明各命題均不成立。
+\end{proof}
+這個反模型有意撤去聯繫滿足關係與哲學語彙的前提。它說明必須列出這些前提，並未檢驗各項前提的真偽。第二個反模型保留這些聯繫，考察三方面各自成立時，能否要求同一狀態兼顧三者。
+
+\begin{prop}[分別滿足]\label{prop:sep}
+存在一個滿足 \(\Delta\)、\(Q\)、第三類比及命題~\ref{prop:loc} 中三項個案前提的系統。各組要求分別執行時都能滿足，\(\Sigma(x,\ell,e)\) 卻不成立。
+\end{prop}
+\begin{proof}
+取 \(G=\{0,1\}\)，初始狀態為 \(0\)。兩項表象操作恆取 \(0\)，兩項實踐操作恆取 \(1\)，兩項反思操作保持輸入不變。三組分別執行後各自滿足組內要求。立法形式在 \(1\) 成立，反思的積極條件在兩個狀態均成立。其餘前提見 \texttt{Alternatives.\allowbreak{}sep\allowbreak{}Context}。由分別執行的結果可得 \(Q\)，其中包括 \qid{16}。若有共同不動點，它須同時等於 \(0\) 與 \(1\)（\texttt{Alternatives.\allowbreak{}genuine\allowbreak{}Separation}）。
+\end{proof}
+失敗之處在於量詞的換位。用 \(B_k(y)\) 表示狀態 \(y\) 滿足第 \(k\) 組的要求。此時 \(\forall k\,\exists y\,B_k(y)\) 為真，\(\exists y\,\forall k\,B_k(y)\) 卻為假。在這個反模型中，探究與道德目的關乎同一基底的命題仍然成立。落空的是一項較強的要求，即既定的各項操作能夠共同保持某一結果。
+
+\begin{prop}[自由選取的擴充]\label{prop:exp}
+每個滿足 \(\Gamma\) 的解釋，都可在保留原有解釋的條件下，擴充一個只有單一元素的狀態類型，使 \(U_+\) 與 \texttt{Reading} 所列的解釋前提成立。
+\end{prop}
+\begin{proof}
+取 \(G=\{*\}\)，並令所有 \(C(*,i)\) 成立。每項內容只有一個表象索引 \(0\)。將輔助語彙中的統一和綜合都解釋為統覺本身，所需的蘊涵即由 A2 給出。令質料根據、外來根據、借用規則和指定規律均為假，立法形式、自身立法與限於自身運用均為真。實踐方面的解釋採用自律的直接證明，反思方面使用 J2。其餘前提取自 \(\Gamma\)（\texttt{Article.\allowbreak{}singleton\allowbreak{}Expansion}）。
+\end{proof}
+這項構造刻意略去了綜合的過程。它用實踐論證的結論來解釋新增的語彙。若再從這項擴充回推自律的獨立根據，論證就會循環。結合 \texttt{Origin.\allowbreak{}from\allowbreak{}Original}，可以得到一項擴充，令每個符合前件的個案都具有共同狀態。命題~\ref{prop:sep} 依然成立，因為該命題先指定了操作，然後才考察共同狀態是否存在。
+
+\texttt{Cuts} 中的有限模型還可以顯示這一差別。保留三對座標，令選中那一對的第二項操作抹去第一項所作的標記。在這一族解釋中，若單獨撤去理論方面的保持，成立的命題由二十一項減為十八項。單獨撤去實踐或反思方面的保持，則分別餘下十五項和十九項。若同時撤去實踐和反思兩方面的保持，尚餘十四項，因為過渡同時依賴兩者。這些數字只刻畫指定的解釋，無從斷定同一結論沒有其他證法。
+
+\section{三大批判的系統統一}\label{sec:end}
+在 AA~5:196，從可規定性轉入實踐規定時，康德對同一基底的回指要求我們保持同一個所指。這項同一性判斷並未涉及探究所處的狀態。第二個反模型保留了這一同一性，也顯出對主體活動的額外要求會在何處進入。若要以單一活動說明過渡，就須證明保存表象雜多的操作也能保存意志的充分規定根據，以及反思所能正當採用的規則。
+
+單一狀態的擴充顯示了另一方向的困難。若對操作的解釋不加限制，哲學論證完成後總可以事後賦予它一種統一。三大批判各自的論證提示了如何限制這種任意性。改變觀看房屋的次序，所表象的對象可以保持同一。若一個根據有賴行動所帶來的預期愉快，它就不能成為無條件義務的根據。修訂一項分類時，人仍可保留自然容許系統探究的預設。三個例子容許改變的東西各不相同，須在改變中保存的也各有其據。
+
+接續原則為結合已經分別解釋的要求提供了精確條件。至於客觀效力、實踐約束力及反思準則之間的差別，這條原則本身無法生成。康德的建築術在此仍有其解釋力。各部分與整體目的的關係，說明了自然與自由兩種立法的關聯為何需要一部判斷力的批判。若要由同一主體活動原則推出這個體系，還須說明何以在這些位置上恰好需要這幾種不同的效力。
+
+\clearpage
+\appendix
+\section{二十一項命題及其形式證明}\label{app:claims}
+\begingroup\small
+\noindent 固定主體後，式中自由個體變量均在各自類型內取全稱閉包。末欄為 \texttt{Critiques} 命名空間中的定理。同名表示由同一合取式證明取得。\par
+\medskip
+\begingroup
+\fontsize{9.6}{13.2}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.31}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+編號 & 命題 & 公式 & Lean 4\\
+\midrule
+\hypertarget{q01}{Q01} & 認識的感性條件 & \(\mathrm{Know}(x)\to \mathrm{Think}(x)\land E(x)\land \mathrm{Time}(x)\) & \texttt{aesthetic}\\
+\hypertarget{q02}{Q02} & 外部顯象的時空形式 & \(\mathrm{Out}(x)\to \mathrm{Time}(x)\land \mathrm{Sp}(x)\) & \texttt{aesthetic}\\
+\hypertarget{q17}{Q17} & 時空的先驗觀念性 & \(\mathrm{ST}(z)\to \mathrm{Limit}(z)\) & \texttt{aesthetic}\\
+\hypertarget{q03}{Q03} & 範疇的客觀效力 & \(E(x)\to\exists c\,K(c,x)\) & \texttt{category}\\
+\hypertarget{q18}{Q18} & 經驗條件的先天效力 & \(\mathrm{Need}(p)\to \mathrm{Valid}(p)\) & \texttt{objective\allowbreak{}Validity}\\
+\hypertarget{q19}{Q19} & 實體的持存 & \(\mathrm{Ch}(x)\to \mathrm{Sub}(x)\) & \texttt{persistence}\\
+\hypertarget{q04}{Q04} & 因果律與客觀相繼 & \(\mathrm{Ch}(x)\to \mathrm{Caus}(x)\) & \texttt{succession}\\
+\hypertarget{q05}{Q05} & 條件系列的回溯 & \(\mathrm{Cond}(b)\to \mathrm{Next}(b)\) & \texttt{regress}\\
+\midrule
+\hypertarget{q06}{Q06} & 自由的實踐實在性 & \(\mathrm{Free}\) & \texttt{freedom}\\
+\hypertarget{q07}{Q07} & 自律與普遍立法 & \(\mathrm{Aut}\land \mathrm{Test}\) & \texttt{autonomy\allowbreak{}Kp\allowbreak{}V}\\
+\hypertarget{q11}{Q11} & 促進最高善的義務 & \(\mathrm{Fin}\to \mathrm{Duty}\) & \texttt{highest\allowbreak{}Good}\\
+\hypertarget{q12}{Q12} & 靈魂不朽與上帝存在 & \(\mathrm{Fin}\to \mathrm{Imm}\land \mathrm{God}\) & \texttt{postulates}\\
+\hypertarget{q21}{Q21} & 義務作為神的命令 & \(\mathrm{Fin}\to \mathrm{Divine}\) & \texttt{religion}\\
+\midrule
+\hypertarget{q08}{Q08} & 人性作為目的自身 & \(\mathrm{Other}(y)\to \mathrm{Respect}(y)\) & \texttt{humanity}\\
+\hypertarget{q09}{Q09} & 法權與強制權能 & \(\mathrm{Resist}(a)\to \mathrm{Right}(a)\) & \texttt{right}\\
+\hypertarget{q10}{Q10} & 進入公民狀態的義務 & \(\mathrm{Priv}(v)\to \mathrm{Civil}(v)\) & \texttt{right}\\
+\midrule
+\hypertarget{q13}{Q13} & 自然的形式合目的性 & \(R(\ell)\to Z(\ell)\) & \texttt{purposiveness}\\
+\hypertarget{q14}{Q14} & 鑑賞判斷的普遍效力 & \(\mathrm{Taste}(t)\land \mathrm{Comm}\to \mathrm{Claim}(t)\) & \texttt{taste}\\
+\hypertarget{q20}{Q20} & 天才與美的藝術 & \(\mathrm{Art}(h)\to \mathrm{Genius}(h)\) & \texttt{genius}\\
+\hypertarget{q15}{Q15} & 有機體與自然目的 & \(\mathrm{Org}(o)\to \mathrm{End}(o)\) & \texttt{natural\allowbreak{}End}\\
+\hypertarget{q16}{Q16} & 從自然到自由的過渡 & \(R(\ell)\land \mathrm{Aim}(e)\to \mathrm{Pass}(\ell,e)\) & \texttt{transition}\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\medskip
+\noindent \(\mathrm{ST}\) 表示人的時空直觀形式，\(\mathrm{Limit}\) 表示其效力限於顯象，\(\mathrm{Next}\) 表示應繼續回溯，\(\mathrm{Resist}\) 表示阻止對外在自由的妨礙。\(\mathrm{Fin}\) 表示有關依目的行動的有限主體的前提。\(\mathrm{Imm}\) 與 \(\mathrm{God}\) 表示兩項實踐懸設。\(\mathrm{Comm}\) 表示認識的普遍可傳達性。依 GMS 證明 \qid{07} 的另一條路徑是 \texttt{autonomy}。第三類比另見 \texttt{simultaneity}。
+\par\endgroup
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{原典與參考文獻}
+\section*{原典與參考文獻}
+\begingroup\small
+\subsection*{康德著作}
+\noindent《純粹理性批判》按 1781 年 A 版及 1787 年 B 版頁碼引註。其他著作按《康德全集》學院版（AA）的卷次和頁碼引註。德文短語的中譯由本文給出。
+
+\medskip
+\entry{Kant, Immanuel. 1900--. \emph{Gesammelte Schriften}. Herausgegeben von der Königlich Preußischen Akademie der Wissenschaften und ihren Nachfolgern. Berlin. \href{https://www.korpora.org/Kant/}{\emph{Bonner Kant-Korpus}}.}
+\begingroup\small
+\work{KrV}{Kritik der reinen Vernunft}%
+\work{GMS}{Grundlegung zur Metaphysik der Sitten}%
+\work{KpV}{Kritik der praktischen Vernunft}%
+\work{KU}{Kritik der Urteilskraft}%
+\work{RGV}{Die Religion innerhalb der Grenzen der bloßen Vernunft}%
+\work{MS}{Die Metaphysik der Sitten}
+\endgroup
+\subsection*{研究文獻}
+\entry{Bowman, Caroline. 2021. \href{https://www.carolinebowman.org/wp-content/uploads/2022/07/Purposiveness-the-Idea-of-God-and-the-Transition-from-Nature-to-Freedom-in-the-Critique-of-Judgment.pdf}{“Purposiveness, the Idea of God, and the Transition from Nature to Freedom in the \emph{Critique of Judgment}.”} In \emph{The Court of Reason: Proceedings of the 13th International Kant Congress}, edited by Beatrix Himmelmann and Camilla Serck-Hanssen, 931--940. Berlin and Boston: De Gruyter.}
+\entry{de Moura, Leonardo, and Sebastian Ullrich. 2021. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{“The Lean 4 Theorem Prover and Programming Language.”} In \emph{Automated Deduction---CADE 28}, edited by André Platzer and Geoff Sutcliffe, 625--635. Cham: Springer.}
+\entry{Fuenmayor, David, and Christoph Benzmüller. 2019. “A Computational-Hermeneutic Approach for Conceptual Explicitation.” \href{https://arxiv.org/abs/1906.06582}{arXiv:1906.06582}.}
+\entry{Guyer, Paul. 2000. \href{https://doi.org/10.1017/CBO9780511527265.002}{“The Unity of Nature and Freedom: Kant's Conception of the System of Philosophy.”} In \emph{The Reception of Kant's Critical Philosophy: Fichte, Schelling, and Hegel}, edited by Sally Sedgwick, 19--53. Cambridge: Cambridge University Press.}
+\subsection*{形式證明與研究材料}
+\setlength{\rightskip}{0pt plus 2em}\noindent 本文的直接推導見 \texttt{Critiques.\allowbreak{}all21}。操作表示與固定解釋下的等價式分別對應 \texttt{Origin.\allowbreak{}realization} 及 \texttt{Article.\allowbreak{}local\allowbreak{}Iff\allowbreak{}Shared\allowbreak{}Pass}。兩個反模型及擴充的證明依次為 \texttt{Article.\allowbreak{}extension\allowbreak{}Without\allowbreak{}Targets}、\texttt{Alternatives.\allowbreak{}genuine\allowbreak{}Separation}、\texttt{Article.\allowbreak{}singleton\allowbreak{}Expansion}。附隨工程的 \texttt{Proof\allowbreak{}Index.\allowbreak{}csv} 列出逐項前提，\texttt{Formulas.\allowbreak{}csv} 列出類型與公式。以 Lean 4.8.0 檢查的 217 條定理包括中間引理、替代推導及反模型。定理的參數保留所採用的哲學前提。
+\par\endgroup
+
+\end{document}

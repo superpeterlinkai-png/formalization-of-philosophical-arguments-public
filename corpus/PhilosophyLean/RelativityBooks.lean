@@ -1,0 +1,6902 @@
+/-!
+# 两种关系的形式化重建
+
+J. David Velleman, Foundations for Moral Relativism, 2nd expanded ed., 2015,
+DOI 10.11647/OBP.0086。Brian Weatherson, Knowledge: A Human Interest Story,
+2024, DOI 10.11647/OBP.0425。下列页码用书页，PDF 序号依次加 13、9。
+两书共享的是研究方法上的问题：什么随处境改变，什么仍可比较。
+两个命名空间互相独立。有限模型中的约定、作者的主张及检验结果分别标明。
+-/
+namespace PhilosophyLean.Velleman
+
+/-! ## I. Introduction, pp. 1–4
+每个共同体有自己的行动类型。比较双方靠对译关系，不预设一套共同的可选行动。
+一次正面冲突要求同一对备选项在两边都可用，且对同一选择作相反判断。
+这里取二选一的特例，正面冲突与共用论题是两个不同层次。 -/
+
+structure Frame (A : Type) where
+  available : A → Prop
+  prefer : A → A → Prop
+
+variable {A B S : Type}
+
+def MatchChoice (f : Frame A) (g : Frame B) (link : A → B → Prop)
+    (a b : A) (x y : B) : Prop :=
+  a ≠ b ∧ x ≠ y ∧ f.available a ∧ f.available b ∧
+  g.available x ∧ g.available y ∧ link a x ∧ link b y
+
+def Clash (f : Frame A) (g : Frame B) (link : A → B → Prop) : Prop :=
+  ∃ a b x y, MatchChoice f g link a b x y ∧ f.prefer a b ∧ g.prefer y x
+
+theorem no_common_choice (f : Frame A) (g : Frame B) (link : A → B → Prop)
+    (h : ∀ a b x y, ¬ MatchChoice f g link a b x y) : ¬ Clash f g link := by
+  rintro ⟨a,b,x,y,matchAB,_⟩
+  exact h a b x y matchAB
+
+/-! ## II. Virtual Selves, pp. 19–21
+表现的连贯性与根据对方的理解调整下一步可以分开。模型只观察一次反馈。
+同一消息在两种读法下要求不同的后续回应，固定输出的程序无法同时合格。
+此项行为检验没有给程序或化身归属人格。 -/
+
+def Tracks {Reading Reply : Type} (required actual : Reading → Reply) : Prop :=
+  ∀ r, actual r = required r
+
+theorem rigid_reply_fails {Reading Reply : Type} (required : Reading → Reply)
+    {u v : Reading} (different : required u ≠ required v) :
+    Tracks required required ∧ ∀ m, ¬ Tracks required (fun _ => m) := by
+  refine ⟨fun _ => rfl, ?_⟩
+  intro m follows
+  exact different ((follows u).symm.trans (follows v))
+
+/-! ## III. Morality Here and There, pp. 33–36, 42–43, 47–51
+以行动者能按自己的构想把行为组织成可被同伴解读的行动为理想条件。
+这里取成功沟通，不把成功列为每次行动的必要条件。 -/
+
+structure Schema (A S : Type) where
+  perform : A → S
+  interpret : S → A
+
+def Coordinated (s : Schema A S) : Prop :=
+  Tracks (fun a => a) (fun a => s.interpret (s.perform a))
+
+theorem public_distinctions (s : Schema A S) (h : Coordinated s)
+    {a b : A} (diff : a ≠ b) : s.perform a ≠ s.perform b := by
+  intro same
+  exact diff ((h a).symm.trans ((congrArg s.interpret same).trans (h b)))
+
+/-- III.1 与 III.2 的四种理想化标准。标签对应作者的解读，
+    不能用作对某一族群全体成员的分类。 -/
+inductive Standard where
+  | autonomy | role | mean | ceremony
+  deriving DecidableEq
+
+/-- 假设同一项一阶活动有多种做法。以下四项评价可以交叠。 -/
+structure Performance where
+  proposesLaw : Bool
+  playsRole : Bool
+  measured : Bool
+  pleasingForm : Bool
+
+def meets : Standard → Performance → Prop
+  | .autonomy, x => x.proposesLaw = true
+  | .role, x => x.playsRole = true
+  | .mean, x => x.measured = true
+  | .ceremony, x => x.pleasingForm = true
+
+/-- 计划把哪些结果当作成功。二阶目标约束计划，容许实际执行失败。 -/
+def aimsAt (plan : Performance → Prop) (s : Standard) :=
+  (∃ x, plan x) ∧ ∀ x, plan x → meets s x
+
+def idealPlan (s : Standard) : Performance → Prop := meets s
+
+theorem standard_in_plan (s t : Standard) :
+    aimsAt (idealPlan s) t ↔ ∀ x, meets s x → meets t x := by
+  constructor
+  · exact fun h => h.2
+  · intro h
+    refine ⟨⟨⟨true,true,true,true⟩,?_⟩,h⟩
+    cases s <;> rfl
+
+/-- 人人追求某种行动者标准，无法固定所有人都在追求的具体标准。
+    反例允许个别表现同时符合四种标准，避免把分歧预先写成互斥。 -/
+theorem shared_aim_distinct_specs :
+    (∀ s, ∃ t, aimsAt (idealPlan s) t) ∧
+    ¬ (∃ t, ∀ s, aimsAt (idealPlan s) t) ∧
+    (∃ x, ∀ s, meets s x) ∧
+    ¬ aimsAt (idealPlan .role) .autonomy ∧
+    ¬ aimsAt (idealPlan .ceremony) .mean := by
+  have role : ¬ aimsAt (idealPlan .role) .autonomy :=
+    fun h => Bool.noConfusion (h.2 ⟨false,true,false,false⟩ rfl)
+  have ceremony : ¬ aimsAt (idealPlan .ceremony) .mean :=
+    fun h => Bool.noConfusion (h.2 ⟨false,false,false,true⟩ rfl)
+  refine ⟨fun s => ⟨s,(standard_in_plan s s).mpr (fun _ h => h)⟩, ?_,
+    ⟨⟨true,true,true,true⟩,?_⟩,role,ceremony⟩
+  · rintro ⟨t,h⟩
+    cases t with
+    | autonomy => exact role (h .role)
+    | mean => exact ceremony (h .ceremony)
+    | role => exact Bool.noConfusion ((h .mean).2 ⟨false,false,true,false⟩ rfl)
+    | ceremony => exact Bool.noConfusion ((h .mean).2 ⟨false,false,true,false⟩ rfl)
+  · intro s
+    cases s <;> rfl
+
+/-! ## IV. Doables, pp. 55–58, 68–74
+常规行动由本地的描述与表演配对。暂不处理个人发明。对译者可以理解
+某个孤立描述，却找不到对应的选择。若二者都有可对应的备选项，词表
+其余部分有差别也可能形成争执。 -/
+
+def repertoire (s : Schema A S) (p : A → A → Prop) : Frame A :=
+  ⟨fun a => s.interpret (s.perform a) = a, p⟩
+
+/-- 若同一信号需被解读成两种行动，至少有一种无法在这套解读模式中
+    作为独立选项被辨认。这里直接使用上章对公共区分的要求。 -/
+theorem ambiguous_signal (s : Schema A S) (p : A → A → Prop) {a b : A}
+    (diff : a ≠ b) (same : s.perform a = s.perform b) :
+    ¬ Coordinated s ∧
+    ¬ ((repertoire s p).available a ∧ (repertoire s p).available b) := by
+  refine ⟨fun h => public_distinctions s h diff same,?_⟩
+  rintro ⟨ha,hb⟩
+  exact diff (Eq.trans (Eq.symm ha) (Eq.trans (congrArg s.interpret same) hb))
+
+theorem missing_alternative (s : Schema A S) (g : Frame B)
+    (p : A → A → Prop) (link : A → B → Prop)
+    (one : ∀ a b x y, link a x → link b y → a = b) :
+    ¬ Clash (repertoire s p) g link := by
+  apply no_common_choice
+  rintro a b x y ⟨ne,_,_,_,_,_,ax,by'⟩
+  exact ne (one a b x y ax by')
+
+/-- 第一组有两种描述，另一组有三种。两边都能区分前两项。
+    这是对“只要词表有异就无从争执”这一强读法的反例。 -/
+theorem overlap_permits_clash :
+    ∃ (s : Schema Bool Bool) (g : Frame (Fin 3)) (link : Bool → Fin 3 → Prop),
+      Coordinated s ∧ (∀ a, ¬ link a 2) ∧
+      Clash (repertoire s (fun a b => a = false ∧ b = true)) g link := by
+  let s : Schema Bool Bool := ⟨id,id⟩
+  let g : Frame (Fin 3) := ⟨fun _ => True, fun a b => a = 1 ∧ b = 0⟩
+  let link := fun (a : Bool) (x : Fin 3) => x = (if a then 1 else 0)
+  refine ⟨s,g,link,fun _ => rfl,?_,false,true,0,1,?_,⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
+  · intro a
+    cases a with
+    | false => exact (by decide : (2 : Fin 3) ≠ 0)
+    | true => exact (by decide : (2 : Fin 3) ≠ 1)
+  · exact ⟨by decide,by decide,rfl,rfl,True.intro,True.intro,rfl,rfl⟩
+
+/-! ## V. Foundations for Moral Relativism, pp. 84–94
+“广受引证”与“当地人通常钦佩学者”分别占据对象特征与解释框架的位置。
+只对书中钦佩学者的常规例子给出条件分析。把解释中起作用的考虑视为
+有规范分量的理由是作者在 pp. 89–90 提出的解释假说。 -/
+
+inductive Consideration where
+  | cited | othersAdmire
+  deriving DecidableEq
+
+structure Outlook where
+  appreciatesScholarship : Bool
+  canInterpret : Nat → Prop
+
+def supportsAdmiration (o : Outlook) (c : Consideration) : Prop :=
+  o.appreciatesScholarship = true ∧ c = .cited
+
+theorem local_reason (o u : Outlook) (yes : o.appreciatesScholarship = true)
+    (no : u.appreciatesScholarship = false) :
+    supportsAdmiration o .cited ∧ ¬ supportsAdmiration o .othersAdmire ∧
+    ¬ supportsAdmiration u .cited := by
+  refine ⟨⟨yes,rfl⟩,fun h => Consideration.noConfusion h.2,?_⟩
+  intro h
+  exact Bool.noConfusion (no.symm.trans h.1)
+
+/-- pp. 93–94。每处都有当地依据，与存在一项处境无关的共同依据，量词顺序不同。
+    后者只是普遍性的必要检验。即使同一依据处处奏效，其独立性仍需另证。 -/
+theorem local_grounds :
+    ∃ ground : Bool → Bool → Prop, (∀ f, ∃ g, ground f g) ∧ ¬ (∃ g, ∀ f, ground f g) := by
+  refine ⟨fun f g => f = g, fun f => ⟨f,rfl⟩, ?_⟩
+  rintro ⟨g,h⟩
+  exact Bool.noConfusion ((h false).trans (h true).symm)
+
+/-! pp. 97–98。用可相互解读的情境集的真包含表示一种可比较的改进。
+模型只比较可解释性单向扩张的情形，尚未给有得有失的改变排序。
+Change 保留在出发处可理解的改革这项约束。 -/
+
+def Improves (o u : Outlook) : Prop :=
+  (∀ n, o.canInterpret n → u.canInterpret n) ∧
+  ∃ n, u.canInterpret n ∧ ¬ o.canInterpret n
+
+def Change (allowed : Outlook → Outlook → Prop) (o u : Outlook) : Prop :=
+  allowed o u ∧ Improves o u
+
+theorem improvement_trans {o u v : Outlook} (a : Improves o u) (b : Improves u v) :
+    Improves o v := by
+  obtain ⟨n,hn,missing⟩ := a.2
+  exact ⟨fun i h => b.1 i (a.1 i h),n,b.1 n hn,missing⟩
+
+inductive Journey (allowed : Outlook → Outlook → Prop) : Outlook → Outlook → Prop where
+  | step {o u} : Change allowed o u → Journey allowed o u
+  | more {o u v} : Journey allowed o u → Change allowed u v → Journey allowed o v
+
+theorem path_improves {allowed : Outlook → Outlook → Prop} {o u : Outlook}
+    (j : Journey allowed o u) : Improves o u := by
+  induction j with
+  | step h => exact h.2
+  | more _ h ih => exact improvement_trans ih h.2
+
+/-- 一个假设性的变迁规则。既有的钦佩标准不在此次改革范围内。 -/
+def preservesPractice (o u : Outlook) : Prop :=
+  o.appreciatesScholarship = u.appreciatesScholarship
+
+def stage (values : Bool) (n : Nat) : Outlook := ⟨values, fun i => i < n⟩
+
+theorem next_stage (b : Bool) (n : Nat) :
+    Change preservesPractice (stage b n) (stage b (n+1)) :=
+  ⟨rfl,fun _ h => Nat.lt_succ_of_lt h,n,Nat.lt_succ_self n,Nat.lt_irrefl n⟩
+
+theorem iterated_change (b : Bool) (n : Nat) :
+    Journey preservesPractice (stage b 0) (stage b (n+1)) := by
+  induction n with
+  | zero => exact .step (next_stage b 0)
+  | succ n ih => exact .more ih (next_stage b (n+1))
+
+theorem path_preserves {o u : Outlook} (j : Journey preservesPractice o u) :
+    preservesPractice o u := by
+  induction j with
+  | step h => exact h.1
+  | more _ h ih => exact Eq.trans ih h.1
+
+theorem no_shared_destination (u : Outlook)
+    (j : Journey preservesPractice (stage true 0) u) :
+    ¬ Journey preservesPractice (stage false 0) u := by
+  intro k
+  have conflict : true = false := Eq.trans (path_preserves j) (Eq.symm (path_preserves k))
+  exact Bool.noConfusion conflict
+
+/-- 孤立的两种生活方式即便有同一功能也可停留在原地。
+    这给第 VII 章“共有功能”到“仍可改善”之间画出缺少的条件。 -/
+theorem common_function_no_room :
+    ∃ o u : Outlook, o.appreciatesScholarship ≠ u.appreciatesScholarship ∧
+      (∀ i, o.canInterpret i ↔ u.canInterpret i) ∧
+      ¬ (∃ v, Improves o v) ∧ ¬ (∃ v, Improves u v) := by
+  refine ⟨⟨true,fun _ => True⟩,⟨false,fun _ => True⟩,by decide,
+    fun _ => Iff.rfl,?_,?_⟩
+  · rintro ⟨_,_,_,_,missing⟩
+    exact missing True.intro
+  · rintro ⟨_,_,_,_,missing⟩
+    exact missing True.intro
+
+/-! ## VI. Sociality and Solitude, pp. 108–110, 117
+以两人同看一幅画为例。双方是否看画与是否把对方的共同观看纳入经验
+分开记录。下列递归只检验每个有限深度的交替承认。 -/
+
+structure Gallery where
+  seesPainting : Bool → Prop
+  seesOtherLookingBack : Bool → Prop
+
+def attends (g : Gallery) (i : Bool) : Nat → Prop
+  | 0 => g.seesPainting i
+  | n+1 => g.seesPainting i ∧ g.seesOtherLookingBack i ∧ attends g (!i) n
+
+def joint (g : Gallery) : Prop := ∀ i n, attends g i n
+
+theorem joint_criterion (g : Gallery) :
+    joint g ↔ ∀ i, g.seesPainting i ∧ g.seesOtherLookingBack i := by
+  constructor
+  · intro j i
+    exact ⟨j i 0,(j i 1).2.1⟩
+  · intro h i n
+    induction n generalizing i with
+    | zero => exact (h i).1
+    | succ _ ih => exact ⟨(h i).1,(h i).2,ih (!i)⟩
+
+theorem side_by_side :
+    ∃ g : Gallery, (∀ i, g.seesPainting i) ∧ ¬ joint g := by
+  let g : Gallery := ⟨fun _ => True,fun i => i = true⟩
+  refine ⟨g,fun _ => True.intro,?_⟩
+  intro h
+  exact Bool.noConfusion (((joint_criterion g).mp h false).2)
+
+/-! ## VII. Life Absurd? Don’t Be Ridiculous, pp. 126–127
+只检验对持续改善的期望是否有对象。相信这种可能并立志追求它足以
+构成道德上的认真，是作者对 Nagel 的答复，不能从路径存在推出信念。 -/
+
+def FurtherProgress (o : Outlook) := ∃ u, Change preservesPractice o u
+
+theorem progress_without_consensus (n : Nat) :
+    let l := stage true (n+1)
+    let r := stage false (n+1)
+    Improves (stage true 0) l ∧ Improves (stage false 0) r ∧
+    (∀ i, l.canInterpret i ↔ r.canInterpret i) ∧
+    FurtherProgress l ∧ FurtherProgress r ∧
+    supportsAdmiration l .cited ∧ ¬ supportsAdmiration r .cited := by
+  have diff := local_reason (stage true (n+1)) (stage false (n+1)) rfl rfl
+  exact ⟨path_improves (iterated_change true n),path_improves (iterated_change false n),
+    fun _ => Iff.rfl, ⟨_,next_stage true (n+1)⟩, ⟨_,next_stage false (n+1)⟩,
+    diff.1,diff.2.2⟩
+
+end PhilosophyLean.Velleman
+
+
+namespace PhilosophyLean.Weatherson
+
+/-! ## 1. Overture, pp. 7, 19–23
+把“知道”留给外部给定的判断。以下只规定知识在探究中的必要条件。
+一本书可以在家里提供知识，在游戏中同样的把握却未必够用。检验固定
+阈值时须保持把握程度不变。数值只作序数使用。 -/
+
+variable {Q W Act P : Type}
+
+structure Inquiry (Q P : Type) where
+  active : Q → Prop
+  required : Q → Prop
+  risky : Q → P → Prop
+  restricted : Q → P → Prop
+
+def Live (i : Inquiry Q P) (q : Q) := i.active q ∨ i.required q
+
+def Immune (i : Inquiry Q P) (p : P) :=
+  ∀ q, Live i q → ¬ i.risky q p
+
+def RespectsIRT (i : Inquiry Q P) (knows : P → Prop) :=
+  ∀ p, knows p → Immune i p
+
+theorem no_fixed_threshold {k₁ k₂ : Prop} {c₁ c₂ : Nat}
+    (home : k₁) (game : ¬k₂) (same : c₁ = c₂) :
+    ¬ ∃ t, (k₁ ↔ t ≤ c₁) ∧ (k₂ ↔ t ≤ c₂) := by
+  rintro ⟨t,h₁,h₂⟩
+  exact game (h₂.mpr (same ▸ h₁.mp home))
+
+/-! ## 2. Interests, §§2.1–2.2, pp. 25–30；§2.4, pp. 46–48
+表的状态是“算术句为真吗，历史句为真吗”，策略是“是否选蓝，回答真吗”。
+这些是审议中表征的可能性，包含原书表 4.4 的算术错误列。
+以正确的算术为固定点时红真支配蓝真，虽在实际那一列两者都得 50。 -/
+
+abbrev Table (A W : Type) := A → W → Nat
+
+def Best (t : Table Act W) (domain : W → Prop) (a : Act) :=
+  ∀ b w, domain w → t b w ≤ t a w
+
+def WeaklyBeats (t : Table Act W) (domain : W → Prop) (a b : Act) :=
+  (∀ w, domain w → t b w ≤ t a w) ∧ ∃ w, domain w ∧ t b w < t a w
+
+def StrictlyBeats (t : Table Act W) (domain : W → Prop) (a b : Act) :=
+  ∀ w, domain w → t b w < t a w
+
+theorem beaten_not_best {t : Table Act W} {d : W → Prop} {a b : Act}
+    (h : WeaklyBeats t d a b) : ¬ Best t d b := by
+  rintro best
+  obtain ⟨w,hw,lt⟩ := h.2
+  exact Nat.not_lt_of_ge (best a w hw) lt
+
+abbrev Pair := Bool × Bool
+def redTrue : Pair := (false,true)
+def blueTrue : Pair := (true,true)
+
+def prize (a w : Pair) : Nat :=
+  if a.2 == (if a.1 then w.2 else w.1) then 50 else 0
+
+def redFixed (w : Pair) := w.1 = true
+def blueFixed (w : Pair) := w.2 = true
+
+theorem anisa_risk :
+    prize blueTrue (true,true) = 50 ∧ prize redTrue (true,true) = 50 ∧
+    WeaklyBeats prize redFixed redTrue blueTrue := by
+  refine ⟨rfl,rfl,?_,(true,false),rfl,by decide⟩
+  rintro ⟨r,b⟩ h
+  change r = true at h
+  subst r
+  cases b <;> decide
+
+/-- 胜败概率用同一分母的权数 wins, losses 表示。只比较严格优于退出。 -/
+def worth (wins losses gain loss : Nat) := losses * loss < wins * gain
+
+theorem extend_scale (x y n : Nat) : x * (y*n) = x*y*n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [Nat.mul_succ,Nat.mul_add,ih,Nat.mul_succ]
+
+theorem positive_scale (x y n : Nat) (h : 0 < n) : x*n < y*n ↔ x < y :=
+  ⟨fun a => Nat.lt_of_not_ge (fun b => Nat.not_lt_of_ge (Nat.mul_le_mul_right n b) a),
+    fun b => Nat.mul_lt_mul_of_pos_right b h⟩
+
+theorem scale_invariant (w l g d k : Nat) (positive : 0 < k) :
+    worth w l (g*k) (d*k) ↔ worth w l g d := by
+  unfold worth
+  rw [extend_scale,extend_scale]
+  exact positive_scale _ _ _ positive
+
+/-- 比起同样的获胜把握，检查越便宜，冒险省下的收益越小。 -/
+theorem checking_price :
+    worth 99 1 2 100 ∧ ¬ worth 99 1 1 100 := by
+  unfold worth
+  decide
+
+/-! ## 3. Belief, §§3.4–3.6, pp. 65–69, 74–75
+Given 量化于可能的问题，Relevant Conditional Questions 只量化于在意的问题。
+Answer 可以包含取得结论的步骤。此处以是否把某方案列为最佳作可观察投影。 -/
+
+structure Dispositions (Q W Answer : Type) where
+  columns : Q → W → Prop
+  invokesDominance : Q → Prop
+  interested : Q → Prop
+  plain : Q → Answer
+  supposing : (W → Prop) → Q → Answer
+
+def Given {R : Type} (d : Dispositions Q W R) (p : W → Prop) :=
+  ∃ q, d.invokesDominance q ∧ (∃ w, d.columns q w) ∧
+    ∀ w, d.columns q w → p w
+
+def RCQ {R : Type} (d : Dispositions Q W R) (p : W → Prop) :=
+  ∀ q, d.interested q → d.plain q = d.supposing p q
+
+def BeliefConditions {R : Type} (d : Dispositions Q W R) (p : W → Prop) :=
+  Given d p ∧ RCQ d p
+
+/-- false 表示另一个把战役日期当作已定的问题。true 表示红蓝题。
+    给定日期后只看蓝真是否始终可获最高奖。 -/
+def gameMind : Dispositions Bool Pair Prop where
+  columns q := if q then redFixed else blueFixed
+  invokesDominance _ := True
+  interested q := q = true
+  plain q := if q then Best prize redFixed blueTrue else True
+  supposing p q := if q then Best prize p blueTrue else True
+
+theorem blue_best_assuming_date : Best prize blueFixed blueTrue := by
+  rintro ⟨a,v⟩ ⟨r,b⟩ h
+  change b = true at h
+  subst b
+  cases a <;> cases v <;> cases r <;> decide
+
+theorem given_insufficient :
+    Given gameMind blueFixed ∧ ¬ BeliefConditions gameMind blueFixed := by
+  refine ⟨⟨false,True.intro,⟨(true,true),rfl⟩,fun _ h => h⟩,?_⟩
+  intro believes
+  have eq : Best prize redFixed blueTrue = Best prize blueFixed blueTrue :=
+    believes.2 true rfl
+  exact beaten_not_best anisa_risk.2.2 (Eq.mpr eq blue_best_assuming_date)
+
+/-! ## 4. Knowledge, §4.2, pp. 94–98
+冰淇淋车博弈。p. 95 同句有 seven 和 1 to 5，依表 4.2、4.3 及十名顾客取
+五格。Fin 5 的编号是 0–4。先剔除端点才得到中点处处严格胜出。
+两个表是对称博弈中的行方收益，列方互换参数。 -/
+
+abbrev Spot := Fin 5
+def sales (a w : Spot) : Nat :=
+  if a = w then 5 else if a < w then a.val + w.val + 1 else 9 - a.val - w.val
+
+def inner (w : Spot) := w ≠ 0 ∧ w ≠ 4
+
+theorem first_deletion :
+    StrictlyBeats sales (fun _ => True) 1 0 ∧
+    StrictlyBeats sales (fun _ => True) 3 4 ∧
+    ¬ StrictlyBeats sales (fun _ => True) 2 1 := by
+  unfold StrictlyBeats
+  decide
+
+theorem second_deletion :
+    ∀ a : Spot, inner a → a ≠ 2 → StrictlyBeats sales inner 2 a := by
+  unfold StrictlyBeats inner
+  decide
+
+def Undominated (t : Table Act W) (d : W → Prop) (chosen : Act) :=
+  ∀ other, ¬ StrictlyBeats t d other chosen
+
+theorem centre_only {a : Spot} (first : Undominated sales (fun _ => True) a)
+    (second : Undominated sales inner a) : a = 2 := by
+  have h : inner a := by
+    constructor
+    · intro eq
+      subst a
+      exact first 1 first_deletion.1
+    · intro eq
+      subst a
+      exact first 3 first_deletion.2.1
+  exact Decidable.byContradiction (fun ne => second 2 (second_deletion a h ne))
+
+/-! §§4.4–4.5, pp. 102–103, 110–111。KAE 是知识允许排除相反列。
+保留两项有争议的决策前提。获准用表中的全列最优项是理性的，而无补偿的
+风险在原问题中不理性。由博弈本身不能推出一般 KAE。 -/
+def KAE (knows admissible : (W → Prop) → Prop) :=
+  ∀ p, knows p → admissible p
+
+theorem loses_date (knows ok : (Pair → Prop) → Prop) (rational : Pair → Prop)
+    (exclusion : KAE knows ok)
+    (licensed : ∀ d a, ok d → Best prize d a → rational a)
+    (avoid : ∀ a b, WeaklyBeats prize redFixed a b → ¬ rational b) :
+    ¬ knows blueFixed := by
+  intro h
+  exact avoid redTrue blueTrue anisa_risk.2.2
+    (licensed _ _ (exclusion _ h) blue_best_assuming_date)
+
+theorem game_refutes_fixed_boundary (home game ok : (Pair → Prop) → Prop)
+    (rational : Pair → Prop) (prior : home blueFixed) (exclusion : KAE game ok)
+    (licensed : ∀ d a, ok d → Best prize d a → rational a)
+    (avoid : ∀ a b, WeaklyBeats prize redFixed a b → ¬ rational b) (c : Nat) :
+    ¬ ∃ t, (home blueFixed ↔ t ≤ c) ∧ (game blueFixed ↔ t ≤ c) :=
+  no_fixed_threshold prior (loses_date game ok rational exclusion licensed avoid) rfl
+
+/-- §§4.5–4.6, pp. 111–116。集合式许可要求能把已知前提一起用。
+    两张各自许可的表不能代替一张共同许可的表。例中两项可同时为真。 -/
+def UsableTogether (ok : (W → Prop) → Prop) (p q : W → Prop) :=
+  ∃ d, ok d ∧ ∀ w, d w → p w ∧ q w
+
+theorem individual_not_collective :
+    ∃ ok : (Pair → Prop) → Prop, ok redFixed ∧ ok blueFixed ∧
+      (∃ w, redFixed w ∧ blueFixed w) ∧ ¬ UsableTogether ok redFixed blueFixed := by
+  refine ⟨fun d => d = redFixed ∨ d = blueFixed, Or.inl rfl, Or.inr rfl,
+    ⟨(true,true),rfl,rfl⟩,?_⟩
+  rintro ⟨d,hd,h⟩
+  rcases hd with rfl | rfl
+  · exact Bool.noConfusion (h (true,false) rfl).2
+  · exact Bool.noConfusion (h (false,true) rfl).1
+
+theorem shared_table_closed {ok : (W → Prop) → Prop} {p q r : W → Prop}
+    (h : UsableTogether ok p q) (deduce : ∀ w, p w → q w → r w) :
+    ∃ d, ok d ∧ ∀ w, d w → r w := by
+  obtain ⟨d,ad,hpq⟩ := h
+  exact ⟨d,ad,fun w hw => deduce w (hpq w hw).1 (hpq w hw).2⟩
+
+
+
+/-! ## 5. Inquiry, §§5.1–5.2, pp. 136–138；§§5.5–5.6, pp. 146–149
+同一时刻的知识归属于主体。对他进行中或应当进行的探究统一量化。
+不能用 p 来独立复核 p，和 p 可能为假，是两种不同的批评。 -/
+
+theorem single_objection {i : Inquiry Q P} {knows : P → Prop}
+    (irt : RespectsIRT i knows) {q : Q} {p : P}
+    (live : Live i q) (risk : i.risky q p) : ¬ knows p :=
+  fun h => irt p h q live risk
+
+theorem required_inquiry {i : Inquiry Q P} {knows : P → Prop}
+    (irt : RespectsIRT i knows) {q : Q} {p : P}
+    (must : i.required q) (risk : i.risky q p) : ¬ knows p :=
+  single_objection irt (Or.inr must) risk
+
+/-- 一个关于同一日期的工作问题和一个重审日期的研究问题。
+    后者纳入时，即使前一问题没有反对使用日期的理由，知识的必要条件也失败。 -/
+def historian (reopen : Bool) : Inquiry Bool Unit where
+  active q := q = false ∨ reopen = true
+  required _ := False
+  risky q _ := q = true
+  restricted _ _ := False
+
+theorem tori_concurrent :
+    Immune (historian false) () ∧
+    ¬ (historian true).risky false () ∧
+    ∀ k, RespectsIRT (historian true) k → ¬ k () := by
+  refine ⟨?_,fun h => Bool.noConfusion h,?_⟩
+  · intro q live risk
+    rcases live with (eq | impossible) | impossible
+    · exact Bool.noConfusion (eq.symm.trans risk)
+    · exact Bool.noConfusion impossible
+    · exact impossible
+  · intro k irt
+    exact single_objection irt (q := true) (Or.inl (Or.inr rfl)) rfl
+
+def recheck : Inquiry Unit Unit where
+  active _ := True
+  required _ := False
+  risky _ _ := False
+  restricted _ _ := True
+
+theorem independent_check :
+    RespectsIRT recheck (fun _ => True) ∧ Live recheck () ∧ recheck.restricted () () :=
+  ⟨fun _ _ _ _ h => h,Or.inl True.intro,True.intro⟩
+
+/-! ## 6. Ties, §§6.1–6.2, pp. 154–159；§6.7, pp. 176–178
+两张钞票同样可能为真。用整数分数表示同分母期望值，把两张均真的
+条件记为两个分数同时升到 h。终点相同，计算所用的步骤仍可不同。 -/
+
+inductive Route where
+  | compareRisk | takeAsFixed | pick
+  deriving DecidableEq
+
+def tieAnswer (route : Route) (x y : Nat) := (decide (x = y),route)
+
+theorem banknotes {v h : Nat} (gap : v < h) :
+    (tieAnswer .compareRisk v v).1 = (tieAnswer .takeAsFixed h h).1 ∧
+    tieAnswer .compareRisk v v ≠ tieAnswer .takeAsFixed h h ∧
+    (tieAnswer .compareRisk v v).1 ≠ (tieAnswer .compareRisk h v).1 ∧
+    tieAnswer .pick v v = tieAnswer .pick h h := by
+  have ne : h ≠ v := Nat.ne_of_gt gap
+  have left : decide (v = v) = true := decide_eq_true rfl
+  have right : decide (h = h) = true := decide_eq_true rfl
+  have sides := left.trans right.symm
+  refine ⟨sides,?_,?_,?_⟩
+  · intro same
+    exact Route.noConfusion (congrArg Prod.snd same)
+  · intro same
+    exact Bool.noConfusion (left.symm.trans (same.trans (decide_eq_false ne)))
+  · exact congrArg (fun b => (b, Route.pick)) sides
+
+/-- 每轮损失以同一单位折算。研究单次检查成本不变、长期能避免的损失
+    也固定的简化策略。benefit 是每轮能避免的损失期望，不是全部风险。 -/
+def economical (benefit cost : Nat) := cost < benefit
+
+theorem repeated_check (benefit cost n : Nat) (pos : 0 < n) :
+    economical (benefit*n) (cost*n) ↔ economical benefit cost :=
+  positive_scale _ _ _ pos
+
+theorem cans_and_eggs {cans eggs cost n : Nat} (pos : 0 < n)
+    (hard : cans ≤ cost) (easy : cost < eggs) :
+    ¬ economical (cans*n) (cost*n) ∧ economical (eggs*n) (cost*n) :=
+  ⟨fun h => Nat.not_lt_of_ge hard ((repeated_check _ _ _ pos).mp h),
+    (repeated_check _ _ _ pos).mpr easy⟩
+
+/-! ## 7. Changes, §§7.2–7.4, pp. 185–186, 189–193
+Charlotte 所读版本的内容正确。对纸书购买者，走另一条通道会拿到错版。
+只读电子书者没有这种邻近情形。只检验安全条件，不以安全定义知识。 -/
+
+inductive Copy where
+  | first | corrected | digital
+  deriving DecidableEq
+
+def accurate (c : Copy) := c ≠ .first
+
+def nearby (digitalOnly : Bool) (c : Copy) :=
+  if digitalOnly then c = .digital else c ≠ .digital
+
+def SafeMethod (digitalOnly : Bool) :=
+  ∀ c, nearby digitalOnly c → accurate c
+
+theorem charlotte :
+    accurate .corrected ∧ accurate .digital ∧
+    nearby false .corrected ∧ nearby true .digital ∧
+    ¬ SafeMethod false ∧ SafeMethod true := by
+  refine ⟨?_,?_,?_,?_,fun h => h .first (by unfold nearby; decide) rfl,?_⟩
+  · unfold accurate
+    decide
+  · unfold accurate
+    decide
+  · unfold nearby
+    decide
+  · rfl
+  · intro c hc
+    change c = .digital at hc
+    subst c
+    unfold accurate
+    decide
+
+/-- 若承认 K 案有知识、知识要求安全，两种阅读偏好的知识归属分开。 -/
+theorem format_sensitive (knows : Bool → Prop) (kindle : knows true)
+    (safety : ∀ b, knows b → SafeMethod b) : knows true ∧ ¬ knows false :=
+  ⟨kindle,fun h => charlotte.2.2.2.2.1 (safety false h)⟩
+
+/-! ## 8. Rationality, §8.1, pp. 196–200
+Coraline 把实际为十亿的损失读成十。胜败权数可在两者之间自由取值。
+改变信封读数足以反转决策，固定的日期把握无需改动。 -/
+
+theorem coraline (w : Nat) (lower : 10 < w) (upper : w < 1000000000) :
+    worth w 1 1 10 ∧ ¬ worth w 1 1 1000000000 := by
+  unfold worth
+  simp only [Nat.one_mul,Nat.mul_one]
+  exact ⟨lower,Nat.not_lt_of_ge (Nat.le_of_lt upper)⟩
+
+/-! §8.2, pp. 201–202。把序列按首掷与后段是否出现过正面分类。
+B 为至少出现一次正面，C 为首掷以后出现过正面。
+书中的无限序列概率论证只取两项概率约束，非负权数共用一个分母。
+零权重的可能序列仍保留在决策域内。 -/
+
+def anyHead (w : Pair) := w.1 || w.2
+def afterFirst (w : Pair) := w.2
+def headsBet (chooseC : Bool) (w : Pair) : Nat :=
+  if (if chooseC then afterFirst w else anyHead w) then 1 else 0
+
+theorem weaker_coin_claim_dominates :
+    WeaklyBeats headsBet (fun _ => True) false true := by
+  refine ⟨?_,(true,false),True.intro,by decide⟩
+  rintro ⟨a,b⟩ _
+  cases a <;> cases b <;> decide
+
+/-- B、C 的失败权数相同，且前者是后者一半。B 真 C 假的权数不超过
+    C 的失败权数。即使它为零，采取 C 仍有可严格改进的情形。 -/
+theorem probability_one_and_dominance (failB failC exception : Nat)
+    (exchange : failB = failC) (half : failB + failB = failC)
+    (subset : exception ≤ failC) :
+    failB = 0 ∧ failC = 0 ∧ exception = 0 ∧ ¬ Best headsBet (fun _ => True) true := by
+  have zero : failB = 0 := by
+    cases failB with
+    | zero => rfl
+    | succ n =>
+      have h : n+1 < n+1 + (n+1) := Nat.add_lt_add_left (Nat.succ_pos n) (n+1)
+      exact False.elim ((Nat.ne_of_lt h) (exchange.trans half.symm))
+  have zc := exchange.symm.trans zero
+  exact ⟨zero,zc,Nat.eq_zero_of_le_zero (zc ▸ subset),
+    beaten_not_best weaker_coin_claim_dominates⟩
+
+
+
+/-! ## 9. Evidence, §§9.2–9.4, pp. 218–223
+表 9.2。人的收益以十分之一效用单位计，解释者的收益仍为 0、1。
+true 表示接受赌约，或把 p 计入证据。未计入时 9 次赢 1、1 次输 100
+对应总收益 −91。逐个检验纯策略均衡，另验 p. 222 的选择条件。 -/
+
+def human (accept includeP : Bool) : Int :=
+  if accept then (if includeP then 10 else 9 - 100) else 0
+
+def interpreter (accept includeP : Bool) : Int :=
+  if accept == includeP then 1 else 0
+
+def Nash (a e : Bool) :=
+  (∀ b : Bool, human b e ≤ human a e) ∧
+  (∀ f : Bool, interpreter a f ≤ interpreter a e)
+
+theorem interpreter_equilibria (a e : Bool) : Nash a e ↔ a = e := by
+  unfold Nash
+  cases a <;> cases e <;> decide
+
+def RiskTest (a e : Bool) :=
+  human a true + human a false ≥ human (!a) true + human (!a) false ∧
+  interpreter true e + interpreter false e ≥ interpreter true (!e) + interpreter false (!e)
+
+theorem decline_selected (a e : Bool) :
+    Nash a e ∧ RiskTest a e ↔ a = false ∧ e = false := by
+  unfold Nash RiskTest
+  cases a <;> cases e <;> decide
+
+/-- pp. 221–222。以风险判准选择均衡才得到排除 p。
+    两个均衡都通过各自的单方偏离检验。 -/
+theorem pareto_and_risk :
+    Nash true true ∧ Nash false false ∧
+    human true true > human false false ∧
+    interpreter true true = interpreter false false ∧
+    ¬ RiskTest true true ∧ RiskTest false false := by
+  refine ⟨(interpreter_equilibria _ _).mpr rfl,(interpreter_equilibria _ _).mpr rfl,
+    by decide,rfl,?_,((decline_selected _ _).mpr ⟨rfl,rfl⟩).2⟩
+  intro h
+  exact Bool.noConfusion (((decline_selected true true).mp
+    ⟨(interpreter_equilibria _ _).mpr rfl,h⟩).1)
+
+/-- 保持相同证据权数 9:1，改变下注失败的代价。这是对表 9.2 的变式。
+    计入 p 时，取赌约相对退出的优势为 10 个十分之一单位。不计入时，
+    优势为 9 减去输额。只要输额大于 9，两组协调仍构成均衡。 -/
+def betReturn (loss : Int) (accept includeP : Bool) : Int :=
+  if accept then (if includeP then 10 else 9 - loss) else 0
+
+def screened (loss : Int) (a e : Bool) :=
+  (∀ b, betReturn loss b e ≤ betReturn loss a e) ∧
+  (∀ f, interpreter a f ≤ interpreter a e) ∧
+  betReturn loss (!a) true + betReturn loss (!a) false ≤
+    betReturn loss a true + betReturn loss a false ∧
+  interpreter true (!e) + interpreter false (!e) ≤
+    interpreter true e + interpreter false e
+
+theorem stakes_and_evidence :
+    (∀ a e, screened 100 a e ↔ a = false ∧ e = false) ∧
+    (∀ a e, screened 11 a e ↔ a = true ∧ e = true) ∧
+    (∀ a e, betReturn 100 a e = human a e) := by
+  unfold screened
+  decide
+
+/-! §§9.6–9.7, pp. 234–238；§9.9, pp. 245–246
+证据用实际观察半径表示。归纳的一步容许范围为一英里。合并同心区域
+取最大值。p. 236 原书把第三式写为 Γ ∪ Δ ⊨ A，但 p. 234 的 Cut 及
+p. 236 紧接着的“五英里”释文均指 B，此处按 B 检验。 -/
+
+def infer (radius conclusion : Nat) := conclusion ≤ radius + 1
+def observed (radius claim : Nat) := claim ≤ radius
+
+def CutFor (r : Nat → Nat → Prop) :=
+  ∀ g d a b, r g a → r (max a d) b → r (max g d) b
+
+theorem monotone_margin {r s a : Nat} (larger : r ≤ s) (h : infer r a) :
+    infer s a := Nat.le_trans h (Nat.succ_le_succ larger)
+
+theorem inductive_cut_fails :
+    infer 3 4 ∧ infer (max 4 3) 5 ∧ infer (max 3 3) 4 ∧
+    ¬ infer (max 3 3) 5 ∧ ¬ CutFor infer := by
+  have first : infer 3 4 := Nat.le_refl 4
+  have second : infer (max 4 3) 5 := Nat.le_refl 5
+  have fails : ¬ infer (max 3 3) 5 := by unfold infer; decide
+  exact ⟨first,second,monotone_margin (show 3 ≤ max 3 3 from Nat.le_refl 3) first,
+    fails,fun cut => fails (cut 3 3 4 5 first second)⟩
+
+theorem new_observation (r : Nat) :
+    infer r (r+1) ∧ ¬ observed r (r+1) ∧
+    ¬ infer r (r+2) ∧ infer (r+1) (r+2) :=
+  ⟨Nat.le_refl _,Nat.not_succ_le_self _,Nat.not_succ_le_self _,Nat.le_refl _⟩
+
+/-- 单次推得的中间结论可以免于“可能为假”的批评，但不能扩大观察半径。
+    若将中间结论转为新的观察证据，第二步才获许可。 -/
+def projection (r : Nat) : Inquiry Nat Nat where
+  active _ := True
+  required _ := False
+  risky _ premise := ¬ infer r premise
+  restricted goal premise := infer premise goal ∧ ¬ infer r goal
+
+theorem no_feedback (r : Nat) :
+    RespectsIRT (projection r) (infer r) ∧
+    (projection r).restricted (r+2) (r+1) ∧
+    ¬ (projection (r+1)).restricted (r+2) (r+1) := by
+  obtain ⟨_,_,denied,allowed⟩ := new_observation r
+  exact ⟨fun _ h _ _ risk => risk h,⟨allowed,denied⟩,fun h => h.2 allowed⟩
+
+/-! ## 10. Power, pp. 247–251
+两个决策原则在表内所需的推论。把“追求目标则应采用唯一可行手段”
+分成可行计划存在与计划的行动选择。后一条只在已被许可的表上使用。
+至于为何行动者应该有此目标、应该服从支配性，仍须实践规范前提。 -/
+
+def Achieves (success : Act → W → Prop) (d : W → Prop) (a : Act) :=
+  ∀ w, d w → success a w
+
+theorem unique_means {a : Act} {success : Act → W → Prop}
+    {ok : (W → Prop) → Prop} {p q : W → Prop}
+    (jointly : UsableTogether ok p q)
+    (onlyMeans : ∀ w, p w → ∀ b, success b w → b = a)
+    (works : ∀ w, q w → success a w) (nonempty : ∀ d, ok d → ∃ w, d w) :
+    ∃ d, ok d ∧ Achieves success d a ∧ ∀ b, Achieves success d b → b = a := by
+  obtain ⟨d,hd,both⟩ := jointly
+  obtain ⟨w,hw⟩ := nonempty d hd
+  exact ⟨d,hd,fun v hv => works v (both v hv).2,
+    fun b hb => onlyMeans w (both w hw).1 b (hb w hw)⟩
+
+/-- 以与选项无关的函数 cell 给出每个状态惟一所属的分区。
+    共同许可“分区穷尽”和“各分区中 A 较好”，可求得同一张表上的严格支配。 -/
+theorem dominance_from_partition {I : Type} {a b : Act} {t : Table Act W}
+    {ok : (W → Prop) → Prop} {p q : W → Prop}
+    (jointly : UsableTogether ok p q) (cell : W → I) (listed : I → Prop)
+    (cover : ∀ w, p w → listed (cell w))
+    (better : ∀ w, q w → ∀ j, listed j → cell w = j → t b w < t a w) :
+    ∃ d, ok d ∧ StrictlyBeats t d a b := by
+  obtain ⟨d,hd,h⟩ := shared_table_closed (r := fun w => t b w < t a w) jointly
+    (fun w hp hq => better w hq _ (cover w hp) rfl)
+  exact ⟨d,hd,h⟩
+
+/-- 将第 4 章的两轮剔除与第 10 章原则连接。互知对方不取端点，
+    加上排除许可和不选严格劣势策略，得到双方都取中点。 -/
+theorem both_at_centre (a b : Spot) (knows ok : (Spot → Prop) → Prop)
+    (exclusion : KAE knows ok) (shared : knows inner)
+    (allOpen : ok (fun _ => True))
+    (rational : ∀ d, ok d → Undominated sales d a ∧ Undominated sales d b) :
+    a = 2 ∧ b = 2 := by
+  have first := rational _ allOpen
+  have second := rational _ (exclusion _ shared)
+  exact ⟨centre_only first.1 second.1,centre_only first.2 second.2⟩
+
+end PhilosophyLean.Weatherson
+
+
+
+
+namespace PhilosophyLean.Velleman
+
+/-! 2015 年第二增订版，以下用正文页码，PDF 页序加 13。 -/
+
+/-- I，页 1–2。对一项不可回避的要求，若约束力及于每位成员，
+只从畏惧制裁或渴望合群解释效力，就会漏掉对两者都不在意的成员。
+此处检验这两项动机至少具备其一的必要性，不预设存在这样的道德要求。 -/
+theorem extrinsic_motives_insufficient {Person : Type}
+    (member fear fit binds : Person → Prop)
+    (indifferent : ∃ p, member p ∧ ¬ fear p ∧ ¬ fit p)
+    (scope : ∀ p, member p → binds p) :
+    ¬ (∀ p, member p → binds p → fear p ∨ fit p) := by
+  obtain ⟨p,hp,hf,hd⟩ := indifferent
+  intro explain
+  exact (explain p hp (scope p hp)).elim hf hd
+
+/-- I，页 2–3。两边都在处理同一主题，各有两个选项，各有严格取舍。
+两边各有一项可对译的做法，余下一项只在本地可用。
+这是把粗粒度归类与可对译的选项分开的示例。 -/
+theorem shared_theme_without_clash :
+    ∃ (f g : Frame Bool) (theme : Bool → Bool)
+      (link : Bool → Bool → Prop),
+      (∀ i, f.available i ∧ g.available i ∧ theme i = false) ∧
+      f.prefer false true ∧ g.prefer true false ∧ link false false ∧ ¬ Clash f g link := by
+  let s : Schema Bool Bool := ⟨id,id⟩
+  let p := fun a b : Bool => a = false ∧ b = true
+  let g : Frame Bool := ⟨fun _ => True, fun a b => a = true ∧ b = false⟩
+  let link := fun a b : Bool => a = false ∧ b = false
+  refine ⟨repertoire s p,g,fun _ => false,link,fun _ => ⟨rfl,True.intro,rfl⟩,
+    ⟨rfl,rfl⟩,⟨rfl,rfl⟩,⟨rfl,rfl⟩,?_⟩
+  exact missing_alternative s g p link (fun _ _ _ _ h k => h.1.trans k.1.symm)
+
+/-- II，页 7–9。同一段动作在两种约定下产生不同结果。只看动作回放的
+判定函数无法同时给出两个结果。固定虚拟环境及界面后，两个函数的复合则能
+给出相应结果。此模型只处理结果是否由动作决定，没有规定玩家的意向。 -/
+theorem replay_and_stipulation {Gesture Agreement Effect Avatar : Type}
+    (pretend : Gesture → Agreement → Effect) (gesture : Gesture) (a b : Agreement)
+    (diff : pretend gesture a ≠ pretend gesture b)
+    (controls : Gesture → Avatar) (world : Avatar → Effect) :
+    (¬ ∃ replay : Gesture → Effect, ∀ x c, replay x = pretend x c) ∧
+    (∃ replay : Gesture → Effect, ∀ x, replay x = world (controls x)) := by
+  refine ⟨?_, world ∘ controls, fun _ => rfl⟩
+  rintro ⟨replay,h⟩
+  exact diff ((h gesture a).symm.trans (h gesture b))
+
+/-- II，页 19–21。两个情境中应答不同而各自都能跟随反馈。
+取一个心灵切换回应方式，以及两个心灵分别回应，全部公开应答相同。
+模型中的心灵归属由索引给定，检验从行为反推主体同一性的限度。 -/
+theorem replies_do_not_identify_minds :
+    ∃ (required : Bool → Bool → Bool) (policy : Bool → Bool → Bool → Bool)
+      (one two : Bool → Bool),
+      one false = one true ∧ two false ≠ two true ∧
+      required false false ≠ required true false ∧
+      (∀ c, Tracks (required c) (policy (one c) c)) ∧
+      (∀ c, Tracks (required c) (policy (two c) c)) ∧
+      (∀ c m, ¬ Tracks (required c) (fun _ => m)) := by
+  let r := fun c x : Bool => if c then !x else x
+  refine ⟨r,fun _ => r,fun _ => false,id,rfl,by decide,by decide,
+    fun _ _ => rfl,fun _ _ => rfl,?_⟩
+  intro c
+  have diff : r c false ≠ r c true := by cases c <;> decide
+  exact (rigid_reply_fails (r c) diff).2
+
+/-! V，页 83–87。将初步解读理想化为对一组日常场合的预测。
+两人都能准确解读同一位交往者。若两人分别以自己的态度为默认读法，
+在两套例外清单以外，自己的态度必须相合。清单有多小须另给材料。 -/
+theorem ordinary_attitudes_align {Occasion Attitude : Type}
+    (other left right readL readR : Occasion → Attitude)
+    (exceptL exceptR : Occasion → Prop)
+    (successL : Tracks other readL) (successR : Tracks other readR)
+    (defaultL : ∀ x, ¬ exceptL x → readL x = left x)
+    (defaultR : ∀ x, ¬ exceptR x → readR x = right x) :
+    ∀ x, ¬ (exceptL x ∨ exceptR x) → left x = right x := by
+  intro x hx
+  exact (defaultL x (fun h => hx (.inl h))).symm.trans
+    ((successL x).trans ((successR x).symm.trans (defaultR x (fun h => hx (.inr h)))))
+
+/-- V，页 84–87。彼此熟悉相反的反应方式时，用反向读法就能互相预测。
+这检验即时理解本身能否迫使态度相同。 -/
+theorem opposite_defaults_interpretable :
+    ∃ (left right : Bool → Bool) (read : Bool → Bool),
+      Tracks right (read ∘ left) ∧ Tracks left (read ∘ right) ∧
+      ∀ x, left x ≠ right x := by
+  refine ⟨id,Bool.not,Bool.not,fun _ => rfl,?_,?_⟩
+  · intro x
+    cases x <;> rfl
+  · intro x
+    cases x <;> decide
+
+/-- V，页 87–91。区分对某特征的常规解读与它作为初步理由的效力。
+两个依赖模型只表示解释次序。常态下，两种模型都沿用原有的地方实例。
+考察单独替换解读方式时，第一种让理由随解读改变，第二种保留先定理由。
+替换操作是对解释的检验，未断定社群真能独立改变这一项。 -/
+structure ExplanationOrder where
+  reading : Outlook → Consideration → Prop
+  weightGiven : Outlook → Consideration → Prop → Prop
+
+def observedWeight (m : ExplanationOrder) (o : Outlook) (c : Consideration) : Prop :=
+  m.weightGiven o c (m.reading o c)
+
+def readingFirst : ExplanationOrder :=
+  ⟨fun o c => o.appreciatesScholarship = true ∧ c = .cited, fun _ _ r => r⟩
+
+def weightFirst : ExplanationOrder :=
+  ⟨fun o c => supportsAdmiration o c, fun o c _ => supportsAdmiration o c⟩
+
+theorem rival_orders_agree_observationally :
+    (∀ o c, (readingFirst.reading o c ↔ weightFirst.reading o c) ∧
+      (observedWeight readingFirst o c ↔ observedWeight weightFirst o c)) ∧
+    (∃ o u, observedWeight readingFirst o .cited ∧
+      ¬ observedWeight readingFirst o .othersAdmire ∧
+      ¬ observedWeight readingFirst u .cited ∧
+      ¬ readingFirst.weightGiven o .cited (readingFirst.reading u .cited) ∧
+      weightFirst.weightGiven o .cited (weightFirst.reading u .cited)) := by
+  let o := stage true 0
+  let u := stage false 0
+  have h := local_reason o u rfl rfl
+  exact ⟨fun _ _ => ⟨Iff.rfl,Iff.rfl⟩,o,u,h.1,h.2.1,h.2.2,h.2.2,h.1⟩
+
+/-- V，页 77–79。将只知道具名路标事实的听者还可能占据的方位记作 live。
+给定每个方位的唯一正确指令，询问有无一句固定指令在所有尚可能的方位都正确。
+这允许听者有时不知自身方位却恰可照办。 -/
+theorem fixed_report_guides_iff {Position Direction : Type}
+    (live : Position → Prop) (turn : Position → Direction) (somewhere : ∃ p, live p) :
+    (∃ d, ∀ p, live p → turn p = d) ↔
+    (∀ p q, live p → live q → turn p = turn q) := by
+  constructor
+  · rintro ⟨d,h⟩ p q hp hq
+    exact (h p hp).trans (h q hq).symm
+  · intro h
+    obtain ⟨p,hp⟩ := somewhere
+    exact ⟨turn p,fun q hq => h q p hq hp⟩
+
+/-- V，页 95–96。两人须合力采用同一级别才算协调。补设每人单独偏离
+的收益为零。两种协调都能稳定，尽管其中一个结果对两人都更好。
+因此只检验单方偏离的代价还缺少作者强调的共同显著性与选择机制。 -/
+def pairBenefit (own other : Bool) : Nat :=
+  if own = other then (if own then 2 else 1) else 0
+
+theorem coordination_not_selection :
+    (∀ u v : Bool, v ≠ u → pairBenefit v u < pairBenefit u u ∧
+      pairBenefit u v < pairBenefit u u) ∧
+    pairBenefit false false < pairBenefit true true := by
+  constructor
+  · intro u v
+    cases u <;> cases v <;> decide
+  · decide
+
+end PhilosophyLean.Velleman
+
+
+namespace PhilosophyLean.Weatherson
+
+/-! 序言第 2 页，第 1 章第 7、14、19–20 页。补设一种能完全消除错误的核查，
+费用在两种状态都支付。真、假权数为 n、1。只计这一次决定，允许不核查时
+不产生费用。若错误损失的加权值超过检查费用的加权值，就有针对出错的批评。
+这只是对一种批评的建模，作者还讨论了弱支配与长期策略。 -/
+def checkingInquiry (n loss cost : Nat) : Inquiry Unit Unit where
+  active _ := True
+  required _ := False
+  risky _ _ := (n + 1) * cost < loss
+  restricted _ _ := False
+
+/-- 书页 7、19–20。任给正的真假权数比 n 比 1，取损失 n+2，费用从 2 降至 1。
+    贵时免于本项批评，廉时可借知识的起点规范排除知识。贵时的知识须独立给定。 -/
+theorem affordable_check (n : Nat) (pos : 0 < n) (k : Unit → Prop)
+    (norm : RespectsIRT (checkingInquiry n (n+2) 1) k) :
+    Immune (checkingInquiry n (n+2) 2) () ∧ ¬ k () := by
+  constructor
+  · intro q _ risk
+    change (n+1)*2 < n+2 at risk
+    omega
+  · apply single_objection norm (q := ()) (Or.inl True.intro)
+    change (n+1)*1 < n+2
+    omega
+
+/-- 书页 7、19–20。把把握程度编码为真对假的整数赔率，任何有限阈值都是
+    某一探究中的错误充分条件。量化于全部费用为 1 的上述模型。 -/
+theorem no_uniform_sufficiency (k : Nat → Unit → Prop)
+    (norm : ∀ n, RespectsIRT (checkingInquiry n (n+2) 1) (k n)) :
+    ¬ ∃ t : Nat, ∀ n, t ≤ n → k n () := by
+  rintro ⟨t,h⟩
+  exact (affordable_check (t+1) (by omega) _ (norm _)).2 (h (t+1) (by omega))
+
+/-! 书页 20，回接 104。原问题要估计全部证据下 p 的概率。给定 p 时
+分子与分母都只计支持 p 的状态。以交叉乘积检验精确答案，免去舍入。 -/
+def exactSupport (yes no : Nat) : Inquiry Unit Unit where
+  active _ := True
+  required _ := False
+  risky _ _ := yes * (yes + no) ≠ yes * yes
+  restricted _ _ := False
+
+theorem precision_reopens (yes no : Nat) (positive : 0 < yes) (residual : 0 < no)
+    (k : Unit → Prop) (norm : RespectsIRT (exactSupport yes no) k) : ¬ k () := by
+  apply single_objection norm (q := ()) (Or.inl True.intro)
+  exact Nat.ne_of_gt (Nat.mul_lt_mul_of_pos_left (by omega : yes < yes + no) positive)
+
+/-- 书页 13。作者由正理派材料改述的反怀疑论论式。行动要求知识这个方向
+    单独不推出每项知识足供任一行动使用。 -/
+theorem action_witness {A P : Type} (rational : A → Prop) (based : A → P → Prop)
+    (knows : P → Prop) (someAct : ∃ a, rational a)
+    (needs : ∀ a, rational a → ∃ p, based a p ∧ knows p) : ∃ p, knows p := by
+  obtain ⟨a,ha⟩ := someAct
+  obtain ⟨p,_,hp⟩ := needs a ha
+  exact ⟨p,hp⟩
+
+/-- 书页 32–33。先按单案三问依次分叉。第二支无须游戏中仍知道。 -/
+theorem anisa_families (home reasonable game : Prop) :
+    ¬home ∨ (home ∧ reasonable) ∨ (home ∧ ¬reasonable ∧ ¬game) ∨
+    (home ∧ ¬reasonable ∧ game) := by
+  by_cases h : home
+  · by_cases r : reasonable
+    · exact Or.inr (Or.inl ⟨h,r⟩)
+    · by_cases g : game
+      · exact Or.inr (Or.inr (Or.inr ⟨h,r,g⟩))
+      · exact Or.inr (Or.inr (Or.inl ⟨h,r,g⟩))
+  · exact Or.inl h
+
+/-- 书页 33 的跨案分类。“通常知道”另作参数。lost 表示因收到选项而失知，
+    不是两个时点的知识真值恰巧不同。存在一个这样的余案就够了。 -/
+theorem hero_families {C : Type} (usually : Prop) (home reasonable lost : C → Prop) :
+    ¬usually ∨ (usually ∧ ∀ c, home c → reasonable c) ∨
+    (usually ∧ ∃ c, home c ∧ ¬reasonable c ∧ lost c) ∨
+    (usually ∧ (∃ c, home c ∧ ¬reasonable c) ∧ ∀ c, home c → ¬reasonable c → ¬ lost c) := by
+  by_cases u : usually
+  · by_cases e : ∃ c, home c ∧ ¬reasonable c
+    · by_cases l : ∃ c, home c ∧ ¬reasonable c ∧ lost c
+      · exact Or.inr (Or.inr (Or.inl ⟨u,l⟩))
+      · exact Or.inr (Or.inr (Or.inr ⟨u,e,fun c h r d => l ⟨c,h,r,d⟩⟩))
+    · exact Or.inr (Or.inl ⟨u,fun c h => Classical.byContradiction (fun r => e ⟨c,h,r⟩)⟩)
+  · exact Or.inl u
+
+/-! 书页 94–98。以 p 表示所知内容，删掉的是与 p 冲突的列。
+旧 KAE 的第二参数在此取“有一张只含 p 列的许可表”。非空是模型补设。
+如此不必把恰含全部 p 列的特定表预先当作唯一见证。 -/
+def permitsExclusion {W : Type} (allowed : (W → Prop) → Prop) (p : W → Prop) :=
+  ∃ d, allowed d ∧ (∃ w, d w) ∧ ∀ w, d w → p w
+
+/-- 书页 97–98。仅需排除两端的局部许可。支配在任何更窄的表上仍成立。 -/
+theorem local_centre (allowed : (Spot → Prop) → Prop) (a : Spot)
+    (allOpen : allowed (fun _ => True)) (trim : permitsExclusion allowed inner)
+    (avoids : ∀ d, allowed d → Undominated sales d a) : a = 2 := by
+  obtain ⟨d,hd,_,sub⟩ := trim
+  apply centre_only (avoids _ allOpen)
+  intro other strict
+  exact avoids d hd other (fun w hw => strict w (sub w hw))
+
+/-- 书页 98 的推广检验。实际位置 3，主体只考虑位置 2、3。
+    全表与内三列均获准，且 3 在这两张表中都不受严格支配。
+    两张表都仍有位置 4，故另一个已知命题“对方不在 4”没有排除见证。 -/
+theorem local_not_general :
+    ∃ knows allowed : (Spot → Prop) → Prop,
+      (∀ p, knows p → p 2) ∧ knows inner ∧ permitsExclusion allowed inner ∧
+      allowed (fun _ => True) ∧ (∀ d, allowed d → Undominated sales d 2) ∧
+      ¬ KAE knows (permitsExclusion allowed) := by
+  let k : (Spot → Prop) → Prop := fun p => p 1 ∧ p 2
+  let ok : (Spot → Prop) → Prop := fun d => d = inner ∨ d = (fun _ => True)
+  refine ⟨k,ok,fun _ h => h.2,⟨by unfold inner; decide,by unfold inner; decide⟩,
+    ⟨inner,Or.inl rfl,⟨2,by unfold inner; decide⟩,fun _ h => h⟩,Or.inr rfl,?_,?_⟩
+  · intro d hd
+    rcases hd with rfl | rfl <;> unfold Undominated StrictlyBeats <;> (try unfold inner) <;> decide
+  · intro rule
+    obtain ⟨d,hd,_,sub⟩ := rule (fun w => w ≠ 3) ⟨by decide,by decide⟩
+    have h3 : d 3 := by
+      rcases hd with rfl | rfl <;> (try unfold inner) <;> decide
+    exact sub 3 h3 rfl
+
+/-- 书页 102–103。若存在任一只保留日期为真之列的许可表，蓝真在其上
+    也逐列最佳。把这种存在许可接回原有 loses_date 的推理。 -/
+theorem loses_date_by_witness (knows allowed : (Pair → Prop) → Prop)
+    (rational : Pair → Prop) (rule : KAE knows (permitsExclusion allowed))
+    (licensed : ∀ d a, allowed d → Best prize d a → rational a)
+    (avoid : ∀ a b, WeaklyBeats prize redFixed a b → ¬ rational b) :
+    ¬ knows blueFixed := by
+  apply loses_date knows _ rational rule _ avoid
+  rintro p a ⟨d,hd,_,sub⟩ best
+  exact licensed d a hd (fun b w hw => best b w (sub w hw))
+
+/-- 书页 100。即使证据蕴涵知识，许可排除与证据等价，且在家拥有相应
+    证据，游戏中失去排除许可也仍与保有知识相容。此处只检验蕴涵方向。 -/
+theorem evidence_direction :
+    ∃ evidence knows permits : Bool → Prop, evidence false ∧
+      (∀ c, evidence c → knows c) ∧ (∀ c, evidence c ↔ permits c) ∧
+      ¬ permits true ∧ knows false ∧ knows true :=
+  ⟨fun c => c = false,fun _ => True,fun c => c = false,rfl,
+    fun _ _ => True.intro,fun _ => Iff.rfl,by decide,True.intro,True.intro⟩
+
+end PhilosophyLean.Weatherson
+
+namespace PhilosophyLean.Weatherson
+
+/- §4.3.2、§4.4 与 §9.6（书页 100、102–103、233）。证据与许可按同一
+受限域分别构造。固定实际列与知识，以 redFixed 表示博弈中作为依据保留的列。
+这是对推理形式的检验，不把每个实际真命题都被知道当作作者的知识论。 -/
+def supportAt (s : Pair → Prop) (p : Pair → Prop) := ∀ w, s w → p w
+
+theorem supportRule (s : Pair → Prop) (live : s (true,true)) (p : Pair → Prop) :
+    supportAt s p ↔ permitsExclusion (fun d => d = s) p := by
+  constructor
+  · exact fun h => ⟨s,rfl,⟨_,live⟩,h⟩
+  · rintro ⟨d,rfl,_,sub⟩
+    exact sub
+
+/-- 许可表仅取红真两列。理性行动取在该表逐列最佳者。
+验证这一理性标准有实例，满足原决策约束和证据版排除原则，
+仍可使日期知识保持。 -/
+theorem evidenceGame :
+    ∃ (k : (Pair → Prop) → Prop) (d : (Pair → Prop) → Prop)
+      (rat : Pair → Prop),
+      (∀ p, k p → p (true,true)) ∧ k blueFixed ∧
+      (∀ p, supportAt redFixed p → k p) ∧
+      (∀ p, supportAt redFixed p ↔ permitsExclusion d p) ∧
+      (∀ u a, d u → Best prize u a → rat a) ∧
+      (∀ a b, WeaklyBeats prize redFixed a b → ¬ rat b) ∧
+      rat redTrue ∧ ¬rat blueTrue ∧ ¬supportAt redFixed blueFixed := by
+  refine ⟨fun p => p (true,true), fun u => u = redFixed,
+    Best prize redFixed, fun _ h => h, rfl, fun _ h => h _ rfl,
+    supportRule _ rfl, ?_, fun _ _ h => beaten_not_best h,
+    ?_, beaten_not_best anisa_risk.2.2, ?_⟩
+  · rintro _ _ rfl h
+    exact h
+  · rintro ⟨a,b⟩ ⟨x,y⟩ h
+    change x = true at h
+    subst x
+    cases a <;> cases b <;> cases y <;> decide
+  · exact fun h => Bool.noConfusion (h (true,false) rfl)
+
+/-- §9.6 书页 235–237。只表示连续覆盖的半径。join 取较大者，因为两份
+材料自同一点往外且无缺口。一步归纳余量为正时，不削弱前提的切规则仍失败。
+原页 236 的第三处字母印 A，按第 234 页规则及随后五英里例应为 B。 -/
+def suggests (margin observed target : Nat) := target ≤ observed + margin
+
+theorem marginBreaksCut (d m : Nat) (pos : 0 < m) :
+    suggests m d (d+m) ∧ suggests m (max d d) (d+m) ∧
+    suggests m (max (d+m) d) (d+m+m) ∧ ¬suggests m (max d d) (d+m+m) := by
+  unfold suggests
+  omega
+
+/-- pp. 236–237。若每一步合理推得的结果都可无条件作为相同效力的
+新依据，任意多轮均可迭代，和给定的单次余量冲突。 -/
+theorem noRecycling (d m : Nat) (pos : 0 < m) :
+    ¬ ∀ a b, suggests m d a → suggests m a b → suggests m d b := by
+  intro cut
+  have far := cut (d+m) (d+m+m) (Nat.le_refl _) (Nat.le_refl _)
+  have blocked := (marginBreaksCut d m pos).2.2.2
+  exact blocked (by simpa using far)
+
+/-- §9.6。复用四参数 CutFor。零余量仅允许缩小观察半径，切成立。
+正余量取两次同长跳跃即可反驳，不要求余量为一英里。 -/
+theorem cutBoundary (m : Nat) : CutFor (suggests m) ↔ m = 0 := by
+  constructor
+  · intro h
+    apply Classical.byContradiction
+    intro ne
+    obtain ⟨l,_,r,no⟩ := marginBreaksCut 3 m (Nat.pos_of_ne_zero ne)
+    exact no (h 3 3 _ _ l r)
+  · rintro rfl g d a b h j
+    unfold suggests at *
+    omega
+
+end PhilosophyLean.Weatherson
+
+namespace PhilosophyLean.Velleman
+
+/-! III.1，书页 23–27、32–33。转引中的少谈心理和用角色说明是公开材料。
+设观察者只能记录计划允许的角色表现。这个限制有意留出未经说出的承诺，
+不能把模型的两种计划当作民族志实际查见的两类人。 -/
+def roleRecord (p : Performance → Prop) (b : Bool) :=
+  ∃ x, p x ∧ x.playsRole = b
+
+/-- 同一角色记录既容许仅要求角色合格的计划，也容许另须提议普遍法则的计划。
+二者在第二章意义上的公开回答若只据这项记录得出，就不能辨别两种承诺。 -/
+theorem roleRecordAmbiguity :
+    ∃ p q : Performance → Prop,
+      aimsAt p .role ∧ aimsAt q .role ∧ ¬ aimsAt p .autonomy ∧
+      aimsAt q .autonomy ∧ (∀ b, roleRecord p b ↔ roleRecord q b) ∧
+      (∃ x, p x ∧ ¬ q x) := by
+  let p := idealPlan .role
+  let q := fun x => p x ∧ meets .autonomy x
+  have both : q ⟨true,true,false,false⟩ := ⟨rfl,rfl⟩
+  have live : ∃ x, q x := ⟨_,both⟩
+  refine ⟨p,q,(standard_in_plan .role .role).mpr (fun _ h => h),
+    ⟨live,fun _ h => h.1⟩,shared_aim_distinct_specs.2.2.2.1,
+    ⟨live,fun _ h => h.2⟩,?_,⟨false,true,false,false⟩,rfl,?_⟩
+  · intro b
+    constructor
+    · rintro ⟨x,h,e⟩
+      change x.playsRole = true at h
+      exact ⟨_,both,h.symm.trans e⟩
+    · rintro ⟨x,h,e⟩
+      exact ⟨x,h.1,e⟩
+  · exact fun h => Bool.noConfusion h.2
+
+/-- III.1，书页 28–30，注 19。若只问能否由一条依情境而定的规则复现
+已有的许可判断，恰当的检验是相同的全部情境有无异判。反向构造只在
+出现过的情境赋予肯定许可，不声称这条外延规则就是判断的根据。 -/
+theorem situationalFit {Case Facts : Type} (facts : Case → Facts) (permit : Case → Prop) :
+    (∃ norm : Facts → Prop, ∀ c, permit c ↔ norm (facts c)) ↔
+    ∀ i j, facts i = facts j → (permit i ↔ permit j) := by
+  constructor
+  · rintro ⟨norm,h⟩ i j e
+    rw [h i,h j,e]
+  · intro h
+    refine ⟨fun z => ∃ i, facts i = z ∧ permit i,?_⟩
+    intro j
+    constructor
+    · exact fun yes => ⟨j,rfl,yes⟩
+    · rintro ⟨i,e,yes⟩
+      exact (h i j e).mp yes
+
+/-- III.1，书页 29 注 18，回接 V 第 77–79 页。即使已经定位到同一出发点，
+也可能正朝两个相反方向。假定所需的身体转向随朝向而变。 -/
+theorem locationLeavesOrientation :
+    ∃ (here : Bool → Unit) (turn : Bool → Bool),
+      (∀ i j, here i = here j) ∧
+      ¬ ∃ d, ∀ i, here i = () → turn i = d := by
+  let here := fun _ : Bool => ()
+  refine ⟨here,id,fun _ _ => rfl,?_⟩
+  intro h
+  have eq := (fixed_report_guides_iff (fun i => here i = ()) id ⟨false,rfl⟩).mp h
+  exact Bool.noConfusion (eq false true rfl rfl)
+
+/-- III.1，书页 33–36。将“出于对这一角色的承诺”作为独立的动机条件。
+只编码条件对计划成功与否的限制，未编码欲求实际如何导致行动。 -/
+def enacted (s : Standard) (motivates : Performance → Prop) (x : Performance) :=
+  meets s x ∧ motivates x
+
+/-- 区分承诺有无实质要求与计划是否空无实例。对同一个角色承诺，
+承诺在至少一例中伴随合格表现才给出可实现的计划。若合格表现还可能
+出于别的动机，则只看表现放宽了成功条件。 -/
+theorem enactedTest (s : Standard) (motivates : Performance → Prop) :
+    (aimsAt (enacted s motivates) s ∧
+      ∃ x, idealPlan s x ∧ ¬ enacted s motivates x) ↔
+    (∃ x, meets s x ∧ motivates x) ∧ (∃ y, meets s y ∧ ¬ motivates y) := by
+  constructor
+  · rintro ⟨⟨live,_⟩,y,ok,no⟩
+    exact ⟨live,y,ok,fun m => no ⟨ok,m⟩⟩
+  · rintro ⟨live,y,ok,no⟩
+    exact ⟨⟨live,fun _ h => h.1⟩,y,ok,fun h => no h.2⟩
+
+/-! III.1，书页 30；V，书页 79、88–91。以“广受引证”本身能提供当地理由
+表示内容完整。另补一个有限或无限异议域、可成立性和自然数分量。
+假设只要有一项成立的反向理由分量至少相等，就不足以决定钦佩。
+原文没有规定分量算法，以下是在这个比较假设下检验缺少的条件。 -/
+def decisiveCitation {D : Type} (o : Outlook) (force : Nat)
+    (relevant : D → Prop) (weight : D → Nat) :=
+  supportsAdmiration o .cited ∧ ¬ ∃ d, relevant d ∧ force ≤ weight d
+
+theorem citationBound {D : Type} (o : Outlook) (ordinary : o.appreciatesScholarship = true)
+    (force : Nat) (relevant : D → Prop) (weight : D → Nat) :
+    decisiveCitation o force relevant weight ↔ ∀ d, relevant d → weight d < force := by
+  constructor
+  · intro h d hd
+    exact Nat.lt_of_not_ge (fun ge => h.2 ⟨d,hd,ge⟩)
+  · intro h
+    refine ⟨⟨ordinary,rfl⟩,?_⟩
+    rintro ⟨d,hd,ge⟩
+    exact Nat.not_lt_of_ge ge (h d hd)
+
+/-- 即使固定同一社群、同一依据、同一项可提的反向考虑，是否有压倒性
+仍取决于比较规则。取任一正分量，两模型都保留这项异议。 -/
+theorem completeYetDefeasible (n : Nat) (pos : 0 < n) :
+    let o := stage true n
+    supportsAdmiration o .cited ∧ ¬ supportsAdmiration o .othersAdmire ∧
+    decisiveCitation o (n+1) (fun _ : Unit => True) (fun _ => n) ∧
+    ¬ decisiveCitation o (n+1) (fun _ : Unit => True) (fun _ => n+n) := by
+  have old := local_reason (stage true n) (stage false n) rfl rfl
+  refine ⟨old.1,old.2.1,⟨old.1,?_⟩,?_⟩
+  · rintro ⟨_,_,h⟩
+    exact Nat.not_succ_le_self n h
+  · intro h
+    exact h.2 ⟨(),True.intro,Nat.add_le_add_left pos n⟩
+
+end PhilosophyLean.Velleman
+
+namespace PhilosophyLean.Weatherson
+
+/-! §§2.3.1、4.5，书页 34–38、105、110。索引 r 是在同一语境中
+可负责地给出的完整回答。说出日期与承认日期可能有误分别用两个谓词。
+由各次作答到最后合答须保留先前承诺，单有分别许可不够。 -/
+theorem chamariJoint {R : Type} (date risk : R → Prop) (knows : Prop)
+    (assertible : knows → ∃ r, date r) (explains : ∃ r, risk r)
+    (combine : ∀ x y, date x → risk y → ∃ z, date z ∧ risk z)
+    (moore : ∀ r, date r → ¬ risk r) : ¬ knows := by
+  intro h
+  obtain ⟨x,hx⟩ := assertible h
+  obtain ⟨y,hy⟩ := explains
+  obtain ⟨z,hd,hr⟩ := combine x y hx hy
+  exact moore z hd hr
+
+/-- 书页 35–38。允许撤回或另起一次回答时，两次许可并不强迫合答。
+这是对合并步骤的检验，不是原书对撤回是否妥当的语言判断。 -/
+theorem chamariSeparate :
+    ∃ date risk : Bool → Prop, (∃ r, date r) ∧ (∃ r, risk r) ∧
+      (∀ r, date r → ¬ risk r) ∧
+      ¬ (∀ x y, date x → risk y → ∃ z, date z ∧ risk z) := by
+  refine ⟨fun r => r = false,fun r => r = true,⟨false,rfl⟩,⟨true,rfl⟩,?_,?_⟩
+  · intro r a b
+    exact Bool.noConfusion (a.symm.trans b)
+  · intro h
+    obtain ⟨_,a,b⟩ := h false true rfl rfl
+    exact Bool.noConfusion (a.symm.trans b)
+
+/-- §2.3.2，书页 39–41。四个参数表示相应命题已达较高认识标准。
+将“赢”简化为规则兑现与所选句为真合取，排除碰巧获奖。规则证言
+不优于史实证言是实质补设。第 41 页所列 2 本身带否定，若依印文说
+2 为假，取两项均达标即可满足。 -/
+theorem strongerTest (rules history redWin blueWin : Prop)
+    (redNeeds : redWin → rules)
+    (ordering : rules → history) (blueEnough : rules → history → blueWin) :
+    ¬ (redWin ∧ ¬ blueWin) ∧ (redWin → ¬ ¬ blueWin) := by
+  have push : redWin → blueWin := fun r => blueEnough (redNeeds r) (ordering (redNeeds r))
+  exact ⟨fun h => h.2 (push h.1),fun r n => n (push r)⟩
+
+/-- §2.3.3，书页 42–43。权数仅给出有限模型中的主观或证据概率。
+先在原奖表上保留红真蓝假列，给它零权重。正权列两项同奖，
+故期望相同。若删去零权列，蓝真在剩余表也逐列最优。 -/
+theorem nullColumnTie (n : Nat) :
+    let value := fun a => n * prize a (true,true) + 0 * prize a (true,false)
+    value redTrue = value blueTrue ∧
+    WeaklyBeats prize redFixed redTrue blueTrue ∧
+    ¬ Best prize redFixed blueTrue ∧
+    Best prize (fun w => redFixed w ∧ blueFixed w) blueTrue := by
+  exact ⟨rfl,anisa_risk.2.2,beaten_not_best anisa_risk.2.2,
+    fun b w h => blue_best_assuming_date b w h.2⟩
+
+/-- §§2.3.4、2.6、4.3.2、9.7，书页 44–45、51、100、238–240。
+蓝句可换作目击故人或战役日期。基本性在这里关乎当前有无另需支持；
+给定证据足以排除相反列及第四章两条决策规范，游戏中无法兼有知识与
+基本性。即便另有可靠来路，也须另证它当下能免除再求支持的要求。 -/
+theorem blueBasicLimit (evidence knows basic allowed : (Pair → Prop) → Prop)
+    (rational : Pair → Prop)
+    (entry : ∀ p, knows p → basic p → evidence p)
+    (eae : ∀ p, evidence p → permitsExclusion allowed p)
+    (licensed : ∀ d a, allowed d → Best prize d a → rational a)
+    (avoid : ∀ a b, WeaklyBeats prize redFixed a b → ¬ rational b) :
+    ¬ evidence blueFixed ∧ (knows blueFixed → ¬ basic blueFixed) ∧
+    (basic blueFixed → ¬ knows blueFixed) := by
+  have noE := loses_date_by_witness evidence allowed rational eae licensed avoid
+  exact ⟨noE,fun k b => noE (entry _ k b),fun b k => noE (entry _ k b)⟩
+
+/-- 书页 44–45、51，回看书页 233、239。以同一已知集、不同的当前
+基本理由集见证证据改变而知识归属不变。沿用旧反例中的事实性与决策约束。
+false 为通常情形，true 为游戏。不把 EAE 的反向蕴涵带到通常情形。 -/
+theorem varyingBasis :
+    ∃ (k : (Pair → Prop) → Prop) (basic : Bool → (Pair → Prop) → Prop)
+      (allowed : (Pair → Prop) → Prop) (rat : Pair → Prop),
+      (∀ p, k p → p (true,true)) ∧ k blueFixed ∧ basic false blueFixed ∧
+      ¬ basic true blueFixed ∧
+      (∀ p, (k p ∧ basic true p) ↔ permitsExclusion allowed p) ∧
+      (∀ d a, allowed d → Best prize d a → rat a) ∧ rat redTrue ∧ ¬ rat blueTrue := by
+  obtain ⟨k,d,r,fact,kn,ek,ea,ok,_,red,blue,no⟩ := evidenceGame
+  refine ⟨k,fun c p => if c then supportAt redFixed p else k p,d,r,
+    fact,kn,kn,no,?_,ok,red,blue⟩
+  intro p
+  exact ⟨fun h => (ea p).mp h.2,fun h => ⟨ek p ((ea p).mpr h),(ea p).mpr h⟩⟩
+
+/-- §2.4 书页 47–48 表 2.1。n 和 m 是答对与答错的权数，单位取一美元。
+把自答相对于搜索所得的增益和损失代回旧定义。等号为同分，不给出
+拒绝同分方案的独立理由。 -/
+theorem darjaPrice (n m cost : Nat) (bounded : cost ≤ 50) :
+    (worth n m cost (50-cost) ↔ (n+m)*(50-cost) < n*50) ∧
+    (m*(50-cost) = n*cost ↔ (n+m)*(50-cost) = n*50) := by
+  have split : n*(50-cost) + n*cost = n*50 := by
+    rw [← Nat.mul_add,Nat.sub_add_cancel bounded]
+  unfold worth
+  rw [Nat.add_mul,← split]
+  omega
+
+/-- §2.7.1，书页 52–53。假定两人关心的问题可用同一指标表述。
+归知者与主体都要求被归知者的理性回答稳定时，恰须检验两个问题域之并。
+下例让回答只在一方关心的问题上改变。 -/
+theorem twoInterests {Q : Type} (a b stable : Q → Prop) :
+    ((∀ q, a q → stable q) ∧ (∀ q, b q → stable q)) ↔
+      ∀ q, a q ∨ b q → stable q := by
+  constructor
+  · exact fun h q e => e.elim (h.1 q) (h.2 q)
+  · exact fun h => ⟨fun q e => h q (Or.inl e),fun q e => h q (Or.inr e)⟩
+
+/-- 书页 52。对互不相交的两个单问题域，双方的稳定性要求分别可满足而
+另一方不满足；换成处处稳定的回答，又能同时通过。这里未断言通过即知。 -/
+theorem splitInterests :
+    let check := fun (who : Bool) (stable : Bool → Prop) =>
+      ∀ q, q = who → stable q
+    (∀ who, ∃ s, check who s ∧ ¬ check (!who) s) ∧
+    (∃ s, check true s ∧ check false s) := by
+  refine ⟨?_,fun _ => True,fun _ _ => trivial,fun _ _ => trivial⟩
+  intro who
+  refine ⟨fun q => q = who,fun _ h => h,?_⟩
+  intro other
+  have e : (!who) = who := other (!who) rfl
+  cases who <;> contradiction
+
+/-- §4.5，书页 108–110。观察进球过程时，设镜头所见与真比赛或拍片
+均相容。只有真比赛里的入网才算进球。把“是真比赛”补入前提后可推出
+进球，进球也蕴涵比赛，但观察自身仍不区分两种情形。 -/
+def adaGoal (w : Pair) := w.1 = true ∧ w.2 = true
+
+theorem adaPresupposition :
+    (∀ w, adaGoal w → w.2 = true) ∧
+    (∀ w : Pair, w.1 = true → w.2 = true → adaGoal w) ∧
+    (∃ u v : Pair, u.1 = true ∧ v.1 = true ∧ adaGoal u ∧ ¬ adaGoal v) ∧
+    ¬ (∃ read : Bool → Bool, ∀ w : Pair, w.1 = true → read w.1 = w.2) := by
+  refine ⟨fun _ h => h.2,fun _ h k => ⟨h,k⟩,
+    ⟨(true,true),(true,false),rfl,rfl,⟨rfl,rfl⟩,fun h => Bool.noConfusion h.2⟩,?_⟩
+  rintro ⟨read,e⟩
+  exact Bool.noConfusion ((e (true,false) rfl).symm.trans (e (true,true) rfl))
+
+/-- §4.6.1，书页 113–115。设 A、B 同真权重 n，仅 A 和仅 B 分别权重 m，
+m 正。四次比较各自省去公共分母和奖额。以第六章的比较和预设两种步骤
+记录同分的理由。只说结果相同，无法担保回答方法相同。 -/
+theorem margitSymmetry (n m : Nat) (overlap : 0 < n) (gap : 0 < m) :
+    let red := n+m
+    let blue := n+m
+    red = blue ∧ n < red ∧ n < blue ∧
+    (tieAnswer .compareRisk red n).1 = false ∧
+    (tieAnswer .compareRisk n blue).1 = false ∧
+    (tieAnswer .compareRisk red blue).1 = (tieAnswer .takeAsFixed n n).1 ∧
+    tieAnswer .compareRisk red blue ≠ tieAnswer .takeAsFixed n n ∧
+    0 < n := by
+  have lt : n < n+m := by omega
+  refine ⟨rfl,lt,lt,decide_eq_false (Nat.ne_of_gt lt),
+    decide_eq_false (Nat.ne_of_lt lt),?_,?_,overlap⟩
+  · exact (decide_eq_true (show n+m = n+m from rfl)).trans
+      (decide_eq_true (show n = n from rfl)).symm
+  · exact fun h => Route.noConfusion (congrArg Prod.snd h)
+
+/-- §4.6.2，书页 117–118。Pair 的两位现在分别为 A、B，算术句另行固定。
+删除任一单项的反例列后，红真仍严格胜过至少一列中的蓝真；两项共用才
+会把这类列全删尽。因而表中不推得蓝真严格优于红真。 -/
+def mortenPrize (a w : Pair) := prize a (true,w.1 && w.2)
+
+theorem mortenChoice :
+    WeaklyBeats mortenPrize redFixed redTrue blueTrue ∧
+    WeaklyBeats mortenPrize blueFixed redTrue blueTrue ∧
+    Best mortenPrize (fun w => redFixed w ∧ blueFixed w) blueTrue ∧
+    Best mortenPrize (fun w => redFixed w ∧ blueFixed w) redTrue := by
+  have bound : Best mortenPrize (fun _ => True) redTrue := by
+    rintro ⟨a,b⟩ ⟨x,y⟩ _
+    cases a <;> cases b <;> cases x <;> cases y <;> decide
+  refine ⟨⟨fun w _ => bound blueTrue w trivial,(true,false),rfl,by decide⟩,
+    ⟨fun w _ => bound blueTrue w trivial,(false,true),rfl,by decide⟩,?_,
+    fun a w _ => bound a w trivial⟩
+  intro a w hw
+  apply blue_best_assuming_date a (true,w.1 && w.2)
+  change (w.1 && w.2) = true
+  have f : w.1 = true := hw.1
+  have s : w.2 = true := hw.2
+  rw [f,s]
+  rfl
+
+/-- 书页 118–123。若两项均知就有合用许可，且许可表逐列最佳者可选，
+则蓝真不可选排除两项同知。这个推理没有判定是哪一项失知。 -/
+theorem mortenLimit (ok : (Pair → Prop) → Prop) (rat : Pair → Prop)
+    (ka kb : Prop) (joint : ka → kb → UsableTogether ok redFixed blueFixed)
+    (license : ∀ d a, ok d → Best mortenPrize d a → rat a)
+    (noBlue : ¬ rat blueTrue) : ¬ (ka ∧ kb) := by
+  rintro ⟨a,b⟩
+  obtain ⟨d,hd,sub⟩ := shared_table_closed (joint a b)
+    (r := fun w => redFixed w ∧ blueFixed w) (fun _ x y => ⟨x,y⟩)
+  exact noBlue (license d blueTrue hd (fun c w h => mortenChoice.2.2.1 c w (sub w h)))
+
+end PhilosophyLean.Weatherson
+
+namespace PhilosophyLean.Weatherson
+
+/-! §9.6，书页 234。第一位证人说 Jack 上山，第二位说 Jack 和 Jill
+做了同一件事。两种证言的可信度分别留作参数。只在固定背景、不另有
+击败理由的片段中，准许采纳报告及依据同行报告传递行动描述。 -/
+inductive HillClaim where
+  | firstReport | secondReport | jack | together | jill
+  deriving DecidableEq
+
+inductive HillProof (firstOK secondOK : Prop) (given : HillClaim → Prop) :
+    HillClaim → Prop where
+  | cited {c} : given c → HillProof firstOK secondOK given c
+  | acceptJack : firstOK → HillProof firstOK secondOK given .firstReport →
+      HillProof firstOK secondOK given .jack
+  | acceptSame : secondOK → HillProof firstOK secondOK given .secondReport →
+      HillProof firstOK secondOK given .together
+  | relay : HillProof firstOK secondOK given .jack →
+      HillProof firstOK secondOK given .together → HillProof firstOK secondOK given .jill
+
+/-- 书页 234。对第二段证言推导归纳，把每次引用 A 换成由 Γ 得到的
+推导。这里的 Cut 依赖规则在扩充前提后仍然有效。 -/
+theorem testimonyCut {f s : Prop} {g d : HillClaim → Prop} {a b : HillClaim}
+    (left : HillProof f s g a) (right : HillProof f s (fun x => x = a ∨ d x) b) :
+    HillProof f s (fun x => g x ∨ d x) b := by
+  have lifted : HillProof f s (fun x => g x ∨ d x) a := by
+    clear right
+    induction left with
+    | cited h => exact .cited (Or.inl h)
+    | acceptJack ok _ ih => exact .acceptJack ok ih
+    | acceptSame ok _ ih => exact .acceptSame ok ih
+    | relay _ _ u v => exact .relay u v
+  induction right with
+  | cited h =>
+    rcases h with e | h
+    · exact e.symm ▸ lifted
+    · exact .cited (Or.inr h)
+  | acceptJack ok _ ih => exact .acceptJack ok ih
+  | acceptSame ok _ ih => exact .acceptSame ok ih
+  | relay _ _ u v => exact .relay u v
+
+/-- 在只给两份证言的片段中，两项采信都不可少。这里排除了其他独立线索。 -/
+theorem hillWitnesses (f s : Prop) :
+    HillProof f s (fun x => x = .firstReport ∨ x = .secondReport) .jill ↔ f ∧ s := by
+  constructor
+  · intro h
+    cases h with
+    | cited e => cases e <;> contradiction
+    | relay j t =>
+      constructor
+      · cases j with
+        | cited e => cases e <;> contradiction
+        | acceptJack ok _ => exact ok
+      · cases t with
+        | cited e => cases e <;> contradiction
+        | acceptSame ok _ => exact ok
+  · rintro ⟨hf,hs⟩
+    apply testimonyCut (g := fun x => x = .firstReport)
+      (d := fun x => x = .secondReport) (a := .jack)
+    · exact .acceptJack hf (.cited rfl)
+    · exact .relay (.cited (Or.inl rfl)) (.acceptSame hs (.cited (Or.inr rfl)))
+
+/-- 书页 235。A 和 B 都是“会飞”。直接给定的飞行事实与通常由鸟类
+身份作出的可推翻判断分开。企鹅信息只阻断后一条途径。 -/
+inductive BirdClaim where
+  | bird | penguin | flies
+  deriving DecidableEq
+
+def flightFrom (p : BirdClaim → Prop) :=
+  p .flies ∨ (p .bird ∧ ¬ p .penguin)
+
+/-- 书页 234–235。任一可直接使用已给前提的关系，若把 Cut 限制到
+A = B，这一限制恰好就是增加背景不取消第一步。无须假设全体 Cut。 -/
+theorem diagonalCut {C : Type} (r : (C → Prop) → C → Prop)
+    (premise : ∀ p x, p x → r p x) :
+    (∀ (g d : C → Prop) a, r g a → r (fun x => x = a ∨ d x) a →
+      r (fun x => g x ∨ d x) a) ↔
+    (∀ (g d : C → Prop) a, r g a → r (fun x => g x ∨ d x) a) := by
+  constructor
+  · intro cut g d a h
+    exact cut g d a h (premise _ a (Or.inl rfl))
+  · intro mono g d a h _
+    exact mono g d a h
+
+theorem tweetyDefeat :
+    let g := fun x : BirdClaim => x = .bird
+    let d := fun x : BirdClaim => x = .penguin
+    flightFrom g ∧ flightFrom (fun x => x = .flies ∨ d x) ∧
+      ¬ flightFrom (fun x => g x ∨ d x) := by
+  refine ⟨Or.inr ⟨rfl,by decide⟩,Or.inl (Or.inl rfl),?_⟩
+  rintro (yes | ⟨_,no⟩)
+  · cases yes <;> contradiction
+  · exact no (Or.inr rfl)
+
+/-- 书页 235 注 6。设外推上限是已覆盖半径的 k 倍，k 是正整数。
+d 正且 k 大于一时，第二次外推到 dk²；只给原观察不能得到这个范围。 -/
+def scaledReach (k base goal : Nat) := goal ≤ base*k
+
+theorem scaledJump (d k : Nat) (hd : 0 < d) (hk : 1 < k) :
+    scaledReach k d (d*k) ∧ scaledReach k (max d d) (d*k) ∧
+    scaledReach k (max (d*k) d) (d*k*k) ∧ ¬scaledReach k (max d d) (d*k*k) := by
+  have pos : 0 < k := by omega
+  have small : d < d*k := by
+    have h := Nat.mul_lt_mul_of_pos_left hk hd
+    simpa using h
+  have large := (positive_scale d (d*k) k pos).mpr small
+  unfold scaledReach
+  rw [show max d d = d by omega,show max (d*k) d = d*k by omega]
+  exact ⟨Nat.le_refl _,Nat.le_refl _,Nat.le_refl _,Nat.not_le_of_lt large⟩
+
+theorem scaledCutBoundary (k : Nat) (positive : 0 < k) :
+    CutFor (scaledReach k) ↔ k = 1 := by
+  constructor
+  · intro cut
+    by_cases h : k = 1
+    · exact h
+    · obtain ⟨l,_,r,fail⟩ := scaledJump 1 k (by decide) (by omega)
+      exact False.elim (fail (cut 1 1 _ _ l r))
+  · rintro rfl
+    have old := (cutBoundary 0).mpr rfl
+    simpa [CutFor,scaledReach,suggests] using old
+
+/-- 书页 236。A、B 的原表述是环带。只有把原内圈与相接环带合用，
+才得到下一次推理所需的整圆。用自然数标记距离，边界属于内圈。 -/
+theorem annulusJoin (d m : Nat) (g : Nat → Prop) :
+    ((∀ i, i ≤ d → g i) ∧ (∀ i, d < i → i ≤ d+m → g i)) ↔
+      ∀ i, i ≤ d+m → g i := by
+  constructor
+  · intro h i hi
+    by_cases near : i ≤ d
+    · exact h.1 i near
+    · exact h.2 i (by omega) hi
+  · intro h
+    exact ⟨fun i hi => h i (by omega),fun i _ hi => h i hi⟩
+
+/-- 书页 236。迈阿密例只比较近程与远程。若背景有固定预测上限，
+越过上限后只可取已观察的范围，则短推可行、长推受阻仍与 Cut 相容。 -/
+def cappedForecast (limit base goal : Nat) := goal ≤ max base limit
+
+theorem horizonAlone (d m : Nat) (pos : 0 < m) :
+    cappedForecast (d+m) d (d+m) ∧ ¬ cappedForecast (d+m) d (d+m+m) ∧
+      ¬ cappedForecast (d+m) (d+m) (d+m+m) ∧ CutFor (cappedForecast (d+m)) := by
+  unfold CutFor cappedForecast
+  refine ⟨by omega,by omega,by omega,?_⟩
+  intro g delta a b l r
+  omega
+
+/-- 书页 237，对读 238–239。若当下的证据能把外推起点推进到其覆盖界，
+而没有另作观察时的全部许可仍受原余量约束，则已推知的边界命题还不能
+充当这种证据。取得新观察后，结论改变。未假定一切观察都成为知识。 -/
+theorem inferredNotBasic (d m : Nat) (positive : 0 < m)
+    (known evidence : Nat → Prop) (first : known (d+m))
+    (useEvidence : ∀ a b, evidence a → suggests m a b → suggests m d b) :
+    ¬ (∀ a, known a → evidence a) ∧ ¬ evidence (d+m) ∧
+      ¬ suggests m d (d+m+m) ∧ suggests m (d+m) (d+m+m) := by
+  have far : ¬suggests m d (d+m+m) := by
+    simpa using (marginBreaksCut d m positive).2.2.2
+  have next : suggests m (d+m) (d+m+m) := Nat.le_refl _
+  have no : ¬ evidence (d+m) := fun e => far (useEvidence _ _ e next)
+  exact ⟨fun h => no (h _ first),no,far,next⟩
+
+end PhilosophyLean.Weatherson
+
+/-!
+Velleman, *Foundations for Moral Relativism*, III.2, pp. 37--51.
+
+The finite examples below separate the scope of a requirement from its content,
+and a true named proposition from the self-location needed for guidance.  The
+models of Athens and Bali are idealized standards already declared in the main
+module; they are not classifications of every member of either society.
+-/
+namespace PhilosophyLean.Velleman.AristotleInBali
+
+open PhilosophyLean.Velleman
+
+inductive Place where
+  | quintopino | podunk
+  deriving DecidableEq
+
+inductive Language where
+  | spanish | english
+  deriving DecidableEq
+
+def localLanguage : Place → Language
+  | .quintopino => .spanish
+  | .podunk => .english
+
+/-- A de-indexed proposition fixes a place as part of its content. -/
+def linguisticFact (target : Place) (language : Language) : Prop :=
+  localLanguage target = language
+
+/-- A strictly local requirement is in force only where its target is present.
+    The equality of places records scope, not an extra condition in the content. -/
+def inForceAt (utterance target : Place) (language : Language) : Prop :=
+  utterance = target ∧ linguisticFact target language
+
+/-- The Spanish fact about Quintopino remains true from Podunk, while the local
+    requirement concerning Quintopino is not in force there. -/
+theorem fact_stable_requirement_local :
+    linguisticFact .quintopino .spanish ∧
+    inForceAt .quintopino .quintopino .spanish ∧
+    ¬ inForceAt .podunk .quintopino .spanish := by
+  refine ⟨rfl, ⟨rfl, rfl⟩, ?_⟩
+  intro h
+  exact Place.noConfusion h.1
+
+/-- If every true named fact generated the corresponding requirement at every
+    place, a universal requirement would reappear in the background.  The local
+    scope model refutes precisely that strengthening. -/
+theorem no_universal_background :
+    ¬ (∀ utterance target language,
+      linguisticFact target language → inForceAt utterance target language) := by
+  intro h
+  have hlocal := h .podunk .quintopino .spanish rfl
+  exact Place.noConfusion hlocal.1
+
+/-- A fixed linguistic recommendation guides all still-live locations only when
+    it gives the local language at each of them. -/
+def ReportGuides (live : Place → Prop) (language : Language) : Prop :=
+  ∀ actual, live actual → localLanguage actual = language
+
+def LocatedAt (live : Place → Prop) (target : Place) : Prop :=
+  ∀ actual, live actual → actual = target
+
+/-- For Spanish, practical guidance is equivalent to locating the hearer in
+    Quintopino.  Merely stating the true named proposition does not supply this
+    indexical link. -/
+theorem spanish_guides_iff_located (live : Place → Prop) :
+    ReportGuides live .spanish ↔ LocatedAt live .quintopino := by
+  constructor
+  · intro h actual ha
+    cases actual with
+    | quintopino => rfl
+    | podunk => exact Language.noConfusion (h .podunk ha)
+  · intro h actual ha
+    rw [h actual ha]
+    rfl
+
+/-- The named fact is true although it cannot give one fixed instruction while
+    both possible self-locations remain live. -/
+theorem named_truth_without_self_location :
+    linguisticFact .quintopino .spanish ∧
+    ¬ ReportGuides (fun _ => True) .spanish := by
+  refine ⟨rfl, ?_⟩
+  intro h
+  exact Language.noConfusion (h .podunk True.intro)
+
+/-- Coordination is imposed only along actual channels of interaction. -/
+def Coordinates (contact : Place → Place → Prop)
+    (speech : Place → Language) : Prop :=
+  ∀ x y, contact x y → speech x = speech y
+
+/-- Different local languages coordinate under geographic isolation.  Once
+    technology supplies cross-place contact, the same assignment no longer
+    coordinates.  Thus locality uses Velleman's two simplifying assumptions;
+    it is not inferred from geography alone. -/
+theorem locality_depends_on_contact :
+    Coordinates (fun x y => x = y) localLanguage ∧
+    ¬ Coordinates (fun _ _ => True) localLanguage := by
+  constructor
+  · intro x y h
+    rw [h]
+  · intro h
+    exact Language.noConfusion (h .quintopino .podunk True.intro)
+
+inductive Project where
+  | playTennis | entertainChild
+  deriving DecidableEq
+
+/-- `outwardProject` records the first-order appearance; `wellAim` records the
+    activity the subject is trying to perform well. -/
+structure Attempt where
+  outwardProject : Project
+  wellAim : Project
+
+def authoredAs (a : Attempt) (p : Project) : Prop := a.wellAim = p
+
+/-- A formal witness for Velleman's redescription of deliberately poor tennis.
+    It shows that the second-order aim can select a different action description;
+    it does not prove that every case of intentional underperformance must do so. -/
+theorem underperformance_redescription :
+    ∃ a : Attempt,
+      a.outwardProject = .playTennis ∧
+      ¬ authoredAs a .playTennis ∧
+      authoredAs a .entertainChild := by
+  refine ⟨⟨.playTennis, .entertainChild⟩, rfl, ?_, rfl⟩
+  exact Project.noConfusion
+
+/-- The Aristotelian mean and the Balinese ceremonial ideal can overlap in one
+    performance while remaining extensionally distinct.  The common item is the
+    second-order form of assessing how an activity is done, not a shared content. -/
+theorem mean_and_ceremony_share_form_not_content :
+    (∃ x, meets .mean x ∧ meets .ceremony x) ∧
+    (∃ x, meets .mean x ∧ ¬ meets .ceremony x) ∧
+    (∃ x, meets .ceremony x ∧ ¬ meets .mean x) := by
+  refine ⟨⟨⟨false, false, true, true⟩, rfl, rfl⟩,
+    ⟨⟨⟨false, false, true, false⟩, rfl, ?_⟩,
+      ⟨⟨false, false, false, true⟩, rfl, ?_⟩⟩⟩
+  · exact Bool.noConfusion
+  · exact Bool.noConfusion
+
+def directSchema : Schema Bool Bool := ⟨id, id⟩
+
+def reversedSchema : Schema Bool Bool := ⟨Bool.not, Bool.not⟩
+
+/-- Two isolated groups can each package and unpack behavior successfully by a
+    different public code.  Coordination within either group therefore does not
+    by itself select one globally privileged conception of agency. -/
+theorem local_schemas_coordinate_differently :
+    Coordinated directSchema ∧ Coordinated reversedSchema ∧
+    ∀ a, directSchema.perform a ≠ reversedSchema.perform a := by
+  refine ⟨fun _ => rfl, ?_, ?_⟩
+  · intro a
+    cases a <;> rfl
+  · intro a
+    cases a <;> decide
+
+/-- A private collapse of publicly distinct action descriptions is incompatible
+    with successful mutual interpretation.  This is the point at which the
+    socially learned well/bad distinction acquires authority in the argument. -/
+theorem private_collapse_breaks_interpretation (s : Schema A S)
+    (coordinated : Coordinated s) {well badly : A} (different : well ≠ badly)
+    (collapsed : s.perform well = s.perform badly) : False :=
+  public_distinctions s coordinated different collapsed
+
+/-- Interpretive resources newly supplied by a strictly better outlook are not
+    already available from the old outlook.  Hence improvement can recommend a
+    move, but cannot yet function as guidance from the unaltered standpoint. -/
+def AvailableFrom (current candidate : Outlook) : Prop :=
+  ∀ n, candidate.canInterpret n → current.canInterpret n
+
+theorem better_schema_not_yet_available {current candidate : Outlook}
+    (better : Improves current candidate) : ¬ AvailableFrom current candidate := by
+  intro available
+  obtain ⟨n, inCandidate, notCurrent⟩ := better.2
+  exact notCurrent (available n inCandidate)
+
+end PhilosophyLean.Velleman.AristotleInBali
+
+namespace PhilosophyLean.Weatherson
+
+/-! §3.1，书页 55–58。这里的 belief 是与知识有分析联系、可作审议起点的
+强意义状态，不据英语中的 think、guess 等词直接分类。下列投注模型只重建
+本节所需的输入/输出差别：固定 2004 年事实的逐列支配与按正权数比较期望，
+可以得到同一选择，但不是同一推理。模型不把最终选择反推为起点。 -/
+def redSoxBet (takeB currentWin : Bool) : Nat :=
+  if currentWin then (if takeB then 60 else 50) else 0
+
+def weightedRedSoxBet (wins : Nat) (takeB : Bool) : Nat :=
+  wins * (if takeB then 60 else 50)
+
+theorem sameChoiceDifferentRoutes (wins : Nat) (positive : 0 < wins) :
+    WeaklyBeats redSoxBet (fun _ => True) true false ∧
+      weightedRedSoxBet wins false < weightedRedSoxBet wins true := by
+  constructor
+  · refine ⟨?_,true,trivial,by decide⟩
+    intro w _
+    cases w <;> decide
+  · unfold weightedRedSoxBet
+    exact Nat.mul_lt_mul_of_pos_left (by decide) positive
+
+/-! §3.2，书页 58–60。细化地图的改用可能只在理论关切和实践关切合在
+一起时发生；这个有限开关只见证“两项各自不足，合取足够”的逻辑形状，
+不把现实中的经济模型或关切强度还原成布尔值。 -/
+def detailedMap (theoretical practical : Bool) : Prop :=
+  theoretical = true ∧ practical = true
+
+theorem combinedInterestsCanSwitch :
+    ¬ detailedMap true false ∧ ¬ detailedMap false true ∧
+      detailedMap true true := by
+  unfold detailedMap
+  decide
+
+/-! §3.3，书页 60–62。recommended 表示随任务应使用的地图，used 表示实际
+使用的地图。Stubbie 式恒定使用者既不随关切改变，也会在规范要求改变时
+违背该规范。这把 belief 应当随关切改变与 belief 本身必然随关切改变分开。
+该结果不判定可逆、可预测、无明显情绪三项是否足以证明构成性而非因果性。 -/
+def FollowsMapNorm {I M : Type} (recommended used : I → M) : Prop :=
+  ∀ i, used i = recommended i
+
+def InterestSensitiveMap {I M : Type} (used : I → M) : Prop :=
+  ∃ i j, used i ≠ used j
+
+theorem stubbornNormMetaphysicsSeparate {I M : Type} (recommended : I → M)
+    (i j : I) (m : M) (different : recommended i ≠ recommended j) :
+    ¬ FollowsMapNorm recommended (fun _ => m) ∧
+      ¬ InterestSensitiveMap (fun _ : I => m) := by
+  constructor
+  · intro follows
+    exact different ((follows i).symm.trans (follows j))
+  · rintro ⟨_,_,change⟩
+    exact change rfl
+
+/-! §3.4，书页 62–65。Pair 的第一位是本季是否夺冠，第二位是 2004 年
+是否夺冠。Sully 的表保留本季的两个结果，却只保留第二位为真的列；这让
+历史句在每列为真，但没有把表误作穷尽世界的分区。plain 与 supposing 的
+值编码回答连同作答路线在本例中相同。 -/
+def sullyMind : Dispositions Unit Pair Bool where
+  columns _ w := w.2 = true
+  invokesDominance _ := True
+  interested _ := True
+  plain _ := true
+  supposing _ _ := true
+
+theorem sullyTakesHistoryGiven :
+    Given sullyMind (fun w => w.2 = true) ∧
+      sullyMind.columns () (true,true) ∧
+      sullyMind.columns () (false,true) ∧
+      ¬ sullyMind.columns () (true,false) ∧
+      BeliefConditions sullyMind (fun w => w.2 = true) := by
+  have given : Given sullyMind (fun w => w.2 = true) := by
+    exact ⟨(),True.intro,⟨(true,true),rfl⟩,fun _ h => h⟩
+  refine ⟨given,rfl,rfl,?_,given,?_⟩
+  · intro h
+    exact Bool.noConfusion h
+  intro q _
+  cases q
+  rfl
+
+/-! §3.5，书页 66–69。相关条件问题只要求当前关心的问题在预设 p 前后
+保持同一回答及理由。false 是当前关心的问题，true 是未关心的问题；后者
+可以改变而不违反 RCQ。列与 p 的设置同时满足 Given，故该例还检验 RCQ
+确实弱于不加限制地量化所有问题。它不是对联合充分性的反例。 -/
+def selectiveQuestionMind : Dispositions Bool Unit Bool where
+  columns _ _ := True
+  invokesDominance _ := True
+  interested q := q = false
+  plain _ := false
+  supposing _ q := q
+
+theorem relevantQuestionsNotUnrestricted :
+    BeliefConditions selectiveQuestionMind (fun _ => True) ∧
+      ¬ ∀ q, selectiveQuestionMind.plain q =
+        selectiveQuestionMind.supposing (fun _ => True) q := by
+  constructor
+  · constructor
+    · exact ⟨false,True.intro,⟨(),True.intro⟩,fun _ _ => True.intro⟩
+    · intro q interested
+      subst q
+      rfl
+  · intro unrestricted
+    have bad := unrestricted true
+    exact Bool.noConfusion bad
+
+end PhilosophyLean.Weatherson
+
+/-!
+J. David Velleman, Foundations for Moral Relativism, 2nd expanded ed. (2015).
+IV, VI, VII. Page references below use the printed edition, plus 13 for PDF.
+The examples test implications of the readings. A verdict about the practices
+reported in the cited ethnographies is not built into the proofs.
+-/
+namespace PhilosophyLean.Velleman.Doables
+
+open PhilosophyLean.Velleman
+
+variable {A B S W : Type}
+
+/-! IV，53–58、68–69 页。用描述的行动者选项与可观察表现取不同的域。
+先检验“做平常人”中的预期。两位行动者都能预见他人通常怎样做，
+不等于只要碰巧做法相同便已在按预期行事。 -/
+
+def followsOthers (act expect : Bool → A) :=
+  ∀ i, act i = expect i ∧ expect i = act (!i)
+
+theorem matching_and_anticipating :
+    (∀ a : Bool, followsOthers (fun _ => a) (fun _ => a)) ∧
+    (∃ act expect : Bool → Bool, act false = act true ∧ ¬ followsOthers act expect) :=
+  ⟨fun _ _ => ⟨rfl,rfl⟩,fun _ => false,fun _ => true,rfl,
+    fun h => Bool.noConfusion (h false).1⟩
+
+/-- 同一信号可供两组人内部使用。一旦交往，保持各自读法并要求对方
+按自己的原描述理解，有别于经过对译再识别。 -/
+def readsAcross (sender : Schema A S) (hearer : Schema B S) (translate : A → B) :=
+  ∀ a, hearer.interpret (sender.perform a) = translate a
+
+theorem contact_can_require_translation :
+    let s := AristotleInBali.directSchema
+    let t := AristotleInBali.reversedSchema
+    Coordinated s ∧ Coordinated t ∧ ¬ readsAcross s t id ∧
+      readsAcross s t Bool.not ∧ readsAcross t s Bool.not ∧
+      ∀ x : Bool, !(!x) = x := by
+  have h := AristotleInBali.local_schemas_coordinate_differently
+  refine ⟨h.1,h.2.1,fun e => Bool.noConfusion (e false),fun _ => rfl,fun _ => rfl,?_⟩
+  intro x
+  cases x <;> rfl
+
+/-- 书页 57 的发明例外。Option A 标出一种刚增添的描述，没有事先列出
+所有可发明之事。此处额外固定旧表现与信号域，并要求新做法也获准确解读。
+这项要求比“有人首先想出了这种做法”严格。 -/
+def publicExtension (s : Schema A S) (t : Schema (Option A) S) :=
+  Coordinated t ∧ ∀ a, t.perform (some a) = s.perform a
+
+theorem extension_criterion [DecidableEq S] (s : Schema A S) (h : Coordinated s) :
+    (∃ t, publicExtension s t) ↔ ∃ z : S, ∀ a, s.perform a ≠ z := by
+  constructor
+  · rintro ⟨t,ok,old⟩
+    refine ⟨t.perform none,?_⟩
+    intro a e
+    exact public_distinctions t ok (show some a ≠ none from fun f => Option.noConfusion f)
+      ((old a).trans e)
+  · rintro ⟨z,fresh⟩
+    let t : Schema (Option A) S :=
+      ⟨fun p => match p with
+        | none => z
+        | some a => s.perform a,
+        fun x => if x = z then none else some (s.interpret x)⟩
+    refine ⟨t,?_,fun _ => rfl⟩
+    intro p
+    cases p with
+    | none =>
+      change (if z = z then none else some (s.interpret z)) = none
+      exact if_pos rfl
+    | some a =>
+      change (if s.perform a = z then none else some (s.interpret (s.perform a))) = some a
+      exact (if_neg (fresh a)).trans (congrArg some (h a))
+
+/-- 标注语境这一补设改变识别的条件。在原信号已经用尽的情形也能
+保留投影到旧域的全部表现，且可加入新描述。 -/
+theorem context_reopens_extension :
+    let s := AristotleInBali.directSchema
+    (¬ ∃ t, publicExtension s t) ∧
+    (∃ t : Schema (Option Bool) (Bool × Bool),
+      Coordinated t ∧ ∀ a, (t.perform (some a)).1 = s.perform a) := by
+  have h := AristotleInBali.local_schemas_coordinate_differently.1
+  constructor
+  · intro ext
+    obtain ⟨z,fresh⟩ := (extension_criterion AristotleInBali.directSchema h).mp ext
+    exact fresh z rfl
+  · let t : Schema (Option Bool) (Bool × Bool) :=
+      ⟨fun p => match p with
+        | none => (false,true)
+        | some a => (a,false),
+        fun x => if x.2 then none else some x.1⟩
+    refine ⟨t,?_,fun _ => rfl⟩
+    intro p
+    cases p <;> rfl
+
+/-- 58 页注 9、59、67 页。以同一批被描述的表现为比较材料。
+一个分类将两例分开，另一个归并时，逐例翻回细分类的函数不存在。
+粗分类仍可有覆盖全部实例的单向译法。未用词形数目判定概念数目。 -/
+theorem collapse_blocks_recovery (fine : S → A) (coarse : S → B)
+    {x y : S} (split : fine x ≠ fine y) (same : coarse x = coarse y) :
+    (¬ ∃ decode : B → A, ∀ z, decode (coarse z) = fine z) ∧
+    ¬ (∀ p : A → Prop, ∃ q : B → Prop, ∀ z, p (fine z) ↔ q (coarse z)) := by
+  constructor
+  · rintro ⟨d,h⟩
+    exact split ((h x).symm.trans ((congrArg d same).trans (h y)))
+  · intro all
+    obtain ⟨q,h⟩ := all (fun a => fine x = a)
+    have yes := (h x).mp rfl
+    rw [same] at yes
+    exact split ((h y).mpr yes)
+
+/-- “每地都有这个大类下的做法”允许某地无涵盖整类的单一行动概念。
+补设两个不同的实例与两种概念划分。同一语言中也可能另有非单词的表达。 -/
+theorem shared_category_not_shared_concept :
+    ∃ recognizes : Bool → Bool → Bool → Prop,
+      (∀ place token, ∃ concept, recognizes place concept token) ∧
+      (∃ concept, ∀ token, recognizes true concept token) ∧
+      (¬ ∃ concept, ∀ token, recognizes false concept token) := by
+  let r := fun place concept token : Bool => if place then True else concept = token
+  refine ⟨r,?_,⟨true,fun _ => True.intro⟩,?_⟩
+  · intro place token
+    cases place
+    · exact ⟨token,rfl⟩
+    · exact ⟨token,True.intro⟩
+  · rintro ⟨c,h⟩
+    have f : c = false := h false
+    exact Bool.noConfusion (f.symm.trans (h true))
+
+/-! 60–67 页。以下记录 Velleman 援用的语用测试，非所有方言的语法。
+“未见报道”是否直接驳到断言内容，与说话人能否接着说“我知道并非如此”、
+听者可否拒绝受请考虑该命题，构成三种独立测试。 -/
+inductive Move where
+  | reportative | bare | lexicalReport | modal | invitation
+
+inductive Probe where
+  | denyReport | appendKnownFalse | declineInvitation
+
+def felicitous : Move → Probe → Prop
+  | .reportative, .appendKnownFalse => True
+  | .lexicalReport, .denyReport => True
+  | .invitation, .declineInvitation => True
+  | .invitation, .appendKnownFalse => True
+  | _, _ => False
+
+/-- 只需对每个候选找到一个不合的应答。其余格子的约定不参与排除。 -/
+theorem presentation_not_among_candidates (m : Move) (other : m ≠ .reportative) :
+    ∃ q, ¬ (felicitous .reportative q ↔ felicitous m q) := by
+  cases m with
+  | reportative => exact False.elim (other rfl)
+  | bare => exact ⟨.appendKnownFalse,fun h => h.mp True.intro⟩
+  | lexicalReport => exact ⟨.denyReport,fun h => h.mpr True.intro⟩
+  | modal => exact ⟨.appendKnownFalse,fun h => h.mp True.intro⟩
+  | invitation => exact ⟨.declineInvitation,fun h => h.mpr True.intro⟩
+
+/-- 书页 65。以说法被当作假而不问说话人意向，无法重建另须故意的
+评价。只取同样被当作假的两项，命题真值与被认为假也不可混写。 -/
+theorem perceived_falsity_underdetermines_intent :
+    ¬ ∀ p : Bool → Prop, ∃ q : Unit → Prop,
+        ∀ z : Bool, p (id z) ↔ q ((fun _ : Bool => ()) z) :=
+  (collapse_blocks_recovery id (fun _ : Bool => ())
+    (x := false) (y := true) (by decide) rfl).2
+
+/-! IV，69–71 页，VI，108–109 页。交往双方各自认为哪些处境还可能。
+任一方引出的任意有限链刻画共同知识。把事实、各知及共同知识分层。
+信号是否足够可靠、信心何时算知识，在此都是模型外的认识论问题。 -/
+inductive Reach (r : Bool → W → W → Prop) (w : W) : W → Prop where
+  | here : Reach r w w
+  | step {x y : W} (i : Bool) : Reach r w x → r i x y → Reach r w y
+
+def common (r : Bool → W → W → Prop) (w : W) (p : W → Prop) :=
+  ∀ x, Reach r w x → p x
+
+def everyone (r : Bool → W → W → Prop) (w : W) (p : W → Prop) :=
+  ∀ i x, r i w x → p x
+
+theorem common_transfer (r : Bool → W → W → Prop) (w : W) (p q : W → Prop)
+    (bridge : ∀ x, p x → q x) (hp : common r w p) :
+    q w ∧ everyone r w q ∧ common r w q :=
+  ⟨bridge w (hp _ .here), fun i x e => bridge x (hp _ (.step i .here e)),
+    fun x e => bridge x (hp x e)⟩
+
+/-- 以处境中所见信号相同构造两项等价关系。实际情形及双方直接
+认为可能的情形均共享分类，但经另一方再看一步就可能失效。 -/
+inductive Scene where
+  | street | doorway | gathering
+  deriving DecidableEq
+
+def cue : Bool → Scene → Bool
+  | false, .gathering => true
+  | true, .street => true
+  | _, _ => false
+
+def indistinguishable (i : Bool) (x y : Scene) := cue i x = cue i y
+
+theorem each_knows_but_not_common :
+    let shared := fun x : Scene => x ≠ .gathering
+    shared .street ∧ everyone indistinguishable .street shared ∧
+    ¬ common indistinguishable .street shared := by
+  refine ⟨by decide,?_,?_⟩
+  · intro i x e bad
+    change x = .gathering at bad
+    subst x
+    cases i <;> exact Bool.noConfusion e
+  · intro c
+    have first : Reach indistinguishable .street .doorway :=
+      Reach.step (r := indistinguishable) (w := Scene.street) (x := Scene.street) (y := Scene.doorway) false .here rfl
+    have path : Reach indistinguishable .street .gathering :=
+      Reach.step (r := indistinguishable) (w := Scene.street) (x := Scene.doorway) (y := Scene.gathering) true first rfl
+    exact c _ path rfl
+
+/-- 只有相互条件化的意向才满足此处的共同意向前件。
+桥接条件说明为何必须识别彼此所意向的行动，非由共同知识的形式推出。 -/
+theorem taxonomy_for_joint_plans (r : Bool → W → W → Prop) (w : W)
+    (conditional identifies : W → Bool → Prop)
+    (jointPlan : common r w (fun x => ∀ i, conditional x i))
+    (need : ∀ x i, conditional x i → conditional x (!i) → identifies x i) :
+    common r w (fun x => ∀ i, identifies x i) :=
+  (common_transfer r w _ _ (fun x both i => need x i (both i) (both (!i))) jointPlan).2.2
+
+/-! IV，72–73 页。Broome 例只重建成对的严格选择。给定任意非对称
+的选择资料，将“选择 a、放弃 b”作为新单位。记录中的胜项严格优于
+其余各项。这一构造保证传递性，却未给出依什么理由作这些区分。 -/
+def asymmetric (p : A → A → Prop) := ∀ a b, p a b → ¬ p b a
+
+def transitive (p : A → A → Prop) := ∀ a b c, p a b → p b c → p a c
+
+def splitPreference (p : A → A → Prop) (x y : A × A) := p x.1 x.2 ∧ ¬ p y.1 y.2
+
+def reproduces (p : A → A → Prop) (q : A × A → A × A → Prop) :=
+  ∀ a b, q (a,b) (b,a) ↔ p a b
+
+theorem splitting_rationalizes (p : A → A → Prop) (h : asymmetric p) :
+    asymmetric (splitPreference p) ∧ transitive (splitPreference p) ∧
+    reproduces p (splitPreference p) :=
+  ⟨fun _ _ xy yx => xy.2 yx.1,fun _ _ _ xy yz => ⟨xy.1,yz.2⟩,
+    fun a b => ⟨fun h' => h'.1,fun h' => ⟨h',h a b h'⟩⟩⟩
+
+/-- 一个强于逐案筛查的无差别原则。若被舍弃的选项永远无关，
+细分后的传递排序恰好只能复现本来就传递的严格选择。 -/
+def ignoresForgone (q : A × A → A × A → Prop) :=
+  ∀ a b u v x y, q (a,u) (b,v) ↔ q (a,x) (b,y)
+
+theorem indifference_test (p : A → A → Prop) :
+    (∃ q, transitive q ∧ reproduces p q ∧ ignoresForgone q) ↔ transitive p := by
+  constructor
+  · rintro ⟨q,t,h,neutral⟩ a b c ab bc
+    have first := (neutral a b b a c c).mp ((h a b).mpr ab)
+    have second := (neutral b c c b c c).mp ((h b c).mpr bc)
+    exact (h a c).mp ((neutral a c c c c a).mp (t _ _ _ first second))
+  · intro t
+    exact ⟨fun x y => p x.1 y.1,fun x y z => t x.1 y.1 z.1,
+      fun _ _ => Iff.rfl,fun _ _ _ _ _ _ => Iff.rfl⟩
+
+inductive Outing where
+  | sights | mountain | home
+  deriving DecidableEq
+
+def beats : Outing → Outing → Bool
+  | .sights, .mountain | .mountain, .home | .home, .sights => true
+  | _, _ => false
+
+def prefers (a b : Outing) := beats a b = true
+
+theorem broome_cycle :
+    (∃ q, transitive q ∧ reproduces prefers q) ∧
+    (¬ ∃ q, transitive q ∧ reproduces prefers q ∧ ignoresForgone q) := by
+  have asym : asymmetric prefers := by
+    intro a b
+    cases a <;> cases b <;> unfold prefers <;> decide
+  have lifted := splitting_rationalizes prefers asym
+  refine ⟨⟨_,lifted.2.1,lifted.2.2⟩,?_⟩
+  intro h
+  exact Bool.noConfusion ((indifference_test prefers).mp h .sights .mountain .home rfl rfl)
+
+/-- IV，73–74 页。理解外地所有选项不保证它们在本地都是可选项。
+显式区分理解与实际可选。对方框架内则能就同一对选项提出相反判断。 -/
+theorem understanding_and_local_dispute :
+    ∃ (visitor localView reassessment : Frame Bool) (understands : Bool → Prop),
+      (∀ a, understands a ∧ localView.available a) ∧
+      visitor.prefer false true ∧ localView.prefer true false ∧
+      ¬ Clash visitor localView Eq ∧ Clash reassessment localView Eq := by
+  let p := fun a b : Bool => a = false ∧ b = true
+  let visitor : Frame Bool := ⟨fun a => a = false,p⟩
+  let localView : Frame Bool := ⟨fun _ => True,fun a b => a = true ∧ b = false⟩
+  let reassessment : Frame Bool := ⟨localView.available,p⟩
+  refine ⟨visitor,localView,reassessment,fun _ => True,fun _ => ⟨True.intro,True.intro⟩,
+    ⟨rfl,rfl⟩,⟨rfl,rfl⟩,?_,false,true,false,true,
+    ⟨by decide,by decide,True.intro,True.intro,True.intro,True.intro,rfl,rfl⟩,
+    ⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
+  apply no_common_choice
+  rintro a b _ _ ⟨diff,_,ha,hb,_⟩
+  exact diff (Eq.trans ha (Eq.symm hb))
+
+end PhilosophyLean.Velleman.Doables
+
+namespace PhilosophyLean.Velleman.Sociality
+
+open PhilosophyLean.Velleman
+open PhilosophyLean.Velleman.Doables
+
+variable {W : Type}
+
+/-! VI，103–106 页。计划的施事位置是语义问题。计划的效力还要
+另给。下列模型把挂画者与是否挂成分开，把依计划而行与本来就会
+发生的事情分开。未把反事实差异当成一切因果性的必要条件。 -/
+inductive Hanger where
+  | self | other | both
+  deriving DecidableEq
+
+def IHang (h : Hanger) : Prop := h = .self
+
+def someoneHangs (_ : Hanger) : Prop := True
+
+theorem agent_in_plan :
+    (∀ h, IHang h → someoneHangs h) ∧
+    (∃ h, someoneHangs h ∧ ¬ IHang h) ∧
+    ¬ (∃ test : Unit → Prop, ∀ h : Hanger, IHang h ↔ test ()) := by
+  refine ⟨fun _ _ => True.intro,⟨.other,True.intro,fun h => Hanger.noConfusion h⟩,?_⟩
+  rintro ⟨test,t⟩
+  exact Hanger.noConfusion ((t .other).mpr ((t .self).mp rfl))
+
+/-- false 为挂画，true 为出售。两项计划都能如愿实现是局部成功条件。
+对计划唯一确定的反应函数与行动者眼前仍有两个可正确表象的未来相容。 -/
+theorem alternatives_under_deterministic_response :
+    ∃ response : Bool → Bool, Tracks id response ∧
+      (∀ p : Bool, ∃ result, response p = result ∧ ∀ other, response p = other → other = result) ∧
+      (¬ ∃ future, ∀ p, response p = future) ∧
+      (∃ routine : Bool → Bool, routine false = response false ∧ ¬ Tracks id routine) := by
+  have impossible := (rigid_reply_fails (id : Bool → Bool) (u := false) (v := true)
+    (by decide)).2
+  refine ⟨id,fun _ => rfl,fun p => ⟨p,rfl,fun _ h => h.symm⟩,?_,
+    fun _ => false,rfl,impossible false⟩
+  rintro ⟨future,constant⟩
+  exact impossible future (fun p => (constant p).symm)
+
+/-- VI，106 页，回接 II，19–21 页。固定回应确实不能满足相反要求。
+但按输入调整输出的两类规则都能通过这个行为测试。第一类根据“请求
+指向我”这一中间表象，第二类直接按输入分支。未判定后者具有告知意向。 -/
+theorem prompt_response_does_not_settle_reflexivity :
+    ∃ (respond : Bool → Bool → Bool) (direct : Bool → Bool),
+      (∀ cue : Bool, respond cue cue = direct cue) ∧
+      (∀ cue : Bool, respond cue (!cue) ≠ direct cue) ∧
+      Tracks id direct ∧ (∀ answer : Bool, ¬ Tracks id (fun _ : Bool => answer)) := by
+  refine ⟨fun _ addressed => addressed,id,fun _ => rfl,?_,fun _ => rfl,
+    (rigid_reply_fails (id : Bool → Bool) (u := false) (v := true) (by decide)).2⟩
+  intro cue
+  cases cue <;> decide
+
+/-! VI，108–110 页，对读 IV，69–70 页。前章共同知识用可达路径，
+这里检验任意有限次“双方各自看作如此”的展开。不把态度的自指内容
+等同于知识，也不假定人逐层执行无穷次心理操作。 -/
+def depth (r : Bool → W → W → Prop) (p : W → Prop) : Nat → W → Prop
+  | 0,w => p w
+  | n+1,w => p w ∧ everyone r w (depth r p n)
+
+theorem all_depths (r : Bool → W → W → Prop) (p : W → Prop) (w : W) :
+    (∀ n, depth r p n w) ↔ common r w p := by
+  constructor
+  · intro h x path
+    have persist : ∀ n, depth r p n x := by
+      induction path with
+      | here => exact h
+      | step i _ e ih => exact fun n => (ih (n+1)).2 i _ e
+    exact persist 0
+  · intro h n
+    have expand : ∀ x, Reach r w x → depth r p n x := by
+      induction n with
+      | zero => exact h
+      | succ n ih =>
+        intro x path
+        exact ⟨h x path,fun i _ e => ih _ (.step i path e)⟩
+    exact expand w .here
+
+/-- 逐个相邻地点由两位观察者轮流混同。每人的选项只有本身与至多
+一个邻点。每一给定有限深度都可通过而再往一步出错。 -/
+def parity : Nat → Bool
+  | 0 => false
+  | n+1 => !(parity n)
+
+def adjacent (i : Bool) (x y : Nat) :=
+  x = y ∨ (y = x+1 ∧ parity x = i) ∨ (x = y+1 ∧ parity y = i)
+
+theorem pair_information (i : Bool) :
+    (∀ x, adjacent i x x) ∧ (∀ x y, adjacent i x y → adjacent i y x) ∧
+    transitive (adjacent i) := by
+  have alt : ∀ x, parity x ≠ parity (x+1) := by
+    intro x
+    change parity x ≠ !(parity x)
+    cases parity x <;> decide
+  refine ⟨fun _ => .inl rfl,?_,?_⟩
+  · rintro x y (e|e|e)
+    · exact .inl e.symm
+    · exact .inr (.inr e)
+    · exact .inr (.inl e)
+  · rintro x y z (rfl|⟨rfl,a⟩|⟨rfl,a⟩) h
+    · exact h
+    · rcases h with e|⟨_,b⟩|⟨e,_⟩
+      · exact .inr (.inl ⟨e.symm,a⟩)
+      · exact False.elim (alt x (a.trans b.symm))
+      · exact .inl (Nat.succ.inj e)
+    · rcases h with e|⟨e,_⟩|⟨e,b⟩
+      · subst z
+        exact .inr (.inr ⟨rfl,a⟩)
+      · exact .inl e.symm
+      · subst y
+        exact False.elim (alt z (b.trans a.symm))
+
+theorem no_fixed_cutoff (n : Nat) :
+    depth adjacent (fun x => x ≤ n) n 0 ∧
+    ¬ common adjacent 0 (fun x => x ≤ n) := by
+  constructor
+  · have bound : ∀ d x, x+d ≤ n → depth adjacent (fun y => y ≤ n) d x := by
+      intro d
+      induction d with
+      | zero => exact fun _ h => h
+      | succ d ih =>
+        intro x h
+        refine ⟨Nat.le_trans (Nat.le_add_right x _) h,?_⟩
+        intro i y e
+        have step : y ≤ x+1 := by
+          rcases e with rfl|⟨rfl,_⟩|⟨rfl,_⟩
+          · exact Nat.le_succ _
+          · exact Nat.le_refl _
+          · exact Nat.le_trans (Nat.le_succ y) (Nat.le_succ _)
+        apply ih
+        apply Nat.le_trans (Nat.add_le_add_right step d)
+        rw [Nat.succ_add]
+        exact h
+    exact bound n 0 (by rw [Nat.zero_add]; exact Nat.le_refl _)
+  · have chain : ∀ m, Reach adjacent 0 m := by
+      intro m
+      induction m with
+      | zero => exact .here
+      | succ m ih => exact .step (parity m) ih (.inr (.inl ⟨rfl,rfl⟩))
+    exact fun h => Nat.not_succ_le_self n (h _ (chain (n+1)))
+
+/-- 108 页。互相指回的两项意向若要求每次引用都严格降低自然数层级，
+便无法排进这一有限层级。此限制只适用于无循环的表达式树。 -/
+theorem no_decreasing_rank :
+    ¬ (∃ rank : Bool → Nat, ∀ i, rank (!i) < rank i) := by
+  rintro ⟨rank,h⟩
+  exact Nat.lt_irrefl (rank false) (Nat.lt_trans (h true) (h false))
+
+/-- 109 页注 16。把一位观看者的颜色形状记录固定，另以双方视线
+是否仍在画上表示共同观看的条件。设视线关系透明，观察者没有误认。 -/
+def gallery (gaze : Bool → Bool) : Gallery :=
+  ⟨fun i => gaze i = true,fun i => gaze (!i) = true⟩
+
+theorem both_gazes (gaze : Bool → Bool) :
+    joint (gallery gaze) ↔ gaze false = true ∧ gaze true = true := by
+  apply Iff.trans (joint_criterion (gallery gaze))
+  constructor
+  · exact fun h => ⟨(h false).1,(h true).1⟩
+  · rintro ⟨f,t⟩ i
+    cases i
+    · exact ⟨f,t⟩
+    · exact ⟨t,f⟩
+
+theorem unchanged_field_changed_relation :
+    ∃ (field : (Bool → Bool) → Bool) (a b : Bool → Bool),
+      field a = field b ∧ a false = b false ∧ joint (gallery a) ∧ ¬ joint (gallery b) := by
+  refine ⟨fun gaze => gaze false,fun _ => true,Bool.not,rfl,rfl,
+    (both_gazes _).mpr ⟨rfl,rfl⟩,?_⟩
+  exact fun h => Bool.noConfusion ((both_gazes _).mp h).2
+
+/-! 107、110–116 页。对自己有所觉察不要求把注意力集中在自己身上。
+以看落日为例，分开第一人称经验、将自己作为经验主体的反身表象、
+对自身的专注和对陪伴的愿望。这里仅取作者列举的几种状态。 -/
+structure Sunset where
+  experiencing : Bool
+  reflexive : Bool
+  selfFocused : Bool
+  alone : Bool
+  wantsMoreCompany : Bool
+
+def ownCompany (x : Sunset) :=
+  x.experiencing = true ∧ x.reflexive = true ∧ x.alone = true
+
+theorem attention_and_company :
+    ∃ absorbed solitary lonely : Sunset,
+      (∀ x, x = absorbed ∨ x = solitary ∨ x = lonely →
+        x.experiencing = true ∧ x.alone = true ∧ x.selfFocused = false) ∧
+      ¬ ownCompany absorbed ∧ ownCompany solitary ∧ ownCompany lonely ∧
+      solitary.wantsMoreCompany = false ∧ lonely.wantsMoreCompany = true := by
+  refine ⟨⟨true,false,false,true,false⟩,⟨true,true,false,true,false⟩,
+    ⟨true,true,false,true,true⟩,?_,fun h => Bool.noConfusion h.2.1,
+    ⟨rfl,rfl,rfl⟩,⟨rfl,rfl,rfl⟩,rfl,rfl⟩
+  rintro x (rfl|rfl|rfl) <;> exact ⟨rfl,rfl,rfl⟩
+
+/-- 103–104、115–117 页。把“相伴得以实现”与“有相伴能力”分列。
+仅偏爱相伴与还偏爱这种能力，在独游、结伴两种记录中可以完全一致。
+考察能结伴而未成行时，两个评价函数才分开。未主张情感必可如此干预。 -/
+theorem valuation_needs_a_bridge :
+    ∃ (ability companionship : Bool → Bool) (valueFunction valueCapacity : Bool → Bool → Bool),
+      (∀ x, companionship x = true → ability x = true) ∧
+      (∀ x, valueFunction (ability x) (companionship x) =
+        valueCapacity (ability x) (companionship x)) ∧
+      valueFunction true true = true ∧ valueFunction false false = false ∧
+      valueFunction true false ≠ valueCapacity true false :=
+  ⟨id,id,fun _ active => active,fun capable _ => capable,fun _ h => h,
+    fun _ => rfl,rfl,rfl,by decide⟩
+
+/-! 101、117 页，回读 V，94–96 页。只在没有强制的样本内，
+以等权计数检验“容易出现”这一推断。数字与过半阈值均为解释者补设。
+将“有利于珍视人格”与“有可辨认的道德区分”交叉分格。 -/
+structure Cases where
+  openMoral : Nat
+  openDark : Nat
+  closedMoral : Nat
+  closedDark : Nat
+
+def hospitableMajority (s : Cases) := s.closedMoral + s.closedDark < s.openMoral + s.openDark
+
+def moralMajority (s : Cases) := s.openDark + s.closedDark < s.openMoral + s.closedMoral
+
+/-- 强桥接前提要求每种有利环境都具备可辨认的道德区分。 -/
+theorem sufficient_link (s : Cases) (favored : hospitableMajority s) (link : s.openDark = 0) :
+    moralMajority s := by
+  unfold hospitableMajority at favored
+  unfold moralMajority
+  rw [link,Nat.add_zero] at favored
+  rw [link,Nat.zero_add]
+  exact Nat.lt_of_lt_of_le
+    (Nat.lt_of_le_of_lt (Nat.le_add_left _ _) favored) (Nat.le_add_right _ _)
+
+/-- 同样四例中三例有利于珍视人格，道德区分占多数与否仍未定。
+前一表格还保留了一个例外，因而多数也不蕴含无例外。 -/
+theorem frequency_not_necessity :
+    let a : Cases := ⟨3,0,0,1⟩
+    let b : Cases := ⟨1,2,0,1⟩
+    hospitableMajority a ∧ hospitableMajority b ∧ moralMajority a ∧
+    ¬ moralMajority b ∧ 0 < a.closedDark :=
+  ⟨by unfold hospitableMajority; decide, by unfold hospitableMajority; decide,
+    by unfold moralMajority; decide, by unfold moralMajority; decide, by decide⟩
+
+end PhilosophyLean.Velleman.Sociality
+
+namespace PhilosophyLean.Velleman.Seriousness
+
+open PhilosophyLean.Velleman
+
+/-! VII，119–120 页。遥远时点的状态与由当下延续到那个时点的关系
+不是同一项事实。取只使涉及当下的事项有分量的一种可能评价。 -/
+inductive Occasion where
+  | now | remote
+  deriving DecidableEq
+
+def relevantAt (t : Occasion) (start finish : Occasion) := t = start ∨ t = finish
+
+theorem interval_not_remote_state :
+    ¬ relevantAt .remote .now .now ∧ ¬ relevantAt .now .remote .remote ∧
+    relevantAt .now .now .remote := by
+  refine ⟨?_,?_,.inl rfl⟩
+  · intro h
+    exact h.elim Occasion.noConfusion Occasion.noConfusion
+  · intro h
+    exact h.elim Occasion.noConfusion Occasion.noConfusion
+
+/-! 120–122 页。忠实于修订例子，只检验“仍在坚持时已看见问题”。
+不以此公式定义一切荒诞，也未把继续演讲等同于命题矛盾。 -/
+def collision (persists recognizes : Nat → Prop) :=
+  ∃ t, persists t ∧ recognizes t
+
+theorem simultaneous_not_alternating :
+    ∃ (p first later : Nat → Prop), (∃ t, p t) ∧
+      (∃ t, later t) ∧ ¬ collision p later ∧ collision p first := by
+  refine ⟨fun t => t ≤ 1,fun t => 1 ≤ t,fun t => 2 ≤ t,
+    ⟨0,Nat.zero_le _⟩,⟨2,Nat.le_refl _⟩,?_,1,Nat.le_refl _,Nat.le_refl _⟩
+  rintro ⟨t,h,k⟩
+  exact Nat.not_succ_le_self 1 (Nat.le_trans k h)
+
+/-- 122–124 页。正当性要求与可提供根据分别给定。
+只在应交代根据而交代不出时，认定这一项留下了相应的疑问。 -/
+structure Justification (A : Type) where
+  required : A → Prop
+  supplied : A → Prop
+
+variable {A : Type}
+
+def challenge (j : Justification A) (x : A) := j.required x ∧ ¬ j.supplied x
+
+theorem stopping_without_a_gap (j : Justification A) (responded : ∀ x, j.required x → j.supplied x)
+    (stop : A) (terminal : ¬ j.supplied stop) :
+    ¬ j.required stop ∧ (∀ x, ¬ challenge j x) ∧ (∃ x, ¬ j.supplied x) :=
+  ⟨fun h => terminal (responded stop h), fun x h => h.2 (responded x h.1), stop,terminal⟩
+
+/-- 同一项无根据的选择，若只改有没有适用标准，能否质疑就改变。
+取数例中限定 1 到 10 只限定合格选项，未规定其中哪一个才对。 -/
+theorem two_kinds_of_baselessness :
+    ∃ (free assessed : Justification (Fin 10)),
+      (∀ x, ¬ free.supplied x ∧ ¬ assessed.supplied x) ∧
+      (∀ x, ¬ challenge free x ∧ challenge assessed x) :=
+  ⟨⟨fun _ => False,fun _ => False⟩,⟨fun _ => True,fun _ => False⟩,
+    fun _ => ⟨id,id⟩,fun _ => ⟨fun h => h.1,True.intro,id⟩⟩
+
+/-- 124–126 页。模型中的性状表未必足以区分个体。又即使它恰能区分，
+观察者也未必把这种殊异当成古怪。两个反例限于给定的性状及反应。 -/
+theorem particular_and_peculiar :
+    ∃ (coarse fine : Bool → Bool) (odd : Bool → Prop),
+      false ≠ true ∧ coarse false = coarse true ∧
+      (∀ x y, fine x = fine y → x = y) ∧ (∀ x, ¬ odd (fine x)) :=
+  ⟨fun _ => false,id,fun _ => False,by decide,rfl,fun _ _ e => e,fun _ => id⟩
+
+/-- 回读 I，3 页。若仅以两两有相似点来重建家族相似，
+三种生活可以两两相似而无同一特征贯穿三者。此结论没有排除
+另行论证的共同功能。 -/
+inductive Way where
+  | first | second | third
+  deriving DecidableEq
+
+def shares (w feature : Way) := w ≠ feature
+
+theorem family_need_not_supply_function :
+    (∀ x y, ∃ f, shares x f ∧ shares y f) ∧ ¬ ∃ f, ∀ x, shares x f := by
+  constructor
+  · intro x y
+    cases x <;> cases y
+    · exact ⟨.second,by unfold shares; decide,by unfold shares; decide⟩
+    · exact ⟨.third,by unfold shares; decide,by unfold shares; decide⟩
+    · exact ⟨.second,by unfold shares; decide,by unfold shares; decide⟩
+    · exact ⟨.third,by unfold shares; decide,by unfold shares; decide⟩
+    · exact ⟨.first,by unfold shares; decide,by unfold shares; decide⟩
+    · exact ⟨.first,by unfold shares; decide,by unfold shares; decide⟩
+    · exact ⟨.second,by unfold shares; decide,by unfold shares; decide⟩
+    · exact ⟨.first,by unfold shares; decide,by unfold shares; decide⟩
+    · exact ⟨.first,by unfold shares; decide,by unfold shares; decide⟩
+  · rintro ⟨f,h⟩
+    exact h f rfl
+
+/-! 127 页，回读 III.2，51 页和 V，97–99 页。保留钦佩标准是先前
+模型的变迁约束。新资源在旧出发点未必可得。以下把“未饱和”、
+“有可行的改进”、“相信”与“追求”分开。 -/
+def room (o : Outlook) := ∃ n, ¬ o.canInterpret n
+
+def adjoin (o : Outlook) (n : Nat) : Outlook :=
+  ⟨o.appreciatesScholarship,fun i => o.canInterpret i ∨ i = n⟩
+
+/-- 若唯一限制是保持既有钦佩标准，那么只要有一个新情境可加入，
+就可构造严格扩展。变迁限制一旦收紧，反向推导须另给可行性。 -/
+theorem progress_iff_room (o : Outlook) : FurtherProgress o ↔ room o := by
+  constructor
+  · rintro ⟨_,_,_,n,_,gap⟩
+    exact ⟨n,gap⟩
+  · rintro ⟨n,gap⟩
+    exact ⟨adjoin o n,rfl,fun _ h => .inl h,n,.inr rfl,gap⟩
+
+/-- 若要求每项新增资源在改变以前已可直接使用，任何严格改进都被排除。
+这比书页 98 只要求改变本身能被所处社群理解严格得多。 -/
+theorem too_strong_a_starting_constraint :
+    ∃ o, room o ∧ FurtherProgress o ∧
+      ¬ ∃ u, Change AristotleInBali.AvailableFrom o u := by
+  let o := stage true 0
+  have gap : room o := ⟨0,Nat.lt_irrefl _⟩
+  refine ⟨o,gap,(progress_iff_room o).mpr gap,?_⟩
+  rintro ⟨u,h,k⟩
+  exact AristotleInBali.better_schema_not_yet_available k h
+
+/-- 以主体现仍视为可能的情形来刻画他相信某件事。
+承认信念可误，但另列实际情形仍属所信可能范围的加强条件。 -/
+def believesProgress (live : Outlook → Prop) :=
+  (∃ o, live o) ∧ ∀ o, live o → FurtherProgress o
+
+theorem belief_test (live : Outlook → Prop) :
+    believesProgress live ↔ (∃ o, live o) ∧ ∀ o, live o → room o :=
+  ⟨fun h => ⟨h.1,fun o l => (progress_iff_room o).mp (h.2 o l)⟩,
+    fun h => ⟨h.1,fun o l => (progress_iff_room o).mpr (h.2 o l)⟩⟩
+
+/-- 对同一实际处境，一人只考虑此处境，另一人还未排除饱和情形。
+实际有余地与两人都相信有余地由此分开。反过来，排除实际处境的
+信念也可能落空。 -/
+theorem room_and_belief_come_apart :
+    ∃ (actual full : Outlook) (narrow wide : Outlook → Prop),
+      FurtherProgress actual ∧ narrow actual ∧ wide actual ∧
+      believesProgress narrow ∧ ¬ believesProgress wide ∧
+      ¬ FurtherProgress full ∧ ¬ narrow full := by
+  let actual := stage false 0
+  let full : Outlook := ⟨false,fun _ => True⟩
+  have yes : FurtherProgress actual := ⟨_,next_stage false 0⟩
+  have no : ¬ FurtherProgress full := by
+    intro h
+    obtain ⟨_,gap⟩ := (progress_iff_room full).mp h
+    exact gap True.intro
+  refine ⟨actual,full,fun o => o = actual,fun o => o = actual ∨ o = full,
+    yes,rfl,Or.inl rfl,⟨⟨actual,rfl⟩,?_⟩,fun h => no (h.2 full (Or.inr rfl)),no,?_⟩
+  · rintro o rfl
+    exact yes
+  · intro eq
+    exact no (Eq.mpr (congrArg FurtherProgress eq) yes)
+
+/-- 末段的充分条件分两种写法。相信可能已足够，是第 127 页前半的
+强说法。承认已有进展、还愿继续追求，给出后半的更丰富事例。
+这里只在明确采纳充分性前提后，才推出认真的判断。 -/
+theorem seriousness_without_a_single_standard
+    (serious : (Outlook → Prop) → Prop)
+    (sufficient : ∀ live, believesProgress live → serious live) (n : Nat) :
+    let l := stage true (n+1)
+    let r := stage false (n+1)
+    let live := fun o : Outlook => o = l ∨ o = r
+    serious live ∧ (∀ i, l.canInterpret i ↔ r.canInterpret i) ∧
+    supportsAdmiration l .cited ∧ ¬ supportsAdmiration r .cited := by
+  have h := progress_without_consensus n
+  refine ⟨sufficient _ ⟨⟨_,Or.inl rfl⟩,?_⟩,h.2.2.1,h.2.2.2.2.2⟩
+  rintro o (rfl|rfl)
+  · exact h.2.2.2.1
+  · exact h.2.2.2.2.1
+
+end PhilosophyLean.Velleman.Seriousness
+
+namespace PhilosophyLean.Weatherson.ConditionalInquiry
+
+variable {Q W R A : Type}
+
+/-! §3.5 末至 §3.6，书页 69–71。Given 与 RCQ 是对信念的两项检验。
+把二者合用的正向资格条件独列，避免以定义偷取作者主张。新关切只增加
+一道题时，若支配推理的取用倾向保持不变，判断还取决于新增题的回答。 -/
+def BeliefProposal (capable expressible believes : Prop)
+    (d : Dispositions Q W R) (p : W → Prop) : Prop :=
+  (believes → BeliefConditions d p) ∧
+  (capable → expressible → BeliefConditions d p → believes)
+
+def alsoAsk (d : Dispositions Q W R) (newQ : Q) : Dispositions Q W R :=
+  { d with interested := fun q => d.interested q ∨ q = newQ }
+
+theorem oneMoreQuestion {capable expressible before after : Prop}
+    {d : Dispositions Q W R} {p : W → Prop} {q : Q}
+    (old : BeliefProposal capable expressible before d p)
+    (now : BeliefProposal capable expressible after (alsoAsk d q) p)
+    (agent : capable) (content : expressible) (had : before) :
+    after ↔ d.plain q = d.supposing p q := by
+  obtain ⟨⟨i,dom,occupied,fixed⟩,stable⟩ := old.1 had
+  constructor
+  · intro h
+    exact (now.1 h).2 q (Or.inr rfl)
+  · intro h
+    apply now.2 agent content
+    refine ⟨⟨i,dom,occupied,fixed⟩,?_⟩
+    intro j interested
+    rcases interested with oldInterest | rfl
+    · exact stable j oldInterest
+    · exact h
+
+/-- 当一个粗答是细答的函数时，细答稳定蕴涵粗答稳定。以七点后
+3 分与 5 分为例，按十分钟分组是重建所设，书中没有固定容差。 -/
+theorem precisionAndStability (coarsen : A → R) {x y : A} :
+    (x = y → coarsen x = coarsen y) ∧
+    (∃ a b : Nat, a ≠ b ∧ a / 10 = b / 10) :=
+  ⟨congrArg coarsen,3,5,by decide,by decide⟩
+
+/-! §3.6，书页 72–75。一个答复可指出某个合格项而不声称已经穷尽。
+购物例加一个实际选定的分量，尚未选与已经选共用同一许可集合。 -/
+def NamesSome (fits names : A → Prop) :=
+  (∃ x, names x) ∧ ∀ x, names x → fits x
+
+def NamesAll (fits names : A → Prop) := ∀ x, fits x ↔ names x
+
+theorem singleAnswer {fits : A → Prop} {x y : A} (one : fits x) (two : fits y)
+    (different : y ≠ x) :
+    NamesSome fits (fun z => z = x) ∧ ¬ NamesAll fits (fun z => z = x) := by
+  refine ⟨⟨⟨x,rfl⟩,?_⟩,fun all => different ((all y).mp two)⟩
+  intro z hz
+  exact hz.symm ▸ one
+
+def SettledChoice (can : A → Prop) (reply : Option A) :=
+  ∃ a, reply = some a ∧ can a
+
+theorem choiceRequiresMore {can : A → Prop} {x y : A} (cx : can x) (cy : can y)
+    (ne : x ≠ y) :
+    ¬ SettledChoice can none ∧ SettledChoice can (some x) ∧
+    SettledChoice can (some y) ∧ ¬ ∃ z, ∀ a, can a → a = z := by
+  refine ⟨?_,⟨x,rfl,cx⟩,⟨y,rfl,cy⟩,?_⟩
+  · rintro ⟨_,absurd,_⟩
+    cases absurd
+  · rintro ⟨z,unique⟩
+    exact ne ((unique _ cx).trans (unique _ cy).symm)
+
+/-- 把 p 当作已定的一个有限解释。信息域中的每个状态都满足 p。
+这仅表示答案的适用条件，不主张不满足它就一定要执行另一行动。 -/
+def FixedIn (domain p : W → Prop) := ∀ w, domain w → p w
+
+theorem conditionAsGiven (p : W → Prop) (actual other : W)
+    (holds : p actual) (uncertain : ¬ p other) :
+    p actual ∧ ¬ FixedIn (fun _ => True) p ∧
+    FixedIn (fun w => True ∧ p w) p ∧ (True ∧ p actual) :=
+  ⟨holds,fun h => uncertain (h other trivial),fun _ h => h.2,trivial,holds⟩
+
+/-! §3.7，书页 75–76。旧说枚举关心的真值条件 A 和数量题 Q。
+keep 是设 A 后所答，add 是再设 p 后所答，权数 yes、no 共用分母。
+恒真题作为空条件，非条件回答与单设 p 的比较由这套旧要求推出。 -/
+def OldTest {T : Type} (truth : T → Prop) (count : Q → Prop)
+    (keep add : T → Q → R) (yes no : Nat) :=
+  (∀ t q, truth t → count q → keep t q = add t q) ∧ no < yes
+
+theorem oldNullCase {T : Type} {truth : T → Prop} {count : Q → Prop}
+    {keep add : T → Q → R} {yes no : Nat} {empty : T}
+    (old : OldTest truth count keep add yes no) (always : truth empty) :
+    ∀ q, count q → keep empty q = add empty q :=
+  fun q h => old.1 empty q always h
+
+/-! §3.7.1，书页 76–77。若 p 假，则每个以 p 作支配推理前提的表
+都遗漏实况。以下另用两列展示局部支配甚至可能在实况上逆转。 -/
+theorem falseGiven {d : Dispositions Q W R} {p : W → Prop} {actual : W}
+    (takes : Given d p) (wrong : ¬ p actual) :
+    ∃ q, d.invokesDominance q ∧ (∃ w, d.columns q w) ∧ ¬ d.columns q actual := by
+  obtain ⟨q,invokes,possible,fixed⟩ := takes
+  exact ⟨q,invokes,possible,fun h => wrong (fixed actual h)⟩
+
+def matchValue (a w : Bool) := if a = w then 1 else 0
+
+theorem omittedActual :
+    StrictlyBeats matchValue (fun w => w = true) true false ∧
+    matchValue true false < matchValue false false ∧
+    ¬ WeaklyBeats matchValue (fun _ => True) true false := by
+  refine ⟨?_,by decide,fun h => Nat.not_le_of_lt (by decide : 0 < 1) (h.1 false trivial)⟩
+  rintro _ rfl
+  decide
+
+/-! §3.7.2，书页 77–78。一道溪畔题的答复恒定。按作者的倾向判断，
+每个可能用于支配推理的表都保留点数 5 或 6 的某个状态，才可排除 Given。
+这里保留全部六点，另以通式展示实际上需要多强的前提。 -/
+theorem noGivenIfOpen {d : Dispositions Q W R} {p : W → Prop}
+    (openAt : ∀ q, d.invokesDominance q → ∃ w, d.columns q w ∧ ¬ p w) :
+    ¬ Given d p := by
+  rintro ⟨q,h,_,all⟩
+  obtain ⟨w,live,no⟩ := openAt q h
+  exact no (all w live)
+
+def byTheStream : Dispositions Unit (Fin 6) Nat where
+  columns _ _ := True
+  invokesDominance _ := True
+  interested _ := True
+  plain _ := 0
+  supposing _ _ := 0
+
+theorem dieTest :
+    OldTest (fun _ : Unit => True) byTheStream.interested
+      (fun _ => byTheStream.plain) (fun _ => byTheStream.supposing (fun w => w.val < 4)) 4 2 ∧
+    RCQ byTheStream (fun w => w.val < 4) ∧ ¬ Given byTheStream (fun w => w.val < 4) := by
+  refine ⟨⟨fun _ _ _ _ => rfl,by decide⟩,fun _ _ => rfl,?_⟩
+  exact noGivenIfOpen (fun _ _ => ⟨4,trivial,by decide⟩)
+
+/-! §3.7.3，书页 78–79。none 指答对附加题，some 标记原四项。
+按 Anisa 已把答案视为已定的题设建表。两项间的弱支配会消失，
+全体选择中的严格优胜者却保持不变，选择域不决定主体关心哪些两两比较。 -/
+def fivePrizes : Table (Option Pair) Pair
+  | none, _ => 100
+  | some a, w => prize a w
+
+theorem fiveWay :
+    (∀ a, StrictlyBeats fivePrizes (fun _ => True) none (some a)) ∧
+    WeaklyBeats prize redFixed redTrue blueTrue ∧
+    ¬ WeaklyBeats prize (fun w => redFixed w ∧ blueFixed w) redTrue blueTrue := by
+  refine ⟨?_,anisa_risk.2.2,?_⟩
+  · rintro ⟨a,v⟩ ⟨r,b⟩ _
+    cases a <;> cases v <;> cases r <;> cases b <;> decide
+  · rintro ⟨_,⟨r,b⟩,⟨hr,hb⟩,lt⟩
+    change r = true at hr
+    change b = true at hb
+    subst r
+    subst b
+    exact Nat.lt_irrefl _ lt
+
+/-! §3.7.4，书页 80。设两罐全好、仅第一好、仅第二好、全坏权数分别
+为 a、b、b、c。交换对称保证边际相等，只在每组比较内省去共同分母。
+假定第一罐好后，严格优势的充要条件是还有仅第一罐好的正权状态。 -/
+def firstScore (a b c h l : Nat) := a*h + b*h + b*l + c*l
+def secondScore (a b c h l : Nat) := a*h + b*l + b*h + c*l
+
+theorem chickpeaGap (a b c h l : Nat) (better : l < h) :
+    firstScore a b c h l = secondScore a b c h l ∧
+    (a*h + b*l < a*h + b*h ↔ 0 < b) := by
+  constructor
+  · unfold firstScore secondScore
+    rw [Nat.add_assoc (a*h) (b*h),Nat.add_comm (b*h) (b*l),← Nat.add_assoc]
+  constructor
+  · intro lt
+    cases b with
+    | zero => simp only [Nat.zero_mul] at lt; exact False.elim (Nat.lt_irrefl _ lt)
+    | succ n => exact Nat.succ_pos n
+  · exact fun pos => Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_left better pos) _
+
+theorem cansExpireTogether (a c h l : Nat) (alive : 0 < a) (risk : 0 < c)
+    (better : l < h) :
+    0 < a + 0 ∧ 0 < 0 + c ∧ firstScore a 0 c h l = secondScore a 0 c h l ∧
+    ¬ (a*h + 0*l < a*h + 0*h) := by
+  obtain ⟨same,criterion⟩ := chickpeaGap a 0 c h l better
+  exact ⟨alive,by rw [Nat.zero_add]; exact risk,same,fun lt => Nat.lt_irrefl _ (criterion.mp lt)⟩
+
+/-! §3.7.5，书页 81–83。true 为盒中红球，false 为黄球。
+对原域中的“必为红”作条件限制与在新域重算模态不同。前者的事件
+在非空新域仍处处为假，不必引入实数概率测度。 -/
+def redMarble (w : Bool) := w = true
+
+theorem modalUpdate :
+    (∃ w, redMarble w) ∧
+    (∀ w, redMarble w → ¬ FixedIn (fun _ => True) redMarble) ∧
+    FixedIn redMarble redMarble := by
+  refine ⟨⟨true,rfl⟩,?_,fun _ h => h⟩
+  intro _ _ old
+  exact Bool.noConfusion (old false trivial)
+
+/-- 取允许的特例 p=q。令 p 列和非 p 列的权数分别为 1、0。
+两列分别给出两行动同得 1 和只有 A 得 1，只考察 A 比 B 好这道题。
+这里保留零权列并接受弱支配作为比较准则，两个条件都需另辩。 -/
+def modalPrize (a w : Bool) := if w then 1 else if a then 1 else 0
+def zeroWeightScore (a : Bool) := 1 * modalPrize a true + 0 * modalPrize a false
+
+def modalMind : Dispositions Unit Bool Prop where
+  columns _ w := w = true
+  invokesDominance _ := True
+  interested _ := True
+  plain _ := WeaklyBeats modalPrize (fun _ => True) true false
+  supposing p _ := WeaklyBeats modalPrize p true false
+
+theorem fullWeightNotEnough :
+    zeroWeightScore true = zeroWeightScore false ∧
+    Given modalMind (fun w => w = true) ∧ ¬ RCQ modalMind (fun w => w = true) := by
+  refine ⟨rfl,⟨(),trivial,⟨true,rfl⟩,fun _ h => h⟩,?_⟩
+  intro stable
+  have beats : modalMind.plain () := by
+    refine ⟨?_,false,trivial,by decide⟩
+    intro w _
+    cases w <;> decide
+  obtain ⟨_,w,hw,lt⟩ := Eq.mp (stable () trivial) beats
+  change w = true at hw
+  subst w
+  exact Nat.lt_irrefl _ lt
+
+/-! §3.8，书页 84–85。Renzi 的 q 对收益无关。四个权数按 p 与非 p
+分别合并，保留任一行动的加权总和。实际询问非 q 分支概率是否为正时，
+这一中间答案会变。第二项只比较“正”与“零”，不跨分母比较原始权数。 -/
+theorem renziRefinement (a b c d u v : Nat) (positive : 0 < b + d) :
+    a*u + b*u + (c*v + d*v) = (a+b)*u + (c+d)*v ∧
+    decide (0 < b+d) ≠ decide (0 < (0:Nat)) := by
+  constructor
+  · rw [Nat.mul_comm (a+b), Nat.mul_comm (c+d), Nat.mul_add, Nat.mul_add,
+        Nat.mul_comm u, Nat.mul_comm u b, Nat.mul_comm v, Nat.mul_comm v d]
+  · rw [decide_eq_true positive]
+    decide
+
+/-- 书页 86 第 3 项的前件含有“考虑是否净得一便士”。先保留这一项，
+再显示没有这一条件时六项可以相容。信念推导与手段—目的条件均为局部前提。 -/
+def Stella (steel rules considers gain prefers takes : Prop) :=
+  steel ∧ rules ∧ (steel → rules → considers → gain) ∧ prefers ∧
+  (gain → prefers → takes) ∧ ¬ takes
+
+theorem stellaAttends {s r c g p t : Prop} (thinking : c) (rules : r)
+    (infer : s → r → c → g) (prefers : p) (act : g → p → t) (refuses : ¬ t) :
+    ¬ s := fun steel => refuses (act (infer steel rules thinking) prefers)
+
+theorem stellaMissingPremise :
+    Stella True True False False True False ∧
+    (∀ s r c g p t : Prop, Stella s r c g p t → ¬ c) := by
+  refine ⟨⟨trivial,trivial,fun _ _ h => h,trivial,fun h _ => h,id⟩,?_⟩
+  rintro s r c g p t ⟨hs,hr,infer,hp,act,refuses⟩ hc
+  exact stellaAttends hc hr infer hp act refuses hs
+
+/-! 第四章开场，书页 89–90。把正确性分别记在“相信”和“取为已定”
+上。两条描述联系和知识蕴涵正确相信，尚未规定规范地位是否传递。 -/
+theorem correctBeliefGap :
+    ∃ know believe correctBelief take correctTaking : Prop,
+      know ∧ (believe → take) ∧ (know → believe ∧ correctBelief) ∧ ¬ correctTaking :=
+  ⟨True,True,True,True,False,trivial,id,fun h => ⟨h,h⟩,id⟩
+
+/-! §4.1，书页 90–93。表 4.1 的步行、公交两行，雨、干两列。
+雨、干的非负权数 r、d 共用分母；以 4:6 与 2:8 对照。 -/
+def walkScore (_r d : Nat) := d*5
+def busScore (r d : Nat) := r*3+d*4
+
+theorem ragnarThreshold (r d : Nat) :
+    (walkScore r d < busScore r d ↔ d < r*3) ∧
+    (walkScore 4 6 = 30 ∧ busScore 4 6 = 36) ∧ busScore 2 8 < walkScore 2 8 := by
+  refine ⟨?_,⟨rfl,rfl⟩,by decide⟩
+  unfold walkScore busScore
+  rw [Nat.mul_succ d 4,Nat.add_comm (d*4)]
+  exact Nat.add_lt_add_iff_right
+
+/-- 行、列分别都可能有范围和粒度问题。used 表示一个基本
+行动或情形被表征，same 表示落在同一格。对照只在已经覆盖的对象上
+检查粒度。第一例覆盖完整而过粗，第二例漏项而对保留部分区分恰当。 -/
+def ExactRange (wanted used : A → Prop) := ∀ a, wanted a ↔ used a
+
+def ExactGrain (used : A → Prop) (wanted same : A → A → Prop) :=
+  ∀ a b, used a → used b → (wanted a b ↔ same a b)
+
+theorem rangeAndGrain :
+    (ExactRange (fun _ : Bool => True) (fun _ => True) ∧
+      ¬ ExactGrain (fun _ : Bool => True) Eq (fun _ _ => True)) ∧
+    (¬ ExactRange (fun _ : Bool => True) (fun a => a = true) ∧
+      ExactGrain (fun a : Bool => a = true) Eq Eq) := by
+  refine ⟨⟨fun _ => Iff.rfl,?_⟩,⟨?_,fun _ _ _ _ => Iff.rfl⟩⟩
+  · intro h
+    exact Bool.noConfusion ((h false true trivial trivial).mpr trivial)
+  · intro h
+    exact Bool.noConfusion ((h false).mp trivial)
+
+end PhilosophyLean.Weatherson.ConditionalInquiry
+
+namespace PhilosophyLean.Weatherson.Checking
+
+variable {W A R : Type}
+
+/-! §§5.1–5.1.1，书页 127–130。一种方法在实况报告正确，
+还可以对相关反事实变化无反应。两台秤的例子只要求备秤在指定故障时
+能报出差异，绝不要求它在一切可能世界都更可靠。 -/
+def Distinguishes (test : W → Prop) (actual fault : W) := test actual ∧ ¬ test fault
+
+theorem checkingScales (main backup : W → Nat) (actual fault : W)
+    (agree : main actual = backup actual) (detects : main fault ≠ backup fault) :
+    ¬ Distinguishes (fun w => main w = main w) actual fault ∧
+    Distinguishes (fun w => main w = backup w) actual fault :=
+  ⟨fun h => h.2 rfl,agree,detects⟩
+
+/-- 保持《卫报》报道相同而让《时代报》改口；给定除前一报道之外
+没有别的变化输入，任何仅据它还原后一报道的方法至少在一处答错。 -/
+theorem reportsDiverge (source target : W → A) (actual other : W)
+    (same : source actual = source other) (changes : target actual ≠ target other) :
+    ¬ ∃ inferFrom : A → A, ∀ w, inferFrom (source w) = target w := by
+  rintro ⟨f,h⟩
+  exact changes ((h actual).symm.trans ((congrArg f same).trans (h other)))
+
+/-! §5.1.2，书页 131。补设先评估能完美筛出无须复查的场合，
+其余检查成本、收益均相同。比较全查和先筛，刻画一条简单规则何时较好。 -/
+theorem checkRule (avoidable necessary inspect screening : Nat) :
+    ((avoidable+necessary)*inspect < screening + necessary*inspect ↔
+      avoidable*inspect < screening) := by
+  rw [Nat.mul_comm (avoidable+necessary),Nat.mul_add, Nat.mul_comm inspect avoidable,
+      Nat.mul_comm inspect necessary]
+  exact Nat.add_lt_add_iff_right
+
+/-! §§5.1.3–5.1.5，书页 131–135。共有理由可以读成同一个理由
+向每个人都说得通。个人各有可接受的理由仍不蕴涵这种较强的公共性。
+这只检验一种读法，未断言 Quong 必须要求所有人都接受同一理由。 -/
+def PublicGround (accepts : A → R → Prop) := ∃ r, ∀ a, accepts a r
+
+theorem privateAndPublic :
+    (∀ a : Bool, ∃ r, a = r) ∧ ¬ PublicGround (fun a r : Bool => a = r) := by
+  refine ⟨fun a => ⟨a,rfl⟩,?_⟩
+  rintro ⟨r,h⟩
+  exact Bool.noConfusion ((h false).trans (h true).symm)
+
+/-! §5.1.6，书页 135，回接 §9.6 的归纳余量模型。“推得”与“已观察”
+在此分开。承认推得者可知是模型设定，并不担保所有归纳推论都算知识。 -/
+theorem gatheringKnown (r : Nat) :
+    infer r (r+1) ∧ ¬ observed r (r+1) ∧
+    (projection r).restricted (r+2) (r+1) ∧
+    ¬ (projection (r+1)).restricted (r+2) (r+1) :=
+  ⟨(new_observation r).1,(new_observation r).2.1,(no_feedback r).2⟩
+
+/-! §§5.1.7–5.2，书页 135–138。反例要说明的是哪一种批评可归给
+一个已知前提。调查目标另有限制，本身既不构成风险，也不排除风险。 -/
+def Challenge (i : Inquiry A R) (q : A) (p : R) := i.restricted q p ∨ i.risky q p
+
+theorem criticismUnderKnowledge {i : Inquiry A R} {knows : R → Prop}
+    (irt : RespectsIRT i knows) {q : A} {p : R} (inquiry : Live i q) (known : knows p) :
+    Challenge i q p ↔ i.restricted q p := by
+  constructor
+  · intro complaint
+    exact complaint.resolve_right (irt p known q inquiry)
+  · exact Or.inl
+
+/-- 如果形成知识是唯一目的，则要另给“不必重复取得”的理由；
+若还追求别的目标，则要解释为何批评仅指程序。分支都显式保留。 -/
+theorem checkingDilemma (sole rational risky : Prop) [Decidable sole]
+    (noGain : sole → ¬ rational) (restrictedOnly : ¬ sole → rational → ¬ risky) :
+    ¬ (rational ∧ risky) := by
+  rintro ⟨proper,risk⟩
+  by_cases h : sole
+  · exact noGain h proper
+  · exact restrictedOnly h proper risk
+
+/-! §5.3，书页 138–141。按 0、1、2 排列三种认识状态。
+当前在 0，每次只向相邻状态改一步就会更差，放宽则能到达 2。
+这只说明检查局部稳定的理由，不能保证任何异法都有效。 -/
+def standing (index : Nat) := if index = 0 then 1 else if index = 1 then 0 else 2
+
+theorem localPeak :
+    (∀ j, j ≤ 1 → j ≠ 0 → standing j < standing 0) ∧
+      standing 0 < standing 2 := by
+  refine ⟨?_,by decide⟩
+  intro j le ne
+  have one : j = 1 := Nat.le_antisymm le (Nat.pos_of_ne_zero ne)
+  subst j
+  decide
+
+def CheckedByAnother (done : A → Prop) := ∀ m, done m → ∃ n, done n ∧ n ≠ m
+
+theorem efrosyni :
+    ¬ CheckedByAnother (fun m : Bool => m = false) ∧
+    CheckedByAnother (fun _ : Bool => True) := by
+  constructor
+  · intro already
+    obtain ⟨n,observed,different⟩ := already false rfl
+    exact different observed
+  · intro m _
+    cases m
+    · exact ⟨true,trivial,by decide⟩
+    · exact ⟨false,trivial,by decide⟩
+
+/-! §5.4，书页 141–144。查阅新记录增加对记忆差错的敏感性。
+若后来只重复同一个无噪声观察，能区分的情形与第一次完全一样。
+这不排除新的误读风险或其他复查理由，书中另评其价值。 -/
+def repeated (read : W → A) (n : Nat) (w : W) : List A :=
+  List.replicate n (read w)
+
+theorem sameChart (read : W → A) (x y : W) (n : Nat) :
+    repeated read (n+1) x = repeated read (n+1) y ↔ read x = read y := by
+  constructor
+  · intro h
+    change read x :: _ = read y :: _ at h
+    exact (List.cons.inj h).1
+  · intro same
+    unfold repeated
+    exact congrArg (List.replicate (n+1)) same
+
+/-! §5.5，书页 144–147。两种情形的实际探究相同，是否应核查另设。
+未受该项批评不蕴涵已经具备知识，救援例的正向归知还需要独立前提。 -/
+def moralInquiry (mustCheck : Prop) : Inquiry Bool Unit where
+  active q := q = false
+  required q := q = true ∧ mustCheck
+  risky q _ := q = true
+  restricted _ _ := False
+
+theorem rescueAndFeed (mustCheck : Prop) :
+    Immune (moralInquiry mustCheck) () ↔ ¬ mustCheck := by
+  constructor
+  · intro immune duty
+    exact immune true (Or.inr ⟨rfl,duty⟩) rfl
+  · intro free q live risk
+    rcases live with did | ⟨_,duty⟩
+    · exact Bool.noConfusion (did.symm.trans risk)
+    · exact free duty
+
+/-! §5.6，书页 147–152。知识条件在所有实际或应做的探究上取合取；
+一个听者的加入又可以改变断言所需的证据。听者是否得到足够证据另作参数。 -/
+def unite (i j : Inquiry A R) : Inquiry A R where
+  active q := i.active q ∨ j.active q
+  required q := i.required q ∨ j.required q
+  risky q p := (Live i q ∧ i.risky q p) ∨ (Live j q ∧ j.risky q p)
+  restricted q p := (Live i q ∧ i.restricted q p) ∨ (Live j q ∧ j.restricted q p)
+
+theorem allCurrent (i j : Inquiry A R) (p : R) :
+    Immune (unite i j) p ↔ Immune i p ∧ Immune j p := by
+  constructor
+  · intro h
+    constructor
+    · intro q live risk
+      apply h q _ (Or.inl ⟨live,risk⟩)
+      exact live.imp Or.inl Or.inl
+    · intro q live risk
+      apply h q _ (Or.inr ⟨live,risk⟩)
+      exact live.imp Or.inr Or.inr
+  · rintro ⟨a,b⟩ q _ (⟨live,risk⟩|⟨live,risk⟩)
+    · exact a q live risk
+    · exact b q live risk
+
+def EnoughFor (audience enough : A → Prop) := ∀ a, audience a → enough a
+
+theorem oneMoreListener {audience enough : A → Prop} (newcomer : A)
+    (old : EnoughFor audience enough) :
+    EnoughFor (fun a => audience a ∨ a = newcomer) enough ↔ enough newcomer := by
+  constructor
+  · intro h
+    exact h newcomer (Or.inr rfl)
+  · rintro h a (prior|rfl)
+    · exact old a prior
+    · exact h
+
+/-- 主体同时查异常，取原先 Tori 模型的失知结论。false 表示只关心
+日常史事的听者，true 表示也关心年代异常者。断言条件只给出必要检验。 -/
+theorem toriTestimony (knows : Unit → Prop) (irt : RespectsIRT (historian true) knows) :
+    ¬ knows () ∧ EnoughFor (fun a : Bool => a = false) (fun a => a = false) ∧
+      ¬ EnoughFor (fun _ : Bool => True) (fun a => a = false) := by
+  exact ⟨tori_concurrent.2.2 knows irt,fun _ h => h,
+    fun all => Bool.noConfusion (all true trivial)⟩
+
+end PhilosophyLean.Weatherson.Checking
+
+namespace PhilosophyLean.Weatherson.SearchCosts
+
+variable {A W : Type}
+
+/-! §§6.1–6.2，书页 153–159。以两张钞票为特例。普通条件全部
+满足是 IRT-CP 给出正向归知要另加的前提。preferences 只比较是否平局，
+在原来同分时已足以检出本例的变化。第二个检验还要求比较途径相同。 -/
+def verdict (base : Prop) (v x y : Nat) :=
+  base ∧ (tieAnswer .compareRisk v v).1 = (tieAnswer .takeAsFixed x y).1
+
+def sameRoute (base : Prop) (v x y : Nat) :=
+  base ∧ tieAnswer .compareRisk v v = tieAnswer .takeAsFixed x y
+
+theorem conjunctionGap {base : Prop} {v h : Nat} (ordinary : base) (gap : v < h) :
+    verdict base v h h ∧ ¬ verdict base v h v ∧ ¬ sameRoute base v h h := by
+  obtain ⟨same,diff,one,_⟩ := banknotes gap
+  exact ⟨⟨ordinary,same⟩,fun a => one a.2,fun a => diff a.2⟩
+
+/-- r 为近钞伸手成本，s 为远钞成本，g 为排除伪钞风险的期望增益。
+用等量移项比较净值，避免自然数截断。原页 s < g 强于 s < g+r。 -/
+def netBetter (x costX y costY : Nat) := y + costX < x + costY
+
+theorem reachReverses (v g r s : Nat) (near : r < s) (small : s < g) :
+    netBetter v r v s ∧ netBetter (v+g) s v r ∧
+    netBetter (v+g) r v s ∧ netBetter (v+g) r (v+g) s := by
+  unfold netBetter
+  refine ⟨Nat.add_lt_add_left near _,?_,?_,Nat.add_lt_add_left near _⟩
+  · rw [Nat.add_assoc v g]
+    exact Nat.add_lt_add_left (Nat.lt_of_lt_of_le small (Nat.le_add_right g r)) _
+  · rw [Nat.add_assoc v g]
+    exact Nat.add_lt_add_left (Nat.lt_of_lt_of_le near (Nat.le_add_left s g)) _
+
+/-- 塑料钞票确定为真，纸钞仍有正权数的伪钞风险。假定其余相同。 -/
+theorem plasticNote (good bad h l : Nat) (risk : 0 < bad) (gain : l < h) :
+    good*h + bad*l < good*h + bad*h ∧
+    ¬ good*h + bad*h < good*h + bad*h :=
+  ⟨Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_left gain risk) _,Nat.lt_irrefl _⟩
+
+/-! §§6.3–6.5，书页 159–166。原模型容许行动都要达到最高期望。
+下式只需这一必要条件；把“每项精确相等的概率为零”当作经验或分布
+假设留在定理之外。 -/
+def OnlyMax (allowed : A → Prop) (u : A → Nat) :=
+  ∀ a, allowed a → ∀ b, u b ≤ u a
+
+theorem equalWhenPermitted {allowed : A → Prop} {u : A → Nat} {x y : A}
+    (maximal : OnlyMax allowed u) (left : allowed x) (right : allowed y) :
+    u x = u y := Nat.le_antisymm (maximal y right x) (maximal x left y)
+
+/-- 找到更好的商品并不保证净增益。h 是寻优的额外心理成本，c 是
+实施成本，二者可为零。把它们折为可相加的效用是重建补设。 -/
+theorem searchTradeoff (v gain c h : Nat) :
+    netBetter v 0 (v+gain) (c+h) ↔ gain < c+h := by
+  unfold netBetter
+  exact Nat.add_lt_add_iff_left
+
+/-- 两类人若改换策略都可能更不满意，虽在实际用法下第一类更满意。
+这是一个可能的反事实赋值，未声称实验材料支持这些数字。 -/
+def satisfaction (typeOfAgent maximises : Bool) :=
+  if typeOfAgent = maximises then (if maximises then 2 else 3) else 1
+
+theorem groupGapNotTreatment :
+    satisfaction true true < satisfaction false false ∧
+    satisfaction true false < satisfaction true true ∧
+    satisfaction false true < satisfaction false false := by
+  decide
+
+/-! §6.6，书页 167–175。把“计算下一层办法后才可照办”形式化为
+每层都要先完成下一层，rank 是完成顺序的自然数标号。外在择优条件
+不含这条要求。 -/
+theorem noPriorCalculationAtEveryLevel (rank : Nat → Nat) :
+    ¬ ∀ n, rank (n+1) < rank n := by
+  intro earlier
+  have bound : ∀ k n, k ≤ rank n := by
+    intro k
+    induction k with
+    | zero => exact fun n => Nat.zero_le _
+    | succ k ih => exact fun n => Nat.lt_of_le_of_lt (ih (n+1)) (earlier n)
+  exact Nat.not_succ_le_self _ (bound (rank 0 + 1) 0)
+
+/-- 同一候选全集上施加两项独立的可行性条件时可以换序。
+替代模型中的两个运算各自幂等，却不交换；现实限制改变问题本身时
+不能单靠幂等性得到书中所需的换序。 -/
+def constrain (limit menu : A → Prop) := fun a => menu a ∧ limit a
+
+theorem twoLimitations (i f menu : A → Prop) (a : A) :
+    constrain i (constrain f menu) a ↔ constrain f (constrain i menu) a :=
+  ⟨fun h => ⟨⟨h.1.1,h.2⟩,h.1.2⟩,fun h => ⟨⟨h.1.1,h.2⟩,h.1.2⟩⟩
+
+theorem orderRequiresArgument :
+    ∃ i f : Bool → Bool, (∀ x, i (i x) = i x) ∧
+    (∀ x, f (f x) = f x) ∧ i (f true) ≠ f (i true) :=
+  ⟨fun _ => true,fun _ => false,fun _ => rfl,fun _ => rfl,by decide⟩
+
+/-- Jackson 型变例。两个等权状态，猜中得 10，猜错得 0；
+稳取 6 的行动在每个实况都不是最好，期望却严格更高。 -/
+def jacksonPay : Table (Option Bool) Bool
+  | none, _ => 6
+  | some guess, state => if guess = state then 10 else 0
+
+def total (a : Option Bool) := jacksonPay a true + jacksonPay a false
+
+theorem jacksonDifference :
+    (∀ w, jacksonPay none w < jacksonPay (some w) w) ∧
+    (∀ guess, total (some guess) < total none) := by
+  constructor <;> intro w <;> cases w <;> decide
+
+/-! §6.7，书页 176–178。在简化的表上每列都已满足 p 时，加入 p
+不会改变任何逐列最优判断。这里只证明这一类答复稳定，不代替所有
+关切上的 RCQ，也不把“未受这一项击败”提升成完整的知识充分条件。 -/
+theorem toyModel (t : Table A W) (domain p : W → Prop) (a : A)
+    (accepted : ∀ w, domain w → p w) :
+    Best t domain a ↔ Best t (fun w => domain w ∧ p w) a :=
+  ⟨fun h b w hw => h b w hw.1,fun h b w hw => h b w ⟨hw,accepted w hw⟩⟩
+
+/-- 同一个潜在损失，同一个正的可免损失期望，代价改变就足够使
+检查是否值得倒转。与原来固定成本、改变收益的比较互补。 -/
+theorem sameRiskDifferentCosts (benefit cheap costly n : Nat)
+    (positive : 0 < n) (easy : cheap < benefit) (hard : benefit ≤ costly) :
+    economical (benefit*n) (cheap*n) ∧ ¬ economical (benefit*n) (costly*n) :=
+  ⟨(repeated_check _ _ _ positive).mpr easy,
+    fun h => Nat.not_lt_of_ge hard ((repeated_check _ _ _ positive).mp h)⟩
+
+end PhilosophyLean.Weatherson.SearchCosts
+
+namespace PhilosophyLean.Weatherson.Changes
+
+variable {W P A : Type}
+
+/-! §§7.1–7.2，书页 179–188。E=K 版本可封住“同证据不同知识”
+形式，但须区分拥有的证据与从环境收到的信号。 -/
+theorem evidenceIdentity {e k : W → P → Prop} (ek : ∀ w p, e w p ↔ k w p)
+    {x y : W} {p : P} (same : e x p ↔ e y p) :
+    k x p ↔ k y p :=
+  ((ek x p).symm.trans same).trans (ek y p)
+
+/-- S*：t 的错误更新因网络故障未送达，t* 的修正版已送达。
+只比较当前所见同一句，不把三次阅读的全部证据历史强设相同。
+true 代表收到更新，false 代表漏收而沿用原版。 -/
+def textAt (corrected delivered : Bool) := if delivered then corrected else true
+
+def safeText (corrected : Bool) := ∀ delivered, textAt corrected delivered = true
+
+theorem updateFailure :
+    textAt false false = textAt true true ∧ ¬ safeText false ∧ safeText true := by
+  refine ⟨rfl,fun h => Bool.noConfusion (h true),?_⟩
+  intro delivered
+  cases delivered <;> rfl
+
+/-- 相同输入、相同反应与相同真值独立于邻近情形。保留知识须安全及
+修订案有知识为前提。此处检验依赖输入的判准，不以安全定义知识。 -/
+theorem cannotReadOffSignal (k : Bool → Prop)
+    (safe : ∀ t, k t → safeText t) (later : k true) :
+    ¬ ∃ f : Bool → Prop, ∀ t, k t ↔ f (textAt t t) := by
+  rintro ⟨f,agreement⟩
+  have first : k false := (agreement false).mpr ((agreement true).mp later)
+  exact updateFailure.2.1 (safe false first)
+
+/-! §7.3，书页 188–191。“完整的说明”与“凡说明项同在则结果必在”
+分列。若两种情形共有全部说明项而结果不同，后者不成立。不能从这个
+逻辑形状独自证明说明确实完整，或该形状适用于形而上学的构成关系。 -/
+def Entailing (grounds result : W → Prop) := ∀ w, grounds w → result w
+
+theorem contingentExplanation {grounds result : W → Prop} {actual changed : W}
+    (here : grounds actual) (occurs : result actual)
+    (same : grounds changed) (absent : ¬ result changed) :
+    (grounds actual ∧ result actual) ∧ ¬ Entailing grounds result :=
+  ⟨⟨here,occurs⟩,fun h => absent (h changed same)⟩
+
+/-- 只有假定场合已经允许 RTB 足以构成知识，才能用 RTB 正推。
+在两案保留 RTB 是解释模型的补设，不能套到关切已改变理性信念的例子。 -/
+def KnowledgeAt (rtb permits : W → Prop) (w : W) := rtb w ∧ permits w
+
+theorem rtbBackground {rtb permits : W → Prop} {good bad : W}
+    (first : rtb good) (second : rtb bad) (ok : permits good) (blocked : ¬ permits bad) :
+    KnowledgeAt rtb permits good ∧ ¬ KnowledgeAt rtb permits bad ∧
+    ¬ Entailing rtb (KnowledgeAt rtb permits) := by
+  have lacks : ¬ KnowledgeAt rtb permits bad := fun h => blocked h.2
+  exact ⟨⟨first,ok⟩,lacks,fun h => lacks (h bad second)⟩
+
+/-! §7.4，书页 191–193。若关切改变了易到之处，环境扩大本身
+仍不保证知识改变。受影响的地方须恰能改变对方法的安全评价。 -/
+def AccurateAcross (near right : W → Prop) := ∀ w, near w → right w
+
+theorem newEnvironment (here extra right : W → Prop) (was : AccurateAcross here right) :
+    AccurateAcross (fun w => here w ∨ extra w) right ↔ AccurateAcross extra right := by
+  constructor
+  · exact fun h w added => h w (Or.inr added)
+  · exact fun h w location => location.elim (was w) (h w)
+
+theorem environmentMatters {here extra right : W → Prop}
+    (safe : AccurateAcross here right) (fails : ∃ w, extra w ∧ ¬ right w)
+    (knows : (W → Prop) → Prop) (old : knows here)
+    (required : ∀ e, knows e → AccurateAcross e right) :
+    knows here ∧ ¬ knows (fun w => here w ∨ extra w) := by
+  obtain ⟨w,inRange,wrong⟩ := fails
+  exact ⟨old,fun h => wrong ((newEnvironment here extra right safe).mp (required _ h) w inRange)⟩
+
+end PhilosophyLean.Weatherson.Changes
+
+/-!
+J. David Velleman, Foundations for Moral Relativism (2015), II–VII.
+页码据第二增订版印刷书页。三项检验贯穿以下重读。
+一对备选能否相认、相反断言能否同真、交谈后有无可行的改革，所需的条件各异。
+在后两项检验中指明比较规则、可能情况及行动者能看见的线索。
+-/
+namespace PhilosophyLean.Velleman.CrossReadings
+
+open PhilosophyLean.Velleman
+open PhilosophyLean.Velleman.Seriousness
+
+/-! I，2；IV，55、73–74；V，76、79、92、99。
+把许可判断的内容按实践和适用的社群索引。给同一实践固定相反答案。
+这里以社群索引区分两项事实，是对第 79 页立场的重建。
+社群未充当采取某种行动的又一项理由。若两地另受一条共同法则约束，
+以下反向构造未必遵守它。 -/
+variable {C Q : Type}
+
+def consistentReports (a b : C) (practice : Q) :=
+  ∃ permit : C → Q → Prop, permit a practice ∧ ¬ permit b practice
+
+theorem opposite_reports_iff (a b : C) (q : Q) :
+    consistentReports a b q ↔ a ≠ b := by
+  constructor
+  · rintro ⟨p,ha,hb⟩ e
+    exact hb (e ▸ ha)
+  · intro ne
+    exact ⟨fun c t => a = c ∧ t = q,⟨rfl,rfl⟩,fun h => ne h.1⟩
+
+/-- 给双方同一对可选项，并赋予相反偏好。保留两人的判断内容中不同的
+社群索引时，两份许可报告可同真。一旦来访者也在当地索引下提出否定，
+两份报告便不能同真。此处从选择到报告的搭配是例设，不从偏好推出许可。 -/
+def ownChoice (a : Bool) : Frame Bool :=
+  ⟨fun _ => True,fun x y => x = a ∧ y ≠ a⟩
+
+theorem one_choice_two_facts (q : Q) :
+    Clash (ownChoice true) (ownChoice false) Eq ∧
+    consistentReports true false q ∧ ¬ consistentReports true true q :=
+  ⟨⟨true,false,true,false,
+      ⟨by decide,by decide,True.intro,True.intro,True.intro,True.intro,rfl,rfl⟩,
+      ⟨rfl,by decide⟩,⟨rfl,by decide⟩⟩,
+    (opposite_reports_iff _ _ q).mpr (by decide),
+    fun h => (opposite_reports_iff _ _ q).mp h rfl⟩
+
+/-! V，88–91。整体解释以行为与态度的一组描述为单位。
+约定一种较强的检验：至少一组最合适，而且每组最合适的描述都要求同一行动。
+这是把某行动视为解释上不可替代的条件。把这种不可替代性当成规范的
+决定力还需要作者的解释方向与规范前提。 -/
+variable {S : Type}
+
+def unbeaten (better : S → S → Prop) (s : S) := ¬ ∃ t, better t s
+
+def requiredByFit (better : S → S → Prop) (callsFor : S → Prop) :=
+  (∃ s, unbeaten better s) ∧ ∀ s, unbeaten better s → callsFor s
+
+/-- 比较可不完全。无需每个劣项都被同一项压过。存在最佳解释另计，
+以免一条无穷上升链使任何行动在空域上自动合格。 -/
+theorem fit_test (better : S → S → Prop) (callsFor : S → Prop)
+    (existsBest : ∃ s, unbeaten better s) :
+    requiredByFit better callsFor ↔
+      ∀ s, ¬ callsFor s → ∃ t, better t s := by
+  constructor
+  · intro h s no
+    exact Classical.byContradiction fun lack => no (h.2 s lack)
+  · intro h
+    exact ⟨existsBest,fun s hs => Classical.byContradiction fun no => hs (h s no)⟩
+
+/-- 一条逐步改进但从未达到最佳的解释链。 -/
+theorem no_best_no_requirement (a : Nat → Prop) :
+    (∀ s : Nat, ¬ a s → ∃ t, s < t) ∧ ¬ requiredByFit (fun t s => s < t) a := by
+  refine ⟨fun s _ => ⟨s+1,Nat.lt_succ_self _⟩,?_⟩
+  rintro ⟨⟨s,best⟩,_⟩
+  exact best ⟨s+1,Nat.lt_succ_self _⟩
+
+/-! 把此前单项比较嵌入该检验。none 是赞成解释，some d 是依据 d 的反向
+解释。凡成立的解释都胜过未成立的，成立的解释之间再按分量比较。
+这是一项为比较两个模型而加的约定，原文没有给解释的数值评分。 -/
+variable {D : Type}
+
+def score (force : Nat) (weight : D → Nat) : Option D → Nat
+  | none => force
+  | some d => weight d
+
+def eligible (relevant : D → Prop) : Option D → Prop
+  | none => True
+  | some d => relevant d
+
+def stronger (force : Nat) (relevant : D → Prop) (weight : D → Nat)
+    (x y : Option D) :=
+  eligible relevant x ∧ (¬ eligible relevant y ∨ score force weight y < score force weight x)
+
+/-- 数值模型与解释上不可替代的条件在单一赞成解释时一致。
+反向证明不能从“每项异议都被某项压过”直接推出它们被赞成解释压过，
+而要先把已知的最佳项确定为赞成解释。 -/
+theorem single_support (o : Outlook) (ordinary : o.appreciatesScholarship = true)
+    (force : Nat) (relevant : D → Prop) (weight : D → Nat) :
+    requiredByFit (stronger force relevant weight) (fun x => x = none) ↔
+      decisiveCitation o force relevant weight := by
+  rw [citationBound o ordinary]
+  constructor
+  · rintro ⟨⟨s,best⟩,only⟩ d hd
+    have idBest := only s best
+    subst s
+    apply Nat.lt_of_not_ge
+    intro ge
+    apply Option.noConfusion (only (some d) ?_)
+    rintro ⟨x,hx,lt⟩
+    exact best ⟨x,hx,.inr (Nat.lt_of_le_of_lt ge (lt.resolve_left (fun h => h hd)))⟩
+  · intro all
+    constructor
+    · refine ⟨none,?_⟩
+      rintro ⟨x,hx,gt⟩
+      have lt := gt.resolve_left (fun h => h True.intro)
+      cases x with
+      | none => exact Nat.lt_irrefl _ lt
+      | some d => exact Nat.lt_asymm (all d hx) lt
+    · intro s best
+      cases s with
+      | none => rfl
+      | some d =>
+        apply False.elim
+        apply best
+        refine ⟨none,True.intro,?_⟩
+        by_cases h : relevant d
+        · exact .inr (all d h)
+        · exact .inl h
+
+/-- 一个常规行动在社群中便于理解，保密在当事人看来可以另有强烈根据。
+用两个互不压倒的方案检验公共解释、私人解释与完整比较的差异。 -/
+def moreTests {T : Type} (fits : S → T → Prop) (x y : S) :=
+  (∀ t, fits y t → fits x t) ∧ ∃ t, fits x t ∧ ¬ fits y t
+
+theorem public_and_private :
+    let fits : Bool → Bool → Prop := fun x t => x = t
+    let publicOnly : Bool → Bool → Prop := fun x t => fits x t ∧ t = true
+    requiredByFit (moreTests publicOnly) (fun s => s = true) ∧
+    (∀ s, unbeaten (moreTests fits) s) ∧
+    (∀ a, ¬ requiredByFit (moreTests fits) (fun s => s = a)) := by
+  refine ⟨⟨⟨true,?_⟩,?_⟩,?_,?_⟩
+  · rintro ⟨_,_,t,⟨_,ht⟩,no⟩
+    exact no ⟨ht.symm,ht⟩
+  · intro s best
+    cases s with
+    | true => rfl
+    | false =>
+      exact False.elim (best ⟨true,fun _ h => ⟨h.2.symm,h.2⟩,true,
+        ⟨rfl,rfl⟩,fun h => Bool.noConfusion h.1⟩)
+  · rintro s ⟨x,all,t,xt,st⟩
+    exact st ((all s rfl).symm.trans xt)
+  · intro a h
+    have best : ∀ s : Bool, unbeaten (moreTests (fun x t : Bool => x = t)) s := by
+      rintro s ⟨x,all,t,xt,st⟩
+      exact st ((all s rfl).symm.trans xt)
+    exact Bool.noConfusion ((h.2 false (best false)).trans (h.2 true (best true)).symm)
+
+/-! III.2，51；IV，55、73–74；V，92、97–99。
+旧生活中能理解的事由 k 可使尝试某种改变显得有根据。机会关系 e k n 由研究者
+事后记下：这次尝试能使原先不懂的情境 n 变得可理解。只供重建此类成功尝试，
+不假定参与者能预先列举发明，或凡是讲得通的改变都有决定性理由。
+继续沿用此前的限制，暂不改动钦佩标准。 -/
+abbrev Opportunities := Nat → Nat → Prop
+
+def trial (e : Opportunities) (o u : Outlook) :=
+  ∃ k n, o.canInterpret k ∧ e k n ∧ u = adjoin o n
+
+def frontier (e : Opportunities) (o : Outlook) :=
+  ∃ k n, o.canInterpret k ∧ e k n ∧ ¬ o.canInterpret n
+
+theorem one_new_test (o : Outlook) (n : Nat) :
+    Improves o (adjoin o n) ↔ ¬ o.canInterpret n := by
+  constructor
+  · rintro ⟨_,j,h,no⟩ known
+    exact no (h.elim id (fun e => e.symm ▸ known))
+  · intro gap
+    exact ⟨fun _ h => .inl h,n,.inr rfl,gap⟩
+
+theorem trial_iff (e : Opportunities) (o : Outlook) :
+    (∃ u, Change (trial e) o u) ↔ frontier e o := by
+  constructor
+  · rintro ⟨u,⟨k,n,h,p,rfl⟩,better⟩
+    exact ⟨k,n,h,p,(one_new_test o n).mp better⟩
+  · rintro ⟨k,n,h,p,gap⟩
+    exact ⟨_,⟨k,n,h,p,rfl⟩,(one_new_test o n).mpr gap⟩
+
+/-- 缺口虽多，唯一机会却从一个尚不懂的情境出发。此时既有一般意义上的
+改善余地，也确实有一个可以学会的新项，偏偏没有从现处起步的试验。 -/
+theorem room_without_entry :
+    let o := stage true 1
+    let e : Opportunities := fun k n => k = 1 ∧ n = 2
+    FurtherProgress o ∧ e 1 2 ∧ ¬ o.canInterpret 2 ∧ ¬ ∃ u, Change (trial e) o u := by
+  refine ⟨⟨_,next_stage true 1⟩,⟨rfl,rfl⟩,by change ¬ 2 < 1; decide,?_⟩
+  intro h
+  obtain ⟨_,_,known,⟨rfl,_⟩,_⟩ := (trial_iff _ _).mp h
+  exact Nat.lt_irrefl _ known
+
+/-- 同一尝试从已可说明的事由 0 出发。它可能带来不同发现。
+若只按可理解范围严格扩大评判，尝试在两种结果下都胜过不变。
+模型中的结果从外部回记。不能从结果有别推出尝试者事前毫无预见，
+也没有用这种理由说明应当发明哪一项。 -/
+def discovery (b : Bool) : Nat := if b then 1 else 2
+
+theorem search_without_specifying_result :
+    let o := stage true 1
+    let e : Opportunities := fun k n => k = 0 ∧ ∃ b, discovery b = n
+    (∀ b, Change (trial e) o (adjoin o (discovery b)) ∧
+      ¬ AristotleInBali.AvailableFrom o (adjoin o (discovery b))) ∧
+    (¬ ∃ n, ∀ b, discovery b = n) ∧
+    (¬ ∃ n, (¬ o.canInterpret n) ∧ ∀ b, (adjoin o (discovery b)).canInterpret n) := by
+  constructor
+  · intro b
+    have h := (one_new_test (stage true 1) (discovery b)).mpr (by
+      change ¬ discovery b < 1
+      cases b <;> unfold discovery <;> decide)
+    exact ⟨⟨⟨0,_,Nat.zero_lt_succ _,⟨rfl,b,rfl⟩,rfl⟩,h⟩,
+      AristotleInBali.better_schema_not_yet_available h⟩
+  · constructor
+    · rintro ⟨n,h⟩
+      exact (by decide : (1 : Nat) ≠ 2) ((h true).trans (h false).symm)
+    · rintro ⟨n,old,h⟩
+      exact (by decide : (1 : Nat) ≠ 2)
+        (((h true).resolve_left old).symm.trans ((h false).resolve_left old))
+
+/-- 前一项试验揭示的情形也能成为下一项的事由。由原先已经理解的情形
+逐次沿机会关系扩展。以归纳生成的最小关系记录这些有限路径。 -/
+inductive Learnable (e : Opportunities) (o : Outlook) : Nat → Prop where
+  | known {k} : o.canInterpret k → Learnable e o k
+  | discover {k n} : Learnable e o k → e k n → Learnable e o n
+
+def afterTrials (e : Opportunities) (o u : Outlook) :=
+  u = o ∨ Journey (trial e) o u
+
+theorem trial_sound {e : Opportunities} {o u : Outlook} (j : Journey (trial e) o u) :
+    ∀ n, u.canInterpret n → Learnable e o n := by
+  induction j with
+  | step h =>
+    obtain ⟨k,n,hk,p,rfl⟩ := h.1
+    rintro m (old|rfl)
+    · exact .known old
+    · exact .discover (.known hk) p
+  | more _ h ih =>
+    obtain ⟨k,n,hk,p,rfl⟩ := h.1
+    rintro m (old|rfl)
+    · exact ih m old
+    · exact .discover (ih _ hk) p
+
+/-- 已懂的中间项可以跳过，无须假造一次严格进步。这说明为何结论容许
+零次试验。右侧按项存在一条路径，没有声称一条有限路径能穷尽所有项。 -/
+theorem learnable_iff (e : Opportunities) (o : Outlook) (n : Nat) :
+    Learnable e o n ↔ ∃ u, afterTrials e o u ∧ u.canInterpret n := by
+  constructor
+  · intro h
+    induction h with
+    | known hk => exact ⟨o,.inl rfl,hk⟩
+    | @discover k n _ p ih =>
+      obtain ⟨u,j,hk⟩ := ih
+      by_cases old : u.canInterpret n
+      · exact ⟨u,j,old⟩
+      · have ch : Change (trial e) u (adjoin u n) :=
+          ⟨⟨k,n,hk,p,rfl⟩,(one_new_test u n).mpr old⟩
+        refine ⟨adjoin u n,.inr ?_,.inr rfl⟩
+        rcases j with rfl | prev
+        · exact .step ch
+        · exact .more prev ch
+  · rintro ⟨u,(rfl|j),hn⟩
+    · exact .known hn
+    · exact trial_sound j n hn
+
+/-- 不可直接借用另一种生活的理由，同听其解释而学到新做法可以并存。
+初始双方只会解释 0，钦佩标准相反。两边都可经两步理解 2，任何两条
+这类改进路径都不能走到同一终点。改动钦佩标准被排除是本例的限制。 -/
+theorem retains_practice {e : Opportunities} {o u : Outlook} (j : Journey (trial e) o u) :
+    Journey preservesPractice o u := by
+  induction j with
+  | step h =>
+    obtain ⟨_,_,_,_,rfl⟩ := h.1
+    exact .step ⟨rfl,h.2⟩
+  | more _ h ih =>
+    obtain ⟨_,_,_,_,rfl⟩ := h.1
+    exact .more ih ⟨rfl,h.2⟩
+
+def successive : Opportunities := fun k n => n = k + 1
+
+theorem local_learning_no_consensus :
+    (∀ b, ∃ u, Journey (trial successive) (stage b 1) u ∧ u.canInterpret 2 ∧
+      ¬ ∃ v, Change (trial successive) (stage b 1) v ∧ v.canInterpret 2) ∧
+    (¬ ∃ u, Journey (trial successive) (stage true 1) u ∧
+      Journey (trial successive) (stage false 1) u) := by
+  constructor
+  · intro b
+    have h : Learnable successive (stage b 1) 2 :=
+      .discover (.discover (.known (k := 0) (Nat.zero_lt_succ _)) rfl) rfl
+    obtain ⟨u,j,hn⟩ := (learnable_iff _ _ _).mp h
+    have missing : ¬ (stage b 1).canInterpret 2 := by change ¬ 2 < 1; decide
+    refine ⟨u,j.resolve_left (fun e => missing (e ▸ hn)),hn,?_⟩
+    rintro ⟨_,⟨⟨k,n,hk,p,rfl⟩,_⟩,hv⟩
+    have eq : 2 = k+1 := (hv.resolve_left missing).trans p
+    have below : k+1 < 2 := Nat.succ_lt_succ hk
+    exact Nat.lt_irrefl 2 (Nat.lt_of_le_of_lt (Nat.le_of_eq eq) below)
+  · rintro ⟨u,a,b⟩
+    have x : true = u.appreciatesScholarship := path_preserves (retains_practice a)
+    have y : false = u.appreciatesScholarship := path_preserves (retains_practice b)
+    exact Bool.noConfusion (x.trans y.symm)
+
+/-! V，92、99。交谈可以带来新线索。问它能否增加由某社群原先的生活
+出发能学会的东西，必须把已可经几次试验学到的情形也计入。
+这里让新线索只增加机会，不取代旧机会。 -/
+def exchange (e talk : Opportunities) : Opportunities :=
+  fun k n => e k n ∨ talk k n
+
+theorem dialogue_test (e talk : Opportunities) (o : Outlook) :
+    (∀ n, Learnable (exchange e talk) o n ↔ Learnable e o n) ↔
+    (∀ k n, Learnable e o k → talk k n → Learnable e o n) := by
+  constructor
+  · intro same k n before t
+    exact (same n).mp (.discover ((same k).mpr before) (.inr t))
+  · intro closed n
+    constructor
+    · intro h
+      induction h with
+      | known hk => exact .known hk
+      | discover _ edge ih =>
+        exact edge.elim (fun old => .discover ih old) (closed _ _ ih)
+    · intro h
+      induction h with
+      | known hk => exact .known hk
+      | discover _ edge ih => exact .discover ih (.inl edge)
+
+/-- 两边都听到从 1 到 2 的线索。一边已能从 0 学会 1，另一边还没有
+这样的机会。互相听懂可供尝试的建议也不能代替从自身起点取得的事由。 -/
+theorem same_suggestion_different_reach :
+    let first : Opportunities := fun k n => k = 0 ∧ n = 1
+    let talk : Opportunities := fun k n => k = 1 ∧ n = 2
+    let empty : Opportunities := fun _ _ => False
+    let o := stage true 1
+    ¬ Learnable first o 2 ∧ Learnable (exchange first talk) o 2 ∧
+      (∀ n, Learnable (exchange empty talk) o n ↔ Learnable empty o n) := by
+  refine ⟨?_,.discover (.discover (.known (k := 0) (Nat.zero_lt_succ _))
+    (.inl ⟨rfl,rfl⟩)) (.inr ⟨rfl,rfl⟩),?_⟩
+  · intro h
+    cases h with
+    | known hk => exact (by decide : ¬ 2 < 1) hk
+    | discover _ edge => exact (by decide : (2 : Nat) ≠ 1) edge.2
+  · apply (dialogue_test _ _ _).mpr
+    rintro k n h ⟨rfl,_⟩
+    cases h with
+    | known hk => exact False.elim (Nat.lt_irrefl _ hk)
+    | discover _ edge => exact False.elim edge
+
+/-! V，97–99。只规定情境集真包含时必须判优，能否比较一边增加一边损失的
+两种生活？给一个情境优先权，先看它是否从不能解释变成能解释；
+若在这点上没有差别，再看原来的严格扩展。无需给情境赋数值。
+这种优先权来自检验者，书中没有指定哪一项应当优先。 -/
+def priority (k : Nat) (o u : Outlook) :=
+  (¬ o.canInterpret k ∧ u.canInterpret k) ∨
+  ((o.canInterpret k ↔ u.canInterpret k) ∧ Improves o u)
+
+def extendsImprovement (r : Outlook → Outlook → Prop) :=
+  (∀ o, ¬ r o o) ∧
+  (∀ o u v, r o u → r u v → r o v) ∧
+  ∀ o u, Improves o u → r o u
+
+theorem priority_order (k : Nat) : extendsImprovement (priority k) := by
+  refine ⟨?_,?_,?_⟩
+  · rintro o (⟨no,yes⟩|⟨_,_,_,yes,no⟩) <;> exact no yes
+  · rintro o u v (⟨a,b⟩|⟨a,b⟩) (⟨c,d⟩|⟨c,d⟩)
+    · exact False.elim (c b)
+    · exact .inl ⟨a,c.mp b⟩
+    · exact .inl ⟨fun h => c (a.mp h),d⟩
+    · exact .inr ⟨a.trans c,improvement_trans b d⟩
+  · intro o u h
+    by_cases yes : u.canInterpret k
+    · by_cases old : o.canInterpret k
+      · exact .inr ⟨⟨h.1 k,fun _ => old⟩,h⟩
+      · exact .inl ⟨old,yes⟩
+    · exact .inr ⟨⟨h.1 k,fun hu => False.elim (yes hu)⟩,h⟩
+
+/-- 上述优先次序全都同意的严格改进，恰好就是原先的真包含。 -/
+theorem robust_comparison (o u : Outlook) :
+    (∀ k, priority k o u) ↔ Improves o u := by
+  constructor
+  · intro h
+    constructor
+    · intro k known
+      exact (h k).elim (fun a => a.2) (fun b => b.1.mp known)
+    · rcases h 0 with ⟨gap,here⟩|⟨_,better⟩
+      · exact ⟨0,here,gap⟩
+      · exact better.2
+  · exact fun better k => (priority_order k).2.2 o u better
+
+/-- 任意一次有得有失的变化，均有两条保留全部原判的传递严格次序
+给出相反结论。原检验只给部分次序，不推出两者同样好。 -/
+theorem mixed_reverses {o u : Outlook}
+    (gain : ∃ n, u.canInterpret n ∧ ¬ o.canInterpret n)
+    (loss : ∃ n, o.canInterpret n ∧ ¬ u.canInterpret n) :
+    (¬ Improves o u ∧ ¬ Improves u o) ∧
+    ∃ r s, extendsImprovement r ∧ extendsImprovement s ∧ r o u ∧ s u o := by
+  obtain ⟨n,yes,no⟩ := gain
+  obtain ⟨m,before,after⟩ := loss
+  exact ⟨⟨fun h => after (h.1 m before),fun h => no (h.1 n yes)⟩,
+    priority n,priority m,priority_order n,priority_order m,.inl ⟨no,yes⟩,.inl ⟨after,before⟩⟩
+
+/-! V，93–96；VI，101–102、117。w 是可能处境，c 是该处境中的社群。
+把“存在可辨认的当地道德区分”写作存在一项起作用的道德规范。
+仍须给出哪些区分够得上道德区分的判准。以下检验量词与适用范围，
+不以某种互惠行为给出这个判准。 -/
+variable {W N : Type}
+
+def recognizable (holds : W → C → N → Prop) (w : W) (c : C) :=
+  ∃ n, holds w c n
+
+def necessaryEverywhere (holds : W → C → N → Prop) :=
+  ∀ w c, recognizable holds w c
+
+/-- 每个世界各有一条在那里各地均有效的规范，且每个社群在另一世界换一条。
+这甚至容许实际世界在一条规范上趋同，仍不保证有哪一条必然遍在。 -/
+theorem convergence_not_necessity :
+    let holds := fun w _c n : Bool => n = w
+    necessaryEverywhere holds ∧ (∀ w, ∃ n, ∀ c, holds w c n) ∧
+      ¬ ∃ n, ∀ w c, holds w c n := by
+  refine ⟨fun w _ => ⟨w,rfl⟩,fun w => ⟨w,fun _ => rfl⟩,?_⟩
+  rintro ⟨_,h⟩
+  exact Bool.noConfusion ((h false true).symm.trans (h true true))
+
+/-- 更接近作者的多种道德：两种处境下各社群的规范彼此不同，
+依然处处有辨得出的道德。不能由“没有哪一条必然遍在”推出一个道德黑洞。 -/
+theorem diverse_yet_recognizable :
+    let holds := fun w c n : Bool => n = (if w then c else !c)
+    necessaryEverywhere holds ∧ ∀ w, ¬ ∃ n, ∀ c, holds w c n := by
+  refine ⟨fun _ _ => ⟨_,rfl⟩,?_⟩
+  rintro w ⟨_,h⟩
+  cases w <;> exact Bool.noConfusion ((h true).symm.trans (h false))
+
+/-! 第 95–96 页划船与搬沙发的条件。每个行动者在与人配合时有一项
+严格最偏好的出力方式。检验额外要求它对两人相同，双方在自发状态下
+都按它行动。仅在这两个条件外另列从配合成功到有道德区分的桥接。 -/
+variable {A : Type}
+
+def jointBest (pref : Bool → A → A → Prop) (a : A) :=
+  ∀ i b, a ≠ b → pref i a b
+
+theorem joint_best_unique (pref : Bool → A → A → Prop)
+    (strict : ∀ i, Doables.asymmetric (pref i))
+    {a b : A} (ha : jointBest pref a) (hb : jointBest pref b) : a = b :=
+  Classical.byContradiction fun ne =>
+    strict true a b (ha true b ne) (hb true a (Ne.symm ne))
+
+/-- 即使每次自由而有共同首选的配合都成功，并补上成功必有道德区分这个
+强条件，要推出必然遍在仍恰好需要补齐其余两类处境。 -/
+theorem remaining_cases (holds : W → C → N → Prop) (free : W → C → Prop)
+    (pref : W → C → Bool → A → A → Prop) (act : W → C → Bool → A)
+    (follow : ∀ w c a, free w c → jointBest (pref w c) a → ∀ i, act w c i = a)
+    (bridge : ∀ w c a, jointBest (pref w c) a → (∀ i, act w c i = a) →
+      recognizable holds w c) :
+    necessaryEverywhere holds ↔
+      (∀ w c, ¬ free w c → recognizable holds w c) ∧
+      (∀ w c, free w c → (¬ ∃ a, jointBest (pref w c) a) → recognizable holds w c) := by
+  constructor
+  · exact fun h => ⟨fun w c _ => h w c,fun w c _ _ => h w c⟩
+  · rintro ⟨forced,split⟩ w c
+    by_cases f : free w c
+    · by_cases common : ∃ a, jointBest (pref w c) a
+      · obtain ⟨a,h⟩ := common
+        exact bridge w c a h (follow w c a f h)
+      · exact split w c f common
+    · exact forced w c f
+
+/-- 无论怎样加强自发协调范围内的抽样为无例外，仍可遗漏受驱迫的情形。
+每一处境都有一项共同首选。只有自由处境两人均按它行动，成功到道德
+区分的强假定也成立。构造未断言强制一概导致道德黑洞。 -/
+theorem free_cases_insufficient :
+    let holds := fun w _c n : Bool => w = true ∧ n = true
+    let free := fun w _c : Bool => w = true
+    let pref := fun _i a b : Bool => a = true ∧ b = false
+    let act := fun w _c _i : Bool => w
+    jointBest pref true ∧
+    (∀ w c a, free w c → jointBest pref a → ∀ i, act w c i = a) ∧
+    (∀ w c a, jointBest pref a → (∀ i, act w c i = a) → recognizable holds w c) ∧
+    (∀ w c, free w c → recognizable holds w c) ∧ ¬ necessaryEverywhere holds := by
+  have only : ∀ a, jointBest (fun _i x y : Bool => x = true ∧ y = false) a → a = true := by
+    intro a h
+    cases a with
+    | false => exact (h false true (by decide)).1
+    | true => rfl
+  refine ⟨?_,fun _ _ a hw h _ => hw.trans (only a h).symm,
+    fun _ _ a h eq => ⟨true,(eq true).trans (only a h),rfl⟩,
+    fun _ _ hw => ⟨true,hw,rfl⟩,?_⟩
+  · intro _i b ne
+    cases b
+    · exact ⟨rfl,rfl⟩
+    · exact False.elim (ne rfl)
+  · intro h
+    obtain ⟨_,bad,_⟩ := h false true
+    exact Bool.noConfusion bad
+
+/-! VII，126–127，回读 I，4；V，98–99。
+相信有机会、找到一个可据以着手的方案、决意采取某项方案，须分别考察。
+下述“方案”只指定从哪一件已经懂的事出发，未要求预先选择发明的结果。
+有机会是可能成功的条件，无须每次都获益。 -/
+def opening (e : Opportunities) (o : Outlook) (k : Nat) :=
+  o.canInterpret k ∧ ∃ n, e k n ∧ ¬ o.canInterpret n
+
+def believesOpening (e : Opportunities) (live : Outlook → Prop) :=
+  (∃ o, live o) ∧ ∀ o, live o → ∃ k, opening e o k
+
+theorem stronger_belief (e : Opportunities) (live : Outlook → Prop)
+    (h : believesOpening e live) : believesProgress live := by
+  refine ⟨h.1,?_⟩
+  intro o ho
+  obtain ⟨k,_,n,_,gap⟩ := h.2 o ho
+  exact (progress_iff_room o).mpr ⟨n,gap⟩
+
+/-- 在逐项学习的例子里，唯一能接着走的起点是最后学到的那一项。 -/
+theorem last_known (b : Bool) (n k : Nat) :
+    opening successive (stage b (n+1)) k ↔ k = n := by
+  constructor
+  · rintro ⟨hk,m,eq,gap⟩
+    have step : m = k+1 := eq
+    subst m
+    exact Nat.le_antisymm (Nat.le_of_lt_succ hk)
+      (Nat.le_of_not_gt fun lt => gap (Nat.succ_lt_succ lt))
+  · rintro rfl
+    exact ⟨Nat.lt_succ_self _,_,rfl,Nat.lt_irrefl _⟩
+
+def twoStarts (o : Outlook) := o = stage true 1 ∨ o = stage true 2
+
+def planFrom {T : Type} (e : Opportunities) (live : Outlook → Prop) (cue : Outlook → T) :=
+  ∃ choose : T → Nat, ∀ o, live o → opening e o (choose (cue o))
+
+theorem possible_from_either : believesOpening successive twoStarts := by
+  refine ⟨⟨_,.inl rfl⟩,?_⟩
+  rintro o (rfl|rfl)
+  · exact ⟨0,(last_known _ 0 _).mpr rfl⟩
+  · exact ⟨1,(last_known _ 1 _).mpr rfl⟩
+
+/-- 各种情况都能进步，仍不足以在未辨出处境时选定从何入手。
+在这两个起点间，恰好能分辨二者时才有一份据所见线索选择起点的方案。
+没有要求行动者先消除所有不确定性。 -/
+theorem plan_iff_distinguish {T : Type} [DecidableEq T] (cue : Outlook → T) :
+    planFrom successive twoStarts cue ↔ cue (stage true 1) ≠ cue (stage true 2) := by
+  constructor
+  · rintro ⟨choose,h⟩ eq
+    have a := (last_known true 0 _).mp (h _ (.inl rfl))
+    have b := (last_known true 1 _).mp (h _ (.inr rfl))
+    exact (by decide : (0 : Nat) ≠ 1) (a.symm.trans ((congrArg choose eq).trans b))
+  · intro ne
+    refine ⟨fun x => if x = cue (stage true 1) then 0 else 1,?_⟩
+    rintro o (rfl|rfl)
+    · exact (last_known _ 0 _).mpr (if_pos rfl)
+    · exact (last_known _ 1 _).mpr (if_neg (Ne.symm ne))
+
+theorem belief_without_uniform_plan :
+    believesProgress twoStarts ∧ believesOpening successive twoStarts ∧
+      ¬ planFrom successive twoStarts (fun _ => ()) :=
+  ⟨stronger_belief _ _ possible_from_either,possible_from_either,
+    fun h => (plan_iff_distinguish _).mp h rfl⟩
+
+/-! 第 127 页后段充分条件的一个加强实例。
+把“把向来所得当作进步”落实为当事人认可一段可以查验的既往改善，
+把“立志”具体化为已决定从一项有机会的旧事由着手。这个充分例比一般志向窄，
+并不排除有人先立志而尚未形成方案。 -/
+structure Resolution where
+  live : Outlook → Prop
+  countsAsProgress : Outlook → Outlook → Prop
+  intends : Option Nat
+
+def engaged (r : Resolution) :=
+  (∃ o, r.live o) ∧ ∃ k, r.intends = some k ∧ ∀ o, r.live o →
+    (∃ p, Improves p o ∧ r.countsAsProgress p o) ∧ opening successive o k
+
+def twoPractices (o : Outlook) := o = stage true 1 ∨ o = stage false 1
+
+def outlookOnProgress (a : Option Nat) : Resolution :=
+  ⟨twoPractices,fun p o => Journey preservesPractice p o,a⟩
+
+theorem undertake_or_defer :
+    (∀ a, believesOpening successive (outlookOnProgress a).live) ∧
+    (∀ a, engaged (outlookOnProgress a) ↔ a = some 0) := by
+  constructor
+  · intro a
+    refine ⟨⟨_,.inl rfl⟩,?_⟩
+    rintro o (rfl|rfl) <;> exact ⟨0,(last_known _ 0 _).mpr rfl⟩
+  · intro a
+    constructor
+    · rintro ⟨_,k,h,starts⟩
+      have eq := (last_known true 0 k).mp (starts _ (.inl rfl)).2
+      exact h.trans (congrArg some eq)
+    · rintro rfl
+      refine ⟨⟨_,.inl rfl⟩,0,rfl,?_⟩
+      rintro o (rfl|rfl)
+      · exact ⟨⟨_,path_improves (iterated_change true 0),iterated_change true 0⟩,
+          (last_known true 0 _).mpr rfl⟩
+      · exact ⟨⟨_,path_improves (iterated_change false 0),iterated_change false 0⟩,
+          (last_known false 0 _).mpr rfl⟩
+
+/-- 两个论证负担不同。仅以上述积极承担为充分条件，可给出与地方分歧
+相容的认真事例。它还容许把认真限定于这种承担，故推不出仅有信念就足够。
+这没有证明确实存在缺乏道德认真的信念持有者。 -/
+theorem compatibility_needs_less :
+    (∀ serious : Resolution → Prop, (∀ r, engaged r → serious r) →
+      ∃ r, serious r ∧ believesProgress r.live ∧
+      ∃ o u, r.live o ∧ r.live u ∧ supportsAdmiration o .cited ∧ ¬ supportsAdmiration u .cited) ∧
+    (∃ serious : Resolution → Prop, (∀ r, engaged r → serious r) ∧
+      ¬ ∀ r, believesProgress r.live → serious r) := by
+  obtain ⟨belief,act⟩ := undertake_or_defer
+  constructor
+  · intro serious enough
+    have split := local_reason (stage true 1) (stage false 1) rfl rfl
+    exact ⟨_,enough _ ((act (some 0)).mpr rfl),stronger_belief _ _ (belief (some 0)),
+      _,_,Or.inl rfl,Or.inr rfl,split.1,split.2.2⟩
+  · refine ⟨engaged,fun _ h => h,?_⟩
+    intro sufficient
+    exact Option.noConfusion ((act none).mp (sufficient _ (stronger_belief _ _ (belief none))))
+
+end PhilosophyLean.Velleman.CrossReadings
+
+/-!
+引文与版本核对（原书页码；不改底本）。外部资料仅用来核定出处。
+
+* 67 注 34、135。John Benjamins 所列 Wierzbicka 吃喝篇为 65–89 页，
+  不含 492。Cambridge 列 1985 年言语行为篇为 491–514 页，摘要也涉及
+  英语施事名称的文化限制。未取得原刊 492、494 页，不能据此坐实移引。
+  https://benjamins.com/catalog/tsl.84.05wie
+  https://doi.org/10.1017/S0047404500011489
+* 102 注 2、132。Nagel 的 The View from Nowhere 版权页记 1986 初版，
+  1989 平装，目录第四章第 54 页起。正文引语另出 1983 年同名论文。
+  https://api.pageplace.de/preview/DT0400.9780199769926_A23609536/preview-9780199769926_A23609536.pdf
+* 113 注 22、134。Taylor, Human Agency and Language（1985），
+  致谢 vii 第 1 项明确自述原载 Mischel 编 The Self（Blackwell, 1977），
+  103–135 页。这里只核出版年与页段，未见原版 114 页以下的逐字引语。
+  https://api.pageplace.de/preview/DT0400.9781316044834_A23888949/preview-9781316044834_A23888949.pdf
+* 113 注 23、135。Ethics 109(2), 1999，338–374 页。Self to Self
+  目录 vii 的第四章 70 页起、第五章 110 页起，出版社网站亦列 70–109。
+  版权页初版作 2006，出版社目录的纸本出版日作 2005-10-17。原论文页段
+  以期刊记录为准，文集 Sources xi 另列的 606–628 实为 109(3) 的另一篇。
+  https://doi.org/10.1086/233898
+  https://doi.org/10.1086/233924
+  https://assets.cambridge.org/97805218/54290/frontmatter/9780521854290_frontmatter.pdf
+  https://www.cambridge.org/core/books/self-to-self/114EAD8F11A028B88F12EDA2D019A988
+-/
+
+namespace PhilosophyLean.Weatherson.Rationality
+
+/-! ## 第八章。§8.1，书页 195–200
+特定信念 p 的评价可以用整个行为模式作证据，仍只追问哪项缺陷
+应归给对 p 的态度。role 表示这次倾向属于 p 所起的作用，
+source 则表示这种不理性有一部分由对 p 的态度解释。二者须分开。
+书页 197 的条件只向不理性推出，不能把它的逆命题用作归理性的规则。 -/
+
+variable {D P Q W R : Type}
+
+def Attributed (role source : P → D → Prop) (defective : D → Prop) (p : P) :=
+  ∃ d, role p d ∧ defective d ∧ source p d
+
+def Diagnosis (role source : P → D → Prop) (defective : D → Prop)
+    (rational : P → Prop) :=
+  ∀ p, Attributed role source defective p → ¬ rational p
+
+/-- 日期与信封两项态度都参与了赌约。多项失误可同时存在。
+true 代表信封和原赌约，false 代表日期和更换信封后的又一次错误。
+第二次错误另有来由，不归给这两项态度。 -/
+theorem dateAndEnvelope :
+    ∃ role source : Bool → Bool → Prop,
+      Diagnosis role source (fun _ => True) (fun p => p = false) ∧
+      role false true ∧ role true true ∧ role false false ∧
+      Attributed role source (fun _ => True) true ∧
+      ¬ Attributed role source (fun _ => True) false := by
+  refine ⟨fun p d => p = false ∨ d = true, fun p d => p = true ∧ d = true,
+    ?_,Or.inl rfl,Or.inr rfl,Or.inl rfl,⟨true,Or.inr rfl,trivial,rfl,rfl⟩,?_⟩
+  · rintro p ⟨_,_,_,hp,_⟩ hx
+    exact Bool.noConfusion (hx.symm.trans hp)
+  · rintro ⟨_,_,_,h,_⟩
+    exact Bool.noConfusion h
+
+theorem diagnosisIsOneWay :
+    Diagnosis (fun _ _ : Unit => True) (fun _ _ => False)
+      (fun _ => True) (fun _ => False) ∧
+    ¬ Attributed (fun _ _ : Unit => True) (fun _ _ => False) (fun _ => True) () :=
+  ⟨fun _ _ h => h,fun ⟨_,_,_,impossible⟩ => impossible⟩
+
+/-- “这是白得的一元”这一答法是例中人物的倾向。对两种赔率作价值
+比较只是分析者的计算。信封与日期不同时改变。 -/
+def betMind : Dispositions Unit Bool Prop where
+  columns _ w := w = true
+  invokesDominance _ := True
+  interested _ := True
+  plain _ := True
+  supposing p _ := p true
+
+theorem dispositionAndMerit (w : Nat) (lower : 10 < w) (upper : w < 1000000000) :
+    BeliefConditions betMind (fun w => w = true) ∧
+    worth w 1 1 10 ∧ ¬ worth w 1 1 1000000000 ∧
+    (10 : Nat) < 50 ∧ (50 : Nat) < 1000000000 := by
+  refine ⟨⟨⟨(),trivial,⟨true,rfl⟩,fun _ h => h⟩,?_⟩,
+    (coraline w lower upper).1,(coraline w lower upper).2,by decide,by decide⟩
+  exact fun _ _ => propext ⟨fun _ => rfl, fun _ => trivial⟩
+
+/-- 警觉失灵与误信信封数值都能给出“接受”。若题中赔率是十亿，
+只看这一次的选择不能识别原因。这里只列两条路径。 -/
+def takesBet (accurate alert : Bool) (w : Nat) :=
+  if accurate && alert then worth w 1 1 1000000000 else worth w 1 1 10
+
+theorem vigilanceFailure (w : Nat) (lower : 10 < w) (upper : w < 1000000000) :
+    takesBet false true w ∧ takesBet true false w ∧
+    ¬ takesBet true true w ∧
+    ¬ ∃ detect : Prop → Bool, ∀ a v : Bool, detect (takesBet a v w) = a := by
+  obtain ⟨yes,no⟩ := coraline w lower upper
+  refine ⟨yes,yes,no,?_⟩
+  rintro ⟨f,h⟩
+  exact Bool.noConfusion ((h false true).symm.trans (h true false))
+
+/-! §5.5，书页 145–146 与 §§8.1、8.5.4，书页 198–200、216。
+应做的探究没有进入当前关切。第 3 章的必要条件仍可全满足，
+而第 5 章的知识条件已失败。把日期信念判为理性有独立来源。 -/
+theorem missedCheck (knows : Unit → Prop)
+    (irt : RespectsIRT (Checking.moralInquiry True) knows)
+    {believes rational : Prop} (dateBelief : believes) (dateRational : rational) :
+    BeliefConditions betMind (fun w => w = true) ∧
+    ¬ (Checking.moralInquiry True).active true ∧
+    (Checking.moralInquiry True).required true ∧
+    (believes ∧ rational ∧ (fun w => w = true) true) ∧ ¬ knows () := by
+  refine ⟨(dispositionAndMerit 100 (by decide) (by decide)).1,
+    fun h => Bool.noConfusion h,⟨rfl,trivial⟩,⟨dateBelief,dateRational,rfl⟩,?_⟩
+  exact required_inquiry irt (q := true) ⟨rfl,trivial⟩ rfl
+
+/-- 不用 Given 的存在见证代替对每个相关问题的 RCQ。 -/
+theorem relevantDisagreement {d : Dispositions Q W R} {p : W → Prop}
+    {b : Prop} (test : b → BeliefConditions d p) {q : Q}
+    (asked : d.interested q) (different : d.plain q ≠ d.supposing p q) : ¬ b :=
+  fun h => different ((test h).2 q asked)
+
+/-! §8.2，书页 201–202。B 是至少一次正面，C 是首掷之后有正面。
+两者的差集恰好是首掷正面而此后全为反面，即使把停掷以后的项
+补成反面，该差集也不变。 -/
+def ever (s : Nat → Bool) := ∃ n, s n = true
+
+def later (s : Nat → Bool) := ∃ n, s (n+1) = true
+
+theorem exceptionalSequence (s : Nat → Bool) :
+    ((ever s ∧ ¬ later s) ↔ (s 0 = true ∧ ∀ n, s (n+1) = false)) ∧
+    (∃ t, ever t ∧ ¬ later t) := by
+  constructor
+  · constructor
+    · rintro ⟨⟨n,h⟩,no⟩
+      constructor
+      · cases n with
+        | zero => exact h
+        | succ k => exact False.elim (no ⟨k,h⟩)
+      · intro i
+        cases eq : s (i+1) with
+        | false => rfl
+        | true => exact False.elim (no ⟨i,eq⟩)
+    · rintro ⟨h,tail⟩
+      exact ⟨⟨0,h⟩,fun ⟨k,yes⟩ => Bool.noConfusion ((tail k).symm.trans yes)⟩
+  · refine ⟨fun n => decide (n = 0),⟨0,rfl⟩,?_⟩
+    rintro ⟨n,yes⟩
+    exact Nat.succ_ne_zero n (of_decide_eq_true yes)
+
+def implicationBC (w : Pair) := anyHead w = false ∨ afterFirst w = true
+
+def comparison : Dispositions Unit Pair Prop where
+  columns _ w := w = (true,true)
+  invokesDominance _ := True
+  interested _ := True
+  plain _ := WeaklyBeats headsBet (fun _ => True) false true
+  supposing p _ := WeaklyBeats headsBet p false true
+
+/-- 第 202 页的目标是 ¬B ∨ C。假定它后两项逐列同奖，原先偏好 B
+的严格见证恰被删掉。只检查这一题，毋须假定 p 永不能用于别处。 -/
+theorem coinAgreement (p : Pair → Prop) :
+    WeaklyBeats headsBet p false true ↔ p (true,false) := by
+  constructor
+  · rintro ⟨_,⟨a,b⟩,live,lt⟩
+    cases a <;> cases b
+    · exact False.elim (Nat.lt_irrefl 0 lt)
+    · exact False.elim (Nat.lt_irrefl 1 lt)
+    · exact live
+    · exact False.elim (Nat.lt_irrefl 1 lt)
+  · intro live
+    exact ⟨fun w _ => weaker_coin_claim_dominates.1 w trivial,
+      (true,false),live,by decide⟩
+
+theorem coinBlocking (p : Pair → Prop) (excludes : ¬ p (true,false)) :
+    ¬ RCQ comparison p := by
+  intro stable
+  exact excludes ((coinAgreement p).mp (Eq.mp (stable () trivial) weaker_coin_claim_dominates))
+
+theorem coinGivenAndBlocked :
+    (Given comparison implicationBC ∧ ¬ RCQ comparison implicationBC) ∧
+    (Given comparison blueFixed ∧ ¬ RCQ comparison blueFixed) := by
+  refine ⟨⟨⟨(),trivial,⟨(true,true),rfl⟩,?_⟩,
+    coinBlocking _ (by unfold implicationBC; decide)⟩,
+    ⟨⟨(),trivial,⟨(true,true),rfl⟩,?_⟩,coinBlocking _ (by unfold blueFixed; decide)⟩⟩
+  · intro w h
+    change w = (true,true) at h
+    subst w
+    exact Or.inr rfl
+  · intro w h
+    change w = (true,true) at h
+    subst w
+    rfl
+
+/-- 给定失败权数的对称与折半约束，及把相关的弱支配比较保留在
+答题中的条件。规范读法另须这些权数与比较均为理性所许。
+total 是共同正分母，exc 是 B 真 C 假的权数。 -/
+theorem coinThreshold (total failB failC exc : Nat) (pos : 0 < total)
+    (same : failB = failC) (half : failB + failB = failC) (sub : exc ≤ failC)
+    (b : Prop) (test : b → RCQ comparison implicationBC) :
+    0 < total ∧ total - exc = total ∧ ¬ b ∧
+    ¬ ∃ t : Nat, t ≤ total ∧ (t ≤ total - exc → b) := by
+  obtain ⟨_,_,null,_⟩ := probability_one_and_dominance failB failC exc same half sub
+  have n : ¬ b := fun h => coinBlocking implicationBC (by unfold implicationBC; decide) (test h)
+  subst exc
+  exact ⟨pos,rfl,n,fun ⟨_,high,rule⟩ => n (rule high)⟩
+
+/-- 第 215 页谈 C 以及“第二掷以后有正面”。后者在两次正面就停的
+规定下会漏掉开头两次正面的正权事件。此处按公平且独立取四种等权
+开头，问在保持原停掷规定时能给这个事件多高的概率。 -/
+def firstTwo (i : Pair) := i.1 = true ∧ i.2 = true
+
+theorem stoppingMatters (afterTwo : Pair → Nat) (n : Nat) (pos : 0 < n)
+    (bound : ∀ i, afterTwo i ≤ n) (stop : ∀ i, firstTwo i → afterTwo i = 0) :
+    let count := afterTwo (true,true) + afterTwo (true,false) +
+      afterTwo (false,true) + afterTwo (false,false)
+    count ≤ 3*n ∧ count < 4*n := by
+  have h := stop (true,true) ⟨rfl,rfl⟩
+  have a := bound (true,false)
+  have b := bound (false,true)
+  have c := bound (false,false)
+  dsimp
+  omega
+
+end PhilosophyLean.Weatherson.Rationality
+
+namespace PhilosophyLean.Weatherson.Games
+
+/-! §8.3，书页 203–209。先从表 8.1–8.3 区分信息、回应与均衡，
+再检验表 8.4 的对称性、零权列和理性一致性。所有概率用同分母权数。
+分子的乘积因子 d 与两个行动相同，故省去除以 d。 -/
+
+def choiceValue (a s : Bool) : Nat :=
+  if a then (if s then 4 else 0) else 1
+
+def otherValue (_a s : Bool) : Nat := if s then 0 else 1
+
+def weighted (t : Table Bool Bool) (a : Bool) (x y : Nat) :=
+  x * t a true + y * t a false
+
+theorem tableEightOne (x y : Nat) :
+    (weighted choiceValue false x y < weighted choiceValue true x y ↔ y < 3*x) ∧
+    (weighted choiceValue true x y < weighted choiceValue false x y ↔ 3*x < y) := by
+  change (x*1+y*1 < x*4+y*0 ↔ _) ∧ (x*4+y*0 < x*1+y*1 ↔ _)
+  omega
+
+def mutualBest (r c : Table Bool Bool) (a b : Bool) :=
+  (∀ i, r i b ≤ r a b) ∧ (∀ j, c a j ≤ c a b)
+
+theorem tableEightTwo (a b : Bool) :
+    (∀ x, otherValue x true < otherValue x false) ∧
+    (mutualBest choiceValue otherValue a b ↔ a = false ∧ b = false) := by
+  unfold mutualBest
+  cases a <;> cases b <;> decide
+
+/-- 表 8.3。r、c 分别是 A₁、S₁ 的权数。行玩家两项收益都加 1，
+原负一格移到零，故可用自然数。每个正权选择须为最佳回应。 -/
+def supported (d x first second : Nat) :=
+  x ≤ d ∧ (0 < x → second ≤ first) ∧ (x < d → first ≤ second)
+
+def damascus (d r c : Nat) :=
+  supported d r (c + 11*(d-c)) (10*c) ∧ supported d c r (d-r)
+
+theorem mixedDamascus (d r c : Nat) (pos : 0 < d) :
+    damascus d r c ↔ 2*r = d ∧ 20*c = 11*d := by
+  unfold damascus supported
+  omega
+
+/-- 表 8.4。向上为 true。一般的共同知识是否能确定一个共同概率，
+须另用 Uniqueness 和对称性。只看期望时，允许非对称均衡。 -/
+def arrow (a b : Bool) : Nat := if a || b then 1 else 0
+
+def upDown (d a b : Nat) := supported d a d b ∧ supported d b d a
+
+theorem upDownEquilibria (d a b : Nat) :
+    upDown d a b ↔ a ≤ d ∧ b ≤ d ∧ (a = d ∨ b = d) := by
+  unfold upDown supported
+  omega
+
+theorem symmetryStep (d x : Nat) : upDown d x x ↔ x = d := by
+  rw [upDownEquilibria]
+  omega
+
+theorem asymmetricReplies (d a : Nat) (chance : a < d) :
+    upDown d a d ∧ ¬ upDown d a a ∧
+    weighted arrow false d 0 = weighted arrow true d 0 ∧
+    weighted arrow false a (d-a) < weighted arrow true a (d-a) := by
+  refine ⟨(upDownEquilibria ..).mpr ⟨Nat.le_of_lt chance,Nat.le_refl _,Or.inr rfl⟩,
+    fun h => Nat.ne_of_lt chance ((symmetryStep ..).mp h),rfl,?_⟩
+  change a*1 + (d-a)*0 < a*1 + (d-a)*1
+  omega
+
+/-- C 与 B 对 A 同取 a/d，A 对 B 取 1。A 的实际行动放在两种情形里。
+两个观察者同看这两种情形，并按 a、d−a 加权。在每种情形都使用
+同一组看法。这只检验最佳回应与二阶相容性，不预定何为理性证据。 -/
+def bestArrow (play : Bool) (yes no : Nat) :=
+  ∀ other : Bool, weighted arrow other yes no ≤ weighted arrow play yes no
+
+theorem sharedForecast (d a : Nat) (chance : a < d) :
+    0 < d-a ∧ upDown d a d ∧
+    (∀ actual : Bool, bestArrow actual d 0 ∧ bestArrow true a (d-a)) ∧
+    ∃ cb : Bool → Nat, (∀ actual, cb actual = a) ∧
+      (if cb true = a then a else 0) + (if cb false = a then d-a else 0) = d := by
+  refine ⟨by omega,(asymmetricReplies _ _ chance).1,?_,fun _ => a,fun _ => rfl,?_⟩
+  · intro actual
+    constructor
+    · intro other
+      cases actual <;> cases other <;> exact Nat.le_refl _
+    · intro other
+      cases other
+      · exact Nat.le_of_lt (asymmetricReplies _ _ chance).2.2.2
+      · exact Nat.le_refl _
+  · simp only [if_true]
+    omega
+
+/-- 保留对方出 down 的列与删去它，恰好是第 3 章零权列的两种读法。
+反事实再添一个表失真的情形，则两方向都无弱支配。 -/
+theorem gameDomain (domain : Bool → Prop) :
+    (WeaklyBeats arrow domain true false ↔ domain false) ∧
+    (Best arrow domain false ↔ ¬ domain false) := by
+  constructor
+  · constructor
+    · rintro ⟨_,b,h,lt⟩
+      cases b
+      · exact h
+      · exact False.elim (Nat.lt_irrefl 1 lt)
+    · intro live
+      refine ⟨?_,false,live,by decide⟩
+      intro b _
+      cases b <;> decide
+  · constructor
+    · exact fun best live => Nat.not_lt_of_ge (best true false live) (by decide)
+    · intro dead a b live
+      cases b
+      · exact False.elim (dead live)
+      · cases a <;> decide
+
+def uncertainTable (a : Bool) (w : Option Bool) :=
+  match w with
+  | some b => arrow a b
+  | none => if a then 0 else 1
+
+theorem bothRisks :
+    ¬ WeaklyBeats uncertainTable (fun _ => True) true false ∧
+    ¬ WeaklyBeats uncertainTable (fun _ => True) false true :=
+  ⟨fun h => Nat.not_lt_of_ge (h.1 none trivial) (by decide),
+    fun h => Nat.not_lt_of_ge (h.1 (some false) trivial) (by decide)⟩
+
+/-- 第 207 页用的是“只按已知的理性可推出”。作者从一方获知转到
+另一方能用相同理由。把这一步、同分可选及知识许可删列分别列为前提。
+结论仍只是不可知。第 209 页再到不信，另须知道不可知及不相容原则。 -/
+theorem notForcedUp (know : Prop) (domain allowed : Bool → Prop)
+    (transfer : know → ¬ domain false)
+    (permit : Best arrow domain false → allowed false)
+    (onlyReason : know → ∀ b, allowed b → b = true) : ¬ know := by
+  intro h
+  exact Bool.noConfusion (onlyReason h false (permit ((gameDomain domain).2.mpr (transfer h))))
+
+theorem fromNotKnowing (canKnow knowsLimit full : Prop)
+    (proof : ¬ canKnow) (recognized : (¬ canKnow) → knowsLimit)
+    (ban : full → ¬ knowsLimit) : ¬ full :=
+  fun f => ban f (recognized proof)
+
+/-- 若弱支配只看未排除的原表分支，且删列以“向上是唯一理性”
+为前提，那么有严格见证恰在向下仍为活选项时。故不能用这同一规则
+既排除向下又以排除后的表证明向上有额外的严格理由。 -/
+theorem selfDefeatingFilter (live : Bool → Prop)
+    (rule : live false ↔ ¬ WeaklyBeats arrow live true false) : False := by
+  have no : ¬ live false := fun h => rule.mp h ((gameDomain live).1.mpr h)
+  exact no (rule.mpr (fun h => no ((gameDomain live).1.mp h)))
+
+end PhilosophyLean.Weatherson.Games
+
+namespace PhilosophyLean.Weatherson.Thresholds
+
+/-! §§8.4.1–8.4.4，书页 210–214。认识态度是否服从一条有解释力的
+规律，不能由数轴本身判定。此处先保留作者的具体阈值，再用任意
+真分数 m/n 检查几种独立异议。 -/
+
+theorem arbitraryLine :
+    (98750 : Nat) < 98755 ∧ (98755 : Nat) < 98760 ∧
+    ∀ t : Nat, ((¬ t ≤ 98750) ∧ t ≤ 98760) ↔ 98750 < t ∧ t ≤ 98760 := by
+  refine ⟨by decide,by decide,?_⟩
+  intro t
+  omega
+
+/-- Blaise 的灾难没有书中规定的货币价格。用增长的有限损失考察同一
+现象。对任意 m/n < 1，选有利权数 m+1 与不利权数 n-m，
+则有利概率严格高于原线。只要损失够大，赌约仍严格较差。 -/
+theorem highChanceBadBet (m n : Nat) (low : m < n) :
+    (m+1)*n > m*(n+1) ∧
+    (n-m)*(m+2) > (m+1)*1 ∧ ¬ worth (m+1) (n-m) 1 (m+2) := by
+  have h := Nat.mul_le_mul_right (m+2) (show 1 ≤ n-m by omega)
+  unfold worth
+  rw [Nat.add_mul,Nat.mul_add m n]
+  omega
+
+/-- 反对阈值理论的两条理由不能混同。一个是出错的评价，一个是
+与“也许非 p”相容的问题。给定阈值归信与两个个案判断，各得矛盾。 -/
+theorem marie (b mistake might : Prop) (threshold : Nat) (high : threshold ≤ 999)
+    (falseBelief : b → mistake) (accurate : ¬ mistake)
+    (sincere : might) :
+    (¬ (threshold ≤ 999 → b)) ∧ ((threshold ≤ 999 → b) → b ∧ might) :=
+  ⟨fun rule => accurate (falseBelief (rule high)),fun rule => ⟨rule high,sincere⟩⟩
+
+/-- “概率预报恰对”和“没有犯任何错”之间还差一项判断。
+即使报告客观机会完全正确，把另有一项错误信念也算作错误仍相容。 -/
+theorem forecastAndMistake :
+    ∃ chance credence : Nat, ∃ actual : Bool,
+      chance = 999 ∧ credence = chance ∧ actual = false ∧
+      (999 ≤ credence ∧ actual = false) :=
+  ⟨999,999,false,rfl,rfl,rfl,Nat.le_refl _,rfl⟩
+
+/-- 对所有有理内点，构造四个互斥事件的非负权数。按“都真、
+只有前者真、只有后者真、都假”的顺序。阈值采用严格不等式，
+所以把达到阈值也计入的版本有同一反例。 -/
+theorem conjunctionAtAnyLine (m n : Nat) (lo : 0 < m) (hi : m < n) :
+    ∃ both first second neither : Nat,
+      both + first + second + neither = 3*n ∧
+      3*m < both + first ∧ 3*m < both + second ∧ both < 3*m := by
+  exact ⟨3*m-1,2,2,3*(n-m-1),by omega,by omega,by omega,by omega⟩
+
+/-- 同一阈值若适用于每项，则在任何固定样本中，信念的反例与概率的
+反例逐人同延。自知和反思认可合并入 shared，要求两种归类都保留它。 -/
+theorem frequencyTransfer {S : Type} (shared : S → Prop) (b : S → Bool → Bool → Prop)
+    (c : S → Bool → Bool → Nat) (t : Nat)
+    (rule : ∀ s x y, b s x y ↔ t ≤ c s x y) (s : S) :
+    (shared s ∧ b s true false ∧ b s false true ∧ ¬ b s true true) ↔
+    (shared s ∧ t ≤ c s true false ∧ t ≤ c s false true ∧ c s true true < t) := by
+  rw [rule,rule,rule,Nat.not_le]
+
+/-! §§8.5.1–8.5.4，书页 215–216。回到 RCQ。把回答某个选项优于
+另一个看成命题，假设该题有人关心，且条件回答确实把前者列为较好。
+第 216 页需分别谈“不应拿 p 作前提”的根据与“某人的行为失当”的根据。 -/
+theorem preferenceTransfer {Q W : Type} (d : Dispositions Q W Prop) (p : W → Prop)
+    (q : Q) (asked : d.interested q) (conditions : BeliefConditions d p)
+    (givenP : d.supposing p q) : d.plain q :=
+  Eq.mpr (conditions.2 q asked) givenP
+
+theorem groundsOfCriticism (rational riskObjection serious becauseRisk : Prop)
+    (warning : riskObjection → ¬ rational ∨ serious)
+    (mistakenChoice : serious → ¬ becauseRisk)
+    (issue : riskObjection) :
+    (rational → serious) ∧ (becauseRisk → ¬ rational) := by
+  have f : rational → serious := fun r => (warning issue).resolve_left (fun nr => nr r)
+  exact ⟨f,fun risk r => mistakenChoice (f r) risk⟩
+
+end PhilosophyLean.Weatherson.Thresholds
+
+namespace PhilosophyLean.Weatherson.EvidenceGame
+
+/-! §§9.1–9.3，书页 217–221。如果眼前的争议正是证据包括什么，
+不能把 K 和 K∧p 的差异先行固定。计算取两个期望的中点，
+保留“只有当”的方向。用别的内分点也能挡下 Parveen 的蓝句。 -/
+
+theorem manyAverages (a b : Nat) (pos : 0 < a) :
+    a*45 + b*50 < (a+b)*50 ∧ (45+50 : Nat) < 2*50 := by
+  omega
+
+/-- 表 9.1。true 表示只取一盒，或预测只取一盒。 -/
+def boxes (one prediction : Bool) : Nat :=
+  (if prediction then 1000 else 0) + (if one then 0 else 1)
+
+def predictionScore (one prediction : Bool) : Nat := if one == prediction then 1 else 0
+
+theorem newcombGame (one prediction : Bool) :
+    Games.mutualBest boxes predictionScore one prediction ↔ one = false ∧ prediction = false := by
+  unfold Games.mutualBest
+  cases one <;> cases prediction <;> decide
+
+/-- 书页 220 印出的第二种协调仍写入 p。表 9.2 的右下格要求
+不纳入 p。这里直接检验人的最佳回应与解释者的协调目标。 -/
+theorem coordination (e : Bool) :
+    ((∀ other, human other e ≤ human false e) ↔ e = false) ∧
+    (Nash false e ↔ e = false) := by
+  rw [interpreter_equilibria]
+  cases e <;> decide
+
+theorem binaryCases (p : Bool → Prop) : (∀ b, p b) ↔ p false ∧ p true := by
+  constructor
+  · exact fun h => ⟨h false,h true⟩
+  · rintro ⟨h,j⟩ b
+    cases b
+    · exact h
+    · exact j
+
+/-- 表 9.2，9.3 与第 232 页反诘。按全书这组参数，只有未纳入 p
+时单独下注收益为负，才有严格的两方协调问题。风险判准取两个
+证据设定下的总分，因解释者两列总分相同，界限是输额 19。 -/
+theorem doubleBest (loss : Int) (strict : 9 < loss) (a e : Bool) :
+    ((∀ b, betReturn loss b e ≤ betReturn loss a e) ∧
+     (∀ f, interpreter a f ≤ interpreter a e)) ↔ a = e := by
+  cases a <;> cases e <;>
+    simp [betReturn,interpreter,binaryCases] <;> omega
+
+theorem evidenceBoundary (loss : Int) (strict : 9 < loss) (a e : Bool) :
+    screened loss a e ↔ (a = true ∧ e = true ∧ loss ≤ 19) ∨
+      (a = false ∧ e = false ∧ 19 ≤ loss) := by
+  unfold screened
+  cases a <;> cases e <;>
+    simp [betReturn,interpreter,binaryCases] <;> omega
+
+theorem lossFifteen :
+    (∀ a e, screened 15 a e ↔ a = true ∧ e = true) ∧
+    betReturn 15 true false = -6 ∧
+    betReturn 15 true false < betReturn 15 false false ∧
+    screened 19 true true ∧ screened 19 false false := by
+  unfold screened
+  decide
+
+theorem midpointAndScreen (loss : Int) (strict : 9 < loss) :
+    (screened loss true true ↔
+      0 ≤ betReturn loss true true + betReturn loss true false) ∧
+    (screened loss false false ↔
+      betReturn loss true true + betReturn loss true false ≤ 0) := by
+  rw [evidenceBoundary _ strict,evidenceBoundary _ strict]
+  simp [betReturn] <;> omega
+
+/-- §9.4，书页 222–225。表 9.3 的八个条件按作者顺序保留。
+所称风险选择只在该组条件内使用。它不同于以帕累托序择优。 -/
+def stag (r c : Bool → Bool → Int) :=
+  r true false < r false false ∧ r false true < r true true ∧
+  c false true < c false false ∧ c true false < c true true ∧
+  r false false < r true true ∧ c false false ≤ c true true ∧
+  r true true + r true false < r false true + r false false ∧
+  c true true + c false true ≤ c true false + c false false
+
+theorem stagRange (loss : Int) :
+    stag (betReturn loss) interpreter ↔ 19 < loss := by
+  simp [stag,betReturn,interpreter]
+  omega
+
+/-- 对称表 9.5 的固定 x 版本，单位 1/d。表 9.4 即 x/d=3。
+严格均衡的区间为 0<x/d<4，区间内 (A,a) 双方都严格更好，
+x/d>2 才满足上面八条件。 -/
+def row (d x : Int) (a b : Bool) : Int := if a then (if b then 4*d else 0) else x
+
+def completeGame (d x : Int) (a b : Bool) :=
+  (∀ i, row d x i b ≤ row d x a b) ∧ (∀ j, row d x j a ≤ row d x b a)
+
+theorem stagTable (d x : Int) :
+    stag (row d x) (fun a b => row d x b a) ↔ 2*d < x ∧ x < 4*d := by
+  simp [stag,row]
+  omega
+
+theorem preciseSignals (d x : Int) (lo : 0 < x) (hi : x < 4*d) (a b : Bool) :
+    (completeGame d x a b ↔ a = b) ∧ row d x false false < row d x true true := by
+  unfold completeGame
+  cases a <;> cases b <;> simp [row,binaryCases] <;> omega
+
+/-- 看见哪些命题是证据和看见某命题为真不同。若两个可及情境有
+一项归证据不同，用单一答复不能在两处都给出完整证据名录。
+由此推出效用不可知还需要两种证据确实给出不同效用。 -/
+theorem imperfectInformation {W V : Type} (live : W → Prop) (price : W → V)
+    {u v : W} (one : live u) (other : live v) (gap : price u ≠ price v) :
+    ¬ ∃ answer, ∀ w, live w → answer = price w := by
+  rintro ⟨answer,agrees⟩
+  exact gap ((agrees u one).symm.trans (agrees v other))
+
+theorem irrelevantEvidence :
+    ∃ e : Bool → Prop, ∃ value : Bool → Nat, e true ∧ ¬ e false ∧
+      ∃ answer, ∀ w, answer = value w :=
+  ⟨fun w => w = true,fun _ => 0,rfl,fun h => Bool.noConfusion h,0,fun _ => rfl⟩
+
+end PhilosophyLean.Weatherson.EvidenceGame
+
+namespace PhilosophyLean.Weatherson.NoisySignals
+
+/-! §§9.4.1–9.4.2，书页 226–231。
+在均匀先验没有截断后验的内区间，玩家看到 s 后，B 的条件期望为 s。
+以 d 为正分母，阈值 y=2+h/d，信号 s=2+t/d，z=h−t。
+两次独立均匀误差使信号差呈三角形。以面积解释概率，以及在一段
+正概率区间逐点严格改进可提高事前期望，均作为分析前提留在算式外。
+下文证明面积公式的代数化简、比较的方向、逐轮边界和有限排除。 -/
+
+/-- 先验范围内 x 当真不小于 s−1/4 且不大于 s+1/4。取 d=4k。
+不能把靠近端点截断的后验均值也直接写成 s。 -/
+theorem initialBounds (k x s : Int) (error : s-k ≤ x ∧ x ≤ s+k) :
+    (17*k < s → 16*k < x) ∧ (s < -k → x < 0) := by omega
+
+/-- 在 0≤z/d≤1/2 内，正方形右上角的补三角面积比为
+2(1/2−z/d)²。两边均表示 A 的期望乘 d²。 -/
+theorem twoTriangles (d z : Int) :
+    4*(d*d) - 2*((d-2*z)*(d-2*z)) = 2*(d*d)+8*(z*d)-8*(z*z) := by
+  simp only [Int.sub_mul,Int.mul_sub,Int.mul_assoc,Int.mul_left_comm d 2 z,
+    Int.mul_comm d z,Int.mul_left_comm z 2 z]
+  omega
+
+def excess (d z : Int) := 8*(z*d) - 8*(z*z)
+def previous (d z : Int) := 9*(z*d) - 8*(z*z)
+
+/-- 令两项同值，则 t*d=excess，h*d=previous。两者都随 z 严格
+增加，排除了二次方程的另一根。 -/
+theorem triangleOrder (d z t : Int) (lo : 0 ≤ z) (lt : z < t) (hi : 2*t ≤ d) :
+    previous d z < previous d t ∧ excess d z < excess d t := by
+  have h := Int.mul_lt_mul_of_pos_left (show t+z < d from by omega) (show 0 < t-z by omega)
+  have a := Int.mul_lt_mul_of_pos_right lt (show 0 < d from by omega)
+  simp only [Int.sub_mul,Int.mul_add,Int.mul_comm t z] at h
+  unfold previous excess
+  omega
+
+theorem atIndifference (d h t z : Int) (gap : h = t+z) :
+    (t*d = excess d z ↔ h*d = previous d z) := by
+  rw [gap,Int.add_mul]
+  unfold excess previous
+  omega
+
+/-- 表 9.6（书页 229）。缩放 10^7，以界限超出 2 的部分记数。
+每行的前两个数夹住 z；接下来的两个数夹住新界超额；
+最后一项是排印数值的千倍。用上一行的整个区间推下一行。 -/
+abbrev enclosures := List (Int × Int × Int × Int × Int)
+
+def certifiedRows (lo hi : Int) : enclosures → Bool
+  | [] => true
+  | (a,b,l,u,printed) :: rest =>
+    let d : Int := 10000000
+    decide (0 ≤ a ∧ a ≤ b ∧ 2*b ≤ d ∧
+      previous d a ≤ lo*d ∧ hi*d ≤ previous d b ∧
+      l*d ≤ excess d a ∧ excess d b ≤ u*d ∧
+      (printed-2000)*10000-5000 < l ∧ u < (printed-2000)*10000+5000)
+    && certifiedRows l u rest
+
+theorem tenRounds :
+    4*22500000 = (9 : Int)*10000000 ∧
+    certifiedRows 22500000 22500000 [
+      (3750000,3750000,18750000,18750000,3875),
+      (2760889,2760891,15989105,15989113,3599),
+      (2211168,2211171,13777932,13777947,3378),
+      (1827868,1827871,11950062,11950079,3195),
+      (1538063,1538067,10411993,10412016,3041),
+      (1309257,1309261,9102732,9102757,2910),
+      (1123643,1123648,7979085,7979117,2798),
+      (970242,970247,7008840,7008873,2701),
+      (841740,841745,6167099,6167133,2617)] = true := by
+  decide
+
+/-! §9.4.2。列玩家知道 x，行玩家信号均匀落在 [x−1/4,x+1/4]。
+若行的阈值是 y，行选 A 对应信号低于 y。取 d=4k，z=(y−x)d。
+未饱和时有利长度 k+z，总长 2k。计算不采用第 231 页印出的斜率。 -/
+theorem uniformLength (k z : Int) :
+    4*(k+z)*(4*k) = (2*(4*k)+8*z)*(2*k) := by
+  simp only [Int.add_mul,Int.mul_assoc,Int.mul_left_comm k 4 k,
+    Int.mul_left_comm z 4 k,Int.mul_left_comm k 2 k,Int.mul_left_comm z 2 k]
+  omega
+
+theorem preciseColumn (d x y : Int) :
+    (x < 2*d + 8*(y-x) ↔ 9*x < 2*d+8*y) ∧
+    (2*d + 8*(y-x) < x ↔ 2*d+8*y < 9*x) := by omega
+
+/-- d=8，x=22/8，y=23/8。两种规则甚至给出相反严格偏好。
+印文在此给 20/8，区间长度给 24/8。 -/
+theorem printedSlopeFails :
+    let d : Int := 8
+    let x : Int := 22
+    let y : Int := 23
+    0 < y-x ∧ 4*(y-x) < d ∧
+    2*d+4*(y-x) < x ∧ x < 2*d+8*(y-x) ∧
+    2*d+4*y < 5*x ∧ 9*x < 2*d+8*y := by decide
+
+/-- 偏离基准收益 2 的上界，以 d² 缩放。two=true 表示双噪声。
+当 z≤0 时只取上界 0。饱和后 A 的收益至多 4，故超额至多 2。
+精确信号方与单噪声方在后验不被截断的区间适用同一线性上界。 -/
+def cap (two : Bool) (d z : Int) : Int :=
+  if z ≤ 0 then 0
+  else if d ≤ 2*z ∨ (two = false ∧ d ≤ 4*z) then 2*(d*d)
+  else if two then excess d z else 8*(z*d)
+
+theorem capLinear (two : Bool) (d z : Int) (pos : 0 < d) (lo : 0 < z) :
+    cap two d z ≤ 8*(z*d) := by
+  have a := Int.mul_nonneg (show 0 ≤ z by omega) (show 0 ≤ z by omega)
+  unfold cap excess
+  split
+  · omega
+  · split
+    · have hd : d ≤ 4*z := by omega
+      have h := Int.mul_le_mul_of_nonneg_right hd (show 0 ≤ d by omega)
+      rw [Int.mul_assoc] at h
+      omega
+    · split <;> omega
+
+/-- 一次剔除。对方阈值不超过 2+h/d，且 A 仍可最优，则本方信号
+不超过 2+(8/9)(h/d)。低端以同样的误差对称性反射后可用同一式。
+比较函数取上界，未把它当成精确的反应函数。 -/
+theorem oneDeletion (two : Bool) (d h t : Int) (pos : 0 < d) (high : 0 ≤ h)
+    (survives : t*d ≤ cap two d (h-t)) : 9*t ≤ 8*h := by
+  by_cases close : 0 < h-t
+  · have bound := Int.le_trans survives (capLinear two d _ pos close)
+    rw [Int.sub_mul] at bound
+    apply Int.le_of_mul_le_mul_right _ pos
+    rw [Int.mul_assoc, Int.mul_assoc]
+    omega
+  · have eq : cap two d (h-t) = 0 := by
+      unfold cap
+      rw [if_pos (show h-t ≤ 0 by omega)]
+    rw [eq] at survives
+    have nonpos : t ≤ 0 :=
+      Int.le_of_mul_le_mul_right (by rw [Int.zero_mul]; exact survives) pos
+    omega
+
+/-- (9/8)^n 至少为 1+n/8。避免使用无穷次删除的正当性作为前提。 -/
+theorem growth (n : Nat) : (n+8)*8^n ≤ 8*9^n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [Nat.pow_succ,Nat.pow_succ,← Nat.mul_assoc,← Nat.mul_assoc,
+        show n.succ + 8 = (n+8)+1 from by omega, Nat.add_mul,Nat.one_mul]
+    have le := Nat.mul_le_mul_right (8^n) (show 8 ≤ n+8 from by omega)
+    omega
+
+/-- 用同一分母记初始超额 b 和候选超额 a。只要 a>0，至多 8b 轮后，
+即使用较宽的几何上界，候选也已超过它。双边轮流传界时一轮可包含
+两次推断。轮数不求最小。 -/
+theorem finiteExclusion (a b n : Nat) (apos : 0 < a) (large : 8*b ≤ n) :
+    b*8^n < a*9^n := by
+  have bound := growth n
+  have lt := Nat.mul_lt_mul_of_pos_right (show 8*b < n+8 from by omega)
+    (show 0 < 8^n from Nat.pow_pos (by decide))
+  have rhs := Nat.mul_le_mul_right (9^n) apos
+  rw [Nat.mul_assoc] at lt
+  omega
+
+/-- 把每轮的代数上界代入后，固定的正候选不可能每轮都留下。
+新分母每轮扩大九倍，余量的分子最多增到八倍。 -/
+theorem noPositiveSurvivor (a : Nat) (b : Nat → Nat)
+    (step : ∀ n, b (n+1) ≤ 8*b n) (all : ∀ n, a*9^n ≤ b n) : a = 0 := by
+  have bound (n : Nat) : b n ≤ b 0 * 8^n := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Nat.pow_succ,← Nat.mul_assoc]
+      have h := step n
+      omega
+  by_cases zero : a = 0
+  · exact zero
+  · have h := finiteExclusion a (b 0) (8*b 0) (by omega) (Nat.le_refl _)
+    exact False.elim (Nat.not_lt_of_ge (Nat.le_trans (all _) (bound _)) h)
+
+/-- 每个具体的正有理偏离在一轮有限比较中已不能继续选 A。
+在第 n 轮用 d·9^n 为共同分母，把对方的几何上界代入 cap。
+令 n=8b 已足，故这里没有无穷序列存在性假设。 -/
+theorem candidateFails (two : Bool) (d a b : Nat) (den : 0 < d) (pos : 0 < a) :
+    ∃ n : Nat,
+      let D : Int := ↑(d*9^n)
+      let H : Int := ↑(b*8^n)
+      let T : Int := ↑(a*9^n)
+      cap two D (H-T) < T*D := by
+  refine ⟨8*b,?_⟩
+  dsimp
+  have gap := Int.ofNat_lt.mpr (finiteExclusion a b (8*b) pos (Nat.le_refl _))
+  have pd := Int.ofNat_pos.mpr (Nat.mul_pos den (show 0 < 9^(8*b) from Nat.pow_pos (by decide)))
+  apply Int.lt_of_not_ge
+  intro ok
+  have hb := Int.ofNat_le.mpr (Nat.zero_le (b*8^(8*b)))
+  have impossible := oneDeletion two _ _ _ pd hb ok
+  omega
+
+end PhilosophyLean.Weatherson.NoisySignals
+
+namespace PhilosophyLean.Weatherson.BasicReasons
+
+/-! §9.5，书页 232。以相邻状态只差一步表示对前提的有限层把握。
+示例只说明有限层次与任意层次的量词差异，不替 Parveen 论证
+实际的可及关系。 -/
+def localDepth (n k : Nat) := ∀ i, i ≤ k → i ≤ n
+
+theorem finiteAndCommon (n : Nat) :
+    localDepth n n ∧ ¬ localDepth n (n+1) ∧ ¬ ∀ k, localDepth n k := by
+  have fails : ¬ localDepth n (n+1) := fun h => Nat.not_succ_le_self _ (h _ (Nat.le_refl _))
+  exact ⟨fun _ h => h,fails,fun h => fails (h _)⟩
+
+/-! §§7.2、9.6–9.7，书页 188、233、237–241。
+若 E 只要求是 K 的子集，同证据而不同知识仍有模型。
+下例保留实际展示的阅读信号，并让 E 包含一个在两时都知道的命题。
+这个配置不保证 Charlotte 的实际证据总体相同。 -/
+def knowsAt (corrected topic : Bool) := topic = false ∨ Changes.safeText corrected
+
+def basicAt (_corrected topic : Bool) := topic = false
+
+theorem sameEvidenceDifferentKnowledge :
+    (∀ t p, basicAt t p → knowsAt t p) ∧
+    (∀ p, basicAt false p ↔ basicAt true p) ∧
+    basicAt false false ∧ ¬ knowsAt false true ∧ knowsAt true true ∧
+    Changes.textAt false false = Changes.textAt true true := by
+  obtain ⟨same,bad,good⟩ := Changes.updateFailure
+  exact ⟨fun _ _ h => Or.inl h,fun _ => Iff.rfl,rfl,
+    fun h => bad (h.resolve_left (fun e => Bool.noConfusion e)),Or.inr good,same⟩
+
+/-- Bird 例。用原先观察所得 A 和推得的 B 二者之一与 C 合取。
+若“仍可直接作起点”跟随原始来路而不顾遗忘，就会颠倒两项判断。
+这里只比较无须再找根据的合取途径，不封死其他推理。 -/
+inductive Report where
+  | A | B | C
+  deriving DecidableEq
+
+def combine (start : Report → Prop) (p : Report) := start p ∧ start .C
+
+theorem rememberedConclusion :
+    let original := fun p : Report => p ≠ .B
+    let present := fun p : Report => p ≠ .A
+    combine original .A ∧ ¬ combine original .B ∧
+    combine present .B ∧ ¬ combine present .A := by
+  unfold combine
+  decide
+
+/-- 一次合理遗忘若保留知识且使该结论不再需要另给支持，
+便可由新的证据界限走一步。不变的观察史不等于不变的现时证据。 -/
+def basisAfter (r : Nat) (retained basic : Prop) [Decidable retained] [Decidable basic] :=
+  if retained ∧ basic then r+1 else r
+
+theorem forgottenOrigin (r : Nat) (k basic : Prop) [Decidable k] [Decidable basic] :
+    infer r (r+1) ∧ ¬ infer r (r+2) ∧
+      (infer (basisAfter r k basic) (r+2) ↔ k ∧ basic) := by
+  refine ⟨(new_observation r).1,(new_observation r).2.2.1,?_⟩
+  unfold basisAfter infer
+  split
+  · rename_i h
+    exact ⟨fun _ => h,fun _ => Nat.le_refl _⟩
+  · rename_i h
+    exact ⟨fun z => False.elim (Nat.not_succ_le_self _ z),fun x => False.elim (h x)⟩
+
+/-- 检验若将上页的许可不加限制地反复使用，会推到何处。
+这里只给出条件性后果，不主张每次继续忘记都合理或都能保留知识。 -/
+theorem repeatedPromotion (start : Nat) (radius : Nat → Nat)
+    (first : radius 0 = start) (each : ∀ n, radius (n+1) = radius n + 1) (n : Nat) :
+    radius n = start+n ∧ infer (radius n) (start+n+1) ∧
+    (0 < n → ¬ infer start (start+n+1)) := by
+  have grow (i : Nat) : radius i = start+i := by
+    induction i with
+    | zero => exact first
+    | succ j h => rw [each,h,Nat.add_assoc]
+  rw [grow]
+  unfold infer
+  omega
+
+/-- §9.8。先排除直接取得地址的路径。只凭两块牌同样可靠，
+未能形式推出直接证据待遇也一致。另列解释者施加这一要求时的后果。 -/
+theorem signsAsEvidence (main state skip : Prop)
+    (both : main ∧ state → skip) (must : ¬ skip) (same : main ↔ state) :
+    ¬ main ∧ ¬ state :=
+  ⟨fun m => must (both ⟨m,same.mp m⟩),fun s => must (both ⟨same.mpr s,s⟩)⟩
+
+/-- 直接证据排除后，若不存在别的独立来源，State 街推论须先信任
+此处的指示牌；该信任又会令主体接受 Main 街。保留限制条件。 -/
+theorem signsAsReasons (main state trust other : Prop)
+    (only : state → trust ∨ other) (together : trust → main) (noMain : ¬ main) :
+    (state → other) ∧ (¬ other → ¬ state) := by
+  have f : state → other := fun s => (only s).resolve_left (fun t => noMain (together t))
+  exact ⟨f,fun no s => no (f s)⟩
+
+theorem otherSources :
+    ∃ main state trust other : Prop, (state → trust ∨ other) ∧ (trust → main) ∧
+      ¬ main ∧ state ∧ other :=
+  ⟨False,True,False,True,fun h => Or.inr h,id,id,trivial,trivial⟩
+
+/-- §9.9。反事实差异在固定目标处可见。同时，已知中间前提在
+原探究中受到的批评仅在于没有独立起点。区分“有风险”和
+“因风险可受批评”，后者才被 projection.risky 表示。 -/
+theorem counterfactualAndGround (r : Nat) :
+    infer r (r+1) ∧
+    Checking.Challenge (projection r) (r+2) (r+1) ∧
+    ¬ (projection r).risky (r+2) (r+1) ∧
+    ¬ Checking.Challenge (projection (r+1)) (r+2) (r+1) := by
+  obtain ⟨irt,restricted,later⟩ := no_feedback r
+  have known := (new_observation r).1
+  have next := (no_feedback (r+1)).1
+  have old := irt _ known (r+2) (Or.inl trivial)
+  have now := next (r+1) (by unfold infer; omega) (r+2) (Or.inl trivial)
+  exact ⟨known,Or.inl restricted,old,fun h => h.elim later now⟩
+
+end PhilosophyLean.Weatherson.BasicReasons
+
+namespace PhilosophyLean.Weatherson.Power
+
+/-! 第十章，书页 247–251。行动能力用可按所得信息执行并保证奏效的
+方法表示。只作有限域的对照，成功动作、能选出来、应当执行分开。 -/
+variable {W S : Type}
+
+def canSelect (signal : W → S) (success : W → W → Prop) :=
+  ∃ method : S → W, ∀ w, success (method (signal w)) w
+
+theorem deliberateChoice :
+    (∀ w : Bool, ∃ a : Bool, a = w) ∧
+    ¬ canSelect (fun _ : Bool => ()) Eq ∧ canSelect (fun w : Bool => w) Eq := by
+  refine ⟨fun w => ⟨w,rfl⟩,?_,id,fun _ => rfl⟩
+  rintro ⟨f,h⟩
+  exact Bool.noConfusion ((h false).symm.trans (h true))
+
+theorem informationNeeded (signal : W → S) (success : W → W → Prop)
+    (only : ∀ a w, success a w → a = w) (able : canSelect signal success) :
+    ∀ x y, signal x = signal y → x = y := by
+  obtain ⟨choose,h⟩ := able
+  exact fun x y e => (only _ _ (h x)).symm.trans ((congrArg choose e).trans (only _ _ (h y)))
+
+/-- 对语境主义的一个抽象检验。说话者与当事人的证据门槛不同。
+行动规则在自归语境成立，仍不能无条件转给较宽松的旁观语境。
+没有把所有语境主义都定义成这种门槛说。 -/
+theorem ascriberAndActor (outsider strength self : Nat)
+    (enough : outsider ≤ strength) (short : strength < self) :
+    let ascribe := fun requirement => requirement ≤ strength
+    let act := self ≤ strength
+    (ascribe self → act) ∧ ¬ (ascribe outsider → act) :=
+  ⟨id,fun h => Nat.not_le_of_lt short (h enough)⟩
+
+/-- 页 249 注 2。每一步只保证误差最多一格，重复 n 次可积至 n 格。
+这是一个近似规则不能原封不动迭代的模型，未否认另有稳定误差界。 -/
+theorem iterativeLoss (n : Nat) (many : 1 < n) :
+    (∀ i, infer i (i+1)) ∧ ¬ infer 0 n :=
+  ⟨fun _ => Nat.le_refl _,fun h => Nat.not_le_of_lt many h⟩
+
+/-- §§5.5、5.6 与第十章末。原有探究上无风险批评时，增加一项
+应做的核查就足以改变必要条件。未偷加“通过即知道”的逆命题。 -/
+theorem dutyAndKnowledge (i : Inquiry Bool Unit) (old : Immune i ()) (check : Prop) :
+    (Immune (Checking.unite i (Checking.moralInquiry check)) () ↔ ¬ check) ∧
+    (∀ k, RespectsIRT (Checking.unite i (Checking.moralInquiry check)) k →
+      check → ¬ k ()) := by
+  have f : Immune (Checking.unite i (Checking.moralInquiry check)) () ↔ ¬ check := by
+    rw [Checking.allCurrent,Checking.rescueAndFeed]
+    exact ⟨And.right,fun h => ⟨old,h⟩⟩
+  exact ⟨f,fun _ irt duty claim => f.mp (irt () claim) duty⟩
+
+end PhilosophyLean.Weatherson.Power
+
+/-!
+J. David Velleman, Foundations for Moral Relativism, second expanded edition (2015).
+以下页码均为书页，正文所用 PDF 序号加 13。分清行动的归属、行动的根据
+与根据的来历。模型里的可能情况、传递原则和时序都须另行说明。
+-/
+namespace PhilosophyLean.Velleman.Agency
+
+open PhilosophyLean.Velleman
+
+variable {E T M C X W A S : Type}
+
+/-! II，5–7、11–15、19–21。给定若干施事片段及其中可辨认的意向。
+这里只许把单个主体的同一项意向作联结，不能把相同意向内容算作同一项，
+也不能把共同计划、同一账号或身体动作相似当作这种联结。某个片段
+可由多项意向引导，同一项意向也可既引导身体操作又引导化身的动作。 -/
+def assignable (inPlay : E → T → Prop) (holder : E → M) :=
+  ∀ x y t, inPlay x t → inPlay y t → holder x = holder y
+
+inductive linked (inPlay : E → T → Prop) (x : E) : E → Prop where
+  | here : linked inPlay x x
+  | via {y z : E} (t : T) : linked inPlay x y →
+      inPlay y t → inPlay z t → linked inPlay x z
+
+theorem carries_holder {inPlay : E → T → Prop} {holder : E → M} {x y : E}
+    (consistent : assignable inPlay holder) (path : linked inPlay x y) :
+    holder x = holder y := by
+  induction path with
+  | here => rfl
+  | via t _ h k ih => exact ih.trans (consistent _ _ t h k)
+
+/-- 若证据仅由上述联结组成，什么情况下它迫使两处归于同一主体？
+假定能判定哪些片段可达。反向只需两个可用标号，可从 x 抵达的一组分得一个标号，其余分得另一个。 -/
+theorem assignment_test (inPlay : E → T → Prop) (x y : E)
+    [DecidablePred (linked inPlay x)] :
+    (∀ h : E → Bool, assignable inPlay h → h x = h y) ↔ linked inPlay x y := by
+  constructor
+  · intro all
+    let h := fun z => if linked inPlay x z then true else false
+    have ok : assignable inPlay h := by
+      intro a b t ha hb
+      by_cases l : linked inPlay x a
+      · exact (if_pos l).trans (if_pos (linked.via t l ha hb)).symm
+      · have r : ¬ linked inPlay x b := fun p => l (.via t p hb ha)
+        exact (if_neg l).trans (if_neg r).symm
+    by_cases p : linked inPlay x y
+    · exact p
+    · have e : true = false :=
+        (if_pos (show linked inPlay x x from .here)).symm.trans ((all h ok).trans (if_neg p))
+      exact Bool.noConfusion e
+  · exact fun p _ ok => carries_holder ok p
+
+/-- 两种具身方式有同一承担者时，不同的第一人称性状报告要不要相抵触？
+假定报告准确。未限定场合的单值性状登记与按具身方式登记有不同条件。 -/
+theorem two_portraits {inPlay : E → T → Prop} {holder : E → M} {x y : E}
+    (consistent : assignable inPlay holder) (path : linked inPlay x y)
+    (body : E → Bool) (different : body x ≠ body y) (trait : E → C) :
+    (∃ profile : M → Bool → C,
+       profile (holder x) (body x) = trait x ∧ profile (holder y) (body y) = trait y) ∧
+    ((∃ profile : M → C, profile (holder x) = trait x ∧ profile (holder y) = trait y)
+      ↔ trait x = trait y) ∧ (body x, trait x) ≠ (body y, trait y) := by
+  refine ⟨⟨fun _ b => if b = body x then trait x else trait y,
+    if_pos rfl,if_neg (Ne.symm different)⟩,?_,fun e => different (congrArg Prod.fst e)⟩
+  constructor
+  · rintro ⟨p,a,b⟩
+    exact a.symm.trans ((congrArg p (carries_holder consistent path)).trans b)
+  · exact fun e => ⟨fun _ => trait x,rfl,e⟩
+
+/-! II，18–20。第一项是自己把对方的话听成什么，第二项是认为对方把
+自己的上句话听成什么。试把两项分别表示为一个二分区别。对两项作出
+反应与把两项都清楚传达给听者有别。后者是这里加重的检验。 -/
+def decodable (say : Bool → Bool → S) :=
+  ∃ recover : S → Bool × Bool, ∀ i j, recover (say i j) = (i,j)
+
+theorem response_and_disclosure :
+    (∃ say : Bool → Bool → Bool,
+      (∀ i, say i true ≠ say i false) ∧ (∀ j, say true j ≠ say false j) ∧
+      ¬ decodable say) ∧ decodable (fun i j => (i,j)) := by
+  let s := fun i j : Bool => if i then !j else j
+  refine ⟨⟨s,?_,?_,?_⟩,⟨id,fun _ _ => rfl⟩⟩
+  · intro i
+    cases i <;> exact fun h => Bool.noConfusion h
+  · intro j
+    cases j <;> exact fun h => Bool.noConfusion h
+  · rintro ⟨read,h⟩
+    exact Bool.noConfusion (congrArg Prod.fst ((h false false).symm.trans (h true true)))
+
+/-! III.1，31、33，回读 V，90–91 注 14、15。固定一人、一种行动。
+basis w c 表示 w 中实际据 c 而行。对何者可作理由设两条界限。
+实际据以行动的列入，可列入的至少在某一容许情形下能据以行动。
+前一条是为检验补入的，后一条取自书页 31。两处 c 要有跨情形的同一标准。 -/
+def mayGuide (possible : W → W → Prop) (basis : W → C → Prop) (w : W) (c : C) :=
+  ∃ v, possible w v ∧ basis v c
+
+def withinBounds (possible : W → W → Prop) (basis reason : W → C → Prop) :=
+  (∀ w c, basis w c → reason w c) ∧ (∀ w c, reason w c → mayGuide possible basis w c)
+
+/-- 两条界限何时已经决定全部候选理由？反向把实际与可能分别取作候选集。
+没有断言凡能据以行事的就是规范理由。 -/
+theorem unique_reason_extension (possible : W → W → Prop) (basis : W → C → Prop)
+    (actual : ∀ w, possible w w) :
+    (∀ p q, withinBounds possible basis p → withinBounds possible basis q →
+       ∀ w c, p w c ↔ q w c) ↔
+    ∀ w v c, possible w v → basis v c → basis w c := by
+  have lo : withinBounds possible basis basis :=
+    ⟨fun _ _ h => h,fun w _ h => ⟨w,actual w,h⟩⟩
+  have hi : withinBounds possible basis (mayGuide possible basis) :=
+    ⟨lo.2,fun _ _ h => h⟩
+  constructor
+  · exact fun u w v c p h => (u _ _ hi lo w c).mp ⟨v,p,h⟩
+  · intro close p q hp hq w c
+    constructor
+    · intro h
+      obtain ⟨v,e,b⟩ := hp.2 w c h
+      exact hq.1 w c (close w v c e b)
+    · intro h
+      obtain ⟨v,e,b⟩ := hq.2 w c h
+      exact hp.1 w c (close w v c e b)
+
+/-- 若实际据以行事的项全属某一类，且同一项跨情形不改类别，才可用
+可能性条件作种类推论。类别列在情形之外是这里额外给定的。 -/
+theorem transfer_kind {possible : W → W → Prop} {basis reason : W → C → Prop}
+    (potential : ∀ w c, reason w c → mayGuide possible basis w c)
+    (kind : C → Prop) (actual : ∀ w c, basis w c → kind c) :
+    ∀ w c, reason w c → kind c := by
+  intro w c h
+  obtain ⟨v,_,b⟩ := potential w c h
+  exact actual v c b
+
+/-- 有两项同属一类的考虑。它们都能成为根据，每次实际只据其中一项行事。 -/
+theorem one_kind_two_extensions :
+    let actual := fun w c : Bool => w = c
+    let possible := fun _ _ : Bool => True
+    withinBounds possible actual actual ∧
+    withinBounds possible actual (fun _ _ => True) ∧
+    ¬ actual false true ∧ mayGuide possible actual false true :=
+  ⟨⟨fun _ _ h => h,fun w _ h => ⟨w,True.intro,h⟩⟩,
+    ⟨fun _ _ _ => True.intro,fun _ c _ => ⟨c,True.intro,rfl⟩⟩,
+    by decide,⟨true,True.intro,rfl⟩⟩
+
+/-! III.1，31–32，回读 41、48。作者提出一项反事实限制。
+一条路径上有促动的欲求，在提议不合格时，敬重自主会挡住这条路径。
+加入一个有相同阻止效果的外部约束，再容许独立反射导致同一外显动作。
+这只是对照设置，没有用动作有无定义行动或理由。 -/
+def movement (desire eligible respect external reflex : Bool) : Bool :=
+  reflex || (desire && (eligible || !(respect || external)))
+
+theorem sensitive_to_eligibility (d r e f : Bool) :
+    movement d true r e f ≠ movement d false r e f ↔
+    d = true ∧ (r = true ∨ e = true) ∧ f = false := by
+  cases d <;> cases r <;> cases e <;> cases f <;> decide
+
+theorem sensitive_to_respect (d q e f : Bool) :
+    movement d q true e f ≠ movement d q false e f ↔
+    d = true ∧ q = false ∧ e = false ∧ f = false := by
+  cases d <;> cases q <;> cases e <;> cases f <;> decide
+
+/-- 在合格与否的两种测试中都一样的外部约束和内在动机，撤去外部约束
+以后会有不同结果。只在这种干预确实可行的例子中才能据此区分。 -/
+theorem matching_inhibition :
+    (∀ d q f, movement d q true false f = movement d q false true f) ∧
+    movement true false true false false ≠ movement true false false false false ∧
+    (∀ q r e, movement true q r e true = true) := by
+  refine ⟨?_,by decide,fun _ _ _ => rfl⟩
+  intro d q f
+  rfl
+
+/-! III.1，34–35。用成功条件说明承诺的传递。计划至少有一条成功路径。
+准许的计划可以只是所有路径集合中的一些。某手段在这些计划里不可少，
+可能有赖于某些路径根本没有进入任何一个计划。 -/
+def aims (p endState : X → Prop) := (∃ x, p x) ∧ ∀ x, p x → endState x
+
+def usedBy (allowed : (X → Prop) → Prop) (target : X → Prop) (x : X) :=
+  ∃ p, allowed p ∧ aims p target ∧ p x
+
+theorem necessary_means (allowed : (X → Prop) → Prop) (target means : X → Prop) :
+    (∀ p, allowed p → aims p target → aims p means) ↔
+    ∀ x, usedBy allowed target x → means x := by
+  constructor
+  · rintro h x ⟨p,a,b,c⟩
+    exact (h p a b).2 x c
+  · exact fun h p a b => ⟨b.1,fun x px => h x ⟨p,a,b,px⟩⟩
+
+/-- 若每条达成目的的路径都能单独计划，传递对这一级目标的所有承诺
+与手段在一切成功情形中必要才相等。这里只谈约束计划的内容。 -/
+theorem one_path_plans (allowed : (X → Prop) → Prop) (target means : X → Prop)
+    (canPick : ∀ x, target x → allowed (fun y => y = x)) :
+    (∀ p, allowed p → aims p target → aims p means) ↔
+    ∀ x, target x → means x := by
+  apply Iff.trans (necessary_means allowed target means)
+  constructor
+  · intro h x tx
+    exact h x ⟨fun y => y = x,canPick x tx,
+      ⟨⟨x,rfl⟩,fun _ e => e.symm ▸ tx⟩,rfl⟩
+  · rintro h x ⟨_,_,t,p⟩
+    exact h x (t.2 x p)
+
+/-- 如果只知道须在角色合格与自主两种方式中采取某一种，二者有交集
+仍不能把承诺传到其中任何指定的一种。 -/
+theorem unspecified_end :
+    let goal := fun x => meets .role x ∨ meets .autonomy x
+    (∃ x, meets .role x ∧ meets .autonomy x) ∧
+    (∃ p, aims p goal ∧ ¬ aimsAt p .role ∧ ¬ aimsAt p .autonomy) := by
+  let goal := fun x => meets .role x ∨ meets .autonomy x
+  have both : meets .role ⟨true,true,false,false⟩ ∧
+      meets .autonomy ⟨true,true,false,false⟩ := ⟨rfl,rfl⟩
+  refine ⟨⟨_,both⟩,goal,⟨⟨_,Or.inl both.1⟩,fun _ h => h⟩,?_,?_⟩
+  · exact fun h => Bool.noConfusion (h.2 ⟨true,false,false,false⟩ (Or.inr rfl))
+  · exact fun h => Bool.noConfusion (h.2 ⟨false,true,false,false⟩ (Or.inl rfl))
+
+/-! III.1，35–36。把「出于对这个角色的承诺」中的「这个」解释为角色
+名称的回指。动机事实由独立关系给出，不由扮演成功定义。可同时有别的
+动机。逐层展开时要保留每次的实质条件和承诺所指，不能要求已经履行。 -/
+structure RoleBook (R X : Type) where
+  deed : R → X → Prop
+  target : R → R
+  movedBy : X → R → Prop
+
+variable {R : Type}
+
+def unfoldRole (b : RoleBook R X) (x : X) : Nat → R → Prop
+  | 0, r => b.deed r x
+  | n+1, r => b.deed r x ∧ b.movedBy x (b.target r) ∧ unfoldRole b x n (b.target r)
+
+theorem same_role (b : RoleBook R X) (r : R) (self : b.target r = r) (x : X) :
+    (∀ n, unfoldRole b x n r) ↔ b.deed r x ∧ b.movedBy x r := by
+  constructor
+  · intro h
+    have t := h 1
+    exact ⟨t.1,self ▸ t.2.1⟩
+  · intro h n
+    induction n with
+    | zero => exact h.1
+    | succ n ih =>
+      rw [unfoldRole,self]
+      exact ⟨h.1,h.2,ih⟩
+
+/-- 与先前把动机直接列作条件的模型衔接。 -/
+theorem enacted_by_reference (m : Performance → Standard → Prop)
+    (s : Standard) (x : Performance) :
+    (∀ n, unfoldRole ⟨meets,id,m⟩ x n s) ↔ enacted s (fun y => m y s) x :=
+  same_role ⟨meets,id,m⟩ s rfl x
+
+/-- 只取一种应做的事情。两项角色说明的表面任务完全相同，一项要求
+在本次承担之前就已具备身份，另一项要求因承担此角色而做。
+一位新手可由当下的承担满足后一说明。另有人可已任职而当下另有动机。 -/
+theorem waiter_cases :
+    ∃ (onDuty already : Bool → Prop) (b : RoleBook Unit Bool),
+      (∀ x, b.deed () x ↔ onDuty x) ∧ b.target () = () ∧
+      (∃ x, onDuty x ∧ ¬ already x ∧ ∀ n, unfoldRole b x n ()) ∧
+      (∃ x, onDuty x ∧ already x ∧ ¬ ∀ n, unfoldRole b x n ()) := by
+  let b : RoleBook Unit Bool := ⟨fun _ _ => True,id,fun x _ => x = false⟩
+  exact ⟨fun _ => True,fun x => x = true,b,fun _ => Iff.rfl,rfl,
+    ⟨false,True.intro,by decide,(same_role b () rfl false).mpr ⟨True.intro,rfl⟩⟩,
+    ⟨true,True.intro,rfl,fun h => Bool.noConfusion ((same_role b () rfl true).mp h).2⟩⟩
+
+/-! III.2，48–51。解释图式为什么会对当事人有要求？
+先只问在固定的解释规则下，为使同伴认出自己的意图，可以怎样做。
+A 是待认出的内容，S 是可见表现。若多种表现都能让人认出同一内容，
+沟通任务就没有唯一规定表现方式。 -/
+theorem only_one_way [DecidableEq A] (s : Schema A S) (ok : Coordinated s) :
+    (∀ doIt : A → S, (∀ a, s.interpret (doIt a) = a) →
+       ∀ a, doIt a = s.perform a) ↔
+    (∀ x y, s.interpret x = s.interpret y → x = y) := by
+  constructor
+  · intro unique x y eq
+    have chosen : ∀ z, z = s.perform (s.interpret z) := by
+      intro z
+      let f := fun a => if a = s.interpret z then z else s.perform a
+      have works : ∀ a, s.interpret (f a) = a := by
+        intro a
+        by_cases same : a = s.interpret z
+        · exact (congrArg s.interpret (if_pos same)).trans same.symm
+        · exact (congrArg s.interpret (if_neg same)).trans (ok a)
+      exact (if_pos rfl).symm.trans (unique f works (s.interpret z))
+    exact (chosen x).trans ((congrArg s.perform eq).trans (chosen y).symm)
+  · exact fun separates f h a => separates _ _ ((h a).trans (ok a).symm)
+
+/-- 对第一项的解释完全一致，双方让别人识别它的办法却逐项不同。
+双方仍共同使用同一解释上的区别，没有把个人风格当成另一个公共标准。 -/
+theorem two_styles :
+    ∃ s t : Schema Bool (Bool × Bool),
+      Coordinated s ∧ Coordinated t ∧ (∀ x, s.interpret x = t.interpret x) ∧
+      (∀ a, s.perform a ≠ t.perform a) ∧
+      Doables.readsAcross s t id ∧ Doables.readsAcross t s id :=
+  ⟨⟨fun a => (a,false),Prod.fst⟩,⟨fun a => (a,true),Prod.fst⟩,
+    fun _ => rfl,fun _ => rfl,fun _ => rfl,fun _ e => Bool.noConfusion (congrArg Prod.snd e),
+    fun _ => rfl,fun _ => rfl⟩
+
+/-- 预想解释者的读法。按线索与目的列出可用的表现方式。规定每处都有
+可用的方式，每一种都会被当地的解释者按所设目标解读。 -/
+def answers (cue : W → C) (read : W → S → A) (aim : A → A)
+    (allow : C → A → S → Prop) :=
+  (∀ w a, ∃ s, allow (cue w) a s) ∧
+  (∀ w a s, allow (cue w) a s → read w s = aim a)
+
+theorem hidden_readings (cue : W → C) (read : W → S → A) (aim : A → A) :
+    (∃ allow, answers cue read aim allow) ↔
+    ∀ w a, ∃ s, ∀ v, cue v = cue w → read v s = aim a := by
+  constructor
+  · rintro ⟨_,live,safe⟩ w a
+    obtain ⟨s,h⟩ := live w a
+    exact ⟨s,fun v eq => safe v a s (eq.symm ▸ h)⟩
+  · intro h
+    exact ⟨fun c a s => ∀ v, cue v = c → read v s = aim a,h,
+      fun w _ _ good => good w rfl⟩
+
+def convention (w : Bool) :=
+  if w then AristotleInBali.reversedSchema else AristotleInBali.directSchema
+
+/-- 书页 49 的有意不让别人看懂。为便于检验，取故意使对方把二项中
+这一项读成另一项。能准确误导和能准确传达在这里都需要辨别两种读法。 -/
+theorem reversal_test (cue : Bool → Bool) (aim : Bool → Bool) :
+    (∃ allow, answers cue (fun w => (convention w).interpret) aim allow) ↔
+    cue false ≠ cue true := by
+  apply Iff.trans (hidden_readings _ _ _)
+  constructor
+  · intro h eq
+    obtain ⟨x,ok⟩ := h false false
+    have f : x = aim false := ok false rfl
+    have t : (!x) = aim false := ok true eq.symm
+    have bad := f.trans t.symm
+    cases x <;> exact Bool.noConfusion bad
+  · intro distinct w a
+    refine ⟨(convention w).perform (aim a),?_⟩
+    intro v eq
+    have same : v = w := by
+      cases v <;> cases w
+      · rfl
+      · exact False.elim (distinct eq)
+      · exact False.elim (distinct eq.symm)
+      · rfl
+    rw [same]
+    cases w
+    · exact AristotleInBali.local_schemas_coordinate_differently.1 (aim a)
+    · exact AristotleInBali.local_schemas_coordinate_differently.2.1 (aim a)
+
+/-! III.2，50–51。区分先取得「施事」的一般观念与先掌握如何使行为
+可解读的方式。假如前者只能从先前已经亲历的施事学会，而每次施事
+又都需要先有按该观念作的承诺，一段有开端的历史里便没有第一次。
+下文容许另一条路径。它是否足以构成施事，另留作假定。 -/
+def before (p : Nat → Prop) (n : Nat) := ∃ m, m < n ∧ p m
+
+theorem before_twice {p q : Nat → Prop} {n : Nat}
+    (earlier : before p n) (requires : ∀ t, p t → before q t) : before q n := by
+  obtain ⟨t,lt,h⟩ := earlier
+  obtain ⟨u,lt',k⟩ := requires t h
+  exact ⟨u,Nat.lt_trans lt' lt,k⟩
+
+theorem no_first {p : Nat → Prop} (earlier : ∀ n, p n → before p n) :
+    ∀ n, ¬ p n := by
+  intro n
+  induction n using Nat.strongInductionOn with
+  | ind n ih =>
+    intro step
+    obtain ⟨m,lt,hm⟩ := earlier n step
+    exact ih m lt hm
+
+structure History where
+  action : Nat → Prop
+  explicitIdea : Nat → Prop
+  pledge : Nat → Prop
+  seesAsAnother : Nat → Prop
+  sharedRule : Nat → Prop
+  directed : Nat → Prop
+
+/-- 这里的 pledge 专指明以施事为对象的承诺，区别于还没有作此描述
+却已按图式塑造行为的倾向。二者能否是同一项承诺的两种把握，见正文。 -/
+def learned (h : History) :=
+  (∀ n, h.explicitIdea n → before h.action n) ∧
+  (∀ n, h.pledge n → before h.explicitIdea n)
+
+def firstRoute (h : History) (n : Nat) :=
+  before h.seesAsAnother n ∧ before h.sharedRule n ∧ h.directed n
+
+theorem explicit_only (h : History) (old : learned h)
+    (needs : ∀ n, h.action n → before h.pledge n) : ∀ n, ¬ h.action n :=
+  no_first fun n a => before_twice (before_twice (needs n a) old.2) old.1
+
+/-- 容许另一路径。若它也要求先有行动者，同一困难立刻重现。 -/
+theorem aiming_too_late (h : History) (old : learned h)
+    (routes : ∀ n, h.action n → before h.pledge n ∨ firstRoute h n)
+    (late : ∀ n, h.directed n → before h.action n) : ∀ n, ¬ h.action n := by
+  apply no_first
+  intro n a
+  rcases routes n a with p|g
+  · exact before_twice (before_twice p old.2) old.1
+  · exact late n g.2.2
+
+/-- 只在所列两种来源内比较。有第一次施事，恰须有一次瞄准图式，
+此前已有图式及能从解释者立场看自己的能力，却还没有施事。正向只用
+来源穷尽，反向须另采纳这一步足以构成施事的论断。 -/
+theorem first_action (h : History) [DecidablePred (before h.action)] (old : learned h)
+    (routes : ∀ n, h.action n → before h.pledge n ∨ firstRoute h n)
+    (constitutes : ∀ n, firstRoute h n → h.action n) :
+    (∃ n, h.action n) ↔ ∃ n, firstRoute h n ∧ ¬ before h.action n := by
+  constructor
+  · rintro ⟨n,a⟩
+    induction n using Nat.strongInductionOn with
+    | ind n ih =>
+      by_cases prior : before h.action n
+      · obtain ⟨m,lt,b⟩ := prior
+        exact ih m lt b
+      · rcases routes n a with p|g
+        · exact False.elim (prior (before_twice (before_twice p old.2) old.1))
+        · exact ⟨n,g,prior⟩
+  · rintro ⟨n,g,_⟩
+    exact ⟨n,constitutes n g⟩
+
+/-- 第 0 步有换位能力和图式，第 1 步起有按图式塑造行为的倾向，
+第 2 步由经验取得显明观念，第 3 步有相应承诺。把同一组准备和倾向
+分别配上有、无施事的解释。后一种解释仍令明确观念只能从亲历获得，
+却没有任何亲历，说明不能把「构成」这一步藏在准备条件里。 -/
+def sampleHistory (counts : Bool) : History :=
+  ⟨fun n => counts = true ∧ 1 ≤ n,fun n => counts = true ∧ n = 2,
+   fun n => counts = true ∧ n = 3,fun n => n = 0,fun n => n = 0,fun n => 1 ≤ n⟩
+
+theorem preparing_and_becoming :
+    (∀ c, learned (sampleHistory c) ∧ firstRoute (sampleHistory c) 1 ∧
+       (∀ n, (sampleHistory c).action n →
+           before (sampleHistory c).pledge n ∨ firstRoute (sampleHistory c) n)) ∧
+    (∀ n, firstRoute (sampleHistory true) n → (sampleHistory true).action n) ∧
+    (sampleHistory true).action 1 ∧ ¬ before (sampleHistory true).action 1 ∧
+    (∀ n, ¬ (sampleHistory false).action n) := by
+  refine ⟨?_,fun _ g => ⟨rfl,g.2.2⟩,⟨rfl,Nat.le_refl _⟩,?_,
+    fun _ a => Bool.noConfusion a.1⟩
+  · intro c
+    refine ⟨⟨?_,?_⟩,⟨⟨0,by decide,rfl⟩,⟨0,by decide,rfl⟩,Nat.le_refl _⟩,?_⟩
+    · rintro _ ⟨t,rfl⟩
+      exact ⟨1,by decide,t,Nat.le_refl _⟩
+    · rintro _ ⟨t,rfl⟩
+      exact ⟨2,by decide,t,rfl⟩
+    · exact fun _ a => Or.inr ⟨⟨0,a.2,rfl⟩,⟨0,a.2,rfl⟩,a.2⟩
+  · rintro ⟨_,lt,_,ge⟩
+    exact Nat.not_lt_of_ge ge lt
+
+end PhilosophyLean.Velleman.Agency
+
+namespace PhilosophyLean.Velleman.Agency
+
+open PhilosophyLean.Velleman
+open PhilosophyLean.Velleman.Doables
+
+variable {C W P F : Type}
+
+/-! IV，69–70，VI，108。在模型中只按各人自己所见排除可能情况。
+每一方可有自己的识别方式。只有进一步保证一方一旦看到相应线索，
+另一方也有把握见到自己的相应线索，场合又确实符合要求，才得到下列证书。
+此处不把有根据的信心直接定义为知识。 -/
+def sameCue (see : Bool → W → C) (i : Bool) (u v : W) := see i u = see i v
+
+def sharedSignal (see : Bool → W → C) (w : W) (p : W → Prop) :=
+  ∃ accepts : Bool → C → Prop,
+    (∀ i, accepts i (see i w)) ∧
+    (∀ x i, accepts i (see i x) → p x ∧ ∀ j, accepts j (see j x))
+
+/-- 从共同知识取出一个识别办法。在从本处经过有限多次换位可达的
+场合里出现过的线索全部接纳。反向沿换位路径逐步传递双方的接纳。 -/
+theorem signal_criterion (see : Bool → W → C) (w : W) (p : W → Prop) :
+    common (sameCue see) w p ↔ sharedSignal see w p := by
+  constructor
+  · intro h
+    refine ⟨fun i c => ∃ y, Reach (sameCue see) w y ∧ see i y = c,
+      fun _ => ⟨w,.here,rfl⟩,?_⟩
+    rintro x i ⟨y,path,eq⟩
+    have step : Reach (sameCue see) w x := .step i path eq
+    exact ⟨h x step,fun _ => ⟨x,step,rfl⟩⟩
+  · rintro ⟨accepts,first,secure⟩ x path
+    have register : ∀ i, accepts i (see i x) := by
+      induction path with
+      | here => exact first
+      | @step u v i _ e ih =>
+        have h : see i u = see i v := e
+        exact (secure v i (h ▸ ih i)).2
+    exact (secure x false (register false)).1
+
+/-- 旧例中每个参与者都能凭自己的线索断定分类共享，但不存在能
+相互保证的两套接纳办法。并非先把某一特定的接纳办法判作失败。 -/
+theorem tacit_without_assurance :
+    let p := fun x : Scene => x ≠ .gathering
+    (∀ i x, cue i x = cue i .street → p x) ∧ ¬ sharedSignal cue .street p :=
+  ⟨fun i x e => each_knows_but_not_common.2.1 i x e.symm,
+    fun h => each_knows_but_not_common.2.2 ((signal_criterion _ _ _).mpr h)⟩
+
+/-! VI，103 注 4、105–108。一个思想的承有者和它所指向的思想
+各自占一个位置。沿着指回关系反复登记主体，未必能从登记结果得知
+这个思想是否指回自己。 -/
+def mentions {T : Type} (next : T → T) (t : T) : Nat → T
+  | 0 => t
+  | n+1 => next (mentions next t n)
+
+theorem same_thinker :
+    ∃ (owner : Bool → Bool) (aboutThought : Bool → Bool),
+      (∀ t n, owner (mentions id t n) = owner (mentions aboutThought t n)) ∧
+      (∀ t, aboutThought t ≠ t) ∧ (∀ t, aboutThought (aboutThought t) = t) := by
+  refine ⟨fun _ => false,Bool.not,fun _ _ => rfl,?_,?_⟩
+  · intro t
+    cases t <;> decide
+  · intro t
+    cases t <;> rfl
+
+/-! VI，103–104、111。考察若干功能，暂加一个比原文更明确的要求。
+若判准只利用登记的功能，并且多一种功能不致失去人格，那么每个有
+人格者的功能只要被另一人全都具备，后一人也得有人格。反向以每位
+有人格者登记的整组功能作一条可选判据。形式上能描述样本未必能解释它。 -/
+def includesAll (a b : F → Prop) := ∀ f, a f → b f
+
+def classifies (has : P → F → Prop) (person : P → Prop) :=
+  ∃ test : (F → Prop) → Prop,
+    (∀ a b, includesAll a b → test a → test b) ∧
+    ∀ p, person p ↔ test (has p)
+
+theorem function_test (has : P → F → Prop) (person : P → Prop) :
+    classifies has person ↔
+    ∀ p q, person p → includesAll (has p) (has q) → person q := by
+  constructor
+  · rintro ⟨_,closed,fit⟩ p q hp larger
+    exact (fit q).mpr (closed _ _ larger ((fit p).mp hp))
+  · intro h
+    refine ⟨fun b => ∃ p, person p ∧ includesAll (has p) b,?_,?_⟩
+    · rintro _ _ more ⟨p,hp,sub⟩
+      exact ⟨p,hp,fun f hf => more f (sub f hf)⟩
+    · intro q
+      constructor
+      · exact fun hq => ⟨q,hq,fun _ t => t⟩
+      · rintro ⟨p,hp,sub⟩
+        exact h p q hp sub
+
+/-- 若有一位有此能力但未表现所考察各项功能的人，又有一位无此能力、
+同样未表现的人，连不要求单调的判准也无法凭这些记录断定能力。 -/
+theorem no_display {has : P → F → Prop} {capacity : P → Prop} {x y : P}
+    (yes : capacity x) (no : ¬ capacity y)
+    (quietX : ∀ f, ¬ has x f) (quietY : ∀ f, ¬ has y f) :
+    ¬ ∃ test : (F → Prop) → Prop,
+       (∀ a b, (∀ f, a f ↔ b f) → (test a ↔ test b)) ∧
+       ∀ p, capacity p ↔ test (has p) := by
+  rintro ⟨test,respects,correct⟩
+  have same : ∀ f, has x f ↔ has y f :=
+    fun f => ⟨fun h => False.elim (quietX f h),fun h => False.elim (quietY f h)⟩
+  exact no ((correct y).mpr ((respects _ _ same).mp ((correct x).mp yes)))
+
+/-! VI，103–104、115–117，回读 III.1，34–35。
+相伴包括和别人共同观看以及作者所说的自己陪伴自己。
+在重视其实现和保留实现机会的弱读法以外，再比较重视能力本身的强读法。
+下列各项都只表示某一方面有价值，不表示整段生活快乐或合意。 -/
+structure Company (X : Type) where
+  capable : X → Prop
+  withOther : X → Prop
+  withSelf : X → Prop
+  prospects : X → Prop
+  needed : ∀ x, (withOther x ∨ withSelf x ∨ prospects x) → capable x
+
+variable {X : Type}
+
+def byUse (v : Company X) (x : X) := v.withOther x ∨ v.withSelf x ∨ v.prospects x
+
+/-- 凡以结伴、自伴或保有机会为目的的计划都会要求能力。取目的为能力
+的计划是否也须保有这些用途，恰看能不能把有能力而无所用的一例列出来。
+能力和用途各自对应不同的计划成功条件，并未把感情本身当成计划。 -/
+theorem capacity_and_use (v : Company X) :
+    (∀ p, aims p (byUse v) → aims p v.capable) ∧
+    ((∀ p, aims p v.capable → aims p (byUse v)) ↔
+       ∀ x, v.capable x → byUse v x) := by
+  constructor
+  · exact fun _ h => ⟨h.1,fun x hp => v.needed x (h.2 x hp)⟩
+  · have t := one_path_plans (fun _ : X → Prop => True) v.capable (byUse v)
+      (fun _ _ => True.intro)
+    exact ⟨fun h => t.mp (fun p _ => h p),fun h p => t.mpr h p True.intro⟩
+
+/-- 若只考虑眼前有体验或仍有机会的例子，重视能力和只看用途可以
+给出相同判断。两读法同意独处时没有同伴也有可珍视之处。
+末一项反事实只是判别条件，不声称人一定能有此能力而无任何用途。 -/
+theorem distinguish_value (v : Company X) (seen : X → Prop)
+    [DecidablePred v.withOther] [DecidablePred v.withSelf] :
+    (∀ x, seen x → (v.capable x ↔ byUse v x)) ↔
+    (∀ x, seen x → v.capable x → ¬ v.withOther x → ¬ v.withSelf x → v.prospects x) := by
+  constructor
+  · intro h x sx cap a b
+    rcases (h x sx).mp cap with u|u|u
+    · exact False.elim (a u)
+    · exact False.elim (b u)
+    · exact u
+  · intro h x sx
+    refine ⟨?_,v.needed x⟩
+    intro c
+    by_cases a : v.withOther x
+    · exact Or.inl a
+    by_cases b : v.withSelf x
+    · exact Or.inr (Or.inl b)
+    exact Or.inr (Or.inr (h x sx c a b))
+
+/-- 具体比较本次确有同伴、独处时自伴、此刻未能相伴却仍有机会、
+能力未失却无从实现四种不同设定。没有把感到孤寂解释成无自伴能力。 -/
+inductive Case where
+  | together | solitary | later | barred
+
+def visits : Company Case :=
+  ⟨fun _ => True,fun x => x = .together,fun x => x = .solitary,fun x => x = .later,
+   fun _ _ => True.intro⟩
+
+theorem solitary_evidence :
+    ¬ visits.withOther .solitary ∧ visits.withSelf .solitary ∧
+    (∀ c, c ≠ Case.barred → (visits.capable c ↔ byUse visits c)) ∧
+    (∃ plan, aims plan visits.capable ∧ ¬ aims plan (byUse visits)) := by
+  refine ⟨fun e => Case.noConfusion e,rfl,?_,?_⟩
+  · intro c available
+    refine ⟨fun _ => ?_,visits.needed c⟩
+    cases c with
+    | together => exact Or.inl rfl
+    | solitary => exact Or.inr (Or.inl rfl)
+    | later => exact Or.inr (Or.inr rfl)
+    | barred => exact False.elim (available rfl)
+  · refine ⟨fun c => c = Case.barred,⟨⟨_,rfl⟩,fun _ _ => True.intro⟩,?_⟩
+    intro h
+    rcases h.2 .barred rfl with e|e|e <;> exact Case.noConfusion e
+
+end PhilosophyLean.Velleman.Agency
+
+namespace PhilosophyLean.Weatherson.StoppedCoin
+
+/-! §§8.2、8.5.1，书页 201–202、215。将还没有出现第二次正面的
+前两掷接到预先给定的尾序列上。第一次尾部正面是否会实际掷出，只取决
+于开头是否已经停掷。未掷结果不属于被问的事件。 -/
+
+def openTail (i : Pair) := ¬ Rationality.firstTwo i
+
+def reachedHead (s : Nat → Bool) :=
+  ∃ n, s n = true ∧ ∀ j, j < n → s j = false
+
+theorem earliestHead (s : Nat → Bool) : reachedHead s ↔ Rationality.ever s := by
+  constructor
+  · exact fun ⟨n,h,_⟩ => ⟨n,h⟩
+  · rintro ⟨n,h⟩
+    induction n using Nat.strongInductionOn with
+    | _ n ih =>
+      by_cases prior : ∃ j, j < n ∧ s j = true
+      · obtain ⟨j,lt,hit⟩ := prior
+        exact ih j lt hit
+      · refine ⟨n,h,fun j lt => ?_⟩
+        cases eq : s j with
+        | true => exact False.elim (prior ⟨j,lt,eq⟩)
+        | false => rfl
+
+def afterSecond (i : Pair) (s : Nat → Bool) := openTail i ∧ reachedHead s
+
+theorem literalReading (i : Pair) (s : Nat → Bool) :
+    (afterSecond i s ↔ ¬ Rationality.firstTwo i ∧ Rationality.ever s) ∧
+    (afterSecond (true,true) s ↔ False) := by
+  unfold afterSecond openTail
+  rw [earliestHead]
+  exact ⟨Iff.rfl,⟨fun h => h.1 ⟨rfl,rfl⟩,False.elim⟩⟩
+
+/-- 首两掷独立公平，四个开头分别有 n 份。每个未停开头下，尾部
+至少一次正面的概率取 1。这里从第 202 页的等概率及折半假定得出
+该尾部零失败权数。停掷时为 3/4，若一直掷则为 1。 -/
+theorem exactThreeQuarters (n a b : Nat) (pos : 0 < n)
+    (same : a = b) (half : a+a = b) :
+    let stopped := (n-a) + (n-a) + (n-a)
+    let continued := stopped + (n-a)
+    stopped = 3*n ∧ continued = 4*n ∧ stopped < continued := by
+  dsimp
+  omega
+
+/-- 再掷 m 次仍无正面的唯一尾串为全反面。计数的分母是 4·2^m。
+三项误差和总分母之比可以小于任给 1/q，无需把“几乎必然”改成必然。 -/
+theorem finiteTailError (q : Nat) :
+    ∃ m : Nat, 3*(2^m-1) + 3 = 3*2^m ∧ 3*q < 4*2^m := by
+  have bound (m : Nat) : m+1 ≤ 2^m := by
+    induction m with
+    | zero => decide
+    | succ m ih => rw [Nat.pow_succ]; omega
+  exact ⟨q,by have h := bound q; omega⟩
+
+end PhilosophyLean.Weatherson.StoppedCoin
+
+namespace PhilosophyLean.Weatherson.SignalLaw
+
+/-! 表 9.5，书页 224、227–231。以下是本项目的连续区间计算，
+仅用有理端点和分段多项式积分。固定公分母 d=4k，误差半宽为 k。
+先验、条件独立与均匀密度取自题设。内区间的后验密度据联合密度
+沿 x 的截面归一化。没有将该截面解释扩展到任意可测事件。 -/
+
+def left (k s : Int) := max (-4*k) (s-k)
+def right (k s : Int) := min (20*k) (s+k)
+
+theorem posteriorSlice (k s x : Int) :
+    (left k s ≤ x ∧ x ≤ right k s) ↔
+      (-4*k ≤ x ∧ x ≤ 20*k) ∧ (x-k ≤ s ∧ s ≤ x+k) := by
+  unfold left right
+  omega
+
+/-- 线性被积函数 x 的二倍定积分为端点平方差。截面宽恒为 2k，
+其均值是 s。内区间中任意一段信号的边际密度为 1/6。 -/
+theorem interiorMean (k s : Int) (inside : -3*k ≤ s ∧ s ≤ 19*k) :
+    right k s - left k s = 2*k ∧
+    right k s * right k s - left k s * left k s =
+      (s+s) * (right k s - left k s) := by
+  have a : left k s = s-k := by unfold left; omega
+  have b : right k s = s+k := by unfold right; omega
+  rw [a,b]
+  simp only [Int.mul_add,Int.add_mul,Int.mul_sub,Int.sub_mul,Int.mul_comm k s]
+  omega
+
+theorem truncatedEdge :
+    left 4 80 = 76 ∧ right 4 80 = 80 ∧
+    left 4 80 + right 4 80 < 2*80 ∧ 4*16 < left 4 80 := by decide
+
+/-- x=s−k+t，另一信号为 x−k+u，t,u∈[0,w]，w=2k。
+给定 t 时，有利条件为 u<w+z−t。宽度截为 [0,w]。 -/
+def slice (w z t : Int) := min w (max 0 (w+z-t))
+
+theorem squareSection (k s y t u : Int) :
+    (s-k+t-k+u < y ↔ u < 2*k+(y-s)-t) ∧
+    (0 ≤ y-s → y-s ≤ 2*k → 0 ≤ t → t ≤ 2*k →
+      slice (2*k) (y-s) t = if t ≤ y-s then 2*k else 2*k+(y-s)-t) := by
+  unfold slice
+  constructor
+  · omega
+  · intros; split <;> omega
+
+/-- 把截面沿 t 积分，以下为面积的两倍。z≥0 时先矩形，后梯形。
+端点上一条线的宽度是零。右侧的整片和左侧的空片也由此确定。 -/
+def squareMass (w z : Int) :=
+  if z ≤ -w then 0 else
+  if z ≤ 0 then (w+z)*(w+z) else
+  if z ≤ w then 2*(w*w) - (w-z)*(w-z) else 2*(w*w)
+
+theorem sectionIntegral (w z : Int) (hw : 0 < w) (hz : 0 ≤ z) (high : z ≤ w) :
+    squareMass w z =
+      z * (slice w z 0 + slice w z z) + (w-z) * (slice w z z + slice w z w) ∧
+    squareMass w (-z) = (w-z) * (slice w (-z) 0 + slice w (-z) (w-z)) ∧
+    squareMass w z + squareMass w (-z) = 2*(w*w) := by
+  have a : slice w z 0 = w := by unfold slice; omega
+  have b : slice w z z = w := by unfold slice; omega
+  have c : slice w z w = z := by unfold slice; omega
+  have e : slice w (-z) 0 = w-z := by unfold slice; omega
+  have f : slice w (-z) (w-z) = 0 := by unfold slice; omega
+  rw [a,b,c,e,f]
+  unfold squareMass
+  by_cases eq : z = w
+  · subst z
+    simp [Int.add_mul,Int.mul_add,hw,show ¬ w ≤ -w by omega,show ¬ w ≤ 0 by omega]
+    <;> omega
+  by_cases zero : z = 0
+  · subst z
+    simp [show ¬ (0:Int) ≤ -w by omega]
+    <;> omega
+  rw [if_neg (by omega),if_neg (by omega),if_pos high,if_neg (by omega),if_pos (by omega)]
+  simp only [Int.mul_add,Int.add_mul,Int.mul_sub,Int.sub_mul,Int.mul_neg,
+    Int.neg_mul,Int.mul_zero,Int.mul_comm z w]
+  omega
+
+theorem supportEnds (w z t : Int) (ht : 0 ≤ t ∧ t ≤ w) :
+    (w ≤ z → slice w z t = w ∧ squareMass w z = 2*(w*w)) ∧
+    (z ≤ -w → slice w z t = 0 ∧ squareMass w z = 0) := by
+  unfold slice squareMass
+  constructor
+  · intro h
+    constructor
+    · omega
+    · by_cases a : w = 0
+      · subst w; simp; split <;> simp_all <;> omega
+      · rw [if_neg (by omega),if_neg (by omega)]
+        split
+        · rw [show z = w by omega,Int.sub_self,Int.zero_mul,Int.sub_zero]
+        · rfl
+  · intro h
+    rw [if_pos h]
+    omega
+
+/-- 一方精确时，另一方的信号低于 y 的长度。角色互换时只要行方
+的后验未遭截断，精确列信号 x 低于 y 的概率也按这个长度计算。 -/
+def lengthBelow (k z : Int) := min (2*k) (max 0 (k+z))
+
+theorem uniformCdf (k z : Int) (p : 0 < k) :
+    (z ≤ -k → lengthBelow k z = 0) ∧
+    (-k ≤ z → z ≤ k → lengthBelow k z = k+z) ∧
+    (k ≤ z → lengthBelow k z = 2*k) ∧
+    lengthBelow k z + lengthBelow k (-z) = 2*k := by
+  unfold lengthBelow
+  omega
+
+/-- 第 231 页把“高于 y”、(1+2z)/2 和行方选 A 并列。
+x=22/8、y=23/8 时，三者分别给 1/4、5/8、3/4。
+前两者都使列方选择 b，实际的配合长度却使 a 严格较好。 -/
+theorem threeReadings :
+    let low := lengthBelow 2 (23-22)
+    let high := 4-low
+    let printed : Int := 5
+    2*high = 2 ∧ 2*low = 6 ∧
+    4*(2*high) < 22 ∧ 4*printed < 22 ∧ 22 < 4*(2*low) ∧
+    5*22 > 2*8+4*23 ∧ 9*22 < 2*8+8*23 := by decide
+
+/-- 以下把相对于 2 的期望超额按 d² 计。正半轴先截到相应的
+误差范围，再在饱和区恒取 2d²。负半轴由互补性得到。 -/
+def radius (two : Bool) (k : Int) := if two then 2*k else k
+def clip (two : Bool) (k z : Int) := min (radius two k) (max 0 z)
+def rise (two : Bool) (k z : Int) :=
+  let v := clip two k z
+  8 * (v*(4*k) - (if two then v*v else 0))
+def plusA (two : Bool) (k z : Int) := rise two k z - rise two k (-z)
+
+theorem fromSquare (k z : Int) (pos : 0 < k) :
+    plusA true k z = 8 * (squareMass (2*k) z - (2*k)*(2*k)) := by
+  have h : (2*k)*(2*k) = 4*(k*k) := by
+    rw [Int.mul_assoc,Int.mul_left_comm k 2 k,← Int.mul_assoc 2 2]
+    rfl
+  unfold plusA rise clip radius squareMass
+  simp only [if_true]
+  split
+  · rw [show min (2*k) (max 0 z) = 0 by omega,
+      show min (2*k) (max 0 (-z)) = 2*k by omega]
+    rw [Int.zero_mul,Int.zero_mul,h,Int.mul_assoc (2:Int) k (4*k),Int.mul_left_comm k 4 k]
+    omega
+  · split
+    · rw [show min (2*k) (max 0 z) = 0 by omega,
+        show min (2*k) (max 0 (-z)) = -z by omega]
+      simp only [Int.mul_add,Int.add_mul,Int.mul_zero,Int.zero_mul,Int.neg_mul,Int.mul_neg,
+        Int.mul_assoc,Int.mul_left_comm k 2 z,Int.mul_left_comm z 2 k,Int.mul_left_comm z 4 k,
+        Int.mul_comm z k]
+      omega
+    · split
+      · rw [show min (2*k) (max 0 z) = z by omega,
+          show min (2*k) (max 0 (-z)) = 0 by omega]
+        simp only [Int.mul_sub,Int.sub_mul,Int.mul_zero,Int.zero_mul,Int.mul_assoc,
+          Int.mul_left_comm k 2 z,Int.mul_left_comm z 2 k,Int.mul_left_comm z 4 k,
+          Int.mul_comm z k]
+        omega
+      · rw [show min (2*k) (max 0 z) = 2*k by omega,
+          show min (2*k) (max 0 (-z)) = 0 by omega]
+        rw [Int.zero_mul,Int.zero_mul,h,Int.mul_assoc (2:Int) k (4*k),Int.mul_left_comm k 4 k]
+        omega
+
+theorem fromLine (k z : Int) (pos : 0 < k) :
+    plusA false k z = 8 * ((lengthBelow k z - k)*(4*k)) := by
+  have id : min k (max 0 z) - min k (max 0 (-z)) = lengthBelow k z - k := by
+    unfold lengthBelow
+    omega
+  simp only [plusA,rise,clip,radius,Bool.false_eq_true,if_false,Int.sub_zero]
+  rw [← Int.mul_sub,← Int.sub_mul,id]
+
+theorem reflection (two : Bool) (k z : Int) :
+    plusA two k (-z) = -plusA two k z := by
+  unfold plusA
+  rw [Int.neg_neg]
+  omega
+
+theorem upperFormula (two : Bool) (k z : Int) (p : 0 < k) :
+    rise two k z = NoisySignals.cap two (4*k) z := by
+  unfold rise clip radius NoisySignals.cap NoisySignals.excess
+  cases two <;> simp only [Bool.false_eq_true,Bool.true_eq_false,if_false,if_true,true_and,false_and,or_false]
+  · split
+    · rw [show min k (max 0 z) = 0 by omega,Int.zero_mul]; omega
+    · split
+      · rw [show min k (max 0 z) = k by omega,Int.mul_left_comm k 4 k,
+          Int.mul_assoc (4:Int) k (4*k),Int.mul_left_comm k 4 k]
+        omega
+      · rw [show min k (max 0 z) = z by omega]
+        omega
+  · split
+    · rw [show min (2*k) (max 0 z) = 0 by omega,Int.zero_mul,Int.zero_mul]; omega
+    · split
+      · rw [show min (2*k) (max 0 z) = 2*k by omega]
+        simp only [Int.mul_assoc,Int.mul_left_comm k 2 k,Int.mul_left_comm k 4 k]
+        omega
+      · rw [show min (2*k) (max 0 z) = z by omega]
+        omega
+
+/-- 上端点递推中使用的 cap 是真实 A 超额的上界。下端点由
+reflection 连同行动交换获得同一个界。 -/
+theorem pointwiseDeletion (two : Bool) (k h y t : Int)
+    (p : 0 < k) (nonneg : 0 ≤ h) (upper : y ≤ h) (beyond : 8*h < 9*t) :
+    plusA two k (y-t) < t*(4*k) ∧
+    (-t)*(4*k) < plusA two k ((-y)-(-t)) := by
+  have nr : 0 ≤ rise two k (-(y-t)) := by
+    have v : 0 ≤ clip two k (-(y-t)) ∧ clip two k (-(y-t)) ≤ 4*k := by
+      unfold clip radius
+      split <;> omega
+    have a := Int.mul_le_mul_of_nonneg_left v.2 v.1
+    have b := Int.mul_nonneg v.1 (show 0 ≤ 4*k by omega)
+    unfold rise
+    dsimp
+    split <;> omega
+  have less : plusA two k (y-t) < t*(4*k) := by
+    unfold plusA
+    rw [upperFormula _ _ _ p]
+    by_cases yl : 0 ≤ y
+    · apply Int.lt_of_not_ge
+      intro hlt
+      have le : t*(4*k) ≤ NoisySignals.cap two (4*k) (y-t) := by omega
+      have imp := NoisySignals.oneDeletion two (4*k) y t (by omega) yl le
+      omega
+    · have s : y-t ≤ 0 := by omega
+      have gt := Int.mul_pos (show 0 < t by omega) (show 0 < 4*k by omega)
+      unfold NoisySignals.cap
+      rw [if_pos s]
+      omega
+  rw [show -y - -t = -(y-t) by omega,reflection,Int.neg_mul]
+  omega
+
+/-! 书页 227–231。以下直接计算两个阈值策略的事前收益差。
+信号和阈值均减去 2，坐标单位 1/d。先算 rise 的三倍定积分。
+在 [0,r] 上，被积函数为 8(dz−z²) 或 8dz，在 z≥r 上为 2d²，
+在 z≤0 上为 0。分割处接合，原函数值相减即可跨过分割处。 -/
+
+def tail (two : Bool) (k z : Int) := max 0 (z - radius two k)
+
+def curve (two : Bool) (d u v : Int) :=
+  12 * ((u+v)*d) - (if two then 8*(u*u+u*v+v*v) else 0)
+
+def primitive (two : Bool) (k z : Int) :=
+  let v := clip two k z
+  let d := 4*k
+  12 * ((v*v)*d) - (if two then 8*((v*v)*v) else 0) +
+    6*(d*d)*tail two k z
+
+theorem cubicIdentity (two : Bool) (d u v : Int) :
+    curve two d u v * (v-u) =
+      (12*((v*v)*d) - (if two then 8*((v*v)*v) else 0)) -
+      (12*((u*u)*d) - (if two then 8*((u*u)*u) else 0)) := by
+  cases two <;>
+    simp only [curve,Bool.false_eq_true,if_false,if_true,Int.add_mul,Int.mul_add,
+      Int.sub_mul,Int.mul_sub,Int.mul_zero,Int.zero_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm]
+    <;> omega
+
+theorem integralBands (two : Bool) (k a b : Int) :
+    primitive two k b - primitive two k a =
+      curve two (4*k) (clip two k a) (clip two k b) * (clip two k b - clip two k a)
+        + 6*((4*k)*(4*k)) * (tail two k b - tail two k a) := by
+  rw [cubicIdentity,Int.mul_sub]
+  unfold primitive
+  dsimp
+  omega
+
+theorem curveBounds (two : Bool) (d u v : Int)
+    (low : 0 ≤ u) (ord : u ≤ v) (high : v ≤ d) :
+    0 ≤ curve two d u v ∧ curve two d u v ≤ 24*(v*d) := by
+  have a := Int.mul_le_mul_of_nonneg_left (show u ≤ d by omega) low
+  have b := Int.mul_le_mul_of_nonneg_left high low
+  have c := Int.mul_le_mul_of_nonneg_left high (show 0 ≤ v by omega)
+  have e := Int.mul_le_mul_of_nonneg_right ord (show 0 ≤ d by omega)
+  have f := Int.mul_nonneg low low
+  have g := Int.mul_nonneg low (show 0 ≤ v by omega)
+  have h := Int.mul_nonneg (show 0 ≤ v by omega) (show 0 ≤ v by omega)
+  unfold curve
+  rw [Int.add_mul]
+  split <;> omega
+
+theorem integralBounds (two : Bool) (k a b q : Int)
+    (p : 0 < k) (ord : a ≤ b) (n : 0 ≤ q) (top : 24*b ≤ q) :
+    0 ≤ primitive two k b - primitive two k a ∧
+    primitive two k b - primitive two k a ≤ q*(4*k)*(b-a) := by
+  let u := clip two k a
+  let v := clip two k b
+  let e := tail two k b - tail two k a
+  have rad : k ≤ radius two k ∧ radius two k ≤ 2*k := by
+    unfold radius
+    split <;> omega
+  have widths : 0 ≤ u ∧ u ≤ v ∧ v ≤ 4*k ∧ 24*v ≤ q ∧
+      0 ≤ e ∧ v-u + e ≤ b-a ∧ (0 < e → 6*(4*k) ≤ q) := by
+    dsimp only [u,v,e,clip,tail]
+    omega
+  obtain ⟨nu,uv,vd,vq,ne,total,edge⟩ := widths
+  have pd : 0 ≤ 4*k := by omega
+  obtain ⟨a₀,a₁⟩ := curveBounds two (4*k) u v nu uv vd
+  have b₀ := Int.mul_le_mul_of_nonneg_right vq pd
+  rw [Int.mul_assoc] at b₀
+  have b₁ := Int.mul_le_mul_of_nonneg_right (Int.le_trans a₁ b₀) (Int.sub_nonneg_of_le uv)
+  have c₀ := Int.mul_nonneg a₀ (Int.sub_nonneg_of_le uv)
+  have c₁ := Int.mul_nonneg (Int.mul_nonneg (show (0:Int) ≤ 6 by decide)
+    (Int.mul_nonneg pd pd)) ne
+  have e₁ : 6*((4*k)*(4*k))*e ≤ q*(4*k)*e := by
+    by_cases empty : e = 0
+    · rw [empty,Int.mul_zero,Int.mul_zero]
+      exact Int.le_refl _
+    · have t := Int.mul_le_mul_of_nonneg_right (edge (by omega)) pd
+      rw [Int.mul_assoc] at t
+      exact Int.mul_le_mul_of_nonneg_right t ne
+  have sum := Int.mul_le_mul_of_nonneg_left total (Int.mul_nonneg n pd)
+  rw [Int.mul_add] at sum
+  rw [integralBands]
+  change 0 ≤ curve two (4*k) u v * (v-u) + 6*((4*k)*(4*k))*e ∧
+    curve two (4*k) u v * (v-u) + 6*((4*k)*(4*k))*e ≤ _
+  omega
+
+/-- 由阈值 b 改为 a，在 a<t<b 改选 B，别处保持原策略。
+事前收益差乘 36d³。边际信号在该段均匀，密度 1/6。
+括号内是 A 超额两部分的积分之差。 -/
+def gain (two : Bool) (k y a b : Int) :=
+  3*((4*k)*(b*b-a*a)) -
+  2*((primitive two k (y-a) - primitive two k (y-b)) -
+     (primitive two k (b-y) - primitive two k (a-y)))
+
+theorem splitGain (two : Bool) (k y a b c : Int) :
+    gain two k y a b + gain two k y b c = gain two k y a c ∧
+    gain two k y b a = -gain two k y a b ∧ gain two k y a a = 0 ∧
+    gain two k (-y) (-a) (-b) = gain two k y a b := by
+  unfold gain
+  rw [show -y - -a = a-y by omega,show -y - -b = b-y by omega,
+    show -b - -y = y-b by omega,show -a - -y = y-a by omega]
+  simp only [Int.neg_mul,Int.mul_neg,Int.neg_neg,Int.mul_sub]
+  omega
+
+theorem squareGain (d a b : Int) :
+    3*(d*(b*b-a*a)) - 2*(3*a*d*(b-a)) = 3*(d*((b-a)*(b-a))) := by
+  rw [Int.mul_assoc 3 a d,Int.mul_assoc 3 (a*d) (b-a)]
+  simp only [Int.mul_sub,Int.sub_mul,Int.mul_assoc,Int.mul_left_comm a d,Int.mul_comm b a]
+  omega
+
+/-- 对所有剩余对手阈值 y≤h 同时成立，故可在看到信号之前选用同一
+改策。a≤b 允许相等以检验孤立点；a<b 时严格性来自整个区间。 -/
+theorem exAnteBound (two : Bool) (k h y a b : Int)
+    (pos : 0 < k) (hh : 0 ≤ h) (opponent : y ≤ h)
+    (update : 8*h ≤ 9*a) (ordered : a ≤ b) :
+    3*((4*k)*((b-a)*(b-a))) ≤ gain two k y a b := by
+  have u := (integralBounds two k (y-b) (y-a) (3*a) pos
+    (by omega) (by omega) (by omega)).2
+  rw [show y-a-(y-b) = b-a by omega] at u
+  have l := (integralBounds two k (a-y) (b-y) (24*max 0 (b-y)) pos
+    (by omega) (by omega) (by omega)).1
+  rw [← squareGain]
+  unfold gain
+  omega
+
+/-- 两个方向的事前严格剔除。前轮的剩余区间是 [−h,h]，
+第一轮已保证 h≤9k，所以整个改策段都在未截断的内区间。
+以 y 的负值套用上界即得下界。低端由 −b 改为 −a 时改选 A。 -/
+theorem exAnteDeletion (two : Bool) (k h a b : Int)
+    (pos : 0 < k) (inside : h ≤ 9*k) (old : b ≤ h)
+    (update : 8*h ≤ 9*a) (diff : a < b) :
+    (-3*k ≤ 8*k-b ∧ 8*k+b ≤ 19*k) ∧
+    ∀ y : Int, -h ≤ y → y ≤ h →
+      0 < gain two k y a b ∧ 0 < gain two k y (-a) (-b) := by
+  refine ⟨by omega,?_⟩
+  intro y lo hi
+  have L := exAnteBound two k h y a b pos (by omega) hi update (by omega)
+  have R := exAnteBound two k h (-y) a b pos (by omega) (by omega) update (by omega)
+  have reflected := (splitGain two k (-y) a b b).2.2.2
+  rw [Int.neg_neg] at reflected
+  have side : 0 < b-a := by omega
+  have P := Int.mul_pos (show 0 < 4*k by omega) (Int.mul_pos side side)
+  omega
+
+/-- 一方精确时还需留意精确方的支持集。以 x=4 作首个共同上界，
+反射下界为 0，两者都在支持集内。 -/
+theorem preciseSupport (k h a b : Int) (pos : 0 < k) (start : h ≤ 8*k)
+    (old : b ≤ h) (update : 8*h ≤ 9*a) (diff : a < b) :
+    (-4*k ≤ 8*k-b ∧ 8*k+b ≤ 20*k) ∧
+    ∀ y, -h ≤ y → y ≤ h →
+      0 < gain false k y a b ∧ 0 < gain false k y (-a) (-b) :=
+  ⟨by omega,(exAnteDeletion false k h a b pos (by omega) old update diff).2⟩
+
+/-- 无截断段上，三倍平均值也可由两端与中点的辛普森公式计算。
+这个等式把上面的三次原函数直接接回已从截面算出的两种收益。 -/
+theorem quadraticMean (two : Bool) (k a m b : Int)
+    (lo : 0 ≤ a) (mid : 2*m = a+b) (ord : a ≤ b) (hi : b ≤ radius two k) :
+    2*curve two (4*k) a b = rise two k a + 4*rise two k m + rise two k b := by
+  have ca : clip two k a = a := by unfold clip; omega
+  have cb : clip two k b = b := by unfold clip; omega
+  have cm : clip two k m = m := by unfold clip; omega
+  have lin := congrArg (fun t : Int => t*(4*k)) mid
+  have quad := congrArg (fun t : Int => t*t) mid
+  dsimp at lin quad
+  rw [Int.mul_assoc,Int.add_mul] at lin
+  simp only [Int.mul_add,Int.add_mul,Int.mul_assoc,Int.mul_left_comm m 2 m,Int.mul_comm b a] at quad
+  unfold rise curve
+  rw [ca,cb,cm,Int.add_mul]
+  dsimp
+  split <;> omega
+
+theorem saturation (two : Bool) (k z : Int) (p : 0 < k) (h : radius two k ≤ z) :
+    rise two k z = 2*((4*k)*(4*k)) := by
+  rw [upperFormula _ _ _ p]
+  unfold NoisySignals.cap
+  unfold radius at h
+  cases two <;> simp only [Bool.false_eq_true,Bool.true_eq_false,if_false,if_true,
+    true_and,false_and,or_false] at * <;> rw [if_neg (by omega),if_pos (by omega)]
+
+/-- 先验截面的两侧各有一个底与高均为 2k 的三角形。
+中段宽 22k，高 2k。二倍总面积等于二倍先验宽乘信号带宽。
+将 x 与 s 绕 2 反射同时交换高低两段。 -/
+theorem signalDensity (k s : Int) (pos : 0 < k) :
+    (-5*k ≤ s → s ≤ -3*k → right k s - left k s = s+5*k) ∧
+    (-3*k ≤ s → s ≤ 19*k → right k s - left k s = 2*k) ∧
+    (19*k ≤ s → s ≤ 21*k → right k s - left k s = 21*k-s) ∧
+    left k (16*k-s) = 16*k-right k s ∧ right k (16*k-s) = 16*k-left k s ∧
+    2*((2*k)*(2*k)) + 2*((22*k)*(2*k)) = 2*((24*k)*(2*k)) := by
+  unfold left right
+  simp only [Int.mul_assoc]
+  omega
+
+/-- 初次剔除。b 为高于 4.25 的任意信号阈值（此处没有减去 2）。
+取至多到 4.75 的内区间作严格改进见证。B 的期望至少多 s−4，
+相应二倍积分下界为 (c−17k)(c−15k)。截断段仍逐点严格更好。
+低端以同一段反射。 -/
+theorem startDeletion (k b : Int) (p : 0 < k) (out : 17*k < b) :
+    let c := min b (19*k)
+    17*k < c ∧ c ≤ b ∧ c ≤ 19*k ∧
+    0 < (c-17*k)*(c-15*k) ∧
+    (∀ s x : Int, 17*k < s → left k s ≤ x → 16*k < x ∧ 16*k-x < 0) ∧
+    (∀ s x : Int, s < -k → x ≤ right k s → x < 0) := by
+  dsimp
+  refine ⟨by omega,by omega,by omega,Int.mul_pos (by omega) (by omega),?_,?_⟩
+  · unfold left
+    intros
+    omega
+  · unfold right
+    intros
+    omega
+
+/-- 在长度为零的信号区间，任何混合改动的积分都为零。正长度区间
+上按固定正比重改用较好的策略则保留严格改进。 -/
+theorem positiveMix (two : Bool) (k h a b y w : Int)
+    (p : 0 < k) (bound : h ≤ 9*k) (old : b ≤ h)
+    (new : 8*h ≤ 9*a) (diff : a < b) (ly : -h ≤ y) (hy : y ≤ h) (weight : 0 < w) :
+    0 < w*gain two k y a b ∧ w*gain two k y b b = 0 := by
+  have gt := ((exAnteDeletion two k h a b p bound old new diff).2 y ly hy).1
+  exact ⟨Int.mul_pos weight gt,by rw [(splitGain two k y b b b).2.2.1,Int.mul_zero]⟩
+
+/-- 对第 n 次迭代取公分母 d·9^(n+1)。前一阈值的超额是 9H，
+新阈值超额是 8H。同一个候选在这一步首次越界。 -/
+theorem firstCrossing (a b : Nat) (positive : 0 < a) (start : a ≤ b) :
+    ∃ n : Nat, a*9^n ≤ b*8^n ∧ b*8^(n+1) < a*9^(n+1) := by
+  have cut (j : Nat) : b*8^j < a*9^j →
+       ∃ n : Nat, a*9^n ≤ b*8^n ∧ b*8^(n+1) < a*9^(n+1) := by
+    induction j with
+    | zero => simp; omega
+    | succ j ih =>
+      intro now
+      by_cases past : b*8^j < a*9^j
+      · exact ih past
+      · exact ⟨j,by omega,now⟩
+  exact cut (8*b) (NoisySignals.finiteExclusion a b (8*b) positive (Nat.le_refl _))
+
+theorem roundsBounded (b k n : Nat) (bound : b ≤ 9*k) : b*8^n ≤ 9*(k*9^n) := by
+  induction n with
+  | zero => simpa using bound
+  | succ n ih =>
+    rw [Nat.pow_succ,Nat.pow_succ,← Nat.mul_assoc,← Nat.mul_assoc k]
+    have nonneg := Nat.zero_le (k*9^n)
+    omega
+
+theorem finiteStrategyDeletion (two : Bool) (a b k : Nat)
+    (positive : 0 < a) (start : a ≤ b) (bound : b ≤ 9*k) :
+    ∃ n : Nat,
+      let K : Int := ↑(k*9^(n+1))
+      let H : Int := ↑(b*8^n)
+      let T : Int := ↑(a*9^(n+1))
+      8*H < T ∧ T ≤ 9*H ∧ 9*H ≤ 9*K ∧
+      ∀ y : Int, -(9*H) ≤ y → y ≤ 9*H →
+        0 < gain two K y (8*H) T ∧ 0 < gain two K y (-(8*H)) (-T) := by
+  obtain ⟨n,prev,now⟩ := firstCrossing a b positive start
+  refine ⟨n,?_⟩
+  dsimp
+  have ok := roundsBounded b k n bound
+  rw [Nat.pow_succ,Nat.pow_succ,← Nat.mul_assoc,← Nat.mul_assoc] at now
+  rw [Nat.pow_succ,← Nat.mul_assoc a,← Nat.mul_assoc k]
+  refine ⟨by omega,by omega,by omega,?_⟩
+  exact (exAnteDeletion two _ (9*(↑(b*8^n):Int)) _ _ (by omega) (by omega)
+    (by omega) (by omega) (by omega)).2
+
+end PhilosophyLean.Weatherson.SignalLaw
+
+namespace PhilosophyLean.Weatherson.Asymmetric
+
+open SignalLaw
+
+/-! §§9.3–9.5，书页 220–232。以下两个变式都由本项目补设。
+原表 9.2 只给一个实际状态。表 9.5 的两方都按同一比例比较风险，
+表 9.2 的解释者只看是否配合。先检测同一 x 可否复制两个无差异点。 -/
+
+/-- q/r 是另一方配合的概率。表 9.5 的两方都在 4dq=xr 时无差异。
+人的无差异点为 (L−9)/(L+1)，解释者为 1/2。 -/
+theorem sameCutoff (loss : Int) (coord : 9 < loss) :
+    (∃ x d : Int, 0 < d ∧ 4*d*(loss-9) = x*(loss+1) ∧ 4*d = x*2) ↔
+      loss = 19 := by
+  constructor
+  · rintro ⟨x,d,pos,row,col⟩
+    rw [show x = 2*d by omega] at row
+    simp only [Int.mul_sub,Int.mul_add,Int.mul_one,Int.mul_assoc] at row
+    have eq : d*loss = d*19 := by
+      rw [Int.mul_comm d 19]
+      rw [Int.mul_comm d 9] at row
+      omega
+    have h := Int.le_of_mul_le_mul_left (show d*loss ≤ d*19 by rw [eq]; exact Int.le_refl _) pos
+    have j := Int.le_of_mul_le_mul_left (show d*19 ≤ d*loss by rw [eq]; exact Int.le_refl _) pos
+    omega
+  · intro h
+    subst loss
+    exact ⟨2,1,by decide,by decide,by decide⟩
+
+/-- 令 d=4k，k=L+1，实际 X=16(L−9)。把人的退出收益固定为 0。
+以 16 倍的十分之一效用计，下注优势与原表一格不差。在其他状态也
+保持相同的比例，不把随状态改变的效用倍数移到期望之外。 -/
+def take (k x : Int) (a e : Bool) :=
+  if a then (if e then 16*k else 0) - x else 0
+
+theorem rowFamily (k x : Int) (a e : Bool) :
+    take k x a e = EvidenceGame.row (4*k) x a e - x := by
+  cases a <;> cases e <;> simp [take,EvidenceGame.row] <;> omega
+
+theorem realisedTable (loss : Int) (coord : 9 < loss) :
+    let k := loss+1
+    let x := 16*(loss-9)
+    (0 < x ∧ x < 16*k) ∧
+    (∀ a e, take k x a e = 16*betReturn loss a e) ∧
+    (x < 8*k ↔ loss < 19) ∧ (8*k < x ↔ 19 < loss) := by
+  dsimp
+  refine ⟨by omega,?_,by omega,by omega⟩
+  intro a e
+  cases a <;> cases e <;> simp [take,betReturn] <;> omega
+
+/-- 变式一。把表 9.2 的配合奖励 1、0 固定到所有状态。解释者
+知道 x，面对行阈值 y，纳入 p 的期望是行选 A 的概率。 -/
+theorem matchingCut (k y x : Int) (p : 0 < k) :
+    (lengthBelow k (y-x) < 2*k - lengthBelow k (y-x) ↔ y < x) ∧
+    (2*k - lengthBelow k (y-x) < lengthBelow k (y-x) ↔ x < y) ∧
+    (lengthBelow k (y-x) = 2*k - lengthBelow k (y-x) ↔ x = y) := by
+  unfold lengthBelow
+  omega
+
+/-- 在 x≥y 的一段上，排除相对纳入的优势为 min(k,x−y)/k。
+令 t=x−y，二倍分子积分为 t²−max(0,t−k)²。 -/
+def matchArea (k t : Int) := t*t - (max 0 (t-k))*(max 0 (t-k))
+
+theorem matchMargin (k y x : Int) (p : 0 < k) (above : y ≤ x) :
+    (2*k - lengthBelow k (y-x)) - lengthBelow k (y-x) = 2*min k (x-y) ∧
+    (x-y ≤ k → matchArea k (x-y) = (x-y)*(x-y)) ∧
+    (k ≤ x-y → matchArea k (x-y) = 2*((x-y)*k)-k*k) := by
+  refine ⟨by unfold lengthBelow; omega,?_,?_⟩
+  · intro h
+    unfold matchArea
+    rw [show max 0 (x-y-k) = 0 by omega,Int.zero_mul,Int.sub_zero]
+  · intro h
+    unfold matchArea
+    rw [show max 0 (x-y-k) = x-y-k by omega]
+    simp only [Int.mul_sub,Int.sub_mul,Int.mul_comm k x,Int.mul_comm k y]
+    omega
+
+theorem matchIncrease (k u v : Int) (pos : 0 < k) (lo : 0 ≤ u) (diff : u < v) :
+    matchArea k u < matchArea k v := by
+  have t := Int.mul_pos (Int.sub_pos_of_lt diff) (show 0 < v+u by omega)
+  have l := Int.mul_pos (Int.sub_pos_of_lt diff) pos
+  simp only [Int.sub_mul,Int.mul_add,Int.mul_comm u v] at t l
+  unfold matchArea
+  by_cases small : v ≤ k
+  · rw [show max 0 (v-k) = 0 by omega,show max 0 (u-k) = 0 by omega]
+    omega
+  · rw [show max 0 (v-k) = v-k by omega]
+    by_cases big : k ≤ u
+    · rw [show max 0 (u-k) = u-k by omega]
+      simp only [Int.mul_sub,Int.sub_mul,Int.mul_comm k u,Int.mul_comm k v]
+      omega
+    · have a := Int.mul_pos (show 0 < k-u by omega) (show 0 < k+u by omega)
+      have b := Int.mul_pos (show 0 < v-k by omega) pos
+      rw [show max 0 (u-k) = 0 by omega]
+      simp only [Int.mul_sub,Int.sub_mul,Int.mul_add,Int.zero_mul,Int.mul_comm k u,Int.mul_comm k v]
+        at a b ⊢
+      omega
+
+/-- 列方先删超过 4 和低于 0 的阈值并非本变式的起点。行方见到
+s>4 时，后验均值已大于 4。在行方先缩至 [0,4] 后，列方才可跟进。
+即使先借用较宽的 [−1/4,4.25]，也在精确列方的支持集内。
+每轮由行方缩界，再由列方照搬，次序与第 231 页不同。 -/
+theorem alternating (k h a b : Int) (p : 0 < k) (bound : h ≤ 9*k)
+    (old : b ≤ h) (update : 8*h ≤ 9*a) (diff : a < b) :
+    (∀ y, -h ≤ y → y ≤ h →
+      0 < gain false k y a b ∧ 0 < gain false k y (-a) (-b)) ∧
+    (∀ y, -a ≤ y → y ≤ a →
+      matchArea k (a-y) < matchArea k (b-y) ∧
+      matchArea k (a+y) < matchArea k (b+y)) := by
+  refine ⟨(exAnteDeletion false k h a b p bound old update diff).2,?_⟩
+  intro y lo hi
+  exact ⟨matchIncrease _ _ _ p (by omega) (by omega),
+    matchIncrease _ _ _ p (by omega) (by omega)⟩
+
+/-- 对实际 x 与有误差信号各自应用阈值 2。当 x 距 2 超过 1/4，
+才可保证配合。这里检验何时每一个容许信号都给出同一严格选择。 -/
+theorem robustCoordination (loss : Int) (coord : 9 < loss) :
+    let k := loss+1
+    let x := 16*(loss-9)
+    ((∀ s : Int, x-k ≤ s → s ≤ x+k → 8*k < s) ↔ 153 < 7*loss) ∧
+    ((∀ s : Int, x-k ≤ s → s ≤ x+k → s < 8*k) ↔ 9*loss < 151) := by
+  dsimp
+  constructor
+  · constructor
+    · intro all
+      have h := all (16*(loss-9)-(loss+1)) (Int.le_refl _) (by omega)
+      omega
+    · intros; omega
+  · constructor
+    · intro all
+      have h := all (16*(loss-9)+(loss+1)) (by omega) (Int.le_refl _)
+      omega
+    · intros; omega
+
+theorem bookStakes :
+    (∀ s : Int, 16*91-101 ≤ s → s ≤ 16*91+101 → 8*101 < s) ∧
+    (∀ s : Int, 16*6-16 ≤ s → s ≤ 16*6+16 → s < 8*16) ∧
+    (∀ a e, screened 100 a e ↔ a = false ∧ e = false) ∧
+    (∀ a e, screened 15 a e ↔ a = true ∧ e = true) :=
+  ⟨(robustCoordination 100 (by decide)).1.mpr (by decide),
+   (robustCoordination 15 (by decide)).2.mpr (by decide),
+   stakes_and_evidence.1,EvidenceGame.lossFifteen.1⟩
+
+theorem nearBoundary :
+    screened 20 false false ∧
+    (let k : Int := 21
+     let x := 16*11
+     8*k < x ∧ x-k < 8*k ∧ 8*k < x+k) ∧
+    screened 18 true true ∧
+    (let k : Int := 19
+     let x := 16*9
+     x < 8*k ∧ x-k < 8*k ∧ 8*k < x+k) := by
+  unfold screened
+  decide
+
+/-! 变式二。第 220 页解释者的目的按“使实际选择在所归证据下理性”
+逐状态计算。若行动已严格占优，归不归 p 都能为同一行动辩护。
+这会改变启动剔除所需的远端状态。两个变式在表 9.2 的实际状态
+完全同表。下面以同一先验、同一信号、同一行方收益比较它们。 -/
+def rationalizes (k x : Int) (a e : Bool) : Int :=
+  if take k x (!a) e ≤ take k x a e then 1 else 0
+
+theorem localAgreement (k x : Int) (lo : 0 < x) (hi : x < 16*k) (a e : Bool) :
+    rationalizes k x a e = interpreter a e := by
+  cases a <;> cases e <;> simp [rationalizes,take,interpreter] <;> omega
+
+theorem differentTails (k x : Int) (p : 0 < k) (a : Bool)
+    (out : x < 0 ∨ 16*k < x) :
+    rationalizes k x a true = rationalizes k x a false ∧
+    interpreter a true ≠ interpreter a false := by
+  cases a <;> simp [rationalizes,take,interpreter] <;>
+    split <;> split <;> omega
+
+/-- 同一信号给出的后验厚度只乘上共同正因子。信号支持集的两个
+端点是零密度点，沿用相应单点均值。 -/
+def optimalForHuman (k s r : Int) (e : Bool) :=
+  let m := left k s + right k s
+  let v := if e then 32*k else 0
+  (s < r → m ≤ v) ∧ (r ≤ s → v ≤ m)
+
+theorem constantVerdict (k s : Int) (p : 0 < k) :
+    optimalForHuman k s (16*k) true ∧ optimalForHuman k s 0 false := by
+  simp only [optimalForHuman,left,right,Bool.false_eq_true,if_false,if_true]
+  omega
+
+/-- 解释者看到精确 x，面对阈值 r 的人，按两种实际选择的
+条件长度给解释者的得分加权。 -/
+def expectedScore (k x r : Int) (e : Bool) :=
+  let q := lengthBelow k (r-x)
+  q*rationalizes k x true e + (2*k-q)*rationalizes k x false e
+
+theorem interiorScore (k x r : Int) (lo : 0 < x) (hi : x < 16*k) :
+    expectedScore k x r true = lengthBelow k (r-x) ∧
+    expectedScore k x r false = 2*k - lengthBelow k (r-x) := by
+  simp [expectedScore,localAgreement k x lo hi,interpreter]
+
+theorem exteriorScore (k x r : Int) (p : 0 < k) (out : x < 0 ∨ 16*k < x) :
+    expectedScore k x r true = expectedScore k x r false := by
+  simp only [expectedScore,(differentTails k x p true out).1,
+    (differentTails k x p false out).1]
+
+theorem endpointScores (k x : Int) (p : 0 < k) (edge : x = 0 ∨ x = 16*k) :
+    expectedScore k x (16*k) false ≤ expectedScore k x (16*k) true ∧
+    expectedScore k x 0 true ≤ expectedScore k x 0 false := by
+  rcases edge with h|h <;> subst x
+  · have lo := (uniformCdf k 0 p).2.1 (by omega) (by omega)
+    have hi := (uniformCdf k (16*k) p).2.2.1 (by omega)
+    simp [expectedScore,rationalizes,take,hi,lo,show ¬ 16*k ≤ 0 by omega,show 0 ≤ 16*k by omega]
+    <;> omega
+  · have lo := (uniformCdf k (- (16*k)) p).1 (by omega)
+    have hi := (uniformCdf k 0 p).2.1 (by omega) (by omega)
+    simp [expectedScore,rationalizes,take,hi,lo,show ¬ 16*k ≤ 0 by omega,show 0 ≤ 16*k by omega,
+        show ¬ 0 ≤ -(16*k) by omega,show -(16*k) ≤ 0 by omega]
+    <;> omega
+
+theorem interpreterReplies (k x : Int) (p : 0 < k) :
+    expectedScore k x (16*k) false ≤ expectedScore k x (16*k) true ∧
+    expectedScore k x 0 true ≤ expectedScore k x 0 false := by
+  by_cases out : x < 0 ∨ 16*k < x
+  · rw [exteriorScore k x 0 p out,exteriorScore k x (16*k) p out]
+    omega
+  by_cases edge : x = 0 ∨ x = 16*k
+  · exact endpointScores k x p edge
+  have lo : 0 < x := by omega
+  have hi : x < 16*k := by omega
+  obtain ⟨a,b⟩ := interiorScore k x (16*k) lo hi
+  obtain ⟨c,d⟩ := interiorScore k x 0 lo hi
+  rw [a,b,c,d]
+  exact ⟨Int.le_of_lt ((matchingCut k (16*k) x p).2.1.mpr hi),
+    Int.le_of_lt ((matchingCut k 0 x p).1.mpr lo)⟩
+
+/-- 对每个可能信号与每个状态逐点互为最佳回应。因而两对策略
+都不能由严格改进的事前偏离删去。两种列方归属在实际状态也相反。 -/
+def mutualReplies (k r : Int) (e : Bool) :=
+  (∀ s, -5*k ≤ s → s ≤ 21*k → optimalForHuman k s r e) ∧
+  (∀ x, -4*k ≤ x → x ≤ 20*k → expectedScore k x r (!e) ≤ expectedScore k x r e)
+
+theorem twoSurvivingPairs (loss : Int) (coord : 9 < loss) :
+    let k := loss+1
+    let x := 16*(loss-9)
+    (∀ a e, rationalizes k x a e = interpreter a e) ∧
+    (∀ a e, take k x a e = 16*betReturn loss a e) ∧
+    mutualReplies k (16*k) true ∧ mutualReplies k 0 false := by
+  have p : 0 < loss+1 := by omega
+  obtain ⟨⟨lo,hi⟩,same,_⟩ := realisedTable loss coord
+  exact ⟨localAgreement _ _ lo hi,same,
+    ⟨fun s _ _ => (constantVerdict _ s p).1,fun t _ _ => (interpreterReplies _ t p).1⟩,
+    ⟨fun s _ _ => (constantVerdict _ s p).2,fun t _ _ => (interpreterReplies _ t p).2⟩⟩
+
+end PhilosophyLean.Weatherson.Asymmetric
+
+namespace PhilosophyLean.Weatherson.SignalLaw
+
+/-! 在有理数端点处统一放大公分母。每次剔除都允许不同公分母，
+须检验所比较的是同一收益差。 -/
+theorem rescaleClip (two : Bool) (k z n : Int) (p : 0 < n) :
+    clip two (n*k) (n*z) = n*clip two k z ∧
+    tail two (n*k) (n*z) = n*tail two k z := by
+  have r : radius two (n*k) = n * radius two k := by
+    cases two <;> simp [radius,Int.mul_left_comm (2:Int) n k]
+  have up (t : Int) : max 0 (n*t) = n * max 0 t := by
+    by_cases h : 0 ≤ t
+    · have f := Int.mul_nonneg (Int.le_of_lt p) h
+      rw [show max 0 t = t by omega]
+      omega
+    · have f := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt p) (show t ≤ 0 by omega)
+      rw [show max 0 t = 0 by omega,Int.mul_zero]
+      omega
+  have down (u v : Int) : min (n*u) (n*v) = n * min u v := by
+    by_cases h : u ≤ v
+    · have f := Int.mul_le_mul_of_nonneg_left h (Int.le_of_lt p)
+      rw [show min u v = u by omega]
+      omega
+    · have f := Int.mul_le_mul_of_nonneg_left (show v ≤ u by omega) (Int.le_of_lt p)
+      rw [show min u v = v by omega]
+      omega
+  unfold clip tail
+  rw [r,up,down,← Int.mul_sub,up]
+  exact ⟨rfl,rfl⟩
+
+theorem rescaleIntegral (two : Bool) (k z n : Int) (p : 0 < n) :
+    primitive two (n*k) (n*z) = n*(n*(n*primitive two k z)) := by
+  obtain ⟨a,b⟩ := rescaleClip two k z n p
+  unfold primitive
+  rw [a,b]
+  dsimp
+  split <;> simp only [Int.mul_sub,Int.mul_add,Int.mul_zero,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm]
+
+theorem sameExpectation (two : Bool) (k y a b n : Int) (p : 0 < n) :
+    gain two (n*k) (n*y) (n*a) (n*b) = n*(n*(n*gain two k y a b)) := by
+  unfold gain
+  rw [← Int.mul_sub n y a,← Int.mul_sub n y b,← Int.mul_sub n b y,← Int.mul_sub n a y,
+    rescaleIntegral two k _ n p,rescaleIntegral two k _ n p,rescaleIntegral two k _ n p,
+    rescaleIntegral two k _ n p]
+  simp only [Int.mul_sub,Int.sub_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm]
+
+theorem centreReplies (two : Bool) (k b : Int) (pos : 0 < k)
+    (other : b ≠ 0) :
+    0 < gain two k 0 0 b := by
+  have upper (t : Int) (gt : 0 < t) : 0 < gain two k 0 0 t := by
+    have h := exAnteBound two k 0 0 0 t pos (by decide) (by decide) (by decide) (by omega)
+    rw [Int.sub_zero] at h
+    have u := Int.mul_pos (show 0 < 4*k by omega) (Int.mul_pos gt gt)
+    omega
+  by_cases gt : 0 < b
+  · exact upper b gt
+  · have h := (splitGain two k 0 0 (-b) 0).2.2.2
+    rw [Int.neg_neg,Int.neg_zero] at h
+    rw [h]
+    exact upper (-b) (by omega)
+
+end PhilosophyLean.Weatherson.SignalLaw
+
+namespace PhilosophyLean.Weatherson.StoppedCoin
+
+/-- 固定 m 次额外掷币。先遇正面后面随意填有 2^m 种，下次仍为
+反面则沿用 m 次的成功计数。对未掷结果的填补方式不改变事件。 -/
+def hitCount : Nat → Nat
+  | 0 => 0
+  | m+1 => 2^m + hitCount m
+
+def stoppedCount (i : Pair) (m : Nat) := if i.1 && i.2 then 0 else hitCount m
+
+theorem finiteCounts (m : Nat) :
+    let hits := stoppedCount (true,true) m + stoppedCount (true,false) m +
+      stoppedCount (false,true) m + stoppedCount (false,false) m
+    hits + 3 = 3*2^m ∧ 4*hitCount m + 4 = 4*2^m := by
+  have h : hitCount m + 1 = 2^m := by
+    induction m with
+    | zero => decide
+    | succ m ih =>
+      rw [hitCount,Nat.pow_succ]
+      omega
+  simp only [stoppedCount,Bool.and_true,Bool.and_false,Bool.false_eq_true,if_true,if_false]
+  omega
+
+end PhilosophyLean.Weatherson.StoppedCoin
+
+namespace PhilosophyLean.Weatherson.Restaurant
+
+/-! 回读 §§2.3.4、3.7.5，书页 44–45、83，对读 217–219、226。
+true 分别记 Blue-True 与纳入 p。取作者用来说明中点的 45 和 50。
+争议命题入证据至多使两个行动同分。解释者若只求行动理性，
+不能因见到 Red-True 而唯一确定归属。 -/
+def value (blue includeP : Bool) : Int :=
+  if blue then (if includeP then 50 else 45) else 50
+
+def credit (blue includeP : Bool) : Int :=
+  if value (!blue) includeP ≤ value blue includeP then 1 else 0
+
+theorem weakInsteadOfStrict :
+    (∀ e, value true e ≤ value false e) ∧ value true false < value false false ∧
+    value true true = value false true ∧ ¬ EvidenceGame.stag value credit ∧
+    credit false true = 1 ∧ credit false false = 1 := by
+  unfold EvidenceGame.stag
+  decide
+
+theorem redDoesNotSettle (blue e : Bool) :
+    ((∀ i, value i e ≤ value blue e) ∧ (∀ j, credit blue j ≤ credit blue e)) ↔
+      blue = false ∨ e = true := by
+  cases blue <;> cases e <;> decide
+
+/-- 回用第二章前提。唯一许可红真，且 p 入证据会使按该列最优的
+蓝真也获许可，才推出排除。解释者的效用同分不能代替许可前提。 -/
+theorem licenseNeeded (permitted : Bool → Prop) (included : Prop)
+    (uniqueRed : ∀ i, permitted i → i = false)
+    (allow : included → ∀ i, (∀ j, value j true ≤ value i true) → permitted i) :
+    ¬ included := by
+  intro h
+  exact Bool.noConfusion (uniqueRed true (allow h true (by decide)))
+
+end PhilosophyLean.Weatherson.Restaurant
+
+namespace PhilosophyLean.Velleman.Agency.History
+
+/- 第二章 18–21 页。始终限于同一个虚拟身份。让步承认自述可靠，
+而且自述直接报告性情。时间 0 是共同观察开始以前的基线。 -/
+def developed (d : Nat → Bool) := d 0 = false ∧ ∃ n, d (n+1) = true
+
+def sameReport (obs : Nat → Prop) (d e : Nat → Bool) :=
+  ∀ n, obs n → d n = e n
+
+/-- 在任意轨迹上，若要单凭采样决定有无从无到有，必须看见每个时点。
+这一强结论允许性情短暂消失，下面另测稳定性假设。 -/
+theorem allSamples (obs : Nat → Prop) :
+    (∀ d e, sameReport obs d e → developed d → developed e) ↔ ∀ n, obs n := by
+  constructor
+  · intro ident n
+    cases n with
+    | zero =>
+      let d := fun k : Nat => decide (k ≠ 0)
+      apply Classical.byContradiction
+      intro no
+      have h := ident d (fun _ => true)
+        (fun k hk => decide_eq_true (show k ≠ 0 from fun e => no (e ▸ hk))) ⟨rfl,0,rfl⟩
+      exact Bool.false_ne_true h.1.symm
+    | succ k =>
+      let d := fun j : Nat => decide (j = k+1)
+      apply Classical.byContradiction
+      intro no
+      have h := ident d (fun _ => false)
+        (fun j hj => decide_eq_false (show j ≠ k+1 from fun e => no (e ▸ hj)))
+        ⟨by simp [d],k,by simp [d]⟩
+      obtain ⟨_,hj⟩ := h.2
+      exact Bool.false_ne_true hj
+  · intro h d e r
+    have eq : d = e := funext (fun n => r n (h n))
+    exact eq ▸ id
+
+def persists (d : Nat → Bool) := ∀ i j, i ≤ j → d i = true → d j = true
+
+/-- 两份真诚自述甚至在全部后续时刻相符，且两人一旦害羞便始终害羞。
+一人在观察前已有这一性情。另一人在观察开始时才养成。 -/
+theorem stableHistories :
+    ∃ d e, persists d ∧ persists e ∧ sameReport (fun n => 0 < n) d e ∧
+      developed d ∧ ¬developed e := by
+  refine ⟨fun n => decide (0 < n),fun _ => true,?_,fun _ _ _ _ => rfl,
+    fun _ h => decide_eq_true h,⟨rfl,0,rfl⟩,fun h => Bool.false_ne_true h.1.symm⟩
+  exact fun _ _ le hi => decide_eq_true (Nat.lt_of_lt_of_le (of_decide_eq_true hi) le)
+
+/-- 有基线和一个较晚观察，且期间性情不消退时，可以判定这个区间的变化。
+性情由什么造成并不在结论中。 -/
+theorem withinInterval (d : Nat → Bool) (p : persists d) (n : Nat) :
+    (d 0 = false ∧ ∃ k, k ≤ n ∧ d (k+1) = true) ↔ d 0 = false ∧ d (n+1) = true :=
+  ⟨fun ⟨a,_,h,b⟩ => ⟨a,p _ _ (Nat.succ_le_succ h) b⟩,fun ⟨a,b⟩ => ⟨a,n,Nat.le_refl _,b⟩⟩
+
+end PhilosophyLean.Velleman.Agency.History
+
+namespace PhilosophyLean.Weatherson.Games.Belief
+
+/- §8.3，206–209、215。两个状态以 A 的行动区分，B 总是向上。
+A 知道自己的行动，B 和 C 不知道 A 的行动。三方从同一组权数
+剔除不合自己信息的状态。省略不影响期望比较的归一化分母。 -/
+inductive Person where
+  | A
+  | B
+  | C
+
+def prior (a b : Nat) (v : Bool) := if v then a else b
+
+def weight (a b : Nat) (i : Person) (w v : Bool) :=
+  match i with
+  | .A => if w = v then prior a b v else 0
+  | .B | .C => prior a b v
+
+def believes (a b : Nat) (i : Person) (P : Bool → Prop) (w : Bool) :=
+  ∀ v, 0 < weight a b i w v → P v
+
+def nested (a b : Nat) (P : Bool → Prop) : List Person → Bool → Prop
+  | [] => P
+  | i :: more => believes a b i (nested a b P more)
+
+def facts (a b : Nat) (w : Bool) :=
+  bestArrow w (weight a b .A w true + weight a b .A w false) 0 ∧
+  bestArrow true (weight a b .B w true) (weight a b .B w false) ∧
+  (∀ v, weight a b .B w v = weight a b .C w v) ∧
+  0 < weight a b .C w false ∧ (∀ i, 0 < weight a b i w w)
+
+theorem everyOrder (a b : Nat) (ha : 0 < a) (hb : 0 < b) (chain : List Person) :
+    ∀ w, nested a b (facts a b) chain w := by
+  induction chain with
+  | nil =>
+    intro w
+    have h := (sharedForecast (a+b) a (by omega)).2.2.1 w
+    rw [Nat.add_sub_cancel_left] at h
+    refine ⟨?_,h.2,fun _ => rfl,hb,?_⟩
+    · intro other
+      cases w <;> cases other <;> exact Nat.le_refl _
+    · intro i
+      cases i <;> cases w <;> first | exact ha | exact hb
+  | cons i _ ih => exact fun _ v _ => ih v
+
+/-- 若同一联合权数还要在交换两位玩家后不变，分歧才被排除。
+下面把附加要求放在联合分布本身，不从相同收益表推得。 -/
+def joint (a b : Nat) (x y : Bool) := if y then prior a b x else 0
+
+theorem swap (a b : Nat) :
+    (∀ x y, joint a b x y = joint a b y x) ↔ b = 0 := by
+  constructor
+  · exact fun h => h false true
+  · rintro rfl x y
+    cases x <;> cases y <;> rfl
+
+/-- 若理性本身排除 A 在对 B 确信时的无差异选择，反例不满足新前提。
+这个限制比一切正权行动都为最佳回应更强。 -/
+theorem strictness (a b : Nat) (ha : 0 < a) (hb : 0 < b) (w : Bool) :
+    (∀ chain, nested a b (facts a b) chain w) ∧
+    ¬believes a b .C (fun v => v = true) w ∧
+    ¬(∀ x y, joint a b x y = joint a b y x) :=
+  ⟨fun l => everyOrder a b ha hb l w,fun h => Bool.false_ne_true (h false hb),
+   fun h => Nat.ne_of_gt hb ((swap a b).mp h)⟩
+
+end PhilosophyLean.Weatherson.Games.Belief
+
+/-! IV，书页 69–71，回读 VI，108–109（第二增订版 PDF 页码加 13）。
+原文的信心未量化。以下对它作一种可检验的加强。每一层都按同一先验、
+同一线索计算，各层所询问的事件则不同。严格知识仍按原有的路径模型解释。 -/
+namespace PhilosophyLean.Velleman.Confidence
+
+open PhilosophyLean.Velleman.Doables
+open PhilosophyLean.Velleman.Sociality
+open Scene
+
+def shared (x : Scene) := x ≠ gathering
+
+/-- 街上、门口、聚会的权数依次为 1、d、1，d 为正。
+把一人所见和实际相同的情形中，属于事件 p 的权数相加。 -/
+noncomputable def weight (d : Nat) (i : Bool) (x : Scene) (p : Scene → Prop) : Nat := by
+  let _ := Classical.propDecidable
+  exact (if cue i x = cue i street ∧ p street then 1 else 0) +
+    (if cue i x = cue i doorway ∧ p doorway then d else 0) +
+    (if cue i x = cue i gathering ∧ p gathering then 1 else 0)
+
+def confident (k d : Nat) (x : Scene) (p : Scene → Prop) :=
+  ∀ i, k * weight d i x (fun y => ¬ p y) ≤ weight d i x p
+
+/-- 事实得到印证也计入各层的检验。门槛为 k/(k+1)。 -/
+def layer (k d : Nat) : Nat → Scene → Prop
+  | 0, x => shared x
+  | n+1, x => shared x ∧ confident k d x (layer k d n)
+
+/-- 第一人把街上和门口合看。第二人在街上能认准，在门口却不能
+排除聚会，因而门口的第一层恰有一道权数条件。 -/
+theorem firstLayer (k d : Nat) :
+    layer k d 1 street ∧ (layer k d 1 doorway ↔ k ≤ d) ∧ ¬ layer k d 1 gathering := by
+  refine ⟨⟨by unfold shared; decide,?_⟩,⟨fun h => ?_, fun h => ⟨by unfold shared; decide,?_⟩⟩,fun h => h.1 rfl⟩
+  · intro i
+    cases i <;> simp [weight,cue,layer,shared]
+  · simpa [weight,cue,layer,shared] using h.2 true
+  · intro i
+    cases i <;> simp [weight,cue,layer,shared,h]
+
+/-- 只要门口的条件成立，每一层的成功事件仍是街上和门口。
+归纳没有假设参与者知道一个已经算出的无穷层次。 -/
+theorem stableLayers (k d : Nat) (enough : k ≤ d) (n : Nat) :
+    layer k d n = shared := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    funext x
+    rw [layer, ih]
+    have h := firstLayer k d
+    apply propext
+    refine ⟨And.left, fun hx => ?_⟩
+    cases x with
+    | street => exact h.1
+    | doorway => exact h.2.1.mpr enough
+    | gathering => exact False.elim (hx rfl)
+
+/-- 门口的第一层若失败，街上第一人对上一层的胜算降为 1 比 d。
+当门槛高于一半时，这会使第二层失败。因此在本例两层即能检验各层。 -/
+theorem exactThreshold (k d : Nat) (strict : 1 < k) (positive : 0 < d) :
+    (layer k d 2 street ↔ k ≤ d) ∧ ((∀ n, layer k d n street) ↔ k ≤ d) := by
+  have atTwo : layer k d 2 street → k ≤ d := by
+    intro h
+    by_cases e : k ≤ d
+    · exact e
+    have ⟨s,m,g⟩ := firstLayer k d
+    have nd : ¬ layer k d 1 doorway := fun u => e (m.mp u)
+    have impossible : k * d ≤ 1 := by
+      simpa [weight,cue,s,nd,g] using h.2 false
+    have low : k * 1 ≤ k * d := Nat.mul_le_mul_left k positive
+    omega
+  have all : k ≤ d → ∀ n, layer k d n street := by
+    intro e n
+    rw [stableLayers k d e n]
+    unfold shared; decide
+  exact ⟨⟨atTwo,fun e => all e 2⟩,⟨fun h => atTwo (h 2),all⟩⟩
+
+/-- 先任取一个小于一的高门槛，再构造一组权数。并未断言一组固定
+权数能通过一切门槛。复用严格知识与反复换位等价的旧证。 -/
+theorem confidentAtEveryDepth (k : Nat) (strict : 1 < k) :
+    ∃ d : Nat, 0 < d ∧ (∀ n, layer k d n street) ∧
+      ¬ common indistinguishable street shared ∧
+      ¬ (∀ n, depth indistinguishable shared n street) := by
+  have pos : 0 < k := by omega
+  have no : ¬ common indistinguishable street shared := each_knows_but_not_common.2.2
+  exact ⟨k,pos,(exactThreshold k k strict pos).2.mpr (Nat.le_refl _),no,
+    fun h => no ((all_depths _ _ _).mp h)⟩
+
+/-- 另作一种解释，双方公开承认哪些处境还须考虑。
+这一步会改变各人可达的处境，和只重算原处境的权数不同。 -/
+def afterNews (live : Scene → Prop) (i : Bool) (x y : Scene) :=
+  indistinguishable i x y ∧ live y
+
+theorem publicCorrection (live : Scene → Prop) (actual : live street) :
+    common (afterNews live) street shared ↔ ¬ (live doorway ∧ live gathering) := by
+  constructor
+  · rintro h ⟨d,g⟩
+    have e : Reach (afterNews live) street doorway := .step false .here ⟨rfl,d⟩
+    have f : Reach (afterNews live) street gathering := .step true e ⟨rfl,g⟩
+    exact h gathering f rfl
+  · intro cut x path
+    have inv : live x ∧ shared x := by
+      induction path with
+      | here => exact ⟨actual,by unfold shared; decide⟩
+      | @step x y i _ e ih =>
+        refine ⟨e.2,?_⟩
+        intro bad
+        change y = gathering at bad
+        subst y
+        cases x with
+        | street => cases i <;> exact Bool.noConfusion e.1
+        | doorway => exact cut ⟨ih.1,e.2⟩
+        | gathering => exact ih.2 rfl
+    exact inv.2
+
+/-- 以 shared 代表两项互以对方为条件的意向俱在。即使聚会时
+其中一人不打算配合，双方仍能理解那种行动。沿用前章的识别要求，
+分别检验分类和意向两个层次。 -/
+def intends (x : Scene) (i : Bool) := i = false ∨ shared x
+
+def readsAction (x : Scene) (i : Bool) := x = gathering ∨ intends x i
+
+theorem sharedTaxonomyAlone :
+    (∀ x i, intends x i → intends x (!i) → readsAction x i) ∧
+    common indistinguishable street (fun x => ∀ i, readsAction x i) ∧
+    ¬ common indistinguishable street (fun x => ∀ i, intends x i) := by
+  refine ⟨fun _ _ h _ => .inr h,?_,?_⟩
+  · intro x _ i
+    by_cases e : x = gathering
+    · exact .inl e
+    · exact .inr (.inr e)
+  · intro h
+    apply each_knows_but_not_common.2.2
+    intro x path
+    exact (h x path true).resolve_left (by decide)
+
+theorem correctedPlans (live : Scene → Prop) (actual : live street)
+    (identifies : Scene → Bool → Prop)
+    (need : ∀ x i, intends x i → intends x (!i) → identifies x i) :
+    (common (afterNews live) street (fun x => ∀ i, intends x i) ∧
+      common (afterNews live) street (fun x => ∀ i, identifies x i)) ↔
+      ¬ (live doorway ∧ live gathering) := by
+  constructor
+  · intro h
+    exact (publicCorrection live actual).mp
+      (fun x path => (h.1 x path true).resolve_left (by decide))
+  · intro cut
+    have p := (publicCorrection live actual).mpr cut
+    have both : common (afterNews live) street (fun x => ∀ i, intends x i) :=
+      fun x path _ => .inr (p x path)
+    exact ⟨both,taxonomy_for_joint_plans _ _ _ _ both need⟩
+
+end PhilosophyLean.Velleman.Confidence
+
+/-! §§8.3、8.5.2，书页 206–209、215，回读 §§3.6–3.7.5，书页 74–75、83。
+书页加 9 为 2024 年版 PDF 序号。R a b 表示同一证据容许的一对预测，
+分子按 A 向上、B 向上的顺序，共同分母 d 为正。
+需另设每对预测都能直接用作双方的最佳回应计算。 -/
+namespace PhilosophyLean.Weatherson.Forecasts
+
+open PhilosophyLean.Weatherson.Games
+
+def exchangeableSet (R : Nat → Nat → Prop) := ∀ a b, R a b → R b a
+
+/-- 比较的是关于同一个 A 的两项预测。只要一人给 A 向下零，
+另一人也须如此。这个条件本身并没有比较 A 和 B。 -/
+def sameNull (d : Nat) (R : Nat → Nat → Prop) :=
+  ∀ a b u v, R a b → R u v → a = d → u = d
+
+theorem swapAndNull (d : Nat) (R : Nat → Nat → Prop)
+    (fit : ∀ a b, R a b → upDown d a b) (swap : exchangeableSet R) :
+    sameNull d R ↔ ∀ a b, R a b → a = d ∧ b = d := by
+  constructor
+  · intro same a b h
+    have rev := swap _ _ h
+    rcases ((upDownEquilibria ..).mp (fit _ _ h)).2.2 with e|e
+    · exact ⟨e,same a b b a h rev e⟩
+    · exact ⟨same b a a b rev h e,e⟩
+  · intro all _ _ u v _ h _
+    exact (all u v h).1
+
+/-- 固定 ε=(d-a)/d。把两种角色分配都列作可能，或只留一种。
+这两个模型都继承旧算出的最优回应。 -/
+theorem separateRequirements (d a : Nat) (chance : a < d) :
+    (∃ R, (∀ u v, R u v → upDown d u v) ∧ R a d ∧
+       exchangeableSet R ∧ ¬ sameNull d R) ∧
+    (∃ R, (∀ u v, R u v → upDown d u v) ∧ R a d ∧
+       sameNull d R ∧ ¬ exchangeableSet R) := by
+  have f := (asymmetricReplies d a chance).1
+  have g : upDown d d a := ⟨f.2,f.1⟩
+  have ne := Nat.ne_of_lt chance
+  constructor
+  · refine ⟨fun u v => (u = a ∧ v = d) ∨ (u = d ∧ v = a),?_,Or.inl ⟨rfl,rfl⟩,?_,?_⟩
+    · rintro _ _ (⟨rfl,rfl⟩|⟨rfl,rfl⟩)
+      · exact f
+      · exact g
+    · rintro _ _ (h|h)
+      · exact Or.inr h.symm
+      · exact Or.inl h.symm
+    · intro same
+      exact ne (same d a a d (Or.inr ⟨rfl,rfl⟩) (Or.inl ⟨rfl,rfl⟩) rfl)
+  · refine ⟨fun u v => u = a ∧ v = d,?_,⟨rfl,rfl⟩,?_,?_⟩
+    · rintro _ _ ⟨rfl,rfl⟩
+      exact f
+    · intro u v w z h k e
+      exact k.1.trans (h.1.symm.trans e)
+    · intro swap
+      exact ne (swap a d ⟨rfl,rfl⟩).2
+
+/-- 同证据者可以在所有事件的零权上相同，却给出不同的数值。
+取两个原子世界，权数分别为 (1,2) 和 (2,1)。 -/
+def twoMass (a b : Nat) (event : Bool → Bool) :=
+  (if event true then a else 0) + (if event false then b else 0)
+
+theorem commonZerosWithoutUniqueness :
+    (∀ p, twoMass 1 2 p = 0 ↔ twoMass 2 1 p = 0) ∧
+    twoMass 1 2 id ≠ twoMass 2 1 id := by
+  refine ⟨fun p => ?_, by decide⟩
+  unfold twoMass
+  cases p true <;> cases p false <;> decide
+
+/-! 第 209 页 C 所给的 ε 可以是许多处境的权数之和。
+每项记录分别给出 C 的权数、A 的行动、A 赋给 B 向上与向下的权数。 -/
+structure Report where
+  mass : Nat
+  move : Bool
+  yes : Nat
+  no : Nat
+
+def tally (event : Report → Bool) : List Report → Nat
+  | [] => 0
+  | r :: rest => (if event r then r.mass else 0) + tally event rest
+
+def goesDown (r : Report) := !r.move
+def certainUp (r : Report) := decide (r.no = 0)
+
+theorem observerBound (records : List Report)
+    (fit : ∀ r, r ∈ records → 0 < r.mass → bestArrow r.move r.yes r.no) :
+    tally goesDown records ≤ tally certainUp records := by
+  induction records with
+  | nil => exact Nat.le_refl _
+  | cons r rs ih =>
+    rw [tally,tally]
+    apply Nat.add_le_add _ (ih (fun u hu => fit u (List.mem_cons_of_mem _ hu)))
+    by_cases h : r.mass = 0
+    · simp [h]
+    cases e : r.move with
+    | true => simp [goesDown,e]
+    | false =>
+      have best := fit r (by simp) (Nat.pos_of_ne_zero h) true
+      rw [e] at best
+      change r.yes*1 + r.no*1 ≤ r.yes*1 + r.no*0 at best
+      have zero : r.no = 0 := by omega
+      simp [goesDown,certainUp,e,zero]
+
+/-- C 与 A 若只在 B 向下是否为零这一点上一致，A 向下的正权
+只能迫使 C 给 B 向下零。还不能把两个不同的命题互换。 -/
+theorem oneEventOnly (records : List Report) (cDownB : Nat)
+    (fit : ∀ r, r ∈ records → 0 < r.mass → bestArrow r.move r.yes r.no)
+    (agree : ∀ r, r ∈ records → 0 < r.mass → r.no = 0 → cDownB = 0)
+    (chance : 0 < tally goesDown records) : cDownB = 0 := by
+  have positive := Nat.lt_of_lt_of_le chance (observerBound records fit)
+  clear chance fit
+  induction records with
+  | nil => exact False.elim (Nat.lt_irrefl 0 positive)
+  | cons r rs ih =>
+    rw [tally] at positive
+    by_cases pos : 0 < tally certainUp rs
+    · exact ih (fun u hu => agree u (List.mem_cons_of_mem _ hu)) pos
+    by_cases z : r.no = 0
+    · simp [certainUp,z] at positive
+      exact agree r (by simp) (by omega) z
+    · simp [certainUp,z] at positive
+      exact False.elim (pos positive)
+
+/-! 另检验把观察者的边际分布直接代入双方回应是否妥当。
+给定四格权数，双方只见自己的私人建议。要求每次有正权数的建议
+在相应一行或一列条件下都是最佳回应。未说原题有这种信号。 -/
+def obedient (uu ud du dd : Nat) :=
+  (0 < uu + ud → bestArrow true uu ud) ∧
+  (0 < du + dd → bestArrow false du dd) ∧
+  (0 < uu + du → bestArrow true uu du) ∧
+  (0 < ud + dd → bestArrow false ud dd)
+
+theorem conditionalBest (x y : Nat) :
+    bestArrow true x y ∧ (bestArrow false x y ↔ y = 0) := by
+  constructor
+  · intro b
+    cases b
+    · change x*1+y*0 ≤ x*1+y*1
+      omega
+    · exact Nat.le_refl _
+  · constructor
+    · intro h
+      have l := h true
+      change x*1+y*1 ≤ x*1+y*0 at l
+      omega
+    · rintro rfl b
+      cases b <;> exact Nat.le_refl _
+
+theorem fourCells (uu ud du dd : Nat) :
+    obedient uu ud du dd ↔ dd = 0 := by
+  constructor
+  · intro h
+    by_cases p : 0 < du + dd
+    · exact (conditionalBest _ _).2.mp (h.2.1 p)
+    · omega
+  · intro e
+    exact ⟨fun _ => (conditionalBest _ _).1,fun _ => (conditionalBest _ _).2.mpr e,
+      fun _ => (conditionalBest _ _).1,fun _ => (conditionalBest _ _).2.mpr e⟩
+
+theorem signalForecast (u m : Nat) (positive : 0 < m) :
+    obedient u m m 0 ∧ u + m < u + m + m ∧
+      ¬ upDown (u + m + m) (u + m) (u + m) := by
+  refine ⟨(fourCells ..).mpr rfl,by omega,?_⟩
+  intro h
+  have eq := (symmetryStep ..).mp h
+  omega
+
+/-- 若两个行动在同一联合分布下独立，交叉乘积相等。
+此条件在四格中排除了两边同时给向下正权的情形。 -/
+theorem independentForecast (uu ud du dd : Nat) (play : obedient uu ud du dd)
+    (independent : uu * dd = ud * du) :
+    upDown (uu + ud + du + dd) (uu + ud) (uu + du) := by
+  have e := (fourCells ..).mp play
+  rw [e,Nat.mul_zero] at independent
+  have zero : ud = 0 ∨ du = 0 := by
+    by_cases h : ud = 0
+    · exact Or.inl h
+    by_cases g : du = 0
+    · exact Or.inr g
+    have p := Nat.mul_pos (Nat.pos_of_ne_zero h) (Nat.pos_of_ne_zero g)
+    omega
+  rw [upDownEquilibria]
+  omega
+
+/-! 条件问题的两个位置。false 是另一次已预设对方出向上的推理，
+true 才是眼下所问的比较。是否保留零权列在比较之前决定。 -/
+def otherUp (b : Bool) := b = true
+
+def comparison (live : Bool → Prop) : Dispositions Bool Bool Prop where
+  columns q := if q then live else otherUp
+  invokesDominance _ := True
+  interested q := q = true
+  plain q := WeaklyBeats arrow (if q then live else otherUp) true false
+  supposing p q := WeaklyBeats arrow (fun b => (if q then live else otherUp) b ∧ p b) true false
+
+theorem decidingColumn (live : Bool → Prop) :
+    Given (comparison live) otherUp ∧
+    (BeliefConditions (comparison live) otherUp ↔ ¬ live false) := by
+  have witness : Given (comparison live) otherUp :=
+    ⟨false,trivial,⟨true,rfl⟩,fun _ h => h⟩
+  refine ⟨witness,⟨?_,?_⟩⟩
+  · intro test h
+    have wins := (gameDomain live).1.mpr h
+    have after := Eq.mp (test.2 true rfl) wins
+    have e := (gameDomain (fun b => live b ∧ otherUp b)).1.mp after
+    exact Bool.noConfusion e.2
+  · intro absent
+    refine ⟨witness,?_⟩
+    intro q hq
+    change q = true at hq
+    subst q
+    apply propext
+    constructor
+    · intro h
+      exact False.elim (absent ((gameDomain live).1.mp h))
+    · intro h
+      exact (gameDomain live).1.mpr
+        ((gameDomain (fun b => live b ∧ otherUp b)).1.mp h).1
+
+theorem sameForecastDifferentQuestions (d : Nat) :
+    upDown d d d ∧ weighted arrow false d 0 = weighted arrow true d 0 ∧
+    BeliefConditions (comparison otherUp) otherUp ∧
+    ¬ BeliefConditions (comparison (fun _ => True)) otherUp := by
+  exact ⟨(symmetryStep ..).mpr rfl,rfl,
+    (decidingColumn _).2.mpr (fun e => Bool.noConfusion e),
+    fun h => (decidingColumn _).2.mp h trivial⟩
+
+end PhilosophyLean.Weatherson.Forecasts

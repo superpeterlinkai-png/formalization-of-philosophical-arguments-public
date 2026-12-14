@@ -1,0 +1,308 @@
+\documentclass[12pt,a4paper]{article}
+% Set the byline here only after authorship has been confirmed.
+\newcommand{\paperauthor}{}
+\usepackage{fontspec}
+\usepackage[ngerman]{babel}
+\usepackage{etoolbox,amsmath,amssymb,amsthm,booktabs,geometry,titlesec,needspace}
+\usepackage[unicode,pdflang={de-DE},hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\geometry{left=29 mm,right=29 mm,top=25mm,bottom=28mm,footskip=13mm}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\linespread{1.075}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\predisplaypenalty=7000
+\raggedbottom
+\titleformat{\section}{\raggedright\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\raggedright\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .6ex minus .3ex}{.95ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.55ex}
+\newcommand{\qid}[1]{\hyperlink{q#1}{\mbox{Q#1}}}
+\newcommand{\paperTitle}[2]{%
+ \hypersetup{pdftitle={#1. #2},pdfauthor={\paperauthor}}%
+ \begingroup\centering
+ {\fontsize{18}{25}\selectfont\bfseries #1\par}\vspace{5pt}
+ {\fontsize{13.5}{17}\selectfont #2\par}
+ \ifx\paperauthor\empty\else\vspace{9pt}{\normalsize\paperauthor\par}\fi
+ \vspace{7pt}{\small Preprint, Dezember 2026\par}\endgroup\vspace{9pt}}
+\renewenvironment{abstract}{\begingroup\small
+ \begin{list}{}{\leftmargin=1.6em\rightmargin=1.6em\parsep=0pt\topsep=1pt}
+ \item\relax\textbf{Zusammenfassung}\enspace\ignorespaces}{\end{list}\endgroup}
+\newcommand{\keywords}[1]{\par\vspace{5pt}\begingroup\small\leftskip=1.6em\rightskip=1.6em plus 1em\noindent\textit{Schlagwörter}\enspace #1\par\endgroup\vspace{.5ex}}
+\theoremstyle{definition}
+\newtheorem{prop}{Satz}
+\BeforeBeginEnvironment{prop}{\Needspace{6\baselineskip}}
+\AtBeginDocument{\renewcommand{\proofname}{Beweis}}
+\newcommand{\work}[2]{\noindent\makebox[3.8em][l]{#1}\emph{#2}\par}
+\newcommand{\entry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par\smallskip}
+\begin{document}
+\paperTitle{Systematische Einheit in Kants drei Kritiken}{Zur formalen Prüfung eines gemeinsamen Tätigkeitsprinzips}
+\begin{abstract}
+Kant ordnet Verstand, Urteilskraft und Vernunft einem System zu und unterscheidet zugleich ihre Weisen der Gesetzgebung. Lassen sich die synthetische Einheit der Apperzeption, die Autonomie des Willens und die Heautonomie der reflektierenden Urteilskraft aus einem Prinzip der Tätigkeit des Subjekts ableiten? Anhand von einundzwanzig in Lean rekonstruierten Sätzen wird ein Fortsetzungsprinzip geprüft. Es verlangt, dass sich eine weitere Anforderung unter Wahrung der bereits erfüllten Anforderungen erfüllen lässt. Sind die Operationen und ihre Deutung vorgegeben, so ist die lokale Fortsetzbarkeit für eine endliche Liste unter den angegebenen Voraussetzungen äquivalent zur Existenz eines gemeinsamen Erfüllungszustands. Alle einundzwanzig Sätze können gelten, ohne dass es einen solchen Zustand gibt. Ist die Deutung der Tätigkeit hingegen frei wählbar, so lässt sich jedes Modell der direkten Prämissen um einen einzigen Tätigkeitszustand erweitern. Die Erklärungskraft des Prinzips hängt somit davon ab, wie sich unabhängig begründen lässt, was die einzelnen Tätigkeiten bewahren müssen. Der Rückverweis auf dasselbe übersinnliche Substrat in der dritten \emph{Kritik} wahrt den Bezug beim Wechsel der Denkungsart, ohne die gemeinsame Erfüllbarkeit zu verbürgen.
+\end{abstract}
+\keywords{Kant, systematische Einheit, Apperzeption, Autonomie, Heautonomie, Lean}
+\section{Einheit des Systems und Einheit des Grundes}\label{sec:intro}
+In der Architektonik der reinen Vernunft ordnet Kant Naturgesetz und Sittengesetz zwei Systemen zu und vereinigt beide in einem philosophischen System (KrV~A840/B868). Eine Bedingung dieser Einheit ergibt sich bereits aus dem Begriff des Systems einige Seiten zuvor. Die Idee des Ganzen bestimmt Umfang und wechselseitige Stellung der Teile (A832--833/B860--861). Aus der Stellung eines Prinzips im Ganzen lässt sich erklären, weshalb eine Untersuchung seiner bedarf. Damit ist über den Beweisgrund dieses Prinzips noch nicht entschieden.
+
+Die Philosophie zerfällt in zwei Teile, während die Kritik der oberen Erkenntnisvermögen Raum für eine dritte Kritik lässt. Der Verstand gibt der Natur als Gegenstand möglicher Erfahrung Gesetze. Die Vernunft ist durch den Freiheitsbegriff gesetzgebend. Der Urteilskraft kommt kein drittes Gegenstandsgebiet zu, dem sie Gesetze geben könnte. Gleichwohl bedarf sie zur Reflexion eines eigenen Prinzips (KU, AA~5:175--179, 198). Es liegt nahe, alle drei Vermögen auf eine Tätigkeit zurückzuführen, in der ein Subjekt ein Mannigfaltiges nach einer Regel vereinigt. Diese Beschreibung lässt offen, worauf die objektive Gültigkeit einer Regel für einen Gegenstand, ihre Verbindlichkeit für einen Willen und ihre Notwendigkeit für die Reflexion jeweils beruhen. Eine Ableitung aus einem gemeinsamen Grund müsste auch diese Unterschiede der Geltung verständlich machen.
+
+Guyer (2000, 20--21) verortet die Einheitsforderung in der praktischen Notwendigkeit, die Natur als empfänglich für die Verwirklichung des höchsten Guts zu denken. Bowman (2021) untersucht, wie ein bereits bei der Suche nach empirischen Gesetzen wirksames Prinzip zum Übergang beitragen kann. Ihrer Deutung zufolge stimmt die in der Reflexion in Anspruch genommene Idee eines verständigen Natururhebers mit dem praktischen Postulat eines moralischen Urhebers überein. Guyer fragt nach den Bedingungen der Verwirklichung des moralischen Zwecks, Bowman nach dem Beitrag der Reflexion zum Gedanken dieser Möglichkeit. An der knappen Argumentation in AA~5:196 lässt sich der Unterschied genauer fassen. Kennt man die Funktion des Rückverweises auf dasselbe Substrat, so lässt sich prüfen, welche Prämissen dieser Schritt beansprucht und ob er bereits das Postulat des Daseins Gottes voraussetzt.
+
+Die Untersuchung rekonstruiert dieselben Sätze auf zwei Wegen. Die erste Rekonstruktion folgt den Gründen, die für den jeweiligen Satz angeführt werden. Die zweite führt ein gemeinsames Fortsetzungsprinzip \(U_+\) ein und gibt an, wie seine Anforderungen in den einzelnen Bereichen zu deuten sind. Das Prinzip \(U_+\) wird hier als Hypothese über den Aufbau der kantischen Argumentation eingeführt. Hält man die Konklusionen fest, so kann man die Beweise vergleichen und darüber hinaus untersuchen, was durch die Konklusionen unentschieden bleibt.
+
+Die Auswahl umfasst acht Sätze zur theoretischen Erkenntnis, fünf zur praktischen Vernunft und Religion, drei zur Menschheit und zum Recht sowie fünf zur Urteilskraft. So lässt sich unterscheiden, welche Schlüsse über das höchste Gut führen und welche die allgemeine Gesetzgebung mit weiteren Prämissen verbinden. Die dritte Analogie wird eigens zum Vergleich mit dem Beweis der objektiven Zeitfolge herangezogen. Die Kennziffern \qid{01} bis \qid{21} verweisen auf Anhang~\ref{app:claims} und geben keine Beweisordnung vor.
+
+Für die formale Analyse ist die Unterscheidung zwischen der Gültigkeit eines Arguments und seiner Rolle im Zusammenhang mit anderen Argumenten maßgeblich (Fuenmayor und Benzmüller 2019, 1--2). Ersetzt man eine Prämisse, kann sich diese Rolle bei gleichbleibender Konklusion ändern. Die Beweise verwenden abhängige Typen in Lean 4 (de Moura und Ullrich 2021). Ein Modell interpretiert Prädikate unter anderem über getrennten Typen für Subjekte, Inhalte, Zwecke und Untersuchungen. Für ein festes Subjekt geht die normative Bedeutung von Prädikaten wie der Pflicht zur Beförderung eines Zwecks in die Deutung der Prämissen ein. Ein allgemeiner Kalkül der Pflicht oder der transzendentalen Notwendigkeit wird nicht vorausgesetzt. Prüfen lässt sich, wie die Prämissen im Beweis verwendet werden und welche Schlüsse an ausdrücklich konstruierten Modellen scheitern.
+
+\section{Die Einheit der Apperzeption und die Zeitordnung der Erscheinungen}\label{sec:krv}
+
+Kant zieht das Beispiel eines Hauses für zwei verschiedene Beweisgänge heran. In \S~26 der transzendentalen Deduktion erläutert er am Nachzeichnen der Gestalt eines Hauses, wie die Synthesis der Apprehension der Kategorie der Größe entspricht (KrV~B162). In der zweiten Analogie lässt die Reihenfolge, in der man die Teile des Hauses auffasst, deren Zeitverhältnis zueinander unbestimmt (KrV~A189--193/B234--238). Dieselbe Wahrnehmung, an der Kant in der Deduktion die kategoriale Einheit aufweist, lässt in den Analogien eine Grenze dessen erkennen, was aus dieser Einheit folgt. Wer die Grundsätze der Erkenntnis aus einer einzigen Tätigkeit des Subjekts ableiten will, muss diesem Unterschied Rechnung tragen.
+
+\subsection{Das Mannigfaltige in einem Bewusstsein}
+
+Um ein Haus als wirklichen Gegenstand zu erkennen, muss es mir in der Anschauung gegeben sein. Der Begriff, durch den ich es denke, vermag mir das Haus allein noch nicht zu geben. Für die menschliche Erkenntnis beschränkt diese Bedingung den Gegenstand auf mögliche Erfahrung und unterwirft ihn damit der Zeitform (\qid{01}). Eine äußere Erscheinung steht unmittelbar unter der Form des Raumes und mittelbar unter der Form der Zeit, da auch die Vorstellung eines äußeren Dinges zum inneren Zustand des Gemüts gehört (\qid{02}). Die transzendentale Idealität begrenzt den Geltungsbereich dieser Aussagen. Die Gültigkeit von Raum und Zeit für Erscheinungen berechtigt uns nicht dazu, diese Formen den Dingen an sich selbst zuzuschreiben (\qid{17}, KrV~A23--36/B38--53, A50--51/B74--76, B146--148).
+
+Eine weitere Unterscheidung betrifft den Sinn, in dem die Vorstellungen die meinen sind. Versteht man die Forderung, das \glqq Ich denke\grqq{} müsse alle meine Vorstellungen begleiten können, distributiv, so bleibt offen, ob ich sie in einem Bewusstsein verbinden kann. Kant beruft sich auf die Identität des Bewusstseins in den verschiedenen Vorstellungen. Um mir diese Identität vorzustellen, muss ich eine Vorstellung zur anderen hinzusetzen und mir ihrer Synthesis bewusst sein können (KrV~B131--136). Die Rekonstruktion nimmt die damit gewonnene Bedingung für die Einheit einer Anschauung als sachliche Prämisse A2 auf. Durch bloßes Vertauschen der Quantoren in einer Aussage über die einzelnen Vorstellungen ließe sie sich nicht gewinnen.
+
+Für ein festes Subjekt besage \(E(x)\), dass \(x\) Gegenstand möglicher Erfahrung ist, \(F(x)\), dass seine Apprehension eine Synthesis erfordert, \(I(x)\), dass das Mannigfaltige in einer Anschauung Einheit hat, und \(A(x)\), dass es unter der ursprünglich synthetischen Einheit der Apperzeption steht. Die ersten beiden Schritte entstammen der Erörterung der Apprehension und der formalen Anschauungen von Raum und Zeit in \S~26. Der dritte gibt die Bedingung aus \S~17 wieder (KrV~B136--137, B159--161).
+\[
+ E(x)\xrightarrow{\mathrm{D1}} F(x)
+     \xrightarrow{\mathrm{D2}} I(x)
+     \xrightarrow{\mathrm{A2}} A(x).
+\]
+Das Mannigfaltige zur objektiven Einheit der Apperzeption zu bringen erfordert eine Urteilsfunktion \(f\) (D3). Dieselbe Funktion ergibt, sofern sie die Synthesis des Mannigfaltigen einer Anschauung bestimmt, die zugehörige Kategorie \(\kappa(f)\) (D4, KrV~A79/B104--105, B141--143). Bezeichnet \(J\) den Gebrauch einer Urteilsfunktion und \(K\) die Anwendung einer Kategorie, so ergibt sich
+\[
+ E(x)\longrightarrow \exists f\,\bigl(J(f,x)\land K(\kappa(f),x)\bigr).
+\]
+In der schwächeren Folgerung \(\exists c\,K(c,x)\) für jedes solche \(x\) (\qid{03}) entfällt die Zuordnung zur Urteilsfunktion. Der Grundsatz, dem zufolge die notwendigen formalen Bedingungen der Erfahrung a priori für deren Gegenstände gelten (\qid{18}, KrV~A158/B197), bezeichnet die Reichweite dieser Geltung. Keiner der beiden Sätze zeichnet die Kausalität aus.
+
+\subsection{Die Bestimmung der Zeitfolge}
+
+Ein Haus kann man vom Dach bis zum Fundament oder in umgekehrter Richtung betrachten. Treibt ein Schiff den Strom hinab, so folgt bei dieser Fahrt seine Lage weiter stromabwärts auf seine Lage weiter stromaufwärts. Die Apprehension ist in beiden Fällen sukzessiv. Erklärungsbedürftig ist, warum eine Umkehrung der Reihenfolge im zweiten Fall die vorgestellte Begebenheit verändern würde.
+
+Der Beweis der zweiten Analogie in der B-Auflage greift auf die erste Analogie zurück (KrV~B232--233). Da die Zeit selbst nicht wahrgenommen werden kann, bedarf es zur Bestimmung der Veränderung eines Beharrlichen in der Erscheinung als Bezugspunkt. Die Beharrlichkeit des Realen in der Zeit ist das Schema der Substanz. Die Rekonstruktion erfasst die Beharrlichkeit (\qid{19}) und lässt die Erhaltung des Quantums der Substanz beiseite (KrV~A144/B183, A182--184/B224--227). Beide Zustände lassen sich nun demselben Substrat zuschreiben. Die entscheidende Prämisse der zweiten Analogie ist als \texttt{Time\allowbreak{}Links.\allowbreak{}order} festgehalten. Unter den allgemeinen Bedingungen objektiver Zeitbestimmung erfordert eine bestimmte Folge von Zuständen desselben Substrats im Vorausgehenden eine Bedingung, auf die der spätere Zustand nach einer Regel folgt (KrV~A193--195/B238--240). Damit ist das Zeitschema angegeben, durch das die Kausalität auf Veränderungen Anwendung findet (\qid{04}). Der Vergleich von Haus und Schiff macht den Unterschied in der Reihenfolge sichtbar. Der Schluss auf eine Regel beruht auf Kants Erklärung der Objektivität dieser Folge.
+
+Umgekehrt beweist die Möglichkeit, zwei Substanzen in beliebiger Reihenfolge aufzufassen, noch nicht ihr Zugleichsein. Die dritte Analogie führt als weitere Bedingung für die Beurteilung ihres Zugleichseins im Raum ihre unmittelbare oder mittelbare Wechselwirkung ein (KrV~A211--215/B256--262). Der Beweis hat damit eine eigene Ausgangsbedingung.
+
+Die Forderung der Vernunft nach Vollständigkeit leitet den Regress von jeder bedingten Erscheinung zu ihren Bedingungen an (\qid{05}, KrV~A307/B364, A508--509/B536--537). Sie erlaubt keinen Schluss auf eine erste Begebenheit, die vom Kausalgesetz ausgenommen wäre. Die Auflösung der dritten Antinomie unterscheidet die empirische Bestimmung einer Handlung von ihrem denkbaren intelligiblen Grund. Die Beschränkung der Zeitbestimmung auf Erscheinungen hebt den Widerstreit auf. Weder die Wirklichkeit noch die reale Möglichkeit der Freiheit ist damit erwiesen (KrV~A532--558/B560--586). Die Bejahung der Freiheit bedarf eines eigenen Grundes.
+
+\section{Autonomie und Gegenstand der reinen praktischen Vernunft}\label{sec:kpv}
+
+In der Vorrede zur zweiten \emph{Kritik} unterscheidet Kant zwei Arten von Bedingungen, die sich in praktischer Hinsicht ausweisen lassen. Die Freiheit ist Bedingung des moralischen Gesetzes selbst. Die Unsterblichkeit der Seele und das Dasein Gottes sind Bedingungen des notwendigen Gegenstands eines durch dieses Gesetz bereits bestimmten Willens (KpV, AA~5:4). Der Grund für die Annahme der Freiheit in praktischer Hinsicht ist demnach in der Art zu suchen, wie reine Vernunft unseren Willen bestimmt. Er muss sich vor jedem Urteil über die letzten Folgen des sittlichen Handelns angeben lassen.
+
+\subsection{Das Faktum der Vernunft und die allgemeine Gesetzgebung}
+
+Die beiden Aufgaben in den Paragraphen 5 und 6 der Analytik gehen jeweils von einer Voraussetzung aus. Kann einem Willen die bloße gesetzgebende Form zum Gesetz dienen, so muss er frei sein. Unter der umgekehrten Voraussetzung eines freien Willens gilt es zu ermitteln, was ihn notwendig bestimmen kann. Ein Gegenstand des Begehrens kann die Willkür durch die von ihm erwartete Lust bestimmen. Da diese nur aus Erfahrung zu erkennen ist, fehlte selbst der Einhelligkeit aller im Begehren die Notwendigkeit eines praktischen Gesetzes. Scheidet die empirische Materie als Bestimmungsgrund aus und bleibt der freie Wille gleichwohl durch ein Gesetz bestimmbar, so kann ihn allein die gesetzgebende Form notwendig bestimmen (KpV, AA~5:19--21, 27--29).
+
+Keiner der beiden Bedingungssätze verbürgt die eigene Voraussetzung. Das Bewusstsein des Grundgesetzes nennt Kant ein Faktum der Vernunft (KpV, AA~5:30--31). In der Rekonstruktion setzt P0 dieses Bewusstsein voraus. P1 besagt, dass sich darin die reine Vernunft als hinreichender Bestimmungsgrund des Willens erweist. P2 bringt den ersten Bedingungssatz zur Anwendung. Der so begründeten Annahme der Freiheit in praktischer Hinsicht (\qid{06}) liegt die Unterscheidung aus der Anmerkung zu AA~5:4 zugrunde. Freiheit ist die \emph{ratio essendi} des moralischen Gesetzes, dieses die \emph{ratio cognoscendi} der Freiheit. Allein der Erkenntnisgrund gibt hier die Schlussrichtung vor.
+
+Im Zusammenhang mit Paragraph 8 weist der Gedankengang des Paragraphen 6 die eigene Gesetzgebung der Vernunft als Freiheit im positiven Sinne aus. Die Autonomie des Willens verlangt, dass eine Maxime zugleich als Prinzip einer allgemeinen Gesetzgebung gelten könne (\qid{07}, KpV, AA~5:30, 33). Die \emph{Grundlegung} gewinnt den Begriff der Autonomie aus dem einer Kausalität, die unabhängig von der Bestimmung durch fremde Ursachen gleichwohl Gesetzen unterliegt (GMS, AA~4:446--447). Der formale Beweis lässt beide Begründungen zu. Beide setzen einen Begriff der Bestimmung des Willens durch Gesetze voraus, dessen Gehalt die bloße Einheit der Tätigkeit des Subjekts offenlässt.
+
+\subsection{Das höchste Gut, Religion und Recht}
+
+In der Dialektik gilt die Tugend als Bedingung der Würdigkeit, glücklich zu sein, und damit als oberstes Gut. Zum vollendeten Gut einer möglichen Welt gehört außerdem die der Tugend angemessene Glückseligkeit (KpV, AA~5:110). Dem Menschen, der bei allem Handeln Zwecke vor Augen hat, gebietet das moralische Gesetz nach Kant die Beförderung dieses Ganzen (\qid{11}). G1 hält die zusätzliche Voraussetzung fest. Das Gebot, sich das höchste Gut zum Endzweck zu machen, nennt Kant selbst einen synthetischen Satz. Er fügt den Pflichten eine Folge hinzu, von der ihre Verbindlichkeit unabhängig ist (RGV, AA~6:5--7, besonders die auf 6:6 beginnende Anmerkung).
+
+Ein weiterer Schluss findet sich in einer Parenthese auf AA~5:125. Wo Kant das Gebot formuliert, nach Kräften das höchste Gut zu befördern, fügt er in Klammern hinzu, dass dieses Gut selbst möglich sein müsse. Man könnte auf jeder Stufe zur Verwirklichung eines Zwecks beitragen, ohne dass das vollendete Ganze je erreichbar wäre. Ein Schluss vom Sollen auf das Können beträfe unmittelbar die Handlung der Beförderung. G2 erstreckt die praktische Voraussetzung der Möglichkeit auf deren Gegenstand. Den Grund für diesen stärkeren Schluss gibt Kant in der Antinomie der praktischen Vernunft an. Wäre eine notwendige Verknüpfung von Tugend und Glückseligkeit unmöglich, so wäre auch das Gesetz falsch, das die Beförderung des höchsten Guts gebietet. Entscheidend ist dafür die Untrennbarkeit des Gesetzes von seinem notwendigen Gegenstand (KpV, AA~5:113--115).
+
+Aus den beiden Bedingungen dieses Gegenstands ergeben sich verschiedene Begründungen der Postulate (\qid{12}). Der unendliche Fortschritt zur völligen Übereinstimmung des Willens mit dem Gesetz setzt den Fortbestand derselben Person voraus. Um eine der Tugend angemessene Verteilung der Glückseligkeit denken zu können, nimmt Kant einen mit Verstand und Willen ausgestatteten Urheber der Natur an (KpV, AA~5:122--126). In die Herleitung von \qid{21} geht allein der zweite Gedankengang ein. Nach G8 ermöglicht das Postulat des Daseins Gottes, diejenigen Pflichten als göttliche Gebote zu erkennen, deren Verbindlichkeit bereits auf Autonomie beruht (KpV, AA~5:129).
+
+Wie viel vom Gegenstand der Gesetzgebung abhängt, zeigen zwei weitere Überlegungen. In der \emph{Grundlegung} postuliert Kant ausdrücklich, dass jedes andere vernünftige Wesen sein Dasein aus demselben Vernunftgrund wie ich als Zweck an sich vorstellt (GMS, AA~4:428--429). Dass jeder sich selbst als Zweck ansieht, wäre damit vereinbar, dass jeder nur sich selbst als Zweck ansieht. H2 setzt die Geltung desselben Grundes für jeden Gesetzgeber im Verhältnis zu jedem anderen voraus. Mit H3 folgt daraus, dass ich die Menschheit in der Person eines anderen jederzeit zugleich als Zweck behandeln muss (\qid{08}).
+
+Die \emph{Rechtslehre} untersucht das äußere Verhältnis, in dem die Willkür des einen mit der des anderen nach einem allgemeinen Gesetz zusammen bestehen kann. Zwang ist rechtmäßig, sofern er ein Hindernis dieser Freiheit verhindert (\qid{09}). Bei unvermeidlichem Verkehr miteinander begründet das Fehlen eines öffentlichen Richters, der verbindlich entscheiden kann, die Pflicht, gemeinsam in einen bürgerlichen Zustand einzutreten (\qid{10}, MS, AA~6:230--231, 307, 312). Diese beiden Argumente setzen keines der beiden Postulate aus \qid{12} voraus. Sie bestimmen das Verhältnis der Handelnden zueinander. Offen bleibt, wie sich die Natur so denken lässt, dass die durch Freiheitsgesetze aufgegebenen Zwecke in ihr verwirklicht werden können.
+
+\section{Die Heautonomie der Urteilskraft und der Übergang von der Natur zur Freiheit}\label{sec:ku}
+
+Der Zweck, den das Gesetz der Freiheit aufgibt, soll in der Sinnenwelt verwirklicht werden. Daraus ergibt sich eine Anforderung an unser Denken der Natur. Sie lässt offen, wie ein Prinzip zur Beurteilung der Natur für die Freiheit von Belang sein kann. Kant verschärft die Schwierigkeit in der Einleitung zur dritten \emph{Kritik}. Die Urteilskraft setzt die Bedingung der Möglichkeit des Endzwecks in der Natur \emph{ohne Rücksicht auf das Praktische} voraus (KU, AA~5:196). Der Grund ihres Prinzips muss sich also unabhängig von der praktischen Forderung angeben lassen, ehe sich die Rolle dieses Prinzips beim Übergang erklären lässt.
+
+\subsection{Die Spezifikation der allgemeinen Naturgesetze}
+
+Die zweite Analogie verlangt, dass jede Veränderung einer Regel der kausalen Folge untersteht. Sie lässt unbestimmt, wie viele Arten von Kausalität wir zur Erklärung der beobachteten Wirkungen annehmen müssen. Kant erwägt den Fall, dass die Gesetze dieser Wirkungen so verschieden wären, dass ein Prinzip, das eine Art von Erscheinungen erklärt, zum Verständnis einer anderen nichts beitrüge (KU, AA~5:185). Dabei könnte jedes Ereignis durch ein Gesetz vollständig bestimmt sein. Was sich unserem Verständnis entzöge, wäre die Ordnung der Gesetze selbst.
+
+Ist allein das Besondere gegeben, so muss die reflektierende Urteilskraft das Allgemeine suchen, unter das es fällt (KU, AA~5:179--180). In einer Untersuchung $\ell$ über empirische Gesetze heißt dies, höhere Prinzipien zu suchen, unter die sich verschiedene Gesetze gemeinsam bringen lassen (J1). Wer diese Suche unternimmt, muss voraussetzen, dass die Natur bei der Spezifikation ihrer allgemeinen Gesetze eine unserem Verstand zugängliche Ordnung zulässt (J2). Der Schluss in \qid{13} betrifft diese Voraussetzung des Forschenden. Eine gelungene Einteilung kann die Erwartung einer Ordnung bestätigen. Schon die Suche nach einem Einteilungsgrund nimmt sie in Anspruch. Kant nennt diese Gesetzgebung \emph{Heautonomie}, weil die Urteilskraft ihrer eigenen Reflexion das Gesetz gibt. Welche besonderen Gesetze die Natur aufweist, bleibt zu entdecken (KU, AA~5:185--186).
+
+An den weiteren Verwendungen des Begriffs der Zweckmäßigkeit zeigt sich die Reichweite dieses Schlusses. Beim reinen Geschmacksurteil berechtigt die allgemeine Mitteilbarkeit der Erkenntnis dazu, eine allen gemeinsame Stimmung der Erkenntniskräfte vorauszusetzen. Wer für ein einzelnes Urteil allgemeine Beistimmung beansprucht, muss überdies den Fall richtig unter die gemeinsamen subjektiven Bedingungen der Beurteilung subsumiert haben (\qid{14}, KU, AA~5:238--239, 290--291). Die Formalisierung nimmt die richtige Subsumtion in die Deutung des reinen Falls auf und prüft sie nicht gesondert. Bei der schönen Kunst geht es um den Ursprung einer Regel der Hervorbringung. Da kein durch Begriffe angebbares Verfahren die Schönheit des Werks verbürgt, verlegt Kant den Ursprung der Regel in die Naturgabe des Künstlers, das Genie (\qid{20}, KU, AA~5:306--308). Der Organismus stellt die Urteilskraft vor eine andere Schwierigkeit. In einer Uhr bewegt ein Rad das andere, ohne es hervorzubringen. Im Organismus hängen die Teile ihrer Form nach vom Ganzen ab und bringen einander wechselseitig hervor. Die zweite Bedingung gibt den Ausschlag für die Beurteilung des Produkts als Naturzweck (\qid{15}, KU, AA~5:373--376). Keines dieser drei Argumente geht in den Beweis des Übergangs ein. Das Urteil, ein Lebewesen sei ein Naturzweck, ließe immer noch offen, ob die Natur die Verwirklichung eines Zwecks zulässt, den ein frei Handelnder verwirklichen soll.
+
+\subsection{Bestimmbarkeit und praktische Bestimmung}
+
+In Abschnitt IX der Einleitung schreibt Kant, die Vernunft gebe \emph{eben demselben} Substrat die Bestimmung, dem die Urteilskraft Bestimmbarkeit verschafft (KU, AA~5:196). Die Tragweite des Rückverweises zeigt sich, wenn man die beiden Aussagen trennt. Es könnte etwas durch das intellektuelle Vermögen Bestimmbares und etwas durch die Vernunft praktisch Bestimmtes geben, ohne dass beide Beschreibungen auf dasselbe zuträfen. Die Rekonstruktion hält den Bezug innerhalb einer gegebenen Untersuchung fest, indem sie durchgängig $b=\mathrm{base}(\ell)$ verwendet.
+
+Das praktische Argument entnimmt \qid{07} allein die Forderung allgemeiner Gesetzgebung. Es sei $\mathrm{Aim}(e)$ die Voraussetzung, dass das Gesetz der Freiheit $e$ als Zweck aufgibt. Zusammen mit der Forderung allgemeiner Gesetzgebung ergibt sich daraus nach M1 die Pflicht, $e$ zu verwirklichen. Nach M2 müssen wir die Gesetzmäßigkeit der Natur als mit seiner Verwirklichung vereinbar denken können (KU, AA~5:175--176). Auf theoretischer Seite lässt der Verstand $b$ unbestimmt. Diese Einschränkung geht als eigene Prämisse \texttt{limit} in den Beweis ein. Zusammen mit der in \qid{13} gewonnenen Voraussetzung ergibt sie nach \texttt{open\allowbreak{}To} die Bestimmbarkeit von $b$. Die Prämisse \texttt{same} erlaubt es, aus dieser Bestimmbarkeit und der praktischen Forderung der Vereinbarkeit zu schließen, dass die Vernunft $b$ in Bezug auf $e$ praktisch bestimmt. Aus Bestimmbarkeit und praktischer Bestimmung desselben Substrats folgt schließlich nach \texttt{link} die Möglichkeit des Übergangs (\qid{16}).
+\[
+  \forall \ell\,\forall e\,\bigl[(R(\ell)\land \mathrm{Aim}(e))
+      \to \mathrm{Pass}(\ell,e)\bigr].
+\]
+
+Der Bezug bleibt innerhalb jeder einzelnen Reflexion $R(\ell)$ fest. Ob sich alle Untersuchungen auf ein numerisch identisches Substrat beziehen, entscheidet der Beweis nicht. Eine weitere Unterscheidung betrifft die Konklusion selbst. $\mathrm{Pass}(\ell,e)$ drückt die Möglichkeit aus, von einer Denkungsart zur anderen überzugehen. Damit ist kein Zustand angegeben, in dem die Anforderungen des Erkennens, Handelns und Reflektierens gemeinsam erfüllt wären. Ein Prinzip, das einen solchen Zustand sichern soll, bedarf einer zusätzlichen Begründung.
+
+\section{Ein gemeinsames Prinzip der Tätigkeit}\label{sec:model}
+\subsection{Direkte Ableitung und Fortsetzungsprinzip}
+\(\Gamma_T,\Gamma_P,\Gamma_S,\Gamma_J\) bezeichnen die Prämissen der theoretischen und der praktischen Argumente, der Ergänzungen zu Menschheit und Recht und der Argumente zur Urteilskraft. Ihre Konjunktion heiße \(\Gamma\), die Konjunktion der einundzwanzig Sätze \(Q\). Die direkte Ableitung ergibt
+\begin{equation}\label{eq:direct}
+  \Gamma_T,\Gamma_P,\Gamma_S,\Gamma_J\ \vdash\ Q
+  \qquad Q=\bigwedge_{i=1}^{21} Q_i .
+\end{equation}
+Der Beweis von \qid{16} verwendet \qid{07} und \qid{13} zusammen mit den Übergangsprämissen. Er greift nicht auf \qid{12} zurück. Für Bowmans Deutung hat dieser Befund eine begrenzte, aber genaue Bedeutung. Die Übereinstimmung beider Ideen eines Natururhebers könnte eine Prämisse wie \texttt{same} begründen. Hier geht diese Prämisse selbständig in den Beweis ein. Damit ist die Stelle bestimmt, an der das theologische Argument ansetzen könnte. Ob Kant letztlich darauf verzichten kann, bleibt offen.
+
+Die zweite Rekonstruktion setzt bei einer Gemeinsamkeit der drei Argumente an. Das Subjekt muss eine weitere Vorstellung in die bereits erreichte Einheit aufnehmen können. Ein von einer Triebfeder abhängiger Grundsatz der Wahl verliert mit deren Wegfall seinen Anspruch auf unbedingte Geltung. Ein Prinzip der Suche nach empirischen Gesetzen muss auch bei der Revision einzelner Einteilungen anwendbar bleiben. Was jeweils bewahrt werden muss, ist verschieden. Um den Beitrag der bloßen Form der Bewahrung zu bestimmen, sei \(G\) ein nichtleerer Typ zulässiger Zustände der Beurteilung, \(I\) der Typ der Anforderungen. \(C(g,i)\) besage, dass der Zustand \(g\) die Anforderung \(i\) erfüllt. Das Fortsetzungsprinzip lautet
+\begin{equation}\label{eq:ext}
+ U_+(C)\ \equiv\ \forall g\,\forall i\,\exists h\,
+ \bigl[C(h,i)\land\forall j\,(C(g,j)\to C(h,j))\bigr].
+\end{equation}
+Der Folgezustand darf vom Ausgangszustand und von der neuen Anforderung abhängen. Die Formel enthält kein Kriterium für die Zugehörigkeit zu \(I\). Weder die Pflicht, sich einen Zweck zu setzen, noch die Möglichkeit, die Natur als vereinbar mit dessen Verwirklichung zu denken, lässt sich durch bloße Einsetzung gewinnen.
+
+\begin{prop}[Darstellung durch Operationen]\label{prop:repr}
+\(U_+(C)\) gilt genau dann, wenn es Operationen \(u_i:G\to G\) gibt, für die bei allen \(g,i,j\) gilt
+\begin{equation}\label{eq:repr}
+ \begin{aligned}
+ C(g,i)&\ \longleftrightarrow\ u_i(g)=g,\\
+ u_i(u_i(g))&=u_i(g),\\
+ u_j(g)=g&\ \Longrightarrow\ u_j(u_i(g))=u_i(g).
+ \end{aligned}
+\end{equation}
+\end{prop}
+\begin{proof}
+Gilt \(C(g,i)\) bereits, so setze man \(u_i(g)=g\). Andernfalls wähle man ein \(h\) gemäß \eqref{eq:ext}. Da \(h\) die Anforderung \(i\) erfüllt, ist \(h\ne g\). Die Fixpunkte von \(u_i\) sind folglich genau die Zustände, die \(i\) erfüllen. Das Ergebnis ist ein solcher Fixpunkt, und jedes zuvor erfüllte \(j\) bleibt erfüllt. Für die Wahl der ganzen Familie wird das klassische Auswahlaxiom verwendet. Umgekehrt genügt wegen der Idempotenz und Erhaltung \(h=u_i(g)\) der Formel~\eqref{eq:ext} (\texttt{Origin.\allowbreak{}realization}).
+\end{proof}
+Entscheidend ist der Existenzquantor über die Operationen. Ein vorgegebenes Verfahren kann einen früheren Fixpunkt zerstören, obwohl ein anderes Verfahren \(C\) unter Wahrung dieses Fixpunkts realisiert. Auch eine unendliche Vollendung folgt nicht. Auf den natürlichen Zahlen gestattet \(C(g,i)\) mit der Bedeutung \(i\leq g\) die Fortsetzung durch \(\max(g,i)\), obwohl keine natürliche Zahl jede Anforderung erfüllt.
+
+\subsection{Gemeinsame Erfüllung endlich vieler Anforderungen}
+Für vorgegebene Operationen \(u\) und einen Anfangszustand gelte \(C_u(g,i)\) genau dann, wenn \(u_i(g)=g\). Für einen Inhalt \(x\) und eine Untersuchung \(\ell\) bestehe \(L=L(x,\ell)\) aus einer nichtleeren endlichen Liste von Vorstellungsindizes, zwei Anforderungen an die Reflexion und zwei an die praktische Bestimmung. \(\operatorname{Loc}_L(C_u)\) bezeichne die Einschränkung von \eqref{eq:ext} auf \(i\) und \(j\) aus \(L\). Der Folgezustand bleibt existenziell quantifiziert. Es ist also nicht gefordert, dass die vorgegebene Operation \(u_i\) selbst ihn hervorbringt.
+
+Die in \texttt{Kant\allowbreak{}Tree.\allowbreak{}Context} zusammengefassten Deutungsprämissen heißen \(\Delta\). Bei gegebener Einheit in einer Anschauung berechtigt ein gemeinsamer Fixpunkt der Vorstellungsoperationen dazu, das Mannigfaltige der Einheit der Apperzeption zu unterstellen. Die beiden praktischen Prüfungen schließen die Abhängigkeit von der Materie und einem fremden Gebot aus. Nach der angenommenen erschöpfenden Einteilung bleibt die gesetzgebende Form, die zusammen mit der Freiheit auf Autonomie schließen lässt. Die Prüfungen der Reflexion schließen aus, dass die Regel einer bereits abgeschlossenen Untersuchung entlehnt oder der Natur ein bestimmtes Gesetz vorgeschrieben wird. Die verbleibenden Möglichkeiten ergeben eine Regel der Urteilskraft für ihren eigenen Gebrauch. Die Voraussetzungen der Zeitbestimmung, der Freiheit, des Übergangs und der weiteren Beweise bleiben erhalten, insbesondere das Faktum der Vernunft.
+
+\(\Sigma(x,\ell,e)\) steht für \texttt{Shared\allowbreak{}Pass}. Gefordert wird ein Zustand \(y\), der sämtliche Anforderungen aus \(L\) erfüllt und in dem die gesetzgebende Form sowie die beiden positiven Bedingungen der Reflexion vorliegen. Die übrigen Konjunkte betreffen Apperzeption, Urteilsfunktion und zugehörige Kategorie, Autonomie, allgemeine Gesetzgebung, die Voraussetzung der Zweckmäßigkeit, die drei Aussagen über \(b\) und den Übergang hinsichtlich des Zwecks \(e\). Sie beziehen sich weiterhin auf das ursprüngliche Subjekt und die Untersuchung. Insbesondere gehören der Zustand \(y\) und das übersinnliche Substrat \(b\) verschiedenen Typen an.
+
+\begin{prop}[Vorgegebene Deutung]\label{prop:loc}
+Unter den Voraussetzungen \(\Delta\), \(E(x)\), \(R(\ell)\) und \(\mathrm{Aim}(e)\) gilt
+\begin{equation}\label{eq:local}
+ \operatorname{Loc}_L(C_u)\ \longleftrightarrow\
+ \bigl(\exists y\,\forall i\in L\quad u_i(y)=y\bigr)
+ \ \longleftrightarrow\ \Sigma(x,\ell,e).
+\end{equation}
+\end{prop}
+\begin{proof}
+Vom Anfangszustand aus setze man entlang der Liste fort. Durch Induktion über die Länge des bearbeiteten Anfangsstücks bleiben alle seine Anforderungen erfüllt, weil jede zu \(L\) gehört. Umgekehrt liefert ein gemeinsamer Zeuge zu jedem Zustand und jedem Glied von \(L\) einen Folgezustand. Das ergibt die erste Äquivalenz. Für die zweite wende man die drei Deutungen in \(\Delta\) auf eben diesen Zeugen an. Die praktischen und reflexiven Schlüsse liefern mit den Übergangsprämissen aus Abschnitt~\ref{sec:ku} die übrigen Konjunkte. Für die Rückrichtung genügt die Projektion auf den Zeugen (\texttt{Article.\allowbreak{}local\allowbreak{}Iff\allowbreak{}Shared\allowbreak{}Pass}).
+\end{proof}
+Für eine festgelegte endliche Untersuchung hat die lokale Fortsetzbarkeit somit genau den existenziellen Gehalt der gemeinsamen Erfüllbarkeit, die sie erklären soll. Ein Erhaltungsbeweis für unabhängig begründete Operationen würde darüber hinaus zeigen, wie der Zeuge zustande kommt. Die bloße Existenz jeweils eines geeigneten Folgezustands lässt das offen.
+
+\subsection{Reichweite der Ableitung aus einem gemeinsamen Prinzip}
+Beide Ergebnisse lassen sich zu einer bedingten Ableitung verbinden. \(\mathcal R(C)\) bezeichne die in \texttt{Reading} angegebenen Deutungsbedingungen. Sie sind vor der Wahl von Operationen unmittelbar für \(C\) formuliert. So verknüpfen sie die gemeinsame Erfüllung der Vorstellungsanforderungen zunächst mit der Einheit und diese mit der Synthesis. Für ein in einer Anschauung vereinigtes Mannigfaltiges setzen sie eine solche Synthesis als hinreichend für die Zuordnung zur Apperzeption an. Diese Verbindungen mit den kantischen Begriffen lassen sich daher einzeln beurteilen.
+
+Es bezeichne \(H(x,\ell,e)\) die drei Fallvoraussetzungen aus Satz~\ref{prop:loc}, \(T_3\) die dritte Analogie und \(\mathcal D(u,C)\) die drei Bedingungen von \eqref{eq:repr}. Bei gegebenem Anfangszustand ergibt \texttt{Origin.\allowbreak{}from\allowbreak{}Original} den Schluss
+\begin{equation}\label{eq:positive}
+\begin{aligned}
+ U_+(C),\,\mathcal R(C)\ \vdash\ & Q\land T_3\land\exists u\,\bigl[\mathcal D(u,C)\\
+ &{}\land\forall x,\ell,e\,\bigl(H(x,\ell,e)\to\Sigma_u(x,\ell,e)\bigr)\bigr].
+\end{aligned}
+\end{equation}
+Satz~\ref{prop:repr} liefert eine Familie von Operationen. Die Fixpunktäquivalenz überführt die Deutungsbedingungen in \(\Delta\) für diese Familie. Die Erhaltung sichert sowohl die getrennten Durchläufe, aus denen \(Q\) und \(T_3\) folgen, als auch einen gemeinsamen Fixpunkt für jede endliche Liste. Aus diesem ergibt sich nach Satz~\ref{prop:loc} die gemeinsame Erfüllung. Die Operationen werden ein für alle Mal gewählt. Der Zeuge für \(\Sigma_u\) darf dagegen von Fall zu Fall wechseln. In dieser Quantorenfolge lässt sich genau angeben, wie ein Prinzip in allen drei Argumenten wirksam sein kann, ohne den Gehalt ihrer Prämissen zu liefern.
+
+\section{Zwei Gegenmodelle und eine Erweiterung}\label{sec:sep}
+Die Trennung der ursprünglichen Deutung von ihrer Erweiterung um Tätigkeiten erlaubt es, drei Behauptungen einzeln zu prüfen. Die erste betrifft die Folgerungen aus der bloßen Form der Fortsetzung. Die zweite betrifft die Rückgewinnung eines gemeinsamen Zustands bei vorgegebenen Operationen. Die dritte lässt die Wahl der Operationen und ihrer Deutung frei.
+
+\begin{prop}[Fortsetzung ohne Deutungsprämissen]\label{prop:bare}
+Es gibt ein Modell, in dem \(U_+(C)\) gilt und jeder der Sätze \qid{01} bis \qid{21} falsch ist.
+\end{prop}
+\begin{proof}
+Man wähle sechs boolesche Koordinaten, je zwei für jede der drei Gruppen. Jede Operation setzt die ihr zugeordnete Koordinate auf eins und lässt die übrigen unverändert. Die Fixpunktdeutung erfüllt die Bedingungen von Satz~\ref{prop:repr}. Unabhängig davon setze man die einschlägigen Antezedenzien wahr, darunter das Vorliegen eines Erfahrungsgegenstands, einer Veränderung, einer Reflexion und eines gebotenen Zwecks. Die entsprechenden Zielprädikate sowie Freiheit und Autonomie seien falsch. So fällt etwa ein Erfahrungsgegenstand unter keine Kategorie und der Reflexion fehlt die Voraussetzung der Zweckmäßigkeit. Die Belegung \texttt{Cuts.\allowbreak{}empty\allowbreak{}Interpretation} falsifiziert jeden einzelnen Satz (\texttt{Article.\allowbreak{}extension\allowbreak{}Without\allowbreak{}Targets}).
+\end{proof}
+Dieses Modell lässt die Prämissen, die das Erfülltsein mit dem philosophischen Vokabular verbinden, absichtlich weg. Es zeigt, weshalb sie anzugeben sind, ohne ihre Wahrheit zu prüfen. Das zweite Modell behält diese Verbindungen bei und prüft, was sich aus der gesonderten Erfüllung der drei Gruppen für einen gemeinsamen Zustand ergibt.
+
+\begin{prop}[Getrennte Erfüllung]\label{prop:sep}
+Es gibt ein System, das \(\Delta\), \(Q\), die dritte Analogie und die drei Fallvoraussetzungen aus Satz~\ref{prop:loc} erfüllt. Jede Gruppe für sich führt zum Erfolg, doch \(\Sigma(x,\ell,e)\) ist falsch.
+\end{prop}
+\begin{proof}
+Sei \(G=\{0,1\}\) mit Anfangszustand \(0\). Die beiden Vorstellungsoperationen liefern stets \(0\), die beiden praktischen Operationen stets \(1\). Die zwei Operationen der Reflexion sind Identitäten. Gesondert ausgeführt erfüllt jede Gruppe am Ende alle ihre Anforderungen. Die gesetzgebende Form liegt bei \(1\) vor, die positiven Bedingungen der Reflexion bei beiden Zuständen. Die übrigen Prämissen sind durch \texttt{Alternatives.\allowbreak{}sep\allowbreak{}Context} belegt. Die getrennten Durchläufe ergeben \(Q\) einschließlich \qid{16}. Ein gemeinsamer Fixpunkt müsste zugleich \(0\) und \(1\) sein (\texttt{Alternatives.\allowbreak{}genuine\allowbreak{}Separation}).
+\end{proof}
+Der Fehlschluss besteht in der Vertauschung der Quantoren. Bezeichnet \(B_k(y)\) die Erfüllung der Gruppe \(k\) im Zustand \(y\), so gilt \(\forall k\,\exists y\,B_k(y)\), aber nicht \(\exists y\,\forall k\,B_k(y)\). Auch die Aussage, dass sich Untersuchung und moralischer Zweck auf dasselbe Substrat beziehen, besteht in diesem Gegenmodell fort. Was scheitert, ist die stärkere Forderung, dass die vorgegebenen Operationen ein gemeinsames Ergebnis bewahren.
+
+\begin{prop}[Frei wählbare Erweiterung]\label{prop:exp}
+Jede Deutung, die \(\Gamma\) erfüllt, lässt sich unter Beibehaltung der ursprünglichen Deutung um einen einelementigen Zustandstyp erweitern, sodass \(U_+\) und die Deutungsprämissen von \texttt{Reading} gelten.
+\end{prop}
+\begin{proof}
+Man setze \(G=\{*\}\) und \(C(*,i)\) für jedes \(i\) wahr. Jeder Inhalt erhält genau den Vorstellungsindex \(0\). Einheit und Synthesis des Hilfsvokabulars werden durch die Apperzeption selbst gedeutet. A2 liefert dann die benötigte Implikation. Materielle und fremde Gründe, Entlehnung und Vorschrift seien falsch, gesetzgebende Form, eigene Regelgebung und Beschränkung auf den eigenen Gebrauch wahr. Für die praktische Deutung verwende man den direkten Beweis der Autonomie, für die reflexive J2. Alle weiteren Prämissen stammen aus \(\Gamma\) (\texttt{Article.\allowbreak{}singleton\allowbreak{}Expansion}).
+\end{proof}
+Die Konstruktion lässt absichtlich offen, wie die Synthesis vor sich geht. Sie deutet das neue Vokabular mithilfe des Ergebnisses der praktischen Argumentation. Wollte man aus der Erweiterung auf einen unabhängigen Grund der Autonomie zurückschließen, so wäre der Schluss zirkulär. In Verbindung mit \texttt{Origin.\allowbreak{}from\allowbreak{}Original} ergibt sich eine Erweiterung, in der für jeden einschlägigen Fall ein gemeinsamer Zustand existiert. Satz~\ref{prop:sep} bleibt davon unberührt. Dort werden die Operationen vor der Prüfung der gemeinsamen Erfüllbarkeit festgelegt.
+
+Auch die endlichen Modelle in \texttt{Cuts} veranschaulichen den Unterschied. Man behalte die drei Koordinatenpaare bei und lasse die zweite Operation eines ausgewählten Paars die erste Markierung löschen. In dieser Modellfamilie sinkt die Zahl der wahren Sätze von einundzwanzig auf achtzehn, wenn die Erhaltung im theoretischen Paar entfällt, auf fünfzehn beim praktischen und auf neunzehn beim reflexiven Paar. Entfällt die Erhaltung im praktischen und im reflexiven Paar zugleich, so bleiben vierzehn Sätze übrig, da der Übergang von beiden abhängt. Die Zahlen kennzeichnen die gewählten Deutungen. Sie schließen andere Beweise derselben Sätze nicht aus.
+
+\section{Folgerungen für die Einheit der drei Kritiken}\label{sec:end}
+Der Rückverweis auf dasselbe Substrat in AA~5:196 verlangt, beim Übergang von der Bestimmbarkeit zur praktischen Bestimmung den Bezug festzuhalten. Ein Zustand der Untersuchung kommt in dieser Identitätsaussage nicht vor. Das zweite Gegenmodell wahrt die Identität und zeigt, an welcher Stelle eine zusätzliche Forderung an die Tätigkeit des Subjekts eingreifen müsste. Wer den Übergang aus einer einzigen Tätigkeit erklären will, muss begründen, weshalb die Operationen, die ein Mannigfaltiges bewahren, zugleich einen zureichenden Bestimmungsgrund des Willens und eine berechtigte Regel der Reflexion erhalten.
+
+Die einelementige Erweiterung zeigt die Schwierigkeit der umgekehrten Richtung. Lässt man jede Deutung der Operationen zu, so kann man die Einheit nach Abschluss der philosophischen Argumentation nachträglich herstellen. Die drei Kritiken selbst geben Anhaltspunkte, wie sich diese Beliebigkeit einschränken lässt. Die Abfolge bei der Betrachtung des Hauses darf wechseln, während der vorgestellte Gegenstand derselbe bleibt. Hängt ein Grund von der erwarteten Lust an einer Handlung ab, so scheidet er als Grund einer unbedingten Pflicht aus. Die Revision einer Einteilung lässt die Voraussetzung bestehen, dass die Natur einer systematischen Untersuchung zugänglich ist. Was sich ändern darf und was bei der Änderung erhalten bleiben muss, unterscheidet sich in den drei Fällen.
+
+Das Fortsetzungsprinzip gibt eine genaue Bedingung dafür an, unabhängig gedeutete Anforderungen zu vereinigen. Den Unterschied zwischen objektiver Gültigkeit, praktischer Verbindlichkeit und einer Maxime der Reflexion erzeugt es nicht. Hier behält Kants Architektonik ihre Erklärungskraft. Das Verhältnis jedes Teils zum Zweck des Ganzen erklärt, weshalb der Zusammenhang der beiden Gesetzgebungen eine Kritik der Urteilskraft erfordert. Eine Ableitung aus einem Prinzip der Tätigkeit müsste darüber hinaus erklären, weshalb an diesen Stellen gerade diese verschiedenen Geltungsweisen erforderlich sind.
+
+\clearpage
+\appendix
+\section{Die einundzwanzig Sätze}\label{app:claims}
+\begingroup\small
+\noindent Bei festem Subjekt sind freie Individuenvariablen über dem jeweiligen Typ allquantifiziert. Die letzte Spalte nennt das Theorem im Namensraum \texttt{Critiques}. Gleiche Namen verweisen auf denselben Konjunktionsbeweis.\par
+\medskip
+\begingroup
+\fontsize{9.6}{13.2}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.31}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Nr. & Satz & Formel & Lean 4\\
+\midrule
+\hypertarget{q01}{Q01} & Erkenntnisbedingungen & \(\mathrm{Know}(x)\to \mathrm{Think}(x)\land E(x)\land \mathrm{Time}(x)\) & \texttt{aesthetic}\\
+\hypertarget{q02}{Q02} & Äußere Erscheinungen & \(\mathrm{Out}(x)\to \mathrm{Time}(x)\land \mathrm{Sp}(x)\) & \texttt{aesthetic}\\
+\hypertarget{q17}{Q17} & Idealität von Raum und Zeit & \(\mathrm{ST}(z)\to \mathrm{Limit}(z)\) & \texttt{aesthetic}\\
+\hypertarget{q03}{Q03} & Geltung der Kategorien & \(E(x)\to\exists c\,K(c,x)\) & \texttt{category}\\
+\hypertarget{q18}{Q18} & Geltung a priori & \(\mathrm{Need}(p)\to \mathrm{Valid}(p)\) & \texttt{objective\allowbreak{}Validity}\\
+\hypertarget{q19}{Q19} & Beharrlichkeit & \(\mathrm{Ch}(x)\to \mathrm{Sub}(x)\) & \texttt{persistence}\\
+\hypertarget{q04}{Q04} & Kausalität und Zeitfolge & \(\mathrm{Ch}(x)\to \mathrm{Caus}(x)\) & \texttt{succession}\\
+\hypertarget{q05}{Q05} & Bedingungsregress & \(\mathrm{Cond}(b)\to \mathrm{Next}(b)\) & \texttt{regress}\\
+\midrule
+\hypertarget{q06}{Q06} & Realität der Freiheit & \(\mathrm{Free}\) & \texttt{freedom}\\
+\hypertarget{q07}{Q07} & Autonomie & \(\mathrm{Aut}\land \mathrm{Test}\) & \texttt{autonomy\allowbreak{}Kp\allowbreak{}V}\\
+\hypertarget{q11}{Q11} & Das höchste Gut & \(\mathrm{Fin}\to \mathrm{Duty}\) & \texttt{highest\allowbreak{}Good}\\
+\hypertarget{q12}{Q12} & Beide Postulate & \(\mathrm{Fin}\to \mathrm{Imm}\land \mathrm{God}\) & \texttt{postulates}\\
+\hypertarget{q21}{Q21} & Göttliche Gebote & \(\mathrm{Fin}\to \mathrm{Divine}\) & \texttt{religion}\\
+\midrule
+\hypertarget{q08}{Q08} & Menschheit als Zweck & \(\mathrm{Other}(y)\to \mathrm{Respect}(y)\) & \texttt{humanity}\\
+\hypertarget{q09}{Q09} & Recht und Zwang & \(\mathrm{Resist}(a)\to \mathrm{Right}(a)\) & \texttt{right}\\
+\hypertarget{q10}{Q10} & Bürgerlicher Zustand & \(\mathrm{Priv}(v)\to \mathrm{Civil}(v)\) & \texttt{right}\\
+\midrule
+\hypertarget{q13}{Q13} & Formale Zweckmäßigkeit & \(R(\ell)\to Z(\ell)\) & \texttt{purposiveness}\\
+\hypertarget{q14}{Q14} & Geschmacksurteile & \(\mathrm{Taste}(t)\land \mathrm{Comm}\to \mathrm{Claim}(t)\) & \texttt{taste}\\
+\hypertarget{q20}{Q20} & Genie und Kunst & \(\mathrm{Art}(h)\to \mathrm{Genius}(h)\) & \texttt{genius}\\
+\hypertarget{q15}{Q15} & Naturzwecke & \(\mathrm{Org}(o)\to \mathrm{End}(o)\) & \texttt{natural\allowbreak{}End}\\
+\hypertarget{q16}{Q16} & Natur und Freiheit & \(R(\ell)\land \mathrm{Aim}(e)\to \mathrm{Pass}(\ell,e)\) & \texttt{transition}\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\medskip
+\noindent \(\mathrm{ST}\) steht für die menschliche Anschauungsform, \(\mathrm{Limit}\) für ihre Einschränkung auf Erscheinungen, \(\mathrm{Next}\) für das Gebot des weiteren Regresses und \(\mathrm{Resist}\) für die Abwehr eines Unrechts. \(\mathrm{Fin}\) bezeichnet die Voraussetzung über endliche, nach Zwecken handelnde Subjekte. \(\mathrm{Imm}\) und \(\mathrm{God}\) stehen für praktische Postulate, \(\mathrm{Comm}\) für die allgemeine Mitteilbarkeit der Erkenntnis. Der andere Beweis von \qid{07} aus der GMS heißt \texttt{autonomy}, der Beweis der dritten Analogie \texttt{simultaneity}.
+\par\endgroup
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Literatur}
+\section*{Literatur}
+\begingroup\small
+\subsection*{Quellentexte}
+\noindent Die \emph{Kritik der reinen Vernunft} wird nach der ersten (A, 1781) und zweiten (B, 1787) Auflage zitiert. Die übrigen Nachweise folgen Band und Seite der Akademie-Ausgabe (AA).
+
+\medskip
+\entry{Kant, Immanuel. 1900--. \emph{Gesammelte Schriften}. Herausgegeben von der Königlich Preußischen Akademie der Wissenschaften und ihren Nachfolgern. Berlin. \href{https://www.korpora.org/Kant/}{\emph{Bonner Kant-Korpus}}.}
+\begingroup\small
+\work{KrV}{Kritik der reinen Vernunft}%
+\work{GMS}{Grundlegung zur Metaphysik der Sitten}%
+\work{KpV}{Kritik der praktischen Vernunft}%
+\work{KU}{Kritik der Urteilskraft}%
+\work{RGV}{Die Religion innerhalb der Grenzen der bloßen Vernunft}%
+\work{MS}{Die Metaphysik der Sitten}
+\endgroup
+\subsection*{Forschungsliteratur}
+\entry{Bowman, Caroline. 2021. \href{https://www.carolinebowman.org/wp-content/uploads/2022/07/Purposiveness-the-Idea-of-God-and-the-Transition-from-Nature-to-Freedom-in-the-Critique-of-Judgment.pdf}{“Purposiveness, the Idea of God, and the Transition from Nature to Freedom in the \emph{Critique of Judgment}.”} In \emph{The Court of Reason: Proceedings of the 13th International Kant Congress}, edited by Beatrix Himmelmann and Camilla Serck-Hanssen, 931--940. Berlin and Boston: De Gruyter.}
+\entry{de Moura, Leonardo, and Sebastian Ullrich. 2021. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{“The Lean 4 Theorem Prover and Programming Language.”} In \emph{Automated Deduction---CADE 28}, edited by André Platzer and Geoff Sutcliffe, 625--635. Cham: Springer.}
+\entry{Fuenmayor, David, and Christoph Benzmüller. 2019. “A Computational-Hermeneutic Approach for Conceptual Explicitation.” \href{https://arxiv.org/abs/1906.06582}{arXiv:1906.06582}.}
+\entry{Guyer, Paul. 2000. \href{https://doi.org/10.1017/CBO9780511527265.002}{“The Unity of Nature and Freedom: Kant's Conception of the System of Philosophy.”} In \emph{The Reception of Kant's Critical Philosophy: Fichte, Schelling, and Hegel}, edited by Sally Sedgwick, 19--53. Cambridge: Cambridge University Press.}
+\subsection*{Formale Beweise und Begleitmaterial}
+\setlength{\rightskip}{0pt plus 2em}\noindent Die direkte Ableitung findet sich in \texttt{Critiques.\allowbreak{}all21}. Dem Darstellungssatz und der Äquivalenz für die vorgegebene Deutung entsprechen \texttt{Origin.\allowbreak{}realization} und \texttt{Article.\allowbreak{}local\allowbreak{}Iff\allowbreak{}Shared\allowbreak{}Pass}. Die Gegenmodelle und die Erweiterung sind in \texttt{Article.\allowbreak{}extension\allowbreak{}Without\allowbreak{}Targets}, \texttt{Alternatives.\allowbreak{}genuine\allowbreak{}Separation} und \texttt{Article.\allowbreak{}singleton\allowbreak{}Expansion} bewiesen. Im Begleitmaterial verzeichnet \texttt{Proof\allowbreak{}Index.\allowbreak{}csv} die Prämissen und \texttt{Formulas.\allowbreak{}csv} die typisierten Aussagen. Die 217 mit Lean 4.8.0 geprüften Theoreme umfassen Hilfssätze, alternative Beweise und Gegenmodelle. Die philosophischen Prämissen bleiben Parameter der Theoreme.
+\par\endgroup
+
+\end{document}

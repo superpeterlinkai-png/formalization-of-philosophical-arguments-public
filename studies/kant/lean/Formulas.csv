@@ -1,0 +1,22 @@
+﻿ID,Article section,命題,Proposition,Satz,Formel / Formula / 公式,Lean,Lean 4 · Q,Prämissen / Premises / 前提
+Q02,2,外部顯象的時空形式,Forms of outer appearances,Formen äußerer Erscheinungen,∀x [Out(x) → Time(x) ∧ Sp(x)],Critiques.aesthetic,"∀ (x : D.Content), m.outer s x → m.temporal s x ∧ m.spatial s x",T4 T5 T3
+Q17,2,時空的先驗觀念性,Transcendental ideality,Transzendentale Idealität,∀z [ST(z) → Limit(z)],Critiques.aesthetic,"∀ (z : D.Form), m.humanST s z → m.noTransfer s z",I1 I2
+Q01,2,理論認識的感性條件,Sensible conditions of cognition,Sinnliche Erkenntnisbedingungen,∀x [Know(x) → Think(x) ∧ E(x) ∧ Time(x)],Critiques.aesthetic,"∀ (x : D.Content), m.cognition s x → m.thought s x ∧ m.expObj s x ∧ m.temporal s x",A1 T1 T2 T3
+Q03,2,範疇的客觀效力,Validity of the categories,Gültigkeit der Kategorien,"∀x [E(x) → ∃c K(c,x)]",Critiques.category,"∀ (x : D.Content), m.expObj s x → (∃ c, m.category s x c)",D1 D2 A2 D3 D4
+Q18,2,經驗條件的先天效力,Conditions of possible experience,Bedingungen möglicher Erfahrung,∀p [Need(p) → Valid(p)],Critiques.objectiveValidity,"∀ (p : D.Principle), m.neededForSynthesis s p → m.validApriori s p",S1 S2
+Q19,2,實體的持存,Persistence of substance,Beharrlichkeit der Substanz,∀x [Ch(x) → Sub(x)],Critiques.persistence,"∀ (x : D.Content), m.change s x → m.substance s x",D1 D2 A2 T2 T3 C1 TimeLinks.objChange TimeLinks.general TimeLinks.reference TimeLinks.persist D4 TimeLinks.identify
+Q04,2,因果律與客觀相繼,Causality and succession,Kausalität und Sukzession,∀x [Ch(x) → Caus(x)],Critiques.succession,"∀ (x : D.Content), m.change s x → m.causal s x",Q19 D1 D2 A2 T2 T3 C1 TimeLinks.objChange TimeLinks.general TimeLinks.bearer TimeLinks.order TimeLinks.cause D4 TimeLinks.causal
+Q05,2,條件系列的回溯,Regress in the series of conditions,Regress in der Bedingungsreihe,∀b [Cond(b) → Next(b)],Critiques.regress,"∀ (b : D.Conditioned), m.conditioned s b → m.continueSearch s b",A3 R1
+Q06,3,自由的實踐實在性,Practical reality of freedom,Praktische Realität der Freiheit,Free,Critiques.freedom,m.freedom s,P0 P1 P2
+Q07,3,自律與普遍立法,Autonomy and universal legislation,Autonomie und Gesetzgebung,Aut ∧ Test,Critiques.autonomyKpV,m.autonomy s ∧ m.universalTest s,Q06 F3 F4 F5 P3
+Q11,3,促進最高善的義務,Duty to promote the highest good,Beförderung des höchsten Guts,Fin → Duty,Critiques.highestGood,m.finiteEnds s → m.promote s,Q07 G1
+Q12,3,靈魂不朽與上帝存在,Immortality and God,Unsterblichkeit und Dasein Gottes,Fin → Imm ∧ God,Critiques.postulates,m.finiteEnds s → m.immortality s ∧ m.godPostulate s,Q11 G2 G3 (G4 G5) (G6 G7)
+Q21,3,義務作為神的命令,Duties as divine commands,Pflichten als göttliche Gebote,Fin → Divine,Critiques.religion,m.finiteEnds s → m.divineDuties s,Q07 Q11 G2 G3 G6 G7 G8
+Q08,3,人性作為目的自身,Humanity as an end in itself,Menschheit als Zweck an sich,∀y [Other(y) → Respect(y)],Critiques.humanity,"∀ (y : D.Subject), m.rationalOther s y → m.respectEnd s y",Q07 H1 H2 H3
+Q09,3,法權與強制權能,Right and coercion,Recht und Zwangsbefugnis,∀a [Resist(a) → Right(a)],Critiques.right,"∀ (a : D.Action), m.resistWrong s a → m.rightful s a",L1 L2 L3
+Q10,3,進入公民狀態的義務,Duty to enter a civil condition,Pflicht zum bürgerlichen Zustand,∀v [Priv(v) → Civil(v)],Critiques.right,"∀ (v : D.Situation), m.unavoidablePrivate s v → m.enterCivil s v",L4 L5
+Q13,4,自然的形式合目的性,Formal purposiveness of nature,Formale Zweckmäßigkeit der Natur,∀l [R(l) → Z(l)],Critiques.purposiveness,"∀ (l : D.Inquiry), m.reflect s l → m.presuppose s l",J1 J2
+Q14,4,鑑賞判斷的普遍有效性,Universal validity of taste,Allgemeingültigkeit des Geschmacks,∀t [Taste(t) ∧ Comm → Claim(t)],Critiques.taste,"∀ (t : D.Taste), m.pureTaste s t → m.communicate s → m.claimAssent s t",J3 J4
+Q20,4,天才與美的藝術,Genius and fine art,Genie und schöne Kunst,∀h [Art(h) → Genius(h)],Critiques.genius,"∀ (h : D.Work), m.fineArt s h → m.genius s h",K1 K2
+Q15,4,有機體與自然目的,Organisms and natural ends,Organismus und Naturzweck,∀o [Org(o) → End(o)],Critiques.naturalEnd,"∀ (o : D.Organism), m.organized s o → m.naturalEnd s o",J5 J6
+Q16,4,從自然到自由的過渡,Transition from nature to freedom,Übergang von Natur zu Freiheit,"∀l∀e [R(l) ∧ Aim(e) → Pass(l,e)]",Critiques.transition,"∀ (l : D.Inquiry) (e : D.End), m.reflect s l → m.moralAim s e → m.transition s l e",Q07 Q13 M1 M2 Passage.limit Passage.openTo Passage.same Passage.link

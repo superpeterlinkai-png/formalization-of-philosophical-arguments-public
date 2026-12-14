@@ -1,0 +1,1372 @@
+\documentclass[11pt,a4paper]{article}
+\input{layout}
+\newfontfamily\leanfont{DejaVu Sans Mono}[Scale=.88,Ligatures=NoCommon]
+\hypersetup{pdftitle={Philosophical Arguments in Three Forms. Fifty-Six Formal Reconstructions in Lean 4}}
+\setcounter{tocdepth}{1}
+\newcommand{\work}[2]{\Needspace{13\baselineskip}\section*{#1, \emph{#2}}\phantomsection\addcontentsline{toc}{section}{#1, #2}}
+\newcommand{\claim}[3]{\Needspace{10\baselineskip}\subsection*{#1.\enspace #2}\phantomsection\label{case:#1}%
+\pdfbookmark[2]{#1. #2}{bookmark:#1}%
+\noindent{\small\itshape #3\quad \hyperref[type:#1]{\textup{[Lean~\##1]}}}\par\nobreak\smallskip\nobreak\noindent\ignorespaces}
+\begin{document}
+\pdfbookmark[0]{Philosophical Arguments in Three Forms}{begin}
+\articleheading{Philosophical Arguments in Three Forms}{Fifty-Six Formal Reconstructions in Lean 4}
+\begin{abstract}
+A formal reconstruction can preserve the validity of an inference while leaving its philosophical premises open. This supplement presents fifty-six reconstructions drawn from fifteen works. Each numbered formula is paired with an English argument, a proof or counterexample, a textual locator and the corresponding Lean theorem type. The studies range from the order of quantification in Kant’s account of apperception to the reuse of evidence in Weatherson’s account of knowledge. The examples distinguish claims made in the texts from the additional assumptions under which the reconstructions go through. The declaration register and the accompanying source files permit comparison of each interpretation with the proposition proved.
+\end{abstract}
+\section*{The relation between the three forms}
+Suppose that every representation can be ascribed to some subject. It need not follow that there is a subject to whom every representation can be ascribed. With $A(s,r)$ standing for the capacity of $s$ to ascribe $r$ to itself, the gap is
+\[
+   \forall r\,\exists s\,A(s,r)\quad\not\models\quad\exists s\,\forall r\,A(s,r).
+\]
+Let Ada alone be able to ascribe a particular color to herself, and Ben alone a particular sound to himself. Take these to be all the subjects and representations. The first sentence is true and the second false. The additional premise in \hyperref[case:1]{(1)} supplies a common subject before the representation is chosen. That order can be checked directly in the \hyperref[type:1]{Lean declaration}.
+
+The register gives the elaborated theorem types with abbreviated namespaces. The displays translate these types into a typed logical notation. Lowercase variables, functions and relations have local domains. Arbitrary parameters may be left implicit. Predicates can themselves be quantified over. A quantifier binds the formula immediately following it, with parentheses or brackets marking any wider scope. Successive hypotheses are often gathered into a conjunction by the equivalence
+\[
+ (P\to(Q\to R))\ \longleftrightarrow\ ((P\land Q)\to R).
+\]
+A mathematical proof can combine several steps of the Lean term. The English reading also explains the cost of an assumption, for instance when a condition introduced to model a judgment already secures part of its conclusion.
+
+The numbers in parentheses identify the formulas throughout. The locators refer to the \hyperref[bibliography]{editions listed below}. Textual examples, interpretive premises and constructions used to test an inference have different evidential force. In particular, a countermodel can refute the inference while leaving the author’s conclusion untouched.
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\bigskip
+\noindent\textit{Conventions.}\quad
+$\vdash$ denotes derivability and $\vDash$ semantic consequence. The symbol $\mathbin{∸}$ denotes subtraction of natural numbers truncated at zero. In Lean, braces mark implicit arguments. An arrow between propositions denotes implication, and an arrow between types forms a function type. Each bracketed Lean reference links to the corresponding entry in the register. Its number links back to the reconstruction.
+\clearpage
+
+\work{Kant}{Critique of Pure Reason}
+The identity of a subject, the actuality of an object and the magnitude of the world give rise to different questions of inference. In the first two reconstructions the choice of a witness matters. In the next two the issue is how far a judgment can reach beyond perception. The final pair concerns the presuppositions shared by apparently opposed judgments.
+
+\claim{1}{How one apperception can accompany every representation}{A115–117, section III and the note at A117.}
+I hear a sound and later see an object. These representations may enter distinct episodes of empirical consciousness. If both episodes belong to one subject and that subject can claim the representations that enter them, it can recognize both as its own. This capacity need not involve explicit self-awareness on every occasion of perception.
+
+$E(r,e)$ says that representation $r$ can enter an empirical consciousness $e$. $B(e,s)$ says that $e$ belongs to a subject of apperception $s$. $A(s,r)$ says that $s$ can ascribe $r$ to itself. All three domains and relations are arbitrary.
+
+\begin{equation}
+\begin{aligned}
+&\Bigl[\bigl(\forall r\,\exists e\,E(r,e)\bigr)\land \bigl(\exists s\,\forall e\,B(e,s)\bigr) \\
+&\hspace{1.89em}{}\land \forall r\,\forall e\,\forall s\,\bigl(\bigl(E(r,e)\land B(e,s)\bigr)\longrightarrow A(s,r)\bigr)\Bigr] \\
+&\hspace{1.26em}{}\longrightarrow \exists s\,\forall r\,A(s,r)
+\end{aligned}
+\end{equation}
+\begin{proof}
+The second premise supplies a subject $s_0$ such that $\forall e\,B(e,s_0)$. This $s_0$ remains fixed throughout the proof. For arbitrary $r$, the first premise supplies an $e_0$ with $E(r,e_0)$. This choice may depend on $r$. Instantiating the universal claim at $e_0$ gives $B(e_0,s_0)$. Together with $E(r,e_0)$, this yields $A(s_0,r)$ by the third premise. Since $r$ was arbitrary, $\forall r\,A(s_0,r)$. The same $s_0$ witnesses the existential conclusion.
+\end{proof}
+The second premise already supplies a common subject. The possibility of each representation entering some consciousness cannot establish the unity of apperception on its own.
+
+\claim{2}{A common consciousness and the temporal order of objects}{A177–178/B220, the principle of the analogies.}
+One person can remember two apprehensions. If the record retains only a temporal marker common to both, the record cannot tell us how their objects differ. The move from the unity of apperception to the Analogies of Experience calls for an account of the rules by which a subject assigns objects their place in time.
+
+In the model of recollection, $i$ is a natural number and the sole subject $s$ satisfies $A(s,i)$ for every $i$. The function $o$ assigns each apprehension a temporal marker in $K$. A criterion $Q$ selects markers. The test property $i=0$ distinguishes two entries.
+
+\begin{equation}
+\begin{aligned}
+&\bigl(\exists s\,\forall i\,A(s,i)\bigr) \\
+&\hspace{1.26em}{}\land \forall K\,\forall o\,\Bigl[o(0)=o(1)\longrightarrow \neg \exists Q\subseteq K\,\forall i\,\bigl(o(i)\in Q\leftrightarrow i=0\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+The sole subject $s_0$ witnesses the first conjunct, since the record makes $A(s_0,i)$ true for every $i$. For arbitrary $K$ and $o$ with $o(0)=o(1)$, suppose that some $Q$ determines whether $i=0$ solely from $o(i)$. At $i=0$ the criterion gives $o(0)\in Q$. Substitution yields $o(1)\in Q$. The reverse implication at $i=1$ then gives $1=0$, a contradiction.
+\end{proof}
+The counterexample rules out discrimination by this shared marker alone. The index of an entry does not define objective temporal order.
+
+\claim{3}{Existence judgments grounded in actual perception}{A219–226/B266–273, the postulates of empirical thought.}
+Perception gives us a starting point. Empirical laws may also warrant judgments about the existence of objects we have yet to perceive directly. The objects reachable in this way form the smallest domain that anyone accepting the starting points and those same inferences must acknowledge.
+
+On any domain $X$, $S$ marks objects already perceived. $E(x,y)$ licenses a step from $x$ to $y$ under an empirical law. $E^n$ takes exactly $n$ steps, with $E^0$ the identity. The definition is $R(x)\coloneqq\exists a\,\exists n\in\mathbb{N}\,(S(a)\land E^n(a,x))$. $Q$ ranges over predicates on $X$.
+
+\begin{equation}
+\begin{aligned}
+&\bigl(\forall x\,\bigl(S(x)\longrightarrow R(x)\bigr)\bigr) \\
+&\hspace{0.63em}{}\land \bigl(\forall x\,\forall y\,\bigl(\bigl(R(x)\land E(x,y)\bigr)\longrightarrow R(y)\bigr)\bigr) \\
+&\hspace{0.63em}{}\land \forall Q\,\Bigl[\bigl(\bigl(\forall x\,\bigl(S(x)\longrightarrow Q(x)\bigr)\bigr) \\
+&\hspace{4.41em}{}\land \forall x\,\forall y\,\bigl(\bigl(Q(x)\land E(x,y)\bigr)\longrightarrow Q(y)\bigr)\bigr) \\
+&\hspace{3.15em}{}\longrightarrow \forall x\,\bigl(R(x)\longrightarrow Q(x)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+If $S(x)$ holds, the path starting at $x$ and taking zero steps gives $E^0(x,x)$ and hence $R(x)$. If $R(x)$ holds, there is an $n$-step path from some $a$ satisfying $S(a)$ to $x$. Appending $E(x,y)$ gives an $(n+1)$-step path to $y$, so $R(y)$ holds. For any $Q$ that contains $S$ and is closed under $E$, induction on path length shows that every endpoint of a finite path from $S$ satisfies $Q$. At length zero the starting point already satisfies $Q$. In the induction step, if $Q(x)$ holds, closure and $E(x,y)$ give $Q(y)$.
+\end{proof}
+$E$ specifies which connections warrant judgments of existence. The proof grants no general license to infer causes from effects.
+
+\claim{4}{Judging existence before perceiving the object}{A225–226/B272–273, prior to perception and prior to experience.}
+We can judge that something exists before perceiving the thing itself. Seeing iron filings move under attraction, for example, we can use a known law to infer a cause still beyond direct perception. The judgment precedes perception of that particular object while drawing on perception already available.
+
+The perceptual record is fixed and meets the conditions of sensibility. $S(x)$ marks direct perception. $P(y,x)$ is an empirical connection the record admits. $E^n(y,x)$ takes exactly $n$ licensed steps, including the possibility of zero steps. The variables $x$, $y$ and $z$ range over candidate objects.
+
+\begin{equation}
+\begin{aligned}
+&\Bigl[\forall y\,\forall z\,\bigl(P(y,z)\leftrightarrow \exists n\,E^{n}(y,z)\bigr)\Bigr] \\
+&\hspace{1.26em}{}\longrightarrow \forall x\,\Bigl[\bigl(S(x)\lor \exists y\,\bigl(S(y)\land P(y,x)\bigr)\bigr) \\
+&\hspace{5.04em}{}\leftrightarrow \exists y\,\exists n\,\bigl(S(y)\land E^{n}(y,x)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+The forward implication has two cases. If $x$ is perceived directly, $x$ is reachable in zero steps by the first closure property. If a perceived $y$ is linked to $x$ by $P(y,x)$, the premise supplies an $n$ such that $E^n(y,x)$. Conversely, if $y$ and $n$ witness $S(y)$ and $E^n(y,x)$, the other direction of the premise gives $P(y,x)$. Thus $y$ establishes the second disjunct. This argument also covers a path of length zero.
+\end{proof}
+$P$ must capture exactly the finite paths, including zero steps. Whether the motion identifies a particular cause depends on the laws and the other evidence.
+
+\claim{5}{How an odorless object defeats both judgments}{A503/B531, the example of smell.}
+Both “the object has a pleasant odor” and “the object has an odor that is not pleasant” attribute an odor to it. An odorless object makes both judgments false. Merely denying that the object has a pleasant odor leaves open whether it has an odor at all.
+
+For a fixed object, $D$ says that it has an odor and $P$ that the odor is pleasant. $D\land\neg P$ attributes an odor that is not pleasant. $\neg(D\land P)$ negates the whole positive judgment. The equivalence holds for arbitrary propositions $D$ and $P$.
+
+\begin{equation}
+\bigl[\neg (D\land P)\land \neg (D\land \neg P)\bigr]\leftrightarrow \neg D
+\end{equation}
+\begin{proof}
+If both judgments fail, the temporary assumption $D$ leads to a contradiction. For if $P$ also held, $D\land P$ would contradict the first negation. Discharging $P$ yields $\neg P$. But $D\land\neg P$ contradicts the second negation. Discharging $D$ therefore gives $\neg D$. Conversely, under $\neg D$, each of $D\land P$ and $D\land\neg P$ would imply $D$, so both can be denied.
+\end{proof}
+The result depends on the restricted reading of the negative predicate. If it means $\neg(D\land P)$, it is the contradictory of $D\land P$.
+
+\claim{6}{What finitude and infinity both presuppose}{A504–506/B532–534, the magnitude of the world.}
+To move from denying that the world is infinite to asserting that it is finite requires a further commitment. The world must already be given as a whole whose magnitude admits of determination. If that condition fails, neither judgment applies. Kant can then reject both claims while retaining the principle of noncontradiction.
+
+$W$ says that the world is given as a whole in itself of determinate magnitude. $I$ and $F$ are the complete judgments that the world is infinite and finite respectively. $P$ selects the infinite alternative under $W$. All four letters stand for propositions.
+
+\begin{equation}
+\Bigl[\bigl(I\leftrightarrow (W\land P)\bigr)\land \bigl(F\leftrightarrow (W\land \neg P)\bigr)\Bigr]\longrightarrow \bigl[(\neg I\land \neg F)\leftrightarrow \neg W\bigr]
+\end{equation}
+\begin{proof}
+By the first equivalence, $\neg I$ can be rewritten as $\neg(W\land P)$. By the second, $\neg F$ can be rewritten as $\neg(W\land\neg P)$. The judgment being negated still includes $W$. Substituting $W$ for $D$ in the argument about smell, with $P$ unchanged, gives $[\neg(W\land P)\land\neg(W\land\neg P)]\leftrightarrow\neg W$.
+\end{proof}
+The example of smell supplies the logical pattern. To establish $\neg W$ one must still explain why the regressive synthesis of appearances cannot yield such a whole in advance.
+
+\work{Kant}{Critique of Practical Reason}
+Kant distinguishes the ground of the moral law’s being from the ground of our knowledge of freedom. The distinction gives the two directions of the argument different logical roles. A comparison holding natural antecedents fixed makes explicit what the first direction leaves undecided.
+
+\claim{7}{Freedom as the ground of being of the moral law}{Preface, pp. 4–5 n. See also §5, pp. 51–52.}
+A law of the will that binds even when a particular desire is absent cannot owe its authority to that desire. Kant invokes freedom to explain how the moral law is possible. Freedom here has the negative sense that no appearance by itself suffices to legislate for the will. Without this condition, the law loses its universal validity.
+
+In a fixed account $c$, $U$ means validity for every agent across variations in inclination. $L(x)$ says that $x$ can legislate for the will, $M(x)$ that it is a formal ground and $H(x)$ that it is an appearance. Freedom is defined by $F\coloneqq\forall x\,(L(x)\longrightarrow\neg H(x))$. At least one ground legislates, and form and matter exhaust the options. The account also requires that if matter legislates, validity depends on a desire that some agent can lack.
+
+\begin{equation}
+\Bigl[\bigl(\forall x\,\bigl(\bigl(L(x)\land M(x)\bigr)\longrightarrow \neg H(x)\bigr)\bigr)\land \neg F\Bigr]\longrightarrow \neg U
+\end{equation}
+\begin{proof}
+Given the nonsensible character of formal legislation and $\neg F$, the assumption $U$ leads to a contradiction. If matter legislated, validity would require some desire that at least one agent could lack. This conflicts with $U$. Since a legislative ground exists, only form can legislate. For arbitrary $x$ satisfying $L(x)$, the classification rule gives $M(x)$. The first premise yields $\neg H(x)$. Generalizing gives $F$, contradicting $\neg F$. Thus $\neg U$.
+\end{proof}
+This establishes a necessary condition. The model assumes the division into formal and material grounds and the nonsensible character of formal legislation.
+
+\claim{8}{The moral law as the ground of our knowledge of freedom}{Preface, pp. 4–5 and note. See §6 n., pp. 52–54, and §7 n., p. 56.}
+Theoretical evidence admits one account that allows freedom and another that excludes it. Once we acknowledge the universal validity of the moral law, the second account drops out. Freedom explains how the law can bind us. Our awareness of the law gives us grounds for recognizing freedom.
+
+For each account $w$, $A$ marks admissibility on theoretical evidence, $R$ the nonsensible character of formal legislation, $U$ universal validity and $F$ freedom from determination by appearances in legislation. Warrant is defined by $J(B)\coloneqq(\exists w\,B(w))\land\forall w\,(B(w)\longrightarrow F(w))$. The class $A\cap U$ retains accounts satisfying both conditions.
+
+\begin{equation}
+\begin{aligned}
+&\Bigl[\bigl(\forall w\,\bigl(A(w)\longrightarrow R(w)\bigr)\bigr)\land \bigl(\exists w\,\bigl(A(w)\land U(w)\bigr)\bigr) \\
+&\hspace{1.89em}{}\land \bigl(\exists v\,\bigl(A(v)\land \neg F(v)\bigr)\bigr)\Bigr] \\
+&\hspace{1.26em}{}\longrightarrow \Bigl[\bigl(\exists w\,\bigl(A(w)\land F(w)\bigr)\bigr)\land \neg J(A)\land J(A\cap U)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+In any account satisfying $A$ and $U$, universal validity rules out material legislation. By the first premise, $R$ then ensures that the remaining formal legislation satisfies $F$. The second premise supplies $w_0$ with $A(w_0)\land U(w_0)$. Hence $F(w_0)$, so theoretical evidence admits an account with freedom. The third premise supplies $v_0$ with $A(v_0)\land\neg F(v_0)$. If $J(A)$ held, we would have $F(v_0)$, a contradiction. The witness $w_0$ makes $A\cap U$ nonempty, and the first step ensures freedom throughout this class. Hence $J(A\cap U)$.
+\end{proof}
+Warrant here requires a nonempty set of accounts that agree on freedom. The argument presupposes an admissible account satisfying the law. It does not derive awareness of the law from theoretical evidence alone.
+
+\claim{9}{The same natural antecedents, different grounds of legislation}{Comparison for the note on p. 5. See also pp. 9–10.}
+Two accounts of an action can agree on every recorded natural antecedent. One gives matter legislative authority. The other gives it to form alone, allowing the law to remain valid when the desire disappears. A list of antecedents leaves the question of authority open.
+
+The set $\Omega=\{0,1\}$ indexes accounts, $x\in\{m,f\}$ ranges over matter and form, and $i\in\{0,1\}$ ranges over inclinations. Both natural antecedence $N(w,x)$ and appearance $H(w,x)$ mean $x=m$. Legislation is given by $L(1,x)\leftrightarrow x=f$ and $L(0,x)\leftrightarrow x=m$. Validity satisfies $V(w,i)\leftrightarrow(w=1\lor i=1)$. Universal validity and freedom are defined by $U(w)\coloneqq\forall i\,V(w,i)$ and $F(w)\coloneqq\forall x\,(L(w,x)\longrightarrow\neg H(w,x))$. Warrant $J$ requires a nonempty class uniformly satisfying $F$.
+
+\begin{equation}
+\begin{aligned}
+&\bigl(\forall x\,\bigl(N(1,x)\leftrightarrow N(0,x)\bigr)\bigr)\land (\exists w\,F(w)) \\
+&\hspace{1.26em}{}\land \neg J(\Omega )\land J(\{w\in \Omega\,\mid \,U(w)\})
+\end{aligned}
+\end{equation}
+\begin{proof}
+Both accounts record only $m$ as a natural antecedent. In both, $f$ lies outside appearances, satisfying the condition on formal legislation. In account $1$, $f$ legislates and the law holds for both inclinations. Hence $U(1)$. In account $0$, $m$ legislates. The conjunction $L(0,m)\land H(0,m)$ gives $\neg F(0)$, ruling out $J(\Omega)$. With $1$ and $0$ as its two witnesses, the preceding theorem shows that freedom holds in at least one account and is warranted once universal validity is required.
+\end{proof}
+The model fixes a list of antecedents. It supplies neither complete physical worlds nor an account of how intelligible causation produces observable effects.
+
+\work{Kant}{Critique of the Power of Judgment}
+In the antinomy of taste, a demand for assent coexists with the impossibility of settling a dispute by proof. The three arguments separate consistency, the sense in which a concept remains undetermined, and the further identification of its ground.
+
+\claim{10}{The demand for assent and the demonstrability of beauty}{§§55–57, pp. 228–234, especially pp. 231–234.}
+I can call a flower beautiful and demand agreement without being able to prove its beauty by listing the marks a flower must possess. If demanding assent requires a conceptual ground and a determinate ground would decide the case, the concept underlying pure taste must be indeterminate. We can dispute a judgment without being able to demonstrate it.
+
+For a fixed judgment of free beauty, $S$ marks shared conditions and $P$ pure taste. $C$ says that if pleasure persists without interest, at least one of charm, purpose, a determining concept or harmony of the faculties accounts for it. $E$ is entitlement to universal assent. $K$ is determination by a concept. $G(g)$ says that $g$ grounds this judgment and $D(g)$ that $g$ is determinate.
+
+\begin{equation}
+\begin{aligned}
+&\Bigl[S\land P\land C\land \bigl(E\longrightarrow \exists g\,G(g)\bigr)\land \forall g\,\bigl(\bigl(G(g)\land D(g)\bigr)\longrightarrow K\bigr)\Bigr] \\
+&\hspace{1.26em}{}\longrightarrow \Bigl[\bigl(\exists g\,\bigl(G(g)\land \neg D(g)\bigr)\bigr)\land \neg \exists g\,\bigl(G(g)\land D(g)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+By $P$, pleasure survives the removal of interest. $P$ excludes charm, purpose and determining concepts as grounds. In particular, $\neg K$. Of the four options in $C$ only harmony of the cognitive faculties remains. $S$ extends the fit to every judge, giving $E$. By $E$ and the fourth premise, there is a $g_0$ with $G(g_0)$. Since $D(g_0)$ would entail $K$, we have $G(g_0)\land\neg D(g_0)$. Any other $g$ satisfying $G(g)\land D(g)$ would likewise entail $K$. No determinate concept grounds the judgment.
+\end{proof}
+The argument assumes that the alternatives cover this case and that the demand for assent requires a conceptual ground. Actual agreement is never required.
+
+\claim{11}{From an undetermined ground to an indeterminable one}{§57, pp. 232–234, why an obscure concept of perfection will not suffice.}
+Someone unable to explain today what makes an object beautiful might find the words tomorrow. To exclude this possibility, every determinable ground must admit a route to clarification, and completing it must settle this very judgment by a concept. These two claims take us from present indeterminacy to indeterminability in principle.
+
+$S$, $P$ and $C$ denote shared conditions, pure taste and the conditional explanation in (10). $E$ is entitlement to assent and $K$ determination of this judgment by a concept. $G(g)$ makes $g$ a ground. $D(g)$ now means determinability in principle. $L(g,w)$ says that $g$ becomes clear in an admissible situation $w$.
+
+\begin{equation}
+\begin{aligned}
+&\Bigl[S\land P\land C\land \bigl(E\longrightarrow \exists g\,G(g)\bigr) \\
+&\hspace{1.89em}{}\land \bigl(\forall g\,\bigl(D(g)\longrightarrow \exists w\,L(g,w)\bigr)\bigr)\land \forall g\,\forall w\,\bigl(\bigl(G(g)\land L(g,w)\bigr)\longrightarrow K\bigr)\Bigr] \\
+&\hspace{1.26em}{}\longrightarrow \Bigl[\bigl(\exists g\,\bigl(G(g)\land \neg D(g)\bigr)\bigr)\land \neg \exists g\,\exists w\,\bigl(G(g)\land L(g,w)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+For any $g$ satisfying $G(g)\land D(g)$, determinability supplies an admissible $w$ with $L(g,w)$. The last premise gives $K$. Thus $(G(g)\land D(g))\longrightarrow K$ for every $g$. With $D$ understood as determinability, the preceding result on the antinomy of taste yields a ground $g_0$ satisfying $\neg D(g_0)$. Any pair $g,w$ satisfying $G(g)\land L(g,w)$ would also give $K$, contradicting the $\neg K$ built into pure taste.
+\end{proof}
+The strongest assumption connects clarification in a possible situation to conceptual determination here. The present absence of a proof cannot establish that connection.
+
+\claim{12}{Resolving the antinomy and identifying its ground}{§57, pp. 233–236, resolving the conflict and identifying its ground.}
+Taste can have a conceptual ground even though no determinable concept suffices to decide beauty. Two proposals can agree on both claims while picking entirely different grounds. Identifying that ground with the supersensible substrate of humanity therefore requires reasons for ruling out the alternatives.
+
+The model has two proposals $W=\{0,1\}$ and three distinct candidate concepts $X=\{u_0,u_1,d\}$. The relations to be constructed are $G(w,g)$, which says that proposal $w$ uses $g$ as its ground, and $D(g)$, which says that $g$ is determinable.
+
+\begin{equation}
+\begin{aligned}
+&\exists G\,\exists D\,\Bigl[\bigl(\forall w\,\bigl((\exists g\,G(w,g))\land \neg \exists g\,\bigl(G(w,g)\land D(g)\bigr)\bigr)\bigr) \\
+&\hspace{3.78em}{}\land (\exists g\,D(g))\land \neg \exists g\,\forall w\,G(w,g)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+The construction sets $G(0,g)\leftrightarrow g=u_0$, $G(1,g)\leftrightarrow g=u_1$ and $D(g)\leftrightarrow g=d$. The witnesses $u_0$ and $u_1$ supply a ground for each proposal. Neither equals $d$, so neither proposal has a determinable ground. The candidate $d$ witnesses $\exists g\,D(g)$. The domain includes a determinable concept although neither proposal uses it. A common ground $g$ would equal both $u_0$ and $u_1$. Transitivity would give $u_0=u_1$, contrary to construction.
+\end{proof}
+The counterexample tests whether compatibility alone identifies a ground. It leaves the proposed supersensible substrate an open possibility.
+
+\work{Hegel}{Phenomenology of Spirit}
+The passage moves between the reciprocal structure of recognition and the division of its two roles. A representation adequate to one of these descriptions can lose the information needed by the other.
+
+\claim{13}{Where mutual recognition lies within recognition}{IV.A, GW 9, 109–114.}
+Given a record of all acts of recognition, any selection from it that retains the reverse of every act selected falls within mutual recognition. Mutual recognition itself satisfies both conditions. In this precise sense it is the largest symmetric part of the original relation.
+
+$A$ is the domain of agents. $R(x,y)$ means that $x$ recognizes $y$. The relations $R$ and $D$ range over binary relations on $A$. $D$ selects instances of $R$. Mutual recognition $M(x,y)$ abbreviates $R(x,y)\land R(y,x)$.
+
+\begin{equation}
+\begin{aligned}
+&\forall R\,\forall D\,\Bigl[\bigl(\bigl(\forall x\,\forall y\,\bigl(D(x,y)\longrightarrow R(x,y)\bigr)\bigr) \\
+&\hspace{4.41em}{}\land \bigl(\forall x\,\forall y\,\bigl(D(x,y)\longrightarrow D(y,x)\bigr)\bigr)\bigr) \\
+&\hspace{3.15em}{}\longrightarrow \forall a\,\forall b\,\bigl(D(a,b)\longrightarrow \bigl(R(a,b)\land R(b,a)\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+For arbitrary $a$ and $b$ satisfying $D(a,b)$, inclusion of $D$ in $R$ gives $R(a,b)$. Symmetry gives $D(b,a)$. A second application of inclusion, with $x=b$ and $y=a$, yields $R(b,a)$. The conjunction of the two directions gives $M(a,b)$. Discharging $D(a,b)$ and generalizing over $a$ and $b$ establishes the claim.
+\end{proof}
+The formula tests whether each party recognizes the other. It leaves open whether each knows that the other recognizes them.
+
+\claim{14}{The roles in one-sided recognition}{IV.A, GW 9, 110–114.}
+One person recognizes another and receives no recognition in return. If we keep only the two names, reversing the roles leaves the record unchanged. A judgment based on that record alone has to give the same answer in both directions. It cannot recover the asymmetry.
+
+$R$ is directed recognition on agents in $A$. The set $U(x,y)=\{x,y\}$ records only the participants. $Q$ ranges over predicates on subsets of $A$.
+
+\begin{equation}
+\begin{aligned}
+&\forall R\,\forall a\,\forall b\,\Bigl[\bigl(R(a,b)\land \neg R(b,a)\bigr) \\
+&\hspace{2.52em}{}\longrightarrow \bigl(\neg \bigl(R(a,b)\land R(b,a)\bigr) \\
+&\hspace{5.04em}{}\land \neg \exists Q\,\forall x\,\forall y\,\bigl(Q(U(x,y))\leftrightarrow R(x,y)\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Given $R(a,b)$ and $\neg R(b,a)$, mutual recognition would give $R(b,a)$ by conjunction elimination, contradicting the second assumption. For arbitrary $z$, the conditions $z=a\lor z=b$ and $z=b\lor z=a$ are equivalent. Extensionality gives $U(a,b)=U(b,a)$. If $Q$ satisfied the stated equivalence, $R(a,b)$ would give $Q(U(a,b))$. Substitution would yield $Q(U(b,a))$. The equivalence would then give $R(b,a)$, contradicting $\neg R(b,a)$. No such $Q$ exists.
+\end{proof}
+The argument concerns a record of participants alone. A record that includes roles or the order of actions can distinguish the two cases.
+
+\claim{15}{How a struggle to the death defeats recognition}{IV.A, GW 9, 112.}
+To win another person’s recognition, I need a response that only that person can give. If the struggle ends in the other’s death, the defeated party can no longer respond. Victory has destroyed a condition of what the victor sought.
+
+Agents form the domain $A$. $L(x)$ says that $x$ is alive. $R(x,y)$ says that $x$ is recognizing $y$. Both predicates are evaluated at the same time.
+
+\begin{equation}
+\begin{aligned}
+&\forall L\,\forall R\,\Bigl[\bigl(\forall x\,\forall y\,\bigl(R(x,y)\longrightarrow L(x)\bigr)\bigr) \\
+&\hspace{2.52em}{}\longrightarrow \forall a\,\forall b\,\bigl(\neg L(b)\longrightarrow \neg \bigl(R(a,b)\land R(b,a)\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+By hypothesis, the agent performing an act of recognition must be alive. For arbitrary $a$ and $b$ with $\neg L(b)$, mutual recognition would entail $R(b,a)$, the conjunct in which $b$ acts. Substituting $b$ and $a$ for $x$ and $y$ in the premise gives $L(b)$, contradicting $\neg L(b)$. Hence mutual recognition fails.
+\end{proof}
+The premise implies neither that risking death ends in death nor that two survivors recognize one another.
+
+\work{Hegel}{Encyclopedia of the Philosophical Sciences}
+The three concluding syllogisms suggest a comparison between returning to a starting point and recovering each of its determinations. Representing the transitions as functions makes this second reading particularly demanding.
+
+\claim{16}{When one return entails all three}{§§574–577, the three middle terms.}
+Starting from Logic and returning through Nature and Spirit initially tests only the point of departure in Logic. To start instead from any determination of Nature, every such determination must be reachable from Logic. Spirit imposes the analogous demand. With these two coverage conditions the first return entails the other two.
+
+$A$, $B$ and $C$ contain selected determinations of Logic, Nature and Spirit. The maps are $f\colon A\to B$, $g\colon B\to C$ and $h\colon C\to A$. The expression $hgf$ stands for $h\circ g\circ f$, read from right to left, and $\mathrm{id}(X)$ denotes the identity on $X$.
+
+\begin{equation}
+\begin{aligned}
+&\forall f\,\forall g\,\forall h\,\Bigl[\bigl(hgf=\mathrm{id}(A)\land fhg=\mathrm{id}(B)\land gfh=\mathrm{id}(C)\bigr) \\
+&\hspace{3.15em}{}\leftrightarrow \bigl(hgf=\mathrm{id}(A)\land \bigl(\forall b\in B\,\exists a\in A\,f(a)=b\bigr) \\
+&\hspace{5.67em}{}\land \bigl(\forall c\in C\,\exists b\in B\,g(b)=c\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Given all three returns, for every $b$ the equation $f(h(g(b)))=b$ gives a preimage $a=h(g(b))$ under $f$. For every $c$, the equation $g(f(h(c)))=c$ gives a preimage $b=f(h(c))$ under $g$. The first identity, $hgf=\mathrm{id}(A)$, completes the forward implication. Conversely, for each $b$ there is an $a$ with $f(a)=b$. Applying $f$ to $h(g(f(a)))=a$ gives $f(h(g(b)))=b$. For each $c$ there is a $b$ with $g(b)=c$. Applying $g$ to the identity just proved at $b$ yields $g(f(h(c)))=c$.
+\end{proof}
+The reconstruction adopts a strong reading of the three syllogisms. It rotates three maps and requires recovery of each individual determination.
+
+\claim{17}{A complete circuit can miss a determination of Nature}{§§15, 189, 574–577, testing the circle.}
+The example selects two determinations of Nature and one each of Logic and Spirit. A circuit beginning in Logic does indeed recover its starting point. Beginning with the second determination of Nature, the same circuit returns only the first. An inquiry confined to the return to Logic would miss this loss.
+
+$A=C=\{\star\}$ and $B=\{0,1\}$. The maps are $f\colon A\to B$, $g\colon B\to C$ and $h\colon C\to A$. Composition is read from right to left, and $\mathrm{id}(X)$ denotes the identity on $X$.
+
+\begin{equation}
+\begin{aligned}
+&\exists f\,\exists g\,\exists h\,\Bigl[hgf=\mathrm{id}(A) \\
+&\hspace{3.15em}{}\land \neg \bigl(hgf=\mathrm{id}(A)\land fhg=\mathrm{id}(B)\land gfh=\mathrm{id}(C)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+The maps are defined by $f(\star)=0$, $g(0)=g(1)=\star$ and $h(\star)=\star$. Successive substitution gives $h(g(f(\star)))=\star$. Since $A$ has only one element, this verifies the first return everywhere on $A$. The three identities together would give $f(h(g(1)))=1$. But $f$ takes only the value $0$, which would force $0=1$.
+\end{proof}
+The small domains furnish a counterexample to an inference. They say nothing about how many determinations Hegel ascribes to Nature or Spirit.
+
+\claim{18}{What pointwise return requires of each transition}{§§15, 574–577, conditions on the content of the system.}
+Recovery at all three points demands that each transition reach all the selected determinations of the next part and preserve distinctions in its own. If Spirit identifies two forms of Nature completely, the route back cannot recover them separately. An interpretation must specify just which determinations a return to Nature is meant to recover.
+
+The maps $f$, $g$ and $h$ run from Logic $A$ to Nature $B$, from $B$ to Spirit $C$, and from $C$ to $A$. Composition is read from right to left. For $u\colon X\to Y$, $J(u)$ means that $u$ is bijective. Every $y$ has a preimage, and $u(x)=u(x')$ entails $x=x'$.
+
+\begin{equation}
+\begin{aligned}
+&\forall f\,\forall g\,\forall h\,\Bigl[\bigl(hgf=\mathrm{id}(A)\land fhg=\mathrm{id}(B)\land gfh=\mathrm{id}(C)\bigr) \\
+&\hspace{3.15em}{}\longrightarrow \bigl(J(f)\land J(g)\land J(h)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+The criterion for three returns makes $f$ and $g$ surjective. For any $a$, the equation $h(g(f(a)))=a$ gives $g(f(a))$ as a preimage under $h$. If $f(x)=f(y)$, applying $g$ and then $h$ gives $x=h(g(f(x)))=h(g(f(y)))=y$. Thus $f$ is injective. If $g(x)=g(y)$, applying $h$ and then $f$ gives $x=y$ since $fhg$ is the identity. If $h(x)=h(y)$, applying $f$ and then $g$ gives $x=y$ by the identity $gfh=\mathrm{id}(C)$. Each map is both surjective and injective.
+\end{proof}
+Even three bijections need not compose in the specified order to give the identity.
+
+\work{Hegel}{Elements of the Philosophy of Right}
+In the discussion of poverty, providing work can aggravate the difficulty that prompted the proposal. A small arithmetic model separates the extra output from the capacity to absorb it. The parameters are devices of reconstruction.
+
+\claim{19}{When additional work increases the surplus}{§245, first printing, p. 233.}
+In \S~245 Hegel considers the difficulty of relieving poverty by providing work. Where output already meets consumption, extra work adds to the unsold surplus exactly when the new goods exceed the additional purchases. If purchases absorb the whole increase, the surplus does not grow.
+
+All quantities are nonnegative integers. Here $p$ is initial output and $d$ the amount absorbed. The quantities $e$ and $a$ are additional output and absorption, respectively. Truncated subtraction $x\mathbin{∸}y=\max(x-y,0)$ keeps the surplus nonnegative.
+
+\begin{equation}
+\forall p\,\forall d\,\forall e\,\forall a\,\Bigl[d\le p\longrightarrow \bigl((p\mathbin{∸}d<(p+e)\mathbin{∸}(d+a))\leftrightarrow a<e\bigr)\Bigr]
+\end{equation}
+\begin{proof}
+Since $d\le p$, the initial surplus is $s=p\mathbin{∸}d=p-d\ge 0$. The new surplus is $\max(s+e-a,0)$. If the new surplus exceeds $s$, the maximum must come from $s+e-a$. The inequality $s+e-a>s$ gives $e>a$. Conversely, if $e>a$, then $s+e-a>s\ge 0$. No truncation occurs, and the surplus strictly increases.
+\end{proof}
+The model treats extra absorption as given. It leaves aside the effect on demand of consumers themselves being producers.
+
+\claim{20}{How far transfers and work can cover a shortfall}{§245, first printing, pp. 232–233.}
+If direct assistance accompanies employment, earnings can cover at most the part of the shortfall matched by additional demand without raising the surplus. A transfer must cover the remainder. Once the ceiling reaches that amount, we can exhibit a feasible plan.
+
+All quantities are nonnegative integers. Here $p$ and $d$ denote initial output and absorption, $k$ a subsistence shortfall, $a$ additional absorption and $c$ the ceiling on outright transfers. A plan pays $u$ directly and counts $w$ both as new earnings and as extra output. Here $x\mathbin{∸}y=\max(x-y,0)$.
+
+\begin{equation}
+\begin{aligned}
+&\forall p\,\forall d\,\forall k\,\forall a\,\forall c\,\Bigl[d\le p\longrightarrow \\
+&\hspace{1.26em}\bigl(\bigl(\exists u\,\exists w\,\bigl(u\le c\land k\le u+w\land (p+w)\mathbin{∸}(d+a)\le p\mathbin{∸}d\bigr)\bigr) \\
+&\hspace{2.52em}{}\leftrightarrow k\mathbin{∸}a\le c\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+With $d\le p$, keeping the surplus from growing requires $w\le a$. Otherwise extra output would exceed additional absorption. Together $k\le u+w$, $u\le c$ and $w\le a$ give $k\le c+a$, equivalently $k\mathbin{∸}a\le c$. Conversely, if $k\mathbin{∸}a\le c$, the choice $u=k\mathbin{∸}a$ and $w=a$ respects the ceiling, and $(k\mathbin{∸}a)+a\ge k$. Substitution gives $(p+a)\mathbin{∸}(d+a)=p\mathbin{∸}d$. The plan satisfies all three constraints.
+\end{proof}
+Combining the remedies extends Hegel’s question. The model pairs each unit of earnings with one unit of output and leaves preserving a sense of honor outside the constraints.
+
+\claim{21}{Two outcomes when work is the only remedy}{§245 and remark, first printing, p. 233.}
+If nobody buys the additional goods, work alone cannot both provide subsistence and avoid enlarging the surplus. When new purchases absorb just what the work produces, both aims can be met. The difficulty for civil society is to explain where the purchasing power can come from.
+
+The quantities $p$, $d$ and $k$ are initial output, absorption and shortfall. The formula $P(a,c,u,w)$ means $u\le c\land k\le u+w\land (p+w)\mathbin{∸}(d+a)\le p\mathbin{∸}d$. Here $a$ is additional absorption, $c$ a transfer ceiling, $u$ the transfer, and $w$ both earnings and extra output. All quantities are natural numbers. Subtraction $\mathbin{∸}$ stops at zero.
+
+\begin{equation}
+\begin{aligned}
+&\forall p\,\forall d\,\forall k\,\Bigl[\bigl(d\le p\land k>0\bigr) \\
+&\hspace{3.15em}{}\longrightarrow \bigl(\neg \bigl(\exists u\,\exists w\,P(0,0,u,w)\bigr)\land \bigl(\exists w\,P(k,0,0,w)\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Given $d\le p$, if extra absorption and the transfer ceiling are both zero, a feasible plan would require $k\mathbin{∸}0\le 0$ by the preceding criterion. Since $k\mathbin{∸}0=k$, this contradicts $k>0$. No plan works in this case. If extra absorption alone changes to $k$, the choice $w=k$ with no transfer covers the shortfall exactly. Since $(p+k)\mathbin{∸}(d+k)=p\mathbin{∸}d$, the surplus remains unchanged. This $w$ supplies the witness.
+\end{proof}
+The second case establishes feasibility. The arithmetic cannot determine whether existing social relations will supply the additional purchasing power.
+
+\work{Hegel}{Science of Logic}
+The account of a beginning bears on what can be said of pure being and pure nothing. Agreement in the absence of determinate content raises a further problem about how a transition between the two can be represented.
+
+\claim{22}{Why an absolute beginning cannot already be determinate}{GW 11, 33, 36–38, the argument from the absolute beginning.}
+To retain a determination at the absolute beginning, we must say what it distinguishes. Distinguishing the beginning from something else relates it to an other. Drawing a distinction within the beginning relates its internal terms. If both forms of distinction require mediation, a beginning wholly free of mediation cannot already possess that determination.
+
+The variable $i$ ranges over candidate determinations. The modes $m$ are external distinction $o$ and distinction within the beginning itself $w$. The predicate $P(i)$ attributes $i$ to the beginning, $D(i,m)$ associates $i$ with a distinction of mode $m$, and $M(m)$ asserts the corresponding mediation.
+
+\begin{equation}
+\begin{aligned}
+&\forall P\,\forall D\,\forall M\,\Bigl[\bigl(\bigl(\forall i\,\bigl(P(i)\longrightarrow \exists m\,D(i,m)\bigr)\bigr) \\
+&\hspace{5.04em}{}\land \bigl(\forall i\,\forall m\,\bigl(D(i,m)\longrightarrow M(m)\bigr)\bigr)\land \neg M(o)\land \neg M(w)\bigr) \\
+&\hspace{3.78em}{}\longrightarrow \forall i\,\neg P(i)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+For arbitrary $i$, if $P(i)$ holds, the first premise gives some $m$ satisfying $D(i,m)$. The second premise gives $M(m)$. If $m=o$, this contradicts $\neg M(o)$. If $m=w$, it contradicts $\neg M(w)$. These cases exhaust the domain of $m$. Discharging the assumption $P(i)$ yields $\neg P(i)$. Generalization gives $\forall i\,\neg P(i)$.
+\end{proof}
+The premises incorporate two interpretive commitments. Every determination makes one of the two distinctions, and either distinction requires mediation.
+
+\claim{23}{How pure being and pure nothing agree in content}{GW 11, 33, 43–45, from the absolute beginning to sameness of content.}
+The argument from the absolute beginning establishes the absence of determinations in pure being. Once we grant the same absence in pure nothing, no determination in the comparison belongs exclusively to either. Their sameness here extends only as far as this test of content.
+
+$B(i)$ and $N(i)$ attribute determination $i$ to pure being and pure nothing respectively. $D(i,m)$ associates a determination with an external or internal distinction. $M(m)$ asserts the corresponding mediation. The premise $\forall m\,\neg M(m)$ excludes both forms.
+
+\begin{equation}
+\begin{aligned}
+&\forall B\,\forall N\,\forall D\,\forall M\,\Bigl[\bigl(\bigl(\forall i\,\bigl(B(i)\longrightarrow \exists m\,D(i,m)\bigr)\bigr) \\
+&\hspace{5.04em}{}\land \bigl(\forall i\,\forall m\,\bigl(D(i,m)\longrightarrow M(m)\bigr)\bigr)\land (\forall m\,\neg M(m))\land (\forall i\,\neg N(i))\bigr) \\
+&\hspace{2.52em}{}\longrightarrow \bigl(\bigl(\forall i\,\bigl(B(i)\leftrightarrow N(i)\bigr)\bigr)\land \neg \bigl(\exists i\,\bigl(N(i)\land \neg B(i)\bigr)\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+By the argument from the absolute beginning applied to $B$, the first three conditions yield $\forall i\,\neg B(i)$. The fourth separately supplies $\forall i\,\neg N(i)$. For arbitrary $i$, a contradiction follows from $B(i)$, hence $N(i)$ follows. A contradiction likewise follows from $N(i)$, hence $B(i)$ follows. Together these implications give $B(i)\leftrightarrow N(i)$ for every $i$. Any $i$ satisfying $N(i)\land\neg B(i)$ would give $N(i)$, contradicting $\neg N(i)$. No such distinguishing item exists.
+\end{proof}
+The absence of determinations in pure nothing is a separate premise. The formula leaves open which term the exposition should take up first.
+
+\claim{24}{Why sameness of content leaves transition open}{GW 11, 44–45, sameness of content and transition.}
+Reading both pure being and pure nothing as devoid of determinations still permits two arrangements. One connects each position to the other. The second connects each only to itself. Without further conditions on transition, agreement in content leaves the passage from being to nothing and from nothing to being undecided.
+
+Distinct positions $b$ and $n$ name being and nothing. $V(x,i)$ says position $x$ bears mark $i$, where $i$ ranges over $0$ and $1$. The symbols $R$ and $S$ denote binary relations on the positions. $T(R)$ abbreviates $R(n,b)\land R(b,n)$.
+
+\begin{equation}
+\exists V\,\Bigl[\bigl(\forall i\,\bigl(V(b,i)\leftrightarrow V(n,i)\bigr)\bigr)\land \exists R\,\exists S\,\bigl(T(R)\land \neg T(S)\bigr)\Bigr]
+\end{equation}
+\begin{proof}
+In this example $V(x,i)$ is false for every $x$ and $i$. Both positions lack every mark, so they agree on every test. The first relation is defined by $R(x,y)\leftrightarrow x\ne y$. Since $b\ne n$, both $R(n,b)$ and $R(b,n)$ hold, hence $T(R)$. With $V$ fixed, the second relation is defined by $S(x,y)\leftrightarrow x=y$. If $T(S)$ held, $S(n,b)$ would give $n=b$, contradicting the distinctness of the positions.
+\end{proof}
+The counterexample tests the inference from matching content to a two-way relation. The distinction between the two names carries no assumption of successive moments in time.
+
+\work{Frege}{The Foundations of Arithmetic}
+Frege’s discussion of concept formation brings counting and continuity into contact. The later examples develop the mathematical comparison by specifying how a neighborhood is to be understood.
+
+\claim{25}{Marks that distinguish zero from one}{§88, pp. 100–101, especially p. 100 n. ** (Gutenberg n. 103). Compare §§74–78.}
+If no mark in a list distinguishes zero from one, nesting more conjunctions and disjunctions cannot help. A different test asks whether a number arises by adding one instance to a predecessor. Zero and one fall on opposite sides of this test. Quantifying over predecessors makes the new distinction possible.
+
+The counting function $c$ sends concepts on $A$ to objects in $A$. Counts coincide exactly when instances correspond one to one. Here $0=c(\varnothing)$ and $1=c(\{0\})$. The relation $S(d,x)$ means that some concept has count $x$ and has count $d$ after one of its instances is removed. The set $M(T)$ consists of formulas built from unary marks $T_i$ by finite conjunction and disjunction.
+
+\begin{equation}
+\begin{aligned}
+&\forall T\,\Bigl[\bigl(\forall i\in I\,\bigl(T_{i}(0)\leftrightarrow T_{i}(1)\bigr)\bigr) \\
+&\hspace{1.89em}{}\longrightarrow \neg \exists m\in M(T)\,\forall x\in A\,\bigl(m(x)\leftrightarrow \exists d\in A\,S(d,x)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+By hypothesis each primitive mark agrees on $0$ and $1$. Agreement passes from subformulas to both their conjunction and their disjunction. Structural induction gives $m(0)\leftrightarrow m(1)$ for every $m\in M(T)$. Removing $0$ from $\{0\}$ leaves the empty concept, so $S(0,1)$ holds. If some such $m$ expressed exactly the possession of an immediate predecessor, $m(1)$ would follow. Agreement yields $m(0)$. The reverse implication now gives $\exists d\,S(d,0)$. This would require an instance removable from a concept of count zero. Such a concept is equinumerous with the empty concept and has no instance.
+\end{proof}
+The example assumes same-domain counting and the equinumerosity criterion. It excludes only expressions built by intersections and unions of the specified marks.
+
+\claim{26}{Two functions with the same range can differ in continuity}{§88, the limits of combining marks.}
+Both functions agree at the origin and attain both values. Close to the origin, the second coordinate can vary inside every input neighborhood. The first projection ignores the variation while the second follows it. A function’s range leaves open which inputs produce each value.
+
+Here $B=\{0,1\}$, $o=(0,0)$, and $\pi_1$, $\pi_2$ are the projections on $B^2$. The mark $H_b(f)$ says that $f$ attains $b$. The set $M(H)$ is the closure of these marks under finite conjunction and disjunction. Every input neighborhood of $o$ includes all points with first coordinate $0$. An output neighborhood need only contain the value. The condition $C$ requires each output neighborhood to contain the image of some input neighborhood.
+
+\begin{equation}
+\Bigl[\forall m\in M(H)\,\bigl(m(\pi_{1})\leftrightarrow m(\pi_{2})\bigr)\Bigr]\land C(\pi_{1},o)\land \neg C(\pi_{2},o)
+\end{equation}
+\begin{proof}
+For either $b$, both projections take the value $b$ at $(b,b)$. Induction extends agreement on $H_b$ to every formula in $M(H)$. Any neighborhood $T$ of $\pi_1(o)$ contains $0$. The input neighborhood $S=\{(0,0),(0,1)\}$ has image $\{0\}$ under $\pi_1$, contained in $T$. For $\pi_2$ the target $\{0\}$ suffices to test continuity. Continuity would supply an input neighborhood $S$ with $\pi_2[S]\subseteq\{0\}$. Every such $S$ contains $(0,1)$, which $\pi_2$ sends to $1$. This contradicts the inclusion.
+\end{proof}
+The reconstruction uses a finite example to illuminate \S~88. The choice of neighborhoods privileges the first coordinate.
+
+\claim{27}{Composing two judgments of continuity}{§§88–90, original pp. 100–103 (PDF 123–126).}
+To keep the composite within a given target, we first find the intermediate values the second function will accept. We then ask the first function for an input neighborhood that lands there. What one application of the definition supplies is exactly what the next one needs.
+
+The maps are $f\colon X\to Y$ and $g\colon Y\to Z$. The spaces $X$, $Y$ and $Z$ have neighborhood families $U$, $V$ and $W$, respectively. The notation $f[S]$ denotes the image of $S$. The condition $C(U,V,f,x)$ means $\forall T\in V(f(x))\,\exists S\in U(x)\,(f[S]\subseteq T)$. The first family specifies the input and the second the output.
+
+\begin{equation}
+\begin{aligned}
+&\forall x\in X\,\Bigl[\bigl(C(U,V,f,x)\land C(V,W,g,f(x))\bigr) \\
+&\hspace{1.89em}{}\longrightarrow \forall T\in W(g(f(x)))\,\exists R\in U(x)\,\forall a\in R\,(g(f(a))\in T)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+For a fixed $x$, the hypotheses give continuity of $f$ at $x$ and of $g$ at $f(x)$. For arbitrary $T\in W(g(f(x)))$, continuity of $g$ gives $S\in V(f(x))$ with $g(b)\in T$ for all $b\in S$. With $S$ as the target neighborhood for $f$, continuity of $f$ gives $R\in U(x)$ with $f(a)\in S$ for all $a\in R$. For any $a\in R$, substituting $f(a)$ for $b$ in the condition on $g$ yields $g(f(a))\in T$. Thus $R$ supplies the required witness for arbitrary $T$.
+\end{proof}
+Frege mentions continuity in \S~88. The neighborhood formulation and this composition theorem illustrate how definitions can work together in the reconstruction.
+
+\claim{28}{When a preimage is itself a neighborhood}{§§88, 90, the preimage formulation.}
+The first formulation of continuity requires only that a preimage contain some input neighborhood. Calling the whole preimage a neighborhood uses a further property of the neighborhood family. Separating the directions shows precisely where that property enters, in passing from the smaller set to the larger.
+
+The function $f\colon X\to Y$ and the point $x\in X$ are fixed. The neighborhood families are $U(x)$ and $V(f(x))$. The preimage is $f^{-1}[T]=\{a\in X\mid f(a)\in T\}$. The outer antecedent requires $U(x)$ to be upward closed under inclusion. Both $S$ and $R$ are subsets of $X$.
+
+\begin{equation}
+\begin{aligned}
+&\Bigl[\forall S\,\forall R\,\bigl(\bigl(S\in U(x)\land S\subseteq R\bigr)\longrightarrow R\in U(x)\bigr)\Bigr] \\
+&\hspace{1.26em}{}\longrightarrow \bigl(\bigl[\forall T\in V(f(x))\,\exists S\in U(x)\,(S\subseteq f^{-1}\bigl[T\bigr])\bigr] \\
+&\hspace{3.15em}{}\leftrightarrow \bigl[\forall T\in V(f(x))\,(f^{-1}\bigl[T\bigr]\in U(x))\bigr]\bigr)
+\end{aligned}
+\end{equation}
+\begin{proof}
+Under the assumption of upward closure, the left side of the biconditional supplies, for any target neighborhood $T$, a set $S\in U(x)$ such that $S\subseteq f^{-1}[T]$. With $R=f^{-1}[T]$, upward closure immediately yields $f^{-1}[T]\in U(x)$ for every such $T$. Conversely, given the right side, for any target neighborhood $T$ the set $S=f^{-1}[T]$ is an input neighborhood by assumption and is contained in itself.
+\end{proof}
+Upward closure suffices for the equivalence. The theorem leaves open whether a particular function might satisfy the equivalence without it.
+
+\claim{29}{Singleton neighborhoods separate the two formulations}{§90, testing the abbreviated formulation.}
+Suppose the input side admits only singletons. Every target containing zero has room for the singleton, so the original continuity requirement holds. When the target is the entire two-point domain, its preimage contains the other point too and fails the input test. This is just where the previous proof used upward closure.
+
+The function is the identity on $B=\{0,1\}$. Every subset of $B$ containing $0$ is an output neighborhood of $0$. The function $U$ assigns each input point a family of subsets. Under the identity the preimage of $T$ is $T$ itself.
+
+\begin{equation}
+\begin{aligned}
+&\exists U\,\Bigl(\Bigl[\forall T\subseteq B\,\bigl(0\in T\longrightarrow \exists S\in U(0)\,(S\subseteq T)\bigr)\Bigr] \\
+&\hspace{2.52em}{}\land \neg \Bigl[\forall T\subseteq B\,\bigl(0\in T\longrightarrow T\in U(0)\bigr)\Bigr]\Bigr)
+\end{aligned}
+\end{equation}
+\begin{proof}
+A set $S$ belongs to $U(x)$ exactly when $S$ contains $x$ and excludes the other point. Thus $U(0)=\{\{0\}\}$. For every $T$ containing $0$, the set $S=\{0\}$ is an admitted input neighborhood and $S\subseteq T$, establishing the first universal claim. For $T=B$ we have $0\in T$. The second universal claim would give $B\in U(0)$, requiring $1\notin B$, a contradiction.
+\end{proof}
+Here $U$ plays the role of a neighborhood base. A full neighborhood system in the usual topological sense is upward closed.
+
+\work{Russell}{Introduction to Mathematical Philosophy}
+Chapter XIV discusses the resources needed to express and infer propositions. Holding the resulting conditional fixed makes it possible to compare two proofs that make different use of Russell’s principles.
+
+\claim{30}{Four connectives expressed through incompatibility}{Chapter XIV, p. 147, incompatibility.}
+Applying incompatibility to a proposition and itself gives its negation. Applying it to the two negations says at least one of the propositions holds. The same operation expresses the conditional and conjunction. We can therefore introduce several familiar signs without treating each as a primitive connective.
+
+For arbitrary propositions $p$ and $q$, the expression $p\uparrow q$ means $\neg(p\land q)$. They cannot both be true. The arrow $\longrightarrow$ is the ordinary conditional. This example uses classical propositional logic.
+
+\begin{equation}
+\begin{aligned}
+&\forall p\,\forall q\,\Bigl[\bigl((p\mathbin{\uparrow}p)\leftrightarrow \neg p\bigr) \\
+&\hspace{3.15em}{}\land \bigl(((p\mathbin{\uparrow}p)\mathbin{\uparrow}(q\mathbin{\uparrow}q))\leftrightarrow (p\lor q)\bigr) \\
+&\hspace{3.15em}{}\land \bigl((p\mathbin{\uparrow}(q\mathbin{\uparrow}q))\leftrightarrow (p\longrightarrow q)\bigr) \\
+&\hspace{3.15em}{}\land \bigl(((p\mathbin{\uparrow}q)\mathbin{\uparrow}(p\mathbin{\uparrow}q))\leftrightarrow (p\land q)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+The truth values of $p$ and $q$ are taken throughout in the order $(\mathrm{T},\mathrm{T})$, $(\mathrm{T},\mathrm{F})$, $(\mathrm{F},\mathrm{T})$, $(\mathrm{F},\mathrm{F})$. The values of $p\uparrow p$ are $\mathrm{F},\mathrm{F},\mathrm{T},\mathrm{T}$, matching $\neg p$. The values of $(p\uparrow p)\uparrow(q\uparrow q)$ are $\mathrm{T},\mathrm{T},\mathrm{T},\mathrm{F}$, matching $p\lor q$. The only false case for $p\uparrow(q\uparrow q)$ has $p$ true and $q$ false. This is exactly the counterexample to $p\longrightarrow q$. The expression $(p\uparrow q)\uparrow(p\uparrow q)$ is true exactly when both are true. All four equivalences hold in every case, so their conjunction holds.
+\end{proof}
+These are classical equivalences. Expressive adequacy alone does not prove a system of inference rules complete.
+
+\claim{31}{How the fourth principle exchanges disjuncts}{Chapter XIV, p. 148, principle (4).}
+In the original expression $p$ stands on the outside. After the exchange $q$ can establish the entire disjunction directly, while $p$ now does so from the inside. Substituting negated propositions in those two places gives a rule for exchanging the order of two nested conditions.
+
+The propositions $p$, $q$ and $r$ are arbitrary. We write $a\supset b$ for $\neg a\lor b$. The outer $p$ changes places with the inner $q$ while $r$ stays in its innermost position.
+
+\begin{equation}
+\forall p\,\forall q\,\forall r\,\Bigl[\bigl(p\lor (q\lor r)\bigr)\supset \bigl(q\lor (p\lor r)\bigr)\Bigr]
+\end{equation}
+\begin{proof}
+With $A=p\lor(q\lor r)$ and $B=q\lor(p\lor r)$, the target expands to $\neg A\lor B$. We distinguish cases according to whether $A$ holds. If $\neg A$, the left disjunct holds. If $A$ holds by $p$, we obtain $p\lor r$ and then $B$. If $A$ holds by $q\lor r$, there are two further cases. From $q$ we obtain $B$ directly. From $r$ we obtain $p\lor r$, then $B$. Whenever $A$ holds, we can introduce $B$ on the right. Together the cases establish $\neg A\lor B$.
+\end{proof}
+The proof gives one direction. Exchanging two conditions in a nested formula does not license reversing an arbitrary conditional.
+
+\claim{32}{How the fifth principle preserves a common disjunct}{Chapter XIV, p. 149, principle (5).}
+If $q$ implies $r$, adding the same alternative $p$ to both sides preserves the inference. When $p$ holds we already have the conclusion. Only the route through $q$ uses the original implication. Taking the common alternative to be a negation lets us read both inner disjunctions as conditionals.
+
+For arbitrary propositions $a$ and $b$, the expression $a\supset b$ means $\neg a\lor b$. Detachment licenses the move from $a$ and $\neg a\lor b$ to $b$.
+
+\begin{equation}
+\forall p\,\forall q\,\forall r\,\Bigl[(q\supset r)\supset \bigl((p\lor q)\supset (p\lor r)\bigr)\Bigr]
+\end{equation}
+\begin{proof}
+We abbreviate $q\supset r$ as $H$ and $(p\lor q)\supset(p\lor r)$ as $K$. If $\neg H$, we have $\neg H\lor K$. If $H$ holds, it remains to prove $K$. If $\neg(p\lor q)$, the left disjunct of $K$ holds. If $p\lor q$, there are two alternatives. From $p$ we infer $p\lor r$. From $q$ and $H$ we obtain $r$ by detachment, and hence $p\lor r$. We have $K$ whenever $H$ holds. This supplies the outer right disjunct and, together with the case $\neg H$, establishes $H\supset K$.
+\end{proof}
+The guaranteed step runs from $p\lor q$ to $p\lor r$. When $p$ is already true, the inner conditional tells us nothing about whether $q$ implies $r$.
+
+\claim{33}{Transitivity from the fifth and fourth principles}{Chapter XIV, pp. 149–150.}
+The fifth principle starts with the second link and gives a conclusion conditional on the first. To state the chain in the order from $p$ to $q$ and then from $q$ to $r$, we must exchange the two conditions. The fourth principle does this. The premise used in the final detachment is the whole instance of the fifth principle.
+
+We write $a\supset b$ for $\neg a\lor b$ and set $P=p\supset q$, $Q=q\supset r$ and $R=p\supset r$. Each capital letter stands for a complete proposition.
+
+\begin{equation}
+\forall p\,\forall q\,\forall r\,\Bigl[(p\supset q)\supset \bigl((q\supset r)\supset (p\supset r)\bigr)\Bigr]
+\end{equation}
+\begin{proof}
+Taking $\neg p$ as the common disjunct in the fifth principle gives $(q\supset r)\supset((\neg p\lor q)\supset(\neg p\lor r))$, abbreviated $A=Q\supset(P\supset R)$. The formula $A$ expands to $\neg Q\lor(\neg P\lor R)$. Substituting $\neg Q$, $\neg P$ and $R$ in the fourth principle gives $A\supset(\neg P\lor(\neg Q\lor R))$. Detachment using $A$ and the conditional just obtained yields $\neg P\lor(\neg Q\lor R)$. Restoring the abbreviation for implication gives $P\supset(Q\supset R)$.
+\end{proof}
+Both links remain inside the theorem. The proof assumes neither $p\supset q$ nor $q\supset r$ as an established fact.
+
+\claim{34}{A shorter proof when both implications are given}{Compare chapter XIV, pp. 149–150.}
+With both links available, we may reason from the second before returning to the first. One detachment joins the links. Since the goal now consists only of the final implication, there is no need to exchange the conditions inside a longer formula.
+
+The propositions $p$, $q$ and $r$ are arbitrary, and $a\supset b$ means $\neg a\lor b$. The two assumptions to the left of $\vdash$ are available for use. The judgment on the right is the goal.
+
+\begin{equation}
+p\supset q,\quad q\supset r\quad\vdash\quad p\supset r
+\end{equation}
+\begin{proof}
+The first assumption $p\supset q$ expands to $\neg p\lor q$. The second assumption $q\supset r$ remains unchanged. Applying the auxiliary inference behind the fifth principle to the second assumption adds $\neg p$ to both sides, giving $(\neg p\lor q)\supset(\neg p\lor r)$. The expanded first assumption supplies its antecedent. Detachment yields $\neg p\lor r$, which is $p\supset r$ by definition.
+\end{proof}
+This short proof invokes preservation of a common disjunct directly. Chapter XIV’s rearrangement by the fourth principle belongs to the preceding derivation.
+
+\work{Wittgenstein}{Tractatus Logico-Philosophicus}
+The musical example in the fourth group of propositions turns on rules of projection. In the fifth group, classes of truth possibilities give a second way to specify what a proposition preserves or excludes.
+
+\claim{35}{When a sign lets us recover a content}{4.01–4.0141, German PDF 110–111, English PDF 41–42.}
+A rule for reading scores must work across performances. If two performances have exactly the same notation, we cannot ask the reader to extract different contents from those signs alone. Whenever no such conflict arises, a representative instance can settle the reading of each notation. Different notations can still express the same piece.
+
+The set $S$ contains instances, $A$ signs and $B$ contents. The functions $e$ and $m$ give the sign and content of each instance. The set $B_{\bot}$ adds an undefined value to $B$, with $\iota$ embedding $B$ in $B_{\bot}$. The arrow $\to$ gives a function type. A reading $d$ must return a content for every sign that actually occurs.
+
+\begin{equation}
+\begin{aligned}
+&\forall e\colon S\to A\,\forall m\colon S\to B\,\Bigl[\bigl(\exists d\colon A\to B_{\bot}\,\forall s\in S\,\bigl[d(e(s))=\iota (m(s))\bigr]\bigr) \\
+&\hspace{3.15em}{}\leftrightarrow \forall s,t\in S\,\bigl[e(s)=e(t)\longrightarrow m(s)=m(t)\bigr]\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Given such a $d$ and any $s,t$ with $e(s)=e(t)$, substitution gives $\iota(m(s))=d(e(s))=d(e(t))=\iota(m(t))$. Injectivity of $\iota$ yields $m(s)=m(t)$. One sign cannot demand two different readings. Conversely, suppose equal signs always have equal content. For each sign $a$ in the image, we choose an instance $s_a$ with $e(s_a)=a$ and set $d(a)=\iota(m(s_a))$. Elsewhere $d$ returns the undefined value. For arbitrary $s$ we take $a=e(s)$. Since $e(s_a)=e(s)$, we have $m(s_a)=m(s)$. Thus $d$ recovers the required content.
+\end{proof}
+The converse uses classical choice. The existence of a suitable function leaves open the method musicians actually use.
+
+\claim{36}{Recovering a score from a record and a record from a score}{4.0141, the record, the symphony and the score.}
+Suppose both the record and the score identify the music. Each already distinguishes different works. The decisive test concerns different instances of one work. The score must register every difference the record preserves, and the record must retain each difference the score preserves. Together these requirements ensure recovery in both directions.
+
+For instances in $S$, the function $D$ records the grooves of a disc, $P$ the notation on the score and $M$ the musical work. The relation $R(f,g)$ says there is a reading that recovers the $g$-value of every instance from its $f$-value. Both $x$ and $y$ range over $S$.
+
+\begin{equation}
+\begin{aligned}
+&\forall D,P,M\,\Bigl[\bigl(R(D,M)\land R(P,M)\bigr) \\
+&\hspace{2.52em}{}\longrightarrow \Bigl(\bigl(R(D,P)\land R(P,D)\bigr) \\
+&\hspace{3.78em}{}\leftrightarrow \forall x,y\,\Bigl[M(x)=M(y)\longrightarrow \bigl(D(x)=D(y)\leftrightarrow P(x)=P(y)\bigr)\Bigr]\Bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+The reading criterion equates $R(f,g)$ with the requirement that, for all $x,y$, $f(x)=f(y)$ entails $g(x)=g(y)$. If recovery works both ways, the criterion applies to $R(D,P)$ and $R(P,D)$. Both implications hold in particular for instances of one work. Conversely, suppose the two equalities are equivalent for instances of one work. If $D(x)=D(y)$, we first use $R(D,M)$ to obtain $M(x)=M(y)$. The forward condition for instances of one work now gives $P(x)=P(y)$. If $P(x)=P(y)$, we use $R(P,M)$ to get the same work and the reverse condition to obtain $D(x)=D(y)$. Applying the criterion twice gives $R(D,P)$ and $R(P,D)$.
+\end{proof}
+The conclusion concerns recovery of the particular record or score. Producing some score for the same music would demand far less.
+
+\claim{37}{Recognizing the music without recovering the score}{4.0141–4.016, the meaning of recovery.}
+In this example there are two ways of writing the same piece. Recording it preserves only the music. Either score will identify the piece, and so will the recording. Yet the recording offers no clue to the notation of the original score. A difference of this kind can appear only when we compare instances of the same work.
+
+The domain is $S=\{0,1\}\times\{0,1\}$. The first coordinate $u$ identifies the work, the second $v$ its notation. We set $D(u,v)=u$ for the record, $M(u,v)=u$ for the music and $P(u,v)=(u,v)$ for the score. The relation $R(f,g)$ means that $f$ lets us recover $g$.
+
+\begin{equation}
+R(D,M)\land R(P,M)\land \neg R(D,P)
+\end{equation}
+\begin{proof}
+Both $D$ and $M$ return the first coordinate. Thus $D(x)=D(y)$ implies $M(x)=M(y)$, giving $R(D,M)$. Equal scores give equal ordered pairs. Projecting the first coordinate gives equal works, hence $R(P,M)$. For $x=(0,0)$ and $y=(0,1)$, both recordings give $0$. The second coordinates of the scores are $0$ and $1$. If $R(D,P)$ held, equal recordings would give equal scores, implying $0=1$. Hence $\neg R(D,P)$.
+\end{proof}
+The two coordinates provide a counterexample to an inference. The model leaves open which differences actual grooves and scores preserve.
+
+\claim{38}{The direction of inference and the possibilities excluded}{5–5.122.}
+“It is raining and windy” entails “It is raining.” Fewer situations make the conjunction true because it also requires wind. When we look instead at the possibilities excluded, inclusion reverses. The conjunction rules out everything that “It is raining” rules out, and also rules out rain without wind. This connects truth-grounds with the restrictions a proposition imposes.
+
+The formulas $p$ and $q$ are over the same atoms. The set $W$ contains all two-valued assignments. The truth-grounds $T(p)$ are the assignments making $p$ true. We set $F(p)=W\setminus T(p)$. Then $q\vDash p$ means that every assignment making $q$ true makes $p$ true.
+
+\begin{equation}
+\forall q,p\,\bigl[(q\vDash p)\leftrightarrow F(p)\subseteq F(q)\bigr]
+\end{equation}
+\begin{proof}
+Single-premise consequence expands to $T(q)\subseteq T(p)$. For any assignment $w$, if $w\in F(p)$ made $q$ true, inclusion would give $w\in T(p)$, contradicting the falsity of $p$. Bivalence yields $w\in F(q)$. Conversely, suppose $F(p)\subseteq F(q)$. If $w\in T(q)$ made $p$ false, we would have $w\in F(p)\subseteq F(q)$, contradicting the truth of $q$. The two conditions thus exclude the very same row, with $q$ true and $p$ false.
+\end{proof}
+Reading restrictions as excluded assignments draws together 4.463, 5.122 and 5.14. It captures only one aspect of the use of \emph{Sinn}.
+
+\claim{39}{When a single bipolar proposition can assert both claims}{5.11–5.1241, English PDF 58–59, German PDF 127–128.}
+If one proposition capable of truth and falsity asserts both claims, any case in which it holds makes them jointly true. Given such a case, the obvious candidate is their conjunction. Knowing that $p$ can be false already ensures that this conjunction can be false. We need no separate false instance of $q$.
+
+The formulas $p$, $q$ and $r$ belong to one language. The set $T(p)$ contains the truth-grounds of $p$. Bipolarity $B(p)$ requires both a true instance and a false one. We write $r\vDash p$ for $T(r)\subseteq T(p)$.
+
+\begin{equation}
+\begin{aligned}
+&\forall p,q\,\Bigl[B(p)\longrightarrow \\
+&\hspace{2.52em}\bigl(\bigl(\exists r\,\bigl[B(r)\land (r\vDash p)\land (r\vDash q)\bigr]\bigr)\leftrightarrow T(p)\,\cap \,T(q)\ne \emptyset \bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Given such an $r$, we use $B(r)$ to choose $w\in T(r)$. Since $r$ entails both $p$ and $q$, $w$ belongs to $T(p)$ and $T(q)$. Conversely, given a common true instance $w$, we take $r$ to be $p\land q$. The model writes this as $\neg(\neg p\lor\neg q)$, so $T(r)=T(p)\cap T(q)$. The instance $w$ makes $r$ true. By $B(p)$, some $v$ makes $p$ false. The conjunction is false there whatever the value of $q$, giving $B(r)$. The intersection lies in each of the original sets, so $r\vDash p$ and $r\vDash q$.
+\end{proof}
+Bipolarity restricts what counts here as a meaningful proposition. If both claims were tautologies, their conjunction would fail to furnish a bipolar witness.
+
+\work{Carnap}{The Logical Structure of the World}
+An apparent discrepancy about the number of apples introduces a problem about the relation of numerical reports to experience. The last three arguments take up the bearing of shared experience on the testability of a claim.
+
+\claim{40}{Three, two, and a reported total of four}{§181, printed p. 257, the apples.}
+I report three apples, you report two, and someone writes four in the total column. We can certainly record all three reports. For arithmetic to conflict with the record we must also explain why the third entry should equal the sum of the first two. Stating that rule makes visible the step by which Carnap connects empirical judgment with formal knowledge.
+
+Natural numbers $x$ and $y$ record the two individual counts and $z$ the reported total. The predicate $H(x,y,z)$ abbreviates the three reports $x=3\land y=2\land z=4$. The aggregation rule $z=x+y$ is a separate condition.
+
+\begin{equation}
+H(3,2,4)\land \neg \exists x,y,z\in \mathbb{N}\,\bigl[H(x,y,z)\land z=x+y\bigr]
+\end{equation}
+\begin{proof}
+At $(3,2,4)$ the three equations become $3=3$, $2=2$ and $4=4$. Thus $H(3,2,4)$ holds. If some triple satisfied both the reports and the aggregation rule, $H$ would give $x=3$, $y=2$ and $z=4$. Substituting into $z=x+y$ gives $4=3+2$, hence $4=5$. This is impossible in the natural numbers.
+\end{proof}
+The predicate $H$ records three numbers. It leaves open whether all three reports accurately describe the same collection of apples and how the total was computed.
+
+\claim{41}{When two lists of apples give a total of four}{§181, printed p. 257, the apples.}
+If we each counted one and the same apple, three entries and two entries can represent just four apples. One overlap accounts exactly for the discrepancy. A total of five distinct apples requires disjoint lists. The disagreement now turns on something we can check by asking which apples each person counted.
+
+The two lists contain three and two apples respectively. Within a list each apple appears once. The number $s$ counts apples appearing on both lists, so $s\in\mathbb{N}$ and $s\leq 2$. Each distinct apple counts once in the combined total.
+
+\begin{equation}
+\begin{aligned}
+&\forall s\in \mathbb{N}\,\Bigl[s\le 2\longrightarrow \\
+&\hspace{1.89em}\bigl(\bigl(3+2=4+s\leftrightarrow s=1\bigr)\land \bigl(3+2-s=5\leftrightarrow s=0\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+The lists have five entries altogether. If their union contains four distinct apples, adding back the $s$ duplicate entries gives $5=4+s$. Canceling $4$ in natural-number addition gives $s=1$. Conversely, substituting $1$ verifies the equation. Since $s\leq 2$, subtracting $s$ from $5$ avoids truncation. Thus $5-s=5$ implies $5=5+s$. Canceling $5$ gives $s=0$. If $s=0$, calculation gives $5-0=5$, proving the converse of the second equivalence.
+\end{proof}
+The overlapping lists are a comparison added in the reconstruction. Lean verifies two arithmetic equivalences. The interpretation supplies the rule for counting distinct individuals.
+
+\claim{42}{The smallest domain generated by shared experience}{§181, printed pp. 256–258.}
+The starting points are the empirical contents on which both parties agree. If several of them together can test a judgment, that judgment enters the discussion. Even a refutation connects it epistemically with the original material. Any domain that admits the starting points and allows these extensions must include everything generated in this way.
+
+The set $A$ contains candidate contents and $S\subseteq A$ the agreed starting points. The relation $R(P,p)$ means the contents in $P$ can jointly confirm or refute $p$. We generate $F$ inductively by admitting $S$ and then admitting $p$ whenever $R(P,p)$ holds and every member of $P$ has entered $F$. We compare $F$ with any class $C\subseteq A$.
+
+\begin{equation}
+\begin{aligned}
+&\forall C\subseteq A\,\Bigl[\Bigl(S\subseteq C\land \forall P\subseteq A\,\forall p\in A\,\Bigl[\bigl(R(P,p)\land P\subseteq C\bigr)\longrightarrow p\in C\Bigr]\Bigr) \\
+&\hspace{2.52em}{}\longrightarrow F\subseteq C\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+For any $C$ containing $S$ and closed under the stated rule, we prove $p\in C$ for each $p\in F$ by induction on how its membership was generated. If $p$ comes directly from $S$, inclusion gives $p\in C$. If $p$ entered through $R(P,p)$, each $q\in P$ already has a derivation of $q\in F$. Applying the induction hypothesis to each derivation gives $P\subseteq C$. Closure of $C$ now gives $p\in C$. Neither way of generating new members leads outside $C$.
+\end{proof}
+Minimality is relative to $S$ and $R$. Several contents may work together. Psychological origins by themselves supply no relation of confirmation or refutation.
+
+\claim{43}{When a claim based on revelation is open to testing}{§181, printed pp. 256–257, revelation.}
+Someone accepts a revelation and on its basis makes an intelligible claim. If shared empirical material can confirm or refute the claim, it enters the domain of discussion. What matters for this inference is the relation of the material to the judgment. Why the person accepted the revelation and whether the claim holds are distinct questions.
+
+$S$ comprises the agreed contents. $R(S,p)$ says that $S$, taken together, can confirm or refute a judgment $p$. The class $F$ is generated from $S$ by this testing relation. The variable $p$ ranges over the domain $A$ of candidate contents.
+
+\begin{equation}
+\forall p\in A\,\bigl[R(S,p)\longrightarrow p\in F\bigr]
+\end{equation}
+\begin{proof}
+For any $p$ satisfying $R(S,p)$, the initial rule gives $q\in F$ for each $q\in S$. Hence $S\subseteq F$. The extension rule with $P=S$ now gives $p\in F$ from $R(S,p)$ and $S\subseteq F$.
+\end{proof}
+The theorem specifies no particular revelation satisfying $R(S,p)$. It distinguishes faith as an inward attitude from the judgment someone makes on its basis.
+
+\claim{44}{Two conditions for excluding mystical intuition}{§§181–183, printed pp. 256–260, especially pp. 257–258.}
+An entire class of intuitive contents might be absent at the outset yet enter indirectly through other judgments. This route closes if every test of such a content must already draw on at least one member of that class. The extension rule could then never introduce a first member.
+
+$A$ is the domain of candidate contents and $S$ supplies the agreed starting points. $R(P,p)$ says that $P$ can confirm or refute $p$. The class $F$ is generated from $S$ and $R$. The class proposed for exclusion is $I\subseteq A$. Both $P$ and $I$ may be empty.
+
+\begin{equation}
+\begin{aligned}
+&\forall I\subseteq A\,\Bigl[\Bigl(S\,\cap \,I=\emptyset \\
+&\hspace{3.15em}{}\land \forall P\subseteq A\,\forall p\in A\,\Bigl[\bigl(R(P,p)\land p\in I\bigr)\longrightarrow \exists q\in P\,\bigl[q\in I\bigr]\Bigr]\Bigr) \\
+&\hspace{2.52em}{}\longrightarrow F\,\cap \,I=\emptyset \Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+For $C=A\setminus I$, the premise $S\cap I=\varnothing$ gives $S\subseteq C$. To establish closure, suppose $P\subseteq C$ and $R(P,p)$. If $p\in I$, the second premise supplies a $q\in P\cap I$. Yet $P\subseteq C$ ensures $q\notin I$, a contradiction. Thus $p\in C$. Minimality yields $F\subseteq C$, or equivalently $F\cap I=\varnothing$.
+\end{proof}
+Whether ineffability secures both premises needs a separate argument. Testing a psychological report about a mystical experience need not test what the person understood through that experience.
+
+\work{MacFarlane}{Assessment Sensitivity}
+The distinction between a context of use and a context of assessment matters when a speaker’s taste changes. Constraining the two contexts to coincide limits the comparisons available to distinguish semantic theories.
+
+\claim{45}{A change of taste and the truth of an earlier assertion}{§1.4, pp. 21–23.}
+When I first tried the dish, I liked it and said it was tasty. Later my taste changed. If my original liking made the assertion true then, and my later dislike warrants judging that very assertion false, holding the utterance fixed and changing only the context of assessment can change its truth value.
+
+The food and flavor are fixed. The domain $C$ contains contexts of firsthand tasting. $L(u)$ says that the taster likes the flavor in $u$. The judgment $P(u,a)$ says that “This is tasty,” uttered in $u$, is true as assessed from $a$. The variables $u$, $a$, $y$ and $n$ range over $C$.
+
+\begin{equation}
+\begin{aligned}
+&\forall L\,\forall y\,\forall n\,\forall P\,\Bigl[\bigl(L(y)\land \neg L(n)\land \forall u\,\bigl(P(u,u)\leftrightarrow L(u)\bigr) \\
+&\hspace{3.78em}{}\land \forall u\,\forall a\,\bigl(\bigl(P(u,u)\land \neg L(a)\bigr)\longrightarrow \neg P(u,a)\bigr)\bigr) \\
+&\hspace{3.15em}{}\longrightarrow \neg \forall u\,\forall a\,\bigl(P(u,u)\leftrightarrow P(u,a)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+For $L$, $y$, $n$ and $P$ satisfying the four premises, $L(y)$ and the reverse implication in the third premise yield $P(y,y)$. Substituting $y$ for $u$ and $n$ for $a$ in the fourth premise gives $\neg P(y,n)$ from $P(y,y)$ and $\neg L(n)$. If truth for each use were invariant across assessments, we would have $P(y,y)\leftrightarrow P(y,n)$. The established truth of $P(y,y)$ would then imply $P(y,n)$, a contradiction.
+\end{proof}
+The premises interpret a norm of retraction in terms of falsity under reassessment. A change of taste alone does not yield that interpretation.
+
+\claim{46}{Three accounts of truth and retraction}{§1.4, pp. 21–23.}
+A constant verdict on taste cannot track opposing preferences. The speaker’s taste at the time explains the original entitlement to assert but fixes later assessment to that old preference. The assessor’s taste allows retraction. At a single assessment, a positive verdict and its denial cannot both be right.
+
+On the domain $C$ of contexts, $L$ denotes liking. The two conditions are $A(P)\equiv\forall u\,(P(u,u)\leftrightarrow L(u))$ and $R(P)\equiv\forall u\,\forall a\,((P(u,u)\land\neg L(a))\longrightarrow\neg P(u,a))$. For fixed $q$, $K(q,u,a)\equiv q$. Truth follows the user in $U(u,a)\equiv L(u)$ and the assessor in $V(u,a)\equiv L(a)$.
+
+\begin{equation}
+\begin{aligned}
+&\forall L\,\forall y\,\forall n\,\Bigl[\bigl(L(y)\land \neg L(n)\bigr) \\
+&\hspace{1.26em}{}\longrightarrow \bigl(\bigl(\forall q\,\neg A(K(q,\cdot ,\cdot ))\bigr)\land \bigl(A(U)\land \neg R(U)\bigr) \\
+&\hspace{2.52em}{}\land \bigl(A(V)\land R(V)\land \forall u\,\bigl(V(u,u)\longrightarrow L(u)\bigr) \\
+&\hspace{4.41em}{}\land \forall u\,\forall v\,\forall a\,\neg \bigl(V(u,a)\land \neg V(v,a)\bigr)\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+If the constant model for $q$ met $A$, then $L(y)$ would give $q$ and $q$ would give $L(n)$, contradicting $\neg L(n)$. Since $U(u,u)$ is $L(u)$, $A(U)$ holds. Also $U(u,u)\leftrightarrow U(u,a)$. If $R(U)$ held as well, assessment invariance would contradict the preceding theorem. Since $V(u,u)$ is $L(u)$, both $A(V)$ and $V(u,u)\longrightarrow L(u)$ hold. Dislike at $a$ directly implies $\neg V(u,a)$, establishing $R(V)$. When both utterances are assessed at $a$, the conjunction $V(u,a)\land\neg V(v,a)$ reduces to $L(a)\land\neg L(a)$, which is impossible.
+\end{proof}
+The comparison covers these three models. The failure of a constant valuation leaves open objectivist accounts that vary thresholds or comparison groups.
+
+\claim{47}{Two accounts agree whenever use and assessment coincide}{§1.4, pp. 21–23.}
+When someone says “This is tasty” and immediately assesses it by their current taste, the speaker’s and assessor’s tastes coincide. Further layers of negation and conjunction cannot disturb the agreement. The accounts can differ in truth value when the same earlier utterance is assessed after the preference has changed.
+
+The domain $C$ contains contexts, with $U(u,a)\equiv L(u)$ and $V(u,a)\equiv L(a)$. The fragment $F$ is generated from “tasty,” other atoms indexed by natural numbers, negation and conjunction. The function $H$ assigns the other atoms binary predicates on $C$. The expression $I(P,H,\varphi,u,a)$ evaluates $\varphi$ at use $u$ and assessment $a$ with $P$ interpreting “tasty.”
+
+\begin{equation}
+\forall L\,\forall H\,\forall \varphi \in F\,\forall u\in C\,\bigl[I(U,H,\varphi ,u,u)\leftrightarrow I(V,H,\varphi ,u,u)\bigr]
+\end{equation}
+\begin{proof}
+The proof proceeds by induction on the construction of $\varphi$. For “tasty” both sides reduce to $L(u)$. For any other atom $i$ both reduce to $H(i)(u,u)$. If $\varphi=\neg\psi$, the induction hypothesis gives agreement on $\psi$. Negating both sides preserves agreement. If $\varphi=\psi\land\chi$, the two induction hypotheses give agreement on $\psi$ and $\chi$ separately. Conjoining the corresponding judgments preserves that agreement.
+\end{proof}
+The induction covers the specified fragment. Attitude reports, quantifiers and operators that shift assessment contexts lie outside the proof.
+
+\work{Brandom}{From Empiricism to Expressivism}
+Possible histories of linguistic practice supply a domain over which to vary a classification. The force of a shared role depends both on which histories are admitted and on how finely the role is specified.
+
+\claim{48}{Extending the range of accessible linguistic histories}{Chapter 7, pp. 243–244, 264 n. 39 and 269.}
+Old examples still count when we widen the range of possible languages. A newly admitted language could have a word playing the sample’s role in a different grammatical category. To preserve the classification we must check all words sharing that role. The old example guarantees only that we have an instance.
+
+The history $w$, sample word $s$, occurrence relation $E(v,t)$, role function $r$ and grammatical category $C$ are fixed. For accessibility $X$, write $V(X,t)\equiv\exists v\,(X(w,v)\land E(v,t))$ and $F(t)\equiv r(t)=r(s)$. The condition $D(X)$ says at least one accessible word type shares the sample’s role and all such types belong to $C$.
+
+\begin{equation}
+\begin{aligned}
+&\forall A\,\forall B\,\Bigl[\bigl(\bigl(\forall v\,\bigl(A(w,v)\longrightarrow B(w,v)\bigr)\bigr)\land D(A)\bigr) \\
+&\hspace{1.89em}{}\longrightarrow \bigl(D(B)\leftrightarrow \forall v\,\forall t\,\bigl(\bigl(B(w,v)\land E(v,t)\land F(t)\bigr)\longrightarrow C(t)\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Given $B(w,v)$ and $E(v,t)$, the history $v$ witnesses $V(B,t)$. Together with $F(t)$, the universal part of $D(B)$ then yields $C(t)$. Conversely, $D(A)$ supplies a matching type $t_0$ and a history $v_0$ in which it occurs. Since $A(w,v_0)$ gives $B(w,v_0)$, we have $V(B,t_0)\land F(t_0)$. For any $t$ with $V(B,t)\land F(t)$, the definition of $V$ supplies a history $v$ in which $t$ occurs. The right side of the equivalence yields $C(t)$. This universal result and the witness $t_0$ together establish $D(B)$.
+\end{proof}
+Only the histories accessible from $w$ change. If the criteria for function or grammar changed too, an old example might no longer qualify.
+
+\claim{49}{Classification under every extension}{Chapter 7, pp. 243–244 and 269, read alongside chapter 5.}
+If every history can enter the comparison, stability under arbitrary extension requires the category to fit every matching word type that could actually occur somewhere. A merely imagined word type that occurs in no history supplies neither an instance nor a counterexample.
+
+The history $w$, sample $s$, role $r$, category $C$ and occurrence relation $E$ are fixed. The condition $F(t)\equiv r(t)=r(s)$ expresses agreement in role. The condition $D(X)$ says that some type playing the sample’s role occurs in a history $X$-accessible from $w$, and that every such type belongs to $C$. The variables $A$ and $B$ range over binary relations on histories.
+
+\begin{equation}
+\begin{aligned}
+&\forall A\,\Bigl[D(A)\longrightarrow \bigl(\bigl(\forall B\,\bigl(\bigl(\forall v\,\bigl(A(w,v)\longrightarrow B(w,v)\bigr)\bigr)\longrightarrow D(B)\bigr)\bigr) \\
+&\hspace{2.52em}{}\leftrightarrow \forall t\,\bigl(\bigl((\exists v\,E(v,t))\land F(t)\bigr)\longrightarrow C(t)\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+If every extension of $A$ preserves the classification, this holds in particular for the universal relation $B$, under which every history is accessible. If $t$ occurs in any $v$, that $v$ is accessible under $B$. Thus $F(t)$ and the universal part of $D(B)$ give $C(t)$. Conversely, suppose every matching type occurring in any history belongs to $C$. For any extension $B$, each occurrence $E(v,t)$ witnesses $\exists v\,E(v,t)$, so every accessible matching use qualifies. The preceding extension criterion now applies. The condition $D(A)$ supplies the instance and the argument just given establishes the universal condition, yielding $D(B)$.
+\end{proof}
+The forward proof admits the universal relation as an extension. Restrictions imposed by linguistic history or practice would require a defense of that step.
+
+\claim{50}{A criterion of shared role that reaches too far}{Chapter 7, pp. 236–241, two objections and three essays.}
+A classification can be accidentally right when only one example is available. A second linguistic history exposes how a coarse account of function groups grammatically different words together. A finer division repairs this example. Linguistic analysis must explain which differences in use warrant that division.
+
+The histories are $\{w,h_0,h_1\}$, the word types $\{0,1\}$, the sample $1$ and the category $C(t)\equiv t=1$. The function $r_0$ is constant and $r_1(t)=t$. The relation $E$ records occurrences. The condition $D(X,r)$ says that some type matching the sample’s role occurs in an $X$-accessible history from $w$, and every such type belongs to $C$.
+
+\begin{equation}
+\begin{aligned}
+&\exists E\,\exists A\,\exists B\,\Bigl[(\forall t\,\neg E(w,t))\land \bigl(\forall v\,\bigl(A(w,v)\longrightarrow B(w,v)\bigr)\bigr) \\
+&\hspace{3.78em}{}\land D(A,r_{0})\land \neg D(B,r_{0})\land D(B,r_{1})\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+The construction uses $E(v,t)\leftrightarrow v=h_t$ and $A(u,v)\leftrightarrow v=h_1$, with $B$ holding everywhere. No type occurs at $w$, and $B$ includes all histories accessible under $A$. Under $A$ only $1$ provides an instance, and $C(1)$ holds. Even with the indiscriminate function $r_0$, we have $D(A,r_0)$. Under $B$ the history $h_0$ brings $0$ into consideration. Since $r_0(0)=r_0(1)$ but $\neg C(0)$, we obtain $\neg D(B,r_0)$. With $r_1$, agreement in role forces $t=1$. The history $h_1$ still supplies a witness, establishing $D(B,r_1)$.
+\end{proof}
+The finer model labels each role by the word type itself. An independent criterion of function still has to come from linguistic practice.
+
+\work{Velleman}{Foundations for Moral Relativism}
+The question here is what an avowal of shyness under a virtual identity can show about the history of that disposition. The reports are idealized as accurate at the times they cover.
+
+\claim{51}{Self-reports and the acquisition of a disposition}{Chapter 2, printed pp. 18–21, reconstructing a disposition.}
+A player reports feeling shy in a game. Even accurate reports leave room for two uncertainties. The player may have been shy from the beginning. Shyness may also have arisen and subsided during an unreported interval. If dispositions can fluctuate freely, any missing time can hide the difference between two histories.
+
+Time ranges over the natural numbers. Time $0$ is the baseline. It may itself be observed. Histories $d$ and $e$ track shyness under one virtual identity, with $1$ for shy and $0$ otherwise. The predicate $O(n)$ marks a reliable self-report. The condition $G(d)\equiv d(0)=0\land\exists k\,(d(k+1)=1)$ describes an onset.
+
+\begin{equation}
+\begin{aligned}
+&\forall O\,\Bigl[\bigl(\forall d\,\forall e\,\bigl(\bigl(\bigl(\forall n\,\bigl(O(n)\longrightarrow d(n)=e(n)\bigr)\bigr)\land G(d)\bigr)\longrightarrow G(e)\bigr)\bigr) \\
+&\hspace{2.52em}{}\leftrightarrow \forall n\,O(n)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Suppose the left side holds. If $O(0)$ fails, consider a history $d$ beginning at $0$ and staying at $1$ thereafter, and a history $e$ constantly equal to $1$. They agree wherever observed, yet $G(d)$ and $\neg G(e)$ hold. If a positive time $k+1$ is missing, a history $d$ equal to $1$ only at $k+1$ agrees wherever observed with a history $e$ constantly equal to $0$. Again the reports match while the onset judgments differ. Either gap contradicts the left side. Every time must therefore be observed. Conversely, if $\forall n\,O(n)$, agreement on observed times gives pointwise equality. Function extensionality yields $d=e$, so $G(d)$ implies $G(e)$ by substitution.
+\end{proof}
+The criterion must work for all possible histories. Particular cases may need far less evidence. A known baseline and one later report can suffice for a positive finding.
+
+\claim{52}{Two histories of shyness from the first observation}{II, printed pp. 20–21, read with pp. 11 and 15.}
+The same player’s reports support two histories. The player may just have become shy in this role or may have been shy before anyone began listening. Even if shyness persists forever once acquired and every subsequent moment is recorded, the histories remain indistinguishable.
+
+Histories $d$ and $e$ map natural numbers to $\{0,1\}$. The value $1$ means shy under the virtual identity. The condition $P(d)\equiv\forall i\,\forall j\,((i\le j\land d(i)=1)\longrightarrow d(j)=1)$ states persistence. The condition $G(d)\equiv d(0)=0\land\exists k\,(d(k+1)=1)$ states onset.
+
+\begin{equation}
+\exists d\,\exists e\,\Bigl[P(d)\land P(e)\land \bigl(\forall n\,\bigl(n>0\longrightarrow d(n)=e(n)\bigr)\bigr)\land G(d)\land \neg G(e)\Bigr]
+\end{equation}
+\begin{proof}
+In the first history, $d(n)=1$ exactly when $n>0$. In the second, $e(n)=1$ at every time. If $d(i)=1$ and $i\le j$, then $0<i\le j$, so $d(j)=1$. The constant history $e$ also satisfies persistence. At every positive time both histories return $1$. All subsequent reports agree. Since $d(0)=0$ and $d(1)=1$, $G(d)$ holds. Since $e(0)=1$, the first conjunct of $G(e)$ fails.
+\end{proof}
+The comparison concerns one identity. It leaves open the player’s disposition outside the game and whether playing caused a change.
+
+\claim{53}{When the first and last observations suffice}{Chapter 2, printed p. 21, completing the evidence.}
+A player who begins without shyness and ends the interval shy must have changed during it. Suppose instead the player is shy at neither endpoint. If shyness persists once acquired, the lack of shyness at the endpoint rules out any earlier episode in the interval.
+
+A history $d$ maps natural numbers to $\{0,1\}$, with $1$ for shyness. Persistence $P(d)$ means $\forall i\,\forall j\,((i\le j\land d(i)=1)\longrightarrow d(j)=1)$. The observation interval runs from $0$ through $n+1$. Both $k$ and $n$ are natural numbers.
+
+\begin{equation}
+\begin{aligned}
+&\forall d\,\Bigl[P(d)\longrightarrow \forall n\,\bigl(\bigl(d(0)=0\land \exists k\,\bigl(k\le n\land d(k+1)=1\bigr)\bigr) \\
+&\hspace{3.78em}{}\leftrightarrow \bigl(d(0)=0\land d(n+1)=1\bigr)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Under $P(d)$, the left side gives $d(0)=0$ and a witness $k$ with $k\le n$ and $d(k+1)=1$. From $k\le n$ it follows that $k+1\le n+1$. Persistence at these two times gives $d(n+1)=1$. Conversely, the right side gives $d(0)=0$, and $k=n$ supplies the required witness since $n\le n$ and $d(n+1)=1$.
+\end{proof}
+Persistence carries an intermediate occurrence to the endpoint. A difference between the endpoints already establishes change without persistence. The endpoints alone cannot explain its cause.
+
+\work{Weatherson}{Knowledge: A Human Interest Story}
+An inference over a short distance may yield a claim from which a further inference of the same length would seem available. Iterating the rule reveals the difference between accepting the conclusion and changing the evidential starting point.
+
+\claim{54}{From three miles to five in two extrapolations}{§9.6, printed pp. 235–237.}
+For $d$ equal to three miles and $m$ to one, observation out to three miles warrants a conclusion about four. Starting again from four takes us to five. Yet using the same three-mile observation twice still gives us only three miles of observation. Once the intermediate step is eliminated, the five-mile conclusion exceeds the original warrant.
+
+The radius $d$ measures an unbroken region of observation around a single center, and $m$ is the distance allowed in one extrapolation. All quantities are natural numbers. The condition $S_m(x,y)\equiv y\le x+m$ licenses an inference from $x$ to $y$. Combining two bodies of evidence gives $x\sqcup y=\max(x,y)$.
+
+\begin{equation}
+\begin{aligned}
+&\forall d\,\forall m\,\Bigl[m>0\longrightarrow \bigl(S_{m}(d,d+m)\land S_{m}(d\sqcup d,d+m) \\
+&\hspace{3.78em}{}\land S_{m}((d+m)\sqcup d,d+2m)\land \neg S_{m}(d\sqcup d,d+2m)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Since $d+m\le d+m$, the first extrapolation is licensed. Duplicating the original evidence leaves this unchanged because $d\sqcup d=d$. When the first conclusion serves as a new starting point, combining it with the old evidence gives the radius $(d+m)\sqcup d=d+m$. The next step is licensed since $d+2m\le(d+m)+m$. A direct inference would require $d+2m\le d+m$. Since $m>0$, the reverse strict inequality holds.
+\end{proof}
+This extends the example to positive integer margins and concentric regions without gaps. The model leaves aside how independent sources of evidence might reinforce each other.
+
+\claim{55}{When cut holds for a fixed extrapolation margin}{§9.6, the limit of the margin model.}
+Each new starting point restores the same extrapolation allowance. Any positive allowance lets us take a conclusion as a new ground and reach beyond what the original grounds support. At zero, each step can only narrow the range. Replacing an intermediate conclusion with its ground is then always safe.
+
+The variables $m$, $g$, $\delta$, $a$ and $b$ range over $\mathbb{N}$. The definitions are $S_m(x,y)\equiv y\le x+m$ and $x\sqcup y\equiv\max(x,y)$. The original radii are $g$ and $\delta$, the intermediate conclusion $a$ and the final conclusion $b$. Cut replaces $a$ in the second inference by the ground $g$ from which $a$ was inferred.
+
+\begin{equation}
+\begin{aligned}
+&\forall m\,\Bigl[\bigl(\forall g\,\forall \delta \,\forall a\,\forall b\,\bigl(\bigl(S_{m}(g,a)\land S_{m}(a\sqcup \delta ,b)\bigr)\longrightarrow S_{m}(g\sqcup \delta ,b)\bigr)\bigr) \\
+&\hspace{2.52em}{}\leftrightarrow m=0\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Suppose cut holds. If $m\ne 0$, then $m>0$ because $m$ is a natural number. For $g=\delta=3$, $a=3+m$ and $b=3+2m$, the preceding example gives $S_m(g,a)$ and $S_m(a\sqcup\delta,b)$ together with $\neg S_m(g\sqcup\delta,b)$. This contradicts cut. Conversely, when $m=0$ the premises become $a\le g$ and $b\le a\sqcup\delta$. Monotonicity of the maximum gives $a\sqcup\delta\le g\sqcup\delta$. Transitivity yields $b\le g\sqcup\delta$, exactly $S_0(g\sqcup\delta,b)$.
+\end{proof}
+The equivalence depends on a fixed additive rule. A prediction ceiling that stays put when the starting point moves may permit both modest extrapolation and cut.
+
+\claim{56}{Inferred knowledge as fresh evidence}{§§9.6–9.7, printed pp. 237–239.}
+Suppose I know what holds out to four miles. If that knowledge gives me a fresh observational basis, I can extend the claim to five. Yet I have observed only three miles, and we require inferences based on present evidence to stop at four. Together the conditions rule out restarting the inference from what I just came to know.
+
+For natural numbers $d$, $m$, $a$ and $b$, the inference condition is $S_m(x,y)\equiv y\le x+m$. The predicate $K(a)$ means that the claim covering radius $a$ is known. The predicate $E(a)$ admits that claim as evidence for a fresh start. The third premise keeps every inference licensed by current evidence within the range licensed by the original observations.
+
+\begin{equation}
+\begin{aligned}
+&\forall d\,\forall m\,\forall K\,\forall E\,\Bigl[\bigl(m>0\land K(d+m) \\
+&\hspace{3.78em}{}\land \forall a\,\forall b\,\bigl(\bigl(E(a)\land S_{m}(a,b)\bigr)\longrightarrow S_{m}(d,b)\bigr)\bigr) \\
+&\hspace{1.89em}{}\longrightarrow \bigl(\neg \forall a\,\bigl(K(a)\longrightarrow E(a)\bigr)\land \neg E(d+m) \\
+&\hspace{5.04em}{}\land \neg S_{m}(d,d+2m)\land S_{m}(d+m,d+2m)\bigr)\Bigr]
+\end{aligned}
+\end{equation}
+\begin{proof}
+Since $m>0$, the extrapolation example gives $\neg S_m(d,d+2m)$. Yet $d+2m=(d+m)+m$, so $S_m(d+m,d+2m)$. If $E(d+m)$ held, the condition on evidence with $a=d+m$ and $b=d+2m$ would give $S_m(d,d+2m)$, a contradiction. Hence $\neg E(d+m)$. We already have $K(d+m)$. If every known claim counted as such evidence, we would again obtain $E(d+m)$, a contradiction. The denial of the universal claim, the specific denial of $E(d+m)$ and the two range judgments give the required conjunction.
+\end{proof}
+Knowledge of the four-mile claim and the restriction on evidence are explicit premises. A wider challenge to identifying knowledge with evidence would require a defense of this use of evidence.
+
+\clearpage
+\backsection{Register of Lean declarations}\label{register}
+Each entry gives the fully qualified theorem name and its type. Line numbers refer to the files in \texttt{PhilosophyLean/}. A shortened constant in a type can be resolved in that declaration’s namespace. The source also records the definitions, auxiliary results and proof terms.
+\medskip
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:1]{\textbf{1.}}\quad\textit{How one apperception can accompany every representation}\phantomsection\label{type:1}\par}
+{\footnotesize KantCritiques.lean, line 3961\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}APath1781.\allowbreak{}commonApperception\par\smallskip
+∀ \{R E S : Type\} (canEnter : R → E → Prop) (belongs : E → S → Prop) (canOwn : S → R → Prop), (∀ (r : R), ∃ e, canEnter r e) → (∃ s, ∀ (e : E), belongs e s) → (∀ (r : R) (e : E) (s : S), canEnter r e → belongs e s → canOwn s r) → ∃ s, ∀ (r : R), canOwn s r\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:2]{\textbf{2.}}\quad\textit{A common consciousness and the temporal order of objects}\phantomsection\label{type:2}\par}
+{\footnotesize KantCritiques.lean, line 7314\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}Analogies1781.\allowbreak{}unitedYetUndetermined\par\smallskip
+Together recordOfPast ∧ ∀ \{K : Type\} (order : Nat → K), order 0 = order 1 → ¬FormCriterion order fun i => i = 0\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:3]{\textbf{3.}}\quad\textit{Existence judgments grounded in actual perception}\phantomsection\label{type:3}\par}
+{\footnotesize KantCritiques.lean, line 9582\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}CriticalUse.\allowbreak{}leastExtension\par\smallskip
+∀ \{X : Type\} (start : X → Prop) (edge : X → X → Prop), (∀ (x : X), start x → reached start edge x) ∧ (∀ (x y : X), reached start edge x → edge x y → reached start edge y) ∧ ∀ (q : X → Prop), (∀ (x : X), start x → q x) → (∀ (x y : X), q x → edge x y → q y) → ∀ (x : X), reached start edge x → q x\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:4]{\textbf{4.}}\quad\textit{Judging existence before perceiving the object}\phantomsection\label{type:4}\par}
+{\footnotesize KantCritiques.lean, line 9597\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}CriticalUse.\allowbreak{}meetActual\par\smallskip
+∀ \{X : Type\} \{s : Sensibility X\} (p : Perception s) (edge : X → X → Prop), (∀ (y x : X), p.\allowbreak{}path y x ↔ ∃ n, Steps edge y n x) → ∀ (x : X), Actual p x ↔ reached p.\allowbreak{}perceived edge x\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:5]{\textbf{5.}}\quad\textit{How an odorless object defeats both judgments}\phantomsection\label{type:5}\par}
+{\footnotesize KantCritiques.lean, line 10550\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}Opposition.\allowbreak{}neither\par\smallskip
+∀ (D P : Prop), ¬(D ∧ P) ∧ ¬(D ∧ ¬P) ↔ ¬D\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:6]{\textbf{6.}}\quad\textit{What finitude and infinity both presuppose}\phantomsection\label{type:6}\par}
+{\footnotesize KantCritiques.lean, line 10571\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}Opposition.\allowbreak{}magnitude\par\smallskip
+∀ (whole infinite finite split : Prop), (infinite ↔ whole ∧ split) → (finite ↔ whole ∧ ¬split) → (¬infinite ∧ ¬finite ↔ ¬whole)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:7]{\textbf{7.}}\quad\textit{Freedom as the ground of being of the moral law}\phantomsection\label{type:7}\par}
+{\footnotesize KantCritiques.lean, line 1641\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KpV.\allowbreak{}Preface.\allowbreak{}ratioEssendi\par\smallskip
+∀ \{A I X : Type\} (c : Account A I X), RationalForm c → ¬Free c → ¬Universal c.\allowbreak{}rule.\allowbreak{}valid\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:8]{\textbf{8.}}\quad\textit{The moral law as the ground of our knowledge of freedom}\phantomsection\label{type:8}\par}
+{\footnotesize KantCritiques.lean, line 1654\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KpV.\allowbreak{}Preface.\allowbreak{}ratioCognoscendi\par\smallskip
+∀ \{A I X W : Type\} (c : W → Account A I X) (allowed : W → Prop), (∀ (w : W), allowed w → RationalForm (c w)) → (∃ w, allowed w ∧ Universal (c w).\allowbreak{}rule.\allowbreak{}valid) → (∃ w, allowed w ∧ ¬Free (c w)) → (∃ w, allowed w ∧ Free (c w)) ∧ ¬Warrant c allowed ∧ Warrant c (WithLaw c allowed)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:9]{\textbf{9.}}\quad\textit{The same natural antecedents, different grounds of legislation}\phantomsection\label{type:9}\par}
+{\footnotesize KantCritiques.lean, line 1698\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KpV.\allowbreak{}Preface.\allowbreak{}sameHistory\par\smallskip
+let c := fun b => casesOfWill b False; (∀ (x : Ground), (c true).\allowbreak{}antecedent x ↔ (c false).\allowbreak{}antecedent x) ∧ (∃ w, Free (c w)) ∧ (¬Warrant c fun x => True) ∧ Warrant c (WithLaw c fun x => True)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:10]{\textbf{10.}}\quad\textit{The demand for assent and the demonstrability of beauty}\phantomsection\label{type:10}\par}
+{\footnotesize KantCritiques.lean, line 1196\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KU.\allowbreak{}antinomyOfTaste\par\smallskip
+∀ \{X A C : Type\} \{t : Taste A X C\} \{a : A\} \{x : X\}, Common t → Pure t a x → (t.\allowbreak{}actual a x false → Accounted t a x) → ∀ \{G : Type\} (grounds determinate : G → Prop), (Exemplary t x → ∃ g, grounds g) → (∀ (g : G), grounds g → determinate g → t.\allowbreak{}concept a x) → (∃ g, grounds g ∧ ¬determinate g) ∧ ¬∃ g, grounds g ∧ determinate g\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:11]{\textbf{11.}}\quad\textit{From an undetermined ground to an indeterminable one}\phantomsection\label{type:11}\par}
+{\footnotesize KantCritiques.lean, line 9247\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KU.\allowbreak{}Dispute.\allowbreak{}indeterminable\par\smallskip
+∀ \{G X A C W : Type\} \{t : Taste A X C\} \{a : A\} \{x : X\}, Common t → Pure t a x → (t.\allowbreak{}actual a x false → Accounted t a x) → ∀ (grounds canSpecify : G → Prop) (clarifies : G → W → Prop), (Exemplary t x → ∃ g, grounds g) → (∀ (g : G), canSpecify g → ∃ w, clarifies g w) → (∀ (g : G) (w : W), grounds g → clarifies g w → t.\allowbreak{}concept a x) → (∃ g, grounds g ∧ ¬canSpecify g) ∧ ¬∃ g w, grounds g ∧ clarifies g w\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:12]{\textbf{12.}}\quad\textit{Resolving the antinomy and identifying its ground}\phantomsection\label{type:12}\par}
+{\footnotesize KantCritiques.lean, line 9273\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KU.\allowbreak{}Dispute.\allowbreak{}resolutionWithoutIdentification\par\smallskip
+∃ grounds canSpecify, (∀ (w : Bool), (∃ g, grounds w g) ∧ ¬∃ g, grounds w g ∧ canSpecify g) ∧ (∃ g, canSpecify g) ∧ ¬∃ g, ∀ (w : Bool), grounds w g\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:13]{\textbf{13.}}\quad\textit{Where mutual recognition lies within recognition}\phantomsection\label{type:13}\par}
+{\footnotesize HegelSpiritRight.lean, line 260\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}mutual\_maximal\par\smallskip
+∀ \{A : Type\} \{r d : A → A → Prop\}, (∀ (a b : A), d a b → r a b) → (∀ (a b : A), d a b → d b a) → ∀ (a b : A), d a b → Mutual r a b\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:14]{\textbf{14.}}\quad\textit{The roles in one-sided recognition}\phantomsection\label{type:14}\par}
+{\footnotesize HegelSpiritRight.lean, line 268\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}one\_sided\par\smallskip
+∀ \{A : Type\} \{r : A → A → Prop\} \{a b : A\}, r a b → ¬r b a → ¬Mutual r a b ∧ ¬Expresses UnorderedView fun q => r q.\allowbreak{}fst q.\allowbreak{}snd\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:15]{\textbf{15.}}\quad\textit{How a struggle to the death defeats recognition}\phantomsection\label{type:15}\par}
+{\footnotesize HegelSpiritRight.lean, line 275\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}death\_breaks\_recognition\par\smallskip
+∀ \{A : Type\} \{alive : A → Prop\} \{r : A → A → Prop\}, (∀ (a b : A), r a b → alive a) → ∀ \{a b : A\}, ¬alive b → ¬Mutual r a b\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:16]{\textbf{16.}}\quad\textit{When one return entails all three}\phantomsection\label{type:16}\par}
+{\footnotesize HegelLogicSystem.lean, line 1251\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}circleCriterion\par\smallskip
+∀ \{A B C : Type\} (f : A → B) (g : B → C) (h : C → A), ThreeInferences f g h ↔ Returns f g h ∧ Onto f ∧ Onto g\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:17]{\textbf{17.}}\quad\textit{A complete circuit can miss a determination of Nature}\phantomsection\label{type:17}\par}
+{\footnotesize HegelLogicSystem.lean, line 1262\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}oneReturnIsInsufficient\par\smallskip
+∃ f g h, Returns f g h ∧ ¬ThreeInferences f g h\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:18]{\textbf{18.}}\quad\textit{What pointwise return requires of each transition}\phantomsection\label{type:18}\par}
+{\footnotesize HegelLogicSystem.lean, line 1270\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}allLegsFaithful\par\smallskip
+∀ \{A B C : Type\} \{f : A → B\} \{g : B → C\} \{h : C → A\}, ThreeInferences f g h → (Onto f ∧ ∀ (x y : A), f x = f y → x = y) ∧ (Onto g ∧ ∀ (x y : B), g x = g y → x = y) ∧ Onto h ∧ ∀ (x y : C), h x = h y → x = y\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:19]{\textbf{19.}}\quad\textit{When additional work increases the surplus}\phantomsection\label{type:19}\par}
+{\footnotesize HegelSpiritRight.lean, line 5475\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}excess\_grows\par\smallskip
+∀ \{output demand : Nat\}, demand ≤ output → ∀ (extra absorbed : Nat), output - demand < output + extra - (demand + absorbed) ↔ absorbed < extra\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:20]{\textbf{20.}}\quad\textit{How far transfers and work can cover a shortfall}\phantomsection\label{type:20}\par}
+{\footnotesize HegelSpiritRight.lean, line 5486\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}relief\_condition\par\smallskip
+∀ \{output demand : Nat\}, demand ≤ output → ∀ (gap absorbed cap : Nat), (∃ gift earned, Plan gap output demand absorbed cap gift earned) ↔ gap - absorbed ≤ cap\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:21]{\textbf{21.}}\quad\textit{Two outcomes when work is the only remedy}\phantomsection\label{type:21}\par}
+{\footnotesize HegelSpiritRight.lean, line 5499\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}work\_alone\par\smallskip
+∀ \{output demand gap : Nat\}, demand ≤ output → 0 < gap → (¬∃ gift earned, Plan gap output demand 0 0 gift earned) ∧ ∃ earned, Plan gap output demand gap 0 0 earned\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:22]{\textbf{22.}}\quad\textit{Why an absolute beginning cannot already be determinate}\phantomsection\label{type:22}\par}
+{\footnotesize HegelLogicSystem.lean, line 92\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}HegelLogic.\allowbreak{}unmediatedBeginning\par\smallskip
+∀ \{F : Type\} \{p : F → Prop\} (a : Analysis p), Unmediated a → EmptyContent p\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:23]{\textbf{23.}}\quad\textit{How pure being and pure nothing agree in content}\phantomsection\label{type:23}\par}
+{\footnotesize HegelLogicSystem.lean, line 124\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}HegelLogic.\allowbreak{}fromOpeningToSameness\par\smallskip
+∀ \{F : Type\} \{being nothing : F → Prop\} (a : Analysis being), Unmediated a → EmptyContent nothing → SameContent being nothing ∧ ¬Difference nothing being\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:24]{\textbf{24.}}\quad\textit{Why sameness of content leaves transition open}\phantomsection\label{type:24}\par}
+{\footnotesize HegelLogicSystem.lean, line 153\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}HegelLogic.\allowbreak{}transitionUnderdetermined\par\smallskip
+∃ v, SameContent (v being) (v nothing) ∧ ∃ r s, BothWays r ∧ ¬BothWays s\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:25]{\textbf{25.}}\quad\textit{Marks that distinguish zero from one}\phantomsection\label{type:25}\par}
+{\footnotesize FregeRussellBooks.lean, line 4322\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Frege.\allowbreak{}Book.\allowbreak{}Series.\allowbreak{}newBoundary\par\smallskip
+∀ \{A I : Type u\} (C : Counting A A) (test : I → A → Prop), (∀ (i : I), test i C.\allowbreak{}zero ↔ test i (one C)) → ¬∃ m, ∀ (x : A), satisfies test x m ↔ ∃ d, C.\allowbreak{}Next d x\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:26]{\textbf{26.}}\quad\textit{Two functions with the same range can differ in continuity}\phantomsection\label{type:26}\par}
+{\footnotesize FregeRussellBooks.lean, line 11934\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Frege.\allowbreak{}Book.\allowbreak{}Neighbourhood.\allowbreak{}richerTest\par\smallskip
+(∀ (m : Marks Bool), satisfies hits Prod.\allowbreak{}fst m ↔ satisfies hits Prod.\allowbreak{}snd m) ∧ atPoint near disc Prod.\allowbreak{}fst (false, false) ∧ ¬atPoint near disc Prod.\allowbreak{}snd (false, false)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:27]{\textbf{27.}}\quad\textit{Composing two judgments of continuity}\phantomsection\label{type:27}\par}
+{\footnotesize FregeRussellBooks.lean, line 11918\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Frege.\allowbreak{}Book.\allowbreak{}Neighbourhood.\allowbreak{}composite\par\smallskip
+∀ \{X Y Z : Type\} (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (W : Z → (Z → Prop) → Prop) (f : X → Y) (g : Y → Z) (x : X), atPoint U V f x → atPoint V W g (f x) → atPoint U W (fun a => g (f a)) x\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:28]{\textbf{28.}}\quad\textit{When a preimage is itself a neighborhood}\phantomsection\label{type:28}\par}
+{\footnotesize FregeRussellBooks.lean, line 11948\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Frege.\allowbreak{}Book.\allowbreak{}Neighbourhood.\allowbreak{}inverseImage\par\smallskip
+∀ \{X Y : Type\} (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (f : X → Y) (x : X), (∀ (s t : X → Prop), U x s → (∀ (a : X), s a → t a) → U x t) → (atPoint U V f x ↔ ∀ (t : Y → Prop), V (f x) t → U x fun a => t (f a))\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:29]{\textbf{29.}}\quad\textit{Singleton neighborhoods separate the two formulations}\phantomsection\label{type:29}\par}
+{\footnotesize FregeRussellBooks.lean, line 11958\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Frege.\allowbreak{}Book.\allowbreak{}Neighbourhood.\allowbreak{}expansionLimit\par\smallskip
+∃ U, atPoint U disc id false ∧ ¬∀ (t : Bool → Prop), disc false t → U false fun a => t (id a)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:30]{\textbf{30.}}\quad\textit{Four connectives expressed through incompatibility}\phantomsection\label{type:30}\par}
+{\footnotesize FregeRussellBooks.lean, line 1080\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Russell.\allowbreak{}Book.\allowbreak{}incompatibilityBasis\par\smallskip
+∀ (p q : Prop), (incompatible p p ↔ ¬p) ∧ (incompatible (incompatible p p) (incompatible q q) ↔ p ∨ q) ∧ (incompatible p (incompatible q q) ↔ p → q) ∧ (incompatible (incompatible p q) (incompatible p q) ↔ p ∧ q)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:31]{\textbf{31.}}\quad\textit{How the fourth principle exchanges disjuncts}\phantomsection\label{type:31}\par}
+{\footnotesize FregeRussellBooks.lean, line 12037\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Russell.\allowbreak{}Book.\allowbreak{}Conclusion.\allowbreak{}fourth\par\smallskip
+∀ (p q r : Prop), implies (p ∨ q ∨ r) (q ∨ p ∨ r)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:32]{\textbf{32.}}\quad\textit{How the fifth principle preserves a common disjunct}\phantomsection\label{type:32}\par}
+{\footnotesize FregeRussellBooks.lean, line 12043\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Russell.\allowbreak{}Book.\allowbreak{}Conclusion.\allowbreak{}fifth\par\smallskip
+∀ (p q r : Prop), implies (implies q r) (implies (p ∨ q) (p ∨ r))\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:33]{\textbf{33.}}\quad\textit{Transitivity from the fifth and fourth principles}\phantomsection\label{type:33}\par}
+{\footnotesize FregeRussellBooks.lean, line 12048\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Russell.\allowbreak{}Book.\allowbreak{}Conclusion.\allowbreak{}ordered\_chain\par\smallskip
+∀ (p q r : Prop), implies (implies p q) (implies (implies q r) (implies p r))\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:34]{\textbf{34.}}\quad\textit{A shorter proof when both implications are given}\phantomsection\label{type:34}\par}
+{\footnotesize FregeRussellBooks.lean, line 1099\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Russell.\allowbreak{}Book.\allowbreak{}implicationChain\par\smallskip
+∀ \{p q r : Prop\}, implies p q → implies q r → implies p r\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:35]{\textbf{35.}}\quad\textit{When a sign lets us recover a content}\phantomsection\label{type:35}\par}
+{\footnotesize LanguageConstruction.lean, line 9598\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}TractatusProjection.\allowbreak{}usableRule\par\smallskip
+∀ \{S A B : Type\} (e : S → A) (m : S → B), recoverable e m ↔ ∀ (s t : S), e s = e t → m s = m t\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:36]{\textbf{36.}}\quad\textit{Recovering a score from a record and a record from a score}\phantomsection\label{type:36}\par}
+{\footnotesize LanguageConstruction.lean, line 9612\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}TractatusProjection.\allowbreak{}discAndScore\par\smallskip
+∀ \{S A B C : Type\} (disc : S → A) (score : S → B) (music : S → C), recoverable disc music → recoverable score music → (recoverable disc score ∧ recoverable score disc ↔ ∀ (x y : S), music x = music y → (disc x = disc y ↔ score x = score y))\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:37]{\textbf{37.}}\quad\textit{Recognizing the music without recovering the score}\phantomsection\label{type:37}\par}
+{\footnotesize LanguageConstruction.lean, line 9621\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}TractatusProjection.\allowbreak{}oneWorkTwoSpellings\par\smallskip
+let disc := fun p => p.\allowbreak{}fst; recoverable disc Prod.\allowbreak{}fst ∧ recoverable id Prod.\allowbreak{}fst ∧ ¬recoverable disc id\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:38]{\textbf{38.}}\quad\textit{The direction of inference and the possibilities excluded}\phantomsection\label{type:38}\par}
+{\footnotesize LanguageConstruction.lean, line 125\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Tractatus.\allowbreak{}senseInclusion\par\smallskip
+∀ \{A : Type\} (q p : Formula A), Consequence [q] p ↔ ContentPart p q\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:39]{\textbf{39.}}\quad\textit{When a single bipolar proposition can assert both claims}\phantomsection\label{type:39}\par}
+{\footnotesize LanguageConstruction.lean, line 1954\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}TractatusTable.\allowbreak{}commonAssertion\par\smallskip
+∀ \{A : Type\} \{p q : Formula A\}, Bipolar p → ((∃ r, Bipolar r ∧ Consequence [r] p ∧ Consequence [r] q) ↔ ∃ w, Ground p w ∧ Ground q w)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:40]{\textbf{40.}}\quad\textit{Three, two, and a reported total of four}\phantomsection\label{type:40}\par}
+{\footnotesize LanguageConstruction.lean, line 9156\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Aufbau.\allowbreak{}Boundary.\allowbreak{}apple\_rule\par\smallskip
+Reports 3 2 4 ∧ ¬∃ x y z, Reports x y z ∧ z = x + y\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:41]{\textbf{41.}}\quad\textit{When two lists of apples give a total of four}\phantomsection\label{type:41}\par}
+{\footnotesize LanguageConstruction.lean, line 10027\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}AufbauReality.\allowbreak{}apples\par\smallskip
+∀ (shared : Nat), shared ≤ 2 → (3 + 2 = 4 + shared ↔ shared = 1) ∧ (3 + 2 - shared = 5 ↔ shared = 0)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:42]{\textbf{42.}}\quad\textit{The smallest domain generated by shared experience}\phantomsection\label{type:42}\par}
+{\footnotesize LanguageConstruction.lean, line 9131\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Aufbau.\allowbreak{}Boundary.\allowbreak{}minimal\par\smallskip
+∀ \{A : Type\} \{seed : A → Prop\} \{R : (A → Prop) → A → Prop\} (C : A → Prop), (∀ (p : A), seed p → C p) → (∀ (P : A → Prop) (p : A), R P p → (∀ (q : A), P q → C q) → C p) → ∀ (p : A), InField seed R p → C p\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:43]{\textbf{43.}}\quad\textit{When a claim based on revelation is open to testing}\phantomsection\label{type:43}\par}
+{\footnotesize LanguageConstruction.lean, line 9149\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Aufbau.\allowbreak{}Boundary.\allowbreak{}contact\par\smallskip
+∀ \{A : Type\} \{seed : A → Prop\} \{R : (A → Prop) → A → Prop\} \{p : A\}, R seed p → InField seed R p\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:44]{\textbf{44.}}\quad\textit{Two conditions for excluding mystical intuition}\phantomsection\label{type:44}\par}
+{\footnotesize LanguageConstruction.lean, line 9140\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Aufbau.\allowbreak{}Boundary.\allowbreak{}island\par\smallskip
+∀ \{A : Type\} \{seed : A → Prop\} \{R : (A → Prop) → A → Prop\} (I : A → Prop), (∀ (p : A), seed p → ¬I p) → (∀ (P : A → Prop) (p : A), R P p → I p → ∃ q, P q ∧ I q) → ∀ (p : A), InField seed R p → ¬I p\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:45]{\textbf{45.}}\quad\textit{A change of taste and the truth of an earlier assertion}\phantomsection\label{type:45}\par}
+{\footnotesize Assessment.lean, line 29\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Assessment.\allowbreak{}extension\_obstruction\par\smallskip
+∀ \{C : Type\} (likes : C → Prop) \{y n : C\}, likes y → ¬likes n → ∀ (p : Claim C), tracksAssertion p likes → tracksRetraction p likes → ¬fixedExtension p\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:46]{\textbf{46.}}\quad\textit{Three accounts of truth and retraction}\phantomsection\label{type:46}\par}
+{\footnotesize Assessment.lean, line 39\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Assessment.\allowbreak{}taste\_comparison\par\smallskip
+∀ \{C : Type\} (likes : C → Prop) \{y n : C\}, likes y → ¬likes n → (∀ (constant : Prop), ¬tracksAssertion (fun x x => constant) likes) ∧ (tracksAssertion (personal likes) likes ∧ ¬tracksRetraction (personal likes) likes) ∧ tracksAssertion (assessed likes) likes ∧ tracksRetraction (assessed likes) likes ∧ (∀ (u : C), assessed likes u u → likes u) ∧ ∀ (u v a : C), ¬(assessed likes u a ∧ ¬assessed likes v a)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:47]{\textbf{47.}}\quad\textit{Two accounts agree whenever use and assessment coincide}\phantomsection\label{type:47}\par}
+{\footnotesize Assessment.lean, line 66\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Assessment.\allowbreak{}diagonal\_fragment\par\smallskip
+∀ \{C : Type\} (likes : C → Prop) (rest : Nat → Claim C) (q : TasteForm) (u : C), interpret (personal likes) rest q u u ↔ interpret (assessed likes) rest q u u\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:48]{\textbf{48.}}\quad\textit{Extending the range of accessible linguistic histories}\phantomsection\label{type:48}\par}
+{\footnotesize Brandom.lean, line 3010\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histories.\allowbreak{}extend\par\smallskip
+∀ \{W T R : Type\} (A B : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop), (∀ (v : W), A w v → B w v) → distributed (virtualAt A actual w) role s cat → (distributed (virtualAt B actual w) role s cat ↔ ∀ (v : W), B w v → ∀ (t : T), actual v t → role t = role s → cat t)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:49]{\textbf{49.}}\quad\textit{Classification under every extension}\phantomsection\label{type:49}\par}
+{\footnotesize Brandom.lean, line 3023\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histories.\allowbreak{}stable\par\smallskip
+∀ \{W T R : Type\} (A : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop), distributed (virtualAt A actual w) role s cat → ((∀ (B : W → W → Prop), (∀ (v : W), A w v → B w v) → distributed (virtualAt B actual w) role s cat) ↔ ∀ (t : T), (∃ v, actual v t) → role t = role s → cat t)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:50]{\textbf{50.}}\quad\textit{A criterion of shared role that reaches too far}\phantomsection\label{type:50}\par}
+{\footnotesize Brandom.lean, line 3036\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histories.\allowbreak{}widening\par\smallskip
+∃ actual A B, (∀ (t : Bool), ¬actual none t) ∧ (∀ (v : Option Bool), A none v → B none v) ∧ (distributed (virtualAt A actual none) (fun x => ()) true fun t => t = true) ∧ (¬distributed (virtualAt B actual none) (fun x => ()) true fun t => t = true) ∧ distributed (virtualAt B actual none) id true fun t => t = true\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:51]{\textbf{51.}}\quad\textit{Self-reports and the acquisition of a disposition}\phantomsection\label{type:51}\par}
+{\footnotesize RelativityBooks.lean, line 6415\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}History.\allowbreak{}allSamples\par\smallskip
+∀ (obs : Nat → Prop), (∀ (d e : Nat → Bool), sameReport obs d e → developed d → developed e) ↔ ∀ (n : Nat), obs n\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:52]{\textbf{52.}}\quad\textit{Two histories of shyness from the first observation}\phantomsection\label{type:52}\par}
+{\footnotesize RelativityBooks.lean, line 6444\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}History.\allowbreak{}stableHistories\par\smallskip
+∃ d e, persists d ∧ persists e ∧ sameReport (fun n => 0 < n) d e ∧ developed d ∧ ¬developed e\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:53]{\textbf{53.}}\quad\textit{When the first and last observations suffice}\phantomsection\label{type:53}\par}
+{\footnotesize RelativityBooks.lean, line 6453\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}History.\allowbreak{}withinInterval\par\smallskip
+∀ (d : Nat → Bool), persists d → ∀ (n : Nat), (d 0 = false ∧ ∃ k, k ≤ n ∧ d (k + 1) = true) ↔ d 0 = false ∧ d (n + 1) = true\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:54]{\textbf{54.}}\quad\textit{From three miles to five in two extrapolations}\phantomsection\label{type:54}\par}
+{\footnotesize RelativityBooks.lean, line 1191\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Weatherson.\allowbreak{}marginBreaksCut\par\smallskip
+∀ (d m : Nat), 0 < m → suggests m d (d + m) ∧ suggests m (max d d) (d + m) ∧ suggests m (max (d + m) d) (d + m + m) ∧ ¬suggests m (max d d) (d + m + m)\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:55]{\textbf{55.}}\quad\textit{When cut holds for a fixed extrapolation margin}\phantomsection\label{type:55}\par}
+{\footnotesize RelativityBooks.lean, line 1208\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Weatherson.\allowbreak{}cutBoundary\par\smallskip
+∀ (m : Nat), CutFor (suggests m) ↔ m = 0\par}
+\end{minipage}
+\par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
+{\small\hyperref[case:56]{\textbf{56.}}\quad\textit{Inferred knowledge as fresh evidence}\phantomsection\label{type:56}\par}
+{\footnotesize RelativityBooks.lean, line 1672\par}
+\smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
+PhilosophyLean.\allowbreak{}Weatherson.\allowbreak{}inferredNotBasic\par\smallskip
+∀ (d m : Nat), 0 < m → ∀ (known evidence : Nat → Prop), known (d + m) → (∀ (a b : Nat), evidence a → suggests m a b → suggests m d b) → (¬∀ (a : Nat), known a → evidence a) ∧ ¬evidence (d + m) ∧ ¬suggests m d (d + m + m) ∧ suggests m (d + m) (d + m + m)\par}
+\end{minipage}
+\clearpage
+\backsection{Primary texts and editions}\label{bibliography}
+The English titles identify the works across the paper and the source index. The linked titles lead to the editions or project catalogues. References to original pagination and PDF pages are distinguished where both occur. The A and B references identify pages in the two editions of Kant’s first critique. The abbreviation GW refers to Hegel’s \emph{Gesammelte Werke}.
+\begin{references}
+\item Kant, Immanuel. \href{https://kant.bbaw.de/de/abt-i/die-drei-kritiken}{\emph{Critique of Pure Reason}}. First edition (A), 1781, and second edition (B), 1787.
+\item Kant, Immanuel. \href{https://www.deutschestextarchiv.de/kant_pvernunft_1788}{\emph{Critique of Practical Reason}}. 1788, read alongside Akademie edition, vol. 5.
+\item Kant, Immanuel. \href{https://www.deutschestextarchiv.de/kant_urtheilskraft_1790}{\emph{Critique of the Power of Judgment}}. 1790, read alongside Akademie edition, vol. 5.
+\item Hegel, G. W. F.. \href{https://hegel.idealismedition.com/text.html?work=gw-9}{\emph{Phenomenology of Spirit}}. 1807, GW 9.
+\item Hegel, G. W. F.. \href{https://hegel.idealismedition.com/text.html?work=gw-20}{\emph{Encyclopedia of the Philosophical Sciences}}. Third edition, 1830, GW 20.
+\item Hegel, G. W. F.. \href{https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf}{\emph{Elements of the Philosophy of Right}}. First printing dated 1821, main text and original remarks.
+\item Hegel, G. W. F.. \href{https://hegel.idealismedition.com/text.html?work=gw-11}{\emph{Science of Logic}}. 1812, 1813 and 1816, GW 11–12.
+\item Frege, Gottlob. \href{https://www.gutenberg.org/ebooks/48312}{\emph{The Foundations of Arithmetic}}. First German edition, 1884.
+\item Russell, Bertrand. \href{https://www.gutenberg.org/ebooks/41654}{\emph{Introduction to Mathematical Philosophy}}. Second English edition, 1920.
+\item Wittgenstein, Ludwig. \href{https://www.gutenberg.org/ebooks/5740}{\emph{Tractatus Logico-Philosophicus}}. German–English edition, trans. C. K. Ogden, 1922.
+\item Carnap, Rudolf. \href{https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1\%20pp.\%20110-290.pdf}{\emph{The Logical Structure of the World}}. German text, 1928, CMU edition, pp. 110–290.
+\item MacFarlane, John. \href{https://www.johnmacfarlane.net/reltruth.pdf}{\emph{Assessment Sensitivity: Relative Truth and Its Applications}}. Oxford University Press, 2014.
+\item Brandom, Robert B.. \href{https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf}{\emph{From Empiricism to Expressivism: Brandom Reads Sellars}}. Harvard University Press, 2014.
+\item Velleman, J. David. \href{https://www.openbookpublishers.com/books/10.11647/obp.0086}{\emph{Foundations for Moral Relativism}}. Second, expanded edition, Open Book Publishers, 2015.
+\item Weatherson, Brian. \href{https://www.openbookpublishers.com/books/10.11647/obp.0425}{\emph{Knowledge: A Human Interest Story}}. Open Book Publishers, 2024.
+\end{references}
+\subsection*{Formal sources and editorial method}
+The 56 entries select results from a corpus of 4,391 named theorems in 17 modules. The source index records their proof dependencies and use of standard axioms. The separate paper module contains 37 additional results. Generative AI assisted in developing the formalizations, translating the declarations, and preparing the English text. Lean checks proofs against their statements. The relation of those statements to the primary texts is an interpretive judgment.
+\end{document}

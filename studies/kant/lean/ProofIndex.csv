@@ -1,0 +1,24 @@
+﻿Werk / Work / 著作,Article section,Ziel / Target / 命題,Lean,Prämissen / Premises / 所用前提
+KrV,2,Q01,Critiques.aesthetic,A1 T1 T2 T3
+KrV,2,Q02,Critiques.aesthetic,T4 T5 T3
+KrV,2,Q17,Critiques.aesthetic,I1 I2
+KrV,2,Q03,Critiques.category,D1 D2 A2 D3 D4
+KrV,2,Q18,Critiques.objectiveValidity,S1 S2
+KrV,2,Q19,Critiques.persistence,D1 D2 A2 T2 T3 C1 TimeLinks.objChange TimeLinks.general TimeLinks.reference TimeLinks.persist D4 TimeLinks.identify
+KrV,2,Q04,Critiques.succession,Q19 D1 D2 A2 T2 T3 C1 TimeLinks.objChange TimeLinks.general TimeLinks.bearer TimeLinks.order TimeLinks.cause D4 TimeLinks.causal
+KrV,2,III. Analogie,Critiques.simultaneity,D1 D2 A2 T2 T3 TimeLinks.coexists TimeLinks.general TimeLinks.interact D4 TimeLinks.community
+KrV,2,Q05,Critiques.regress,A3 R1
+KpV,3,Q06,Critiques.freedom,P0 P1 P2
+KpV,3,Q07,Critiques.autonomyKpV,Q06 F3 F4 F5 P3
+GMS,3,Q07,Critiques.autonomy,Q06 F1 F2 P3
+KpV,3,Q11,Critiques.highestGood,Q07 G1
+KpV,3,Q12,Critiques.postulates,Q11 G2 G3 (G4 G5) (G6 G7)
+KpV + RGV,3,Q21,Critiques.religion,Q07 Q11 G2 G3 G6 G7 G8
+GMS,3,Q08,Critiques.humanity,Q07 H1 H2 H3
+MS,3,Q09,Critiques.right,L1 L2 L3
+MS,3,Q10,Critiques.right,L4 L5
+KU,4,Q13,Critiques.purposiveness,J1 J2
+KU,4,Q14,Critiques.taste,J3 J4
+KU,4,Q20,Critiques.genius,K1 K2
+KU,4,Q15,Critiques.naturalEnd,J5 J6
+KU,4,Q16,Critiques.transition,Q07 Q13 M1 M2 Passage.limit Passage.openTo Passage.same Passage.link

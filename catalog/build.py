@@ -1,0 +1,173 @@
+"""Build the reading index and a local SQLite database using the standard library."""
+import argparse
+import csv
+import json
+from pathlib import Path
+import re
+import sqlite3
+import tempfile
+from functools import lru_cache
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+BOOK = ROOT / "corpus"
+KANT = ROOT / "studies/kant/lean"
+
+
+def rows(path):
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        yield from csv.DictReader(file)
+
+
+def records(path):
+    with path.open(encoding="utf-8") as file:
+        for line in file:
+            if line.strip():
+                yield json.loads(line)
+
+
+@lru_cache(maxsize=None)
+def lines(path):
+    return (ROOT / path).read_text(encoding="utf-8-sig").splitlines()
+
+
+def proof_link(path, n, name):
+    if not re.fullmatch(r"[A-Za-z0-9_./-]+[.]lean", path) or not (ROOT / path).resolve().is_relative_to(ROOT):
+        raise ValueError(path)
+    token = name.rsplit(".", 1)[-1]
+    if n < 1 or not re.search(r"\btheorem\s+(?:[\w'.]+\.)?" + re.escape(token) + r"(?=\s|$|:)", lines(path)[n-1]):
+        raise ValueError(f"Check {path}:{n} for {name}")
+    return f"[`{token}`](../{path}#L{n})"
+
+
+def cell(text):
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+SCHEMA = """
+PRAGMA foreign_keys = ON;
+CREATE TABLE theorem (
+  name TEXT PRIMARY KEY, source TEXT NOT NULL, line INTEGER NOT NULL,
+  formula TEXT, lean_signature TEXT, structural_english TEXT, standard_axioms TEXT
+);
+CREATE TABLE reading (
+  theorem_name TEXT REFERENCES theorem, work TEXT, edition TEXT, locator TEXT, english TEXT
+);
+CREATE TABLE dependency (
+  caller TEXT REFERENCES theorem, callee TEXT REFERENCES theorem, PRIMARY KEY(caller,callee)
+);
+CREATE TABLE argument (
+  id TEXT PRIMARY KEY, collection TEXT, work TEXT, locator TEXT, title TEXT, formula TEXT
+);
+CREATE TABLE proof (
+  argument_id TEXT REFERENCES argument, name TEXT, source TEXT, line INTEGER, premises TEXT,
+  PRIMARY KEY(argument_id,name)
+);
+CREATE INDEX reading_work ON reading(work);
+CREATE INDEX reading_name ON reading(theorem_name);
+CREATE INDEX reverse_edges ON dependency(callee);
+CREATE INDEX proof_name ON proof(name);
+"""
+
+
+def build(db):
+    db.executescript(SCHEMA)
+    inventories = {row["theorem"]: row for row in rows(BOOK / "proofs.csv")}
+    selected = {}
+    for item in records(BOOK / "data/theorems.jsonl"):
+        name = item["name"]
+        entry = inventories[name]
+        db.execute("INSERT INTO theorem VALUES (?,?,?,?,?,?,?)", (
+            name, "corpus/" + item["file"], item["line"], item["formula"],
+            item["lean_signature"], item["structural_english"], entry["standard_axioms"]))
+        for r in item["readings"]:
+            db.execute("INSERT INTO reading VALUES (?,?,?,?,?)",
+                       (name, r["work"], r["edition"], r["locator"], r["english"]))
+        if item["case"] is not None:
+            selected[str(item["case"])] = item
+    if db.execute("SELECT count(*) FROM theorem").fetchone()[0] != len(inventories):
+        raise ValueError("Theorem index and proof inventory have different sizes")
+    for caller, item in inventories.items():
+        for callee in item["calls"].split(" | "):
+            if callee:
+                db.execute("INSERT INTO dependency VALUES (?,?)", (caller, callee))
+    md = ["# Index of reconstructions", "",
+          "[Research articles and verification](../README.md) · [Database and editorial procedure](README.md)", "",
+          "The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.pdf). "
+          "The Q numbers belong to the [study of Kant](../studies/kant/README.md). "
+          "Each proof link opens a Lean declaration. References in the C series follow the edited case index.", ""]
+    def add(key, collection, work, locator, title, formula, proofs):
+        if not proofs or not all([key, work, locator, title, formula]):
+            raise ValueError(f"Incomplete argument {key}")
+        db.execute("INSERT INTO argument VALUES (?,?,?,?,?,?)", (key, collection, work, locator, title, formula))
+        links = []
+        for name, path, n, premises in proofs:
+            links.append(proof_link(path, n, name))
+            db.execute("INSERT INTO proof VALUES (?,?,?,?,?)", (key, name, path, n, premises))
+        md.append(f"| {key} | {cell(title)} | {cell(locator)} | " + " · ".join(links) + " |")
+    def heading(title):
+        md.extend(["", "## " + title, "", "| ID | Argument | Reference | Proof |", "| --- | --- | --- | --- |"])
+
+    prev = None
+    for row in rows(BOOK / "paper/cases.csv"):
+        work = row["author"] + " · " + row["work"]
+        if work != prev:
+            heading(work)
+            prev = work
+        t = selected.pop(row["id"])
+        if (row["theorem"], row["locator"], row["title"]) != (t["name"], t["case_locator"], t["case_title"]):
+            raise ValueError(row)
+        add("C" + row["id"].zfill(2), "corpus", work, row["locator"], row["title"],
+            t["formula"], [(t["name"], "corpus/" + t["file"], t["line"], None)])
+    if selected:
+        raise ValueError("Case index incomplete")
+
+    heading("Kant · Systematic Unity in Kant’s Three Critiques")
+    src = "studies/kant/lean/Critiques.lean"
+    locations = {"Critiques." + line.split()[1]: n for n, line in enumerate(lines(src), 1)
+                 if line.startswith("theorem ")}
+    routes = {}
+    for row in rows(KANT / "ProofIndex.csv"):
+        work, section, key, name, premises = row.values()
+        routes.setdefault(key, []).append((work, (name, src, locations[name], premises)))
+    for row in rows(KANT / "Formulas.csv"):
+        key, section, zh, en, de, formula, name, signature, premises = row.values()
+        choices = routes[key]
+        add(key, "kant", "Kant · " + " / ".join(w for w, _ in choices),
+            "§" + section + " · " + " / ".join(w for w, _ in choices),
+            zh + " · " + en + " · " + de, formula, [p for _, p in choices])
+
+    for file in sorted((HERE / "chapters").glob("*.jsonl")):
+        heading(file.stem.replace("-", " "))
+        for r in records(file):
+            if not re.fullmatch("[A-Z][A-Z0-9]+-[0-9]+", r["id"]):
+                raise ValueError("Use a stable chapter ID, e.g. ABC-001")
+            add(r["id"], file.stem, r["work"], r["locator"], r["title"], r["formula"],
+                [(p["name"], p["source"], int(p["line"]), p["premises"]) for p in r["proofs"]])
+    db.commit()
+    for table in ("theorem", "dependency", "reading", "argument", "proof"):
+        print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])
+    return "\n".join(md) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="refresh INDEX.md and research.sqlite")
+    args = parser.parse_args()
+    target = HERE / "INDEX.md"
+    with tempfile.TemporaryDirectory(dir=HERE) as tmp:
+        path = Path(tmp) / "research.sqlite"
+        db = sqlite3.connect(path)
+        try:
+            text = build(db)
+        finally:
+            db.close()
+        if args.write:
+            target.write_text(text, encoding="utf-8")
+            path.replace(HERE / "research.sqlite")
+        elif target.read_text(encoding="utf-8") != text:
+            raise SystemExit("Stale index. Run make database and review the changes.")
+
+
+if __name__ == "__main__":
+    main()

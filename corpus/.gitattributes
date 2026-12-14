@@ -1,0 +1,8 @@
+* text=auto
+*.lean text eol=lf
+*.jsonl text eol=lf linguist-generated=true
+*.pdf binary
+*.tex text eol=lf
+*.csv text eol=lf
+*.py text eol=lf
+Audit.lean linguist-generated=true

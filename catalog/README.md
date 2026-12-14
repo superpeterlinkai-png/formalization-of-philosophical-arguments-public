@@ -1,0 +1,37 @@
+# Formalization database
+
+[Browse the argument index](INDEX.md) · [Case concordance](../corpus/paper/cases.csv) · [Kant concordance](../studies/kant/lean/ProofIndex.csv) · [Adding a chapter](chapters/README.md)
+
+The database has two levels. A theorem has a name, statement, location and Lean dependencies. An argument is a reading of a passage or a proposition in a research article. One argument may require several proofs. Several arguments may cite different parts of one theorem. Neither the number of theorems nor the number of readings measures how many independent arguments an author made.
+
+## Data and scope
+
+The source of the theorem inventory is [theorems.jsonl](../corpus/data/theorems.jsonl) together with [proofs.csv](../corpus/proofs.csv). Each record preserves the full Lean signature, the formula, the structural English rendering and the source readings. The JSONL also retains transcription anchors. The edited references take precedence in the 56 selected cases. An auxiliary lemma may share a reading with other lemmas. Check the cited edition before quoting a passage.
+
+The [independent paper](../corpus/paper/Recoverability.pdf) has its own [37 declarations](../corpus/research.csv). The [Kant study](../studies/kant/README.md) has its own [217-declaration audit](../studies/kant/verification/lean-4.8.0.txt). They remain separate from the 4,391 base theorems. The study's references to the same Kantian texts serve a distinct reconstruction. C numbers identify the edited studies of passages, Q numbers the targets in the systematic argument.
+
+## Local queries
+
+From the repository root run `make database` with Python 3.9 or later. It regenerates [INDEX.md](INDEX.md) and builds `catalog/research.sqlite` locally. The generated binary is ignored by Git. Open it in a SQLite client, or use Python's sqlite3 module. The following queries show the two routes to autonomy and the direct Lean dependencies of the reconstruction of musical notation.
+
+~~~sql
+SELECT a.id, a.title, a.formula, p.name, p.premises, p.source, p.line
+FROM argument a JOIN proof p ON a.id = p.argument_id
+WHERE a.id = 'Q07';
+
+SELECT p.name, d.callee, t.source, t.line
+FROM proof p
+LEFT JOIN dependency d ON d.caller = p.name
+LEFT JOIN theorem t ON t.name = d.callee
+WHERE p.argument_id = 'C37';
+~~~
+
+| Table | Unit and coverage |
+| --- | --- |
+| theorem | One base theorem, with its formal type and standard axioms |
+| reading | A textual interpretation associated with a base theorem, including edition and locus |
+| dependency | A directed edge from a base theorem to a named theorem it uses |
+| argument | One edited case, article target or later chapter entry |
+| proof | One path from an argument to a source declaration, including premises where specified |
+
+An absent dependency entry has different meanings for a theorem with no outgoing edges and a proof outside the base inventory. Only the base inventory has been analysed for these edges. The full text of the articles, including counterexamples and the case for each interpretive premise, remains essential to interpreting a query result.

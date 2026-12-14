@@ -1,0 +1,38 @@
+module,theorem,standard_axioms
+Recoverability,PhilosophyLean.Repair.refl,
+Recoverability,PhilosophyLean.Repair.trans,
+Recoverability,PhilosophyLean.Repair.joint_iff,
+Recoverability,PhilosophyLean.Repair.projections,
+Recoverability,PhilosophyLean.Repair.least_joint,
+Recoverability,PhilosophyLean.Repair.least_iff,
+Recoverability,PhilosophyLean.Repair.repair_iff,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.bit_repair_iff,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.prop_repair_iff,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.least_supplement_iff,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.same_bit,
+Recoverability,PhilosophyLean.Repair.mixed_forces_bit,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.least_bit_iff,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.redundant_iff,
+Recoverability,PhilosophyLean.Repair.intermediate_iff,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.prop_iff_expressible,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.reverse_same,"Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.pair_or_reverse,
+Recoverability,PhilosophyLean.Repair.Recognition.one_sided_loss,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.reversal_test,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.people_iff_symmetric,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.mutual_survives,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.actor_recovers_pair,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.actor_suffices,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.actor_least_iff,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.uniform_iff_pair,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Recognition.uniform_iff_reversals,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Onset.samples_iff,Quot.sound
+Recoverability,PhilosophyLean.Repair.Onset.unrestricted_iff,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Onset.positive_iff,Quot.sound
+Recoverability,PhilosophyLean.Repair.Onset.stable_loss,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Onset.restore_joint,Quot.sound
+Recoverability,PhilosophyLean.Repair.Onset.baseline_suffices,Quot.sound
+Recoverability,PhilosophyLean.Repair.Onset.unrestricted_not_least,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Onset.stable_baseline_least,"Classical.choice, Quot.sound, propext"
+Recoverability,PhilosophyLean.Repair.Onset.endpoints,propext
+Recoverability,PhilosophyLean.Repair.Onset.restricted_least_iff,"Classical.choice, Quot.sound, propext"

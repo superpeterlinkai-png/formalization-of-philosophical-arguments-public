@@ -1,0 +1,14 @@
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+paper/*/main.pdf
+*.olean
+*.ilean
+lean/audit.txt
+.lake/
+__pycache__/
+.DS_Store

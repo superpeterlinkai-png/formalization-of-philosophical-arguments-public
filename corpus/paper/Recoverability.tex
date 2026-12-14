@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\input{layout}
+\hypersetup{pdftitle={What a Record Leaves Open. Recoverability and the Interpretation of Philosophical Arguments}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\rec}{\succeq}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\Bool}{\{0,1\}}
+\newcommand{\ident}{\mathrm{id}}
+\newcommand{\rname}[1]{{\small\texttt{#1}}}
+\begin{document}
+\articleheading{What a Record Leaves Open}{Recoverability and the Interpretation of Philosophical Arguments}
+\begin{abstract}
+A musician can identify a symphony from a record while remaining unable to recover a particular score. Starting from Wittgenstein’s discussion of projection, this article asks which differences a philosophical reconstruction must retain to settle a specified judgment. The information order on observations distinguishes a sufficient addition to a record from one that introduces exactly the distinctions the judgment requires. Two applications reveal why that distinction matters for interpretation. In a model of recognition drawn from Hegel, recording which participant is the putative recognizer can be redundant for a fixed relation, yet preserving the order of the participants becomes necessary if the record must support every interpretation of the relation. In Velleman’s account of virtual selves, even accurate later avowals of shyness can leave open whether a player acquired the disposition after a specified baseline. A report at baseline adds exactly the required distinctions unless the model admits both permanent absence and presence at baseline alone. The proofs in Lean 4 isolate how the choice of judgment, the range of interpretations and assumptions about possible histories separately affect the evidence required.
+\keywords{formalization, information order, recognition, avowal, Lean 4}
+\end{abstract}
+
+\section{From a recording to a score}\label{music}
+
+A musician hears enough of a recording to write down a score from which the piece can be played again. An editor asks which of two surviving scores the performers used. The musician may have succeeded completely at the first task and have no grounds for choosing between the manuscripts. To describe both tasks as recovering the score is to leave unsettled which differences between scores matter.
+
+The ambiguity bears on the sequence of claims in Wittgenstein’s \emph{Tractatus}. At 4.013 the apparent irregularities of musical notation, including sharps and flats, exemplify a way of depicting. At 4.014 the gramophone record, musical thought, score and sound waves are said to have a logical structure in common. At 4.0141 Wittgenstein moves from a structure shared by these items to a rule for moving between them. A musician reads the symphony from a score. One can also reconstruct the symphony from the groove and, by the first rule, derive the score again. The German phrase \emph{wieder die Partitur ableiten} makes the return to notation especially salient. Ogden renders the crucial verb as “construct” (Wittgenstein 1922, 4.0141). The proposition closes with a translation in the direction from musical notation to the record.
+
+There are at least three possible standards of success. A listener may identify the work. A musician may produce a score licensed by a convention for representing it. An editor may recover the particular notation used on an occasion. The second task requires a way to produce an admissible inscription, the third a way to discriminate among competing admissible inscriptions. The grammatical definiteness of \emph{die Partitur} by itself hardly decides which standard governs projection. At 4.015 Wittgenstein grounds the possibility of similes and linguistic imagery in the logic of representation. This emphasis gives a rule for representing the music a role even where the provenance of an inscription would be irrelevant.
+
+An elementary model separates these readings. Let $x=(u,v)$, where $u$ identifies a work and $v$ one of two permissible spellings. Write $D(x)=u$ for the recorded information, $M(x)=u$ for the work and $P(x)=(u,v)$ for the exact notation. The function $u\mapsto(u,0)$ always produces a score of the right work. It fails to return the score actually used whenever $v=1$. No function of $D$ alone returns the original notation on \emph{all} instances, since $(u,0)$ and $(u,1)$ agree in $D$ and disagree in $P$. Nothing about the acoustic equivalence of particular notational variants is assumed beyond the construction of this example.
+
+This gives an interpretive test. A proposed reading may require distinctions that a passage gives no reason to preserve. Strengthening its formal representation until a desired conclusion follows can then disguise the very question raised by the text. The issue becomes especially sharp when a natural further observation would be sufficient. Exactly how much of what that observation tells us is doing work in the argument?
+
+\section{The information required by a judgment}\label{information}
+
+Let $S$ be the admissible instances, $e\colon S\to A$ a record and $m\colon S\to B$ the value sought. A record may be a description of an event, a series of reports, or a function of a mathematical structure. Write $e\rec m$ when a single decoder returns $m(x)$ on input $e(x)$ for every $x\in S$. Only realized inputs impose obligations. The Lean definition uses a function $A\to\mathrm{Option}(B)$, which permits failure on unused inputs even when $B$ is empty.
+
+Write $\Ker e$ for the equivalence relation of having equal $e$-values. Then
+\begin{equation}\label{kernel}
+ e\rec m\quad\Longleftrightarrow\quad
+ \Ker e\subseteq\Ker m
+ \quad\Longleftrightarrow\quad
+ \forall x,y\in S\ \bigl(e(x)=e(y)\to m(x)=m(y)\bigr).
+\end{equation}
+A decoder takes equal inputs to equal outputs. Conversely, choose a representative for each realized record and return its target value. The rightmost condition makes that value independent of the choice. For a propositional target, equality of truth values is expressed by logical equivalence. The Lean proof uses classical choice for the converse. It yields no procedure a musician could necessarily execute. The criterion is a necessary test of the stronger reading of a rule as an effective technique.
+
+Equation~\eqref{kernel} belongs to the established information order on functions. Hunt, Sands and Stucki (2023, §2, Definition 1 and Proposition 1, 68:5–6) relate comparison by kernels to factorization through a further function. An earlier treatment of relational views uses partitions to define the information available from a view (Bancilhon and Spyratos 1981, §4). The comparison here concerns the distinctions required for a particular judgment. The source instances can therefore remain underdetermined even after the judgment is settled.
+
+For the musical example, assume $D\rec M$ and $P\rec M$. Mutual recovery between $D$ and $P$ now requires precisely
+\begin{equation}\label{score}
+ M(x)=M(y)\quad\Longrightarrow\quad
+ \bigl(D(x)=D(y)\ \longleftrightarrow\ P(x)=P(y)\bigr)
+\end{equation}
+for all $x,y$. Indeed, equality in either representation already ensures equality of work, whereupon \eqref{score} supplies equality in the other representation. The converse follows twice from \eqref{kernel}. Comparing recordings of different works would miss every possible failure of this test under the stated assumptions. The decisive comparisons are within a single work.
+
+\subsection{Sufficiency and leastness}
+
+A refinement $r$ is \emph{sufficient} for $m$ given $e$ if $r\rec e$ and $r\rec m$. It is \emph{least} if in addition $s\rec r$ for every sufficient $s$. Requiring $r\rec e$ matters when improving an existing record. An answer to the new question alone might erase information already available to the reader.
+
+The pointwise pair $\pair{e}{m}$ is least. Its projections recover both components, and any sufficient record can run its two decoders and pair their results. In terms of partitions, the kernel of the pair is $\Ker e\cap\Ker m$. Thus leastness is unique up to mutual recoverability. It says nothing about the length of a description or the cost of obtaining it. In particular, a least \emph{combined} record need not single out a unique supplement in isolation. In database terminology, a complement sufficient to recover an entire state can itself be nonunique (Bancilhon and Spyratos 1981, Definition 4.5 and Theorem 4.4, 565–566).
+
+Appending the answer to the question would be circular as a proposal for gathering evidence. Its theoretical role is to give a standard against which a separately motivated observation $b\colon S\to C$ can be tested. Let $[x]_e$ denote the set of instances with the same record as $x$. Such a set is called a fibre.
+
+\begin{proposition}\label{exact}
+The pair $\pair{e}{b}$ is sufficient exactly when, within each fibre of $e$, different target values force different values of $b$. It is least exactly when
+\begin{equation}\label{least}
+ e(x)=e(y)\ \Longrightarrow\
+ \bigl(b(x)=b(y)\ \longleftrightarrow\ m(x)=m(y)\bigr)
+\end{equation}
+for every $x,y$.
+\end{proposition}
+\begin{proof}
+The pair retains $e$. By \eqref{kernel} it recovers $m$ precisely when agreement on $b$ within a fibre entails agreement on $m$. This is the contrapositive of the stated separation condition. The converse implication within a fibre says that $\pair{e}{m}$ recovers $\pair{e}{b}$. Since the first pair is least, that implication is necessary and, together with sufficiency, enough.
+\end{proof}
+
+\begin{proposition}\label{bit}
+Suppose $b$ has only two possible values and $\pair{e}{b}$ is sufficient. The pair is least if and only if $b$ is constant on every fibre on which $m$ is constant.
+\end{proposition}
+\begin{proof}
+Necessity follows from \eqref{least}. In a fibre where $m$ varies, choose $x,y$ with the same target value. Some $z$ in the fibre has a different target value. Sufficiency forces both $b(x)$ and $b(y)$ to differ from $b(z)$. With two values available they agree. On the remaining fibres the hypothesis supplies agreement directly.
+\end{proof}
+
+Redundancy in a sufficient binary observation can therefore occur only where the original record already answers the question. This locates a potential objection to an interpretation. A new observation may resolve every contested case yet separate cases that the argument treats alike. The next two applications show why that surplus may be desirable for one purpose and dispensable for another.
+
+\section{The direction of recognition}\label{hegel}
+
+Hegel says that self-consciousness is in and for itself insofar as, and because, it is so for another (\emph{Phenomenology of Spirit}, IV.A, GW 9, 109.7–8). At the point where the movement has been given its reciprocal form, he writes, “Sie anerkennen sich, als gegenseitig sich anerkennend” (GW 9, 110.28). The two acknowledge one another \emph{as} mutually acknowledging one another. The next sentences introduce the inequality that appears when the middle divides into extremes, assigning recognition to one and the status of being recognized to the other (110.29–33). The discussion of lordship returns to the inequality of this recognition (113.35–38).
+
+The transition poses a problem for a formalization. Suppose a diagram records the two people concerned without distinguishing their roles. For the limited question whether recognition obtains in both directions, the diagram can be adequate under a fixed interpretation of recognition. The following sentences require the reader to be able to assign the roles separately. A representation suited to the reciprocal formula may have discarded precisely this possibility.
+
+To isolate the loss, let $A$ be a set of agents and $S=A\times A$. An ordered pair $(a,c)$ specifies the direction in which to ask whether recognition obtains. For a fixed relation $R$ define
+\[
+ U(a,c)=\{a,c\},\qquad T_R(a,c)=R(a,c),\qquad
+ Q_R(a,c)=R(a,c)\land R(c,a).
+\]
+The ordered pair is a query. Its first position designates a putative recognizer, even when the answer is negative. The predicate $Q_R$ captures only the conjunction of the two directions. The \emph{as} in Hegel’s formulation gives a further reason to hesitate before equating this conjunction with the entire achievement he describes. Two attitudes could both obtain without either agent understanding their reciprocity.
+
+Equality of two unordered pairs entails that the underlying ordered pairs are identical or reversed. Thus $U\rec Q_R$ for every fixed $R$, whereas $U\rec T_R$ holds exactly when $R$ is symmetric. Where $R(a,c)$ holds and $R(c,a)$ fails, the same two people give the two opposed answers. Adding the first position $F(a,c)=a$ recovers the entire ordered pair, including the case $a=c$. Its value need not be a bit globally, but there are at most two values within each fibre.
+
+\begin{proposition}\label{actor}
+For a fixed $R$, the record $\pair{U}{F}$ is least for $T_R$ given $U$ if and only if
+\[
+ \forall a,c\in A\quad a\ne c\ \Longrightarrow\  \neg\bigl(R(a,c)\leftrightarrow R(c,a)\bigr).
+\]
+There is no condition on the diagonal.
+\end{proposition}
+\begin{proof}
+In each two-element fibre the first position always distinguishes the two queries. By Proposition~\ref{exact} this gives a least record precisely when the answers differ in every such fibre. Singleton fibres introduce no new distinction.
+\end{proof}
+
+In particular, the appearance of one case of unequal recognition can establish that $U$ alone fails. It cannot establish that recording the first position is least. Add to that example two distinct agents who recognize each other. The first position now separates two queries that have the same affirmative answer. The same excess occurs for two agents neither of whom recognizes the other.
+
+\subsection{A record that survives reinterpretation}
+
+A reader following the transition to lordship has a reason to keep the roles even when both answers happen to agree. The record may have to serve again when the interpretation of $R$ changes. Fix a single supplement $b$ before choosing the relation. Allow a separate decoder for each $R$. This order of quantifiers makes the objection precise.
+
+\begin{proposition}\label{uniform}
+For any $b\colon A\times A\to C$, the following are equivalent.
+\begin{align}
+ &\forall R\quad \pair{U}{b}\rec T_R,\label{every}\\
+ &\pair{U}{b}\rec \ident_{A\times A},\label{id}\\
+ &\forall a,c\in A\quad a\ne c\ \Longrightarrow\  b(a,c)\ne b(c,a).\label{reverse}
+\end{align}
+\end{proposition}
+\begin{proof}
+Suppose the supplemented records of two ordered pairs $x,y$ agree. Take the relation true of exactly the ordered pair $x$. By \eqref{every}, its answer at $y$ must be the same as at $x$, so $y=x$. This gives \eqref{id}. Distinct reversals have the same $U$-value and must then differ in $b$, giving \eqref{reverse}. Finally, by the description of the fibres, \eqref{reverse} leaves only identical pairs with equal records. Every $T_R$ is constant on such fibres.
+\end{proof}
+
+There are two ways to read an objection to this argument. The first is that a pair of names cannot tell us whether recognition actually takes place. That is correct. The decoder has access to the fixed relation. If instances instead include different possible relations and the decoder must discover which obtains, take one instance with both arrows present and another with both absent for the same pair. Even the ordered names then fail to determine $Q_R$. The result concerns preservation of the question under a given interpretation.
+
+The second objection concerns how far reinterpretation should extend. The proof uses a relation true of just one ordered pair. It would be extravagant to ascribe every such relation to Hegel. For a restricted class of readings the exact requirement is local. Preserve a reversal whenever at least one reading in the class answers its two directions differently. This follows by applying the separation condition of Proposition~\ref{exact} to each reading. Taking all relations in Proposition~\ref{uniform} gives the limiting case. Hegel’s transition warrants attention to the direction of an unequal relation without committing him to that unrestricted class.
+
+\section{A disposition and its history}\label{virtual}
+
+In “Virtual Selves,” Velleman distinguishes attitudes held in virtual play from attitudes attributed to a fictional character (2015, 11). A player’s virtual body can be fictional while the mind animating it belongs to the player (15, 21). On pages 19–20, the practical pressure to present a coherent character arises from the need to be understood by others. Someone whose appearance and conduct convey incompatible expectations risks being misunderstood.
+
+The next step has a temporal structure. A musician dressed like a banker may begin to behave like one and eventually to feel and think the part. On the analogy of growing into a suit, Velleman suggests that a player develops dispositions fitting the avatar. He then adduces the way players speak of themselves as confirmation. The contrast on page 21 is between acting as if one were shy and saying that in the virtual world one \emph{is} shy. The emphasis on being shy addresses a live alternative, the possibility of mere performance. A different alternative remains available even to someone who accepts the avowal literally. The disposition may have been present from the outset.
+
+Take one player under one virtual identity. Index occasions by $\mathbb N$, starting at a specified baseline within that identity. Write $d(t)=1$ when the disposition obtains and $d(t)=0$ otherwise. To give the reports as much evidential force as possible, grant an accurate report at every positive time. Set
+\begin{align}
+ E(d)(n)&=d(n+1), & B(d)&=d(0), \label{tail}\\
+ G(d)&\ \longleftrightarrow\
+ d(0)=0\ \land\ \exists n\in\mathbb N\ (d(n+1)=1).&&\label{developed}
+\end{align}
+Here $G$ asks whether a disposition absent at baseline is later present. It excludes reacquisition after initial presence. Someone already shy at baseline may have acquired the disposition on adopting the avatar. That earlier change falls outside the interval tested here. The baseline is an earlier occasion under the same identity. Comparing the player’s offline personality with a later virtual personality would change the subject of the comparison. Neither comparison by itself establishes what caused a change.
+
+\begin{table}[htb]
+\centering
+\caption{Two pairs of histories with matching reports after baseline.}\label{histories}
+\smallskip
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+History & $d(0)$ & $d(1),d(2),\ldots$ & $G(d)$ & Persistent\\
+\midrule
+Acquired after baseline & 0 & $1,1,\ldots$ & True & Yes\\
+Present throughout & 1 & $1,1,\ldots$ & False & Yes\\
+\addlinespace
+Absent throughout & 0 & $0,0,\ldots$ & False & Yes\\
+Present only at baseline & 1 & $0,0,\ldots$ & False & No\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Call a history persistent if $d(i)=1$ implies $d(j)=1$ whenever $i\le j$. The first two histories of Table~\ref{histories} are persistent. They agree at every positive time and disagree on $G$. Thus even persistence together with the entire later record fails to decide acquisition. This pair identifies the question that a sincere first-person report leaves open.
+
+\begin{proposition}\label{baseline}
+On any domain of histories, $\pair{E}{B}$ is sufficient for $G$. It is least if and only if the domain excludes at least one of the bottom two histories of Table~\ref{histories}. In particular, it is least on persistent histories, although $E$ alone is still insufficient there.
+\end{proposition}
+\begin{proof}
+The baseline and the tail recover every entry of $d$, hence also $G$. In the bottom pair of Table~\ref{histories} both histories give a negative answer and share the same tail. The baseline distinguishes them, violating \eqref{least}. Conversely, if a fixed tail contains a $1$, acquisition is equivalent to $B(d)=0$. Answers and baselines therefore make exactly the same distinctions. Only an all-zero tail can yield an unnecessary distinction. Exactly the bottom two histories have this tail. If either is excluded, there is at most one baseline value for it. Proposition~\ref{exact} gives leastness. Persistence excludes the last history, while the top pair still witnesses failure of $E$ alone.
+\end{proof}
+
+The bottom pair explains the difference persistence makes. It eliminates a distinction among histories for which the question of acquisition was already settled. It leaves intact precisely the two histories that supply the original objection to the evidential force of a later avowal. Increasing the explanatory force attributed to a continuing disposition does not by itself supply a missing observation of its earlier absence.
+
+The infinite record makes this an argument about what the reports determine. For a finite inquiry fix a deadline $N>0$. Under persistence,
+\[
+ d(0)=0\ \land\ \exists t\,(0<t\le N\land d(t)=1)
+ \quad\longleftrightarrow\quad d(0)=0\ \land\ d(N)=1.
+\]
+A positive occurrence carries to $N$, and $N$ itself witnesses the converse. Without persistence an episode between two negative reports can go undetected. There is also a difference between the evidence needed in one favorable case and a sampling plan guaranteed to decide every case. For a fixed sampling plan on unrestricted histories, deciding acquisition by $N$ requires all times from $0$ to $N$. For eventual acquisition $G$, every natural time is required. Omitting a relevant positive time hides a single occurrence just there from comparison with the all-zero history. Omitting time zero admits the top pair. A particular observed change from zero at baseline to one later already settles the affirmative case.
+
+Velleman offers an analogy and cites a way of speaking as confirmation. The counterexample does not measure how strongly such a report favors one explanation over another. For that purpose one would need grounds for comparing how likely the report is under acquisition and prior possession. Its logical force is narrower. A player who was shy from the first moment of taking up a character can speak with exactly the same sincerity as a player who grew into the character. The avowal bears directly on genuineness. The temporal work in the argument falls on the account of how self-presentation reshapes a person.
+
+\section{What should survive a reconstruction?}\label{discussion}
+
+In the musical case a convention for writing down a piece can settle what to produce without settling what was used. In the recognition case we had a reason to retain something that no answer to a particular reciprocal question needed. In the case of a disposition we could remove some of the surplus carried by an initial report simply by restricting the histories admitted. These are different changes to a reconstruction. The first changes the criterion of success, the second varies the interpretations the record must serve, and the third changes the domain over which a single interpretation is evaluated.
+
+Their effects can be compared on one pair of instances. Suppose $x$ and $y$ agree in the original record but differ in the proposed supplement. An interpreter can defend this distinction by identifying a judgment on which the two differ. A critic can challenge its relevance by showing that the pertinent judgment takes the same value on both. The defense can be renewed by exhibiting a second reading for which the distinction matters, as in Section~\ref{hegel}. Alternatively, the critic’s example might involve an instance the interpretation excludes, as in the last row of Table~\ref{histories}. Excluding it requires an account of persistence independent of the desire to obtain a least record.
+
+There is an important asymmetry between these strategies. For a family of targets $\mathcal M$ on fixed $S$, the equivalence relation of a least combined record is
+\[
+  \Ker e\ \cap\ \bigcap_{m\in\mathcal M}\Ker m .
+\]
+Adding a reading can only refine this partition. Restricting $S$ instead restricts each existing equivalence class to its surviving members. No pair that survives acquires a new distinction on that account. What changes is the availability of witnesses to failure. The distinction is useful in the comparison of rival formalizations. A more discriminating model may reflect an enlarged range of questions. A proof secured by narrowing the domain may instead have removed a counterexample from consideration.
+
+Mechanized reconstructions of philosophical arguments have used failures of inference to motivate reconsideration of an interpretation (Fuenmayor and Benzmüller 2017). Work on Aristotle’s assertoric syllogistic also shows how a formal system and its metatheory can be examined together (Koutsoukou-Argyraki and Wapniarski 2026). The use of a proof assistant here is more local. It holds the record fixed while the intended judgment varies, or holds the judgment fixed while the admissible instances vary. The choice of which variation the passage licenses remains a question for the interpreter.
+
+\section{Conclusion}
+
+The return from a groove to a score admits a simple test. Choose two instances of the same music and ask which of their differences a proposed translation must recover. Applied to the direction of recognition, that test explains why a record may have to preserve distinctions that do no work for a single reading. Applied to the history of a disposition, it shows why a strong assumption about persistence can remove surplus information while leaving the crucial uncertainty intact. The value of a formal reconstruction lies here in making the missing comparison available for textual argument. For Velleman the relevant comparison is between two sincere speakers, one of whom grew into a disposition and one of whom possessed it all along.
+
+\backsection{Formalization and availability}
+The accompanying source package uses Lean 4.8.0 (de Moura and Ullrich 2021). The file \rname{Recoverability.lean} contains 37 named theorems, including auxiliary results, under \rname{PhilosophyLean.Repair}. The following identifiers locate the principal claims. The first two rows are in the original \rname{TractatusProjection} namespace of \rname{LanguageConstruction.lean}. The remaining rows use the new module. The family intersection in Section~\ref{discussion} and the observation about unrestricted sampling up to a finite deadline are corollaries given only in the paper.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Declaration or local identifier\\
+\midrule
+Equation \eqref{kernel} & \rname{usableRule}\\
+Equation \eqref{score} and example & \rname{discAndScore}, \rname{oneWorkTwoSpellings}\\
+Proposition \ref{exact} & \rname{repair\_iff}, \rname{least\_supplement\_iff}\\
+Proposition \ref{bit} & \rname{least\_bit\_iff}\\
+Proposition \ref{actor} & \rname{Recognition.actor\_least\_iff}\\
+Proposition \ref{uniform} & \rname{Recognition.uniform\_iff\_pair}\\
+ & \rname{Recognition.uniform\_iff\_reversals}\\
+Proposition \ref{baseline} & \rname{Onset.restricted\_least\_iff}\\
+ & \rname{Onset.stable\_baseline\_least}\\
+Sampling and deadline & \rname{Onset.unrestricted\_iff}, \rname{Onset.endpoints}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The separate supplement, \emph{Philosophical Arguments in Three Forms}, gives the earlier reconstructions of recognition (13–15), projection (35–37) and reports of change (51–53) among 56 studies. The project distinguishes those selected results from the new proofs and lists the standard axioms on which each theorem depends.
+
+\medskip\noindent\textit{Use of generative AI.}\quad
+OpenAI’s ChatGPT assisted in drafting the English text, comparing sources, developing Lean proofs and preparing the accompanying files. The machine checks concern the formal implications. They do not adjudicate the textual interpretations.
+
+\backsection{References}
+\begin{references}
+\item Bancilhon, François, and Nicolas Spyratos. 1981. “Update Semantics of Relational Views.” \emph{ACM Transactions on Database Systems} 6 (4), 557–575. \href{https://doi.org/10.1145/319628.319634}{doi:10.1145/319628.319634}.
+\item de Moura, Leonardo, and Sebastian Ullrich. 2021. “The Lean 4 Theorem Prover and Programming Language.” In \emph{Automated Deduction—CADE 28}, edited by André Platzer and Geoff Sutcliffe, 625–635. Lecture Notes in Computer Science 12699. Cham, Springer. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\item Fuenmayor, David, and Christoph Benzmüller. 2017. “Computer-assisted Reconstruction and Assessment of E. J. Lowe’s Modal Ontological Argument.” \emph{Archive of Formal Proofs}, September 21. \href{https://isa-afp.org/entries/Lowe_Ontological_Argument.html}{\emph{Lowe\_Ontological\_Argument}}.
+\item Hegel, G. W. F. (1807) 1980. \emph{Phänomenologie des Geistes}. Edited by Wolfgang Bonsiepen and Reinhard Heede. \emph{Gesammelte Werke}, vol. 9. Hamburg, Felix Meiner. Citations by GW page and line. \href{https://hegel.idealismedition.com/text.html?work=gw-9}{Digital transcription, Digitale Hegel-Edition}.
+\item Hunt, Sebastian, David Sands, and Sandro Stucki. 2023. “Reconciling Shannon and Scott with a Lattice of Computable Information.” \emph{Proceedings of the ACM on Programming Languages} 7 (POPL), article 68, 1987–2016. \href{https://doi.org/10.1145/3571740}{doi:10.1145/3571740}.
+\item Koutsoukou-Argyraki, Angeliki, and Karol Wapniarski. 2026. “A Formalisation of Aristotle’s Assertoric Syllogistic in Isabelle/HOL.” \emph{Topoi} 45, 693–705. \href{https://doi.org/10.1007/s11245-025-10184-6}{doi:10.1007/s11245-025-10184-6}.
+\item Velleman, J. David. 2015. \emph{Foundations for Moral Relativism}. 2nd expanded ed. Cambridge, UK, Open Book Publishers. \href{https://doi.org/10.11647/OBP.0086}{doi:10.11647/OBP.0086}.
+\item Wittgenstein, Ludwig. 1922. \emph{Tractatus Logico-Philosophicus}. Translated by C. K. Ogden. Introduction by Bertrand Russell. London, Kegan Paul, Trench, Trubner \& Co. \href{https://www.gutenberg.org/ebooks/5740}{German–English text, Project Gutenberg 5740}. Citations by proposition number.
+\end{references}
+\end{document}

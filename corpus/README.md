@@ -1,0 +1,81 @@
+# Philosophical arguments in Lean 4
+
+[Research article](paper/Recoverability.pdf) · [Fifty-six reconstructions](paper/Philosophical_Arguments_56.pdf) · [Paper proofs](Recoverability.lean) · [Case index](paper/cases.csv)
+
+Can a musician recover the score from a recording, or only produce a score of the same work? The article uses that difference to study the direction of recognition in Hegel and the history of a disposition in J. David Velleman. The formal test compares instances that leave exactly the same record. When two such instances give different answers, no function of that record can settle the question in every case.
+
+The article **What a Record Leaves Open** develops one argument. The companion **Philosophical Arguments in Three Forms** presents 56 reconstructions from 15 works. It records a separate philosophical reading, a logical formula, a derivation, and a link to the Lean type for each case. Both are anonymous English manuscripts. They have not been peer reviewed.
+
+## Read a proof
+
+The example of two notations of the same music is [case 37](paper/Philosophical_Arguments_56.pdf). Its theorem is [oneWorkTwoSpellings](PhilosophyLean/LanguageConstruction.lean#L9621). Cases 13–15 and 51–53 provide the earlier models of recognition and virtual selves. The new results in [Recoverability.lean](Recoverability.lean) use the namespace `PhilosophyLean.Repair`.
+
+| Part of the article | Lean identifiers |
+| --- | --- |
+| What a record determines | `usableRule`, `discAndScore`, `oneWorkTwoSpellings` in [LanguageConstruction.lean](PhilosophyLean/LanguageConstruction.lean) |
+| Propositions 1 and 2 | `repair_iff`, `least_supplement_iff`, `least_bit_iff` |
+| Proposition 3 | `Recognition.actor_least_iff` |
+| Proposition 4 | `Recognition.uniform_iff_pair`, `Recognition.uniform_iff_reversals` |
+| Proposition 5 | `Onset.restricted_least_iff`, `Onset.stable_loss`, `Onset.stable_baseline_least` |
+| Observation times | `Onset.unrestricted_iff`, `Onset.endpoints` |
+
+The scope of every result depends on its definitions. For example, the recognition relation is fixed within a decoding problem. The onset target tests initial absence followed by presence under the same virtual identity. The Lean proofs certify the conditional mathematical claims. Textual interpretation and the choice of examples remain open to criticism.
+
+## Search without installing Lean
+
+Use Python 3.9 or later with its standard library. From this directory run
+
+```sh
+python3 tools/find_theorem.py --case 5
+python3 tools/find_theorem.py commonApperception
+python3 tools/find_theorem.py 'mutual recognition' --jsonl --limit 0
+python3 tools/find_theorem.py --validate
+```
+
+The [English index](data/theorems.jsonl) has one UTF-8 JSON object per original theorem. The search is case-insensitive and returns up to five results unless another limit is given. Zero removes the limit. Use `--jsonl` for the full record. The index preserves the original transcription locators in `readings` and `anchors`. For the selected 56 the field `case_locator` gives the edited reference used in the supplement. The [case crosswalk](paper/cases.csv) identifies the page or section of the primary work, the full theorem name and the Lean source line. An auxiliary result can lack an independent textual locus.
+
+The field `structural_english` follows the shape of the proposition. The interpretive readings assign meanings to the symbols. These are different activities. See [the editorial note](EDITORIAL.md) for how the text and its sources have been handled.
+
+## Reproduce the verification
+
+Use Lean 4.8.0 and Lake. The project pins the version in [lean-toolchain](lean-toolchain) and uses no external Lean packages. With that toolchain installed, the checks can run offline. From a fresh copy of the repository run
+
+```sh
+make verify
+```
+
+The equivalent commands without Make are
+
+```sh
+python3 tools/find_theorem.py --validate
+python3 tools/check_corpus.py --in-place
+python3 tools/check_research.py
+```
+
+The second command builds the base library. The third re-elaborates the separate paper file with warnings treated as errors. For a quick manual check of the paper alone after the imports are built, run `lake env lean Recoverability.lean`. To test the base inventory in a fresh temporary directory, omit `--in-place`. That mode leaves the current directory unbuilt, so run `lake build` before checking the paper in it.
+
+| Scope | Named theorems | No reported axioms | Only standard axioms used |
+| --- | ---: | ---: | ---: |
+| Base corpus, 17 modules | 4,391 | 2,642 | 1,749 |
+| Article module, including helper results | 37 | 9 | 28 |
+| Total | 4,428 | 2,651 | 1,777 |
+
+The 56 reconstructions are a subset of the base count. [proofs.csv](proofs.csv) lists the standard axioms and project dependencies for each base theorem. Its 5,389 directed edges run from a theorem to the next named theorems reached through definitions and proof terms. [research.csv](research.csv) lists the paper module’s axioms separately. The checks reject proof placeholders, added axioms and disagreement with the committed inventories. The allowed standard axioms are `propext`, `Quot.sound` and `Classical.choice`. An absence of reported axioms is relative to the Lean kernel.
+
+## Typeset the papers
+
+Use a current TeX Live installation with XeLaTeX, Latin Modern Roman, Latin Modern Math and DejaVu Sans Mono. The two main files share [layout.tex](paper/layout.tex). All bibliographies are included in the source.
+
+```sh
+make pdf
+```
+
+Alternatively, in the `paper` directory run XeLaTeX on [Recoverability.tex](paper/Recoverability.tex) and [Philosophical_Arguments_56.tex](paper/Philosophical_Arguments_56.tex) three times each to resolve links and the contents. In an online LaTeX editor select the desired main file and XeLaTeX. The prebuilt PDFs are included for reading without a TeX installation.
+
+## Comparable projects
+
+- Koutsoukou-Argyraki and Wapniarski pair a [Topoi article on Aristotle’s assertoric syllogistic](https://doi.org/10.1007/s11245-025-10184-6) with a public [Isabelle/HOL development](https://isa-afp.org/entries/Aristotles_Assertoric_Syllogistic.html).
+- Fuenmayor and Benzmüller reconstruct [Lowe’s modal ontological argument](https://isa-afp.org/entries/Lowe_Ontological_Argument.html) and use formal checks in interpreting the argument.
+- The independent [Gödel ontological argument repository](https://github.com/alozanoroble/godel-ontological-lean) combines Lean proofs and a LaTeX paper. Its repository is an example of project organization.
+
+No third-party editions, fonts or Lean executables are bundled. No public license or author attribution has been assigned to this draft.
