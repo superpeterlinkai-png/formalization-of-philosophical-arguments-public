@@ -25,8 +25,7 @@ Wittgenstein’s example of the gramophone record in *Tractatus* 4.0141 raises a
 
 ## 衍生專論：康德三大批判中的系統統一 / Research offshoot: Kant’s Three Critiques
 
-這項專論從原典形式化計畫延伸出來，集中檢驗一個問題：能否用同一個主體活動原則，推出統覺的綜合統一、意志自律與反思判斷力的自身立法？專論有中、英、德三版及自己的 Lean 證明，不是原典選集的另一個版本。
-
+這項專論從原典形式化計畫延伸出來，集中檢驗一個問題：能否用同一個主體活動原則，推出統覺的綜合統一、意志自律與反思判斷力的自身立法？專論有中、英、德三版及自己的 Lean 證明。
 ### Systematic Unity in Kant’s Three Critiques
 
 *A Formal Test of a Common Principle of Activity*
