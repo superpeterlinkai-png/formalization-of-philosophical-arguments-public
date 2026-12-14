@@ -1,10 +1,31 @@
-# Formalization of Philosophical Arguments
+# 哲學原典形式化 / Formalizing Philosophical Texts
 
-This project studies how the interpretation of a philosophical text constrains what can be derived from it. Each study pairs a paper with a formal reconstruction in Lean. The paper argues for the choice of premises. The proofs record their consequences, and countermodels identify the inferences that require further assumptions.
+這是一個持續擴充的哲學原典論證資料庫。主專案把不同哲學著作中的論證轉寫成形式邏輯與 Lean，讓讀者對照原典解讀、所採用的前提，以及從這些前提可以推出的結論。**康德三大批判專論是由主專案延伸出的獨立研究，不是整個資料庫。**
 
-[論證索引 · Argument index](catalog/INDEX.md) · [Database](catalog/README.md) · [Verification](#verification)
+This growing research project reconstructs arguments from philosophical texts in formal logic and Lean. The cross-text corpus is the main project. The study of Kant’s three Critiques is a standalone research offshoot.
 
-## Independent research articles
+| | 研究成果 / Project output | 入口 / Start here |
+| --- | --- | --- |
+| **主專案 / Main project** | **哲學原典形式化** / Philosophical argument corpus | [論證索引 / Argument index](catalog/INDEX.md) · [原典資料庫 / Corpus](corpus/README.md) |
+| **衍生專論 / Research offshoot** | **康德三大批判中的系統統一** / Systematic Unity in Kant’s Three Critiques | [專論與證明 / Study and proofs](studies/kant/README.md) |
+
+## 主專案：哲學原典形式化 / Main project: Philosophical argument corpus
+
+資料庫從 15 部著作重構論證，包含 17 個 Lean 模組、4,391 個基礎定理。選集 [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) 從資料庫選出 56 個案例，並列原典解讀、形式邏輯和 Lean 證明。從[論證索引](catalog/INDEX.md)可直接找到各案例的原典位置與證明。索引的 **C01–C56** 是原典選集，**Q01–Q21** 是下方康德專論的命題，兩套編號各自獨立。
+
+[讀 56 個案例 / Read the 56 cases](corpus/paper/Philosophical_Arguments_56.pdf) · [瀏覽 Lean 原始碼 / Browse Lean source](corpus/PhilosophyLean) · [建立與查詢資料庫 / Build and query the database](catalog/README.md) · [新增章節 / Add a chapter](catalog/chapters/README.md) · [編輯說明 / Editorial note](corpus/EDITORIAL.md)
+
+### What a Record Leaves Open
+
+*Recoverability and the Interpretation of Philosophical Arguments*
+
+[English manuscript](corpus/paper/Recoverability.pdf) · [LaTeX](corpus/paper/Recoverability.tex) · [Lean proofs](corpus/Recoverability.lean) · [Proof inventory](corpus/research.csv)
+
+Wittgenstein’s example of the gramophone record in *Tractatus* 4.0141 raises a distinction between recovering a work and recovering a particular score. This paper asks which differences an observation must preserve to settle a given judgment. Two applications concern the direction of recognition in Hegel and the acquisition of a disposition in Velleman. The accompanying Lean module contains 37 declarations.
+
+## 衍生專論：康德三大批判中的系統統一 / Research offshoot: Kant’s Three Critiques
+
+這項專論從原典形式化計畫延伸出來，集中檢驗一個問題：能否用同一個主體活動原則，推出統覺的綜合統一、意志自律與反思判斷力的自身立法？專論有中、英、德三版及自己的 Lean 證明，不是原典選集的另一個版本。
 
 ### Systematic Unity in Kant’s Three Critiques
 
@@ -20,27 +41,6 @@ The study tests a proposal for deriving the synthetic unity of apperception, the
 
 [Study and results](studies/kant/README.md) · [Trilingual list of propositions](studies/kant/lean/Formulas.csv) · [Proof index](studies/kant/lean/ProofIndex.csv) · [Axiom dependencies](studies/kant/verification/lean-4.8.0.txt)
 
-### What a Record Leaves Open
-
-*Recoverability and the Interpretation of Philosophical Arguments*
-
-[English manuscript](corpus/paper/Recoverability.pdf) · [LaTeX](corpus/paper/Recoverability.tex) · [Lean proofs](corpus/Recoverability.lean) · [Proof inventory](corpus/research.csv)
-
-Wittgenstein’s example of the gramophone record in *Tractatus* 4.0141 raises a distinction between recovering a work and recovering a particular score. This paper asks which differences an observation must preserve to settle a given judgment. Two applications concern the direction of recognition in Hegel and the acquisition of a disposition in Velleman. The accompanying Lean module contains 37 declarations.
-
-## Formalization database
-
-[Philosophical Arguments in Three Forms](corpus/paper/Philosophical_Arguments_56.pdf) presents 56 reconstructions from 15 works. The [reading index](catalog/INDEX.md) links these cases and the 21 propositions in the Kant study to proof locations. The two numbering systems are independent. The [source collection](corpus/README.md) includes 4,391 base theorems across 17 modules and 5,389 directed dependencies. The 56 cases select examples from that inventory.
-
-A quick search from the project root requires only Python 3.9 or later.
-
-~~~sh
-python3 corpus/tools/find_theorem.py --case 37
-python3 corpus/tools/find_theorem.py 'mutual recognition'
-~~~
-
-[Build and query the SQLite database](catalog/README.md) · [Add a chapter](catalog/chapters/README.md) · [Editorial note](corpus/EDITORIAL.md)
-
 ## Verification
 
 Use Lean 4.8.0 with Lake, Python 3.9 or later, Make and a POSIX shell. The checks run offline with the toolchain installed.
@@ -50,12 +50,6 @@ make check
 ~~~
 
 Use `make kant` for the trilingual article and its 217 declarations, `make corpus` for the 17 base modules and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
-
-## 中文導讀
-
-[康德三大批判中的系統統一](studies/kant/preprints/kant-unity-zh.pdf) 檢驗統覺的綜合統一、意志自律與反思判斷力的自身立法能否由同一個主體活動原則推出。[另一篇研究](corpus/paper/Recoverability.pdf) 從維根斯坦的唱片與樂譜之例出發，考察一份記錄能讓人復原哪些差異。
-
-[逐章論證索引](catalog/INDEX.md) 保留兩套編號。C01 至 C56 按原典編排，Q01 至 Q21 對應康德專論的命題。每列可直接開啟證明。Q07 收錄《實踐理性批判》和《道德形上學奠基》兩條自律論證，各自所用的前提見[證明對照表](studies/kant/lean/ProofIndex.csv)。
 
 ## Statement on the use of AI / AI 使用聲明
 
