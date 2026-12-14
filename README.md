@@ -1,19 +1,18 @@
-# 哲學原典形式化 / Formalizing Philosophical Texts
-
-這是一個持續擴充的哲學原典論證資料庫。主專案把不同哲學著作中的論證轉寫成形式邏輯與 Lean，讓讀者對照原典解讀、所採用的前提，以及從這些前提可以推出的結論。**針對康德的哲學體系，有康德的專論
+# Formalizing Philosophical Texts
+**English** · [繁體中文](README.zh-TW.md)
 
 This growing research project reconstructs arguments from philosophical texts in formal logic and Lean. The cross-text corpus is the main project. The study of Kant’s three Critiques is a standalone research offshoot.
 
-| | 研究成果 / Project output | 入口 / Start here |
+| | Project output | Start here |
 | --- | --- | --- |
-| **主專案 / Main project** | **哲學原典形式化** / Philosophical argument corpus | [論證索引 / Argument index](catalog/INDEX.md) · [原典資料庫 / Corpus](corpus/README.md) |
-| **衍生專論 / Research offshoot** | **康德三大批判中的系統統一** / Systematic Unity in Kant’s Three Critiques | [專論與證明 / Study and proofs](studies/kant/README.md) |
+| **Main project** | **Philosophical argument corpus** | [Argument index](catalog/INDEX.md) · [Corpus](corpus/README.md) |
+| **Standalone study** | **Systematic Unity in Kant’s Three Critiques** | [Study and proofs](studies/kant/README.md) |
 
-## 主專案：哲學原典形式化 / Main project: Philosophical argument corpus
+## Main project: Philosophical argument corpus
 
-資料庫從 15 部著作重構論證，包含 17 個 Lean 模組、4,391 個基礎定理。選集 [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) 從資料庫選出 56 個案例，並列原典解讀、形式邏輯和 Lean 證明。從[論證索引](catalog/INDEX.md)可直接找到各案例的原典位置與證明。索引的 **C01–C56** 是原典選集，**Q01–Q21** 是下方康德專論的命題，兩套編號各自獨立。
+The corpus reconstructs arguments from 15 works in 17 Lean modules, with 4,391 theorems in the base corpus. [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) presents 56 selected cases side by side as readings of the source texts, formal logic, and Lean proofs. The [argument index](catalog/INDEX.md) links each case to its source location and proof. **C01–C56** refer to the selected corpus cases; **Q01–Q21** refer to the propositions in the separate Kant study.
 
-[讀 56 個案例 / Read the 56 cases](corpus/paper/Philosophical_Arguments_56.pdf) · [瀏覽 Lean 原始碼 / Browse Lean source](corpus/PhilosophyLean) · [建立與查詢資料庫 / Build and query the database](catalog/README.md) · [新增章節 / Add a chapter](catalog/chapters/README.md) · [編輯說明 / Editorial note](corpus/EDITORIAL.md)
+[Read the 56 cases](corpus/paper/Philosophical_Arguments_56.pdf) · [Browse Lean source](corpus/PhilosophyLean) · [Build and query the database](catalog/README.md) · [Add a chapter](catalog/chapters/README.md) · [Editorial note](corpus/EDITORIAL.md)
 
 ### What a Record Leaves Open
 
@@ -23,9 +22,8 @@ This growing research project reconstructs arguments from philosophical texts in
 
 Wittgenstein’s example of the gramophone record in *Tractatus* 4.0141 raises a distinction between recovering a work and recovering a particular score. This paper asks which differences an observation must preserve to settle a given judgment. Two applications concern the direction of recognition in Hegel and the acquisition of a disposition in Velleman. The accompanying Lean module contains 37 declarations.
 
-## 衍生專論：康德三大批判中的系統統一 / Research offshoot: Kant’s Three Critiques
+## Research offshoot: Kant’s Three Critiques
 
-這項專論從原典形式化計畫延伸出來，集中檢驗一個問題：能否用同一個主體活動原則，推出統覺的綜合統一、意志自律與反思判斷力的自身立法？專論有中、英、德三版及自己的 Lean 證明。
 ### Systematic Unity in Kant’s Three Critiques
 
 *A Formal Test of a Common Principle of Activity*
@@ -50,10 +48,8 @@ make check
 
 Use `make kant` for the trilingual article and its 217 declarations, `make corpus` for the 17 base modules and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
 
-## Statement on the use of AI / AI 使用聲明
+## Statement on the use of AI
 
-I proposed the idea for this project and used OpenAI’s 6.3 Astra to carry out the formalization. I also used Astra to review the resulting work. I don’t think my own ability to spot mistakes in this work exceeds the model’s. Based on the checks so far, I think the work is ready to share. If you’re interested, I welcome you to check the proofs, challenge the interpretations, or suggest improvements.
-
-這個專案的構想受到近期數學界的飛速進展啓發。我目前正利用 OpenAI 的 6.3 Astra 模型完成這些形式化工作，也用同樣的模型審核了做出來的成果。并且，我不認為自己從中審核錯誤的能力比這個模型強。而就目前的檢查結果來看，我認為這份工作可以發表。歡迎有興趣的讀者驗證證明、檢視對原典的解讀，或提出改進建議。
+Recent advances in mathematics inspired this project. I’m using OpenAI’s 6.3 Astra to carry out the formalization, and I used the same model to review the results. I don’t think my own ability to spot mistakes in this work exceeds the model’s. Based on the checks so far, I think the work is ready to share. If you’re interested, I welcome you to check the proofs, challenge the interpretations, or suggest improvements.
 
 The manuscripts are unsigned working papers. Lean checks what follows from the stated premises; the choice of premises and the readings of the source texts remain open to review.
