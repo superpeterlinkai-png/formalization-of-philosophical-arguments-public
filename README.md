@@ -54,6 +54,6 @@ Use `make kant` for the trilingual article and its 217 declarations, `make corpu
 
 I proposed the idea for this project and used OpenAI’s 6.3 Astra to carry out the formalization. I also used Astra to review the resulting work. I don’t think my own ability to spot mistakes in this work exceeds the model’s. Based on the checks so far, I think the work is ready to share. If you’re interested, I welcome you to check the proofs, challenge the interpretations, or suggest improvements.
 
-這個專案的構想由我提出。我用 OpenAI 的 6.3 Astra 模型完成形式化，也用 Astra 審核了做出來的成果。我不認為自己辨識這些錯誤的能力比這個模型強。就目前的檢查結果來看，我認為這份工作可以發表。歡迎有興趣的讀者驗證證明、檢視對原典的解讀，或提出改進建議。
+這個專案的構想受到近期數學界的飛速進展啓發。我目前正利用 OpenAI 的 6.3 Astra 模型完成這些形式化工作，也用同樣的模型審核了做出來的成果。并且，我不認為自己從中審核錯誤的能力比這個模型強。而就目前的檢查結果來看，我認為這份工作可以發表。歡迎有興趣的讀者驗證證明、檢視對原典的解讀，或提出改進建議。
 
 The manuscripts are unsigned working papers. Lean checks what follows from the stated premises; the choice of premises and the readings of the source texts remain open to review.
