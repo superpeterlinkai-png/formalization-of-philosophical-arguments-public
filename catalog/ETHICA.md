@@ -6,6 +6,12 @@
 
 The five parts contain 259 numbered propositions. Each entry links to the Latin heading, the demonstration and a Lean definition. The SPN links open separate arguments about the passage. A citation can refer to a corollary or scholium under the cited number.
 
+## Tests of the displayed formulae
+
+A **target** concludes the displayed formula under the stated hypotheses. A **consequence** uses it to prove a further result. A **countermodel** makes the indicated conclusion false while preserving the premises shown in Lean. [Model scope](../corpus/ethics/README.md#tests-in-the-register)
+
+[IIIad6](#iiiad6) · [Ip6](#ip6) · [Ip14](#ip14) · [IIp7](#iip7) · [IIp40](#iip40) · [IIIp8](#iiip8) · [IIIp17](#iiip17) · [IVp14](#ivp14) · [IVp66](#ivp66) · [Vp21](#vp21) · [Vp23](#vp23) · [Vp34](#vp34)
+
 ## Foundations
 
 [Foundations](#foundations) · [I](#part-i) · [II](#part-ii) · [III](#part-iii) · [IV](#part-iv) · [V](#part-v)
@@ -464,6 +470,8 @@ UnknownWhetherCausesDeterminedToProduce(x))
 ~~~text
 ∀ a, IsLove(a) ↔ IsJoy(a) ∧ WithIdeaOfExternalCause(a)
 ~~~
+
+**Consequence** · [Love as transition with an idea of the cause](../corpus/ethics/Bridges.lean#L88)
 
 ### IIIad7
 
@@ -1003,6 +1011,8 @@ Related tests  [SPN-007](texts/Spinoza.md#spn-007) · [SPN-008](texts/Spinoza.md
 ∀ x y, Sub(x) ∧ Sub(y) ∧ x ≠ y → ¬Possible(Produces(y,x))
 ~~~
 
+**Target** · [Non-production of substances](../corpus/ethics/Bridges.lean#L13)
+
 ### Ip7
 
 [Latin](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit113) · [Demonstratio](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem114) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L1226)
@@ -1098,6 +1108,12 @@ Related tests  [SPN-017](texts/Spinoza.md#spn-017) · [SPN-018](texts/Spinoza.md
 ~~~text
 ∀ x, Sub(x) ∧ (Exists(x) ∨ Conceivable(x)) → x = God
 ~~~
+
+**Target** · [Uniqueness from unrestricted coverage](../corpus/ethics/Bridges.lean#L31)
+
+**Target** · [Existence and conceivability treated separately](../corpus/ethics/Bridges.lean#L47)
+
+**Countermodel** · [Infinitely many attributes with one omitted](../corpus/ethics/Models.lean#L41)
 
 ### Ip15
 
@@ -1467,6 +1483,10 @@ Related tests  [SPN-056](texts/Spinoza.md#spn-056) · [SPN-057](texts/Spinoza.md
 OrderAndConnection(Ideas) = OrderAndConnection(Things)
 ~~~
 
+**Target** · [From causal dependence to identity of orders](../corpus/ethics/Bridges.lean#L64)
+
+**Countermodel** · [A dependence with no corresponding causal edge](../corpus/ethics/Models.lean#L83)
+
 ### IIp8
 
 [Latin](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit1593) · [Demonstratio](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem1598) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L1368)
@@ -1828,6 +1848,8 @@ Related tests  [SPN-068](texts/Spinoza.md#spn-068)
 ∀ i m, FollowsFromAdequateIdeas(i,m) → AdequateIn(i,m)
 ~~~
 
+**Consequence** · [Truth of a consequence of adequate ideas](../corpus/ethics/Bridges.lean#L81)
+
 ### IIp41
 
 [Latin](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit2625) · [Demonstratio](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem2629) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L1499)
@@ -2044,6 +2066,8 @@ Related tests  [SPN-082](texts/Spinoza.md#spn-082) · [SPN-083](texts/Spinoza.md
 ¬FiniteDurationInvolved(Conatus(x))
 ~~~
 
+**Consequence** · [Duration involved in actual essence](../corpus/ethics/Bridges.lean#L106)
+
 ### IIIp9
 
 [Latin](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit3471) · [Demonstratio](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem3474) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L1564)
@@ -2147,6 +2171,8 @@ Selected references  [IIIp13](#iiip13) · [IIIp16](#iiip16)
 ∀ m x y, HabitualSadnessFrom(m,x) ∧ EquallyJoyfulAnalogue(m,y,x) ∧
 ImaginedSimilarity(m,x,y) → Hates(m,x) ∧ Loves(m,x)
 ~~~
+
+**Consequence** · [Mixed affects on imagining destruction](../corpus/ethics/Bridges.lean#L95)
 
 ### IIIp18
 
@@ -2689,7 +2715,7 @@ PersistsStubbornly(a,m))
 
 Selected references  [IVp5](#ivp5) · [IIp6](#iip6) · [IIIp5](#iiip5) · [IIp12](#iip12) · [IVa1](#iva1) · [IIIgd1](#iiigd1)
 
-Related tests  [SPN-092](texts/Spinoza.md#spn-092) · [SPN-095](texts/Spinoza.md#spn-095)
+Related tests  [SPN-092](texts/Spinoza.md#spn-092) · [SPN-095](texts/Spinoza.md#spn-095) · [SPN-130](texts/Spinoza.md#spn-130)
 
 ~~~text
 ∀ a b, Affect(a) ∧ RestrainedOrRemovedBy(a,b) → Affect(b) ∧ ContraryTo(b,a) ∧
@@ -2773,6 +2799,10 @@ Related tests  [SPN-093](texts/Spinoza.md#spn-093)
 ∀ k a, TrueMoralKnowledge(k) ∧ Affect(a) → ¬RestrainsAsTruth(k,a) ∧ (Restrains(k,a) →
 OperatesAsAffect(k))
 ~~~
+
+**Target** · [Two respects in which knowledge can be considered](../corpus/ethics/Bridges.lean#L116)
+
+**Countermodel** · [Holding strength fixed while changing explanatory respect](../corpus/ethics/Models.lean#L147)
 
 ### IVp15
 
@@ -3326,6 +3356,8 @@ Selected references  [IVp62](#ivp62) · [IVp65](#ivp65)
 (LesserPresentEvilVsFuture(x,y) → Prefers(m,x,y))
 ~~~
 
+**Target** · [Preference across times](../corpus/ethics/Bridges.lean#L135)
+
 ### IVp67
 
 [Latin](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit7162) · [Demonstratio](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem7164) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L2029)
@@ -3440,7 +3472,7 @@ Selected references  [IIIad6](#iiiad6) · [IIIad7](#iiiad7)
 
 Selected references  [IIp21](#iip21) · [IIIp3](#iiip3) · [IIIgd1](#iiigd1)
 
-Related tests  [SPN-105](texts/Spinoza.md#spn-105)
+Related tests  [SPN-105](texts/Spinoza.md#spn-105) · [SPN-127](texts/Spinoza.md#spn-127)
 
 ~~~text
 ∀ a m t, Passion(a) ∧ FormsClearDistinctIdeaAt(m,a,t) → CeasesToBePassiveAt(a,t)
@@ -3639,6 +3671,8 @@ Related tests  [SPN-111](texts/Spinoza.md#spn-111)
 ∀ m t, ImaginesOrRemembersAt(m,t) → BodyEnduresAt(BodyOf(m),t)
 ~~~
 
+**Countermodel** · [Change recall while fixing the eternal remainder](../corpus/ethics/Models.lean#L113)
+
 ### Vp22
 
 [Latin](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8165) · [Demonstratio](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem8167) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L2136)
@@ -3661,6 +3695,8 @@ Related tests  [SPN-112](texts/Spinoza.md#spn-112) · [SPN-113](texts/Spinoza.md
 ∀ m, HumanMind(m) → ¬Possible(WhollyDestroyedWithBody(m)) ∧ (∃ x, RemainsOf(x,m) ∧
 Eternal(x))
 ~~~
+
+**Consequence** · [An eternal remainder without recall](../corpus/ethics/Bridges.lean#L151)
 
 ### Vp24
 
@@ -3786,6 +3822,8 @@ Selected references  [IIp17](#iip17) · [IIp16](#iip16) · [Vp21](#vp21) · [III
 ∀ m t, SubjectToPassionsAt(m,t) → BodyEnduresAt(BodyOf(m),t)
 ~~~
 
+**Target** · [Embodied passions](../corpus/ethics/Bridges.lean#L144)
+
 ### Vp35
 
 [Latin](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8384) · [Demonstratio](https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem8385) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L2183)
@@ -3875,7 +3913,7 @@ EvenWithoutKnowingEternity(Primary(Piety) ∧ Primary(Religion) ∧ Primary(Stre
 
 Selected references  [Vp36](#vp36) · [Vp32](#vp32) · [IIIp59](#iiip59) · [IIIp3](#iiip3) · [IVd8](#ivd8) · [Vp3](#vp3) · [Vp38](#vp38)
 
-Related tests  [SPN-124](texts/Spinoza.md#spn-124) · [SPN-125](texts/Spinoza.md#spn-125) · [SPN-126](texts/Spinoza.md#spn-126)
+Related tests  [SPN-124](texts/Spinoza.md#spn-124) · [SPN-125](texts/Spinoza.md#spn-125) · [SPN-126](texts/Spinoza.md#spn-126) · [SPN-128](texts/Spinoza.md#spn-128) · [SPN-129](texts/Spinoza.md#spn-129) · [SPN-131](texts/Spinoza.md#spn-131) · [SPN-133](texts/Spinoza.md#spn-133) · [SPN-134](texts/Spinoza.md#spn-134)
 
 ~~~text
 Blessedness = VirtueItself ∧ ¬RewardOf(Blessedness,VirtueItself) ∧

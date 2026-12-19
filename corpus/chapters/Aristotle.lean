@@ -387,4 +387,151 @@ theorem subordinateGood {X : Type} (F : X → X → Prop) (itself : X → Prop)
   ⟨(ordered h).resolve_left different,
     fun hterm => different ((ultimateEnd F itself g own finality ordered h).mp ⟨intrinsic,hterm⟩)⟩
 
+/- Posterior Analytics I.4–6. P stands for having an angle sum of
+   two right angles. The geometrical claims enter as premises. -/
+
+/-- Only a comparison of adjacent levels in a specified classification.
+    This test leaves essential predication and necessity open. -/
+def LimitAt {X : Type} (S G P : X → Prop) : Prop :=
+  Each S P ∧ Each S G ∧ ¬ Each G P
+
+theorem removeQualifications {X : Type} {B I T F P : X → Prop}
+    (bronze : Each B I) (isosceles : Each I T) (figure : Each T F)
+    (angleSum : Each T P) (square : Miss F P) :
+    Each B P ∧ ¬ LimitAt B I P ∧ ¬ LimitAt I T P ∧ LimitAt T F P := by
+  have iso := barbara angleSum isosceles
+  obtain ⟨q,f,n⟩ := square
+  exact ⟨barbara iso bronze, fun b => b.2.2 iso, fun i => i.2.2 angleSum,
+    angleSum, figure, fun allF => n (allF q f)⟩
+
+/-- K indexes species and J a specified stock of candidate middle terms.
+    Different species may use different terms. -/
+def BySpecies {X K J : Type} (S : K → X → Prop) (M : J → X → Prop)
+    (P : X → Prop) : Prop :=
+  ∀ k, ∃ j, Each (S k) (M j) ∧ Each (M j) P
+
+theorem eachBySpecies {X K J : Type} {S : K → X → Prop} {M : J → X → Prop}
+    {T P : X → Prop} (cover : ∀ x, T x → ∃ k, S k x) (proofs : BySpecies S M P) :
+    Each T P := by
+  intro x tx
+  obtain ⟨k,sx⟩ := cover x tx
+  obtain ⟨_,minor,major⟩ := proofs k
+  exact barbara major minor x sx
+
+/-- The same middle has to serve all the species to lift these premises.
+    This equivalence tests the scope of the minor premise alone. -/
+theorem oneMiddleBySpecies {X K J : Type} {S : K → X → Prop} {M : J → X → Prop}
+    {T P : X → Prop} (cover : ∀ x, T x → ∃ k, S k x) (within : ∀ k, Each (S k) T) :
+    (∃ j, Each T (M j) ∧ Each (M j) P) ↔
+    (∃ j, (∀ k, Each (S k) (M j)) ∧ Each (M j) P) := by
+  constructor
+  · rintro ⟨j,a,b⟩
+    exact ⟨j, fun k => barbara a (within k), b⟩
+  · rintro ⟨j,a,b⟩
+    refine ⟨j,?_,b⟩
+    intro x tx
+    obtain ⟨k,sx⟩ := cover x tx
+    exact a k x sx
+
+inductive Species where
+  | equilateral
+  | scalene
+  | isosceles
+
+/-- Each proposed middle covers two of the three species, omitting the
+    one that indexes it. The second coordinate also allows non-triangles. -/
+theorem separateMiddles :
+    ∃ (S M : Species → Species × Bool → Prop) (T P : Species × Bool → Prop),
+      (∀ k, ∃ x, S k x) ∧ (∀ x, T x ↔ ∃ k, S k x) ∧
+      BySpecies S M P ∧ Each T P ∧ (∃ x, ¬ P x) ∧
+      ¬ ∃ j, Each T (M j) ∧ Each (M j) P := by
+  let T : Species × Bool → Prop := fun x => x.2 = true
+  let P : Species × Bool → Prop := fun x => x.2 = true
+  let S : Species → Species × Bool → Prop := fun k x => x.1 = k ∧ T x
+  let M : Species → Species × Bool → Prop := fun k x => x.1 ≠ k ∧ T x
+  have covers : ∀ x, T x → ∃ k, S k x := fun x t => ⟨x.1,rfl,t⟩
+  have inside : ∀ k, Each (S k) T := fun _ _ h => h.2
+  have different : ∀ k : Species, ∃ j, k ≠ j := by
+    intro k
+    cases k with
+    | equilateral => exact ⟨.scalene, by intro h; cases h⟩
+    | scalene => exact ⟨.isosceles, by intro h; cases h⟩
+    | isosceles => exact ⟨.equilateral, by intro h; cases h⟩
+  have byKind : BySpecies S M P := by
+    intro k
+    obtain ⟨j,ne⟩ := different k
+    exact ⟨j, fun _ h => ⟨fun eq => ne (h.1.symm.trans eq),h.2⟩, fun _ h => h.2⟩
+  refine ⟨S,M,T,P,fun k => ⟨(k,true),rfl,rfl⟩,
+    fun x => ⟨covers x,fun ⟨k,h⟩ => inside k x h⟩,byKind,eachBySpecies covers byKind,
+    ⟨(.scalene,false),Bool.false_ne_true⟩,?_⟩
+  intro common
+  obtain ⟨j,allKinds,_⟩ := (oneMiddleBySpecies covers inside).mp common
+  exact (allKinds j (j,true) ⟨rfl,rfl⟩).1 rfl
+
+/-- II.17, 99a16–29. The closure premise says that the species taken
+    together exhaust the bearers of P. This recovers the range of the
+    proposed middle, leaving its status as a definition to be justified. -/
+theorem commensurateMiddle {X K J : Type} {S : K → X → Prop} {M : J → X → Prop}
+    {T P : X → Prop} (cover : ∀ x, T x → ∃ k, S k x) (within : ∀ k, Each (S k) T)
+    (proper : ∀ k, Miss T (S k)) (closure : Each P T)
+    (shared : ∃ j, (∀ k, Each (S k) (M j)) ∧ Each (M j) P) :
+    ∃ j, (∀ x, T x ↔ M j x) ∧ (∀ x, M j x ↔ P x) ∧
+      (∀ k, Miss (M j) (S k) ∧ Miss P (S k)) := by
+  obtain ⟨j,minor,major⟩ := (oneMiddleBySpecies cover within).mpr shared
+  have allP := barbara major minor
+  refine ⟨j,fun x => ⟨minor x,barbara closure major x⟩,
+    fun x => ⟨major x,barbara minor closure x⟩,?_⟩
+  intro k
+  obtain ⟨x,t,n⟩ := proper k
+  exact ⟨⟨x,minor x t,n⟩,⟨x,allP x t,n⟩⟩
+
+/- I.6 and I.13. W indexes admitted circumstances. A fixed term may
+   have different extensions in different circumstances. -/
+def StableVia {X W : Type} (s : W → Scene X) (m a : SkyTerm) : Prop :=
+  ∀ w, Via (s w) m a
+
+theorem stableConclusion {X W : Type} {s : W → Scene X} {m a : SkyTerm}
+    (h : StableVia s m a) : ∀ w, Each (s w).planet ((s w).holds a) :=
+  fun w => syllogism (h w)
+
+/-- A two-circumstance test of I.6 using the vocabulary of I.13.
+    The subject and the conclusion stay fixed. The minor can fail
+    even while the middle remains instantiated and the major holds. -/
+theorem contingentMiddle :
+    ∃ s : Bool → Scene Bool,
+      (∀ w, ∃ x, (s w).planet x) ∧ (∀ w, ∃ x, (s w).holds SkyTerm.steady x) ∧
+      (∀ w, Each ((s w).holds SkyTerm.steady) ((s w).holds SkyTerm.near)) ∧
+      (∀ w, Each (s w).planet ((s w).holds SkyTerm.near)) ∧
+      Via (s true) SkyTerm.steady SkyTerm.near ∧ ¬ StableVia s SkyTerm.steady SkyTerm.near := by
+  let s : Bool → Scene Bool := fun w => ⟨fun x => x = true,
+    fun term x => match term with
+      | SkyTerm.near => True
+      | SkyTerm.steady => x = w⟩
+  have major : ∀ w, Each ((s w).holds SkyTerm.steady) ((s w).holds SkyTerm.near) :=
+    fun _ _ _ => trivial
+  have actual : Via (s true) SkyTerm.steady SkyTerm.near := ⟨fun _ h => h,major true⟩
+  refine ⟨s,fun _ => ⟨true,rfl⟩,fun w => ⟨w,rfl⟩,major,?_,actual,?_⟩
+  · intro w
+    cases w
+    · exact fun _ _ => trivial
+    · exact syllogism actual
+  · intro stable
+    exact Bool.false_ne_true ((stable false).1 true rfl).symm
+
+/-- Even after strengthening the planetary example to stable premises,
+    the priority of proximity is a distinct input to the explanation. -/
+theorem stablePriority {X W : Type} {s : W → Scene X} (actual : W)
+    (conversion : ∀ w, Converts (s w))
+    (obs : ∀ w, Each (s w).planet ((s w).holds SkyTerm.steady))
+    {r : Reason} (fit : Fits (s actual) r) (priority : r SkyTerm.near SkyTerm.steady) :
+    StableVia s SkyTerm.steady SkyTerm.near ∧ StableVia s SkyTerm.near SkyTerm.steady ∧
+    (∀ w, Each (s w).planet ((s w).holds SkyTerm.near)) ∧
+    Why (s actual) r SkyTerm.near SkyTerm.steady ∧
+    ¬ Why (s actual) r SkyTerm.steady SkyTerm.near := by
+  have fact : StableVia s SkyTerm.steady SkyTerm.near :=
+    fun w => ⟨obs w, fun x => (conversion w x).mp⟩
+  have near := stableConclusion fact
+  exact ⟨fact,fun w => ⟨near w,fun x => (conversion w x).mpr⟩,near,
+    (priorityTest (conversion actual) (obs actual) fit priority).2⟩
+
 end Roundtrip.Aristotle

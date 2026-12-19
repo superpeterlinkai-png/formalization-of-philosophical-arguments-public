@@ -30,4 +30,4 @@ Use the [pinned Lean toolchain](../lean-toolchain) and Python 3.10 or later. Fro
 
 The [checker](check.py) parses the formula field in each [chapter record](../../catalog/chapters/), elaborates it as a proposition and assigns the named proof to that type. It also compares the elaborated type of the declaration with the formula by definitional equality. Bound names may differ. The catalogue independently checks each printed page against the records and source files.
 
-The 315 comparisons cover one principal declaration per passage. Four further proofs bring the [axiom inventory](axioms.csv) to 319 named results. Each row records the output of `#print axioms`. An empty second field means that Lean reports no axioms. The checker permits only `propext`, `Quot.sound` and `Classical.choice` when dependencies occur.
+The 346 comparisons cover one principal declaration per passage. Four further proofs bring the [axiom inventory](axioms.csv) to 350 named results. Each row records the output of `#print axioms`. An empty second field means that Lean reports no axioms. The checker permits only `propext`, `Quot.sound` and `Classical.choice` when dependencies occur.

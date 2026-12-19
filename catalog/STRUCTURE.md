@@ -36,6 +36,7 @@ Each row groups readings by question. Arrows and the tables headed “Directly u
 | V. Intuitive knowledge and intellectual love | [SPN-114](texts/Spinoza.md#spn-114) · [SPN-115](texts/Spinoza.md#spn-115) · [SPN-116](texts/Spinoza.md#spn-116) · [SPN-117](texts/Spinoza.md#spn-117) · [SPN-118](texts/Spinoza.md#spn-118) |
 | V. Human participation in divine self-love | [SPN-119](texts/Spinoza.md#spn-119) · [SPN-120](texts/Spinoza.md#spn-120) · [SPN-121](texts/Spinoza.md#spn-121) |
 | V. Blessedness and the direction of explanation | [SPN-122](texts/Spinoza.md#spn-122) · [SPN-123](texts/Spinoza.md#spn-123) · [SPN-124](texts/Spinoza.md#spn-124) · [SPN-125](texts/Spinoza.md#spn-125) · [SPN-126](texts/Spinoza.md#spn-126) |
+| V. The power to restrain and its exercise | [SPN-127](texts/Spinoza.md#spn-127) · [SPN-128](texts/Spinoza.md#spn-128) · [SPN-129](texts/Spinoza.md#spn-129) · [SPN-130](texts/Spinoza.md#spn-130) · [SPN-131](texts/Spinoza.md#spn-131) · [SPN-132](texts/Spinoza.md#spn-132) · [SPN-133](texts/Spinoza.md#spn-133) · [SPN-134](texts/Spinoza.md#spn-134) |
 
 Selected direct Lean references. The arrows point from a cited result to the proof that uses it.
 
@@ -49,6 +50,9 @@ flowchart TD
   SPN096["SPN-096 · p4virtue"] --> SPN124["SPN-124 · p5blessed"]
   SPN117["SPN-117 · p5intellectual"] --> SPN124["SPN-124 · p5blessed"]
   SPN124["SPN-124 · p5blessed"] --> SPN125["SPN-125 · p5control"]
+  SPN125["SPN-125 · p5control"] --> SPN128["SPN-128 · p5measured"]
+  SPN127["SPN-127 · p5localPower"] --> SPN128["SPN-128 · p5measured"]
+  SPN126["SPN-126 · p5direction"] --> SPN133["SPN-133 · p5priorityOfJoy"]
 ~~~
 
 <details>
@@ -135,6 +139,10 @@ flowchart TD
 | [SPN-123](texts/Spinoza.md#spn-123) | [SPN-101](texts/Spinoza.md#spn-101) | [p5priority](../corpus/chapters/Spinoza.lean#L1281) |
 | [SPN-124](texts/Spinoza.md#spn-124) | [SPN-096](texts/Spinoza.md#spn-096) · [SPN-117](texts/Spinoza.md#spn-117) | [p5blessed](../corpus/chapters/Spinoza.lean#L1291) |
 | [SPN-125](texts/Spinoza.md#spn-125) | [SPN-124](texts/Spinoza.md#spn-124) | [p5control](../corpus/chapters/Spinoza.lean#L1299) |
+| [SPN-128](texts/Spinoza.md#spn-128) | [SPN-125](texts/Spinoza.md#spn-125) · [SPN-127](texts/Spinoza.md#spn-127) | [p5measured](../corpus/chapters/Spinoza.lean#L1336) |
+| [SPN-131](texts/Spinoza.md#spn-131) | [SPN-130](texts/Spinoza.md#spn-130) | [p5exerciseGap](../corpus/chapters/Spinoza.lean#L1384) |
+| [SPN-133](texts/Spinoza.md#spn-133) | [SPN-126](texts/Spinoza.md#spn-126) | [p5priorityOfJoy](../corpus/chapters/Spinoza.lean#L1413) |
+| [SPN-134](texts/Spinoza.md#spn-134) | [SPN-126](texts/Spinoza.md#spn-126) | [p5actGap](../corpus/chapters/Spinoza.lean#L1423) |
 
 </details>
 
@@ -153,6 +161,7 @@ flowchart TD
 | Distinction and the existence of bodies | [DSC-028](texts/Descartes.md#dsc-028) · [DSC-029](texts/Descartes.md#dsc-029) · [DSC-030](texts/Descartes.md#dsc-030) |
 | Union, bodily signs and waking life | [DSC-031](texts/Descartes.md#dsc-031) · [DSC-032](texts/Descartes.md#dsc-032) · [DSC-033](texts/Descartes.md#dsc-033) |
 | Extension and the first law of nature | [DSC-034](texts/Descartes.md#dsc-034) · [DSC-035](texts/Descartes.md#dsc-035) · [DSC-036](texts/Descartes.md#dsc-036) |
+| The Cartesian circle and an interrupted proof | [DSC-037](texts/Descartes.md#dsc-037) · [DSC-038](texts/Descartes.md#dsc-038) · [DSC-039](texts/Descartes.md#dsc-039) · [DSC-040](texts/Descartes.md#dsc-040) · [DSC-041](texts/Descartes.md#dsc-041) · [DSC-042](texts/Descartes.md#dsc-042) · [DSC-043](texts/Descartes.md#dsc-043) · [DSC-044](texts/Descartes.md#dsc-044) |
 
 Selected direct Lean references. The arrows point from a cited result to the proof that uses it.
 
@@ -160,12 +169,13 @@ Selected direct Lean references. The arrows point from a cited result to the pro
 flowchart TD
   DSC014["DSC-014 · beyondFinite"] --> DSC015["DSC-015 · onePerfectSource"]
   DSC015["DSC-015 · onePerfectSource"] --> DSC017["DSC-017 · nonDeception"]
-  DSC003["DSC-003 · suspend"] --> DSC020["DSC-020 · disciplinedAssent"]
-  DSC017["DSC-017 · nonDeception"] --> DSC020["DSC-020 · disciplinedAssent"]
-  DSC018["DSC-018 · clearRule"] --> DSC020["DSC-020 · disciplinedAssent"]
-  DSC019["DSC-019 · restraint"] --> DSC020["DSC-020 · disciplinedAssent"]
+  DSC018["DSC-018 · clearRule"] --> DSC026["DSC-026 · rememberedProof"]
   DSC017["DSC-017 · nonDeception"] --> DSC030["DSC-030 · actualBodies"]
   DSC029["DSC-029 · activeOther"] --> DSC030["DSC-030 · actualBodies"]
+  DSC017["DSC-017 · nonDeception"] --> DSC040["DSC-040 · groundedVeracity"]
+  DSC037["DSC-037 · independentInput"] --> DSC040["DSC-040 · groundedVeracity"]
+  DSC026["DSC-026 · rememberedProof"] --> DSC041["DSC-041 · laterWarrant"]
+  DSC040["DSC-040 · groundedVeracity"] --> DSC041["DSC-041 · laterWarrant"]
 ~~~
 
 <details>
@@ -187,6 +197,13 @@ flowchart TD
 | [DSC-032](texts/Descartes.md#dsc-032) | [DSC-005](texts/Descartes.md#dsc-005) | [misleadingPain](../corpus/chapters/Descartes.lean#L321) |
 | [DSC-033](texts/Descartes.md#dsc-033) | [DSC-005](texts/Descartes.md#dsc-005) | [widerEvidence](../corpus/chapters/Descartes.lean#L328) |
 | [DSC-036](texts/Descartes.md#dsc-036) | [DSC-035](texts/Descartes.md#dsc-035) | [interruptedFlight](../corpus/chapters/Descartes.lean#L356) |
+| [DSC-038](texts/Descartes.md#dsc-038) | [DSC-037](texts/Descartes.md#dsc-037) | [dividedAttention](../corpus/chapters/Descartes.lean#L401) |
+| [DSC-039](texts/Descartes.md#dsc-039) | [DSC-037](texts/Descartes.md#dsc-037) | [retentionThreshold](../corpus/chapters/Descartes.lean#L415) |
+| [DSC-040](texts/Descartes.md#dsc-040) | [DSC-017](texts/Descartes.md#dsc-017) · [DSC-037](texts/Descartes.md#dsc-037) | [groundedVeracity](../corpus/chapters/Descartes.lean#L430) |
+| [DSC-041](texts/Descartes.md#dsc-041) | [DSC-026](texts/Descartes.md#dsc-026) · [DSC-040](texts/Descartes.md#dsc-040) | [laterWarrant](../corpus/chapters/Descartes.lean#L439) |
+| [DSC-042](texts/Descartes.md#dsc-042) | [DSC-040](texts/Descartes.md#dsc-040) | [causalVariation](../corpus/chapters/Descartes.lean#L467) |
+| [DSC-043](texts/Descartes.md#dsc-043) | [DSC-039](texts/Descartes.md#dsc-039) · [DSC-040](texts/Descartes.md#dsc-040) · [DSC-042](texts/Descartes.md#dsc-042) | [alternativesAfterInterruption](../corpus/chapters/Descartes.lean#L495) |
+| [DSC-044](texts/Descartes.md#dsc-044) | [DSC-018](texts/Descartes.md#dsc-018) · [DSC-042](texts/Descartes.md#dsc-042) | [convictionWithoutWarrant](../corpus/chapters/Descartes.lean#L517) |
 
 </details>
 
@@ -200,6 +217,7 @@ flowchart TD
 | Circulation and the conditions of purchase | [MRX-016](texts/Marx.md#mrx-016) · [MRX-017](texts/Marx.md#mrx-017) · [MRX-018](texts/Marx.md#mrx-018) · [MRX-037](texts/Marx.md#mrx-037) |
 | Valorization, rate and mass | [MRX-019](texts/Marx.md#mrx-019) · [MRX-020](texts/Marx.md#mrx-020) · [MRX-021](texts/Marx.md#mrx-021) · [MRX-022](texts/Marx.md#mrx-022) · [MRX-023](texts/Marx.md#mrx-023) · [MRX-024](texts/Marx.md#mrx-024) · [MRX-025](texts/Marx.md#mrx-025) |
 | Absolute and relative surplus value | [MRX-026](texts/Marx.md#mrx-026) · [MRX-027](texts/Marx.md#mrx-027) · [MRX-028](texts/Marx.md#mrx-028) · [MRX-029](texts/Marx.md#mrx-029) |
+| Exceptional productivity and the general rate of surplus value | [MRX-043](texts/Marx.md#mrx-043) · [MRX-044](texts/Marx.md#mrx-044) · [MRX-045](texts/Marx.md#mrx-045) · [MRX-046](texts/Marx.md#mrx-046) · [MRX-047](texts/Marx.md#mrx-047) · [MRX-048](texts/Marx.md#mrx-048) · [MRX-049](texts/Marx.md#mrx-049) |
 | The wage form and the price of an hour | [MRX-030](texts/Marx.md#mrx-030) · [MRX-031](texts/Marx.md#mrx-031) |
 | Reproduction and capital composition | [MRX-032](texts/Marx.md#mrx-032) · [MRX-033](texts/Marx.md#mrx-033) · [MRX-034](texts/Marx.md#mrx-034) · [MRX-035](texts/Marx.md#mrx-035) · [MRX-036](texts/Marx.md#mrx-036) |
 | Reproducing and establishing class relations | [MRX-038](texts/Marx.md#mrx-038) · [MRX-039](texts/Marx.md#mrx-039) · [MRX-040](texts/Marx.md#mrx-040) |
@@ -215,6 +233,15 @@ flowchart TD
   MRX028["MRX-028 · relative_route"] --> MRX029["MRX-029 · basket_channel"]
   MRX022["MRX-022 · time_ratio"] --> MRX031["MRX-031 · time_wage"]
   MRX027["MRX-027 · absolute_route"] --> MRX031["MRX-031 · time_wage"]
+  MRX002["MRX-002 · handloom"] --> MRX043["MRX-043 · doubled_output"]
+  MRX043["MRX-043 · doubled_output"] --> MRX046["MRX-046 · ten_pence"]
+  MRX044["MRX-044 · extra_margin"] --> MRX046["MRX-046 · ten_pence"]
+  MRX045["MRX-045 · exceptional_labour"] --> MRX046["MRX-046 · ten_pence"]
+  MRX022["MRX-022 · time_ratio"] --> MRX047["MRX-047 · general_rate"]
+  MRX028["MRX-028 · relative_route"] --> MRX048["MRX-048 · basket_weight"]
+  MRX047["MRX-047 · general_rate"] --> MRX048["MRX-048 · basket_weight"]
+  MRX046["MRX-046 · ten_pence"] --> MRX049["MRX-049 · same_innovation"]
+  MRX048["MRX-048 · basket_weight"] --> MRX049["MRX-049 · same_innovation"]
 ~~~
 
 <details>
@@ -247,6 +274,13 @@ flowchart TD
 | [MRX-036](texts/Marx.md#mrx-036) | [MRX-016](texts/Marx.md#mrx-016) | [changing_composition](../corpus/chapters/Marx.lean#L421) |
 | [MRX-039](texts/Marx.md#mrx-039) | [MRX-037](texts/Marx.md#mrx-037) · [MRX-038](texts/Marx.md#mrx-038) | [prior_expropriation](../corpus/chapters/Marx.lean#L449) |
 | [MRX-040](texts/Marx.md#mrx-040) | [MRX-037](texts/Marx.md#mrx-037) | [peel](../corpus/chapters/Marx.lean#L464) |
+| [MRX-043](texts/Marx.md#mrx-043) | [MRX-002](texts/Marx.md#mrx-002) | [doubled_output](../corpus/chapters/Marx.lean#L492) |
+| [MRX-044](texts/Marx.md#mrx-044) | [MRX-019](texts/Marx.md#mrx-019) | [extra_margin](../corpus/chapters/Marx.lean#L501) |
+| [MRX-045](texts/Marx.md#mrx-045) | [MRX-019](texts/Marx.md#mrx-019) | [exceptional_labour](../corpus/chapters/Marx.lean#L520) |
+| [MRX-046](texts/Marx.md#mrx-046) | [MRX-043](texts/Marx.md#mrx-043) · [MRX-044](texts/Marx.md#mrx-044) · [MRX-045](texts/Marx.md#mrx-045) | [ten_pence](../corpus/chapters/Marx.lean#L536) |
+| [MRX-047](texts/Marx.md#mrx-047) | [MRX-019](texts/Marx.md#mrx-019) · [MRX-022](texts/Marx.md#mrx-022) | [general_rate](../corpus/chapters/Marx.lean#L560) |
+| [MRX-048](texts/Marx.md#mrx-048) | [MRX-028](texts/Marx.md#mrx-028) · [MRX-047](texts/Marx.md#mrx-047) | [basket_weight](../corpus/chapters/Marx.lean#L583) |
+| [MRX-049](texts/Marx.md#mrx-049) | [MRX-046](texts/Marx.md#mrx-046) · [MRX-048](texts/Marx.md#mrx-048) | [same_innovation](../corpus/chapters/Marx.lean#L602) |
 
 </details>
 
@@ -263,6 +297,7 @@ flowchart TD
 | The qualifications on non-contradiction | [ARI-035](texts/Aristotle.md#ari-035) · [ARI-036](texts/Aristotle.md#ari-036) |
 | Potentiality and continuous activity | [ARI-037](texts/Aristotle.md#ari-037) · [ARI-038](texts/Aristotle.md#ari-038) · [ARI-039](texts/Aristotle.md#ari-039) |
 | Finality and the ordering of practical ends | [ARI-040](texts/Aristotle.md#ari-040) · [ARI-041](texts/Aristotle.md#ari-041) · [ARI-042](texts/Aristotle.md#ari-042) |
+| Universal scope, necessity and the explanatory middle | [ARI-043](texts/Aristotle.md#ari-043) · [ARI-044](texts/Aristotle.md#ari-044) · [ARI-045](texts/Aristotle.md#ari-045) · [ARI-046](texts/Aristotle.md#ari-046) · [ARI-047](texts/Aristotle.md#ari-047) · [ARI-048](texts/Aristotle.md#ari-048) · [ARI-049](texts/Aristotle.md#ari-049) · [ARI-050](texts/Aristotle.md#ari-050) |
 
 Selected direct Lean references. The arrows point from a cited result to the proof that uses it.
 
@@ -273,6 +308,12 @@ flowchart TD
   ARI026["ARI-026 · syllogism"] --> ARI028["ARI-028 · oneWayOnly"]
   ARI027["ARI-027 · exchange"] --> ARI029["ARI-029 · oppositeReadings"]
   ARI027["ARI-027 · exchange"] --> ARI030["ARI-030 · priorityTest"]
+  ARI010["ARI-010 · barbara"] --> ARI044["ARI-044 · eachBySpecies"]
+  ARI010["ARI-010 · barbara"] --> ARI045["ARI-045 · oneMiddleBySpecies"]
+  ARI044["ARI-044 · eachBySpecies"] --> ARI046["ARI-046 · separateMiddles"]
+  ARI045["ARI-045 · oneMiddleBySpecies"] --> ARI046["ARI-046 · separateMiddles"]
+  ARI010["ARI-010 · barbara"] --> ARI047["ARI-047 · commensurateMiddle"]
+  ARI045["ARI-045 · oneMiddleBySpecies"] --> ARI047["ARI-047 · commensurateMiddle"]
 ~~~
 
 <details>
@@ -297,6 +338,14 @@ flowchart TD
 | [ARI-030](texts/Aristotle.md#ari-030) | [ARI-027](texts/Aristotle.md#ari-027) | [priorityTest](../corpus/chapters/Aristotle.lean#L237) |
 | [ARI-034](texts/Aristotle.md#ari-034) | [ARI-032](texts/Aristotle.md#ari-032) · [ARI-033](texts/Aristotle.md#ari-033) | [eraseRoles](../corpus/chapters/Aristotle.lean#L291) |
 | [ARI-042](texts/Aristotle.md#ari-042) | [ARI-041](texts/Aristotle.md#ari-041) | [subordinateGood](../corpus/chapters/Aristotle.lean#L384) |
+| [ARI-043](texts/Aristotle.md#ari-043) | [ARI-010](texts/Aristotle.md#ari-010) | [removeQualifications](../corpus/chapters/Aristotle.lean#L398) |
+| [ARI-044](texts/Aristotle.md#ari-044) | [ARI-010](texts/Aristotle.md#ari-010) | [eachBySpecies](../corpus/chapters/Aristotle.lean#L413) |
+| [ARI-045](texts/Aristotle.md#ari-045) | [ARI-010](texts/Aristotle.md#ari-010) | [oneMiddleBySpecies](../corpus/chapters/Aristotle.lean#L423) |
+| [ARI-046](texts/Aristotle.md#ari-046) | [ARI-044](texts/Aristotle.md#ari-044) · [ARI-045](texts/Aristotle.md#ari-045) | [separateMiddles](../corpus/chapters/Aristotle.lean#L443) |
+| [ARI-047](texts/Aristotle.md#ari-047) | [ARI-010](texts/Aristotle.md#ari-010) · [ARI-045](texts/Aristotle.md#ari-045) | [commensurateMiddle](../corpus/chapters/Aristotle.lean#L474) |
+| [ARI-048](texts/Aristotle.md#ari-048) | [ARI-026](texts/Aristotle.md#ari-026) | [stableConclusion](../corpus/chapters/Aristotle.lean#L493) |
+| [ARI-049](texts/Aristotle.md#ari-049) | [ARI-026](texts/Aristotle.md#ari-026) | [contingentMiddle](../corpus/chapters/Aristotle.lean#L500) |
+| [ARI-050](texts/Aristotle.md#ari-050) | [ARI-030](texts/Aristotle.md#ari-030) · [ARI-048](texts/Aristotle.md#ari-048) | [stablePriority](../corpus/chapters/Aristotle.lean#L523) |
 
 </details>
 

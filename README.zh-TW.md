@@ -14,9 +14,9 @@
 
 [萊布尼茨](catalog/texts/Leibniz.md) · [大衛・休謨](catalog/texts/Hume.md) · [胡塞爾](catalog/texts/Husserl.md) · [原有選例](catalog/texts/Corpus.md) · [原典版本](catalog/SOURCES.md)
 
-[論證索引](catalog/INDEX.md)收錄主專案 371 條選例，可對讀原典、形式邏輯與 Lean 4 聲明。[論證結構圖](catalog/STRUCTURE.md)分列原典中的問題脈絡與證明之間的依賴。其中七個作者專章共 315 條，逐一比對公式與定理類型。
+[論證索引](catalog/INDEX.md)收錄主專案 402 條選例，可對讀原典、形式邏輯與 Lean 4 聲明。[論證結構圖](catalog/STRUCTURE.md)分列原典中的問題脈絡與證明之間的依賴。其中七個作者專章共 346 條，逐一比對公式與定理類型。
 
-[《倫理學》逐條對照](catalog/ETHICA.md)收錄五部 259 條命題與 111 條基礎條目，依拉丁文定位，給出形式表達與 Lean 定義。[斯賓諾莎專章](catalog/texts/Spinoza.md)另列 126 項選定的條件推導、模型與反例。兩者分開計數。
+[《倫理學》逐條對照](catalog/ETHICA.md)收錄五部 259 條命題與 111 條基礎條目，依拉丁文定位，給出形式表達與 Lean 定義。[斯賓諾莎專章](catalog/texts/Spinoza.md)另列 134 項選定的條件推導、模型與反例。[命題檢驗](catalog/ETHICA.md#tests-of-the-displayed-formulae)標出哪些結果在所列前提下推出該條公式，哪些是由此引出的推論，哪些是檢驗前提是否充分的反模型。這些檢驗另計。
 
 基礎版從 15 部著作重構論證，包含 17 個 Lean 模組、4,391 個基礎定理。選集 [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) 從資料庫選出 56 個案例，並列原典解讀、形式邏輯和 Lean 證明。從[論證索引](catalog/INDEX.md)可直接找到各案例的原典位置與證明。索引的 **C01–C56** 是原典選集，**Q01–Q21** 是下方康德專論的命題，兩套編號各自獨立。
 

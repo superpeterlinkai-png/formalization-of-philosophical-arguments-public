@@ -14,7 +14,9 @@
 
 [ARI-033](#ari-033) · [ARI-034](#ari-034) · [ARI-035](#ari-035) · [ARI-036](#ari-036) · [ARI-037](#ari-037) · [ARI-038](#ari-038) · [ARI-039](#ari-039) · [ARI-040](#ari-040)
 
-[ARI-041](#ari-041) · [ARI-042](#ari-042)
+[ARI-041](#ari-041) · [ARI-042](#ari-042) · [ARI-043](#ari-043) · [ARI-044](#ari-044) · [ARI-045](#ari-045) · [ARI-046](#ari-046) · [ARI-047](#ari-047) · [ARI-048](#ari-048)
+
+[ARI-049](#ari-049) · [ARI-050](#ari-050)
 
 ## ARI-001
 
@@ -166,6 +168,8 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a5–7, 14–17](<ht
 
 Apart S P no S is P
 
+Used by [ARI-014](#ari-014) · [ARI-015](#ari-015) · [ARI-016](#ari-016)
+
 **Formal logic**
 
 ```text
@@ -189,6 +193,8 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a10–12, 20–22](<
 *Direct inference*
 
 Meet S P some S is P
+
+Used by [ARI-008](#ari-008) · [ARI-022](#ari-022) · [ARI-023](#ari-023) · [ARI-025](#ari-025)
 
 **Formal logic**
 
@@ -216,6 +222,8 @@ Each S P every S is P · Meet P S some P is S · w subject witness
 
 Uses [ARI-007](#ari-007)
 
+Used by [ARI-019](#ari-019) · [ARI-020](#ari-020)
+
 **Formal logic**
 
 ```text
@@ -233,7 +241,7 @@ theorem convertA {X : Type} {S P : X → Prop} (h : Each S P) (w : ∃ x, S x) :
 
 **The failure of particular negative conversion**
 
-Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a12–13, 22–25](<https://aristotle.johnhboyer.com/APr/book/1/>)
+Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a12–13, 22–26](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
 > ζῷον
 
@@ -266,6 +274,8 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 25b32–40](<https://a
 
 S minor · M middle · P major · Each S P every S is P
 
+Used by [ARI-017](#ari-017) · [ARI-026](#ari-026) · [ARI-043](#ari-043) · [ARI-044](#ari-044) · [ARI-045](#ari-045) · [ARI-047](#ari-047)
+
 **Formal logic**
 
 ```text
@@ -290,6 +300,8 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 25b40–26a2](<https:/
 *Direct inference*
 
 S minor · M middle · P major · Each all · Apart none
+
+Used by [ARI-014](#ari-014) · [ARI-015](#ari-015)
 
 **Formal logic**
 
@@ -316,6 +328,8 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 26a23–25](<https://a
 
 S minor · M middle · P major · Each all · Meet some
 
+Used by [ARI-019](#ari-019) · [ARI-022](#ari-022) · [ARI-023](#ari-023)
+
 **Formal logic**
 
 ```text
@@ -340,6 +354,8 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 26a25–28](<https://a
 *Direct inference*
 
 S minor · M middle · P major · Apart none · Meet some · Miss some not
+
+Used by [ARI-016](#ari-016) · [ARI-020](#ari-020) · [ARI-025](#ari-025)
 
 **Formal logic**
 
@@ -690,6 +706,8 @@ Via s m a pairs planet-to-m with m-to-a · Each universal predication · m middl
 
 Uses [ARI-010](#ari-010)
 
+Used by [ARI-027](#ari-027) · [ARI-028](#ari-028) · [ARI-048](#ari-048) · [ARI-049](#ari-049)
+
 **Formal logic**
 
 ```text
@@ -716,6 +734,8 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a36–78b4](<https:/
 Converts steady and near coextensive · Each all · holds interprets a term · steady non-twinkling
 
 Uses [ARI-026](#ari-026)
+
+Used by [ARI-029](#ari-029) · [ARI-030](#ari-030)
 
 **Formal logic**
 
@@ -809,6 +829,8 @@ Converts coextension · priority near explains steady · Via valid pair of premi
 
 Uses [ARI-027](#ari-027)
 
+Used by [ARI-050](#ari-050)
+
 **Formal logic**
 
 ```text
@@ -867,6 +889,8 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.3, 72b18–34 and I.2, 71b
 
 earlier priority in a fixed respect · strict irreflexivity · compose transitivity
 
+Used by [ARI-034](#ari-034)
+
 **Formal logic**
 
 ```text
@@ -887,13 +911,15 @@ theorem priorityInOneOrder {X : Type} (earlier : X → X → Prop) (x y : X)
 
 **Exercise and fitness as causes in different respects**
 
-Aristotle · Φυσικὴ ἀκρόασις · [II.3, 194b23–195a10](<https://aristotle.johnhboyer.com/Phys/book/2/>)
+Aristotle · Φυσικὴ ἀκρόασις · [II.3, 194b23–195a11](<https://aristotle.johnhboyer.com/Phys/book/2/>)
 
 > hard work
 
 *Interpretive model*
 
 C k x y means x causes y under role k · false exertion · true fitness · source origin of change · goal end · OneSense asymmetry per role
+
+Used by [ARI-034](#ari-034)
 
 **Formal logic**
 
@@ -914,7 +940,7 @@ theorem crossedCauses :
 
 **What is lost when causal roles are erased**
 
-Aristotle · Φυσικὴ ἀκρόασις · [II.3, 195a4–10](<https://aristotle.johnhboyer.com/Phys/book/2/>)
+Aristotle · Φυσικὴ ἀκρόασις · [II.3, 195a4–11](<https://aristotle.johnhboyer.com/Phys/book/2/>)
 
 > reciprocally
 
@@ -1115,6 +1141,8 @@ Aristotle · Ἠθικὰ Νικομάχεια · [I.2, 1094a18–22 and I.7, 10
 
 itself chosen for itself · Terminal no further end · Reaches identity or pursuit for the sake of g
 
+Used by [ARI-042](#ari-042)
+
 **Formal logic**
 
 ```text
@@ -1157,4 +1185,266 @@ g) ⟶ (∀ x, Reaches F x g) ⟶ (itself h) ⟶ (h ≠ g) ⟶ F h g ∧ ¬ Term
 theorem subordinateGood {X : Type} (F : X → X → Prop) (itself : X → Prop)
     (g h : X) (own : itself g) (finality : Terminal F g) (ordered : ∀ x, Reaches F x g)
     (intrinsic : itself h) (different : h ≠ g) : F h g ∧ ¬ Terminal F h
+```
+
+## ARI-043
+
+**Removing bronze and isosceles from the subject of the angle theorem**
+
+Aristotle · Ἀναλυτικὰ ὕστερα · [I.4, 73b25–74a3 and I.5, 74a35–74b3](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+> brazen
+
+*Conditional inference*
+
+B bronze isosceles triangles · I isosceles triangles · T triangles · F figures · P angle sum of two right angles · Miss counterexample · LimitAt universal here but not at the next level
+
+Uses [ARI-010](#ari-010)
+
+**Formal logic**
+
+```text
+∀ (X : 𝒰) (B I T F P : X ⟶ Prop), (Each B I) ⟶ (Each I T) ⟶ (Each T F) ⟶ (Each T P)
+⟶ (Miss F P) ⟶ Each B P ∧ ¬ LimitAt B I P ∧ ¬ LimitAt I T P ∧ LimitAt T F P
+```
+
+[Lean 4 · removeQualifications](../../corpus/chapters/Aristotle.lean#L398)
+
+```lean
+theorem removeQualifications {X : Type} {B I T F P : X → Prop}
+    (bronze : Each B I) (isosceles : Each I T) (figure : Each T F)
+    (angleSum : Each T P) (square : Miss F P) :
+    Each B P ∧ ¬ LimitAt B I P ∧ ¬ LimitAt I T P ∧ LimitAt T F P
+```
+
+## ARI-044
+
+**What separate proofs for every species establish**
+
+Aristotle · Ἀναλυτικὰ ὕστερα · [I.5, 74a25–32](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+> each kind
+
+*Conditional inference*
+
+T triangles · S k one species · P angle sum of two right angles · M j candidate middle · BySpecies each species admits a middle · Each universal predication
+
+Uses [ARI-010](#ari-010)
+
+Used by [ARI-046](#ari-046)
+
+**Formal logic**
+
+```text
+∀ (X K J : 𝒰) (S : K ⟶ X ⟶ Prop) (M : J ⟶ X ⟶ Prop) (T P : X ⟶ Prop), (∀ x, T x ⟶ ∃
+k, S k x) ⟶ (BySpecies S M P) ⟶ Each T P
+```
+
+[Lean 4 · eachBySpecies](../../corpus/chapters/Aristotle.lean#L413)
+
+```lean
+theorem eachBySpecies {X K J : Type} {S : K → X → Prop} {M : J → X → Prop}
+    {T P : X → Prop} (cover : ∀ x, T x → ∃ k, S k x) (proofs : BySpecies S M P) :
+    Each T P
+```
+
+## ARI-045
+
+**When a single middle term ranges over the whole subject**
+
+Aristotle · Ἀναλυτικὰ ὕστερα · [I.5, 74a25–35 and II.17, 99a1–11](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+> same or different
+
+*Interpretive model*
+
+S k species · T their union · M j a fixed middle · P attribute · Each universal predication
+
+Uses [ARI-010](#ari-010)
+
+Used by [ARI-046](#ari-046) · [ARI-047](#ari-047)
+
+**Formal logic**
+
+```text
+∀ (X K J : 𝒰) (S : K ⟶ X ⟶ Prop) (M : J ⟶ X ⟶ Prop) (T P : X ⟶ Prop), (∀ x, T x ⟶ ∃
+k, S k x) ⟶ (∀ k, Each (S k) T) ⟶ ((∃ j, Each T (M j) ∧ Each (M j) P) ↔ (∃ j, (∀ k,
+Each (S k) (M j)) ∧ Each (M j) P))
+```
+
+[Lean 4 · oneMiddleBySpecies](../../corpus/chapters/Aristotle.lean#L423)
+
+```lean
+theorem oneMiddleBySpecies {X K J : Type} {S : K → X → Prop} {M : J → X → Prop}
+    {T P : X → Prop} (cover : ∀ x, T x → ∃ k, S k x) (within : ∀ k, Each (S k) T) :
+    (∃ j, Each T (M j) ∧ Each (M j) P) ↔
+    (∃ j, (∀ k, Each (S k) (M j)) ∧ Each (M j) P)
+```
+
+## ARI-046
+
+**Three species with no common middle in the given family**
+
+Aristotle · Ἀναλυτικὰ ὕστερα · [I.5, 74a25–32 and II.16, 98b25–31](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+> scalene
+
+*Countermodel*
+
+Species three kinds of triangle · S species predicates · T their union · M three candidate middles · P angle sum property · BySpecies local proofs · Each universal predication
+
+Uses [ARI-044](#ari-044) · [ARI-045](#ari-045)
+
+**Formal logic**
+
+```text
+∃ (S M : Species ⟶ Species × 𝔹 ⟶ Prop) (T P : Species × 𝔹 ⟶ Prop), (∀ k, ∃ x, S k x)
+∧ (∀ x, T x ↔ ∃ k, S k x) ∧ BySpecies S M P ∧ Each T P ∧ (∃ x, ¬ P x) ∧ ¬ ∃ j, Each
+T (M j) ∧ Each (M j) P
+```
+
+[Lean 4 · separateMiddles](../../corpus/chapters/Aristotle.lean#L443)
+
+```lean
+theorem separateMiddles :
+    ∃ (S M : Species → Species × Bool → Prop) (T P : Species × Bool → Prop),
+      (∀ k, ∃ x, S k x) ∧ (∀ x, T x ↔ ∃ k, S k x) ∧
+      BySpecies S M P ∧ Each T P ∧ (∃ x, ¬ P x) ∧
+      ¬ ∃ j, Each T (M j) ∧ Each (M j) P
+```
+
+## ARI-047
+
+**The middle and the attribute across the deciduous species**
+
+Aristotle · Ἀναλυτικὰ ὕστερα · [II.17, 99a16–29 and II.16, 98b32–38](<https://aristotle.johnhboyer.com/APo/book/2/>)
+
+> deciduous
+
+*Conditional inference*
+
+S k a species such as vine · T species taken together · M j proposed middle · P shedding leaves · Each all · Miss some outside · closure all bearers included
+
+Uses [ARI-010](#ari-010) · [ARI-045](#ari-045)
+
+**Formal logic**
+
+```text
+∀ (X K J : 𝒰) (S : K ⟶ X ⟶ Prop) (M : J ⟶ X ⟶ Prop) (T P : X ⟶ Prop), (∀ x, T x ⟶ ∃
+k, S k x) ⟶ (∀ k, Each (S k) T) ⟶ (∀ k, Miss T (S k)) ⟶ (Each P T) ⟶ (∃ j, (∀ k,
+Each (S k) (M j)) ∧ Each (M j) P) ⟶ (∃ j, (∀ x, T x ↔ M j x) ∧ (∀ x, M j x ↔ P x) ∧
+(∀ k, Miss (M j) (S k) ∧ Miss P (S k)))
+```
+
+[Lean 4 · commensurateMiddle](../../corpus/chapters/Aristotle.lean#L474)
+
+```lean
+theorem commensurateMiddle {X K J : Type} {S : K → X → Prop} {M : J → X → Prop}
+    {T P : X → Prop} (cover : ∀ x, T x → ∃ k, S k x) (within : ∀ k, Each (S k) T)
+    (proper : ∀ k, Miss T (S k)) (closure : Each P T)
+    (shared : ∃ j, (∀ k, Each (S k) (M j)) ∧ Each (M j) P) :
+    ∃ j, (∀ x, T x ↔ M j x) ∧ (∀ x, M j x ↔ P x) ∧
+      (∀ k, Miss (M j) (S k) ∧ Miss P (S k))
+```
+
+## ARI-048
+
+**A fixed syllogism across admissible circumstances**
+
+Aristotle · Ἀναλυτικὰ ὕστερα · [I.6, 74b5–18 and I.2, 71b9–25](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+> necessary premisses
+
+*Interpretive model*
+
+W admissible circumstances · s w interpretation · m middle · a major · StableVia both premises throughout · Each universal predication
+
+Uses [ARI-026](#ari-026)
+
+Used by [ARI-050](#ari-050)
+
+**Formal logic**
+
+```text
+∀ (X W : 𝒰) (s : W ⟶ Scene X) (m a : SkyTerm), (StableVia s m a) ⟶ ∀ w, Each (s
+w).planet ((s w).holds a)
+```
+
+[Lean 4 · stableConclusion](../../corpus/chapters/Aristotle.lean#L493)
+
+```lean
+theorem stableConclusion {X W : Type} {s : W → Scene X} {m a : SkyTerm}
+    (h : StableVia s m a) : ∀ w, Each (s w).planet ((s w).holds a)
+```
+
+## ARI-049
+
+**A necessary conclusion with a contingent link to the middle**
+
+Aristotle · Ἀναλυτικὰ ὕστερα · [I.6, 74b26–39 and I.13, 78a30–36](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+> mediating link
+
+*Countermodel*
+
+Bool two circumstances and two objects · steady non-twinkling · near proximity · Via premises here · StableVia premises throughout · Each universal predication
+
+Uses [ARI-026](#ari-026)
+
+**Formal logic**
+
+```text
+∃ s : 𝔹 ⟶ Scene 𝔹, (∀ w, ∃ x, (s w).planet x) ∧ (∀ w, ∃ x, (s w).holds
+SkyTerm.steady x) ∧ (∀ w, Each ((s w).holds SkyTerm.steady) ((s w).holds
+SkyTerm.near)) ∧ (∀ w, Each (s w).planet ((s w).holds SkyTerm.near)) ∧ Via (s true)
+SkyTerm.steady SkyTerm.near ∧ ¬ StableVia s SkyTerm.steady SkyTerm.near
+```
+
+[Lean 4 · contingentMiddle](../../corpus/chapters/Aristotle.lean#L500)
+
+```lean
+theorem contingentMiddle :
+    ∃ s : Bool → Scene Bool,
+      (∀ w, ∃ x, (s w).planet x) ∧ (∀ w, ∃ x, (s w).holds SkyTerm.steady x) ∧
+      (∀ w, Each ((s w).holds SkyTerm.steady) ((s w).holds SkyTerm.near)) ∧
+      (∀ w, Each (s w).planet ((s w).holds SkyTerm.near)) ∧
+      Via (s true) SkyTerm.steady SkyTerm.near ∧ ¬ StableVia s SkyTerm.steady SkyTerm.near
+```
+
+## ARI-050
+
+**Explanatory priority when both deductions remain valid**
+
+Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a22–78b4 with I.6, 74b26–32 and II.2, 90a5–11](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+> proximate cause
+
+*Interpretive model*
+
+W circumstances · Converts coextension · StableVia premises throughout · Fits asymmetric priority · Why deduction with causal priority · near proximity · steady non-twinkling
+
+Uses [ARI-030](#ari-030) · [ARI-048](#ari-048)
+
+**Formal logic**
+
+```text
+∀ (X W : 𝒰) (s : W ⟶ Scene X) (actual : W), (∀ w, Converts (s w)) ⟶ (∀ w, Each (s
+w).planet ((s w).holds SkyTerm.steady)) ⟶ ∀ (r : Reason), (Fits (s actual) r) ⟶ (r
+SkyTerm.near SkyTerm.steady) ⟶ StableVia s SkyTerm.steady SkyTerm.near ∧ StableVia s
+SkyTerm.near SkyTerm.steady ∧ (∀ w, Each (s w).planet ((s w).holds SkyTerm.near)) ∧
+Why (s actual) r SkyTerm.near SkyTerm.steady ∧ ¬ Why (s actual) r SkyTerm.steady
+SkyTerm.near
+```
+
+[Lean 4 · stablePriority](../../corpus/chapters/Aristotle.lean#L523)
+
+```lean
+theorem stablePriority {X W : Type} {s : W → Scene X} (actual : W)
+    (conversion : ∀ w, Converts (s w))
+    (obs : ∀ w, Each (s w).planet ((s w).holds SkyTerm.steady))
+    {r : Reason} (fit : Fits (s actual) r) (priority : r SkyTerm.near SkyTerm.steady) :
+    StableVia s SkyTerm.steady SkyTerm.near ∧ StableVia s SkyTerm.near SkyTerm.steady ∧
+    (∀ w, Each (s w).planet ((s w).holds SkyTerm.near)) ∧
+    Why (s actual) r SkyTerm.near SkyTerm.steady ∧
+    ¬ Why (s actual) r SkyTerm.steady SkyTerm.near
 ```

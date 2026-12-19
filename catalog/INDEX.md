@@ -504,6 +504,14 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | SPN-124 | [Blessedness as a virtuous activity](texts/Spinoza.md#spn-124) | Vp42, Vp36s, Vp32c, IIIp3 and IVd8 | [`p5blessed`](../corpus/chapters/Spinoza.lean#L1291) |
 | SPN-125 | [From blessedness to the power of restraint](texts/Spinoza.md#spn-125) | Vp42, Vp3c, Vp32 and Vp38 | [`p5control`](../corpus/chapters/Spinoza.lean#L1299) |
 | SPN-126 | [Why the order of explanation matters](texts/Spinoza.md#spn-126) | Vp42, second step of the proof | [`p5direction`](../corpus/chapters/Spinoza.lean#L1309) |
+| SPN-127 | [Which affect comes under greater control?](texts/Spinoza.md#spn-127) | Vp3c in the proof of Vp42 | [`p5localPower`](../corpus/chapters/Spinoza.lean#L1323) |
+| SPN-128 | [Blessedness and a gain in power over a particular appetite](texts/Spinoza.md#spn-128) | Vp42, second step of the proof, Vp32 and Vp3c | [`p5measured`](../corpus/chapters/Spinoza.lean#L1336) |
+| SPN-129 | [A gain in understanding outside the relevant class](texts/Spinoza.md#spn-129) | Vp42, Vp3c and Vp38 | [`p5scopeGap`](../corpus/chapters/Spinoza.lean#L1349) |
+| SPN-130 | [What a finite checking force can overcome](texts/Spinoza.md#spn-130) | IVp7, IVp3 and the scope of Vp42 | [`p5finitePower`](../corpus/chapters/Spinoza.lean#L1368) |
+| SPN-131 | [A wider range of successful restraint without universal mastery](texts/Spinoza.md#spn-131) | Vp42 read with IVp7 and IVp15 | [`p5exerciseGap`](../corpus/chapters/Spinoza.lean#L1384) |
+| SPN-132 | [Can public abstention identify self-command?](texts/Spinoza.md#spn-132) | III Definitions of the Affects 48, explanation, IIIp56s and Vp42 | [`p5abstention`](../corpus/chapters/Spinoza.lean#L1398) |
+| SPN-133 | [The exercise of a power and the order of explanation](texts/Spinoza.md#spn-133) | Vp42, proposition and conclusion of the proof | [`p5priorityOfJoy`](../corpus/chapters/Spinoza.lean#L1413) |
+| SPN-134 | [Why the act must be related to the power in question](texts/Spinoza.md#spn-134) | Vp42, final inference of the proof | [`p5actGap`](../corpus/chapters/Spinoza.lean#L1423) |
 
 ## René Descartes · Discours de la méthode
 
@@ -512,6 +520,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | DSC-001 | [Solving the parts in order](texts/Descartes.md#dsc-001) | II, rules 2–3 (Cousin, 1824, I) | [`orderedReview`](../corpus/chapters/Descartes.lean#L10) |
 | DSC-002 | [Enumeration and coverage](texts/Descartes.md#dsc-002) | II, rules 2–4 (Cousin, 1824, I) | [`completeReview`](../corpus/chapters/Descartes.lean#L25) |
 | DSC-003 | [A reason for withholding assent](texts/Descartes.md#dsc-003) | II, rule 1 (Cousin, 1824, I) · Med. I, 1641 p. 8 | [`suspend`](../corpus/chapters/Descartes.lean#L33) |
+| DSC-009 | [An attempted denial of the thinker](texts/Descartes.md#dsc-009) | IV, first principle (Cousin, 1824, I) · Med. II, 1641 p. 18 | [`attemptedDenial`](../corpus/chapters/Descartes.lean#L86) |
 
 ## René Descartes · Meditationes de prima philosophia
 
@@ -520,29 +529,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | DSC-004 | [A suspended judgment can be true](texts/Descartes.md#dsc-004) | Meditatio I, 1641 p. 8 (Buchenau, 1913) | [`suspensionCompatibleWithTruth`](../corpus/chapters/Descartes.lean#L40) |
 | DSC-005 | [No diagnostic from an identical appearance](texts/Descartes.md#dsc-005) | Meditatio I, 1641 p. 10 (Buchenau, 1913) | [`failedMark`](../corpus/chapters/Descartes.lean#L53) |
 | DSC-006 | [What the dream comparison leaves intact](texts/Descartes.md#dsc-006) | Meditatio I, 1641 p. 12 (Buchenau, 1913) | [`dreamAndArithmetic`](../corpus/chapters/Descartes.lean#L61) |
-
-## René Descartes · Principia philosophiae
-
-| ID | Argument | Reference | Proof |
-| --- | --- | --- | --- |
-| DSC-007 | [A present act and its bearer](texts/Descartes.md#dsc-007) | I §7 · Med. II, 1641 p. 18 | [`thinkingNow`](../corpus/chapters/Descartes.lean#L71) |
-
-## René Descartes · Meditationes de prima philosophia
-
-| ID | Argument | Reference | Proof |
-| --- | --- | --- | --- |
 | DSC-008 | [The deceiver and the subject of doubt](texts/Descartes.md#dsc-008) | Meditatio II, 1641 p. 18 (Buchenau, 1913) | [`deceivedOrDoubting`](../corpus/chapters/Descartes.lean#L77) |
-
-## René Descartes · Discours de la méthode
-
-| ID | Argument | Reference | Proof |
-| --- | --- | --- | --- |
-| DSC-009 | [An attempted denial of the thinker](texts/Descartes.md#dsc-009) | IV, first principle (Cousin, 1824, I) · Med. II, 1641 p. 18 | [`attemptedDenial`](../corpus/chapters/Descartes.lean#L86) |
-
-## René Descartes · Meditationes de prima philosophia
-
-| ID | Argument | Reference | Proof |
-| --- | --- | --- | --- |
 | DSC-010 | [The time limit of the cogito](texts/Descartes.md#dsc-010) | Meditatio II, 1641 p. 21 (Buchenau, 1913) | [`noPersistenceFromAct`](../corpus/chapters/Descartes.lean#L94) |
 | DSC-011 | [A piece of wax and changing sensory profiles](texts/Descartes.md#dsc-011) | Meditatio II, 1641 p. 26 (Buchenau, 1913) | [`waxProfiles`](../corpus/chapters/Descartes.lean#L101) |
 | DSC-012 | [What survives an erroneous perception of wax](texts/Descartes.md#dsc-012) | Meditatio II, 1641 p. 30 (Buchenau, 1913) | [`seemingAndBeing`](../corpus/chapters/Descartes.lean#L108) |
@@ -550,32 +537,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | DSC-014 | [A represented perfection not possessed by the thinker](texts/Descartes.md#dsc-014) | Meditatio III, 1641 pp. 42–44 (Buchenau, 1913) | [`beyondFinite`](../corpus/chapters/Descartes.lean#L143) |
 | DSC-015 | [A single adequate source of the idea of infinity](texts/Descartes.md#dsc-015) | Meditatio III, 1641 pp. 43–44, 48 (Buchenau, 1913) | [`onePerfectSource`](../corpus/chapters/Descartes.lean#L151) |
 | DSC-016 | [Several partial causes need not give one perfect cause](texts/Descartes.md#dsc-016) | Meditatio III, 1641 pp. 55–56 (Buchenau, 1913) | [`splitPerfections`](../corpus/chapters/Descartes.lean#L160) |
-
-## René Descartes · Principia philosophiae
-
-| ID | Argument | Reference | Proof |
-| --- | --- | --- | --- |
-| DSC-017 | [Deception would require a defect](texts/Descartes.md#dsc-017) | I §§18, 29 · Med. III, 1641 p. 58 | [`nonDeception`](../corpus/chapters/Descartes.lean#L166) |
-| DSC-018 | [A guarantee for clear and distinct perception](texts/Descartes.md#dsc-018) | I §30 · Med. IV, 1641 p. 74 | [`clearRule`](../corpus/chapters/Descartes.lean#L190) |
-
-## René Descartes · Meditationes de prima philosophia
-
-| ID | Argument | Reference | Proof |
-| --- | --- | --- | --- |
 | DSC-019 | [Avoiding error by limiting assent](texts/Descartes.md#dsc-019) | Meditatio IV, 1641 pp. 70, 74 (Buchenau, 1913) | [`restraint`](../corpus/chapters/Descartes.lean#L199) |
 | DSC-020 | [From causal adequacy to the rule for judgment](texts/Descartes.md#dsc-020) | Meditatio IV, 1641 p. 74 · III, pp. 42–44, 48, 58 (Buchenau, 1913) | [`disciplinedAssent`](../corpus/chapters/Descartes.lean#L205) |
 | DSC-021 | [True by chance despite an improper decision](texts/Descartes.md#dsc-021) | Meditatio IV, 1641 p. 70 (Buchenau, 1913) | [`luckyAssent`](../corpus/chapters/Descartes.lean#L218) |
-
-## René Descartes · Principia philosophiae
-
-| ID | Argument | Reference | Proof |
-| --- | --- | --- | --- |
-| DSC-022 | [A pain can be clear without being distinct](texts/Descartes.md#dsc-022) | I §§45–46 | [`painWithoutDistinction`](../corpus/chapters/Descartes.lean#L225) |
-
-## René Descartes · Meditationes de prima philosophia
-
-| ID | Argument | Reference | Proof |
-| --- | --- | --- | --- |
 | DSC-023 | [Inseparability without actual instances](texts/Descartes.md#dsc-023) | Meditatio V, 1641 p. 80 (Buchenau, 1913) | [`mountainAndValley`](../corpus/chapters/Descartes.lean#L234) |
 | DSC-024 | [The force assigned to necessary existence](texts/Descartes.md#dsc-024) | Meditatio V, 1641 pp. 80–82 (Buchenau, 1913) | [`necessaryExistence`](../corpus/chapters/Descartes.lean#L242) |
 | DSC-025 | [Dropping the passage from essence to actuality](texts/Descartes.md#dsc-025) | Meditatio V, 1641 pp. 80–81 (Buchenau, 1913) | [`withoutExistentialForce`](../corpus/chapters/Descartes.lean#L249) |
@@ -592,9 +556,21 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
+| DSC-007 | [A present act and its bearer](texts/Descartes.md#dsc-007) | I §7 · Med. II, 1641 p. 18 | [`thinkingNow`](../corpus/chapters/Descartes.lean#L71) |
+| DSC-017 | [Deception would require a defect](texts/Descartes.md#dsc-017) | I §§18, 29 · Med. III, 1641 p. 58 | [`nonDeception`](../corpus/chapters/Descartes.lean#L166) |
+| DSC-018 | [A guarantee for clear and distinct perception](texts/Descartes.md#dsc-018) | I §30 · Med. IV, 1641 p. 74 | [`clearRule`](../corpus/chapters/Descartes.lean#L190) |
+| DSC-022 | [A pain can be clear without being distinct](texts/Descartes.md#dsc-022) | I §§45–46 | [`painWithoutDistinction`](../corpus/chapters/Descartes.lean#L225) |
 | DSC-034 | [No extended space devoid of all body](texts/Descartes.md#dsc-034) | II §§10–11, 16–17 | [`noVacuum`](../corpus/chapters/Descartes.lean#L338) |
 | DSC-035 | [Persistence across unimpeded observations](texts/Descartes.md#dsc-035) | II §37 | [`inertia`](../corpus/chapters/Descartes.lean#L347) |
 | DSC-036 | [A change of state points to an intervention](texts/Descartes.md#dsc-036) | II §§37–38 | [`interruptedFlight`](../corpus/chapters/Descartes.lean#L356) |
+| DSC-037 | [Which inputs can support the first proof of divine veracity?](texts/Descartes.md#dsc-037) | I §§13, 17–18, 29–30 · Med. III, 1641 pp. 34–35, 52 (Buchenau, 1913) | [`independentInput`](../corpus/chapters/Descartes.lean#L385) |
+| DSC-038 | [Attention to each premise at a different time](texts/Descartes.md#dsc-038) | I §13 · Med. III, 1641 p. 52 (Buchenau, 1913) | [`dividedAttention`](../corpus/chapters/Descartes.lean#L401) |
+| DSC-039 | [The one independent retention needed in the second phase](texts/Descartes.md#dsc-039) | I §13 · Med. III, 1641 p. 52 (Buchenau, 1913) | [`retentionThreshold`](../corpus/chapters/Descartes.lean#L415) |
+| DSC-040 | [From independently warranted inputs to a nondeceiver](texts/Descartes.md#dsc-040) | I §§17–18, 29 · Med. III, 1641 pp. 42–44, 48, 58 (Buchenau, 1913) | [`groundedVeracity`](../corpus/chapters/Descartes.lean#L430) |
+| DSC-041 | [What rules out a contrary case after attention has shifted?](texts/Descartes.md#dsc-041) | I §§13, 30 · Med. V, 1641 pp. 84–86 (Buchenau, 1913) | [`laterWarrant`](../corpus/chapters/Descartes.lean#L439) |
+| DSC-042 | [Two cases differing on causal adequacy alone among the inputs](texts/Descartes.md#dsc-042) | I §§17–18, 29 · Med. III, 1641 pp. 42–44 (Buchenau, 1913) | [`causalVariation`](../corpus/chapters/Descartes.lean#L467) |
+| DSC-043 | [When the interrupted proof excludes the adverse case](texts/Descartes.md#dsc-043) | I §§13, 17–18, 29 · Med. III, 1641 p. 52 (Buchenau, 1913) | [`alternativesAfterInterruption`](../corpus/chapters/Descartes.lean#L495) |
+| DSC-044 | [Irresistible assent leaves the truth of an input unsettled](texts/Descartes.md#dsc-044) | I §43 · §§17–18, 30 · Med. III, 1641 pp. 34–35 (Buchenau, 1913) | [`convictionWithoutWarrant`](../corpus/chapters/Descartes.lean#L517) |
 
 ## Karl Marx · Das Kapital, Bd. I
 
@@ -640,6 +616,13 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | MRX-038 | [Renewing separation across successive periods](texts/Marx.md#mrx-038) | MEW 23, ch. 21, pp. 595–596, 603 | [`reproduced_separation`](../corpus/chapters/Marx.lean#L439) |
 | MRX-039 | [The genesis and persistence of separation](texts/Marx.md#mrx-039) | MEW 23, ch. 24.1, pp. 741–743 | [`prior_expropriation`](../corpus/chapters/Marx.lean#L449) |
 | MRX-040 | [Peel and the missing social relation](texts/Marx.md#mrx-040) | MEW 23, ch. 25, pp. 793–794 | [`peel`](../corpus/chapters/Marx.lean#L464) |
+| MRX-043 | [Transferred value limits the fall in unit value](texts/Marx.md#mrx-043) | MEW 23, ch. 10, pp. 335–336 | [`doubled_output`](../corpus/chapters/Marx.lean#L492) |
+| MRX-044 | [The individual value and the realized margin](texts/Marx.md#mrx-044) | MEW 23, ch. 10, pp. 335–337 | [`extra_margin`](../corpus/chapters/Marx.lean#L501) |
+| MRX-045 | [Replacing the same wage in less time](texts/Marx.md#mrx-045) | MEW 23, ch. 10, pp. 336–337 | [`exceptional_labour`](../corpus/chapters/Marx.lean#L520) |
+| MRX-046 | [Twenty-four pieces sold at ten pence each](texts/Marx.md#mrx-046) | MEW 23, ch. 10, pp. 335–337 | [`ten_pence`](../corpus/chapters/Marx.lean#L536) |
+| MRX-047 | [The general rate after the new technique spreads](texts/Marx.md#mrx-047) | MEW 23, ch. 10, pp. 337–338 | [`general_rate`](../corpus/chapters/Marx.lean#L560) |
+| MRX-048 | [Direct and indirect contributions to subsistence](texts/Marx.md#mrx-048) | MEW 23, ch. 10, pp. 334–335, 337–338 | [`basket_weight`](../corpus/chapters/Marx.lean#L583) |
+| MRX-049 | [One initial gain with two possible general rates](texts/Marx.md#mrx-049) | MEW 23, ch. 10, pp. 334–338 | [`same_innovation`](../corpus/chapters/Marx.lean#L602) |
 
 ## Karl Marx · Zur Kritik der politischen Ökonomie
 
@@ -662,6 +645,11 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | ARI-005 | [A shared predicate and a thing’s own substance](texts/Aristotle.md#ari-005) | Ζ.13, 1038b8–16 | [`commonAndPeculiar`](../corpus/chapters/Aristotle.lean#L50) |
+| ARI-035 | [The time and respect of incompatible predications](texts/Aristotle.md#ari-035) | Γ.3, 1005b19–22 | [`scopeOfOpposition`](../corpus/chapters/Aristotle.lean#L305) |
+| ARI-036 | [Opposite attributions after a change of index](texts/Aristotle.md#ari-036) | Γ.3, 1005b19–22 and Categories 5, 4a10–21 | [`changeOfIndex`](../corpus/chapters/Aristotle.lean#L310) |
+| ARI-037 | [An unexercised but retained craft](texts/Aristotle.md#ari-037) | Θ.3, 1046b29–1047a4 | [`idleBuilder`](../corpus/chapters/Aristotle.lean#L319) |
+| ARI-038 | [Uninterrupted activity with alternating agents](texts/Aristotle.md#ari-038) | Λ.6, 1071b12–22, 1072a7–12 | [`alternatingMovers`](../corpus/chapters/Aristotle.lean#L328) |
+| ARI-039 | [A uniform principle and the possible interruption of its act](texts/Aristotle.md#ari-039) | Λ.6, 1071b12–22 | [`uniformSource`](../corpus/chapters/Aristotle.lean#L338) |
 
 ## Aristotle · Ἀναλυτικὰ πρότερα
 
@@ -670,7 +658,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ARI-006 | [Universal negative conversion](texts/Aristotle.md#ari-006) | I.2, 25a5–7, 14–17 | [`convertE`](../corpus/chapters/Aristotle.lean#L62) |
 | ARI-007 | [Particular affirmative conversion](texts/Aristotle.md#ari-007) | I.2, 25a10–12, 20–22 | [`convertI`](../corpus/chapters/Aristotle.lean#L65) |
 | ARI-008 | [Limited conversion and existential import](texts/Aristotle.md#ari-008) | I.2, 25a7–9, 17–19 | [`convertA`](../corpus/chapters/Aristotle.lean#L69) |
-| ARI-009 | [The failure of particular negative conversion](texts/Aristotle.md#ari-009) | I.2, 25a12–13, 22–25 | [`noOConversion`](../corpus/chapters/Aristotle.lean#L74) |
+| ARI-009 | [The failure of particular negative conversion](texts/Aristotle.md#ari-009) | I.2, 25a12–13, 22–26 | [`noOConversion`](../corpus/chapters/Aristotle.lean#L74) |
 | ARI-010 | [Barbara (AAA–1)](texts/Aristotle.md#ari-010) | I.4, 25b32–40 | [`barbara`](../corpus/chapters/Aristotle.lean#L81) |
 | ARI-011 | [Celarent (EAE–1)](texts/Aristotle.md#ari-011) | I.4, 25b40–26a2 | [`celarent`](../corpus/chapters/Aristotle.lean#L84) |
 | ARI-012 | [Darii (AII–1)](texts/Aristotle.md#ari-012) | I.4, 26a23–25 | [`darii`](../corpus/chapters/Aristotle.lean#L87) |
@@ -699,23 +687,21 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ARI-030 | [Why proximity explains the steadiness of the planets](texts/Aristotle.md#ari-030) | I.13, 78a36–78b4 | [`priorityTest`](../corpus/chapters/Aristotle.lean#L237) |
 | ARI-031 | [Explanatory priority cannot be read off two extensions](texts/Aristotle.md#ari-031) | II.16, 98b16–24 and I.13, 78a30–78b4 | [`noExtensionalReason`](../corpus/chapters/Aristotle.lean#L246) |
 | ARI-032 | [Why reciprocal support fails within one order of priority](texts/Aristotle.md#ari-032) | I.3, 72b18–34 and I.2, 71b29–72a5 | [`priorityInOneOrder`](../corpus/chapters/Aristotle.lean#L260) |
+| ARI-043 | [Removing bronze and isosceles from the subject of the angle theorem](texts/Aristotle.md#ari-043) | I.4, 73b25–74a3 and I.5, 74a35–74b3 | [`removeQualifications`](../corpus/chapters/Aristotle.lean#L398) |
+| ARI-044 | [What separate proofs for every species establish](texts/Aristotle.md#ari-044) | I.5, 74a25–32 | [`eachBySpecies`](../corpus/chapters/Aristotle.lean#L413) |
+| ARI-045 | [When a single middle term ranges over the whole subject](texts/Aristotle.md#ari-045) | I.5, 74a25–35 and II.17, 99a1–11 | [`oneMiddleBySpecies`](../corpus/chapters/Aristotle.lean#L423) |
+| ARI-046 | [Three species with no common middle in the given family](texts/Aristotle.md#ari-046) | I.5, 74a25–32 and II.16, 98b25–31 | [`separateMiddles`](../corpus/chapters/Aristotle.lean#L443) |
+| ARI-047 | [The middle and the attribute across the deciduous species](texts/Aristotle.md#ari-047) | II.17, 99a16–29 and II.16, 98b32–38 | [`commensurateMiddle`](../corpus/chapters/Aristotle.lean#L474) |
+| ARI-048 | [A fixed syllogism across admissible circumstances](texts/Aristotle.md#ari-048) | I.6, 74b5–18 and I.2, 71b9–25 | [`stableConclusion`](../corpus/chapters/Aristotle.lean#L493) |
+| ARI-049 | [A necessary conclusion with a contingent link to the middle](texts/Aristotle.md#ari-049) | I.6, 74b26–39 and I.13, 78a30–36 | [`contingentMiddle`](../corpus/chapters/Aristotle.lean#L500) |
+| ARI-050 | [Explanatory priority when both deductions remain valid](texts/Aristotle.md#ari-050) | I.13, 78a22–78b4 with I.6, 74b26–32 and II.2, 90a5–11 | [`stablePriority`](../corpus/chapters/Aristotle.lean#L523) |
 
 ## Aristotle · Φυσικὴ ἀκρόασις
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| ARI-033 | [Exercise and fitness as causes in different respects](texts/Aristotle.md#ari-033) | II.3, 194b23–195a10 | [`crossedCauses`](../corpus/chapters/Aristotle.lean#L277) |
-| ARI-034 | [What is lost when causal roles are erased](texts/Aristotle.md#ari-034) | II.3, 195a4–10 | [`eraseRoles`](../corpus/chapters/Aristotle.lean#L291) |
-
-## Aristotle · Τὰ μετὰ τὰ φυσικά
-
-| ID | Argument | Reference | Proof |
-| --- | --- | --- | --- |
-| ARI-035 | [The time and respect of incompatible predications](texts/Aristotle.md#ari-035) | Γ.3, 1005b19–22 | [`scopeOfOpposition`](../corpus/chapters/Aristotle.lean#L305) |
-| ARI-036 | [Opposite attributions after a change of index](texts/Aristotle.md#ari-036) | Γ.3, 1005b19–22 and Categories 5, 4a10–21 | [`changeOfIndex`](../corpus/chapters/Aristotle.lean#L310) |
-| ARI-037 | [An unexercised but retained craft](texts/Aristotle.md#ari-037) | Θ.3, 1046b29–1047a4 | [`idleBuilder`](../corpus/chapters/Aristotle.lean#L319) |
-| ARI-038 | [Uninterrupted activity with alternating agents](texts/Aristotle.md#ari-038) | Λ.6, 1071b12–22, 1072a7–12 | [`alternatingMovers`](../corpus/chapters/Aristotle.lean#L328) |
-| ARI-039 | [A uniform principle and the possible interruption of its act](texts/Aristotle.md#ari-039) | Λ.6, 1071b12–22 | [`uniformSource`](../corpus/chapters/Aristotle.lean#L338) |
+| ARI-033 | [Exercise and fitness as causes in different respects](texts/Aristotle.md#ari-033) | II.3, 194b23–195a11 | [`crossedCauses`](../corpus/chapters/Aristotle.lean#L277) |
+| ARI-034 | [What is lost when causal roles are erased](texts/Aristotle.md#ari-034) | II.3, 195a4–11 | [`eraseRoles`](../corpus/chapters/Aristotle.lean#L291) |
 
 ## Aristotle · Ἠθικὰ Νικομάχεια
 

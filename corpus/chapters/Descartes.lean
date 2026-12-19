@@ -360,4 +360,181 @@ theorem interruptedFlight {S : Type} (state : Nat → S) (impact : Nat → Prop)
   intro none
   exact change (inertia state impact law n (fun t lt h => none ⟨t, lt, h⟩))
 
+-- The Cartesian circle. These are the inputs of the particular proof above.
+-- Finitude serves to distinguish the source from the thinker. No minimality
+-- of the list, or claim about every possible proof of God, is intended.
+inductive Ground where
+  | adequacy | origin | infinity | finitude | defect
+
+def Holds {C P : Type} (m : Origin C P) : Ground → Prop
+  | .adequacy => Adequate m
+  | .origin => ∃ c, m.original c
+  | .infinity => ∀ p, m.represents p
+  | .finitude => ∃ p, ¬ m.has m.ego p
+  | .defect => ∀ c, m.deceives c → ∃ p, ¬ m.has c p
+
+-- At the first attempt to establish divine veracity, 'free' marks warrants
+-- independent of the general rule. The disputed route would license a memory
+-- by that rule, justified in turn by this very proof. Only finite derivations
+-- count. We even grant the route its other conditions, including fidelity.
+inductive Licensed (free memory : Ground → Prop) : Ground → Prop where
+  | direct (p : Ground) (h : free p) : Licensed free memory p
+  | viaRule (p : Ground) (h : memory p) (proof : ∀ q, Licensed free memory q) :
+      Licensed free memory p
+
+theorem independentInput (free memory : Ground → Prop) (p : Ground) :
+    Licensed free memory p ↔ free p := by
+  constructor
+  · intro h
+    induction h with
+    | direct _ seen => exact seen
+    | viaRule p _ _ ih => exact ih p
+  · exact Licensed.direct p
+
+-- One visit to each premise suffices only if the premises remain available.
+-- On this schedule the causal principle drops from view in the second phase.
+def focus (t : Bool) (p : Ground) : Prop :=
+  match t with
+  | false => p = .adequacy
+  | true => p ≠ .adequacy
+
+theorem dividedAttention :
+    (∀ p, ∃ t, focus t p) ∧ (∃ p, focus true p) ∧
+    ¬ ∃ t, ∀ p, Licensed (focus t) (focus false) p := by
+  refine ⟨?_, ⟨.origin, by intro h; cases h⟩, ?_⟩
+  · intro p
+    by_cases e : p = .adequacy
+    · exact ⟨false, e⟩
+    · exact ⟨true, e⟩
+  · rintro ⟨t, proof⟩
+    have h := fun p => (independentInput (focus t) (focus false) p).mp (proof p)
+    cases t with
+    | false => cases show Ground.origin = .adequacy from h .origin
+    | true => exact h .adequacy rfl
+
+theorem retentionThreshold (kept : Ground → Prop) :
+    (∀ p, Licensed (fun q => focus true q ∨ (focus false q ∧ kept q)) (focus false) p)
+    ↔ kept .adequacy := by
+  constructor
+  · intro h
+    have a := (independentInput _ _ _).mp (h .adequacy)
+    exact a.elim (fun n => False.elim (n rfl)) And.right
+  · intro k p
+    apply Licensed.direct
+    by_cases e : p = .adequacy
+    · subst p
+      exact Or.inr ⟨rfl, k⟩
+    · exact Or.inl e
+
+-- A premise's availability and its truth are distinct hypotheses.
+theorem groundedVeracity {C P : Type} (m : Origin C P) (free memory : Ground → Prop)
+    (proof : ∀ p, Licensed free memory p)
+    (sound : ∀ p, free p → Holds m p) : Veracious m := by
+  have h := fun p => sound p ((independentInput free memory p).mp (proof p))
+  exact nonDeception m (h .adequacy) (h .origin) (h .infinity) (h .finitude) (h .defect)
+
+-- live ranges over alternatives left open after the proof. Each j w records
+-- the earlier act of demonstration. Neither current attention to it nor a
+-- general principle of reliable memory figures in the conclusion.
+theorem laterWarrant {W C P J : Type} (live : W → Prop)
+    (actual : W) (included : live actual) (m : W → Origin C P)
+    (j : W → Judgment J) (free memory : Ground → Prop)
+    (proof : ∀ p, Licensed free memory p)
+    (sound : ∀ w, live w → ∀ p, free p → Holds (m w) p)
+    (link : ∀ w, live w → ∀ c, (m w).actual c → (∀ p, (m w).has c p) →
+      ∀ x, Illuminated (j w) x → ¬ (j w).right x → (m w).deceives c)
+    (recalls : J → Prop) (accurate : ∀ w, live w → ∀ x, recalls x → Illuminated (j w) x) :
+    ∀ x, recalls x → (j actual).right x ∧ ¬ ∃ w, live w ∧ ¬ (j w).right x := by
+  intro x r
+  have valid : ∀ w, live w → (j w).right x := by
+    intro w hw
+    have god := groundedVeracity (m w) free memory proof (sound w hw)
+    exact rememberedProof (m w) (j w) god (link w hw) recalls (accurate w hw) x r
+  refine ⟨valid actual included, ?_⟩
+  rintro ⟨w, hw, wrong⟩
+  exact wrong (valid w hw)
+
+-- The alternatives agree on every input except causal adequacy. In the
+-- adverse case the putative source lacks the represented perfection.
+def causalCase (b : Bool) : Origin Bool Unit where
+  ego := false
+  actual := fun _ => True
+  original := fun c => c = true
+  represents := fun _ => True
+  has := fun c _ => c = true ∧ b = true
+  deceives := fun _ => False
+
+theorem causalVariation (b : Bool) :
+    (∀ p, p ≠ Ground.adequacy → Holds (causalCase b) p) ∧
+    (Holds (causalCase b) .adequacy ↔ b = true) ∧
+    (Veracious (causalCase b) ↔ b = true) := by
+  have others : ∀ p, p ≠ Ground.adequacy → Holds (causalCase b) p := by
+    intro p ne
+    cases p with
+    | adequacy => exact False.elim (ne rfl)
+    | origin => exact ⟨true, rfl⟩
+    | infinity => exact fun _ => trivial
+    | finitude => exact ⟨(), fun h => Bool.false_ne_true h.1⟩
+    | defect => exact fun _ h => False.elim h
+  have key : Holds (causalCase b) .adequacy ↔ b = true :=
+    ⟨fun h => ((h true rfl).2 () trivial).2, fun e _ h => ⟨trivial, fun _ _ => ⟨h, e⟩⟩⟩
+  refine ⟨others, key, ?_, ?_⟩
+  · rintro ⟨_, _, full, _⟩
+    exact (full ()).2
+  · intro e
+    apply groundedVeracity (causalCase b) (fun _ => True) (fun _ => False)
+      (fun p => Licensed.direct p trivial)
+    intro p _
+    by_cases a : p = .adequacy
+    · subst p
+      exact key.mpr e
+    · exact others p a
+
+-- For this pair of alternatives the proof test is exact. Without independent
+-- retention, the adverse case satisfies every available input.
+theorem alternativesAfterInterruption (kept : Ground → Prop) :
+    (∀ p, Licensed (fun q => focus true q ∨ (focus false q ∧ kept q)) (focus false) p)
+    ↔ (∀ b, (∀ p, focus true p ∨ (focus false p ∧ kept p) → Holds (causalCase b) p) →
+        Veracious (causalCase b)) := by
+  constructor
+  · intro proof b sound
+    exact groundedVeracity _ _ _ proof sound
+  · intro all
+    apply (retentionThreshold kept).mpr
+    apply Classical.byContradiction
+    intro missing
+    have bad : Veracious (causalCase false) := by
+      apply all false
+      intro p h
+      rcases h with now | ⟨past, held⟩
+      · exact (causalVariation false).1 p now
+      · have e : p = .adequacy := past
+        exact False.elim (missing (e ▸ held))
+    exact Bool.false_ne_true ((causalVariation false).2.2.mp bad)
+
+-- The test retains irresistible assent and the attribution of error to a
+-- perfect creator. It drops soundness for one attended premise.
+theorem convictionWithoutWarrant :
+    ∃ j : Bool → Judgment Ground,
+      (∀ b p, Illuminated (j b) p ∧ (j b).assent p ∧
+        ((j b).right p ↔ Holds (causalCase b) p)) ∧
+      (∀ b c, (causalCase b).actual c → (∀ p, (causalCase b).has c p) →
+        ∀ x, Illuminated (j b) x → ¬ (j b).right x → (causalCase b).deceives c) ∧
+      Veracious (causalCase true) ∧ Guarantee (j true) ∧
+      ¬ Veracious (causalCase false) ∧ ¬ (j false).right .adequacy := by
+  let j : Bool → Judgment Ground := fun b =>
+    ⟨fun _ => True, fun _ => True, fun _ => True, Holds (causalCase b)⟩
+  have link : ∀ b c, (causalCase b).actual c → (∀ p, (causalCase b).has c p) →
+      ∀ x, Illuminated (j b) x → ¬ (j b).right x → (causalCase b).deceives c := by
+    intro b c _ full x _ wrong
+    by_cases a : x = .adequacy
+    · subst x
+      exact wrong ((causalVariation b).2.1.mpr (full ()).2)
+    · exact wrong ((causalVariation b).1 x a)
+  have god := (causalVariation true).2.2.mpr rfl
+  exact ⟨j, fun _ _ => ⟨⟨trivial, trivial⟩, trivial, Iff.rfl⟩, link, god,
+    clearRule _ _ god (link true),
+    fun h => Bool.false_ne_true ((causalVariation false).2.2.mp h),
+    fun h => Bool.false_ne_true ((causalVariation false).2.1.mp h)⟩
+
 end Roundtrip.Descartes

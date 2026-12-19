@@ -198,6 +198,14 @@ Roundtrip.Spinoza.p5priority,
 Roundtrip.Spinoza.p5blessed,"Classical.choice, Quot.sound, propext"
 Roundtrip.Spinoza.p5control,"Classical.choice, Quot.sound, propext"
 Roundtrip.Spinoza.p5direction,
+Roundtrip.Spinoza.p5localPower,
+Roundtrip.Spinoza.p5measured,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5scopeGap,"Quot.sound, propext"
+Roundtrip.Spinoza.p5finitePower,
+Roundtrip.Spinoza.p5exerciseGap,
+Roundtrip.Spinoza.p5abstention,
+Roundtrip.Spinoza.p5priorityOfJoy,
+Roundtrip.Spinoza.p5actGap,
 Roundtrip.Descartes.orderedReview,
 Roundtrip.Descartes.completeReview,
 Roundtrip.Descartes.suspend,
@@ -234,6 +242,14 @@ Roundtrip.Descartes.widerEvidence,"Classical.choice, Quot.sound, propext"
 Roundtrip.Descartes.noVacuum,
 Roundtrip.Descartes.inertia,
 Roundtrip.Descartes.interruptedFlight,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.independentInput,
+Roundtrip.Descartes.dividedAttention,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.retentionThreshold,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.groundedVeracity,
+Roundtrip.Descartes.laterWarrant,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.causalVariation,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.alternativesAfterInterruption,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.convictionWithoutWarrant,"Classical.choice, Quot.sound, propext"
 Roundtrip.Marx.use_boundary,
 Roundtrip.Marx.handloom,"Classical.choice, Quot.sound, propext"
 Roundtrip.Marx.single_poles,
@@ -276,6 +292,13 @@ Roundtrip.Marx.prior_expropriation,
 Roundtrip.Marx.peel,
 Roundtrip.Marx.material_bound,
 Roundtrip.Marx.no_deadline,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.doubled_output,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.extra_margin,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.exceptional_labour,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.ten_pence,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.general_rate,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.basket_weight,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.same_innovation,"Classical.choice, Quot.sound, propext"
 Roundtrip.Aristotle.fourPositions,
 Roundtrip.Aristotle.definitionBarrier,
 Roundtrip.Aristotle.dependence,
@@ -318,3 +341,11 @@ Roundtrip.Aristotle.uniformSource,
 Roundtrip.Aristotle.distinctEnds,
 Roundtrip.Aristotle.ultimateEnd,
 Roundtrip.Aristotle.subordinateGood,
+Roundtrip.Aristotle.removeQualifications,
+Roundtrip.Aristotle.eachBySpecies,
+Roundtrip.Aristotle.oneMiddleBySpecies,
+Roundtrip.Aristotle.separateMiddles,
+Roundtrip.Aristotle.commensurateMiddle,
+Roundtrip.Aristotle.stableConclusion,
+Roundtrip.Aristotle.contingentMiddle,
+Roundtrip.Aristotle.stablePriority,

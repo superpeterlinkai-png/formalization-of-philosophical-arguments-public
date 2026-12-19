@@ -256,7 +256,7 @@ theorem gain_and_loss {a b x y : Nat} (t : Transfers a b x y) :
   omega
 
 -- V–VII. One production period. c counts only the value used up.
--- The value of labour-power equals r*n. Goods sell at value.
+-- The value of labour-power equals r*n. The baseline assumes sale at value.
 structure Day where
   c : Nat
   r : Nat
@@ -485,5 +485,139 @@ theorem no_deadline (lag : Nat) :
       (∀ t, t ≤ lag → ¬ change t) := by
   exact ⟨fun _ => 0, fun t => t = lag + 1, fun _ => Nat.le_refl 0,
     fun _ _ _ => Nat.zero_le _, ⟨_, rfl⟩, fun t h => by omega⟩
+
+-- X, pp. 334–338. An exceptional producer and the social average.
+-- Only the labour newly added to each piece is halved. The transferred
+-- value c per piece is unchanged, so the whole unit value falls by less.
+theorem doubled_output {q c u v : Nat} (batch : 0 < q) (inputs : 0 < c)
+    (labour : q * u = (q * 2) * v) (added : 0 < v) :
+    u = 2 * v ∧ c + v < c + u ∧ c + u < 2 * (c + v) := by
+  obtain ⟨h, _⟩ := handloom batch labour added
+  omega
+
+-- a is an ordinary day. For x, r measures the monetary expression of
+-- exceptional labour per time unit at the stipulated sale price. The
+-- equality for the sale explicitly assumes the whole batch is sold.
+theorem extra_margin (a x : Day) {q i p : Nat} (batch : 0 < q)
+    (same : hours x = hours a)
+    (individual : q * i = x.c + a.r * hours x) (sale : q * p = product x)
+    (pay : wage x = wage a) (e : Nat) :
+    surplus x = surplus a + q * e ↔ p = i + e := by
+  rw [same] at individual
+  have base := product_split a
+  rw [product_split] at sale
+  unfold product advance at *
+  have eq : q * (i + e) = q * i + q * e := Nat.mul_add _ _ _
+  constructor
+  · intro h
+    exact Nat.eq_of_mul_eq_mul_left batch (by omega)
+  · intro h
+    rw [h] at sale
+    omega
+
+-- A shorter time to replace an unchanged daily wage is possible here
+-- because the money expression per hour changes.
+theorem exceptional_labour (a x : Day) (same : hours x = hours a)
+    (pay : wage x = wage a) (gain : surplus a < surplus x) :
+    a.r < x.r ∧ x.n < a.n := by
+  have ha := product_split a
+  have hx := product_split x
+  unfold product advance at ha hx
+  rw [same] at hx
+  have raised : a.r < x.r := Nat.lt_of_mul_lt_mul_right
+    (show a.r * hours a < x.r * hours a by omega)
+  have strict := Nat.mul_lt_mul_of_pos_right raised x.needPos
+  unfold wage at pay
+  rw [pay] at strict
+  exact ⟨raised, Nat.lt_of_mul_lt_mul_left strict⟩
+
+-- Pence and half-hours throughout the numerical comparison. The old
+-- unit value is 6 + 6. Doubling output gives 6 + 3 before the sale.
+theorem ten_pence (a x : Day) {v : Nat} (added : 24 * v = 12 * 6)
+    (ordinary : a.r = 3) (day : hours a = 24)
+    (daily : wage a = 60) (same : hours x = hours a) (pay : wage x = wage a)
+    (inputs : x.c = 24 * 6) (sale : 24 * 10 = product x) :
+    6 + v < 10 ∧ 10 < 6 + 6 ∧ surplus x = surplus a + 24 ∧
+    a.r < x.r ∧ x.n < a.n ∧ x.n = 15 ∧ x.s = 9 := by
+  have unit := doubled_output (q := 12) (c := 6) (u := 6) (v := v)
+    (by decide) (by decide) added.symm (by omega)
+  clear added
+  have individual : 24 * 9 = x.c + a.r * hours x := by rw [inputs, ordinary, same, day]
+  have margin := (extra_margin a x (by decide) same individual sale pay 1).mpr rfl
+  obtain ⟨raised, earlier⟩ := exceptional_labour a x same pay (by omega)
+  have rate : x.r = 4 := by
+    unfold product at sale
+    rw [same, day] at sale
+    omega
+  unfold wage at pay
+  rw [rate] at pay
+  unfold wage at daily
+  unfold hours at same day
+  omega
+
+-- Once the technique is general and goods sell at the new social value,
+-- both days again represent average labour. Compare m/v by cross products.
+theorem general_rate (a b : Day) (normal : a.r = b.r) (same : hours a = hours b) :
+    (surplus a * wage b < surplus b * wage a ↔ wage b < wage a) ∧
+    (surplus a < surplus b ↔ wage b < wage a) := by
+  have ha := product_split a
+  have hb := product_split b
+  unfold product advance at ha hb
+  rw [normal, same] at ha
+  have eq : surplus a + wage a = surplus b + wage b := by omega
+  have pos := (time_ratio a).1
+  have positive : 0 < surplus a + wage a := by omega
+  have cross : (surplus a + wage a) * wage b < (surplus a + wage a) * wage a ↔
+      surplus a * wage b < surplus b * wage a := by
+    conv => lhs; rhs; lhs; rw [eq]
+    rw [Nat.add_mul, Nat.add_mul, Nat.mul_comm (wage b) (wage a)]
+    omega
+  exact ⟨cross.symm.trans ⟨Nat.lt_of_mul_lt_mul_left,
+    fun h => Nat.mul_lt_mul_of_pos_left h positive⟩, by omega⟩
+
+-- k counts units entering the customary basket directly or as inputs.
+-- The remainder is fixed. Substitution and changes in real wages are excluded.
+def Basket (a b : Day) (k u v : Nat) : Prop :=
+  ∃ rest, wage a = rest + k * u ∧ wage b = rest + k * v
+
+theorem basket_weight (a b : Day) (normal : a.r = b.r) (same : hours a = hours b)
+    {k u v : Nat} (cost : Basket a b k u v) (cheaper : v < u) :
+    (surplus a * wage b < surplus b * wage a ↔ 0 < k) ∧
+    (b.n < a.n ↔ 0 < k) := by
+  obtain ⟨rest, old, now⟩ := cost
+  have drop : wage b < wage a ↔ 0 < k := by
+    rw [old, now]
+    constructor
+    · intro h
+      cases k with
+      | zero => simp at h
+      | succ n => exact Nat.succ_pos n
+    · intro h
+      exact Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_left cheaper h) _
+  obtain ⟨rate, amount⟩ := general_rate a b normal same
+  exact ⟨rate.trans drop, (relative_route a b normal same).symm.trans (amount.trans drop)⟩
+
+-- A matched pair of possible outcomes. Both share the same innovation
+-- and its initial sale. Only the composition of subsistence differs.
+theorem same_innovation :
+    ∃ a x b d : Day, hours a = 24 ∧ hours x = hours a ∧ wage a = 60 ∧
+    wage x = wage a ∧ product x = 24 * 10 ∧ surplus x = surplus a + 24 ∧
+    hours b = hours a ∧ hours d = hours a ∧ b.r = a.r ∧ d.r = a.r ∧
+    product b = 24 * 9 ∧ product d = 24 * 9 ∧
+    Basket a b 0 12 9 ∧ Basket a d 1 12 9 ∧
+    surplus b = surplus a ∧ wage b = wage a ∧
+    surplus a * wage d < surplus d * wage a := by
+  let a : Day := ⟨72, 3, 20, 4, by decide, by decide⟩
+  let x : Day := ⟨144, 4, 15, 9, by decide, by decide⟩
+  let b : Day := ⟨144, 3, 20, 4, by decide, by decide⟩
+  let d : Day := ⟨144, 3, 19, 5, by decide, by decide⟩
+  have eq : wage x = wage a := by simp [wage, a, x]
+  have sold : 24 * 10 = product x := by simp [product, hours, x]
+  have first := ten_pence a x (v := 3) rfl rfl rfl rfl rfl eq rfl sold
+  have out : Basket a b 0 12 9 := ⟨60, rfl, rfl⟩
+  have inside : Basket a d 1 12 9 := ⟨48, rfl, rfl⟩
+  have rate := (basket_weight a d rfl rfl inside (by decide)).1.mpr (by decide)
+  exact ⟨a, x, b, d, rfl, rfl, rfl, eq, sold.symm, first.2.2.1, rfl, rfl, rfl, rfl,
+    by simp [b, product, hours], by simp [d, product, hours], out, inside, rfl, rfl, rate⟩
 
 end Roundtrip.Marx

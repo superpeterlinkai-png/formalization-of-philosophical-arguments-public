@@ -147,7 +147,11 @@ def build(db):
     order = {a:n for n,a in enumerate(parallel.AUTHORS)}
     for file in sorted((HERE / "chapters").glob("*.jsonl"), key=lambda f:(order.get(f.stem,99),f.stem)):
         older = None
-        for r in records(file):
+        entries = list(records(file))
+        if file.stem in parallel.MAPPED:
+            order_of_works = list(dict.fromkeys(r['work'] for r in entries))
+            entries.sort(key=lambda r: order_of_works.index(r['work']))
+        for r in entries:
             if r['work'] != older:
                 heading(r['work'])
                 older = r['work']
@@ -155,11 +159,14 @@ def build(db):
                 raise ValueError("Use a stable chapter ID, e.g. ABC-001")
             add(r["id"], file.stem, r["work"], r["locator"], r["title"], r["formula"],
                 [(p["name"], p["source"], int(p["line"]), p["premises"]) for p in r["proofs"]])
-            for premise in r.get("uses", []):
-                db.execute("INSERT INTO chapter_use VALUES (?,?)", (r["id"], premise))
             if r.get("source_url"):
                 db.execute("INSERT INTO passage VALUES (?,?,?,?,?)", (r["id"], r["source_url"],
                     r["source_words"], r["symbols"], r["kind"]))
+
+        # A proof may refer to a result in another work by the same author.
+        for r in entries:
+            for premise in r.get("uses", []):
+                db.execute("INSERT INTO chapter_use VALUES (?,?)", (r["id"], premise))
 
     heading("Kant · Systematic Unity in Kant’s Three Critiques")
     src = "studies/kant/lean/Critiques.lean"

@@ -12,12 +12,24 @@ The [proof chapter](../chapters/Spinoza.lean) develops particular arguments with
 | --- | ---: | ---: | ---: |
 | I | 36 | 36 | 52 including two Appendix tests |
 | II | 49 | 16 | 20 |
-| III | 59 | 15 | 18 |
-| IV | 73 | 11 | 14 |
-| V | 42 | 17 | 22 |
-| Total | 259 | 95 | 126 |
+| III | 59 | 15 | 19 including one definition of affect |
+| IV | 73 | 11 | 15 |
+| V | 42 | 17 | 28 |
+| Total | 259 | 95 | 134 |
 
-[Bridges.lean](Bridges.lean) runs seven comparisons using the same proposition definitions as the register. These unnumbered checks make extra conditions visible. For example, Id6 attributes infinitely many attributes to God. To use Ip5 for uniqueness in the first test we separately require an attribute common to each candidate substance and God, and a rule taking actuality to possibility. The last test combines Vp21 and Vp23 without attributing posthumous episodic memory to the eternal remainder.
+## Tests in the register
+
+[Bridges.lean](Bridges.lean) contains seven conditional proofs whose conclusions are entries in the register and five consequences of registered claims. [Models.lean](Models.lean) supplies four countermodels. The [concordance](../../catalog/ETHICA.md#tests-of-the-displayed-formulae) links each test at the relevant heading. These tests use the same symbols and definitions as the displayed formulae. They have no SPN numbers.
+
+| Passage | What the proof has to supply | What the model varies |
+| --- | --- | --- |
+| [Ip14](../../catalog/ETHICA.md#ip14) | The first derivation assumes unrestricted coverage. The second takes existence from Ip11 at a reflexive point and treats the step from conceivability to existence separately. | In the model God has attributes 3, 4, … and another substance has attribute 2. The interpretation satisfies Id6, Ip5 and Ip11 as encoded. The explanation of Id6 gives absolute infinity a force the primitive predicate alone cannot convey. |
+| [IIp7](../../catalog/ETHICA.md#iip7) | Ia4 gives one direction. Comparing pairs in a common domain requires a converse and a criterion for identifying two orders. | The causal pair (0,1) is preserved. An additional dependence at (1,2) distinguishes the two extensions. |
+| [IVp14](../../catalog/ETHICA.md#ivp14) | Applying IVp1 requires specifying what positive content restraint by truth alone would remove. IVp7 supplies the stronger contrary affect. | The same affect is restrained in both interpretations. Changing its attribution to truth alone changes IVp14 while IVp1, IVp7 and IVp8 remain true. |
+| [Vp21](../../catalog/ETHICA.md#vp21) and [Vp23](../../catalog/ETHICA.md#vp23) | The two propositions together distinguish an eternal remainder from a capacity to remember after the body ceases to endure. | Vp23 holds in both interpretations. Allowing recall after bodily cessation violates Vp21. |
+
+Each interpretation addresses only its listed premises. The witnesses test the adequacy of a reconstruction. For instance the separate attribute in Ip14 identifies a limitation of the encoded definition. It supplies no objection to the stronger reading in the Latin demonstration.
+
 
 ## Numbering
 
@@ -43,4 +55,4 @@ The Latin links point to the [ILIESI–CNR digital text](https://www.iliesi.cnr.
 
 ## Verification
 
-Run `python3 corpus/ethics/index.py` with Lean 4.8.0 on PATH. It validates numbering, the vocabulary and the register of selected backward references, compares the generated files with the checked-in copies, compiles the definitions and checks the seven applications. After an editorial change run `python3 corpus/ethics/index.py --write` and review both generated files. At the repository root `make database` refreshes the local catalogue. `make check` also verifies the numbered SPN proofs and their declared dependencies.
+Run `python3 corpus/ethics/index.py` with Lean 4.8.0 on PATH. It validates numbering, the vocabulary and the register of selected backward references, compares the generated files with the checked-in copies, compiles the definitions and checks the applications and countermodels. A Lean inspection checks the head constant of each target, the presence of the cited formula in a consequence and the negated conclusion of each countermodel. It also checks the reported axioms against the same allowlist as the numbered chapters. After an editorial change run `python3 corpus/ethics/index.py --write` and review both generated files. At the repository root `make database` refreshes the local catalogue. `make check` also verifies the numbered SPN proofs and their declared dependencies.

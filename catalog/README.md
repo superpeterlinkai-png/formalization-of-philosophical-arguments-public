@@ -10,7 +10,7 @@ The database has two levels. A theorem has a name, statement, location and Lean 
 
 [Original 56 selections](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Editions](SOURCES.md)
 
-The main corpus contains 371 selected arguments. Kant’s 21 article targets remain a separate collection. The seven chapters contribute 315 statements and 319 named proofs. The new passage table joins the source and notation to each of those 315 arguments.
+The main corpus contains 402 selected arguments. Kant’s 21 article targets remain a separate collection. The seven chapters contribute 346 statements and 350 named proofs. The new passage table joins the source and notation to each of those 346 arguments.
 
 ~~~sql
 SELECT a.id,a.work,a.locator,s.fragment,s.symbols,a.formula,p.name,p.source,p.line

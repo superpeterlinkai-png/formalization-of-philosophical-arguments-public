@@ -14,9 +14,9 @@ This growing research project reconstructs arguments from philosophical texts in
 
 [G. W. Leibniz](catalog/texts/Leibniz.md) · [David Hume](catalog/texts/Hume.md) · [Edmund Husserl](catalog/texts/Husserl.md) · [Earlier selections](catalog/texts/Corpus.md) · [Source editions](catalog/SOURCES.md)
 
-The [argument index](catalog/INDEX.md) links 371 selections to textual references, formal statements and Lean 4. The [argument map](catalog/STRUCTURE.md) separates thematic groupings from direct proof dependencies. Seven chapters contribute 315 of these selections. Lean checks each displayed formula against its declaration type.
+The [argument index](catalog/INDEX.md) links 402 selections to textual references, formal statements and Lean 4. The [argument map](catalog/STRUCTURE.md) separates thematic groupings from direct proof dependencies. Seven chapters contribute 346 of these selections. Lean checks each displayed formula against its declaration type.
 
-The [Ethics concordance](catalog/ETHICA.md) covers 259 numbered propositions and 111 foundational entries. These are definitions of claims to inspect alongside the Latin. The [126 Spinoza results](catalog/texts/Spinoza.md) test selected arguments, assumptions and countermodels. The two counts measure different things.
+The [Ethics concordance](catalog/ETHICA.md) covers 259 numbered propositions and 111 foundational entries. These are definitions of claims to inspect alongside the Latin. The [134 Spinoza results](catalog/texts/Spinoza.md) test selected arguments, assumptions and countermodels. The [register tests](catalog/ETHICA.md#tests-of-the-displayed-formulae) distinguish proofs of the displayed formula under explicit assumptions, consequences and countermodels. These tests are counted separately.
 
 The base edition covers 15 works in 17 Lean modules with 4,391 theorems. [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) presents 56 selected cases side by side as readings of the source texts, formal logic, and Lean proofs. The [argument index](catalog/INDEX.md) links each case to its source location and proof. **C01–C56** refer to the selected corpus cases; **Q01–Q21** refer to the propositions in the separate Kant study.
 

@@ -139,7 +139,66 @@ def compile_schemata(rows, roots):
         lines.append('  '+op+' : (W → Prop) → W → Prop')
     return '\n'.join(lines+code+['','end Ethica.Text',''])
 
-def concordance(rows, roots, lean):
+def comparisons(keys):
+    """Associate the formal tests with passages without counting them as SPN proofs."""
+    tests = {}
+    for stem in ('Bridges', 'Models'):
+        source = (HERE / (stem+'.lean')).read_text(encoding='utf8')
+        if re.search(r'\b(sorry|admit|sorryAx|unsafe|axiom)\b', source):
+            raise ValueError('Review '+stem)
+        blocks = re.findall(r'^-- @(\w+) (target|consequence|countermodel) \| (.+)\n'
+                            r'(?:-- .*\n)*theorem (\w+)', source, re.M)
+        if [b[3] for b in blocks] != re.findall(r'^theorem (\w+)', source, re.M):
+            raise ValueError('Every test must have one entry in '+stem)
+        for k, kind, title, name in blocks:
+            if k not in keys or (kind == 'countermodel') != (stem == 'Models'):
+                raise ValueError((k, kind))
+            line = source[:source.index('\ntheorem '+name)].count('\n') + 2
+            ns = 'Ethica.Text.' + ('Tests.' if stem == 'Models' else '')
+            tests.setdefault(k, []).append((kind, title, stem, line, ns+name))
+    return tests
+
+def check_comparisons(tmp, cmd, tests):
+    # Inspect the conclusion after opening the telescope. A reference in
+    # an assumption or a definitionally equal synonym cannot pass as a target.
+    code = ['import Lean', 'import Bridges', 'import Models', 'open Lean Meta',
+            'def negativeTarget (k : Name) (e : Expr) : Bool :=',
+            '  let rec visit (t : Expr) (fuel : Nat) : Bool :=',
+            '    if fuel = 0 then false else if t.isAppOfArity `Not 1 then t.appArg!.isAppOf k',
+            '    else if t.isAppOfArity `And 2 then visit t.appArg! (fuel-1)',
+            '    else false',
+            '  visit e 64']
+    names = []
+    for k, group in tests.items():
+        for kind, _, _, _, name in group:
+            names.append(name)
+            code += ['#print axioms '+name, 'run_meta do',
+                     '  let d ← getConstInfo ``'+name,
+                     '  forallTelescope d.type fun _ goal => do',
+                     '    let k := ``Ethica.Text.'+k]
+            condition = {'target':'goal.isAppOf k', 'countermodel':'negativeTarget k goal',
+                         'consequence':'d.type.getUsedConstants.contains k && !(goal.isAppOf k)'}[kind]
+            code += ['    unless '+condition+' do', '      throwError "Check '+kind+' '+name+'"']
+    test = Path(tmp) / 'Inventory.lean'
+    test.write_text('\n'.join(code)+'\n', encoding='utf8')
+    env = dict(os.environ, LEAN_PATH=tmp)
+    for stem in ('Bridges','Models'):
+        subprocess.run(cmd+['-o',str(Path(tmp)/(stem+'.olean')),stem+'.lean'],cwd=HERE,check=True,env=env)
+    result = subprocess.run(cmd+[str(test)],cwd=HERE,text=True,env=env,stdout=subprocess.PIPE)
+    log = result.stdout
+    entries = re.findall(r"'(Ethica\.Text\.[\w.]+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^]]*)\])", log)
+    if result.returncode or [n for n,_ in entries] != names:
+        raise ValueError(log)
+    for n, raw in entries:
+        if {a.strip() for a in raw.split(',') if a.strip()} - {'propext','Quot.sound','Classical.choice'}:
+            raise ValueError((n,raw))
+    print(f'Ethica   {len(names)} register tests checked')
+
+def test_links(k, tests):
+    return [f'**{kind.capitalize()}** · [{title}](../corpus/ethics/{stem}.lean#L{line})\n'
+            for kind, title, stem, line, _ in tests.get(k, [])]
+
+def concordance(rows, roots, lean, tests):
     lines = {s.split()[1]: i for i,s in enumerate(lean.splitlines(),1) if s.startswith('def ')}
     selected = {}
     for r in read(CAT / 'chapters/Spinoza.jsonl'):
@@ -150,12 +209,16 @@ def concordance(rows, roots, lean):
     result = ['# Spinoza · Ethica', '',
               '[Index](INDEX.md) · [Selected proofs](texts/Spinoza.md) · [Notation and scope](../corpus/ethics/README.md)',
               '', nav, '', 'The five parts contain 259 numbered propositions. Each entry links to the Latin heading, the demonstration and a Lean definition. The SPN links open separate arguments about the passage. A citation can refer to a corollary or scholium under the cited number.','']
+    result += ['## Tests of the displayed formulae', '',
+               'A **target** concludes the displayed formula under the stated hypotheses. A **consequence** uses it to prove a further result. A **countermodel** makes the indicated conclusion false while preserving the premises shown in Lean. [Model scope](../corpus/ethics/README.md#tests-in-the-register)', '',
+               ' · '.join(f'[{k}](#{k.lower()})' for k in lines if k in tests), '']
     result += ['## Foundations', '', nav, '',
                'Definitions, axioms and postulates, including the physical excursus after IIp13 and the definitions of the affects at the end of Part III. [Numbering](../corpus/ethics/README.md#numbering)', '']
     for r in roots:
         k = r['id']
         result += ['### '+k, '', f'[Latin]({URL}{r["latin"]}) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L{lines[k]})',
                    '', '~~~text', textwrap.fill(r['formula'],88,break_long_words=False), '~~~', '']
+        result += test_links(k, tests)
     for p, book in zip(PARTS,BOOK):
         result += [f'## Part {p}', '', '*'+book+'*', '', nav, '']
         part = [r for r in rows if r['id'].startswith(p+'p')]
@@ -170,13 +233,15 @@ def concordance(rows, roots, lean):
             if k in selected:
                 result += ['Related tests  '+' · '.join(f'[{i}](texts/Spinoza.md#{i.lower()})' for i in selected[k]),'']
             result += ['~~~text', textwrap.fill(r['formula'],88,break_long_words=False), '~~~', '']
+            result += test_links(k, tests)
     return '\n'.join(result)
 
 def main(write):
     rows = read(HERE / 'propositions.jsonl')
     roots = read(HERE / 'foundations.jsonl')
     lean = compile_schemata(rows, roots)
-    for dest, text in ((HERE/'Ethica.lean',lean), (CAT/'ETHICA.md',concordance(rows,roots,lean))):
+    tests = comparisons({r['id'] for r in roots+rows})
+    for dest, text in ((HERE/'Ethica.lean',lean), (CAT/'ETHICA.md',concordance(rows,roots,lean,tests))):
         if write:
             dest.write_text(text, encoding='utf8')
         elif text != dest.read_text(encoding='utf8'):
@@ -184,7 +249,7 @@ def main(write):
     with tempfile.TemporaryDirectory() as tmp:
         cmd = ['lean', '-DwarningAsError=true']
         subprocess.run(cmd+['-o', str(Path(tmp)/'Ethica.olean'), 'Ethica.lean'],cwd=HERE,check=True)
-        subprocess.run(cmd+['Bridges.lean'],cwd=HERE,check=True,env=dict(os.environ, LEAN_PATH=tmp))
+        check_comparisons(tmp, cmd, tests)
     print('Ethica   111 foundation and 259 proposition definitions checked, Parts I–V')
 
 if __name__ == '__main__':

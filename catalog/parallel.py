@@ -7,6 +7,8 @@ OUT=HERE/'texts'
 FENCE=chr(96)*3
 AUTHORS=('Leibniz','Hume','Husserl','Spinoza','Descartes','Marx','Aristotle')
 
+MAPPED = ('Spinoza', 'Descartes', 'Marx', 'Aristotle')
+
 ANNOTATIONS = json.loads((HERE / 'annotations.json').read_text(encoding='utf8'))
 LOCATORS = {
     26: '§88, p. 100. Modern neighbourhood model of the continuity example',
@@ -41,7 +43,7 @@ def intro(name,rows):
     parts+=[' · '.join('['+r['id']+'](#'+r['id'].lower()+')' for r in rows[i:i+8])+'\n' for i in range(0,len(rows),8)]
     return parts
 
-def display(r,base=False):
+def display(r,base=False,users=()):
     key=r['id']
     refs=r['proofs']
     first=refs[0]
@@ -58,6 +60,8 @@ def display(r,base=False):
         text.extend(['> '+r['source_words'],'','*'+r['kind']+'*','',r['symbols'],''])
     if r.get('uses'):
         text.extend(['Uses ' + ' · '.join('['+k+'](#'+k.lower()+')' for k in r['uses']),''])
+    if users:
+        text.extend(['Used by ' + ' · '.join('['+k+'](#'+k.lower()+')' for k in users),''])
     formula=textwrap.fill(r['formula'],width=84,break_long_words=False,break_on_hyphens=False)
     code=r['signature'] if base else signature(first['source'],first['line'])
     text+=['**Formal logic**','',FENCE+'text',formula,FENCE,'']
@@ -88,6 +92,32 @@ def baseline():
             formula=annotated(item),signature=item['lean_signature'],source_url=works[work],
             proofs=[dict(source='corpus/'+item['file'],line=item['line'],name=item['name'])])
 
+def check_map(author, data):
+    """Check editorial branch membership, diagram arrows and the expanded proof table."""
+    section = (HERE/'STRUCTURE.md').read_text(encoding='utf8').split(
+        '## '+author+'\n', 1)[1].split('\n## ', 1)[0]
+    branches, diagram, table = section.split('~~~')
+    rows = {r['id']: r for r in data}
+    def keys(text):
+        return re.findall(r'\[([A-Z]+-\d+)\]\(texts/'+author+r'\.md#[-a-z0-9]+\)', text)
+    if sorted(keys(branches)) != sorted(rows):
+        raise ValueError('Review branch membership in '+author)
+    for line in diagram.splitlines():
+        if '-->' in line:
+            pair = re.findall(r'"([A-Z]+-\d+) · (\w+)"', line)
+            if (len(pair) != 2 or pair[0][0] not in rows[pair[1][0]].get('uses', [])
+                or any(rows[i]['proofs'][0]['name'].split('.')[-1] != n for i,n in pair)):
+                raise ValueError('Review proof arrow '+line)
+    expected = [[k]+r['uses'] for k,r in rows.items() if r.get('uses')]
+    if [keys(t) for t in table.splitlines() if t.startswith('| [')] != expected:
+        raise ValueError('Review proof table in '+author)
+    for row in data:
+        if row.get('uses'):
+            proof = row['proofs'][0]
+            ref = f"[{proof['name'].split('.')[-1]}](../{proof['source']}#L{proof['line']})"
+            if ref not in table:
+                raise ValueError('Review proof link for '+row['id'])
+
 def build(write):
     if write: OUT.mkdir(exist_ok=True)
     for author in ('Corpus',)+AUTHORS:
@@ -96,7 +126,14 @@ def build(write):
             (HERE/'chapters'/f'{author}.jsonl').read_text(encoding='utf8').splitlines() if x]
         title='Selected reconstructions · C01–C56' if base else data[0]['work'].split(' · ')[0]
         parts=intro(title,data)
-        for r in data:parts.extend(display(r,base))
+        users = {}
+        if author in MAPPED:
+            check_map(author, data)
+            for row in data:
+                for key in row.get('uses', []):
+                    users.setdefault(key, []).append(row['id'])
+        for r in data:
+            parts.extend(display(r,base,users.get(r['id'], ())))
         text='\n'.join(parts)
         path=OUT/(author+'.md')
         if write:path.write_text(text,encoding='utf8')

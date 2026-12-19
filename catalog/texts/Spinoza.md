@@ -36,7 +36,9 @@
 
 [SPN-113](#spn-113) · [SPN-114](#spn-114) · [SPN-115](#spn-115) · [SPN-116](#spn-116) · [SPN-117](#spn-117) · [SPN-118](#spn-118) · [SPN-119](#spn-119) · [SPN-120](#spn-120)
 
-[SPN-121](#spn-121) · [SPN-122](#spn-122) · [SPN-123](#spn-123) · [SPN-124](#spn-124) · [SPN-125](#spn-125) · [SPN-126](#spn-126)
+[SPN-121](#spn-121) · [SPN-122](#spn-122) · [SPN-123](#spn-123) · [SPN-124](#spn-124) · [SPN-125](#spn-125) · [SPN-126](#spn-126) · [SPN-127](#spn-127) · [SPN-128](#spn-128)
+
+[SPN-129](#spn-129) · [SPN-130](#spn-130) · [SPN-131](#spn-131) · [SPN-132](#spn-132) · [SPN-133](#spn-133) · [SPN-134](#spn-134)
 
 ## SPN-001
 
@@ -51,6 +53,8 @@ Benedictus de Spinoza · Ethica · [Ip1 · Id3, Id5](<https://www.iliesi.cnr.it/
 *Interpretive model*
 
 Mode modification · Sub substance · through conceptual dependence
+
+Used by [SPN-044](#spn-044)
 
 **Formal logic**
 
@@ -79,6 +83,8 @@ Benedictus de Spinoza · Ethica · [Ip2 · Id3](<https://www.iliesi.cnr.it/spino
 *Conditional inference*
 
 common commonality · scope possible links · disjoint absence of shared attributes
+
+Used by [SPN-007](#spn-007)
 
 **Formal logic**
 
@@ -113,6 +119,8 @@ Benedictus de Spinoza · Ethica · [Ip3 · Ia4–5](<https://www.iliesi.cnr.it/s
 
 common shared ground · through conceptual dependence · causes efficient dependence
 
+Used by [SPN-007](#spn-007)
+
 **Formal logic**
 
 ```text
@@ -141,6 +149,8 @@ Benedictus de Spinoza · Ethica · [Ip4 · Ia1, Id3–5](<https://www.iliesi.cnr
 *Conditional inference*
 
 exhaust equality test · Diff mismatch of attributes · onlyModes purely modal distinction
+
+Used by [SPN-005](#spn-005)
 
 **Formal logic**
 
@@ -173,6 +183,8 @@ exhaust basis of distinction · discard exclusion of purely modal individuation 
 
 Uses [SPN-004](#spn-004)
 
+Used by [SPN-006](#spn-006)
+
 **Formal logic**
 
 ```text
@@ -202,6 +214,8 @@ Benedictus de Spinoza · Ethica · [Ip5 · Id4, Ip4](<https://www.iliesi.cnr.it/
 Key each attribute fixes an essence · profile equal essences share all attributes
 
 Uses [SPN-005](#spn-005)
+
+Used by [SPN-007](#spn-007) · [SPN-011](#spn-011) · [SPN-016](#spn-016) · [SPN-017](#spn-017)
 
 **Formal logic**
 
@@ -269,6 +283,8 @@ Benedictus de Spinoza · Ethica · [Ip6c, second proof · Ia4, Id3](<https://www
 
 Sub conceived through itself alone · causes causal relation · a4 conceptual condition
 
+Used by [SPN-009](#spn-009) · [SPN-015](#spn-015)
+
 **Formal logic**
 
 ```text
@@ -299,6 +315,8 @@ grounds self-causation or external production · entailsBeing essence involves e
 
 Uses [SPN-008](#spn-008)
 
+Used by [SPN-010](#spn-010) · [SPN-029](#spn-029) · [SPN-058](#spn-058)
+
 **Formal logic**
 
 ```text
@@ -327,6 +345,8 @@ Benedictus de Spinoza · Ethica · [Ip7 · Ia7, Ip11 dem. 1](<https://www.iliesi
 Necessary inconceivability of absence · a7 test for absence
 
 Uses [SPN-009](#spn-009)
+
+Used by [SPN-011](#spn-011) · [SPN-014](#spn-014) · [SPN-015](#spn-015) · [SPN-016](#spn-016) · [SPN-018](#spn-018) · [SPN-019](#spn-019) · [SPN-036](#spn-036)
 
 **Formal logic**
 
@@ -456,6 +476,8 @@ d6 God as substance · Necessary absence cannot be conceived
 
 Uses [SPN-010](#spn-010)
 
+Used by [SPN-016](#spn-016) · [SPN-017](#spn-017) · [SPN-022](#spn-022) · [SPN-027](#spn-027) · [SPN-048](#spn-048)
+
 **Formal logic**
 
 ```text
@@ -552,6 +574,8 @@ covers God has each substantial attribute · realize passage to actuality
 
 Uses [SPN-006](#spn-006) · [SPN-014](#spn-014)
 
+Used by [SPN-018](#spn-018) · [SPN-019](#spn-019) · [SPN-028](#spn-028) · [SPN-034](#spn-034) · [SPN-036](#spn-036) · [SPN-043](#spn-043) · [SPN-050](#spn-050)
+
 **Formal logic**
 
 ```text
@@ -581,6 +605,8 @@ Benedictus de Spinoza · Ethica · [Ip14 dem., second step](<https://www.iliesi.
 conceivable can be conceived · actual exists · Key cross-bearer interpretation
 
 Uses [SPN-010](#spn-010) · [SPN-017](#spn-017)
+
+Used by [SPN-019](#spn-019) · [SPN-046](#spn-046)
 
 **Formal logic**
 
@@ -612,6 +638,8 @@ division substance or mode · inOf inherence · through dependence in conception
 
 Uses [SPN-010](#spn-010) · [SPN-017](#spn-017) · [SPN-018](#spn-018)
 
+Used by [SPN-020](#spn-020) · [SPN-024](#spn-024) · [SPN-033](#spn-033) · [SPN-036](#spn-036) · [SPN-059](#spn-059)
+
 **Formal logic**
 
 ```text
@@ -642,6 +670,8 @@ actual existence · conceivable thinkability · inOf inherence · through concep
 
 Uses [SPN-019](#spn-019)
 
+Used by [SPN-027](#spn-027) · [SPN-028](#spn-028) · [SPN-044](#spn-044) · [SPN-098](#spn-098) · [SPN-108](#spn-108)
+
 **Formal logic**
 
 ```text
@@ -670,6 +700,8 @@ Benedictus de Spinoza · Ethica · [Ip5 · Ip11, Ip14–15](<https://www.iliesi.
 *Model witness*
 
 p1Sample two Boolean candidates · two switches a mode into a second substance · P1Base background assumptions
+
+Used by [SPN-022](#spn-022) · [SPN-023](#spn-023) · [SPN-024](#spn-024)
 
 **Formal logic**
 
@@ -763,6 +795,8 @@ p1Sample false a substance and a distinct mode · Key attribute criterion
 
 Uses [SPN-019](#spn-019) · [SPN-021](#spn-021)
 
+Used by [SPN-047](#spn-047)
+
 **Formal logic**
 
 ```text
@@ -792,6 +826,8 @@ Benedictus de Spinoza · Ethica · [Ip16, Ip16c1](<https://www.iliesi.cnr.it/spi
 *Conditional inference*
 
 field range of infinite intellect · covers property basis · follows necessary consequence · efficient causal reading
+
+Used by [SPN-027](#spn-027) · [SPN-028](#spn-028) · [SPN-035](#spn-035) · [SPN-037](#spn-037) · [SPN-044](#spn-044) · [SPN-048](#spn-048) · [SPN-050](#spn-050)
 
 **Formal logic**
 
@@ -884,6 +920,8 @@ causes efficient causation · inOf inherence · Sub substance
 
 Uses [SPN-017](#spn-017) · [SPN-020](#spn-020) · [SPN-025](#spn-025)
 
+Used by [SPN-034](#spn-034) · [SPN-042](#spn-042)
+
 **Formal logic**
 
 ```text
@@ -915,6 +953,8 @@ Benedictus de Spinoza · Ethica · [Ip19 · Id4, Id8, Ip7](<https://www.iliesi.c
 eternal existence by definition · timeless eternity as expressed by an attribute
 
 Uses [SPN-009](#spn-009)
+
+Used by [SPN-030](#spn-030)
 
 **Formal logic**
 
@@ -985,6 +1025,8 @@ Benedictus de Spinoza · Ethica · [Ip21 dem. · Id2](<https://www.iliesi.cnr.it
 *Conditional inference*
 
 source absolute nature of an attribute · result effect · bounded and ends limits in kind and duration
+
+Used by [SPN-032](#spn-032)
 
 **Formal logic**
 
@@ -1157,6 +1199,8 @@ express determinate expression · rule modes express a bearer's attribute
 
 Uses [SPN-010](#spn-010) · [SPN-017](#spn-017) · [SPN-019](#spn-019)
 
+Used by [SPN-043](#spn-043) · [SPN-050](#spn-050) · [SPN-053](#spn-053)
+
 **Formal logic**
 
 ```text
@@ -1189,6 +1233,8 @@ Benedictus de Spinoza · Ethica · [Ip26–27 · Ia3, Ip16, Ip25](<https://www.i
 assigned determination · positive actual ground · persistence causes held fixed · does operation in a case
 
 Uses [SPN-025](#spn-025)
+
+Used by [SPN-038](#spn-038) · [SPN-042](#spn-042)
 
 **Formal logic**
 
@@ -1252,6 +1298,8 @@ Benedictus de Spinoza · Ethica · [Ip28 dem. · Ip21–22](<https://www.iliesi.
 
 bare absolute attribute · mediated infinite modification · prior determining cause
 
+Used by [SPN-040](#spn-040) · [SPN-045](#spn-045)
+
 **Formal logic**
 
 ```text
@@ -1281,6 +1329,8 @@ Benedictus de Spinoza · Ethica · [Ip28 dem., iteration](<https://www.iliesi.cn
 depth n chain of n earlier determinations · finite determinate finite thing
 
 Uses [SPN-039](#spn-039)
+
+Used by [SPN-041](#spn-041)
 
 **Formal logic**
 
@@ -1541,6 +1591,8 @@ power domain of efficacy · acts efficient production · scope range of intellec
 
 Uses [SPN-014](#spn-014) · [SPN-025](#spn-025)
 
+Used by [SPN-049](#spn-049)
+
 **Formal logic**
 
 ```text
@@ -1694,6 +1746,8 @@ x a mode under consideration · a its determinate attribute · key identity crit
 
 Uses [SPN-036](#spn-036)
 
+Used by [SPN-054](#spn-054)
+
 **Formal logic**
 
 ```text
@@ -1761,6 +1815,8 @@ Benedictus de Spinoza · Ethica · [IIp6, demonstration with IIp5 and Ia4](<http
 *Conditional inference*
 
 M modes under a description · tag attribute · needs conceptual dependence · cause determination
+
+Used by [SPN-074](#spn-074)
 
 **Formal logic**
 
@@ -1853,6 +1909,8 @@ x a human candidate · Sub substantial being · entailsBeing existence implied b
 
 Uses [SPN-009](#spn-009)
 
+Used by [SPN-059](#spn-059)
+
 **Formal logic**
 
 ```text
@@ -1911,6 +1969,8 @@ Benedictus de Spinoza · Ethica · [IIp11, demonstration](<https://www.gutenberg
 *Conditional inference*
 
 obj object of the idea constituting this mind · N necessary human existence · infinite infinite object
+
+Used by [SPN-061](#spn-061)
 
 **Formal logic**
 
@@ -1987,6 +2047,8 @@ Benedictus de Spinoza · Ethica · [IIp16, demonstration with Ia4](<https://www.
 
 b affected body · x affecting body · j affection · involves involvement in its idea
 
+Used by [SPN-088](#spn-088)
+
 **Formal logic**
 
 ```text
@@ -2015,6 +2077,8 @@ Benedictus de Spinoza · Ethica · [IIp18, with IIp17c and IIp18s](<https://www.
 *Interpretive model*
 
 link earlier co-affection · cue present image · trace bodily disposition · recall represented again
+
+Used by [SPN-086](#spn-086)
 
 **Formal logic**
 
@@ -2046,6 +2110,8 @@ Benedictus de Spinoza · Ethica · [IIp23, positive argument using IIp22](<https
 *Conditional inference*
 
 aff bodily modification · perceived its idea · reflected idea of that idea · self self-awareness
+
+Used by [SPN-084](#spn-084)
 
 **Formal logic**
 
@@ -2079,6 +2145,8 @@ Benedictus de Spinoza · Ethica · [IIp34, with IIp11c and IIp32](<https://www.g
 
 A adequate in this mind · G adequate in God insofar as constituting this mind · T true
 
+Used by [SPN-069](#spn-069) · [SPN-070](#spn-070)
+
 **Formal logic**
 
 ```text
@@ -2104,6 +2172,8 @@ Benedictus de Spinoza · Ethica · [IIp35s, with IIp17s](<https://www.gutenberg.
 *Interpretive model*
 
 image appearance of nearness · corrected true distance learned · false and true earlier and later
+
+Used by [SPN-067](#spn-067)
 
 **Formal logic**
 
@@ -2164,6 +2234,8 @@ Benedictus de Spinoza · Ethica · [IIp40, with IIp38 and IIp40s1](<https://www.
 *Interpretive model*
 
 equalPart equally in part and whole · R consequence within this mind · P2Path n successive steps
+
+Used by [SPN-076](#spn-076)
 
 **Formal logic**
 
@@ -2229,6 +2301,8 @@ Benedictus de Spinoza · Ethica · [IIp43, demonstration via IIp34](<https://www
 A adequate · G adequate in God through this mind · T true · again idea of an idea
 
 Uses [SPN-065](#spn-065)
+
+Used by [SPN-089](#spn-089)
 
 **Formal logic**
 
@@ -2321,6 +2395,8 @@ Benedictus de Spinoza · Ethica · [IIIp1, with IIId1–2 and Ip36](<https://www
 
 A adequate idea · follows effect · whole mind as adequate cause · part mind as partial cause
 
+Used by [SPN-076](#spn-076)
+
 **Formal logic**
 
 ```text
@@ -2387,6 +2463,8 @@ Benedictus de Spinoza · Ethica · [IIIp3, with IIIp1](<https://www.gutenberg.or
 *Conditional inference*
 
 A adequate · I inadequate · Act active · Pass passive · split exhaustive alternatives in one respect
+
+Used by [SPN-096](#spn-096) · [SPN-105](#spn-105)
 
 **Formal logic**
 
@@ -2458,6 +2536,8 @@ Benedictus de Spinoza · Ethica · [IIIp4, demonstration](<https://www.gutenberg
 
 E affirmation of this essence · inside internal ground · kills destructive cause
 
+Used by [SPN-078](#spn-078) · [SPN-082](#spn-082) · [SPN-083](#spn-083)
+
 **Formal logic**
 
 ```text
@@ -2488,6 +2568,8 @@ Benedictus de Spinoza · Ethica · [IIIp5, with IIIp4](<https://www.gutenberg.or
 together capable of coexisting in one subject in this respect · inside internal · kills destructive
 
 Uses [SPN-077](#spn-077)
+
+Used by [SPN-079](#spn-079)
 
 **Formal logic**
 
@@ -2520,6 +2602,8 @@ Benedictus de Spinoza · Ethica · [IIIp6, with IIIp4–5 and Ip25c, Ip34](<http
 power determinate expression of power · kills threat to existence · resists opposition within its power
 
 Uses [SPN-078](#spn-078)
+
+Used by [SPN-081](#spn-081)
 
 **Formal logic**
 
@@ -2587,6 +2671,8 @@ gives profile of consequences · effort striving · essence actual essence · pr
 
 Uses [SPN-079](#spn-079)
 
+Used by [SPN-084](#spn-084)
+
 **Formal logic**
 
 ```text
@@ -2627,6 +2713,8 @@ Benedictus de Spinoza · Ethica · [IIIp8, with IIIp4](<https://www.gutenberg.or
 deadline intrinsic endpoint · expiry destruction from an internal cause · Nat candidate time labels
 
 Uses [SPN-077](#spn-077)
+
+Used by [SPN-083](#spn-083)
 
 **Formal logic**
 
@@ -2771,6 +2859,8 @@ Benedictus de Spinoza · Ethica · [IIIp14, with IIp18](<https://www.gutenberg.o
 link earlier pairing · trace bodily disposition · recall representation · affect renewed affect
 
 Uses [SPN-063](#spn-063)
+
+Used by [SPN-087](#spn-087)
 
 **Formal logic**
 
@@ -2972,6 +3062,8 @@ Benedictus de Spinoza · Ethica · [IVp7 and corollary, IIp12, IIIp5](<https://w
 
 body bodily correlate · S and T bodily opposition and superiority · C checks · O and R corresponding affective relations
 
+Used by [SPN-093](#spn-093)
+
 **Formal logic**
 
 ```text
@@ -3110,6 +3202,8 @@ m one determination considered in a single respect · d8 virtue as exercise of o
 
 Uses [SPN-075](#spn-075)
 
+Used by [SPN-097](#spn-097) · [SPN-124](#spn-124)
+
 **Formal logic**
 
 ```text
@@ -3138,6 +3232,8 @@ Benedictus de Spinoza · Ethica · [IVp24, IVp22c, IIIp3](<https://www.gutenberg
 m determination · reason guidance by understanding · interest pursuit of one's own utility
 
 Uses [SPN-096](#spn-096)
+
+Used by [SPN-101](#spn-101) · [SPN-103](#spn-103)
 
 **Formal logic**
 
@@ -3169,6 +3265,8 @@ Benedictus de Spinoza · Ethica · [IVp28, IVp26–27, Ip15](<https://www.gutenb
 m first-part language · key attribute criterion · below compares cognitive value · rank carries dependence to value
 
 Uses [SPN-020](#spn-020)
+
+Used by [SPN-099](#spn-099) · [SPN-114](#spn-114)
 
 **Formal logic**
 
@@ -3271,6 +3369,8 @@ Benedictus de Spinoza · Ethica · [IVp37, IVp35c1 and IVp26](<https://www.guten
 H persons · useful benefit of another's rational life · seekReason and seekUnderstanding what one seeks for that person
 
 Uses [SPN-097](#spn-097)
+
+Used by [SPN-103](#spn-103) · [SPN-123](#spn-123)
 
 **Formal logic**
 
@@ -3406,6 +3506,8 @@ m determination · clear clear and distinct idea of this affect · identify same
 
 Uses [SPN-075](#spn-075)
 
+Used by [SPN-106](#spn-106)
+
 **Formal logic**
 
 ```text
@@ -3498,6 +3600,8 @@ image bodily image · access conceivability · canRefer possible cognitive refer
 
 Uses [SPN-020](#spn-020)
 
+Used by [SPN-109](#spn-109)
+
 **Formal logic**
 
 ```text
@@ -3567,6 +3671,8 @@ Benedictus de Spinoza · Ethica · [Vp17c, Ip20c2 and III Definitions of the Aff
 
 rise and fall change in perfection · joy and pain transitional affects · ordinaryLove and ordinaryHate their corresponding attitudes
 
+Used by [SPN-119](#spn-119)
+
 **Formal logic**
 
 ```text
@@ -3598,6 +3704,8 @@ Benedictus de Spinoza · Ethica · [Vp21, IIp17s and IIp18s](<https://www.gutenb
 
 T times · images actual imagination · remembers expressed by recalls · body endurance at a time
 
+Used by [SPN-113](#spn-113)
+
 **Formal logic**
 
 ```text
@@ -3626,6 +3734,8 @@ Benedictus de Spinoza · Ethica · [Vp23, Vp22 and IIp13](<https://www.gutenberg
 *Conditional inference*
 
 I ideas · expresses expresses bodily essence · necessary conceived through eternal necessity · inMind pertains to mental essence
+
+Used by [SPN-113](#spn-113)
 
 **Formal logic**
 
@@ -3698,6 +3808,8 @@ p path from dependence to a ranking of cognitive ends · third intuitive knowled
 
 Uses [SPN-098](#spn-098)
 
+Used by [SPN-115](#spn-115)
+
 **Formal logic**
 
 ```text
@@ -3727,6 +3839,8 @@ Benedictus de Spinoza · Ethica · [Vp27, Vp25 and III Definitions of the Affect
 p.peak pleasure at attaining a highest end · p.aware idea of one's own power
 
 Uses [SPN-114](#spn-114)
+
+Used by [SPN-117](#spn-117)
 
 **Formal logic**
 
@@ -3787,6 +3901,8 @@ Benedictus de Spinoza · Ethica · [Vp32 and corollary, Vp27 and Vp30](<https://
 p.aware self-awareness · p.reflect reference to God as eternal cause · p.intellectual intellectual love
 
 Uses [SPN-115](#spn-115)
+
+Used by [SPN-118](#spn-118) · [SPN-120](#spn-120) · [SPN-124](#spn-124)
 
 **Formal logic**
 
@@ -4024,6 +4140,8 @@ a motive of this very exercise · blessed blessedness · identity link to intell
 
 Uses [SPN-096](#spn-096) · [SPN-117](#spn-117)
 
+Used by [SPN-125](#spn-125)
+
 **Formal logic**
 
 ```text
@@ -4056,6 +4174,8 @@ Benedictus de Spinoza · Ethica · [Vp42, Vp3c, Vp32 and Vp38](<https://www.gute
 understands actual understanding · canRestrain capacity to moderate the appetites · capacity bridge from understanding
 
 Uses [SPN-124](#spn-124)
+
+Used by [SPN-128](#spn-128)
 
 **Formal logic**
 
@@ -4091,6 +4211,8 @@ Benedictus de Spinoza · Ethica · [Vp42, second step of the proof](<https://www
 
 D explanatory terms · grounds explanatory priority · joy delight in blessedness · restraint power to control appetite
 
+Used by [SPN-133](#spn-133) · [SPN-134](#spn-134)
+
 **Formal logic**
 
 ```text
@@ -4107,4 +4229,289 @@ theorem p5direction {D : Type} (grounds : D → D → Prop)
     (strict : ∀ x, ¬ grounds x x) (joy insight restraint : D)
     (understanding : grounds joy insight) (power : grounds insight restraint) :
     grounds joy restraint ∧ ¬ grounds restraint joy
+```
+
+## SPN-127
+
+**Which affect comes under greater control?**
+
+Benedictus de Spinoza · Ethica · [Vp3c in the proof of Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=An%20emotion%20therefore%20becomes%20more%20under%20our%20control%2C%20and%20the%20mind%20is%20less%20passive%20in%20respect%20to%20it>)
+
+[Proposition schema · Vp3](../ETHICA.md#vp3)
+
+> III.
+
+*Interpretive model*
+
+u v cases compared · f affect · target appetites at issue · know power suffer ordinal ranks of clarity, control and passivity
+
+Used by [SPN-128](#spn-128)
+
+**Formal logic**
+
+```text
+∀ (S F : 𝒰) (know power suffer : S ⟶ F ⟶ ℕ), (∀ x y f, know x f < know y f ⟶ power x
+f < power y f ∧ suffer y f < suffer x f) ⟶ ∀ (target : F ⟶ Prop) (u v : S), (∀ f,
+target f ∨ know v f ≤ know u f) ⟶ (∃ f, know u f < know v f) ⟶ ∃ f, target f ∧ power
+u f < power v f ∧ suffer v f < suffer u f
+```
+
+[Lean 4 · p5localPower](../../corpus/chapters/Spinoza.lean#L1323)
+
+```lean
+theorem p5localPower {S F : Type} (know power suffer : S → F → Nat)
+    (clarity : ∀ x y f, know x f < know y f →
+      power x f < power y f ∧ suffer y f < suffer x f)
+    (target : F → Prop) (u v : S)
+    (elsewhere : ∀ f, target f ∨ know v f ≤ know u f)
+    (gain : ∃ f, know u f < know v f) :
+    ∃ f, target f ∧ power u f < power v f ∧ suffer v f < suffer u f
+```
+
+## SPN-128
+
+**Blessedness and a gain in power over a particular appetite**
+
+Benedictus de Spinoza · Ethica · [Vp42, second step of the proof, Vp32 and Vp3c](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+
+[Proposition schema · Vp42](../ETHICA.md#vp42)
+
+> XLII.
+
+*Conditional inference*
+
+p third-kind cognition and intellectual love · a determination · target libidines · u v comparison cases · know power suffer ranks of clarity, control and passivity
+
+Uses [SPN-125](#spn-125) · [SPN-127](#spn-127)
+
+**Formal logic**
+
+```text
+∀ (X A E S F : 𝒰) (m : P1Lang X A E) (p : P5Path m) (a : P4Motive) (blessed : Prop),
+(blessed ↔ p.intellectual) ⟶ (p.intellectual ⟶ p.third) ⟶ (p.third ⟶ a.adequate) ⟶ ∀
+(know power suffer : S ⟶ F ⟶ ℕ), (∀ x y f, know x f < know y f ⟶ power x f < power y
+f ∧ suffer y f < suffer x f) ⟶ ∀ (target : F ⟶ Prop) (u v : S), (∀ f, target f ∨
+know v f ≤ know u f) ⟶ (p.third ⟶ ∃ f, know u f < know v f) ⟶ blessed ⟶ a.virtue ∧ ∃
+f, target f ∧ power u f < power v f ∧ suffer v f < suffer u f
+```
+
+[Lean 4 · p5measured](../../corpus/chapters/Spinoza.lean#L1336)
+
+```lean
+theorem p5measured {X A E S F : Type} {m : P1Lang X A E} (p : P5Path m)
+    (a : P4Motive) (blessed : Prop) (identity : blessed ↔ p.intellectual)
+    (throughThird : p.intellectual → p.third) (active : p.third → a.adequate)
+    (know power suffer : S → F → Nat)
+    (clarity : ∀ x y f, know x f < know y f →
+      power x f < power y f ∧ suffer y f < suffer x f)
+    (target : F → Prop) (u v : S)
+    (elsewhere : ∀ f, target f ∨ know v f ≤ know u f)
+    (gain : p.third → ∃ f, know u f < know v f) :
+    blessed → a.virtue ∧ ∃ f, target f ∧ power u f < power v f ∧ suffer v f < suffer u f
+```
+
+## SPN-129
+
+**A gain in understanding outside the relevant class**
+
+Benedictus de Spinoza · Ethica · [Vp42, Vp3c and Vp38](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+
+[Proposition schema · Vp42](../ETHICA.md#vp42)
+
+> XLII.
+
+*Countermodel*
+
+first index comparison case · second index affect · target chosen class · know power suffer ranks of clarity, control and passivity
+
+**Formal logic**
+
+```text
+∃ know power suffer : 𝔹 ⟶ 𝔹 ⟶ ℕ, ∃ target : 𝔹 ⟶ Prop, (∀ x y f, know x f < know y f
+⟶ power x f < power y f ∧ suffer y f < suffer x f) ∧ (∀ f, know false f ≤ know true
+f) ∧ (∃ f, know false f < know true f) ∧ (∃ f, target f) ∧ ¬ (∃ f, target f ∧ power
+false f < power true f)
+```
+
+[Lean 4 · p5scopeGap](../../corpus/chapters/Spinoza.lean#L1349)
+
+```lean
+theorem p5scopeGap :
+    ∃ know power suffer : Bool → Bool → Nat, ∃ target : Bool → Prop,
+      (∀ x y f, know x f < know y f →
+        power x f < power y f ∧ suffer y f < suffer x f) ∧
+      (∀ f, know false f ≤ know true f) ∧
+      (∃ f, know false f < know true f) ∧
+      (∃ f, target f) ∧ ¬ (∃ f, target f ∧ power false f < power true f)
+```
+
+## SPN-130
+
+**What a finite checking force can overcome**
+
+Benedictus de Spinoza · Ethica · [IVp7, IVp3 and the scope of Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20VII.%20An%20emotion%20can%20only%20be%20controlled%20or%20destroyed%20by%20another%20emotion>)
+
+[Proposition schema · IVp7](../ETHICA.md#ivp7)
+
+> VII.
+
+*Interpretive model*
+
+s case · f opposing affect · power strength available to check f · force strength of f · checks successful restraint
+
+Used by [SPN-131](#spn-131)
+
+**Formal logic**
+
+```text
+∀ (S F : 𝒰) (power : S ⟶ ℕ) (force : F ⟶ ℕ) (checks : S ⟶ F ⟶ Prop), (∀ s f, checks
+s f ⟶ force f < power s) ⟶ (∀ n, ∃ f, n ≤ force f) ⟶ (∀ s, ∃ f, ¬ checks s f) ∧ ¬ (∃
+s, ∀ f, checks s f)
+```
+
+[Lean 4 · p5finitePower](../../corpus/chapters/Spinoza.lean#L1368)
+
+```lean
+theorem p5finitePower {S F : Type} (power : S → Nat) (force : F → Nat)
+    (checks : S → F → Prop)
+    (necessary : ∀ s f, checks s f → force f < power s)
+    (unbounded : ∀ n, ∃ f, n ≤ force f) :
+    (∀ s, ∃ f, ¬ checks s f) ∧ ¬ (∃ s, ∀ f, checks s f)
+```
+
+## SPN-131
+
+**A wider range of successful restraint without universal mastery**
+
+Benedictus de Spinoza · Ethica · [Vp42 read with IVp7 and IVp15](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+
+[Proposition schema · Vp42](../ETHICA.md#vp42)
+
+> XLII.
+
+*Countermodel*
+
+s available strength · f opposing strength · checks s f successful restraint in that comparison
+
+Uses [SPN-130](#spn-130)
+
+**Formal logic**
+
+```text
+∃ checks : ℕ ⟶ ℕ ⟶ Prop, (∀ s f, checks s f ⟶ f < s) ∧ (∀ s f, checks s f ⟶ checks
+(s + 1) f) ∧ (∀ s, ∃ f, checks (s + 1) f ∧ ¬ checks s f) ∧ (∀ f, ∃ s, checks s f) ∧
+¬ (∃ s, ∀ f, checks s f)
+```
+
+[Lean 4 · p5exerciseGap](../../corpus/chapters/Spinoza.lean#L1384)
+
+```lean
+theorem p5exerciseGap :
+    ∃ checks : Nat → Nat → Prop,
+      (∀ s f, checks s f → f < s) ∧
+      (∀ s f, checks s f → checks (s + 1) f) ∧
+      (∀ s, ∃ f, checks (s + 1) f ∧ ¬ checks s f) ∧
+      (∀ f, ∃ s, checks s f) ∧ ¬ (∃ s, ∀ f, checks s f)
+```
+
+## SPN-132
+
+**Can public abstention identify self-command?**
+
+Benedictus de Spinoza · Ethica · [III Definitions of the Affects 48, explanation, IIIp56s and Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=XLVIII.%20Lust%20is%20desire%20and%20love%20in%20the%20matter%20of%20sexual%20intercourse.>)
+
+> XLVIII.
+
+*Countermodel*
+
+x subject · secret prospect of secrecy · abstains observed conduct · governs self-command · judge classification from public conduct
+
+**Formal logic**
+
+```text
+∃ abstains : 𝔹 ⟶ 𝔹 ⟶ 𝔹, ∃ governs : 𝔹 ⟶ Prop, (∀ x, governs x ⟶ ∀ secret, abstains x
+secret = true) ∧ (∀ x, abstains x false = true) ∧ (∃ x, abstains x true = false) ∧ ¬
+(∃ judge : 𝔹 ⟶ Prop, ∀ x, judge (abstains x false) ↔ governs x)
+```
+
+[Lean 4 · p5abstention](../../corpus/chapters/Spinoza.lean#L1398)
+
+```lean
+theorem p5abstention :
+    ∃ abstains : Bool → Bool → Bool, ∃ governs : Bool → Prop,
+      (∀ x, governs x → ∀ secret, abstains x secret = true) ∧
+      (∀ x, abstains x false = true) ∧ (∃ x, abstains x true = false) ∧
+      ¬ (∃ judge : Bool → Prop, ∀ x, judge (abstains x false) ↔ governs x)
+```
+
+## SPN-133
+
+**The exercise of a power and the order of explanation**
+
+Benedictus de Spinoza · Ethica · [Vp42, proposition and conclusion of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+
+[Proposition schema · Vp42](../ETHICA.md#vp42)
+
+> XLII.
+
+*Conditional inference*
+
+grounds explanatory priority · joy enjoyment of blessedness · insight understanding · power capacity to restrain · act its exercise
+
+Uses [SPN-126](#spn-126)
+
+**Formal logic**
+
+```text
+∀ (D : 𝒰) (grounds : D ⟶ D ⟶ Prop), (∀ x y z, grounds x y ⟶ grounds y z ⟶ grounds x
+z) ⟶ (∀ x, ¬ grounds x x) ⟶ ∀ (joy insight power act : D), (grounds joy insight) ⟶
+(grounds insight power) ⟶ (grounds power act) ⟶ grounds joy power ∧ ¬ grounds power
+joy ∧ ¬ grounds act joy
+```
+
+[Lean 4 · p5priorityOfJoy](../../corpus/chapters/Spinoza.lean#L1413)
+
+```lean
+theorem p5priorityOfJoy {D : Type} (grounds : D → D → Prop)
+    (compose : ∀ x y z, grounds x y → grounds y z → grounds x z)
+    (strict : ∀ x, ¬ grounds x x) (joy insight power act : D)
+    (understanding : grounds joy insight) (source : grounds insight power)
+    (exercise : grounds power act) :
+    grounds joy power ∧ ¬ grounds power joy ∧ ¬ grounds act joy
+```
+
+## SPN-134
+
+**Why the act must be related to the power in question**
+
+Benedictus de Spinoza · Ethica · [Vp42, final inference of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+
+[Proposition schema · Vp42](../ETHICA.md#vp42)
+
+> XLII.
+
+*Countermodel*
+
+grounds order of explanation · joy enjoyment of blessedness · insight understanding · power capacity · act a distinct act of restraint
+
+Uses [SPN-126](#spn-126)
+
+**Formal logic**
+
+```text
+∃ grounds : ℕ ⟶ ℕ ⟶ Prop, (∀ x y z, grounds x y ⟶ grounds y z ⟶ grounds x z) ∧ (∀ x,
+¬ grounds x x) ∧ ∃ joy insight power act, grounds joy insight ∧ grounds insight
+power ∧ grounds joy power ∧ ¬ grounds power joy ∧ grounds act joy ∧ ¬ grounds power
+act
+```
+
+[Lean 4 · p5actGap](../../corpus/chapters/Spinoza.lean#L1423)
+
+```lean
+theorem p5actGap :
+    ∃ grounds : Nat → Nat → Prop,
+      (∀ x y z, grounds x y → grounds y z → grounds x z) ∧
+      (∀ x, ¬ grounds x x) ∧
+      ∃ joy insight power act, grounds joy insight ∧ grounds insight power ∧
+        grounds joy power ∧ ¬ grounds power joy ∧ grounds act joy ∧ ¬ grounds power act
 ```

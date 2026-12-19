@@ -1315,3 +1315,120 @@ theorem p5direction {D : Type} (grounds : D → D → Prop)
   exact ⟨g, fun rev => strict joy (compose joy restraint joy g rev)⟩
 
 end Roundtrip.Spinoza
+
+namespace Roundtrip.Spinoza
+
+-- Vp3c compares our knowledge of a particular affect. The indices are
+-- comparison cases, and the ranks encode order alone.
+theorem p5localPower {S F : Type} (know power suffer : S → F → Nat)
+    (clarity : ∀ x y f, know x f < know y f →
+      power x f < power y f ∧ suffer y f < suffer x f)
+    (target : F → Prop) (u v : S)
+    (elsewhere : ∀ f, target f ∨ know v f ≤ know u f)
+    (gain : ∃ f, know u f < know v f) :
+    ∃ f, target f ∧ power u f < power v f ∧ suffer v f < suffer u f := by
+  obtain ⟨f, k⟩ := gain
+  have hf : target f := (elsewhere f).resolve_right (Nat.not_le.mpr k)
+  exact ⟨f, hf, clarity u v f k⟩
+
+-- A controlled comparison for Vp42. Excluding gains elsewhere is a
+-- sufficient condition for relevance, stronger than the text requires.
+theorem p5measured {X A E S F : Type} {m : P1Lang X A E} (p : P5Path m)
+    (a : P4Motive) (blessed : Prop) (identity : blessed ↔ p.intellectual)
+    (throughThird : p.intellectual → p.third) (active : p.third → a.adequate)
+    (know power suffer : S → F → Nat)
+    (clarity : ∀ x y f, know x f < know y f →
+      power x f < power y f ∧ suffer y f < suffer x f)
+    (target : F → Prop) (u v : S)
+    (elsewhere : ∀ f, target f ∨ know v f ≤ know u f)
+    (gain : p.third → ∃ f, know u f < know v f) :
+    blessed → a.virtue ∧ ∃ f, target f ∧ power u f < power v f ∧ suffer v f < suffer u f :=
+  p5control p a blessed identity throughThird active _ _ gain
+    (p5localPower know power suffer clarity target u v elsewhere)
+
+theorem p5scopeGap :
+    ∃ know power suffer : Bool → Bool → Nat, ∃ target : Bool → Prop,
+      (∀ x y f, know x f < know y f →
+        power x f < power y f ∧ suffer y f < suffer x f) ∧
+      (∀ f, know false f ≤ know true f) ∧
+      (∃ f, know false f < know true f) ∧
+      (∃ f, target f) ∧ ¬ (∃ f, target f ∧ power false f < power true f) := by
+  let k : Bool → Bool → Nat := fun s f => if s && !f then 1 else 0
+  refine ⟨k, k, fun s f => 1 - k s f, fun f => f = true, ?_, ?_, ⟨false, ?_⟩,
+    ⟨true, rfl⟩, ?_⟩
+  · intro x y f
+    cases x <;> cases y <;> cases f <;> simp [k]
+  · intro f
+    cases f <;> simp [k]
+  · simp [k]
+  · rintro ⟨f, rfl, h⟩
+    exact Nat.lt_irrefl 0 h
+
+-- IVp7 supplies only a necessary condition on actual checks.
+theorem p5finitePower {S F : Type} (power : S → Nat) (force : F → Nat)
+    (checks : S → F → Prop)
+    (necessary : ∀ s f, checks s f → force f < power s)
+    (unbounded : ∀ n, ∃ f, n ≤ force f) :
+    (∀ s, ∃ f, ¬ checks s f) ∧ ¬ (∃ s, ∀ f, checks s f) := by
+  have limit : ∀ s, ∃ f, ¬ checks s f := by
+    intro s
+    obtain ⟨f, hf⟩ := unbounded (power s)
+    exact ⟨f, fun h => Nat.not_lt.mpr hf (necessary s f h)⟩
+  refine ⟨limit, ?_⟩
+  rintro ⟨s, h⟩
+  obtain ⟨f, hf⟩ := limit s
+  exact hf (h f)
+
+-- In this example every demand can be met at some level. Each increase
+-- checks something new, yet no single level checks everything.
+theorem p5exerciseGap :
+    ∃ checks : Nat → Nat → Prop,
+      (∀ s f, checks s f → f < s) ∧
+      (∀ s f, checks s f → checks (s + 1) f) ∧
+      (∀ s, ∃ f, checks (s + 1) f ∧ ¬ checks s f) ∧
+      (∀ f, ∃ s, checks s f) ∧ ¬ (∃ s, ∀ f, checks s f) := by
+  refine ⟨fun s f => f < s, fun _ _ h => h, fun _ _ h => Nat.lt_succ_of_lt h,
+    fun s => ⟨s, Nat.lt_succ_self s, Nat.lt_irrefl s⟩,
+    fun f => ⟨f + 1, Nat.lt_succ_self f⟩, ?_⟩
+  exact (p5finitePower (fun n => n) (fun n => n) (fun s f => f < s)
+    (fun _ _ h => h) (fun n => ⟨n, Nat.le_refl n⟩)).2
+
+-- The explanation of III, Definition of the Affects 48 varies the prospect
+-- of secrecy. The two subjects agree in public and diverge in private.
+theorem p5abstention :
+    ∃ abstains : Bool → Bool → Bool, ∃ governs : Bool → Prop,
+      (∀ x, governs x → ∀ secret, abstains x secret = true) ∧
+      (∀ x, abstains x false = true) ∧ (∃ x, abstains x true = false) ∧
+      ¬ (∃ judge : Bool → Prop, ∀ x, judge (abstains x false) ↔ governs x) := by
+  refine ⟨fun x secret => !secret || x, fun x => x = true,
+    ?_, fun _ => rfl, ⟨false, rfl⟩, ?_⟩
+  · intro x h secret
+    cases h
+    cases secret <;> rfl
+  · rintro ⟨judge, hj⟩
+    exact Bool.false_ne_true ((hj false).mp ((hj true).mpr rfl))
+
+-- The positive clause concerns a power. The rejected explanation names
+-- an exercise of restraint. Identifying the power exercised is a further step.
+theorem p5priorityOfJoy {D : Type} (grounds : D → D → Prop)
+    (compose : ∀ x y z, grounds x y → grounds y z → grounds x z)
+    (strict : ∀ x, ¬ grounds x x) (joy insight power act : D)
+    (understanding : grounds joy insight) (source : grounds insight power)
+    (exercise : grounds power act) :
+    grounds joy power ∧ ¬ grounds power joy ∧ ¬ grounds act joy := by
+  obtain ⟨forward, reverse⟩ := p5direction grounds compose strict joy insight power
+    understanding source
+  exact ⟨forward, reverse, fun h => reverse (compose power act joy exercise h)⟩
+
+theorem p5actGap :
+    ∃ grounds : Nat → Nat → Prop,
+      (∀ x y z, grounds x y → grounds y z → grounds x z) ∧
+      (∀ x, ¬ grounds x x) ∧
+      ∃ joy insight power act, grounds joy insight ∧ grounds insight power ∧
+        grounds joy power ∧ ¬ grounds power joy ∧ grounds act joy ∧ ¬ grounds power act := by
+  obtain ⟨forward, reverse⟩ := p5direction (fun x y : Nat => x < y)
+    (fun _ _ _ => Nat.lt_trans) Nat.lt_irrefl 1 2 3 (by decide) (by decide)
+  exact ⟨fun x y => x < y, fun _ _ _ => Nat.lt_trans, Nat.lt_irrefl, 1, 2, 3, 0,
+    by decide, by decide, forward, reverse, by decide, by decide⟩
+
+end Roundtrip.Spinoza

@@ -6,7 +6,7 @@ ROOT = HERE.parents[1]
 SERIES = {"Leibniz":"LBN","Hume":"HUM","Husserl":"HUS",
           "Spinoza":"SPN","Descartes":"DSC","Marx":"MRX","Aristotle":"ARI"}
 COUNTS = {"Leibniz":23, "Hume":23, "Husserl":23,
-          "Spinoza":126, "Descartes":36, "Marx":42, "Aristotle":42}
+          "Spinoza":134, "Descartes":44, "Marx":49, "Aristotle":50}
 
 def lean_expr(formula):
     """Decode this edition's typed notation. No proof search or rewriting."""

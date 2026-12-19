@@ -12,7 +12,9 @@
 
 [DSC-025](#dsc-025) · [DSC-026](#dsc-026) · [DSC-027](#dsc-027) · [DSC-028](#dsc-028) · [DSC-029](#dsc-029) · [DSC-030](#dsc-030) · [DSC-031](#dsc-031) · [DSC-032](#dsc-032)
 
-[DSC-033](#dsc-033) · [DSC-034](#dsc-034) · [DSC-035](#dsc-035) · [DSC-036](#dsc-036)
+[DSC-033](#dsc-033) · [DSC-034](#dsc-034) · [DSC-035](#dsc-035) · [DSC-036](#dsc-036) · [DSC-037](#dsc-037) · [DSC-038](#dsc-038) · [DSC-039](#dsc-039) · [DSC-040](#dsc-040)
+
+[DSC-041](#dsc-041) · [DSC-042](#dsc-042) · [DSC-043](#dsc-043) · [DSC-044](#dsc-044)
 
 ## DSC-001
 
@@ -25,6 +27,8 @@ René Descartes · Discours de la méthode · [II, rules 2–3 (Cousin, 1824, I)
 *Interpretive model*
 
 Q problems · part selected subproblems · rank assigned order · solved solution obtained
+
+Used by [DSC-002](#dsc-002)
 
 **Formal logic**
 
@@ -85,6 +89,8 @@ René Descartes · Discours de la méthode · [II, rule 1 (Cousin, 1824, I) · M
 
 J candidate judgments · accept assent · evident sufficient evidence · doubt ground for doubt
 
+Used by [DSC-004](#dsc-004) · [DSC-020](#dsc-020)
+
 **Formal logic**
 
 ```text
@@ -142,6 +148,8 @@ René Descartes · Meditationes de prima philosophia · [Meditatio I, 1641 p. 10
 *Interpretive model*
 
 W occasions · S present appearances · seen sensory record · waking awake · test decision from the record
+
+Used by [DSC-006](#dsc-006) · [DSC-032](#dsc-032) · [DSC-033](#dsc-033)
 
 **Formal logic**
 
@@ -202,6 +210,8 @@ René Descartes · Principia philosophiae · [I §7 · Med. II, 1641 p. 18](<htt
 *Reconstruction*
 
 A acts · T occasions · mine attributed to me · thought episode of thinking · present I exist at that time
+
+Used by [DSC-008](#dsc-008) · [DSC-009](#dsc-009) · [DSC-012](#dsc-012)
 
 **Formal logic**
 
@@ -414,6 +424,8 @@ René Descartes · Meditationes de prima philosophia · [Meditatio III, 1641 pp.
 
 C candidate causes · P perfections · represents objective content · has formal or eminent possession · Adequate source covers content
 
+Used by [DSC-015](#dsc-015)
+
 **Formal logic**
 
 ```text
@@ -442,6 +454,8 @@ René Descartes · Meditationes de prima philosophia · [Meditatio III, 1641 pp.
 original source of the idea · actual existing cause · allP full representation · finite lack in the ego
 
 Uses [DSC-014](#dsc-014)
+
+Used by [DSC-017](#dsc-017)
 
 **Formal logic**
 
@@ -499,6 +513,8 @@ defect deception entails a missing perfection · Veracious an actual perfect non
 
 Uses [DSC-015](#dsc-015)
 
+Used by [DSC-020](#dsc-020) · [DSC-030](#dsc-030) · [DSC-040](#dsc-040)
+
 **Formal logic**
 
 ```text
@@ -528,6 +544,8 @@ René Descartes · Principia philosophiae · [I §30 · Med. IV, 1641 p. 74](<ht
 
 Judgment signed contents · Illuminated clear and distinct · Guarantee truth of these contents · link attribution of any failure under clear and distinct perception
 
+Used by [DSC-020](#dsc-020) · [DSC-026](#dsc-026) · [DSC-044](#dsc-044)
+
 **Formal logic**
 
 ```text
@@ -556,6 +574,8 @@ René Descartes · Meditationes de prima philosophia · [Meditatio IV, 1641 pp. 
 *Conditional inference*
 
 assent accepting a signed claim · right its truth · hold restraint where illumination fails
+
+Used by [DSC-020](#dsc-020)
 
 **Formal logic**
 
@@ -762,6 +782,8 @@ recalls remembering prior evidence · accurate fidelity of recollection · Illum
 
 Uses [DSC-018](#dsc-018)
 
+Used by [DSC-041](#dsc-041)
+
 **Formal logic**
 
 ```text
@@ -851,6 +873,8 @@ René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 
 *Conditional inference*
 
 makes produces the sensory idea · aware prior intellection · joint cooperation · receiving active source required
+
+Used by [DSC-030](#dsc-030)
 
 **Formal logic**
 
@@ -1045,6 +1069,8 @@ René Descartes · Principia philosophiae · [II §37](<https://la.wikisource.or
 
 S states · state sampled state of one simple body · impact external intervention · law one-step persistence
 
+Used by [DSC-036](#dsc-036)
+
 **Formal logic**
 
 ```text
@@ -1087,4 +1113,261 @@ state t) ⟶ ∀ (n : ℕ), (state n ≠ state 0) ⟶ ∃ t, t < n ∧ impact t
 theorem interruptedFlight {S : Type} (state : Nat → S) (impact : Nat → Prop)
     (law : ∀ t, ¬ impact t → state (t+1) = state t) (n : Nat)
     (change : state n ≠ state 0) : ∃ t, t < n ∧ impact t
+```
+
+## DSC-037
+
+**Which inputs can support the first proof of divine veracity?**
+
+René Descartes · Principia philosophiae · [I §§13, 17–18, 29–30 · Med. III, 1641 pp. 34–35, 52 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=authorem%20originis>)
+
+> authorem originis
+
+*Interpretive model*
+
+Ground inputs of nonDeception · free independent warrant · memory recalled input · Licensed finite derivation by direct warrant or the disputed rule
+
+Used by [DSC-038](#dsc-038) · [DSC-039](#dsc-039) · [DSC-040](#dsc-040)
+
+**Formal logic**
+
+```text
+∀ (free memory : Ground ⟶ Prop) (p : Ground), (Licensed free memory p ↔ free p)
+```
+
+[Lean 4 · independentInput](../../corpus/chapters/Descartes.lean#L385)
+
+```lean
+theorem independentInput (free memory : Ground → Prop) (p : Ground) :
+    Licensed free memory p ↔ free p
+```
+
+## DSC-038
+
+**Attention to each premise at a different time**
+
+René Descartes · Principia philosophiae · [I §13 · Med. III, 1641 p. 52 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=semper%20ad>)
+
+> semper ad
+
+*Countermodel*
+
+focus false causal adequacy alone · focus true remaining inputs · Licensed finite support
+
+Uses [DSC-037](#dsc-037)
+
+**Formal logic**
+
+```text
+(∀ p, ∃ t, focus t p) ∧ (∃ p, focus true p) ∧ ¬ ∃ t, ∀ p, Licensed (focus t) (focus
+false) p
+```
+
+[Lean 4 · dividedAttention](../../corpus/chapters/Descartes.lean#L401)
+
+```lean
+theorem dividedAttention :
+    (∀ p, ∃ t, focus t p) ∧ (∃ p, focus true p) ∧
+    ¬ ∃ t, ∀ p, Licensed (focus t) (focus false) p
+```
+
+## DSC-039
+
+**The one independent retention needed in the second phase**
+
+René Descartes · Principia philosophiae · [I §13 · Med. III, 1641 p. 52 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=praemissas>)
+
+> praemissas
+
+*Bridge test*
+
+kept retained on independent grounds · adequacy causal condition · focus two stages of attention
+
+Uses [DSC-037](#dsc-037)
+
+Used by [DSC-043](#dsc-043)
+
+**Formal logic**
+
+```text
+∀ (kept : Ground ⟶ Prop), ((∀ p, Licensed (λ q ↦ focus true q ∨ (focus false q ∧
+kept q)) (focus false) p) ↔ kept .adequacy)
+```
+
+[Lean 4 · retentionThreshold](../../corpus/chapters/Descartes.lean#L415)
+
+```lean
+theorem retentionThreshold (kept : Ground → Prop) :
+    (∀ p, Licensed (fun q => focus true q ∨ (focus false q ∧ kept q)) (focus false) p)
+    ↔ kept .adequacy
+```
+
+## DSC-040
+
+**From independently warranted inputs to a nondeceiver**
+
+René Descartes · Principia philosophiae · [I §§17–18, 29 · Med. III, 1641 pp. 42–44, 48, 58 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=Archetypus>)
+
+> Archetypus
+
+*Conditional inference*
+
+Holds truth of a specified input · sound local truth of independent inputs · Veracious an actual perfect nondeceiver
+
+Uses [DSC-017](#dsc-017) · [DSC-037](#dsc-037)
+
+Used by [DSC-041](#dsc-041) · [DSC-042](#dsc-042) · [DSC-043](#dsc-043)
+
+**Formal logic**
+
+```text
+∀ (C P : 𝒰) (m : Origin C P) (free memory : Ground ⟶ Prop), (∀ p, Licensed free
+memory p) ⟶ (∀ p, free p ⟶ Holds m p) ⟶ Veracious m
+```
+
+[Lean 4 · groundedVeracity](../../corpus/chapters/Descartes.lean#L430)
+
+```lean
+theorem groundedVeracity {C P : Type} (m : Origin C P) (free memory : Ground → Prop)
+    (proof : ∀ p, Licensed free memory p)
+    (sound : ∀ p, free p → Holds m p) : Veracious m
+```
+
+## DSC-041
+
+**What rules out a contrary case after attention has shifted?**
+
+René Descartes · Principia philosophiae · [I §§13, 30 · Med. V, 1641 pp. 84–86 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=suspectae>)
+
+> suspectae
+
+*Conditional inference*
+
+live alternatives left open · actual included case · j earlier judgment · link attribution to a perfect creator · accurate faithful recollection
+
+Uses [DSC-026](#dsc-026) · [DSC-040](#dsc-040)
+
+**Formal logic**
+
+```text
+∀ (W C P J : 𝒰) (live : W ⟶ Prop) (actual : W), (live actual) ⟶ ∀ (m : W ⟶ Origin C
+P) (j : W ⟶ Judgment J) (free memory : Ground ⟶ Prop), (∀ p, Licensed free memory p)
+⟶ (∀ w, live w ⟶ ∀ p, free p ⟶ Holds (m w) p) ⟶ (∀ w, live w ⟶ ∀ c, (m w).actual c ⟶
+(∀ p, (m w).has c p) ⟶ ∀ x, Illuminated (j w) x ⟶ ¬ (j w).right x ⟶ (m w).deceives
+c) ⟶ ∀ (recalls : J ⟶ Prop), (∀ w, live w ⟶ ∀ x, recalls x ⟶ Illuminated (j w) x) ⟶
+∀ x, recalls x ⟶ (j actual).right x ∧ ¬ ∃ w, live w ∧ ¬ (j w).right x
+```
+
+[Lean 4 · laterWarrant](../../corpus/chapters/Descartes.lean#L439)
+
+```lean
+theorem laterWarrant {W C P J : Type} (live : W → Prop)
+    (actual : W) (included : live actual) (m : W → Origin C P)
+    (j : W → Judgment J) (free memory : Ground → Prop)
+    (proof : ∀ p, Licensed free memory p)
+    (sound : ∀ w, live w → ∀ p, free p → Holds (m w) p)
+    (link : ∀ w, live w → ∀ c, (m w).actual c → (∀ p, (m w).has c p) →
+      ∀ x, Illuminated (j w) x → ¬ (j w).right x → (m w).deceives c)
+    (recalls : J → Prop) (accurate : ∀ w, live w → ∀ x, recalls x → Illuminated (j w) x) :
+    ∀ x, recalls x → (j actual).right x ∧ ¬ ∃ w, live w ∧ ¬ (j w).right x
+```
+
+## DSC-042
+
+**Two cases differing on causal adequacy alone among the inputs**
+
+René Descartes · Principia philosophiae · [I §§17–18, 29 · Med. III, 1641 pp. 42–44 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=qualiscumque>)
+
+> qualiscumque
+
+*Countermodel*
+
+causalCase b candidate source with one represented perfection iff b · Holds truth of an input · Veracious actual perfect nondeceiver
+
+Uses [DSC-040](#dsc-040)
+
+Used by [DSC-043](#dsc-043) · [DSC-044](#dsc-044)
+
+**Formal logic**
+
+```text
+∀ (b : 𝔹), ((∀ p, p ≠ Ground.adequacy ⟶ Holds (causalCase b) p) ∧ (Holds (causalCase
+b) .adequacy ↔ b = true) ∧ (Veracious (causalCase b) ↔ b = true))
+```
+
+[Lean 4 · causalVariation](../../corpus/chapters/Descartes.lean#L467)
+
+```lean
+theorem causalVariation (b : Bool) :
+    (∀ p, p ≠ Ground.adequacy → Holds (causalCase b) p) ∧
+    (Holds (causalCase b) .adequacy ↔ b = true) ∧
+    (Veracious (causalCase b) ↔ b = true)
+```
+
+## DSC-043
+
+**When the interrupted proof excludes the adverse case**
+
+René Descartes · Principia philosophiae · [I §§13, 17–18, 29 · Med. III, 1641 p. 52 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=demonstrationes%20componit>)
+
+> demonstrationes componit
+
+*Bridge test*
+
+kept independent retention · focus stages of attention · causalCase two alternatives · Licensed finite support
+
+Uses [DSC-039](#dsc-039) · [DSC-040](#dsc-040) · [DSC-042](#dsc-042)
+
+**Formal logic**
+
+```text
+∀ (kept : Ground ⟶ Prop), ((∀ p, Licensed (λ q ↦ focus true q ∨ (focus false q ∧
+kept q)) (focus false) p) ↔ (∀ b, (∀ p, focus true p ∨ (focus false p ∧ kept p) ⟶
+Holds (causalCase b) p) ⟶ Veracious (causalCase b)))
+```
+
+[Lean 4 · alternativesAfterInterruption](../../corpus/chapters/Descartes.lean#L495)
+
+```lean
+theorem alternativesAfterInterruption (kept : Ground → Prop) :
+    (∀ p, Licensed (fun q => focus true q ∨ (focus false q ∧ kept q)) (focus false) p)
+    ↔ (∀ b, (∀ p, focus true p ∨ (focus false p ∧ kept p) → Holds (causalCase b) p) →
+        Veracious (causalCase b))
+```
+
+## DSC-044
+
+**Irresistible assent leaves the truth of an input unsettled**
+
+René Descartes · Principia philosophiae · [I §43 · §§17–18, 30 · Med. III, 1641 pp. 34–35 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=sponte%20assentiamur>)
+
+> sponte assentiamur
+
+*Countermodel*
+
+j judgments about the five inputs · assent acceptance · right truth · Guarantee reliability under clear and distinct perception
+
+Uses [DSC-018](#dsc-018) · [DSC-042](#dsc-042)
+
+**Formal logic**
+
+```text
+∃ j : 𝔹 ⟶ Judgment Ground, (∀ b p, Illuminated (j b) p ∧ (j b).assent p ∧ ((j
+b).right p ↔ Holds (causalCase b) p)) ∧ (∀ b c, (causalCase b).actual c ⟶ (∀ p,
+(causalCase b).has c p) ⟶ ∀ x, Illuminated (j b) x ⟶ ¬ (j b).right x ⟶ (causalCase
+b).deceives c) ∧ Veracious (causalCase true) ∧ Guarantee (j true) ∧ ¬ Veracious
+(causalCase false) ∧ ¬ (j false).right .adequacy
+```
+
+[Lean 4 · convictionWithoutWarrant](../../corpus/chapters/Descartes.lean#L517)
+
+```lean
+theorem convictionWithoutWarrant :
+    ∃ j : Bool → Judgment Ground,
+      (∀ b p, Illuminated (j b) p ∧ (j b).assent p ∧
+        ((j b).right p ↔ Holds (causalCase b) p)) ∧
+      (∀ b c, (causalCase b).actual c → (∀ p, (causalCase b).has c p) →
+        ∀ x, Illuminated (j b) x → ¬ (j b).right x → (causalCase b).deceives c) ∧
+      Veracious (causalCase true) ∧ Guarantee (j true) ∧
+      ¬ Veracious (causalCase false) ∧ ¬ (j false).right .adequacy
 ```

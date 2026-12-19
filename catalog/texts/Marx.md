@@ -14,7 +14,9 @@
 
 [MRX-033](#mrx-033) · [MRX-034](#mrx-034) · [MRX-035](#mrx-035) · [MRX-036](#mrx-036) · [MRX-037](#mrx-037) · [MRX-038](#mrx-038) · [MRX-039](#mrx-039) · [MRX-040](#mrx-040)
 
-[MRX-041](#mrx-041) · [MRX-042](#mrx-042)
+[MRX-041](#mrx-041) · [MRX-042](#mrx-042) · [MRX-043](#mrx-043) · [MRX-044](#mrx-044) · [MRX-045](#mrx-045) · [MRX-046](#mrx-046) · [MRX-047](#mrx-047) · [MRX-048](#mrx-048)
+
+[MRX-049](#mrx-049)
 
 ## MRX-001
 
@@ -55,6 +57,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.1, pp. 53–54](<https://e-und
 *Conditional inference*
 
 q initial output · a, b socially necessary time per unit before and after
+
+Used by [MRX-029](#mrx-029) · [MRX-043](#mrx-043)
 
 **Formal logic**
 
@@ -109,6 +113,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.B.3–C.1, pp. 79–80](<htt
 
 Expanded one source for all others · General one common target · transposeTable reverses every arrow
 
+Used by [MRX-009](#mrx-009)
+
 **Formal logic**
 
 ```text
@@ -133,6 +139,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.2, pp. 82–83](<https://e
 *Conditional inference*
 
 General T e common equivalent · Relative source · Equivalent target
+
+Used by [MRX-006](#mrx-006) · [MRX-010](#mrx-010) · [MRX-014](#mrx-014)
 
 **Formal logic**
 
@@ -161,6 +169,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.2–3, pp. 82–83](<https
 T one display · e, f proposed common equivalents
 
 Uses [MRX-005](#mrx-005)
+
+Used by [MRX-012](#mrx-012) · [MRX-013](#mrx-013)
 
 **Formal logic**
 
@@ -217,6 +227,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.3, p. 83](<https://e-und-p
 
 Good linen, coat, gold, wheat · common e all others point to e
 
+Used by [MRX-009](#mrx-009) · [MRX-011](#mrx-011) · [MRX-013](#mrx-013) · [MRX-014](#mrx-014) · [MRX-015](#mrx-015)
+
 **Formal logic**
 
 ```text
@@ -271,6 +283,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 2, p. 101](<https://e-und-p.org/
 plans i proposed display · fav i nominated good · Joint one general display retaining all arrows
 
 Uses [MRX-005](#mrx-005)
+
+Used by [MRX-011](#mrx-011)
 
 **Formal logic**
 
@@ -437,6 +451,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.1, p. 165](<https://e-und-p.or
 
 a money advanced · b money returned · Increment strictly positive excess
 
+Used by [MRX-018](#mrx-018) · [MRX-020](#mrx-020) · [MRX-032](#mrx-032) · [MRX-035](#mrx-035) · [MRX-036](#mrx-036)
+
 **Formal logic**
 
 ```text
@@ -460,6 +476,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.2, p. 177](<https://e-und-p.or
 *Interpretive model*
 
 Transfers finite shifts between closed accounts · a, b initial · x, y final values
+
+Used by [MRX-018](#mrx-018)
 
 **Formal logic**
 
@@ -488,6 +506,8 @@ Increment positive excess · Transfers redistributions in a closed pair
 
 Uses [MRX-016](#mrx-016) · [MRX-017](#mrx-017)
 
+Used by [MRX-021](#mrx-021)
+
 **Formal logic**
 
 ```text
@@ -514,6 +534,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 6, pp. 223–224, and ch. 7.1, p
 
 d.c used-up means · d.r value added per hour · d.n necessary hours · d.s surplus hours · advance c + rn · product c + r(n+s)
 
+Used by [MRX-020](#mrx-020) · [MRX-032](#mrx-032) · [MRX-044](#mrx-044) · [MRX-045](#mrx-045) · [MRX-047](#mrx-047)
+
 **Formal logic**
 
 ```text
@@ -539,6 +561,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 5.2, pp. 208–209](<https://e-u
 d.n hours replacing labour-power · hours full day · product and advance valued at par
 
 Uses [MRX-016](#mrx-016) · [MRX-019](#mrx-019)
+
+Used by [MRX-021](#mrx-021) · [MRX-024](#mrx-024) · [MRX-030](#mrx-030) · [MRX-034](#mrx-034)
 
 **Formal logic**
 
@@ -594,6 +618,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 7.1, pp. 231–232](<https://e-u
 
 wage value of labour-power · surplus added beyond it · d.n, d.s hours · ratios cross-multiplied
 
+Used by [MRX-023](#mrx-023) · [MRX-031](#mrx-031) · [MRX-047](#mrx-047)
+
 **Formal logic**
 
 ```text
@@ -640,7 +666,7 @@ theorem share_below_rate (d : Day) (s : 0 < d.s) :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 8.1, pp. 245–246, 249](<https://e-und-p.org/mlwerke.de/me/me23/me23_245.htm>)
 
-> Grenzen
+> Verlängrungslinie
 
 *Countermodel*
 
@@ -704,6 +730,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 15, §I, pp. 543–544, and III�
 
 d.r hourly value added · d.n necessary time · hours length of day
 
+Used by [MRX-027](#mrx-027) · [MRX-028](#mrx-028)
+
 **Formal logic**
 
 ```text
@@ -730,6 +758,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 14, pp. 532–533](<https://e-un
 same fixed necessary hours · intensity common hourly value added
 
 Uses [MRX-026](#mrx-026)
+
+Used by [MRX-031](#mrx-031)
 
 **Formal logic**
 
@@ -758,6 +788,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 331–334](<https://e-un
 same fixed total hours · d.n hours needed to reproduce labour-power
 
 Uses [MRX-026](#mrx-026)
+
+Used by [MRX-029](#mrx-029) · [MRX-048](#mrx-048)
 
 **Formal logic**
 
@@ -876,6 +908,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 22.3, pp. 617–618](<https://e-
 Reinvest next capital plus spent revenue equals product value · advance replaced capital
 
 Uses [MRX-016](#mrx-016) · [MRX-019](#mrx-019)
+
+Used by [MRX-033](#mrx-033)
 
 **Formal logic**
 
@@ -1019,6 +1053,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.3, pp. 182–184](<https://e-u
 
 C capitalist purchase · L power to dispose of labour-power · A independent access to means of production
 
+Used by [MRX-039](#mrx-039) · [MRX-040](#mrx-040)
+
 **Formal logic**
 
 ```text
@@ -1045,6 +1081,8 @@ Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 21, pp. 595–596, 603](<https:/
 *Interpretive model*
 
 L disposal of labour-power · A independent access · Available some free seller without means
+
+Used by [MRX-039](#mrx-039)
 
 **Formal logic**
 
@@ -1180,4 +1218,237 @@ theorem no_deadline (lag : Nat) :
     ∃ date : Unit → Nat, ∃ change : Nat → Prop, Ready date 0 ∧
       (∀ t, change t → Ready date t) ∧ (∃ t, change t) ∧
       (∀ t, t ≤ lag → ¬ change t)
+```
+
+## MRX-043
+
+**Transferred value limits the fall in unit value**
+
+Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 335–336](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+> Produktionsmittel
+
+*Conditional inference*
+
+q old output · c transferred value per piece · u, v newly added value per piece at the ordinary valuation
+
+Uses [MRX-002](#mrx-002)
+
+Used by [MRX-046](#mrx-046)
+
+**Formal logic**
+
+```text
+∀ (q c u v : ℕ), (0 < q) ⟶ (0 < c) ⟶ (q * u = (q * 2) * v) ⟶ (0 < v) ⟶ u = 2 * v ∧ c
++ v < c + u ∧ c + u < 2 * (c + v)
+```
+
+[Lean 4 · doubled_output](../../corpus/chapters/Marx.lean#L492)
+
+```lean
+theorem doubled_output {q c u v : Nat} (batch : 0 < q) (inputs : 0 < c)
+    (labour : q * u = (q * 2) * v) (added : 0 < v) :
+    u = 2 * v ∧ c + v < c + u ∧ c + u < 2 * (c + v)
+```
+
+## MRX-044
+
+**The individual value and the realized margin**
+
+Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 335–337](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+> Extramehrwert
+
+*Conditional inference*
+
+a average day · x innovator · q units sold · i individual unit value · p sale price · e excess per unit
+
+Uses [MRX-019](#mrx-019)
+
+Used by [MRX-046](#mrx-046)
+
+**Formal logic**
+
+```text
+∀ (a x : Day) (q i p : ℕ), (0 < q) ⟶ (hours x = hours a) ⟶ (q * i = x.c + a.r *
+hours x) ⟶ (q * p = product x) ⟶ (wage x = wage a) ⟶ ∀ (e : ℕ), (surplus x = surplus
+a + q * e ↔ p = i + e)
+```
+
+[Lean 4 · extra_margin](../../corpus/chapters/Marx.lean#L501)
+
+```lean
+theorem extra_margin (a x : Day) {q i p : Nat} (batch : 0 < q)
+    (same : hours x = hours a)
+    (individual : q * i = x.c + a.r * hours x) (sale : q * p = product x)
+    (pay : wage x = wage a) (e : Nat) :
+    surplus x = surplus a + q * e ↔ p = i + e
+```
+
+## MRX-045
+
+**Replacing the same wage in less time**
+
+Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 336–337](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+> potenzierte Arbeit
+
+*Conditional inference*
+
+a average day · x innovator · r monetary expression per time unit · n time replacing daily pay
+
+Uses [MRX-019](#mrx-019)
+
+Used by [MRX-046](#mrx-046)
+
+**Formal logic**
+
+```text
+∀ (a x : Day), (hours x = hours a) ⟶ (wage x = wage a) ⟶ (surplus a < surplus x) ⟶
+a.r < x.r ∧ x.n < a.n
+```
+
+[Lean 4 · exceptional_labour](../../corpus/chapters/Marx.lean#L520)
+
+```lean
+theorem exceptional_labour (a x : Day) (same : hours x = hours a)
+    (pay : wage x = wage a) (gain : surplus a < surplus x) :
+    a.r < x.r ∧ x.n < a.n
+```
+
+## MRX-046
+
+**Twenty-four pieces sold at ten pence each**
+
+Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 335–337](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+> 10 d.
+
+*Model construction*
+
+v value added per piece at ordinary valuation · money in pence · time in half-hours · x.s surplus time
+
+Uses [MRX-043](#mrx-043) · [MRX-044](#mrx-044) · [MRX-045](#mrx-045)
+
+Used by [MRX-049](#mrx-049)
+
+**Formal logic**
+
+```text
+∀ (a x : Day) (v : ℕ), (24 * v = 12 * 6) ⟶ (a.r = 3) ⟶ (hours a = 24) ⟶ (wage a =
+60) ⟶ (hours x = hours a) ⟶ (wage x = wage a) ⟶ (x.c = 24 * 6) ⟶ (24 * 10 = product
+x) ⟶ 6 + v < 10 ∧ 10 < 6 + 6 ∧ surplus x = surplus a + 24 ∧ a.r < x.r ∧ x.n < a.n ∧
+x.n = 15 ∧ x.s = 9
+```
+
+[Lean 4 · ten_pence](../../corpus/chapters/Marx.lean#L536)
+
+```lean
+theorem ten_pence (a x : Day) {v : Nat} (added : 24 * v = 12 * 6)
+    (ordinary : a.r = 3) (day : hours a = 24)
+    (daily : wage a = 60) (same : hours x = hours a) (pay : wage x = wage a)
+    (inputs : x.c = 24 * 6) (sale : 24 * 10 = product x) :
+    6 + v < 10 ∧ 10 < 6 + 6 ∧ surplus x = surplus a + 24 ∧
+    a.r < x.r ∧ x.n < a.n ∧ x.n = 15 ∧ x.s = 9
+```
+
+## MRX-047
+
+**The general rate after the new technique spreads**
+
+Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 337–338](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+> allgemeine Rate
+
+*Conditional inference*
+
+a, b social averages · r normal monetary expression of labour · wage value of labour-power · ratios by cross products
+
+Uses [MRX-019](#mrx-019) · [MRX-022](#mrx-022)
+
+Used by [MRX-048](#mrx-048)
+
+**Formal logic**
+
+```text
+∀ (a b : Day), (a.r = b.r) ⟶ (hours a = hours b) ⟶ ((surplus a * wage b < surplus b
+* wage a ↔ wage b < wage a) ∧ (surplus a < surplus b ↔ wage b < wage a))
+```
+
+[Lean 4 · general_rate](../../corpus/chapters/Marx.lean#L560)
+
+```lean
+theorem general_rate (a b : Day) (normal : a.r = b.r) (same : hours a = hours b) :
+    (surplus a * wage b < surplus b * wage a ↔ wage b < wage a) ∧
+    (surplus a < surplus b ↔ wage b < wage a)
+```
+
+## MRX-048
+
+**Direct and indirect contributions to subsistence**
+
+Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 334–335, 337–338](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+> Stiefels
+
+*Interpretive model*
+
+Basket fixed remainder plus k units at old and new values u, v · n necessary time
+
+Uses [MRX-028](#mrx-028) · [MRX-047](#mrx-047)
+
+Used by [MRX-049](#mrx-049)
+
+**Formal logic**
+
+```text
+∀ (a b : Day), (a.r = b.r) ⟶ (hours a = hours b) ⟶ ∀ (k u v : ℕ), (Basket a b k u v)
+⟶ (v < u) ⟶ ((surplus a * wage b < surplus b * wage a ↔ 0 < k) ∧ (b.n < a.n ↔ 0 <
+k))
+```
+
+[Lean 4 · basket_weight](../../corpus/chapters/Marx.lean#L583)
+
+```lean
+theorem basket_weight (a b : Day) (normal : a.r = b.r) (same : hours a = hours b)
+    {k u v : Nat} (cost : Basket a b k u v) (cheaper : v < u) :
+    (surplus a * wage b < surplus b * wage a ↔ 0 < k) ∧
+    (b.n < a.n ↔ 0 < k)
+```
+
+## MRX-049
+
+**One initial gain with two possible general rates**
+
+Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 334–338](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+> Lebensmittel
+
+*Countermodel*
+
+a baseline · x exceptional sale · b, d after diffusion · Basket counts zero or one unit · pence and half-hours
+
+Uses [MRX-046](#mrx-046) · [MRX-048](#mrx-048)
+
+**Formal logic**
+
+```text
+∃ a x b d : Day, hours a = 24 ∧ hours x = hours a ∧ wage a = 60 ∧ wage x = wage a ∧
+product x = 24 * 10 ∧ surplus x = surplus a + 24 ∧ hours b = hours a ∧ hours d =
+hours a ∧ b.r = a.r ∧ d.r = a.r ∧ product b = 24 * 9 ∧ product d = 24 * 9 ∧ Basket a
+b 0 12 9 ∧ Basket a d 1 12 9 ∧ surplus b = surplus a ∧ wage b = wage a ∧ surplus a *
+wage d < surplus d * wage a
+```
+
+[Lean 4 · same_innovation](../../corpus/chapters/Marx.lean#L602)
+
+```lean
+theorem same_innovation :
+    ∃ a x b d : Day, hours a = 24 ∧ hours x = hours a ∧ wage a = 60 ∧
+    wage x = wage a ∧ product x = 24 * 10 ∧ surplus x = surplus a + 24 ∧
+    hours b = hours a ∧ hours d = hours a ∧ b.r = a.r ∧ d.r = a.r ∧
+    product b = 24 * 9 ∧ product d = 24 * 9 ∧
+    Basket a b 0 12 9 ∧ Basket a d 1 12 9 ∧
+    surplus b = surplus a ∧ wage b = wage a ∧
+    surplus a * wage d < surplus d * wage a
 ```
