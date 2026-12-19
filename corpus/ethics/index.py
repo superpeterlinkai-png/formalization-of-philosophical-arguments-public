@@ -1,0 +1,191 @@
+"""Compile the 259 numbered proposition schemata. Python 3.10+ and Lean 4.8."""
+from pathlib import Path
+import json
+import re
+import sys
+import subprocess
+import tempfile
+import os
+import textwrap
+
+HERE = Path(__file__).resolve().parent
+CAT = HERE.parents[1] / 'catalog'
+URL = 'https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#'
+PARTS = dict(I=36, II=49, III=59, IV=73, V=42)
+MODAL = {'Possible', 'Necessary', 'TrulyConceivable', 'EvenWithoutKnowingEternity'}
+BINARY = ['↔', '→', '∨', '∧', '=', '≠']
+LEX = re.compile(r'[a-zA-Z]+|[∀∃¬∧∨→↔=≠(),]')
+BOOK = ['De Deo', 'De natura et origine mentis', 'De origine et natura affectuum',
+        'De servitute humana', 'De potentia intellectus']
+
+def read(path):
+    return [json.loads(t) for t in path.read_text(encoding='utf8').splitlines()]
+
+class Notation:
+    """A single arity and syntactic category for each non-logical symbol."""
+    def __init__(self):
+        self.symbols = {}
+
+    def lower(self, text):
+        tokens = LEX.findall(text)
+        if ''.join(tokens) != text.replace(' ', ''):
+            raise ValueError(text)
+        return self.parse(tokens, 'prop', set(), 'w')
+
+    def parse(self, tokens, sort, bound, world):
+        if not tokens:
+            raise ValueError('Missing expression')
+        first = tokens[0]
+        def prop(ts):
+            return self.parse(ts, 'prop', bound, world)
+        def term(ts):
+            return self.parse(ts, 'term', bound, world)
+        if first in ('∀', '∃'):
+            end = tokens.index(',')
+            vs = tokens[1:end]
+            if (sort != 'prop' or not vs or len(set(vs)) != len(vs)
+                or any(not re.fullmatch('[a-z]', v) or v in bound or v in ('w','s') for v in vs)):
+                raise ValueError(tokens)
+            sub = self.parse(tokens[end+1:], 'prop', bound.union(vs), world)
+            return '('+first+' '+' '.join(vs)+' : D, '+sub+')'
+        depth, top = 0, {}
+        for i, op in enumerate(tokens):
+            if depth == 0:
+                top.setdefault(op, i)
+            depth += (op == '(') - (op == ')')
+            if depth < 0:
+                raise ValueError(tokens)
+        if depth:
+            raise ValueError(tokens)
+        for op in BINARY:
+            if op in top:
+                if sort != 'prop':
+                    raise ValueError(tokens)
+                j = top[op]
+                f = term if op in ('=', '≠') else prop
+                return '('+f(tokens[:j])+' '+op+' '+f(tokens[j+1:])+')'
+        if first == '¬' and sort == 'prop':
+            return '(¬ '+prop(tokens[1:])+')'
+        if first == '(' and tokens[-1] == ')':
+            return self.parse(tokens[1:-1], sort, bound, world)
+        if first in bound and len(tokens) == 1 and sort == 'term':
+            return first
+        if not re.fullmatch('[A-Z][A-Za-z]*', first):
+            raise ValueError('Free variable or unexpected symbol '+str(tokens))
+        if len(tokens) > 1 and (tokens[1] != '(' or tokens[-1] != ')'):
+            raise ValueError(tokens)
+        if first in MODAL:
+            if sort != 'prop':
+                raise ValueError(tokens)
+            next_world = world+'1'
+            sub = self.parse(tokens[2:-1], sort, bound, next_world)
+            return '(s.'+first+' (fun '+next_world+' => '+sub+') '+world+')'
+        args, start = [], 2
+        if len(tokens) > 1:
+            depth = 0
+            for i, c in enumerate(tokens[2:], 2):
+                if not depth and c in (',', ')'):
+                    args.append(term(tokens[start:i]))
+                    start = i+1
+                depth += (c == '(') - (c == ')')
+        kind = (sort, len(args))
+        if self.symbols.setdefault(first, kind) != kind:
+            raise ValueError((first, self.symbols[first], kind))
+        if sort == 'prop':
+            args.append(world)
+        return '('+' '.join(['s.'+sort+str(kind[1])+' .'+first]+args)+')'
+
+def compile_schemata(rows, roots):
+    expected = [f'{p}p{i}' for p,n in PARTS.items() for i in range(1,n+1)]
+    if [r['id'] for r in rows] != expected:
+        raise ValueError('Incomplete proposition sequence')
+    counts = {'Id':8, 'Ia':7, 'IId':7, 'IIa':5, 'IIpost':6, 'IIId':3, 'IIIpost':2,
+              'IVd':8, 'IVa':1, 'Va':2, 'IIIad':48, 'IIIgd':1, 'IIphys':5, 'IIind':1, 'IIlem':7}
+    if [r['id'] for r in roots] != [f'{g}{i}' for g,n in counts.items() for i in range(1,n+1)]:
+        raise ValueError('Incomplete foundation sequence')
+    known = set()
+    syntax = Notation()
+    code = []
+    for r in roots+rows:
+        k = r['id']
+        if k in expected:
+            if (not set(r['cites']) <= known or len(set(r['cites'])) != len(r['cites'])
+                or not re.fullmatch('dem[0-9]+', r['demo'])
+                or not re.fullmatch('116' if k == 'IIp32' else 'sit[0-9]+', r['latin'])):
+                raise ValueError(r)
+        elif not re.fullmatch('[a-z]*[0-9]+', r['latin']):
+            raise ValueError(r)
+        known.add(k)
+        body = syntax.lower(r['formula'])
+        w = 'w' if re.search(r'\bw\b', body) else '_w'
+        code += ['',f'def {k} {{D W : Type}} (s : Language D W) ({w} : W) : Prop :=']
+        code += textwrap.wrap(body, width=104, initial_indent='  ', subsequent_indent='    ',
+                              break_long_words=False, break_on_hyphens=False)
+    lines = ['/-! Generated from propositions.jsonl by index.py.',
+             'Each declaration defines a proposition relative to an interpretation.',
+             'Proofs of selected conditional reconstructions are in ../chapters/Spinoza.lean.',
+             '-/', 'namespace Ethica.Text', '']
+    fields = []
+    for kind, n in sorted(set(syntax.symbols.values())):
+        group = kind+str(n)
+        lines.append(f'inductive {group.capitalize()} where')
+        for name, use in sorted(syntax.symbols.items()):
+            if (kind, n) == use:
+                lines.append('  | '+name)
+        fields.append('  '+group+' : '+group.capitalize()+' → '+'D → '*n+('D' if kind=='term' else 'W → Prop'))
+        lines.append('')
+    lines += ['structure Language (D W : Type) where'] + fields
+    for op in sorted(MODAL):
+        lines.append('  '+op+' : (W → Prop) → W → Prop')
+    return '\n'.join(lines+code+['','end Ethica.Text',''])
+
+def concordance(rows, roots, lean):
+    lines = {s.split()[1]: i for i,s in enumerate(lean.splitlines(),1) if s.startswith('def ')}
+    selected = {}
+    for r in read(CAT / 'chapters/Spinoza.jsonl'):
+        hit = re.match(r'([IV]+p[0-9]+)', r['locator'])
+        if hit:
+            selected.setdefault(hit[1], []).append(r['id'])
+    nav = '[Foundations](#foundations) · '+' · '.join(f'[{p}](#part-{p.lower()})' for p in PARTS)
+    result = ['# Spinoza · Ethica', '',
+              '[Index](INDEX.md) · [Selected proofs](texts/Spinoza.md) · [Notation and scope](../corpus/ethics/README.md)',
+              '', nav, '', 'The five parts contain 259 numbered propositions. Each entry links to the Latin heading, the demonstration and a Lean definition. The SPN links open separate arguments about the passage. A citation can refer to a corollary or scholium under the cited number.','']
+    result += ['## Foundations', '', nav, '',
+               'Definitions, axioms and postulates, including the physical excursus after IIp13 and the definitions of the affects at the end of Part III. [Numbering](../corpus/ethics/README.md#numbering)', '']
+    for r in roots:
+        k = r['id']
+        result += ['### '+k, '', f'[Latin]({URL}{r["latin"]}) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L{lines[k]})',
+                   '', '~~~text', textwrap.fill(r['formula'],88,break_long_words=False), '~~~', '']
+    for p, book in zip(PARTS,BOOK):
+        result += [f'## Part {p}', '', '*'+book+'*', '', nav, '']
+        part = [r for r in rows if r['id'].startswith(p+'p')]
+        for i in range(0,len(part),10):
+            result += [' · '.join('['+r['id']+'](#'+r['id'].lower()+')' for r in part[i:i+10]),'']
+        for r in part:
+            k = r['id']
+            link = f'[Latin]({URL}{r["latin"]}) · [Demonstratio]({URL}{r["demo"]}) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L{lines[k]})'
+            result += ['### '+k, '', link, '']
+            if r['cites']:
+                result += ['Selected references  ' + ' · '.join(f'[{c}](#{c.lower()})' for c in r['cites']), '']
+            if k in selected:
+                result += ['Related tests  '+' · '.join(f'[{i}](texts/Spinoza.md#{i.lower()})' for i in selected[k]),'']
+            result += ['~~~text', textwrap.fill(r['formula'],88,break_long_words=False), '~~~', '']
+    return '\n'.join(result)
+
+def main(write):
+    rows = read(HERE / 'propositions.jsonl')
+    roots = read(HERE / 'foundations.jsonl')
+    lean = compile_schemata(rows, roots)
+    for dest, text in ((HERE/'Ethica.lean',lean), (CAT/'ETHICA.md',concordance(rows,roots,lean))):
+        if write:
+            dest.write_text(text, encoding='utf8')
+        elif text != dest.read_text(encoding='utf8'):
+            raise SystemExit('Stale '+dest.name)
+    with tempfile.TemporaryDirectory() as tmp:
+        cmd = ['lean', '-DwarningAsError=true']
+        subprocess.run(cmd+['-o', str(Path(tmp)/'Ethica.olean'), 'Ethica.lean'],cwd=HERE,check=True)
+        subprocess.run(cmd+['Bridges.lean'],cwd=HERE,check=True,env=dict(os.environ, LEAN_PATH=tmp))
+    print('Ethica   111 foundation and 259 proposition definitions checked, Parts I–V')
+
+if __name__ == '__main__':
+    main('--write' in sys.argv)

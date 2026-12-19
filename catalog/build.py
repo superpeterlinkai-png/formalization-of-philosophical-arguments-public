@@ -67,6 +67,15 @@ CREATE TABLE proof (
 CREATE TABLE passage (
   argument_id TEXT PRIMARY KEY REFERENCES argument, url TEXT, fragment TEXT, symbols TEXT, kind TEXT
 );
+CREATE TABLE chapter_use (
+  result TEXT REFERENCES argument, premise TEXT REFERENCES argument, PRIMARY KEY(result,premise)
+);
+CREATE TABLE ethica (
+  label TEXT PRIMARY KEY, latin TEXT, demonstration TEXT, formula TEXT
+);
+CREATE TABLE ethica_reference (
+  label TEXT REFERENCES ethica, cited TEXT REFERENCES ethica, PRIMARY KEY(label,cited)
+);
 CREATE INDEX reading_work ON reading(work);
 CREATE INDEX reading_name ON reading(theorem_name);
 CREATE INDEX reverse_edges ON dependency(callee);
@@ -100,6 +109,7 @@ def build(db):
                 db.execute("INSERT INTO dependency VALUES (?,?)", (caller, callee))
     md = ["# Index of reconstructions", "",
           "[Research articles and verification](../README.md) · [Database and editorial procedure](README.md)", "",
+          "[Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)", "",
           "[Argument map](STRUCTURE.md) · [C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)","",
           "The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.pdf). "
           "The Q numbers belong to the [study of Kant](../studies/kant/README.md). "
@@ -145,6 +155,8 @@ def build(db):
                 raise ValueError("Use a stable chapter ID, e.g. ABC-001")
             add(r["id"], file.stem, r["work"], r["locator"], r["title"], r["formula"],
                 [(p["name"], p["source"], int(p["line"]), p["premises"]) for p in r["proofs"]])
+            for premise in r.get("uses", []):
+                db.execute("INSERT INTO chapter_use VALUES (?,?)", (r["id"], premise))
             if r.get("source_url"):
                 db.execute("INSERT INTO passage VALUES (?,?,?,?,?)", (r["id"], r["source_url"],
                     r["source_words"], r["symbols"], r["kind"]))
@@ -164,8 +176,15 @@ def build(db):
             "§" + section + " · " + " / ".join(w for w, _ in choices),
             zh + " · " + en + " · " + de, formula, [p for _, p in choices])
 
+    prefix = "https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#"
+    for file in ("foundations", "propositions"):
+        for r in records(BOOK / "ethics" / (file + ".jsonl")):
+            db.execute("INSERT INTO ethica VALUES (?,?,?,?)", (r["id"], prefix+r["latin"],
+                       prefix+r["demo"] if "demo" in r else None, r["formula"]))
+            for ref in r.get("cites", []):
+                db.execute("INSERT INTO ethica_reference VALUES (?,?)", (r["id"], ref))
     db.commit()
-    for table in ("theorem", "dependency", "reading", "argument", "proof", "passage"):
+    for table in ("theorem", "dependency", "reading", "argument", "proof", "passage", "chapter_use", "ethica", "ethica_reference"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])
     return "\n".join(md) + "\n"
 

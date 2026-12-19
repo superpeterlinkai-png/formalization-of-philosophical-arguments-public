@@ -8,9 +8,11 @@ The article **What a Record Leaves Open** develops one argument. The companion *
 
 ## Source texts, formal logic and Lean 4
 
+[Spinoza](../catalog/texts/Spinoza.md) · [Descartes](../catalog/texts/Descartes.md) · [Marx](../catalog/texts/Marx.md) · [Aristotle](../catalog/texts/Aristotle.md) · [Ethica I–V](../catalog/ETHICA.md)
+
 [Leibniz](../catalog/texts/Leibniz.md) · [Hume](../catalog/texts/Hume.md) · [Husserl](../catalog/texts/Husserl.md) · [C01–C56](../catalog/texts/Corpus.md)
 
-The [three chapters](chapters/README.md) extend the main corpus. Each comparison page links the passage to a typed formula and the precise Lean source line. The 69 chapter claims and four additional tests have a [separate audit](chapters/axioms.csv). The counts below describe the original edition and its paper.
+The [seven chapters](chapters/README.md) extend the main corpus. Each comparison page links the passage to a typed formula and the precise Lean source line. The 315 chapter claims and four additional tests have a [separate audit](chapters/axioms.csv). The counts below describe the original edition and its paper.
 
 ## Read a proof
 

@@ -2,7 +2,9 @@
 
 [Corpus index](../../catalog/INDEX.md) · [Editions](../../catalog/SOURCES.md) · [Leibniz](../../catalog/texts/Leibniz.md) · [Hume](../../catalog/texts/Hume.md) · [Husserl](../../catalog/texts/Husserl.md)
 
-Each numbered entry gives the textual locus, a short phrase in the source language, a symbol key, a typed formula and the corresponding Lean declaration. The declaration links to its proof. Related proofs test alterations to the premises. The numbering belongs to this corpus. For the older C series, consult the notation of the [original selections](../paper/Philosophical_Arguments_56.pdf).
+[Spinoza](../../catalog/texts/Spinoza.md) · [Descartes](../../catalog/texts/Descartes.md) · [Marx](../../catalog/texts/Marx.md) · [Aristotle](../../catalog/texts/Aristotle.md) · [Ethica I–V](../../catalog/ETHICA.md)
+
+Each numbered entry gives the textual locus, a short search key or proposition number in the cited edition, a symbol key, a typed formula and the corresponding Lean declaration. The declaration links to its proof. Related proofs test alterations to the premises. The numbering belongs to this corpus. For the older C series, consult the notation of the [original selections](../paper/Philosophical_Arguments_56.pdf).
 
 ## Notation
 
@@ -10,6 +12,7 @@ Each numbered entry gives the textual locus, a short phrase in the source langua
 | --- | --- | --- |
 | 𝒰, ℕ, 𝔹 | `Type`, `Nat`, `Bool` | A small type, the natural numbers, or the two Boolean values |
 | P ∶ A → Prop | `P : A → Prop` | A predicate on A |
+| R x y, t.field | `R x y`, `t.field` | Juxtaposition and record projection in SPN, DSC, MRX and ARI |
 | R(x,y) | `R x y` | Application to two arguments |
 | p ⟶ q ⟶ r | `p → q → r` | Implications associate to the right |
 | λ x ↦ t | `fun x => t` | Function abstraction |
@@ -27,4 +30,4 @@ Use the [pinned Lean toolchain](../lean-toolchain) and Python 3.10 or later. Fro
 
 The [checker](check.py) parses the formula field in each [chapter record](../../catalog/chapters/), elaborates it as a proposition and assigns the named proof to that type. It also compares the elaborated type of the declaration with the formula by definitional equality. Bound names may differ. The catalogue independently checks each printed page against the records and source files.
 
-The 69 comparisons cover one principal declaration per passage. Four further proofs bring the [axiom inventory](axioms.csv) to 73 named results. Each row records the output of `#print axioms`. An empty second field means that Lean reports no axioms. The checker permits only `propext`, `Quot.sound` and `Classical.choice` when dependencies occur.
+The 315 comparisons cover one principal declaration per passage. Four further proofs bring the [axiom inventory](axioms.csv) to 319 named results. Each row records the output of `#print axioms`. An empty second field means that Lean reports no axioms. The checker permits only `propext`, `Quot.sound` and `Classical.choice` when dependencies occur.

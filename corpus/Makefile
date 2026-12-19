@@ -13,6 +13,7 @@ verify: index
 	$(PYTHON) tools/check_corpus.py --in-place
 	$(PYTHON) tools/check_research.py
 	$(PYTHON) chapters/check.py
+	$(PYTHON) ethics/index.py
 
 pdf:
 	@set -eu; cd paper; for name in $(PAPERS); do \

@@ -10,9 +10,13 @@
 
 ## 主專案：哲學原典形式化
 
+[斯賓諾莎](catalog/texts/Spinoza.md) · [笛卡爾](catalog/texts/Descartes.md) · [馬克思](catalog/texts/Marx.md) · [亞里士多德](catalog/texts/Aristotle.md) · [《倫理學》五部](catalog/ETHICA.md)
+
 [萊布尼茨](catalog/texts/Leibniz.md) · [大衛・休謨](catalog/texts/Hume.md) · [胡塞爾](catalog/texts/Husserl.md) · [原有選例](catalog/texts/Corpus.md) · [原典版本](catalog/SOURCES.md)
 
-[論證索引](catalog/INDEX.md)收錄主專案 125 條選例，可對讀原典、形式邏輯與 Lean 4 聲明。[論證結構圖](catalog/STRUCTURE.md)分列原典中的問題脈絡與證明之間的依賴。萊布尼茨、休謨和胡塞爾各 23 條。69 條公式逐條與 Lean 定理類型比對，另有 4 條證明檢驗改動前提後的結果。
+[論證索引](catalog/INDEX.md)收錄主專案 371 條選例，可對讀原典、形式邏輯與 Lean 4 聲明。[論證結構圖](catalog/STRUCTURE.md)分列原典中的問題脈絡與證明之間的依賴。其中七個作者專章共 315 條，逐一比對公式與定理類型。
+
+[《倫理學》逐條對照](catalog/ETHICA.md)收錄五部 259 條命題與 111 條基礎條目，依拉丁文定位，給出形式表達與 Lean 定義。[斯賓諾莎專章](catalog/texts/Spinoza.md)另列 126 項選定的條件推導、模型與反例。兩者分開計數。
 
 基礎版從 15 部著作重構論證，包含 17 個 Lean 模組、4,391 個基礎定理。選集 [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) 從資料庫選出 56 個案例，並列原典解讀、形式邏輯和 Lean 證明。從[論證索引](catalog/INDEX.md)可直接找到各案例的原典位置與證明。索引的 **C01–C56** 是原典選集，**Q01–Q21** 是下方康德專論的命題，兩套編號各自獨立。
 
@@ -50,7 +54,7 @@
 make check
 ~~~
 
-執行 `make kant` 可檢查三語專論所附的 217 項宣告，`make corpus` 可檢查 17 個基礎模組、三位作者的新增章節及可復原性論文所附的證明，`make catalog` 可檢查閱讀索引。`make database` 會重建索引並在本機產生 SQLite 資料庫。主專案與康德專論可以分開建置。
+執行 `make kant` 可檢查三語專論所附的 217 項宣告，`make corpus` 可檢查 17 個基礎模組、七個作者專章、《倫理學》逐條對照及可復原性論文所附的證明，`make catalog` 可檢查閱讀索引。`make database` 會重建索引並在本機產生 SQLite 資料庫。主專案與康德專論可以分開建置。
 
 ## AI 使用聲明
 

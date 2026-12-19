@@ -1,0 +1,259 @@
+{"id": "Ip1", "latin": "sit60", "demo": "dem61", "cites": ["Id3", "Id5"], "formula": "∀ x y, Sub(x) ∧ ModeOf(y,x) → PriorByNature(x,y)"}
+{"id": "Ip2", "latin": "sit62", "demo": "dem63", "cites": ["Id3"], "formula": "∀ x y, Sub(x) ∧ Sub(y) ∧ DisjointAttrs(x,y) → ¬Common(x,y)"}
+{"id": "Ip3", "latin": "sit67", "demo": "dem68", "cites": ["Ia5", "Ia4"], "formula": "∀ x y, ¬Common(x,y) → ¬Possible(Causes(x,y))"}
+{"id": "Ip4", "latin": "sit72", "demo": "dem74", "cites": ["Ia1", "Id3", "Id5", "Id4"], "formula": "∀ x y, x ≠ y → DiffByAttr(x,y) ∨ DiffByMode(x,y)"}
+{"id": "Ip5", "latin": "sit84", "demo": "dem86", "cites": ["Ip4", "Ip1", "Id3", "Ia6"], "formula": "¬Possible(∃ x y a, Sub(x) ∧ Sub(y) ∧ x ≠ y ∧ Attr(x,a) ∧ Attr(y,a))"}
+{"id": "Ip6", "latin": "sit96", "demo": "dem97", "cites": ["Ip5", "Ip2", "Ip3"], "formula": "∀ x y, Sub(x) ∧ Sub(y) ∧ x ≠ y → ¬Possible(Produces(y,x))"}
+{"id": "Ip7", "latin": "sit113", "demo": "dem114", "cites": ["Ip6", "Id1"], "formula": "∀ x, Sub(x) → EssenceEntailsBeing(x)"}
+{"id": "Ip8", "latin": "sit119", "demo": "dem120", "cites": ["Ip5", "Ip7", "Id2"], "formula": "∀ x, Sub(x) → Necessary(Infinite(x))"}
+{"id": "Ip9", "latin": "sit216", "demo": "dem217", "cites": ["Id4"], "formula": "∀ x y, MoreReality(x,y) → MoreAttributes(x,y)"}
+{"id": "Ip10", "latin": "sit219", "demo": "dem220", "cites": ["Id4", "Id3"], "formula": "∀ x a, Sub(x) ∧ Attr(x,a) → Necessary(ConceivedThroughSelf(a))"}
+{"id": "Ip11", "latin": "sit248", "demo": "dem250", "cites": ["Ia7", "Ip7", "Id6", "Ip2", "Ia1"], "formula": "Necessary(Exists(God))"}
+{"id": "Ip12", "latin": "sit341", "demo": "dem343", "cites": ["Ip8", "Ip6", "Ip5", "Ip2", "Id4", "Ip10", "Ip7"], "formula": "∀ x a, Sub(x) ∧ Attr(x,a) → ¬TrulyConceivable(EntailsDivisibility(a,x))"}
+{"id": "Ip13", "latin": "sit358", "demo": "dem359", "cites": ["Ip5", "Ip11"], "formula": "∀ x, Sub(x) ∧ AbsolutelyInfinite(x) → Indivisible(x)"}
+{"id": "Ip14", "latin": "sit375", "demo": "dem376", "cites": ["Id6", "Ip11", "Ip5"], "formula": "∀ x, Sub(x) ∧ (Exists(x) ∨ Conceivable(x)) → x = God"}
+{"id": "Ip15", "latin": "sit394", "demo": "dem395", "cites": ["Ip14", "Id3", "Id5", "Ia1"], "formula": "∀ x, (Exists(x) → In(x,God)) ∧ ¬Possible(BeingWithout(x,God) ∨ ConceivedWithout(x,God))"}
+{"id": "Ip16", "latin": "sit542", "demo": "dem544", "cites": ["Id6"], "formula": "∀ x, WithinInfiniteIntellect(x) → Necessary(FollowsFromNature(x,God))"}
+{"id": "Ip17", "latin": "sit563", "demo": "dem564", "cites": ["Ip16", "Ip15"], "formula": "ActsFromOwnLawsAlone(God) ∧ ¬(∃ x, Compels(x,God))"}
+{"id": "Ip18", "latin": "sit665", "demo": "dem668", "cites": ["Ip15", "Ip16", "Ip14", "Id3"], "formula": "∀ x, Exists(x) → ImmanentCause(God,x) ∧ ¬TransientCause(God,x)"}
+{"id": "Ip19", "latin": "sit676", "demo": "dem677", "cites": ["Id6", "Ip11", "Ip7", "Id8", "Id4"], "formula": "∀ a, Eternal(God) ∧ (Attr(God,a) → Eternal(a))"}
+{"id": "Ip20", "latin": "sit695", "demo": "dem696", "cites": ["Ip19", "Id8", "Id4"], "formula": "ExistenceOf(God) = EssenceOf(God)"}
+{"id": "Ip21", "latin": "sit712", "demo": "dem715", "cites": ["Ip11", "Id2", "Ip20"], "formula": "∀ a x, Attr(God,a) ∧ FollowsAbsolutely(x,a) → EternalThrough(x,a) ∧ InfiniteThrough(x,a)"}
+{"id": "Ip22", "latin": "sit758", "demo": "dem761", "cites": ["Ip21"], "formula": "∀ a m x, Attr(God,a) ∧ ModifiedBy(a,m) ∧ NecessaryInfiniteVia(m,a) ∧ FollowsViaModification(x,a,m) → NecessaryInfiniteVia(x,a)"}
+{"id": "Ip23", "latin": "sit764", "demo": "dem768", "cites": ["Id5", "Ip15", "Id8", "Id6", "Ip19", "Ip21", "Ip22"], "formula": "∀ x, Mode(x) ∧ NecessaryInfinite(x) → Necessary(∃ a, Attr(God,a) ∧ (FollowsAbsolutely(x,a) ∨ (∃ m, NecessaryInfiniteVia(m,a) ∧ FollowsViaModification(x,a,m))))"}
+{"id": "Ip24", "latin": "sit784", "demo": "dem785", "cites": ["Id1"], "formula": "∀ x, Produces(God,x) → ¬EssenceEntailsBeing(x)"}
+{"id": "Ip25", "latin": "sit798", "demo": "dem799", "cites": ["Ia4", "Ip15"], "formula": "∀ x, Thing(x) → Efficient(God,ExistenceOf(x)) ∧ Efficient(God,EssenceOf(x))"}
+{"id": "Ip26", "latin": "sit814", "demo": "dem817", "cites": ["Ip25", "Ip16"], "formula": "∀ x a, (DeterminedTo(x,a) → Necessary(Determines(God,x,a))) ∧ (¬Determines(God,x,a) → ¬Possible(Determines(x,x,a)))"}
+{"id": "Ip27", "latin": "sit826", "demo": "dem828", "cites": ["Ia3"], "formula": "∀ x a, Determines(God,x,a) → ¬Possible(SelfUndoesDetermination(x,a))"}
+{"id": "Ip28", "latin": "sit831", "demo": "dem839", "cites": ["Ip26", "Ip24", "Ip21", "Ia1", "Id3", "Id5", "Ip25", "Ip22"], "formula": "∀ x, FiniteDeterminate(x) ∧ (Exists(x) ∨ DeterminedToAct(x)) → (∃ y, y ≠ x ∧ FiniteDeterminate(y) ∧ Exists(y) ∧ DeterminesBeingAndAction(y,x))"}
+{"id": "Ip29", "latin": "sit880", "demo": "dem882", "cites": ["Ip15", "Ip11", "Ip16", "Ip21", "Ip27", "Ip24", "Ip26"], "formula": "∀ x, Thing(x) → ¬Contingent(x) ∧ DeterminedByDivineNecessity(x)"}
+{"id": "Ip30", "latin": "sit916", "demo": "dem918", "cites": ["Ia6", "Ip14", "Ip15"], "formula": "∀ i x, ActualIntellect(i) → ComprehendsDivineAttributesAndModes(i) ∧ (Understands(i,x) → Attr(God,x) ∨ ModeOf(x,God))"}
+{"id": "Ip31", "latin": "sit928", "demo": "dem933", "cites": ["Id5", "Ip15", "Id6", "Ip29"], "formula": "∀ x, (ActualIntellect(x) ∨ Will(x) ∨ IsDesire(x) ∨ Love(x)) → NaturaNaturata(x) ∧ ¬NaturaNaturans(x)"}
+{"id": "Ip32", "latin": "sit951", "demo": "dem952", "cites": ["Ip28", "Ip23", "Id7"], "formula": "∀ x, Will(x) → ¬FreeCause(x) ∧ NecessaryCause(x)"}
+{"id": "Ip33", "latin": "sit984", "demo": "dem985", "cites": ["Ip16", "Ip29", "Ip11", "Ip14"], "formula": "¬Possible(OtherProductionByGod ∨ OtherOrderOfProduction)"}
+{"id": "Ip34", "latin": "sit1110", "demo": "dem1113", "cites": ["Ip11", "Ip16"], "formula": "PowerOf(God) = EssenceOf(God)"}
+{"id": "Ip35", "latin": "sit1118", "demo": "dem1119", "cites": ["Ip34"], "formula": "∀ x, ConceivedInDivinePower(x) → Necessary(Exists(x))"}
+{"id": "Ip36", "latin": "sit1123", "demo": "dem1124", "cites": ["Ip25", "Ip34", "Ip16"], "formula": "∀ x, Exists(x) → (∃ y, EffectOfNature(y,x))"}
+{"id": "IIp1", "latin": "sit1450", "demo": "dem1451", "cites": ["Ip25", "Id5", "Id6"], "formula": "Attr(God,Thought)"}
+{"id": "IIp2", "latin": "sit1468", "demo": "dem1471", "cites": ["IIp1"], "formula": "Attr(God,Extension)"}
+{"id": "IIp3", "latin": "sit1473", "demo": "dem1475", "cites": ["IIp1", "Ip16", "Ip35", "Ip15"], "formula": "Necessary(∃ i, IdeaInGod(i) ∧ Represents(i,EssenceOf(God)) ∧ (∀ x, NecessaryConsequenceOfGod(x) → Represents(i,x)))"}
+{"id": "IIp4", "latin": "sit1509", "demo": "dem1510", "cites": ["Ip30", "Ip14"], "formula": "∀ i j, InfiniteIdeaOfGod(i) ∧ InfiniteIdeaOfGod(j) → i = j"}
+{"id": "IIp5", "latin": "sit1516", "demo": "dem1521", "cites": ["IIp3", "Ip25", "Ip10", "Ia4"], "formula": "∀ i a, Idea(i) → FormalCauseUnder(i,God,Thought) ∧ (FormalCauseUnder(i,God,a) → a = Thought) ∧ ¬Efficient(ObjectOf(i),FormalBeing(i))"}
+{"id": "IIp6", "latin": "sit1538", "demo": "dem1541", "cites": ["Ip10", "Ia4"], "formula": "∀ x a b, ModeUnder(x,a) → FormalCauseUnder(x,God,a) ∧ (FormalCauseUnder(x,God,b) → b = a)"}
+{"id": "IIp7", "latin": "sit1553", "demo": "dem1554", "cites": ["Ia4"], "formula": "OrderAndConnection(Ideas) = OrderAndConnection(Things)"}
+{"id": "IIp8", "latin": "sit1593", "demo": "dem1598", "cites": ["IIp7"], "formula": "∀ x, Singular(x) ∧ ¬Exists(x) → ContainmentCorresponds(IdeaOf(x),InfiniteIdea,FormalEssence(x),DivineAttributes)"}
+{"id": "IIp9", "latin": "sit1624", "demo": "dem1630", "cites": ["IIp8", "IIp6", "Ip28", "IIp7"], "formula": "∀ x, Singular(x) ∧ Exists(x) → RegressOfIdeaCauses(IdeaOf(x)) ∧ (∃ y, Singular(y) ∧ Exists(y) ∧ OtherDeterminingIdea(IdeaOf(y),IdeaOf(x)) ∧ CauseAsModified(God,IdeaOf(x),IdeaOf(y)))"}
+{"id": "IIp10", "latin": "sit1655", "demo": "dem1657", "cites": ["Ip7", "IId2", "IIa1"], "formula": "∀ x, Human(x) → ¬SubstantialBeingEssentialTo(x)"}
+{"id": "IIp11", "latin": "sit1712", "demo": "dem1714", "cites": ["IIp10", "IIa2", "IIa3", "IIp8", "Ip21", "Ip22", "IIa1"], "formula": "∀ m, HumanMind(m) → (∃ x, Singular(x) ∧ Exists(x) ∧ FirstConstituent(m) = IdeaOf(x))"}
+{"id": "IIp12", "latin": "sit1745", "demo": "dem1751", "cites": ["IIp9", "IIp11"], "formula": "∀ m e, HumanMind(m) ∧ HappensIn(e,ObjectOf(m)) → Necessary(Perceives(m,e))"}
+{"id": "IIp13", "latin": "sit1764", "demo": "dem1766", "cites": ["IIp9", "IIp11", "IIa4", "Ip36", "IIp12", "IIa5"], "formula": "∀ m, HumanMind(m) → ObjectOf(m) = BodyOf(m) ∧ Exists(BodyOf(m)) ∧ ModeUnder(BodyOf(m),Extension)"}
+{"id": "IIp14", "latin": "sit1971", "demo": "dem1973", "cites": ["IIp12", "IIp13", "IIpost3", "IIpost6"], "formula": "∀ m n, HumanMind(m) → ManyPerceptionsPossible(m) ∧ (HumanMind(n) ∧ MoreDispositions(BodyOf(m),BodyOf(n)) → GreaterPerceptiveCapacity(m,n))"}
+{"id": "IIp15", "latin": "sit1981", "demo": "dem1983", "cites": ["IIp13", "IIp8", "IIp7", "IIpost1"], "formula": "∀ m, HumanMind(m) → ¬Simple(m) ∧ ComposedOfManyIdeas(m)"}
+{"id": "IIp16", "latin": "sit1991", "demo": "dem1996", "cites": ["Ia4", "IIp13", "IIphys3"], "formula": "∀ e b x, ExternalAffection(e,b,x) → Involves(IdeaOf(e),NatureOf(b)) ∧ Involves(IdeaOf(e),NatureOf(x))"}
+{"id": "IIp17", "latin": "sit2010", "demo": "dem2015", "cites": ["IIp12", "IIp16"], "formula": "∀ m e x, HumanMind(m) ∧ ExternalAffection(e,BodyOf(m),x) → PresentedUntilExclusion(m,x,e)"}
+{"id": "IIp18", "latin": "sit2083", "demo": "dem2086", "cites": ["IIp17"], "formula": "∀ m x y, OnceAffectedTogether(BodyOf(m),x,y) ∧ LaterImagines(m,x) → ImmediatelyRecalls(m,y)"}
+{"id": "IIp19", "latin": "sit2128", "demo": "dem2132", "cites": ["IIp13", "IIp9", "IIp7", "IIp11", "IIp12", "IIp16", "IIp17", "IIpost4"], "formula": "∀ m, HumanMind(m) ∧ (Knows(m,BodyOf(m)) ∨ KnowsExistence(m,BodyOf(m))) → ViaAffectionIdeas(m,BodyOf(m))"}
+{"id": "IIp20", "latin": "sit2152", "demo": "dem2155", "cites": ["IIp1", "IIp3", "IIp11", "IIp9", "IIp7"], "formula": "∀ m, HumanMind(m) → IdeaInGod(IdeaOf(m)) ∧ SameDerivationInGod(IdeaOf(m),IdeaOf(BodyOf(m)))"}
+{"id": "IIp21", "latin": "sit2167", "demo": "dem2168", "cites": ["IIp12", "IIp13"], "formula": "∀ m, HumanMind(m) → SameUnion(IdeaOf(m),m,m,BodyOf(m))"}
+{"id": "IIp22", "latin": "sit2188", "demo": "dem2189", "cites": ["IIp12", "IIp11", "IIp21", "IIp20"], "formula": "∀ m e, HumanMind(m) ∧ BodilyAffectionOf(e,m) → Perceives(m,e) ∧ Perceives(m,IdeaOf(e))"}
+{"id": "IIp23", "latin": "sit2202", "demo": "dem2203", "cites": ["IIp20", "IIp19", "IIp11", "IIp16", "IIp13", "IIp22"], "formula": "∀ m, HumanMind(m) ∧ Knows(m,m) → PerceivesIdeasOfBodilyAffections(m)"}
+{"id": "IIp24", "latin": "sit2221", "demo": "dem2223", "cites": ["IIp3", "IIp9", "IIp7", "IIp13", "IIp11", "IIind1", "IIpost1", "IIlem4", "IIphys3"], "formula": "∀ m x, HumanMind(m) ∧ Component(x,BodyOf(m)) → ¬AdequateKnowledge(m,x)"}
+{"id": "IIp25", "latin": "sit2248", "demo": "dem2250", "cites": ["IIp16", "IIp9", "IIp7"], "formula": "∀ e b x, ExternalAffection(e,b,x) → ¬InvolvesAdequateKnowledge(IdeaOf(e),x)"}
+{"id": "IIp26", "latin": "sit2263", "demo": "dem2265", "cites": ["IIp7", "IIp13", "IIp16"], "formula": "∀ m x, HumanMind(m) ∧ PerceivesExternalAsExisting(m,x) → ViaAffectionIdeas(m,x)"}
+{"id": "IIp27", "latin": "sit2283", "demo": "dem2285", "cites": ["IIp16", "IIp25"], "formula": "∀ b e, HumanBody(b) ∧ AffectionOf(e,b) → ¬InvolvesAdequateKnowledge(IdeaOf(e),b)"}
+{"id": "IIp28", "latin": "sit2294", "demo": "dem2296", "cites": ["IIp16", "IIp24", "IIp25", "IIpost3"], "formula": "∀ m e, HumanMind(m) ∧ BodilyAffectionOf(e,m) → ConfusedInIsolation(IdeaOf(e),m)"}
+{"id": "IIp29", "latin": "sit2317", "demo": "dem2319", "cites": ["IIp27", "IIp13", "Ia6"], "formula": "∀ m e, HumanMind(m) ∧ BodilyAffectionOf(e,m) → ¬InvolvesAdequateKnowledge(IdeaOf(IdeaOf(e)),m)"}
+{"id": "IIp30", "latin": "sit2353", "demo": "dem2355", "cites": ["IIa1", "Ip21", "Ip28", "IIp9", "IIp11"], "formula": "∀ m, HumanMind(m) → OnlyInadequateKnowledge(m,DurationOf(BodyOf(m)))"}
+{"id": "IIp31", "latin": "sit2373", "demo": "dem2375", "cites": ["Ip28", "IIp30"], "formula": "∀ m x, HumanMind(m) ∧ ExternalSingular(x,m) → OnlyInadequateKnowledge(m,DurationOf(x))"}
+{"id": "IIp32", "latin": "116", "demo": "dem2395", "cites": ["IIp7", "Ia6"], "formula": "∀ i, Idea(i) → TrueIn(i,God)"}
+{"id": "IIp33", "latin": "sit2399", "demo": "dem2400", "cites": ["IIp32", "Ip15"], "formula": "∀ i, Idea(i) → ¬(∃ x, PositiveIn(x,i) ∧ GroundOfFalsity(x,i))"}
+{"id": "IIp34", "latin": "sit2407", "demo": "dem2408", "cites": ["IIp11", "IIp32"], "formula": "∀ m i, HumanMind(m) ∧ AdequateIn(i,m) → TrueIdea(i)"}
+{"id": "IIp35", "latin": "sit2415", "demo": "dem2419", "cites": ["IIp33"], "formula": "∀ i, Idea(i) → (FalseIdea(i) ↔ InadequateWithPrivation(i))"}
+{"id": "IIp36", "latin": "sit2450", "demo": "dem2454", "cites": ["Ip15", "IIp32", "IIp7", "IIp24", "IIp28", "IIp6"], "formula": "∀ i j, InadequateIdea(i) ∧ AdequateIdea(j) → SameNecessity(i,j)"}
+{"id": "IIp37", "latin": "sit2462", "demo": "dem2465", "cites": ["IId2"], "formula": "∀ x y, CommonToAll(x) ∧ EquallyInPartAndWhole(x) ∧ Singular(y) → ¬ConstitutesEssence(x,y)"}
+{"id": "IIp38", "latin": "sit2471", "demo": "dem2473", "cites": ["IIp7", "IIp16", "IIp25", "IIp27", "IIp12", "IIp13", "IIp11"], "formula": "∀ x, CommonToAll(x) ∧ EquallyInPartAndWhole(x) → OnlyConceivableAdequately(x)"}
+{"id": "IIp39", "latin": "sit2494", "demo": "dem2498", "cites": ["IIp7", "IIp16", "IIp13", "IIp11"], "formula": "∀ x m, SharedPeculiarityOfHabitualBodies(x,m) ∧ EquallyThroughoutThoseBodies(x,m) → AdequateIn(IdeaOf(x),m)"}
+{"id": "IIp40", "latin": "sit2519", "demo": "dem2521", "cites": ["IIp11"], "formula": "∀ i m, FollowsFromAdequateIdeas(i,m) → AdequateIn(i,m)"}
+{"id": "IIp41", "latin": "sit2625", "demo": "dem2629", "cites": ["IIp35", "IIp34", "IIp40"], "formula": "∀ k, (GroundsError(k) → FirstKind(k)) ∧ ((SecondKind(k) ∨ ThirdKind(k)) → Necessary(TrueCognition(k)))"}
+{"id": "IIp42", "latin": "sit2636", "demo": "dem2638", "cites": ["IIp40"], "formula": "∀ k, KindOfKnowledge(k) → (TeachesTruthDistinction(k) ↔ (SecondKind(k) ∨ ThirdKind(k)))"}
+{"id": "IIp43", "latin": "sit2643", "demo": "dem2645", "cites": ["IIp11", "IIp20", "IIp34"], "formula": "∀ m i t, HasTrueIdeaAt(m,i,t) → KnowsItTrueAt(m,i,t) ∧ ¬Possible(DoubtsTruthAt(m,i,t))"}
+{"id": "IIp44", "latin": "sit2708", "demo": "dem2710", "cites": ["IIp41", "Ia6", "Ip29"], "formula": "∀ m x, ConsidersByReason(m,x) → SeesAsNecessary(m,x) ∧ ¬SeesAsContingent(m,x)"}
+{"id": "IIp45", "latin": "sit2771", "demo": "dem2773", "cites": ["IIp8", "Ip15", "IIp6", "Ia4", "Id6"], "formula": "∀ x, Singular(x) ∧ Exists(x) → Necessary(Involves(IdeaOf(x),EternalInfiniteEssenceOfGod))"}
+{"id": "IIp46", "latin": "sit2794", "demo": "dem2796", "cites": ["IIp45", "IIp38"], "formula": "∀ i, Idea(i) → AdequateAndPerfect(DivineKnowledgeIn(i))"}
+{"id": "IIp47", "latin": "sit2806", "demo": "dem2807", "cites": ["IIp22", "IIp23", "IIp19", "IIp16", "IIp17", "IIp45", "IIp46"], "formula": "∀ m, HumanMind(m) → AdequateKnowledge(m,EternalInfiniteEssenceOfGod)"}
+{"id": "IIp48", "latin": "sit2846", "demo": "dem2849", "cites": ["IIp11", "Ip17", "Ip28"], "formula": "∀ m v, Mind(m) → ¬AbsoluteWillIn(m) ∧ (VolitionIn(v,m) → (∃ c, DeterminesVolition(c,v) ∧ RegressOfCauses(c)))"}
+{"id": "IIp49", "latin": "sit2886", "demo": "dem2888", "cites": ["IIp48", "IIa3", "IId2"], "formula": "∀ v m, VolitionIn(v,m) → (∃ i, IdeaIn(i,m) ∧ InvolvesAsIdea(i,v))"}
+{"id": "IIIp1", "latin": "sit3222", "demo": "dem3225", "cites": ["IIp40", "IIp11", "Ip36", "IIId1", "IIp9", "IIId2"], "formula": "∀ m i, HumanMind(m) → (AdequateIn(i,m) → Necessary(ActiveInRespect(m,i))) ∧ (InadequateIn(i,m) → Necessary(PassiveInRespect(m,i)))"}
+{"id": "IIIp2", "latin": "sit3257", "demo": "dem3259", "cites": ["IIp6", "IId1", "IIp11"], "formula": "∀ b m, BodyMindPair(b,m) → ¬Possible(DeterminesThought(b,m)) ∧ ¬Possible(DeterminesBody(m,b))"}
+{"id": "IIIp3", "latin": "sit3396", "demo": "dem3400", "cites": ["IIp11", "IIp13", "IIp15", "IIp38", "IIp29", "IIIp1"], "formula": "∀ x, (MentalAction(x) → FromAdequateIdeasAlone(x)) ∧ (Passion(x) → FromInadequateIdeasAlone(x))"}
+{"id": "IIIp4", "latin": "sit3420", "demo": "dem3421", "cites": [], "formula": "∀ c x, Destroys(c,x) → ExternalTo(c,x)"}
+{"id": "IIIp5", "latin": "sit3427", "demo": "dem3431", "cites": ["IIIp4"], "formula": "∀ x y, Possible(Destroys(x,y)) → ContraryInThatRespect(x,y) ∧ ¬CoexistInSameSubjectAsSuch(x,y)"}
+{"id": "IIIp6", "latin": "sit3436", "demo": "dem3437", "cites": ["Ip25", "Ip34", "IIIp4", "IIIp5"], "formula": "∀ x, Thing(x) → StrivesAsFarAsItCanToPersist(x)"}
+{"id": "IIIp7", "latin": "sit3447", "demo": "dem3449", "cites": ["Ip36", "Ip29", "IIIp6"], "formula": "∀ x, Thing(x) → Conatus(x) = ActualEssence(x)"}
+{"id": "IIIp8", "latin": "sit3459", "demo": "dem3461", "cites": ["IIIp4"], "formula": "∀ x, Thing(x) → IndefiniteDurationInvolved(Conatus(x)) ∧ ¬FiniteDurationInvolved(Conatus(x))"}
+{"id": "IIIp9", "latin": "sit3471", "demo": "dem3474", "cites": ["IIIp3", "IIIp7", "IIIp8", "IIp23"], "formula": "∀ m i, Mind(m) ∧ (ClearIn(i,m) ∨ ConfusedIn(i,m)) → StrivesIndefinitely(m) ∧ AwareOf(m,Conatus(m))"}
+{"id": "IIIp10", "latin": "sit3498", "demo": "dem3500", "cites": ["IIIp5", "IIp9", "IIp11", "IIp13", "IIIp7"], "formula": "∀ m i, HumanMind(m) ∧ ExcludesBeingOf(i,BodyOf(m)) → ¬Possible(IdeaIn(i,m)) ∧ ContraryTo(i,m)"}
+{"id": "IIIp11", "latin": "sit3511", "demo": "dem3514", "cites": ["IIp7", "IIp14"], "formula": "∀ m x d, HumanMind(m) ∧ AltersBodilyPower(x,BodyOf(m),d) → AltersThinkingPower(IdeaOf(x),m,d)"}
+{"id": "IIIp12", "latin": "sit3561", "demo": "dem3563", "cites": ["IIp17", "IIp7", "IIIp11", "IIIp6", "IIIp9", "IIIpost1"], "formula": "∀ x m, SupportsPower(x,BodyOf(m)) → StrivesToImagine(m,x)"}
+{"id": "IIIp13", "latin": "sit3578", "demo": "dem3581", "cites": ["IIIp12", "IIp17", "IIIp9"], "formula": "∀ m x, Imagines(m,x) ∧ HindersPower(x,BodyOf(m)) → StrivesToRecallExcluders(m,x)"}
+{"id": "IIIp14", "latin": "sit3602", "demo": "dem3604", "cites": ["IIp18", "IIp16", "IIId3"], "formula": "∀ m a b, OnceCoaffected(m,a,b) ∧ LaterAffected(m,a) → AlsoAffected(m,b)"}
+{"id": "IIIp15", "latin": "sit3613", "demo": "dem3614", "cites": ["IIIp14", "IIIp11", "IIIpost1"], "formula": "∀ x, Thing(x) → Possible(AccidentalCause(x,Joy) ∨ AccidentalCause(x,Sadness) ∨ AccidentalCause(x,Desire))"}
+{"id": "IIIp16", "latin": "sit3651", "demo": "dem3657", "cites": ["IIIp14", "IIIp15"], "formula": "∀ m x y, ImaginedSimilarity(m,x,y) → (HabitualJoyFrom(m,y) → Loves(m,x)) ∧ (HabitualSadnessFrom(m,y) → Hates(m,x))"}
+{"id": "IIIp17", "latin": "sit3667", "demo": "dem3670", "cites": ["IIIp13", "IIIp16"], "formula": "∀ m x y, HabitualSadnessFrom(m,x) ∧ EquallyJoyfulAnalogue(m,y,x) ∧ ImaginedSimilarity(m,x,y) → Hates(m,x) ∧ Loves(m,x)"}
+{"id": "IIIp18", "latin": "sit3700", "demo": "dem3702", "cites": ["IIp17", "IIp44", "IIp16"], "formula": "∀ i x, PastOrFutureImage(i,x) → SameJoyOrSadnessAsPresentImage(i,x)"}
+{"id": "IIIp19", "latin": "sit3745", "demo": "dem3747", "cites": ["IIIp12", "IIIp13", "IIp17", "IIIp11"], "formula": "∀ m x, Loves(m,x) → (ImaginesDestroyed(m,x) → Saddened(m)) ∧ (ImaginesPreserved(m,x) → Rejoices(m))"}
+{"id": "IIIp20", "latin": "sit3761", "demo": "dem3762", "cites": ["IIIp13", "IIIp11"], "formula": "∀ m x, Hates(m,x) ∧ ImaginesDestroyed(m,x) → Rejoices(m)"}
+{"id": "IIIp21", "latin": "sit3771", "demo": "dem3775", "cites": ["IIIp19", "IIIp11"], "formula": "∀ m x a, Loves(m,x) ∧ ImaginesJoyOrSadness(m,x,a) → SharesAffectWithMatchingIntensityOrder(m,x,a)"}
+{"id": "IIIp22", "latin": "sit3792", "demo": "dem3795", "cites": ["IIIp21", "IIIp13"], "formula": "∀ m x y, Loves(m,x) → (ImaginesGladdening(m,y,x) → Loves(m,y)) ∧ (ImaginesSaddening(m,y,x) → Hates(m,y))"}
+{"id": "IIIp23", "latin": "sit3816", "demo": "dem3822", "cites": ["IIIp11", "IIIp20", "IIIp13"], "formula": "∀ m x a, Hates(m,x) ∧ ImaginesJoyOrSadness(m,x,a) → OppositeAffectWithMatchingIntensityOrder(m,x,a)"}
+{"id": "IIIp24", "latin": "sit3840", "demo": "dem3843", "cites": ["IIIp22"], "formula": "∀ m x y, Hates(m,x) → (ImaginesGladdening(m,y,x) → Hates(m,y)) ∧ (ImaginesSaddening(m,y,x) → Loves(m,y))"}
+{"id": "IIIp25", "latin": "sit3850", "demo": "dem3853", "cites": ["IIIp21", "IIIp12", "IIp17", "IIIp13"], "formula": "∀ x m y, (x = m ∨ Loves(m,x)) → (ImaginesGladdening(m,y,x) → StrivesToAffirmOf(m,y,x)) ∧ (ImaginesSaddening(m,y,x) → StrivesToDenyOf(m,y,x))"}
+{"id": "IIIp26", "latin": "sit3864", "demo": "dem3867", "cites": ["IIIp23", "IIIp25", "IIIp21"], "formula": "∀ m x y, Hates(m,x) → (ImaginesSaddening(m,y,x) → StrivesToAffirmOf(m,y,x)) ∧ (ImaginesGladdening(m,y,x) → StrivesToDenyOf(m,y,x))"}
+{"id": "IIIp27", "latin": "sit3884", "demo": "dem3887", "cites": ["IIp17", "IIp16", "IIIp23"], "formula": "∀ m x a, LikeSelf(m,x) ∧ PreviouslyNeutral(m,x) ∧ ImaginesAffected(m,x,a) → SimilarlyAffected(m,a)"}
+{"id": "IIIp28", "latin": "sit3936", "demo": "dem3941", "cites": ["IIIp12", "IIp17", "IIp7", "IIp11", "IIIp9", "IIIp13", "IIIp20"], "formula": "∀ m x, (SeenAsPromotingJoy(m,x) → StrivesToRealize(m,x)) ∧ (SeenAsOpposingJoy(m,x) → StrivesToRemoveOrDestroy(m,x))"}
+{"id": "IIIp29", "latin": "sit3958", "demo": "dem3961", "cites": ["IIIp27", "IIIp13", "IIIp28"], "formula": "∀ m x, (ImaginesPublicJoyAt(m,x) → StrivesToDo(m,x)) ∧ (ImaginesPublicAversionTo(m,x) → AverseToDoing(m,x))"}
+{"id": "IIIp30", "latin": "sit3978", "demo": "dem3983", "cites": ["IIIp27", "IIp19", "IIp23"], "formula": "∀ m x, Did(m,x) → (ImaginesPublicJoyAt(m,x) → RejoicesWithIdeaOfSelfAsCause(m)) ∧ (ImaginesPublicSadnessAt(m,x) → SaddenedWithIdeaOfSelfAsCause(m))"}
+{"id": "IIIp31", "latin": "sit4011", "demo": "dem4016", "cites": ["IIIp27", "IIIp17"], "formula": "∀ m n x, (ImaginesConcordantAttitude(m,n,x) → Reinforced(m,x)) ∧ (ImaginesOpposedLoveAndAversion(m,n,x) → Vacillates(m,x))"}
+{"id": "IIIp32", "latin": "sit4039", "demo": "dem4041", "cites": ["IIIp27", "IIIp28"], "formula": "∀ x m n, ExclusiveGood(x) ∧ ImaginesEnjoying(m,n,x) → StrivesToPreventPossession(m,n,x)"}
+{"id": "IIIp33", "latin": "sit4065", "demo": "dem4067", "cites": ["IIIp12", "IIIp29", "IIIp13"], "formula": "∀ m x, LikeSelf(m,x) ∧ Loves(m,x) → StrivesForReciprocalLove(m,x)"}
+{"id": "IIIp34", "latin": "sit4076", "demo": "dem4078", "cites": ["IIIp33", "IIIp13", "IIIp11", "IIIp30"], "formula": "∀ m x t u, Loves(m,x) ∧ ImaginesStrongerReturn(m,x,t,u) → GreaterGlory(m,t,u)"}
+{"id": "IIIp35", "latin": "sit4090", "demo": "dem4093", "cites": ["IIIp34", "IIIp30", "IIIp28", "IIIp31", "IIIp11", "IIIp13", "IIIp15", "IIIp23"], "formula": "∀ m x y, Loves(m,x) ∧ ImaginesRivalBondAtLeastAsClose(m,x,y) ∧ FormerlyExclusive(m,x) → Hates(m,x) ∧ Envies(m,y)"}
+{"id": "IIIp36", "latin": "sit4131", "demo": "dem4133", "cites": ["IIIp15", "IIIp28"], "formula": "∀ m x t, RecallsFormerDelight(m,x,t) → DesiresWithSameCircumstances(m,x,t)"}
+{"id": "IIIp37", "latin": "sit4151", "demo": "dem4153", "cites": ["IIIp11", "IIIp7", "IIIp5", "IIIp9"], "formula": "∀ a b x y, GreaterJoySadnessLoveOrHate(a,b) ∧ DesiresArisingRespectively(x,y,a,b) → Stronger(x,y)"}
+{"id": "IIIp38", "latin": "sit4175", "demo": "dem4178", "cites": ["IIIp13", "IIIp28", "IIIp21", "IIIp37", "IIIp33", "IIIp23", "IIIp11"], "formula": "∀ m x, CompleteReversalToHate(m,x) ∧ EqualOtherCauses(m,x) → MoreHatredThanWithoutLove(m,x) ∧ HatredIncreasesWithPriorLove(m,x)"}
+{"id": "IIIp39", "latin": "sit4197", "demo": "dem4202", "cites": ["IIIp13", "IIIp28", "IIIp37"], "formula": "∀ m x, (Hates(m,x) ∧ ¬FearsWorseFromHarm(m,x) → StrivesToHarm(m,x)) ∧ (Loves(m,x) ∧ ¬FearsWorseFromBenefit(m,x) → StrivesToBenefit(m,x))"}
+{"id": "IIIp40", "latin": "sit4242", "demo": "dem4244", "cites": ["IIIp27", "IIIp13"], "formula": "∀ m x, ImaginesHatedBy(m,x) ∧ ¬ThinksGaveCause(m,x) → Hates(m,x)"}
+{"id": "IIIp41", "latin": "sit4283", "demo": "dem4286", "cites": ["IIIp40"], "formula": "∀ m x, ImaginesLovedBy(m,x) ∧ ¬ThinksGaveCause(m,x) → Loves(m,x)"}
+{"id": "IIIp42", "latin": "sit4307", "demo": "dem4309", "cites": ["IIIp33", "IIIp34", "IIIp30", "IIIp12", "IIIp19"], "formula": "∀ m x, BenefitsFromLoveOrHopeOfGlory(m,x) ∧ SeesIngratitude(m,x) → Saddened(m)"}
+{"id": "IIIp43", "latin": "sit4320", "demo": "dem4321", "cites": ["IIIp40", "IIIp30", "IIIp29", "IIIp41", "IIIp37", "IIIp26"], "formula": "∀ m x, (ReciprocalHate(m,x) → HatredGrows(m,x)) ∧ (Hates(m,x) → Possible(LoveRemovesHate(m,x)))"}
+{"id": "IIIp44", "latin": "sit4337", "demo": "dem4339", "cites": ["IIIp13", "IIIp37"], "formula": "∀ m x, HateCompletelyOvercomeByLove(m,x) → Loves(m,x) ∧ MoreLoveThanWithoutHate(m,x)"}
+{"id": "IIIp45", "latin": "sit4363", "demo": "dem4365", "cites": ["IIIp40", "IIIp13", "IIIp21"], "formula": "∀ m x y, LikeSelf(m,x) ∧ LikeSelf(m,y) ∧ Loves(m,y) ∧ ImaginesHating(m,x,y) → Hates(m,x)"}
+{"id": "IIIp46", "latin": "sit4373", "demo": "dem4378", "cites": ["IIIp16"], "formula": "∀ m x g a y, AffectedUnderForeignGroupDescription(m,x,g,a) ∧ Member(y,g) → (a = Joy → Loves(m,y)) ∧ (a = Sadness → Hates(m,y))"}
+{"id": "IIIp47", "latin": "sit4380", "demo": "dem4382", "cites": ["IIIp27"], "formula": "∀ m x, JoyAtImaginedHarmToHated(m,x) → Saddened(m)"}
+{"id": "IIIp48", "latin": "sit4414", "demo": "dem4418", "cites": ["IIIp13"], "formula": "∀ a m x, LoveOrHateOf(a,m,x) → (CauseReassigned(a,x) → Dissolved(a)) ∧ (CauseShared(a,x) → Diminished(a))"}
+{"id": "IIIp49", "latin": "sit4427", "demo": "dem4429", "cites": ["Id7", "IIIp13", "IIIp48"], "formula": "∀ a b, EqualCausalGround(a,b) ∧ MatchedLoveOrHate(a,b) ∧ ObjectImaginedFree(a) ∧ ObjectImaginedNecessary(b) → Stronger(a,b)"}
+{"id": "IIIp50", "latin": "sit4444", "demo": "dem4445", "cites": ["IIIp15", "IIIp18"], "formula": "∀ x, Thing(x) → Possible(AccidentalCause(x,Hope) ∨ AccidentalCause(x,Fear))"}
+{"id": "IIIp51", "latin": "sit4471", "demo": "dem4474", "cites": ["IIp13", "IIpost3", "IIphys3"], "formula": "Possible(∃ m n x, m ≠ n ∧ DifferentlyAffectedBy(m,n,x)) ∧ Possible(∃ m x t u, t ≠ u ∧ AffectedDifferentlyOverTime(m,x,t,u))"}
+{"id": "IIIp52", "latin": "sit4520", "demo": "dem4525", "cites": ["IIp18"], "formula": "∀ m x y, (PreviouslySeenWithOthers(m,x) ∨ OnlyCommonTraitsImagined(m,x)) ∧ SingularityImagined(m,y) → ContemplatesLonger(m,y,x)"}
+{"id": "IIIp53", "latin": "sit4580", "demo": "dem4582", "cites": ["IIp19", "IIp23", "IIIp11"], "formula": "∀ m, ContemplatesSelfAndPower(m) → Rejoices(m) ∧ JoyGrowsWithDistinctness(m)"}
+{"id": "IIIp54", "latin": "sit4598", "demo": "dem4599", "cites": ["IIIp7"], "formula": "∀ m x, StrivesToImagine(m,x) → AffirmsActingPowerOfMind(x,m)"}
+{"id": "IIIp55", "latin": "sit4606", "demo": "dem4607", "cites": ["IIIp54", "IIIp11"], "formula": "∀ m, ImaginesImpotence(m) → Saddened(m)"}
+{"id": "IIIp56", "latin": "sit4676", "demo": "dem4681", "cites": ["IIIp11", "IIIp1", "IIIp3", "IIp40", "IIp17", "IIIp9"], "formula": "∀ a, BasicOrDerivativeAffect(a) → AsManySpeciesAsAffectingObjects(a)"}
+{"id": "IIIp57", "latin": "sit4746", "demo": "dem4748", "cites": ["IIIp9", "IIIp11"], "formula": "∀ x y a b, Individuals(x,y) ∧ CorrespondingAffects(a,b,x,y) → DifferenceTracksEssences(a,b,x,y)"}
+{"id": "IIIp58", "latin": "sit4794", "demo": "dem4797", "cites": ["IIIp53", "IIp43", "IIp40", "IIIp1", "IIIp9"], "formula": "(∃ a, ActiveJoy(a)) ∧ (∃ b, ActiveDesire(b))"}
+{"id": "IIIp59", "latin": "sit4812", "demo": "dem4814", "cites": ["IIIp11", "IIIp1", "IIIp58"], "formula": "∀ a, ActiveAffect(a) → RelatedTo(a,Joy) ∨ RelatedTo(a,Desire)"}
+{"id": "IVp1", "latin": "sit5520", "demo": "dem5521", "cites": ["IIp35", "IIp33", "IIp32", "IIIp4"], "formula": "∀ i x, FalseIdea(i) ∧ PositiveIn(x,i) → ¬RemovedByTruthAsSuch(x)"}
+{"id": "IVp2", "latin": "sit5562", "demo": "dem5564", "cites": ["IIId2", "IIId1"], "formula": "∀ x, Human(x) → PassiveInsofarDependentPartOfNature(x)"}
+{"id": "IVp3", "latin": "sit5570", "demo": "dem5572", "cites": ["IVa1"], "formula": "∀ x, Human(x) → LimitedPersistencePower(x) ∧ SurpassedWithoutBoundByExternalPowers(x)"}
+{"id": "IVp4", "latin": "sit5578", "demo": "dem5583", "cites": ["Ip24", "IIIp7", "Ip34", "IIIp4", "IIIp6", "IVp3", "Ip16", "Ip21"], "formula": "∀ x, Human(x) → PartOfNature(x) ∧ ¬Possible(OnlySelfExplainedChanges(x))"}
+{"id": "IVp5", "latin": "sit5621", "demo": "dem5624", "cites": ["IIId1", "IIId2", "IIIp7", "IIp16"], "formula": "∀ a m, PassionOf(a,m) → MeasuredByRelativeExternalPower(a,m) ∧ ¬MeasuredByOwnStrivingAlone(a,m)"}
+{"id": "IVp6", "latin": "sit5631", "demo": "dem5633", "cites": ["IVp5", "IVp3"], "formula": "∀ m, Human(m) → Possible(∃ a, PassionOf(a,m) ∧ OverpowersOtherActivity(a,m) ∧ PersistsStubbornly(a,m))"}
+{"id": "IVp7", "latin": "sit5639", "demo": "dem5641", "cites": ["IVp5", "IIp6", "IIIp5", "IIp12", "IVa1", "IIIgd1"], "formula": "∀ a b, Affect(a) ∧ RestrainedOrRemovedBy(a,b) → Affect(b) ∧ ContraryTo(b,a) ∧ Stronger(b,a)"}
+{"id": "IVp8", "latin": "sit5669", "demo": "dem5671", "cites": ["IVd1", "IVd2", "IIIp7", "IIIp11", "IIp22", "IIp21", "IIIgd1"], "formula": "∀ m, (KnowledgeOfGood(m) = ConsciousJoy(m)) ∧ (KnowledgeOfEvil(m) = ConsciousSadness(m))"}
+{"id": "IVp9", "latin": "sit5690", "demo": "dem5692", "cites": ["IIp17", "IIp16", "IIIgd1"], "formula": "∀ a b, SameAffectContrasted(a,b) ∧ CauseImaginedPresent(a) ∧ CauseImaginedAbsent(b) → Stronger(a,b)"}
+{"id": "IVp10", "latin": "sit5722", "demo": "dem5727", "cites": ["IVp9"], "formula": "∀ a b, SameObjectAndTemporalDirection(a,b) ∧ ImaginedTemporallyNearer(a,b) → Stronger(a,b)"}
+{"id": "IVp11", "latin": "sit5740", "demo": "dem5743", "cites": ["Ip33", "IVp9"], "formula": "∀ a b, OtherThingsEqual(a,b) ∧ ObjectImaginedNecessary(a) ∧ ObjectImaginedNonNecessary(b) → Stronger(a,b)"}
+{"id": "IVp12", "latin": "sit5752", "demo": "dem5755", "cites": ["IVd3", "IVd4", "IIIp18"], "formula": "∀ a b, OtherThingsEqual(a,b) ∧ BothKnownAbsent(a,b) ∧ ObjectImaginedPossible(a) ∧ ObjectImaginedContingent(b) → Stronger(a,b)"}
+{"id": "IVp13", "latin": "sit5780", "demo": "dem5782", "cites": ["IVd3", "IIp18", "IIp17", "IVp9"], "formula": "∀ a b, OtherThingsEqual(a,b) ∧ ObjectImaginedPast(a) ∧ AbsentContingentObject(b) → Stronger(a,b)"}
+{"id": "IVp14", "latin": "sit5796", "demo": "dem5798", "cites": ["IVp1", "IVp8", "IVp7", "IIIgd1"], "formula": "∀ k a, TrueMoralKnowledge(k) ∧ Affect(a) → ¬RestrainsAsTruth(k,a) ∧ (Restrains(k,a) → OperatesAsAffect(k))"}
+{"id": "IVp15", "latin": "sit5808", "demo": "dem5811", "cites": ["IVp8", "IIIp37", "IIIp3", "IIId2", "IIIp7", "IVp5", "IVp3", "IVp7", "IIIad1"], "formula": "∀ d, DesireFromTrueMoralKnowledge(d) → Possible(CheckedByManyPassionateDesires(d))"}
+{"id": "IVp16", "latin": "sit5831", "demo": "dem5834", "cites": ["IVp9", "IVp15"], "formula": "∀ d, FutureMoralDesire(d) → MoreEasilyCheckedByPresentPleasures(d)"}
+{"id": "IVp17", "latin": "sit5846", "demo": "dem5849", "cites": ["IVp16", "IVp12"], "formula": "∀ d, ContingentMoralDesire(d) → StillMoreEasilyCheckedByPresentDesires(d)"}
+{"id": "IVp18", "latin": "sit5867", "demo": "dem5869", "cites": ["IIIp7", "IIIp11", "IIIad1"], "formula": "∀ a b, OtherThingsEqual(a,b) ∧ DesireFromJoy(a) ∧ DesireFromSadness(b) → Stronger(a,b)"}
+{"id": "IVp19", "latin": "sit5942", "demo": "dem5944", "cites": ["IVp8", "IIIp28", "IIIp9", "IIIad1"], "formula": "∀ m x, (JudgesGood(m,x) → Necessary(SeeksByNature(m,x))) ∧ (JudgesBad(m,x) → Necessary(AvoidsByNature(m,x)))"}
+{"id": "IVp20", "latin": "sit5955", "demo": "dem5959", "cites": ["IVd8", "IIIp7", "IIIp4", "IIIp6"], "formula": "∀ m n, (GreaterPowerAndStrivingToPersist(m,n) → MoreVirtuous(m,n)) ∧ (NeglectsPreservation(m) → ImpotentInThatRespect(m))"}
+{"id": "IVp21", "latin": "sit5986", "demo": "dem5988", "cites": ["IIIp7", "IIIad1"], "formula": "∀ m, DesiresBlessedActivityAndLife(m) → DesiresActualExistenceAndActivity(m)"}
+{"id": "IVp22", "latin": "sit5995", "demo": "dem5996", "cites": ["IIIp7", "IVd8"], "formula": "∀ v, Virtue(v) → ¬ConceivablyPriorTo(v,SelfPreservingStriving)"}
+{"id": "IVp23", "latin": "sit6006", "demo": "dem6011", "cites": ["IIIp1", "IIId1", "IIId2", "IVd8"], "formula": "∀ m x, ActsAbsolutelyFromVirtue(m,x) → DeterminedByUnderstanding(m,x) ∧ ¬DeterminedAsInadequate(m,x)"}
+{"id": "IVp24", "latin": "sit6022", "demo": "dem6025", "cites": ["IVd8", "IIIp3", "IVp22"], "formula": "∀ m x, ActsAbsolutelyFromVirtue(m,x) ↔ RationalSelfPreservingActivityForOwnAdvantage(m,x)"}
+{"id": "IVp25", "latin": "sit6033", "demo": "dem6034", "cites": ["IIIp7", "IIIp6", "IVp22"], "formula": "∀ m, StrivesToPersist(m) → ¬ForSakeOfSomethingElse(Conatus(m))"}
+{"id": "IVp26", "latin": "sit6047", "demo": "dem6050", "cites": ["IIIp7", "IIIp6", "IIIp9", "IIp40", "IVp22", "IVp25", "IVd1"], "formula": "∀ m x, (RationalAim(m,x) → x = Understanding) ∧ (RationallyJudgedUseful(m,x) → PromotesUnderstanding(x))"}
+{"id": "IVp27", "latin": "sit6069", "demo": "dem6071", "cites": ["IVp26", "IIp41", "IIp43", "IIp40"], "formula": "∀ x, (CertainlyKnownGood(x) → PromotesUnderstanding(x)) ∧ (CertainlyKnownBad(x) → CanHinderUnderstanding(x))"}
+{"id": "IVp28", "latin": "sit6084", "demo": "dem6085", "cites": ["Id6", "Ip15", "IVp26", "IVp27", "IVd1", "IIIp1", "IIIp3", "IVp23"], "formula": "HighestGoodOfMind = KnowledgeOfGod ∧ HighestVirtueOfMind = KnowingGod"}
+{"id": "IVp29", "latin": "sit6098", "demo": "dem6102", "cites": ["IIp10", "Ip28", "IIp6", "IVp8", "IIIp11"], "formula": "∀ x m, (WhollyDifferent(x,m) → ¬HelpsOrHindersPower(x,m)) ∧ ((GoodFor(x,m) ∨ BadFor(x,m)) → Common(x,m))"}
+{"id": "IVp30", "latin": "sit6120", "demo": "dem6122", "cites": ["IVp8", "IIIp11", "IIIp4", "IIIp5"], "formula": "∀ x m, ¬BadByWhatIsShared(x,m) ∧ (BadFor(x,m) → ContraryInThatRespect(x,m))"}
+{"id": "IVp31", "latin": "sit6134", "demo": "dem6135", "cites": ["IVp30", "IIIp6"], "formula": "∀ x m, AgreesInNature(x,m) → Necessary(GoodInThatRespect(x,m))"}
+{"id": "IVp32", "latin": "sit6159", "demo": "dem6161", "cites": ["IIIp7", "IIIp3"], "formula": "∀ m n, BothSubjectToPassions(m,n) → ¬AgreementGroundedInPassivity(m,n)"}
+{"id": "IVp33", "latin": "sit6179", "demo": "dem6182", "cites": ["IIId1", "IIId2", "IIIp7", "IIIp56", "IIIp51"], "formula": "Possible(DiversityThroughPassions) ∧ Possible(InconstancyThroughPassions)"}
+{"id": "IVp34", "latin": "sit6194", "demo": "dem6196", "cites": ["IIIp16", "IIIp32", "IIIp55", "IIIp40", "IIIp39", "IVp30", "IIIp59"], "formula": "Possible(∃ m n, BothSubjectToPassions(m,n) ∧ MutuallyOpposed(m,n))"}
+{"id": "IVp35", "latin": "sit6235", "demo": "dem6237", "cites": ["IVp33", "IVp34", "IIIp3", "IIId2", "IVp19", "IIp41", "IVp31"], "formula": "∀ m n, BothGuidedByReason(m,n) → Necessary(AgreeInNatureAsRational(m,n))"}
+{"id": "IVp36", "latin": "sit6299", "demo": "dem6301", "cites": ["IVp24", "IVp26", "IVp28", "IIp47"], "formula": "CommonToAll(HighestGoodOfVirtuous) ∧ Possible(AllEquallyEnjoy(HighestGoodOfVirtuous))"}
+{"id": "IVp37", "latin": "sit6324", "demo": "dem6327", "cites": ["IVp35", "IVp19", "IVp24", "IVp26", "IIp11", "IIp47", "Ip15", "IIIp31", "IVp36", "IIIp37", "IIIad1"], "formula": "∀ m x, PursuesVirtue(m) ∧ DesiresGoodForSelf(m,x) → DesiresForOthers(m,x) ∧ DesireGrowsWithKnowledgeOfGod(m,x)"}
+{"id": "IVp38", "latin": "sit6469", "demo": "dem6475", "cites": ["IIp14", "IVp26", "IVp27"], "formula": "∀ x m, ((ExpandsCapacityToAffect(x,m) ∨ ExpandsCapacityToBeAffected(x,m)) → UsefulTo(x,m) ∧ UseTracksCapacityGain(x,m)) ∧ (ReducesBodilyCapacity(x,m) → HarmfulTo(x,m))"}
+{"id": "IVp39", "latin": "sit6483", "demo": "dem6487", "cites": ["IIp13", "IVp38", "IIpost4", "IIind1", "IIpost3", "IIpost6"], "formula": "∀ x m, (PreservesMotionRestRatio(x,m) → GoodFor(x,m)) ∧ (ChangesMotionRestRatio(x,m) → BadFor(x,m))"}
+{"id": "IVp40", "latin": "sit6531", "demo": "dem6534", "cites": ["IVp35", "IVp26", "IVp27"], "formula": "∀ x, (PromotesConcord(x) → Useful(x)) ∧ (IntroducesCivicDiscord(x) → Bad(x))"}
+{"id": "IVp41", "latin": "sit6539", "demo": "dem6540", "cites": ["IIIp11", "IVp38"], "formula": "DirectlyGood(Joy) ∧ ¬DirectlyBad(Joy) ∧ DirectlyBad(Sadness)"}
+{"id": "IVp42", "latin": "sit6546", "demo": "dem6548", "cites": ["IIIp11", "IVp39", "IVp38"], "formula": "¬Possible(Excessive(Cheerfulness)) ∧ AlwaysGood(Cheerfulness) ∧ AlwaysBad(Melancholy)"}
+{"id": "IVp43", "latin": "sit6563", "demo": "dem6565", "cites": ["IIIp11", "IVp6", "IVp38", "IVp41", "IVp5", "IVp3"], "formula": "Possible(Excessive(LocalPleasure) ∧ Bad(LocalPleasure)) ∧ ((Bad(LocalPleasure) ∨ BadInRespect(Joy)) → Possible(GoodAsCheck(Pain,TheExcess)))"}
+{"id": "IVp44", "latin": "sit6583", "demo": "dem6584", "cites": ["IIIp11", "IVp43", "IIIp37", "IVp6", "IIIad6"], "formula": "Possible(Excessive(LoveAffect)) ∧ Possible(Excessive(Desire))"}
+{"id": "IVp45", "latin": "sit6618", "demo": "dem6619", "cites": ["IIIp39", "IVp37"], "formula": "¬Possible(Good(Hatred))"}
+{"id": "IVp46", "latin": "sit6665", "demo": "dem6667", "cites": ["IVp45", "IVp19", "IVp37", "IIIp43", "IIIp44", "IIIp59"], "formula": "∀ m n, GuidedByReason(m) ∧ HostileTo(n,m) → StrivesAsAbleToRepayWithLoveOrGenerosity(m,n)"}
+{"id": "IVp47", "latin": "sit6687", "demo": "dem6690", "cites": ["IVp41", "IVp43", "IIIad12", "IIIad13"], "formula": "¬Possible(GoodInItself(Hope)) ∧ ¬Possible(GoodInItself(Fear))"}
+{"id": "IVp48", "latin": "sit6706", "demo": "dem6707", "cites": ["IVp26", "IVp27", "IIIad21", "IIIad22"], "formula": "AlwaysBad(Overestimation) ∧ AlwaysBad(Underestimation)"}
+{"id": "IVp49", "latin": "sit6710", "demo": "dem6711", "cites": ["IIIp41", "IIIp25", "IIIad30", "IIIad28"], "formula": "∀ m n, Overestimates(m,n) ∧ PerceivesOverestimation(n,m) → ReadilyMakesProud(n)"}
+{"id": "IVp50", "latin": "sit6720", "demo": "dem6721", "cites": ["IVp41", "IIIp27", "IVp37", "IVp27", "IIIad18"], "formula": "∀ m, GuidedByReason(m) → BadInItselfFor(Pity,m) ∧ UselessInItselfFor(Pity,m)"}
+{"id": "IVp51", "latin": "sit6750", "demo": "dem6751", "cites": ["IIIp59", "IIIp3", "IVp37", "IIIp11", "IIIad19"], "formula": "CompatibleWithReason(Favour) ∧ Possible(ArisesFromReason(Favour))"}
+{"id": "IVp52", "latin": "sit6770", "demo": "dem6772", "cites": ["IIIp3", "IIp40", "IIp43", "IIId2", "IIIad25"], "formula": "∀ x, Possible(∃ y, SelfContentment(y) ∧ ArisesFromReason(y)) ∧ (HighestSelfContentment(x) → ArisesFromReason(x))"}
+{"id": "IVp53", "latin": "sit6795", "demo": "dem6796", "cites": ["IIIp7", "IIIp55", "IVp26", "IIIad26"], "formula": "¬Virtue(Humility) ∧ ¬ArisesFromReason(Humility)"}
+{"id": "IVp54", "latin": "sit6813", "demo": "dem6815", "cites": ["IVp53", "IIIad27"], "formula": "∀ m, ¬Virtue(Repentance) ∧ ¬ArisesFromReason(Repentance) ∧ (Repents(m) → DoublyPowerless(m))"}
+{"id": "IVp55", "latin": "sit6834", "demo": "dem6835", "cites": ["IIIad28", "IIIad29"], "formula": "∀ m, (ExtremePride(m) ∨ ExtremeSelfAbasement(m)) → ExtremeSelfIgnorance(m)"}
+{"id": "IVp56", "latin": "sit6837", "demo": "dem6840", "cites": ["IVp22", "IVp24", "IIp43", "IVd8", "IVp55"], "formula": "∀ m, (ExtremePride(m) ∨ ExtremeSelfAbasement(m)) → IndicatesExtremeMentalImpotence(m)"}
+{"id": "IVp57", "latin": "sit6858", "demo": "dem6859", "cites": ["IIIp13", "IIIad28", "IIIad6"], "formula": "∀ m, Proud(m) → LikesFlatterersPresent(m) ∧ HatesGenerousPresent(m)"}
+{"id": "IVp58", "latin": "sit6912", "demo": "dem6913", "cites": ["IVp37", "IIIad30"], "formula": "CompatibleWithReason(Glory) ∧ Possible(ArisesFromReason(Glory))"}
+{"id": "IVp59", "latin": "sit6949", "demo": "dem6951", "cites": ["IIIp3", "IIId2", "IVp41", "IVp43", "IVp45", "IVp19"], "formula": "∀ m x, DeterminedToActionByPassion(m,x) → Possible(DeterminedByReasonWithoutPassion(m,x))"}
+{"id": "IVp60", "latin": "sit7001", "demo": "dem7006", "cites": ["IVp6", "IIIp6", "IIIp7", "IIIp12"], "formula": "∀ d m, DesireFromPartialJoyOrSadness(d,m) → ¬ConsidersWholeAdvantage(d,m)"}
+{"id": "IVp61", "latin": "sit7025", "demo": "dem7026", "cites": ["IIIp3", "IIId2", "IIIad1"], "formula": "∀ d, RationalDesire(d) → ¬Possible(Excessive(d))"}
+{"id": "IVp62", "latin": "sit7041", "demo": "dem7043", "cites": ["IIp44", "IIp43", "IIp41", "IId4"], "formula": "∀ a b, RationalTemporalVariants(a,b) → EquallyAffected(a,b)"}
+{"id": "IVp63", "latin": "sit7079", "demo": "dem7080", "cites": ["IIIp3", "IIIp59", "IIIad13"], "formula": "∀ m, GuidedByFear(m) ∧ DoesGoodToAvoidEvil(m) → ¬GuidedByReason(m)"}
+{"id": "IVp64", "latin": "sit7109", "demo": "dem7110", "cites": ["IVp8", "IIIp6", "IIIp7", "IIId2", "IIIp3", "IIp29", "IIIad3"], "formula": "∀ k, KnowledgeOfEvilToken(k) → InadequateCognition(k)"}
+{"id": "IVp65", "latin": "sit7121", "demo": "dem7122", "cites": ["IVp63"], "formula": "∀ m x y, GuidedByReason(m) → (GreaterGood(x,y) → Prefers(m,x,y)) ∧ (LesserEvil(x,y) → Prefers(m,x,y))"}
+{"id": "IVp66", "latin": "sit7137", "demo": "dem7139", "cites": ["IVp62", "IVp65"], "formula": "∀ m x y, GuidedByReason(m) → (GreaterFutureGoodVsPresent(x,y) → Prefers(m,x,y)) ∧ (LesserPresentEvilVsFuture(x,y) → Prefers(m,x,y))"}
+{"id": "IVp67", "latin": "sit7162", "demo": "dem7164", "cites": ["IVp63", "IVp24"], "formula": "∀ m, FreeHuman(m) → ThinksLeastOf(m,Death) ∧ MeditatesOnLifeNotDeath(m)"}
+{"id": "IVp68", "latin": "sit7171", "demo": "dem7173", "cites": ["IVp64"], "formula": "∀ m, BornFreeAndStillFree(m) → ¬FormsConceptOfGoodOrEvil(m)"}
+{"id": "IVp69", "latin": "sit7202", "demo": "dem7203", "cites": ["IVp7", "IVp5", "IVp3", "IIIp59", "IIIad40", "IIIad41"], "formula": "∀ m, FreeHuman(m) → EqualVirtueInAvoidingAndOvercomingDanger(m)"}
+{"id": "IVp70", "latin": "sit7220", "demo": "dem7223", "cites": ["IIIp39", "IIIp42", "IVp37"], "formula": "∀ m, FreeAmongIgnorant(m) → TriesAsAbleToDeclineTheirBenefits(m)"}
+{"id": "IVp71", "latin": "sit7246", "demo": "dem7247", "cites": ["IVp35", "IVp37", "IIIad34"], "formula": "∀ m n, MostGratefulToEachOther(m,n) → FreeHuman(m) ∧ FreeHuman(n)"}
+{"id": "IVp72", "latin": "sit7267", "demo": "dem7268", "cites": ["IVp24", "IVp31"], "formula": "∀ m, FreeHuman(m) → NeverActsDeceitfully(m) ∧ AlwaysActsInGoodFaith(m)"}
+{"id": "IVp73", "latin": "sit7285", "demo": "dem7289", "cites": ["IVp63", "IVp66", "IVp37"], "formula": "∀ m, GuidedByReason(m) → FreerUnderCommonDecisionThanAlone(m)"}
+{"id": "Vp1", "latin": "sit7713", "demo": "dem7716", "cites": ["IIp7", "IIp6", "IIp18", "IIIp2"], "formula": "∀ m, HumanMind(m) → SameOrderingOfThoughtsAndBodilyAffections(m,BodyOf(m))"}
+{"id": "Vp2", "latin": "sit7725", "demo": "dem7731", "cites": ["IIIad6", "IIIad7"], "formula": "∀ a x, DetachedAndReassociated(a,x) → DissolvedLoveHateAndVacillationToward(a,x)"}
+{"id": "Vp3", "latin": "sit7737", "demo": "dem7739", "cites": ["IIp21", "IIIp3", "IIIgd1"], "formula": "∀ a m t, Passion(a) ∧ FormsClearDistinctIdeaAt(m,a,t) → CeasesToBePassiveAt(a,t)"}
+{"id": "Vp4", "latin": "sit7748", "demo": "dem7750", "cites": ["IIp38", "IIp12", "IIp13", "IIlem2"], "formula": "∀ e, BodilyAffection(e) → Possible(∃ i, ClearDistinctConceptOf(i,e))"}
+{"id": "Vp5", "latin": "sit7803", "demo": "dem7806", "cites": ["IIIp49", "IVp11", "IIp35"], "formula": "∀ a b, SimplyImaginedWithoutModalQualification(a) ∧ OtherThingsEqual(a,b) → AtLeastAsStrong(a,b)"}
+{"id": "Vp6", "latin": "sit7817", "demo": "dem7819", "cites": ["Ip29", "Ip28", "Vp5", "IIIp48"], "formula": "∀ m n, UnderstandsMoreAsNecessary(m,n) → MorePowerOverAffects(m,n) ∧ SuffersLess(m,n)"}
+{"id": "Vp7", "latin": "sit7841", "demo": "dem7844", "cites": ["IIp17", "IVp6", "IVp9", "IIp40", "IIp38", "Va1"], "formula": "∀ a b, RationalAffect(a) ∧ AffectTowardAbsentSingular(b) → StrongerOverTime(a,b)"}
+{"id": "Vp8", "latin": "sit7867", "demo": "dem7868", "cites": ["IIIp7", "IVp5"], "formula": "∀ a b, MoreConcurrentExcitingCauses(a,b) → Stronger(a,b)"}
+{"id": "Vp9", "latin": "sit7874", "demo": "dem7879", "cites": ["IVp26", "IVp27", "IIIp7", "IIp11", "IIIp48"], "formula": "∀ a b, EqualIntensity(a,b) ∧ MoreDistinctCausesConsideredTogether(a,b) → LessHarmful(a,b) ∧ LessPassiveUnder(a,b) ∧ LessPerCause(a,b)"}
+{"id": "Vp10", "latin": "sit7897", "demo": "dem7900", "cites": ["IVp30", "IVp27", "IVp26", "IIp40", "IIp47", "Vp1"], "formula": "∀ m t, UntroubledByContraryAffects(m,t) → CanOrderBodilyAffectionsByIntellect(m,t)"}
+{"id": "Vp11", "latin": "sit7984", "demo": "dem7986", "cites": ["Vp8"], "formula": "∀ x y, ImageRelatedToMoreThings(x,y) → MoreFrequent(x,y) ∧ OccupiesMindMore(x,y)"}
+{"id": "Vp12", "latin": "sit7992", "demo": "dem7994", "cites": ["IIp40", "Vp11", "IIp18"], "formula": "∀ x y, ClearDistinctObjectImage(x) ∧ OtherImage(y) → EasierToAssociateWith(x,y)"}
+{"id": "Vp13", "latin": "sit8005", "demo": "dem8006", "cites": ["IIp18"], "formula": "∀ x y, LinkedToMoreImages(x,y) → MoreFrequent(x,y)"}
+{"id": "Vp14", "latin": "sit8009", "demo": "dem8011", "cites": ["Vp4", "Ip15"], "formula": "∀ m, Mind(m) → Possible(∀ e, BodilyAffectionOf(e,m) → ReferredToIdeaOfGod(m,e))"}
+{"id": "Vp15", "latin": "sit8015", "demo": "dem8017", "cites": ["IIIp53", "Vp14", "IIIad6"], "formula": "∀ m, ClearlyUnderstandsSelfAndAffects(m) → Loves(m,God) ∧ LoveTracksUnderstanding(m,God)"}
+{"id": "Vp16", "latin": "sit8023", "demo": "dem8024", "cites": ["Vp14", "Vp15", "Vp11"], "formula": "∀ a, LoveFromClearSelfUnderstanding(a) → Necessary(OccupiesMindMost(a))"}
+{"id": "Vp17", "latin": "sit8029", "demo": "dem8031", "cites": ["IIp32", "IId4", "Ip20", "IIIgd1", "IIIad2", "IIIad3"], "formula": "Passionless(God) ∧ ¬AffectedBy(God,Joy) ∧ ¬AffectedBy(God,Sadness)"}
+{"id": "Vp18", "latin": "sit8043", "demo": "dem8044", "cites": ["IIp46", "IIp47", "IIIp3", "IIIp59", "IIIad7"], "formula": "∀ m, Human(m) → ¬Possible(Hates(m,God))"}
+{"id": "Vp19", "latin": "sit8060", "demo": "dem8061", "cites": ["Vp17", "IIIp19", "IIIp28"], "formula": "∀ m, Loves(m,God) → ¬Possible(StrivesForReciprocalLove(m,God))"}
+{"id": "Vp20", "latin": "sit8066", "demo": "dem8069", "cites": ["IVp28", "IVp36", "IVp37", "Vp18", "IIIp35", "IIIp31", "IIIad23"], "formula": "∀ a, LoveFromClearSelfUnderstanding(a) → ¬Possible(TaintedByEnvyOrJealousy(a)) ∧ StrengthenedByImaginedFellowship(a)"}
+{"id": "Vp21", "latin": "sit8152", "demo": "dem8154", "cites": ["IIp8", "IIp26", "IIp17", "IIp18"], "formula": "∀ m t, ImaginesOrRemembersAt(m,t) → BodyEnduresAt(BodyOf(m),t)"}
+{"id": "Vp22", "latin": "sit8165", "demo": "dem8167", "cites": ["Ip25", "Ia4", "Ip16", "IIp3"], "formula": "∀ b, HumanBody(b) → Necessary(∃ i, IdeaInGod(i) ∧ ExpressesEternalAspectOfEssence(i,b))"}
+{"id": "Vp23", "latin": "sit8174", "demo": "dem8176", "cites": ["Vp22", "IIp13", "IIp8"], "formula": "∀ m, HumanMind(m) → ¬Possible(WhollyDestroyedWithBody(m)) ∧ (∃ x, RemainsOf(x,m) ∧ Eternal(x))"}
+{"id": "Vp24", "latin": "sit8210", "demo": "dem8212", "cites": ["Ip25"], "formula": "∀ m n, MoreUnderstandingOfSingulars(m,n) → MoreUnderstandingOfGod(m,n)"}
+{"id": "Vp25", "latin": "sit8214", "demo": "dem8215", "cites": ["IIp40", "Vp24", "IVp28", "IVd8", "IIIp7"], "formula": "HighestStrivingOfMind = ThirdKindUnderstanding ∧ HighestVirtueOfMind = ThirdKindUnderstanding"}
+{"id": "Vp26", "latin": "sit8226", "demo": "dem8228", "cites": ["IIIad1"], "formula": "∀ m n, MoreAptForThirdKind(m,n) → GreaterDesireForThirdKind(m,n)"}
+{"id": "Vp27", "latin": "sit8234", "demo": "dem8235", "cites": ["IVp28", "Vp25", "Vp24", "IIp43", "IIIad2", "IIIad25"], "formula": "∀ m, ThirdKindUnderstandingIn(m) → HighestSelfContentmentArises(m)"}
+{"id": "Vp28", "latin": "sit8247", "demo": "dem8249", "cites": ["IIp40", "IIIad1"], "formula": "¬Possible(Generates(FirstKindKnowledge,DesireForThirdKind)) ∧ Possible(Generates(SecondKindKnowledge,DesireForThirdKind))"}
+{"id": "Vp29", "latin": "sit8263", "demo": "dem8266", "cites": ["Vp21", "IIp26", "Id8", "IIp44", "Vp23", "IIp13"], "formula": "∀ m x, UnderstandsEternally(m,x) → ThroughEternalBodilyEssence(m,x) ∧ ¬ThroughPresentBodilyExistence(m,x)"}
+{"id": "Vp30", "latin": "sit8293", "demo": "dem8296", "cites": ["Id8"], "formula": "∀ m, KnowsSelfAndBodyEternally(m) → Necessary(Knows(m,God)) ∧ KnowsInAndThroughGod(m)"}
+{"id": "Vp31", "latin": "sit8304", "demo": "dem8306", "cites": ["Vp29", "Vp21", "Vp23", "Vp30", "IIp46", "IIp40", "IIId1"], "formula": "∀ k m, ThirdKindKnowledgeOf(k,m) → FormalCauseAsEternal(m,k)"}
+{"id": "Vp32", "latin": "sit8332", "demo": "dem8334", "cites": ["Vp27", "Vp30", "IIIad25"], "formula": "∀ m x, UnderstandsByThirdKind(m,x) → DelightsIn(m,x) ∧ AccompaniedByIdeaOfGodAsCause(m,x)"}
+{"id": "Vp33", "latin": "sit8347", "demo": "dem8350", "cites": ["Vp31", "Ia3"], "formula": "∀ a, IntellectualLoveFromThirdKind(a) → Eternal(a)"}
+{"id": "Vp34", "latin": "sit8364", "demo": "dem8365", "cites": ["IIp17", "IIp16", "Vp21", "IIIgd1"], "formula": "∀ m t, SubjectToPassionsAt(m,t) → BodyEnduresAt(BodyOf(m),t)"}
+{"id": "Vp35", "latin": "sit8384", "demo": "dem8385", "cites": ["Id6", "IId6", "IIp3", "Ip11", "Id1", "Vp32"], "formula": "(∃ a, IntellectualLoveOf(a,God,God) ∧ Infinite(a))"}
+{"id": "Vp36", "latin": "sit8391", "demo": "dem8396", "cites": ["Vp32", "IIIp3", "Ip25", "IIp11", "Vp35"], "formula": "∀ m a, HumanMind(m) ∧ IntellectualLoveOfMindTowardGod(m,a) → a = DivineSelfLoveAsExplainedThroughEternalEssenceOf(m) ∧ PartOf(a,InfiniteDivineLove)"}
+{"id": "Vp37", "latin": "sit8437", "demo": "dem8441", "cites": ["Vp33", "Vp29"], "formula": "∀ a x, IntellectualLoveFromThirdKind(a) ∧ Thing(x) → ¬ContraryTo(x,a) ∧ ¬Possible(Removes(x,a))"}
+{"id": "Vp38", "latin": "sit8452", "demo": "dem8455", "cites": ["IIp11", "Vp23", "Vp29", "Vp37", "IVp30"], "formula": "∀ m n, MoreUnderstoodBySecondAndThirdKinds(m,n) → LessPassivityToBadAffects(m,n) ∧ LessFearOfDeath(m,n)"}
+{"id": "Vp39", "latin": "sit8475", "demo": "dem8478", "cites": ["IVp38", "IVp30", "Vp10", "Vp14", "Vp15", "Vp16", "Vp33"], "formula": "∀ m, Human(m) ∧ HighlyCapableBody(BodyOf(m)) → GreatestPartEternal(MindOf(m))"}
+{"id": "Vp40", "latin": "sit8515", "demo": "dem8517", "cites": ["IId6", "IIIp3"], "formula": "∀ x y, (MorePerfect(x,y) → MoreActive(x,y) ∧ LessPassive(x,y)) ∧ (MoreActive(x,y) → MorePerfect(x,y))"}
+{"id": "Vp41", "latin": "sit8539", "demo": "dem8542", "cites": ["IVp22", "IVp24"], "formula": "EvenWithoutKnowingEternity(Primary(Piety) ∧ Primary(Religion) ∧ Primary(StrengthOfMind) ∧ Primary(Generosity))"}
+{"id": "Vp42", "latin": "sit8576", "demo": "dem8579", "cites": ["Vp36", "Vp32", "IIIp59", "IIIp3", "IVd8", "Vp3", "Vp38"], "formula": "Blessedness = VirtueItself ∧ ¬RewardOf(Blessedness,VirtueItself) ∧ ¬BecauseOf(EnjoyBlessedness,RestrainAppetites) ∧ BecauseOf(CanRestrainAppetites,EnjoyBlessedness)"}

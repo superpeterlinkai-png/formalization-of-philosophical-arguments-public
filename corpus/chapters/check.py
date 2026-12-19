@@ -3,7 +3,10 @@ from pathlib import Path
 import csv, json, re, subprocess, sys, tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SERIES = {"Leibniz":"LBN","Hume":"HUM","Husserl":"HUS"}
+SERIES = {"Leibniz":"LBN","Hume":"HUM","Husserl":"HUS",
+          "Spinoza":"SPN","Descartes":"DSC","Marx":"MRX","Aristotle":"ARI"}
+COUNTS = {"Leibniz":23, "Hume":23, "Husserl":23,
+          "Spinoza":126, "Descartes":36, "Marx":42, "Aristotle":42}
 
 def lean_expr(formula):
     """Decode this edition's typed notation. No proof search or rewriting."""
@@ -98,7 +101,7 @@ def main():
     for author,prefix in SERIES.items():
         source=ROOT/'catalog/chapters'/f'{author}.jsonl'
         rows=[json.loads(line) for line in source.read_text(encoding='utf8').splitlines() if line]
-        expected=[prefix+f'-{i:03d}' for i in range(1,24)]
+        expected=[prefix+f'-{i:03d}' for i in range(1,COUNTS[author]+1)]
         if [row['id'] for row in rows]!=expected:
             sys.exit('Unexpected chapter order in '+source.name)
         code=(HERE/(author+'.lean')).read_text(encoding='utf8')
@@ -120,7 +123,7 @@ def main():
         output.extend(result)
     with (HERE/'axioms.csv').open(encoding='utf8',newline='') as f:
         if list(csv.reader(f))!=output:sys.exit('Axiom inventory changed')
-    print(f'{len(output)-1} named results in three chapters, {sum(not ax for _,ax in output)} without reported axioms.')
+    print(f'{len(output)-1} named results in {len(SERIES)} chapters, {sum(not ax for _,ax in output)} without reported axioms.')
 
 if __name__=='__main__':
     main()

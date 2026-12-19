@@ -10,9 +10,13 @@ This growing research project reconstructs arguments from philosophical texts in
 
 ## Main project: Philosophical argument corpus
 
+[Spinoza](catalog/texts/Spinoza.md) · [Descartes](catalog/texts/Descartes.md) · [Marx](catalog/texts/Marx.md) · [Aristotle](catalog/texts/Aristotle.md) · [Ethica I–V](catalog/ETHICA.md)
+
 [G. W. Leibniz](catalog/texts/Leibniz.md) · [David Hume](catalog/texts/Hume.md) · [Edmund Husserl](catalog/texts/Husserl.md) · [Earlier selections](catalog/texts/Corpus.md) · [Source editions](catalog/SOURCES.md)
 
-The [argument index](catalog/INDEX.md) links 125 selections to textual references, formal logic and Lean 4. The [argument map](catalog/STRUCTURE.md) distinguishes thematic connections from dependencies between proofs. The chapters on Leibniz, Hume and Husserl contain 23 selections each. All 69 formulae are checked against the corresponding theorem types. Four additional proofs test changes in the assumptions.
+The [argument index](catalog/INDEX.md) links 371 selections to textual references, formal statements and Lean 4. The [argument map](catalog/STRUCTURE.md) separates thematic groupings from direct proof dependencies. Seven chapters contribute 315 of these selections. Lean checks each displayed formula against its declaration type.
+
+The [Ethics concordance](catalog/ETHICA.md) covers 259 numbered propositions and 111 foundational entries. These are definitions of claims to inspect alongside the Latin. The [126 Spinoza results](catalog/texts/Spinoza.md) test selected arguments, assumptions and countermodels. The two counts measure different things.
 
 The base edition covers 15 works in 17 Lean modules with 4,391 theorems. [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) presents 56 selected cases side by side as readings of the source texts, formal logic, and Lean proofs. The [argument index](catalog/INDEX.md) links each case to its source location and proof. **C01–C56** refer to the selected corpus cases; **Q01–Q21** refer to the propositions in the separate Kant study.
 
@@ -50,7 +54,7 @@ Use Lean 4.8.0 with Lake, Python 3.9 or later, Make and a POSIX shell. The check
 make check
 ~~~
 
-Use `make kant` for the trilingual article and its 217 declarations, `make corpus` for the 17 base modules, the three additional chapters and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
+Use `make kant` for the trilingual article and its 217 declarations, `make corpus` for the 17 base modules, the seven chapters, the Ethics concordance and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
 
 ## Statement on the use of AI
 

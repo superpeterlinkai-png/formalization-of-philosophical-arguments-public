@@ -1,0 +1,111 @@
+{"id": "Id1", "latin": "def11", "formula": "∀ x, SelfCause(x) ↔ EssenceEntailsBeing(x)"}
+{"id": "Id2", "latin": "def11", "formula": "∀ x, FiniteInKind(x) ↔ (∃ y, y ≠ x ∧ SameNature(x,y) ∧ CanLimit(y,x))"}
+{"id": "Id3", "latin": "def11", "formula": "∀ x, Sub(x) ↔ In(x,x) ∧ ConceivedThroughSelf(x)"}
+{"id": "Id4", "latin": "def11", "formula": "∀ x a, Attr(x,a) ↔ Sub(x) ∧ IntellectPerceivesAsConstitutingEssence(a,x)"}
+{"id": "Id5", "latin": "def11", "formula": "∀ x, Mode(x) ↔ (∃ y, y ≠ x ∧ In(x,y) ∧ ConceivedThrough(x,y))"}
+{"id": "Id6", "latin": "def11", "formula": "Sub(God) ∧ AbsolutelyInfinite(God) ∧ InfinitelyManyAttributes(God) ∧ (∀ a, Attr(God,a) → ExpressesEternalInfiniteEssence(a))"}
+{"id": "Id7", "latin": "exp30", "formula": "∀ x, (Free(x) ↔ ExistsByOwnNecessity(x) ∧ SelfDeterminedAlone(x)) ∧ (Compelled(x) ↔ ExternallyDeterminedToBeingAndAction(x))"}
+{"id": "Id8", "latin": "exp30", "formula": "∀ x, Eternal(x) ↔ ExistenceFollowsFromDefinitionAlone(x)"}
+{"id": "Ia1", "latin": "exp43", "formula": "∀ x, Exists(x) → In(x,x) ∨ (∃ y, y ≠ x ∧ In(x,y))"}
+{"id": "Ia2", "latin": "exp43", "formula": "∀ x, ¬(∃ y, y ≠ x ∧ ConceivedThrough(x,y)) → ConceivedThroughSelf(x)"}
+{"id": "Ia3", "latin": "exp43", "formula": "∀ x y, (DeterminateCause(x,y) → Necessary(EffectFollows(y))) ∧ (¬(∃ z, DeterminateCause(z,y)) → ¬Possible(EffectFollows(y)))"}
+{"id": "Ia4", "latin": "exp43", "formula": "∀ x y, Causes(x,y) → DependsOn(KnowledgeOf(y),KnowledgeOf(x)) ∧ Involves(KnowledgeOf(y),KnowledgeOf(x))"}
+{"id": "Ia5", "latin": "exp43", "formula": "∀ x y, ¬Common(x,y) → ¬ConceivedThrough(x,y) ∧ ¬Involves(ConceptOf(x),ConceptOf(y))"}
+{"id": "Ia6", "latin": "exp43", "formula": "∀ i, TrueIdea(i) → AgreesWith(i,ObjectOf(i))"}
+{"id": "Ia7", "latin": "exp43", "formula": "∀ x, ConceivableAsAbsent(x) → ¬EssenceEntailsBeing(x)"}
+{"id": "IId1", "latin": "def1406", "formula": "∀ x, Body(x) ↔ ModeUnder(x,Extension) ∧ DeterminatelyExpressesDivineEssence(x)"}
+{"id": "IId2", "latin": "def1406", "formula": "∀ x y, BelongsToEssence(x,y) ↔ GivenTogetherNecessarily(x,y) ∧ RemovedTogetherNecessarily(x,y)"}
+{"id": "IId3", "latin": "def1406", "formula": "∀ i, Idea(i) ↔ (∃ m, Mind(m) ∧ FormsAsThinking(m,i))"}
+{"id": "IId4", "latin": "def1406", "formula": "∀ i, AdequateIdea(i) ↔ Idea(i) ∧ HasAllIntrinsicMarksOfTruth(i)"}
+{"id": "IId5", "latin": "def1406", "formula": "∀ x, DurationOf(x) = IndefiniteContinuationOfExistence(x)"}
+{"id": "IId6", "latin": "def1406", "formula": "Reality = Perfection"}
+{"id": "IId7", "latin": "def1406", "formula": "∀ x, Singular(x) ↔ FiniteDeterminate(x)"}
+{"id": "IIa1", "latin": "axi1436", "formula": "∀ x, Human(x) → ¬EssenceEntailsNecessaryExistence(x)"}
+{"id": "IIa2", "latin": "axi1436", "formula": "∀ x, Human(x) → Thinks(x)"}
+{"id": "IIa3", "latin": "axi1436", "formula": "∀ m x, (NonIdeationalThoughtOf(m,x) → HasIdeaOf(m,x)) ∧ Possible(IdeaWithoutOtherModes(m,x))"}
+{"id": "IIa4", "latin": "axi1436", "formula": "∃ b, Body(b) ∧ PerceivedAsMultiplyAffected(b)"}
+{"id": "IIa5", "latin": "axi1436", "formula": "∀ x, Singular(x) ∧ SensedOrPerceivedByUs(x) → Body(x) ∨ ModeUnder(x,Thought)"}
+{"id": "IIpost1", "latin": "pos1955", "formula": "∀ b, HumanBody(b) → ComposedOfManyDiverseComplexIndividuals(b)"}
+{"id": "IIpost2", "latin": "pos1955", "formula": "∀ b, HumanBody(b) → HasFluidSoftAndHardParts(b)"}
+{"id": "IIpost3", "latin": "pos1955", "formula": "∀ b, HumanBody(b) → MultiplyAffectedFromOutside(b) ∧ (∀ x, Component(x,b) → MultiplyAffectedFromOutside(x))"}
+{"id": "IIpost4", "latin": "pos1955", "formula": "∀ b, HumanBody(b) → PreservationNeedsManyRegeneratingBodies(b)"}
+{"id": "IIpost5", "latin": "pos1955", "formula": "∀ x y b, RepeatedFluidImpactOnSoftPart(x,y,b) → ChangesSurfaceOf(x,y) ∧ LeavesTraceOn(x,y)"}
+{"id": "IIpost6", "latin": "pos1955", "formula": "∀ b, HumanBody(b) → CanMoveAndArrangeExternalBodiesInManyWays(b)"}
+{"id": "IIId1", "latin": "def3196", "formula": "∀ c e, Causes(c,e) → (AdequateCause(c,e) ↔ ClearlyUnderstoodThrough(e,c)) ∧ (PartialCause(c,e) ↔ ¬ClearlyUnderstoodThroughAlone(e,c))"}
+{"id": "IIId2", "latin": "def3196", "formula": "∀ x e, EventInOrFrom(e,x) → (ActsIn(x,e) ↔ AdequateCause(x,e)) ∧ (PassiveIn(x,e) ↔ PartialCause(x,e))"}
+{"id": "IIId3", "latin": "def3196", "formula": "∀ a, Affect(a) ↔ BodilyPowerChangeWithItsIdea(a)"}
+{"id": "IIIpost1", "latin": "pos3211", "formula": "∀ b, HumanBody(b) → Possible(PowerRaised(b)) ∧ Possible(PowerLowered(b)) ∧ Possible(AffectedWithoutPowerChange(b))"}
+{"id": "IIIpost2", "latin": "pos3211", "formula": "∀ b, HumanBody(b) → Possible(ManyChangesWithRetainedTracesAndImages(b))"}
+{"id": "IVd1", "latin": "def5476", "formula": "∀ x, Good(x) ↔ CertainlyKnownUsefulToUs(x)"}
+{"id": "IVd2", "latin": "def5476", "formula": "∀ x, Bad(x) ↔ CertainlyKnownToPreventAttainingAGood(x)"}
+{"id": "IVd3", "latin": "def5476", "formula": "∀ x, Singular(x) → (ContingentByEssenceAlone(x) ↔ ¬EssenceEntailsBeing(x) ∧ ¬EssenceExcludesBeing(x))"}
+{"id": "IVd4", "latin": "def5476", "formula": "∀ x, Singular(x) → (PossibleRelativeToCauses(x) ↔ UnknownWhetherCausesDeterminedToProduce(x))"}
+{"id": "IVd5", "latin": "def5476", "formula": "∀ a b, ConflictingAffects(a,b) ↔ Affect(a) ∧ Affect(b) ∧ PullInDifferentDirections(a,b)"}
+{"id": "IVd6", "latin": "210", "formula": "∀ a, TemporallyQualifiedAffect(a) ↔ Affect(a) ∧ RelatedToPastPresentOrFutureImage(a)"}
+{"id": "IVd7", "latin": "210", "formula": "∀ x, EndForWhichWeAct(x) → IsDesire(x)"}
+{"id": "IVd8", "latin": "210", "formula": "∀ m, Human(m) → VirtueOf(m) = PowerOfActingFromOwnNature(m)"}
+{"id": "IVa1", "latin": "210", "formula": "∀ x, Singular(x) → (∃ y, Singular(y) ∧ Stronger(y,x) ∧ Possible(Destroys(y,x)))"}
+{"id": "Va1", "latin": "axi7707", "formula": "∀ x a b, OpposedActionsIn(a,b,x) → Necessary(ChangeUntilOppositionCeases(a,b,x))"}
+{"id": "Va2", "latin": "axi7707", "formula": "∀ x y, Causes(x,y) ∧ ExplainsEssence(x,y) → DefinesPowerOf(PowerOf(x),y)"}
+{"id": "IIIad1", "latin": "190", "formula": "∀ a, IsDesire(a) ↔ HumanEssenceDeterminedToActionByAffection(a)"}
+{"id": "IIIad2", "latin": "191", "formula": "∀ a, IsJoy(a) ↔ TransitionToGreaterPerfection(a)"}
+{"id": "IIIad3", "latin": "191", "formula": "∀ a, IsSadness(a) ↔ TransitionToLesserPerfection(a)"}
+{"id": "IIIad4", "latin": "191", "formula": "∀ a, Wonder(a) ↔ FixedImageWithoutAssociations(a)"}
+{"id": "IIIad5", "latin": "192", "formula": "∀ a, Contempt(a) ↔ ImaginesAbsencesMoreThanPresences(a)"}
+{"id": "IIIad6", "latin": "192", "formula": "∀ a, IsLove(a) ↔ IsJoy(a) ∧ WithIdeaOfExternalCause(a)"}
+{"id": "IIIad7", "latin": "193", "formula": "∀ a, IsHate(a) ↔ IsSadness(a) ∧ WithIdeaOfExternalCause(a)"}
+{"id": "IIIad8", "latin": "193", "formula": "∀ a, Inclination(a) ↔ IsJoy(a) ∧ WithIdeaOfAccidentalCause(a)"}
+{"id": "IIIad9", "latin": "193", "formula": "∀ a, Aversion(a) ↔ IsSadness(a) ∧ WithIdeaOfAccidentalCause(a)"}
+{"id": "IIIad10", "latin": "193", "formula": "∀ a, Devotion(a) ↔ IsLove(a) ∧ DirectedToAdmiredPerson(a)"}
+{"id": "IIIad11", "latin": "193", "formula": "∀ a, Derision(a) ↔ IsJoy(a) ∧ FromImaginedContemptibleFeatureOfHatedObject(a)"}
+{"id": "IIIad12", "latin": "194", "formula": "∀ a, IsHope(a) ↔ IsJoy(a) ∧ Inconstant(a) ∧ FromDoubtfulPastOrFuture(a)"}
+{"id": "IIIad13", "latin": "194", "formula": "∀ a, IsFear(a) ↔ IsSadness(a) ∧ Inconstant(a) ∧ FromDoubtfulPastOrFuture(a)"}
+{"id": "IIIad14", "latin": "194", "formula": "∀ a, Confidence(a) ↔ IsJoy(a) ∧ FromPastOrFutureWithDoubtRemoved(a)"}
+{"id": "IIIad15", "latin": "194", "formula": "∀ a, Despair(a) ↔ IsSadness(a) ∧ FromPastOrFutureWithDoubtRemoved(a)"}
+{"id": "IIIad16", "latin": "195", "formula": "∀ a, Gaudium(a) ↔ IsJoy(a) ∧ WithIdeaOfUnexpectedPast(a)"}
+{"id": "IIIad17", "latin": "195", "formula": "∀ a, Remorse(a) ↔ IsSadness(a) ∧ WithIdeaOfUnexpectedPast(a)"}
+{"id": "IIIad18", "latin": "195", "formula": "∀ a, IsPity(a) ↔ IsSadness(a) ∧ WithIdeaOfHarmToSimilarOther(a)"}
+{"id": "IIIad19", "latin": "195", "formula": "∀ a, IsFavour(a) ↔ IsLove(a) ∧ DirectedToSomeoneBenefitingAnother(a)"}
+{"id": "IIIad20", "latin": "195", "formula": "∀ a, Indignation(a) ↔ IsHate(a) ∧ DirectedToSomeoneHarmingAnother(a)"}
+{"id": "IIIad21", "latin": "195", "formula": "∀ a, OverestimationAffect(a) ↔ OvervaluesAnotherFromLove(a)"}
+{"id": "IIIad22", "latin": "195", "formula": "∀ a, UnderestimationAffect(a) ↔ UndervaluesAnotherFromHate(a)"}
+{"id": "IIIad23", "latin": "196", "formula": "∀ a, Envy(a) ↔ IsHate(a) ∧ SadAtOthersSuccessAndGladAtMisfortune(a)"}
+{"id": "IIIad24", "latin": "196", "formula": "∀ a, Compassion(a) ↔ IsLove(a) ∧ GladAtOthersSuccessAndSadAtMisfortune(a)"}
+{"id": "IIIad25", "latin": "196", "formula": "∀ a, SelfContentment(a) ↔ IsJoy(a) ∧ FromContemplatingSelfAndPower(a)"}
+{"id": "IIIad26", "latin": "196", "formula": "∀ a, IsHumility(a) ↔ IsSadness(a) ∧ FromContemplatingOwnWeakness(a)"}
+{"id": "IIIad27", "latin": "197", "formula": "∀ a, IsRepentance(a) ↔ IsSadness(a) ∧ WithIdeaOfOwnActBelievedFree(a)"}
+{"id": "IIIad28", "latin": "197", "formula": "∀ a, IsPride(a) ↔ OvervaluesSelfFromSelfLove(a)"}
+{"id": "IIIad29", "latin": "198", "formula": "∀ a, SelfAbasement(a) ↔ UndervaluesSelfFromSadness(a)"}
+{"id": "IIIad30", "latin": "199", "formula": "∀ a, IsGlory(a) ↔ IsJoy(a) ∧ FromOwnActImaginedPraised(a)"}
+{"id": "IIIad31", "latin": "199", "formula": "∀ a, Shame(a) ↔ IsSadness(a) ∧ FromOwnActImaginedBlamed(a)"}
+{"id": "IIIad32", "latin": "199", "formula": "∀ a, Longing(a) ↔ IsDesire(a) ∧ SustainedByMemoryAndCheckedByOtherMemories(a)"}
+{"id": "IIIad33", "latin": "200", "formula": "∀ a, Emulation(a) ↔ IsDesire(a) ∧ FromImaginingTheSameDesireInOthers(a)"}
+{"id": "IIIad34", "latin": "200", "formula": "∀ a, Gratitude(a) ↔ DesireOrEndeavourToReturnLovingBenefit(a)"}
+{"id": "IIIad35", "latin": "200", "formula": "∀ a, Benevolence(a) ↔ IsDesire(a) ∧ ToBenefitPersonPitied(a)"}
+{"id": "IIIad36", "latin": "200", "formula": "∀ a, Anger(a) ↔ IsDesire(a) ∧ FromHateToHarmHatedPerson(a)"}
+{"id": "IIIad37", "latin": "201", "formula": "∀ a, Revenge(a) ↔ IsDesire(a) ∧ ToHarmInReturnFromReciprocalHate(a)"}
+{"id": "IIIad38", "latin": "201", "formula": "∀ a, Cruelty(a) ↔ IsDesire(a) ∧ ToHarmOneLovedOrPitied(a)"}
+{"id": "IIIad39", "latin": "201", "formula": "∀ a, Timidity(a) ↔ IsDesire(a) ∧ ToAvoidGreaterFearedEvilByLesser(a)"}
+{"id": "IIIad40", "latin": "201", "formula": "∀ a, Daring(a) ↔ IsDesire(a) ∧ ToActDespiteDangerFearedByPeers(a)"}
+{"id": "IIIad41", "latin": "201", "formula": "∀ a, Cowardice(a) ↔ DesireCheckedByFearOfDangerPeersFace(a)"}
+{"id": "IIIad42", "latin": "201", "formula": "∀ a, Consternation(a) ↔ AvoidanceCheckedByWonderAtFearedEvil(a)"}
+{"id": "IIIad43", "latin": "202", "formula": "∀ a, Courtesy(a) ↔ IsDesire(a) ∧ ToPleaseAndAvoidDispleasingOthers(a)"}
+{"id": "IIIad44", "latin": "202", "formula": "∀ a, Ambition(a) ↔ ImmoderateDesireForGlory(a)"}
+{"id": "IIIad45", "latin": "202", "formula": "∀ a, Gluttony(a) ↔ ImmoderateDesireOrLoveOfFeasting(a)"}
+{"id": "IIIad46", "latin": "202", "formula": "∀ a, Drunkenness(a) ↔ ImmoderateDesireAndLoveOfDrinking(a)"}
+{"id": "IIIad47", "latin": "202", "formula": "∀ a, Avarice(a) ↔ ImmoderateDesireAndLoveOfWealth(a)"}
+{"id": "IIIad48", "latin": "202", "formula": "∀ a, Lust(a) ↔ DesireAndLoveOfBodilyUnion(a)"}
+{"id": "IIIgd1", "latin": "203", "formula": "∀ a, Passion(a) ↔ ConfusedIdeaAffirmingChangedBodilyForce(a) ∧ DeterminesThoughtInOneDirection(a)"}
+{"id": "IIphys1", "latin": "axi1817", "formula": "∀ x, Body(x) → Moving(x) ∨ AtRest(x)"}
+{"id": "IIphys2", "latin": "axi1818", "formula": "∀ x, Body(x) → AdmitsVariationInSpeed(x)"}
+{"id": "IIphys3", "latin": "axi1863", "formula": "∀ x y, ExternalAffectionBy(x,y) → DependsOnBothNatures(x,y)"}
+{"id": "IIphys4", "latin": "axi1869", "formula": "∀ x y, Moving(x) ∧ AtRest(y) ∧ StrikesWithoutDisplacing(x,y) → Rebounds(x) ∧ EqualAnglesOfIncidenceAndReflection(x,y)"}
+{"id": "IIphys5", "latin": "axi1886", "formula": "∀ x y, LargerContactSurfaces(x,y) → HarderToRearrange(x,y)"}
+{"id": "IIind1", "latin": "axi1869", "formula": "∀ x, CompositeIndividual(x) ↔ ConstrainedTogether(x) ∨ CommunicateMotionInFixedRatio(x)"}
+{"id": "IIlem1", "latin": "lem1820", "formula": "∀ x y, DifferentBodies(x,y) → DistinguishedByMotionRestOrSpeed(x,y) ∧ ¬DistinguishedBySubstance(x,y)"}
+{"id": "IIlem2", "latin": "lem1827", "formula": "∀ x y, Body(x) ∧ Body(y) → Common(x,y)"}
+{"id": "IIlem3", "latin": "lem1832", "formula": "∀ x, Body(x) ∧ (Moving(x) ∨ AtRest(x)) → (∃ y, Body(y) ∧ y ≠ x ∧ DeterminesMotionOrRest(y,x))"}
+{"id": "IIlem4", "latin": "lem1895", "formula": "∀ x, ReplacedByEquallyManyLikeParts(x) → RetainsNatureAndForm(x)"}
+{"id": "IIlem5", "latin": "lem1906", "formula": "∀ x, PartsResizedPreservingMotionRestRatio(x) → RetainsNatureAndForm(x)"}
+{"id": "IIlem6", "latin": "lem1914", "formula": "∀ x, PartsRedirectedPreservingCommunication(x) → RetainsNatureAndForm(x)"}
+{"id": "IIlem7", "latin": "lem1923", "formula": "∀ x, WholeMotionVariesWithPartsAndRelationsPreserved(x) → RetainsNatureAndForm(x)"}

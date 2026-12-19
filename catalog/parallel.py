@@ -5,7 +5,7 @@ HERE=Path(__file__).resolve().parent
 CORPUS=HERE.parent/'corpus'
 OUT=HERE/'texts'
 FENCE=chr(96)*3
-AUTHORS=('Leibniz','Hume','Husserl')
+AUTHORS=('Leibniz','Hume','Husserl','Spinoza','Descartes','Marx','Aristotle')
 
 ANNOTATIONS = json.loads((HERE / 'annotations.json').read_text(encoding='utf8'))
 LOCATORS = {
@@ -32,6 +32,12 @@ def intro(name,rows):
     parts=['# '+name,'','[Corpus index](../INDEX.md) · [Editions](../SOURCES.md) · [Notation and checks](../../corpus/chapters/README.md)','']
     if name in ('G. W. Leibniz','David Hume','Edmund Husserl'):
         parts+=['[Argument structure](../STRUCTURE.md) · [Proof dependencies](../STRUCTURE.md#proof-dependencies)','']
+    if name in ('Benedictus de Spinoza', 'René Descartes', 'Karl Marx', 'Aristotle'):
+        slug = {'Benedictus de Spinoza':'spinoza','René Descartes':'descartes',
+                'Karl Marx':'marx','Aristotle':'aristotle'}[name]
+        parts += [f'[Branches and proof paths](../STRUCTURE.md#{slug})','']
+        if slug == 'spinoza':
+            parts += ['[All numbered propositions and foundations](../ETHICA.md) · [Interpretive scope](../../corpus/ethics/README.md)','']
     parts+=[' · '.join('['+r['id']+'](#'+r['id'].lower()+')' for r in rows[i:i+8])+'\n' for i in range(0,len(rows),8)]
     return parts
 
@@ -43,6 +49,11 @@ def display(r,base=False):
     url=r['source_url']
     link=f"[{ref}](<{url}>)"
     text=['## '+key,'','**'+r['title']+'**','',r['work']+' · '+link,'']
+    if key.startswith('SPN-'):
+        target = re.match(r'[IV]+p[0-9]+', r['locator'])
+        if target:
+            loc = target[0]
+            text.extend([f'[Proposition schema · {loc}](../ETHICA.md#{loc.lower()})',''])
     if r.get('source_words'):
         text.extend(['> '+r['source_words'],'','*'+r['kind']+'*','',r['symbols'],''])
     if r.get('uses'):

@@ -17,4 +17,4 @@ Each proof object records a qualified theorem name, repository-relative Lean sou
 
 Chapter entries expand the argument and proof tables. The 17-module base inventory is a reproducible edition. A revised edition of that inventory must update the dependency, theorem and audit files together with their verification expectations. Editing a chapter index alone does not extend the set of verified base theorems.
 
-The [three author chapters](../../corpus/chapters/README.md) also record `source_words`, `source_url`, `kind` and `symbols` for each passage. Their formulae follow the typed notation checked by `corpus/chapters/check.py`. The optional `uses` array lists earlier case IDs called directly by the principal proof. Keep the [edition register](../SOURCES.md) in sync when adding a source.
+The [seven author chapters](../../corpus/chapters/README.md) also record `source_words`, `source_url`, `kind` and `symbols` for each passage. Their formulae follow the typed notation checked by `corpus/chapters/check.py`. The optional `uses` array lists earlier case IDs called directly by the principal proof. Keep the [edition register](../SOURCES.md) in sync when adding a source.

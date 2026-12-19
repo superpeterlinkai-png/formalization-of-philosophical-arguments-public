@@ -72,3 +72,249 @@ Roundtrip.Husserl.shiftingProfiles,
 Roundtrip.Husserl.sidesAlternate,
 Roundtrip.Husserl.restrictedClaim,"Classical.choice, Quot.sound, propext"
 Roundtrip.Husserl.presentAndPossible,
+Roundtrip.Spinoza.p1Priority,
+Roundtrip.Spinoza.p1Apart,
+Roundtrip.Spinoza.p1NoCommon,
+Roundtrip.Spinoza.p1Distinction,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Distinguish,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Shared,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1NoProduction,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1External,
+Roundtrip.Spinoza.p1Being,
+Roundtrip.Spinoza.p1Necessity,
+Roundtrip.Spinoza.p1Unbounded,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Reality,
+Roundtrip.Spinoza.p1Attribute,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1God,
+Roundtrip.Spinoza.p1Partition,
+Roundtrip.Spinoza.p1Indivisible,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Actual,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Unique,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Dependence,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Clauses,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Variants,"Quot.sound, propext"
+Roundtrip.Spinoza.p1Overlap,"Quot.sound, propext"
+Roundtrip.Spinoza.p1NoKey,"Quot.sound, propext"
+Roundtrip.Spinoza.p1DistinctMode,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Consequence,
+Roundtrip.Spinoza.p1Omission,
+Roundtrip.Spinoza.p1NoConstraint,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Immanent,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Eternal,
+Roundtrip.Spinoza.p1Identity,propext
+Roundtrip.Spinoza.p1Immediate,
+Roundtrip.Spinoza.p1Mediated,
+Roundtrip.Spinoza.p1Origin,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Produced,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1EssenceCause,
+Roundtrip.Spinoza.p1Expression,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Conditioned,
+Roundtrip.Spinoza.p1NoRelease,
+Roundtrip.Spinoza.p1Predecessor,
+Roundtrip.Spinoza.p1Regress,
+Roundtrip.Spinoza.p1Recurrence,
+Roundtrip.Spinoza.p1Determinate,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Intellect,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1NaturaNaturata,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1Will,
+Roundtrip.Spinoza.p1SingleOrder,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1ManyOrders,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1PowerProfile,
+Roundtrip.Spinoza.p1Power,
+Roundtrip.Spinoza.p1Effect,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p1End,
+Roundtrip.Spinoza.p1Stone,
+Roundtrip.Spinoza.p2Aspect,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p2Attributes,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p2Within,
+Roundtrip.Spinoza.p2Order,
+Roundtrip.Spinoza.p2OrderGap,
+Roundtrip.Spinoza.p2Human,
+Roundtrip.Spinoza.p2HumanMode,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p2Object,
+Roundtrip.Spinoza.p2Body,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p2Joint,
+Roundtrip.Spinoza.p2Memory,
+Roundtrip.Spinoza.p2Reflexive,
+Roundtrip.Spinoza.p2True,
+Roundtrip.Spinoza.p2sun,
+Roundtrip.Spinoza.p2ImageTest,propext
+Roundtrip.Spinoza.p2Common,
+Roundtrip.Spinoza.p2Higher,
+Roundtrip.Spinoza.p2Certainty,
+Roundtrip.Spinoza.p2Volition,
+Roundtrip.Spinoza.p2VolitionGap,
+Roundtrip.Spinoza.p3Effects,
+Roundtrip.Spinoza.p3Distinct,
+Roundtrip.Spinoza.p3source,
+Roundtrip.Spinoza.p3CommonAction,
+Roundtrip.Spinoza.p3External,
+Roundtrip.Spinoza.p3Contrary,
+Roundtrip.Spinoza.p3Conatus,
+Roundtrip.Spinoza.p3ConatusGap,
+Roundtrip.Spinoza.p3Essence,
+Roundtrip.Spinoza.p3Indefinite,
+Roundtrip.Spinoza.p3FiniteLife,
+Roundtrip.Spinoza.p3Awareness,
+Roundtrip.Spinoza.p3Transition,
+Roundtrip.Spinoza.p3Association,
+Roundtrip.Spinoza.p3Accident,
+Roundtrip.Spinoza.p3Imitation,
+Roundtrip.Spinoza.p3ActiveJoy,
+Roundtrip.Spinoza.p3ActiveKinds,
+Roundtrip.Spinoza.p4outside,
+Roundtrip.Spinoza.p4check,
+Roundtrip.Spinoza.p4truth,
+Roundtrip.Spinoza.p4overcome,
+Roundtrip.Spinoza.p4forceGap,
+Roundtrip.Spinoza.p4virtue,
+Roundtrip.Spinoza.p4reason,
+Roundtrip.Spinoza.p4highest,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p4shared,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p4agreement,
+Roundtrip.Spinoza.p4others,
+Roundtrip.Spinoza.p4shareGap,
+Roundtrip.Spinoza.p4citizen,
+Roundtrip.Spinoza.p4civilPower,
+Roundtrip.Spinoza.p5clear,
+Roundtrip.Spinoza.p5aspects,
+Roundtrip.Spinoza.p5partial,
+Roundtrip.Spinoza.p5towards,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5self,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5transition,
+Roundtrip.Spinoza.p5memory,
+Roundtrip.Spinoza.p5remains,
+Roundtrip.Spinoza.p5duration,
+Roundtrip.Spinoza.p5third,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5joy,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5origin,
+Roundtrip.Spinoza.p5intellectual,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5ever,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5selfLove,
+Roundtrip.Spinoza.p5part,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5wholeGap,
+Roundtrip.Spinoza.p5exposure,
+Roundtrip.Spinoza.p5priority,
+Roundtrip.Spinoza.p5blessed,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5control,"Classical.choice, Quot.sound, propext"
+Roundtrip.Spinoza.p5direction,
+Roundtrip.Descartes.orderedReview,
+Roundtrip.Descartes.completeReview,
+Roundtrip.Descartes.suspend,
+Roundtrip.Descartes.suspensionCompatibleWithTruth,
+Roundtrip.Descartes.failedMark,
+Roundtrip.Descartes.dreamAndArithmetic,
+Roundtrip.Descartes.thinkingNow,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.deceivedOrDoubting,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.attemptedDenial,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.noPersistenceFromAct,
+Roundtrip.Descartes.waxProfiles,
+Roundtrip.Descartes.seemingAndBeing,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.involuntaryWithin,
+Roundtrip.Descartes.beyondFinite,
+Roundtrip.Descartes.onePerfectSource,
+Roundtrip.Descartes.splitPerfections,
+Roundtrip.Descartes.nonDeception,
+Roundtrip.Descartes.clearRule,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.restraint,
+Roundtrip.Descartes.disciplinedAssent,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.luckyAssent,
+Roundtrip.Descartes.painWithoutDistinction,
+Roundtrip.Descartes.mountainAndValley,
+Roundtrip.Descartes.necessaryExistence,
+Roundtrip.Descartes.withoutExistentialForce,
+Roundtrip.Descartes.rememberedProof,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.ungroundedRecall,
+Roundtrip.Descartes.separateSubstances,
+Roundtrip.Descartes.activeOther,
+Roundtrip.Descartes.actualBodies,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.moreThanPilot,
+Roundtrip.Descartes.misleadingPain,
+Roundtrip.Descartes.widerEvidence,"Classical.choice, Quot.sound, propext"
+Roundtrip.Descartes.noVacuum,
+Roundtrip.Descartes.inertia,
+Roundtrip.Descartes.interruptedFlight,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.use_boundary,
+Roundtrip.Marx.handloom,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.single_poles,
+Roundtrip.Marx.reverse_total,
+Roundtrip.Marx.excluded,
+Roundtrip.Marx.unique_role,
+Roundtrip.Marx.new_kind,
+Roundtrip.Marx.common_is_general,
+Roundtrip.Marx.pairing_insufficient,
+Roundtrip.Marx.joint_iff,
+Roundtrip.Marx.own_goods_conflict,
+Roundtrip.Marx.fixed_unique,propext
+Roundtrip.Marx.finite_window,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.mediated_role,
+Roundtrip.Marx.wheat_prices,
+Roundtrip.Marx.increment_iff,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.redistribution,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.gain_and_loss,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.product_split,
+Roundtrip.Marx.valorization,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.yarn_case,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.time_ratio,propext
+Roundtrip.Marx.share_below_rate,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.open_day,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.mass_not_rate,
+Roundtrip.Marx.increase_test,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.absolute_route,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.relative_route,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.basket_channel,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.wage_appearance,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.time_wage,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.division_of_surplus,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.simple_reproduction,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.expanded_reproduction,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.unchanged_composition,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.changing_composition,"Classical.choice, Quot.sound, propext"
+Roundtrip.Marx.double_freedom,
+Roundtrip.Marx.reproduced_separation,
+Roundtrip.Marx.prior_expropriation,
+Roundtrip.Marx.peel,
+Roundtrip.Marx.material_bound,
+Roundtrip.Marx.no_deadline,"Classical.choice, Quot.sound, propext"
+Roundtrip.Aristotle.fourPositions,
+Roundtrip.Aristotle.definitionBarrier,
+Roundtrip.Aristotle.dependence,
+Roundtrip.Aristotle.genusAndSubject,
+Roundtrip.Aristotle.commonAndPeculiar,
+Roundtrip.Aristotle.convertE,
+Roundtrip.Aristotle.convertI,
+Roundtrip.Aristotle.convertA,
+Roundtrip.Aristotle.noOConversion,
+Roundtrip.Aristotle.barbara,
+Roundtrip.Aristotle.celarent,
+Roundtrip.Aristotle.darii,
+Roundtrip.Aristotle.ferio,
+Roundtrip.Aristotle.cesare,
+Roundtrip.Aristotle.camestres,
+Roundtrip.Aristotle.festino,
+Roundtrip.Aristotle.baroco,"Classical.choice, Quot.sound, propext"
+Roundtrip.Aristotle.middleTooWide,
+Roundtrip.Aristotle.darapti,
+Roundtrip.Aristotle.felapton,
+Roundtrip.Aristotle.emptyMiddle,
+Roundtrip.Aristotle.disamis,
+Roundtrip.Aristotle.datisi,
+Roundtrip.Aristotle.bocardo,
+Roundtrip.Aristotle.ferison,
+Roundtrip.Aristotle.syllogism,
+Roundtrip.Aristotle.exchange,
+Roundtrip.Aristotle.oneWayOnly,
+Roundtrip.Aristotle.oppositeReadings,
+Roundtrip.Aristotle.priorityTest,
+Roundtrip.Aristotle.noExtensionalReason,"Quot.sound, propext"
+Roundtrip.Aristotle.priorityInOneOrder,
+Roundtrip.Aristotle.crossedCauses,
+Roundtrip.Aristotle.eraseRoles,
+Roundtrip.Aristotle.scopeOfOpposition,
+Roundtrip.Aristotle.changeOfIndex,
+Roundtrip.Aristotle.idleBuilder,
+Roundtrip.Aristotle.alternatingMovers,
+Roundtrip.Aristotle.uniformSource,
+Roundtrip.Aristotle.distinctEnds,
+Roundtrip.Aristotle.ultimateEnd,
+Roundtrip.Aristotle.subordinateGood,

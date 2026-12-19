@@ -6,9 +6,11 @@ The database has two levels. A theorem has a name, statement, location and Lean 
 
 ## Compare texts and proofs
 
+[Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)
+
 [Original 56 selections](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Editions](SOURCES.md)
 
-The main corpus contains 125 selected arguments. Kant’s 21 article targets remain a separate collection. The three new chapters contribute 69 statements and 73 named proofs. The new passage table joins the source and notation to each of those 69 arguments.
+The main corpus contains 371 selected arguments. Kant’s 21 article targets remain a separate collection. The seven chapters contribute 315 statements and 319 named proofs. The new passage table joins the source and notation to each of those 315 arguments.
 
 ~~~sql
 SELECT a.id,a.work,a.locator,s.fragment,s.symbols,a.formula,p.name,p.source,p.line
@@ -49,7 +51,10 @@ WHERE p.argument_id = 'C37';
 | reading | A textual interpretation associated with a base theorem, including edition and locus |
 | dependency | A directed edge from a base theorem to a named theorem it uses |
 | argument | One edited case, article target or later chapter entry |
-| passage | Source URL, original words, symbol key and kind of reconstruction in the new chapters |
+| passage | Source URL, source key, symbol key and kind of reconstruction in the new chapters |
+| chapter_use | One direct use of a numbered chapter proof by another |
+| ethica | A definition of a proposition or foundation, with Latin anchors |
+| ethica_reference | A selected citation from a demonstration, indexed under its parent number |
 | proof | One path from an argument to a source declaration, including premises where specified |
 
-An absent dependency entry has different meanings for a theorem with no outgoing edges and a proof outside the base inventory. Only the base inventory has been analysed for these edges. The full text of the articles, including counterexamples and the case for each interpretive premise, remains essential to interpreting a query result.
+An absent dependency entry has different meanings for a theorem with no outgoing edges and a proof outside the base inventory. For chapter-level dependencies consult `chapter_use`. For the selected textual citations in the Ethics consult `ethica_reference`. The full text of the articles, including counterexamples and the case for each interpretive premise, remains essential to interpreting a query result.
