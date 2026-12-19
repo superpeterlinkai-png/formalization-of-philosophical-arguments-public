@@ -1,0 +1,59 @@
+theorem,standard_axioms
+Roundtrip.Leibniz.alexanderAndKing,
+Roundtrip.Leibniz.rubiconConditional,
+Roundtrip.Leibniz.equalLiftUnequalMotion,
+Roundtrip.Leibniz.concordantPaths,
+Roundtrip.Leibniz.earlierCopies,
+Roundtrip.Leibniz.examplesAndCoverage,
+Roundtrip.Leibniz.unobservedNext,
+Roundtrip.Leibniz.memoryWithTestimony,
+Roundtrip.Leibniz.mistakenTestimony,
+Roundtrip.Leibniz.uniquelyBest,
+Roundtrip.Leibniz.tiedPlans,
+Roundtrip.Leibniz.guardOnDuty,
+Roundtrip.Leibniz.freedomAndOrder,
+Roundtrip.Leibniz.internalDiscernment,"Classical.choice, Quot.sound, propext"
+Roundtrip.Leibniz.millTest,
+Roundtrip.Leibniz.millWithoutLocalization,
+Roundtrip.Leibniz.perceptionBeforeAwakening,
+Roundtrip.Leibniz.beyondTheSeries,"Classical.choice, Quot.sound, propext"
+Roundtrip.Leibniz.reversalOfSpace,"Classical.choice, Quot.sound, propext"
+Roundtrip.Leibniz.liAndMatter,
+Roundtrip.Leibniz.moverOfWhole,"Classical.choice, Quot.sound, propext"
+Roundtrip.Leibniz.discriminatingMarks,
+Roundtrip.Hume.noInvariantSource,
+Roundtrip.Hume.passionAndJudgment,
+Roundtrip.Hume.freeOught,
+Roundtrip.Hume.oneMissingShade,"Classical.choice, Quot.sound, propext"
+Roundtrip.Hume.finitePast,
+Roundtrip.Hume.twoDefinitions,
+Roundtrip.Hume.residualForce,"Classical.choice, Quot.sound, propext"
+Roundtrip.Hume.conditionsOfJustice,
+Roundtrip.Hume.chainOfEnds,
+Roundtrip.Hume.vault,
+Roundtrip.Hume.limitsOfTransfer,
+Roundtrip.Hume.onePlan,
+Roundtrip.Hume.evilAndPrevention,
+Roundtrip.Hume.opinionAndForce,
+Roundtrip.Hume.moneyAndInterest,"Classical.choice, Quot.sound, propext"
+Roundtrip.Hume.indistinguishableRoles,
+Roundtrip.Hume.adamWithoutExperience,
+Roundtrip.Hume.jointReports,
+Roundtrip.Husserl.orderAndCollection,
+Roundtrip.Husserl.freshAndExhaustive,
+Roundtrip.Husserl.countAndLast,propext
+Roundtrip.Husserl.opposedNorms,"Classical.choice, Quot.sound, propext"
+Roundtrip.Husserl.speciesAndTruth,
+Roundtrip.Husserl.meaningAndReference,
+Roundtrip.Husserl.independentPart,
+Roundtrip.Husserl.smallerWhole,
+Roundtrip.Husserl.emptyIntention,
+Roundtrip.Husserl.limitsOfGivenness,
+Roundtrip.Husserl.limitedSuspension,"Classical.choice, Quot.sound, propext"
+Roundtrip.Husserl.treeAndSense,
+Roundtrip.Husserl.currentPhase,
+Roundtrip.Husserl.retentionAndEvent,
+Roundtrip.Husserl.truthAndConsistency,
+Roundtrip.Husserl.restrictedBivalence,propext
+Roundtrip.Husserl.rigorAndMethod,
+Roundtrip.Husserl.blackbird,

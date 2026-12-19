@@ -1,0 +1,72 @@
+"""Generate compact source / formal logic / Lean concordances for the main corpus."""
+from pathlib import Path
+import json, csv, re, textwrap
+HERE=Path(__file__).resolve().parent
+CORPUS=HERE.parent/'corpus'
+OUT=HERE/'texts'
+FENCE=chr(96)*3
+AUTHORS=('Leibniz','Hume','Husserl')
+
+def signature(path,number):
+    src=HERE.parent/path
+    return '\n'.join(src.read_text(encoding='utf8').splitlines()[number-1:]).split(':=',1)[0].strip()
+
+def intro(name,rows):
+    parts=['# '+name,'','[Corpus index](../INDEX.md) · [Editions](../SOURCES.md) · [Notation and checks](../../corpus/chapters/README.md)','']
+    parts+=[' · '.join('['+r['id']+'](#'+r['id'].lower()+')' for r in rows[i:i+8])+'\n' for i in range(0,len(rows),8)]
+    return parts
+
+def display(r,base=False):
+    key=r['id']
+    refs=r['proofs']
+    first=refs[0]
+    ref=r['locator'].replace('[','\\[').replace(']','\\]')
+    url=r['source_url']
+    link=f"[{ref}](<{url}>)"
+    text=['## '+key,'','**'+r['title']+'**','',r['work']+' · '+link,'']
+    if r.get('source_words'):
+        text.extend(['> '+r['source_words'],'','*'+r['kind']+'*','',r['symbols'],''])
+    formula=textwrap.fill(r['formula'],width=84,break_long_words=False,break_on_hyphens=False)
+    code=r['signature'] if base else signature(first['source'],first['line'])
+    text+=['**Formal logic**','',FENCE+'text',formula,FENCE,'']
+    for i,p in enumerate(refs):
+        short=p['name'].split('.')[-1]
+        head='Lean 4' if not i else 'Related proof'
+        text+=['['+head+' · '+short+'](../../'+p['source']+'#L'+str(p['line'])+')','']
+        if not i:text.extend([FENCE+'lean',code,FENCE,''])
+    return text
+
+def baseline():
+    data=CORPUS/'data/theorems.jsonl'
+    lookup={}
+    for line in data.read_text(encoding='utf8').splitlines():
+        row=json.loads(line)
+        if row.get('case'):lookup[row['case']]=row
+    papers=CORPUS/'paper'
+    refs=re.findall(r'\\href\{([^}]+)\}',(papers/'Philosophical_Arguments_56.tex').read_text(encoding='utf8'))
+    works={}
+    with (papers/'cases.csv').open(encoding='utf8',newline='') as handle:
+        entries=list(csv.DictReader(handle))
+    for row in entries:
+        j=int(row['id'])
+        item=lookup[j]
+        work=row['author']+' · '+row['work']
+        if work not in works:works[work]=refs[len(works)].replace('\\%','%')
+        yield dict(id='C'+str(j).zfill(2),work=work,title=row['title'],locator=row['locator'],
+            formula=item['formula'],signature=item['lean_signature'],source_url=works[work],
+            proofs=[dict(source='corpus/'+item['file'],line=item['line'],name=item['name'])])
+
+def build(write):
+    if write: OUT.mkdir(exist_ok=True)
+    for author in ('Corpus',)+AUTHORS:
+        base=author=='Corpus'
+        data=list(baseline()) if base else [json.loads(x) for x in
+            (HERE/'chapters'/f'{author}.jsonl').read_text(encoding='utf8').splitlines() if x]
+        title='Selected reconstructions · C01–C56' if base else data[0]['work'].split(' · ')[0]
+        parts=intro(title,data)
+        for r in data:parts.extend(display(r,base))
+        text='\n'.join(parts)
+        path=OUT/(author+'.md')
+        if write:path.write_text(text,encoding='utf8')
+        elif path.read_text(encoding='utf8')!=text:
+            raise SystemExit('Stale comparison page. Run make database and inspect '+str(path))

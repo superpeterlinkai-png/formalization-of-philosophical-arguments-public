@@ -8,7 +8,7 @@ corpus:
 	$(MAKE) -C corpus verify
 
 catalog:
-	python3 catalog/build.py
+	python3 -B catalog/build.py
 
 database:
-	python3 catalog/build.py --write
+	python3 -B catalog/build.py --write

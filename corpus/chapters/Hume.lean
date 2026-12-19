@@ -1,0 +1,172 @@
+/-!
+Hume. Numbering HUM-001–HUM-018 follows the source register.
+The universal closures are local to each reconstruction.
+-/
+namespace Roundtrip.Hume
+
+-- HUM-001. Treatise I.iv.6
+theorem noInvariantSource {I T : Type} (A : Prop) (D : I → Prop) (C : I → T → Prop)
+    (origin : A → ∃ i, D i)
+    (matching : ∀ i, D i → ∀ t, C i t)
+    (change : ∀ i, ∃ t, ¬ C i t) : ¬ A := by
+  intro ha
+  obtain ⟨i, hd⟩ := origin ha
+  obtain ⟨t, hn⟩ := change i
+  exact hn (matching i hd t)
+
+-- HUM-002. Treatise II.iii.3
+theorem passionAndJudgment {J : Type} (U : Prop) (S F M : J → Prop)
+    (restriction : U → ∃ j, S j ∧ (F j ∨ M j))
+    (sound : ∀ j, S j → ¬ F j ∧ ¬ M j) : ¬ U := by
+  intro h
+  obtain ⟨j, hs, bad⟩ := restriction h
+  exact bad.elim (sound j hs).1 (sound j hs).2
+
+-- HUM-003. Treatise III.i.1
+theorem freeOught {D : Type} (C : D → Prop) (d : D) (hd : C d) :
+    ¬ ∃ R : D → Prop, ∀ x b, C x → (R x ↔ b = true) := by
+  rintro ⟨r, hr⟩
+  have h := (hr d true hd).mpr rfl
+  exact Bool.false_ne_true ((hr d false hd).mp h)
+
+-- HUM-004. Enquiry concerning Human Understanding II
+theorem oneMissingShade {X : Type} (I S : X → Prop) (a : X)
+    (made : I a) (unseen : ¬ S a) (rest : ∀ x, x ≠ a → I x → S x) :
+    ¬ (∀ x, I x → S x) ∧
+    (∀ x y, (I x ∧ ¬ S x) → (I y ∧ ¬ S y) → x = y) := by
+  have identify (x : X) (h : I x ∧ ¬ S x) : x = a := by
+    apply Classical.byContradiction
+    exact fun hne => h.2 (rest x hne h.1)
+  exact ⟨fun h => unseen (h a made),
+    fun x y hx hy => (identify x hx).trans (identify y hy).symm⟩
+
+-- HUM-005. Enquiry IV, Part II
+theorem finitePast (n : Nat) :
+    ∃ f g : Nat → Bool, (∀ i, i < n → f i = true ∧ g i = true) ∧
+      f n = true ∧ g n = false := by
+  refine ⟨fun _ => true, fun i => decide (i < n), ?_, rfl, ?_⟩
+  · intro i h
+    exact ⟨rfl, decide_eq_true h⟩
+  · exact decide_eq_false (Nat.lt_irrefl n)
+
+-- HUM-006. Enquiry VII, Part II
+def regular (F : Bool → Prop) : Prop := F false ∧ ∀ i, F i
+def customary (F T : Bool → Prop) : Prop := F false ∧ ∀ i, T i
+
+theorem twoDefinitions :
+    (∃ F T, regular F ∧ ¬ customary F T) ∧
+    (∃ F T, customary F T ∧ ¬ regular F) := by
+  constructor
+  · exact ⟨fun _ => True, fun _ => False, ⟨trivial, fun _ => trivial⟩, fun h => h.2 true⟩
+  · exact ⟨fun i => i = false, fun _ => True, ⟨rfl, fun _ => trivial⟩,
+      fun h => Bool.false_ne_true (h.2 true).symm⟩
+
+-- HUM-007. Enquiry X, Part I
+theorem residualForce (f m : Nat) :
+    (0 < f - m ↔ m < f) ∧ (m ≤ f → f - m + m = f) := by
+  omega
+
+-- HUM-008. Enquiry concerning the Principles of Morals III, Part I
+theorem conditionsOfJustice {W : Type} (A N U O : W → Prop)
+    (extremes : ∀ w, A w ∨ N w → ¬ U w)
+    (dependence : ∀ w, ¬ U w → ¬ O w) :
+    ∀ w, O w → ¬ A w ∧ ¬ N w := by
+  intro w ho
+  exact ⟨fun h => dependence w (extremes w (.inl h)) ho,
+    fun h => dependence w (extremes w (.inr h)) ho⟩
+
+-- HUM-009. Enquiry concerning the Principles of Morals, Appendix I, V
+theorem chainOfEnds {X : Type} (D I : X → Prop) (r : X → Nat)
+    (start : ∃ x, D x)
+    (step : ∀ x, D x → I x ∨ ∃ y, D y ∧ r y < r x) :
+    ∃ x, D x ∧ I x := by
+  have descend (n : Nat) : ∀ x, r x = n → D x → ∃ y, D y ∧ I y := by
+    induction n using Nat.strongInductionOn with
+    | ind n ih =>
+      intro x hr hx
+      rcases step x hx with hi | ⟨y, hy, lt⟩
+      · exact ⟨x, hx, hi⟩
+      · exact ih (r y) (hr ▸ lt) y rfl hy
+  obtain ⟨a, ha⟩ := start
+  exact descend (r a) a rfl ha
+
+-- HUM-010. Enquiry concerning the Principles of Morals, Appendix III
+theorem vault :
+    ∃ S : (Bool → Prop) → Prop,
+      (∀ X Y : Bool → Prop, (∀ i, X i → Y i) → S X → S Y) ∧
+      S (fun _ => True) ∧ ∀ b, ¬ S (fun i => i = b) := by
+  refine ⟨fun X => ∀ i, X i, fun X Y h hs i => h i (hs i), fun _ => trivial, ?_⟩
+  intro b h
+  exact Bool.false_ne_true ((h false).trans (h true).symm)
+
+-- HUM-011. Dialogues II, Philo
+theorem limitsOfTransfer {X : Type} (H : X → Prop) (u : X) :
+    (∀ B : X → Prop, (∀ x, H x → B x) → B u) ↔ H u := by
+  exact ⟨fun h => h H (fun _ hx => hx), fun hu _ h => h u hu⟩
+
+-- HUM-012. Dialogues V, Philo
+def covered (P : Bool → Bool → Prop) : Prop := ∀ t, ∃ a, P a t
+def sole (P : Bool → Bool → Prop) : Prop := ∃ x, ∀ a t, P a t ↔ a = x
+
+theorem onePlan :
+    (∃ P, covered P ∧ sole P) ∧ (∃ Q, covered Q ∧ ¬ sole Q) := by
+  constructor
+  · exact ⟨fun a _ => a = false, fun _ => ⟨false, rfl⟩, false, fun _ _ => Iff.rfl⟩
+  · refine ⟨fun a t => a = t, fun t => ⟨t, rfl⟩, ?_⟩
+    rintro ⟨x, h⟩
+    exact Bool.false_ne_true (((h false false).mp rfl).trans ((h true true).mp rfl).symm)
+
+-- HUM-013. Dialogues X, Philo reporting Epicurus
+theorem evilAndPrevention {A : Type} (F E : A → Prop) (c : A)
+    (actual : E c) (possible : ∃ a, F a ∧ ¬ E a) :
+    ¬ (∀ a, F a → ¬ E a → ¬ E c) := by
+  intro priority
+  obtain ⟨a, hf, he⟩ := possible
+  exact priority a hf he actual
+
+-- HUM-014. Of the First Principles of Government
+theorem opinionAndForce :
+    ∃ G C O : Bool → Prop, (∃ x, G x) ∧
+      (∀ x, G x → ∃ y, C y ∧ O y) ∧ ¬ (∀ x, G x → O x) := by
+  refine ⟨fun x => x = false, fun y => y = true, fun y => y = true,
+    ⟨false, rfl⟩, fun _ _ => ⟨true, rfl, rfl⟩, ?_⟩
+  exact fun h => Bool.false_ne_true (h false rfl)
+
+-- HUM-015. Political Discourses, Of Interest
+theorem moneyAndInterest {W : Type} (M B L : W → Nat) (r : Nat → Nat → Nat)
+    (x y : W) (more : 2 * M x < M y) (borrowers : B x = B y)
+    (lenders : L x = L y) :
+    ¬ (∀ i j, M i < M j → r (B j) (L j) < r (B i) (L i)) := by
+  intro h
+  have strict := h x y (by omega)
+  rw [borrowers, lenders] at strict
+  exact Nat.lt_irrefl _ strict
+
+-- HUM-016. The Natural History of Religion II
+theorem indistinguishableRoles {A X : Type} (s : A → X) :
+    (∀ x y, s x = s y) ↔ (∀ P : X → Prop, ∀ x y, P (s x) ↔ P (s y)) := by
+  constructor
+  · intro h P x y
+    rw [h x y]
+  · intro h x y
+    exact (h (fun z => s x = z) x y).mp rfl
+
+-- HUM-017. Abstract, paragraph 11
+theorem adamWithoutExperience {X : Type} (C P E : X → Prop) (I D : Prop)
+    (conceivable : ∃ x, C x ∧ ¬ E x)
+    (possibility : ∀ x, C x → P x)
+    (reasonAlone : I → D)
+    (demonstration : D → ∀ x, P x → E x) :
+    ¬ D ∧ ¬ I := by
+  obtain ⟨a, hc, hn⟩ := conceivable
+  have nd : ¬ D := fun d => hn (demonstration d a (possibility a hc))
+  exact ⟨nd, fun i => nd (reasonAlone i)⟩
+
+-- HUM-018. Of the Standard of Taste, Sancho's two kinsmen
+theorem jointReports :
+    ∃ R : Bool → Bool → Prop, (∀ q, ∃ j, R j q) ∧ ¬ (∃ j, ∀ q, R j q) := by
+  refine ⟨fun j q => j = q, fun q => ⟨q, rfl⟩, ?_⟩
+  rintro ⟨j, h⟩
+  exact Bool.false_ne_true ((h false).symm.trans (h true))
+
+end Roundtrip.Hume

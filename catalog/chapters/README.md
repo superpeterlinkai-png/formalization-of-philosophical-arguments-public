@@ -16,3 +16,5 @@ Add one UTF-8 JSONL file here for the chapter. Each line holds one object with t
 Each proof object records a qualified theorem name, repository-relative Lean source path, one-based declaration line and the premises in a string. The builder checks uniqueness, file paths and declaration lines. Rerun `make database`, inspect the change to the index and run `make check`. Include the study, its formal sources, the JSONL and the updated Markdown index in the same commit.
 
 Chapter entries expand the argument and proof tables. The 17-module base inventory is a reproducible edition. A revised edition of that inventory must update the dependency, theorem and audit files together with their verification expectations. Editing a chapter index alone does not extend the set of verified base theorems.
+
+The [three author chapters](../../corpus/chapters/README.md) also record `source_words`, `source_url`, `kind` and `symbols` for each passage. Their formulae follow the typed notation checked by `corpus/chapters/check.py`. Keep the [edition register](../SOURCES.md) in sync when adding a source.

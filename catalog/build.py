@@ -1,5 +1,6 @@
 """Build the reading index and a local SQLite database using the standard library."""
 import argparse
+import parallel
 import csv
 import json
 from pathlib import Path
@@ -63,6 +64,9 @@ CREATE TABLE proof (
   argument_id TEXT REFERENCES argument, name TEXT, source TEXT, line INTEGER, premises TEXT,
   PRIMARY KEY(argument_id,name)
 );
+CREATE TABLE passage (
+  argument_id TEXT PRIMARY KEY REFERENCES argument, url TEXT, fragment TEXT, symbols TEXT, kind TEXT
+);
 CREATE INDEX reading_work ON reading(work);
 CREATE INDEX reading_name ON reading(theorem_name);
 CREATE INDEX reverse_edges ON dependency(callee);
@@ -93,9 +97,10 @@ def build(db):
                 db.execute("INSERT INTO dependency VALUES (?,?)", (caller, callee))
     md = ["# Index of reconstructions", "",
           "[Research articles and verification](../README.md) · [Database and editorial procedure](README.md)", "",
+          "[C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)","",
           "The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.pdf). "
           "The Q numbers belong to the [study of Kant](../studies/kant/README.md). "
-          "Each proof link opens a Lean declaration. References in the C series follow the edited case index.", ""]
+          "Select an argument title in the main corpus to compare its source, formula and Lean type. Each proof link opens the declaration. References in the C series follow the edited case index.", ""]
     def add(key, collection, work, locator, title, formula, proofs):
         if not proofs or not all([key, work, locator, title, formula]):
             raise ValueError(f"Incomplete argument {key}")
@@ -104,7 +109,11 @@ def build(db):
         for name, path, n, premises in proofs:
             links.append(proof_link(path, n, name))
             db.execute("INSERT INTO proof VALUES (?,?,?,?,?)", (key, name, path, n, premises))
-        md.append(f"| {key} | {cell(title)} | {cell(locator)} | " + " · ".join(links) + " |")
+        page = 'Corpus' if collection == 'corpus' else collection
+        label = cell(title)
+        if page in ('Corpus',) + parallel.AUTHORS:
+            label = f"[{label}](texts/{page}.md#{key.lower()})"
+        md.append(f"| {key} | {label} | {cell(locator)} | " + " · ".join(links) + " |")
     def heading(title):
         md.extend(["", "## " + title, "", "| ID | Argument | Reference | Proof |", "| --- | --- | --- | --- |"])
 
@@ -122,6 +131,21 @@ def build(db):
     if selected:
         raise ValueError("Case index incomplete")
 
+    order = {a:n for n,a in enumerate(parallel.AUTHORS)}
+    for file in sorted((HERE / "chapters").glob("*.jsonl"), key=lambda f:(order.get(f.stem,99),f.stem)):
+        older = None
+        for r in records(file):
+            if r['work'] != older:
+                heading(r['work'])
+                older = r['work']
+            if not re.fullmatch("[A-Z][A-Z0-9]+-[0-9]+", r["id"]):
+                raise ValueError("Use a stable chapter ID, e.g. ABC-001")
+            add(r["id"], file.stem, r["work"], r["locator"], r["title"], r["formula"],
+                [(p["name"], p["source"], int(p["line"]), p["premises"]) for p in r["proofs"]])
+            if r.get("source_url"):
+                db.execute("INSERT INTO passage VALUES (?,?,?,?,?)", (r["id"], r["source_url"],
+                    r["source_words"], r["symbols"], r["kind"]))
+
     heading("Kant · Systematic Unity in Kant’s Three Critiques")
     src = "studies/kant/lean/Critiques.lean"
     locations = {"Critiques." + line.split()[1]: n for n, line in enumerate(lines(src), 1)
@@ -137,15 +161,8 @@ def build(db):
             "§" + section + " · " + " / ".join(w for w, _ in choices),
             zh + " · " + en + " · " + de, formula, [p for _, p in choices])
 
-    for file in sorted((HERE / "chapters").glob("*.jsonl")):
-        heading(file.stem.replace("-", " "))
-        for r in records(file):
-            if not re.fullmatch("[A-Z][A-Z0-9]+-[0-9]+", r["id"]):
-                raise ValueError("Use a stable chapter ID, e.g. ABC-001")
-            add(r["id"], file.stem, r["work"], r["locator"], r["title"], r["formula"],
-                [(p["name"], p["source"], int(p["line"]), p["premises"]) for p in r["proofs"]])
     db.commit()
-    for table in ("theorem", "dependency", "reading", "argument", "proof"):
+    for table in ("theorem", "dependency", "reading", "argument", "proof", "passage"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])
     return "\n".join(md) + "\n"
 
@@ -154,6 +171,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="refresh INDEX.md and research.sqlite")
     args = parser.parse_args()
+    parallel.build(args.write)
     target = HERE / "INDEX.md"
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         path = Path(tmp) / "research.sqlite"

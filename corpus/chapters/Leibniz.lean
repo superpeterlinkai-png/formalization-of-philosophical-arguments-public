@@ -1,0 +1,247 @@
+/-!
+# Leibniz. Eighteen tests of a philosophical reconstruction
+Core Lean 4.8.0. Each main declaration is identified by a case number.
+The other declarations expose definitions or test variants of a claim.
+-/
+namespace Roundtrip.Leibniz
+
+-- LBN-001. A true predicate missing from the account of kingship separates
+-- its deductive scope from that of the complete individual concept.
+theorem alexanderAndKing {P : Type} (trueOf complete royal : P → Prop)
+    (covers : ∀ p, trueOf p → complete p)
+    (gap : ∃ p, trueOf p ∧ ¬ royal p) :
+    (∃ p, complete p ∧ ¬ royal p) ∧ complete ≠ royal := by
+  obtain ⟨p, h, no⟩ := gap
+  have c := covers p h
+  exact ⟨⟨p, c, no⟩, fun eq => no (eq ▸ c)⟩
+
+-- LBN-002. A conditional can hold at every index while its consequent
+-- fails somewhere outside the selected sequence.
+theorem rubiconConditional :
+    ∃ D P : Bool → Prop, D true ∧ (∀ w, D w → P w) ∧ P true ∧
+      (∃ w, ¬ P w) := by
+  let D := fun w : Bool => w = true
+  let P := fun w : Bool => w ≠ false
+  refine ⟨D, P, rfl, ?_, (by decide : true ≠ false), false, ?_⟩
+  · intro w h
+    exact fun e => (by decide : true ≠ false) (h.symm.trans e)
+  · exact fun bad => bad rfl
+
+-- LBN-003. Heights 4 and 1, weights 1 and 4, speed ratio 2 to 1.
+-- The lift proxy cannot determine the Cartesian scalar quantity of motion.
+theorem equalLiftUnequalMotion :
+    (1 * 4 : Nat) = 4 * 1 ∧ (1 * 2 : Nat) ≠ 4 * 1 ∧
+    ¬ ∃ f : Nat → Nat, f (1 * 4) = 1 * 2 ∧ f (4 * 1) = 4 * 1 := by
+  refine ⟨rfl, by decide, ?_⟩
+  rintro ⟨f, a, b⟩
+  have impossible : (2 : Nat) = 4 := a.symm.trans b
+  exact (by decide : (2 : Nat) ≠ 4) impossible
+
+-- LBN-004. Each process follows its own transition. A relation preserved by
+-- their joint advance propagates from the initial pair.
+theorem concordantPaths {A B : Type} (x : Nat → A) (y : Nat → B)
+    (f : A → A) (g : B → B) (R : A → B → Prop)
+    (hx : ∀ n, x (n+1) = f (x n)) (hy : ∀ n, y (n+1) = g (y n))
+    (initial : R (x 0) (y 0))
+    (preserve : ∀ a b, R a b → R (f a) (g b)) :
+    ∀ n, R (x n) (y n) := by
+  intro n
+  induction n with
+  | zero => exact initial
+  | succ n ih =>
+    rw [hx n, hy n]
+    exact preserve _ _ ih
+
+-- LBN-005. Number the copies backwards, so a higher number is earlier.
+-- This tests a quantifier exchange, not the existence of a first cause.
+theorem earlierCopies :
+    (∀ n : Nat, ∃ k : Nat, k = n+1 ∧ n < k) ∧
+    ¬ ∃ k : Nat, ∀ n : Nat, n ≤ k := by
+  constructor
+  · intro n
+    exact ⟨n+1, rfl, Nat.lt_succ_self n⟩
+  · rintro ⟨k, h⟩
+    exact Nat.not_succ_le_self k (h (k+1))
+
+-- LBN-006. Without constraints on predicates, exact coverage is required.
+theorem examplesAndCoverage {A : Type} (seen : A → Prop) :
+    (∀ P : A → Prop, (∀ x, seen x → P x) → ∀ x, P x) ↔
+    (∀ x, seen x) := by
+  constructor
+  · intro all
+    exact all seen (fun _ h => h)
+  · intro coverage P h x
+    exact h x (coverage x)
+
+theorem unobservedNext (n : Nat) :
+    ∃ P : Nat → Prop, (∀ i, i < n → P i) ∧ ¬ P n :=
+  ⟨fun i => i < n, fun _ h => h, Nat.lt_irrefl n⟩
+
+-- LBN-007. A finite evidential chain may use direct recollection or testimony.
+-- Only links that preserve attribution are licensed in the main theorem.
+inductive Chain {S : Type} (E : S → S → Prop) : S → S → Prop
+  | refl (x) : Chain E x x
+  | step {x y z} : Chain E x y → E y z → Chain E x z
+
+theorem memoryWithTestimony {S A : Type} (R T : S → S → Prop) (owner : S → A)
+    (memory : ∀ x y, R x y → owner x = owner y)
+    (witness : ∀ x y, T x y → owner x = owner y)
+    (x z : S) (h : Chain (fun i j => R i j ∨ T i j) x z) :
+    owner x = owner z := by
+  induction h with
+  | refl => rfl
+  | step _ edge ih =>
+    exact ih.trans (edge.elim (memory _ _) (witness _ _))
+
+theorem mistakenTestimony :
+    ∃ T : Bool → Bool → Prop, Chain T false true ∧
+      (id false : Bool) ≠ id true := by
+  exact ⟨fun _ _ => True, .step (.refl false) trivial, Bool.false_ne_true⟩
+
+-- LBN-008. Wisdom rules out a better plan. The ranking may have ties.
+theorem uniquelyBest {W : Type} (q : W → Nat) (a : W)
+    (optimal : ∀ w, q w ≤ q a) :
+    (∀ w, (∀ v, q v ≤ q w) → w = a) ↔
+    (∀ w, q w = q a → w = a) := by
+  constructor
+  · intro unique w equal
+    exact unique w (fun v => by rw [equal]; exact optimal v)
+  · intro noTie w best
+    exact noTie w (Nat.le_antisymm (optimal w) (best a))
+
+theorem tiedPlans :
+    ∃ q : Bool → Nat, (∀ w, q w ≤ q true) ∧
+      (∀ w, q w ≤ q false) ∧ true ≠ false :=
+  ⟨fun _ => 0, fun _ => Nat.le_refl _, fun _ => Nat.le_refl _, (by decide : true ≠ false)⟩
+
+-- LBN-009. Guarding the post and intervening in town.
+theorem guardOnDuty {A : Type} (D S I : A → Prop)
+    (possible : ∃ a, D a)
+    (post : ∀ a, D a → S a)
+    (away : ∀ a, I a → ¬ S a) :
+    (∀ a, I a → ¬ D a) ∧ (∃ a, D a ∧ ¬ I a) := by
+  obtain ⟨x, hx⟩ := possible
+  have conflict : ∀ a, I a → ¬ D a := fun a i d => away a i (post a d)
+  exact ⟨conflict, x, hx, fun i => conflict x i hx⟩
+
+-- LBN-010. A settled action can have an opposite outside the assumed order.
+theorem freedomAndOrder {W : Type} (I S : Prop) (D A : W → Prop) (w : W)
+    (clear : I) (self : S) (actual : D w)
+    (fixed : ∀ u, D u → A u) (alternative : ∃ u, ¬ A u) :
+    A w ∧ (I ∧ S ∧ ∃ u, ¬ A u) ∧ (∃ u, ¬ D u ∧ ¬ A u) := by
+  obtain ⟨v, h⟩ := alternative
+  exact ⟨fixed w actual, ⟨clear, self, v, h⟩, v, fun d => h (fixed v d), h⟩
+
+-- LBN-011. The property range is restricted to the nominated internal marks.
+theorem internalDiscernment {A P : Type} (F : P → A → Prop) :
+    (∀ x y, x ≠ y → ∃ p, ¬ (F p x ↔ F p y)) ↔
+    (∀ x y, (∀ p, F p x ↔ F p y) → x = y) := by
+  constructor
+  · intro separates x y agree
+    apply Classical.byContradiction
+    intro ne
+    obtain ⟨p, h⟩ := separates x y ne
+    exact h (agree p)
+  · intro identify x y ne
+    apply Classical.byContradiction
+    intro none
+    exact ne (identify x y (fun p =>
+      Classical.byContradiction (fun h => none ⟨p, h⟩)))
+
+-- LBN-012. The mill argument isolates a localizability premise.
+theorem millTest {P : Type} (M S : Prop) (explains : P → Prop)
+    (alternatives : S ∨ M) (localize : M → ∃ p, explains p)
+    (inspection : ∀ p, ¬ explains p) :
+    ¬ M ∧ S := by
+  have no : ¬ M := by
+    intro h
+    obtain ⟨p, hp⟩ := localize h
+    exact inspection p hp
+  exact ⟨no, alternatives.elim id (fun h => False.elim (no h))⟩
+
+theorem millWithoutLocalization :
+    ∃ M S : Prop, ∃ E : Unit → Prop, (S ∨ M) ∧
+      (∀ p, ¬ E p) ∧ M ∧ ¬ S :=
+  ⟨True, False, fun _ => False, Or.inr trivial, fun _ => id, trivial, id⟩
+
+-- LBN-013. On a chain of natural perceptual transitions, perception at the
+-- endpoint requires perception at the beginning even if unnoticed there.
+theorem perceptionBeforeAwakening (P A : Nat → Prop) (n : Nat)
+    (awareness : ∀ t, A t → P t)
+    (prior : ∀ t, t < n+1 → P (t+1) → P t)
+    (awake : A (n+1)) (unaware : ¬ A 0) :
+    P 0 ∧ ¬ A 0 := by
+  have chain : ∀ k : Nat, (∀ t, t < k → P (t+1) → P t) → P k → P 0 := by
+    intro k
+    induction k with
+    | zero => exact fun _ h => h
+    | succ k ih =>
+      intro step h
+      exact ih (fun t lt => step t (Nat.lt_trans lt (Nat.lt_succ_self k)))
+        (step k (Nat.lt_succ_self k) h)
+  exact ⟨chain (n+1) prior (awareness _ awake), unaware⟩
+
+-- LBN-014. A terminal reason is distinguished from individual links in the
+-- series. Necessity requires a separate condition.
+theorem beyondTheSeries {A : Type} (G C N : A → Prop) (R : A → A → Prop)
+    (ground : ∃ x, G x) (contingent : ∀ x, C x → ∃ y, R y x)
+    (terminal : ∀ x, G x → ¬ ∃ y, R y x)
+    (contrast : ∀ x, ¬ N x → ∃ y, R y x) :
+    ∃ x, G x ∧ ¬ C x ∧ N x := by
+  obtain ⟨x, g⟩ := ground
+  exact ⟨x, g, fun c => terminal x g (contingent x c),
+    Classical.byContradiction (fun h => terminal x g (contrast x h))⟩
+
+-- LBN-015. Relative configuration, absolute placement and contrastive reasons.
+theorem reversalOfSpace {W C K : Type} (pos : W → C) (reason : K → W → Prop)
+    (x y : W) (same : pos x = pos y)
+    (invariant : ∀ k, pos x = pos y → (reason k x ↔ reason k y))
+    (contrast : x ≠ y → ∃ k, reason k x ∧ ¬ reason k y) :
+    x = y := by
+  apply Classical.byContradiction
+  intro ne
+  obtain ⟨k, h, no⟩ := contrast ne
+  exact no ((invariant k same).mp h)
+
+-- LBN-016. Excluding prime matter does not by itself identify Li with God.
+theorem liAndMatter {A : Type} (S : A → Prop) (l m : A) :
+    ((S l ∧ ¬ S m) → l ≠ m) ∧
+    (∃ T : Nat → Prop, T 0 ∧ T 1 ∧ ¬ T 2 ∧ (0 : Nat) ≠ 1) := by
+  constructor
+  · rintro ⟨hl, hm⟩ eq
+    exact hm (eq ▸ hl)
+  · exact ⟨fun n => n < 2, by decide, by decide, by decide, by decide⟩
+
+-- LBN-017 · Dissertatio de arte combinatoria, Demonstratio, steps 14–19.
+theorem moverOfWhole {A : Type} (body part moves : A → Prop) (c : A)
+    (allBodies : ∀ x, body x → x = c ∨ part x)
+    (cause : ∃ x, moves x ∧ x ≠ c) :
+    ((∀ x, moves x → ¬ part x) → ∃ x, moves x ∧ ¬ body x) ∧
+    (∃ B P M : Nat → Prop, (∀ x, B x → x = 0 ∨ P x) ∧
+      (∃ x, M x ∧ x ≠ 0) ∧ (∀ x, B x) ∧ (∀ x, M x → P x)) := by
+  constructor
+  · intro external
+    obtain ⟨x, h, ne⟩ := cause
+    exact ⟨x, h, fun hb => (allBodies x hb).elim ne (external x h)⟩
+  · refine ⟨fun _ => True, fun n => n ≠ 0, fun n => n = 1, ?_, ⟨1,rfl,by decide⟩,
+      fun _ => trivial, ?_⟩
+    · intro x _
+      exact Classical.em (x = 0)
+    · intro n hn
+      exact hn.symm ▸ (by decide : (1 : Nat) ≠ 0)
+
+-- LBN-018 · Meditationes, Janet I, pp. 621–622.
+theorem discriminatingMarks {X K : Type} (has : K → X → Prop) (say : K → Prop)
+    (x : X) (recognize : X → Prop) (known : recognize x)
+    (discern : ∀ y, y ≠ x → ∃ k, has k x ∧ ¬ has k y)
+    (gap : ∃ y, y ≠ x ∧ ∀ k, say k → has k x → has k y) :
+    recognize x ∧ (∃ k, has k x ∧ ¬ say k) ∧
+    ¬ (∀ y, y ≠ x → ∃ k, say k ∧ has k x ∧ ¬ has k y) := by
+  obtain ⟨y, ne, indist⟩ := gap
+  obtain ⟨k, present, separates⟩ := discern y ne
+  refine ⟨known, ⟨k, present, fun h => separates (indist k h present)⟩, ?_⟩
+  intro h
+  obtain ⟨i, hi, hx, hy⟩ := h y ne
+  exact hy (indist i hi hx)
+
+end Roundtrip.Leibniz

@@ -6,6 +6,12 @@ Can a musician recover the score from a recording, or only produce a score of th
 
 The article **What a Record Leaves Open** develops one argument. The companion **Philosophical Arguments in Three Forms** presents 56 reconstructions from 15 works. It records a separate philosophical reading, a logical formula, a derivation, and a link to the Lean type for each case. Both are anonymous English manuscripts. They have not been peer reviewed.
 
+## Source texts, formal logic and Lean 4
+
+[Leibniz](../catalog/texts/Leibniz.md) · [Hume](../catalog/texts/Hume.md) · [Husserl](../catalog/texts/Husserl.md) · [C01–C56](../catalog/texts/Corpus.md)
+
+The [three chapters](chapters/README.md) extend the main corpus. Each comparison page links the passage to a typed formula and the precise Lean source line. The 54 new claims and four additional tests have a [separate audit](chapters/axioms.csv). The counts below describe the original edition and its paper.
+
 ## Read a proof
 
 The example of two notations of the same music is [case 37](paper/Philosophical_Arguments_56.pdf). Its theorem is [oneWorkTwoSpellings](PhilosophyLean/LanguageConstruction.lean#L9621). Cases 13–15 and 51–53 provide the earlier models of recognition and virtual selves. The new results in [Recoverability.lean](Recoverability.lean) use the namespace `PhilosophyLean.Repair`.

@@ -1,0 +1,26 @@
+# Texts, formulae and Lean 4
+
+[Corpus index](../../catalog/INDEX.md) · [Editions](../../catalog/SOURCES.md) · [Leibniz](../../catalog/texts/Leibniz.md) · [Hume](../../catalog/texts/Hume.md) · [Husserl](../../catalog/texts/Husserl.md)
+
+Each numbered entry gives the textual locus, a short phrase in the source language, a symbol key, a typed formula and the corresponding Lean declaration. The declaration links to its proof. Related proofs test alterations to the premises. The numbering belongs to this corpus. For the older C series, consult the notation of the [original selections](../paper/Philosophical_Arguments_56.pdf).
+
+## Notation
+
+| Formula | Lean 4 | Interpretation |
+| --- | --- | --- |
+| 𝒰, ℕ, 𝔹 | `Type`, `Nat`, `Bool` | A small type, the natural numbers, or the two Boolean values |
+| P ∶ A → Prop | `P : A → Prop` | A predicate on A |
+| R(x,y) | `R x y` | Application to two arguments |
+| p ⟶ q ⟶ r | `p → q → r` | Implications associate to the right |
+| λ x ↦ t | `fun x => t` | Function abstraction |
+| Option A | `Option A` | A value of the form `some a` or the separate case `none` |
+
+Predicate variables can themselves be quantified. The case label indicates whether a result derives a consequence, constructs a model or tests another feature of the passage. A witness in a countermodel belongs to the reconstruction. The historical argument and the choice of premises remain matters of textual interpretation.
+
+## Reproduction
+
+Use the [pinned Lean toolchain](../lean-toolchain) and Python 3.10 or later. From the repository root, run `make check`. To check just these chapters, run `python3 corpus/chapters/check.py`. To rebuild the public pages and local SQLite catalogue, run `make database`.
+
+The [checker](check.py) parses the formula field in each [chapter record](../../catalog/chapters/), elaborates it as a proposition and assigns the named proof to that type. It also compares the elaborated type of the declaration with the formula by definitional equality. Bound names may differ. The catalogue independently checks each printed page against the records and source files.
+
+The 54 comparisons cover one principal declaration per passage. Four further proofs bring the [axiom inventory](axioms.csv) to 58 named results. Each row records the output of `#print axioms`. An empty second field means that Lean reports no axioms. The checker permits only `propext`, `Quot.sound` and `Classical.choice` when dependencies occur.

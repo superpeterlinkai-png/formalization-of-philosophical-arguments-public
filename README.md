@@ -10,7 +10,11 @@ This growing research project reconstructs arguments from philosophical texts in
 
 ## Main project: Philosophical argument corpus
 
-The corpus reconstructs arguments from 15 works in 17 Lean modules, with 4,391 theorems in the base corpus. [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) presents 56 selected cases side by side as readings of the source texts, formal logic, and Lean proofs. The [argument index](catalog/INDEX.md) links each case to its source location and proof. **C01–C56** refer to the selected corpus cases; **Q01–Q21** refer to the propositions in the separate Kant study.
+[G. W. Leibniz](catalog/texts/Leibniz.md) · [David Hume](catalog/texts/Hume.md) · [Edmund Husserl](catalog/texts/Husserl.md) · [Earlier selections](catalog/texts/Corpus.md) · [Source editions](catalog/SOURCES.md)
+
+The [argument index](catalog/INDEX.md) now links 110 main corpus entries to the text, a formal statement and the corresponding Lean 4 declaration. The three chapters add 18 entries each. Their 54 printed formulas are checked against their theorem types. Four further proofs test variations of the assumptions.
+
+The base edition covers 15 works in 17 Lean modules with 4,391 theorems. [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) presents 56 selected cases side by side as readings of the source texts, formal logic, and Lean proofs. The [argument index](catalog/INDEX.md) links each case to its source location and proof. **C01–C56** refer to the selected corpus cases; **Q01–Q21** refer to the propositions in the separate Kant study.
 
 [Read the 56 cases](corpus/paper/Philosophical_Arguments_56.pdf) · [Browse Lean source](corpus/PhilosophyLean) · [Build and query the database](catalog/README.md) · [Add a chapter](catalog/chapters/README.md) · [Editorial note](corpus/EDITORIAL.md)
 
@@ -46,7 +50,7 @@ Use Lean 4.8.0 with Lake, Python 3.9 or later, Make and a POSIX shell. The check
 make check
 ~~~
 
-Use `make kant` for the trilingual article and its 217 declarations, `make corpus` for the 17 base modules and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
+Use `make kant` for the trilingual article and its 217 declarations, `make corpus` for the 17 base modules, the three additional chapters and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
 
 ## Statement on the use of AI
 

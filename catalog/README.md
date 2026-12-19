@@ -4,6 +4,19 @@
 
 The database has two levels. A theorem has a name, statement, location and Lean dependencies. An argument is a reading of a passage or a proposition in a research article. One argument may require several proofs. Several arguments may cite different parts of one theorem. Neither the number of theorems nor the number of readings measures how many independent arguments an author made.
 
+## Compare texts and proofs
+
+[Original 56 selections](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Editions](SOURCES.md)
+
+The main corpus contains 110 selected arguments. Kant’s 21 article targets remain a separate collection. The three new chapters contribute 54 statements and 58 named proofs. The new passage table joins the source and notation to each of those 54 arguments.
+
+~~~sql
+SELECT a.id,a.work,a.locator,s.fragment,s.symbols,a.formula,p.name,p.source,p.line
+FROM argument a JOIN passage s ON s.argument_id=a.id
+JOIN proof p ON p.argument_id=a.id
+WHERE a.id IN ('LBN-016','HUM-003','HUS-006');
+~~~
+
 ## Data and scope
 
 The source of the theorem inventory is [theorems.jsonl](../corpus/data/theorems.jsonl) together with [proofs.csv](../corpus/proofs.csv). Each record preserves the full Lean signature, the formula, the structural English rendering and the source readings. The JSONL also retains transcription anchors. The edited references take precedence in the 56 selected cases. An auxiliary lemma may share a reading with other lemmas. Check the cited edition before quoting a passage.
@@ -32,6 +45,7 @@ WHERE p.argument_id = 'C37';
 | reading | A textual interpretation associated with a base theorem, including edition and locus |
 | dependency | A directed edge from a base theorem to a named theorem it uses |
 | argument | One edited case, article target or later chapter entry |
+| passage | Source URL, original words, symbol key and kind of reconstruction in the new chapters |
 | proof | One path from an argument to a source declaration, including premises where specified |
 
 An absent dependency entry has different meanings for a theorem with no outgoing edges and a proof outside the base inventory. Only the base inventory has been analysed for these edges. The full text of the articles, including counterexamples and the case for each interpretive premise, remains essential to interpreting a query result.
