@@ -1,5 +1,5 @@
 /-!
-Hume. Numbering HUM-001–HUM-018 follows the source register.
+Hume. Numbering HUM-001–HUM-023 follows the source register.
 The universal closures are local to each reconstruction.
 -/
 namespace Roundtrip.Hume
@@ -168,5 +168,69 @@ theorem jointReports :
   refine ⟨fun j q => j = q, fun q => ⟨q, rfl⟩, ?_⟩
   rintro ⟨j, h⟩
   exact Bool.false_ne_true ((h false).symm.trans (h true))
+
+-- HUM-019. Enquiry IV. A predictor is allowed any dependence on the past
+-- but must agree across histories with the same observed prefix.
+def successes (n : Nat) (h : Nat → Bool) := ∀ i, i < n → h i = true
+
+theorem noCertainForecast (n : Nat) (guess : (Nat → Bool) → Bool)
+    (depends : ∀ f g, (∀ i, i < n → f i = g i) → guess f = guess g) :
+    ∃ h, successes n h ∧ guess h ≠ h n := by
+  obtain ⟨f,g,agree,yes,no⟩ := finitePast n
+  have eq := depends f g (fun i hi => (agree i hi).1.trans (agree i hi).2.symm)
+  by_cases h : guess f = f n
+  · refine ⟨g, fun i hi => (agree i hi).2, ?_⟩
+    rw [← eq,h,yes,no]
+    decide
+  · exact ⟨f, fun i hi => (agree i hi).1, h⟩
+
+-- HUM-020. Enquiry V. Hold the present cue and the acquired disposition
+-- fixed on a class of histories. Neither follows from a number of trials.
+theorem expectationWithoutSuccess (n : Nat) (D Q : (Nat → Bool) → Prop)
+    (expect : (Nat → Bool) → Bool)
+    (circumstances : ∀ h, successes n h → D h ∧ Q h)
+    (custom : ∀ h, D h → Q h → expect h = true) :
+    ∃ f g, successes n f ∧ successes n g ∧ expect f = true ∧
+      expect g = true ∧ f n = true ∧ g n = false := by
+  obtain ⟨f,g,both,yes,no⟩ := finitePast n
+  have a : successes n f := fun i hi => (both i hi).1
+  have b : successes n g := fun i hi => (both i hi).2
+  have ex (h) (s : successes n h) := custom h (circumstances h s).1 (circumstances h s).2
+  exact ⟨f,g,a,b,ex f a,ex g b,yes,no⟩
+
+-- HUM-021. Enquiry IV–V. For the two possible continuations, no
+-- classifier of the expectation alone can recover the outcome.
+theorem expectationAndEvent (n : Nat) (D Q : (Nat → Bool) → Prop)
+    (E : (Nat → Bool) → Bool)
+    (fixed : ∀ h, successes n h → D h ∧ Q h)
+    (custom : ∀ h, D h → Q h → E h = true) :
+    ¬ ∃ r : Bool → Bool, ∀ h, successes n h → r (E h) = h n := by
+  obtain ⟨f,g,a,b,u,v,y,z⟩ := expectationWithoutSuccess n D Q E fixed custom
+  rintro ⟨r,hr⟩
+  have one := hr f a
+  have two := hr g b
+  rw [u,y] at one
+  rw [v,z] at two
+  exact Bool.noConfusion (one.symm.trans two)
+
+-- HUM-022. Morals, Appendix I. Only preference on grounds of utility.
+-- Interest in at least one end is necessary, never assumed sufficient.
+theorem concernForEnds {A Z : Type} (U : A → Z → Prop) (C : Z → Prop) (P : A → Prop)
+    (indifferent : ∀ a, (∀ z, U a z → ¬ C z) → ¬ P a) :
+    ∀ a, P a → ∃ z, U a z ∧ C z := by
+  intro a p
+  exact Classical.byContradiction fun none =>
+    indifferent a (fun z u c => none ⟨z,u,c⟩) p
+
+-- HUM-023. Morals, Appendix I. An observer comparison. The first
+-- observer's preference is given, not deduced from usefulness alone.
+theorem sharedAssessment {A Z : Type} (U : A → Z → Prop) (C D : Z → Prop)
+    (P Q : A → Prop) (a : A)
+    (i : ∀ x, (∀ z, U x z → ¬ C z) → ¬ P x)
+    (j : ∀ x, (∀ z, U x z → ¬ D z) → ¬ Q x)
+    (p : P a) (d : ∀ z, U a z → ¬ D z) :
+    (∃ z, U a z ∧ C z ∧ ¬ D z) ∧ P ≠ Q := by
+  obtain ⟨z,u,c⟩ := concernForEnds U C P i a p
+  exact ⟨⟨z,u,c,d z u⟩,fun h => j a d (h ▸ p)⟩
 
 end Roundtrip.Hume

@@ -1,5 +1,5 @@
 /-!
-# Leibniz. Eighteen tests of a philosophical reconstruction
+# Leibniz. Tests of a philosophical reconstruction
 Core Lean 4.8.0. Each main declaration is identified by a case number.
 The other declarations expose definitions or test variants of a claim.
 -/
@@ -243,5 +243,62 @@ theorem discriminatingMarks {X K : Type} (has : K → X → Prop) (say : K → P
   intro h
   obtain ⟨i, hi, hx, hy⟩ := h y ne
   exact hy (indist i hi hx)
+
+-- LBN-019. Monadologie §§1–3. The aggregate premise already specifies
+-- simples. Existence of a composite alone does not imply atomicity.
+theorem constituent {A : Type} (composite simple extended : A → Prop)
+    (part : A → A → Prop) (existsC : ∃ x, composite x)
+    (aggregate : ∀ x, composite x → ∃ y, simple y ∧ part y x)
+    (indiv : ∀ y, simple y → ¬ ∃ z, part z y)
+    (division : ∀ y, extended y → ∃ z, part z y) :
+    ∃ x y, composite x ∧ part y x ∧ simple y ∧ ¬ extended y := by
+  obtain ⟨x, hx⟩ := existsC
+  obtain ⟨y, hy, h⟩ := aggregate x hx
+  exact ⟨x, y, hx, h, hy, fun e => indiv y hy (division y e)⟩
+
+-- LBN-020. §§7, 10–11. Restrict the domain to creatures.
+theorem sourceOfChange {A : Type} (S C I E : A → Prop)
+    (changes : ∀ x, S x → C x)
+    (sources : ∀ x, C x → I x ∨ E x)
+    (closed : ∀ x, S x → ¬ E x) :
+    ∀ x, S x → C x ∧ I x := by
+  intro x s
+  exact ⟨changes x s, (sources x (changes x s)).resolve_right (closed x s)⟩
+
+-- LBN-021. §§1–3, 7, 10–11. Combine the two arguments on the same witness.
+theorem createdSimple {A : Type} (B S X C I E : A → Prop) (P : A → A → Prop)
+    (b : ∃ x, B x) (g : ∀ x, B x → ∃ y, S y ∧ P y x)
+    (i : ∀ y, S y → ¬ ∃ z, P z y) (d : ∀ y, X y → ∃ z, P z y)
+    (c : ∀ x, S x → C x) (f : ∀ x, C x → I x ∨ E x)
+    (e : ∀ x, S x → ¬ E x) :
+    ∃ y, S y ∧ ¬ X y ∧ C y ∧ I y := by
+  obtain ⟨_, y, _, _, s, no⟩ := constituent B S X P b g i d
+  exact ⟨y, s, no, sourceOfChange S C I E c f e y s⟩
+
+-- LBN-022. §§32, 36–38. A relation giving a predecessor to each
+-- member can have no terminal member at all. No inference to God here.
+theorem localReasons :
+    ∃ R : Nat → Nat → Prop, (∀ x, ∃ y, R y x) ∧
+      (∀ y x, R y x → x < y) ∧ ¬ (∃ z, ¬ ∃ y, R y z) := by
+  have prev := earlierCopies.1
+  refine ⟨fun y x => x < y, ?_, fun _ _ h => h, ?_⟩
+  · intro x
+    obtain ⟨k,_,h⟩ := prev x
+    exact ⟨k,h⟩
+  · rintro ⟨z,h⟩
+    obtain ⟨k,_,hk⟩ := prev z
+    exact h ⟨k,hk⟩
+
+-- LBN-023. §§36–38. A separate premise posits a final ground of the
+-- series. Its existence is not supplied by the pointwise principle.
+theorem seriesAndNecessity {A : Type} (G C N : A → Prop) (R : A → A → Prop)
+    (series : ∃ x, G x) (psr : ∀ x, C x → ∃ y, R y x)
+    (finality : ∀ x, G x → ¬ ∃ y, R y x)
+    (division : ∀ x, ¬ N x → C x) :
+    (∃ x, G x ∧ ¬ C x ∧ N x) ∧ ¬ (∀ x, C x) := by
+  have t := beyondTheSeries G C N R series psr finality (fun x h => psr x (division x h))
+  refine ⟨t, ?_⟩
+  obtain ⟨x, _, hn, _⟩ := t
+  exact fun all => hn (all x)
 
 end Roundtrip.Leibniz

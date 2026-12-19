@@ -2,11 +2,13 @@
 
 [Corpus index](../INDEX.md) · [Editions](../SOURCES.md) · [Notation and checks](../../corpus/chapters/README.md)
 
+[Argument structure](../STRUCTURE.md) · [Proof dependencies](../STRUCTURE.md#proof-dependencies)
+
 [HUS-001](#hus-001) · [HUS-002](#hus-002) · [HUS-003](#hus-003) · [HUS-004](#hus-004) · [HUS-005](#hus-005) · [HUS-006](#hus-006) · [HUS-007](#hus-007) · [HUS-008](#hus-008)
 
 [HUS-009](#hus-009) · [HUS-010](#hus-010) · [HUS-011](#hus-011) · [HUS-012](#hus-012) · [HUS-013](#hus-013) · [HUS-014](#hus-014) · [HUS-015](#hus-015) · [HUS-016](#hus-016)
 
-[HUS-017](#hus-017) · [HUS-018](#hus-018)
+[HUS-017](#hus-017) · [HUS-018](#hus-018) · [HUS-019](#hus-019) · [HUS-020](#hus-020) · [HUS-021](#hus-021) · [HUS-022](#hus-022) · [HUS-023](#hus-023)
 
 ## HUS-001
 
@@ -72,7 +74,7 @@ Edmund Husserl · Philosophie der Arithmetik · [1891, Anhang zum ersten Theile,
 
 *Countermodel*
 
-Apple two-bit label · fourApples, fourReordered reversed counting lists · last terminal item
+Apple two-bit label · each list stores counting order from last to first · last terminal item
 
 **Formal logic**
 
@@ -150,7 +152,7 @@ theorem speciesAndTruth {S P : Type} (T : S → P → Prop) :
 
 **Meaning and reference in both directions**
 
-Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, I, §12, p. 47 (PDF 58)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=58>)
+Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, I, §12, pp. 47–48 (PDF 58–59)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=58>)
 
 > Verschiedenes bedeuten, aber dasselbe nennen
 
@@ -506,4 +508,148 @@ theorem blackbird {A O M : Type} (per : A → Option O) (sense : A → M)
     (d : per hear = none) (e : sense hear = sense s) :
     (¬ ∀ x, sense x = sense s → ∃ t, per x = some t) ∧
     (¬ ∃ f : O → M, ∀ x t, per x = some t → sense x = f t)
+```
+
+## HUS-019
+
+**The same table and numerically distinct perceptions**
+
+Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §41, pp. 73–74 (PDF 87–88)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=87>)
+
+> Nur der Tisch ist derselbe
+
+*Conditional inference*
+
+A perceptual acts · same shared intended object · a, b acts before and after closing one's eyes
+
+**Formal logic**
+
+```text
+∀ (A : 𝒰) (same : A → A → Prop) (a b : A), same(a,b) ⟶ a ≠ b ⟶ (∃ x y, same(x,y) ∧ x
+≠ y) ∧ ¬ (∀ x y, same(x,y) ⟶ x = y)
+```
+
+[Lean 4 · tableRevisited](../../corpus/chapters/Husserl.lean#L239)
+
+```lean
+theorem tableRevisited {A : Type} (same : A → A → Prop) (a b : A)
+    (synthesis : same a b) (distinct : a ≠ b) :
+    (∃ x y, same x y ∧ x ≠ y) ∧ ¬ (∀ x y, same x y → x = y)
+```
+
+## HUS-020
+
+**One intended thing and varying profiles**
+
+Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §41, p. 74 (PDF 88)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=88>)
+
+> Dieselbe Farbe erscheint
+
+*Conditional inference*
+
+A acts · O intended identities · P profiles · obj intended target · view mode of appearance
+
+Uses [HUS-019](#hus-019)
+
+**Formal logic**
+
+```text
+∀ (A O P : 𝒰) (obj : A → O) (view : A → P) (a b : A), obj(a) = obj(b) ⟶ view(a) ≠
+view(b) ⟶ (∃ x y, obj(x) = obj(y) ∧ x ≠ y) ∧ ¬ ∃ f : O → P, ∀ x, view(x) = f(obj(x))
+```
+
+[Lean 4 · shiftingProfiles](../../corpus/chapters/Husserl.lean#L245)
+
+```lean
+theorem shiftingProfiles {A O P : Type} (obj : A → O) (view : A → P)
+    (a b : A) (s : obj a = obj b) (v : view a ≠ view b) :
+    (∃ x y, obj x = obj y ∧ x ≠ y) ∧ ¬ ∃ f : O → P, ∀ x, view x = f (obj x)
+```
+
+## HUS-021
+
+**Each side in turn and no simultaneous totality**
+
+Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §44, p. 80 (PDF 94)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>)
+
+> immer neue
+
+*Two-stage model*
+
+a stage · s side · shown(a,s) present display, here a = s · Bool a two-element index
+
+**Formal logic**
+
+```text
+(∀ s, ∃ a, shown(a,s)) ∧ ¬ (∃ a, ∀ s, shown(a,s)) ∧ (∃ s, shown(false,s) ∧ ¬
+shown(true,s))
+```
+
+[Lean 4 · sidesAlternate](../../corpus/chapters/Husserl.lean#L258)
+
+```lean
+theorem sidesAlternate :
+    (∀ s, ∃ a, shown a s) ∧ ¬ (∃ a, ∀ s, shown a s) ∧
+      (∃ s, shown false s ∧ ¬ shown true s)
+```
+
+## HUS-022
+
+**The scope of a claim under suspension**
+
+Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §§24, 32, pp. 43–44, 56–57 (PDF 70–71, cf. 57–58)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=70>)
+
+> außer Aktion
+
+*Joint consequence*
+
+G given within the specified limits · U propositions in use · W bracketed positions · p, n existence and denial · q descriptive claim
+
+Uses [HUS-010](#hus-010) · [HUS-011](#hus-011)
+
+**Formal logic**
+
+```text
+∀ (C : 𝒰) (G U W : C → Prop) (p n q : C), W(p) ⟶ W(n) ⟶ U(q) ⟶ ¬ W(q) ⟶ (∀ x,
+active(U,W,x) ⟶ G(x)) ⟶ ¬ active(U,W,p) ∧ ¬ active(U,W,n) ∧ active(U,W,q) ∧ (∀ R : C
+→ Prop, (∀ x, G(x) ⟶ R(x)) ⟶ R(q))
+```
+
+[Lean 4 · restrictedClaim](../../corpus/chapters/Husserl.lean#L267)
+
+```lean
+theorem restrictedClaim {C : Type} (G U W : C → Prop) (p n q : C)
+    (pW : W p) (nW : W n) (allow : U q) (remain : ¬ W q)
+    (bound : ∀ x, active U W x → G x) :
+    ¬ active U W p ∧ ¬ active U W n ∧ active U W q ∧
+      (∀ R : C → Prop, (∀ x, G x → R x) → R q)
+```
+
+## HUS-023
+
+**The limits of what is currently displayed**
+
+Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §§24, 44, pp. 43–44, 80 (PDF 94, cf. 57–58)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>)
+
+> einem Horizont
+
+*Joint consequence*
+
+shown present display · s side · a stage · R any set of sides including the displayed ones
+
+Uses [HUS-021](#hus-021) · [HUS-010](#hus-010)
+
+**Formal logic**
+
+```text
+(∀ s, ∃ a, shown(a,s)) ∧ ¬ (∃ a, ∀ R : 𝔹 → Prop, (∀ s, shown(a,s) ⟶ R(s)) ⟶ ∀ s,
+R(s))
+```
+
+[Lean 4 · presentAndPossible](../../corpus/chapters/Husserl.lean#L278)
+
+```lean
+theorem presentAndPossible :
+    (∀ s, ∃ a, shown a s) ∧
+    ¬ (∃ a, ∀ R : Bool → Prop, (∀ s, shown a s → R s) → ∀ s, R s)
 ```

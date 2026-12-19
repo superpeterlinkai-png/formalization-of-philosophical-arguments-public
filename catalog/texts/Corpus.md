@@ -587,7 +587,7 @@ zero(C)) ↔ test(i, one(C))) ⟶ ¬(∃(m : Marks(I)) . ∀(x : A) . satisfies(
 
 **Two functions with the same range can differ in continuity**
 
-Frege · The Foundations of Arithmetic · [§88, the limits of combining marks](<https://www.gutenberg.org/ebooks/48312>)
+Frege · The Foundations of Arithmetic · [§88, p. 100. Modern neighbourhood model of the continuity example](<https://www.gutenberg.org/ebooks/48312>)
 
 **Formal logic**
 
@@ -612,7 +612,7 @@ disc, π₁, ⟨false, false⟩) ∧ ¬atPoint(near, disc, π₂, ⟨false, fals
 
 **Composing two judgments of continuity**
 
-Frege · The Foundations of Arithmetic · [§§88–90, original pp. 100–103 (PDF 123–126)](<https://www.gutenberg.org/ebooks/48312>)
+Frege · The Foundations of Arithmetic · [§§88–90, pp. 100–103. Modern composition test](<https://www.gutenberg.org/ebooks/48312>)
 
 **Formal logic**
 
@@ -636,7 +636,7 @@ g, f(x)) ⟶ atPoint(U, W, λ(a : X) . g(f(a)), x)
 
 **When a preimage is itself a neighborhood**
 
-Frege · The Foundations of Arithmetic · [§§88, 90, the preimage formulation](<https://www.gutenberg.org/ebooks/48312>)
+Frege · The Foundations of Arithmetic · [§§88, 90, pp. 100–103. Inverse images in the modern reconstruction](<https://www.gutenberg.org/ebooks/48312>)
 
 **Formal logic**
 
@@ -658,7 +658,7 @@ X) . (∀(s, t : X → Prop) . U(x, s) ⟶ (∀(a : X) . s(a) ⟶ t(a)) ⟶ U(x,
 
 **Singleton neighborhoods separate the two formulations**
 
-Frege · The Foundations of Arithmetic · [§90, testing the abbreviated formulation](<https://www.gutenberg.org/ebooks/48312>)
+Frege · The Foundations of Arithmetic · [§90, pp. 102–103. Modern test of an omitted closure condition](<https://www.gutenberg.org/ebooks/48312>)
 
 **Formal logic**
 
@@ -834,7 +834,7 @@ Wittgenstein · Tractatus Logico-Philosophicus · [4.0141–4.016, the meaning o
 
 ```text
 [disc : 𝔹 × 𝔹 → 𝔹 ≔ λ(p : 𝔹 × 𝔹) . π₁(p)] recoverable(disc, π₁) ∧ recoverable(id,
-π₁) ∧ ¬recoverable(disc, id)
+(π₁ : 𝔹 × 𝔹 → 𝔹)) ∧ ¬recoverable(disc, id)
 ```
 
 [Lean 4 · oneWorkTwoSpellings](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9621)
@@ -1125,7 +1125,7 @@ cat(t)))
 
 **A criterion of shared role that reaches too far**
 
-Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Chapter 7, pp. 236–241, two objections and three essays](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
+Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Ch. 7, pp. 236–241 and 243–244, author’s first proofs](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
 
 **Formal logic**
 

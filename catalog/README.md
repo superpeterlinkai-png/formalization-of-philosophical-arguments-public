@@ -8,7 +8,7 @@ The database has two levels. A theorem has a name, statement, location and Lean 
 
 [Original 56 selections](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Editions](SOURCES.md)
 
-The main corpus contains 110 selected arguments. Kant’s 21 article targets remain a separate collection. The three new chapters contribute 54 statements and 58 named proofs. The new passage table joins the source and notation to each of those 54 arguments.
+The main corpus contains 125 selected arguments. Kant’s 21 article targets remain a separate collection. The three new chapters contribute 69 statements and 73 named proofs. The new passage table joins the source and notation to each of those 69 arguments.
 
 ~~~sql
 SELECT a.id,a.work,a.locator,s.fragment,s.symbols,a.formula,p.name,p.source,p.line
@@ -16,6 +16,10 @@ FROM argument a JOIN passage s ON s.argument_id=a.id
 JOIN proof p ON p.argument_id=a.id
 WHERE a.id IN ('LBN-016','HUM-003','HUS-006');
 ~~~
+
+## Edition notes
+
+The [argument map](STRUCTURE.md) separates philosophical affinities from Lean dependencies. The [notation supplement](annotations.json) restores types and implicit arguments in 30 of the 4,391 base formulae. In a subscript written as `prior[x:=x,y:=y]`, the two assignments supply named implicit parameters. The local database applies this supplement, including the type of the second projection occurrence in C37. The historical JSONL and the original papers retain their edition readings. For C26–C29 the catalogue labels the modern neighbourhood models explicitly. C50 distinguishes the relevant pages of the author's first proofs.
 
 ## Data and scope
 

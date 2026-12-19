@@ -12,7 +12,7 @@ This growing research project reconstructs arguments from philosophical texts in
 
 [G. W. Leibniz](catalog/texts/Leibniz.md) · [David Hume](catalog/texts/Hume.md) · [Edmund Husserl](catalog/texts/Husserl.md) · [Earlier selections](catalog/texts/Corpus.md) · [Source editions](catalog/SOURCES.md)
 
-The [argument index](catalog/INDEX.md) now links 110 main corpus entries to the text, a formal statement and the corresponding Lean 4 declaration. The three chapters add 18 entries each. Their 54 printed formulas are checked against their theorem types. Four further proofs test variations of the assumptions.
+The [argument index](catalog/INDEX.md) links 125 selections to textual references, formal logic and Lean 4. The [argument map](catalog/STRUCTURE.md) distinguishes thematic connections from dependencies between proofs. The chapters on Leibniz, Hume and Husserl contain 23 selections each. All 69 formulae are checked against the corresponding theorem types. Four additional proofs test changes in the assumptions.
 
 The base edition covers 15 works in 17 Lean modules with 4,391 theorems. [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) presents 56 selected cases side by side as readings of the source texts, formal logic, and Lean proofs. The [argument index](catalog/INDEX.md) links each case to its source location and proof. **C01–C56** refer to the selected corpus cases; **Q01–Q21** refer to the propositions in the separate Kant study.
 

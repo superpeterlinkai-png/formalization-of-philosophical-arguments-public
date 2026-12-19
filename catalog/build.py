@@ -81,6 +81,7 @@ def build(db):
     for item in records(BOOK / "data/theorems.jsonl"):
         name = item["name"]
         entry = inventories[name]
+        item["formula"] = parallel.annotated(item)
         db.execute("INSERT INTO theorem VALUES (?,?,?,?,?,?,?)", (
             name, "corpus/" + item["file"], item["line"], item["formula"],
             item["lean_signature"], item["structural_english"], entry["standard_axioms"]))
@@ -89,6 +90,8 @@ def build(db):
                        (name, r["work"], r["edition"], r["locator"], r["english"]))
         if item["case"] is not None:
             selected[str(item["case"])] = item
+    if not set(parallel.ANNOTATIONS).issubset(inventories):
+        raise ValueError("A notation record has no corresponding theorem")
     if db.execute("SELECT count(*) FROM theorem").fetchone()[0] != len(inventories):
         raise ValueError("Theorem index and proof inventory have different sizes")
     for caller, item in inventories.items():
@@ -97,10 +100,10 @@ def build(db):
                 db.execute("INSERT INTO dependency VALUES (?,?)", (caller, callee))
     md = ["# Index of reconstructions", "",
           "[Research articles and verification](../README.md) · [Database and editorial procedure](README.md)", "",
-          "[C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)","",
+          "[Argument map](STRUCTURE.md) · [C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)","",
           "The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.pdf). "
           "The Q numbers belong to the [study of Kant](../studies/kant/README.md). "
-          "Select an argument title in the main corpus to compare its source, formula and Lean type. Each proof link opens the declaration. References in the C series follow the edited case index.", ""]
+          "Select an argument title in the main corpus to compare its source, formula and Lean type. Each proof link opens the declaration. The C series uses the edited case index with the [edition notes](README.md#edition-notes).", ""]
     def add(key, collection, work, locator, title, formula, proofs):
         if not proofs or not all([key, work, locator, title, formula]):
             raise ValueError(f"Incomplete argument {key}")
@@ -126,7 +129,7 @@ def build(db):
         t = selected.pop(row["id"])
         if (row["theorem"], row["locator"], row["title"]) != (t["name"], t["case_locator"], t["case_title"]):
             raise ValueError(row)
-        add("C" + row["id"].zfill(2), "corpus", work, row["locator"], row["title"],
+        add("C" + row["id"].zfill(2), "corpus", work, parallel.LOCATORS.get(int(row["id"]), row["locator"]), row["title"],
             t["formula"], [(t["name"], "corpus/" + t["file"], t["line"], None)])
     if selected:
         raise ValueError("Case index incomplete")

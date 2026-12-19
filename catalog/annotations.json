@@ -1,0 +1,122 @@
+{
+  "PhilosophyLean.KantCritiques.KrV.regressAndFreedom": {
+    "original": "∀(R, S : 𝒰) (t : Stream(R, S)) (u : Understanding(t)) (k : Schema(u)) . Nonempty(Threefold(t)) ∨ Nonempty(Apperception(t)) ⟶ (∀(m : ℕ) (a : R) . event(u, m) ⟶ requiresBefore(k, a, item(t, m)) ⟶ (∃(n : ℕ) . item(t, n) = a ∧ event(u, n))) ⟶ (∀(m : ℕ) . event(u, m) ⟶ (∃(w : Standpoint(ℕ)) . appearance(w) = m ∧ (∀(d : ℕ) . ∃(n : ℕ) . Steps(Prior(k), appearance(w), d, n)) ∧ freedom(w)) ∧ ¬Settled(SameEvidence, freedom))",
+    "formula": "∀(R, S : 𝒰) (t : Stream(R, S)) (u : Understanding(t)) (k : Schema(u)) . Nonempty(Threefold(t)) ∨ Nonempty(Apperception(t)) ⟶ (∀(m : ℕ) (a : R) . event(u, m) ⟶ requiresBefore(k, a, item(t, m)) ⟶ (∃(n : ℕ) . item(t, n) = a ∧ event(u, n))) ⟶ (∀(m : ℕ) . event(u, m) ⟶ (∃(w : Standpoint(ℕ)) . appearance(w) = m ∧ (∀(d : ℕ) . ∃(n : ℕ) . Steps(Prior(k), appearance(w), d, n)) ∧ freedom(w)) ∧ ¬Settled(SameEvidence[E:=ℕ], freedom))"
+  },
+  "PhilosophyLean.KantCritiques.KrV.dynamicAntinomies": {
+    "original": "∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence, freedom) ∧ ¬Settled(SameEvidence, necessaryGround)",
+    "formula": "∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence[E:=E], freedom) ∧ ¬Settled(SameEvidence[E:=E], necessaryGround)"
+  },
+  "PhilosophyLean.Spirit.labour_preserves_form": {
+    "original": "∀(X, A : 𝒰) (work : A → X) (mark : X → A) . (∀(a : A) . mark(work(a)) = a) ⟶ (∀(a, b : A) . a ≠ b ⟶ work(a) ≠ work(b) ∧ ¬Expresses(λ(x : A) . none, λ(x : A) . x = a))",
+    "formula": "∀(X, A : 𝒰) (work : A → X) (mark : X → A) . (∀(a : A) . mark(work(a)) = a) ⟶ (∀(a, b : A) . a ≠ b ⟶ work(a) ≠ work(b) ∧ ¬Expresses(λ(x : A) . (none : Option(X)), λ(x : A) . x = a))"
+  },
+  "PhilosophyLean.HegelEncyclopedia.Introduction.natureVariation": {
+    "original": "∀(J : 𝒰) . [f : 𝔹 → 𝔹 × 𝔹 ≔ λ(x : 𝔹) . ⟨x, false⟩] [g : 𝔹 × 𝔹 → 𝔹 ≔ π₁] ThreeInferences(id, id, id) ∧ ¬ThreeInferences(f, g, id) ∧ (∀(q : 𝔹 × 𝔹 → J) . Preserves(g, id, f, q) ↔ (∀(x : 𝔹) . q(⟨x, false⟩) = q(⟨x, true⟩)))",
+    "formula": "∀(J : 𝒰) . [f : 𝔹 → 𝔹 × 𝔹 ≔ λ(x : 𝔹) . ⟨x, false⟩] [g : 𝔹 × 𝔹 → 𝔹 ≔ π₁] ThreeInferences((id : 𝔹 → 𝔹), id, id) ∧ ¬ThreeInferences(f, g, id) ∧ (∀(q : 𝔹 × 𝔹 → J) . Preserves(g, id, f, q) ↔ (∀(x : 𝔹) . q(⟨x, false⟩) = q(⟨x, true⟩)))"
+  },
+  "PhilosophyLean.RightDevelopment.Personality.greatest_permission": {
+    "original": "∀(A : 𝒰) (inst : DecidableEq(A)) . ((∀(a : A) . Protected(Unharmed, a, a)) ∧ Impartial(Unharmed)) ∧ (∀(rule : A → (A → Prop) → Prop) . (∀(a : A) . Protected(rule, a, a)) ⟶ Impartial(rule) ⟶ (∀(a : A) (h : A → Prop) . rule(a, h) ⟶ Unharmed(a, h)) ∧ (∀(a, b : A) . Mutual(Protected(rule), a, b)))",
+    "formula": "∀(A : 𝒰) (inst : DecidableEq(A)) . ((∀(a : A) . Protected(Unharmed, a, a)) ∧ Impartial(Unharmed[A:=A])) ∧ (∀(rule : A → (A → Prop) → Prop) . (∀(a : A) . Protected(rule, a, a)) ⟶ Impartial(rule) ⟶ (∀(a : A) (h : A → Prop) . rule(a, h) ⟶ Unharmed(a, h)) ∧ (∀(a, b : A) . Mutual(Protected(rule), a, b)))"
+  },
+  "PhilosophyLean.RightDevelopment.Family.declaration_and_confirmation": {
+    "original": "∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ title(k) = some(buyer(d)) ∧ hands(k) ≠ title(k) ∧ (∃(c : Ceremony(A)) . pair(c) = d ∧ Solemn(c)) ∧ ¬Expresses(pair, Solemn)",
+    "formula": "∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ title(k) = some(buyer(d)) ∧ hands(k) ≠ title(k) ∧ (∃(c : Ceremony(A)) . pair(c) = d ∧ Solemn(c)) ∧ ¬Expresses(pair, Solemn[A:=A])"
+  },
+  "PhilosophyLean.RightDevelopment.possession_insufficient": {
+    "original": "∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ ¬PublicTitle(hands)",
+    "formula": "∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ ¬PublicTitle(hands[A:=A])"
+  },
+  "PhilosophyLean.RightDevelopment.Justice.judgment_and_need": {
+    "original": "∀(A, X : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(x : X) . [need : A → X → Prop ≔ λ(i : A) (y : X) . i = a ∧ y = x] [make : A → X → Prop ≔ λ(i : A) (y : X) . i = b ∧ y = x] [h : Holding(A) ≔ mk(some(b), some(b))] [permitted : A → A → X → Prop ≔ λ(i, x′ : A) (x′′ : X) . title(h) = some(i)] Adjudicates(title) ∧ Supplied(need, make, a) ∧ ¬Accessible(need, make, permitted, a))",
+    "formula": "∀(A, X : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(x : X) . [need : A → X → Prop ≔ λ(i : A) (y : X) . i = a ∧ y = x] [make : A → X → Prop ≔ λ(i : A) (y : X) . i = b ∧ y = x] [h : Holding(A) ≔ mk(some(b), some(b))] [permitted : A → A → X → Prop ≔ λ(i, x′ : A) (x′′ : X) . title(h) = some(i)] Adjudicates(title[A:=A]) ∧ Supplied(need, make, a) ∧ ¬Accessible(need, make, permitted, a))"
+  },
+  "PhilosophyLean.RightDevelopment.LastPart.partial_reports": {
+    "original": "¬Determines(π₁, id) ∧ ¬Determines(π₂, id) ∧ Determines(λ(x : 𝔹 × 𝔹) . ⟨π₁(x), π₂(x)⟩, id)",
+    "formula": "¬Determines((π₁ : 𝔹 × 𝔹 → 𝔹), id) ∧ ¬Determines((π₂ : 𝔹 × 𝔹 → 𝔹), id) ∧ Determines(λ(x : 𝔹 × 𝔹) . ⟨π₁(x), π₂(x)⟩, id)"
+  },
+  "PhilosophyLean.RightDevelopment.acquired_then_contracted": {
+    "original": "∀(A, X : 𝒰) (start : Holding(A)) . title(start) = none ⟶ (∀(w : Will(A, X)) (thing : X) (visible : Prop) . visible ⟶ (∀(d : Pact(A)) . self(w) = seller(d) ⟶ Agreed(d) ⟶ alienable(d) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(h, k : Holding(A)) . Acquisition(start, determine(abstractFrom(w), thing), thing, visible, h) ∧ Transfer(h, d, k) ∧ Claim(k, seller(d)) ∧ Claim(k, buyer(d)) ∧ ¬Adjudicates(hands) ∧ Adjudicates(title))))",
+    "formula": "∀(A, X : 𝒰) (start : Holding(A)) . title(start) = none ⟶ (∀(w : Will(A, X)) (thing : X) (visible : Prop) . visible ⟶ (∀(d : Pact(A)) . self(w) = seller(d) ⟶ Agreed(d) ⟶ alienable(d) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(h, k : Holding(A)) . Acquisition(start, determine(abstractFrom(w), thing), thing, visible, h) ∧ Transfer(h, d, k) ∧ Claim(k, seller(d)) ∧ Claim(k, buyer(d)) ∧ ¬Adjudicates(hands[A:=A]) ∧ Adjudicates(title[A:=A]))))"
+  },
+  "PhilosophyLean.RightDevelopment.constitutional_case": {
+    "original": "∀(A, Z : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∀(decideCase : Option(A) → Z) . (Claim(k, seller(d)) ∧ Claim(k, buyer(d))) ∧ ¬(∀(a : A) . Governs(hands, decideCase, λ(j : Holding(A)) . title(j) = some(a))) ∧ Adjudicates(title))",
+    "formula": "∀(A, Z : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∀(decideCase : Option(A) → Z) . (Claim(k, seller(d)) ∧ Claim(k, buyer(d))) ∧ ¬(∀(a : A) . Governs(hands, decideCase, λ(j : Holding(A)) . title(j) = some(a))) ∧ Adjudicates(title[A:=A]))"
+  },
+  "PhilosophyLean.HegelLogic.Mediation.twoMovements": {
+    "original": "continueBy(id, id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ id ≠ notᵦ",
+    "formula": "continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ id ≠ notᵦ"
+  },
+  "PhilosophyLean.Frege.Book.Correspondence.emptyWitness": {
+    "original": "∀(A : 𝒰[u]) (F : A → Prop) . (∀(x : A) . ¬F(x)) ⟶ (∀(G : A → Prop) . (∀(R : A → A → Prop) . covers(F, G, R) ↔ (∀(y : A) . ¬G(y))) ∧ uniqueBoth(Eq) ∧ (Equinumerous(F, G) ↔ (∀(y : A) . ¬G(y))))",
+    "formula": "∀(A : 𝒰[u]) (F : A → Prop) . (∀(x : A) . ¬F(x)) ⟶ (∀(G : A → Prop) . (∀(R : A → A → Prop) . covers(F, G, R) ↔ (∀(y : A) . ¬G(y))) ∧ uniqueBoth(Eq[α:=A]) ∧ (Equinumerous(F, G) ↔ (∀(y : A) . ¬G(y))))"
+  },
+  "PhilosophyLean.Frege.Book.Signed.nontrivial": {
+    "original": "1 ≠ 0",
+    "formula": "(1 : Signed.S) ≠ 0"
+  },
+  "PhilosophyLean.Russell.Book.Expansion.signedPairing": {
+    "original": "∀(A : 𝒰[u]) (m : ℕ) . Pairing(forward(m))",
+    "formula": "∀(A : 𝒰[u]) (m : ℕ) . Pairing(forward[A:=A](m))"
+  },
+  "PhilosophyLean.Russell.Book.Infinite.alephDistinct": {
+    "original": "∀(A : 𝒰[u]) . Practical(A) ⟶ ¬InductiveNumber(numberExtension(InductiveNumber))",
+    "formula": "∀(A : 𝒰[u]) . Practical(A) ⟶ ¬InductiveNumber(numberExtension(InductiveNumber[A:=A]))"
+  },
+  "PhilosophyLean.Russell.Book.Oscillation.lineComplete": {
+    "original": "∀(x, y : Point) . BoundedComplete(prior)",
+    "formula": "∀(x, y : Point) . BoundedComplete(prior[x:=x,y:=y])"
+  },
+  "PhilosophyLean.Russell.Book.Oscillation.emptyOnLine": {
+    "original": "∀(x, y : Point) . lt(x, y) ⟶ (∀(a : Line(x, y)) . BoundedComplete(prior) ∧ (∃(g : Line(x, y) → Line(x, y)) . (∀(z : Line(x, y)) . ¬Swing(prior, prior, g, a, z)) ∧ ¬(∃(z : Line(x, y)) . Side(prior, prior, g, a, z))))",
+    "formula": "∀(x, y : Point) . lt(x, y) ⟶ (∀(a : Line(x, y)) . BoundedComplete(prior[x:=x,y:=y]) ∧ (∃(g : Line(x, y) → Line(x, y)) . (∀(z : Line(x, y)) . ¬Swing(prior, prior, g, a, z)) ∧ ¬(∃(z : Line(x, y)) . Side(prior, prior, g, a, z))))"
+  },
+  "PhilosophyLean.Russell.Book.Selections.separateCopies": {
+    "original": "∀(A : 𝒰[u]) . Inj(copy)",
+    "formula": "∀(A : 𝒰[u]) . Inj(copy[A:=A])"
+  },
+  "PhilosophyLean.Russell.Book.Expansion.signReversal": {
+    "original": "∀(A : 𝒰[u]) (m : ℕ) . Pairing(backward(m)) ∧ rev(backward(m)) = forward(m)",
+    "formula": "∀(A : 𝒰[u]) (m : ℕ) . Pairing(backward[A:=A](m)) ∧ rev(backward[A:=A](m)) = forward(m)"
+  },
+  "PhilosophyLean.Russell.Book.Expansion.partSerial": {
+    "original": "∀(A : 𝒰[u]) (R : A → A → Prop) . Serial(R) ⟶ Serial(part)",
+    "formula": "∀(A : 𝒰[u]) (R : A → A → Prop) . Serial(R) ⟶ Serial(part[R:=R])"
+  },
+  "PhilosophyLean.Russell.Book.Oscillation.lineSerial": {
+    "original": "∀(x, y : Point) . Serial(prior)",
+    "formula": "∀(x, y : Point) . Serial(prior[x:=x,y:=y])"
+  },
+  "PhilosophyLean.TractatusProjection.oneWorkTwoSpellings": {
+    "original": "[disc : 𝔹 × 𝔹 → 𝔹 ≔ λ(p : 𝔹 × 𝔹) . π₁(p)] recoverable(disc, π₁) ∧ recoverable(id, π₁) ∧ ¬recoverable(disc, id)",
+    "formula": "[disc : 𝔹 × 𝔹 → 𝔹 ≔ λ(p : 𝔹 × 𝔹) . π₁(p)] recoverable(disc, π₁) ∧ recoverable(id, (π₁ : 𝔹 × 𝔹 → 𝔹)) ∧ ¬recoverable(disc, id)"
+  },
+  "PhilosophyLean.TractatusAnalysis.Projection.ornament": {
+    "original": "readable(id, π₁) ∧ ¬readable(π₁, id)",
+    "formula": "readable(id, (π₁ : 𝔹 × 𝔹 → 𝔹)) ∧ ¬readable((π₁ : 𝔹 × 𝔹 → 𝔹), id)"
+  },
+  "PhilosophyLean.AufbauObjects.timeUnderdetermined": {
+    "original": "(∀(x, y : Fin(6)) . threePairs(x, y) ⟶ val(x) < val(y) ∧ otherDate(x) < otherDate(y)) ∧ (∀(x, y : Fin(6)) . otherDate(x) = otherDate(y) ⟶ x = y) ∧ val(0) < val(2) ∧ otherDate(2) < otherDate(0) ∧ ¬Chain(threePairs, 0, 2) ∧ ¬Chain(threePairs, 2, 0)",
+    "formula": "(∀(x, y : Fin(6)) . threePairs(x, y) ⟶ val(x) < val(y) ∧ otherDate(x) < otherDate(y)) ∧ (∀(x, y : Fin(6)) . otherDate(x) = otherDate(y) ⟶ x = y) ∧ val((0 : Fin(6))) < val((2 : Fin(6))) ∧ otherDate(2) < otherDate(0) ∧ ¬Chain(threePairs, 0, 2) ∧ ¬Chain(threePairs, 2, 0)"
+  },
+  "PhilosophyLean.Aufbau.qualitySymmetric": {
+    "original": "∀(E : 𝒰) (m : Threshold) (c : Census(E)) (R : Rel(E)) . IsSymmetric(R) ⟶ IsSymmetric(Aq)",
+    "formula": "∀(E : 𝒰) (m : Threshold) (c : Census(E)) (R : Rel(E)) . IsSymmetric(R) ⟶ IsSymmetric(Aq[E:=E,m:=m,c:=c,R:=R])"
+  },
+  "PhilosophyLean.Aufbau.neighbouringSymmetric": {
+    "original": "∀(A : 𝒰) (r, s : Rel(A)) . IsSymmetric(s) ⟶ IsSymmetric(Neighbours(s))",
+    "formula": "∀(A : 𝒰) (r, s : Rel(A)) . IsSymmetric(s) ⟶ IsSymmetric(Neighbours[r:=r](s))"
+  },
+  "PhilosophyLean.Assessment.display_report_verdict": {
+    "original": "∀(C : 𝒰) (likes : C → Prop) (u, a : C) . likes(u) ⟶ ¬likes(a) ⟶ passes(likes, u, u, display(true)) ∧ passes(likes, u, u, state(personal(likes))) ∧ passes(likes, u, u, state(assessed(likes))) ∧ asserted(display(true)) = none ∧ ¬retractAct(display(true), u, a) ∧ ¬retractAct(state(personal(likes)), u, a) ∧ retractAct(state(assessed(likes)), u, a)",
+    "formula": "∀(C : 𝒰) (likes : C → Prop) (u, a : C) . likes(u) ⟶ ¬likes(a) ⟶ passes(likes, u, u, display(true)) ∧ passes(likes, u, u, state(personal(likes))) ∧ passes(likes, u, u, state(assessed(likes))) ∧ asserted(display[C:=C](true)) = none ∧ ¬retractAct(display(true), u, a) ∧ ¬retractAct(state(personal(likes)), u, a) ∧ retractAct(state(assessed(likes)), u, a)"
+  },
+  "PhilosophyLean.Assessment.Applications.distributed_cookies": {
+    "original": "cookies(Eq, Eq, id) ∧ ¬(∃(j : 𝔹) . cookies(Eq, Eq, λ(x : 𝔹) . j))",
+    "formula": "cookies(Eq[α:=𝔹], Eq[α:=𝔹], id) ∧ ¬(∃(j : 𝔹) . cookies(Eq[α:=𝔹], Eq[α:=𝔹], λ(x : 𝔹) . j))"
+  },
+  "PhilosophyLean.Weatherson.NoisySignals.tenRounds": {
+    "original": "4 · 22500000 = 9 · 10000000 ∧ certifiedRows(22500000, 22500000, ⟨3750000, ⟨3750000, ⟨18750000, ⟨18750000, 3875⟩⟩⟩⟩ ∷ ⟨2760889, ⟨2760891, ⟨15989105, ⟨15989113, 3599⟩⟩⟩⟩ ∷ ⟨2211168, ⟨2211171, ⟨13777932, ⟨13777947, 3378⟩⟩⟩⟩ ∷ ⟨1827868, ⟨1827871, ⟨11950062, ⟨11950079, 3195⟩⟩⟩⟩ ∷ ⟨1538063, ⟨1538067, ⟨10411993, ⟨10412016, 3041⟩⟩⟩⟩ ∷ ⟨1309257, ⟨1309261, ⟨9102732, ⟨9102757, 2910⟩⟩⟩⟩ ∷ ⟨1123643, ⟨1123648, ⟨7979085, ⟨7979117, 2798⟩⟩⟩⟩ ∷ ⟨970242, ⟨970247, ⟨7008840, ⟨7008873, 2701⟩⟩⟩⟩ ∷ ⟨841740, ⟨841745, ⟨6167099, ⟨6167133, 2617⟩⟩⟩⟩ ∷ []) = true",
+    "formula": "4 · 22500000 = (9 : ℤ) · 10000000 ∧ certifiedRows(22500000, 22500000, ⟨3750000, ⟨3750000, ⟨18750000, ⟨18750000, 3875⟩⟩⟩⟩ ∷ ⟨2760889, ⟨2760891, ⟨15989105, ⟨15989113, 3599⟩⟩⟩⟩ ∷ ⟨2211168, ⟨2211171, ⟨13777932, ⟨13777947, 3378⟩⟩⟩⟩ ∷ ⟨1827868, ⟨1827871, ⟨11950062, ⟨11950079, 3195⟩⟩⟩⟩ ∷ ⟨1538063, ⟨1538067, ⟨10411993, ⟨10412016, 3041⟩⟩⟩⟩ ∷ ⟨1309257, ⟨1309261, ⟨9102732, ⟨9102757, 2910⟩⟩⟩⟩ ∷ ⟨1123643, ⟨1123648, ⟨7979085, ⟨7979117, 2798⟩⟩⟩⟩ ∷ ⟨970242, ⟨970247, ⟨7008840, ⟨7008873, 2701⟩⟩⟩⟩ ∷ ⟨841740, ⟨841745, ⟨6167099, ⟨6167133, 2617⟩⟩⟩⟩ ∷ []) = true"
+  }
+}

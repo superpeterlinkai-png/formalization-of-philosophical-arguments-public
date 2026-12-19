@@ -2,11 +2,13 @@
 
 [Corpus index](../INDEX.md) · [Editions](../SOURCES.md) · [Notation and checks](../../corpus/chapters/README.md)
 
+[Argument structure](../STRUCTURE.md) · [Proof dependencies](../STRUCTURE.md#proof-dependencies)
+
 [HUM-001](#hum-001) · [HUM-002](#hum-002) · [HUM-003](#hum-003) · [HUM-004](#hum-004) · [HUM-005](#hum-005) · [HUM-006](#hum-006) · [HUM-007](#hum-007) · [HUM-008](#hum-008)
 
 [HUM-009](#hum-009) · [HUM-010](#hum-010) · [HUM-011](#hum-011) · [HUM-012](#hum-012) · [HUM-013](#hum-013) · [HUM-014](#hum-014) · [HUM-015](#hum-015) · [HUM-016](#hum-016)
 
-[HUM-017](#hum-017) · [HUM-018](#hum-018)
+[HUM-017](#hum-017) · [HUM-018](#hum-018) · [HUM-019](#hum-019) · [HUM-020](#hum-020) · [HUM-021](#hum-021) · [HUM-022](#hum-022) · [HUM-023](#hum-023)
 
 ## HUM-001
 
@@ -152,7 +154,7 @@ David Hume · An Enquiry Concerning Human Understanding · [VII, Part II, Selby-
 
 > by a customary transition
 
-*Countermodel*
+*Countermodel with independently variable thought and succession*
 
 F succeeding sound · T thought of the sound · false current instance · regular, customary defined in source
 
@@ -337,7 +339,7 @@ David Hume · Dialogues Concerning Natural Religion · [Part X, Philo on Epicuru
 
 > whence then is evil?
 
-*Conditional inference*
+*Countermodel without a premise of willingness*
 
 E specified evil · F feasible outcome · c actual outcome
 
@@ -391,7 +393,7 @@ David Hume · Political Discourses. Of Interest · [Of Interest, the overnight g
 
 > any more lenders
 
-*Countermodel*
+*Model with fixed counts on each side of the loan market*
 
 M money · B borrowers · L lenders · r interest index
 
@@ -490,4 +492,158 @@ R report of a taste by a taster · two tasters and two notes
 ```lean
 theorem jointReports :
     ∃ R : Bool → Bool → Prop, (∀ q, ∃ j, R j q) ∧ ¬ (∃ j, ∀ q, R j q)
+```
+
+## HUM-019
+
+**A forecast based only on the past**
+
+David Hume · An Enquiry Concerning Human Understanding · [IV, Part II, Selby-Bigge §§29–32](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=the%20future%20will%20resemble%20the%20past>)
+
+> the future will resemble the past
+
+*Countermodel*
+
+h history · successes(n,h) nourishment at every trial before n · guess forecast invariant on identical prefixes
+
+Uses [HUM-005](#hum-005)
+
+**Formal logic**
+
+```text
+∀ (n : ℕ) (guess : (ℕ → 𝔹) → 𝔹), (∀ f g, (∀ i, i < n ⟶ f(i) = g(i)) ⟶ guess(f) =
+guess(g)) ⟶ ∃ h, successes(n,h) ∧ guess(h) ≠ h(n)
+```
+
+[Lean 4 · noCertainForecast](../../corpus/chapters/Hume.lean#L176)
+
+```lean
+theorem noCertainForecast (n : Nat) (guess : (Nat → Bool) → Bool)
+    (depends : ∀ f g, (∀ i, i < n → f i = g i) → guess f = guess g) :
+    ∃ h, successes n h ∧ guess h ≠ h n
+```
+
+## HUM-020
+
+**Shared expectation with contrary outcomes**
+
+David Hume · An Enquiry Concerning Human Understanding · [V, Part I, Selby-Bigge §§36–38](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=the%20mind%20is%20carried%20by%20custom>)
+
+> the mind is carried by custom
+
+*Conditional model*
+
+D acquired disposition · Q present cue · expect response · successes(n,h) all trials before n positive
+
+Uses [HUM-005](#hum-005)
+
+**Formal logic**
+
+```text
+∀ (n : ℕ) (D Q : (ℕ → 𝔹) → Prop) (expect : (ℕ → 𝔹) → 𝔹), (∀ h, successes(n,h) ⟶ D(h)
+∧ Q(h)) ⟶ (∀ h, D(h) ⟶ Q(h) ⟶ expect(h) = true) ⟶ ∃ f g, successes(n,f) ∧
+successes(n,g) ∧ expect(f) = true ∧ expect(g) = true ∧ f(n) = true ∧ g(n) = false
+```
+
+[Lean 4 · expectationWithoutSuccess](../../corpus/chapters/Hume.lean#L189)
+
+```lean
+theorem expectationWithoutSuccess (n : Nat) (D Q : (Nat → Bool) → Prop)
+    (expect : (Nat → Bool) → Bool)
+    (circumstances : ∀ h, successes n h → D h ∧ Q h)
+    (custom : ∀ h, D h → Q h → expect h = true) :
+    ∃ f g, successes n f ∧ successes n g ∧ expect f = true ∧
+      expect g = true ∧ f n = true ∧ g n = false
+```
+
+## HUM-021
+
+**An expectation cannot determine the event**
+
+David Hume · An Enquiry Concerning Human Understanding · [IV, Part II and V, Part I, Selby-Bigge §§32, 38](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=to%20expect%20heat%20or%20cold>)
+
+> to expect heat or cold
+
+*Joint consequence*
+
+D acquired disposition · Q present cue · E expectation · r decoder of the outcome from expectation
+
+Uses [HUM-020](#hum-020)
+
+**Formal logic**
+
+```text
+∀ (n : ℕ) (D Q : (ℕ → 𝔹) → Prop) (E : (ℕ → 𝔹) → 𝔹), (∀ h, successes(n,h) ⟶ D(h) ∧
+Q(h)) ⟶ (∀ h, D(h) ⟶ Q(h) ⟶ E(h) = true) ⟶ ¬ ∃ r : 𝔹 → 𝔹, ∀ h, successes(n,h) ⟶
+r(E(h)) = h(n)
+```
+
+[Lean 4 · expectationAndEvent](../../corpus/chapters/Hume.lean#L203)
+
+```lean
+theorem expectationAndEvent (n : Nat) (D Q : (Nat → Bool) → Prop)
+    (E : (Nat → Bool) → Bool)
+    (fixed : ∀ h, successes n h → D h ∧ Q h)
+    (custom : ∀ h, D h → Q h → E h = true) :
+    ¬ ∃ r : Bool → Bool, ∀ h, successes n h → r (E h) = h n
+```
+
+## HUM-022
+
+**Preference requires some concern for the end**
+
+David Hume · An Enquiry Concerning the Principles of Morals · [Appendix I, paragraph beginning “But though reason”](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=end%20totally%20indifferent%20to%20us>)
+
+> end totally indifferent to us
+
+*Conditional inference*
+
+A actions · Z ends · U tendency to promote an end · C concern · P preference on grounds of utility
+
+**Formal logic**
+
+```text
+∀ (A Z : 𝒰) (U : A → Z → Prop) (C : Z → Prop) (P : A → Prop), (∀ a, (∀ z, U(a,z) ⟶ ¬
+C(z)) ⟶ ¬ P(a)) ⟶ ∀ a, P(a) ⟶ ∃ z, U(a,z) ∧ C(z)
+```
+
+[Lean 4 · concernForEnds](../../corpus/chapters/Hume.lean#L218)
+
+```lean
+theorem concernForEnds {A Z : Type} (U : A → Z → Prop) (C : Z → Prop) (P : A → Prop)
+    (indifferent : ∀ a, (∀ z, U a z → ¬ C z) → ¬ P a) :
+    ∀ a, P a → ∃ z, U a z ∧ C z
+```
+
+## HUM-023
+
+**Agreement about tendencies and disagreement in preference**
+
+David Hume · An Enquiry Concerning the Principles of Morals · [Appendix I, same paragraph on reason and humanity](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=a%20preference%20to%20the%20useful>)
+
+> a preference to the useful
+
+*Comparison of observers*
+
+U common assessment of tendencies · C, D concern for ends · P, Q preferences on grounds of utility · a action
+
+Uses [HUM-022](#hum-022)
+
+**Formal logic**
+
+```text
+∀ (A Z : 𝒰) (U : A → Z → Prop) (C D : Z → Prop) (P Q : A → Prop) (a : A), (∀ x, (∀
+z, U(x,z) ⟶ ¬ C(z)) ⟶ ¬ P(x)) ⟶ (∀ x, (∀ z, U(x,z) ⟶ ¬ D(z)) ⟶ ¬ Q(x)) ⟶ P(a) ⟶ (∀
+z, U(a,z) ⟶ ¬ D(z)) ⟶ (∃ z, U(a,z) ∧ C(z) ∧ ¬ D(z)) ∧ P ≠ Q
+```
+
+[Lean 4 · sharedAssessment](../../corpus/chapters/Hume.lean#L227)
+
+```lean
+theorem sharedAssessment {A Z : Type} (U : A → Z → Prop) (C D : Z → Prop)
+    (P Q : A → Prop) (a : A)
+    (i : ∀ x, (∀ z, U x z → ¬ C z) → ¬ P x)
+    (j : ∀ x, (∀ z, U x z → ¬ D z) → ¬ Q x)
+    (p : P a) (d : ∀ z, U a z → ¬ D z) :
+    (∃ z, U a z ∧ C z ∧ ¬ D z) ∧ P ≠ Q
 ```

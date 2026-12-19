@@ -2,11 +2,13 @@
 
 [Corpus index](../INDEX.md) · [Editions](../SOURCES.md) · [Notation and checks](../../corpus/chapters/README.md)
 
+[Argument structure](../STRUCTURE.md) · [Proof dependencies](../STRUCTURE.md#proof-dependencies)
+
 [LBN-001](#lbn-001) · [LBN-002](#lbn-002) · [LBN-003](#lbn-003) · [LBN-004](#lbn-004) · [LBN-005](#lbn-005) · [LBN-006](#lbn-006) · [LBN-007](#lbn-007) · [LBN-008](#lbn-008)
 
 [LBN-009](#lbn-009) · [LBN-010](#lbn-010) · [LBN-011](#lbn-011) · [LBN-012](#lbn-012) · [LBN-013](#lbn-013) · [LBN-014](#lbn-014) · [LBN-015](#lbn-015) · [LBN-016](#lbn-016)
 
-[LBN-017](#lbn-017) · [LBN-018](#lbn-018)
+[LBN-017](#lbn-017) · [LBN-018](#lbn-018) · [LBN-019](#lbn-019) · [LBN-020](#lbn-020) · [LBN-021](#lbn-021) · [LBN-022](#lbn-022) · [LBN-023](#lbn-023)
 
 ## LBN-001
 
@@ -331,7 +333,7 @@ G. W. Leibniz · La Monadologie · [§ 17, Janet I, p. 709](<https://fr.wikisour
 
 *Conditional inference*
 
-S simple substance · M mechanical account · explains perceptual explanation by an inspected item
+S seek the explanation in simple substance · M mechanical account · explains perceptual explanation by an inspected item
 
 **Formal logic**
 
@@ -477,7 +479,7 @@ G. W. Leibniz · Dissertatio de arte combinatoria · [Leipzig, 1666, sig. A3v, D
 
 *Countermodel*
 
-body corporeality · part proper part of c · moves mover of c · B, P, M counterparts with c = 0
+c whole · body ranges over the whole and its parts by hypothesis · part proper part of c · moves mover of c · B, P, M counterparts on ℕ with c = 0
 
 **Formal logic**
 
@@ -529,4 +531,160 @@ theorem discriminatingMarks {X K : Type} (has : K → X → Prop) (say : K → P
     (gap : ∃ y, y ≠ x ∧ ∀ k, say k → has k x → has k y) :
     recognize x ∧ (∃ k, has k x ∧ ¬ say k) ∧
     ¬ (∀ y, y ≠ x → ∃ k, say k ∧ has k x ∧ ¬ has k y)
+```
+
+## LBN-019
+
+**A nonextended constituent**
+
+G. W. Leibniz · La Monadologie · [§§1–3, Janet I, p. 707](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=aggregatum%20des%20simples>)
+
+> aggregatum des simples
+
+*Conditional inference*
+
+composite, simple, extended on individuals · part proper constituent (part first)
+
+**Formal logic**
+
+```text
+∀ (A : 𝒰) (composite simple extended : A → Prop) (part : A → A → Prop), (∃ x,
+composite(x)) ⟶ (∀ x, composite(x) ⟶ ∃ y, simple(y) ∧ part(y,x)) ⟶ (∀ y, simple(y) ⟶
+¬ ∃ z, part(z,y)) ⟶ (∀ y, extended(y) ⟶ ∃ z, part(z,y)) ⟶ ∃ x y, composite(x) ∧
+part(y,x) ∧ simple(y) ∧ ¬ extended(y)
+```
+
+[Lean 4 · constituent](../../corpus/chapters/Leibniz.lean#L249)
+
+```lean
+theorem constituent {A : Type} (composite simple extended : A → Prop)
+    (part : A → A → Prop) (existsC : ∃ x, composite x)
+    (aggregate : ∀ x, composite x → ∃ y, simple y ∧ part y x)
+    (indiv : ∀ y, simple y → ¬ ∃ z, part z y)
+    (division : ∀ y, extended y → ∃ z, part z y) :
+    ∃ x y, composite x ∧ part y x ∧ simple y ∧ ¬ extended y
+```
+
+## LBN-020
+
+**The internal source of natural change**
+
+G. W. Leibniz · La Monadologie · [§§7, 10–11, Janet I, pp. 707–708](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=un%20principe%20interne>)
+
+> un principe interne
+
+*Conditional inference*
+
+A creatures · S simple · C undergoing natural change · I internal source · E external influence
+
+**Formal logic**
+
+```text
+∀ (A : 𝒰) (S C I E : A → Prop), (∀ x, S(x) ⟶ C(x)) ⟶ (∀ x, C(x) ⟶ I(x) ∨ E(x)) ⟶ (∀
+x, S(x) ⟶ ¬ E(x)) ⟶ ∀ x, S(x) ⟶ C(x) ∧ I(x)
+```
+
+[Lean 4 · sourceOfChange](../../corpus/chapters/Leibniz.lean#L260)
+
+```lean
+theorem sourceOfChange {A : Type} (S C I E : A → Prop)
+    (changes : ∀ x, S x → C x)
+    (sources : ∀ x, C x → I x ∨ E x)
+    (closed : ∀ x, S x → ¬ E x) :
+    ∀ x, S x → C x ∧ I x
+```
+
+## LBN-021
+
+**One and the same created simple**
+
+G. W. Leibniz · La Monadologie · [§§1–3, 7, 10–11, Janet I, pp. 707–708](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=les%20changements%20naturels>)
+
+> les changements naturels
+
+*Joint consequence*
+
+A creatures · B composite · S simple · X extended · C changing · I internal source · E external influence · P proper part
+
+Uses [LBN-019](#lbn-019) · [LBN-020](#lbn-020)
+
+**Formal logic**
+
+```text
+∀ (A : 𝒰) (B S X C I E : A → Prop) (P : A → A → Prop), (∃ x, B(x)) ⟶ (∀ x, B(x) ⟶ ∃
+y, S(y) ∧ P(y,x)) ⟶ (∀ y, S(y) ⟶ ¬ ∃ z, P(z,y)) ⟶ (∀ y, X(y) ⟶ ∃ z, P(z,y)) ⟶ (∀ x,
+S(x) ⟶ C(x)) ⟶ (∀ x, C(x) ⟶ I(x) ∨ E(x)) ⟶ (∀ x, S(x) ⟶ ¬ E(x)) ⟶ ∃ y, S(y) ∧ ¬ X(y)
+∧ C(y) ∧ I(y)
+```
+
+[Lean 4 · createdSimple](../../corpus/chapters/Leibniz.lean#L269)
+
+```lean
+theorem createdSimple {A : Type} (B S X C I E : A → Prop) (P : A → A → Prop)
+    (b : ∃ x, B x) (g : ∀ x, B x → ∃ y, S y ∧ P y x)
+    (i : ∀ y, S y → ¬ ∃ z, P z y) (d : ∀ y, X y → ∃ z, P z y)
+    (c : ∀ x, S x → C x) (f : ∀ x, C x → I x ∨ E x)
+    (e : ∀ x, S x → ¬ E x) :
+    ∃ y, S y ∧ ¬ X y ∧ C y ∧ I y
+```
+
+## LBN-022
+
+**Local reasons without a terminal member**
+
+G. W. Leibniz · La Monadologie · [§§32, 36–37, Janet I, pp. 712–713](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=contingents%20ant%C3%A9rieurs>)
+
+> contingents antérieurs
+
+*Countermodel*
+
+x, y indices of contingencies · R(y,x) y supplies a prior reason for x · higher indices point further back
+
+Uses [LBN-005](#lbn-005)
+
+**Formal logic**
+
+```text
+∃ R : ℕ → ℕ → Prop, (∀ x, ∃ y, R(y,x)) ∧ (∀ y x, R(y,x) ⟶ x < y) ∧ ¬ (∃ z, ¬ ∃ y,
+R(y,z))
+```
+
+[Lean 4 · localReasons](../../corpus/chapters/Leibniz.lean#L280)
+
+```lean
+theorem localReasons :
+    ∃ R : Nat → Nat → Prop, (∀ x, ∃ y, R y x) ∧
+      (∀ y x, R y x → x < y) ∧ ¬ (∃ z, ¬ ∃ y, R y z)
+```
+
+## LBN-023
+
+**A final ground and the division of beings**
+
+G. W. Leibniz · La Monadologie · [§§36–38, Janet I, pp. 712–713](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=une%20substance%20n%C3%A9cessaire>)
+
+> une substance nécessaire
+
+*Conditional inference*
+
+G ultimate ground of the series · C contingent · N necessary · R(y,x) y is a further reason for x
+
+Uses [LBN-014](#lbn-014)
+
+**Formal logic**
+
+```text
+∀ (A : 𝒰) (G C N : A → Prop) (R : A → A → Prop), (∃ x, G(x)) ⟶ (∀ x, C(x) ⟶ ∃ y,
+R(y,x)) ⟶ (∀ x, G(x) ⟶ ¬ ∃ y, R(y,x)) ⟶ (∀ x, ¬ N(x) ⟶ C(x)) ⟶ (∃ x, G(x) ∧ ¬ C(x) ∧
+N(x)) ∧ ¬ (∀ x, C(x))
+```
+
+[Lean 4 · seriesAndNecessity](../../corpus/chapters/Leibniz.lean#L294)
+
+```lean
+theorem seriesAndNecessity {A : Type} (G C N : A → Prop) (R : A → A → Prop)
+    (series : ∃ x, G x) (psr : ∀ x, C x → ∃ y, R y x)
+    (finality : ∀ x, G x → ¬ ∃ y, R y x)
+    (division : ∀ x, ¬ N x → C x) :
+    (∃ x, G x ∧ ¬ C x ∧ N x) ∧ ¬ (∀ x, C x)
 ```

@@ -21,6 +21,11 @@ Roundtrip.Leibniz.reversalOfSpace,"Classical.choice, Quot.sound, propext"
 Roundtrip.Leibniz.liAndMatter,
 Roundtrip.Leibniz.moverOfWhole,"Classical.choice, Quot.sound, propext"
 Roundtrip.Leibniz.discriminatingMarks,
+Roundtrip.Leibniz.constituent,
+Roundtrip.Leibniz.sourceOfChange,
+Roundtrip.Leibniz.createdSimple,
+Roundtrip.Leibniz.localReasons,
+Roundtrip.Leibniz.seriesAndNecessity,"Classical.choice, Quot.sound, propext"
 Roundtrip.Hume.noInvariantSource,
 Roundtrip.Hume.passionAndJudgment,
 Roundtrip.Hume.freeOught,
@@ -39,6 +44,11 @@ Roundtrip.Hume.moneyAndInterest,"Classical.choice, Quot.sound, propext"
 Roundtrip.Hume.indistinguishableRoles,
 Roundtrip.Hume.adamWithoutExperience,
 Roundtrip.Hume.jointReports,
+Roundtrip.Hume.noCertainForecast,
+Roundtrip.Hume.expectationWithoutSuccess,
+Roundtrip.Hume.expectationAndEvent,
+Roundtrip.Hume.concernForEnds,"Classical.choice, Quot.sound, propext"
+Roundtrip.Hume.sharedAssessment,"Classical.choice, Quot.sound, propext"
 Roundtrip.Husserl.orderAndCollection,
 Roundtrip.Husserl.freshAndExhaustive,
 Roundtrip.Husserl.countAndLast,propext
@@ -57,3 +67,8 @@ Roundtrip.Husserl.truthAndConsistency,
 Roundtrip.Husserl.restrictedBivalence,propext
 Roundtrip.Husserl.rigorAndMethod,
 Roundtrip.Husserl.blackbird,
+Roundtrip.Husserl.tableRevisited,
+Roundtrip.Husserl.shiftingProfiles,
+Roundtrip.Husserl.sidesAlternate,
+Roundtrip.Husserl.restrictedClaim,"Classical.choice, Quot.sound, propext"
+Roundtrip.Husserl.presentAndPossible,

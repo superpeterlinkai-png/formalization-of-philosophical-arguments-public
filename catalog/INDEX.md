@@ -2,9 +2,9 @@
 
 [Research articles and verification](../README.md) · [Database and editorial procedure](README.md)
 
-[C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)
+[Argument map](STRUCTURE.md) · [C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)
 
-The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.pdf). The Q numbers belong to the [study of Kant](../studies/kant/README.md). Select an argument title in the main corpus to compare its source, formula and Lean type. Each proof link opens the declaration. References in the C series follow the edited case index.
+The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.pdf). The Q numbers belong to the [study of Kant](../studies/kant/README.md). Select an argument title in the main corpus to compare its source, formula and Lean type. Each proof link opens the declaration. The C series uses the edited case index with the [edition notes](README.md#edition-notes).
 
 
 ## Kant · Critique of Pure Reason
@@ -71,10 +71,10 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | C25 | [Marks that distinguish zero from one](texts/Corpus.md#c25) | §88, pp. 100–101, especially p. 100 n. ** (Gutenberg n. 103). Compare §§74–78 | [`newBoundary`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L4322) |
-| C26 | [Two functions with the same range can differ in continuity](texts/Corpus.md#c26) | §88, the limits of combining marks | [`richerTest`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L11934) |
-| C27 | [Composing two judgments of continuity](texts/Corpus.md#c27) | §§88–90, original pp. 100–103 (PDF 123–126) | [`composite`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L11918) |
-| C28 | [When a preimage is itself a neighborhood](texts/Corpus.md#c28) | §§88, 90, the preimage formulation | [`inverseImage`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L11948) |
-| C29 | [Singleton neighborhoods separate the two formulations](texts/Corpus.md#c29) | §90, testing the abbreviated formulation | [`expansionLimit`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L11958) |
+| C26 | [Two functions with the same range can differ in continuity](texts/Corpus.md#c26) | §88, p. 100. Modern neighbourhood model of the continuity example | [`richerTest`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L11934) |
+| C27 | [Composing two judgments of continuity](texts/Corpus.md#c27) | §§88–90, pp. 100–103. Modern composition test | [`composite`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L11918) |
+| C28 | [When a preimage is itself a neighborhood](texts/Corpus.md#c28) | §§88, 90, pp. 100–103. Inverse images in the modern reconstruction | [`inverseImage`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L11948) |
+| C29 | [Singleton neighborhoods separate the two formulations](texts/Corpus.md#c29) | §90, pp. 102–103. Modern test of an omitted closure condition | [`expansionLimit`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L11958) |
 
 ## Russell · Introduction to Mathematical Philosophy
 
@@ -120,7 +120,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | --- | --- | --- | --- |
 | C48 | [Extending the range of accessible linguistic histories](texts/Corpus.md#c48) | Chapter 7, pp. 243–244, 264 n. 39 and 269 | [`extend`](../corpus/PhilosophyLean/Brandom.lean#L3010) |
 | C49 | [Classification under every extension](texts/Corpus.md#c49) | Chapter 7, pp. 243–244 and 269, read alongside chapter 5 | [`stable`](../corpus/PhilosophyLean/Brandom.lean#L3023) |
-| C50 | [A criterion of shared role that reaches too far](texts/Corpus.md#c50) | Chapter 7, pp. 236–241, two objections and three essays | [`widening`](../corpus/PhilosophyLean/Brandom.lean#L3036) |
+| C50 | [A criterion of shared role that reaches too far](texts/Corpus.md#c50) | Ch. 7, pp. 236–241 and 243–244, author’s first proofs | [`widening`](../corpus/PhilosophyLean/Brandom.lean#L3036) |
 
 ## Velleman · Foundations for Moral Relativism
 
@@ -211,6 +211,16 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | --- | --- | --- | --- |
 | LBN-018 | [Recognition and articulable marks](texts/Leibniz.md#lbn-018) | 1684, Janet I (1900), pp. 621–622, paragraph beginning Obscura est notio | [`discriminatingMarks`](../corpus/chapters/Leibniz.lean#L234) |
 
+## G. W. Leibniz · La Monadologie
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| LBN-019 | [A nonextended constituent](texts/Leibniz.md#lbn-019) | §§1–3, Janet I, p. 707 | [`constituent`](../corpus/chapters/Leibniz.lean#L249) |
+| LBN-020 | [The internal source of natural change](texts/Leibniz.md#lbn-020) | §§7, 10–11, Janet I, pp. 707–708 | [`sourceOfChange`](../corpus/chapters/Leibniz.lean#L260) |
+| LBN-021 | [One and the same created simple](texts/Leibniz.md#lbn-021) | §§1–3, 7, 10–11, Janet I, pp. 707–708 | [`createdSimple`](../corpus/chapters/Leibniz.lean#L269) |
+| LBN-022 | [Local reasons without a terminal member](texts/Leibniz.md#lbn-022) | §§32, 36–37, Janet I, pp. 712–713 | [`localReasons`](../corpus/chapters/Leibniz.lean#L280) |
+| LBN-023 | [A final ground and the division of beings](texts/Leibniz.md#lbn-023) | §§36–38, Janet I, pp. 712–713 | [`seriesAndNecessity`](../corpus/chapters/Leibniz.lean#L294) |
+
 ## David Hume · A Treatise of Human Nature
 
 | ID | Argument | Reference | Proof |
@@ -274,6 +284,21 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | --- | --- | --- | --- |
 | HUM-018 | [Two reports about Sancho’s cask](texts/Hume.md#hum-018) | 1757, Sancho episode and following paragraph | [`jointReports`](../corpus/chapters/Hume.lean#L166) |
 
+## David Hume · An Enquiry Concerning Human Understanding
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| HUM-019 | [A forecast based only on the past](texts/Hume.md#hum-019) | IV, Part II, Selby-Bigge §§29–32 | [`noCertainForecast`](../corpus/chapters/Hume.lean#L176) |
+| HUM-020 | [Shared expectation with contrary outcomes](texts/Hume.md#hum-020) | V, Part I, Selby-Bigge §§36–38 | [`expectationWithoutSuccess`](../corpus/chapters/Hume.lean#L189) |
+| HUM-021 | [An expectation cannot determine the event](texts/Hume.md#hum-021) | IV, Part II and V, Part I, Selby-Bigge §§32, 38 | [`expectationAndEvent`](../corpus/chapters/Hume.lean#L203) |
+
+## David Hume · An Enquiry Concerning the Principles of Morals
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| HUM-022 | [Preference requires some concern for the end](texts/Hume.md#hum-022) | Appendix I, paragraph beginning “But though reason” | [`concernForEnds`](../corpus/chapters/Hume.lean#L218) |
+| HUM-023 | [Agreement about tendencies and disagreement in preference](texts/Hume.md#hum-023) | Appendix I, same paragraph on reason and humanity | [`sharedAssessment`](../corpus/chapters/Hume.lean#L227) |
+
 ## Edmund Husserl · Über den Begriff der Zahl
 
 | ID | Argument | Reference | Proof |
@@ -298,7 +323,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUS-006 | [Meaning and reference in both directions](texts/Husserl.md#hus-006) | 2nd ed., 1913, I, §12, p. 47 (PDF 58) | [`meaningAndReference`](../corpus/chapters/Husserl.lean#L81) |
+| HUS-006 | [Meaning and reference in both directions](texts/Husserl.md#hus-006) | 2nd ed., 1913, I, §12, pp. 47–48 (PDF 58–59) | [`meaningAndReference`](../corpus/chapters/Husserl.lean#L81) |
 | HUS-007 | [Independence through nested wholes](texts/Husserl.md#hus-007) | 2nd ed., 1913, III, §14, Satz 3, pp. 262–263 (PDF 273–274) | [`independentPart`](../corpus/chapters/Husserl.lean#L97) |
 | HUS-008 | [A change of boundary can change independence](texts/Husserl.md#hus-008) | 2nd ed., 1913, III, §14, Satz 4, p. 263 (PDF 274) | [`smallerWhole`](../corpus/chapters/Husserl.lean#L105) |
 | HUS-009 | [Intending Jupiter without an existing referent](texts/Husserl.md#hus-009) | 2nd ed., 1913, V, §11, p. 373 (PDF 384) | [`emptyIntention`](../corpus/chapters/Husserl.lean#L121) |
@@ -336,6 +361,16 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | HUS-018 | [The blackbird in the garden and the listener’s understanding](texts/Husserl.md#hus-018) | 2nd ed., 1921, VI, §4, pp. 14–16 (PDF 27–29) | [`blackbird`](../corpus/chapters/Husserl.lean#L224) |
+
+## Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| HUS-019 | [The same table and numerically distinct perceptions](texts/Husserl.md#hus-019) | 1913, §41, pp. 73–74 (PDF 87–88) | [`tableRevisited`](../corpus/chapters/Husserl.lean#L239) |
+| HUS-020 | [One intended thing and varying profiles](texts/Husserl.md#hus-020) | 1913, §41, p. 74 (PDF 88) | [`shiftingProfiles`](../corpus/chapters/Husserl.lean#L245) |
+| HUS-021 | [Each side in turn and no simultaneous totality](texts/Husserl.md#hus-021) | 1913, §44, p. 80 (PDF 94) | [`sidesAlternate`](../corpus/chapters/Husserl.lean#L258) |
+| HUS-022 | [The scope of a claim under suspension](texts/Husserl.md#hus-022) | 1913, §§24, 32, pp. 43–44, 56–57 (PDF 70–71, cf. 57–58) | [`restrictedClaim`](../corpus/chapters/Husserl.lean#L267) |
+| HUS-023 | [The limits of what is currently displayed](texts/Husserl.md#hus-023) | 1913, §§24, 44, pp. 43–44, 80 (PDF 94, cf. 57–58) | [`presentAndPossible`](../corpus/chapters/Husserl.lean#L278) |
 
 ## Kant · Systematic Unity in Kant’s Three Critiques
 

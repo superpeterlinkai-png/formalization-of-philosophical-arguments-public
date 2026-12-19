@@ -12,7 +12,7 @@
 
 [萊布尼茨](catalog/texts/Leibniz.md) · [大衛・休謨](catalog/texts/Hume.md) · [胡塞爾](catalog/texts/Husserl.md) · [原有選例](catalog/texts/Corpus.md) · [原典版本](catalog/SOURCES.md)
 
-[論證索引](catalog/INDEX.md)收錄主專案 110 條選例。點選篇名可對讀原典位置、形式邏輯與 Lean 4 聲明。萊布尼茨、休謨和胡塞爾各增 18 條。54 條公式逐條與 Lean 定理類型比對，另有 4 條證明檢驗改動前提後的結果。
+[論證索引](catalog/INDEX.md)收錄主專案 125 條選例，可對讀原典、形式邏輯與 Lean 4 聲明。[論證結構圖](catalog/STRUCTURE.md)分列原典中的問題脈絡與證明之間的依賴。萊布尼茨、休謨和胡塞爾各 23 條。69 條公式逐條與 Lean 定理類型比對，另有 4 條證明檢驗改動前提後的結果。
 
 基礎版從 15 部著作重構論證，包含 17 個 Lean 模組、4,391 個基礎定理。選集 [*Philosophical Arguments in Three Forms*](corpus/paper/Philosophical_Arguments_56.pdf) 從資料庫選出 56 個案例，並列原典解讀、形式邏輯和 Lean 證明。從[論證索引](catalog/INDEX.md)可直接找到各案例的原典位置與證明。索引的 **C01–C56** 是原典選集，**Q01–Q21** 是下方康德專論的命題，兩套編號各自獨立。
 

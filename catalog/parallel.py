@@ -7,12 +7,31 @@ OUT=HERE/'texts'
 FENCE=chr(96)*3
 AUTHORS=('Leibniz','Hume','Husserl')
 
+ANNOTATIONS = json.loads((HERE / 'annotations.json').read_text(encoding='utf8'))
+LOCATORS = {
+    26: '§88, p. 100. Modern neighbourhood model of the continuity example',
+    27: '§§88–90, pp. 100–103. Modern composition test',
+    28: '§§88, 90, pp. 100–103. Inverse images in the modern reconstruction',
+    29: '§90, pp. 102–103. Modern test of an omitted closure condition',
+    50: 'Ch. 7, pp. 236–241 and 243–244, author’s first proofs',
+}
+
+def annotated(row):
+    change = ANNOTATIONS.get(row['name'])
+    if change:
+        if change['original'] != row['formula']:
+            raise ValueError('Review notation for '+row['name'])
+        return change['formula']
+    return row['formula']
+
 def signature(path,number):
     src=HERE.parent/path
     return '\n'.join(src.read_text(encoding='utf8').splitlines()[number-1:]).split(':=',1)[0].strip()
 
 def intro(name,rows):
     parts=['# '+name,'','[Corpus index](../INDEX.md) · [Editions](../SOURCES.md) · [Notation and checks](../../corpus/chapters/README.md)','']
+    if name in ('G. W. Leibniz','David Hume','Edmund Husserl'):
+        parts+=['[Argument structure](../STRUCTURE.md) · [Proof dependencies](../STRUCTURE.md#proof-dependencies)','']
     parts+=[' · '.join('['+r['id']+'](#'+r['id'].lower()+')' for r in rows[i:i+8])+'\n' for i in range(0,len(rows),8)]
     return parts
 
@@ -26,6 +45,8 @@ def display(r,base=False):
     text=['## '+key,'','**'+r['title']+'**','',r['work']+' · '+link,'']
     if r.get('source_words'):
         text.extend(['> '+r['source_words'],'','*'+r['kind']+'*','',r['symbols'],''])
+    if r.get('uses'):
+        text.extend(['Uses ' + ' · '.join('['+k+'](#'+k.lower()+')' for k in r['uses']),''])
     formula=textwrap.fill(r['formula'],width=84,break_long_words=False,break_on_hyphens=False)
     code=r['signature'] if base else signature(first['source'],first['line'])
     text+=['**Formal logic**','',FENCE+'text',formula,FENCE,'']
@@ -52,8 +73,8 @@ def baseline():
         item=lookup[j]
         work=row['author']+' · '+row['work']
         if work not in works:works[work]=refs[len(works)].replace('\\%','%')
-        yield dict(id='C'+str(j).zfill(2),work=work,title=row['title'],locator=row['locator'],
-            formula=item['formula'],signature=item['lean_signature'],source_url=works[work],
+        yield dict(id='C'+str(j).zfill(2),work=work,title=row['title'],locator=LOCATORS.get(j,row['locator']),
+            formula=annotated(item),signature=item['lean_signature'],source_url=works[work],
             proofs=[dict(source='corpus/'+item['file'],line=item['line'],name=item['name'])])
 
 def build(write):

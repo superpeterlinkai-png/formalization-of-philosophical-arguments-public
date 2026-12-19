@@ -61,11 +61,25 @@ def verify(author,rows):
             '  let expected := mkConst \x60\x60spec'+label,
             '  unless ← withTransparency .all (isDefEq actual expected) do',
             '    throwError "Type mismatch in '+row['id']+'"'])
+    # Read dependencies from elaborated proof terms, independent of the page links.
+    index = {r["proofs"][0]["name"]:r["id"] for r in rows}
+    for name in index:
+        checks.extend(["run_cmd do", "  let decl ← getConstInfo "+chr(96)*2+name,
+            '  let names := (decl.value?.getD decl.type).getUsedConstants.toList.map toString',
+            '  IO.println ("DIRECT '+name+' " ++ String.intercalate " " names)'])
     checks.extend('#print axioms '+ns+'.'+name for name in names)
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)/'Check.lean'
         p.write_text('\n'.join(checks)+'\n',encoding='utf8')
         log=run(['lean','-DwarningAsError=true',str(p)])
+    actual = {}
+    for line in log.splitlines():
+        if line.startswith("DIRECT "):
+            _, name, *refs = line.split()
+            actual[index[name]] = {index[x] for x in refs if x in index}
+    for row in rows:
+        if actual.get(row["id"]) != set(row.get("uses", [])):
+            raise ValueError("Proof references changed for "+row["id"]+" "+str(actual.get(row["id"])))
     found=re.findall(r"'(Roundtrip\.[\w.]+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^]]*)\])",log)
     if [x for x,_ in found] != [ns+'.'+n for n in names]: raise ValueError(log)
     axs=[]
@@ -84,7 +98,7 @@ def main():
     for author,prefix in SERIES.items():
         source=ROOT/'catalog/chapters'/f'{author}.jsonl'
         rows=[json.loads(line) for line in source.read_text(encoding='utf8').splitlines() if line]
-        expected=[prefix+f'-{i:03d}' for i in range(1,19)]
+        expected=[prefix+f'-{i:03d}' for i in range(1,24)]
         if [row['id'] for row in rows]!=expected:
             sys.exit('Unexpected chapter order in '+source.name)
         code=(HERE/(author+'.lean')).read_text(encoding='utf8')

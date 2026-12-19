@@ -1,4 +1,4 @@
-/- Historical texts and formula keys are indexed under HUS-001–HUS-018.
+/- Historical texts and formula keys are indexed under HUS-001–HUS-023.
    All interpretive assumptions are local to the corresponding theorem.
    Lean 4.8.0, core only. -/
 namespace Roundtrip.Husserl
@@ -233,5 +233,55 @@ theorem blackbird {A O M : Type} (per : A → Option O) (sense : A → M)
     cases d.symm.trans ht
   · rintro ⟨f,h⟩
     exact c ((h s o a).trans (h other o b).symm)
+
+-- HUS-019. Ideen I §41. "Same" here is identity as intended.
+-- No function to independently existing physical objects is required.
+theorem tableRevisited {A : Type} (same : A → A → Prop) (a b : A)
+    (synthesis : same a b) (distinct : a ≠ b) :
+    (∃ x y, same x y ∧ x ≠ y) ∧ ¬ (∀ x y, same x y → x = y) := by
+  exact ⟨⟨a,b,synthesis,distinct⟩, fun h => distinct (h a b synthesis)⟩
+
+-- HUS-020. §41. A common intentional target can allow distinct profiles.
+theorem shiftingProfiles {A O P : Type} (obj : A → O) (view : A → P)
+    (a b : A) (s : obj a = obj b) (v : view a ≠ view b) :
+    (∃ x y, obj x = obj y ∧ x ≠ y) ∧ ¬ ∃ f : O → P, ∀ x, view x = f (obj x) := by
+  have t := tableRevisited (fun x y => obj x = obj y) a b s
+    (fun h => v (congrArg view h))
+  refine ⟨t.1, ?_⟩
+  rintro ⟨f,h⟩
+  exact v ((h a).trans ((congrArg f s).trans (h b).symm))
+
+-- HUS-021. §44. A side can become manifest while a different one recedes.
+-- This two-stage witness tests cumulative visibility, not continuous time.
+def shown (a s : Bool) : Prop := a = s
+
+theorem sidesAlternate :
+    (∀ s, ∃ a, shown a s) ∧ ¬ (∃ a, ∀ s, shown a s) ∧
+      (∃ s, shown false s ∧ ¬ shown true s) := by
+  refine ⟨fun s => ⟨s,rfl⟩, ?_, false, rfl, ?_⟩
+  · rintro ⟨a,h⟩
+    exact Bool.false_ne_true ((h false).symm.trans (h true))
+  · exact fun h => Bool.noConfusion h
+
+-- HUS-022. §§24, 32. Scope of a restricted assertion after suspension.
+theorem restrictedClaim {C : Type} (G U W : C → Prop) (p n q : C)
+    (pW : W p) (nW : W n) (allow : U q) (remain : ¬ W q)
+    (bound : ∀ x, active U W x → G x) :
+    ¬ active U W p ∧ ¬ active U W n ∧ active U W q ∧
+      (∀ R : C → Prop, (∀ x, G x → R x) → R q) := by
+  have h := limitedSuspension U W p n pW nW
+  have r := (limitsOfGivenness G (active U W)).2 bound
+  exact ⟨h.1,h.2.1,⟨allow,remain⟩,fun R k => r R k q ⟨allow,remain⟩⟩
+
+-- HUS-023. §44 read with §24. Quantifier scope is essential.
+-- The bound is on present display, not on all intentional content.
+theorem presentAndPossible :
+    (∀ s, ∃ a, shown a s) ∧
+    ¬ (∃ a, ∀ R : Bool → Prop, (∀ s, shown a s → R s) → ∀ s, R s) := by
+  refine ⟨sidesAlternate.1, ?_⟩
+  rintro ⟨a,h⟩
+  have all := (limitsOfGivenness (shown a) (fun _ => True)).1
+    (fun R k s _ => h R k s)
+  exact sidesAlternate.2.1 ⟨a, fun s => all s trivial⟩
 
 end Roundtrip.Husserl
