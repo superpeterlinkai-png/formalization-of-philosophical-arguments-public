@@ -1,12 +1,15 @@
 # Formalizing Philosophical Texts
+
 **English** · [繁體中文](README.zh-TW.md)
 
-This growing research project reconstructs arguments from philosophical texts in formal logic and Lean. The cross-text corpus is the main project. The study of Kant’s three Critiques is a standalone research offshoot.
+The main project reconstructs arguments from philosophical texts in formal logic and Lean 4. Readers can compare a passage with the premises chosen for its reconstruction and check what follows from them.
 
-| | Project output | Start here |
-| --- | --- | --- |
-| **Main project** | **Philosophical argument corpus** | [Argument index](catalog/INDEX.md) · [Corpus](corpus/README.md) |
-| **Standalone study** | **Systematic Unity in Kant’s Three Critiques** | [Study and proofs](studies/kant/README.md) |
+## Start here
+
+- **[Explore the main corpus](corpus/README.md)** or browse the [full argument index](catalog/INDEX.md) by author and work.
+- **[Hume’s missing shade of blue (HUM-004)](catalog/texts/Hume.md#hum-004)**. Suppose you can imagine a shade you have never seen. In the [Lean proof](corpus/chapters/Hume.lean#L33-L41), that single case refutes the claim that every idea comes from a prior sensation. Showing that it is the *only* exception takes an extra premise (`rest`).
+- **[Verify the results](#verification)**. Run `make check` from the repository root or check each project separately.
+- **[Systematic Unity in Kant’s Three Critiques](studies/kant/README.md)** is an independent study that grew out of the corpus. Read the paper in three languages and inspect its Lean proofs.
 
 ## Main project: Philosophical argument corpus
 
@@ -61,3 +64,11 @@ Use `make kant` for the trilingual article and its 217 declarations, `make corpu
 Recent advances in mathematics inspired this project. I’m using OpenAI’s 6.3 Astra to carry out the formalization, and I used the same model to review the results. I don’t think my own ability to spot mistakes in this work exceeds the model’s. Based on the checks so far, I think the work is ready to share. If you’re interested, I welcome you to check the proofs, challenge the interpretations, or suggest improvements.
 
 The manuscripts are unsigned working papers. Lean checks what follows from the stated premises; the choice of premises and the readings of the source texts remain open to review.
+
+## Academic use and citation
+
+I welcome scholarly reading, teaching and independent verification. When quoting or reusing material, cite the project or paper title, identify the passage, entry or theorem, and include the commit ID or a permalink to that version.
+
+> *Formalizing Philosophical Texts*, HUM-004, [`oneMissingShade` at commit `47032a6`](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/47032a64fc00015e47fbc3b3857fc4973075cbed/corpus/chapters/Hume.lean#L33-L41).
+
+This citation guidance is separate from any license. It grants no additional permission for commercial use or AI training. For third-party material, check the terms of the relevant [editions](catalog/SOURCES.md) and translations.
