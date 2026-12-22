@@ -14,5 +14,4 @@ de-tectonic zh-tectonic:
 	cp paper/$(@:-tectonic=)/main.pdf preprints/kant-unity-$(@:-tectonic=).pdf
 
 check:
-	sh lean/check.sh
-	python3 verify.py
+	python3 -B verify.py

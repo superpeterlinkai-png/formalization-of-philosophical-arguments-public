@@ -1,4 +1,5 @@
-import Article
+import Bridge
+import Parity
 #print axioms KantActivity.localToBox
 #print axioms KantActivity.Rebuild.proveQ01
 #print axioms KantActivity.Rebuild.proveQ02
@@ -216,3 +217,47 @@ import Article
 #print axioms Article.localIffSharedPass
 #print axioms Article.extensionWithoutTargets
 #print axioms Article.singletonExpansion
+#print axioms PhilosophyLean.KantCritiques.KpV.materialCannotLegislate
+#print axioms PhilosophyLean.KantCritiques.KpV.actualAgreement
+#print axioms PhilosophyLean.KantCritiques.KpV.reciprocal
+#print axioms PhilosophyLean.KantCritiques.KpV.autonomy
+#print axioms Reduct.directIff
+#print axioms Reduct.routeIff
+#print axioms Reduct.necessary
+#print axioms Reduct.sufficient
+#print axioms Reduct.guardedIff
+#print axioms Reduct.anyRelation
+#print axioms Reduct.separateIff
+#print axioms Reduct.separateOfExtension
+#print axioms Reduct.fixedIff
+#print axioms Reduct.singletonIff
+#print axioms Reduct.expansionIff
+#print axioms Reduct.conclusions
+#print axioms Reduct.varyRoute
+#print axioms Reduct.baseMinus
+#print axioms Reduct.baseDirect
+#print axioms Reduct.strict
+#print axioms Bridge.recover
+#print axioms Bridge.actualInsufficient
+#print axioms Bridge.restricted
+#print axioms Bridge.originalSuffices
+#print axioms Bridge.setup
+#print axioms Bridge.identityOnly
+#print axioms Bridge.attributionOnly
+#print axioms Bridge.linkedIff
+#print axioms Bridge.toFormAlone
+#print axioms Bridge.fromFormAlone
+#print axioms Parity.fixedBit
+#print axioms Parity.idem
+#print axioms Parity.involution
+#print axioms Parity.pairIso
+#print axioms Parity.pairWitness
+#print axioms Parity.jointIff
+#print axioms Parity.noMatch
+#print axioms Parity.pairTasks
+#print axioms Parity.once
+#print axioms Parity.context
+#print axioms Parity.holdsIff
+#print axioms Parity.sameData
+#print axioms Parity.extensionIff
+#print axioms Parity.losesR

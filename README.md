@@ -9,7 +9,7 @@ The main project reconstructs arguments from philosophical texts in formal logic
 - **[Explore the main corpus](corpus/README.md)** or browse the [full argument index](catalog/INDEX.md) by author and work.
 - **[Hume’s missing shade of blue (HUM-004)](catalog/texts/Hume.md#hum-004)**. Suppose you can imagine a shade you have never seen. In the [Lean proof](corpus/chapters/Hume.lean#L33-L41), that single case refutes the claim that every idea comes from a prior sensation. Showing that it is the *only* exception takes an extra premise (`rest`).
 - **[Verify the results](#verification)**. Run `make check` from the repository root or check each project separately.
-- **[Systematic Unity in Kant’s Three Critiques](studies/kant/README.md)** is an independent study that grew out of the corpus. Read the paper in three languages and inspect its Lean proofs.
+- **[Systematic Unity in Kant’s Three Critiques](studies/kant/README.md)** is an independent study that grew out of the corpus. Read the revised English paper, the earlier Chinese and German editions, and the Lean proofs.
 
 ## Main project: Philosophical argument corpus
 
@@ -37,17 +37,13 @@ Wittgenstein’s example of the gramophone record in *Tractatus* 4.0141 raises a
 
 ### Systematic Unity in Kant’s Three Critiques
 
-*A Formal Test of a Common Principle of Activity*
+*A Lean 4 Reconstruction*
 
-| Edition | Preprint | LaTeX |
-| --- | --- | --- |
-| 繁體中文 | [康德三大批判中的系統統一](studies/kant/preprints/kant-unity-zh.pdf) | [原始碼](studies/kant/paper/zh/main.tex) |
-| English | [Systematic Unity in Kant’s Three Critiques](studies/kant/preprints/kant-unity-en.pdf) | [Source](studies/kant/paper/en/main.tex) |
-| Deutsch | [Systematische Einheit in Kants drei Kritiken](studies/kant/preprints/kant-unity-de.pdf) | [Quelltext](studies/kant/paper/de/main.tex) |
+[Revised English preprint](studies/kant/preprints/kant-unity-en.pdf) · [LaTeX](studies/kant/paper/en/main.tex) · [Standalone source archive](studies/kant/preprints/kant-unity-en-source.zip)
 
-The study tests a proposal for deriving the synthetic unity of apperception, the autonomy of the will and the heautonomy of reflective judgment from one principle of activity. The proposal requires each new demand to be met while preserving those already satisfied. A [two-state countermodel](studies/kant/lean/Alternatives.lean) separates the truth of all twenty-one propositions from the existence of a state satisfying the demands together. The [one-state construction](studies/kant/lean/Article.lean) shows how little is required for a common state if the interpretation of activity is left open.
+What survives when two reconstructions establish the same twenty-one conclusions? Section 7 shows how a model can retain autonomy while losing both arguments from freedom to autonomy. The [source and proof index](studies/kant/correspondence/Index.md) links each claim to the German text, its logical form and the Lean derivation. The [reading guide](studies/kant/correspondence/README.md) tests alternative readings and identifies assumptions needed for particular inferences.
 
-[Study and results](studies/kant/README.md) · [Trilingual list of propositions](studies/kant/lean/Formulas.csv) · [Proof index](studies/kant/lean/ProofIndex.csv) · [Axiom dependencies](studies/kant/verification/lean-4.8.0.txt)
+[Study and proofs](studies/kant/README.md) · [Earlier Chinese edition](studies/kant/preprints/kant-unity-zh.pdf) ([LaTeX](studies/kant/paper/zh/main.tex)) · [Earlier German edition](studies/kant/preprints/kant-unity-de.pdf) ([LaTeX](studies/kant/paper/de/main.tex))
 
 ## Verification
 
@@ -57,7 +53,7 @@ Use Lean 4.8.0 with Lake, Python 3.9 or later, Make and a POSIX shell. The check
 make check
 ~~~
 
-Use `make kant` for the trilingual article and its 217 declarations, `make corpus` for the 17 base modules, the seven chapters, the Ethics concordance and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
+Use `make kant` for the Kant paper’s 261 declarations, 23 argument checks and 13 supplementary results, `make corpus` for the 17 base modules, the seven chapters, the Ethics concordance and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
 
 ## Statement on the use of AI
 

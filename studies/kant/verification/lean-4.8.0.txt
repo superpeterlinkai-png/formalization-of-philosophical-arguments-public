@@ -215,3 +215,47 @@
 'Article.localIffSharedPass' depends on axioms: [propext]
 'Article.extensionWithoutTargets' depends on axioms: [propext, Quot.sound]
 'Article.singletonExpansion' does not depend on any axioms
+'PhilosophyLean.KantCritiques.KpV.materialCannotLegislate' does not depend on any axioms
+'PhilosophyLean.KantCritiques.KpV.actualAgreement' does not depend on any axioms
+'PhilosophyLean.KantCritiques.KpV.reciprocal' does not depend on any axioms
+'PhilosophyLean.KantCritiques.KpV.autonomy' does not depend on any axioms
+'Reduct.directIff' does not depend on any axioms
+'Reduct.routeIff' does not depend on any axioms
+'Reduct.necessary' does not depend on any axioms
+'Reduct.sufficient' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Reduct.guardedIff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Reduct.anyRelation' does not depend on any axioms
+'Reduct.separateIff' does not depend on any axioms
+'Reduct.separateOfExtension' depends on axioms: [propext, Quot.sound]
+'Reduct.fixedIff' depends on axioms: [propext, Quot.sound]
+'Reduct.singletonIff' depends on axioms: [propext, Quot.sound]
+'Reduct.expansionIff' depends on axioms: [propext, Quot.sound]
+'Reduct.conclusions' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Reduct.varyRoute' does not depend on any axioms
+'Reduct.baseMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduct.baseDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduct.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.recover' does not depend on any axioms
+'Bridge.actualInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.restricted' does not depend on any axioms
+'Bridge.originalSuffices' does not depend on any axioms
+'Bridge.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.identityOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.attributionOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.linkedIff' depends on axioms: [propext, Quot.sound]
+'Bridge.toFormAlone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.fromFormAlone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.fixedBit' does not depend on any axioms
+'Parity.idem' does not depend on any axioms
+'Parity.involution' does not depend on any axioms
+'Parity.pairIso' does not depend on any axioms
+'Parity.pairWitness' does not depend on any axioms
+'Parity.jointIff' does not depend on any axioms
+'Parity.noMatch' does not depend on any axioms
+'Parity.pairTasks' does not depend on any axioms
+'Parity.once' does not depend on any axioms
+'Parity.context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.holdsIff' depends on axioms: [propext]
+'Parity.sameData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.extensionIff' depends on axioms: [propext]
+'Parity.losesR' does not depend on any axioms

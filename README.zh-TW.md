@@ -9,7 +9,7 @@
 - **[認識主專案](corpus/README.md)**，或按作者與著作查閱[完整論證索引](catalog/INDEX.md)。
 - **[休謨的例子「缺失的藍色」（HUM-004）](catalog/texts/Hume.md#hum-004)**。一個人從未見過某一種藍色，卻能在想像中補出這種顏色。在這份 [Lean 證明](corpus/chapters/Hume.lean#L33-L41)中，這一例便足以推翻「每個觀念都來自先前的感覺」的全稱命題。要證明這是唯一的例外，還需要另一項前提（`rest`）。
 - **[核驗結果](#驗證)**。在儲存庫根目錄執行 `make check`，也可分別核驗兩項研究。
-- **[《康德三大批判中的系統統一》](studies/kant/README.md)** 是從主專案衍生的獨立研究，可在此對讀中、英、德三版論文與所附的 Lean 證明。
+- **[《康德三大批判中的系統統一》](studies/kant/README.md)** 是從主專案衍生的獨立研究，附英文修訂稿、中德文前版與原文及 Lean 證明的對照。
 
 ## 主專案：哲學原典形式化
 
@@ -35,19 +35,11 @@
 
 ## 衍生專論：康德三大批判中的系統統一
 
-這項專論從原典形式化計畫延伸出來，集中檢驗一個問題：能否用同一個主體活動原則，推出統覺的綜合統一、意志自律與反思判斷力的自身立法？專論有中、英、德三版及自己的 Lean 證明。
+[英文修訂稿](studies/kant/preprints/kant-unity-en.pdf) · [LaTeX 原始碼](studies/kant/paper/en/main.tex) · [論文與證明原始碼包](studies/kant/preprints/kant-unity-en-source.zip)
 
-*對共同活動原則的形式檢驗*
+同樣得出自律的結論，從自由到自律的理由是否也保留了下來？英文修訂稿第七節說明什麼樣的解釋會使這些理由在重構中消失。[原文與證明對照索引](studies/kant/correspondence/Index.md)按命題列出德文原頁、形式邏輯的表述與 Lean 證明。[對讀說明](studies/kant/correspondence/README.md)從康德的例子檢驗不同讀法會改變哪些推論。
 
-| 版本 | 預印本 | LaTeX |
-| --- | --- | --- |
-| 繁體中文 | [康德三大批判中的系統統一](studies/kant/preprints/kant-unity-zh.pdf) | [原始碼](studies/kant/paper/zh/main.tex) |
-| 英文 | [Systematic Unity in Kant’s Three Critiques](studies/kant/preprints/kant-unity-en.pdf) | [原始碼](studies/kant/paper/en/main.tex) |
-| 德文 | [Systematische Einheit in Kants drei Kritiken](studies/kant/preprints/kant-unity-de.pdf) | [原始碼](studies/kant/paper/de/main.tex) |
-
-這個方案要求每加入一項新要求，都不能破壞已滿足的要求。[雙狀態反模型](studies/kant/lean/Alternatives.lean) 表明，二十一項命題可以全都成立，而沒有任何一個狀態能同時滿足各項要求。[單狀態構造](studies/kant/lean/Article.lean) 則展示，在不限定如何解讀「活動」的情況下，建立共同狀態只需要很少的條件。
-
-[專論與結果](studies/kant/README.md) · [三語命題表](studies/kant/lean/Formulas.csv) · [證明索引](studies/kant/lean/ProofIndex.csv) · [公理依賴](studies/kant/verification/lean-4.8.0.txt)
+[專論與證明](studies/kant/README.md) · [繁體中文前版](studies/kant/preprints/kant-unity-zh.pdf)（[原始碼](studies/kant/paper/zh/main.tex)）· [德文前版](studies/kant/preprints/kant-unity-de.pdf)（[原始碼](studies/kant/paper/de/main.tex)）
 
 ## 驗證
 
@@ -57,7 +49,7 @@
 make check
 ~~~
 
-執行 `make kant` 可檢查三語專論所附的 217 項宣告，`make corpus` 可檢查 17 個基礎模組、七個作者專章、《倫理學》逐條對照及可復原性論文所附的證明，`make catalog` 可檢查閱讀索引。`make database` 會重建索引並在本機產生 SQLite 資料庫。主專案與康德專論可以分開建置。
+執行 `make kant` 可檢查康德專論所附的 261 項宣告、23 條推導與 13 項補充結果，`make corpus` 可檢查 17 個基礎模組、七個作者專章、《倫理學》逐條對照及可復原性論文所附的證明，`make catalog` 可檢查閱讀索引。`make database` 會重建索引並在本機產生 SQLite 資料庫。主專案與康德專論可以分開建置。
 
 ## AI 使用聲明
 

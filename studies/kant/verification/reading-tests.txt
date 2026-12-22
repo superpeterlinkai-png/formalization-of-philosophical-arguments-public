@@ -1,0 +1,13 @@
+'TextTests.splitTime' does not depend on any axioms
+'TextTests.orderNeeded' does not depend on any axioms
+'TextTests.sufficientNotExclusive' does not depend on any axioms
+'TextTests.exclusionRestores' does not depend on any axioms
+'TextTests.freedomByExclusion' does not depend on any axioms
+'TextTests.weakPower' does not depend on any axioms
+'TextTests.selfLegislationNeeded' does not depend on any axioms
+'TextTests.materialIffFailure' does not depend on any axioms
+'TextTests.fixedImpliesMaterial' does not depend on any axioms
+'TextTests.failureDoesNotNameDesire' does not depend on any axioms
+'TextTests.fixedRecovery' does not depend on any axioms
+'TextTests.splitTransfer' does not depend on any axioms
+'TextTests.linkNeeded' does not depend on any axioms
