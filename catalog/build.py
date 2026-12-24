@@ -47,6 +47,9 @@ def cell(text):
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
+CREATE TABLE source_reading (
+  argument_id TEXT PRIMARY KEY REFERENCES argument, explanation TEXT NOT NULL
+);
 CREATE TABLE theorem (
   name TEXT PRIMARY KEY, source TEXT NOT NULL, line INTEGER NOT NULL,
   formula TEXT, lean_signature TEXT, structural_english TEXT, standard_axioms TEXT
@@ -71,7 +74,8 @@ CREATE TABLE chapter_use (
   result TEXT REFERENCES argument, premise TEXT REFERENCES argument, PRIMARY KEY(result,premise)
 );
 CREATE TABLE ethica (
-  label TEXT PRIMARY KEY, latin TEXT, demonstration TEXT, formula TEXT
+  label TEXT PRIMARY KEY, latin TEXT, demonstration TEXT, formula TEXT,
+  page INTEGER, latin_text TEXT NOT NULL, note TEXT
 );
 CREATE TABLE ethica_reference (
   label TEXT REFERENCES ethica, cited TEXT REFERENCES ethica, PRIMARY KEY(label,cited)
@@ -107,7 +111,7 @@ def build(db):
         for callee in item["calls"].split(" | "):
             if callee:
                 db.execute("INSERT INTO dependency VALUES (?,?)", (caller, callee))
-    md = ["# Index of reconstructions", "",
+    md = ["# Index of reconstructions", "", "[Source readings and additional proofs](../corpus/READINGS.md)", "",
           "[Research articles and verification](../README.md) · [Database and editorial procedure](README.md)", "",
           "[Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)", "",
           "[Argument map](STRUCTURE.md) · [C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)","",
@@ -186,12 +190,20 @@ def build(db):
     prefix = "https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#"
     for file in ("foundations", "propositions"):
         for r in records(BOOK / "ethics" / (file + ".jsonl")):
-            db.execute("INSERT INTO ethica VALUES (?,?,?,?)", (r["id"], prefix+r["latin"],
-                       prefix+r["demo"] if "demo" in r else None, r["formula"]))
+            db.execute("INSERT INTO ethica VALUES (?,?,?,?,?,?,?)", (r["id"], prefix+r["latin"],
+                       prefix+r["demo"] if "demo" in r else None, r["formula"],
+                       r["page"], r["latin_text"], r.get("note")))
             for ref in r.get("cites", []):
                 db.execute("INSERT INTO ethica_reference VALUES (?,?)", (r["id"], ref))
+    notes = json.loads((BOOK / "passages.json").read_text(encoding="utf8"))
+    for key, reading in notes.items():
+        db.execute("INSERT INTO source_reading VALUES (?,?)", (key, reading["reading"]))
+    for chapter in (HERE / "chapters").glob("*.jsonl"):
+        for r in records(chapter):
+            if r.get("source_reading"):
+                db.execute("INSERT INTO source_reading VALUES (?,?)", (r["id"], r["source_reading"]))
     db.commit()
-    for table in ("theorem", "dependency", "reading", "argument", "proof", "passage", "chapter_use", "ethica", "ethica_reference"):
+    for table in ("theorem", "dependency", "reading", "argument", "proof", "passage", "source_reading", "chapter_use", "ethica", "ethica_reference"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])
     return "\n".join(md) + "\n"
 

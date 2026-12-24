@@ -184,8 +184,8 @@ theorem p1Partition {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
   · exact p1External h sy ne c
   · exact p1Necessity h sx loss
 
--- Ip13. The division hypothesis has two horns. Loss of substance
--- is represented as conceivable nonexistence of the original whole.
+-- Ip13 asks whether the parts retain absolutely infinite nature.
+-- The step from losing that nature to conceivable absence is in casesOfDivision.
 theorem p1Indivisible {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
     (division : Prop)
     (casesOfDivision : division → (∃ x y a, m.Sub x ∧ m.Sub y ∧ x ≠ y ∧ m.attr x a ∧ m.attr y a)
@@ -215,15 +215,15 @@ theorem p1Dependence {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.K
   · have eq := p1Actual h key (h.realize y (p1Necessity h sy)) sy
     exact eq ▸ (show m.inOf x y ∧ m.through x y from ⟨inh,dep⟩)
 
--- Separate the existence and conception clauses of P15.
+-- Ip15. The two projections below restrict the stronger result to the stated clauses.
 theorem p1Clauses {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) :
     (∀ x, m.actual x → m.inOf x m.god) ∧
     (∀ x, m.conceivable x → m.through x m.god) :=
   ⟨fun _ ex => (p1Dependence h key (.inl ex)).1, fun _ c => (p1Dependence h key (.inr c)).2⟩
 
--- God is true. When two = false, false is a mode. When two = true it is
--- a second substance. God has every natural-number attribute; a second
--- substance has every positive one. Thus both profiles can be infinite.
+-- The label true represents God. The other label represents a mode in
+-- one sample and a second substance in the other. God has every index. That
+-- second substance has every positive one, so both profiles can be infinite.
 def p1Sample (two : Bool) : P1Lang Bool Nat Bool where
   god := true
   actual := fun _ => True
@@ -369,8 +369,8 @@ theorem p1Identity {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
   rw [natureDef, beingDef]
   exact ⟨fun ha => ⟨ha,et a ha⟩, And.left⟩
 
--- Ip21. Limitation in kind or duration supplies a case of the source
--- without its effect. The source is considered without qualification.
+-- Ip21 considers the idea of God in thought. The premises limit and time
+-- specify how a boundary would leave thought present without this idea.
 theorem p1Immediate {W : Type} (source result : W → Prop) (bounded ends : Prop)
     (follows : ∀ w, source w → result w)
     (limit : bounded → ∃ w, source w ∧ ¬ result w)
@@ -390,17 +390,22 @@ theorem p1Mediated {W : Type} (source modification result : W → Prop) (bounded
     ¬ bounded ∧ ¬ ends :=
   p1Immediate source result bounded ends (fun w sw => follows w sw (stable w sw)) limit time
 
--- Ip23. Infinite necessity has to be read through the attribute either
--- absolutely or with a modification that expresses infinite necessity.
+-- Ip23. A necessary infinite mode must be understood through an attribute.
+-- The two ways of taking that attribute and the status of an intervening
+-- modification are separate premises. No list of finite modes is needed.
 theorem p1Origin {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
-    (immediate mediated limited : X → Prop)
-    (paths : ∀ x, m.Mode x → m.through x m.god → immediate x ∨ mediated x ∨ limited x)
-    {x : X} (md : m.Mode x) (actual : m.actual x) (unlimited : ¬ limited x) :
-    immediate x ∨ mediated x := by
-  rcases paths x md (p1Dependence h key (.inl actual)).2 with a | b | c
-  · exact Or.inl a
-  · exact Or.inr b
-  · exact False.elim (unlimited c)
+    (unlimited : X → Prop) (via immediate : X → A → Prop) (byMode : X → X → A → Prop)
+    (viaAttr : ∀ x, m.Mode x → m.through x m.god → unlimited x →
+      ∃ a, m.attr m.god a ∧ via x a)
+    (routes : ∀ x a, via x a → immediate x a ∨ ∃ y, byMode x y a)
+    (middle : ∀ x y a, unlimited x → byMode x y a → m.Mode y ∧ unlimited y)
+    {x : X} (md : m.Mode x) (actual : m.actual x) (inf : unlimited x) :
+    ∃ a, m.attr m.god a ∧ (immediate x a ∨ ∃ y, byMode x y a ∧ m.Mode y ∧ unlimited y) := by
+  obtain ⟨a,ha,v⟩ := viaAttr x md (p1Dependence h key (.inl actual)).2 inf
+  refine ⟨a,ha,?_⟩
+  rcases routes x a v with direct | ⟨y, mediated⟩
+  · exact Or.inl direct
+  · exact Or.inr ⟨y, mediated, middle x y a inf mediated⟩
 
 -- Ip24. Existence by essence differs from necessity through another cause.
 theorem p1Produced {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -602,11 +607,20 @@ theorem p1End {G : Type} (aim lack : G → Prop)
   rintro ⟨g, goal⟩
   exact perfect ⟨g,need g goal⟩
 
--- A single set of observed circumstances cannot identify an intention.
-theorem p1Stone {V : Type} (wind passer fall : V) :
-    ¬ ∃ infer : V → V → V → Bool, ∀ purpose : Bool, infer wind passer fall = purpose := by
-  rintro ⟨_, fits⟩
-  exact Bool.false_ne_true ((fits false).symm.trans (fits true))
+-- I Appendix, pp. 80–81. The wind and the journey have further causes.
+-- Keep the admissibility of rival histories explicit. An unexplained event
+-- alone supplies neither a competing history nor a purpose.
+theorem p1Stone {H V P : Type} (allowed : H → Prop)
+    (wind passer fall : H → V) (purpose : H → P)
+    {x y : H} (hx : allowed x) (hy : allowed y)
+    (w : wind x = wind y) (p : passer x = passer y) (f : fall x = fall y)
+    (diverge : purpose x ≠ purpose y) :
+    ¬ ∃ infer : V → V → V → P, ∀ h, allowed h → infer (wind h) (passer h) (fall h) = purpose h := by
+  rintro ⟨infer, fits⟩
+  apply diverge
+  have same := fits x hx
+  rw [w,p,f] at same
+  exact same.symm.trans (fits y hy)
 
 end Roundtrip.Spinoza
 
@@ -631,15 +645,16 @@ theorem p2Attributes {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.K
   ⟨p2Aspect h key idea thought i.1 i.2.1 rule i.2.2,
    p2Aspect h key body extension j.1 j.2.1 rule j.2.2⟩
 
--- The domain of tag consists of modes as expressed, so differences in
--- tag do not entail the existence of two substances.
+-- IIp6 considers God under the attribute of the given mode. The labels
+-- describe the respect in which each mode is considered.
 theorem p2Within {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
     (dep : ∀ x y, cause x y → needs y x)
     (self : ∀ x y, needs y x → tag x = tag y) :
     ∀ x y, tag x ≠ tag y → ¬ cause x y :=
   fun x y ne c => ne (self x y (dep x y c))
 
--- Forward part of IIp7. The converse is tested separately.
+-- IIp7 appeals to dependence of an effect’s idea on knowledge of its cause.
+-- This proves the forward direction. The following example tests its converse.
 theorem p2Order {X A E I : Type} {m : P1Lang X A E} (h : P1Base m)
     (idea : X → I) (prior : I → I → Prop)
     (read : ∀ x y, m.through y x → prior (idea x) (idea y)) :
@@ -702,7 +717,7 @@ theorem p2Joint {X J : Type} (b x : X) (j : J)
     (a4 : ∀ e y, fromBody e y → involves e y) : involves j b ∧ involves j x :=
   ⟨a4 j b joint.1, a4 j x joint.2⟩
 
--- Reinstatement of the joint disposition, not similarity alone.
+-- IIp18. A cue reinstates a bodily disposition acquired in a joint encounter.
 theorem p2Memory {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
     (x y : T) (pair : link x y) (now : cue x) (mark : ∀ z, cue z → trace z)
     (restore : ∀ u v, link u v → trace u → trace v)
@@ -722,7 +737,7 @@ theorem p2Reflexive {J : Type} (aff perceived reflected : J → Prop) (self : Pr
 theorem p2True (A G T : Prop) (mind : A → G) (divine : G → T) : A → T :=
   fun a => divine (mind a)
 
--- False and true index the two moments, not truth values of the image.
+-- IIp35s. The two times are before and after learning the distance of the sun.
 theorem p2sun (image corrected : Bool → Prop) (seeing : ∀ t, image t)
     (before : ¬ corrected false) (after : corrected true) :
     (image false ∧ ¬ corrected false) ∧ (image true ∧ corrected true) :=
@@ -808,16 +823,16 @@ theorem p3Distinct {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
   have same := p2Within tag cause needs dep self
   exact ⟨same mind body diff, same body mind (Ne.symm diff)⟩
 
-theorem p3source (A I Act Pass : Prop) (split : A ∨ I) (excl : A → ¬ I)
+-- IIIp3 restricts the source argument to what follows from the mind as
+-- proximate cause. Unclassified occurrences need no assigned source here.
+theorem p3source (A I Act Pass : Prop) (origin : Act ∨ Pass → A ∨ I)
     (types : Act → ¬ Pass) (doing : A → Act) (suffering : I → Pass) :
-    (Act ↔ A) ∧ (Pass ↔ I) :=
-  by
-    rcases split with a | i
-    · exact ⟨⟨fun _ => a, doing⟩, ⟨fun p => False.elim (types (doing a) p), suffering⟩⟩
-    · exact ⟨⟨fun t => False.elim (types t (suffering i)),
-        fun a => False.elim (excl a i)⟩, ⟨fun _ => i, suffering⟩⟩
+    (Act ↔ A) ∧ (Pass ↔ I) := by
+  constructor
+  · exact ⟨fun a => (origin (.inl a)).resolve_right (fun i => types a (suffering i)), doing⟩
+  · exact ⟨fun p => (origin (.inr p)).resolve_left (fun a => types (doing a) p), suffering⟩
 
--- Apply the common-notion construction to the production of an effect.
+-- Apply IIp40 to a chain of adequate ideas before invoking IIIp1.
 theorem p3CommonAction {I J : Type} (common equalPart adequate : I → Prop) (R : I → I → Prop)
     (root : ∀ i, common i → equalPart i → adequate i)
     (step : ∀ i j, R i j → adequate i → adequate j)
@@ -831,8 +846,8 @@ theorem p3CommonAction {I J : Type} (common equalPart adequate : I → Prop) (R 
   obtain ⟨b, f, w, _⟩ := p3Effects adequate follows whole part productive enough others j
   exact ⟨b, f, w a⟩
 
--- A destruction is located inside or outside the thing in question.
--- The incompatibility of affirmation with negation is explicit.
+-- IIIp4 starts from what the definition of the thing affirms.
+-- The conclusion excludes an internal destroyer. Externality needs its own reading.
 theorem p3External {C : Type} (inside kills : C → Prop) (E : Prop)
     (affirm : E) (negate : ∀ c, inside c → kills c → ¬ E) :
     ∀ c, kills c → ¬ inside c :=
@@ -913,12 +928,25 @@ theorem p3Awareness {P F J C : Type} (essence effort : P) (gives : P → F → P
   exact (p3Essence essence effort gives inside kills together resists E power
     affirm negate share express bridge fromEssence bounded profile).symm ▸ h
 
--- A representational order for changes of power, without common units.
+-- IIIp11 speaks of what increases or diminishes power. The comparison
+-- applies when a change occurs. A pair of states need not be ordered.
 theorem p3Transition {B M : Type} (image : B → M) (gain : B → B → Prop)
     (increase : M → M → Prop) (parallel : ∀ x y, gain x y → increase (image x) (image y))
-    (x y : B) (change : gain x y ∨ gain y x) :
-    increase (image x) (image y) ∨ increase (image y) (image x) :=
-  change.imp (parallel x y) (parallel y x)
+    (strict : ∀ z, ¬ increase z z) (x y : B) :
+    (gain x y → increase (image x) (image y)) ∧
+    (gain y x → increase (image y) (image x)) ∧
+    (image x = image y → ¬ gain x y ∧ ¬ gain y x) := by
+  refine ⟨parallel x y, parallel y x, ?_⟩
+  intro same
+  constructor
+  · intro h
+    have k := parallel x y h
+    rw [same] at k
+    exact strict _ k
+  · intro h
+    have k := parallel y x h
+    rw [same] at k
+    exact strict _ k
 
 theorem p3Association {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
     (x y : T) (pair : link x y) (now : cue x) (mark : ∀ z, cue z → trace z)
@@ -1026,15 +1054,15 @@ theorem p4forceGap :
   change j + 1 < i at h
   exact ⟨Nat.ne_of_gt (Nat.lt_of_succ_lt h), Nat.lt_of_succ_lt h⟩
 
--- The judgements concern one determination under one description.
+-- IVp23 and IIIp3. Only the action or passion in this respect requires a source.
+-- A single mind can have many ideas of different kinds.
 structure P4Motive where
   adequate : Prop
   inadequate : Prop
   acting : Prop
   passive : Prop
   virtue : Prop
-  split : adequate ∨ inadequate
-  excl : adequate → ¬ inadequate
+  origin : acting ∨ passive → adequate ∨ inadequate
   types : acting → ¬ passive
   doing : adequate → acting
   suffering : inadequate → passive
@@ -1042,7 +1070,7 @@ structure P4Motive where
 
 theorem p4virtue (m : P4Motive) :
     (m.virtue ↔ m.adequate) ∧ (m.inadequate → ¬ m.virtue) := by
-  have h := p3source m.adequate m.inadequate m.acting m.passive m.split m.excl
+  have h := p3source m.adequate m.inadequate m.acting m.passive m.origin
     m.types m.doing m.suffering
   exact ⟨m.d8.trans h.1, fun i v => m.types (m.d8.mp v) (h.2.mpr i)⟩
 
@@ -1118,7 +1146,7 @@ theorem p4civilPower {D : Type} (alone civic : D → Prop)
 /- Part V. The same respect matters for predicating activity and passivity. -/
 theorem p5clear (m : P4Motive) (clear : Prop) (identify : clear → m.adequate) :
     clear → m.acting ∧ ¬ m.passive := by
-  have h := p3source m.adequate m.inadequate m.acting m.passive m.split m.excl
+  have h := p3source m.adequate m.inadequate m.acting m.passive m.origin
     m.types m.doing m.suffering
   intro e
   have act := h.1.mpr (identify e)
@@ -1185,8 +1213,8 @@ theorem p5duration {I T : Type} (expresses inMind necessary eternal : I → Prop
   ⟨p5remains expresses inMind necessary eternal concept belongs timeless,
    p5memory body images recalls present trace⟩
 
--- The rank concerns ends of understanding. It treats attainment of the
--- highest object as a measure of the corresponding exercise of virtue.
+-- Vp25 starts with what is known of singular things and refers to Vp24.
+-- The comparison here already grants that intuition reaches the highest object.
 structure P5Path {X A E : Type} (m : P1Lang X A E) where
   base : P1Base m
   key : m.Key
@@ -1215,13 +1243,17 @@ theorem p5joy {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
   obtain ⟨reaches, top⟩ := p5third p t
   exact ⟨p.peak m.god reaches top, p.selfIdea t⟩
 
-theorem p5origin {I : Type} (first second adequate leads : I → Prop)
-    (starting : ∀ i, leads i → first i ∨ second i)
+-- Vp28 explicitly allows adequate ideas of the second and third kinds.
+-- To isolate an initial source, separately exclude an appeal to intuition
+-- already attained. This does not show every rational idea creates the desire.
+theorem p5origin {I : Type} (first second third adequate leads : I → Prop)
+    (higher : ∀ i, adequate i → second i ∨ third i)
     (confused : ∀ i, first i → ¬ adequate i) (requires : ∀ i, leads i → adequate i) :
-    ∀ i, leads i → second i ∧ ¬ first i := by
-  intro i h
-  have n : ¬ first i := fun f => confused i f (requires i h)
-  exact ⟨(starting i h).resolve_left n, n⟩
+    ∀ i, leads i → ¬ first i ∧ (second i ∨ third i) ∧ (¬ third i → second i) := by
+  intro i grows
+  have clear := requires i grows
+  have alternatives := higher i clear
+  exact ⟨fun f => confused i f clear, alternatives, alternatives.resolve_right⟩
 
 theorem p5intellectual {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
     p.third → p.intellectual ∧ p.eternalCause := by
@@ -1277,7 +1309,7 @@ theorem p5exposure {D : Type} (knows persists exposed afraid : D → Nat)
   have e := shelter a b (growth a b h)
   exact ⟨e, fear a b e⟩
 
--- The derivation of this one practical consequence never queries eternity.
+-- Vp41 recalls an argument in Part IV already available before the claim of eternity.
 theorem p5priority {H : Type} (m : P4Motive) (reason interest : Prop)
     (understand : reason ↔ m.adequate) (foundation : m.virtue → interest)
     (useful seekReason seekUnderstanding : H → Prop)
@@ -1287,7 +1319,8 @@ theorem p5priority {H : Type} (m : P4Motive) (reason interest : Prop)
   fun _ _ => p4others m reason interest understand foundation useful seekReason
     seekUnderstanding benefit pursuit aim virt
 
--- The very same exercise is evaluated throughout, without a later reward.
+-- Vp42 identifies blessedness with intellectual love. The implication to virtue
+-- still needs the connection between this activity and adequate understanding.
 theorem p5blessed {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive)
     (blessed : Prop) (identity : blessed ↔ p.intellectual)
     (throughThird : p.intellectual → p.third) (active : p.third → a.adequate) :
@@ -1305,7 +1338,7 @@ theorem p5control {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive
   obtain ⟨iffThird, virtue⟩ := p5blessed p a blessed identity throughThird active
   exact fun b => ⟨virtue b, capacity (insight (iffThird.mp b))⟩
 
--- Entailment and direction of explanation are different relations.
+-- Vp42. To exclude the reverse explanation, this test assumes strict grounds.
 theorem p5direction {D : Type} (grounds : D → D → Prop)
     (compose : ∀ x y z, grounds x y → grounds y z → grounds x z)
     (strict : ∀ x, ¬ grounds x x) (joy insight restraint : D)

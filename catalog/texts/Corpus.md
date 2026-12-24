@@ -22,6 +22,10 @@
 
 Kant · Critique of Pure Reason · [A115–117, section III and the note at A117](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
 
+At A115–117 Kant asks how sensibility, imagination and apperception cooperate in one experience. The note at A117 relates scattered empirical consciousness to one original consciousness. The common subject in this calculation is supplied at that point. The formula starts after the synthesis that makes such belonging possible.
+
+[Further reading and proofs](../../corpus/READINGS.md#c01)
+
 **Formal logic**
 
 ```text
@@ -46,6 +50,10 @@ s)) ⟶ (∀(r : R) (e : E) (s : S) . canEnter(r, e) ⟶ belongs(e, s) ⟶ canOw
 
 Kant · Critique of Pure Reason · [A177–178/B220, the principle of the analogies](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
 
+Kant brings the apprehensions under rules that determine how appearances stand to one another in time. The Analogies take up persistence, succession and simultaneity. The numerical tag used here belongs to our illustration. Losing a tag cannot by itself explain the need for any particular rule.
+
+[Further reading and proofs](../../corpus/READINGS.md#c02)
+
 **Formal logic**
 
 ```text
@@ -66,6 +74,10 @@ PhilosophyLean.KantCritiques.KrV.APath1781.Together PhilosophyLean.KantCritiques
 **Existence judgments grounded in actual perception**
 
 Kant · Critique of Pure Reason · [A219–226/B266–273, the postulates of empirical thought](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
+
+The second postulate connects actuality with the material conditions of experience. Perception of an effect can give access to something that is not immediately perceived. Closing a domain under given laws represents the reach of the inference after those laws have been specified.
+
+[Further reading and proofs](../../corpus/READINGS.md#c03)
 
 **Formal logic**
 
@@ -95,6 +107,10 @@ reached(start, edge, y)) ∧ (∀(q : X → Prop) . (∀(x : X) . start(x) ⟶ q
 
 Kant · Critique of Pure Reason · [A225–226/B272–273, prior to perception and prior to experience](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
 
+The attraction of iron filings makes Kant’s point about the timing of the judgment. We judge the magnetic matter to exist before perceiving it directly because we already have a perception linked to it by an empirical law. Remove that link and the indirect warrant goes with it.
+
+[Further reading and proofs](../../corpus/READINGS.md#c04)
+
 **Formal logic**
 
 ```text
@@ -119,6 +135,10 @@ reached(perceived(p), edge, x))
 
 Kant · Critique of Pure Reason · [A503/B531, the example of smell](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
 
+At A503/B531 Kant changes the scope of the negation. A body with no smell can defeat both positive descriptions. The denial of the first description still holds of it. This prepares the distinction between contradictory and dialectically opposed judgments.
+
+[Further reading and proofs](../../corpus/READINGS.md#c05)
+
 **Formal logic**
 
 ```text
@@ -136,6 +156,10 @@ Kant · Critique of Pure Reason · [A503/B531, the example of smell](<https://ka
 **What finitude and infinity both presuppose**
 
 Kant · Critique of Pure Reason · [A504–506/B532–534, the magnitude of the world](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
+
+In applying the example to the world Kant asks what entitled us to treat the series of appearances as an independently given whole. An indefinite continuation of the regress supplies no completed magnitude. The model isolates the presupposition shared by the two determinations.
+
+[Further reading and proofs](../../corpus/READINGS.md#c06)
 
 **Formal logic**
 
@@ -155,6 +179,10 @@ whole ∧ ¬split) ⟶ (¬infinite ∧ ¬finite ↔ ¬whole)
 **Freedom as the ground of being of the moral law**
 
 Kant · Critique of Practical Reason · [Preface, pp. 4–5 n. See also §5, pp. 51–52.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
+
+Kant calls freedom the ground of the being of the moral law at AA 5:4 n. The later problem at AA 5:28–29 starts conditionally from the form of legislation. Varying a desire is our test of dependence. It presupposes that the law applies across the situations being compared.
+
+[Further reading and proofs](../../corpus/READINGS.md#c07)
 
 **Formal logic**
 
@@ -176,6 +204,10 @@ Kant · Critique of Practical Reason · [Preface, pp. 4–5 n. See also §5, pp.
 **The moral law as the ground of our knowledge of freedom**
 
 Kant · Critique of Practical Reason · [Preface, pp. 4–5 and note. See §6 n., pp. 52–54, and §7 n., p. 56.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
+
+The note at AA 5:4 gives the converse order for cognition. Under threat the witness judges himself capable of refusing because he recognises a duty. The two interpretations considered below compare theoretical evidence. The speaker’s own judgment is treated separately in threatenedWitness.
+
+[Further reading and proofs](../../corpus/READINGS.md#c08)
 
 **Formal logic**
 
@@ -204,6 +236,10 @@ allowed(w) ∧ Free(c(w))) ∧ ¬Warrant(c, allowed) ∧ Warrant(c, WithLaw(c, a
 
 Kant · Critique of Practical Reason · [Comparison for the note on p. 5. See also pp. 9–10.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
 
+Kant restricts what theoretical cognition can establish about freedom. We hold a record of antecedents fixed as a test of that restriction. The formal construction leaves the assignment of legislative authority free, so it cannot establish the practical reality of freedom.
+
+[Further reading and proofs](../../corpus/READINGS.md#c09)
+
 **Formal logic**
 
 ```text
@@ -227,6 +263,10 @@ let c := fun b => PhilosophyLean.KantCritiques.KpV.Preface.casesOfWill b False;
 **The demand for assent and the demonstrability of beauty**
 
 Kant · Critique of the Power of Judgment · [§§55–57, pp. 228–234, especially pp. 231–234](<https://www.deutschestextarchiv.de/kant_urtheilskraft_1790>)
+
+The antinomy arises because a judgment of taste solicits agreement even though a proof cannot compel assent. The difference between contesting a judgment and settling it by proof motivates the two uses of concept in §57.
+
+[Further reading and proofs](../../corpus/READINGS.md#c10)
 
 **Formal logic**
 
@@ -256,6 +296,10 @@ determinate(g) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g) ∧ ¬determin
 **From an undetermined ground to an indeterminable one**
 
 Kant · Critique of the Power of Judgment · [§57, pp. 232–234, why an obscure concept of perfection will not suffice](<https://www.deutschestextarchiv.de/kant_urtheilskraft_1790>)
+
+Kant considers whether an obscure concept of perfection could ground taste. Such a concept would still be determinable in principle. The proposed route to clarification below spells out a consequence required of that rival account.
+
+[Further reading and proofs](../../corpus/READINGS.md#c11)
 
 **Formal logic**
 
@@ -288,6 +332,10 @@ grounds(g) ⟶ clarifies(g, w) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g
 
 Kant · Critique of the Power of Judgment · [§57, pp. 233–236, resolving the conflict and identifying its ground](<https://www.deutschestextarchiv.de/kant_urtheilskraft_1790>)
 
+Kant can dissolve the contradiction by allowing an indeterminate ground. His suggestion of a supersensible substrate has a further interpretive role. A consistency argument on its own does not select the referent of that suggestion.
+
+[Further reading and proofs](../../corpus/READINGS.md#c12)
+
 **Formal logic**
 
 ```text
@@ -310,6 +358,10 @@ g))
 
 Hegel · Phenomenology of Spirit · [IV.A, GW 9, 109–114](<https://hegel.idealismedition.com/text.html?work=gw-9>)
 
+Each consciousness sees the other acting as it acts and does what it demands of the other. Restricting a relation to its symmetric part preserves directed acts. The recognition of the other as recognising still requires an account of what each sees.
+
+[Further reading and proofs](../../corpus/READINGS.md#c13)
+
 **Formal logic**
 
 ```text
@@ -329,6 +381,10 @@ d(a, b) ⟶ d(b, a)) ⟶ (∀(a, b : A) . d(a, b) ⟶ Mutual(r, a, b))
 **The roles in one-sided recognition**
 
 Hegel · Phenomenology of Spirit · [IV.A, GW 9, 110–114](<https://hegel.idealismedition.com/text.html?work=gw-9>)
+
+At GW 9, 112–114 the positions come apart. What the lord requires from the other and what he does himself are different. Removing the order of the names erases who meets a demand in this particular representation.
+
+[Further reading and proofs](../../corpus/READINGS.md#c14)
 
 **Formal logic**
 
@@ -353,6 +409,10 @@ Hegel · Phenomenology of Spirit · [IV.A, GW 9, 110–114](<https://hegel.ideal
 
 Hegel · Phenomenology of Spirit · [IV.A, GW 9, 112](<https://hegel.idealismedition.com/text.html?work=gw-9>)
 
+Each risks life to demonstrate independence from it. Death removes the living consciousness from which acknowledgment was sought. Requiring a surviving participant on both sides expresses why the test defeats its own purpose.
+
+[Further reading and proofs](../../corpus/READINGS.md#c15)
+
 **Formal logic**
 
 ```text
@@ -372,6 +432,10 @@ Hegel · Phenomenology of Spirit · [IV.A, GW 9, 112](<https://hegel.idealismedi
 **When one return entails all three**
 
 Hegel · Encyclopedia of the Philosophical Sciences · [§§574–577, the three middle terms](<https://hegel.idealismedition.com/text.html?work=gw-20>)
+
+Hegel presents the syllogisms successively. What serves as middle changes from nature to spirit to the self-knowing idea. Cycling labels only recovers all three presentations when a rule connecting the distinct mediations has been supplied.
+
+[Further reading and proofs](../../corpus/READINGS.md#c16)
 
 **Formal logic**
 
@@ -395,6 +459,10 @@ Returns(f, g, h) ∧ Onto(f) ∧ Onto(g)
 
 Hegel · Encyclopedia of the Philosophical Sciences · [§§15, 189, 574–577, testing the circle](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
+In §15 each part is itself a whole, developing further and breaking its own limits. A return to the first term can miss that development. The finite circuit tests a reading of return as traversal.
+
+[Further reading and proofs](../../corpus/READINGS.md#c17)
+
 **Formal logic**
 
 ```text
@@ -412,6 +480,10 @@ Hegel · Encyclopedia of the Philosophical Sciences · [§§15, 189, 574–577, 
 **What pointwise return requires of each transition**
 
 Hegel · Encyclopedia of the Philosophical Sciences · [§§15, 574–577, conditions on the content of the system](<https://hegel.idealismedition.com/text.html?work=gw-20>)
+
+The final syllogism makes the idea itself the middle. A test for preserving individual determinations depends on a prior account of which determinations the development must preserve. No criterion for that selection comes from a cycle of names.
+
+[Further reading and proofs](../../corpus/READINGS.md#c18)
 
 **Formal logic**
 
@@ -437,6 +509,10 @@ g(y) ⟶ x = y)) ∧ Onto(h) ∧ (∀(x, y : C) . h(x) = h(y) ⟶ x = y)
 
 Hegel · Elements of the Philosophy of Right · [§245, first printing, p. 233](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf>)
 
+In §245 providing more work would increase the quantity of goods in a society already facing overproduction and insufficient consumption. The calculation assumes how much extra demand accompanies that production. The chapter on civil society supplies no constant rate.
+
+[Further reading and proofs](../../corpus/READINGS.md#c19)
+
 **Formal logic**
 
 ```text
@@ -456,6 +532,10 @@ Hegel · Elements of the Philosophy of Right · [§245, first printing, p. 233](
 **How far transfers and work can cover a shortfall**
 
 Hegel · Elements of the Philosophy of Right · [§245, first printing, pp. 232–233](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf>)
+
+Maintenance without work would deprive beneficiaries of the mediation of their subsistence by work and its accompanying sense of independence. Counting transfers can assess material provision while leaving this objection intact.
+
+[Further reading and proofs](../../corpus/READINGS.md#c20)
 
 **Formal logic**
 
@@ -481,6 +561,10 @@ absorbed ≤ cap)
 
 Hegel · Elements of the Philosophy of Right · [§245 and remark, first printing, p. 233](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf>)
 
+The two expedients in §245 respond to the difficulty within civil society. The following paragraphs turn to markets outside it. Keeping demand fixed for a calculation restricts the scope of the proposed remedy.
+
+[Further reading and proofs](../../corpus/READINGS.md#c21)
+
 **Formal logic**
 
 ```text
@@ -505,6 +589,10 @@ demand, gap, 0, 0, earned))
 
 Hegel · Science of Logic · [GW 11, 33, 36–38, the argument from the absolute beginning](<https://hegel.idealismedition.com/text.html?work=gw-11>)
 
+The demand for an immediate beginning excludes determinations that presuppose mediation. The two familiar forms of difference are one account of how mediation could enter. An open family of modes lets the proof display exactly where coverage is needed.
+
+[Further reading and proofs](../../corpus/READINGS.md#c22)
+
 **Formal logic**
 
 ```text
@@ -523,6 +611,10 @@ Hegel · Science of Logic · [GW 11, 33, 36–38, the argument from the absolute
 **How pure being and pure nothing agree in content**
 
 Hegel · Science of Logic · [GW 11, 33, 43–45, from the absolute beginning to sameness of content](<https://hegel.idealismedition.com/text.html?work=gw-11>)
+
+The descriptions of pure being and pure nothing each withhold determinate content. Agreement on the recorded marks follows. The names still occupy different places in the exposition.
+
+[Further reading and proofs](../../corpus/READINGS.md#c23)
 
 **Formal logic**
 
@@ -546,6 +638,10 @@ EmptyContent(nothing) ⟶ SameContent(being, nothing) ∧ ¬Difference(nothing, 
 
 Hegel · Science of Logic · [GW 11, 44–45, sameness of content and transition](<https://hegel.idealismedition.com/text.html?work=gw-11>)
 
+At GW 11, 44–45 Hegel speaks of each having already passed into the other. He subsequently rejects taking the terms as independently subsisting. The two freely selected relations below measure how little our bare list of marks says about this movement. The later test concerns a rule required to respect those marks.
+
+[Further reading and proofs](../../corpus/READINGS.md#c24)
+
 **Formal logic**
 
 ```text
@@ -566,6 +662,10 @@ Prop) . BothWays(r) ∧ ¬BothWays(s))
 **Marks that distinguish zero from one**
 
 Frege · The Foundations of Arithmetic · [§88, pp. 100–101, especially p. 100 n. ** (Gutenberg n. 103). Compare §§74–78](<https://www.gutenberg.org/ebooks/48312>)
+
+Frege questions the idea that an analytic judgment merely extracts a mark from a subject concept. His geometrical comparison concerns the boundaries drawn by definitions. The footnote also covers disjunction. The test with zero and one uses earlier definitions to illustrate that argument.
+
+[Further reading and proofs](../../corpus/READINGS.md#c25)
 
 **Formal logic**
 
@@ -588,6 +688,10 @@ zero(C)) ↔ test(i, one(C))) ⟶ ¬(∃(m : Marks(I)) . ∀(x : A) . satisfies(
 **Two functions with the same range can differ in continuity**
 
 Frege · The Foundations of Arithmetic · [§88, p. 100. Modern neighbourhood model of the continuity example](<https://www.gutenberg.org/ebooks/48312>)
+
+Frege names continuity as a case in which the determinations work together. This pair of functions is our example of how assigning the same range can fail to capture the way inputs and outputs covary.
+
+[Further reading and proofs](../../corpus/READINGS.md#c26)
 
 **Formal logic**
 
@@ -614,6 +718,10 @@ disc, π₁, ⟨false, false⟩) ∧ ¬atPoint(near, disc, π₂, ⟨false, fals
 
 Frege · The Foundations of Arithmetic · [§§88–90, pp. 100–103. Modern composition test](<https://www.gutenberg.org/ebooks/48312>)
 
+The point of §88 is that several definitions can jointly yield a consequence one cannot read off a list of marks. We use the dependence of one neighbourhood choice on another to illustrate this. Frege gives no neighbourhood proof of composition in §§88–90.
+
+[Further reading and proofs](../../corpus/READINGS.md#c27)
+
 **Formal logic**
 
 ```text
@@ -638,6 +746,10 @@ g, f(x)) ⟶ atPoint(U, W, λ(a : X) . g(f(a)), x)
 
 Frege · The Foundations of Arithmetic · [§§88, 90, pp. 100–103. Inverse images in the modern reconstruction](<https://www.gutenberg.org/ebooks/48312>)
 
+In our reconstruction of the example in §88 the order of the quantifiers matters. Replacing a neighbourhood contained in an inverse image with the whole inverse image uses upward closure. This is a requirement of the chosen mathematical language.
+
+[Further reading and proofs](../../corpus/READINGS.md#c28)
+
 **Formal logic**
 
 ```text
@@ -660,6 +772,10 @@ X) . (∀(s, t : X → Prop) . U(x, s) ⟶ (∀(a : X) . s(a) ⟶ t(a)) ⟶ U(x,
 
 Frege · The Foundations of Arithmetic · [§90, pp. 102–103. Modern test of an omitted closure condition](<https://www.gutenberg.org/ebooks/48312>)
 
+The singleton family tests our abbreviation in case 28. It deliberately lacks upward closure. At §90 Frege is assessing the work still required to show that arithmetic is analytic. The example below concerns only our modern rendering of continuity.
+
+[Further reading and proofs](../../corpus/READINGS.md#c29)
+
 **Formal logic**
 
 ```text
@@ -680,6 +796,10 @@ disc(false, t) ⟶ U(false, λ(a : 𝔹) . t(id(a))))
 **Four connectives expressed through incompatibility**
 
 Russell · Introduction to Mathematical Philosophy · [Chapter XIV, p. 147, incompatibility](<https://www.gutenberg.org/ebooks/41654>)
+
+Russell chooses incompatibility as one possible primitive after describing truth functions. Reusing one argument gives negation, which in turn makes the other definitions available. He also mentions joint falsehood as an alternative primitive.
+
+[Further reading and proofs](../../corpus/READINGS.md#c30)
 
 **Formal logic**
 
@@ -709,6 +829,10 @@ incompatible(q, q)) ↔ p ∨ q) ∧ (incompatible(p, incompatible(q, q)) ↔ p 
 
 Russell · Introduction to Mathematical Philosophy · [Chapter XIV, p. 148, principle (4)](<https://www.gutenberg.org/ebooks/41654>)
 
+A written disjunction puts its arguments in an order. Russell needs an explicit permutation to put a conditional in the order required by a later detachment. The fourth principle supplies that permutation inside the expression.
+
+[Further reading and proofs](../../corpus/READINGS.md#c31)
+
 **Formal logic**
 
 ```text
@@ -726,6 +850,10 @@ Russell · Introduction to Mathematical Philosophy · [Chapter XIV, p. 148, prin
 **How the fifth principle preserves a common disjunct**
 
 Russell · Introduction to Mathematical Philosophy · [Chapter XIV, p. 149, principle (5)](<https://www.gutenberg.org/ebooks/41654>)
+
+The fifth principle permits one disjunct to be held fixed while an implication changes the other. Substituting the negation of the first antecedent prepares the conditional used as a premise on page 149.
+
+[Further reading and proofs](../../corpus/READINGS.md#c32)
 
 **Formal logic**
 
@@ -747,6 +875,10 @@ Russell · Introduction to Mathematical Philosophy · [Chapter XIV, p. 149, prin
 
 Russell · Introduction to Mathematical Philosophy · [Chapter XIV, pp. 149–150](<https://www.gutenberg.org/ebooks/41654>)
 
+Russell gives this proof to explain two uses of a principle of deduction. The instance of the fifth supplies a substantive premise. The instance of the fourth supplies the implication by which that premise is used.
+
+[Further reading and proofs](../../corpus/READINGS.md#c33)
+
 **Formal logic**
 
 ```text
@@ -767,6 +899,10 @@ Russell · Introduction to Mathematical Philosophy · [Chapter XIV, pp. 149–15
 
 Russell · Introduction to Mathematical Philosophy · [Compare chapter XIV, pp. 149–150](<https://www.gutenberg.org/ebooks/41654>)
 
+Our shorter proof starts with the two implications available separately. Russell is deriving a single nested implication from his stock of principles. Changing the available premises changes what the example teaches about detachment.
+
+[Further reading and proofs](../../corpus/READINGS.md#c34)
+
 **Formal logic**
 
 ```text
@@ -786,6 +922,10 @@ Russell · Introduction to Mathematical Philosophy · [Compare chapter XIV, pp. 
 
 Wittgenstein · Tractatus Logico-Philosophicus · [4.01–4.0141, German PDF 110–111, English PDF 41–42](<https://www.gutenberg.org/ebooks/5740>)
 
+At 4.013–4.0141 the visible differences among signs prompt a question about their shared logical structure. Wittgenstein explains the internal similarity by a general rule of projection. The function here tests one condition on a rule for reading signs.
+
+[Further reading and proofs](../../corpus/READINGS.md#c35)
+
 **Formal logic**
 
 ```text
@@ -804,6 +944,10 @@ e(t) ⟶ m(s) = m(t))
 **Recovering a score from a record and a record from a score**
 
 Wittgenstein · Tractatus Logico-Philosophicus · [4.0141, the record, the symphony and the score](<https://www.gutenberg.org/ebooks/5740>)
+
+The musician reads a symphony from a score and a symphony can be derived from the groove. Applying the rule of projection gives notation again. We add a stronger question about retaining every distinction of the two inscriptions under translation.
+
+[Further reading and proofs](../../corpus/READINGS.md#c36)
 
 **Formal logic**
 
@@ -830,6 +974,10 @@ score(y))))
 
 Wittgenstein · Tractatus Logico-Philosophicus · [4.0141–4.016, the meaning of recovery](<https://www.gutenberg.org/ebooks/5740>)
 
+The definite article in the German expression for deriving the score again leaves a choice of relevant differences. A transcriber can produce a playable score. Determining which manuscript was used at the recording session requires evidence of its provenance.
+
+[Further reading and proofs](../../corpus/READINGS.md#c37)
+
 **Formal logic**
 
 ```text
@@ -851,6 +999,10 @@ PhilosophyLean.TractatusProjection.recoverable disc Prod.fst ∧
 
 Wittgenstein · Tractatus Logico-Philosophicus · [5–5.122](<https://www.gutenberg.org/ebooks/5740>)
 
+At 5.12 the truth grounds of the premise lie among those of its consequence. At 5.122 the sense of the consequence is contained in that of the premise. Complementing the sets illustrates how these directions can coexist under one interpretation of sense.
+
+[Further reading and proofs](../../corpus/READINGS.md#c38)
+
 **Formal logic**
 
 ```text
@@ -869,6 +1021,10 @@ Wittgenstein · Tractatus Logico-Philosophicus · [5–5.122](<https://www.guten
 **When a single bipolar proposition can assert both claims**
 
 Wittgenstein · Tractatus Logico-Philosophicus · [5.11–5.1241, English PDF 58–59, German PDF 127–128](<https://www.gutenberg.org/ebooks/5740>)
+
+The conjunction at 5.1241 illustrates how a single proposition can affirm both propositions. The qualification concerning sense motivates checking that the proposed conjunction can be true and can be false.
+
+[Further reading and proofs](../../corpus/READINGS.md#c39)
 
 **Formal logic**
 
@@ -895,6 +1051,10 @@ Ground(q, w)))
 
 Carnap · The Logical Structure of the World · [§181, printed p. 257, the apples](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf>)
 
+Carnap asks how arithmetic can enter a domain both parties initially recognise through empirical examples. A conflict with the three reports makes the arithmetical statement relevant. The criterion admits a question to the field of knowledge before its truth has been decided.
+
+[Further reading and proofs](../../corpus/READINGS.md#c40)
+
 **Formal logic**
 
 ```text
@@ -912,6 +1072,10 @@ PhilosophyLean.Aufbau.Boundary.Reports 3 2 4 ∧ ¬∃ x y z, PhilosophyLean.Auf
 **When two lists of apples give a total of four**
 
 Carnap · The Logical Structure of the World · [§181, printed p. 257, the apples](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf>)
+
+We vary the convention used to count the apples. Counting one apple in both stocks changes which reports conflict. This is a qualification of our use of the example. Carnap uses the original count to illustrate negative dependence.
+
+[Further reading and proofs](../../corpus/READINGS.md#c41)
 
 **Formal logic**
 
@@ -931,6 +1095,10 @@ Carnap · The Logical Structure of the World · [§181, printed p. 257, the appl
 **The smallest domain generated by shared experience**
 
 Carnap · The Logical Structure of the World · [§181, printed pp. 256–258](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf>)
+
+Carnap proposes extending a shared starting field by both confirmation and contradiction, then repeating the procedure. Taking the least closed field spells out this iteration. A sentence can belong to it even when its negation is true.
+
+[Further reading and proofs](../../corpus/READINGS.md#c42)
 
 **Formal logic**
 
@@ -955,6 +1123,10 @@ C(p)) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ C(p))
 
 Carnap · The Logical Structure of the World · [§181, printed pp. 256–257, revelation](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf>)
 
+At §181 faith in a report can occasion further inquiry. To assess it one has to identify the claim that can be formulated and examined. An attitude of faith can remain an object of psychological study independently of that claim.
+
+[Further reading and proofs](../../corpus/READINGS.md#c43)
+
 **Formal logic**
 
 ```text
@@ -973,6 +1145,10 @@ InField(seed, R, p)
 **Two conditions for excluding mystical intuition**
 
 Carnap · The Logical Structure of the World · [§§181–183, printed pp. 256–260, especially pp. 257–258](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf>)
+
+Carnap asks whether an inexpressible intuition can answer a scientific question. He also expressly leaves its value in life open. The isolated class in the proof represents a stronger assumption about every route of dependence through expressible contents.
+
+[Further reading and proofs](../../corpus/READINGS.md#c44)
 
 **Formal logic**
 
@@ -995,6 +1171,10 @@ I(q))) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ ¬I(p))
 **A change of taste and the truth of an earlier assertion**
 
 MacFarlane · Assessment Sensitivity: Relative Truth and Its Applications · [§1.4, pp. 21–23](<https://www.johnmacfarlane.net/reltruth.pdf>)
+
+MacFarlane keeps the flavour at the time of tasting fixed and allows the speaker’s tastes to change. A later retraction addresses the earlier assertion. This explains why the taste parameter at assessment cannot be replaced by the food’s present flavour. The fish sticks example is on pp. 13–14. Holding the flavour constant makes the change in the speaker’s assessment explicit.
+
+[Further reading and proofs](../../corpus/READINGS.md#c45)
 
 **Formal logic**
 
@@ -1019,6 +1199,10 @@ tracksAssertion(p, likes) ⟶ tracksRetraction(p, likes) ⟶ ¬fixedExtension(p)
 **Three accounts of truth and retraction**
 
 MacFarlane · Assessment Sensitivity: Relative Truth and Its Applications · [§1.4, pp. 21–23](<https://www.johnmacfarlane.net/reltruth.pdf>)
+
+The five desiderata in §1.4 include disagreement, the expression of an attitude and generality. The calculation compares specific assignments of an extension for assertion and retraction. Success on those two tests does not settle the other three.
+
+[Further reading and proofs](../../corpus/READINGS.md#c46)
 
 **Formal logic**
 
@@ -1052,6 +1236,10 @@ likes(u)) ∧ (∀(u, v, a : C) . ¬(assessed(likes, u, a) ∧ ¬assessed(likes,
 
 MacFarlane · Assessment Sensitivity: Relative Truth and Its Applications · [§1.4, pp. 21–23](<https://www.johnmacfarlane.net/reltruth.pdf>)
 
+At the time of use the two taste parameters can coincide. We extend the resulting agreement through a fragment of the language. To see the reason for introducing assessment, return to the same assertion after the speaker’s tastes have changed.
+
+[Further reading and proofs](../../corpus/READINGS.md#c47)
+
 **Formal logic**
 
 ```text
@@ -1074,6 +1262,10 @@ u)
 **Extending the range of accessible linguistic histories**
 
 Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Chapter 7, pp. 243–244, 264 n. 39 and 269](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
+
+Brandom treats the relevant respects of functional similarity as a parameter of dot quotation. The displayed token illustrates a role governed by norms. We enlarge the range of languages to see whether a proposed specification of that role survives the change.
+
+[Further reading and proofs](../../corpus/READINGS.md#c48)
 
 **Formal logic**
 
@@ -1099,6 +1291,10 @@ actual, w), role, s, cat) ⟶ (distributed(virtualAt(B, actual, w), role, s, cat
 **Classification under every extension**
 
 Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Chapter 7, pp. 243–244 and 269, read alongside chapter 5](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
+
+The challenge on page 269 concerns a world without discursive beings. Quantifying over histories in which an expression occurs is one interpretation of the modal force of the reply. A universal conditional can hold in an empty history without explaining its truth there.
+
+[Further reading and proofs](../../corpus/READINGS.md#c49)
 
 **Formal logic**
 
@@ -1126,6 +1322,10 @@ cat(t)))
 **A criterion of shared role that reaches too far**
 
 Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Ch. 7, pp. 236–241 and 243–244, author’s first proofs](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
+
+The early objections ask how the paraphrase travels between languages and how it can hold without actual speakers. On page 243 Brandom returns to the role of the illustrating expression. The example below tests a proposed respect of similarity that ignores a relevant difference in use.
+
+[Further reading and proofs](../../corpus/READINGS.md#c50)
 
 **Formal logic**
 
@@ -1157,6 +1357,10 @@ distributed(virtualAt(B, actual, none), id, true, λ(t : 𝔹) . t = true)
 
 Velleman · Foundations for Moral Relativism · [Chapter 2, printed pp. 18–21, reconstructing a disposition](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
 
+Velleman follows a player from a need to be intelligible to others to conduct suited to the avatar and eventually to traits the player avows. His analogy is someone growing into a suit. We ask an additional evidential question about dating the change from reports.
+
+[Further reading and proofs](../../corpus/READINGS.md#c51)
+
 **Formal logic**
 
 ```text
@@ -1179,6 +1383,10 @@ developed(e)) ↔ (∀(n : ℕ) . obs(n))
 **Two histories of shyness from the first observation**
 
 Velleman · Foundations for Moral Relativism · [II, printed pp. 20–21, read with pp. 11 and 15](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
+
+On page 21 the first-person avowal bears on whose thoughts and feelings animate a fictional body. The time at which shyness arose is our further question. The model stipulates that later reports track the trait reliably.
+
+[Further reading and proofs](../../corpus/READINGS.md#c52)
 
 **Formal logic**
 
@@ -1203,6 +1411,10 @@ developed(d) ∧ ¬developed(e)
 
 Velleman · Foundations for Moral Relativism · [Chapter 2, printed p. 21, completing the evidence](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
 
+The endpoint test adds a persistence assumption to our account of observation. It can identify a change during an interval under that assumption. Explaining why living through an avatar might bring about the change requires the earlier argument about intelligibility.
+
+[Further reading and proofs](../../corpus/READINGS.md#c53)
+
 **Formal logic**
 
 ```text
@@ -1223,6 +1435,10 @@ Velleman · Foundations for Moral Relativism · [Chapter 2, printed p. 21, compl
 **From three miles to five in two extrapolations**
 
 Weatherson · Knowledge: A Human Interest Story · [§9.6, printed pp. 235–237](<https://www.openbookpublishers.com/books/10.11647/obp.0425>)
+
+In §9.6 the same observations are available twice. The second step treats a four-mile conclusion as though it supplied evidence to four miles. The intended final conclusion concerns the fifth mile, labelled B in the example.
+
+[Further reading and proofs](../../corpus/READINGS.md#c54)
 
 **Formal logic**
 
@@ -1248,6 +1464,10 @@ suggests(m, max(d + m, d), (d + m) + m) ∧ ¬suggests(m, max(d, d), (d + m) + m
 
 Weatherson · Knowledge: A Human Interest Story · [§9.6, the limit of the margin model](<https://www.openbookpublishers.com/books/10.11647/obp.0425>)
 
+The fixed allowance is an idealisation of a short inductive step in a space of similarities. We vary this allowance to locate the failure of Cut in that model. Weatherson needs the possibility of a gap between short and long steps.
+
+[Further reading and proofs](../../corpus/READINGS.md#c55)
+
 **Formal logic**
 
 ```text
@@ -1265,6 +1485,10 @@ Weatherson · Knowledge: A Human Interest Story · [§9.6, the limit of the marg
 **Inferred knowledge as fresh evidence**
 
 Weatherson · Knowledge: A Human Interest Story · [§§9.6–9.7, printed pp. 237–239](<https://www.openbookpublishers.com/books/10.11647/obp.0425>)
+
+Weatherson questions whether everything known can do the work of evidence. In §9.7 the example of a forgotten ground complicates equating basic knowledge with knowledge never acquired by inference. This proof addresses the reuse of one freshly inferred conclusion. In Bird’s case the inquirer remembers B after forgetting A, then learns C. Limiting the grounds for B to A and B yields a stronger result than leaving the possible grounds open.
+
+[Further reading and proofs](../../corpus/READINGS.md#c56)
 
 **Formal logic**
 

@@ -28,7 +28,7 @@ Roundtrip.Leibniz.localReasons,
 Roundtrip.Leibniz.seriesAndNecessity,"Classical.choice, Quot.sound, propext"
 Roundtrip.Hume.noInvariantSource,
 Roundtrip.Hume.passionAndJudgment,
-Roundtrip.Hume.freeOught,
+Roundtrip.Hume.traceOught,"Classical.choice, Quot.sound, propext"
 Roundtrip.Hume.oneMissingShade,"Classical.choice, Quot.sound, propext"
 Roundtrip.Hume.finitePast,
 Roundtrip.Hume.twoDefinitions,
@@ -64,7 +64,7 @@ Roundtrip.Husserl.treeAndSense,
 Roundtrip.Husserl.currentPhase,
 Roundtrip.Husserl.retentionAndEvent,
 Roundtrip.Husserl.truthAndConsistency,
-Roundtrip.Husserl.restrictedBivalence,propext
+Roundtrip.Husserl.restrictedBivalence,
 Roundtrip.Husserl.rigorAndMethod,
 Roundtrip.Husserl.blackbird,
 Roundtrip.Husserl.tableRevisited,

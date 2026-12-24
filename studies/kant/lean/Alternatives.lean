@@ -150,17 +150,17 @@ end KantTree.Alternatives
 
 namespace KantTree.Alternatives
 open KantActivity KantActivity.Rebuild Root Cuts
--- 有原 21 項、第三類比的條件式及這次的三項事實，依然不能省去跨域保持。
+-- 有原 21 項、第三類比的條件式及這次的四項個案前提，依然不能省去跨域保持。
 theorem genuineSeparation :
     All21 (v true true true) () ∧ ((d true).together () → (d true).reciprocal ()) ∧
-    (v true true true).expObj () () ∧ (v true true true).reflect () () ∧
-    (v true true true).moralAim () () ∧
+    (v true true true).expObj () () ∧ (v true true true).lawReflection () () ∧
+    (v true true true).finalAim () () ∧ (v true true true).concernsRealization () () () ∧
     ¬ SharedPass separated (v true true true) () id sepB sepR (sub true true) () () () :=
-  ⟨allDoNotRecoverJoint.2.1,fun _ => rfl,trivial,trivial,trivial,
+  ⟨allDoNotRecoverJoint.2.1,fun _ => rfl,trivial,⟨trivial,trivial⟩,trivial,trivial,
     fun ⟨g,c,_⟩ => separateOK.2.2.2 ⟨g,c⟩⟩
 theorem sharedWitness :
     SharedPass (w true true true) (v true true true) () id (own true true true)
       (method true true true) (sub true true) () () () :=
   (oneTree (w := w true true true) whenAll (background true true true)).2.2
-     () () () trivial trivial trivial
+     () () () trivial ⟨trivial,trivial⟩ trivial trivial
 end KantTree.Alternatives

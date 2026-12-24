@@ -128,7 +128,7 @@ def v (t p r : Bool) : Model D where
   independent := fun _ => True
   judgmentFn := fun _ _ _ => t = true
   lawful := fun _ => True
-  moralAim := fun _ _ => True
+  finalAim := fun _ _ => True
   naturalEnd := fun _ _ => True
   needFit := fun _ _ => p = true
   neededForSynthesis := fun _ _ => True
@@ -151,7 +151,12 @@ def v (t p r : Bool) : Model D where
   rationalOther := fun _ _ => True
   realize := fun _ _ => p = true
   reciprocal := fun _ _ => True
+  empiricalSeries := fun _ _ => True
+  guidingThread := fun _ _ => r = true
   reflect := fun _ _ => True
+  particularLaws := fun _ _ => True
+  concernsRealization := fun _ _ _ => True
+  correctSubsumption := fun _ _ => True
   resistWrong := fun _ _ => True
   respectEnd := fun _ _ => p = true
   rightful := fun _ _ => True
@@ -219,8 +224,8 @@ theorem background (t p r : Bool) :
     m2 := fun _ h => h
     limit := fun _ _ => trivial
     openTo := fun _ _ h => h
-    same := fun _ _ r' p' => ⟨p',r'⟩
-    link := fun _ _ _ h => h }
+    same := fun _ _ _ r' p' => ⟨p',r'⟩
+    link := fun _ _ _ _ h => h }
   entry := by
     constructor <;> simp [A1,T1,T2,T3,T4,T5,A3,R1,P0,P1,P2,L1,L2,L3,L4,L5,J3,J4,J5,J6,I1,I2,S1,S2,K1,K2,v]
   more := {
@@ -262,7 +267,7 @@ def Pattern (v : Model D) (t p r : Bool) : Prop :=
   (Q21 v () ↔ (p = true))
 
 theorem exactPattern (t p r : Bool) : Pattern (v t p r) t p r := by
-  simp [Pattern, v, D, Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21]
+  simp [Pattern, v, D, Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Model.lawReflection]
   exact ⟨fun ⟨_,h⟩ => h,fun h => ⟨Activity.Three.a,h⟩⟩
 def emptyInterpretation : Model D where
   adequateCause := fun _ => False
@@ -303,7 +308,7 @@ def emptyInterpretation : Model D where
   independent := fun _ => False
   judgmentFn := fun _ _ _ => False
   lawful := fun _ => False
-  moralAim := fun _ _ => True
+  finalAim := fun _ _ => True
   naturalEnd := fun _ _ => False
   needFit := fun _ _ => False
   neededForSynthesis := fun _ _ => True
@@ -326,7 +331,12 @@ def emptyInterpretation : Model D where
   rationalOther := fun _ _ => True
   realize := fun _ _ => False
   reciprocal := fun _ _ => False
+  empiricalSeries := fun _ _ => True
+  guidingThread := fun _ _ => False
   reflect := fun _ _ => True
+  particularLaws := fun _ _ => True
+  concernsRealization := fun _ _ _ => True
+  correctSubsumption := fun _ _ => True
   resistWrong := fun _ _ => True
   respectEnd := fun _ _ => False
   rightful := fun _ _ => False
@@ -369,7 +379,7 @@ def None21 (m : Model D) :=
   ¬ Q21 m ()
 theorem rootAlone : Law (act true true true) ∧ None21 emptyInterpretation := by
   refine ⟨whenAll,?_⟩
-  simp [None21, emptyInterpretation, D, Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21]
+  simp [None21, emptyInterpretation, D, Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Model.lawReflection]
 
 theorem threeRuns (t p r : Bool) :
     (TRun (w t p r) ↔ t = true) ∧ (PRun (w t p r) ↔ p = true) ∧
@@ -394,7 +404,7 @@ theorem threeRuns (t p r : Bool) :
         rcases hi with h|h <;> subst i <;> rfl
     · constructor
       · intro h
-        exact reflection h (background t p r).r () trivial
+        exact reflection h (background t p r).r () ⟨trivial,trivial⟩
       · intro hr
         subst r
         intro l i hi
@@ -406,7 +416,7 @@ theorem sixBits (t p r : Bool) :
   constructor
   · intro h
     have ans := tree (w := w t p r) h (background t p r)
-    exact ⟨ans.2.1.2.1 () trivial,ans.2.2.1.1.1,ans.2.2.2.1 () trivial⟩
+    exact ⟨ans.2.1.2.1 () trivial,ans.2.2.1.1.1,ans.2.2.2.1 () ⟨trivial,trivial⟩⟩
   · rintro ⟨rfl,rfl,rfl⟩
     exact whenAll
 end KantTree.Cuts

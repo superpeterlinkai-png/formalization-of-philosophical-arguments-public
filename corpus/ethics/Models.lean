@@ -95,6 +95,38 @@ theorem excessDependence :
   · change 2 ≠ (3 : Nat)
     decide
 
+-- Ideas 1 and 2 agree with objects 3 and 4. Referring an idea to God
+-- preserves its code in this interpretation. Only idea 1 is labelled true.
+def agreementAlone : Language Nat Unit := { point with
+  term0 := fun t => match t with | .Ideas => 5 | .Things => 6 | _ => 0
+  term1 := fun t x => match t with
+    | .ObjectOf => x + 2
+    | .OrderAndConnection => 7
+    | _ => x
+  prop1 := fun p x _ => match p with
+    | .Idea | .IdeaInGod => x = 1 ∨ x = 2
+    | .TrueIdea => x = 1
+    | _ => False
+  prop2 := fun p x y _ => match p with
+    | .AgreesWith => (x = 1 ∨ x = 2) ∧ y = x + 2
+    | _ => False }
+
+-- @IIp32 countermodel | What the one-way reading of Ia6 allows
+-- Keep IIp7 and the agreement attributed to its corollary, and test
+-- whether agreement suffices for truth on the encoded reading of Ia6.
+theorem agreementWithoutConverse :
+    Ia6 agreementAlone () ∧ IIp7 agreementAlone () ∧
+    (∀ i, agreementAlone.prop1 .Idea i () →
+      agreementAlone.prop1 .IdeaInGod (agreementAlone.term1 .AsReferredToGod i) ()) ∧
+    (∀ i, agreementAlone.prop1 .IdeaInGod i () →
+      agreementAlone.prop2 .AgreesWith i (agreementAlone.term1 .ObjectOf i) ()) ∧
+    (∃ i, agreementAlone.prop1 .IdeaInGod i () ∧ agreementAlone.prop1 .TrueIdea i ()) ∧
+    ¬IIp32 agreementAlone () := by
+  refine ⟨fun _ h => ⟨Or.inl h,rfl⟩, rfl, fun _ h => h, fun _ h => ⟨h,rfl⟩,
+    ⟨1,Or.inl rfl,rfl⟩,?_⟩
+  intro allTrue
+  exact (by decide : (2 : Nat) ≠ 1) (allTrue 2 (Or.inr rfl))
+
 -- 0 is a mind, 1 its body, 2 a remainder, and 3 a point after the
 -- body has ceased to endure. The parameter changes only the recall claim.
 def memory (recall : Prop) : Language Nat Unit := { point with

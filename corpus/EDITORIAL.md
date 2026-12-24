@@ -6,7 +6,7 @@ The English manuscript *What a Record Leaves Open* develops a comparison of thre
 
 *Philosophical Arguments in Three Forms* retains the numbering of the earlier English collection of 56 worked examples. The continuous exposition replaces the earlier teaching layout. Reference numbers identify the corresponding formulas. All 56 elaborated theorem types appear in the register, with shortened names inside the types. The full names and the original source lines are given separately. For the exact definitions and proof terms consult the Lean modules.
 
-The project preserves the original base proof files, including multilingual comments and older references to working editions. These comments sometimes describe the source set used during reconstruction. The texts themselves are not included. The supplement supplies bibliographic entry points. Its edited locators take precedence over the older line-based references for the 56 cases.
+The base edition retains the original theorem statements, proof terms and line numbers. Revised comments and [passage notes](READINGS.md) point to the interpretive premises in individual proofs. The [Kant](KANT.md), [Hegel](HEGEL.md) and [language](LANGUAGE.md) notes give the locations covered by the new readings. These comments sometimes describe the source set used during reconstruction. The texts themselves are not included. The supplement supplies bibliographic entry points. Its edited locators take precedence over the older line-based references for the 56 cases.
 
 ## Substantive editorial changes
 

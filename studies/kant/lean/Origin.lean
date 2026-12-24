@@ -96,7 +96,7 @@ theorem contextFrom (g : G) (h : Reading C first rest m s k d b a z)
 theorem fromOriginal (g : G) (step : Uplus C) (h : Reading C first rest m s k d b a z) :
     All21 m s ∧ (∀ x, d.together x → d.reciprocal x) ∧
     ∃ u, Law u ∧ Realizes C u ∧
-      ∀ x l e, m.expObj s x → m.reflect s l → m.moralAim s e →
+      ∀ x l e, m.expObj s x → m.lawReflection s l → m.finalAim s e → m.concernsRealization s l e →
         SharedPass ⟨g,u,first,rest⟩ m s k b a z x l e := by
   obtain ⟨u,law,rep⟩ := (realization C).mp step
   obtain ⟨q,third,joint⟩ := oneTree (w := ⟨g,u,first,rest⟩) law (contextFrom g h u rep)
@@ -133,12 +133,12 @@ theorem localCover {c : G → I → Prop} {L : List I} (p : Local c L)
     · exact cov j v
 
 theorem localPassage {w : System D G} (h : Context w m s k d b a z)
-    (x : D.Content) (l : D.Inquiry) (e : D.End) (ex : m.expObj s x) (re : m.reflect s l)
-    (aim : m.moralAim s e)
+    (x : D.Content) (l : D.Inquiry) (e : D.End) (ex : m.expObj s x) (re : m.lawReflection s l)
+    (aim : m.finalAim s e) (rel : m.concernsRealization s l e)
     (p : Local (fun g i => Fixed w.act i g) (panel w x l)) :
     SharedPass w m s k b a z x l e := by
   obtain ⟨y,hy,_⟩ := localCover p _ (fun _ hi => hi) w.initial
-  exact growToPassage h x l e ex re aim y hy
+  exact growToPassage h x l e ex re aim rel y hy
 
 -- 有限清單內原則的邏輯負擔。若沒有指定程序，局部接續與同時滿足等價。
 theorem localIff (c : G → I → Prop) (L : List I) (g : G) :

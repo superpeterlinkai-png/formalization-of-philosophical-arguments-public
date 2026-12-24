@@ -2,9 +2,9 @@ import PhilosophyLean.FregeRussell
 
 /-!
 《算术基础》(1884) 和《数学哲学导论》(1920, 第二版) 的论证重建。
-定位按本项目德文 EPUB 的节号及英文 EPUB 的章名和章内例证。前者略去的证明
-在下文补写。两部书共享一一对应，却须区别两个论域：概念所辖的对象 A，以及
-数量的取值 B。§77 起让零本身落在概念下时须有 B = A。罗素第 II 章的类的类
+依德文节号和英文各章的例证定位。补写的推导和后加的例子详见各节。
+§§55–57 追问如何从数词所在的语句中认出作为对象的数。下文先区分所计对象 A 与
+数值 B。§77 把零本身放在概念下时，这里取 B = A。罗素第 II 章的类的类
 可由谓词给出，取 B = (A → Prop) → Prop。两个设定何时支持“还有后继”见下。
 -/
 
@@ -294,8 +294,8 @@ theorem oneIff (a : A) (F : A → Prop) :
       h.2 (unique x b h.1 hb),rfl⟩ (C.singletonStep a)
 end Counting
 
-/-- §§22–23、46. 同一批对象可取“全体”为一个单位，或取各单件为单位。
-两种分组恰好覆盖同一批对象；有两件不同对象时，两种分组的数不同。 -/
+/-- §§22–23、46。弗雷格对同一景象说“一丛树”和“五棵树”，借此指出所用概念发生更换。
+这里分别数全域和各单件构成的类，只检验覆盖相同与分组的数不同可以并存。 -/
 theorem sameAggregate {a b : A} (ne : a ≠ b) :
     ∃ U V : (A → Prop) → Prop,
       (∀ x, (∃ F, U F ∧ F x) ↔ ∃ F, V F ∧ F x) ∧ numberExtension U ≠ numberExtension V := by
@@ -476,7 +476,7 @@ open PhilosophyLean.Frege PhilosophyLean.Frege.Book PhilosophyLean.Russell
 universe u v w
 variable {A : Type u} {B : Type v} {D : Type w}
 
-/- I. 皮亚诺的三个原始概念与五条命题。先作结构解释，保留论域内的非数对象。 -/
+/- I，页 6–8。哪些进列符合五条命题？拿数去数手指、眼睛和鼻子时还要解释它们的用法。 -/
 structure Arithmetic (A : Type u) where
   numbers : A → Prop
   first : A
@@ -510,7 +510,7 @@ def progression (k d : Nat) (hd : 0 < d) : Arithmetic Nat where
     | succ i ih =>
       rw [Nat.mul_succ,← Nat.add_assoc]
       exact step _ ⟨i,rfl⟩ ih
-
+-- 首项可直接比较。0 在第一进列的数域之外。比较共同数 100 的后继见 RevisitLanguage.commonNumber。
 theorem alternativeInterpretations :
     (progression 100 1 (by decide)).first ≠ (progression 0 2 (by decide)).first ∧
     (progression 100 1 (by decide)).succ 0 ≠ (progression 0 2 (by decide)).succ 0 :=
@@ -1074,7 +1074,7 @@ theorem noUniversalMembership (member : A → A → Prop) :
   obtain ⟨y,h⟩ := comp P
   exact ⟨y,funext fun x => propext (h x)⟩
 
-/- XIV. 用不相容联结词表示四种真值函数。 -/
+/- XIV，页 147。罗素选择不相容作一种原始联结词，也提到联合为假。此处只展开前者。 -/
 def incompatible (p q : Prop) := ¬ (p ∧ q)
 
 theorem incompatibilityBasis (p q : Prop) :
@@ -1095,7 +1095,7 @@ theorem liftImplication {p q : Prop} (r : Prop) (h : implies p q) :
   by_cases t : r ∨ p
   · exact Or.inr (t.elim Or.inl (fun a => Or.inr (detachment a h)))
   · exact Or.inl t
-
+-- 页 149–150 的推导见 Conclusion.ordered_chain。这里把两项蕴涵各自作为已知前提。
 theorem implicationChain {p q r : Prop} (pq : implies p q) (qr : implies q r) :
     implies p r := detachment pq (liftImplication (¬ p) qr)
 
@@ -1118,7 +1118,7 @@ theorem emptyMiddle : ∃ M F G : Bool → Prop, AllAre M F ∧ AllAre M G ∧ �
   ⟨fun _ => False,fun x => x = true,fun x => x = false,fun _ => Or.inl id,
     fun _ => Or.inl id,by rintro ⟨x,rfl,h⟩; cases h⟩
 
-/- XVI. 描述句的存在、唯一与述谓从 II 的单元素类判据及既有三条件定理重建。 -/
+/- XVI–XVII，页 175–180。这里借单元类的数重写描述句。罗素在 XVII 说明如何避开用“一”定义单元类的循环。 -/
 theorem descriptionByNumber (F G : A → Prop) (a : A) :
     descriptionHolds F G ↔
     numberExtension F = numberExtension (fun x => x = a) ∧ AllAre F G := by
@@ -1131,12 +1131,12 @@ theorem descriptionByNumber (F G : A → Prop) (a : A) :
     exact (Classical.em (F x)).elim (fun f => Or.inr (p x f)) Or.inl
   · rintro ⟨e,g⟩
     exact ⟨(h.mp e).1,(h.mp e).2,fun x fx => detachment fx (g x)⟩
-
+-- XVI，页 178。先否定整句时无王足以使否定为真。把否定移进述谓仍要求有且只有一位王。
 theorem kingScope {F : A → Prop} (vacant : ∀ x, ¬ F x) (bald : A → Prop) :
     (¬ descriptionHolds F bald) ∧ ¬ descriptionHolds F (fun x => ¬ bald x) :=
   ⟨emptyDescription vacant _,emptyDescription vacant _⟩
 
-/-- 有唯一实例时，外否定和内否定才可按这个条件互换。 -/
+/-- 有唯一实例足以交换否定的辖域。对所有述谓要求可交换的逆向见 RevisitLanguage.scopeForEveryPredicate。 -/
 theorem scopeAtUnique {F : A → Prop} (ex : ∃ a, ∀ x, F x ↔ x = a) (P : A → Prop) :
     (¬ descriptionHolds F P) ↔ descriptionHolds F (fun x => ¬ P x) := by
   obtain ⟨a,ha⟩ := ex
@@ -3076,8 +3076,8 @@ theorem exchangeMembers (C : Counting A B) {a b : A} (d : a ≠ b) :
   ⟨fun x => x = a,fun x => x = b,⟨rfl,d⟩,⟨rfl,d.symm⟩,
     C.nextUnique (C.singletonStep a) (C.singletonStep b)⟩
 
-/-- §47，原页60–61。从“凡鲸皆为哺乳动物”在给定个体上使用的推理形式。
-在所有上位概念中都能推出该个体属于它们，正好等价于已有下位概念的实例前提。 -/
+/-- §47。弗雷格指出从“凡鲸皆为哺乳动物”转到眼前这只动物还须知道它是鲸。
+把结论推广到任意上位概念，才能用鲸概念本身作代入项，得到这里的逆推。 -/
 theorem subsumptionTest (whale : A → Prop) (a : A) :
     (∀ mammal : A → Prop, (∀ x, whale x → mammal x) → mammal a) ↔ whale a :=
   ⟨fun h => h whale (fun _ => id),fun ha _ incl => incl a ha⟩
@@ -3787,8 +3787,8 @@ theorem duplicateValues (A : Type u) :
     rfl,fun _ _ => Iff.rfl,fun _ => False,(0,false),(0,true),fun _ => id,
     fun _ => id,by decide⟩
 
-/-- §§55–57 回读 §§76–83。只有给定同域计数和后文的后继定理以后，
-才能把这里的逐句递推逐一换成同一域里的对象等式。 -/
+/-- §§55–57 回读 §§76–83。这里借用后文的后继定理和同域计数，
+把逐句递推换成对象等式。这些输入超出 §55 的尝试。 -/
 theorem saysIffCount (C : Counting A A) (n : Nat) (F : A → Prop) :
     says n F ↔ C.count F = (ObjectModel.fromFrege C).term n := by
   induction n generalizing F with
@@ -3927,8 +3927,8 @@ theorem replaceEverywhere {R : A → A → Prop} {d : A → B} (h : presents R d
   · intro all
     exact (h x y).mpr ((all (.eq (.inl (some x)) (.inl none))).mp rfl)
 
-/-- §66，原页77–78。对任一满足条件的平行关系，固定普通专名所指。
-两种方向解释同意所有非混合句，却只有第一种使此名指向某条线的方向。 -/
+/-- §66，原页77–78。仅凭两条线平行的判准，怎样处理“英国等于地轴的方向”？
+此例改变名字是否落在方向值域内。保持值域不变的检验见 RevisitLanguage.directionWithoutIdentification。 -/
 theorem england {R : A → A → Prop} (ok : conditions R) (axis : A) :
     ∃ (d e : A → ((A → Prop) × Bool)) (name : Unit → ((A → Prop) × Bool)),
       presents R d ∧ presents R e ∧
@@ -3943,8 +3943,8 @@ theorem england {R : A → A → Prop} (ok : conditions R) (axis : A) :
   exact ⟨code true,code false,fun _ => code true axis,h _,h _,
     internalAgreement (h _) (h _) _,rfl,fun _ e => Bool.false_ne_true (congrArg Prod.snd e)⟩
 
-/-- §§56、62、66 同域恺撒问题。保留所有普通专名以及它们彼此的等式。
-数与数的等式也全保留。逐句检验覆盖任意嵌套的条件句。 -/
+/-- §56 问恺撒是否为数。以下借 §§62、66 的重认问题，把 §56 的尝试加强为同域计数。
+保留普通专名的解释、数与数的等式及其条件句，只改变混合等式的真值。 -/
 theorem caesarSentences (C : Counting A A) (name : N → A) (c : N) (F : A → Prop) :
     ∃ D E : Counting A A,
       (∀ p, internal p → (truth D.count name p ↔ truth E.count name p)) ∧
@@ -3973,8 +3973,8 @@ open PhilosophyLean.Russell.Book
 universe u v
 variable {A : Type u} {B : Type v}
 
-/-- §68 注88。允许不同的概念记号给出同一个一阶外延，只取给定
-记号族 I 检验等数。若有两个等数类都无代表，检验就无法区分它们。 -/
+/-- §68 注88讨论同外延的概念可能有别。以下另设一族记号 I，限制用来比较等数的概念。
+若有两个等数类都无代表，检验就无法区分它们。 -/
 def tested {I : Type v} (read : I → A → Prop) (F : A → Prop) :=
   fun i => numberExtension F (read i)
 
@@ -4046,9 +4046,9 @@ theorem noCounterinstance (F G : A → Prop) (R : A → A → Prop) :
       l x ⟨f,fun y g xy => no ⟨y,g,xy⟩⟩,fun y g => Classical.byContradiction fun no =>
       r y ⟨g,fun x f xy => no ⟨x,f,xy⟩⟩⟩
 
-/-- §72。全域关系限制到两个子类型。反向以空白补足域外，
-即只保留两端满足概念的有序对。所得是存在关系的等价，不是说
-一个既给关系的全域唯一性可以从限制后的唯一性反推。 -/
+/-- §72。全域关系可以限制到两个子类型。反向把子类型之外的配对全部删空。
+因此两种存在断言等价。若坚持使用原来给定的同一个关系，
+限制后的唯一性仍容许域外分叉，见 RevisitLanguage.restrictOneRelation。 -/
 theorem unrestricted (F G : A → Prop) :
     Equinumerous F G ↔ ∃ R, covers F G R ∧ uniqueBoth R := by
   constructor
@@ -11943,8 +11943,8 @@ theorem richerTest :
     obtain ⟨s,u,v⟩ := h (fun b => b = false) rfl
     exact (Ne.symm Bool.false_ne_true) (v _ (u (false,true) rfl))
 
-/-- §90 的证明要求应用到这个例子。邻域复合无需特别律，但要把
-“逆像自身是邻域”换回去，须说明邻域对扩张封闭。 -/
+/-- §90 要求检清算术证明的每一步。以下检验本项目的邻域简写。
+输入邻域对扩张封闭足以让“逆像包含一个邻域”推出“逆像本身是邻域”。 -/
 theorem inverseImage (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop)
     (f : X → Y) (x : X)
     (up : ∀ s t, U x s → (∀ a, s a → t a) → U x t) :
@@ -12064,16 +12064,16 @@ theorem nicod_step (p q r : Bool) (h : bar p (bar r q) = true) (hp : p = true) :
 theorem common_argument :
     ∃ F G : Bool → Prop, (∃ x, F x) ∧ (∃ x, G x) ∧ ¬ ∃ x, F x ∧ G x := by
   exact ⟨fun x => x = true,fun x => x = false,⟨_,rfl⟩,⟨_,rfl⟩,by rintro ⟨_,rfl,e⟩; cases e⟩
-
+-- XVI，页 167–168。“我遇到一个人”没有指明 Jones。这里给出可以遇到别人的一种情形。
 theorem encounter :
     ∃ (human met : Bool → Prop) (jones : Bool),
       human jones ∧ (∃ x, human x ∧ met x) ∧ ¬ met jones :=
   ⟨fun _ => True,fun x => x = true,false,trivial,⟨true,trivial,rfl⟩,by decide⟩
-
+-- 页 174–176。把描述代入同一式时，须有且仅有一人满足该描述。
 theorem self_description (F : A → Prop) :
     descriptionHolds F (fun x => x = x) ↔ ∃ a, ∀ x, F x ↔ x = a :=
   ⟨fun ⟨a,h,_⟩ => ⟨a,h⟩,fun ⟨a,h⟩ => ⟨a,h,rfl⟩⟩
-
+-- 页 177。此处 P 恒真。线索能排除某人而仍未锁定作案者的情形见 RevisitLanguage.informativeClue。
 theorem clues :
     ∃ (who : Bool → Bool → Prop) (P : Bool → Prop),
     (∀ w, descriptionHolds (who w) P) ∧ ¬ ∃ c, ∀ w, who w c := by

@@ -4,9 +4,9 @@ import PhilosophyLean.Carnap
 /-!
 # 从图像到真值运算，从相似性记忆到科学陈述
 
-前半沿《逻辑哲学论》命题号，后半沿《世界的逻辑构造》1928 年版节号。
-以下是分层解释模型。原著中经验条件及拟议中的定义以参数或前提出现。
-例如，前半的独立性来自采用所有二值赋值，后半的时间方向来自对 Er 的限制。
+各节按《逻辑哲学论》命题号或《世界的逻辑构造》1928 年版节号定位。
+下文交替处理两书。各段注释注明所取的解释和附加的检验。另见 LANGUAGE.md。
+例如，基本命题的独立性来自允许全部赋值。Er 的方向取自回忆比较的先后。
 -/
 
 namespace PhilosophyLean.Tractatus
@@ -27,7 +27,7 @@ theorem varyOne [DecidableEq A] (w : A → Bool) (a : A) :
   · intro x h
     simp [setAt, h]
 
-/-- 1.12、2.05。相同的全部肯定事实决定了每一项的肯定或否定。 -/
+/-- 1.12、2.05。先固定全部可能事态的范围 A，肯定事实才确定逐项真值。 -/
 theorem factsDetermine {w u : A → Bool} (h : ∀ a, w a = true ↔ u a = true) :
     ∀ a, w a = u a := by
   intro a
@@ -35,8 +35,8 @@ theorem factsDetermine {w u : A → Bool} (h : ∀ a, w a = true ↔ u a = true)
   cases hw : w a <;> cases hu : u a <;> simp_all
 
 
-/-- 2.0211–2.0212 的条件式。若一个记号能否有意义，恰随另一偶然命题的真值变化，
-它就不能在真、假两种情形中都作为可比较的图像。关键的前件尚待论证。 -/
+/-- 2.0211–2.0212 问若无实体还能否作出世界的图像。此处假定意义随另一命题的真值而定，
+且有一次该命题为假。只推出有些赋值下无意义。由无实体到这种依赖的一步仍待说明。 -/
 theorem dependentSenseFails (meaningful : (A → Bool) → Prop) (condition : Formula A)
     (depends : ∀ w, meaningful w ↔ Ground condition w)
     (contingent : ∃ w, ¬ Ground condition w) : ¬ ∀ w, meaningful w := by
@@ -143,7 +143,7 @@ theorem conjunctionContent (p q : Formula A) (w : A → Bool) :
   simp only [eval]
   cases eval w p <;> cases eval w q <;> decide
 
-/-- 5.134。以只在 b 上为假的赋值给出反例。 -/
+/-- 5.134。基本命题的独立性已写进赋值域。这里只用一行赋值检验其推论。 -/
 theorem distinctAtoms [DecidableEq A] {a b : A} (h : a ≠ b) :
     ¬ Consequence [.atom a] (.atom b) := by
   intro c
@@ -342,7 +342,7 @@ theorem meshExact (cell : A → B) (representative : B → A)
     exact (h x).symm.trans ((congrArg paint e).trans (h y))
   · exact fun h => ⟨fun b => ink (representative b), fun x => h _ _ (inside (cell x))⟩
 
-/-- 6.36311。任意多的过去日出与明日不升相容。 -/
+/-- 6.36311。日出被视为假设。这里让各日独立赋值，展示任意有限段过去记录与次日不升相容。 -/
 theorem noInduction (tomorrow : Nat) :
     ∃ w : Nat → Bool, (∀ t, t < tomorrow → Ground (.atom t) w) ∧
       ¬ Ground (.atom tomorrow) w := by
@@ -362,7 +362,7 @@ theorem invariantNotBipolar (p : Formula A) (fixed : ∀ u v, eval u p = eval v 
   rintro ⟨⟨u, hu⟩, ⟨v, hv⟩⟩
   exact hv ((fixed v u).trans hu)
 
-/-- 6.5、6.51。二择问句的肯定或否定答复。 -/
+/-- 6.5–6.51 从疑问追至可表达的回答。这里预先给定二择问和完整赋值，所得只是逐行的二值性。 -/
 theorem yesOrNo (p : Formula A) (w : A → Bool) :
     Ground p w ∨ Ground (.neg p) w := by
   unfold Ground
@@ -388,8 +388,8 @@ open PhilosophyLean.Wittgenstein
 variable {W A B C D E F : Type}
 
 /-! ## I §§1–9。对象的还原与构造规则
-
-W 可以取为自由变量的赋值。各层的原子各有自己的非逻辑词汇。
+§2 先说语句的变换。§35 改问每个命题函数能否找到等外延的译式。
+这里 W 可含自由变元赋值。逐式有译式与给出通用的构造规则分别见 ReducibleTo 与 Constitution。
 在此片段内，把整类命题函数逐一回译；§35 所要求的等外延在每个赋值上核查。
 -/
 
@@ -548,8 +548,8 @@ theorem fieldOfList (pairs : List (A × A)) (x : A) :
 
 /-! ## IV A §§106–122。以相似性记忆 Er 为基础
 
-以下 E 取为关系域，即 §109 的 erl。故对角线只加在域内。
-L1 的非对称性是经验条件，L2、L3 的证明无须使用它。
+§78 从有方向的回忆比较出发，保留构造时间次序的依据。§110 为 Er 关系项补上对角。
+读作 §109 的 erl 时 E 须取 Experience Er。任取 E 的 Ae 会把额外对象也加在对角上。
 -/
 
 abbrev Experience (Er : Rel A) := {x : A // Field Er x}
@@ -592,8 +592,8 @@ theorem pullCircle {R : Rel A} {S : Rel B} (i : RelationIso R S)
   have e := (i.edge_iff x _).mp (hall _ k)
   rwa [i.rightInverse] at e
 
-/-- §112，第二份 PDF 第 44 页，书页 153。公式用 >，两处文字用 mindestens。
-保留二种读法；n 为交集基数，d 为候选类基数。 -/
+/-- §112，书页 153。公式用 >，两处文字用 mindestens。前者是严格过半，后者包括一半。
+下面比较交叉相乘的不等式。解释为交集占比时须 d > 0，见 RevisitLanguage.occupiedQuality。 -/
 inductive Threshold where
   | formula
   | prose
@@ -628,7 +628,7 @@ theorem proseImpliesFormula {c : Census E} {R : Rel E} {K : ClassOf E}
   ⟨fun L l m => h.intact L l (Nat.le_of_lt m), h.separate⟩
 
 /-- 对非全域类，第二条件给出包住它的圈。全域类没有类外点，不能如此取圈。
-下文 q 的 covered 字段明确保留 §81 所说的“相似圈的子类”这一前提。 -/
+下文另加 present 与 covered 来对应 §81 的构造场景。§112 两个条件单列在 QualityTest。 -/
 theorem coverOfOutsider {m : Threshold} {c : Census E} {R : Rel E}
     {K : ClassOf E} (h : QualityTest m c R K) (outside : ∃ x, ¬ K x) :
     ∃ L, Circle R L ∧ Included K L := by
@@ -1067,8 +1067,8 @@ theorem extraThesisIndependent (data : Vocabulary W A) (w : W) :
 
 /-! ## V E §§179–183。有限资料上的可判定问题
 
-为 §180 给出一个可运行的有限量化片段。量词对全域清单求值；
-基本关系是否成立可查、已完成逐层翻译，都是证明使用的条件。
+§180 在严格逻辑意义下明确以断定一句或其否定为问题。书页 254–255 另列技术距离、
+逐层回译、基本关系原则上可知和体验有限等条件。此处把已可查表的有限片段写成程序。
 -/
 
 inductive Query (A E : Type) where
@@ -1123,8 +1123,8 @@ theorem decideAfterReduction {high : Vocabulary W A} {mid : Vocabulary W B}
     answers cs.rows (base w) (lowerQuery (composeRules a b).rule q) = true ↔ holds (high w) q :=
   (finiteAnswer cs _ _).trans (queryPreserved (composeRules a b) w q)
 
-/-- §183 引《逻辑哲学论》6.5、6.52。若生活处境是否已克服能在全部基础资料
-相同的两种情形间变化，上面的问答程序也无法判别它。这里只检验这个条件。 -/
+/-- §183 以亲人离世的震动说明应付生活处境的任务，并引《逻辑哲学论》6.5、6.52。
+这里只证相同数据给出相同的答复。定理没有表示当事人怎样克服震动。 -/
 theorem sameAnswers {data : Vocabulary W A} {u v : W}
     (same : ∀ a, data u a = data v a) (cs : Census E) (q : Query A E) :
     answers cs.rows (data u) q = answers cs.rows (data v) q := by
@@ -4475,8 +4475,8 @@ theorem finiteHorizon (p : Formula Nat) :
   exact ⟨n,fun m ge => ⟨h _ _ (fun t ht => decide_eq_true (Nat.lt_of_lt_of_le ht ge)),
     fun _ ht => decide_eq_false (Nat.not_lt.mpr ht)⟩⟩
 
-/-! 6.5–6.522（英 PDF 91–92，德 163）。真答复的存在不等于已有证据
-足以判定哪一答复为真。所用问题限于可判真假的问句。 -/
+/-! 6.5–6.522。以下另问当前证据是否已足够决定一句或其否定。
+6.51 所说怀疑、问题和可表达答复的关系另见 RevisitLanguage.doubtNeedsExpression。 -/
 def Settled (evidence : (A → Bool) → Prop) (p : Formula A) :=
   (∀ w, evidence w → Ground p w) ∨ (∀ w, evidence w → Ground (.neg p) w)
 
@@ -4529,8 +4529,8 @@ theorem answerCriterion {S : Type} [DecidableEq A] (seed : A)
     · intro yes
       exact decide_eq_true ⟨s,rfl,yes⟩
 
--- 加一位外部标记。问完全部事实问题后仍可改变标记。
--- 标记是否代表一个“人生问题”在这个例子中并无保证。
+-- 另加一位外部标记，使事实相同而标记可以不同。这个例子检验语言的表达范围。
+-- 6.52–6.521 还说不再剩下问题，生活问题的解决见于它的消失。一个额外的真假题无法表示这一步。
 theorem remainingIssue (w : A → Bool) :
     let facts := fun s : (A → Bool) × Bool => s.1
     (∀ p, eval (facts (w,false)) p = eval (facts (w,true)) p) ∧
@@ -8999,8 +8999,8 @@ theorem notationForTables [DecidableEq A] (seed : A) (as : List A)
   obtain ⟨ok,_,agree⟩ := translate (readN t)
   exact ⟨_,ok,fun w => (agree w).trans (h w)⟩
 
--- 3.42。扩大坐标域后，原句及其真值组合对新增坐标一无所问。
--- 因而只凭它们的真假不变，不能倒推出预定的坐标域已列尽一切可能性。
+-- 3.42 说命题已给出整个逻辑空间，否定、逻辑和与逻辑积无须再添坐标。
+-- 以下主动扩大坐标域，问旧式子的真值是否能检出这项改变。
 theorem extraCoordinate (w : A → Bool) :
     ∃ u v : Option A → Bool, u none ≠ v none ∧
     ∀ p : Formula A,
@@ -9029,13 +9029,13 @@ end PhilosophyLean.TractatusAnalysis
 namespace PhilosophyLean.TractatusAnalysis.Projection
 variable {P D S : Type}
 
-/- 4.014–4.0141。P 是演出的可能历程，D 是唱片刻纹，S 是所取
-的乐谱信息。解码只须在实际可生成的刻纹上有规定。 -/
+/- 4.013–4.0141 以投射规则说明谱、乐思、刻纹和声波的内在相似。按规则从刻纹经作品回到谱，
+见 Passages.Projection。这里另问给定 P 中每一场合能否由刻纹 D 唯一确定选定的谱面资料 S。 -/
 def readable (disc : P → D) (score : P → S) :=
   ∃ decode : D → Option S, ∀ p, decode (disc p) = some (score p)
 
-/-- 给出一个在像上选代表的解码器。由此得到的是函数的存在性，
-还没有构造能让音乐家实际执行的算法。 -/
+/-- 同一刻纹给出同一份资料，便可用选择在像上取代表。这只说明某个读法存在。
+沿指定的读盘和记谱规则得到谱的证明见 RevisitLanguage.notationFromRule。 -/
 theorem criterion (disc : P → D) (score : P → S) :
     readable disc score ↔ ∀ p q, disc p = disc q → score p = score q := by
   constructor
@@ -9048,14 +9048,14 @@ theorem criterion (disc : P → D) (score : P → S) :
     have h : ∃ q, disc q = disc p := ⟨p,rfl⟩
     simp only [f,dif_pos h]
     exact congrArg some (agree _ p (Classical.choose_spec h))
-
-/-- 增添或删去可区分的刻纹细节。单向读出不要求反向逐纹复原。 -/
+-- 4.0141 的“再度推出总谱”依靠前述规则。以下另对两个方向都要求逐项复原选定资料。
+/-- 这个附加要求等价于两种记录恰好保留相同的区别。 -/
 theorem twoWays (disc : P → D) (score : P → S) :
     readable disc score ∧ readable score disc ↔
       ∀ p q, disc p = disc q ↔ score p = score q := by
   rw [criterion,criterion]
   exact ⟨fun h p q => ⟨h.1 p q,h.2 p q⟩,fun h => ⟨fun p q => (h p q).mp,fun p q => (h p q).mpr⟩⟩
-
+-- 自拟例。把第二个坐标当作附加装饰，删去它仍可读出第一项。
 theorem ornament : readable (id : Bool × Bool → _) Prod.fst ∧
     ¬ readable (Prod.fst : Bool × Bool → _) id := by
   refine ⟨⟨fun d => some d.1,fun _ => rfl⟩,fun h => ?_⟩
@@ -9069,7 +9069,7 @@ theorem separating {I : Type} (ask : I → S → Bool) :
     (∀ f g : Unit → S, (∀ p i, ask i (f p) = ask i (g p)) → ∀ p, f p = g p) := by
   exact ⟨fun h f g e p => h _ _ (e p), fun h a b e => h (fun _ => a) (fun _ => b) (fun _ => e) ()⟩
 
-/-- 只保留两个音中是否响过高音，两个先后顺序给出相同回答。 -/
+/-- 自拟例。只问两个音中是否响过高音，会把高低和低高记成同一答案。 -/
 theorem orderLost :
     ¬ readable (fun p : Bool × Bool => p.1 || p.2) id := by
   intro h
@@ -9122,8 +9122,8 @@ theorem common_part :
     · cases e
   exact ⟨helper _,helper _,fun h => Bool.noConfusion (h true true false rfl rfl)⟩
 
-/-- §181. A whole set of accepted contents can bear on the conclusion together.
-The relation records dependence, not whether it favours or defeats the result. -/
+/-- §181. The two parties agree which reports are open to inquiry. They need not agree that each is true.
+Several reports can jointly conflict with a claim. See RevisitLanguage.Apples.jointConflict. -/
 inductive InField {A : Type} (seed : A → Prop) (supports : (A → Prop) → A → Prop) : A → Prop where
   | base {p} : seed p → InField seed supports p
   | join {P p} : supports P p → (∀ q, P q → InField seed supports q) → InField seed supports p
@@ -9136,7 +9136,7 @@ theorem minimal {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop}
   induction h with
   | base b => exact init _ b
   | join e _ ih => exact closed _ _ e ih
-
+-- The hypothesis noEntry tests every way of reaching an isolated content, including indirect paths.
 theorem island {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop}
     (I : A → Prop) (apart : ∀ p, seed p → ¬ I p)
     (noEntry : ∀ P p, R P p → I p → ∃ q, P q ∧ I q) :
@@ -9145,7 +9145,7 @@ theorem island {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop}
   intro P p e ih hp
   obtain ⟨q,hq,i⟩ := noEntry P p e hp
   exact ih q hq i
-
+-- §181. A relation to the initial field suffices here. A source such as revelation supplies no such relation by itself.
 theorem contact {A : Type} {seed : A → Prop} {R : (A → Prop) → A → Prop}
     {p : A} (r : R seed p) : InField seed R p :=
   .join r (fun _ h => .base h)
@@ -9157,11 +9157,11 @@ theorem apple_rule : Reports 3 2 4 ∧ ¬ ∃ x y z, Reports x y z ∧ z = x + y
   refine ⟨⟨rfl,rfl,rfl⟩, ?_⟩
   rintro ⟨_,_,_,⟨rfl,rfl,rfl⟩,h⟩
   contradiction
-
+-- An editorial variation allows one apple to occur in both counts.
 theorem shared_apple : Reports 3 2 4 ∧ 4 + (1 : Nat) = 3 + 2 := by
   exact ⟨⟨rfl,rfl,rfl⟩,rfl⟩
 
-/-- §§181–183. Neither truth nor practical success is a rule of admission. -/
+/-- §181. Admission leaves a separately assigned predicate unconstrained. The two assignments below are arbitrary. -/
 theorem field_not_truth {A : Type} {s : A → Prop} {R : (A → Prop) → A → Prop}
     (p : A) (admitted : InField s R p) :
     ∃ f g : A → Prop, InField s R p ∧ f p ∧ ¬ g p :=
@@ -9583,15 +9583,15 @@ theorem parallelUnderCoding {E A B C : Type} (l : E → A) (r : E → B)
 end PhilosophyLean.AufbauProblems
 
 namespace PhilosophyLean.TractatusProjection
-
+-- 4.013–4.0141 的规则见 Passages.Projection。以下从规则转向记录保留哪些区别这一附加问题。
 open PhilosophyLean.Wittgenstein PhilosophyLean.Tractatus
 open PhilosophyLean.TractatusAnalysis PhilosophyLean.TractatusOperations
 
 variable {S A B C I O W : Type}
 
-/-! 4.002–4.0141。a 的两个读法 e a 与 m a。只在确有实例的记号上
-要求能读出内容，不要求给每一种随意拼写赋值。选取代表是重建手段，
-不保证存在音乐家或读者实际可以执行的算法。 -/
+/-! C35。4.013 提到升降号也能表出它们应表的东西。4.0141 随后说明谱和刻纹怎样依规则相通。
+这里给每一场合 s 指定记录 e s 和希望读出的资料 m s。任一读法只在实际记录上须给出结果。
+读法存在还未说明它是否为原先的投射规则，见 RevisitLanguage.recoverableByAnotherRule。 -/
 def recoverable (e : S → A) (m : S → B) :=
   ∃ read : A → Option B, ∀ s, read (e s) = some (m s)
 
@@ -9608,7 +9608,7 @@ theorem usableRule (e : S → A) (m : S → B) :
     simp only [dec,dif_pos p]
     exact congrArg some (h _ _ (Classical.choose_spec p))
 
--- 两个方向都可读回，只要求相同的区别，不要求同一套刻痕或纸面字样。
+-- C36。已假定两种记录各自能读出作品。要求二者逐项互相复原时，只需再比较同一作品内的差别。
 theorem discAndScore (disc : S → A) (score : S → B) (music : S → C)
     (d : recoverable disc music) (s : recoverable score music) :
     (recoverable disc score ∧ recoverable score disc) ↔
@@ -9617,7 +9617,7 @@ theorem discAndScore (disc : S → A) (score : S → B) (music : S → C)
   exact ⟨fun ⟨f,g⟩ x y _ => ⟨f x y,g x y⟩, fun h =>
     ⟨fun x y e => (h x y ((usableRule _ _).mp d x y e)).mp e,
      fun x y e => (h x y ((usableRule _ _).mp s x y e)).mpr e⟩⟩
-
+-- C37。自拟两种写法。第二坐标是另加的原稿标记，按规则重写乐谱的任务仍可完成。
 theorem oneWorkTwoSpellings :
     let disc := fun p : Bool × Bool => p.1
     recoverable disc Prod.fst ∧ recoverable id (Prod.fst : Bool × Bool → Bool) ∧
@@ -9627,9 +9627,9 @@ theorem oneWorkTwoSpellings :
   exact ⟨fun _ _ h => h,fun _ _ h => congrArg Prod.fst h,
     fun h => Bool.false_ne_true (congrArg Prod.snd (h (false,false) (false,true) rfl))⟩
 
-/-! 4.023–4.0311。把世界固定为可比较的同一个索引，再问对全部句子的
-逐世界译值相同能否读回名字。P 表示容许使用的已解释二元句式。
-前节 agreementOnForm 只保留重言式，这里保留每一行。 -/
+/-! 4.023–4.0311 解释命题如何借名字的配置表现事态。以下另问能否由真值反求名称的指派。
+各个世界的索引已固定。P 表示容许使用的已解释二元句式。
+agreementOnForm 比较哪些式子是重言式，这里逐行比较一切式子的真值。 -/
 def sees (w : W → A → Bool) (f g : I → A) :=
   ∀ u p, eval (w u) (recode f p) = eval (w u) (recode g p)
 
@@ -9994,8 +9994,8 @@ theorem infiniteEvidence :
     (fun i hi => by simp [Nat.ne_of_lt (k i hi)])).mpr ⟨n,by simp⟩
   contradiction
 
-/-! §§181–183。约定从共同承认的经验内容出发，经证实或抵触逐次扩展。
-依赖关系本身须由实例给出，不能从有心理因果效果直接读出。 -/
+/-! §181 的共同起点是双方承认属于知识领域的内容，经验报告只是一个选例。
+以下把依赖限于单项之间的链。三条报告合起来才有的抵触见 Boundary.InField 和 RevisitLanguage.Apples。 -/
 def fieldOf (start : A → Prop) (rel : Rel A) (a : A) :=
   start a ∨ ∃ s, start s ∧ Chain rel s a
 
@@ -10023,13 +10023,13 @@ theorem noDirectLink :
     ¬ link 0 2 ∧ fieldOf seed link 2 := by
   intro seed link
   exact ⟨by decide,.inr ⟨0,rfl,.join (y := 1) (.one rfl) (.one rfl)⟩⟩
-
+-- §181 的例子按相加计数。这里另允许两份清单重叠，检验合计为四所需的重叠数。
 theorem apples (shared : Nat) (bound : shared ≤ 2) :
     (3 + 2 = 4 + shared ↔ shared = 1) ∧
     ((3 + 2 : Nat) - shared = 5 ↔ shared = 0) := by omega
 
--- 正确判断某种实践是否有效，不等于该实践已经实行。模型甚至让
--- 是否已采取行动也可以被正确回答。
+-- §183 问对死亡的生物学回答怎样关系到承受丧亲之痛。此处只用行动与条件各一位，
+-- 检验知道某种做法有效能否保证已经实行。原文把能否总是克服生活困难的问题留待讨论。
 theorem answerAndAct (c : Census E) :
     let effective := fun a b : Bool => a && b
     let v := fun a b : Bool => fun i : Bool => if i then b else a

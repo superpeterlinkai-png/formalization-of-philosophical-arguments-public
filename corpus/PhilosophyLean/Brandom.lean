@@ -3005,7 +3005,7 @@ end PhilosophyLean.Brandom.Nominalism
 namespace PhilosophyLean.Brandom.Nominalism.Histories
 variable {W T R : Type}
 
-/- 第七章，244、264、268–271。若把虚拟词型的范围交给可及历史，
+/- 第七章，244、264、268–271。以例词显示表达式在实践中的作用，见 Passages.SellarsReading。以下另设可及历史来规定虚拟词型的范围，
 增添可及历史可能带来新反例。假定语法类别不变会遮住这一步。 -/
 theorem extend (A B : W → W → Prop) (actual : W → T → Prop) (w : W)
     (role : T → R) (s : T) (cat : T → Prop)

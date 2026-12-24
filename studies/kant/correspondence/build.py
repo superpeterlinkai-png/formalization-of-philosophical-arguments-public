@@ -76,7 +76,7 @@ def render():
             "  {d : TimeData D} {z : Substrate D}", ""]
     md = ["# Kant’s arguments in the three Critiques · 康德三大批判的論證", "",
           "[Reading guide · 對讀方法](README.md) · [English preprint](../preprints/kant-unity-en.pdf) · "
-          "[Lean examples](Routes.lean) · [Countermodels](TextTests.lean)", "",
+          "[Lean examples](Routes.lean) · [Scope](Scope.lean) · [Countermodels](TextTests.lean)", "",
           "The short German expressions help locate the passages in the Bonn Kant corpus. "
           "AA numbers give volume, page and, where indicated, printed lines. "
           "The formulas and interpretive notes are reconstructions. Each premise links to its definition. "
@@ -84,6 +84,11 @@ def render():
           "短引供定位。AA 標示學院版卷、頁及所選行號，A、B 為《純粹理性批判》兩版頁碼。"
           "下列公式與兩種語言的說明均屬重構。點前提代號可查定義，點「按表推導」可看只用該列前提的證明。"
           "同一命題的兩條自律論證分列。第三類比在二十一項以外。", "",
+          "R denotes reflection. Laws restricts it to the particular empirical laws of nature. "
+          "These conditions form lawReflection in Lean. Final designates the final end prescribed by freedom. "
+          "Concerns relates an inquiry to the conditions for realizing that end. Correct records correct subsumption in this case.", "",
+          "R 表示反思，Laws 將問題限定於自然的特殊經驗規律，兩者合為 Lean 的 lawReflection。"
+          "Final 表示自由法則所規定的終極目的，Concerns 表示這次探究涉及其實現條件，Correct 表示此例涵攝正確。", "",
           " · ".join(f"[{key}](#{key.lower()})" for key in ids if key.startswith("Q")), ""]
     for (work, sec, q, proof, raw), c in zip(rows, cards):
         key = c["id"]

@@ -16,6 +16,8 @@
 
 Edmund Husserl · Über den Begriff der Zahl · [1887, p. 27 (PDF 29)](<https://freidok.uni-freiburg.de/files/5870/J0WOc0RQw7a-b8b4/Husserl_Ueber_den_Begriff_der_Zahl.pdf#page=29>)
 
+Gathering A through F in reverse changes which item is sensed last and how the earlier items are presented. The logical collection still comprises the same items. An involution on positions represents reversing the sequence. The proof tracks which items occur and leaves the temporal modifications of their presentation undescribed.
+
 > Alle diese Unterschiede hebt die logische Bedeutung auf
 
 *Reconstruction*
@@ -42,6 +44,8 @@ theorem orderAndCollection {I A : Type} (v : I → A) (r : I → I) (j : I)
 **A fresh counterpart at every step**
 
 Edmund Husserl · Philosophie der Arithmetik · [1891, ch. VI, p. 110 (PDF 126)](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=126>)
+
+Husserl requires an equal counterpart at each step, a fresh one each time, with nothing left over. He allows that a small collection can be grasped at a glance. Given a matching that already respects the relevant equality, the formula expresses freshness and exhaustion together as unique correspondence.
 
 > Schritt für Schritt ein neues
 
@@ -70,18 +74,21 @@ theorem freshAndExhaustive {A B : Type} (f : A → B) :
 
 Edmund Husserl · Philosophie der Arithmetik · [1891, Anhang zum ersten Theile, p. 196 (PDF 212)](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=212>)
 
+In discussing Helmholtz, Husserl asks what we mean by saying that there are four apples. The number abstracts from their arrangement. Enumerating the very same four apples in two orders keeps the count fixed while changing which apple occupies fourth place. This example illustrates the abstraction without settling how a cardinal concept originates.
+
 > die Anzahl dieser Aepfel sei vier
 
-*Countermodel*
+*Two enumerations*
 
-Apple two-bit label · each list stores counting order from last to first · last terminal item
+Apple a pair labelling one apple · fourApples and fourReordered lists in counting order · getLast? final element when present
 
 **Formal logic**
 
 ```text
 (∀ a : Apple, a ∈ fourApples ∧ a ∈ fourReordered) ∧ fourApples.length = 4 ∧
-fourReordered.length = 4 ∧ ¬ (∃ last : ℕ → Apple, last(fourApples.length) =
-(false,false) ∧ last(fourReordered.length) = (true,true))
+fourReordered.length = 4 ∧ fourApples.getLast? = some((true,true)) ∧
+fourReordered.getLast? = some((false,false)) ∧ fourApples.getLast? ≠
+fourReordered.getLast?
 ```
 
 [Lean 4 · countAndLast](../../corpus/chapters/Husserl.lean#L45)
@@ -90,8 +97,9 @@ fourReordered.length = 4 ∧ ¬ (∃ last : ℕ → Apple, last(fourApples.lengt
 theorem countAndLast :
     (∀ a : Apple, a ∈ fourApples ∧ a ∈ fourReordered) ∧
     fourApples.length = 4 ∧ fourReordered.length = 4 ∧
-    ¬ ∃ last : Nat → Apple, last fourApples.length = (false,false) ∧
-      last fourReordered.length = (true,true)
+    fourApples.getLast? = some (true,true) ∧
+    fourReordered.getLast? = some (false,false) ∧
+    fourApples.getLast? ≠ fourReordered.getLast?
 ```
 
 ## HUS-004
@@ -99,6 +107,8 @@ theorem countAndLast :
 **Opposed norms and an empty class of exemplars**
 
 Edmund Husserl · Logische Untersuchungen I. Prolegomena zur reinen Logik · [2nd ed., 1913, §14, pp. 41–42 (PDF 63–64)](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=63>)
+
+A good warrior must be brave. Husserl interprets a prohibition by requiring good instances to lack the prohibited property. If both requirements are rendered as universals over good instances, an empty range makes them compatible. The equivalence identifies the existence assumption needed by this reading. It leaves open whether the examples should range over actual or possible instances.
 
 > Daß sich Sollen und Nichtsollen ausschließen
 
@@ -113,7 +123,7 @@ G good under the norm · p candidate characteristic
 p(x)))) ↔ ∃ x, G(x)
 ```
 
-[Lean 4 · opposedNorms](../../corpus/chapters/Husserl.lean#L58)
+[Lean 4 · opposedNorms](../../corpus/chapters/Husserl.lean#L57)
 
 ```lean
 theorem opposedNorms {A : Type} (good : A → Prop) :
@@ -127,11 +137,13 @@ theorem opposedNorms {A : Type} (good : A → Prop) :
 
 Edmund Husserl · Logische Untersuchungen I. Prolegomena zur reinen Logik · [2nd ed., 1913, §36, point 1, p. 117 (PDF 139)](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=139>)
 
+A proposition can be accessible to one species and inaccessible to another. Husserl asks what happens if its truth itself varies with the species. The theorem characterizes when the species index can be dropped from a proposed truth assignment. Actual agreement among those who judge is a separate matter.
+
 > Was wahr ist, ist absolut
 
 *Reconstruction*
 
-T judgment indexed by species · V common truth predicate
+T truth of a proposition indexed by species · V common truth predicate
 
 **Formal logic**
 
@@ -140,7 +152,7 @@ T judgment indexed by species · V common truth predicate
 T(s,p) ↔ T(t,p)
 ```
 
-[Lean 4 · speciesAndTruth](../../corpus/chapters/Husserl.lean#L70)
+[Lean 4 · speciesAndTruth](../../corpus/chapters/Husserl.lean#L69)
 
 ```lean
 theorem speciesAndTruth {S P : Type} (T : S → P → Prop) :
@@ -153,6 +165,8 @@ theorem speciesAndTruth {S P : Type} (T : S → P → Prop) :
 **Meaning and reference in both directions**
 
 Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, I, §12, pp. 47–48 (PDF 58–59)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=58>)
+
+The victor at Jena and the vanquished at Waterloo designate one person under different meanings. The expression referring to a horse keeps its meaning when applied to Bucephalus and to a cart horse. Taking occurrences in context, these two examples obstruct a general function in each direction between meaning and referent.
 
 > Verschiedenes bedeuten, aber dasselbe nennen
 
@@ -168,7 +182,7 @@ m(c) = m(d) ⟶ r(c) ≠ r(d) ⟶ ¬ (∃ f : O → M, ∀ x, m(x) = f(r(x))) �
 x, r(x) = g(m(x)))
 ```
 
-[Lean 4 · meaningAndReference](../../corpus/chapters/Husserl.lean#L81)
+[Lean 4 · meaningAndReference](../../corpus/chapters/Husserl.lean#L80)
 
 ```lean
 theorem meaningAndReference {E M O : Type} (m : E → M) (r : E → O)
@@ -184,11 +198,13 @@ theorem meaningAndReference {E M O : Type} (m : E → M) (r : E → O)
 
 Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, III, §14, Satz 3, pp. 262–263 (PDF 273–274)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=273>)
 
+Suppose a part requires a complement in the larger whole. The independence of the intermediate whole puts that complement inside it. Independence of the part relative to the intermediate whole then puts the complement inside the part. This represents the reasoning in the third proposition as closure under required complements.
+
 > selbständiger Teil eines selbständigen Teils
 
 *Conditional inference*
 
-D need for supplementation · p, g, w nested parts and whole · independent relative independence
+D required complement · p, g, w ranges of parts · independent(D,p,g) inclusion in g and closure under required complements found in g
 
 **Formal logic**
 
@@ -197,7 +213,7 @@ D need for supplementation · p, g, w nested parts and whole · independent rela
 independent(D,g,w) ⟶ independent(D,p,w)
 ```
 
-[Lean 4 · independentPart](../../corpus/chapters/Husserl.lean#L97)
+[Lean 4 · independentPart](../../corpus/chapters/Husserl.lean#L96)
 
 ```lean
 theorem independentPart {A : Type} (D : A → A → Prop) (p g w : A → Prop)
@@ -207,30 +223,37 @@ theorem independentPart {A : Type} (D : A → A → Prop) (p g w : A → Prop)
 
 ## HUS-008
 
-**A change of boundary can change independence**
+**Dependence on enlargement of a whole and a limit on the converse**
 
 Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, III, §14, Satz 4, p. 263 (PDF 274)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=274>)
 
+In the fourth proposition, a complement witnessing dependence remains available in any larger whole. Husserl adds that drawing a narrower boundary can exclude the complement. The general implication tracks enlargement. In the example the part consists of 0, the narrower whole adds 1, and only the larger whole includes the required 2.
+
 > hinsichtlich eines untergeordneten Ganzen
 
-*Countermodel*
+*Implication and counterexample to its converse*
 
 D need for supplementation · p, g, w ranges of parts
 
 **Formal logic**
 
 ```text
-∃ (D : ℕ → ℕ → Prop) (p g w : ℕ → Prop), independent(D,p,g) ∧ (∀ x, g(x) ⟶ w(x)) ∧
-(∃ x, g(x) ∧ ¬ p(x)) ∧ (∃ y, w(y) ∧ ¬ g(y)) ∧ ¬ independent(D,p,w)
+(∀ (A : 𝒰) (D : A → A → Prop) (p g w : A → Prop), (∀ x, p(x) ⟶ g(x)) ⟶ (∀ x, g(x) ⟶
+w(x)) ⟶ ¬ independent(D,p,g) ⟶ ¬ independent(D,p,w)) ∧ (∃ (D : ℕ → ℕ → Prop) (p g w
+: ℕ → Prop), independent(D,p,g) ∧ (∀ x, g(x) ⟶ w(x)) ∧ (∃ x, g(x) ∧ ¬ p(x)) ∧ (∃ y,
+w(y) ∧ ¬ g(y)) ∧ ¬ independent(D,p,w))
 ```
 
 [Lean 4 · smallerWhole](../../corpus/chapters/Husserl.lean#L105)
 
 ```lean
 theorem smallerWhole :
-    ∃ (D : Nat → Nat → Prop) (p g w : Nat → Prop),
+    (∀ (A : Type) (D : A → A → Prop) (p g w : A → Prop),
+      (∀ x, p x → g x) → (∀ x, g x → w x) →
+      ¬ independent D p g → ¬ independent D p w) ∧
+    (∃ (D : Nat → Nat → Prop) (p g w : Nat → Prop),
       independent D p g ∧ (∀ x, g x → w x) ∧
-      (∃ x, g x ∧ ¬ p x) ∧ (∃ y, w y ∧ ¬ g y) ∧ ¬ independent D p w
+      (∃ x, g x ∧ ¬ p x) ∧ (∃ y, w y ∧ ¬ g y) ∧ ¬ independent D p w)
 ```
 
 ## HUS-009
@@ -238,6 +261,8 @@ theorem smallerWhole :
 **Intending Jupiter without an existing referent**
 
 Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, V, §11, p. 373 (PDF 384)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=384>)
+
+The act of presenting Jupiter occurs even though Jupiter has no actual existence. Husserl also rejects treating Jupiter as a real component of the experience. The proof uses the first observation to test a requirement of actual reference for every intentional act. It leaves the composition of the act unanalysed.
 
 > Stelle ich den Gott Jupiter vor
 
@@ -252,7 +277,7 @@ I intentional experience · R actual reference · a presentation of Jupiter
 e, I(e) ⟶ ∃ x, R(e,x)) ∧ ¬ (∃ f : A → O, ∀ e, I(e) ⟶ R(e,f(e)))
 ```
 
-[Lean 4 · emptyIntention](../../corpus/chapters/Husserl.lean#L121)
+[Lean 4 · emptyIntention](../../corpus/chapters/Husserl.lean#L127)
 
 ```lean
 theorem emptyIntention {A O : Type} (I : A → Prop) (R : A → O → Prop)
@@ -265,6 +290,8 @@ theorem emptyIntention {A O : Type} (I : A → Prop) (R : A → O → Prop)
 **The limits of originary givenness**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §24, pp. 43–44 (PDF 57–58)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=57>)
+
+Husserl grants originary intuition a right to ground knowledge within the limits of what is given in it. Consider claims meant simply to express that givenness. Requiring their contents to remain in every range containing what is given amounts to requiring each claimed content to be given. This formalizes the limit and leaves the source of the right open.
 
 > als was es sich gibt
 
@@ -279,7 +306,7 @@ G originary givenness · Q claim · R range of admissible contents
 ↔ ∀ x, Q(x) ⟶ G(x)
 ```
 
-[Lean 4 · limitsOfGivenness](../../corpus/chapters/Husserl.lean#L132)
+[Lean 4 · limitsOfGivenness](../../corpus/chapters/Husserl.lean#L138)
 
 ```lean
 theorem limitsOfGivenness {C : Type} (given claim : C → Prop) :
@@ -292,6 +319,8 @@ theorem limitsOfGivenness {C : Type} (given claim : C → Prop) :
 **The scope of epoché and the judgments left in use**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §32, pp. 56–57 (PDF 70–71)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=70>)
+
+Husserl asks what judgments could still be used if every thesis were bracketed. He restricts suspension to the general thesis of the natural attitude and what falls under it. The model puts affirmation and denial of worldly existence within this range. A judgment available for unmodified use remains only if the suspension leaves some available judgment outside its scope.
 
 > negiere ich diese »Welt« also nicht
 
@@ -306,7 +335,7 @@ u available judgments · w suspended range · p, n affirmation and denial · act
 active(u,w,n) ∧ ((∃ q, active(u,w,q)) ↔ ¬ (∀ q, u(q) ⟶ w(q)))
 ```
 
-[Lean 4 · limitedSuspension](../../corpus/chapters/Husserl.lean#L145)
+[Lean 4 · limitedSuspension](../../corpus/chapters/Husserl.lean#L151)
 
 ```lean
 theorem limitedSuspension {C : Type} (u w : C → Prop) (p n : C)
@@ -321,6 +350,8 @@ theorem limitedSuspension {C : Type} (u w : C → Prop) (p n : C)
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §89, pp. 183–184 (PDF 197–198)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=197>)
 
+The flowering tree remains describable as perceived after bracketing its actual existence. The tree in nature can burn, whereas the perceptual sense has no chemical constituents. Using burning as a test of identity, the argument requires just one possible burning of the tree and the exclusion of burning for its sense.
+
 > Der Baum schlechthin kann abbrennen
 
 *Conditional inference*
@@ -334,7 +365,7 @@ t tree · s perceptual sense · B burning in a given situation
 ¬ (∀ w, B(w,t) ↔ B(w,s))
 ```
 
-[Lean 4 · treeAndSense](../../corpus/chapters/Husserl.lean#L159)
+[Lean 4 · treeAndSense](../../corpus/chapters/Husserl.lean#L165)
 
 ```lean
 theorem treeAndSense {A W : Type} (burn : W → A → Prop) (tree sense : A)
@@ -344,27 +375,35 @@ theorem treeAndSense {A W : Type} (burn : W → A → Prop) (tree sense : A)
 
 ## HUS-013
 
-**Even a single tone has duration**
+**The changing now within a single sustained tone**
 
 Edmund Husserl · Vorlesungen zur Phänomenologie des inneren Zeitbewußtseins · [1928, §7, p. 385 (PDF 24)](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=24>)
 
+An appeal to the single sound now heard seems to explain hearing a melody. Husserl observes that even this sound continues. As a new phase sounds, the preceding one becomes past. Taking duration as given, the model tracks that change within one tone and shows why a single now cannot present all its phases as current. Husserl leaves the constitution of the enduring tone for further analysis.
+
 > Jeder Ton hat selbst eine zeitliche Extension
 
-*Countermodel*
+*Consequence of the description of a continuing tone*
 
-a, b prior and current tone contents · f test on the current phase
+T phases of one tone · now(t,x) phase x given as current at t · past(t,x) x given as past at t · a, b earlier and later phases
 
 **Formal logic**
 
 ```text
-¬ (∃ f : 𝔹 → Prop, ∀ a b : 𝔹, f(b) ↔ a = b)
+∀ (T : 𝒰) (now past : T → T → Prop) (a b : T), (∀ t, now(t,t)) ⟶ past(b,a) ⟶ (∀ t x,
+past(t,x) ⟶ ¬ now(t,x)) ⟶ (∀ t x y, now(t,x) ⟶ now(t,y) ⟶ x = y) ⟶ now(a,a) ∧
+now(b,b) ∧ past(b,a) ∧ ¬ now(b,a) ∧ a ≠ b ∧ ¬ (∃ t, ∀ x, now(t,x))
 ```
 
-[Lean 4 · currentPhase](../../corpus/chapters/Husserl.lean#L166)
+[Lean 4 · currentPhase](../../corpus/chapters/Husserl.lean#L174)
 
 ```lean
-theorem currentPhase :
-    ¬ ∃ f : Bool → Prop, ∀ a b : Bool, f b ↔ a = b
+theorem currentPhase {T : Type} (now past : T → T → Prop) (a b : T)
+    (atPhase : ∀ t, now t t) (elapsed : past b a)
+    (recedes : ∀ t x, past t x → ¬ now t x)
+    (point : ∀ t x y, now t x → now t y → x = y) :
+    now a a ∧ now b b ∧ past b a ∧ ¬ now b a ∧ a ≠ b ∧
+    ¬ (∃ t, ∀ x, now t x)
 ```
 
 ## HUS-014
@@ -372,6 +411,8 @@ theorem currentPhase :
 **Retention, prior perception and external occurrence**
 
 Edmund Husserl · Vorlesungen zur Phänomenologie des inneren Zeitbewußtseins · [1928, §13, pp. 393–394 (PDF 32–33)](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=32>)
+
+Husserl answers the objection that one might remember an event which never happened. For a transcendent object he requires a preceding perception, even an unnoticed one. The example keeps this perception and removes the external occurrence. The initial index marks a stipulated beginning of the whole history, so the proof makes no claim about an arbitrary first sample.
 
 > wahrgenommen gewesen sein muß
 
@@ -386,7 +427,7 @@ R retention · P perception · E external event · prior earlier occurrence
 (∀ t, ¬ E(t)) ∧ ¬ prior(R,E))
 ```
 
-[Lean 4 · retentionAndEvent](../../corpus/chapters/Husserl.lean#L177)
+[Lean 4 · retentionAndEvent](../../corpus/chapters/Husserl.lean#L191)
 
 ```lean
 theorem retentionAndEvent :
@@ -399,6 +440,8 @@ theorem retentionAndEvent :
 **A necessary condition on jointly true judgments**
 
 Edmund Husserl · Formale und transzendentale Logik · [1929, §§14–15, pp. 48–49 (PDF 59–60)](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=59>)
+
+Husserl asks how a logic of consequence is related to a logic of truth. If the judgments of a theory can hold together, a judgment and its negation cannot both belong to it. The model treats an explicit contradictory pair only. It gives no criterion for moving from consistency to truth.
 
 > Wesensbedingung möglicher Wahrheit
 
@@ -413,7 +456,7 @@ H satisfaction · n negation · G theory · W situations
 H(w,j)) ⟶ (∃ w, ∀ j, G(j) ⟶ H(w,j)) ⟶ ¬ (∃ j, G(j) ∧ G(n(j)))
 ```
 
-[Lean 4 · truthAndConsistency](../../corpus/chapters/Husserl.lean#L192)
+[Lean 4 · truthAndConsistency](../../corpus/chapters/Husserl.lean#L206)
 
 ```lean
 theorem truthAndConsistency {J W : Type} (holds : W → J → Prop) (neg : J → J)
@@ -428,27 +471,31 @@ theorem truthAndConsistency {J W : Type} (holds : W → J → Prop) (neg : J →
 
 Edmund Husserl · Formale und transzendentale Logik · [1929, §90, pp. 195–196 (PDF 206–207)](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=206>)
 
+Equating the angle sum of a triangle with the colour red yields a grammatical sentence. Husserl asks whether its subject and predicate belong to one possible field of experience. Both confirmation and conflict require such a field. The example lacks one, so neither form of assessment applies. The restriction concerns these assessments of judgments within the model.
+
 > gleich der Farbe rot
 
-*Reconstruction*
+*Test of the unrestricted disjunction*
 
-M meaningful judgment · v evaluation · none inapplicable
+J grammatical judgments · X fields of experience · S, P fields to which subject and predicate respectively belong · pos, neg positive and negative adequation · red the triangle example
 
 **Formal logic**
 
 ```text
-∀ (J : 𝒰) (M : J → Prop) (v : J → Option 𝔹), (∀ j, M(j) ↔ v(j) ≠ none) ⟶ (∀ j, M(j)
-↔ v(j) = some(true) ∨ v(j) = some(false)) ∧ ((∀ j, v(j) = some(true) ∨ v(j) =
-some(false)) ↔ ∀ j, M(j))
+∀ (J X : 𝒰) (S P : J → X → Prop) (pos neg : J → Prop) (red : J), (∀ j, pos(j) ⟶ ∃ x,
+S(j,x) ∧ P(j,x)) ⟶ (∀ j, neg(j) ⟶ ∃ x, S(j,x) ∧ P(j,x)) ⟶ (∀ x, S(red,x) ⟶ ¬
+P(red,x)) ⟶ ¬ pos(red) ∧ ¬ neg(red) ∧ ¬ (∀ j, pos(j) ∨ neg(j))
 ```
 
-[Lean 4 · restrictedBivalence](../../corpus/chapters/Husserl.lean#L202)
+[Lean 4 · restrictedBivalence](../../corpus/chapters/Husserl.lean#L217)
 
 ```lean
-theorem restrictedBivalence {J : Type} (valid : J → Prop) (v : J → Option Bool)
-    (domain : ∀ j, valid j ↔ v j ≠ none) :
-    (∀ j, valid j ↔ v j = some true ∨ v j = some false) ∧
-      ((∀ j, v j = some true ∨ v j = some false) ↔ ∀ j, valid j)
+theorem restrictedBivalence {J X : Type} (S P : J → X → Prop)
+    (pos neg : J → Prop) (red : J)
+    (confirm : ∀ j, pos j → ∃ x, S j x ∧ P j x)
+    (conflict : ∀ j, neg j → ∃ x, S j x ∧ P j x)
+    (apart : ∀ x, S red x → ¬ P red x) :
+    ¬ pos red ∧ ¬ neg red ∧ ¬ (∀ j, pos j ∨ neg j)
 ```
 
 ## HUS-017
@@ -456,6 +503,8 @@ theorem restrictedBivalence {J : Type} (valid : J → Prop) (v : J → Option Bo
 **Rigor and the use of proofs**
 
 Edmund Husserl · Philosophie als strenge Wissenschaft · [Logos 1 (1910/11), pp. 340–341 (article PDF 52–53, volume PDF 348–349)](<https://archive.org/details/logoszeitschrift1910/page/n348/mode/1up>)
+
+At the end of the essay Husserl describes rigorous findings reached by direct intuition without an apparatus of inference. The theorem takes the occurrence of such a finding as its premise. It tests a proposed requirement that every rigorous finding be reached by proof and leaves the evidence for the intuitive finding to the reader.
 
 > ohne den Apparat der Schlüsse und Beweise
 
@@ -470,7 +519,7 @@ D direct intuition · P inferential proof used · K rigorous knowledge · C nece
 (∀ C : A → Prop, (∀ x, K(x) ⟶ C(x)) ⟶ ∃ x, D(x) ∧ C(x) ∧ ¬ P(x))
 ```
 
-[Lean 4 · rigorAndMethod](../../corpus/chapters/Husserl.lean#L215)
+[Lean 4 · rigorAndMethod](../../corpus/chapters/Husserl.lean#L231)
 
 ```lean
 theorem rigorAndMethod {A : Type} (D P K : A → Prop)
@@ -485,11 +534,13 @@ theorem rigorAndMethod {A : Type} (D P K : A → Prop)
 
 Edmund Husserl · Logische Untersuchungen II/2. Elemente einer phänomenologischen Aufklärung der Erkenntnis · [2nd ed., 1921, VI, §4, pp. 14–16 (PDF 27–29)](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=27>)
 
+The sight of a blackbird taking flight can support several statements. A listener can understand the very same statement without looking into the garden. Together these observations constrain accounts that identify the meaning of a perceptual statement with the perception accompanying it. Husserl goes on to ask which act gives the words their sense.
+
 > eine Amsel fliegt auf
 
 *Conditional inference*
 
-p accompanying perception · m meaning · a, b speakers’ acts · c hearer’s understanding
+p accompanying perception · m meaning · a, b alternative expressive acts on the same perception · c hearer’s understanding
 
 **Formal logic**
 
@@ -499,7 +550,7 @@ p(b) = some(o) ⟶ m(a) ≠ m(b) ⟶ p(c) = none ⟶ m(c) = m(a) ⟶ ¬ (∀ x, 
 t, p(x) = some(t)) ∧ ¬ (∃ f : O → M, ∀ x t, p(x) = some(t) ⟶ m(x) = f(t))
 ```
 
-[Lean 4 · blackbird](../../corpus/chapters/Husserl.lean#L224)
+[Lean 4 · blackbird](../../corpus/chapters/Husserl.lean#L240)
 
 ```lean
 theorem blackbird {A O M : Type} (per : A → Option O) (sense : A → M)
@@ -516,6 +567,8 @@ theorem blackbird {A O M : Type} (per : A → Option O) (sense : A → M)
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §41, pp. 73–74 (PDF 87–88)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=87>)
 
+After closing and reopening my eyes, I see the same table again. Husserl attributes this identity to a synthesis connecting the new perception with memory. The model takes that synthesis and the distinctness of the two acts as premises. The table’s identity as intended thus gives no license to identify the acts.
+
 > Nur der Tisch ist derselbe
 
 *Conditional inference*
@@ -529,7 +582,7 @@ A perceptual acts · same shared intended object · a, b acts before and after c
 ≠ y) ∧ ¬ (∀ x y, same(x,y) ⟶ x = y)
 ```
 
-[Lean 4 · tableRevisited](../../corpus/chapters/Husserl.lean#L239)
+[Lean 4 · tableRevisited](../../corpus/chapters/Husserl.lean#L255)
 
 ```lean
 theorem tableRevisited {A : Type} (same : A → A → Prop) (a b : A)
@@ -542,6 +595,8 @@ theorem tableRevisited {A : Type} (same : A → A → Prop) (a b : A)
 **One intended thing and varying profiles**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §41, p. 74 (PDF 88)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=88>)
+
+The same colour appears through changing shades as I move. Taking two such appearances, the model shows that fixing the intended colour leaves its profile open. The selected pair illustrates variation within a continuous course of experience. It gives no account of that continuity.
 
 > Dieselbe Farbe erscheint
 
@@ -558,7 +613,7 @@ Uses [HUS-019](#hus-019)
 view(b) ⟶ (∃ x y, obj(x) = obj(y) ∧ x ≠ y) ∧ ¬ ∃ f : O → P, ∀ x, view(x) = f(obj(x))
 ```
 
-[Lean 4 · shiftingProfiles](../../corpus/chapters/Husserl.lean#L245)
+[Lean 4 · shiftingProfiles](../../corpus/chapters/Husserl.lean#L261)
 
 ```lean
 theorem shiftingProfiles {A O P : Type} (obj : A → O) (view : A → P)
@@ -568,9 +623,11 @@ theorem shiftingProfiles {A O P : Type} (obj : A → O) (view : A → P)
 
 ## HUS-021
 
-**Each side in turn and no simultaneous totality**
+**A visible side recedes as another comes into view**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §44, p. 80 (PDF 94)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>)
+
+As one moves around a thing, what was obscure can come into view and what was clear can recede. Two successive views in the model display different sides. Their combined coverage illustrates why having seen each side at some time falls short of displaying the whole at once.
 
 > immer neue
 
@@ -585,7 +642,7 @@ a stage · s side · shown(a,s) present display, here a = s · Bool a two-elemen
 shown(true,s))
 ```
 
-[Lean 4 · sidesAlternate](../../corpus/chapters/Husserl.lean#L258)
+[Lean 4 · sidesAlternate](../../corpus/chapters/Husserl.lean#L274)
 
 ```lean
 theorem sidesAlternate :
@@ -598,6 +655,8 @@ theorem sidesAlternate :
 **The scope of a claim under suspension**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §§24, 32, pp. 43–44, 56–57 (PDF 70–71, cf. 57–58)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=70>)
+
+Reading the two sections together raises a question about the standing of a description after suspension. The reconstruction supplies a judgment outside the bracketed range and requires judgments still used in this way to stay within what is given. Only with those assumptions does the description meet the limit formulated in §24.
 
 > außer Aktion
 
@@ -615,7 +674,7 @@ active(U,W,x) ⟶ G(x)) ⟶ ¬ active(U,W,p) ∧ ¬ active(U,W,n) ∧ active(U,W
 → Prop, (∀ x, G(x) ⟶ R(x)) ⟶ R(q))
 ```
 
-[Lean 4 · restrictedClaim](../../corpus/chapters/Husserl.lean#L267)
+[Lean 4 · restrictedClaim](../../corpus/chapters/Husserl.lean#L283)
 
 ```lean
 theorem restrictedClaim {C : Type} (G U W : C → Prop) (p n q : C)
@@ -630,6 +689,8 @@ theorem restrictedClaim {C : Type} (G U W : C → Prop) (p n q : C)
 **The limits of what is currently displayed**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §§24, 44, pp. 43–44, 80 (PDF 94, cf. 57–58)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>)
+
+Husserl describes a displayed core with a horizon of what is co-given and open to further determination. This test restricts the claim to what is actually on display. Applying §24 separately at each stage of the two-view example leaves no one stage that warrants claiming every side as presently displayed.
 
 > einem Horizont
 
@@ -646,7 +707,7 @@ Uses [HUS-021](#hus-021) · [HUS-010](#hus-010)
 R(s))
 ```
 
-[Lean 4 · presentAndPossible](../../corpus/chapters/Husserl.lean#L278)
+[Lean 4 · presentAndPossible](../../corpus/chapters/Husserl.lean#L294)
 
 ```lean
 theorem presentAndPossible :

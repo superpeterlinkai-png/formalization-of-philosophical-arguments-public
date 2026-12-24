@@ -259,10 +259,10 @@ structure Substrate (D : Sorts) where
 structure Passage (a : Substrate D) : Prop where
   m1 : M1 m s
   m2 : M2 m s
-  limit : ∀ l, m.reflect s l → a.undetermined (a.base l)
+  limit : ∀ l, m.lawReflection s l → a.undetermined (a.base l)
   openTo : ∀ l, a.undetermined (a.base l) → m.presuppose s l → a.determinable (a.base l)
-  same : ∀ l e, a.determinable (a.base l) → m.needFit s e → a.practical (a.base l) e
-  link : ∀ l e, a.determinable (a.base l) → a.practical (a.base l) e → m.transition s l e
+  same : ∀ l e, m.concernsRealization s l e → a.determinable (a.base l) → m.needFit s e → a.practical (a.base l) e
+  link : ∀ l e, m.concernsRealization s l e → a.determinable (a.base l) → a.practical (a.base l) e → m.transition s l e
 
 -- 仍能不借 U 單列的 11 項。將各自的依據置於一處，便於抽查。
 structure Inputs : Prop where
@@ -391,14 +391,14 @@ theorem reflection (rr : RRun w) (r : Reflective w m s a) : Q13 m s := by
 
 theorem transition (q7 : Q07 m s) (q13 : Q13 m s) (pass : Passage m s z) :
     Q16 m s := by
-  intro l e hl he
+  intro l e hl he rel
   have openBase := pass.openTo l (pass.limit l hl) (q13 l hl)
   have fit := pass.m2 e (pass.m1 e he q7.2)
-  exact pass.link l e openBase (pass.same l e openBase fit)
+  exact pass.link l e rel openBase (pass.same l e rel openBase fit)
 
 -- 三種解讀同時落在一個最終狀態 y 上，未借用三個彼此不相干的見證。
 theorem onOneState (u : Law w.act) (ctx : Context w m s k d b a z)
-    (x : D.Content) (l : D.Inquiry) (o : m.oneInt s x) (ref : m.reflect s l) :
+    (x : D.Content) (l : D.Inquiry) (o : m.oneInt s x) (ref : m.lawReflection s l) :
     ∃ y, Holds w.act (reps w x) y ∧ b.form y ∧ a.selfRule l y ∧ a.useOnly l y ∧
       m.apperception s x ∧ m.autonomy s ∧ m.presuppose s l := by
   obtain ⟨y,xy,beginning,rev,inc,dec⟩ := shared w u x l
@@ -444,7 +444,7 @@ open KantActivity KantActivity.Rebuild Root
 variable {D : Sorts} {G : Type} {w : System D G} {m : Model D} {s : D.Subject}
     {k : D.Fn → D.Cat} {d : TimeData D} {b : Grounds G} {a : Method D G} {z : Substrate D}
 
-/- 強化的會合結論。固定在同一自然內的經驗材料、探究、道德目的。
+/- 強化的會合結論。固定經驗材料與關涉終極目的實現條件的自然探究。
    判斷機能與其對應範疇共用見證；反思和實踐也須在同一個輸出上完成。
    SharedPass 比 Q16 多要求可展示的共同輸出。 -/
 def SharedPass (w : System D G) (m : Model D) (s : D.Subject) (k : D.Fn → D.Cat)
@@ -458,8 +458,8 @@ def SharedPass (w : System D G) (m : Model D) (s : D.Subject) (k : D.Fn → D.Ca
 
 -- 只需這一列所需的有向保留；不必任意互換理論、反思和實踐的順序。
 theorem growToPassage (h : Context w m s k d b a z) (x : D.Content)
-    (l : D.Inquiry) (e : D.End) (ex : m.expObj s x) (re : m.reflect s l)
-    (aim : m.moralAim s e) (y : G) (ok : Holds w.act (panel w x l) y) :
+    (l : D.Inquiry) (e : D.End) (ex : m.expObj s x) (re : m.lawReflection s l)
+    (aim : m.finalAim s e) (rel : m.concernsRealization s l e) (y : G) (ok : Holds w.act (panel w x l) y) :
     SharedPass w m s k b a z x l e := by
   have rep : Holds w.act (reps w x) y :=
     fun i hi => ok i (List.mem_append_of_mem_left _ hi)
@@ -474,21 +474,21 @@ theorem growToPassage (h : Context w m s k d b a z) (x : D.Content)
   have test := h.p.universal au
   have und := h.cross.limit l re
   have det := h.cross.openTo l und fit
-  have practical := h.cross.same l e det (h.cross.m2 e (h.cross.m1 e aim test))
+  have practical := h.cross.same l e rel det (h.cross.m2 e (h.cross.m1 e aim test))
   exact ⟨y,ok,fo,self,use,ap,⟨f,fn,h.t.d4 x f fn⟩,au,test,fit,und,det,practical,
-    h.cross.link l e det practical⟩
+    h.cross.link l e rel det practical⟩
 
 theorem orderedPassage (h : Context w m s k d b a z)
     (x : D.Content) (l : D.Inquiry) (e : D.End) (ex : m.expObj s x)
-    (re : m.reflect s l) (aim : m.moralAim s e)
+    (re : m.lawReflection s l) (aim : m.finalAim s e) (rel : m.concernsRealization s l e)
     (idem : Once w.act) (seq : Ordered w.act (panel w x l)) :
     SharedPass w m s k b a z x l e :=
-  growToPassage h x l e ex re aim _ (orderedRun _ idem _ seq w.initial)
+  growToPassage h x l e ex re aim rel _ (orderedRun _ idem _ seq w.initial)
 
 theorem oneTree (u : Law w.act) (h : Context w m s k d b a z) :
     All21 m s ∧
     (∀ x, d.together x → d.reciprocal x) ∧
-    (∀ x l e, m.expObj s x → m.reflect s l → m.moralAim s e → SharedPass w m s k b a z x l e) :=
+    (∀ x l e, m.expObj s x → m.lawReflection s l → m.finalAim s e → m.concernsRealization s l e → SharedPass w m s k b a z x l e) :=
   ⟨tree u h, thirdAnalogy (fun x => works _ u w.initial (reps w x)) h.t h.tm,
-    fun x l e ex re aim => growToPassage h x l e ex re aim _ (works _ u w.initial _)⟩
+    fun x l e ex re aim rel => growToPassage h x l e ex re aim rel _ (works _ u w.initial _)⟩
 end KantTree

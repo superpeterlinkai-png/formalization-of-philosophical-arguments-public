@@ -5,15 +5,19 @@ A value expression has a direction even if the quantities can be equated.
 -/
 namespace Roundtrip.Marx
 
--- I.1. The witnesses are natural utility and the useless product respectively.
-theorem use_boundary {X : Type} (U V L : X → Prop)
+-- I.1, p. 55. The product consumed by its maker is useful and made
+-- with labour. Production for others enters the question of commodity form.
+theorem use_boundary {X : Type} (U V L C O : X → Prop)
     (requiresUse : ∀ x, V x → U x) (requiresLabour : ∀ x, V x → L x)
-    (air : ∃ x, U x ∧ ¬ L x) (waste : ∃ x, L x ∧ ¬ U x) :
-    (∃ x, U x ∧ ¬ V x) ∧ (∃ x, L x ∧ ¬ V x) := by
+    (forOthers : ∀ x, C x → O x)
+    (air : ∃ x, U x ∧ ¬ L x) (waste : ∃ x, L x ∧ ¬ U x)
+    (own : ∃ x, U x ∧ L x ∧ ¬ O x) :
+    (∃ x, U x ∧ ¬ V x) ∧ (∃ x, L x ∧ ¬ V x) ∧ (∃ x, U x ∧ L x ∧ ¬ C x) := by
   obtain ⟨x, ux, nx⟩ := air
   obtain ⟨y, ly, ny⟩ := waste
+  obtain ⟨z, uz, lz, nz⟩ := own
   exact ⟨⟨x, ux, fun v => nx (requiresLabour x v)⟩,
-    ⟨y, ly, fun v => ny (requiresUse y v)⟩⟩
+    ⟨y, ly, fun v => ny (requiresUse y v)⟩, ⟨z, uz, lz, fun c => nz (forOthers z c)⟩⟩
 
 -- Fix the total socially necessary time and double the customary output.
 theorem handloom {q a b : Nat} (output : 0 < q)
@@ -214,17 +218,17 @@ theorem mediated_role :
     ((h Good.linen Good.gold).mpr fixed)
   exact Good.noConfusion eq
 
--- III.1. The value equivalent of a quarter of wheat is two pounds.
--- The price quotations vary even while the monetary material is fixed.
-def Quote (T : Table Good) (p : Nat) : Prop :=
-  T.shows Good.wheat Good.gold ∧ 0 < p
+-- III.1, pp. 116–117. The form permits divergence. Circumstances
+-- determine which quotations are available for one quarter of wheat.
+def Quote (T : Table Good) (possible : Nat → Prop) (p : Nat) : Prop :=
+  T.shows Good.wheat Good.gold ∧ possible p
 
-theorem wheat_prices :
-    ∃ T, General T Good.gold ∧ (∃ p, Quote T p ∧ p < 2) ∧
-      (∃ p, Quote T p ∧ 2 < p) := by
+theorem wheat_prices (possible : Nat → Prop) (low : possible 1) (high : possible 3) :
+    ∃ T, General T Good.gold ∧ (∃ p, Quote T possible p ∧ p < 2) ∧
+      (∃ p, Quote T possible p ∧ 2 < p) := by
   have h := common_is_general Good.gold
   have w := h.2.1 Good.wheat (by decide)
-  exact ⟨_, h, ⟨1, ⟨w, by decide⟩, by decide⟩, ⟨3, ⟨w, by decide⟩, by decide⟩⟩
+  exact ⟨_, h, ⟨1, ⟨w, low⟩, by decide⟩, ⟨3, ⟨w, high⟩, by decide⟩⟩
 
 -- IV. The positive increment tests the result of a monetary circuit.
 def Increment (a b : Nat) : Prop := ∃ d, 0 < d ∧ b = a + d
@@ -428,12 +432,18 @@ theorem changing_composition :
 -- L tracks disposal of labour-power. A tracks independent access to means.
 def Available {P : Type} (L A : P → Prop) := ∃ x, L x ∧ ¬ A x
 
-theorem double_freedom {P : Type} (L A : P → Prop) (C : Prop)
-    (purchase : C → ∃ x, L x ∧ ¬ A x) (autonomy : ∀ x, L x → A x) :
-    ¬ C := by
-  intro hc
-  obtain ⟨x, hx, nx⟩ := purchase hc
-  exact nx (autonomy x hx)
+theorem double_freedom {P : Type} (L A seller : P → Prop) (C : Prop)
+    (purchase : C → ∃ x, seller x) (disposal : ∀ x, seller x → L x)
+    (separated : ∀ x, seller x → ¬ A x) :
+    (C → ∃ x, seller x ∧ L x ∧ ¬ A x) ∧ ((∀ x, L x → A x) → ¬ C) := by
+  have samePerson : C → ∃ x, seller x ∧ L x ∧ ¬ A x := by
+    intro hc
+    obtain ⟨x, hx⟩ := purchase hc
+    exact ⟨x, hx, disposal x hx, separated x hx⟩
+  refine ⟨samePerson, ?_⟩
+  intro autonomy hc
+  obtain ⟨x, _, lx, nx⟩ := samePerson hc
+  exact nx (autonomy x lx)
 
 -- Class reproduction can replace individual sellers at each stage.
 theorem reproduced_separation {P : Type} (L A : Nat → P → Prop)
@@ -453,22 +463,28 @@ theorem prior_expropriation {P : Type} (L A : Nat → P → Prop) (C : Nat → P
     (k : Nat) (rise : C k) :
     ¬ C 0 ∧ (∃ x, A 0 x ∧ ¬ A k x) ∧
     (∀ n, Available (L (k+n)) (A (k+n))) := by
-  refine ⟨double_freedom (L 0) (A 0) _ (purchase 0) (fun x _ => initial x), ?_, ?_⟩
+  refine ⟨(double_freedom (L 0) (A 0) (fun x => L 0 x ∧ ¬ A 0 x) _
+    (purchase 0) (fun _ h => h.1) (fun _ h => h.2)).2 (fun x _ => initial x), ?_, ?_⟩
   · obtain ⟨x, _, ax⟩ := purchase k rise
     exact ⟨x, initial x, ax⟩
   · intro n
     exact reproduced_separation (fun i => L (k+i)) (fun i => A (k+i))
       (purchase k rise) (fun i => renew (k+i)) n
 
--- A Wakefield-style test. Distinct arrangements have identical stocks.
-theorem peel :
-    ∃ stock : Bool → Nat, ∃ L A : Bool → Unit → Prop,
-      stock true = stock false ∧ 0 < stock true ∧
-      (∀ t x, L t x) ∧ Available (L true) (A true) ∧
-      ¬ Available (L false) (A false) := by
-  refine ⟨fun _ => 1, fun _ _ => True, fun t _ => t = false, rfl, by decide,
-    fun _ _ => trivial, ⟨(), trivial, by decide⟩, ?_⟩
-  exact double_freedom _ _ _ id (fun _ _ => rfl)
+-- XXV, pp. 793–794. Transporting even the whole stock and the same
+-- people does not secure dependence at the destination. Independent
+-- access is an explicit limiting case of the colonial example.
+def stockAndDependence {P : Type} (k : Nat) (L A : P → Prop) := 0 < k ∧ Available L A
+
+theorem peel {P : Type} (stock : Nat) (L origin colony : P → Prop)
+    (cargo : 0 < stock)
+    (depart : Available L origin) (access : ∀ x, L x → colony x) :
+    ∃ x, L x ∧ ¬ origin x ∧ colony x ∧
+      stockAndDependence stock L origin ∧ ¬ stockAndDependence stock L colony := by
+  have absent := (double_freedom L colony (fun x => L x ∧ ¬ colony x)
+    (Available L colony) id (fun _ h => h.1) (fun _ h => h.2)).2 access
+  obtain ⟨x, hx, nx⟩ := depart
+  exact ⟨x, hx, nx, access x hx, ⟨cargo, x, hx, nx⟩, fun h => absent h.2⟩
 
 -- 1859 Preface. Material conditions must be ready by the transition.
 -- A latest prerequisite gives a lower bound. No fixed upper bound follows.

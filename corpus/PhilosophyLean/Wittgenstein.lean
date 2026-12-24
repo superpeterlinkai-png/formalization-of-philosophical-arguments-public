@@ -1,9 +1,9 @@
 /-!
 # Wittgenstein, Logisch-philosophische Abhandlung 5.101–5.1311
 
-The shared type of atoms puts all formulas in a common valuation space.
-The vertical stroke in 5.1311 is NOR. All textual anchors are proposition
-numbers, not page numbers. See the accompanying reading note in README.md.
+In 5.131–5.1311 the notation can conceal a relation already present in
+the forms of the premises. The vertical stroke means NOR. The following
+tests compare truth-grounds under shared valuations. See LANGUAGE.md.
 -/
 
 namespace PhilosophyLean.Wittgenstein
@@ -22,7 +22,7 @@ def eval (v : Atom → Bool) : Formula Atom → Bool
   | .disj p q => eval v p || eval v q
   | .nor p q => !(eval v p || eval v q)
 
-/-- 5.101 (closing sentence): a valuation under which the formula is true. -/
+/-- 5.101 calls the truth-possibilities that make the proposition true its truth-grounds. -/
 def Ground (p : Formula Atom) (v : Atom → Bool) : Prop :=
   eval v p = true
 
@@ -31,12 +31,12 @@ def CommonGround : List (Formula Atom) → (Atom → Bool) → Prop
   | [], _ => True
   | p :: rest, v => Ground p v ∧ CommonGround rest v
 
-/-- Definition following 5.11: premises first, conclusion last. -/
+/-- In 5.11 every ground shared by the premises also makes the conclusion true. -/
 def Consequence (premises : List (Formula Atom)) (conclusion : Formula Atom) : Prop :=
   ∀ v, CommonGround premises v → Ground conclusion v
 
-/-- 5.12–5.121: if p follows from q then Grounds(q) ⊆ Grounds(p),
-and conversely under the stated definition of consequence. -/
+/-- 5.12–5.121 give the direction of inclusion when p follows from q.
+Here the equivalence follows by unfolding the finite list definition. -/
 theorem single_iff_inclusion (q p : Formula Atom) :
     Consequence [q] p ↔ ∀ v, Ground q v → Ground p v := by
   constructor
@@ -73,7 +73,7 @@ theorem disjunctive_syllogism (p q : Formula Atom) :
     rw [hp] at negation
     contradiction
 
-/-- Both NOR rewrites can be used in that same inference for any formulas p, q. -/
+/-- 5.1311 rewrites both premises to display the connection. Here we check the inference after rewriting. -/
 theorem syllogism_in_nor_notation (p q : Formula Atom) :
     Consequence [.nor (.nor p q) (.nor p q), .nor p p] q := by
   intro v common

@@ -1,7 +1,7 @@
 /-!
 # John MacFarlane, Assessment Sensitivity (Oxford 2014)
 
-读法：固定一个语言解释，以 U 表使用语境，A 表评估语境。前四章建立的
+鱼条例见书页 13–14，另见 Passages.Taste。以下固定一个语言解释，以 U 表使用语境，A 表评估语境。前四章建立的
 语义区别贯穿第 5–7 章的规范和分歧问题。后半书依次替换影响判断的参数。
 第 3 章 now/noy 的时间索引另见 Contemporary.lean。书页加 14 得 PDF 页。
 原书 https://www.johnmacfarlane.net/reltruth.pdf

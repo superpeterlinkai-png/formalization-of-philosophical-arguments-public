@@ -49,25 +49,25 @@ theorem actualInsufficient :
 structure Transfer (m : Model D) (s : D.Subject) (z : Substrate D) (b : D.Inquiry → z.B) : Prop where
   m1 : M1 m s
   m2 : M2 m s
-  limit : ∀ l, m.reflect s l → z.undetermined (z.base l)
+  limit : ∀ l, m.lawReflection s l → z.undetermined (z.base l)
   openTo : ∀ l, z.undetermined (z.base l) → m.presuppose s l → z.determinable (z.base l)
-  link : ∀ l e, z.determinable (z.base l) → z.practical (z.base l) e → m.transition s l e
+  link : ∀ l e, m.concernsRealization s l e → z.determinable (z.base l) → z.practical (z.base l) e → m.transition s l e
 
 def IdentityAt (m : Model D) (s : D.Subject) (z : Substrate D) (b : D.Inquiry → z.B) :=
-  ∀ l, m.reflect s l → b l = z.base l
+  ∀ l, m.lawReflection s l → b l = z.base l
 
 def ByLaw (m : Model D) (s : D.Subject) (z : Substrate D) (b : D.Inquiry → z.B) :=
-  ∀ l e, m.reflect s l → m.moralAim s e → z.determinable (z.base l) →
+  ∀ l e, m.lawReflection s l → m.finalAim s e → m.concernsRealization s l e → z.determinable (z.base l) →
     m.needFit s e → z.practical (b l) e
 
 theorem restricted (q7 : Q07 m s) (q13 : Q13 m s) (b : D.Inquiry → z.B)
     (h : Transfer m s z b) (eqref : IdentityAt m s z b) (law : ByLaw m s z b) :
     Q16 m s := by
-  intro l e r a
+  intro l e r a rel
   have det := h.openTo l (h.limit l r) (q13 l r)
-  have pr := law l e r a det (h.m2 e (h.m1 e a q7.2))
+  have pr := law l e r a rel det (h.m2 e (h.m1 e a q7.2))
   rw [eqref l r] at pr
-  exact h.link l e det pr
+  exact h.link l e rel det pr
 
 theorem originalSuffices (h : Passage m s z) :
     Transfer m s z z.base ∧ IdentityAt m s z z.base ∧ ByLaw m s z z.base :=
@@ -81,22 +81,22 @@ def two (v : Bool) : Substrate Cuts.D :=
 
 theorem setup (v : Bool) (b : Cuts.D.Inquiry → (two v).B) :
     Transfer stalled () (two v) b ∧ Q07 stalled () ∧ Q13 stalled () ∧
-    stalled.reflect () () ∧ stalled.moralAim () () ∧ ¬ Q16 stalled () := by
+    stalled.reflect () () ∧ stalled.finalAim () () ∧ ¬ Q16 stalled () := by
   have p := (Cuts.background true true true).cross
   exact ⟨⟨p.m1,p.m2,fun _ _ => trivial,fun _ _ _ => trivial,
-    fun _ _ _ x => Bool.noConfusion x.1⟩,
-    ⟨rfl,rfl⟩,fun _ _ => rfl,trivial,trivial,fun h => h () () trivial trivial⟩
+    fun _ _ _ _ x => Bool.noConfusion x.1⟩,
+    ⟨rfl,rfl⟩,fun _ _ => rfl,trivial,trivial,fun h => h () () ⟨trivial,trivial⟩ trivial trivial⟩
 
 theorem identityOnly :
     IdentityAt stalled () (two false) (fun _ => false) ∧
     ¬ ByLaw stalled () (two false) (fun _ => false) ∧ ¬ Q16 stalled () :=
-  ⟨fun _ _ => rfl,fun h => Bool.noConfusion (h () () trivial trivial trivial rfl).1,
+  ⟨fun _ _ => rfl,fun h => Bool.noConfusion (h () () ⟨trivial,trivial⟩ trivial trivial trivial rfl).1,
     (setup false (fun _ => false)).2.2.2.2.2⟩
 
 theorem attributionOnly :
     ByLaw stalled () (two true) (fun _ => true) ∧
     ¬ IdentityAt stalled () (two true) (fun _ => true) ∧ ¬ Q16 stalled () :=
-  ⟨fun _ _ _ _ _ _ => ⟨rfl,rfl⟩,fun h => Bool.noConfusion (h () trivial),
+  ⟨fun _ _ _ _ _ _ _ => ⟨rfl,rfl⟩,fun h => Bool.noConfusion (h () ⟨trivial,trivial⟩),
     (setup true (fun _ => true)).2.2.2.2.2⟩
 
 /-- Two optional readings of the practical vocabulary, local to the subject.

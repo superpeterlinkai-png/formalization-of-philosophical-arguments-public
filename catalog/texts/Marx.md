@@ -20,30 +20,35 @@
 
 ## MRX-001
 
-**Use, labour and the limits of each**
+**Use, labour and production for one’s own needs**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.1, p. 55](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
 
-> Luft
+Air is useful without labour. A person can also work for their own use. Marx distinguishes value, use value and production for others before asking how value appears in exchange. The last clause models a product kept for one's own needs.
+
+> Wer durch sein Produkt sein eignes Bedürfnis befriedigt
 
 *Conditional inference*
 
-U use value · V value · L labour expended
+U use value · V value · L labour expended · C commodity · O produced for others
 
 **Formal logic**
 
 ```text
-∀ (X : 𝒰) (U V L : X ⟶ Prop), (∀ x, V x ⟶ U x) ⟶ (∀ x, V x ⟶ L x) ⟶ (∃ x, U x ∧ ¬ L
-x) ⟶ (∃ x, L x ∧ ¬ U x) ⟶ (∃ x, U x ∧ ¬ V x) ∧ (∃ x, L x ∧ ¬ V x)
+∀ (X : 𝒰) (U V L C O : X ⟶ Prop), (∀ x, V x ⟶ U x) ⟶ (∀ x, V x ⟶ L x) ⟶ (∀ x, C x ⟶
+O x) ⟶ (∃ x, U x ∧ ¬ L x) ⟶ (∃ x, L x ∧ ¬ U x) ⟶ (∃ x, U x ∧ L x ∧ ¬ O x) ⟶ (∃ x, U
+x ∧ ¬ V x) ∧ (∃ x, L x ∧ ¬ V x) ∧ (∃ x, U x ∧ L x ∧ ¬ C x)
 ```
 
-[Lean 4 · use_boundary](../../corpus/chapters/Marx.lean#L9)
+[Lean 4 · use_boundary](../../corpus/chapters/Marx.lean#L10)
 
 ```lean
-theorem use_boundary {X : Type} (U V L : X → Prop)
+theorem use_boundary {X : Type} (U V L C O : X → Prop)
     (requiresUse : ∀ x, V x → U x) (requiresLabour : ∀ x, V x → L x)
-    (air : ∃ x, U x ∧ ¬ L x) (waste : ∃ x, L x ∧ ¬ U x) :
-    (∃ x, U x ∧ ¬ V x) ∧ (∃ x, L x ∧ ¬ V x)
+    (forOthers : ∀ x, C x → O x)
+    (air : ∃ x, U x ∧ ¬ L x) (waste : ∃ x, L x ∧ ¬ U x)
+    (own : ∃ x, U x ∧ L x ∧ ¬ O x) :
+    (∃ x, U x ∧ ¬ V x) ∧ (∃ x, L x ∧ ¬ V x) ∧ (∃ x, U x ∧ L x ∧ ¬ C x)
 ```
 
 ## MRX-002
@@ -51,6 +56,8 @@ theorem use_boundary {X : Type} (U V L : X → Prop)
 **A handloom hour after the technical change**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.1, pp. 53–54](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+Power looms change what an hour of hand weaving counts for socially. The calculation idealizes the reported reduction to an exact halving of time per unit.
 
 > Handweber
 
@@ -66,7 +73,7 @@ Used by [MRX-029](#mrx-029) · [MRX-043](#mrx-043)
 ∀ (q a b : ℕ), (0 < q) ⟶ (q * a = (q * 2) * b) ⟶ (0 < b) ⟶ a = 2 * b ∧ b < a
 ```
 
-[Lean 4 · handloom](../../corpus/chapters/Marx.lean#L19)
+[Lean 4 · handloom](../../corpus/chapters/Marx.lean#L23)
 
 ```lean
 theorem handloom {q a b : Nat} (output : 0 < q)
@@ -79,6 +86,8 @@ theorem handloom {q a b : Nat} (output : 0 < q)
 **The two poles of one expression**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.A.1, pp. 63–64](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+In the linen expression the coat supplies the material in which the linen expresses its value. The poles belong to that act of expression.
 
 > Pole
 
@@ -93,7 +102,7 @@ Single T a b means a expresses its value in b · Relative source · Equivalent t
 (∀ x, Relative T x ⟶ ¬ Equivalent T x) ∧ Single (transposeTable T) b a
 ```
 
-[Lean 4 · single_poles](../../corpus/chapters/Marx.lean#L41)
+[Lean 4 · single_poles](../../corpus/chapters/Marx.lean#L45)
 
 ```lean
 theorem single_poles {G : Type} {T : Table G} {a b : G} (h : Single T a b) :
@@ -106,6 +115,8 @@ theorem single_poles {G : Type} {T : Table G} {a b : G} (h : Single T a b) :
 **Reversing the whole expanded series**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.B.3–C.1, pp. 79–80](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+Marx asks what the other owners are already doing when the owner of linen expresses its value in many commodities. Reversal applies to the series together.
 
 > Gleichungen
 
@@ -121,7 +132,7 @@ Used by [MRX-009](#mrx-009)
 ∀ (G : 𝒰) (T : Table G) (e : G), (Expanded T e ↔ General (transposeTable T) e)
 ```
 
-[Lean 4 · reverse_total](../../corpus/chapters/Marx.lean#L62)
+[Lean 4 · reverse_total](../../corpus/chapters/Marx.lean#L66)
 
 ```lean
 theorem reverse_total {G : Type} (T : Table G) (e : G) :
@@ -133,6 +144,8 @@ theorem reverse_total {G : Type} (T : Table G) (e : G) :
 **Exclusion from the unified relative form**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.2, pp. 82–83](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+The commodity serving as common equivalent has to use the expanded series to express its own relative value. The exclusion is local to the general form.
 
 > Ausnahme
 
@@ -149,7 +162,7 @@ Used by [MRX-006](#mrx-006) · [MRX-010](#mrx-010) · [MRX-014](#mrx-014)
 x, Equivalent T x ↔ x = e))
 ```
 
-[Lean 4 · excluded](../../corpus/chapters/Marx.lean#L81)
+[Lean 4 · excluded](../../corpus/chapters/Marx.lean#L85)
 
 ```lean
 theorem excluded {G : Type} {T : Table G} {e : G} (h : General T e) :
@@ -161,6 +174,8 @@ theorem excluded {G : Type} {T : Table G} {e : G} (h : General T e) :
 **Uniqueness within a display**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.2–3, pp. 82–83](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+Uniqueness follows once all expressions in one display use the same equivalent. This leaves the choice of commodity open.
 
 > ausgeschlossen
 
@@ -178,7 +193,7 @@ Used by [MRX-012](#mrx-012) · [MRX-013](#mrx-013)
 ∀ (G : 𝒰) (T : Table G) (e f : G), (General T e) ⟶ (General T f) ⟶ e = f
 ```
 
-[Lean 4 · unique_role](../../corpus/chapters/Marx.lean#L96)
+[Lean 4 · unique_role](../../corpus/chapters/Marx.lean#L100)
 
 ```lean
 theorem unique_role {G : Type} {T : Table G} {e f : G} (he : General T e)
@@ -190,6 +205,8 @@ theorem unique_role {G : Type} {T : Table G} {e f : G} (he : General T e)
 **A new commodity enters the common form**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.1, pp. 80–81](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+A new kind of commodity must join a common expression of value. Our embedding holds every old expression fixed during its entry.
 
 > Warenart
 
@@ -205,7 +222,7 @@ embed maps old kinds to a larger field · keep preserves arrows · z newcomer
 ∀ (z : L), (∀ x, z ≠ embed x) ⟶ f = embed e ∧ U.shows z (embed e)
 ```
 
-[Lean 4 · new_kind](../../corpus/chapters/Marx.lean#L104)
+[Lean 4 · new_kind](../../corpus/chapters/Marx.lean#L108)
 
 ```lean
 theorem new_kind {G : Type} {L : Type} {T : Table G} {U : Table L} {e : G} {f : L}
@@ -221,6 +238,8 @@ theorem new_kind {G : Type} {L : Type} {T : Table G} {U : Table L} {e : G} {f : 
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.3, p. 83](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
 
+The general equivalent form is available to different commodities. Four named kinds illustrate this formal availability before a particular kind gains social currency.
+
 > zukommen
 
 *Model construction*
@@ -235,7 +254,7 @@ Used by [MRX-009](#mrx-009) · [MRX-011](#mrx-011) · [MRX-013](#mrx-013) · [MR
 ∀ (e : Good), General (common e) e
 ```
 
-[Lean 4 · common_is_general](../../corpus/chapters/Marx.lean#L125)
+[Lean 4 · common_is_general](../../corpus/chapters/Marx.lean#L129)
 
 ```lean
 theorem common_is_general (e : Good) : General (common e) e
@@ -246,6 +265,8 @@ theorem common_is_general (e : Good) : General (common e) e
 **Unordered pairs cannot identify the form**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.B.3–C.1, pp. 79–80](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+Why reverse the equations when their magnitudes remain equal? Discarding the direction loses which commodity serves the others as equivalent.
 
 > Gleichung
 
@@ -262,7 +283,7 @@ Uses [MRX-004](#mrx-004) · [MRX-008](#mrx-008)
 Expanded U Good.linen ∧ ¬ ∃ e, General U e
 ```
 
-[Lean 4 · pairing_insufficient](../../corpus/chapters/Marx.lean#L133)
+[Lean 4 · pairing_insufficient](../../corpus/chapters/Marx.lean#L137)
 
 ```lean
 theorem pairing_insufficient :
@@ -275,6 +296,8 @@ theorem pairing_insufficient :
 **When proposals can coexist without revision**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 2, p. 101](<https://e-und-p.org/mlwerke.de/me/me23/me23_099.htm>)
+
+Each owner wants the others to recognize their own commodity as universal equivalent. Joint adoption tests what would happen if all kept their proposals.
 
 > Warenbesitzer
 
@@ -293,7 +316,7 @@ Used by [MRX-011](#mrx-011)
 i)) ⟶ ∀ (base : I), (Joint plans ↔ ∀ i, fav i = fav base)
 ```
 
-[Lean 4 · joint_iff](../../corpus/chapters/Marx.lean#L149)
+[Lean 4 · joint_iff](../../corpus/chapters/Marx.lean#L153)
 
 ```lean
 theorem joint_iff {G : Type} {I : Type} (plans : I → Table G) (fav : I → G)
@@ -306,6 +329,8 @@ theorem joint_iff {G : Type} {I : Type} (plans : I → Table G) (fav : I → G)
 **Each owner nominates a different good**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 2, p. 101](<https://e-und-p.org/mlwerke.de/me/me23/me23_099.htm>)
+
+Marx turns to social action to explain how a particular commodity is set apart. The example locates the obstacle to making every private proposal effective at once.
 
 > gesellschaftliche Tat
 
@@ -321,7 +346,7 @@ Uses [MRX-008](#mrx-008) · [MRX-010](#mrx-010)
 (∀ i, General (common i) i) ∧ ¬ Joint common
 ```
 
-[Lean 4 · own_goods_conflict](../../corpus/chapters/Marx.lean#L169)
+[Lean 4 · own_goods_conflict](../../corpus/chapters/Marx.lean#L173)
 
 ```lean
 theorem own_goods_conflict : (∀ i, General (common i) i) ∧ ¬ Joint common
@@ -332,6 +357,8 @@ theorem own_goods_conflict : (∀ i, General (common i) i) ∧ ¬ Joint common
 **Uniqueness after stabilization**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.3–D, pp. 83–84](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+Habit fixes the role to gold. Eventual persistence abstracts from the social process through which this happens.
 
 > Gewohnheit
 
@@ -347,7 +374,7 @@ Uses [MRX-006](#mrx-006)
 ∀ (G : 𝒰) (H : ℕ ⟶ Table G) (e f : G), (Fixed H e) ⟶ (Fixed H f) ⟶ e = f
 ```
 
-[Lean 4 · fixed_unique](../../corpus/chapters/Marx.lean#L179)
+[Lean 4 · fixed_unique](../../corpus/chapters/Marx.lean#L183)
 
 ```lean
 theorem fixed_unique {G : Type} {H : Nat → Table G} {e f : G}
@@ -359,6 +386,8 @@ theorem fixed_unique {G : Type} {H : Nat → Table G} {e f : G}
 **A finite run with gold cannot establish permanence**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.D, p. 84](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+The passage describes how gold wins the role. We ask a separate evidential question about inferring permanence from observations ending at a finite date.
 
 > Gold
 
@@ -375,7 +404,7 @@ Uses [MRX-006](#mrx-006) · [MRX-008](#mrx-008)
 Good.gold) ∧ (∀ t, ∃ e, General (Q t) e) ∧ Fixed P Good.gold ∧ ¬ ∃ e, Fixed Q e
 ```
 
-[Lean 4 · finite_window](../../corpus/chapters/Marx.lean#L188)
+[Lean 4 · finite_window](../../corpus/chapters/Marx.lean#L192)
 
 ```lean
 theorem finite_window (n : Nat) :
@@ -389,6 +418,8 @@ theorem finite_window (n : Nat) :
 **An equivalent role is not a property of the body alone**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.4, pp. 86–87](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+Marx asks how the social character of labour appears as an objective character of its products. Varying the display with the same bodies illustrates one relation that a physical list omits.
 
 > Fetischismus
 
@@ -404,7 +435,7 @@ Uses [MRX-005](#mrx-005) · [MRX-008](#mrx-008)
 ¬ ∃ F : Good ⟶ Prop, ∀ e x, Equivalent (common e) x ↔ F x
 ```
 
-[Lean 4 · mediated_role](../../corpus/chapters/Marx.lean#L209)
+[Lean 4 · mediated_role](../../corpus/chapters/Marx.lean#L213)
 
 ```lean
 theorem mediated_role :
@@ -417,26 +448,29 @@ theorem mediated_role :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 3.1, pp. 116–117](<https://e-und-p.org/mlwerke.de/me/me23/me23_109.htm>)
 
-> Weizen
+Equal amounts of social labour in wheat and gold fix the benchmark at £2. Circumstances permit a quotation of £3 or compel one of £1. Those two possibilities enter as premises.
+
+> Erlauben nun die Umstände
 
 *Model construction*
 
-T gold display · Quote positive sterling price for wheat · 2 money equivalent of value
+possible quotations under varying circumstances · T common gold display · 2 sterling equivalent of value
 
 Uses [MRX-008](#mrx-008)
 
 **Formal logic**
 
 ```text
-∃ T, General T Good.gold ∧ (∃ p, Quote T p ∧ p < 2) ∧ (∃ p, Quote T p ∧ 2 < p)
+∀ (possible : ℕ ⟶ Prop), possible 1 ⟶ possible 3 ⟶ ∃ T, General T Good.gold ∧ (∃ p,
+Quote T possible p ∧ p < 2) ∧ (∃ p, Quote T possible p ∧ 2 < p)
 ```
 
-[Lean 4 · wheat_prices](../../corpus/chapters/Marx.lean#L222)
+[Lean 4 · wheat_prices](../../corpus/chapters/Marx.lean#L226)
 
 ```lean
-theorem wheat_prices :
-    ∃ T, General T Good.gold ∧ (∃ p, Quote T p ∧ p < 2) ∧
-      (∃ p, Quote T p ∧ 2 < p)
+theorem wheat_prices (possible : Nat → Prop) (low : possible 1) (high : possible 3) :
+    ∃ T, General T Good.gold ∧ (∃ p, Quote T possible p ∧ p < 2) ∧
+      (∃ p, Quote T possible p ∧ 2 < p)
 ```
 
 ## MRX-016
@@ -444,6 +478,8 @@ theorem wheat_prices :
 **A positive monetary increment**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.1, p. 165](<https://e-und-p.org/mlwerke.de/me/me23/me23_161.htm>)
+
+In money–commodity–money the difference at the end is quantitative. A positive increment records the result and leaves its production to the next argument.
 
 > Inkrement
 
@@ -459,7 +495,7 @@ Used by [MRX-018](#mrx-018) · [MRX-020](#mrx-020) · [MRX-032](#mrx-032) · [MR
 ∀ (a b : ℕ), (Increment a b ↔ a < b)
 ```
 
-[Lean 4 · increment_iff](../../corpus/chapters/Marx.lean#L232)
+[Lean 4 · increment_iff](../../corpus/chapters/Marx.lean#L236)
 
 ```lean
 theorem increment_iff (a b : Nat) : Increment a b ↔ a < b
@@ -470,6 +506,8 @@ theorem increment_iff (a b : Nat) : Increment a b ↔ a < b
 **Conservation through successive redistributions**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.2, p. 177](<https://e-und-p.org/mlwerke.de/me/me23/me23_161.htm>)
+
+A seller who gains by overcharging obtains value from another owner. The model closes the accounts to track the sum through successive exchanges.
 
 > Verteilung
 
@@ -485,7 +523,7 @@ Used by [MRX-018](#mrx-018)
 ∀ (a b x y : ℕ), (Transfers a b x y) ⟶ a + b = x + y
 ```
 
-[Lean 4 · redistribution](../../corpus/chapters/Marx.lean#L245)
+[Lean 4 · redistribution](../../corpus/chapters/Marx.lean#L249)
 
 ```lean
 theorem redistribution {a b x y : Nat} (t : Transfers a b x y) :
@@ -497,6 +535,8 @@ theorem redistribution {a b x y : Nat} (t : Transfers a b x y) :
 **Private gain and aggregate value**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.2, pp. 177–178](<https://e-und-p.org/mlwerke.de/me/me23/me23_161.htm>)
+
+The gain to a particular trader raises the question of what has happened to total value. A loss elsewhere exactly offsets the gain in this transfer model.
 
 > Gesamtwert
 
@@ -515,7 +555,7 @@ Used by [MRX-021](#mrx-021)
 < b))
 ```
 
-[Lean 4 · gain_and_loss](../../corpus/chapters/Marx.lean#L252)
+[Lean 4 · gain_and_loss](../../corpus/chapters/Marx.lean#L256)
 
 ```lean
 theorem gain_and_loss {a b x y : Nat} (t : Transfers a b x y) :
@@ -527,6 +567,8 @@ theorem gain_and_loss {a b x y : Nat} (t : Transfers a b x y) :
 **Transferred value and newly added value**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 6, pp. 223–224, and ch. 7.1, pp. 226–228](<https://e-und-p.org/mlwerke.de/me/me23/me23_214.htm>)
+
+The spinner preserves value from means of production while adding new value. The accounting uses only the portion consumed during the period.
 
 > Kapitalteil
 
@@ -542,7 +584,7 @@ Used by [MRX-020](#mrx-020) · [MRX-032](#mrx-032) · [MRX-044](#mrx-044) · [MR
 ∀ (d : Day), product d = advance d + surplus d
 ```
 
-[Lean 4 · product_split](../../corpus/chapters/Marx.lean#L274)
+[Lean 4 · product_split](../../corpus/chapters/Marx.lean#L278)
 
 ```lean
 theorem product_split (d : Day) : product d = advance d + surplus d
@@ -553,6 +595,8 @@ theorem product_split (d : Day) : product d = advance d + surplus d
 **The threshold of valorization**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 5.2, pp. 208–209](<https://e-und-p.org/mlwerke.de/me/me23/me23_192.htm>)
+
+Marx continues the same process beyond the time needed to reproduce the value of labour-power. The inequality depends on a positive rate of value added.
 
 > Wertbildungsprozeß
 
@@ -570,7 +614,7 @@ Used by [MRX-021](#mrx-021) · [MRX-024](#mrx-024) · [MRX-030](#mrx-030) · [MR
 ∀ (d : Day), (Increment (advance d) (product d) ↔ d.n < hours d)
 ```
 
-[Lean 4 · valorization](../../corpus/chapters/Marx.lean#L278)
+[Lean 4 · valorization](../../corpus/chapters/Marx.lean#L282)
 
 ```lean
 theorem valorization (d : Day) : Increment (advance d) (product d) ↔ d.n < hours d
@@ -581,6 +625,8 @@ theorem valorization (d : Day) : Increment (advance d) (product d) ↔ d.n < hou
 **Twenty pounds of yarn at the stipulated values**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 5.2, pp. 208–209](<https://e-und-p.org/mlwerke.de/me/me23/me23_192.htm>)
+
+The second interval of spinning produces another batch. Twenty pounds of yarn embody 30 shillings against an advance of 27. The proof counts half-shillings.
 
 > Garn
 
@@ -597,7 +643,7 @@ Uses [MRX-018](#mrx-018) · [MRX-020](#mrx-020)
 (advance d) (product d) ∧ ¬ Transfers (advance d) 0 (product d) 0
 ```
 
-[Lean 4 · yarn_case](../../corpus/chapters/Marx.lean#L288)
+[Lean 4 · yarn_case](../../corpus/chapters/Marx.lean#L292)
 
 ```lean
 theorem yarn_case :
@@ -611,6 +657,8 @@ theorem yarn_case :
 **The ratio of surplus labour to necessary labour**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 7.1, pp. 231–232](<https://e-und-p.org/mlwerke.de/me/me23/me23_226.htm>)
+
+Necessary and surplus labour measure the two portions of newly added value when both hours have the same monetary expression.
 
 > Surplusarbeitszeit
 
@@ -626,7 +674,7 @@ Used by [MRX-023](#mrx-023) · [MRX-031](#mrx-031) · [MRX-047](#mrx-047)
 ∀ (d : Day), 0 < wage d ∧ surplus d * d.n = wage d * d.s
 ```
 
-[Lean 4 · time_ratio](../../corpus/chapters/Marx.lean#L299)
+[Lean 4 · time_ratio](../../corpus/chapters/Marx.lean#L303)
 
 ```lean
 theorem time_ratio (d : Day) :
@@ -638,6 +686,8 @@ theorem time_ratio (d : Day) :
 **The share of the day falls below the rate of surplus value**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 16, pp. 553–554](<https://e-und-p.org/mlwerke.de/me/me23/me23_553.htm>)
+
+The denominator matters for the apparent division of the product. A share of the entire day understates the ratio to necessary labour when surplus labour is positive.
 
 > Formeln
 
@@ -653,7 +703,7 @@ Uses [MRX-022](#mrx-022)
 ∀ (d : Day), (0 < d.s) ⟶ wage d * d.s < surplus d * hours d
 ```
 
-[Lean 4 · share_below_rate](../../corpus/chapters/Marx.lean#L304)
+[Lean 4 · share_below_rate](../../corpus/chapters/Marx.lean#L308)
 
 ```lean
 theorem share_below_rate (d : Day) (s : 0 < d.s) :
@@ -665,6 +715,8 @@ theorem share_below_rate (d : Day) (s : 0 < d.s) :
 **Necessary labour leaves the length of the day open**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 8.1, pp. 245–246, 249](<https://e-und-p.org/mlwerke.de/me/me23/me23_245.htm>)
+
+Six necessary hours leave room for working days of different lengths. The examples isolate this opening before Marx discusses the struggle over limits.
 
 > Verlängrungslinie
 
@@ -682,7 +734,7 @@ Increment (advance a) (product a) ∧ Increment (advance b) (product b) ∧ surp
 surplus b
 ```
 
-[Lean 4 · open_day](../../corpus/chapters/Marx.lean#L313)
+[Lean 4 · open_day](../../corpus/chapters/Marx.lean#L317)
 
 ```lean
 theorem open_day :
@@ -697,6 +749,8 @@ theorem open_day :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 9, pp. 321–322](<https://e-und-p.org/mlwerke.de/me/me23/me23_321.htm>)
 
+Marx compares the effect of workforce size with the effect of exploitation per worker. The numbers exhibit a fall in the total despite a rise per worker.
+
 > Masse
 
 *Countermodel*
@@ -710,7 +764,7 @@ a, b average workers at equal wages · 300 and 100 employment counts · surplus 
 surplus a
 ```
 
-[Lean 4 · mass_not_rate](../../corpus/chapters/Marx.lean#L323)
+[Lean 4 · mass_not_rate](../../corpus/chapters/Marx.lean#L327)
 
 ```lean
 theorem mass_not_rate :
@@ -723,6 +777,8 @@ theorem mass_not_rate :
 **Two margins of change at a common intensity**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 15, §I, pp. 543–544, and III–IV, pp. 547–552](<https://e-und-p.org/mlwerke.de/me/me23/me23_542.htm>)
+
+Marx varies productivity, intensity and duration in stages. This identity fixes value added per hour and records the net effect of movement in duration and necessary time.
 
 > Intensität
 
@@ -738,7 +794,7 @@ Used by [MRX-027](#mrx-027) · [MRX-028](#mrx-028)
 ∀ (a b : Day), (a.r = b.r) ⟶ (surplus a < surplus b ↔ hours a + b.n < hours b + a.n)
 ```
 
-[Lean 4 · increase_test](../../corpus/chapters/Marx.lean#L330)
+[Lean 4 · increase_test](../../corpus/chapters/Marx.lean#L334)
 
 ```lean
 theorem increase_test (a b : Day) (intensity : a.r = b.r) :
@@ -750,6 +806,8 @@ theorem increase_test (a b : Day) (intensity : a.r = b.r) :
 **Extension with necessary hours held constant**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 14, pp. 532–533](<https://e-und-p.org/mlwerke.de/me/me23/me23_531.htm>)
+
+With necessary time held constant, prolonging work increases the surplus. Marx also considers the conditions making such prolongation possible.
 
 > absoluten Mehrwerts
 
@@ -768,7 +826,7 @@ Used by [MRX-031](#mrx-031)
 b)
 ```
 
-[Lean 4 · absolute_route](../../corpus/chapters/Marx.lean#L341)
+[Lean 4 · absolute_route](../../corpus/chapters/Marx.lean#L345)
 
 ```lean
 theorem absolute_route (a b : Day) (intensity : a.r = b.r) (same : a.n = b.n) :
@@ -780,6 +838,8 @@ theorem absolute_route (a b : Day) (intensity : a.r = b.r) (same : a.n = b.n) :
 **Shortening necessary labour within the same day**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 331–334](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+With the endpoint held fixed, Marx shifts the division within the day by shortening necessary labour.
 
 > notwendigen Arbeitszeit
 
@@ -798,7 +858,7 @@ Used by [MRX-029](#mrx-029) · [MRX-048](#mrx-048)
 a.n)
 ```
 
-[Lean 4 · relative_route](../../corpus/chapters/Marx.lean#L346)
+[Lean 4 · relative_route](../../corpus/chapters/Marx.lean#L350)
 
 ```lean
 theorem relative_route (a b : Day) (intensity : a.r = b.r)
@@ -811,6 +871,8 @@ theorem relative_route (a b : Day) (intensity : a.r = b.r)
 **Productivity in a subsistence industry**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 333–334, with ch. 1.1, pp. 53–54](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+The innovation must reach the cost of reproducing labour-power. Here one component of the subsistence bundle becomes cheaper and the remainder stays fixed.
 
 > Lebensmittel
 
@@ -828,7 +890,7 @@ Uses [MRX-002](#mrx-002) · [MRX-028](#mrx-028)
 surplus b ∧ wage b < wage a
 ```
 
-[Lean 4 · basket_channel](../../corpus/chapters/Marx.lean#L353)
+[Lean 4 · basket_channel](../../corpus/chapters/Marx.lean#L357)
 
 ```lean
 theorem basket_channel (a b : Day) (intensity : a.r = b.r)
@@ -844,6 +906,8 @@ theorem basket_channel (a b : Day) (intensity : a.r = b.r)
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 17, pp. 561–562](<https://e-und-p.org/mlwerke.de/me/me23/me23_557.htm>)
 
+The wage form makes the entire day appear paid. Paying the value of labour-power still leaves room for labour beyond its reproduction.
+
 > Gesamtarbeitstags
 
 *Interpretive model*
@@ -858,7 +922,7 @@ Uses [MRX-020](#mrx-020)
 ∀ (d : Day), (wage d < d.r * hours d ↔ Increment (advance d) (product d))
 ```
 
-[Lean 4 · wage_appearance](../../corpus/chapters/Marx.lean#L367)
+[Lean 4 · wage_appearance](../../corpus/chapters/Marx.lean#L371)
 
 ```lean
 theorem wage_appearance (d : Day) :
@@ -870,6 +934,8 @@ theorem wage_appearance (d : Day) :
 **An unchanged daily wage and a falling hourly price**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 18, pp. 565–566](<https://e-und-p.org/mlwerke.de/me/me23/me23_565.htm>)
+
+A given daily sum can mask a fall in the hourly price as work is prolonged. The calculation keeps the daily sum unchanged.
 
 > Preis der Arbeitsstunde
 
@@ -886,7 +952,7 @@ Uses [MRX-022](#mrx-022) · [MRX-027](#mrx-027)
 wage b * hours a < wage a * hours b ∧ surplus a < surplus b
 ```
 
-[Lean 4 · time_wage](../../corpus/chapters/Marx.lean#L374)
+[Lean 4 · time_wage](../../corpus/chapters/Marx.lean#L378)
 
 ```lean
 theorem time_wage (a b : Day) (intensity : a.r = b.r) (same : a.n = b.n)
@@ -900,6 +966,8 @@ theorem time_wage (a b : Day) (intensity : a.r = b.r) (same : a.n = b.n)
 **Dividing realized surplus between revenue and capital**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 22.3, pp. 617–618](<https://e-und-p.org/mlwerke.de/me/me23/me23_605.htm>)
+
+Part of realized surplus is spent as revenue and the remainder can enlarge the advance. Replacement is assumed available.
 
 > Revenue
 
@@ -918,7 +986,7 @@ Used by [MRX-033](#mrx-033)
 surplus d) ∧ (Increment (advance d) next ↔ spent < surplus d))
 ```
 
-[Lean 4 · division_of_surplus](../../corpus/chapters/Marx.lean#L387)
+[Lean 4 · division_of_surplus](../../corpus/chapters/Marx.lean#L391)
 
 ```lean
 theorem division_of_surplus (d : Day) (spent next : Nat) (h : Reinvest d spent next) :
@@ -931,6 +999,8 @@ theorem division_of_surplus (d : Day) (spent next : Nat) (h : Reinvest d spent n
 **A stationary stock and cumulative consumption**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 21, pp. 592–595](<https://e-und-p.org/mlwerke.de/me/me23/me23_589.htm>)
+
+In simple reproduction the capital advanced stays numerically constant while the capitalist consumes the equivalent of the original advance over successive periods.
 
 > verzehrt
 
@@ -948,7 +1018,7 @@ Uses [MRX-032](#mrx-032)
 surplus d
 ```
 
-[Lean 4 · simple_reproduction](../../corpus/chapters/Marx.lean#L395)
+[Lean 4 · simple_reproduction](../../corpus/chapters/Marx.lean#L399)
 
 ```lean
 theorem simple_reproduction (d : Day) (k : Nat → Nat) (start : k 0 = advance d)
@@ -962,6 +1032,8 @@ theorem simple_reproduction (d : Day) (k : Nat → Nat) (start : k 0 = advance d
 **Surplus labour and full reinvestment**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 22.1, pp. 605–607](<https://e-und-p.org/mlwerke.de/me/me23/me23_605.htm>)
+
+Turning surplus into additional means of production and labour-power requires the appropriate material product. The proof assumes realization and full reinvestment.
 
 > Spinnarbeiter
 
@@ -978,7 +1050,7 @@ Uses [MRX-020](#mrx-020)
 hours d)
 ```
 
-[Lean 4 · expanded_reproduction](../../corpus/chapters/Marx.lean#L407)
+[Lean 4 · expanded_reproduction](../../corpus/chapters/Marx.lean#L411)
 
 ```lean
 theorem expanded_reproduction (d : Day) (next : Nat) (h : Reinvest d 0 next) :
@@ -990,6 +1062,8 @@ theorem expanded_reproduction (d : Day) (next : Nat) (h : Reinvest d 0 next) :
 **Growth at an unchanged composition**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 23.1, pp. 640–641](<https://e-und-p.org/mlwerke.de/me/me23/me23_640.htm>)
+
+Marx first considers accumulation with the composition of capital unchanged. The variable component then grows in the stipulated proportion.
 
 > Zusammensetzung
 
@@ -1005,7 +1079,7 @@ Uses [MRX-016](#mrx-016)
 ∀ (k l v w : ℕ), (0 < v) ⟶ (Increment k l) ⟶ (w * k = v * l) ⟶ v < w
 ```
 
-[Lean 4 · unchanged_composition](../../corpus/chapters/Marx.lean#L415)
+[Lean 4 · unchanged_composition](../../corpus/chapters/Marx.lean#L419)
 
 ```lean
 theorem unchanged_composition {k l v w : Nat} (positive : 0 < v)
@@ -1017,6 +1091,8 @@ theorem unchanged_composition {k l v w : Nat} (positive : 0 < v)
 **A falling variable share and a rising absolute amount**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 23.2, p. 652](<https://e-und-p.org/mlwerke.de/me/me23/me23_640.htm>)
+
+In the worked comparison, 3,000 of 6,000 becomes 3,600 of 18,000. The demand for labour may grow absolutely as its share falls.
 
 > 3.600
 
@@ -1033,7 +1109,7 @@ Uses [MRX-016](#mrx-016)
 ∧ w * k < v * l
 ```
 
-[Lean 4 · changing_composition](../../corpus/chapters/Marx.lean#L421)
+[Lean 4 · changing_composition](../../corpus/chapters/Marx.lean#L425)
 
 ```lean
 theorem changing_composition :
@@ -1047,27 +1123,31 @@ theorem changing_composition :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.3, pp. 182–184](<https://e-und-p.org/mlwerke.de/me/me23/me23_161.htm>)
 
+The seller can dispose of labour-power and lacks the means to put it to work independently. Marx asks how the money owner comes to encounter such a seller. The proof exhibits the same person under both descriptions.
+
 > Doppelsinn
 
 *Conditional inference*
 
-C capitalist purchase · L power to dispose of labour-power · A independent access to means of production
+C capitalist purchase · L power to dispose of labour-power · A independent access to means of production · seller sells labour-power in the relation under discussion
 
 Used by [MRX-039](#mrx-039) · [MRX-040](#mrx-040)
 
 **Formal logic**
 
 ```text
-∀ (P : 𝒰) (L A : P ⟶ Prop) (C : Prop), (C ⟶ ∃ x, L x ∧ ¬ A x) ⟶ (∀ x, L x ⟶ A x) ⟶ ¬
-C
+∀ (P : 𝒰) (L A seller : P ⟶ Prop) (C : Prop), (C ⟶ ∃ x, seller x) ⟶ (∀ x, seller x ⟶
+L x) ⟶ (∀ x, seller x ⟶ ¬ A x) ⟶ (C ⟶ ∃ x, seller x ∧ L x ∧ ¬ A x) ∧ ((∀ x, L x ⟶ A
+x) ⟶ ¬ C)
 ```
 
-[Lean 4 · double_freedom](../../corpus/chapters/Marx.lean#L431)
+[Lean 4 · double_freedom](../../corpus/chapters/Marx.lean#L435)
 
 ```lean
-theorem double_freedom {P : Type} (L A : P → Prop) (C : Prop)
-    (purchase : C → ∃ x, L x ∧ ¬ A x) (autonomy : ∀ x, L x → A x) :
-    ¬ C
+theorem double_freedom {P : Type} (L A seller : P → Prop) (C : Prop)
+    (purchase : C → ∃ x, seller x) (disposal : ∀ x, seller x → L x)
+    (separated : ∀ x, seller x → ¬ A x) :
+    (C → ∃ x, seller x ∧ L x ∧ ¬ A x) ∧ ((∀ x, L x → A x) → ¬ C)
 ```
 
 ## MRX-038
@@ -1075,6 +1155,8 @@ theorem double_freedom {P : Type} (L A : P → Prop) (C : Prop)
 **Renewing separation across successive periods**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 21, pp. 595–596, 603](<https://e-und-p.org/mlwerke.de/me/me23/me23_589.htm>)
+
+Production renews the separation on which it depends. The succession premise permits the next seller to be a different person.
 
 > Scheidung
 
@@ -1091,7 +1173,7 @@ Used by [MRX-039](#mrx-039)
 ∃ y, L (t+1) y ∧ ¬ A (t+1) y) ⟶ ∀ (t : ℕ), Available (L t) (A t)
 ```
 
-[Lean 4 · reproduced_separation](../../corpus/chapters/Marx.lean#L439)
+[Lean 4 · reproduced_separation](../../corpus/chapters/Marx.lean#L449)
 
 ```lean
 theorem reproduced_separation {P : Type} (L A : Nat → P → Prop)
@@ -1105,6 +1187,8 @@ theorem reproduced_separation {P : Type} (L A : Nat → P → Prop)
 **The genesis and persistence of separation**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 24.1, pp. 741–743](<https://e-und-p.org/mlwerke.de/me/me23/me23_741.htm>)
+
+The historical question concerns the process that separates producers from their conditions of work. Universal initial access and an unchanged population are assumptions of this illustrative history.
 
 > Scheidungsprozeß
 
@@ -1122,7 +1206,7 @@ Uses [MRX-037](#mrx-037) · [MRX-038](#mrx-038)
 (C k) ⟶ ¬ C 0 ∧ (∃ x, A 0 x ∧ ¬ A k x) ∧ (∀ n, Available (L (k+n)) (A (k+n)))
 ```
 
-[Lean 4 · prior_expropriation](../../corpus/chapters/Marx.lean#L449)
+[Lean 4 · prior_expropriation](../../corpus/chapters/Marx.lean#L459)
 
 ```lean
 theorem prior_expropriation {P : Type} (L A : Nat → P → Prop) (C : Nat → Prop)
@@ -1140,29 +1224,32 @@ theorem prior_expropriation {P : Type} (L A : Nat → P → Prop) (C : Nat → P
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 25, pp. 793–794](<https://e-und-p.org/mlwerke.de/me/me23/me23_792.htm>)
 
+Peel transported people and means of production to Swan River. Independent access to land could let workers leave wage service. The argument tests access for the people who arrived with the stock.
+
 > Peel
 
-*Countermodel*
+*Conditional inference*
 
-stock material endowment · L personal freedom · A independent access · Bool two arrangements
+P persons travelling · stock cargo · L disposal of labour-power · origin, colony independent access before and after migration
 
 Uses [MRX-037](#mrx-037)
 
 **Formal logic**
 
 ```text
-∃ stock : 𝔹 ⟶ ℕ, ∃ L A : 𝔹 ⟶ Unit ⟶ Prop, stock true = stock false ∧ 0 < stock true
-∧ (∀ t x, L t x) ∧ Available (L true) (A true) ∧ ¬ Available (L false) (A false)
+∀ (P : 𝒰) (stock : ℕ) (L origin colony : P ⟶ Prop), 0 < stock ⟶ Available L origin ⟶
+(∀ x, L x ⟶ colony x) ⟶ ∃ x, L x ∧ ¬ origin x ∧ colony x ∧ stockAndDependence stock
+L origin ∧ ¬ stockAndDependence stock L colony
 ```
 
-[Lean 4 · peel](../../corpus/chapters/Marx.lean#L464)
+[Lean 4 · peel](../../corpus/chapters/Marx.lean#L479)
 
 ```lean
-theorem peel :
-    ∃ stock : Bool → Nat, ∃ L A : Bool → Unit → Prop,
-      stock true = stock false ∧ 0 < stock true ∧
-      (∀ t x, L t x) ∧ Available (L true) (A true) ∧
-      ¬ Available (L false) (A false)
+theorem peel {P : Type} (stock : Nat) (L origin colony : P → Prop)
+    (cargo : 0 < stock)
+    (depart : Available L origin) (access : ∀ x, L x → colony x) :
+    ∃ x, L x ∧ ¬ origin x ∧ colony x ∧
+      stockAndDependence stock L origin ∧ ¬ stockAndDependence stock L colony
 ```
 
 ## MRX-041
@@ -1170,6 +1257,8 @@ theorem peel :
 **A material limit on the timing of replacement**
 
 Karl Marx · Zur Kritik der politischen Ökonomie · [Vorwort (1859), MEW 13, p. 9](<https://e-und-p.org/mlwerke.de/me/me13/me13_007.htm>)
+
+In the 1859 Preface Marx locates the maturation of the material conditions of higher relations inside the old society. A date for each condition encodes just the temporal constraint.
 
 > Existenzbedingungen
 
@@ -1184,7 +1273,7 @@ I required material conditions · date i time ready · change transition to high
 : I) (t : ℕ), (t < date i) ⟶ ¬ change t
 ```
 
-[Lean 4 · material_bound](../../corpus/chapters/Marx.lean#L477)
+[Lean 4 · material_bound](../../corpus/chapters/Marx.lean#L493)
 
 ```lean
 theorem material_bound {I : Type} (date : I → Nat) (change : Nat → Prop)
@@ -1197,6 +1286,8 @@ theorem material_bound {I : Type} (date : I → Nat) (change : Nat → Prop)
 **Readiness alone supplies no deadline**
 
 Karl Marx · Zur Kritik der politischen Ökonomie · [Vorwort (1859), MEW 13, p. 9](<https://e-und-p.org/mlwerke.de/me/me13/me13_007.htm>)
+
+The sentence about replacement supplies a necessary condition. Arbitrarily late replacement tests a proposed deadline. Marx's further claim about tasks arising as their solution becomes possible needs a separate premise.
 
 > Produktionsverhältnisse
 
@@ -1211,7 +1302,7 @@ Ready all prerequisites present · lag arbitrary observation horizon · change e
 Ready date t) ∧ (∃ t, change t) ∧ (∀ t, t ≤ lag ⟶ ¬ change t)
 ```
 
-[Lean 4 · no_deadline](../../corpus/chapters/Marx.lean#L482)
+[Lean 4 · no_deadline](../../corpus/chapters/Marx.lean#L498)
 
 ```lean
 theorem no_deadline (lag : Nat) :
@@ -1225,6 +1316,8 @@ theorem no_deadline (lag : Nat) :
 **Transferred value limits the fall in unit value**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 335–336](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+The example separates the value transferred to each piece from living labour added. Only the latter halves when output doubles in the same time.
 
 > Produktionsmittel
 
@@ -1243,7 +1336,7 @@ Used by [MRX-046](#mrx-046)
 + v < c + u ∧ c + u < 2 * (c + v)
 ```
 
-[Lean 4 · doubled_output](../../corpus/chapters/Marx.lean#L492)
+[Lean 4 · doubled_output](../../corpus/chapters/Marx.lean#L508)
 
 ```lean
 theorem doubled_output {q c u v : Nat} (batch : 0 < q) (inputs : 0 < c)
@@ -1256,6 +1349,8 @@ theorem doubled_output {q c u v : Nat} (batch : 0 < q) (inputs : 0 < c)
 **The individual value and the realized margin**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 335–337](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+A producer can sell above individual value while undercutting social value. Realizing the extra margin requires buyers for the larger output at that price.
 
 > Extramehrwert
 
@@ -1275,7 +1370,7 @@ hours x) ⟶ (q * p = product x) ⟶ (wage x = wage a) ⟶ ∀ (e : ℕ), (surpl
 a + q * e ↔ p = i + e)
 ```
 
-[Lean 4 · extra_margin](../../corpus/chapters/Marx.lean#L501)
+[Lean 4 · extra_margin](../../corpus/chapters/Marx.lean#L517)
 
 ```lean
 theorem extra_margin (a x : Day) {q i p : Nat} (batch : 0 < q)
@@ -1290,6 +1385,8 @@ theorem extra_margin (a x : Day) {q i p : Nat} (batch : 0 < q)
 **Replacing the same wage in less time**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 336–337](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+The innovator's hour counts as intensified labour on the market. At the stipulated sale price the unchanged daily wage is replaced sooner.
 
 > potenzierte Arbeit
 
@@ -1308,7 +1405,7 @@ Used by [MRX-046](#mrx-046)
 a.r < x.r ∧ x.n < a.n
 ```
 
-[Lean 4 · exceptional_labour](../../corpus/chapters/Marx.lean#L520)
+[Lean 4 · exceptional_labour](../../corpus/chapters/Marx.lean#L536)
 
 ```lean
 theorem exceptional_labour (a x : Day) (same : hours x = hours a)
@@ -1321,6 +1418,8 @@ theorem exceptional_labour (a x : Day) (same : hours x = hours a)
 **Twenty-four pieces sold at ten pence each**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 335–337](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+At ten pence a piece the sale of twenty-four pieces changes the division of twelve hours. Here fifteen half-hours replace the wage and nine remain.
 
 > 10 d.
 
@@ -1341,7 +1440,7 @@ x) ⟶ 6 + v < 10 ∧ 10 < 6 + 6 ∧ surplus x = surplus a + 24 ∧ a.r < x.r �
 x.n = 15 ∧ x.s = 9
 ```
 
-[Lean 4 · ten_pence](../../corpus/chapters/Marx.lean#L536)
+[Lean 4 · ten_pence](../../corpus/chapters/Marx.lean#L552)
 
 ```lean
 theorem ten_pence (a x : Day) {v : Nat} (added : 24 * v = 12 * 6)
@@ -1357,6 +1456,8 @@ theorem ten_pence (a x : Day) {v : Nat} (added : 24 * v = 12 * 6)
 **The general rate after the new technique spreads**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 337–338](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+Once the method spreads, the exceptional advantage disappears. A change in the general rate now depends on the cost of reproducing labour-power.
 
 > allgemeine Rate
 
@@ -1375,7 +1476,7 @@ Used by [MRX-048](#mrx-048)
 * wage a ↔ wage b < wage a) ∧ (surplus a < surplus b ↔ wage b < wage a))
 ```
 
-[Lean 4 · general_rate](../../corpus/chapters/Marx.lean#L560)
+[Lean 4 · general_rate](../../corpus/chapters/Marx.lean#L576)
 
 ```lean
 theorem general_rate (a b : Day) (normal : a.r = b.r) (same : hours a = hours b) :
@@ -1388,6 +1489,8 @@ theorem general_rate (a b : Day) (normal : a.r = b.r) (same : hours a = hours b)
 **Direct and indirect contributions to subsistence**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 334–335, 337–338](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+A cheaper boot affects subsistence only to the extent that boots enter it. The fixed weight also allows an indirect contribution through inputs.
 
 > Stiefels
 
@@ -1407,7 +1510,7 @@ Used by [MRX-049](#mrx-049)
 k))
 ```
 
-[Lean 4 · basket_weight](../../corpus/chapters/Marx.lean#L583)
+[Lean 4 · basket_weight](../../corpus/chapters/Marx.lean#L599)
 
 ```lean
 theorem basket_weight (a b : Day) (normal : a.r = b.r) (same : hours a = hours b)
@@ -1421,6 +1524,8 @@ theorem basket_weight (a b : Day) (normal : a.r = b.r) (same : hours a = hours b
 **One initial gain with two possible general rates**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 334–338](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+The initial extra return leaves open how much the commodity enters subsistence. Two bundles illustrate the missing information needed to infer a general change.
 
 > Lebensmittel
 
@@ -1440,7 +1545,7 @@ b 0 12 9 ∧ Basket a d 1 12 9 ∧ surplus b = surplus a ∧ wage b = wage a ∧
 wage d < surplus d * wage a
 ```
 
-[Lean 4 · same_innovation](../../corpus/chapters/Marx.lean#L602)
+[Lean 4 · same_innovation](../../corpus/chapters/Marx.lean#L618)
 
 ```lean
 theorem same_innovation :

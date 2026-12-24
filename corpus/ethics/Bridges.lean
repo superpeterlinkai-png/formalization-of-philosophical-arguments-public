@@ -76,6 +76,20 @@ theorem identityOfOrders (dependence : Ia4 s w)
   rw [ideas, things]
   exact ⟨reflects x y, fun h => (dependence x y h).1⟩
 
+-- @IIp32 target | Agreement of ideas referred to God and the step to truth
+-- The demonstration cites IIp7's corollary for agreement. The entry for
+-- Ia6 runs from truth to agreement. Its converse is needed here only
+-- for the ideas considered in God.
+theorem truthAsReferredToGod
+    (reference : ∀ i, s.prop1 .Idea i w → s.prop1 .IdeaInGod (s.term1 .AsReferredToGod i) w)
+    (agreement : ∀ i, s.prop1 .IdeaInGod i w → s.prop2 .AgreesWith i (s.term1 .ObjectOf i) w)
+    (criterion : ∀ i, s.prop1 .IdeaInGod i w →
+      s.prop2 .AgreesWith i (s.term1 .ObjectOf i) w → s.prop1 .TrueIdea i w) :
+    IIp32 s w := by
+  intro i hi
+  have inGod := reference i hi
+  exact criterion _ inGod (agreement _ inGod)
+
 -- @IIp40 consequence | Truth of a consequence of adequate ideas
 -- IIp34, IIp40. Adequacy of the starting ideas alone does not identify the conclusion.
 theorem truthOfConsequence (closure : IIp40 s w) (truth : IIp34 s w)

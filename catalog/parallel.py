@@ -4,6 +4,7 @@ import json, csv, re, textwrap
 HERE=Path(__file__).resolve().parent
 CORPUS=HERE.parent/'corpus'
 OUT=HERE/'texts'
+READINGS=json.loads((CORPUS/'passages.json').read_text(encoding='utf8'))
 FENCE=chr(96)*3
 AUTHORS=('Leibniz','Hume','Husserl','Spinoza','Descartes','Marx','Aristotle')
 
@@ -56,6 +57,13 @@ def display(r,base=False,users=()):
         if target:
             loc = target[0]
             text.extend([f'[Proposition schema · {loc}](../ETHICA.md#{loc.lower()})',''])
+    if base:
+        note = READINGS[key]
+        if note["theorem"] != first["name"]:
+            raise ValueError(key)
+        text.extend([note["reading"], "", f"[Further reading and proofs](../../corpus/READINGS.md#{key.lower()})", ""])
+    if r.get('source_reading'):
+        text.extend([r["source_reading"], ""])
     if r.get('source_words'):
         text.extend(['> '+r['source_words'],'','*'+r['kind']+'*','',r['symbols'],''])
     if r.get('uses'):

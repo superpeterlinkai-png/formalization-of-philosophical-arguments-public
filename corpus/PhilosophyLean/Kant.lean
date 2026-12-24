@@ -1,14 +1,14 @@
 /-!
 # Kant, Kritik der reinen Vernunft, Einleitung IV
 
-原文 A6–7/B10–11，学院版 AA III 33.13–34.25。
+《纯粹理性批判》导论 IV。A6–7/B10–11 的例子，另读 B12，学院版 AA III 33.13–35.13。
 https://www.korpora.org/kant/aa03/033.html
-https://www.korpora.org/kant/aa03/034.html
+https://www.korpora.org/kant/aa03/034.html 和 https://www.korpora.org/kant/aa03/035.html
 
-康德先问在主词概念中已经想到了什么，随后用广延与重量举例。
-这里把概念分析已经揭示的标志记录为谓词 C；描述 v 可以再给出别的标志。
-两者都取 Mark → Prop 方便比较，但在论证中作用不同。模型把标志之间
-的依赖视为已经展开；如何从隐含的概念内容分析出这些标志，须由文本解释。
+康德以广延与重量举例。AA III 35 还列出不可入性、形状等概念标志。
+bodyConcept 先放入广延，省去其余标志。广延随概念而有在这里已由定义给出。
+重量来自回看经验时发现的联系。weight_left_open 中缺少重量的描述仅限于
+概念分析。RevisitKant.empiricalAddition 另用一批经验记录表出增加谓词的一步。
 -/
 
 namespace PhilosophyLean.Kant
@@ -26,7 +26,7 @@ theorem forced_iff_contained {Mark : Type} (concept : Mark → Prop) (feature : 
   · intro contained description realizes
     exact realizes feature contained
 
-/-- The two features discussed in the example; other features are outside this projection. -/
+/-- Two marks selected for comparison. Kant also names impenetrability and shape. -/
 inductive Mark where
   | extension
   | weight
@@ -38,7 +38,7 @@ theorem extension_follows_from_body (description : Mark → Prop)
     (body : Realizes description bodyConcept) : description .extension :=
   body .extension rfl
 
-/-- Two completions of the same conceptual marks differ on weight. -/
+/-- Descriptions can differ on weight under this projection. Neither is a physical observation. -/
 theorem weight_left_open :
     (∃ description, Realizes description bodyConcept ∧ description .weight) ∧
     (∃ description, Realizes description bodyConcept ∧ ¬ description .weight) := by
@@ -48,7 +48,7 @@ theorem weight_left_open :
     change Mark.weight ≠ Mark.extension
     decide
 
-/-- In a population every body can satisfy a predicate that lies outside its concept. -/
+/-- The single record in this example has weight by construction. -/
 theorem universal_agreement_without_containment :
     ∃ population : Unit → Mark → Prop,
       (∀ x, Realizes (population x) bodyConcept) ∧

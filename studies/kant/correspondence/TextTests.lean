@@ -136,10 +136,10 @@ theorem fixedRecovery {v h : A → I → Prop} {g : Ground → Prop}
 -- KU AA 5:196. Decompose Transfer to make its final premise visible.
 variable {z : Substrate D} {b : D.Inquiry → z.B}
 def Opens (m : Model D) (s : D.Subject) (z : Substrate D) :=
-  M1 m s ∧ M2 m s ∧ (∀ l, m.reflect s l → z.undetermined (z.base l)) ∧
+  M1 m s ∧ M2 m s ∧ (∀ l, m.lawReflection s l → z.undetermined (z.base l)) ∧
   (∀ l, z.undetermined (z.base l) → m.presuppose s l → z.determinable (z.base l))
 def Link (m : Model D) (s : D.Subject) (z : Substrate D) :=
-  ∀ l e, z.determinable (z.base l) → z.practical (z.base l) e → m.transition s l e
+  ∀ l e, m.concernsRealization s l e → z.determinable (z.base l) → z.practical (z.base l) e → m.transition s l e
 
 theorem splitTransfer :
     Bridge.Transfer m s z b ↔ Opens m s z ∧ Link m s z :=
@@ -150,12 +150,12 @@ theorem linkNeeded :
     let v := Bridge.stalled
     let t := Cuts.sub true true
     Q07 v () ∧ Q13 v () ∧ Opens v () t ∧ Bridge.IdentityAt v () t t.base ∧
-    Bridge.ByLaw v () t t.base ∧ v.reflect () () ∧ v.moralAim () () ∧
+    Bridge.ByLaw v () t t.base ∧ v.lawReflection () () ∧ v.finalAim () () ∧ v.concernsRealization () () () ∧
     t.determinable (t.base ()) ∧ t.practical (t.base ()) () ∧
     ¬ Link v () t ∧ ¬ Q16 v () := by
   exact ⟨⟨rfl,rfl⟩,fun _ _ => rfl,
     ⟨fun _ _ _ => rfl,fun _ _ => rfl,fun _ _ => trivial,fun _ _ _ => rfl⟩,
-    fun _ _ => rfl,fun _ _ _ _ _ _ => ⟨rfl,rfl⟩,trivial,trivial,rfl,⟨rfl,rfl⟩,
-    fun link => link () () rfl ⟨rfl,rfl⟩,fun q => q () () trivial trivial⟩
+    fun _ _ => rfl,fun _ _ _ _ _ _ _ => ⟨rfl,rfl⟩,⟨trivial,trivial⟩,trivial,trivial,rfl,⟨rfl,rfl⟩,
+    fun link => link () () trivial rfl ⟨rfl,rfl⟩,fun q => q () () ⟨trivial,trivial⟩ trivial trivial⟩
 
 end TextTests

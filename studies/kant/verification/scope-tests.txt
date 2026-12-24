@@ -1,0 +1,5 @@
+'KantScope.humanityIncludesSelf' does not depend on any axioms
+'KantScope.guidingThread' depends on axioms: [Classical.choice, propext, Quot.sound]
+'KantScope.reflectionRange' does not depend on any axioms
+'KantScope.applicationCanFail' does not depend on any axioms
+'KantScope.transitionRange' does not depend on any axioms

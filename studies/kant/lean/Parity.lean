@@ -124,15 +124,15 @@ theorem holdsIff (q : Bool) (y : S) :
 
 theorem sameData (q : Bool) :
     All21 M () ∧ (Cuts.d true).reciprocal () ∧
-    M.expObj () () ∧ M.reflect () () ∧ M.moralAim () () ∧
+    M.expObj () () ∧ M.lawReflection () () ∧ M.finalAim () () ∧ M.concernsRealization () () () ∧
     (SharedPass (world q) M () id grounds method Z () () () ↔ q = true) := by
-  refine ⟨Alternatives.genuineSeparation.1,rfl,trivial,trivial,trivial,?_⟩
+  refine ⟨Alternatives.genuineSeparation.1,rfl,trivial,⟨trivial,trivial⟩,trivial,trivial,?_⟩
   constructor
   · rintro ⟨y,h,_⟩
     exact (jointIff q).mp ⟨y,(holdsIff q y).mp h⟩
   · intro h
     obtain ⟨y,e⟩ := (jointIff q).mpr h
-    exact growToPassage (context q) () () () trivial trivial trivial y ((holdsIff q y).mpr e)
+    exact growToPassage (context q) () () () trivial ⟨trivial,trivial⟩ trivial trivial y ((holdsIff q y).mpr e)
 
 theorem extensionIff (q : Bool) :
     Uplus (fun y i => Fixed (world q).act i y) ↔ q = true := by

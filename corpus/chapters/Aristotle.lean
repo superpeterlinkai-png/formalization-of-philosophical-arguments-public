@@ -10,24 +10,41 @@ namespace Roundtrip.Aristotle
 def Primary {X : Type} (P I : X → X → Prop) (x : X) : Prop :=
   (¬ ∃ y, P x y) ∧ (¬ ∃ y, I x y)
 
-/-- The two distinctions need not coincide. A thing can be said of one
-subject and be in another. No pair needs to bear both relations. -/
-theorem fourPositions :
-    ∃ P I : (Bool × Bool) → (Bool × Bool) → Prop,
-      (∀ x y, P x y → ¬ I x y) ∧
-      ∀ a b : Bool, ∃ x, ((∃ y, P x y) ↔ a = true) ∧ ((∃ y, I x y) ↔ b = true) := by
-  refine ⟨fun x y => x.1 = true ∧ y = (false,false),
-    fun x y => x.2 = true ∧ y = (true,false), ?_, ?_⟩
-  · rintro _ _ ⟨_,rfl⟩ ⟨_,bad⟩
-    cases bad
-  · intro a b
-    exact ⟨(a,b), ⟨fun ⟨_,h,_⟩ => h, fun h => ⟨_, h, rfl⟩⟩,
-      ⟨fun ⟨_,h,_⟩ => h, fun h => ⟨_, h, rfl⟩⟩⟩
+/-- Categories 2 gives these examples. The two subjects of knowledge
+    are grammar and the soul. We record just the relations at issue. -/
+inductive Item where
+  | man
+  | individual
+  | skill
+  | soul
+  | knowledge
+  | grammar
 
-theorem definitionBarrier {X : Type} (P I D : X → X → Prop)
+def predicated : Item → Item → Prop
+  | .man, y => y = .individual
+  | .knowledge, y => y = .grammar
+  | _, _ => False
+
+def inheres : Item → Item → Prop
+  | .skill, y => y = .soul
+  | .knowledge, y => y = .soul
+  | _, _ => False
+
+theorem fourPositions :
+    (predicated Item.man Item.individual ∧ ¬ ∃ y, inheres Item.man y) ∧
+    (inheres Item.skill Item.soul ∧ ¬ ∃ y, predicated Item.skill y) ∧
+    (predicated Item.knowledge Item.grammar ∧ inheres Item.knowledge Item.soul) ∧
+    Primary predicated inheres Item.individual :=
+  ⟨⟨rfl, fun ⟨_,h⟩ => h⟩, ⟨rfl, fun ⟨_,h⟩ => h⟩, ⟨rfl,rfl⟩,
+    ⟨fun ⟨_,h⟩ => h, fun ⟨_,h⟩ => h⟩⟩
+
+/-- At 2a27–34 the name may apply in a particular case, as when a body
+    is called white. The definition of the colour does not apply to it. -/
+theorem definitionBarrier {X : Type} (P I D name : X → X → Prop)
     (said : ∀ a x, P a x → D a x) (inhering : ∀ a x, I a x → ¬ D a x)
-    (a x : X) (h : I a x) : ¬ P a x ∧ ¬ Primary P I a :=
-  ⟨fun p => inhering a x h (said a x p), fun q => q.2 ⟨x,h⟩⟩
+    (a x : X) (h : I a x) (called : name a x) :
+    name a x ∧ ¬ D a x ∧ ¬ P a x ∧ ¬ Primary P I a :=
+  ⟨called, inhering a x h, fun p => inhering a x h (said a x p), fun q => q.2 ⟨x,h⟩⟩
 
 /-- E records the items actually present in the domain under consideration. -/
 theorem dependence {X : Type} (P I : X → X → Prop) (E : X → Prop)
@@ -114,14 +131,24 @@ theorem baroco {X : Type} {S M P : X → Prop} (major : Each P M) (minor : Miss 
   obtain ⟨x,s,nm⟩ := minor
   exact nm (barbara major allP x s)
 
+/-- 27a18–20 keeps substance and animal fixed, varying the last
+    term between man and number. The second animal is a model choice. -/
+inductive Instance where
+  | human
+  | otherAnimal
+  | number
+
 theorem middleTooWide :
-    ∃ S M P Q : Bool → Prop, (∃ x, S x) ∧ (∃ x, Q x) ∧
-    Each S M ∧ Each P M ∧ Each Q M ∧ Each S P ∧ Apart S Q := by
-  refine ⟨fun b => b = true, fun _ => True, fun b => b = true, fun b => b = false,
-    ⟨true,rfl⟩, ⟨false,rfl⟩, fun _ _ => trivial, fun _ _ => trivial,
-    fun _ _ => trivial, fun _ h => h, ?_⟩
-  rintro _ rfl
-  exact Ne.symm Bool.false_ne_true
+    ∃ S M P Q : Instance → Prop, (∃ x, S x) ∧ (∃ x, Q x) ∧ Miss P S ∧
+    Each S M ∧ Each P M ∧ Each Q M ∧ Each S P ∧ Apart Q P := by
+  refine ⟨fun x => x = .human, fun _ => True, fun x => x ≠ .number,
+    fun x => x = .number, ⟨.human,rfl⟩, ⟨.number,rfl⟩,
+    ⟨.otherAnimal, (by intro h; cases h), (by intro h; cases h)⟩,
+    fun _ _ => trivial, fun _ _ => trivial, fun _ _ => trivial, ?_, ?_⟩
+  · rintro _ rfl h
+    cases h
+  · rintro _ rfl h
+    exact h rfl
 
 theorem darapti {X : Type} {S M P : X → Prop} (major : Each M P) (minor : Each M S)
     (w : ∃ x, M x) : Meet S P := darii major (convertA minor w)
@@ -194,13 +221,12 @@ theorem oneWayOnly :
   exact Bool.false_ne_true (rev.2 false trivial)
 
 /-- A local test for an explanatory candidate, restricted to this pair of terms.
-    These conditions do not define scientific explanation in general. -/
+    A candidate may leave the pair without an assigned priority. -/
 abbrev Reason := SkyTerm → SkyTerm → Prop
 
 def Fits {X : Type} (s : Scene X) (r : Reason) : Prop :=
   (∀ m a, r m a → Each (s.holds m) (s.holds a)) ∧
-  (∀ m a, r m a → ¬ r a m) ∧
-  (r SkyTerm.near SkyTerm.steady ∨ r SkyTerm.steady SkyTerm.near)
+  (∀ m a, r m a → ¬ r a m)
 
 def Why {X : Type} (s : Scene X) (r : Reason) (m a : SkyTerm) : Prop :=
   Via s m a ∧ r m a
@@ -217,20 +243,20 @@ theorem oppositeReadings {X : Type} {s : Scene X} (h : Converts s)
   have rn : r SkyTerm.near SkyTerm.steady := ⟨rfl,rfl⟩
   have ts : t SkyTerm.steady SkyTerm.near := ⟨rfl,rfl⟩
   have fr : Fits s r := by
-    refine ⟨?_,?_,Or.inl rn⟩
+    refine ⟨?_,?_⟩
     · rintro _ _ ⟨rfl,rfl⟩ x
       exact (h x).mpr
     · rintro _ _ ⟨rfl,rfl⟩ ⟨bad,_⟩
       cases bad
   have ft : Fits s t := by
-    refine ⟨?_,?_,Or.inr ts⟩
+    refine ⟨?_,?_⟩
     · rintro _ _ ⟨rfl,rfl⟩ x
       exact (h x).mp
     · rintro _ _ ⟨rfl,rfl⟩ ⟨bad,_⟩
       cases bad
   exact ⟨r,t,fr,ft,⟨⟨(exchange h).1 obs, fr.1 _ _ rn⟩,rn⟩,
-    fun w => fr.2.1 _ _ rn w.2, ⟨⟨obs,ft.1 _ _ ts⟩,ts⟩,
-    fun w => ft.2.1 _ _ ts w.2⟩
+    fun w => fr.2 _ _ rn w.2, ⟨⟨obs,ft.1 _ _ ts⟩,ts⟩,
+    fun w => ft.2 _ _ ts w.2⟩
 
 /-- Holding fixed Aristotle's priority claim makes the two middle terms
     yield different explanatory assessments despite both valid inferences. -/
@@ -239,21 +265,19 @@ theorem priorityTest {X : Type} {s : Scene X} (h : Converts s)
     (fit : Fits s r) (priority : r SkyTerm.near SkyTerm.steady) :
     Via s SkyTerm.steady SkyTerm.near ∧ Why s r SkyTerm.near SkyTerm.steady ∧ ¬ Why s r SkyTerm.steady SkyTerm.near :=
   ⟨⟨obs,fun x => (h x).mp⟩, ⟨⟨(exchange h).1 obs,fit.1 _ _ priority⟩,priority⟩,
-    fun w => fit.2.1 _ _ priority w.2⟩
+    fun w => fit.2 _ _ priority w.2⟩
 
 /-- No fixed relation on the two predicate extensions alone can realize
     an asymmetric explanatory priority between coextensive terms. -/
 theorem noExtensionalReason {X : Type} {s : Scene X} (h : Converts s)
-    {r : Reason} (fit : Fits s r) :
+    {r : Reason} (fit : Fits s r) (priority : r SkyTerm.near SkyTerm.steady) :
     ¬ ∃ d : (X → Prop) → (X → Prop) → Prop,
       ∀ m a, r m a ↔ d (s.holds m) (s.holds a) := by
   have eq : s.holds SkyTerm.steady = s.holds SkyTerm.near := funext fun x => propext (h x)
   rintro ⟨d,read⟩
   have swap : r SkyTerm.near SkyTerm.steady ↔ r SkyTerm.steady SkyTerm.near := by
     rw [read SkyTerm.near SkyTerm.steady, read SkyTerm.steady SkyTerm.near, eq]
-  rcases fit.2.2 with yes | yes
-  · exact fit.2.1 _ _ yes (swap.mp yes)
-  · exact fit.2.1 _ _ yes (swap.mpr yes)
+  exact fit.2 _ _ priority (swap.mp priority)
 
 /-- Mutual derivability fails to give explanatory priority in both
 directions. The two orders of acquaintance must be kept distinct. -/
@@ -274,28 +298,32 @@ inductive Role where
 def OneSense {X : Type} (C : Role → X → X → Prop) : Prop :=
   ∀ k x y, C k x y → ¬ C k y x
 
+inductive Example where
+  | exertion
+  | fitness
+
 theorem crossedCauses :
-    ∃ C : Role → Bool → Bool → Prop, OneSense C ∧
-    C Role.source false true ∧ C Role.goal true false := by
-  let C : Role → Bool → Bool → Prop := fun k x y =>
+    ∃ C : Role → Example → Example → Prop, OneSense C ∧
+    C Role.source Example.exertion Example.fitness ∧ C Role.goal Example.fitness Example.exertion := by
+  let C : Role → Example → Example → Prop := fun k x y =>
     match k with
-    | Role.source => x = false ∧ y = true
-    | Role.goal => x = true ∧ y = false
+    | Role.source => x = .exertion ∧ y = .fitness
+    | Role.goal => x = .fitness ∧ y = .exertion
     | _ => False
   refine ⟨C, ?_, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩⟩
   intro k x y h g
   cases k <;> simp [C] at h g
-  · exact Bool.false_ne_true (h.1.symm.trans g.2)
-  · exact Bool.false_ne_true (g.2.symm.trans h.1)
+  · cases h.1.symm.trans g.2
+  · cases g.2.symm.trans h.1
 
 theorem eraseRoles :
-    ∃ C : Role → Bool → Bool → Prop, OneSense C ∧
-    ¬ ∃ e : Bool → Bool → Prop, (∀ k x y, C k x y → e x y) ∧
+    ∃ C : Role → Example → Example → Prop, OneSense C ∧
+    ¬ ∃ e : Example → Example → Prop, (∀ k x y, C k x y → e x y) ∧
       (∀ x, ¬ e x x) ∧ (∀ x y z, e x y → e y z → e x z) := by
   obtain ⟨C,h,f,g⟩ := crossedCauses
   refine ⟨C,h,?_⟩
   rintro ⟨e,embed,ir,tr⟩
-  exact priorityInOneOrder e false true ir tr (embed _ _ _ f) (embed _ _ _ g)
+  exact priorityInOneOrder e .exertion .fitness ir tr (embed _ _ _ f) (embed _ _ _ g)
 
 /-- Metaphysics Γ.3. Affirming and denying are recorded independently.
 Compatibility under a change of index is distinct from co-assertion. -/

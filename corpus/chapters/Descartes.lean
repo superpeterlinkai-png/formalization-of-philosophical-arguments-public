@@ -49,7 +49,7 @@ theorem suspensionCompatibleWithTruth :
   exact ⟨fun j => j = true, fun j => j = true, fun j => j = false,
     fun _ => True, (fun _ h => h), safe, ⟨true, rfl⟩, false, rfl, hold, trivial⟩
 
--- A diagnostic can only discriminate what the input retains.
+-- Meditation I describes a resemblance. The following test grants an exact match.
 theorem failedMark {W S : Type} (seen : W → S) (waking : W → Prop) (a b : W)
     (same : seen a = seen b) (awake : waking a) (dream : ¬ waking b) :
     ¬ ∃ test : S → Prop, ∀ w, test (seen w) ↔ waking w := by
@@ -62,9 +62,9 @@ theorem dreamAndArithmetic {W S : Type} (seen : W → S) (waking : W → Prop) (
     (same : seen a = seen b) (awake : waking a) (dream : ¬ waking b)
     (sum : W → Nat) (stable : ∀ w, sum w = 2 + 3) :
     (¬ ∃ test : S → Prop, ∀ w, test (seen w) ↔ waking w) ∧
-    (∃ answer : S → Nat, ∀ w, answer (seen w) = sum w ∧ sum w = 5) := by
+    sum a = 5 ∧ sum b = 5 := by
   exact ⟨failedMark seen waking a b same awake dream,
-    fun _ => 5, fun w => ⟨(stable w).symm, stable w⟩⟩
+    stable a, stable b⟩
 
 -- II. The speaking position is fixed. Events are indexed to their time,
 -- without presupposing a substance that persists throughout the index.
@@ -98,12 +98,16 @@ theorem noPersistenceFromAct :
   exact ⟨fun t => t = false, fun t => t = false, fun _ h => h, rfl,
     rfl, fun h => Bool.false_ne_true h.symm⟩
 
+-- Med. II, pp. 26–28. What I can picture need not exhaust the possible
+-- changes I understand this piece of wax to allow.
 theorem waxProfiles {T X S : Type} (piece : T → X) (profile : T → S)
     (cold hot : T) (same : piece cold = piece hot)
-    (change : profile cold ≠ profile hot) :
-    ¬ ∃ fixed : X → S, ∀ t, fixed (piece t) = profile t := by
-  rintro ⟨fixed, h⟩
-  exact change (((h cold).symm.trans (congrArg fixed same)).trans (h hot))
+    (change : profile cold ≠ profile hot)
+    (possible pictured : S → Prop) (beyond : ∃ s, possible s ∧ ¬ pictured s) :
+    (∃ x y, piece x = piece y ∧ profile x ≠ profile y) ∧
+    ¬ (∀ s, possible s → pictured s) := by
+  obtain ⟨s, can, gap⟩ := beyond
+  exact ⟨⟨cold, hot, same, change⟩, fun all => gap (all s can)⟩
 
 theorem seemingAndBeing {A T : Type} (mine thought : A → T → Prop)
     (present seems wax : T → Prop)
@@ -157,11 +161,20 @@ theorem onePerfectSource {C P : Type} (m : Origin C P) (adequacy : Adequate m)
   exact ⟨c, (adequacy c s).1, beyondFinite m adequacy ⟨p, allP p, hp⟩ c s,
     fun q => (adequacy c s).2 q (allP q)⟩
 
+-- Med. III, pp. 55–56. Test the proposed distribution, then the reply
+-- concerning the origin of the idea of unity itself.
 theorem splitPerfections :
-    ∃ has : Bool → Bool → Prop, (∀ p, ∃ c, has c p) ∧ ¬ ∃ c, ∀ p, has c p := by
-  refine ⟨fun c p => c = p, fun p => ⟨p, rfl⟩, ?_⟩
-  rintro ⟨c, h⟩
-  exact Bool.false_ne_true ((h false).symm.trans (h true))
+    (∃ has : Bool → Bool → Prop, (∀ p, ∃ c, has c p) ∧ ¬ ∃ c, ∀ p, has c p) ∧
+    (∀ (C P : Type) (unity : C → Prop) (gives has : C → P → Prop),
+      (∃ c, unity c) → (∀ c, unity c → ∀ p, gives c p) →
+      (∀ c p, gives c p → has c p) → ∃ c, unity c ∧ ∀ p, has c p) := by
+  constructor
+  · refine ⟨fun c p => c = p, fun p => ⟨p, rfl⟩, ?_⟩
+    rintro ⟨c, h⟩
+    exact Bool.false_ne_true ((h false).symm.trans (h true))
+  · intro C P unity gives has source together adequate
+    obtain ⟨c, u⟩ := source
+    exact ⟨c, u, fun p => adequate c p (together c u p)⟩
 
 theorem nonDeception {C P : Type} (m : Origin C P) (adequacy : Adequate m)
     (source : ∃ c, m.original c) (allP : ∀ p, m.represents p)
@@ -329,10 +342,10 @@ theorem widerEvidence {W S : Type} (seen : W → S) (waking joined : W → Prop)
     (a b : W) (same : seen a = seen b) (continuous : joined a)
     (dream : ¬ waking b) (breaks : ∀ w, ¬ waking w → ¬ joined w) :
     waking a ∧ (¬ ∃ test : S → Prop, ∀ w, test (seen w) ↔ waking w) ∧
-    (∃ test : S → Prop → Prop, test (seen a) (joined a) ∧ ¬ test (seen b) (joined b)) := by
+    joined a ∧ ¬ joined b := by
   have awake : waking a := Classical.byContradiction (fun h => breaks a h continuous)
   exact ⟨awake, failedMark seen waking a b same awake dream,
-    fun _ p => p, continuous, breaks b dream⟩
+    continuous, breaks b dream⟩
 
 -- Principles II. Two physical commitments are tested independently.
 theorem noVacuum {R X : Type} (space : R → Prop) (extended : R → Prop)

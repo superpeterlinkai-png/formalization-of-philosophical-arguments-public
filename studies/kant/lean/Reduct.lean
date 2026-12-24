@@ -265,7 +265,7 @@ theorem strict :
     Minus counter () id (Cuts.d true) (Cuts.sub true true) ∧
     Expands counter () id (Cuts.d true) (Cuts.sub true true) ∧
     ¬ Direct counter () id (Cuts.d true) (Cuts.sub true true) ∧
-    counter.expObj () () ∧ counter.reflect () () ∧ counter.moralAim () () := by
+    counter.expObj () () ∧ counter.reflect () () ∧ counter.finalAim () () := by
   let m := Cuts.v true true true
   have h : Minus counter () id (Cuts.d true) (Cuts.sub true true) :=
     varyRoute baseMinus (fun _ => False) m.determinable m.formAlone

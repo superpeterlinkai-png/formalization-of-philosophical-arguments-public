@@ -1,5 +1,7 @@
 # Index of reconstructions
 
+[Source readings and additional proofs](../corpus/READINGS.md)
+
 [Research articles and verification](../README.md) · [Database and editorial procedure](README.md)
 
 [Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)
@@ -152,76 +154,76 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-004 | [Agreement between independently evolving processes](texts/Leibniz.md#lbn-004) | §§ 14–15, Janet I, pp. 641–642 | [`concordantPaths`](../corpus/chapters/Leibniz.lean#L42) |
+| LBN-004 | [Agreement between independently evolving processes](texts/Leibniz.md#lbn-004) | §§ 14–15, Janet I, pp. 641–642 | [`concordantPaths`](../corpus/chapters/Leibniz.lean#L38) |
 
 ## G. W. Leibniz · De rerum originatione radicali
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-005 | [Copies of a geometry book and the reason for the series](texts/Leibniz.md#lbn-005) | Opening paragraph, Janet I, p. 659 | [`earlierCopies`](../corpus/chapters/Leibniz.lean#L57) |
+| LBN-005 | [What the rule of copying tells us about the text](texts/Leibniz.md#lbn-005) | Opening paragraph, Janet I, p. 659 | [`earlierCopies`](../corpus/chapters/Leibniz.lean#L53) |
 
 ## G. W. Leibniz · Nouveaux essais sur l’entendement humain
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-006 | [The reach of examples and universal judgments](texts/Leibniz.md#lbn-006) | Préface, Janet I, pp. 15–16 | [`examplesAndCoverage`](../corpus/chapters/Leibniz.lean#L67) · [`unobservedNext`](../corpus/chapters/Leibniz.lean#L76) |
-| LBN-007 | [Forgetting, testimony and personal identity](texts/Leibniz.md#lbn-007) | II, ch. XXVII, §9 (second occurrence), Théophile, Janet I, pp. 195–196 | [`memoryWithTestimony`](../corpus/chapters/Leibniz.lean#L86) · [`mistakenTestimony`](../corpus/chapters/Leibniz.lean#L96) |
+| LBN-006 | [The reach of examples and universal judgments](texts/Leibniz.md#lbn-006) | Préface, Janet I, pp. 15–16 | [`examplesAndCoverage`](../corpus/chapters/Leibniz.lean#L65) · [`unobservedNext`](../corpus/chapters/Leibniz.lean#L74) |
+| LBN-007 | [Forgetting, testimony and personal identity](texts/Leibniz.md#lbn-007) | II, ch. XXVII, §9 (second occurrence), Théophile, Janet I, pp. 195–196 | [`memoryWithTestimony`](../corpus/chapters/Leibniz.lean#L84) · [`mistakenTestimony`](../corpus/chapters/Leibniz.lean#L94) |
 
 ## G. W. Leibniz · Essais de Théodicée
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-008 | [When the optimum is unique](texts/Leibniz.md#lbn-008) | Première partie, § 8, Janet II, p. 88 | [`uniquelyBest`](../corpus/chapters/Leibniz.lean#L102) · [`tiedPlans`](../corpus/chapters/Leibniz.lean#L112) |
-| LBN-009 | [The officer required to hold his post](texts/Leibniz.md#lbn-009) | Première partie, § 24, Janet II, pp. 98–99 | [`guardOnDuty`](../corpus/chapters/Leibniz.lean#L118) |
-| LBN-010 | [A settled choice whose opposite remains possible](texts/Leibniz.md#lbn-010) | Troisième partie, § 288, Janet II, pp. 273–274 | [`freedomAndOrder`](../corpus/chapters/Leibniz.lean#L128) |
+| LBN-008 | [Creation in the absence of an optimum and the possibility of ties](texts/Leibniz.md#lbn-008) | Première partie, § 8, Janet II, p. 88 | [`uniquelyBest`](../corpus/chapters/Leibniz.lean#L100) · [`tiedPlans`](../corpus/chapters/Leibniz.lean#L114) |
+| LBN-009 | [The officer required to hold his post](texts/Leibniz.md#lbn-009) | Première partie, § 24, Janet II, pp. 98–99 | [`guardOnDuty`](../corpus/chapters/Leibniz.lean#L120) |
+| LBN-010 | [A settled choice whose opposite remains possible](texts/Leibniz.md#lbn-010) | Troisième partie, § 288, Janet II, pp. 273–274 | [`freedomAndOrder`](../corpus/chapters/Leibniz.lean#L130) |
 
 ## G. W. Leibniz · La Monadologie
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-011 | [Internal differences and the identity of indiscernibles](texts/Leibniz.md#lbn-011) | §§ 8–9, Janet I, p. 708 | [`internalDiscernment`](../corpus/chapters/Leibniz.lean#L136) |
-| LBN-012 | [What one can find inside the mill](texts/Leibniz.md#lbn-012) | § 17, Janet I, p. 709 | [`millTest`](../corpus/chapters/Leibniz.lean#L152) · [`millWithoutLocalization`](../corpus/chapters/Leibniz.lean#L162) |
-| LBN-013 | [From awakening to unnoticed perception](texts/Leibniz.md#lbn-013) | §§ 14, 20–23, Janet I, pp. 709–710 | [`perceptionBeforeAwakening`](../corpus/chapters/Leibniz.lean#L169) |
+| LBN-011 | [Internal differences and the identity of indiscernibles](texts/Leibniz.md#lbn-011) | §§ 8–9, Janet I, p. 708 | [`internalDiscernment`](../corpus/chapters/Leibniz.lean#L138) |
+| LBN-012 | [What one can find inside the mill](texts/Leibniz.md#lbn-012) | § 17, Janet I, p. 709 | [`millTest`](../corpus/chapters/Leibniz.lean#L154) · [`millWithoutLocalization`](../corpus/chapters/Leibniz.lean#L164) |
+| LBN-013 | [From awakening to unnoticed perception](texts/Leibniz.md#lbn-013) | §§ 14, 20–23, Janet I, pp. 709–710 | [`perceptionBeforeAwakening`](../corpus/chapters/Leibniz.lean#L171) |
 
 ## G. W. Leibniz · Principes de la nature et de la grâce fondés en raison
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-014 | [An ultimate reason outside the contingent series](texts/Leibniz.md#lbn-014) | §§ 7–8, Janet I, p. 727 | [`beyondTheSeries`](../corpus/chapters/Leibniz.lean#L186) |
+| LBN-014 | [An ultimate reason outside the contingent series](texts/Leibniz.md#lbn-014) | §§ 7–8, Janet I, p. 727 | [`beyondTheSeries`](../corpus/chapters/Leibniz.lean#L188) |
 
 ## G. W. Leibniz · Troisième écrit de Leibniz à Clarke
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-015 | [Reversing east and west](texts/Leibniz.md#lbn-015) | Third reply, §5, Janet I, p. 743. Cf. Clarke, p. 748 | [`reversalOfSpace`](../corpus/chapters/Leibniz.lean#L196) |
+| LBN-015 | [Reversing east and west](texts/Leibniz.md#lbn-015) | Third reply, §5, Janet I, p. 743. Cf. Clarke, p. 748 | [`reversalOfSpace`](../corpus/chapters/Leibniz.lean#L198) |
 
 ## G. W. Leibniz · Lettre de M. Leibniz sur la philosophie chinoise
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-016 | [Excluding prime matter and identifying Li with God](texts/Leibniz.md#lbn-016) | Section I, §§ IX, XII, XV, pp. 174–177 | [`liAndMatter`](../corpus/chapters/Leibniz.lean#L207) |
+| LBN-016 | [Does the argument against prime matter establish the identity of Li and God?](texts/Leibniz.md#lbn-016) | Section I, §§ IX, XII, XV, pp. 174–177 | [`liAndMatter`](../corpus/chapters/Leibniz.lean#L209) |
 
 ## G. W. Leibniz · Dissertatio de arte combinatoria
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-017 | [A mover distinct from the whole and a mover outside it](texts/Leibniz.md#lbn-017) | Leipzig, 1666, sig. A3v, Demonstratio existentiae Dei, ax. 1 and steps 14–19 (PDF 17) | [`moverOfWhole`](../corpus/chapters/Leibniz.lean#L216) |
+| LBN-017 | [A mover distinct from the whole and a mover outside it](texts/Leibniz.md#lbn-017) | Leipzig, 1666, sig. A3v, Demonstratio existentiae Dei, ax. 1 and steps 14–19 (PDF 17) | [`moverOfWhole`](../corpus/chapters/Leibniz.lean#L218) |
 
 ## G. W. Leibniz · Meditationes de cognitione, veritate et ideis
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-018 | [Recognition and articulable marks](texts/Leibniz.md#lbn-018) | 1684, Janet I (1900), pp. 621–622, paragraph beginning Obscura est notio | [`discriminatingMarks`](../corpus/chapters/Leibniz.lean#L234) |
+| LBN-018 | [Recognition and articulable marks](texts/Leibniz.md#lbn-018) | 1684, Janet I (1900), pp. 621–622, paragraph beginning Obscura est notio | [`discriminatingMarks`](../corpus/chapters/Leibniz.lean#L236) |
 
 ## G. W. Leibniz · La Monadologie
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-019 | [A nonextended constituent](texts/Leibniz.md#lbn-019) | §§1–3, Janet I, p. 707 | [`constituent`](../corpus/chapters/Leibniz.lean#L249) |
-| LBN-020 | [The internal source of natural change](texts/Leibniz.md#lbn-020) | §§7, 10–11, Janet I, pp. 707–708 | [`sourceOfChange`](../corpus/chapters/Leibniz.lean#L260) |
-| LBN-021 | [One and the same created simple](texts/Leibniz.md#lbn-021) | §§1–3, 7, 10–11, Janet I, pp. 707–708 | [`createdSimple`](../corpus/chapters/Leibniz.lean#L269) |
-| LBN-022 | [Local reasons without a terminal member](texts/Leibniz.md#lbn-022) | §§32, 36–37, Janet I, pp. 712–713 | [`localReasons`](../corpus/chapters/Leibniz.lean#L280) |
-| LBN-023 | [A final ground and the division of beings](texts/Leibniz.md#lbn-023) | §§36–38, Janet I, pp. 712–713 | [`seriesAndNecessity`](../corpus/chapters/Leibniz.lean#L294) |
+| LBN-019 | [A nonextended constituent](texts/Leibniz.md#lbn-019) | §§1–3, Janet I, p. 707 | [`constituent`](../corpus/chapters/Leibniz.lean#L251) |
+| LBN-020 | [The internal source of natural change](texts/Leibniz.md#lbn-020) | §§7, 10–11, Janet I, pp. 707–708 | [`sourceOfChange`](../corpus/chapters/Leibniz.lean#L262) |
+| LBN-021 | [One and the same created simple](texts/Leibniz.md#lbn-021) | §§1–3, 7, 10–11, Janet I, pp. 707–708 | [`createdSimple`](../corpus/chapters/Leibniz.lean#L271) |
+| LBN-022 | [Local reasons without a terminal member](texts/Leibniz.md#lbn-022) | §§32, 36–37, Janet I, pp. 712–713 | [`localReasons`](../corpus/chapters/Leibniz.lean#L282) |
+| LBN-023 | [A final ground and the division of beings](texts/Leibniz.md#lbn-023) | §§36–38, Janet I, pp. 712–713 | [`seriesAndNecessity`](../corpus/chapters/Leibniz.lean#L296) |
 
 ## David Hume · A Treatise of Human Nature
 
@@ -229,77 +231,77 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | --- | --- | --- | --- |
 | HUM-001 | [The impression required for an invariant self](texts/Hume.md#hum-001) | I.iv.6, ¶2 (T 1.4.6.2) | [`noInvariantSource`](../corpus/chapters/Hume.lean#L8) |
 | HUM-002 | [Passions and the judgments open to criticism](texts/Hume.md#hum-002) | II.iii.3, ¶¶5–6 (T 2.3.3.5–6) | [`passionAndJudgment`](../corpus/chapters/Hume.lean#L18) |
-| HUM-003 | [A free normative value and a fixed description](texts/Hume.md#hum-003) | III.i.1, final paragraph (T 3.1.1.27) | [`freeOught`](../corpus/chapters/Hume.lean#L26) |
+| HUM-003 | [Tracing the introduction of an ought](texts/Hume.md#hum-003) | III.i.1, final paragraph (T 3.1.1.27) | [`traceOught`](../corpus/chapters/Hume.lean#L32) |
 
 ## David Hume · An Enquiry Concerning Human Understanding
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-004 | [The missing shade and the universal copy claim](texts/Hume.md#hum-004) | II, Selby-Bigge §16 (EHU 2.8) | [`oneMissingShade`](../corpus/chapters/Hume.lean#L33) |
-| HUM-005 | [Bread and the next observation](texts/Hume.md#hum-005) | IV, Part II, Selby-Bigge §32 (EHU 4.21) | [`finitePast`](../corpus/chapters/Hume.lean#L44) |
-| HUM-006 | [Regular succession and customary transition](texts/Hume.md#hum-006) | VII, Part II, Selby-Bigge §60 (EHU 7.29) | [`twoDefinitions`](../corpus/chapters/Hume.lean#L56) |
-| HUM-007 | [Testimony to miracles and residual force](texts/Hume.md#hum-007) | X, Part I, Selby-Bigge §91 (EHU 10.13) | [`residualForce`](../corpus/chapters/Hume.lean#L65) |
+| HUM-004 | [The missing shade and the universal copy claim](texts/Hume.md#hum-004) | II, Selby-Bigge §16 (EHU 2.8) | [`oneMissingShade`](../corpus/chapters/Hume.lean#L45) |
+| HUM-005 | [Bread and the next observation](texts/Hume.md#hum-005) | IV, Part II, Selby-Bigge §§29–32, especially EHU 4.21 | [`finitePast`](../corpus/chapters/Hume.lean#L56) |
+| HUM-006 | [Regular succession and customary transition](texts/Hume.md#hum-006) | VII, Part II, Selby-Bigge §60 (EHU 7.29) | [`twoDefinitions`](../corpus/chapters/Hume.lean#L68) |
+| HUM-007 | [Testimony to miracles and residual force](texts/Hume.md#hum-007) | X, Part I, Selby-Bigge §91 (EHU 10.13) | [`residualForce`](../corpus/chapters/Hume.lean#L77) |
 
 ## David Hume · An Enquiry Concerning the Principles of Morals
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-008 | [The circumstances of justice](texts/Hume.md#hum-008) | III, Part I (EPM 3.12) | [`conditionsOfJustice`](../corpus/chapters/Hume.lean#L70) |
-| HUM-009 | [A terminal object of desire](texts/Hume.md#hum-009) | Appendix I, argument V (EPM App. 1.18–20) | [`chainOfEnds`](../corpus/chapters/Hume.lean#L79) |
-| HUM-010 | [The vault and the benefit of a system](texts/Hume.md#hum-010) | Appendix III (EPM App. 3.5) | [`vault`](../corpus/chapters/Hume.lean#L94) |
+| HUM-008 | [The circumstances of justice](texts/Hume.md#hum-008) | III, Part I (EPM 3.12) | [`conditionsOfJustice`](../corpus/chapters/Hume.lean#L82) |
+| HUM-009 | [A terminal object of desire](texts/Hume.md#hum-009) | Appendix I, argument V (EPM App. 1.18–20) | [`chainOfEnds`](../corpus/chapters/Hume.lean#L91) |
+| HUM-010 | [The vault and the benefit of a system](texts/Hume.md#hum-010) | Appendix III (EPM App. 3.5) | [`vault`](../corpus/chapters/Hume.lean#L106) |
 
 ## David Hume · Dialogues Concerning Natural Religion
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-011 | [From houses to the universe](texts/Hume.md#hum-011) | Part II, Philo (DNR 2.8) | [`limitsOfTransfer`](../corpus/chapters/Hume.lean#L103) |
-| HUM-012 | [One plan and one designer](texts/Hume.md#hum-012) | Part V, Philo (DNR 5.8) | [`onePlan`](../corpus/chapters/Hume.lean#L111) |
-| HUM-013 | [Preventable evil and the priority of prevention](texts/Hume.md#hum-013) | Part X, Philo on Epicurus (DNR 10.24–25) | [`evilAndPrevention`](../corpus/chapters/Hume.lean#L120) |
+| HUM-011 | [How far the inference from houses can travel](texts/Hume.md#hum-011) | Part II, Philo (DNR 2.8) | [`limitsOfTransfer`](../corpus/chapters/Hume.lean#L115) |
+| HUM-012 | [Dividing the tasks of design](texts/Hume.md#hum-012) | Part V, Philo (DNR 5.8) | [`onePlan`](../corpus/chapters/Hume.lean#L123) |
+| HUM-013 | [Philo on willingness and the power to prevent an evil](texts/Hume.md#hum-013) | Part X, Philo on Epicurus (DNR 10.24–25) | [`evilAndPrevention`](../corpus/chapters/Hume.lean#L133) |
 
 ## David Hume · Essays. Of the First Principles of Government
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-014 | [Whose opinion sustains coercive rule?](texts/Hume.md#hum-014) | Of the First Principles of Government, ¶1 | [`opinionAndForce`](../corpus/chapters/Hume.lean#L128) |
+| HUM-014 | [Whose opinion sustains coercive rule?](texts/Hume.md#hum-014) | Of the First Principles of Government, ¶1 | [`opinionAndForce`](../corpus/chapters/Hume.lean#L140) |
 
 ## David Hume · Political Discourses. Of Interest
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-015 | [Five more pounds for everyone](texts/Hume.md#hum-015) | Of Interest, the overnight gift (In 9) | [`moneyAndInterest`](../corpus/chapters/Hume.lean#L136) |
+| HUM-015 | [Five more pounds for everyone](texts/Hume.md#hum-015) | Of Interest, three circumstances of interest and the overnight gift (In 9) | [`moneyAndInterest`](../corpus/chapters/Hume.lean#L149) |
 
 ## David Hume · The Natural History of Religion
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-016 | [The number of authors and their discernible attributes](texts/Hume.md#hum-016) | 1757, II, ¶2 (NHR 2.2) | [`indistinguishableRoles`](../corpus/chapters/Hume.lean#L146) |
+| HUM-016 | [The number of authors and their discernible attributes](texts/Hume.md#hum-016) | 1757, II, ¶2 (NHR 2.2) | [`indistinguishableRoles`](../corpus/chapters/Hume.lean#L163) |
 
 ## David Hume · An Abstract of a Book Lately Published
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-017 | [Adam and the motion of the second ball](texts/Hume.md#hum-017) | 1740, ¶11 (A 11) | [`adamWithoutExperience`](../corpus/chapters/Hume.lean#L155) |
+| HUM-017 | [Adam and the motion of the second ball](texts/Hume.md#hum-017) | 1740, ¶11 (A 11) | [`adamWithoutExperience`](../corpus/chapters/Hume.lean#L172) |
 
 ## David Hume · Of the Standard of Taste
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-018 | [Two reports about Sancho’s cask](texts/Hume.md#hum-018) | 1757, Sancho episode and following paragraph | [`jointReports`](../corpus/chapters/Hume.lean#L166) |
+| HUM-018 | [Two reports about Sancho’s cask](texts/Hume.md#hum-018) | 1757, Sancho episode and following paragraph | [`jointReports`](../corpus/chapters/Hume.lean#L183) |
 
 ## David Hume · An Enquiry Concerning Human Understanding
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-019 | [A forecast based only on the past](texts/Hume.md#hum-019) | IV, Part II, Selby-Bigge §§29–32 | [`noCertainForecast`](../corpus/chapters/Hume.lean#L176) |
-| HUM-020 | [Shared expectation with contrary outcomes](texts/Hume.md#hum-020) | V, Part I, Selby-Bigge §§36–38 | [`expectationWithoutSuccess`](../corpus/chapters/Hume.lean#L189) |
-| HUM-021 | [An expectation cannot determine the event](texts/Hume.md#hum-021) | IV, Part II and V, Part I, Selby-Bigge §§32, 38 | [`expectationAndEvent`](../corpus/chapters/Hume.lean#L203) |
+| HUM-019 | [A forecast based only on the past](texts/Hume.md#hum-019) | IV, Part II, Selby-Bigge §§29–32 | [`noCertainForecast`](../corpus/chapters/Hume.lean#L193) |
+| HUM-020 | [Shared expectation with contrary outcomes](texts/Hume.md#hum-020) | V, Part I, Selby-Bigge §§36–38 | [`expectationWithoutSuccess`](../corpus/chapters/Hume.lean#L206) |
+| HUM-021 | [Can the expectation alone identify the next outcome?](texts/Hume.md#hum-021) | IV, Part II and V, Part I, Selby-Bigge §§32, 38 | [`expectationAndEvent`](../corpus/chapters/Hume.lean#L220) |
 
 ## David Hume · An Enquiry Concerning the Principles of Morals
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-022 | [Preference requires some concern for the end](texts/Hume.md#hum-022) | Appendix I, paragraph beginning “But though reason” | [`concernForEnds`](../corpus/chapters/Hume.lean#L218) |
-| HUM-023 | [Agreement about tendencies and disagreement in preference](texts/Hume.md#hum-023) | Appendix I, same paragraph on reason and humanity | [`sharedAssessment`](../corpus/chapters/Hume.lean#L227) |
+| HUM-022 | [Preference requires some concern for the end](texts/Hume.md#hum-022) | Appendix I, paragraph beginning “But though reason” | [`concernForEnds`](../corpus/chapters/Hume.lean#L235) |
+| HUM-023 | [Agreement about tendencies and disagreement in preference](texts/Hume.md#hum-023) | Appendix I, same paragraph on reason and humanity | [`sharedAssessment`](../corpus/chapters/Hume.lean#L244) |
 
 ## Edmund Husserl · Über den Begriff der Zahl
 
@@ -318,61 +320,61 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUS-004 | [Opposed norms and an empty class of exemplars](texts/Husserl.md#hus-004) | 2nd ed., 1913, §14, pp. 41–42 (PDF 63–64) | [`opposedNorms`](../corpus/chapters/Husserl.lean#L58) |
-| HUS-005 | [Species differences and a common truth predicate](texts/Husserl.md#hus-005) | 2nd ed., 1913, §36, point 1, p. 117 (PDF 139) | [`speciesAndTruth`](../corpus/chapters/Husserl.lean#L70) |
+| HUS-004 | [Opposed norms and an empty class of exemplars](texts/Husserl.md#hus-004) | 2nd ed., 1913, §14, pp. 41–42 (PDF 63–64) | [`opposedNorms`](../corpus/chapters/Husserl.lean#L57) |
+| HUS-005 | [Species differences and a common truth predicate](texts/Husserl.md#hus-005) | 2nd ed., 1913, §36, point 1, p. 117 (PDF 139) | [`speciesAndTruth`](../corpus/chapters/Husserl.lean#L69) |
 
 ## Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUS-006 | [Meaning and reference in both directions](texts/Husserl.md#hus-006) | 2nd ed., 1913, I, §12, pp. 47–48 (PDF 58–59) | [`meaningAndReference`](../corpus/chapters/Husserl.lean#L81) |
-| HUS-007 | [Independence through nested wholes](texts/Husserl.md#hus-007) | 2nd ed., 1913, III, §14, Satz 3, pp. 262–263 (PDF 273–274) | [`independentPart`](../corpus/chapters/Husserl.lean#L97) |
-| HUS-008 | [A change of boundary can change independence](texts/Husserl.md#hus-008) | 2nd ed., 1913, III, §14, Satz 4, p. 263 (PDF 274) | [`smallerWhole`](../corpus/chapters/Husserl.lean#L105) |
-| HUS-009 | [Intending Jupiter without an existing referent](texts/Husserl.md#hus-009) | 2nd ed., 1913, V, §11, p. 373 (PDF 384) | [`emptyIntention`](../corpus/chapters/Husserl.lean#L121) |
+| HUS-006 | [Meaning and reference in both directions](texts/Husserl.md#hus-006) | 2nd ed., 1913, I, §12, pp. 47–48 (PDF 58–59) | [`meaningAndReference`](../corpus/chapters/Husserl.lean#L80) |
+| HUS-007 | [Independence through nested wholes](texts/Husserl.md#hus-007) | 2nd ed., 1913, III, §14, Satz 3, pp. 262–263 (PDF 273–274) | [`independentPart`](../corpus/chapters/Husserl.lean#L96) |
+| HUS-008 | [Dependence on enlargement of a whole and a limit on the converse](texts/Husserl.md#hus-008) | 2nd ed., 1913, III, §14, Satz 4, p. 263 (PDF 274) | [`smallerWhole`](../corpus/chapters/Husserl.lean#L105) |
+| HUS-009 | [Intending Jupiter without an existing referent](texts/Husserl.md#hus-009) | 2nd ed., 1913, V, §11, p. 373 (PDF 384) | [`emptyIntention`](../corpus/chapters/Husserl.lean#L127) |
 
 ## Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUS-010 | [The limits of originary givenness](texts/Husserl.md#hus-010) | 1913, §24, pp. 43–44 (PDF 57–58) | [`limitsOfGivenness`](../corpus/chapters/Husserl.lean#L132) |
-| HUS-011 | [The scope of epoché and the judgments left in use](texts/Husserl.md#hus-011) | 1913, §32, pp. 56–57 (PDF 70–71) | [`limitedSuspension`](../corpus/chapters/Husserl.lean#L145) |
-| HUS-012 | [The tree that can burn and its perceptual sense](texts/Husserl.md#hus-012) | 1913, §89, pp. 183–184 (PDF 197–198) | [`treeAndSense`](../corpus/chapters/Husserl.lean#L159) |
+| HUS-010 | [The limits of originary givenness](texts/Husserl.md#hus-010) | 1913, §24, pp. 43–44 (PDF 57–58) | [`limitsOfGivenness`](../corpus/chapters/Husserl.lean#L138) |
+| HUS-011 | [The scope of epoché and the judgments left in use](texts/Husserl.md#hus-011) | 1913, §32, pp. 56–57 (PDF 70–71) | [`limitedSuspension`](../corpus/chapters/Husserl.lean#L151) |
+| HUS-012 | [The tree that can burn and its perceptual sense](texts/Husserl.md#hus-012) | 1913, §89, pp. 183–184 (PDF 197–198) | [`treeAndSense`](../corpus/chapters/Husserl.lean#L165) |
 
 ## Edmund Husserl · Vorlesungen zur Phänomenologie des inneren Zeitbewußtseins
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUS-013 | [Even a single tone has duration](texts/Husserl.md#hus-013) | 1928, §7, p. 385 (PDF 24) | [`currentPhase`](../corpus/chapters/Husserl.lean#L166) |
-| HUS-014 | [Retention, prior perception and external occurrence](texts/Husserl.md#hus-014) | 1928, §13, pp. 393–394 (PDF 32–33) | [`retentionAndEvent`](../corpus/chapters/Husserl.lean#L177) |
+| HUS-013 | [The changing now within a single sustained tone](texts/Husserl.md#hus-013) | 1928, §7, p. 385 (PDF 24) | [`currentPhase`](../corpus/chapters/Husserl.lean#L174) |
+| HUS-014 | [Retention, prior perception and external occurrence](texts/Husserl.md#hus-014) | 1928, §13, pp. 393–394 (PDF 32–33) | [`retentionAndEvent`](../corpus/chapters/Husserl.lean#L191) |
 
 ## Edmund Husserl · Formale und transzendentale Logik
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUS-015 | [A necessary condition on jointly true judgments](texts/Husserl.md#hus-015) | 1929, §§14–15, pp. 48–49 (PDF 59–60) | [`truthAndConsistency`](../corpus/chapters/Husserl.lean#L192) |
-| HUS-016 | [The angle sum of a triangle and the color red](texts/Husserl.md#hus-016) | 1929, §90, pp. 195–196 (PDF 206–207) | [`restrictedBivalence`](../corpus/chapters/Husserl.lean#L202) |
+| HUS-015 | [A necessary condition on jointly true judgments](texts/Husserl.md#hus-015) | 1929, §§14–15, pp. 48–49 (PDF 59–60) | [`truthAndConsistency`](../corpus/chapters/Husserl.lean#L206) |
+| HUS-016 | [The angle sum of a triangle and the color red](texts/Husserl.md#hus-016) | 1929, §90, pp. 195–196 (PDF 206–207) | [`restrictedBivalence`](../corpus/chapters/Husserl.lean#L217) |
 
 ## Edmund Husserl · Philosophie als strenge Wissenschaft
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUS-017 | [Rigor and the use of proofs](texts/Husserl.md#hus-017) | Logos 1 (1910/11), pp. 340–341 (article PDF 52–53, volume PDF 348–349) | [`rigorAndMethod`](../corpus/chapters/Husserl.lean#L215) |
+| HUS-017 | [Rigor and the use of proofs](texts/Husserl.md#hus-017) | Logos 1 (1910/11), pp. 340–341 (article PDF 52–53, volume PDF 348–349) | [`rigorAndMethod`](../corpus/chapters/Husserl.lean#L231) |
 
 ## Edmund Husserl · Logische Untersuchungen II/2. Elemente einer phänomenologischen Aufklärung der Erkenntnis
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUS-018 | [The blackbird in the garden and the listener’s understanding](texts/Husserl.md#hus-018) | 2nd ed., 1921, VI, §4, pp. 14–16 (PDF 27–29) | [`blackbird`](../corpus/chapters/Husserl.lean#L224) |
+| HUS-018 | [The blackbird in the garden and the listener’s understanding](texts/Husserl.md#hus-018) | 2nd ed., 1921, VI, §4, pp. 14–16 (PDF 27–29) | [`blackbird`](../corpus/chapters/Husserl.lean#L240) |
 
 ## Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUS-019 | [The same table and numerically distinct perceptions](texts/Husserl.md#hus-019) | 1913, §41, pp. 73–74 (PDF 87–88) | [`tableRevisited`](../corpus/chapters/Husserl.lean#L239) |
-| HUS-020 | [One intended thing and varying profiles](texts/Husserl.md#hus-020) | 1913, §41, p. 74 (PDF 88) | [`shiftingProfiles`](../corpus/chapters/Husserl.lean#L245) |
-| HUS-021 | [Each side in turn and no simultaneous totality](texts/Husserl.md#hus-021) | 1913, §44, p. 80 (PDF 94) | [`sidesAlternate`](../corpus/chapters/Husserl.lean#L258) |
-| HUS-022 | [The scope of a claim under suspension](texts/Husserl.md#hus-022) | 1913, §§24, 32, pp. 43–44, 56–57 (PDF 70–71, cf. 57–58) | [`restrictedClaim`](../corpus/chapters/Husserl.lean#L267) |
-| HUS-023 | [The limits of what is currently displayed](texts/Husserl.md#hus-023) | 1913, §§24, 44, pp. 43–44, 80 (PDF 94, cf. 57–58) | [`presentAndPossible`](../corpus/chapters/Husserl.lean#L278) |
+| HUS-019 | [The same table and numerically distinct perceptions](texts/Husserl.md#hus-019) | 1913, §41, pp. 73–74 (PDF 87–88) | [`tableRevisited`](../corpus/chapters/Husserl.lean#L255) |
+| HUS-020 | [One intended thing and varying profiles](texts/Husserl.md#hus-020) | 1913, §41, p. 74 (PDF 88) | [`shiftingProfiles`](../corpus/chapters/Husserl.lean#L261) |
+| HUS-021 | [A visible side recedes as another comes into view](texts/Husserl.md#hus-021) | 1913, §44, p. 80 (PDF 94) | [`sidesAlternate`](../corpus/chapters/Husserl.lean#L274) |
+| HUS-022 | [The scope of a claim under suspension](texts/Husserl.md#hus-022) | 1913, §§24, 32, pp. 43–44, 56–57 (PDF 70–71, cf. 57–58) | [`restrictedClaim`](../corpus/chapters/Husserl.lean#L283) |
+| HUS-023 | [The limits of what is currently displayed](texts/Husserl.md#hus-023) | 1913, §§24, 44, pp. 43–44, 80 (PDF 94, cf. 57–58) | [`presentAndPossible`](../corpus/chapters/Husserl.lean#L294) |
 
 ## Benedictus de Spinoza · Ethica
 
@@ -382,12 +384,12 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | SPN-002 | [Disjoint attributes and shared ground](texts/Spinoza.md#spn-002) | Ip2 · Id3 | [`p1Apart`](../corpus/chapters/Spinoza.lean#L62) |
 | SPN-003 | [No cause without a common ground](texts/Spinoza.md#spn-003) | Ip3 · Ia4–5 | [`p1NoCommon`](../corpus/chapters/Spinoza.lean#L79) |
 | SPN-004 | [The sources of individuation](texts/Spinoza.md#spn-004) | Ip4 · Ia1, Id3–5 | [`p1Distinction`](../corpus/chapters/Spinoza.lean#L85) |
-| SPN-005 | [What remains after modifications are set aside](texts/Spinoza.md#spn-005) | Ip4 · Ip5 dem., Ip1 | [`p1Distinguish`](../corpus/chapters/Spinoza.lean#L95) |
+| SPN-005 | [What remains after modifications are set aside](texts/Spinoza.md#spn-005) | Ip5 dem. · Ip4, Ip1 | [`p1Distinguish`](../corpus/chapters/Spinoza.lean#L95) |
 | SPN-006 | [A common attribute and identity of substance](texts/Spinoza.md#spn-006) | Ip5 · Id4, Ip4 | [`p1Shared`](../corpus/chapters/Spinoza.lean#L100) |
 | SPN-007 | [Why one substance cannot produce another](texts/Spinoza.md#spn-007) | Ip6 · Ip2–3, Ip5 | [`p1NoProduction`](../corpus/chapters/Spinoza.lean#L110) |
 | SPN-008 | [A shorter route excluding external production](texts/Spinoza.md#spn-008) | Ip6c, second proof · Ia4, Id3 | [`p1External`](../corpus/chapters/Spinoza.lean#L122) |
 | SPN-009 | [Existence belongs to the nature of substance](texts/Spinoza.md#spn-009) | Ip7 · Ip6c, Id1 | [`p1Being`](../corpus/chapters/Spinoza.lean#L126) |
-| SPN-010 | [A substance cannot be conceived as absent](texts/Spinoza.md#spn-010) | Ip7 · Ia7, Ip11 dem. 1 | [`p1Necessity`](../corpus/chapters/Spinoza.lean#L133) |
+| SPN-010 | [A substance cannot be conceived as absent](texts/Spinoza.md#spn-010) | Ip7 and Ip11 dem. 1 · Ia7 | [`p1Necessity`](../corpus/chapters/Spinoza.lean#L133) |
 | SPN-011 | [A limit would require a second substance](texts/Spinoza.md#spn-011) | Ip8 · Id2, Ip5, Ip7 | [`p1Unbounded`](../corpus/chapters/Spinoza.lean#L137) |
 | SPN-012 | [Greater reality as strict inclusion](texts/Spinoza.md#spn-012) | Ip9 · Id4 | [`p1Reality`](../corpus/chapters/Spinoza.lean#L147) |
 | SPN-013 | [Conceptual independence of an attribute](texts/Spinoza.md#spn-013) | Ip10 · Id3–4 | [`p1Attribute`](../corpus/chapters/Spinoza.lean#L161) |
@@ -410,108 +412,108 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | SPN-030 | [Coincidence of the explanatory attributes](texts/Spinoza.md#spn-030) | Ip20 · Id8, Ip19 | [`p1Identity`](../corpus/chapters/Spinoza.lean#L359) |
 | SPN-031 | [Why an immediate effect cannot have a bound](texts/Spinoza.md#spn-031) | Ip21 dem. · Id2 | [`p1Immediate`](../corpus/chapters/Spinoza.lean#L374) |
 | SPN-032 | [Consequences through an infinite modification](texts/Spinoza.md#spn-032) | Ip22 · Ip21 | [`p1Mediated`](../corpus/chapters/Spinoza.lean#L385) |
-| SPN-033 | [Two routes for a necessary infinite mode](texts/Spinoza.md#spn-033) | Ip23 · Ip15, Ip21–22 | [`p1Origin`](../corpus/chapters/Spinoza.lean#L395) |
-| SPN-034 | [Causal dependence without existence by essence](texts/Spinoza.md#spn-034) | Ip24 · Id1, Ip14, Ip18 | [`p1Produced`](../corpus/chapters/Spinoza.lean#L406) |
-| SPN-035 | [The cause of existence and of essence](texts/Spinoza.md#spn-035) | Ip25s · Ip16 | [`p1EssenceCause`](../corpus/chapters/Spinoza.lean#L415) |
-| SPN-036 | [A particular mode expresses a divine attribute](texts/Spinoza.md#spn-036) | Ip25c · Id5, Ip15 | [`p1Expression`](../corpus/chapters/Spinoza.lean#L422) |
-| SPN-037 | [A positive ground fixes an operation](texts/Spinoza.md#spn-037) | Ip26–27 · Ia3, Ip16, Ip25 | [`p1Conditioned`](../corpus/chapters/Spinoza.lean#L440) |
-| SPN-038 | [No unilateral release from determination](texts/Spinoza.md#spn-038) | Ip27 · Ia3, Ip26 | [`p1NoRelease`](../corpus/chapters/Spinoza.lean#L461) |
-| SPN-039 | [A finite thing needs a finite antecedent](texts/Spinoza.md#spn-039) | Ip28 dem. · Ip21–22 | [`p1Predecessor`](../corpus/chapters/Spinoza.lean#L469) |
-| SPN-040 | [No prescribed finite depth ends the inquiry](texts/Spinoza.md#spn-040) | Ip28 dem., iteration | [`p1Regress`](../corpus/chapters/Spinoza.lean#L481) |
-| SPN-041 | [A two-cycle passes every finite depth test](texts/Spinoza.md#spn-041) | Ip28 dem., iteration | [`p1Recurrence`](../corpus/chapters/Spinoza.lean#L504) |
-| SPN-042 | [Determination of existence and operation](texts/Spinoza.md#spn-042) | Ip29 · Ip15–16, Ip26–27 | [`p1Determinate`](../corpus/chapters/Spinoza.lean#L509) |
-| SPN-043 | [What a true idea can have as its object](texts/Spinoza.md#spn-043) | Ip30 · Ia6, Ip14–15 | [`p1Intellect`](../corpus/chapters/Spinoza.lean#L518) |
-| SPN-044 | [Intellect in act as produced nature](texts/Spinoza.md#spn-044) | Ip31 · Ip29s, Id5 | [`p1NaturaNaturata`](../corpus/chapters/Spinoza.lean#L531) |
-| SPN-045 | [A finite or infinite will requires a cause](texts/Spinoza.md#spn-045) | Ip32 · Id7, Ip23, Ip28 | [`p1Will`](../corpus/chapters/Spinoza.lean#L540) |
-| SPN-046 | [A unique order under a functional dependence](texts/Spinoza.md#spn-046) | Ip33 · Ip11, Ip14, Ip29 | [`p1SingleOrder`](../corpus/chapters/Spinoza.lean#L553) |
-| SPN-047 | [A single source with two admissible outputs](texts/Spinoza.md#spn-047) | Ip33 dem., dependence test | [`p1ManyOrders`](../corpus/chapters/Spinoza.lean#L562) |
-| SPN-048 | [Power and essence by their causal range](texts/Spinoza.md#spn-048) | Ip34 · Ip11, Ip16c1 | [`p1PowerProfile`](../corpus/chapters/Spinoza.lean#L570) |
-| SPN-049 | [What lies in divine power exists necessarily](texts/Spinoza.md#spn-049) | Ip35 · Ip34, Ip16 | [`p1Power`](../corpus/chapters/Spinoza.lean#L582) |
-| SPN-050 | [From determinate expression to some effect](texts/Spinoza.md#spn-050) | Ip36 · Ip16, Ip25c, Ip34 | [`p1Effect`](../corpus/chapters/Spinoza.lean#L589) |
-| SPN-051 | [The objection from divine perfection](texts/Spinoza.md#spn-051) | I Appendix · Gebhardt II, 80 | [`p1End`](../corpus/chapters/Spinoza.lean#L600) |
-| SPN-052 | [The falling stone and an alleged intention](texts/Spinoza.md#spn-052) | I Appendix · Gebhardt II, 80–81 | [`p1Stone`](../corpus/chapters/Spinoza.lean#L606) |
-| SPN-053 | [A particular thought and its attribute](texts/Spinoza.md#spn-053) | IIp1, demonstration from Ip25c | [`p2Aspect`](../corpus/chapters/Spinoza.lean#L618) |
-| SPN-054 | [Thought and extension of one bearer](texts/Spinoza.md#spn-054) | IIp2, with IIp1 and IId1 | [`p2Attributes`](../corpus/chapters/Spinoza.lean#L625) |
-| SPN-055 | [Causes considered under an attribute](texts/Spinoza.md#spn-055) | IIp6, demonstration with IIp5 and Ia4 | [`p2Within`](../corpus/chapters/Spinoza.lean#L636) |
-| SPN-056 | [From causal order to the order of ideas](texts/Spinoza.md#spn-056) | IIp7, demonstration from Ia4 | [`p2Order`](../corpus/chapters/Spinoza.lean#L643) |
-| SPN-057 | [A preserved order need not be reflected](texts/Spinoza.md#spn-057) | IIp7, demonstration and scholium | [`p2OrderGap`](../corpus/chapters/Spinoza.lean#L649) |
-| SPN-058 | [Human existence and substantial being](texts/Spinoza.md#spn-058) | IIp10, via Ip7 and IIa1 | [`p2Human`](../corpus/chapters/Spinoza.lean#L658) |
-| SPN-059 | [A human individual as a dependent mode](texts/Spinoza.md#spn-059) | IIp10c, with Ip15 | [`p2HumanMode`](../corpus/chapters/Spinoza.lean#L662) |
-| SPN-060 | [The finite object of the constitutive idea](texts/Spinoza.md#spn-060) | IIp11, demonstration | [`p2Object`](../corpus/chapters/Spinoza.lean#L670) |
-| SPN-061 | [How the constitutive object is identified as the body](texts/Spinoza.md#spn-061) | IIp13, with IIp11 and IIp12 | [`p2Body`](../corpus/chapters/Spinoza.lean#L678) |
-| SPN-062 | [Two natures involved in one affection](texts/Spinoza.md#spn-062) | IIp16, demonstration with Ia4 | [`p2Joint`](../corpus/chapters/Spinoza.lean#L700) |
-| SPN-063 | [Recall through a reinstated bodily disposition](texts/Spinoza.md#spn-063) | IIp18, with IIp17c and IIp18s | [`p2Memory`](../corpus/chapters/Spinoza.lean#L706) |
-| SPN-064 | [Perceiving the ideas of bodily affections](texts/Spinoza.md#spn-064) | IIp23, positive argument using IIp22 | [`p2Reflexive`](../corpus/chapters/Spinoza.lean#L712) |
-| SPN-065 | [Adequacy and truth](texts/Spinoza.md#spn-065) | IIp34, with IIp11c and IIp32 | [`p2True`](../corpus/chapters/Spinoza.lean#L722) |
-| SPN-066 | [The apparent distance of the sun after correction](texts/Spinoza.md#spn-066) | IIp35s, with IIp17s | [`p2sun`](../corpus/chapters/Spinoza.lean#L726) |
-| SPN-067 | [No test of correction from apparent nearness alone](texts/Spinoza.md#spn-067) | IIp35s, solar example | [`p2ImageTest`](../corpus/chapters/Spinoza.lean#L731) |
-| SPN-068 | [Finite consequences of a common notion](texts/Spinoza.md#spn-068) | IIp40, with IIp38 and IIp40s1 | [`p2Common`](../corpus/chapters/Spinoza.lean#L745) |
-| SPN-069 | [The three kinds of knowledge and the source of error](texts/Spinoza.md#spn-069) | IIp41, with IIp40s2 and IIp34 | [`p2Higher`](../corpus/chapters/Spinoza.lean#L759) |
-| SPN-070 | [Knowing that one knows](texts/Spinoza.md#spn-070) | IIp43, demonstration via IIp34 | [`p2Certainty`](../corpus/chapters/Spinoza.lean#L765) |
-| SPN-071 | [Particular affirmations and ideas](texts/Spinoza.md#spn-071) | IIp49, demonstration with IId2 | [`p2Volition`](../corpus/chapters/Spinoza.lean#L773) |
-| SPN-072 | [Mutual dependence without identity](texts/Spinoza.md#spn-072) | IIp49, test of the identity step | [`p2VolitionGap`](../corpus/chapters/Spinoza.lean#L781) |
-| SPN-073 | [What an idea produces through a mind](texts/Spinoza.md#spn-073) | IIIp1, with IIId1–2 and Ip36 | [`p3Effects`](../corpus/chapters/Spinoza.lean#L793) |
-| SPN-074 | [Neither body nor mind determines the other across attributes](texts/Spinoza.md#spn-074) | IIIp2, with IIp6 | [`p3Distinct`](../corpus/chapters/Spinoza.lean#L803) |
-| SPN-075 | [Adequate and inadequate sources of a determination](texts/Spinoza.md#spn-075) | IIIp3, with IIIp1 | [`p3source`](../corpus/chapters/Spinoza.lean#L811) |
-| SPN-076 | [From a common notion to an adequately caused effect](texts/Spinoza.md#spn-076) | IIIp1, application of IIp38 and IIp40 | [`p3CommonAction`](../corpus/chapters/Spinoza.lean#L821) |
-| SPN-077 | [An internal principle cannot destroy what it affirms](texts/Spinoza.md#spn-077) | IIIp4, demonstration | [`p3External`](../corpus/chapters/Spinoza.lean#L836) |
-| SPN-078 | [Destructive opposition and coexistence](texts/Spinoza.md#spn-078) | IIIp5, with IIIp4 | [`p3Contrary`](../corpus/chapters/Spinoza.lean#L841) |
-| SPN-079 | [The positive step to striving](texts/Spinoza.md#spn-079) | IIIp6, with IIIp4–5 and Ip25c, Ip34 | [`p3Conatus`](../corpus/chapters/Spinoza.lean#L848) |
-| SPN-080 | [Incompatibility does not entail active resistance](texts/Spinoza.md#spn-080) | IIIp6, test of the positive step | [`p3ConatusGap`](../corpus/chapters/Spinoza.lean#L855) |
-| SPN-081 | [Striving and actual essence under an identity condition](texts/Spinoza.md#spn-081) | IIIp7, with IIIp6 and Ip29, Ip36 | [`p3Essence`](../corpus/chapters/Spinoza.lean#L865) |
-| SPN-082 | [No expiry fixed by the thing itself](texts/Spinoza.md#spn-082) | IIIp8, with IIIp4 | [`p3Indefinite`](../corpus/chapters/Spinoza.lean#L878) |
-| SPN-083 | [Indefinite striving with a finite lifetime](texts/Spinoza.md#spn-083) | IIIp8, test of duration | [`p3FiniteLife`](../corpus/chapters/Spinoza.lean#L887) |
-| SPN-084 | [Awareness of one's striving](texts/Spinoza.md#spn-084) | IIIp9, via IIIp7 and IIp23 | [`p3Awareness`](../corpus/chapters/Spinoza.lean#L900) |
-| SPN-085 | [Directions of change in bodily and mental power](texts/Spinoza.md#spn-085) | IIIp11 and scholium, with IIp7 | [`p3Transition`](../corpus/chapters/Spinoza.lean#L917) |
-| SPN-086 | [Co-affection and the return of an affect](texts/Spinoza.md#spn-086) | IIIp14, with IIp18 | [`p3Association`](../corpus/chapters/Spinoza.lean#L923) |
-| SPN-087 | [A neutral cue and an accidental affective cause](texts/Spinoza.md#spn-087) | IIIp15, with IIIp14 | [`p3Accident`](../corpus/chapters/Spinoza.lean#L930) |
-| SPN-088 | [Imitation of affects and prior neutrality](texts/Spinoza.md#spn-088) | IIIp27, with IIp16–17 | [`p3Imitation`](../corpus/chapters/Spinoza.lean#L940) |
-| SPN-089 | [Joy in contemplating one's activity](texts/Spinoza.md#spn-089) | IIIp58, with IIIp53 and IIp43 | [`p3ActiveJoy`](../corpus/chapters/Spinoza.lean#L950) |
-| SPN-090 | [Which primary affects can be active](texts/Spinoza.md#spn-090) | IIIp59, with IIIp11s | [`p3ActiveKinds`](../corpus/chapters/Spinoza.lean#L958) |
-| SPN-091 | [A stronger thing at each finite step](texts/Spinoza.md#spn-091) | IVp3, IVa1 | [`p4outside`](../corpus/chapters/Spinoza.lean#L978) |
-| SPN-092 | [Bodily opposition and the force of a checking affect](texts/Spinoza.md#spn-092) | IVp7 and corollary, IIp12, IIIp5 | [`p4check`](../corpus/chapters/Spinoza.lean#L988) |
-| SPN-093 | [Truth considered apart from affective force](texts/Spinoza.md#spn-093) | IVp14, IVp7–8 | [`p4truth`](../corpus/chapters/Spinoza.lean#L999) |
-| SPN-094 | [A rational desire can be overpowered](texts/Spinoza.md#spn-094) | IVp15, IVp3 and IVp7 | [`p4overcome`](../corpus/chapters/Spinoza.lean#L1011) |
-| SPN-095 | [Testing the converse of the restraint condition](texts/Spinoza.md#spn-095) | IVp7, IVp15 | [`p4forceGap`](../corpus/chapters/Spinoza.lean#L1020) |
-| SPN-096 | [Virtue and an adequate determination](texts/Spinoza.md#spn-096) | IVp23, IVd8, IIIp1 and IIIp3 | [`p4virtue`](../corpus/chapters/Spinoza.lean#L1043) |
-| SPN-097 | [Reason and the pursuit of one's true interest](texts/Spinoza.md#spn-097) | IVp24, IVp22c, IIIp3 | [`p4reason`](../corpus/chapters/Spinoza.lean#L1049) |
-| SPN-098 | [Knowing God as the highest cognitive good](texts/Spinoza.md#spn-098) | IVp28, IVp26–27, Ip15 | [`p4highest`](../corpus/chapters/Spinoza.lean#L1057) |
-| SPN-099 | [One highest good available to all](texts/Spinoza.md#spn-099) | IVp36, IVp28, IIp47 | [`p4shared`](../corpus/chapters/Spinoza.lean#L1063) |
-| SPN-100 | [The shared benefit of rational action](texts/Spinoza.md#spn-100) | IVp35, IVp19 and IVp31c | [`p4agreement`](../corpus/chapters/Spinoza.lean#L1071) |
-| SPN-101 | [Seeking understanding for others](texts/Spinoza.md#spn-101) | IVp37, IVp35c1 and IVp26 | [`p4others`](../corpus/chapters/Spinoza.lean#L1079) |
-| SPN-102 | [Common access without mutual concern](texts/Spinoza.md#spn-102) | IVp36–37 | [`p4shareGap`](../corpus/chapters/Spinoza.lean#L1089) |
-| SPN-103 | [Common law without fear as motive](texts/Spinoza.md#spn-103) | IVp73, IVp37s2 and IVp63 | [`p4citizen`](../corpus/chapters/Spinoza.lean#L1095) |
-| SPN-104 | [Civil freedom under an additional opportunity criterion](texts/Spinoza.md#spn-104) | IVp73 | [`p4civilPower`](../corpus/chapters/Spinoza.lean#L1111) |
-| SPN-105 | [A clear idea and the cessation of passivity](texts/Spinoza.md#spn-105) | Vp3, IIp21s, IIIp3 | [`p5clear`](../corpus/chapters/Spinoza.lean#L1119) |
-| SPN-106 | [Some understanding of each affect](texts/Spinoza.md#spn-106) | Vp4c and scholium, Vp3 | [`p5aspects`](../corpus/chapters/Spinoza.lean#L1127) |
-| SPN-107 | [Partial understanding and a residual passion](texts/Spinoza.md#spn-107) | Vp4s, Vp3 | [`p5partial`](../corpus/chapters/Spinoza.lean#L1135) |
-| SPN-108 | [Referring images to the idea of God](texts/Spinoza.md#spn-108) | Vp14, Vp4 and Ip15 | [`p5towards`](../corpus/chapters/Spinoza.lean#L1141) |
-| SPN-109 | [Self-understanding and love toward God](texts/Spinoza.md#spn-109) | Vp15, Vp14, IIIp53 and III Definitions of the Affects 6 | [`p5self`](../corpus/chapters/Spinoza.lean#L1148) |
-| SPN-110 | [No love or hatred requiring a transition](texts/Spinoza.md#spn-110) | Vp17c, Ip20c2 and III Definitions of the Affects 2–3 | [`p5transition`](../corpus/chapters/Spinoza.lean#L1159) |
-| SPN-111 | [Memory depends on bodily duration](texts/Spinoza.md#spn-111) | Vp21, IIp17s and IIp18s | [`p5memory`](../corpus/chapters/Spinoza.lean#L1165) |
-| SPN-112 | [An eternal aspect of mind](texts/Spinoza.md#spn-112) | Vp23, Vp22 and IIp13 | [`p5remains`](../corpus/chapters/Spinoza.lean#L1170) |
-| SPN-113 | [Eternity distinguished from persistence of memory](texts/Spinoza.md#spn-113) | Vp23s, Vp21 and Vp34s | [`p5duration`](../corpus/chapters/Spinoza.lean#L1178) |
-| SPN-114 | [Intuition and the highest object](texts/Spinoza.md#spn-114) | Vp25, Vp24, IVp28 and IIp40s2 | [`p5third`](../corpus/chapters/Spinoza.lean#L1208) |
-| SPN-115 | [Acquiescence in the exercise of understanding](texts/Spinoza.md#spn-115) | Vp27, Vp25 and III Definitions of the Affects 25 | [`p5joy`](../corpus/chapters/Spinoza.lean#L1212) |
-| SPN-116 | [The source of a first desire for intuitive knowledge](texts/Spinoza.md#spn-116) | Vp28, IIp40s2 | [`p5origin`](../corpus/chapters/Spinoza.lean#L1218) |
-| SPN-117 | [Delight accompanied by the idea of an eternal cause](texts/Spinoza.md#spn-117) | Vp32 and corollary, Vp27 and Vp30 | [`p5intellectual`](../corpus/chapters/Spinoza.lean#L1226) |
-| SPN-118 | [Eternity along a necessary dependence](texts/Spinoza.md#spn-118) | Vp33, Vp31 and Ia3 | [`p5ever`](../corpus/chapters/Spinoza.lean#L1235) |
-| SPN-119 | [Divine self-love without an increase in perfection](texts/Spinoza.md#spn-119) | Vp35, Vp33s and Vp17c | [`p5selfLove`](../corpus/chapters/Spinoza.lean#L1245) |
-| SPN-120 | [The mind's love as divine self-love under a restriction](texts/Spinoza.md#spn-120) | Vp36, Vp32c, Ip25c and IIp11c | [`p5part`](../corpus/chapters/Spinoza.lean#L1254) |
-| SPN-121 | [Restriction need not be identity with the whole](texts/Spinoza.md#spn-121) | Vp36 | [`p5wholeGap`](../corpus/chapters/Spinoza.lean#L1264) |
-| SPN-122 | [Understanding, vulnerability and fear of death](texts/Spinoza.md#spn-122) | Vp38, Vp37, Vp29 and Vp23 | [`p5exposure`](../corpus/chapters/Spinoza.lean#L1271) |
-| SPN-123 | [A practical conclusion without knowledge of eternity](texts/Spinoza.md#spn-123) | Vp41, IVp22c, IVp24 and IVp37 | [`p5priority`](../corpus/chapters/Spinoza.lean#L1281) |
-| SPN-124 | [Blessedness as a virtuous activity](texts/Spinoza.md#spn-124) | Vp42, Vp36s, Vp32c, IIIp3 and IVd8 | [`p5blessed`](../corpus/chapters/Spinoza.lean#L1291) |
-| SPN-125 | [From blessedness to the power of restraint](texts/Spinoza.md#spn-125) | Vp42, Vp3c, Vp32 and Vp38 | [`p5control`](../corpus/chapters/Spinoza.lean#L1299) |
-| SPN-126 | [Why the order of explanation matters](texts/Spinoza.md#spn-126) | Vp42, second step of the proof | [`p5direction`](../corpus/chapters/Spinoza.lean#L1309) |
-| SPN-127 | [Which affect comes under greater control?](texts/Spinoza.md#spn-127) | Vp3c in the proof of Vp42 | [`p5localPower`](../corpus/chapters/Spinoza.lean#L1323) |
-| SPN-128 | [Blessedness and a gain in power over a particular appetite](texts/Spinoza.md#spn-128) | Vp42, second step of the proof, Vp32 and Vp3c | [`p5measured`](../corpus/chapters/Spinoza.lean#L1336) |
-| SPN-129 | [A gain in understanding outside the relevant class](texts/Spinoza.md#spn-129) | Vp42, Vp3c and Vp38 | [`p5scopeGap`](../corpus/chapters/Spinoza.lean#L1349) |
-| SPN-130 | [What a finite checking force can overcome](texts/Spinoza.md#spn-130) | IVp7, IVp3 and the scope of Vp42 | [`p5finitePower`](../corpus/chapters/Spinoza.lean#L1368) |
-| SPN-131 | [A wider range of successful restraint without universal mastery](texts/Spinoza.md#spn-131) | Vp42 read with IVp7 and IVp15 | [`p5exerciseGap`](../corpus/chapters/Spinoza.lean#L1384) |
-| SPN-132 | [Can public abstention identify self-command?](texts/Spinoza.md#spn-132) | III Definitions of the Affects 48, explanation, IIIp56s and Vp42 | [`p5abstention`](../corpus/chapters/Spinoza.lean#L1398) |
-| SPN-133 | [The exercise of a power and the order of explanation](texts/Spinoza.md#spn-133) | Vp42, proposition and conclusion of the proof | [`p5priorityOfJoy`](../corpus/chapters/Spinoza.lean#L1413) |
-| SPN-134 | [Why the act must be related to the power in question](texts/Spinoza.md#spn-134) | Vp42, final inference of the proof | [`p5actGap`](../corpus/chapters/Spinoza.lean#L1423) |
+| SPN-033 | [Two routes for a necessary infinite mode](texts/Spinoza.md#spn-033) | Ip23 · Ip15, Ip21–22 | [`p1Origin`](../corpus/chapters/Spinoza.lean#L396) |
+| SPN-034 | [Causal dependence without existence by essence](texts/Spinoza.md#spn-034) | Ip24 · Id1, Ip14, Ip18 | [`p1Produced`](../corpus/chapters/Spinoza.lean#L411) |
+| SPN-035 | [The cause of existence and of essence](texts/Spinoza.md#spn-035) | Ip25s · Ip16 | [`p1EssenceCause`](../corpus/chapters/Spinoza.lean#L420) |
+| SPN-036 | [A particular mode expresses a divine attribute](texts/Spinoza.md#spn-036) | Ip25c · Id5, Ip15 | [`p1Expression`](../corpus/chapters/Spinoza.lean#L427) |
+| SPN-037 | [A positive ground fixes an operation](texts/Spinoza.md#spn-037) | Ip26–27 · Ia3, Ip16, Ip25 | [`p1Conditioned`](../corpus/chapters/Spinoza.lean#L445) |
+| SPN-038 | [No unilateral release from determination](texts/Spinoza.md#spn-038) | Ip27 · Ia3, Ip26 | [`p1NoRelease`](../corpus/chapters/Spinoza.lean#L466) |
+| SPN-039 | [A finite thing needs a finite antecedent](texts/Spinoza.md#spn-039) | Ip28 dem. · Ip21–22 | [`p1Predecessor`](../corpus/chapters/Spinoza.lean#L474) |
+| SPN-040 | [No prescribed finite depth ends the inquiry](texts/Spinoza.md#spn-040) | Ip28 dem., iteration | [`p1Regress`](../corpus/chapters/Spinoza.lean#L486) |
+| SPN-041 | [A two-cycle passes every finite depth test](texts/Spinoza.md#spn-041) | Ip28 dem., iteration | [`p1Recurrence`](../corpus/chapters/Spinoza.lean#L509) |
+| SPN-042 | [Determination of existence and operation](texts/Spinoza.md#spn-042) | Ip29 · Ip15–16, Ip26–27 | [`p1Determinate`](../corpus/chapters/Spinoza.lean#L514) |
+| SPN-043 | [What a true idea can have as its object](texts/Spinoza.md#spn-043) | Ip30 · Ia6, Ip14–15 | [`p1Intellect`](../corpus/chapters/Spinoza.lean#L523) |
+| SPN-044 | [Intellect in act as produced nature](texts/Spinoza.md#spn-044) | Ip31 · Ip29s, Id5 | [`p1NaturaNaturata`](../corpus/chapters/Spinoza.lean#L536) |
+| SPN-045 | [A finite or infinite will requires a cause](texts/Spinoza.md#spn-045) | Ip32 · Id7, Ip23, Ip28 | [`p1Will`](../corpus/chapters/Spinoza.lean#L545) |
+| SPN-046 | [A unique order under a functional dependence](texts/Spinoza.md#spn-046) | Ip33 · Ip11, Ip14, Ip29 | [`p1SingleOrder`](../corpus/chapters/Spinoza.lean#L558) |
+| SPN-047 | [A single source with two admissible outputs](texts/Spinoza.md#spn-047) | Ip33 dem., dependence test | [`p1ManyOrders`](../corpus/chapters/Spinoza.lean#L567) |
+| SPN-048 | [Power and essence by their causal range](texts/Spinoza.md#spn-048) | Ip34 · Ip11, Ip16c1 | [`p1PowerProfile`](../corpus/chapters/Spinoza.lean#L575) |
+| SPN-049 | [What lies in divine power exists necessarily](texts/Spinoza.md#spn-049) | Ip35 · Ip34, Ip16 | [`p1Power`](../corpus/chapters/Spinoza.lean#L587) |
+| SPN-050 | [From determinate expression to some effect](texts/Spinoza.md#spn-050) | Ip36 · Ip16, Ip25c, Ip34 | [`p1Effect`](../corpus/chapters/Spinoza.lean#L594) |
+| SPN-051 | [The objection from divine perfection](texts/Spinoza.md#spn-051) | I Appendix · Gebhardt II, 80 | [`p1End`](../corpus/chapters/Spinoza.lean#L605) |
+| SPN-052 | [The falling stone and an alleged intention](texts/Spinoza.md#spn-052) | I Appendix · Gebhardt II, 80–81 | [`p1Stone`](../corpus/chapters/Spinoza.lean#L613) |
+| SPN-053 | [A particular thought and its attribute](texts/Spinoza.md#spn-053) | IIp1, demonstration from Ip25c | [`p2Aspect`](../corpus/chapters/Spinoza.lean#L632) |
+| SPN-054 | [Thought and extension of one bearer](texts/Spinoza.md#spn-054) | IIp2, with IIp1 and IId1 | [`p2Attributes`](../corpus/chapters/Spinoza.lean#L639) |
+| SPN-055 | [Causes considered under an attribute](texts/Spinoza.md#spn-055) | IIp6, demonstration with IIp5 and Ia4 | [`p2Within`](../corpus/chapters/Spinoza.lean#L650) |
+| SPN-056 | [From causal order to the order of ideas](texts/Spinoza.md#spn-056) | IIp7, demonstration from Ia4 | [`p2Order`](../corpus/chapters/Spinoza.lean#L658) |
+| SPN-057 | [A preserved order need not be reflected](texts/Spinoza.md#spn-057) | IIp7, demonstration and scholium | [`p2OrderGap`](../corpus/chapters/Spinoza.lean#L664) |
+| SPN-058 | [Human existence and substantial being](texts/Spinoza.md#spn-058) | IIp10, via Ip7 and IIa1 | [`p2Human`](../corpus/chapters/Spinoza.lean#L673) |
+| SPN-059 | [A human individual as a dependent mode](texts/Spinoza.md#spn-059) | IIp10c, with Ip15 | [`p2HumanMode`](../corpus/chapters/Spinoza.lean#L677) |
+| SPN-060 | [The finite object of the constitutive idea](texts/Spinoza.md#spn-060) | IIp11, demonstration | [`p2Object`](../corpus/chapters/Spinoza.lean#L685) |
+| SPN-061 | [How the constitutive object is identified as the body](texts/Spinoza.md#spn-061) | IIp13, with IIp11 and IIp12 | [`p2Body`](../corpus/chapters/Spinoza.lean#L693) |
+| SPN-062 | [Two natures involved in one affection](texts/Spinoza.md#spn-062) | IIp16, demonstration with Ia4 | [`p2Joint`](../corpus/chapters/Spinoza.lean#L715) |
+| SPN-063 | [Recall through a reinstated bodily disposition](texts/Spinoza.md#spn-063) | IIp18, with IIp17c and IIp18s | [`p2Memory`](../corpus/chapters/Spinoza.lean#L721) |
+| SPN-064 | [Perceiving the ideas of bodily affections](texts/Spinoza.md#spn-064) | IIp23, positive argument using IIp22 | [`p2Reflexive`](../corpus/chapters/Spinoza.lean#L727) |
+| SPN-065 | [Adequacy and truth](texts/Spinoza.md#spn-065) | IIp34, with IIp11c and IIp32 | [`p2True`](../corpus/chapters/Spinoza.lean#L737) |
+| SPN-066 | [The apparent distance of the sun after correction](texts/Spinoza.md#spn-066) | IIp35s, with IIp17s | [`p2sun`](../corpus/chapters/Spinoza.lean#L741) |
+| SPN-067 | [No test of correction from apparent nearness alone](texts/Spinoza.md#spn-067) | IIp35s, solar example | [`p2ImageTest`](../corpus/chapters/Spinoza.lean#L746) |
+| SPN-068 | [Finite consequences of a common notion](texts/Spinoza.md#spn-068) | IIp40, with IIp38 and IIp40s1 | [`p2Common`](../corpus/chapters/Spinoza.lean#L760) |
+| SPN-069 | [The three kinds of knowledge and the source of error](texts/Spinoza.md#spn-069) | IIp41, with IIp40s2 and IIp34 | [`p2Higher`](../corpus/chapters/Spinoza.lean#L774) |
+| SPN-070 | [Knowing that one knows](texts/Spinoza.md#spn-070) | IIp43, demonstration via IIp34 | [`p2Certainty`](../corpus/chapters/Spinoza.lean#L780) |
+| SPN-071 | [Particular affirmations and ideas](texts/Spinoza.md#spn-071) | IIp49, demonstration with IId2 | [`p2Volition`](../corpus/chapters/Spinoza.lean#L788) |
+| SPN-072 | [Mutual dependence without identity](texts/Spinoza.md#spn-072) | IIp49, test of the identity step | [`p2VolitionGap`](../corpus/chapters/Spinoza.lean#L796) |
+| SPN-073 | [What an idea produces through a mind](texts/Spinoza.md#spn-073) | IIIp1, with IIId1–2 and Ip36 | [`p3Effects`](../corpus/chapters/Spinoza.lean#L808) |
+| SPN-074 | [Neither body nor mind determines the other across attributes](texts/Spinoza.md#spn-074) | IIIp2, with IIp6 | [`p3Distinct`](../corpus/chapters/Spinoza.lean#L818) |
+| SPN-075 | [Adequate and inadequate sources of a determination](texts/Spinoza.md#spn-075) | IIIp3, with IIIp1 | [`p3source`](../corpus/chapters/Spinoza.lean#L828) |
+| SPN-076 | [From a common notion to an adequately caused effect](texts/Spinoza.md#spn-076) | IIIp1, application of IIp38 and IIp40 | [`p3CommonAction`](../corpus/chapters/Spinoza.lean#L836) |
+| SPN-077 | [An internal principle cannot destroy what it affirms](texts/Spinoza.md#spn-077) | IIIp4, demonstration | [`p3External`](../corpus/chapters/Spinoza.lean#L851) |
+| SPN-078 | [Destructive opposition and coexistence](texts/Spinoza.md#spn-078) | IIIp5, with IIIp4 | [`p3Contrary`](../corpus/chapters/Spinoza.lean#L856) |
+| SPN-079 | [The positive step to striving](texts/Spinoza.md#spn-079) | IIIp6, with IIIp4–5 and Ip25c, Ip34 | [`p3Conatus`](../corpus/chapters/Spinoza.lean#L863) |
+| SPN-080 | [Incompatibility does not entail active resistance](texts/Spinoza.md#spn-080) | IIIp6, test of the positive step | [`p3ConatusGap`](../corpus/chapters/Spinoza.lean#L870) |
+| SPN-081 | [Striving and actual essence under an identity condition](texts/Spinoza.md#spn-081) | IIIp7, with IIIp6 and Ip29, Ip36 | [`p3Essence`](../corpus/chapters/Spinoza.lean#L880) |
+| SPN-082 | [No expiry fixed by the thing itself](texts/Spinoza.md#spn-082) | IIIp8, with IIIp4 | [`p3Indefinite`](../corpus/chapters/Spinoza.lean#L893) |
+| SPN-083 | [Indefinite striving with a finite lifetime](texts/Spinoza.md#spn-083) | IIIp8, test of duration | [`p3FiniteLife`](../corpus/chapters/Spinoza.lean#L902) |
+| SPN-084 | [Awareness of one's striving](texts/Spinoza.md#spn-084) | IIIp9, via IIIp7 and IIp23 | [`p3Awareness`](../corpus/chapters/Spinoza.lean#L915) |
+| SPN-085 | [Directions of change in bodily and mental power](texts/Spinoza.md#spn-085) | IIIp11 and scholium, with IIp7 | [`p3Transition`](../corpus/chapters/Spinoza.lean#L933) |
+| SPN-086 | [Co-affection and the return of an affect](texts/Spinoza.md#spn-086) | IIIp14, with IIp18 | [`p3Association`](../corpus/chapters/Spinoza.lean#L951) |
+| SPN-087 | [A neutral cue and an accidental affective cause](texts/Spinoza.md#spn-087) | IIIp15, with IIIp14 | [`p3Accident`](../corpus/chapters/Spinoza.lean#L958) |
+| SPN-088 | [Imitation of affects and prior neutrality](texts/Spinoza.md#spn-088) | IIIp27, with IIp16–17 | [`p3Imitation`](../corpus/chapters/Spinoza.lean#L968) |
+| SPN-089 | [Joy in contemplating one's activity](texts/Spinoza.md#spn-089) | IIIp58, with IIIp53 and IIp43 | [`p3ActiveJoy`](../corpus/chapters/Spinoza.lean#L978) |
+| SPN-090 | [Which primary affects can be active](texts/Spinoza.md#spn-090) | IIIp59, with IIIp11s | [`p3ActiveKinds`](../corpus/chapters/Spinoza.lean#L986) |
+| SPN-091 | [A stronger thing at each finite step](texts/Spinoza.md#spn-091) | IVp3, IVa1 | [`p4outside`](../corpus/chapters/Spinoza.lean#L1006) |
+| SPN-092 | [Bodily opposition and the force of a checking affect](texts/Spinoza.md#spn-092) | IVp7 and corollary, IIp12, IIIp5 | [`p4check`](../corpus/chapters/Spinoza.lean#L1016) |
+| SPN-093 | [Truth considered apart from affective force](texts/Spinoza.md#spn-093) | IVp14, IVp7–8 | [`p4truth`](../corpus/chapters/Spinoza.lean#L1027) |
+| SPN-094 | [A rational desire can be overpowered](texts/Spinoza.md#spn-094) | IVp15, IVp3 and IVp7 | [`p4overcome`](../corpus/chapters/Spinoza.lean#L1039) |
+| SPN-095 | [Testing the converse of the restraint condition](texts/Spinoza.md#spn-095) | IVp7, IVp15 | [`p4forceGap`](../corpus/chapters/Spinoza.lean#L1048) |
+| SPN-096 | [Virtue and an adequate determination](texts/Spinoza.md#spn-096) | IVp23, IVd8, IIIp1 and IIIp3 | [`p4virtue`](../corpus/chapters/Spinoza.lean#L1071) |
+| SPN-097 | [Reason and the pursuit of one's true interest](texts/Spinoza.md#spn-097) | IVp24, IVp22c, IIIp3 | [`p4reason`](../corpus/chapters/Spinoza.lean#L1077) |
+| SPN-098 | [Knowing God as the highest cognitive good](texts/Spinoza.md#spn-098) | IVp28, IVp26–27, Ip15 | [`p4highest`](../corpus/chapters/Spinoza.lean#L1085) |
+| SPN-099 | [One highest good available to all](texts/Spinoza.md#spn-099) | IVp36, IVp28, IIp47 | [`p4shared`](../corpus/chapters/Spinoza.lean#L1091) |
+| SPN-100 | [The shared benefit of rational action](texts/Spinoza.md#spn-100) | IVp35, IVp19 and IVp31c | [`p4agreement`](../corpus/chapters/Spinoza.lean#L1099) |
+| SPN-101 | [Seeking understanding for others](texts/Spinoza.md#spn-101) | IVp37, IVp35c1 and IVp26 | [`p4others`](../corpus/chapters/Spinoza.lean#L1107) |
+| SPN-102 | [Common access without mutual concern](texts/Spinoza.md#spn-102) | IVp36–37 | [`p4shareGap`](../corpus/chapters/Spinoza.lean#L1117) |
+| SPN-103 | [Common law without fear as motive](texts/Spinoza.md#spn-103) | IVp73, IVp37s2 and IVp63 | [`p4citizen`](../corpus/chapters/Spinoza.lean#L1123) |
+| SPN-104 | [Civil freedom under an additional opportunity criterion](texts/Spinoza.md#spn-104) | IVp73 | [`p4civilPower`](../corpus/chapters/Spinoza.lean#L1139) |
+| SPN-105 | [A clear idea and the cessation of passivity](texts/Spinoza.md#spn-105) | Vp3, IIp21s, IIIp3 | [`p5clear`](../corpus/chapters/Spinoza.lean#L1147) |
+| SPN-106 | [Some understanding of each affect](texts/Spinoza.md#spn-106) | Vp4c and scholium, Vp3 | [`p5aspects`](../corpus/chapters/Spinoza.lean#L1155) |
+| SPN-107 | [Partial understanding and a residual passion](texts/Spinoza.md#spn-107) | Vp4s, Vp3 | [`p5partial`](../corpus/chapters/Spinoza.lean#L1163) |
+| SPN-108 | [Referring images to the idea of God](texts/Spinoza.md#spn-108) | Vp14, Vp4 and Ip15 | [`p5towards`](../corpus/chapters/Spinoza.lean#L1169) |
+| SPN-109 | [Self-understanding and love toward God](texts/Spinoza.md#spn-109) | Vp15, Vp14, IIIp53 and III Definitions of the Affects 6 | [`p5self`](../corpus/chapters/Spinoza.lean#L1176) |
+| SPN-110 | [No love or hatred requiring a transition](texts/Spinoza.md#spn-110) | Vp17c, Ip20c2 and III Definitions of the Affects 2–3 | [`p5transition`](../corpus/chapters/Spinoza.lean#L1187) |
+| SPN-111 | [Memory depends on bodily duration](texts/Spinoza.md#spn-111) | Vp21, IIp17s and IIp18s | [`p5memory`](../corpus/chapters/Spinoza.lean#L1193) |
+| SPN-112 | [An eternal aspect of mind](texts/Spinoza.md#spn-112) | Vp23, Vp22 and IIp13 | [`p5remains`](../corpus/chapters/Spinoza.lean#L1198) |
+| SPN-113 | [Eternity distinguished from persistence of memory](texts/Spinoza.md#spn-113) | Vp23s, Vp21 and Vp34s | [`p5duration`](../corpus/chapters/Spinoza.lean#L1206) |
+| SPN-114 | [Intuition and the highest object](texts/Spinoza.md#spn-114) | Vp25, Vp24, IVp28 and IIp40s2 | [`p5third`](../corpus/chapters/Spinoza.lean#L1236) |
+| SPN-115 | [Acquiescence in the exercise of understanding](texts/Spinoza.md#spn-115) | Vp27, Vp25 and III Definitions of the Affects 25 | [`p5joy`](../corpus/chapters/Spinoza.lean#L1240) |
+| SPN-116 | [What can give rise to the desire for intuitive knowledge?](texts/Spinoza.md#spn-116) | Vp28, IIp40s2 | [`p5origin`](../corpus/chapters/Spinoza.lean#L1249) |
+| SPN-117 | [Delight accompanied by the idea of an eternal cause](texts/Spinoza.md#spn-117) | Vp32 and corollary, Vp27 and Vp30 | [`p5intellectual`](../corpus/chapters/Spinoza.lean#L1258) |
+| SPN-118 | [Eternity along a necessary dependence](texts/Spinoza.md#spn-118) | Vp33, Vp31 and Ia3 | [`p5ever`](../corpus/chapters/Spinoza.lean#L1267) |
+| SPN-119 | [Divine self-love without an increase in perfection](texts/Spinoza.md#spn-119) | Vp35, Vp33s and Vp17c | [`p5selfLove`](../corpus/chapters/Spinoza.lean#L1277) |
+| SPN-120 | [The mind's love as divine self-love under a restriction](texts/Spinoza.md#spn-120) | Vp36, Vp32c, Ip25c and IIp11c | [`p5part`](../corpus/chapters/Spinoza.lean#L1286) |
+| SPN-121 | [Restriction need not be identity with the whole](texts/Spinoza.md#spn-121) | Vp36 | [`p5wholeGap`](../corpus/chapters/Spinoza.lean#L1296) |
+| SPN-122 | [Understanding, vulnerability and fear of death](texts/Spinoza.md#spn-122) | Vp38, Vp37, Vp29 and Vp23 | [`p5exposure`](../corpus/chapters/Spinoza.lean#L1303) |
+| SPN-123 | [A practical conclusion without knowledge of eternity](texts/Spinoza.md#spn-123) | Vp41, IVp22c, IVp24 and IVp37 | [`p5priority`](../corpus/chapters/Spinoza.lean#L1313) |
+| SPN-124 | [Blessedness as a virtuous activity](texts/Spinoza.md#spn-124) | Vp42, Vp36s, Vp32c, IIIp3 and IVd8 | [`p5blessed`](../corpus/chapters/Spinoza.lean#L1324) |
+| SPN-125 | [From blessedness to the power of restraint](texts/Spinoza.md#spn-125) | Vp42, Vp3c, Vp32 and Vp38 | [`p5control`](../corpus/chapters/Spinoza.lean#L1332) |
+| SPN-126 | [Why the order of explanation matters](texts/Spinoza.md#spn-126) | Vp42, second step of the proof | [`p5direction`](../corpus/chapters/Spinoza.lean#L1342) |
+| SPN-127 | [Which affect comes under greater control?](texts/Spinoza.md#spn-127) | Vp3c in the proof of Vp42 | [`p5localPower`](../corpus/chapters/Spinoza.lean#L1356) |
+| SPN-128 | [Blessedness and a gain in power over a particular appetite](texts/Spinoza.md#spn-128) | Vp42, second step of the proof, Vp32 and Vp3c | [`p5measured`](../corpus/chapters/Spinoza.lean#L1369) |
+| SPN-129 | [A gain in understanding outside the relevant class](texts/Spinoza.md#spn-129) | Vp42, Vp3c and Vp38 | [`p5scopeGap`](../corpus/chapters/Spinoza.lean#L1382) |
+| SPN-130 | [What a finite checking force can overcome](texts/Spinoza.md#spn-130) | IVp7, IVp3 and the scope of Vp42 | [`p5finitePower`](../corpus/chapters/Spinoza.lean#L1401) |
+| SPN-131 | [A wider range of successful restraint without universal mastery](texts/Spinoza.md#spn-131) | Vp42 read with IVp7 and IVp15 | [`p5exerciseGap`](../corpus/chapters/Spinoza.lean#L1417) |
+| SPN-132 | [Can public abstention identify self-command?](texts/Spinoza.md#spn-132) | III Definitions of the Affects 48, explanation, IIIp56s and Vp42 | [`p5abstention`](../corpus/chapters/Spinoza.lean#L1431) |
+| SPN-133 | [The exercise of a power and the order of explanation](texts/Spinoza.md#spn-133) | Vp42, proposition and conclusion of the proof | [`p5priorityOfJoy`](../corpus/chapters/Spinoza.lean#L1446) |
+| SPN-134 | [Why the act must be related to the power in question](texts/Spinoza.md#spn-134) | Vp42, final inference of the proof | [`p5actGap`](../corpus/chapters/Spinoza.lean#L1456) |
 
 ## René Descartes · Discours de la méthode
 
@@ -527,189 +529,189 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | DSC-004 | [A suspended judgment can be true](texts/Descartes.md#dsc-004) | Meditatio I, 1641 p. 8 (Buchenau, 1913) | [`suspensionCompatibleWithTruth`](../corpus/chapters/Descartes.lean#L40) |
-| DSC-005 | [No diagnostic from an identical appearance](texts/Descartes.md#dsc-005) | Meditatio I, 1641 p. 10 (Buchenau, 1913) | [`failedMark`](../corpus/chapters/Descartes.lean#L53) |
-| DSC-006 | [What the dream comparison leaves intact](texts/Descartes.md#dsc-006) | Meditatio I, 1641 p. 12 (Buchenau, 1913) | [`dreamAndArithmetic`](../corpus/chapters/Descartes.lean#L61) |
+| DSC-005 | [A dream and a waking episode with the same present appearances](texts/Descartes.md#dsc-005) | Meditatio I, 1641 p. 10 (Buchenau, 1913) | [`failedMark`](../corpus/chapters/Descartes.lean#L53) |
+| DSC-006 | [Two and three in waking and in sleep](texts/Descartes.md#dsc-006) | Meditatio I, 1641 p. 12 (Buchenau, 1913) | [`dreamAndArithmetic`](../corpus/chapters/Descartes.lean#L61) |
 | DSC-008 | [The deceiver and the subject of doubt](texts/Descartes.md#dsc-008) | Meditatio II, 1641 p. 18 (Buchenau, 1913) | [`deceivedOrDoubting`](../corpus/chapters/Descartes.lean#L77) |
 | DSC-010 | [The time limit of the cogito](texts/Descartes.md#dsc-010) | Meditatio II, 1641 p. 21 (Buchenau, 1913) | [`noPersistenceFromAct`](../corpus/chapters/Descartes.lean#L94) |
-| DSC-011 | [A piece of wax and changing sensory profiles](texts/Descartes.md#dsc-011) | Meditatio II, 1641 p. 26 (Buchenau, 1913) | [`waxProfiles`](../corpus/chapters/Descartes.lean#L101) |
-| DSC-012 | [What survives an erroneous perception of wax](texts/Descartes.md#dsc-012) | Meditatio II, 1641 p. 30 (Buchenau, 1913) | [`seemingAndBeing`](../corpus/chapters/Descartes.lean#L108) |
-| DSC-013 | [An unbidden idea from an internal source](texts/Descartes.md#dsc-013) | Meditatio III, 1641 p. 39 (Buchenau, 1913) | [`involuntaryWithin`](../corpus/chapters/Descartes.lean#L117) |
-| DSC-014 | [A represented perfection not possessed by the thinker](texts/Descartes.md#dsc-014) | Meditatio III, 1641 pp. 42–44 (Buchenau, 1913) | [`beyondFinite`](../corpus/chapters/Descartes.lean#L143) |
-| DSC-015 | [A single adequate source of the idea of infinity](texts/Descartes.md#dsc-015) | Meditatio III, 1641 pp. 43–44, 48 (Buchenau, 1913) | [`onePerfectSource`](../corpus/chapters/Descartes.lean#L151) |
-| DSC-016 | [Several partial causes need not give one perfect cause](texts/Descartes.md#dsc-016) | Meditatio III, 1641 pp. 55–56 (Buchenau, 1913) | [`splitPerfections`](../corpus/chapters/Descartes.lean#L160) |
-| DSC-019 | [Avoiding error by limiting assent](texts/Descartes.md#dsc-019) | Meditatio IV, 1641 pp. 70, 74 (Buchenau, 1913) | [`restraint`](../corpus/chapters/Descartes.lean#L199) |
-| DSC-020 | [From causal adequacy to the rule for judgment](texts/Descartes.md#dsc-020) | Meditatio IV, 1641 p. 74 · III, pp. 42–44, 48, 58 (Buchenau, 1913) | [`disciplinedAssent`](../corpus/chapters/Descartes.lean#L205) |
-| DSC-021 | [True by chance despite an improper decision](texts/Descartes.md#dsc-021) | Meditatio IV, 1641 p. 70 (Buchenau, 1913) | [`luckyAssent`](../corpus/chapters/Descartes.lean#L218) |
-| DSC-023 | [Inseparability without actual instances](texts/Descartes.md#dsc-023) | Meditatio V, 1641 p. 80 (Buchenau, 1913) | [`mountainAndValley`](../corpus/chapters/Descartes.lean#L234) |
-| DSC-024 | [The force assigned to necessary existence](texts/Descartes.md#dsc-024) | Meditatio V, 1641 pp. 80–82 (Buchenau, 1913) | [`necessaryExistence`](../corpus/chapters/Descartes.lean#L242) |
-| DSC-025 | [Dropping the passage from essence to actuality](texts/Descartes.md#dsc-025) | Meditatio V, 1641 pp. 80–81 (Buchenau, 1913) | [`withoutExistentialForce`](../corpus/chapters/Descartes.lean#L249) |
-| DSC-026 | [Truth of a faithfully remembered demonstration](texts/Descartes.md#dsc-026) | Meditatio V, 1641 pp. 84–86 (Buchenau, 1913) | [`rememberedProof`](../corpus/chapters/Descartes.lean#L255) |
-| DSC-027 | [Current recollection without the former evidence](texts/Descartes.md#dsc-027) | Meditatio V, 1641 pp. 84–86 (Buchenau, 1913) | [`ungroundedRecall`](../corpus/chapters/Descartes.lean#L264) |
-| DSC-028 | [Separate existence and real distinction](texts/Descartes.md#dsc-028) | Meditatio VI, 1641 pp. 97–98 (Buchenau, 1913) | [`separateSubstances`](../corpus/chapters/Descartes.lean#L273) |
-| DSC-029 | [From sensory reception to another agent](texts/Descartes.md#dsc-029) | Meditatio VI, 1641 pp. 99–100 (Buchenau, 1913) | [`activeOther`](../corpus/chapters/Descartes.lean#L285) |
-| DSC-030 | [The corporeal source of sensory ideas](texts/Descartes.md#dsc-030) | Meditatio VI, 1641 pp. 99–100 · III, p. 58 (Buchenau, 1913) | [`actualBodies`](../corpus/chapters/Descartes.lean#L296) |
-| DSC-031 | [Against the model of a detached pilot](texts/Descartes.md#dsc-031) | Meditatio VI, 1641 p. 102 (Buchenau, 1913) | [`moreThanPilot`](../corpus/chapters/Descartes.lean#L315) |
-| DSC-032 | [The same pain with a different site of injury](texts/Descartes.md#dsc-032) | Meditatio VI, 1641 pp. 111, 113–114 (Buchenau, 1913) | [`misleadingPain`](../corpus/chapters/Descartes.lean#L321) |
-| DSC-033 | [Memory extends the marks available for waking](texts/Descartes.md#dsc-033) | Meditatio VI, 1641 pp. 114–116 · I, p. 10 (Buchenau, 1913) | [`widerEvidence`](../corpus/chapters/Descartes.lean#L328) |
+| DSC-011 | [The changing wax and the limits of imagination](texts/Descartes.md#dsc-011) | Meditatio II, 1641 pp. 26–28 (Buchenau, 1913) | [`waxProfiles`](../corpus/chapters/Descartes.lean#L103) |
+| DSC-012 | [What survives an erroneous perception of wax](texts/Descartes.md#dsc-012) | Meditatio II, 1641 p. 30 (Buchenau, 1913) | [`seemingAndBeing`](../corpus/chapters/Descartes.lean#L112) |
+| DSC-013 | [An unbidden idea from an internal source](texts/Descartes.md#dsc-013) | Meditatio III, 1641 p. 39 (Buchenau, 1913) | [`involuntaryWithin`](../corpus/chapters/Descartes.lean#L121) |
+| DSC-014 | [A represented perfection not possessed by the thinker](texts/Descartes.md#dsc-014) | Meditatio III, 1641 pp. 42–44 (Buchenau, 1913) | [`beyondFinite`](../corpus/chapters/Descartes.lean#L147) |
+| DSC-015 | [A single adequate source of the idea of infinity](texts/Descartes.md#dsc-015) | Meditatio III, 1641 pp. 43–44, 48 (Buchenau, 1913) | [`onePerfectSource`](../corpus/chapters/Descartes.lean#L155) |
+| DSC-016 | [Partial causes and the idea of unity](texts/Descartes.md#dsc-016) | Meditatio III, 1641 pp. 55–56 (Buchenau, 1913) | [`splitPerfections`](../corpus/chapters/Descartes.lean#L166) |
+| DSC-019 | [Avoiding error by limiting assent](texts/Descartes.md#dsc-019) | Meditatio IV, 1641 pp. 70, 74 (Buchenau, 1913) | [`restraint`](../corpus/chapters/Descartes.lean#L212) |
+| DSC-020 | [From causal adequacy to the rule for judgment](texts/Descartes.md#dsc-020) | Meditatio IV, 1641 p. 74 · III, pp. 42–44, 48, 58 (Buchenau, 1913) | [`disciplinedAssent`](../corpus/chapters/Descartes.lean#L218) |
+| DSC-021 | [True by chance despite an improper decision](texts/Descartes.md#dsc-021) | Meditatio IV, 1641 p. 70 (Buchenau, 1913) | [`luckyAssent`](../corpus/chapters/Descartes.lean#L231) |
+| DSC-023 | [Inseparability without actual instances](texts/Descartes.md#dsc-023) | Meditatio V, 1641 p. 80 (Buchenau, 1913) | [`mountainAndValley`](../corpus/chapters/Descartes.lean#L247) |
+| DSC-024 | [The force assigned to necessary existence](texts/Descartes.md#dsc-024) | Meditatio V, 1641 pp. 80–82 (Buchenau, 1913) | [`necessaryExistence`](../corpus/chapters/Descartes.lean#L255) |
+| DSC-025 | [Dropping the passage from essence to actuality](texts/Descartes.md#dsc-025) | Meditatio V, 1641 pp. 80–81 (Buchenau, 1913) | [`withoutExistentialForce`](../corpus/chapters/Descartes.lean#L262) |
+| DSC-026 | [Truth of a faithfully remembered demonstration](texts/Descartes.md#dsc-026) | Meditatio V, 1641 pp. 84–86 (Buchenau, 1913) | [`rememberedProof`](../corpus/chapters/Descartes.lean#L268) |
+| DSC-027 | [Current recollection without the former evidence](texts/Descartes.md#dsc-027) | Meditatio V, 1641 pp. 84–86 (Buchenau, 1913) | [`ungroundedRecall`](../corpus/chapters/Descartes.lean#L277) |
+| DSC-028 | [Separate existence and real distinction](texts/Descartes.md#dsc-028) | Meditatio VI, 1641 pp. 97–98 (Buchenau, 1913) | [`separateSubstances`](../corpus/chapters/Descartes.lean#L286) |
+| DSC-029 | [From sensory reception to another agent](texts/Descartes.md#dsc-029) | Meditatio VI, 1641 pp. 99–100 (Buchenau, 1913) | [`activeOther`](../corpus/chapters/Descartes.lean#L298) |
+| DSC-030 | [The corporeal source of sensory ideas](texts/Descartes.md#dsc-030) | Meditatio VI, 1641 pp. 99–100 · III, p. 58 (Buchenau, 1913) | [`actualBodies`](../corpus/chapters/Descartes.lean#L309) |
+| DSC-031 | [Against the model of a detached pilot](texts/Descartes.md#dsc-031) | Meditatio VI, 1641 p. 102 (Buchenau, 1913) | [`moreThanPilot`](../corpus/chapters/Descartes.lean#L328) |
+| DSC-032 | [The same pain with a different site of injury](texts/Descartes.md#dsc-032) | Meditatio VI, 1641 pp. 111, 113–114 (Buchenau, 1913) | [`misleadingPain`](../corpus/chapters/Descartes.lean#L334) |
+| DSC-033 | [Memory extends the marks available for waking](texts/Descartes.md#dsc-033) | Meditatio VI, 1641 pp. 114–116 · I, p. 10 (Buchenau, 1913) | [`widerEvidence`](../corpus/chapters/Descartes.lean#L341) |
 
 ## René Descartes · Principia philosophiae
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | DSC-007 | [A present act and its bearer](texts/Descartes.md#dsc-007) | I §7 · Med. II, 1641 p. 18 | [`thinkingNow`](../corpus/chapters/Descartes.lean#L71) |
-| DSC-017 | [Deception would require a defect](texts/Descartes.md#dsc-017) | I §§18, 29 · Med. III, 1641 p. 58 | [`nonDeception`](../corpus/chapters/Descartes.lean#L166) |
-| DSC-018 | [A guarantee for clear and distinct perception](texts/Descartes.md#dsc-018) | I §30 · Med. IV, 1641 p. 74 | [`clearRule`](../corpus/chapters/Descartes.lean#L190) |
-| DSC-022 | [A pain can be clear without being distinct](texts/Descartes.md#dsc-022) | I §§45–46 | [`painWithoutDistinction`](../corpus/chapters/Descartes.lean#L225) |
-| DSC-034 | [No extended space devoid of all body](texts/Descartes.md#dsc-034) | II §§10–11, 16–17 | [`noVacuum`](../corpus/chapters/Descartes.lean#L338) |
-| DSC-035 | [Persistence across unimpeded observations](texts/Descartes.md#dsc-035) | II §37 | [`inertia`](../corpus/chapters/Descartes.lean#L347) |
-| DSC-036 | [A change of state points to an intervention](texts/Descartes.md#dsc-036) | II §§37–38 | [`interruptedFlight`](../corpus/chapters/Descartes.lean#L356) |
-| DSC-037 | [Which inputs can support the first proof of divine veracity?](texts/Descartes.md#dsc-037) | I §§13, 17–18, 29–30 · Med. III, 1641 pp. 34–35, 52 (Buchenau, 1913) | [`independentInput`](../corpus/chapters/Descartes.lean#L385) |
-| DSC-038 | [Attention to each premise at a different time](texts/Descartes.md#dsc-038) | I §13 · Med. III, 1641 p. 52 (Buchenau, 1913) | [`dividedAttention`](../corpus/chapters/Descartes.lean#L401) |
-| DSC-039 | [The one independent retention needed in the second phase](texts/Descartes.md#dsc-039) | I §13 · Med. III, 1641 p. 52 (Buchenau, 1913) | [`retentionThreshold`](../corpus/chapters/Descartes.lean#L415) |
-| DSC-040 | [From independently warranted inputs to a nondeceiver](texts/Descartes.md#dsc-040) | I §§17–18, 29 · Med. III, 1641 pp. 42–44, 48, 58 (Buchenau, 1913) | [`groundedVeracity`](../corpus/chapters/Descartes.lean#L430) |
-| DSC-041 | [What rules out a contrary case after attention has shifted?](texts/Descartes.md#dsc-041) | I §§13, 30 · Med. V, 1641 pp. 84–86 (Buchenau, 1913) | [`laterWarrant`](../corpus/chapters/Descartes.lean#L439) |
-| DSC-042 | [Two cases differing on causal adequacy alone among the inputs](texts/Descartes.md#dsc-042) | I §§17–18, 29 · Med. III, 1641 pp. 42–44 (Buchenau, 1913) | [`causalVariation`](../corpus/chapters/Descartes.lean#L467) |
-| DSC-043 | [When the interrupted proof excludes the adverse case](texts/Descartes.md#dsc-043) | I §§13, 17–18, 29 · Med. III, 1641 p. 52 (Buchenau, 1913) | [`alternativesAfterInterruption`](../corpus/chapters/Descartes.lean#L495) |
-| DSC-044 | [Irresistible assent leaves the truth of an input unsettled](texts/Descartes.md#dsc-044) | I §43 · §§17–18, 30 · Med. III, 1641 pp. 34–35 (Buchenau, 1913) | [`convictionWithoutWarrant`](../corpus/chapters/Descartes.lean#L517) |
+| DSC-017 | [Deception would require a defect](texts/Descartes.md#dsc-017) | I §§18, 29 · Med. III, 1641 p. 58 | [`nonDeception`](../corpus/chapters/Descartes.lean#L179) |
+| DSC-018 | [A guarantee for clear and distinct perception](texts/Descartes.md#dsc-018) | I §30 · Med. IV, 1641 p. 74 | [`clearRule`](../corpus/chapters/Descartes.lean#L203) |
+| DSC-022 | [A pain can be clear without being distinct](texts/Descartes.md#dsc-022) | I §§45–46 | [`painWithoutDistinction`](../corpus/chapters/Descartes.lean#L238) |
+| DSC-034 | [No extended space devoid of all body](texts/Descartes.md#dsc-034) | II §§10–11, 16–17 | [`noVacuum`](../corpus/chapters/Descartes.lean#L351) |
+| DSC-035 | [Persistence across unimpeded observations](texts/Descartes.md#dsc-035) | II §37 | [`inertia`](../corpus/chapters/Descartes.lean#L360) |
+| DSC-036 | [A change of state points to an intervention](texts/Descartes.md#dsc-036) | II §§37–38 | [`interruptedFlight`](../corpus/chapters/Descartes.lean#L369) |
+| DSC-037 | [Independent grounds under a rule that presupposes the entire proof](texts/Descartes.md#dsc-037) | I §§13, 17–18, 29–30 · Med. III, 1641 pp. 34–35, 52 (Buchenau, 1913) | [`independentInput`](../corpus/chapters/Descartes.lean#L398) |
+| DSC-038 | [The causal premise and the remaining grounds in two periods of attention](texts/Descartes.md#dsc-038) | I §13 · Med. III, 1641 p. 52 (Buchenau, 1913) | [`dividedAttention`](../corpus/chapters/Descartes.lean#L414) |
+| DSC-039 | [Retaining the causal premise in the two-stage example](texts/Descartes.md#dsc-039) | I §13 · Med. III, 1641 p. 52 (Buchenau, 1913) | [`retentionThreshold`](../corpus/chapters/Descartes.lean#L428) |
+| DSC-040 | [From independently warranted inputs to a nondeceiver](texts/Descartes.md#dsc-040) | I §§17–18, 29 · Med. III, 1641 pp. 42–44, 48, 58 (Buchenau, 1913) | [`groundedVeracity`](../corpus/chapters/Descartes.lean#L443) |
+| DSC-041 | [Faithful recollection across the alternatives left open](texts/Descartes.md#dsc-041) | I §§13, 30 · Med. V, 1641 pp. 84–86 (Buchenau, 1913) | [`laterWarrant`](../corpus/chapters/Descartes.lean#L452) |
+| DSC-042 | [Two cases differing on causal adequacy alone among the inputs](texts/Descartes.md#dsc-042) | I §§17–18, 29 · Med. III, 1641 pp. 42–44 (Buchenau, 1913) | [`causalVariation`](../corpus/chapters/Descartes.lean#L480) |
+| DSC-043 | [When the interrupted proof excludes the adverse case](texts/Descartes.md#dsc-043) | I §§13, 17–18, 29 · Med. III, 1641 p. 52 (Buchenau, 1913) | [`alternativesAfterInterruption`](../corpus/chapters/Descartes.lean#L508) |
+| DSC-044 | [Spontaneous assent with the causal premise left open](texts/Descartes.md#dsc-044) | I §43 · §§17–18, 30 · Med. III, 1641 pp. 34–35 (Buchenau, 1913) | [`convictionWithoutWarrant`](../corpus/chapters/Descartes.lean#L530) |
 
 ## Karl Marx · Das Kapital, Bd. I
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| MRX-001 | [Use, labour and the limits of each](texts/Marx.md#mrx-001) | MEW 23, ch. 1.1, p. 55 | [`use_boundary`](../corpus/chapters/Marx.lean#L9) |
-| MRX-002 | [A handloom hour after the technical change](texts/Marx.md#mrx-002) | MEW 23, ch. 1.1, pp. 53–54 | [`handloom`](../corpus/chapters/Marx.lean#L19) |
-| MRX-003 | [The two poles of one expression](texts/Marx.md#mrx-003) | MEW 23, ch. 1.3.A.1, pp. 63–64 | [`single_poles`](../corpus/chapters/Marx.lean#L41) |
-| MRX-004 | [Reversing the whole expanded series](texts/Marx.md#mrx-004) | MEW 23, ch. 1.3.B.3–C.1, pp. 79–80 | [`reverse_total`](../corpus/chapters/Marx.lean#L62) |
-| MRX-005 | [Exclusion from the unified relative form](texts/Marx.md#mrx-005) | MEW 23, ch. 1.3.C.2, pp. 82–83 | [`excluded`](../corpus/chapters/Marx.lean#L81) |
-| MRX-006 | [Uniqueness within a display](texts/Marx.md#mrx-006) | MEW 23, ch. 1.3.C.2–3, pp. 82–83 | [`unique_role`](../corpus/chapters/Marx.lean#L96) |
-| MRX-007 | [A new commodity enters the common form](texts/Marx.md#mrx-007) | MEW 23, ch. 1.3.C.1, pp. 80–81 | [`new_kind`](../corpus/chapters/Marx.lean#L104) |
-| MRX-008 | [A possible display for each of four kinds](texts/Marx.md#mrx-008) | MEW 23, ch. 1.3.C.3, p. 83 | [`common_is_general`](../corpus/chapters/Marx.lean#L125) |
-| MRX-009 | [Unordered pairs cannot identify the form](texts/Marx.md#mrx-009) | MEW 23, ch. 1.3.B.3–C.1, pp. 79–80 | [`pairing_insufficient`](../corpus/chapters/Marx.lean#L133) |
-| MRX-010 | [When proposals can coexist without revision](texts/Marx.md#mrx-010) | MEW 23, ch. 2, p. 101 | [`joint_iff`](../corpus/chapters/Marx.lean#L149) |
-| MRX-011 | [Each owner nominates a different good](texts/Marx.md#mrx-011) | MEW 23, ch. 2, p. 101 | [`own_goods_conflict`](../corpus/chapters/Marx.lean#L169) |
-| MRX-012 | [Uniqueness after stabilization](texts/Marx.md#mrx-012) | MEW 23, ch. 1.3.C.3–D, pp. 83–84 | [`fixed_unique`](../corpus/chapters/Marx.lean#L179) |
-| MRX-013 | [A finite run with gold cannot establish permanence](texts/Marx.md#mrx-013) | MEW 23, ch. 1.3.D, p. 84 | [`finite_window`](../corpus/chapters/Marx.lean#L188) |
-| MRX-014 | [An equivalent role is not a property of the body alone](texts/Marx.md#mrx-014) | MEW 23, ch. 1.4, pp. 86–87 | [`mediated_role`](../corpus/chapters/Marx.lean#L209) |
-| MRX-015 | [One value equivalent and two wheat prices](texts/Marx.md#mrx-015) | MEW 23, ch. 3.1, pp. 116–117 | [`wheat_prices`](../corpus/chapters/Marx.lean#L222) |
-| MRX-016 | [A positive monetary increment](texts/Marx.md#mrx-016) | MEW 23, ch. 4.1, p. 165 | [`increment_iff`](../corpus/chapters/Marx.lean#L232) |
-| MRX-017 | [Conservation through successive redistributions](texts/Marx.md#mrx-017) | MEW 23, ch. 4.2, p. 177 | [`redistribution`](../corpus/chapters/Marx.lean#L245) |
-| MRX-018 | [Private gain and aggregate value](texts/Marx.md#mrx-018) | MEW 23, ch. 4.2, pp. 177–178 | [`gain_and_loss`](../corpus/chapters/Marx.lean#L252) |
-| MRX-019 | [Transferred value and newly added value](texts/Marx.md#mrx-019) | MEW 23, ch. 6, pp. 223–224, and ch. 7.1, pp. 226–228 | [`product_split`](../corpus/chapters/Marx.lean#L274) |
-| MRX-020 | [The threshold of valorization](texts/Marx.md#mrx-020) | MEW 23, ch. 5.2, pp. 208–209 | [`valorization`](../corpus/chapters/Marx.lean#L278) |
-| MRX-021 | [Twenty pounds of yarn at the stipulated values](texts/Marx.md#mrx-021) | MEW 23, ch. 5.2, pp. 208–209 | [`yarn_case`](../corpus/chapters/Marx.lean#L288) |
-| MRX-022 | [The ratio of surplus labour to necessary labour](texts/Marx.md#mrx-022) | MEW 23, ch. 7.1, pp. 231–232 | [`time_ratio`](../corpus/chapters/Marx.lean#L299) |
-| MRX-023 | [The share of the day falls below the rate of surplus value](texts/Marx.md#mrx-023) | MEW 23, ch. 16, pp. 553–554 | [`share_below_rate`](../corpus/chapters/Marx.lean#L304) |
-| MRX-024 | [Necessary labour leaves the length of the day open](texts/Marx.md#mrx-024) | MEW 23, ch. 8.1, pp. 245–246, 249 | [`open_day`](../corpus/chapters/Marx.lean#L313) |
-| MRX-025 | [A higher rate can coexist with a smaller mass](texts/Marx.md#mrx-025) | MEW 23, ch. 9, pp. 321–322 | [`mass_not_rate`](../corpus/chapters/Marx.lean#L323) |
-| MRX-026 | [Two margins of change at a common intensity](texts/Marx.md#mrx-026) | MEW 23, ch. 15, §I, pp. 543–544, and III–IV, pp. 547–552 | [`increase_test`](../corpus/chapters/Marx.lean#L330) |
-| MRX-027 | [Extension with necessary hours held constant](texts/Marx.md#mrx-027) | MEW 23, ch. 14, pp. 532–533 | [`absolute_route`](../corpus/chapters/Marx.lean#L341) |
-| MRX-028 | [Shortening necessary labour within the same day](texts/Marx.md#mrx-028) | MEW 23, ch. 10, pp. 331–334 | [`relative_route`](../corpus/chapters/Marx.lean#L346) |
-| MRX-029 | [Productivity in a subsistence industry](texts/Marx.md#mrx-029) | MEW 23, ch. 10, pp. 333–334, with ch. 1.1, pp. 53–54 | [`basket_channel`](../corpus/chapters/Marx.lean#L353) |
-| MRX-030 | [A full wage alongside an unpaid portion of the day](texts/Marx.md#mrx-030) | MEW 23, ch. 17, pp. 561–562 | [`wage_appearance`](../corpus/chapters/Marx.lean#L367) |
-| MRX-031 | [An unchanged daily wage and a falling hourly price](texts/Marx.md#mrx-031) | MEW 23, ch. 18, pp. 565–566 | [`time_wage`](../corpus/chapters/Marx.lean#L374) |
-| MRX-032 | [Dividing realized surplus between revenue and capital](texts/Marx.md#mrx-032) | MEW 23, ch. 22.3, pp. 617–618 | [`division_of_surplus`](../corpus/chapters/Marx.lean#L387) |
-| MRX-033 | [A stationary stock and cumulative consumption](texts/Marx.md#mrx-033) | MEW 23, ch. 21, pp. 592–595 | [`simple_reproduction`](../corpus/chapters/Marx.lean#L395) |
-| MRX-034 | [Surplus labour and full reinvestment](texts/Marx.md#mrx-034) | MEW 23, ch. 22.1, pp. 605–607 | [`expanded_reproduction`](../corpus/chapters/Marx.lean#L407) |
-| MRX-035 | [Growth at an unchanged composition](texts/Marx.md#mrx-035) | MEW 23, ch. 23.1, pp. 640–641 | [`unchanged_composition`](../corpus/chapters/Marx.lean#L415) |
-| MRX-036 | [A falling variable share and a rising absolute amount](texts/Marx.md#mrx-036) | MEW 23, ch. 23.2, p. 652 | [`changing_composition`](../corpus/chapters/Marx.lean#L421) |
-| MRX-037 | [The two senses of freedom in the purchase of labour-power](texts/Marx.md#mrx-037) | MEW 23, ch. 4.3, pp. 182–184 | [`double_freedom`](../corpus/chapters/Marx.lean#L431) |
-| MRX-038 | [Renewing separation across successive periods](texts/Marx.md#mrx-038) | MEW 23, ch. 21, pp. 595–596, 603 | [`reproduced_separation`](../corpus/chapters/Marx.lean#L439) |
-| MRX-039 | [The genesis and persistence of separation](texts/Marx.md#mrx-039) | MEW 23, ch. 24.1, pp. 741–743 | [`prior_expropriation`](../corpus/chapters/Marx.lean#L449) |
-| MRX-040 | [Peel and the missing social relation](texts/Marx.md#mrx-040) | MEW 23, ch. 25, pp. 793–794 | [`peel`](../corpus/chapters/Marx.lean#L464) |
-| MRX-043 | [Transferred value limits the fall in unit value](texts/Marx.md#mrx-043) | MEW 23, ch. 10, pp. 335–336 | [`doubled_output`](../corpus/chapters/Marx.lean#L492) |
-| MRX-044 | [The individual value and the realized margin](texts/Marx.md#mrx-044) | MEW 23, ch. 10, pp. 335–337 | [`extra_margin`](../corpus/chapters/Marx.lean#L501) |
-| MRX-045 | [Replacing the same wage in less time](texts/Marx.md#mrx-045) | MEW 23, ch. 10, pp. 336–337 | [`exceptional_labour`](../corpus/chapters/Marx.lean#L520) |
-| MRX-046 | [Twenty-four pieces sold at ten pence each](texts/Marx.md#mrx-046) | MEW 23, ch. 10, pp. 335–337 | [`ten_pence`](../corpus/chapters/Marx.lean#L536) |
-| MRX-047 | [The general rate after the new technique spreads](texts/Marx.md#mrx-047) | MEW 23, ch. 10, pp. 337–338 | [`general_rate`](../corpus/chapters/Marx.lean#L560) |
-| MRX-048 | [Direct and indirect contributions to subsistence](texts/Marx.md#mrx-048) | MEW 23, ch. 10, pp. 334–335, 337–338 | [`basket_weight`](../corpus/chapters/Marx.lean#L583) |
-| MRX-049 | [One initial gain with two possible general rates](texts/Marx.md#mrx-049) | MEW 23, ch. 10, pp. 334–338 | [`same_innovation`](../corpus/chapters/Marx.lean#L602) |
+| MRX-001 | [Use, labour and production for one’s own needs](texts/Marx.md#mrx-001) | MEW 23, ch. 1.1, p. 55 | [`use_boundary`](../corpus/chapters/Marx.lean#L10) |
+| MRX-002 | [A handloom hour after the technical change](texts/Marx.md#mrx-002) | MEW 23, ch. 1.1, pp. 53–54 | [`handloom`](../corpus/chapters/Marx.lean#L23) |
+| MRX-003 | [The two poles of one expression](texts/Marx.md#mrx-003) | MEW 23, ch. 1.3.A.1, pp. 63–64 | [`single_poles`](../corpus/chapters/Marx.lean#L45) |
+| MRX-004 | [Reversing the whole expanded series](texts/Marx.md#mrx-004) | MEW 23, ch. 1.3.B.3–C.1, pp. 79–80 | [`reverse_total`](../corpus/chapters/Marx.lean#L66) |
+| MRX-005 | [Exclusion from the unified relative form](texts/Marx.md#mrx-005) | MEW 23, ch. 1.3.C.2, pp. 82–83 | [`excluded`](../corpus/chapters/Marx.lean#L85) |
+| MRX-006 | [Uniqueness within a display](texts/Marx.md#mrx-006) | MEW 23, ch. 1.3.C.2–3, pp. 82–83 | [`unique_role`](../corpus/chapters/Marx.lean#L100) |
+| MRX-007 | [A new commodity enters the common form](texts/Marx.md#mrx-007) | MEW 23, ch. 1.3.C.1, pp. 80–81 | [`new_kind`](../corpus/chapters/Marx.lean#L108) |
+| MRX-008 | [A possible display for each of four kinds](texts/Marx.md#mrx-008) | MEW 23, ch. 1.3.C.3, p. 83 | [`common_is_general`](../corpus/chapters/Marx.lean#L129) |
+| MRX-009 | [Unordered pairs cannot identify the form](texts/Marx.md#mrx-009) | MEW 23, ch. 1.3.B.3–C.1, pp. 79–80 | [`pairing_insufficient`](../corpus/chapters/Marx.lean#L137) |
+| MRX-010 | [When proposals can coexist without revision](texts/Marx.md#mrx-010) | MEW 23, ch. 2, p. 101 | [`joint_iff`](../corpus/chapters/Marx.lean#L153) |
+| MRX-011 | [Each owner nominates a different good](texts/Marx.md#mrx-011) | MEW 23, ch. 2, p. 101 | [`own_goods_conflict`](../corpus/chapters/Marx.lean#L173) |
+| MRX-012 | [Uniqueness after stabilization](texts/Marx.md#mrx-012) | MEW 23, ch. 1.3.C.3–D, pp. 83–84 | [`fixed_unique`](../corpus/chapters/Marx.lean#L183) |
+| MRX-013 | [A finite run with gold cannot establish permanence](texts/Marx.md#mrx-013) | MEW 23, ch. 1.3.D, p. 84 | [`finite_window`](../corpus/chapters/Marx.lean#L192) |
+| MRX-014 | [An equivalent role is not a property of the body alone](texts/Marx.md#mrx-014) | MEW 23, ch. 1.4, pp. 86–87 | [`mediated_role`](../corpus/chapters/Marx.lean#L213) |
+| MRX-015 | [One value equivalent and two wheat prices](texts/Marx.md#mrx-015) | MEW 23, ch. 3.1, pp. 116–117 | [`wheat_prices`](../corpus/chapters/Marx.lean#L226) |
+| MRX-016 | [A positive monetary increment](texts/Marx.md#mrx-016) | MEW 23, ch. 4.1, p. 165 | [`increment_iff`](../corpus/chapters/Marx.lean#L236) |
+| MRX-017 | [Conservation through successive redistributions](texts/Marx.md#mrx-017) | MEW 23, ch. 4.2, p. 177 | [`redistribution`](../corpus/chapters/Marx.lean#L249) |
+| MRX-018 | [Private gain and aggregate value](texts/Marx.md#mrx-018) | MEW 23, ch. 4.2, pp. 177–178 | [`gain_and_loss`](../corpus/chapters/Marx.lean#L256) |
+| MRX-019 | [Transferred value and newly added value](texts/Marx.md#mrx-019) | MEW 23, ch. 6, pp. 223–224, and ch. 7.1, pp. 226–228 | [`product_split`](../corpus/chapters/Marx.lean#L278) |
+| MRX-020 | [The threshold of valorization](texts/Marx.md#mrx-020) | MEW 23, ch. 5.2, pp. 208–209 | [`valorization`](../corpus/chapters/Marx.lean#L282) |
+| MRX-021 | [Twenty pounds of yarn at the stipulated values](texts/Marx.md#mrx-021) | MEW 23, ch. 5.2, pp. 208–209 | [`yarn_case`](../corpus/chapters/Marx.lean#L292) |
+| MRX-022 | [The ratio of surplus labour to necessary labour](texts/Marx.md#mrx-022) | MEW 23, ch. 7.1, pp. 231–232 | [`time_ratio`](../corpus/chapters/Marx.lean#L303) |
+| MRX-023 | [The share of the day falls below the rate of surplus value](texts/Marx.md#mrx-023) | MEW 23, ch. 16, pp. 553–554 | [`share_below_rate`](../corpus/chapters/Marx.lean#L308) |
+| MRX-024 | [Necessary labour leaves the length of the day open](texts/Marx.md#mrx-024) | MEW 23, ch. 8.1, pp. 245–246, 249 | [`open_day`](../corpus/chapters/Marx.lean#L317) |
+| MRX-025 | [A higher rate can coexist with a smaller mass](texts/Marx.md#mrx-025) | MEW 23, ch. 9, pp. 321–322 | [`mass_not_rate`](../corpus/chapters/Marx.lean#L327) |
+| MRX-026 | [Two margins of change at a common intensity](texts/Marx.md#mrx-026) | MEW 23, ch. 15, §I, pp. 543–544, and III–IV, pp. 547–552 | [`increase_test`](../corpus/chapters/Marx.lean#L334) |
+| MRX-027 | [Extension with necessary hours held constant](texts/Marx.md#mrx-027) | MEW 23, ch. 14, pp. 532–533 | [`absolute_route`](../corpus/chapters/Marx.lean#L345) |
+| MRX-028 | [Shortening necessary labour within the same day](texts/Marx.md#mrx-028) | MEW 23, ch. 10, pp. 331–334 | [`relative_route`](../corpus/chapters/Marx.lean#L350) |
+| MRX-029 | [Productivity in a subsistence industry](texts/Marx.md#mrx-029) | MEW 23, ch. 10, pp. 333–334, with ch. 1.1, pp. 53–54 | [`basket_channel`](../corpus/chapters/Marx.lean#L357) |
+| MRX-030 | [A full wage alongside an unpaid portion of the day](texts/Marx.md#mrx-030) | MEW 23, ch. 17, pp. 561–562 | [`wage_appearance`](../corpus/chapters/Marx.lean#L371) |
+| MRX-031 | [An unchanged daily wage and a falling hourly price](texts/Marx.md#mrx-031) | MEW 23, ch. 18, pp. 565–566 | [`time_wage`](../corpus/chapters/Marx.lean#L378) |
+| MRX-032 | [Dividing realized surplus between revenue and capital](texts/Marx.md#mrx-032) | MEW 23, ch. 22.3, pp. 617–618 | [`division_of_surplus`](../corpus/chapters/Marx.lean#L391) |
+| MRX-033 | [A stationary stock and cumulative consumption](texts/Marx.md#mrx-033) | MEW 23, ch. 21, pp. 592–595 | [`simple_reproduction`](../corpus/chapters/Marx.lean#L399) |
+| MRX-034 | [Surplus labour and full reinvestment](texts/Marx.md#mrx-034) | MEW 23, ch. 22.1, pp. 605–607 | [`expanded_reproduction`](../corpus/chapters/Marx.lean#L411) |
+| MRX-035 | [Growth at an unchanged composition](texts/Marx.md#mrx-035) | MEW 23, ch. 23.1, pp. 640–641 | [`unchanged_composition`](../corpus/chapters/Marx.lean#L419) |
+| MRX-036 | [A falling variable share and a rising absolute amount](texts/Marx.md#mrx-036) | MEW 23, ch. 23.2, p. 652 | [`changing_composition`](../corpus/chapters/Marx.lean#L425) |
+| MRX-037 | [The two senses of freedom in the purchase of labour-power](texts/Marx.md#mrx-037) | MEW 23, ch. 4.3, pp. 182–184 | [`double_freedom`](../corpus/chapters/Marx.lean#L435) |
+| MRX-038 | [Renewing separation across successive periods](texts/Marx.md#mrx-038) | MEW 23, ch. 21, pp. 595–596, 603 | [`reproduced_separation`](../corpus/chapters/Marx.lean#L449) |
+| MRX-039 | [The genesis and persistence of separation](texts/Marx.md#mrx-039) | MEW 23, ch. 24.1, pp. 741–743 | [`prior_expropriation`](../corpus/chapters/Marx.lean#L459) |
+| MRX-040 | [Peel and the missing social relation](texts/Marx.md#mrx-040) | MEW 23, ch. 25, pp. 793–794 | [`peel`](../corpus/chapters/Marx.lean#L479) |
+| MRX-043 | [Transferred value limits the fall in unit value](texts/Marx.md#mrx-043) | MEW 23, ch. 10, pp. 335–336 | [`doubled_output`](../corpus/chapters/Marx.lean#L508) |
+| MRX-044 | [The individual value and the realized margin](texts/Marx.md#mrx-044) | MEW 23, ch. 10, pp. 335–337 | [`extra_margin`](../corpus/chapters/Marx.lean#L517) |
+| MRX-045 | [Replacing the same wage in less time](texts/Marx.md#mrx-045) | MEW 23, ch. 10, pp. 336–337 | [`exceptional_labour`](../corpus/chapters/Marx.lean#L536) |
+| MRX-046 | [Twenty-four pieces sold at ten pence each](texts/Marx.md#mrx-046) | MEW 23, ch. 10, pp. 335–337 | [`ten_pence`](../corpus/chapters/Marx.lean#L552) |
+| MRX-047 | [The general rate after the new technique spreads](texts/Marx.md#mrx-047) | MEW 23, ch. 10, pp. 337–338 | [`general_rate`](../corpus/chapters/Marx.lean#L576) |
+| MRX-048 | [Direct and indirect contributions to subsistence](texts/Marx.md#mrx-048) | MEW 23, ch. 10, pp. 334–335, 337–338 | [`basket_weight`](../corpus/chapters/Marx.lean#L599) |
+| MRX-049 | [One initial gain with two possible general rates](texts/Marx.md#mrx-049) | MEW 23, ch. 10, pp. 334–338 | [`same_innovation`](../corpus/chapters/Marx.lean#L618) |
 
 ## Karl Marx · Zur Kritik der politischen Ökonomie
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| MRX-041 | [A material limit on the timing of replacement](texts/Marx.md#mrx-041) | Vorwort (1859), MEW 13, p. 9 | [`material_bound`](../corpus/chapters/Marx.lean#L477) |
-| MRX-042 | [Readiness alone supplies no deadline](texts/Marx.md#mrx-042) | Vorwort (1859), MEW 13, p. 9 | [`no_deadline`](../corpus/chapters/Marx.lean#L482) |
+| MRX-041 | [A material limit on the timing of replacement](texts/Marx.md#mrx-041) | Vorwort (1859), MEW 13, p. 9 | [`material_bound`](../corpus/chapters/Marx.lean#L493) |
+| MRX-042 | [Readiness alone supplies no deadline](texts/Marx.md#mrx-042) | Vorwort (1859), MEW 13, p. 9 | [`no_deadline`](../corpus/chapters/Marx.lean#L498) |
 
 ## Aristotle · Κατηγορίαι
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| ARI-001 | [Four positions relative to subjects](texts/Aristotle.md#ari-001) | 2, 1a20–1b9 | [`fourPositions`](../corpus/chapters/Aristotle.lean#L15) |
-| ARI-002 | [How a body can be called white](texts/Aristotle.md#ari-002) | 5, 2a11–14, 2a19–34 | [`definitionBarrier`](../corpus/chapters/Aristotle.lean#L27) |
-| ARI-003 | [Dependence on primary substances](texts/Aristotle.md#ari-003) | 5, 2a34–2b6 | [`dependence`](../corpus/chapters/Aristotle.lean#L33) |
-| ARI-004 | [From genus through species to the individual](texts/Aristotle.md#ari-004) | 3, 1b10–15 and 5, 3a33–3b5 | [`genusAndSubject`](../corpus/chapters/Aristotle.lean#L41) |
+| ARI-001 | [Four positions relative to subjects](texts/Aristotle.md#ari-001) | 2, 1a20–1b9 | [`fourPositions`](../corpus/chapters/Aristotle.lean#L33) |
+| ARI-002 | [How a body can be called white](texts/Aristotle.md#ari-002) | 5, 2a11–14, 2a19–34 | [`definitionBarrier`](../corpus/chapters/Aristotle.lean#L43) |
+| ARI-003 | [Dependence on primary substances](texts/Aristotle.md#ari-003) | 5, 2a34–2b6 | [`dependence`](../corpus/chapters/Aristotle.lean#L50) |
+| ARI-004 | [From genus through species to the individual](texts/Aristotle.md#ari-004) | 3, 1b10–15 and 5, 3a33–3b5 | [`genusAndSubject`](../corpus/chapters/Aristotle.lean#L58) |
 
 ## Aristotle · Τὰ μετὰ τὰ φυσικά
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| ARI-005 | [A shared predicate and a thing’s own substance](texts/Aristotle.md#ari-005) | Ζ.13, 1038b8–16 | [`commonAndPeculiar`](../corpus/chapters/Aristotle.lean#L50) |
-| ARI-035 | [The time and respect of incompatible predications](texts/Aristotle.md#ari-035) | Γ.3, 1005b19–22 | [`scopeOfOpposition`](../corpus/chapters/Aristotle.lean#L305) |
-| ARI-036 | [Opposite attributions after a change of index](texts/Aristotle.md#ari-036) | Γ.3, 1005b19–22 and Categories 5, 4a10–21 | [`changeOfIndex`](../corpus/chapters/Aristotle.lean#L310) |
-| ARI-037 | [An unexercised but retained craft](texts/Aristotle.md#ari-037) | Θ.3, 1046b29–1047a4 | [`idleBuilder`](../corpus/chapters/Aristotle.lean#L319) |
-| ARI-038 | [Uninterrupted activity with alternating agents](texts/Aristotle.md#ari-038) | Λ.6, 1071b12–22, 1072a7–12 | [`alternatingMovers`](../corpus/chapters/Aristotle.lean#L328) |
-| ARI-039 | [A uniform principle and the possible interruption of its act](texts/Aristotle.md#ari-039) | Λ.6, 1071b12–22 | [`uniformSource`](../corpus/chapters/Aristotle.lean#L338) |
+| ARI-005 | [A shared predicate and a thing’s own substance](texts/Aristotle.md#ari-005) | Ζ.13, 1038b8–16 | [`commonAndPeculiar`](../corpus/chapters/Aristotle.lean#L67) |
+| ARI-035 | [The time and respect of incompatible predications](texts/Aristotle.md#ari-035) | Γ.3, 1005b19–22 | [`scopeOfOpposition`](../corpus/chapters/Aristotle.lean#L333) |
+| ARI-036 | [Opposite attributions after a change of index](texts/Aristotle.md#ari-036) | Γ.3, 1005b19–22 and Categories 5, 4a10–21 | [`changeOfIndex`](../corpus/chapters/Aristotle.lean#L338) |
+| ARI-037 | [An unexercised but retained craft](texts/Aristotle.md#ari-037) | Θ.3, 1046b29–1047a4 | [`idleBuilder`](../corpus/chapters/Aristotle.lean#L347) |
+| ARI-038 | [Uninterrupted activity with alternating agents](texts/Aristotle.md#ari-038) | Λ.6, 1071b12–22, 1072a7–12 | [`alternatingMovers`](../corpus/chapters/Aristotle.lean#L356) |
+| ARI-039 | [A source active in every admitted circumstance](texts/Aristotle.md#ari-039) | Λ.6, 1071b12–22 | [`uniformSource`](../corpus/chapters/Aristotle.lean#L366) |
 
 ## Aristotle · Ἀναλυτικὰ πρότερα
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| ARI-006 | [Universal negative conversion](texts/Aristotle.md#ari-006) | I.2, 25a5–7, 14–17 | [`convertE`](../corpus/chapters/Aristotle.lean#L62) |
-| ARI-007 | [Particular affirmative conversion](texts/Aristotle.md#ari-007) | I.2, 25a10–12, 20–22 | [`convertI`](../corpus/chapters/Aristotle.lean#L65) |
-| ARI-008 | [Limited conversion and existential import](texts/Aristotle.md#ari-008) | I.2, 25a7–9, 17–19 | [`convertA`](../corpus/chapters/Aristotle.lean#L69) |
-| ARI-009 | [The failure of particular negative conversion](texts/Aristotle.md#ari-009) | I.2, 25a12–13, 22–26 | [`noOConversion`](../corpus/chapters/Aristotle.lean#L74) |
-| ARI-010 | [Barbara (AAA–1)](texts/Aristotle.md#ari-010) | I.4, 25b32–40 | [`barbara`](../corpus/chapters/Aristotle.lean#L81) |
-| ARI-011 | [Celarent (EAE–1)](texts/Aristotle.md#ari-011) | I.4, 25b40–26a2 | [`celarent`](../corpus/chapters/Aristotle.lean#L84) |
-| ARI-012 | [Darii (AII–1)](texts/Aristotle.md#ari-012) | I.4, 26a23–25 | [`darii`](../corpus/chapters/Aristotle.lean#L87) |
-| ARI-013 | [Ferio (EIO–1)](texts/Aristotle.md#ari-013) | I.4, 26a25–28 | [`ferio`](../corpus/chapters/Aristotle.lean#L92) |
-| ARI-014 | [Cesare (EAE–2)](texts/Aristotle.md#ari-014) | I.5, 27a5–8 | [`cesare`](../corpus/chapters/Aristotle.lean#L97) |
-| ARI-015 | [Camestres (AEE–2)](texts/Aristotle.md#ari-015) | I.5, 27a9–14 | [`camestres`](../corpus/chapters/Aristotle.lean#L100) |
-| ARI-016 | [Festino (EIO–2)](texts/Aristotle.md#ari-016) | I.5, 27a32–36 | [`festino`](../corpus/chapters/Aristotle.lean#L103) |
-| ARI-017 | [Baroco (AOO–2)](texts/Aristotle.md#ari-017) | I.5, 27a36–27b3 | [`baroco`](../corpus/chapters/Aristotle.lean#L107) |
-| ARI-018 | [A shared predicate leaves the extremes undecided](texts/Aristotle.md#ari-018) | I.5, 27a18–20 | [`middleTooWide`](../corpus/chapters/Aristotle.lean#L117) |
-| ARI-019 | [Darapti (AAI–3)](texts/Aristotle.md#ari-019) | I.6, 28a17–26 | [`darapti`](../corpus/chapters/Aristotle.lean#L126) |
-| ARI-020 | [Felapton (EAO–3)](texts/Aristotle.md#ari-020) | I.6, 28a26–30 | [`felapton`](../corpus/chapters/Aristotle.lean#L129) |
-| ARI-021 | [What an empty middle removes](texts/Aristotle.md#ari-021) | I.6, 28a17–26 | [`emptyMiddle`](../corpus/chapters/Aristotle.lean#L132) |
-| ARI-022 | [Disamis (IAI–3)](texts/Aristotle.md#ari-022) | I.6, 28b5–11 | [`disamis`](../corpus/chapters/Aristotle.lean#L142) |
-| ARI-023 | [Datisi (AII–3)](texts/Aristotle.md#ari-023) | I.6, 28b11–15 | [`datisi`](../corpus/chapters/Aristotle.lean#L145) |
-| ARI-024 | [Bocardo (OAO–3)](texts/Aristotle.md#ari-024) | I.6, 28b15–21 | [`bocardo`](../corpus/chapters/Aristotle.lean#L148) |
-| ARI-025 | [Ferison (EIO–3)](texts/Aristotle.md#ari-025) | I.6, 28b31–35 | [`ferison`](../corpus/chapters/Aristotle.lean#L153) |
+| ARI-006 | [Universal negative conversion](texts/Aristotle.md#ari-006) | I.2, 25a5–7, 14–17 | [`convertE`](../corpus/chapters/Aristotle.lean#L79) |
+| ARI-007 | [Particular affirmative conversion](texts/Aristotle.md#ari-007) | I.2, 25a10–12, 20–22 | [`convertI`](../corpus/chapters/Aristotle.lean#L82) |
+| ARI-008 | [Limited conversion and existential import](texts/Aristotle.md#ari-008) | I.2, 25a7–9, 17–19 | [`convertA`](../corpus/chapters/Aristotle.lean#L86) |
+| ARI-009 | [The failure of particular negative conversion](texts/Aristotle.md#ari-009) | I.2, 25a12–13, 22–26 | [`noOConversion`](../corpus/chapters/Aristotle.lean#L91) |
+| ARI-010 | [Barbara (AAA–1)](texts/Aristotle.md#ari-010) | I.4, 25b32–40 | [`barbara`](../corpus/chapters/Aristotle.lean#L98) |
+| ARI-011 | [Celarent (EAE–1)](texts/Aristotle.md#ari-011) | I.4, 25b40–26a2 | [`celarent`](../corpus/chapters/Aristotle.lean#L101) |
+| ARI-012 | [Darii (AII–1)](texts/Aristotle.md#ari-012) | I.4, 26a23–25 | [`darii`](../corpus/chapters/Aristotle.lean#L104) |
+| ARI-013 | [Ferio (EIO–1)](texts/Aristotle.md#ari-013) | I.4, 26a25–28 | [`ferio`](../corpus/chapters/Aristotle.lean#L109) |
+| ARI-014 | [Cesare (EAE–2)](texts/Aristotle.md#ari-014) | I.5, 27a5–8 | [`cesare`](../corpus/chapters/Aristotle.lean#L114) |
+| ARI-015 | [Camestres (AEE–2)](texts/Aristotle.md#ari-015) | I.5, 27a9–14 | [`camestres`](../corpus/chapters/Aristotle.lean#L117) |
+| ARI-016 | [Festino (EIO–2)](texts/Aristotle.md#ari-016) | I.5, 27a32–36 | [`festino`](../corpus/chapters/Aristotle.lean#L120) |
+| ARI-017 | [Baroco (AOO–2)](texts/Aristotle.md#ari-017) | I.5, 27a36–27b3 | [`baroco`](../corpus/chapters/Aristotle.lean#L124) |
+| ARI-018 | [A shared predicate leaves the extremes undecided](texts/Aristotle.md#ari-018) | I.5, 27a18–20 | [`middleTooWide`](../corpus/chapters/Aristotle.lean#L141) |
+| ARI-019 | [Darapti (AAI–3)](texts/Aristotle.md#ari-019) | I.6, 28a17–26 | [`darapti`](../corpus/chapters/Aristotle.lean#L153) |
+| ARI-020 | [Felapton (EAO–3)](texts/Aristotle.md#ari-020) | I.6, 28a26–30 | [`felapton`](../corpus/chapters/Aristotle.lean#L156) |
+| ARI-021 | [What an empty middle removes](texts/Aristotle.md#ari-021) | I.6, 28a17–26 | [`emptyMiddle`](../corpus/chapters/Aristotle.lean#L159) |
+| ARI-022 | [Disamis (IAI–3)](texts/Aristotle.md#ari-022) | I.6, 28b5–11 | [`disamis`](../corpus/chapters/Aristotle.lean#L169) |
+| ARI-023 | [Datisi (AII–3)](texts/Aristotle.md#ari-023) | I.6, 28b11–15 | [`datisi`](../corpus/chapters/Aristotle.lean#L172) |
+| ARI-024 | [Bocardo (OAO–3)](texts/Aristotle.md#ari-024) | I.6, 28b15–21 | [`bocardo`](../corpus/chapters/Aristotle.lean#L175) |
+| ARI-025 | [Ferison (EIO–3)](texts/Aristotle.md#ari-025) | I.6, 28b31–35 | [`ferison`](../corpus/chapters/Aristotle.lean#L180) |
 
 ## Aristotle · Ἀναλυτικὰ ὕστερα
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| ARI-026 | [The inference from the planets’ steady light](texts/Aristotle.md#ari-026) | I.13, 78a30–36 | [`syllogism`](../corpus/chapters/Aristotle.lean#L172) |
-| ARI-027 | [Exchange of middle and major under conversion](texts/Aristotle.md#ari-027) | I.13, 78a36–78b4 | [`exchange`](../corpus/chapters/Aristotle.lean#L177) |
-| ARI-028 | [A first inference without its converse](texts/Aristotle.md#ari-028) | I.13, 78a32–78b4 | [`oneWayOnly`](../corpus/chapters/Aristotle.lean#L184) |
-| ARI-029 | [Two rival directions over the same observations](texts/Aristotle.md#ari-029) | I.13, 78a22–39 | [`oppositeReadings`](../corpus/chapters/Aristotle.lean#L210) |
-| ARI-030 | [Why proximity explains the steadiness of the planets](texts/Aristotle.md#ari-030) | I.13, 78a36–78b4 | [`priorityTest`](../corpus/chapters/Aristotle.lean#L237) |
-| ARI-031 | [Explanatory priority cannot be read off two extensions](texts/Aristotle.md#ari-031) | II.16, 98b16–24 and I.13, 78a30–78b4 | [`noExtensionalReason`](../corpus/chapters/Aristotle.lean#L246) |
-| ARI-032 | [Why reciprocal support fails within one order of priority](texts/Aristotle.md#ari-032) | I.3, 72b18–34 and I.2, 71b29–72a5 | [`priorityInOneOrder`](../corpus/chapters/Aristotle.lean#L260) |
-| ARI-043 | [Removing bronze and isosceles from the subject of the angle theorem](texts/Aristotle.md#ari-043) | I.4, 73b25–74a3 and I.5, 74a35–74b3 | [`removeQualifications`](../corpus/chapters/Aristotle.lean#L398) |
-| ARI-044 | [What separate proofs for every species establish](texts/Aristotle.md#ari-044) | I.5, 74a25–32 | [`eachBySpecies`](../corpus/chapters/Aristotle.lean#L413) |
-| ARI-045 | [When a single middle term ranges over the whole subject](texts/Aristotle.md#ari-045) | I.5, 74a25–35 and II.17, 99a1–11 | [`oneMiddleBySpecies`](../corpus/chapters/Aristotle.lean#L423) |
-| ARI-046 | [Three species with no common middle in the given family](texts/Aristotle.md#ari-046) | I.5, 74a25–32 and II.16, 98b25–31 | [`separateMiddles`](../corpus/chapters/Aristotle.lean#L443) |
-| ARI-047 | [The middle and the attribute across the deciduous species](texts/Aristotle.md#ari-047) | II.17, 99a16–29 and II.16, 98b32–38 | [`commensurateMiddle`](../corpus/chapters/Aristotle.lean#L474) |
-| ARI-048 | [A fixed syllogism across admissible circumstances](texts/Aristotle.md#ari-048) | I.6, 74b5–18 and I.2, 71b9–25 | [`stableConclusion`](../corpus/chapters/Aristotle.lean#L493) |
-| ARI-049 | [A necessary conclusion with a contingent link to the middle](texts/Aristotle.md#ari-049) | I.6, 74b26–39 and I.13, 78a30–36 | [`contingentMiddle`](../corpus/chapters/Aristotle.lean#L500) |
-| ARI-050 | [Explanatory priority when both deductions remain valid](texts/Aristotle.md#ari-050) | I.13, 78a22–78b4 with I.6, 74b26–32 and II.2, 90a5–11 | [`stablePriority`](../corpus/chapters/Aristotle.lean#L523) |
+| ARI-026 | [The inference from the planets’ steady light](texts/Aristotle.md#ari-026) | I.13, 78a30–36 | [`syllogism`](../corpus/chapters/Aristotle.lean#L199) |
+| ARI-027 | [Exchange of middle and major under conversion](texts/Aristotle.md#ari-027) | I.13, 78a36–78b4 | [`exchange`](../corpus/chapters/Aristotle.lean#L204) |
+| ARI-028 | [A first inference without its converse](texts/Aristotle.md#ari-028) | I.13, 78a32–78b4 | [`oneWayOnly`](../corpus/chapters/Aristotle.lean#L211) |
+| ARI-029 | [What the observations leave open about causal priority](texts/Aristotle.md#ari-029) | I.13, 78a22–39 | [`oppositeReadings`](../corpus/chapters/Aristotle.lean#L236) |
+| ARI-030 | [Proximity as the proposed cause of steady planetary light](texts/Aristotle.md#ari-030) | I.13, 78a36–78b4 | [`priorityTest`](../corpus/chapters/Aristotle.lean#L263) |
+| ARI-031 | [Representing the priority of proximity by extensions alone](texts/Aristotle.md#ari-031) | II.16, 98b16–24 and I.13, 78a30–78b4 | [`noExtensionalReason`](../corpus/chapters/Aristotle.lean#L272) |
+| ARI-032 | [Why reciprocal support fails within one order of priority](texts/Aristotle.md#ari-032) | I.3, 72b18–34 and I.2, 71b29–72a5 | [`priorityInOneOrder`](../corpus/chapters/Aristotle.lean#L284) |
+| ARI-043 | [Removing bronze and isosceles from the subject of the angle theorem](texts/Aristotle.md#ari-043) | I.4, 73b25–74a3 and I.5, 74a35–74b3 | [`removeQualifications`](../corpus/chapters/Aristotle.lean#L426) |
+| ARI-044 | [What separate proofs for every species establish](texts/Aristotle.md#ari-044) | I.5, 74a25–32 | [`eachBySpecies`](../corpus/chapters/Aristotle.lean#L441) |
+| ARI-045 | [When a single middle term ranges over the whole subject](texts/Aristotle.md#ari-045) | I.5, 74a25–35 and II.17, 99a1–11 | [`oneMiddleBySpecies`](../corpus/chapters/Aristotle.lean#L451) |
+| ARI-046 | [Three species with no common middle in the given family](texts/Aristotle.md#ari-046) | I.5, 74a25–32 and II.16, 98b25–31 | [`separateMiddles`](../corpus/chapters/Aristotle.lean#L471) |
+| ARI-047 | [The middle and the attribute across the deciduous species](texts/Aristotle.md#ari-047) | II.17, 99a16–29 and II.16, 98b32–38 | [`commensurateMiddle`](../corpus/chapters/Aristotle.lean#L502) |
+| ARI-048 | [A fixed syllogism across admissible circumstances](texts/Aristotle.md#ari-048) | I.6, 74b5–18 and I.2, 71b9–25 | [`stableConclusion`](../corpus/chapters/Aristotle.lean#L521) |
+| ARI-049 | [A conclusion that persists when a premise fails](texts/Aristotle.md#ari-049) | I.6, 74b26–39 and I.13, 78a30–36 | [`contingentMiddle`](../corpus/chapters/Aristotle.lean#L528) |
+| ARI-050 | [Explanatory priority when both deductions remain valid](texts/Aristotle.md#ari-050) | I.13, 78a22–78b4 with I.6, 74b26–32 and II.2, 90a5–11 | [`stablePriority`](../corpus/chapters/Aristotle.lean#L551) |
 
 ## Aristotle · Φυσικὴ ἀκρόασις
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| ARI-033 | [Exercise and fitness as causes in different respects](texts/Aristotle.md#ari-033) | II.3, 194b23–195a11 | [`crossedCauses`](../corpus/chapters/Aristotle.lean#L277) |
-| ARI-034 | [What is lost when causal roles are erased](texts/Aristotle.md#ari-034) | II.3, 195a4–11 | [`eraseRoles`](../corpus/chapters/Aristotle.lean#L291) |
+| ARI-033 | [Exercise and fitness as causes in different respects](texts/Aristotle.md#ari-033) | II.3, 194b23–195a11 | [`crossedCauses`](../corpus/chapters/Aristotle.lean#L305) |
+| ARI-034 | [What is lost when causal roles are erased](texts/Aristotle.md#ari-034) | II.3, 195a4–11 | [`eraseRoles`](../corpus/chapters/Aristotle.lean#L319) |
 
 ## Aristotle · Ἠθικὰ Νικομάχεια
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| ARI-040 | [Finite pursuits can terminate at different ends](texts/Aristotle.md#ari-040) | I.1–2, 1094a6–22 and I.7, 1097a20–30 | [`distinctEnds`](../corpus/chapters/Aristotle.lean#L354) |
-| ARI-041 | [Uniqueness under a common ordering of ends](texts/Aristotle.md#ari-041) | I.2, 1094a18–22 and I.7, 1097a25–1097b6 | [`ultimateEnd`](../corpus/chapters/Aristotle.lean#L374) |
-| ARI-042 | [What can be chosen both for itself and for happiness](texts/Aristotle.md#ari-042) | I.7, 1097a30–1097b6 | [`subordinateGood`](../corpus/chapters/Aristotle.lean#L384) |
+| ARI-040 | [Finite pursuits can terminate at different ends](texts/Aristotle.md#ari-040) | I.1–2, 1094a6–22 and I.7, 1097a20–30 | [`distinctEnds`](../corpus/chapters/Aristotle.lean#L382) |
+| ARI-041 | [Uniqueness under a common ordering of ends](texts/Aristotle.md#ari-041) | I.2, 1094a18–22 and I.7, 1097a25–1097b6 | [`ultimateEnd`](../corpus/chapters/Aristotle.lean#L402) |
+| ARI-042 | [What can be chosen both for itself and for happiness](texts/Aristotle.md#ari-042) | I.7, 1097a30–1097b6 | [`subordinateGood`](../corpus/chapters/Aristotle.lean#L412) |
 
 ## Kant · Systematic Unity in Kant’s Three Critiques
 
@@ -718,21 +720,21 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | Q02 | 外部顯象的時空形式 · Forms of outer appearances · Formen äußerer Erscheinungen | §2 · KrV | [`aesthetic`](../studies/kant/lean/Critiques.lean#L44) |
 | Q17 | 時空的先驗觀念性 · Transcendental ideality · Transzendentale Idealität | §2 · KrV | [`aesthetic`](../studies/kant/lean/Critiques.lean#L44) |
 | Q01 | 理論認識的感性條件 · Sensible conditions of cognition · Sinnliche Erkenntnisbedingungen | §2 · KrV | [`aesthetic`](../studies/kant/lean/Critiques.lean#L44) |
-| Q03 | 範疇的客觀效力 · Validity of the categories · Gültigkeit der Kategorien | §2 · KrV | [`category`](../studies/kant/lean/Critiques.lean#L61) |
+| Q03 | 經驗對象適用某一範疇 · Applicability of a category to an object of experience · Anwendbarkeit einer Kategorie auf einen Erfahrungsgegenstand | §2 · KrV | [`category`](../studies/kant/lean/Critiques.lean#L61) |
 | Q18 | 經驗條件的先天效力 · Conditions of possible experience · Bedingungen möglicher Erfahrung | §2 · KrV | [`objectiveValidity`](../studies/kant/lean/Critiques.lean#L68) |
-| Q19 | 實體的持存 · Persistence of substance · Beharrlichkeit der Substanz | §2 · KrV | [`persistence`](../studies/kant/lean/Critiques.lean#L76) |
+| Q19 | 變化中的持存者 · What persists through alteration · Das Beharrliche in der Veränderung | §2 · KrV | [`persistence`](../studies/kant/lean/Critiques.lean#L76) |
 | Q04 | 因果律與客觀相繼 · Causality and succession · Kausalität und Sukzession | §2 · KrV | [`succession`](../studies/kant/lean/Critiques.lean#L85) |
 | Q05 | 條件系列的回溯 · Regress in the series of conditions · Regress in der Bedingungsreihe | §2 · KrV | [`regress`](../studies/kant/lean/Critiques.lean#L102) |
 | Q06 | 自由的實踐實在性 · Practical reality of freedom · Praktische Realität der Freiheit | §3 · KpV | [`freedom`](../studies/kant/lean/Critiques.lean#L143) |
 | Q07 | 自律與普遍立法 · Autonomy and universal legislation · Autonomie und Gesetzgebung | §3 · KpV / GMS | [`autonomyKpV`](../studies/kant/lean/Critiques.lean#L147) · [`autonomy`](../studies/kant/lean/Critiques.lean#L154) |
 | Q11 | 促進最高善的義務 · Duty to promote the highest good · Beförderung des höchsten Guts | §3 · KpV | [`highestGood`](../studies/kant/lean/Critiques.lean#L160) |
-| Q12 | 靈魂不朽與上帝存在 · Immortality and God · Unsterblichkeit und Dasein Gottes | §3 · KpV | [`postulates`](../studies/kant/lean/Critiques.lean#L174) |
+| Q12 | 靈魂不朽與上帝存在的實踐懸設 · Practical postulates of immortality and God · Praktische Postulate der Unsterblichkeit und des Daseins Gottes | §3 · KpV | [`postulates`](../studies/kant/lean/Critiques.lean#L174) |
 | Q21 | 義務作為神的命令 · Duties as divine commands · Pflichten als göttliche Gebote | §3 · KpV + RGV | [`religion`](../studies/kant/lean/Critiques.lean#L181) |
 | Q08 | 人性作為目的自身 · Humanity as an end in itself · Menschheit als Zweck an sich | §3 · GMS | [`humanity`](../studies/kant/lean/Critiques.lean#L216) |
 | Q09 | 法權與強制權能 · Right and coercion · Recht und Zwangsbefugnis | §3 · MS | [`right`](../studies/kant/lean/Critiques.lean#L220) |
 | Q10 | 進入公民狀態的義務 · Duty to enter a civil condition · Pflicht zum bürgerlichen Zustand | §3 · MS | [`right`](../studies/kant/lean/Critiques.lean#L220) |
 | Q13 | 自然的形式合目的性 · Formal purposiveness of nature · Formale Zweckmäßigkeit der Natur | §4 · KU | [`purposiveness`](../studies/kant/lean/Critiques.lean#L247) |
-| Q14 | 鑑賞判斷的普遍有效性 · Universal validity of taste · Allgemeingültigkeit des Geschmacks | §4 · KU | [`taste`](../studies/kant/lean/Critiques.lean#L250) |
+| Q14 | 要求他人贊同的資格 · Entitlement to demand assent · Berechtigung zum Anspruch auf Beistimmung | §4 · KU | [`taste`](../studies/kant/lean/Critiques.lean#L250) |
 | Q20 | 天才與美的藝術 · Genius and fine art · Genie und schöne Kunst | §4 · KU | [`genius`](../studies/kant/lean/Critiques.lean#L253) |
 | Q15 | 有機體與自然目的 · Organisms and natural ends · Organismus und Naturzweck | §4 · KU | [`naturalEnd`](../studies/kant/lean/Critiques.lean#L256) |
-| Q16 | 從自然到自由的過渡 · Transition from nature to freedom · Übergang von Natur zu Freiheit | §4 · KU | [`transition`](../studies/kant/lean/Critiques.lean#L269) |
+| Q16 | 從自然到自由的過渡 · Transition from nature to freedom · Übergang von Natur zu Freiheit | §4 · KU | [`transition`](../studies/kant/lean/Critiques.lean#L270) |

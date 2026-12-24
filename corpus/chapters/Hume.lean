@@ -22,12 +22,24 @@ theorem passionAndJudgment {J : Type} (U : Prop) (S F M : J → Prop)
   obtain ⟨j, hs, bad⟩ := restriction h
   exact bad.elim (sound j hs).1 (sound j hs).2
 
--- HUM-003. Treatise III.i.1
-theorem freeOught {D : Type} (C : D → Prop) (d : D) (hd : C d) :
-    ¬ ∃ R : D → Prop, ∀ x b, C x → (R x ↔ b = true) := by
-  rintro ⟨r, hr⟩
-  have h := (hr d true hd).mpr rfl
-  exact Bool.false_ne_true ((hr d false hd).mp h)
+-- HUM-003. Treatise III.i.1. Follow only citations in the argument at hand.
+-- A marked line contains an ought or an ought not. No inference rule for
+-- the truth of such a claim is presupposed by locating its introduction.
+inductive Cited (uses : Nat → Nat → Prop) : Nat → Nat → Prop where
+  | self (n) : Cited uses n n
+  | back {n j i} : uses n j → Cited uses j i → Cited uses n i
+
+theorem traceOught (O : Nat → Prop) (uses : Nat → Nat → Prop) (n : Nat)
+    (last : O n) (order : ∀ i j, uses i j → j < i)
+    (noInitialOught : ∀ i, O i → ∃ j, uses i j) :
+    ∃ i, Cited uses n i ∧ O i ∧ (∃ j, uses i j) ∧ ∀ j, uses i j → ¬ O j := by
+  induction n using Nat.strongInductionOn with
+  | ind n ih =>
+    by_cases h : ∃ j, uses n j ∧ O j
+    · obtain ⟨j, ref, mark⟩ := h
+      obtain ⟨i, path, step⟩ := ih j (order n j ref) mark
+      exact ⟨i, .back ref path, step⟩
+    · exact ⟨n, .self n, last, noInitialOught n last, fun j u o => h ⟨j,u,o⟩⟩
 
 -- HUM-004. Enquiry concerning Human Understanding II
 theorem oneMissingShade {X : Type} (I S : X → Prop) (a : X)
@@ -116,13 +128,13 @@ theorem onePlan :
     rintro ⟨x, h⟩
     exact Bool.false_ne_true (((h false false).mp rfl).trans ((h true true).mp rfl).symm)
 
--- HUM-013. Dialogues X, Philo reporting Epicurus
-theorem evilAndPrevention {A : Type} (F E : A → Prop) (c : A)
-    (actual : E c) (possible : ∃ a, F a ∧ ¬ E a) :
-    ¬ (∀ a, F a → ¬ E a → ¬ E c) := by
-  intro priority
-  obtain ⟨a, hf, he⟩ := possible
-  exact priority a hf he actual
+-- HUM-013. Dialogues X, Philo reporting Epicurus. Keep the inference
+-- from ability and willingness to actual prevention visible.
+theorem evilAndPrevention (A W E : Prop)
+    (actual : E) (effective : A → W → ¬ E) :
+    (W → ¬ A) ∧ (A → ¬ W) ∧ ¬ (A ∧ W) :=
+  ⟨fun w a => effective a w actual, fun a w => effective a w actual,
+    fun h => effective h.1 h.2 actual⟩
 
 -- HUM-014. Of the First Principles of Government
 theorem opinionAndForce :
@@ -132,14 +144,19 @@ theorem opinionAndForce :
     ⟨false, rfl⟩, fun _ _ => ⟨true, rfl, rfl⟩, ?_⟩
   exact fun h => Bool.false_ne_true (h false rfl)
 
--- HUM-015. Political Discourses, Of Interest
-theorem moneyAndInterest {W : Type} (M B L : W → Nat) (r : Nat → Nat → Nat)
-    (x y : W) (more : 2 * M x < M y) (borrowers : B x = B y)
-    (lenders : L x = L y) :
-    ¬ (∀ i j, M i < M j → r (B j) (L j) < r (B i) (L i)) := by
+-- HUM-015. Of Interest. Compare the day after the gift with the day before.
+-- Hold the three circumstances in the preceding argument fixed.
+theorem moneyAndInterest {W : Type} (M D L P : W → Nat) (r : Nat → Nat → Nat → Nat)
+    (x y : W) (more : 2 * M x < M y) (demand : D x = D y)
+    (supply : L x = L y) (profits : P x = P y) :
+    r (D x) (L x) (P x) = r (D y) (L y) (P y) ∧
+    ¬ (∀ i j, M i < M j → r (D j) (L j) (P j) < r (D i) (L i) (P i)) := by
+  have same : r (D x) (L x) (P x) = r (D y) (L y) (P y) := by
+    rw [demand, supply, profits]
+  refine ⟨same, ?_⟩
   intro h
   have strict := h x y (by omega)
-  rw [borrowers, lenders] at strict
+  rw [same] at strict
   exact Nat.lt_irrefl _ strict
 
 -- HUM-016. The Natural History of Religion II

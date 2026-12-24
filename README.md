@@ -2,14 +2,16 @@
 
 **English** · [繁體中文](README.zh-TW.md)
 
+[Review index · 4,391 declarations](corpus/REVIEW.md) · [Readings of the 56 source passages](corpus/READINGS.md) · [New proofs linked to the readings](corpus/Passages.lean) · [Hegel’s four works](corpus/HEGEL.md) · [Kant’s three Critiques](corpus/KANT.md) · [Language and logic](corpus/LANGUAGE.md) · [Kant passages and derivations](studies/kant/correspondence/Index.md)
+
 The main project reconstructs arguments from philosophical texts in formal logic and Lean 4. Readers can compare a passage with the premises chosen for its reconstruction and check what follows from them.
 
 ## Start here
 
 - **[Explore the main corpus](corpus/README.md)** or browse the [full argument index](catalog/INDEX.md) by author and work.
-- **[Hume’s missing shade of blue (HUM-004)](catalog/texts/Hume.md#hum-004)**. Suppose you can imagine a shade you have never seen. In the [Lean proof](corpus/chapters/Hume.lean#L33-L41), that single case refutes the claim that every idea comes from a prior sensation. Showing that it is the *only* exception takes an extra premise (`rest`).
+- **[Hume’s missing shade of blue (HUM-004)](catalog/texts/Hume.md#hum-004)**. Suppose you can imagine a shade you have never seen. In the [Lean proof](corpus/chapters/Hume.lean#L45-L53), that single case refutes the claim that every simple idea of colour copies a prior impression of that shade. Showing that it is the *only* exception takes an extra premise (`rest`).
 - **[Verify the results](#verification)**. Run `make check` from the repository root or check each project separately.
-- **[Systematic Unity in Kant’s Three Critiques](studies/kant/README.md)** is an independent study that grew out of the corpus. Read the revised English paper, the earlier Chinese and German editions, and the Lean proofs.
+- **[Systematic Unity in Kant’s Three Critiques](studies/kant/README.md)** is an independent study that grew out of the corpus. Read the revised English paper, the updated Chinese and German editions, and the Lean proofs.
 
 ## Main project: Philosophical argument corpus
 
@@ -31,7 +33,7 @@ The base edition covers 15 works in 17 Lean modules with 4,391 theorems. [*Philo
 
 [English manuscript](corpus/paper/Recoverability.pdf) · [LaTeX](corpus/paper/Recoverability.tex) · [Lean proofs](corpus/Recoverability.lean) · [Proof inventory](corpus/research.csv)
 
-Wittgenstein’s example of the gramophone record in *Tractatus* 4.0141 raises a distinction between recovering a work and recovering a particular score. This paper asks which differences an observation must preserve to settle a given judgment. Two applications concern the direction of recognition in Hegel and the acquisition of a disposition in Velleman. The accompanying Lean module contains 37 declarations.
+In *Tractatus* 4.0141 a rule relates musical notation to a gramophone recording. We ask which parts of a transcription the rule fixes, and what evidence would identify the score used on a particular occasion. This paper asks which differences an observation must preserve to settle a given judgment. Two applications concern the direction of recognition in Hegel and the acquisition of a disposition in Velleman. The accompanying Lean module contains 37 declarations.
 
 ## Research offshoot: Kant’s Three Critiques
 
@@ -43,7 +45,7 @@ Wittgenstein’s example of the gramophone record in *Tractatus* 4.0141 raises a
 
 What survives when two reconstructions establish the same twenty-one conclusions? Section 7 shows how a model can retain autonomy while losing both arguments from freedom to autonomy. The [source and proof index](studies/kant/correspondence/Index.md) links each claim to the German text, its logical form and the Lean derivation. The [reading guide](studies/kant/correspondence/README.md) tests alternative readings and identifies assumptions needed for particular inferences.
 
-[Study and proofs](studies/kant/README.md) · [Earlier Chinese edition](studies/kant/preprints/kant-unity-zh.pdf) ([LaTeX](studies/kant/paper/zh/main.tex)) · [Earlier German edition](studies/kant/preprints/kant-unity-de.pdf) ([LaTeX](studies/kant/paper/de/main.tex))
+[Study and proofs](studies/kant/README.md) · [Chinese edition](studies/kant/preprints/kant-unity-zh.pdf) ([LaTeX](studies/kant/paper/zh/main.tex)) · [German edition](studies/kant/preprints/kant-unity-de.pdf) ([LaTeX](studies/kant/paper/de/main.tex))
 
 ## Verification
 
@@ -53,7 +55,7 @@ Use Lean 4.8.0 with Lake, Python 3.9 or later, Make and a POSIX shell. The check
 make check
 ~~~
 
-Use `make kant` for the Kant paper’s 261 declarations, 23 argument checks and 13 supplementary results, `make corpus` for the 17 base modules, the seven chapters, the Ethics concordance and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
+Use `make kant` for the Kant paper’s 261 declarations, 23 argument checks, 13 text tests and 5 scope checks, `make corpus` for the 17 base modules, the seven chapters, the Ethics concordance and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
 
 ## Statement on the use of AI
 

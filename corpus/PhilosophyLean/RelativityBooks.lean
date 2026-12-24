@@ -1184,7 +1184,7 @@ theorem evidenceGame :
   · exact fun h => Bool.noConfusion (h (true,false) rfl)
 
 /-- §9.6 书页 235–237。只表示连续覆盖的半径。join 取较大者，因为两份
-材料自同一点往外且无缺口。一步归纳余量为正时，不削弱前提的切规则仍失败。
+材料自同一点往外且无缺口。固定余量是本项目的简化。第九章还谈到已忘却根据的推断，见 Passages.Evidence。
 原页 236 的第三处字母印 A，按第 234 页规则及随后五英里例应为 B。 -/
 def suggests (margin observed target : Nat) := target ≤ observed + margin
 
@@ -6403,7 +6403,7 @@ end PhilosophyLean.Weatherson.Restaurant
 
 namespace PhilosophyLean.Velleman.Agency.History
 
-/- 第二章 18–21 页。始终限于同一个虚拟身份。让步承认自述可靠，
+/- 第二章 18–21 页。原文从举止谈到真实感受与化身同属一个人，见 Passages.VirtualSelves。以下另问性情何时养成，假定自述可靠，
 而且自述直接报告性情。时间 0 是共同观察开始以前的基线。 -/
 def developed (d : Nat → Bool) := d 0 = false ∧ ∃ n, d (n+1) = true
 

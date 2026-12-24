@@ -10,16 +10,16 @@ variable {D : Sorts} {G : Type} {w : System D G} {m : Model D} {s : D.Subject}
 
 /-- For one finite panel in the given system, local extension under the
     fixed-point interpretation is equivalent to the full joint conclusion.
-    The context and the three case premises are used in the forward direction.
+    The context and the relevant inquiry and final end are used in the forward direction.
     For the converse the joint conclusion itself supplies a common witness. -/
 theorem localIffSharedPass (h : Context w m s k d b a z)
-    (x : D.Content) (l : D.Inquiry) (e : D.End) (ex : m.expObj s x) (re : m.reflect s l)
-    (aim : m.moralAim s e) :
+    (x : D.Content) (l : D.Inquiry) (e : D.End) (ex : m.expObj s x) (re : m.lawReflection s l)
+    (aim : m.finalAim s e) (rel : m.concernsRealization s l e) :
     Local (fun g i => Fixed w.act i g) (panel w x l) ↔ SharedPass w m s k b a z x l e := by
   rw [localIff _ _ w.initial]
   constructor
   · rintro ⟨y,hy⟩
-    exact growToPassage h x l e ex re aim y hy
+    exact growToPassage h x l e ex re aim rel y hy
   · rintro ⟨y,hy,_⟩
     exact ⟨y,hy⟩
 

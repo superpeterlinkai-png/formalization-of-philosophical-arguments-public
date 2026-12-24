@@ -1,9 +1,9 @@
 /-!
 # 黑格尔《逻辑学》与《哲学全书》两部书的论证重构
 
-底本为 sources/Hegel 中的德文 TEI 及其离线 HTML。以 GW 印刷页和原著段号定位。
+沿用德文版 GW 印刷页和原著段号。工作用的 TEI 和本地 HTML 未随库分发。
 GW 11（1812、1813）及 GW 12（1816）以正文为限，GW 12 第 255 页后的附录另计。
-GW 20 用 1830 年版，不混入后编的 Zusätze。来源及转录说明见该目录 Quellen.md。
+GW 20 据 1830 年版。以下使用正文及作者附释，后编的 Zusätze 另有来源。
 
 两部书分别立论。同一数学结构在第二部书再用时，重述该处的解释前提。
 这里区分三件事。其一，规定如何表示。其二，采用这种表示后某个论证能走多远。
@@ -73,8 +73,8 @@ theorem determinateNegation {neg : (F → Prop) → I → Prop}
   have inResult := (retains.1 p i).mpr yes
   exact no ((retains.1 q i).mp ((retains.2 _ _ collapsed i).mp inResult))
 
-/-- 第 33 页的逆向论证。规定若有所区分，区分或对他、或在自身内。
-把区分所需的中介分别写出，使两项解释前提可以独立检查。 -/
+/-- GW 11, 33、36–38。分析开端的表象会把内在关系当成现成的东西。
+Contrast 列举两个方向。RevisitHegel.lean 让区分方式的范围保持开放。 -/
 inductive Contrast where
   | outward
   | within
@@ -88,7 +88,7 @@ structure Analysis (p : F → Prop) where
 def Unmediated {p : F → Prop} (a : Analysis p) :=
   ¬ a.mediated .outward ∧ ¬ a.mediated .within
 
--- GW 11, 33、36–38　绝对开端的逆向论证｜若每项规定都会引入对外或内部区分，两类区分又都要求中介，排除两种中介后便无一项规定可留。
+-- GW 11, 33、36–38。marked 要求每项规定有所区分，relates 要求对应中介。此处只谈开端的呈现，其来历见 recollectionOutside。
 theorem unmediatedBeginning {p : F → Prop} (a : Analysis p) (first : Unmediated a) :
     EmptyContent p := by
   intro i hi
@@ -120,7 +120,7 @@ theorem noCriterion {being nothing : F → Prop}
   · rintro ⟨f, yes, _⟩
     exact b f yes
 
--- GW 11, 33、43–45　从绝对开端到同一内容｜代入开端论证，只须另外给出纯无的无规定性。得到双向不可区分，尚未选择纯有和纯无之中哪一个名称先说。
+-- GW 11, 43–45。B 节另行描写纯无的空。empty 来自这一步。SameContent 只比较列出的规定，未涉及两项如何各自消逝。
 theorem fromOpeningToSameness {being nothing : F → Prop}
     (a : Analysis being) (first : Unmediated a) (empty : EmptyContent nothing) :
     SameContent being nothing ∧ ¬ Difference nothing being :=
@@ -139,8 +139,8 @@ theorem pureNothingNotEveryNegation {neg : (F → Prop) → I → Prop}
   have diff : Difference q p := ⟨i, yes, unmediatedBeginning a first i⟩
   exact fun collapsed => determinateNegation retain diff (noCriterion collapsed emptyResult).1
 
-/- 第 44 页用完成式 übergegangen ist，第 45 页批评把两端分排成时间上的
-先后。Pole 标识句中说出的两项，保留两个位置并未给任何一端添加内容。 -/
+/- GW 11, 44。原文先说已经过渡（übergegangen ist），又说双方各自消逝。
+Pole 标识两处名称。两个不同的位置和允许画哪些关系均属这一试验的设置。 -/
 inductive Pole where
   | being
   | nothing
@@ -149,16 +149,16 @@ inductive Pole where
 def BothWays (r : Pole → Pole → Prop) :=
   r .nothing .being ∧ r .being .nothing
 
--- GW 11, 44–45　相同内容与过渡｜同一空内容可以外加双向关系，也可以不加。只靠两个内容的同值决定不了过渡。
+-- GW 11, 44–45。两种关系都只连接内容相同的位置。允许留在原位与否由模型决定，详见 RevisitHegel.lean。
 theorem transitionUnderdetermined :
     ∃ v : Pole → Bool → Prop, SameContent (v .being) (v .nothing) ∧
       ∃ r s, BothWays r ∧ ¬ BothWays s := by
-  refine ⟨fun _ _ => False, (noCriterion (fun _ h => h) (fun _ h => h)).1,
-    fun a b => a ≠ b, fun a b => a = b, ⟨?_, ?_⟩, ?_⟩
-  · decide
-  · decide
-  · intro h
-    cases h.1
+  let v : Pole → Bool → Prop := fun _ _ => False
+  have eqv : ∀ x y, SameContent (v x) (v y) :=
+    fun _ _ => (noCriterion (fun _ h => h) (fun _ h => h)).1
+  exact ⟨v, eqv .being .nothing, fun x y => SameContent (v x) (v y) ∧ x ≠ y,
+    fun x y => SameContent (v x) (v y) ∧ x = y,
+    ⟨⟨eqv .nothing .being, by decide⟩, ⟨eqv .being .nothing, by decide⟩⟩, fun h => by cases h.1.2⟩
 
 -- GW 11, 47–50　被说出的区别｜句子可以指明哪一项叫作「有」，但这个指认无法只凭开端与纯无的内容作出。
 theorem namedDifference {v : Pole → F → Prop} (a : Analysis (v .being))
@@ -1238,16 +1238,16 @@ theorem jointComprehension {art : X → A} {religion : X → B} {idea : X → C}
   apply moreThanShape (shape := fun z => (art z, religion z)) _ different together
   exact Prod.ext sameArt sameReligion
 
-/- §§574–577 采用三个映射。f 使逻辑规定成为自然中的规定，g 从自然到精神，
-h 从精神到自知的理性。§577 的中项是自知的理性。依 §574，将它与作为
-结果返回的逻辑相联系。A 表示这一内容层次。三个复合都要逐点恢复起点。
-这是可检验的解释假设，范围只限于选取的内容，未把自然物逐件等同于概念。 -/
+/- §574 所说的逻辑作为结果已经由具体内容证实。§575 以自然居中，§576 转到
+精神自身的立场，§577 以自知的理性为中项，视前两种表现为自身的显现。
+下列试验将自知的理性与 A 相接，轮换同一组三个函数，并要求逐项复原。
+由此得到的双射要求依赖这些选择。RevisitHegel.lean 另试同一规定有多种呈现。 -/
 structure ThreeInferences (f : A → B) (g : B → C) (h : C → A) : Prop where
   throughNature : Returns f g h
   throughSpirit : Returns g h f
   throughReason : Returns h f g
 
--- §§574–577　三种中项｜先给定从逻辑经自然、精神回到逻辑的复合。另两种复合都返回的充要条件，是前两步分别覆盖自然和精神的所选内容。
+-- §§574–577。问在上述函数解释中怎样从第一条回路得到另两条，须检验前两步的像分别覆盖哪些规定。
 theorem circleCriterion (f : A → B) (g : B → C) (h : C → A) :
     ThreeInferences f g h ↔ Returns f g h ∧ Onto f ∧ Onto g := by
   constructor
@@ -1258,7 +1258,7 @@ theorem circleCriterion (f : A → B) (g : B → C) (h : C → A) :
     have second := rotateMiddle first allNature
     exact ⟨first, second, rotateMiddle second allSpirit⟩
 
--- §§15、189、574–577　圆圈的检验｜只从逻辑一端返回仍可能漏掉一种自然规定。二值自然域与单值逻辑、精神域给出实例。
+-- §§15、189、574–577。§15 说各部分各成圆圈。这里在自然域保留第一步达不到的一个值，检查仅从逻辑出发的回路。
 theorem oneReturnIsInsufficient :
     ∃ (f : Unit → Bool) (g : Bool → Unit) (h : Unit → Unit),
       Returns f g h ∧ ¬ ThreeInferences f g h := by
@@ -1266,7 +1266,7 @@ theorem oneReturnIsInsufficient :
   intro tri
   exact unmediatedTerm (b := true) (fun _ => Bool.false_ne_true) tri.throughSpirit
 
--- §§15、574–577　体系的内容条件｜三次返回若全部成立，每一部都必须能把该部中可分的内容带入下一部，且三步各自都覆盖下一部。
+-- §§15、574–577。逐点复原会排除不同起点合并的情形。若只复原选定的规定，可对照下文 natureVariation。
 theorem allLegsFaithful {f : A → B} {g : B → C} {h : C → A}
     (tri : ThreeInferences f g h) :
     (Onto f ∧ ∀ x y, f x = f y → x = y) ∧

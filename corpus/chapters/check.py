@@ -107,7 +107,7 @@ def main():
         code=(HERE/(author+'.lean')).read_text(encoding='utf8')
         names=[]
         for row in rows:
-            if not all(row.get(k) for k in ('locator','source_url','source_words','symbols','formula','kind')):
+            if not all(row.get(k) for k in ('locator','source_url','source_words','source_reading','symbols','formula','kind')):
                 sys.exit('Missing source metadata for '+row['id'])
             for proof in row['proofs']:
                 names.append(proof['name'])

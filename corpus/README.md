@@ -2,7 +2,9 @@
 
 [Research article](paper/Recoverability.pdf) · [Fifty-six reconstructions](paper/Philosophical_Arguments_56.pdf) · [Paper proofs](Recoverability.lean) · [Case index](paper/cases.csv)
 
-Can a musician recover the score from a recording, or only produce a score of the same work? The article uses that difference to study the direction of recognition in Hegel and the history of a disposition in J. David Velleman. The formal test compares instances that leave exactly the same record. When two such instances give different answers, no function of that record can settle the question in every case.
+[Read each passage alongside its formal test](READINGS.md) · [Additional Lean proofs](Passages.lean) · [Hegel](HEGEL.md) · [Kant](KANT.md) · [Frege, Russell, Wittgenstein and Carnap](LANGUAGE.md)
+
+Wittgenstein uses a score, a symphony and a groove to explain how a rule can relate signs of quite different kinds. A transcription may let a musician play the work. An editor who needs to identify the original manuscript faces a further question of provenance. The article develops this last question into a test of what information a record retains. Its applications concern the direction of recognition in Hegel and a player's history in Velleman.
 
 The article **What a Record Leaves Open** develops one argument. The companion **Philosophical Arguments in Three Forms** presents 56 reconstructions from 15 works. It records a separate philosophical reading, a logical formula, a derivation, and a link to the Lean type for each case. Both are anonymous English manuscripts. They have not been peer reviewed.
 
@@ -15,6 +17,8 @@ The article **What a Record Leaves Open** develops one argument. The companion *
 The [seven chapters](chapters/README.md) extend the main corpus. Each comparison page links the passage to a typed formula and the precise Lean source line. The 346 chapter claims and four additional tests have a [separate audit](chapters/axioms.csv). The counts below describe the original edition and its paper.
 
 ## Read a proof
+
+The 46 supplementary proofs are checked separately, with explanations in the passage notes. The signature check compares all 4,391 archived type displays to the declarations in the imported Lean environment. It cannot establish whether an interpretation fits a passage.
 
 The example of two notations of the same music is [case 37](paper/Philosophical_Arguments_56.pdf). Its theorem is [oneWorkTwoSpellings](PhilosophyLean/LanguageConstruction.lean#L9621). Cases 13–15 and 51–53 provide the earlier models of recognition and virtual selves. The new results in [Recoverability.lean](Recoverability.lean) use the namespace `PhilosophyLean.Repair`.
 

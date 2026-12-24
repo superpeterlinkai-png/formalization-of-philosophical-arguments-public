@@ -48,7 +48,9 @@ Benedictus de Spinoza · Ethica · [Ip1 · Id3, Id5](<https://www.iliesi.cnr.it/
 
 [Proposition schema · Ip1](../ETHICA.md#ip1)
 
-> I.
+Definitions 3 and 5 give the mode a bearer through which it is conceived. The proof reads priority in nature as this dependence together with the absence of the reverse dependence.
+
+> Substantia prior est natura suis affectionibus.
 
 *Interpretive model*
 
@@ -78,7 +80,9 @@ Benedictus de Spinoza · Ethica · [Ip2 · Id3](<https://www.iliesi.cnr.it/spino
 
 [Proposition schema · Ip2](../ETHICA.md#ip2)
 
-> II.
+The demonstration appeals to the independent conception of each substance. The argument here needs a separate account of what counts as common, supplied by the scope premise.
+
+> Duae substantiae, diversa attributa habentes, nihil inter se commune habent.
 
 *Conditional inference*
 
@@ -113,7 +117,9 @@ Benedictus de Spinoza · Ethica · [Ip3 · Ia4–5](<https://www.iliesi.cnr.it/s
 
 [Proposition schema · Ip3](../ETHICA.md#ip3)
 
-> III.
+Axiom 5 rules out understanding either thing through the other. Axiom 4 requires just such dependence for an effect on its cause.
+
+> Quae res nihil commune inter se habent, earum una alterius causa esse non potest.
 
 *Conditional inference*
 
@@ -144,7 +150,9 @@ Benedictus de Spinoza · Ethica · [Ip4 · Ia1, Id3–5](<https://www.iliesi.cnr
 
 [Proposition schema · Ip4](../ETHICA.md#ip4)
 
-> IV.
+Proposition 4 speaks of distinct things. The test concerns actual substances and assumes an identity criterion once differences of attributes and affections are exhausted.
+
+> Duae, aut plures res distinctae, vel inter se distinguuntur ex diversitate attributorum substantiarum, vel ex diversitate earundem affectionum.
 
 *Conditional inference*
 
@@ -171,11 +179,13 @@ theorem p1Distinction {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
 
 **What remains after modifications are set aside**
 
-Benedictus de Spinoza · Ethica · [Ip4 · Ip5 dem., Ip1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit72>)
+Benedictus de Spinoza · Ethica · [Ip5 dem. · Ip4, Ip1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem86>)
 
-[Proposition schema · Ip4](../ETHICA.md#ip4)
+[Proposition schema · Ip5](../ETHICA.md#ip5)
 
-> IV.
+Proposition 5 sets affections aside because substance is prior to them. The proof represents the force of that step by discard, which excludes individuation solely by modifications.
+
+> depositis ergo affectionibus, et in se considerata, hoc est (per Defin. 3. et Axiom. 6.) vere considerata, non poterit concipi ab alia distingui
 
 *Conditional inference*
 
@@ -207,7 +217,9 @@ Benedictus de Spinoza · Ethica · [Ip5 · Id4, Ip4](<https://www.iliesi.cnr.it/
 
 [Proposition schema · Ip5](../ETHICA.md#ip5)
 
-> V.
+Different attribute profiles can overlap. To infer identity from a single shared attribute, Key makes each attribute determine an essence and profile transfers this identity to the remaining attributes.
+
+> In rerum natura non possunt dari duae, aut plures substantiae ejusdem naturae, sive attributi.
 
 *Conditional inference*
 
@@ -241,7 +253,9 @@ Benedictus de Spinoza · Ethica · [Ip6 · Ip2–3, Ip5](<https://www.iliesi.cnr
 
 [Proposition schema · Ip6](../ETHICA.md#ip6)
 
-> VI.
+The main proof passes from a shared attribute to identity and from lack of common ground to exclusion of production. It inherits the reading of common ground in the second proposition.
+
+> Una substantia non potest produci ab alia substantia.
 
 *Conditional inference*
 
@@ -273,11 +287,13 @@ theorem p1NoProduction {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m
 
 **A shorter route excluding external production**
 
-Benedictus de Spinoza · Ethica · [Ip6c, second proof · Ia4, Id3](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit96>)
+Benedictus de Spinoza · Ethica · [Ip6c, second proof · Ia4, Id3](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#cor102>)
 
 [Proposition schema · Ip6](../ETHICA.md#ip6)
 
-> VI.
+The alternative demonstration of the corollary asks how a substance caused from outside could be conceived through itself. This route uses conceptual dependence without a comparison of attributes.
+
+> Nam si substantia ab alio posset produci, ejus cognitio a cognitione suae causae deberet pendere (per Axiom. 4.); adeoque (per Defin. 3.) non esset substantia.
 
 *Conditional inference*
 
@@ -303,11 +319,13 @@ theorem p1External {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x y : X} (s
 
 **Existence belongs to the nature of substance**
 
-Benedictus de Spinoza · Ethica · [Ip7 · Ip6c, Id1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit113>)
+Benedictus de Spinoza · Ethica · [Ip7 · Ip6c, Id1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem114>)
 
 [Proposition schema · Ip7](../ETHICA.md#ip7)
 
-> VII.
+The text passes from exclusion of an external producer to being a cause of oneself. The premise grounds makes explicit that a substance must have one of these explanations.
+
+> Substantia non potest produci ab alio (per Coroll. Prop. praeced.) erit itaque causa sui
 
 *Conditional inference*
 
@@ -334,11 +352,13 @@ theorem p1Being {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x : X} (sx : m
 
 **A substance cannot be conceived as absent**
 
-Benedictus de Spinoza · Ethica · [Ip7 · Ia7, Ip11 dem. 1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit113>)
+Benedictus de Spinoza · Ethica · [Ip7 and Ip11 dem. 1 · Ia7](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem250>)
 
 [Proposition schema · Ip7](../ETHICA.md#ip7)
 
-> VII.
+The opening proof of proposition 11 uses axiom 7 to move from conceivable absence to an essence that fails to involve existence. The formal result gives this argument for any substance under proposition 7.
+
+> Si negas, concipe si fieri potest, Deum non existere. Ergo (per Axiom. 7.) ejus essentia non involvit existentiam.
 
 *Derived lemma*
 
@@ -368,7 +388,9 @@ Benedictus de Spinoza · Ethica · [Ip8 · Id2, Ip5, Ip7](<https://www.iliesi.cn
 
 [Proposition schema · Ip8](../ETHICA.md#ip8)
 
-> VIII.
+A limit requires something of the same kind. The model takes that to be another substance sharing an attribute and uses the rule that converts necessity into actuality.
+
+> Omnis substantia est necessario infinita.
 
 *Conditional inference*
 
@@ -401,7 +423,9 @@ Benedictus de Spinoza · Ethica · [Ip9 · Id4](<https://www.iliesi.cnr.it/spino
 
 [Proposition schema · Ip9](../ETHICA.md#ip9)
 
-> IX.
+The text moves directly from more reality to more attributes by definition 4. Strict inclusion of expressed determinations supplies a particular ordering for that comparison.
+
+> Quo plus realitatis, aut esse unaquaeque res habet, eo plura attributa ipsi competunt.
 
 *Interpretive model*
 
@@ -435,7 +459,9 @@ Benedictus de Spinoza · Ethica · [Ip10 · Id3–4](<https://www.iliesi.cnr.it/
 
 [Proposition schema · Ip10](../ETHICA.md#ip10)
 
-> X.
+The proof proceeds from what constitutes the essence of substance to independent conception. The transfer premise says how dependence on another attribute would involve a distinct bearer.
+
+> Unumquodque unius substantiae attributum per se concipi debet.
 
 *Interpretive model*
 
@@ -468,7 +494,9 @@ Benedictus de Spinoza · Ethica · [Ip11 dem. 1 · Id6, Ip7, Ia7](<https://www.i
 
 [Proposition schema · Ip11](../ETHICA.md#ip11)
 
-> XI.
+The first demonstration supposes God conceivable as absent. The classification of God as substance supplies the application of proposition 7. Actual existence uses an additional realization rule elsewhere.
+
+> Deus, sive substantia constans infinitis attributis, quorum unumquodque aeternam, et infinitam essentiam exprimit, necessario existit.
 
 *Conditional inference*
 
@@ -498,7 +526,9 @@ Benedictus de Spinoza · Ethica · [Ip12 · Ip6–7](<https://www.iliesi.cnr.it/
 
 [Proposition schema · Ip12](../ETHICA.md#ip12)
 
-> XII.
+The first branch treats the parts as substances and the second considers the whole ceasing to be. The premise dilemma compresses the steps connecting retained nature with external production.
+
+> Nullum substantiae attributum potest vere concipi, ex quo sequatur, substantiam posse dividi.
 
 *Conditional inference*
 
@@ -533,7 +563,9 @@ Benedictus de Spinoza · Ethica · [Ip13 · Ip5, Ip7, Ip11](<https://www.iliesi.
 
 [Proposition schema · Ip13](../ETHICA.md#ip13)
 
-> XIII.
+Spinoza asks whether the parts would retain absolutely infinite nature. The proof encodes the consequences of each answer, including the assumption that loss of this nature would make divine absence conceivable.
+
+> Substantia absolute infinita est indivisibilis.
 
 *Conditional inference*
 
@@ -566,7 +598,9 @@ Benedictus de Spinoza · Ethica · [Ip14 dem., first step · Id6, Ip5, Ip11](<ht
 
 [Proposition schema · Ip14](../ETHICA.md#ip14)
 
-> XIV.
+A second substance would disclose an attribute which cannot be denied of God. The model supplies coverage of attributes and uses Key to move from overlap to identity.
+
+> Praeter Deum nulla dari, neque concipi potest substantia.
 
 *Conditional inference*
 
@@ -598,7 +632,9 @@ Benedictus de Spinoza · Ethica · [Ip14 dem., second step](<https://www.iliesi.
 
 [Proposition schema · Ip14](../ETHICA.md#ip14)
 
-> XIV.
+The remaining question concerns a merely conceivable substance. Its necessary existence is converted to actuality before applying the preceding result.
+
+> Nam si posset concipi, deberet necessario concipi, ut existens
 
 *Conditional inference*
 
@@ -630,7 +666,9 @@ Benedictus de Spinoza · Ethica · [Ip15 dem. · Ia1, Id3, Id5, Ip14](<https://w
 
 [Proposition schema · Ip15](../ETHICA.md#ip15)
 
-> XV.
+The argument turns on everything being in itself or in another. The division premise classifies each case and definition 5 locates the mode in its substantial bearer.
+
+> Quicquid est, in Deo est, et nihil sine Deo esse, neque concipi potest.
 
 *Interpretive model*
 
@@ -662,7 +700,9 @@ Benedictus de Spinoza · Ethica · [Ip15](<https://www.iliesi.cnr.it/spinoza/eth
 
 [Proposition schema · Ip15](../ETHICA.md#ip15)
 
-> XV.
+The wording joins being in God with the impossibility of conception without God. The model projects these consequences separately from its stronger account of a single bearer.
+
+> Quicquid est, in Deo est, et nihil sine Deo esse, neque concipi potest.
 
 *Conditional inference*
 
@@ -695,7 +735,9 @@ Benedictus de Spinoza · Ethica · [Ip5 · Ip11, Ip14–15](<https://www.iliesi.
 
 [Proposition schema · Ip5](../ETHICA.md#ip5)
 
-> V.
+The two samples vary the status of a candidate while retaining the listed premises. They test the assumptions used to read proposition 5. The text offers no enumeration of such models.
+
+> In rerum natura non possunt dari duae, aut plures substantiae ejusdem naturae, sive attributi.
 
 *Model witness*
 
@@ -723,7 +765,9 @@ Benedictus de Spinoza · Ethica · [Ip5 · Ip11, Ip14–15](<https://www.iliesi.
 
 [Proposition schema · Ip5](../ETHICA.md#ip5)
 
-> V.
+The sample gives two distinct substances overlapping on every positive index. It tests the missing passage from one common attribute to the same essence.
+
+> In rerum natura non possunt dari duae, aut plures substantiae ejusdem naturae, sive attributi.
 
 *Countermodel*
 
@@ -757,7 +801,9 @@ Benedictus de Spinoza · Ethica · [Ip5 · Id4](<https://www.iliesi.cnr.it/spino
 
 [Proposition schema · Ip5](../ETHICA.md#ip5)
 
-> V.
+Attribute 1 belongs to both bearers of different essences. Altering the assignment of attributes to essences cannot make that assignment single valued in this example.
+
+> In rerum natura non possunt dari duae, aut plures substantiae ejusdem naturae, sive attributi.
 
 *Countermodel*
 
@@ -787,7 +833,9 @@ Benedictus de Spinoza · Ethica · [Ip15 · Id5](<https://www.iliesi.cnr.it/spin
 
 [Proposition schema · Ip15](../ETHICA.md#ip15)
 
-> XV.
+Definition 5 makes the mode conceivable through another. The sample preserves that dependence while allowing the mode and its bearer to be distinct.
+
+> Quicquid est, in Deo est, et nihil sine Deo esse, neque concipi potest.
 
 *Model witness*
 
@@ -821,7 +869,9 @@ Benedictus de Spinoza · Ethica · [Ip16, Ip16c1](<https://www.iliesi.cnr.it/spi
 
 [Proposition schema · Ip16](../ETHICA.md#ip16)
 
-> XVI.
+The proof compares the consequences of a definition with what follows from divine nature. Coverage of the whole intelligible field and the move to efficient causation enter separately.
+
+> Ex necessitate divinae naturae, infinita infinitis modis (hoc est, omnia, quae sub intellectum infinitum cadere possunt) sequi debent.
 
 *Conditional inference*
 
@@ -851,7 +901,9 @@ Benedictus de Spinoza · Ethica · [Ip16 dem.](<https://www.iliesi.cnr.it/spinoz
 
 [Proposition schema · Ip16](../ETHICA.md#ip16)
 
-> XVI.
+The parenthesis in proposition 16 specifies everything falling under infinite intellect. The successor function shows why an infinite collection alone would leave that scope unsettled.
+
+> infinita infinitis modis (hoc est, omnia, quae sub intellectum infinitum cadere possunt)
 
 *Countermodel*
 
@@ -879,7 +931,9 @@ Benedictus de Spinoza · Ethica · [Ip17 · Ip11, Ip15–16, Id7](<https://www.i
 
 [Proposition schema · Ip17](../ETHICA.md#ip17)
 
-> XVII.
+The account of action from divine nature also excludes an external constraint. Here a constraint would require an actual thing outside God, which proposition 15 rules out.
+
+> Deus ex solis suae naturae legibus, et a nemine coactus agit.
 
 *Conditional inference*
 
@@ -912,7 +966,9 @@ Benedictus de Spinoza · Ethica · [Ip18 · Ip14–15, Ip16c1](<https://www.ilie
 
 [Proposition schema · Ip18](../ETHICA.md#ip18)
 
-> XVIII.
+The text first locates the effects in God and then excludes any other substance. The theorem keeps these two grounds of immanence visible.
+
+> Deus est omnium rerum causa immanens, non vero transiens.
 
 *Conditional inference*
 
@@ -946,7 +1002,9 @@ Benedictus de Spinoza · Ethica · [Ip19 · Id4, Id8, Ip7](<https://www.iliesi.c
 
 [Proposition schema · Ip19](../ETHICA.md#ip19)
 
-> XIX.
+Definition 8 treats eternity through what follows from the definition of a thing. A further premise transfers eternity from substance to its attributes.
+
+> Deus, sive omnia Dei attributa sunt aeterna.
 
 *Conditional inference*
 
@@ -982,7 +1040,9 @@ Benedictus de Spinoza · Ethica · [Ip20 · Id8, Ip19](<https://www.iliesi.cnr.i
 
 [Proposition schema · Ip20](../ETHICA.md#ip20)
 
-> XX.
+The same attributes express essence and existence. The comparison in Lean yields agreement on those attributes. Identity in the sense asserted in the proposition would require interpreting this agreement.
+
+> Dei existentia, ejusque essentia unum et idem sunt.
 
 *Interpretive model*
 
@@ -1020,7 +1080,9 @@ Benedictus de Spinoza · Ethica · [Ip21 dem. · Id2](<https://www.iliesi.cnr.it
 
 [Proposition schema · Ip21](../ETHICA.md#ip21)
 
-> XXI.
+In the example of thought and the idea of God, a boundary would leave thought without that idea. Separate premises supply the corresponding tests for a limit in kind and a limit in duration.
+
+> Omnia, quae ex absoluta natura alicujus attributi Dei sequuntur, semper, et infinita existere debuerunt, sive per idem attributum aeterna, et infinita sunt.
 
 *Conditional inference*
 
@@ -1054,7 +1116,9 @@ Benedictus de Spinoza · Ethica · [Ip22 · Ip21](<https://www.iliesi.cnr.it/spi
 
 [Proposition schema · Ip22](../ETHICA.md#ip22)
 
-> XXII.
+Spinoza refers back to the preceding demonstration. Reusing that proof requires the infinite modification to remain present whenever the source is considered.
+
+> Quicquid ex aliquo Dei attributo, quatenus modificatum est tali modificatione, quae et necessario, et infinita per idem existit, sequitur, debet quoque et necessario, et infinitum existere.
 
 *Conditional inference*
 
@@ -1090,31 +1154,38 @@ Benedictus de Spinoza · Ethica · [Ip23 · Ip15, Ip21–22](<https://www.iliesi
 
 [Proposition schema · Ip23](../ETHICA.md#ip23)
 
-> XXIII.
+The proof works back to an attribute through which a mode is understood. The theorem keeps that attribute fixed and separates the choice of route from the premise about the intervening modification’s necessary infinite existence.
+
+> Omnis modus, qui et necessario, et infinitus existit, necessario sequi debuit, vel ex absoluta natura alicujus attributi Dei, vel ex aliquo attributo modificato modificatione, quae et necessario, et infinita existit.
 
 *Interpretive model*
 
-paths immediate, mediated or limited source · unlimited excludes the limited case
+unlimited necessary infinite existence · via considered under an attribute · immediate direct dependence · byMode mediation through a modification
 
 Uses [SPN-019](#spn-019)
 
 **Formal logic**
 
 ```text
-∀ (X A E : 𝒰) (m : P1Lang X A E), (P1Base m) ⟶ (m.Key) ⟶ ∀ (immediate mediated
-limited : X ⟶ Prop), (∀ x, m.Mode x ⟶ m.through x m.god ⟶ immediate x ∨ mediated x ∨
-limited x) ⟶ ∀ (x : X), (m.Mode x) ⟶ (m.actual x) ⟶ (¬ limited x) ⟶ immediate x ∨
-mediated x
+∀ (X A E : 𝒰) (m : P1Lang X A E), (P1Base m) ⟶ (m.Key) ⟶ ∀ (unlimited : X ⟶ Prop)
+(via immediate : X ⟶ A ⟶ Prop) (byMode : X ⟶ X ⟶ A ⟶ Prop), (∀ x, m.Mode x ⟶
+m.through x m.god ⟶ unlimited x ⟶ ∃ a, m.attr m.god a ∧ via x a) ⟶ (∀ x a, via x a ⟶
+immediate x a ∨ ∃ y, byMode x y a) ⟶ (∀ x y a, unlimited x ⟶ byMode x y a ⟶ m.Mode y
+∧ unlimited y) ⟶ ∀ x, m.Mode x ⟶ m.actual x ⟶ unlimited x ⟶ ∃ a, m.attr m.god a ∧
+(immediate x a ∨ ∃ y, byMode x y a ∧ m.Mode y ∧ unlimited y)
 ```
 
-[Lean 4 · p1Origin](../../corpus/chapters/Spinoza.lean#L395)
+[Lean 4 · p1Origin](../../corpus/chapters/Spinoza.lean#L396)
 
 ```lean
 theorem p1Origin {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
-    (immediate mediated limited : X → Prop)
-    (paths : ∀ x, m.Mode x → m.through x m.god → immediate x ∨ mediated x ∨ limited x)
-    {x : X} (md : m.Mode x) (actual : m.actual x) (unlimited : ¬ limited x) :
-    immediate x ∨ mediated x
+    (unlimited : X → Prop) (via immediate : X → A → Prop) (byMode : X → X → A → Prop)
+    (viaAttr : ∀ x, m.Mode x → m.through x m.god → unlimited x →
+      ∃ a, m.attr m.god a ∧ via x a)
+    (routes : ∀ x a, via x a → immediate x a ∨ ∃ y, byMode x y a)
+    (middle : ∀ x y a, unlimited x → byMode x y a → m.Mode y ∧ unlimited y)
+    {x : X} (md : m.Mode x) (actual : m.actual x) (inf : unlimited x) :
+    ∃ a, m.attr m.god a ∧ (immediate x a ∨ ∃ y, byMode x y a ∧ m.Mode y ∧ unlimited y)
 ```
 
 ## SPN-034
@@ -1125,7 +1196,9 @@ Benedictus de Spinoza · Ethica · [Ip24 · Id1, Ip14, Ip18](<https://www.iliesi
 
 [Proposition schema · Ip24](../ETHICA.md#ip24)
 
-> XXIV.
+Definition 1 would make what exists by its own essence a cause of itself. The model further requires any such cause to be a substance.
+
+> Rerum a Deo productarum essentia non involvit existentiam.
 
 *Conditional inference*
 
@@ -1141,7 +1214,7 @@ m.selfCause y ⟶ m.Sub y) ⟶ ∀ (x : X), (m.actual x) ⟶ (x ≠ m.god) ⟶ m
 ∧ ¬ m.entailsBeing x
 ```
 
-[Lean 4 · p1Produced](../../corpus/chapters/Spinoza.lean#L406)
+[Lean 4 · p1Produced](../../corpus/chapters/Spinoza.lean#L411)
 
 ```lean
 theorem p1Produced {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1154,11 +1227,13 @@ theorem p1Produced {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key
 
 **The cause of existence and of essence**
 
-Benedictus de Spinoza · Ethica · [Ip25s · Ip16](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit798>)
+Benedictus de Spinoza · Ethica · [Ip25s · Ip16](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sch804>)
 
 [Proposition schema · Ip25](../ETHICA.md#ip25)
 
-> XXV.
+The scholium appeals to proposition 16. Treating the essence as an intelligible object lets the same causal rule apply to the existing thing and to its essence.
+
+> Ex ea enim sequitur, quod ex data natura divina, tam rerum essentia, quam existentia debeat necessario concludi
 
 *Conditional inference*
 
@@ -1174,7 +1249,7 @@ Uses [SPN-025](#spn-025)
 (content x)
 ```
 
-[Lean 4 · p1EssenceCause](../../corpus/chapters/Spinoza.lean#L415)
+[Lean 4 · p1EssenceCause](../../corpus/chapters/Spinoza.lean#L420)
 
 ```lean
 theorem p1EssenceCause {X A E : Type} {m : P1Lang X A E} (f : P1Flow m)
@@ -1187,11 +1262,13 @@ theorem p1EssenceCause {X A E : Type} {m : P1Lang X A E} (f : P1Flow m)
 
 **A particular mode expresses a divine attribute**
 
-Benedictus de Spinoza · Ethica · [Ip25c · Id5, Ip15](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit798>)
+Benedictus de Spinoza · Ethica · [Ip25c · Id5, Ip15](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#cor810>)
 
 [Proposition schema · Ip25](../ETHICA.md#ip25)
 
-> XXV.
+Particular things express attributes in determinate ways. The rule connecting inherence with expression is an input. Uniqueness of the substantial bearer identifies whose attribute it is.
+
+> Res particulares nihil sunt, nisi Dei attributorum affectiones, sive modi, quibus Dei attributa certo, et determinato modo exprimuntur.
 
 *Conditional inference*
 
@@ -1209,7 +1286,7 @@ Used by [SPN-043](#spn-043) · [SPN-050](#spn-050) · [SPN-053](#spn-053)
 ⟶ ∃ a, m.attr m.god a ∧ m.express x a
 ```
 
-[Lean 4 · p1Expression](../../corpus/chapters/Spinoza.lean#L422)
+[Lean 4 · p1Expression](../../corpus/chapters/Spinoza.lean#L427)
 
 ```lean
 theorem p1Expression {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1226,7 +1303,9 @@ Benedictus de Spinoza · Ethica · [Ip26–27 · Ia3, Ip16, Ip25](<https://www.i
 
 [Proposition schema · Ip26](../ETHICA.md#ip26)
 
-> XXVI.
+The determining ground counts as something positive. The model keeps that ground in place across the cases compared and uses its efficacy to fix the operation.
+
+> Res, quae ad aliquid operandum determinata est, a Deo necessario sic fuit determinata; et, quae a Deo non est determinata, non potest se ipsam ad operandum determinare.
 
 *Interpretive model*
 
@@ -1244,7 +1323,7 @@ Used by [SPN-038](#spn-038) · [SPN-042](#spn-042)
 x d
 ```
 
-[Lean 4 · p1Conditioned](../../corpus/chapters/Spinoza.lean#L440)
+[Lean 4 · p1Conditioned](../../corpus/chapters/Spinoza.lean#L445)
 
 ```lean
 theorem p1Conditioned {X A E D W : Type} {m : P1Lang X A E}
@@ -1260,7 +1339,9 @@ Benedictus de Spinoza · Ethica · [Ip27 · Ia3, Ip26](<https://www.iliesi.cnr.i
 
 [Proposition schema · Ip27](../ETHICA.md#ip27)
 
-> XXVII.
+If a thing could undo its determination, some case retaining the determining cause would lack the effect. The proof makes this reading of release explicit.
+
+> Res, quae a Deo ad aliquid operandum determinata est, se ipsam indeterminatam reddere non potest.
 
 *Conditional inference*
 
@@ -1276,7 +1357,7 @@ Uses [SPN-037](#spn-037)
 release
 ```
 
-[Lean 4 · p1NoRelease](../../corpus/chapters/Spinoza.lean#L461)
+[Lean 4 · p1NoRelease](../../corpus/chapters/Spinoza.lean#L466)
 
 ```lean
 theorem p1NoRelease {X A E D W : Type} {m : P1Lang X A E}
@@ -1292,7 +1373,9 @@ Benedictus de Spinoza · Ethica · [Ip28 dem. · Ip21–22](<https://www.iliesi.
 
 [Proposition schema · Ip28](../ETHICA.md#ip28)
 
-> XXVIII.
+The proof excludes the unqualified attribute and its necessary infinite modification as immediate sources of a finite thing. The list of available sources is carried by the model.
+
+> Quodcunque singulare, sive quaevis res, quae finita est, et determinatam habet existentiam, non potest existere, nec ad operandum determinari, nisi ad existendum, et operandum determinetur ab alia causa, quae etiam finita est, et determinatam habet existentiam: et rursus haec causa non potest etiam existere, neque ad operandum determinari, nisi ab alia, quae etiam finita est, et determinatam habet existentiam, determinatur ad existendum, et operandum, et sic in infinitum.
 
 *Conditional inference*
 
@@ -1307,7 +1390,7 @@ Used by [SPN-040](#spn-040) · [SPN-045](#spn-045)
 y x
 ```
 
-[Lean 4 · p1Predecessor](../../corpus/chapters/Spinoza.lean#L469)
+[Lean 4 · p1Predecessor](../../corpus/chapters/Spinoza.lean#L474)
 
 ```lean
 theorem p1Predecessor {X : Type} (o : P1Order X) {x : X} (finite : o.finite x) :
@@ -1322,7 +1405,9 @@ Benedictus de Spinoza · Ethica · [Ip28 dem., iteration](<https://www.iliesi.cn
 
 [Proposition schema · Ip28](../ETHICA.md#ip28)
 
-> XXVIII.
+Repeating the appeal to another finite cause gives a chain at every prescribed finite depth. The proof only requires adjacent causes to differ.
+
+> et rursus haec causa non potest etiam existere, neque ad operandum determinari, nisi ab alia, quae etiam finita est, et determinatam habet existentiam, determinatur ad existendum, et operandum, et sic in infinitum.
 
 *Derived lemma*
 
@@ -1338,7 +1423,7 @@ Used by [SPN-041](#spn-041)
 ∀ (X : 𝒰) (o : P1Order X) (n : ℕ) (x : X), (o.finite x) ⟶ o.depth n x
 ```
 
-[Lean 4 · p1Regress](../../corpus/chapters/Spinoza.lean#L481)
+[Lean 4 · p1Regress](../../corpus/chapters/Spinoza.lean#L486)
 
 ```lean
 theorem p1Regress {X : Type} (o : P1Order X) (n : Nat) (x : X)
@@ -1353,7 +1438,9 @@ Benedictus de Spinoza · Ethica · [Ip28 dem., iteration](<https://www.iliesi.cn
 
 [Proposition schema · Ip28](../ETHICA.md#ip28)
 
-> XXVIII.
+A cycle of two predecessors meets every test of finite depth. This checks how much the iteration captures of the phrase about continuing to infinity.
+
+> et sic in infinitum.
 
 *Countermodel*
 
@@ -1367,7 +1454,7 @@ Uses [SPN-040](#spn-040)
 (∀ n, p1Cycle.depth n true) ∧ p1Cycle.prior true false ∧ p1Cycle.prior false true
 ```
 
-[Lean 4 · p1Recurrence](../../corpus/chapters/Spinoza.lean#L504)
+[Lean 4 · p1Recurrence](../../corpus/chapters/Spinoza.lean#L509)
 
 ```lean
 theorem p1Recurrence :
@@ -1382,7 +1469,9 @@ Benedictus de Spinoza · Ethica · [Ip29 · Ip15–16, Ip26–27](<https://www.i
 
 [Proposition schema · Ip29](../ETHICA.md#ip29)
 
-> XXIX.
+The model holds fixed the causes of both existence and operation. Its modal conclusion ranges over just those cases, and the operation is given at the start.
+
+> In rerum natura nullum datur contingens, sed omnia ex necessitate divinae naturae determinata sunt ad certo modo existendum, et operandum.
 
 *Interpretive model*
 
@@ -1398,7 +1487,7 @@ P1Action m D W) (x : X) (d : D), (m.actual x) ⟶ (u.assigned x d) ⟶ m.inOf x 
 ∀ w, u.holds w x ∧ u.does w x d
 ```
 
-[Lean 4 · p1Determinate](../../corpus/chapters/Spinoza.lean#L509)
+[Lean 4 · p1Determinate](../../corpus/chapters/Spinoza.lean#L514)
 
 ```lean
 theorem p1Determinate {X A E D W : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1415,7 +1504,9 @@ Benedictus de Spinoza · Ethica · [Ip30 · Ia6, Ip14–15](<https://www.iliesi.
 
 [Proposition schema · Ip30](../ETHICA.md#ip30)
 
-> XXX.
+A true idea must agree with its object. The model classifies the object as God with an attribute or a mode expressing an attribute, a restricted reading of what intellect comprehends.
+
+> Intellectus actu finitus, aut actu infinitus Dei attributa, Deique affectiones comprehendere debet, et nihil aliud.
 
 *Interpretive model*
 
@@ -1433,7 +1524,7 @@ m.inOf y z ⟶ y ≠ z ⟶ ∃ a, m.attr z a ∧ m.express y a) ⟶ ∀ (i : I),
 ∧ m.express (object i) a)
 ```
 
-[Lean 4 · p1Intellect](../../corpus/chapters/Spinoza.lean#L518)
+[Lean 4 · p1Intellect](../../corpus/chapters/Spinoza.lean#L523)
 
 ```lean
 theorem p1Intellect {X A E I : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1453,7 +1544,9 @@ Benedictus de Spinoza · Ethica · [Ip31 · Ip29s, Id5](<https://www.iliesi.cnr.
 
 [Proposition schema · Ip31](../ETHICA.md#ip31)
 
-> XXXI.
+The text treats actual understanding as a particular way of thinking. Starting from its status as a mode, the proof locates it among what follows from divine nature.
+
+> Intellectus actu, sive is finitus sit, sive infinitus, ut et voluntas, cupiditas, amor etc. Naturam naturatam, non vero ad naturantem referri debent.
 
 *Conditional inference*
 
@@ -1469,7 +1562,7 @@ Uses [SPN-001](#spn-001) · [SPN-020](#spn-020) · [SPN-025](#spn-025)
 intellect m.god ∧ ¬ m.Sub intellect
 ```
 
-[Lean 4 · p1NaturaNaturata](../../corpus/chapters/Spinoza.lean#L531)
+[Lean 4 · p1NaturaNaturata](../../corpus/chapters/Spinoza.lean#L536)
 
 ```lean
 theorem p1NaturaNaturata {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1485,7 +1578,9 @@ Benedictus de Spinoza · Ethica · [Ip32 · Id7, Ip23, Ip28](<https://www.iliesi
 
 [Proposition schema · Ip32](../ETHICA.md#ip32)
 
-> XXXII.
+For a finite volition the proof can invoke another finite cause. The infinite case requires an independent premise about dependence through thought.
+
+> Voluntas non potest vocari causa libera, sed tantum necessaria.
 
 *Conditional inference*
 
@@ -1501,7 +1596,7 @@ x) ⟶ (∀ x, o.infinite x ⟶ ∃ y, y ≠ x ∧ o.prior y x) ⟶ ∀ (will : 
 o.infinite will) ⟶ ¬ free will
 ```
 
-[Lean 4 · p1Will](../../corpus/chapters/Spinoza.lean#L540)
+[Lean 4 · p1Will](../../corpus/chapters/Spinoza.lean#L545)
 
 ```lean
 theorem p1Will {X : Type} (o : P1Order X) (free : X → Prop)
@@ -1518,7 +1613,9 @@ Benedictus de Spinoza · Ethica · [Ip33 · Ip11, Ip14, Ip29](<https://www.ilies
 
 [Proposition schema · Ip33](../ETHICA.md#ip33)
 
-> XXXIII.
+A different order would require a different divine nature. The function law encodes the contested step that one nature fixes one order.
+
+> Res nullo alio modo, neque alio ordine a Deo produci potuerunt, quam productae sunt.
 
 *Interpretive model*
 
@@ -1534,7 +1631,7 @@ Uses [SPN-018](#spn-018)
 = o) ⟶ ∀ o, admissible o ⟶ o = law m.god
 ```
 
-[Lean 4 · p1SingleOrder](../../corpus/chapters/Spinoza.lean#L553)
+[Lean 4 · p1SingleOrder](../../corpus/chapters/Spinoza.lean#L558)
 
 ```lean
 theorem p1SingleOrder {X A E O : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1551,7 +1648,9 @@ Benedictus de Spinoza · Ethica · [Ip33 dem., dependence test](<https://www.ili
 
 [Proposition schema · Ip33](../ETHICA.md#ip33)
 
-> XXXIII.
+Replacing the assignment by a relation allows a single substance to support two orders. The sample tests what uniqueness of substance alone contributes.
+
+> Res nullo alio modo, neque alio ordine a Deo produci potuerunt, quam productae sunt.
 
 *Countermodel*
 
@@ -1566,7 +1665,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 (p1Sample false).Sub x ∧ R x o) ∧ R true false ∧ R true true ∧ false ≠ true
 ```
 
-[Lean 4 · p1ManyOrders](../../corpus/chapters/Spinoza.lean#L562)
+[Lean 4 · p1ManyOrders](../../corpus/chapters/Spinoza.lean#L567)
 
 ```lean
 theorem p1ManyOrders :
@@ -1583,7 +1682,9 @@ Benedictus de Spinoza · Ethica · [Ip34 · Ip11, Ip16c1](<https://www.iliesi.cn
 
 [Proposition schema · Ip34](../ETHICA.md#ip34)
 
-> XXXIV.
+Spinoza invokes God as cause of himself and of all things. The theorem checks agreement between what is within divine power and what follows from divine essence.
+
+> Dei potentia est ipsa ipsius essentia.
 
 *Interpretive model*
 
@@ -1601,7 +1702,7 @@ Used by [SPN-049](#spn-049)
 m.god ∧ ∀ x, power x ↔ f.follows x)
 ```
 
-[Lean 4 · p1PowerProfile](../../corpus/chapters/Spinoza.lean#L570)
+[Lean 4 · p1PowerProfile](../../corpus/chapters/Spinoza.lean#L575)
 
 ```lean
 theorem p1PowerProfile {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
@@ -1619,7 +1720,9 @@ Benedictus de Spinoza · Ethica · [Ip35 · Ip34, Ip16](<https://www.iliesi.cnr.
 
 [Proposition schema · Ip35](../ETHICA.md#ip35)
 
-> XXXV.
+The identification of power with essence supplies necessary consequence. The model transfers this consequence to every case retaining the relevant causes.
+
+> Quicquid concipimus in Dei potestate esse, id necessario est.
 
 *Conditional inference*
 
@@ -1635,7 +1738,7 @@ Uses [SPN-048](#spn-048)
 f.field x) ⟶ ∀ (x : X), (power x) ⟶ ∀ w, u.holds w x
 ```
 
-[Lean 4 · p1Power](../../corpus/chapters/Spinoza.lean#L582)
+[Lean 4 · p1Power](../../corpus/chapters/Spinoza.lean#L587)
 
 ```lean
 theorem p1Power {X A E D W : Type} {m : P1Lang X A E} (f : P1Flow m)
@@ -1652,7 +1755,9 @@ Benedictus de Spinoza · Ethica · [Ip36 · Ip16, Ip25c, Ip34](<https://www.ilie
 
 [Proposition schema · Ip36](../ETHICA.md#ip36)
 
-> XXXVI.
+A determinate expression of divine power must yield some effect. The premise productive supplies that inference for a mode, while the substance case uses divine causality directly.
+
+> Nihil existit, ex cujus natura aliquis effectus non sequatur.
 
 *Conditional inference*
 
@@ -1668,7 +1773,7 @@ z ⟶ m.inOf y z ⟶ y ≠ z ⟶ ∃ a, m.attr z a ∧ m.express y a) ⟶ (∀ x
 m.express x a ⟶ ∃ y, m.causes x y) ⟶ ∀ (x : X), (m.actual x) ⟶ ∃ y, m.causes x y
 ```
 
-[Lean 4 · p1Effect](../../corpus/chapters/Spinoza.lean#L589)
+[Lean 4 · p1Effect](../../corpus/chapters/Spinoza.lean#L594)
 
 ```lean
 theorem p1Effect {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1684,7 +1789,9 @@ theorem p1Effect {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
 
 Benedictus de Spinoza · Ethica · [I Appendix · Gebhardt II, 80](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#80>)
 
-> 80
+To act for an end would involve wanting something one lacks. Whether every proposed end entails lack is precisely what the premise need requires.
+
+> Nam, si Deus propter finem agit, aliquid necessario appetit, quo caret.
 
 *Conditional inference*
 
@@ -1697,7 +1804,7 @@ aim end pursued · lack unrealized good · need pursuit implies lack
 aim g
 ```
 
-[Lean 4 · p1End](../../corpus/chapters/Spinoza.lean#L600)
+[Lean 4 · p1End](../../corpus/chapters/Spinoza.lean#L605)
 
 ```lean
 theorem p1End {G : Type} (aim lack : G → Prop)
@@ -1710,24 +1817,32 @@ theorem p1End {G : Type} (aim lack : G → Prop)
 
 Benedictus de Spinoza · Ethica · [I Appendix · Gebhardt II, 80–81](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#81>)
 
-> 81
+Asked why the wind blew and the passer came, one can trace further causes. A pause in that inquiry supplies no intention. The test states when the same observations fail to distinguish rival accounts and leaves their admissibility to be argued.
 
-*Countermodel*
+> At instabunt, cur ventus illo tempore flavit? Cur homo illo eodemque tempore illac iter habebat?
 
-wind, passer, fall observed circumstances · purpose assigned intention · infer proposed rule
+*Conditional inference*
+
+H histories · allowed admissible account · wind, passer, fall observed circumstances · purpose proposed interpretation · P possible interpretations
 
 **Formal logic**
 
 ```text
-∀ (V : 𝒰) (wind passer fall : V), ¬ ∃ infer : V ⟶ V ⟶ V ⟶ 𝔹, ∀ purpose : 𝔹, infer
-wind passer fall = purpose
+∀ (H V P : 𝒰) (allowed : H ⟶ Prop) (wind passer fall : H ⟶ V) (purpose : H ⟶ P) (x y
+: H), allowed x ⟶ allowed y ⟶ wind x = wind y ⟶ passer x = passer y ⟶ fall x = fall
+y ⟶ purpose x ≠ purpose y ⟶ ¬ ∃ infer : V ⟶ V ⟶ V ⟶ P, ∀ h, allowed h ⟶ infer (wind
+h) (passer h) (fall h) = purpose h
 ```
 
-[Lean 4 · p1Stone](../../corpus/chapters/Spinoza.lean#L606)
+[Lean 4 · p1Stone](../../corpus/chapters/Spinoza.lean#L613)
 
 ```lean
-theorem p1Stone {V : Type} (wind passer fall : V) :
-    ¬ ∃ infer : V → V → V → Bool, ∀ purpose : Bool, infer wind passer fall = purpose
+theorem p1Stone {H V P : Type} (allowed : H → Prop)
+    (wind passer fall : H → V) (purpose : H → P)
+    {x y : H} (hx : allowed x) (hy : allowed y)
+    (w : wind x = wind y) (p : passer x = passer y) (f : fall x = fall y)
+    (diverge : purpose x ≠ purpose y) :
+    ¬ ∃ infer : V → V → V → P, ∀ h, allowed h → infer (wind h) (passer h) (fall h) = purpose h
 ```
 
 ## SPN-053
@@ -1738,7 +1853,9 @@ Benedictus de Spinoza · Ethica · [IIp1, demonstration from Ip25c](<https://www
 
 [Proposition schema · IIp1](../ETHICA.md#iip1)
 
-> I.
+The proof begins with this or that thought as a mode. To identify the particular attribute expressed, the model restricts the mode as considered to one specified aspect.
+
+> PROP. I. Thought is an attribute of God, or God is a thinking thing.
 
 *Conditional inference*
 
@@ -1756,7 +1873,7 @@ Used by [SPN-054](#spn-054)
 m.express y b) ⟶ (∀ b, m.express x b ⟶ b = a) ⟶ m.attr m.god a
 ```
 
-[Lean 4 · p2Aspect](../../corpus/chapters/Spinoza.lean#L618)
+[Lean 4 · p2Aspect](../../corpus/chapters/Spinoza.lean#L632)
 
 ```lean
 theorem p2Aspect {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1773,7 +1890,9 @@ Benedictus de Spinoza · Ethica · [IIp2, with IIp1 and IId1](<https://www.guten
 
 [Proposition schema · IIp2](../ETHICA.md#iip2)
 
-> II.
+Proposition 2 refers back to the same argument for thought. Applying it to a body as well places both attributes in one bearer. The proof supplies neither mode on its own.
+
+> PROP. II. Extension is an attribute of God, or God is an extended thing.
 
 *Conditional inference*
 
@@ -1791,7 +1910,7 @@ body ∧ m.Mode body ∧ ∀ b, m.express body b ⟶ b = extension) ⟶ m.attr m
 m.attr m.god extension
 ```
 
-[Lean 4 · p2Attributes](../../corpus/chapters/Spinoza.lean#L625)
+[Lean 4 · p2Attributes](../../corpus/chapters/Spinoza.lean#L639)
 
 ```lean
 theorem p2Attributes {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1810,7 +1929,9 @@ Benedictus de Spinoza · Ethica · [IIp6, demonstration with IIp5 and Ia4](<http
 
 [Proposition schema · IIp6](../ETHICA.md#iip6)
 
-> VI.
+Each attribute is conceived through itself. The model uses this to restrict dependence to one attribute and relies on Ia4 to transfer that restriction to causes.
+
+> PROP. VI. The modes of any given attribute are caused by God, in so far as he is considered through the attribute of which they are modes, and not in so far as he is considered through any other attribute.
 
 *Conditional inference*
 
@@ -1825,7 +1946,7 @@ Used by [SPN-074](#spn-074)
 x) ⟶ (∀ x y, needs y x ⟶ tag x = tag y) ⟶ ∀ x y, tag x ≠ tag y ⟶ ¬ cause x y
 ```
 
-[Lean 4 · p2Within](../../corpus/chapters/Spinoza.lean#L636)
+[Lean 4 · p2Within](../../corpus/chapters/Spinoza.lean#L650)
 
 ```lean
 theorem p2Within {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
@@ -1842,7 +1963,9 @@ Benedictus de Spinoza · Ethica · [IIp7, demonstration from Ia4](<https://www.g
 
 [Proposition schema · IIp7](../ETHICA.md#iip7)
 
-> VII.
+The idea of an effect depends on knowledge of its cause. This proves preservation of the causal direction under the map into ideas.
+
+> PROP. VII. The order and connection of ideas is the same as the order and connection of things.
 
 *Conditional inference*
 
@@ -1856,7 +1979,7 @@ Prop), (∀ x y, m.through y x ⟶ prior (idea x) (idea y)) ⟶ ∀ x y, m.cause
 prior (idea x) (idea y)
 ```
 
-[Lean 4 · p2Order](../../corpus/chapters/Spinoza.lean#L643)
+[Lean 4 · p2Order](../../corpus/chapters/Spinoza.lean#L658)
 
 ```lean
 theorem p2Order {X A E I : Type} {m : P1Lang X A E} (h : P1Base m)
@@ -1873,7 +1996,9 @@ Benedictus de Spinoza · Ethica · [IIp7, demonstration and scholium](<https://w
 
 [Proposition schema · IIp7](../ETHICA.md#iip7)
 
-> VII.
+The scholium treats a mode and its idea as one thing expressed in two ways. Merely preserving arrows leaves room for an extra connection among ideas, as this finite example shows.
+
+> PROP. VII. The order and connection of ideas is the same as the order and connection of things.
 
 *Countermodel*
 
@@ -1885,7 +2010,7 @@ C order with one causal pair · D strict numerical order · numbers index candid
 ∃ C D : ℕ ⟶ ℕ ⟶ Prop, C 0 1 ∧ (∀ x y, C x y ⟶ D x y) ∧ D 0 2 ∧ ¬ C 0 2
 ```
 
-[Lean 4 · p2OrderGap](../../corpus/chapters/Spinoza.lean#L649)
+[Lean 4 · p2OrderGap](../../corpus/chapters/Spinoza.lean#L664)
 
 ```lean
 theorem p2OrderGap :
@@ -1897,11 +2022,13 @@ theorem p2OrderGap :
 
 **Human existence and substantial being**
 
-Benedictus de Spinoza · Ethica · [IIp10, via Ip7 and IIa1](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20X.%20The%20being%20of%20substance%20does%20not%20appertain%20to>)
+Benedictus de Spinoza · Ethica · [IIp10, via Ip7 and IIa1](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=The%20being%20of%20substance%20does%20not%20appertain%20to%20the%20essence%20of%20man>)
 
 [Proposition schema · IIp10](../ETHICA.md#iip10)
 
-> X.
+Existence follows from substantial nature, whereas this human being need not exist. The proof tests whether the individual itself could be a substance.
+
+> The being of substance does not appertain to the essence of man
 
 *Conditional inference*
 
@@ -1918,7 +2045,7 @@ Used by [SPN-059](#spn-059)
 m.Sub x
 ```
 
-[Lean 4 · p2Human](../../corpus/chapters/Spinoza.lean#L658)
+[Lean 4 · p2Human](../../corpus/chapters/Spinoza.lean#L673)
 
 ```lean
 theorem p2Human {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (x : X)
@@ -1929,11 +2056,13 @@ theorem p2Human {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (x : X)
 
 **A human individual as a dependent mode**
 
-Benedictus de Spinoza · Ethica · [IIp10c, with Ip15](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20X.%20The%20being%20of%20substance%20does%20not%20appertain%20to>)
+Benedictus de Spinoza · Ethica · [IIp10c, with Ip15](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=Hence%20it%20follows%2C%20that%20the%20essence%20of%20man%20is%20constituted%20by%20certain%20modifications%20of%20the%20attributes%20of%20God.>)
 
 [Proposition schema · IIp10](../ETHICA.md#iip10)
 
-> X.
+The corollary locates human essence in modifications of divine attributes. The model classifies an existing human as a mode and identifies its bearer.
+
+> Hence it follows, that the essence of man is constituted by certain modifications of the attributes of God.
 
 *Conditional inference*
 
@@ -1948,7 +2077,7 @@ Uses [SPN-019](#spn-019) · [SPN-058](#spn-058)
 m.entailsBeing x) ⟶ (m.actual x) ⟶ m.Mode x ∧ m.inOf x m.god ∧ m.through x m.god
 ```
 
-[Lean 4 · p2HumanMode](../../corpus/chapters/Spinoza.lean#L662)
+[Lean 4 · p2HumanMode](../../corpus/chapters/Spinoza.lean#L677)
 
 ```lean
 theorem p2HumanMode {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1964,7 +2093,9 @@ Benedictus de Spinoza · Ethica · [IIp11, demonstration](<https://www.gutenberg
 
 [Proposition schema · IIp11](../ETHICA.md#iip11)
 
-> XI.
+The proof gives priority to an idea among modes of thinking and rules out an infinite object. The theorem starts with a constitutive object already supplied.
+
+> PROP. XI. The first element, which constitutes the actual being of the human mind, is the idea of some particular thing actually existing.
 
 *Conditional inference*
 
@@ -1980,7 +2111,7 @@ Used by [SPN-061](#spn-061)
 infinite x
 ```
 
-[Lean 4 · p2Object](../../corpus/chapters/Spinoza.lean#L670)
+[Lean 4 · p2Object](../../corpus/chapters/Spinoza.lean#L685)
 
 ```lean
 theorem p2Object {X : Type} (obj actual infinite : X → Prop)
@@ -1998,7 +2129,9 @@ Benedictus de Spinoza · Ethica · [IIp13, with IIp11 and IIp12](<https://www.gu
 
 [Proposition schema · IIp13](../ETHICA.md#iip13)
 
-> XIII.
+Our perceptions of bodily changes identify the body. Excluding any second object needs the additional claim that it would produce a change outside our perceptions.
+
+> PROP. XIII. The object of the idea constituting the human mind is the body, in other words a certain mode of extension which actually exists, and nothing else.
 
 *Conditional inference*
 
@@ -2018,7 +2151,7 @@ occurs x j ∧ outside j) ⟶ ((actual b ∧ ¬ infinite b) ∧ (∀ x, obj x �
 occurs b j ⟶ perceived j)
 ```
 
-[Lean 4 · p2Body](../../corpus/chapters/Spinoza.lean#L678)
+[Lean 4 · p2Body](../../corpus/chapters/Spinoza.lean#L693)
 
 ```lean
 theorem p2Body {X J : Type} (obj actual infinite : X → Prop)
@@ -2041,7 +2174,9 @@ Benedictus de Spinoza · Ethica · [IIp16, demonstration with Ia4](<https://www.
 
 [Proposition schema · IIp16](../ETHICA.md#iip16)
 
-> XVI.
+The affection follows jointly from the affected body and the affecting body. The proof carries each dependence into the content of the idea.
+
+> PROP. XVI. The idea of every mode, in which the human body is affected by external bodies, must involve the nature of the human body, and also the nature of the external body.
 
 *Conditional inference*
 
@@ -2056,7 +2191,7 @@ Used by [SPN-088](#spn-088)
 fromBody j x) ⟶ (∀ e y, fromBody e y ⟶ involves e y) ⟶ involves j b ∧ involves j x
 ```
 
-[Lean 4 · p2Joint](../../corpus/chapters/Spinoza.lean#L700)
+[Lean 4 · p2Joint](../../corpus/chapters/Spinoza.lean#L715)
 
 ```lean
 theorem p2Joint {X J : Type} (b x : X) (j : J)
@@ -2072,7 +2207,9 @@ Benedictus de Spinoza · Ethica · [IIp18, with IIp17c and IIp18s](<https://www.
 
 [Proposition schema · IIp18](../ETHICA.md#iip18)
 
-> XVIII.
+Spinoza describes the reinstatement of a bodily disposition formed in an earlier encounter. The restore rule represents the connection that enables a cue to revive the companion image.
+
+> PROP. XVIII. If the human body has once been affected by two or more bodies at the same time, when the mind afterwards imagines any of them, it will straightway remember the others also.
 
 *Interpretive model*
 
@@ -2088,7 +2225,7 @@ Used by [SPN-086](#spn-086)
 trace z ⟶ recall z) ⟶ recall y
 ```
 
-[Lean 4 · p2Memory](../../corpus/chapters/Spinoza.lean#L706)
+[Lean 4 · p2Memory](../../corpus/chapters/Spinoza.lean#L721)
 
 ```lean
 theorem p2Memory {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
@@ -2105,7 +2242,9 @@ Benedictus de Spinoza · Ethica · [IIp23, positive argument using IIp22](<https
 
 [Proposition schema · IIp23](../ETHICA.md#iip23)
 
-> XXIII.
+Through ideas of bodily affections the mind can perceive those ideas in turn. The model proves the positive route to self-knowledge. Its exclusivity would require the earlier negative argument.
+
+> PROP. XXIII. The mind does not know itself, except in so far as it perceives the ideas of the modifications of the body.
 
 *Conditional inference*
 
@@ -2121,7 +2260,7 @@ aff j ⟶ perceived j) ⟶ (∀ j, perceived j ⟶ reflected j) ⟶ (∀ j, aff 
 ⟶ self) ⟶ self ∧ ∃ j, aff j ∧ perceived j ∧ reflected j
 ```
 
-[Lean 4 · p2Reflexive](../../corpus/chapters/Spinoza.lean#L712)
+[Lean 4 · p2Reflexive](../../corpus/chapters/Spinoza.lean#L727)
 
 ```lean
 theorem p2Reflexive {J : Type} (aff perceived reflected : J → Prop) (self : Prop)
@@ -2139,7 +2278,9 @@ Benedictus de Spinoza · Ethica · [IIp34, with IIp11c and IIp32](<https://www.g
 
 [Proposition schema · IIp34](../ETHICA.md#iip34)
 
-> XXXIV.
+The qualification concerning God insofar as he constitutes this mind is compressed into the first implication. Truth then follows through the premise from IIp32.
+
+> PROP. XXXIV. Every idea, which in us is absolute or adequate and perfect, is true.
 
 *Conditional inference*
 
@@ -2153,7 +2294,7 @@ Used by [SPN-069](#spn-069) · [SPN-070](#spn-070)
 ∀ (A G T : Prop), (A ⟶ G) ⟶ (G ⟶ T) ⟶ A ⟶ T
 ```
 
-[Lean 4 · p2True](../../corpus/chapters/Spinoza.lean#L722)
+[Lean 4 · p2True](../../corpus/chapters/Spinoza.lean#L737)
 
 ```lean
 theorem p2True (A G T : Prop) (mind : A → G) (divine : G → T) : A → T
@@ -2163,11 +2304,13 @@ theorem p2True (A G T : Prop) (mind : A → G) (divine : G → T) : A → T
 
 **The apparent distance of the sun after correction**
 
-Benedictus de Spinoza · Ethica · [IIp35s, with IIp17s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XXXV.%20Falsity%20consists%20in%20the%20privation%20of%20knowledge%2C%20which>)
+Benedictus de Spinoza · Ethica · [IIp35s, with IIp17s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=when%20we%20look%20at%20the%20sun%2C%20we%20imagine%20that%20it%20is%20distant%20from%20us%20about%20two%20hundred%20feet>)
 
 [Proposition schema · IIp35](../ETHICA.md#iip35)
 
-> XXXV.
+Learning the distance of the sun leaves the image of nearness in place. Two occasions record this persistence and a change in knowledge.
+
+> when we look at the sun, we imagine that it is distant from us about two hundred feet
 
 *Interpretive model*
 
@@ -2182,7 +2325,7 @@ Used by [SPN-067](#spn-067)
 true) ⟶ (image false ∧ ¬ corrected false) ∧ (image true ∧ corrected true)
 ```
 
-[Lean 4 · p2sun](../../corpus/chapters/Spinoza.lean#L726)
+[Lean 4 · p2sun](../../corpus/chapters/Spinoza.lean#L741)
 
 ```lean
 theorem p2sun (image corrected : Bool → Prop) (seeing : ∀ t, image t)
@@ -2194,11 +2337,13 @@ theorem p2sun (image corrected : Bool → Prop) (seeing : ∀ t, image t)
 
 **No test of correction from apparent nearness alone**
 
-Benedictus de Spinoza · Ethica · [IIp35s, solar example](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XXXV.%20Falsity%20consists%20in%20the%20privation%20of%20knowledge%2C%20which>)
+Benedictus de Spinoza · Ethica · [IIp35s, solar example](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=For%20although%20we%20afterwards%20learn%2C%20that%20the%20sun%20is%20distant%20from%20us%20more%20than%20six%20hundred%20of%20the%20earth%27s%20diameters%2C%20we%20none%20the%20less%20shall%20fancy%20it%20to%20be%20near>)
 
 [Proposition schema · IIp35](../ETHICA.md#iip35)
 
-> XXXV.
+A test confined to apparent nearness must agree before and after the correction. The example isolates why that appearance alone cannot decide whether the observer still errs.
+
+> For although we afterwards learn, that the sun is distant from us more than six hundred of the earth's diameters, we none the less shall fancy it to be near
 
 *Countermodel*
 
@@ -2213,7 +2358,7 @@ Uses [SPN-066](#spn-066)
 true) ⟶ (¬ ∃ F : Prop ⟶ Prop, ∀ t, F (image t) ↔ ¬ corrected t)
 ```
 
-[Lean 4 · p2ImageTest](../../corpus/chapters/Spinoza.lean#L731)
+[Lean 4 · p2ImageTest](../../corpus/chapters/Spinoza.lean#L746)
 
 ```lean
 theorem p2ImageTest (image corrected : Bool → Prop) (seeing : ∀ t, image t)
@@ -2229,7 +2374,9 @@ Benedictus de Spinoza · Ethica · [IIp40, with IIp38 and IIp40s1](<https://www.
 
 [Proposition schema · IIp40](../ETHICA.md#iip40)
 
-> XL.
+The starting idea concerns what is equally in part and whole. Induction propagates adequacy through a finite chain where each step has one adequate source.
+
+> PROP. XL. Whatsoever ideas in the mind follow from ideas which are therein adequate, are also themselves adequate.
 
 *Interpretive model*
 
@@ -2245,7 +2392,7 @@ Used by [SPN-076](#spn-076)
 (common i) ⟶ (equalPart i) ⟶ ∀ (n : ℕ), ∀ j, P2Path R i n j ⟶ adequate j
 ```
 
-[Lean 4 · p2Common](../../corpus/chapters/Spinoza.lean#L745)
+[Lean 4 · p2Common](../../corpus/chapters/Spinoza.lean#L760)
 
 ```lean
 theorem p2Common {I : Type} (common equalPart adequate : I → Prop) (R : I → I → Prop)
@@ -2263,7 +2410,9 @@ Benedictus de Spinoza · Ethica · [IIp41, with IIp40s2 and IIp34](<https://www.
 
 [Proposition schema · IIp41](../ETHICA.md#iip41)
 
-> XLI.
+The scholium distinguishes imagination, reason and intuition. The proof needs their coverage to locate error in the first kind, while adequacy suffices to secure truth for the other two.
+
+> PROP. XLI. Knowledge of the first kind is the only source of falsity, knowledge of the second and third kinds is necessarily true.
 
 *Conditional inference*
 
@@ -2278,7 +2427,7 @@ Uses [SPN-065](#spn-065)
 T) ∧ (¬ T ⟶ F)
 ```
 
-[Lean 4 · p2Higher](../../corpus/chapters/Spinoza.lean#L759)
+[Lean 4 · p2Higher](../../corpus/chapters/Spinoza.lean#L774)
 
 ```lean
 theorem p2Higher (F S U A G T : Prop)
@@ -2294,7 +2443,9 @@ Benedictus de Spinoza · Ethica · [IIp43, demonstration via IIp34](<https://www
 
 [Proposition schema · IIp43](../ETHICA.md#iip43)
 
-> XLIII.
+Spinoza considers the idea of an idea. The proof starts from adequacy and separately assumes that reflection preserves adequacy through this mind.
+
+> PROP. XLIII. He, who has a true idea, simultaneously knows that he has a true idea, and cannot doubt of the truth of the thing perceived.
 
 *Conditional inference*
 
@@ -2311,7 +2462,7 @@ Used by [SPN-089](#spn-089)
 (∀ i, G i ⟶ A (again i)) ⟶ ∀ (i : I), (A i) ⟶ T i ∧ A (again i) ∧ T (again i)
 ```
 
-[Lean 4 · p2Certainty](../../corpus/chapters/Spinoza.lean#L765)
+[Lean 4 · p2Certainty](../../corpus/chapters/Spinoza.lean#L780)
 
 ```lean
 theorem p2Certainty {I : Type} (A G T : I → Prop) (again : I → I)
@@ -2324,11 +2475,13 @@ theorem p2Certainty {I : Type} (A G T : I → Prop) (again : I → I)
 
 **Particular affirmations and ideas**
 
-Benedictus de Spinoza · Ethica · [IIp49, demonstration with IId2](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XLIX.%20There%20is%20in%20the%20mind%20no%20volition%20or>)
+Benedictus de Spinoza · Ethica · [IIp49, demonstration with IId2](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=This%20affirmation%20involves%20the%20conception%20or%20idea%20of%20a%20triangle%2C%20that%20is%2C%20without%20the%20idea%20of%20a%20triangle%20it%20cannot%20be%20conceived.>)
 
 [Proposition schema · IIp49](../ETHICA.md#iip49)
 
-> XLIX.
+Affirming the angle sum involves the idea of a triangle, which itself involves that affirmation. The identification of what depends reciprocally uses a further reading of the definition of essence.
+
+> This affirmation involves the conception or idea of a triangle, that is, without the idea of a triangle it cannot be conceived.
 
 *Conditional inference*
 
@@ -2342,7 +2495,7 @@ idea y ∧ needs x y ∧ needs y x) ⟶ (∀ x y, needs x y ⟶ needs y x ⟶ x 
 assent x ⟶ idea x
 ```
 
-[Lean 4 · p2Volition](../../corpus/chapters/Spinoza.lean#L773)
+[Lean 4 · p2Volition](../../corpus/chapters/Spinoza.lean#L788)
 
 ```lean
 theorem p2Volition {X : Type} (idea assent : X → Prop) (needs : X → X → Prop)
@@ -2355,11 +2508,13 @@ theorem p2Volition {X : Type} (idea assent : X → Prop) (needs : X → X → Pr
 
 **Mutual dependence without identity**
 
-Benedictus de Spinoza · Ethica · [IIp49, test of the identity step](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XLIX.%20There%20is%20in%20the%20mind%20no%20volition%20or>)
+Benedictus de Spinoza · Ethica · [IIp49, test of the identity step](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=Again%2C%20this%20idea%20of%20a%20triangle%20must%20involve%20this%20same%20affirmation%2C%20namely%2C%20that%20its%20three%20interior%20angles%20are%20equal%20to%20two%20right%20angles.>)
 
 [Proposition schema · IIp49](../ETHICA.md#iip49)
 
-> XLIX.
+A pair of distinct elements can depend on each other. The example tests how much the appeal to reciprocal dependence contributes to identifying affirmation and idea.
+
+> Again, this idea of a triangle must involve this same affirmation, namely, that its three interior angles are equal to two right angles.
 
 *Countermodel*
 
@@ -2372,7 +2527,7 @@ idea and assent distinct singleton classes · needs reciprocal dependence betwee
 needs x y ∧ needs y x) ∧ ∃ x, assent x ∧ ¬ idea x
 ```
 
-[Lean 4 · p2VolitionGap](../../corpus/chapters/Spinoza.lean#L781)
+[Lean 4 · p2VolitionGap](../../corpus/chapters/Spinoza.lean#L796)
 
 ```lean
 theorem p2VolitionGap :
@@ -2389,7 +2544,9 @@ Benedictus de Spinoza · Ethica · [IIIp1, with IIId1–2 and Ip36](<https://www
 
 [Proposition schema · IIIp1](../ETHICA.md#iiip1)
 
-> I.
+What follows from an adequate idea is explained through this mind alone. Other minds enter the account of a partial cause. The classification of effects and their production are explicit inputs.
+
+> PROP. I. Our mind is in certain cases active, and in certain cases passive. In so far as it has adequate ideas it is necessarily active, and in so far as it has inadequate ideas, it is necessarily passive.
 
 *Conditional inference*
 
@@ -2405,7 +2562,7 @@ j, follows i j) ⟶ (∀ i j, follows i j ⟶ A i ⟶ whole j) ⟶ (∀ i j, fol
 ⟶ part j) ⟶ ∀ i, ∃ j, follows i j ∧ (A i ⟶ whole j) ∧ (¬ A i ⟶ part j)
 ```
 
-[Lean 4 · p3Effects](../../corpus/chapters/Spinoza.lean#L793)
+[Lean 4 · p3Effects](../../corpus/chapters/Spinoza.lean#L808)
 
 ```lean
 theorem p3Effects {I J : Type} (A : I → Prop) (follows : I → J → Prop)
@@ -2424,7 +2581,9 @@ Benedictus de Spinoza · Ethica · [IIIp2, with IIp6](<https://www.gutenberg.org
 
 [Proposition schema · IIIp2](../ETHICA.md#iiip2)
 
-> II.
+The proof restricts the determination of thought to modes of thought and applies the corresponding restriction to motion and rest. The model considers each mode under its specified attribute.
+
+> PROP. II. Body cannot determine mind to think, neither can mind determine body to motion or rest or any state different from these, if such there be.
 
 *Conditional inference*
 
@@ -2440,7 +2599,7 @@ x) ⟶ (∀ x y, needs y x ⟶ tag x = tag y) ⟶ ∀ (mind body : M), (tag mind
 ¬ cause mind body ∧ ¬ cause body mind
 ```
 
-[Lean 4 · p3Distinct](../../corpus/chapters/Spinoza.lean#L803)
+[Lean 4 · p3Distinct](../../corpus/chapters/Spinoza.lean#L818)
 
 ```lean
 theorem p3Distinct {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
@@ -2454,29 +2613,31 @@ theorem p3Distinct {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
 
 **Adequate and inadequate sources of a determination**
 
-Benedictus de Spinoza · Ethica · [IIIp3, with IIIp1](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20III.%20The%20activities%20of%20the%20mind%20arise%20solely%20from>)
+Benedictus de Spinoza · Ethica · [IIIp3, with IIIp1](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=Whatsoever%20therefore%20follows%20from%20the%20nature%20of%20mind%2C%20and%20has%20mind%20for%20its%20proximate%20cause%2C%20through%20which%20it%20must%20be%20understood%2C%20must%20necessarily%20follow%20either%20from%20an%20adequate%20or%20from%20an%20inadequate%20idea.>)
 
 [Proposition schema · IIIp3](../ETHICA.md#iiip3)
 
-> III.
+The mind comprises many ideas. The demonstration classifies what follows when the mind is a proximate cause. The revised proof requires an idea of one of the two kinds only for an action or passion under consideration.
+
+> Whatsoever therefore follows from the nature of mind, and has mind for its proximate cause, through which it must be understood, must necessarily follow either from an adequate or from an inadequate idea.
 
 *Conditional inference*
 
-A adequate · I inadequate · Act active · Pass passive · split exhaustive alternatives in one respect
+A adequate source · I inadequate source · Act action · Pass passion · origin classification at a particular action or passion
 
 Used by [SPN-096](#spn-096) · [SPN-105](#spn-105)
 
 **Formal logic**
 
 ```text
-∀ (A I Act Pass : Prop), (A ∨ I) ⟶ (A ⟶ ¬ I) ⟶ (Act ⟶ ¬ Pass) ⟶ (A ⟶ Act) ⟶ (I ⟶
-Pass) ⟶ ((Act ↔ A) ∧ (Pass ↔ I))
+∀ (A I Act Pass : Prop), (Act ∨ Pass ⟶ A ∨ I) ⟶ (Act ⟶ ¬ Pass) ⟶ (A ⟶ Act) ⟶ (I ⟶
+Pass) ⟶ (Act ↔ A) ∧ (Pass ↔ I)
 ```
 
-[Lean 4 · p3source](../../corpus/chapters/Spinoza.lean#L811)
+[Lean 4 · p3source](../../corpus/chapters/Spinoza.lean#L828)
 
 ```lean
-theorem p3source (A I Act Pass : Prop) (split : A ∨ I) (excl : A → ¬ I)
+theorem p3source (A I Act Pass : Prop) (origin : Act ∨ Pass → A ∨ I)
     (types : Act → ¬ Pass) (doing : A → Act) (suffering : I → Pass) :
     (Act ↔ A) ∧ (Pass ↔ I)
 ```
@@ -2489,7 +2650,9 @@ Benedictus de Spinoza · Ethica · [IIIp1, application of IIp38 and IIp40](<http
 
 [Proposition schema · IIIp1](../ETHICA.md#iiip1)
 
-> I.
+This application combines adequate consequences of a common notion with the account of activity. Each step must remain explicable through the mind under consideration.
+
+> PROP. I. Our mind is in certain cases active, and in certain cases passive. In so far as it has adequate ideas it is necessarily active, and in so far as it has inadequate ideas, it is necessarily passive.
 
 *Derived application*
 
@@ -2508,7 +2671,7 @@ I ⟶ J ⟶ Prop) (whole part : J ⟶ Prop), (∀ a, ∃ b, follows a b) ⟶ (�
 follows j b ∧ whole b
 ```
 
-[Lean 4 · p3CommonAction](../../corpus/chapters/Spinoza.lean#L821)
+[Lean 4 · p3CommonAction](../../corpus/chapters/Spinoza.lean#L836)
 
 ```lean
 theorem p3CommonAction {I J : Type} (common equalPart adequate : I → Prop) (R : I → I → Prop)
@@ -2530,7 +2693,9 @@ Benedictus de Spinoza · Ethica · [IIIp4, demonstration](<https://www.gutenberg
 
 [Proposition schema · IIIp4](../ETHICA.md#iiip4)
 
-> IV.
+The definition affirms the thing’s essence. An internal destroyer would negate that affirmation. Classifying every remaining cause as external requires saying what lies outside the thing.
+
+> PROP. IV. Nothing can be destroyed, except by a cause external to itself.
 
 *Conditional inference*
 
@@ -2545,7 +2710,7 @@ Used by [SPN-078](#spn-078) · [SPN-082](#spn-082) · [SPN-083](#spn-083)
 E) ⟶ ∀ c, kills c ⟶ ¬ inside c
 ```
 
-[Lean 4 · p3External](../../corpus/chapters/Spinoza.lean#L836)
+[Lean 4 · p3External](../../corpus/chapters/Spinoza.lean#L851)
 
 ```lean
 theorem p3External {C : Type} (inside kills : C → Prop) (E : Prop)
@@ -2561,7 +2726,9 @@ Benedictus de Spinoza · Ethica · [IIIp5, with IIIp4](<https://www.gutenberg.or
 
 [Proposition schema · IIIp5](../ETHICA.md#iiip5)
 
-> V.
+If what destroys a thing could coexist with it in one subject in the relevant respect, that subject would contain a destroyer. The premise share makes this move explicit.
+
+> PROP. V. Things are naturally contrary, that is, cannot exist in the same object, in so far as one is capable of destroying the other.
 
 *Conditional inference*
 
@@ -2578,7 +2745,7 @@ Used by [SPN-079](#spn-079)
 kills c ⟶ ¬ E) ⟶ (∀ c, together c ⟶ inside c) ⟶ ∀ c, kills c ⟶ ¬ together c
 ```
 
-[Lean 4 · p3Contrary](../../corpus/chapters/Spinoza.lean#L841)
+[Lean 4 · p3Contrary](../../corpus/chapters/Spinoza.lean#L856)
 
 ```lean
 theorem p3Contrary {C : Type} (inside kills together : C → Prop) (E : Prop)
@@ -2595,7 +2762,9 @@ Benedictus de Spinoza · Ethica · [IIIp6, with IIIp4–5 and Ip25c, Ip34](<http
 
 [Proposition schema · IIIp6](../ETHICA.md#iiip6)
 
-> VI.
+The proof invokes the determinate expression of divine power. Moving from incompatibility to active opposition still requires an account of how that power is exercised.
+
+> PROP. VI. Everything, in so far as it is in itself, endeavours to persist in its own being.
 
 *Interpretive model*
 
@@ -2613,7 +2782,7 @@ inside c ⟶ kills c ⟶ ¬ E) ⟶ (∀ c, together c ⟶ inside c) ⟶ (power) 
 kills c ⟶ ¬ together c ⟶ resists c) ⟶ power ∧ ∀ c, kills c ⟶ resists c
 ```
 
-[Lean 4 · p3Conatus](../../corpus/chapters/Spinoza.lean#L848)
+[Lean 4 · p3Conatus](../../corpus/chapters/Spinoza.lean#L863)
 
 ```lean
 theorem p3Conatus {C : Type} (inside kills together resists : C → Prop) (E power : Prop)
@@ -2631,7 +2800,9 @@ Benedictus de Spinoza · Ethica · [IIIp6, test of the positive step](<https://w
 
 [Proposition schema · IIIp6](../ETHICA.md#iiip6)
 
-> VI.
+The model permits a destructive condition incompatible with the subject while assigning no response to it. This tests the inference after removing the premise about active opposition.
+
+> PROP. VI. Everything, in so far as it is in itself, endeavours to persist in its own being.
 
 *Countermodel*
 
@@ -2645,7 +2816,7 @@ power attributed power · together coexistence · kills destructive · resists a
 together c) ∧ ∃ c, kills c ∧ ¬ resists c
 ```
 
-[Lean 4 · p3ConatusGap](../../corpus/chapters/Spinoza.lean#L855)
+[Lean 4 · p3ConatusGap](../../corpus/chapters/Spinoza.lean#L870)
 
 ```lean
 theorem p3ConatusGap :
@@ -2663,7 +2834,9 @@ Benedictus de Spinoza · Ethica · [IIIp7, with IIIp6 and Ip29, Ip36](<https://w
 
 [Proposition schema · IIIp7](../ETHICA.md#iiip7)
 
-> VII.
+The argument connects what a thing can do with what follows from its nature. To identify the powers themselves the model needs equality of consequences to fix identity.
+
+> PROP. VII. The endeavour, wherewith everything endeavours to persist in its own being, is nothing else but the actual essence of the thing in question.
 
 *Interpretive model*
 
@@ -2684,7 +2857,7 @@ f, gives effort f ⟶ gives essence f) ⟶ (∀ u v, (∀ f, gives u f ↔ gives
 ⟶ effort = essence
 ```
 
-[Lean 4 · p3Essence](../../corpus/chapters/Spinoza.lean#L865)
+[Lean 4 · p3Essence](../../corpus/chapters/Spinoza.lean#L880)
 
 ```lean
 theorem p3Essence {P F C : Type} (essence effort : P) (gives : P → F → Prop)
@@ -2706,7 +2879,9 @@ Benedictus de Spinoza · Ethica · [IIIp8, with IIIp4](<https://www.gutenberg.or
 
 [Proposition schema · IIIp8](../ETHICA.md#iiip8)
 
-> VIII.
+An expiry determined by the thing’s own power would put the cause of destruction within it. The theorem tests only the exclusion of that deadline.
+
+> PROP. VIII. The endeavour, whereby a thing endeavours to persist in its own being, involves no finite time, but an indefinite time.
 
 *Conditional inference*
 
@@ -2724,7 +2899,7 @@ E) ⟶ ∀ (deadline : ℕ ⟶ Prop), (∀ t, deadline t ⟶ ∃ c, inside c ∧
 deadline t
 ```
 
-[Lean 4 · p3Indefinite](../../corpus/chapters/Spinoza.lean#L878)
+[Lean 4 · p3Indefinite](../../corpus/chapters/Spinoza.lean#L893)
 
 ```lean
 theorem p3Indefinite {C : Type} (inside kills : C → Prop) (E : Prop)
@@ -2742,7 +2917,9 @@ Benedictus de Spinoza · Ethica · [IIIp8, test of duration](<https://www.gutenb
 
 [Proposition schema · IIIp8](../ETHICA.md#iiip8)
 
-> VIII.
+A life can end through an external cause even though striving fixes no terminal date. One time step suffices to separate those claims.
+
+> PROP. VIII. The endeavour, whereby a thing endeavours to persist in its own being, involves no finite time, but an indefinite time.
 
 *Countermodel*
 
@@ -2758,7 +2935,7 @@ kills c ⟶ ¬ inside c) ∧ (∀ t, alive t ⟶ ¬ alive (t+1) ⟶ ∃ c, kills
 alive 0 ∧ ¬ alive 1
 ```
 
-[Lean 4 · p3FiniteLife](../../corpus/chapters/Spinoza.lean#L887)
+[Lean 4 · p3FiniteLife](../../corpus/chapters/Spinoza.lean#L902)
 
 ```lean
 theorem p3FiniteLife :
@@ -2775,7 +2952,9 @@ Benedictus de Spinoza · Ethica · [IIIp9, via IIIp7 and IIp23](<https://www.gut
 
 [Proposition schema · IIIp9](../ETHICA.md#iiip9)
 
-> IX.
+The text includes both clear and confused ideas in the mind’s striving. This proof transfers awareness of essence to awareness of striving by the identity obtained earlier.
+
+> PROP. IX. The mind, both in so far as it has clear and distinct ideas, and also in so far as it has confused ideas, endeavours to persist in its being for an indefinite period, and of this endeavour it is conscious.
 
 *Conditional inference*
 
@@ -2796,7 +2975,7 @@ aff j ⟶ perceived j) ⟶ (∀ j, perceived j ⟶ reflected j) ⟶ (∀ j, aff 
 ⟶ aware essence) ⟶ aware effort
 ```
 
-[Lean 4 · p3Awareness](../../corpus/chapters/Spinoza.lean#L900)
+[Lean 4 · p3Awareness](../../corpus/chapters/Spinoza.lean#L915)
 
 ```lean
 theorem p3Awareness {P F J C : Type} (essence effort : P) (gives : P → F → Prop)
@@ -2821,27 +3000,32 @@ Benedictus de Spinoza · Ethica · [IIIp11 and scholium, with IIp7](<https://www
 
 [Proposition schema · IIIp11](../ETHICA.md#iiip11)
 
-> XI.
+The proposition follows changes in bodily power into the idea of their cause. Each direction is conditional on a change. Taking increase strictly excludes either gain when the corresponding mental expressions coincide.
+
+> PROP. XI. Whatsoever increases or diminishes, helps or hinders the power of activity in our body, the idea thereof increases or diminishes, helps or hinders the power of thought in our mind.
 
 *Interpretive model*
 
-gain strict bodily increase · increase corresponding rise in thinking power · image mental expression
+gain strict bodily increase · increase corresponding strict rise in thinking power · image mental expression
 
 **Formal logic**
 
 ```text
 ∀ (B M : 𝒰) (image : B ⟶ M) (gain : B ⟶ B ⟶ Prop) (increase : M ⟶ M ⟶ Prop), (∀ x y,
-gain x y ⟶ increase (image x) (image y)) ⟶ ∀ (x y : B), (gain x y ∨ gain y x) ⟶
-increase (image x) (image y) ∨ increase (image y) (image x)
+gain x y ⟶ increase (image x) (image y)) ⟶ (∀ z, ¬ increase z z) ⟶ ∀ (x y : B),
+(gain x y ⟶ increase (image x) (image y)) ∧ (gain y x ⟶ increase (image y) (image
+x)) ∧ (image x = image y ⟶ ¬ gain x y ∧ ¬ gain y x)
 ```
 
-[Lean 4 · p3Transition](../../corpus/chapters/Spinoza.lean#L917)
+[Lean 4 · p3Transition](../../corpus/chapters/Spinoza.lean#L933)
 
 ```lean
 theorem p3Transition {B M : Type} (image : B → M) (gain : B → B → Prop)
     (increase : M → M → Prop) (parallel : ∀ x y, gain x y → increase (image x) (image y))
-    (x y : B) (change : gain x y ∨ gain y x) :
-    increase (image x) (image y) ∨ increase (image y) (image x)
+    (strict : ∀ z, ¬ increase z z) (x y : B) :
+    (gain x y → increase (image x) (image y)) ∧
+    (gain y x → increase (image y) (image x)) ∧
+    (image x = image y → ¬ gain x y ∧ ¬ gain y x)
 ```
 
 ## SPN-086
@@ -2852,7 +3036,9 @@ Benedictus de Spinoza · Ethica · [IIIp14, with IIp18](<https://www.gutenberg.o
 
 [Proposition schema · IIIp14](../ETHICA.md#iiip14)
 
-> XIV.
+Earlier co-affection supplies a link. Recalling the companion image revives the affect only under the added premise relating recall to renewed affect.
+
+> PROP. XIV. If the mind has once been affected by two emotions at the same time, it will, whenever it is afterwards affected by one of these two, be also affected by the other.
 
 *Conditional inference*
 
@@ -2870,7 +3056,7 @@ Used by [SPN-087](#spn-087)
 trace z ⟶ recall z) ⟶ ∀ (affect : T ⟶ Prop), (∀ z, recall z ⟶ affect z) ⟶ affect y
 ```
 
-[Lean 4 · p3Association](../../corpus/chapters/Spinoza.lean#L923)
+[Lean 4 · p3Association](../../corpus/chapters/Spinoza.lean#L951)
 
 ```lean
 theorem p3Association {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
@@ -2888,7 +3074,9 @@ Benedictus de Spinoza · Ethica · [IIIp15, with IIIp14](<https://www.gutenberg.
 
 [Proposition schema · IIIp15](../ETHICA.md#iiip15)
 
-> XV.
+The initial cue can leave power unchanged while recalling an associated affect that changes power. This captures the sense in which the occasion can be accidental.
+
+> PROP. XV. Anything can, accidentally, be the cause of pleasure, pain, or desire.
 
 *Conditional inference*
 
@@ -2905,7 +3093,7 @@ trace z ⟶ recall z) ⟶ ∀ (affect : T ⟶ Prop), (∀ z, recall z ⟶ affect
 T ⟶ Prop), (¬ moves x) ⟶ (moves y) ⟶ x ≠ y ∧ ¬ moves x ∧ ∃ z, affect z ∧ moves z
 ```
 
-[Lean 4 · p3Accident](../../corpus/chapters/Spinoza.lean#L930)
+[Lean 4 · p3Accident](../../corpus/chapters/Spinoza.lean#L958)
 
 ```lean
 theorem p3Accident {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
@@ -2925,7 +3113,9 @@ Benedictus de Spinoza · Ethica · [IIIp27, with IIp16–17](<https://www.gutenb
 
 [Proposition schema · IIIp27](../ETHICA.md#iiip27)
 
-> XXVII.
+An image involves both bodies. The premise echo gives the step from similarity and prior neutrality to a corresponding affect. That step needs its own account of bodily imitation.
+
+> PROP. XXVII. By the very fact that we conceive a thing, which is like ourselves, and which we have not regarded with any emotion, to be affected with any emotion, we are ourselves affected with a like emotion (affectus).
 
 *Interpretive model*
 
@@ -2942,7 +3132,7 @@ fromBody j x) ⟶ (∀ e y, fromBody e y ⟶ involves e y) ⟶ ∀ (similar : X 
 involves e b ⟶ involves e x ⟶ similar b x ⟶ ¬ prior x ⟶ imitate e) ⟶ imitate j
 ```
 
-[Lean 4 · p3Imitation](../../corpus/chapters/Spinoza.lean#L940)
+[Lean 4 · p3Imitation](../../corpus/chapters/Spinoza.lean#L968)
 
 ```lean
 theorem p3Imitation {X J : Type} (b x : X) (j : J)
@@ -2962,7 +3152,9 @@ Benedictus de Spinoza · Ethica · [IIIp58, with IIIp53 and IIp43](<https://www.
 
 [Proposition schema · IIIp58](../ETHICA.md#iiip58)
 
-> LVIII.
+Reflection on adequate understanding supplies an instance of active joy once rejoicing in that awareness is granted. The other part of the proposition concerns desire.
+
+> PROP. LVIII. Besides pleasure and desire, which are passivities or passions, there are other emotions derived from pleasure and desire, which are attributable to us in so far as we are active.
 
 *Conditional inference*
 
@@ -2978,7 +3170,7 @@ Uses [SPN-070](#spn-070)
 active j) ⟶ (∀ j, T (again j) ⟶ joy j) ⟶ ∃ j, active j ∧ joy j
 ```
 
-[Lean 4 · p3ActiveJoy](../../corpus/chapters/Spinoza.lean#L950)
+[Lean 4 · p3ActiveJoy](../../corpus/chapters/Spinoza.lean#L978)
 
 ```lean
 theorem p3ActiveJoy {I : Type} (A G T : I → Prop) (again : I → I)
@@ -2997,7 +3189,9 @@ Benedictus de Spinoza · Ethica · [IIIp59, with IIIp11s](<https://www.gutenberg
 
 [Proposition schema · IIIp59](../ETHICA.md#iiip59)
 
-> LIX.
+The proof appeals to the earlier classification of affects. Sadness involves a decrease in power, which is excluded in the respect in which the mind acts.
+
+> PROP. LIX. Among all the emotions attributable to the mind as active, there are none which cannot be referred to pleasure or desire.
 
 *Conditional inference*
 
@@ -3010,7 +3204,7 @@ act active in this respect · joy transition to greater perfection · desire app
 (∀ x, pain x ⟶ loss x) ⟶ (∀ x, act x ⟶ ¬ loss x) ⟶ ∀ x, act x ⟶ joy x ∨ desire x
 ```
 
-[Lean 4 · p3ActiveKinds](../../corpus/chapters/Spinoza.lean#L958)
+[Lean 4 · p3ActiveKinds](../../corpus/chapters/Spinoza.lean#L986)
 
 ```lean
 theorem p3ActiveKinds {F : Type} (act joy desire pain loss : F → Prop)
@@ -3028,7 +3222,9 @@ Benedictus de Spinoza · Ethica · [IVp3, IVa1](<https://www.gutenberg.org/files
 
 [Proposition schema · IVp3](../ETHICA.md#ivp3)
 
-> III.
+The argument repeatedly introduces a more powerful external thing. Iteration gives paths of any finite length. The relation itself needs a reading as greater power to exclude cycles.
+
+> PROP. III. The force whereby a man persists in existing is limited, and is infinitely surpassed by the power of external causes.
 
 *Conditional inference*
 
@@ -3041,7 +3237,7 @@ R x y means y exceeds x in power · P4Chain a sequence of n successive compariso
 x n y
 ```
 
-[Lean 4 · p4outside](../../corpus/chapters/Spinoza.lean#L978)
+[Lean 4 · p4outside](../../corpus/chapters/Spinoza.lean#L1006)
 
 ```lean
 theorem p4outside {X : Type} (R : X → X → Prop) (next : ∀ x, ∃ y, R x y)
@@ -3056,7 +3252,9 @@ Benedictus de Spinoza · Ethica · [IVp7 and corollary, IIp12, IIIp5](<https://w
 
 [Proposition schema · IVp7](../ETHICA.md#ivp7)
 
-> VII.
+A check on an affect involves a stronger contrary bodily affection. The proof makes the passage back to opposition and strength among affects an explicit hypothesis.
+
+> PROP. VII. An emotion can only be controlled or destroyed by another emotion contrary thereto, and with more power for controlling emotion.
 
 *Conditional inference*
 
@@ -3073,7 +3271,7 @@ affect i) ⟶ (∀ i j, S (body i) (body j) ⟶ O i j) ⟶ (∀ i j, T (body i) 
 j) ⟶ ∀ i j, C i j ⟶ affect i ∧ O i j ∧ R i j
 ```
 
-[Lean 4 · p4check](../../corpus/chapters/Spinoza.lean#L988)
+[Lean 4 · p4check](../../corpus/chapters/Spinoza.lean#L1016)
 
 ```lean
 theorem p4check {B F : Type} (body : F → B) (affect : F → Prop)
@@ -3093,7 +3291,9 @@ Benedictus de Spinoza · Ethica · [IVp14, IVp7–8](<https://www.gutenberg.org/
 
 [Proposition schema · IVp14](../ETHICA.md#ivp14)
 
-> XIV.
+The text distinguishes the presence of truth from the force of knowledge considered as an affect. The model expresses the first aspect by withholding affective efficacy from bare truth.
+
+> PROP. XIV. A true knowledge of good and evil cannot check any emotion by virtue of being true, but only in so far as it is considered as an emotion.
 
 *Conditional inference*
 
@@ -3111,7 +3311,7 @@ j) ⟶ ∀ (truthAlone : F ⟶ Prop), (∀ i, truthAlone i ⟶ ¬ affect i) ⟶ 
 (truthAlone k ⟶ ¬ C k f) ∧ (¬ R k f ⟶ ¬ C k f)
 ```
 
-[Lean 4 · p4truth](../../corpus/chapters/Spinoza.lean#L999)
+[Lean 4 · p4truth](../../corpus/chapters/Spinoza.lean#L1027)
 
 ```lean
 theorem p4truth {B F : Type} (body : F → B) (affect : F → Prop)
@@ -3132,7 +3332,9 @@ Benedictus de Spinoza · Ethica · [IVp15, IVp3 and IVp7](<https://www.gutenberg
 
 [Proposition schema · IVp15](../ETHICA.md#ivp15)
 
-> XV.
+A stronger opposing desire may arise from external causes. The proof gives an upper bound and adds a sufficient condition for that desire actually to check another.
+
+> PROP. XV. Desire arising from the knowledge of good and bad can be quenched or checked by many of the other desires arising from the emotions whereby we are assailed.
 
 *Interpretive model*
 
@@ -3147,7 +3349,7 @@ j ⟶ intensity j < intensity i ⟶ checks i j) ⟶ ∃ e, intensity d < intensi
 checks e d
 ```
 
-[Lean 4 · p4overcome](../../corpus/chapters/Spinoza.lean#L1011)
+[Lean 4 · p4overcome](../../corpus/chapters/Spinoza.lean#L1039)
 
 ```lean
 theorem p4overcome {F : Type} (intensity : F → Nat) (opposes checks : F → F → Prop)
@@ -3165,7 +3367,9 @@ Benedictus de Spinoza · Ethica · [IVp7, IVp15](<https://www.gutenberg.org/file
 
 [Proposition schema · IVp7](../ETHICA.md#ivp7)
 
-> VII.
+The numerical example satisfies the necessary condition of opposition and superior force while allowing a stronger opponent that fails to check. It tests the converse needed in the preceding calculation.
+
+> PROP. VII. An emotion can only be controlled or destroyed by another emotion contrary thereto, and with more power for controlling emotion.
 
 *Countermodel*
 
@@ -3178,7 +3382,7 @@ O opposition · C checks · j < i greater force of i
 j ∧ j < i ∧ ¬ C i j)
 ```
 
-[Lean 4 · p4forceGap](../../corpus/chapters/Spinoza.lean#L1020)
+[Lean 4 · p4forceGap](../../corpus/chapters/Spinoza.lean#L1048)
 
 ```lean
 theorem p4forceGap :
@@ -3194,7 +3398,9 @@ Benedictus de Spinoza · Ethica · [IVp23, IVd8, IIIp1 and IIIp3](<https://www.g
 
 [Proposition schema · IVp23](../ETHICA.md#ivp23)
 
-> XXIII.
+The question concerns acting from virtue in a specified respect. The model restricts its claim to that determination, where action is explained through an adequate idea.
+
+> PROP. XXIII. Man, in so far as he is determined to a particular action because he has inadequate ideas, cannot be absolutely said to act in obedience to virtue; he can only be so described, in so far as he is determined for the action because he understands.
 
 *Conditional inference*
 
@@ -3210,7 +3416,7 @@ Used by [SPN-097](#spn-097) · [SPN-124](#spn-124)
 ∀ (m : P4Motive), ((m.virtue ↔ m.adequate) ∧ (m.inadequate ⟶ ¬ m.virtue))
 ```
 
-[Lean 4 · p4virtue](../../corpus/chapters/Spinoza.lean#L1043)
+[Lean 4 · p4virtue](../../corpus/chapters/Spinoza.lean#L1071)
 
 ```lean
 theorem p4virtue (m : P4Motive) :
@@ -3225,7 +3431,9 @@ Benedictus de Spinoza · Ethica · [IVp24, IVp22c, IIIp3](<https://www.gutenberg
 
 [Proposition schema · IVp24](../ETHICA.md#ivp24)
 
-> XXIV.
+Acting through one’s own nature is related to understanding. The proof assumes the connection with pursuing one’s interest and uses it in the forward direction.
+
+> PROP. XXIV. To act absolutely in obedience to virtue is in us the same thing as to act, to live, or to preserve one's being (these three terms are identical in meaning) in accordance with the dictates of reason on the basis of seeking what is useful to one's self.
 
 *Conditional inference*
 
@@ -3242,7 +3450,7 @@ Used by [SPN-101](#spn-101) · [SPN-103](#spn-103)
 interest) ⟶ (m.virtue ↔ reason ∧ interest)
 ```
 
-[Lean 4 · p4reason](../../corpus/chapters/Spinoza.lean#L1049)
+[Lean 4 · p4reason](../../corpus/chapters/Spinoza.lean#L1077)
 
 ```lean
 theorem p4reason (m : P4Motive) (reason interest : Prop)
@@ -3258,7 +3466,9 @@ Benedictus de Spinoza · Ethica · [IVp28, IVp26–27, Ip15](<https://www.gutenb
 
 [Proposition schema · IVp28](../ETHICA.md#ivp28)
 
-> XXVIII.
+The text identifies the greatest object of understanding. The rule moving from conceptual dependence to a ranking of cognitive goods is a substantive interpretation.
+
+> PROP. XXVIII. The mind's highest good is the knowledge of God, and the mind's highest virtue is to know God.
 
 *Conditional inference*
 
@@ -3276,7 +3486,7 @@ Used by [SPN-099](#spn-099) · [SPN-114](#spn-114)
 m.conceivable m.god ∧ ∀ x, m.conceivable x ⟶ below x m.god
 ```
 
-[Lean 4 · p4highest](../../corpus/chapters/Spinoza.lean#L1057)
+[Lean 4 · p4highest](../../corpus/chapters/Spinoza.lean#L1085)
 
 ```lean
 theorem p4highest {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -3293,7 +3503,9 @@ Benedictus de Spinoza · Ethica · [IVp36, IVp28, IIp47](<https://www.gutenberg.
 
 [Proposition schema · IVp36](../ETHICA.md#ivp36)
 
-> XXXVI.
+The argument identifies the supreme good and then appeals to a capacity common to human minds. Shared access is a separate input, and degrees of enjoyment remain open.
+
+> PROP. XXXVI. The highest good of those who follow virtue is common to all, and therefore all can equally rejoice therein.
 
 *Conditional inference*
 
@@ -3310,7 +3522,7 @@ Uses [SPN-098](#spn-098)
 m.conceivable y ⟶ below y x) ∧ ∀ a, canKnow a x
 ```
 
-[Lean 4 · p4shared](../../corpus/chapters/Spinoza.lean#L1063)
+[Lean 4 · p4shared](../../corpus/chapters/Spinoza.lean#L1091)
 
 ```lean
 theorem p4shared {X A E H : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -3328,7 +3540,9 @@ Benedictus de Spinoza · Ethica · [IVp35, IVp19 and IVp31c](<https://www.gutenb
 
 [Proposition schema · IVp35](../ETHICA.md#ivp35)
 
-> XXXV.
+The proof asks how the good judged under reason benefits others. The model explicitly moves from a sound rational judgment to a good helpful to each person.
+
+> PROP. XXXV. In so far only as men live in obedience to reason, do they always necessarily agree in nature.
 
 *Conditional inference*
 
@@ -3343,7 +3557,7 @@ a d) ⟶ (∀ a d, reason a ⟶ judges a d ⟶ humanGood d) ⟶ (∀ d, humanGoo
 d b) ⟶ ∀ a b d, reason a ⟶ does a d ⟶ helps d b
 ```
 
-[Lean 4 · p4agreement](../../corpus/chapters/Spinoza.lean#L1071)
+[Lean 4 · p4agreement](../../corpus/chapters/Spinoza.lean#L1099)
 
 ```lean
 theorem p4agreement {H D : Type} (reason : H → Prop) (does : H → D → Prop)
@@ -3362,7 +3576,9 @@ Benedictus de Spinoza · Ethica · [IVp37, IVp35c1 and IVp26](<https://www.guten
 
 [Proposition schema · IVp37](../ETHICA.md#ivp37)
 
-> XXXVII.
+Others who live by reason are useful to each person. The model needs a further practical step from recognizing that benefit to wishing that others understand.
+
+> PROP. XXXVII. The good which every man, who follows after virtue, desires for himself he will also desire for other men, and so much the more, in proportion as he has a greater knowledge of God.
 
 *Conditional inference*
 
@@ -3381,7 +3597,7 @@ Used by [SPN-103](#spn-103) · [SPN-123](#spn-123)
 ⟶ m.virtue ⟶ ∀ b, seekUnderstanding b
 ```
 
-[Lean 4 · p4others](../../corpus/chapters/Spinoza.lean#L1079)
+[Lean 4 · p4others](../../corpus/chapters/Spinoza.lean#L1107)
 
 ```lean
 theorem p4others {H : Type} (m : P4Motive) (reason interest : Prop)
@@ -3400,7 +3616,9 @@ Benedictus de Spinoza · Ethica · [IVp36–37](<https://www.gutenberg.org/files
 
 [Proposition schema · IVp36](../ETHICA.md#ivp36)
 
-> XXXVI.
+Common access to a good is compatible in this example with everyone seeking it only for themselves. The example isolates the work done by the appeal to common usefulness.
+
+> PROP. XXXVI. The highest good of those who follow virtue is common to all, and therefore all can equally rejoice therein.
 
 *Countermodel*
 
@@ -3413,7 +3631,7 @@ canKnow a g agent a can know g · wantsFor a b agent a wants the good for b
 (∀ a b, wantsFor a b)
 ```
 
-[Lean 4 · p4shareGap](../../corpus/chapters/Spinoza.lean#L1089)
+[Lean 4 · p4shareGap](../../corpus/chapters/Spinoza.lean#L1117)
 
 ```lean
 theorem p4shareGap :
@@ -3429,7 +3647,9 @@ Benedictus de Spinoza · Ethica · [IVp73, IVp37s2 and IVp63](<https://www.guten
 
 [Proposition schema · IVp73](../ETHICA.md#ivp73)
 
-> LXXIII.
+The proof links rational pursuit of shared utility to willing common law. Fear is excluded as the motive in that respect. The comparative freedom of civic life needs a further argument.
+
+> PROP. LXXIII. The man, who is guided by reason, is more free in a State, where he lives under a general system of law, than in solitude, where he is independent.
 
 *Conditional inference*
 
@@ -3447,7 +3667,7 @@ Uses [SPN-097](#spn-097) · [SPN-101](#spn-101)
 commonLaw) ⟶ m.virtue ⟶ commonLaw ∧ ¬ fear
 ```
 
-[Lean 4 · p4citizen](../../corpus/chapters/Spinoza.lean#L1095)
+[Lean 4 · p4citizen](../../corpus/chapters/Spinoza.lean#L1123)
 
 ```lean
 theorem p4citizen {H : Type} (m : P4Motive) (reason interest : Prop)
@@ -3468,7 +3688,9 @@ Benedictus de Spinoza · Ethica · [IVp73](<https://www.gutenberg.org/files/3800
 
 [Proposition schema · IVp73](../ETHICA.md#ivp73)
 
-> LXXIII.
+Preserving every solitary opportunity and adding a cooperative one gives one sufficient interpretation of greater freedom. Spinoza’s proof does not supply a list of opportunities.
+
+> PROP. LXXIII. The man, who is guided by reason, is more free in a State, where he lives under a general system of law, than in solitude, where he is independent.
 
 *Interpretive model*
 
@@ -3481,7 +3703,7 @@ alone and civic activities within power in solitude and civil association · D a
 alone d) ⟶ (∀ d, alone d ⟶ civic d) ∧ ¬ (∀ d, civic d ⟶ alone d)
 ```
 
-[Lean 4 · p4civilPower](../../corpus/chapters/Spinoza.lean#L1111)
+[Lean 4 · p4civilPower](../../corpus/chapters/Spinoza.lean#L1139)
 
 ```lean
 theorem p4civilPower {D : Type} (alone civic : D → Prop)
@@ -3498,7 +3720,9 @@ Benedictus de Spinoza · Ethica · [Vp3, IIp21s, IIIp3](<https://www.gutenberg.o
 
 [Proposition schema · Vp3](../ETHICA.md#vp3)
 
-> III.
+Spinoza invokes the relation of an idea to the idea of that idea. The premise identify assigns adequacy to the same mental determination whose passivity is at issue.
+
+> PROP. III. An emotion, which is a passion, ceases to be a passion, as soon as we form a clear and distinct idea thereof.
 
 *Conditional inference*
 
@@ -3515,7 +3739,7 @@ Used by [SPN-106](#spn-106)
 m.passive
 ```
 
-[Lean 4 · p5clear](../../corpus/chapters/Spinoza.lean#L1119)
+[Lean 4 · p5clear](../../corpus/chapters/Spinoza.lean#L1147)
 
 ```lean
 theorem p5clear (m : P4Motive) (clear : Prop) (identify : clear → m.adequate) :
@@ -3526,11 +3750,13 @@ theorem p5clear (m : P4Motive) (clear : Prop) (identify : clear → m.adequate) 
 
 **Some understanding of each affect**
 
-Benedictus de Spinoza · Ethica · [Vp4c and scholium, Vp3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20IV.%20There%20is%20no%20modification%20of%20the%20body%2C%20whereof%20we%20cannot%20form>)
+Benedictus de Spinoza · Ethica · [Vp4c and scholium, Vp3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=Hence%20it%20follows%20that%20there%20is%20no%20emotion%2C%20whereof%20we%20cannot%20form%20some%20clear%20and%20distinct%20conception.>)
 
 [Proposition schema · Vp4](../ETHICA.md#vp4)
 
-> IV.
+The claim that some clear conception is possible for every affection allows a different aspect for each. The proof requires a clear aspect to be available in each case.
+
+> Hence it follows that there is no emotion, whereof we cannot form some clear and distinct conception.
 
 *Interpretive model*
 
@@ -3546,7 +3772,7 @@ d, aspect f d ∧ clear d) ⟶ (∀ d, clear d ⟶ (m d).adequate) ⟶ ∀ f, �
 ¬ (m d).passive
 ```
 
-[Lean 4 · p5aspects](../../corpus/chapters/Spinoza.lean#L1127)
+[Lean 4 · p5aspects](../../corpus/chapters/Spinoza.lean#L1155)
 
 ```lean
 theorem p5aspects {F D : Type} (aspect : F → D → Prop) (m : D → P4Motive)
@@ -3563,7 +3789,9 @@ Benedictus de Spinoza · Ethica · [Vp4s, Vp3](<https://www.gutenberg.org/files/
 
 [Proposition schema · Vp4](../ETHICA.md#vp4)
 
-> IV.
+A clear aspect can coexist with a remaining passion in another respect. This example checks the scope of the claim about some understanding of each affect.
+
+> PROP. IV. There is no modification of the body, whereof we cannot form some clear and distinct conception.
 
 *Countermodel*
 
@@ -3576,7 +3804,7 @@ f affect · d aspect · clear and passive indexed by both
 passive f d) ∧ (∀ f, ∃ d, passive f d)
 ```
 
-[Lean 4 · p5partial](../../corpus/chapters/Spinoza.lean#L1135)
+[Lean 4 · p5partial](../../corpus/chapters/Spinoza.lean#L1163)
 
 ```lean
 theorem p5partial :
@@ -3592,7 +3820,9 @@ Benedictus de Spinoza · Ethica · [Vp14, Vp4 and Ip15](<https://www.gutenberg.o
 
 [Proposition schema · Vp14](../ETHICA.md#vp14)
 
-> XIV.
+Proposition 4 supplies an intelligible aspect of each affection. The model then needs a rule carrying dependence in conception into the ability to refer an image to God.
+
+> PROP. XIV. The mind can bring it about, that all bodily modifications or images of things may be referred to the idea of God.
 
 *Conditional inference*
 
@@ -3610,7 +3840,7 @@ Used by [SPN-109](#spn-109)
 m.through x y ⟶ canRefer x y) ⟶ ∀ x, image x ⟶ canRefer x m.god
 ```
 
-[Lean 4 · p5towards](../../corpus/chapters/Spinoza.lean#L1141)
+[Lean 4 · p5towards](../../corpus/chapters/Spinoza.lean#L1169)
 
 ```lean
 theorem p5towards {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -3628,7 +3858,9 @@ Benedictus de Spinoza · Ethica · [Vp15, Vp14, IIIp53 and III Definitions of th
 
 [Proposition schema · Vp15](../ETHICA.md#vp15)
 
-> XV.
+Understanding oneself brings joy. The text connects that joy with the idea of God as cause. The model supplies the occasion connecting possible reference to this accompanying idea.
+
+> PROP. XV. He who clearly and distinctly understands himself and his emotions loves God, and so much the more in proportion as he more understands himself and his emotions.
 
 *Conditional inference*
 
@@ -3645,7 +3877,7 @@ m.through x y ⟶ canRefer x y) ⟶ ∀ (self joy cause love : Prop), (self ⟶ 
 ⟶ ∃ x, image x ∧ (canRefer x m.god ⟶ cause)) ⟶ (love ↔ joy ∧ cause) ⟶ self ⟶ love
 ```
 
-[Lean 4 · p5self](../../corpus/chapters/Spinoza.lean#L1148)
+[Lean 4 · p5self](../../corpus/chapters/Spinoza.lean#L1176)
 
 ```lean
 theorem p5self {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -3661,11 +3893,13 @@ theorem p5self {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
 
 **No love or hatred requiring a transition**
 
-Benedictus de Spinoza · Ethica · [Vp17c, Ip20c2 and III Definitions of the Affects 2–3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XVII.%20God%20is%20without%20passions%2C%20neither%20is%20he%20affected%20by%20any%20emotion>)
+Benedictus de Spinoza · Ethica · [Vp17c, Ip20c2 and III Definitions of the Affects 2–3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=Strictly%20speaking%2C%20God%20does%20not%20love%20or%20hate%20anyone.>)
 
 [Proposition schema · Vp17](../ETHICA.md#vp17)
 
-> XVII.
+A transition to greater or lesser perfection is excluded for God. The corollary applies to love and hatred understood through such transitions.
+
+> Strictly speaking, God does not love or hate anyone.
 
 *Conditional inference*
 
@@ -3681,7 +3915,7 @@ rise) ⟶ (pain ⟶ fall) ⟶ (ordinaryLove ⟶ joy) ⟶ (ordinaryHate ⟶ pain)
 ordinaryLove ∧ ¬ ordinaryHate
 ```
 
-[Lean 4 · p5transition](../../corpus/chapters/Spinoza.lean#L1159)
+[Lean 4 · p5transition](../../corpus/chapters/Spinoza.lean#L1187)
 
 ```lean
 theorem p5transition (rise fall joy pain ordinaryLove ordinaryHate : Prop)
@@ -3698,7 +3932,9 @@ Benedictus de Spinoza · Ethica · [Vp21, IIp17s and IIp18s](<https://www.gutenb
 
 [Proposition schema · Vp21](../ETHICA.md#vp21)
 
-> XXI.
+To remember an event requires images tied to the body’s duration. The model composes those two dependencies at each time.
+
+> PROP. XXI. The mind can only imagine anything, or remember what is past, while the body endures.
 
 *Conditional inference*
 
@@ -3713,7 +3949,7 @@ Used by [SPN-113](#spn-113)
 t ⟶ images t) ⟶ ∀ t, ¬ body t ⟶ ¬ recalls t
 ```
 
-[Lean 4 · p5memory](../../corpus/chapters/Spinoza.lean#L1165)
+[Lean 4 · p5memory](../../corpus/chapters/Spinoza.lean#L1193)
 
 ```lean
 theorem p5memory {T : Type} (body images recalls : T → Prop)
@@ -3729,7 +3965,9 @@ Benedictus de Spinoza · Ethica · [Vp23, Vp22 and IIp13](<https://www.gutenberg
 
 [Proposition schema · Vp23](../ETHICA.md#vp23)
 
-> XXIII.
+An idea expressing the essence of this body belongs to the mind. The deduction requires a reading of the necessity of that idea under eternity.
+
+> PROP. XXIII. The human mind cannot be absolutely destroyed with the body, but there remains of it something which is eternal.
 
 *Conditional inference*
 
@@ -3745,7 +3983,7 @@ necessary i) ⟶ (∀ i, expresses i ⟶ inMind i) ⟶ (∀ i, necessary i ⟶ e
 inMind i ∧ eternal i
 ```
 
-[Lean 4 · p5remains](../../corpus/chapters/Spinoza.lean#L1170)
+[Lean 4 · p5remains](../../corpus/chapters/Spinoza.lean#L1198)
 
 ```lean
 theorem p5remains {I : Type} (expresses inMind necessary eternal : I → Prop)
@@ -3759,11 +3997,13 @@ theorem p5remains {I : Type} (expresses inMind necessary eternal : I → Prop)
 
 **Eternity distinguished from persistence of memory**
 
-Benedictus de Spinoza · Ethica · [Vp23s, Vp21 and Vp34s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXIII.%20The%20human%20mind%20cannot%20be%20absolutely%20destroyed%20with%20the%20body%2C%20but>)
+Benedictus de Spinoza · Ethica · [Vp23s, Vp21 and Vp34s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=Yet%20it%20is%20not%20possible%20that%20we%20should%20remember%20that%20we%20existed%20before%20our%20body%2C%20for%20our%20body%20can%20bear%20no%20trace%20of%20such%20existence%2C%20neither%20can%20eternity%20be%20defined%20in%20terms%20of%20time%2C%20or%20have%20any%20relation%20to%20time.>)
 
 [Proposition schema · Vp23](../ETHICA.md#vp23)
 
-> XXIII.
+The scholium explains why recollection does not reach beyond bodily duration. Different domains for what is eternal and for times of recall keep the two claims independent.
+
+> Yet it is not possible that we should remember that we existed before our body, for our body can bear no trace of such existence, neither can eternity be defined in terms of time, or have any relation to time.
 
 *Conditional inference*
 
@@ -3780,7 +4020,7 @@ necessary i) ⟶ (∀ i, expresses i ⟶ inMind i) ⟶ (∀ i, necessary i ⟶ e
 images t) ⟶ (∃ i, inMind i ∧ eternal i) ∧ (∀ t, ¬ body t ⟶ ¬ recalls t)
 ```
 
-[Lean 4 · p5duration](../../corpus/chapters/Spinoza.lean#L1178)
+[Lean 4 · p5duration](../../corpus/chapters/Spinoza.lean#L1206)
 
 ```lean
 theorem p5duration {I T : Type} (expresses inMind necessary eternal : I → Prop)
@@ -3800,7 +4040,9 @@ Benedictus de Spinoza · Ethica · [Vp25, Vp24, IVp28 and IIp40s2](<https://www.
 
 [Proposition schema · Vp25](../ETHICA.md#vp25)
 
-> XXV.
+Intuitive knowledge proceeds from attributes to the essences of things. The model assumes that this exercise reaches God and applies the earlier ranking of objects of understanding.
+
+> PROP. XXV. The highest endeavour of the mind, and the highest virtue is to understand things by the third kind of knowledge.
 
 *Conditional inference*
 
@@ -3817,7 +4059,7 @@ Used by [SPN-115](#spn-115)
 m.conceivable y ⟶ p.below y m.god
 ```
 
-[Lean 4 · p5third](../../corpus/chapters/Spinoza.lean#L1208)
+[Lean 4 · p5third](../../corpus/chapters/Spinoza.lean#L1236)
 
 ```lean
 theorem p5third {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
@@ -3832,7 +4074,9 @@ Benedictus de Spinoza · Ethica · [Vp27, Vp25 and III Definitions of the Affect
 
 [Proposition schema · Vp27](../ETHICA.md#vp27)
 
-> XXVII.
+The mind contemplates its own power in exercising its highest virtue. The proof gives the joy and awareness used in the account of contentment. It does not compare every degree of joy.
+
+> PROP. XXVII. From this third kind of knowledge arises the highest possible mental acquiescence.
 
 *Conditional inference*
 
@@ -3848,7 +4092,7 @@ Used by [SPN-117](#spn-117)
 ∀ (X A E : 𝒰) (m : P1Lang X A E) (p : P5Path m), p.third ⟶ p.joy ∧ p.aware
 ```
 
-[Lean 4 · p5joy](../../corpus/chapters/Spinoza.lean#L1212)
+[Lean 4 · p5joy](../../corpus/chapters/Spinoza.lean#L1240)
 
 ```lean
 theorem p5joy {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
@@ -3857,44 +4101,48 @@ theorem p5joy {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
 
 ## SPN-116
 
-**The source of a first desire for intuitive knowledge**
+**What can give rise to the desire for intuitive knowledge?**
 
-Benedictus de Spinoza · Ethica · [Vp28, IIp40s2](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXVIII.%20The%20endeavour%20or%20desire%20to%20know%20things%20by%20the%20third%20kind>)
+Benedictus de Spinoza · Ethica · [Vp28, IIp40s2](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=must%20follow%20from%20adequate%20ideas%2C%20or%20ideas%20of%20the%20second%20and%20third%20kind%20of%20knowledge>)
 
 [Proposition schema · Vp28](../ETHICA.md#vp28)
 
-> XXVIII.
+The demonstration allows adequate ideas of either the second or the third kind. The revised proof keeps both and specifies when excluding an already intuitive source leaves the second kind.
+
+> must follow from adequate ideas, or ideas of the second and third kind of knowledge
 
 *Conditional inference*
 
-I candidate origins · first and second kinds of knowledge · leads first adequate source of the endeavour
+I candidate origins · first, second, third kinds of knowledge · leads source of the desire for intuitive knowledge
 
 **Formal logic**
 
 ```text
-∀ (I : 𝒰) (first second adequate leads : I ⟶ Prop), (∀ i, leads i ⟶ first i ∨ second
-i) ⟶ (∀ i, first i ⟶ ¬ adequate i) ⟶ (∀ i, leads i ⟶ adequate i) ⟶ ∀ i, leads i ⟶
-second i ∧ ¬ first i
+∀ (I : 𝒰) (first second third adequate leads : I ⟶ Prop), (∀ i, adequate i ⟶ second
+i ∨ third i) ⟶ (∀ i, first i ⟶ ¬ adequate i) ⟶ (∀ i, leads i ⟶ adequate i) ⟶ ∀ i,
+leads i ⟶ ¬ first i ∧ (second i ∨ third i) ∧ (¬ third i ⟶ second i)
 ```
 
-[Lean 4 · p5origin](../../corpus/chapters/Spinoza.lean#L1218)
+[Lean 4 · p5origin](../../corpus/chapters/Spinoza.lean#L1249)
 
 ```lean
-theorem p5origin {I : Type} (first second adequate leads : I → Prop)
-    (starting : ∀ i, leads i → first i ∨ second i)
+theorem p5origin {I : Type} (first second third adequate leads : I → Prop)
+    (higher : ∀ i, adequate i → second i ∨ third i)
     (confused : ∀ i, first i → ¬ adequate i) (requires : ∀ i, leads i → adequate i) :
-    ∀ i, leads i → second i ∧ ¬ first i
+    ∀ i, leads i → ¬ first i ∧ (second i ∨ third i) ∧ (¬ third i → second i)
 ```
 
 ## SPN-117
 
 **Delight accompanied by the idea of an eternal cause**
 
-Benedictus de Spinoza · Ethica · [Vp32 and corollary, Vp27 and Vp30](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXXII.%20Whatsoever%20we%20understand%20by%20the%20third%20kind%20of%20knowledge%2C%20we%20take>)
+Benedictus de Spinoza · Ethica · [Vp32 and corollary, Vp27 and Vp30](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=From%20the%20third%20kind%20of%20knowledge%20necessarily%20arises%20the%20intellectual%20love%20of%20God.>)
 
 [Proposition schema · Vp32](../ETHICA.md#vp32)
 
-> XXXII.
+The move from self-awareness to the idea of God as eternal cause is supplied separately. The proof then applies the definition of intellectual love.
+
+> From the third kind of knowledge necessarily arises the intellectual love of God.
 
 *Conditional inference*
 
@@ -3911,7 +4159,7 @@ Used by [SPN-118](#spn-118) · [SPN-120](#spn-120) · [SPN-124](#spn-124)
 p.eternalCause
 ```
 
-[Lean 4 · p5intellectual](../../corpus/chapters/Spinoza.lean#L1226)
+[Lean 4 · p5intellectual](../../corpus/chapters/Spinoza.lean#L1258)
 
 ```lean
 theorem p5intellectual {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
@@ -3926,7 +4174,9 @@ Benedictus de Spinoza · Ethica · [Vp33, Vp31 and Ia3](<https://www.gutenberg.o
 
 [Proposition schema · Vp33](../ETHICA.md#vp33)
 
-> XXXIII.
+The argument begins with the eternity of knowledge of the third kind. Extending eternity to the love arising from it requires the premise about necessary production.
+
+> PROP. XXXIII. The intellectual love of God, which arises from the third kind of knowledge, is eternal.
 
 *Conditional inference*
 
@@ -3943,7 +4193,7 @@ Uses [SPN-117](#spn-117)
 p.third ⟶ p.intellectual ∧ eternal loving
 ```
 
-[Lean 4 · p5ever](../../corpus/chapters/Spinoza.lean#L1235)
+[Lean 4 · p5ever](../../corpus/chapters/Spinoza.lean#L1267)
 
 ```lean
 theorem p5ever {X A E D : Type} {m : P1Lang X A E} (p : P5Path m)
@@ -3962,7 +4212,9 @@ Benedictus de Spinoza · Ethica · [Vp35, Vp33s and Vp17c](<https://www.gutenber
 
 [Proposition schema · Vp35](../ETHICA.md#vp35)
 
-> XXXV.
+Divine self-love accompanies perfection with the idea of its cause. The proof separates this account from the transition required by ordinary affection. Its infinity is outside the formula.
+
+> PROP. XXXV. God loves himself with an infinite intellectual love.
 
 *Conditional inference*
 
@@ -3979,7 +4231,7 @@ Uses [SPN-110](#spn-110)
 affection ∧ ¬ hatred
 ```
 
-[Lean 4 · p5selfLove](../../corpus/chapters/Spinoza.lean#L1245)
+[Lean 4 · p5selfLove](../../corpus/chapters/Spinoza.lean#L1277)
 
 ```lean
 theorem p5selfLove (rise fall joy pain affection hatred : Prop)
@@ -3998,7 +4250,9 @@ Benedictus de Spinoza · Ethica · [Vp36, Vp32c, Ip25c and IIp11c](<https://www.
 
 [Proposition schema · Vp36](../ETHICA.md#vp36)
 
-> XXXVI.
+The qualification concerning God insofar as expressed through the human mind is represented by restriction. The model makes explicit how this yields a part of divine self-love.
+
+> PROP. XXXVI. The intellectual love of the mind towards God is that very love of God whereby God loves himself, not in so far as he is infinite, but in so far as he can be explained through the essence of the human mind regarded under the form of eternity; in other words, the intellectual love of the mind towards God is part of the infinite love wherewith God loves himself.
 
 *Conditional inference*
 
@@ -4015,7 +4269,7 @@ whole) ⟶ (∀ d, partOf (throughMind d) d) ⟶ p.third ⟶ human = throughMind
 partOf human whole
 ```
 
-[Lean 4 · p5part](../../corpus/chapters/Spinoza.lean#L1254)
+[Lean 4 · p5part](../../corpus/chapters/Spinoza.lean#L1286)
 
 ```lean
 theorem p5part {X A E D : Type} {m : P1Lang X A E} (p : P5Path m)
@@ -4033,7 +4287,9 @@ Benedictus de Spinoza · Ethica · [Vp36](<https://www.gutenberg.org/files/3800/
 
 [Proposition schema · Vp36](../ETHICA.md#vp36)
 
-> XXXVI.
+Restriction can yield a proper part. An example tests whether identity with a restricted expression alone identifies the human act with the unrestricted whole.
+
+> PROP. XXXVI. The intellectual love of the mind towards God is that very love of God whereby God loves himself, not in so far as he is infinite, but in so far as he can be explained through the essence of the human mind regarded under the form of eternity; in other words, the intellectual love of the mind towards God is part of the infinite love wherewith God loves himself.
 
 *Countermodel*
 
@@ -4046,7 +4302,7 @@ throughMind restriction · partOf participation · h restricted act · g unrestr
 h g, h = throughMind g ∧ partOf h g ∧ h ≠ g
 ```
 
-[Lean 4 · p5wholeGap](../../corpus/chapters/Spinoza.lean#L1264)
+[Lean 4 · p5wholeGap](../../corpus/chapters/Spinoza.lean#L1296)
 
 ```lean
 theorem p5wholeGap :
@@ -4063,7 +4319,9 @@ Benedictus de Spinoza · Ethica · [Vp38, Vp37, Vp29 and Vp23](<https://www.gute
 
 [Proposition schema · Vp38](../ETHICA.md#vp38)
 
-> XXXVIII.
+A larger share of the mind remains untouched by harmful affects. Passing from this comparison to fear of death uses a further ordering premise motivated by the scholium.
+
+> PROP. XXXVIII. In proportion as the mind understands more things by the second and third kind of knowledge, it is less subject to those emotions which are evil, and stands in less fear of death.
 
 *Interpretive model*
 
@@ -4078,7 +4336,7 @@ persists a < persists b) ⟶ (∀ a b, persists a < persists b ⟶ exposed b < e
 exposed b < exposed a ∧ afraid b < afraid a
 ```
 
-[Lean 4 · p5exposure](../../corpus/chapters/Spinoza.lean#L1271)
+[Lean 4 · p5exposure](../../corpus/chapters/Spinoza.lean#L1303)
 
 ```lean
 theorem p5exposure {D : Type} (knows persists exposed afraid : D → Nat)
@@ -4096,7 +4354,9 @@ Benedictus de Spinoza · Ethica · [Vp41, IVp22c, IVp24 and IVp37](<https://www.
 
 [Proposition schema · Vp41](../ETHICA.md#vp41)
 
-> XLI.
+The proof in Part IV had established a practical consequence before the discussion of eternity. This test recovers concern for others’ understanding even when knowledge of eternity is withheld.
+
+> PROP. XLI. Even if we did not know that our mind is eternal, we should still consider as of primary importance piety and religion, and generally all things which, in Part IV., we showed to be attributable to courage and high—mindedness.
 
 *Conditional inference*
 
@@ -4113,7 +4373,7 @@ Uses [SPN-101](#spn-101)
 ⟶ (m.virtue) ⟶ ∀ knowsEternity : Prop, ¬ knowsEternity ⟶ ∀ b, seekUnderstanding b
 ```
 
-[Lean 4 · p5priority](../../corpus/chapters/Spinoza.lean#L1281)
+[Lean 4 · p5priority](../../corpus/chapters/Spinoza.lean#L1313)
 
 ```lean
 theorem p5priority {H : Type} (m : P4Motive) (reason interest : Prop)
@@ -4128,11 +4388,13 @@ theorem p5priority {H : Type} (m : P4Motive) (reason interest : Prop)
 
 **Blessedness as a virtuous activity**
 
-Benedictus de Spinoza · Ethica · [Vp42, Vp36s, Vp32c, IIIp3 and IVd8](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+Benedictus de Spinoza · Ethica · [Vp42, Vp36s, Vp32c, IIIp3 and IVd8](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=Blessedness%20consists%20in%20love%20towards%20God%20%28V.%20xxxvi%20and%20note%29%2C%20which%20love%20springs%20from%20the%20third%20kind%20of%20knowledge%20%28V.%20xxxii.%20Coroll.%29>)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-> XLII.
+Blessedness is identified with intellectual love. The proof checks how that exercise counts as virtue through adequate activity. The converse for every virtuous act is outside its scope.
+
+> Blessedness consists in love towards God (V. xxxvi and note), which love springs from the third kind of knowledge (V. xxxii. Coroll.)
 
 *Conditional inference*
 
@@ -4150,7 +4412,7 @@ Used by [SPN-125](#spn-125)
 ((blessed ↔ p.third) ∧ (blessed ⟶ a.virtue))
 ```
 
-[Lean 4 · p5blessed](../../corpus/chapters/Spinoza.lean#L1291)
+[Lean 4 · p5blessed](../../corpus/chapters/Spinoza.lean#L1324)
 
 ```lean
 theorem p5blessed {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive)
@@ -4163,11 +4425,13 @@ theorem p5blessed {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive
 
 **From blessedness to the power of restraint**
 
-Benedictus de Spinoza · Ethica · [Vp42, Vp3c, Vp32 and Vp38](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+Benedictus de Spinoza · Ethica · [Vp42, Vp3c, Vp32 and Vp38](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=in%20proportion%20as%20the%20mind%20rejoices%20more%20in%20this%20divine%20love%20or%20blessedness%2C%20so%20does%20it%20the%20more%20understand%20%28V.%20xxxii.%29>)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-> XLII.
+Enjoyment of blessedness leads through understanding to a capacity for restraint. The implication from understanding to that capacity is supplied as a premise and examined in the next comparisons.
+
+> in proportion as the mind rejoices more in this divine love or blessedness, so does it the more understand (V. xxxii.)
 
 *Conditional inference*
 
@@ -4186,7 +4450,7 @@ Used by [SPN-128](#spn-128)
 canRestrain) ⟶ blessed ⟶ a.virtue ∧ canRestrain
 ```
 
-[Lean 4 · p5control](../../corpus/chapters/Spinoza.lean#L1299)
+[Lean 4 · p5control](../../corpus/chapters/Spinoza.lean#L1332)
 
 ```lean
 theorem p5control {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive)
@@ -4201,11 +4465,13 @@ theorem p5control {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive
 
 **Why the order of explanation matters**
 
-Benedictus de Spinoza · Ethica · [Vp42, second step of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+Benedictus de Spinoza · Ethica · [Vp42, second step of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=his%20power%20of%20controlling%20his%20lusts%20arises%20from%20this%20blessedness%20itself.>)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-> XLII.
+The demonstration gives a direction of explanation. Its formal asymmetry here depends on transitivity and exclusion of self-grounding.
+
+> his power of controlling his lusts arises from this blessedness itself.
 
 *Interpretive model*
 
@@ -4221,7 +4487,7 @@ z) ⟶ (∀ x, ¬ grounds x x) ⟶ ∀ (joy insight restraint : D), (grounds joy
 (grounds insight restraint) ⟶ grounds joy restraint ∧ ¬ grounds restraint joy
 ```
 
-[Lean 4 · p5direction](../../corpus/chapters/Spinoza.lean#L1309)
+[Lean 4 · p5direction](../../corpus/chapters/Spinoza.lean#L1342)
 
 ```lean
 theorem p5direction {D : Type} (grounds : D → D → Prop)
@@ -4235,11 +4501,13 @@ theorem p5direction {D : Type} (grounds : D → D → Prop)
 
 **Which affect comes under greater control?**
 
-Benedictus de Spinoza · Ethica · [Vp3c in the proof of Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=An%20emotion%20therefore%20becomes%20more%20under%20our%20control%2C%20and%20the%20mind%20is%20less%20passive%20in%20respect%20to%20it>)
+Benedictus de Spinoza · Ethica · [Vp3c in the proof of Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=An%20emotion%20therefore%20becomes%20more%20under%20our%20control%2C%20and%20the%20mind%20is%20less%20passive%20in%20respect%20to%20it%2C%20in%20proportion%20as%20it%20is%20more%20known%20to%20us.>)
 
 [Proposition schema · Vp3](../ETHICA.md#vp3)
 
-> III.
+The corollary to proposition 3 compares our knowledge of the particular affect. To locate the gain, this test imposes the stronger condition that understanding has improved nowhere outside the target class.
+
+> An emotion therefore becomes more under our control, and the mind is less passive in respect to it, in proportion as it is more known to us.
 
 *Interpretive model*
 
@@ -4256,7 +4524,7 @@ target f ∨ know v f ≤ know u f) ⟶ (∃ f, know u f < know v f) ⟶ ∃ f, 
 u f < power v f ∧ suffer v f < suffer u f
 ```
 
-[Lean 4 · p5localPower](../../corpus/chapters/Spinoza.lean#L1323)
+[Lean 4 · p5localPower](../../corpus/chapters/Spinoza.lean#L1356)
 
 ```lean
 theorem p5localPower {S F : Type} (know power suffer : S → F → Nat)
@@ -4272,11 +4540,13 @@ theorem p5localPower {S F : Type} (know power suffer : S → F → Nat)
 
 **Blessedness and a gain in power over a particular appetite**
 
-Benedictus de Spinoza · Ethica · [Vp42, second step of the proof, Vp32 and Vp3c](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+Benedictus de Spinoza · Ethica · [Vp42, second step of the proof, Vp32 and Vp3c](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=so%20much%20the%20more%20power%20has%20it%20over%20the%20emotions%2C%20and%20%28V.%20xxxviii.%29%20so%20much%20the%20less%20is%20it%20subject%20to%20those%20emotions%20which%20are%20evil>)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-> XLII.
+Given that restriction on other gains, the comparison picks out a particular appetite over which power increases. The conclusion concerns capacity in this comparison.
+
+> so much the more power has it over the emotions, and (V. xxxviii.) so much the less is it subject to those emotions which are evil
 
 *Conditional inference*
 
@@ -4295,7 +4565,7 @@ know v f ≤ know u f) ⟶ (p.third ⟶ ∃ f, know u f < know v f) ⟶ blessed 
 f, target f ∧ power u f < power v f ∧ suffer v f < suffer u f
 ```
 
-[Lean 4 · p5measured](../../corpus/chapters/Spinoza.lean#L1336)
+[Lean 4 · p5measured](../../corpus/chapters/Spinoza.lean#L1369)
 
 ```lean
 theorem p5measured {X A E S F : Type} {m : P1Lang X A E} (p : P5Path m)
@@ -4314,11 +4584,13 @@ theorem p5measured {X A E S F : Type} {m : P1Lang X A E} (p : P5Path m)
 
 **A gain in understanding outside the relevant class**
 
-Benedictus de Spinoza · Ethica · [Vp42, Vp3c and Vp38](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+Benedictus de Spinoza · Ethica · [Vp42, Vp3c and Vp38](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=in%20proportion%20as%20the%20mind%20rejoices%20in%20this%20divine%20love%20or%20blessedness%2C%20so%20has%20it%20the%20power%20of%20controlling%20lusts.>)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-> XLII.
+A gain in understanding can occur entirely outside the target class. The example checks which application of the local corollary to proposition 3 would then be unavailable.
+
+> in proportion as the mind rejoices in this divine love or blessedness, so has it the power of controlling lusts.
 
 *Countermodel*
 
@@ -4333,7 +4605,7 @@ f) ∧ (∃ f, know false f < know true f) ∧ (∃ f, target f) ∧ ¬ (∃ f, 
 false f < power true f)
 ```
 
-[Lean 4 · p5scopeGap](../../corpus/chapters/Spinoza.lean#L1349)
+[Lean 4 · p5scopeGap](../../corpus/chapters/Spinoza.lean#L1382)
 
 ```lean
 theorem p5scopeGap :
@@ -4353,7 +4625,9 @@ Benedictus de Spinoza · Ethica · [IVp7, IVp3 and the scope of Vp42](<https://w
 
 [Proposition schema · IVp7](../ETHICA.md#ivp7)
 
-> VII.
+Part IV supplies a necessary condition for checking an affect. The additional assumption of unbounded opposing forces places a limit on each finite level of control.
+
+> PROP. VII. An emotion can only be controlled or destroyed by another emotion contrary thereto, and with more power for controlling emotion.
 
 *Interpretive model*
 
@@ -4369,7 +4643,7 @@ s f ⟶ force f < power s) ⟶ (∀ n, ∃ f, n ≤ force f) ⟶ (∀ s, ∃ f, 
 s, ∀ f, checks s f)
 ```
 
-[Lean 4 · p5finitePower](../../corpus/chapters/Spinoza.lean#L1368)
+[Lean 4 · p5finitePower](../../corpus/chapters/Spinoza.lean#L1401)
 
 ```lean
 theorem p5finitePower {S F : Type} (power : S → Nat) (force : F → Nat)
@@ -4387,7 +4661,9 @@ Benedictus de Spinoza · Ethica · [Vp42 read with IVp7 and IVp15](<https://www.
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-> XLII.
+Each increase in the example brings another successful check. Every affect can be checked at some level, yet a single level need never cover them all.
+
+> PROP. XLII. Blessedness is not the reward of virtue, but virtue itself; neither do we rejoice therein, because we control our lusts, but, contrariwise, because we rejoice therein, we are able to control our lusts.
 
 *Countermodel*
 
@@ -4403,7 +4679,7 @@ Uses [SPN-130](#spn-130)
 ¬ (∃ s, ∀ f, checks s f)
 ```
 
-[Lean 4 · p5exerciseGap](../../corpus/chapters/Spinoza.lean#L1384)
+[Lean 4 · p5exerciseGap](../../corpus/chapters/Spinoza.lean#L1417)
 
 ```lean
 theorem p5exerciseGap :
@@ -4418,9 +4694,11 @@ theorem p5exerciseGap :
 
 **Can public abstention identify self-command?**
 
-Benedictus de Spinoza · Ethica · [III Definitions of the Affects 48, explanation, IIIp56s and Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=XLVIII.%20Lust%20is%20desire%20and%20love%20in%20the%20matter%20of%20sexual%20intercourse.>)
+Benedictus de Spinoza · Ethica · [III Definitions of the Affects 48, explanation, IIIp56s and Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=An%20ambitious%20man%20will%20restrain%20himself%20in%20nothing%2C%20so%20long%20as%20he%20thinks%20his%20indulgences%20are%20secret>)
 
-> XLVIII.
+Spinoza varies whether an ambitious person expects secrecy. Two agents with the same outward abstention can differ when concealment is possible. The model adds a condition connecting self-command to conduct in private.
+
+> An ambitious man will restrain himself in nothing, so long as he thinks his indulgences are secret
 
 *Countermodel*
 
@@ -4434,7 +4712,7 @@ secret = true) ∧ (∀ x, abstains x false = true) ∧ (∃ x, abstains x true 
 (∃ judge : 𝔹 ⟶ Prop, ∀ x, judge (abstains x false) ↔ governs x)
 ```
 
-[Lean 4 · p5abstention](../../corpus/chapters/Spinoza.lean#L1398)
+[Lean 4 · p5abstention](../../corpus/chapters/Spinoza.lean#L1431)
 
 ```lean
 theorem p5abstention :
@@ -4448,11 +4726,13 @@ theorem p5abstention :
 
 **The exercise of a power and the order of explanation**
 
-Benedictus de Spinoza · Ethica · [Vp42, proposition and conclusion of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+Benedictus de Spinoza · Ethica · [Vp42, proposition and conclusion of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=the%20power%20of%20controlling%20lusts.>)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-> XLII.
+The proposition mentions the power to restrain appetites and rejects an explanation invoking completed restraint. The proof connects the exercise to that power before excluding the reversed explanation.
+
+> the power of controlling lusts.
 
 *Conditional inference*
 
@@ -4469,7 +4749,7 @@ z) ⟶ (∀ x, ¬ grounds x x) ⟶ ∀ (joy insight power act : D), (grounds joy
 joy ∧ ¬ grounds act joy
 ```
 
-[Lean 4 · p5priorityOfJoy](../../corpus/chapters/Spinoza.lean#L1413)
+[Lean 4 · p5priorityOfJoy](../../corpus/chapters/Spinoza.lean#L1446)
 
 ```lean
 theorem p5priorityOfJoy {D : Type} (grounds : D → D → Prop)
@@ -4484,11 +4764,13 @@ theorem p5priorityOfJoy {D : Type} (grounds : D → D → Prop)
 
 **Why the act must be related to the power in question**
 
-Benedictus de Spinoza · Ethica · [Vp42, final inference of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
+Benedictus de Spinoza · Ethica · [Vp42, final inference of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=human%20power%20in%20controlling%20the%20emotions%20consists%20solely%20in%20the%20understanding>)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-> XLII.
+Removing the connection between exercise and power permits an earlier act to figure in an explanation of joy. The numerical order tests the role of that premise alone.
+
+> human power in controlling the emotions consists solely in the understanding
 
 *Countermodel*
 
@@ -4505,7 +4787,7 @@ power ∧ grounds joy power ∧ ¬ grounds power joy ∧ grounds act joy ∧ ¬ 
 act
 ```
 
-[Lean 4 · p5actGap](../../corpus/chapters/Spinoza.lean#L1423)
+[Lean 4 · p5actGap](../../corpus/chapters/Spinoza.lean#L1456)
 
 ```lean
 theorem p5actGap :

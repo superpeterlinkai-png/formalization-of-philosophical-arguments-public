@@ -1,10 +1,10 @@
 /-!
 # 两部著作中的中介、承认与制度
 
-《精神现象学》据 GW 9 正文印刷页（本目录 GW09 XML 的 pb/@n）。
-《法哲学原理》据初印本，题名页署 1821，按节号定位，参校 https://grundlinien.de/ 。
-下文的“若”标出解释前提。取商、关系的对称部分、函数更新等是重构手段。
-本文件独立于旧版的夜间书写与权利许可两个有限例，旧版保留其原有读法。
+《精神现象学》用 GW 9 印刷页，《法哲学原理》用题名页署 1821 年的初印本节号。
+复核承认与贫困两段时，以正文和作者附释为限。工作用的 XML 未随库分发。
+正文的论据和模型加入的假设写在各段。关系对称性、恢复条件和算术约束来自模型。
+RevisitHegel.lean 对照了行动者各自所见、当下承认的时点与就业改变消费的情形。
 -/
 
 namespace PhilosophyLean.Spirit
@@ -253,8 +253,8 @@ theorem survives_exchange (r : A → A → Prop) (q : A × A) :
     (r (flip q).1 (flip q).2 ∧ r (flip q).2 (flip q).1) := and_comm
 
 -- 99–102：角色互换未导出内在差异与无限性，尤其未使“对我们”的自我意识成为“对它”的。
-/-! IV A. 109–116。相互承认与单向承认。取一关系中最大的对称部分；
-承认自己也正被承认的反身知识仍须另行说明。 -/
+/-! IV A. GW 9, 109–110。双方各自看见对方做同样的事。Mutual 只记两项行动。
+若每一方要把对方看作也在承认自己，还须知道各方在当时能辨认什么。 -/
 def Mutual (r : A → A → Prop) (a b : A) := r a b ∧ r b a
 
 theorem mutual_maximal {r d : A → A → Prop}
@@ -264,14 +264,14 @@ theorem mutual_maximal {r d : A → A → Prop}
 
 theorem mutual_exchange (r : A → A → Prop) (a b : A) :
     Mutual r a b ↔ Mutual r b a := survives_exchange r (a,b)
-
+-- GW 9, 110、113。主奴关系中分开的角色在这里由 ab 和 ba 给出。证明追问删去顺序会丢掉什么。
 theorem one_sided {r : A → A → Prop} {a b : A} (ab : r a b) (ba : ¬ r b a) :
     ¬ Mutual r a b ∧ ¬ Expresses UnorderedView (fun q : A × A => r q.1 q.2) := by
   refine ⟨fun h => ba h.2, ?_⟩
   apply lost_distinction (a := (a,b)) (b := (b,a)) _ ab ba
   funext x
   exact propext or_comm
-
+-- GW 9, 111–112。acts 限定承认发生的时刻。冒生命之险与实际死亡之间的关系需另作说明。
 theorem death_breaks_recognition {alive : A → Prop} {r : A → A → Prop}
     (acts : ∀ a b, r a b → alive a) {a b : A} (dead : ¬ alive b) :
     ¬ Mutual r a b := fun m => dead (acts b a m.2)
@@ -3966,8 +3966,8 @@ theorem another_is_not_already_recognition {a b : A} (ne : a ≠ b) :
   rintro ⟨h,_⟩
   exact ne h
 
-/-- p. 109.  Recognition is a doubled act: each must do what it requires of the
-other.  The theorem gives the exact conjunction; it does not derive either act. -/
+/-- 见 GW 9, 110。此处把两个方向写在定义里。下式只展开这个记号。
+双方如何各自领会并回应对方的行动，可对照 RevisitHegel.lean。 -/
 theorem recognition_requires_both (recognizes : A → A → Prop) (a b : A) :
     MutualRecognition recognizes a b ↔
       recognizes a b ∧ recognizes b a := Iff.rfl
@@ -5470,15 +5470,15 @@ theorem honour_and_income (earning : A → Nat) (floor : Nat) (group : A → Pro
   exact lost_distinction (a := fun _ => True) (b := fun _ => False) rfl
     (fun j hj => ⟨below j hj,trivial⟩) (fun all => (all i hi).2)
 
--- §245。接 poverty_by_more_output，允许新增消费者，所计为实际
--- 吸收量。旧有过剩不为负，随后不预设仍有过剩。
+-- §245 说消费不足的那些人本身也从事生产。这里先分别给出新增产量和
+-- 新增消费，检验两者相差多少才会增加过剩。二者如何随就业而变仍待给定。
 theorem excess_grows {output demand : Nat} (prior : demand ≤ output)
     (extra absorbed : Nat) :
     output - demand < output + extra - (demand + absorbed) ↔ absorbed < extra := by
   omega
 
--- 允许无偿救济与工作并用。短缺、劳动报酬、新增实物、新增购买均用
--- 一个单位，另设无偿给付不能超过 cap。旧有过剩不得扩大。
+-- §245 论直接供养时还问以自己的活动维持生活所关涉的独立感与荣誉。
+-- Plan 只核算缺口与过剩，另试两法并用。每单位报酬恰增一单位产品是本例的假定。
 def Plan (gap output demand absorbed cap gift earned : Nat) :=
   gift ≤ cap ∧ gap ≤ gift + earned ∧
   output + earned - (demand + absorbed) ≤ output - demand
@@ -5494,8 +5494,8 @@ theorem relief_condition {output demand : Nat} (prior : demand ≤ output)
   · intro room
     exact ⟨gap-absorbed,absorbed,room,by omega⟩
 
--- 既不许无偿给付，又无新增的吸收，正缺口就补不上。
--- 若新增的购买足以吸收新增劳动的产品，则能靠劳动补足。
+-- §245。把新增吸收设为零或缺口本身，只选两个数作检验。前一例不能补足缺口，
+-- 后一例可取报酬等于缺口。其他数值可用 relief_condition 逐一判断。
 theorem work_alone {output demand gap : Nat} (prior : demand ≤ output) (want : 0 < gap) :
     (¬ ∃ gift earned, Plan gap output demand 0 0 gift earned) ∧
       ∃ earned, Plan gap output demand gap 0 0 earned := by

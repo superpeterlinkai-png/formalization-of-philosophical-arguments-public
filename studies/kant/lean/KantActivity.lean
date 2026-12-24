@@ -2,7 +2,7 @@
    第 1 部分沿用 A1–G8 与 Q01–Q21。m 是一个情境，s 为指定主体。
    Γ 中各前提均为参数。P0/A4 的情境范围由使用者明示。
    每个域可有许多个体。范畴与判断机能不再只是两个原子命题。
-   下半部独立给出更基础的共同原则及反模型。 -/
+   下半部检验研究者另拟的保持条件。 -/
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 namespace KantActivity
@@ -61,7 +61,8 @@ structure Model (D : Sorts) where
   independent : D.Subject → Prop
   judgmentFn : D.Subject → D.Content → D.Fn → Prop
   lawful : D.Subject → Prop
-  moralAim : D.Subject → D.End → Prop
+  -- KU AA 5:195–196. A final end prescribed by freedom, to be realized in nature.
+  finalAim : D.Subject → D.End → Prop
   naturalEnd : D.Subject → D.Organism → Prop
   needFit : D.Subject → D.End → Prop
   neededForSynthesis : D.Subject → D.Principle → Prop
@@ -84,6 +85,14 @@ structure Model (D : Sorts) where
   rationalOther : D.Subject → D.Subject → Prop
   realize : D.Subject → D.End → Prop
   reciprocal : D.Subject → D.Organism → Prop
+  empiricalSeries : D.Subject → D.Conditioned → Prop
+  guidingThread : D.Subject → D.Inquiry → Prop
+  -- AA 5:179 distinguishes reflection in general from the inquiry at 5:180, 185.
+  particularLaws : D.Subject → D.Inquiry → Prop
+  -- The inquiry addresses the natural conditions for realizing this end (5:196.1–11).
+  concernsRealization : D.Subject → D.Inquiry → D.End → Prop
+  -- The application to this case can go wrong even if the common conditions hold (5:290–291).
+  correctSubsumption : D.Subject → D.Taste → Prop
   reflect : D.Subject → D.Inquiry → Prop
   resistWrong : D.Subject → D.Action → Prop
   respectEnd : D.Subject → D.Subject → Prop
@@ -104,6 +113,10 @@ structure Model (D : Sorts) where
   wholeDepends : D.Subject → D.Organism → Prop
 
 variable {D : Sorts}
+
+def Model.lawReflection (m : Model D) (s : D.Subject) (l : D.Inquiry) : Prop :=
+  m.reflect s l ∧ m.particularLaws s l
+
 -- “在指定情境中”与“在每个准许情境中”分开。
 def Box {W : Type} (ok : W → Prop) (P : W → Prop) := ∀ w, ok w → P w
 def Dia {W : Type} (ok : W → Prop) (P : W → Prop) := ∃ w, ok w ∧ P w
@@ -120,13 +133,15 @@ def A1 : Prop := ∀ (x : D.Content), m.cognition s x → m.givenObj s x ∧ m.t
 def A2 : Prop := ∀ (x : D.Content), m.oneInt s x → m.apperception s x
 
 -- 理性面对有条件者，要求条件的完整系列。  A307/B364、AA 5:107
-def A3 : Prop := ∀ (b : D.Conditioned), m.conditioned s b → m.seekTotal s b
+def A3 : Prop := ∀ (b : D.Conditioned), (m.conditioned s b ∧ m.empiricalSeries s b) → m.seekTotal s b
 
 -- 直接接受纯粹理性能独立规定意志，略去认识根据。  AA 5:31 推论
 def A4 : Prop := m.purePower s
 
--- 直接接受反思判断力对自然的形式合目的性的预设。  AA 5:181、185–186
-def A5 : Prop := ∀ (l : D.Inquiry), m.reflect s l → m.presuppose s l
+-- AA 5:185.14–22。探究需要线索。放弃秩序的预设，就失去组织经验的线索。
+def A5 : Prop :=
+  (∀ l, m.lawReflection s l → m.guidingThread s l) ∧
+  (∀ l, ¬ m.presuppose s l → ¬ m.guidingThread s l)
 
 -- 对人而言，实在事物的给予须有可能的经验性直观。  B146–148
 def T1 : Prop := ∀ (x : D.Content), m.givenObj s x → m.expObj s x
@@ -173,7 +188,7 @@ def P0 : Prop := m.fact s
 -- 法则意识显明纯粹的立法形式本身能规定意志。  AA 5:30–31、47
 def P1 : Prop := m.fact s → m.purePower s
 
--- 单纯立法形式足以规定意志，实践上就须肯定独立于感性规定根据的自由。  AA 5:28–29
+-- 仅凭立法形式规定意志须独立于感性因果性。P2 包含这一步解释。  AA 5:28–29
 def P2 : Prop := m.purePower s → m.freedom s
 
 -- 自由意志仍是有法则的因果性，其规定不来自他律。  AA 4:446
@@ -195,7 +210,7 @@ def F5 : Prop := m.formAlone s → m.autonomy s
 def P3 : Prop := m.autonomy s → m.universalTest s
 
 -- 每个理性存在者出于同一理性根据把自身表象为目的。  AA 4:428–429 及注
-def H1 : Prop := ∀ (y : D.Subject), m.rationalOther s y → m.sameGround s y
+def H1 : Prop := ∀ (y : D.Subject), (y = s ∨ m.rationalOther s y) → m.sameGround s y
 
 -- 从同一理性根据与普遍立法要求过渡到客观目的。  AA 4:429
 def H2 : Prop := ∀ (y : D.Subject), m.sameGround s y → m.universalTest s → m.objectiveEnd s y
@@ -240,7 +255,7 @@ def G6 : Prop := m.proportion s → m.adequateCause s
 def G7 : Prop := m.adequateCause s → m.godPostulate s
 
 -- 由特殊经验规律寻找较高规律，须把自然当作可系统整理。  AA 5:179–180、185
-def J1 : Prop := ∀ (l : D.Inquiry), m.reflect s l → m.seekOrder s l
+def J1 : Prop := ∀ (l : D.Inquiry), m.lawReflection s l → m.seekOrder s l
 
 -- 这种寻找要求反思时预设特殊规律适于人的认识能力。  AA 5:181、185–186
 def J2 : Prop := ∀ (l : D.Inquiry), m.seekOrder s l → m.presuppose s l
@@ -248,8 +263,8 @@ def J2 : Prop := ∀ (l : D.Inquiry), m.seekOrder s l → m.presuppose s l
 -- 一般认识的可传达性要求认识能力有共同的主观条件。  AA 5:238–239、290 注
 def J3 : Prop := m.communicate s → m.commonPowers s
 
--- 仅以这些共同形式条件为根据的纯鉴赏可要求普遍赞同。  AA 5:290–291
-def J4 : Prop := ∀ (t : D.Taste), m.commonPowers s → m.pureTaste s t → m.claimAssent s t
+-- 在具体判断中确实正确涵摄于共同主观条件之下，才可要求普遍赞同。  AA 5:290–291
+def J4 : Prop := ∀ (t : D.Taste), m.commonPowers s → m.pureTaste s t → m.correctSubsumption s t → m.claimAssent s t
 
 -- 有机组织表现为部分依赖整体且各部分相互生成与维持。  AA 5:373–376
 def J5 : Prop := ∀ (o : D.Organism), m.organized s o → m.wholeDepends s o ∧ m.reciprocal s o
@@ -257,14 +272,14 @@ def J5 : Prop := ∀ (o : D.Organism), m.organized s o → m.wholeDepends s o �
 -- 具有这两种依赖的自然产物须按自然目的来反思。  AA 5:373–376
 def J6 : Prop := ∀ (o : D.Organism), m.wholeDepends s o → m.reciprocal s o → m.naturalEnd s o
 
--- 自由法则所要求的目的应在感性世界中实现。  AA 5:175–176
-def M1 : Prop := ∀ (e : D.End), m.moralAim s e → m.universalTest s → m.realize s e
+-- 自由法则要求终极目的在感性世界中实现。  AA 5:175–176、195–196
+def M1 : Prop := ∀ (e : D.End), m.finalAim s e → m.universalTest s → m.realize s e
 
--- 因而必须能够把自然想成容许这些目的实现。  AA 5:176、195–196
+-- 因而必须能够把自然想成容许这一目的实现。  AA 5:176、195–196
 def M2 : Prop := ∀ (e : D.End), m.realize s e → m.needFit s e
 
--- 合目的性提供使两种思维方式得以过渡的中介概念。  AA 5:196–197
-def M3 : Prop := ∀ (e : D.End) (l : D.Inquiry), m.needFit s e → m.presuppose s l → m.transition s l e
+-- 就终极目的在自然中实现的条件而言，合目的性提供过渡的中介概念。  AA 5:196–197
+def M3 : Prop := ∀ (e : D.End) (l : D.Inquiry), m.concernsRealization s l e → m.needFit s e → m.presuppose s l → m.transition s l e
 
 -- 人类的时空直观被解释为我们感性特有的形式。  A26–28/B42–44、A32–36/B49–53
 def I1 : Prop := ∀ (z : D.Form), m.humanST s z → m.onlyOurForm s z
@@ -306,7 +321,7 @@ def Q03 : Prop := ∀ (x : D.Content), m.expObj s x → (∃ c, m.category s x c
 def Q04 : Prop := ∀ (x : D.Content), m.change s x → m.causal s x
 
 -- 对显象之条件的持续追问  
-def Q05 : Prop := ∀ (b : D.Conditioned), m.conditioned s b → m.continueSearch s b
+def Q05 : Prop := ∀ (b : D.Conditioned), (m.conditioned s b ∧ m.empiricalSeries s b) → m.continueSearch s b
 
 -- 实践上肯定自由  
 def Q06 : Prop := m.freedom s
@@ -314,8 +329,8 @@ def Q06 : Prop := m.freedom s
 -- 自律与普遍立法检验  
 def Q07 : Prop := m.autonomy s ∧ m.universalTest s
 
--- 人性公式中的不得仅当手段  
-def Q08 : Prop := ∀ (y : D.Subject), m.rationalOther s y → m.respectEnd s y
+-- 对自己和他人都须同时作为目的来对待  
+def Q08 : Prop := ∀ (y : D.Subject), (y = s ∨ m.rationalOther s y) → m.respectEnd s y
 
 -- 对不法妨碍的适当反制合乎法权  
 def Q09 : Prop := ∀ (a : D.Action), m.resistWrong s a → m.rightful s a
@@ -329,17 +344,17 @@ def Q11 : Prop := m.finiteEnds s → m.promote s
 -- 不朽与上帝的两项实践悬设  
 def Q12 : Prop := m.finiteEnds s → m.immortality s ∧ m.godPostulate s
 
--- 反思判断力预设自然的形式合目的性  
-def Q13 : Prop := ∀ (l : D.Inquiry), m.reflect s l → m.presuppose s l
+-- 考察自然的特殊经验规律时，反思判断力预设其形式合目的性  
+def Q13 : Prop := ∀ (l : D.Inquiry), m.lawReflection s l → m.presuppose s l
 
 -- 纯鉴赏要求普遍赞同的资格  
-def Q14 : Prop := ∀ (t : D.Taste), m.pureTaste s t → m.communicate s → m.claimAssent s t
+def Q14 : Prop := ∀ (t : D.Taste), m.pureTaste s t → m.correctSubsumption s t → m.communicate s → m.claimAssent s t
 
 -- 自然目的的反思性判断  
 def Q15 : Prop := ∀ (o : D.Organism), m.organized s o → m.naturalEnd s o
 
 -- 自然与自由之间的思维过渡  
-def Q16 : Prop := ∀ (l : D.Inquiry) (e : D.End), m.reflect s l → m.moralAim s e → m.transition s l e
+def Q16 : Prop := ∀ (l : D.Inquiry) (e : D.End), m.lawReflection s l → m.finalAim s e → m.concernsRealization s l e → m.transition s l e
 
 -- 先验唯心论的限界读法  
 def Q17 : Prop := ∀ (z : D.Form), m.humanST s z → m.noTransfer s z
@@ -838,16 +853,16 @@ theorem proveQ13_2
     (hA5 : A5 m s)
     : Q13 m s := by
   intro l preflect
-  have ppresuppose := hA5 l preflect
-  exact ppresuppose
+  have guide := hA5.1 l preflect
+  exact Classical.byContradiction fun no => hA5.2 l no guide
 
 theorem proveQ14
     (hJ3 : J3 m s)
     (hJ4 : J4 m s)
     : Q14 m s := by
-  intro t ppureTaste pcommunicate
+  intro t ppureTaste correct pcommunicate
   have pcommonPowers := hJ3 pcommunicate
-  have pclaimAssent := hJ4 t pcommonPowers ppureTaste
+  have pclaimAssent := hJ4 t pcommonPowers ppureTaste correct
   exact pclaimAssent
 
 theorem proveQ15
@@ -872,7 +887,7 @@ theorem proveQ16
     (hM2 : M2 m s)
     (hM3 : M3 m s)
     : Q16 m s := by
-  intro l e preflect pmoralAim
+  intro l e preflect pfinalAim rel
   have pfact := hP0
   have ppurePower := hP1 pfact
   have pfreedom := hP2 ppurePower
@@ -881,9 +896,9 @@ theorem proveQ16
   have puniversalTest := hP3 pautonomy
   have pseekOrder := hJ1 l preflect
   have ppresuppose := hJ2 l pseekOrder
-  have prealize := hM1 e pmoralAim puniversalTest
+  have prealize := hM1 e pfinalAim puniversalTest
   have pneedFit := hM2 e prealize
-  have ptransition := hM3 e l pneedFit ppresuppose
+  have ptransition := hM3 e l rel pneedFit ppresuppose
   exact ptransition
 
 theorem proveQ16_2
@@ -898,17 +913,17 @@ theorem proveQ16_2
     (hM2 : M2 m s)
     (hM3 : M3 m s)
     : Q16 m s := by
-  intro l e preflect pmoralAim
-  have ppresuppose := hA5 l preflect
+  intro l e preflect pfinalAim rel
+  have ppresuppose := proveQ13_2 m s hA5 l preflect
   have pfact := hP0
   have ppurePower := hP1 pfact
   have pfreedom := hP2 ppurePower
   obtain ⟨plawful, pindependent⟩ := hF1 pfreedom
   have pautonomy := hF2 plawful pindependent
   have puniversalTest := hP3 pautonomy
-  have prealize := hM1 e pmoralAim puniversalTest
+  have prealize := hM1 e pfinalAim puniversalTest
   have pneedFit := hM2 e prealize
-  have ptransition := hM3 e l pneedFit ppresuppose
+  have ptransition := hM3 e l rel pneedFit ppresuppose
   exact ptransition
 
 theorem proveQ16_3
@@ -925,7 +940,7 @@ theorem proveQ16_3
     (hM2 : M2 m s)
     (hM3 : M3 m s)
     : Q16 m s := by
-  intro l e preflect pmoralAim
+  intro l e preflect pfinalAim rel
   have pfact := hP0
   have ppurePower := hP1 pfact
   have pfreedom := hP2 ppurePower
@@ -935,9 +950,9 @@ theorem proveQ16_3
   have puniversalTest := hP3 pautonomy
   have pseekOrder := hJ1 l preflect
   have ppresuppose := hJ2 l pseekOrder
-  have prealize := hM1 e pmoralAim puniversalTest
+  have prealize := hM1 e pfinalAim puniversalTest
   have pneedFit := hM2 e prealize
-  have ptransition := hM3 e l pneedFit ppresuppose
+  have ptransition := hM3 e l rel pneedFit ppresuppose
   exact ptransition
 
 theorem proveQ16_4
@@ -953,8 +968,8 @@ theorem proveQ16_4
     (hM2 : M2 m s)
     (hM3 : M3 m s)
     : Q16 m s := by
-  intro l e preflect pmoralAim
-  have ppresuppose := hA5 l preflect
+  intro l e preflect pfinalAim rel
+  have ppresuppose := proveQ13_2 m s hA5 l preflect
   have pfact := hP0
   have ppurePower := hP1 pfact
   have pfreedom := hP2 ppurePower
@@ -962,9 +977,9 @@ theorem proveQ16_4
   have pformAlone := hF4 pnoMatter pdeterminable
   have pautonomy := hF5 pformAlone
   have puniversalTest := hP3 pautonomy
-  have prealize := hM1 e pmoralAim puniversalTest
+  have prealize := hM1 e pfinalAim puniversalTest
   have pneedFit := hM2 e prealize
-  have ptransition := hM3 e l pneedFit ppresuppose
+  have ptransition := hM3 e l rel pneedFit ppresuppose
   exact ptransition
 
 theorem proveQ16_5
@@ -979,7 +994,7 @@ theorem proveQ16_5
     (hM2 : M2 m s)
     (hM3 : M3 m s)
     : Q16 m s := by
-  intro l e preflect pmoralAim
+  intro l e preflect pfinalAim rel
   have ppurePower := hA4
   have pfreedom := hP2 ppurePower
   obtain ⟨plawful, pindependent⟩ := hF1 pfreedom
@@ -987,9 +1002,9 @@ theorem proveQ16_5
   have puniversalTest := hP3 pautonomy
   have pseekOrder := hJ1 l preflect
   have ppresuppose := hJ2 l pseekOrder
-  have prealize := hM1 e pmoralAim puniversalTest
+  have prealize := hM1 e pfinalAim puniversalTest
   have pneedFit := hM2 e prealize
-  have ptransition := hM3 e l pneedFit ppresuppose
+  have ptransition := hM3 e l rel pneedFit ppresuppose
   exact ptransition
 
 theorem proveQ16_6
@@ -1003,16 +1018,16 @@ theorem proveQ16_6
     (hM2 : M2 m s)
     (hM3 : M3 m s)
     : Q16 m s := by
-  intro l e preflect pmoralAim
+  intro l e preflect pfinalAim rel
   have ppurePower := hA4
-  have ppresuppose := hA5 l preflect
+  have ppresuppose := proveQ13_2 m s hA5 l preflect
   have pfreedom := hP2 ppurePower
   obtain ⟨plawful, pindependent⟩ := hF1 pfreedom
   have pautonomy := hF2 plawful pindependent
   have puniversalTest := hP3 pautonomy
-  have prealize := hM1 e pmoralAim puniversalTest
+  have prealize := hM1 e pfinalAim puniversalTest
   have pneedFit := hM2 e prealize
-  have ptransition := hM3 e l pneedFit ppresuppose
+  have ptransition := hM3 e l rel pneedFit ppresuppose
   exact ptransition
 
 theorem proveQ16_7
@@ -1028,7 +1043,7 @@ theorem proveQ16_7
     (hM2 : M2 m s)
     (hM3 : M3 m s)
     : Q16 m s := by
-  intro l e preflect pmoralAim
+  intro l e preflect pfinalAim rel
   have ppurePower := hA4
   have pfreedom := hP2 ppurePower
   obtain ⟨pnoMatter, pdeterminable⟩ := hF3 pfreedom
@@ -1037,9 +1052,9 @@ theorem proveQ16_7
   have puniversalTest := hP3 pautonomy
   have pseekOrder := hJ1 l preflect
   have ppresuppose := hJ2 l pseekOrder
-  have prealize := hM1 e pmoralAim puniversalTest
+  have prealize := hM1 e pfinalAim puniversalTest
   have pneedFit := hM2 e prealize
-  have ptransition := hM3 e l pneedFit ppresuppose
+  have ptransition := hM3 e l rel pneedFit ppresuppose
   exact ptransition
 
 theorem proveQ16_8
@@ -1054,17 +1069,17 @@ theorem proveQ16_8
     (hM2 : M2 m s)
     (hM3 : M3 m s)
     : Q16 m s := by
-  intro l e preflect pmoralAim
+  intro l e preflect pfinalAim rel
   have ppurePower := hA4
-  have ppresuppose := hA5 l preflect
+  have ppresuppose := proveQ13_2 m s hA5 l preflect
   have pfreedom := hP2 ppurePower
   obtain ⟨pnoMatter, pdeterminable⟩ := hF3 pfreedom
   have pformAlone := hF4 pnoMatter pdeterminable
   have pautonomy := hF5 pformAlone
   have puniversalTest := hP3 pautonomy
-  have prealize := hM1 e pmoralAim puniversalTest
+  have prealize := hM1 e pfinalAim puniversalTest
   have pneedFit := hM2 e prealize
-  have ptransition := hM3 e l pneedFit ppresuppose
+  have ptransition := hM3 e l rel pneedFit ppresuppose
   exact ptransition
 
 theorem proveQ17
@@ -1728,8 +1743,8 @@ theorem newQ07 (tests : List I) (material alien form : G → Prop)
 theorem newQ13 (start check : I) (possible : D.Inquiry → G → Prop)
     (useAt : D.Inquiry → G → I → Prop)
     (borrow dictate own search : G → Prop)
-    (seed : ∀ l, m.reflect s l → ∃ g, possible l g)
-    (step : ∀ l, m.reflect s l → Extend (possible l) (useAt l))
+    (seed : ∀ l, m.lawReflection s l → ∃ g, possible l g)
+    (step : ∀ l, m.lawReflection s l → Extend (possible l) (useAt l))
     (notYet : ∀ l g, possible l g → borrow g → ¬ useAt l g start)
     (answerable : ∀ l g, possible l g → dictate g → ¬ useAt l g check)
     (source : ∀ l g, possible l g → borrow g ∨ own g)
@@ -1745,7 +1760,7 @@ theorem newQ13 (start check : I) (possible : D.Inquiry → G → Prop)
 -- Q03、Q07、Q13 各有其功能。Q16 可以绕过 Q03，却不能只凭另两项消去 M3。
 theorem passVia (q7 : Q07 m s) (q13 : Q13 m s)
     (m1 : M1 m s) (m2 : M2 m s) (m3 : M3 m s) : Q16 m s :=
-  fun l e r a => m3 e l (m2 e (m1 e a q7.2)) (q13 l r)
+  fun l e r a rel => m3 e l rel (m2 e (m1 e a q7.2)) (q13 l r)
 
 -- 同一初始资料容许两个互不相容的具体答案。策略先于答案，不保证有预定答案。
 theorem priorNotRecipe {W O A : Type} (seen : W → O) (law : W → A)

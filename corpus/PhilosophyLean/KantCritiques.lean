@@ -1,9 +1,9 @@
 /-!
 # 康德三部批判的论证重建
 
-底本见 sources/Kant。A 依 1781 年版页码，B 的 §、篇名及行号依本项目
-KrV-B-1787.txt（Gutenberg #6343，自文件首行计）。KpV、KU 的数字是
-1788、1790 年初版书页，不是学院版页码。每一节在使用条件处注明解释。
+原底稿使用 sources/Kant 的版本。A 依 1781 年版页码，B 的节名及旧行号依
+KrV-B-1787.txt（Gutenberg #6343）。KpV、KU 原页码指 1788、1790 年初版。
+标作 AA 的数字改指学院版卷页。可核对的原段和新增证明见 corpus/KANT.md。
 下列模型重建原文中若干相互依赖的论证。符号和反模型属于重建者。
 结构字段记录待辩护的文本前提，不能把构造一个条件证明当作消除了这些前提。
 -/
@@ -723,7 +723,7 @@ theorem cosmologicalConversion {X : Type} {necessary realissimum : X → Prop}
   intro x hx
   exact (unique a x (identify a h) hx) ▸ h
 
-/-- A626–627。仅有对成形工序的支配，未涵盖对材料的创造。 -/
+/-- A626–627。unmade 已给出一项未造的材料。原文质疑从安排推到创造的根据，见 RevisitKant.sameOrder。 -/
 theorem architectLimit {X : Type} (formed made : X → Prop) (material : X)
     (unmade : ¬ made material) (design : ∃ x, formed x) :
     (∃ x, formed x) ∧ ¬ (∀ x, made x) :=
@@ -784,8 +784,8 @@ namespace KpV
 
 /- 1788 年初版第 5 页注与第 29–32 页。自由是道德律的存在根据，
 道德律是我们认识自由的根据。刻意分开立法条件与我们承认该条件的理由。
-第 35–49 页 §§1–4。固定一个行动处境，A 是理性者，I 仅变化
-好恶等主观条件，不改变义务所系的事实。valid 记效力，非实际服从。 -/
+§§1–4。AA V 21–22 追问对象引起的欲求何以先作采纳原则的条件。此处只比较效力。
+A 为主体，I 为变化的主观条件。Material 恰等于某处无效，见 RevisitKant.materialRange。 -/
 variable {A I W : Type}
 
 def Universal (valid : A → I → Prop) := ∀ a i, valid a i
@@ -799,8 +799,8 @@ theorem materialCannotLegislate {valid : A → I → Prop} (m : Material valid) 
   obtain ⟨_,needs,a,i,no⟩ := m
   exact fun law => no (needs a i (law a i))
 
-/- 该推理用到了可无此欲求的条件。若结论仅从欲求事实的普遍性
-引出，下面的两个效力函数在实际条件上相同，在条件变化后却分离。 -/
+/- AA V 26.7–23 甚至让对象与手段完全一致，仍追问先天根据。下例的
+欲求直接取 w，变化后的效力差异已由构造给定。另见 RevisitKant.agreementAndGround。 -/
 theorem actualAgreement (a : A) :
     ∃ v w : A → Bool → Prop, (∀ x, v x true ↔ w x true) ∧
       Universal v ∧ Material w ∧ ¬ Universal w := by
@@ -809,9 +809,9 @@ theorem actualAgreement (a : A) :
   exact ⟨fun _ _ => True,w,fun _ => ⟨fun _ => rfl,fun _ => True.intro⟩,
     fun _ _ => True.intro,mat,materialCannotLegislate mat⟩
 
-/- §4 注第 49 页，无凭据寄存物。规则普遍化要求在同一制度下有可实行
-的寄存和普遍可否认的许可。publicity 是额外的行为预期，专门限定于
-这一类寄存。康德说寄存会消失，原文没有细分匿名、保险等制度。 -/
+/- §4 注，AA V 27.23–32。物主已死且未留凭据。康德问允许人人否认
+无人能举证的寄存，寄存本身还能否成立。publicity 加入许可即破坏返还预期，
+reliance 加入寄存依赖这种预期。二者合用才有 selfDefeat 的结论。 -/
 structure Deposit (A : Type) where
   entrusts : A → A → Prop
   expectsReturn : A → A → Prop
@@ -835,9 +835,9 @@ theorem permissionAlone (a : A) :
   have v : Viable d := ⟨a,a,True.intro⟩
   exact ⟨d,all,v,fun p => selfDefeat d p all v⟩
 
-/- §§5–8，第 51–59 页。把充分决定意志的理由分为质料或立法形式。
-以下只证明在这个穷尽二分下，排除质料后只剩形式。把对质料理由的独立
-解释为超验自由还需 §5 所说的感性因果论。 -/
+/- AA V 27.7–19、29.14–22。康德明说撇去质料作为决定根据后，法则只余立法形式。
+把这一步写成 Ground 的两个构造子，再由 determinate 要求确有根据，才得到 reciprocal。
+AA V 33.12–18 另说理性的自我立法。这里的 Independent 只排除质料决定。 -/
 inductive Ground where
   | matter | form
 
@@ -859,9 +859,9 @@ theorem reciprocal {d : Ground → Prop} (determinate : ∃ g, d g) :
     | matter => exact ⟨fun h => False.elim (free h),fun e => Ground.noConfusion e⟩
     | form => exact ⟨fun _ => rfl,fun _ => f⟩
 
-/- §7 的 Factum（第 54–56 页）在证明中是 conscious 输入。
-第 72–87 页的演绎方向由法则到自由。第 159–175 页再用第一批判中
-经验与理知两种考察的区分。正面说明理知因果如何作用仍欠缺。 -/
+/- conscious 直接给出全部效力。byDesire 将质料决定连到一项无效情形。
+autonomy 由此排除质料，再用上述分类。§7 的法则意识如何成为理性的事实，
+以及理知因果如何作用，都未由这一证明说明。 -/
 structure Legislation (A I : Type) where
   valid : A → I → Prop
   determines : Ground → Prop
@@ -1054,10 +1054,10 @@ namespace KU
 
 variable {X A C W : Type}
 
-/- 导论 IV–V（XXIII–XXVII）、VII–IX（XL–LVI）。
-规定判断从给定的一般者下行，反思判断从特殊者寻求共同原则。
-以多个经验法则为 X，高阶原则为 C。每条都能归类不等于找到统一的
-上位原则。反思的准则只指示寻找的目标，不保证某次寻找成功。 -/
+/- 导论 IV，AA V 179–180。在只有特殊者时寻求一般者。统一原则要为经验
+法则的系统从属奠基，从别处取得现成规则又会改变判断的任务。反思须依自然。
+Systematic 只取一个较高原则涵盖所给法则。下例令覆盖关系为相等，检验
+各有归属能否推出共同归属。原则何以由判断力给自己，仍须回到原段。 -/
 def Systematic (covers : C → X → Prop) (laws : X → Prop) :=
   ∃ c, ∀ x, laws x → covers c x
 
@@ -1086,9 +1086,9 @@ def Pure (t : Taste A X C) (a : A) (x : X) :=
   t.actual a x true ∧ Disinterested t a x ∧ ¬ t.concept a x ∧
     ¬ t.aim a x ∧ ¬ t.charm a x
 
-/- §§6–9。从利害无涉到普遍要求所需的桥梁。即使两人都不随利害而
-改变，并且共享判断能力的条件，实际的快感也可能分歧。模型让第二人
-的实际反应偏离共有条件的规范性判断。 -/
+/- §§6–9。Disinterested 只比利害变换前后的快感，理由可能随之改变，见 Liking.palace。
+OughtAssent 把协调解释成应予赞同。下例明定人人协调，第二人却无实际快感。
+从协调到要求赞同的正当性仍要交代，见 §§37–38，AA V 289–291。 -/
 def Common (t : Taste A X C) := ∀ a b, t.conditions a = t.conditions b
 
 def OughtAssent (t : Taste A X C) (a : A) (x : X) :=
@@ -1108,8 +1108,8 @@ theorem disinterestAndDissent :
     ⟨rfl,Iff.rfl,fun h => h,fun h => h,fun h => h⟩,
     Iff.rfl,fun _ => True.intro,Bool.noConfusion⟩
 
-/- §§9–17，形式合目的性。把候选的判断根据分作感官刺激、目的、
-规定概念及自由游戏。四分穷尽、正确归摄都须另作说明。 -/
+/- Accounted 中的四项由重建者列出。Pure 排除了前三项且保证实际快感。
+在这个条件下，correct 与结论等价，见 RevisitKant.applicationUnderPurity。 -/
 def Accounted (t : Taste A X C) (a : A) (x : X) :=
   t.charm a x ∨ t.aim a x ∨ t.concept a x ∨ t.harmony (t.conditions a) x
 
@@ -1157,9 +1157,9 @@ theorem powerWithoutFear :
   exact ⟨⟨True,True,False,True⟩,⟨True,True,False,False⟩,
     ⟨True.intro,True.intro,fun h => h,True.intro⟩,rfl,rfl,rfl,fun h => h.2.2.2⟩
 
-/- §§30–40，尤其第 148–150 页。康德列出的两项许可是共同的主观
-条件和将这一对象正确归摄于它们。第二项在模型中要求候选根据涵盖
-实际情形。只证明这一判断可要求赞同。 -/
+/- §38，AA V 290 正文及注。康德要求共有主观条件，并须正确归摄这件对象。
+本式以条件相等表示共有，以 correct 输入评判者本人的协调。可检查的是
+在此解释下如何把协调推广至他人。康德还须说明何以有权要求赞同。 -/
 theorem deduction {t : Taste A X C} {a : A} {x : X} (same : Common t)
     (pure : Pure t a x) (correct : t.actual a x false → Accounted t a x) :
     Exemplary t x ∧ ¬ t.concept a x :=
@@ -1174,9 +1174,9 @@ theorem subsequentInterest {t : Taste A X C} {a : A} {x : X}
     Exemplary t x ∧ later a x ∧ Disinterested t a x :=
   ⟨(deduction same pure correct).1,interest,pure.2.1⟩
 
-/- §§43–50，第 179、185–186、200–201 页。作品需要制作规则，
-规定概念给不出美的充分制作规则。取可按指令传授和天赋给出两种来源。
-作品作为艺术品仍有目的概念。鉴赏对形式的约束另由 ordered 表示。 -/
+/- §§46–48，AA V 307、309–311。recipe 指足以按概念判定产品之美的制作程序。
+rule 预设排除这种程序后可归于禀赋。§47 明说美的艺术也需要能按规则
+学习的工艺。ordered 表示鉴赏对形式的约束。参见 RevisitKant.trainedWork。 -/
 structure Art (X : Type) where
   fine : X → Prop
   recipe : X → Prop
@@ -1311,10 +1311,10 @@ theorem continuedMechanism :
   have result := reflectiveMaxims q reciprocalOrganization
   exact ⟨q,q.mechanism,result.2.1,result.2.2,watchIsNotOrganized.2.2.2⟩
 
-/- §§82–84，第 375、387、393–394 页。以条件关系区分自然的最后目的
-（人的文化）与不再为他物而存在的终极目的。自然链中每一点若仍附条件，
-则不能在链中直接找到终极目的。第 394 页仅道德主体有无条件立法
-能力，是另外一项论断。 -/
+/- §§83–84，AA V 431、434–436。文化培养设定目的的能力。康德就同一人
+考察自然条件与无条件立法。这里的 x 只取目的的某个方面，requires 指须以
+另一目的为条件。alternatives 是重建加的覆盖假设，排除自然条件后才得 moral。
+关于无条件立法者的辨认另见 RevisitKant.legislatorOfAnEnd。 -/
 def FinalEnd (requires : X → X → Prop) (x : X) := ¬ ∃ y, requires x y
 
 theorem endBeyondNature {natural moral : X → Prop} {requires : X → X → Prop}
@@ -2796,9 +2796,9 @@ theorem craftLimit :
   rw [← same]
   exact (all x).mp yes
 
-/- §46 第 179–180 页。将产生作品的规则来源限定为可授技法
-   和自然禀赋。只有另加“凡决定作品之美的技法都给出判美准则”
-   才能对这一类规则排除前者。 -/
+/- §§46–47，AA V 307、309–310。taught 限于可教的充分制作程序。transfer
+把这种程序连到判美准则。split 另加来源穷尽。训练所得的工艺在同一作品
+中仍可与禀赋协作。若把 taught 扩及一切可学步骤，便误读了 §47。 -/
 theorem sourceOfRule {R : Type} (constitutes taught natural test : R → Prop)
     (needed : ∃ r, constitutes r)
     (split : ∀ r, constitutes r → taught r ∨ natural r)
@@ -3139,9 +3139,9 @@ theorem effectDoesNotSupplySoleGround :
   intro eqv
   exact Bool.noConfusion ((eqv false).mp True.intro)
 
-/- 第 68–71 页。第 69 页原印表将质料根据先分主观/客观，再分外在/
-内在，并在四格中列六个历史标签。TEI 的该页只有空表格，以下枚举按
-原印表通行读法保存名称；名称与学说归属不是由后续定理证明的。 -/
+/- AA V 39.5–13、40 表、41.28–38。康德主张已经穷尽其余质料根据。
+表中先分主观与客观，再分外在与内在。下列六个名称按学院版第 40 页原表。
+历史学说是否如此归属仍须核对各家著作。 -/
 inductive Standpoint where
   | subjective | objective
   deriving DecidableEq
@@ -3168,8 +3168,8 @@ def location : NamedMaterialGround → Location
   | .education | .civilConstitution | .divineWill => .external
   | .physicalFeeling | .moralFeeling | .perfection => .internal
 
-/- 二分轴确实覆盖四个格位；这个有限事实本身不证明历史上列出的名字
-穷尽一切学说，也不证明每个学说都是质料原则。 -/
+/- 四格各有至少一个名称。RevisitKant.populatedCells 在任一格保留一个未列项，
+原表的四格依然都有代表。要支持原文的穷尽主张，还须论证同格内如何归类。 -/
 theorem eachCellRepresented (s : Standpoint) (l : Location) :
     ∃ g, standpoint g = s ∧ location g = l := by
   cases s with
@@ -3183,8 +3183,8 @@ theorem eachCellRepresented (s : Standpoint) (l : Location) :
       | internal => exact ⟨.perfection,rfl,rfl⟩
 
 /- 第 70–71 页把完善和上帝意志也纳入质料原则，理由是它们要先取得
-目的；随后调用前文「质料原则不能普遍立法」完成排除。materialByEnd
-承担逐项归类，不能由表格位置自动获得。 -/
+目的。materialByEnd 已为每一类要求一个效力失败的见证，见 RevisitKant.materialRange。
+逐项判定何者以对象为决定根据需要表格之外的说明。 -/
 theorem namedMaterialGroundsCannotLegislate
     (valid : NamedMaterialGround → A → I → Prop)
     (materialByEnd : ∀ g, Material (valid g)) :
@@ -6252,11 +6252,11 @@ namespace PhilosophyLean.KantCritiques.KpV.Author
 open Dialectic Connection Primacy
 variable {A I X S D W : Type}
 
-/- 第 223–226、252、261–262 页。把第 225 页的方向同第 207 页分开。
-按人的解释能力，配称若有可理解的充分根据，要么同一自然资料
-足以决定所得，要么有按法则表象行动的理知作者。这个穷尽假设只
-在 admissible 内使用。模型不宣称对一切理论上未排除的解释成立。
-实际配得与所得用同一空间表示，每一 x 可含人的意向及处境。 -/
+/- AA V 124–126。康德追问按意向配给幸福的根据，继而谈依照法则表象
+行动的知性与意志。这里另添 alternatives，限定在许可域内用资料决定配给，
+或诉诸作者。在 pair 成立且许可域内都精确配称时，这项前提与要求作者等价。
+见 RevisitKant.alternativesOnFittingCases。排除给定资料的充分性仍不足以
+决定配称的来源。due 与 grant 使用相同的份额类型，x 表示配给所针对的情形。 -/
 structure Account (p : Project W) (o : Order W) (X S D : Type) where
   data : X → S
   due : X → D
@@ -7100,9 +7100,9 @@ namespace PhilosophyLean.KantCritiques.KU.SelfJudgment
 
 variable {A C X W F P : Type}
 
-/- §§32–33，第 135–139 页。迁就听众的表示与亲自改判，最后可以
-   给出同一表态。把两者安排在一次练习的前后，分开私下判断和公开
-   表态，未说练习必然改变结论。 -/
+/- §32，AA V 282–283。青年诗人为求赞许可以随众表态，练习之后亲自改判。
+前人还可以示范如何着手。这里把先后情形排在一起，检查公开表态能否
+辨别内心的判断。研习范例的作用另见 RevisitKant.studyAndReconsider。 -/
 theorem youngPoet :
     ∃ (own report audience : Nat → Bool),
       (own 0 = own 1 ∧ report 0 ≠ report 1) ∧
@@ -7116,10 +7116,10 @@ theorem youngPoet :
     ⟨by decide,rfl⟩,?_⟩
   exact KrV.separates (u := 1) (v := 2) ⟨rfl,rfl⟩ rfl Bool.noConfusion
 
-/- §§33–35。就一个判断者而言，无论再多见证者发言相同，若
-   赞同根据不由这批报告决定，外在报告就不能唯一确定其判断。
-   借用前文的实际分歧，以是否真正喜欢为待检项，不把报告视为
-   经验中全无价值的材料。 -/
+/- §33，AA V 284。异议可以使人重审。即使批评家援引规则，能否迫使人
+赞同仍是另一问题。hundredVoices 固定所有赞誉，沿用两个人快感不同的例子。
+它只排除从相同报告读出不同人的实际快感。§34，AA V 286 还要求批评家
+通过实例说明认识能力如何配合。 -/
 theorem hundredVoices (n : Nat) :
     ∃ (t : Taste Bool Unit Unit) (praise : Bool → Fin n → Prop),
       Common t ∧ Exemplary t () ∧ (∀ a i, praise a i) ∧
@@ -9870,8 +9870,8 @@ theorem oneSystem {X : Type} (r : X → X → Prop) (rev : ∀ x y, r x y → r 
         fun ⟨n,p⟩ => ⟨n+1,.more p (rev a b e)⟩⟩) x y
     exact h.mp ⟨0,.beginAt⟩
 
-/- A852–856。仅列当下流行的道路并不穷尽可能的方法。
-   以方法是否归于旧路、能否成立、是否批判三谓词分开检验。 -/
+/- A852–856。康德分述当时的方法，最后说唯批判之路尚开。leftOpen 的定义
+未用 tried。旧路全闭且批判有一路可通都是输入，onlyCritical 只检查覆盖条件。 -/
 def leftOpen {X : Type} (_tried available critical : X → Prop) :=
   ∃ x, available x ∧ critical x ∧ ∀ y, available y → critical y
 
@@ -10420,8 +10420,8 @@ theorem reversal {X : Type} (requires : X → X → Prop)
     ¬ FinalEnd requires x ∧ ¬ FinalEnd requires y :=
   ⟨fun h => h ⟨y,xy⟩,fun h => h ⟨x,yx⟩⟩
 
-/- 文化给出一般能力。即使每个目的都有合用手段，谁选何种目的
-   也不由此得到决定。用相同可行性关系，比较两种选择。 -/
+/- §83，AA V 431–432。文化使人能自定目的。技能只是其中一项条件。此例
+给出同一手段表，选择随主体而变。prepareOnly 又采用 endBeyondNature 的分类。 -/
 theorem skillAndChoice :
     ∃ (means : Bool → Bool → Prop) (select : Bool → Bool) (worthy : Bool → Prop),
       (∀ e, ∃ m, means m e) ∧ (∀ s, ∃ m, means m (select s)) ∧

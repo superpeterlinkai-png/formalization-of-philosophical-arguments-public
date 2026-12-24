@@ -259,17 +259,18 @@ theorem naturalEnd (j5 : J5 m s) (j6 : J6 m s) : Q15 m s :=
 -- AA 5:196. All three predicates apply to the same substrate z.base l.
 -- Passage.limit supplies the theoretical restriction separately.
 theorem sameSubstrate (q07 : Q07 m s) (q13 : Q13 m s) (b : Passage m s z)
-    (l : D.Inquiry) (e : D.End) (r : m.reflect s l) (a : m.moralAim s e) :
+    (l : D.Inquiry) (e : D.End) (r : m.lawReflection s l) (a : m.finalAim s e)
+    (rel : m.concernsRealization s l e) :
     z.undetermined (z.base l) ∧ z.determinable (z.base l) ∧ z.practical (z.base l) e := by
   have und := b.limit l r
   have det := b.openTo l und (q13 l r)
   have fit := b.m2 e (b.m1 e a q07.2)
-  exact ⟨und,det,b.same l e det fit⟩
+  exact ⟨und,det,b.same l e rel det fit⟩
 
 theorem transition (q07 : Q07 m s) (q13 : Q13 m s) (b : Passage m s z) : Q16 m s := by
-  intro l e r a
-  obtain ⟨_,det,pr⟩ := sameSubstrate q07 q13 b l e r a
-  exact b.link l e det pr
+  intro l e r a rel
+  obtain ⟨_,det,pr⟩ := sameSubstrate q07 q13 b l e r a rel
+  exact b.link l e rel det pr
 
 structure KU (m : Model D) (s : D.Subject) : Prop where
   q13 : Q13 m s

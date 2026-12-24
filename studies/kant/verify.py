@@ -108,7 +108,11 @@ extra = (guide/"TextTests.lean").read_text(encoding="utf8")
 expected = re.findall(r"^#print axioms (\S+)", (guide/"TextAudit.lean").read_text(encoding="utf8"),re.M)
 require(expected == ["TextTests."+n for n in re.findall(r"^theorem (\w+)",extra,re.M)]
         and len(expected) == 13, "Reading tests")
-for file in ("TextTests.lean","Routes.lean","TextAudit.lean"):
+scope = (guide/"Scope.lean").read_text(encoding="utf8")
+scope_names = re.findall(r"^#print axioms (\S+)", (guide/"ScopeAudit.lean").read_text(encoding="utf8"),re.M)
+require(scope_names == ["KantScope."+n for n in re.findall(r"^theorem (\w+)",scope,re.M)]
+        and len(scope_names) == 5, "Scope tests")
+for file in ("TextTests.lean","Routes.lean","TextAudit.lean","Scope.lean","ScopeAudit.lean"):
     require(not re.search(r"(?m)^\s*(?:axiom|opaque|unsafe)\b|\b(?:sorry|admit)\b",
             (guide/file).read_text(encoding="utf-8")),file)
 
@@ -147,11 +151,13 @@ with TemporaryDirectory(prefix="kant-check-") as tmp:
     (work/"TargetCheck.lean").write_text("\n".join(typed)+"\n",encoding="utf-8")
     run(["lean","-DwarningAsError=true","TargetCheck.lean"],work,env)
     article_report = audit("Audit","lean-4.8.0.txt",registered)
-    for name in ("Routes","TextTests","TextAudit"):
+    for name in ("Routes","TextTests","TextAudit","Scope","ScopeAudit"):
         shutil.copyfile(guide/(name+".lean"),work/(name+".lean"))
     run(["lean","-DwarningAsError=true","Routes.lean"],work,env)
     print("All 23 argument rows checked as Lean derivations.")
     run(["lean","-DwarningAsError=true","-o","TextTests.olean","TextTests.lean"],work,env)
     audit("TextAudit","reading-tests.txt",expected)
+    run(["lean","-DwarningAsError=true","-o","Scope.olean","Scope.lean"],work,env)
+    audit("ScopeAudit","scope-tests.txt",scope_names)
     if "--write-audit" in sys.argv:
         (root/"audit.txt").write_bytes(article_report.encode("utf-8"))

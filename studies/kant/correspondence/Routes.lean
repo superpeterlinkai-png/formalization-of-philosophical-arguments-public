@@ -199,7 +199,7 @@ example
     (hH2 : H2 m s)
     (hH3 : H3 m s)
     : Q08 m s :=
-  fun y other => hH3 y (hH2 y (hH1 y other) hQ07.2)
+  fun y person => hH3 y (hH2 y (hH1 y person) hQ07.2)
 
 -- Q09   MS, Rechtslehre §§C–D
 example
@@ -228,7 +228,7 @@ example
     (hJ3 : J3 m s)
     (hJ4 : J4 m s)
     : Q14 m s :=
-  fun t taste comm => hJ4 t (hJ3 comm) taste
+  fun t taste correct comm => hJ4 t (hJ3 comm) taste correct
 
 -- Q20   KU §46
 example
@@ -250,15 +250,15 @@ example
     (hQ13 : Q13 m s)
     (hM1 : M1 m s)
     (hM2 : M2 m s)
-    (hlimit : ∀ l, m.reflect s l → z.undetermined (z.base l))
+    (hlimit : ∀ l, m.lawReflection s l → z.undetermined (z.base l))
     (hopenTo : ∀ l, z.undetermined (z.base l) → m.presuppose s l → z.determinable (z.base l))
-    (hsame : ∀ l e, z.determinable (z.base l) → m.needFit s e → z.practical (z.base l) e)
-    (hlink : ∀ l e, z.determinable (z.base l) → z.practical (z.base l) e → m.transition s l e)
+    (hsame : ∀ l e, m.concernsRealization s l e → z.determinable (z.base l) → m.needFit s e → z.practical (z.base l) e)
+    (hlink : ∀ l e, m.concernsRealization s l e → z.determinable (z.base l) → z.practical (z.base l) e → m.transition s l e)
     : Q16 m s :=
   by
-    intro l e refl aim
+    intro l e refl aim rel
     have det := hopenTo l (hlimit l refl) (hQ13 l refl)
     have fit := hM2 e (hM1 e aim hQ07.2)
-    exact hlink l e det (hsame l e det fit)
+    exact hlink l e rel det (hsame l e rel det fit)
 
 end PassageChecks

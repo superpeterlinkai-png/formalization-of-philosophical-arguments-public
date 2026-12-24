@@ -28,14 +28,10 @@ theorem rubiconConditional :
   · exact fun bad => bad rfl
 
 -- LBN-003. Heights 4 and 1, weights 1 and 4, speed ratio 2 to 1.
--- The lift proxy cannot determine the Cartesian scalar quantity of motion.
+-- Equal force is granted by the lifting comparison in §XVII.
 theorem equalLiftUnequalMotion :
-    (1 * 4 : Nat) = 4 * 1 ∧ (1 * 2 : Nat) ≠ 4 * 1 ∧
-    ¬ ∃ f : Nat → Nat, f (1 * 4) = 1 * 2 ∧ f (4 * 1) = 4 * 1 := by
-  refine ⟨rfl, by decide, ?_⟩
-  rintro ⟨f, a, b⟩
-  have impossible : (2 : Nat) = 4 := a.symm.trans b
-  exact (by decide : (2 : Nat) ≠ 4) impossible
+    (1 * 4 : Nat) = 4 * 1 ∧ (1 * 2 : Nat) ≠ 4 * 1 :=
+  ⟨rfl, by decide⟩
 
 -- LBN-004. Each process follows its own transition. A relation preserved by
 -- their joint advance propagates from the initial pair.
@@ -52,16 +48,18 @@ theorem concordantPaths {A B : Type} (x : Nat → A) (y : Nat → B)
     rw [hx n, hy n]
     exact preserve _ _ ih
 
--- LBN-005. Number the copies backwards, so a higher number is earlier.
--- This tests a quantifier exchange, not the existence of a first cause.
+-- LBN-005. Each earlier volume is an exemplar for the next.
+-- The same copying rule can perpetuate different texts indefinitely.
 theorem earlierCopies :
     (∀ n : Nat, ∃ k : Nat, k = n+1 ∧ n < k) ∧
-    ¬ ∃ k : Nat, ∀ n : Nat, n ≤ k := by
-  constructor
-  · intro n
-    exact ⟨n+1, rfl, Nat.lt_succ_self n⟩
+    ¬ (∃ k : Nat, ∀ n : Nat, n ≤ k) ∧
+    (∀ (C : Type) (a b : C), a ≠ b → ∃ f g : Nat → C,
+      f 0 = a ∧ g 0 = b ∧ ∀ n, f n = f (n+1) ∧ g n = g (n+1) ∧ f n ≠ g n) := by
+  refine ⟨fun n => ⟨n+1, rfl, Nat.lt_succ_self n⟩, ?_, ?_⟩
   · rintro ⟨k, h⟩
     exact Nat.not_succ_le_self k (h (k+1))
+  · intro C a b diff
+    exact ⟨fun _ => a, fun _ => b, rfl, rfl, fun _ => ⟨rfl,rfl,diff⟩⟩
 
 -- LBN-006. Without constraints on predicates, exact coverage is required.
 theorem examplesAndCoverage {A : Type} (seen : A → Prop) :
@@ -99,10 +97,14 @@ theorem mistakenTestimony :
   exact ⟨fun _ _ => True, .step (.refl false) trivial, Bool.false_ne_true⟩
 
 -- LBN-008. Wisdom rules out a better plan. The ranking may have ties.
-theorem uniquelyBest {W : Type} (q : W → Nat) (a : W)
-    (optimal : ∀ w, q w ≤ q a) :
-    (∀ w, (∀ v, q v ≤ q w) → w = a) ↔
-    (∀ w, q w = q a → w = a) := by
+theorem uniquelyBest {W : Type} (q : W → Nat) (made : W → Prop)
+    (wise : ∀ w, made w → ∀ v, q v ≤ q w) :
+    (¬ (∃ w, ∀ v, q v ≤ q w) → ¬ (∃ w, made w)) ∧
+    (∀ a, made a → ((∀ w, (∀ v, q v ≤ q w) → w = a) ↔
+      (∀ w, q w = q a → w = a))) := by
+  refine ⟨fun none ⟨w,h⟩ => none ⟨w,wise w h⟩, ?_⟩
+  intro a ha
+  have optimal := wise a ha
   constructor
   · intro unique w equal
     exact unique w (fun v => by rw [equal]; exact optimal v)
@@ -150,14 +152,14 @@ theorem internalDiscernment {A P : Type} (F : P → A → Prop) :
 
 -- LBN-012. The mill argument isolates a localizability premise.
 theorem millTest {P : Type} (M S : Prop) (explains : P → Prop)
-    (alternatives : S ∨ M) (localize : M → ∃ p, explains p)
+    (localize : M → ∃ p, explains p)
     (inspection : ∀ p, ¬ explains p) :
-    ¬ M ∧ S := by
+    ¬ M ∧ ((S ∨ M) → S) := by
   have no : ¬ M := by
     intro h
     obtain ⟨p, hp⟩ := localize h
     exact inspection p hp
-  exact ⟨no, alternatives.elim id (fun h => False.elim (no h))⟩
+  exact ⟨no, fun alternatives => alternatives.elim id (fun h => False.elim (no h))⟩
 
 theorem millWithoutLocalization :
     ∃ M S : Prop, ∃ E : Unit → Prop, (S ∨ M) ∧

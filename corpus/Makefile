@@ -12,6 +12,9 @@ index:
 verify: index
 	$(PYTHON) tools/check_corpus.py --in-place
 	$(PYTHON) tools/check_research.py
+	$(PYTHON) -B tools/check_signatures.py
+	$(PYTHON) -B tools/check_passages.py
+	$(PYTHON) -B tools/reading_index.py
 	$(PYTHON) chapters/check.py
 	$(PYTHON) ethics/index.py
 

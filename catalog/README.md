@@ -4,13 +4,17 @@
 
 The database has two levels. A theorem has a name, statement, location and Lean dependencies. An argument is a reading of a passage or a proposition in a research article. One argument may require several proofs. Several arguments may cite different parts of one theorem. Neither the number of theorems nor the number of readings measures how many independent arguments an author made.
 
+## Read in context
+
+[Passages and proof limits](../corpus/READINGS.md) places the mathematical tests alongside the author’s argument. In a local database, query `SELECT argument_id, explanation FROM source_reading WHERE argument_id = 'C24'` for the corresponding reading.
+
 ## Compare texts and proofs
 
 [Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)
 
 [Original 56 selections](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Editions](SOURCES.md)
 
-The main corpus contains 402 selected arguments. Kant’s 21 article targets remain a separate collection. The seven chapters contribute 346 statements and 350 named proofs. The new passage table joins the source and notation to each of those 346 arguments.
+The main corpus contains 402 selected arguments. Kant’s 21 article targets remain a separate collection. The seven chapters contribute 346 statements and 350 named proofs. The source_reading table gives a reading for all 402 selections. The ethica table includes the Latin statement, its page, the formal reconstruction and any additional note. The passage table joins the source and notation to each of those 346 arguments.
 
 ~~~sql
 SELECT a.id,a.work,a.locator,s.fragment,s.symbols,a.formula,p.name,p.source,p.line
@@ -21,13 +25,13 @@ WHERE a.id IN ('LBN-016','HUM-003','HUS-006');
 
 ## Edition notes
 
-The [argument map](STRUCTURE.md) separates philosophical affinities from Lean dependencies. The [notation supplement](annotations.json) restores types and implicit arguments in 30 of the 4,391 base formulae. In a subscript written as `prior[x:=x,y:=y]`, the two assignments supply named implicit parameters. The local database applies this supplement, including the type of the second projection occurrence in C37. The historical JSONL and the original papers retain their edition readings. For C26–C29 the catalogue labels the modern neighbourhood models explicitly. C50 distinguishes the relevant pages of the author's first proofs.
+The [argument map](STRUCTURE.md) separates philosophical affinities from Lean dependencies. The [notation supplement](annotations.json) restores types and implicit arguments in 30 of the 4,391 base formulae. In a subscript written as `prior[x:=x,y:=y]`, the two assignments supply named implicit parameters. The local database applies this supplement, including the type of the second projection occurrence in C37. The historical JSONL preserves the archived notation. Consult the revised papers for the new readings. For C26–C29 the catalogue labels the modern neighbourhood models explicitly. C50 distinguishes the relevant pages of the author's first proofs.
 
 ## Data and scope
 
 The source of the theorem inventory is [theorems.jsonl](../corpus/data/theorems.jsonl) together with [proofs.csv](../corpus/proofs.csv). Each record preserves the full Lean signature, the formula, the structural English rendering and the source readings. The JSONL also retains transcription anchors. The edited references take precedence in the 56 selected cases. An auxiliary lemma may share a reading with other lemmas. Check the cited edition before quoting a passage.
 
-The [independent paper](../corpus/paper/Recoverability.pdf) has its own [37 declarations](../corpus/research.csv). The [Kant study](../studies/kant/README.md) has its own [217-declaration audit](../studies/kant/verification/lean-4.8.0.txt). They remain separate from the 4,391 base theorems. The study's references to the same Kantian texts serve a distinct reconstruction. C numbers identify the edited studies of passages, Q numbers the targets in the systematic argument.
+The [independent paper](../corpus/paper/Recoverability.pdf) has its own [37 declarations](../corpus/research.csv). The [Kant study](../studies/kant/README.md) has its own [261-declaration audit](../studies/kant/verification/lean-4.8.0.txt). They remain separate from the 4,391 base theorems. The study's references to the same Kantian texts serve a distinct reconstruction. C numbers identify the edited studies of passages, Q numbers the targets in the systematic argument.
 
 ## Local queries
 

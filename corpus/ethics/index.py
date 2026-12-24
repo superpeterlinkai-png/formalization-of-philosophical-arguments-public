@@ -2,7 +2,8 @@
 from pathlib import Path
 import json
 import re
-import sys
+import argparse
+import html
 import subprocess
 import tempfile
 import os
@@ -20,6 +21,74 @@ BOOK = ['De Deo', 'De natura et origine mentis', 'De origine et natura affectuum
 
 def read(path):
     return [json.loads(t) for t in path.read_text(encoding='utf8').splitlines()]
+
+def latin_number(n):
+    """Roman numerals in the register run from I through LXXIII."""
+    ones = ('', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX')
+    tens = 'XL' if n % 50 >= 40 else 'X' * (n % 50 // 10)
+    return 'L' * (n // 50) + tens + ones[n % 10]
+
+def check_latin(path, rows, roots):
+    """Check against a local copy of the ILIESI Ethica. No network access."""
+    raw = path.read_text(encoding='utf8')
+    raw = raw[raw.index('<a name="43"'):]
+    raw = re.sub(r'<a name="(\w+)"></a>', r'@\1 ', raw)
+    raw = re.sub(r'<br\s*/?>', ' ', raw)
+    raw = html.unescape(re.sub(r'<[^>]*>', '', raw))
+    # Omit angle-bracketed additions and layout marks. Preserve page
+    # positions until each passage has been checked against its first page.
+    raw = re.sub(r'<[^>]*>|~', ' ', raw)
+    raw = re.sub(r' +([.,:;?!])', r'\1', ' '.join(raw.split()))
+    positions = {m[1]: m.start() for m in re.finditer(r'@(\w+) ', raw)}
+    parts = [m.start() for m in re.finditer(r'@par[0-9]+ Pars ', raw)]
+    if len(parts) != len(PARTS):
+        raise ValueError('Part headings changed')
+    # The electronic text has three irregular numerals in the affects.
+    printed = {'IIIad24':'XIV', 'IIIad27':'XVII', 'IIIad28':'VIII',
+               'IIphys3':'I', 'IIphys4':'II', 'IIphys5':'III'}
+    headings = {'IVa1':'Axioma.', 'IIIgd1':'Affectuum Generalis Definitio.',
+                'IIind1':'Definitio.'}
+    def clean(text):
+        return ' '.join(re.sub(r'@\d+ \|\d+\|', ' ', text).split())
+    for row in roots + rows:
+        key = row['id']
+        prefix, kind, n = re.fullmatch(r'([IV]+)([a-z]+)(\d+)', key).groups()
+        start = positions[row['latin']]
+        part = list(PARTS).index(prefix)
+        stop = parts[part+1] if part+1 < len(parts) else len(raw)
+        if not parts[part] <= start < stop:
+            raise ValueError('Wrong part for '+key)
+        number = printed.get(key, latin_number(int(n)))
+        if kind == 'p':
+            end = positions[row['demo']]
+            if not start < end < stop or not raw.startswith('@'+row['demo']+' Demonstratio.', end):
+                raise ValueError('Wrong demonstration for '+key)
+            chunk = raw[start:end]
+            heading = re.search(r'Propositio ([IVXLivxl]+)\. ', chunk)
+            if not heading or heading[1].upper() != number:
+                raise ValueError('Wrong proposition number for '+key)
+            pos = start + heading.end()
+            if clean(raw[pos:end]) != row['latin_text']:
+                raise ValueError('Latin proposition differs at '+key)
+        else:
+            marker = headings.get(key, number+'.')
+            # Several entries share one anchor. Match the printed label,
+            # the statement and its page, including page-crossing entries.
+            phrase = marker+' '+row['latin_text']
+            section = raw[start:min(start+5000,stop)]
+            if phrase not in clean(section):
+                raise ValueError('Latin foundation differs at '+key)
+            hit = re.search(r'\b'+re.escape(marker)+r' '+re.escape(row['latin_text'][:12]), section)
+            if not hit:
+                raise ValueError('Missing beginning of '+key)
+            pos = start + hit.start()
+        if int(re.findall(r'@(\d+) ', raw[:pos])[-1]) != row['page']:
+            raise ValueError('Wrong page for '+key)
+    print(f'Ethica   {len(rows)} Latin statements and demonstration links, {len(roots)} foundation passages matched')
+
+def passage(row):
+    text = row['latin_text'].replace('[', r'\[').replace(']', r'\]')
+    return ['> '+text, ''] + ([row['note'], ''] if row.get('note') else [])
 
 class Notation:
     """A single arity and syntactic category for each non-logical symbol."""
@@ -106,7 +175,13 @@ def compile_schemata(rows, roots):
     known = set()
     syntax = Notation()
     code = []
+    texts = set()
     for r in roots+rows:
+        text = r.get('latin_text')
+        if (not isinstance(r.get('page'), int) or not 45 <= r['page'] <= 308
+            or not text or '\n' in text or text in texts or not text.endswith('.')):
+            raise ValueError('Check Latin text and page at '+r['id'])
+        texts.add(text)
         k = r['id']
         if k in expected:
             if (not set(r['cites']) <= known or len(set(r['cites'])) != len(r['cites'])
@@ -118,10 +193,10 @@ def compile_schemata(rows, roots):
         known.add(k)
         body = syntax.lower(r['formula'])
         w = 'w' if re.search(r'\bw\b', body) else '_w'
-        code += ['',f'def {k} {{D W : Type}} (s : Language D W) ({w} : W) : Prop :=']
+        code += ['',f'-- {k} · Opera II, p. {r["page"]}', f'def {k} {{D W : Type}} (s : Language D W) ({w} : W) : Prop :=']
         code += textwrap.wrap(body, width=104, initial_indent='  ', subsequent_indent='    ',
                               break_long_words=False, break_on_hyphens=False)
-    lines = ['/-! Generated from propositions.jsonl by index.py.',
+    lines = ['/-! Generated from foundations.jsonl and propositions.jsonl by index.py.',
              'Each declaration defines a proposition relative to an interpretation.',
              'Proofs of selected conditional reconstructions are in ../chapters/Spinoza.lean.',
              '-/', 'namespace Ethica.Text', '']
@@ -208,7 +283,7 @@ def concordance(rows, roots, lean, tests):
     nav = '[Foundations](#foundations) · '+' · '.join(f'[{p}](#part-{p.lower()})' for p in PARTS)
     result = ['# Spinoza · Ethica', '',
               '[Index](INDEX.md) · [Selected proofs](texts/Spinoza.md) · [Notation and scope](../corpus/ethics/README.md)',
-              '', nav, '', 'The five parts contain 259 numbered propositions. Each entry links to the Latin heading, the demonstration and a Lean definition. The SPN links open separate arguments about the passage. A citation can refer to a corollary or scholium under the cited number.','']
+              '', nav, '', 'The 259 propositions and 111 foundations below pair the Latin text with a proposed formula. Page numbers refer to Opera II. The Latin link opens the heading or the group containing it. Each numbered proposition also links to its demonstration. The SPN links open separate arguments about the passage. A citation can refer to a corollary or scholium under the cited number.','']
     result += ['## Tests of the displayed formulae', '',
                'A **target** concludes the displayed formula under the stated hypotheses. A **consequence** uses it to prove a further result. A **countermodel** makes the indicated conclusion false while preserving the premises shown in Lean. [Model scope](../corpus/ethics/README.md#tests-in-the-register)', '',
                ' · '.join(f'[{k}](#{k.lower()})' for k in lines if k in tests), '']
@@ -216,8 +291,8 @@ def concordance(rows, roots, lean, tests):
                'Definitions, axioms and postulates, including the physical excursus after IIp13 and the definitions of the affects at the end of Part III. [Numbering](../corpus/ethics/README.md#numbering)', '']
     for r in roots:
         k = r['id']
-        result += ['### '+k, '', f'[Latin]({URL}{r["latin"]}) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L{lines[k]})',
-                   '', '~~~text', textwrap.fill(r['formula'],88,break_long_words=False), '~~~', '']
+        result += ['### '+k, '', f'[Latin · p. {r["page"]}]({URL}{r["latin"]}) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L{lines[k]})',
+                   ''] + passage(r) + ['~~~text', textwrap.fill(r['formula'],88,break_long_words=False), '~~~', '']
         result += test_links(k, tests)
     for p, book in zip(PARTS,BOOK):
         result += [f'## Part {p}', '', '*'+book+'*', '', nav, '']
@@ -226,8 +301,8 @@ def concordance(rows, roots, lean, tests):
             result += [' · '.join('['+r['id']+'](#'+r['id'].lower()+')' for r in part[i:i+10]),'']
         for r in part:
             k = r['id']
-            link = f'[Latin]({URL}{r["latin"]}) · [Demonstratio]({URL}{r["demo"]}) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L{lines[k]})'
-            result += ['### '+k, '', link, '']
+            link = f'[Latin · p. {r["page"]}]({URL}{r["latin"]}) · [Demonstratio]({URL}{r["demo"]}) · [Lean 4 definition](../corpus/ethics/Ethica.lean#L{lines[k]})'
+            result += ['### '+k, '', link, ''] + passage(r)
             if r['cites']:
                 result += ['Selected references  ' + ' · '.join(f'[{c}](#{c.lower()})' for c in r['cites']), '']
             if k in selected:
@@ -236,10 +311,12 @@ def concordance(rows, roots, lean, tests):
             result += test_links(k, tests)
     return '\n'.join(result)
 
-def main(write):
+def main(write, source=None):
     rows = read(HERE / 'propositions.jsonl')
     roots = read(HERE / 'foundations.jsonl')
     lean = compile_schemata(rows, roots)
+    if source:
+        check_latin(source, rows, roots)
     tests = comparisons({r['id'] for r in roots+rows})
     for dest, text in ((HERE/'Ethica.lean',lean), (CAT/'ETHICA.md',concordance(rows,roots,lean,tests))):
         if write:
@@ -253,4 +330,8 @@ def main(write):
     print('Ethica   111 foundation and 259 proposition definitions checked, Parts I–V')
 
 if __name__ == '__main__':
-    main('--write' in sys.argv)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--write', action='store_true')
+    parser.add_argument('--source', type=Path, help='Local ILIESI ethica_xhtml.html for Latin comparison')
+    args = parser.parse_args()
+    main(args.write, args.source)

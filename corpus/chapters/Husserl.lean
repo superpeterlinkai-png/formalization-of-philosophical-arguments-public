@@ -35,7 +35,7 @@ theorem freshAndExhaustive {A B : Type} (f : A → B) :
       exact ⟨i, hi⟩
 
 -- HUS-003 · Philosophie der Arithmetik (1891), appendix to part I, p. 196.
--- Each Bool × Bool names one of four distinct apples. The head is counted last.
+-- Each pair labels one apple. List order is the order of counting.
 abbrev Apple := Bool × Bool
 def fourApples : List Apple :=
   [(false,false), (false,true), (true,false), (true,true)]
@@ -45,14 +45,13 @@ def fourReordered : List Apple :=
 theorem countAndLast :
     (∀ a : Apple, a ∈ fourApples ∧ a ∈ fourReordered) ∧
     fourApples.length = 4 ∧ fourReordered.length = 4 ∧
-    ¬ ∃ last : Nat → Apple, last fourApples.length = (false,false) ∧
-      last fourReordered.length = (true,true) := by
+    fourApples.getLast? = some (true,true) ∧
+    fourReordered.getLast? = some (false,false) ∧
+    fourApples.getLast? ≠ fourReordered.getLast? := by
   constructor
   · rintro ⟨a,b⟩
     cases a <;> cases b <;> decide
-  · refine ⟨rfl, rfl, ?_⟩
-    rintro ⟨last, h₁, h₂⟩
-    exact Bool.false_ne_true (congrArg Prod.fst (h₁.symm.trans h₂))
+  · exact ⟨rfl, rfl, rfl, rfl, by decide⟩
 
 -- HUS-004 · Logische Untersuchungen I, 2nd ed., §14, p. 42.
 theorem opposedNorms {A : Type} (good : A → Prop) :
@@ -102,10 +101,17 @@ theorem independentPart {A : Type} (D : A → A → Prop) (p g w : A → Prop)
   have gy := gw.2 x y (pg.1 x px) wy d
   exact pg.2 x y px gy d
 
+-- HUS-008. Satz 4 and its parenthetical qualification.
 theorem smallerWhole :
-    ∃ (D : Nat → Nat → Prop) (p g w : Nat → Prop),
+    (∀ (A : Type) (D : A → A → Prop) (p g w : A → Prop),
+      (∀ x, p x → g x) → (∀ x, g x → w x) →
+      ¬ independent D p g → ¬ independent D p w) ∧
+    (∃ (D : Nat → Nat → Prop) (p g w : Nat → Prop),
       independent D p g ∧ (∀ x, g x → w x) ∧
-      (∃ x, g x ∧ ¬ p x) ∧ (∃ y, w y ∧ ¬ g y) ∧ ¬ independent D p w := by
+      (∃ x, g x ∧ ¬ p x) ∧ (∃ y, w y ∧ ¬ g y) ∧ ¬ independent D p w) := by
+  constructor
+  · intro A D p g w pg gw dep ind
+    exact dep ⟨pg, fun x y px gy need => ind.2 x y px (gw y gy) need⟩
   refine ⟨fun x y => x = 0 ∧ y = 2, fun x => x = 0, fun x => x ≤ 1,
     fun x => x ≤ 2, ⟨?_,?_⟩, fun _ hx => Nat.le.step hx,
     ⟨1, by decide, by decide⟩, ⟨2, by decide, by decide⟩, ?_⟩
@@ -162,12 +168,20 @@ theorem treeAndSense {A W : Type} (burn : W → A → Prop) (tree sense : A)
   obtain ⟨w,h⟩ := can
   exact ⟨fun eq => cannot w (eq ▸ h), fun same => cannot w ((same w).mp h)⟩
 
--- HUS-013 · Vorlesungen (1928), §7, p. 385. Two phases with one common final datum.
-theorem currentPhase :
-    ¬ ∃ f : Bool → Prop, ∀ a b : Bool, f b ↔ a = b := by
-  rintro ⟨f,h⟩
-  have now : f true := (h true true).mpr rfl
-  exact Bool.false_ne_true ((h false true).mp now)
+-- HUS-013. Vorlesungen (1928), §7, p. 385. A single continuing tone.
+-- The indices are phases of this tone. At b, phase a has become past.
+-- Duration is a starting observation. No sampling interval is assumed.
+theorem currentPhase {T : Type} (now past : T → T → Prop) (a b : T)
+    (atPhase : ∀ t, now t t) (elapsed : past b a)
+    (recedes : ∀ t x, past t x → ¬ now t x)
+    (point : ∀ t x y, now t x → now t y → x = y) :
+    now a a ∧ now b b ∧ past b a ∧ ¬ now b a ∧ a ≠ b ∧
+    ¬ (∃ t, ∀ x, now t x) := by
+  have gone := recedes b a elapsed
+  have distinct : a ≠ b := fun eq => gone (eq ▸ atPhase a : now b a)
+  refine ⟨atPhase a, atPhase b, elapsed, gone, distinct, ?_⟩
+  rintro ⟨t, whole⟩
+  exact distinct (point t a b (whole a) (whole b))
 
 -- HUS-014 · Vorlesungen (1928), §13, pp. 393–394.
 -- R, P and E refer to a fixed theme. Time indices are ordered sample positions.
@@ -197,19 +211,21 @@ theorem truthAndConsistency {J W : Type} (holds : W → J → Prop) (neg : J →
   rintro ⟨j,yes,no⟩
   exact law w j (hw (neg j) no) (hw j yes)
 
--- HUS-016 · Formale und transzendentale Logik, §90, p. 196.
--- Option Bool distinguishes a negative assessment from inapplicability.
-theorem restrictedBivalence {J : Type} (valid : J → Prop) (v : J → Option Bool)
-    (domain : ∀ j, valid j ↔ v j ≠ none) :
-    (∀ j, valid j ↔ v j = some true ∨ v j = some false) ∧
-      ((∀ j, v j = some true ∨ v j = some false) ↔ ∀ j, valid j) := by
-  have point : ∀ j, valid j ↔ v j = some true ∨ v j = some false := by
-    intro j
-    rw [domain]
-    cases v j with
-    | none => simp
-    | some b => cases b <;> simp
-  exact ⟨point, fun h j => (point j).mpr (h j), fun h j => (point j).mp (h j)⟩
+-- HUS-016. Formale und transzendentale Logik, §90, p. 196.
+-- J ranges over grammatically coherent judgments. Confirmation and
+-- conflict alike require a common experiential field for the two terms.
+theorem restrictedBivalence {J X : Type} (S P : J → X → Prop)
+    (pos neg : J → Prop) (red : J)
+    (confirm : ∀ j, pos j → ∃ x, S j x ∧ P j x)
+    (conflict : ∀ j, neg j → ∃ x, S j x ∧ P j x)
+    (apart : ∀ x, S red x → ¬ P red x) :
+    ¬ pos red ∧ ¬ neg red ∧ ¬ (∀ j, pos j ∨ neg j) := by
+  have none : ¬ ∃ x, S red x ∧ P red x :=
+    fun ⟨x,s,p⟩ => apart x s p
+  have noPos : ¬ pos red := fun h => none (confirm red h)
+  have noNeg : ¬ neg red := fun h => none (conflict red h)
+  exact ⟨noPos, noNeg, fun h => (h red).elim noPos noNeg⟩
+
 -- HUS-017 · Philosophie als strenge Wissenschaft, Logos I (1910/11), pp. 340–341.
 -- D and P indicate methods used on a particular occasion, not provability in principle.
 theorem rigorAndMethod {A : Type} (D P K : A → Prop)
@@ -220,7 +236,7 @@ theorem rigorAndMethod {A : Type} (D P K : A → Prop)
   exact ⟨fun h => np (h x kx), fun test h => ⟨x,dx,h x kx,np⟩⟩
 
 -- HUS-018 · Logische Untersuchungen II/2, 2nd ed., VI §4, pp. 14–16.
--- Can a perception be both necessary for understanding and sufficient to fix meaning?
+-- The speaker can describe a single sight in several ways. The listener need not look.
 theorem blackbird {A O M : Type} (per : A → Option O) (sense : A → M)
     (s other hear : A) (o : O)
     (a : per s = some o) (b : per other = some o) (c : sense s ≠ sense other)
