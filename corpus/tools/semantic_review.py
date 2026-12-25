@@ -1,0 +1,129 @@
+"""Recount the fixed reading experiment and check the current reading guide.
+
+The archive preserves pre-correction ratings. This program never scores prose.
+"""
+import csv
+import json
+import re
+import sys
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+from check_corpus import ROOT, declarations, require, run
+from logic_check import cases
+
+def load(path):
+    return json.loads((ROOT / path).read_text(encoding="utf8"))
+
+
+def recount(notes, examples):
+    study = load("data/back_translation_review.json")
+    items = study["items"]
+    require(len(items) == 56 and items.keys() == notes.keys() == examples.keys(), "Case inventory")
+    for g in "AB":
+        require(sorted(study["order"][g]) == sorted(items), "Presentation order " + g)
+    originals, controls, shared = [], [], []
+    all_match, changed, counts = [], [], Counter()
+    for key, item in items.items():
+        initial, edit = item["baseline"], item["edit"]
+        live = item.get("revision", {}).get("text", initial)
+        require(notes[key]["back_translation"] == live and live.strip(), "Unrecorded revision " + key)
+        require(item["formula"] == examples[key]["formula"], "Changed review target " + key)
+        if "revision" in item:
+            require(item["revision"]["reason"].strip() and initial != live, key)
+            changed.append(key)
+        if edit:
+            require(edit["group"] in ("A", "B") and initial.count(edit["before"]) == 1, key)
+            require(initial.replace(edit["before"], edit["after"]) != initial, key)
+            counts[edit["group"]] += 1
+        labels = []
+        for g in "AB":
+            label, reason = item["ratings"][g]
+            require(label in ("match", "different", "uncertain") and reason.strip(), key)
+            if edit and g == edit["group"]:
+                controls.append(label)
+            else:
+                originals.append(label)
+                labels.append(label)
+        all_match.append(all(x == "match" for x in labels))
+        if not edit:
+            shared.append(labels[0] == labels[1])
+    require(counts == {"A": 12, "B": 12} and len(shared) == 32, "Trial design changed")
+    stats = [
+        ("Unaltered presentations rated equivalent", originals.count("match"), len(originals)),
+        ("Cases with all available unaltered ratings equivalent", sum(all_match), len(all_match)),
+        ("Deliberate edits identified", controls.count("different"), len(controls)),
+        ("Identical ratings on shared unaltered pairs", sum(shared), len(shared)),
+    ]
+    rows = ["| Measure before revision | Count | Rate |", "| --- | ---: | ---: |"]
+    for title, n, total in stats:
+        rows.append(f"| {title} | {n}/{total} | {n/total:.1%} |")
+    rows += ["", "Uncertain ratings " + str((originals+controls).count("uncertain")) +
+             ". Revised after review " + ", ".join(changed) + "."]
+    return "\n".join(rows)
+
+
+def guide(notes, examples):
+    links = {}
+    for file in ("Passages.lean", "RevisitHegel.lean", "RevisitKant.lean", "RevisitLanguage.lean"):
+        source = (ROOT / file).read_text(encoding="utf8").splitlines()
+        for name in declarations(ROOT / file):
+            short = name.split(".")[-1]
+            n, = [i for i, line in enumerate(source, 1) if re.match(r"theorem " + short + r"\b", line)]
+            links[name] = f"[{short}]({file}#L{n})"
+    text = ["# Reading the 56 cases in context", "",
+            "Each entry starts with the problem in the text. The Chinese rendering states the premises and conclusion of the formula. The following note marks what the reconstruction assumes or leaves open. The source links lead to the edition or its catalogue entry.", "",
+            "[How the translations were tested](SEMANTICS.md) · [Search all declarations](REVIEW.md)", ""]
+    works = {}
+    with (ROOT / "paper/cases.csv").open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            number = int(r["id"])
+            key = f"C{number:02}"
+            item, note = examples[key], notes[key]
+            work = r["author"] + " · " + r["work"]
+            if work not in works:
+                works[work] = note["edition_url"]
+                text += ["## " + work, ""]
+            require(note["edition_url"].startswith(("https://", "http://")) and note["edition_url"] == works[work], key)
+            loc = note["locator"].replace("[", "\\[").replace("]", "\\]")
+            require(note["scope_note"].strip() and item["name"] == note["theorem"] == r["theorem"], key)
+            require(item["file"] == r["source"] and item["line"] == int(r["line"]), key)
+            short = item["name"].split(".")[-1]
+            proof = f"[Lean · {short}]({item['file']}#L{item['line']})"
+            further = [links[name] for name in note["additional"]]
+            if key in ("C01", "C24"):
+                further.append("[Scope test](TranslationTests.lean#L" + ("16" if key == "C01" else "49") + ")")
+            text += [f"### {key}", "", f"[{loc}](<{works[work]}>)", "", note["reading"], "",
+                     "~~~text", item["formula"], "~~~", "", "**回译**　" + note["back_translation"], "",
+                     "**范围**　" + note["scope_note"], "", " · ".join([proof]+further), ""]
+    return "\n".join(text)
+
+
+def check_scope():
+    path = ROOT / "TranslationTests.lean"
+    names = list(declarations(path))
+    require(len(names) == 4, "Scope test count changed")
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / path.name
+        src.write_text(path.read_text(encoding="utf8") + "\n" +
+                       "".join(f"#print axioms {name}\n" for name in names), encoding="utf8")
+        report = run(ROOT, "env", "lean", "-DwarningAsError=true", str(src))
+    for name in names:
+        require(f"'{name}' does not depend on any axioms" in report, report)
+
+
+if __name__ == "__main__":
+    notes = load("passages.json")
+    original = {f"C{row['case']:02}": row for row, _ in cases() if row["case"]}
+    summary = recount(notes, original)
+    print(summary)
+    require(summary in (ROOT / "SEMANTICS.md").read_text(encoding="utf8"), "Check the score table")
+    target = ROOT / "READINGS.md"
+    result = guide(notes, original)
+    if sys.argv[1:] == ["--write"]:
+        target.write_text(result, encoding="utf8")
+    else:
+        require(result == target.read_text(encoding="utf8"), "Run tools/semantic_review.py --write")
+    check_scope()
+    print("56 readings, 112 archived judgments and 4 Lean scope tests checked.")

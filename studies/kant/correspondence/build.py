@@ -65,6 +65,8 @@ def render():
     rows = table("ProofIndex.csv")
     formulas = {r[0]: r for r in table("Formulas.csv")}
     cards = json.loads(read(here / "passages.json"))
+    gloss = json.loads(read(here / "back_translations.json"))
+    expect(set(gloss) == set(formulas), "Missing or extra target rendering")
     ids = [c["id"] for c in cards]
     expect(len(cards) == len(rows) == len(set(ids)) == 23, "23 distinct readings")
     expect({*ids} == (set(formulas) - {"Q07"}) | {"Q07K", "Q07G", "III. Analogie"}, ids)
@@ -123,9 +125,13 @@ def render():
         lean += [f"    : {target} :=", "  " + c["proof"].replace("\n", "\n  "), ""]
         # splitlines accounts for multiline proof terms when linking to Lean.
         lean = "\n".join(lean).split("\n")
+        rendering = (["**命題回譯**　" + gloss[q]["back_translation"], "",
+                      "**適用範圍**　" + gloss[q]["scope_note"], ""] if not third else
+                     ["**命題回譯**　凡被經驗為同時存在的情形，都須有相互作用。", "",
+                      "**適用範圍**　這是另列的第三類比。先後知覺兩物尚未給出同時存在的判斷。", ""])
         md += [f"## {key}", "", f"**{title}** · {c['section']} · Paper §{sec}", "",
                "“" + c["anchor"] + "” · " + " · ".join(map(location, c["sources"])), "",
-               c["zh"], "", c["en"], "", f"`{formula}`", "",
+               c["zh"], "", c["en"], "", f"`{formula}`", "", *rendering,
                " + ".join(refs), "",
                f"[按表推導 · Listed inputs](Routes.lean#L{start}) · "
                f"[`{proof}`](../lean/Critiques.lean#L{loc})", ""]

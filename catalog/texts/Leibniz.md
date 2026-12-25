@@ -31,6 +31,14 @@ P predicates · trueOf truth of Alexander · complete complete concept · royal 
 trueOf(p) ∧ ¬ royal(p)) ⟶ (∃ p, complete(p) ∧ ¬ royal(p)) ∧ complete ≠ royal
 ```
 
+**Back-translation**
+
+Suppose Alexander’s complete concept includes every predicate true of him and at least one such predicate falls outside the concept of kingship. Then some predicate belongs to his complete concept alone of the two, and the concepts differ.
+
+**Scope of the reconstruction**
+
+The proof uses the stipulated gap in the concept of kingship. It gives no method for reading all of Alexander’s predicates from his complete concept.
+
 [Lean 4 · alexanderAndKing](../../corpus/chapters/Leibniz.lean#L10)
 
 ```lean
@@ -46,26 +54,35 @@ theorem alexanderAndKing {P : Type} (trueOf complete royal : P → Prop)
 
 G. W. Leibniz · Discours de métaphysique · [§ XIII, Lestienne 1907, pp. 43–45](<https://fr.wikisource.org/wiki/Discours_de_m%C3%A9taphysique#:~:text=contingente%2C%20quoyqu%E2%80%99elle%20soit%20certaine>)
 
-Caesar’s decision at the Rubicon has a reason in the course of things freely chosen by God. Leibniz says the contrary can be conceived without contradiction. The example uses one index for that course and a second for an alternative to distinguish conditional assurance from absolute necessity.
+Caesar’s crossing has a reason in the course freely chosen by God. Leibniz says the contrary can be conceived without contradiction. Holding the connection within that course fixed, the proof asks where such a contrary case could fall.
 
 > contingente, quoyqu’elle soit certaine
 
-*Countermodel*
+*Conditional inference*
 
-D selected course · P crossing the Rubicon · true actual index
+W possible cases · D selected course obtains · P Caesar crosses the Rubicon · a actual case
 
 **Formal logic**
 
 ```text
-∃ D P : 𝔹 → Prop, D(true) ∧ (∀ w, D(w) ⟶ P(w)) ∧ P(true) ∧ (∃ w, ¬ P(w))
+∀ (W : 𝒰) (D P : W → Prop) (a : W), D(a) ⟶ (∀ w, D(w) ⟶ P(w)) ⟶ P(a) ∧ ((∃ w, ¬
+P(w)) ↔ ∃ w, ¬ D(w) ∧ ¬ P(w))
 ```
+
+**Back-translation**
+
+If the selected course obtains in the actual case and Caesar crosses in every case following that course, he actually crosses. A possible case in which he fails to cross exists exactly when such a case exists outside the selected course.
+
+**Scope of the reconstruction**
+
+The possibility of the contrary still requires an argument. The theorem permits any range of cases and gives no rule for choosing among them.
 
 [Lean 4 · rubiconConditional](../../corpus/chapters/Leibniz.lean#L20)
 
 ```lean
-theorem rubiconConditional :
-    ∃ D P : Bool → Prop, D true ∧ (∀ w, D w → P w) ∧ P true ∧
-      (∃ w, ¬ P w)
+theorem rubiconConditional {W : Type} (D P : W → Prop) (a : W)
+    (selected : D a) (settled : ∀ w, D w → P w) :
+    P a ∧ ((∃ w, ¬ P w) ↔ ∃ w, ¬ D w ∧ ¬ P w)
 ```
 
 ## LBN-003
@@ -88,7 +105,15 @@ Weight × height lifting effect · weight × speed quantity of motion
 (1 * 4 : ℕ) = 4 * 1 ∧ (1 * 2 : ℕ) ≠ 4 * 1
 ```
 
-[Lean 4 · equalLiftUnequalMotion](../../corpus/chapters/Leibniz.lean#L32)
+**Back-translation**
+
+One times four equals four times one, while one times two differs from four times one.
+
+**Scope of the reconstruction**
+
+The products measure lifting effect and quantity of motion under the given weights, heights and speeds. The arithmetic supplies no physical law relating fall and rise.
+
+[Lean 4 · equalLiftUnequalMotion](../../corpus/chapters/Leibniz.lean#L31)
 
 ```lean
 theorem equalLiftUnequalMotion :
@@ -117,7 +142,15 @@ n, x(n+1) = f(x(n))) ⟶ (∀ n, y(n+1) = g(y(n))) ⟶ R(x(0),y(0)) ⟶ (∀ a b
 R(f(a),g(b))) ⟶ ∀ n, R(x(n),y(n))
 ```
 
-[Lean 4 · concordantPaths](../../corpus/chapters/Leibniz.lean#L38)
+**Back-translation**
+
+Suppose each sequence advances by its own rule. If their initial states correspond and every corresponding pair advances to another corresponding pair, their states correspond at every natural-number step.
+
+**Scope of the reconstruction**
+
+Coordination of the rules is assumed. Induction establishes its persistence while leaving the choice of those rules unexplained.
+
+[Lean 4 · concordantPaths](../../corpus/chapters/Leibniz.lean#L37)
 
 ```lean
 theorem concordantPaths {A B : Type} (x : Nat → A) (y : Nat → B)
@@ -150,7 +183,15 @@ n copy index counted backwards · n+1 prior exemplar · C texts · f, g contents
 g(n+1) ∧ f(n) ≠ g(n))
 ```
 
-[Lean 4 · earlierCopies](../../corpus/chapters/Leibniz.lean#L53)
+**Back-translation**
+
+Every copy index has a larger successor and no index bounds them all. For any two different texts there are two series starting with those texts in which each copy agrees with its preceding exemplar and the series differ at every index.
+
+**Scope of the reconstruction**
+
+The model stipulates an endless series and perfect copying. It tests the determination of content while taking the existence of copies for granted.
+
+[Lean 4 · earlierCopies](../../corpus/chapters/Leibniz.lean#L52)
 
 ```lean
 theorem earlierCopies :
@@ -181,7 +222,15 @@ seen observed cases · P unrestricted test predicate
 (∀ x, seen(x))
 ```
 
-[Lean 4 · examplesAndCoverage](../../corpus/chapters/Leibniz.lean#L65)
+**Back-translation**
+
+Every predicate that holds of each observed instance holds of every instance exactly when every instance is observed.
+
+**Scope of the reconstruction**
+
+The test can use being observed as a predicate. The auxiliary result gives a predicate holding on any given initial segment and failing at the next index. Even universal coverage in one domain would leave modal necessity open.
+
+[Lean 4 · examplesAndCoverage](../../corpus/chapters/Leibniz.lean#L64)
 
 ```lean
 theorem examplesAndCoverage {A : Type} (seen : A → Prop) :
@@ -189,7 +238,7 @@ theorem examplesAndCoverage {A : Type} (seen : A → Prop) :
     (∀ x, seen x)
 ```
 
-[Related proof · unobservedNext](../../corpus/chapters/Leibniz.lean#L74)
+[Related proof · unobservedNext](../../corpus/chapters/Leibniz.lean#L73)
 
 ## LBN-007
 
@@ -213,7 +262,15 @@ owner(y)) ⟶ (∀ x y, T(x,y) ⟶ owner(x) = owner(y)) ⟶ ∀ x z : S, Chain((
 ∨ T(i,j)),x,z) ⟶ owner(x) = owner(z)
 ```
 
-[Lean 4 · memoryWithTestimony](../../corpus/chapters/Leibniz.lean#L84)
+**Back-translation**
+
+If both memory links and testimonial links connect stages attributed to the same person, the endpoints of any finite chain of these links, including an empty chain, belong to the same person.
+
+**Scope of the reconstruction**
+
+The auxiliary example permits a false attribution by testimony. The main proof requires the trustworthiness of every link it admits and supplies no criterion of legal responsibility.
+
+[Lean 4 · memoryWithTestimony](../../corpus/chapters/Leibniz.lean#L83)
 
 ```lean
 theorem memoryWithTestimony {S A : Type} (R T : S → S → Prop) (owner : S → A)
@@ -223,7 +280,7 @@ theorem memoryWithTestimony {S A : Type} (R T : S → S → Prop) (owner : S →
     owner x = owner z
 ```
 
-[Related proof · mistakenTestimony](../../corpus/chapters/Leibniz.lean#L94)
+[Related proof · mistakenTestimony](../../corpus/chapters/Leibniz.lean#L93)
 
 ## LBN-008
 
@@ -247,7 +304,15 @@ w, ∀ v, q(v) ≤ q(w)) ⟶ ¬ (∃ w, made(w))) ∧ (∀ a, made(a) ⟶ ((∀ 
 ⟶ w = a) ↔ (∀ w, q(w) = q(a) ⟶ w = a)))
 ```
 
-[Lean 4 · uniquelyBest](../../corpus/chapters/Leibniz.lean#L100)
+**Back-translation**
+
+Suppose every created world scores at least as high as any candidate. If no candidate attains a highest score, none is created. For each created world, it is the unique optimum exactly when no distinct world ties its score.
+
+**Scope of the reconstruction**
+
+The ranking by natural numbers and the auxiliary example of tied scores test what the optimization rule alone implies. The creation of a world is left open.
+
+[Lean 4 · uniquelyBest](../../corpus/chapters/Leibniz.lean#L99)
 
 ```lean
 theorem uniquelyBest {W : Type} (q : W → Nat) (made : W → Prop)
@@ -257,7 +322,7 @@ theorem uniquelyBest {W : Type} (q : W → Nat) (made : W → Prop)
       (∀ w, q w = q a → w = a)))
 ```
 
-[Related proof · tiedPlans](../../corpus/chapters/Leibniz.lean#L114)
+[Related proof · tiedPlans](../../corpus/chapters/Leibniz.lean#L113)
 
 ## LBN-009
 
@@ -280,7 +345,15 @@ D discharge of duty · S remaining at the post · I intervention in town
 S(a)) ⟶ (∀ a, I(a) ⟶ ¬ D(a)) ∧ (∃ a, D(a) ∧ ¬ I(a))
 ```
 
-[Lean 4 · guardOnDuty](../../corpus/chapters/Leibniz.lean#L120)
+**Back-translation**
+
+Assume duty can be fulfilled, fulfilling it requires remaining at the post and intervening would mean leaving it. Every intervention would violate duty, and some way of fulfilling duty involves no intervention.
+
+**Scope of the reconstruction**
+
+The result concerns the officer’s available conduct. What the soldiers will do and whether anyone else intervenes are unspecified.
+
+[Lean 4 · guardOnDuty](../../corpus/chapters/Leibniz.lean#L119)
 
 ```lean
 theorem guardOnDuty {A : Type} (D S I : A → Prop)
@@ -311,7 +384,15 @@ I intelligence · S spontaneity · D determining conditions · A action · w act
 (∃ u, ¬ A(u)) ⟶ A(w) ∧ (I ∧ S ∧ ∃ u, ¬ A(u)) ∧ (∃ u, ¬ D(u) ∧ ¬ A(u))
 ```
 
-[Lean 4 · freedomAndOrder](../../corpus/chapters/Leibniz.lean#L130)
+**Back-translation**
+
+Grant intelligence and spontaneity. Suppose the determining conditions actually obtain and always secure the action, and some possible case lacks the action. The action actually occurs, intelligence and spontaneity coexist with a possible contrary case, and in some such case the determining conditions are absent.
+
+**Scope of the reconstruction**
+
+The contrary case and the two capacities enter as separate premises. Intelligence and spontaneity play no role in the inference about where the contrary case falls.
+
+[Lean 4 · freedomAndOrder](../../corpus/chapters/Leibniz.lean#L129)
 
 ```lean
 theorem freedomAndOrder {W : Type} (I S : Prop) (D A : W → Prop) (w : W)
@@ -341,7 +422,15 @@ P internal marks · F instantiation
 (∀ p, F(p,x) ↔ F(p,y)) ⟶ x = y)
 ```
 
-[Lean 4 · internalDiscernment](../../corpus/chapters/Leibniz.lean#L138)
+**Back-translation**
+
+Every distinct pair differs on at least one nominated internal mark exactly when agreement on all nominated marks entails identity.
+
+**Scope of the reconstruction**
+
+The range of marks must already capture what may count as an intrinsic difference. Both directions use classical reasoning.
+
+[Lean 4 · internalDiscernment](../../corpus/chapters/Leibniz.lean#L137)
 
 ```lean
 theorem internalDiscernment {A P : Type} (F : P → A → Prop) :
@@ -370,7 +459,15 @@ S seek the explanation in simple substance · M mechanical account · explains p
 explains(p)) ⟶ ¬ M ∧ ((S ∨ M) ⟶ S)
 ```
 
-[Lean 4 · millTest](../../corpus/chapters/Leibniz.lean#L154)
+**Back-translation**
+
+If a mechanical explanation would be discoverable in some inspected item and none explains perception, a mechanical explanation is excluded. If a simple substance or a mechanical account exhausts the options, the inquiry must turn to simple substance.
+
+**Scope of the reconstruction**
+
+The auxiliary model grants a mechanical explanation that inspection fails to locate. The further move to simple substance depends on a separate restriction of the alternatives.
+
+[Lean 4 · millTest](../../corpus/chapters/Leibniz.lean#L153)
 
 ```lean
 theorem millTest {P : Type} (M S : Prop) (explains : P → Prop)
@@ -379,7 +476,7 @@ theorem millTest {P : Type} (M S : Prop) (explains : P → Prop)
     ¬ M ∧ ((S ∨ M) → S)
 ```
 
-[Related proof · millWithoutLocalization](../../corpus/chapters/Leibniz.lean#L164)
+[Related proof · millWithoutLocalization](../../corpus/chapters/Leibniz.lean#L163)
 
 ## LBN-013
 
@@ -402,7 +499,15 @@ P perception · A apperception · n+1 awakening
 A(n+1) ⟶ ¬ A(0) ⟶ P(0) ∧ ¬ A(0)
 ```
 
-[Lean 4 · perceptionBeforeAwakening](../../corpus/chapters/Leibniz.lean#L171)
+**Back-translation**
+
+Suppose awareness entails perception and, up to awakening, every perception at the next step requires one at the preceding step. If there is awareness at awakening and none at the starting time, there is perception at that starting time without awareness.
+
+**Scope of the reconstruction**
+
+A finite succession of indices substitutes for the intervening course of natural change. The starting index can be chosen during the interval of unawareness.
+
+[Lean 4 · perceptionBeforeAwakening](../../corpus/chapters/Leibniz.lean#L170)
 
 ```lean
 theorem perceptionBeforeAwakening (P A : Nat → Prop) (n : Nat)
@@ -418,30 +523,37 @@ theorem perceptionBeforeAwakening (P A : Nat → Prop) (n : Nat)
 
 G. W. Leibniz · Principes de la nature et de la grâce fondés en raison · [§§ 7–8, Janet I, p. 727](<https://fr.wikisource.org/wiki/Principes_de_la_nature_et_de_la_gr%C3%A2ce#:~:text=hors%20de%20cette%20suite%20des%20choses%20contingentes>)
 
-Tracing a motion back to a previous motion still leaves the existence and arrangement of the series to be explained. The reconstruction starts with a final ground of the series. Its terminal character excludes contingency. Calling it necessary also requires that anything lacking necessity would need a further reason.
+Tracing a movement to a previous movement leaves the existence of the series to be explained. Leibniz says that a sufficient reason in need of no further reason must be outside this series. The reconstruction first excludes contingency, then examines the additional step to necessary existence for that same ground.
 
 > hors de cette suite des choses contingentes
 
 *Conditional inference*
 
-G ultimate ground · C contingent series · N necessary existence · R further reason
+G final ground of the series · C contingent member · N necessary existence · R(y,x) y gives a further reason for x
 
 **Formal logic**
 
 ```text
 ∀ (A : 𝒰) (G C N : A → Prop) (R : A → A → Prop), (∃ x, G(x)) ⟶ (∀ x, C(x) ⟶ ∃ y,
-R(y,x)) ⟶ (∀ x, G(x) ⟶ ¬ (∃ y, R(y,x))) ⟶ (∀ x, ¬ N(x) ⟶ ∃ y, R(y,x)) ⟶ ∃ x, G(x) ∧
-¬ C(x) ∧ N(x)
+R(y,x)) ⟶ (∀ x, G(x) ⟶ ¬ (∃ y, R(y,x))) ⟶ ∃ x, G(x) ∧ ¬ C(x) ∧ ((¬ N(x) ⟶ ∃ y,
+R(y,x)) ⟶ N(x))
 ```
 
-[Lean 4 · beyondTheSeries](../../corpus/chapters/Leibniz.lean#L188)
+**Back-translation**
+
+Assume a final ground exists, every contingent member has a further reason, and no final ground has one. Some final ground then lies outside the contingent series. For that ground, if lacking necessity would require a further reason, it exists necessarily.
+
+**Scope of the reconstruction**
+
+The existence of a final ground enters as a premise. The step to necessity requires the additional conditional only for the ground in question.
+
+[Lean 4 · beyondTheSeries](../../corpus/chapters/Leibniz.lean#L187)
 
 ```lean
 theorem beyondTheSeries {A : Type} (G C N : A → Prop) (R : A → A → Prop)
     (ground : ∃ x, G x) (contingent : ∀ x, C x → ∃ y, R y x)
-    (terminal : ∀ x, G x → ¬ ∃ y, R y x)
-    (contrast : ∀ x, ¬ N x → ∃ y, R y x) :
-    ∃ x, G x ∧ ¬ C x ∧ N x
+    (terminal : ∀ x, G x → ¬ ∃ y, R y x) :
+    ∃ x, G x ∧ ¬ C x ∧ ((¬ N x → ∃ y, R y x) → N x)
 ```
 
 ## LBN-015
@@ -466,7 +578,15 @@ k, pos(x) = pos(y) ⟶ (reason(k,x) ↔ reason(k,y))) ⟶ (x ≠ y ⟶ ∃ k, re
 reason(k,y)) ⟶ x = y
 ```
 
-[Lean 4 · reversalOfSpace](../../corpus/chapters/Leibniz.lean#L198)
+**Back-translation**
+
+Take two arrangements with the same relative configuration. Suppose each candidate reason applies to the first exactly when it applies to the second, and their being distinct would require a reason applying to the first alone of the two. The arrangements coincide.
+
+**Scope of the reconstruction**
+
+Invariance rules out a reason that distinguishes this pair by absolute location. Whether such a distinction is admissible belongs to the dispute with Clarke.
+
+[Lean 4 · reversalOfSpace](../../corpus/chapters/Leibniz.lean#L196)
 
 ```lean
 theorem reversalOfSpace {W C K : Type} (pos : W → C) (reason : K → W → Prop)
@@ -497,7 +617,15 @@ S, T source of perfection · l, m principle and prime matter · 0, 1, 2 principl
 T(0) ∧ T(1) ∧ ¬ T(2) ∧ (0 : ℕ) ≠ 1)
 ```
 
-[Lean 4 · liAndMatter](../../corpus/chapters/Leibniz.lean#L209)
+**Back-translation**
+
+If Li is a source of perfection and prime matter lacks this attribute, they differ. A separate assignment on natural numbers gives that attribute to two distinct indices, zero and one, while withholding it from two.
+
+**Scope of the reconstruction**
+
+The indices illustrate how Li and God might share one attribute. Whether Leibniz’s reading of the reports warrants their identification requires other premises.
+
+[Lean 4 · liAndMatter](../../corpus/chapters/Leibniz.lean#L207)
 
 ```lean
 theorem liAndMatter {A : Type} (S : A → Prop) (l m : A) :
@@ -528,7 +656,15 @@ c whole · body ranges over the whole and its parts by hypothesis · part proper
 B(x)) ∧ (∀ x, M(x) ⟶ P(x)))
 ```
 
-[Lean 4 · moverOfWhole](../../corpus/chapters/Leibniz.lean#L218)
+**Back-translation**
+
+Suppose every body is the whole or part of it and something else moves the whole. Excluding parts as movers yields an incorporeal mover. A separate model with whole zero satisfies the initial conditions while making every individual bodily and every mover a part.
+
+**Scope of the reconstruction**
+
+The proof assumes motion and a distinct mover. The additional exclusion is what disallows the numerical example. It leaves the later inference to infinite power untouched.
+
+[Lean 4 · moverOfWhole](../../corpus/chapters/Leibniz.lean#L216)
 
 ```lean
 theorem moverOfWhole {A : Type} (body part moves : A → Prop) (c : A)
@@ -562,7 +698,15 @@ recognize(x) ⟶ (∀ y, y ≠ x ⟶ ∃ k, has(k,x) ∧ ¬ has(k,y)) ⟶ (∃ y
 ∃ k, say(k) ∧ has(k,x) ∧ ¬ has(k,y))
 ```
 
-[Lean 4 · discriminatingMarks](../../corpus/chapters/Leibniz.lean#L236)
+**Back-translation**
+
+Suppose an object is recognized. For each rival there is a mark the object has and that rival lacks, yet one rival shares all the object’s articulable marks. The object is recognized and has at least one inarticulable mark. For at least one rival, no articulable mark of the object distinguishes it from that rival.
+
+**Scope of the reconstruction**
+
+The rival sharing all statable marks is a premise. Failure on that comparison leaves open which other comparisons a spoken description could settle.
+
+[Lean 4 · discriminatingMarks](../../corpus/chapters/Leibniz.lean#L234)
 
 ```lean
 theorem discriminatingMarks {X K : Type} (has : K → X → Prop) (say : K → Prop)
@@ -596,7 +740,15 @@ composite(x)) ⟶ (∀ x, composite(x) ⟶ ∃ y, simple(y) ∧ part(y,x)) ⟶ (
 part(y,x) ∧ simple(y) ∧ ¬ extended(y)
 ```
 
-[Lean 4 · constituent](../../corpus/chapters/Leibniz.lean#L251)
+**Back-translation**
+
+Assume a composite exists, each composite has a simple constituent, simples lack proper parts and everything extended has a proper part. Then some composite has a simple, unextended constituent.
+
+**Scope of the reconstruction**
+
+The existence of a simple constituent comes from the account of aggregation. The proof adds the conclusion about extension for that constituent.
+
+[Lean 4 · constituent](../../corpus/chapters/Leibniz.lean#L249)
 
 ```lean
 theorem constituent {A : Type} (composite simple extended : A → Prop)
@@ -613,29 +765,39 @@ theorem constituent {A : Type} (composite simple extended : A → Prop)
 
 G. W. Leibniz · La Monadologie · [§§7, 10–11, Janet I, pp. 707–708](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=un%20principe%20interne>)
 
-A created monad undergoes change, and nothing enters it from outside. To infer an internal source, the model makes explicit the assumption that a natural change has some internal or external source. The exclusion of external influence then settles which source can account for the change.
+Leibniz argues that a created monad undergoes continual change yet nothing can enter it from outside. What can account for its natural changes? The proof starts by granting some principle of change, then checks its relation to the monad in question.
 
 > un principe interne
 
 *Conditional inference*
 
-A creatures · S simple · C undergoing natural change · I internal source · E external influence
+A creatures · K principles · S simple · C undergoes natural change · origin(k,x) k accounts for the change of x · inside(k,x) k is internal to x
 
 **Formal logic**
 
 ```text
-∀ (A : 𝒰) (S C I E : A → Prop), (∀ x, S(x) ⟶ C(x)) ⟶ (∀ x, C(x) ⟶ I(x) ∨ E(x)) ⟶ (∀
-x, S(x) ⟶ ¬ E(x)) ⟶ ∀ x, S(x) ⟶ C(x) ∧ I(x)
+∀ (A K : 𝒰) (S C : A → Prop) (origin inside : K → A → Prop), (∀ x, S(x) ⟶ C(x)) ⟶ (∀
+x, C(x) ⟶ ∃ k, origin(k,x)) ⟶ (∀ x k, S(x) ⟶ ¬ inside(k,x) ⟶ ¬ origin(k,x)) ⟶ ∀ x,
+S(x) ⟶ C(x) ∧ ∃ k, origin(k,x) ∧ inside(k,x)
 ```
 
-[Lean 4 · sourceOfChange](../../corpus/chapters/Leibniz.lean#L262)
+**Back-translation**
+
+Suppose every created simple undergoes natural change and every creature undergoing natural change has some source of that change. No principle external to a simple can be such a source for it. Every created simple then undergoes natural change and has an internal source of that change.
+
+**Scope of the reconstruction**
+
+Being outside is read as failing to be internal to this particular simple. Classical reasoning is needed to infer internality on that reading. The proof supplies no thesis of a unique source.
+
+[Lean 4 · sourceOfChange](../../corpus/chapters/Leibniz.lean#L261)
 
 ```lean
-theorem sourceOfChange {A : Type} (S C I E : A → Prop)
+theorem sourceOfChange {A K : Type} (S C : A → Prop)
+    (origin inside : K → A → Prop)
     (changes : ∀ x, S x → C x)
-    (sources : ∀ x, C x → I x ∨ E x)
-    (closed : ∀ x, S x → ¬ E x) :
-    ∀ x, S x → C x ∧ I x
+    (sources : ∀ x, C x → ∃ k, origin k x)
+    (closed : ∀ x k, S x → ¬ inside k x → ¬ origin k x) :
+    ∀ x, S x → C x ∧ ∃ k, origin k x ∧ inside k x
 ```
 
 ## LBN-021
@@ -650,28 +812,38 @@ Combining the opening account of composition with the later account of change re
 
 *Joint consequence*
 
-A creatures · B composite · S simple · X extended · C changing · I internal source · E external influence · P proper part
+A creatures · K principles · S simple · C undergoes natural change · origin(k,x) k accounts for the change of x · inside(k,x) k is internal to x · B composite · X extended · P(y,x) y proper part of x
 
 Uses [LBN-019](#lbn-019) · [LBN-020](#lbn-020)
 
 **Formal logic**
 
 ```text
-∀ (A : 𝒰) (B S X C I E : A → Prop) (P : A → A → Prop), (∃ x, B(x)) ⟶ (∀ x, B(x) ⟶ ∃
-y, S(y) ∧ P(y,x)) ⟶ (∀ y, S(y) ⟶ ¬ ∃ z, P(z,y)) ⟶ (∀ y, X(y) ⟶ ∃ z, P(z,y)) ⟶ (∀ x,
-S(x) ⟶ C(x)) ⟶ (∀ x, C(x) ⟶ I(x) ∨ E(x)) ⟶ (∀ x, S(x) ⟶ ¬ E(x)) ⟶ ∃ y, S(y) ∧ ¬ X(y)
-∧ C(y) ∧ I(y)
+∀ (A K : 𝒰) (B S X C : A → Prop) (P : A → A → Prop) (origin inside : K → A → Prop),
+(∃ x, B(x)) ⟶ (∀ x, B(x) ⟶ ∃ y, S(y) ∧ P(y,x)) ⟶ (∀ y, S(y) ⟶ ¬ ∃ z, P(z,y)) ⟶ (∀ y,
+X(y) ⟶ ∃ z, P(z,y)) ⟶ (∀ x, S(x) ⟶ C(x)) ⟶ (∀ x, C(x) ⟶ ∃ k, origin(k,x)) ⟶ (∀ x k,
+S(x) ⟶ ¬ inside(k,x) ⟶ ¬ origin(k,x)) ⟶ ∃ x y, B(x) ∧ P(y,x) ∧ S(y) ∧ ¬ X(y) ∧ C(y)
+∧ ∃ k, origin(k,y) ∧ inside(k,y)
 ```
 
-[Lean 4 · createdSimple](../../corpus/chapters/Leibniz.lean#L271)
+**Back-translation**
+
+Assume a composite exists, every composite has a simple constituent, simples lack proper parts and extended things have proper parts. Every created simple undergoes natural change, every creature undergoing such change has a source of it, and no external principle accounts for a simple’s change. Some composite has a simple, unextended constituent that undergoes natural change and has an internal source of that change.
+
+**Scope of the reconstruction**
+
+The same constituent witnesses simplicity, lack of extension and change. The domain is restricted to creatures so the inference never applies the law of created change to God.
+
+[Lean 4 · createdSimple](../../corpus/chapters/Leibniz.lean#L274)
 
 ```lean
-theorem createdSimple {A : Type} (B S X C I E : A → Prop) (P : A → A → Prop)
+theorem createdSimple {A K : Type} (B S X C : A → Prop) (P : A → A → Prop)
+    (origin inside : K → A → Prop)
     (b : ∃ x, B x) (g : ∀ x, B x → ∃ y, S y ∧ P y x)
     (i : ∀ y, S y → ¬ ∃ z, P z y) (d : ∀ y, X y → ∃ z, P z y)
-    (c : ∀ x, S x → C x) (f : ∀ x, C x → I x ∨ E x)
-    (e : ∀ x, S x → ¬ E x) :
-    ∃ y, S y ∧ ¬ X y ∧ C y ∧ I y
+    (c : ∀ x, S x → C x) (f : ∀ x, C x → ∃ k, origin k x)
+    (e : ∀ x k, S x → ¬ inside k x → ¬ origin k x) :
+    ∃ x y, B x ∧ P y x ∧ S y ∧ ¬ X y ∧ C y ∧ ∃ k, origin k y ∧ inside k y
 ```
 
 ## LBN-022
@@ -697,7 +869,15 @@ Uses [LBN-005](#lbn-005)
 R(y,z))
 ```
 
-[Lean 4 · localReasons](../../corpus/chapters/Leibniz.lean#L282)
+**Back-translation**
+
+There is a relation on natural numbers giving every member at least one earlier reason, always at a higher index. No member of this series lacks a further reason.
+
+**Scope of the reconstruction**
+
+The witness supplies local reasons throughout the series. A sufficient reason for the existence of the entire series would answer a different question.
+
+[Lean 4 · localReasons](../../corpus/chapters/Leibniz.lean#L286)
 
 ```lean
 theorem localReasons :
@@ -725,16 +905,23 @@ Uses [LBN-014](#lbn-014)
 
 ```text
 ∀ (A : 𝒰) (G C N : A → Prop) (R : A → A → Prop), (∃ x, G(x)) ⟶ (∀ x, C(x) ⟶ ∃ y,
-R(y,x)) ⟶ (∀ x, G(x) ⟶ ¬ ∃ y, R(y,x)) ⟶ (∀ x, ¬ N(x) ⟶ C(x)) ⟶ (∃ x, G(x) ∧ ¬ C(x) ∧
-N(x)) ∧ ¬ (∀ x, C(x))
+R(y,x)) ⟶ (∀ x, G(x) ⟶ ¬ (∃ y, R(y,x))) ⟶ ¬ (∀ x, C(x)) ∧ ((∀ x, ¬ N(x) ⟶ C(x)) ⟶ ∃
+x, G(x) ∧ ¬ C(x) ∧ N(x))
 ```
 
-[Lean 4 · seriesAndNecessity](../../corpus/chapters/Leibniz.lean#L296)
+**Back-translation**
+
+Suppose a final ground exists, every contingent being has a further reason and no final ground has one. It follows that not everything is contingent. If every being lacking necessity is contingent, some final ground is both noncontingent and necessary.
+
+**Scope of the reconstruction**
+
+Only the second conclusion assumes the division of beings. The existence of a final ground is granted at the outset and its uniqueness remains open.
+
+[Lean 4 · seriesAndNecessity](../../corpus/chapters/Leibniz.lean#L300)
 
 ```lean
 theorem seriesAndNecessity {A : Type} (G C N : A → Prop) (R : A → A → Prop)
     (series : ∃ x, G x) (psr : ∀ x, C x → ∃ y, R y x)
-    (finality : ∀ x, G x → ¬ ∃ y, R y x)
-    (division : ∀ x, ¬ N x → C x) :
-    (∃ x, G x ∧ ¬ C x ∧ N x) ∧ ¬ (∀ x, C x)
+    (finality : ∀ x, G x → ¬ ∃ y, R y x) :
+    ¬ (∀ x, C x) ∧ ((∀ x, ¬ N x → C x) → ∃ x, G x ∧ ¬ C x ∧ N x)
 ```

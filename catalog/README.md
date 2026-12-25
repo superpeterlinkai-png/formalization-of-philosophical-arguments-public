@@ -1,10 +1,21 @@
 # Formalization database
 
+[Back-translations and semantic review](../corpus/SEMANTICS.md) · [Four tests of scope](../corpus/TranslationTests.lean)
+
 [Browse the argument index](INDEX.md) · [Case concordance](../corpus/paper/cases.csv) · [Kant concordance](../studies/kant/lean/ProofIndex.csv) · [Adding a chapter](chapters/README.md)
 
 The database has two levels. A theorem has a name, statement, location and Lean dependencies. An argument is a reading of a passage or a proposition in a research article. One argument may require several proofs. Several arguments may cite different parts of one theorem. Neither the number of theorems nor the number of readings measures how many independent arguments an author made.
 
 ## Read in context
+
+The `alignment` table holds a back-translation of each displayed proposition and a note on its scope. Read it alongside the source account. For Q07 the two historical arguments have separate labels within one source entry.
+
+~~~sql
+SELECT a.id, s.explanation, a.formula, b.back_translation, b.scope_note, p.name
+FROM argument a JOIN source_reading s ON a.id = s.argument_id
+JOIN alignment b ON a.id = b.argument_id JOIN proof p ON a.id = p.argument_id
+WHERE a.id IN ('C01', 'C24', 'Q07');
+~~~
 
 [Passages and proof limits](../corpus/READINGS.md) places the mathematical tests alongside the author’s argument. In a local database, query `SELECT argument_id, explanation FROM source_reading WHERE argument_id = 'C24'` for the corresponding reading.
 
@@ -25,7 +36,7 @@ WHERE a.id IN ('LBN-016','HUM-003','HUS-006');
 
 ## Edition notes
 
-The [argument map](STRUCTURE.md) separates philosophical affinities from Lean dependencies. The [notation supplement](annotations.json) restores types and implicit arguments in 30 of the 4,391 base formulae. In a subscript written as `prior[x:=x,y:=y]`, the two assignments supply named implicit parameters. The local database applies this supplement, including the type of the second projection occurrence in C37. The historical JSONL preserves the archived notation. Consult the revised papers for the new readings. For C26–C29 the catalogue labels the modern neighbourhood models explicitly. C50 distinguishes the relevant pages of the author's first proofs.
+The [argument map](STRUCTURE.md) separates philosophical affinities from Lean dependencies. The [notation supplement](annotations.json) clarifies grouping, types and implicit arguments in 31 of the 4,391 base formulae. In a subscript written as `prior[x:=x,y:=y]`, the two assignments supply named implicit parameters. The local database applies this supplement, including the type of the second projection occurrence in C37. The historical JSONL preserves the archived notation. Consult the revised papers for the new readings. For C26–C29 the catalogue labels the modern neighbourhood models explicitly. C50 distinguishes the relevant pages of the author's first proofs.
 
 ## Data and scope
 

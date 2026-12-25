@@ -65,6 +65,14 @@ Used by [SPN-044](#spn-044)
 m.through x y ∧ ¬ m.through y x
 ```
 
+**Back-translation**
+
+Every mode is in some substance through which it is conceived. That substance is never conceived through this mode.
+
+**Scope of the reconstruction**
+
+The definition of a mode already supplies a distinct substantial bearer. The asymmetry concerns conception and says nothing about which came earlier.
+
 [Lean 4 · p1Priority](../../corpus/chapters/Spinoza.lean#L55)
 
 ```lean
@@ -97,6 +105,14 @@ Used by [SPN-007](#spn-007)
 common y x ⟶ (∃ a, m.attr y a ∧ m.attr x a) ∨ m.through y x ∨ m.through x y) ⟶ ∀ (y
 x : X), (m.Sub y) ⟶ (m.Sub x) ⟶ (¬ ∃ a, m.attr y a ∧ m.attr x a) ⟶ ¬ common y x
 ```
+
+**Back-translation**
+
+Under the Part I assumptions, take any relation of commonality requiring a shared attribute or conceptual dependence in either direction. Two substances with no shared attribute lack this commonality.
+
+**Scope of the reconstruction**
+
+Which relations count as grounds of commonality is a condition on the interpretation of Ip2.
 
 [Lean 4 · p1Apart](../../corpus/chapters/Spinoza.lean#L62)
 
@@ -134,6 +150,14 @@ Used by [SPN-007](#spn-007)
 common y x ⟶ ¬ m.through x y) ⟶ ∀ (y x : X), (¬ common y x) ⟶ ¬ m.causes y x
 ```
 
+**Back-translation**
+
+Assume the Part I rules and that lacking common ground excludes conception of the second thing through the first. Whenever the pair lacks common ground, the first does not cause the second.
+
+**Scope of the reconstruction**
+
+The formula excludes a causal link for the given pair. The Latin claim about impossibility has no separate modal operator here.
+
 [Lean 4 · p1NoCommon](../../corpus/chapters/Spinoza.lean#L79)
 
 ```lean
@@ -150,29 +174,40 @@ Benedictus de Spinoza · Ethica · [Ip4 · Ia1, Id3–5](<https://www.iliesi.cnr
 
 [Proposition schema · Ip4](../ETHICA.md#ip4)
 
-Proposition 4 speaks of distinct things. The test concerns actual substances and assumes an identity criterion once differences of attributes and affections are exhausted.
+Ip4 asks what distinguishes things outside the intellect. Spinoza invokes substances, their attributes and their affections. The later move of setting affections aside enters only in the next step of Ip5.
 
 > Duae, aut plures res distinctae, vel inter se distinguuntur ex diversitate attributorum substantiarum, vel ex diversitate earundem affectionum.
 
 *Conditional inference*
 
-exhaust equality test · Diff mismatch of attributes · onlyModes purely modal distinction
+actual existent · Sub substance · attr has an attribute · onlyModes distinguished only by affections · Diff disagreement over an attribute
 
 Used by [SPN-005](#spn-005)
 
 **Formal logic**
 
 ```text
-∀ (X A E : 𝒰) (m : P1Lang X A E), (P1Base m) ⟶ ∀ (x y : X), (m.actual x) ⟶ (m.actual
-y) ⟶ (m.Sub x) ⟶ (m.Sub y) ⟶ (x ≠ y) ⟶ m.Diff x y ∨ m.onlyModes x y
+∀ (X A E : 𝒰) (m : P1Lang X A E) (x y : X), m.actual x ⟶ m.actual y ⟶ m.Sub x ⟶
+m.Sub y ⟶ (m.actual x ⟶ m.actual y ⟶ m.Sub x ⟶ m.Sub y ⟶ (∀ a, m.attr x a ↔ m.attr y
+a) ⟶ ¬ m.onlyModes x y ⟶ x = y) ⟶ x ≠ y ⟶ m.Diff x y ∨ m.onlyModes x y
 ```
 
-[Lean 4 · p1Distinction](../../corpus/chapters/Spinoza.lean#L85)
+**Back-translation**
+
+For two actual substances, suppose agreement in every attribute together with absence of a merely modal distinction entails identity. If the substances are distinct, some attribute differs or the distinction is merely modal.
+
+**Scope of the reconstruction**
+
+Ip4 ranges over things. This test restricts the pair to substances. The identity criterion supplies the alternatives, leaving the dismissal of modal differences to Ip5.
+
+[Lean 4 · p1Distinction](../../corpus/chapters/Spinoza.lean#L87)
 
 ```lean
-theorem p1Distinction {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
-    {x y : X} (ex : m.actual x) (ey : m.actual y) (sx : m.Sub x) (sy : m.Sub y) (ne : x ≠ y) :
-    m.Diff x y ∨ m.onlyModes x y
+theorem p1Distinction {X A E : Type} {m : P1Lang X A E} {x y : X}
+    (ex : m.actual x) (ey : m.actual y) (sx : m.Sub x) (sy : m.Sub y)
+    (exhaust : m.actual x → m.actual y → m.Sub x → m.Sub y →
+      (∀ a, m.attr x a ↔ m.attr y a) → ¬ m.onlyModes x y → x = y)
+    (ne : x ≠ y) : m.Diff x y ∨ m.onlyModes x y
 ```
 
 ## SPN-005
@@ -202,7 +237,15 @@ Used by [SPN-006](#spn-006)
 y) ⟶ (m.Sub x) ⟶ (m.Sub y) ⟶ (x ≠ y) ⟶ m.Diff x y
 ```
 
-[Lean 4 · p1Distinguish](../../corpus/chapters/Spinoza.lean#L95)
+**Back-translation**
+
+Under the Part I rules, every pair of distinct actual substances differs in at least one attribute.
+
+**Scope of the reconstruction**
+
+The rule called discard carries the argument for setting affections aside. The conclusion still permits overlap in other attributes.
+
+[Lean 4 · p1Distinguish](../../corpus/chapters/Spinoza.lean#L99)
 
 ```lean
 theorem p1Distinguish {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x y : X} (ex : m.actual x) (ey : m.actual y)
@@ -237,7 +280,15 @@ Used by [SPN-007](#spn-007) · [SPN-011](#spn-011) · [SPN-016](#spn-016) · [SP
 x = y
 ```
 
-[Lean 4 · p1Shared](../../corpus/chapters/Spinoza.lean#L100)
+**Back-translation**
+
+Given the Part I rules and an attribute key determining essence, any two actual substances possessing a common attribute coincide.
+
+**Scope of the reconstruction**
+
+An attribute must pick out the same essence whichever bearer has it. This interpretation of Id4 does much of the work.
+
+[Lean 4 · p1Shared](../../corpus/chapters/Spinoza.lean#L104)
 
 ```lean
 theorem p1Shared {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) {x y : X} {a : A}
@@ -272,7 +323,15 @@ m.attr x a) ∨ m.through y x ∨ m.through x y) ⟶ ∀ (y x : X), (m.actual y)
 x) ⟶ (m.Sub y) ⟶ (m.Sub x) ⟶ (y ≠ x) ⟶ ¬ m.causes y x
 ```
 
-[Lean 4 · p1NoProduction](../../corpus/chapters/Spinoza.lean#L110)
+**Back-translation**
+
+Assume the Part I rules and attribute key. For each ordered pair, lack of common ground excludes conceiving the second through the first. Common ground requires a shared attribute or conceptual dependence in either direction. For any two distinct actual substances, the first cannot cause the second.
+
+**Scope of the reconstruction**
+
+The proof follows the route via Ip2, Ip3 and Ip5. The full premises also imply uniqueness of actual substance, so the distinct pair belongs to the reductio.
+
+[Lean 4 · p1NoProduction](../../corpus/chapters/Spinoza.lean#L114)
 
 ```lean
 theorem p1NoProduction {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -308,7 +367,15 @@ Used by [SPN-009](#spn-009) · [SPN-015](#spn-015)
 ¬m.causes y x
 ```
 
-[Lean 4 · p1External](../../corpus/chapters/Spinoza.lean#L122)
+**Back-translation**
+
+Under the Part I rules, no thing distinct from a given substance causes it.
+
+**Scope of the reconstruction**
+
+This result extends to external causes of any kind. The inference depends on reading conception through itself as excluding constitutive dependence on another.
+
+[Lean 4 · p1External](../../corpus/chapters/Spinoza.lean#L126)
 
 ```lean
 theorem p1External {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x y : X} (sx : m.Sub x)
@@ -342,7 +409,15 @@ Used by [SPN-010](#spn-010) · [SPN-029](#spn-029) · [SPN-058](#spn-058)
 x
 ```
 
-[Lean 4 · p1Being](../../corpus/chapters/Spinoza.lean#L126)
+**Back-translation**
+
+Under the Part I rules, the essence of every substance involves existence.
+
+**Scope of the reconstruction**
+
+The alternatives of self-causation and an external cause are assumed exhaustive for substances. The exclusion of an external cause alone would leave an explanatory gap.
+
+[Lean 4 · p1Being](../../corpus/chapters/Spinoza.lean#L130)
 
 ```lean
 theorem p1Being {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x : X} (sx : m.Sub x) : m.entailsBeing x
@@ -374,7 +449,15 @@ Used by [SPN-011](#spn-011) · [SPN-014](#spn-014) · [SPN-015](#spn-015) · [SP
 ∀ (X A E : 𝒰) (m : P1Lang X A E), (P1Base m) ⟶ ∀ (x : X), (m.Sub x) ⟶ m.Necessary x
 ```
 
-[Lean 4 · p1Necessity](../../corpus/chapters/Spinoza.lean#L133)
+**Back-translation**
+
+Under the Part I rules, the absence of any substance is inconceivable.
+
+**Scope of the reconstruction**
+
+Necessity is represented by inconceivability of absence. An inference to actuality would also use the realization rule.
+
+[Lean 4 · p1Necessity](../../corpus/chapters/Spinoza.lean#L137)
 
 ```lean
 theorem p1Necessity {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x : X} (sx : m.Sub x) : m.Necessary x
@@ -406,7 +489,15 @@ x, m.Sub x ⟶ finite x ⟶ ∃ y a, m.Sub y ∧ y ≠ x ∧ m.attr y a ∧ m.at
 X), (m.Sub x) ⟶ ¬ finite x
 ```
 
-[Lean 4 · p1Unbounded](../../corpus/chapters/Spinoza.lean#L137)
+**Back-translation**
+
+Given the Part I rules and the attribute key, suppose every finite substance has a distinct substance sharing an attribute with it. Then no substance is finite in this sense.
+
+**Scope of the reconstruction**
+
+The test uses a same-kind limiter and expresses infinity by exclusion of finitude. It leaves the positive account of absolute infinity open.
+
+[Lean 4 · p1Unbounded](../../corpus/chapters/Spinoza.lean#L141)
 
 ```lean
 theorem p1Unbounded {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -440,7 +531,15 @@ X), (∀ e, reality x e ⟶ reality y e) ⟶ (∃ e, reality y e ∧ ¬ reality 
 m.attr x a ⟶ m.attr y a) ∧ ∃ a, m.attr y a ∧ ¬ m.attr x a
 ```
 
-[Lean 4 · p1Reality](../../corpus/chapters/Spinoza.lean#L147)
+**Back-translation**
+
+Suppose a thing has each determination of reality exactly when it has the corresponding attribute, and every possessed attribute corresponds to some determination. If the second thing has all the first thing’s determinations and at least one additional determination, its attributes strictly include the first thing’s attributes.
+
+**Scope of the reconstruction**
+
+The order is strict inclusion. A comparison of the cardinalities of infinite sets would require a different argument.
+
+[Lean 4 · p1Reality](../../corpus/chapters/Spinoza.lean#L151)
 
 ```lean
 theorem p1Reality {X A E : Type} (m : P1Lang X A E) (reality : X → E → Prop)
@@ -475,7 +574,15 @@ needs a b ⟶ b ≠ a ⟶ ∃ z, z ≠ y ∧ m.through y z) ⟶ ∀ (x : X) (a :
 (m.attr x a) ⟶ ∀ b, needs a b ⟶ b = a
 ```
 
-[Lean 4 · p1Attribute](../../corpus/chapters/Spinoza.lean#L161)
+**Back-translation**
+
+Suppose that whenever an attribute needs a different attribute, its bearer is conceived through some other thing. Each attribute of a substance can then need only itself.
+
+**Scope of the reconstruction**
+
+The transfer from a second attribute to a second bearer requires a premise. The conclusion places a restriction on needs without requiring self-dependence.
+
+[Lean 4 · p1Attribute](../../corpus/chapters/Spinoza.lean#L165)
 
 ```lean
 theorem p1Attribute {X A E : Type} {m : P1Lang X A E}
@@ -512,7 +619,15 @@ Used by [SPN-016](#spn-016) · [SPN-017](#spn-017) · [SPN-022](#spn-022) · [SP
 ∀ (X A E : 𝒰) (m : P1Lang X A E), (P1Base m) ⟶ m.Necessary m.god
 ```
 
-[Lean 4 · p1God](../../corpus/chapters/Spinoza.lean#L173)
+**Back-translation**
+
+Under the Part I rules, the absence of God cannot be conceived.
+
+**Scope of the reconstruction**
+
+The theorem uses God’s classification as a substance and the first demonstration of Ip11. The other demonstrations have different starting points.
+
+[Lean 4 · p1God](../../corpus/chapters/Spinoza.lean#L177)
 
 ```lean
 theorem p1God {X A E : Type} {m : P1Lang X A E} (h : P1Base m) : m.Necessary m.god
@@ -545,7 +660,15 @@ x ≠ y ∧ m.causes x y) ∨ m.absentConceivable x) ⟶ ∀ a, m.attr x a ⟶ �
 a
 ```
 
-[Lean 4 · p1Partition](../../corpus/chapters/Spinoza.lean#L177)
+**Back-translation**
+
+Under the Part I rules, fix a substance. Suppose that if any of its attributes implies division, either the substance causes a distinct substance or its own absence is conceivable. None of its attributes implies division.
+
+**Scope of the reconstruction**
+
+The premise requires at least one of two consequences of division. The preceding propositions rule out each alternative separately.
+
+[Lean 4 · p1Partition](../../corpus/chapters/Spinoza.lean#L181)
 
 ```lean
 theorem p1Partition {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
@@ -581,7 +704,15 @@ Uses [SPN-006](#spn-006) · [SPN-010](#spn-010) · [SPN-014](#spn-014)
 m.absentConceivable m.god) ⟶ ¬ division
 ```
 
-[Lean 4 · p1Indivisible](../../corpus/chapters/Spinoza.lean#L189)
+**Back-translation**
+
+Under the Part I rules and attribute key, suppose a proposed division would yield two distinct substances sharing an attribute or make God’s absence conceivable. That division is impossible under these conditions.
+
+**Scope of the reconstruction**
+
+Division is a proposition supplied to the test. The way the parts would retain or lose infinite nature is compressed into the conditional.
+
+[Lean 4 · p1Indivisible](../../corpus/chapters/Spinoza.lean#L193)
 
 ```lean
 theorem p1Indivisible {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -617,7 +748,15 @@ Used by [SPN-018](#spn-018) · [SPN-019](#spn-019) · [SPN-028](#spn-028) · [SP
 (m.Sub x) ⟶ x = m.god
 ```
 
-[Lean 4 · p1Actual](../../corpus/chapters/Spinoza.lean#L199)
+**Back-translation**
+
+Under the Part I rules and attribute key, every actual substance is identical with God.
+
+**Scope of the reconstruction**
+
+God’s possession of every attribute possessed by any substance enters through the coverage premise. This step starts with actuality.
+
+[Lean 4 · p1Actual](../../corpus/chapters/Spinoza.lean#L203)
 
 ```lean
 theorem p1Actual {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) {x : X}
@@ -651,7 +790,15 @@ Used by [SPN-019](#spn-019) · [SPN-046](#spn-046)
 (m.actual x ∨ m.conceivable x) ⟶ x = m.god
 ```
 
-[Lean 4 · p1Unique](../../corpus/chapters/Spinoza.lean#L204)
+**Back-translation**
+
+Under the Part I rules and attribute key, each actual or conceivable substance is identical with God.
+
+**Scope of the reconstruction**
+
+The realization rule is strong enough to give actuality for every substance. The displayed qualification tracks the two cases Spinoza addresses.
+
+[Lean 4 · p1Unique](../../corpus/chapters/Spinoza.lean#L208)
 
 ```lean
 theorem p1Unique {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) {x : X}
@@ -685,7 +832,15 @@ Used by [SPN-020](#spn-020) · [SPN-024](#spn-024) · [SPN-033](#spn-033) · [SP
 m.conceivable x) ⟶ m.inOf x m.god ∧ m.through x m.god
 ```
 
-[Lean 4 · p1Dependence](../../corpus/chapters/Spinoza.lean#L211)
+**Back-translation**
+
+Under the Part I rules and attribute key, every actual or conceivable thing is both in God and conceived through God.
+
+**Scope of the reconstruction**
+
+Both relations hold for either input under the classification of every candidate as substance or mode. The conclusion is stronger than the two clauses displayed separately in Ip15.
+
+[Lean 4 · p1Dependence](../../corpus/chapters/Spinoza.lean#L215)
 
 ```lean
 theorem p1Dependence {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) {x : X}
@@ -719,7 +874,15 @@ Used by [SPN-027](#spn-027) · [SPN-028](#spn-028) · [SPN-044](#spn-044) · [SP
 m.god) ∧ (∀ x, m.conceivable x ⟶ m.through x m.god)
 ```
 
-[Lean 4 · p1Clauses](../../corpus/chapters/Spinoza.lean#L219)
+**Back-translation**
+
+Under the Part I rules and attribute key, everything actual is in God, and everything conceivable is conceived through God.
+
+**Scope of the reconstruction**
+
+The two implications have different antecedents. Being in God leaves room for a mode to be distinct from God.
+
+[Lean 4 · p1Clauses](../../corpus/chapters/Spinoza.lean#L223)
 
 ```lean
 theorem p1Clauses {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) :
@@ -751,7 +914,15 @@ Used by [SPN-022](#spn-022) · [SPN-023](#spn-023) · [SPN-024](#spn-024)
 ∀ (two : 𝔹), P1Base (p1Sample two)
 ```
 
-[Lean 4 · p1Variants](../../corpus/chapters/Spinoza.lean#L243)
+**Back-translation**
+
+Each setting of the sample’s two-valued parameter satisfies every Part I base assumption.
+
+**Scope of the reconstruction**
+
+The parameter varies the role of the second candidate. These finite examples test joint satisfiability of the selected premises.
+
+[Lean 4 · p1Variants](../../corpus/chapters/Spinoza.lean#L247)
 
 ```lean
 theorem p1Variants (two : Bool) : P1Base (p1Sample two)
@@ -784,7 +955,15 @@ true).god ∧ (∃ a, (p1Sample true).attr x a ∧ (p1Sample true).attr (p1Sampl
 true).god a) ∧ ¬(p1Sample true).inOf x (p1Sample true).god)
 ```
 
-[Lean 4 · p1Overlap](../../corpus/chapters/Spinoza.lean#L279)
+**Back-translation**
+
+In the two-substance sample the Part I base holds, the attribute key fails and God’s absence is inconceivable. An actual substance distinct from God shares an attribute with God yet is outside God.
+
+**Scope of the reconstruction**
+
+This example tests the contribution of the attribute key to Ip5, Ip14 and Ip15. A second substance is allowed only by the weaker reconstruction.
+
+[Lean 4 · p1Overlap](../../corpus/chapters/Spinoza.lean#L283)
 
 ```lean
 theorem p1Overlap :
@@ -818,7 +997,15 @@ Uses [SPN-021](#spn-021)
 true).essence x = f a
 ```
 
-[Lean 4 · p1NoKey](../../corpus/chapters/Spinoza.lean#L290)
+**Back-translation**
+
+In that sample no function from natural-number attribute labels to the two essence labels returns the bearer’s essence for every attribute of every substance.
+
+**Scope of the reconstruction**
+
+The shared index 1 would have to return two different values. This tests all replacements for the attribute key within one example.
+
+[Lean 4 · p1NoKey](../../corpus/chapters/Spinoza.lean#L294)
 
 ```lean
 theorem p1NoKey :
@@ -853,7 +1040,15 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ (∃ x, (p1Sample false).Mo
 false).god ∧ (p1Sample false).through x (p1Sample false).god)
 ```
 
-[Lean 4 · p1DistinctMode](../../corpus/chapters/Spinoza.lean#L299)
+**Back-translation**
+
+The other sample satisfies the Part I base and the attribute key. Some actual mode differs from God, is in God and is conceived through God.
+
+**Scope of the reconstruction**
+
+The test exhibits compatibility of dependence with distinction. It makes no claim about how many modes there are in nature.
+
+[Lean 4 · p1DistinctMode](../../corpus/chapters/Spinoza.lean#L303)
 
 ```lean
 theorem p1DistinctMode :
@@ -886,7 +1081,15 @@ Used by [SPN-027](#spn-027) · [SPN-028](#spn-028) · [SPN-035](#spn-035) · [SP
 m.causes m.god x
 ```
 
-[Lean 4 · p1Consequence](../../corpus/chapters/Spinoza.lean#L320)
+**Back-translation**
+
+For any system with the stated rules of divine consequence, everything in the field of intellect follows from divine nature and has God as its cause.
+
+**Scope of the reconstruction**
+
+The field is covered by properties of divine attributes by assumption. The proof does not count the ways in which things follow.
+
+[Lean 4 · p1Consequence](../../corpus/chapters/Spinoza.lean#L324)
 
 ```lean
 theorem p1Consequence {X A E : Type} {m : P1Lang X A E} (f : P1Flow m)
@@ -915,7 +1118,15 @@ output enumeration of consequences · x missed candidate
 ∃ output : ℕ ⟶ ℕ, (∀ i j, output i = output j ⟶ i = j) ∧ ∃ x, ∀ i, output i ≠ x
 ```
 
-[Lean 4 · p1Omission](../../corpus/chapters/Spinoza.lean#L327)
+**Back-translation**
+
+There is a function on natural numbers giving distinct outputs to distinct inputs and missing at least one number.
+
+**Scope of the reconstruction**
+
+The successor example tests the inference from infinitude to coverage. Ip16 specifies the whole field of infinite intellect separately.
+
+[Lean 4 · p1Omission](../../corpus/chapters/Spinoza.lean#L331)
 
 ```lean
 theorem p1Omission :
@@ -949,7 +1160,15 @@ X ⟶ Prop), (∀ x, forces x ⟶ m.actual x ∧ ¬ m.inOf x m.god) ⟶ m.Necess
 x, f.field x ⟶ f.follows x) ∧ ¬ ∃ x, forces x
 ```
 
-[Lean 4 · p1NoConstraint](../../corpus/chapters/Spinoza.lean#L333)
+**Back-translation**
+
+Under the Part I rules, key and consequence assumptions, suppose anything constraining God is actual and outside God. God’s absence is inconceivable, everything in the field follows from divine nature, and nothing constrains God.
+
+**Scope of the reconstruction**
+
+Constraint here always comes from outside. The account of what it means to act from one’s own nature is supplied by the consequence rules.
+
+[Lean 4 · p1NoConstraint](../../corpus/chapters/Spinoza.lean#L337)
 
 ```lean
 theorem p1NoConstraint {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -985,7 +1204,15 @@ Used by [SPN-034](#spn-034) · [SPN-042](#spn-042)
 x ⟶ m.causes m.god x ∧ m.inOf x m.god) ∧ ¬ ∃ y, m.actual y ∧ m.Sub y ∧ y ≠ m.god
 ```
 
-[Lean 4 · p1Immanent](../../corpus/chapters/Spinoza.lean#L341)
+**Back-translation**
+
+Given the Part I rules, key and consequence assumptions, God causes every actual thing and each is in God. There is no actual substance other than God.
+
+**Scope of the reconstruction**
+
+These clauses specify the relation of cause and effect used to read immanence. They do not introduce a general theory of transitive causation.
+
+[Lean 4 · p1Immanent](../../corpus/chapters/Spinoza.lean#L345)
 
 ```lean
 theorem p1Immanent {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1022,7 +1249,15 @@ Used by [SPN-030](#spn-030)
 eternal x ⟶ timeless a) ⟶ eternal m.god ∧ ∀ a, m.attr m.god a ⟶ timeless a
 ```
 
-[Lean 4 · p1Eternal](../../corpus/chapters/Spinoza.lean#L350)
+**Back-translation**
+
+Under the Part I base, suppose involvement of existence in essence gives eternity, and the attributes of an eternal substance are timeless. Then God is eternal and each divine attribute is timeless.
+
+**Scope of the reconstruction**
+
+The second implication makes explicit the transfer to attributes. Eternity has no measure in units of time here.
+
+[Lean 4 · p1Eternal](../../corpus/chapters/Spinoza.lean#L354)
 
 ```lean
 theorem p1Eternal {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
@@ -1059,7 +1294,15 @@ eternal x ⟶ timeless a) ⟶ ∀ (nature being : A ⟶ Prop), (∀ a, nature a 
 a) ⟶ (∀ a, being a ↔ m.attr m.god a ∧ timeless a) ⟶ (∀ a, nature a ↔ being a)
 ```
 
-[Lean 4 · p1Identity](../../corpus/chapters/Spinoza.lean#L359)
+**Back-translation**
+
+Given the Part I base and the two transfers of eternity, suppose the attributes expressing divine nature are exactly God’s attributes and those expressing divine being exactly the timeless ones among them. Every attribute expresses divine nature if and only if it expresses divine being.
+
+**Scope of the reconstruction**
+
+Agreement on expressions by attributes is the precise extent of the identity test.
+
+[Lean 4 · p1Identity](../../corpus/chapters/Spinoza.lean#L363)
 
 ```lean
 theorem p1Identity {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
@@ -1098,7 +1341,15 @@ w) ⟶ (bounded ⟶ ∃ w, source w ∧ ¬ result w) ⟶ (ends ⟶ ∃ w, source
 ¬ bounded ∧ ¬ ends
 ```
 
-[Lean 4 · p1Immediate](../../corpus/chapters/Spinoza.lean#L374)
+**Back-translation**
+
+Suppose the result holds wherever its source does. If either a bound in kind or an end in duration would leave some case with the source and without the result, neither limitation obtains.
+
+**Scope of the reconstruction**
+
+The two witness assumptions carry the textual argument about what a limit would leave out. Existence of the source itself is left open.
+
+[Lean 4 · p1Immediate](../../corpus/chapters/Spinoza.lean#L378)
 
 ```lean
 theorem p1Immediate {W : Type} (source result : W → Prop) (bounded ends : Prop)
@@ -1135,7 +1386,15 @@ source w ⟶ modification w) ⟶ (∀ w, source w ⟶ modification w ⟶ result 
 ends
 ```
 
-[Lean 4 · p1Mediated](../../corpus/chapters/Spinoza.lean#L385)
+**Back-translation**
+
+Suppose every source case includes a modification and the source with that modification always yields the result. If either limitation would give a source case missing the result, the result has neither a bound in kind nor an end in duration.
+
+**Scope of the reconstruction**
+
+The modification has to accompany every source case. A single instance of mediation would be insufficient.
+
+[Lean 4 · p1Mediated](../../corpus/chapters/Spinoza.lean#L389)
 
 ```lean
 theorem p1Mediated {W : Type} (source modification result : W → Prop) (bounded ends : Prop)
@@ -1175,7 +1434,15 @@ immediate x a ∨ ∃ y, byMode x y a) ⟶ (∀ x y a, unlimited x ⟶ byMode x 
 (immediate x a ∨ ∃ y, byMode x y a ∧ m.Mode y ∧ unlimited y)
 ```
 
-[Lean 4 · p1Origin](../../corpus/chapters/Spinoza.lean#L396)
+**Back-translation**
+
+Under the Part I rules and key, take necessarily infinite modes conceived through God to have an attribute route. Assume each route is immediate or mediated, with a necessarily infinite mode as intermediary for any such mediated effect. Every actual necessarily infinite mode then follows through a divine attribute immediately or through a necessarily infinite mode of that same attribute.
+
+**Scope of the reconstruction**
+
+The status of the intermediary is a separate premise. The theorem exposes the backward step from an infinite effect to its proposed source.
+
+[Lean 4 · p1Origin](../../corpus/chapters/Spinoza.lean#L400)
 
 ```lean
 theorem p1Origin {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1214,7 +1481,15 @@ m.selfCause y ⟶ m.Sub y) ⟶ ∀ (x : X), (m.actual x) ⟶ (x ≠ m.god) ⟶ m
 ∧ ¬ m.entailsBeing x
 ```
 
-[Lean 4 · p1Produced](../../corpus/chapters/Spinoza.lean#L411)
+**Back-translation**
+
+Given the Part I rules, key and consequence assumptions, suppose every cause of itself is a substance. Each actual thing other than God has God as cause and its essence does not involve existence.
+
+**Scope of the reconstruction**
+
+The result concerns actual things distinguished from God. Applying it to a particular product requires that distinction.
+
+[Lean 4 · p1Produced](../../corpus/chapters/Spinoza.lean#L415)
 
 ```lean
 theorem p1Produced {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1249,7 +1524,15 @@ Uses [SPN-025](#spn-025)
 (content x)
 ```
 
-[Lean 4 · p1EssenceCause](../../corpus/chapters/Spinoza.lean#L420)
+**Back-translation**
+
+Under the consequence rules, suppose the content assigned to every actual thing belongs to the intelligible field. God causes each actual thing and also its assigned content.
+
+**Scope of the reconstruction**
+
+Reading the assigned content as essence allows the same causal relation to apply twice. Its relation to the essence parameter of Part I requires interpretation.
+
+[Lean 4 · p1EssenceCause](../../corpus/chapters/Spinoza.lean#L424)
 
 ```lean
 theorem p1EssenceCause {X A E : Type} {m : P1Lang X A E} (f : P1Flow m)
@@ -1286,7 +1569,15 @@ Used by [SPN-043](#spn-043) · [SPN-050](#spn-050) · [SPN-053](#spn-053)
 ⟶ ∃ a, m.attr m.god a ∧ m.express x a
 ```
 
-[Lean 4 · p1Expression](../../corpus/chapters/Spinoza.lean#L427)
+**Back-translation**
+
+Given the Part I rules and key, suppose every thing distinct from a substance in which it inheres expresses an attribute of that substance. Each actual mode expresses some attribute of God.
+
+**Scope of the reconstruction**
+
+The rule about expression is assumed for all such inhering things. The particular way an attribute is expressed remains unspecified.
+
+[Lean 4 · p1Expression](../../corpus/chapters/Spinoza.lean#L431)
 
 ```lean
 theorem p1Expression {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1323,7 +1614,15 @@ Used by [SPN-038](#spn-038) · [SPN-042](#spn-042)
 x d
 ```
 
-[Lean 4 · p1Conditioned](../../corpus/chapters/Spinoza.lean#L445)
+**Back-translation**
+
+Under the rules of consequence and action, each assigned operation has some ground caused by God that determines the agent to that operation. The agent performs it in every case considered.
+
+**Scope of the reconstruction**
+
+The same ground persists throughout the cases. The test begins with an assignment and leaves unassigned operations open.
+
+[Lean 4 · p1Conditioned](../../corpus/chapters/Spinoza.lean#L449)
 
 ```lean
 theorem p1Conditioned {X A E D W : Type} {m : P1Lang X A E}
@@ -1357,7 +1656,15 @@ Uses [SPN-037](#spn-037)
 release
 ```
 
-[Lean 4 · p1NoRelease](../../corpus/chapters/Spinoza.lean#L466)
+**Back-translation**
+
+Under those consequence and action rules, once an operation is assigned, any release that would give a case in which it is omitted is impossible.
+
+**Scope of the reconstruction**
+
+Release must be detectable by an omitted operation among cases retaining its determining cause.
+
+[Lean 4 · p1NoRelease](../../corpus/chapters/Spinoza.lean#L470)
 
 ```lean
 theorem p1NoRelease {X A E D W : Type} {m : P1Lang X A E}
@@ -1390,7 +1697,15 @@ Used by [SPN-040](#spn-040) · [SPN-045](#spn-045)
 y x
 ```
 
-[Lean 4 · p1Predecessor](../../corpus/chapters/Spinoza.lean#L474)
+**Back-translation**
+
+Given the order rules, every finite thing has a distinct finite predecessor.
+
+**Scope of the reconstruction**
+
+The source classification already requires one of three routes. Ruling out the two routes to an infinite effect leaves the finite predecessor.
+
+[Lean 4 · p1Predecessor](../../corpus/chapters/Spinoza.lean#L478)
 
 ```lean
 theorem p1Predecessor {X : Type} (o : P1Order X) {x : X} (finite : o.finite x) :
@@ -1423,7 +1738,15 @@ Used by [SPN-041](#spn-041)
 ∀ (X : 𝒰) (o : P1Order X) (n : ℕ) (x : X), (o.finite x) ⟶ o.depth n x
 ```
 
-[Lean 4 · p1Regress](../../corpus/chapters/Spinoza.lean#L486)
+**Back-translation**
+
+Under the order rules, for each natural number and each finite thing there is a predecessor chain of that length with finite terms and unequal neighbours.
+
+**Scope of the reconstruction**
+
+Each length may have its own witness. The chain need not consist entirely of distinct things.
+
+[Lean 4 · p1Regress](../../corpus/chapters/Spinoza.lean#L490)
 
 ```lean
 theorem p1Regress {X : Type} (o : P1Order X) (n : Nat) (x : X)
@@ -1454,7 +1777,15 @@ Uses [SPN-040](#spn-040)
 (∀ n, p1Cycle.depth n true) ∧ p1Cycle.prior true false ∧ p1Cycle.prior false true
 ```
 
-[Lean 4 · p1Recurrence](../../corpus/chapters/Spinoza.lean#L509)
+**Back-translation**
+
+In the two-member cycle the designated member admits every finite predecessor depth, and each member precedes the other.
+
+**Scope of the reconstruction**
+
+This tests whether the finite-depth formula rules out repetition. The cycle is an editorial construction.
+
+[Lean 4 · p1Recurrence](../../corpus/chapters/Spinoza.lean#L513)
 
 ```lean
 theorem p1Recurrence :
@@ -1487,7 +1818,15 @@ P1Action m D W) (x : X) (d : D), (m.actual x) ⟶ (u.assigned x d) ⟶ m.inOf x 
 ∀ w, u.holds w x ∧ u.does w x d
 ```
 
-[Lean 4 · p1Determinate](../../corpus/chapters/Spinoza.lean#L514)
+**Back-translation**
+
+Under the Part I rules, key and assumptions on consequence and action, every actual thing with an assigned operation is in God and both exists and performs that operation in every case considered.
+
+**Scope of the reconstruction**
+
+The comparison holds determining causes fixed. An operation must already be assigned to the thing.
+
+[Lean 4 · p1Determinate](../../corpus/chapters/Spinoza.lean#L518)
 
 ```lean
 theorem p1Determinate {X A E D W : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1524,7 +1863,15 @@ m.inOf y z ⟶ y ≠ z ⟶ ∃ a, m.attr z a ∧ m.express y a) ⟶ ∀ (i : I),
 ∧ m.express (object i) a)
 ```
 
-[Lean 4 · p1Intellect](../../corpus/chapters/Spinoza.lean#L523)
+**Back-translation**
+
+Under the Part I rules and key, suppose true ideas have actual objects and things inhering in a distinct substance express an attribute of it. Each true idea has as object either God with at least one attribute or a mode expressing a divine attribute.
+
+**Scope of the reconstruction**
+
+The formula classifies objects of true ideas. It takes actual reference as the relevant consequence of agreement with the object.
+
+[Lean 4 · p1Intellect](../../corpus/chapters/Spinoza.lean#L527)
 
 ```lean
 theorem p1Intellect {X A E I : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1562,7 +1909,15 @@ Uses [SPN-001](#spn-001) · [SPN-020](#spn-020) · [SPN-025](#spn-025)
 intellect m.god ∧ ¬ m.Sub intellect
 ```
 
-[Lean 4 · p1NaturaNaturata](../../corpus/chapters/Spinoza.lean#L536)
+**Back-translation**
+
+Given the Part I rules, key and consequence assumptions, any actual intellect classified as a mode follows from divine nature, is in God and is no substance.
+
+**Scope of the reconstruction**
+
+Classification as a mode does essential work before the inference to the order of produced nature.
+
+[Lean 4 · p1NaturaNaturata](../../corpus/chapters/Spinoza.lean#L540)
 
 ```lean
 theorem p1NaturaNaturata {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1584,7 +1939,7 @@ For a finite volition the proof can invoke another finite cause. The infinite ca
 
 *Conditional inference*
 
-free independent of other determinants · prior causal determination · infiniteWill case of thought
+free independent of other determinants · prior determines existence and operation · godThroughThought God considered under the attribute of thought
 
 Uses [SPN-039](#spn-039)
 
@@ -1592,17 +1947,28 @@ Uses [SPN-039](#spn-039)
 
 ```text
 ∀ (X : 𝒰) (o : P1Order X) (free : X ⟶ Prop), (∀ x, free x ⟶ ∀ y, o.prior y x ⟶ y =
-x) ⟶ (∀ x, o.infinite x ⟶ ∃ y, y ≠ x ∧ o.prior y x) ⟶ ∀ (will : X), (o.finite will ∨
-o.infinite will) ⟶ ¬ free will
+x) ⟶ ∀ (will godThroughThought : X), (o.infinite will ⟶ godThroughThought ≠ will ∧
+o.prior godThroughThought will) ⟶ (o.finite will ∨ o.infinite will) ⟶ (∃ y, y ≠ will
+∧ o.prior y will) ∧ ¬ free will
 ```
 
-[Lean 4 · p1Will](../../corpus/chapters/Spinoza.lean#L545)
+**Back-translation**
+
+Under the order rules, let freedom exclude any distinct determinant. Suppose that if this will is infinite, God under thought is distinct from the will and determines it. If the will is finite or infinite, it has a distinct determinant and is not free.
+
+**Scope of the reconstruction**
+
+The appeal to God under thought concerns this will in the infinite case. The proof places no comparable requirement on everything infinite.
+
+[Lean 4 · p1Will](../../corpus/chapters/Spinoza.lean#L549)
 
 ```lean
 theorem p1Will {X : Type} (o : P1Order X) (free : X → Prop)
     (independent : ∀ x, free x → ∀ y, o.prior y x → y = x)
-    (infiniteWill : ∀ x, o.infinite x → ∃ y, y ≠ x ∧ o.prior y x)
-    (will : X) (caseOf : o.finite will ∨ o.infinite will) : ¬ free will
+    (will godThroughThought : X)
+    (infiniteWill : o.infinite will → godThroughThought ≠ will ∧ o.prior godThroughThought will)
+    (caseOf : o.finite will ∨ o.infinite will) :
+    (∃ y, y ≠ will ∧ o.prior y will) ∧ ¬ free will
 ```
 
 ## SPN-046
@@ -1631,7 +1997,15 @@ Uses [SPN-018](#spn-018)
 = o) ⟶ ∀ o, admissible o ⟶ o = law m.god
 ```
 
-[Lean 4 · p1SingleOrder](../../corpus/chapters/Spinoza.lean#L558)
+**Back-translation**
+
+Under the Part I rules and key, assign one order to each candidate. If each admissible order is assigned to some conceivable substance, every admissible order equals the one assigned to God.
+
+**Scope of the reconstruction**
+
+One order per candidate enters through the choice of a function. The proof does not require that any order be admissible.
+
+[Lean 4 · p1SingleOrder](../../corpus/chapters/Spinoza.lean#L567)
 
 ```lean
 theorem p1SingleOrder {X A E O : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1665,7 +2039,15 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 (p1Sample false).Sub x ∧ R x o) ∧ R true false ∧ R true true ∧ false ≠ true
 ```
 
-[Lean 4 · p1ManyOrders](../../corpus/chapters/Spinoza.lean#L567)
+**Back-translation**
+
+The one-substance sample satisfies the Part I rules and key. Some relation assigns each of two distinct orders to a substance and relates God to both orders.
+
+**Scope of the reconstruction**
+
+The relation drops the single-valuedness used in the previous test. The two order labels carry no physical content.
+
+[Lean 4 · p1ManyOrders](../../corpus/chapters/Spinoza.lean#L576)
 
 ```lean
 theorem p1ManyOrders :
@@ -1702,7 +2084,15 @@ Used by [SPN-049](#spn-049)
 m.god ∧ ∀ x, power x ↔ f.follows x)
 ```
 
-[Lean 4 · p1PowerProfile](../../corpus/chapters/Spinoza.lean#L575)
+**Back-translation**
+
+Given the Part I base and consequence rules, suppose divine power covers exactly what God causes and each such effect lies in the intelligible field. Divine power covers God and applies to a thing exactly when it follows from divine nature.
+
+**Scope of the reconstruction**
+
+The comparison concerns the reach of divine power. It leaves open how agreement on effects expresses identity of power and essence.
+
+[Lean 4 · p1PowerProfile](../../corpus/chapters/Spinoza.lean#L584)
 
 ```lean
 theorem p1PowerProfile {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
@@ -1738,7 +2128,15 @@ Uses [SPN-048](#spn-048)
 f.field x) ⟶ ∀ (x : X), (power x) ⟶ ∀ w, u.holds w x
 ```
 
-[Lean 4 · p1Power](../../corpus/chapters/Spinoza.lean#L587)
+**Back-translation**
+
+Given the base, consequence and action rules, suppose divine power covers exactly God’s effects and every effect lies in the field. Everything within divine power holds in every case considered.
+
+**Scope of the reconstruction**
+
+The persistence of divine effects throughout the case space gives the necessity used here.
+
+[Lean 4 · p1Power](../../corpus/chapters/Spinoza.lean#L596)
 
 ```lean
 theorem p1Power {X A E D W : Type} {m : P1Lang X A E} (f : P1Flow m)
@@ -1773,7 +2171,15 @@ z ⟶ m.inOf y z ⟶ y ≠ z ⟶ ∃ a, m.attr z a ∧ m.express y a) ⟶ (∀ x
 m.express x a ⟶ ∃ y, m.causes x y) ⟶ ∀ (x : X), (m.actual x) ⟶ ∃ y, m.causes x y
 ```
 
-[Lean 4 · p1Effect](../../corpus/chapters/Spinoza.lean#L594)
+**Back-translation**
+
+Under the Part I rules, key and consequence assumptions, let distinct inhering things express an attribute of their substantial bearer, and let each expression of a divine attribute produce some effect. Every actual thing then causes something.
+
+**Scope of the reconstruction**
+
+Productivity of an expression is a premise. Neither a distinct effect nor a unique effect is required.
+
+[Lean 4 · p1Effect](../../corpus/chapters/Spinoza.lean#L603)
 
 ```lean
 theorem p1Effect {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1804,7 +2210,15 @@ aim end pursued · lack unrealized good · need pursuit implies lack
 aim g
 ```
 
-[Lean 4 · p1End](../../corpus/chapters/Spinoza.lean#L605)
+**Back-translation**
+
+If each end pursued would involve a lack, and there is no lack of any candidate end, then no such end is pursued.
+
+**Scope of the reconstruction**
+
+The inference depends on the account of purposive action as seeking something missing.
+
+[Lean 4 · p1End](../../corpus/chapters/Spinoza.lean#L614)
 
 ```lean
 theorem p1End {G : Type} (aim lack : G → Prop)
@@ -1834,7 +2248,15 @@ y ⟶ purpose x ≠ purpose y ⟶ ¬ ∃ infer : V ⟶ V ⟶ V ⟶ P, ∀ h, all
 h) (passer h) (fall h) = purpose h
 ```
 
-[Lean 4 · p1Stone](../../corpus/chapters/Spinoza.lean#L613)
+**Back-translation**
+
+Suppose two admissible histories agree on the wind, the passer and the falling stone yet assign different purposes. No function of those three observations recovers the assigned purpose for every admissible history.
+
+**Scope of the reconstruction**
+
+The two admissible histories are stipulated. Spinoza’s chain of further causal questions supplies the occasion for this test.
+
+[Lean 4 · p1Stone](../../corpus/chapters/Spinoza.lean#L622)
 
 ```lean
 theorem p1Stone {H V P : Type} (allowed : H → Prop)
@@ -1873,7 +2295,15 @@ Used by [SPN-054](#spn-054)
 m.express y b) ⟶ (∀ b, m.express x b ⟶ b = a) ⟶ m.attr m.god a
 ```
 
-[Lean 4 · p2Aspect](../../corpus/chapters/Spinoza.lean#L632)
+**Back-translation**
+
+Under the Part I rules and key, suppose each thing inhering in a distinct substance expresses an attribute of it. If an actual mode can express only the specified attribute, God possesses that attribute.
+
+**Scope of the reconstruction**
+
+Calling the specified attribute thought requires identifying the given mode as a thought. The restriction to one aspect supplies that identification.
+
+[Lean 4 · p2Aspect](../../corpus/chapters/Spinoza.lean#L641)
 
 ```lean
 theorem p2Aspect {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1910,7 +2340,15 @@ body ∧ m.Mode body ∧ ∀ b, m.express body b ⟶ b = extension) ⟶ m.attr m
 m.attr m.god extension
 ```
 
-[Lean 4 · p2Attributes](../../corpus/chapters/Spinoza.lean#L639)
+**Back-translation**
+
+Under the Part I rules, key and expression rule, suppose an actual idea and body are modes whose expressions are confined respectively to thought and extension. God possesses both attributes.
+
+**Scope of the reconstruction**
+
+The premises give the witnesses. The conclusion does not require an exhaustive list of attributes or prove these two distinct.
+
+[Lean 4 · p2Attributes](../../corpus/chapters/Spinoza.lean#L648)
 
 ```lean
 theorem p2Attributes {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -1946,7 +2384,15 @@ Used by [SPN-074](#spn-074)
 x) ⟶ (∀ x y, needs y x ⟶ tag x = tag y) ⟶ ∀ x y, tag x ≠ tag y ⟶ ¬ cause x y
 ```
 
-[Lean 4 · p2Within](../../corpus/chapters/Spinoza.lean#L650)
+**Back-translation**
+
+Suppose each effect depends conceptually on its cause and every conceptual dependence links modes under the same attribute. A mode under one attribute cannot cause a mode under a different attribute.
+
+**Scope of the reconstruction**
+
+The model assigns one tag per mode as considered. The restriction on dependence supplies the crucial link.
+
+[Lean 4 · p2Within](../../corpus/chapters/Spinoza.lean#L659)
 
 ```lean
 theorem p2Within {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
@@ -1979,7 +2425,15 @@ Prop), (∀ x y, m.through y x ⟶ prior (idea x) (idea y)) ⟶ ∀ x y, m.cause
 prior (idea x) (idea y)
 ```
 
-[Lean 4 · p2Order](../../corpus/chapters/Spinoza.lean#L658)
+**Back-translation**
+
+Under the Part I rules, suppose conceptual dependence places the idea of what is needed before the idea of what depends on it. Every cause then has its idea prior to the idea of its effect.
+
+**Scope of the reconstruction**
+
+The map into ideas preserves the direction of causal links. Equality of the two orders also needs a converse.
+
+[Lean 4 · p2Order](../../corpus/chapters/Spinoza.lean#L667)
 
 ```lean
 theorem p2Order {X A E I : Type} {m : P1Lang X A E} (h : P1Base m)
@@ -1996,7 +2450,7 @@ Benedictus de Spinoza · Ethica · [IIp7, demonstration and scholium](<https://w
 
 [Proposition schema · IIp7](../ETHICA.md#iip7)
 
-The scholium treats a mode and its idea as one thing expressed in two ways. Merely preserving arrows leaves room for an extra connection among ideas, as this finite example shows.
+The scholium treats a mode and its idea as one thing expressed in two ways. Merely preserving arrows leaves room for an extra connection among ideas, as this example over the natural numbers shows.
 
 > PROP. VII. The order and connection of ideas is the same as the order and connection of things.
 
@@ -2010,7 +2464,15 @@ C order with one causal pair · D strict numerical order · numbers index candid
 ∃ C D : ℕ ⟶ ℕ ⟶ Prop, C 0 1 ∧ (∀ x y, C x y ⟶ D x y) ∧ D 0 2 ∧ ¬ C 0 2
 ```
 
-[Lean 4 · p2OrderGap](../../corpus/chapters/Spinoza.lean#L664)
+**Back-translation**
+
+Two relations on the natural numbers can both link 0 to 1, with every link of the first in the second, yet only the second links 0 to 2.
+
+**Scope of the reconstruction**
+
+The example uses the ordinary strict order as the larger relation. The extra link tests what mere preservation leaves open.
+
+[Lean 4 · p2OrderGap](../../corpus/chapters/Spinoza.lean#L673)
 
 ```lean
 theorem p2OrderGap :
@@ -2045,7 +2507,15 @@ Used by [SPN-059](#spn-059)
 m.Sub x
 ```
 
-[Lean 4 · p2Human](../../corpus/chapters/Spinoza.lean#L673)
+**Back-translation**
+
+Under the Part I rules, any individual whose essence does not involve existence fails to be a substance.
+
+**Scope of the reconstruction**
+
+The human case supplies the premise about essence. The conclusion concerns the individual, leaving the full constitution of human essence for further argument.
+
+[Lean 4 · p2Human](../../corpus/chapters/Spinoza.lean#L682)
 
 ```lean
 theorem p2Human {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (x : X)
@@ -2077,7 +2547,15 @@ Uses [SPN-019](#spn-019) · [SPN-058](#spn-058)
 m.entailsBeing x) ⟶ (m.actual x) ⟶ m.Mode x ∧ m.inOf x m.god ∧ m.through x m.god
 ```
 
-[Lean 4 · p2HumanMode](../../corpus/chapters/Spinoza.lean#L677)
+**Back-translation**
+
+Under the Part I rules and key, any actual individual whose essence does not involve existence is a mode in God and is conceived through God.
+
+**Scope of the reconstruction**
+
+The existence of this human being is supplied. The theorem does not specify the modifications making up this particular human essence.
+
+[Lean 4 · p2HumanMode](../../corpus/chapters/Spinoza.lean#L686)
 
 ```lean
 theorem p2HumanMode {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -2111,7 +2589,15 @@ Used by [SPN-061](#spn-061)
 infinite x
 ```
 
-[Lean 4 · p2Object](../../corpus/chapters/Spinoza.lean#L685)
+**Back-translation**
+
+Suppose at least one object of the idea constituting this mind exists and every such object is actual. Human existence is not necessary, but an infinite object of this kind would make it necessary. Some such object is actual and is not infinite.
+
+**Scope of the reconstruction**
+
+Existence of a constitutive object is an input. Its identification as this body belongs to IIp13.
+
+[Lean 4 · p2Object](../../corpus/chapters/Spinoza.lean#L694)
 
 ```lean
 theorem p2Object {X : Type} (obj actual infinite : X → Prop)
@@ -2151,7 +2637,15 @@ occurs x j ∧ outside j) ⟶ ((actual b ∧ ¬ infinite b) ∧ (∀ x, obj x �
 occurs b j ⟶ perceived j)
 ```
 
-[Lean 4 · p2Body](../../corpus/chapters/Spinoza.lean#L693)
+**Back-translation**
+
+Suppose the idea constituting this mind has an object and every such object is actual. Human existence is not necessary, and an infinite object of this idea would make it necessary. A change in this body is perceived. If this body were no such object, none of its changes would be perceived. All changes in any such object are perceived. Changes outside the specified field go unperceived, and any further object of the idea would have a change outside that field. This body is the sole object, is actual and non-infinite, and all its changes are perceived.
+
+**Scope of the reconstruction**
+
+The argument assumes that each additional object would have a change outside the specified field and that no such change is perceived. It does not establish an inability to perceive that change.
+
+[Lean 4 · p2Body](../../corpus/chapters/Spinoza.lean#L702)
 
 ```lean
 theorem p2Body {X J : Type} (obj actual infinite : X → Prop)
@@ -2191,7 +2685,15 @@ Used by [SPN-088](#spn-088)
 fromBody j x) ⟶ (∀ e y, fromBody e y ⟶ involves e y) ⟶ involves j b ∧ involves j x
 ```
 
-[Lean 4 · p2Joint](../../corpus/chapters/Spinoza.lean#L715)
+**Back-translation**
+
+If an affection comes from both bodies and the idea of each affection involves every body from which it arises, this idea involves both bodies.
+
+**Scope of the reconstruction**
+
+The theorem assumes joint production of the affection. It leaves the adequacy of what is known about each body open.
+
+[Lean 4 · p2Joint](../../corpus/chapters/Spinoza.lean#L724)
 
 ```lean
 theorem p2Joint {X J : Type} (b x : X) (j : J)
@@ -2225,7 +2727,15 @@ Used by [SPN-086](#spn-086)
 trace z ⟶ recall z) ⟶ recall y
 ```
 
-[Lean 4 · p2Memory](../../corpus/chapters/Spinoza.lean#L721)
+**Back-translation**
+
+Given a link from one item to a second and a cue for the first, suppose cues restore traces, traces spread along links and traces give recall. The second item is recalled.
+
+**Scope of the reconstruction**
+
+The model begins with a link already formed. The bodily history responsible for it is outside the inference.
+
+[Lean 4 · p2Memory](../../corpus/chapters/Spinoza.lean#L730)
 
 ```lean
 theorem p2Memory {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
@@ -2260,7 +2770,15 @@ aff j ⟶ perceived j) ⟶ (∀ j, perceived j ⟶ reflected j) ⟶ (∀ j, aff 
 ⟶ self) ⟶ self ∧ ∃ j, aff j ∧ perceived j ∧ reflected j
 ```
 
-[Lean 4 · p2Reflexive](../../corpus/chapters/Spinoza.lean#L727)
+**Back-translation**
+
+Suppose there is a bodily affection, every affection is perceived, perception brings reflection and reflection on an affection suffices for self-knowledge. Self-knowledge follows, with an affection both perceived and reflected upon.
+
+**Scope of the reconstruction**
+
+This proves one sufficient route. Excluding other routes would require a necessity claim.
+
+[Lean 4 · p2Reflexive](../../corpus/chapters/Spinoza.lean#L736)
 
 ```lean
 theorem p2Reflexive {J : Type} (aff perceived reflected : J → Prop) (self : Prop)
@@ -2294,7 +2812,15 @@ Used by [SPN-069](#spn-069) · [SPN-070](#spn-070)
 ∀ (A G T : Prop), (A ⟶ G) ⟶ (G ⟶ T) ⟶ A ⟶ T
 ```
 
-[Lean 4 · p2True](../../corpus/chapters/Spinoza.lean#L737)
+**Back-translation**
+
+If adequacy in this mind entails adequacy in God insofar as God constitutes this mind, and that qualified adequacy entails truth, adequacy in this mind entails truth.
+
+**Scope of the reconstruction**
+
+The qualification concerning this mind is interpreted in the middle proposition. Only the chaining of the two implications is checked.
+
+[Lean 4 · p2True](../../corpus/chapters/Spinoza.lean#L746)
 
 ```lean
 theorem p2True (A G T : Prop) (mind : A → G) (divine : G → T) : A → T
@@ -2325,7 +2851,15 @@ Used by [SPN-067](#spn-067)
 true) ⟶ (image false ∧ ¬ corrected false) ∧ (image true ∧ corrected true)
 ```
 
-[Lean 4 · p2sun](../../corpus/chapters/Spinoza.lean#L741)
+**Back-translation**
+
+If apparent nearness persists at both observations and correction is absent at the first but present at the second, the same appearance occurs first without and later with correction.
+
+**Scope of the reconstruction**
+
+The observations are inputs. The inference records their conjunction and gives no account of how knowledge corrects the error.
+
+[Lean 4 · p2sun](../../corpus/chapters/Spinoza.lean#L750)
 
 ```lean
 theorem p2sun (image corrected : Bool → Prop) (seeing : ∀ t, image t)
@@ -2358,7 +2892,15 @@ Uses [SPN-066](#spn-066)
 true) ⟶ (¬ ∃ F : Prop ⟶ Prop, ∀ t, F (image t) ↔ ¬ corrected t)
 ```
 
-[Lean 4 · p2ImageTest](../../corpus/chapters/Spinoza.lean#L746)
+**Back-translation**
+
+With the same appearance at both observations and correction only at the second, no function of the appearance proposition alone can report lack of correction correctly on both occasions.
+
+**Scope of the reconstruction**
+
+The function sees only whether the image occurs. It has no access to distance estimates or other knowledge.
+
+[Lean 4 · p2ImageTest](../../corpus/chapters/Spinoza.lean#L755)
 
 ```lean
 theorem p2ImageTest (image corrected : Bool → Prop) (seeing : ∀ t, image t)
@@ -2392,7 +2934,15 @@ Used by [SPN-076](#spn-076)
 (common i) ⟶ (equalPart i) ⟶ ∀ (n : ℕ), ∀ j, P2Path R i n j ⟶ adequate j
 ```
 
-[Lean 4 · p2Common](../../corpus/chapters/Spinoza.lean#L760)
+**Back-translation**
+
+Suppose ideas of what is common and equally present in part and whole are adequate, and each consequence step preserves adequacy. From such a starting idea every endpoint of every finite chain is adequate.
+
+**Scope of the reconstruction**
+
+Each step is licensed by one predecessor. Consequences requiring several jointly sufficient ideas would need another relation.
+
+[Lean 4 · p2Common](../../corpus/chapters/Spinoza.lean#L769)
 
 ```lean
 theorem p2Common {I : Type} (common equalPart adequate : I → Prop) (R : I → I → Prop)
@@ -2427,7 +2977,15 @@ Uses [SPN-065](#spn-065)
 T) ∧ (¬ T ⟶ F)
 ```
 
-[Lean 4 · p2Higher](../../corpus/chapters/Spinoza.lean#L774)
+**Back-translation**
+
+Suppose every case falls under imagination, reason or intuition, the latter two give adequacy, and adequacy leads through God’s idea in this mind to truth. Reason and intuition yield truth, and any failure of truth lies in the first kind.
+
+**Scope of the reconstruction**
+
+The implication from error to imagination requires coverage. The first kind may still contain true ideas.
+
+[Lean 4 · p2Higher](../../corpus/chapters/Spinoza.lean#L783)
 
 ```lean
 theorem p2Higher (F S U A G T : Prop)
@@ -2462,7 +3020,15 @@ Used by [SPN-089](#spn-089)
 (∀ i, G i ⟶ A (again i)) ⟶ ∀ (i : I), (A i) ⟶ T i ∧ A (again i) ∧ T (again i)
 ```
 
-[Lean 4 · p2Certainty](../../corpus/chapters/Spinoza.lean#L780)
+**Back-translation**
+
+Suppose adequacy passes to God’s idea through this mind, which yields truth and the adequacy of the idea of that idea. Each adequate idea is true, and its reflected idea is both adequate and true.
+
+**Scope of the reconstruction**
+
+The input is an adequate idea. The passage from simply having a true idea to this input requires an interpretation of truth in the mind.
+
+[Lean 4 · p2Certainty](../../corpus/chapters/Spinoza.lean#L789)
 
 ```lean
 theorem p2Certainty {I : Type} (A G T : I → Prop) (again : I → I)
@@ -2495,7 +3061,15 @@ idea y ∧ needs x y ∧ needs y x) ⟶ (∀ x y, needs x y ⟶ needs y x ⟶ x 
 assent x ⟶ idea x
 ```
 
-[Lean 4 · p2Volition](../../corpus/chapters/Spinoza.lean#L788)
+**Back-translation**
+
+If each assent and some idea require one another, and any two mutually requiring items are identical, then every assent is an idea.
+
+**Scope of the reconstruction**
+
+The identity principle applies to any pair of items here. The conclusion classifies assents and leaves the converse open.
+
+[Lean 4 · p2Volition](../../corpus/chapters/Spinoza.lean#L797)
 
 ```lean
 theorem p2Volition {X : Type} (idea assent : X → Prop) (needs : X → X → Prop)
@@ -2527,7 +3101,15 @@ idea and assent distinct singleton classes · needs reciprocal dependence betwee
 needs x y ∧ needs y x) ∧ ∃ x, assent x ∧ ¬ idea x
 ```
 
-[Lean 4 · p2VolitionGap](../../corpus/chapters/Spinoza.lean#L796)
+**Back-translation**
+
+In a two-item domain each assent can require some idea and be required by it while one assent fails to be an idea.
+
+**Scope of the reconstruction**
+
+The example drops the premise identifying mutually dependent items. It tests that premise in isolation.
+
+[Lean 4 · p2VolitionGap](../../corpus/chapters/Spinoza.lean#L805)
 
 ```lean
 theorem p2VolitionGap :
@@ -2562,7 +3144,15 @@ j, follows i j) ⟶ (∀ i j, follows i j ⟶ A i ⟶ whole j) ⟶ (∀ i j, fol
 ⟶ part j) ⟶ ∀ i, ∃ j, follows i j ∧ (A i ⟶ whole j) ∧ (¬ A i ⟶ part j)
 ```
 
-[Lean 4 · p3Effects](../../corpus/chapters/Spinoza.lean#L808)
+**Back-translation**
+
+Suppose each idea has an effect and every effect of an adequate idea is wholly explained by the mind, while every effect of a non-adequate idea is explained in part. For each idea one effect witnesses both conditional claims.
+
+**Scope of the reconstruction**
+
+The causal classifications are already given for all effects. The inference selects a witness without requiring the two classifications to be exclusive.
+
+[Lean 4 · p3Effects](../../corpus/chapters/Spinoza.lean#L817)
 
 ```lean
 theorem p3Effects {I J : Type} (A : I → Prop) (follows : I → J → Prop)
@@ -2587,7 +3177,7 @@ The proof restricts the determination of thought to modes of thought and applies
 
 *Conditional inference*
 
-tag attribute of expression · cause determination · needs dependence in explanation
+tag attribute considered · needs conceptual dependence · cause determination · thinking a mode of thought · bodilyChange a bodily determination including motion or rest
 
 Uses [SPN-055](#spn-055)
 
@@ -2595,18 +3185,27 @@ Uses [SPN-055](#spn-055)
 
 ```text
 ∀ (M A : 𝒰) (tag : M ⟶ A) (cause needs : M ⟶ M ⟶ Prop), (∀ x y, cause x y ⟶ needs y
-x) ⟶ (∀ x y, needs y x ⟶ tag x = tag y) ⟶ ∀ (mind body : M), (tag mind ≠ tag body) ⟶
-¬ cause mind body ∧ ¬ cause body mind
+x) ⟶ (∀ x y, needs y x ⟶ tag x = tag y) ⟶ ∀ (thinking bodilyChange : M), (tag
+thinking ≠ tag bodilyChange) ⟶ ¬ cause thinking bodilyChange ∧ ¬ cause bodilyChange
+thinking
 ```
 
-[Lean 4 · p3Distinct](../../corpus/chapters/Spinoza.lean#L818)
+**Back-translation**
+
+Suppose an effect depends conceptually on each cause and such dependence requires the same attribute. If a thought and a bodily determination have different attributes, neither determines the other.
+
+**Scope of the reconstruction**
+
+The quantifiers include bodily motion and rest as instances of determination. The attribute assigned to each mode is held fixed throughout the comparison.
+
+[Lean 4 · p3Distinct](../../corpus/chapters/Spinoza.lean#L827)
 
 ```lean
 theorem p3Distinct {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
     (dep : ∀ x y, cause x y → needs y x)
     (self : ∀ x y, needs y x → tag x = tag y)
-    (mind body : M) (diff : tag mind ≠ tag body) :
-    ¬ cause mind body ∧ ¬ cause body mind
+    (thinking bodilyChange : M) (diff : tag thinking ≠ tag bodilyChange) :
+    ¬ cause thinking bodilyChange ∧ ¬ cause bodilyChange thinking
 ```
 
 ## SPN-075
@@ -2634,7 +3233,15 @@ Used by [SPN-096](#spn-096) · [SPN-105](#spn-105)
 Pass) ⟶ (Act ↔ A) ∧ (Pass ↔ I)
 ```
 
-[Lean 4 · p3source](../../corpus/chapters/Spinoza.lean#L828)
+**Back-translation**
+
+For a given determination, suppose each action or passion has an adequate or inadequate source, action excludes passion, and these sources yield action and passion respectively. Action then occurs exactly with an adequate source, and passion exactly with an inadequate source.
+
+**Scope of the reconstruction**
+
+The classification concerns the source of this determination. It leaves the same mind free to have other ideas of either kind.
+
+[Lean 4 · p3source](../../corpus/chapters/Spinoza.lean#L837)
 
 ```lean
 theorem p3source (A I Act Pass : Prop) (origin : Act ∨ Pass → A ∨ I)
@@ -2671,7 +3278,15 @@ I ⟶ J ⟶ Prop) (whole part : J ⟶ Prop), (∀ a, ∃ b, follows a b) ⟶ (�
 follows j b ∧ whole b
 ```
 
-[Lean 4 · p3CommonAction](../../corpus/chapters/Spinoza.lean#L836)
+**Back-translation**
+
+Suppose adequacy starts from what is common and equal in part and whole and passes along each step. If every idea has effects, wholly explained for adequate ideas and partly for the rest, every finite chain from such a start ends in an idea with some wholly explained effect.
+
+**Scope of the reconstruction**
+
+The proof uses the sufficient route from adequacy to activity. The assumption about effects of inadequate ideas is carried along from IIIp1.
+
+[Lean 4 · p3CommonAction](../../corpus/chapters/Spinoza.lean#L845)
 
 ```lean
 theorem p3CommonAction {I J : Type} (common equalPart adequate : I → Prop) (R : I → I → Prop)
@@ -2710,7 +3325,15 @@ Used by [SPN-078](#spn-078) · [SPN-082](#spn-082) · [SPN-083](#spn-083)
 E) ⟶ ∀ c, kills c ⟶ ¬ inside c
 ```
 
-[Lean 4 · p3External](../../corpus/chapters/Spinoza.lean#L851)
+**Back-translation**
+
+Given affirmation of a thing’s essence, suppose any internal cause of its destruction would negate that affirmation. Every destructive cause then fails to be internal.
+
+**Scope of the reconstruction**
+
+To call the remaining causes external one must specify how the boundary of this thing is drawn.
+
+[Lean 4 · p3External](../../corpus/chapters/Spinoza.lean#L860)
 
 ```lean
 theorem p3External {C : Type} (inside kills : C → Prop) (E : Prop)
@@ -2745,7 +3368,15 @@ Used by [SPN-079](#spn-079)
 kills c ⟶ ¬ E) ⟶ (∀ c, together c ⟶ inside c) ⟶ ∀ c, kills c ⟶ ¬ together c
 ```
 
-[Lean 4 · p3Contrary](../../corpus/chapters/Spinoza.lean#L856)
+**Back-translation**
+
+Given the affirmation of essence and its incompatibility with an internal destroyer, assume what coexists in the subject is internal. No destroyer can coexist with the thing in that subject.
+
+**Scope of the reconstruction**
+
+The rule relating coexistence to internality gives the sense of sharing a subject used in the proof.
+
+[Lean 4 · p3Contrary](../../corpus/chapters/Spinoza.lean#L865)
 
 ```lean
 theorem p3Contrary {C : Type} (inside kills together : C → Prop) (E : Prop)
@@ -2782,7 +3413,15 @@ inside c ⟶ kills c ⟶ ¬ E) ⟶ (∀ c, together c ⟶ inside c) ⟶ (power) 
 kills c ⟶ ¬ together c ⟶ resists c) ⟶ power ∧ ∀ c, kills c ⟶ resists c
 ```
 
-[Lean 4 · p3Conatus](../../corpus/chapters/Spinoza.lean#L863)
+**Back-translation**
+
+Suppose essence is affirmed, internal destruction would cancel that affirmation and coexistence implies internality. Given power and a rule that power resists incompatible destroyers, the thing has power and resists every destroyer.
+
+**Scope of the reconstruction**
+
+Resistance requires the positive response rule. The incompatibility argument by itself only excludes coexistence.
+
+[Lean 4 · p3Conatus](../../corpus/chapters/Spinoza.lean#L872)
 
 ```lean
 theorem p3Conatus {C : Type} (inside kills together resists : C → Prop) (E power : Prop)
@@ -2816,7 +3455,15 @@ power attributed power · together coexistence · kills destructive · resists a
 together c) ∧ ∃ c, kills c ∧ ¬ resists c
 ```
 
-[Lean 4 · p3ConatusGap](../../corpus/chapters/Spinoza.lean#L870)
+**Back-translation**
+
+A two-candidate model can have power and some coexistence, with everything coexisting internal and every destroyer excluded from both, yet have a destroyer that meets no resistance.
+
+**Scope of the reconstruction**
+
+The predicates permit power without a specified response. The example tests the inference to active striving with that connection removed.
+
+[Lean 4 · p3ConatusGap](../../corpus/chapters/Spinoza.lean#L879)
 
 ```lean
 theorem p3ConatusGap :
@@ -2857,7 +3504,15 @@ f, gives effort f ⟶ gives essence f) ⟶ (∀ u v, (∀ f, gives u f ↔ gives
 ⟶ effort = essence
 ```
 
-[Lean 4 · p3Essence](../../corpus/chapters/Spinoza.lean#L880)
+**Back-translation**
+
+Suppose the thing’s essence is affirmed, an internal destroyer would negate that affirmation, and anything coexisting with the thing in one subject is internal. The thing has power, and that power makes it resist every destroyer incompatible with it. Suppose that if the thing has power and resists every destroyer, all consequences of its essence follow from its striving. Every consequence of striving also follows from essence, and powers with the same consequences coincide. Striving therefore equals actual essence.
+
+**Scope of the reconstruction**
+
+Both the transfer of consequences and the criterion of identity are substantive premises in this reading of IIIp7.
+
+[Lean 4 · p3Essence](../../corpus/chapters/Spinoza.lean#L889)
 
 ```lean
 theorem p3Essence {P F C : Type} (essence effort : P) (gives : P → F → Prop)
@@ -2899,7 +3554,15 @@ E) ⟶ ∀ (deadline : ℕ ⟶ Prop), (∀ t, deadline t ⟶ ∃ c, inside c ∧
 deadline t
 ```
 
-[Lean 4 · p3Indefinite](../../corpus/chapters/Spinoza.lean#L893)
+**Back-translation**
+
+Given affirmation of essence and exclusion of an internal destroyer by that affirmation, suppose each internal deadline would require such a destroyer. No natural-number time is an internal deadline.
+
+**Scope of the reconstruction**
+
+The formula only excludes expiry fixed by the thing itself. Actual survival also depends on external causes.
+
+[Lean 4 · p3Indefinite](../../corpus/chapters/Spinoza.lean#L902)
 
 ```lean
 theorem p3Indefinite {C : Type} (inside kills : C → Prop) (E : Prop)
@@ -2935,7 +3598,15 @@ kills c ⟶ ¬ inside c) ∧ (∀ t, alive t ⟶ ¬ alive (t+1) ⟶ ∃ c, kills
 alive 0 ∧ ¬ alive 1
 ```
 
-[Lean 4 · p3FiniteLife](../../corpus/chapters/Spinoza.lean#L902)
+**Back-translation**
+
+There can be no internal deadline and no internal destroyer, with every transition out of life accompanied by an external destroyer, yet a thing alive at time zero is no longer alive at time one.
+
+**Scope of the reconstruction**
+
+An example over discrete time distinguishes indefinite striving from guaranteed survival at the next instant.
+
+[Lean 4 · p3FiniteLife](../../corpus/chapters/Spinoza.lean#L911)
 
 ```lean
 theorem p3FiniteLife :
@@ -2975,7 +3646,15 @@ aff j ⟶ perceived j) ⟶ (∀ j, perceived j ⟶ reflected j) ⟶ (∀ j, aff 
 ⟶ aware essence) ⟶ aware effort
 ```
 
-[Lean 4 · p3Awareness](../../corpus/chapters/Spinoza.lean#L915)
+**Back-translation**
+
+Under the same resistance, consequence and identity rules that identify striving with essence, suppose some affection occurs, every affection is perceived and perception leads to reflection. If reflection on an affection gives awareness of essence, the mind is aware of its striving.
+
+**Scope of the reconstruction**
+
+The transfer uses identity of the two powers. The cases of clear and confused ideas are left implicit.
+
+[Lean 4 · p3Awareness](../../corpus/chapters/Spinoza.lean#L924)
 
 ```lean
 theorem p3Awareness {P F J C : Type} (essence effort : P) (gives : P → F → Prop)
@@ -3000,32 +3679,46 @@ Benedictus de Spinoza · Ethica · [IIIp11 and scholium, with IIp7](<https://www
 
 [Proposition schema · IIIp11](../ETHICA.md#iiip11)
 
-The proposition follows changes in bodily power into the idea of their cause. Each direction is conditional on a change. Taking increase strictly excludes either gain when the corresponding mental expressions coincide.
+Whatever increases or diminishes our body’s power, Spinoza says, the idea of that very thing increases or diminishes the mind’s power of thinking. He invokes IIp7 or IIp14. The comparison must therefore retain the thing affecting us when moving to its idea.
 
 > PROP. XI. Whatsoever increases or diminishes, helps or hinders the power of activity in our body, the idea thereof increases or diminishes, helps or hinders the power of thought in our mind.
 
 *Interpretive model*
 
-gain strict bodily increase · increase corresponding strict rise in thinking power · image mental expression
+c affecting thing · idea c its idea · b bodily state · image b corresponding mental state · acts bodily effect · responds mental effect · gain and increase strict comparisons of power
 
 **Formal logic**
 
 ```text
-∀ (B M : 𝒰) (image : B ⟶ M) (gain : B ⟶ B ⟶ Prop) (increase : M ⟶ M ⟶ Prop), (∀ x y,
-gain x y ⟶ increase (image x) (image y)) ⟶ (∀ z, ¬ increase z z) ⟶ ∀ (x y : B),
-(gain x y ⟶ increase (image x) (image y)) ∧ (gain y x ⟶ increase (image y) (image
-x)) ∧ (image x = image y ⟶ ¬ gain x y ∧ ¬ gain y x)
+∀ (C I B M : 𝒰) (idea : C ⟶ I) (image : B ⟶ M) (acts : C ⟶ B ⟶ B) (responds : I ⟶ M
+⟶ M) (gain : B ⟶ B ⟶ Prop) (increase : M ⟶ M ⟶ Prop), (∀ c b, image (acts c b) =
+responds (idea c) (image b)) ⟶ (∀ x y, gain x y ⟶ increase (image x) (image y)) ⟶ (∀
+z, ¬ increase z z) ⟶ ∀ (c : C) (b : B), (gain b (acts c b) ⟶ increase (image b)
+(responds (idea c) (image b))) ∧ (gain (acts c b) b ⟶ increase (responds (idea c)
+(image b)) (image b)) ∧ (responds (idea c) (image b) = image b ⟶ ¬ gain b (acts c b)
+∧ ¬ gain (acts c b) b)
 ```
 
-[Lean 4 · p3Transition](../../corpus/chapters/Spinoza.lean#L933)
+**Back-translation**
+
+Suppose the mental counterpart of each bodily outcome is the response to the idea of its cause, and strict bodily gains transfer to irreflexive mental increases. For each thing and starting state, an increase or decrease in bodily power carries over in the same direction under the idea of that thing. An unchanged mental state excludes either strict bodily change.
+
+**Scope of the reconstruction**
+
+The correspondence of outcomes alone does not order their powers. The second premise supplies that ordering. The model treats helping and hindering only insofar as they appear in these comparisons.
+
+[Lean 4 · p3Transition](../../corpus/chapters/Spinoza.lean#L943)
 
 ```lean
-theorem p3Transition {B M : Type} (image : B → M) (gain : B → B → Prop)
-    (increase : M → M → Prop) (parallel : ∀ x y, gain x y → increase (image x) (image y))
-    (strict : ∀ z, ¬ increase z z) (x y : B) :
-    (gain x y → increase (image x) (image y)) ∧
-    (gain y x → increase (image y) (image x)) ∧
-    (image x = image y → ¬ gain x y ∧ ¬ gain y x)
+theorem p3Transition {C I B M : Type} (idea : C → I) (image : B → M)
+    (acts : C → B → B) (responds : I → M → M)
+    (gain : B → B → Prop) (increase : M → M → Prop)
+    (parallel : ∀ c b, image (acts c b) = responds (idea c) (image b))
+    (order : ∀ x y, gain x y → increase (image x) (image y))
+    (strict : ∀ z, ¬ increase z z) (c : C) (b : B) :
+    (gain b (acts c b) → increase (image b) (responds (idea c) (image b))) ∧
+    (gain (acts c b) b → increase (responds (idea c) (image b)) (image b)) ∧
+    (responds (idea c) (image b) = image b → ¬ gain b (acts c b) ∧ ¬ gain (acts c b) b)
 ```
 
 ## SPN-086
@@ -3056,7 +3749,15 @@ Used by [SPN-087](#spn-087)
 trace z ⟶ recall z) ⟶ ∀ (affect : T ⟶ Prop), (∀ z, recall z ⟶ affect z) ⟶ affect y
 ```
 
-[Lean 4 · p3Association](../../corpus/chapters/Spinoza.lean#L951)
+**Back-translation**
+
+Given a cue and an earlier link to another item, suppose cues leave traces, traces spread along links, traces give recall and recall revives affect. The affect associated with the second item recurs.
+
+**Scope of the reconstruction**
+
+Reviving an affect requires a premise in addition to the return of an image.
+
+[Lean 4 · p3Association](../../corpus/chapters/Spinoza.lean#L965)
 
 ```lean
 theorem p3Association {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
@@ -3093,7 +3794,15 @@ trace z ⟶ recall z) ⟶ ∀ (affect : T ⟶ Prop), (∀ z, recall z ⟶ affect
 T ⟶ Prop), (¬ moves x) ⟶ (moves y) ⟶ x ≠ y ∧ ¬ moves x ∧ ∃ z, affect z ∧ moves z
 ```
 
-[Lean 4 · p3Accident](../../corpus/chapters/Spinoza.lean#L958)
+**Back-translation**
+
+Under the same cue, link, trace, recall and renewal conditions, let the cue itself leave power unchanged while the linked item changes power. The items are distinct, the cue remains neutral and some renewed affect changes power.
+
+**Scope of the reconstruction**
+
+The linked item witnesses the existential conclusion. The theorem stops short of classifying every possible occasion as an accidental cause.
+
+[Lean 4 · p3Accident](../../corpus/chapters/Spinoza.lean#L972)
 
 ```lean
 theorem p3Accident {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
@@ -3113,35 +3822,50 @@ Benedictus de Spinoza · Ethica · [IIIp27, with IIp16–17](<https://www.gutenb
 
 [Proposition schema · IIIp27](../ETHICA.md#iiip27)
 
-An image involves both bodies. The premise echo gives the step from similarity and prior neutrality to a corresponding affect. That step needs its own account of bodily imitation.
+We imagine someone like us, toward whom we previously felt nothing, undergoing a particular affect. Spinoza invokes the two bodies involved in the image to explain why we come to feel an affect like the one imagined.
 
 > PROP. XXVII. By the very fact that we conceive a thing, which is like ourselves, and which we have not regarded with any emotion, to be affected with any emotion, we are ourselves affected with a like emotion (affectus).
 
 *Interpretive model*
 
-b our body · x similar other · prior prior feeling toward the other · imitate corresponding affect
+b ourselves · x a similar other · j image involving both bodies · prior earlier feeling toward the other · imagines affect pictured in the other · expresses affect expressed in us · felt experienced affect · resembles similarity of affects
 
 Uses [SPN-062](#spn-062)
 
 **Formal logic**
 
 ```text
-∀ (X J : 𝒰) (b x : X) (j : J) (fromBody involves : J ⟶ X ⟶ Prop), (fromBody j b ∧
+∀ (X J F : 𝒰) (b x : X) (j : J) (fromBody involves : J ⟶ X ⟶ Prop), (fromBody j b ∧
 fromBody j x) ⟶ (∀ e y, fromBody e y ⟶ involves e y) ⟶ ∀ (similar : X ⟶ X ⟶ Prop)
-(prior : X ⟶ Prop), (similar b x) ⟶ (¬ prior x) ⟶ ∀ (imitate : J ⟶ Prop), (∀ e,
-involves e b ⟶ involves e x ⟶ similar b x ⟶ ¬ prior x ⟶ imitate e) ⟶ imitate j
+(prior : X ⟶ Prop), similar b x ⟶ ¬ prior x ⟶ ∀ (imagines : J ⟶ X ⟶ F ⟶ Prop) (felt
+: X ⟶ F ⟶ Prop) (expresses : J ⟶ F ⟶ Prop) (resembles : F ⟶ F ⟶ Prop) (f : F),
+imagines j x f ⟶ (∀ e a, involves e b ⟶ involves e x ⟶ similar b x ⟶ ¬ prior x ⟶
+imagines e x a ⟶ ∃ g, expresses e g ∧ resembles g a) ⟶ (∀ g, expresses j g ⟶ felt b
+g) ⟶ ∃ g, felt b g ∧ resembles g f
 ```
 
-[Lean 4 · p3Imitation](../../corpus/chapters/Spinoza.lean#L968)
+**Back-translation**
+
+This image arises from our body and another body. Assume every image involves each body from which it arises. The other resembles us, we had no prior feeling toward that person, and this image depicts a particular affect in them. Suppose any image involving both bodies under these conditions expresses in us an affect resembling the one it depicts in the other. If we feel every affect this image expresses, some affect we feel resembles the one imagined.
+
+**Scope of the reconstruction**
+
+The bodily correspondence and the passage from expression to feeling are separate assumptions. The other’s affect need only be imagined. Resemblance leaves open whether the two affects are identical.
+
+[Lean 4 · p3Imitation](../../corpus/chapters/Spinoza.lean#L985)
 
 ```lean
-theorem p3Imitation {X J : Type} (b x : X) (j : J)
+theorem p3Imitation {X J F : Type} (b x : X) (j : J)
     (fromBody involves : J → X → Prop) (joint : fromBody j b ∧ fromBody j x)
     (a4 : ∀ e y, fromBody e y → involves e y)
     (similar : X → X → Prop) (prior : X → Prop) (like : similar b x) (neutral : ¬ prior x)
-    (imitate : J → Prop)
-    (echo : ∀ e, involves e b → involves e x → similar b x → ¬ prior x → imitate e) :
-    imitate j
+    (imagines : J → X → F → Prop) (felt : X → F → Prop)
+    (expresses : J → F → Prop) (resembles : F → F → Prop) (f : F)
+    (pictured : imagines j x f)
+    (echo : ∀ e a, involves e b → involves e x → similar b x → ¬ prior x →
+      imagines e x a → ∃ g, expresses e g ∧ resembles g a)
+    (affection : ∀ g, expresses j g → felt b g) :
+    ∃ g, felt b g ∧ resembles g f
 ```
 
 ## SPN-089
@@ -3170,7 +3894,15 @@ Uses [SPN-070](#spn-070)
 active j) ⟶ (∀ j, T (again j) ⟶ joy j) ⟶ ∃ j, active j ∧ joy j
 ```
 
-[Lean 4 · p3ActiveJoy](../../corpus/chapters/Spinoza.lean#L978)
+**Back-translation**
+
+Suppose adequacy leads through God’s idea in this mind to truth and to adequacy of the reflected idea. Given an adequate idea, if adequacy yields activity and truth of the reflected idea brings joy, there is an instance of active joy.
+
+**Scope of the reconstruction**
+
+The proof uses joy in recognizing one’s activity as a premise. The accompanying claim about desire is outside this instance.
+
+[Lean 4 · p3ActiveJoy](../../corpus/chapters/Spinoza.lean#L1000)
 
 ```lean
 theorem p3ActiveJoy {I : Type} (A G T : I → Prop) (again : I → I)
@@ -3204,7 +3936,15 @@ act active in this respect · joy transition to greater perfection · desire app
 (∀ x, pain x ⟶ loss x) ⟶ (∀ x, act x ⟶ ¬ loss x) ⟶ ∀ x, act x ⟶ joy x ∨ desire x
 ```
 
-[Lean 4 · p3ActiveKinds](../../corpus/chapters/Spinoza.lean#L986)
+**Back-translation**
+
+If every affect falls under joy, desire or sadness, sadness entails loss of power and activity excludes that loss, every active affect is joy or desire.
+
+**Scope of the reconstruction**
+
+The initial classification supplies the list. The conclusion permits joy and desire to apply together.
+
+[Lean 4 · p3ActiveKinds](../../corpus/chapters/Spinoza.lean#L1008)
 
 ```lean
 theorem p3ActiveKinds {F : Type} (act joy desire pain loss : F → Prop)
@@ -3237,7 +3977,15 @@ R x y means y exceeds x in power · P4Chain a sequence of n successive compariso
 x n y
 ```
 
-[Lean 4 · p4outside](../../corpus/chapters/Spinoza.lean#L1006)
+**Back-translation**
+
+If each thing has a successor in the given relation, every starting thing has a path of every prescribed finite length to some endpoint.
+
+**Scope of the reconstruction**
+
+Interpreting a step as an increase in power requires more than existence of a successor. Cyclic relations also pass this test.
+
+[Lean 4 · p4outside](../../corpus/chapters/Spinoza.lean#L1028)
 
 ```lean
 theorem p4outside {X : Type} (R : X → X → Prop) (next : ∀ x, ∃ y, R x y)
@@ -3271,7 +4019,15 @@ affect i) ⟶ (∀ i j, S (body i) (body j) ⟶ O i j) ⟶ (∀ i j, T (body i) 
 j) ⟶ ∀ i j, C i j ⟶ affect i ∧ O i j ∧ R i j
 ```
 
-[Lean 4 · p4check](../../corpus/chapters/Spinoza.lean#L1016)
+**Back-translation**
+
+Suppose checking requires the checking item to be an affect and its bodily correlate to be both opposed and stronger. If bodily opposition and strength carry over to affects, every checking item is an opposed, stronger affect.
+
+**Scope of the reconstruction**
+
+These are necessary conditions on successful checks. How a particular stronger affect would remove another remains open.
+
+[Lean 4 · p4check](../../corpus/chapters/Spinoza.lean#L1038)
 
 ```lean
 theorem p4check {B F : Type} (body : F → B) (affect : F → Prop)
@@ -3311,7 +4067,15 @@ j) ⟶ ∀ (truthAlone : F ⟶ Prop), (∀ i, truthAlone i ⟶ ¬ affect i) ⟶ 
 (truthAlone k ⟶ ¬ C k f) ∧ (¬ R k f ⟶ ¬ C k f)
 ```
 
-[Lean 4 · p4truth](../../corpus/chapters/Spinoza.lean#L1027)
+**Back-translation**
+
+Under these conditions on checking, suppose truth considered alone lacks affective status. For every cognition and target, bare truth cannot check the target, and absence of greater force also precludes checking.
+
+**Scope of the reconstruction**
+
+The predicate for bare truth deliberately excludes the causal force that the same knowledge may have as an affect.
+
+[Lean 4 · p4truth](../../corpus/chapters/Spinoza.lean#L1049)
 
 ```lean
 theorem p4truth {B F : Type} (body : F → B) (affect : F → Prop)
@@ -3349,7 +4113,15 @@ j ⟶ intensity j < intensity i ⟶ checks i j) ⟶ ∃ e, intensity d < intensi
 checks e d
 ```
 
-[Lean 4 · p4overcome](../../corpus/chapters/Spinoza.lean#L1039)
+**Back-translation**
+
+Let a desire’s intensity be bounded above, and suppose some opponent exceeds that bound. If every stronger opponent checks what it opposes, some more intense item checks this desire.
+
+**Scope of the reconstruction**
+
+The final implication makes superior opposing force sufficient. It needs an argument beyond the necessary condition of IVp7.
+
+[Lean 4 · p4overcome](../../corpus/chapters/Spinoza.lean#L1061)
 
 ```lean
 theorem p4overcome {F : Type} (intensity : F → Nat) (opposes checks : F → F → Prop)
@@ -3382,7 +4154,15 @@ O opposition · C checks · j < i greater force of i
 j ∧ j < i ∧ ¬ C i j)
 ```
 
-[Lean 4 · p4forceGap](../../corpus/chapters/Spinoza.lean#L1048)
+**Back-translation**
+
+There are opposition and checking relations on numerical strengths such that every check involves a stronger opponent, some check succeeds, and some stronger opponent fails to check.
+
+**Scope of the reconstruction**
+
+This example tests the extra sufficiency premise in SPN-094. Numerical force is an illustrative ordering.
+
+[Lean 4 · p4forceGap](../../corpus/chapters/Spinoza.lean#L1070)
 
 ```lean
 theorem p4forceGap :
@@ -3416,7 +4196,15 @@ Used by [SPN-097](#spn-097) · [SPN-124](#spn-124)
 ∀ (m : P4Motive), ((m.virtue ↔ m.adequate) ∧ (m.inadequate ⟶ ¬ m.virtue))
 ```
 
-[Lean 4 · p4virtue](../../corpus/chapters/Spinoza.lean#L1071)
+**Back-translation**
+
+For each determination satisfying the origin, activity and virtue conditions, it is virtuous exactly when adequate, and inadequacy excludes virtue.
+
+**Scope of the reconstruction**
+
+The motive structure identifies virtue with acting in this respect. The claim concerns the given determination rather than every aspect of the person.
+
+[Lean 4 · p4virtue](../../corpus/chapters/Spinoza.lean#L1093)
 
 ```lean
 theorem p4virtue (m : P4Motive) :
@@ -3450,7 +4238,15 @@ Used by [SPN-101](#spn-101) · [SPN-103](#spn-103)
 interest) ⟶ (m.virtue ↔ reason ∧ interest)
 ```
 
-[Lean 4 · p4reason](../../corpus/chapters/Spinoza.lean#L1077)
+**Back-translation**
+
+Under the motive conditions, suppose acting by reason is equivalent to adequacy and virtue entails pursuing one’s interest. An action is virtuous exactly when the agent both acts by reason and pursues their own interest.
+
+**Scope of the reconstruction**
+
+The derivation from reason to virtue uses adequacy. Interest is required as an additional consequence in the other direction.
+
+[Lean 4 · p4reason](../../corpus/chapters/Spinoza.lean#L1099)
 
 ```lean
 theorem p4reason (m : P4Motive) (reason interest : Prop)
@@ -3486,7 +4282,15 @@ Used by [SPN-099](#spn-099) · [SPN-114](#spn-114)
 m.conceivable m.god ∧ ∀ x, m.conceivable x ⟶ below x m.god
 ```
 
-[Lean 4 · p4highest](../../corpus/chapters/Spinoza.lean#L1085)
+**Back-translation**
+
+Under the Part I rules and attribute key, assume God is conceivable and conception through another places the dependent object at or below the other in cognitive value. God is conceivable and ranks at least as high as every conceivable object.
+
+**Scope of the reconstruction**
+
+The ranking rule bears the move from dependence to value. It does not imply uniqueness of a highest good.
+
+[Lean 4 · p4highest](../../corpus/chapters/Spinoza.lean#L1107)
 
 ```lean
 theorem p4highest {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -3522,7 +4326,15 @@ Uses [SPN-098](#spn-098)
 m.conceivable y ⟶ below y x) ∧ ∀ a, canKnow a x
 ```
 
-[Lean 4 · p4shared](../../corpus/chapters/Spinoza.lean#L1091)
+**Back-translation**
+
+Under the Part I rules and attribute key, suppose God is conceivable and everyone can know God. Whenever a conceivable object is conceived through something, it ranks at or below that thing. Then there is one conceivable object everyone can know, and every conceivable object, including that object itself, ranks at or below it.
+
+**Scope of the reconstruction**
+
+One object serves all persons. Common knowability is an input, and the conclusion measures no one’s enjoyment.
+
+[Lean 4 · p4shared](../../corpus/chapters/Spinoza.lean#L1113)
 
 ```lean
 theorem p4shared {X A E H : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -3557,7 +4369,15 @@ a d) ⟶ (∀ a d, reason a ⟶ judges a d ⟶ humanGood d) ⟶ (∀ d, humanGoo
 d b) ⟶ ∀ a b d, reason a ⟶ does a d ⟶ helps d b
 ```
 
-[Lean 4 · p4agreement](../../corpus/chapters/Spinoza.lean#L1099)
+**Back-translation**
+
+Assume rational agents judge their own deeds good, their judgments track human good and any human good benefits each person. Every deed of any rational agent then benefits every person.
+
+**Scope of the reconstruction**
+
+The final premise provides the universal distribution of benefit. The result applies only to deeds performed under the assumed guidance of reason.
+
+[Lean 4 · p4agreement](../../corpus/chapters/Spinoza.lean#L1121)
 
 ```lean
 theorem p4agreement {H D : Type} (reason : H → Prop) (does : H → D → Prop)
@@ -3597,7 +4417,15 @@ Used by [SPN-103](#spn-103) · [SPN-123](#spn-123)
 ⟶ m.virtue ⟶ ∀ b, seekUnderstanding b
 ```
 
-[Lean 4 · p4others](../../corpus/chapters/Spinoza.lean#L1107)
+**Back-translation**
+
+Given the motive conditions, identify reason with adequacy and let virtue imply self-interest. If each person’s rational life is useful, reason seeks that life for each useful person, and this entails seeking their understanding, virtue leads one to seek understanding for everyone.
+
+**Scope of the reconstruction**
+
+The step from usefulness to what one seeks for another is assumed separately for each person.
+
+[Lean 4 · p4others](../../corpus/chapters/Spinoza.lean#L1129)
 
 ```lean
 theorem p4others {H : Type} (m : P4Motive) (reason interest : Prop)
@@ -3631,7 +4459,15 @@ canKnow a g agent a can know g · wantsFor a b agent a wants the good for b
 (∀ a b, wantsFor a b)
 ```
 
-[Lean 4 · p4shareGap](../../corpus/chapters/Spinoza.lean#L1117)
+**Back-translation**
+
+In a two-person example everyone can know one designated object and everyone seeks the good for themselves, while at least one person fails to seek it for someone.
+
+**Scope of the reconstruction**
+
+The model distinguishes universal access from universal concern. The proof’s particular witness restricts concern to oneself, a stronger feature than the conclusion requires.
+
+[Lean 4 · p4shareGap](../../corpus/chapters/Spinoza.lean#L1139)
 
 ```lean
 theorem p4shareGap :
@@ -3667,7 +4503,15 @@ Uses [SPN-097](#spn-097) · [SPN-101](#spn-101)
 commonLaw) ⟶ m.virtue ⟶ commonLaw ∧ ¬ fear
 ```
 
-[Lean 4 · p4citizen](../../corpus/chapters/Spinoza.lean#L1123)
+**Back-translation**
+
+Under the motive and usefulness assumptions leading the virtuous agent to seek everyone’s understanding, suppose fear excludes reason and seeking everyone’s understanding entails wanting common law. Virtue then brings a wish for common law and excludes fear as motive.
+
+**Scope of the reconstruction**
+
+The implication to a common legal order is an institutional premise. No measure of greater freedom occurs here.
+
+[Lean 4 · p4citizen](../../corpus/chapters/Spinoza.lean#L1145)
 
 ```lean
 theorem p4citizen {H : Type} (m : P4Motive) (reason interest : Prop)
@@ -3703,7 +4547,15 @@ alone and civic activities within power in solitude and civil association · D a
 alone d) ⟶ (∀ d, alone d ⟶ civic d) ∧ ¬ (∀ d, civic d ⟶ alone d)
 ```
 
-[Lean 4 · p4civilPower](../../corpus/chapters/Spinoza.lean#L1139)
+**Back-translation**
+
+If every solitary activity remains available in society and at least one civic activity is unavailable alone, all solitary activities are civic possibilities and the reverse inclusion fails.
+
+**Scope of the reconstruction**
+
+Counting opportunities by inclusion is one interpretation of freedom. Preservation of every solitary option is a strong additional requirement.
+
+[Lean 4 · p4civilPower](../../corpus/chapters/Spinoza.lean#L1161)
 
 ```lean
 theorem p4civilPower {D : Type} (alone civic : D → Prop)
@@ -3714,7 +4566,7 @@ theorem p4civilPower {D : Type} (alone civic : D → Prop)
 
 ## SPN-105
 
-**A clear idea and the cessation of passivity**
+**What clarity excludes in a given determination**
 
 Benedictus de Spinoza · Ethica · [Vp3, IIp21s, IIIp3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20III.%20An%20emotion%2C%20which%20is%20a%20passion%2C%20ceases%20to%20be%20a%20passion>)
 
@@ -3739,7 +4591,15 @@ Used by [SPN-106](#spn-106)
 m.passive
 ```
 
-[Lean 4 · p5clear](../../corpus/chapters/Spinoza.lean#L1147)
+**Back-translation**
+
+For each determination under the motive conditions, if clarity gives adequacy, clarity yields action and excludes passion.
+
+**Scope of the reconstruction**
+
+The inference is local to the respect in which clear understanding is present. Recording the prior passion and the instant of change would require an additional time index.
+
+[Lean 4 · p5clear](../../corpus/chapters/Spinoza.lean#L1169)
 
 ```lean
 theorem p5clear (m : P4Motive) (clear : Prop) (identify : clear → m.adequate) :
@@ -3754,31 +4614,41 @@ Benedictus de Spinoza · Ethica · [Vp4c and scholium, Vp3](<https://www.gutenbe
 
 [Proposition schema · Vp4](../ETHICA.md#vp4)
 
-The claim that some clear conception is possible for every affection allows a different aspect for each. The proof requires a clear aspect to be available in each case.
+Spinoza first appeals to what is common in bodily affections. The corollary then asks what clear conception we can form of each affect. Applying Vp3 to that aspect keeps the conclusion within the same possible circumstance.
 
 > Hence it follows that there is no emotion, whereof we cannot form some clear and distinct conception.
 
 *Interpretive model*
 
-F affects · D aspects · clear understood clearly · m motive for an aspect
+f affect · d aspect · w circumstance · possible admissibility for that affect · clear understood clearly in that circumstance · m motive for the aspect there
 
 Uses [SPN-105](#spn-105)
 
 **Formal logic**
 
 ```text
-∀ (F D : 𝒰) (aspect : F ⟶ D ⟶ Prop) (m : D ⟶ P4Motive) (clear : D ⟶ Prop), (∀ f, ∃
-d, aspect f d ∧ clear d) ⟶ (∀ d, clear d ⟶ (m d).adequate) ⟶ ∀ f, ∃ d, aspect f d ∧
-¬ (m d).passive
+∀ (F D W : 𝒰) (aspect : F ⟶ D ⟶ Prop) (possible : F ⟶ W ⟶ Prop) (m : D ⟶ W ⟶
+P4Motive) (clear : D ⟶ W ⟶ Prop), (∀ f, ∃ d w, aspect f d ∧ possible f w ∧ clear d
+w) ⟶ (∀ d w, clear d w ⟶ (m d w).adequate) ⟶ ∀ f, ∃ d w, aspect f d ∧ possible f w ∧
+¬ (m d w).passive
 ```
 
-[Lean 4 · p5aspects](../../corpus/chapters/Spinoza.lean#L1155)
+**Back-translation**
+
+Suppose each affect has some aspect clearly understood in a circumstance admissible for that affect. For every aspect and circumstance, clear understanding there entails adequacy there. Each affect then has some aspect free of passivity in a circumstance admissible for it.
+
+**Scope of the reconstruction**
+
+The chosen aspect and circumstance may vary with the affect. This preserves the possibility of clear conception without assuming that everyone has already attained it.
+
+[Lean 4 · p5aspects](../../corpus/chapters/Spinoza.lean#L1179)
 
 ```lean
-theorem p5aspects {F D : Type} (aspect : F → D → Prop) (m : D → P4Motive)
-    (clear : D → Prop) (someClear : ∀ f, ∃ d, aspect f d ∧ clear d)
-    (identify : ∀ d, clear d → (m d).adequate) :
-    ∀ f, ∃ d, aspect f d ∧ ¬ (m d).passive
+theorem p5aspects {F D W : Type} (aspect : F → D → Prop) (possible : F → W → Prop)
+    (m : D → W → P4Motive) (clear : D → W → Prop)
+    (someClear : ∀ f, ∃ d w, aspect f d ∧ possible f w ∧ clear d w)
+    (identify : ∀ d w, clear d w → (m d w).adequate) :
+    ∀ f, ∃ d w, aspect f d ∧ possible f w ∧ ¬ (m d w).passive
 ```
 
 ## SPN-107
@@ -3804,7 +4674,15 @@ f affect · d aspect · clear and passive indexed by both
 passive f d) ∧ (∀ f, ∃ d, passive f d)
 ```
 
-[Lean 4 · p5partial](../../corpus/chapters/Spinoza.lean#L1163)
+**Back-translation**
+
+On two affects with two aspects there can be a clear aspect of each and no passivity in any clear aspect, while each affect also retains a passive aspect.
+
+**Scope of the reconstruction**
+
+The two indices keep clarity in one respect from ruling out remaining passivity in another.
+
+[Lean 4 · p5partial](../../corpus/chapters/Spinoza.lean#L1188)
 
 ```lean
 theorem p5partial :
@@ -3840,7 +4718,15 @@ Used by [SPN-109](#spn-109)
 m.through x y ⟶ canRefer x y) ⟶ ∀ x, image x ⟶ canRefer x m.god
 ```
 
-[Lean 4 · p5towards](../../corpus/chapters/Spinoza.lean#L1169)
+**Back-translation**
+
+Given the Part I rules and key, suppose each image is conceivable and can be referred to whatever it is conceived through. Then every image can be referred to God.
+
+**Scope of the reconstruction**
+
+The ability to make the reference requires its own premise. Actual accompanying thought of God is left open.
+
+[Lean 4 · p5towards](../../corpus/chapters/Spinoza.lean#L1194)
 
 ```lean
 theorem p5towards {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -3877,7 +4763,15 @@ m.through x y ⟶ canRefer x y) ⟶ ∀ (self joy cause love : Prop), (self ⟶ 
 ⟶ ∃ x, image x ∧ (canRefer x m.god ⟶ cause)) ⟶ (love ↔ joy ∧ cause) ⟶ self ⟶ love
 ```
 
-[Lean 4 · p5self](../../corpus/chapters/Spinoza.lean#L1176)
+**Back-translation**
+
+Under the Part I rules, key and reference conditions for images, suppose self-understanding gives joy and some image whose possible reference to God supplies the idea of God as cause. If love is that joy with the idea of its cause, self-understanding entails love.
+
+**Scope of the reconstruction**
+
+The premise about an occasion connects possible reference with actual awareness of the cause. Degrees of love are outside the formula.
+
+[Lean 4 · p5self](../../corpus/chapters/Spinoza.lean#L1201)
 
 ```lean
 theorem p5self {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -3915,7 +4809,15 @@ rise) ⟶ (pain ⟶ fall) ⟶ (ordinaryLove ⟶ joy) ⟶ (ordinaryHate ⟶ pain)
 ordinaryLove ∧ ¬ ordinaryHate
 ```
 
-[Lean 4 · p5transition](../../corpus/chapters/Spinoza.lean#L1187)
+**Back-translation**
+
+Suppose neither increase nor decrease in perfection occurs, joy requires increase and pain requires decrease. If ordinary love requires joy and ordinary hatred requires pain, neither attitude occurs.
+
+**Scope of the reconstruction**
+
+These implications exclude forms of love and hatred defined through change in perfection. Intellectual love has a different condition.
+
+[Lean 4 · p5transition](../../corpus/chapters/Spinoza.lean#L1212)
 
 ```lean
 theorem p5transition (rise fall joy pain ordinaryLove ordinaryHate : Prop)
@@ -3926,13 +4828,13 @@ theorem p5transition (rise fall joy pain ordinaryLove ordinaryHate : Prop)
 
 ## SPN-111
 
-**Memory depends on bodily duration**
+**Imagination and memory depend on bodily duration**
 
 Benedictus de Spinoza · Ethica · [Vp21, IIp17s and IIp18s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXI.%20The%20mind%20can%20only%20imagine%20anything%2C%20or%20remember%20what%20is%20past>)
 
 [Proposition schema · Vp21](../ETHICA.md#vp21)
 
-To remember an event requires images tied to the body’s duration. The model composes those two dependencies at each time.
+The mind conceives bodily affections as actual only while its own body endures. Spinoza uses this restriction for imagination, then for recollection through the connection of images.
 
 > PROP. XXI. The mind can only imagine anything, or remember what is past, while the body endures.
 
@@ -3946,15 +4848,23 @@ Used by [SPN-113](#spn-113)
 
 ```text
 ∀ (T : 𝒰) (body images recalls : T ⟶ Prop), (∀ t, images t ⟶ body t) ⟶ (∀ t, recalls
-t ⟶ images t) ⟶ ∀ t, ¬ body t ⟶ ¬ recalls t
+t ⟶ images t) ⟶ ∀ t, ¬ body t ⟶ ¬ images t ∧ ¬ recalls t
 ```
 
-[Lean 4 · p5memory](../../corpus/chapters/Spinoza.lean#L1193)
+**Back-translation**
+
+Suppose imagination requires bodily duration and recollection requires imagination at the same time. At every time outside bodily duration there is neither imagination nor recollection.
+
+**Scope of the reconstruction**
+
+This temporal result addresses the two operations of Vp21. It leaves the eternal aspect of mind untouched.
+
+[Lean 4 · p5memory](../../corpus/chapters/Spinoza.lean#L1219)
 
 ```lean
 theorem p5memory {T : Type} (body images recalls : T → Prop)
     (present : ∀ t, images t → body t) (trace : ∀ t, recalls t → images t) :
-    ∀ t, ¬ body t → ¬ recalls t
+    ∀ t, ¬ body t → ¬ images t ∧ ¬ recalls t
 ```
 
 ## SPN-112
@@ -3983,7 +4893,15 @@ necessary i) ⟶ (∀ i, expresses i ⟶ inMind i) ⟶ (∀ i, necessary i ⟶ e
 inMind i ∧ eternal i
 ```
 
-[Lean 4 · p5remains](../../corpus/chapters/Spinoza.lean#L1198)
+**Back-translation**
+
+Assume some necessary idea expresses the essence of this body, every such expression belongs to this mind, and necessity implies eternity. Then some idea belonging to this mind is eternal.
+
+**Scope of the reconstruction**
+
+The passage from necessity to eternity is a premise. No conclusion about the duration of all mental activity follows.
+
+[Lean 4 · p5remains](../../corpus/chapters/Spinoza.lean#L1224)
 
 ```lean
 theorem p5remains {I : Type} (expresses inMind necessary eternal : I → Prop)
@@ -4020,7 +4938,15 @@ necessary i) ⟶ (∀ i, expresses i ⟶ inMind i) ⟶ (∀ i, necessary i ⟶ e
 images t) ⟶ (∃ i, inMind i ∧ eternal i) ∧ (∀ t, ¬ body t ⟶ ¬ recalls t)
 ```
 
-[Lean 4 · p5duration](../../corpus/chapters/Spinoza.lean#L1206)
+**Back-translation**
+
+Suppose some necessary idea expresses the essence of this body, every idea expressing that essence belongs to this mind, and every necessary idea is eternal. At each time, recollection requires images and images require the body to endure then. Some idea belonging to the mind is eternal, and recollection is absent at every time outside bodily duration.
+
+**Scope of the reconstruction**
+
+The existential claim concerns ideas. The universal claim concerns times and uses just the recollection clause of Vp21.
+
+[Lean 4 · p5duration](../../corpus/chapters/Spinoza.lean#L1232)
 
 ```lean
 theorem p5duration {I T : Type} (expresses inMind necessary eternal : I → Prop)
@@ -4059,7 +4985,15 @@ Used by [SPN-115](#spn-115)
 m.conceivable y ⟶ p.below y m.god
 ```
 
-[Lean 4 · p5third](../../corpus/chapters/Spinoza.lean#L1236)
+**Back-translation**
+
+Under the stated assumptions on the path of knowledge, knowledge of the third kind reaches God, and every conceivable object ranks at or below God.
+
+**Scope of the reconstruction**
+
+The path assumes that this knowledge reaches God. Its ranking of objects leaves open the comparison of different activities of mind.
+
+[Lean 4 · p5third](../../corpus/chapters/Spinoza.lean#L1262)
 
 ```lean
 theorem p5third {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
@@ -4092,7 +5026,15 @@ Used by [SPN-117](#spn-117)
 ∀ (X A E : 𝒰) (m : P1Lang X A E) (p : P5Path m), p.third ⟶ p.joy ∧ p.aware
 ```
 
-[Lean 4 · p5joy](../../corpus/chapters/Spinoza.lean#L1240)
+**Back-translation**
+
+Under the path assumptions, knowledge of the third kind entails both joy and awareness of one’s own power.
+
+**Scope of the reconstruction**
+
+Joy at attaining a highest object and awareness of one’s own power are premises. The comparison of degrees of contentment remains open.
+
+[Lean 4 · p5joy](../../corpus/chapters/Spinoza.lean#L1266)
 
 ```lean
 theorem p5joy {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
@@ -4123,7 +5065,15 @@ i ∨ third i) ⟶ (∀ i, first i ⟶ ¬ adequate i) ⟶ (∀ i, leads i ⟶ ad
 leads i ⟶ ¬ first i ∧ (second i ∨ third i) ∧ (¬ third i ⟶ second i)
 ```
 
-[Lean 4 · p5origin](../../corpus/chapters/Spinoza.lean#L1249)
+**Back-translation**
+
+Suppose adequate ideas belong to the second or third kind, the first kind excludes adequacy and every source of the desire for intuition is adequate. Any such source is outside the first kind and belongs to the second or third. Excluding the third leaves the second.
+
+**Scope of the reconstruction**
+
+The demonstration admits an intuitive source. Isolating the second kind for an initial desire needs an additional exclusion, and the proof does not make every rational idea generate desire.
+
+[Lean 4 · p5origin](../../corpus/chapters/Spinoza.lean#L1275)
 
 ```lean
 theorem p5origin {I : Type} (first second third adequate leads : I → Prop)
@@ -4159,7 +5109,15 @@ Used by [SPN-118](#spn-118) · [SPN-120](#spn-120) · [SPN-124](#spn-124)
 p.eternalCause
 ```
 
-[Lean 4 · p5intellectual](../../corpus/chapters/Spinoza.lean#L1258)
+**Back-translation**
+
+Given the path assumptions, knowledge of the third kind yields intellectual love and the accompanying idea of God as eternal cause.
+
+**Scope of the reconstruction**
+
+The inference assumes that awareness under intuitive knowledge supplies this idea of the cause. The definition of love then applies to the resulting joy.
+
+[Lean 4 · p5intellectual](../../corpus/chapters/Spinoza.lean#L1284)
 
 ```lean
 theorem p5intellectual {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
@@ -4193,7 +5151,15 @@ Uses [SPN-117](#spn-117)
 p.third ⟶ p.intellectual ∧ eternal loving
 ```
 
-[Lean 4 · p5ever](../../corpus/chapters/Spinoza.lean#L1267)
+**Back-translation**
+
+Given that path, suppose the knowing is eternal, the loving follows from the knowing under third-kind knowledge and intellectual love, and eternity passes to what so follows. Third-kind knowledge then implies intellectual love and the eternity of this loving.
+
+**Scope of the reconstruction**
+
+The rule of transfer applies to the stipulated relation of necessary production. It assumes the eternity of the source.
+
+[Lean 4 · p5ever](../../corpus/chapters/Spinoza.lean#L1293)
 
 ```lean
 theorem p5ever {X A E D : Type} {m : P1Lang X A E} (p : P5Path m)
@@ -4231,7 +5197,15 @@ Uses [SPN-110](#spn-110)
 affection ∧ ¬ hatred
 ```
 
-[Lean 4 · p5selfLove](../../corpus/chapters/Spinoza.lean#L1277)
+**Back-translation**
+
+Suppose perfection cannot rise or fall, joy and pain require the respective transitions, and ordinary love and hatred depend on these affects. Given full perfection, the idea of oneself as cause and their conjunction as the criterion of intellectual love, intellectual love holds and ordinary love and hatred are excluded.
+
+**Scope of the reconstruction**
+
+The model treats perfection and reflexive awareness as given. It has no separate measure of the infinity attributed to divine love.
+
+[Lean 4 · p5selfLove](../../corpus/chapters/Spinoza.lean#L1303)
 
 ```lean
 theorem p5selfLove (rise fall joy pain affection hatred : Prop)
@@ -4269,7 +5243,15 @@ whole) ⟶ (∀ d, partOf (throughMind d) d) ⟶ p.third ⟶ human = throughMind
 partOf human whole
 ```
 
-[Lean 4 · p5part](../../corpus/chapters/Spinoza.lean#L1286)
+**Back-translation**
+
+Under the path assumptions, suppose intellectual love with awareness of God as eternal cause identifies human love with divine love expressed through the mind. If every such expression is part of its whole, intuitive knowledge yields that identification and participation.
+
+**Scope of the reconstruction**
+
+The interpretation of the qualification concerning this mind enters through a restriction function. The part relation need not be proper.
+
+[Lean 4 · p5part](../../corpus/chapters/Spinoza.lean#L1312)
 
 ```lean
 theorem p5part {X A E D : Type} {m : P1Lang X A E} (p : P5Path m)
@@ -4302,7 +5284,15 @@ throughMind restriction · partOf participation · h restricted act · g unrestr
 h g, h = throughMind g ∧ partOf h g ∧ h ≠ g
 ```
 
-[Lean 4 · p5wholeGap](../../corpus/chapters/Spinoza.lean#L1296)
+**Back-translation**
+
+On a two-item domain there can be a restriction whose value is always part of the original, with some restricted act identical to that value and distinct from the whole of which it is part.
+
+**Scope of the reconstruction**
+
+The sample allows a proper part. It does not require every restriction to change its object.
+
+[Lean 4 · p5wholeGap](../../corpus/chapters/Spinoza.lean#L1322)
 
 ```lean
 theorem p5wholeGap :
@@ -4336,7 +5326,15 @@ persists a < persists b) ⟶ (∀ a b, persists a < persists b ⟶ exposed b < e
 exposed b < exposed a ∧ afraid b < afraid a
 ```
 
-[Lean 4 · p5exposure](../../corpus/chapters/Spinoza.lean#L1303)
+**Back-translation**
+
+If greater knowledge brings a larger enduring share, that share reduces exposure and lower exposure reduces fear, then every increase in knowledge yields lower exposure and less fear.
+
+**Scope of the reconstruction**
+
+These are strict comparisons of numerical ranks. The separate premise connecting vulnerability and fear does essential work.
+
+[Lean 4 · p5exposure](../../corpus/chapters/Spinoza.lean#L1329)
 
 ```lean
 theorem p5exposure {D : Type} (knows persists exposed afraid : D → Nat)
@@ -4373,7 +5371,15 @@ Uses [SPN-101](#spn-101)
 ⟶ (m.virtue) ⟶ ∀ knowsEternity : Prop, ¬ knowsEternity ⟶ ∀ b, seekUnderstanding b
 ```
 
-[Lean 4 · p5priority](../../corpus/chapters/Spinoza.lean#L1313)
+**Back-translation**
+
+Assume the motive and usefulness conditions of the argument for seeking understanding for others, and suppose virtue holds. Even if knowledge of eternity is absent, the agent seeks understanding for everyone.
+
+**Scope of the reconstruction**
+
+The proof derives this practical consequence without using the premise about ignorance of eternity. The wider claims of Vp41 require further treatment.
+
+[Lean 4 · p5priority](../../corpus/chapters/Spinoza.lean#L1339)
 
 ```lean
 theorem p5priority {H : Type} (m : P4Motive) (reason interest : Prop)
@@ -4412,7 +5418,15 @@ Used by [SPN-125](#spn-125)
 ((blessed ↔ p.third) ∧ (blessed ⟶ a.virtue))
 ```
 
-[Lean 4 · p5blessed](../../corpus/chapters/Spinoza.lean#L1324)
+**Back-translation**
+
+Given the path and motive conditions, suppose blessedness coincides with intellectual love, intellectual love entails third-kind knowledge and this knowledge gives adequacy. Blessedness then coincides with third-kind knowledge and entails virtue.
+
+**Scope of the reconstruction**
+
+The specific exercise is virtuous. Equality of blessedness with every possible exercise of virtue would require a converse.
+
+[Lean 4 · p5blessed](../../corpus/chapters/Spinoza.lean#L1350)
 
 ```lean
 theorem p5blessed {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive)
@@ -4450,7 +5464,15 @@ Used by [SPN-128](#spn-128)
 canRestrain) ⟶ blessed ⟶ a.virtue ∧ canRestrain
 ```
 
-[Lean 4 · p5control](../../corpus/chapters/Spinoza.lean#L1332)
+**Back-translation**
+
+Under the same conditions on blessedness, intellectual love and adequacy, suppose third-kind knowledge gives understanding and understanding gives the capacity for restraint. Blessedness then entails both virtue and that capacity.
+
+**Scope of the reconstruction**
+
+The passage to restraint is a premise about ability. Whether restraint is exercised on an occasion remains open.
+
+[Lean 4 · p5control](../../corpus/chapters/Spinoza.lean#L1358)
 
 ```lean
 theorem p5control {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive)
@@ -4487,7 +5509,15 @@ z) ⟶ (∀ x, ¬ grounds x x) ⟶ ∀ (joy insight restraint : D), (grounds joy
 (grounds insight restraint) ⟶ grounds joy restraint ∧ ¬ grounds restraint joy
 ```
 
-[Lean 4 · p5direction](../../corpus/chapters/Spinoza.lean#L1342)
+**Back-translation**
+
+Suppose grounding is transitive and irreflexive. If delight grounds insight and insight grounds the capacity for restraint, delight grounds that capacity and the capacity cannot ground delight.
+
+**Scope of the reconstruction**
+
+The asymmetry uses strict explanatory priority. The conclusion addresses the capacity named in the premises.
+
+[Lean 4 · p5direction](../../corpus/chapters/Spinoza.lean#L1368)
 
 ```lean
 theorem p5direction {D : Type} (grounds : D → D → Prop)
@@ -4524,7 +5554,15 @@ target f ∨ know v f ≤ know u f) ⟶ (∃ f, know u f < know v f) ⟶ ∃ f, 
 u f < power v f ∧ suffer v f < suffer u f
 ```
 
-[Lean 4 · p5localPower](../../corpus/chapters/Spinoza.lean#L1356)
+**Back-translation**
+
+Suppose knowing more about a particular affect increases power over it and decreases suffering from it. If knowledge increases somewhere between two cases and nowhere outside the target class, some target affect sees increased power and decreased suffering.
+
+**Scope of the reconstruction**
+
+Confining every gain to the target class is a sufficient condition added to the local comparison in Vp3c.
+
+[Lean 4 · p5localPower](../../corpus/chapters/Spinoza.lean#L1382)
 
 ```lean
 theorem p5localPower {S F : Type} (know power suffer : S → F → Nat)
@@ -4565,7 +5603,15 @@ know v f ≤ know u f) ⟶ (p.third ⟶ ∃ f, know u f < know v f) ⟶ blessed 
 f, target f ∧ power u f < power v f ∧ suffer v f < suffer u f
 ```
 
-[Lean 4 · p5measured](../../corpus/chapters/Spinoza.lean#L1369)
+**Back-translation**
+
+Under the path and motive conditions, suppose blessedness holds exactly when intellectual love does, intellectual love entails third-kind knowledge, and this knowledge yields adequacy. Across any two cases, greater understanding of an affect means greater power over it and less suffering from it. In the chosen comparison, understanding improves nowhere outside the target class, and third-kind knowledge entails an improvement for some affect. Blessedness then entails virtue and, for one and the same target affect, increased power and decreased suffering.
+
+**Scope of the reconstruction**
+
+The conclusion locates a gain for at least one appetite. It leaves the exercise of restraint and other appetites open.
+
+[Lean 4 · p5measured](../../corpus/chapters/Spinoza.lean#L1395)
 
 ```lean
 theorem p5measured {X A E S F : Type} {m : P1Lang X A E} (p : P5Path m)
@@ -4605,7 +5651,15 @@ f) ∧ (∃ f, know false f < know true f) ∧ (∃ f, target f) ∧ ¬ (∃ f, 
 false f < power true f)
 ```
 
-[Lean 4 · p5scopeGap](../../corpus/chapters/Spinoza.lean#L1382)
+**Back-translation**
+
+Two cases and two affects suffice for knowledge never to decrease and sometimes to increase, with each gain raising power and reducing suffering for that affect, while a nonempty target class contains no increase in power.
+
+**Scope of the reconstruction**
+
+The gain occurs outside the chosen class. An unrestricted increase in knowledge fails to locate a particular target.
+
+[Lean 4 · p5scopeGap](../../corpus/chapters/Spinoza.lean#L1408)
 
 ```lean
 theorem p5scopeGap :
@@ -4643,7 +5697,15 @@ s f ⟶ force f < power s) ⟶ (∀ n, ∃ f, n ≤ force f) ⟶ (∀ s, ∃ f, 
 s, ∀ f, checks s f)
 ```
 
-[Lean 4 · p5finitePower](../../corpus/chapters/Spinoza.lean#L1401)
+**Back-translation**
+
+If a successful check requires power strictly exceeding the affect’s force, and for each numerical bound there is some affect at least that strong, each case leaves some affect unchecked. No one case checks them all.
+
+**Scope of the reconstruction**
+
+The unboundedness premise allows a different affect for each bound. It leaves room for different cases to check different affects.
+
+[Lean 4 · p5finitePower](../../corpus/chapters/Spinoza.lean#L1427)
 
 ```lean
 theorem p5finitePower {S F : Type} (power : S → Nat) (force : F → Nat)
@@ -4679,7 +5741,15 @@ Uses [SPN-130](#spn-130)
 ¬ (∃ s, ∀ f, checks s f)
 ```
 
-[Lean 4 · p5exerciseGap](../../corpus/chapters/Spinoza.lean#L1417)
+**Back-translation**
+
+Some relation on numerical powers and forces requires superior power for a check, preserves every check on increasing power by one and adds a new check at every step. Every force is checked at some level and no level checks all forces.
+
+**Scope of the reconstruction**
+
+The level witnessing a successful check may depend on the force. This tests the order of the two quantifiers.
+
+[Lean 4 · p5exerciseGap](../../corpus/chapters/Spinoza.lean#L1443)
 
 ```lean
 theorem p5exerciseGap :
@@ -4712,7 +5782,15 @@ secret = true) ∧ (∀ x, abstains x false = true) ∧ (∃ x, abstains x true 
 (∃ judge : 𝔹 ⟶ Prop, ∀ x, judge (abstains x false) ↔ governs x)
 ```
 
-[Lean 4 · p5abstention](../../corpus/chapters/Spinoza.lean#L1431)
+**Back-translation**
+
+In a two-person model self-command can require abstention with or without secrecy, and both agents abstain publicly while someone fails to abstain in secret. No classifier of the public response alone can identify self-command for both.
+
+**Scope of the reconstruction**
+
+The secrecy comparison is drawn from the explanation of ambition. A link from self-command to behaviour in each circumstance is added to interpret it.
+
+[Lean 4 · p5abstention](../../corpus/chapters/Spinoza.lean#L1457)
 
 ```lean
 theorem p5abstention :
@@ -4749,7 +5827,15 @@ z) ⟶ (∀ x, ¬ grounds x x) ⟶ ∀ (joy insight power act : D), (grounds joy
 joy ∧ ¬ grounds act joy
 ```
 
-[Lean 4 · p5priorityOfJoy](../../corpus/chapters/Spinoza.lean#L1446)
+**Back-translation**
+
+With transitive and irreflexive grounding, suppose delight grounds insight, insight grounds the capacity for restraint and the capacity grounds its exercise. Delight grounds the capacity, and neither capacity nor exercise grounds delight.
+
+**Scope of the reconstruction**
+
+The additional link between the power and its exercise is needed to reach the claim about an act of restraint.
+
+[Lean 4 · p5priorityOfJoy](../../corpus/chapters/Spinoza.lean#L1472)
 
 ```lean
 theorem p5priorityOfJoy {D : Type} (grounds : D → D → Prop)
@@ -4787,7 +5873,15 @@ power ∧ grounds joy power ∧ ¬ grounds power joy ∧ grounds act joy ∧ ¬ 
 act
 ```
 
-[Lean 4 · p5actGap](../../corpus/chapters/Spinoza.lean#L1456)
+**Back-translation**
+
+Some transitive, irreflexive grounding relation on natural numbers links delight to insight and insight to power. Delight grounds power without the reverse link, yet an act grounds delight and power does not ground that act.
+
+**Scope of the reconstruction**
+
+The numerical order isolates the effect of dropping the premise connecting the power with that particular exercise.
+
+[Lean 4 · p5actGap](../../corpus/chapters/Spinoza.lean#L1482)
 
 ```lean
 theorem p5actGap :

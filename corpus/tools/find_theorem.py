@@ -93,10 +93,23 @@ def main():
     if args.limit < 0 or (args.case is not None and not 1 <= args.case <= 56):
         p.error("limit must be nonnegative and case must be in 1–56")
     query = (args.query or "").casefold()
+    edits = json.loads((ROOT.parent / "catalog/annotations.json").read_text(encoding="utf8"))
+    notes = json.loads((ROOT / "passages.json").read_text(encoding="utf8"))
     hits = 0
     for row in records():
         if args.case is not None and row["case"] != args.case:
             continue
+        if row["name"] in edits:
+            change = edits[row["name"]]
+            if row["formula"] != change["original"]:
+                raise ValueError(row["name"])
+            row["archived_formula"] = row["formula"]
+            row["formula"] = change["formula"]
+        if row["case"]:
+            row["review"] = notes[f"C{row['case']:02d}"]
+            if row["case_locator"] != row["review"]["locator"]:
+                row["archived_case_locator"] = row["case_locator"]
+                row["case_locator"] = row["review"]["locator"]
         if query and not any(query in s.casefold() for s in strings(row)):
             continue
         hits += 1
@@ -107,6 +120,9 @@ def main():
             print(f"{row['name']}{label}\n{row['file']}:{row['line']}\n{row['formula']}")
             if row["case"]:
                 print(f"{row['case_title']} · {row['case_locator']}")
+                for field in ("edition_url", "reading", "back_translation", "scope_note"):
+                    print(row["review"][field])
+                print("Archived readings")
             for note in row["readings"]:
                 print(f"{note['work']} · {note['locator'] or 'auxiliary result'}\n{note['english']}")
             print()

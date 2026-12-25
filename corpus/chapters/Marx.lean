@@ -7,17 +7,17 @@ namespace Roundtrip.Marx
 
 -- I.1, p. 55. The product consumed by its maker is useful and made
 -- with labour. Production for others enters the question of commodity form.
-theorem use_boundary {X : Type} (U V L C O : X → Prop)
+theorem use_boundary {X : Type} (U V L C O N : X → Prop)
     (requiresUse : ∀ x, V x → U x) (requiresLabour : ∀ x, V x → L x)
     (forOthers : ∀ x, C x → O x)
     (air : ∃ x, U x ∧ ¬ L x) (waste : ∃ x, L x ∧ ¬ U x)
-    (own : ∃ x, U x ∧ L x ∧ ¬ O x) :
-    (∃ x, U x ∧ ¬ V x) ∧ (∃ x, L x ∧ ¬ V x) ∧ (∃ x, U x ∧ L x ∧ ¬ C x) := by
+    (own : ∃ x, N x ∧ U x ∧ L x ∧ ¬ O x) :
+    (∃ x, U x ∧ ¬ V x) ∧ (∃ x, L x ∧ ¬ V x) ∧ (∃ x, N x ∧ U x ∧ L x ∧ ¬ C x) := by
   obtain ⟨x, ux, nx⟩ := air
   obtain ⟨y, ly, ny⟩ := waste
-  obtain ⟨z, uz, lz, nz⟩ := own
+  obtain ⟨z, needs, uz, lz, nz⟩ := own
   exact ⟨⟨x, ux, fun v => nx (requiresLabour x v)⟩,
-    ⟨y, ly, fun v => ny (requiresUse y v)⟩, ⟨z, uz, lz, fun c => nz (forOthers z c)⟩⟩
+    ⟨y, ly, fun v => ny (requiresUse y v)⟩, ⟨z, needs, uz, lz, fun c => nz (forOthers z c)⟩⟩
 
 -- Fix the total socially necessary time and double the customary output.
 theorem handloom {q a b : Nat} (output : 0 < q)
@@ -291,11 +291,12 @@ theorem valorization (d : Day) : Increment (advance d) (product d) ↔ d.n < hou
 -- V.2. Half-shillings allow the chapter's hourly rate to be integral.
 theorem yarn_case :
     ∃ d : Day, hours d = 12 ∧ wage d = 6 ∧ advance d = 54 ∧ product d = 60 ∧
+      product d = 20 * 3 ∧
       Increment (advance d) (product d) ∧
       ¬ Transfers (advance d) 0 (product d) 0 := by
   let d : Day := ⟨48, 1, 6, 6, by decide, by decide⟩
   have g := (valorization d).mpr (by show 6 < 12; decide)
-  refine ⟨d, rfl, rfl, rfl, rfl, g, ?_⟩
+  refine ⟨d, rfl, rfl, rfl, rfl, rfl, g, ?_⟩
   intro t
   exact (gain_and_loss t).1 g
 
@@ -315,20 +316,25 @@ theorem share_below_rate (d : Day) (s : 0 < d.s) :
 
 -- VIII.1. Equal costs of reproducing labour-power allow different days.
 theorem open_day :
-    ∃ a b : Day, a.n = 6 ∧ b.n = 6 ∧ wage a = wage b ∧ hours a = 7 ∧
-      hours b = 12 ∧ Increment (advance a) (product a) ∧
-      Increment (advance b) (product b) ∧ surplus a < surplus b := by
+    ∃ a m b : Day, a.n = 6 ∧ m.n = 6 ∧ b.n = 6 ∧ wage a = wage m ∧ wage m = wage b ∧
+      hours a = 7 ∧ hours m = 9 ∧ hours b = 12 ∧
+      Increment (advance a) (product a) ∧ Increment (advance m) (product m) ∧
+      Increment (advance b) (product b) ∧ surplus a < surplus m ∧ surplus m < surplus b := by
   let a : Day := ⟨12, 1, 6, 1, by decide, by decide⟩
+  let m : Day := ⟨12, 1, 6, 3, by decide, by decide⟩
   let b : Day := ⟨12, 1, 6, 6, by decide, by decide⟩
-  refine ⟨a, b, rfl, rfl, rfl, rfl, rfl, (valorization a).mpr ?_,
-    (valorization b).mpr ?_, ?_⟩ <;> simp [a,b,hours,surplus]
+  refine ⟨a, m, b, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    (valorization a).mpr ?_, (valorization m).mpr ?_,
+    (valorization b).mpr ?_, ?_, ?_⟩ <;> simp [a, m, b, hours, surplus]
 
--- IX. Aggregate surplus can fall even when the rate rises.
+-- IX, p. 322. At the same value of labour-power, the rate doubles
+-- from one half to one. Halving the workforce then preserves the mass.
 theorem mass_not_rate :
-    ∃ a b : Day, wage a = wage b ∧ surplus a < surplus b ∧
-      100 * surplus b < 300 * surplus a := by
+    ∃ a b : Day, a.n = 6 ∧ b.n = 6 ∧ a.s = 3 ∧ b.s = 6 ∧
+      wage a = wage b ∧ surplus a < surplus b ∧
+      surplus a * wage b < surplus b * wage a ∧ 50 * surplus b = 100 * surplus a := by
   exact ⟨⟨12, 1, 6, 3, by decide, by decide⟩, ⟨12, 1, 6, 6, by decide, by decide⟩,
-    rfl, by decide, by decide⟩
+    rfl, rfl, rfl, rfl, rfl, by decide, by decide, rfl⟩
 
 -- X, XIV–XV. Comparison at a constant intensity and unit of value.
 theorem increase_test (a b : Day) (intensity : a.r = b.r) :

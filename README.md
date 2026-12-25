@@ -1,5 +1,7 @@
 # Formalizing Philosophical Texts
 
+[Back-translations and semantic review](corpus/SEMANTICS.md) · [Four tests of scope](corpus/TranslationTests.lean)
+
 **English** · [繁體中文](README.zh-TW.md)
 
 [Review index · 4,391 declarations](corpus/REVIEW.md) · [Readings of the 56 source passages](corpus/READINGS.md) · [New proofs linked to the readings](corpus/Passages.lean) · [Hegel’s four works](corpus/HEGEL.md) · [Kant’s three Critiques](corpus/KANT.md) · [Language and logic](corpus/LANGUAGE.md) · [Kant passages and derivations](studies/kant/correspondence/Index.md)
@@ -9,7 +11,7 @@ The main project reconstructs arguments from philosophical texts in formal logic
 ## Start here
 
 - **[Explore the main corpus](corpus/README.md)** or browse the [full argument index](catalog/INDEX.md) by author and work.
-- **[Hume’s missing shade of blue (HUM-004)](catalog/texts/Hume.md#hum-004)**. Suppose you can imagine a shade you have never seen. In the [Lean proof](corpus/chapters/Hume.lean#L45-L53), that single case refutes the claim that every simple idea of colour copies a prior impression of that shade. Showing that it is the *only* exception takes an extra premise (`rest`).
+- **[Hume’s missing shade of blue (HUM-004)](catalog/texts/Hume.md#hum-004)**. Suppose you can imagine a shade you have never seen. In the [Lean proof](corpus/chapters/Hume.lean#L52-L61), that single case refutes the claim that every simple idea of colour copies a prior impression of that shade. Showing that it is the *only* exception takes an extra premise (`rest`).
 - **[Verify the results](#verification)**. Run `make check` from the repository root or check each project separately.
 - **[Systematic Unity in Kant’s Three Critiques](studies/kant/README.md)** is an independent study that grew out of the corpus. Read the revised English paper, the updated Chinese and German editions, and the Lean proofs.
 

@@ -26,7 +26,7 @@ Aristotle · Κατηγορίαι · [2, 1a20–1b9](<https://aristotle.johnhboy
 
 Aristotle says “man” of an individual man and locates a particular piece of grammatical knowledge in a soul. Knowledge itself is in a soul and is said of grammar. The individual man has neither relation to a further subject. The model records these examples separately so the two subjects of knowledge remain visible.
 
-> grammar
+> ἐστι τῇ ψυχῇ, καθ’ ὑποκειμένου δὲ
 
 *Interpretive model*
 
@@ -40,6 +40,14 @@ Item.skill Item.soul ∧ ¬ ∃ y, predicated Item.skill y) ∧ (predicated Item
 Item.grammar ∧ inheres Item.knowledge Item.soul) ∧ Primary predicated inheres
 Item.individual
 ```
+
+**Back-translation**
+
+In this model, man is said of this man and inheres in nothing. A particular mastery of grammar inheres in the soul and is said of nothing. Knowledge is said of grammar and inheres in the soul. This man bears neither relation to any subject.
+
+**Scope of the reconstruction**
+
+The four examples exhibit combinations of two relations. The six items and the complete lists of links belong to this illustration.
 
 [Lean 4 · fourPositions](../../corpus/chapters/Aristotle.lean#L33)
 
@@ -59,7 +67,7 @@ Aristotle · Κατηγορίαι · [5, 2a11–14, 2a19–34](<https://aristotl
 
 A body can be called white. Applying the definition of the colour white to the body would go further than that use of its name allows. The argument takes the naming of this body as given and uses the rule about definitions to exclude predication in the technical sense of being said of a subject.
 
-> colour
+> λευκὸν γὰρ σῶμα λέγεται
 
 *Conditional inference*
 
@@ -72,6 +80,14 @@ P said of · I present in · D definition applicable · name designation applica
 a x) ⟶ ∀ (a x : X), (I a x) ⟶ (name a x) ⟶ name a x ∧ ¬ D a x ∧ ¬ P a x ∧ ¬ Primary
 P I a
 ```
+
+**Back-translation**
+
+Suppose being said of something transfers the definition and inherence precludes that transfer. Whenever an attribute inheres in a subject and lends it its name, the name applies, its definition does not, the attribute is not said of that subject and it fails the test for primary substance.
+
+**Scope of the reconstruction**
+
+The body’s receiving the name white is given separately. Inherence alone gives no general licence to transfer names.
 
 [Lean 4 · definitionBarrier](../../corpus/chapters/Aristotle.lean#L43)
 
@@ -90,7 +106,7 @@ Aristotle · Κατηγορίαι · [5, 2a34–2b6](<https://aristotle.johnhboy
 
 “Animal” is said of an individual through the species man, while colour is in an individual body. Aristotle generalizes from such cases to the dependence of other things on primary substances. The proof takes that generalization as a premise and follows out the supposition that there are no primary substances.
 
-> primary substances
+> τῶν πρώτων οὐσιῶν ἀδύνατον τῶν ἄλλων τι εἶναι
 
 *Conditional inference*
 
@@ -102,6 +118,14 @@ E actual · P said of · I present in · Primary neither relation to any subject
 ∀ (X : 𝒰) (P I : X ⟶ X ⟶ Prop) (E : X ⟶ Prop), (∀ a, E a ⟶ ¬ Primary P I a ⟶ ∃ x, E
 x ∧ Primary P I x ∧ (P a x ∨ I a x)) ⟶ (¬ ∃ x, E x ∧ Primary P I x) ⟶ ¬ ∃ x, E x
 ```
+
+**Back-translation**
+
+Suppose every existing nonprimary item is said of, or present in, some existing primary item. If no primary item exists, nothing exists.
+
+**Scope of the reconstruction**
+
+The dependence of each other item on a primary substance carries the argument. The examples of animal and colour motivate this premise.
 
 [Lean 4 · dependence](../../corpus/chapters/Aristotle.lean#L50)
 
@@ -120,7 +144,7 @@ Aristotle · Κατηγορίαι · [3, 1b10–15 and 5, 3a33–3b5](<https://a
 
 If man is said of this man and animal of man, then animal is said of this man. Chapter 5 adds that a primary substance cannot itself be said of a subject. Applying that restriction to the individual distinguishes it from each term predicated of it.
 
-> animal
+> κατὰ τοῦ τινὸς ἀνθρώπου τὸ ζῷον κατηγορηθήσεται
 
 *Conditional inference*
 
@@ -132,6 +156,14 @@ g genus · s species · x individual · P said of · I present in · Primary ind
 ∀ (X : 𝒰) (P I : X ⟶ X ⟶ Prop), (∀ a b c, P a b ⟶ P b c ⟶ P a c) ⟶ ∀ (g s x : X), (P
 g s) ⟶ (P s x) ⟶ (Primary P I x) ⟶ P g x ∧ g ≠ x ∧ s ≠ x
 ```
+
+**Back-translation**
+
+If being said of is transitive, a genus said of a species is said of any primary individual of which that species is said. Both genus and species differ from that individual.
+
+**Scope of the reconstruction**
+
+Transitivity concerns one technical relation. It says nothing about chaining instances of inherence.
 
 [Lean 4 · genusAndSubject](../../corpus/chapters/Aristotle.lean#L58)
 
@@ -150,7 +182,7 @@ Aristotle · Τὰ μετὰ τὰ φυσικά · [Ζ.13, 1038b8–16](<https:/
 
 The first argument in Ζ.13 starts from what is peculiar to each thing. A universal can belong to several things. Here two distinct bearers are actually supplied. Making the shared predicate the peculiar substance of any one thing would identify both bearers with it. This tests one argument about substance in Ζ.
 
-> peculiar
+> τὸ δὲ καθόλου κοινόν
 
 *Conditional inference*
 
@@ -162,6 +194,14 @@ B u y means u belongs to y · S u x means u is the substance peculiar to x · a,
 ∀ (X : 𝒰) (B S : X ⟶ X ⟶ Prop), (∀ u x, S u x ⟶ ∀ y, B u y ⟶ y = x) ⟶ ∀ (u a b : X),
 (B u a) ⟶ (B u b) ⟶ (a ≠ b) ⟶ ¬ ∃ x, S u x
 ```
+
+**Back-translation**
+
+Suppose anything constituting the substance of a thing can belong only to that thing. Then anything belonging to two distinct bearers cannot be the substance of anything.
+
+**Scope of the reconstruction**
+
+Two actual bearers suffice here. A universal capable of having many bearers might have only one in the chosen domain.
 
 [Lean 4 · commonAndPeculiar](../../corpus/chapters/Aristotle.lean#L67)
 
@@ -179,7 +219,7 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a5–7, 14–17](<ht
 
 If no pleasure is good, any good thing that was a pleasure would furnish a counterexample to that very premise. The proof takes an arbitrary bearer of the second term and rules out its falling under the first.
 
-> στερητικὴ
+> οὐδ’ ἀγαθὸν οὐδὲν ἔσται ἡδονή
 
 *Direct inference*
 
@@ -192,6 +232,14 @@ Used by [ARI-014](#ari-014) · [ARI-015](#ari-015) · [ARI-016](#ari-016)
 ```text
 ∀ (X : 𝒰) (S P : X ⟶ Prop), (Apart S P) ⟶ Apart P S
 ```
+
+**Back-translation**
+
+For any two terms, if no S is P then no P is S.
+
+**Scope of the reconstruction**
+
+A common instance would violate the premise in either order. No example of either term need exist.
 
 [Lean 4 · convertE](../../corpus/chapters/Aristotle.lean#L79)
 
@@ -207,7 +255,7 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a10–12, 20–22](<
 
 Some pleasure is good. Aristotle excludes the supposition that no good is a pleasure by converting the latter claim. With “some” read existentially, the proof can also use the very pleasure in question to exhibit a good that is a pleasure.
 
-> καταφατικὴν
+> εἰ γὰρ ἡδονή τις ἀγαθόν
 
 *Direct inference*
 
@@ -220,6 +268,14 @@ Used by [ARI-008](#ari-008) · [ARI-022](#ari-022) · [ARI-023](#ari-023) · [AR
 ```text
 ∀ (X : 𝒰) (S P : X ⟶ Prop), (Meet S P) ⟶ Meet P S
 ```
+
+**Back-translation**
+
+For any two terms, if some S is P then some P is S.
+
+**Scope of the reconstruction**
+
+The same object serves both descriptions. Reusing it shortens the indirect argument in I.2.
 
 [Lean 4 · convertI](../../corpus/chapters/Aristotle.lean#L82)
 
@@ -235,7 +291,7 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a7–9, 17–19](<ht
 
 From every pleasure being good Aristotle infers that some good is a pleasure. His indirect argument would make the denial yield that no pleasure is good. In this formalization a universal statement can hold of an empty subject, so the proof supplies a pleasure explicitly.
 
-> ἡδονήν
+> εἰ πᾶσα ἡδονὴ ἀγαθόν
 
 *Conditional inference*
 
@@ -250,6 +306,14 @@ Used by [ARI-019](#ari-019) · [ARI-020](#ari-020)
 ```text
 ∀ (X : 𝒰) (S P : X ⟶ Prop), (Each S P) ⟶ (∃ x, S x) ⟶ Meet P S
 ```
+
+**Back-translation**
+
+If every S is P and there is an S, then some P is S.
+
+**Scope of the reconstruction**
+
+Existence is a separate premise because universal predication in this model allows an empty subject.
 
 [Lean 4 · convertA](../../corpus/chapters/Aristotle.lean#L86)
 
@@ -266,7 +330,7 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a12–13, 22–26](<
 
 A nonhuman animal witnesses the particular negative. Reversing it would require a human outside the animals, although all humans are animals. The example represents two animals, one human, and checks both claims about them.
 
-> ζῷον
+> ἄνθρωπος μὲν γὰρ οὐ παντὶ ζῴῳ
 
 *Countermodel*
 
@@ -277,6 +341,14 @@ S animal · P human · Miss S P some S is not P
 ```text
 ∃ S P : 𝔹 ⟶ Prop, (∃ x, P x) ∧ Miss S P ∧ ¬ Miss P S
 ```
+
+**Back-translation**
+
+There are two predicates on a two-member domain such that some P exists, some S lacks P and no P lacks S.
+
+**Scope of the reconstruction**
+
+This is a counterexample to conversion. The two elements stand for a human animal and a nonhuman animal.
 
 [Lean 4 · noOConversion](../../corpus/chapters/Aristotle.lean#L91)
 
@@ -293,11 +365,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 25b32–40](<https://a
 
 Aristotle puts B between A and C. A belongs to every B and B to every C. Applying the second premise to an arbitrary C gives precisely the instance of B to which the first applies. The proof calls these terms P, M and S respectively.
 
-> κατηγορεῖσθαι
+> τὸ Β κατὰ παντὸς τοῦ Γ, ἀνάγκη τὸ Α
 
 *Direct inference*
 
-S minor · M middle · P major · Each S P every S is P
+S minor · M middle · P major · Each S P every S is P · Greek terms Α = P, Β = M, Γ = S
 
 Used by [ARI-017](#ari-017) · [ARI-026](#ari-026) · [ARI-043](#ari-043) · [ARI-044](#ari-044) · [ARI-045](#ari-045) · [ARI-047](#ari-047)
 
@@ -306,6 +378,14 @@ Used by [ARI-017](#ari-017) · [ARI-026](#ari-026) · [ARI-043](#ari-043) · [AR
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Each M P) ⟶ (Each S M) ⟶ Each S P
 ```
+
+**Back-translation**
+
+For any terms, if every M is P and every S is M, then every S is P.
+
+**Scope of the reconstruction**
+
+The middle connects the predicates by inclusion. The model permits universal predication even with no instances of S.
 
 [Lean 4 · barbara](../../corpus/chapters/Aristotle.lean#L98)
 
@@ -322,11 +402,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 25b40–26a2](<https:/
 
 The same inclusion of C in B brings any C under the exclusion of A from every B. To prove that no C is A, the argument needs the exclusion to cover the whole middle term.
 
-> μηδενὸς
+> ὁμοίως δὲ καὶ εἰ τὸ μὲν Α κατὰ μηδενὸς
 
 *Direct inference*
 
-S minor · M middle · P major · Each all · Apart none
+S minor · M middle · P major · Each all · Apart none · Greek terms Α = P, Β = M, Γ = S
 
 Used by [ARI-014](#ari-014) · [ARI-015](#ari-015)
 
@@ -335,6 +415,14 @@ Used by [ARI-014](#ari-014) · [ARI-015](#ari-015)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Apart M P) ⟶ (Each S M) ⟶ Apart S P
 ```
+
+**Back-translation**
+
+If no M is P and every S is M, no S is P.
+
+**Scope of the reconstruction**
+
+Exclusion is required for all of M. An exception to P somewhere in M would be too weak.
 
 [Lean 4 · celarent](../../corpus/chapters/Aristotle.lean#L101)
 
@@ -351,11 +439,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 26a23–25](<https://a
 
 Here the minor premise reaches only some C. Take the C of which B is predicated. The universal premise concerning B gives A of this very instance, which is enough for a particular conclusion.
 
-> ὑπαρχέτω
+> τὸ μὲν Α παντὶ τῷ Β, τὸ δὲ Β τινὶ τῷ Γ
 
 *Direct inference*
 
-S minor · M middle · P major · Each all · Meet some
+S minor · M middle · P major · Each all · Meet some · Greek terms Α = P, Β = M, Γ = S
 
 Used by [ARI-019](#ari-019) · [ARI-022](#ari-022) · [ARI-023](#ari-023)
 
@@ -364,6 +452,14 @@ Used by [ARI-019](#ari-019) · [ARI-022](#ari-022) · [ARI-023](#ari-023)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Each M P) ⟶ (Meet S M) ⟶ Meet S P
 ```
+
+**Back-translation**
+
+If every M is P and some S is M, some S is P.
+
+**Scope of the reconstruction**
+
+The minor premise supplies the individual. The conclusion supplies no restriction on the rest of S.
 
 [Lean 4 · darii](../../corpus/chapters/Aristotle.lean#L104)
 
@@ -380,11 +476,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 26a25–28](<https://a
 
 With A excluded from every B, the instance of C supplied by the minor premise has B and lacks A. The witness persists through the inference even though the conclusion now denies a predicate of it.
 
-> ὥρισται
+> τὸ δὲ Β τινὶ τῷ Γ, ἀνάγκη τὸ Α τινὶ τῷ Γ
 
 *Direct inference*
 
-S minor · M middle · P major · Apart none · Meet some · Miss some not
+S minor · M middle · P major · Apart none · Meet some · Miss some not · Greek terms Α = P, Β = M, Γ = S
 
 Used by [ARI-016](#ari-016) · [ARI-020](#ari-020) · [ARI-025](#ari-025)
 
@@ -393,6 +489,14 @@ Used by [ARI-016](#ari-016) · [ARI-020](#ari-020) · [ARI-025](#ari-025)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Apart M P) ⟶ (Meet S M) ⟶ Miss S P
 ```
+
+**Back-translation**
+
+If no M is P and some S is M, some S lacks P.
+
+**Scope of the reconstruction**
+
+The negative conclusion concerns the witness reached through the middle, with no claim about all S.
 
 [Lean 4 · ferio](../../corpus/chapters/Aristotle.lean#L109)
 
@@ -409,11 +513,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a5–8](<https://ari
 
 In the second figure the middle is predicated of the two extremes. When it is denied of every member of the major extreme, conversion also excludes the major from every middle. The resulting premises have the first figure form of ARI-011.
 
-> ἀντιστρέφει
+> τοῦ μὲν Ν μηδενός, τοῦ δὲ Ξ παντός
 
 *Reduction*
 
-S minor · M middle · P major · Each all · Apart none
+S minor · M middle · P major · Each all · Apart none · Greek terms Μ = M, Ν = P, Ξ = S
 
 Uses [ARI-006](#ari-006) · [ARI-011](#ari-011)
 
@@ -422,6 +526,14 @@ Uses [ARI-006](#ari-006) · [ARI-011](#ari-011)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Apart P M) ⟶ (Each S M) ⟶ Apart S P
 ```
+
+**Back-translation**
+
+If no P is M and every S is M, no S is P.
+
+**Scope of the reconstruction**
+
+The first premise excludes overlap, so conversion preserves its force. A mere failure of universal inclusion would give less.
 
 [Lean 4 · cesare](../../corpus/chapters/Aristotle.lean#L114)
 
@@ -438,11 +550,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a9–14](<https://ar
 
 This time the negative premise concerns the minor extreme. Converting it puts the minor in the predicate position. The first figure then excludes the minor from the major, and a second conversion gives the conclusion in the required order.
 
-> γεγένηται
+> εἰ τὸ Μ τῷ μὲν Ν παντὶ τῷ δὲ Ξ μηδενί
 
 *Reduction*
 
-S minor · M middle · P major · Each all · Apart none
+S minor · M middle · P major · Each all · Apart none · Greek terms Μ = M, Ν = P, Ξ = S
 
 Uses [ARI-006](#ari-006) · [ARI-011](#ari-011)
 
@@ -451,6 +563,14 @@ Uses [ARI-006](#ari-006) · [ARI-011](#ari-011)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Each P M) ⟶ (Apart S M) ⟶ Apart S P
 ```
+
+**Back-translation**
+
+If every P is M and no S is M, no S is P.
+
+**Scope of the reconstruction**
+
+Only the negative statements are converted in the reduction. A class included in M need not exhaust M.
 
 [Lean 4 · camestres](../../corpus/chapters/Aristotle.lean#L117)
 
@@ -467,11 +587,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a32–36](<https://a
 
 The negative universal again converts to exclude the major from the middle. Only some of the minor fall under the middle here. Using ARI-013, the proof takes that instance of the minor and shows that it lacks the major.
 
-> ὑπέκειτο
+> εἰ γὰρ τὸ Μ τῷ μὲν Ν μηδενὶ τῷ δὲ Ξ τινὶ
 
 *Reduction*
 
-S minor · M middle · P major · Apart none · Meet some · Miss some not
+S minor · M middle · P major · Apart none · Meet some · Miss some not · Greek terms Μ = M, Ν = P, Ξ = S
 
 Uses [ARI-006](#ari-006) · [ARI-013](#ari-013)
 
@@ -480,6 +600,14 @@ Uses [ARI-006](#ari-006) · [ARI-013](#ari-013)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Apart P M) ⟶ (Meet S M) ⟶ Miss S P
 ```
+
+**Back-translation**
+
+If no P is M and some S is M, some S lacks P.
+
+**Scope of the reconstruction**
+
+There must be an instance of S inside M. The proof uses that instance after converting the universal negative.
 
 [Lean 4 · festino](../../corpus/chapters/Aristotle.lean#L120)
 
@@ -496,11 +624,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a36–27b3](<https:/
 
 Suppose the major belonged to every member of the minor term. Since the middle belongs to every major, it would then belong to every minor, contrary to the stated exception. The proof uses classical reasoning to pass from denying a particular exception to a universal premise.
 
-> ὑπέκειτο
+> τῷ μὲν Ν παντὶ τὸ Μ, τῷ δὲ Ξ τινὶ μὴ ὑπάρχει
 
 *Reduction*
 
-S minor · M middle · P major · Each all · Miss some not
+S minor · M middle · P major · Each all · Miss some not · Greek terms Μ = M, Ν = P, Ξ = S
 
 Uses [ARI-010](#ari-010)
 
@@ -509,6 +637,14 @@ Uses [ARI-010](#ari-010)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Each P M) ⟶ (Miss S M) ⟶ Miss S P
 ```
+
+**Back-translation**
+
+If every P is M and some S lacks M, some S lacks P.
+
+**Scope of the reconstruction**
+
+The chosen reductio uses classical reasoning. The displayed implication also admits a direct proof using the supplied exception.
 
 [Lean 4 · baroco](../../corpus/chapters/Aristotle.lean#L124)
 
@@ -525,7 +661,7 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a18–20](<https://a
 
 Aristotle keeps substance and animal fixed and replaces man with number in his second triple. Both man and number have the common predicate substance in the example. Animal applies to all of the first and none of the second. An additional animal in the model keeps animal wider than man.
 
-> ἀριθμός
+> οὐσία—ζῷον—ἀριθμός
 
 *Countermodel*
 
@@ -537,6 +673,14 @@ M substance · P animal · S human · Q number · Each all · Apart none · Miss
 ∃ S M P Q : Instance ⟶ Prop, (∃ x, S x) ∧ (∃ x, Q x) ∧ Miss P S ∧ Each S M ∧ Each P
 M ∧ Each Q M ∧ Each S P ∧ Apart Q P
 ```
+
+**Back-translation**
+
+In a three-item example, S and Q each occur and some P lies outside S. Every S, P and Q is M. All S are P and no Q is P.
+
+**Scope of the reconstruction**
+
+The changed term is the last one, man or number. The extra animal makes the inclusion of man in animal strict.
 
 [Lean 4 · middleTooWide](../../corpus/chapters/Aristotle.lean#L141)
 
@@ -554,11 +698,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28a17–26](<https://a
 
 Both extremes belong to the whole middle. Aristotle converts one affirmative and also describes picking out an instance of the middle, N, of which both hold. The formal reduction uses such a witness to license the particular conversion and then applies ARI-012.
 
-> ἐκθέσθαι
+> ὅταν καὶ τὸ Π καὶ τὸ Ρ παντὶ τῷ Σ ὑπάρχῃ
 
 *Reduction*
 
-S minor · M middle · P major · Each all · Meet some · w middle witness
+S minor · M middle · P major · Each all · Meet some · w middle witness · Greek terms Π = P, Ρ = S, Σ = M
 
 Uses [ARI-008](#ari-008) · [ARI-012](#ari-012)
 
@@ -567,6 +711,14 @@ Uses [ARI-008](#ari-008) · [ARI-012](#ari-012)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Each M P) ⟶ (Each M S) ⟶ (∃ x, M x) ⟶ Meet S P
 ```
+
+**Back-translation**
+
+If every M is P and every M is S, an existing M gives some S that is P.
+
+**Scope of the reconstruction**
+
+The witness makes explicit what picking out one member of the middle requires.
 
 [Lean 4 · darapti](../../corpus/chapters/Aristotle.lean#L153)
 
@@ -583,11 +735,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28a26–30](<https://a
 
 One extreme belongs to every middle, the other to none. With an instance of the middle supplied, conversion yields an instance of the minor that falls under the exclusion. The first figure then gives the particular negative conclusion.
 
-> ἀντιστραφείσης
+> ἂν τὸ μὲν Ρ παντὶ τῷ Σ, τὸ δὲ Π μηδενὶ
 
 *Reduction*
 
-S minor · M middle · P major · Each all · Apart none · Miss some not · w middle witness
+S minor · M middle · P major · Each all · Apart none · Miss some not · w middle witness · Greek terms Π = P, Ρ = S, Σ = M
 
 Uses [ARI-008](#ari-008) · [ARI-013](#ari-013)
 
@@ -596,6 +748,14 @@ Uses [ARI-008](#ari-008) · [ARI-013](#ari-013)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Apart M P) ⟶ (Each M S) ⟶ (∃ x, M x) ⟶ Miss S P
 ```
+
+**Back-translation**
+
+If no M is P, every M is S and some M exists, then some S lacks P.
+
+**Scope of the reconstruction**
+
+Existence of an S alone would leave open whether the S chosen is among the M.
 
 [Lean 4 · felapton](../../corpus/chapters/Aristotle.lean#L156)
 
@@ -612,11 +772,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28a17–26](<https://a
 
 The option of picking out N at 28a24 motivates a test of the witness requirement. Remove every bearer of the middle while giving the extremes disjoint, inhabited ranges. Both universal premises hold on the reading used here, and there is no instance in common for the conclusion.
 
-> ἐκθέσθαι
+> τούτῳ καὶ τὸ Π καὶ τὸ Ρ ὑπάρξει
 
 *Countermodel*
 
-S, P inhabited extremes · M empty middle · Each all · Meet some
+S, P inhabited extremes · M empty middle · Each all · Meet some · Greek terms Π = P, Ρ = S, Σ = M
 
 **Formal logic**
 
@@ -624,6 +784,14 @@ S, P inhabited extremes · M empty middle · Each all · Meet some
 ∃ S M P : 𝔹 ⟶ Prop, (∃ x, S x) ∧ (∃ x, P x) ∧ Each M S ∧ Each M P ∧ ¬ Meet S P ∧ ¬ ∃
 x, M x
 ```
+
+**Back-translation**
+
+On a two-element domain there are inhabited, disjoint S and P and an empty M. Every M is S and every M is P.
+
+**Scope of the reconstruction**
+
+Empty classes are admitted for this modern test of the witness premise in ARI-019.
 
 [Lean 4 · emptyMiddle](../../corpus/chapters/Aristotle.lean#L159)
 
@@ -641,11 +809,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28b5–11](<https://ar
 
 Aristotle converts the particular major so that some member of the major term falls under the middle. The universal minor now gives the minor of that instance. Converting the resulting particular affirmative restores the original order of the extremes.
 
-> ἀντιστρέφει
+> παντὶ τῷ Σ τὸ δὲ Π τινί
 
 *Reduction*
 
-S minor · M middle · P major · Each all · Meet some
+S minor · M middle · P major · Each all · Meet some · Greek terms Π = P, Ρ = S, Σ = M
 
 Uses [ARI-007](#ari-007) · [ARI-012](#ari-012)
 
@@ -654,6 +822,14 @@ Uses [ARI-007](#ari-007) · [ARI-012](#ari-012)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Meet M P) ⟶ (Each M S) ⟶ Meet S P
 ```
+
+**Back-translation**
+
+If some M is P and every M is S, then some S is P.
+
+**Scope of the reconstruction**
+
+The local reduction exchanges the places of the terms twice. The particular premise already secures a witness.
 
 [Lean 4 · disamis](../../corpus/chapters/Aristotle.lean#L169)
 
@@ -670,11 +846,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28b11–15](<https://a
 
 When the major holds of every middle and the minor of some, the particular minor converts directly. This places an instance of the minor under the universal premise and yields the first figure inference without a further conversion of the conclusion.
 
-> ἐκθέσει
+> τὸ μὲν Ρ τινὶ τῷ Σ τὸ δὲ Π παντὶ ὑπάρχει
 
 *Reduction*
 
-S minor · M middle · P major · Each all · Meet some
+S minor · M middle · P major · Each all · Meet some · Greek terms Π = P, Ρ = S, Σ = M
 
 Uses [ARI-007](#ari-007) · [ARI-012](#ari-012)
 
@@ -683,6 +859,14 @@ Uses [ARI-007](#ari-007) · [ARI-012](#ari-012)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Each M P) ⟶ (Meet M S) ⟶ Meet S P
 ```
+
+**Back-translation**
+
+If every M is P and some M is S, then some S is P.
+
+**Scope of the reconstruction**
+
+The subject supplying the witness is M. The argument gives no universal relation of S to M.
 
 [Lean 4 · datisi](../../corpus/chapters/Aristotle.lean#L172)
 
@@ -699,17 +883,25 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28b15–21](<https://a
 
 The passage first supposes the major true of every minor and then offers a direct proof by picking out an exception. The formal proof follows the second suggestion. The instance of the middle that lacks the major is a minor by the universal premise.
 
-> ἀπαγωγῆς
+> ἐὰν ληφθῇ τι τῶν Σ ᾧ τὸ Π μὴ ὑπάρχει
 
 *Direct inference*
 
-S minor · M middle · P major · Each all · Miss some not
+S minor · M middle · P major · Each all · Miss some not · Greek terms Π = P, Ρ = S, Σ = M
 
 **Formal logic**
 
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Miss M P) ⟶ (Each M S) ⟶ Miss S P
 ```
+
+**Back-translation**
+
+If some M lacks P and every M is S, then some S lacks P.
+
+**Scope of the reconstruction**
+
+The proof picks out the exception directly. Aristotle also gives a reduction by impossibility.
 
 [Lean 4 · bocardo](../../corpus/chapters/Aristotle.lean#L175)
 
@@ -726,11 +918,11 @@ Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28b31–35](<https://a
 
 The major is excluded from the entire middle and the minor belongs to some middle. Conversion of the particular affirmative gives a minor that falls within the exclusion. This is the reduction Aristotle indicates by exchanging the terms of the minor premise.
 
-> ἀντιστραφείσης
+> εἰ γὰρ τὸ Π μηδενὶ τῷ Σ, τὸ δὲ Ρ
 
 *Reduction*
 
-S minor · M middle · P major · Apart none · Meet some · Miss some not
+S minor · M middle · P major · Apart none · Meet some · Miss some not · Greek terms Π = P, Ρ = S, Σ = M
 
 Uses [ARI-007](#ari-007) · [ARI-013](#ari-013)
 
@@ -739,6 +931,14 @@ Uses [ARI-007](#ari-007) · [ARI-013](#ari-013)
 ```text
 ∀ (X : 𝒰) (S M P : X ⟶ Prop), (Apart M P) ⟶ (Meet M S) ⟶ Miss S P
 ```
+
+**Back-translation**
+
+If no M is P and some M is S, then some S lacks P.
+
+**Scope of the reconstruction**
+
+Only the particular affirmative needs to be converted. Reversing the particular negative conclusion would require a new argument.
 
 [Lean 4 · ferison](../../corpus/chapters/Aristotle.lean#L180)
 
@@ -755,7 +955,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a30–36](<https://a
 
 The planets do not twinkle. Aristotle allows induction or perception to supply the generalization that whatever does not twinkle is near. Applied to the planets, the two premises yield their proximity. The proof gives the first figure pattern with the middle and major left as parameters.
 
-> planets
+> ἐγγὺς οἱ πλάνητες διὰ τοῦ μὴ στίλβειν
 
 *Conditional inference*
 
@@ -770,6 +970,14 @@ Used by [ARI-027](#ari-027) · [ARI-028](#ari-028) · [ARI-048](#ari-048) · [AR
 ```text
 ∀ (X : 𝒰) (s : Scene X) (m a : SkyTerm), (Via s m a) ⟶ Each s.planet (s.holds a)
 ```
+
+**Back-translation**
+
+For any interpretation and any chosen middle and major, if every planet has the middle property and everything with it has the major property, every planet has the major property.
+
+**Scope of the reconstruction**
+
+Taking steady light as middle and nearness as major instantiates the rule. Perception and induction supply premises in the text.
 
 [Lean 4 · syllogism](../../corpus/chapters/Aristotle.lean#L199)
 
@@ -786,7 +994,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a36–78b4](<https:/
 
 Aristotle next puts proximity in the middle position. The first argument has already yielded that the planets are near. The second also needs the generalization that what is near does not twinkle. Coextension supplies the two generalizations, and each argument still needs its own premise about the planets.
 
-> proximity
+> τὸ ἐγγὺς εἶναι, τὸ Α τὸ μὴ στίλβειν
 
 *Conditional inference*
 
@@ -804,6 +1012,14 @@ Each s.planet (s.holds SkyTerm.near)) ∧ (Each s.planet (s.holds SkyTerm.near) 
 s.planet (s.holds SkyTerm.steady))
 ```
 
+**Back-translation**
+
+Where steady light and nearness have the same extension, all planets being steady entails that all are near, and all being near entails that all are steady.
+
+**Scope of the reconstruction**
+
+Coextension ranges over the entire domain. Agreement on planets alone would give less than the two general premises used here.
+
 [Lean 4 · exchange](../../corpus/chapters/Aristotle.lean#L204)
 
 ```lean
@@ -820,7 +1036,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a32–78b4](<https:/
 
 To isolate the role of conversion, the example introduces a nearby object outside the planets that twinkles. All the premises of the first inference remain true, including the observation about the planets. The extra object defeats the universal premise needed for the return inference.
 
-> sense-perception
+> τοῦτο δ’ εἰλήφθω δι’ ἐπαγωγῆς
 
 *Countermodel*
 
@@ -834,6 +1050,14 @@ Uses [ARI-026](#ari-026)
 ∃ s : Scene 𝔹, (∃ x, s.planet x) ∧ Via s SkyTerm.steady SkyTerm.near ∧ Each s.planet
 (s.holds SkyTerm.near) ∧ ¬ Via s SkyTerm.near SkyTerm.steady
 ```
+
+**Back-translation**
+
+In a scene with two objects, at least one is a planet, every planet shines steadily, all steady objects are near and every planet is near. The reverse deduction fails because some near object does not shine steadily.
+
+**Scope of the reconstruction**
+
+A nearby twinkling object defeats the converse generalization. The example tests its omission from the first argument.
 
 [Lean 4 · oneWayOnly](../../corpus/chapters/Aristotle.lean#L211)
 
@@ -849,13 +1073,13 @@ theorem oneWayOnly :
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a22–39](<https://aristotle.johnhboyer.com/APo/book/1/>)
 
-The better known of two convertible terms may serve as a middle even when the other is the cause. Holding the observations fixed, the model tries each direction of explanation under the weak requirements of inclusion and asymmetry. Both assignments pass these tests. Aristotle endorses only the one that starts from proximity.
+Aristotle distinguishes how a fact is known from what accounts for it. We can ask which explanatory priorities follow from observation and conversion alone. In the reconstruction each direction passes the weak tests, and so does leaving the priority relation empty. Aristotle supplies a further judgment in favour of proximity.
 
-> reasoned fact
+> διὰ τὸ ἐγγὺς εἶναι οὐ στίλβουσιν
 
-*Test of two proposed explanations*
+*Testing possible assignments of explanatory priority*
 
-Converts coextension · Fits requires inclusion and asymmetry for each proposed link · Why adds a proposed link to the inference · steady non-twinkling
+Converts coextension · Fits requires inclusion and asymmetry for each proposed link · Why adds a proposed link to the inference · steady non-twinkling · r, t proposed orderings · u no priority assigned
 
 Uses [ARI-027](#ari-027)
 
@@ -863,19 +1087,28 @@ Uses [ARI-027](#ari-027)
 
 ```text
 ∀ (X : 𝒰) (s : Scene X), (Converts s) ⟶ (Each s.planet (s.holds SkyTerm.steady)) ⟶ ∃
-r t : Reason, Fits s r ∧ Fits s t ∧ Why s r SkyTerm.near SkyTerm.steady ∧ ¬ Why s r
-SkyTerm.steady SkyTerm.near ∧ Why s t SkyTerm.steady SkyTerm.near ∧ ¬ Why s t
-SkyTerm.near SkyTerm.steady
+r t u : Reason, Fits s r ∧ Fits s t ∧ Fits s u ∧ Why s r SkyTerm.near SkyTerm.steady
+∧ ¬ Why s r SkyTerm.steady SkyTerm.near ∧ Why s t SkyTerm.steady SkyTerm.near ∧ ¬
+Why s t SkyTerm.near SkyTerm.steady ∧ (∀ m a, ¬ u m a)
 ```
+
+**Back-translation**
+
+When nearness and steady light coincide in extension and every planet shines steadily, three asymmetric relations respecting inclusion are possible. One takes nearness to explain steady light and excludes the reverse explanation. One takes steady light to explain nearness and excludes the reverse. One assigns no explanatory priority at all.
+
+**Scope of the reconstruction**
+
+These choices show that the formal restrictions underdetermine priority. The passage assigns priority to proximity. No axiom requires every relation to choose a direction.
 
 [Lean 4 · oppositeReadings](../../corpus/chapters/Aristotle.lean#L236)
 
 ```lean
 theorem oppositeReadings {X : Type} {s : Scene X} (h : Converts s)
     (obs : Each s.planet (s.holds SkyTerm.steady)) :
-    ∃ r t : Reason, Fits s r ∧ Fits s t ∧
+    ∃ r t u : Reason, Fits s r ∧ Fits s t ∧ Fits s u ∧
       Why s r SkyTerm.near SkyTerm.steady ∧ ¬ Why s r SkyTerm.steady SkyTerm.near ∧
-      Why s t SkyTerm.steady SkyTerm.near ∧ ¬ Why s t SkyTerm.near SkyTerm.steady
+      Why s t SkyTerm.steady SkyTerm.near ∧ ¬ Why s t SkyTerm.near SkyTerm.steady ∧
+      (∀ m a, ¬ u m a)
 ```
 
 ## ARI-030
@@ -886,7 +1119,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a36–78b4](<https:/
 
 Aristotle explicitly attributes the steady light to proximity. Entering that claim as the causal premise lets the second syllogism answer why the planets do not twinkle. The first still establishes their proximity, and asymmetry rules out using the same causal relation in reverse.
 
-> twinkle
+> στίλβειν ἐγγύς εἰσιν, ἀλλὰ διὰ τὸ ἐγγὺς εἶναι
 
 *Conditional inference*
 
@@ -905,7 +1138,15 @@ SkyTerm.near ∧ Why s r SkyTerm.near SkyTerm.steady ∧ ¬ Why s r SkyTerm.stea
 SkyTerm.near
 ```
 
-[Lean 4 · priorityTest](../../corpus/chapters/Aristotle.lean#L263)
+**Back-translation**
+
+Given coextension and steady planetary light, any asymmetric priority respecting inclusion that gives nearness priority over steadiness supports the inference to proximity and the explanation of steady light by proximity, excluding the reverse explanation.
+
+**Scope of the reconstruction**
+
+The direction of the cause enters as an additional premise drawn from Aristotle’s explicit judgment.
+
+[Lean 4 · priorityTest](../../corpus/chapters/Aristotle.lean#L266)
 
 ```lean
 theorem priorityTest {X : Type} {s : Scene X} (h : Converts s)
@@ -922,7 +1163,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [II.16, 98b16–24 and I.13, 
 
 In the eclipse example the earth’s interposition enters the definition of the eclipse. This supplies a reason for priority even when each can be inferred from the other. The proof transfers the question to the planetary case. A rule given only identical extensions receives the same inputs in either order and cannot express the stated priority of proximity.
 
-> interposition
+> λόγῳ τῷ τοῦ ἐκλείπειν ἐνυπάρχει τὸ ἐν μέσῳ
 
 *Interpretive model*
 
@@ -936,7 +1177,15 @@ SkyTerm.steady) ⟶ (¬ ∃ d : (X ⟶ Prop) ⟶ (X ⟶ Prop) ⟶ Prop, ∀ m a,
 m) (s.holds a))
 ```
 
-[Lean 4 · noExtensionalReason](../../corpus/chapters/Aristotle.lean#L272)
+**Back-translation**
+
+With coextensive properties and an asymmetric, inclusion-respecting priority of nearness over steadiness, no relation taking only predicate extensions as inputs represents that priority relation on all terms.
+
+**Scope of the reconstruction**
+
+The eclipse passage motivates the distinction between inference and definition. The extension test uses the planet terms and extensional equality.
+
+[Lean 4 · noExtensionalReason](../../corpus/chapters/Aristotle.lean#L275)
 
 ```lean
 theorem noExtensionalReason {X : Type} {s : Scene X} (h : Converts s)
@@ -953,7 +1202,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.3, 72b18–34 and I.2, 71b
 
 A circle of demonstrations would make a premise prior to itself. Aristotle asks whether what is better known to us and what is better known without qualification might come in different orders. The proof keeps a single order fixed and shows exactly where transitivity and irreflexivity exclude the return step.
 
-> prior
+> ἀδύνατον γάρ ἐστι τὰ αὐτὰ τῶν αὐτῶν ἅμα πρότερα
 
 *Conditional inference*
 
@@ -968,7 +1217,15 @@ Used by [ARI-034](#ari-034)
 earlier a b ⟶ earlier b c ⟶ earlier a c) ⟶ (earlier x y) ⟶ ¬ earlier y x
 ```
 
-[Lean 4 · priorityInOneOrder](../../corpus/chapters/Aristotle.lean#L284)
+**Back-translation**
+
+In any irreflexive, transitive order, if one item is earlier than another, the second cannot be earlier than the first.
+
+**Scope of the reconstruction**
+
+The order stays fixed throughout. Priority for us and priority without qualification need separate interpretation.
+
+[Lean 4 · priorityInOneOrder](../../corpus/chapters/Aristotle.lean#L287)
 
 ```lean
 theorem priorityInOneOrder {X : Type} (earlier : X → X → Prop) (x y : X)
@@ -985,7 +1242,7 @@ Aristotle · Φυσικὴ ἀκρόασις · [II.3, 194b23–195a11](<https:/
 
 Exercise produces fitness, while fitness is the end for which one exercises. Aristotle has just distinguished several senses of cause. The model assigns these two links to the source of change and the end. It imposes asymmetry within each role for this example.
 
-> hard work
+> τὸ πονεῖν τῆς εὐεξίας
 
 *Interpretive model*
 
@@ -1000,7 +1257,15 @@ Used by [ARI-034](#ari-034)
 Example.fitness ∧ C Role.goal Example.fitness Example.exertion
 ```
 
-[Lean 4 · crossedCauses](../../corpus/chapters/Aristotle.lean#L305)
+**Back-translation**
+
+A role-indexed causal relation exists that is asymmetric within each role. Exertion produces fitness and fitness is the end of exertion.
+
+**Scope of the reconstruction**
+
+The example assigns the two links to distinct roles. Asymmetry within a role is a modelling restriction here.
+
+[Lean 4 · crossedCauses](../../corpus/chapters/Aristotle.lean#L308)
 
 ```lean
 theorem crossedCauses :
@@ -1016,26 +1281,37 @@ Aristotle · Φυσικὴ ἀκρόασις · [II.3, 195a4–11](<https://aris
 
 The exercise example permits a further test. Place both causal links in one transitive relation and the path from exercise to fitness and back makes exercise prior to itself. This shows why retaining both links in a single strict order would fail.
 
-> reciprocally
+> ἀλλήλων αἴτια, οἷον τὸ πονεῖν
 
 *Countermodel*
 
-C role-indexed causes · OneSense asymmetry within each role · e a single strict transitive order
+C k x y means x causes y under role k · source origin of change · goal end · OneSense asymmetry per role · e a single strict transitive order
 
 Uses [ARI-032](#ari-032) · [ARI-033](#ari-033)
 
 **Formal logic**
 
 ```text
-∃ C : Role ⟶ Example ⟶ Example ⟶ Prop, OneSense C ∧ ¬ ∃ e : Example ⟶ Example ⟶
-Prop, (∀ k x y, C k x y ⟶ e x y) ∧ (∀ x, ¬ e x x) ∧ (∀ x y z, e x y ⟶ e y z ⟶ e x z)
+∃ C : Role ⟶ Example ⟶ Example ⟶ Prop, OneSense C ∧ C Role.source Example.exertion
+Example.fitness ∧ C Role.goal Example.fitness Example.exertion ∧ ¬ ∃ e : Example ⟶
+Example ⟶ Prop, (∀ k x y, C k x y ⟶ e x y) ∧ (∀ x, ¬ e x x) ∧ (∀ x y z, e x y ⟶ e y
+z ⟶ e x z)
 ```
 
-[Lean 4 · eraseRoles](../../corpus/chapters/Aristotle.lean#L319)
+**Back-translation**
+
+A role-wise asymmetric assignment makes exercise a source of fitness and fitness an end of exercise. No transitive, irreflexive relation contains all its links.
+
+**Scope of the reconstruction**
+
+The extra demand for one encompassing order creates the difficulty. The witness uses the exercise example.
+
+[Lean 4 · eraseRoles](../../corpus/chapters/Aristotle.lean#L322)
 
 ```lean
 theorem eraseRoles :
     ∃ C : Role → Example → Example → Prop, OneSense C ∧
+    C Role.source Example.exertion Example.fitness ∧ C Role.goal Example.fitness Example.exertion ∧
     ¬ ∃ e : Example → Example → Prop, (∀ k x y, C k x y → e x y) ∧
       (∀ x, ¬ e x x) ∧ (∀ x y z, e x y → e y z → e x z)
 ```
@@ -1048,7 +1324,7 @@ Aristotle · Τὰ μετὰ τὰ φυσικά · [Γ.3, 1005b19–22](<https:/
 
 The principle in Γ.3 specifies the same attribute of the same subject at the same time and in the same respect. Fixing the subject and attribute leaves time and respect to check. The formal argument assumes the qualified prohibition and derives a restriction on any recorded attribution and denial.
 
-> same respect
+> ἀδύνατον τῷ αὐτῷ καὶ κατὰ τὸ αὐτό
 
 *Conditional inference*
 
@@ -1061,7 +1337,15 @@ A attribution and D denial for one fixed subject and predicate · T times · R r
 (D u s) ⟶ ¬ (t = u ∧ r = s)
 ```
 
-[Lean 4 · scopeOfOpposition](../../corpus/chapters/Aristotle.lean#L333)
+**Back-translation**
+
+If attribution and denial cannot coincide at one time and in one respect, any recorded attribution and denial of the fixed attribute to the fixed subject differ in at least one index.
+
+**Scope of the reconstruction**
+
+The prohibition at matching indices is a premise. The argument draws out its scope.
+
+[Lean 4 · scopeOfOpposition](../../corpus/chapters/Aristotle.lean#L337)
 
 ```lean
 theorem scopeOfOpposition {T R : Type} (A D : T → R → Prop) (q : Qualified A D)
@@ -1076,7 +1360,7 @@ Aristotle · Τὰ μετὰ τὰ φυσικά · [Γ.3, 1005b19–22 and Categ
 
 Categories 5 describes one individual who is warm at one time and cold at another. This suggests how to read the time qualification in Γ.3. The example encodes the later state as a denial of warmth. A separate denial at the same time in another respect tests the other qualification.
 
-> same time
+> τὸ γὰρ αὐτὸ ἅμα ὑπάρχειν τε καὶ μὴ
 
 *Countermodel*
 
@@ -1088,7 +1372,15 @@ A attribution · D denial · first Boolean time · second Boolean respect · Qua
 ∃ A D : 𝔹 ⟶ 𝔹 ⟶ Prop, Qualified A D ∧ A false false ∧ D true false ∧ D false true
 ```
 
-[Lean 4 · changeOfIndex](../../corpus/chapters/Aristotle.lean#L338)
+**Back-translation**
+
+A model with two times and two respects can affirm at the first time in the first respect and deny both at the second time in that respect and at the first time in the second respect. Affirmation and denial never coincide at a single pair of indices.
+
+**Scope of the reconstruction**
+
+Reading cold as a denial of warmth and adding a second respect are interpretive choices.
+
+[Lean 4 · changeOfIndex](../../corpus/chapters/Aristotle.lean#L342)
 
 ```lean
 theorem changeOfIndex :
@@ -1104,7 +1396,7 @@ Aristotle · Τὰ μετὰ τὰ φυσικά · [Θ.3, 1046b29–1047a4](<htt
 
 On the view Aristotle ascribes to the Megarians, the builder ceases to be able to build whenever work stops. Aristotle asks how a learned craft could have been lost in the interval. Retaining the craft through a pause without loss supplies an occasion on which ability outlasts its exercise.
 
-> builder
+> οἰκοδομοῦντα οὐ δύνασθαι οἰκοδομεῖν
 
 *Conditional inference*
 
@@ -1118,7 +1410,15 @@ craft s ⟶ ¬ lost s t ⟶ craft t) ⟶ ∀ (s t : T), (later s t) ⟶ (craft s
 t) ⟶ (¬ work t) ⟶ craft t ∧ ¬ Each craft work
 ```
 
-[Lean 4 · idleBuilder](../../corpus/chapters/Aristotle.lean#L347)
+**Back-translation**
+
+Assume that an ability to build persists between any two times unless it is lost. Someone who had it earlier, has suffered no loss and is idle later still has it at that later time. This supplies an instance of ability without exercise.
+
+**Scope of the reconstruction**
+
+Persistence needs a separate account of acquiring and losing a craft. The theorem takes the absence of loss as given.
+
+[Lean 4 · idleBuilder](../../corpus/chapters/Aristotle.lean#L351)
 
 ```lean
 theorem idleBuilder {T : Type} (craft work : T → Prop) (later lost : T → T → Prop)
@@ -1135,7 +1435,7 @@ Aristotle · Τὰ μετὰ τὰ φυσικά · [Λ.6, 1071b12–22, 1072a7�
 
 Aristotle asks what can sustain a constant cycle and goes on to distinguish what acts uniformly from what acts in different ways. The example isolates the weaker claim that each successive phase has an active agent. Two agents taking turns satisfy it, leaving the source of the regularity unexplained.
 
-> constant cycle
+> δεῖ τι ἀεὶ μένειν ὡσαύτως ἐνεργοῦν
 
 *Countermodel to an exchange of quantifiers*
 
@@ -1147,7 +1447,15 @@ active x t agent x acts at t · Bool two agents · Nat successive phases
 ∃ active : 𝔹 ⟶ ℕ ⟶ Prop, (∀ t, ∃ x, active x t) ∧ ¬ (∃ x, ∀ t, active x t)
 ```
 
-[Lean 4 · alternatingMovers](../../corpus/chapters/Aristotle.lean#L356)
+**Back-translation**
+
+Two agents can supply activity at every natural-numbered stage without any one agent being active at every stage.
+
+**Scope of the reconstruction**
+
+The alternating schedule tests the order of the quantifiers. It leaves the constancy and source of motion unexplained.
+
+[Lean 4 · alternatingMovers](../../corpus/chapters/Aristotle.lean#L360)
 
 ```lean
 theorem alternatingMovers :
@@ -1163,7 +1471,7 @@ Aristotle · Τὰ μετὰ τὰ φυσικά · [Λ.6, 1071b12–22](<https:/
 
 A principle whose essence is potency may fail to act. To bring that possibility into the argument, the model ranges over admitted circumstances and assumes one source active throughout them. This excludes an essence of mere potency under the stated interruption premise. The existence of such a source still requires an argument.
 
-> essence is potency
+> ἐνδέχεται γὰρ τὸ δυνάμει ὂν μὴ εἶναι
 
 *Conditional inference*
 
@@ -1176,7 +1484,15 @@ T admissible circumstances · active x t x acts in t · potency x essence merely
 (∀ x, potency x ⟶ ∃ t, ¬ active x t) ⟶ ∃ x, (∀ t, active x t) ∧ ¬ potency x
 ```
 
-[Lean 4 · uniformSource](../../corpus/chapters/Aristotle.lean#L366)
+**Back-translation**
+
+If some one source is active in every circumstance and each merely potential source is inactive somewhere, a source exists that is active throughout and whose essence is not mere potency.
+
+**Scope of the reconstruction**
+
+The single enduring source is assumed. Circumstances encode possible interruptions and need not be actual times.
+
+[Lean 4 · uniformSource](../../corpus/chapters/Aristotle.lean#L370)
 
 ```lean
 theorem uniformSource {X T : Type} (active : X → T → Prop) (potency : X → Prop)
@@ -1193,7 +1509,7 @@ Aristotle · Ἠθικὰ Νικομάχεια · [I.1–2, 1094a6–22 and I.7,
 
 Aristotle lists several arts and their ends, then considers what follows if other pursuits are ordered to one end desired for itself. His warning about endless pursuit raises a narrower question. Two short chains can each terminate while ending at different goods, so termination alone leaves the common end open.
 
-> ἄπειρον
+> πρόεισι γὰρ οὕτω γ’ εἰς ἄπειρον
 
 *Countermodel to inferring one end from termination alone*
 
@@ -1206,7 +1522,15 @@ F x y x pursued for the sake of y · Terminal no further end · Reaches identity
 x, ∃ y, Reaches F x y ∧ Terminal F y) ∧ ¬ ∃ y, ∀ x, Reaches F x y
 ```
 
-[Lean 4 · distinctEnds](../../corpus/chapters/Aristotle.lean#L382)
+**Back-translation**
+
+On four pursuits there can be at least one relation of pursuing one for the sake of another, with every direct end terminal. Each pursuit is itself terminal or serves a terminal end, yet no end has that relation to every pursuit, even allowing identity.
+
+**Scope of the reconstruction**
+
+Reaching means identity or one step. The witness places two pairs side by side, so no treatment of an infinite regress is required.
+
+[Lean 4 · distinctEnds](../../corpus/chapters/Aristotle.lean#L386)
 
 ```lean
 theorem distinctEnds :
@@ -1223,7 +1547,7 @@ Aristotle · Ἠθικὰ Νικομάχεια · [I.2, 1094a18–22 and I.7, 10
 
 The conditional in I.2 directs the other pursuits to one good. I.7 describes the unconditionally final end as chosen for itself and never for another. Given both features of the proposed good, a distinct rival would have to be pursued for its sake and thus fail the second condition.
 
-> τέλος
+> ὃ δι’ αὑτὸ βουλόμεθα, τἆλλα δὲ διὰ τοῦτο
 
 *Conditional inference*
 
@@ -1238,7 +1562,15 @@ Used by [ARI-042](#ari-042)
 g) ⟶ (∀ x, Reaches F x g) ⟶ (∀ x, (itself x ∧ Terminal F x) ↔ x = g)
 ```
 
-[Lean 4 · ultimateEnd](../../corpus/chapters/Aristotle.lean#L402)
+**Back-translation**
+
+If a good is chosen for itself, serves no further end and is reached by every pursuit, the things both chosen for themselves and terminal are exactly that good.
+
+**Scope of the reconstruction**
+
+Common direction to this good is already assumed. Finitude of each pursuit cannot supply it.
+
+[Lean 4 · ultimateEnd](../../corpus/chapters/Aristotle.lean#L406)
 
 ```lean
 theorem ultimateEnd {X : Type} (F : X → X → Prop) (itself : X → Prop) (g : X)
@@ -1254,7 +1586,7 @@ Aristotle · Ἠθικὰ Νικομάχεια · [I.7, 1097a30–1097b6](<https
 
 Aristotle says that we would choose honour, pleasure, understanding and virtue even if nothing further resulted. He also says we choose them for happiness. With happiness as the common end, the proof shows how a good chosen for itself can still be ordered to a further end.
 
-> τιμὴν
+> τιμὴν δὲ καὶ ἡδονὴν
 
 *Conditional inference*
 
@@ -1269,7 +1601,15 @@ Uses [ARI-041](#ari-041)
 g) ⟶ (∀ x, Reaches F x g) ⟶ (itself h) ⟶ (h ≠ g) ⟶ F h g ∧ ¬ Terminal F h
 ```
 
-[Lean 4 · subordinateGood](../../corpus/chapters/Aristotle.lean#L412)
+**Back-translation**
+
+Given a terminal good chosen for itself and reached by all, any distinct good chosen for itself serves that good and is therefore nonterminal.
+
+**Scope of the reconstruction**
+
+The distinction of the goods and their intrinsic desirability are supplied. Identifying the common end with happiness requires the text.
+
+[Lean 4 · subordinateGood](../../corpus/chapters/Aristotle.lean#L416)
 
 ```lean
 theorem subordinateGood {X : Type} (F : X → X → Prop) (itself : X → Prop)
@@ -1285,7 +1625,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.4, 73b25–74a3 and I.5, 7
 
 Remove the bronze and then the equal sides of the isosceles triangle. The angle sum remains, yet a square shows that it fails for figures generally. The proof assumes the geometrical facts and locates the last level that passes this test of generality. Aristotle also requires the attribute to belong to its subject as such.
 
-> brazen
+> τῷ ἰσοσκελεῖ χαλκῷ τριγώνῳ
 
 *Conditional inference*
 
@@ -1300,7 +1640,15 @@ Uses [ARI-010](#ari-010)
 ⟶ (Miss F P) ⟶ Each B P ∧ ¬ LimitAt B I P ∧ ¬ LimitAt I T P ∧ LimitAt T F P
 ```
 
-[Lean 4 · removeQualifications](../../corpus/chapters/Aristotle.lean#L426)
+**Back-translation**
+
+Assume bronze isosceles triangles are isosceles, isosceles triangles are triangles, and triangles are figures with the angle property. If a figure lacks the property, every bronze isosceles triangle has it and its upper limit along this chain occurs at triangle.
+
+**Scope of the reconstruction**
+
+The chain and the geometric facts are inputs. Passing this generality test leaves the explanation of the angle sum as such open.
+
+[Lean 4 · removeQualifications](../../corpus/chapters/Aristotle.lean#L430)
 
 ```lean
 theorem removeQualifications {X : Type} {B I T F P : X → Prop}
@@ -1317,7 +1665,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.5, 74a25–32](<https://ar
 
 Separate proofs for equilateral, scalene and isosceles triangles could cover every triangle. With that coverage assumed, each instance can be sent to a proof for its own species. This is the distributive sense of “all” that still leaves Aristotle asking whether the angle sum is known of triangle as such.
 
-> each kind
+> καθ’ ἕκαστον τὸ τρίγωνον
 
 *Conditional inference*
 
@@ -1334,7 +1682,15 @@ Used by [ARI-046](#ari-046)
 k, S k x) ⟶ (BySpecies S M P) ⟶ Each T P
 ```
 
-[Lean 4 · eachBySpecies](../../corpus/chapters/Aristotle.lean#L441)
+**Back-translation**
+
+If every triangle falls under some listed species, and each species has a middle covering it and implying the property, every triangle has that property.
+
+**Scope of the reconstruction**
+
+The middle may vary with the species. The result gives instance-by-instance coverage.
+
+[Lean 4 · eachBySpecies](../../corpus/chapters/Aristotle.lean#L445)
 
 ```lean
 theorem eachBySpecies {X K J : Type} {S : K → X → Prop} {M : J → X → Prop}
@@ -1350,7 +1706,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.5, 74a25–35 and II.17, 9
 
 In II.17 the alternation of proportionals has something common to lines and numbers even as these differ in kind. Here the question is narrower. Given an exhaustive division into species and a fixed candidate middle, a premise covering every species separately can be used across the whole genus, and conversely.
 
-> same or different
+> ἀποδείξει ἢ μιᾷ ἢ ἑτέρᾳ
 
 *Interpretive model*
 
@@ -1368,7 +1724,15 @@ k, S k x) ⟶ (∀ k, Each (S k) T) ⟶ ((∃ j, Each T (M j) ∧ Each (M j) P) 
 Each (S k) (M j)) ∧ Each (M j) P))
 ```
 
-[Lean 4 · oneMiddleBySpecies](../../corpus/chapters/Aristotle.lean#L451)
+**Back-translation**
+
+When the species together cover the subject and each lies within it, a middle covering that subject and implying the property exists exactly when some one middle covers every species and implies the property.
+
+**Scope of the reconstruction**
+
+The existential quantifier for a common middle precedes the species quantifier. The proof keeps the same witness through either direction.
+
+[Lean 4 · oneMiddleBySpecies](../../corpus/chapters/Aristotle.lean#L455)
 
 ```lean
 theorem oneMiddleBySpecies {X K J : Type} {S : K → X → Prop} {M : J → X → Prop}
@@ -1385,7 +1749,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.5, 74a25–32 and II.16, 9
 
 Aristotle allows the proofs for the kinds of triangle to differ. In II.16 he also considers different causes of one attribute in different subjects. In this constructed family each candidate covers two kinds of triangle. Every kind has a proof, yet any proposed common middle misses the kind that indexes it. The restriction to these candidates matters.
 
-> scalene
+> τὸ σκαληνὲς καὶ τὸ ἰσοσκελές
 
 *Countermodel*
 
@@ -1401,7 +1765,15 @@ Uses [ARI-044](#ari-044) · [ARI-045](#ari-045)
 T (M j) ∧ Each (M j) P
 ```
 
-[Lean 4 · separateMiddles](../../corpus/chapters/Aristotle.lean#L471)
+**Back-translation**
+
+There is a six-object model with three inhabited species whose union is the subject. Each has a suitable middle, all subject instances have the property and some object lacks it, yet none of the three candidate middles works for the whole subject.
+
+**Scope of the reconstruction**
+
+The candidates were selected to miss different species. A wider choice of middles can change the conclusion.
+
+[Lean 4 · separateMiddles](../../corpus/chapters/Aristotle.lean#L475)
 
 ```lean
 theorem separateMiddles :
@@ -1419,7 +1791,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [II.17, 99a16–29 and II.16,
 
 Shedding leaves extends beyond vine and beyond fig taken separately. The passage gathers all the species concerned and suggests coagulation of sap as a possible proximate middle. If the list exhausts the bearers and the same middle suffices throughout, the three ranges coincide. Showing that the middle defines the attribute would require more.
 
-> deciduous
+> ὅτι ὀπὸς πήγνυται
 
 *Conditional inference*
 
@@ -1436,7 +1808,15 @@ Each (S k) (M j)) ∧ Each (M j) P) ⟶ (∃ j, (∀ x, T x ↔ M j x) ∧ (∀ 
 (∀ k, Miss (M j) (S k) ∧ Miss P (S k)))
 ```
 
-[Lean 4 · commensurateMiddle](../../corpus/chapters/Aristotle.lean#L502)
+**Back-translation**
+
+Suppose the species cover exactly the subject, each leaves some subject instance out, every property bearer lies within the subject, and one middle covers all species and implies the property. Then some middle, the subject and the property coincide in extension, and both middle and property extend beyond each species.
+
+**Scope of the reconstruction**
+
+Coextension depends on including all bearers. Identifying coagulation as the defining cause needs a further explanation.
+
+[Lean 4 · commensurateMiddle](../../corpus/chapters/Aristotle.lean#L506)
 
 ```lean
 theorem commensurateMiddle {X K J : Type} {S : K → X → Prop} {M : J → X → Prop}
@@ -1455,7 +1835,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.6, 74b5–18 and I.2, 71b9
 
 In I.6 Aristotle asks how the necessity of a conclusion depends on its premises. The model keeps one middle term and both premises in force across an admitted range of circumstances. It obtains the conclusion in each. The other demands on demonstration in I.2, including causal priority, remain separate.
 
-> necessary premisses
+> ἡ ἀποδεικτικὴ ἐπιστήμη ἐξ ἀναγκαίων ἀρχῶν
 
 *Interpretive model*
 
@@ -1472,7 +1852,15 @@ Used by [ARI-050](#ari-050)
 w).planet ((s w).holds a)
 ```
 
-[Lean 4 · stableConclusion](../../corpus/chapters/Aristotle.lean#L521)
+**Back-translation**
+
+Fix a middle and a major property. Suppose that in every circumstance all planets have the middle property and everything with that property has the major property. In every circumstance all planets then have the major property.
+
+**Scope of the reconstruction**
+
+Necessity is represented by the selected range of circumstances. Causal priority does not enter this test.
+
+[Lean 4 · stableConclusion](../../corpus/chapters/Aristotle.lean#L525)
 
 ```lean
 theorem stableConclusion {X W : Type} {s : W → Scene X} {m a : SkyTerm}
@@ -1487,7 +1875,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.6, 74b26–39 and I.13, 78
 
 Aristotle supposes a necessary connection of the extremes even though the link through the middle is contingent. Using the vocabulary of I.13, the example lets the steady light shift to a different object while the planet stays near. The premise about the planet’s light fails in one circumstance and the conclusion holds throughout.
 
-> mediating link
+> φθαρείη δ’ ἂν τὸ μέσον
 
 *Countermodel*
 
@@ -1504,7 +1892,15 @@ SkyTerm.near)) ∧ (∀ w, Each (s w).planet ((s w).holds SkyTerm.near)) ∧ Via
 SkyTerm.steady SkyTerm.near ∧ ¬ StableVia s SkyTerm.steady SkyTerm.near
 ```
 
-[Lean 4 · contingentMiddle](../../corpus/chapters/Aristotle.lean#L528)
+**Back-translation**
+
+There can be two circumstances over two objects, with planets and steady lights in each, all steady lights near and all planets near in both. Every planet shines steadily in the designated circumstance, but some planet fails to do so in the other.
+
+**Scope of the reconstruction**
+
+The counterexample varies which object shines steadily. Its two circumstances test the converse of the stability result.
+
+[Lean 4 · contingentMiddle](../../corpus/chapters/Aristotle.lean#L532)
 
 ```lean
 theorem contingentMiddle :
@@ -1523,7 +1919,7 @@ Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a22–78b4 with I.6,
 
 II.2 connects the search for the middle with the search for a cause. In the planetary example both deductions can be made to hold across all the circumstances considered. The reason for selecting proximity as the explanatory middle still enters through Aristotle’s separate causal claim in I.13.
 
-> proximate cause
+> ἔστι τοῦ διότι ὁ συλλογισμός
 
 *Interpretive model*
 
@@ -1542,7 +1938,15 @@ Why (s actual) r SkyTerm.near SkyTerm.steady ∧ ¬ Why (s actual) r SkyTerm.ste
 SkyTerm.near
 ```
 
-[Lean 4 · stablePriority](../../corpus/chapters/Aristotle.lean#L551)
+**Back-translation**
+
+Suppose steadiness and nearness are coextensive in every scene and every planet shines steadily in every scene. Both sets of syllogistic premises hold throughout, and all planets are near throughout. For any fitting relation giving nearness priority over steadiness in the actual scene, nearness explains steady light there and steady light does not explain nearness.
+
+**Scope of the reconstruction**
+
+The inference is stable across scenes. The causal premise is imposed only at the designated one.
+
+[Lean 4 · stablePriority](../../corpus/chapters/Aristotle.lean#L555)
 
 ```lean
 theorem stablePriority {X W : Type} {s : W → Scene X} (actual : W)

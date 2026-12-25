@@ -11,13 +11,6 @@ AUTHORS=('Leibniz','Hume','Husserl','Spinoza','Descartes','Marx','Aristotle')
 MAPPED = ('Spinoza', 'Descartes', 'Marx', 'Aristotle')
 
 ANNOTATIONS = json.loads((HERE / 'annotations.json').read_text(encoding='utf8'))
-LOCATORS = {
-    26: '§88, p. 100. Modern neighbourhood model of the continuity example',
-    27: '§§88–90, pp. 100–103. Modern composition test',
-    28: '§§88, 90, pp. 100–103. Inverse images in the modern reconstruction',
-    29: '§90, pp. 102–103. Modern test of an omitted closure condition',
-    50: 'Ch. 7, pp. 236–241 and 243–244, author’s first proofs',
-}
 
 def annotated(row):
     change = ANNOTATIONS.get(row['name'])
@@ -73,6 +66,9 @@ def display(r,base=False,users=()):
     formula=textwrap.fill(r['formula'],width=84,break_long_words=False,break_on_hyphens=False)
     code=r['signature'] if base else signature(first['source'],first['line'])
     text+=['**Formal logic**','',FENCE+'text',formula,FENCE,'']
+    reading = note if base else r
+    text.extend(["**Back-translation**", "", reading["back_translation"], "",
+                 "**Scope of the reconstruction**", "", reading["scope_note"], ""])
     for i,p in enumerate(refs):
         short=p['name'].split('.')[-1]
         head='Lean 4' if not i else 'Related proof'
@@ -87,17 +83,15 @@ def baseline():
         row=json.loads(line)
         if row.get('case'):lookup[row['case']]=row
     papers=CORPUS/'paper'
-    refs=re.findall(r'\\href\{([^}]+)\}',(papers/'Philosophical_Arguments_56.tex').read_text(encoding='utf8'))
-    works={}
     with (papers/'cases.csv').open(encoding='utf8',newline='') as handle:
         entries=list(csv.DictReader(handle))
     for row in entries:
         j=int(row['id'])
         item=lookup[j]
         work=row['author']+' · '+row['work']
-        if work not in works:works[work]=refs[len(works)].replace('\\%','%')
-        yield dict(id='C'+str(j).zfill(2),work=work,title=row['title'],locator=LOCATORS.get(j,row['locator']),
-            formula=annotated(item),signature=item['lean_signature'],source_url=works[work],
+        review=READINGS['C'+str(j).zfill(2)]
+        yield dict(id='C'+str(j).zfill(2),work=work,title=row['title'],locator=review['locator'],
+            formula=annotated(item),signature=item['lean_signature'],source_url=review['edition_url'],
             proofs=[dict(source='corpus/'+item['file'],line=item['line'],name=item['name'])])
 
 def check_map(author, data):

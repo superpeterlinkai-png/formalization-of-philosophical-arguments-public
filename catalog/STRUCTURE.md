@@ -60,89 +60,89 @@ flowchart TD
 
 | Result | Directly uses | Lean 4 |
 | --- | --- | --- |
-| [SPN-005](texts/Spinoza.md#spn-005) | [SPN-004](texts/Spinoza.md#spn-004) | [p1Distinguish](../corpus/chapters/Spinoza.lean#L95) |
-| [SPN-006](texts/Spinoza.md#spn-006) | [SPN-005](texts/Spinoza.md#spn-005) | [p1Shared](../corpus/chapters/Spinoza.lean#L100) |
-| [SPN-007](texts/Spinoza.md#spn-007) | [SPN-002](texts/Spinoza.md#spn-002) · [SPN-003](texts/Spinoza.md#spn-003) · [SPN-006](texts/Spinoza.md#spn-006) | [p1NoProduction](../corpus/chapters/Spinoza.lean#L110) |
-| [SPN-009](texts/Spinoza.md#spn-009) | [SPN-008](texts/Spinoza.md#spn-008) | [p1Being](../corpus/chapters/Spinoza.lean#L126) |
-| [SPN-010](texts/Spinoza.md#spn-010) | [SPN-009](texts/Spinoza.md#spn-009) | [p1Necessity](../corpus/chapters/Spinoza.lean#L133) |
-| [SPN-011](texts/Spinoza.md#spn-011) | [SPN-006](texts/Spinoza.md#spn-006) · [SPN-010](texts/Spinoza.md#spn-010) | [p1Unbounded](../corpus/chapters/Spinoza.lean#L137) |
-| [SPN-014](texts/Spinoza.md#spn-014) | [SPN-010](texts/Spinoza.md#spn-010) | [p1God](../corpus/chapters/Spinoza.lean#L173) |
-| [SPN-015](texts/Spinoza.md#spn-015) | [SPN-008](texts/Spinoza.md#spn-008) · [SPN-010](texts/Spinoza.md#spn-010) | [p1Partition](../corpus/chapters/Spinoza.lean#L177) |
-| [SPN-016](texts/Spinoza.md#spn-016) | [SPN-006](texts/Spinoza.md#spn-006) · [SPN-010](texts/Spinoza.md#spn-010) · [SPN-014](texts/Spinoza.md#spn-014) | [p1Indivisible](../corpus/chapters/Spinoza.lean#L189) |
-| [SPN-017](texts/Spinoza.md#spn-017) | [SPN-006](texts/Spinoza.md#spn-006) · [SPN-014](texts/Spinoza.md#spn-014) | [p1Actual](../corpus/chapters/Spinoza.lean#L199) |
-| [SPN-018](texts/Spinoza.md#spn-018) | [SPN-010](texts/Spinoza.md#spn-010) · [SPN-017](texts/Spinoza.md#spn-017) | [p1Unique](../corpus/chapters/Spinoza.lean#L204) |
-| [SPN-019](texts/Spinoza.md#spn-019) | [SPN-010](texts/Spinoza.md#spn-010) · [SPN-017](texts/Spinoza.md#spn-017) · [SPN-018](texts/Spinoza.md#spn-018) | [p1Dependence](../corpus/chapters/Spinoza.lean#L211) |
-| [SPN-020](texts/Spinoza.md#spn-020) | [SPN-019](texts/Spinoza.md#spn-019) | [p1Clauses](../corpus/chapters/Spinoza.lean#L219) |
-| [SPN-022](texts/Spinoza.md#spn-022) | [SPN-014](texts/Spinoza.md#spn-014) · [SPN-021](texts/Spinoza.md#spn-021) | [p1Overlap](../corpus/chapters/Spinoza.lean#L279) |
-| [SPN-023](texts/Spinoza.md#spn-023) | [SPN-021](texts/Spinoza.md#spn-021) | [p1NoKey](../corpus/chapters/Spinoza.lean#L290) |
-| [SPN-024](texts/Spinoza.md#spn-024) | [SPN-019](texts/Spinoza.md#spn-019) · [SPN-021](texts/Spinoza.md#spn-021) | [p1DistinctMode](../corpus/chapters/Spinoza.lean#L299) |
-| [SPN-027](texts/Spinoza.md#spn-027) | [SPN-014](texts/Spinoza.md#spn-014) · [SPN-020](texts/Spinoza.md#spn-020) · [SPN-025](texts/Spinoza.md#spn-025) | [p1NoConstraint](../corpus/chapters/Spinoza.lean#L333) |
-| [SPN-028](texts/Spinoza.md#spn-028) | [SPN-017](texts/Spinoza.md#spn-017) · [SPN-020](texts/Spinoza.md#spn-020) · [SPN-025](texts/Spinoza.md#spn-025) | [p1Immanent](../corpus/chapters/Spinoza.lean#L341) |
-| [SPN-029](texts/Spinoza.md#spn-029) | [SPN-009](texts/Spinoza.md#spn-009) | [p1Eternal](../corpus/chapters/Spinoza.lean#L350) |
-| [SPN-030](texts/Spinoza.md#spn-030) | [SPN-029](texts/Spinoza.md#spn-029) | [p1Identity](../corpus/chapters/Spinoza.lean#L359) |
-| [SPN-032](texts/Spinoza.md#spn-032) | [SPN-031](texts/Spinoza.md#spn-031) | [p1Mediated](../corpus/chapters/Spinoza.lean#L385) |
-| [SPN-033](texts/Spinoza.md#spn-033) | [SPN-019](texts/Spinoza.md#spn-019) | [p1Origin](../corpus/chapters/Spinoza.lean#L396) |
-| [SPN-034](texts/Spinoza.md#spn-034) | [SPN-017](texts/Spinoza.md#spn-017) · [SPN-028](texts/Spinoza.md#spn-028) | [p1Produced](../corpus/chapters/Spinoza.lean#L411) |
-| [SPN-035](texts/Spinoza.md#spn-035) | [SPN-025](texts/Spinoza.md#spn-025) | [p1EssenceCause](../corpus/chapters/Spinoza.lean#L420) |
-| [SPN-036](texts/Spinoza.md#spn-036) | [SPN-010](texts/Spinoza.md#spn-010) · [SPN-017](texts/Spinoza.md#spn-017) · [SPN-019](texts/Spinoza.md#spn-019) | [p1Expression](../corpus/chapters/Spinoza.lean#L427) |
-| [SPN-037](texts/Spinoza.md#spn-037) | [SPN-025](texts/Spinoza.md#spn-025) | [p1Conditioned](../corpus/chapters/Spinoza.lean#L445) |
-| [SPN-038](texts/Spinoza.md#spn-038) | [SPN-037](texts/Spinoza.md#spn-037) | [p1NoRelease](../corpus/chapters/Spinoza.lean#L466) |
-| [SPN-040](texts/Spinoza.md#spn-040) | [SPN-039](texts/Spinoza.md#spn-039) | [p1Regress](../corpus/chapters/Spinoza.lean#L486) |
-| [SPN-041](texts/Spinoza.md#spn-041) | [SPN-040](texts/Spinoza.md#spn-040) | [p1Recurrence](../corpus/chapters/Spinoza.lean#L509) |
-| [SPN-042](texts/Spinoza.md#spn-042) | [SPN-028](texts/Spinoza.md#spn-028) · [SPN-037](texts/Spinoza.md#spn-037) | [p1Determinate](../corpus/chapters/Spinoza.lean#L514) |
-| [SPN-043](texts/Spinoza.md#spn-043) | [SPN-017](texts/Spinoza.md#spn-017) · [SPN-036](texts/Spinoza.md#spn-036) | [p1Intellect](../corpus/chapters/Spinoza.lean#L523) |
-| [SPN-044](texts/Spinoza.md#spn-044) | [SPN-001](texts/Spinoza.md#spn-001) · [SPN-020](texts/Spinoza.md#spn-020) · [SPN-025](texts/Spinoza.md#spn-025) | [p1NaturaNaturata](../corpus/chapters/Spinoza.lean#L536) |
-| [SPN-045](texts/Spinoza.md#spn-045) | [SPN-039](texts/Spinoza.md#spn-039) | [p1Will](../corpus/chapters/Spinoza.lean#L545) |
-| [SPN-046](texts/Spinoza.md#spn-046) | [SPN-018](texts/Spinoza.md#spn-018) | [p1SingleOrder](../corpus/chapters/Spinoza.lean#L558) |
-| [SPN-047](texts/Spinoza.md#spn-047) | [SPN-024](texts/Spinoza.md#spn-024) | [p1ManyOrders](../corpus/chapters/Spinoza.lean#L567) |
-| [SPN-048](texts/Spinoza.md#spn-048) | [SPN-014](texts/Spinoza.md#spn-014) · [SPN-025](texts/Spinoza.md#spn-025) | [p1PowerProfile](../corpus/chapters/Spinoza.lean#L575) |
-| [SPN-049](texts/Spinoza.md#spn-049) | [SPN-048](texts/Spinoza.md#spn-048) | [p1Power](../corpus/chapters/Spinoza.lean#L587) |
-| [SPN-050](texts/Spinoza.md#spn-050) | [SPN-017](texts/Spinoza.md#spn-017) · [SPN-025](texts/Spinoza.md#spn-025) · [SPN-036](texts/Spinoza.md#spn-036) | [p1Effect](../corpus/chapters/Spinoza.lean#L594) |
-| [SPN-053](texts/Spinoza.md#spn-053) | [SPN-036](texts/Spinoza.md#spn-036) | [p2Aspect](../corpus/chapters/Spinoza.lean#L632) |
-| [SPN-054](texts/Spinoza.md#spn-054) | [SPN-053](texts/Spinoza.md#spn-053) | [p2Attributes](../corpus/chapters/Spinoza.lean#L639) |
-| [SPN-058](texts/Spinoza.md#spn-058) | [SPN-009](texts/Spinoza.md#spn-009) | [p2Human](../corpus/chapters/Spinoza.lean#L673) |
-| [SPN-059](texts/Spinoza.md#spn-059) | [SPN-019](texts/Spinoza.md#spn-019) · [SPN-058](texts/Spinoza.md#spn-058) | [p2HumanMode](../corpus/chapters/Spinoza.lean#L677) |
-| [SPN-061](texts/Spinoza.md#spn-061) | [SPN-060](texts/Spinoza.md#spn-060) | [p2Body](../corpus/chapters/Spinoza.lean#L693) |
-| [SPN-067](texts/Spinoza.md#spn-067) | [SPN-066](texts/Spinoza.md#spn-066) | [p2ImageTest](../corpus/chapters/Spinoza.lean#L746) |
-| [SPN-069](texts/Spinoza.md#spn-069) | [SPN-065](texts/Spinoza.md#spn-065) | [p2Higher](../corpus/chapters/Spinoza.lean#L774) |
-| [SPN-070](texts/Spinoza.md#spn-070) | [SPN-065](texts/Spinoza.md#spn-065) | [p2Certainty](../corpus/chapters/Spinoza.lean#L780) |
-| [SPN-074](texts/Spinoza.md#spn-074) | [SPN-055](texts/Spinoza.md#spn-055) | [p3Distinct](../corpus/chapters/Spinoza.lean#L818) |
-| [SPN-076](texts/Spinoza.md#spn-076) | [SPN-068](texts/Spinoza.md#spn-068) · [SPN-073](texts/Spinoza.md#spn-073) | [p3CommonAction](../corpus/chapters/Spinoza.lean#L836) |
-| [SPN-078](texts/Spinoza.md#spn-078) | [SPN-077](texts/Spinoza.md#spn-077) | [p3Contrary](../corpus/chapters/Spinoza.lean#L856) |
-| [SPN-079](texts/Spinoza.md#spn-079) | [SPN-078](texts/Spinoza.md#spn-078) | [p3Conatus](../corpus/chapters/Spinoza.lean#L863) |
-| [SPN-081](texts/Spinoza.md#spn-081) | [SPN-079](texts/Spinoza.md#spn-079) | [p3Essence](../corpus/chapters/Spinoza.lean#L880) |
-| [SPN-082](texts/Spinoza.md#spn-082) | [SPN-077](texts/Spinoza.md#spn-077) | [p3Indefinite](../corpus/chapters/Spinoza.lean#L893) |
-| [SPN-083](texts/Spinoza.md#spn-083) | [SPN-077](texts/Spinoza.md#spn-077) · [SPN-082](texts/Spinoza.md#spn-082) | [p3FiniteLife](../corpus/chapters/Spinoza.lean#L902) |
-| [SPN-084](texts/Spinoza.md#spn-084) | [SPN-064](texts/Spinoza.md#spn-064) · [SPN-081](texts/Spinoza.md#spn-081) | [p3Awareness](../corpus/chapters/Spinoza.lean#L915) |
-| [SPN-086](texts/Spinoza.md#spn-086) | [SPN-063](texts/Spinoza.md#spn-063) | [p3Association](../corpus/chapters/Spinoza.lean#L951) |
-| [SPN-087](texts/Spinoza.md#spn-087) | [SPN-086](texts/Spinoza.md#spn-086) | [p3Accident](../corpus/chapters/Spinoza.lean#L958) |
-| [SPN-088](texts/Spinoza.md#spn-088) | [SPN-062](texts/Spinoza.md#spn-062) | [p3Imitation](../corpus/chapters/Spinoza.lean#L968) |
-| [SPN-089](texts/Spinoza.md#spn-089) | [SPN-070](texts/Spinoza.md#spn-070) | [p3ActiveJoy](../corpus/chapters/Spinoza.lean#L978) |
-| [SPN-093](texts/Spinoza.md#spn-093) | [SPN-092](texts/Spinoza.md#spn-092) | [p4truth](../corpus/chapters/Spinoza.lean#L1027) |
-| [SPN-096](texts/Spinoza.md#spn-096) | [SPN-075](texts/Spinoza.md#spn-075) | [p4virtue](../corpus/chapters/Spinoza.lean#L1071) |
-| [SPN-097](texts/Spinoza.md#spn-097) | [SPN-096](texts/Spinoza.md#spn-096) | [p4reason](../corpus/chapters/Spinoza.lean#L1077) |
-| [SPN-098](texts/Spinoza.md#spn-098) | [SPN-020](texts/Spinoza.md#spn-020) | [p4highest](../corpus/chapters/Spinoza.lean#L1085) |
-| [SPN-099](texts/Spinoza.md#spn-099) | [SPN-098](texts/Spinoza.md#spn-098) | [p4shared](../corpus/chapters/Spinoza.lean#L1091) |
-| [SPN-101](texts/Spinoza.md#spn-101) | [SPN-097](texts/Spinoza.md#spn-097) | [p4others](../corpus/chapters/Spinoza.lean#L1107) |
-| [SPN-103](texts/Spinoza.md#spn-103) | [SPN-097](texts/Spinoza.md#spn-097) · [SPN-101](texts/Spinoza.md#spn-101) | [p4citizen](../corpus/chapters/Spinoza.lean#L1123) |
-| [SPN-105](texts/Spinoza.md#spn-105) | [SPN-075](texts/Spinoza.md#spn-075) | [p5clear](../corpus/chapters/Spinoza.lean#L1147) |
-| [SPN-106](texts/Spinoza.md#spn-106) | [SPN-105](texts/Spinoza.md#spn-105) | [p5aspects](../corpus/chapters/Spinoza.lean#L1155) |
-| [SPN-108](texts/Spinoza.md#spn-108) | [SPN-020](texts/Spinoza.md#spn-020) | [p5towards](../corpus/chapters/Spinoza.lean#L1169) |
-| [SPN-109](texts/Spinoza.md#spn-109) | [SPN-108](texts/Spinoza.md#spn-108) | [p5self](../corpus/chapters/Spinoza.lean#L1176) |
-| [SPN-113](texts/Spinoza.md#spn-113) | [SPN-111](texts/Spinoza.md#spn-111) · [SPN-112](texts/Spinoza.md#spn-112) | [p5duration](../corpus/chapters/Spinoza.lean#L1206) |
-| [SPN-114](texts/Spinoza.md#spn-114) | [SPN-098](texts/Spinoza.md#spn-098) | [p5third](../corpus/chapters/Spinoza.lean#L1236) |
-| [SPN-115](texts/Spinoza.md#spn-115) | [SPN-114](texts/Spinoza.md#spn-114) | [p5joy](../corpus/chapters/Spinoza.lean#L1240) |
-| [SPN-117](texts/Spinoza.md#spn-117) | [SPN-115](texts/Spinoza.md#spn-115) | [p5intellectual](../corpus/chapters/Spinoza.lean#L1258) |
-| [SPN-118](texts/Spinoza.md#spn-118) | [SPN-117](texts/Spinoza.md#spn-117) | [p5ever](../corpus/chapters/Spinoza.lean#L1267) |
-| [SPN-119](texts/Spinoza.md#spn-119) | [SPN-110](texts/Spinoza.md#spn-110) | [p5selfLove](../corpus/chapters/Spinoza.lean#L1277) |
-| [SPN-120](texts/Spinoza.md#spn-120) | [SPN-117](texts/Spinoza.md#spn-117) | [p5part](../corpus/chapters/Spinoza.lean#L1286) |
-| [SPN-123](texts/Spinoza.md#spn-123) | [SPN-101](texts/Spinoza.md#spn-101) | [p5priority](../corpus/chapters/Spinoza.lean#L1313) |
-| [SPN-124](texts/Spinoza.md#spn-124) | [SPN-096](texts/Spinoza.md#spn-096) · [SPN-117](texts/Spinoza.md#spn-117) | [p5blessed](../corpus/chapters/Spinoza.lean#L1324) |
-| [SPN-125](texts/Spinoza.md#spn-125) | [SPN-124](texts/Spinoza.md#spn-124) | [p5control](../corpus/chapters/Spinoza.lean#L1332) |
-| [SPN-128](texts/Spinoza.md#spn-128) | [SPN-125](texts/Spinoza.md#spn-125) · [SPN-127](texts/Spinoza.md#spn-127) | [p5measured](../corpus/chapters/Spinoza.lean#L1369) |
-| [SPN-131](texts/Spinoza.md#spn-131) | [SPN-130](texts/Spinoza.md#spn-130) | [p5exerciseGap](../corpus/chapters/Spinoza.lean#L1417) |
-| [SPN-133](texts/Spinoza.md#spn-133) | [SPN-126](texts/Spinoza.md#spn-126) | [p5priorityOfJoy](../corpus/chapters/Spinoza.lean#L1446) |
-| [SPN-134](texts/Spinoza.md#spn-134) | [SPN-126](texts/Spinoza.md#spn-126) | [p5actGap](../corpus/chapters/Spinoza.lean#L1456) |
+| [SPN-005](texts/Spinoza.md#spn-005) | [SPN-004](texts/Spinoza.md#spn-004) | [p1Distinguish](../corpus/chapters/Spinoza.lean#L99) |
+| [SPN-006](texts/Spinoza.md#spn-006) | [SPN-005](texts/Spinoza.md#spn-005) | [p1Shared](../corpus/chapters/Spinoza.lean#L104) |
+| [SPN-007](texts/Spinoza.md#spn-007) | [SPN-002](texts/Spinoza.md#spn-002) · [SPN-003](texts/Spinoza.md#spn-003) · [SPN-006](texts/Spinoza.md#spn-006) | [p1NoProduction](../corpus/chapters/Spinoza.lean#L114) |
+| [SPN-009](texts/Spinoza.md#spn-009) | [SPN-008](texts/Spinoza.md#spn-008) | [p1Being](../corpus/chapters/Spinoza.lean#L130) |
+| [SPN-010](texts/Spinoza.md#spn-010) | [SPN-009](texts/Spinoza.md#spn-009) | [p1Necessity](../corpus/chapters/Spinoza.lean#L137) |
+| [SPN-011](texts/Spinoza.md#spn-011) | [SPN-006](texts/Spinoza.md#spn-006) · [SPN-010](texts/Spinoza.md#spn-010) | [p1Unbounded](../corpus/chapters/Spinoza.lean#L141) |
+| [SPN-014](texts/Spinoza.md#spn-014) | [SPN-010](texts/Spinoza.md#spn-010) | [p1God](../corpus/chapters/Spinoza.lean#L177) |
+| [SPN-015](texts/Spinoza.md#spn-015) | [SPN-008](texts/Spinoza.md#spn-008) · [SPN-010](texts/Spinoza.md#spn-010) | [p1Partition](../corpus/chapters/Spinoza.lean#L181) |
+| [SPN-016](texts/Spinoza.md#spn-016) | [SPN-006](texts/Spinoza.md#spn-006) · [SPN-010](texts/Spinoza.md#spn-010) · [SPN-014](texts/Spinoza.md#spn-014) | [p1Indivisible](../corpus/chapters/Spinoza.lean#L193) |
+| [SPN-017](texts/Spinoza.md#spn-017) | [SPN-006](texts/Spinoza.md#spn-006) · [SPN-014](texts/Spinoza.md#spn-014) | [p1Actual](../corpus/chapters/Spinoza.lean#L203) |
+| [SPN-018](texts/Spinoza.md#spn-018) | [SPN-010](texts/Spinoza.md#spn-010) · [SPN-017](texts/Spinoza.md#spn-017) | [p1Unique](../corpus/chapters/Spinoza.lean#L208) |
+| [SPN-019](texts/Spinoza.md#spn-019) | [SPN-010](texts/Spinoza.md#spn-010) · [SPN-017](texts/Spinoza.md#spn-017) · [SPN-018](texts/Spinoza.md#spn-018) | [p1Dependence](../corpus/chapters/Spinoza.lean#L215) |
+| [SPN-020](texts/Spinoza.md#spn-020) | [SPN-019](texts/Spinoza.md#spn-019) | [p1Clauses](../corpus/chapters/Spinoza.lean#L223) |
+| [SPN-022](texts/Spinoza.md#spn-022) | [SPN-014](texts/Spinoza.md#spn-014) · [SPN-021](texts/Spinoza.md#spn-021) | [p1Overlap](../corpus/chapters/Spinoza.lean#L283) |
+| [SPN-023](texts/Spinoza.md#spn-023) | [SPN-021](texts/Spinoza.md#spn-021) | [p1NoKey](../corpus/chapters/Spinoza.lean#L294) |
+| [SPN-024](texts/Spinoza.md#spn-024) | [SPN-019](texts/Spinoza.md#spn-019) · [SPN-021](texts/Spinoza.md#spn-021) | [p1DistinctMode](../corpus/chapters/Spinoza.lean#L303) |
+| [SPN-027](texts/Spinoza.md#spn-027) | [SPN-014](texts/Spinoza.md#spn-014) · [SPN-020](texts/Spinoza.md#spn-020) · [SPN-025](texts/Spinoza.md#spn-025) | [p1NoConstraint](../corpus/chapters/Spinoza.lean#L337) |
+| [SPN-028](texts/Spinoza.md#spn-028) | [SPN-017](texts/Spinoza.md#spn-017) · [SPN-020](texts/Spinoza.md#spn-020) · [SPN-025](texts/Spinoza.md#spn-025) | [p1Immanent](../corpus/chapters/Spinoza.lean#L345) |
+| [SPN-029](texts/Spinoza.md#spn-029) | [SPN-009](texts/Spinoza.md#spn-009) | [p1Eternal](../corpus/chapters/Spinoza.lean#L354) |
+| [SPN-030](texts/Spinoza.md#spn-030) | [SPN-029](texts/Spinoza.md#spn-029) | [p1Identity](../corpus/chapters/Spinoza.lean#L363) |
+| [SPN-032](texts/Spinoza.md#spn-032) | [SPN-031](texts/Spinoza.md#spn-031) | [p1Mediated](../corpus/chapters/Spinoza.lean#L389) |
+| [SPN-033](texts/Spinoza.md#spn-033) | [SPN-019](texts/Spinoza.md#spn-019) | [p1Origin](../corpus/chapters/Spinoza.lean#L400) |
+| [SPN-034](texts/Spinoza.md#spn-034) | [SPN-017](texts/Spinoza.md#spn-017) · [SPN-028](texts/Spinoza.md#spn-028) | [p1Produced](../corpus/chapters/Spinoza.lean#L415) |
+| [SPN-035](texts/Spinoza.md#spn-035) | [SPN-025](texts/Spinoza.md#spn-025) | [p1EssenceCause](../corpus/chapters/Spinoza.lean#L424) |
+| [SPN-036](texts/Spinoza.md#spn-036) | [SPN-010](texts/Spinoza.md#spn-010) · [SPN-017](texts/Spinoza.md#spn-017) · [SPN-019](texts/Spinoza.md#spn-019) | [p1Expression](../corpus/chapters/Spinoza.lean#L431) |
+| [SPN-037](texts/Spinoza.md#spn-037) | [SPN-025](texts/Spinoza.md#spn-025) | [p1Conditioned](../corpus/chapters/Spinoza.lean#L449) |
+| [SPN-038](texts/Spinoza.md#spn-038) | [SPN-037](texts/Spinoza.md#spn-037) | [p1NoRelease](../corpus/chapters/Spinoza.lean#L470) |
+| [SPN-040](texts/Spinoza.md#spn-040) | [SPN-039](texts/Spinoza.md#spn-039) | [p1Regress](../corpus/chapters/Spinoza.lean#L490) |
+| [SPN-041](texts/Spinoza.md#spn-041) | [SPN-040](texts/Spinoza.md#spn-040) | [p1Recurrence](../corpus/chapters/Spinoza.lean#L513) |
+| [SPN-042](texts/Spinoza.md#spn-042) | [SPN-028](texts/Spinoza.md#spn-028) · [SPN-037](texts/Spinoza.md#spn-037) | [p1Determinate](../corpus/chapters/Spinoza.lean#L518) |
+| [SPN-043](texts/Spinoza.md#spn-043) | [SPN-017](texts/Spinoza.md#spn-017) · [SPN-036](texts/Spinoza.md#spn-036) | [p1Intellect](../corpus/chapters/Spinoza.lean#L527) |
+| [SPN-044](texts/Spinoza.md#spn-044) | [SPN-001](texts/Spinoza.md#spn-001) · [SPN-020](texts/Spinoza.md#spn-020) · [SPN-025](texts/Spinoza.md#spn-025) | [p1NaturaNaturata](../corpus/chapters/Spinoza.lean#L540) |
+| [SPN-045](texts/Spinoza.md#spn-045) | [SPN-039](texts/Spinoza.md#spn-039) | [p1Will](../corpus/chapters/Spinoza.lean#L549) |
+| [SPN-046](texts/Spinoza.md#spn-046) | [SPN-018](texts/Spinoza.md#spn-018) | [p1SingleOrder](../corpus/chapters/Spinoza.lean#L567) |
+| [SPN-047](texts/Spinoza.md#spn-047) | [SPN-024](texts/Spinoza.md#spn-024) | [p1ManyOrders](../corpus/chapters/Spinoza.lean#L576) |
+| [SPN-048](texts/Spinoza.md#spn-048) | [SPN-014](texts/Spinoza.md#spn-014) · [SPN-025](texts/Spinoza.md#spn-025) | [p1PowerProfile](../corpus/chapters/Spinoza.lean#L584) |
+| [SPN-049](texts/Spinoza.md#spn-049) | [SPN-048](texts/Spinoza.md#spn-048) | [p1Power](../corpus/chapters/Spinoza.lean#L596) |
+| [SPN-050](texts/Spinoza.md#spn-050) | [SPN-017](texts/Spinoza.md#spn-017) · [SPN-025](texts/Spinoza.md#spn-025) · [SPN-036](texts/Spinoza.md#spn-036) | [p1Effect](../corpus/chapters/Spinoza.lean#L603) |
+| [SPN-053](texts/Spinoza.md#spn-053) | [SPN-036](texts/Spinoza.md#spn-036) | [p2Aspect](../corpus/chapters/Spinoza.lean#L641) |
+| [SPN-054](texts/Spinoza.md#spn-054) | [SPN-053](texts/Spinoza.md#spn-053) | [p2Attributes](../corpus/chapters/Spinoza.lean#L648) |
+| [SPN-058](texts/Spinoza.md#spn-058) | [SPN-009](texts/Spinoza.md#spn-009) | [p2Human](../corpus/chapters/Spinoza.lean#L682) |
+| [SPN-059](texts/Spinoza.md#spn-059) | [SPN-019](texts/Spinoza.md#spn-019) · [SPN-058](texts/Spinoza.md#spn-058) | [p2HumanMode](../corpus/chapters/Spinoza.lean#L686) |
+| [SPN-061](texts/Spinoza.md#spn-061) | [SPN-060](texts/Spinoza.md#spn-060) | [p2Body](../corpus/chapters/Spinoza.lean#L702) |
+| [SPN-067](texts/Spinoza.md#spn-067) | [SPN-066](texts/Spinoza.md#spn-066) | [p2ImageTest](../corpus/chapters/Spinoza.lean#L755) |
+| [SPN-069](texts/Spinoza.md#spn-069) | [SPN-065](texts/Spinoza.md#spn-065) | [p2Higher](../corpus/chapters/Spinoza.lean#L783) |
+| [SPN-070](texts/Spinoza.md#spn-070) | [SPN-065](texts/Spinoza.md#spn-065) | [p2Certainty](../corpus/chapters/Spinoza.lean#L789) |
+| [SPN-074](texts/Spinoza.md#spn-074) | [SPN-055](texts/Spinoza.md#spn-055) | [p3Distinct](../corpus/chapters/Spinoza.lean#L827) |
+| [SPN-076](texts/Spinoza.md#spn-076) | [SPN-068](texts/Spinoza.md#spn-068) · [SPN-073](texts/Spinoza.md#spn-073) | [p3CommonAction](../corpus/chapters/Spinoza.lean#L845) |
+| [SPN-078](texts/Spinoza.md#spn-078) | [SPN-077](texts/Spinoza.md#spn-077) | [p3Contrary](../corpus/chapters/Spinoza.lean#L865) |
+| [SPN-079](texts/Spinoza.md#spn-079) | [SPN-078](texts/Spinoza.md#spn-078) | [p3Conatus](../corpus/chapters/Spinoza.lean#L872) |
+| [SPN-081](texts/Spinoza.md#spn-081) | [SPN-079](texts/Spinoza.md#spn-079) | [p3Essence](../corpus/chapters/Spinoza.lean#L889) |
+| [SPN-082](texts/Spinoza.md#spn-082) | [SPN-077](texts/Spinoza.md#spn-077) | [p3Indefinite](../corpus/chapters/Spinoza.lean#L902) |
+| [SPN-083](texts/Spinoza.md#spn-083) | [SPN-077](texts/Spinoza.md#spn-077) · [SPN-082](texts/Spinoza.md#spn-082) | [p3FiniteLife](../corpus/chapters/Spinoza.lean#L911) |
+| [SPN-084](texts/Spinoza.md#spn-084) | [SPN-064](texts/Spinoza.md#spn-064) · [SPN-081](texts/Spinoza.md#spn-081) | [p3Awareness](../corpus/chapters/Spinoza.lean#L924) |
+| [SPN-086](texts/Spinoza.md#spn-086) | [SPN-063](texts/Spinoza.md#spn-063) | [p3Association](../corpus/chapters/Spinoza.lean#L965) |
+| [SPN-087](texts/Spinoza.md#spn-087) | [SPN-086](texts/Spinoza.md#spn-086) | [p3Accident](../corpus/chapters/Spinoza.lean#L972) |
+| [SPN-088](texts/Spinoza.md#spn-088) | [SPN-062](texts/Spinoza.md#spn-062) | [p3Imitation](../corpus/chapters/Spinoza.lean#L985) |
+| [SPN-089](texts/Spinoza.md#spn-089) | [SPN-070](texts/Spinoza.md#spn-070) | [p3ActiveJoy](../corpus/chapters/Spinoza.lean#L1000) |
+| [SPN-093](texts/Spinoza.md#spn-093) | [SPN-092](texts/Spinoza.md#spn-092) | [p4truth](../corpus/chapters/Spinoza.lean#L1049) |
+| [SPN-096](texts/Spinoza.md#spn-096) | [SPN-075](texts/Spinoza.md#spn-075) | [p4virtue](../corpus/chapters/Spinoza.lean#L1093) |
+| [SPN-097](texts/Spinoza.md#spn-097) | [SPN-096](texts/Spinoza.md#spn-096) | [p4reason](../corpus/chapters/Spinoza.lean#L1099) |
+| [SPN-098](texts/Spinoza.md#spn-098) | [SPN-020](texts/Spinoza.md#spn-020) | [p4highest](../corpus/chapters/Spinoza.lean#L1107) |
+| [SPN-099](texts/Spinoza.md#spn-099) | [SPN-098](texts/Spinoza.md#spn-098) | [p4shared](../corpus/chapters/Spinoza.lean#L1113) |
+| [SPN-101](texts/Spinoza.md#spn-101) | [SPN-097](texts/Spinoza.md#spn-097) | [p4others](../corpus/chapters/Spinoza.lean#L1129) |
+| [SPN-103](texts/Spinoza.md#spn-103) | [SPN-097](texts/Spinoza.md#spn-097) · [SPN-101](texts/Spinoza.md#spn-101) | [p4citizen](../corpus/chapters/Spinoza.lean#L1145) |
+| [SPN-105](texts/Spinoza.md#spn-105) | [SPN-075](texts/Spinoza.md#spn-075) | [p5clear](../corpus/chapters/Spinoza.lean#L1169) |
+| [SPN-106](texts/Spinoza.md#spn-106) | [SPN-105](texts/Spinoza.md#spn-105) | [p5aspects](../corpus/chapters/Spinoza.lean#L1179) |
+| [SPN-108](texts/Spinoza.md#spn-108) | [SPN-020](texts/Spinoza.md#spn-020) | [p5towards](../corpus/chapters/Spinoza.lean#L1194) |
+| [SPN-109](texts/Spinoza.md#spn-109) | [SPN-108](texts/Spinoza.md#spn-108) | [p5self](../corpus/chapters/Spinoza.lean#L1201) |
+| [SPN-113](texts/Spinoza.md#spn-113) | [SPN-111](texts/Spinoza.md#spn-111) · [SPN-112](texts/Spinoza.md#spn-112) | [p5duration](../corpus/chapters/Spinoza.lean#L1232) |
+| [SPN-114](texts/Spinoza.md#spn-114) | [SPN-098](texts/Spinoza.md#spn-098) | [p5third](../corpus/chapters/Spinoza.lean#L1262) |
+| [SPN-115](texts/Spinoza.md#spn-115) | [SPN-114](texts/Spinoza.md#spn-114) | [p5joy](../corpus/chapters/Spinoza.lean#L1266) |
+| [SPN-117](texts/Spinoza.md#spn-117) | [SPN-115](texts/Spinoza.md#spn-115) | [p5intellectual](../corpus/chapters/Spinoza.lean#L1284) |
+| [SPN-118](texts/Spinoza.md#spn-118) | [SPN-117](texts/Spinoza.md#spn-117) | [p5ever](../corpus/chapters/Spinoza.lean#L1293) |
+| [SPN-119](texts/Spinoza.md#spn-119) | [SPN-110](texts/Spinoza.md#spn-110) | [p5selfLove](../corpus/chapters/Spinoza.lean#L1303) |
+| [SPN-120](texts/Spinoza.md#spn-120) | [SPN-117](texts/Spinoza.md#spn-117) | [p5part](../corpus/chapters/Spinoza.lean#L1312) |
+| [SPN-123](texts/Spinoza.md#spn-123) | [SPN-101](texts/Spinoza.md#spn-101) | [p5priority](../corpus/chapters/Spinoza.lean#L1339) |
+| [SPN-124](texts/Spinoza.md#spn-124) | [SPN-096](texts/Spinoza.md#spn-096) · [SPN-117](texts/Spinoza.md#spn-117) | [p5blessed](../corpus/chapters/Spinoza.lean#L1350) |
+| [SPN-125](texts/Spinoza.md#spn-125) | [SPN-124](texts/Spinoza.md#spn-124) | [p5control](../corpus/chapters/Spinoza.lean#L1358) |
+| [SPN-128](texts/Spinoza.md#spn-128) | [SPN-125](texts/Spinoza.md#spn-125) · [SPN-127](texts/Spinoza.md#spn-127) | [p5measured](../corpus/chapters/Spinoza.lean#L1395) |
+| [SPN-131](texts/Spinoza.md#spn-131) | [SPN-130](texts/Spinoza.md#spn-130) | [p5exerciseGap](../corpus/chapters/Spinoza.lean#L1443) |
+| [SPN-133](texts/Spinoza.md#spn-133) | [SPN-126](texts/Spinoza.md#spn-126) | [p5priorityOfJoy](../corpus/chapters/Spinoza.lean#L1472) |
+| [SPN-134](texts/Spinoza.md#spn-134) | [SPN-126](texts/Spinoza.md#spn-126) | [p5actGap](../corpus/chapters/Spinoza.lean#L1482) |
 
 </details>
 
@@ -155,7 +155,7 @@ flowchart TD
 | The thinker in the act | [DSC-007](texts/Descartes.md#dsc-007) · [DSC-008](texts/Descartes.md#dsc-008) · [DSC-009](texts/Descartes.md#dsc-009) · [DSC-010](texts/Descartes.md#dsc-010) |
 | The wax and the judgment of perception | [DSC-011](texts/Descartes.md#dsc-011) · [DSC-012](texts/Descartes.md#dsc-012) · [DSC-013](texts/Descartes.md#dsc-013) |
 | The objective reality of an idea | [DSC-014](texts/Descartes.md#dsc-014) · [DSC-015](texts/Descartes.md#dsc-015) · [DSC-016](texts/Descartes.md#dsc-016) · [DSC-017](texts/Descartes.md#dsc-017) |
-| The proper use of assent | [DSC-018](texts/Descartes.md#dsc-018) · [DSC-019](texts/Descartes.md#dsc-019) · [DSC-020](texts/Descartes.md#dsc-020) · [DSC-021](texts/Descartes.md#dsc-021) · [DSC-022](texts/Descartes.md#dsc-022) |
+| Clarity, distinctness and the use of assent | [DSC-018](texts/Descartes.md#dsc-018) · [DSC-019](texts/Descartes.md#dsc-019) · [DSC-020](texts/Descartes.md#dsc-020) · [DSC-021](texts/Descartes.md#dsc-021) · [DSC-022](texts/Descartes.md#dsc-022) |
 | The existence attributed to a nature | [DSC-023](texts/Descartes.md#dsc-023) · [DSC-024](texts/Descartes.md#dsc-024) · [DSC-025](texts/Descartes.md#dsc-025) |
 | Attention and the memory of proof | [DSC-026](texts/Descartes.md#dsc-026) · [DSC-027](texts/Descartes.md#dsc-027) |
 | Distinction and the existence of bodies | [DSC-028](texts/Descartes.md#dsc-028) · [DSC-029](texts/Descartes.md#dsc-029) · [DSC-030](texts/Descartes.md#dsc-030) |
@@ -192,18 +192,18 @@ flowchart TD
 | [DSC-015](texts/Descartes.md#dsc-015) | [DSC-014](texts/Descartes.md#dsc-014) | [onePerfectSource](../corpus/chapters/Descartes.lean#L155) |
 | [DSC-017](texts/Descartes.md#dsc-017) | [DSC-015](texts/Descartes.md#dsc-015) | [nonDeception](../corpus/chapters/Descartes.lean#L179) |
 | [DSC-020](texts/Descartes.md#dsc-020) | [DSC-003](texts/Descartes.md#dsc-003) · [DSC-017](texts/Descartes.md#dsc-017) · [DSC-018](texts/Descartes.md#dsc-018) · [DSC-019](texts/Descartes.md#dsc-019) | [disciplinedAssent](../corpus/chapters/Descartes.lean#L218) |
-| [DSC-026](texts/Descartes.md#dsc-026) | [DSC-018](texts/Descartes.md#dsc-018) | [rememberedProof](../corpus/chapters/Descartes.lean#L268) |
-| [DSC-030](texts/Descartes.md#dsc-030) | [DSC-017](texts/Descartes.md#dsc-017) · [DSC-029](texts/Descartes.md#dsc-029) | [actualBodies](../corpus/chapters/Descartes.lean#L309) |
-| [DSC-032](texts/Descartes.md#dsc-032) | [DSC-005](texts/Descartes.md#dsc-005) | [misleadingPain](../corpus/chapters/Descartes.lean#L334) |
-| [DSC-033](texts/Descartes.md#dsc-033) | [DSC-005](texts/Descartes.md#dsc-005) | [widerEvidence](../corpus/chapters/Descartes.lean#L341) |
-| [DSC-036](texts/Descartes.md#dsc-036) | [DSC-035](texts/Descartes.md#dsc-035) | [interruptedFlight](../corpus/chapters/Descartes.lean#L369) |
-| [DSC-038](texts/Descartes.md#dsc-038) | [DSC-037](texts/Descartes.md#dsc-037) | [dividedAttention](../corpus/chapters/Descartes.lean#L414) |
-| [DSC-039](texts/Descartes.md#dsc-039) | [DSC-037](texts/Descartes.md#dsc-037) | [retentionThreshold](../corpus/chapters/Descartes.lean#L428) |
-| [DSC-040](texts/Descartes.md#dsc-040) | [DSC-017](texts/Descartes.md#dsc-017) · [DSC-037](texts/Descartes.md#dsc-037) | [groundedVeracity](../corpus/chapters/Descartes.lean#L443) |
-| [DSC-041](texts/Descartes.md#dsc-041) | [DSC-026](texts/Descartes.md#dsc-026) · [DSC-040](texts/Descartes.md#dsc-040) | [laterWarrant](../corpus/chapters/Descartes.lean#L452) |
-| [DSC-042](texts/Descartes.md#dsc-042) | [DSC-040](texts/Descartes.md#dsc-040) | [causalVariation](../corpus/chapters/Descartes.lean#L480) |
-| [DSC-043](texts/Descartes.md#dsc-043) | [DSC-039](texts/Descartes.md#dsc-039) · [DSC-040](texts/Descartes.md#dsc-040) · [DSC-042](texts/Descartes.md#dsc-042) | [alternativesAfterInterruption](../corpus/chapters/Descartes.lean#L508) |
-| [DSC-044](texts/Descartes.md#dsc-044) | [DSC-018](texts/Descartes.md#dsc-018) · [DSC-042](texts/Descartes.md#dsc-042) | [convictionWithoutWarrant](../corpus/chapters/Descartes.lean#L530) |
+| [DSC-026](texts/Descartes.md#dsc-026) | [DSC-018](texts/Descartes.md#dsc-018) | [rememberedProof](../corpus/chapters/Descartes.lean#L276) |
+| [DSC-030](texts/Descartes.md#dsc-030) | [DSC-017](texts/Descartes.md#dsc-017) · [DSC-029](texts/Descartes.md#dsc-029) | [actualBodies](../corpus/chapters/Descartes.lean#L317) |
+| [DSC-032](texts/Descartes.md#dsc-032) | [DSC-005](texts/Descartes.md#dsc-005) | [misleadingPain](../corpus/chapters/Descartes.lean#L342) |
+| [DSC-033](texts/Descartes.md#dsc-033) | [DSC-005](texts/Descartes.md#dsc-005) | [widerEvidence](../corpus/chapters/Descartes.lean#L349) |
+| [DSC-036](texts/Descartes.md#dsc-036) | [DSC-035](texts/Descartes.md#dsc-035) | [interruptedFlight](../corpus/chapters/Descartes.lean#L377) |
+| [DSC-038](texts/Descartes.md#dsc-038) | [DSC-037](texts/Descartes.md#dsc-037) | [dividedAttention](../corpus/chapters/Descartes.lean#L422) |
+| [DSC-039](texts/Descartes.md#dsc-039) | [DSC-037](texts/Descartes.md#dsc-037) | [retentionThreshold](../corpus/chapters/Descartes.lean#L436) |
+| [DSC-040](texts/Descartes.md#dsc-040) | [DSC-017](texts/Descartes.md#dsc-017) · [DSC-037](texts/Descartes.md#dsc-037) | [groundedVeracity](../corpus/chapters/Descartes.lean#L451) |
+| [DSC-041](texts/Descartes.md#dsc-041) | [DSC-026](texts/Descartes.md#dsc-026) · [DSC-040](texts/Descartes.md#dsc-040) | [laterWarrant](../corpus/chapters/Descartes.lean#L460) |
+| [DSC-042](texts/Descartes.md#dsc-042) | [DSC-040](texts/Descartes.md#dsc-040) | [causalVariation](../corpus/chapters/Descartes.lean#L488) |
+| [DSC-043](texts/Descartes.md#dsc-043) | [DSC-039](texts/Descartes.md#dsc-039) · [DSC-040](texts/Descartes.md#dsc-040) · [DSC-042](texts/Descartes.md#dsc-042) | [alternativesAfterInterruption](../corpus/chapters/Descartes.lean#L516) |
+| [DSC-044](texts/Descartes.md#dsc-044) | [DSC-018](texts/Descartes.md#dsc-018) · [DSC-042](texts/Descartes.md#dsc-042) | [convictionWithoutWarrant](../corpus/chapters/Descartes.lean#L538) |
 
 </details>
 
@@ -260,27 +260,27 @@ flowchart TD
 | [MRX-018](texts/Marx.md#mrx-018) | [MRX-016](texts/Marx.md#mrx-016) · [MRX-017](texts/Marx.md#mrx-017) | [gain_and_loss](../corpus/chapters/Marx.lean#L256) |
 | [MRX-020](texts/Marx.md#mrx-020) | [MRX-016](texts/Marx.md#mrx-016) · [MRX-019](texts/Marx.md#mrx-019) | [valorization](../corpus/chapters/Marx.lean#L282) |
 | [MRX-021](texts/Marx.md#mrx-021) | [MRX-018](texts/Marx.md#mrx-018) · [MRX-020](texts/Marx.md#mrx-020) | [yarn_case](../corpus/chapters/Marx.lean#L292) |
-| [MRX-023](texts/Marx.md#mrx-023) | [MRX-022](texts/Marx.md#mrx-022) | [share_below_rate](../corpus/chapters/Marx.lean#L308) |
-| [MRX-024](texts/Marx.md#mrx-024) | [MRX-020](texts/Marx.md#mrx-020) | [open_day](../corpus/chapters/Marx.lean#L317) |
-| [MRX-027](texts/Marx.md#mrx-027) | [MRX-026](texts/Marx.md#mrx-026) | [absolute_route](../corpus/chapters/Marx.lean#L345) |
-| [MRX-028](texts/Marx.md#mrx-028) | [MRX-026](texts/Marx.md#mrx-026) | [relative_route](../corpus/chapters/Marx.lean#L350) |
-| [MRX-029](texts/Marx.md#mrx-029) | [MRX-002](texts/Marx.md#mrx-002) · [MRX-028](texts/Marx.md#mrx-028) | [basket_channel](../corpus/chapters/Marx.lean#L357) |
-| [MRX-030](texts/Marx.md#mrx-030) | [MRX-020](texts/Marx.md#mrx-020) | [wage_appearance](../corpus/chapters/Marx.lean#L371) |
-| [MRX-031](texts/Marx.md#mrx-031) | [MRX-022](texts/Marx.md#mrx-022) · [MRX-027](texts/Marx.md#mrx-027) | [time_wage](../corpus/chapters/Marx.lean#L378) |
-| [MRX-032](texts/Marx.md#mrx-032) | [MRX-016](texts/Marx.md#mrx-016) · [MRX-019](texts/Marx.md#mrx-019) | [division_of_surplus](../corpus/chapters/Marx.lean#L391) |
-| [MRX-033](texts/Marx.md#mrx-033) | [MRX-032](texts/Marx.md#mrx-032) | [simple_reproduction](../corpus/chapters/Marx.lean#L399) |
-| [MRX-034](texts/Marx.md#mrx-034) | [MRX-020](texts/Marx.md#mrx-020) | [expanded_reproduction](../corpus/chapters/Marx.lean#L411) |
-| [MRX-035](texts/Marx.md#mrx-035) | [MRX-016](texts/Marx.md#mrx-016) | [unchanged_composition](../corpus/chapters/Marx.lean#L419) |
-| [MRX-036](texts/Marx.md#mrx-036) | [MRX-016](texts/Marx.md#mrx-016) | [changing_composition](../corpus/chapters/Marx.lean#L425) |
-| [MRX-039](texts/Marx.md#mrx-039) | [MRX-037](texts/Marx.md#mrx-037) · [MRX-038](texts/Marx.md#mrx-038) | [prior_expropriation](../corpus/chapters/Marx.lean#L459) |
-| [MRX-040](texts/Marx.md#mrx-040) | [MRX-037](texts/Marx.md#mrx-037) | [peel](../corpus/chapters/Marx.lean#L479) |
-| [MRX-043](texts/Marx.md#mrx-043) | [MRX-002](texts/Marx.md#mrx-002) | [doubled_output](../corpus/chapters/Marx.lean#L508) |
-| [MRX-044](texts/Marx.md#mrx-044) | [MRX-019](texts/Marx.md#mrx-019) | [extra_margin](../corpus/chapters/Marx.lean#L517) |
-| [MRX-045](texts/Marx.md#mrx-045) | [MRX-019](texts/Marx.md#mrx-019) | [exceptional_labour](../corpus/chapters/Marx.lean#L536) |
-| [MRX-046](texts/Marx.md#mrx-046) | [MRX-043](texts/Marx.md#mrx-043) · [MRX-044](texts/Marx.md#mrx-044) · [MRX-045](texts/Marx.md#mrx-045) | [ten_pence](../corpus/chapters/Marx.lean#L552) |
-| [MRX-047](texts/Marx.md#mrx-047) | [MRX-019](texts/Marx.md#mrx-019) · [MRX-022](texts/Marx.md#mrx-022) | [general_rate](../corpus/chapters/Marx.lean#L576) |
-| [MRX-048](texts/Marx.md#mrx-048) | [MRX-028](texts/Marx.md#mrx-028) · [MRX-047](texts/Marx.md#mrx-047) | [basket_weight](../corpus/chapters/Marx.lean#L599) |
-| [MRX-049](texts/Marx.md#mrx-049) | [MRX-046](texts/Marx.md#mrx-046) · [MRX-048](texts/Marx.md#mrx-048) | [same_innovation](../corpus/chapters/Marx.lean#L618) |
+| [MRX-023](texts/Marx.md#mrx-023) | [MRX-022](texts/Marx.md#mrx-022) | [share_below_rate](../corpus/chapters/Marx.lean#L309) |
+| [MRX-024](texts/Marx.md#mrx-024) | [MRX-020](texts/Marx.md#mrx-020) | [open_day](../corpus/chapters/Marx.lean#L318) |
+| [MRX-027](texts/Marx.md#mrx-027) | [MRX-026](texts/Marx.md#mrx-026) | [absolute_route](../corpus/chapters/Marx.lean#L351) |
+| [MRX-028](texts/Marx.md#mrx-028) | [MRX-026](texts/Marx.md#mrx-026) | [relative_route](../corpus/chapters/Marx.lean#L356) |
+| [MRX-029](texts/Marx.md#mrx-029) | [MRX-002](texts/Marx.md#mrx-002) · [MRX-028](texts/Marx.md#mrx-028) | [basket_channel](../corpus/chapters/Marx.lean#L363) |
+| [MRX-030](texts/Marx.md#mrx-030) | [MRX-020](texts/Marx.md#mrx-020) | [wage_appearance](../corpus/chapters/Marx.lean#L377) |
+| [MRX-031](texts/Marx.md#mrx-031) | [MRX-022](texts/Marx.md#mrx-022) · [MRX-027](texts/Marx.md#mrx-027) | [time_wage](../corpus/chapters/Marx.lean#L384) |
+| [MRX-032](texts/Marx.md#mrx-032) | [MRX-016](texts/Marx.md#mrx-016) · [MRX-019](texts/Marx.md#mrx-019) | [division_of_surplus](../corpus/chapters/Marx.lean#L397) |
+| [MRX-033](texts/Marx.md#mrx-033) | [MRX-032](texts/Marx.md#mrx-032) | [simple_reproduction](../corpus/chapters/Marx.lean#L405) |
+| [MRX-034](texts/Marx.md#mrx-034) | [MRX-020](texts/Marx.md#mrx-020) | [expanded_reproduction](../corpus/chapters/Marx.lean#L417) |
+| [MRX-035](texts/Marx.md#mrx-035) | [MRX-016](texts/Marx.md#mrx-016) | [unchanged_composition](../corpus/chapters/Marx.lean#L425) |
+| [MRX-036](texts/Marx.md#mrx-036) | [MRX-016](texts/Marx.md#mrx-016) | [changing_composition](../corpus/chapters/Marx.lean#L431) |
+| [MRX-039](texts/Marx.md#mrx-039) | [MRX-037](texts/Marx.md#mrx-037) · [MRX-038](texts/Marx.md#mrx-038) | [prior_expropriation](../corpus/chapters/Marx.lean#L465) |
+| [MRX-040](texts/Marx.md#mrx-040) | [MRX-037](texts/Marx.md#mrx-037) | [peel](../corpus/chapters/Marx.lean#L485) |
+| [MRX-043](texts/Marx.md#mrx-043) | [MRX-002](texts/Marx.md#mrx-002) | [doubled_output](../corpus/chapters/Marx.lean#L514) |
+| [MRX-044](texts/Marx.md#mrx-044) | [MRX-019](texts/Marx.md#mrx-019) | [extra_margin](../corpus/chapters/Marx.lean#L523) |
+| [MRX-045](texts/Marx.md#mrx-045) | [MRX-019](texts/Marx.md#mrx-019) | [exceptional_labour](../corpus/chapters/Marx.lean#L542) |
+| [MRX-046](texts/Marx.md#mrx-046) | [MRX-043](texts/Marx.md#mrx-043) · [MRX-044](texts/Marx.md#mrx-044) · [MRX-045](texts/Marx.md#mrx-045) | [ten_pence](../corpus/chapters/Marx.lean#L558) |
+| [MRX-047](texts/Marx.md#mrx-047) | [MRX-019](texts/Marx.md#mrx-019) · [MRX-022](texts/Marx.md#mrx-022) | [general_rate](../corpus/chapters/Marx.lean#L582) |
+| [MRX-048](texts/Marx.md#mrx-048) | [MRX-028](texts/Marx.md#mrx-028) · [MRX-047](texts/Marx.md#mrx-047) | [basket_weight](../corpus/chapters/Marx.lean#L605) |
+| [MRX-049](texts/Marx.md#mrx-049) | [MRX-046](texts/Marx.md#mrx-046) · [MRX-048](texts/Marx.md#mrx-048) | [same_innovation](../corpus/chapters/Marx.lean#L624) |
 
 </details>
 
@@ -335,17 +335,17 @@ flowchart TD
 | [ARI-027](texts/Aristotle.md#ari-027) | [ARI-026](texts/Aristotle.md#ari-026) | [exchange](../corpus/chapters/Aristotle.lean#L204) |
 | [ARI-028](texts/Aristotle.md#ari-028) | [ARI-026](texts/Aristotle.md#ari-026) | [oneWayOnly](../corpus/chapters/Aristotle.lean#L211) |
 | [ARI-029](texts/Aristotle.md#ari-029) | [ARI-027](texts/Aristotle.md#ari-027) | [oppositeReadings](../corpus/chapters/Aristotle.lean#L236) |
-| [ARI-030](texts/Aristotle.md#ari-030) | [ARI-027](texts/Aristotle.md#ari-027) | [priorityTest](../corpus/chapters/Aristotle.lean#L263) |
-| [ARI-034](texts/Aristotle.md#ari-034) | [ARI-032](texts/Aristotle.md#ari-032) · [ARI-033](texts/Aristotle.md#ari-033) | [eraseRoles](../corpus/chapters/Aristotle.lean#L319) |
-| [ARI-042](texts/Aristotle.md#ari-042) | [ARI-041](texts/Aristotle.md#ari-041) | [subordinateGood](../corpus/chapters/Aristotle.lean#L412) |
-| [ARI-043](texts/Aristotle.md#ari-043) | [ARI-010](texts/Aristotle.md#ari-010) | [removeQualifications](../corpus/chapters/Aristotle.lean#L426) |
-| [ARI-044](texts/Aristotle.md#ari-044) | [ARI-010](texts/Aristotle.md#ari-010) | [eachBySpecies](../corpus/chapters/Aristotle.lean#L441) |
-| [ARI-045](texts/Aristotle.md#ari-045) | [ARI-010](texts/Aristotle.md#ari-010) | [oneMiddleBySpecies](../corpus/chapters/Aristotle.lean#L451) |
-| [ARI-046](texts/Aristotle.md#ari-046) | [ARI-044](texts/Aristotle.md#ari-044) · [ARI-045](texts/Aristotle.md#ari-045) | [separateMiddles](../corpus/chapters/Aristotle.lean#L471) |
-| [ARI-047](texts/Aristotle.md#ari-047) | [ARI-010](texts/Aristotle.md#ari-010) · [ARI-045](texts/Aristotle.md#ari-045) | [commensurateMiddle](../corpus/chapters/Aristotle.lean#L502) |
-| [ARI-048](texts/Aristotle.md#ari-048) | [ARI-026](texts/Aristotle.md#ari-026) | [stableConclusion](../corpus/chapters/Aristotle.lean#L521) |
-| [ARI-049](texts/Aristotle.md#ari-049) | [ARI-026](texts/Aristotle.md#ari-026) | [contingentMiddle](../corpus/chapters/Aristotle.lean#L528) |
-| [ARI-050](texts/Aristotle.md#ari-050) | [ARI-030](texts/Aristotle.md#ari-030) · [ARI-048](texts/Aristotle.md#ari-048) | [stablePriority](../corpus/chapters/Aristotle.lean#L551) |
+| [ARI-030](texts/Aristotle.md#ari-030) | [ARI-027](texts/Aristotle.md#ari-027) | [priorityTest](../corpus/chapters/Aristotle.lean#L266) |
+| [ARI-034](texts/Aristotle.md#ari-034) | [ARI-032](texts/Aristotle.md#ari-032) · [ARI-033](texts/Aristotle.md#ari-033) | [eraseRoles](../corpus/chapters/Aristotle.lean#L322) |
+| [ARI-042](texts/Aristotle.md#ari-042) | [ARI-041](texts/Aristotle.md#ari-041) | [subordinateGood](../corpus/chapters/Aristotle.lean#L416) |
+| [ARI-043](texts/Aristotle.md#ari-043) | [ARI-010](texts/Aristotle.md#ari-010) | [removeQualifications](../corpus/chapters/Aristotle.lean#L430) |
+| [ARI-044](texts/Aristotle.md#ari-044) | [ARI-010](texts/Aristotle.md#ari-010) | [eachBySpecies](../corpus/chapters/Aristotle.lean#L445) |
+| [ARI-045](texts/Aristotle.md#ari-045) | [ARI-010](texts/Aristotle.md#ari-010) | [oneMiddleBySpecies](../corpus/chapters/Aristotle.lean#L455) |
+| [ARI-046](texts/Aristotle.md#ari-046) | [ARI-044](texts/Aristotle.md#ari-044) · [ARI-045](texts/Aristotle.md#ari-045) | [separateMiddles](../corpus/chapters/Aristotle.lean#L475) |
+| [ARI-047](texts/Aristotle.md#ari-047) | [ARI-010](texts/Aristotle.md#ari-010) · [ARI-045](texts/Aristotle.md#ari-045) | [commensurateMiddle](../corpus/chapters/Aristotle.lean#L506) |
+| [ARI-048](texts/Aristotle.md#ari-048) | [ARI-026](texts/Aristotle.md#ari-026) | [stableConclusion](../corpus/chapters/Aristotle.lean#L525) |
+| [ARI-049](texts/Aristotle.md#ari-049) | [ARI-026](texts/Aristotle.md#ari-026) | [contingentMiddle](../corpus/chapters/Aristotle.lean#L532) |
+| [ARI-050](texts/Aristotle.md#ari-050) | [ARI-030](texts/Aristotle.md#ari-030) · [ARI-048](texts/Aristotle.md#ari-048) | [stablePriority](../corpus/chapters/Aristotle.lean#L555) |
 
 </details>
 
@@ -409,13 +409,13 @@ flowchart TD
 
 | Result | Directly uses | Lean 4 |
 | --- | --- | --- |
-| [LBN-021](texts/Leibniz.md#lbn-021) | [LBN-019](texts/Leibniz.md#lbn-019) · [LBN-020](texts/Leibniz.md#lbn-020) | [createdSimple](../corpus/chapters/Leibniz.lean#L271) |
-| [LBN-022](texts/Leibniz.md#lbn-022) | [LBN-005](texts/Leibniz.md#lbn-005) | [localReasons](../corpus/chapters/Leibniz.lean#L282) |
-| [LBN-023](texts/Leibniz.md#lbn-023) | [LBN-014](texts/Leibniz.md#lbn-014) | [seriesAndNecessity](../corpus/chapters/Leibniz.lean#L296) |
-| [HUM-019](texts/Hume.md#hum-019) | [HUM-005](texts/Hume.md#hum-005) | [noCertainForecast](../corpus/chapters/Hume.lean#L193) |
-| [HUM-020](texts/Hume.md#hum-020) | [HUM-005](texts/Hume.md#hum-005) | [expectationWithoutSuccess](../corpus/chapters/Hume.lean#L206) |
-| [HUM-021](texts/Hume.md#hum-021) | [HUM-020](texts/Hume.md#hum-020) | [expectationAndEvent](../corpus/chapters/Hume.lean#L220) |
-| [HUM-023](texts/Hume.md#hum-023) | [HUM-022](texts/Hume.md#hum-022) | [sharedAssessment](../corpus/chapters/Hume.lean#L244) |
-| [HUS-020](texts/Husserl.md#hus-020) | [HUS-019](texts/Husserl.md#hus-019) | [shiftingProfiles](../corpus/chapters/Husserl.lean#L261) |
-| [HUS-022](texts/Husserl.md#hus-022) | [HUS-010](texts/Husserl.md#hus-010) · [HUS-011](texts/Husserl.md#hus-011) | [restrictedClaim](../corpus/chapters/Husserl.lean#L283) |
-| [HUS-023](texts/Husserl.md#hus-023) | [HUS-021](texts/Husserl.md#hus-021) · [HUS-010](texts/Husserl.md#hus-010) | [presentAndPossible](../corpus/chapters/Husserl.lean#L294) |
+| [LBN-021](texts/Leibniz.md#lbn-021) | [LBN-019](texts/Leibniz.md#lbn-019) · [LBN-020](texts/Leibniz.md#lbn-020) | [createdSimple](../corpus/chapters/Leibniz.lean#L274) |
+| [LBN-022](texts/Leibniz.md#lbn-022) | [LBN-005](texts/Leibniz.md#lbn-005) | [localReasons](../corpus/chapters/Leibniz.lean#L286) |
+| [LBN-023](texts/Leibniz.md#lbn-023) | [LBN-014](texts/Leibniz.md#lbn-014) | [seriesAndNecessity](../corpus/chapters/Leibniz.lean#L300) |
+| [HUM-019](texts/Hume.md#hum-019) | [HUM-005](texts/Hume.md#hum-005) | [noCertainForecast](../corpus/chapters/Hume.lean#L220) |
+| [HUM-020](texts/Hume.md#hum-020) | [HUM-005](texts/Hume.md#hum-005) | [expectationWithoutSuccess](../corpus/chapters/Hume.lean#L233) |
+| [HUM-021](texts/Hume.md#hum-021) | [HUM-020](texts/Hume.md#hum-020) | [expectationAndEvent](../corpus/chapters/Hume.lean#L247) |
+| [HUM-023](texts/Hume.md#hum-023) | [HUM-022](texts/Hume.md#hum-022) | [sharedAssessment](../corpus/chapters/Hume.lean#L271) |
+| [HUS-020](texts/Husserl.md#hus-020) | [HUS-019](texts/Husserl.md#hus-019) | [shiftingProfiles](../corpus/chapters/Husserl.lean#L259) |
+| [HUS-022](texts/Husserl.md#hus-022) | [HUS-010](texts/Husserl.md#hus-010) · [HUS-011](texts/Husserl.md#hus-011) | [restrictedClaim](../corpus/chapters/Husserl.lean#L285) |
+| [HUS-023](texts/Husserl.md#hus-023) | [HUS-021](texts/Husserl.md#hus-021) · [HUS-010](texts/Husserl.md#hus-010) | [presentAndPossible](../corpus/chapters/Husserl.lean#L296) |

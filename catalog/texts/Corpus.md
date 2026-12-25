@@ -35,6 +35,14 @@ s)) ⟶ (∀(r : R) (e : E) (s : S) . canEnter(r, e) ⟶ belongs(e, s) ⟶ canOw
 (∃(s : S) . ∀(r : R) . canOwn(s, r))
 ```
 
+**Back-translation**
+
+每个表象都能进入某个经验意识。所有经验意识都归于同一个主体。对任意表象、经验意识和主体，若该表象能进入这个意识，而这个意识归于该主体，则该主体能把该表象算作自己的。在这三个前提下，有一个主体能把每个表象都算作自己的。
+
+**Scope of the reconstruction**
+
+共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论。第三条规则本身更强。综合如何使共同归属成为可能，仍须回到 A115–117。
+
 [Lean 4 · commonApperception](../../corpus/PhilosophyLean/KantCritiques.lean#L3961)
 
 ```lean
@@ -60,6 +68,14 @@ Kant brings the apprehensions under rules that determine how appearances stand t
 Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order(1) ⟶
 ¬FormCriterion(order, λ(i : ℕ) . i = 0))
 ```
+
+**Back-translation**
+
+在给定的过去记录里，一个主体伴随所有项。任何把第 0 项和第 1 项标成一样的次序标记，都无法让人只凭标记认出哪一项是第 0 项。
+
+**Scope of the reconstruction**
+
+例子检验标记遗漏了什么。经验类比还要给出规定现象间时间关系的规则。
 
 [Lean 4 · unitedYetUndetermined](../../corpus/PhilosophyLean/KantCritiques.lean#L7314)
 
@@ -87,6 +103,14 @@ reached(start, edge, x)) ∧ (∀(x, y : X) . reached(start, edge, x) ⟶ edge(x
 reached(start, edge, y)) ∧ (∀(q : X → Prop) . (∀(x : X) . start(x) ⟶ q(x)) ⟶ (∀(x, y
 : X) . q(x) ⟶ edge(x, y) ⟶ q(y)) ⟶ (∀(x : X) . reached(start, edge, x) ⟶ q(x)))
 ```
+
+**Back-translation**
+
+从起点沿给定关系有限步能到的范围，包含所有起点，沿该关系再走一步仍在其中。任何满足这两点的范围都包含它。
+
+**Scope of the reconstruction**
+
+这里证明的是最小闭包。康德的公设还要求说明经验证据怎样同知觉相连。
 
 [Lean 4 · leastExtension](../../corpus/PhilosophyLean/KantCritiques.lean#L9582)
 
@@ -119,6 +143,14 @@ X) . path(p, y, x) ↔ (∃(n : ℕ) . Steps(edge, y, n, x))) ⟶ (∀(x : X) . 
 reached(perceived(p), edge, x))
 ```
 
+**Back-translation**
+
+若知觉所用的联系路径恰好等于沿给定关系走有限步，那么按该知觉判为现实的对象，恰好是从某个已知觉对象有限步可达的对象。
+
+**Scope of the reconstruction**
+
+零步包含直接知觉。铁屑例所依赖的经验法则由路径前提引入。
+
 [Lean 4 · meetActual](../../corpus/PhilosophyLean/KantCritiques.lean#L9597)
 
 ```lean
@@ -145,6 +177,14 @@ At A503/B531 Kant changes the scope of the negation. A body with no smell can de
 ∀(D, P : Prop) . ¬(D ∧ P) ∧ ¬(D ∧ ¬P) ↔ ¬D
 ```
 
+**Back-translation**
+
+把两种肯定描述分别写成“有气味且好闻”和“有气味且不好闻”。它们同时不成立，当且仅当没有气味。
+
+**Scope of the reconstruction**
+
+否定整个合取也容许无气味。式中第二种描述已用共同条件下的补项表示，不能直接读成对一切嗅觉经验的分类。
+
 [Lean 4 · neither](../../corpus/PhilosophyLean/KantCritiques.lean#L10550)
 
 ```lean
@@ -167,6 +207,14 @@ In applying the example to the world Kant asks what entitled us to treat the ser
 ∀(whole, infinite, finite, split : Prop) . (infinite ↔ whole ∧ split) ⟶ (finite ↔
 whole ∧ ¬split) ⟶ (¬infinite ∧ ¬finite ↔ ¬whole)
 ```
+
+**Back-translation**
+
+若无限等于整体已给定并满足某规定，有限等于整体已给定而不满足该规定，则两者都不成立恰好意味着整体未给定。
+
+**Scope of the reconstruction**
+
+两个等价式是解释前提。世界作为完成的整体能否给定，仍须回到二律背反的论证。
 
 [Lean 4 · magnitude](../../corpus/PhilosophyLean/KantCritiques.lean#L10571)
 
@@ -191,6 +239,14 @@ Kant calls freedom the ground of the being of the moral law at AA 5:4 n. The lat
 ¬Universal(valid(rule(c)))
 ```
 
+**Back-translation**
+
+假定立法根据若属于形式就不属于显象。若有显象足以立法，该规则便不可能对每个主体在每个情形中都有效。
+
+**Scope of the reconstruction**
+
+模型中的自由排除显象成为充分立法根据。自由的积极规定和行动的因果过程另须说明。
+
 [Lean 4 · ratioEssendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1641)
 
 ```lean
@@ -205,7 +261,7 @@ Kant calls freedom the ground of the being of the moral law at AA 5:4 n. The lat
 
 Kant · Critique of Practical Reason · [Preface, pp. 4–5 and note. See §6 n., pp. 52–54, and §7 n., p. 56.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
 
-The note at AA 5:4 gives the converse order for cognition. Under threat the witness judges himself capable of refusing because he recognises a duty. The two interpretations considered below compare theoretical evidence. The speaker’s own judgment is treated separately in threatenedWitness.
+At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. C09 constructs a particular pair. The witness’s own judgment is examined in threatenedWitness.
 
 [Further reading and proofs](../../corpus/READINGS.md#c08)
 
@@ -217,6 +273,14 @@ allowed(w) ⟶ RationalForm(c(w))) ⟶ (∃(w : W) . allowed(w) ∧
 Universal(valid(rule(c(w))))) ⟶ (∃(w : W) . allowed(w) ∧ ¬Free(c(w))) ⟶ (∃(w : W) .
 allowed(w) ∧ Free(c(w))) ∧ ¬Warrant(c, allowed) ∧ Warrant(c, WithLaw(c, allowed))
 ```
+
+**Back-translation**
+
+在允许的每种解释里，立法的形式根据都不属于显象。若其中一种满足普遍效力，又有一种缺少自由，则至少有一种具有自由。原范围不能保证自由，加入普遍效力限制后，剩余解释非空且全都具有自由。
+
+**Scope of the reconstruction**
+
+这里改变可接受解释的范围。证人在威胁下怎样认识自己的能力，见增补的证人例。
 
 [Lean 4 · ratioCognoscendi](../../corpus/PhilosophyLean/KantCritiques.lean#L1654)
 
@@ -248,6 +312,14 @@ antecedent(c(true), x) ↔ antecedent(c(false), x)) ∧ (∃(w : 𝔹) . Free(c(
 ¬Warrant(c, λ(x : 𝔹) . ⊤) ∧ Warrant(c, WithLaw(c, λ(x : 𝔹) . ⊤))
 ```
 
+**Back-translation**
+
+所构造的两种解释具有相同的自然先因。至少一种容许自由，两种合看不能保证自由。只保留满足普遍法则的解释以后，可以保证自由。
+
+**Scope of the reconstruction**
+
+两种解释来自特定构造，模型没有穷尽对同一行动的解释。
+
 [Lean 4 · sameHistory](../../corpus/PhilosophyLean/KantCritiques.lean#L1698)
 
 ```lean
@@ -277,6 +349,14 @@ The antinomy arises because a judgment of taste solicits agreement even though a
 determinate(g) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g) ∧ ¬determinate(g)) ∧
 ¬(∃(g : G) . grounds(g) ∧ determinate(g)))
 ```
+
+**Back-translation**
+
+给定共同的评判条件、一次纯粹鉴赏及无利害快感的说明。若要求普遍赞同需要某个根据，而任何确定的根据都会使本案由概念决定，则存在不确定的根据，且没有确定的根据。
+
+**Scope of the reconstruction**
+
+从纯粹性到应赞同已经用到快感说明。此处尚未断定该根据永远无法规定。
 
 [Lean 4 · antinomyOfTaste](../../corpus/PhilosophyLean/KantCritiques.lean#L1196)
 
@@ -312,6 +392,14 @@ grounds(g) ⟶ clarifies(g, w) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g
 ¬canSpecify(g)) ∧ ¬(∃(g : G) (w : W) . grounds(g) ∧ clarifies(g, w)))
 ```
 
+**Back-translation**
+
+沿用共同条件、纯粹性和快感说明。若普遍赞同要有根据、凡可规定者都可在某情形中得到澄清、澄清任何根据就会使本案由概念决定，则至少一个根据无法规定，且没有任何根据得到澄清。
+
+**Scope of the reconstruction**
+
+结论依赖两个关于澄清的前提。仅仅尚未说清楚，不足以推出原则上不可规定。
+
 [Lean 4 · indeterminable](../../corpus/PhilosophyLean/KantCritiques.lean#L9247)
 
 ```lean
@@ -345,6 +433,14 @@ Kant can dissolve the contradiction by allowing an indeterminate ground. His sug
 g))
 ```
 
+**Back-translation**
+
+有一种安排使两个场合各有根据、各自的根据都不可规定。同时有可规定的候选项，却没有一项在两个场合都充当根据。
+
+**Scope of the reconstruction**
+
+此例检验各有根据能否推出共享同一根据。它没有确定康德所指的超感性基底。
+
 [Lean 4 · resolutionWithoutIdentification](../../corpus/PhilosophyLean/KantCritiques.lean#L9273)
 
 ```lean
@@ -369,6 +465,14 @@ Each consciousness sees the other acting as it acts and does what it demands of 
 d(a, b) ⟶ d(b, a)) ⟶ (∀(a, b : A) . d(a, b) ⟶ Mutual(r, a, b))
 ```
 
+**Back-translation**
+
+任取一种只包含实际发生的承认行动且具有对称性的关系，它的每一对成员都在原来的行动关系中相互承认。
+
+**Scope of the reconstruction**
+
+对称性在候选关系上给定。双方怎样在自己的行动中理解对方，超出了这个包含关系。
+
 [Lean 4 · mutual_maximal](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L260)
 
 ```lean
@@ -392,6 +496,14 @@ At GW 9, 112–114 the positions come apart. What the lord requires from the oth
 ∀(A : 𝒰) (r : A → A → Prop) (a, b : A) . r(a, b) ⟶ ¬r(b, a) ⟶ ¬Mutual(r, a, b) ∧
 ¬Expresses(UnorderedView, λ(q : A × A) . r(π₁(q), π₂(q)))
 ```
+
+**Back-translation**
+
+若甲承认乙且乙不承认甲，则二人没有相互承认。只保留无序人对的记录也无法表达原来有方向的承认关系。
+
+**Scope of the reconstruction**
+
+丢失方向是改动记录造成的，主奴双方如何形成不平等关系还需原文的过程说明。
 
 [Lean 4 · one_sided](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L268)
 
@@ -420,6 +532,14 @@ Each risks life to demonstrate independence from it. Death removes the living co
 ⟶ (∀(a, b : A) . ¬alive(b) ⟶ ¬Mutual(r, a, b))
 ```
 
+**Back-translation**
+
+假定每个承认行动的发出者活着。乙若已经死亡，任何甲都不能在此时与乙相互承认。
+
+**Scope of the reconstruction**
+
+此时不能继续承认，仍容许过去发生过承认。把生命置于危险的理由不在断言中。
+
 [Lean 4 · death_breaks_recognition](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L275)
 
 ```lean
@@ -443,6 +563,14 @@ Hegel presents the syllogisms successively. What serves as middle changes from n
 ∀(A, B, C : 𝒰) (f : A → B) (g : B → C) (h : C → A) . ThreeInferences(f, g, h) ↔
 Returns(f, g, h) ∧ Onto(f) ∧ Onto(g)
 ```
+
+**Back-translation**
+
+在三个依次相接的映射里，从任一处出发都逐项回到起点，等价于从第一处出发能逐项返回且前两个映射各自覆盖其目标域。
+
+**Scope of the reconstruction**
+
+把三次推论看成同一组映射轮换，另加逐项复原，才有这个判准。
 
 [Lean 4 · circleCriterion](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1251)
 
@@ -469,6 +597,14 @@ In §15 each part is itself a whole, developing further and breaking its own lim
 ∃(f : 𝟙 → 𝔹) (g : 𝔹 → 𝟙) (h : 𝟙 → 𝟙) . Returns(f, g, h) ∧ ¬ThreeInferences(f, g, h)
 ```
 
+**Back-translation**
+
+有从单元素域到二元域再经两个单元素域返回的映射。从第一处出发能逐项返回，却不能从三处都这样返回。
+
+**Scope of the reconstruction**
+
+这是对一次返回的充分性所作的有限试验，原书各中项的作用要另读。
+
 [Lean 4 · oneReturnIsInsufficient](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1262)
 
 ```lean
@@ -492,6 +628,14 @@ The final syllogism makes the idea itself the middle. A test for preserving indi
 (Onto(f) ∧ (∀(x, y : A) . f(x) = f(y) ⟶ x = y)) ∧ (Onto(g) ∧ (∀(x, y : B) . g(x) =
 g(y) ⟶ x = y)) ∧ Onto(h) ∧ (∀(x, y : C) . h(x) = h(y) ⟶ x = y)
 ```
+
+**Back-translation**
+
+三个位置各自都能沿同一回路逐项返回时，每一步都覆盖目标域，而且不会合并两个不同的起点。
+
+**Scope of the reconstruction**
+
+双射是由逐项返回推出的。若同一规定可以有不同呈现，须重新考察返回的含义。
 
 [Lean 4 · allLegsFaithful](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1270)
 
@@ -520,6 +664,14 @@ In §245 providing more work would increase the quantity of goods in a society a
 < (output + extra) ∸ (demand + absorbed) ↔ absorbed < extra)
 ```
 
+**Back-translation**
+
+产量起初不低于需求时，剩余产品数量严格增加，当且仅当新增产量超过新增吸收量。
+
+**Scope of the reconstruction**
+
+减法最低取零。这一比较给出数量条件，增加就业的人同时也是消费者。
+
 [Lean 4 · excess_grows](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L5475)
 
 ```lean
@@ -544,6 +696,14 @@ Maintenance without work would deprive beneficiaries of the mediation of their s
 earned : ℕ) . Plan(gap, output, demand, absorbed, cap, gift, earned)) ↔ gap ∸
 absorbed ≤ cap)
 ```
+
+**Back-translation**
+
+产量起初不低于需求。存在不超过上限的供养和一份劳动收入，足以补足缺口且不增加剩余产品，当且仅当扣除新增吸收量后还剩的缺口不超过供养上限。
+
+**Scope of the reconstruction**
+
+模型设每单位劳动收入恰好增加一单位产品，尚未表示以自己的活动维生的独立感。
 
 [Lean 4 · relief_condition](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L5486)
 
@@ -573,6 +733,14 @@ Plan(gap, output, demand, 0, 0, gift, earned)) ∧ (∃(earned : ℕ) . Plan(gap
 demand, gap, 0, 0, earned))
 ```
 
+**Back-translation**
+
+在产量不低于需求且缺口为正时，若禁止直接供养且没有新增吸收，就无可行方案。新增吸收量恰等于缺口时，存在只靠劳动收入的方案。
+
+**Scope of the reconstruction**
+
+两组购买量是算例，更一般的需求变化见增补证明。
+
 [Lean 4 · work_alone](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L5499)
 
 ```lean
@@ -599,6 +767,14 @@ The demand for an immediate beginning excludes determinations that presuppose me
 ∀(F : 𝒰) (p : F → Prop) (a : Analysis(p)) . Unmediated(a) ⟶ EmptyContent(p)
 ```
 
+**Back-translation**
+
+在给定的规定分析下，若开端没有中介，就不存在属于其内容的规定。
+
+**Scope of the reconstruction**
+
+分析结构已经要求每种规定引入某种区分，并由区分索取中介。
+
 [Lean 4 · unmediatedBeginning](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L92)
 
 ```lean
@@ -623,6 +799,14 @@ The descriptions of pure being and pure nothing each withhold determinate conten
 EmptyContent(nothing) ⟶ SameContent(being, nothing) ∧ ¬Difference(nothing, being)
 ```
 
+**Back-translation**
+
+若纯有按给定分析没有中介，纯无又没有任何规定，则两者同具相同内容，且找不到一个纯无具备而纯有缺少的规定。
+
+**Scope of the reconstruction**
+
+无规定性作为输入出现。这里比较规定，未推出两个名称何以各已过渡到对方。
+
 [Lean 4 · fromOpeningToSameness](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L124)
 
 ```lean
@@ -638,7 +822,7 @@ EmptyContent(nothing) ⟶ SameContent(being, nothing) ∧ ¬Difference(nothing, 
 
 Hegel · Science of Logic · [GW 11, 44–45, sameness of content and transition](<https://hegel.idealismedition.com/text.html?work=gw-11>)
 
-At GW 11, 44–45 Hegel speaks of each having already passed into the other. He subsequently rejects taking the terms as independently subsisting. The two freely selected relations below measure how little our bare list of marks says about this movement. The later test concerns a rule required to respect those marks.
+At GW 11, 44–45 Hegel speaks of each having already passed into the other. He subsequently rejects taking the terms as independently subsisting. The two freely selected relations in C24 test how much follows from a bare list of marks. The proof supplies empty contents. The formula asks only for agreement. The additional example uses a nonempty content, and the later test in RevisitHegel examines a rule required to respect the marks.
 
 [Further reading and proofs](../../corpus/READINGS.md#c24)
 
@@ -648,6 +832,14 @@ At GW 11, 44–45 Hegel speaks of each having already passed into the other. He 
 ∃(v : Pole → 𝔹 → Prop) . SameContent(v(being), v(nothing)) ∧ (∃(r, s : Pole → Pole →
 Prop) . BothWays(r) ∧ ¬BothWays(s))
 ```
+
+**Back-translation**
+
+存在一种赋值，使有和无具有相同内容。另可找到两种关系，一种有两个方向的过渡，另一种不具备这两个方向。
+
+**Scope of the reconstruction**
+
+公式没有要求关系从内容产生，也没有要求每个内容都空。存在这样的赋值，尚不足以解释黑格尔说的消逝。
 
 [Lean 4 · transitionUnderdetermined](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L153)
 
@@ -675,6 +867,14 @@ zero(C)) ↔ test(i, one(C))) ⟶ ¬(∃(m : Marks(I)) . ∀(x : A) . satisfies(
 (∃(d : A) . Next(C, d, x)))
 ```
 
+**Back-translation**
+
+若每个给定标志对零与一的判定相同，就不能用这些标志构成一个条件，使它恰好识别有前驱的对象。
+
+**Scope of the reconstruction**
+
+这里只考察 Marks 允许的构成法，不能据此判定所有分析判断的界限。
+
 [Lean 4 · newBoundary](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L4322)
 
 ```lean
@@ -699,6 +899,14 @@ Frege names continuity as a case in which the determinations work together. This
 (∀(m : Marks(𝔹)) . satisfies(hits, π₁, m) ↔ satisfies(hits, π₂, m)) ∧ atPoint(near,
 disc, π₁, ⟨false, false⟩) ∧ ¬atPoint(near, disc, π₂, ⟨false, false⟩)
 ```
+
+**Back-translation**
+
+在这个二元坐标例里，每个由取值标志组成的测试对两个投影给出相同结果。第一个投影在指定点连续，第二个却不连续。
+
+**Scope of the reconstruction**
+
+邻域、点和测试族取自编者的例子。弗雷格用连续性说明定义怎样共同起作用。
 
 [Lean 4 · richerTest](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L11934)
 
@@ -730,6 +938,14 @@ Prop) → Prop) (f : X → Y) (g : Y → Z) (x : X) . atPoint(U, V, f, x) ⟶ at
 g, f(x)) ⟶ atPoint(U, W, λ(a : X) . g(f(a)), x)
 ```
 
+**Back-translation**
+
+若第一个函数在给定点连续，第二个函数在第一函数给出的像点连续，则它们的复合在原点连续。
+
+**Scope of the reconstruction**
+
+这里连续指逐个目标邻域找到合适的源邻域。邻域说法属于现代重建。
+
 [Lean 4 · composite](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L11918)
 
 ```lean
@@ -758,6 +974,14 @@ X) . (∀(s, t : X → Prop) . U(x, s) ⟶ (∀(a : X) . s(a) ⟶ t(a)) ⟶ U(x,
 (atPoint(U, V, f, x) ↔ (∀(t : Y → Prop) . V(f(x), t) ⟶ U(x, λ(a : X) . t(f(a)))))
 ```
 
+**Back-translation**
+
+若一个点的邻域向扩大后的集合封闭，则函数在该点连续，当且仅当像点的每个邻域取逆像后都是原点的邻域。
+
+**Scope of the reconstruction**
+
+从含有一个邻域到自身是邻域，需要明列的扩张条件。
+
 [Lean 4 · inverseImage](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L11948)
 
 ```lean
@@ -782,6 +1006,14 @@ The singleton family tests our abbreviation in case 28. It deliberately lacks up
 ∃(U : 𝔹 → (𝔹 → Prop) → Prop) . atPoint(U, disc, id, false) ∧ ¬(∀(t : 𝔹 → Prop) .
 disc(false, t) ⟶ U(false, λ(a : 𝔹) . t(id(a))))
 ```
+
+**Back-translation**
+
+能给二元域选一个邻域族，使恒等映射在指定点按上述逐个选取的定义连续，但某个目标邻域的逆像不属于这个族。
+
+**Scope of the reconstruction**
+
+此处有意放松源邻域的公理。反例检验的是省去前提后的写法。
 
 [Lean 4 · expansionLimit](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L11958)
 
@@ -808,6 +1040,14 @@ Russell chooses incompatibility as one possible primitive after describing truth
 incompatible(q, q)) ↔ p ∨ q) ∧ (incompatible(p, incompatible(q, q)) ↔ p ⟶ q) ∧
 (incompatible(incompatible(p, q), incompatible(p, q)) ↔ p ∧ q)
 ```
+
+**Back-translation**
+
+用“不同时为真”表示不相容。一个命题与自身不相容给出否定。两命题各自的否定互不相容给出析取。前件同后件的否定不相容给出蕴涵。两命题不相容这一判断的自否定给出合取。
+
+**Scope of the reconstruction**
+
+四个等价式使用经典命题逻辑，不能把其中的双重否定消去无条件移往其他逻辑。
 
 [Lean 4 · incompatibilityBasis](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1080)
 
@@ -839,6 +1079,14 @@ A written disjunction puts its arguments in an order. Russell needs an explicit 
 ∀(p, q, r : Prop) . implies(p ∨ q ∨ r, q ∨ p ∨ r)
 ```
 
+**Back-translation**
+
+对任意三个命题，从第一项或括号内的第二、第三项，能按书中的蕴涵定义得到第二项或括号内的第一、第三项。
+
+**Scope of the reconstruction**
+
+换位改变的是嵌套次序。它在罗素后续推导中安排下一次代入。
+
 [Lean 4 · fourth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12037)
 
 ```lean
@@ -860,6 +1108,14 @@ The fifth principle permits one disjunct to be held fixed while an implication c
 ```text
 ∀(p, q, r : Prop) . implies(implies(q, r), implies(p ∨ q, p ∨ r))
 ```
+
+**Back-translation**
+
+若第二项蕴涵第三项，那么在二者左边各添同一个析取项后，所得的前一析取式蕴涵后一析取式。整个条件也按书中的蕴涵定义表达。
+
+**Scope of the reconstruction**
+
+左边添入的命题在两处相同，不能随代入改变。
 
 [Lean 4 · fifth](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12043)
 
@@ -885,6 +1141,14 @@ Russell gives this proof to explain two uses of a principle of deduction. The in
 ∀(p, q, r : Prop) . implies(implies(p, q), implies(implies(q, r), implies(p, r)))
 ```
 
+**Back-translation**
+
+对任意三个命题，第一项蕴涵第二项这件事，蕴涵了“若第二项蕴涵第三项，则第一项蕴涵第三项”。内外各层都用书中定义的蕴涵。
+
+**Scope of the reconstruction**
+
+要说明罗素怎样得到这个嵌套命题，须检查推导次序和原则的两次应用。
+
 [Lean 4 · ordered_chain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L12048)
 
 ```lean
@@ -908,6 +1172,14 @@ Our shorter proof starts with the two implications available separately. Russell
 ```text
 ∀(p, q, r : Prop) . implies(p, q) ⟶ implies(q, r) ⟶ implies(p, r)
 ```
+
+**Back-translation**
+
+分别给出第一项蕴涵第二项、第二项蕴涵第三项的证明，可以推出第一项蕴涵第三项。
+
+**Scope of the reconstruction**
+
+两个前提通过 Lean 的函数箭头交给证明。这条短证和上一条的起点与任务有别。
 
 [Lean 4 · implicationChain](../../corpus/PhilosophyLean/FregeRussellBooks.lean#L1099)
 
@@ -933,6 +1205,14 @@ At 4.013–4.0141 the visible differences among signs prompt a question about th
 e(t) ⟶ m(s) = m(t))
 ```
 
+**Back-translation**
+
+从实际出现的记录能读出指定资料，当且仅当任意两个场合只要记录相同，资料也相同。
+
+**Scope of the reconstruction**
+
+能选择一个读法不保证它就是音乐家使用的投射规则。原段的读谱与写谱另见增补证明。
+
 [Lean 4 · usableRule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9598)
 
 ```lean
@@ -957,6 +1237,14 @@ music) ⟶ recoverable(score, music) ⟶ (recoverable(disc, score) ∧ recoverab
 disc) ↔ (∀(x, y : S) . music(x) = music(y) ⟶ (disc(x) = disc(y) ↔ score(x) =
 score(y))))
 ```
+
+**Back-translation**
+
+若刻纹和谱面各自足以读出乐曲，它们能相互恢复，当且仅当在演奏同一乐曲的任意两个场合，刻纹相同恰好等价于谱面相同。
+
+**Scope of the reconstruction**
+
+双向恢复要求保留选定的全部细节。原文说明记号之间如何依规则相通。
 
 [Lean 4 · discAndScore](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9612)
 
@@ -985,6 +1273,14 @@ The definite article in the German expression for deriving the score again leave
 (π₁ : 𝔹 × 𝔹 → 𝔹)) ∧ ¬recoverable(disc, id)
 ```
 
+**Back-translation**
+
+把谱面记作两个二值特征，刻纹只记录第一个。两种记录都能确定第一项，刻纹却不能确定整个有序对。
+
+**Scope of the reconstruction**
+
+第二项代表编者要保留的写法。按规则写出一份谱与识别原来那一份谱仍有距离。
+
 [Lean 4 · oneWorkTwoSpellings](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9621)
 
 ```lean
@@ -1008,6 +1304,14 @@ At 5.12 the truth grounds of the premise lie among those of its consequence. At 
 ```text
 ∀(A : 𝒰) (q, p : Formula(A)) . Consequence(q ∷ [], p) ↔ ContentPart(p, q)
 ```
+
+**Back-translation**
+
+以排除的赋值表示内容时，从单独的 q 能推出 p，当且仅当 p 的内容包含在 q 的内容中。
+
+**Scope of the reconstruction**
+
+注意内容的方向。换用使命题为真的赋值来写，集合包含关系也要换向。
 
 [Lean 4 · senseInclusion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L125)
 
@@ -1033,6 +1337,14 @@ The conjunction at 5.1241 illustrates how a single proposition can affirm both p
 Consequence(r ∷ [], p) ∧ Consequence(r ∷ [], q)) ↔ (∃(w : A → 𝔹) . Ground(p, w) ∧
 Ground(q, w)))
 ```
+
+**Back-translation**
+
+若 p 既能真又能假，则存在一个既能真又能假且同时推出 p、q 的命题，当且仅当有一个赋值同时使 p 和 q 成立。
+
+**Scope of the reconstruction**
+
+两极性只要求于 p 和构造出的共同断言。相容性由一个共同的真值见证表达。
 
 [Lean 4 · commonAssertion](../../corpus/PhilosophyLean/LanguageConstruction.lean#L1954)
 
@@ -1061,6 +1373,14 @@ Carnap asks how arithmetic can enter a domain both parties initially recognise t
 Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 ```
 
+**Back-translation**
+
+三条报告分别给出三个、两个和合计四个。满足这三条报告的数值存在，但不存在既满足它们又使总数等于前两数之和的取值。
+
+**Scope of the reconstruction**
+
+报告可进入讨论，还须说明两批苹果如何计数。加法条件是这项冲突的关键。
+
 [Lean 4 · apple_rule](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9156)
 
 ```lean
@@ -1083,6 +1403,14 @@ We vary the convention used to count the apples. Counting one apple in both stoc
 ∀(shared : ℕ) . shared ≤ 2 ⟶ (3 + 2 = 4 + shared ↔ shared = 1) ∧ ((3 + 2) ∸ shared =
 5 ↔ shared = 0)
 ```
+
+**Back-translation**
+
+若两批苹果重合数不超过二，则三加二等于四加重合数，恰在重合一个时成立。去重后共五个，恰在没有重合时成立。
+
+**Scope of the reconstruction**
+
+改变重合约定可以解释计数差异。这里没有改动加法本身。
 
 [Lean 4 · apples](../../corpus/PhilosophyLean/LanguageConstruction.lean#L10027)
 
@@ -1107,6 +1435,14 @@ Carnap proposes extending a shared starting field by both confirmation and contr
 seed(p) ⟶ C(p)) ⟶ (∀(P : A → Prop) (p : A) . R(P, p) ⟶ (∀(q : A) . P(q) ⟶ C(q)) ⟶
 C(p)) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ C(p))
 ```
+
+**Back-translation**
+
+一个范围若包含初始材料，又接纳每个由其中一组材料经给定规则引出的判断，它就包含依这些起点和规则形成的领域中的每一项。
+
+**Scope of the reconstruction**
+
+最小性只处理给定规则。什么联系算确认或反驳仍需解释。
 
 [Lean 4 · minimal](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9131)
 
@@ -1134,6 +1470,14 @@ At §181 faith in a report can occasion further inquiry. To assess it one has to
 InField(seed, R, p)
 ```
 
+**Back-translation**
+
+若一个判断能由初始材料整体按规则直接引出，它属于生成的领域。
+
+**Scope of the reconstruction**
+
+进入讨论范围并不保证判断为真，也不保证报告可靠。
+
 [Lean 4 · contact](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9149)
 
 ```lean
@@ -1157,6 +1501,14 @@ Carnap asks whether an inexpressible intuition can answer a scientific question.
 seed(p) ⟶ ¬I(p)) ⟶ (∀(P : A → Prop) (p : A) . R(P, p) ⟶ I(p) ⟶ (∃(q : A) . P(q) ∧
 I(q))) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ ¬I(p))
 ```
+
+**Back-translation**
+
+若起点里没有某类判断，且每次按规则引入这一类判断时都得先用到同类判断，那么生成的领域里始终没有这一类判断。
+
+**Scope of the reconstruction**
+
+若要把结论用于不可说的体验，必须另证这两项前提。
 
 [Lean 4 · island](../../corpus/PhilosophyLean/LanguageConstruction.lean#L9140)
 
@@ -1182,6 +1534,14 @@ MacFarlane keeps the flavour at the time of tasting fixed and allows the speaker
 ∀(C : 𝒰) (likes : C → Prop) (y, n : C) . likes(y) ⟶ ¬likes(n) ⟶ (∀(p : Claim(C)) .
 tracksAssertion(p, likes) ⟶ tracksRetraction(p, likes) ⟶ ¬fixedExtension(p))
 ```
+
+**Back-translation**
+
+有喜欢和不喜欢两种场合时，任何在当场符合断言条件并在后来不再喜欢时符合撤回条件的判断，都无法在固定使用场合后对所有评估保持同一真值。
+
+**Scope of the reconstruction**
+
+只固定某次使用。这里把撤回条件限于当初成立而重评时不再喜欢的场合。
 
 [Lean 4 · extension_obstruction](../../corpus/PhilosophyLean/Assessment.lean#L29)
 
@@ -1214,6 +1574,14 @@ likes)) ∧ tracksAssertion(assessed(likes), likes) ∧
 tracksRetraction(assessed(likes), likes) ∧ (∀(u : C) . assessed(likes, u, u) ⟶
 likes(u)) ∧ (∀(u, v, a : C) . ¬(assessed(likes, u, a) ∧ ¬assessed(likes, v, a)))
 ```
+
+**Back-translation**
+
+有喜欢和不喜欢的场合时，常值方案不能符合断言条件。随使用者口味的方案符合断言条件却不符合撤回条件。随评估者口味的方案满足两条件，当场成立可推出喜欢，同一评估下也不能一真一假。
+
+**Scope of the reconstruction**
+
+书中还讨论一般性、态度表达和分歧。这几项检验只及模型列出的条件。
 
 [Lean 4 · taste_comparison](../../corpus/PhilosophyLean/Assessment.lean#L39)
 
@@ -1248,6 +1616,14 @@ interpret(personal(likes), rest, q, u, u) ↔ interpret(assessed(likes), rest, q
 u)
 ```
 
+**Back-translation**
+
+对该片段的任意公式和任意其余原子解释，只要使用语境和评估语境相同，按使用者口味与按评估者口味得到的判断等价。
+
+**Scope of the reconstruction**
+
+结论限于规定的语法片段和重合的语境。对先前断言的重评需让两个位置分开。
+
 [Lean 4 · diagonal_fragment](../../corpus/PhilosophyLean/Assessment.lean#L66)
 
 ```lean
@@ -1275,6 +1651,14 @@ Brandom treats the relevant respects of functional similarity as a parameter of 
 actual, w), role, s, cat) ⟶ (distributed(virtualAt(B, actual, w), role, s, cat) ↔
 (∀(v : W) . B(w, v) ⟶ (∀(t : T) . actual(v, t) ⟶ role(t) = role(s) ⟶ cat(t))))
 ```
+
+**Back-translation**
+
+原可及范围中已有同职实例并且全都符合指定类别。扩大可及范围后，该分类仍成立，恰在扩大后各段历史里每个实际出现的同职实例都符合该类别时。
+
+**Scope of the reconstruction**
+
+存在见证由原范围带入。要检验何谓同职，先须说明与这次分类有关的用途。
 
 [Lean 4 · extend](../../corpus/PhilosophyLean/Brandom.lean#L3010)
 
@@ -1305,6 +1689,14 @@ W → W → Prop) . (∀(v : W) . A(w, v) ⟶ B(w, v)) ⟶ distributed(virtualAt
 w), role, s, cat)) ↔ (∀(t : T) . (∃(v : W) . actual(v, t)) ⟶ role(t) = role(s) ⟶
 cat(t)))
 ```
+
+**Back-translation**
+
+假定原分类已经成立。对可及范围作任何扩大都能维持它，恰在每一个曾在任一候选历史中出现的同职实例都符合所要求的类别时。
+
+**Scope of the reconstruction**
+
+量化的是模型允许的全部历史，不能由当前样本独自决定其范围。
 
 [Lean 4 · stable](../../corpus/PhilosophyLean/Brandom.lean#L3023)
 
@@ -1337,6 +1729,14 @@ distributed(virtualAt(A, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) .
 distributed(virtualAt(B, actual, none), id, true, λ(t : 𝔹) . t = true)
 ```
 
+**Back-translation**
+
+有一个当地没有表达式的场合。按粗略角色分类时，从较小的可及范围扩大后，原来成立的分类会失败。改用区分两个词型的角色后，扩大范围内的分类又成立。
+
+**Scope of the reconstruction**
+
+这是一个存在例。跨历史借用例词和在当地承诺它存在需要分开论证。
+
 [Lean 4 · widening](../../corpus/PhilosophyLean/Brandom.lean#L3036)
 
 ```lean
@@ -1368,6 +1768,14 @@ Velleman follows a player from a need to be intelligible to others to conduct su
 developed(e)) ↔ (∀(n : ℕ) . obs(n))
 ```
 
+**Back-translation**
+
+对任意观察时点集合，要让所有在观察点报告相同的历程都对性情是否从无到有给出相同答案，恰好需要观察每个时点。
+
+**Scope of the reconstruction**
+
+模型允许任意短暂变化。玩家当下自述是否表达真实感受，属于另一问题。
+
 [Lean 4 · allSamples](../../corpus/PhilosophyLean/RelativityBooks.lean#L6415)
 
 ```lean
@@ -1394,6 +1802,14 @@ On page 21 the first-person avowal bears on whose thoughts and feelings animate 
 ∃(d, e : ℕ → 𝔹) . persists(d) ∧ persists(e) ∧ sameReport(λ(n : ℕ) . 0 < n, d, e) ∧
 developed(d) ∧ ¬developed(e)
 ```
+
+**Back-translation**
+
+存在两条性情一旦出现便持续的历程。在零时刻以后的每次观察上两者报告都相同，却只有前一条发生了从无到有的变化。
+
+**Scope of the reconstruction**
+
+缺少初始资料就分不清后来养成和本来已有。持续性在这个构造中由两条历程同时满足。
 
 [Lean 4 · stableHistories](../../corpus/PhilosophyLean/RelativityBooks.lean#L6444)
 
@@ -1422,6 +1838,14 @@ The endpoint test adds a persistence assumption to our account of observation. I
 = true) ↔ d(0) = false ∧ d(n + 1) = true)
 ```
 
+**Back-translation**
+
+若性情一经出现便持续，从初始时刻缺少该性情到截止时刻以前或当时出现过它，等价于初始时刻没有而截止时刻有它。截止时刻取任意正整数。
+
+**Scope of the reconstruction**
+
+这里证明持续性足以支持端点比较。性情产生的原因仍待说明。
+
 [Lean 4 · withinInterval](../../corpus/PhilosophyLean/RelativityBooks.lean#L6453)
 
 ```lean
@@ -1446,6 +1870,14 @@ In §9.6 the same observations are available twice. The second step treats a fou
 ∀(d, m : ℕ) . 0 < m ⟶ suggests(m, d, d + m) ∧ suggests(m, max(d, d), d + m) ∧
 suggests(m, max(d + m, d), (d + m) + m) ∧ ¬suggests(m, max(d, d), (d + m) + m)
 ```
+
+**Back-translation**
+
+对任意正的单步余量，原观察可外推一步。重复原观察不改变这一步。把推得的范围连同原观察当作新依据才能在此规则下再走一步，原观察本身不能直接走两步。
+
+**Scope of the reconstruction**
+
+半径按自然数计，合并同心且无缺口的范围取较大者。这个处理保留了例子的推理次序。
 
 [Lean 4 · marginBreaksCut](../../corpus/PhilosophyLean/RelativityBooks.lean#L1191)
 
@@ -1474,6 +1906,14 @@ The fixed allowance is an idealisation of a short inductive step in a space of s
 ∀(m : ℕ) . CutFor(suggests(m)) ↔ m = 0
 ```
 
+**Back-translation**
+
+在固定的自然数余量模型中，任意一次中间推断都可从后续推论中消去，当且仅当余量为零。
+
+**Scope of the reconstruction**
+
+这条等价取决于固定余量及合并规则，不能据此断定所有归纳推理的性质。
+
 [Lean 4 · cutBoundary](../../corpus/PhilosophyLean/RelativityBooks.lean#L1208)
 
 ```lean
@@ -1498,6 +1938,14 @@ evidence(a) ⟶ suggests(m, a, b) ⟶ suggests(m, d, b)) ⟶ ¬(∀(a : ℕ) . k
 evidence(a)) ∧ ¬evidence(d + m) ∧ ¬suggests(m, d, (d + m) + m) ∧ suggests(m, d + m,
 (d + m) + m))
 ```
+
+**Back-translation**
+
+若单步余量为正，且已知道一步外推的结论，又规定任何证据支持的外推均能由原观察支持，则这一已知结论不属于证据。它本身能再支持一步，原观察却不能，所以并非所有已知项都属于证据。
+
+**Scope of the reconstruction**
+
+把刚推得的判断再用作根据与多年后忘掉最初根据的情形不同。后一种情形见增补证明。
 
 [Lean 4 · inferredNotBasic](../../corpus/PhilosophyLean/RelativityBooks.lean#L1672)
 

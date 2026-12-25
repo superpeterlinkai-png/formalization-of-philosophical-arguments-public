@@ -31,6 +31,14 @@ A idea of the invariant self · D originating impression · C unchanged presence
 D(i) ⟶ ∀ t, C(i,t)) ⟶ (∀ i, ∃ t, ¬ C(i,t)) ⟶ ¬ A
 ```
 
+**Back-translation**
+
+Suppose an idea of an invariant self would come from some impression and every such source would be present unchanged at every time. If each impression fails that test at some time, there can be no such idea.
+
+**Scope of the reconstruction**
+
+The times at which impressions fail can differ. The argument leaves Hume’s subsequent account of the attribution of identity to a sequence of perceptions open.
+
 [Lean 4 · noInvariantSource](../../corpus/chapters/Hume.lean#L8)
 
 ```lean
@@ -61,6 +69,14 @@ U unreasonable passion · S accompanying judgment · F false supposition · M in
 S(j) ⟶ ¬ F(j) ∧ ¬ M(j)) ⟶ ¬ U
 ```
 
+**Back-translation**
+
+Suppose that calling the passion unreasonable requires some accompanying judgment to involve a false supposition or a mistake about means. If each accompanying judgment avoids both mistakes, that charge fails.
+
+**Scope of the reconstruction**
+
+The restriction on grounds for criticism is a premise. The theorem offers no positive rational endorsement of a passion.
+
 [Lean 4 · passionAndJudgment](../../corpus/chapters/Hume.lean#L18)
 
 ```lean
@@ -81,22 +97,30 @@ Hume notices a change in the propositions of moral arguments and asks the writer
 
 *Conditional reconstruction of an argument in numbered lines*
 
-O marked line · uses(i,j) line i cites line j · n conclusion · Cited(uses,n,i) i is n or reached by following citations from n
+O occurrence of ought or ought not · uses(i,j) line i cites j · n conclusion · Cited(uses,n,i) i is n or reachable by following citations back from n
 
 **Formal logic**
 
 ```text
-∀ (O : ℕ → Prop) (uses : ℕ → ℕ → Prop) (n : ℕ), O(n) ⟶ (∀ i j, uses(i,j) ⟶ j < i) ⟶
-(∀ i, O(i) ⟶ ∃ j, uses(i,j)) ⟶ ∃ i, Cited(uses,n,i) ∧ O(i) ∧ (∃ j, uses(i,j)) ∧ ∀ j,
-uses(i,j) ⟶ ¬ O(j)
+∀ (O : ℕ → Prop) (uses : ℕ → ℕ → Prop) (n : ℕ), O(n) ⟶ (∀ i j, Cited(uses,n,i) ⟶
+uses(i,j) ⟶ j < i) ⟶ (∀ i, Cited(uses,n,i) ⟶ O(i) ⟶ ∃ j, uses(i,j)) ⟶ ∃ i,
+Cited(uses,n,i) ∧ O(i) ∧ (∃ j, uses(i,j)) ∧ ∀ j, uses(i,j) ⟶ ¬ O(j)
 ```
+
+**Back-translation**
+
+Start at a line containing an ought. Within its ancestry, including that line, let each citation go to a lower line number and each ought line cite at least one line. Somewhere in this ancestry an ought line cites one or more lines, none of which contains an ought.
+
+**Scope of the reconstruction**
+
+The argument locates at least one step in need of explanation. It neither singles out the first such line in the whole work nor determines whether the inference is defensible. A normative premise quoted elsewhere is irrelevant.
 
 [Lean 4 · traceOught](../../corpus/chapters/Hume.lean#L32)
 
 ```lean
 theorem traceOught (O : Nat → Prop) (uses : Nat → Nat → Prop) (n : Nat)
-    (last : O n) (order : ∀ i j, uses i j → j < i)
-    (noInitialOught : ∀ i, O i → ∃ j, uses i j) :
+    (last : O n) (order : ∀ i j, Cited uses n i → uses i j → j < i)
+    (noInitialOught : ∀ i, Cited uses n i → O i → ∃ j, uses i j) :
     ∃ i, Cited uses n i ∧ O i ∧ (∃ j, uses i j) ∧ ∀ j, uses i j → ¬ O j
 ```
 
@@ -106,28 +130,37 @@ theorem traceOught (O : Nat → Prop) (uses : Nat → Nat → Prop) (n : Nat)
 
 David Hume · An Enquiry Concerning Human Understanding · [II, Selby-Bigge §16 (EHU 2.8)](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=one%20particular%20shade%20of%20blue>)
 
-The gap in an ordered series of blues lets a viewer imagine a shade never seen. Hume allows the exception and keeps his general maxim for ordinary use. The unseen idea defeats the unrestricted claim. Proving uniqueness would require the further premise about every other idea named rest.
+Hume arranges the other blues in descending order. Can someone with long experience of colour supply the idea of the missing shade by imagination? Hume expects assent and judges the case too singular to alter his general maxim.
 
 > one particular shade of blue
 
 *Conditional inference*
 
-I available idea · S prior sensation · a missing shade
+X shades under consideration · I this observer can form the corresponding simple idea · S this observer has previously seen the shade · a missing shade
 
 **Formal logic**
 
 ```text
-∀ (X : 𝒰) (I S : X → Prop) (a : X), I(a) ⟶ ¬ S(a) ⟶ (∀ x, x ≠ a ⟶ I(x) ⟶ S(x)) ⟶ ¬
-(∀ x, I(x) ⟶ S(x)) ∧ (∀ x y, (I(x) ∧ ¬ S(x)) ⟶ (I(y) ∧ ¬ S(y)) ⟶ x = y)
+∀ (X : 𝒰) (I S : X → Prop) (a : X), I(a) ⟶ ¬ S(a) ⟶ ¬ (∀ x, I(x) ⟶ S(x)) ∧ ((∀ x, x
+≠ a ⟶ I(x) ⟶ S(x)) ⟶ ∀ x y, (I(x) ∧ ¬ S(x)) ⟶ (I(y) ∧ ¬ S(y)) ⟶ x = y)
 ```
 
-[Lean 4 · oneMissingShade](../../corpus/chapters/Hume.lean#L45)
+**Back-translation**
+
+If this observer can form the simple idea of a shade never seen, the claim that every such idea requires prior sight of its shade fails. If every other shade the observer can imagine has previously been seen, any two counterexamples coincide.
+
+**Scope of the reconstruction**
+
+Only the second conclusion takes the additional premise about other shades. The model grants the imaginative achievement Hume asks the reader to consider and leaves its psychological mechanism open.
+
+[Lean 4 · oneMissingShade](../../corpus/chapters/Hume.lean#L52)
 
 ```lean
 theorem oneMissingShade {X : Type} (I S : X → Prop) (a : X)
-    (made : I a) (unseen : ¬ S a) (rest : ∀ x, x ≠ a → I x → S x) :
+    (made : I a) (unseen : ¬ S a) :
     ¬ (∀ x, I x → S x) ∧
-    (∀ x y, (I x ∧ ¬ S x) → (I y ∧ ¬ S y) → x = y)
+    ((∀ x, x ≠ a → I x → S x) →
+      ∀ x y, (I x ∧ ¬ S x) → (I y ∧ ¬ S y) → x = y)
 ```
 
 ## HUM-005
@@ -151,7 +184,15 @@ f, g histories of nourishment · n first unobserved trial
 g(n) = false
 ```
 
-[Lean 4 · finitePast](../../corpus/chapters/Hume.lean#L56)
+**Back-translation**
+
+For any number of observations, one can give two histories in which every observed loaf nourishes. The next loaf nourishes in one history and fails to do so in the other.
+
+**Scope of the reconstruction**
+
+Allowing arbitrary sequences suspends any uniformity constraint. Neither continuation receives a probability.
+
+[Lean 4 · finitePast](../../corpus/chapters/Hume.lean#L64)
 
 ```lean
 theorem finitePast (n : Nat) :
@@ -165,26 +206,37 @@ theorem finitePast (n : Nat) :
 
 David Hume · An Enquiry Concerning Human Understanding · [VII, Part II, Selby-Bigge §60 (EHU 7.29)](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=by%20a%20customary%20transition>)
 
-Hume gives two descriptions of a cause after noting our lack of access to the tie between events. One considers succession across similar instances, the other the passage of thought on seeing the cause. The models vary the two regularities independently while retaining the actual succession. Whether experience couples them is a further question.
+Hume describes what experience makes available when the tie between cause and effect escapes us. Each definition starts with one object followed by another. One then ranges over similar instances and the other over presentations of the cause to a mind.
 
 > by a customary transition
 
-*Countermodel with independently variable thought and succession*
+*Unfolding two definitions under a shared observation*
 
-F effect follows · T thought passes to effect · false observed instance · regular, customary defined in the Lean text
+a observed cause · similar instances like a · follows occurrence of a corresponding effect · T occasions · appears presentation of the cause · passes customary transition to the thought of the effect
 
 **Formal logic**
 
 ```text
-(∃ F T, regular(F) ∧ ¬ customary(F,T)) ∧ (∃ F T, customary(F,T) ∧ ¬ regular(F))
+∀ (X T : 𝒰) (a : X) (similar follows : X → Prop) (appears passes : T → Prop),
+follows(a) ⟶ (regular(a,similar,follows) ∧ customary(a,follows,appears,passes) ↔ (∀
+x, similar(x) ⟶ follows(x)) ∧ (∀ t, appears(t) ⟶ passes(t)))
 ```
 
-[Lean 4 · twoDefinitions](../../corpus/chapters/Hume.lean#L68)
+**Back-translation**
+
+Assume a particular object is followed by its effect. Both definitions hold together exactly when every similar instance has a corresponding successor and every presentation of the cause occasions the customary thought of the effect.
+
+**Scope of the reconstruction**
+
+The two universal clauses range over different things. The proof unfolds the definitions. It leaves open how repetition establishes a custom and how the counterfactual formulation bears on succession.
+
+[Lean 4 · twoDefinitions](../../corpus/chapters/Hume.lean#L82)
 
 ```lean
-theorem twoDefinitions :
-    (∃ F T, regular F ∧ ¬ customary F T) ∧
-    (∃ F T, customary F T ∧ ¬ regular F)
+theorem twoDefinitions {X T : Type} (a : X) (similar follows : X → Prop)
+    (appears passes : T → Prop) (actual : follows a) :
+    (regular a similar follows ∧ customary a follows appears passes) ↔
+      (∀ x, similar x → follows x) ∧ (∀ t, appears t → passes t)
 ```
 
 ## HUM-007
@@ -207,7 +259,15 @@ f anomaly of false testimony · m anomaly of the miracle · natural subtraction 
 ∀ f m : ℕ, (0 < f - m ↔ m < f) ∧ (m ≤ f ⟶ f - m + m = f)
 ```
 
-[Lean 4 · residualForce](../../corpus/chapters/Hume.lean#L77)
+**Back-translation**
+
+Let f measure the anomaly of false testimony and m the anomaly of the miracle on a whole-number scale. Subtract m from f, stopping at zero. The remainder is positive exactly when f exceeds m. If f is at least m, adding m back to the remainder gives f.
+
+**Scope of the reconstruction**
+
+The scale and its arithmetic are imposed on one side of the contest. Hume’s assessment of actual witnesses would also require evidence of reliability.
+
+[Lean 4 · residualForce](../../corpus/chapters/Hume.lean#L89)
 
 ```lean
 theorem residualForce (f m : Nat) :
@@ -235,7 +295,15 @@ A extreme abundance · N extreme necessity · U public utility · O obligation o
 ⟶ ∀ w, O(w) ⟶ ¬ A(w) ∧ ¬ N(w)
 ```
 
-[Lean 4 · conditionsOfJustice](../../corpus/chapters/Hume.lean#L82)
+**Back-translation**
+
+Assume that at every extreme of abundance or necessity the rules of justice lose public utility and that whenever this utility disappears their obligation lapses. In any situation retaining the obligation neither extreme obtains.
+
+**Scope of the reconstruction**
+
+This covers two of Hume’s variations. The intermediate conditions alone do not establish an obligation.
+
+[Lean 4 · conditionsOfJustice](../../corpus/chapters/Hume.lean#L94)
 
 ```lean
 theorem conditionsOfJustice {W : Type} (A N U O : W → Prop)
@@ -250,28 +318,37 @@ theorem conditionsOfJustice {W : Type} (A N U O : W → Prop)
 
 David Hume · An Enquiry Concerning the Principles of Morals · [Appendix I, argument V (EPM App. 1.18–20)](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=the%20ultimate%20ends%20of%20human%20actions>)
 
-Exercise may be sought for health, health to avoid pain or to pursue a calling. Hume follows these answers until the desire for an end supplies the stopping point. A decreasing natural number imposes termination on each chain considered here. The proof therefore tests the consequence of his rejection of an endless regress.
+Hume asks the same person why he exercises, wants health and avoids pain. Other answers are possible. The proof follows an actual sequence of ends served by earlier choices and allows it to stop as soon as something is wanted for its own sake.
 
 > the ultimate ends of human actions
 
 *Reconstruction*
 
-D desired ends · I intrinsic ends · r descending rank
+D desired · I sought for its own sake · forSake(x,y) x pursued for y · Pursuit chain of zero or more such links · r rank · a starting aim
 
 **Formal logic**
 
 ```text
-∀ (X : 𝒰) (D I : X → Prop) (r : X → ℕ), (∃ x, D(x)) ⟶ (∀ x, D(x) ⟶ I(x) ∨ ∃ y, D(y)
-∧ r(y) < r(x)) ⟶ ∃ x, D(x) ∧ I(x)
+∀ (X : 𝒰) (D I : X → Prop) (forSake : X → X → Prop) (r : X → ℕ) (a : X), D(a) ⟶ (∀
+x, D(x) ⟶ I(x) ∨ ∃ y, forSake(x,y) ∧ D(y) ∧ r(y) < r(x)) ⟶ ∃ z, Pursuit(forSake,a,z)
+∧ D(z) ∧ I(z)
 ```
 
-[Lean 4 · chainOfEnds](../../corpus/chapters/Hume.lean#L91)
+**Back-translation**
+
+Begin with any desired aim. Suppose each desired aim is valued for itself or pursued for some further desired end of smaller natural-number rank. A finite sequence of such pursuits, possibly empty, leads from the starting aim to an end desired for itself.
+
+**Scope of the reconstruction**
+
+Rank guarantees at least one terminating path. It leaves undecided whether all paths terminate and why sentiment gives the final end its appeal.
+
+[Lean 4 · chainOfEnds](../../corpus/chapters/Hume.lean#L107)
 
 ```lean
-theorem chainOfEnds {X : Type} (D I : X → Prop) (r : X → Nat)
-    (start : ∃ x, D x)
-    (step : ∀ x, D x → I x ∨ ∃ y, D y ∧ r y < r x) :
-    ∃ x, D x ∧ I x
+theorem chainOfEnds {X : Type} (D I : X → Prop) (forSake : X → X → Prop)
+    (r : X → Nat) (a : X) (start : D a)
+    (step : ∀ x, D x → I x ∨ ∃ y, forSake x y ∧ D y ∧ r y < r x) :
+    ∃ z, Pursuit forSake a z ∧ D z ∧ I z
 ```
 
 ## HUM-010
@@ -295,7 +372,15 @@ X, Y sets of stones · S structural support
 _ ↦ True)) ∧ ∀ b, ¬ S((λ i ↦ i = b))
 ```
 
-[Lean 4 · vault](../../corpus/chapters/Hume.lean#L106)
+**Back-translation**
+
+There is a rule for support on subsets of two stones such that adding stones preserves support, both together support the structure and each stone on its own fails to do so.
+
+**Scope of the reconstruction**
+
+This miniature vault illustrates a possible pattern of joint benefit. Neither a threshold for actual justice nor a law of masonry follows.
+
+[Lean 4 · vault](../../corpus/chapters/Hume.lean#L122)
 
 ```lean
 theorem vault :
@@ -324,7 +409,15 @@ H observed houses · B unrestricted predicate · u universe
 ∀ (X : 𝒰) (H : X → Prop) (u : X), (∀ B : X → Prop, (∀ x, H(x) ⟶ B(x)) ⟶ B(u)) ↔ H(u)
 ```
 
-[Lean 4 · limitsOfTransfer](../../corpus/chapters/Hume.lean#L115)
+**Back-translation**
+
+For any class of observed houses, every predicate true of all its members holds of the universe exactly when the universe belongs to that class.
+
+**Scope of the reconstruction**
+
+The reverse test permits membership in the class itself as a predicate. Philo’s discussion of a weaker inference by resemblance cannot be settled by this test.
+
+[Lean 4 · limitsOfTransfer](../../corpus/chapters/Hume.lean#L131)
 
 ```lean
 theorem limitsOfTransfer {X : Type} (H : X → Prop) (u : X) :
@@ -351,7 +444,15 @@ P, Q assignments of agents to tasks · covered task coverage · sole unique assi
 (∃ P, covered(P) ∧ sole(P)) ∧ (∃ Q, covered(Q) ∧ ¬ sole(Q))
 ```
 
-[Lean 4 · onePlan](../../corpus/chapters/Hume.lean#L123)
+**Back-translation**
+
+With two candidate agents and two tasks there is a fully covered assignment in which precisely the same single agent handles every task. There is also a fully covered assignment lacking that property.
+
+**Scope of the reconstruction**
+
+In the second witness the agents divide the work. Coverage alone supplies no account of coordination or the relative likelihood of multiple designers.
+
+[Lean 4 · onePlan](../../corpus/chapters/Hume.lean#L139)
 
 ```lean
 theorem onePlan :
@@ -378,7 +479,15 @@ A ability to prevent this evil · W willingness to prevent it · E its occurrenc
 ∀ (A W E : Prop), E ⟶ (A ⟶ W ⟶ ¬ E) ⟶ (W ⟶ ¬ A) ∧ (A ⟶ ¬ W) ∧ ¬ (A ∧ W)
 ```
 
-[Lean 4 · evilAndPrevention](../../corpus/chapters/Hume.lean#L133)
+**Back-translation**
+
+Suppose this evil occurs and joint ability and willingness to prevent it would ensure its absence. Willingness then excludes ability, ability excludes willingness, and the conjunction is impossible.
+
+**Scope of the reconstruction**
+
+Both conditions may be absent. The result concerns this evil and adds no judgment about malevolence.
+
+[Lean 4 · evilAndPrevention](../../corpus/chapters/Hume.lean#L149)
 
 ```lean
 theorem evilAndPrevention (A W E : Prop)
@@ -398,21 +507,30 @@ The ruler may command subjects against their inclination and still rely on the o
 
 *Countermodel*
 
-G governed member · C holder of coercive force · O opinion supporting rule
+G governed by the ruler · O supports the ruler by opinion · C(y,x) y enforces the ruler’s command upon x
 
 **Formal logic**
 
 ```text
-∃ G C O : 𝔹 → Prop, (∃ x, G(x)) ∧ (∀ x, G(x) ⟶ ∃ y, C(y) ∧ O(y)) ∧ ¬ (∀ x, G(x) ⟶
-O(x))
+∃ G O : 𝔹 → Prop, ∃ C : 𝔹 → 𝔹 → Prop, (∃ x, G(x) ∧ ¬ O(x) ∧ ∃ y, C(y,x)) ∧ ∀ y x,
+C(y,x) ⟶ G(y) ∧ O(y) ∧ y ≠ x
 ```
 
-[Lean 4 · opinionAndForce](../../corpus/chapters/Hume.lean#L140)
+**Back-translation**
+
+In a two-person example a governed dissenter is compelled by someone. Everyone who compels anyone is a distinct governed person who supports the ruler by opinion.
+
+**Scope of the reconstruction**
+
+The soldier and the subject stand in one enforcement relation. This witnesses a possible distribution of support without deriving Hume’s general historical maxim.
+
+[Lean 4 · opinionAndForce](../../corpus/chapters/Hume.lean#L158)
 
 ```lean
 theorem opinionAndForce :
-    ∃ G C O : Bool → Prop, (∃ x, G x) ∧
-      (∀ x, G x → ∃ y, C y ∧ O y) ∧ ¬ (∀ x, G x → O x)
+    ∃ G O : Bool → Prop, ∃ C : Bool → Bool → Prop,
+      (∃ x, G x ∧ ¬ O x ∧ ∃ y, C y x) ∧
+      ∀ y x, C y x → G y ∧ O y ∧ y ≠ x
 ```
 
 ## HUM-015
@@ -437,7 +555,15 @@ D(y) ⟶ L(x) = L(y) ⟶ P(x) = P(y) ⟶ r(D(x),L(x),P(x)) = r(D(y),L(y),P(y)) �
 M(i) < M(j) ⟶ r(D(j),L(j),P(j)) < r(D(i),L(i),P(i)))
 ```
 
-[Lean 4 · moneyAndInterest](../../corpus/chapters/Hume.lean#L149)
+**Back-translation**
+
+Suppose money more than doubles between two states while demand for loans, funds available for lending and commercial profits stay fixed. Any rate determined by those three indices stays the same, refuting a strict fall for every increase in money.
+
+**Scope of the reconstruction**
+
+The common rate rule excludes direct sensitivity to money by construction. Its adequacy and the eventual effects of the gift require separate investigation.
+
+[Lean 4 · moneyAndInterest](../../corpus/chapters/Hume.lean#L169)
 
 ```lean
 theorem moneyAndInterest {W : Type} (M D L P : W → Nat) (r : Nat → Nat → Nat → Nat)
@@ -468,7 +594,15 @@ A putative authors · s recorded powers and roles · P record predicate
 P(s(y)))
 ```
 
-[Lean 4 · indistinguishableRoles](../../corpus/chapters/Hume.lean#L163)
+**Back-translation**
+
+All putative authors receive the same record exactly when every predicate on records agrees for each pair of authors.
+
+**Scope of the reconstruction**
+
+The converse uses the test of identity with a particular record. Identity of records leaves the number of their bearers undetermined.
+
+[Lean 4 · indistinguishableRoles](../../corpus/chapters/Hume.lean#L183)
 
 ```lean
 theorem indistinguishableRoles {A X : Type} (s : A → X) :
@@ -496,7 +630,15 @@ C conceivability · P possibility · E motion of second ball · I inference from
 ⟶ (I ⟶ D) ⟶ (D ⟶ ∀ x, P(x) ⟶ E(x)) ⟶ ¬ D ∧ ¬ I
 ```
 
-[Lean 4 · adamWithoutExperience](../../corpus/chapters/Hume.lean#L172)
+**Back-translation**
+
+Allow a conceivable case without motion in the second ball. If whatever is conceivable is possible, a demonstration would require motion in every possible case, and inference from ideas would require a demonstration, neither route succeeds.
+
+**Scope of the reconstruction**
+
+The cases are read as alternatives with the first impact fixed. Conceivability and its bearing on possibility enter through separate assumptions.
+
+[Lean 4 · adamWithoutExperience](../../corpus/chapters/Hume.lean#L192)
 
 ```lean
 theorem adamWithoutExperience {X : Type} (C P E : X → Prop) (I D : Prop)
@@ -513,25 +655,43 @@ theorem adamWithoutExperience {X : Type} (C P E : X → Prop) (I D : Prop)
 
 David Hume · Of the Standard of Taste · [1757, Sancho episode and following paragraph](<https://raw.githubusercontent.com/earlytexts/corpus/715f0cb3a15af3d965ba5ae52ae83a155802accd/data/works/hume/st/1757.mit>)
 
-One of Sancho’s kinsmen reports leather and the other iron. The key and thong account for both reports. A record of just these two reports covers both notes although neither report names both. Silence about a note leaves the taster’s capacity to detect it undecided.
+One of Sancho’s kinsmen reports leather and the other iron. The discovery of a key and thong gives the company a reason to reconsider its laughter. Hume draws on this episode to discuss sensitivity to small or mixed qualities.
 
 > an old key with a leathern thong
 
-*Model of the two recorded verdicts*
+*Conditional inference*
 
-R report of a taste by a taster · two tasters and two notes
+reports(j,q) j reports note q · found object discovered in the cask · canYield(o,q) object o can give rise to note q
 
 **Formal logic**
 
 ```text
-∃ R : 𝔹 → 𝔹 → Prop, (∀ q, ∃ j, R(j,q)) ∧ ¬ (∃ j, ∀ q, R(j,q))
+∀ (Taster Note Object : 𝒰) (reports : Taster → Note → Prop) (found : Object → Prop)
+(canYield : Object → Note → Prop) (leather iron : Note) (thong key : Object) (first
+second : Taster), reports(first,leather) ⟶ reports(second,iron) ⟶ found(thong) ⟶
+found(key) ⟶ canYield(thong,leather) ⟶ canYield(key,iron) ⟶ ∀ q, q = leather ∨ q =
+iron ⟶ (∃ j, reports(j,q)) ∧ ∃ o, found(o) ∧ canYield(o,q)
 ```
 
-[Lean 4 · jointReports](../../corpus/chapters/Hume.lean#L183)
+**Back-translation**
+
+Suppose the tasters report leather and iron respectively. If a thong and a key were found and could produce the respective notes, each of those notes has both a reporter and a possible source among the objects found.
+
+**Scope of the reconstruction**
+
+The theorem leaves room for further reports and further tastes. A possible source does not establish actual causation or allow a conclusion about what either person failed to perceive.
+
+[Lean 4 · jointReports](../../corpus/chapters/Hume.lean#L204)
 
 ```lean
-theorem jointReports :
-    ∃ R : Bool → Bool → Prop, (∀ q, ∃ j, R j q) ∧ ¬ (∃ j, ∀ q, R j q)
+theorem jointReports {Taster Note Object : Type}
+    (reports : Taster → Note → Prop) (found : Object → Prop)
+    (canYield : Object → Note → Prop)
+    (leather iron : Note) (thong key : Object)
+    (first second : Taster) (r : reports first leather) (s : reports second iron)
+    (strap : found thong) (metal : found key)
+    (l : canYield thong leather) (i : canYield key iron) :
+    ∀ q, q = leather ∨ q = iron → (∃ j, reports j q) ∧ ∃ o, found o ∧ canYield o q
 ```
 
 ## HUM-019
@@ -557,7 +717,15 @@ Uses [HUM-005](#hum-005)
 guess(g)) ⟶ ∃ h, successes(n,h) ∧ guess(h) ≠ h(n)
 ```
 
-[Lean 4 · noCertainForecast](../../corpus/chapters/Hume.lean#L193)
+**Back-translation**
+
+Fix any number of previous trials and any predictor that returns the same forecast for histories agreeing on those trials. There is a history with success on every earlier trial in which that forecast is wrong on the next trial.
+
+**Scope of the reconstruction**
+
+The failing history may depend on the predictor. The quantifiers give no single history defeating every prediction rule.
+
+[Lean 4 · noCertainForecast](../../corpus/chapters/Hume.lean#L220)
 
 ```lean
 theorem noCertainForecast (n : Nat) (guess : (Nat → Bool) → Bool)
@@ -589,7 +757,15 @@ Uses [HUM-005](#hum-005)
 successes(n,g) ∧ expect(f) = true ∧ expect(g) = true ∧ f(n) = true ∧ g(n) = false
 ```
 
-[Lean 4 · expectationWithoutSuccess](../../corpus/chapters/Hume.lean#L206)
+**Back-translation**
+
+Fix a number of trials. Suppose every history of uninterrupted prior success supplies both a disposition and a fresh cue, and those conditions always produce a positive expectation. Two such histories can share that expectation and have opposite next outcomes.
+
+**Scope of the reconstruction**
+
+The first premise stipulates the conditions even for a prefix of length zero. Hume’s explanation of how repetition produces a disposition lies outside this test.
+
+[Lean 4 · expectationWithoutSuccess](../../corpus/chapters/Hume.lean#L233)
 
 ```lean
 theorem expectationWithoutSuccess (n : Nat) (D Q : (Nat → Bool) → Prop)
@@ -624,7 +800,15 @@ Q(h)) ⟶ (∀ h, D(h) ⟶ Q(h) ⟶ E(h) = true) ⟶ ¬ ∃ r : 𝔹 → 𝔹, �
 r(E(h)) = h(n)
 ```
 
-[Lean 4 · expectationAndEvent](../../corpus/chapters/Hume.lean#L220)
+**Back-translation**
+
+If all histories successful up to the test supply the disposition and cue and these always prompt a positive expectation, no function of that expectation alone correctly identifies the next event in every such history.
+
+**Scope of the reconstruction**
+
+The admissible histories include contrary continuations and the decoder receives only the expectation. Additional evidence can change the problem.
+
+[Lean 4 · expectationAndEvent](../../corpus/chapters/Hume.lean#L247)
 
 ```lean
 theorem expectationAndEvent (n : Nat) (D Q : (Nat → Bool) → Prop)
@@ -655,7 +839,15 @@ A actions · Z ends · U tendency to promote an end · C concern · P preference
 C(z)) ⟶ ¬ P(a)) ⟶ ∀ a, P(a) ⟶ ∃ z, U(a,z) ∧ C(z)
 ```
 
-[Lean 4 · concernForEnds](../../corpus/chapters/Hume.lean#L235)
+**Back-translation**
+
+Suppose that whenever an observer is indifferent to every end an action tends to promote, the observer does not prefer the action on grounds of utility. Each action so preferred must tend to promote at least one end the observer cares about.
+
+**Scope of the reconstruction**
+
+Extracting a witness uses classical reasoning. The proof gives no sufficient condition for preference and does not identify the relevant feeling as humanity.
+
+[Lean 4 · concernForEnds](../../corpus/chapters/Hume.lean#L262)
 
 ```lean
 theorem concernForEnds {A Z : Type} (U : A → Z → Prop) (C : Z → Prop) (P : A → Prop)
@@ -687,7 +879,15 @@ z, U(x,z) ⟶ ¬ C(z)) ⟶ ¬ P(x)) ⟶ (∀ x, (∀ z, U(x,z) ⟶ ¬ D(z)) ⟶ 
 z, U(a,z) ⟶ ¬ D(z)) ⟶ (∃ z, U(a,z) ∧ C(z) ∧ ¬ D(z)) ∧ P ≠ Q
 ```
 
-[Lean 4 · sharedAssessment](../../corpus/chapters/Hume.lean#L244)
+**Back-translation**
+
+Two observers agree about which ends each action tends to promote. Each withholds a utility-based preference for an action when indifferent to all those ends. Suppose the first prefers one action on grounds of utility while the second is indifferent to every end it tends to promote. Some such end matters to the first and leaves the second indifferent, and their utility-based preferences differ.
+
+**Scope of the reconstruction**
+
+The first observer’s preference is supplied. The disagreement illustrates the role of concern without reducing moral appraisal to disagreement between observers.
+
+[Lean 4 · sharedAssessment](../../corpus/chapters/Hume.lean#L271)
 
 ```lean
 theorem sharedAssessment {A Z : Type} (U : A → Z → Prop) (C D : Z → Prop)

@@ -15,17 +15,16 @@ theorem alexanderAndKing {P : Type} (trueOf complete royal : P → Prop)
   have c := covers p h
   exact ⟨⟨p, c, no⟩, fun eq => no (eq ▸ c)⟩
 
--- LBN-002. A conditional can hold at every index while its consequent
--- fails somewhere outside the selected sequence.
-theorem rubiconConditional :
-    ∃ D P : Bool → Prop, D true ∧ (∀ w, D w → P w) ∧ P true ∧
-      (∃ w, ¬ P w) := by
-  let D := fun w : Bool => w = true
-  let P := fun w : Bool => w ≠ false
-  refine ⟨D, P, rfl, ?_, (by decide : true ≠ false), false, ?_⟩
-  · intro w h
-    exact fun e => (by decide : true ≠ false) (h.symm.trans e)
-  · exact fun bad => bad rfl
+-- LBN-002. Given a selected course and Caesar's crossing under it,
+-- a contrary case is compatible with that conditional only outside it.
+theorem rubiconConditional {W : Type} (D P : W → Prop) (a : W)
+    (selected : D a) (settled : ∀ w, D w → P w) :
+    P a ∧ ((∃ w, ¬ P w) ↔ ∃ w, ¬ D w ∧ ¬ P w) := by
+  refine ⟨settled a selected, ?_, ?_⟩
+  · rintro ⟨w,no⟩
+    exact ⟨w, fun h => no (settled w h), no⟩
+  · rintro ⟨w,_,no⟩
+    exact ⟨w,no⟩
 
 -- LBN-003. Heights 4 and 1, weights 1 and 4, speed ratio 2 to 1.
 -- Equal force is granted by the lifting comparison in §XVII.
@@ -187,12 +186,11 @@ theorem perceptionBeforeAwakening (P A : Nat → Prop) (n : Nat)
 -- series. Necessity requires a separate condition.
 theorem beyondTheSeries {A : Type} (G C N : A → Prop) (R : A → A → Prop)
     (ground : ∃ x, G x) (contingent : ∀ x, C x → ∃ y, R y x)
-    (terminal : ∀ x, G x → ¬ ∃ y, R y x)
-    (contrast : ∀ x, ¬ N x → ∃ y, R y x) :
-    ∃ x, G x ∧ ¬ C x ∧ N x := by
+    (terminal : ∀ x, G x → ¬ ∃ y, R y x) :
+    ∃ x, G x ∧ ¬ C x ∧ ((¬ N x → ∃ y, R y x) → N x) := by
   obtain ⟨x, g⟩ := ground
   exact ⟨x, g, fun c => terminal x g (contingent x c),
-    Classical.byContradiction (fun h => terminal x g (contrast x h))⟩
+    fun contrast => Classical.byContradiction (fun h => terminal x g (contrast h))⟩
 
 -- LBN-015. Relative configuration, absolute placement and contrastive reasons.
 theorem reversalOfSpace {W C K : Type} (pos : W → C) (reason : K → W → Prop)
@@ -258,24 +256,30 @@ theorem constituent {A : Type} (composite simple extended : A → Prop)
   obtain ⟨y, hy, h⟩ := aggregate x hx
   exact ⟨x, y, hx, h, hy, fun e => indiv y hy (division y e)⟩
 
--- LBN-020. §§7, 10–11. Restrict the domain to creatures.
-theorem sourceOfChange {A : Type} (S C I E : A → Prop)
+-- LBN-020. §§7, 10–11. Restrict the domain to creatures. An origin
+-- is a principle of the change. Its being internal is relative to a simple.
+theorem sourceOfChange {A K : Type} (S C : A → Prop)
+    (origin inside : K → A → Prop)
     (changes : ∀ x, S x → C x)
-    (sources : ∀ x, C x → I x ∨ E x)
-    (closed : ∀ x, S x → ¬ E x) :
-    ∀ x, S x → C x ∧ I x := by
+    (sources : ∀ x, C x → ∃ k, origin k x)
+    (closed : ∀ x k, S x → ¬ inside k x → ¬ origin k x) :
+    ∀ x, S x → C x ∧ ∃ k, origin k x ∧ inside k x := by
   intro x s
-  exact ⟨changes x s, (sources x (changes x s)).resolve_right (closed x s)⟩
+  obtain ⟨k,cause⟩ := sources x (changes x s)
+  exact ⟨changes x s,k,cause,
+    Classical.byContradiction fun outside => closed x k s outside cause⟩
 
--- LBN-021. §§1–3, 7, 10–11. Combine the two arguments on the same witness.
-theorem createdSimple {A : Type} (B S X C I E : A → Prop) (P : A → A → Prop)
+-- LBN-021. §§1–3, 7, 10–11. Retain the composite, its particular
+-- simple constituent, and the source of that constituent's change.
+theorem createdSimple {A K : Type} (B S X C : A → Prop) (P : A → A → Prop)
+    (origin inside : K → A → Prop)
     (b : ∃ x, B x) (g : ∀ x, B x → ∃ y, S y ∧ P y x)
     (i : ∀ y, S y → ¬ ∃ z, P z y) (d : ∀ y, X y → ∃ z, P z y)
-    (c : ∀ x, S x → C x) (f : ∀ x, C x → I x ∨ E x)
-    (e : ∀ x, S x → ¬ E x) :
-    ∃ y, S y ∧ ¬ X y ∧ C y ∧ I y := by
-  obtain ⟨_, y, _, _, s, no⟩ := constituent B S X P b g i d
-  exact ⟨y, s, no, sourceOfChange S C I E c f e y s⟩
+    (c : ∀ x, S x → C x) (f : ∀ x, C x → ∃ k, origin k x)
+    (e : ∀ x k, S x → ¬ inside k x → ¬ origin k x) :
+    ∃ x y, B x ∧ P y x ∧ S y ∧ ¬ X y ∧ C y ∧ ∃ k, origin k y ∧ inside k y := by
+  obtain ⟨x, y, bx, part, s, no⟩ := constituent B S X P b g i d
+  exact ⟨x,y,bx,part,s,no,sourceOfChange S C origin inside c f e y s⟩
 
 -- LBN-022. §§32, 36–38. A relation giving a predecessor to each
 -- member can have no terminal member at all. No inference to God here.
@@ -295,12 +299,10 @@ theorem localReasons :
 -- series. Its existence is not supplied by the pointwise principle.
 theorem seriesAndNecessity {A : Type} (G C N : A → Prop) (R : A → A → Prop)
     (series : ∃ x, G x) (psr : ∀ x, C x → ∃ y, R y x)
-    (finality : ∀ x, G x → ¬ ∃ y, R y x)
-    (division : ∀ x, ¬ N x → C x) :
-    (∃ x, G x ∧ ¬ C x ∧ N x) ∧ ¬ (∀ x, C x) := by
-  have t := beyondTheSeries G C N R series psr finality (fun x h => psr x (division x h))
-  refine ⟨t, ?_⟩
-  obtain ⟨x, _, hn, _⟩ := t
-  exact fun all => hn (all x)
+    (finality : ∀ x, G x → ¬ ∃ y, R y x) :
+    ¬ (∀ x, C x) ∧ ((∀ x, ¬ N x → C x) → ∃ x, G x ∧ ¬ C x ∧ N x) := by
+  obtain ⟨x, g, nc, necessary⟩ := beyondTheSeries G C N R series psr finality
+  exact ⟨fun all => nc (all x), fun division =>
+    ⟨x, g, nc, necessary (fun h => psr x (division x h))⟩⟩
 
 end Roundtrip.Leibniz

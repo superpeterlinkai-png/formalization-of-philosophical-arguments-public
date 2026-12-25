@@ -81,6 +81,7 @@ def run(args,cwd,env):
         sys.exit(p.stdout)
     return p.stdout
 
+symbolic_examples = runpy.run_path(str(guide/"check_formulas.py"))["render"]()
 runpy.run_path(str(guide/"build.py"))["check"]()
 # The canonical zip remains a standalone distribution of the English edition.
 with ZipFile(study / "preprints/kant-unity-en-source.zip") as z:
@@ -150,6 +151,9 @@ with TemporaryDirectory(prefix="kant-check-") as tmp:
         run(["lean","-DwarningAsError=true","-o",mod+".olean",mod+".lean"],work,env)
     (work/"TargetCheck.lean").write_text("\n".join(typed)+"\n",encoding="utf-8")
     run(["lean","-DwarningAsError=true","TargetCheck.lean"],work,env)
+    (work/"FormulaCheck.lean").write_text(symbolic_examples, encoding="utf-8")
+    run(["lean","-DwarningAsError=true","FormulaCheck.lean"],work,env)
+    print("Lean checked 21 symbolic formulas from column 6 against Q01–Q21.")
     article_report = audit("Audit","lean-4.8.0.txt",registered)
     for name in ("Routes","TextTests","TextAudit","Scope","ScopeAudit"):
         shutil.copyfile(guide/(name+".lean"),work/(name+".lean"))

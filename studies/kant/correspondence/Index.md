@@ -24,6 +24,10 @@ Kant asks when a category can yield cognition of a thing. A1 joins the thought o
 
 `∀x [Know(x) → Think(x) ∧ E(x) ∧ Time(x)]`
 
+**命題回譯**　就主体所认识的每一对象而言，主体思维它，它是可能经验的对象，并且处在时间中。
+
+**適用範圍**　Know 取对现实事物的理论认识。三个必要条件合在一起，也没有给出认识的充分条件。
+
 [`A1`](../lean/KantActivity.lean#L130) + [`T1`](../lean/KantActivity.lean#L147) + [`T2`](../lean/KantActivity.lean#L150) + [`T3`](../lean/KantActivity.lean#L153)
 
 [按表推導 · Listed inputs](Routes.lean#L11) · [`Critiques.aesthetic`](../lean/Critiques.lean#L44)
@@ -39,6 +43,10 @@ Kant asks when a category can yield cognition of a thing. A1 joins the thought o
 Representing sensations as located apart already presupposes space. Time applies to outer appearances by a further consideration. A representation of something outside us is itself a state of the mind, subject to the form of inner sense. T4 and T5 give the spatial argument and T3 the temporal one.
 
 `∀x [Out(x) → Time(x) ∧ Sp(x)]`
+
+**命題回譯**　凡呈现给主体的外部显象，既在时间中，又在空间中。
+
+**適用範圍**　内感官所受的时间条件也适用于外物的表象。由此无法把空间条件推及一切内感受。
 
 [`T4`](../lean/KantActivity.lean#L156) + [`T5`](../lean/KantActivity.lean#L159) + [`T3`](../lean/KantActivity.lean#L153)
 
@@ -56,6 +64,10 @@ Kant states the condition under which the spatial claim holds universally. Dropp
 
 `∀z [ST(z) → Limit(z)]`
 
+**命題回譯**　凡属人的时空直观形式，其适用都限于显象。
+
+**適用範圍**　Limit 限制把这种形式转用于物自身的推论。它仍然容许对显象的普遍有效性。
+
 [`I1`](../lean/KantActivity.lean#L285) + [`I2`](../lean/KantActivity.lean#L288)
 
 [按表推導 · Listed inputs](Routes.lean#L28) · [`Critiques.aesthetic`](../lean/Critiques.lean#L44)
@@ -71,6 +83,10 @@ Kant states the condition under which the spatial claim holds universally. Dropp
 Section 26 applies §20 to our forms of intuition. Tracing the shape of a house brings the manifold under quantity. Observing water freeze brings its succession under causality. The lemma deduction keeps the judging function f and its category k(f). Q03 retains only existence, leaving identification of the particular category to the passage.
 
 `∀x [E(x) → ∃c K(c,x)]`
+
+**命題回譯**　对每个可能经验的对象，至少有一个范畴适用于它。
+
+**適用範圍**　对象先于范畴量化。指定哪个范畴适用，还要看相应判断机能。
 
 [`D1`](../lean/KantActivity.lean#L162) + [`D2`](../lean/KantActivity.lean#L165) + [`A2`](../lean/KantActivity.lean#L133) + [`D3`](../lean/KantActivity.lean#L168) + [`D4`](../lean/KantActivity.lean#L171)
 
@@ -88,6 +104,10 @@ How can a synthetic judgment reach objects a priori? Kant connects the forms of 
 
 `∀p [Need(p) → Valid(p)]`
 
+**命題回譯**　凡为经验综合所必需的原则，都对经验对象先天有效。
+
+**適用範圍**　必要性是前提。哪些原则符合这一前提，须分别考察。
+
 [`S1`](../lean/KantActivity.lean#L291) + [`S2`](../lean/KantActivity.lean#L294)
 
 [按表推導 · Listed inputs](Routes.lean#L45) · [`Critiques.objectiveValidity`](../lean/Critiques.lean#L68)
@@ -103,6 +123,10 @@ How can a synthetic judgment reach objects a priori? Kant connects the forms of 
 Perceiving an alteration requires successive determinations of something that endures. Since time itself cannot be perceived, reference requires a persisting correlate in appearance. The step identify treats it as substance. Q19 covers the bearer of change. The First Analogy also addresses conservation of the quantity of substance.
 
 `∀x [Ch(x) → Sub(x)]`
+
+**命題回譯**　对每个经验中的变化，须有持存的实体作为变化的承担者。
+
+**適用範圍**　Sub 将对持存者的要求记作关于该变化的谓词。式中没有另行量化实体或说明如何认出它。
 
 [`D1`](../lean/KantActivity.lean#L162) + [`D2`](../lean/KantActivity.lean#L165) + [`A2`](../lean/KantActivity.lean#L133) + [`T2`](../lean/KantActivity.lean#L150) + [`T3`](../lean/KantActivity.lean#L153) + [`C1`](../lean/KantActivity.lean#L174) + [`TimeLinks.objChange`](../lean/KantTree.lean#L203) + [`TimeLinks.general`](../lean/KantTree.lean#L204) + [`TimeLinks.reference`](../lean/KantTree.lean#L205) + [`TimeLinks.persist`](../lean/KantTree.lean#L206) + [`D4`](../lean/KantActivity.lean#L171) + [`TimeLinks.identify`](../lean/KantTree.lean#L207)
 
@@ -120,6 +144,10 @@ One may inspect the roof first or begin below. The same passage of the ship down
 
 `∀x [Ch(x) → Caus(x)]`
 
+**命題回譯**　每一个变化都服从因果规则。
+
+**適用範圍**　变化指经验中有客观次序的变化。先后看到两样东西，尚未给出这一前提。
+
 [`Q19`](../lean/KantActivity.lean#L366) + [`D1`](../lean/KantActivity.lean#L162) + [`D2`](../lean/KantActivity.lean#L165) + [`A2`](../lean/KantActivity.lean#L133) + [`T2`](../lean/KantActivity.lean#L150) + [`T3`](../lean/KantActivity.lean#L153) + [`C1`](../lean/KantActivity.lean#L174) + [`TimeLinks.objChange`](../lean/KantTree.lean#L203) + [`TimeLinks.general`](../lean/KantTree.lean#L204) + [`TimeLinks.bearer`](../lean/KantTree.lean#L208) + [`TimeLinks.order`](../lean/KantTree.lean#L209) + [`TimeLinks.cause`](../lean/KantTree.lean#L210) + [`D4`](../lean/KantActivity.lean#L171) + [`TimeLinks.causal`](../lean/KantTree.lean#L211)
 
 [按表推導 · Listed inputs](Routes.lean#L75) · [`Critiques.succession`](../lean/Critiques.lean#L85)
@@ -135,6 +163,10 @@ One may inspect the roof first or begin below. The same passage of the ship down
 One can look first at the moon or first at the earth. Kant asks how the two perceptions yield experience of coexistence. He considers substances isolated from all influence, for which the perceptions would supply no reciprocal determination in one time. The steps interact and community permit indirect as well as direct interaction.
 
 `∀x [Together(x) → Reciprocal(x)]`
+
+**命題回譯**　凡被經驗為同時存在的情形，都須有相互作用。
+
+**適用範圍**　這是另列的第三類比。先後知覺兩物尚未給出同時存在的判斷。
 
 [`D1`](../lean/KantActivity.lean#L162) + [`D2`](../lean/KantActivity.lean#L165) + [`A2`](../lean/KantActivity.lean#L133) + [`T2`](../lean/KantActivity.lean#L150) + [`T3`](../lean/KantActivity.lean#L153) + [`TimeLinks.coexists`](../lean/KantTree.lean#L212) + [`TimeLinks.general`](../lean/KantTree.lean#L204) + [`TimeLinks.interact`](../lean/KantTree.lean#L213) + [`D4`](../lean/KantActivity.lean#L171) + [`TimeLinks.community`](../lean/KantTree.lean#L214)
 
@@ -152,6 +184,10 @@ Reason seeks completeness of conditions. In resolving the antinomy Kant asks how
 
 `∀b [(Cond(b) ∧ EmpiricalSeries(b)) → Next(b)]`
 
+**命題回譯**　对每个已给定的有条件者，若其条件属于经验系列，就应继续追索条件。
+
+**適用範圍**　Next 表示继续追索的要求。式中没有给出一个完成的条件总体。
+
 [`A3`](../lean/KantActivity.lean#L136) + [`R1`](../lean/KantActivity.lean#L183)
 
 [按表推導 · Listed inputs](Routes.lean#L120) · [`Critiques.regress`](../lean/Critiques.lean#L102)
@@ -167,6 +203,10 @@ Reason seeks completeness of conditions. In resolving the antinomy Kant asks how
 Section 5 asks what a will must be like given determination by legislative form alone. The remark to §6 asks how we become aware of freedom. The witness concedes that he can refuse false testimony while hesitating to predict his action. Section 7 names consciousness of the law a fact of reason. P0 and P1 take that epistemic starting point and P2 returns to §5.
 
 `Free`
+
+**命題回譯**　主体具有自由。
+
+**適用範圍**　这是证明的目标。由法则意识认识自由的步骤在 P0 至 P2 中。承认自己能够拒绝作伪证，仍容许实际屈从。
 
 [`P0`](../lean/KantActivity.lean#L186) + [`P1`](../lean/KantActivity.lean#L189) + [`P2`](../lean/KantActivity.lean#L192)
 
@@ -184,6 +224,10 @@ Given freedom, §6 asks what can still determine the will necessarily. F3 preser
 
 `Aut ∧ Test`
 
+**命題回譯**　主体的意志自律，其准则须经普遍立法的检验。
+
+**適用範圍**　《奠基》的路线以自由为前提。第二批判的路线另从立法形式讨论意志如何受规定。相同的结论保留两组前提。
+
 [`Q06`](../lean/KantActivity.lean#L327) + [`F3`](../lean/KantActivity.lean#L201) + [`F4`](../lean/KantActivity.lean#L204) + [`F5`](../lean/KantActivity.lean#L207) + [`P3`](../lean/KantActivity.lean#L210)
 
 [按表推導 · Listed inputs](Routes.lean#L135) · [`Critiques.autonomyKpV`](../lean/Critiques.lean#L147)
@@ -199,6 +243,10 @@ Given freedom, §6 asks what can still determine the will necessarily. F3 preser
 Part III begins with the will as a kind of causality. Under what law can free causality act? F1 keeps lawfulness and independence from alien causes. F2 reads these together as autonomy. Here Q06 names the assumption of freedom. The next argument asks on what grounds to attribute freedom to rational beings.
 
 `Aut ∧ Test`
+
+**命題回譯**　主体的意志自律，其准则须经普遍立法的检验。
+
+**適用範圍**　《奠基》的路线以自由为前提。第二批判的路线另从立法形式讨论意志如何受规定。相同的结论保留两组前提。
 
 [`Q06`](../lean/KantActivity.lean#L327) + [`F1`](../lean/KantActivity.lean#L195) + [`F2`](../lean/KantActivity.lean#L198) + [`P3`](../lean/KantActivity.lean#L210)
 
@@ -216,6 +264,10 @@ Once the law has determined the will, what concern can agents have for the outco
 
 `Fin → Duty`
 
+**命題回譯**　如果主体是依目的行动的有限者，就有义务促进最高善。
+
+**適用範圍**　G1 把普遍立法的要求同促进最高善联系起来。促进的义务本身尚未给出最高善可实现的前提。
+
 [`Q07`](../lean/KantActivity.lean#L330) + [`G1`](../lean/KantActivity.lean#L237)
 
 [按表推導 · Listed inputs](Routes.lean#L161) · [`Critiques.highestGood`](../lean/Critiques.lean#L160)
@@ -231,6 +283,10 @@ Once the law has determined the will, what concern can agents have for the outco
 The parenthesis at 5:125 moves from a duty to promote the highest good to the presupposition that this good is possible. G2 registers that move. Complete conformity calls for endless progress of the same person. Proportionate happiness calls for an intelligent cause of nature endowed with will. The duty concerns promotion of the good. Belief in God answers a practical need. The list at 5:132 also includes freedom.
 
 `Fin → Imm ∧ God`
+
+**命題回譯**　如果主体是依目的行动的有限者，就须在实践上悬设灵魂不朽和上帝存在。
+
+**適用範圍**　两项悬设分别涉及无尽的道德进展和德福相称。由促进的义务到对象的可能性另用了 G2。
 
 [`Q11`](../lean/KantActivity.lean#L342) + [`G2`](../lean/KantActivity.lean#L240) + [`G3`](../lean/KantActivity.lean#L243) + [`G4`](../lean/KantActivity.lean#L246) + [`G5`](../lean/KantActivity.lean#L249) + [`G6`](../lean/KantActivity.lean#L252) + [`G7`](../lean/KantActivity.lean#L255)
 
@@ -248,6 +304,10 @@ The law leads through the highest good to religion. G8 takes up how antecedently
 
 `Fin → Divine`
 
+**命題回譯**　如果主体是依目的行动的有限者，就应将自身的义务视为神的命令。
+
+**適用範圍**　G8 解释如何看待已有的义务。从这一步得不出另有一组对上帝的特殊义务。
+
 [`Q07`](../lean/KantActivity.lean#L330) + [`Q11`](../lean/KantActivity.lean#L342) + [`G2`](../lean/KantActivity.lean#L240) + [`G3`](../lean/KantActivity.lean#L243) + [`G6`](../lean/KantActivity.lean#L252) + [`G7`](../lean/KantActivity.lean#L255) + [`G8`](../lean/KantActivity.lean#L309)
 
 [按表推導 · Listed inputs](Routes.lean#L183) · [`Critiques.religion`](../lean/Critiques.lean#L181)
@@ -263,6 +323,10 @@ The law leads through the highest good to religion. G8 takes up how antecedently
 Why should regarding my own existence as an end constrain my treatment of another? H1 uses Kant’s postulate of a common rational ground. H2 gives that ground force for every legislator. H3 applies to humanity in one’s own person and in others. Kant goes on to consider cultivation of one’s powers and promotion of others’ ends.
 
 `∀y [(y = s ∨ Other(y)) → Respect(y)]`
+
+**命題回譯**　对主体自己和每一位其他理性者，主体都应尊重其人性为目的自身。
+
+**適用範圍**　同一理性根据何以也约束我对待他人的方式，取决于 H1、H2。各项具体义务还须另行论证。
 
 [`Q07`](../lean/KantActivity.lean#L330) + [`H1`](../lean/KantActivity.lean#L213) + [`H2`](../lean/KantActivity.lean#L216) + [`H3`](../lean/KantActivity.lean#L219)
 
@@ -280,6 +344,10 @@ Which coercion can coexist with everyone’s external freedom? Kant considers a 
 
 `∀a [Resist(a) → Right(a)]`
 
+**命題回譯**　每一个阻止侵害外在自由的行动，在其阻止这种妨碍的关系上合乎法权。
+
+**適用範圍**　Resist 已限定所抵抗的是对普遍法则下自由的妨碍。判定一个具体行为是否符合此条件仍须给出理由。
+
 [`L1`](../lean/KantActivity.lean#L222) + [`L2`](../lean/KantActivity.lean#L225) + [`L3`](../lean/KantActivity.lean#L228)
 
 [按表推導 · Listed inputs](Routes.lean#L204) · [`Critiques.right`](../lean/Critiques.lean#L220)
@@ -295,6 +363,10 @@ Which coercion can coexist with everyone’s external freedom? Kant considers a 
 Even well-disposed parties who love justice may lack a judge competent to settle a disputed title. Kant starts from unilateral determinations of right among parties whose interaction is unavoidable. L4 records the lack of binding adjudication. L5 gives the obligation to enter a public legal condition together.
 
 `∀v [Priv(v) → Civil(v)]`
+
+**命題回譯**　在每个交往无法避免而权利仍由私人各自裁断的处境中，主体都应进入公民状态。
+
+**適用範圍**　Civil 表示义务。主体实际会怎样行动，命题未作预测。
 
 [`L4`](../lean/KantActivity.lean#L231) + [`L5`](../lean/KantActivity.lean#L234)
 
@@ -312,6 +384,10 @@ Every alteration has a cause. Why does inquiry into empirical laws require anoth
 
 `∀l [(R(l) ∧ Laws(l)) → Z(l)]`
 
+**命題回譯**　凡主体对自然的特殊经验规律作反思的探究，都须预设自然的形式合目的性。
+
+**適用範圍**　两个条件共同限定探究的范围。这里提出反思所需的预设，尚未断言自然本身出于设计。
+
 [`J1`](../lean/KantActivity.lean#L258) + [`J2`](../lean/KantActivity.lean#L261)
 
 [按表推導 · Listed inputs](Routes.lean#L219) · [`Critiques.purposiveness`](../lean/Critiques.lean#L247)
@@ -327,6 +403,10 @@ Every alteration has a cause. Why does inquiry into empirical laws require anoth
 What entitles the judge to demand assent in this case? Section 21 traces communicability back to shared conditions of cognition. Section 38 and its note allow error in applying them. J4 requires correct subsumption separately, so the general entitlement leaves the individual application open to examination.
 
 `∀t [Taste(t) ∧ Correct(t) ∧ Comm → Claim(t)]`
+
+**命題回譯**　对每个纯粹鉴赏判断，若该例涵摄正确且认识能普遍传达，主体就有资格要求赞同。
+
+**適用範圍**　正确涵摄须逐例成立。要求赞同的资格不保证人人事实上赞同。
 
 [`J3`](../lean/KantActivity.lean#L264) + [`J4`](../lean/KantActivity.lean#L267)
 
@@ -344,6 +424,10 @@ Art requires rules, yet no conceptual rule yields a judgment of beauty. Section 
 
 `∀h [Art(h) → Genius(h)]`
 
+**命題回譯**　每件美的艺术作品，其制作都需要天才。
+
+**適用範圍**　从制作需要规则且无法依照确定的配方制作，到天才给艺术以规则，用了 K2。
+
 [`K1`](../lean/KantActivity.lean#L303) + [`K2`](../lean/KantActivity.lean#L306)
 
 [按表推導 · Listed inputs](Routes.lean#L233) · [`Critiques.genius`](../lean/Critiques.lean#L253)
@@ -360,6 +444,10 @@ The wheels of a watch transmit motion but do not produce each other. To judge ho
 
 `∀o [Org(o) → End(o)]`
 
+**命題回譯**　每一个有机组织的产物，都应被判断为自然目的。
+
+**適用範圍**　Org 涉及部分之间彼此生成的关系。单有齿轮传递运动的关系，尚不能满足这个条件。
+
 [`J5`](../lean/KantActivity.lean#L270) + [`J6`](../lean/KantActivity.lean#L273)
 
 [按表推導 · Listed inputs](Routes.lean#L240) · [`Critiques.naturalEnd`](../lean/Critiques.lean#L256)
@@ -375,6 +463,10 @@ The wheels of a watch transmit motion but do not produce each other. To judge ho
 The law of freedom requires realization of the final end in the sensible world. How can nature’s lawfulness accommodate that effect? The inquiry must address conditions of its realization in nature. Judgment gives determinability to the substratum left undetermined by the understanding. Reason determines that same substratum through its practical law. The premise link adopts the ensuing claim about mediation. Representing this account case by case is an interpretive choice.
 
 `∀l∀e [R(l) ∧ Laws(l) ∧ Final(e) ∧ Concerns(l,e) → Pass(l,e)]`
+
+**命題回譯**　对每项探究和每个目的，若探究反思特殊经验规律，目的由自由法则规定为终极目的，且探究关乎它在自然中的实现条件，则就这两者有从自然到自由的过渡。
+
+**適用範圍**　同一项探究须关乎同一个目的。缺少这层关系，不能将任意一次反思同任意目的拼合。
 
 [`Q07`](../lean/KantActivity.lean#L330) + [`Q13`](../lean/KantActivity.lean#L348) + [`M1`](../lean/KantActivity.lean#L276) + [`M2`](../lean/KantActivity.lean#L279) + [`Passage.limit`](../lean/KantTree.lean#L262) + [`Passage.openTo`](../lean/KantTree.lean#L263) + [`Passage.same`](../lean/KantTree.lean#L264) + [`Passage.link`](../lean/KantTree.lean#L265)
 

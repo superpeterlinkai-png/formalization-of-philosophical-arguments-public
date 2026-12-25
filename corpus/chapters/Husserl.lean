@@ -168,19 +168,17 @@ theorem treeAndSense {A W : Type} (burn : W → A → Prop) (tree sense : A)
   obtain ⟨w,h⟩ := can
   exact ⟨fun eq => cannot w (eq ▸ h), fun same => cannot w ((same w).mp h)⟩
 
--- HUS-013. Vorlesungen (1928), §7, p. 385. A single continuing tone.
--- The indices are phases of this tone. At b, phase a has become past.
--- Duration is a starting observation. No sampling interval is assumed.
+-- HUS-013. Vorlesungen §7. Keep the passage of an earlier phase
+-- into the past apart from the further test of a point-like now.
 theorem currentPhase {T : Type} (now past : T → T → Prop) (a b : T)
     (atPhase : ∀ t, now t t) (elapsed : past b a)
-    (recedes : ∀ t x, past t x → ¬ now t x)
-    (point : ∀ t x y, now t x → now t y → x = y) :
+    (recedes : ∀ t x, past t x → ¬ now t x) :
     now a a ∧ now b b ∧ past b a ∧ ¬ now b a ∧ a ≠ b ∧
-    ¬ (∃ t, ∀ x, now t x) := by
+    ((∀ t x y, now t x → now t y → x = y) → ¬ (∃ t, ∀ x, now t x)) := by
   have gone := recedes b a elapsed
   have distinct : a ≠ b := fun eq => gone (eq ▸ atPhase a : now b a)
   refine ⟨atPhase a, atPhase b, elapsed, gone, distinct, ?_⟩
-  rintro ⟨t, whole⟩
+  rintro point ⟨t, whole⟩
   exact distinct (point t a b (whole a) (whole b))
 
 -- HUS-014 · Vorlesungen (1928), §13, pp. 393–394.
@@ -267,17 +265,21 @@ theorem shiftingProfiles {A O P : Type} (obj : A → O) (view : A → P)
   rintro ⟨f,h⟩
   exact v ((h a).trans ((congrArg f s).trans (h b).symm))
 
--- HUS-021. §44. A side can become manifest while a different one recedes.
--- This two-stage witness tests cumulative visibility, not continuous time.
-def shown (a s : Bool) : Prop := a = s
-
-theorem sidesAlternate :
-    (∀ s, ∃ a, shown a s) ∧ ¬ (∃ a, ∀ s, shown a s) ∧
-      (∃ s, shown false s ∧ ¬ shown true s) := by
-  refine ⟨fun s => ⟨s,rfl⟩, ?_, false, rfl, ?_⟩
-  · rintro ⟨a,h⟩
-    exact Bool.false_ne_true ((h false).symm.trans (h true))
-  · exact fun h => Bool.noConfusion h
+-- HUS-021. Ideen I §44. A viewpoint may be succeeded by many
+-- possible views. Some feature in the horizon can come into view.
+theorem sidesAlternate {A S : Type} (shown horizon : A → S → Prop)
+    (accessible : A → A → Prop)
+    (latent : ∀ a s, horizon a s → ¬ shown a s)
+    (change : ∀ a, ∃ b s, accessible a b ∧ horizon a s ∧ shown b s) :
+    (∀ a, ∃ b s, accessible a b ∧ ¬ shown a s ∧ shown b s) ∧
+    ¬ (∃ a, ∀ s, (∃ b, shown b s) → shown a s) := by
+  have step (a : A) : ∃ b s, accessible a b ∧ ¬ shown a s ∧ shown b s := by
+    obtain ⟨b,s,access,h,v⟩ := change a
+    exact ⟨b,s,access,latent a s h,v⟩
+  refine ⟨step, ?_⟩
+  rintro ⟨a,all⟩
+  obtain ⟨b,s,_,hidden,v⟩ := step a
+  exact hidden (all s ⟨b,v⟩)
 
 -- HUS-022. §§24, 32. Scope of a restricted assertion after suspension.
 theorem restrictedClaim {C : Type} (G U W : C → Prop) (p n q : C)
@@ -289,15 +291,16 @@ theorem restrictedClaim {C : Type} (G U W : C → Prop) (p n q : C)
   have r := (limitsOfGivenness G (active U W)).2 bound
   exact ⟨h.1,h.2.1,⟨allow,remain⟩,fun R k => r R k q ⟨allow,remain⟩⟩
 
--- HUS-023. §44 read with §24. Quantifier scope is essential.
--- The bound is on present display, not on all intentional content.
-theorem presentAndPossible :
-    (∀ s, ∃ a, shown a s) ∧
-    ¬ (∃ a, ∀ R : Bool → Prop, (∀ s, shown a s → R s) → ∀ s, R s) := by
-  refine ⟨sidesAlternate.1, ?_⟩
+-- HUS-023. §44 read with §24. Apply the bound to claims of
+-- present display, without restricting what else can be intended.
+theorem presentAndPossible {A S : Type} (shown horizon : A → S → Prop)
+    (accessible : A → A → Prop)
+    (latent : ∀ a s, horizon a s → ¬ shown a s)
+    (change : ∀ a, ∃ b s, accessible a b ∧ horizon a s ∧ shown b s) :
+    ¬ (∃ a, ∀ R : S → Prop, (∀ s, shown a s → R s) →
+      ∀ s, (∃ b, shown b s) → R s) := by
   rintro ⟨a,h⟩
-  have all := (limitsOfGivenness (shown a) (fun _ => True)).1
-    (fun R k s _ => h R k s)
-  exact sidesAlternate.2.1 ⟨a, fun s => all s trivial⟩
+  have all := (limitsOfGivenness (shown a) (fun s => ∃ b, shown b s)).1 h
+  exact (sidesAlternate shown horizon accessible latent change).2 ⟨a,all⟩
 
 end Roundtrip.Husserl

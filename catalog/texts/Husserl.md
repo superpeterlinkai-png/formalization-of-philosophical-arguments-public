@@ -31,6 +31,14 @@ v item at a position · r involution · j changed position
 (∀ a, (∃ i, v(i) = a) ↔ ∃ i, v(r(i)) = a) ∧ v ≠ (λ i ↦ v(r(i)))
 ```
 
+**Back-translation**
+
+Suppose applying a rearrangement twice restores every position, and some position receives a different item. Every item occurs in the original sequence exactly when it occurs in the rearrangement, although the two position-to-item assignments differ.
+
+**Scope of the reconstruction**
+
+Reversal supplies the rearrangement. The proof compares membership and order, leaving changes in the way an earlier item is presented outside its account.
+
 [Lean 4 · orderAndCollection](../../corpus/chapters/Husserl.lean#L7)
 
 ```lean
@@ -59,6 +67,14 @@ f matching from one collection to another
 ∀ (A B : 𝒰) (f : A → B), ((∀ i j, f(i) = f(j) ⟶ i = j) ∧ (∀ b, ∃ i, f(i) = b)) ↔ ∀
 b, ∃ i, f(i) = b ∧ ∀ j, f(j) = b ⟶ j = i
 ```
+
+**Back-translation**
+
+A matching uses a fresh target for each different source and exhausts the targets exactly when each target has one and only one preimage.
+
+**Scope of the reconstruction**
+
+The input function already assigns a counterpart to every source. Equality in the relevant respect between paired items must be checked separately.
 
 [Lean 4 · freshAndExhaustive](../../corpus/chapters/Husserl.lean#L21)
 
@@ -91,6 +107,14 @@ fourReordered.getLast? = some((false,false)) ∧ fourApples.getLast? ≠
 fourReordered.getLast?
 ```
 
+**Back-translation**
+
+Both lists contain every labelled apple and both have four entries. The first ends with the apple labelled (true,true), the second with (false,false), so their last apples differ.
+
+**Scope of the reconstruction**
+
+These two enumerations exhibit a change of final item. They do not derive the concept of four from the act of counting.
+
 [Lean 4 · countAndLast](../../corpus/chapters/Husserl.lean#L45)
 
 ```lean
@@ -108,7 +132,7 @@ theorem countAndLast :
 
 Edmund Husserl · Logische Untersuchungen I. Prolegomena zur reinen Logik · [2nd ed., 1913, §14, pp. 41–42 (PDF 63–64)](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=63>)
 
-A good warrior must be brave. Husserl interprets a prohibition by requiring good instances to lack the prohibited property. If both requirements are rendered as universals over good instances, an empty range makes them compatible. The equivalence identifies the existence assumption needed by this reading. It leaves open whether the examples should range over actual or possible instances.
+Husserl distinguishes prohibiting cowardice from denying that cowardice is required. He presents the incompatibility of requiring and prohibiting a characteristic as a formal consequence of his interpretation, then adds that an ought makes no corresponding assertion of existence. Encoding both norms as universals over good instances reveals a problem with an empty domain of exemplars.
 
 > Daß sich Sollen und Nichtsollen ausschließen
 
@@ -122,6 +146,14 @@ G good under the norm · p candidate characteristic
 ∀ (A : 𝒰) (G : A → Prop), (∀ p : A → Prop, ¬ ((∀ x, G(x) ⟶ p(x)) ∧ (∀ x, G(x) ⟶ ¬
 p(x)))) ↔ ∃ x, G(x)
 ```
+
+**Back-translation**
+
+For every characteristic, requiring all good cases to have it and all good cases to lack it is impossible, exactly when at least one good case exists in the domain.
+
+**Scope of the reconstruction**
+
+The existential condition concerns the chosen domain of exemplars. Reading it as the existence of an actual good warrior would add a claim Husserl expressly resists.
 
 [Lean 4 · opposedNorms](../../corpus/chapters/Husserl.lean#L57)
 
@@ -152,6 +184,14 @@ T truth of a proposition indexed by species · V common truth predicate
 T(s,p) ↔ T(t,p)
 ```
 
+**Back-translation**
+
+A family of truth assignments indexed by species can be represented by one common truth predicate exactly when every pair of species gives each proposition the same truth status.
+
+**Scope of the reconstruction**
+
+This checks whether an index can be dropped from a truth assignment. It says nothing about which propositions each species can understand or discover.
+
 [Lean 4 · speciesAndTruth](../../corpus/chapters/Husserl.lean#L69)
 
 ```lean
@@ -181,6 +221,14 @@ m meaning · r referent · E contextualized expression tokens
 m(c) = m(d) ⟶ r(c) ≠ r(d) ⟶ ¬ (∃ f : O → M, ∀ x, m(x) = f(r(x))) ∧ ¬ (∃ g : M → O, ∀
 x, r(x) = g(m(x)))
 ```
+
+**Back-translation**
+
+Given two expression tokens with one referent and different meanings and another pair with one meaning and different referents, no single function of reference yields every meaning and no single function of meaning yields every reference.
+
+**Scope of the reconstruction**
+
+Each failure needs its own pair. The functions receive no independent information about the occasion of use.
 
 [Lean 4 · meaningAndReference](../../corpus/chapters/Husserl.lean#L80)
 
@@ -213,6 +261,14 @@ D required complement · p, g, w ranges of parts · independent(D,p,g) inclusion
 independent(D,g,w) ⟶ independent(D,p,w)
 ```
 
+**Back-translation**
+
+If a part is independent within an intermediate whole and that whole is independent within a larger whole, then the part is independent within the larger whole.
+
+**Scope of the reconstruction**
+
+Independence requires inclusion and closure under the complements available within the relevant whole. The coding assumes a fixed relation of requirement across all three domains.
+
 [Lean 4 · independentPart](../../corpus/chapters/Husserl.lean#L96)
 
 ```lean
@@ -243,6 +299,14 @@ w(x)) ⟶ ¬ independent(D,p,g) ⟶ ¬ independent(D,p,w)) ∧ (∃ (D : ℕ →
 : ℕ → Prop), independent(D,p,g) ∧ (∀ x, g(x) ⟶ w(x)) ∧ (∃ x, g(x) ∧ ¬ p(x)) ∧ (∃ y,
 w(y) ∧ ¬ g(y)) ∧ ¬ independent(D,p,w))
 ```
+
+**Back-translation**
+
+For nested domains, dependence of the part within the intermediate whole entails dependence within the larger one. There also exist three strictly nested domains of natural numbers where the part is independent within the intermediate whole and dependent in the larger one.
+
+**Scope of the reconstruction**
+
+Enlargement here keeps every existing requirement. The narrower boundary may exclude a complement that is available in the larger whole.
 
 [Lean 4 · smallerWhole](../../corpus/chapters/Husserl.lean#L105)
 
@@ -277,6 +341,14 @@ I intentional experience · R actual reference · a presentation of Jupiter
 e, I(e) ⟶ ∃ x, R(e,x)) ∧ ¬ (∃ f : A → O, ∀ e, I(e) ⟶ R(e,f(e)))
 ```
 
+**Back-translation**
+
+If the presentation of Jupiter is intentional and has no actual referent, the requirement that every intentional act have an actual referent fails. No function defined on all acts assigns an actual referent to every intentional one.
+
+**Scope of the reconstruction**
+
+The witness is an act. Its lack of an actual referent leaves open Husserl’s analysis of the act’s own components.
+
 [Lean 4 · emptyIntention](../../corpus/chapters/Husserl.lean#L127)
 
 ```lean
@@ -306,6 +378,14 @@ G originary givenness · Q claim · R range of admissible contents
 ↔ ∀ x, Q(x) ⟶ G(x)
 ```
 
+**Back-translation**
+
+Every range containing the originally given contents includes all claimed contents exactly when each claimed content is itself originally given.
+
+**Scope of the reconstruction**
+
+The test applies to claims limited to expressing givenness. Quantifying over all ranges permits the given contents themselves as a range.
+
 [Lean 4 · limitsOfGivenness](../../corpus/chapters/Husserl.lean#L138)
 
 ```lean
@@ -334,6 +414,14 @@ u available judgments · w suspended range · p, n affirmation and denial · act
 ∀ (C : 𝒰) (u w : C → Prop) (p n : C), w(p) ⟶ w(n) ⟶ ¬ active(u,w,p) ∧ ¬
 active(u,w,n) ∧ ((∃ q, active(u,w,q)) ↔ ¬ (∀ q, u(q) ⟶ w(q)))
 ```
+
+**Back-translation**
+
+If both a worldly assertion and its denial lie within the suspended range, neither remains active. Some judgment stays active exactly when the range omits at least one available judgment.
+
+**Scope of the reconstruction**
+
+The two judgments are supplied separately. The operation removes them from use and assigns neither a truth value.
 
 [Lean 4 · limitedSuspension](../../corpus/chapters/Husserl.lean#L151)
 
@@ -365,6 +453,14 @@ t tree · s perceptual sense · B burning in a given situation
 ¬ (∀ w, B(w,t) ↔ B(w,s))
 ```
 
+**Back-translation**
+
+If the tree burns in some possible situation and its perceptual sense burns in none, the two are distinct and their burning conditions cannot agree across all situations.
+
+**Scope of the reconstruction**
+
+The proof takes both modal judgments as premises. It cannot establish the actual existence of the perceived tree.
+
 [Lean 4 · treeAndSense](../../corpus/chapters/Husserl.lean#L165)
 
 ```lean
@@ -379,7 +475,7 @@ theorem treeAndSense {A W : Type} (burn : W → A → Prop) (tree sense : A)
 
 Edmund Husserl · Vorlesungen zur Phänomenologie des inneren Zeitbewußtseins · [1928, §7, p. 385 (PDF 24)](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=24>)
 
-An appeal to the single sound now heard seems to explain hearing a melody. Husserl observes that even this sound continues. As a new phase sounds, the preceding one becomes past. Taking duration as given, the model tracks that change within one tone and shows why a single now cannot present all its phases as current. Husserl leaves the constitution of the enduring tone for further analysis.
+One might say that we hear only the current tone, remember the earlier ones and anticipate the next. Husserl turns this account back on the single tone. While it sounds it keeps acquiring a new now, with the preceding phase passing into the past. How the whole tone is constituted remains a problem at the end of §7.
 
 > Jeder Ton hat selbst eine zeitliche Extension
 
@@ -391,19 +487,26 @@ T phases of one tone · now(t,x) phase x given as current at t · past(t,x) x gi
 
 ```text
 ∀ (T : 𝒰) (now past : T → T → Prop) (a b : T), (∀ t, now(t,t)) ⟶ past(b,a) ⟶ (∀ t x,
-past(t,x) ⟶ ¬ now(t,x)) ⟶ (∀ t x y, now(t,x) ⟶ now(t,y) ⟶ x = y) ⟶ now(a,a) ∧
-now(b,b) ∧ past(b,a) ∧ ¬ now(b,a) ∧ a ≠ b ∧ ¬ (∃ t, ∀ x, now(t,x))
+past(t,x) ⟶ ¬ now(t,x)) ⟶ now(a,a) ∧ now(b,b) ∧ past(b,a) ∧ ¬ now(b,a) ∧ a ≠ b ∧ ((∀
+t x y, now(t,x) ⟶ now(t,y) ⟶ x = y) ⟶ ¬ (∃ t, ∀ x, now(t,x)))
 ```
 
-[Lean 4 · currentPhase](../../corpus/chapters/Husserl.lean#L174)
+**Back-translation**
+
+Suppose each phase is current at its own time and what is past is no longer current. If the earlier phase is past at the later phase, each is current in its turn, the earlier has ceased to be current at the later, and they differ. If at most one phase can be current at once, no time presents all phases as current.
+
+**Scope of the reconstruction**
+
+Only the final inference uses the point-like now. The earlier phase may still be retained. The proof does not describe the continuum through which the whole tone is heard.
+
+[Lean 4 · currentPhase](../../corpus/chapters/Husserl.lean#L173)
 
 ```lean
 theorem currentPhase {T : Type} (now past : T → T → Prop) (a b : T)
     (atPhase : ∀ t, now t t) (elapsed : past b a)
-    (recedes : ∀ t x, past t x → ¬ now t x)
-    (point : ∀ t x y, now t x → now t y → x = y) :
+    (recedes : ∀ t x, past t x → ¬ now t x) :
     now a a ∧ now b b ∧ past b a ∧ ¬ now b a ∧ a ≠ b ∧
-    ¬ (∃ t, ∀ x, now t x)
+    ((∀ t x y, now t x → now t y → x = y) → ¬ (∃ t, ∀ x, now t x))
 ```
 
 ## HUS-014
@@ -427,7 +530,15 @@ R retention · P perception · E external event · prior earlier occurrence
 (∀ t, ¬ E(t)) ∧ ¬ prior(R,E))
 ```
 
-[Lean 4 · retentionAndEvent](../../corpus/chapters/Husserl.lean#L191)
+**Back-translation**
+
+If every retention has an earlier perception of its theme, no retention occurs at the initial index. A history can satisfy this condition with retention at index one, no external occurrence at any index, and hence no corresponding prior external occurrence.
+
+**Scope of the reconstruction**
+
+Index zero marks the start of the stipulated history. The counterexample concerns a transcendent theme and omits the continuity of retention.
+
+[Lean 4 · retentionAndEvent](../../corpus/chapters/Husserl.lean#L189)
 
 ```lean
 theorem retentionAndEvent :
@@ -456,7 +567,15 @@ H satisfaction · n negation · G theory · W situations
 H(w,j)) ⟶ (∃ w, ∀ j, G(j) ⟶ H(w,j)) ⟶ ¬ (∃ j, G(j) ∧ G(n(j)))
 ```
 
-[Lean 4 · truthAndConsistency](../../corpus/chapters/Husserl.lean#L206)
+**Back-translation**
+
+Suppose in each situation the holding of a negation precludes the corresponding judgment, and some one situation satisfies every judgment in the theory. The theory cannot contain a judgment together with its negation.
+
+**Scope of the reconstruction**
+
+Only explicit contradictory pairs are checked. The absence of such a pair does not provide a model of the theory.
+
+[Lean 4 · truthAndConsistency](../../corpus/chapters/Husserl.lean#L204)
 
 ```lean
 theorem truthAndConsistency {J W : Type} (holds : W → J → Prop) (neg : J → J)
@@ -487,7 +606,15 @@ S(j,x) ∧ P(j,x)) ⟶ (∀ j, neg(j) ⟶ ∃ x, S(j,x) ∧ P(j,x)) ⟶ (∀ x, 
 P(red,x)) ⟶ ¬ pos(red) ∧ ¬ neg(red) ∧ ¬ (∀ j, pos(j) ∨ neg(j))
 ```
 
-[Lean 4 · restrictedBivalence](../../corpus/chapters/Husserl.lean#L217)
+**Back-translation**
+
+Suppose both confirmation and negative assessment require a shared experiential field for subject and predicate. If none exists for the triangle judgment, neither assessment applies to it, so their disjunction fails as a rule for all grammatical judgments.
+
+**Scope of the reconstruction**
+
+Negative assessment is represented by its own predicate. Treating it as the logical negation of confirmation would erase the point being tested.
+
+[Lean 4 · restrictedBivalence](../../corpus/chapters/Husserl.lean#L215)
 
 ```lean
 theorem restrictedBivalence {J X : Type} (S P : J → X → Prop)
@@ -519,7 +646,15 @@ D direct intuition · P inferential proof used · K rigorous knowledge · C nece
 (∀ C : A → Prop, (∀ x, K(x) ⟶ C(x)) ⟶ ∃ x, D(x) ∧ C(x) ∧ ¬ P(x))
 ```
 
-[Lean 4 · rigorAndMethod](../../corpus/chapters/Husserl.lean#L231)
+**Back-translation**
+
+Grant a case of rigorous knowledge by direct intuition without inferential proof. Then proof is not always used in rigorous knowledge. Every necessary condition for rigorous knowledge is met by some directly intuited case reached without proof.
+
+**Scope of the reconstruction**
+
+The premise concerns how one finding was reached. It leaves open whether an inferential proof could also have been given.
+
+[Lean 4 · rigorAndMethod](../../corpus/chapters/Husserl.lean#L229)
 
 ```lean
 theorem rigorAndMethod {A : Type} (D P K : A → Prop)
@@ -550,7 +685,15 @@ p(b) = some(o) ⟶ m(a) ≠ m(b) ⟶ p(c) = none ⟶ m(c) = m(a) ⟶ ¬ (∀ x, 
 t, p(x) = some(t)) ∧ ¬ (∃ f : O → M, ∀ x t, p(x) = some(t) ⟶ m(x) = f(t))
 ```
 
-[Lean 4 · blackbird](../../corpus/chapters/Husserl.lean#L240)
+**Back-translation**
+
+Two expressions accompanying the same perception have different meanings. A listener understands the first meaning without an accompanying perception. Given these facts, the first meaning can occur without perception and no function of accompanying perception gives the meaning in every perceptual case.
+
+**Scope of the reconstruction**
+
+The shared input represents one perception. Sharing only an object of perception would weaken the evidence against the proposed function.
+
+[Lean 4 · blackbird](../../corpus/chapters/Husserl.lean#L238)
 
 ```lean
 theorem blackbird {A O M : Type} (per : A → Option O) (sense : A → M)
@@ -582,7 +725,15 @@ A perceptual acts · same shared intended object · a, b acts before and after c
 ≠ y) ∧ ¬ (∀ x y, same(x,y) ⟶ x = y)
 ```
 
-[Lean 4 · tableRevisited](../../corpus/chapters/Husserl.lean#L255)
+**Back-translation**
+
+Given distinct acts presenting the table as the same, some distinct pair shares an intended object, refuting the general inference from shared intended object to identical act.
+
+**Scope of the reconstruction**
+
+The synthesis by which the table is recognized is given. The existence of an independently persisting table is left unasserted.
+
+[Lean 4 · tableRevisited](../../corpus/chapters/Husserl.lean#L253)
 
 ```lean
 theorem tableRevisited {A : Type} (same : A → A → Prop) (a b : A)
@@ -613,7 +764,15 @@ Uses [HUS-019](#hus-019)
 view(b) ⟶ (∃ x y, obj(x) = obj(y) ∧ x ≠ y) ∧ ¬ ∃ f : O → P, ∀ x, view(x) = f(obj(x))
 ```
 
-[Lean 4 · shiftingProfiles](../../corpus/chapters/Husserl.lean#L261)
+**Back-translation**
+
+If two acts have one intended target and different profiles, distinct acts can share a target and no single function of intended target determines the profile for every act.
+
+**Scope of the reconstruction**
+
+The pair witnesses variation. It supplies no law governing the continuous change in profiles as one moves.
+
+[Lean 4 · shiftingProfiles](../../corpus/chapters/Husserl.lean#L259)
 
 ```lean
 theorem shiftingProfiles {A O P : Type} (obj : A → O) (view : A → P)
@@ -623,31 +782,44 @@ theorem shiftingProfiles {A O P : Type} (obj : A → O) (view : A → P)
 
 ## HUS-021
 
-**A visible side recedes as another comes into view**
+**A feature in the horizon can come into view**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §44, p. 80 (PDF 94)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>)
 
-As one moves around a thing, what was obscure can come into view and what was clear can recede. Two successive views in the model display different sides. Their combined coverage illustrates why having seen each side at some time falls short of displaying the whole at once.
+A thing appears through profiles. A core of what is displayed is surrounded by a horizon of what is co-given without being displayed. Husserl describes how continuing perception can bring further sides to view and return to earlier ones. A horizon points to possible further perceptions.
 
 > immer neue
 
-*Two-stage model*
+*Conditional consequence of changing views*
 
-a stage · s side · shown(a,s) present display, here a = s · Bool a two-element index
+A possible views of the same thing · S features · shown direct display · horizon co-given feature outside that display · accessible(a,b) view b available from a
 
 **Formal logic**
 
 ```text
-(∀ s, ∃ a, shown(a,s)) ∧ ¬ (∃ a, ∀ s, shown(a,s)) ∧ (∃ s, shown(false,s) ∧ ¬
-shown(true,s))
+∀ (A S : 𝒰) (shown horizon : A → S → Prop) (accessible : A → A → Prop), (∀ a s,
+horizon(a,s) ⟶ ¬ shown(a,s)) ⟶ (∀ a, ∃ b s, accessible(a,b) ∧ horizon(a,s) ∧
+shown(b,s)) ⟶ (∀ a, ∃ b s, accessible(a,b) ∧ ¬ shown(a,s) ∧ shown(b,s)) ∧ ¬ (∃ a, ∀
+s, (∃ b, shown(b,s)) ⟶ shown(a,s))
 ```
 
-[Lean 4 · sidesAlternate](../../corpus/chapters/Husserl.lean#L274)
+**Back-translation**
+
+Suppose every feature on a view’s horizon is absent from its direct display, and each view has an accessible view displaying some feature on the original horizon. From each view one can reach a view displaying something absent from the starting display. No single view displays everything shown in any view.
+
+**Scope of the reconstruction**
+
+The possibility of a further presentation is a premise. The result requires neither a fixed number of views nor the eventual display of every feature in an actual history.
+
+[Lean 4 · sidesAlternate](../../corpus/chapters/Husserl.lean#L270)
 
 ```lean
-theorem sidesAlternate :
-    (∀ s, ∃ a, shown a s) ∧ ¬ (∃ a, ∀ s, shown a s) ∧
-      (∃ s, shown false s ∧ ¬ shown true s)
+theorem sidesAlternate {A S : Type} (shown horizon : A → S → Prop)
+    (accessible : A → A → Prop)
+    (latent : ∀ a s, horizon a s → ¬ shown a s)
+    (change : ∀ a, ∃ b s, accessible a b ∧ horizon a s ∧ shown b s) :
+    (∀ a, ∃ b s, accessible a b ∧ ¬ shown a s ∧ shown b s) ∧
+    ¬ (∃ a, ∀ s, (∃ b, shown b s) → shown a s)
 ```
 
 ## HUS-022
@@ -674,7 +846,15 @@ active(U,W,x) ⟶ G(x)) ⟶ ¬ active(U,W,p) ∧ ¬ active(U,W,n) ∧ active(U,W
 → Prop, (∀ x, G(x) ⟶ R(x)) ⟶ R(q))
 ```
 
-[Lean 4 · restrictedClaim](../../corpus/chapters/Husserl.lean#L283)
+**Back-translation**
+
+Suspend an affirmation and its denial. Suppose a descriptive claim is available outside the suspended range and all active claims remain within givenness. The opposed judgments are inactive, the description is active and every range extending the given contents contains that description.
+
+**Scope of the reconstruction**
+
+The status of the description outside suspension and the limitation on active claims are separate inputs. Bracketing alone supplies neither.
+
+[Lean 4 · restrictedClaim](../../corpus/chapters/Husserl.lean#L285)
 
 ```lean
 theorem restrictedClaim {C : Type} (G U W : C → Prop) (p n q : C)
@@ -690,27 +870,40 @@ theorem restrictedClaim {C : Type} (G U W : C → Prop) (p n q : C)
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §§24, 44, pp. 43–44, 80 (PDF 94, cf. 57–58)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>)
 
-Husserl describes a displayed core with a horizon of what is co-given and open to further determination. This test restricts the claim to what is actually on display. Applying §24 separately at each stage of the two-view example leaves no one stage that warrants claiming every side as presently displayed.
+In §44 a feature can be co-given on the horizon and come to direct display later. Reading this with §24, consider a claim purporting to express only what is directly presented now. How far can this single presentation warrant such a claim?
 
 > einem Horizont
 
 *Joint consequence*
 
-shown present display · s side · a stage · R any set of sides including the displayed ones
+A possible views of the same thing · S features · shown direct display · horizon co-given feature outside that display · accessible(a,b) view b available from a · R a range containing everything displayed in view a
 
 Uses [HUS-021](#hus-021) · [HUS-010](#hus-010)
 
 **Formal logic**
 
 ```text
-(∀ s, ∃ a, shown(a,s)) ∧ ¬ (∃ a, ∀ R : 𝔹 → Prop, (∀ s, shown(a,s) ⟶ R(s)) ⟶ ∀ s,
-R(s))
+∀ (A S : 𝒰) (shown horizon : A → S → Prop) (accessible : A → A → Prop), (∀ a s,
+horizon(a,s) ⟶ ¬ shown(a,s)) ⟶ (∀ a, ∃ b s, accessible(a,b) ∧ horizon(a,s) ∧
+shown(b,s)) ⟶ ¬ (∃ a, ∀ R : S → Prop, (∀ s, shown(a,s) ⟶ R(s)) ⟶ ∀ s, (∃ b,
+shown(b,s)) ⟶ R(s))
 ```
 
-[Lean 4 · presentAndPossible](../../corpus/chapters/Husserl.lean#L294)
+**Back-translation**
+
+Assume horizon features are currently undisplayed and each view allows a shift displaying some such feature. No view has the property that every range containing its direct display also contains everything displayable in any view.
+
+**Scope of the reconstruction**
+
+This uses the limit from §24 for direct presentation. It permits the thing to be intended beyond what is directly displayed.
+
+[Lean 4 · presentAndPossible](../../corpus/chapters/Husserl.lean#L296)
 
 ```lean
-theorem presentAndPossible :
-    (∀ s, ∃ a, shown a s) ∧
-    ¬ (∃ a, ∀ R : Bool → Prop, (∀ s, shown a s → R s) → ∀ s, R s)
+theorem presentAndPossible {A S : Type} (shown horizon : A → S → Prop)
+    (accessible : A → A → Prop)
+    (latent : ∀ a s, horizon a s → ¬ shown a s)
+    (change : ∀ a, ∃ b s, accessible a b ∧ horizon a s ∧ shown b s) :
+    ¬ (∃ a, ∀ R : S → Prop, (∀ s, shown a s → R s) →
+      ∀ s, (∃ b, shown b s) → R s)
 ```

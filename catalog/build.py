@@ -47,6 +47,11 @@ def cell(text):
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
+CREATE TABLE alignment (
+  argument_id TEXT PRIMARY KEY REFERENCES argument,
+  back_translation TEXT NOT NULL CHECK(length(trim(back_translation)) > 0),
+  scope_note TEXT NOT NULL CHECK(length(trim(scope_note)) > 0)
+);
 CREATE TABLE source_reading (
   argument_id TEXT PRIMARY KEY REFERENCES argument, explanation TEXT NOT NULL
 );
@@ -91,6 +96,7 @@ def build(db):
     db.executescript(SCHEMA)
     inventories = {row["theorem"]: row for row in rows(BOOK / "proofs.csv")}
     selected = {}
+    notes = json.loads((BOOK / "passages.json").read_text(encoding="utf8"))
     for item in records(BOOK / "data/theorems.jsonl"):
         name = item["name"]
         entry = inventories[name]
@@ -111,7 +117,8 @@ def build(db):
         for callee in item["calls"].split(" | "):
             if callee:
                 db.execute("INSERT INTO dependency VALUES (?,?)", (caller, callee))
-    md = ["# Index of reconstructions", "", "[Source readings and additional proofs](../corpus/READINGS.md)", "",
+    md = ["# Index of reconstructions", "",
+          "[Back-translations and semantic review](../corpus/SEMANTICS.md)", "", "[Source readings and additional proofs](../corpus/READINGS.md)", "",
           "[Research articles and verification](../README.md) · [Database and editorial procedure](README.md)", "",
           "[Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)", "",
           "[Argument map](STRUCTURE.md) · [C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)","",
@@ -143,7 +150,7 @@ def build(db):
         t = selected.pop(row["id"])
         if (row["theorem"], row["locator"], row["title"]) != (t["name"], t["case_locator"], t["case_title"]):
             raise ValueError(row)
-        add("C" + row["id"].zfill(2), "corpus", work, parallel.LOCATORS.get(int(row["id"]), row["locator"]), row["title"],
+        add("C" + row["id"].zfill(2), "corpus", work, notes["C" + row["id"].zfill(2)]["locator"], row["title"],
             t["formula"], [(t["name"], "corpus/" + t["file"], t["line"], None)])
     if selected:
         raise ValueError("Case index incomplete")
@@ -195,15 +202,30 @@ def build(db):
                        r["page"], r["latin_text"], r.get("note")))
             for ref in r.get("cites", []):
                 db.execute("INSERT INTO ethica_reference VALUES (?,?)", (r["id"], ref))
-    notes = json.loads((BOOK / "passages.json").read_text(encoding="utf8"))
-    for key, reading in notes.items():
-        db.execute("INSERT INTO source_reading VALUES (?,?)", (key, reading["reading"]))
+    def align(key, source, note):
+        db.execute("INSERT INTO source_reading VALUES (?,?)", (key, source))
+        db.execute("INSERT INTO alignment VALUES (?,?,?)",
+                   (key, note["back_translation"], note["scope_note"]))
+
+    for key, note in notes.items():
+        align(key, note["reading"], note)
     for chapter in (HERE / "chapters").glob("*.jsonl"):
         for r in records(chapter):
-            if r.get("source_reading"):
-                db.execute("INSERT INTO source_reading VALUES (?,?)", (r["id"], r["source_reading"]))
+            align(r["id"], r["source_reading"], r)
+
+    guide = KANT.parent / "correspondence"
+    cards = json.loads((guide / "passages.json").read_text(encoding="utf8"))
+    gloss = json.loads((guide / "back_translations.json").read_text(encoding="utf8"))
+    for key, note in gloss.items():
+        ids = ("Q07K", "Q07G") if key == "Q07" else (key,)
+        readings = [c["id"] + " · " + c["zh"] for c in cards if c["id"] in ids]
+        if len(readings) != len(ids):
+            raise ValueError(key)
+        align(key, "\n".join(readings), note)
+    if db.execute("SELECT id FROM argument EXCEPT SELECT argument_id FROM alignment").fetchone():
+        raise ValueError("Missing back-translation")
     db.commit()
-    for table in ("theorem", "dependency", "reading", "argument", "proof", "passage", "source_reading", "chapter_use", "ethica", "ethica_reference"):
+    for table in ("theorem", "dependency", "reading", "argument", "proof", "alignment", "passage", "source_reading", "chapter_use", "ethica", "ethica_reference"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])
     return "\n".join(md) + "\n"
 

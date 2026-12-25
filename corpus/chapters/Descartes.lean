@@ -40,14 +40,14 @@ theorem suspend {J : Type} (accept evident doubt : J → Prop)
 theorem suspensionCompatibleWithTruth :
     ∃ accept evident doubt right : Bool → Prop,
     (∀ j, accept j → evident j) ∧ (∀ j, evident j → ¬ doubt j) ∧
-    (∃ j, accept j) ∧ ∃ j, doubt j ∧ ¬ accept j ∧ right j := by
+    (∀ j, right j) ∧ (∃ j, accept j) ∧ ∃ j, doubt j ∧ ¬ accept j ∧ right j := by
   have safe : ∀ j : Bool, j = true → ¬ j = false := by
     intro j t f
     exact Bool.false_ne_true (f.symm.trans t)
   have hold := suspend (fun j => j = true) (fun j => j = true)
     (fun j => j = false) (fun _ h => h) safe false rfl
   exact ⟨fun j => j = true, fun j => j = true, fun j => j = false,
-    fun _ => True, (fun _ h => h), safe, ⟨true, rfl⟩, false, rfl, hold, trivial⟩
+    fun _ => True, (fun _ h => h), safe, (fun _ => trivial), ⟨true, rfl⟩, false, rfl, hold, trivial⟩
 
 -- Meditation I describes a resemblance. The following test grants an exact match.
 theorem failedMark {W S : Type} (seen : W → S) (waking : W → Prop) (a b : W)
@@ -155,10 +155,10 @@ theorem beyondFinite {C P : Type} (m : Origin C P) (adequacy : Adequate m)
 theorem onePerfectSource {C P : Type} (m : Origin C P) (adequacy : Adequate m)
     (source : ∃ c, m.original c) (allP : ∀ p, m.represents p)
     (finite : ∃ p, ¬ m.has m.ego p) :
-    ∃ c, m.actual c ∧ c ≠ m.ego ∧ ∀ p, m.has c p := by
+    ∃ c, m.original c ∧ m.actual c ∧ c ≠ m.ego ∧ ∀ p, m.has c p := by
   obtain ⟨p, hp⟩ := finite
   obtain ⟨c, s⟩ := source
-  exact ⟨c, (adequacy c s).1, beyondFinite m adequacy ⟨p, allP p, hp⟩ c s,
+  exact ⟨c, s, (adequacy c s).1, beyondFinite m adequacy ⟨p, allP p, hp⟩ c s,
     fun q => (adequacy c s).2 q (allP q)⟩
 
 -- Med. III, pp. 55–56. Test the proposed distribution, then the reply
@@ -180,7 +180,7 @@ theorem nonDeception {C P : Type} (m : Origin C P) (adequacy : Adequate m)
     (source : ∃ c, m.original c) (allP : ∀ p, m.represents p)
     (finite : ∃ p, ¬ m.has m.ego p)
     (defect : ∀ c, m.deceives c → ∃ p, ¬ m.has c p) : Veracious m := by
-  obtain ⟨c, real, _, perfect⟩ := onePerfectSource m adequacy source allP finite
+  obtain ⟨c, _, real, _, perfect⟩ := onePerfectSource m adequacy source allP finite
   refine ⟨c, real, perfect, ?_⟩
   intro fraud
   obtain ⟨p, lacks⟩ := defect c fraud
@@ -235,12 +235,20 @@ theorem luckyAssent :
     fun _ _ => trivial, fun _ _ => trivial, ⟨true, rfl, rfl⟩, false, trivial,
     fun h => Bool.false_ne_true h.1⟩
 
+-- Principles I §§45–46. Take a confused apprehension of pain and
+-- distinguish the obscure attribution mixed into it. A distinct
+-- perception must contain only what is clear. No rule of assent enters.
 theorem painWithoutDistinction {J : Type} (j : Judgment J)
-    (pain : J) (vivid : j.clear pain) (confusion : ¬ j.distinct pain)
-    (rule : ∀ x, j.assent x → Illuminated j x) :
-    (∃ x, j.clear x ∧ ¬ j.assent x) ∧ ¬ (∀ x, j.clear x → j.distinct x) := by
-  exact ⟨⟨pain, vivid, fun a => confusion (rule pain a).2⟩,
-    fun h => confusion (h pain vivid)⟩
+    (contains : J → J → Prop)
+    (clarity : ∀ x, j.distinct x → j.clear x)
+    (separation : ∀ x y, j.distinct x → contains x y → j.clear y)
+    (pain attribution : J) (vivid : j.clear pain)
+    (mixed : contains pain attribution) (obscure : ¬ j.clear attribution) :
+    pain ≠ attribution ∧ ¬ j.distinct pain ∧
+    ¬ (∀ x, j.clear x → j.distinct x) ∧ (∀ x, j.distinct x → j.clear x) := by
+  have confused : ¬ j.distinct pain :=
+    fun h => obscure (separation pain attribution h mixed)
+  exact ⟨fun eq => obscure (eq ▸ vivid), confused, fun h => confused (h pain vivid), clarity⟩
 
 -- V. Two kinds of necessity. 'there' denotes actual instantiation.
 -- The special force attributed to necessary existence is a separate premise.
@@ -317,13 +325,13 @@ theorem actualBodies {C P : Type} (m : Origin C P)
     (risk : ∀ c, m.actual c → (∀ p, m.has c p) → inclined → ¬ corrector →
       (∃ x, makes x ∧ x ≠ m.ego) →
       (¬ ∃ x, makes x ∧ x ≠ m.ego ∧ bodily x) → m.deceives c) :
-    ∃ x, m.actual x ∧ bodily x ∧ x ≠ m.ego := by
+    ∃ x, makes x ∧ m.actual x ∧ bodily x ∧ x ≠ m.ego := by
   obtain ⟨c, real, perfect, honest⟩ := nonDeception m adequacy source allP finite defect
   have external := activeOther m.ego makes aware joint receiving mental unbidden
   have h : ∃ x, makes x ∧ x ≠ m.ego ∧ bodily x :=
     Classical.byContradiction (fun lack => honest (risk c real perfect bias blind external lack))
   obtain ⟨x, h, ne, b⟩ := h
-  exact ⟨x, origin x h, b, ne⟩
+  exact ⟨x, h, origin x h, b, ne⟩
 
 theorem moreThanPilot {E : Type} (injury pain : E → Prop)
     (pilotOnly : Prop) (detached : pilotOnly → ∀ e, injury e → ¬ pain e)

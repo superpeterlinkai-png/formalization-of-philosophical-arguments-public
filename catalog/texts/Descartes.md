@@ -40,6 +40,14 @@ rank r < rank q ⟶ solved r) ⟶ solved q) ⟶ ∀ (n : ℕ), ∀ q, part q ⟶
 solved q
 ```
 
+**Back-translation**
+
+Assign natural-number ranks to the selected problems. Suppose that whenever every lower-ranked selected problem is solved, the selected problem in question is solved too. For any rank, all selected problems at or below it are solved.
+
+**Scope of the reconstruction**
+
+The ranking represents the order from simpler problems to harder ones. At rank zero the premise already gives a solution to every selected problem of that rank.
+
 [Lean 4 · orderedReview](../../corpus/chapters/Descartes.lean#L10)
 
 ```lean
@@ -72,6 +80,14 @@ q) ⟶ (∀ q, part q ⟶ (∀ r, part r ⟶ rank r < rank q ⟶ solved r) ⟶ s
 required q ⟶ solved q
 ```
 
+**Back-translation**
+
+If the list covers every required problem and solving lower-ranked listed problems suffices for each listed problem, every required problem is solved.
+
+**Scope of the reconstruction**
+
+The coverage premise encodes the success of enumeration. A method of checking for omissions is still needed.
+
 [Lean 4 · completeReview](../../corpus/chapters/Descartes.lean#L25)
 
 ```lean
@@ -85,11 +101,11 @@ theorem completeReview {Q : Type} (part required solved : Q → Prop) (rank : Q 
 
 **A reason for withholding assent**
 
-René Descartes · Discours de la méthode · [II, rule 1 (Cousin, 1824, I) · Med. I, 1641 p. 8](<https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_%28%C3%A9d._Cousin%29/Deuxi%C3%A8me_partie#:~:text=pr%C3%A9cipitation>)
+René Descartes · Discours de la méthode · [II, rule 1 (Cousin, 1824, I) · Med. I, 1641 p. 8](<https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_%28%C3%A9d._Cousin%29/Deuxi%C3%A8me_partie#:~:text=d%E2%80%99%C3%A9viter%20soigneusement%20la%20pr%C3%A9cipitation%20et%20la%20pr%C3%A9vention>)
 
 The first rule restricts acceptance to what is so clear and distinct that it affords no occasion for doubt. Applied to the opening procedure of Meditation I, a single surviving ground for doubt suffices for withholding assent.
 
-> précipitation
+> d’éviter soigneusement la précipitation et la prévention
 
 *Conditional inference*
 
@@ -104,6 +120,14 @@ Used by [DSC-004](#dsc-004) · [DSC-020](#dsc-020)
 evident j ⟶ ¬ doubt j) ⟶ ∀ j, doubt j ⟶ ¬ accept j
 ```
 
+**Back-translation**
+
+If only evident judgments are accepted and evidence of that kind leaves no ground for doubt, any judgment open to doubt is unaccepted.
+
+**Scope of the reconstruction**
+
+Acceptance is governed by an ideal policy. A ground for doubt leaves truth undecided.
+
 [Lean 4 · suspend](../../corpus/chapters/Descartes.lean#L33)
 
 ```lean
@@ -117,11 +141,11 @@ theorem suspend {J : Type} (accept evident doubt : J → Prop)
 
 **A suspended judgment can be true**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio I, 1641 p. 8 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=indubitata>)
+René Descartes · Meditationes de prima philosophia · [Meditatio I, 1641 p. 8 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=quam%20ab%20aperte%20falsis%20assensionem%20esse%20cohibendam>)
 
 Descartes says he can set aside opinions without undertaking to prove each false. In a model with one accepted claim and one doubtful claim, both are true. This shows how the policy of suspension can operate while leaving the truth of the doubtful claim open.
 
-> indubitata
+> quam ab aperte falsis assensionem esse cohibendam
 
 *Countermodel*
 
@@ -133,8 +157,17 @@ Uses [DSC-003](#dsc-003)
 
 ```text
 ∃ accept evident doubt right : 𝔹 ⟶ Prop, (∀ j, accept j ⟶ evident j) ∧ (∀ j, evident
-j ⟶ ¬ doubt j) ∧ (∃ j, accept j) ∧ ∃ j, doubt j ∧ ¬ accept j ∧ right j
+j ⟶ ¬ doubt j) ∧ (∀ j, right j) ∧ (∃ j, accept j) ∧ ∃ j, doubt j ∧ ¬ accept j ∧
+right j
 ```
+
+**Back-translation**
+
+In a model of two true claims, acceptance can require evidence and evidence can exclude doubt. At least one claim is accepted, and a claim open to doubt is withheld.
+
+**Scope of the reconstruction**
+
+Assigning truth to both is a consistency test. Descartes suspends his opinions without first determining their truth.
 
 [Lean 4 · suspensionCompatibleWithTruth](../../corpus/chapters/Descartes.lean#L40)
 
@@ -142,18 +175,18 @@ j ⟶ ¬ doubt j) ∧ (∃ j, accept j) ∧ ∃ j, doubt j ∧ ¬ accept j ∧ r
 theorem suspensionCompatibleWithTruth :
     ∃ accept evident doubt right : Bool → Prop,
     (∀ j, accept j → evident j) ∧ (∀ j, evident j → ¬ doubt j) ∧
-    (∃ j, accept j) ∧ ∃ j, doubt j ∧ ¬ accept j ∧ right j
+    (∀ j, right j) ∧ (∃ j, accept j) ∧ ∃ j, doubt j ∧ ¬ accept j ∧ right j
 ```
 
 ## DSC-005
 
 **A dream and a waking episode with the same present appearances**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio I, 1641 p. 10 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=obstupescam>)
+René Descartes · Meditationes de prima philosophia · [Meditatio I, 1641 p. 10 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=vigiliam%20a%20somno>)
 
 Moving his head and stretching out his hand seem to the meditator convincing marks of waking until he recalls similar thoughts in sleep. The proof strengthens similarity to equality of the appearances available for a test. Its conclusion concerns tests restricted to those appearances.
 
-> obstupescam
+> vigiliam a somno
 
 *Test under an exact match of present appearances*
 
@@ -168,6 +201,14 @@ Used by [DSC-006](#dsc-006) · [DSC-032](#dsc-032) · [DSC-033](#dsc-033)
 (waking a) ⟶ (¬ waking b) ⟶ (¬ ∃ test : S ⟶ Prop, ∀ w, test (seen w) ↔ waking w)
 ```
 
+**Back-translation**
+
+If a waking and a sleeping occasion have identical appearances, no predicate of appearances classifies every occasion correctly as waking or otherwise.
+
+**Scope of the reconstruction**
+
+The observation record is fixed in advance. Exact identity of records strengthens the resemblance described in the meditation.
+
 [Lean 4 · failedMark](../../corpus/chapters/Descartes.lean#L53)
 
 ```lean
@@ -180,11 +221,11 @@ theorem failedMark {W S : Type} (seen : W → S) (waking : W → Prop) (a b : W)
 
 **Two and three in waking and in sleep**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio I, 1641 p. 12 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=vigilem>)
+René Descartes · Meditationes de prima philosophia · [Meditatio I, 1641 p. 12 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=duo%20et%20tria%20simul%20juncta%20sunt%20quinque>)
 
 Descartes still takes two and three to make five when dreaming. The calculation is held constant while the waking status of the two episodes differs. This captures a stage of the meditation before the ensuing doubt about the very capacity for calculation.
 
-> vigilem
+> duo et tria simul juncta sunt quinque
 
 *Application*
 
@@ -200,6 +241,14 @@ Uses [DSC-005](#dsc-005)
 Prop, ∀ w, test (seen w) ↔ waking w) ∧ sum a = 5 ∧ sum b = 5)
 ```
 
+**Back-translation**
+
+If a waking and a sleeping occasion have identical appearances and the sum at every occasion equals two plus three, no test of appearances identifies every waking occasion correctly while excluding every sleeping one. Both sums equal five.
+
+**Scope of the reconstruction**
+
+Correct arithmetic is fixed by a universal premise. The meditator subsequently puts the reliability of calculation in question.
+
 [Lean 4 · dreamAndArithmetic](../../corpus/chapters/Descartes.lean#L61)
 
 ```lean
@@ -214,11 +263,11 @@ theorem dreamAndArithmetic {W S : Type} (seen : W → S) (waking : W → Prop) (
 
 **A present act and its bearer**
 
-René Descartes · Principia philosophiae · [I §7 · Med. II, 1641 p. 18](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=Ego%20cogito>)
+René Descartes · Principia philosophiae · [I §7 · Med. II, 1641 p. 18](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=Ego%20cogito%2C%20ergo%20sum%20est%20omnium%20prima>)
 
 The Principles ties the existence of the thinker to the very time of thinking. An act must be attributable to me for the first-person conclusion to follow. The bearer premise rules out such attribution in my absence, making explicit how much the reconstruction assumes about an act being mine.
 
-> Ego cogito
+> Ego cogito, ergo sum est omnium prima
 
 *Reconstruction*
 
@@ -234,6 +283,14 @@ Used by [DSC-008](#dsc-008) · [DSC-009](#dsc-009) · [DSC-012](#dsc-012)
 t
 ```
 
+**Back-translation**
+
+If no thought can be mine at any time of my absence, then at every time when some thought is mine I exist.
+
+**Scope of the reconstruction**
+
+The bearer premise already rules out a thought of mine without me at that time. The proof makes this commitment visible.
+
 [Lean 4 · thinkingNow](../../corpus/chapters/Descartes.lean#L71)
 
 ```lean
@@ -246,11 +303,11 @@ theorem thinkingNow {A T : Type} (mine thought : A → T → Prop) (present : T 
 
 **The deceiver and the subject of doubt**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio II, 1641 p. 18 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=pronuntiatum>)
+René Descartes · Meditationes de prima philosophia · [Meditatio II, 1641 p. 18 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=hoc%20pronuntiatum%3A%20ego%20sum%2C%20ego%20existo>)
 
 Even an exceptionally powerful deceiver has someone to deceive. The meditation returns to the act of conceiving or uttering the claim to exist. Both deception and active doubt supply an occasion of thinking in the model. What kind of thing the thinker is remains to be examined.
 
-> pronuntiatum
+> hoc pronuntiatum: ego sum, ego existo
 
 *Conditional inference*
 
@@ -267,6 +324,14 @@ thought a t) ⟶ (∀ t, doubt t ⟶ ∃ a, mine a t ∧ thought a t) ⟶ ∀ t,
 t ⟶ present t
 ```
 
+**Back-translation**
+
+If my absence excludes thoughts of mine, and deception and doubt each involve such a thought, I exist whenever I am deceived or doubt.
+
+**Scope of the reconstruction**
+
+The two sufficient occasions need not exhaust the acts of thought. The conclusion is indexed to their occurrence.
+
 [Lean 4 · deceivedOrDoubting](../../corpus/chapters/Descartes.lean#L77)
 
 ```lean
@@ -282,11 +347,11 @@ theorem deceivedOrDoubting {A T : Type} (mine thought : A → T → Prop)
 
 **An attempted denial of the thinker**
 
-René Descartes · Discours de la méthode · [IV, first principle (Cousin, 1824, I) · Med. II, 1641 p. 18](<https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_%28%C3%A9d._Cousin%29/Quatri%C3%A8me_partie#:~:text=pensois>)
+René Descartes · Discours de la méthode · [IV, first principle (Cousin, 1824, I) · Med. II, 1641 p. 18](<https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_%28%C3%A9d._Cousin%29/Quatri%C3%A8me_partie#:~:text=moi%20qui%20le%20pensois%20fusse%20quelque%20chose>)
 
 In trying to take everything as false, Descartes notices that he who thinks this must be something. The model applies that observation to the particular attempt to deny my own existence. It counts making that denial as an act of mine.
 
-> pensois
+> moi qui le pensois fusse quelque chose
 
 *Application*
 
@@ -301,6 +366,14 @@ Uses [DSC-007](#dsc-007)
 present t ⟶ ∀ a, thought a t ⟶ ¬ mine a t) ⟶ (∀ t, deniesSelf t ⟶ ∃ a, mine a t ∧
 thought a t) ⟶ ¬ ∃ t, deniesSelf t ∧ ¬ present t
 ```
+
+**Back-translation**
+
+If my absence excludes a thought of mine and denying my existence requires one, there is no time when I make that denial and fail to exist.
+
+**Scope of the reconstruction**
+
+The attempted denial is treated as a present act of mine. The test leaves persistence after the act open.
 
 [Lean 4 · attemptedDenial](../../corpus/chapters/Descartes.lean#L86)
 
@@ -333,6 +406,14 @@ Bool two times · false earlier · true later · thought I think · present I ex
 false ∧ ¬ present true
 ```
 
+**Back-translation**
+
+Two occasions can satisfy the rule that thought requires presence, with thought and existence on the first and no existence on the second.
+
+**Scope of the reconstruction**
+
+The ordered reading of the two labels is supplied in the example. The absent second occasion illustrates a limit of the inference.
+
 [Lean 4 · noPersistenceFromAct](../../corpus/chapters/Descartes.lean#L94)
 
 ```lean
@@ -346,11 +427,11 @@ theorem noPersistenceFromAct :
 
 **The changing wax and the limits of imagination**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio II, 1641 pp. 26–28 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=purgantur>)
+René Descartes · Meditationes de prima philosophia · [Meditatio II, 1641 pp. 26–28 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=odor%20expirat%2C%20color%20mutatur>)
 
 As wax warms, its smell, colour, shape and other sensible features alter. Descartes still judges it the same wax. He goes on to consider the many changes it can undergo beyond those he can picture. The formal argument separates the observed change in one piece from the further premise that a possible configuration escapes the images considered.
 
-> purgantur
+> odor expirat, color mutatur
 
 *Interpretive model*
 
@@ -364,6 +445,14 @@ hot ⟶ profile cold ≠ profile hot ⟶ ∀ (possible pictured : S ⟶ Prop), (
 s ∧ ¬ pictured s) ⟶ (∃ x y, piece x = piece y ∧ profile x ≠ profile y) ∧ ¬ (∀ s,
 possible s ⟶ pictured s)
 ```
+
+**Back-translation**
+
+Given the same piece with different cold and hot profiles and some possible profile left unpictured, one piece has different profiles on two occasions and imagination fails to cover every possibility.
+
+**Scope of the reconstruction**
+
+An unpictured possibility is a second input. Change observed in the heated wax alone cannot supply it.
 
 [Lean 4 · waxProfiles](../../corpus/chapters/Descartes.lean#L103)
 
@@ -380,11 +469,11 @@ theorem waxProfiles {T X S : Type} (piece : T → X) (profile : T → S)
 
 **What survives an erroneous perception of wax**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio II, 1641 p. 30 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=tangam>)
+René Descartes · Meditationes de prima philosophia · [Meditatio II, 1641 p. 30 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=si%20judico%20ceram%20esse>)
 
 Even if what I seem to see were something other than wax, it would remain true that I think I see it. The proof applies the earlier argument about the subject of a present act to this apparent perception. The inference to the perceiver survives the error about the object.
 
-> tangam
+> si judico ceram esse
 
 *Application*
 
@@ -399,6 +488,14 @@ Uses [DSC-007](#dsc-007)
 present t ⟶ ∀ a, thought a t ⟶ ¬ mine a t) ⟶ (∀ t, seems t ⟶ ∃ a, mine a t ∧ thought
 a t) ⟶ ∀ (t : T), (seems t) ⟶ (¬ wax t) ⟶ present t ∧ ¬ wax t
 ```
+
+**Back-translation**
+
+If every apparent perception counts as a thought of mine and absence excludes such a thought, then whenever wax seems present but is absent, I exist and the wax is absent.
+
+**Scope of the reconstruction**
+
+The case holds the error fixed. It tests what can be inferred about the perceiver without resolving the identity of the object.
 
 [Lean 4 · seemingAndBeing](../../corpus/chapters/Descartes.lean#L112)
 
@@ -415,11 +512,11 @@ theorem seemingAndBeing {A T : Type} (mine thought : A → T → Prop)
 
 **An unbidden idea from an internal source**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio III, 1641 p. 39 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=pendeant>)
+René Descartes · Meditationes de prima philosophia · [Meditatio III, 1641 p. 39 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=a%20voluntate%20mea%20non%20pendeant>)
 
 Ideas arrive independently of my will. Descartes entertains the possibility of a faculty in me, still unknown, that produces them. The example gives this faculty the entire productive role. It tests how much involuntariness alone can tell us about origin at this stage of the inquiry.
 
-> pendeant
+> a voluntate mea non pendeant
 
 *Countermodel*
 
@@ -431,6 +528,14 @@ false ego · true outside candidate · makes produces the idea · wills voluntar
 ∃ makes wills : 𝔹 ⟶ Prop, (∃ x, makes x) ∧ (∀ x, makes x ⟶ ¬ wills x) ∧ ¬ ∃ x, makes
 x ∧ x ≠ false
 ```
+
+**Back-translation**
+
+In a model with two candidates, someone produces the idea, every producer does so involuntarily, and nobody other than the thinker produces it.
+
+**Scope of the reconstruction**
+
+The labels single out an internal source and one alternative. The example puts an unknown faculty among the possibilities at this stage.
 
 [Lean 4 · involuntaryWithin](../../corpus/chapters/Descartes.lean#L121)
 
@@ -463,6 +568,14 @@ Used by [DSC-015](#dsc-015)
 ⟶ ∀ c, m.original c ⟶ c ≠ m.ego
 ```
 
+**Back-translation**
+
+If every original source actually exists and possesses each represented perfection, and I lack some represented perfection, every such source differs from me.
+
+**Scope of the reconstruction**
+
+The conclusion is universal over candidate sources. Their existence requires a further premise.
+
 [Lean 4 · beyondFinite](../../corpus/chapters/Descartes.lean#L147)
 
 ```lean
@@ -475,11 +588,11 @@ theorem beyondFinite {C P : Type} (m : Origin C P) (adequacy : Adequate m)
 
 **A single adequate source of the idea of infinity**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio III, 1641 pp. 43–44, 48 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=procederet>)
+René Descartes · Meditationes de prima philosophia · [Meditatio III, 1641 pp. 43–44, 48 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=substantia%20quae%20revera%20esset%20infinita>)
 
 Descartes treats the idea of infinite substance as positive and asks how it could originate in a finite thinker. The model supposes an original cause of the whole idea and takes its content to include every perfection under consideration. That scope explains why one source must possess all of them together. Its uniqueness remains open.
 
-> procederet
+> substantia quae revera esset infinita
 
 *Conditional inference*
 
@@ -493,9 +606,17 @@ Used by [DSC-017](#dsc-017)
 
 ```text
 ∀ (C P : 𝒰) (m : Origin C P), (Adequate m) ⟶ (∃ c, m.original c) ⟶ (∀ p,
-m.represents p) ⟶ (∃ p, ¬ m.has m.ego p) ⟶ ∃ c, m.actual c ∧ c ≠ m.ego ∧ ∀ p, m.has
-c p
+m.represents p) ⟶ (∃ p, ¬ m.has m.ego p) ⟶ ∃ c, m.original c ∧ m.actual c ∧ c ≠
+m.ego ∧ ∀ p, m.has c p
 ```
+
+**Back-translation**
+
+If every original source exists and possesses all represented perfections, one original source is given, the idea represents them all and I lack one, some actual original source other than me possesses them all.
+
+**Scope of the reconstruction**
+
+The one source is a bearer of the whole content. Uniqueness and the philosophical characterization of infinity remain open.
 
 [Lean 4 · onePerfectSource](../../corpus/chapters/Descartes.lean#L155)
 
@@ -503,18 +624,18 @@ c p
 theorem onePerfectSource {C P : Type} (m : Origin C P) (adequacy : Adequate m)
     (source : ∃ c, m.original c) (allP : ∀ p, m.represents p)
     (finite : ∃ p, ¬ m.has m.ego p) :
-    ∃ c, m.actual c ∧ c ≠ m.ego ∧ ∀ p, m.has c p
+    ∃ c, m.original c ∧ m.actual c ∧ c ≠ m.ego ∧ ∀ p, m.has c p
 ```
 
 ## DSC-016
 
 **Partial causes and the idea of unity**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio III, 1641 pp. 55–56 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=partiales>)
+René Descartes · Meditationes de prima philosophia · [Meditatio III, 1641 pp. 55–56 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=plures%20forte%20causas%20partiales>)
 
 Descartes considers a division of labour among partial causes and then invokes the idea of the unity of the perfections. The two-source example illustrates the proposal he rejects. His reply requires that the source of the idea of their inseparability also give the ideas of the perfections united. With causal adequacy, this supplies a single bearer.
 
-> partiales
+> plures forte causas partiales
 
 *Objection and conditional reply*
 
@@ -527,6 +648,14 @@ c cause · p perfection · has formal or eminent possession · unity source of t
 (unity : C ⟶ Prop) (gives has : C ⟶ P ⟶ Prop), (∃ c, unity c) ⟶ (∀ c, unity c ⟶ ∀ p,
 gives c p) ⟶ (∀ c p, gives c p ⟶ has c p) ⟶ ∃ c, unity c ∧ ∀ p, has c p)
 ```
+
+**Back-translation**
+
+Two causes may cover two perfections between them without either possessing both. In any domain, if a source of the idea of unity exists, each such source gives every relevant idea and giving implies possession, one source of unity possesses all the perfections.
+
+**Scope of the reconstruction**
+
+The reply depends on a source that gives the perfections together. Separate adequate causes alone supply only the distributed claim.
 
 [Lean 4 · splitPerfections](../../corpus/chapters/Descartes.lean#L166)
 
@@ -564,6 +693,14 @@ m.represents p) ⟶ (∃ p, ¬ m.has m.ego p) ⟶ (∀ c, m.deceives c ⟶ ∃ p
 Veracious m
 ```
 
+**Back-translation**
+
+Suppose at least one original source is given and every original source exists and possesses each represented perfection. If every perfection is represented, I lack one and every deceiver lacks one, there is an actual perfect nondeceiver.
+
+**Scope of the reconstruction**
+
+The conclusion requires a witness with all the listed perfections. It leaves the number of such witnesses open.
+
 [Lean 4 · nonDeception](../../corpus/chapters/Descartes.lean#L179)
 
 ```lean
@@ -596,6 +733,14 @@ Used by [DSC-020](#dsc-020) · [DSC-026](#dsc-026) · [DSC-044](#dsc-044)
 (∀ p, m.has c p) ⟶ ∀ x, Illuminated j x ⟶ ¬ j.right x ⟶ m.deceives c) ⟶ Guarantee j
 ```
 
+**Back-translation**
+
+If there is an actual perfect nondeceiver, and any false clear and distinct perception would make every actual perfect being deceptive, all clear and distinct perceptions are true.
+
+**Scope of the reconstruction**
+
+Attributing a fault in this exercise of the faculty to its giver is an explicit premise.
+
 [Lean 4 · clearRule](../../corpus/chapters/Descartes.lean#L203)
 
 ```lean
@@ -610,11 +755,11 @@ theorem clearRule {C P J : Type} (m : Origin C P) (j : Judgment J)
 
 **Avoiding error by limiting assent**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio IV, 1641 pp. 70, 74 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=abstineam>)
+René Descartes · Meditationes de prima philosophia · [Meditatio IV, 1641 pp. 70, 74 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=a%20judicio%20ferendo%20abstineam>)
 
 A judgment ventured beyond clear and distinct perception can go wrong. Descartes recommends abstaining in that case. The proof combines that restraint with the truth of what is clearly and distinctly perceived and allows either affirmation or denial to count as assent.
 
-> abstineam
+> a judicio ferendo abstineam
 
 *Conditional inference*
 
@@ -628,6 +773,14 @@ Used by [DSC-020](#dsc-020)
 ∀ (J : 𝒰) (j : Judgment J), (Guarantee j) ⟶ (∀ x, ¬ Illuminated j x ⟶ ¬ j.assent x)
 ⟶ ¬ ∃ x, j.assent x ∧ ¬ j.right x
 ```
+
+**Back-translation**
+
+If clear and distinct contents are true and assent is withheld wherever either condition fails, no false content receives assent.
+
+**Scope of the reconstruction**
+
+Judgments may be affirmative or negative. Withholding assent is a response to a judgment and receives no truth value of its own here.
 
 [Lean 4 · restraint](../../corpus/chapters/Descartes.lean#L212)
 
@@ -663,6 +816,14 @@ m.deceives c) ⟶ (∀ x, j.assent x ⟶ Illuminated j x) ⟶ ¬ ∃ x, j.assent
 x
 ```
 
+**Back-translation**
+
+Suppose the idea has at least one original source and every original source is actual and possesses every represented perfection. The idea represents all perfections, and I lack at least one. Anyone who deceives lacks some perfection. A false clear and distinct perception would implicate every actual perfect being in deceit. If I assent only to clear and distinct perceptions, I assent to no falsehood.
+
+**Scope of the reconstruction**
+
+This proof uses the argument of Meditation III to support the rule of IV. It does not establish that every listed premise is indispensable.
+
 [Lean 4 · disciplinedAssent](../../corpus/chapters/Descartes.lean#L218)
 
 ```lean
@@ -680,11 +841,11 @@ theorem disciplinedAssent {C P J : Type} (m : Origin C P) (j : Judgment J)
 
 **True by chance despite an improper decision**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio IV, 1641 p. 70 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=carebo>)
+René Descartes · Meditationes de prima philosophia · [Meditatio IV, 1641 p. 70 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=non%20ideo%20culpa%20carebo>)
 
 A person who decides without clear perception may happen upon the truth. The example gives every endorsed judgment a true content while letting one lack the required evidence. The quality of the decision is therefore a separate issue even when all the decisions turn out well.
 
-> carebo
+> non ideo culpa carebo
 
 *Countermodel*
 
@@ -696,6 +857,14 @@ Bool two judgments · Guarantee truth where illuminated · assent endorsement ·
 ∃ j : Judgment 𝔹, Guarantee j ∧ (∀ x, j.assent x ⟶ j.right x) ∧ (∃ x, Illuminated j
 x) ∧ ∃ x, j.assent x ∧ ¬ Illuminated j x
 ```
+
+**Back-translation**
+
+In a pair of judgments every clear and distinct content can be true and every endorsed content true, while one content is clear and distinct and another is endorsed without being both clear and distinct.
+
+**Scope of the reconstruction**
+
+The existence of a lucky true judgment shows why truth alone fails to vindicate the decision to judge.
 
 [Lean 4 · luckyAssent](../../corpus/chapters/Descartes.lean#L231)
 
@@ -709,42 +878,56 @@ theorem luckyAssent :
 
 **A pain can be clear without being distinct**
 
-René Descartes · Principia philosophiae · [I §§45–46](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=Exemplo%20doloris>)
+René Descartes · Principia philosophiae · [I §§45–46](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=clarissima%20quidem%20in%20eo%20est%20ista%20perceptio%20doloris>)
 
-Intense pain can be vividly present while the sufferer confuses it with an obscure judgment about its bodily cause. The example supplies a clear experience lacking distinctness. Under the rule of restraint, assent to the confused judgment must wait.
+The sufferer perceives pain vividly, yet commonly mixes that perception with an obscure judgment about what is in the painful part. Descartes uses this case to explain why clarity can occur without distinctness. His definition of distinct perception in §45 requires clarity and excludes obscure admixtures.
 
-> Exemplo doloris
+> clarissima quidem in eo est ista perceptio doloris
 
 *Application*
 
-pain perceptual judgment · clear vivid disclosure · distinct separated from an obscure attribution · rule restraint
+pain perception of pain · attribution judgment about what is in the affected part · contains includes as a component of what is perceived · clear vivid disclosure · distinct free of obscure admixture
 
 **Formal logic**
 
 ```text
-∀ (J : 𝒰) (j : Judgment J) (pain : J), (j.clear pain) ⟶ (¬ j.distinct pain) ⟶ (∀ x,
-j.assent x ⟶ Illuminated j x) ⟶ (∃ x, j.clear x ∧ ¬ j.assent x) ∧ ¬ (∀ x, j.clear x
-⟶ j.distinct x)
+∀ (J : 𝒰) (j : Judgment J) (contains : J ⟶ J ⟶ Prop), (∀ x, j.distinct x ⟶ j.clear
+x) ⟶ (∀ x y, j.distinct x ⟶ contains x y ⟶ j.clear y) ⟶ ∀ (pain attribution : J),
+j.clear pain ⟶ contains pain attribution ⟶ ¬ j.clear attribution ⟶ pain ≠
+attribution ∧ ¬ j.distinct pain ∧ ¬ (∀ x, j.clear x ⟶ j.distinct x) ∧ (∀ x,
+j.distinct x ⟶ j.clear x)
 ```
 
-[Lean 4 · painWithoutDistinction](../../corpus/chapters/Descartes.lean#L238)
+**Back-translation**
+
+Suppose distinct perceptions are clear and contain only clear elements. If the perception of pain is clear but includes an obscure attribution, it differs from that attribution and lacks distinctness. Clarity can then occur without distinctness, while distinctness still requires clarity.
+
+**Scope of the reconstruction**
+
+The obscure judgment about the affected body is represented separately. Inclusion models the confusion described in §46. No general rule of assent is required.
+
+[Lean 4 · painWithoutDistinction](../../corpus/chapters/Descartes.lean#L241)
 
 ```lean
 theorem painWithoutDistinction {J : Type} (j : Judgment J)
-    (pain : J) (vivid : j.clear pain) (confusion : ¬ j.distinct pain)
-    (rule : ∀ x, j.assent x → Illuminated j x) :
-    (∃ x, j.clear x ∧ ¬ j.assent x) ∧ ¬ (∀ x, j.clear x → j.distinct x)
+    (contains : J → J → Prop)
+    (clarity : ∀ x, j.distinct x → j.clear x)
+    (separation : ∀ x y, j.distinct x → contains x y → j.clear y)
+    (pain attribution : J) (vivid : j.clear pain)
+    (mixed : contains pain attribution) (obscure : ¬ j.clear attribution) :
+    pain ≠ attribution ∧ ¬ j.distinct pain ∧
+    ¬ (∀ x, j.clear x → j.distinct x) ∧ (∀ x, j.distinct x → j.clear x)
 ```
 
 ## DSC-023
 
 **Inseparability without actual instances**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio V, 1641 p. 80 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=sophisma>)
+René Descartes · Meditationes de prima philosophia · [Meditatio V, 1641 p. 80 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=montem%20cui%20desit%20vallis>)
 
 Descartes grants the force of the mountain example. Thinking of a mountain brings a valley with it. Even if they occur together in every scenario considered, the actual scenario may contain neither. The test concerns the inference from this kind of inseparability to existence.
 
-> sophisma
+> montem cui desit vallis
 
 *Countermodel*
 
@@ -757,7 +940,15 @@ Bool scenarios · peak mountain present · valley valley present · real actual 
 w) ∧ ¬ ∃ w, real w ∧ peak w
 ```
 
-[Lean 4 · mountainAndValley](../../corpus/chapters/Descartes.lean#L247)
+**Back-translation**
+
+There can be two scenarios, each containing a mountain exactly when it contains a valley, with at least one mountain scenario and at least one actual scenario. No actual scenario contains a mountain.
+
+**Scope of the reconstruction**
+
+The scenarios test a move from inseparability in thought to existence. Their designation as actual is supplied independently.
+
+[Lean 4 · mountainAndValley](../../corpus/chapters/Descartes.lean#L255)
 
 ```lean
 theorem mountainAndValley :
@@ -787,7 +978,15 @@ N natures · P attributes · g divine nature · e necessary existence · essenti
 essential n e ⟶ there n) ⟶ essential g e ∧ there g
 ```
 
-[Lean 4 · necessaryExistence](../../corpus/chapters/Descartes.lean#L255)
+**Back-translation**
+
+If every perfection is essential to the divine nature, necessary existence is a perfection and any nature with that essential attribute is instantiated, necessary existence is essential to the divine nature and that nature is instantiated.
+
+**Scope of the reconstruction**
+
+The last premise gives necessary existence its special force. Its philosophical justification is left visible.
+
+[Lean 4 · necessaryExistence](../../corpus/chapters/Descartes.lean#L263)
 
 ```lean
 theorem necessaryExistence {N P : Type} (g : N) (e : P) (perfection : P → Prop)
@@ -817,7 +1016,15 @@ true divine candidate · false another nature · Unit the existence predicate as
 there n) ∧ ¬ there true
 ```
 
-[Lean 4 · withoutExistentialForce](../../corpus/chapters/Descartes.lean#L262)
+**Back-translation**
+
+Among two natures and a single attribute, the designated nature can have every listed attribute essentially while some nature is instantiated and the designated one is uninstantiated.
+
+**Scope of the reconstruction**
+
+The test removes the premise connecting essential existence to actual instantiation. A different nature supplies the actual instance.
+
+[Lean 4 · withoutExistentialForce](../../corpus/chapters/Descartes.lean#L270)
 
 ```lean
 theorem withoutExistentialForce :
@@ -829,11 +1036,11 @@ theorem withoutExistentialForce :
 
 **Truth of a faithfully remembered demonstration**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio V, 1641 pp. 84–86 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=collegi>)
+René Descartes · Meditationes de prima philosophia · [Meditatio V, 1641 pp. 84–86 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=recorder%20me%20clare%20et%20distincte%20perspexisse>)
 
 The meditator may cease to attend to the steps of a demonstration and still remember having seen them clearly. The reconstruction relates that memory to the earlier perception. Applying the guarantee to that earlier act presupposes fidelity about the character of the evidence.
 
-> collegi
+> recorder me clare et distincte perspexisse
 
 *Conditional inference*
 
@@ -851,7 +1058,15 @@ Used by [DSC-041](#dsc-041)
 J ⟶ Prop), (∀ x, recalls x ⟶ Illuminated j x) ⟶ ∀ x, recalls x ⟶ j.right x
 ```
 
-[Lean 4 · rememberedProof](../../corpus/chapters/Descartes.lean#L268)
+**Back-translation**
+
+Suppose an actual perfect nondeceiver exists and any false clear and distinct perception would make every actual perfect being deceptive. If every recalled judgment was originally perceived clearly and distinctly, every recalled judgment is true.
+
+**Scope of the reconstruction**
+
+The evidence is indexed to the original judgment. Fidelity of present recollection is stipulated.
+
+[Lean 4 · rememberedProof](../../corpus/chapters/Descartes.lean#L276)
 
 ```lean
 theorem rememberedProof {C P J : Type} (m : Origin C P) (j : Judgment J)
@@ -866,11 +1081,11 @@ theorem rememberedProof {C P J : Type} (m : Origin C P) (j : Judgment J)
 
 **Current recollection without the former evidence**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio V, 1641 pp. 84–86 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=recurratque>)
+René Descartes · Meditationes de prima philosophia · [Meditatio V, 1641 pp. 84–86 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=memoria%20judicii%20ante%20facti>)
 
 Descartes distinguishes recalling a past judgment from recalling having perceived its grounds clearly. In this test, one remembered judgment did have the relevant evidence and another was false. A guarantee restricted to clear and distinct perceptions is consistent with both memories.
 
-> recurratque
+> memoria judicii ante facti
 
 *Countermodel*
 
@@ -883,7 +1098,15 @@ recalls apparent memory · Illuminated earlier clear and distinct perception · 
 j x) ∧ (∃ x, recalls x ∧ ¬ j.right x)
 ```
 
-[Lean 4 · ungroundedRecall](../../corpus/chapters/Descartes.lean#L277)
+**Back-translation**
+
+In a pair of judgments every clear and distinct content can be true while one recollection concerns such a content and another recollection concerns a false content.
+
+**Scope of the reconstruction**
+
+Recall here reports a judgment, with no universal guarantee about recollection of its grounds.
+
+[Lean 4 · ungroundedRecall](../../corpus/chapters/Descartes.lean#L285)
 
 ```lean
 theorem ungroundedRecall :
@@ -895,11 +1118,11 @@ theorem ungroundedRecall :
 
 **Separate existence and real distinction**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 97–98 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html>)
+René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 97–98 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=potest%20saltem%20a%20Deo%20seorsim%20poni>)
 
 The meditator understands himself as thinking and unextended, and body as extended and unthinking. Divine power is taken to make separate realization possible wherever a clear and distinct separate conception is available. Either direction of separation precludes identity. The two possibilities need not be realized together.
 
-> seorsim
+> potest saltem a Deo seorsim poni
 
 *Conditional inference*
 
@@ -914,7 +1137,15 @@ body) ⟶ (conceiveApart body mind) ⟶ mind ≠ body ∧ (∃ w, present w mind
 body) ∧ (∃ w, present w body ∧ ¬ present w mind)
 ```
 
-[Lean 4 · separateSubstances](../../corpus/chapters/Descartes.lean#L286)
+**Back-translation**
+
+Suppose that whenever one thing is clearly and distinctly conceived apart from another, some possible arrangement contains the first without the second. If mind and body can each be conceived in this way apart from the other, they differ. One arrangement contains mind without body and another contains body without mind.
+
+**Scope of the reconstruction**
+
+The realization premise represents the appeal to divine power. The two arrangements must differ because they give opposite answers about which of mind and body is present.
+
+[Lean 4 · separateSubstances](../../corpus/chapters/Descartes.lean#L294)
 
 ```lean
 theorem separateSubstances {X W : Type} (conceiveApart : X → X → Prop)
@@ -929,11 +1160,11 @@ theorem separateSubstances {X W : Type} (conceiveApart : X → X → Prop)
 
 **From sensory reception to another agent**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 99–100 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=cooperante>)
+René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 99–100 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=me%20non%20cooperante>)
 
 The use of a passive faculty for receiving ideas requires an active faculty producing them. Descartes stresses the absence of prior intellection and cooperation. Excluding a source in the thinker requires an additional assumption about how such a source would work, particularly in view of the earlier possibility in DSC-013.
 
-> cooperante
+> me non cooperante
 
 *Conditional inference*
 
@@ -948,7 +1179,15 @@ Used by [DSC-030](#dsc-030)
 ego ⟶ aware ∨ joint) ⟶ (¬ aware ∧ ¬ joint) ⟶ ∃ x, makes x ∧ x ≠ ego
 ```
 
-[Lean 4 · activeOther](../../corpus/chapters/Descartes.lean#L298)
+**Back-translation**
+
+Assume that something produces the idea and that my producing it would involve prior awareness or cooperation. In the absence of both, some producer differs from me.
+
+**Scope of the reconstruction**
+
+The condition on my own production excludes the involuntary, unknown internal faculty entertained earlier. The condition needs an account of mental activity.
+
+[Lean 4 · activeOther](../../corpus/chapters/Descartes.lean#L306)
 
 ```lean
 theorem activeOther {X : Type} (ego : X) (makes : X → Prop)
@@ -962,15 +1201,15 @@ theorem activeOther {X : Type} (ego : X) (makes : X → Prop)
 
 **The corporeal source of sensory ideas**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 99–100 · III, p. 58 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=propensionem>)
+René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 99–100 · III, p. 58 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=magnam%20propensionem%20ad%20credendum>)
 
 Descartes finds a strong inclination to ascribe sensory ideas to bodies and no faculty for detecting a wholesale substitution of another source. The reconstruction states precisely when allowing the inclination to mislead would count as divine deception. It concludes that some corporeal source exists while leaving the accuracy of particular sensations open.
 
-> propensionem
+> magnam propensionem ad credendum
 
 *Conditional inference*
 
-m causal model from III · makes produces ideas · inclined tendency to attribute them to bodies · corrector faculty to detect a substitute · risk deception condition
+m causal model from III · makes produces ideas · inclined tendency to attribute them to bodies · corrector faculty to detect a substitute · risk deception condition · aware prior intellection · joint cooperation · bodily corporeal nature
 
 Uses [DSC-017](#dsc-017) · [DSC-029](#dsc-029)
 
@@ -983,10 +1222,18 @@ m.represents p) ⟶ (∃ p, ¬ m.has m.ego p) ⟶ (∀ c, m.deceives c ⟶ ∃ p
 ⟶ (makes m.ego ⟶ aware ∨ joint) ⟶ (¬ aware ∧ ¬ joint) ⟶ (inclined) ⟶ (¬ corrector) ⟶
 (∀ x, makes x ⟶ m.actual x) ⟶ (∀ c, m.actual c ⟶ (∀ p, m.has c p) ⟶ inclined ⟶ ¬
 corrector ⟶ (∃ x, makes x ∧ x ≠ m.ego) ⟶ (¬ ∃ x, makes x ∧ x ≠ m.ego ∧ bodily x) ⟶
-m.deceives c) ⟶ ∃ x, m.actual x ∧ bodily x ∧ x ≠ m.ego
+m.deceives c) ⟶ ∃ x, makes x ∧ m.actual x ∧ bodily x ∧ x ≠ m.ego
 ```
 
-[Lean 4 · actualBodies](../../corpus/chapters/Descartes.lean#L309)
+**Back-translation**
+
+Suppose the idea represents every perfection, has an original source, and every such source exists and possesses them all. I lack a perfection, as does any deceiver. Sensory ideas have actual producers. My producing them would require prior awareness or cooperation, both absent. Given my inclination to believe in bodies and no means of correction, assume that external production without any external bodily producer would implicate every actual perfect being in deceit. Then some actual bodily producer differs from me.
+
+**Scope of the reconstruction**
+
+The deception condition concerns the wholesale origin of sensory ideas and leaves the accuracy of particular qualities open. The perfect source of the idea of infinity and the producer of sensory ideas play distinct logical roles.
+
+[Lean 4 · actualBodies](../../corpus/chapters/Descartes.lean#L317)
 
 ```lean
 theorem actualBodies {C P : Type} (m : Origin C P)
@@ -1000,18 +1247,18 @@ theorem actualBodies {C P : Type} (m : Origin C P)
     (risk : ∀ c, m.actual c → (∀ p, m.has c p) → inclined → ¬ corrector →
       (∃ x, makes x ∧ x ≠ m.ego) →
       (¬ ∃ x, makes x ∧ x ≠ m.ego ∧ bodily x) → m.deceives c) :
-    ∃ x, m.actual x ∧ bodily x ∧ x ≠ m.ego
+    ∃ x, makes x ∧ m.actual x ∧ bodily x ∧ x ≠ m.ego
 ```
 
 ## DSC-031
 
 **Against the model of a detached pilot**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 p. 102 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=nauta>)
+René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 p. 102 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=nauta%20adest%20navigio>)
 
 A pilot observes damage to his ship. The meditator feels pain when injured. The proposed account of mere intellectual registration excludes that felt response, so the occurrence of pain with injury counts against it. Explaining the union of mind and body takes further work.
 
-> nauta
+> nauta adest navigio
 
 *Conditional inference*
 
@@ -1024,7 +1271,15 @@ injury bodily damage · pain felt pain · pilotOnly purely intellectual registra
 ¬ pain e) ⟶ (∃ e, injury e ∧ pain e) ⟶ ¬ pilotOnly
 ```
 
-[Lean 4 · moreThanPilot](../../corpus/chapters/Descartes.lean#L328)
+**Back-translation**
+
+If the detached-pilot account excludes pain whenever there is injury, an injury accompanied by pain rules out that account.
+
+**Scope of the reconstruction**
+
+The premise identifies the limitation of mere observation. A positive account of bodily union needs more.
+
+[Lean 4 · moreThanPilot](../../corpus/chapters/Descartes.lean#L336)
 
 ```lean
 theorem moreThanPilot {E : Type} (injury pain : E → Prop)
@@ -1036,11 +1291,11 @@ theorem moreThanPilot {E : Type} (injury pain : E → Prop)
 
 **The same pain with a different site of injury**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 111, 113–114 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=porriguntur>)
+René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 111, 113–114 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=nervi%20a%20pede%20ad%20cerebrum>)
 
 A disturbance farther along the nerve can produce the cerebral motion usually caused by injury to the foot. If the same motion elicits the same sensation, pain felt in the foot can accompany different sites of injury. The argument leaves the usual reliability of the sensation untouched.
 
-> porriguntur
+> nervi a pede ad cerebrum
 
 *Application*
 
@@ -1056,7 +1311,15 @@ Uses [DSC-005](#dsc-005)
 (sensation (brain w)) ↔ foot w)
 ```
 
-[Lean 4 · misleadingPain](../../corpus/chapters/Descartes.lean#L334)
+**Back-translation**
+
+Whenever two episodes have the same brain motion and differ about foot injury, a sensation determined by that motion cannot by itself decide foot injury correctly in every episode.
+
+**Scope of the reconstruction**
+
+A common sensation function is assumed. Ordinary diagnostic success remains compatible with this failure in a pair.
+
+[Lean 4 · misleadingPain](../../corpus/chapters/Descartes.lean#L342)
 
 ```lean
 theorem misleadingPain {W B S : Type} (brain : W → B) (sensation : B → S)
@@ -1069,11 +1332,11 @@ theorem misleadingPain {W B S : Type} (brain : W → B) (sensation : B → S)
 
 **Memory extends the marks available for waking**
 
-René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 114–116 · I, p. 10 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=interruptione>)
+René Descartes · Meditationes de prima philosophia · [Meditatio VI, 1641 pp. 114–116 · I, p. 10 (Buchenau, 1913)](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html#:~:text=cum%20tota%20reliqua%20vita%20connecto>)
 
 At the end of Meditation VI, Descartes calls on memory to connect what he perceives with the rest of his life. Given his premise about dreams, this continuity distinguishes the episodes left alike by present appearance. Checking the truth of particular perceptions also brings the senses and intellect into play.
 
-> interruptione
+> cum tota reliqua vita connecto
 
 *Interpretive model*
 
@@ -1089,7 +1352,15 @@ Uses [DSC-005](#dsc-005)
 S ⟶ Prop, ∀ w, test (seen w) ↔ waking w) ∧ joined a ∧ ¬ joined b)
 ```
 
-[Lean 4 · widerEvidence](../../corpus/chapters/Descartes.lean#L341)
+**Back-translation**
+
+Suppose two appearances match, the first connects to the rest of life, the second occurs in sleep and no sleeping episode has this connection. The first episode is waking, appearances alone cannot decide waking throughout, and only the first of the pair connects.
+
+**Scope of the reconstruction**
+
+Continuity is a sufficient mark under the no-dream premise. The proof leaves waking episodes with incomplete memories open.
+
+[Lean 4 · widerEvidence](../../corpus/chapters/Descartes.lean#L349)
 
 ```lean
 theorem widerEvidence {W S : Type} (seen : W → S) (waking joined : W → Prop)
@@ -1121,7 +1392,15 @@ R ⟶ Prop), (∀ r, space r ⟶ extended r) ⟶ (∀ r, extended r ⟶ ∃ x, b
 ⟶ ¬ ∃ r, space r ∧ ¬ ∃ x, body x ∧ fills x r
 ```
 
-[Lean 4 · noVacuum](../../corpus/chapters/Descartes.lean#L351)
+**Back-translation**
+
+If all space is extended and every extended region has a corporeal occupant, no region of space is empty of bodies.
+
+**Scope of the reconstruction**
+
+The dependence of extension on a bodily bearer is a premise. Imperceptible matter counts as a possible occupant.
+
+[Lean 4 · noVacuum](../../corpus/chapters/Descartes.lean#L359)
 
 ```lean
 theorem noVacuum {R X : Type} (space : R → Prop) (extended : R → Prop)
@@ -1154,7 +1433,15 @@ Used by [DSC-036](#dsc-036)
 state t) ⟶ ∀ (n : ℕ), (∀ t, t < n ⟶ ¬ impact t) ⟶ state n = state 0
 ```
 
-[Lean 4 · inertia](../../corpus/chapters/Descartes.lean#L360)
+**Back-translation**
+
+Suppose the sampled state is preserved over any step free of outside intervention. If all steps before a chosen observation are free of intervention, its state equals the initial state.
+
+**Scope of the reconstruction**
+
+Discrete sampling and the choice of state variables determine what counts as persistence.
+
+[Lean 4 · inertia](../../corpus/chapters/Descartes.lean#L368)
 
 ```lean
 theorem inertia {S : Type} (state : Nat → S) (impact : Nat → Prop)
@@ -1166,11 +1453,11 @@ theorem inertia {S : Type} (state : Nat → S) (impact : Nat → Prop)
 
 **A change of state points to an intervention**
 
-René Descartes · Principia philosophiae · [II §§37–38](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=proiecta>)
+René Descartes · Principia philosophiae · [II §§37–38](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=proiecta%20perseuerent%20aliquandiu%20in%20motu>)
 
 A projectile continues after leaving the thrower’s hand and is gradually slowed by air or another fluid. Applied in reverse, the persistence argument locates some intervention between launch and an observed change. The inference alone cannot identify the intervening body.
 
-> proiecta
+> proiecta perseuerent aliquandiu in motu
 
 *Application*
 
@@ -1185,7 +1472,15 @@ Uses [DSC-035](#dsc-035)
 state t) ⟶ ∀ (n : ℕ), (state n ≠ state 0) ⟶ ∃ t, t < n ∧ impact t
 ```
 
-[Lean 4 · interruptedFlight](../../corpus/chapters/Descartes.lean#L369)
+**Back-translation**
+
+Suppose the sampled state stays the same over every step free of outside intervention. If a later observation differs from the initial state, some earlier step involved outside intervention.
+
+**Scope of the reconstruction**
+
+The intervention need not be identified or unique. Persistence between sampled times is beyond this model.
+
+[Lean 4 · interruptedFlight](../../corpus/chapters/Descartes.lean#L377)
 
 ```lean
 theorem interruptedFlight {S : Type} (state : Nat → S) (impact : Nat → Prop)
@@ -1215,7 +1510,15 @@ Used by [DSC-038](#dsc-038) · [DSC-039](#dsc-039) · [DSC-040](#dsc-040)
 ∀ (free memory : Ground ⟶ Prop) (p : Ground), (Licensed free memory p ↔ free p)
 ```
 
-[Lean 4 · independentInput](../../corpus/chapters/Descartes.lean#L398)
+**Back-translation**
+
+For any distribution of independent grounds and memories, each input has a finite licensed derivation exactly when it has independent warrant.
+
+**Scope of the reconstruction**
+
+The recursive rule already calls for a derivation of every input, including the very input sought. The equivalence tests that rule.
+
+[Lean 4 · independentInput](../../corpus/chapters/Descartes.lean#L406)
 
 ```lean
 theorem independentInput (free memory : Ground → Prop) (p : Ground) :
@@ -1226,11 +1529,11 @@ theorem independentInput (free memory : Ground → Prop) (p : Ground) :
 
 **The causal premise and the remaining grounds in two periods of attention**
 
-René Descartes · Principia philosophiae · [I §13 · Med. III, 1641 p. 52 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=semper%20ad>)
+René Descartes · Principia philosophiae · [I §13 · Med. III, 1641 p. 52 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=non%20potest%20semper%20ad%20illas%20attendere>)
 
 Descartes reports difficulty recalling the reason why the idea of a more perfect being requires a more perfect cause. In a constructed schedule, attention first takes in causal adequacy and later the other four inputs. Every input gets attention once. Neither phase by itself supplies independent support for the entire list.
 
-> semper ad
+> non potest semper ad illas attendere
 
 *Constructed schedule*
 
@@ -1245,7 +1548,15 @@ Uses [DSC-037](#dsc-037)
 false) p
 ```
 
-[Lean 4 · dividedAttention](../../corpus/chapters/Descartes.lean#L414)
+**Back-translation**
+
+Consider attention to causal adequacy alone followed by attention to the other four inputs. Every input receives attention at some stage and at least one at the second stage. Neither stage licenses all five, even with the first stage available in memory.
+
+**Scope of the reconstruction**
+
+These five inputs and their distribution are chosen to illustrate what a lapse of attention can remove.
+
+[Lean 4 · dividedAttention](../../corpus/chapters/Descartes.lean#L422)
 
 ```lean
 theorem dividedAttention :
@@ -1257,11 +1568,11 @@ theorem dividedAttention :
 
 **Retaining the causal premise in the two-stage example**
 
-René Descartes · Principia philosophiae · [I §13 · Med. III, 1641 p. 52 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=praemissas>)
+René Descartes · Principia philosophiae · [I §13 · Med. III, 1641 p. 52 (Buchenau, 1913)](<https://la.wikisource.org/wiki/Principia_philosophiae#:~:text=ad%20praemissas%2C%20ex%20quibus%20ea%20deduxit>)
 
 In the schedule of DSC-038 the only ground absent from the second phase is causal adequacy. Retaining that ground independently completes the list. The equivalence records the consequence of this allocation of attention. Descartes gives no such timetable.
 
-> praemissas
+> ad praemissas, ex quibus ea deduxit
 
 *Consequence of the schedule in DSC-038*
 
@@ -1278,7 +1589,15 @@ Used by [DSC-043](#dsc-043)
 kept q)) (focus false) p) ↔ kept .adequacy)
 ```
 
-[Lean 4 · retentionThreshold](../../corpus/chapters/Descartes.lean#L428)
+**Back-translation**
+
+For any choice of what is independently retained from attention to causal adequacy alone, the next stage, which attends to the four other inputs, licenses all five exactly when adequacy is independently retained.
+
+**Scope of the reconstruction**
+
+The other four are already attended to. Changing their distribution can change the retention requirement.
+
+[Lean 4 · retentionThreshold](../../corpus/chapters/Descartes.lean#L436)
 
 ```lean
 theorem retentionThreshold (kept : Ground → Prop) :
@@ -1311,7 +1630,15 @@ Used by [DSC-041](#dsc-041) · [DSC-042](#dsc-042) · [DSC-043](#dsc-043)
 memory p) ⟶ (∀ p, free p ⟶ Holds m p) ⟶ Veracious m
 ```
 
-[Lean 4 · groundedVeracity](../../corpus/chapters/Descartes.lean#L443)
+**Back-translation**
+
+If every input is licensed and every independently warranted input is true in a given causal model, that model has an actual perfect nondeceiver.
+
+**Scope of the reconstruction**
+
+The conclusion inherits both the finite licensing rule and the soundness assumption for independent inputs.
+
+[Lean 4 · groundedVeracity](../../corpus/chapters/Descartes.lean#L451)
 
 ```lean
 theorem groundedVeracity {C P : Type} (m : Origin C P) (free memory : Ground → Prop)
@@ -1346,7 +1673,15 @@ c) ⟶ ∀ (recalls : J ⟶ Prop), (∀ w, live w ⟶ ∀ x, recalls x ⟶ Illum
 ∀ x, recalls x ⟶ (j actual).right x ∧ ¬ ∃ w, live w ∧ ¬ (j w).right x
 ```
 
-[Lean 4 · laterWarrant](../../corpus/chapters/Descartes.lean#L452)
+**Back-translation**
+
+Include the actual case among the live alternatives. Suppose every input is licensed and the independently warranted inputs hold in every live alternative. In each such alternative, a false clear and distinct perception would make every actual perfect being deceptive, and each recalled judgment was perceived clearly and distinctly. Every recalled judgment is true in the actual case and false in no live alternative.
+
+**Scope of the reconstruction**
+
+The same recalled contents and warranted inputs are held fixed. The result depends on which alternatives remain live.
+
+[Lean 4 · laterWarrant](../../corpus/chapters/Descartes.lean#L460)
 
 ```lean
 theorem laterWarrant {W C P J : Type} (live : W → Prop)
@@ -1372,7 +1707,7 @@ The machine example distinguishes the idea of an artifice from its formal or emi
 
 *Countermodel*
 
-causalCase b candidate source with one represented perfection iff b · Holds truth of an input · Veracious actual perfect nondeceiver
+causalCase b the one perfection is always represented, its candidate source possesses it exactly when b holds · Holds truth of an input · Veracious actual perfect nondeceiver
 
 Uses [DSC-040](#dsc-040)
 
@@ -1385,7 +1720,15 @@ Used by [DSC-043](#dsc-043) · [DSC-044](#dsc-044)
 b) .adequacy ↔ b = true) ∧ (Veracious (causalCase b) ↔ b = true))
 ```
 
-[Lean 4 · causalVariation](../../corpus/chapters/Descartes.lean#L480)
+**Back-translation**
+
+Both models have an original source, represent every perfection, leave me deficient in one and require deceivers to lack one. Causal adequacy holds exactly in the model where the source possesses the sole perfection. The existence of an actual perfect nondeceiver has the same condition.
+
+**Scope of the reconstruction**
+
+One represented perfection is enough for this variation. Its possession changes while representation remains fixed.
+
+[Lean 4 · causalVariation](../../corpus/chapters/Descartes.lean#L488)
 
 ```lean
 theorem causalVariation (b : Bool) :
@@ -1418,7 +1761,15 @@ kept q)) (focus false) p) ↔ (∀ b, (∀ p, focus true p ∨ (focus false p �
 Holds (causalCase b) p) ⟶ Veracious (causalCase b)))
 ```
 
-[Lean 4 · alternativesAfterInterruption](../../corpus/chapters/Descartes.lean#L508)
+**Back-translation**
+
+For any retention policy, the two-stage schedule licenses all five inputs exactly when each of the two specified models satisfying the available inputs contains an actual perfect nondeceiver.
+
+**Scope of the reconstruction**
+
+For the reverse implication the model lacking causal adequacy shows why that input matters. In a different family this test requires a model satisfying the available inputs while lacking an actual perfect nondeceiver whenever adequacy is missing.
+
+[Lean 4 · alternativesAfterInterruption](../../corpus/chapters/Descartes.lean#L516)
 
 ```lean
 theorem alternativesAfterInterruption (kept : Ground → Prop) :
@@ -1453,7 +1804,15 @@ b).deceives c) ∧ Veracious (causalCase true) ∧ Guarantee (j true) ∧ ¬ Ver
 (causalCase false) ∧ ¬ (j false).right .adequacy
 ```
 
-[Lean 4 · convictionWithoutWarrant](../../corpus/chapters/Descartes.lean#L530)
+**Back-translation**
+
+There are two judgment tables. In each, every input is marked clear and distinct, receives assent and is true exactly when it holds in the corresponding causal model. Both satisfy the deception condition. The affirmative model has an actual perfect nondeceiver and the guarantee. The other has no such nondeceiver and its judgment affirming adequacy is false.
+
+**Scope of the reconstruction**
+
+In the adverse model there is no actual perfect being to whom the deception condition could apply. The condition therefore holds vacuously even though the judgment affirming adequacy is false.
+
+[Lean 4 · convictionWithoutWarrant](../../corpus/chapters/Descartes.lean#L538)
 
 ```lean
 theorem convictionWithoutWarrant :

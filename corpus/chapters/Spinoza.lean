@@ -81,20 +81,24 @@ theorem p1NoCommon {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
     {y x : X} (apart : ¬ common y x) : ¬ m.causes y x :=
   fun edge => a5 y x apart (h.a4 y x edge)
 
--- Ip4. Restriction of the individuation test to actual substances.
-theorem p1Distinction {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
-    {x y : X} (ex : m.actual x) (ey : m.actual y) (sx : m.Sub x) (sy : m.Sub y) (ne : x ≠ y) :
-    m.Diff x y ∨ m.onlyModes x y := by
+-- Ip4. The criterion is local to the two actual substances under comparison.
+-- The next step of Ip5 will dismiss a purely modal distinction. Neither
+-- that dismissal nor the rest of the Part I assumptions is used here.
+theorem p1Distinction {X A E : Type} {m : P1Lang X A E} {x y : X}
+    (ex : m.actual x) (ey : m.actual y) (sx : m.Sub x) (sy : m.Sub y)
+    (exhaust : m.actual x → m.actual y → m.Sub x → m.Sub y →
+      (∀ a, m.attr x a ↔ m.attr y a) → ¬ m.onlyModes x y → x = y)
+    (ne : x ≠ y) : m.Diff x y ∨ m.onlyModes x y := by
   apply Classical.or_iff_not_imp_left.mpr
   intro same
   apply Classical.byContradiction
   intro no
-  exact ne (h.exhaust x y ex ey sx sy (fun a => Classical.byContradiction (fun h => same ⟨a,h⟩)) no)
+  exact ne (exhaust ex ey sx sy (fun a => Classical.byContradiction (fun h => same ⟨a,h⟩)) no)
 
 -- P4, with the dismissal of purely modal differences in the proof of P5.
 theorem p1Distinguish {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x y : X} (ex : m.actual x) (ey : m.actual y)
     (sx : m.Sub x) (sy : m.Sub y) (ne : x ≠ y) : m.Diff x y :=
-  (p1Distinction h ex ey sx sy ne).resolve_right (h.discard x y sx sy)
+  (p1Distinction ex ey sx sy (h.exhaust x y) ne).resolve_right (h.discard x y sx sy)
 
 -- Two profiles can differ and yet overlap. The extra Key hypothesis matters.
 theorem p1Shared {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) {x y : X} {a : A}
@@ -540,18 +544,23 @@ theorem p1NaturaNaturata {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key :
   exact ⟨(p1Consequence f (f.included _ ex)).1, (p1Clauses h key).1 _ ex,
     fun sub => back ((sub.2.2 y through).symm ▸ sub.2.1)⟩
 
--- Ip32. A finite volition has a finite predecessor. An infinite will
--- is taken to depend on another through the attribute of thought.
+-- Ip32. A finite volition has a finite predecessor. For this will alone,
+-- the infinite case appeals to God as considered under thought.
 theorem p1Will {X : Type} (o : P1Order X) (free : X → Prop)
     (independent : ∀ x, free x → ∀ y, o.prior y x → y = x)
-    (infiniteWill : ∀ x, o.infinite x → ∃ y, y ≠ x ∧ o.prior y x)
-    (will : X) (caseOf : o.finite will ∨ o.infinite will) : ¬ free will := by
+    (will godThroughThought : X)
+    (infiniteWill : o.infinite will → godThroughThought ≠ will ∧ o.prior godThroughThought will)
+    (caseOf : o.finite will ∨ o.infinite will) :
+    (∃ y, y ≠ will ∧ o.prior y will) ∧ ¬ free will := by
+  have prior : ∃ y, y ≠ will ∧ o.prior y will := by
+    rcases caseOf with fin | inf
+    · obtain ⟨y,_,ne,edge⟩ := p1Predecessor o fin
+      exact ⟨y,ne,edge⟩
+    · exact ⟨godThroughThought,infiniteWill inf⟩
+  refine ⟨prior, ?_⟩
   intro hf
-  rcases caseOf with fin | inf
-  · obtain ⟨y,_,ne,edge⟩ := p1Predecessor o fin
-    exact ne (independent will hf y edge)
-  · obtain ⟨y,ne,edge⟩ := infiniteWill will inf
-    exact ne (independent will hf y edge)
+  obtain ⟨y,ne,edge⟩ := prior
+  exact ne (independent will hf y edge)
 
 -- Ip33. Every admissible ordering is read off a conceivable substance.
 -- The functional assignment is a separate explanatory premise.
@@ -818,10 +827,10 @@ theorem p3Effects {I J : Type} (A : I → Prop) (follows : I → J → Prop)
 theorem p3Distinct {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
     (dep : ∀ x y, cause x y → needs y x)
     (self : ∀ x y, needs y x → tag x = tag y)
-    (mind body : M) (diff : tag mind ≠ tag body) :
-    ¬ cause mind body ∧ ¬ cause body mind := by
+    (thinking bodilyChange : M) (diff : tag thinking ≠ tag bodilyChange) :
+    ¬ cause thinking bodilyChange ∧ ¬ cause bodilyChange thinking := by
   have same := p2Within tag cause needs dep self
-  exact ⟨same mind body diff, same body mind (Ne.symm diff)⟩
+  exact ⟨same thinking bodilyChange diff, same bodilyChange thinking (Ne.symm diff)⟩
 
 -- IIIp3 restricts the source argument to what follows from the mind as
 -- proximate cause. Unclassified occurrences need no assigned source here.
@@ -928,23 +937,28 @@ theorem p3Awareness {P F J C : Type} (essence effort : P) (gives : P → F → P
   exact (p3Essence essence effort gives inside kills together resists E power
     affirm negate share express bridge fromEssence bounded profile).symm ▸ h
 
--- IIIp11 speaks of what increases or diminishes power. The comparison
--- applies when a change occurs. A pair of states need not be ordered.
-theorem p3Transition {B M : Type} (image : B → M) (gain : B → B → Prop)
-    (increase : M → M → Prop) (parallel : ∀ x y, gain x y → increase (image x) (image y))
-    (strict : ∀ z, ¬ increase z z) (x y : B) :
-    (gain x y → increase (image x) (image y)) ∧
-    (gain y x → increase (image y) (image x)) ∧
-    (image x = image y → ¬ gain x y ∧ ¬ gain y x) := by
-  refine ⟨parallel x y, parallel y x, ?_⟩
+-- IIIp11: ejusdem rei idea. Track what affects the body and the idea
+-- of that very thing. A change in either direction is conditional. The
+-- correspondence of outcomes and the transfer of order are distinct inputs.
+theorem p3Transition {C I B M : Type} (idea : C → I) (image : B → M)
+    (acts : C → B → B) (responds : I → M → M)
+    (gain : B → B → Prop) (increase : M → M → Prop)
+    (parallel : ∀ c b, image (acts c b) = responds (idea c) (image b))
+    (order : ∀ x y, gain x y → increase (image x) (image y))
+    (strict : ∀ z, ¬ increase z z) (c : C) (b : B) :
+    (gain b (acts c b) → increase (image b) (responds (idea c) (image b))) ∧
+    (gain (acts c b) b → increase (responds (idea c) (image b)) (image b)) ∧
+    (responds (idea c) (image b) = image b → ¬ gain b (acts c b) ∧ ¬ gain (acts c b) b) := by
+  rw [← parallel c b]
+  refine ⟨order _ _, order _ _, ?_⟩
   intro same
   constructor
   · intro h
-    have k := parallel x y h
+    have k := order _ _ h
     rw [same] at k
     exact strict _ k
   · intro h
-    have k := parallel y x h
+    have k := order _ _ h
     rw [same] at k
     exact strict _ k
 
@@ -965,15 +979,23 @@ theorem p3Accident {T : Type} (link : T → T → Prop) (cue trace recall : T �
   ⟨fun eq => neutral (eq.symm ▸ charged), neutral,
    y, p3Association link cue trace recall x y pair now mark restore read affect renew, charged⟩
 
-theorem p3Imitation {X J : Type} (b x : X) (j : J)
+-- IIIp27. The imagined affect of the other and the affect felt by us
+-- are compared by resemblance. Similarity of bodies alone cannot tell
+-- us which affect is represented in the image.
+theorem p3Imitation {X J F : Type} (b x : X) (j : J)
     (fromBody involves : J → X → Prop) (joint : fromBody j b ∧ fromBody j x)
     (a4 : ∀ e y, fromBody e y → involves e y)
     (similar : X → X → Prop) (prior : X → Prop) (like : similar b x) (neutral : ¬ prior x)
-    (imitate : J → Prop)
-    (echo : ∀ e, involves e b → involves e x → similar b x → ¬ prior x → imitate e) :
-    imitate j := by
+    (imagines : J → X → F → Prop) (felt : X → F → Prop)
+    (expresses : J → F → Prop) (resembles : F → F → Prop) (f : F)
+    (pictured : imagines j x f)
+    (echo : ∀ e a, involves e b → involves e x → similar b x → ¬ prior x →
+      imagines e x a → ∃ g, expresses e g ∧ resembles g a)
+    (affection : ∀ g, expresses j g → felt b g) :
+    ∃ g, felt b g ∧ resembles g f := by
   obtain ⟨inB, inX⟩ := p2Joint b x j fromBody involves joint a4
-  exact echo j inB inX like neutral
+  obtain ⟨g, ours, alike⟩ := echo j f inB inX like neutral pictured
+  exact ⟨g, affection g ours, alike⟩
 
 theorem p3ActiveJoy {I : Type} (A G T : I → Prop) (again : I → I)
     (mind : ∀ i, A i → G i) (divine : ∀ i, G i → T i)
@@ -1152,13 +1174,16 @@ theorem p5clear (m : P4Motive) (clear : Prop) (identify : clear → m.adequate) 
   have act := h.1.mpr (identify e)
   exact ⟨act, m.types act⟩
 
-theorem p5aspects {F D : Type} (aspect : F → D → Prop) (m : D → P4Motive)
-    (clear : D → Prop) (someClear : ∀ f, ∃ d, aspect f d ∧ clear d)
-    (identify : ∀ d, clear d → (m d).adequate) :
-    ∀ f, ∃ d, aspect f d ∧ ¬ (m d).passive := by
+-- Vp4c: possumus. The case in which an aspect is clearly grasped
+-- can differ from the present situation and may depend on the affect.
+theorem p5aspects {F D W : Type} (aspect : F → D → Prop) (possible : F → W → Prop)
+    (m : D → W → P4Motive) (clear : D → W → Prop)
+    (someClear : ∀ f, ∃ d w, aspect f d ∧ possible f w ∧ clear d w)
+    (identify : ∀ d w, clear d w → (m d w).adequate) :
+    ∀ f, ∃ d w, aspect f d ∧ possible f w ∧ ¬ (m d w).passive := by
   intro f
-  obtain ⟨d, fd, cd⟩ := someClear f
-  exact ⟨d, fd, (p5clear (m d) (clear d) (identify d) cd).2⟩
+  obtain ⟨d, w, fd, can, cd⟩ := someClear f
+  exact ⟨d, w, fd, can, (p5clear (m d w) (clear d w) (identify d w) cd).2⟩
 
 theorem p5partial :
     ∃ clear passive : Bool → Bool → Prop, (∀ f, ∃ d, clear f d) ∧
@@ -1190,10 +1215,11 @@ theorem p5transition (rise fall joy pain ordinaryLove ordinaryHate : Prop)
     ¬ ordinaryLove ∧ ¬ ordinaryHate :=
   ⟨fun l => fixed (.inl (joyDef (loving l))), fun h => fixed (.inr (painDef (hating h)))⟩
 
+-- Vp21 states the limit for imagining as well as for remembering.
 theorem p5memory {T : Type} (body images recalls : T → Prop)
     (present : ∀ t, images t → body t) (trace : ∀ t, recalls t → images t) :
-    ∀ t, ¬ body t → ¬ recalls t :=
-  fun t nb r => nb (present t (trace t r))
+    ∀ t, ¬ body t → ¬ images t ∧ ¬ recalls t :=
+  fun t nb => ⟨fun i => nb (present t i), fun r => nb (present t (trace t r))⟩
 
 theorem p5remains {I : Type} (expresses inMind necessary eternal : I → Prop)
     (concept : ∃ i, expresses i ∧ necessary i)
@@ -1211,7 +1237,7 @@ theorem p5duration {I T : Type} (expresses inMind necessary eternal : I → Prop
     (present : ∀ t, images t → body t) (trace : ∀ t, recalls t → images t) :
     (∃ i, inMind i ∧ eternal i) ∧ (∀ t, ¬ body t → ¬ recalls t) :=
   ⟨p5remains expresses inMind necessary eternal concept belongs timeless,
-   p5memory body images recalls present trace⟩
+   fun t h => (p5memory body images recalls present trace t h).2⟩
 
 -- Vp25 starts with what is known of singular things and refers to Vp24.
 -- The comparison here already grants that intuition reaches the highest object.

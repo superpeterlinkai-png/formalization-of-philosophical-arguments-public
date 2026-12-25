@@ -2,340 +2,560 @@
   "C01": {
     "theorem": "PhilosophyLean.KantCritiques.KrV.APath1781.commonApperception",
     "reading": "At A115–117 Kant asks how sensibility, imagination and apperception cooperate in one experience. The note at A117 relates scattered empirical consciousness to one original consciousness. The common subject in this calculation is supplied at that point. The formula starts after the synthesis that makes such belonging possible.",
-    "additional": []
+    "additional": [],
+    "back_translation": "每个表象都能进入某个经验意识。所有经验意识都归于同一个主体。对任意表象、经验意识和主体，若该表象能进入这个意识，而这个意识归于该主体，则该主体能把该表象算作自己的。在这三个前提下，有一个主体能把每个表象都算作自己的。",
+    "scope_note": "共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论。第三条规则本身更强。综合如何使共同归属成为可能，仍须回到 A115–117。",
+    "locator": "A115–117, section III and the note at A117",
+    "edition_url": "https://kant.bbaw.de/de/abt-i/die-drei-kritiken"
   },
   "C02": {
     "theorem": "PhilosophyLean.KantCritiques.KrV.Analogies1781.unitedYetUndetermined",
     "reading": "Kant brings the apprehensions under rules that determine how appearances stand to one another in time. The Analogies take up persistence, succession and simultaneity. The numerical tag used here belongs to our illustration. Losing a tag cannot by itself explain the need for any particular rule.",
-    "additional": []
+    "additional": [],
+    "back_translation": "在给定的过去记录里，一个主体伴随所有项。任何把第 0 项和第 1 项标成一样的次序标记，都无法让人只凭标记认出哪一项是第 0 项。",
+    "scope_note": "例子检验标记遗漏了什么。经验类比还要给出规定现象间时间关系的规则。",
+    "locator": "A177–178/B220, the principle of the analogies",
+    "edition_url": "https://kant.bbaw.de/de/abt-i/die-drei-kritiken"
   },
   "C03": {
     "theorem": "PhilosophyLean.KantCritiques.KrV.CriticalUse.leastExtension",
     "reading": "The second postulate connects actuality with the material conditions of experience. Perception of an effect can give access to something that is not immediately perceived. Closing a domain under given laws represents the reach of the inference after those laws have been specified.",
-    "additional": []
+    "additional": [],
+    "back_translation": "从起点沿给定关系有限步能到的范围，包含所有起点，沿该关系再走一步仍在其中。任何满足这两点的范围都包含它。",
+    "scope_note": "这里证明的是最小闭包。康德的公设还要求说明经验证据怎样同知觉相连。",
+    "locator": "A219–226/B266–273, the postulates of empirical thought",
+    "edition_url": "https://kant.bbaw.de/de/abt-i/die-drei-kritiken"
   },
   "C04": {
     "theorem": "PhilosophyLean.KantCritiques.KrV.CriticalUse.meetActual",
     "reading": "The attraction of iron filings makes Kant’s point about the timing of the judgment. We judge the magnetic matter to exist before perceiving it directly because we already have a perception linked to it by an empirical law. Remove that link and the indirect warrant goes with it.",
-    "additional": []
+    "additional": [],
+    "back_translation": "若知觉所用的联系路径恰好等于沿给定关系走有限步，那么按该知觉判为现实的对象，恰好是从某个已知觉对象有限步可达的对象。",
+    "scope_note": "零步包含直接知觉。铁屑例所依赖的经验法则由路径前提引入。",
+    "locator": "A225–226/B272–273, prior to perception and prior to experience",
+    "edition_url": "https://kant.bbaw.de/de/abt-i/die-drei-kritiken"
   },
   "C05": {
     "theorem": "PhilosophyLean.KantCritiques.KrV.Opposition.neither",
     "reading": "At A503/B531 Kant changes the scope of the negation. A body with no smell can defeat both positive descriptions. The denial of the first description still holds of it. This prepares the distinction between contradictory and dialectically opposed judgments.",
-    "additional": []
+    "additional": [],
+    "back_translation": "把两种肯定描述分别写成“有气味且好闻”和“有气味且不好闻”。它们同时不成立，当且仅当没有气味。",
+    "scope_note": "否定整个合取也容许无气味。式中第二种描述已用共同条件下的补项表示，不能直接读成对一切嗅觉经验的分类。",
+    "locator": "A503/B531, the example of smell",
+    "edition_url": "https://kant.bbaw.de/de/abt-i/die-drei-kritiken"
   },
   "C06": {
     "theorem": "PhilosophyLean.KantCritiques.KrV.Opposition.magnitude",
     "reading": "In applying the example to the world Kant asks what entitled us to treat the series of appearances as an independently given whole. An indefinite continuation of the regress supplies no completed magnitude. The model isolates the presupposition shared by the two determinations.",
-    "additional": []
+    "additional": [],
+    "back_translation": "若无限等于整体已给定并满足某规定，有限等于整体已给定而不满足该规定，则两者都不成立恰好意味着整体未给定。",
+    "scope_note": "两个等价式是解释前提。世界作为完成的整体能否给定，仍须回到二律背反的论证。",
+    "locator": "A504–506/B532–534, the magnitude of the world",
+    "edition_url": "https://kant.bbaw.de/de/abt-i/die-drei-kritiken"
   },
   "C07": {
     "theorem": "PhilosophyLean.KantCritiques.KpV.Preface.ratioEssendi",
     "reading": "Kant calls freedom the ground of the being of the moral law at AA 5:4 n. The later problem at AA 5:28–29 starts conditionally from the form of legislation. Varying a desire is our test of dependence. It presupposes that the law applies across the situations being compared.",
-    "additional": []
+    "additional": [],
+    "back_translation": "假定立法根据若属于形式就不属于显象。若有显象足以立法，该规则便不可能对每个主体在每个情形中都有效。",
+    "scope_note": "模型中的自由排除显象成为充分立法根据。自由的积极规定和行动的因果过程另须说明。",
+    "locator": "Preface, pp. 4–5 n. See also §5, pp. 51–52.",
+    "edition_url": "https://www.deutschestextarchiv.de/kant_pvernunft_1788"
   },
   "C08": {
     "theorem": "PhilosophyLean.KantCritiques.KpV.Preface.ratioCognoscendi",
-    "reading": "The note at AA 5:4 gives the converse order for cognition. Under threat the witness judges himself capable of refusing because he recognises a duty. The two interpretations considered below compare theoretical evidence. The speaker’s own judgment is treated separately in threatenedWitness.",
+    "reading": "At AA 5:4 Kant distinguishes what makes the law possible from how we first recognise freedom. In the example of the threatened witness at AA 5:30, the witness acknowledges that he can refuse because he knows he ought to. C08 concerns any class of permitted interpretations under the stated assumptions. C09 constructs a particular pair. The witness’s own judgment is examined in threatenedWitness.",
     "additional": [
       "Passages.Kant.threatenedWitness"
-    ]
+    ],
+    "back_translation": "在允许的每种解释里，立法的形式根据都不属于显象。若其中一种满足普遍效力，又有一种缺少自由，则至少有一种具有自由。原范围不能保证自由，加入普遍效力限制后，剩余解释非空且全都具有自由。",
+    "scope_note": "这里改变可接受解释的范围。证人在威胁下怎样认识自己的能力，见增补的证人例。",
+    "locator": "Preface, pp. 4–5 and note. See §6 n., pp. 52–54, and §7 n., p. 56.",
+    "edition_url": "https://www.deutschestextarchiv.de/kant_pvernunft_1788"
   },
   "C09": {
     "theorem": "PhilosophyLean.KantCritiques.KpV.Preface.sameHistory",
     "reading": "Kant restricts what theoretical cognition can establish about freedom. We hold a record of antecedents fixed as a test of that restriction. The formal construction leaves the assignment of legislative authority free, so it cannot establish the practical reality of freedom.",
-    "additional": []
+    "additional": [],
+    "back_translation": "所构造的两种解释具有相同的自然先因。至少一种容许自由，两种合看不能保证自由。只保留满足普遍法则的解释以后，可以保证自由。",
+    "scope_note": "两种解释来自特定构造，模型没有穷尽对同一行动的解释。",
+    "locator": "Comparison for the note on p. 5. See also pp. 9–10.",
+    "edition_url": "https://www.deutschestextarchiv.de/kant_pvernunft_1788"
   },
   "C10": {
     "theorem": "PhilosophyLean.KantCritiques.KU.antinomyOfTaste",
     "reading": "The antinomy arises because a judgment of taste solicits agreement even though a proof cannot compel assent. The difference between contesting a judgment and settling it by proof motivates the two uses of concept in §57.",
     "additional": [
       "Passages.Kant.dispute"
-    ]
+    ],
+    "back_translation": "给定共同的评判条件、一次纯粹鉴赏及无利害快感的说明。若要求普遍赞同需要某个根据，而任何确定的根据都会使本案由概念决定，则存在不确定的根据，且没有确定的根据。",
+    "scope_note": "从纯粹性到应赞同已经用到快感说明。此处尚未断定该根据永远无法规定。",
+    "locator": "§§55–57, pp. 228–234, especially pp. 231–234",
+    "edition_url": "https://www.deutschestextarchiv.de/kant_urtheilskraft_1790"
   },
   "C11": {
     "theorem": "PhilosophyLean.KantCritiques.KU.Dispute.indeterminable",
     "reading": "Kant considers whether an obscure concept of perfection could ground taste. Such a concept would still be determinable in principle. The proposed route to clarification below spells out a consequence required of that rival account.",
     "additional": [
       "Passages.Kant.dispute"
-    ]
+    ],
+    "back_translation": "沿用共同条件、纯粹性和快感说明。若普遍赞同要有根据、凡可规定者都可在某情形中得到澄清、澄清任何根据就会使本案由概念决定，则至少一个根据无法规定，且没有任何根据得到澄清。",
+    "scope_note": "结论依赖两个关于澄清的前提。仅仅尚未说清楚，不足以推出原则上不可规定。",
+    "locator": "§57, pp. 232–234, why an obscure concept of perfection will not suffice",
+    "edition_url": "https://www.deutschestextarchiv.de/kant_urtheilskraft_1790"
   },
   "C12": {
     "theorem": "PhilosophyLean.KantCritiques.KU.Dispute.resolutionWithoutIdentification",
     "reading": "Kant can dissolve the contradiction by allowing an indeterminate ground. His suggestion of a supersensible substrate has a further interpretive role. A consistency argument on its own does not select the referent of that suggestion.",
     "additional": [
       "Passages.Kant.dispute"
-    ]
+    ],
+    "back_translation": "有一种安排使两个场合各有根据、各自的根据都不可规定。同时有可规定的候选项，却没有一项在两个场合都充当根据。",
+    "scope_note": "此例检验各有根据能否推出共享同一根据。它没有确定康德所指的超感性基底。",
+    "locator": "§57, pp. 233–236, resolving the conflict and identifying its ground",
+    "edition_url": "https://www.deutschestextarchiv.de/kant_urtheilskraft_1790"
   },
   "C13": {
     "theorem": "PhilosophyLean.Spirit.mutual_maximal",
     "reading": "Each consciousness sees the other acting as it acts and does what it demands of the other. Restricting a relation to its symmetric part preserves directed acts. The recognition of the other as recognising still requires an account of what each sees.",
     "additional": [
       "PhilosophyLean.RevisitHegel.responseAtIssue"
-    ]
+    ],
+    "back_translation": "任取一种只包含实际发生的承认行动且具有对称性的关系，它的每一对成员都在原来的行动关系中相互承认。",
+    "scope_note": "对称性在候选关系上给定。双方怎样在自己的行动中理解对方，超出了这个包含关系。",
+    "locator": "IV.A, GW 9, 109–114",
+    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-9"
   },
   "C14": {
     "theorem": "PhilosophyLean.Spirit.one_sided",
     "reading": "At GW 9, 112–114 the positions come apart. What the lord requires from the other and what he does himself are different. Removing the order of the names erases who meets a demand in this particular representation.",
     "additional": [
       "PhilosophyLean.RevisitHegel.responseAtIssue"
-    ]
+    ],
+    "back_translation": "若甲承认乙且乙不承认甲，则二人没有相互承认。只保留无序人对的记录也无法表达原来有方向的承认关系。",
+    "scope_note": "丢失方向是改动记录造成的，主奴双方如何形成不平等关系还需原文的过程说明。",
+    "locator": "IV.A, GW 9, 110–114",
+    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-9"
   },
   "C15": {
     "theorem": "PhilosophyLean.Spirit.death_breaks_recognition",
     "reading": "Each risks life to demonstrate independence from it. Death removes the living consciousness from which acknowledgment was sought. Requiring a surviving participant on both sides expresses why the test defeats its own purpose.",
     "additional": [
       "PhilosophyLean.RevisitHegel.pastAndPresent"
-    ]
+    ],
+    "back_translation": "假定每个承认行动的发出者活着。乙若已经死亡，任何甲都不能在此时与乙相互承认。",
+    "scope_note": "此时不能继续承认，仍容许过去发生过承认。把生命置于危险的理由不在断言中。",
+    "locator": "IV.A, GW 9, 112",
+    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-9"
   },
   "C16": {
     "theorem": "PhilosophyLean.HegelEncyclopedia.circleCriterion",
     "reading": "Hegel presents the syllogisms successively. What serves as middle changes from nature to spirit to the self-knowing idea. Cycling labels only recovers all three presentations when a rule connecting the distinct mediations has been supplied.",
     "additional": [
       "PhilosophyLean.RevisitHegel.severalPresentations"
-    ]
+    ],
+    "back_translation": "在三个依次相接的映射里，从任一处出发都逐项回到起点，等价于从第一处出发能逐项返回且前两个映射各自覆盖其目标域。",
+    "scope_note": "把三次推论看成同一组映射轮换，另加逐项复原，才有这个判准。",
+    "locator": "§§574–577, the three middle terms",
+    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-20"
   },
   "C17": {
     "theorem": "PhilosophyLean.HegelEncyclopedia.oneReturnIsInsufficient",
     "reading": "In §15 each part is itself a whole, developing further and breaking its own limits. A return to the first term can miss that development. The finite circuit tests a reading of return as traversal.",
     "additional": [
       "PhilosophyLean.RevisitHegel.severalPresentations"
-    ]
+    ],
+    "back_translation": "有从单元素域到二元域再经两个单元素域返回的映射。从第一处出发能逐项返回，却不能从三处都这样返回。",
+    "scope_note": "这是对一次返回的充分性所作的有限试验，原书各中项的作用要另读。",
+    "locator": "§§15, 189, 574–577, testing the circle",
+    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-20"
   },
   "C18": {
     "theorem": "PhilosophyLean.HegelEncyclopedia.allLegsFaithful",
     "reading": "The final syllogism makes the idea itself the middle. A test for preserving individual determinations depends on a prior account of which determinations the development must preserve. No criterion for that selection comes from a cycle of names.",
     "additional": [
       "PhilosophyLean.RevisitHegel.severalPresentations"
-    ]
+    ],
+    "back_translation": "三个位置各自都能沿同一回路逐项返回时，每一步都覆盖目标域，而且不会合并两个不同的起点。",
+    "scope_note": "双射是由逐项返回推出的。若同一规定可以有不同呈现，须重新考察返回的含义。",
+    "locator": "§§15, 574–577, conditions on the content of the system",
+    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-20"
   },
   "C19": {
     "theorem": "PhilosophyLean.RightDevelopment.PublicCare.excess_grows",
     "reading": "In §245 providing more work would increase the quantity of goods in a society already facing overproduction and insufficient consumption. The calculation assumes how much extra demand accompanies that production. The chapter on civil society supplies no constant rate.",
     "additional": [
       "PhilosophyLean.RevisitHegel.workAndConsumption"
-    ]
+    ],
+    "back_translation": "产量起初不低于需求时，剩余产品数量严格增加，当且仅当新增产量超过新增吸收量。",
+    "scope_note": "减法最低取零。这一比较给出数量条件，增加就业的人同时也是消费者。",
+    "locator": "§245, first printing, p. 233",
+    "edition_url": "https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf"
   },
   "C20": {
     "theorem": "PhilosophyLean.RightDevelopment.PublicCare.relief_condition",
     "reading": "Maintenance without work would deprive beneficiaries of the mediation of their subsistence by work and its accompanying sense of independence. Counting transfers can assess material provision while leaving this objection intact.",
     "additional": [
       "PhilosophyLean.RevisitHegel.workAtAnyDemand"
-    ]
+    ],
+    "back_translation": "产量起初不低于需求。存在不超过上限的供养和一份劳动收入，足以补足缺口且不增加剩余产品，当且仅当扣除新增吸收量后还剩的缺口不超过供养上限。",
+    "scope_note": "模型设每单位劳动收入恰好增加一单位产品，尚未表示以自己的活动维生的独立感。",
+    "locator": "§245, first printing, pp. 232–233",
+    "edition_url": "https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf"
   },
   "C21": {
     "theorem": "PhilosophyLean.RightDevelopment.PublicCare.work_alone",
     "reading": "The two expedients in §245 respond to the difficulty within civil society. The following paragraphs turn to markets outside it. Keeping demand fixed for a calculation restricts the scope of the proposed remedy.",
     "additional": [
       "PhilosophyLean.RevisitHegel.workAtAnyDemand"
-    ]
+    ],
+    "back_translation": "在产量不低于需求且缺口为正时，若禁止直接供养且没有新增吸收，就无可行方案。新增吸收量恰等于缺口时，存在只靠劳动收入的方案。",
+    "scope_note": "两组购买量是算例，更一般的需求变化见增补证明。",
+    "locator": "§245 and remark, first printing, p. 233",
+    "edition_url": "https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf"
   },
   "C22": {
     "theorem": "PhilosophyLean.HegelLogic.unmediatedBeginning",
     "reading": "The demand for an immediate beginning excludes determinations that presuppose mediation. The two familiar forms of difference are one account of how mediation could enter. An open family of modes lets the proof display exactly where coverage is needed.",
     "additional": [
       "PhilosophyLean.RevisitHegel.beginningWithOpenModes"
-    ]
+    ],
+    "back_translation": "在给定的规定分析下，若开端没有中介，就不存在属于其内容的规定。",
+    "scope_note": "分析结构已经要求每种规定引入某种区分，并由区分索取中介。",
+    "locator": "GW 11, 33, 36–38, the argument from the absolute beginning",
+    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-11"
   },
   "C23": {
     "theorem": "PhilosophyLean.HegelLogic.fromOpeningToSameness",
     "reading": "The descriptions of pure being and pure nothing each withhold determinate content. Agreement on the recorded marks follows. The names still occupy different places in the exposition.",
     "additional": [
       "PhilosophyLean.RevisitHegel.forcedDestination"
-    ]
+    ],
+    "back_translation": "若纯有按给定分析没有中介，纯无又没有任何规定，则两者同具相同内容，且找不到一个纯无具备而纯有缺少的规定。",
+    "scope_note": "无规定性作为输入出现。这里比较规定，未推出两个名称何以各已过渡到对方。",
+    "locator": "GW 11, 33, 43–45, from the absolute beginning to sameness of content",
+    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-11"
   },
   "C24": {
     "theorem": "PhilosophyLean.HegelLogic.transitionUnderdetermined",
-    "reading": "At GW 11, 44–45 Hegel speaks of each having already passed into the other. He subsequently rejects taking the terms as independently subsisting. The two freely selected relations below measure how little our bare list of marks says about this movement. The later test concerns a rule required to respect those marks.",
+    "reading": "At GW 11, 44–45 Hegel speaks of each having already passed into the other. He subsequently rejects taking the terms as independently subsisting. The two freely selected relations in C24 test how much follows from a bare list of marks. The proof supplies empty contents. The formula asks only for agreement. The additional example uses a nonempty content, and the later test in RevisitHegel examines a rule required to respect the marks.",
     "additional": [
       "PhilosophyLean.RevisitHegel.forcedDestination",
       "PhilosophyLean.RevisitHegel.twoPositions"
-    ]
+    ],
+    "back_translation": "存在一种赋值，使有和无具有相同内容。另可找到两种关系，一种有两个方向的过渡，另一种不具备这两个方向。",
+    "scope_note": "公式没有要求关系从内容产生，也没有要求每个内容都空。存在这样的赋值，尚不足以解释黑格尔说的消逝。",
+    "locator": "GW 11, 44–45, sameness of content and transition",
+    "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-11"
   },
   "C25": {
     "theorem": "PhilosophyLean.Frege.Book.Series.newBoundary",
     "reading": "Frege questions the idea that an analytic judgment merely extracts a mark from a subject concept. His geometrical comparison concerns the boundaries drawn by definitions. The footnote also covers disjunction. The test with zero and one uses earlier definitions to illustrate that argument.",
-    "additional": []
+    "additional": [],
+    "back_translation": "若每个给定标志对零与一的判定相同，就不能用这些标志构成一个条件，使它恰好识别有前驱的对象。",
+    "scope_note": "这里只考察 Marks 允许的构成法，不能据此判定所有分析判断的界限。",
+    "locator": "§88, pp. 100–101, especially p. 100 n. ** (Gutenberg n. 103). Compare §§74–78",
+    "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C26": {
     "theorem": "PhilosophyLean.Frege.Book.Neighbourhood.richerTest",
     "reading": "Frege names continuity as a case in which the determinations work together. This pair of functions is our example of how assigning the same range can fail to capture the way inputs and outputs covary.",
-    "additional": []
+    "additional": [],
+    "back_translation": "在这个二元坐标例里，每个由取值标志组成的测试对两个投影给出相同结果。第一个投影在指定点连续，第二个却不连续。",
+    "scope_note": "邻域、点和测试族取自编者的例子。弗雷格用连续性说明定义怎样共同起作用。",
+    "locator": "§88, p. 100. Modern neighbourhood model of the continuity example",
+    "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C27": {
     "theorem": "PhilosophyLean.Frege.Book.Neighbourhood.composite",
     "reading": "The point of §88 is that several definitions can jointly yield a consequence one cannot read off a list of marks. We use the dependence of one neighbourhood choice on another to illustrate this. Frege gives no neighbourhood proof of composition in §§88–90.",
-    "additional": []
+    "additional": [],
+    "back_translation": "若第一个函数在给定点连续，第二个函数在第一函数给出的像点连续，则它们的复合在原点连续。",
+    "scope_note": "这里连续指逐个目标邻域找到合适的源邻域。邻域说法属于现代重建。",
+    "locator": "§§88–90, pp. 100–103. Modern composition test",
+    "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C28": {
     "theorem": "PhilosophyLean.Frege.Book.Neighbourhood.inverseImage",
     "reading": "In our reconstruction of the example in §88 the order of the quantifiers matters. Replacing a neighbourhood contained in an inverse image with the whole inverse image uses upward closure. This is a requirement of the chosen mathematical language.",
-    "additional": []
+    "additional": [],
+    "back_translation": "若一个点的邻域向扩大后的集合封闭，则函数在该点连续，当且仅当像点的每个邻域取逆像后都是原点的邻域。",
+    "scope_note": "从含有一个邻域到自身是邻域，需要明列的扩张条件。",
+    "locator": "§§88, 90, pp. 100–103. Inverse images in the modern reconstruction",
+    "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C29": {
     "theorem": "PhilosophyLean.Frege.Book.Neighbourhood.expansionLimit",
     "reading": "The singleton family tests our abbreviation in case 28. It deliberately lacks upward closure. At §90 Frege is assessing the work still required to show that arithmetic is analytic. The example below concerns only our modern rendering of continuity.",
-    "additional": []
+    "additional": [],
+    "back_translation": "能给二元域选一个邻域族，使恒等映射在指定点按上述逐个选取的定义连续，但某个目标邻域的逆像不属于这个族。",
+    "scope_note": "此处有意放松源邻域的公理。反例检验的是省去前提后的写法。",
+    "locator": "§90, pp. 102–103. Modern test of an omitted closure condition",
+    "edition_url": "https://www.gutenberg.org/ebooks/48312"
   },
   "C30": {
     "theorem": "PhilosophyLean.Russell.Book.incompatibilityBasis",
     "reading": "Russell chooses incompatibility as one possible primitive after describing truth functions. Reusing one argument gives negation, which in turn makes the other definitions available. He also mentions joint falsehood as an alternative primitive.",
-    "additional": []
+    "additional": [],
+    "back_translation": "用“不同时为真”表示不相容。一个命题与自身不相容给出否定。两命题各自的否定互不相容给出析取。前件同后件的否定不相容给出蕴涵。两命题不相容这一判断的自否定给出合取。",
+    "scope_note": "四个等价式使用经典命题逻辑，不能把其中的双重否定消去无条件移往其他逻辑。",
+    "locator": "Chapter XIV, p. 147, incompatibility",
+    "edition_url": "https://www.gutenberg.org/ebooks/41654"
   },
   "C31": {
     "theorem": "PhilosophyLean.Russell.Book.Conclusion.fourth",
     "reading": "A written disjunction puts its arguments in an order. Russell needs an explicit permutation to put a conditional in the order required by a later detachment. The fourth principle supplies that permutation inside the expression.",
-    "additional": []
+    "additional": [],
+    "back_translation": "对任意三个命题，从第一项或括号内的第二、第三项，能按书中的蕴涵定义得到第二项或括号内的第一、第三项。",
+    "scope_note": "换位改变的是嵌套次序。它在罗素后续推导中安排下一次代入。",
+    "locator": "Chapter XIV, p. 148, principle (4)",
+    "edition_url": "https://www.gutenberg.org/ebooks/41654"
   },
   "C32": {
     "theorem": "PhilosophyLean.Russell.Book.Conclusion.fifth",
     "reading": "The fifth principle permits one disjunct to be held fixed while an implication changes the other. Substituting the negation of the first antecedent prepares the conditional used as a premise on page 149.",
-    "additional": []
+    "additional": [],
+    "back_translation": "若第二项蕴涵第三项，那么在二者左边各添同一个析取项后，所得的前一析取式蕴涵后一析取式。整个条件也按书中的蕴涵定义表达。",
+    "scope_note": "左边添入的命题在两处相同，不能随代入改变。",
+    "locator": "Chapter XIV, p. 149, principle (5)",
+    "edition_url": "https://www.gutenberg.org/ebooks/41654"
   },
   "C33": {
     "theorem": "PhilosophyLean.Russell.Book.Conclusion.ordered_chain",
     "reading": "Russell gives this proof to explain two uses of a principle of deduction. The instance of the fifth supplies a substantive premise. The instance of the fourth supplies the implication by which that premise is used.",
-    "additional": []
+    "additional": [],
+    "back_translation": "对任意三个命题，第一项蕴涵第二项这件事，蕴涵了“若第二项蕴涵第三项，则第一项蕴涵第三项”。内外各层都用书中定义的蕴涵。",
+    "scope_note": "要说明罗素怎样得到这个嵌套命题，须检查推导次序和原则的两次应用。",
+    "locator": "Chapter XIV, pp. 149–150",
+    "edition_url": "https://www.gutenberg.org/ebooks/41654"
   },
   "C34": {
     "theorem": "PhilosophyLean.Russell.Book.implicationChain",
     "reading": "Our shorter proof starts with the two implications available separately. Russell is deriving a single nested implication from his stock of principles. Changing the available premises changes what the example teaches about detachment.",
-    "additional": []
+    "additional": [],
+    "back_translation": "分别给出第一项蕴涵第二项、第二项蕴涵第三项的证明，可以推出第一项蕴涵第三项。",
+    "scope_note": "两个前提通过 Lean 的函数箭头交给证明。这条短证和上一条的起点与任务有别。",
+    "locator": "Compare chapter XIV, pp. 149–150",
+    "edition_url": "https://www.gutenberg.org/ebooks/41654"
   },
   "C35": {
     "theorem": "PhilosophyLean.TractatusProjection.usableRule",
     "reading": "At 4.013–4.0141 the visible differences among signs prompt a question about their shared logical structure. Wittgenstein explains the internal similarity by a general rule of projection. The function here tests one condition on a rule for reading signs.",
     "additional": [
       "Passages.Projection.fromGroove"
-    ]
+    ],
+    "back_translation": "从实际出现的记录能读出指定资料，当且仅当任意两个场合只要记录相同，资料也相同。",
+    "scope_note": "能选择一个读法不保证它就是音乐家使用的投射规则。原段的读谱与写谱另见增补证明。",
+    "locator": "4.01–4.0141, German PDF 110–111, English PDF 41–42",
+    "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C36": {
     "theorem": "PhilosophyLean.TractatusProjection.discAndScore",
     "reading": "The musician reads a symphony from a score and a symphony can be derived from the groove. Applying the rule of projection gives notation again. We add a stronger question about retaining every distinction of the two inscriptions under translation.",
     "additional": [
       "Passages.Projection.returnToNotation"
-    ]
+    ],
+    "back_translation": "若刻纹和谱面各自足以读出乐曲，它们能相互恢复，当且仅当在演奏同一乐曲的任意两个场合，刻纹相同恰好等价于谱面相同。",
+    "scope_note": "双向恢复要求保留选定的全部细节。原文说明记号之间如何依规则相通。",
+    "locator": "4.0141, the record, the symphony and the score",
+    "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C37": {
     "theorem": "PhilosophyLean.TractatusProjection.oneWorkTwoSpellings",
     "reading": "The definite article in the German expression for deriving the score again leaves a choice of relevant differences. A transcriber can produce a playable score. Determining which manuscript was used at the recording session requires evidence of its provenance.",
     "additional": [
       "Passages.Projection.exactOnProjected"
-    ]
+    ],
+    "back_translation": "把谱面记作两个二值特征，刻纹只记录第一个。两种记录都能确定第一项，刻纹却不能确定整个有序对。",
+    "scope_note": "第二项代表编者要保留的写法。按规则写出一份谱与识别原来那一份谱仍有距离。",
+    "locator": "4.0141–4.016, the meaning of recovery",
+    "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C38": {
     "theorem": "PhilosophyLean.Tractatus.senseInclusion",
     "reading": "At 5.12 the truth grounds of the premise lie among those of its consequence. At 5.122 the sense of the consequence is contained in that of the premise. Complementing the sets illustrates how these directions can coexist under one interpretation of sense.",
-    "additional": []
+    "additional": [],
+    "back_translation": "以排除的赋值表示内容时，从单独的 q 能推出 p，当且仅当 p 的内容包含在 q 的内容中。",
+    "scope_note": "注意内容的方向。换用使命题为真的赋值来写，集合包含关系也要换向。",
+    "locator": "5–5.122",
+    "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C39": {
     "theorem": "PhilosophyLean.TractatusTable.commonAssertion",
     "reading": "The conjunction at 5.1241 illustrates how a single proposition can affirm both propositions. The qualification concerning sense motivates checking that the proposed conjunction can be true and can be false.",
-    "additional": []
+    "additional": [],
+    "back_translation": "若 p 既能真又能假，则存在一个既能真又能假且同时推出 p、q 的命题，当且仅当有一个赋值同时使 p 和 q 成立。",
+    "scope_note": "两极性只要求于 p 和构造出的共同断言。相容性由一个共同的真值见证表达。",
+    "locator": "5.11–5.1241, English PDF 58–59, German PDF 127–128",
+    "edition_url": "https://www.gutenberg.org/ebooks/5740"
   },
   "C40": {
     "theorem": "PhilosophyLean.Aufbau.Boundary.apple_rule",
     "reading": "Carnap asks how arithmetic can enter a domain both parties initially recognise through empirical examples. A conflict with the three reports makes the arithmetical statement relevant. The criterion admits a question to the field of knowledge before its truth has been decided.",
     "additional": [
       "Passages.Carnap.appleAdmission"
-    ]
+    ],
+    "back_translation": "三条报告分别给出三个、两个和合计四个。满足这三条报告的数值存在，但不存在既满足它们又使总数等于前两数之和的取值。",
+    "scope_note": "报告可进入讨论，还须说明两批苹果如何计数。加法条件是这项冲突的关键。",
+    "locator": "§181, printed p. 257, the apples",
+    "edition_url": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf"
   },
   "C41": {
     "theorem": "PhilosophyLean.AufbauReality.apples",
     "reading": "We vary the convention used to count the apples. Counting one apple in both stocks changes which reports conflict. This is a qualification of our use of the example. Carnap uses the original count to illustrate negative dependence.",
     "additional": [
       "Passages.Carnap.appleAdmission"
-    ]
+    ],
+    "back_translation": "若两批苹果重合数不超过二，则三加二等于四加重合数，恰在重合一个时成立。去重后共五个，恰在没有重合时成立。",
+    "scope_note": "改变重合约定可以解释计数差异。这里没有改动加法本身。",
+    "locator": "§181, printed p. 257, the apples",
+    "edition_url": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf"
   },
   "C42": {
     "theorem": "PhilosophyLean.Aufbau.Boundary.minimal",
     "reading": "Carnap proposes extending a shared starting field by both confirmation and contradiction, then repeating the procedure. Taking the least closed field spells out this iteration. A sentence can belong to it even when its negation is true.",
     "additional": [
       "Passages.Carnap.extendByConflict"
-    ]
+    ],
+    "back_translation": "一个范围若包含初始材料，又接纳每个由其中一组材料经给定规则引出的判断，它就包含依这些起点和规则形成的领域中的每一项。",
+    "scope_note": "最小性只处理给定规则。什么联系算确认或反驳仍需解释。",
+    "locator": "§181, printed pp. 256–258",
+    "edition_url": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf"
   },
   "C43": {
     "theorem": "PhilosophyLean.Aufbau.Boundary.contact",
     "reading": "At §181 faith in a report can occasion further inquiry. To assess it one has to identify the claim that can be formulated and examined. An attitude of faith can remain an object of psychological study independently of that claim.",
     "additional": [
       "Passages.Carnap.extendByConflict"
-    ]
+    ],
+    "back_translation": "若一个判断能由初始材料整体按规则直接引出，它属于生成的领域。",
+    "scope_note": "进入讨论范围并不保证判断为真，也不保证报告可靠。",
+    "locator": "§181, printed pp. 256–257, revelation",
+    "edition_url": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf"
   },
   "C44": {
     "theorem": "PhilosophyLean.Aufbau.Boundary.island",
     "reading": "Carnap asks whether an inexpressible intuition can answer a scientific question. He also expressly leaves its value in life open. The isolated class in the proof represents a stronger assumption about every route of dependence through expressible contents.",
     "additional": [
       "Passages.Carnap.extendByConflict"
-    ]
+    ],
+    "back_translation": "若起点里没有某类判断，且每次按规则引入这一类判断时都得先用到同类判断，那么生成的领域里始终没有这一类判断。",
+    "scope_note": "若要把结论用于不可说的体验，必须另证这两项前提。",
+    "locator": "§§181–183, printed pp. 256–260, especially pp. 257–258",
+    "edition_url": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf"
   },
   "C45": {
     "theorem": "PhilosophyLean.Assessment.extension_obstruction",
     "reading": "MacFarlane keeps the flavour at the time of tasting fixed and allows the speaker’s tastes to change. A later retraction addresses the earlier assertion. This explains why the taste parameter at assessment cannot be replaced by the food’s present flavour. The fish sticks example is on pp. 13–14. Holding the flavour constant makes the change in the speaker’s assessment explicit.",
     "additional": [
       "Passages.Taste.withdrawEarlier"
-    ]
+    ],
+    "back_translation": "有喜欢和不喜欢两种场合时，任何在当场符合断言条件并在后来不再喜欢时符合撤回条件的判断，都无法在固定使用场合后对所有评估保持同一真值。",
+    "scope_note": "只固定某次使用。这里把撤回条件限于当初成立而重评时不再喜欢的场合。",
+    "locator": "§1.4, pp. 21–23",
+    "edition_url": "https://www.johnmacfarlane.net/reltruth.pdf"
   },
   "C46": {
     "theorem": "PhilosophyLean.Assessment.taste_comparison",
     "reading": "The five desiderata in §1.4 include disagreement, the expression of an attitude and generality. The calculation compares specific assignments of an extension for assertion and retraction. Success on those two tests does not settle the other three.",
-    "additional": []
+    "additional": [],
+    "back_translation": "有喜欢和不喜欢的场合时，常值方案不能符合断言条件。随使用者口味的方案符合断言条件却不符合撤回条件。随评估者口味的方案满足两条件，当场成立可推出喜欢，同一评估下也不能一真一假。",
+    "scope_note": "书中还讨论一般性、态度表达和分歧。这几项检验只及模型列出的条件。",
+    "locator": "§1.4, pp. 21–23",
+    "edition_url": "https://www.johnmacfarlane.net/reltruth.pdf"
   },
   "C47": {
     "theorem": "PhilosophyLean.Assessment.diagonal_fragment",
     "reading": "At the time of use the two taste parameters can coincide. We extend the resulting agreement through a fragment of the language. To see the reason for introducing assessment, return to the same assertion after the speaker’s tastes have changed.",
-    "additional": []
+    "additional": [],
+    "back_translation": "对该片段的任意公式和任意其余原子解释，只要使用语境和评估语境相同，按使用者口味与按评估者口味得到的判断等价。",
+    "scope_note": "结论限于规定的语法片段和重合的语境。对先前断言的重评需让两个位置分开。",
+    "locator": "§1.4, pp. 21–23",
+    "edition_url": "https://www.johnmacfarlane.net/reltruth.pdf"
   },
   "C48": {
     "theorem": "PhilosophyLean.Brandom.Nominalism.Histories.extend",
     "reading": "Brandom treats the relevant respects of functional similarity as a parameter of dot quotation. The displayed token illustrates a role governed by norms. We enlarge the range of languages to see whether a proposed specification of that role survives the change.",
     "additional": [
       "Passages.SellarsReading.exchangeIllustration"
-    ]
+    ],
+    "back_translation": "原可及范围中已有同职实例并且全都符合指定类别。扩大可及范围后，该分类仍成立，恰在扩大后各段历史里每个实际出现的同职实例都符合该类别时。",
+    "scope_note": "存在见证由原范围带入。要检验何谓同职，先须说明与这次分类有关的用途。",
+    "locator": "Chapter 7, pp. 243–244, 264 n. 39 and 269",
+    "edition_url": "https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf"
   },
   "C49": {
     "theorem": "PhilosophyLean.Brandom.Nominalism.Histories.stable",
     "reading": "The challenge on page 269 concerns a world without discursive beings. Quantifying over histories in which an expression occurs is one interpretation of the modal force of the reply. A universal conditional can hold in an empty history without explaining its truth there.",
     "additional": [
       "Passages.SellarsReading.exchangeIllustration"
-    ]
+    ],
+    "back_translation": "假定原分类已经成立。对可及范围作任何扩大都能维持它，恰在每一个曾在任一候选历史中出现的同职实例都符合所要求的类别时。",
+    "scope_note": "量化的是模型允许的全部历史，不能由当前样本独自决定其范围。",
+    "locator": "Chapter 7, pp. 243–244 and 269, read alongside chapter 5",
+    "edition_url": "https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf"
   },
   "C50": {
     "theorem": "PhilosophyLean.Brandom.Nominalism.Histories.widening",
     "reading": "The early objections ask how the paraphrase travels between languages and how it can hold without actual speakers. On page 243 Brandom returns to the role of the illustrating expression. The example below tests a proposed respect of similarity that ignores a relevant difference in use.",
     "additional": [
       "Passages.SellarsReading.exchangeIllustration"
-    ]
+    ],
+    "back_translation": "有一个当地没有表达式的场合。按粗略角色分类时，从较小的可及范围扩大后，原来成立的分类会失败。改用区分两个词型的角色后，扩大范围内的分类又成立。",
+    "scope_note": "这是一个存在例。跨历史借用例词和在当地承诺它存在需要分开论证。",
+    "locator": "Ch. 7, pp. 236–241 and 243–244, author’s first proofs",
+    "edition_url": "https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf"
   },
   "C51": {
     "theorem": "PhilosophyLean.Velleman.Agency.History.allSamples",
     "reading": "Velleman follows a player from a need to be intelligible to others to conduct suited to the avatar and eventually to traits the player avows. His analogy is someone growing into a suit. We ask an additional evidential question about dating the change from reports.",
     "additional": [
       "Passages.VirtualSelves.indexAvowal"
-    ]
+    ],
+    "back_translation": "对任意观察时点集合，要让所有在观察点报告相同的历程都对性情是否从无到有给出相同答案，恰好需要观察每个时点。",
+    "scope_note": "模型允许任意短暂变化。玩家当下自述是否表达真实感受，属于另一问题。",
+    "locator": "Chapter 2, printed pp. 18–21, reconstructing a disposition",
+    "edition_url": "https://www.openbookpublishers.com/books/10.11647/obp.0086"
   },
   "C52": {
     "theorem": "PhilosophyLean.Velleman.Agency.History.stableHistories",
     "reading": "On page 21 the first-person avowal bears on whose thoughts and feelings animate a fictional body. The time at which shyness arose is our further question. The model stipulates that later reports track the trait reliably.",
     "additional": [
       "Passages.VirtualSelves.indexAvowal"
-    ]
+    ],
+    "back_translation": "存在两条性情一旦出现便持续的历程。在零时刻以后的每次观察上两者报告都相同，却只有前一条发生了从无到有的变化。",
+    "scope_note": "缺少初始资料就分不清后来养成和本来已有。持续性在这个构造中由两条历程同时满足。",
+    "locator": "II, printed pp. 20–21, read with pp. 11 and 15",
+    "edition_url": "https://www.openbookpublishers.com/books/10.11647/obp.0086"
   },
   "C53": {
     "theorem": "PhilosophyLean.Velleman.Agency.History.withinInterval",
     "reading": "The endpoint test adds a persistence assumption to our account of observation. It can identify a change during an interval under that assumption. Explaining why living through an avatar might bring about the change requires the earlier argument about intelligibility.",
     "additional": [
       "Passages.VirtualSelves.indexAvowal"
-    ]
+    ],
+    "back_translation": "若性情一经出现便持续，从初始时刻缺少该性情到截止时刻以前或当时出现过它，等价于初始时刻没有而截止时刻有它。截止时刻取任意正整数。",
+    "scope_note": "这里证明持续性足以支持端点比较。性情产生的原因仍待说明。",
+    "locator": "Chapter 2, printed p. 21, completing the evidence",
+    "edition_url": "https://www.openbookpublishers.com/books/10.11647/obp.0086"
   },
   "C54": {
     "theorem": "PhilosophyLean.Weatherson.marginBreaksCut",
     "reading": "In §9.6 the same observations are available twice. The second step treats a four-mile conclusion as though it supplied evidence to four miles. The intended final conclusion concerns the fifth mile, labelled B in the example.",
-    "additional": []
+    "additional": [],
+    "back_translation": "对任意正的单步余量，原观察可外推一步。重复原观察不改变这一步。把推得的范围连同原观察当作新依据才能在此规则下再走一步，原观察本身不能直接走两步。",
+    "scope_note": "半径按自然数计，合并同心且无缺口的范围取较大者。这个处理保留了例子的推理次序。",
+    "locator": "§9.6, printed pp. 235–237",
+    "edition_url": "https://www.openbookpublishers.com/books/10.11647/obp.0425"
   },
   "C55": {
     "theorem": "PhilosophyLean.Weatherson.cutBoundary",
     "reading": "The fixed allowance is an idealisation of a short inductive step in a space of similarities. We vary this allowance to locate the failure of Cut in that model. Weatherson needs the possibility of a gap between short and long steps.",
-    "additional": []
+    "additional": [],
+    "back_translation": "在固定的自然数余量模型中，任意一次中间推断都可从后续推论中消去，当且仅当余量为零。",
+    "scope_note": "这条等价取决于固定余量及合并规则，不能据此断定所有归纳推理的性质。",
+    "locator": "§9.6, the limit of the margin model",
+    "edition_url": "https://www.openbookpublishers.com/books/10.11647/obp.0425"
   },
   "C56": {
     "theorem": "PhilosophyLean.Weatherson.inferredNotBasic",
@@ -343,6 +563,10 @@
     "additional": [
       "Passages.Evidence.rememberedConclusion",
       "Passages.Evidence.openGrounds"
-    ]
+    ],
+    "back_translation": "若单步余量为正，且已知道一步外推的结论，又规定任何证据支持的外推均能由原观察支持，则这一已知结论不属于证据。它本身能再支持一步，原观察却不能，所以并非所有已知项都属于证据。",
+    "scope_note": "把刚推得的判断再用作根据与多年后忘掉最初根据的情形不同。后一种情形见增补证明。",
+    "locator": "§§9.6–9.7, printed pp. 237–239",
+    "edition_url": "https://www.openbookpublishers.com/books/10.11647/obp.0425"
   }
 }

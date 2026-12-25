@@ -10,6 +10,9 @@ Add one UTF-8 JSONL file here for the chapter. Each line holds one object with t
 | work | Author and original title |
 | locator | Edition with chapter, section, line or page |
 | title | Short statement of the reconstructed claim |
+| source_reading | The author’s question and the role of this passage in the surrounding argument |
+| back_translation | A reading of the formula with each condition, scope and conclusion made explicit |
+| scope_note | What the formalization supplies, restricts or leaves open |
 | formula | The proposition in the notation used in the chapter |
 | proofs | A nonempty array of objects with name, source, line and premises |
 

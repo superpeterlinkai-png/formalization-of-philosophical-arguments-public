@@ -1,5 +1,7 @@
 # Philosophical arguments in Lean 4
 
+[Back-translations and semantic review](SEMANTICS.md) · [Four tests of scope](TranslationTests.lean)
+
 [Research article](paper/Recoverability.pdf) · [Fifty-six reconstructions](paper/Philosophical_Arguments_56.pdf) · [Paper proofs](Recoverability.lean) · [Case index](paper/cases.csv)
 
 [Read each passage alongside its formal test](READINGS.md) · [Additional Lean proofs](Passages.lean) · [Hegel](HEGEL.md) · [Kant](KANT.md) · [Frege, Russell, Wittgenstein and Carnap](LANGUAGE.md)
@@ -45,6 +47,8 @@ python3 tools/find_theorem.py --validate
 ```
 
 The [English index](data/theorems.jsonl) has one UTF-8 JSON object per original theorem. The search is case-insensitive and returns up to five results unless another limit is given. Zero removes the limit. Use `--jsonl` for the full record. The index preserves the original transcription locators in `readings` and `anchors`. For the selected 56 the field `case_locator` gives the edited reference used in the supplement. The [case crosswalk](paper/cases.csv) identifies the page or section of the primary work, the full theorem name and the Lean source line. An auxiliary result can lack an independent textual locus.
+
+Search results apply the [notation supplement](../catalog/annotations.json). When a formula or case location changes, JSON output retains the earlier value as `archived_formula` or `archived_case_locator`. Selected cases include a `review` object with the edited source reference, reading, back-translation and scope note. Use this object for the current reading. The archive preserves the original English glosses, including the description of the empty example in C24.
 
 The field `structural_english` follows the shape of the proposition. The interpretive readings assign meanings to the symbols. These are different activities. See [the editorial note](EDITORIAL.md) for how the text and its sources have been handled.
 

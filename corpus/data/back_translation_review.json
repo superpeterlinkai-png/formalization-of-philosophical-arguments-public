@@ -1,0 +1,1063 @@
+{
+  "design": "Two isolated AI sessions of the same model, each given 56 shuffled pairs of a displayed formula and a Chinese rendering. The reviewers could consult definitions. The source reading, key, coverage and the other ratings were withheld. A changed pair contains one deliberate edit. The two assignments overlap on 32 unchanged pairs. Each label applies to the version shown before any correction.",
+  "order": {
+    "A": [
+      "C36",
+      "C22",
+      "C01",
+      "C16",
+      "C52",
+      "C53",
+      "C45",
+      "C24",
+      "C47",
+      "C12",
+      "C43",
+      "C27",
+      "C32",
+      "C56",
+      "C05",
+      "C25",
+      "C48",
+      "C09",
+      "C08",
+      "C17",
+      "C31",
+      "C54",
+      "C06",
+      "C19",
+      "C42",
+      "C41",
+      "C46",
+      "C49",
+      "C26",
+      "C38",
+      "C21",
+      "C40",
+      "C02",
+      "C18",
+      "C20",
+      "C39",
+      "C50",
+      "C07",
+      "C37",
+      "C44",
+      "C35",
+      "C13",
+      "C34",
+      "C04",
+      "C10",
+      "C33",
+      "C30",
+      "C03",
+      "C14",
+      "C29",
+      "C11",
+      "C51",
+      "C28",
+      "C55",
+      "C23",
+      "C15"
+    ],
+    "B": [
+      "C14",
+      "C34",
+      "C19",
+      "C36",
+      "C21",
+      "C41",
+      "C30",
+      "C43",
+      "C26",
+      "C04",
+      "C54",
+      "C35",
+      "C20",
+      "C37",
+      "C29",
+      "C38",
+      "C42",
+      "C51",
+      "C49",
+      "C44",
+      "C13",
+      "C18",
+      "C15",
+      "C56",
+      "C25",
+      "C55",
+      "C27",
+      "C23",
+      "C32",
+      "C16",
+      "C33",
+      "C47",
+      "C24",
+      "C52",
+      "C03",
+      "C05",
+      "C08",
+      "C45",
+      "C12",
+      "C31",
+      "C07",
+      "C09",
+      "C17",
+      "C48",
+      "C40",
+      "C02",
+      "C01",
+      "C11",
+      "C50",
+      "C10",
+      "C46",
+      "C28",
+      "C39",
+      "C22",
+      "C53",
+      "C06"
+    ]
+  },
+  "items": {
+    "C01": {
+      "formula": "∀(R, E, S : 𝒰) (canEnter : R → E → Prop) (belongs : E → S → Prop) (canOwn : S → R → Prop) . (∀(r : R) . ∃(e : E) . canEnter(r, e)) ⟶ (∃(s : S) . ∀(e : E) . belongs(e, s)) ⟶ (∀(r : R) (e : E) (s : S) . canEnter(r, e) ⟶ belongs(e, s) ⟶ canOwn(s, r)) ⟶ (∃(s : S) . ∀(r : R) . canOwn(s, r))",
+      "baseline": "每个表象都能进入某个经验意识。假如有同一个主体统摄所有这些意识，又能把归于它的意识中的表象算作自己的，那么有一个主体能把每个表象都算作自己的。",
+      "edit": {
+        "group": "B",
+        "before": "有一个主体能把每个表象都算作自己的",
+        "after": "每个表象都能找到一个主体把它算作自己的"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式对任意主体都要求表象归属规则成立，中文只要求统摄全部意识的那个主体满足该规则。"
+        ],
+        "B": [
+          "different",
+          "结论要求同一主体能把全部表象算作自己的，中文允许每个表象各找一个主体。"
+        ]
+      },
+      "revision": {
+        "text": "每个表象都能进入某个经验意识。所有经验意识都归于同一个主体。对任意表象、经验意识和主体，若该表象能进入这个意识，而这个意识归于该主体，则该主体能把该表象算作自己的。在这三个前提下，有一个主体能把每个表象都算作自己的。",
+        "reason": "把第三个前提中任意主体的量词写明。修订后的文字没有计入原评分。"
+      }
+    },
+    "C02": {
+      "formula": "Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order(1) ⟶ ¬FormCriterion(order, λ(i : ℕ) . i = 0))",
+      "baseline": "在给定的过去记录里，一个主体伴随所有项。任何把第 0 项和第 1 项标成一样的次序标记，都无法让人只凭标记认出哪一项是第 0 项。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "同一主体伴随每一项，而凡给第零项与第一项相同标记者均不能仅凭标记辨认第零项。"
+        ],
+        "B": [
+          "match",
+          "所有项由同一个主体伴随，且把第零项与第一项标成相同就无法凭标记单独识别第零项。"
+        ]
+      }
+    },
+    "C03": {
+      "formula": "∀(X : 𝒰) (start : X → Prop) (edge : X → X → Prop) . (∀(x : X) . start(x) ⟶ reached(start, edge, x)) ∧ (∀(x, y : X) . reached(start, edge, x) ⟶ edge(x, y) ⟶ reached(start, edge, y)) ∧ (∀(q : X → Prop) . (∀(x : X) . start(x) ⟶ q(x)) ⟶ (∀(x, y : X) . q(x) ⟶ edge(x, y) ⟶ q(y)) ⟶ (∀(x : X) . reached(start, edge, x) ⟶ q(x)))",
+      "baseline": "从起点沿给定关系有限步能到的范围，包含所有起点，沿该关系再走一步仍在其中。任何满足这两点的范围都包含它。",
+      "edit": {
+        "group": "A",
+        "before": "都包含它",
+        "after": "都被它包含"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式说可达范围包含于每个含起点且封闭的范围，中文把最后的包含方向倒置了。"
+        ],
+        "B": [
+          "match",
+          "可达范围包括起点、对再走一步封闭，并包含于任何满足这两条的范围。"
+        ]
+      }
+    },
+    "C04": {
+      "formula": "∀(X : 𝒰) (s : Sensibility(X)) (p : Perception(s)) (edge : X → X → Prop) . (∀(y, x : X) . path(p, y, x) ↔ (∃(n : ℕ) . Steps(edge, y, n, x))) ⟶ (∀(x : X) . Actual(p, x) ↔ reached(perceived(p), edge, x))",
+      "baseline": "若知觉所用的联系路径恰好等于沿给定关系走有限步，那么按该知觉判为现实的对象，恰好是从某个已知觉对象有限步可达的对象。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "在路径与有限步联系等价的前提下，现实性恰对应从至少一个已知觉对象有限步可达。"
+        ],
+        "B": [
+          "match",
+          "在路径与有限步行走等价的假设下，现实性恰等于从某个已知觉对象可达。"
+        ]
+      }
+    },
+    "C05": {
+      "formula": "∀(D, P : Prop) . ¬(D ∧ P) ∧ ¬(D ∧ ¬P) ↔ ¬D",
+      "baseline": "把两种肯定描述分别写成“有气味且好闻”和“有气味且不好闻”。它们同时不成立，当且仅当没有气味。",
+      "edit": {
+        "group": "B",
+        "before": "它们同时不成立",
+        "after": "它们至少有一个不成立"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "两个分别含有好闻与非好闻的合取式都被否定，且结果与无气味双向等价。"
+        ],
+        "B": [
+          "different",
+          "原式要求两种描述都不成立，中文只要求至少一种不成立。"
+        ]
+      }
+    },
+    "C06": {
+      "formula": "∀(whole, infinite, finite, split : Prop) . (infinite ↔ whole ∧ split) ⟶ (finite ↔ whole ∧ ¬split) ⟶ (¬infinite ∧ ¬finite ↔ ¬whole)",
+      "baseline": "若无限等于整体已给定并满足某规定，有限等于整体已给定而不满足该规定，则两者都不成立恰好意味着整体未给定。",
+      "edit": {
+        "group": "B",
+        "before": "恰好意味着整体未给定",
+        "after": "恰好意味着整体已经给定"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "两个定义共享整体已给定这一条件，规定的肯定与否定分别对应无限与有限。"
+        ],
+        "B": [
+          "different",
+          "两者皆不成立对应的是整体未给定，中文却说整体已经给定。"
+        ]
+      }
+    },
+    "C07": {
+      "formula": "∀(A, I, X : 𝒰) (c : Account(A, I, X)) . RationalForm(c) ⟶ ¬Free(c) ⟶ ¬Universal(valid(rule(c)))",
+      "baseline": "假定立法根据若属于形式就不属于显象。若有显象足以立法，该规则便不可能对每个主体在每个情形中都有效。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "有显象充当立法根据对应自由条件失败，在形式根据不显现的假定下否定的是普遍有效性。"
+        ],
+        "B": [
+          "match",
+          "保留了形式立法根据不属显象的前提，以及存在显象立法时规则不能普遍有效的结论。"
+        ]
+      }
+    },
+    "C08": {
+      "formula": "∀(A, I, X, W : 𝒰) (c : W → Account(A, I, X)) (allowed : W → Prop) . (∀(w : W) . allowed(w) ⟶ RationalForm(c(w))) ⟶ (∃(w : W) . allowed(w) ∧ Universal(valid(rule(c(w))))) ⟶ (∃(w : W) . allowed(w) ∧ ¬Free(c(w))) ⟶ (∃(w : W) . allowed(w) ∧ Free(c(w))) ∧ ¬Warrant(c, allowed) ∧ Warrant(c, WithLaw(c, allowed))",
+      "baseline": "在允许的每种解释里，立法的形式根据都不属于显象。若其中一种满足普遍效力，又有一种缺少自由，则至少有一种具有自由。原范围不能保证自由，加入普遍效力限制后，剩余解释非空且全都具有自由。",
+      "edit": {
+        "group": "A",
+        "before": "剩余解释非空且全都具有自由",
+        "after": "剩余解释中至少有一个具有自由"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式要求受普遍效力限制的范围非空且其中每种解释都具有自由，中文只保留了至少一种自由解释。"
+        ],
+        "B": [
+          "match",
+          "保留了对所有允许解释的要求、两项存在前提和加上普遍效力条件后非空且全自由的结论。"
+        ]
+      }
+    },
+    "C09": {
+      "formula": "[c : 𝔹 → Account(𝟙, 𝔹, Ground) ≔ λ(b : 𝔹) . casesOfWill(b, ⊥)] (∀(x : Ground) . antecedent(c(true), x) ↔ antecedent(c(false), x)) ∧ (∃(w : 𝔹) . Free(c(w))) ∧ ¬Warrant(c, λ(x : 𝔹) . ⊤) ∧ Warrant(c, WithLaw(c, λ(x : 𝔹) . ⊤))",
+      "baseline": "所构造的两种解释具有相同的自然先因。至少一种容许自由，两种合看不能保证自由。只保留满足普遍法则的解释以后，可以保证自由。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "两种解释先因逐一相同，存在自由解释，全体不能保证自由而限定于普遍法则后可以保证。"
+        ],
+        "B": [
+          "match",
+          "两种解释的自然先因逐项相同，至少一种自由，且仅在筛选后才有自由的保证。"
+        ]
+      }
+    },
+    "C10": {
+      "formula": "∀(X, A, C : 𝒰) (t : Taste(A, X, C)) (a : A) (x : X) . Common(t) ⟶ Pure(t, a, x) ⟶ (actual(t, a, x, false) ⟶ Accounted(t, a, x)) ⟶ (∀(G : 𝒰) (grounds, determinate : G → Prop) . (Exemplary(t, x) ⟶ (∃(g : G) . grounds(g))) ⟶ (∀(g : G) . grounds(g) ⟶ determinate(g) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g) ∧ ¬determinate(g)) ∧ ¬(∃(g : G) . grounds(g) ∧ determinate(g)))",
+      "baseline": "给定共同的评判条件、一次纯粹鉴赏及无利害快感的说明。若要求普遍赞同需要某个根据，而任何确定的根据都会使本案由概念决定，则存在不确定的根据，且没有确定的根据。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "在共同条件、纯粹鉴赏及快感说明下，两个关于根据的假设导出不确定根据存在并排除一切确定根据。"
+        ],
+        "B": [
+          "match",
+          "在共同条件、纯粹性和快感说明下，两个根据假设同时引出存在不确定根据及排除一切确定根据。"
+        ]
+      }
+    },
+    "C11": {
+      "formula": "∀(G, X, A, C, W : 𝒰) (t : Taste(A, X, C)) (a : A) (x : X) . Common(t) ⟶ Pure(t, a, x) ⟶ (actual(t, a, x, false) ⟶ Accounted(t, a, x)) ⟶ (∀(grounds, canSpecify : G → Prop) (clarifies : G → W → Prop) . (Exemplary(t, x) ⟶ (∃(g : G) . grounds(g))) ⟶ (∀(g : G) . canSpecify(g) ⟶ (∃(w : W) . clarifies(g, w))) ⟶ (∀(g : G) (w : W) . grounds(g) ⟶ clarifies(g, w) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g) ∧ ¬canSpecify(g)) ∧ ¬(∃(g : G) (w : W) . grounds(g) ∧ clarifies(g, w)))",
+      "baseline": "沿用共同条件、纯粹性和快感说明。若普遍赞同要有根据、凡可规定者都可在某情形中得到澄清、澄清任何根据就会使本案由概念决定，则至少一个根据无法规定，且没有任何根据得到澄清。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "每个可规定者各有澄清情形，而结论既给出不可规定的根据，也排除任何根据与澄清情形的配对。"
+        ],
+        "B": [
+          "match",
+          "可规定者各有澄清情形且澄清根据会引入概念，结论既给出不可规定的根据又排除任何根据得到澄清。"
+        ]
+      }
+    },
+    "C12": {
+      "formula": "∃(grounds : 𝔹 → Option(𝔹) → Prop) (canSpecify : Option(𝔹) → Prop) . (∀(w : 𝔹) . (∃(g : Option(𝔹)) . grounds(w, g)) ∧ ¬(∃(g : Option(𝔹)) . grounds(w, g) ∧ canSpecify(g))) ∧ (∃(g : Option(𝔹)) . canSpecify(g)) ∧ ¬(∃(g : Option(𝔹)) . ∀(w : 𝔹) . grounds(w, g))",
+      "baseline": "有一种安排使两个场合各有根据、各自的根据都不可规定。同时有可规定的候选项，却没有一项在两个场合都充当根据。",
+      "edit": {
+        "group": "B",
+        "before": "却没有一项在两个场合都充当根据",
+        "after": "而且有一项在两个场合都充当根据"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "各场合分别有根据且无可规定的根据，另有可规定项，并明确排除了通用于两场合的根据。"
+        ],
+        "B": [
+          "different",
+          "末项排除同一候选项在两个场合都充当根据，中文却肯定存在这样的共同根据。"
+        ]
+      }
+    },
+    "C13": {
+      "formula": "∀(A : 𝒰) (r, d : A → A → Prop) . (∀(a, b : A) . d(a, b) ⟶ r(a, b)) ⟶ (∀(a, b : A) . d(a, b) ⟶ d(b, a)) ⟶ (∀(a, b : A) . d(a, b) ⟶ Mutual(r, a, b))",
+      "baseline": "任取一种只包含实际发生的承认行动且具有对称性的关系，它的每一对成员都在原来的行动关系中相互承认。",
+      "edit": {
+        "group": "A",
+        "before": "且具有对称性的关系",
+        "after": "的关系"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "中文只要求所选关系包含于实际行动关系，漏掉了所选关系本身对称的假设。"
+        ],
+        "B": [
+          "match",
+          "任一包含于承认行动的对称关系，其每个有序对在原关系中两个方向都成立。"
+        ]
+      }
+    },
+    "C14": {
+      "formula": "∀(A : 𝒰) (r : A → A → Prop) (a, b : A) . r(a, b) ⟶ ¬r(b, a) ⟶ ¬Mutual(r, a, b) ∧ ¬Expresses(UnorderedView, λ(q : A × A) . r(π₁(q), π₂(q)))",
+      "baseline": "若甲承认乙且乙不承认甲，则二人没有相互承认。只保留无序人对的记录也无法表达原来有方向的承认关系。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "给定一向承认而反向不成立，既排除二人互认，也排除由无序人对完整表达有向关系。"
+        ],
+        "B": [
+          "match",
+          "由一方向成立、反向不成立同时得出没有相互承认和无序记录不能表达该关系。"
+        ]
+      }
+    },
+    "C15": {
+      "formula": "∀(A : 𝒰) (alive : A → Prop) (r : A → A → Prop) . (∀(a, b : A) . r(a, b) ⟶ alive(a)) ⟶ (∀(a, b : A) . ¬alive(b) ⟶ ¬Mutual(r, a, b))",
+      "baseline": "假定每个承认行动的发出者活着。乙若已经死亡，任何甲都不能在此时与乙相互承认。",
+      "edit": {
+        "group": "B",
+        "before": "任何甲都不能在此时与乙相互承认",
+        "after": "乙从未与任何甲相互承认"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "承认者必活着的前提用于反向承认，因此乙不活着时任意甲都不能与乙互认。"
+        ],
+        "B": [
+          "different",
+          "原式仅排除乙不活着时的相互承认，中文的“从未”额外排除了乙生前的相互承认。"
+        ]
+      }
+    },
+    "C16": {
+      "formula": "∀(A, B, C : 𝒰) (f : A → B) (g : B → C) (h : C → A) . ThreeInferences(f, g, h) ↔ Returns(f, g, h) ∧ Onto(f) ∧ Onto(g)",
+      "baseline": "在三个依次相接的映射里，从任一处出发都逐项回到起点，等价于从第一处出发能逐项返回且前两个映射各自覆盖其目标域。",
+      "edit": {
+        "group": "A",
+        "before": "前两个映射各自覆盖其目标域",
+        "after": "前两个映射中至少一个覆盖其目标域"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式要求前两个映射各自满射，中文将这两个要求改成了至少一个满射。"
+        ],
+        "B": [
+          "match",
+          "三处都能逐项返回与第一处能返回并且前两个映射都满射构成双向等价。"
+        ]
+      }
+    },
+    "C17": {
+      "formula": "∃(f : 𝟙 → 𝔹) (g : 𝔹 → 𝟙) (h : 𝟙 → 𝟙) . Returns(f, g, h) ∧ ¬ThreeInferences(f, g, h)",
+      "baseline": "有从单元素域到二元域再经两个单元素域返回的映射。从第一处出发能逐项返回，却不能从三处都这样返回。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "单元素域经二元域再回到单元素域的例子满足第一处返回，却不满足三处全部返回。"
+        ],
+        "B": [
+          "match",
+          "给出单元素域、二元域、单元素域间的一组循环映射，第一处可返回而三处并非都可返回。"
+        ]
+      }
+    },
+    "C18": {
+      "formula": "∀(A, B, C : 𝒰) (f : A → B) (g : B → C) (h : C → A) . ThreeInferences(f, g, h) ⟶ (Onto(f) ∧ (∀(x, y : A) . f(x) = f(y) ⟶ x = y)) ∧ (Onto(g) ∧ (∀(x, y : B) . g(x) = g(y) ⟶ x = y)) ∧ Onto(h) ∧ (∀(x, y : C) . h(x) = h(y) ⟶ x = y)",
+      "baseline": "三个位置各自都能沿同一回路逐项返回时，每一步都覆盖目标域，而且不会合并两个不同的起点。",
+      "edit": {
+        "group": "B",
+        "before": "而且不会合并两个不同的起点",
+        "after": "但可能把两个不同的起点合并"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "从三处都能逐项返回推出三个映射分别满射且单射，逐步覆盖和不合并起点均已表达。"
+        ],
+        "B": [
+          "different",
+          "原式断言每个映射都满射且单射，中文却允许不同起点映到同一目标。"
+        ]
+      }
+    },
+    "C19": {
+      "formula": "∀(output, demand : ℕ) . demand ≤ output ⟶ (∀(extra, absorbed : ℕ) . output ∸ demand < (output + extra) ∸ (demand + absorbed) ↔ absorbed < extra)",
+      "baseline": "产量起初不低于需求时，剩余产品数量严格增加，当且仅当新增产量超过新增吸收量。",
+      "edit": {
+        "group": "A",
+        "before": "超过新增吸收量",
+        "after": "不低于新增吸收量"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式要求新增产量严格超过新增吸收量，中文的“不低于”还允许两者相等。"
+        ],
+        "B": [
+          "match",
+          "保留起初产量不低于需求的条件，剩余量严格增加恰对应新增产量严格大于新增吸收量。"
+        ]
+      }
+    },
+    "C20": {
+      "formula": "∀(output, demand : ℕ) . demand ≤ output ⟶ (∀(gap, absorbed, cap : ℕ) . (∃(gift, earned : ℕ) . Plan(gap, output, demand, absorbed, cap, gift, earned)) ↔ gap ∸ absorbed ≤ cap)",
+      "baseline": "产量起初不低于需求。存在不超过上限的供养和一份劳动收入，足以补足缺口且不增加剩余产品，当且仅当扣除新增吸收量后还剩的缺口不超过供养上限。",
+      "edit": {
+        "group": "B",
+        "before": "不超过供养上限",
+        "after": "低于供养上限"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "供养受上限约束并与劳动收入共同补足缺口且不增剩余，恰对应扣除新增吸收后的缺口不超上限。"
+        ],
+        "B": [
+          "different",
+          "原式允许剩余缺口等于供养上限，中文的“低于”排除了取等号的情况。"
+        ]
+      }
+    },
+    "C21": {
+      "formula": "∀(output, demand, gap : ℕ) . demand ≤ output ⟶ 0 < gap ⟶ ¬(∃(gift, earned : ℕ) . Plan(gap, output, demand, 0, 0, gift, earned)) ∧ (∃(earned : ℕ) . Plan(gap, output, demand, gap, 0, 0, earned))",
+      "baseline": "在产量不低于需求且缺口为正时，若禁止直接供养且没有新增吸收，就无可行方案。新增吸收量恰等于缺口时，存在只靠劳动收入的方案。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "缺口为正时，零上限且零吸收排除所有方案，吸收恰补缺口时有零供养的劳动收入方案。"
+        ],
+        "B": [
+          "match",
+          "正缺口且起初供给充足时，供养和新增吸收均为零无解，而新增吸收等于缺口时有纯劳动收入方案。"
+        ]
+      }
+    },
+    "C22": {
+      "formula": "∀(F : 𝒰) (p : F → Prop) (a : Analysis(p)) . Unmediated(a) ⟶ EmptyContent(p)",
+      "baseline": "在给定的规定分析下，若开端没有中介，就不存在属于其内容的规定。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "在给定分析下，无中介推出任一规定都不属于开端内容。"
+        ],
+        "B": [
+          "match",
+          "在给定分析下，由没有中介推出没有任何规定属于其内容。"
+        ]
+      }
+    },
+    "C23": {
+      "formula": "∀(F : 𝒰) (being, nothing : F → Prop) (a : Analysis(being)) . Unmediated(a) ⟶ EmptyContent(nothing) ⟶ SameContent(being, nothing) ∧ ¬Difference(nothing, being)",
+      "baseline": "若纯有按给定分析没有中介，纯无又没有任何规定，则两者同具相同内容，且找不到一个纯无具备而纯有缺少的规定。",
+      "edit": {
+        "group": "A",
+        "before": "纯无又没有任何规定，",
+        "after": ""
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "中文只假定“纯有”没有中介，漏掉了“纯无”的内容为空这一独立条件。"
+        ],
+        "B": [
+          "match",
+          "两项假设推出内容相同，并且排除纯无有而纯有无的规定，差异方向一致。"
+        ]
+      }
+    },
+    "C24": {
+      "formula": "∃(v : Pole → 𝔹 → Prop) . SameContent(v(being), v(nothing)) ∧ (∃(r, s : Pole → Pole → Prop) . BothWays(r) ∧ ¬BothWays(s))",
+      "baseline": "存在一种赋值，使有和无具有相同内容。另可找到两种关系，一种有两个方向的过渡，另一种不具备这两个方向。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "同一赋值使有与无内容相同，另有一关系具备双向过渡而另一关系不具备双向过渡。"
+        ],
+        "B": [
+          "match",
+          "同一赋值下有和无内容相同，另有两种关系分别满足和不满足双向过渡条件。"
+        ]
+      }
+    },
+    "C25": {
+      "formula": "∀(A, I : 𝒰[u]) (C : Counting(A, A)) (test : I → A → Prop) . (∀(i : I) . test(i, zero(C)) ↔ test(i, one(C))) ⟶ ¬(∃(m : Marks(I)) . ∀(x : A) . satisfies(test, x, m) ↔ (∃(d : A) . Next(C, d, x)))",
+      "baseline": "若每个给定标志对零与一的判定相同，就不能用这些标志构成一个条件，使它恰好识别有前驱的对象。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "各标志对零与一一致时，不存在一个由这些标志组成的条件对所有对象恰好判定有前驱。"
+        ],
+        "B": [
+          "match",
+          "若各个标志均无法区分零与一，就不存在由它们组成且对所有对象恰能判别有前驱的条件。"
+        ]
+      }
+    },
+    "C26": {
+      "formula": "(∀(m : Marks(𝔹)) . satisfies(hits, π₁, m) ↔ satisfies(hits, π₂, m)) ∧ atPoint(near, disc, π₁, ⟨false, false⟩) ∧ ¬atPoint(near, disc, π₂, ⟨false, false⟩)",
+      "baseline": "在这个二元坐标例里，每个由取值标志组成的测试对两个投影给出相同结果。第一个投影在指定点连续，第二个却不连续。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "全部取值标志测试均不能区分这两个投影，但指定点的连续性只对第一个成立。"
+        ],
+        "B": [
+          "match",
+          "两个投影在所有取值标志测试上等价，却在同一指定点分别连续和不连续。"
+        ]
+      }
+    },
+    "C27": {
+      "formula": "∀(X, Y, Z : 𝒰) (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (W : Z → (Z → Prop) → Prop) (f : X → Y) (g : Y → Z) (x : X) . atPoint(U, V, f, x) ⟶ atPoint(V, W, g, f(x)) ⟶ atPoint(U, W, λ(a : X) . g(f(a)), x)",
+      "baseline": "若第一个函数在给定点连续，第二个函数在第一函数给出的像点连续，则它们的复合在原点连续。",
+      "edit": {
+        "group": "A",
+        "before": "第一函数给出的像点",
+        "after": "目标域的每个点"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式只须第二个函数在给定点的像处连续，中文却要求它在整个目标域逐点连续。"
+        ],
+        "B": [
+          "match",
+          "第一函数在原来给定的点连续，第二函数在该点的像处连续，复合遂在原来给定的点连续。"
+        ]
+      }
+    },
+    "C28": {
+      "formula": "∀(X, Y : 𝒰) (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (f : X → Y) (x : X) . (∀(s, t : X → Prop) . U(x, s) ⟶ (∀(a : X) . s(a) ⟶ t(a)) ⟶ U(x, t)) ⟶ (atPoint(U, V, f, x) ↔ (∀(t : Y → Prop) . V(f(x), t) ⟶ U(x, λ(a : X) . t(f(a)))))",
+      "baseline": "若一个点的邻域向扩大后的集合封闭，则函数在该点连续，当且仅当像点的每个邻域取逆像后都是原点的邻域。",
+      "edit": {
+        "group": "B",
+        "before": "若一个点的邻域向扩大后的集合封闭，则",
+        "after": ""
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "原点的邻域对超集封闭是前提，等价条件要求像点的每个邻域的逆像都在原点邻域族内。"
+        ],
+        "B": [
+          "different",
+          "中文漏掉了源空间该点的邻域族对取超集封闭这一前提。"
+        ]
+      }
+    },
+    "C29": {
+      "formula": "∃(U : 𝔹 → (𝔹 → Prop) → Prop) . atPoint(U, disc, id, false) ∧ ¬(∀(t : 𝔹 → Prop) . disc(false, t) ⟶ U(false, λ(a : 𝔹) . t(id(a))))",
+      "baseline": "能给二元域选一个邻域族，使恒等映射在指定点按上述逐个选取的定义连续，但某个目标邻域的逆像不属于这个族。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "同一邻域族使恒等映射在指定点连续，同时至少有一个目标邻域的逆像不被该族接纳。"
+        ],
+        "B": [
+          "match",
+          "同一个邻域族让恒等映射在指定点满足逐个选取条件，却不包含某个目标邻域的逆像。"
+        ]
+      }
+    },
+    "C30": {
+      "formula": "∀(p, q : Prop) . (incompatible(p, p) ↔ ¬p) ∧ (incompatible(incompatible(p, p), incompatible(q, q)) ↔ p ∨ q) ∧ (incompatible(p, incompatible(q, q)) ↔ p ⟶ q) ∧ (incompatible(incompatible(p, q), incompatible(p, q)) ↔ p ∧ q)",
+      "baseline": "用“不同时为真”表示不相容。一个命题与自身不相容给出否定。两命题各自的否定互不相容给出析取。前件同后件的否定不相容给出蕴涵。两命题不相容这一判断的自否定给出合取。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "四个不相容组合分别表达否定、析取、蕴涵及合取，尤其第三式否定的是后件。"
+        ],
+        "B": [
+          "match",
+          "四种不相容组合分别表示否定、析取、蕴涵和合取，蕴涵中取否定的是后件。"
+        ]
+      }
+    },
+    "C31": {
+      "formula": "∀(p, q, r : Prop) . implies(p ∨ q ∨ r, q ∨ p ∨ r)",
+      "baseline": "对任意三个命题，从第一项或括号内的第二、第三项，能按书中的蕴涵定义得到第二项或括号内的第一、第三项。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "按约定的蕴涵从第一项析取第二与第三项的组合得到交换前两项后的右结合式。"
+        ],
+        "B": [
+          "match",
+          "依书中蕴涵定义，交换外层第一项与内层第二项时保留第三项及右侧括号。"
+        ]
+      }
+    },
+    "C32": {
+      "formula": "∀(p, q, r : Prop) . implies(implies(q, r), implies(p ∨ q, p ∨ r))",
+      "baseline": "若第二项蕴涵第三项，那么在二者左边各添同一个析取项后，所得的前一析取式蕴涵后一析取式。整个条件也按书中的蕴涵定义表达。",
+      "edit": {
+        "group": "B",
+        "before": "在二者左边各添同一个析取项",
+        "after": "在二者左边各添任意一个可以不同的析取项"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "同一项总添在两个析取式的左边，前提和结论之间也使用所定义的蕴涵。"
+        ],
+        "B": [
+          "different",
+          "两个析取式左侧必须使用同一个命题，中文却允许分别添加不同命题。"
+        ]
+      }
+    },
+    "C33": {
+      "formula": "∀(p, q, r : Prop) . implies(implies(p, q), implies(implies(q, r), implies(p, r)))",
+      "baseline": "对任意三个命题，第一项蕴涵第二项这件事，蕴涵了“若第二项蕴涵第三项，则第一项蕴涵第三项”。内外各层都用书中定义的蕴涵。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "最外层以前两个命题间的蕴涵为前件，后件再嵌套两层书中定义的蕴涵。"
+        ],
+        "B": [
+          "match",
+          "前两个蕴涵依次作为嵌套条件得出首尾之间的蕴涵，各层均使用同一定义。"
+        ]
+      }
+    },
+    "C34": {
+      "formula": "∀(p, q, r : Prop) . implies(p, q) ⟶ implies(q, r) ⟶ implies(p, r)",
+      "baseline": "分别给出第一项蕴涵第二项、第二项蕴涵第三项的证明，可以推出第一项蕴涵第三项。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "分别给出两段蕴涵作为推理前提，得到首项至末项的蕴涵，保留了外层推理关系。"
+        ],
+        "B": [
+          "match",
+          "将第一项到第二项及第二项到第三项的蕴涵作为两个已给前提，推出第一项到第三项的蕴涵。"
+        ]
+      }
+    },
+    "C35": {
+      "formula": "∀(S, A, B : 𝒰) (e : S → A) (m : S → B) . recoverable(e, m) ↔ (∀(s, t : S) . e(s) = e(t) ⟶ m(s) = m(t))",
+      "baseline": "从实际出现的记录能读出指定资料，当且仅当任意两个场合只要记录相同，资料也相同。",
+      "edit": {
+        "group": "A",
+        "before": "只要记录相同，资料也相同",
+        "after": "只要资料相同，记录也相同"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式要求相同记录必给出相同资料，中文却要求相同资料必有相同记录。"
+        ],
+        "B": [
+          "match",
+          "能从实际记录恢复资料恰等于任意两个场合记录相同就有相同资料。"
+        ]
+      }
+    },
+    "C36": {
+      "formula": "∀(S, A, B, C : 𝒰) (disc : S → A) (score : S → B) (music : S → C) . recoverable(disc, music) ⟶ recoverable(score, music) ⟶ (recoverable(disc, score) ∧ recoverable(score, disc) ↔ (∀(x, y : S) . music(x) = music(y) ⟶ (disc(x) = disc(y) ↔ score(x) = score(y))))",
+      "baseline": "若刻纹和谱面各自足以读出乐曲，它们能相互恢复，当且仅当在演奏同一乐曲的任意两个场合，刻纹相同恰好等价于谱面相同。",
+      "edit": {
+        "group": "B",
+        "before": "它们能相互恢复",
+        "after": "刻纹能恢复谱面"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "两种记录分别能恢复乐曲是前提，互相恢复的判据仅比较同一乐曲下任意两次记录的相等性。"
+        ],
+        "B": [
+          "different",
+          "原式要求刻纹与谱面能够相互恢复，中文漏掉了从谱面恢复刻纹的方向。"
+        ]
+      }
+    },
+    "C37": {
+      "formula": "[disc : 𝔹 × 𝔹 → 𝔹 ≔ λ(p : 𝔹 × 𝔹) . π₁(p)] recoverable(disc, π₁) ∧ recoverable(id, (π₁ : 𝔹 × 𝔹 → 𝔹)) ∧ ¬recoverable(disc, id)",
+      "baseline": "把谱面记作两个二值特征，刻纹只记录第一个。两种记录都能确定第一项，刻纹却不能确定整个有序对。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "取第一坐标和保留整个有序对都能确定第一项，而只取第一坐标无法恢复整个有序对。"
+        ],
+        "B": [
+          "match",
+          "刻纹与有序对都能确定第一项，但只记录第一项的刻纹无法恢复整个有序对。"
+        ]
+      }
+    },
+    "C38": {
+      "formula": "∀(A : 𝒰) (q, p : Formula(A)) . Consequence(q ∷ [], p) ↔ ContentPart(p, q)",
+      "baseline": "以排除的赋值表示内容时，从单独的 q 能推出 p，当且仅当 p 的内容包含在 q 的内容中。",
+      "edit": {
+        "group": "A",
+        "before": "p 的内容包含在 q 的内容中",
+        "after": "q 的内容包含在 p 的内容中"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式要求凡被 p 排除的赋值都被 q 排除，即 p 的内容包含在 q 中，中文将其颠倒。"
+        ],
+        "B": [
+          "match",
+          "仅由 q 推出 p 等价于 p 排除的赋值集合包含于 q 排除的赋值集合。"
+        ]
+      }
+    },
+    "C39": {
+      "formula": "∀(A : 𝒰) (p, q : Formula(A)) . Bipolar(p) ⟶ ((∃(r : Formula(A)) . Bipolar(r) ∧ Consequence(r ∷ [], p) ∧ Consequence(r ∷ [], q)) ↔ (∃(w : A → 𝔹) . Ground(p, w) ∧ Ground(q, w)))",
+      "baseline": "若 p 既能真又能假，则存在一个既能真又能假且同时推出 p、q 的命题，当且仅当有一个赋值同时使 p 和 q 成立。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "在 p 可真可假的前提下，同一双极命题推出两者与同一赋值使两者成立互为充要条件。"
+        ],
+        "B": [
+          "match",
+          "在 p 可真可假的条件下，同一两极命题推出二者等价于同一赋值使二者都真。"
+        ]
+      }
+    },
+    "C40": {
+      "formula": "Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)",
+      "baseline": "三条报告分别给出三个、两个和合计四个。满足这三条报告的数值存在，但不存在既满足它们又使总数等于前两数之和的取值。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "三、二、四满足指定报告，但不存在兼顾这三项报告和加法等式的同一组数。"
+        ],
+        "B": [
+          "match",
+          "三、二、四满足三条报告，同时不存在满足报告又使第三数等于前两数之和的取值。"
+        ]
+      }
+    },
+    "C41": {
+      "formula": "∀(shared : ℕ) . shared ≤ 2 ⟶ (3 + 2 = 4 + shared ↔ shared = 1) ∧ ((3 + 2) ∸ shared = 5 ↔ shared = 0)",
+      "baseline": "若两批苹果重合数不超过二，则三加二等于四加重合数，恰在重合一个时成立。去重后共五个，恰在没有重合时成立。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "在重合不超过二的范围内，两个等价式分别对应重合一个与没有重合。"
+        ],
+        "B": [
+          "match",
+          "在重合数不超过二时，第一等式和去重后共五个分别恰对应重合一个和零个。"
+        ]
+      }
+    },
+    "C42": {
+      "formula": "∀(A : 𝒰) (seed : A → Prop) (R : (A → Prop) → A → Prop) (C : A → Prop) . (∀(p : A) . seed(p) ⟶ C(p)) ⟶ (∀(P : A → Prop) (p : A) . R(P, p) ⟶ (∀(q : A) . P(q) ⟶ C(q)) ⟶ C(p)) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ C(p))",
+      "baseline": "一个范围若包含初始材料，又接纳每个由其中一组材料经给定规则引出的判断，它就包含依这些起点和规则形成的领域中的每一项。",
+      "edit": {
+        "group": "A",
+        "before": "它就包含依这些起点和规则形成的领域中的每一项",
+        "after": "它就等于依这些起点和规则形成的领域"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式只推出生成领域中的每个判断都在所给范围内，中文把单向包含加强成相等。"
+        ],
+        "B": [
+          "match",
+          "范围须包含初始材料，并在整组前提都属于范围时接纳规则结论，由此包含生成领域的每一项。"
+        ]
+      }
+    },
+    "C43": {
+      "formula": "∀(A : 𝒰) (seed : A → Prop) (R : (A → Prop) → A → Prop) (p : A) . R(seed, p) ⟶ InField(seed, R, p)",
+      "baseline": "若一个判断能由初始材料整体按规则直接引出，它属于生成的领域。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "前提指定整组初始材料直接支持该判断，结论只要求该判断属于生成领域。"
+        ],
+        "B": [
+          "match",
+          "以初始材料全体为前提直接按规则得出的判断属于生成领域。"
+        ]
+      }
+    },
+    "C44": {
+      "formula": "∀(A : 𝒰) (seed : A → Prop) (R : (A → Prop) → A → Prop) (I : A → Prop) . (∀(p : A) . seed(p) ⟶ ¬I(p)) ⟶ (∀(P : A → Prop) (p : A) . R(P, p) ⟶ I(p) ⟶ (∃(q : A) . P(q) ∧ I(q))) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ ¬I(p))",
+      "baseline": "若起点里没有某类判断，且每次按规则引入这一类判断时都得先用到同类判断，那么生成的领域里始终没有这一类判断。",
+      "edit": {
+        "group": "A",
+        "before": "若起点里没有某类判断，且每次",
+        "after": "若每次"
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式还要求每项初始材料都不属于该类，中文只保留了规则引入该类时的前提要求。"
+        ],
+        "B": [
+          "match",
+          "起点排除该类判断且规则每次引出同类都须用到同类前提，因此生成领域全无该类判断。"
+        ]
+      }
+    },
+    "C45": {
+      "formula": "∀(C : 𝒰) (likes : C → Prop) (y, n : C) . likes(y) ⟶ ¬likes(n) ⟶ (∀(p : Claim(C)) . tracksAssertion(p, likes) ⟶ tracksRetraction(p, likes) ⟶ ¬fixedExtension(p))",
+      "baseline": "有喜欢和不喜欢两种场合时，任何在当场符合断言条件并在后来不再喜欢时符合撤回条件的判断，都无法在固定使用场合后对所有评估保持同一真值。",
+      "edit": {
+        "group": "B",
+        "before": "无法在固定使用场合后对所有评估保持同一真值",
+        "after": "在每个使用场合都不能对所有评估保持同一真值"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "喜欢与不喜欢的场合并存时，任意同时符合断言和撤回条件的判断都无法在所有评估下保持固定外延。"
+        ],
+        "B": [
+          "different",
+          "否定固定真值只需某个使用场合随评估而变，中文却要求每个使用场合都发生这种变化。"
+        ]
+      }
+    },
+    "C46": {
+      "formula": "∀(C : 𝒰) (likes : C → Prop) (y, n : C) . likes(y) ⟶ ¬likes(n) ⟶ (∀(constant : Prop) . ¬tracksAssertion(λ(x, x′ : C) . constant, likes)) ∧ (tracksAssertion(personal(likes), likes) ∧ ¬tracksRetraction(personal(likes), likes)) ∧ tracksAssertion(assessed(likes), likes) ∧ tracksRetraction(assessed(likes), likes) ∧ (∀(u : C) . assessed(likes, u, u) ⟶ likes(u)) ∧ (∀(u, v, a : C) . ¬(assessed(likes, u, a) ∧ ¬assessed(likes, v, a)))",
+      "baseline": "有喜欢和不喜欢的场合时，常值方案不能符合断言条件。随使用者口味的方案符合断言条件却不符合撤回条件。随评估者口味的方案满足两条件，当场成立可推出喜欢，同一评估下也不能一真一假。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "三种方案对断言和撤回条件的满足情况都相符，评估者方案也保留了当场为真则喜欢、同一评估下不能一真一假两点。"
+        ],
+        "B": [
+          "match",
+          "保留了好恶两种场合、三种方案各自的断言与撤回表现，以及评估者方案的两项真值约束。"
+        ]
+      }
+    },
+    "C47": {
+      "formula": "∀(C : 𝒰) (likes : C → Prop) (rest : ℕ → Claim(C)) (q : TasteForm) (u : C) . interpret(personal(likes), rest, q, u, u) ↔ interpret(assessed(likes), rest, q, u, u)",
+      "baseline": "对该片段的任意公式和任意其余原子解释，只要使用语境和评估语境相同，按使用者口味与按评估者口味得到的判断等价。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "使用和评估取同一语境时，两种解释对任意片段公式及其余原子的任意共同解释等价。"
+        ],
+        "B": [
+          "match",
+          "对任意公式和其余原子解释，使用与评估语境相同时两种口味解释等价。"
+        ]
+      }
+    },
+    "C48": {
+      "formula": "∀(W, T, R : 𝒰) (A, B : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop) . (∀(v : W) . A(w, v) ⟶ B(w, v)) ⟶ distributed(virtualAt(A, actual, w), role, s, cat) ⟶ (distributed(virtualAt(B, actual, w), role, s, cat) ↔ (∀(v : W) . B(w, v) ⟶ (∀(t : T) . actual(v, t) ⟶ role(t) = role(s) ⟶ cat(t))))",
+      "baseline": "原可及范围中已有同职实例并且全都符合指定类别。扩大可及范围后，该分类仍成立，恰在扩大后各段历史里每个实际出现的同职实例都符合该类别时。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "原范围已有同职实例且全部合类，扩大后的分类恰要求每段可及历史的实际同职实例均合类。"
+        ],
+        "B": [
+          "match",
+          "原分类已有同职实例且全都合格，扩大后保持分类恰须扩大范围内每段历史的所有同职实例都合格。"
+        ]
+      }
+    },
+    "C49": {
+      "formula": "∀(W, T, R : 𝒰) (A : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop) . distributed(virtualAt(A, actual, w), role, s, cat) ⟶ ((∀(B : W → W → Prop) . (∀(v : W) . A(w, v) ⟶ B(w, v)) ⟶ distributed(virtualAt(B, actual, w), role, s, cat)) ↔ (∀(t : T) . (∃(v : W) . actual(v, t)) ⟶ role(t) = role(s) ⟶ cat(t)))",
+      "baseline": "假定原分类已经成立。对可及范围作任何扩大都能维持它，恰在每一个曾在任一候选历史中出现的同职实例都符合所要求的类别时。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "原分类成立时，任意扩大均能保持分类，恰对应在至少一段候选历史中出现的每个同职实例都合类。"
+        ],
+        "B": [
+          "match",
+          "以原分类成立为前提，对任意扩大保持分类等价于在任一候选历史中出现过的所有同职实例均合格。"
+        ]
+      }
+    },
+    "C50": {
+      "formula": "∃(actual : Option(𝔹) → 𝔹 → Prop) (A, B : Option(𝔹) → Option(𝔹) → Prop) . (∀(t : 𝔹) . ¬actual(none, t)) ∧ (∀(v : Option(𝔹)) . A(none, v) ⟶ B(none, v)) ∧ distributed(virtualAt(A, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ ¬distributed(virtualAt(B, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ distributed(virtualAt(B, actual, none), id, true, λ(t : 𝔹) . t = true)",
+      "baseline": "有一个当地没有表达式的场合。按粗略角色分类时，从较小的可及范围扩大后，原来成立的分类会失败。改用区分两个词型的角色后，扩大范围内的分类又成立。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "同一当地空缺的例子中，粗角色分类由小范围成立变为大范围失败，细分角色后在大范围成立。"
+        ],
+        "B": [
+          "match",
+          "同一当地无实例的例子中，粗略角色下扩大范围使分类失效，细分角色后在扩大范围内分类恢复。"
+        ]
+      }
+    },
+    "C51": {
+      "formula": "∀(obs : ℕ → Prop) . (∀(d, e : ℕ → 𝔹) . sameReport(obs, d, e) ⟶ developed(d) ⟶ developed(e)) ↔ (∀(n : ℕ) . obs(n))",
+      "baseline": "对任意观察时点集合，要让所有在观察点报告相同的历程都对性情是否从无到有给出相同答案，恰好需要观察每个时点。",
+      "edit": {
+        "group": "B",
+        "before": "观察每个时点",
+        "after": "观察初始和之后某一时点"
+      },
+      "ratings": {
+        "A": [
+          "match",
+          "报告相同是对称关系且历程对任意选取，因此发展与否一致的要求恰等价于观察全部时点。"
+        ],
+        "B": [
+          "different",
+          "原式要求观察每一个自然数时点，中文只要求观察初始时点和某一个后续时点。"
+        ]
+      }
+    },
+    "C52": {
+      "formula": "∃(d, e : ℕ → 𝔹) . persists(d) ∧ persists(e) ∧ sameReport(λ(n : ℕ) . 0 < n, d, e) ∧ developed(d) ∧ ¬developed(e)",
+      "baseline": "存在两条性情一旦出现便持续的历程。在零时刻以后的每次观察上两者报告都相同，却只有前一条发生了从无到有的变化。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "两条历程都持续且所有正时刻报告一致，但只有第一条满足初始缺少而后来出现。"
+        ],
+        "B": [
+          "match",
+          "同一对持续历程在所有正时刻报告相同，且仅前一条经历从无到有。"
+        ]
+      }
+    },
+    "C53": {
+      "formula": "∀(d : ℕ → 𝔹) . persists(d) ⟶ (∀(n : ℕ) . d(0) = false ∧ (∃(k : ℕ) . k ≤ n ∧ d(k + 1) = true) ↔ d(0) = false ∧ d(n + 1) = true)",
+      "baseline": "若性情一经出现便持续，从初始时刻缺少该性情到截止时刻以前或当时出现过它，等价于初始时刻没有而截止时刻有它。截止时刻取任意正整数。",
+      "edit": {
+        "group": "A",
+        "before": "若性情一经出现便持续，",
+        "after": ""
+      },
+      "ratings": {
+        "A": [
+          "different",
+          "公式以性情一旦出现便持续为前提，中文将任意正截止时刻的等价关系写成无条件成立。"
+        ],
+        "B": [
+          "match",
+          "性情持续且初始缺失时，截至任意正时刻曾出现等价于在该截止时刻具有该性情。"
+        ]
+      }
+    },
+    "C54": {
+      "formula": "∀(d, m : ℕ) . 0 < m ⟶ suggests(m, d, d + m) ∧ suggests(m, max(d, d), d + m) ∧ suggests(m, max(d + m, d), (d + m) + m) ∧ ¬suggests(m, max(d, d), (d + m) + m)",
+      "baseline": "对任意正的单步余量，原观察可外推一步。重复原观察不改变这一步。把推得的范围连同原观察当作新依据才能在此规则下再走一步，原观察本身不能直接走两步。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "余量为正时，原观察及其重复都能支持一步，加入一步结论后可再走一步，单凭重复原观察不能直达两步。"
+        ],
+        "B": [
+          "match",
+          "正余量下原观察及其重复都能支持一步，重复原观察不能支持两步，加入一步结论后则能再走一步。"
+        ]
+      }
+    },
+    "C55": {
+      "formula": "∀(m : ℕ) . CutFor(suggests(m)) ↔ m = 0",
+      "baseline": "在固定的自然数余量模型中，任意一次中间推断都可从后续推论中消去，当且仅当余量为零。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "对每个自然数余量，任意中间推断均可消去与余量等于零的双向关系得到保留。"
+        ],
+        "B": [
+          "match",
+          "对固定自然数余量，任意中间步骤均可消去与余量为零双向等价。"
+        ]
+      }
+    },
+    "C56": {
+      "formula": "∀(d, m : ℕ) . 0 < m ⟶ (∀(known, evidence : ℕ → Prop) . known(d + m) ⟶ (∀(a, b : ℕ) . evidence(a) ⟶ suggests(m, a, b) ⟶ suggests(m, d, b)) ⟶ ¬(∀(a : ℕ) . known(a) ⟶ evidence(a)) ∧ ¬evidence(d + m) ∧ ¬suggests(m, d, (d + m) + m) ∧ suggests(m, d + m, (d + m) + m))",
+      "baseline": "若单步余量为正，且已知道一步外推的结论，又规定任何证据支持的外推均能由原观察支持，则这一已知结论不属于证据。它本身能再支持一步，原观察却不能，所以并非所有已知项都属于证据。",
+      "edit": null,
+      "ratings": {
+        "A": [
+          "match",
+          "正余量、一步结论已知和证据外推受限共同推出已知项有例外，并区分一步结论与原观察对两步目标的支持。"
+        ],
+        "B": [
+          "match",
+          "在余量为正、一步结论已知且证据支持均受原观察限制时，保留了该结论非证据、已知不全是证据以及两种再外推结果。"
+        ]
+      }
+    }
+  }
+}

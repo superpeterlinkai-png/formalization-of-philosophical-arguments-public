@@ -232,12 +232,13 @@ def Why {X : Type} (s : Scene X) (r : Reason) (m a : SkyTerm) : Prop :=
   Via s m a ∧ r m a
 
 /-- For one and the same interpretation of all three predicates, even the
-    requirements in Fits leave two incompatible choices of direction. -/
+    requirements in Fits permit either direction and a suspension of judgment. -/
 theorem oppositeReadings {X : Type} {s : Scene X} (h : Converts s)
     (obs : Each s.planet (s.holds SkyTerm.steady)) :
-    ∃ r t : Reason, Fits s r ∧ Fits s t ∧
+    ∃ r t u : Reason, Fits s r ∧ Fits s t ∧ Fits s u ∧
       Why s r SkyTerm.near SkyTerm.steady ∧ ¬ Why s r SkyTerm.steady SkyTerm.near ∧
-      Why s t SkyTerm.steady SkyTerm.near ∧ ¬ Why s t SkyTerm.near SkyTerm.steady := by
+      Why s t SkyTerm.steady SkyTerm.near ∧ ¬ Why s t SkyTerm.near SkyTerm.steady ∧
+      (∀ m a, ¬ u m a) := by
   let r : Reason := fun x y => x = SkyTerm.near ∧ y = SkyTerm.steady
   let t : Reason := fun x y => x = SkyTerm.steady ∧ y = SkyTerm.near
   have rn : r SkyTerm.near SkyTerm.steady := ⟨rfl,rfl⟩
@@ -254,9 +255,11 @@ theorem oppositeReadings {X : Type} {s : Scene X} (h : Converts s)
       exact (h x).mp
     · rintro _ _ ⟨rfl,rfl⟩ ⟨bad,_⟩
       cases bad
-  exact ⟨r,t,fr,ft,⟨⟨(exchange h).1 obs, fr.1 _ _ rn⟩,rn⟩,
+  let u : Reason := fun _ _ => False
+  have fu : Fits s u := ⟨fun _ _ h => h.elim, fun _ _ h => h.elim⟩
+  exact ⟨r,t,u,fr,ft,fu,⟨⟨(exchange h).1 obs, fr.1 _ _ rn⟩,rn⟩,
     fun w => fr.2 _ _ rn w.2, ⟨⟨obs,ft.1 _ _ ts⟩,ts⟩,
-    fun w => ft.2 _ _ ts w.2⟩
+    fun w => ft.2 _ _ ts w.2, fun _ _ h => h⟩
 
 /-- Holding fixed Aristotle's priority claim makes the two middle terms
     yield different explanatory assessments despite both valid inferences. -/
@@ -318,10 +321,11 @@ theorem crossedCauses :
 
 theorem eraseRoles :
     ∃ C : Role → Example → Example → Prop, OneSense C ∧
+    C Role.source Example.exertion Example.fitness ∧ C Role.goal Example.fitness Example.exertion ∧
     ¬ ∃ e : Example → Example → Prop, (∀ k x y, C k x y → e x y) ∧
       (∀ x, ¬ e x x) ∧ (∀ x y z, e x y → e y z → e x z) := by
   obtain ⟨C,h,f,g⟩ := crossedCauses
-  refine ⟨C,h,?_⟩
+  refine ⟨C,h,f,g,?_⟩
   rintro ⟨e,embed,ir,tr⟩
   exact priorityInOneOrder e .exertion .fitness ir tr (embed _ _ _ f) (embed _ _ _ g)
 

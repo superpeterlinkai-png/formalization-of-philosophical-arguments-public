@@ -22,8 +22,8 @@ Roundtrip.Leibniz.liAndMatter,
 Roundtrip.Leibniz.moverOfWhole,"Classical.choice, Quot.sound, propext"
 Roundtrip.Leibniz.discriminatingMarks,
 Roundtrip.Leibniz.constituent,
-Roundtrip.Leibniz.sourceOfChange,
-Roundtrip.Leibniz.createdSimple,
+Roundtrip.Leibniz.sourceOfChange,"Classical.choice, Quot.sound, propext"
+Roundtrip.Leibniz.createdSimple,"Classical.choice, Quot.sound, propext"
 Roundtrip.Leibniz.localReasons,
 Roundtrip.Leibniz.seriesAndNecessity,"Classical.choice, Quot.sound, propext"
 Roundtrip.Hume.noInvariantSource,

@@ -30,27 +30,35 @@ inductive Cited (uses : Nat → Nat → Prop) : Nat → Nat → Prop where
   | back {n j i} : uses n j → Cited uses j i → Cited uses n i
 
 theorem traceOught (O : Nat → Prop) (uses : Nat → Nat → Prop) (n : Nat)
-    (last : O n) (order : ∀ i j, uses i j → j < i)
-    (noInitialOught : ∀ i, O i → ∃ j, uses i j) :
+    (last : O n) (order : ∀ i j, Cited uses n i → uses i j → j < i)
+    (noInitialOught : ∀ i, Cited uses n i → O i → ∃ j, uses i j) :
     ∃ i, Cited uses n i ∧ O i ∧ (∃ j, uses i j) ∧ ∀ j, uses i j → ¬ O j := by
-  induction n using Nat.strongInductionOn with
-  | ind n ih =>
-    by_cases h : ∃ j, uses n j ∧ O j
-    · obtain ⟨j, ref, mark⟩ := h
-      obtain ⟨i, path, step⟩ := ih j (order n j ref) mark
-      exact ⟨i, .back ref path, step⟩
-    · exact ⟨n, .self n, last, noInitialOught n last, fun j u o => h ⟨j,u,o⟩⟩
+  have extend (i j : Nat) (path : Cited uses n i) (edge : uses i j) : Cited uses n j := by
+    clear order noInitialOught last
+    induction path with
+    | self k => exact .back edge (.self j)
+    | back first _ ih => exact .back first (ih edge)
+  have find (k : Nat) (path : Cited uses n k) (mark : O k) :
+      ∃ i, Cited uses n i ∧ O i ∧ (∃ j, uses i j) ∧ ∀ j, uses i j → ¬ O j := by
+    induction k using Nat.strongInductionOn with
+    | ind k ih =>
+      by_cases h : ∃ j, uses k j ∧ O j
+      · obtain ⟨j, ref, marked⟩ := h
+        exact ih j (order k j path ref) (extend k j path ref) marked
+      · exact ⟨k, path, mark, noInitialOught k path mark, fun j u o => h ⟨j,u,o⟩⟩
+  exact find n (.self n) last
 
--- HUM-004. Enquiry concerning Human Understanding II
+-- HUM-004. Enquiry II. Only the uniqueness test needs the rest of the series.
 theorem oneMissingShade {X : Type} (I S : X → Prop) (a : X)
-    (made : I a) (unseen : ¬ S a) (rest : ∀ x, x ≠ a → I x → S x) :
+    (made : I a) (unseen : ¬ S a) :
     ¬ (∀ x, I x → S x) ∧
-    (∀ x y, (I x ∧ ¬ S x) → (I y ∧ ¬ S y) → x = y) := by
-  have identify (x : X) (h : I x ∧ ¬ S x) : x = a := by
-    apply Classical.byContradiction
-    exact fun hne => h.2 (rest x hne h.1)
-  exact ⟨fun h => unseen (h a made),
-    fun x y hx hy => (identify x hx).trans (identify y hy).symm⟩
+    ((∀ x, x ≠ a → I x → S x) →
+      ∀ x y, (I x ∧ ¬ S x) → (I y ∧ ¬ S y) → x = y) := by
+  refine ⟨fun h => unseen (h a made), ?_⟩
+  intro rest x y hx hy
+  have identify (z : X) (h : I z ∧ ¬ S z) : z = a :=
+    Classical.byContradiction fun hne => h.2 (rest z hne h.1)
+  exact (identify x hx).trans (identify y hy).symm
 
 -- HUM-005. Enquiry IV, Part II
 theorem finitePast (n : Nat) :
@@ -62,16 +70,20 @@ theorem finitePast (n : Nat) :
   · exact decide_eq_false (Nat.lt_irrefl n)
 
 -- HUM-006. Enquiry VII, Part II
-def regular (F : Bool → Prop) : Prop := F false ∧ ∀ i, F i
-def customary (F T : Bool → Prop) : Prop := F false ∧ ∀ i, T i
+-- Instances resembling the observed cause and occasions of seeing it
+-- may belong to different domains. Each definition includes the actual succession.
+def regular {X : Type} (a : X) (similar follows : X → Prop) : Prop :=
+  follows a ∧ ∀ x, similar x → follows x
 
-theorem twoDefinitions :
-    (∃ F T, regular F ∧ ¬ customary F T) ∧
-    (∃ F T, customary F T ∧ ¬ regular F) := by
-  constructor
-  · exact ⟨fun _ => True, fun _ => False, ⟨trivial, fun _ => trivial⟩, fun h => h.2 true⟩
-  · exact ⟨fun i => i = false, fun _ => True, ⟨rfl, fun _ => trivial⟩,
-      fun h => Bool.false_ne_true (h.2 true).symm⟩
+def customary {X T : Type} (a : X) (follows : X → Prop)
+    (appears passes : T → Prop) : Prop :=
+  follows a ∧ ∀ t, appears t → passes t
+
+theorem twoDefinitions {X T : Type} (a : X) (similar follows : X → Prop)
+    (appears passes : T → Prop) (actual : follows a) :
+    (regular a similar follows ∧ customary a follows appears passes) ↔
+      (∀ x, similar x → follows x) ∧ (∀ t, appears t → passes t) := by
+  exact ⟨fun h => ⟨h.1.2, h.2.2⟩, fun h => ⟨⟨actual,h.1⟩,⟨actual,h.2⟩⟩⟩
 
 -- HUM-007. Enquiry X, Part I
 theorem residualForce (f m : Nat) :
@@ -88,19 +100,23 @@ theorem conditionsOfJustice {W : Type} (A N U O : W → Prop)
     fun h => dependence w (extremes w (.inr h)) ho⟩
 
 -- HUM-009. Enquiry concerning the Principles of Morals, Appendix I, V
-theorem chainOfEnds {X : Type} (D I : X → Prop) (r : X → Nat)
-    (start : ∃ x, D x)
-    (step : ∀ x, D x → I x ∨ ∃ y, D y ∧ r y < r x) :
-    ∃ x, D x ∧ I x := by
-  have descend (n : Nat) : ∀ x, r x = n → D x → ∃ y, D y ∧ I y := by
+inductive Pursuit {X : Type} (forSake : X → X → Prop) : X → X → Prop where
+  | here (x) : Pursuit forSake x x
+  | next {x y z} : forSake x y → Pursuit forSake y z → Pursuit forSake x z
+
+theorem chainOfEnds {X : Type} (D I : X → Prop) (forSake : X → X → Prop)
+    (r : X → Nat) (a : X) (start : D a)
+    (step : ∀ x, D x → I x ∨ ∃ y, forSake x y ∧ D y ∧ r y < r x) :
+    ∃ z, Pursuit forSake a z ∧ D z ∧ I z := by
+  have descend (n : Nat) : ∀ x, r x = n → D x → ∃ z, Pursuit forSake x z ∧ D z ∧ I z := by
     induction n using Nat.strongInductionOn with
     | ind n ih =>
       intro x hr hx
-      rcases step x hx with hi | ⟨y, hy, lt⟩
-      · exact ⟨x, hx, hi⟩
-      · exact ih (r y) (hr ▸ lt) y rfl hy
-  obtain ⟨a, ha⟩ := start
-  exact descend (r a) a rfl ha
+      rcases step x hx with hi | ⟨y, edge, hy, lt⟩
+      · exact ⟨x, .here x, hx, hi⟩
+      · obtain ⟨z, path, hz, iz⟩ := ih (r y) (hr ▸ lt) y rfl hy
+        exact ⟨z, .next edge path, hz, iz⟩
+  exact descend (r a) a rfl start
 
 -- HUM-010. Enquiry concerning the Principles of Morals, Appendix III
 theorem vault :
@@ -137,12 +153,16 @@ theorem evilAndPrevention (A W E : Prop)
     fun h => effective h.1 h.2 actual⟩
 
 -- HUM-014. Of the First Principles of Government
+-- The coercive agent is also a subject of the ruler. Attach that
+-- agent's support to the very act of enforcing obedience in question.
 theorem opinionAndForce :
-    ∃ G C O : Bool → Prop, (∃ x, G x) ∧
-      (∀ x, G x → ∃ y, C y ∧ O y) ∧ ¬ (∀ x, G x → O x) := by
-  refine ⟨fun x => x = false, fun y => y = true, fun y => y = true,
-    ⟨false, rfl⟩, fun _ _ => ⟨true, rfl, rfl⟩, ?_⟩
-  exact fun h => Bool.false_ne_true (h false rfl)
+    ∃ G O : Bool → Prop, ∃ C : Bool → Bool → Prop,
+      (∃ x, G x ∧ ¬ O x ∧ ∃ y, C y x) ∧
+      ∀ y x, C y x → G y ∧ O y ∧ y ≠ x := by
+  refine ⟨fun _ => True, fun y => y = true, fun y x => y = true ∧ x = false,
+    ⟨false, trivial, by decide, true, rfl, rfl⟩, ?_⟩
+  rintro _ _ ⟨rfl, rfl⟩
+  exact ⟨trivial, rfl, by decide⟩
 
 -- HUM-015. Of Interest. Compare the day after the gift with the day before.
 -- Hold the three circumstances in the preceding argument fixed.
@@ -180,11 +200,18 @@ theorem adamWithoutExperience {X : Type} (C P E : X → Prop) (I D : Prop)
   exact ⟨nd, fun i => nd (reasonAlone i)⟩
 
 -- HUM-018. Of the Standard of Taste, Sancho's two kinsmen
-theorem jointReports :
-    ∃ R : Bool → Bool → Prop, (∀ q, ∃ j, R j q) ∧ ¬ (∃ j, ∀ q, R j q) := by
-  refine ⟨fun j q => j = q, fun q => ⟨q, rfl⟩, ?_⟩
-  rintro ⟨j, h⟩
-  exact Bool.false_ne_true ((h false).symm.trans (h true))
+-- The two reported notes can both have a material source in the cask.
+theorem jointReports {Taster Note Object : Type}
+    (reports : Taster → Note → Prop) (found : Object → Prop)
+    (canYield : Object → Note → Prop)
+    (leather iron : Note) (thong key : Object)
+    (first second : Taster) (r : reports first leather) (s : reports second iron)
+    (strap : found thong) (metal : found key)
+    (l : canYield thong leather) (i : canYield key iron) :
+    ∀ q, q = leather ∨ q = iron → (∃ j, reports j q) ∧ ∃ o, found o ∧ canYield o q := by
+  rintro q (rfl | rfl)
+  · exact ⟨⟨first,r⟩,thong,strap,l⟩
+  · exact ⟨⟨second,s⟩,key,metal,i⟩
 
 -- HUM-019. Enquiry IV. A predictor is allowed any dependence on the past
 -- but must agree across histories with the same observed prefix.
