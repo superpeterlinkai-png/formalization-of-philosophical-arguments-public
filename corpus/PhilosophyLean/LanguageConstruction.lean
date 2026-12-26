@@ -2059,7 +2059,7 @@ theorem nontransitive :
   refine ⟨⟨false,⟨false,rfl⟩,⟨false,rfl⟩⟩,⟨true,⟨true,rfl⟩,⟨true,rfl⟩⟩,?_⟩
   rintro ⟨(_|_),⟨x,h⟩,⟨y,k⟩⟩ <;> simp [overlap] at *
 
-/-- §§32、35、43–45（书页 42–43、47、57–63）。能否只就所指断言的判准。
+/-- §§32、35、43–45（书页 42–43、47、57–63）。sense 为任意映射。此处先检验用同一映射值的代表相互替换时真假是否不变。
 这里由存在量词给出一个语义谓词，未给出对象语言中的表达式。 -/
 theorem throughMeaning (sense : A → B) (P : A → Prop) :
     (∃ Q : B → Prop, ∀ x, P x ↔ Q (sense x)) ↔

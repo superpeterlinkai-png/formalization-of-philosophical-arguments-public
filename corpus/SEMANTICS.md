@@ -2,6 +2,10 @@
 
 [56 条逐项对读](READINGS.md) · [康德的 21 项命题与 23 条论证](../studies/kant/correspondence/Index.md) · [原始评阅记录](data/back_translation_review.json) · [Lean 范围检验](TranslationTests.lean)
 
+## 两次均判一致的比例
+
+[按原编号合并两轮判读](RETAINED_REVIEW.md)，最初的 4,737 条回译有 **4,419 条（93.3%）两次都判一致**。另有 180 条两次都判有差异，8 条两次都存疑，130 条两次的判断不同。若统计两次作出相同判断的比例，前面三类都要计入，得到 4,607/4,737（97.3%）。换上早先改过的 250 条，两次都判语义一致的变成 4,551 条（96.1%）。这些数值按所评版本保留。此后再改动的回译在报告中与旧稿并列。
+
 ## 同题两次判读
 
 [逐项报告](REPEATED_REVIEW.md)保留 1,240 组题面和 2,480 份判词。每组的公式和中文，交给两个分开的同模型会话。各题保留判为一致、有差异或存疑的具体理由。给同一条换回译或换公式时另换评阅会话。
@@ -21,6 +25,10 @@
 [校读证明逐条读法](notes/COMPANION.md)把声明、中文回译和适用条件排在一起。[康德论改过的苦](notes/companion/KantStudy.md#s2)中的 `person` 只认当事人。把它换成 `id` 后，还须保留他是作为旧人还是新人来看的标记。同一份记录在两个要求下结果不同。哪一处在说心术，哪一处在说同一当事人，可循[校记](notes/KantStudy.md)读《宗教》AA VI 74 及长注。
 
 校记的公式直接取 Lean 4.8.0 为每项证明报告的类型。运行 `python3 -B tools/check_notes.py`，会逐文件复核证明、公理依赖、声明顺序、命题文本和对照页，并核实所引编号存在。另写的中文和每处解释仍须回原段判断。由同一处原文引出的辅助引理与试改各按一条计，不作独立的原文样本。
+
+## 从声明追到它用的定义
+
+例如[弗雷格第 689 式的重构](notes/Magnitudes.lean#L364)要证同一量域里的两项复合可交换。读 `positive P` 要展开它对这个关系族的要求。读证明又要看 `MinusOne.archimedean` 怎样从边界条件取得阿基米德性质，[再看](notes/Magnitudes.lean#L356) `MinusOne.full` 怎样用它和细分条件。前一个问题在命题本身，后两个见于证明项。[声明索引](data/terms.jsonl)分开记录这几类引用。[离线读本](systems/Reader.zip)中能从命题读定义，也能从定义回查用过它的命题。复查工具直接读取 Lean 检验后的表达式，参见 [terms.py](tools/terms.py)。引用关系只能指出解读这一步须看的定义或证明。关系族的公设怎样取自书中，仍须对读[该卷校记](notes/Magnitudes.md)。
 
 ## 怎样读一条记录
 
@@ -57,7 +65,7 @@ Uncertain ratings 0. Revised after review C01.
 
 ## Reproducing the checks
 
-From `corpus/`, run `python3 -B tools/repeated_review.py --packets /tmp/paired` to reproduce the 24 anonymous groups and their common instructions. The tool checks their assignments and exact wording against the archive. It does not ask a model to rejudge them.
+From `corpus/`, run `python3 -B tools/repeated_review.py --packets /tmp/paired` to reproduce the 24 anonymous groups and their common instructions. Run `python3 -B tools/retained_review.py --packets /tmp/paired` to include 60 further groups covering the other 4,487 entries. The tool checks their assignments and exact wording against the archive. It does not ask a model to rejudge them.
 
 Run `make check` at the repository root with Lean 4.8.0. From `corpus/`, use `python3 -B tools/numbered_review.py --packets /tmp/numbered` to reconstruct the 25 numbered packets. Use [reader_review.py](tools/reader_review.py) for the 548 readings in the essays and [review_rounds.py](tools/review_rounds.py) for the 85-item sample with the same flag. These scripts verify the original packet digests. The [review script](tools/semantic_review.py) recounts the fixed judgments and checks the current wording against the logged revisions. It never assigns semantic scores to new prose. To reconstruct a presentation, follow the reviewer's order in the JSON file. Use the baseline text and apply the specified replacement only for the named group.
 

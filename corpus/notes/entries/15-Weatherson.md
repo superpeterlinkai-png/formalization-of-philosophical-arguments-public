@@ -852,13 +852,13 @@ StrictlyBeats(sales, λ(x : Spot) . ⊤, 1, 0) ∧ StrictlyBeats(sales, λ(x : S
 
 反例　[`evidenceGame`](../../PhilosophyLean/RelativityBooks.lean#L1165)
 
-只准红句为真的两列，把表上处处真计作证据、所有实际真项计作已知。证据版删列原则、逐列最优与避开弱支配的要求都满足。红真合理、蓝真不合理，年份仍知却不作证据。
+可安排知识、许可表与合理选择，使已知项在红蓝俱真的实际处全真。固定红真各列上恒真的命题都已知，且这些命题恰是某张非空许可表能只留下其真列的命题。许可表上的逐列最优项皆合理，固定红真时受弱支配者皆不合理。选红真合理、选蓝真不合理。蓝句为真（阿金库尔战役发生于 1415 年）已知，却未在固定红真各列上恒真。
 
 ~~~text
 ∃(k, d : (Pair → Prop) → Prop) (rat : Pair → Prop) . (∀(p : Pair → Prop) . k(p) ⟶ p(⟨true, true⟩)) ∧ k(blueFixed) ∧ (∀(p : Pair → Prop) . supportAt(redFixed, p) ⟶ k(p)) ∧ (∀(p : Pair → Prop) . supportAt(redFixed, p) ↔ permitsExclusion(d, p)) ∧ (∀(u : Pair → Prop) (a : Pair) . d(u) ⟶ Best(prize, u, a) ⟶ rat(a)) ∧ (∀(a, b : Pair) . WeaklyBeats(prize, redFixed, a, b) ⟶ ¬rat(b)) ∧ rat(redTrue) ∧ ¬rat(blueTrue) ∧ ¬supportAt(redFixed, blueFixed)
 ~~~
 
-**范围**　这次把上一反例接到奖金表。实际真项一概已知是为检验逻辑后承而取的强设定。
+**范围**　这里把固定红真各列上处处为真的条件当作证据。为举出实例，证明取实际真项一概已知，只许可固定红真的一张表。命题要求其中的知识符合事实，未要求实际的每个真项都已知。
 
 ## 根据知识删列再看蓝真
 
@@ -872,7 +872,7 @@ StrictlyBeats(sales, λ(x : Spot) . ⊤, 1, 0) ∧ StrictlyBeats(sales, λ(x : S
 
 推论　[`loses_date`](../../PhilosophyLean/RelativityBooks.lean#L500)
 
-若已知命题的整个真域都能作表，许可表上逐列最优的选项都合理，同时在固定红真的表上受弱支配的选项都不合理，就不能在局中知道年份。
+若已知命题的整个真域都能作表，许可表上逐列最优的选项都合理，同时在固定红真的表上受弱支配的选项都不合理，就不能在局中知道蓝句为真。这里蓝句是「阿金库尔战役发生于 1415 年」。
 
 ~~~text
 ∀(knows, ok : (Pair → Prop) → Prop) (rational : Pair → Prop) . KAE(knows, ok) ⟶ (∀(d : Pair → Prop) (a : Pair) . ok(d) ⟶ Best(prize, d, a) ⟶ rational(a)) ⟶ (∀(a, b : Pair) . WeaklyBeats(prize, redFixed, a, b) ⟶ ¬rational(b)) ⟶ ¬knows(blueFixed)
@@ -884,7 +884,7 @@ StrictlyBeats(sales, λ(x : Spot) . ⊤, 1, 0) ∧ StrictlyBeats(sales, λ(x : S
 
 推论　[`loses_date_by_witness`](../../PhilosophyLean/RelativityBooks.lean#L1128)
 
-若每一所知命题都有一张非空许可表只留它为真的列，在任一许可表上逐列最优的选项都合理，而在固定红真的表上受弱支配的选项都不合理，就不能在局中知道年份。
+若每一所知命题都有一张非空许可表只留它为真的列，在任一许可表上逐列最优的选项都合理，而在固定红真的表上受弱支配的选项都不合理，就不能在局中知道蓝句为真。这里蓝句说阿金库尔战役发生于 1415 年。
 
 ~~~text
 ∀(knows, allowed : (Pair → Prop) → Prop) (rational : Pair → Prop) . KAE(knows, permitsExclusion(allowed)) ⟶ (∀(d : Pair → Prop) (a : Pair) . allowed(d) ⟶ Best(prize, d, a) ⟶ rational(a)) ⟶ (∀(a, b : Pair) . WeaklyBeats(prize, redFixed, a, b) ⟶ ¬rational(b)) ⟶ ¬knows(blueFixed)
@@ -2820,13 +2820,13 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 概念与条件　[`fromSquare`](../../PhilosophyLean/RelativityBooks.lean#L5671)
 
-双噪声模型中，取 k\>0、d=4k，任给偏移 z。猎鹿相对 2 的收益乘 d²，恰为边长 2k 的方形中两倍有利面积减去整个方形面积、再乘 8。
+双噪声模型中，取整数 k\>0，任给整数偏移 z。式 plusA(true,k,z) 等于边长 2k 的方形中两倍有利面积与整个方形面积的差乘以 8。
 
 ~~~text
 ∀(k, z : ℤ) . 0 < k ⟶ plusA(true, k, z) = 8 · (squareMass(2 · k, z) − (2 · k) · (2 · k))
 ~~~
 
-**范围**　这里把方形边长取 2k。面积公式同时给正、负偏移和越过边界后的常值。
+**范围**　在奖金模型中以 d=4k，plusA 对应猎鹿收益减去 2 后再乘 d²。这一项计算两段 rise 的差。面积公式也包括越过边界后的常值。
 
 ## 表 9.6 的十轮上界
 
@@ -2908,13 +2908,13 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 概念与条件　[`fromLine`](../../PhilosophyLean/RelativityBooks.lean#L5702)
 
-单噪声模型中，取 k\>0、d=4k。任给偏移 z，以低于切换点的长度减去半宽 k，再乘 8d，恰是猎鹿相对 2 的收益乘 d²。
+单噪声模型中，取整数 k\>0、d=4k。任给整数偏移 z，以切换点以下的长度减去半宽 k，再乘 8d，所得恰是 plusA(false,k,z)。
 
 ~~~text
 ∀(k, z : ℤ) . 0 < k ⟶ plusA(false, k, z) = 8 · ((lengthBelow(k, z) − k) · (4 · k))
 ~~~
 
-**范围**　用整段长度 2k 归一化，端点以外也适用截短后的长度。
+**范围**　按整段长度 2k 归一化以后，可把 plusA 读作猎鹿收益减去 2 后再乘 d²。端点以外也适用截短后的长度。
 
 ### 4286
 
@@ -3312,13 +3312,13 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 推论　[`centreReplies`](../../PhilosophyLean/RelativityBooks.lean#L6327)
 
-无论单噪声还是双噪声，凡整数 k 为正、整数偏移 b 非零，对手偏移为零（切换点为 2）时，把自己的偏移 b 改回零，增益式都严格为正。
+无论单噪声还是双噪声，凡整数 k 为正、整数偏移 b 非零，对手偏移为零时，把自己的偏移 b 改回零，增益式 gain(two,k,0,0,b) 都严格为正。
 
 ~~~text
 ∀(two : 𝔹) (k, b : ℤ) . 0 < k ⟶ b ≠ 0 ⟶ 0 < gain(two, k, 0, 0, b)
 ~~~
 
-**范围**　在内段这是切换点 2 的最佳回应检验。对外段策略还须先用初始剔除，不能把恒密度延伸到任意信号。
+**范围**　偏移从切换点 2 算起。在内段这是切换点 2 的最佳回应检验。对外段策略还须先用初始剔除，不能把恒密度延伸到任意信号。
 
 ## 高阶不确定与输十五的赌注
 

@@ -20,11 +20,13 @@ verify: index
 	$(PYTHON) -B tools/replay.py
 	$(PYTHON) -B tools/commentary.py
 	$(PYTHON) -B tools/check_notes.py
+	$(PYTHON) -B tools/terms.py
 	$(PYTHON) -B tools/system_readings.py
 	$(PYTHON) -B tools/review_rounds.py
 	$(PYTHON) -B tools/reader_review.py
 	$(PYTHON) -B tools/numbered_review.py
 	$(PYTHON) -B tools/repeated_review.py
+	$(PYTHON) -B tools/retained_review.py
 	$(PYTHON) chapters/check.py
 	$(PYTHON) ethics/index.py
 	$(PYTHON) -B tools/check_links.py

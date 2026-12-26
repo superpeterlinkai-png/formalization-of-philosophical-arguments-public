@@ -1772,7 +1772,7 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 反例　[`prompt_response_does_not_settle_reflexivity`](../../PhilosophyLean/RelativityBooks.lean#L2303)
 
-可以把直接应答调到随提示而变，固定答复全不合格。另加一个中间输入，让它通常与提示相同，答复便照旧，单独翻转它才出现区别。
+取两种提示，可让直接答复逐次等于提示，任何固定答复都不能逐次相等。还可设带中间输入的答复，对任一提示，中间输入等于它时答复与直接答复相同，翻转该输入时则与直接答复相异。
 
 ~~~text
 ∃(respond : 𝔹 → 𝔹 → 𝔹) (direct : 𝔹 → 𝔹) . (∀(cue : 𝔹) . respond(cue, cue) = direct(cue)) ∧ (∀(cue : 𝔹) . respond(cue, notᵦ(cue)) ≠ direct(cue)) ∧ Tracks(id, direct) ∧ (∀(answer : 𝔹) . ¬Tracks(id, λ(x : 𝔹) . answer))
@@ -2184,7 +2184,7 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 例证　[`room_and_belief_come_apart`](../../PhilosophyLean/RelativityBooks.lean#L2635)
 
-同一实际起点尚能改进，两套可能范围都含它，却只有较窄的一套支持相信能进步。另有已无余地的视角被窄范围排除。
+有一个仍可改进的实际起点和两套都含它的可能范围，第一套支持相信能进步，第二套不支持。另有一个已无改进余地的视角，第一套将它排除。
 
 ~~~text
 ∃(actual, full : Outlook) (narrow, wide : Outlook → Prop) . FurtherProgress(actual) ∧ narrow(actual) ∧ wide(actual) ∧ believesProgress(narrow) ∧ ¬believesProgress(wide) ∧ ¬FurtherProgress(full) ∧ ¬narrow(full)

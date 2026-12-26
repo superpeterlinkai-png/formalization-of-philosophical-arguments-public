@@ -358,6 +358,7 @@ function returnPanel(){
  const s=prevView;
  if(s.type==='find')find(s.a,s.kind,s.q,s.limit,s.scroll);
  else if(s.type==='proof')proof(s.k,s.from,s.scroll);
+ else if(s.type==='term')seeTerm(s.name,s.from,s.scroll);
  else if(s.type==='index')showIndex();
  else if(s.type==='docs')showDocs(s.a,s.from,s.scroll);
  else if(s.type==='doc')openDoc(s.doc,'',s.from,s.scroll);
@@ -387,6 +388,29 @@ function fullFile(el){
  out.scrollTop=Math.max(0,(line-6)*parseFloat(getComputedStyle(out).lineHeight));
 }
 area.addEventListener('toggle',event=>{if(event.target.matches('details.long'))fullFile(event.target)},true);
+function namedProofs(rows){
+ return '<div class="inline chipset">'+rows.map(([k,n])=>{
+  const rec=db.cards[k], tag=rec.id?rec.id+' · ':''; 
+  return '<button class="ref prooflink" data-proof="'+esc(k)+'" title="'+esc(n)+'">'+esc(tag+n.split('.').slice(-2).join('.'))+'</button>';
+ }).join('')+'</div>';
+}
+function termLinks(list,caption='式中用到的定义'){
+ if(!list?.length)return '';
+ return badge(caption)+'<div class="inline chipset">'+list.map(n=>
+  '<button class="ref" data-cmd="term:'+esc(n)+'" title="'+esc(n)+'">'+esc(n.split('.').at(-1))+'</button>').join('')+'</div>';
+}
+function seeTerm(name,from,scroll=0){
+ const item=db.glossary[name];
+ if(!item)return;
+ view={type:'term',name,from,scroll};
+ let html='<h2>'+esc(name)+'</h2>'+rawProof(item)+termLinks(item.terms,'定义里用到')+termLinks(item.inDefs,'使用它的定义');
+ if(item.statements?.length)html+=badge('用到这一定义的命题 · '+item.statements.length)+namedProofs(item.statements);
+ modal('Lean 定义','',html,from);
+ if(scroll)area.scrollTop=scroll;
+}
+function localTerms(c){
+ return termLinks(c.terms)+(c.depends?.length?badge('证明用到')+namedProofs(c.depends):'');
+}
 function proof(k,from,scroll=0){
  const c=db.cards[k],pos=lineMap[k], t=c?.control;
  if(!c)return;
@@ -434,14 +458,16 @@ function proof(k,from,scroll=0){
   if(!c.supplement&&c.back)html+=badge('回译')+para(c.back);
   if(c.limit)html+=badge('适用范围')+para(c.limit);
  }
+ html+=localTerms(c);
  if(c.structural || c.signature){
   html+='<details><summary>英文释读、按符号展开的说明与 Lean 类型</summary>'+(c.archived||[]).map(para).join('')+para(c.structural)+'<pre>'+esc(c.signature)+'</pre></details>';
  }
  if(t)html+='<details class="alter"><summary>试改一个条件后的反证</summary>'+para(t.note)+math(t.formula)+
-  '<details><summary>查看反例和改式的反证</summary>'+para(t.counter)+rawProof(t)+'</details></details>';
+  '<details><summary>查看反例和改式的反证</summary>'+para(t.counter)+localTerms(t)+rawProof(t)+'</details></details>';
  html+='<details '+(c.formula?'':'open ')+'class="lean"><summary>Lean 声明与证明</summary>'+rawProof(c)+'</details>';
- for(const q of (c.other||[]))html+='<details><summary>相关证明 · '+esc(q.name)+'</summary>'+rawProof(q)+'</details>';
+ for(const q of (c.other||[]))html+='<details><summary>相关证明 · '+esc(q.name)+'</summary>'+localTerms(q)+rawProof(q)+'</details>';
  if(c.axioms!==undefined)html+='<p class="small">Lean 公理依赖　'+esc(c.axioms||'未报告依赖')+'</p>';
+ if(c.applied?.length)html+=badge('其他用到本项的证明')+namedProofs(c.applied);
  if(c.checks?.length)html+=badge('相关校读证明')+'<div class="inline chipset">'+c.checks.map(key=>
   '<button class="ref" data-proof="'+esc(key)+'">'+esc(db.cards[key].title.replace(/^Recheck\./,''))+'</button>').join('')+'</div>';
  if(c.related?.length)html+=badge('同组条目')+linksTo(c.related);
@@ -470,11 +496,12 @@ function guide(){
  '<p>十七篇所附 '+aligned+' 项对读各摘录一处原文短语，注明发言者或论证位置，给出一种有限的形式重构。先把式子译回自然语言，再同回译比较，留意“每个”“某个”“才”“可以”等词。读到“试改”时可先自己判断，再看反证。</p>'+
  '<p>'+total+' 项改动由编者特意设计。反证指出改动后在该模型中会怎样失效。它不代表作者犯过这项错误，也不度量整部作品的忠实度。</p>'+
  '<p>十七篇的逐条核读包括主库 4,391 条及七章的 346 条。后三章按《道德经》八十一章、《论语》二十篇和宋明四家著作编排，共 157 条。全书检索选“逐条核读”可查 4,894 条。每组先列原典位置和论证语境，随后逐式回译，写明重构的取舍。56 个案例取自主库。用同组条目连读同一段落，也可以追踪证明直接调用的定理。原文短语供定位，中文释义为编者所作。《论语》及宋明材料还可按章次或篇名跳读。</p><p>校读专文另列页图比对、算例与补充证明。弗雷格章可按《概念文字》初版连续读 133 式，维特根斯坦章可按三个印本回查《逻辑哲学论》526 个编号。罗素章可改变事件组合，查看符合条件的点。</p>'+
+ '<p>点击「式中用到的定义」里的名称，逐层查看含义。点开定义下的命题，可以回到使用它的地方。「相关校读证明」沿原编号相连。「证明用到」则来自 Lean 的声明与证明项，沿辅助定义查到下一条具名定理为止。</p>'+
  '<p>按 <kbd>/</kbd> 全书搜索，按 <kbd>Esc</kbd> 关闭面板。检索覆盖正文、原文短语、释文、公式、定理名和证明片段。按篇章或材料缩小范围，也可直接输入 C01 或 HUS-004。内文和证明可离线使用，外部链接需联网。阅读器不上传搜索内容。</p>'+
  '<div class="inline">'+btn('浏览反例','allcontrols')+btn('打印本章','print')+btn('打印全书正文','printall')+'</div>';
  modal('读法','',html);
 }
-const kinds=[['','全部材料'],['annotated','逐条核读'],['docs','校读专文'],['tract','逻辑哲学论逐号'],['replay','概念文字逐式'],['extra','校读证明'],['body','正文'],['aligned','逐项对读'],['probe','含反例检验'],['cases','C01–C56'],['chapters','十章对照'],['base','基础库'],['allproof','所有证明']];
+const kinds=[['','全部材料'],['annotated','逐条核读'],['docs','校读专文'],['tract','逻辑哲学论逐号'],['replay','概念文字逐式'],['extra','校读证明'],['term','Lean 定义'],['body','正文'],['aligned','逐项对读'],['probe','含反例检验'],['cases','C01–C56'],['chapters','十章对照'],['base','基础库'],['allproof','所有证明']];
 const options=(rows,value)=>rows.map(([k,n])=>'<option value="'+k+'"'+(k===value?' selected':'')+'>'+n+'</option>').join('');
 function find(a='',kind='',q='',limit=40,scroll=0){
  const fields='<div id="searchfields"><input id="needle" type="search" autocomplete="off" aria-label="检索词" maxlength="180" placeholder="输入原文、概念、编号或定理名" value="'+esc(q)+'">'+
@@ -513,6 +540,12 @@ function searchable(){
                 c.title,c.item,c.group,c.structural,...(c.archived||[]),c.signature,declaration(c),...(c.other||[]).map(declaration),c.control?.formula,c.control&&declaration(c.control),c.replay&&declaration(c.replay)].filter(Boolean);
   out.push({a:c.author,kind,group:c.group,k,name:r?c.id+' · '+r.title:(c.gloss||c.item||c.title),fields});
  }
+ const who={};
+ for(const c of Object.values(db.cards))(who[c.path]??=new Set()).add(c.author);
+ for(const [n,d] of Object.entries(db.glossary)){
+  const authors=[...new Set([...(d.statements||[]).map(([k])=>db.cards[k].author),...(who[d.path]||[])])];
+  out.push({a:authors[0],also:authors.slice(1),cmd:'term:'+n,kind:'term',group:'Lean 定义',name:n,fields:[declaration(d),n]});
+ }
  return out.map(e=>({...e,values:e.fields.map(norm)}));
 }
 function results(limit=40,scroll=0){
@@ -534,7 +567,7 @@ function results(limit=40,scroll=0){
  $('#totals').textContent='共 '+rows.length+' 项'+(rows.length>limit?' · 已显示前 '+limit+' 项':'');
  area.innerHTML=rows.length?rows.slice(0,limit).map(r=>'<button class="result" '+
   (r.k?'data-proof="'+esc(r.k)+'"':'data-cmd="'+esc(r.cmd||'nav:'+r.a+'/'+r.line)+'"')+'>'+
-  '<span class="mini">'+names[r.a]+'　／　'+esc(r.group)+'</span><span class="resTitle">'+esc(r.name)+'</span>'+
+  '<span class="mini">'+(names[r.a]||'全书')+'　／　'+esc(r.group)+'</span><span class="resTitle">'+esc(r.name)+'</span>'+
   '<span class="excerpt">'+context(r.excerpt,word)+'</span></button>').join('')+
   (rows.length>limit?'<button id="more" class="btn">再显示 '+Math.min(rows.length-limit,50)+' 项</button>':''):
   '<p>没有匹配的记录。试试缩短检索词，或把范围调到全书。</p>';
@@ -621,6 +654,7 @@ document.addEventListener('click',e=>{
  if(chapter){find(chapter,'chapters');return}
  if(key)proof(key,null);
  else if(k)proof(k,referer());
+ else if(cmd?.startsWith('term:'))seeTerm(cmd.slice(5),referer());
  else if(cmd?.startsWith('doc:')){const [d,b]=cmd.slice(4).split('/');openDoc(d,b,referer())}
  else if(cmd?.startsWith('tract:')){
   const n=cmd.slice(6);

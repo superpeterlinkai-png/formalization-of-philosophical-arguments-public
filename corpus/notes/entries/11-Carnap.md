@@ -272,25 +272,25 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 
 **范围**　这个重叠表撤去了上条的类型条件，提示 §30 所论同词多义的影响。
 
-## 代表变了，所指保持
+## 同外延的命题函数与外延记号的消去
 
-[§32，第 42–43 页，参看 §§35、40、43–45](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=54>)
+[§§32–33，第 42–44 页，参看 §§35、40、43–45](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=53>)
 
 > Extensionszeichen
 
-若同外延的命题函数可以任意换用，才好用一个外延记号替它们行事。书中用一般蕴涵来说明。模型改拿若干正整数对所规定的同一分数关系测试这种换用。
+两个命题函数恰由相同的变元值满足，就可配给同一外延记号。卡尔纳普要求为要用到的每种句式说明怎样把记号消去。表示包含的句子改写为一般蕴涵，由同外延的另一命题函数代入也不影响它。下一节的「人」和「无羽的两足动物」以同外延为例设。以下先检查换用时的真值，再以正整数对给出的分数关系检验同一条件。
 
 ### 3210
 
 概念与条件　[`throughMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L2064)
 
-一项判断能化作只以所指为参数的某个谓词，当且仅当所指相同的表达在这判断中可以互换而不变真假。
+给定映射 sense，把 A 中的 x 配给 B 中的一个值。存在 B 上的谓词 Q，使每个 P(x) 都与 Q(sense(x)) 等值，当且仅当凡映射值相同的 x 和 y，P(x) 与 P(y) 都同真同假。
 
 ~~~text
 ∀(A, B : 𝒰) (sense : A → B) (P : A → Prop) . (∃(Q : B → Prop) . ∀(x : A) . P(x) ↔ Q(sense(x))) ↔ (∀(x, y : A) . sense(x) = sense(y) ⟶ (P(x) ↔ P(y)))
 ~~~
 
-**范围**　从不变性可取「有这样一个表达通过检验」作谓词。所得谓词还会量化表达，未给基础语言里的译文。
+**范围**　sense 是任意映射的参数名。下一条用它把代表对映到分数关系。这一步可取「有此映射值的某项满足 P」作谓词，尚未给出基础语言中消去记号的译式。
 
 ### 3211
 
@@ -1384,7 +1384,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 例证　[`sharedWithoutSameNeighbours`](../../PhilosophyLean/LanguageConstruction.lean#L3761)
 
-在上述六点模型中，0 与 2、2 与 5 各有共同质类，0 与 5 却没有。0 与 2 的 Ae 邻域也不同。
+在六点模型中，无论采用严格过半或至少一半的门槛，0 与 2、2 与 5 各有共同质类，0 与 5 却没有。0 与 2 的 Ae 邻域也不同。
 
 ~~~text
 ∀(m : Threshold) . Gl(m, six, Ae(memory), 0, 2) ∧ Gl(m, six, Ae(memory), 2, 5) ∧ ¬Gl(m, six, Ae(memory), 0, 5) ∧ ¬(∀(x : Fin(6)) . Ae(memory, 0, x) ↔ Ae(memory, 2, x))

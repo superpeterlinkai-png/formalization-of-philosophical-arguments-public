@@ -216,7 +216,7 @@ finalGround(true) ∧ everyGroundConditioned(false) ∧ (∀(b : 𝔹) . ¬(fina
 
 例证　[`temporalBeginning`](../../PhilosophyLean/KantCritiques.lean#L59)
 
-任给一个开始时刻，可以让两项认识同时启动、此前都未启动、此后一直活跃。给它们配的两棵证明树，一棵靠经验，一棵不靠。
+任给初始时刻，可使两项认识此前未启动、从此时起都活跃。以真为实际情形，只许处处真的原则，给第一项配一棵证明 b=b 的树，给第二项配一棵证明 b=真 的树。每项依赖经验恰当所配的树不独立于经验。初始时刻活跃的认识里，有依赖经验的，也有不依赖经验的。
 
 ~~~text
 ∀(first : ℕ) . ∃(active : 𝔹 → ℕ → Prop) (depends : 𝔹 → Prop) . Awakens(first, active) ∧ (∀(b : 𝔹) (n : ℕ) . n < first ⟶ ¬active(b, n)) ∧ (∀(b : 𝔹) . active(b, first)) ∧ (∃(t : Ground(true, Necessary, λ(b : 𝔹) . b = b)) . depends(true) ↔ ¬Independent(t)) ∧ (∃(u : Ground(true, Necessary, λ(b : 𝔹) . b = true)) . depends(false) ↔ ¬Independent(u)) ∧ ¬(∀(b : 𝔹) . active(b, first) ⟶ depends(b)) ∧ (∃(b : 𝔹) . active(b, first) ∧ depends(b))

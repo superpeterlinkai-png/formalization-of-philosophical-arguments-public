@@ -64,8 +64,18 @@ CREATE TABLE supplementary_proof (
   entry TEXT REFERENCES commentary, address TEXT NOT NULL UNIQUE, UNIQUE(path,line)
 );
 CREATE INDEX by_parent_proof ON supplementary_proof(entry);
+CREATE TABLE lean_declaration (
+  name TEXT PRIMARY KEY, kind TEXT NOT NULL, path TEXT NOT NULL, line INTEGER NOT NULL,
+  UNIQUE(path,line)
+);
+CREATE TABLE lean_link (
+  origin TEXT REFERENCES lean_declaration, target TEXT REFERENCES lean_declaration,
+  kind TEXT NOT NULL CHECK(kind IN ('term','proof')),
+  CHECK(origin != target), PRIMARY KEY(origin, target, kind)
+) WITHOUT ROWID;
+CREATE INDEX lean_incoming ON lean_link(target, kind);
 CREATE TABLE paired_review (
-  version TEXT NOT NULL CHECK (version IN ('before','after','chapter','reading','control')),
+  version TEXT NOT NULL CHECK (version IN ('before','after','retained','chapter','reading','control')),
   target TEXT NOT NULL,
   entry TEXT REFERENCES commentary, reconstruction TEXT REFERENCES reconstruction,
   shown_formula TEXT NOT NULL, shown_back TEXT NOT NULL, shown_symbols TEXT,
@@ -139,9 +149,30 @@ def links():
     return result
 
 
+def compiled_links(db):
+    from terms import records, PROOFS
+    ix = records()
+    db.executemany("INSERT INTO lean_declaration VALUES (?,?,?,?)",
+                   [(n, r["kind"], "corpus/" + r["path"], r["line"]) for n, r in ix.items()])
+    edges = []
+    for n, r in ix.items():
+        for field, kind in (("terms", "term"), ("calls", "proof")):
+            for target in r.get(field, []):
+                is_proof = ix[target]["kind"] in PROOFS
+                if is_proof != (kind == "proof") or is_proof and r["kind"] not in PROOFS:
+                    raise ValueError(("Declaration kind", n, target))
+                edges.append((n, target, kind))
+    db.executemany("INSERT INTO lean_link VALUES (?,?,?)", edges)
+    for n, p, i in db.execute("SELECT name, path, line FROM supplementary_proof"):
+        if (p, i) != ("corpus/" + ix[n]["path"], ix[n]["line"]):
+            raise ValueError(("Source location", n, p, i))
+
+
 def paired_records(db):
     from repeated_review import paired
+    from retained_review import retained
     series = paired()
+    series["retained"] = retained(series)
     for version, items in series.items():
         for k, row in items.items():
             entry, reconstruction = (None, k) if k.startswith('Read.') else (k, None)
@@ -152,7 +183,7 @@ def paired_records(db):
                 db.execute("INSERT INTO paired_verdict VALUES (?,?,?,?,?,?)", (
                     version, k, i, reply["number"], reply["verdict"], reply["reason"]))
     counts = dict(db.execute("SELECT version, items FROM paired_counts"))
-    if counts != {"before": 250, "after": 250, "chapter": 157, "reading": 548, "control": 35}:
+    if counts != {"before": 250, "after": 250, "retained": 4487, "chapter": 157, "reading": 548, "control": 35}:
         raise ValueError(counts)
     for version, k, now in db.execute("SELECT version, target, current_back FROM paired_reading"):
         if series[version][k]["now"] != now:
@@ -297,11 +328,12 @@ def fill(db):
                     row["formula"], row["back"], row["limit"], row["entry"] or None, addr))
     if any(inventory.values()) or readings:
         raise ValueError("Incomplete supplementary proof inventory")
+    compiled_links(db)
     review_records(db)
     paired_records(db)
     if db.execute("PRAGMA foreign_key_check").fetchone() or db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
         raise ValueError("Database integrity check failed")
     for table in ("commentary", "essay_paragraph", "essay_reference", "reconstruction", "scope_test",
                   "tractatus", "tractatus_entry", "begriffsschrift", "begriffsschrift_use", "supplementary_proof", "review_trial",
-                  "paired_review", "paired_verdict"):
+                  "lean_declaration", "lean_link", "paired_review", "paired_verdict"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])

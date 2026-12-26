@@ -424,7 +424,9 @@ def dataset():
     require(chapter_ids.keys().isdisjoint(supplement['ids']), 'Overlapping reading IDs')
     supplement['ids'].update(chapter_ids)
     require(len(supplement['ids']) == 4894, 'Reading inventory')
-    return dict(articles=articles, cards=cards, index=index, **supplement,
+    from terms import connect
+    glossary = connect(cards, snippet)
+    return dict(articles=articles, cards=cards, index=index, glossary=glossary, **supplement,
                 files={p: "\n".join(lines(ROOT / p)) for p in sorted(sources)})
 
 

@@ -91,6 +91,11 @@ WHERE u.result = 133 ORDER BY u.premise;
 
 SELECT * FROM review_counts ORDER BY series, kind;
 
+SELECT l.kind, l.target, d.path, d.line, s.back_translation
+FROM lean_link l JOIN lean_declaration d ON d.name = l.target
+LEFT JOIN supplementary_proof s ON s.name = d.name
+WHERE l.origin = 'Recheck.Magnitudes.law689' ORDER BY l.kind, l.target;
+
 SELECT s.name, s.formula, s.back_translation, s.scope_note, s.address,
        c.id, c.work, c.locator, c.claim
 FROM supplementary_proof s LEFT JOIN commentary c ON c.id = s.entry
@@ -108,13 +113,15 @@ ORDER BY s.path, s.line;
 | `scope_test` | One deliberate change to a formula, with a counterexample and the Lean proof of its negation. |
 | `tractatus`, `tractatus_edition`, `tractatus_entry` | A numbered remark, an edition link, or a link to a numbered reading. Remark numbers are text. Use `position` for the order of the 526 remarks. |
 | `begriffsschrift`, `begriffsschrift_use` | One of Frege’s 133 formulas with its printed location, or a premise used for a result in the replay. |
+| `lean_declaration` | Named declarations in the main library, the ten chapters, the reading series, its controls and the supplementary notes. Source file and line are recorded separately. |
+| `lean_link` | The `term` links lead from theorem statements and definitions to project definitions. The `proof` links follow elaborated declarations through helpers and stop at the next named theorem. A shared passage alone does not produce a link. |
 | `supplementary_proof` | One theorem from the [critical notes](../corpus/notes/COMPANION.md) with its Lean type, Chinese back-translation, scope, reading address under corpus, source location and reported axioms. The optional entry links to commentary when the source supplies a number. |
 | `review_trial` | One presentation to a model session. The displayed Chinese and formula remain as originally judged. E, D and U stand for agreement, difference and uncertainty. |
 | `review_counts` | Counts by series and presentation kind, with distinct targets counted separately. |
 
 The 5,602 earlier presentations in `review_trial` comprise `cases` (112), `second` (170), `reader` (583) and `numbered` (4,737). Items recur within and across exercises. Filter on `kind = 'original'` to exclude deliberate changes. A pair of E judgments is a different measure from two identical judgments. These exercises concern the displayed formulas and their Chinese renderings. The cited passages need their own textual review.
 
-The [paired exercise](../corpus/REPEATED_REVIEW.md) gives each combination of wording and formula to two separate sessions. The 1,240 pairs in `paired_review` have 2,480 judgments in `paired_verdict`. There are two versions of each of 250 numbered entries (`before`, `after`), 157 entries on Chinese philosophy (`chapter`), 548 reconstructions (`reading`) and 35 altered formulas (`control`). `paired_counts` separates the frequency of identical verdicts from the frequency of two equivalence verdicts. `paired_reading` preserves the wording shown at review alongside the current Chinese.
+The [paired exercise](../corpus/REPEATED_REVIEW.md) gives each combination of wording and formula to two separate sessions. The 5,727 pairs in `paired_review` have 11,454 judgments in `paired_verdict`. They cover two versions of each of 250 numbered entries (`before`, `after`), [the other 4,487 numbered entries](../corpus/RETAINED_REVIEW.md) in the wording used at first review (`retained`), 157 entries on Chinese philosophy (`chapter`), 548 reconstructions (`reading`) and 35 altered formulas (`control`). `paired_counts` separates the frequency of identical verdicts from the frequency of two equivalence verdicts. `paired_reading` preserves the wording shown at review alongside the current Chinese.
 
 ~~~sql
 SELECT version, target, shown_formula, shown_back,

@@ -47,7 +47,12 @@ def chapters():
 def reproduce(series, block, dest=None):
     """Derive assignments independently of the numbers written on the answers."""
     forms = {key(r): r for r in block["items"]}
-    kinds = {"before", "after", "chapter"} if series == "R" else {"reading", "control"}
+    kinds, width = {
+        "R": ({"before", "after", "chapter"}, 6),
+        "T": ({"reading", "control"}, 6),
+        "N": ({"retained"}, 30),
+        "C": ({"supplement"}, 10),
+    }[series]
     require(len(forms) == len(block["items"]), series)
     require({r["version"] for r in forms.values()} == kinds, series)
     who = defaultdict(list)
@@ -58,15 +63,15 @@ def reproduce(series, block, dest=None):
                           key=lambda k: stable(series + str(side), k))
             shift = (2 + side) if version != base else 0
             for i, ident in enumerate(keys):
-                part = 1 + 6 * side + (i + shift) % 6
+                part = 1 + width * side + (i + shift) % width
                 candidate = version + "/" + ident
                 if candidate in forms:
                     who[f"{series}{part:02}"].append(forms[candidate])
-    require(len(who) == 12 and set(who) == block["packets"].keys(), series)
+    require(len(who) == 2 * width and set(who) == block["packets"].keys(), series)
     codes = set()
     seen = set()
     for group, rows in sorted(who.items()):
-        side = (int(group[-2:]) - 1) // 6
+        side = (int(group[-2:]) - 1) // width
         require(len({r["id"] for r in rows}) == len(rows), "Two forms together in " + group)
         rows.sort(key=lambda r: stable(group, key(r)))
         items = []

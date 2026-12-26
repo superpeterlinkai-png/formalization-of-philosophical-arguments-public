@@ -1294,7 +1294,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 推论　[`labour_preserves_form`](../../PhilosophyLean/HegelSpiritRight.lean#L280)
 
-若从每件作品的标记能读回作者，则不同作者的作品有别，而清除全部作品的记录判不出作者是不是指定的甲。
+若每位作者的作品都有能读回本人的标记，那么任取两位不同的作者甲、乙，二人的作品必有别，且把所有作品记录都清空以后，就无法仅凭所余记录逐一判准作者是否为甲。
 
 ~~~text
 ∀(X, A : 𝒰) (work : A → X) (mark : X → A) . (∀(a : A) . mark(work(a)) = a) ⟶ (∀(a, b : A) . a ≠ b ⟶ work(a) ≠ work(b) ∧ ¬Expresses(λ(x : A) . (none : Option(X)), λ(x : A) . x = a))

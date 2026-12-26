@@ -337,6 +337,17 @@ class Book:
         return ('<p class="meta">'+title+'　' +
                 ' '.join(href(self.numbered[k], k, 'numb') for k in ids)+'</p>')
 
+    def pointers(self, card):
+        items = []
+        if card.get("terms"):
+            items.append("式中定义　" + " · ".join(self.origin(
+                self.db["glossary"][n], n.split(".")[-1]) for n in card["terms"]))
+        for attr, header in (("depends", "证明用到"), ("applied", "其他用到本项的证明")):
+            if card.get(attr):
+                links = [href(self.sections[k], ".".join(n.split(".")[-2:])) for k, n in card[attr]]
+                items.append(header + "　" + " · ".join(links))
+        return "".join('<p class="meta">'+line+'</p>' for line in items)
+
     def view(self, key):
         c = self.cards[key]
         g = c.get("reading") or {}
@@ -401,18 +412,18 @@ class Book:
             if x["later"]:
                 body += ['<p class="meta">后续使用　'+' '.join(
                     href(self.sections[self.db["replay"][str(i)]], str(i), "numb") for i in x["later"])+'</p>']
-        body += [paragraph("Lean", "tag"), self.excerpt(c)]
+        body += [self.pointers(c), paragraph("Lean", "tag"), self.excerpt(c)]
         if c.get('axioms'):
             body += [paragraph('证明所用的标准公理　'+c["axioms"], "meta")]
         body += ['<p class="meta">'+self.origin(c, c['path']+'　'+str(c['line']))+
                  '　'+href(c['proof'], 'GitHub')+'</p>']
         for other in c.get("other", []):
-            body += ['<p class="meta">'+self.origin(other, other['name'])+'</p>', self.excerpt(other)]
+            body += ['<p class="meta">'+self.origin(other, other['name'])+'</p>', self.pointers(other), self.excerpt(other)]
         if c.get("control"):
             x = c['control']
             body += [paragraph("改动条件后的检验", "tag"), paragraph(x['note']),
                      paragraph(x['formula'], "formula"), paragraph(x['counter']),
-                     '<p class="meta">'+self.origin(x, '核对反例')+'</p>']
+                     '<p class="meta">'+self.origin(x, '核对反例')+'</p>', self.pointers(x)]
         if c.get('checks'):
             linked = [href(self.sections[k], self.cards[k]['title'].removeprefix('Recheck.')) for k in c['checks']]
             body.append('<p class="meta">相关校读证明　'+' · '.join(linked)+'</p>')
