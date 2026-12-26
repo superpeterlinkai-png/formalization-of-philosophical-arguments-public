@@ -1,14 +1,14 @@
-# 一条原始命题怎样派上用场
+# 罗素的蕴涵推理与尼科德的单一原始命题
 
 [罗素章](../systems/Russell.md) · [第十四章原有证明](../PhilosophyLean/FregeRussellBooks.lean#L12036) · [尼科德的推导](checks/Nicod.lean) · [蕴涵与情形](checks/Implication.lean)
 
-学生要知道，公设怎么会推出老师刚写下的那个定理。老师回答，定理是真的，我证明过了。一个真的命题受任何命题蕴涵，因此你这组公设也蕴涵它。学生从中学到了那份证明吗？
+刘易斯在《严格蕴涵的演算》末尾写了一段教师对学生的答话。教师说定理是真的，自己已经证明过它。既然任何命题都蕴涵一个真的命题，学生的公设当然也就蕴涵他的定理。
 
-这是 [C. I. 刘易斯 1914 年第 247 页](<https://archive.org/download/sim_mind_1914-04_23_90/sim_mind_1914-04_23_90.pdf#page=79>)用来结束论辩的例子。罗素在[《数学哲学导论》第 153 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=165>)也说，若凭后件已真才知道整个蕴涵为真，拿它来推出后件就没有用处。往前翻几页，他仔细排过一次手上的式子究竟让人走到哪里。
+[1914 年第 247 页](<https://archive.org/download/sim_mind_1914-04_23_90/sim_mind_1914-04_23_90.pdf#page=79>)上，刘易斯提出这番答话时问，照这样教学生算不算一次成功的演绎。他要追究的是从这组公设推出定理的过程。罗素在[《数学哲学导论》第 153 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=165>)也说，若凭后件已真才知道整个蕴涵为真，拿它来推出后件就没有用处。此前他已把一条蕴涵的推导逐步写了出来。
 
 ## 用析取调换前提的次序
 
-写 p ⊃ q 代替 ¬p ∨ q。手上已有 p ⊃ q 和 q ⊃ r，怎么办？把后一项的两端各添一个相同的析取支 ¬p，就有 (¬p ∨ q) ⊃ (¬p ∨ r)。恰好前一项就是它的前件，可以分离出 ¬p ∨ r。见 [implicationChain](../PhilosophyLean/FregeRussellBooks.lean#L1099)。
+写 p ⊃ q 代替 ¬p ∨ q。给定 p ⊃ q 和 q ⊃ r，把后一项的两端各添一个相同的析取支 ¬p，就有 (¬p ∨ q) ⊃ (¬p ∨ r)。恰好前一项就是它的前件，可以分离出 ¬p ∨ r。见 [implicationChain](../PhilosophyLean/FregeRussellBooks.lean#L1099)。
 
 [第 150 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=162>)交给读者的任务再多一层。要把两次用到的蕴涵都留在结论里，按指定次序放好。记 p₁ = p ⊃ q，p₂ = q ⊃ r，p₃ = p ⊃ r。要得 p₁ ⊃ (p₂ ⊃ p₃)。
 
@@ -44,7 +44,7 @@
 
 [原表里的 nicod 和 nicod_step](../PhilosophyLean/FregeRussellBooks.lean#L12054)验了 III 在 32 种真假组合下都真，也验了规则 II 保真。要做[第 36 页](<https://upload.wikimedia.org/wikipedia/commons/1/18/Proceedings_of_the_Cambridge_Philosophical_Society%2C_Mathematical_and_physical_sciences_%28IA_proceedingsofcam1920191721camb%29.pdf#page=50>)开头的推导，另设 `Form` 和 `Ded`。前一个生成树形的公式。后一个只许用 III 的代入例和规则 II 生成推导。`sound` 说明所有这样推得的式子在二值下都真。下面从头演绎不调用这个方向的逆命题。
 
-## 怎样第一次得到 π
+## 从代入和分离第一次得到 π
 
 [第 36 页脚注](<https://upload.wikimedia.org/wikipedia/commons/1/18/Proceedings_of_the_Cambridge_Philosophical_Society%2C_Mathematical_and_physical_sciences_%28IA_proceedingsofcam1920191721camb%29.pdf#page=50>)说，为找出证明，作者暂用了一些尚未定下具体值的字母，要能在最终证明里撤去这种提前借用。下列推导把最后要填的式子列出来。读者可以逐行跟 [movePi、swing、identity](checks/Nicod.lean#L56)核对。
 
@@ -76,11 +76,11 @@
 
 [第 36 页顶行的第 4 项](<https://upload.wikimedia.org/wikipedia/commons/1/18/Proceedings_of_the_Cambridge_Philosophical_Society%2C_Mathematical_and_physical_sciences_%28IA_proceedingsofcam1920191721camb%29.pdf#page=50>)预告 Association。左边是 I(p,q ∣ r)，右边印作 I(q,p ∣ s)。[第 38–39 页推导](<https://upload.wikimedia.org/wikipedia/commons/1/18/Proceedings_of_the_Cambridge_Philosophical_Society%2C_Mathematical_and_physical_sciences_%28IA_proceedingsofcam1920191721camb%29.pdf#page=52>)用的却是 I(q,p ∣ r)。当 p、q、s 真而 r 假时，提纲里的左边真，右边假。`outline` 用保真性排除了这个四变量式。`association` 按正文重复 r，给出正面的推导。两种读法并陈，读者可以自己判定哪处像是误植。
 
-## 谁需要哪一种蕴涵
+## 刘易斯的天气预报与罗素的析取式
 
 刘易斯在 [1912 年第 522 页](<https://www.filosoficas.unam.mx/~morado/Cursos/17Modal/Lewis1912.pdf#page=2>)请人先想想代数中的两个结果。假命题蕴涵任何命题，真命题受任何命题蕴涵。两个结果明白显示了采用哪种定义。他更关心这种定义在推理、检验假设的工作中能做什么。他在[第 526 页](<https://www.filosoficas.unam.mx/~morado/Cursos/17Modal/Lewis1912.pdf#page=6>)设定有完全可靠的预报，说十六号暖。即使不知道今天是哪一天，病得忽冷忽热，也可据此知道「今天非十六号，或天气暖」。撤去可靠预报，眼前这句话碰巧是真的，跟它在预报的条件下保证成立有差别。
 
-罗素在[第 153–154 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=165>)承认实际运用需要一条另外的路。由 r 蕴涵 ¬s，可知 s 蕴涵 ¬r。只把 ¬r ∨ ¬s 调换顺序就行，见 `exchange`。无须先发现 r、s 各自的真假。罗素关心数学的基本概念需不需要再列一项严格蕴涵。他认为能从形式关系认识到所需析取为真，已经够数学用。刘易斯在 [1914 年第 240、246–247 页](<https://archive.org/download/sim_mind_1914-04_23_90/sim_mind_1914-04_23_90.pdf#page=72>)把两种演算比作两种几何，问用哪个说日常的推理和证明才合适。若说只要定理真就被任意公设蕴涵，学生问的**怎么推出**它，老师还能展示什么？[第 246 页](<https://archive.org/download/sim_mind_1914-04_23_90/sim_mind_1914-04_23_90.pdf#page=78>)也保留了不可能情形、必然真理各自的极端推论。
+罗素在[第 153–154 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=165>)承认实际运用需要一条另外的路。由 r 蕴涵 ¬s，可知 s 蕴涵 ¬r。只把 ¬r ∨ ¬s 调换顺序就行，见 `exchange`。无须先发现 r、s 各自的真假。罗素关心数学的基本概念需不需要再列一项严格蕴涵。他认为能从形式关系认识到所需析取为真，已经够数学用。刘易斯在 [1914 年第 240、246–247 页](<https://archive.org/download/sim_mind_1914-04_23_90/sim_mind_1914-04_23_90.pdf#page=72>)把两种演算比作两种几何，问用哪个说日常的推理和证明才合适。回到教师的答话，知道定理真已足以断定相应的实质蕴涵成立。换一套公设，教师这一步照样讲得通。[第 246 页](<https://archive.org/download/sim_mind_1914-04_23_90/sim_mind_1914-04_23_90.pdf#page=78>)也保留了不可能情形、必然真理各自的极端推论。
 
 [Implication.lean](checks/Implication.lean)分开作三个实验。
 
@@ -88,7 +88,7 @@
 2. 单在当前情形 p、q 都真，就能断言这里的实质蕴涵。另有情形 p 真 q 假，便排除了「凡 p 真之处 q 都真」。`oneCase` 给出这对结果。若以「每个容许情形」限定，`allCases` 说明在经典逻辑里逐处成立的实质蕴涵与后一个要求等价。关键还在于能取哪些情形。
 3. 试让内涵的「或」在每个容许情形都至少有一支真，外延的「或」只问眼下这一处。这里始终取同一批情形，允许命题取遍其上的谓词。借这个模型试读[刘易斯 1914 年第 243 页](<https://archive.org/download/sim_mind_1914-04_23_90/sim_mind_1914-04_23_90.pdf#page=75>) S8 和 S9 嵌套的「或」。下面专说第三项。
 
-## 星期二能承认哪些事相容
+## 星期二的例子与三个命题的共同相容性
 
 [1918 年《符号逻辑概观》第 291 页注 1](<https://archive.org/download/asurveyofsymboli00lewiuoft/asurveyofsymboli00lewiuoft.pdf#page=305>)说此处订正早先论文的一些问题，特别提到三元的严格关系。[第 300 页](<https://archive.org/download/asurveyofsymboli00lewiuoft/asurveyofsymboli00lewiuoft.pdf#page=314>)的例子给出了读法。令 p 是今天星期二，q 是今天星期四，r 是明天星期五。取今天确是星期二。另一天能同时满足 q 和 r，所以「q 与 r 相容」也真。p 跟这个相容性判断可以同真。p、q、r 三个却没有一天能同时真。
 

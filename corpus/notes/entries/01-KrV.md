@@ -1636,13 +1636,13 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 推论　[`soleGround`](../../PhilosophyLean/KantCritiques.lean#L4023)
 
-设对象穷尽于自在之物和现象两种考虑。若针对自在之物的概念只可能取自对象或取自主体，前一路损失经验独立性，后一路无从保证对象效力，则兼有独立性和效力时须落在现象一边。
+设对象按自在之物或按现象来考虑。若按自在之物考虑，概念须取自对象或取自主体。取自对象就不独立于经验。若按自在之物考虑而概念取自主体，则仅凭主体所出的概念不能规定对象的性状。在这些假定下，兼有经验独立性与对象效力时就须按现象考虑。
 
 ~~~text
 ∀(inItself, external, internal, appearance, independent, valid : Prop) . inItself ∨ appearance ⟶ (inItself ⟶ external ∨ internal) ⟶ (external ⟶ ¬independent) ⟶ (inItself ⟶ internal ⟶ ¬valid) ⟶ independent ⟶ valid ⟶ appearance
 ~~~
 
-**范围**　两次穷尽和两项排除在证明前已经给定。现象如何在同一意识中获得必然统一，还需要正面演绎。
+**范围**　两次列尽可能和两项排除都是前提。这里的效力指足以规定对象的性状。康德在 AA IV 94 第 12 至 16 行否定只凭主体的表象就有这种根据。现象如何在同一意识中获得必然统一，还需要正面演绎。
 
 ## “我思”对我的一切表象的可能伴随
 
@@ -1904,13 +1904,13 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 推论　[`degreeSteps`](../../PhilosophyLean/KantCritiques.lean#L5384)
 
-若零之上的每一度与零之间都有另一度，就能从任一正度作任意指定有限步数的下降，末项仍在零之上。
+取一个关系，称为「低于」。若每逢零低于 d，都有 c 使零低于 c 且 c 低于 d，就能从任一这样的 d 起依此关系往下走任意指定的有限步，末项仍高于零。
 
 ~~~text
 ∀(D : 𝒰) (below : D → D → Prop) (zero : D) . (∀(d : D) . below(zero, d) ⟶ (∃(c : D) . below(zero, c) ∧ below(c, d))) ⟶ (∀(n : ℕ) (d : D) . below(zero, d) ⟶ Descent(below, zero, d, n))
 ~~~
 
-**范围**　只假定有中间项，连次序的传递性都没有另立。无法由此推出均匀连续地产生感觉，或终点恰是零。
+**范围**　式中尚未要求「低于」排除自己低于自己。因此这一步没有断定每次必得不同的度。第 0148 条另加非对称性，才据此排除最小正度。
 
 ## 持存、依规则相继与同时并存
 
@@ -2536,7 +2536,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 反例　[`durationNeedsScale`](../../PhilosophyLean/KantCritiques.lean#L7403)
 
-两张刻度可在所有先后比较上一致，从零号到一号的读数差仍不同。
+有两套以自然数标示的刻度，在所有先后比较上一致。从零号读到一号，各取一号读数减去零号读数，不足减时记零。两套刻度所得的数不同。
 
 ~~~text
 ∃(p, q : ℕ → ℕ) . (∀(x, y : ℕ) . p(x) < p(y) ↔ q(x) < q(y)) ∧ q(1) ∸ q(0) ≠ p(1) ∸ p(0)
@@ -2868,7 +2868,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 例证　[`changeAndPurity`](../../PhilosophyLean/KantCritiques.lean#L482)
 
-沿用这些条件，若变易概念有经验来源，则有一份关于事件次序的论证，推理根据独立于经验而概念材料未达纯粹。
+给定一族情形和相应的图型，每一情形都具备三重综合或统觉的条件。任取其中一项为实际情形。若变易概念取自经验，就有一份论证，结论为凡事件都有客观次序。它的推理根据独立于经验，概念材料却不纯粹。
 
 ~~~text
 ∀(R, S, W : 𝒰) (t : W → Stream(R, S)) (u : Π(w : W) . Understanding(t(w))) (k : Π(w : W) . Schema(u(w))) . (∀(w : W) . Nonempty(Threefold(t(w))) ∨ Nonempty(Apperception(t(w)))) ⟶ (∀(actual : W) (borrowedChange : Prop) . borrowedChange ⟶ (∃(proof : Ground(actual, Necessary, λ(w : W) . ∀(n : ℕ) . event(u(w), n) ⟶ ObjectiveOrder(k(w), n))) . Independent(proof) ∧ ¬Pure(proof, borrowedChange)))
@@ -3384,7 +3384,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 推论　[`actualConforms`](../../PhilosophyLean/KantCritiques.lean#L8136)
 
-若从知觉可循的路径保留感性形式，则按直接知觉或经这样的路径定义的现实者都有时间形式，属于外表象时另有空间形式。
+若从任一具备感性形式的表象出发，沿许可的路径所及的表象也具备这些形式，则直接知觉或从知觉沿路径所及的现实者都有时间形式，属外表象时另有空间形式。
 
 ~~~text
 ∀(R : 𝒰) (s : Sensibility(R)) (p : Perception(s)) . (∀(x, y : R) . Framed(s, x) ⟶ path(p, x, y) ⟶ Framed(s, y)) ⟶ (∀(y : R) . Actual(p, y) ⟶ Framed(s, y))
@@ -3668,13 +3668,13 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 推论　[`sharedTime`](../../PhilosophyLean/KantCritiques.lean#L11065)
 
-设现在世界存在，时刻可比较且各有更早时刻，世界存在的时刻能按先后严格递增地编入自然数。若世界全未出现之前的各候选与开端可用条件相同，则存在一个此前全空的开端，而且按这些条件它没有充分根据。
+设现在世界存在，时刻可比较且各有更早时刻，世界存在的时刻能按先后严格递增地编入自然数。任给一套条件，只要每逢 t 以前全无世界，t 的条件就和每个早于它的时刻相同，便有一个世界的开端，按这套条件找不到它的充分根据。
 
 ~~~text
 ∀(T, K : 𝒰) (before : T → T → Prop) (world : T → Prop) (now : T) . world(now) ⟶ (∀(t : T) . ∃(u : T) . before(u, t)) ⟶ (∀(x, y : T) . x = y ∨ before(x, y) ∨ before(y, x)) ⟶ (∀(slot : T → ℕ) . (∀(x, y : T) . world(x) ⟶ world(y) ⟶ before(x, y) ⟶ slot(x) < slot(y)) ⟶ (∀(conditions : T → K) . (∀(u, t : T) . before(u, t) ⟶ (∀(v : T) . before(v, t) ⟶ ¬world(v)) ⟶ conditions(t) = conditions(u)) ⟶ (∃(t : T) . Begins(before, world, t) ∧ ¬HasGround(conditions, world, t))))
 ~~~
 
-**范围**　把双方条件放入同一结构，得到的是有开端而缺这种根据。再加“凡开端皆有这种根据”才会矛盾。结论没有决定该修正哪项。
+**范围**　对每个此前全空的时刻都要求条件相同，尚无须当时世界已经存在。若再加上每个开端都有这类充分根据，就会矛盾。
 
 ## 第一组正题中已经过去的系列和逐次综合
 
@@ -3744,13 +3744,13 @@ PairOfSides(λ(x, x′ : 𝔹) . ⊤) ∧ (∀(P, L : 𝒰) (onLine : P → L �
 
 推论　[`temporalAntithesis`](../../PhilosophyLean/KantCritiques.lean#L10976)
 
-若过去全空时，开端与每个更早时刻的条件相同，又要求每个开端都有以这些条件为凭的充分标志，则不存在开端。
+任取时刻 t，若此前世界始终不存在，t 的条件就和每个更早时刻相同。又设世界每次开始时都有依这些条件而定、足以保证它存在的标志。由此推出世界没有这样的开端。
 
 ~~~text
 ∀(T, K : 𝒰) (prior : T → T → Prop) (world : T → Prop) (conditions : T → K) . (∀(u, t : T) . prior(u, t) ⟶ (∀(v : T) . prior(v, t) ⟶ ¬world(v)) ⟶ conditions(t) = conditions(u)) ⟶ (∀(t : T) . Begins(prior, world, t) ⟶ HasGround(conditions, world, t)) ⟶ ¬(∃(t : T) . Begins(prior, world, t))
 ~~~
 
-**范围**　定义要求真有更早的时刻。把同一充分标志移过去，便同此前世界不存在相冲突。
+**范围**　称 t 为开端，须在 t 有世界，有比 t 早的时刻，且更早时刻一概没有世界。第一项前提只看此前，全空的时刻即便当下仍没有世界也在范围内。若有开端，把充分标志移到更早时刻便会冲突。
 
 ### 0246
 
@@ -3896,13 +3896,13 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 例证　[`dynamicAntinomies`](../../PhilosophyLean/KantCritiques.lean#L622)
 
-给定一个守规律的现象，可配一立场同时肯定自由和必然根据，也能在现象不变时改变这两种判断。
+给定一个守规律的现象，就存在一种立场，其现象守规律，自由与必然根据也都成立。保持现象相同，不能据此单独确定自由，也不能单独确定必然根据。
 
 ~~~text
 ∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence[E:=E], freedom) ∧ ¬Settled(SameEvidence[E:=E], necessaryGround)
 ~~~
 
-**范围**　同证据只检查现象一栏，另两项没有连接公理。因此证明限制在这种表达的相容性，未解决两组争论本身。
+**范围**　证明就用给定的现象来构造各例。结论中没有规定各个见证必须共用这个现象。模型对自由、必然根据两栏没有另加联系条件。
 
 ### 0256
 
@@ -4368,7 +4368,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 例证　[`questions`](../../PhilosophyLean/KantCritiques.lean#L10071)
 
-任给截止数，可让每一已给联系都属可追问的联系，可追问的链达到任一有限步，而已给链恰能走到该步、不能再多一步。
+任给自然数 n，可把已给联系都列入可追问的联系。由零号出发，可追问的链能走任意有限步。只沿已给联系从零号走，走 n 步可以到 n 号，走 n 加一步则到不了任何一项。
 
 ~~~text
 ∀(n : ℕ) . ∃(ask, given : ℕ → ℕ → Prop) . (∀(i, j : ℕ) . given(i, j) ⟶ ask(i, j)) ∧ (∀(k : ℕ) . ∃(x : ℕ) . Steps(ask, 0, k, x)) ∧ Steps(given, 0, n, n) ∧ ¬(∃(x : ℕ) . Steps(given, 0, n + 1, x))
@@ -4588,7 +4588,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 推论　[`triangleAngles`](../../PhilosophyLean/KantCritiques.lean#L10002)
 
-若角的合并满足结合律，一角与余角合成两直角，余角可分成两角又分别等于另两个内角，则三内角合成两直角。
+若角的合并满足结合律，三角形一内角与它的补角合成两直角，且该补角可分成两角，分别等于另两个内角，则三内角合成两直角。
 
 ~~~text
 ∀(Angle : 𝒰) (join : Angle → Angle → Angle) . (∀(x, y, z : Angle) . join(x, join(y, z)) = join(join(x, y), z)) ⟶ (∀(a, b, c, d, e, line, right : Angle) . join(a, line) = join(right, right) ⟶ line = join(d, e) ⟶ d = b ⟶ e = c ⟶ join(join(a, b), c) = join(right, right))
@@ -4788,7 +4788,7 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 校读　[`moralBelief`](../../PhilosophyLean/KantCritiques.lean#L10182)
 
-若基础前提从起点沿关系保真，且有可及反例不兼具两项信念内容，而主体已采纳道德准则，实践选项非空且全都要求两项内容，则在简式定义下为信而非知。
+若各条基础前提都沿给定关系保真，且在起点全部成立，有一个从起点可达的情形不兼有两项信念内容，而主体已采纳道德准则，实践选项非空且全都要求两项内容，则在简式定义下为信而非知。
 
 ~~~text
 ∀(W : 𝒰) (r : W → W → Prop) (base : (W → Prop) → Prop) . (∀(p : W → Prop) . base(p) ⟶ Settled(r, p)) ⟶ (∀(w : W) . (∀(p : W → Prop) . base(p) ⟶ p(w)) ⟶ (∀(govern, beyond, options : W → Prop) (v : W) . r(w, v) ⟶ ¬(govern(v) ∧ beyond(v)) ⟶ (∀(adopt : Prop) . adopt ⟶ (∃(z : W) . options(z)) ⟶ (∀(z : W) . options(z) ⟶ govern(z)) ⟶ (∀(z : W) . options(z) ⟶ beyond(z)) ⟶ ([q : W → Prop ≔ λ(z : W) . govern(z) ∧ beyond(z)] Faith(practicalGround(adopt, options, q), Argument(base, q)) ∧ ¬Knowledge(practicalGround(adopt, options, q), Argument(base, q))))))

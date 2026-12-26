@@ -72,13 +72,13 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 推论　[`positiveUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L2131)
 
-对任一进列，存在一个下标运算 f，使任意 g 保持上述加法当且仅当 g＝f。
+任给一套进列算术，存在一个二元下标运算 f。任给运算 g，它与 f 相同，当且仅当对所有下标 a、b，标准列中编号 g(a,b) 加一所指的项，等于编号 a 加一、b 加一所指两项在这套算术中的和。
 
 ~~~text
 ∀(A : 𝒰[u]) (H : Arithmetic(A)) . ∃(f : ℕ → ℕ → ℕ) . ∀(g : ℕ → ℕ → ℕ) . (∀(a, b : ℕ) . map(standard(H), g(a, b) + 1) = plus(H, map(standard(H), a + 1), map(standard(H), b + 1))) ↔ g = f
 ~~~
 
-**范围**　量词先给进列，再给唯一解。未在这里把解另提到进列量词外。
+**范围**　下标从零起，映到正的一段时把输入和输出下标都加一。唯一性是在进列算术给定后说的。
 
 ## 从进列给出数、零和后继
 
@@ -164,7 +164,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 概念与条件　[`similarByDomains`](../../PhilosophyLean/FregeRussellBooks.lean#L1912)
 
-两类等数，恰有一关系两个方向都单值，域恰为第一类，逆域恰为第二类。
+两类等数，当且仅当存在一个关系，在两个方向都单值，且域恰为第一类，逆域恰为第二类。
 
 ~~~text
 ∀(A : 𝒰[u]) (F, G : A → Prop) . Equinumerous(F, G) ↔ (∃(R : A → A → Prop) . OneMany(R) ∧ OneMany(λ(y, x : A) . R(x, y)) ∧ (∀(x : A) . F(x) ↔ (∃(y : A) . R(x, y))) ∧ (∀(y : A) . G(y) ↔ (∃(x : A) . R(x, y))))
@@ -552,7 +552,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 推论　[`uniqueRegion`](../../PhilosophyLean/FregeRussellBooks.lean#L2595)
 
-若 a、b 相异，一个点若被分入第 i 和第 j 区，必有 i＝j。
+若居间关系满足六律，a、b 相异，点 x 同时在第 i 区和第 j 区，则 i＝j。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : A → A → A → Prop) (a, b, x : A) . SixLaws(B) ⟶ a ≠ b ⟶ (∀(i, j : ℕ) . Zone(B, a, b, x, i) ⟶ Zone(B, a, b, x, j) ⟶ i = j)
@@ -564,7 +564,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 推论　[`middleCompare`](../../PhilosophyLean/FregeRussellBooks.lean#L2641)
 
-x、y 同在 a、b 之间又相异，则 y 在 x 和 b 之间或 x 在 y 和 b 之间。
+假定居间关系满足六律。若相异的 x、y 都在 a、b 之间，则 y 在 x 和 b 之间或 x 在 y 和 b 之间。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : A → A → A → Prop) (a, b, x, y : A) . SixLaws(B) ⟶ B(a, x, b) ⟶ B(a, y, b) ⟶ x ≠ y ⟶ B(x, y, b) ∨ B(y, x, b)
@@ -576,7 +576,7 @@ x、y 同在 a、b 之间又相异，则 y 在 x 和 b 之间或 x 在 y 和 b �
 
 推论　[`localCompare`](../../PhilosophyLean/FregeRussellBooks.lean#L2651)
 
-同区异点总能按该区规则比出左右。
+设居间关系满足六律。若相异的 x、y 在同一区内，按该区的比较法，或 x 在 y 左边，或 y 在 x 左边。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : A → A → A → Prop) (a, b, x, y : A) . SixLaws(B) ⟶ (∀(i : ℕ) . Zone(B, a, b, x, i) ⟶ Zone(B, a, b, y, i) ⟶ x ≠ y ⟶ localLeft(B, a, b, i, x, y) ∨ localLeft(B, a, b, i, y, x))
@@ -588,13 +588,13 @@ x、y 同在 a、b 之间又相异，则 y 在 x 和 b 之间或 x 在 y 和 b �
 
 推论　[`localTrans`](../../PhilosophyLean/FregeRussellBooks.lean#L2668)
 
-三项在同一区，若第一按区内法先于第二，第二先于第三，则第一先于第三。
+假定居间关系满足六律。给定两个基准点 a、b，任取区号 i，若 x 在第 i 区，按第 i 区的比较法 x 先于 y 且 y 先于 z，则依此法 x 先于 z。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : A → A → A → Prop) (a, b, x, y, z : A) . SixLaws(B) ⟶ (∀(i : ℕ) . Zone(B, a, b, x, i) ⟶ localLeft(B, a, b, i, x, y) ⟶ localLeft(B, a, b, i, y, z) ⟶ localLeft(B, a, b, i, x, z))
 ~~~
 
-**范围**　只在同区内递接。不同区的顺序另靠区号。
+**范围**　定理在 x 上列了区域条件。y 和 z 只受相应的比较条件限制。
 
 ## 从同区比较到整条线
 
@@ -676,7 +676,7 @@ x、y 同在 a、b 之间又相异，则 y 在 x 和 b 之间或 x 在 y 和 b �
 
 概念与条件　[`outerSpanCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L2795)
 
-在六条上，补到七条恰当任取这样的 x、y，原关系都能把两个起始点置于它们之间。
+假定居间关系满足所列六律。它满足完整的七律，当且仅当对任意 a、b、x、y，只要 a 在 b 与 x 之间，b 在 a 与 y 之间，就有 a 和 b 都在 x 与 y 之间。
 
 ~~~text
 ∀(A : 𝒰) (B : A → A → A → Prop) . SixLaws(B) ⟶ (BetweenLaws(B) ↔ (∀(a, b, x, y : A) . B(b, a, x) ⟶ B(a, b, y) ⟶ B(x, a, y) ∧ B(x, b, y)))
@@ -1424,7 +1424,7 @@ xB(y,z) 说 x 居中。照第四章的写法要排成 U y x z。罗素要问几�
 
 推论　[`lineTransfer`](../../PhilosophyLean/FregeRussellBooks.lean#L5017)
 
-源端满足第四章六条且基点相异，像端两基点定出的线上按相应方向成严格全序。
+设 f 是全域双射，保持并反映居间关系。若原域满足第四章所取的六条，a、b 相异，则在 f(a)、f(b) 定出的线上，「左于」成严格全序。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (U : A → A → A → Prop) (V : B → B → B → Prop) (f : BetweenMap(U, V)) . SixLaws(U) ⟶ (∀(a, b : A) . a ≠ b ⟶ Serial(leftOf(V, point(f, a), point(f, b))))
@@ -1616,7 +1616,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 推论　[`copyOfInteger`](../../PhilosophyLean/FregeRussellBooks.lean#L5677)
 
-m/1 与 p/1 所给关系相等，恰当两个整数相等。
+对任意自然数 m、p，m/1 与 p/1 所给的关系相等，当且仅当 m＝p。
 
 ~~~text
 ∀(m, p : ℕ) . ratio(m, 1) = ratio(p, 1) ↔ m = p
@@ -1660,13 +1660,13 @@ n 正时，0/n 对给定右项至多有一左项，反向失败。m 正时，m/0
 
 推论　[`zeroExcluded`](../../PhilosophyLean/FregeRussellBooks.lean#L5715)
 
-作为整数间关系的比在两向都至多一值，当且仅当分子和分母都正。
+分子、分母和比所联系的两项都取自然数。比关系在两个方向都至多一值，当且仅当分子和分母都为正。
 
 ~~~text
 ∀(m, n : ℕ) . Pairing(ratio(m, n)) ↔ 0 < m ∧ 0 < n
 ~~~
 
-**范围**　这是反查唯一性恰要多强条件。按同一公式并不保证每个整数都有像。
+**范围**　零也列入候选参数。两个方向单值并不保证每个自然数都有像。
 
 ## 不同分数写法的交叉积比较
 
@@ -1800,7 +1800,7 @@ Serial(precedes)
 
 推论　[`noRoot`](../../PhilosophyLean/FregeRussellBooks.lean#L5934)
 
-只要分母正，就没有满足这个等式的自然数分子。
+任给自然数 a、b，若 b 为正，则 a² 不等于 2b²。
 
 ~~~text
 ∀(a, b : ℕ) . 0 < b ⟶ a · a ≠ 2 · (b · b)
@@ -2212,7 +2212,7 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 推论　[`practicalCancel`](../../PhilosophyLean/FregeRussellBooks.lean#L7568)
 
-同一条件下，若两归纳数束的后继相等，两束相等。
+假定每个归纳数束都与自己的后继不同。若两个归纳数束有相同的后继，这两束便相同。
 
 ~~~text
 ∀(A : 𝒰[u]) . Practical(A) ⟶ (∀(n, m : Bundle(A)) . InductiveNumber(n) ⟶ InductiveNumber(m) ⟶ increment(n) = increment(m) ⟶ n = m)
@@ -2796,13 +2796,13 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 例证　[`finiteMove`](../../PhilosophyLean/FregeRussellBooks.lean#L8459)
 
-移走最前 n 个偶数按原次序放到末尾，重排后与进列后接 n 项同序。
+把下标 1、3、…、2n−1 依次移到末尾，所得排列与一条进列后接 n 项同序。
 
 ~~~text
 ∀(n : ℕ) . Nonempty(Correlator(omegaTail(n), moved(n)))
 ~~~
 
-**范围**　底层从零编号，第 i 位写 i＋1。因此移走的是下标 1、3、…、2n−1。n＝0 也包括在内。
+**范围**　下标 i 表示书中的正整数 i＋1，移走的正是 2、4、…、2n。n＝0 时原列不动。
 
 ## 保序嵌入与严格比较
 
@@ -2816,13 +2816,13 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 概念与条件　[`embedPart`](../../PhilosophyLean/FregeRussellBooks.lean#L8426)
 
-存在一一且保持和反映关系的嵌入，等价于能找出目标域的一个子类，其限制关系与原关系相似。
+一一地嵌入且保持并反映关系，当且仅当能找出目标域的一个子类，使原关系的全域与限制在该子类上的关系全域同构。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (R : A → A → Prop) (S : B → B → Prop) . Embeds(R, S) ↔ (∃(D : B → Prop) . Nonempty(Correlator(R, onClass(S, D))))
 ~~~
 
-**范围**　部分可取全体，也可隔项取。单向嵌入本身还没有严格大小。
+**范围**　两端的孤立项也须进入对应。子类可为全体，也可隔项取。单向嵌入本身还没有严格大小。
 
 ### 2542
 
@@ -2936,13 +2936,13 @@ relationNumber(usual) ≠ relationNumber(toEnd(2))
 
 例证　[`allMoves`](../../PhilosophyLean/FregeRussellBooks.lean#L8486)
 
-两条进列首尾相接，与先排正奇数后排正偶数、块内照原序的排法同序。
+两条自然数进列首尾相接，与先排包括零在内的偶数、再排奇数、各段内部按原先大小排列的整个自然数域同序。
 
 ~~~text
 Nonempty(Correlator(twiceOmega, oddBlock))
 ~~~
 
-**范围**　位置 i 仍指 i＋1。它的下标为偶数才进奇数块。此条检查最终规定的关系。
+**范围**　此处排列的是下标 i。若按原书把 i 读作正整数 i 加一，排在前面的偶下标恰好指正奇数，排在后面的奇下标才指正偶数。
 
 ### 2550
 
@@ -3128,7 +3128,7 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 辅助引理　[`decimalBetween`](../../PhilosophyLean/FregeRussellBooks.lean#L8818)
 
-在有 10 的 k 次幂作共同分母的两数之间，把位数加一，可以插入一个新分子末位非零且小于新分母的小数。
+设自然数 a、b、k 满足 a＜b≤10ᵏ。可在 a/10ᵏ 和 b/10ᵏ 之间插入一个以 10ᵏ⁺¹ 为分母的小数，其分子末位非零，且小于该分母。
 
 ~~~text
 ∀(a, b, k : ℕ) . a < b ⟶ b ≤ 10 ^ k ⟶ (∃(m : ℕ) . m mod 10 ≠ 0 ∧ m < 10 ^ (k + 1) ∧ a · 10 ^ (k + 1) < m · 10 ^ k ∧ m · 10 ^ k < b · 10 ^ (k + 1))
@@ -3696,7 +3696,7 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 推论　[`continuousSize`](../../PhilosophyLean/FregeRussellBooks.lean#L11474)
 
-在这样的列中，若全域同自然数子集全体等大，则处处连续的自映射同全域等大。
+设 Q 是严格全序，每一点都有前项和后项。给定一列样本，任意两个有先后之分的点之间都有样本项。若全域同自然数子集全体等大，则处处连续的自映射全体也同全域等大。
 
 ~~~text
 ∀(A : 𝒰[u]) (Q : A → A → Prop) . Serial(Q) ⟶ (∀(x : A) . Interior(Q, x)) ⟶ (∀(s : ℕ → A) . Samples(Q, s) ⟶ Same(ℕ → Prop, A) ⟶ Same(A, Good(Q)))
@@ -4744,7 +4744,7 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 反例　[`failureAtCapacity`](../../PhilosophyLean/FregeRussellBooks.lean#L1049)
 
-第 k 束和第 k＋1 束有别，二者的后继却相同。
+个体域恰有 k 项时，第 k 束和第 k＋1 束有别，二者的后继却相同。
 
 ~~~text
 ∀(k : ℕ) . numeral(Fin(k), k) ≠ numeral(Fin(k), k + 1) ∧ increment(numeral(Fin(k), k)) = increment(numeral(Fin(k), k + 1))
@@ -4904,7 +4904,7 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 推论　[`ordered_chain`](../../PhilosophyLean/FregeRussellBooks.lean#L12048) · [C33](../../READINGS.md#c33)
 
-p₁ 蕴涵（p₂ 蕴涵 p₃）。
+若 p 蕴涵 q，则「q 蕴涵 r」蕴涵「p 蕴涵 r」。
 
 ~~~text
 ∀(p, q, r : Prop) . implies(implies(p, q), implies(implies(q, r), implies(p, r)))
@@ -4924,7 +4924,7 @@ p₁ 蕴涵（p₂ 蕴涵 p₃）。
 
 校读　[`nicod`](../../PhilosophyLean/FregeRussellBooks.lean#L12054)
 
-把五个变项任意赋予两种真值，P∣(π∣Q) 总取真。
+以 ∣ 表示与非。记 P＝p∣(q∣r)，π＝t∣(t∣t)，Q＝(s∣q)∣((p∣s)∣(p∣s))。任给五个变项 p、q、r、s、t 各赋一个真值，P∣(π∣Q) 总取真。
 
 ~~~text
 ∀(p, q, r, s, t : 𝔹) . bar(bar(p, bar(q, r)), bar(bar(t, bar(t, t)), bar(bar(s, q), bar(bar(p, s), bar(p, s))))) = true
@@ -5748,7 +5748,7 @@ SixLaws(Sparse)
 
 推论　[`boundaryUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L878)
 
-若 a 和 b 的前项都恰好是某个 F 成员的前项所组成的全段，则 a 和 b 相同。
+在严格全序中，若 a、b 同为 F 的界点，则 a＝b。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (F : A → Prop) (a, b : A) . Serial(R) ⟶ Boundary(R, F, a) ⟶ Boundary(R, F, b) ⟶ a = b
@@ -6452,7 +6452,7 @@ Serial(lt)
 
 推论　[`squareCofinal`](../../PhilosophyLean/FregeRussellBooks.lean#L6525)
 
-每个小于二的正比 z 上面，都能找到一个下侧的点，它的平方大于 z。
+对每个小于二的正比 z，能找到一个下侧的正比 p，使 z＜p²＜2。
 
 ~~~text
 ∀(z : Pos) . lt(atRatio(z), atRatio(twoPos)) ⟶ (∃(p : Pos) . lower(atRatio(p)) ∧ lt(atRatio(z), atRatio(times(p, p))))
@@ -6484,7 +6484,7 @@ Serial(lt)
 
 推论　[`segmentBorder`](../../PhilosophyLean/FregeRussellBooks.lean#L6090)
 
-F 向下闭且没有最大项时，z 为它的界点，恰当 z 的那些前项就是 F。
+设 F 向下封闭，每个 F 项之后都还有 F 项。z 是 F 的界点，当且仅当 z 的前项恰好是全体 F 项。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (F : A → Prop) . Segment(R, F) ⟶ (∀(z : A) . Boundary(R, F, z) ↔ (∀(x : A) . R(x, z) ↔ F(x)))
@@ -6952,13 +6952,13 @@ Same(ℕ, Point)
 
 辅助引理　[`splitInside`](../../PhilosophyLean/FregeRussellBooks.lean#L8052)
 
-稠密关系中，规定的分点严格处在两端之间。
+设 R 稠密，区间 I 的两端为 a、b。选出的分点 c 满足 R(a,c) 和 R(c,b)。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . ∀(d : Prf(Dense(R))) . ∀(I : Interval(R)) . R(π₁(val(I)), pivot(d, I)) ∧ R(pivot(d, I), π₂(val(I)))
 ~~~
 
-**范围**　用稠密性给的存在见证作非计算性选择，没有距离中点条件。
+**范围**　这里用稠密性给出的存在见证作选择。要由这两项关系推出 c 有别于两端，还可要求 R 反自反。
 
 ### 2815
 
@@ -7152,13 +7152,13 @@ R 能嵌入 S，S 能嵌入 T，则 R 能嵌入 T。
 
 推论　[`stabilizes`](../../PhilosophyLean/FregeRussellBooks.lean#L8499)
 
-若 x、y 都小于二倍 n，在第 n 次移排后的先后已与先全奇后全偶的先后相同。
+若下标 x、y 都小于 2n，第 n 次移排中它们的次序已与先排偶下标、后排奇下标、各组内从小到大的次序一致。
 
 ~~~text
 ∀(x, y, n : ℕ) . x < 2 · n ⟶ y < 2 · n ⟶ (moved(n, x, y) ↔ oddBlock(x, y))
 ~~~
 
-**范围**　给定两项可以找同一足够晚阶段。没有一个有限阶段已经把整列搬完。
+**范围**　下标 x 表示书中的 x＋1，故原数先奇后偶。每一对都有这样的阶段，所需的 n 随所取下标而变。
 
 ## 要说每个非空部分都有第一项
 
@@ -7584,13 +7584,13 @@ Complete(before)
 
 推论　[`intervalTest`](../../PhilosophyLean/FregeRussellBooks.lean#L10916)
 
-变元严格全序，在 a 两侧凡有项就能再向 a 插一项，且 f(a) 在值域两侧各有邻项时，开区间连续等价于左右极限条件都由 f(a) 满足。
+设变元成严格全序，在 a 两侧凡有项就能再向 a 插一项，且值域中有项在 f(a) 之前，也有项在它之后。按开区间定义，f 在 a 连续，当且仅当 f(a) 同时满足左右极限条件。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (Q : A → A → Prop) (P : B → B → Prop) (a : A) (f : A → B) . Serial(Q) ⟶ Approached(Q, a) ⟶ Approached(rev(Q), a) ⟶ Interior(P, f(a)) ⟶ (ContinuousAt(Q, P, f, a) ↔ Both(Q, P, f, a, f(a)))
 ~~~
 
-**范围**　两侧邻项只说各有一项，不必紧邻。逼近条件本身不保证 a 是内点，条件缺一侧时还须逐式读。
+**范围**　这里未要求 f(a) 有紧邻项。逼近条件本身不保证 a 是内点，条件缺一侧时还须逐式读。
 
 ## 极限和最终截段的位置
 

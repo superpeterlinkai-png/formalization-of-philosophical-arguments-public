@@ -454,6 +454,9 @@ checks/GPR.lean,Recheck.GPR.lostBill,
 checks/GPR.lean,Recheck.GPR.misplacedBlame,
 checks/GPR.lean,Recheck.GPR.threeWays,propext
 checks/GPR.lean,Recheck.GPR.independentView,
+checks/GPR.lean,Recheck.GPR.Grounds.selection,
+checks/GPR.lean,Recheck.GPR.Grounds.incompatible,
+checks/GPR.lean,Recheck.GPR.Grounds.excludes,
 checks/Hartogs.lean,Recheck.Hartogs.self,
 checks/Hartogs.lean,Recheck.Hartogs.rev,
 checks/Hartogs.lean,Recheck.Hartogs.join,
@@ -520,6 +523,11 @@ checks/Inquiry.lean,Recheck.Inquiry.Questions.fullWeight,"Classical.choice, prop
 checks/Inquiry.lean,Recheck.Inquiry.Questions.coinTest,"Classical.choice, propext, Quot.sound"
 checks/Inquiry.lean,Recheck.Inquiry.Questions.coinCases,"Classical.choice, propext, Quot.sound"
 checks/Inquiry.lean,Recheck.Inquiry.Questions.fullWeightCoin,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Speech.reversed,
+checks/Inquiry.lean,Recheck.Inquiry.Speech.overlap,
+checks/Inquiry.lean,Recheck.Inquiry.Speech.after,
+checks/Inquiry.lean,Recheck.Inquiry.Speech.lastWord,
+checks/Inquiry.lean,Recheck.Inquiry.Speech.sameSpeech,
 checks/Instants.lean,Recheck.Instants.eliminate,"Classical.choice, propext, Quot.sound"
 checks/Instants.lean,Recheck.Instants.crossing,"Classical.choice, propext, Quot.sound"
 checks/Instants.lean,Recheck.Instants.inhabitedClass,"Classical.choice, propext, Quot.sound"
@@ -583,6 +591,7 @@ checks/KpV.lean,Recheck.KpV.remainingIsNotAdvancing,
 checks/KpV.lean,Recheck.KpV.incentiveCoverage,"Classical.choice, propext, Quot.sound"
 checks/KpV.lean,Recheck.KpV.completeTable,"Classical.choice, propext, Quot.sound"
 checks/KpV.lean,Recheck.KpV.conflicted,
+checks/KpV.lean,Recheck.KpV.oneSubject,
 checks/KrV.lean,Recheck.KrV.predictionWithoutSeeing,
 checks/KrV.lean,Recheck.KrV.rootOnly,
 checks/KrV.lean,Recheck.KrV.reachesIntuition,
@@ -595,6 +604,10 @@ checks/KrV.lean,Recheck.KrV.replayCounter,propext
 checks/KrV.lean,Recheck.KrV.allMediations,
 checks/KrV.lean,Recheck.KrV.regroup,"propext, Classical.choice, Quot.sound"
 checks/KrV.lean,Recheck.KrV.twoSizes,"propext, Classical.choice, Quot.sound"
+checks/KrV.lean,Recheck.KrV.repeatedMark,
+checks/KrV.lean,Recheck.KrV.distinctDegrees,"propext, Classical.choice, Quot.sound"
+checks/KrV.lean,Recheck.KrV.oneEarlierMatch,
+checks/KrV.lean,Recheck.KrV.emptyPrefix,
 checks/Limits.lean,Recheck.Limits.failure,"propext, Classical.choice, Quot.sound"
 checks/Limits.lean,Recheck.Limits.wide,
 checks/Limits.lean,Recheck.Limits.closedInput,"Classical.choice, propext, Quot.sound"

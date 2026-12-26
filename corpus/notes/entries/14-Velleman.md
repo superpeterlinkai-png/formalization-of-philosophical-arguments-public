@@ -1040,7 +1040,7 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 概念与条件　[`correctedPlans`](../../PhilosophyLean/RelativityBooks.lean#L6659)
 
-在此三场景中，若双方都有意向须能识别行动，公开修正后双方有意向和双方能识别同时成为共同知识，恰当门口与聚会没有同时保留。
+设公开修正保留了街上这一场景。在三个场景中，双方若都有意向，便都能识别该行动。修正后从街上看，「双方都有意向」与「双方都能识别」同时成为共同知识，当且仅当门口与聚会没有同时保留。
 
 ~~~text
 ∀(live : Scene → Prop) . live(street) ⟶ (∀(identifies : Scene → 𝔹 → Prop) . (∀(x : Scene) (i : 𝔹) . intends(x, i) ⟶ intends(x, notᵦ(i)) ⟶ identifies(x, i)) ⟶ (common(afterNews(live), street, λ(x : Scene) . ∀(i : 𝔹) . intends(x, i)) ∧ common(afterNews(live), street, λ(x : Scene) . ∀(i : 𝔹) . identifies(x, i)) ↔ ¬(live(doorway) ∧ live(gathering))))
@@ -2040,13 +2040,13 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 例证　[`simultaneous_not_alternating`](../../PhilosophyLean/RelativityBooks.lean#L2528)
 
-可以有持续投入的时刻，也有后来认出问题的时刻，二者从不重叠。提前认出问题则可与投入同在一刻。
+存在一段有过认真投入的历程，以及两种记录认出问题的方式。一种记录至少有一次认出，却从不与投入同时发生。另一种记录至少有一次认出与投入同时发生。
 
 ~~~text
 ∃(p, first, later : ℕ → Prop) . (∃(t : ℕ) . p(t)) ∧ (∃(t : ℕ) . later(t)) ∧ ¬collision(p, later) ∧ collision(p, first)
 ~~~
 
-**范围**　只验两种态度能否同时出现。维勒曼以此读纳格尔对荒诞的说明。
+**范围**　证明取第 0、1 刻投入。一种记录从第 2 刻起认出，另一种从第 1 刻起认出。命题本身只比较是否重叠，两种记录孰先孰后要另加时间条件。
 
 ## 选择范围与理由的终点
 

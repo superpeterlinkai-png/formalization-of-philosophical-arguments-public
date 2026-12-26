@@ -388,4 +388,66 @@ theorem fullWeightCoin (total failB failC exc : Nat) (pos : 0 < total)
 
 end Questions
 
+
+namespace Speech
+
+open PhilosophyLean.Velleman.Seriousness
+
+/- 第七章 120–122 页。4071 只涉及重叠。即使把两种认出记录的
+首次出现强行倒置，也可能满足该式中全部条件。 -/
+theorem reversed :
+    let p := fun t : Nat => t = 1
+    let first := fun t : Nat => t = 1
+    let later := fun t : Nat => t = 0
+    (∃ t, p t) ∧ (∃ t, later t) ∧ ¬collision p later ∧ collision p first ∧
+      ∀ i j, first i → later j → j < i := by
+  refine ⟨⟨1,rfl⟩, ⟨0,rfl⟩, ?_, ⟨1,rfl,rfl⟩, ?_⟩
+  · rintro ⟨t,e,f⟩
+    exact Nat.one_ne_zero (e.symm.trans f)
+  · intro i j h k
+    change i = 1 at h
+    change j = 0 at k
+    rw [h,k]
+    exact Nat.zero_lt_one
+
+/-- 讲话从零开始，最后一句说在 last，得知的消息持续有效。 -/
+def speaking (last t : Nat) := t ≤ last
+def aware (learn t : Nat) := learn ≤ t
+
+theorem overlap (last learn : Nat) :
+    collision (speaking last) (aware learn) ↔ learn ≤ last := by
+  constructor
+  · rintro ⟨_,e,f⟩
+    exact Nat.le_trans f e
+  · exact fun h => ⟨learn,h,Nat.le_refl _⟩
+
+/-- 在认出以后仍然说话，另须留下一个更晚的发言时刻。 -/
+def continues (last learn : Nat) := ∃ t, speaking last t ∧ learn < t
+
+theorem after (last learn : Nat) :
+    continues last learn ↔ learn < last := by
+  constructor
+  · rintro ⟨_,e,h⟩
+    exact Nat.lt_of_lt_of_le h e
+  · exact fun h => ⟨last,Nat.le_refl _,h⟩
+
+theorem lastWord (t : Nat) :
+    collision (speaking t) (aware t) ∧ ¬continues t t :=
+  ⟨(overlap t t).mpr (Nat.le_refl t), fun h => Nat.lt_irrefl t ((after t t).mp h)⟩
+
+/-- 记录到提案已通过并且一直发言，只在补上何时得知后才能作此区分。 -/
+theorem sameSpeech (passed : Nat) :
+    let last := passed + 2
+    continues last passed ∧
+    (∃ a b, passed ≤ a ∧ passed ≤ b ∧
+      continues last a ∧ ¬continues last b ∧ ¬collision (speaking last) (aware b)) := by
+  have c : continues (passed + 2) passed :=
+    (after _ _).mpr (Nat.lt_succ_of_le (Nat.le_succ passed))
+  have h : passed + 2 < passed + 3 := Nat.lt_succ_self _
+  refine ⟨c, passed, passed+3, Nat.le_refl _, Nat.le_of_lt (Nat.lt_trans ((after _ _).mp c) h),
+    c, fun k => Nat.lt_asymm h ((after _ _).mp k), ?_⟩
+  exact fun k => Nat.not_le_of_gt h ((overlap _ _).mp k)
+
+end Speech
+
 end Recheck.Inquiry

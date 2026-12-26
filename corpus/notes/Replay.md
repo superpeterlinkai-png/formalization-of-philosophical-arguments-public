@@ -1,4 +1,4 @@
-# 一步可以传多远
+# 《概念文字》从条件推演到系列的比较
 
 [弗雷格的著作脉络](../systems/Frege.md) · [逐式对照 1–133](Replay-lines.md) · [1879 年本](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=36) · [Lean 重演](Replay.lean) · [校读用的几个小模型](checks/Frege.lean#L315)
 
@@ -39,7 +39,7 @@
 4. [第 74 页首行，106 的换字实例](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=85)。上支终项 v，下支终项 y。左栏指定把原 z 换作 v。107 所需的也是从 S(z,v) 到 W(z,v)。若真读为 S(z,y) 即可得到 W(z,v)，只要在一个点上画一圈、另留一个孤点就有[反例](checks/Frege.lean#L351)。
 5. [第 81 页，125](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=92)。大式中段单值记号里的 f(δ,　) 在逗号后留白。同页左栏 e、上方 124 和下方 126 均有 ε。转写据此作 U(f)。
 
-## Lean 具体查了什么
+## 在 Lean 中保留原式的构造
 
 [原声明](../PhilosophyLean/FregeRussellBooks.lean#L6579)把可判断内容解释成 Lean 的命题，D p 记录有推演通到 p。[sound](../PhilosophyLean/FregeRussellBooks.lean#L6599) 由各条规则逐步证明 p。但若允许解释者从演算外面调用命题外延性，给任何已经证明的 p 都能贴上 D，见 [extensionalShortcut](checks/Frege.lean#L315)。甚至能从 54 改写到 [27 与 42 两个内容的等式](Replay.lean#L306)。只看末项类型，无法得知推演曾经经过哪些判断。
 
@@ -56,7 +56,7 @@ python3 -B tools/replay.py
 
 程序另把手读的横排转写构成树，逐式与新推演的实际类型比对。先保留四处新记号查位置，再把定义展开查整棵树。特改的 15 例里有把 59 从否定全称句改成全称地否定、把 115 的两重全称调序、把 69 的定义左右互换。保留记号时 15 项都有树的差异。最后一例全展开后两边本来就一样。这给出「写法不同」和「真值不同」须分开的一个理由。式子的纸面辨识、正文解释和这五处校读由读者查原页。没有训练识别扫描图，没有对全部字形、旁批代入表或一切可能的代入给出完备性证明。两套推演共享 Lean 变量绑定，第二套据第一套移写，横排转写时也参看了旧项。这里不能据通过数给中文解读打出一个忠实百分比。
 
-## 怎样算省写
+## 省写的展开和步数
 
 1884 年[第 104 页脚注](https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=127)说，后来实际运用时可以多准几种推理方式。这里考察把第 133 式的运用写成一步可省去多少。先得说清先前的步骤能否直接回引。
 

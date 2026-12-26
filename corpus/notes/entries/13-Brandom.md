@@ -284,7 +284,7 @@
 
 反例　[`upstreamGap`](../../PhilosophyLean/Brandom.lean#L246)
 
-两个词都有应用入口，也都可以追问，单凭这些资料仍不能统一还原允许的推论。
+两个词各有应用入口，也都可以追问。即使限定推论关系至少有一步且没有从一个词回到自身的单步，仍不存在一种办法能只凭入口和追问资料还原每一种这样的推论关系。
 
 ~~~text
 ¬(∃(decode : (𝔹 → 𝔹 → Prop) → (𝔹 → Prop) → 𝔹 → 𝔹 → Prop) . ∀(input : 𝔹 → 𝔹 → Prop) (due : 𝔹 → Prop) (step : 𝔹 → 𝔹 → Prop) . (∀(a : 𝔹) . ∃(x : 𝔹) . input(x, a)) ⟶ (∀(a : 𝔹) . due(a)) ⟶ (∀(a, b : 𝔹) . step(a, b) ⟶ a ≠ b) ⟶ (∃(a, b : 𝔹) . step(a, b)) ⟶ (∀(a, b : 𝔹) . decode(input, due, a, b) ↔ step(a, b)))
@@ -720,7 +720,7 @@
 
 推论　[`brokenCoverage`](../../PhilosophyLean/Brandom.lean#L839)
 
-给定一个有指称的日常词，若它同每个科学候选所指都能由一项对象性质分开，就不能逐一配出同指词。
+给定一个日常词。若对每个科学候选词，都有一项性质为这个日常词的所指具有、其候选词的所指不具有，就无法给所有日常词配出同指的科学词。
 
 ~~~text
 ∀(O, K, M, S : 𝒰) (ordinary : M → O) (science : S → O) (feature : K → O → Prop) (m : M) . (∀(s : S) . ∃(k : K) . feature(k, ordinary(m)) ∧ ¬feature(k, science(s))) ⟶ ¬imageCoverage(ordinary, science)
@@ -1108,13 +1108,13 @@
 
 推论　[`appearanceDependence`](../../PhilosophyLean/Brandom.lean#L1212)
 
-若每种应答都能在别处不受暂缓地作出，且有显色用法，就有某项内容既能说看似如此，也能直接说是如此，动作不会全是前一种。
+若每次应答都有一次同内容且未暂缓判断的应答，又有一次「看似如此」的用法，就有同一内容既能说「看似如此」，又能直陈「确是如此」。可作出的言语动作不会全属前一种。
 
 ~~~text
 ∀(W, C : 𝒰) (answer : W → C → Prop) (withhold : W → Prop) . (∀(w : W) (c : C) . answer(w, c) ⟶ (∃(v : W) . answer(v, c) ∧ ¬withhold(v))) ⟶ (∃(c : C) . shopMoves(answer, withhold, seems(c))) ⟶ (∃(c : C) . shopMoves(answer, withhold, seems(c)) ∧ shopMoves(answer, withhold, actual(c))) ∧ ¬(∀(m : Idiom(C)) . shopMoves(answer, withhold, m) ⟶ (∃(c : C) . m = seems(c)))
 ~~~
 
-**范围**　同一应答另有直陈机会取自领带店式的训练，两个场合可以不同。
+**范围**　未暂缓时，原应答自身即可作证。领带店例里，改用「看着绿」的那次应答暂缓了断定，同一内容的直陈便需另一个场合。
 
 ### 3827
 
@@ -1228,13 +1228,13 @@
 
 反例　[`someDiscrimination`](../../PhilosophyLean/Brandom.lean#L1355)
 
-即使能在两项上分出保持与失效，也没有办法总从这两项的回答算出第三项是否获肯定。
+在对三项的回答中至少有一项肯定、一项否定，允许有空白。不存在一种读法，总能只凭指定的前两项回答判定第三项是否获肯定。
 
 ~~~text
 ¬(∃(read : List(Option(𝔹)) → Prop) . ∀(j : Option(𝔹) → Option(𝔹)) . distinguishes(j) ⟶ (read(map(j, some(true) ∷ some(false) ∷ [])) ↔ j(none) = some(true)))
 ~~~
 
-**范围**　两位判断者在前两项完全一致，第三项可分别认可与拒绝。
+**范围**　反例取两位判断者在头两项一同肯定第一项、否定第二项，在第三项分别认可与拒绝。条件本身允许第三项提供那一次肯定或否定。
 
 ### 3834
 
@@ -2252,7 +2252,7 @@
 
 推论　[`clash`](../../PhilosophyLean/Brandom.lean#L2245)
 
-设同指保证普通描述一致，且每次倾向适用都有足以保证它的当地描述。若某日常词与每个科学候选都在一项倾向上有别，就不存在全覆盖的同指对应。
+设同指保证普通描述一致，且每次倾向适用都有足以保证该倾向的普通描述。给定一个日常词，若对每个科学候选词，都有一项倾向适用于这个日常词却不适用于该候选词，就不存在覆盖所有日常词的同指对应。
 
 ~~~text
 ∀(X, C, D, M, S, O : 𝒰) (ordinary : M → X) (science : S → X) (ref : X → O) (o : C → X → Prop) (s : D → X → Prop) . (∀(a, b : X) . ref(a) = ref(b) ⟶ agrees(o, a, b)) ⟶ (∀(d : D) (x : X) . s(d, x) ⟶ (∃(c : C) . o(c, x) ∧ (∀(y : X) . o(c, y) ⟶ s(d, y)))) ⟶ (∀(m : M) . (∀(t : S) . ∃(d : D) . s(d, ordinary(m)) ∧ ¬s(d, science(t))) ⟶ ¬imageCoverage(λ(u : M) . ref(ordinary(u)), λ(t : S) . ref(science(t))))
@@ -2428,7 +2428,7 @@
 
 推论　[`twoTriangularities`](../../PhilosophyLean/Brandom.lean#L2476)
 
-原样本若为形容词，第一层是形容词而非分配式单称词，第二层是分配式单称词而非形容词。
+设同职项的文法类别相同，原样本为形容词。第一层是形容词而非分配式单称词，第二层是分配式单称词而非形容词。
 
 ~~~text
 ∀(T, R : 𝒰) (role : T → R) (c : T → Category) . (∀(t, u : T) . role(t) = role(u) ⟶ c(t) = c(u)) ⟶ (∀(s : T) . c(s) = adjective ⟶ asCategory(role, c, inl(s), adjective) ∧ ¬asCategory(role, c, inl(s), dst) ∧ asCategory(role, c, inr(s), dst) ∧ ¬asCategory(role, c, inr(s), adjective))
@@ -2632,7 +2632,7 @@
 
 推论　[`virtualLanguages`](../../PhilosophyLean/Brandom.lean#L2344)
 
-实际使用须有使用者。若样本合格且同职保持分类，无人历史中实际分配判断失败，所有无人历史中虚拟分类都成立当且仅当各自都通向含同职使用者的历史。
+假定有项在某段历史中实际使用，该历史就有使用者。设样本 s 属于所论类别，同职项的归类一致。在每段从无使用者的历史中，实际域上的分配判断都失败。虚拟域上的判断在所有这类历史中都成立，当且仅当从每段这样的历史都能到达一段有使用者且实际用到与 s 同职的表达式的历史。
 
 ~~~text
 ∀(T, R, I, W : 𝒰) (users : W → I → Prop) (actual : W → T → Prop) . (∀(w : W) (t : T) . actual(w, t) ⟶ (∃(i : I) . users(w, i))) ⟶ (∀(access : W → W → Prop) (role : T → R) (s : T) (category : T → Prop) . category(s) ⟶ respects(role, category) ⟶ (∀(w : W) . neverUsers(users, w) ⟶ ¬distributed(actual(w), role, s, category)) ∧ ((∀(w : W) . neverUsers(users, w) ⟶ distributed(virtualAt(access, actual, w), role, s, category)) ↔ (∀(w : W) . neverUsers(users, w) ⟶ (∃(v : W) . access(w, v) ∧ (∃(i : I) . users(v, i)) ∧ (∃(t : T) . actual(v, t) ∧ role(t) = role(s))))))

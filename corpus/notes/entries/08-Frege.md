@@ -136,7 +136,7 @@
 
 推论　[`additionAdmission`](../../PhilosophyLean/FregeRussellBooks.lean#L1699)
 
-再要求加首项得到后继，就有唯一的下标运算同时满足两条要求。
+把自然数当作从零开始的下标。恰有一个二元运算 f 同时满足两点。右下标为零时，f(a, 0) 是 a 加一。右下标每增加一，运算结果也增加一。
 
 ~~~text
 ∃(f : ℕ → ℕ → ℕ) . (rightStep(f) ∧ (∀(a : ℕ) . f(a, 0) = a + 1)) ∧ (∀(g : ℕ → ℕ → ℕ) . rightStep(g) ⟶ (∀(a : ℕ) . g(a, 0) = a + 1) ⟶ g = f)
@@ -1224,13 +1224,13 @@ Gold 转成字符表长度为四，所含字符的数不同于只收大写 G 的
 
 反例　[`noDirection`](../../PhilosophyLean/FregeRussellBooks.lean#L3891)
 
-自然数上有自反且对称的关系，对任给的值域都不能写成取值相等。
+任给值域 B，自然数上都能取一种自反而对称的关系，使任一取值于 B 的函数都不能以函数值相等表示这项关系。
 
 ~~~text
 ∀(B : 𝒰[v]) . ∃(R : ℕ → ℕ → Prop) . (∀(x : ℕ) . R(x, x)) ∧ (∀(x, y : ℕ) . R(x, y) ⟶ R(y, x)) ∧ (∀(d : ℕ → B) . ¬presents(R, d))
 ~~~
 
-**范围**　相差至多一的关系中，零和二都邻一而彼此不邻。没有拿它当几何平行。
+**范围**　证明对每个值域都选相差至多一的关系。零和二都邻一，彼此却不邻。这是对抽象所需条件的检验。
 
 ## 关于方向的判断中替换代表线
 
@@ -1860,7 +1860,7 @@ y 从 x 可达时，凡在 x 成立且沿关系遗传的性质也在 y 成立。
 
 例证　[`tooFar`](../../PhilosophyLean/FregeRussellBooks.lean#L4196)
 
-给任何步数上限，按自然数后继都能找到跟随零的一个数，在限内任何长度都到不了。
+给定任意自然数上限 n，按自然数后继关系，n 加一跟随零。从零出发走任何不超过 n 的步数都到不了 n 加一。
 
 ~~~text
 ∀(limit : ℕ) . [R : ℕ → ℕ → Prop ≔ λ(x, y : ℕ) . x + 1 = y] Follows(R, 0, limit + 1) ∧ (∀(k : ℕ) . k ≤ limit ⟶ ¬travel(R, 0, k, limit + 1))
@@ -2164,7 +2164,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 例证　[`moreRecognized`](../../PhilosophyLean/FregeRussellBooks.lean#L9503)
 
-只准由相邻名称起步，两条已认出的同一每轮接一次。无论做到哪轮，总有一个远端同一恰在下一轮可认出，且把它加到原条件上不改变满足者。
+从相邻名称的同一出发，每轮可把两条已认出的同一接起来。任给轮数 k，都有一个编号 j，零号与 j 号的同一在第 k 轮尚未认出，第 k 加一轮已经认出。对每种解释，从原条件推出这条同一的条件句在演算 D 中可证。把这条同一加入原条件也不改变满足者。
 
 ~~~text
 ∀(A : 𝒰) (k : ℕ) . ∃(j : ℕ) . ¬seen(k, 0, j) ∧ seen(k + 1, 0, j) ∧ (∀(d : ℕ → A) . D(given(d) ⟶ d(0) = d(j)) ∧ (given(d) ↔ given(d) ∧ d(0) = d(j)))
@@ -2208,13 +2208,13 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 反例　[`branching`](../../PhilosophyLean/FregeRussellBooks.lean#L2275)
 
-有一个从零直达一和二的关系。一和二都跟随零，却既不相等也不互相跟随。
+可在自然数上给出一种关系，使一和二都跟随零，却既不相等，也不互相跟随。
 
 ~~~text
 ∃(R : ℕ → ℕ → Prop) . Follows(R, 0, 1) ∧ Follows(R, 0, 2) ∧ ¬(Follows(R, 2, 1) ∨ 2 = 1 ∨ Follows(R, 1, 2))
 ~~~
 
-**范围**　两个分枝都终止。这检验从题面删去单值性后的一般命题，某些允许分枝的特别关系仍可能满足比较结论。
+**范围**　证明取从零各走一步就到一和二的两个分枝，继而停住。结论只写跟随。删去单值性以后，仍有些允许分枝的关系满足可比的结论。
 
 ## 从起点传递的性质与第 83 式
 
@@ -2294,7 +2294,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`reading1884`](../../PhilosophyLean/FregeRussellBooks.lean#L5516)
 
-将简证结论按第 103 页展开，y 在 m 之前、与 m 同一、或在 m 之后，至少有一项成立。
+若关系 R 单值，且 m、y 都沿 R 跟随同一项 x，则在以下三项中至少有一项成立。m 跟随 y，y 与 m 同一，或 y 跟随 m。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) (x, y, m : A) . Unique(R) ⟶ Follows(R, x, m) ⟶ Follows(R, x, y) ⟶ Follows(R, y, m) ∨ y = m ∨ Follows(R, m, y)
@@ -2326,7 +2326,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n5`](../../PhilosophyLean/FregeRussellBooks.lean#L6624) · [初版式 5](../Replay-lines.md#n5)
 
-有一条推演，由 a 足保 b、c 足保 a，得到 c 足保 b。
+演算 D 可证「若 a 足以推出 b，c 足以推出 a，则 c 足以推出 b」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b) ⟶ (c ⟶ a) ⟶ c ⟶ b)
@@ -2338,7 +2338,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n20`](../../PhilosophyLean/FregeRussellBooks.lean#L6639) · [初版式 20](../Replay-lines.md#n20)
 
-可证由 a、b、c 推 d 且由 d 推 e 时，三条件依原次序也可推出 e。
+演算 D 可证「若由 a、b、c 可得 d，由 d 可得 e，则按原次序给出 a、b、c 可得 e」。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ (d ⟶ e) ⟶ a ⟶ b ⟶ c ⟶ e)
@@ -2350,7 +2350,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n51`](../../PhilosophyLean/FregeRussellBooks.lean#L6673) · [初版式 51](../Replay-lines.md#n51)
 
-有 a、b 同得 c 的规则，有 d 得 c 的规则，给出 a，再给非 b 则 d，便可证 c。
+演算 D 可证「若由 a、b 可得 c，且由 d 可得 c，那么给出 a 后，若非 b 足以得 d，就有 c」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ (d ⟶ c) ⟶ a ⟶ (¬b ⟶ d) ⟶ c)
@@ -2368,7 +2368,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n68`](../../PhilosophyLean/FregeRussellBooks.lean#L6701) · [初版式 68](../Replay-lines.md#n68)
 
-全称 P 的内容若与 b 同一，且给出 b，就可推出指定 x 有 P。
+演算 D 可证「若『所有 t 都有 P』与 b 内容同一，且给出 b，就有 P(x)」。
 
 ~~~text
 ∀(b : Prop) (A : 𝒰) (P : A → Prop) (x : A) . D((∀(t : A) . P(t)) = b ⟶ b ⟶ P(x))
@@ -2380,7 +2380,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n83`](../../PhilosophyLean/FregeRussellBooks.lean#L6732) · [初版式 83](../Replay-lines.md#n83)
 
-可以推出，若非 P 则 Q 这个整体沿 R 遗传，且 P(x)、y 跟随 x、非 P(y)，就有 Q(y)。
+演算 D 可证「若『非 P 则 Q』这个整体沿 R 遗传，且有 P(x)、y 跟随 x、非 P(y)，则有 Q(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P, Q : A → Prop) (R : A → A → Prop) . D(H(R, λ(t : A) . ¬P(t) ⟶ Q(t)) ⟶ P(x) ⟶ S(R, x, y) ⟶ ¬P(y) ⟶ Q(y))
@@ -2392,7 +2392,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n96`](../../PhilosophyLean/FregeRussellBooks.lean#L6755) · [初版式 96](../Replay-lines.md#n96)
 
-按式次可证，y 跟随 x，z 是 y 的一个直接结果，则 z 跟随 x。
+演算 D 可证「若 y 跟随 x，z 又是 y 的一个直接结果，则 z 跟随 x」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D(S(R, x, y) ⟶ R(y, z) ⟶ S(R, x, z))
@@ -2412,7 +2412,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n109`](../../PhilosophyLean/FregeRussellBooks.lean#L6775) · [初版式 109](../Replay-lines.md#n109)
 
-有推演证明「属于始于 x 的系列」沿 R 遗传。
+演算 D 可证「『属于始于 x 的系列』这一性质沿 R 遗传」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (R : A → A → Prop) . D(H(R, W(R, x)))
@@ -2424,7 +2424,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n124`](../../PhilosophyLean/FregeRussellBooks.lean#L6804) · [初版式 124](../Replay-lines.md#n124)
 
-按原式先取单值，从 y 到 x 有一步，m 跟随 y，即得 m 在始于 x 的系列中。
+演算 D 可证「若 R 单值，且从 y 经 R 一步到 x，m 又跟随 y，则 m 属于始于 x 的系列」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ S(R, y, m) ⟶ W(R, x, m))
@@ -2436,7 +2436,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n129`](../../PhilosophyLean/FregeRussellBooks.lean#L6811) · [初版式 129](../Replay-lines.md#n129)
 
-单值时，若 y 与 m 可比较，x 又是 y 的一步结果，则 x 与 m 可比较。
+在指定的演算 D 中可推出这条条件句。若 R 单值，y 与 m 可比较，且从 y 经 R 一步到 x，那么 x 与 m 可比较。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ C(R, m, y) ⟶ R(y, x) ⟶ C(R, m, x))
@@ -2456,7 +2456,7 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 推论　[`n133`](../../PhilosophyLean/FregeRussellBooks.lean#L6817) · [初版式 133](../Replay-lines.md#n133)
 
-有推演，若 R 单值，m 后于 x，y 也后于 x，则若 m 不后于 y，y 就属于始于 m 的系列。
+演算 D 可证「若 R 单值，m 跟随 x，y 也跟随 x，则只要 m 不跟随 y，y 就属于始于 m 的系列」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ S(R, x, m) ⟶ S(R, x, y) ⟶ C(R, m, y))
@@ -2524,13 +2524,13 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 反例　[`missingComparison`](../../PhilosophyLean/FregeRussellBooks.lean#L5583)
 
-三点中只让茎点自环。许可的性质若含茎点就须含所有点。这样每个含首项的系列都获准，两个孤点却同被算作在后而互不可比。
+三点中只让茎点自环，关系单值。含茎点的性质须含全体才获许可。每个含首项的系列都获准。两个孤点都跟随茎点，彼此却不可比。「可与左孤点比较」这一性质本身也未获许可。
 
 ~~~text
 Unique(loopOnly) ∧ (∀(z : Point) . tests(Start(tests, loopOnly, z))) ∧ After(tests, loopOnly, stem, left) ∧ After(tests, loopOnly, stem, right) ∧ ¬Compare(tests, loopOnly, left, right) ∧ ¬tests(Compare(tests, loopOnly, left))
 ~~~
 
-**范围**　指定的比较性质未获准。一步关系依旧单值，异常出在受限的跟随概念。
+**范围**　茎点可与左孤点比较，右孤点却不能。许可范围恰好漏掉了作比较所需的一项性质。
 
 ## 省去中间行和省去条件
 
@@ -2632,7 +2632,7 @@ S(fork, 0, 1) ∧ S(fork, 0, 2) ∧ ¬C(fork, 1, 2) ∧ ¬Brief(S(fork, 0, 1) �
 
 推论　[`conflictingExtension`](../../PhilosophyLean/FregeRussellBooks.lean#L4345)
 
-只要仍有一加一为二，二加一异于一，又保留结合律，任意域中这两个要求都不能同在一项上成立。
+在任意论域中，若一加一为二、二加一不同于一且加法结合，就没有同一项能在加一时得二、加二时得一。
 
 ~~~text
 ∀(A : 𝒰[u]) (add : A → A → A) (u, d : A) . add(u, u) = d ⟶ add(d, u) ≠ u ⟶ (∀(x, y, z : A) . add(add(x, y), z) = add(x, add(y, z))) ⟶ ¬(∃(x : A) . add(x, u) = d ∧ add(x, d) = u)
@@ -3000,13 +3000,13 @@ presents(ratioEq, extent(ratioEq))
 
 推论　[`reciprocal`](../../PhilosophyLean/FregeRussellBooks.lean#L10357)
 
-每个非零的有界段 X 都能给出一个段，使二者之积为一。
+每给定一个有界段 X 及其非零的证明，取按 inverse 定义构成的逆段。用 X 乘这个逆段，所得恰为一。
 
 ~~~text
 ∀(X : M) . ∀(nz : Prf(X ≠ 0)) . X · inverse(X, nz) = 1
 ~~~
 
-**范围**　逆段的点 p 要有某个 X 外的正有理点 a 满足 pa 小于一。构造带有 X 非零的凭证。
+**范围**　正有理点 p 属于所得逆段，恰在 X 外有一个正有理点 a 使 pa 小于一时。这里验证的正是这项构造。
 
 ### 1978
 
@@ -3160,7 +3160,7 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 推论　[`inEverySentence`](../../PhilosophyLean/FregeRussellBooks.lean#L10715)
 
-新旧两名比较相同，等价于在给定句法里把留空处全填上一个或全填另一个，每个句子的真假都不变。
+从旧名和新名合成的范围内任取两个名字。按给定规则比较为同一，恰好当在所列句法中用前一名字填满空位和用后一名字填满空位，每个句子的真值都保持不变。
 
 ~~~text
 ∀(B, O : 𝒰) (old : O → Old(B)) (x, y : O ⊎ Name) . mixed(old, x, y) ↔ (∀(p : Sentence(Option(O ⊎ Name), O)) . truth(λ(z : Option(O ⊎ Name)) . combine(old, getD(z, x)), oldValue ∘ old, p) ↔ truth(λ(z : Option(O ⊎ Name)) . combine(old, getD(z, y)), oldValue ∘ old, p))
@@ -3852,7 +3852,7 @@ Follows 要求至少有一步，Reach 容许原地。下面各项按性质沿关
 
 辅助引理　[`listed`](../../PhilosophyLean/FregeRussellBooks.lean#L1291)
 
-从零起找第一项，随后逐次以刚找到的数加一为门槛。每一项都满足 F。
+若 F 在自然数中无上界，从零号起取满足 F 的第一项，此后每次从刚取得的数加一开始找。无论到第几项，取到的数都满足 F。
 
 ~~~text
 ∀(F : ℕ → Prop) . ∀(h : Prf(Unbounded(F))) . ∀(n : ℕ) . F(listMembers(h, n))
@@ -4020,7 +4020,7 @@ zero(sameDomain) = 1 ∧ zero(relabel(sameDomain, 1, 2)) ≠ 1
 
 推论　[`freshStep`](../../PhilosophyLean/FregeRussellBooks.lean#L2877)
 
-若 a 在表中从未出现，将它添在表头，新出现过的对象之数便紧随原数。
+若 a 在原表中从未出现，将它添在表头，新表中出现过的对象之数便紧随原表中出现过的对象之数。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (C : Counting(A, B)) (a : A) (xs : List(A)) . ¬entries(xs, a) ⟶ Next(C, count(C, entries(xs)), count(C, entries(a ∷ xs)))
@@ -4668,7 +4668,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n1`](../../PhilosophyLean/FregeRussellBooks.lean#L6620) · [初版式 1](../Replay-lines.md#n1)
 
-将以下一式列为起点，给出 a 后，不论再给什么 b，仍得 a。
+演算 D 可证「给出 a 后，不论再给什么 b，仍得 a」。
 
 ~~~text
 ∀(a, b : Prop) . D(a ⟶ b ⟶ a)
@@ -4680,7 +4680,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n2`](../../PhilosophyLean/FregeRussellBooks.lean#L6621) · [初版式 2](../Replay-lines.md#n2)
 
-另一条起始规则说，若由 a 再给 b 能得 c，又由 a 能得 b，则给一次 a 就能得 c。
+演算 D 可证「若由 a 再给 b 能得 c，又由 a 能得 b，则给一次 a 就能得 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ c) ⟶ (a ⟶ b) ⟶ a ⟶ c)
@@ -4692,7 +4692,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n3`](../../PhilosophyLean/FregeRussellBooks.lean#L6622) · [初版式 3](../Replay-lines.md#n3)
 
-给定 b 足以得 c，再给由 a、b 得 c 的规则及 a 足以得 b 的规则，便有 a 足以得 c。
+演算 D 可证「给定 b 足以得 c，再给由 a、b 得 c 的规则及 a 足以得 b 的规则，便有 a 足以得 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((b ⟶ c) ⟶ (a ⟶ b ⟶ c) ⟶ (a ⟶ b) ⟶ a ⟶ c)
@@ -4704,7 +4704,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n4`](../../PhilosophyLean/FregeRussellBooks.lean#L6623) · [初版式 4](../Replay-lines.md#n4)
 
-若从「b 则 c」可以得到「a、b 则 c」，那么有「b 则 c」与「a 则 b」就有「a 则 c」。
+演算 D 可证「若从『b 则 c』可以得到『a、b 则 c』，那么有『b 则 c』与『a 则 b』就有『a 则 c』」。
 
 ~~~text
 ∀(a, b, c : Prop) . D(((b ⟶ c) ⟶ a ⟶ b ⟶ c) ⟶ (b ⟶ c) ⟶ (a ⟶ b) ⟶ a ⟶ c)
@@ -4724,7 +4724,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n6`](../../PhilosophyLean/FregeRussellBooks.lean#L6625) · [初版式 6](../Replay-lines.md#n6)
 
-若 a、b 可得 c，先给 a，再由 d 足以得 b 和 d，得到 c。
+演算 D 可证「若 a、b 可得 c，先给 a，再由 d 足以得 b 和 d，得到 c」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ a ⟶ (d ⟶ b) ⟶ d ⟶ c)
@@ -4736,7 +4736,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n7`](../../PhilosophyLean/FregeRussellBooks.lean#L6626) · [初版式 7](../Replay-lines.md#n7)
 
-若 a 可得 b，且 c、d 可得 a，则 c、d 可得 b。
+演算 D 可证「若 a 可得 b，且 c、d 可得 a，则 c、d 可得 b」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b) ⟶ (c ⟶ d ⟶ a) ⟶ c ⟶ d ⟶ b)
@@ -4748,7 +4748,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n8`](../../PhilosophyLean/FregeRussellBooks.lean#L6627) · [初版式 8](../Replay-lines.md#n8)
 
-许可将「a、b 则 c」换成「b、a 则 c」。
+演算 D 可证「若依次给出 a、b 可得 c，则依次给出 b、a 也可得 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ c) ⟶ b ⟶ a ⟶ c)
@@ -4760,7 +4760,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n9`](../../PhilosophyLean/FregeRussellBooks.lean#L6628) · [初版式 9](../Replay-lines.md#n9)
 
-先由 a 能得 b，再由 b 能得 c，便有 a 能得 c。
+演算 D 可证「先由 a 能得 b，再由 b 能得 c，便有 a 能得 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b) ⟶ (b ⟶ c) ⟶ a ⟶ c)
@@ -4772,7 +4772,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n10`](../../PhilosophyLean/FregeRussellBooks.lean#L6629) · [初版式 10](../Replay-lines.md#n10)
 
-若凭「a、b 则 c」能得 d，那么凭「b、a 则 c」也能得 d。
+演算 D 可证「若凭『a、b 则 c』能得 d，那么凭『b、a 则 c』也能得 d」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D(((a ⟶ b ⟶ c) ⟶ d) ⟶ (b ⟶ a ⟶ c) ⟶ d)
@@ -4784,7 +4784,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n11`](../../PhilosophyLean/FregeRussellBooks.lean#L6630) · [初版式 11](../Replay-lines.md#n11)
 
-若「a 则 b」是得到 c 的充分条件，则只给 b 就足以得到 c。
+演算 D 可证「若『a 则 b』是得到 c 的充分条件，则只给 b 就足以得到 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D(((a ⟶ b) ⟶ c) ⟶ b ⟶ c)
@@ -4804,7 +4804,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n12`](../../PhilosophyLean/FregeRussellBooks.lean#L6631) · [初版式 12](../Replay-lines.md#n12)
 
-可把依次从 a、b、c 得 d 的条件句，改成依次从 a、c、b 得 d。
+演算 D 可证「可把依次从 a、b、c 得 d 的条件句，改成依次从 a、c、b 得 d」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ a ⟶ c ⟶ b ⟶ d)
@@ -4816,7 +4816,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n13`](../../PhilosophyLean/FregeRussellBooks.lean#L6632) · [初版式 13](../Replay-lines.md#n13)
 
-由 a、b、c 得 d 的次序可改成 c、a、b。
+演算 D 可证「由 a、b、c 得 d 的次序可改成 c、a、b」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ c ⟶ a ⟶ b ⟶ d)
@@ -4828,7 +4828,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n14`](../../PhilosophyLean/FregeRussellBooks.lean#L6633) · [初版式 14](../Replay-lines.md#n14)
 
-从 a、b、c、d 得 e 的次序可改成 a、d、b、c。
+演算 D 可证「从 a、b、c、d 得 e 的次序可改成 a、d、b、c」。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d ⟶ e) ⟶ a ⟶ d ⟶ b ⟶ c ⟶ e)
@@ -4840,7 +4840,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n15`](../../PhilosophyLean/FregeRussellBooks.lean#L6634) · [初版式 15](../Replay-lines.md#n15)
 
-从 a、b、c、d 得 e 的次序可改成 d、a、b、c。
+演算 D 可证「从 a、b、c、d 得 e 的次序可改成 d、a、b、c」。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d ⟶ e) ⟶ d ⟶ a ⟶ b ⟶ c ⟶ e)
@@ -4852,7 +4852,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n16`](../../PhilosophyLean/FregeRussellBooks.lean#L6635) · [初版式 16](../Replay-lines.md#n16)
 
-从 a、b、c、d 得 e 的次序可改成 a、b、d、c。
+演算 D 可证「从 a、b、c、d 得 e 的次序可改成 a、b、d、c」。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d ⟶ e) ⟶ a ⟶ b ⟶ d ⟶ c ⟶ e)
@@ -4864,7 +4864,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n17`](../../PhilosophyLean/FregeRussellBooks.lean#L6636) · [初版式 17](../Replay-lines.md#n17)
 
-从 a、b、c 得 d 的次序可改成 b、c、a。
+演算 D 可证「从 a、b、c 得 d 的次序可改成 b、c、a」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ b ⟶ c ⟶ a ⟶ d)
@@ -4882,7 +4882,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n18`](../../PhilosophyLean/FregeRussellBooks.lean#L6637) · [初版式 18](../Replay-lines.md#n18)
 
-若 a、b 可得 c，又由 d 可得 a，按 b、d 次序即可得到 c。
+演算 D 可证「若 a、b 可得 c，又由 d 可得 a，按 b、d 次序即可得到 c」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ (d ⟶ a) ⟶ b ⟶ d ⟶ c)
@@ -4894,7 +4894,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n19`](../../PhilosophyLean/FregeRussellBooks.lean#L6638) · [初版式 19](../Replay-lines.md#n19)
 
-若 a、b 可得 c，且 c 可得 d，则 a、b 可得 d。
+演算 D 可证「若 a、b 可得 c，且 c 可得 d，则 a、b 可得 d」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ (c ⟶ d) ⟶ a ⟶ b ⟶ d)
@@ -4906,7 +4906,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n21`](../../PhilosophyLean/FregeRussellBooks.lean#L6640) · [初版式 21](../Replay-lines.md#n21)
 
-若有「a 则 b」便可得 c，则依次有「a 则 d」「d 则 b」即可得 c。
+演算 D 可证「若有『a 则 b』便可得 c，则依次有『a 则 d』『d 则 b』即可得 c」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D(((a ⟶ b) ⟶ c) ⟶ (a ⟶ d) ⟶ (d ⟶ b) ⟶ c)
@@ -4918,7 +4918,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n22`](../../PhilosophyLean/FregeRussellBooks.lean#L6641) · [初版式 22](../Replay-lines.md#n22)
 
-由 a、b、c、d、e 得 f 时，后三个位置可以改排成 c、e、d，前两项保留。
+演算 D 可证「由 a、b、c、d、e 得 f 时，后三个位置可以改排成 c、e、d，前两项保留」。
 
 ~~~text
 ∀(a, b, c, d, e, f : Prop) . D((a ⟶ b ⟶ c ⟶ d ⟶ e ⟶ f) ⟶ a ⟶ b ⟶ c ⟶ e ⟶ d ⟶ f)
@@ -4930,7 +4930,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n23`](../../PhilosophyLean/FregeRussellBooks.lean#L6642) · [初版式 23](../Replay-lines.md#n23)
 
-若 a、b、c 可得 d，且 e 可得 a，那么 b、c、e 可得 d。
+演算 D 可证「若 a、b、c 可得 d，且 e 可得 a，那么 b、c、e 可得 d」。
 
 ~~~text
 ∀(a, b, c, d, e : Prop) . D((a ⟶ b ⟶ c ⟶ d) ⟶ (e ⟶ a) ⟶ b ⟶ c ⟶ e ⟶ d)
@@ -4948,7 +4948,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n24`](../../PhilosophyLean/FregeRussellBooks.lean#L6643) · [初版式 24](../Replay-lines.md#n24)
 
-若由 a 得 b，可在 a 之后再给 c 而仍得 b。
+演算 D 可证「若由 a 得 b，可在 a 之后再给 c 而仍得 b」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b) ⟶ a ⟶ c ⟶ b)
@@ -4960,7 +4960,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n25`](../../PhilosophyLean/FregeRussellBooks.lean#L6644) · [初版式 25](../Replay-lines.md#n25)
 
-若由 a、b 得 c，可再给 d 而仍得 c。
+演算 D 可证「若由 a、b 得 c，可再给 d 而仍得 c」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ b ⟶ c) ⟶ a ⟶ b ⟶ d ⟶ c)
@@ -4972,7 +4972,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n26`](../../PhilosophyLean/FregeRussellBooks.lean#L6645) · [初版式 26](../Replay-lines.md#n26)
 
-给出 a 以后，只要 b 就有 b。
+演算 D 可证「给出 a 以后，只要 b 就有 b」。
 
 ~~~text
 ∀(a, b : Prop) . D(a ⟶ b ⟶ b)
@@ -4984,7 +4984,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n27`](../../PhilosophyLean/FregeRussellBooks.lean#L6646) · [初版式 27](../Replay-lines.md#n27)
 
-有推演从 a 得 a。
+演算 D 可证「若 a 则 a」。
 
 ~~~text
 ∀(a : Prop) . D(a ⟶ a)
@@ -5004,7 +5004,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n28`](../../PhilosophyLean/FregeRussellBooks.lean#L6650) · [初版式 28](../Replay-lines.md#n28)
 
-由 a 足以得 b，用非 b 可得非 a。
+演算 D 可证「由 a 足以得 b，用非 b 可得非 a」。
 
 ~~~text
 ∀(a, b : Prop) . D((a ⟶ b) ⟶ ¬b ⟶ ¬a)
@@ -5016,7 +5016,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n29`](../../PhilosophyLean/FregeRussellBooks.lean#L6651) · [初版式 29](../Replay-lines.md#n29)
 
-已有 a、b 可得 c。给 a 且否定 c，便能排除 b。
+演算 D 可证「若由 a、b 可得 c，则给出 a 和非 c 便得非 b」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ c) ⟶ a ⟶ ¬c ⟶ ¬b)
@@ -5028,7 +5028,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n30`](../../PhilosophyLean/FregeRussellBooks.lean#L6652) · [初版式 30](../Replay-lines.md#n30)
 
-已有 a、b 可得 c。给 b 且否定 c，便能排除 a。
+演算 D 可证「若由 a、b 可得 c，则给出 b 和非 c 便得非 a」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ c) ⟶ b ⟶ ¬c ⟶ ¬a)
@@ -5040,7 +5040,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n31`](../../PhilosophyLean/FregeRussellBooks.lean#L6653) · [初版式 31](../Replay-lines.md#n31)
 
-由非非 a 得 a。
+演算 D 可证「由非非 a 得 a」。
 
 ~~~text
 ∀(a : Prop) . D(¬(¬a) ⟶ a)
@@ -5052,7 +5052,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n32`](../../PhilosophyLean/FregeRussellBooks.lean#L6654) · [初版式 32](../Replay-lines.md#n32)
 
-凡依次给 a、b 可得非非 c 的，依次给 a、b 也可得 c。
+演算 D 可证「凡依次给 a、b 可得非非 c 的，依次给 a、b 也可得 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b ⟶ ¬(¬c)) ⟶ a ⟶ b ⟶ c)
@@ -5064,7 +5064,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n33`](../../PhilosophyLean/FregeRussellBooks.lean#L6655) · [初版式 33](../Replay-lines.md#n33)
 
-若非 a 足以得 b，则由非 b 得 a。
+演算 D 可证「若非 a 足以得 b，则由非 b 得 a」。
 
 ~~~text
 ∀(a, b : Prop) . D((¬a ⟶ b) ⟶ ¬b ⟶ a)
@@ -5084,7 +5084,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n34`](../../PhilosophyLean/FregeRussellBooks.lean#L6656) · [初版式 34](../Replay-lines.md#n34)
 
-若由 a、非 b 可得 c，则由 a、非 c 可得 b。
+演算 D 可证「若由 a、非 b 可得 c，则由 a、非 c 可得 b」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ ¬b ⟶ c) ⟶ a ⟶ ¬c ⟶ b)
@@ -5096,7 +5096,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n35`](../../PhilosophyLean/FregeRussellBooks.lean#L6657) · [初版式 35](../Replay-lines.md#n35)
 
-若由 a、非 b 可得 c，则由非 c、a 可得 b。
+演算 D 可证「若由 a、非 b 可得 c，则由非 c、a 可得 b」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ ¬b ⟶ c) ⟶ ¬c ⟶ a ⟶ b)
@@ -5108,7 +5108,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n36`](../../PhilosophyLean/FregeRussellBooks.lean#L6658) · [初版式 36](../Replay-lines.md#n36)
 
-先给 a，若又给非 a，任一 b 都可得。
+演算 D 可证「先给 a，若又给非 a，任一 b 都可得」。
 
 ~~~text
 ∀(a, b : Prop) . D(a ⟶ ¬a ⟶ b)
@@ -5120,7 +5120,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n37`](../../PhilosophyLean/FregeRussellBooks.lean#L6659) · [初版式 37](../Replay-lines.md#n37)
 
-若「非 a 则 b」足以给出 c，那么仅有 a 也可得 c。
+演算 D 可证「若『非 a 则 b』足以给出 c，那么仅有 a 也可得 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D(((¬a ⟶ b) ⟶ c) ⟶ a ⟶ c)
@@ -5132,7 +5132,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n38`](../../PhilosophyLean/FregeRussellBooks.lean#L6660) · [初版式 38](../Replay-lines.md#n38)
 
-先给非 a，再给 a，仍可推出任意 b。
+演算 D 可证「先给非 a，再给 a，仍可推出任意 b」。
 
 ~~~text
 ∀(a, b : Prop) . D(¬a ⟶ a ⟶ b)
@@ -5144,7 +5144,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n39`](../../PhilosophyLean/FregeRussellBooks.lean#L6661) · [初版式 39](../Replay-lines.md#n39)
 
-若由非 a 竟能得 a，则一旦给出非 a，便有任意 b。
+演算 D 可证「若由非 a 竟能得 a，则一旦给出非 a，便有任意 b」。
 
 ~~~text
 ∀(a, b : Prop) . D((¬a ⟶ a) ⟶ ¬a ⟶ b)
@@ -5156,7 +5156,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n40`](../../PhilosophyLean/FregeRussellBooks.lean#L6662) · [初版式 40](../Replay-lines.md#n40)
 
-给出非 a 后，若非 b 能得 b，即得 b。
+演算 D 可证「给出非 a 后，若非 b 能得 b，即得 b」。
 
 ~~~text
 ∀(a, b : Prop) . D(¬a ⟶ (¬b ⟶ b) ⟶ b)
@@ -5176,7 +5176,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n41`](../../PhilosophyLean/FregeRussellBooks.lean#L6663) · [初版式 41](../Replay-lines.md#n41)
 
-由 a 得非非 a。
+演算 D 可证「由 a 得非非 a」。
 
 ~~~text
 ∀(a : Prop) . D(a ⟶ ¬(¬a))
@@ -5188,7 +5188,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n42`](../../PhilosophyLean/FregeRussellBooks.lean#L6664) · [初版式 42](../Replay-lines.md#n42)
 
-可得「a 则 a」的双重否定。
+演算 D 可证「『a 则 a』的双重否定」。
 
 ~~~text
 ∀(a : Prop) . D(¬(¬(a ⟶ a)))
@@ -5200,7 +5200,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n43`](../../PhilosophyLean/FregeRussellBooks.lean#L6665) · [初版式 43](../Replay-lines.md#n43)
 
-若非 a 可得 a，便可得 a。
+演算 D 可证「若非 a 可得 a，便可得 a」。
 
 ~~~text
 ∀(a : Prop) . D((¬a ⟶ a) ⟶ a)
@@ -5212,7 +5212,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n44`](../../PhilosophyLean/FregeRussellBooks.lean#L6666) · [初版式 44](../Replay-lines.md#n44)
 
-若非 a 可得 b，又有 b 可得 a，就有 a。
+演算 D 可证「若非 a 可得 b，又有 b 可得 a，就有 a」。
 
 ~~~text
 ∀(a, b : Prop) . D((¬a ⟶ b) ⟶ (b ⟶ a) ⟶ a)
@@ -5224,7 +5224,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n45`](../../PhilosophyLean/FregeRussellBooks.lean#L6667) · [初版式 45](../Replay-lines.md#n45)
 
-已知 a 和非 b 可得 c，再给 a 和「c 则 b」，便得 b。
+演算 D 可证「已知 a 和非 b 可得 c，再给 a 和『c 则 b』，便得 b」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ ¬b ⟶ c) ⟶ a ⟶ (c ⟶ b) ⟶ b)
@@ -5236,7 +5236,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n46`](../../PhilosophyLean/FregeRussellBooks.lean#L6668) · [初版式 46](../Replay-lines.md#n46)
 
-若由非 a 和由 a 都能各自得 b，则有 b。
+演算 D 可证「若由非 a 和由 a 都能各自得 b，则有 b」。
 
 ~~~text
 ∀(a, b : Prop) . D((¬a ⟶ b) ⟶ (a ⟶ b) ⟶ b)
@@ -5256,7 +5256,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n47`](../../PhilosophyLean/FregeRussellBooks.lean#L6669) · [初版式 47](../Replay-lines.md#n47)
 
-若非 a 可得 b，b 可得 c，a 也可得 c，就有 c。
+演算 D 可证「若非 a 可得 b，b 可得 c，a 也可得 c，就有 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((¬a ⟶ b) ⟶ (b ⟶ c) ⟶ (a ⟶ c) ⟶ c)
@@ -5268,7 +5268,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n48`](../../PhilosophyLean/FregeRussellBooks.lean#L6670) · [初版式 48](../Replay-lines.md#n48)
 
-若 a、非 b 可得 c，又有 c 可得 d 和 b 可得 d，便有 a 可得 d。
+演算 D 可证「若 a、非 b 可得 c，又有 c 可得 d 和 b 可得 d，便有 a 可得 d」。
 
 ~~~text
 ∀(a, b, c, d : Prop) . D((a ⟶ ¬b ⟶ c) ⟶ (c ⟶ d) ⟶ (b ⟶ d) ⟶ a ⟶ d)
@@ -5280,7 +5280,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n49`](../../PhilosophyLean/FregeRussellBooks.lean#L6671) · [初版式 49](../Replay-lines.md#n49)
 
-若非 a 可得 b，a 可得 c，b 也可得 c，就有 c。
+演算 D 可证「若非 a 可得 b，a 可得 c，b 也可得 c，就有 c」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((¬a ⟶ b) ⟶ (a ⟶ c) ⟶ (b ⟶ c) ⟶ c)
@@ -5292,7 +5292,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n50`](../../PhilosophyLean/FregeRussellBooks.lean#L6672) · [初版式 50](../Replay-lines.md#n50)
 
-若 a 可得 b，c 可得 b，且非 a 可得 c，就有 b。
+演算 D 可证「若 a 可得 b，c 可得 b，且非 a 可得 c，就有 b」。
 
 ~~~text
 ∀(a, b, c : Prop) . D((a ⟶ b) ⟶ (c ⟶ b) ⟶ (¬a ⟶ c) ⟶ b)
@@ -5312,7 +5312,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n52`](../../PhilosophyLean/FregeRussellBooks.lean#L6679) · [初版式 52](../Replay-lines.md#n52)
 
-若 x＝y，便可由 P(x) 推出 P(y)。
+演算 D 可证「若 x＝y，便可由 P(x) 推出 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) . D(x = y ⟶ P(x) ⟶ P(y))
@@ -5324,7 +5324,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n53`](../../PhilosophyLean/FregeRussellBooks.lean#L6680) · [初版式 53](../Replay-lines.md#n53)
 
-先有 P(x)，再给 x＝y，就有 P(y)。
+演算 D 可证「先有 P(x)，再给 x＝y，就有 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) . D(P(x) ⟶ x = y ⟶ P(y))
@@ -5336,7 +5336,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n54`](../../PhilosophyLean/FregeRussellBooks.lean#L6681) · [初版式 54](../Replay-lines.md#n54)
 
-任给一个 x，便有 x 与自身同一的推演。
+演算 D 可证「x 等于 x 自身」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) . D(x = x)
@@ -5348,7 +5348,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n55`](../../PhilosophyLean/FregeRussellBooks.lean#L6682) · [初版式 55](../Replay-lines.md#n55)
 
-由 x＝y 得 y＝x。
+演算 D 可证「由 x＝y 得 y＝x」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) . D(x = y ⟶ y = x)
@@ -5360,7 +5360,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n56`](../../PhilosophyLean/FregeRussellBooks.lean#L6683) · [初版式 56](../Replay-lines.md#n56)
 
-若由 y＝x 能把 P(y) 换作 P(x)，那么以 x＝y 作根据也可由 P(y) 得 P(x)。
+演算 D 可证「若由 y＝x 能把 P(y) 换作 P(x)，那么以 x＝y 作根据也可由 P(y) 得 P(x)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) . D((y = x ⟶ P(y) ⟶ P(x)) ⟶ x = y ⟶ P(y) ⟶ P(x))
@@ -5372,7 +5372,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n57`](../../PhilosophyLean/FregeRussellBooks.lean#L6685) · [初版式 57](../Replay-lines.md#n57)
 
-由 x＝y 和 P(y) 可得 P(x)。
+演算 D 可证「由 x＝y 和 P(y) 可得 P(x)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) . D(x = y ⟶ P(y) ⟶ P(x))
@@ -5392,7 +5392,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n58`](../../PhilosophyLean/FregeRussellBooks.lean#L6686) · [初版式 58](../Replay-lines.md#n58)
 
-由所有 t 都有 P，推出指定 x 有 P。
+演算 D 可证「由所有 t 都有 P，推出指定 x 有 P」。
 
 ~~~text
 ∀(A : 𝒰) (P : A → Prop) (x : A) . D((∀(t : A) . P(t)) ⟶ P(x))
@@ -5404,7 +5404,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n59`](../../PhilosophyLean/FregeRussellBooks.lean#L6687) · [初版式 59](../Replay-lines.md#n59)
 
-若 x 有 Q 却没有 P，就能否定「凡有 Q 都有 P」。
+演算 D 可证「若 x 有 Q 却没有 P，就能否定『凡有 Q 都有 P』」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P, Q : A → Prop) . D(Q(x) ⟶ ¬P(x) ⟶ ¬(∀(t : A) . Q(t) ⟶ P(t)))
@@ -5416,7 +5416,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n60`](../../PhilosophyLean/FregeRussellBooks.lean#L6689) · [初版式 60](../Replay-lines.md#n60)
 
-若任一 t 有 T 再有 Q 就有 P，则依次给 Q(x)、T(x) 可得 P(x)。
+演算 D 可证「若任一 t 有 T 再有 Q 就有 P，则依次给 Q(x)、T(x) 可得 P(x)」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P, Q, T : A → Prop) . D((∀(t : A) . T(t) ⟶ Q(t) ⟶ P(t)) ⟶ Q(x) ⟶ T(x) ⟶ P(x))
@@ -5428,7 +5428,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n61`](../../PhilosophyLean/FregeRussellBooks.lean#L6691) · [初版式 61](../Replay-lines.md#n61)
 
-若由 P(x) 足以得 a，则从凡物都满足 P 也能得 a。
+演算 D 可证「若由 P(x) 足以得 a，则从凡物都满足 P 也能得 a」。
 
 ~~~text
 ∀(a : Prop) (A : 𝒰) (x : A) (P : A → Prop) . D((P(x) ⟶ a) ⟶ (∀(t : A) . P(t)) ⟶ a)
@@ -5440,7 +5440,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n62`](../../PhilosophyLean/FregeRussellBooks.lean#L6692) · [初版式 62](../Replay-lines.md#n62)
 
-由 Q(x) 以及凡 Q 都是 P 可得 P(x)。
+演算 D 可证「由 Q(x) 以及凡 Q 都是 P 可得 P(x)」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P, Q : A → Prop) . D(Q(x) ⟶ (∀(t : A) . Q(t) ⟶ P(t)) ⟶ P(x))
@@ -5452,7 +5452,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n63`](../../PhilosophyLean/FregeRussellBooks.lean#L6694) · [初版式 63](../Replay-lines.md#n63)
 
-给 Q(x) 后再添任一 a，仍能由凡 Q 是 P 得 P(x)。
+演算 D 可证「给 Q(x) 后再添任一 a，仍能由凡 Q 是 P 得 P(x)」。
 
 ~~~text
 ∀(a : Prop) (A : 𝒰) (x : A) (P, Q : A → Prop) . D(Q(x) ⟶ a ⟶ (∀(t : A) . Q(t) ⟶ P(t)) ⟶ P(x))
@@ -5472,7 +5472,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n64`](../../PhilosophyLean/FregeRussellBooks.lean#L6695) · [初版式 64](../Replay-lines.md#n64)
 
-若 T(y) 可得 Q(x)，凡 Q 又都是 P，则由 T(y) 得 P(x)。
+演算 D 可证「若 T(y) 可得 Q(x)，凡 Q 又都是 P，则由 T(y) 得 P(x)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P, Q, T : A → Prop) . D((T(y) ⟶ Q(x)) ⟶ (∀(t : A) . Q(t) ⟶ P(t)) ⟶ T(y) ⟶ P(x))
@@ -5484,7 +5484,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n65`](../../PhilosophyLean/FregeRussellBooks.lean#L6696) · [初版式 65](../Replay-lines.md#n65)
 
-若凡 T 都是 Q，凡 Q 都是 P，则给 T(x) 可得 P(x)。
+演算 D 可证「若凡 T 都是 Q，凡 Q 都是 P，则给 T(x) 可得 P(x)」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P, Q, T : A → Prop) . D((∀(t : A) . T(t) ⟶ Q(t)) ⟶ (∀(t : A) . Q(t) ⟶ P(t)) ⟶ T(x) ⟶ P(x))
@@ -5496,7 +5496,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n66`](../../PhilosophyLean/FregeRussellBooks.lean#L6698) · [初版式 66](../Replay-lines.md#n66)
 
-若凡 Q 都是 P，凡 T 都是 Q，则凡 T 都是 P。
+演算 D 可证「若凡 Q 都是 P，凡 T 都是 Q，则凡 T 都是 P」。
 
 ~~~text
 ∀(A : 𝒰) (P, Q, T : A → Prop) . D((∀(t : A) . Q(t) ⟶ P(t)) ⟶ (∀(t : A) . T(t) ⟶ Q(t)) ⟶ (∀(t : A) . T(t) ⟶ P(t)))
@@ -5508,7 +5508,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n67`](../../PhilosophyLean/FregeRussellBooks.lean#L6700) · [初版式 67](../Replay-lines.md#n67)
 
-若给 a、b 可得一切 t 都有 P，那么给 a、b 可得 P(x)。
+演算 D 可证「若给 a、b 可得一切 t 都有 P，那么给 a、b 可得 P(x)」。
 
 ~~~text
 ∀(a, b : Prop) (A : 𝒰) (x : A) (P : A → Prop) . D((a ⟶ b ⟶ (∀(t : A) . P(t))) ⟶ a ⟶ b ⟶ P(x))
@@ -5528,7 +5528,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 概念与条件　[`n69`](../../PhilosophyLean/FregeRussellBooks.lean#L6711) · [初版式 69](../Replay-lines.md#n69)
 
-「每个 t 若有 P 则 Y(t,P)」与 H(P) 内容同一。
+演算 D 可证「『每个 t 若有 P 则 Y(t,P)』与 H(P) 内容同一」。
 
 ~~~text
 ∀(A : 𝒰) (P : A → Prop) (R : A → A → Prop) . D((∀(t : A) . P(t) ⟶ Y(R, t, P)) = H(R, P))
@@ -5540,7 +5540,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n70`](../../PhilosophyLean/FregeRussellBooks.lean#L6712) · [初版式 70](../Replay-lines.md#n70)
 
-若 H(P)，则由 P(x) 得 Y(x,P)。
+演算 D 可证「若 H(P)，则由 P(x) 得 Y(x,P)」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (P : A → Prop) (R : A → A → Prop) . D(H(R, P) ⟶ P(x) ⟶ Y(R, x, P))
@@ -5552,7 +5552,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n71`](../../PhilosophyLean/FregeRussellBooks.lean#L6714) · [初版式 71](../Replay-lines.md#n71)
 
-若能从 Y(x,P)、Rxy 得 P(y)，那么有 H(P)、P(x)、Rxy 就足以得到 P(y)。
+演算 D 可证「若能从 Y(x,P)、Rxy 得 P(y)，那么有 H(P)、P(x)、Rxy 就足以得到 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((Y(R, x, P) ⟶ R(x, y) ⟶ P(y)) ⟶ H(R, P) ⟶ P(x) ⟶ R(x, y) ⟶ P(y))
@@ -5564,7 +5564,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n72`](../../PhilosophyLean/FregeRussellBooks.lean#L6716) · [初版式 72](../Replay-lines.md#n72)
 
-从 H(P)、P(x) 和 Rxy 得 P(y)。
+演算 D 可证「从 H(P)、P(x) 和 Rxy 得 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(H(R, P) ⟶ P(x) ⟶ R(x, y) ⟶ P(y))
@@ -5576,7 +5576,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n73`](../../PhilosophyLean/FregeRussellBooks.lean#L6718) · [初版式 73](../Replay-lines.md#n73)
 
-若 H(P) 足保 P(x)，给 H(P) 及 Rxy 后可得 P(y)。
+演算 D 可证「若 H(P) 足保 P(x)，给 H(P) 及 Rxy 后可得 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((H(R, P) ⟶ P(x)) ⟶ H(R, P) ⟶ R(x, y) ⟶ P(y))
@@ -5588,7 +5588,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 推论　[`n74`](../../PhilosophyLean/FregeRussellBooks.lean#L6719) · [初版式 74](../Replay-lines.md#n74)
 
-给 P(x)、H(P)、Rxy 可得 P(y)。
+演算 D 可证「给 P(x)、H(P)、Rxy 可得 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(P(x) ⟶ H(R, P) ⟶ R(x, y) ⟶ P(y))
@@ -5600,7 +5600,7 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 校读　[`n75`](../../PhilosophyLean/FregeRussellBooks.lean#L6720) · [初版式 75](../Replay-lines.md#n75)
 
-若每个 t 有 P 时其所有直接结果都有 P，则 H(P)。
+演算 D 可证「若每个 t 有 P 时其所有直接结果都有 P，则 H(P)」。
 
 ~~~text
 ∀(A : 𝒰) (P : A → Prop) (R : A → A → Prop) . D((∀(t : A) . P(t) ⟶ Y(R, t, P)) ⟶ H(R, P))
@@ -5620,7 +5620,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 概念与条件　[`n76`](../../PhilosophyLean/FregeRussellBooks.lean#L6722) · [初版式 76](../Replay-lines.md#n76)
 
-「每个 P，若 H(P) 且 Y(x,P) 则 P(y)」与 Sxy 内容同一。
+演算 D 可证「『每个 P，若 H(P) 且 Y(x,P) 则 P(y)』与 Sxy 内容同一」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D((∀(P : A → Prop) . H(R, P) ⟶ Y(R, x, P) ⟶ P(y)) = S(R, x, y))
@@ -5632,7 +5632,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n77`](../../PhilosophyLean/FregeRussellBooks.lean#L6723) · [初版式 77](../Replay-lines.md#n77)
 
-从 Sxy、H(P)、Y(x,P) 得 P(y)。
+演算 D 可证「从 Sxy、H(P)、Y(x,P) 得 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(S(R, x, y) ⟶ H(R, P) ⟶ Y(R, x, P) ⟶ P(y))
@@ -5644,7 +5644,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n78`](../../PhilosophyLean/FregeRussellBooks.lean#L6725) · [初版式 78](../Replay-lines.md#n78)
 
-从 H(P)、Y(x,P)、Sxy 得 P(y)。
+演算 D 可证「从 H(P)、Y(x,P)、Sxy 得 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(H(R, P) ⟶ Y(R, x, P) ⟶ S(R, x, y) ⟶ P(y))
@@ -5656,7 +5656,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 校读　[`n79`](../../PhilosophyLean/FregeRussellBooks.lean#L6726) · [初版式 79](../Replay-lines.md#n79)
 
-若由 H(P) 可得 Y(x,P)，那么给 H(P) 和 Sxy 即得 P(y)。
+演算 D 可证「若由 H(P) 可得 Y(x,P)，那么给 H(P) 和 Sxy 即得 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((H(R, P) ⟶ Y(R, x, P)) ⟶ H(R, P) ⟶ S(R, x, y) ⟶ P(y))
@@ -5668,7 +5668,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n80`](../../PhilosophyLean/FregeRussellBooks.lean#L6727) · [初版式 80](../Replay-lines.md#n80)
 
-若 P(x) 和 H(P) 足以取得 Y(x,P)，则由 P(x)、H(P)、Sxy 得 P(y)。
+演算 D 可证「若 P(x) 和 H(P) 足以取得 Y(x,P)，则由 P(x)、H(P)、Sxy 得 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((P(x) ⟶ H(R, P) ⟶ Y(R, x, P)) ⟶ P(x) ⟶ H(R, P) ⟶ S(R, x, y) ⟶ P(y))
@@ -5680,7 +5680,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n81`](../../PhilosophyLean/FregeRussellBooks.lean#L6729) · [初版式 81](../Replay-lines.md#n81)
 
-从 P(x)、H(P)、Sxy 得 P(y)。
+演算 D 可证「从 P(x)、H(P)、Sxy 得 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(P(x) ⟶ H(R, P) ⟶ S(R, x, y) ⟶ P(y))
@@ -5692,7 +5692,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n82`](../../PhilosophyLean/FregeRussellBooks.lean#L6731) · [初版式 82](../Replay-lines.md#n82)
 
-若 a 足以给出 P(x)，那么有 H(P)、a 和 Sxy 就有 P(y)。
+演算 D 可证「若 a 足以给出 P(x)，那么有 H(P)、a 和 Sxy 就有 P(y)」。
 
 ~~~text
 ∀(a : Prop) (A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D((a ⟶ P(x)) ⟶ H(R, P) ⟶ a ⟶ S(R, x, y) ⟶ P(y))
@@ -5710,7 +5710,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n84`](../../PhilosophyLean/FregeRussellBooks.lean#L6734) · [初版式 84](../Replay-lines.md#n84)
 
-若 H(P)、P(x)、Sxy，则 P(y)。
+演算 D 可证「若 H(P)、P(x)、Sxy，则 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(H(R, P) ⟶ P(x) ⟶ S(R, x, y) ⟶ P(y))
@@ -5722,7 +5722,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n85`](../../PhilosophyLean/FregeRussellBooks.lean#L6738) · [初版式 85](../Replay-lines.md#n85)
 
-若 Sxy、Y(x,P)、H(P)，则 P(y)。
+演算 D 可证「若 Sxy、Y(x,P)、H(P)，则 P(y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (P : A → Prop) (R : A → A → Prop) . D(S(R, x, y) ⟶ Y(R, x, P) ⟶ H(R, P) ⟶ P(y))
@@ -5734,7 +5734,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n86`](../../PhilosophyLean/FregeRussellBooks.lean#L6739) · [初版式 86](../Replay-lines.md#n86)
 
-若由「H(P) 则 P(y)」、H(P) 及 Ryz 可得 P(z)，则由 Sxy、Y(x,P)、H(P) 及 Ryz 也可得 P(z)。
+演算 D 可证「若由『H(P) 则 P(y)』、H(P) 及 Ryz 可得 P(z)，则由 Sxy、Y(x,P)、H(P) 及 Ryz 也可得 P(z)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (P : A → Prop) (R : A → A → Prop) . D(((H(R, P) ⟶ P(y)) ⟶ H(R, P) ⟶ R(y, z) ⟶ P(z)) ⟶ S(R, x, y) ⟶ Y(R, x, P) ⟶ H(R, P) ⟶ R(y, z) ⟶ P(z))
@@ -5746,7 +5746,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n87`](../../PhilosophyLean/FregeRussellBooks.lean#L6741) · [初版式 87](../Replay-lines.md#n87)
 
-由 Sxy、Y(x,P)、H(P)、Ryz 可得 P(z)。
+演算 D 可证「由 Sxy、Y(x,P)、H(P)、Ryz 可得 P(z)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (P : A → Prop) (R : A → A → Prop) . D(S(R, x, y) ⟶ Y(R, x, P) ⟶ H(R, P) ⟶ R(y, z) ⟶ P(z))
@@ -5758,7 +5758,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n88`](../../PhilosophyLean/FregeRussellBooks.lean#L6742) · [初版式 88](../Replay-lines.md#n88)
 
-由 Ryz、Sxy、Y(x,P)、H(P) 可得 P(z)。
+演算 D 可证「由 Ryz、Sxy、Y(x,P)、H(P) 可得 P(z)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (P : A → Prop) (R : A → A → Prop) . D(R(y, z) ⟶ S(R, x, y) ⟶ Y(R, x, P) ⟶ H(R, P) ⟶ P(z))
@@ -5778,7 +5778,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n89`](../../PhilosophyLean/FregeRussellBooks.lean#L6743) · [初版式 89](../Replay-lines.md#n89)
 
-若任一 P 在 H(P)、Y(x,P) 下给出 P(y)，就有 Sxy。
+演算 D 可证「若任一 P 在 H(P)、Y(x,P) 下给出 P(y)，就有 Sxy」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D((∀(P : A → Prop) . H(R, P) ⟶ Y(R, x, P) ⟶ P(y)) ⟶ S(R, x, y))
@@ -5790,7 +5790,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n90`](../../PhilosophyLean/FregeRussellBooks.lean#L6745) · [初版式 90](../Replay-lines.md#n90)
 
-若 a 足以保证上述遍及一切 P 的条件，则 a 足以得到 Sxy。
+演算 D 可证「若 a 足以保证上述遍及一切 P 的条件，则 a 足以得到 Sxy」。
 
 ~~~text
 ∀(a : Prop) (A : 𝒰) (x, y : A) (R : A → A → Prop) . D((a ⟶ (∀(P : A → Prop) . H(R, P) ⟶ Y(R, x, P) ⟶ P(y))) ⟶ a ⟶ S(R, x, y))
@@ -5802,7 +5802,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n91`](../../PhilosophyLean/FregeRussellBooks.lean#L6746) · [初版式 91](../Replay-lines.md#n91)
 
-从 Rxy 即可得 Sxy。
+演算 D 可证「从 Rxy 即可得 Sxy」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D(R(x, y) ⟶ S(R, x, y))
@@ -5814,7 +5814,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n92`](../../PhilosophyLean/FregeRussellBooks.lean#L6748) · [初版式 92](../Replay-lines.md#n92)
 
-由 x＝z 及 Rxy 得 Szy。
+演算 D 可证「由 x＝z 及 Rxy 得 Szy」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D(x = z ⟶ R(x, y) ⟶ S(R, z, y))
@@ -5832,7 +5832,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n93`](../../PhilosophyLean/FregeRussellBooks.lean#L6750) · [初版式 93](../Replay-lines.md#n93)
 
-若对每个 P 由 Y(x,P)、H(P) 能得 P(y)，则有 Sxy。
+演算 D 可证「若对每个 P 由 Y(x,P)、H(P) 能得 P(y)，则有 Sxy」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D((∀(P : A → Prop) . Y(R, x, P) ⟶ H(R, P) ⟶ P(y)) ⟶ S(R, x, y))
@@ -5844,7 +5844,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n94`](../../PhilosophyLean/FregeRussellBooks.lean#L6752) · [初版式 94](../Replay-lines.md#n94)
 
-若由 Ryz、Sxy 能证每个 P 在 Y(x,P)、H(P) 下都有 P(z)，则由 Ryz、Sxy 便有 Sxz。
+演算 D 可证「若由 Ryz、Sxy 能证每个 P 在 Y(x,P)、H(P) 下都有 P(z)，则由 Ryz、Sxy 便有 Sxz」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D((R(y, z) ⟶ S(R, x, y) ⟶ (∀(P : A → Prop) . Y(R, x, P) ⟶ H(R, P) ⟶ P(z))) ⟶ R(y, z) ⟶ S(R, x, y) ⟶ S(R, x, z))
@@ -5856,7 +5856,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n95`](../../PhilosophyLean/FregeRussellBooks.lean#L6754) · [初版式 95](../Replay-lines.md#n95)
 
-给 Ryz、Sxy 就有 Sxz。
+演算 D 可证「给 Ryz、Sxy 就有 Sxz」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D(R(y, z) ⟶ S(R, x, y) ⟶ S(R, x, z))
@@ -5868,7 +5868,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n97`](../../PhilosophyLean/FregeRussellBooks.lean#L6756) · [初版式 97](../Replay-lines.md#n97)
 
-固定 x，性质「跟随 x」本身沿 R 遗传。
+演算 D 可证「固定 x，性质『跟随 x』本身沿 R 遗传」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (R : A → A → Prop) . D(H(R, S(R, x)))
@@ -5880,7 +5880,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n98`](../../PhilosophyLean/FregeRussellBooks.lean#L6757) · [初版式 98](../Replay-lines.md#n98)
 
-若 y 跟随 x，z 跟随 y，便有 z 跟随 x。
+演算 D 可证「若 y 跟随 x，z 跟随 y，便有 z 跟随 x」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, z : A) (R : A → A → Prop) . D(S(R, x, y) ⟶ S(R, y, z) ⟶ S(R, x, z))
@@ -5900,7 +5900,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 概念与条件　[`n99`](../../PhilosophyLean/FregeRussellBooks.lean#L6763) · [初版式 99](../Replay-lines.md#n99)
 
-「若 z 没有跟随 x，则 z＝x」与 Wxz 内容同一。
+演算 D 可证「『若 z 没有跟随 x，则 z＝x』与 Wxz 内容同一」。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D((¬S(R, x, z) ⟶ z = x) = W(R, x, z))
@@ -5912,7 +5912,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 推论　[`n100`](../../PhilosophyLean/FregeRussellBooks.lean#L6764) · [初版式 100](../Replay-lines.md#n100)
 
-由 Wxz 和非 Sxz 得 z＝x。
+演算 D 可证「由 Wxz 和非 Sxz 得 z＝x」。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(W(R, x, z) ⟶ ¬S(R, x, z) ⟶ z = x)
@@ -5924,7 +5924,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 推论　[`n101`](../../PhilosophyLean/FregeRussellBooks.lean#L6765) · [初版式 101](../Replay-lines.md#n101)
 
-若在 z＝x 和 Sxz 两种前提下，给 Rzv 均可得 Sxv，则由 Wxz、Rzv 就有 Sxv。
+演算 D 可证「若在 z＝x 和 Sxz 两种前提下，给 Rzv 均可得 Sxv，则由 Wxz、Rzv 就有 Sxv」。
 
 ~~~text
 ∀(A : 𝒰) (x, z, v : A) (R : A → A → Prop) . D((z = x ⟶ R(z, v) ⟶ S(R, x, v)) ⟶ (S(R, x, z) ⟶ R(z, v) ⟶ S(R, x, v)) ⟶ W(R, x, z) ⟶ R(z, v) ⟶ S(R, x, v))
@@ -5936,7 +5936,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 推论　[`n102`](../../PhilosophyLean/FregeRussellBooks.lean#L6767) · [初版式 102](../Replay-lines.md#n102)
 
-从 Wxz、Rzv 得 Sxv。
+演算 D 可证「从 Wxz、Rzv 得 Sxv」。
 
 ~~~text
 ∀(A : 𝒰) (x, z, v : A) (R : A → A → Prop) . D(W(R, x, z) ⟶ R(z, v) ⟶ S(R, x, v))
@@ -5948,7 +5948,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 推论　[`n103`](../../PhilosophyLean/FregeRussellBooks.lean#L6768) · [初版式 103](../Replay-lines.md#n103)
 
-若可由 z＝x 得 x＝z，那么给 Wxz 和非 Sxz 就有 x＝z。
+演算 D 可证「若可由 z＝x 得 x＝z，那么给 Wxz 和非 Sxz 就有 x＝z」。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D((z = x ⟶ x = z) ⟶ W(R, x, z) ⟶ ¬S(R, x, z) ⟶ x = z)
@@ -5960,7 +5960,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 推论　[`n104`](../../PhilosophyLean/FregeRussellBooks.lean#L6769) · [初版式 104](../Replay-lines.md#n104)
 
-由 Wxz 和非 Sxz 得 x＝z。
+演算 D 可证「由 Wxz 和非 Sxz 得 x＝z」。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(W(R, x, z) ⟶ ¬S(R, x, z) ⟶ x = z)
@@ -5980,7 +5980,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 推论　[`n105`](../../PhilosophyLean/FregeRussellBooks.lean#L6770) · [初版式 105](../Replay-lines.md#n105)
 
-若由非 Sxz 可得 z＝x，就有 Wxz。
+演算 D 可证「若由非 Sxz 可得 z＝x，就有 Wxz」。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D((¬S(R, x, z) ⟶ z = x) ⟶ W(R, x, z))
@@ -5992,7 +5992,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 推论　[`n106`](../../PhilosophyLean/FregeRussellBooks.lean#L6771) · [初版式 106](../Replay-lines.md#n106)
 
-有 Sxz 就有 Wxz。
+演算 D 可证「有 Sxz 就有 Wxz」。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(S(R, x, z) ⟶ W(R, x, z))
@@ -6004,7 +6004,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 校读　[`n107`](../../PhilosophyLean/FregeRussellBooks.lean#L6772) · [初版式 107](../Replay-lines.md#n107)
 
-若 Wzy、Ryv 能得 Szv，那么同样两项也可得 Wzv。
+演算 D 可证「若 Wzy、Ryv 能得 Szv，那么同样两项也可得 Wzv」。
 
 ~~~text
 ∀(A : 𝒰) (y, z, v : A) (R : A → A → Prop) . D((W(R, z, y) ⟶ R(y, v) ⟶ S(R, z, v)) ⟶ W(R, z, y) ⟶ R(y, v) ⟶ W(R, z, v))
@@ -6016,7 +6016,7 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 推论　[`n108`](../../PhilosophyLean/FregeRussellBooks.lean#L6774) · [初版式 108](../Replay-lines.md#n108)
 
-由 Wzy 和 Ryv 得 Wzv。
+演算 D 可证「由 Wzy 和 Ryv 得 Wzv」。
 
 ~~~text
 ∀(A : 𝒰) (y, z, v : A) (R : A → A → Prop) . D(W(R, z, y) ⟶ R(y, v) ⟶ W(R, z, v))
@@ -6036,7 +6036,7 @@ C(m,t) 缩写「若 m 不跟随 t，则 Wmt」。要把 t 与 m 联系起来，�
 
 推论　[`n110`](../../PhilosophyLean/FregeRussellBooks.lean#L6776) · [初版式 110](../Replay-lines.md#n110)
 
-若 y 的每个直接结果都在始于 x 的系列内，而 m 跟随 y，则 m 也在始于 x 的系列内。
+演算 D 可证「若 y 的每个直接结果都在始于 x 的系列内，而 m 跟随 y，则 m 也在始于 x 的系列内」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(Y(R, y, W(R, x)) ⟶ S(R, y, m) ⟶ W(R, x, m))
@@ -6048,7 +6048,7 @@ C(m,t) 缩写「若 m 不跟随 t，则 Wmt」。要把 t 与 m 联系起来，�
 
 推论　[`n111`](../../PhilosophyLean/FregeRussellBooks.lean#L6777) · [初版式 111](../Replay-lines.md#n111)
 
-若 Wzy、Ryv，再给非 Svz，便有 Wzv。
+演算 D 可证「若 Wzy、Ryv，再给非 Svz，便有 Wzv」。
 
 ~~~text
 ∀(A : 𝒰) (y, z, v : A) (R : A → A → Prop) . D(W(R, z, y) ⟶ R(y, v) ⟶ ¬S(R, v, z) ⟶ W(R, z, v))
@@ -6060,7 +6060,7 @@ C(m,t) 缩写「若 m 不跟随 t，则 Wmt」。要把 t 与 m 联系起来，�
 
 推论　[`n112`](../../PhilosophyLean/FregeRussellBooks.lean#L6778) · [初版式 112](../Replay-lines.md#n112)
 
-由 z＝x 得 Wxz。
+演算 D 可证「由 z＝x 得 Wxz」。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(z = x ⟶ W(R, x, z))
@@ -6072,7 +6072,7 @@ C(m,t) 缩写「若 m 不跟随 t，则 Wmt」。要把 t 与 m 联系起来，�
 
 推论　[`n113`](../../PhilosophyLean/FregeRussellBooks.lean#L6779) · [初版式 113](../Replay-lines.md#n113)
 
-若从 Wzx、非 Szx 能得 z＝x，则从 Wzx、非 Szx 也能得 Wxz。
+演算 D 可证「若从 Wzx、非 Szx 能得 z＝x，则从 Wzx、非 Szx 也能得 Wxz」。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D((W(R, z, x) ⟶ ¬S(R, z, x) ⟶ z = x) ⟶ W(R, z, x) ⟶ ¬S(R, z, x) ⟶ W(R, x, z))
@@ -6084,7 +6084,7 @@ C(m,t) 缩写「若 m 不跟随 t，则 Wmt」。要把 t 与 m 联系起来，�
 
 推论　[`n114`](../../PhilosophyLean/FregeRussellBooks.lean#L6781) · [初版式 114](../Replay-lines.md#n114)
 
-若 Wzx，则 C(x,z)。
+演算 D 可证「若 Wzx，则 C(x,z)」。
 
 ~~~text
 ∀(A : 𝒰) (x, z : A) (R : A → A → Prop) . D(W(R, z, x) ⟶ C(R, x, z))
@@ -6104,7 +6104,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 概念与条件　[`n115`](../../PhilosophyLean/FregeRussellBooks.lean#L6787) · [初版式 115](../Replay-lines.md#n115)
 
-「任取 e、d，若 Rde，则任一满足 Rdt 的 t 都同于 e」与 U(R) 内容同一。
+演算 D 可证「『任取 e、d，若 Rde，则任一满足 Rdt 的 t 都同于 e』与 U(R) 内容同一」。
 
 ~~~text
 ∀(A : 𝒰) (R : A → A → Prop) . D((∀(e, d : A) . R(d, e) ⟶ (∀(t : A) . R(d, t) ⟶ t = e)) = U(R))
@@ -6116,7 +6116,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n116`](../../PhilosophyLean/FregeRussellBooks.lean#L6788) · [初版式 116](../Replay-lines.md#n116)
 
-若 U(R)，则任意 d 只要直接通到 x，它的一切直接结果都同于 x。
+演算 D 可证「若 U(R)，则任意 d 只要直接通到 x，它的一切直接结果都同于 x」。
 
 ~~~text
 ∀(A : 𝒰) (x : A) (R : A → A → Prop) . D(U(R) ⟶ (∀(d : A) . R(d, x) ⟶ (∀(t : A) . R(d, t) ⟶ t = x)))
@@ -6128,7 +6128,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n117`](../../PhilosophyLean/FregeRussellBooks.lean#L6790) · [初版式 117](../Replay-lines.md#n117)
 
-若能从上一条关于任意输入的判断取得它在 y 的实例，则由 U(R)、Ryx 可以断定 y 的所有结果都同于 x。
+演算 D 可以证明如下条件句。固定 x，假定能由「任给 d，若 d 与 x 有关系 R，则 d 的所有 R 结果都等于 x」取得它在 y 上的实例。在这项假定下，若 R 单值且 y 与 x 有关系 R，便可断定 y 的所有 R 结果都等于 x。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D(((∀(d : A) . R(d, x) ⟶ (∀(t : A) . R(d, t) ⟶ t = x)) ⟶ R(y, x) ⟶ (∀(t : A) . R(y, t) ⟶ t = x)) ⟶ U(R) ⟶ R(y, x) ⟶ (∀(t : A) . R(y, t) ⟶ t = x))
@@ -6140,7 +6140,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n118`](../../PhilosophyLean/FregeRussellBooks.lean#L6793) · [初版式 118](../Replay-lines.md#n118)
 
-若 U(R) 且 Ryx，则任一满足 Ryt 的 t 都等于 x。
+演算 D 可证「若 U(R) 且 Ryx，则任一满足 Ryt 的 t 都等于 x」。
 
 ~~~text
 ∀(A : 𝒰) (x, y : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ (∀(t : A) . R(y, t) ⟶ t = x))
@@ -6152,7 +6152,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n119`](../../PhilosophyLean/FregeRussellBooks.lean#L6795) · [初版式 119](../Replay-lines.md#n119)
 
-若由 y 的所有结果都同于 x 能推得「Ryv 则 v＝x」，那么凭 U(R)、Ryx、Ryv 便有 v＝x。
+演算 D 可证「若由 y 的所有结果都同于 x 能推得『Ryv 则 v＝x』，那么凭 U(R)、Ryx、Ryv 便有 v＝x」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, v : A) (R : A → A → Prop) . D(((∀(t : A) . R(y, t) ⟶ t = x) ⟶ R(y, v) ⟶ v = x) ⟶ U(R) ⟶ R(y, x) ⟶ R(y, v) ⟶ v = x)
@@ -6164,7 +6164,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n120`](../../PhilosophyLean/FregeRussellBooks.lean#L6797) · [初版式 120](../Replay-lines.md#n120)
 
-若 U(R)、Ryx、Ryv，则 v＝x。
+演算 D 可证「若 U(R)、Ryx、Ryv，则 v＝x」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, v : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ R(y, v) ⟶ v = x)
@@ -6182,7 +6182,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n121`](../../PhilosophyLean/FregeRussellBooks.lean#L6799) · [初版式 121](../Replay-lines.md#n121)
 
-若由 v＝x 能得 Wxv，则在 U(R)、Ryx、Ryv 下可得 Wxv。
+演算 D 可证「若由 v＝x 能得 Wxv，则在 U(R)、Ryx、Ryv 下可得 Wxv」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, v : A) (R : A → A → Prop) . D((v = x ⟶ W(R, x, v)) ⟶ U(R) ⟶ R(y, x) ⟶ R(y, v) ⟶ W(R, x, v))
@@ -6194,7 +6194,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n122`](../../PhilosophyLean/FregeRussellBooks.lean#L6801) · [初版式 122](../Replay-lines.md#n122)
 
-若 U(R)、Ryx、Ryv，则 Wxv。
+演算 D 可证「若 U(R)、Ryx、Ryv，则 Wxv」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, v : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ R(y, v) ⟶ W(R, x, v))
@@ -6206,7 +6206,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n123`](../../PhilosophyLean/FregeRussellBooks.lean#L6802) · [初版式 123](../Replay-lines.md#n123)
 
-若由 y 的直接结果全在始于 x 的系列中和 Sym 可得 Wxm，则由 U(R)、Ryx、Sym 可得 Wxm。
+演算 D 可证「若由 y 的直接结果全在始于 x 的系列中和 Sym 可得 Wxm，则由 U(R)、Ryx、Sym 可得 Wxm」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D((Y(R, y, W(R, x)) ⟶ S(R, y, m) ⟶ W(R, x, m)) ⟶ U(R) ⟶ R(y, x) ⟶ S(R, y, m) ⟶ W(R, x, m))
@@ -6218,7 +6218,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 校读　[`n125`](../../PhilosophyLean/FregeRussellBooks.lean#L6805) · [初版式 125](../Replay-lines.md#n125)
 
-若 Wxm 足以给 C(m,x)，则在 U(R)、Ryx、Sym 下有 C(m,x)。
+演算 D 可证「若 Wxm 足以给 C(m,x)，则在 U(R)、Ryx、Sym 下有 C(m,x)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D((W(R, x, m) ⟶ C(R, m, x)) ⟶ U(R) ⟶ R(y, x) ⟶ S(R, y, m) ⟶ C(R, m, x))
@@ -6230,7 +6230,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n126`](../../PhilosophyLean/FregeRussellBooks.lean#L6807) · [初版式 126](../Replay-lines.md#n126)
 
-若 U(R)、Ryx、Sym，则 C(m,x)。
+演算 D 可证「若 U(R)、Ryx、Sym，则 C(m,x)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ R(y, x) ⟶ S(R, y, m) ⟶ C(R, m, x))
@@ -6250,7 +6250,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n127`](../../PhilosophyLean/FregeRussellBooks.lean#L6808) · [初版式 127](../Replay-lines.md#n127)
 
-若 U(R)、Sym、Ryx，则 C(m,x)。
+演算 D 可证「若 U(R)、Sym、Ryx，则 C(m,x)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D(U(R) ⟶ S(R, y, m) ⟶ R(y, x) ⟶ C(R, m, x))
@@ -6262,7 +6262,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n128`](../../PhilosophyLean/FregeRussellBooks.lean#L6809) · [初版式 128](../Replay-lines.md#n128)
 
-若 Wmy、Ryx 足以得 C(m,x)，则由 U(R)、C(m,y)、Ryx 便可得 C(m,x)。
+演算 D 可证「若 Wmy、Ryx 足以得 C(m,x)，则由 U(R)、C(m,y)、Ryx 便可得 C(m,x)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D((W(R, m, y) ⟶ R(y, x) ⟶ C(R, m, x)) ⟶ U(R) ⟶ C(R, m, y) ⟶ R(y, x) ⟶ C(R, m, x))
@@ -6274,7 +6274,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n130`](../../PhilosophyLean/FregeRussellBooks.lean#L6812) · [初版式 130](../Replay-lines.md#n130)
 
-若从「每个 y 一有 C(m,y) 便使所有直接结果有这一性质」可收成 C(m,·) 遗传，则单值性足以得此遗传。
+演算 D 可证「若从『每个 y 一有 C(m,y) 便使所有直接结果有这一性质』可收成 C(m,·) 遗传，则单值性足以得此遗传」。
 
 ~~~text
 ∀(A : 𝒰) (m : A) (R : A → A → Prop) . D(((∀(y : A) . C(R, m, y) ⟶ Y(R, y, C(R, m))) ⟶ H(R, C(R, m))) ⟶ U(R) ⟶ H(R, C(R, m)))
@@ -6286,7 +6286,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n131`](../../PhilosophyLean/FregeRussellBooks.lean#L6814) · [初版式 131](../Replay-lines.md#n131)
 
-若 R 单值，则固定 m 后「同 m 可比较」沿 R 遗传。
+演算 D 可证「若 R 单值，则固定 m 后『同 m 可比较』沿 R 遗传」。
 
 ~~~text
 ∀(A : 𝒰) (m : A) (R : A → A → Prop) . D(U(R) ⟶ H(R, C(R, m)))
@@ -6298,7 +6298,7 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 
 推论　[`n132`](../../PhilosophyLean/FregeRussellBooks.lean#L6815) · [初版式 132](../Replay-lines.md#n132)
 
-若 C(m,·) 遗传加上 Sxm、Sxy 足保 C(m,y)，则单值性加上 Sxm、Sxy 也足保 C(m,y)。
+演算 D 可证「若 C(m,·) 遗传加上 Sxm、Sxy 足保 C(m,y)，则单值性加上 Sxm、Sxy 也足保 C(m,y)」。
 
 ~~~text
 ∀(A : 𝒰) (x, y, m : A) (R : A → A → Prop) . D((H(R, C(R, m)) ⟶ S(R, x, m) ⟶ S(R, x, y) ⟶ C(R, m, y)) ⟶ U(R) ⟶ S(R, x, m) ⟶ S(R, x, y) ⟶ C(R, m, y))

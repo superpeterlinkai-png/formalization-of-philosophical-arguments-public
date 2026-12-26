@@ -1,20 +1,20 @@
-# 黑格尔的论证怎样跨页、跨版和转引
+# 黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记
 
 先按作品、段号和印本页码找文字，再核对一句话前面有什么动词、谁在发言、后面保留什么条件。以下 GW 指《黑格尔全集》卷次和书页，影印链接的数字另指 PDF 中的影像序号。检读 GW 用 [Giuliano Infantino, Digitale Hegel-Edition, hegel.idealismedition.com](https://hegel.idealismedition.com/)，据 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 标明数据库来源。该电子版说明其正文为机器采集、编码，不含 GW 的校勘资料。这里按页检出公版原文，合并断行、摘录少量标识词，并逐处另写中文和符号重构。要追究电子文本的缺行从何而来，仍须回到相应版次的纸本或影印。
 
-## 有转入无，在什么时候
+## 纯有与纯无的过渡已经发生
 
 翻到 [1812 年本第 25 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=67)「C. Werden」。在说纯有与纯无相同之后，黑格尔立即收回一句容易误解的话中的动词时态。读「nicht übergeht, – sondern übergegangen ist」时，要把两个方向都带入这个完成式。他接着还说，两者绝对有别，每一个都立即在其对方中消逝。[GW 11，44 页](https://hegel.idealismedition.com/text?work=gw-11#page-58)和[第二版 GW 21，69 页](https://hegel.idealismedition.com/text?work=gw-21#page-77)都能核到这一处。不能据这处相同，把早本往下的段落号和例证全套移到后本。
 
 [noCriterion](../PhilosophyLean/HegelLogicSystem.lean#L115)只比较两处的内容。为使问题具体，假定每处恰有一个去向且全部所列规定都保留，[twoCompletions](checks/WdL.lean#L31)仍给出两种图，一种两处互换，一种各留原处。若把只能有两个位置、一定有去处、不能留原处都写入条件，[twoPositions](../RevisitHegel.lean#L159)连内容也不用就给出两向。[survives](checks/WdL.lean#L54)又核对了忘掉方向还能说什么。这几步把由图自身设定的结果标出，原句中的自行消逝仍须在文本中追问。
 
-## 七分之二到哪里才相等
+## 七分之二的循环小数与有限截断的余数
 
 [1812 年本第 215 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=255)将 2/7、0.285714… 和几何级数写在一起。检读时，先把每一个有限写到的值同全部位数的共同条件分开。
 
 第 n 次截断乘回 7，还需要补上余数除以 10ⁿ。[余数计算](../PhilosophyLean/HegelLogicSystem.lean#L4157)和[最小正周期](checks/WdL.lean#L161)给出六步复原，每次有限截断仍有正的短缺。若把每一段前缀解作一个左闭右开的区间，一项非负有理数同时符合全部区间，[allDigits](../PhilosophyLean/HegelLogicSystem.lean#L4213)证明它恰为 2/7。说一项一项总有欠缺，与说整串数字未能确定一个值，用的是两种命题。黑格尔还在问，把关系写作不断接续的数目，哪一种规定失去了直接表达。
 
-## 两个不同心圆从哪来
+## 斯宾诺莎的两个不同心圆与《遗著》的编排
 
 [GW 11，162 页](https://hegel.idealismedition.com/text?work=gw-11#page-176)和[GW 21，247 页](https://hegel.idealismedition.com/text?work=gw-21#page-255)都有黑格尔关于斯宾诺莎把这幅图当作《伦理学》题辞的说法。想查图的位置，可在同一册 1677 年《遗著》里连续核两处。
 
@@ -90,7 +90,7 @@
 
 没有据这个差异判定哪一次是印误、订正或另有根据。这里有一个只靠数学检查不出的事实。按表下的例子，若碱量 b 对应酸量 a，则每单位碱对应 a/b。同种酸对 Kali 和 Natron 两列所得两格值之比为 (a/1605) ÷ (a/859)，总得 859/1605。将 a 换成 1583 或 1683 都如此，然而这一行每一格的值全变了。[columnRatio](checks/WdL.lean#L510)和[sameCheckDistinctReadings](checks/WdL.lean#L518)同时验证了这两句话。按同一对数字列重建的表天然同比例，拿这张重建表回证比例规则会把译录中最需要查的一行放过去。反过来，[twoLists](checks/WdL.lean#L469)说明有基准行列的正整数表何时可以精确压成两串数和一个公因子。
 
-### 需要多少交叉比较
+### 从相邻两列的配平到整表的比例
 
 下表仅供代入验算。格值取正，份数可累加，并假定交叉后全部进入两份指定的产物。
 
@@ -101,11 +101,11 @@
 
 甲取三份，乙取两份。第一行有 2 × 3 = 3 × 2，第二行有 4 × 3 = 6 × 2。要在同一个交叉上换用别的正份数 u、v，条件是 2u = 3v，随即也有 4u = 6v。[oneBalance](checks/WdL.lean#L427)给出一般证明。一次配平足够的前提，是同一张精确数表下按份数成比例地计量。测量误差、未进两份产物的余量都未入式。
 
-那么甲与丙若没有直接的资料呢？有了甲乙、乙丙两次比较，两行在甲乙上的比相同，在乙丙上的比也相同。消去同一个正的中间量即可得到甲丙的比。更一般地，可以沿着任意有限条比较接过去。[spanningChains](checks/WdL.lean#L448)把这件事同一个等价条件联系起来。凡在每次比较两端都保持的判断，都要在全部列上保持。[linkedTests](checks/WdL.lean#L388)还容许不同列对借助不同的行来接续。
+甲与丙的比例可以经乙传递。给定甲乙、乙丙两次比较，两行在甲乙上的比相同，在乙丙上的比也相同。消去同一个正的中间量即可得到甲丙的比。更一般地，可以沿着任意有限条比较接过去。[spanningChains](checks/WdL.lean#L448)把这件事同一个等价条件联系起来。凡在每次比较两端都保持的判断，都要在全部列上保持。[linkedTests](checks/WdL.lean#L388)还容许不同列对借助不同的行来接续。
 
 若只比较甲乙，可以把 12 改成 11。已比较的地方全对，甲丙的比却改变了。[exactlyEnough](checks/WdL.lean#L407)证明一项必要性。每个已选列对都比过两行时，要使任意两行正数表都能由已选检验推出整表的比例，恰须所有列能由这些比较接起来。某一张真表即便只比较一次也可能恰巧处处有同比。检验的是论证还有多大保证。要回到历史的论断，仍须查当时说的分离包括哪些情形，测得的量怎样被订正和整理。
 
-## 在卷末还能不能继续
+## 1816 年正文的收束与附稿的起点
 
 [GW 12，253 页](https://hegel.idealismedition.com/text?work=gw-12#page-258)结束 1816 年正文。[255 页](https://hegel.idealismedition.com/text?work=gw-12#page-260)的标题是 Beilagen。两处页数较大的引证在附稿中，读它们可以对照正文，不拿来续写正文的次序。
 
@@ -121,19 +121,23 @@
 
 再读[299 页](https://hegel.idealismedition.com/text?work=gw-12#page-306)玫瑰的红和有色，至[309 页](https://hegel.idealismedition.com/text?work=gw-12#page-316)「Dieser Komet ist zurükgekehrt」。读完这句话还要看紧随的「Dieser Komet ist Komet überhaupt」。由一颗返回的彗星到一切彗星，负担一般性的恰在把这里的个别当成代表何物。只许在原主词范围内进行的[换位](../PhilosophyLean/HegelLogicSystem.lean#L7594)，不能省掉这一步。另对照[1816 年本第 165 页](https://hegel.net/hegelwerke/Hegel1816-Wissenschaft_der_Logik-Bd3.pdf#page=175)关于普卢凯的括注。
 
-## 《哲学全书》§96 读到哪里
+## 《哲学全书》§96 在第三版中的末句
 
 检读电子版 [GW 20，133 页](https://hegel.idealismedition.com/text?work=gw-20#page-141)，本次取得的 TEI 将句子收在 und，下一段 [134 页](https://hegel.idealismedition.com/text?work=gw-20#page-142)已是 §97。按[1830 年第三版第 113 页](https://www.e-rara.ch/download/pdf/26175933.pdf#page=174)，§96 在一页中写完。自为有作为同自身的关系是直接性，作为否定者同自身的关系则是自为地存在者，是一。接着说一自身内无区别，由此把他者从自己排除。[另一转写](https://www.hegel-system.de/de/werke/08/08-01.htm#enz-96)也有后半句。缺口只记在查到的转写上，不判作 GW 纸本删节。§97 从一自己同自己的区分讲排斥，§98 才把多者都是一和吸引联系起来。
 
 ## 《法哲学原理》里的理由、劳动和权利
 
-### 援引权威在 §140 c 做了什么
+### §140 c 的或然论与主体的决断
 
-翻到[初印本第 140 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=165)。一种做法只要找得到一个好理由就算许可，例如引用一名神学家的权威。另有人同样能提出相反的理由，最后选择这些理由的还是主体。审查这一点不能用引用人数代替根据。
+在[初印本第 140 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=165)，黑格尔从对别人佯装虔敬写到主体能为自己把恶说成善。或然论是他在这里列出的第一种转法。找到一个好理由，哪怕只是一位神学家的意见，良心就可安稳。即使知道另有神学家的判断同它相去很远，这个理由仍然够用。黑格尔紧接着说，这种看法还承认所举的理由只有 *Probabilität*，旁边容得下至少同样好的别的理由。他在要求拿出理由这件事上还看见一丝客观性，原书写 *Spur von Objectivität*。
 
-[oneAnswerWrong](checks/GPR.lean#L49)就用本书已讨论过的契约。在手的物还归卖者掌握，权属已转给买者，引用者却一致诉诸在手。每个人只给同一个答案，也能答错。[defensibleAndSound](checks/GPR.lean#L71)再问哪一步必须另证。若要求任何可援引的结论都合于指定判准，必须对每一项实际给出的支持查它是否可靠。文本在这里讨论道德判断的主观性，案例用所有权的区别把一个逻辑缺口单独显出来。
+再往下读到[第 141 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=166)，理由很多又互相反对，到底采哪一条便落在主体自身。关键在下一句。此时并没有把由自己决定明说为原则，依然把一条理由说成起决定作用的东西。黑格尔因此还把这种做法归在伪善之内。到 d，写成「意欲善」就够，抽象的善本身不能把行动的内容规定下来，那一项内容又得由特殊的主体性给出。
 
-### 为何再给工作仍可能加重过剩
+[1267](entries/06-GPR.md#1267)只问两个相反的答复中有几个能找出根据。为读跨页的这一步，另以 K 记已知理由，C 记实际采用的理由。要说按 C 作了决定，要求 C 非空，且所取每一条都在 K 中并支持这次答复。[selection](checks/GPR.lean#L181) 证明，一项答复能从 K 中找到支持，恰好足以从中单取一条为它作根据。[excludes](checks/GPR.lean#L202) 保留了黑格尔所说的那一丝限制。若全无已知的支持，怎样挑也得不到该答复。[incompatible](checks/GPR.lean#L191) 则令每条理由只支持一项答复，已知的理由保持不变，换一条作为根据便能作出另一个决定。答复可以有任意多个。这个计算分开了理由是否可得和采了哪一条，尚未表达行为人怎样理解自己所作的决定。
+
+[oneAnswerWrong](checks/GPR.lean#L49) 和 [defensibleAndSound](checks/GPR.lean#L71) 是编者另作的检验。用书中较早讨论的契约，卖者还拿着东西，权属已归买者。若记录只有在手一项，照它裁断会有唯一答复，仍会误断权属。要保证凡有支持的答复都合于所定判准，恰须每一项实际支持都符合该判准。这个例子说明唯一性检验的限度。
+
+### §245 以增加工作来救济贫困时的产品过剩
 
 [初印本第 232 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=257)的 §244 把生计下坠同权利感和靠劳动维生的荣誉联系起来。§245 在本页起头，[第 233 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=258)才展开两种救济。直接供养关系到自立。给工作又增加产量，原来已经有了产品过剩和相应的、自己也生产的消费者不足。若就业又使同一批人有收入，就还得问他们能吸收多少新增产品。
 

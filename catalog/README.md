@@ -66,6 +66,48 @@ The source of the theorem inventory is [theorems.jsonl](../corpus/data/theorems.
 
 The [independent paper](../corpus/paper/Recoverability.pdf) has its own [37 declarations](../corpus/research.csv). The [Kant study](../studies/kant/README.md) has its own [261-declaration audit](../studies/kant/verification/lean-4.8.0.txt). They remain separate from the 4,391 base theorems. The study's references to the same Kantian texts serve a distinct reconstruction. C numbers identify the edited studies of passages, Q numbers the targets in the systematic argument.
 
+## Readings and review records
+
+[Numbered readings](../corpus/notes/README.md) · [Essays by author](../corpus/systems/README.md) · [The 4,737 judgments](../corpus/NUMBERED_REVIEW.md) · [Scope and limitations](../corpus/SEMANTICS.md)
+
+The following queries compare the reviewed translation of a numbered claim with its present wording, return a passage in its essay, and trace the premises of Frege’s final formula. Keep the leading zeros in numbered IDs.
+
+~~~sql
+SELECT t.number, t.verdict, t.shown_back, t.reason, p.claim,
+       p.scope_note, p.formula, p.locator, p.address
+FROM review_trial t JOIN parallel_reading p ON p.id = t.entry
+WHERE t.series = 'numbered' AND p.id IN ('0361', '2540', '4071');
+
+SELECT p.section, p.markdown, r.locator, r.words, r.gloss,
+       r.formula, r.back_translation, r.scope_note, r.source, r.proof_line,
+       s.altered_formula, s.refutation
+FROM reconstruction r JOIN essay_paragraph p USING (author, line)
+LEFT JOIN scope_test s USING (theorem_name)
+WHERE r.theorem_name = 'Read.Wittgenstein.pupil';
+
+SELECT u.premise, b.page, b.reading, b.url
+FROM begriffsschrift_use u JOIN begriffsschrift b ON u.premise = b.number
+WHERE u.result = 133 ORDER BY u.premise;
+
+SELECT * FROM review_counts ORDER BY series, kind;
+~~~
+
+| Table or view | What one row records |
+| --- | --- |
+| `commentary` | One numbered reading, its immediate context, back-translation, limits and source. The 4,391 base numbers and 503 chapter IDs have separate links to the theorem and argument inventories. |
+| `parallel_reading` | The same numbered reading with the current symbolic formula resolved through those links. |
+| `essay_paragraph` | One non-blank line from the 17 essays, including headings. Keys are author and Markdown line. |
+| `essay_reference` | A direct reference to a base theorem in an essay paragraph. |
+| `reconstruction` | One of 548 comparisons linking a passage and essay to a theorem in `systems/arguments`. |
+| `scope_test` | One deliberate change to a formula, with a counterexample and the Lean proof of its negation. |
+| `tractatus`, `tractatus_edition`, `tractatus_entry` | A numbered remark, an edition link, or a link to a numbered reading. Remark numbers are text. Use `position` for the order of the 526 remarks. |
+| `begriffsschrift`, `begriffsschrift_use` | One of Frege’s 133 formulas with its printed location, or a premise used for a result in the replay. |
+| `supplementary_proof` | One theorem from the companion notes, with its path, line and reported standard axioms. |
+| `review_trial` | One presentation to a model session. The displayed Chinese and formula remain as originally judged. E, D and U stand for agreement, difference and uncertainty. |
+| `review_counts` | Counts by series and presentation kind, with distinct targets counted separately. |
+
+The 5,602 recorded presentations comprise `cases` (112), `second` (170), `reader` (583) and `numbered` (4,737). Items recur within and across exercises. Filter on `kind = 'original'` to exclude deliberate changes. A pair of E judgments is a different measure from two identical judgments. These exercises concern the displayed formulas and their Chinese renderings. The cited passages need their own textual review.
+
 ## Local queries
 
 From the repository root run `make database` with Python 3.9 or later. It regenerates [INDEX.md](INDEX.md) and builds `catalog/research.sqlite` locally. The generated binary is ignored by Git. Open it in a SQLite client, or use Python's sqlite3 module. The following queries show the two routes to autonomy and the direct Lean dependencies of the reconstruction of musical notation.

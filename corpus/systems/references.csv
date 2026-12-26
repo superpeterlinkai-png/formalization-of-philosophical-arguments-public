@@ -6,6 +6,7 @@ Kant,从判断的机能到范畴的先验演绎,31,PhilosophyLean.KantCritiques.
 Kant,从判断的机能到范畴的先验演绎,31,PhilosophyLean.KantCritiques.KrV.unityB,PhilosophyLean/KantCritiques.lean,376
 Kant,从判断的机能到范畴的先验演绎,33,PhilosophyLean.KantCritiques.KrV.Analogies1781.schemaAsRestriction,PhilosophyLean/KantCritiques.lean,7364
 Kant,两份同样大小的物质,37,PhilosophyLean.KantCritiques.KrV.Principles1781.degreeSteps,PhilosophyLean/KantCritiques.lean,5384
+Kant,两份同样大小的物质,37,PhilosophyLean.KantCritiques.KrV.noLeastIntensity,PhilosophyLean/KantCritiques.lean,415
 Kant,房屋的观察次序与船的运动,45,PhilosophyLean.KantCritiques.KrV.Analogies1781.onePassCannotDecide,PhilosophyLean/KantCritiques.lean,7578
 Kant,房屋的观察次序与船的运动,45,PhilosophyLean.KantCritiques.KrV.Analogies1781.sufficientAt,PhilosophyLean/KantCritiques.lean,7596
 Kant,房屋的观察次序与船的运动,47,PhilosophyLean.KantCritiques.KrV.Analogies1781.ballOnCushion,PhilosophyLean/KantCritiques.lean,7709
@@ -105,8 +106,8 @@ Hegel,权利的现实性与共同生活,197,PhilosophyLean.RightDevelopment.Stat
 Hegel,权利的现实性与共同生活,197,PhilosophyLean.RightDevelopment.StateIdea.participation_without_projects,PhilosophyLean/HegelSpiritRight.lean,5642
 Hegel,权利的现实性与共同生活,199,PhilosophyLean.RightDevelopment.LastPart.relabel,PhilosophyLean/HegelSpiritRight.lean,6591
 Hegel,权利的现实性与共同生活,199,PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.historyAsSelection,PhilosophyLean/HegelLogicSystem.lean,6814
-Hegel,结尾的三个推论,239,PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.doublePriority,PhilosophyLean/HegelLogicSystem.lean,6834
-Hegel,结尾的三个推论,241,PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.commonRange,PhilosophyLean/HegelLogicSystem.lean,6924
+Hegel,结尾的三个推论,245,PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.doublePriority,PhilosophyLean/HegelLogicSystem.lean,6834
+Hegel,结尾的三个推论,247,PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.commonRange,PhilosophyLean/HegelLogicSystem.lean,6924
 Frege,紧接与沿一个关系跟随,44,PhilosophyLean.Frege.Book.Series.pathIff,PhilosophyLean/FregeRussellBooks.lean,4176
 Frege,紧接与沿一个关系跟随,46,PhilosophyLean.Frege.Book.Admission.formula133,PhilosophyLean/FregeRussellBooks.lean,1718
 Frege,紧接与沿一个关系跟随,46,PhilosophyLean.Frege.Book.Original133.n133,PhilosophyLean/FregeRussellBooks.lean,6817
@@ -325,11 +326,13 @@ Velleman,钦佩学者的理由与共同观看的经验,159,PhilosophyLean.Vellem
 Velleman,钦佩学者的理由与共同观看的经验,159,PhilosophyLean.Velleman.local_grounds,PhilosophyLean/RelativityBooks.lean,191
 Velleman,钦佩学者的理由与共同观看的经验,161,PhilosophyLean.Velleman.side_by_side,PhilosophyLean/RelativityBooks.lean,289
 Velleman,钦佩学者的理由与共同观看的经验,161,PhilosophyLean.Velleman.joint_criterion,PhilosophyLean/RelativityBooks.lean,279
-Velleman,钦佩学者的理由与共同观看的经验,163,PhilosophyLean.Velleman.Seriousness.seriousness_without_a_single_standard,PhilosophyLean/RelativityBooks.lean,2657
-Velleman,钦佩学者的理由与共同观看的经验,163,PhilosophyLean.Velleman.path_improves,PhilosophyLean/RelativityBooks.lean,217
-Velleman,钦佩学者的理由与共同观看的经验,163,PhilosophyLean.Velleman.no_shared_destination,PhilosophyLean/RelativityBooks.lean,245
-Velleman,钦佩学者的理由与共同观看的经验,165,PhilosophyLean.Velleman.CrossReadings.mixed_reverses,PhilosophyLean/RelativityBooks.lean,3732
-Velleman,钦佩学者的理由与共同观看的经验,167,PhilosophyLean.Velleman.Sociality.valuation_needs_a_bridge,PhilosophyLean/RelativityBooks.lean,2457
+Velleman,钦佩学者的理由与共同观看的经验,163,PhilosophyLean.Velleman.CrossReadings.mixed_reverses,PhilosophyLean/RelativityBooks.lean,3732
+Velleman,钦佩学者的理由与共同观看的经验,165,PhilosophyLean.Velleman.Sociality.valuation_needs_a_bridge,PhilosophyLean/RelativityBooks.lean,2457
+Velleman,演说者已经听见表决结果,171,PhilosophyLean.Velleman.Seriousness.simultaneous_not_alternating,PhilosophyLean/RelativityBooks.lean,2528
+Velleman,演说者已经听见表决结果,173,PhilosophyLean.Velleman.Seriousness.two_kinds_of_baselessness,PhilosophyLean/RelativityBooks.lean,2553
+Velleman,演说者已经听见表决结果,177,PhilosophyLean.Velleman.Seriousness.seriousness_without_a_single_standard,PhilosophyLean/RelativityBooks.lean,2657
+Velleman,演说者已经听见表决结果,177,PhilosophyLean.Velleman.path_improves,PhilosophyLean/RelativityBooks.lean,217
+Velleman,演说者已经听见表决结果,177,PhilosophyLean.Velleman.no_shared_destination,PhilosophyLean/RelativityBooks.lean,245
 Weatherson,测量误差给有证成的真信念带来的反例,103,PhilosophyLean.Weatherson.charlotte,PhilosophyLean/RelativityBooks.lean,640
 Weatherson,测量误差给有证成的真信念带来的反例,103,PhilosophyLean.Weatherson.format_sensitive,PhilosophyLean/RelativityBooks.lean,659
 Weatherson,关切对探究起点的影响,143,PhilosophyLean.Weatherson.coraline,PhilosophyLean/RelativityBooks.lean,667

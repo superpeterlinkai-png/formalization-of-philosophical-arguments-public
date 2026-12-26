@@ -224,7 +224,7 @@ prize(blueTrue, ⟨true, true⟩) = 50 ∧ prize(redTrue, ⟨true, true⟩) = 50
 
 反例　[`varyingBasis`](../../PhilosophyLean/RelativityBooks.lean#L1403)
 
-有一组安排，知识都真、两时都知道蓝句，它起初基本，入局便不基本。局内已知又基本恰对应许可排除反例，红真合理、蓝真不合理。
+可使知识在红蓝均真的实际情形全为真，蓝句一直为已知，起初基本，入局后不再基本。局内一项命题已知且基本，当且仅当有一张非空许可表只留它为真的列。每张许可表上逐列最优的选项都合理。在这组安排中，选红真合理，选蓝真不合理。
 
 ~~~text
 ∃(k : (Pair → Prop) → Prop) (basic : 𝔹 → (Pair → Prop) → Prop) (allowed : (Pair → Prop) → Prop) (rat : Pair → Prop) . (∀(p : Pair → Prop) . k(p) ⟶ p(⟨true, true⟩)) ∧ k(blueFixed) ∧ basic(false, blueFixed) ∧ ¬basic(true, blueFixed) ∧ (∀(p : Pair → Prop) . k(p) ∧ basic(true, p) ↔ permitsExclusion(allowed, p)) ∧ (∀(d : Pair → Prop) (a : Pair) . allowed(d) ⟶ Best(prize, d, a) ⟶ rat(a)) ∧ rat(redTrue) ∧ ¬rat(blueTrue)
@@ -1276,7 +1276,7 @@ Immune(historian(false), ⋆) ∧ ¬risky(historian(true), false, ⋆) ∧ (∀(
 
 例证　[`conjunctionGap`](../../PhilosophyLean/RelativityBooks.lean#L3155)
 
-限两张钞票，通常条件已经满足。只查同分，预取都真能过关，预取第一张真不能过关。合取若另查答复途径也过不了关。
+设两张钞票原先同值 v，通常条件已满足，预取一张真会使该张估值升到 h＞v。只查是否仍同分，预取两张都真能过关，只预取第一张真便过不了关。对合取再查答复途径，也过不了关。
 
 ~~~text
 ∀(base : Prop) (v, h : ℕ) . base ⟶ v < h ⟶ verdict(base, v, h, h) ∧ ¬verdict(base, v, h, v) ∧ ¬sameRoute(base, v, h, h)
@@ -2196,7 +2196,7 @@ A 两种行动权重均正。在任何有限长度、任意人次的信念嵌套
 
 推论　[`marie`](../../PhilosophyLean/RelativityBooks.lean#L4347)
 
-若信这项落空的预报会算犯错，而玛丽没有犯错，则任何已达到的门槛都不能保证她相信事件会发生。若仍按门槛归信，又会同时归给她相信和承认可能落空。
+设门槛不超过 999，相信这项落空的预报就会犯错，玛丽没有犯错，且已承认预报可能落空。则达到门槛不能保证她相信预报。若仍假定达到门槛即相信，就会把相信预报和承认它可能落空一起归给她。
 
 ~~~text
 ∀(b, mistake, might : Prop) (threshold : ℕ) . threshold ≤ 999 ⟶ (b ⟶ mistake) ⟶ ¬mistake ⟶ might ⟶ ¬(threshold ≤ 999 ⟶ b) ∧ ((threshold ≤ 999 ⟶ b) ⟶ b ∧ might)
@@ -2896,13 +2896,13 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 校读　[`uniformLength`](../../PhilosophyLean/RelativityBooks.lean#L4587)
 
-在偏移分子 z 介于 0 与 k 时，配合概率是 (k+z)/(2k)，乘 4 得 2+8z/d。
+任给整数 k、z，4(k＋z) 乘 4k 等于 (2·4k＋8z) 乘 2k。
 
 ~~~text
 ∀(k, z : ℤ) . (4 · (k + z)) · (4 · k) = (2 · (4 · k) + 8 · z) · (2 · k)
 ~~~
 
-**范围**　书页 231 把实际距离的一次项系数写成 4。此处恒等式用交叉相乘，概率读法要求 k 为正。
+**范围**　用在书页 231 的算例时，另取 k＞0、d＝4k、0≤z≤k。在相应的均匀区间中，配合概率是 (k＋z)/(2k)。交叉相乘的恒等式使四倍概率等于 2＋8z/d，书中把实际距离的一次项系数写成 4。
 
 ### 4370
 
@@ -3572,13 +3572,13 @@ screened(20, false, false) ∧ ([k : ℤ ≔ 21] [x : ℤ ≔ 16 · 11] 8 · k <
 
 反例　[`twoSurvivingPairs`](../../PhilosophyLean/RelativityBooks.lean#L6268)
 
-任一 L 大于 9，实际格上双方收益都照原表。人的切换点 4 与恒纳入、人的切换点 0 与恒排除，分别在所有容许信号和状态上互为最佳回应。
+任给整数 L＞9，取 k＝L＋1、x＝16(L−9)。在这个 x 上，解释者逐格得分等于原表，人方逐格收益为下注表的十六倍。人的切换点 16k 与恒纳入、切换点 0 与恒排除，这两组在容许的信号和状态范围内都互为最佳回应。
 
 ~~~text
 ∀(loss : ℤ) . 9 < loss ⟶ ([k : ℤ ≔ loss + 1] [x : ℤ ≔ 16 · (loss − 9)] (∀(a, e : 𝔹) . rationalizes(k, x, a, e) = interpreter(a, e)) ∧ (∀(a, e : 𝔹) . take(k, x, a, e) = 16 · betReturn(loss, a, e)) ∧ mutualReplies(k, 16 · k, true) ∧ mutualReplies(k, 0, false))
 ~~~
 
-**范围**　两套逐点最佳回应都挡得住严格改进。高阶不确定让远端有关，还须说明远端应按哪一种解释者目标计分。
+**范围**　把横坐标除以 4k，两个切换点是 4、0。高阶不确定使远端状态也与判断有关，仍须说明远端按哪一种解释者目标计分。
 
 ## 证据、知识和证言推理中的切规则
 

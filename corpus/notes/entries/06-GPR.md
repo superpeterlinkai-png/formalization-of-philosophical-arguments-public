@@ -116,7 +116,7 @@
 
 推论　[`willing_as_mediation`](../../PhilosophyLean/HegelSpiritRight.lean#L592)
 
-若一项内容可自设，则凡从空位起并随意志活动封闭的每个范围都包含的状态，恰是从已设该项可达者。空位还可到达不同状态，且单看末态判不出原先是否出现该规定。
+若一项内容可自设，则凡从空位起并随意志活动封闭的每个范围都包含的状态，恰是从已设该项可达者。空位还可到达不同状态，且单看末态判不出含末态在内的整个历程中是否出现过该规定。
 
 ~~~text
 ∀(A, X : 𝒰) (canSet : A → X → Prop) (a : A) (x : X) . canSet(a, x) ⟶ (∀(v : Will(A, X)) . ImpliedByPurpose(Volition(canSet), mk(a, none), v) ↔ Develops(Volition(canSet), mk(a, some(x)), v)) ∧ (∃(v : Will(A, X)) . Develops(Volition(canSet), mk(a, none), v) ∧ v ≠ mk(a, none)) ∧ ¬Expresses(result, Retains(λ(v : Will(A, X)) . v = mk(a, some(x))))
@@ -632,13 +632,13 @@
 
 反例　[`empty_title`](../../PhilosophyLean/HegelSpiritRight.lean#L2416)
 
-若去掉所有人必须保有使用的限制，可将唯一用途全给甲、名义所有权只给乙，乙连一项使用也无。
+任取相异的甲乙。可使使用权排他，甲享有唯一一项使用权而没有名义权属，乙有名义权属却无一项使用权。
 
 ~~~text
 ∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ (∃(right : A → 𝟙 → Prop) (title : A → Prop) . (∀(i, j : A) (x : 𝟙) . right(i, x) ⟶ right(j, x) ⟶ i = j) ∧ (∀(x : 𝟙) . right(a, x)) ∧ title(b) ∧ ¬title(a) ∧ ¬(∃(x : 𝟙) . right(b, x)))
 ~~~
 
-**范围**　这个反例展示权属表与使用完全分离的代价，原书恰在质疑这种空名。
+**范围**　未规定第三人是否有名义权属。这个例子省去了所有人必须保有使用的条件，原书恰在质疑这种空名。
 
 ## 价值比较和不使用的时间
 
@@ -664,7 +664,7 @@
 
 反例　[`disuse`](../../PhilosophyLean/HegelSpiritRight.lean#L2444)
 
-即使后一次没有使用，若前一次有标记，则含两刻的时段有意志表现，单看后一次没有。即便不计标记，也不能从后一次是否使用读出整段有无使用。
+任取相邻的 n 与 n 加一两个时刻。设始终没有使用，只有 n 时刻有标记。含两刻的时段能见意志表现，单看后一刻却见不到。另把标记全部撤去，让使用情况变化，也无法只凭后一刻的使用判定整段是否有使用。
 
 ~~~text
 ∀(n : ℕ) . [never : ℕ → Prop ≔ λ(x : ℕ) . ⊥] [atN : ℕ → Prop ≔ λ(t : ℕ) . t = n] ¬never(n + 1) ∧ Evidence(never, atN, n, n + 1) ∧ ¬Evidence(never, atN, n + 1, n + 1) ∧ ¬Expresses(λ(u : ℕ → Prop) . u(n + 1), λ(u : ℕ → Prop) . Evidence(u, never, n, n + 1))
@@ -784,7 +784,7 @@
 
 例证　[`distinct_wills`](../../PhilosophyLean/HegelSpiritRight.lean#L2691)
 
-三物本都属甲，可以甲有愿给而乙不取的物，乙也有愿取而甲不给的物，只有第三物完成权属改变。
+甲乙相异，且彼此承认。任给满足这一条件的承认关系，三物起初均由甲占有、归甲所有，都可以安排如下意愿。甲有愿给而乙不取的物，乙有愿取而甲不给的物。恰是第三物可以完成把权属从甲转给乙的手续。
 
 ~~~text
 ∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(ack : A → A → Prop) . Mutual(ack, a, b) ⟶ ([h : Option(𝔹) → Holding(A) ≔ λ(x : Option(𝔹)) . mk(some(a), some(a))] ∃(give, take : Option(𝔹) → Prop) . (∃(x : Option(𝔹)) . give(x) ∧ ¬take(x)) ∧ (∃(y : Option(𝔹)) . take(y) ∧ ¬give(y)) ∧ (∀(x : Option(𝔹)) . (∃(k : Holding(A)) . Settled(ack, h(x), proposal(a, b, give, take, x), k) ∧ title(k) = some(b) ∧ title(k) ≠ title(h(x))) ↔ x = none)))
@@ -796,7 +796,7 @@
 
 反例　[`unanimity_and_scope`](../../PhilosophyLean/HegelSpiritRight.lean#L2714)
 
-可使两段服务各自能说定，合起来人人都同意且已表达合意，却不能有效转让全部。
+任取彼此承认的甲乙，起初由甲占有并享有权属。可安排两段服务，各自都能说定，合起来人人都同意且已表达合意，却没有任何有效转让的结果。
 
 ~~~text
 ∀(A : 𝒰) (a, b : A) (ack : A → A → Prop) . Mutual(ack, a, b) ⟶ ([h : Holding(A) ≔ mk(some(a), some(a))] ∃(u, v : 𝔹 → Prop) . (∃(k : Holding(A)) . Settled(ack, h, service(a, b, u), k)) ∧ (∃(k : Holding(A)) . Settled(ack, h, service(a, b, v), k)) ∧ ([both : Pact(A) ≔ service(a, b, λ(t : 𝔹) . u(t) ∨ v(t))] (∀(i : A) . consents(both, i)) ∧ Agreed(both) ∧ ¬(∃(k : Holding(A)) . Transfer(h, both, k))))
@@ -828,7 +828,7 @@
 
 概念与条件　[`loss_boundary`](../../PhilosophyLean/HegelSpiritRight.lean#L2775)
 
-按让出值计，损失超过一半恰好当收入两倍还小于让出值。恰为两倍时已不等值却未越界，此时再让出一单位就越界。
+让出和所得都以自然数计，损失超过让出价值一半，恰好当所得的两倍还小于让出值。若所得为正，恰好让出所得的两倍时双方已不等值，损失却未越界。这时再多让出一单位就越界。
 
 ~~~text
 ∀(v, w, n : ℕ) . (BeyondHalf(v, w) ↔ w + w < v) ∧ (¬BeyondHalf(2 · (n + 1), n + 1) ∧ 2 · (n + 1) ≠ n + 1) ∧ BeyondHalf(2 · (n + 1) + 1, n + 1)
@@ -1460,7 +1460,7 @@
 
 推论　[`further_ends`](../../PhilosophyLean/HegelSpiritRight.lean#L3508)
 
-若从给定目的可达的每一目的又可通向后一个，且每次都使某自然数等级上升，则可达等级比起点多任给数都办得到，没有共同上界。
+若从给定目的可达的每一目的都可通向下一目的，且每走一步某个自然数等级都严格上升，则任给自然数 n，都有可达目的的等级比起点至少高 n 级，因而可达等级没有共同上界。
 
 ~~~text
 ∀(X : 𝒰) (means : X → X → Prop) (x : X) . (∀(y : X) . Develops(means, x, y) ⟶ (∃(z : X) . means(y, z))) ⟶ (∀(level : X → ℕ) . (∀(y, z : X) . means(y, z) ⟶ level(y) < level(z)) ⟶ (∀(n : ℕ) . ∃(y : X) . Develops(means, x, y) ∧ level(x) + n ≤ level(y)) ∧ ¬(∃(bound : ℕ) . ∀(y : X) . Develops(means, x, y) ⟶ level(y) ≤ bound))
@@ -1472,7 +1472,7 @@
 
 反例　[`series_and_motive`](../../PhilosophyLean/HegelSpiritRight.lean#L3533)
 
-有回报时的行动可以每次完全相同，撤去回报后一人每次仍做，另一人每次都不做。仅凭有回报的整段历史读不出是否次次无回报便不做。
+可有两套行动方式。有回报时两者每次都做，撤去回报后第一种每次仍做，第二种每次都不做。仅凭有回报时的全部行动，判不出是否每逢有回报会做，无回报就不做。
 
 ~~~text
 [history : (ℕ → 𝔹 → Prop) → ℕ → Prop ≔ λ(p : ℕ → 𝔹 → Prop) (t : ℕ) . p(t, true)] (∃(p, q : ℕ → 𝔹 → Prop) . (∀(n : ℕ) . history(p, n) ∧ history(q, n)) ∧ (∀(n : ℕ) . p(n, false) ∧ ¬q(n, false))) ∧ ¬Expresses(history, Mercenary)
@@ -1642,7 +1642,7 @@
 
 > Heuchelei
 
-行为人明知禁令并且拿所为与之比较，明白自己的恶，又把行为向别人说成善，几个环节哪些能由旁人所见判断。
+行为人知道禁令，把所为同禁令相比，明白自己的行为是恶的。§140 b 另加上对外的表示，他把自己说成善良、虔敬。模型分记公开的表示和行为人自己已作的比较。
 
 ### 1266
 
@@ -1656,13 +1656,13 @@
 
 **范围**　是否知道规则、有没有作比较仍可变化。比较由独立项表示，未要求它一定正确反映行为。
 
-## 或然论中相反的神学判断都可提供理由
+## 或然论中的好理由与良心的安稳
 
 [§140 说明 c，初印本 140–141 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#A490>)
 
 > die Autorität eines Theologen
 
-§140 说明 c 以援引某位神学家的权威为例。即使知道另有神学家判断相反，或然论仍容许凭这一项好理由就认定行动可行，良心可以安稳。下例检验“能找到理由”对两个相反答复的筛选作用。
+或然论容许主体凭找到的一个好理由就安心行事。黑格尔举某位神学家的判断为例，即使明知其他神学家的意见相去甚远，这项根据也可派上用场。他还承认要求以理由为准尚有一丝客观性。下例把可找出的理由分别列在它们所支持的答复下。
 
 ### 1267
 
@@ -1674,7 +1674,7 @@
 ∀(I : 𝒰) (evidence : I → 𝔹 → Prop) . (∃(b : 𝔹) . Defensible(evidence, b) ∧ (∀(c : 𝔹) . Defensible(evidence, c) ⟶ c = b)) ↔ (∃(i : I) (b : 𝔹) . evidence(i, b)) ∧ ¬(∃(i, j : I) . evidence(i, true) ∧ evidence(j, false))
 ~~~
 
-**范围**　同一来源也可能两边都支持。这只是可援引性的唯一性检验，未验证理由真实或充分，更未凭引用者身份下判断。
+**范围**　允许同一项理由支持不同答复。这里只检验有理由支持的答复是否唯一。校记另列已知理由与实际采用的理由，回看第 140 页末跨到第 141 页的句子。
 
 ## 从行动中可取的一面到目的与手段的评价
 

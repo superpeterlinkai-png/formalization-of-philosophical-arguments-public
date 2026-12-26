@@ -14,7 +14,7 @@
 
 这留下一个值得细问的分歧。戴德金说造一个由切分充分规定的数，继而规定怎样判两个这样的数相同。罗素在[第 72–73 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)径取某种下段作数。若问「造」字是否已经给出了可充当对象的东西，可以在这里继续争论。若说戴德金先假定一切序列都已有边界，或只许愿实数连续，便读不出第 13–19 页为什么得写那两份证明。
 
-## 假定有公度，哪一句会变得荒唐
+## 对角线可通约的假设与奇偶相等
 
 [亚里士多德《分析前篇》I.23，41a21–32](<https://aristotle.johnhboyer.com/APr/book/1/#L41a-21>) 只就反证举例。先认对角线可通约，会推出奇数与偶数相等。那里未逐行写出怎样转成数的等式。[I.31，46b26–37](<https://aristotle.johnhboyer.com/APr/book/1/#L46b-26>) 又用同一例说明为什么单凭分类得不到所求。另见[亚里士多德章](../systems/Aristotle.md)。
 
@@ -27,7 +27,7 @@
 
 故 0 < u′ < u。再把式子代入，有 tu′ = ut′。由交叉积可知 t′ 也正，且仍有 t′² = Du′²。书上把后一式直接整理成 (λ² − D)(t² − Du²) = 0。[`Roots.shorter`](checks/Dedekind.lean) 保留同一换元，用交叉积避开自然数减法可能截去负值的问题。`bracketNat` 先找相邻的两个平方，`rationalIntegral` 在分母上归纳。不需要先有一个可开方的实数域。
 
-## 没有相等的，还有没有最近的
+## 平方趋近二的有理数列
 
 在 2 的例子上，罗素[第 68 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=80>) 说取平方根的十进小数可以逐位算下去，任给精度，往后所有项的平方误差都可以小于它。项目用的具体递推是把 (m,n) 换成 (m+2n,m+n)。一步把 m²−2n² 变号，走两步又回到同一侧。从 (1,1) 起得到 1、3/2、7/5、17/12、41/29……隔项看，一列往上，一列往下。这只是提供一套达到所说精度的计算。第 68 页没有指定这条递推。
 
@@ -41,7 +41,7 @@
 
 ## 同一有理数给两种切分
 
-把一放到下类，小于等于一的数全属下类。把一放到上类，下类中的数全都小于一。戴德金[第 12、15–16 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=25>) 明说这种差别不算本质差别。怎样才能照他的意思消去这个自由？
+把一放到下类，小于等于一的数全属下类。把一放到上类，下类中的数全都小于一。戴德金[第 12、15–16 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=25>) 明说这种差别不算本质差别。下类的一端是否包括一，取严格内部以后就看不出了。
 
 对下类 F 取所有严格早于 F 某一项的项，写作 F°。两类都有项，原序稠密、两头没有端点，则 F° 仍有项，向下封闭且无最大项。[`Sections.identify`](checks/Dedekind.lean) 证明
 
@@ -60,9 +60,9 @@
 
 罗素[第 73 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=85>) 取一族段，把进入至少一段的项全收起来。这是包含序中的上确界。用全体开下段作域，空段与全段均可出现。想在只含非空真段的域里也这样求，原来这族得非空且有共同上界，或另证并段本身仍有两侧。
 
-## 什么时候应该取等号
+## 戴德金的加法与和的下类
 
-[戴德金 §6 第 19–20 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=32>) 把 c 放入和的下类，只要可以在原来两个下类里各取 a、b，使 c ≤ a+b。两个下类都收了一，就能收进二。若先按罗素的办法把两个下类都改成严格小于一，再逐对相加，怎么也收不进二。两本书给一加一算出了两个数吗？
+[戴德金 §6 第 19–20 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=32>) 把 c 放入和的下类，只要可以在原来两个下类里各取 a、b，使 c ≤ a+b。两个下类都收了一，就能收进二。若先按罗素的办法把两个下类都改成严格小于一，再逐对相加，怎么也收不进二。这两种写法在端点二的归属上留下了与加数相同的差别。
 
 [`closedEndpoint` 和 `sumComparison`](checks/Dedekind.lean) 在正比上证明，先按戴德金的规则算，再取严格内部，同先各取严格内部再逐对相加，结果一项不差。关键一步是若 0 < c < a+b，将 a、b 都乘以 c/(a+b)，两项都严格缩小，和又正好是 c。戴德金自己在两个有理数的例子里，是把与 c 所差的量对半，从两项各减去一半。他有负数和零可用。这里只在正比中计算，按比例缩小能避免从一个很小的正比减去太多。
 
@@ -70,7 +70,7 @@
 
 `Product.recovers` 把这个平方同嵌入的自然数 D 接了起来。非负段若平方相同便相同，因为对每个正比 p，检查 p² 是否在平方段里就能知道 p 在不在原段。用结合律、交换律，两根的积与乘积的根平方相同，于是相等。`exampleOnPageTwenty` 代回 2、3、6，也分别检查三处都没有有理界点。这一证明用了下段算术的性质，与先把根式运算当作合法变形再来说明它的做法有别。
 
-## 「段多于项」有几种读法
+## 段与项的对应中漏掉的段
 
 在[《导论》第 72 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)，罗素说有戴德金空隙的序列将给出比它的项更多的段。每个项已经给了一段，无界点的段就额外多了出来。这里的一次对应确有遗漏。如果把「更多」读成基数严格较大，便需要排除一切别的配法。
 

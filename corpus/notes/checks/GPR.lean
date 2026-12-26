@@ -163,4 +163,47 @@ theorem independentView :
   · rintro ⟨(_|_),(_|_)⟩ <;> decide
   · exact lost_distinction (a := (true,true)) (b := (false,true)) rfl rfl Bool.false_ne_true
 
+/- §140, remark c, first printing pp. 140–141. "Spur von Objectivität":
+a ground still has to be produced. Distinguish the range of available
+grounds from the one followed. No rating of persons occurs here. -/
+namespace Grounds
+
+variable {G A : Type}
+
+def usable (known : G → Prop) (supports : G → A → Prop) (a : A) :=
+  ∃ g, known g ∧ supports g a
+
+def followsOne (known chosen : G → Prop) (supports : G → A → Prop) (a : A) :=
+  (∃ g, chosen g) ∧ ∀ g, chosen g → known g ∧ supports g a
+
+/-- Each recorded choice needs a ground. Restricting the choice to a
+single known ground leaves precisely the original range of answers. -/
+theorem selection (known : G → Prop) (supports : G → A → Prop) (a : A) :
+    usable known supports a ↔ ∃ g, followsOne known (fun h => h = g) supports a := by
+  constructor
+  · rintro ⟨g,k,s⟩
+    exact ⟨g,⟨g,rfl⟩,by rintro _ rfl; exact ⟨k,s⟩⟩
+  · rintro ⟨g,_,h⟩
+    exact ⟨g,h g rfl⟩
+
+/-- The agent knows every ground and each ground favours just one answer.
+Nevertheless, which answer is adopted can depend on the selected ground. -/
+theorem incompatible (a b : A) (diff : a ≠ b) :
+    ∃ (known left right : A → Prop) (supports : A → A → Prop),
+      (∀ g, known g) ∧ (∀ g x y, supports g x → supports g y → x = y) ∧
+      followsOne known left supports a ∧ followsOne known right supports b ∧
+      ¬ followsOne known left supports b ∧ ¬ followsOne known right supports a := by
+  refine ⟨fun _ => True, fun g => g = a, fun g => g = b, (· = ·),
+    fun _ => trivial, fun _ _ _ e f => e.symm.trans f,
+    ⟨⟨a,rfl⟩,fun _ h => ⟨trivial,h⟩⟩, ⟨⟨b,rfl⟩,fun _ h => ⟨trivial,h⟩⟩,
+    fun h => diff (h.2 a rfl).2, fun h => diff (h.2 b rfl).2.symm⟩
+
+/-- When a ground is mandatory, a completely ungrounded answer is still excluded. -/
+theorem excludes {known chosen : G → Prop} {supports : G → A → Prop} {a : A}
+    (gap : ∀ g, known g → ¬ supports g a) : ¬ followsOne known chosen supports a := by
+  rintro ⟨⟨g,c⟩,h⟩
+  exact gap g (h g c).1 (h g c).2
+
+end Grounds
+
 end Recheck.GPR

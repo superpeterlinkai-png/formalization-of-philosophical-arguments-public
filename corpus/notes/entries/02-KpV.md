@@ -1008,13 +1008,13 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 例证　[`scopeSteps`](../../PhilosophyLean/KantCritiques.lean#L2214)
 
-一个人有某好恶且该规定对他有效，仍可有同好者不受它约束。另一规定可覆盖全部同好者，却仍非普遍有效。
+两个主体、两种条件的模型里可以有这样的两条规定。指定主体在指定条件下有某种喜好，第一条规定在此有效，却没有覆盖所有具此喜好的主体与条件组合。第二条覆盖全部具此喜好的组合，仍未覆盖一切组合。
 
 ~~~text
 ∃(likes, v, w : 𝔹 → 𝔹 → Prop) . likes(true, true) ∧ v(true, true) ∧ ¬Shared(likes, v) ∧ Shared(likes, w) ∧ ¬Universal(w)
 ~~~
 
-**范围**　Shared 以具同一好恶作适用条件，检验三种覆盖面。两次差异由两条不同规定给出。
+**范围**　证明为第一条规定选的是换了主体仍有同好而规定失效。式子也允许主体不变而条件改变。
 
 ### 0394
 
@@ -1064,7 +1064,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 推论　[`indifference`](../../PhilosophyLean/KantCritiques.lean#L4391)
 
-若自身作为成员接受某秩序就必须有人能援助自己，而漠然者一概不援助自己，则没有自己身处其中、所有成员都漠然且自己能接受的秩序。
+若自身作为成员接受某秩序，就须有该秩序中的成员援助自己。若漠然者一概不援助自己，就没有自己身处其中、所有成员都漠然且自己能接受的秩序。
 
 ~~~text
 ∀(W, A : 𝒰) (member, indifferent, accept : A → W → Prop) (aids : A → A → W → Prop) (self : A) . (∀(w : W) . member(self, w) ⟶ accept(self, w) ⟶ (∃(a : A) . member(a, w) ∧ aids(a, self, w))) ⟶ (∀(a : A) (w : W) . indifferent(a, w) ⟶ ¬aids(a, self, w)) ⟶ ¬Pass(member, indifferent, accept, self)
@@ -1644,7 +1644,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 推论　[`remainingBranch`](../../PhilosophyLean/KantCritiques.lean#L5965)
 
-在上述条件下若纯自然秩序还不保证有德必得相称幸福，则所列四路的析取成立，恰好当经中介的联结成立。
+设立法原则对每一主体在所有条件下都有效。审慎原则的适用以某种欲求为条件，而有主体在某些条件下并无这种欲求。再设自然秩序不保证有德者必得相称的幸福。则所列四路的析取成立，恰好当经中介的联结成立。
 
 ~~~text
 ∀(A, I, W : 𝒰) (l : Legislation(A, I)) . Universal(valid(l)) ⟶ (∀(prudence : A → I → Prop) . Material(prudence) ⟶ (∀(o : Order(W)) . ¬NaturalNecessity(o) ⟶ (∀(mediated : Prop) . Alternatives(l, prudence, o, mediated) ↔ mediated)))
@@ -1936,7 +1936,7 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 反例　[`plateau`](../../PhilosophyLean/KantCritiques.lean#L6236)
 
-任取有限截止点，可有一历程一直存续，在此前逐步符合预期，已达到者也都保留，却有些要求始终达不到。
+任取有限截止点，可让历程一直存续。在第 n 步，只要 n 不超过截止点，达到的要求就恰是编号不大于 n 的各项。在整个历程中，已达到的要求从此总能保留，仍有要求始终达不到。
 
 ~~~text
 ∀(limit : ℕ) . ∃(met : ℕ → ℕ → Prop) . Continuance(progressModel, true) ∧ (∀(k, n : ℕ) . n ≤ limit ⟶ (met(k, n) ↔ k ≤ n)) ∧ (∀(k, n, m : ℕ) . met(k, n) ⟶ n ≤ m ⟶ met(k, m)) ∧ ¬EventuallyAll(met)
@@ -2144,7 +2144,7 @@ Need(possibleOrders, throughAuthor(distribution)) ∧ (∃(w : 𝔹) . speculati
 
 反例　[`admirer`](../../PhilosophyLean/KantCritiques.lean#L6476)
 
-给定一种愿望所指的描述，可使两种情形都热望，所设实存者也都符合这种描述，却不能保证有热望就有相应实存者。
+给定至少有一个候选对象符合的愿望描述，可让两种情形里都有热望，所有实际存在的对象都符合这项描述，仍不能保证只要有热望就有实存对象。
 
 ~~~text
 ∀(X : 𝒰) (desired : X → Prop) . (∃(x : X) . desired(x)) ⟶ (∃(yearns : 𝔹 → Prop) (real : 𝔹 → X → Prop) . (∀(b : 𝔹) . yearns(b)) ∧ (∀(b : 𝔹) (x : X) . real(b, x) ⟶ desired(x)) ∧ ¬(∀(b : 𝔹) . yearns(b) ⟶ (∃(x : X) . real(b, x))))
@@ -2244,13 +2244,13 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 反例　[`noComparativePrediction`](../../PhilosophyLean/KantCritiques.lean#L8286)
 
-可有法则动机带来有价值行为的一例，利益动机下全无这种价值却全都合规，而法则动机下仍有不合规的一例。
+可以有两套方案。诉诸法则的方案有一次回应具道德价值，也有一次没能合规。诉诸利益的方案每次都合规，却无一次具这种价值。
 
 ~~~text
 ∃(law, gain : 𝔹 → 𝔹) . (∃(x : 𝔹) . Worth(response(law, form, x))) ∧ (∀(x : 𝔹) . ¬Worth(response(gain, matter, x))) ∧ (∀(x : 𝔹) . conforms(response(gain, matter, x))) ∧ ¬(∀(x : 𝔹) . conforms(response(gain, matter, x)) ⟶ conforms(response(law, form, x)))
 ~~~
 
-**范围**　教育成效只观察合规率时，不能把道德价值高低直接排成相同的成效次序。
+**范围**　前一方案只在合规时按法则的形式规定动机。不合规时，模型也把实际动机记作质料。由合规率比较教育成效，仍读不出道德价值的大小。
 
 ### 0479
 
@@ -2280,7 +2280,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 反例　[`preparation`](../../PhilosophyLean/KantCritiques.lean#L8244)
 
-任给一段正的初期长度，都有两条外观始终合规、初期动机同为求福的历程。一条此后一直出于义务，另一条始终达不到这样的阶段。
+任给一段正的初期长度，都可有两条始终合规的历程，初期每一步的行为逐项相同，动机都包含求福。一条从紧接着的那一步起始终具道德价值，另一条始终达不到这样的阶段。
 
 ~~~text
 ∀(i : ℕ) . ∃(a, b : ℕ → Deed) . (∀(n : ℕ) . n < i + 1 ⟶ a(n) = b(n) ∧ HappinessMotive(a(n))) ∧ (∀(n : ℕ) . conforms(a(n)) ∧ conforms(b(n))) ∧ SteadyFrom(a, i + 1) ∧ ¬(∃(k : ℕ) . SteadyFrom(b, k))
@@ -2292,7 +2292,7 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 反例　[`receptivityLimit`](../../PhilosophyLean/KantCritiques.lean#L8314)
 
-任取练习集和有限考察期，两名学生都可爱好判断且逐例评对，早期行为完全相同、都有道德价值，毕生合规表现相同，却只有一人后来稳定出于义务。
+任给练习集和有限考察期，两名学生都可爱好作判断且逐例评对，考察期内的行为完全相同且都有道德价值，毕生合规表现也相同。其中一人从第零步起每次行动都有道德价值，另一人却从未达到此后每次都有道德价值的状态。这些观察条件决定不了以后能否稳定做到这一点。
 
 ~~~text
 ∀(X : 𝒰) (cases : X → Deed) (i : ℕ) . ∃(a, b : Pupil(X)) . Trained(cases, a) ∧ Trained(cases, b) ∧ Evidence(i, a, b) ∧ (∀(n : ℕ) . n < i ⟶ Worth(practice(b, n))) ∧ SteadyFrom(practice(a), 0) ∧ ¬(∃(k : ℕ) . SteadyFrom(practice(b), k)) ∧ ¬Settled(Evidence(i), λ(p : Pupil(X)) . ∃(k : ℕ) . SteadyFrom(practice(p), k))

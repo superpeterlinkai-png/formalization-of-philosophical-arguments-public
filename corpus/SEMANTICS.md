@@ -2,6 +2,12 @@
 
 [56 条逐项对读](READINGS.md) · [康德的 21 项命题与 23 条论证](../studies/kant/correspondence/Index.md) · [原始评阅记录](data/back_translation_review.json) · [Lean 范围检验](TranslationTests.lean)
 
+## 4,737 条编号命题的评阅
+
+[逐书结果和修订](NUMBERED_REVIEW.md)把原来 4,391 条基础命题与七章 346 条主命题逐一交给 25 个分开的同模型 AI 会话。**修订前 4,625 条判为相符（97.6%），103 条有差异，9 条存疑**。每条只评一次。评阅时能查定义摘录，未给原段和范围说明。这个分母适合回答「这些中文回译有多少条被判为保留了所给公式的意思」。它不衡量原文诠释的准确率。现行回译改动后仍保留旧判词。
+
+例如[第 4071 条](notes/entries/14-Velleman.md#4071)的证明给两种「已经察觉」的记录排了先后。命题只写其中一种和正在投入的时间有重叠，另一种没有重叠。回译从证明抄进了「提前」「后来」。[演说者何时获悉表决结果](notes/Inquiry.md#在话说完以前获悉表决结果)再回到维勒曼第 121–122 页，把 *they coexist* 和 *after having realized* 分开建模。这里须先读清公式，才看得见它同原段相距的那一步。
+
 ## 怎样读一条记录
 
 [逐条核读](notes/README.md)把一个段落里的发言者、例子、推导和异议放回上下文。[十七篇读本](systems/README.md)沿著述追溯概念和论证的变化。读到一个重构，可以从原典位置进入本段，读回译时核对条件限制谁，前后两次所指是否须是同一对象，原句说的是可能、应当还是已经发生。再看 Lean 声明中写了哪些条件，证明为满足存在量词具体选了什么。
@@ -37,7 +43,7 @@ Uncertain ratings 0. Revised after review C01.
 
 ## Reproducing the checks
 
-Run `make check` at the repository root with Lean 4.8.0. The [review script](tools/semantic_review.py) recounts the fixed judgments and checks the current wording against the logged revisions. It never assigns semantic scores to new prose. To reconstruct a presentation, follow the reviewer's order in the JSON file. Use the baseline text and apply the specified replacement only for the named group.
+Run `make check` at the repository root with Lean 4.8.0. From `corpus/`, use `python3 -B tools/numbered_review.py --packets /tmp/numbered` to reconstruct the 25 numbered packets. Use [reader_review.py](tools/reader_review.py) for the 548 readings in the essays and [review_rounds.py](tools/review_rounds.py) for the 85-item sample with the same flag. These scripts verify the original packet digests. The [review script](tools/semantic_review.py) recounts the fixed judgments and checks the current wording against the logged revisions. It never assigns semantic scores to new prose. To reconstruct a presentation, follow the reviewer's order in the JSON file. Use the baseline text and apply the specified replacement only for the named group.
 
 The [notation reader](tools/logic_check.py) translates the 4,391 base formulas with the [31 editorial corrections](../catalog/annotations.json). For each translated proposition Lean checks the current theorem as a proof of that type. The inventory supplies namespace information. The archived signature is checked separately. Eight well-typed alterations test sensitivity to changed conditions, direction and scope. Type agreement cannot tell whether a premise captures an author's argument.
 

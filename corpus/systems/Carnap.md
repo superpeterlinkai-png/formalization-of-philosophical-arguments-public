@@ -20,7 +20,7 @@
 
 [第四部分](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1924-1.pdf#page=33>) 设 g 只收物理世界中配到了原初感觉的那些项。如果在 g 内就有从一部分决定另一部分的规律，把配属关系代回去，即使一项可以配到多项，也会对原初感觉的组合有某种限制。这跟他先前对原初感觉的判断冲突。因此他把 g 算入一类内部没有这种决定律的集合，名为自由类。这里要查的前提非常强，包括原初层次是否连这样的限制也没有，以及代回去是否真能留下限制。还要看他怎样靠视野中一片与物体表面一片相配，给 g 取得维数的下界。
 
-决定度的计算须对照[原刊第 129 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=25>) 和[转写本第 35–36 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1924-1.pdf#page=35>)。取一个点所落入的各自由类在该点的最大维数 p，原刊印着 p ≥ 3。转写本这里出现等号，紧接着几处不等号也不全。按原刊，总维数 D 减 p 是该点的决定度。若要引进他所说的齐次一阶决定关系，便有 D − p = 1，因而 D ≥ 4。原刊下一行也说「至少」。[dimensions](arguments/Carnap.lean#L174) 给出何时恰好是四。[moreSpace](arguments/Carnap.lean#L177) 另取一个时间维和四个空间维，仍满足这一步的数字条件。
+决定度的计算须对照[原刊第 129 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=25>) 和[转写本第 35–36 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1924-1.pdf#page=35>)。取包含 E 的各个自由类在 E 处的维数，记其中最大者为 p。两份页图都印作 p ≥ 3。总维数 D 减 p 是这一点的决定度，至多为 D − 3。卡尔纳普随即说，我们并不被迫选择他接下来要引入的规律。若为构造第二世界选定齐次一阶的决定关系，便有 1＝D − p ≤ D − 3，因而 D ≥ 4。接下来的 *mindestens* 也明说「至少」。[dimensions](arguments/Carnap.lean#L174) 给出何时恰好是四。[moreSpace](arguments/Carnap.lean#L177) 另取一个时间维和四个空间维，仍满足这一步的数字条件。
 
 末段把论证分为两向。要这样的因果性，空间不能少于三维。若我们给空间的维数不超过三，决定度也不能高过一。选择这种因果性本身，他说我们并非受迫。从视野维数经自由类得到的下界，和对空间所取的上界，在这里各自承担了一次推论的前提。
 
@@ -192,7 +192,7 @@ D1 固定两种语言、理论公设 T、对应规则 C，准许借一组先有�
 
 [stronger](arguments/Carnap.lean#L312) 检查集合包含的方向。甲蕴涵乙，乙排除的甲全排除。[added](arguments/Carnap.lean#L316) 改问在甲以后听到乙新增什么，找那些本来合甲、现在不合乙的状态就行。若只有两种等权情形，肯定句排去这一种，否定句排去另一种，报出一个数来却一样。[differentClaims](arguments/Carnap.lean#L377) 正好用交换两种情形得到这一对。自相矛盾的句子排除全部情形，在这个尺度上内容最大。这个结果来自以所排除的情形计量内容，计算中没有把消息本身的真假列作条件。
 
-[第九节表五的原报告版面](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=35>) 与报告前页公式之间有一处栏目次序的差异。六个基本的是非问题有六十四种完整答法，这里按等权。每次另排除一种。听到第 m 条，累计排去 m/64，每次增加 1/64。表头先印累计、再印增量，数字却在第一栏一路是 1/64，第二栏逐步增加。[1964 年版同表](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1964-1.pdf#page=35>) 的数据次序已经同公式相合。按前页公式复核，[tableFive](arguments/Carnap.lean#L325) 从第二条起每步都能查出差别。只取第一行作测试，两栏碰巧相同。
+[报告第 31 页表五](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=35>)把步数 m 列在第一栏。六个基本的是非问题有六十四种完整答法，这里按等权。每次另排除一种。听到第 m 条，累计排去 m/64，每次增加 1/64。表头先印累计、再印增量，第二栏的数字却一路是 1/64，第三栏逐步增加。[这份报告所附的补充勘误第 4 条](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=53>)已明说对调第二、三栏的数值。按此改正，第三步的累计量为 3/64，这一步增加的仍为 1/64。[1964 年版同表](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1964-1.pdf#page=35>) 的数据次序已经同公式相合。按前页公式复核，[tableFive](arguments/Carnap.lean#L325) 从第二条起每步都能查出差别。只取第一行作测试，两栏碰巧相同。
 
 另一个尺度 inf 取剩余份额倒数的以二为底的对数。第六十二条后还剩两种，共五个单位。又排去一种，共六个单位。再排最后一种，就矛盾了。[lastUnit](arguments/Carnap.lean#L328) 检查前两个幂次和最后分母归零的差别。最后一栏将这种尺度延伸为无穷。由两种缩为一种时，剩余份额减半，所以增加一个单位。由一种减到零时，已没有可以这样比较的正份额。两种计量都先从句子和容许的状态做起，计量的值无法倒过来替代句子。
 

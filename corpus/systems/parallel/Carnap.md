@@ -38,9 +38,9 @@
 ∃ s p : Nat, 3 ≤ p ∧ s + 1 = p + 1 ∧ 3 < s
 ~~~
 
-**回译**　四个空间维、一个时间维、最大自由类维数为四也满足这些算术要求。
+**回译**　固定一个时间维，存在大于三的空间维数 s 和至少为三的最大自由类维数 p，满足 s＋1＝p＋1。
 
-**范围**　没有构造这样的物理世界。只查从数值条件到选定维数的那一步。
+**范围**　证明取 s＝p＝4。这里只查从数值条件到选定维数的那一步，尚未构造这样的物理世界。
 
 ## 恰好一半的交叠
 
@@ -618,13 +618,13 @@
 
 ### tableFive
 
-[1952 年 MIT 第 247 号报告 §9 表五前的公式。表在下一页，参 1964 年版](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=34>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L195) · [Lean 第 325 行](../arguments/Carnap.lean#L325)
+[1952 年 MIT 第 247 号报告 §9 第 30–31 页，表五及所附补充勘误第 4 条（PDF 第 53 页）](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=34>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L195) · [Lean 第 325 行](../arguments/Carnap.lean#L325)
 
 > m/64
 
 累计排除 m 个等权状态
 
-照正文公式查表中前两个数值栏，注意不将累计量同每一步新增量互换。
+补充勘误要求对调表五第二、三栏的数值。用表前公式核对累计量和新增量。
 
 ~~~lean
 ∀ m : Nat, 2 ≤ m ∧ m ≤ 64 → m - (m-1) = 1 ∧ m ≠ 1 ∧ 64 - m < 64 - (m-1)

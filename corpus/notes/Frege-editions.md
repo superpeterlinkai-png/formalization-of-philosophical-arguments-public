@@ -1,4 +1,4 @@
-# 哪两个数合在一起算
+# 《算术基础》引文校读　加法、数列和复数的相等
 
 [回到弗雷格](../systems/Frege.md) · [回到莱布尼茨](../systems/Leibniz.md) · [查看补证](checks/Frege.lean)
 
@@ -24,11 +24,11 @@
 
 [leibnizStep](../PhilosophyLean/FregeRussellBooks.lean#L65) 精确到这一个实例。[Construction](../systems/Construction.lean#L10) 把两个可能的延伸各试一次。保留由一逐次得到二、三、四的定义仍能让二加二不等于四。保住二加二这一个式子，别处改变分组又可能改变值。对弗雷格来说，追到一般律另有理由，他要说明无穷多的数式如何从少量根据得来。
 
-## 基本列有没有首项
+## 格拉斯曼从单位向两个方向生成的基本列
 
 [第 8 页与注 13](https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=31) 题作斯德丁 1860 年《高等学校数学教本》第一部《算术》。这里比对的扫描本[扉页](https://archive.org/download/lehrbuchderarit00grasgoog/lehrbuchderarit00grasgoog.pdf#page=6) 题 Hermann Grassmann, *Lehrbuch der Arithmetik für höhere Lehranstalten*, Berlin 1861, Th. Chr. Fr. Enslin。书名、地名、年份均照所据各本记录。第 4 页的语句及式子相合，印本关系暂不据此断定。
 
-| 教材中的次序 | 读到的规定 | 对检验有什么影响 |
+| 教材中的次序 | 读到的规定 | 证明中用到的条件 |
 |---|---|---|
 | [第 7 条，第 2–3 页](https://archive.org/download/lehrbuchderarit00grasgoog/lehrbuchderarit00grasgoog.pdf#page=13) | 由单位向两边生成，假定各项互异，得双向无穷的基本列 | 同一条列，两侧都没有端点 |
 | [第 8–12 条，第 3 页](https://archive.org/download/lehrbuchderarit00grasgoog/lehrbuchderarit00grasgoog.pdf#page=14) | 加正单位取紧邻后项，加负单位取紧邻前项。正负单位之和记作零 | 就连在正单位以前的项也已规定怎样加正单位 |
@@ -42,11 +42,11 @@
 
 若再问唯一性靠的是哪条列的性质，`lineUnique` 只用后继单射和从同一单位向两边生成。两种运算在单位处相同，按递推可传到后一项，按单射可退回前一项。所有项由此得遍。另造两条彼此不通的整数列，后继在全域仍是一一对应。只在一条上钉住单位，在另一条上还可以改变输出所属的列，见 `extraLine`。这一例刻意撤掉了第 7 条给出的生成范围。
 
-## 康德谈到较大的数了吗
+## 康德逐次添单位的说明与弗雷格的大数例
 
 [《纯粹理性批判》1787 年本 B15–16](https://archive.org/download/10702868bsb/10702868bsb_text.pdf#page=63) 问，想七与五合成一个数，是否已在这个想法中想到十二。康德让人把五根手指或五个点所给的单位逐一添上，*nach und nach*。他接着说，取较大的数，这件事看得更清楚，任凭怎样分析概念，我们也找不出那个和。再看[直观的公理，AA III 150–151](https://www.korpora.org/Kant/aa03/150.html)，数式在这里还要同几何的普遍命题分别。一对给定的数按这种方式合成，结果只有一个。得到的数用到别处却可以很普遍。
 
-[《算术基础》第 6 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=29) 先问 135664＋37863＝173527 是不是一眼就明白。弗雷格说康德恰用这一点支持综合性，他自己却认为这给了要求证明的理由。接着，他把以手指或点帮助直观的办法搬到 37863，甚至假定有两组如此多的手指的直观，追问等式的正确性是否随之就会立即显明。随后才有「Kant hat offenbar nur kleine Zahlen im Sinne gehabt」。只摘这句会漏读弗雷格在同一页已经提到康德的大数理由，也会漏读康德在 B16 的明文。较窄的读法是，弗雷格怀疑能使等式立即显明的手指例所能达及的范围。康德逐次添单位也给读者理由追问，运用直观一定要把相应数目的手指同时摆在眼前吗？
+[《算术基础》第 6 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=29) 先问 135664＋37863＝173527 是不是一眼就明白。弗雷格说康德恰用这一点支持综合性，他自己却认为这给了要求证明的理由。接着，他把以手指或点帮助直观的办法搬到 37863，甚至假定有两组如此多的手指的直观，追问等式的正确性是否随之就会立即显明。随后才有「Kant hat offenbar nur kleine Zahlen im Sinne gehabt」。只摘这句会漏读弗雷格在同一页已经提到康德的大数理由，也会漏读康德在 B16 的明文。较窄的读法是，弗雷格怀疑能使等式立即显明的手指例所能达及的范围。康德写的逐次添单位，容许一次只添一个。把三万多根手指同时呈给直观，已经换了演示的办法。
 
 [regroup 与 twoSizes](checks/KrV.lean) 给同一套十个一归为一十的规程。七加五用到一次进位。13566 个十另四个一，向前 37863 步，得到 17352 个十另七个一。一般证明用每一步都使总量增加一、余下的个数小于十且这种表示唯一。因此可用终态的总量验算，无须逐项写下三万多次操作。此处明确调用自然数加法和归纳，只表明较大和较小的整数都能依同一规程相加，就这两位作者各自所谓的直观与分析还没有给出裁决。
 
@@ -70,17 +70,17 @@
 
 [回查《算术基础》的「跟随」](../PhilosophyLean/FregeRussellBooks.lean#L343) · [比对两种起点](../PhilosophyLean/FregeRussellBooks.lean#L4258) · [查罗素移动各项的表](../PhilosophyLean/FregeRussellBooks.lean#L8447)
 
-## 《算术基础》引用的究竟是哪一行
+## 《算术基础》第 103 页指向《概念文字》第 133 式
 
 [1884 年本第 103 页脚注双星号](https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=126)印的是「Begriffsschrift, Halle a/S. 1879, S. 86, Formel 133.」。本次所读[电子本](https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_103)的连续注 106 在年份末位作 0。按初版的 9 可回到 [1879 年第 86 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=97)。此页印出第 133 式，德文释语的前半在页底，末半须翻页。新书的文字把三项比较逐个说出，旧书的文字用「属于始于 m 的系列」包进相等与跟随两项。要从一个版本转到另一个版本，得用到第 99 式。
 
 [新书第 104 页脚注单星号](https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=127)即连续注 107，回指[旧书序言第 VII 页](https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=8)。为看清根据的联系，初次建立演算时尽量少取简单过渡。实际使用时，对于本能经几步完成的推理，可以再把它放在一步里完成。新书说他「只用一种推理方式」，读此处要回到旧书的 §6 看分离，再看 §11 的字母普遍性。若在今天把局部概括也单列为规则，所得规则计数便不能冒充作者自己这句话的字面意思。见[逐式读法和省写试验](Replay.md)。
 
-## 汉克尔的单位元从哪一页来
+## 汉克尔从方程的解到单位元的规定
 
 弗雷格从[《算术基础》§92](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=127>) 引了汉克尔关于数的可能性的几句话，到 [§95](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=129>) 又引了一段较早的文字。按原书的顺序连读，可以看见所问有过变化。
 
-[汉克尔 1867 年《复数系统理论》第 5–7 页](<https://upload.wikimedia.org/wikipedia/commons/4/4b/Vorlesungen_%C3%BCber_die_complexen_Zahlen_und_ihre_Functionen_%28IA_bub_gb_tkU4AAAAMAAJ%29.pdf#page=21>)，先在 1，2，3，… 中给出 x＋b＝c 无解的场合。容许把 c−b 看成解题的记号。紧接着，他就要把数的概念扩开，试指一种要求作某项运算的记号，也指取数值单位作对象时实施这项要求所得的结果。怎样给负三一个用处？若只把三个东西摆在眼前，要找负三个东西就很困难。原来从 A 到 B 算正一，把两处对调，便有负一。第 5–6 页这段借自高斯，页脚标了出处。到了第 7 页，又把能否直观表现拿来区别几种可能的情形。
+[汉克尔 1867 年《复数系统理论》第 5–7 页](<https://upload.wikimedia.org/wikipedia/commons/4/4b/Vorlesungen_%C3%BCber_die_complexen_Zahlen_und_ihre_Functionen_%28IA_bub_gb_tkU4AAAAMAAJ%29.pdf#page=21>)，先在 1，2，3，… 中给出 x＋b＝c 无解的场合。容许把 c−b 看成解题的记号。紧接着，他就要把数的概念扩开，试指一种要求作某项运算的记号，也指取数值单位作对象时实施这项要求所得的结果。负数的例子里，汉克尔把计量的方向也考虑进来。原来从 A 到 B 算正一，把两处对调，便有负一。第 5–6 页这段借自高斯，页脚标了出处。到了第 7 页，又把能否直观表现拿来区别几种可能的情形。
 
 弗雷格关于墨迹的反驳能挡住一个推断，即既已写下式子就有了满足要求的东西。若要进一步说汉克尔自己始终只容许谈纸上的记号，第 5 页下半便读不通。汉克尔还提出要看关系在什么对象上出现。弗雷格质疑的是能否由概念没有矛盾就取得所需的对象，以及数怎样能为不同的人所共有。
 
@@ -95,7 +95,7 @@
 
 现在固定一张表时找单位的问题有了回答。哪张表叫通常的加法？这是弗雷格的另一问。连「零就是旧的零」也加上，仍可在整数上对调 5 和 6 的名字，先换名再相加，最后换回来。这样算 1＋1 和 1＋2 都没变，算 2＋3 得 6，连 4＋1 也变了。[sharedZero](checks/Frege.lean#L446) 同时核对全域解的唯一性。这最后的变化正指出再认旧运算还有何用。拿乘法作例子也得看域，汉克尔第 20 页自己提醒了用零作乘数时的问题。
 
-## 科萨克已经规定了怎样比较
+## 科萨克以各类元素的数目判定复数相等
 
 [科萨克 1872 年《算术原理》§2 第 16–17 页](<https://www.e-rara.ch/download/pdf/30517292.pdf#page=17>) 说明自己很大程度上沿用魏尔斯特拉斯的讲授用语。数同种元素时，他暂把元素是什么撇开。若一个东西由多种元素组成，还要说有哪些种、每种多少。他把由几组异类、组内同类的元素合成的表象称作 *complexe Zahl*。紧接的一整句是
 

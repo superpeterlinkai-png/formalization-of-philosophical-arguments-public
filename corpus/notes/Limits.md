@@ -1,12 +1,12 @@
-# 给定多小的差，取哪一段
+# 罗素的函数极限和连续性
 
 [罗素章](../systems/Russell.md) · [序列本身的连续](Continuity.md) · [补证和反例](checks/Limits.lean) · [第十一章的原有证明](../PhilosophyLean/FregeRussellBooks.lean#L10816)
 
-[《数学哲学导论》第 107 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=119>)先把问题放得很宽。位置随时间变，能否说稍差一点的时刻，位置也只差一点？先让两者都能用数给出，再试着拿走量距离的尺，看看还能说多少。页脚指向[《数学原理》卷二 *230–234](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=718>)。那里又明确给出用来比较的定义出自哪里。
+[《数学哲学导论》第 107 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=119>)从运动物体在相邻时刻所处的位置说起。时间和位置都可用数表示时，能够把允许的位置误差和时间间隔联系起来。推广到一般序列，能直接使用的是各项的先后。页脚指向[《数学原理》卷二 *230–234](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=718>)。那里又明确给出用来比较的定义出自哪里。
 
-## 狄尼给了哪些条件
+## 狄尼从逐点给值到极限条件
 
-[狄尼 1878 年《实变函数论基础》第 36 页](<https://archive.org/download/fondamentiperla01dinigoog/fondamentiperla01dinigoog.pdf#page=53>)先举一个缺项的例子。只说某个量在含零的区间等于 sin(1/x)，还没有给出整个区间上的函数。得给零处另指定一个值，譬如零。有理点给零、无理点给一，则每一点都有了值。它们离得近，值有什么相近的理由？第 37 页接着问，如此一般的函数还能否用分析的算符写出来。在划分连续情形以前，他先留着这问。
+[狄尼 1878 年《实变函数论基础》第 36 页](<https://archive.org/download/fondamentiperla01dinigoog/fondamentiperla01dinigoog.pdf#page=53>)先举一个缺项的例子。只说某个量在含零的区间等于 sin(1/x)，还没有给出整个区间上的函数。得给零处另指定一个值，譬如零。有理点给零、无理点给一，则每一点都有了值。区间取得再小，只要有正长度，里面仍同时出现零和一。第 37 页接着问，如此一般的函数还能否用分析的算符写出来。在划分连续情形以前，他先留着这问。
 
 [§30，第 37–38 页](<https://archive.org/download/fondamentiperla01dinigoog/fondamentiperla01dinigoog.pdf#page=54>)取一个有限区间，两个端点都算。每点恰有一个确定值。除非另说，所有值都夹在两个有限数之间。他在这里用 *finita* 特意说明的是全体值有同样的界。到端点则只检查有定义的那一边。
 
@@ -21,7 +21,7 @@
 
 第 38 页 *non esiste per ogni valore positivo* 还有一处容易改强的否定。把“每个 σ 都能找到 ε”整句否定，有**一个** σ 没有相应的 ε 就够了。[德译第 51 页](<https://archive.org/download/grundlagenfrei00diniuoft/grundlagenfrei00diniuoft.pdf#page=75>) 的 *für jeden positiven Werth ... kein entsprechender* 若按“随便哪一档都失败”读，会出问题。试让函数只在 a 处取一，其余都取零。任一邻域里只要还有别的点，半个单位的容差就保不住。两个单位的容差却处处合格。甚至对狄尼刚规定的有界函数，只要容差大过总变幅，就能找到合格的一档。[failure、wide](checks/Limits.lean#L18) 和 [oneBad](checks/Limits.lean#L380) 把两种范围分开。这里检验可能的读法，不能据德文的词序就断定编译者这样理解。
 
-## 到底有哪些值反复出现
+## 单侧逼近中的上下两类
 
 [第 110–111 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=122>)从左边接近 a，拿任意 y < a 看从 y 到 a 以前，包含 y，除去 a。将每段上某个函数值**不小于** z 的那些 z 收起来，所有段取交得 U。再把不小于改作**不大于**，取交得 V。按书中的叫法，U 是最终截段，V 是最终上截段。U 向下包含，V 向上包含。U ∩ V 叫最终振荡。z 在里面的两个证据可以来自该段不同的点。
 
@@ -42,11 +42,11 @@
 1. 在可以从左不断逼近的内点，恒等函数从左趋于 a。任何 z < a 到后来都被越过，z ≥ a 又从来够不着。所以 U 和 V 没有公共项，交界处是 a。
 2. 若沿任一条没有末项的值列走，在变元列的尽头添一项 a，到达 a 之前沿用恒等映射。给任一 z，后来就一直高过 z。U 是全体，V 空，域内找不到极限。a 本身另填一个什么值都无济于事。见 [emptyAtIdentity 与 emptyWithoutLimit](../PhilosophyLean/FregeRussellBooks.lean#L11184)。甚至在开实数段内也能安排这样的函数，见 [emptyOnLine](../PhilosophyLean/FregeRussellBooks.lean#L11673)。
 
-哪一项约定会改变第二例？[第十章](Continuity.md)若按**每一子类**都有边界的约定，全类有上边界，值域有顶。此时无论 U 是什么都有上边界 b。设最终振荡至多一项，给出 l < b，能找 U 中一项 t > l。若 l 也在 V，l、t 都会在交里，产生两项。因此函数值从某处起全都严格超过 l。若给的是 r > b，r 不在 U，故从某处起都小于 r。这正给出单侧极限 b。卷二[第 716 页](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=742>)也在给每个类取界的条件下讲存在。见 [allClasses](checks/Limits.lean#L196)。
+第二例取决于值域的边界约定。[第十章](Continuity.md)若按**每一子类**都有边界的约定，全类有上边界，值域有顶。此时无论 U 是什么都有上边界 b。设最终振荡至多一项，给出 l < b，能找 U 中一项 t > l。若 l 也在 V，l、t 都会在交里，产生两项。因此函数值从某处起全都严格超过 l。若给的是 r > b，r 不在 U，故从某处起都小于 r。这正给出单侧极限 b。卷二[第 716 页](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=742>)也在给每个类取界的条件下讲存在。见 [allClasses](checks/Limits.lean#L196)。
 
 若值列只对非空有上界的子类保证边界，狄尼的有界条件也足够。还可以放松，只要求从某个 y 起到 a 以前值有公共上下界。这就使 U 非空且有上界。见 [limited](checks/Limits.lean#L205) 和 [swingTest](../PhilosophyLean/FregeRussellBooks.lean#L11080)。在普通无端点实数列中，有限极限也会给出这样的局部界。
 
-## 哪边的端点算在内
+## 自变量的闭区间与函数值的严格上下界
 
 [第 113 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=125>)把两种方向各分两项。记 b = f(a)。从左趋近 a，凡 l < b，函数值从某处起须全大于 l。凡 r > b，函数值从某处起须全小于 r。右边再各来一遍。这四项里可分别选起点。左右各把两个起点取靠近 a 的一个，于是得 u < a < v，在 u、v **连同端点**之间的每个值都落入 (l,r)。
 
@@ -68,7 +68,7 @@
 
 见 [literalInterval、prefixConflict、literalSuccessors](../PhilosophyLean/FregeRussellBooks.lean#L11300)。这三处不能都归给电子转写。另有两处确是抄录的差别。第 115 页下部讲最终落进 α 时，纸上印的是 R 的逆域和 Q 的场，往后走用关系 Q，α 是盛放值的类。此处可直接据影印本定读。
 
-## 一声令下，警察去了哪里
+## 警察温奇在命令发出前的位置
 
 [第 114 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=126>)借威尔斯的故事区别趋近的位置和发话时的位置。回看[〈能行奇迹的人〉《大西洋版》卷十第 358–360 页](<https://en.wikisource.org/wiki/The_Works_of_H._G._Wells_(Atlantic_Edition)/The_Man_Who_Could_Work_Miracles#pageindex_380>)，先是开花的手杖猛然后退，碰到警察温奇的胫骨。警察走来交涉，指责主人公袭警。主人公一怒之下命他去冥府，继而又把他移到旧金山。罗素把相遇和碰触改写得更便于说极限。原故事没有交代一条能算出接触点的运动曲线。
 

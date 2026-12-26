@@ -1284,7 +1284,7 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 例证　[`diagonal_agreement_off_diagonal_retraction`](../../PhilosophyLean/Assessment.lean#L1233)
 
-原处按两套标准都真。旧话仍在，改用现时口味触发撤回，沿用旧口味不触发。
+假定起初喜欢、后来不喜欢，旧断言仍有效。两种读法在原处都给真。重评时，按评估时的口味读就满足撤回条件，按发言时的口味读就不满足。
 
 ~~~text
 ∀(C : 𝒰) (likes : C → Prop) (early, late : C) . likes(early) ⟶ ¬likes(late) ⟶ personal(likes, early, early) ∧ assessed(likes, early, early) ∧ Required(assessed(likes), ⊤, early, late) ∧ ¬Required(personal(likes), ⊤, early, late)
@@ -1932,7 +1932,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 例证　[`twoContents`](../../PhilosophyLean/Assessment.lean#L2165)
 
-有二元关系使琼相信对狗可口却不相信裸谓词表达的内容。
+若琼喜欢这种食物而狗不喜欢，就能给出一种信念关系，使琼相信食物对狗可口，却不相信裸谓词「可口」所表达的内容。
 
 ~~~text
 ∀(C : 𝒰) (L : C → Prop) (me, dog : C) . L(me) ⟶ ¬L(dog) ⟶ (∃(B : C → (C → Prop) → Prop) . B(me, personal(L, dog)) ∧ ¬B(me, assessed(L, me)))
@@ -2172,7 +2172,7 @@ knows(money, genuine, ⊤, beforeCheck, beforeCheck) ∧ ¬knows(λ(w : Pocket) 
 
 推论　[`standards_shift`](../../PhilosophyLean/Assessment.lean#L1569)
 
-若原先知道 p，p 逐点蕴涵 q，另一标准却收入未排除的非 q 情形，则原标准下也知道 q，新标准下两项都不知道。
+设两项信念都已具备。按原标准知道 p，p 逐点蕴涵 q，另一个标准收入了尚未排除的非 q 情形。则按原标准也知道 q，改用后一标准，两项都不知道。
 
 ~~~text
 ∀(W : 𝒰) (p, q : W → Prop) (w : W) (r, s, t : W → Prop) . knows(p, w, ⊤, r, s) ⟶ (∀(x : W) . p(x) ⟶ q(x)) ⟶ (∃(x : W) . t(x) ∧ ¬q(x) ∧ ¬r(x)) ⟶ knows(q, w, ⊤, r, s) ∧ ¬knows(p, w, ⊤, r, t) ∧ ¬knows(q, w, ⊤, r, t)
@@ -2912,7 +2912,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 校读　[`modal_tollens_fails`](../../PhilosophyLean/Assessment.lean#L1814)
 
-一处无雨且干，一处有雨且不干。原集接受例 20 两前提，却不接受无雨。
+一处无雨且街面干，一处有雨且街面不干。这个信息集接受例 20 的两项前提「若下雨，街面就不可能干」和「街面可能干」，却不接受「没有下雨」。
 
 ~~~text
 [rain : 𝔹 → Prop ≔ λ(b : 𝔹) . b = true] [dry : 𝔹 → Prop ≔ λ(b : 𝔹) . b = false] accept(indicative(fact(rain), impossibleAt(dry)), unknown) ∧ accept(possibleAt(fact(dry)), unknown) ∧ ¬allAt(unknown, λ(w : 𝔹) . ¬rain(w))
@@ -3016,7 +3016,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 推论　[`rescue`](../../PhilosophyLean/Assessment.lean#L1866)
 
-救甲救乙各为最优且互不要求，最优行动又都要求救人，则该救人，未必该专救甲，也未必该专救乙。
+若救甲、救乙各为最优行动，彼此互不要求，且每一种最优行动都要求救人，则救人是义务，指定救甲和指定救乙这两项都不构成义务。
 
 ~~~text
 ∀(A : 𝒰) (d : Deliberation(A)) (x, y, one : A) . topChoice(d, x) ⟶ topChoice(d, y) ⟶ ¬needs(d, x, y) ⟶ ¬needs(d, y, x) ⟶ (∀(z : A) . topChoice(d, z) ⟶ needs(d, z, one)) ⟶ duty(d, one) ∧ ¬duty(d, x) ∧ ¬duty(d, y)

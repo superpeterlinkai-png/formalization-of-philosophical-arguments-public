@@ -155,4 +155,87 @@ theorem twoSizes :
   ⟨(regroup _ _ (by decide) (by decide) _).mpr (by decide),
    (regroup _ _ (by decide) (by decide) _).mpr (by decide)⟩
 
+-- Reading exercise.
+
+open Principles1781 Analogies1781 FirstConflict
+
+/-- 0125. An intermediate witness can repeat the only positive mark. -/
+theorem repeatedMark :
+    ∃ r : Bool → Bool → Prop, r false true ∧
+      (∀ d, r false d → ∃ c, r false c ∧ r c d) ∧
+      (∀ n, Descent r false true n) ∧
+      ¬ ∃ c, r false c ∧ r c true ∧ c ≠ true := by
+  let r := fun (_ y : Bool) => y = true
+  have step : ∀ d, r false d → ∃ c, r false c ∧ r c d :=
+    fun d hd => ⟨d,hd,hd⟩
+  exact ⟨r,rfl,step,fun n => degreeSteps step n true rfl,
+    fun ⟨_,pos,_,diff⟩ => diff pos⟩
+
+/-- AA IV 117. Finite chains of genuinely different marks. Order is
+    explicit here. Each new mark is below every preceding mark. -/
+theorem distinctDegrees {D : Type} (r : D → D → Prop) (z : D)
+    (trans : ∀ a b c, r a b → r b c → r a c)
+    (asym : ∀ a b, r a b → ¬ r b a)
+    (lessen : ∀ d, r z d → ∃ c, r z c ∧ r c d)
+    (n : Nat) (d : D) (pos : r z d) :
+    ∃ f : Nat → D, f 0 = d ∧ (∀ i, i ≤ n → r z (f i)) ∧
+      ∀ i j, i < j → j ≤ n → r (f j) (f i) ∧ f i ≠ f j := by
+  induction n generalizing d with
+  | zero =>
+    exact ⟨fun _ => d,rfl,fun _ _ => pos,fun i j h k => by omega⟩
+  | succ n ih =>
+    obtain ⟨c,hc,cd⟩ := lessen d pos
+    obtain ⟨f,first,alive,down⟩ := ih c hc
+    let g : Nat → D := fun i => match i with
+      | 0 => d
+      | k+1 => f k
+    refine ⟨g,rfl,?_,?_⟩
+    · intro i hi
+      cases i with
+      | zero => exact pos
+      | succ k => exact alive k (Nat.le_of_succ_le_succ hi)
+    · intro i j ij bound
+      cases j with
+      | zero => omega
+      | succ k =>
+        cases i with
+        | succ m => exact down m k (by omega) (by omega)
+        | zero =>
+          have h : r (f k) d := by
+            cases k with
+            | zero => rwa [first]
+            | succ m =>
+              have smaller := (down 0 (m+1) (by omega) (by omega)).1
+              rw [first] at smaller
+              exact trans _ _ _ smaller cd
+          change r (f k) d ∧ d ≠ f k
+          exact ⟨h,fun e => by rw [← e] at h; exact asym _ _ h h⟩
+
+/-- For this proof of the antithesis it suffices that *one* earlier
+    condition agrees with the putative beginning. -/
+theorem oneEarlierMatch {T K : Type} (prior : T → T → Prop) (world : T → Prop)
+    (c : T → K)
+    (matchOne : ∀ t, Begins prior world t → ∃ u, prior u t ∧ c t = c u)
+    (law : ∀ t, Begins prior world t → HasGround c world t) :
+    ¬ ∃ t, Begins prior world t := by
+  rintro ⟨t,ht⟩
+  obtain ⟨u,earlier,same⟩ := matchOne t ht
+  exact ht.2.2 u earlier ((sufficientAt c world t).mp (law t ht) u same)
+
+/-- When time is linearly ordered and a beginning b is given, agreement
+    with every earlier instant at b already covers the empty prefix. -/
+theorem emptyPrefix {T K : Type} (prior : T → T → Prop) (world : T → Prop)
+    (c : T → K) (total : ∀ x y, x = y ∨ prior x y ∨ prior y x)
+    (tr : ∀ x y z, prior x y → prior y z → prior x z)
+    (b : T) (beg : Begins prior world b) :
+    (∀ u, prior u b → c b = c u) ↔
+    ∀ u t, prior u t → (∀ v, prior v t → ¬ world v) → c t = c u := by
+  constructor
+  · intro h u t ut free
+    rcases total t b with eq | tb | bt
+    · subst t; exact h u ut
+    · exact (h t tb).symm.trans (h u (tr u t b ut tb))
+    · exact False.elim (free b bt beg.1)
+  · exact fun h u ub => h u b ub beg.2.2
+
 end Recheck.KrV

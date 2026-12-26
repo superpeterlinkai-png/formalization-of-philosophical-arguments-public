@@ -272,7 +272,7 @@
 
 反例　[`sharedInPairs`](../../PhilosophyLean/LanguageConstruction.lean#L8141) · [原书 2.022](../Tractatus-lines.md#2022)
 
-三世界各少一种不同的形式，则每两世界都有共同形式，却没有一个形式三处共有。
+取三个世界和三种形式。每个世界恰少一种与自己同号的形式，则每两个世界都有共同形式，却没有一种形式三处共有。
 
 ~~~text
 [has : Fin(3) → Fin(3) → Prop ≔ λ(w, f : Fin(3)) . w ≠ f] (∀(w, v : Fin(3)) . ∃(f : Fin(3)) . has(w, f) ∧ has(v, f)) ∧ ¬(∃(f : Fin(3)) . ∀(w : Fin(3)) . has(w, f))
@@ -620,7 +620,7 @@ independentSteps(boundedFacts) ∧ (∀(n : ℕ) (v : ℕ → 𝔹) . ∃(w : �
 
 概念与条件　[`comparisonNeeded`](../../PhilosophyLean/LanguageConstruction.lean#L8479) · [原书 2.223](../Tractatus-lines.md#2223)
 
-同样条件下，要求相容的图，其真假由所见各读数决定，当且仅当每个被投到的对都可见。
+设对象可判等，每个投射到的有序对都获准，落在同一对上的标记一致。这幅图的真假由所见各对的读数决定，当且仅当投射到的每一对都可见。
 
 ~~~text
 ∀(K, O, I : 𝒰) (inst : DecidableEq(O)) (l, r : O → K → Prop) (π : I → O × O) (mark : I → 𝔹) . (∀(i : I) . fits(l, r, π(i))) ⟶ coherent(π, mark) ⟶ (∀(seen : O × O → Prop) . sufficient(l, r, π, mark, seen) ↔ (∀(i : I) . seen(π(i))))
@@ -2104,13 +2104,13 @@ map(col, catalogue) = printed
 
 推论　[`syllogism_in_nor_notation`](../../PhilosophyLean/Wittgenstein.lean#L77) · [原书 5.1311](../Tractatus-lines.md#51311)
 
-把前面两个前提都写成或非式，仍推出 q。
+以 N 表示或非。由 N(N(p,q),N(p,q)) 和 N(p,p) 可以推出 q。
 
 ~~~text
 ∀(Atom : 𝒰) (p, q : Formula(Atom)) . Consequence(nor(nor(p, q), nor(p, q)) ∷ nor(p, p) ∷ [], q)
 ~~~
 
-**范围**　原来的 q 留在结论处。
+**范围**　前一式表 p 或 q，后一式表非 p。结论仍用 q。
 
 ### 3195
 
@@ -3876,13 +3876,13 @@ q 推出 p，恰当「非 q 或 p」有效。
 
 例证　[`priorityMatters`](../../PhilosophyLean/LanguageConstruction.lean#L4304) · [原书 6.363](../Tractatus-lines.md#6363)
 
-只把从 n 停止一案计作零、其余一律计一，最廉者就只有该案。
+前 n 日太阳都升起。令「从第 n 日起不升」这个方案的代价为零，其余各案的代价为一。在符合这 n 日记录的方案中，前一方案是唯一代价最低的。
 
 ~~~text
 ∀(n : ℕ) . [price : Option(ℕ) → ℕ ≔ λ(k : Option(ℕ)) . if k = some(n) then 0 else 1] ∀(i : Option(ℕ)) . Cheapest(price, n, sunrise(none), i) ↔ i = some(n)
 ~~~
 
-**范围**　让简繁次序依赖截止日，用来检验选择的依据。
+**范围**　日期从第 0 日算起。这里把简繁次序系于截止日 n，用来检验选择的依据。
 
 ### 3143
 

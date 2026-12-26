@@ -111,4 +111,21 @@ theorem conflicted :
   · rintro ⟨_,rfl,bad⟩
     exact Bool.noConfusion bad
 
+-- Reading exercise.
+
+open PhilosophyLean.KantCritiques.KpV.Reading
+
+/-- 0393. Fix the only subject with this preference and vary the
+    circumstances. The quantified coverage conditions still separate. -/
+theorem oneSubject :
+    ∃ likes v w : Bool → Bool → Prop,
+      likes true true ∧ v true true ∧ ¬ Shared likes v ∧
+      Shared likes w ∧ ¬ Universal w ∧
+      (∀ a i, likes a i → a = true) ∧ likes true false ∧ ¬ v true false := by
+  let likes := fun (a _ : Bool) => a = true
+  exact ⟨likes,fun _ i => i = true,likes,rfl,rfl,
+    fun h => Bool.noConfusion (h true false rfl),fun _ _ h => h,
+    fun all => Bool.noConfusion (all false true),fun _ _ h => h,rfl,
+    fun h => Bool.noConfusion h⟩
+
 end Recheck.KpV

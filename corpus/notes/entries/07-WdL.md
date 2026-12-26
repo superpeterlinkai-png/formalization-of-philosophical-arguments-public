@@ -896,7 +896,7 @@
 
 反例　[`jointNecessity`](../../PhilosophyLean/HegelLogicSystem.lean#L2512)
 
-可使确有物质，也有只具斥力的情形，并满足上条两条件，仍有一例兼有二力却无物质。
+可在四种情形中作如下安排。有物质必有斥力。有斥力而无引力便没有物质。确有物质存在，也有只具斥力的情形，兼有斥力与引力的范围却不等于有物质的范围。
 
 ~~~text
 ∃(m, r, d : 𝔹 × 𝔹 → Prop) . (∃(x : 𝔹 × 𝔹) . m(x)) ∧ (∃(y : 𝔹 × 𝔹) . r(y) ∧ ¬d(y)) ∧ Requires(m, r) ∧ (∀(x : 𝔹 × 𝔹) . r(x) ⟶ ¬d(x) ⟶ ¬m(x)) ∧ ¬SameContent(m, λ(x : 𝔹 × 𝔹) . r(x) ∧ d(x))
@@ -1192,7 +1192,7 @@
 
 推论　[`conflictOnOneSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L2931)
 
-有实体且在所有情形仍在，有部分即需联结，所占区域可分且各子区转成该物的部分，则不存在一切联结都撤去的情形。
+至少有一个实体，每个实体在每种情形下都在场。当时在场的物若有部分，该情形就有某项联结。每个区域都有子区，凡属一物所占区域的子区都有该物的某个部分恰好占据它。则不存在一切联结都撤去的情形。
 
 ~~~text
 ∀(X, D, S, I : 𝒰) (part : X → X → Prop) (substance : X → Prop) (present : S → X → Prop) (bound : S → I → Prop) (subregion : D → D → Prop) (place : X → D) . (∃(x : X) . substance(x)) ⟶ (∀(s : S) (x : X) . substance(x) ⟶ present(s, x)) ⟶ (∀(s : S) (x, y : X) . present(s, x) ⟶ part(x, y) ⟶ (∃(i : I) . bound(s, i))) ⟶ (∀(d : D) . ∃(e : D) . subregion(d, e)) ⟶ (∀(x : X) (d : D) . subregion(place(x), d) ⟶ (∃(y : X) . part(x, y) ∧ place(y) = d)) ⟶ ¬(∃(s : S) . ∀(x : I) . ¬bound(s, x))
@@ -1408,7 +1408,7 @@
 
 例证　[`differentUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L3335)
 
-可取相邻两层恰好覆盖同一范围，较细层的份数严格更多。粗层一份取细层两份的值，两次测得的总值相同。
+任给基准 x、范围 n、层差 k 和单位值 u，可在 n 加 k 这一层和再细一层，各列一张恰好覆盖同一指定范围的清单。细层的份数严格更多，粗层单位值取两倍 u、细层取 u 时，总值相等。
 
 ~~~text
 ∀(x : Trace) (n, k, u : ℕ) . ∃(xs, ys : List(Trace)) . covers(x, n, n + k, xs) ∧ covers(x, n, n + (k + 1), ys) ∧ len(xs) < len(ys) ∧ measured(u + u, len(xs)) = measured(u, len(ys))
@@ -1636,7 +1636,7 @@
 
 反例　[`missingExplanation`](../../PhilosophyLean/HegelLogicSystem.lean#L3563)
 
-在有对象的论域上可给两套等值比较完全相同的读数，即使两套读数合用仍无法复原另设的解释标记。
+在非空论域上，任给一套自然数读数，给各对象另配真假标记而让原读数忽略这个标记，总能选出第二套读数。两套读数对任意两个带标记的对象作出相同的等值比较，但把两套读数同时给出，仍无法对所有对象复原标记。
 
 ~~~text
 ∀(X : 𝒰) (d : X → ℕ) (x : X) . ∃(e : X × 𝔹 → ℕ) . (∀(a, b : X × 𝔹) . comparisons(λ(z : X × 𝔹) . d(π₁(z)), a, b) ↔ comparisons(e, a, b)) ∧ ¬(∃(recover : ℕ → ℕ → 𝔹) . ∀(z : X × 𝔹) . recover(d(π₁(z)), e(z)) = π₂(z))
@@ -1656,13 +1656,13 @@
 
 例证　[`offsetAndAddition`](../../PhilosophyLean/HegelLogicSystem.lean#L3575)
 
-任给单位和正的偏移量，可以保持原读数的严格大小比较。原测量对份数相加可加，平移后的读数对每一对份数都不再可加。
+任给自然数单位值和正的偏移量，都可另取一种读数。对任意两份数，新读数和原测量给出的严格大小比较相同。原测量在两份数相加时可加，新读数对每一对份数都不满足加法等式。
 
 ~~~text
 ∀(unit, offset : ℕ) . 0 < offset ⟶ (∃(v : ℕ → ℕ) . (∀(a, b : ℕ) . measured(unit, a) < measured(unit, b) ↔ v(a) < v(b)) ∧ (∀(a, b : ℕ) . measured(unit, a + b) = measured(unit, a) + measured(unit, b) ∧ v(a + b) ≠ v(a) + v(b)))
 ~~~
 
-**范围**　两次分别读数会多算一次偏移。原单位可为零，此时大小比较处处不成立。
+**范围**　证明把原读数平移给定偏移量。两次分别读数会多算一次偏移。式中只要求新读数具有所列两项性质。原单位值可为零。
 
 ### 1549
 
@@ -2300,7 +2300,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 例证　[`lineAndOffset`](../../PhilosophyLean/HegelLogicSystem.lean#L4374)
 
-直线 y = ax 上任取两点，直接比的交叉乘积相等。也可另取一条能由输出复原输入的规律，直接比会变，并且没有使它对全体正输入都满足上式抛物线的常参数。
+任给自然数 a，在直线 y = ax 上任取两个自然数输入，直接比的交叉乘积相等。另有一个从自然数到自然数的函数 f，输出相同恰好当输入相同。f(1) 与一的比不同于 f(2) 与二的比，也找不到固定自然数 p 让每个正整数 n 都满足 f(n)² = pn。
 
 ~~~text
 ∀(a : ℕ) . (∀(x, y : ℕ) . sameRatio(⟨x, a · x⟩, ⟨y, a · y⟩)) ∧ (∃(f : ℕ → ℕ) . (∀(n, m : ℕ) . f(n) = f(m) ↔ n = m) ∧ ¬sameRatio(⟨f(1), 1⟩, ⟨f(2), 2⟩) ∧ ¬(∃(p : ℕ) . ∀(n : ℕ) . 0 < n ⟶ parabola(p, ⟨n, f(n)⟩)))
@@ -3000,7 +3000,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 推论　[`oneTimeUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L5146)
 
-在计数一处，二量恰为各一单位。计数过一，第一量便严格大于按第一单位匀速累加的量。
+两单位值都取自然数，第一单位值为正。计数为一时，二量恰为各一单位。计数超过一，第一量便严格大于按第一单位匀速累加的量。
 
 ~~~text
 ∀(u, v : ℕ) . 0 < u ⟶ pairOfMeasures(u, v, 1) = ⟨measured(u, 1), measured(v, 1)⟩ ∧ (∀(n : ℕ) . 1 < n ⟶ measured(u, n) < π₁(pairOfMeasures(u, v, n)))
@@ -3168,7 +3168,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 例证　[`availableMass`](../../PhilosophyLean/HegelLogicSystem.lean#L5882)
 
-规定贡献等于每份能力乘可用量。较强者的正量固定，能为较弱者选到一个正量，使前者的份额在零与一半之间。若同一情形下排除较弱者的作用，前者便占全部。
+规定贡献等于每份能力乘可用量。两种能力都为正，且前者较强。固定较强者的任一正可用量，总能给较弱者选一个正可用量，使前者份额严格处于零与一半之间。此时若排除较弱者的作用，前者便占全部。
 
 ~~~text
 ∀(a, b, x : ℕ) . b < a ⟶ 0 < b ⟶ 0 < x ⟶ ([effective : ℕ → 𝔹 → ℕ × ℕ ≔ λ(y : ℕ) (blocked : 𝔹) . ⟨a · x, a · x + (if blocked = true then 0 else b · y)⟩] ∃(y : ℕ) . 0 < y ∧ below(⟨0, 1⟩, effective(y, false)) ∧ below(effective(y, false), ⟨1, 2⟩) ∧ sameRatio(effective(y, true), ⟨1, 1⟩))
@@ -4340,7 +4340,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 推论　[`recognizedResult`](../../PhilosophyLean/HegelLogicSystem.lean#L635)
 
-另给保证从属内经两步仍归属内的手段，各种的实例都实际具备所需的每项规定，所知与实际逐项相合。则从属内任一起点走任给轮数，都有一条路使末项所知的规定包含所需各项。
+假定各个种都在属内，互不重叠且穷尽全属。每个属员都能进入准备步骤，准备的结果都是手段，每个手段都能起作用，所得结果又都归入该属。若各种的每个实例都具备所需的每项规定，且所知与实际逐项相合，从属内任一点出发走任给轮数，就总有一条路使末项所知的规定包含所需各项。
 
 ~~~text
 ∀(X, I, S : 𝒰) (need : I → Prop) (present : X → I → Prop) (genus : X → Prop) (species : S → X → Prop) . Division(genus, species) ⟶ (∀(r, s : X → X → Prop) (means : X → Prop) . Means(r, s, genus, means, genus) ⟶ (∀(t : S) (i : I) . need(i) ⟶ Requires(species(t), λ(x : X) . present(x, i))) ⟶ (∀(known : X → I → Prop) . Accurate(known, present) ⟶ (∀(x : X) . genus(x) ⟶ (∀(n : ℕ) . ∃(y : X) . Rounds(Through(r, s), n, x, y) ∧ Complete(need, known, y)))))
@@ -5092,13 +5092,13 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 例证　[`maxims`](../../PhilosophyLean/HegelLogicSystem.lean#L7355)
 
-可有两个场合，处处寻求机械解释，有处也寻求目的解释，并非凡寻求前者处都不许寻求后者。
+可以有两个场合，两处都寻求机械解释，至少一处也寻求目的解释。因此不能说凡寻求机械解释之处都没有寻求目的解释。
 
 ~~~text
 ∃(seekM, seekT : 𝔹 → Prop) . (∀(x : 𝔹) . seekM(x)) ∧ (∃(x : 𝔹) . seekT(x)) ∧ ¬(∀(x : 𝔹) . seekM(x) ⟶ ¬seekT(x))
 ~~~
 
-**范围**　允许同一处兼用。两种解释作为关于事物的断言能否相容，还有别的问题。
+**范围**　这里记录两种探究实际并行的情形。关于事物本身的两种说明是否相容，还需另行判断。
 
 ## 工具的存留与目的的实现
 
@@ -5384,7 +5384,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 例证　[`foundedAndEnriched`](../../PhilosophyLean/HegelLogicSystem.lean#L7545)
 
-可使真假两个位置互达、可达范围相同，后者保留前者的每项规定又多出一项。
+可以安排两个位置，分别标为假和真。两处互相可达，可达范围也相同。假位有的规定，真位都有，真位还至少多出一项。
 
 ~~~text
 ∃(r, p : 𝔹 → 𝔹 → Prop) . Arises(r, false, true) ∧ Arises(r, true, false) ∧ (∀(z : 𝔹) . Arises(r, false, z) ↔ Arises(r, true, z)) ∧ (∀(i : 𝔹) . p(false, i) ⟶ p(true, i)) ∧ Difference(p(true), p(false))

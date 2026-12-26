@@ -576,7 +576,7 @@
 
 反例　[`progressWithoutFulfilment`](../../PhilosophyLean/HegelLogicSystem.lean#L1952)
 
-各项都终有一天永远完成，每一步还可新完成一项，而始终没有一刻从此全部完成。
+可安排这样的历程。每一项从某个时刻起始终完成。从每一步到下一步都有此前一步尚未完成的项取得完成。却没有一个时刻，自此所有项都始终完成。
 
 ~~~text
 ∃(done : ℕ → ℕ → Prop) . (∀(i : ℕ) . ∃(n : ℕ) . ∀(m : ℕ) . n ≤ m ⟶ done(m, i)) ∧ (∀(n : ℕ) . ∃(i : ℕ) . ¬done(n, i) ∧ done(n + 1, i)) ∧ ¬(∃(n : ℕ) . ∀(m : ℕ) . n ≤ m ⟶ (∀(i : ℕ) . done(m, i)))
@@ -1092,13 +1092,13 @@ ImmanentNegation(notᵦ)
 
 推论　[`otherOfAnOther`](../../PhilosophyLean/HegelLogicSystem.lean#L5354)
 
-对称关系中，任走两步都回原项，恰好当每项至多通向一个他项。二值间可相异地走任意步，三自然数则能相邻都异而两端也异。
+对称关系中，任走两步都回到原项，恰好当每一项至多有一个后继。以不相等为关系，在二值域上从假出发可以走任意有限步。取三个自然数，还可让相邻者都相异且两端也相异。
 
 ~~~text
 ∀(X : 𝒰) (r : X → X → Prop) . (∀(a, b : X) . r(a, b) ⟶ r(b, a)) ⟶ ((∀(a, b, c : X) . r(a, b) ⟶ r(b, c) ⟶ a = c) ↔ (∀(a, b, c : X) . r(a, b) ⟶ r(a, c) ⟶ b = c)) ∧ (∀(n : ℕ) . ∃(z : 𝔹) . steps(λ(x, y : 𝔹) . x ≠ y, n, false, z)) ∧ (∃(a, b, c : ℕ) . a ≠ b ∧ b ≠ c ∧ a ≠ c)
 ~~~
 
-**范围**　关系未禁自返，故严格说是至多一个后继。规定相同不保证个体同一。
+**范围**　后继可以是自身。若只数与自身相异的后继，一条自返边和一条通向别项的边就足以让两步不回原项。
 
 ### 1006
 
@@ -2092,7 +2092,7 @@ ImmanentNegation(notᵦ)
 
 反例　[`serviceAndKnowledge`](../../PhilosophyLean/HegelLogicSystem.lean#L6627)
 
-可让双方的手段起初都可用、任一方本次可用便足以使任一方下次可用，因而一直可用。当前不同两方互认，却有另一不能排除的单向情形，使其中一个方向的承认无法由当前所知得到保证。
+可让双方的手段起初都可用，任一方本次可用便足以使任一方下次可用，因而一直可用。每个情形都可及自身。当前甲乙互认，但还容许另一情形，乙承认甲而甲不承认乙。所以从当前看，不能确信甲承认乙。
 
 ~~~text
 ∃(available : 𝔹 → ℕ → Prop) (sees : 𝔹 → 𝔹 → Prop) (recog : 𝔹 → 𝔹 → 𝔹 → Prop) . (∀(i : 𝔹) . available(i, 0)) ∧ (∀(i, j : 𝔹) (t : ℕ) . available(i, t) ⟶ available(j, t + 1)) ∧ (∀(i : 𝔹) (t : ℕ) . available(i, t)) ∧ (∀(w : 𝔹) . sees(w, w)) ∧ (∀(i, j : 𝔹) . i ≠ j ⟶ recog(true, i, j)) ∧ (recog(false, false, true) ∧ ¬recog(false, true, false)) ∧ ¬certain(sees, true, λ(w : 𝔹) . recog(w, true, false))
@@ -2284,7 +2284,7 @@ ImmanentNegation(notᵦ)
 
 推论　[`educatedChild`](../../PhilosophyLean/HegelLogicSystem.lean#L1112)
 
-若所论每个家庭都有孩子，且每名这样的孩子都能经教育取得一个独立结果，则每个家庭都有一条经孩子和教育到独立的路。
+假定所论每个家庭都有孩子。另对全部亲子配对一概要求，孩子都能经教育取得某个独立结果。于是所论每个家庭都可经孩子和教育达到某个独立结果。
 
 ~~~text
 ∀(A, B, C : 𝒰) (families : A → Prop) (child : A → B → Prop) (education : B → C → Prop) (independent : C → Prop) . (∀(a : A) . families(a) ⟶ (∃(b : B) . child(a, b))) ⟶ (∀(a : A) (b : B) . child(a, b) ⟶ (∃(c : C) . education(b, c) ∧ independent(c))) ⟶ (∀(a : A) . families(a) ⟶ (∃(c : C) . Through(child, education, a, c) ∧ independent(c)))
@@ -2412,7 +2412,7 @@ ImmanentNegation(notᵦ)
 
 推论　[`mediatedFaith`](../../PhilosophyLean/HegelLogicSystem.lean#L1181)
 
-若每一信仰实例都有礼拜，且每次这样的礼拜都通向至少一次达到要求的和解，则每一信仰实例都有经礼拜而达的和解。
+假定每个信仰实例都有礼拜，并对全部礼拜关系一概要求，凡参与其中的礼拜都通向至少一次达到要求的和解。由此，每个信仰实例都能经礼拜达到一次满足要求的和解。
 
 ~~~text
 ∀(A, B, C : 𝒰) (faith : A → Prop) (worship : A → B → Prop) (reconcile : B → C → Prop) (fulfilled : C → Prop) . (∀(a : A) . faith(a) ⟶ (∃(b : B) . worship(a, b))) ⟶ (∀(a : A) (b : B) . worship(a, b) ⟶ (∃(c : C) . reconcile(b, c) ∧ fulfilled(c))) ⟶ (∀(a : A) . faith(a) ⟶ (∃(c : C) . Through(worship, reconcile, a, c) ∧ fulfilled(c)))
@@ -2652,7 +2652,7 @@ ImmanentNegation(notᵦ)
 
 反例　[`differentOccasions`](../../PhilosophyLean/HegelLogicSystem.lean#L6391)
 
-每项条件都能在某时具备，每时也总有一项具备，却没有一次全部具足。
+把两项条件放到两个时刻，可以让每项条件都能在某时具备，每时也总有一项具备，却没有一次全部具足。
 
 ~~~text
 ∃(ready : 𝔹 → 𝔹 → Prop) . (∀(c : 𝔹) . ∃(t : 𝔹) . ready(t, c)) ∧ (∀(t : 𝔹) . ∃(c : 𝔹) . ready(t, c)) ∧ ¬(∃(t : 𝔹) . ∀(c : 𝔹) . ready(t, c))
@@ -2884,7 +2884,7 @@ ImmanentNegation(notᵦ)
 
 例证　[`stored`](../../PhilosophyLean/HegelLogicSystem.lean#L6603)
 
-每项内容都有一线索可使它无论注意与否都被唤起。固定内容和线索时，注意与否总无差别。却没有一项只要注意了、遇到任何线索都能想起。
+在二值域上可以这样安排唤起关系。每项内容都有一线索可使它无论注意与否都被唤起。固定内容和线索时，注意与否总无差别。却没有一项只要注意了、遇到任何线索都能想起。
 
 ~~~text
 ∃(recall : 𝔹 → 𝔹 → 𝔹 → Prop) . (∀(c : 𝔹) . ∃(cue : 𝔹) . ∀(attention : 𝔹) . recall(c, cue, attention)) ∧ (∀(c, cue : 𝔹) . recall(c, cue, true) ↔ recall(c, cue, false)) ∧ ¬(∃(c : 𝔹) . ∀(cue : 𝔹) . recall(c, cue, true))
@@ -3044,13 +3044,13 @@ ImmanentNegation(notᵦ)
 
 例证　[`dependence`](../../PhilosophyLean/HegelLogicSystem.lean#L6756)
 
-物品各有人生产，每人总能接触自己。互通时人人都能接触到生产任一所需物者，隔断后人人都有一项无从取得。
+有一种两人两物的安排。每件物品都有人生产。每个人总能接触自己。互通时，每人对每件物品都能接触到至少一名生产者。隔断时，每个人都有一件物品，接触不到它的任何生产者。
 
 ~~~text
 ∃(make : 𝔹 → 𝔹 → Prop) (reach : 𝔹 → 𝔹 → 𝔹 → Prop) . (∀(x : 𝔹) . ∃(i : 𝔹) . make(i, x)) ∧ (∀(w, i : 𝔹) . reach(w, i, i)) ∧ (∀(i, x : 𝔹) . ∃(j : 𝔹) . reach(true, i, j) ∧ make(j, x)) ∧ (∀(i : 𝔹) . ∃(x : 𝔹) . ¬(∃(j : 𝔹) . reach(false, i, j) ∧ make(j, x)))
 ~~~
 
-**范围**　只以能到达生产者代表可能取得，支付、资格与实际交付都还没问。
+**范围**　用接触到生产者来表示取得物品的可能性，尚未考虑支付、资格与实际交付。
 
 ## 立法时的最后一点规定和法庭上的证明
 

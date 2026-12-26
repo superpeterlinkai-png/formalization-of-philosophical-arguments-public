@@ -1,8 +1,8 @@
-# 谁选出了配对两边的那条关系
+# 齐美洛的良序证明与罗素的乘法公理
 
 [回罗素章](../systems/Russell.md) · [袜子与两次选取](Selections.md) · [选择与良序的证明](checks/Zermelo.lean) · [基数可比的证明](checks/Hartogs.lean)
 
-## 一句可以略去证明的话，怎样成了问题
+## 1903 年的配对与 1905 年的补论
 
 [1903 年《数学的原则》§284–285，第 306 页](<https://people.umass.edu/klement/pom/pom.html#page306>)先讲直线上的点和通过定点的直线怎样相配。只须对任取的点和线说出对应，无须枚举。现在把目光移到两列类上。一列里的类彼此不重叠，另一列里也如此，两边对应的类都能一一配尽。罗素说一边的并同另一边的并也能配尽，这话对无穷情形仍成立，证明可以从略。同页还有一层保留。已经有双向单射，能够推出等势。若只知两个基数不同，哪有把握至少在一个方向上存在单射？[§300](<https://people.umass.edu/klement/pom/pom.html#sec300>)提到连续统，追问可否给它一个良序。
 
@@ -10,7 +10,7 @@
 
 第 48 页特地说，有这样一个类就够了，哪怕我们不能指明它。到[第 51–53 页](https://fa.ewi.tudelft.nl/~hart/set_theory/material/russell-some-difficulties.pdf#page=23)再问，什么性质容许我们说有这样一个类？若收窄准入的性质，断言关涉的类也少了。罗素在末页补记中表示有把握用「无类」的办法处理第一部分的困难，没说因此就解决了第二部分。这里的 Lean 在固定类型上用谓词指类，量化到这类型的所有谓词。那段有关准入条件的犹疑，不能从这个建模决定得到答案。
 
-[论文第 49–50 页](https://fa.ewi.tudelft.nl/~hart/set_theory/material/russell-some-difficulties.pdf#page=21)还把几件事放回到同一个算术问题里。给一族中的每个类分别找一个良序，跟所有成员已经在同一个良序中，差在何处？后一个条件给每类最早项。前一个条件若只说各有若干种排法，每到一类又得从许多排法里选出一种。等势也有同样的困难。这就回到了 §285 略去的那句。
+[论文第 49–50 页](https://fa.ewi.tudelft.nl/~hart/set_theory/material/russell-some-difficulties.pdf#page=21)还把几件事放回到同一个算术问题里。所有成员若已排在同一个良序中，每类都有最早项。若只知道每个类各自容许良序，每到一类又得从许多排法里选出一种。等势也有同样的困难。这就回到了 §285 略去的那句。
 
 ## 两列、一个配对和一族配对
 
@@ -26,7 +26,7 @@
 
 [`logicalSum`](checks/Zermelo.lean#L506)沿着图的读法，先用全称的乘法公理取 T，再以 `glue` 合并。另一个版本 [`choosePairs`](checks/Zermelo.lean#L350) 直接要求有能力从带行号的候选双射中同时选择，得到 ∃f ∀i，f(i) 配尽该行。主库 [`assemble`](../PhilosophyLean/FregeRussellBooks.lean#L12351) 从这里才开始，证明的是带行号的总和等势。有限行可用归纳完成选择。两条证明都没有从一个不保行的总双射反推出一个保行的总双射。罗素第 124 页把等势的应用放在「尚不知等价」一段里，逻辑强度须另外论证。
 
-## 互斥的限制怎样拿掉
+## 用标记把任意族改写成互斥族
 
 [1905 年报告第 52 页](https://fa.ewi.tudelft.nl/~hart/set_theory/material/russell-some-difficulties.pdf#page=24)只肯定从给一切非空子类配代表推出互斥族的乘法公理。他说就他所知，反向还没有证成。到[《数学原理》卷一第 558–559 页 *85·63](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_558>)和[第 564–565 页 *88·33](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_564>)，反向也有了。这里的 ∃!α 依 [*24·54](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#*24·54>) 读作类 α 非空。它允许有许多种选法。
 
@@ -34,7 +34,7 @@
 
 [第 122–123 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=134>)的三个说法在这里分别写作 `Exclusive`、`Restricted` 和对各域存在 `Choice γ`。第二个说法先给一个关系和它右域中的一部分，再截出一个子关系，右端恰好取遍那一部分，每个右项恰有一个左项。取成员关系即得第三个说法。任给关系，反过来把每个右项所有可能的左项收成一类，依 γ 取代表即可。1905 年论文第 47 页把类 u 放在 B 的左边，所选的成员放在右边。《导论》把所选的成员放到 R 左边。术语 many-one、one-many 跟着调转。这里顺从后者。
 
-## 「这样下去」走到哪里
+## 从每次在余类中选取代表到全类的良序
 
 [第 123–124 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=135>)先说取出 x₁，接着把它排除，取出 x₂。若已经取走一整条进列，还有剩下的项，就在所余中再选。原文把 α 无穷写在得到最初进列的地方。仅有这个前提，取走进列以后也可能什么都不剩。例如自然数域每次取最小项。此时再写 xω 就须加条件。那一页末尾所谓「直至取完」，又须说明凭什么能走到取完。这正是罗素自称只给提示处。
 
@@ -56,7 +56,7 @@
 * [第 442 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0076/LOG_0037.pdf#page=6>)把上一步再用一次。若 L 能一一送入 M，像上可照搬 L 的序。这个像是 M 中的良序子集，本身归在 L 的某一类 g 中。它应当同 g 以前那一段相似。于是 L 与自己的真初段相似。取截口那一点，它就得同自己的前项同位，不可能。因此 L 不能一一送进 M。此刻还没有说 L 较大。
 * 若 M、L 可比，只剩 M 可以送进 L。拉回它的次序便有 M 上的良序。反方向一旦两域都已良序，上述位置比较就给出从一个域到另一个域的单射。
 
-为什么可以把“两个方向中至少有一个单射”写回[罗素第 124 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=136>)的“若不相等就有一个较大”？要排除双向都能单射而不同大的情形。`bernstein` 从回程达不到的项出发，反复按去程又按回程走。能这样到的部分沿去程配，别处把回程倒过来用。由去程和回程各自的单射性，两种配法不会抢同一个位置。最后的双方配尽直接用主库的 `Matching`。
+从“两个方向中至少有一个单射”走到[罗素第 124 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=136>)的“若不相等就有一个较大”，还要排除双向都能单射而不同大的情形。`bernstein` 从回程达不到的项出发，反复按去程又按回程走。能这样到的部分沿去程配，别处把回程倒过来用。由去程和回程各自的单射性，两种配法不会抢同一个位置。最后的双方配尽直接用主库的 `Matching`。
 
 ## 可核查的合并命题
 

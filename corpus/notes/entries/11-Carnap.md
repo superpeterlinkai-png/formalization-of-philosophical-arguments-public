@@ -3004,13 +3004,13 @@ fits(3) ∧ fits(4) ∧ picture(3) = picture(4) ∧ unseen(3, 1, ⟨1, 3⟩) ∧
 
 推论　[`sameChains`](../../PhilosophyLean/LanguageConstruction.lean#L7147)
 
-若各线在每个时刻之间的对应邻接完全相同，则沿邻接链能互达的线对也完全相同。
+若各线之间的邻接关系在所有时刻保持不变，那么对任意两条线 i、j，时刻 t 可沿邻接链从 i 到 j，当且仅当时刻 u 也可以。
 
 ~~~text
 ∀(I, S, T : 𝒰) (near : Rel(S)) (path : I → T → S) . stays(near, path) ⟶ (∀(t, u : T) (i, j : I) . Chain(links(near, path, t), i, j) ↔ Chain(links(near, path, u), i, j))
 ~~~
 
-**范围**　这里取严格保持邻接。能连通尚不包含第 11 条 d 所说的平行。
+**范围**　每次只沿给定方向走。能连通尚不包含第 11 条 d 所说的平行。
 
 ## 可见物、状态与同一条世界线
 
@@ -3256,7 +3256,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 推论　[`suddenPerception`](../../PhilosophyLean/LanguageConstruction.lean#L7373)
 
-若可能的续值至少有两个，对任何 n 都能安排前 n 项完全相同、下一项不同的历程，故没有只靠此前 n 项就对所有这些续法都正确的预测函数。
+任给前 n 项和两个相异的值 x、y。从第 n 号位置起分别恒取 x、恒取 y，所得两列在前 n 项逐项相同。没有只读这 n 项的函数，能对每一种恒取 z 的续法都算对第 n 号位置的值。
 
 ~~~text
 ∀(Q : 𝒰) (n : ℕ) (early : ℕ → Q) (x, y : Q) . x ≠ y ⟶ ([row : Q → ℕ → Q ≔ λ(z : Q) (t : ℕ) . if t < n then early(t) else z] (∀(i : Fin(n)) . row(x, val(i)) = row(y, val(i))) ∧ ¬(∃(f : (Fin(n) → Q) → Q) . ∀(z : Q) . f(λ(i : Fin(n)) . row(z, val(i))) = row(z, n)))
@@ -3288,7 +3288,7 @@ Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits,
 
 例证　[`sugarAndTone`](../../PhilosophyLean/LanguageConstruction.lean#L7407)
 
-味觉有一次 q 其余只有 q 或缺测，故唯一可恒取 q。听觉在两时刻分别记录 q 与另一值，就无法恒取一值。
+设味觉在各时刻只记 q 或缺测。在 t，味觉和听觉同记 q，在 u，听觉记到异于 q 的 r。则味觉只有常值 q 与记录相合，听觉没有任何相合的常值。
 
 ~~~text
 ∀(Q, T : 𝒰) (tasted, heard : T → Option(Q)) (q, r : Q) . (∀(t : T) . tasted(t) = none ∨ tasted(t) = some(q)) ⟶ (∀(t, u : T) . tasted(t) = some(q) ⟶ heard(t) = some(q) ⟶ heard(u) = some(r) ⟶ q ≠ r ⟶ Describes(compatible(tasted), q) ∧ ¬(∃(p : Q) . compatible(heard, p)))
@@ -4552,7 +4552,7 @@ birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
 
 例证　[`useIsAdditional`](../../PhilosophyLean/LanguageConstruction.lean#L9473)
 
-固定一个重现的成分对，可以分别指定两端是否具有某种用途，使各列对同值重复给出同样标记。
+设两列成分双向平行。任选一次 i 和两项判断 u、v，可给左右两列各设一种用途标记，同列同值同标。在左值等于第 i 次左值的各次，两标记分别按 u、v 取真值，其余各次两标记都为假。
 
 ~~~text
 ∀(E, A, B : 𝒰) (l : E → A) (r : E → B) . ParallelComponents(l, r) ⟶ (∀(i : E) (u, v : Prop) . ∃(p : ClassOf(A)) (q : ClassOf(B)) . (∀(x, y : E) . l(x) = l(y) ⟶ (p(l(x)) ↔ p(l(y)))) ∧ (∀(x, y : E) . r(x) = r(y) ⟶ (q(r(x)) ↔ q(r(y)))) ∧ (∀(j : E) . (p(l(j)) ↔ l(j) = l(i) ∧ u) ∧ (q(r(j)) ↔ l(j) = l(i) ∧ v)))

@@ -430,7 +430,7 @@ A³/T² 是那个不变量。
 
 ### relief
 
-[《法哲学原理》§245，TWA 7，390–391](<https://www.hegel-system.de/de/werke/07/07-01.htm#P245>) · [正文第 215 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L215) · [Lean 第 99 行](../arguments/Hegel.lean#L99)
+[《法哲学原理》§245，TWA 7，390–391](<https://www.hegel-system.de/de/werke/07/07-01.htm#P245>) · [正文第 221 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L221) · [Lean 第 99 行](../arguments/Hegel.lean#L99)
 
 > die Menge der Produktionen vermehrt
 
@@ -456,7 +456,7 @@ A³/T² 是那个不变量。
 
 ### sentence
 
-[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 217 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L217) · [Lean 第 373 行](../arguments/Hegel.lean#L373)
+[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 223 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L223) · [Lean 第 373 行](../arguments/Hegel.lean#L373)
 
 > ein Tag Gefängnis zuviel oder zuwenig
 
@@ -474,7 +474,7 @@ A³/T² 是那个不变量。
 
 ### boroughs
 
-[《论英国改革法案》1831，TWA 11 83–88](<https://www.hegel-system.de/de/werke/11/11-01.htm#A112>) · [正文第 223 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L223) · [Lean 第 385 行](../arguments/Hegel.lean#L385)
+[《论英国改革法案》1831，TWA 11 83–88](<https://www.hegel-system.de/de/werke/11/11-01.htm#A112>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L229) · [Lean 第 385 行](../arguments/Hegel.lean#L385)
 
 > nach der damaligen Bevölkerung
 

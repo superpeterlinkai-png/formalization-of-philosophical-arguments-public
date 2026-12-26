@@ -33,6 +33,21 @@
 
 证明要同时用到这两项条件。把门槛提到当地上界以上，只要有一个可达的反例，反例总重便至少为 1，所需的支持权数就必然超出上界。因此每走一步，都能把任意高的门槛要求传给下一处的上一层。反过来，若所有可达处都满足事实，每层的反例权数都为零。`streetWeights` 用 d 加 2 作上界，`sameLayers` 核对递推式，`commonAtThreeScenes` 将结论代回原例。这一等价所用的强条件须与作者关于信心有根据、得到印证的论述分开。
 
+## 在话说完以前获悉表决结果
+
+[第 119 页](https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=132)转引的例子把发言放在提案通过之后。到[第 121–122 页](https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=134)，维勒曼在发言者一边加上 *after having realized that it has been passed*。同一页关于两种观点的措辞是 *they coexist*。两处动词给时间关系的限制不同。
+
+[4071](entries/14-Velleman.md#4071) 令 p(t) 记仍在投入，另给两种识别记录。第一种与 p 有重叠，第二种至少有一次识别，却和 p 毫无重叠。证明取第二种较晚。[reversed](checks/Inquiry.lean#L398) 另取发言只有第 1 刻，第一种只在第 1 刻有识别，第二种只在第 0 刻有识别。这个安排也满足原式。它只用来检验原式有没有写进识别的先后。把一次识别看成从此一直知道，就须另给条件。
+
+为读演说例，把末句的时刻记作 L，认出提案已过的时刻记作 K。设发言从零持续到 L，得知消息后一直知道。下表只检验叙述中的时间关系。
+
+| 读法 | 形式条件 | 化简 | Lean |
+| --- | --- | --- | --- |
+| 仍在说话时已经知道 | ∃ t，t ≤ L 且 K ≤ t | K ≤ L | [overlap](checks/Inquiry.lean#L417) |
+| 得知以后还有话说出来 | ∃ t，t ≤ L 且 K ＜ t | K ＜ L | [after](checks/Inquiry.lean#L427) |
+
+[lastWord](checks/Inquiry.lean#L434) 取 K＝L。听见消息与最后一个字同时，第一行成立，第二行便不成立。[sameSpeech](checks/Inquiry.lean#L439) 固定提案通过的时刻与演说的末句，只更动消息到达的时刻。提案通过时立即得知，往后还有两刻发言。到末句过了一刻才得知，连重叠也没有。只登记提案和演说发生的时间，还不能认出哪次演说符合改写后的例子。读者还要回到[第七章的论证](../systems/Velleman.md#演说者已经听见表决结果)，看维勒曼为何借这个修改来说明当事人的疑虑和认真的关系。
+
 ## 韦瑟森论给定前提与当前关切的题目
 
 《知识与人的关切》[第 65 页](https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=74)用萨利押红袜队的表说明 *Given*。只要存在一道可能的选择题，答题者会借一张各列都认定 p 的表使用支配推理，就符合这项要求。书中各列可以对很多事实留白，列中没否定 p 仍不够。[第 69 页](https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=78)的 *Relevant Conditional Questions*，下称 RCQ，关心的是答题者**当前在意的每一道题**。若相信 p，对这些题原会给出的答复和在 p 条件下会给出的答复须相同。

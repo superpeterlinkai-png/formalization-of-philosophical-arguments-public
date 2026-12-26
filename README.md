@@ -18,7 +18,7 @@ The 157 entries pair passages from the *Daodejing*, the *Analects* and Song and 
 
 ## Project overview
 
-[十七位哲学家的著作与论证](corpus/systems/README.md) · [4,737 条逐条核读](corpus/notes/README.md) · [离线读本](corpus/systems/Reader.zip) · [回译复核](corpus/SECOND_REVIEW.md)
+[十七位哲学家的著作与论证](corpus/systems/README.md) · [4,737 条逐条核读](corpus/notes/README.md) · [离线读本](corpus/systems/Reader.zip) · [4,737 条回译评阅](corpus/NUMBERED_REVIEW.md) · [读本回译评阅](corpus/READER_REVIEW.md)
 
 The [seventeen Chinese essays](corpus/systems/README.md) follow the arguments through particular works and stages in each author's writing. For [Frege](corpus/systems/Frege.md), open a numbered formula in the [1879 derivation](corpus/notes/Replay-lines.md) to see which earlier steps it uses. For [Marx](corpus/systems/Marx.md), follow a change in hours, pay or prices through the numerical examples. Each of the 548 [reconstructions](corpus/systems/README.md) links a passage, an interpretation, a formula, a Chinese back-translation and a checked Lean declaration. The [numbered commentary](corpus/notes/README.md) treats the 4,391 base theorems and the original 346 chapter entries individually. Download and unzip the [offline reader](corpus/systems/Reader.zip) to read and search both series.
 

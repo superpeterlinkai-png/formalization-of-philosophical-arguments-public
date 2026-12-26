@@ -1,6 +1,6 @@
 # 原文对读与证明范围
 
-[回译盲测及反例](SEMANTICS.md) · [4,391 条基础声明逐条索引](data/reading_index.csv) · [56 个原文案例](READINGS.md) · [康德](KANT.md) · [黑格尔](HEGEL.md) · [弗雷格、罗素、维特根斯坦与卡尔纳普](LANGUAGE.md) · [康德专论 23 项对读](../studies/kant/correspondence/Index.md)
+[回译盲测及反例](SEMANTICS.md) · [4,737 条回译评阅](NUMBERED_REVIEW.md) · [读本 548 条回译](READER_REVIEW.md) · [4,391 条基础声明逐条索引](data/reading_index.csv) · [56 个原文案例](READINGS.md) · [康德](KANT.md) · [黑格尔](HEGEL.md) · [弗雷格、罗素、维特根斯坦与卡尔纳普](LANGUAGE.md) · [康德专论 23 项对读](../studies/kant/correspondence/Index.md)
 
 一段文字可能在交代例子、转述异议、限定某一主张，或引出下一个困难。读者可先看作者的上下文，再看哪一步使用了模型的约定。若两种情形可以说明一项区别，仍须另查作者是否声称这些情形已经穷尽可能性。引用另一部著作时应指出它在这里提供的论据、异文或解释根据。
 

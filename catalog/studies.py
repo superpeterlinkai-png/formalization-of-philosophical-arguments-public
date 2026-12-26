@@ -61,6 +61,20 @@ CREATE TABLE begriffsschrift_use (
 CREATE TABLE supplementary_proof (
   name TEXT PRIMARY KEY, path TEXT, line INTEGER, standard_axioms TEXT, UNIQUE(path,line)
 );
+CREATE TABLE review_trial (
+  series TEXT NOT NULL, number TEXT NOT NULL, target TEXT NOT NULL,
+  entry TEXT REFERENCES commentary, reconstruction TEXT REFERENCES reconstruction,
+  kind TEXT NOT NULL CHECK (kind IN ('original','changed_formula','changed_back')),
+  shown_formula TEXT NOT NULL, shown_back TEXT NOT NULL,
+  verdict TEXT NOT NULL CHECK(verdict IN ('E','D','U')), reason TEXT NOT NULL,
+  PRIMARY KEY(series,number),
+  CHECK ((entry IS NULL) <> (reconstruction IS NULL))
+);
+CREATE INDEX by_target ON review_trial(series,target);
+CREATE VIEW review_counts AS
+ SELECT series, kind, count(*) AS presentations, count(DISTINCT target) AS items,
+        sum(verdict='E') AS equivalent, sum(verdict='D') AS different, sum(verdict='U') AS unclear
+ FROM review_trial GROUP BY series,kind;
 CREATE VIEW parallel_reading AS
  SELECT c.id, c.author, c.work, c.title, c.url, c.locator, c.words, c.context, c.kind, c.claim,
         c.scope_note, coalesce(t.formula, a.formula) AS formula, c.theorem_name, c.argument_id,
@@ -87,6 +101,53 @@ def links():
             raise ValueError(name)
         result[name] = (g["address"], g["author"], r["proofs"][0][0], r["formula"])
     return result
+
+
+def review_records(db):
+    """Retain exactly what was judged. An original can occur in both sessions."""
+    def insert(series, number, target, which, formula, text, verdict, reason):
+        themed = target.startswith("Read.")
+        if themed:
+            key = None
+        elif series == "cases":
+            key = case_ids[target]
+        else:
+            key = target
+        db.execute("INSERT INTO review_trial VALUES (?,?,?,?,?,?,?,?,?,?)", (
+            series, number, target, key, target if themed else None, which, formula, text, verdict, reason))
+
+    case_ids = {f"C{r['case']:02}": key for key, r in entries().items() if r["case"]}
+    folder = BOOK / "data"
+    first = json.loads((folder / "back_translation_review.json").read_text(encoding="utf8"))
+    labels = {"match": "E", "different": "D", "uncertain": "U"}
+    for group, keys in first["order"].items():
+        for j, k in enumerate(keys, 1):
+            r = first["items"][k]
+            verdict, reason = r["ratings"][group]
+            edit = r["edit"]
+            text, kind = r["baseline"], "original"
+            if edit and edit["group"] == group:
+                text = text.replace(edit["before"], edit["after"])
+                kind = "changed_back"
+            insert("cases", group + f"{j:02}", k, kind, r["formula"], text, labels[verdict], reason)
+
+    from review_rounds import sample
+    from reader_review import reader
+    from numbered_review import numbered
+    for name, rows in (("second", sample()), ("reader", reader()), ("numbered", numbered())):
+        for r in rows:
+            for i, t in enumerate(r["reviews"]):
+                altered = t["number"][0] == r["switch"] if name == "second" else i == 1
+                field = "changed" if name == "second" else "altered"
+                insert(name, t["number"], r["id"], "changed_formula" if altered else "original",
+                       r[field] if altered else r["formula"], r["back"], t["verdict"], t["reason"])
+    # Series overlap. Counts refer to recorded presentations, never pooled estimates.
+    expected = {"cases": (88, 24), "second": (136, 34), "reader": (548, 35), "numbered": (4737, 0)}
+    for name, counts in expected.items():
+        result = db.execute("SELECT sum(kind='original'), sum(kind <> 'original') "
+                            "FROM review_trial WHERE series=?", (name,)).fetchone()
+        if result != counts:
+            raise ValueError((name, counts, result))
 
 
 def fill(db):
@@ -173,8 +234,9 @@ def fill(db):
                    (r["theorem"], "corpus/notes/" + r["file"], n, r["standard_axioms"]))
     if any(inventory.values()):
         raise ValueError("Incomplete supplementary proof inventory")
+    review_records(db)
     if db.execute("PRAGMA foreign_key_check").fetchone() or db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
         raise ValueError("Database integrity check failed")
     for table in ("commentary", "essay_paragraph", "essay_reference", "reconstruction", "scope_test",
-                  "tractatus", "tractatus_entry", "begriffsschrift", "begriffsschrift_use", "supplementary_proof"):
+                  "tractatus", "tractatus_entry", "begriffsschrift", "begriffsschrift_use", "supplementary_proof", "review_trial"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])

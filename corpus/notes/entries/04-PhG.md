@@ -2904,7 +2904,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 辅助引理　[`finite_list`](../../PhilosophyLean/HegelSpiritRight.lean#L1222)
 
-由开端展开所得的任一清单都可再展开到某清单，使任给有限表里凡为目的所要求的项全部在内。
+给定由开端展开所得的一份清单，任给一张有限表，都可以把原清单再展开，使表中凡为目的所要求的项全在所得的新清单内。
 
 ~~~text
 ∀(X : 𝒰) (n : X → X → Prop) (a : X) (s : X → Prop) (xs : List(X)) . Develops(OpenOne(n), Begun(a), s) ⟶ (∃(u : X → Prop) . Develops(OpenOne(n), s, u) ∧ (∀(x : X) . x ∈ xs ⟶ ImpliedByPurpose(n, a, x) ⟶ u(x)))
