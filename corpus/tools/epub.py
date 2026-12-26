@@ -366,7 +366,16 @@ class Book:
             body += ['<blockquote>'+escape(c["text"])+'</blockquote>', paragraph(c['gloss']),
                      paragraph(c['note'])]
         if c.get("formula"):
-            body += [paragraph('形式命题', 'tag'), paragraph(c['formula'], 'formula')]
+            if c.get('supplement'):
+                if not any(url.startswith('note-') for _, url in sources):
+                    d = c['supplement']
+                    body.append('<p class="meta">'+href('note-'+d+'.xhtml', self.docs[d]['title'])+'</p>')
+                if c.get('parent'):
+                    body.append(self.links([c['parent']], '原条与原典位置'))
+            title = 'Lean 读出的命题' if c.get('supplement') else '形式命题'
+            body += [paragraph(title, 'tag'), paragraph(c['formula'], 'formula')]
+            if c.get('supplement') and '⋯' in c['formula']:
+                body.append(paragraph('⋯ 为 Lean 略写的证明项，详见声明。', 'legend'))
             if c.get('symbols'):
                 body.append(paragraph(c['symbols'], 'legend'))
             back = g["claim"] if g else c['back']
@@ -404,6 +413,9 @@ class Book:
             body += [paragraph("改动条件后的检验", "tag"), paragraph(x['note']),
                      paragraph(x['formula'], "formula"), paragraph(x['counter']),
                      '<p class="meta">'+self.origin(x, '核对反例')+'</p>']
+        if c.get('checks'):
+            linked = [href(self.sections[k], self.cards[k]['title'].removeprefix('Recheck.')) for k in c['checks']]
+            body.append('<p class="meta">相关校读证明　'+' · '.join(linked)+'</p>')
         body += [self.links(c.get('uses'), '直接引用'), self.links(c.get('later'), '用于'),
                  self.links(c.get('related'), '同段条目')]
         return ''.join(body)

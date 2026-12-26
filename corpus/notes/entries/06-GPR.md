@@ -124,6 +124,8 @@
 
 **范围**　最后量化一般历程记录，包含末态本身，未限制记录全由合法步骤生成。前一项的封闭性也没有预设无限次选择。
 
+**相关校读证明**　[GPR.twoDecisions](../companion/GPR.md#s1)
+
 ## 主观目的经由活动和手段取得外在存在
 
 [§§7–9，初印本 19–21 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P8>)
@@ -703,6 +705,8 @@
 ~~~
 
 **范围**　第一项另加了工作时间无上界，第二项另加无限多份。二者都不能替一个具体劳动者判定是否交出全部活动。
+
+**相关校读证明**　[GPR.serialGrants](../companion/GPR.md#s2)
 
 ### 1203
 
@@ -1288,6 +1292,8 @@
 
 **范围**　实行条件要求前史列出第一步所得且它通到终态，并不逐项核对前史顺序。反例可以把这段记载删去。
 
+**相关校读证明**　[GPR.twoCompletePaths](../companion/GPR.md#s3)
+
 ### 1241
 
 反例　[`delivery_and_approval`](../../PhilosophyLean/HegelSpiritRight.lean#L3317)
@@ -1584,7 +1590,7 @@
 
 反例　[`familiarity_and_validity`](../../PhilosophyLean/HegelSpiritRight.lean#L3669)
 
-在由不同双方说定但尚未交付的转让中，按谁持有便判给谁的规则从原来判对变成判错。单看物在谁手里还不能判这条规则是否在该例有效。
+物原在卖方手中，买卖双方不同，转让说定却尚未交付。把物恰判给持有者的规则起初判对，转让后判错。于是不能造出只凭谁持有物就总能判定这条规则是否判对的办法。
 
 ~~~text
 ∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(rule : Option(A) → A → Prop) . (∀(f : Option(A)) (b : A) . rule(f, b) ↔ f = some(b)) ∧ Resolves(h, rule(hands(h))) ∧ ¬Resolves(k, rule(hands(k))) ∧ ¬Expresses(hands, λ(v : Holding(A)) . Resolves(v, rule(hands(v)))))
@@ -1675,6 +1681,8 @@
 ~~~
 
 **范围**　允许同一项理由支持不同答复。这里只检验有理由支持的答复是否唯一。校记另列已知理由与实际采用的理由，回看第 140 页末跨到第 141 页的句子。
+
+**相关校读证明**　[GPR.oneAnswerWrong](../companion/GPR.md#s4) · [GPR.defensibleAndSound](../companion/GPR.md#s5)
 
 ## 从行动中可取的一面到目的与手段的评价
 
@@ -2472,7 +2480,7 @@
 
 概念与条件　[`supplement`](../../PhilosophyLean/HegelSpiritRight.lean#L4793)
 
-若用自有所得与薪俸合计足以维生表示能专务公务，则俸薪至少补齐缺口才行。两项各自不足又合计足够，恰是缺口为正、薪俸够填而单独仍不足。
+用自有所得与薪俸合计足以维生表示能专务公务，则能专务公务当且仅当薪俸至少补齐缺口，已有盈余时缺口计零。两项各自不足又合计足够，恰是缺口为正、薪俸够填而单独仍不足。
 
 ~~~text
 ∀(need, own, salary : ℕ) . (FreedForOffice(need, own, salary) ↔ need ∸ own ≤ salary) ∧ (FreedForOffice(need, own, salary) ∧ own < need ∧ salary < need ↔ 0 < need ∸ own ∧ need ∸ own ≤ salary ∧ salary < need)
@@ -3360,6 +3368,8 @@
 
 **范围**　论域含全部三元组合，允许把两处的资料交叉重配。若实际可行组合受到限制，结论会变。
 
+**相关校读证明**　[GPR.correlated](../companion/GPR.md#s6)
+
 ### 1383
 
 例证　[`distinct_matters`](../../PhilosophyLean/HegelSpiritRight.lean#L5787)
@@ -3411,6 +3421,8 @@
 ~~~
 
 **范围**　规则只许授权、获权后形成自觉或等待。若自觉能先独立形成，必要条件随之失效。可以到达也不保证迟早到达。
+
+**相关校读证明**　[GPR.otherWay](../companion/GPR.md#s7) · [GPR.delayed](../companion/GPR.md#s8)
 
 ## 内在确信、公开教导和多个教会
 
@@ -3836,6 +3848,8 @@
 
 **范围**　直接令三项全空的弱例，定义中漏掉了 §334 指出的战争。补证另纳入战争，检验哪一种条件才要求实际开战。
 
+**相关校读证明**　[GPR.warIfDecided](../companion/GPR.md#s9) · [GPR.openDispute](../companion/GPR.md#s10)
+
 ## 四个世界历史原则与四个历史王国的对应
 
 [§§346–354、355–360，初印本 346–355 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P354>)
@@ -4140,6 +4154,8 @@
 
 **范围**　只把通过欠妥议案计为错误。补证亦计入被拒的妥当议案。中介作用尚未入式。
 
+**相关校读证明**　[GPR.lostBill](../companion/GPR.md#s11)
+
 ## 会议公开使公众了解政务和官员的能力
 
 [§§314–315，初印本 321–322 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P315>)
@@ -4203,6 +4219,8 @@
 ~~~
 
 **范围**　最后一项只量化某种指称的存在，即使处处作肯定指称也满足。补证另要求指称确实有错。
+
+**相关校读证明**　[GPR.misplacedBlame](../companion/GPR.md#s12)
 
 ### 1434
 
@@ -4307,6 +4325,8 @@
 ~~~
 
 **范围**　允许不同步骤换用不同呈现。未要求两者的形式相同。补证另问纳入科学这第三种呈现还需什么。
+
+**相关校读证明**　[GPR.threeWays](../companion/GPR.md#s13) · [GPR.independentView](../companion/GPR.md#s14)
 
 ### 1440
 

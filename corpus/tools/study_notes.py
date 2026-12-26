@@ -96,6 +96,8 @@ def prepare(cards, index, snippet):
     with (HERE / "axioms.csv").open(encoding="utf8") as f:
         for row in csv.DictReader(f):
             seen.setdefault(row["file"], []).append((row["theorem"], row["standard_axioms"]))
+    from companion import companion
+    more = companion()
     short = defaultdict(list)
     sources = {}
     for file, rows in seen.items():
@@ -113,6 +115,12 @@ def prepare(cards, index, snippet):
             rec = cards.setdefault(key, {})
             rec.update(title=name, loc=f"{file} · {n}", author=author, supplement=doc, group="校读证明",
                        axioms=deps, **snippet(p, n))
+            row = more[name]
+            require(row["line"] == n and row["file"] == file, name + " supplementary anchor")
+            rec.update(formula=row["formula"], back=row["back"], limit=row["limit"])
+            if row["entry"]:
+                rec["parent"] = row["entry"]
+                cards[refs[row["entry"]]].setdefault("checks", []).append(key)
             if key not in index[author]:
                 index[author].append(key)
             sources[file, n] = key
@@ -233,5 +241,9 @@ def supplementary(cards, index, snippet, web, link):
                 anchor = re.sub(r"[^\w -]", "", row.lstrip("# ").lower()).replace(" ", "-") if row.startswith("#") else ""
                 text = link.sub(lambda m: m[1], "\n".join(rows[where-1:i]))
                 d["blocks"].append(dict(line=where, html=tag, text=text, anchor=anchor))
+                for key in dict.fromkeys(re.findall('data-proof="([^"]+)"', tag)):
+                    rec = cards[unescape(key)]
+                    if rec.get("supplement"):
+                        rec.setdefault("citations", []).append([doc, where])
     return dict(docs=docs, ids=refs, tract=tractatus(), replay=replay,
                 points=(HERE / "Points.html").read_text(encoding="utf8"))

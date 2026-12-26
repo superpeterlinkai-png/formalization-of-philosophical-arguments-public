@@ -236,6 +236,8 @@ finalGround(true) ∧ everyGroundConditioned(false) ∧ (∀(b : 𝔹) . ¬(fina
 
 **范围**　形式结论只说根节点不是观察。整棵树的叶端都不拿“已倒塌”作观察，须另看所给的这份证明。
 
+**相关校读证明**　[KrV.predictionWithoutSeeing](../companion/KrV.md#s1) · [KrV.rootOnly](../companion/KrV.md#s2)
+
 ### 0015
 
 概念与条件　[`sourceCriterion`](../../PhilosophyLean/KantCritiques.lean#L101)
@@ -519,6 +521,8 @@ A17 的部题和次页空白无须承担论证。到 A19，康德才说明认识
 ~~~
 
 **范围**　路径从有限次中介和一个直观项构成，终止已写进类型。任意思维都能表示成这种路径仍是待证的桥梁。
+
+**相关校读证明**　[KrV.reachesIntuition](../companion/KrV.md#s3) · [KrV.endlesslyMediated](../companion/KrV.md#s4) · [KrV.allMediations](../companion/KrV.md#s10)
 
 ### 0034
 
@@ -1880,6 +1884,8 @@ Together(recordOfPast) ∧ ¬AffinityTest(λ(x : ℕ) . ⋆, λ(n : ℕ) . n = 0
 
 **范围**　后一个关系和计数没有联结公理。算式没证明实际记忆缺席时仍能计数。初版几处及再版第 24 节对再生的归属仍须分读。
 
+**相关校读证明**　[KrV.replayCounter](../companion/KrV.md#s9)
+
 ## 逐次加一与同一时间的充实
 
 [A142–143，AA IV 102，参照 A166–175](<https://www.korpora.org/Kant/aa04/102.html>)
@@ -2232,6 +2238,8 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 **范围**　算得十二和十二不同于两个加数，都还不足以断言“合成两数”这个概念不包含结果。公式没有形式化概念分析。
 
+**相关校读证明**　[KrV.regroup](../companion/KrV.md#s11) · [KrV.twoSizes](../companion/KrV.md#s12)
+
 ### 0146
 
 推论　[`sameConstruction`](../../PhilosophyLean/KantCritiques.lean#L5634)
@@ -2467,6 +2475,8 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 ~~~
 
 **范围**　以连比例解释纸本的两项求第三项。k 也可为零，零时只谈交叉乘积。旧英文称 b 必为正倍数，范围偏小。
+
+**相关校读证明**　[KrV.fourthTerm](../companion/KrV.md#s5)
 
 ### 0161
 
@@ -4616,6 +4626,8 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 
 **范围**　这是由结果向原因的辨认试验。原例还问由日光与材料的概念能否预知不同结果，两者不能互相顶替。
 
+**相关校读证明**　[KrV.sunlight](../companion/KrV.md#s6)
+
 ## 一项先验证明的根据与写法
 
 [A787–789，AA III 512–513](<https://www.korpora.org/Kant/aa03/512.html>)
@@ -4763,6 +4775,8 @@ First(λ(t, u : ℕ) . u < t, 0) ∧ ¬(∃(t : ℕ) . Begins(λ(u, t′ : ℕ) 
 ~~~
 
 **范围**　把自知置为假即可。简式 Faith 只含两种充分性的安排，未表达当事人怎样看待自己的根据。
+
+**相关校读证明**　[KrV.awareBelief](../companion/KrV.md#s7) · [KrV.mistakenAssessment](../companion/KrV.md#s8)
 
 ## 急于治疗的医师与道德信念
 

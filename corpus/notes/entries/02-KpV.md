@@ -264,6 +264,8 @@
 
 **范围**　第一前提只给从两条件到储蓄的方向，未给反向。谓词若指实际行为，就已经假设有关人照办，不能由一项劝告保证。
 
+**相关校读证明**　[KpV.counsel](../companion/KpV.md#s1)
+
 ## 空间的分割和检查深度
 
 [序第 26–28 页，AA V 13–14。参第一批判 A165–166、A466–476、A523–526](<https://www.korpora.org/Kant/aa05/013.html>)
@@ -416,6 +418,8 @@
 
 **范围**　关系准许交付者和保管者相同。这个最小反例未描述真实寄存人的信赖心理。
 
+**相关校读证明**　[KpV.knownToEach](../companion/KpV.md#s2)
+
 ### 0354
 
 例证　[`documentedDeposit`](../../PhilosophyLean/KantCritiques.lean#L2639)
@@ -427,6 +431,8 @@
 ~~~
 
 **范围**　见证把有凭据的一类排除在抵赖许可之外。两种制度以标签区分，并未证明文书本身必能保障履行。
+
+**相关校读证明**　[KpV.proofOfDeposit](../companion/KpV.md#s3)
 
 ## 兄弟都想要米兰的笑谈
 
@@ -1896,6 +1902,8 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 **范围**　继续存续已在下一步条件里。逐步归纳没有单独证明人格同一或一个超时间的终点。
 
+**相关校读证明**　[KpV.remainingIsNotAdvancing](../companion/KpV.md#s4)
+
 ### 0454
 
 反例　[`successiveSubjects`](../../PhilosophyLean/KantCritiques.lean#L976)
@@ -2196,6 +2204,8 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 
 **范围**　行为动机全落在两种诱因里已由前提规定。论证未把知识本身当作足以排除道德价值的条件。
 
+**相关校读证明**　[KpV.incentiveCoverage](../companion/KpV.md#s5)
+
 ### 0475
 
 反例　[`certaintyAlone`](../../PhilosophyLean/KantCritiques.lean#L6512)
@@ -2343,6 +2353,8 @@ Need(byPracticalInterest, throughAuthor(ways)) ∧ (∃(w : 𝔹 × 𝔹) . spec
 ~~~
 
 **范围**　连另加的自我赞赏也排除了，表外没有别的可能诱因，且全部拒绝都先判为合规。
+
+**相关校读证明**　[KpV.completeTable](../companion/KpV.md#s6)
 
 ### 0486
 
@@ -2803,3 +2815,5 @@ Need(possibleOrders, Complete(twoWays)) ∧ Need(possibleOrders, throughAuthor(t
 ~~~
 
 **范围**　“只”被写成对方就是本人的双条件。两人各自这样判是量词试验所加，不能由旁观者数出人人遵循就代替每人对效力的判断。
+
+**相关校读证明**　[KpV.conflicted](../companion/KpV.md#s7)

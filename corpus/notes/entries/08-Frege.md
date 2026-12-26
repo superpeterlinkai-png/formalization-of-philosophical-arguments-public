@@ -24,6 +24,8 @@
 
 **范围**　沿用同一棵树。转写许可若暗用专门知识，分类会随之失准。
 
+**相关校读证明**　[Frege.unchecked](../companion/Frege.md#s1)
+
 ### 1789
 
 例证　[`twoJustifications`](../../PhilosophyLean/FregeRussellBooks.lean#L58)
@@ -35,6 +37,8 @@
 ~~~
 
 **范围**　两张表允许重叠是特设。找到一次事实用法与证明离不开事实，量词不同。
+
+**相关校读证明**　[Frege.factTest](../companion/Frege.md#s2) · [Frege.factRequired](../companion/Frege.md#s3)
 
 ## 把许可根据另列成一个要证的判断
 
@@ -132,6 +136,8 @@
 
 **范围**　取右投影和正数加法的下标运算。不能据此说教材第 7–15 条合起来容许多解。
 
+**相关校读证明**　[Frege.translation](../companion/Frege.md#s4)
+
 ### 1796
 
 推论　[`additionAdmission`](../../PhilosophyLean/FregeRussellBooks.lean#L1699)
@@ -143,6 +149,8 @@
 ~~~
 
 **范围**　构造值为 a＋1＋b，归纳对右下标进行。在双向基本列上还要说明向回走为什么也唯一。
+
+**相关校读证明**　[Frege.unitFixes](../companion/Frege.md#s5) · [Frege.bothDirections](../companion/Frege.md#s6) · [Frege.lineUnique](../companion/Frege.md#s7) · [Frege.extraLine](../companion/Frege.md#s8)
 
 ## 靠已经算过的例子归纳一般律
 
@@ -444,7 +452,7 @@ Analytic(twoSources, true) ∧ Apriori(extend(twoSources, true, false), none) �
 
 推论　[`dualJudgment`](../../PhilosophyLean/FregeRussellBooks.lean#L2200)
 
-若点线映射反向保持关联且每个对偶点都来自一线，三个点共线恰当对应的三线共点。
+原点落在原线上当且仅当该线的对偶点落在该点的对偶线上。若每个对偶点都来自某条原线，则任意三个原点共线当且仅当对应的三条对偶线共点。
 
 ~~~text
 ∀(P, L, Q, M : 𝒰[u]) (on₁ : P → L → Prop) (on₂ : Q → M → Prop) (dualPoint : P → M) (dualLine : L → Q) . (∀(p : P) (l : L) . on₁(p, l) ↔ on₂(dualLine(l), dualPoint(p))) ⟶ (∀(q : Q) . ∃(l : L) . dualLine(l) = q) ⟶ (∀(a, b, c : P) . (∃(l : L) . on₁(a, l) ∧ on₁(b, l) ∧ on₁(c, l)) ↔ (∃(q : Q) . on₂(q, dualPoint(a)) ∧ on₂(q, dualPoint(b)) ∧ on₂(q, dualPoint(c))))
@@ -788,6 +796,8 @@ Nonempty(Matching(Fin(3) × Fin(24), Fin(72)))
 
 **范围**　每一无序对只列一次。千项时是四十九万九千五百次。
 
+**相关校读证明**　[Frege.thousand](../companion/Frege.md#s9)
+
 ### 1834
 
 反例　[`noPairReader`](../../PhilosophyLean/FregeRussellBooks.lean#L3024)
@@ -799,6 +809,8 @@ Nonempty(Matching(Fin(3) × Fin(24), Fin(72)))
 ~~~
 
 **范围**　空概念和单件概念都给空关系。保留关系以外的实例清单则情形改变。
+
+**相关校读证明**　[Frege.recoverPairs](../companion/Frege.md#s10)
 
 ### 1835
 
@@ -924,6 +936,8 @@ Nonempty(Matching(Fin(3) × Fin(24), Fin(72)))
 
 **范围**　式中只有角，没有边。等边须能推出等角，原式还选定了第一个角。补证将这层前提和三种位置写明。
 
+**相关校读证明**　[Frege.straight](../companion/Frege.md#s11) · [Frege.noBridge](../companion/Frege.md#s12)
+
 ## 说存在与从标志推出存在
 
 [§53，65 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_65>)
@@ -1007,6 +1021,8 @@ Zahl 这个词的 Z、a、h、l 逐字母分开，按音节却是一个整体。
 ~~~
 
 **范围**　原式对字母只排除一。补证 fourMarks 另按整句规则逐件验为四。
+
+**相关校读证明**　[Frege.fourMarks](../companion/Frege.md#s13)
 
 ### 1847
 
@@ -1179,6 +1195,8 @@ Gold 转成字符表长度为四，所含字符的数不同于只收大写 G 的
 ~~~
 
 **范围**　包括两类名之间的等号。两值限制来自模型，判准只及真值，不判定意义相同。
+
+**相关校读证明**　[Frege.threePictures](../companion/Frege.md#s14)
 
 ## 在等式两侧重认
 
@@ -1704,6 +1722,8 @@ F 与 G 的数外延相等，当且仅当有一个在原域双向唯一的关系
 
 **范围**　以未必既约的正分子分母试验，分子分母各增一可得更大的真分数。原注还要求区别有确定条件与定冠词能指物。
 
+**相关校读证明**　[Frege.allBelowOne](../companion/Frege.md#s15)
+
 ## 两个空概念之间的配对
 
 [§75，88–89 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_89>)
@@ -2076,6 +2096,8 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 **范围**　纸面同时写正整数与例中 0，故分两次读。关于康托尔的良序和罗素后来的移项例，另有按原版逐页的比对。
 
+**相关校读证明**　[Frege.noEnumeration](../companion/Frege.md#s16) · [Frege.labelConvention](../companion/Frege.md#s17) · [Frege.afterTheOdds](../companion/Frege.md#s22) · [Frege.wellOrderedDifference](../companion/Frege.md#s23)
+
 ## 算术在自然说明中的应用
 
 [§87，第 99 页，续读 §90，第 102 页](<https://www.gutenberg.org/cache/epub/48312/pg48312-images.html#Seite_99>)
@@ -2322,6 +2344,8 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 
 **范围**　31 的双重否定消去用经典逻辑。外部借命题外延性时反向也通，故另用 Replay 中保留构式的 133 行核查实际步骤。
 
+**相关校读证明**　[Frege.extensionalShortcut](../companion/Frege.md#s24)
+
 ### 1932
 
 推论　[`n5`](../../PhilosophyLean/FregeRussellBooks.lean#L6624) · [初版式 5](../Replay-lines.md#n5)
@@ -2463,6 +2487,8 @@ count(sameDomain, Finite(sameDomain)) = 0 ∧ Next(sameDomain, 0, 0) ∧ ¬Finit
 ~~~
 
 **范围**　原来在末尾留下的 C 是个条件句。y、m 的次序在两处 S 不同。两点环会使方向相反的跟随同时成立。
+
+**相关校读证明**　[Frege.twoWays](../companion/Frege.md#s29)
 
 ### 1942
 
@@ -2716,6 +2742,8 @@ extent(sameDiff, ⟨2, 3⟩) = extent(sameDiff, ⟨0, 1⟩) ∧ (∀(n : ℕ) . 
 
 **范围**　两个例子是 (0,1) 和 (0,−1)。本式没有数清所有根，也不禁止指定一个取向后再引入 i。
 
+**相关校读证明**　[Frege.Kossak.noChoice](../companion/Frege.md#s40)
+
 ## 汉克尔的加法规定
 
 [§§98–99，第 109–110 页，汉克尔 §§4、6](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN606796916/PPN606796916.pdf#page=133>)
@@ -2735,6 +2763,8 @@ extent(sameDiff, ⟨2, 3⟩) = extent(sameDiff, ⟨0, 1⟩) ∧ (∀(n : ℕ) . 
 ~~~
 
 **范围**　后者取普通和再加一。直接用整数乘法碰到零就不能通过这里的检验。另补了零也相同的例子与汉克尔单位元的证明。
+
+**相关校读证明**　[Frege.Hankel.twoTables](../companion/Frege.md#s31) · [Frege.Hankel.secondLaw](../companion/Frege.md#s32) · [Frege.Hankel.modulus](../companion/Frege.md#s33) · [Frege.Hankel.empty](../companion/Frege.md#s34) · [Frege.Hankel.lopsided](../companion/Frege.md#s35) · [Frege.Hankel.sharedZero](../companion/Frege.md#s38)
 
 ## 月亮、一秒与实部
 
@@ -2756,6 +2786,8 @@ extent(sameDiff, ⟨2, 3⟩) = extent(sameDiff, ⟨0, 1⟩) ∧ (∀(n : ℕ) . 
 
 **范围**　把两对都右乘 i，实部给出原虚部的相反数。已假定的保乘并不包含实部判准。
 
+**相关校读证明**　[Frege.Kossak.swap](../companion/Frege.md#s39)
+
 ### 1961
 
 推论　[`complexReading`](../../PhilosophyLean/FregeRussellBooks.lean#L7310)
@@ -2767,6 +2799,8 @@ extent(sameDiff, ⟨2, 3⟩) = extent(sameDiff, ⟨0, 1⟩) ∧ (∀(n : ℕ) . 
 ~~~
 
 **范围**　正向借右乘 i 的实部，回程只需函数保相等。早先共用罗素式 ad＋cb，现依本页次序改写，并对两种写法各自重证。
+
+**相关校读证明**　[Frege.Kossak.compareCodes](../companion/Frege.md#s41) · [Frege.CrossTerms.orderTest](../companion/Frege.md#s42) · [Frege.CrossTerms.russellOrder](../companion/Frege.md#s43) · [Frege.CrossTerms.orderMatters](../companion/Frege.md#s44)
 
 ### 1962
 
@@ -2952,6 +2986,8 @@ presents(ratioEq, extent(ratioEq))
 
 **范围**　若一边多出一个点，开性给出还可前进的正增量。反复加它会冲破公共段的上界。另有去掉上界后失败的补证。
 
+**相关校读证明**　[Frege.Cuts.boundNeeded](../companion/Frege.md#s45)
+
 ### 1974
 
 概念与条件　[`compareNet`](../../PhilosophyLean/FregeRussellBooks.lean#L10076)
@@ -3099,6 +3135,8 @@ inc(root) · inc(root) = inc(whole(2)) ∧ (∀(p : Pair) . inc(root) ≠ fracti
 ~~~
 
 **范围**　先证明两坐标平方和非零，再用共轭除以这个和。共用的坐标乘法在 S 上已有交换律，另证了它和弗雷格次序一致。
+
+**相关校读证明**　[Frege.Cuts.agree](../companion/Frege.md#s46)
 
 ## 从值返回名字
 
@@ -3439,6 +3477,8 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 ~~~
 
 **范围**　逆元给解，结合律参与唯一性。条件放在乘数 b 上，允许 c 为零。
+
+**相关校读证明**　[Frege.Cuts.directed](../companion/Frege.md#s47)
 
 ### 2010
 
@@ -5608,6 +5648,8 @@ y 在始于 x 的系列中，y 到 z 还有一步。若 y 已跟随 x，可用 9
 
 **范围**　初版下枝把两凹口的字母印成与 69 相反的次序，产生一个脱出约束的位置。这里按同页上栏与代入表复原，校记另列照抄的后果。
 
+**相关校读证明**　[Frege.outsideHollow](../companion/Frege.md#s25) · [Frege.closeBoth](../companion/Frege.md#s26)
+
 ## 从第一层走到归纳
 
 [《概念文字》初版第 60–64 页，76–82 式](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#page=71>)
@@ -5687,6 +5729,8 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 ~~~
 
 **范围**　74 对 y 概括，补上 80 等候的规则。第 64 页解释句末印 F(x)，须按 74 看 F(y)，这才谈到每个直接结果。
+
+**相关校读证明**　[Frege.wrongArgument](../companion/Frege.md#s27)
 
 ### 2172
 
@@ -6012,6 +6056,8 @@ W(x,z) 把起点也计入。推出下一项跟随 x 要分别检查 z 与 x 同�
 
 **范围**　第 74 页开头所用的 106 实例有一端印成 y，按代换栏与本式两端都应为 v。换成不同末项另有反例。
 
+**相关校读证明**　[Frege.mismatchedEndpoint](../companion/Frege.md#s28)
+
 ### 2196
 
 推论　[`n108`](../../PhilosophyLean/FregeRussellBooks.lean#L6774) · [初版式 108](../Replay-lines.md#n108)
@@ -6111,6 +6157,8 @@ U(R) 说每次至多有一个结果。定义先量化一个可能的结果 e，�
 ~~~
 
 **范围**　这里没有存在量词保障每个 d 都有结果。把 e 和 d 的量化次序保留到推演里。
+
+**相关校读证明**　[Frege.noneOut](../companion/Frege.md#s30)
 
 ### 2203
 
@@ -6798,6 +6846,8 @@ p 在 X＋Y 中恰当它在 X 中、在 Y 中、或等于从两段各取一项�
 
 **范围**　前两项是这里另加的。另证两种算法恰在一边为空另一边非空时分歧。
 
+**相关校读证明**　[Frege.TwoSums.whenEqual](../companion/Frege.md#s48)
+
 ### 2251
 
 概念与条件　[`prodMem`](../../PhilosophyLean/FregeRussellBooks.lean#L9811)
@@ -6925,6 +6975,8 @@ X 乘 Y 中每一成员都在 Y 乘 X 中。
 ~~~
 
 **范围**　和中新添的第一支在此起作用。仅靠逐对取和，空段会把另一段也吃掉。
+
+**相关校读证明**　[Frege.TwoSums.zeroTest](../companion/Frege.md#s49)
 
 ### 2261
 
@@ -7574,6 +7626,8 @@ p 是构成的余段的成员，恰当能在 Y 外找到一个 a 使 a＋p 属�
 
 **范围**　将代表无关的条件读回分数。要使 Y 加余段就是 X，还需 Y 包含在 X 中。
 
+**相关校读证明**　[Frege.NoReciprocal.truncated](../companion/Frege.md#s51)
+
 ### 2309
 
 辅助引理　[`cross`](../../PhilosophyLean/FregeRussellBooks.lean#L10245)
@@ -7665,6 +7719,8 @@ pa 小于一，恰当 p 小于 1/a。
 ~~~
 
 **范围**　非零保证上界。向下封闭和无最大项还不足以保证它是有界段。
+
+**相关校读证明**　[Frege.NoReciprocal.unboundedAtZero](../companion/Frege.md#s50)
 
 ### 2316
 

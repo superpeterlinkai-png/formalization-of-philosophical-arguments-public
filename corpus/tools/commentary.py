@@ -195,6 +195,8 @@ def md(s):
 
 
 def book_pages():
+    from companion import pointers
+    checks = pointers()
     cross = crosswalk()
     for book, sections in groups().items():
         author, title = BOOKS[book]
@@ -223,6 +225,8 @@ def book_pages():
                 parts.extend(["### " + key, "", KINDS[item["kind"]] + "　" + " · ".join(links), "",
                               md(item["claim"]), "", "~~~text", entry["formula"], "~~~", "",
                               "**范围**　" + md(item["limit"]), ""])
+                if key in checks:
+                    parts.extend(["**相关校读证明**　" + " · ".join(checks[key]), ""])
         yield f"entries/{book}.md", "\n".join(parts)
 
 

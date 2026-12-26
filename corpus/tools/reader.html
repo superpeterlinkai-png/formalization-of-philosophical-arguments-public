@@ -420,11 +420,18 @@ function proof(k,from,scroll=0){
   html+='<h2>'+esc(c.item||c.title)+'</h2>';
   if(c.item)html+='<p class="mini">'+esc(c.title)+'</p>';
   if(pos)html+=btn('回到正文 · '+pos.name,'nav:'+pos.author+'/'+pos.line);
-  if(c.supplement)html+=btn('校读专文 · '+db.docs[c.supplement].title,'doc:'+c.supplement);
+  if(c.supplement){
+   html+=btn('校读专文 · '+db.docs[c.supplement].title,'doc:'+c.supplement);
+   if(c.citations?.length)html+='<div class="inline chipset">'+c.citations.map(([d,line],i)=>
+    btn('见校记原段'+(c.citations.length>1?' '+(i+1):''),'doc:'+d+'/'+line)).join('')+'</div>';
+   if(c.parent)html+=badge('原条与原典位置')+linksTo([c.parent]);
+  }
   if(c.text)html+=badge('段落中的字句')+'<blockquote>'+esc(c.text)+'</blockquote>'+para(c.gloss);
   if(c.note)html+=badge('段落与论证')+para(c.note);
-  if(c.formula)html+=badge('形式表述')+math(c.formula)+(c.symbols?'<p class="mini">'+esc(c.symbols)+'</p>':'');
-  if(c.back)html+=badge('回译')+para(c.back);
+  if(c.supplement)html+=badge('中文回译')+para(c.back);
+  if(c.formula)html+=badge(c.supplement?'Lean 读出的命题':'形式表述')+math(c.formula)+(c.symbols?'<p class="mini">'+esc(c.symbols)+'</p>':'');
+  if(c.supplement&&c.formula.includes('⋯'))html+=para('⋯ 为 Lean 略写的证明项，详见下方声明。');
+  if(!c.supplement&&c.back)html+=badge('回译')+para(c.back);
   if(c.limit)html+=badge('适用范围')+para(c.limit);
  }
  if(c.structural || c.signature){
@@ -435,6 +442,8 @@ function proof(k,from,scroll=0){
  html+='<details '+(c.formula?'':'open ')+'class="lean"><summary>Lean 声明与证明</summary>'+rawProof(c)+'</details>';
  for(const q of (c.other||[]))html+='<details><summary>相关证明 · '+esc(q.name)+'</summary>'+rawProof(q)+'</details>';
  if(c.axioms!==undefined)html+='<p class="small">Lean 公理依赖　'+esc(c.axioms||'未报告依赖')+'</p>';
+ if(c.checks?.length)html+=badge('相关校读证明')+'<div class="inline chipset">'+c.checks.map(key=>
+  '<button class="ref" data-proof="'+esc(key)+'">'+esc(db.cards[key].title.replace(/^Recheck\./,''))+'</button>').join('')+'</div>';
  if(c.related?.length)html+=badge('同组条目')+linksTo(c.related);
  if(c.uses?.length)html+=badge('证明直接使用')+linksTo(c.uses);
  if(c.later?.length)html+=badge('直接用到本项的证明')+linksTo(c.later);

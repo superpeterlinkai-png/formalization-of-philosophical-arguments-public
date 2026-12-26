@@ -396,7 +396,7 @@
 
 概念与条件　[`enactedTest`](../../PhilosophyLean/RelativityBooks.lean#L1289)
 
-既有因指定动机而达标的做法，又有达标而无此动机的做法，恰好足以使附加这一动机的计划仍以该标准为目标并排除某项原先的成功。
+有做法既达标又受指定动机驱动，另有做法达标却没有该动机，当且仅当附加这一动机的计划仍以该标准为目标，且排除了至少一项原先的成功。
 
 ~~~text
 ∀(s : Standard) (motivates : Performance → Prop) . aimsAt(enacted(s, motivates), s) ∧ (∃(x : Performance) . idealPlan(s, x) ∧ ¬enacted(s, motivates, x)) ↔ (∃(x : Performance) . meets(s, x) ∧ motivates(x)) ∧ (∃(y : Performance) . meets(s, y) ∧ ¬motivates(y))

@@ -112,6 +112,8 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 **范围**　数域可只占 D 的一部分。一列也未给时，双向条件仍未担保存在，更未指定日常计数的对象。
 
+**相关校读证明**　[Russell.Peano.inductionScope](../companion/Russell.md#s1) · [Russell.Peano.omitZero](../companion/Russell.md#s2) · [Russell.Peano.missingThree](../companion/Russell.md#s3) · [Russell.Peano.addedCopy](../companion/Russell.md#s4) · [Russell.Peano.repeats](../companion/Russell.md#s5) · [Russell.Peano.clock](../companion/Russell.md#s6) · [Russell.Peano.skipOne](../companion/Russell.md#s7) · [Russell.Peano.half](../companion/Russell.md#s8) · [Russell.Peano.omittedClass](../companion/Russell.md#s9) · [Russell.Peano.mustBeEmpty](../companion/Russell.md#s10) · [Russell.Peano.shortList](../companion/Russell.md#s11) · [Russell.Peano.stepTwo](../companion/Russell.md#s12) · [Russell.Peano.dropOne](../companion/Russell.md#s13) · [Russell.Peano.many](../companion/Russell.md#s14)
+
 ## 一个数所收的诸类
 
 [第二章第 18–19 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=30>)
@@ -276,6 +278,8 @@ x 有 z 的每个能传给 s 后继的性质，恰当某个自然数 i 使从 z 
 
 **范围**　前一项用九百九十九。后一项指出从遗传推出包含一条尾段还需要实例。反方向见补证中的零与一百。
 
+**相关校读证明**　[Russell.Heredity.emended](../companion/Russell.md#s15) · [Russell.Heredity.loose](../companion/Russell.md#s16) · [Russell.Heredity.tails](../companion/Russell.md#s17)
+
 ## 无处再添第十一个
 
 [第三章第 24 页。兼读第十三章第 132–133 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=36>)
@@ -335,6 +339,8 @@ inField(dyadicStep, ⟨false, 3⟩) ∧ inField(dyadicStep, ⟨true, 3⟩) ∧ �
 ~~~
 
 **范围**　负号是沿一步关系保持的条件。电子本首项漏号的后果另见合并两个一的补证。
+
+**相关校读证明**　[Russell.Dyadic.reversePrint](../companion/Russell.md#s18) · [Russell.Dyadic.sameAnswer](../companion/Russell.md#s19) · [Russell.Dyadic.changedConverse](../companion/Russell.md#s20)
 
 ## 每一节车厢的启动
 
@@ -572,6 +578,8 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 **范围**　两种位置都以 b 为端。第 6 条原文给的两种方向所用端点不同，需要再推一步。
 
+**相关校读证明**　[Russell.Line.tighten](../companion/Russell.md#s21)
+
 ### 2393
 
 推论　[`localCompare`](../../PhilosophyLean/FregeRussellBooks.lean#L2651)
@@ -616,6 +624,8 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 **范围**　这是原书七条充分性中的一个加强。没用一般的空间直觉，也无须每区都有点。圆周补证用此结论定向。
 
+**相关校读证明**　[Russell.Circle.Laws.rot](../companion/Russell.md#s31) · [Russell.Circle.Laws.back](../companion/Russell.md#s32) · [Russell.Circle.Laws.half](../companion/Russell.md#s33) · [Russell.Circle.Laws.near](../companion/Russell.md#s34) · [Russell.Circle.Laws.omit](../companion/Russell.md#s35) · [Russell.Circle.three](../companion/Russell.md#s36) · [Russell.Circle.openAt](../companion/Russell.md#s37) · [Russell.Circle.rotate](../companion/Russell.md#s38) · [Russell.Circle.earliest](../companion/Russell.md#s39) · [Russell.Circle.fromFront](../companion/Russell.md#s40) · [Russell.Circle.exactOn](../companion/Russell.md#s41) · [Russell.Circle.covers](../companion/Russell.md#s42) · [Russell.Circle.faithful](../companion/Russell.md#s43) · [Russell.Circle.ordered](../companion/Russell.md#s44) · [Russell.Circle.recover](../companion/Russell.md#s45) · [Russell.Circle.coincident](../companion/Russell.md#s46) · [Russell.Circle.together](../companion/Russell.md#s47) · [Russell.Circle.onward](../companion/Russell.md#s48) · [Russell.Circle.cannot](../companion/Russell.md#s49) · [Russell.Circle.oneWay](../companion/Russell.md#s50) · [Russell.Circle.eitherWay](../companion/Russell.md#s51) · [Russell.Circle.produces](../companion/Russell.md#s52) · [Russell.Circle.letterOrder](../companion/Russell.md#s53) · [Russell.Circle.reversed](../companion/Russell.md#s54) · [Russell.Circle.journey](../companion/Russell.md#s55)
+
 ### 2396
 
 推论　[`anchorCondition`](../../PhilosophyLean/FregeRussellBooks.lean#L2778)
@@ -644,13 +654,15 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 推论　[`recoveredMiddle`](../../PhilosophyLean/FregeRussellBooks.lean#L2745)
 
-同样条件下，线上点按新序在 a 后而在 b 前，恰当原关系就说它介于 a、b。
+若居间关系 B 满足六条律，且 a 与 b 不同，则对这条线上任一点，按新序它在 a 后且在 b 前，当且仅当按原关系 B 它介于 a、b 之间。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : A → A → A → Prop) (a, b : A) . SixLaws(B) ⟶ a ≠ b ⟶ (∀(x : Subtype(line(B, a, b))) . leftOf(B, a, b, anchorA(B, a, b), x) ∧ leftOf(B, a, b, x, anchorB(B, a, b)) ↔ B(a, val(x), b))
 ~~~
 
 **范围**　只收回这两个起始点之间的开段。任意三点的加强需第 5 条，见补证。
+
+**相关校读证明**　[Russell.Line.relativeTo](../companion/Russell.md#s27) · [Russell.Line.orderedTriple](../companion/Russell.md#s28) · [Russell.Line.recoverAll](../companion/Russell.md#s29)
 
 ## 介于关系的第五条与两端的更换
 
@@ -672,6 +684,8 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 **范围**　两个结论分别传递一次，须照顾原式的方向。
 
+**相关校读证明**　[Russell.Line.splice](../companion/Russell.md#s22)
+
 ### 2400
 
 概念与条件　[`outerSpanCriterion`](../../PhilosophyLean/FregeRussellBooks.lean#L2795)
@@ -684,6 +698,8 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 **范围**　反推第 5 条只需用后一项。换成任意三个按序点的要求见 fifthExactly。
 
+**相关校读证明**　[Russell.Line.fifthExactly](../companion/Russell.md#s30)
+
 ### 2401
 
 反例　[`changingAnchors`](../../PhilosophyLean/FregeRussellBooks.lean#L2825)
@@ -695,6 +711,8 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 ~~~
 
 **范围**　只给相邻两组三点和各自的反读。六条另有验证。说明成序本身还不能保证任意换点后定出同一条线。
+
+**相关校读证明**　[Russell.Line.swapAnchors](../companion/Russell.md#s23) · [Russell.Line.shorter](../companion/Russell.md#s24) · [Russell.Line.slide](../companion/Russell.md#s25) · [Russell.Line.anyPair](../companion/Russell.md#s26)
 
 ## 从配偶到书中所说的丈夫
 
@@ -804,6 +822,8 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 **范围**　仅零与一互相关，二与双方都不相关。若解释成没有共同实例，结论会随实例域而变，见补证 allSymmetric 和 fiveObjects。
 
+**相关校读证明**　[Russell.Predicates.allSymmetric](../companion/Russell.md#s56) · [Russell.Predicates.coverFinite](../companion/Russell.md#s58) · [Russell.Predicates.fiveObjects](../companion/Russell.md#s59)
+
 ### 2409
 
 推论　[`labelLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L3359)
@@ -815,6 +835,8 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 ~~~
 
 **范围**　这两种判断都可倒说。同样的障碍适用于无共同实例。只据此不能排除所有复杂的谓词语言。
+
+**相关校读证明**　[Russell.Predicates.noDirection](../companion/Russell.md#s57)
 
 ## 给一个人找出描述所指
 
@@ -943,6 +965,8 @@ R 两向单值，恰当沿两种方向分别走一次来回，各自得到相应
 ~~~
 
 **范围**　零与一为兄弟，零的两个孩子二、三也是兄弟。定理只断言存在这样的一对关系。家谱的含义来自见证，不含一套亲属公理。
+
+**相关校读证明**　[Russell.Predicates.family](../companion/Russell.md#s60) · [Russell.Predicates.onlyChild](../companion/Russell.md#s61)
 
 ## 横着读数，竖着找相配的一项
 
@@ -1244,6 +1268,8 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 **范围**　式子只含一个二元关系、同一、否定、合取和全称量词。空域没有这种无限赋值。补证 allFormulas 在给定满射时反查必要条件。
 
+**相关校读证明**　[Russell.Maps.allFormulas](../companion/Russell.md#s62)
+
 ## 由结构相同的关系组成的关系数
 
 [第六章第 55–56 页，relation-number 定义](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=68>)
@@ -1320,6 +1346,8 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 
 **范围**　此处的域从边读出。严格序不能只让一个项参关系，单项系列若要保留该项须像上一条另给载体。
 
+**相关校读证明**　[Russell.Maps.noSingleton](../companion/Russell.md#s66)
+
 ### 2442
 
 例证　[`infinitelyMany`](../../PhilosophyLean/FregeRussellBooks.lean#L4872)
@@ -1375,6 +1403,8 @@ Like(λ(x, x′ : 𝟙) . ⊥, λ(x, x′ : 𝔹) . ⊥) ∧ ¬Nonempty(Correlat
 ~~~
 
 **范围**　补证 fieldSum 先截到关系域，再跨类型换代表。joiningIsolated 检查省去截取的后果。
+
+**相关校读证明**　[Russell.Maps.fieldSum](../companion/Russell.md#s65) · [Russell.Maps.joiningIsolated](../companion/Russell.md#s67)
 
 ### 2446
 
@@ -1516,6 +1546,8 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 **范围**　这是所选语言的闭句。反例查的是较弱前提。是否有作者实际承认的那种对应，还要读相应的现象论或物理学论证。
 
+**相关校读证明**　[Russell.Maps.freeRelation](../companion/Russell.md#s63) · [Russell.Maps.freeField](../companion/Russell.md#s64) · [Russell.Maps.withRecord](../companion/Russell.md#s68) · [Russell.Maps.twoAlphabets](../companion/Russell.md#s69) · [Russell.Maps.wholeField](../companion/Russell.md#s70) · [Russell.Maps.descends](../companion/Russell.md#s71) · [Russell.Maps.coarseTranslation](../companion/Russell.md#s72) · [Russell.Maps.withoutEquality](../companion/Russell.md#s73) · [Russell.Maps.collapsed](../companion/Russell.md#s74)
+
 ## 全底域形式的两个引理
 
 [第六章第 54–56 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=66>)
@@ -1579,6 +1611,8 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 ~~~
 
 **范围**　对类的数无有限性要求。唯一性容许没有下一项，也容许走完后还是原数。补证 fixedAll 给出后一情况与同真部等势的联系。
+
+**相关校读证明**　[Ratios.fixedOnce](../companion/Ratios.md#s1) · [Ratios.fixedAll](../companion/Ratios.md#s2)
 
 ### 2459
 
@@ -1656,6 +1690,8 @@ n 正时，0/n 对给定右项至多有一左项，反向失败。m 正时，m/0
 
 **范围**　直接代入第 64 页等式所得。卷三 \*303·14 因先约分给的是空关系，见补证 empty。两处说的项也不同。
 
+**相关校读证明**　[Ratios.empty](../companion/Ratios.md#s7)
+
 ### 2464
 
 推论　[`zeroExcluded`](../../PhilosophyLean/FregeRussellBooks.lean#L5715)
@@ -1687,6 +1723,8 @@ n 正时，0/n 对给定右项至多有一左项，反向失败。m 正时，m/0
 ~~~
 
 **范围**　条件容许一个分母为零。两对恰有一对双零时交叉积仍相等，关系却不同。对读卷三 \*303·39 及补证 measuredSame。
+
+**相关校读证明**　[Ratios.common](../companion/Ratios.md#s3) · [Ratios.factor](../companion/Ratios.md#s4) · [Ratios.reducible](../companion/Ratios.md#s5) · [Ratios.only](../companion/Ratios.md#s6) · [Ratios.bySteps](../companion/Ratios.md#s8) · [Ratios.repeatMove](../companion/Ratios.md#s9) · [Ratios.measured](../companion/Ratios.md#s10) · [Ratios.scale](../companion/Ratios.md#s11) · [Ratios.transfer](../companion/Ratios.md#s12) · [Ratios.measuredSame](../companion/Ratios.md#s13) · [Ratios.completeTest](../companion/Ratios.md#s14) · [Ratios.Crossings.along](../companion/Ratios.md#s17) · [Ratios.Crossings.injQ](../companion/Ratios.md#s18) · [Ratios.Crossings.shared](../companion/Ratios.md#s19) · [Ratios.Crossings.gaps](../companion/Ratios.md#s20) · [Ratios.Crossings.primeGaps](../companion/Ratios.md#s21) · [Ratios.Crossings.printed](../companion/Ratios.md#s22)
 
 ### 2466
 
@@ -1776,6 +1814,8 @@ Serial(precedes)
 
 **范围**　补证 sumValid 验明恰在两个有效比的分母同为零时失败。用无穷比作增量，即使只加到有限比上也会丢掉单射性。
 
+**相关校读证明**　[Ratios.sumValid](../companion/Ratios.md#s15) · [Ratios.addingTop](../companion/Ratios.md#s16)
+
 ## 平方为二与公度的假定
 
 [第七章第 67 页，两种反证](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=79>)
@@ -1807,6 +1847,8 @@ Serial(precedes)
 ~~~
 
 **范围**　由前条对分母作强归纳。几何上的可公度如何给出整数比，要另有前提。
+
+**相关校读证明**　[Dedekind.Roots.bracketNat](../companion/Dedekind.md#s1) · [Dedekind.Roots.shorter](../companion/Dedekind.md#s2) · [Dedekind.Roots.rationalIntegral](../companion/Dedekind.md#s3) · [Dedekind.Roots.squareCriterion](../companion/Dedekind.md#s4)
 
 ## 向上、向下都能逼近
 
@@ -1852,6 +1894,8 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 **范围**　后一句指仍在其余正比之中。要从任意给定点再走近一步，单有一列严格上升的下项还不够。
 
+**相关校读证明**　[Dedekind.Roots.cube](../companion/Dedekind.md#s5) · [Dedekind.Roots.preserve](../companion/Dedekind.md#s6) · [Dedekind.Roots.direction](../companion/Dedekind.md#s7) · [Dedekind.Roots.stays](../companion/Dedekind.md#s8) · [Dedekind.Roots.down](../companion/Dedekind.md#s9) · [Dedekind.Roots.check](../companion/Dedekind.md#s10) · [Dedekind.Roots.segment](../companion/Dedekind.md#s11)
+
 ## 分界点在上类或下类的情形
 
 [第七章第 69 页，四种情况，注 17](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=81>)
@@ -1883,6 +1927,8 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 ~~~
 
 **范围**　把极限和实际属于该类的端项分开。戴德金第 12、15 页承认同一有理数可有这两种切分。
+
+**相关校读证明**　[Dedekind.Sections.openSide](../companion/Dedekind.md#s16) · [Dedekind.Sections.identify](../companion/Dedekind.md#s17)
 
 ## 极限、最大项和边界
 
@@ -1916,6 +1962,8 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 **范围**　两边都有寻常意义的界。所缺的是能恰好分开两类的那个比，见补证 gap。
 
+**相关校读证明**　[Dedekind.Roots.gap](../companion/Dedekind.md#s12) · [Dedekind.Roots.boundary](../companion/Dedekind.md#s13)
+
 ## 从有理数到有理实数
 
 [第七章第 71–72 页，segment 的定义](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)
@@ -1936,6 +1984,8 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 **范围**　一段不能有两个不同的界点。把界点本身也收进去，就不再是这里以无最大项规定的段。
 
+**相关校读证明**　[Dedekind.Sections.twoLocations](../companion/Dedekind.md#s25)
+
 ### 2482
 
 推论　[`preservesOrder`](../../PhilosophyLean/FregeRussellBooks.lean#L6201)
@@ -1947,6 +1997,8 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 ~~~
 
 **范围**　补证 Missing 删除一个无理项，专查第 72 页段比项多的说法。那一项的下段不在自然对应的像里，仍能另作双射。
+
+**相关校读证明**　[Dedekind.Sections.baseOrder](../companion/Dedekind.md#s18) · [Dedekind.Sections.member](../companion/Dedekind.md#s19) · [Dedekind.Missing.room](../companion/Dedekind.md#s34) · [Dedekind.Missing.line](../companion/Dedekind.md#s35) · [Dedekind.Missing.missing](../companion/Dedekind.md#s36) · [Dedekind.Missing.naturalMap](../companion/Dedekind.md#s37) · [Dedekind.Missing.traceInj](../companion/Dedekind.md#s38) · [Dedekind.Missing.equallyMany](../companion/Dedekind.md#s39) · [Dedekind.Missing.sameProper](../companion/Dedekind.md#s40)
 
 ## 把一族段中的项都收起来
 
@@ -1967,6 +2019,8 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 ~~~
 
 **范围**　模型允许空段、全段。这使空族、无界族也有结果。戴德金定理 IV 的另一条证明在补证 fourth 与 uniqueSeparator。
+
+**相关校读证明**　[Dedekind.Sections.interpolate](../companion/Dedekind.md#s20) · [Dedekind.Sections.completion](../companion/Dedekind.md#s21) · [Dedekind.Sections.onBase](../companion/Dedekind.md#s22) · [Dedekind.Sections.fourth](../companion/Dedekind.md#s23) · [Dedekind.Sections.uniqueSeparator](../companion/Dedekind.md#s24)
 
 ### 2484
 
@@ -2000,6 +2054,8 @@ Splits(plus)
 
 **范围**　证明实际同时缩小两项。补证 splitBoth 明写强结论，支持与戴德金第 19 页的非严格比较。
 
+**相关校读证明**　[Dedekind.Sections.splitBoth](../companion/Dedekind.md#s26)
+
 ### 2486
 
 推论　[`cutOperations`](../../PhilosophyLean/FregeRussellBooks.lean#L6385)
@@ -2011,6 +2067,8 @@ Splits(plus)
 ~~~
 
 **范围**　闭合这里只保证向下封闭、没有最后一项。保有界性在后面的 Magnitude 定义中另验。
+
+**相关校读证明**　[Dedekind.Sections.sumComparison](../companion/Dedekind.md#s27) · [Dedekind.Sections.closedEndpoint](../companion/Dedekind.md#s28)
 
 ### 2487
 
@@ -2024,6 +2082,8 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 
 **范围**　反向包含要对二以下每个数都找到更大的下项平方。补证 reconstructed 推广到自然数 D，并以此推出戴德金提到的两根相乘的算式。
 
+**相关校读证明**　[Dedekind.Roots.grid](../companion/Dedekind.md#s14) · [Dedekind.Roots.reconstructed](../companion/Dedekind.md#s15) · [Dedekind.Product.test](../companion/Dedekind.md#s29) · [Dedekind.Product.injective](../companion/Dedekind.md#s30) · [Dedekind.Product.recovers](../companion/Dedekind.md#s31) · [Dedekind.Product.combine](../companion/Dedekind.md#s32) · [Dedekind.Product.exampleOnPageTwenty](../companion/Dedekind.md#s33)
+
 ### 2488
 
 反例　[`emptyAbsorbs`](../../PhilosophyLean/FregeRussellBooks.lean#L6393)
@@ -2035,6 +2095,8 @@ values(times, rootCut, rootCut) = val(rationalCut(atRatio(twoPos)))
 ~~~
 
 **范围**　第 74 页删去比序中的零、无穷，未从段中删去空段。若要零参加运算，卷三另取只含零比的一元类，补证 Marked 验了换算。
+
+**相关校读证明**　[Ratios.Marked.present](../companion/Ratios.md#s23) · [Ratios.Marked.faithful](../companion/Ratios.md#s24) · [Ratios.Marked.signs](../companion/Ratios.md#s25) · [Ratios.Marked.addition](../companion/Ratios.md#s26) · [Ratios.Marked.multiplication](../companion/Ratios.md#s27)
 
 ## 复数的有序对与实数的简写
 
@@ -2176,6 +2238,8 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 **范围**　给一个上界要求，才选择层次。这里元语言已有自然数，模型各层仍是有限的。
 
+**相关校读证明**　[Selections.powers](../companion/Selections.md#s59) · [Selections.capacityExact](../companion/Selections.md#s60) · [Selections.atCapacity](../companion/Selections.md#s62) · [Selections.reach](../companion/Selections.md#s64) · [Selections.emptyStart](../companion/Selections.md#s65) · [Selections.exactLimit](../companion/Selections.md#s67) · [Selections.noSingleLevel](../companion/Selections.md#s68) · [Selections.liftTest](../companion/Selections.md#s83) · [Selections.hierarchy](../companion/Selections.md#s84) · [Selections.betweenMany](../companion/Selections.md#s85) · [Selections.denseInfinity](../companion/Selections.md#s86) · [Selections.neighbors](../companion/Selections.md#s87)
+
 ## 消去共同后继时零的例外
 
 [第八章第 78 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=90>)
@@ -2196,6 +2260,8 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 
 **范围**　实际证明把项还原为从零走过的步数。补证 nowhereFixed 明列起点无前驱，cancellationAlone 展示单凭单射还差什么。
 
+**相关校读证明**　[Selections.cancellationAlone](../companion/Selections.md#s1) · [Selections.nowhereFixed](../companion/Selections.md#s2)
+
 ### 2499
 
 推论　[`practicalWitness`](../../PhilosophyLean/FregeRussellBooks.lean#L7560)
@@ -2207,6 +2273,8 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 ~~~
 
 **范围**　逐个存在。不能把没有成员类的束和收空类的零混同。另证 witness 把排中律列出。
+
+**相关校读证明**　[Selections.witness](../companion/Selections.md#s3)
 
 ### 2500
 
@@ -2339,6 +2407,8 @@ pairTimes(⟨0, 1⟩, ⟨0, 1⟩) = ⟨−1, 0⟩
 ~~~
 
 **范围**　每一层都是真部分。交集的情形见补证 successorMisses 和 doubleKeeps，两种迭代给出不同答案。
+
+**相关校读证明**　[Selections.rises](../companion/Selections.md#s44) · [Selections.successorMisses](../companion/Selections.md#s45) · [Selections.doubleKeeps](../companion/Selections.md#s46)
 
 ### 2509
 
@@ -2528,6 +2598,8 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 **范围**　正比是同一值的各种写法所给的同一个对象。这里按报数先后排列，按大小便没有这样的相似性。
 
+**相关校读证明**　[Ratios.alsoPositive](../companion/Ratios.md#s28) · [Ratios.reducedCode](../companion/Ratios.md#s29) · [Ratios.duplicateOne](../companion/Ratios.md#s30)
+
 ## 列举子类时的对角构造
 
 [第八章第 84–86 页及注 21，康托尔《德国数学家协会年报》第一卷第 77 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=97>)
@@ -2548,6 +2620,8 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 
 **范围**　经典解释用真取一、假取零。补证 flipClass 从二值表读回谓词。任意谓词都先有统一的二值判定，另需说明。
 
+**相关校读证明**　[Selections.uniformData](../companion/Selections.md#s6) · [Selections.truthRelation](../companion/Selections.md#s7)
+
 ### 2523
 
 推论　[`diagonal`](../../PhilosophyLean/FregeRussellBooks.lean#L835)
@@ -2559,6 +2633,8 @@ Nonempty(Correlator(usual, λ(x, y : Point) . rank(x) < rank(y)))
 ~~~
 
 **范围**　连起初指定是否一一都无关。把可能命中的下标代回自身，得到一个命题与其否定等价。此证明未用选择。
+
+**相关校读证明**　[Selections.flipDiagonal](../companion/Selections.md#s4) · [Selections.flipClass](../companion/Selections.md#s5)
 
 ### 2524
 
@@ -2748,6 +2824,8 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 
 **范围**　该方向由数得完的类没有这种真部推出。另证 noFinite 把排中律明确列出，免借一般选择。
 
+**相关校读证明**　[Selections.noRoom](../companion/Selections.md#s14) · [Selections.noFinite](../companion/Selections.md#s15)
+
 ### 2537
 
 推论　[`containsAleph`](../../PhilosophyLean/FregeRussellBooks.lean#L8308)
@@ -2759,6 +2837,8 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 ~~~
 
 **范围**　从落在外面的一项沿对应走。这里把配对关系转成了函数。以关系保存同一结论的双向版本见 relationTest。
+
+**相关校读证明**　[Selections.shift](../companion/Selections.md#s26) · [Selections.extract](../companion/Selections.md#s35) · [Selections.relationTest](../companion/Selections.md#s36)
 
 ### 2538
 
@@ -2803,6 +2883,8 @@ Same(ℕ → 𝔹, ℕ → ℕ) ∧ ¬Same(𝔹, ℕ)
 ~~~
 
 **范围**　下标 i 表示书中的正整数 i＋1，移走的正是 2、4、…、2n。n＝0 时原列不动。
+
+**相关校读证明**　[Frege.detachedLabel](../companion/Frege.md#s18)
 
 ## 保序嵌入与严格比较
 
@@ -2944,6 +3026,8 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **范围**　此处排列的是下标 i。若按原书把 i 读作正整数 i 加一，排在前面的偶下标恰好指正奇数，排在后面的奇下标才指正偶数。
 
+**相关校读证明**　[Frege.afterAny](../companion/Frege.md#s21)
+
 ### 2550
 
 推论　[`belowDouble`](../../PhilosophyLean/FregeRussellBooks.lean#L8571)
@@ -3060,6 +3144,8 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 **范围**　取整个载集，没有第一项。补证 opposed 表明这两列按第 90 页的比较法不可比。若将第 89 页的最小性限于良序，见 leastOrdinal。若只排除严格更小的无穷序列，见 minimal。
 
+**相关校读证明**　[Exponents.inheritWell](../companion/Exponents.md#s16) · [Exponents.opposed](../companion/Exponents.md#s17) · [Exponents.leastOrdinal](../companion/Exponents.md#s18) · [Exponents.minimal](../companion/Exponents.md#s20)
+
 ## 选出整段再问后继
 
 [第九章第 92–93 页，对读康托尔 1897 年 §12](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=105>)
@@ -3080,6 +3166,8 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 **范围**　取严格上界类的首项。选择可以空，此时取的是全体的首项。补证 wellBySelection 在严格全序上给出逆向。
 
+**相关校读证明**　[Exponents.wellBySelection](../companion/Exponents.md#s19) · [Exponents.firstAndNext](../companion/Exponents.md#s21)
+
 ### 2558
 
 推论　[`selectionInduction`](../../PhilosophyLean/FregeRussellBooks.lean#L8764)
@@ -3091,6 +3179,8 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 ~~~
 
 **范围**　传递只在紧接项存在时要求。首项已分列为条件，因而递推部分排除空选择。
+
+**相关校读证明**　[Exponents.byInduction](../companion/Exponents.md#s22)
 
 ### 2559
 
@@ -3136,6 +3226,8 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 
 **范围**　允许输入端点为零和一。这步只证能插入。补证 Decimals.both、onNumbers 逐项还原原例中的正整数并传递小数次序。
 
+**相关校读证明**　[Decimals.splitCode](../companion/Decimals.md#s1) · [Decimals.strip](../companion/Decimals.md#s2) · [Decimals.rangeExists](../companion/Decimals.md#s3) · [Decimals.sameRange](../companion/Decimals.md#s4) · [Decimals.equal](../companion/Decimals.md#s5) · [Decimals.assigned](../companion/Decimals.md#s6) · [Decimals.both](../companion/Decimals.md#s7) · [Decimals.restricted](../companion/Decimals.md#s8) · [Decimals.below](../companion/Decimals.md#s9) · [Decimals.writeAt](../companion/Decimals.md#s10) · [Decimals.ordered](../companion/Decimals.md#s11) · [Decimals.endpoint](../companion/Decimals.md#s14) · [Decimals.exampleOrder](../companion/Decimals.md#s15)
+
 ### 2562
 
 例证　[`denseCountable`](../../PhilosophyLean/FregeRussellBooks.lean#L8803)
@@ -3147,6 +3239,8 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 ~~~
 
 **范围**　本行取第 94 页的另一个例子，用全部正的有理比作次序。前一个十进小数例子另有独立证明。
+
+**相关校读证明**　[Decimals.between](../companion/Decimals.md#s12) · [Decimals.original](../companion/Decimals.md#s13) · [Decimals.infinitelyBetween](../companion/Decimals.md#s16) · [Decimals.onNumbers](../companion/Decimals.md#s17)
 
 ## 基数的和、积与幂
 
@@ -3191,6 +3285,8 @@ Inj(λ(p : ℕ × ℕ) . 2 ^ π₁(p) · (2 · π₂(p) + 1)) ∧ (∀(n : ℕ) 
 ~~~
 
 **范围**　各句都是函数集的配尽。不能从本条读出下一页的关系幂律。补证 printedFails 用两列二值串检验第三式印本的指标次序。
+
+**相关校读证明**　[Exponents.ordered](../companion/Exponents.md#s1) · [Exponents.outerFirst](../companion/Exponents.md#s2) · [Exponents.powerPower](../companion/Exponents.md#s3) · [Exponents.powerSum](../companion/Exponents.md#s4) · [Exponents.two](../companion/Exponents.md#s5) · [Exponents.areOrders](../companion/Exponents.md#s6) · [Exponents.twoPlaces](../companion/Exponents.md#s7) · [Exponents.onValues](../companion/Exponents.md#s8) · [Exponents.decode](../companion/Exponents.md#s9) · [Exponents.before](../companion/Exponents.md#s10) · [Exponents.manyRows](../companion/Exponents.md#s11) · [Exponents.noEmbedding](../companion/Exponents.md#s12) · [Exponents.unequal](../companion/Exponents.md#s13) · [Exponents.printedFails](../companion/Exponents.md#s14) · [Exponents.notWell](../companion/Exponents.md#s15)
 
 ## 若先后也要保留
 
@@ -3311,6 +3407,8 @@ upper(join(⊤, usual, single), λ(x : ℕ ⊎ 𝟙) . ∃(n : ℕ) . x = inl(n)
 ~~~
 
 **范围**　把第 98 页相对一般关系的写法接到第 99 页。孤立项已由前提排除。
+
+**相关校读证明**　[Cantor.earlier](../companion/Cantor.md#s39) · [Cantor.later](../companion/Cantor.md#s40) · [Cantor.isolated](../companion/Cantor.md#s41) · [Cantor.branched](../companion/Cantor.md#s42) · [Cantor.fork](../companion/Cantor.md#s43)
 
 ## 按类取前段与第七章的有理段
 
@@ -3444,7 +3542,7 @@ upper(lt, λ(z : Point) . ∃(n : ℕ) . z = nearing(n), unity)
 
 推论　[`denseDerived`](../../PhilosophyLean/FregeRussellBooks.lean#L9106)
 
-在同样条件下，稠密等价于全域每一点都是全域的上极限点。
+若 R 是严格全序，且每个对象都属于 R 的关系域，则 R 稠密，当且仅当全域中的每一点都是全域的上极限点。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . Serial(R) ⟶ (∀(x : A) . inField(R, x)) ⟶ (Dense(R) ↔ (∀(x : A) . derived(R, λ(x′ : A) . ⊤, x)))
@@ -3463,6 +3561,8 @@ upper(lt, λ(z : Point) . ∃(n : ℕ) . z = nearing(n), unity)
 ~~~
 
 **范围**　末项由空类见证。若规定见证非空，就要连上极限点名单里的首项一起删去。参看补证 edges、witness、noLower。
+
+**相关校读证明**　[Cantor.empty](../companion/Cantor.md#s29) · [Cantor.edges](../companion/Cantor.md#s30) · [Cantor.witness](../companion/Cantor.md#s31) · [Cantor.noLower](../companion/Cantor.md#s32)
 
 ## 空隙、稠密和每一子类的界
 
@@ -3507,6 +3607,8 @@ WellOrdered(usual) ∧ ¬Complete(usual)
 ~~~
 
 **范围**　取自然数全体。罗素这里省去的末项问题，《数学原理》第三卷第 1 页有明说。
+
+**相关校读证明**　[Cantor.endpointTest](../companion/Cantor.md#s27) · [Cantor.top](../companion/Cantor.md#s28)
 
 ### 2587
 
@@ -3560,6 +3662,8 @@ Serial(splitOrder) ∧ ¬Dense(splitOrder) ∧ (∀(x : Point × Fin(2)) . deriv
 
 **范围**　值域没有最大项，边界不在其中。退列另用逆序。康托尔的逐项条件见补证 agreesWithLimit。
 
+**相关校读证明**　[Cantor.agreesWithLimit](../companion/Cantor.md#s33) · [Cantor.principal](../companion/Cantor.md#s35) · [Cantor.closure](../companion/Cantor.md#s36)
+
 ## 可列稠密类与整列的定位
 
 [第十章第 103 页末至第 104 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=116>)
@@ -3591,6 +3695,8 @@ Cantorian(before)
 ~~~
 
 **范围**　包括空段和全段。前条负责插入，正比同它的有理下段逐一对应才给出项数。
+
+**相关校读证明**　[Cantor.asCuts](../companion/Cantor.md#s23) · [Cantor.transfer](../companion/Cantor.md#s24) · [Cantor.ends](../companion/Cantor.md#s26)
 
 ### 2592
 
@@ -3647,6 +3753,8 @@ Cantorian(before)
 ~~~
 
 **范围**　每点可从至少一侧用进列或退列达到，两方向的列又各有极限。空类的上边界由逆序全域的边界给出。相似性另证。
+
+**相关校读证明**　[Cantor.samples](../companion/Cantor.md#s1) · [Cantor.left](../companion/Cantor.md#s2) · [Cantor.right](../companion/Cantor.md#s3) · [Cantor.lastFinite](../companion/Cantor.md#s4) · [Cantor.room](../companion/Cantor.md#s5) · [Cantor.available](../companion/Cantor.md#s6) · [Cantor.samePast](../companion/Cantor.md#s7) · [Cantor.makeGreedy](../companion/Cantor.md#s8) · [Cantor.agrees](../companion/Cantor.md#s9) · [Cantor.slide](../companion/Cantor.md#s10) · [Cantor.separated](../companion/Cantor.md#s11) · [Cantor.getsTurn](../companion/Cantor.md#s12) · [Cantor.covers](../companion/Cantor.md#s13) · [Cantor.permutation](../companion/Cantor.md#s14) · [Cantor.deterministic](../companion/Cantor.md#s15) · [Cantor.reindex](../companion/Cantor.md#s16) · [Cantor.test](../companion/Cantor.md#s17) · [Cantor.compare](../companion/Cantor.md#s18) · [Cantor.extendOne](../companion/Cantor.md#s19) · [Cantor.only](../companion/Cantor.md#s20) · [Cantor.extend](../companion/Cantor.md#s21) · [Cantor.allSimilar](../companion/Cantor.md#s22) · [Cantor.exactly](../companion/Cantor.md#s25) · [Cantor.notLeast](../companion/Cantor.md#s34) · [Cantor.perfectMatch](../companion/Cantor.md#s37) · [Cantor.sectionEleven](../companion/Cantor.md#s38) · [Instants.eliminate](../companion/Instants.md#s1) · [Instants.crossing](../companion/Instants.md#s2) · [Instants.inhabitedClass](../companion/Instants.md#s3) · [Instants.pair](../companion/Instants.md#s4) · [Instants.noSelf](../companion/Instants.md#s5) · [Instants.includeWhen](../companion/Instants.md#s6) · [Instants.connects](../companion/Instants.md#s7) · [Instants.series](../companion/Instants.md#s8) · [Instants.necessary](../companion/Instants.md#s9) · [Instants.itself](../companion/Instants.md#s10) · [Instants.fixed](../companion/Instants.md#s11) · [Instants.first](../companion/Instants.md#s12) · [Instants.oneInitial](../companion/Instants.md#s13) · [Instants.covers](../companion/Instants.md#s14) · [Instants.recovers](../companion/Instants.md#s15) · [Instants.interval](../companion/Instants.md#s16) · [Instants.fills](../companion/Instants.md#s17) · [Instants.earlyInitial](../companion/Instants.md#s18) · [Instants.precursors](../companion/Instants.md#s19) · [Instants.impliesL](../companion/Instants.md#s20) · [Instants.impliesW](../companion/Instants.md#s21) · [Instants.coincidences](../companion/Instants.md#s22) · [Instants.result](../companion/Instants.md#s23) · [Instants.basic](../companion/Instants.md#s24) · [Instants.transversal](../companion/Instants.md#s25) · [Instants.both](../companion/Instants.md#s26) · [Instants.starts](../companion/Instants.md#s27) · [Instants.cycle](../companion/Instants.md#s28) · [Instants.four](../companion/Instants.md#s29) · [Instants.copiesDense](../companion/Instants.md#s30) · [Instants.allThree](../companion/Instants.md#s31) · [Instants.unequal](../companion/Instants.md#s32) · [Instants.notBeginning](../companion/Instants.md#s33) · [Instants.window](../companion/Instants.md#s34) · [Instants.maximal](../companion/Instants.md#s35) · [Instants.five](../companion/Instants.md#s36) · [Instants.specific](../companion/Instants.md#s37) · [Instants.someGroup](../companion/Instants.md#s38) · [Instants.persists](../companion/Instants.md#s39) · [Instants.distinct](../companion/Instants.md#s40) · [Instants.longFacts](../companion/Instants.md#s41) · [Instants.limitFixed](../companion/Instants.md#s42) · [Instants.selfTest](../companion/Instants.md#s43)
 
 ### 2596
 
@@ -3748,6 +3856,8 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 **范围**　原定理把交替和趋近列作前提。补证 phases 验正弦例的峰点位置和交替递推，正弦值界和半周期反号须另给。
 
+**相关校读证明**　[Limits.scale](../companion/Limits.md#s19) · [Limits.up](../companion/Limits.md#s20) · [Limits.arrive](../companion/Limits.md#s21) · [Limits.phases](../companion/Limits.md#s22)
+
 ### 2603
 
 例证　[`arbitraryBreaks`](../../PhilosophyLean/FregeRussellBooks.lean#L11736)
@@ -3792,6 +3902,8 @@ Serial(lex(before, before)) ∧ Complete(lex(before, before)) ∧ Dense(lex(befo
 
 **范围**　邻域基是前提。给定的那档输入不能随其内待查的点改换。否定取到哪一层见补证 failure 和 oneBad。
 
+**相关校读证明**　[Limits.failure](../companion/Limits.md#s1) · [Limits.wide](../companion/Limits.md#s2) · [Limits.oneBad](../companion/Limits.md#s27)
+
 ## 从左趋近时反复达到的阈值
 
 [第十一章第 110–111 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=123>)
@@ -3811,6 +3923,8 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 ~~~
 
 **范围**　把每段都能找一个见证的否定变成某段上逐个排除。另一段的结论倒转值序读。
+
+**相关校读证明**　[Limits.common](../companion/Limits.md#s13)
 
 ### 2607
 
@@ -3835,6 +3949,8 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 ~~~
 
 **范围**　其中每一项只须总能分别从两头夹住。补证 twoOnly 让整个函数只取端点。
+
+**相关校读证明**　[Limits.twoOnly](../companion/Limits.md#s23)
 
 ## 若恰有一项或一项也没有
 
@@ -3916,6 +4032,8 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 **范围**　条件只要求局部有界。若沿第十章要求所有子类都可取界，就另有补证 allClasses。
 
+**相关校读证明**　[Limits.allClasses](../companion/Limits.md#s14) · [Limits.limited](../companion/Limits.md#s15)
+
 ## 单侧振荡的界与两个截段的界
 
 [第十一章第 112 页中](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=124>)
@@ -3959,6 +4077,8 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 ~~~
 
 **范围**　左极限采用终于严格越过下阈、低于上阈的条件。补证 edges 给出了不依赖全列稠密的证明。
+
+**相关校读证明**　[Limits.localEdge](../companion/Limits.md#s9) · [Limits.edges](../companion/Limits.md#s10)
 
 ## 还没拿到一个极限，先比较两次取值
 
@@ -4004,6 +4124,8 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 **范围**　后一种可以单改一处修补，前一种不行。补证 repair 和 onlyRepair 给出精确条件及唯一性。
 
+**相关校读证明**　[Limits.only](../companion/Limits.md#s16) · [Limits.repair](../companion/Limits.md#s17) · [Limits.onlyRepair](../companion/Limits.md#s18)
+
 ## 尾段与从左趋近所取的区间
 
 [第十一章第 113 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=125>)
@@ -4036,6 +4158,8 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 **范围**　左边的两个起点可以合并，右边同理。这里的输出只须给出关系。
 
+**相关校读证明**　[Limits.closedInput](../companion/Limits.md#s3)
+
 ### 2623
 
 推论　[`fourFromInterval`](../../PhilosophyLean/FregeRussellBooks.lean#L10893)
@@ -4047,6 +4171,8 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 ~~~
 
 **范围**　要把不算端点的区间缩成含起点的尾段。从值的一侧给阈值，还要用另一侧凑成一个围住函数值的区间。
+
+**相关校读证明**　[Limits.four](../companion/Limits.md#s4) · [Limits.choices](../companion/Limits.md#s5)
 
 ## 温奇警察突然从眼前消失
 
@@ -4087,6 +4213,8 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 ~~~
 
 **范围**　把图的存在断言换成指定值，两个假设各管一个方向。卷二的关系像与逐点存在另见 partialMap。
+
+**相关校读证明**　[Limits.imageTest](../companion/Limits.md#s24) · [Limits.compareGraphs](../companion/Limits.md#s25) · [Limits.partialMap](../companion/Limits.md#s26)
 
 ### 2626
 
@@ -4180,6 +4308,8 @@ ContinuousAt(usual, usual, id, 1) ∧ ¬Both(usual, usual, id, 1, 1)
 
 **范围**　因为零之后就到一。把零列入左尾段，会使“终于高于零”失败。卷二要求检验含端点的输入区间也值得比较。
 
+**相关校读证明**　[Limits.closedFails](../companion/Limits.md#s6)
+
 ## 取到 y 为止，还是从 y 起
 
 [第十一章第 115 页中](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=127>)
@@ -4244,6 +4374,8 @@ b 在这里是当点的函数值。纸本先给一个比 b 早的项，随后却
 
 **范围**　一共四个界，另外还要和该点值相等。补证 openFour 去掉了值列全局稠密的要求。
 
+**相关校读证明**　[Limits.tighten](../companion/Limits.md#s7) · [Limits.looseOnly](../companion/Limits.md#s8) · [Limits.fourAt](../companion/Limits.md#s11) · [Limits.openFour](../companion/Limits.md#s12)
+
 ## 一英寸的反复平分
 
 [第十一章第 116 页末](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=128>)
@@ -4304,6 +4436,8 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 **范围**　唯一相对于已给名单。不能推出合格的名单只有一份，甚至没有先断言存在一份。
 
+**相关校读证明**　[Zermelo.removeOutsiders](../companion/Zermelo.md#s17)
+
 ## 选择关系与关系的左域
 
 [第十二章第 120 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=132>)
@@ -4323,6 +4457,8 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 ~~~
 
 **范围**　只证这件事可能。恰有两个区时须有两个共同选民。若有三区，两两只重合一人也可轮换。
+
+**相关校读证明**　[Zermelo.twoDistricts](../companion/Zermelo.md#s24) · [Zermelo.circuit](../companion/Zermelo.md#s25)
 
 ## 幂的各因子从同一底域造出
 
@@ -4344,6 +4480,8 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 **范围**　可用于任意族。去标是读第一坐标，第二坐标原已由所在列决定。互斥不表示各个空列作为类都能区分。
 
+**相关校读证明**　[Zermelo.disjointize](../companion/Zermelo.md#s18)
+
 ### 2642
 
 推论　[`powerWithoutChoice`](../../PhilosophyLean/FregeRussellBooks.lean#L12312)
@@ -4355,6 +4493,8 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 ~~~
 
 **范围**　空指标有空选择。只要指标非空，底域取到一项就可以全列共用。附证把原证分类所需的排中律另列。
+
+**相关校读证明**　[Zermelo.power](../companion/Zermelo.md#s12) · [Zermelo.emptyCopies](../companion/Zermelo.md#s13)
 
 ## 空因子和空的选法类
 
@@ -4388,6 +4528,8 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 **范围**　归谬的地方用经典逻辑。另有 chooseSelectors 直接调用 Lean 的选择公理。附证 empty 只把排中律写在等价式之外。
 
+**相关校读证明**　[Zermelo.empty](../companion/Zermelo.md#s26)
+
 ## 给所有非空子类取代表
 
 [第十二章第 122–124 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=135>)
@@ -4407,6 +4549,8 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 ~~~
 
 **范围**　从函数到关系可以取图。从表示唯一的存在句抽取返回数据的函数则另有手续。附证以关系直接处理良序和可比。
+
+**相关校读证明**　[Zermelo.everyFamily](../companion/Zermelo.md#s1) · [Zermelo.ofPick](../companion/Zermelo.md#s2) · [Zermelo.compareChains](../companion/Zermelo.md#s3) · [Zermelo.agrees](../companion/Zermelo.md#s4) · [Zermelo.exhausts](../companion/Zermelo.md#s5) · [Zermelo.wellOrder](../companion/Zermelo.md#s6) · [Zermelo.determined](../companion/Zermelo.md#s7) · [Zermelo.fromOrder](../companion/Zermelo.md#s8) · [Zermelo.zermelo](../companion/Zermelo.md#s9) · [Zermelo.three](../companion/Zermelo.md#s10) · [Zermelo.sameOrder](../companion/Zermelo.md#s11) · [Zermelo.exclusiveForm](../companion/Zermelo.md#s19) · [Zermelo.subrelation](../companion/Zermelo.md#s20) · [Zermelo.allOrders](../companion/Zermelo.md#s21) · [Hartogs.self](../companion/Hartogs.md#s1) · [Hartogs.rev](../companion/Hartogs.md#s2) · [Hartogs.join](../companion/Hartogs.md#s3) · [Hartogs.close](../companion/Hartogs.md#s4) · [Hartogs.prior](../companion/Hartogs.md#s5) · [Hartogs.noDrop](../companion/Hartogs.md#s6) · [Hartogs.single](../companion/Hartogs.md#s7) · [Hartogs.refl](../companion/Hartogs.md#s8) · [Hartogs.sym](../companion/Hartogs.md#s9) · [Hartogs.comp](../companion/Hartogs.md#s10) · [Hartogs.noCut](../companion/Hartogs.md#s11) · [Hartogs.gap](../companion/Hartogs.md#s12) · [Hartogs.compareOrders](../companion/Hartogs.md#s13) · [Hartogs.present](../companion/Hartogs.md#s14) · [Hartogs.same](../companion/Hartogs.md#s15) · [Hartogs.segments](../companion/Hartogs.md#s16) · [Hartogs.never](../companion/Hartogs.md#s17) · [Hartogs.thru](../companion/Hartogs.md#s18) · [Hartogs.serial](../companion/Hartogs.md#s19) · [Hartogs.unique](../companion/Hartogs.md#s20) · [Hartogs.ordered](../companion/Hartogs.md#s21) · [Hartogs.position](../companion/Hartogs.md#s22) · [Hartogs.realizes](../companion/Hartogs.md#s23) · [Hartogs.comparable](../companion/Hartogs.md#s24) · [Hartogs.sent](../companion/Hartogs.md#s25) · [Hartogs.hartogs](../companion/Hartogs.md#s26) · [Hartogs.back](../companion/Hartogs.md#s27) · [Hartogs.justOne](../companion/Hartogs.md#s28) · [Hartogs.equivalence](../companion/Hartogs.md#s29) · [Hartogs.previous](../companion/Hartogs.md#s30) · [Hartogs.bernstein](../companion/Hartogs.md#s31) · [Hartogs.bothWays](../companion/Hartogs.md#s32) · [Hartogs.unequal](../companion/Hartogs.md#s33)
 
 ## 每行都能配尽和各行都已配好
 
@@ -4428,6 +4572,8 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 **范围**　只证明合成。逐行各有一种配法比给好全族弱。附证另核从候选双射中选取的步骤，并在各侧分别互斥时去掉行号。
 
+**相关校读证明**　[Zermelo.choosePairs](../companion/Zermelo.md#s14) · [Zermelo.together](../companion/Zermelo.md#s15) · [Zermelo.finiteSum](../companion/Zermelo.md#s16) · [Zermelo.glue](../companion/Zermelo.md#s22) · [Zermelo.logicalSum](../companion/Zermelo.md#s23)
+
 ## 靴子、袜子和逐双的选取
 
 [第十二章第 126–127 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=138>)
@@ -4448,6 +4594,8 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 
 **范围**　正向给选中的那只排在前，反向取编号小的一只。主证把唯一见证取成函数用到经典选择。关系版本处理各双互斥的情形。
 
+**相关校读证明**　[Selections.allCodes](../companion/Selections.md#s37) · [Selections.uniqueCode](../companion/Selections.md#s38) · [Selections.onePlace](../companion/Selections.md#s39) · [Selections.occupied](../companion/Selections.md#s40) · [Selections.countSocks](../companion/Selections.md#s41) · [Selections.selectSocks](../companion/Selections.md#s42) · [Selections.socks](../companion/Selections.md#s43)
+
 ## 从子类的集走回原来的项
 
 [第十二章第 127 页末至第 128 页中](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=139>)
@@ -4467,6 +4615,8 @@ halfAt(0) = unity ∧ (∀(n : ℕ) . lt(halfAt(n + 1), halfAt(n))) ∧ (∀(r :
 ~~~
 
 **范围**　别把结论里的存在量词搬到 n 之前。此次只需逐步删一个点，再把那个点放回。
+
+**相关校读证明**　[Selections.peel](../companion/Selections.md#s8) · [Selections.extendPair](../companion/Selections.md#s9) · [Selections.carry](../companion/Selections.md#s10) · [Selections.compareSize](../companion/Selections.md#s11) · [Selections.numbered](../companion/Selections.md#s12) · [Selections.finitePart](../companion/Selections.md#s16) · [Selections.bounded](../companion/Selections.md#s31) · [Selections.sizeUnique](../companion/Selections.md#s32) · [Selections.higher](../companion/Selections.md#s33)
 
 ## 从逐批选取到新项出现
 
@@ -4500,6 +4650,8 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 **范围**　按 E 的大小归纳。包括 D、E 有交的情形，不能把上界读成恰有这么多。
 
+**相关校读证明**　[Selections.erase](../companion/Selections.md#s13) · [Selections.unionCap](../companion/Selections.md#s17)
+
 ### 2652
 
 推论　[`firstBound`](../../PhilosophyLean/FregeRussellBooks.lean#L12505)
@@ -4512,6 +4664,8 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 **范围**　总和算了重复的出现，界只需管有限子类。
 
+**相关校读证明**　[Selections.budget](../companion/Selections.md#s18)
+
 ### 2653
 
 推论　[`newBy`](../../PhilosophyLean/FregeRussellBooks.lean#L12526)
@@ -4523,6 +4677,8 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 ~~~
 
 **范围**　原书从 1 起。换回该计数法，最晚是总和再加一那一批。没有保证某一指定的批必带来新项。
+
+**相关校读证明**　[Selections.earliest](../companion/Selections.md#s19) · [Selections.byThen](../companion/Selections.md#s20)
 
 ## 只在确有新成员的批次里再选
 
@@ -4567,6 +4723,8 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 ~~~
 
 **范围**　第一回定各批子类，第二回从非空新批中选项。主证给留下的位次编号时还调用内置选择。附证 twice 另证同一结论，显式列出排中律。
+
+**相关校读证明**　[Selections.stageExists](../companion/Selections.md#s21) · [Selections.qualifies](../companion/Selections.md#s22) · [Selections.oneIndex](../companion/Selections.md#s23) · [Selections.stageLT](../companion/Selections.md#s24) · [Selections.everyIndex](../companion/Selections.md#s25) · [Selections.blocks](../companion/Selections.md#s27) · [Selections.newGroups](../companion/Selections.md#s28) · [Selections.points](../companion/Selections.md#s29) · [Selections.twice](../companion/Selections.md#s30) · [Selections.middle](../companion/Selections.md#s34)
 
 ## 逐位选取和记下值域
 
@@ -4708,6 +4866,8 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 **范围**　外部步数没有先充作域中个体。反方向见附证 steps。第 131 页说每个数都有许多类，实现了零的类仍只有空类，见 many。
 
+**相关校读证明**　[Selections.steps](../companion/Selections.md#s47) · [Selections.allSizes](../companion/Selections.md#s48) · [Selections.world](../companion/Selections.md#s49) · [Selections.practical](../companion/Selections.md#s50) · [Selections.omissions](../companion/Selections.md#s53) · [Selections.many](../companion/Selections.md#s54) · [Selections.depthTest](../companion/Selections.md#s75) · [Selections.surplus](../companion/Selections.md#s76) · [Selections.truthAlone](../companion/Selections.md#s77) · [Selections.noCollapse](../companion/Selections.md#s78)
+
 ## 给定个体总数时的首个空类族
 
 [第十三章第 132–133 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=144>)
@@ -4728,6 +4888,8 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 **范围**　编号只用来给出一个代表。重新编号不改变等数条件。
 
+**相关校读证明**　[Selections.rangeSize](../companion/Selections.md#s61) · [Selections.listing](../companion/Selections.md#s82)
+
 ### 2708
 
 推论　[`exhausted`](../../PhilosophyLean/FregeRussellBooks.lean#L1033)
@@ -4739,6 +4901,8 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 ~~~
 
 **范围**　没有大小为 k＋1 的类。零束有成员，那个成员才是没有个体的空类。
+
+**相关校读证明**　[Selections.lost](../companion/Selections.md#s71) · [Selections.smaller](../companion/Selections.md#s72)
 
 ### 2656
 
@@ -4752,6 +4916,8 @@ first(progression(100, 1, of_decide_eq_true(Eq.refl(true)))) ≠ first(progressi
 
 **范围**　第一个空束跟最后一个有代表的束有相同后继。相等的是候选数的外延，并未推得自然数 k＋1 与 k＋2 相等。
 
+**相关校读证明**　[Selections.distinct](../companion/Selections.md#s51) · [Selections.cancel](../companion/Selections.md#s52) · [Selections.prefixTest](../companion/Selections.md#s73) · [Selections.properImage](../companion/Selections.md#s79) · [Selections.fixedYetMissing](../companion/Selections.md#s80) · [Selections.exchanged](../companion/Selections.md#s81)
+
 ### 2657
 
 例证　[`nineIndividuals`](../../PhilosophyLean/FregeRussellBooks.lean#L1064)
@@ -4763,6 +4929,8 @@ numeral(Fin(9), 9) ≠ numeral(Fin(9), 10) ∧ increment(numeral(Fin(9), 9)) = i
 ~~~
 
 **范围**　另数从零到十的束本身，仍有十一项。再列十一才会重复。附证 eleven 对读第 138 页。
+
+**相关校读证明**　[Selections.digits](../companion/Selections.md#s66) · [Selections.byTenThousands](../companion/Selections.md#s69) · [Selections.paper](../companion/Selections.md#s70) · [Selections.eleven](../companion/Selections.md#s74)
 
 ## 改数所有的类
 
@@ -4783,6 +4951,8 @@ numeral(Fin(9), 9) ≠ numeral(Fin(9), 10) ∧ increment(numeral(Fin(9), 9)) = i
 ~~~
 
 **范围**　指数为零时也成立。计算说明一层比一层多，没有给出一个能满足一切有限要求的层次。
+
+**相关校读证明**　[Selections.back](../companion/Selections.md#s55) · [Selections.forth](../companion/Selections.md#s56) · [Selections.double](../companion/Selections.md#s57) · [Selections.finitePower](../companion/Selections.md#s58) · [Selections.tall](../companion/Selections.md#s63)
 
 ## 共同成员关系与无约束的概括
 
@@ -4824,6 +4994,8 @@ Np 等价于非 p。Np∣Nq 等价于 p 或 q。p∣Nq 等价于若 p 则 q。N(
 
 **范围**　在经典逻辑中按真假分情形检验四条等价。没有把一条观念上更简单的表达式当成其余表达式的心理成因。
 
+**相关校读证明**　[Nicod.against](../companion/Nicod.md#s27) · [Nicod.definingBar](../companion/Nicod.md#s28) · [Nicod.opposite](../companion/Nicod.md#s29) · [Nicod.definingC](../companion/Nicod.md#s30)
+
 ## 由实质蕴涵取得新知的条件
 
 [第十四章第 147、149、153 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=161>)
@@ -4843,6 +5015,8 @@ Np 等价于非 p。Np∣Nq 等价于 p 或 q。p∣Nq 等价于若 p 则 q。N(
 ~~~
 
 **范围**　p 排掉第一支。这里不报告一个人究竟怎样知道那个析取，亦未保证 q 是新知。
+
+**相关校读证明**　[Implication.exchange](../companion/Implication.md#s1) · [Implication.easy](../companion/Implication.md#s2) · [Implication.allCases](../companion/Implication.md#s3) · [Implication.unknownSide](../companion/Implication.md#s4) · [Implication.oneCase](../companion/Implication.md#s5) · [Implication.extremes](../companion/Implication.md#s6) · [Implication.denial](../companion/Implication.md#s7)
 
 ### 2710
 
@@ -4868,6 +5042,8 @@ Np 等价于非 p。Np∣Nq 等价于 p 或 q。p∣Nq 等价于若 p 则 q。N(
 
 **范围**　在后一项蕴涵两边同添「非 p」，用前一项作分离。这个次序能用在手头已有两个条件时。下一组还得取得一个特定次序的完整公式。
 
+**相关校读证明**　[Nicod.compose](../companion/Nicod.md#s18)
+
 ## 演绎原则在同一次推断里有两种用法
 
 [第十四章第 149–151 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=162>)
@@ -4888,6 +5064,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 **范围**　前两项互换，最后一项不动。用两个否定式占据交换的两处，就能调换嵌套蕴涵的前两件。
 
+**相关校读证明**　[Nicod.association](../companion/Nicod.md#s20) · [Nicod.fourth](../companion/Nicod.md#s23) · [Nicod.outline](../companion/Nicod.md#s25) · [Implication.s9](../companion/Implication.md#s8) · [Implication.s8Test](../companion/Implication.md#s9) · [Implication.twoCases](../companion/Implication.md#s10) · [Implication.joint](../companion/Implication.md#s11) · [Implication.calendar](../companion/Implication.md#s12)
+
 ### 2674
 
 概念与条件　[`fifth`](../../PhilosophyLean/FregeRussellBooks.lean#L12043) · [C32](../../READINGS.md#c32)
@@ -4900,6 +5078,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 **范围**　在这个位置代入非 p 得到 A，即 p₂ 蕴涵（p₁ 蕴涵 p₃）。
 
+**相关校读证明**　[Nicod.fifth](../companion/Nicod.md#s24)
+
 ### 2675
 
 推论　[`ordered_chain`](../../PhilosophyLean/FregeRussellBooks.lean#L12048) · [C33](../../READINGS.md#c33)
@@ -4911,6 +5091,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 ~~~
 
 **范围**　第四条的实例 B 以前一步 A 为前件，以所求式为后件。把 A、B 交给分离规则，所得嵌套次序与书中相同。
+
+**相关校读证明**　[Nicod.chain](../companion/Nicod.md#s17)
 
 ## 一条公式与可用的推断
 
@@ -4932,6 +5114,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 **范围**　共 32 种。这个结论单独不说明还能推出哪些式子。附证 explicitIff 核代入条件，outline 检查第 36 页提纲与第 39 页证明的末字。
 
+**相关校读证明**　[Nicod.substitute](../companion/Nicod.md#s1) · [Nicod.twist](../companion/Nicod.md#s4) · [Nicod.movePi](../companion/Nicod.md#s5) · [Nicod.swing](../companion/Nicod.md#s6) · [Nicod.identity](../companion/Nicod.md#s7) · [Nicod.perm](../companion/Nicod.md#s8) · [Nicod.contraction](../companion/Nicod.md#s10) · [Nicod.add](../companion/Nicod.md#s11) · [Nicod.negative](../companion/Nicod.md#s12) · [Nicod.last](../companion/Nicod.md#s13) · [Nicod.twisted](../companion/Nicod.md#s14) · [Nicod.straight](../companion/Nicod.md#s15) · [Nicod.syll](../companion/Nicod.md#s16) · [Nicod.lemmaL](../companion/Nicod.md#s19) · [Nicod.second](../companion/Nicod.md#s21) · [Nicod.third](../companion/Nicod.md#s22) · [Nicod.definingI](../companion/Nicod.md#s26) · [Nicod.justOne](../companion/Nicod.md#s31) · [Nicod.explicitIff](../companion/Nicod.md#s32) · [Nicod.separates](../companion/Nicod.md#s33)
+
 ### 2677
 
 推论　[`nicod_step`](../../PhilosophyLean/FregeRussellBooks.lean#L12059)
@@ -4943,6 +5127,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 ~~~
 
 **范围**　书中有意把这里的 q 放在最后，与 P 的 q 所在位置相异。真值检验显示这一步保真。附证 Ded.rule 将这一步作为可用的推断。
+
+**相关校读证明**　[Nicod.sound](../companion/Nicod.md#s2) · [Nicod.mp](../companion/Nicod.md#s3) · [Nicod.turn](../companion/Nicod.md#s9)
 
 ## 变项所占的位置
 
@@ -4963,6 +5149,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 ~~~
 
 **范围**　从没有反例回到全称用了经典归谬。附证 sometimes 核另一对否定，hasBall、mixed 再查第 165 页的用语。
+
+**相关校读证明**　[Functions.sometimes](../companion/Functions.md#s1) · [Functions.hasBall](../companion/Functions.md#s6) · [Functions.overlap](../companion/Functions.md#s7) · [Functions.mixed](../companion/Functions.md#s8) · [Functions.shrink](../companion/Functions.md#s9)
 
 ## 两个空位得用同一个值填
 
@@ -5016,17 +5204,21 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 **范围**　让同一个见证先后进两条全称句。亚里士多德分章 ARI-019 还原经换位的证明。
 
+**相关校读证明**　[Functions.none](../companion/Functions.md#s2) · [Functions.someNot](../companion/Functions.md#s3)
+
 ### 2661
 
 反例　[`emptyMiddle`](../../PhilosophyLean/FregeRussellBooks.lean#L1117)
 
-可以让两个全称前提都真，而没有一项兼为 F 和 G。
+在两元素域上可取三个谓词 M、F、G，使「凡 M 都是 F」与「凡 M 都是 G」同真，却没有一项兼为 F 和 G。
 
 ~~~text
 ∃(M, F, G : 𝔹 → Prop) . AllAre(M, F) ∧ AllAre(M, G) ∧ ¬SomeAre(F, G)
 ~~~
 
 **范围**　在两点域上取空 M，F 和 G 各占一点。单是 M 空还不能推出结论为假。见附证 accident 及亚里士多德篇 exposition。
+
+**相关校读证明**　[Functions.conversion](../companion/Functions.md#s4) · [Functions.accident](../companion/Functions.md#s5)
 
 ## 只说我遇到一个人
 
@@ -5068,6 +5260,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 **范围**　三者各自不可少的例子另见 RevisitLanguage.eachClauseMatters。证明从未以一个「唯一作者」常项开头。
 
+**相关校读证明**　[Functions.father](../companion/Functions.md#s11) · [Functions.graph](../companion/Functions.md#s12)
+
 ### 2662
 
 辅助引理　[`descriptionByNumber`](../../PhilosophyLean/FregeRussellBooks.lean#L1122)
@@ -5092,6 +5286,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 **范围**　同一律对给定对象都真。把整段描述放进主词位置时，要另给见证。附证 asName 再问怎样才能在所有述谓中都像用给定名字那样用它。
 
+**相关校读证明**　[Functions.asName](../companion/Functions.md#s10)
+
 ## 知道作案者的许多特点
 
 [第十六章第 178 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=190>)
@@ -5111,6 +5307,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 ~~~
 
 **范围**　这里 P 对谁都真。附证 twoClues 用两条各能排除一人的线索，仍留两名候选。哪种场合需要用名字认出人，还有另外的认识论条件。
+
+**相关校读证明**　[Functions.twoClues](../companion/Functions.md#s15)
 
 ## 否定放在整句外面还是放进述谓里
 
@@ -5144,6 +5342,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 
 **范围**　以没有满足者为前提。附证 tooMany 另查多人满足，原题没有直接覆盖那一情形。
 
+**相关校读证明**　[Functions.tooMany](../companion/Functions.md#s13)
+
 ### 2713
 
 推论　[`scopeAtUnique`](../../PhilosophyLean/FregeRussellBooks.lean#L1140)
@@ -5155,6 +5355,8 @@ p 或（q 或 r）蕴涵 q 或（p 或 r）。
 ~~~
 
 **范围**　两边用到同一对象。固定 P 求逆向条件见 scopeIff，对全部 P 一并问见 RevisitLanguage.scopeForEveryPredicate。
+
+**相关校读证明**　[Functions.scopeIff](../companion/Functions.md#s14)
 
 ## 相信人人会死
 
@@ -5220,6 +5422,8 @@ P、Q 对每个 x 同真同假，则「能在给定层次找到满足 K 的 P �
 
 **范围**　恒真把检验的其余内容清空。第 185 页的归纳只是一种用处。附证 restore、barriers、subsetTest 另查那一用处实际需要多少。
 
+**相关校读证明**　[Functions.fewer](../companion/Functions.md#s16) · [Functions.restore](../companion/Functions.md#s17) · [Functions.localTest](../companion/Functions.md#s18) · [Functions.barriers](../companion/Functions.md#s19) · [Functions.printedThree](../companion/Functions.md#s46) · [Functions.conditionThree](../companion/Functions.md#s47) · [Functions.growsAvailable](../companion/Functions.md#s48) · [Functions.printedFour](../companion/Functions.md#s49) · [Functions.cutGrows](../companion/Functions.md#s50) · [Functions.subsetTest](../companion/Functions.md#s51) · [Functions.fullTest](../companion/Functions.md#s52) · [Functions.represented](../companion/Functions.md#s53) · [Functions.lookHere](../companion/Functions.md#s54) · [Functions.visibleAvailable](../companion/Functions.md#s55) · [Functions.logic](../companion/Functions.md#s56) · [Functions.afterAdd](../companion/Functions.md#s57) · [Functions.visibleCut](../companion/Functions.md#s58) · [Functions.passAll](../companion/Functions.md#s59) · [Functions.firstFails](../companion/Functions.md#s60) · [Functions.exactRange](../companion/Functions.md#s61) · [Functions.relay](../companion/Functions.md#s62) · [Functions.combined](../companion/Functions.md#s63)
+
 ### 2665
 
 推论　[`numberAsClass`](../../PhilosophyLean/FregeRussellBooks.lean#L1176)
@@ -5251,6 +5455,8 @@ P、Q 对每个 x 同真同假，则「能在给定层次找到满足 K 的 P �
 ~~~
 
 **范围**　两对象各配一个单元类，漏了空类。附证 extra、enough 还让空类、全类、每一单项、任意有限次真值运算都可用，重查归纳。
+
+**相关校读证明**　[Functions.successive](../companion/Functions.md#s20) · [Functions.singleton](../companion/Functions.md#s21) · [Functions.separated](../companion/Functions.md#s22) · [Functions.constant](../companion/Functions.md#s23) · [Functions.boolean](../companion/Functions.md#s24) · [Functions.onlyFirst](../companion/Functions.md#s25) · [Functions.noFirst](../companion/Functions.md#s26) · [Functions.missingFirst](../companion/Functions.md#s27) · [Functions.bothTracks](../companion/Functions.md#s28) · [Functions.extra](../companion/Functions.md#s29) · [Functions.preimage](../companion/Functions.md#s30) · [Functions.alternate](../companion/Functions.md#s31) · [Functions.skipPair](../companion/Functions.md#s32) · [Functions.enough](../companion/Functions.md#s33)
 
 ## 只用逻辑常项和变项表达无穷公理
 
@@ -5292,6 +5498,8 @@ CancelLaw(ℕ) ∧ ¬CancelLaw(Fin(9))
 
 **范围**　附证 needsOne 定出从任意全称到存在的条件。原理的实变项同这里作输入的 y 有别。
 
+**相关校读证明**　[Functions.parameter](../companion/Functions.md#s34) · [Functions.through](../companion/Functions.md#s35) · [Functions.needsOne](../companion/Functions.md#s36) · [Functions.incompatibleUniversals](../companion/Functions.md#s37) · [Functions.notOwnComplement](../companion/Functions.md#s38) · [Functions.distinctTop](../companion/Functions.md#s39) · [Functions.emptyIff](../companion/Functions.md#s40) · [Functions.universalHasMember](../companion/Functions.md#s41) · [Functions.noArgument](../companion/Functions.md#s42) · [Functions.oneObject](../companion/Functions.md#s43) · [Functions.manyObjects](../companion/Functions.md#s44)
+
 ### 2685
 
 例证　[`higher_order`](../../PhilosophyLean/FregeRussellBooks.lean#L12111)
@@ -5303,6 +5511,8 @@ CancelLaw(ℕ) ∧ ¬CancelLaw(Fin(9))
 ~~~
 
 **范围**　首个量词的类型变了。附证 onePredicate 也给出这时谓词外延恰有一个，不能把所有全称式一概判真。
+
+**相关校读证明**　[Functions.onePredicate](../companion/Functions.md#s45)
 
 ## 把五项条件给出的进列逐项标号
 
@@ -7160,6 +7370,8 @@ R 能嵌入 S，S 能嵌入 T，则 R 能嵌入 T。
 
 **范围**　下标 x 表示书中的 x＋1，故原数先奇后偶。每一对都有这样的阶段，所需的 n 随所取下标而变。
 
+**相关校读证明**　[Frege.agreementAfter](../companion/Frege.md#s19) · [Frege.noFinalStage](../companion/Frege.md#s20)
+
 ## 要说每个非空部分都有第一项
 
 [第九章第 92–93 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=105>)
@@ -7940,7 +8152,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 推论　[`escapeInside`](../../PhilosophyLean/FregeRussellBooks.lean#L11650)
 
-无端点严格全序中给出在任两有序项之间都有取值的一张表。对任一点 a 能作一个自映射 g，使得给定任意 z 都终于有 g 的值超过 z。
+在无端点的严格全序中，给出一张以自然数编号、在任意两有序点之间都有表项的表。对任意 a 都能作自映射 g，使得每给一个阈值 z，都有 y 在 a 之前，凡从 y 起到 a 之前的点 x 都有 g(x) 严格超过 z。
 
 ~~~text
 ∀(A : 𝒰[u]) (Q : A → A → Prop) . Serial(Q) ⟶ (∀(x : A) . Interior(Q, x)) ⟶ (∀(s : ℕ → A) . Samples(Q, s) ⟶ (∀(a : A) . ∃(g : A → A) . ∀(z : A) . Finally(Q, a, λ(t : A) . Q(z, g(t)))))
@@ -7952,7 +8164,7 @@ f 和 g 在每个早于 a 的输入处取值相同，f 有指定左极限，g �
 
 推论　[`increasingList`](../../PhilosophyLean/FregeRussellBooks.lean#L11720)
 
-在相同的序与表条件下，能找到逐步严格上升的一列，并且给任意一点都有列中项在它后面。
+无端点的严格全序中，给出一张以自然数编号、在任意两有序点之间都有表项的表，就能找到一列逐步严格上升的点，且给定任意一点都有列中项在它后面。
 
 ~~~text
 ∀(A : 𝒰[u]) (Q : A → A → Prop) . Serial(Q) ⟶ (∀(x : A) . Interior(Q, x)) ⟶ (∀(s : ℕ → A) . Samples(Q, s) ⟶ (∃(u : ℕ → A) . Ascends(Q, u) ∧ (∀(x : A) . ∃(n : ℕ) . Q(x, u(n)))))

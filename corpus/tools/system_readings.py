@@ -119,9 +119,12 @@ def study():
     return readings, tests
 
 
-def audit_module(path, checks, expected):
+def audit_module(path, checks, expected, *, printed=None):
     names = list(declarations(path))
     require(len(names) == len(set(names)) == expected, path.stem)
+    if printed is not None:
+        from companion import command, signatures
+        checks += command(names)
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / path.name
         src.write_text(path.read_text(encoding="utf8") + "\n" + checks +
@@ -129,6 +132,8 @@ def audit_module(path, checks, expected):
         log = run(ROOT, "env", "lean", "-DautoImplicit=false", "-DwarningAsError=true", str(src))
     results = re.findall(r"'([\w.]+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", log)
     require([name for name, _ in results] == names, path.name + " axiom report")
+    if printed is not None:
+        printed.update(signatures(names, log.split("'" + names[0] + "' ", 1)[0]))
     for name, deps in results:
         require({s.strip() for s in deps.split(",") if s.strip()} <=
                 {"Classical.choice", "propext", "Quot.sound"}, name)

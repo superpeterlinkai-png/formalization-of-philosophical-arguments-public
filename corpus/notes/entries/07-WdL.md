@@ -64,6 +64,8 @@
 
 **范围**　逐项可逆是强解释。黑格尔并未在这一句要求全部原规定原样保留为可恢复的数据。
 
+**相关校读证明**　[WdL.retainingExactly](../companion/WdL.md#s1)
+
 ## 分析开端的表象已经取用有与尚未有的联系
 
 [GW 11，33、36–40 页](<https://hegel.idealismedition.com/text?work=gw-11#page-52>)
@@ -159,6 +161,8 @@
 ~~~
 
 **范围**　量化的关系没有受内容约束。见证才用两个空内容，分别连异位和同位。它查明静态资料的不足，未重演原句的「已经」。
+
+**相关校读证明**　[WdL.twoCompletions](../companion/WdL.md#s2)
 
 ## 句子中已经说出了两个名称
 
@@ -427,6 +431,8 @@
 ~~~
 
 **范围**　补证写出恰能保留的判断。到定有还多一步，原文让统一取得有的形态，不只存下两个方向。
+
+**相关校读证明**　[WdL.survives](../companion/WdL.md#s3)
 
 ## 由定有到某物的界限
 
@@ -1180,6 +1186,8 @@
 
 **范围**　以头若干个二值结果代一次有限检查。未曾发现、在任何可能直观中都不可能和对象没有部分各有不同条件。
 
+**相关校读证明**　[WdL.silenceAtAnyDepth](../companion/WdL.md#s4)
+
 ## 将正反两套条件用于同一对象
 
 [GW 11，116–120 页](<https://hegel.idealismedition.com/text?work=gw-11#page-133>)
@@ -1328,6 +1336,8 @@
 
 **范围**　定理给出另一支和可再分性，没有作所有选择之间无偏好的价值判断。
 
+**相关校读证明**　[WdL.anyAlphabet](../companion/WdL.md#s5)
+
 ## 数中单位与数目的关系
 
 [GW 11，125–126 页](<https://hegel.idealismedition.com/text?work=gw-11#page-140>)
@@ -1460,6 +1470,8 @@
 
 **范围**　把读数加倍。若全为零，末项不保证发生任何改变。
 
+**相关校读证明**　[WdL.normalizedScale](../companion/WdL.md#s6)
+
 ## 数与运算的选定
 
 [GW 11，128–129 页](<https://hegel.idealismedition.com/text?work=gw-11#page-143>)
@@ -1576,6 +1588,8 @@
 
 **范围**　同级可有多个对象。每一个自然数都出现，比只要求现有两级之间无跳号更强。
 
+**相关校读证明**　[WdL.finiteOrOpenRank](../companion/WdL.md#s7)
+
 ### 1543
 
 例证　[`displacedScale`](../../PhilosophyLean/HegelLogicSystem.lean#L3509)
@@ -1675,6 +1689,8 @@
 ~~~
 
 **范围**　并不要求水银柱随温度严格上升。只要求不同度数不共用读数，利用自然数可比。
+
+**相关校读证明**　[WdL.checkingNeighbours](../companion/WdL.md#s8)
 
 ## 定量由别的量规定与定量自身的改变
 
@@ -2164,6 +2180,8 @@
 
 **范围**　六步循环不等于已经证明最短周期。除法只用于取十进制位。
 
+**相关校读证明**　[WdL.leastReturn](../companion/WdL.md#s9)
+
 ### 1580
 
 推论　[`decimalShortfall`](../../PhilosophyLean/HegelLogicSystem.lean#L4172)
@@ -2252,6 +2270,8 @@
 
 **范围**　这个量先取内圆点到外圆心。补证另从内圆心发射线取两圆间宽度并检验端点。数值都由项目选定。
 
+**相关校读证明**　[WdL.widthBounds](../companion/WdL.md#s12) · [WdL.outerFamily](../companion/WdL.md#s13)
+
 ### 1586
 
 推论　[`unequalRadii`](../../PhilosophyLean/HegelLogicSystem.lean#L4315)
@@ -2263,6 +2283,8 @@
 ~~~
 
 **范围**　因此同一界内有无穷多个不同读数。补证给出在最窄端任意小邻域中依然可分的另一族，不声称列尽一切点。
+
+**相关校读证明**　[WdL.separateWidths](../companion/WdL.md#s14) · [WdL.widthTest](../companion/WdL.md#s15) · [WdL.nearNarrowEnd](../companion/WdL.md#s16) · [WdL.endDistance](../companion/WdL.md#s17)
 
 ## 曲线中 y² 与 x 的比固定而 y 与 x 的比可变
 
@@ -2392,6 +2414,8 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 **范围**　最后一点单看自然数值域显得过弱，证明实际只需二比一和四比一。中项若有正分母，补证可恢复交叉相等的传递性。
 
+**相关校读证明**　[WdL.middleDenominator](../companion/WdL.md#s10)
+
 ## 不同值的重合与一阶项的取出
 
 [GW 11，170–172 页，朗登及有关算法的讨论](<https://hegel.idealismedition.com/text?work=gw-11#page-185>)
@@ -2479,6 +2503,8 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 ~~~
 
 **范围**　按有限整数差验算。补证将中点移到两端的中间，保持端点相同则差恒等。原式不能冒充牛顿亲自写下的第二个等号。
+
+**相关校读证明**　[WdL.sameEndpoints](../companion/WdL.md#s11)
 
 ### 1601
 
@@ -2664,6 +2690,8 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 **范围**　每个自然数都能配搭的要求未写入。这个反例也可用来检查第二版的读法。
 
+**相关校读证明**　[WdL.productBoundary](../companion/WdL.md#s18)
+
 ### 1613
 
 推论　[`conservedSum`](../../PhilosophyLean/HegelLogicSystem.lean#L4785)
@@ -2707,6 +2735,8 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 ~~~
 
 **范围**　前后的整数量与中间的分数量须分读。后出版本改用定积，另见本条的两种补法检验。
+
+**相关校读证明**　[WdL.noProductCeiling](../companion/WdL.md#s19) · [WdL.differentRemainders](../companion/WdL.md#s20)
 
 ## 由各自所缺到两项相等
 
@@ -3092,6 +3122,8 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 **范围**　须有一行一列可供选择。正性使得从基准推出一般比较时可以约去共同因子。
 
+**相关校读证明**　[WdL.twoLists](../companion/WdL.md#s27) · [WdL.entriesDiffer](../companion/WdL.md#s29) · [WdL.columnRatio](../companion/WdL.md#s30) · [WdL.sameCheckDistinctReadings](../companion/WdL.md#s31)
+
 ### 1640
 
 推论　[`compareRows`](../../PhilosophyLean/HegelLogicSystem.lean#L5840)
@@ -3144,6 +3176,8 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 **范围**　用全部交叉和全数交换解读。只对发生分离者作断言，还要说明哪些组确有分离。
 
+**相关校读证明**　[WdL.propagateRatio](../companion/WdL.md#s21) · [WdL.linkedTests](../companion/WdL.md#s22) · [WdL.oneBalance](../companion/WdL.md#s24) · [WdL.reversedPair](../companion/WdL.md#s26) · [WdL.fourthEntry](../companion/WdL.md#s28)
+
 ### 1643
 
 反例　[`missingExchange`](../../PhilosophyLean/HegelLogicSystem.lean#L5797)
@@ -3155,6 +3189,8 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 ~~~
 
 **范围**　零号列缺检就够。原书提到由费舍尔整理系列，姓名和出处不能补上缺检的交叉。
+
+**相关校读证明**　[WdL.exactlyEnough](../companion/WdL.md#s23) · [WdL.spanningChains](../companion/WdL.md#s25)
 
 ## 可参与的量也影响结果
 
@@ -3780,6 +3816,8 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 **范围**　公式从第一端出发，反向可以另证。此处已允许关系所及的两项有别，自立的矛盾因此还没有说明。
 
+**相关校读证明**　[WdL.otherEndpoint](../companion/WdL.md#s32) · [WdL.selectedLinks](../companion/WdL.md#s33)
+
 ## 只记父与子两组人
 
 [GW 11，288–293 页附注三](<https://hegel.idealismedition.com/text?work=gw-11#page-305>)
@@ -3799,6 +3837,8 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 ~~~
 
 **范围**　两端用两套编号。只保住父与子各自的范围不足以认出谁是谁的父亲。
+
+**相关校读证明**　[WdL.someFamilies](../companion/WdL.md#s34)
 
 ## 根据与被根据者的位置
 
@@ -4252,6 +4292,8 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 **范围**　结论说有一路，前提却保证每路都成。也没要求同一工具在使用之后仍在。
 
+**相关校读证明**　[WdL.noFailure](../companion/WdL.md#s35) · [WdL.fallibleUse](../companion/WdL.md#s36)
+
 ## 从维持生命到类
 
 [GW 12，173–192 页](<https://hegel.idealismedition.com/text?work=gw-12#page-194>)
@@ -4271,6 +4313,8 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 ~~~
 
 **范围**　零轮可留原处。各轮可以选不同的项，也可以全不变。没有得出同一个个体永存。
+
+**相关校读证明**　[WdL.standstill](../companion/WdL.md#s37) · [WdL.countedWear](../companion/WdL.md#s38) · [WdL.laterExhaustion](../companion/WdL.md#s39)
 
 ### 1711
 
@@ -4808,6 +4852,8 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 **范围**　取人人满足的性质即可。此处只检验把「一些」译为至少一例的办法。「并非全体」的读法另附证明。
 
+**相关校读证明**　[WdL.properSome](../companion/WdL.md#s40) · [WdL.twoSubjects](../companion/WdL.md#s41) · [WdL.firstMissing](../companion/WdL.md#s43) · [WdL.strengthOfWitness](../companion/WdL.md#s44)
+
 ### 1743
 
 反例　[`unseen`](../../PhilosophyLean/HegelLogicSystem.lean#L7211)
@@ -4915,6 +4961,8 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 ~~~
 
 **范围**　例子用两位都属于人的对象。删去限制才会把不属某一群体误读为不属人。
+
+**相关校读证明**　[WdL.qualification](../companion/WdL.md#s42)
 
 ## 逐人列举“凡人皆有死”已包括盖乌斯
 
@@ -5411,6 +5459,8 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 ~~~
 
 **范围**　这一条件足够。任意长的路可以每回另选，不能反过来保证每个可达阶段都有后继。
+
+**相关校读证明**　[WdL.arbitraryLengths](../companion/WdL.md#s45) · [WdL.noEndlessRoute](../companion/WdL.md#s46) · [WdL.restartEverywhere](../companion/WdL.md#s47)
 
 ## 附稿中玫瑰和彗星的推论
 

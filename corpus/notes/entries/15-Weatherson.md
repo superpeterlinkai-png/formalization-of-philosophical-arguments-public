@@ -664,7 +664,7 @@ zeroWeightScore(true) = zeroWeightScore(false) ∧ Given(modalMind, λ(w : 𝔹)
 
 推论　[`renziRefinement`](../../PhilosophyLean/RelativityBooks.lean#L2895)
 
-按 q 细分再合并，各项按 p 和非 p 计的加权总收益不变。只要非 q 原有正权重，改为零后，「它有无正权重」的答复便变了。
+若非 q 原有的总权重 b+d 为正，则按 q 细分再合并，分别给 p 与非 p 收益 u 与 v 所算的总收益不变。把非 q 的权重改为零后，「它有无正权重」的答复便变了。
 
 ~~~text
 ∀(a, b, c, d, u, v : ℕ) . 0 < b + d ⟶ (a · u + b · u) + (c · v + d · v) = (a + b) · u + (c + d) · v ∧ decide(0 < b + d) ≠ decide(0 < 0)

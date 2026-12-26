@@ -2612,7 +2612,7 @@
 
 例证　[`twoLanguages`](../../PhilosophyLean/Brandom.lean#L2839)
 
-两种语言各有形容词与另一种词，普通名称有成功也有失败。两张句子表一致，包括确有正反实例的归类和例示，却只有一路让两种语言的名词化项同指。
+两路解释的原子句表逐项相同。两路都把 (真,假) 判为性质，(假,真) 不判为性质，真对象例示 (真,真)，假对象则不例示。普通名真指真对象，假无所指。第一路的所有名词化项都无所指。第二路中来自两种语言的 (真,假) 与 (真,真) 名词化后指到同一项。
 
 ~~~text
 [ordinary : 𝔹 → Option(𝔹) ≔ λ(n : 𝔹) . if n = true then some(true) else none] [role : 𝔹 × 𝔹 → 𝔹 ≔ λ(t : 𝔹 × 𝔹) . π₁(t)] [adj : 𝔹 × 𝔹 → Prop ≔ λ(t : 𝔹 × 𝔹) . π₁(t) = true] [applies : 𝔹 × 𝔹 → 𝔹 → Prop ≔ λ(t : 𝔹 × 𝔹) (x : 𝔹) . π₁(t) = x] [table : 𝔹 → Atom(𝔹, 𝔹 × 𝔹) → Prop ≔ content(ordinary, role, adj, applies)] (∀(q : Atom(𝔹, 𝔹 × 𝔹)) . table(false, q) ↔ table(true, q)) ∧ (∀(b : 𝔹) . table(b, property(⟨true, false⟩)) ∧ ¬table(b, property(⟨false, true⟩)) ∧ table(b, exemplifies(true, ⟨true, true⟩)) ∧ ¬table(b, exemplifies(false, ⟨true, true⟩)) ∧ refers(ordinary, role, b, inl(true), inl(true)) ∧ (∀(o : 𝔹 ⊎ 𝔹) . ¬refers(ordinary, role, b, inl(false), o))) ∧ semanticRestriction(refers(ordinary, role, false), isNominal) ∧ (∃(o : 𝔹 ⊎ 𝔹) . refers(ordinary, role, true, inr(⟨true, false⟩), o) ∧ refers(ordinary, role, true, inr(⟨true, true⟩), o))
@@ -2836,7 +2836,7 @@
 
 例证　[`gerundFork`](../../PhilosophyLean/Brandom.lean#L2924)
 
-两种解释都不准指定的动名词指称，当下也都没给这次游泳取名。仅在允许另一场合另名指它的解释里，两个对象才都可命名。
+可给两种解释，共用一套真名资格。指定的动名词 some true 不是真名，some false 是真名。两种解释都在一切场合禁止前一词指称，当下都用 none 指首个对象，且没有词指这次游泳。把二者都算作真实对象时，二者都能在某处由真名指到恰好在模式 true 成立。
 
 ~~~text
 ∃(ref : 𝔹 → 𝔹 → Option(𝔹) → 𝔹 → Prop) (genuine : Option(𝔹) → Prop) . ¬genuine(some(true)) ∧ genuine(some(false)) ∧ (∀(mode, w : 𝔹) . semanticRestriction(ref(mode, w), λ(n : Option(𝔹)) . n = some(true))) ∧ (∀(mode : 𝔹) . ref(mode, false, none, false) ∧ (∀(n : Option(𝔹)) . ¬ref(mode, false, n, true))) ∧ (∀(mode : 𝔹) . reism(λ(x : 𝔹) . ⊤, genuine, ref(mode)) ↔ mode = true)

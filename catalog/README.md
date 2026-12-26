@@ -90,6 +90,12 @@ FROM begriffsschrift_use u JOIN begriffsschrift b ON u.premise = b.number
 WHERE u.result = 133 ORDER BY u.premise;
 
 SELECT * FROM review_counts ORDER BY series, kind;
+
+SELECT s.name, s.formula, s.back_translation, s.scope_note, s.address,
+       c.id, c.work, c.locator, c.claim
+FROM supplementary_proof s LEFT JOIN commentary c ON c.id = s.entry
+WHERE s.entry = '2595' OR s.name = 'Recheck.KantStudy.sameBearer'
+ORDER BY s.path, s.line;
 ~~~
 
 | Table or view | What one row records |
@@ -102,7 +108,7 @@ SELECT * FROM review_counts ORDER BY series, kind;
 | `scope_test` | One deliberate change to a formula, with a counterexample and the Lean proof of its negation. |
 | `tractatus`, `tractatus_edition`, `tractatus_entry` | A numbered remark, an edition link, or a link to a numbered reading. Remark numbers are text. Use `position` for the order of the 526 remarks. |
 | `begriffsschrift`, `begriffsschrift_use` | One of Frege’s 133 formulas with its printed location, or a premise used for a result in the replay. |
-| `supplementary_proof` | One theorem from the companion notes, with its path, line and reported standard axioms. |
+| `supplementary_proof` | One theorem from the [critical notes](../corpus/notes/COMPANION.md) with its Lean type, Chinese back-translation, scope, reading address under corpus, source location and reported axioms. The optional entry links to commentary when the source supplies a number. |
 | `review_trial` | One presentation to a model session. The displayed Chinese and formula remain as originally judged. E, D and U stand for agreement, difference and uncertainty. |
 | `review_counts` | Counts by series and presentation kind, with distinct targets counted separately. |
 

@@ -59,8 +59,11 @@ CREATE TABLE begriffsschrift_use (
   PRIMARY KEY(premise,result)
 );
 CREATE TABLE supplementary_proof (
-  name TEXT PRIMARY KEY, path TEXT, line INTEGER, standard_axioms TEXT, UNIQUE(path,line)
+  name TEXT PRIMARY KEY, path TEXT, line INTEGER, standard_axioms TEXT,
+  formula TEXT NOT NULL, back_translation TEXT NOT NULL, scope_note TEXT NOT NULL,
+  entry TEXT REFERENCES commentary, address TEXT NOT NULL UNIQUE, UNIQUE(path,line)
 );
+CREATE INDEX by_parent_proof ON supplementary_proof(entry);
 CREATE TABLE paired_review (
   version TEXT NOT NULL CHECK (version IN ('before','after','chapter','reading','control')),
   target TEXT NOT NULL,
@@ -271,6 +274,9 @@ def fill(db):
         uses.extend((r["number"], k) for k in r["used_by"])
     db.executemany("INSERT INTO begriffsschrift_use VALUES (?,?)", uses)
     from check_corpus import declarations
+    from companion import sheets
+    readings = {r['name']: (r, f'notes/companion/{stem}.md#s{i}')
+                for _, _, stem, block in sheets() for i, r in enumerate(block, 1)}
     inventory = {}
     for r in axiom_rows("notes"):
         src = BOOK / "notes" / r["file"]
@@ -283,9 +289,13 @@ def fill(db):
         n = inventory[src].pop(r["theorem"])
         if not r["theorem"].endswith("." + lines(src)[n-1].split()[1]):
             raise ValueError((src.name, r["theorem"]))
-        db.execute("INSERT INTO supplementary_proof VALUES (?,?,?,?)",
-                   (r["theorem"], "corpus/notes/" + r["file"], n, r["standard_axioms"]))
-    if any(inventory.values()):
+        row, addr = readings.pop(r["theorem"])
+        if (row["file"], row["line"]) != (r["file"], n):
+            raise ValueError("Unexpected declaration " + r["theorem"])
+        db.execute("INSERT INTO supplementary_proof VALUES (?,?,?,?,?,?,?,?,?)",
+                   (r["theorem"], "corpus/notes/" + r["file"], n, r["standard_axioms"],
+                    row["formula"], row["back"], row["limit"], row["entry"] or None, addr))
+    if any(inventory.values()) or readings:
         raise ValueError("Incomplete supplementary proof inventory")
     review_records(db)
     paired_records(db)

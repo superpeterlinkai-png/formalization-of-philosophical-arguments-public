@@ -1,0 +1,403 @@
+# 齐美洛的良序证明与罗素的乘法公理　·　Hartogs
+
+[校记与原典位置](../WellOrder.md) · [逐条读法总目](../COMPANION.md) · [源文件](../checks/Hartogs.lean)
+
+## S1
+
+`Recheck.Hartogs.self`　[Lean 声明与证明](../checks/Hartogs.lean#L62) · [原条 2644](../entries/09-Russell.md#2644)
+
+同一点与自己同位。
+
+**范围**　为哈托格斯第 439 页第 1 条建立恒等对应。只考察前项。
+
+~~~text
+∀ {A : Type u_1} (C : Recheck.Hartogs.W A) (x : A), Recheck.Hartogs.Twin C x C x
+~~~
+
+## S2
+
+`Recheck.Hartogs.rev`　[Lean 声明与证明](../checks/Hartogs.lean#L68) · [原条 2644](../entries/09-Russell.md#2644)
+
+同位关系可逆。
+
+**范围**　取对应的逆关系，两侧向前的条件交换。
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {x : A} {y : B}, Recheck.Hartogs.Twin C x D y → Recheck.Hartogs.Twin D y C x
+~~~
+
+## S3
+
+`Recheck.Hartogs.join`　[Lean 声明与证明](../checks/Hartogs.lean#L73) · [原条 2644](../entries/09-Russell.md#2644)
+
+经同一个位置相配，两端也同位。
+
+**范围**　合成只须追溯某个中间项，毋须提供所有中间项所成的函数。
+
+~~~text
+∀ {A B E : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {K : Recheck.Hartogs.W E} {x : A} {y : B} {z : E}, Recheck.Hartogs.Twin C x D y → Recheck.Hartogs.Twin D y K z → Recheck.Hartogs.Twin C x K z
+~~~
+
+## S4
+
+`Recheck.Hartogs.close`　[Lean 声明与证明](../checks/Hartogs.lean#L89) · [原条 2644](../entries/09-Russell.md#2644)
+
+同位的两个点，其前项在两侧都能按同位配回。
+
+**范围**　取见证这次同位的关系，仍可见证每一次向前的配对。
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B}, Recheck.Hartogs.Bi C D fun (p : A) (q : B) => Recheck.Hartogs.Twin C p D q
+~~~
+
+## S5
+
+`Recheck.Hartogs.prior`　[Lean 声明与证明](../checks/Hartogs.lean#L100) · [原条 2644](../entries/09-Russell.md#2644)
+
+两个点同位，恰好是各自以前的真初段相似。
+
+**范围**　向前逐次相配给出前段间的对应，反向把两个端点也配上。后面证明对应唯一。
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {x : A} {y : B} (cx : C.dom x) (dy : D.dom y), Recheck.Hartogs.Twin C x D y ↔ Recheck.Hartogs.Similar (Recheck.Hartogs.cut C x cx) (Recheck.Hartogs.cut D y dy)
+~~~
+
+## S6
+
+`Recheck.Hartogs.noDrop`　[Lean 声明与证明](../checks/Hartogs.lean#L120) · [原条 2644](../entries/09-Russell.md#2644)
+
+良序中不可能有一点与自己的某个前项同位。
+
+**范围**　取第一处这样的点，前项对应会给出更早的一处。这一步连排中律都不需要。
+
+~~~text
+∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {x a : A}, C.dom x → C.lt a x → Recheck.Hartogs.Twin C a C x → False
+~~~
+
+## S7
+
+`Recheck.Hartogs.single`　[Lean 声明与证明](../checks/Hartogs.lean#L127) · [原条 2644](../entries/09-Russell.md#2644)
+
+两个有效位置若与同一点同位，必为同一项。
+
+**范围**　在另一侧倒过来用就有单射性。这里用排中律消去两项不等的反设。
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {x : A} {y b : B}, Recheck.Hartogs.EM → D.dom y → D.dom b → Recheck.Hartogs.Twin C x D y → Recheck.Hartogs.Twin C x D b → y = b
+~~~
+
+## S8
+
+`Recheck.Hartogs.refl`　[Lean 声明与证明](../checks/Hartogs.lean#L134) · [原条 2644](../entries/09-Russell.md#2644)
+
+每一良序同自身相似。
+
+**范围**　哈托格斯第 439–441 页相似类的构成。
+
+~~~text
+∀ {A : Type u_1} (C : Recheck.Hartogs.W A), Recheck.Hartogs.Similar C C
+~~~
+
+## S9
+
+`Recheck.Hartogs.sym`　[Lean 声明与证明](../checks/Hartogs.lean#L138) · [原条 2644](../entries/09-Russell.md#2644)
+
+相似可以翻转。
+
+**范围**　两个良序可原本取自不同的背景。
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B}, Recheck.Hartogs.Similar C D → Recheck.Hartogs.Similar D C
+~~~
+
+## S10
+
+`Recheck.Hartogs.comp`　[Lean 声明与证明](../checks/Hartogs.lean#L148) · [原条 2644](../entries/09-Russell.md#2644)
+
+两次相似可以接起来。
+
+**范围**　第 439 页第 1 条，接合时按需找中间项。
+
+~~~text
+∀ {A B E : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B} {K : Recheck.Hartogs.W E}, Recheck.Hartogs.Similar C D → Recheck.Hartogs.Similar D K → Recheck.Hartogs.Similar C K
+~~~
+
+## S11
+
+`Recheck.Hartogs.noCut`　[Lean 声明与证明](../checks/Hartogs.lean#L160) · [原条 2644](../entries/09-Russell.md#2644)
+
+良序和它的真初段不相似。
+
+**范围**　第 439 页第 5 条。会把截口处那一点配到它自己的前项。
+
+~~~text
+∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {x : A} (cx : C.dom x), ¬Recheck.Hartogs.Similar C (Recheck.Hartogs.cut C x cx)
+~~~
+
+## S12
+
+`Recheck.Hartogs.gap`　[Lean 声明与证明](../checks/Hartogs.lean#L168) · [原条 2644](../entries/09-Russell.md#2644)
+
+若左序有一点在右序找不到同位者，左序的一个真初段就同整个右序相似。
+
+**范围**　第 440 页第 6 条的推演。取左序第一个落单的位置。若右序还有未配上的第一项，它正可同此位置相配。
+
+~~~text
+∀ {A B : Type u_1} {C : Recheck.Hartogs.W A} {D : Recheck.Hartogs.W B}, Recheck.Hartogs.EM → (∃ (x : A), C.dom x ∧ Recheck.Hartogs.Miss C D x) → ∃ (x : A), ∃ (cx : C.dom x), Recheck.Hartogs.Similar (Recheck.Hartogs.cut C x cx) D
+~~~
+
+## S13
+
+`Recheck.Hartogs.compareOrders`　[Lean 声明与证明](../checks/Hartogs.lean#L192) · [原条 2644](../entries/09-Russell.md#2644)
+
+两个良序或者相似，或者一方同另一方某点以前的段相似。
+
+**范围**　第 440 页第 6 条。双方都没有落单项便有双向覆盖，空域不需例外。
+
+~~~text
+∀ {A B : Type u_1}, Recheck.Hartogs.EM → ∀ (C : Recheck.Hartogs.W A) (D : Recheck.Hartogs.W B), Recheck.Hartogs.Similar C D ∨ (∃ (x : A), ∃ (cx : C.dom x), Recheck.Hartogs.Similar (Recheck.Hartogs.cut C x cx) D) ∨ ∃ (y : B), ∃ (dy : D.dom y), Recheck.Hartogs.Similar (Recheck.Hartogs.cut D y dy) C
+~~~
+
+## S14
+
+`Recheck.Hartogs.present`　[Lean 声明与证明](../checks/Hartogs.lean#L215) · [原条 2644](../entries/09-Russell.md#2644)
+
+每一相似类可由至少一个原域子集上的良序呈现。
+
+**范围**　第 441 页。对所给的一类使用存在命题，不用整体的选代表函数。
+
+~~~text
+∀ {A : Type u_1} (l : Recheck.Hartogs.L A), ∃ (C : Recheck.Hartogs.W A), l = Recheck.Hartogs.rank C
+~~~
+
+## S15
+
+`Recheck.Hartogs.same`　[Lean 声明与证明](../checks/Hartogs.lean#L220) · [原条 2644](../entries/09-Russell.md#2644)
+
+在同一背景上相似，当且仅当相似类相同。
+
+**范围**　第 441 页。按外延区分类，反身对称传递已证。
+
+~~~text
+∀ {A : Type u_1} {C F : Recheck.Hartogs.W A}, Recheck.Hartogs.rank C = Recheck.Hartogs.rank F ↔ Recheck.Hartogs.Similar C F
+~~~
+
+## S16
+
+`Recheck.Hartogs.segments`　[Lean 声明与证明](../checks/Hartogs.lean#L230) · [原条 2644](../entries/09-Russell.md#2644)
+
+在某类之前的类，恰好由任意给定代表的各个真初段呈现。
+
+**范围**　第 441 页。前项同位把截口从一个代表送到另一个，次序遂与取哪个代表无关。
+
+~~~text
+∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {l : Recheck.Hartogs.L A}, Recheck.Hartogs.below l (Recheck.Hartogs.rank C) ↔ ∃ (a : A), ∃ (ca : C.dom a), l = Recheck.Hartogs.rank (Recheck.Hartogs.cut C a ca)
+~~~
+
+## S17
+
+`Recheck.Hartogs.never`　[Lean 声明与证明](../checks/Hartogs.lean#L238) · [原条 2644](../entries/09-Russell.md#2644)
+
+一类不先于自身。
+
+**范围**　否则类的一位代表和它的某个真初段相似。
+
+~~~text
+∀ {A : Type u_1} (l : Recheck.Hartogs.L A), ¬Recheck.Hartogs.below l l
+~~~
+
+## S18
+
+`Recheck.Hartogs.thru`　[Lean 声明与证明](../checks/Hartogs.lean#L245) · [原条 2644](../entries/09-Russell.md#2644)
+
+相似类之间的先后可传递。
+
+**范围**　在较晚类的同一个代表里再截一次前段，只需保留较早的截口。
+
+~~~text
+∀ {A : Type u_1} {l k j : Recheck.Hartogs.L A}, Recheck.Hartogs.below j k → Recheck.Hartogs.below k l → Recheck.Hartogs.below j l
+~~~
+
+## S19
+
+`Recheck.Hartogs.serial`　[Lean 声明与证明](../checks/Hartogs.lean#L252) · [原条 2644](../entries/09-Russell.md#2644)
+
+不同相似类之间恰有一个先后方向，构成严格全序。
+
+**范围**　第 441 页。这里比较的都是已经给出的良序，用不到任意集合的基数可比。
+
+~~~text
+∀ {A : Type u_1}, Recheck.Hartogs.EM → PhilosophyLean.Russell.Book.Serial Recheck.Hartogs.below
+~~~
+
+## S20
+
+`Recheck.Hartogs.unique`　[Lean 声明与证明](../checks/Hartogs.lean#L263) · [原条 2644](../entries/09-Russell.md#2644)
+
+同一代表的两个真初段同类，两个截口便相同。
+
+**范围**　由同位唯一性给第 441 页的“一一”。
+
+~~~text
+∀ {A : Type u_1} {C : Recheck.Hartogs.W A} {x a : A}, Recheck.Hartogs.EM → ∀ (cx : C.dom x) (ca : C.dom a), Recheck.Hartogs.rank (Recheck.Hartogs.cut C x cx) = Recheck.Hartogs.rank (Recheck.Hartogs.cut C a ca) → x = a
+~~~
+
+## S21
+
+`Recheck.Hartogs.ordered`　[Lean 声明与证明](../checks/Hartogs.lean#L268) · [原条 2644](../entries/09-Russell.md#2644)
+
+相似类上的次序是良序。
+
+**范围**　第 441–442 页。先取待查子类中任意一类，若还有更早者，就在该类的一个代表中找满足要求的最早截口。
+
+~~~text
+∀ {A : Type u_1}, Recheck.Hartogs.EM → PhilosophyLean.Russell.Book.WellOrdered Recheck.Hartogs.below
+~~~
+
+## S22
+
+`Recheck.Hartogs.position`　[Lean 声明与证明](../checks/Hartogs.lean#L286) · [原条 2644](../entries/09-Russell.md#2644)
+
+每项配给该项以前的初段所属之类，这一配对可双向追到所有前项。
+
+**范围**　第 442 页。对截口和相似类逐步核对。
+
+~~~text
+∀ {A : Type u_1} (em : Recheck.Hartogs.EM) (C : Recheck.Hartogs.W A), Recheck.Hartogs.Bi C (Recheck.Hartogs.full ⋯) (Recheck.Hartogs.points C)
+~~~
+
+⋯ 为 Lean 略写的证明项，展开见源文件。
+
+## S23
+
+`Recheck.Hartogs.realizes`　[Lean 声明与证明](../checks/Hartogs.lean#L297) · [原条 2644](../entries/09-Russell.md#2644)
+
+原域中每个良序子集都同类序的一个真初段相似，截口就是它自己所属的类。
+
+**范围**　第 442 页。空序也得到自己的位置。
+
+~~~text
+∀ {A : Type u_1} (em : Recheck.Hartogs.EM) (C : Recheck.Hartogs.W A), Recheck.Hartogs.Similar C (Recheck.Hartogs.cut (Recheck.Hartogs.full ⋯) (Recheck.Hartogs.rank C) trivial)
+~~~
+
+⋯ 为 Lean 略写的证明项，展开见源文件。
+
+## S24
+
+`Recheck.Hartogs.comparable`　[Lean 声明与证明](../checks/Hartogs.lean#L316) · [原条 2644](../entries/09-Russell.md#2644)
+
+两个已给的良序域，至少一个可单射进另一个。
+
+**范围**　第 438 页。把同位关系取到两域之一全部有像为止。等势时两个方向均可。
+
+~~~text
+∀ {A B : Type u_1} {r : A → A → Prop}, Recheck.Hartogs.EM → ∀ {s : B → B → Prop}, PhilosophyLean.Russell.Book.WellOrdered r → PhilosophyLean.Russell.Book.WellOrdered s → Recheck.Hartogs.Embeds A B ∨ Recheck.Hartogs.Embeds B A
+~~~
+
+## S25
+
+`Recheck.Hartogs.sent`　[Lean 声明与证明](../checks/Hartogs.lean#L364) · [原条 2644](../entries/09-Russell.md#2644)
+
+全域一一送进另一域，原序同像上的搬运序相似。
+
+**范围**　第 442 页用来把类序搬回原集合。像外不补点。
+
+~~~text
+∀ {A B : Type u_1} {R : A → B → Prop} {r : A → A → Prop} (w : PhilosophyLean.Russell.Book.WellOrdered r) (h : Recheck.Hartogs.Pairing R), (∀ (x : A), ∃ (y : B), R x y) → Recheck.Hartogs.Similar (Recheck.Hartogs.full w) (Recheck.Hartogs.image w h)
+~~~
+
+## S26
+
+`Recheck.Hartogs.hartogs`　[Lean 声明与证明](../checks/Hartogs.lean#L382) · [原条 2644](../entries/09-Russell.md#2644)
+
+给定任意原域，它的良序子集所成相似类的域，不能单射回原域。
+
+**范围**　第 442 页。否则像上的良序既同类序相似，又同类序的真初段相似。
+
+~~~text
+Recheck.Hartogs.EM → ∀ (A : Type u_1), ¬Recheck.Hartogs.Embeds (Recheck.Hartogs.L A) A
+~~~
+
+## S27
+
+`Recheck.Hartogs.back`　[Lean 声明与证明](../checks/Hartogs.lean#L388) · [原条 2644](../entries/09-Russell.md#2644)
+
+任意域若能一一送进某个良序域，自身便可良序。
+
+**范围**　第 442 页末。把逆关系当部分配对，把良序限制在实际用到的那一部分。
+
+~~~text
+∀ {A B : Type u_1} {s : B → B → Prop}, PhilosophyLean.Russell.Book.WellOrdered s → Recheck.Hartogs.Embeds A B → ∃ (r : A → A → Prop), PhilosophyLean.Russell.Book.WellOrdered r
+~~~
+
+## S28
+
+`Recheck.Hartogs.justOne`　[Lean 声明与证明](../checks/Hartogs.lean#L401) · [原条 2644](../entries/09-Russell.md#2644)
+
+原域只须能同构造出的这一个良序域比较大小，就能良序。
+
+**范围**　第 438 页第一条脚注及第 442 页。任意域与所有已良序的域都可比当然够用。
+
+~~~text
+Recheck.Hartogs.EM → ∀ (A : Type u_1), Recheck.Hartogs.Embeds A (Recheck.Hartogs.L A) ∨ Recheck.Hartogs.Embeds (Recheck.Hartogs.L A) A ↔ Recheck.Hartogs.CanOrder A
+~~~
+
+## S29
+
+`Recheck.Hartogs.equivalence`　[Lean 声明与证明](../checks/Hartogs.lean#L409) · [原条 2644](../entries/09-Russell.md#2644)
+
+同一层的任意两域可按单射比较，当且仅当该层每个域都可以良序。
+
+**范围**　第 124 页。包含等势情形。公理只作为两边的全称命题，未将可比性作为已知事实调用。
+
+~~~text
+Recheck.Hartogs.EM → ((∀ (A B : Type u_1), Recheck.Hartogs.Embeds A B ∨ Recheck.Hartogs.Embeds B A) ↔ ∀ (A : Type u_1), Recheck.Hartogs.CanOrder A)
+~~~
+
+## S30
+
+`Recheck.Hartogs.previous`　[Lean 声明与证明](../checks/Hartogs.lean#L428) · [原条 2644](../entries/09-Russell.md#2644)
+
+给定两向的单射关系，某项若是回程所达、又在起点生成的类里，必有上一轮去程到过同一个中间项。
+
+**范围**　靠回程的单射性排除两个不同的前身。生成类取满足两步封闭的各类之交。
+
+~~~text
+∀ {A B : Type u_1} {x : A} {y : B} {R : A → B → Prop} {S : B → A → Prop}, Recheck.Hartogs.Pairing S → Recheck.Hartogs.Visit R S x → S y x → ∃ (a : A), Recheck.Hartogs.Visit R S a ∧ R a y
+~~~
+
+## S31
+
+`Recheck.Hartogs.bernstein`　[Lean 声明与证明](../checks/Hartogs.lean#L441) · [原条 2644](../entries/09-Russell.md#2644)
+
+若两个域各能单射进对方，它们之间有双向唯一且两端配尽的关系。
+
+**范围**　《数学的原则》第 306 页的伯恩斯坦与施勒德定理。配尽取主库 Matching，构造不用基数可比公理。
+
+~~~text
+∀ {A B : Type u_1}, Recheck.Hartogs.EM → Recheck.Hartogs.Embeds A B → Recheck.Hartogs.Embeds B A → Nonempty (PhilosophyLean.Frege.Matching A B)
+~~~
+
+## S32
+
+`Recheck.Hartogs.bothWays`　[Lean 声明与证明](../checks/Hartogs.lean#L473) · [原条 2644](../entries/09-Russell.md#2644)
+
+等势给出两个方向的单射。
+
+**范围**　不限定先选左向或右向，把原关系反过来就行。
+
+~~~text
+∀ {A B : Type u_1}, Nonempty (PhilosophyLean.Frege.Matching A B) → Recheck.Hartogs.Embeds A B ∧ Recheck.Hartogs.Embeds B A
+~~~
+
+## S33
+
+`Recheck.Hartogs.unequal`　[Lean 声明与证明](../checks/Hartogs.lean#L479) · [原条 2644](../entries/09-Russell.md#2644)
+
+两域可比较恰好说，若不能配尽，便有且仅有一个严格较小的方向。
+
+**范围**　第 124 页原句在关系写法下的回译。双向可嵌入却不能配尽的第四种情形已由前证排除。
+
+~~~text
+∀ {A B : Type u_1}, Recheck.Hartogs.EM → (Recheck.Hartogs.Embeds A B ∨ Recheck.Hartogs.Embeds B A ↔ ¬Nonempty (PhilosophyLean.Frege.Matching A B) → Recheck.Hartogs.Fewer A B ∨ Recheck.Hartogs.Fewer B A)
+~~~

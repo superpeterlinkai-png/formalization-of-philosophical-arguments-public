@@ -1,0 +1,159 @@
+# 康德的版本异文、转录与推理条件　·　KU
+
+[校记与原典位置](../Kant-editions.md) · [逐条读法总目](../COMPANION.md) · [源文件](../checks/KU.lean)
+
+## S1
+
+`Recheck.KU.matchedPleasures`　[Lean 声明与证明](../checks/KU.lean#L19) · [原条 0536](../entries/03-KU.md#0536)
+
+两种解释可以对有无利害时的愉快作出完全相同的肯定报告，一种两次都只靠形式，另一种却在有利害时仅靠获益。
+
+**范围**　固定整套反应记录，改变其根据。第一项在两次都要求形式成立且获益无效，比只检查是否满意更强。
+
+~~~text
+∃ (p : Recheck.KU.Pleasure), ∃ (q : Recheck.KU.Pleasure), (∀ (i : Bool), p.occurs i ↔ q.occurs i) ∧ Recheck.KU.unchanged p ∧ Recheck.KU.unchanged q ∧ Recheck.KU.formAlone p ∧ q.gain true ∧ ¬q.form true ∧ ¬Recheck.KU.formAlone q
+~~~
+
+## S2
+
+`Recheck.KU.mixedInterest`　[Lean 声明与证明](../checks/KU.lean#L33) · [原条 0536](../entries/03-KU.md#0536)
+
+即使始终是同一形式在起作用，只要无利害时满意，两次都只靠形式便等价于有利害时也没有获益参与。
+
+**范围**　即使形式的作用不变也须排除混合动机。模型只有两种可能根据，且任何获益参与只发生在有利害时。
+
+~~~text
+∀ (p : Recheck.KU.Pleasure), p.occurs false → (p.form false → p.form true) → Recheck.KU.unchanged p ∧ (Recheck.KU.formAlone p ↔ ¬p.gain true)
+~~~
+
+## S3
+
+`Recheck.KU.sampleSize`　[Lean 声明与证明](../checks/KU.lean#L46) · [原条 0568](../entries/03-KU.md#0568)
+
+给定两种高度，凡频数和为正，均值等式至多有一个自然数解。频数都为零则任意数都满足。
+
+**范围**　唯一性不保证存在整数解。交叉相乘的空样本必须排除，才可以由方程读出测量的均数。
+
+~~~text
+∀ (lo hi m n : Nat), ((∀ (a b : Nat), PhilosophyLean.KantCritiques.KU.Finality.MechanicalMean lo hi m n a → PhilosophyLean.KantCritiques.KU.Finality.MechanicalMean lo hi m n b → a = b) ↔ 0 < m + n) ∧ ∀ (a : Nat), PhilosophyLean.KantCritiques.KU.Finality.MechanicalMean lo hi 0 0 a
+~~~
+
+## S4
+
+`Recheck.KU.differentHearers`　[Lean 声明与证明](../checks/KU.lean#L63) · [原条 0581](../entries/03-KU.md#0581)
+
+即使两人面对两个可行比例，排序相同，最优者唯一且都选了它，允许感受依人而异之后，个人内部最高项感受一致仍不能保证二人感受相同。
+
+**范围**　在同一最优比例上改变两人的感受，排除了用并列最佳来说明分歧。两个比例的等级也都固定。
+
+~~~text
+∃ (rank : Bool → Nat), ∃ (felt : Bool → Bool → Prop), (∀ (p : Bool), PhilosophyLean.KantCritiques.KU.Proportion.Best (fun (x : Bool) => True) rank p ↔ p = true) ∧ (∀ (a p q : Bool), PhilosophyLean.KantCritiques.KU.Proportion.Best (fun (x : Bool) => True) rank p → PhilosophyLean.KantCritiques.KU.Proportion.Best (fun (x : Bool) => True) rank q → (felt a p ↔ felt a q)) ∧ felt true true ∧ ¬felt false true
+~~~
+
+## S5
+
+`Recheck.KU.comparisonAtOnePoint`　[Lean 声明与证明](../checks/KU.lean#L84) · [原条 0581](../entries/03-KU.md#0581)
+
+若有一个人人最优的配合，且对每个人来说各自所有最优项都给他相同感受，那么所选最优项上的人际一致，恰好取决于那一个共同最优项上的人际一致。
+
+**范围**　只在一个共同位置比较人与人，允许别处各人感受不同。共同最优可用第 583 项的次序条件取得。
+
+~~~text
+∀ {S A : Type} (fit : A → S → Prop) (rank : A → S → Nat) (felt : A → S → Prop) (chosen : A → S) (common : S), (∀ (a : A), PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) (chosen a)) → (∀ (a : A), PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) common) → (∀ (a : A) (p q : S), PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) p → PhilosophyLean.KantCritiques.KU.Proportion.Best (fit a) (rank a) q → (felt a p ↔ felt a q)) → ((∀ (a b : A), felt a (chosen a) ↔ felt b (chosen b)) ↔ ∀ (a b : A), felt a common ↔ felt b common)
+~~~
+
+## S6
+
+`Recheck.KU.fixedCapacity`　[Lean 声明与证明](../checks/KU.lean#L98) · [原条 0614](../entries/03-KU.md#0614)
+
+对于指定容量，可令两处容量都严格等于它，两处都确有不快，但仅承认法则的一处有愉快。
+
+**范围**　补上原结论缺少的参数等式。把愉快与不快及承认法则相联系是一种读法，仍无从靠容量选择版本异文。
+
+~~~text
+∀ (s : Nat), ∃ (cap : Bool → Nat), ∃ (pain : Bool → Prop), ∃ (law : Bool → Prop), ∃ (joy : Bool → Prop), (∀ (w : Bool), cap w = s ∧ (pain w ↔ PhilosophyLean.KantCritiques.KU.Discord.Inadequate (PhilosophyLean.KantCritiques.KU.Estimate.Together (cap w))) ∧ (joy w ↔ pain w ∧ law w) ∧ pain w) ∧ law true ∧ ¬law false ∧ joy true ∧ ¬joy false
+~~~
+
+## S7
+
+`Recheck.KU.possibleClarification`　[Lean 声明与证明](../checks/KU.lean#L109) · [原条 0672](../entries/03-KU.md#0672)
+
+保留共同条件、纯鉴赏、四项解说与普遍要求，可以有唯一候选根据，在当前无法澄清，别处却能澄清，且凡可规定者都有澄清的机会。
+
+**范围**　只排除当前的概念规定，放开“别处澄清就已规定当前判断”。这时连有根据也不保证有不可规定的根据。
+
+~~~text
+∃ (t : PhilosophyLean.KantCritiques.KU.Taste Unit Unit Unit), ∃ (g : Unit → Prop), ∃ (spec : Unit → Prop), ∃ (clear : Unit → Bool → Prop), PhilosophyLean.KantCritiques.KU.Common t ∧ PhilosophyLean.KantCritiques.KU.Pure t () () ∧ PhilosophyLean.KantCritiques.KU.Accounted t () () ∧ PhilosophyLean.KantCritiques.KU.Exemplary t () ∧ (PhilosophyLean.KantCritiques.KU.Exemplary t () → ∃ (x : Unit), g x) ∧ (∀ (x : Unit), spec x → ∃ (w : Bool), clear x w) ∧ (∀ (x : Unit), g x → clear x false → t.concept () ()) ∧ clear () true ∧ ¬∃ (x : Unit), g x ∧ ¬spec x
+~~~
+
+## S8
+
+`Recheck.KU.connectedParts`　[Lean 声明与证明](../checks/KU.lean#L124) · [原条 0712](../entries/03-KU.md#0712)
+
+所有不同部分彼此有正长形成路径，恰好当没有一个非空又不含全部部分的集合能对形成关系封闭。
+
+**范围**　逆向从一部分出发收集所有能到达的部分。与服务整体、彼此产生具体如何发生等条件分开检验。
+
+~~~text
+∀ {X : Type} (p : PhilosophyLean.KantCritiques.KU.Product X), PhilosophyLean.KantCritiques.KU.Teleology.Together p ↔ ∀ (U : X → Prop), (∃ (x : X), U x) → (∃ (y : X), ¬U y) → ¬∀ (a b : X), U a → p.forms a b → U b
+~~~
+
+## S9
+
+`Recheck.KU.examplesOfUnity`　[Lean 声明与证明](../checks/KU.lean#L145) · [原条 0712](../entries/03-KU.md#0712)
+
+两部分彼此形成的例子符合这个整体连通条件。钟不符合。即使旧的组织条件成立，两对分离的部分也构成一个直接反例。
+
+**范围**　在旧定义自己的例子上同时检验新旧要求。没有把路径连通当作生命的充分条件。
+
+~~~text
+PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.KU.reciprocalParts ∧ ¬PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.KU.watch ∧ PhilosophyLean.KantCritiques.KU.Organized PhilosophyLean.KantCritiques.KU.Teleology.pairs ∧ ¬PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.KU.Teleology.pairs
+~~~
+
+## S10
+
+`Recheck.KU.honestAndUncertain`　[Lean 声明与证明](../checks/KU.lean#L165) · [原条 0729](../entries/03-KU.md#0729)
+
+设一人合规且出于义务，在他仍考虑的每一情形中都排除神，也排除来世，局部帮助有时可期，有时不可期。单给这些条件，可有两种终极目的解释，一种尚有实现机会，一种没有。
+
+**范围**　两种解释均要求实现目的须有帮助，反例检验由局部助益的不可靠推到终极目的的不可能还缺什么。没有把信念写成世界事实。
+
+~~~text
+∃ (d : PhilosophyLean.KantCritiques.KpV.Deed), ∃ (openTo : Bool → Prop), ∃ (author : Bool → Prop), ∃ (laterLife : Bool → Prop), ∃ (help : Bool → Prop), ∃ (fulfillment : Bool → Bool → Prop), d.conforms ∧ PhilosophyLean.KantCritiques.KpV.Worth d ∧ ¬PhilosophyLean.KantCritiques.KpV.HappinessMotive d ∧ Recheck.KU.excludes openTo author laterLife ∧ (∃ (w : Bool), openTo w ∧ help w) ∧ (∃ (w : Bool), openTo w ∧ ¬help w) ∧ (∀ (reading w : Bool), fulfillment reading w → help w) ∧ (∃ (w : Bool), openTo w ∧ fulfillment true w) ∧ ¬∃ (w : Bool), openTo w ∧ fulfillment false w
+~~~
+
+## S11
+
+`Recheck.KU.hopeAndOrder`　[Lean 声明与证明](../checks/KU.lean#L181) · [原条 0729](../entries/03-KU.md#0729)
+
+若在仍考虑的情形中终极目的的实现需要有规律的配合，而这种配合又要求道德世界原因，那么排除神与来世的立场不能再把终极目的当作可能。若要保留那种可能，须至少在一个实现情形中容许这个原因。
+
+**范围**　第二步的因果要求比偶尔受惠强。证明没有使用排除来世这一半，所需条件可从证明体看出。后一句是另起的条件句，不要求同时维持矛盾信念。
+
+~~~text
+∀ {W : Type} (openTo author laterLife fulfills regular : W → Prop), (∀ (w : W), openTo w → fulfills w → regular w) → (∀ (w : W), openTo w → regular w → author w) → (Recheck.KU.excludes openTo author laterLife → ¬∃ (w : W), openTo w ∧ fulfills w) ∧ ((∃ (w : W), openTo w ∧ fulfills w) → ∃ (w : W), openTo w ∧ fulfills w ∧ author w)
+~~~
+
+## S12
+
+`Recheck.KU.rootlessReport`　[Lean 声明与证明](../checks/KU.lean#L191) · [原条 0733](../entries/03-KU.md#0733)
+
+即使确有一条非空传报链，亲见者均会报告，传报也不漏，仍可人人有报告而无人亲见。
+
+**范围**　在无人亲见时第一条空真。要把报告追溯到有经验来源的见证，须限制报告怎样生成。
+
+~~~text
+∃ (first : Bool → Prop), ∃ (reports : Bool → Prop), ∃ (relays : Bool → Bool → Prop), (∀ (x : Bool), first x → reports x) ∧ (∀ (x y : Bool), relays x y → reports x → reports y) ∧ relays false true ∧ (∀ (x : Bool), reports x) ∧ ¬∃ (x : Bool), first x
+~~~
+
+## S13
+
+`Recheck.KU.testimony`　[Lean 声明与证明](../checks/KU.lean#L203) · [原条 0733](../entries/03-KU.md#0733)
+
+若报告只由亲见和有限转述生成，某人有这种报告恰好当有一名亲见者经若干次转述通到他。
+
+**范围**　承认亲见者本人可作零次传递。生成方式防止无根的互传，但真伪仍须另查。
+
+~~~text
+∀ {S : Type} (first : S → Prop) (relays : S → S → Prop) (y : S), Recheck.KU.Passed first relays y ↔ ∃ (x : S), ∃ (n : Nat), first x ∧ PhilosophyLean.KantCritiques.KrV.Steps relays x n y
+~~~

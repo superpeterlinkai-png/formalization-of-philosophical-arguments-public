@@ -1,0 +1,315 @@
+# 齐美洛的良序证明与罗素的乘法公理　·　Zermelo
+
+[校记与原典位置](../WellOrder.md) · [逐条读法总目](../COMPANION.md) · [源文件](../checks/Zermelo.lean)
+
+## S1
+
+`Recheck.Zermelo.everyFamily`　[Lean 声明与证明](../checks/Zermelo.lean#L22) · [原条 2644](../entries/09-Russell.md#2644)
+
+各非空子类各有一个代表，当且仅当任意同层指标的非空子类族都有代表关系。
+
+**范围**　第 122–123 页。先确定整个关系，成员在左，每类恰取一员，容许各类共用。
+
+~~~text
+∀ {A : Type u_1}, (∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ) ↔ ∀ (I : Type u_1) (F : I → A → Prop), (∀ (i : I), ∃ (a : A), F i a) → ∃ (S : A → I → Prop), PhilosophyLean.Russell.Book.Selections.Represents F S
+~~~
+
+## S2
+
+`Recheck.Zermelo.ofPick`　[Lean 声明与证明](../checks/Zermelo.lean#L40) · [原条 2644](../entries/09-Russell.md#2644)
+
+对非空子类所成的一个指标域有乘法公理，就有代表关系。
+
+**范围**　由给定函数取图。对空子类没有代表。
+
+~~~text
+∀ {A : Type u_1}, PhilosophyLean.Russell.Book.Multiplicative (PhilosophyLean.Russell.Book.Selections.Live A) A → ∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ
+~~~
+
+## S3
+
+`Recheck.Zermelo.compareChains`　[Lean 声明与证明](../checks/Zermelo.lean#L68) · [原条 2644](../entries/09-Russell.md#2644)
+
+同一个选取 γ 下，两条合规的良序总有一条是另一条的初段，容许相等。
+
+**范围**　1904 年第 514–515 页第 5 步。取第一处分歧，再取另一序在共同前段之后的第一项，免去先比序型的引理。
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → ∀ (C D : Recheck.Zermelo.Chain γ), Recheck.Zermelo.Initial C D ∨ Recheck.Zermelo.Initial D C
+~~~
+
+## S4
+
+`Recheck.Zermelo.agrees`　[Lean 声明与证明](../checks/Zermelo.lean#L99) · [原条 2644](../entries/09-Russell.md#2644)
+
+一项在某条 γ 序里出现过，这条序已收尽在任一 γ 序里先于它的项。
+
+**范围**　第 515 页第 6 步。只在同一个 γ 下取并。
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → ∀ (C : Recheck.Zermelo.Chain γ) {x : A}, C.mem x → ∀ (y : A), C.less y x ↔ Recheck.Zermelo.Earlier γ y x
+~~~
+
+## S5
+
+`Recheck.Zermelo.exhausts`　[Lean 声明与证明](../checks/Zermelo.lean#L193) · [原条 2644](../entries/09-Russell.md#2644)
+
+所有 γ 序合起来已经包含全域。
+
+**范围**　若漏掉任何项，从并的余部依 γ 只取一次。新序一旦成立，新项便已经在并中。
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → ∀ (x : A), Recheck.Zermelo.Occurs γ x
+~~~
+
+## S6
+
+`Recheck.Zermelo.wellOrder`　[Lean 声明与证明](../checks/Zermelo.lean#L204) · [原条 2644](../entries/09-Russell.md#2644)
+
+固定一次选取后，原域上存在依它取遍各项的良序。
+
+**范围**　罗素第 123 页的“直至取完”现在由并与添一项证明。A 可以为空，序的各点也可以有无穷多前项。
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → Recheck.Zermelo.Follows γ (Recheck.Zermelo.Earlier γ)
+~~~
+
+## S7
+
+`Recheck.Zermelo.determined`　[Lean 声明与证明](../checks/Zermelo.lean#L226) · [原条 2644](../entries/09-Russell.md#2644)
+
+同一个 γ 决定的全域良序唯一。
+
+**范围**　第 516 页。良序只询问各初段的补，γ 还要在其余非空子类上有值。
+
+~~~text
+∀ {A : Type u_1} {γ : Recheck.Zermelo.Mark A}, Recheck.Zermelo.EM → Recheck.Zermelo.Choice γ → ∀ {R : A → A → Prop}, Recheck.Zermelo.Follows γ R → R = Recheck.Zermelo.Earlier γ
+~~~
+
+## S8
+
+`Recheck.Zermelo.fromOrder`　[Lean 声明与证明](../checks/Zermelo.lean#L234) · [原条 2644](../entries/09-Russell.md#2644)
+
+反向取每个非空子类的首项，给出同一个代表关系，且该序依此关系逐项取出。
+
+**范围**　首项的存在来自良序，唯一来自可比性。第 123 页的等价在关系层成立。
+
+~~~text
+∀ {A : Type u_1}, Recheck.Zermelo.EM → ∀ {R : A → A → Prop}, PhilosophyLean.Russell.Book.WellOrdered R → Recheck.Zermelo.Choice (Recheck.Zermelo.minimum R) ∧ Recheck.Zermelo.Follows (Recheck.Zermelo.minimum R) R
+~~~
+
+## S9
+
+`Recheck.Zermelo.zermelo`　[Lean 声明与证明](../checks/Zermelo.lean#L243) · [原条 2644](../entries/09-Russell.md#2644)
+
+用显式排中律，非空子类的代表关系存在等价于全域可良序。
+
+**范围**　第 123 页。没有为代表关系另作函数抽取。
+
+~~~text
+∀ {A : Type u_1}, Recheck.Zermelo.EM → ((∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ) ↔ ∃ (R : A → A → Prop), PhilosophyLean.Russell.Book.WellOrdered R)
+~~~
+
+## S10
+
+`Recheck.Zermelo.three`　[Lean 声明与证明](../checks/Zermelo.lean#L261) · [原条 2644](../entries/09-Russell.md#2644)
+
+三个位置按给定先后组成良序。
+
+**范围**　显式讨论非空部类是否含头两项，不需要给所有部类预设判定函数。
+
+~~~text
+Recheck.Zermelo.EM → PhilosophyLean.Russell.Book.WellOrdered Recheck.Zermelo.lt
+~~~
+
+## S11
+
+`Recheck.Zermelo.sameOrder`　[Lean 声明与证明](../checks/Zermelo.lean#L293) · [原条 2644](../entries/09-Russell.md#2644)
+
+让第二个代表关系只在有首尾、缺中项的子类中改选末项，两个关系仍给出同一良序。
+
+**范围**　此处三个余部分别是全域、末两项、末项。原文没有指定这个例子。
+
+~~~text
+Recheck.Zermelo.EM → Recheck.Zermelo.Choice (Recheck.Zermelo.minimum Recheck.Zermelo.lt) ∧ Recheck.Zermelo.Choice Recheck.Zermelo.track ∧ Recheck.Zermelo.minimum Recheck.Zermelo.lt ≠ Recheck.Zermelo.track ∧ Recheck.Zermelo.Earlier (Recheck.Zermelo.minimum Recheck.Zermelo.lt) = Recheck.Zermelo.lt ∧ Recheck.Zermelo.Earlier Recheck.Zermelo.track = Recheck.Zermelo.lt
+~~~
+
+## S12
+
+`Recheck.Zermelo.power`　[Lean 声明与证明](../checks/Zermelo.lean#L326) · [原条 2642](../entries/09-Russell.md#2642)
+
+同一域逐项复制，处处非空就能同时取一员。
+
+**范围**　第 121 页。若有指标，只用一个元素。空指标时函数由空消去给出，底域也可以空。
+
+~~~text
+Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell.Book.ProductNonzero (PhilosophyLean.Russell.Book.Selections.tagged fun (x : I) (x : A) => True) ↔ I → Nonempty A
+~~~
+
+## S13
+
+`Recheck.Zermelo.emptyCopies`　[Lean 声明与证明](../checks/Zermelo.lean#L339) · [原条 2642](../entries/09-Russell.md#2642)
+
+空底域哪怕贴上不同指标，每个带标的类仍等于空类。
+
+**范围**　“复制品两两没有共同项”不蕴含它们作为类互异，非空才排除此情形。
+
+~~~text
+∀ {I : Type u_1} (i j : I), PhilosophyLean.Russell.Book.Selections.tagged (fun (x : I) (x : Empty) => True) i = PhilosophyLean.Russell.Book.Selections.tagged (fun (x : I) (x : Empty) => True) j
+~~~
+
+## S14
+
+`Recheck.Zermelo.choosePairs`　[Lean 声明与证明](../checks/Zermelo.lean#L350) · [原条 2645](../entries/09-Russell.md#2645)
+
+只给定每对类之间各有双射，用以所有带标双射为候选的乘法公理，可统一选好逐项双射。
+
+**范围**　第 124 页手稿所说的选取。双方的类已经先按指标配好对，尚未要求有整体的双射。
+
+~~~text
+∀ {I : Type u_2} {D : I → Type u_1} {E : I → Type u_3}, PhilosophyLean.Russell.Book.Multiplicative I (Sigma (Recheck.Zermelo.BijAt D E)) → (∀ (i : I), PhilosophyLean.Russell.Book.Infinite.Same (D i) (E i)) → ∃ (f : (i : I) → D i → E i), ∀ (i : I), PhilosophyLean.Russell.Book.Infinite.Inj (f i) ∧ PhilosophyLean.Russell.Book.Infinite.Onto (f i)
+~~~
+
+## S15
+
+`Recheck.Zermelo.together`　[Lean 声明与证明](../checks/Zermelo.lean#L361) · [原条 2645](../entries/09-Russell.md#2645)
+
+每对类各能配尽，加上从双射族同时选取的条件，带标总和可以配尽。
+
+**范围**　第 124–125 页。选取完成后用原有的 assemble 逐项粘合。只给这条充分路线。
+
+~~~text
+∀ {I : Type u_2} {D : I → Type u_1} {E : I → Type u_3}, PhilosophyLean.Russell.Book.Multiplicative I (Sigma (Recheck.Zermelo.BijAt D E)) → (∀ (i : I), PhilosophyLean.Russell.Book.Infinite.Same (D i) (E i)) → PhilosophyLean.Russell.Book.Infinite.Same (Sigma D) (Sigma E)
+~~~
+
+## S16
+
+`Recheck.Zermelo.finiteSum`　[Lean 声明与证明](../checks/Zermelo.lean#L367) · [原条 2645](../entries/09-Russell.md#2645)
+
+有限多对类各能配尽，带标总和可以配尽。
+
+**范围**　第 124 页。把指标取作 Fin n，原有的有限乘法引理足够。
+
+~~~text
+∀ {n : Nat} {B : Fin n → Type u_1} {C : Fin n → Type u_2}, (∀ (i : Fin n), PhilosophyLean.Russell.Book.Infinite.Same (B i) (C i)) → PhilosophyLean.Russell.Book.Infinite.Same (Sigma B) (Sigma C)
+~~~
+
+## S17
+
+`Recheck.Zermelo.removeOutsiders`　[Lean 声明与证明](../checks/Zermelo.lean#L377) · [原条 2639](../entries/09-Russell.md#2639)
+
+一个类同每区恰交于一员，截到全体选区之并，就只含这些代表。
+
+**范围**　第 122 页乘法公理的存在句没有必要另禁外人。对这个类本身是否等于代表全体，两种说法仍有别。
+
+~~~text
+∀ {A : Type u_1} {I : Type u_2} {F : I → A → Prop} {D : A → Prop}, Recheck.Zermelo.OneInEach F D → PhilosophyLean.Russell.Book.Selections.Seats F fun (a : A) => D a ∧ ∃ (i : I), F i a
+~~~
+
+## S18
+
+`Recheck.Zermelo.disjointize`　[Lean 声明与证明](../checks/Zermelo.lean#L385) · [原条 2641](../entries/09-Russell.md#2641)
+
+对任意族，存在代表关系等价于存在一个类，同每个带标的分支都恰有一个共同项。
+
+**范围**　《数学原理》卷一第 558–559 页及《导论》第 122 页。只问存在，没有先选代表函数。
+
+~~~text
+∀ {A : Type u_1} {I : Type u_2} (F : I → A → Prop), (∃ (R : A → I → Prop), PhilosophyLean.Russell.Book.Selections.Represents F R) ↔ ∃ (D : A × I → Prop), Recheck.Zermelo.OneInEach (PhilosophyLean.Russell.Book.Selections.tagged F) D
+~~~
+
+## S19
+
+`Recheck.Zermelo.exclusiveForm`　[Lean 声明与证明](../checks/Zermelo.lean#L420) · [原条 2644](../entries/09-Russell.md#2644)
+
+每一互斥非空族有横截类，等价于每个域的非空子类有代表关系。
+
+**范围**　《数学原理》卷一第 564–565 页。逆推需要把成员域换成带指标的积域，故外面全称量化到域。
+
+~~~text
+Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ
+~~~
+
+## S20
+
+`Recheck.Zermelo.subrelation`　[Lean 声明与证明](../checks/Zermelo.lean#L440) · [原条 2644](../entries/09-Russell.md#2644)
+
+每个关系都能在任意指定的右域子类上截出恰有一个左项的子关系，等价于每一域都能给出非空子类的代表。
+
+**范围**　第 122 页。右域只能是原右域的子类。保留右域相等，排除额外的配对。
+
+~~~text
+Recheck.Zermelo.Restricted ↔ ∀ (A : Type u_1), ∃ (γ : Recheck.Zermelo.Mark A), Recheck.Zermelo.Choice γ
+~~~
+
+## S21
+
+`Recheck.Zermelo.allOrders`　[Lean 声明与证明](../checks/Zermelo.lean#L458) · [原条 2644](../entries/09-Russell.md#2644)
+
+从互斥族取横截类等价于每一个域都能良序。
+
+**范围**　加上显式排中律。此处不预设任何已经良序的全集。
+
+~~~text
+Recheck.Zermelo.EM → (Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (R : A → A → Prop), PhilosophyLean.Russell.Book.WellOrdered R)
+~~~
+
+## S22
+
+`Recheck.Zermelo.glue`　[Lean 声明与证明](../checks/Zermelo.lean#L476) · [原条 2645](../entries/09-Russell.md#2645)
+
+每边的类各自两两不交，若已有一个同时选定逐对双射关系的关系，所有入选的二元关系之并配尽两边的并。
+
+**范围**　卷二第 70 页的 ω 和关系之和。互斥性分别保证正向和反向唯一。
+
+~~~text
+∀ {A B J : Type u_1} {F : J → A → Prop} {G : J → B → Prop}, PhilosophyLean.Russell.Book.Selections.Apart F → PhilosophyLean.Russell.Book.Selections.Apart G → ∀ {T : (A → B → Prop) → J → Prop}, PhilosophyLean.Russell.Book.Selections.Represents (fun (i : J) => Recheck.Zermelo.Pairs (F i) (G i)) T → Recheck.Zermelo.Pairs (Recheck.Zermelo.members F) (Recheck.Zermelo.members G) (Recheck.Zermelo.bundle T)
+~~~
+
+## S23
+
+`Recheck.Zermelo.logicalSum`　[Lean 声明与证明](../checks/Zermelo.lean#L506) · [原条 2645](../entries/09-Russell.md#2645)
+
+互斥族已按指标配好，各对都有双射关系。给定互斥族的乘法公理，两并之间有双射关系。
+
+**范围**　第 124 页。两组的成员可以处在不同类型。此处直接处理裸的并，不把标签留给成员。
+
+~~~text
+∀ {A B J : Type u_1}, Recheck.Zermelo.Exclusive → ∀ {F : J → A → Prop} {G : J → B → Prop}, PhilosophyLean.Russell.Book.Selections.Apart F → PhilosophyLean.Russell.Book.Selections.Apart G → (∀ (i : J), ∃ (R : A → B → Prop), Recheck.Zermelo.Pairs (F i) (G i) R) → ∃ (S : A → B → Prop), Recheck.Zermelo.Pairs (Recheck.Zermelo.members F) (Recheck.Zermelo.members G) S
+~~~
+
+## S24
+
+`Recheck.Zermelo.twoDistricts`　[Lean 声明与证明](../checks/Zermelo.lean#L516) · [原条 2640](../entries/09-Russell.md#2640)
+
+恰有两个选区时，两种不同的逐区人选能给出同一名单，当且仅当至少有两名选民为双方共有。
+
+**范围**　第 120 页。每区必选且只选一人。若一个位置变了，原来那人只能在另一位置重现。
+
+~~~text
+∀ {A : Type u_1}, Recheck.Zermelo.EM → ∀ (F : Bool → A → Prop), (∃ (s : Bool → A), ∃ (t : Bool → A), PhilosophyLean.Russell.Book.Selector F s ∧ PhilosophyLean.Russell.Book.Selector F t ∧ s ≠ t ∧ Recheck.Zermelo.SameList s t) ↔ ∃ (a : A), ∃ (b : A), a ≠ b ∧ (∀ (i : Bool), F i a) ∧ ∀ (i : Bool), F i b
+~~~
+
+## S25
+
+`Recheck.Zermelo.circuit`　[Lean 声明与证明](../checks/Zermelo.lean#L563) · [原条 2640](../entries/09-Russell.md#2640)
+
+有三个选区时，即便任意两区至多共有一员，逐区人选仍可能变化而总名单不变。
+
+**范围**　各区候选为本位与下一位，改选下一位后总名单仍为三人。这是对上一定理指标范围的检验。
+
+~~~text
+∃ (F : Recheck.Zermelo.Place → Recheck.Zermelo.Place → Prop), ∃ (s : Recheck.Zermelo.Place → Recheck.Zermelo.Place), ∃ (t : Recheck.Zermelo.Place → Recheck.Zermelo.Place), (∀ (i j x y : Recheck.Zermelo.Place), i ≠ j → F i x → F j x → F i y → F j y → x = y) ∧ PhilosophyLean.Russell.Book.Selector F s ∧ PhilosophyLean.Russell.Book.Selector F t ∧ s ≠ t ∧ Recheck.Zermelo.SameList s t
+~~~
+
+## S26
+
+`Recheck.Zermelo.empty`　[Lean 声明与证明](../checks/Zermelo.lean#L583) · [原条 2655](../entries/09-Russell.md#2655)
+
+乘积为空恰有一个或多个因子为空，对所有族成立，等价于相应的乘法公理。
+
+**范围**　第 122 页的函数写法。另列排中律，检验没有用内置的选择来证明等价。
+
+~~~text
+∀ {A : Type u_1} {I : Type u_2}, Recheck.Zermelo.EM → (PhilosophyLean.Russell.Book.Multiplicative I A ↔ ∀ (F : I → A → Prop), ¬PhilosophyLean.Russell.Book.ProductNonzero F ↔ ∃ (i : I), ∀ (a : A), ¬F i a)
+~~~

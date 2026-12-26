@@ -1,0 +1,456 @@
+{"name": "Recheck.AnalectsStudy.alternateSpeech", "back": "设每个名已有一条由言及事的通路。每名有言且其每种说法均可行，当且仅当同一名下任取两种说法，只要第一种可行，第二种也有可行之事。", "limit": "由第一种换到第二种时可以另取一件事。保留的是可行性。"}
+{"name": "Recheck.AnalectsStudy.canCoincide", "back": "有一份完整处置记录同时合于两种办法，当且仅当每次遭遇都有至少一种处置既合乎德，又合乎此次按所遇之德或怨分别采用的德或直。", "limit": "反向须为每次遭遇各选一种相容处置。同一记录逐次选取，可以随所遇而变。"}
+{"name": "Recheck.AnalectsStudy.forEachTime", "back": "在每个时点都不以当时自己所不欲者施于人，等价于找不到一个时点、一位受者和一件事，使自己当时不欲这件事又在当时把它施于这位受者。", "limit": "「己所不欲」和「施于人」共用一个时点。这里检验按时点记录的遵行情形。"}
+{"name": "Recheck.AnalectsStudy.forcedOrder", "back": "若把先去的次序记为 r，则满足以下要求恰等于按兵 0、食 1、信 2 的严格小于关系排列。任何先后都不能倒转，兵先于另两项，食先于余下的信。", "limit": "模型限定三项，并把问答读作固定的先后关系。反向也从这三个序数复得各项要求。"}
+{"name": "Recheck.AnalectsStudy.forgettingTime", "back": "把受者限为一个，任意行动记录按时点检查和合并各时点检查都等价，当且仅当任一时点所不欲者在其他任一时点也都不欲。", "limit": "合并后，曾经不欲的一件事只要在任意时点施过，就被计为违背。对任意记录的量化使时点间的差异可以显出。"}
+{"name": "Recheck.AnalectsStudy.preservingTrust", "back": "对符合两次回答且有余项便从中选取的去取法，「有信且还有兵或食时不去信」当且仅当凡有信时都按有兵先去兵、余下有食去食、只剩信才去信的次序选。", "limit": "两次回答已约束其中两种余项，保信要求再决定兵与信并存而无食的一种。"}
+{"name": "Recheck.AnalectsStudy.sameRecord", "back": "一份处置记录同时符合一概以德相报与以德报德、以直报怨两种办法，当且仅当每次报德的处置都合乎德，每次报怨的同一处置都兼合德与直。", "limit": "逐次检验准则容许哪种行为。准则在这次处置上相容，仍可各自容许别的做法。"}
+{"name": "Recheck.AnalectsStudy.twoWaysToSpeak", "back": "可以只设一个名、两种说法和一件事。安排名、言、事的关系，使每个名都能经一种说法通到可行之事，却不能保证每名有言且每种说法都可行。", "limit": "同一名的两种说法中只有一种通到那件事，就足以使两个条件分开。"}
+{"name": "Recheck.AnalectsStudy.unaskedPair", "back": "可以有两种去取法，都在三项俱存时去兵、剩食与信时去食，而且有可选项就只取现存项。在只剩兵与信时，前一种去兵，后一种去信。", "limit": "子贡的两次追问没有出现这一组余项。此例保留这两次回答，查明它们对别种余项的约束。"}
+{"name": "Recheck.AnalectsStudy.useSameSpeech", "back": "若每个名都有说法，每个名下的每种说法又都有可行之事，则每个名都能找到一种说法和一件据此可行的事。", "limit": "由名到言、由言到事，两步共用刚才取到的那一说法。"}
+{"name": "Recheck.AnalectsStudy.withoutTrust", "back": "有一种去取法遵守两次回答，有余项便从中选取，有信且有别项时保信，却在只有兵和食时去食。", "limit": "没有信时，保信条件不再限制兵食的去取。"}
+{"name": "Recheck.AristotleStudy.horizon", "back": "设每对对径点的有向高度和为圆心高度的两倍，且有点与圆心等高。圆心高度为零时，一端非负恰好在另一端非正时。圆心低于地平面时，凡一端非负则另一端为负，且有一对两端都为负。每对至少一端非负，当且仅当圆心高度非负。", "limit": "高度取整数。两端的对应及和式已给定，只核地平面截取的结果。"}
+{"name": "Recheck.AristotleStudy.saw", "back": "若能锯开就须有锯齿，有锯齿又须用铁，则不用铁就不能锯开。凡用铁的都能锯开，当且仅当凡用铁的都有锯齿且凡有锯齿的都能锯开。只要有用铁而无锯齿的，便不能说用铁的都能锯开。", "limit": "把选定的制作要求逐项作为必要条件。铁和齿的关系只就这个模型而言。"}
+{"name": "Recheck.AristotleStudy.wallAndBreath", "back": "若凡呼吸者都是动物，墙都不是动物，且有呼吸者也有不呼吸的动物，则墙都不呼吸，动物并不全都呼吸，也没有一个仅取“是动物”这一命题为输入的判据能对每一项判准它是否呼吸。", "limit": "墙的结论单从前两项得到。另加两项存在条件才能用动物内部的差别检验判据。"}
+{"name": "Recheck.Assess.Beliefs.differentHours", "back": "「正在吃」和「一小时前没人吃」能在同一世界、时刻和主体处同真。但若前句用于 14 时的 Andy，后句用于 15 时的 David，没有世界能使两次判断都准确。", "limit": "后句的回溯时刻正好落在前一次使用时刻。「没人」也包括 Andy。"}
+{"name": "Recheck.Assess.Beliefs.dogFood", "back": "若琼不喜欢而狗喜欢这食物，就能安排一种每位相信的内容在其自身处都真的信念关系，使琼相信「对狗可口」，却不相信随评估者取口味的「可口」。", "limit": "见证把在自己处为真的内容全部收进信念表。结论只需有这样一种关系。"}
+{"name": "Recheck.Assess.Beliefs.impossibleTest", "back": "若 q 在每个世界都不真，则任一 p 都不能和 q 同真，q 也不能和自身同真。因此「不能同真」并不对所有内容都满足反自反性。", "limit": "q 就给出了后一性质的反例。此处只检查同真可能性。"}
+{"name": "Recheck.Assess.Beliefs.oldConflict", "back": "p 和 q 是不同原子。旧表收了关于 p 的一切肯否项。无论再添哪一项都不能让全表有共同赋值，但每一旧项单独与肯定 q 放在一起都有共同赋值。", "limit": "局部检验时可随旧项另取赋值。全表早已同时收有肯定 p 和否定 p。"}
+{"name": "Recheck.Assess.Beliefs.oppositeCenters", "back": "Andy 与 David 不同。任一时刻，「正在吃」与「没有在吃」不可能在同一世界、时刻和人身上同真，却可分别给二人作准确判断。有一个场景让 Andy 在吃而 David 没在吃。", "limit": "两次判断仍可同世界、同时刻。相异的主体足以容纳这两种情况。"}
+{"name": "Recheck.Assess.Branches.emptyLater", "back": "原范围含唯一的点，后来范围为空，p 处处假。后来范围严格缩小，p 在其中全真，原范围容许 p 不真。选出范围中 p 全真，原范围中非全真。但原范围没有正反分支，选出范围也不容许 p。", "limit": "空范围上的全称式成立。要从后来全真推出曾有正例，仍须后来至少有一条延续。"}
+{"name": "Recheck.Assess.Branches.laterSettlement", "back": "后来范围含于原范围、非空且其中 p 一概为真，原范围还容许 p 不真。于是原范围中正反两种延续俱有，后来范围严格缩小。依选域规则得出的范围内 p 处处真，原范围中却非处处真。选出的范围仍容许 p，已不容许 p 不真。", "limit": "后来范围中的一条延续同时给出原范围的正例与新范围的可能性。严格缩小时选域规则取后来范围。"}
+{"name": "Recheck.Assess.Cupcake.bothWhole", "back": "有一种分配能让 i 和 j 都吃到整只蛋糕，当且仅当 i 和 j 是同一位。", "limit": "糖霜与糕底各至多给一位。两项愿望可以指向同一次食用。"}
+{"name": "Recheck.Assess.Cupcake.namingChangesTest", "back": "把 i 和 j 的姓名分别写入愿望 p、q 后，两项内容在某个共同中心可同时满足，当且仅当某种分配能分别满足 i 的 p 与 j 的 q。", "limit": "姓名固定了食用者。改变中心不再改变每项愿望指向谁。"}
+{"name": "Recheck.Assess.Cupcake.separateParts", "back": "能同时让 i 只吃糖霜、j 只吃糕底，当且仅当 i 和 j 不同。", "limit": "「只」对另一部分有排除条件。若 i 也吃糕底，他的愿望就未满足。"}
+{"name": "Recheck.Assess.Cupcake.twoPairs", "back": "Alvin 与 Melvin 不同，Meg 与 Peg 不同。两项想吃整只的愿望在同一主体处可同满，分给 Alvin 和 Melvin 却不能同满。只吃糖霜与只吃糕底在同一主体处不能同满，分别给 Meg 和 Peg 却能同满。", "limit": "这里分两组核对姓名，只用到每组内部的相异。"}
+{"name": "Recheck.Assess.Here.useAndIndex", "back": "任给发言语境，固定发言世界，随求值时刻怎样移动，「我现在在这里」都真。加上实际性算子后，求值世界和时刻都可以任取。原句在所有世界、时刻都真，当且仅当说话人在发言时刻于每一世界都在发言地点。", "limit": "语境自带一次在场事实。「现在」取发言时刻，「实际上」再把世界也取回发言世界。"}
+{"name": "Recheck.Assess.Here.worldShift", "back": "例中只在世界 true 的 0 时在场。在此世界任一求值时刻，「我现在在这里」都真，尽管 1 时已不在场。在世界 false 的 0 时，原句假，加「实际上」的句子真。", "limit": "换求值点时仍用最初的发言语境。对时刻的恒真不能推出持续在场。"}
+{"name": "Recheck.Assess.Norms.allTriggers", "back": "让断言始终在效。任一对使用处与评估处上，原内容与其自评投影触发撤回的条件都相互等价，当且仅当固定使用后内容不随评估处改值。", "limit": "触发条件是在效且在该处不真。实际义务另可有其他根据。"}
+{"name": "Recheck.Assess.Norms.lottery", "back": "持有的票仍可能中奖，实际开奖结果却与票号不同。对「我的票没中」，按自评为真给许可的安排满足真值规则，并许可在实际结果处断言。任何满足真值规则的安排都不会在全部尚开放的结果处许可断言。", "limit": "中奖这一尚未排除的情形限制了依据现有证据可相信的许可范围。"}
+{"name": "Recheck.Assess.Norms.projectionPreserves", "back": "若每项内容固定使用后不随评估改值，把它的值一律取成该次使用的自评值，则对任意使用、在效状况及许可与义务安排，各项是否满足真值规则、全体是否满足拒斥规则、是否满足撤回规则分别保持。", "limit": "比较各条规则在投影前后是否成立。许可、在效和义务记录在比较时原样保留。"}
+{"name": "Recheck.Assess.Norms.rejectionIsInsufficient", "back": "设先前喜欢、后来不喜欢。用评估处口味定真值，按喜欢许可断言，先前作出且仍在效。凡不真便许可拒斥、处处无撤回义务的安排满足真值规则和拒斥规则，后来允许拒斥，却不满足撤回规则。任何满足撤回规则的义务安排都须在后来要求撤回。", "limit": "单次断言的例子固定内容与使用处，后一次评估正好触发在效断言的撤回条件。"}
+{"name": "Recheck.Assess.Norms.specificAct", "back": "两次不同断言 i、j 内容相同，i 曾经作出，j 在效且保有应答责任和可供依赖性。撤回 i 后，i 仍在历史中，其两项效力都消失，二者内容仍同，j 仍在效并保有两项效力。此后任一评估处都不再触发 i 的撤回条件。", "limit": "撤回操作按断言编号修改记录，因而可以保留同一内容的另一次断言。"}
+{"name": "Recheck.Assess.Occurrences.acrossContexts", "back": "任给从使用处和评估处选世界的函数，所有逐世界等值的内涵在任意两次使用各自的自评点也等值，当且仅当所有自评点选到同一世界。", "limit": "量化及于所有世界谓词，因而可以取只在某一指定世界为真的谓词来辨认所选世界。"}
+{"name": "Recheck.Assess.Occurrences.fixedUse", "back": "任给选世界的方法，所有内涵都在固定使用后不随评估处改值，当且仅当每次使用 u 配任意评估处 a 所选的世界都等于 u 自评时的世界。", "limit": "允许不同的使用选到不同世界。"}
+{"name": "Recheck.Assess.Occurrences.twoTests", "back": "取布尔世界，p 只在 true 真。只看使用处来选世界时，p 在 true 自评为真、在 false 自评为假，所有内涵固定使用后均不改值。按两处是否重合选世界时，p 在每个自评点都真，在使用 true、评估 false 处假，故随评估变化。", "limit": "两种选取都用同一个 p，可以分别检查自评点之间和固定一次使用后的差异。"}
+{"name": "Recheck.Assess.Raisins.bothObservers", "back": "任给关于口味分布的命题 p，按每人保留自己喜欢的情形来解释相信，「每人都相信 p」等价于其中两位各自相信 p。", "limit": "模型中观察者恰是两个布尔值。增加第三位时，右边须一并扩充。"}
+{"name": "Recheck.Assess.Raisins.noSharedReport", "back": "a 尚容许 b 不喜欢的情形，b 也尚容许 a 不喜欢的情形。于是「a 喜欢」「b 喜欢」「两人都喜欢」这三项中，没有一项是二人各自都相信的。", "limit": "每一方只须留有一个反例，两种情形可以不同。这里把相信 p 读成 p 在自己未排除的所有情形中成立。"}
+{"name": "Recheck.Assess.Raisins.openBothWays", "back": "两人各自只保留自己喜欢的情形。任取其中不同的 a、b，a 相信自己喜欢，既不相信 b 喜欢也不相信 b 不喜欢。有一种双方都保留的情形使二人都喜欢。", "limit": "最后一项给出相容的情形。要断定二人实际上都喜欢还得指定实际情形。"}
+{"name": "Recheck.Aufbau.asymmetricReading", "back": "无论门槛取超过半数或至少半数，六点例中都有成员为 {0,1,2} 的左质类和成员为 {2} 的交心质类。两者按 Aq 双向相似，按印字从交心能到左类，从左类却连一条到交心的链也没有。", "limit": "两种读法的差别在这个例子中不随半数门槛改变。"}
+{"name": "Recheck.Aufbau.circlesWithinPlaces", "back": "若有限清单列全各质，则每个按「相同或从不同现」构成的圈内部位置一致，当且仅当任意不同位置的两质至少同现过一次。", "limit": "用给定的位置标记检验从观察得到的圈。不同位置的共现是这里的条件，同位异质互斥另行检验。"}
+{"name": "Recheck.Aufbau.enlarge", "back": "给定自反对称关系、一张有限清单和一个内部两两相关的类 a，可以把 a 扩到仍内部两两相关的 b，使清单中凡与 b 每项都有关系的点都已在 b 中。", "limit": "极大性只对清单内的候选点检验。清单可以未列全域。"}
+{"name": "Recheck.Aufbau.intersectionCriterion", "back": "对 a 以外的每一点，都有一个包含 a 而不含该点的圈，当且仅当 a 恰为所有包含它的圈的交。", "limit": "没有圈包含 a 时，全称条件对每一点都成立，交按全域理解。"}
+{"name": "Recheck.Aufbau.localBinding", "back": "把候选类和排除外项的圈须包住的类都取为 a，合并检验就等价于 a 通过 §112 的两项质类检验。", "limit": "两项分别约束交叠比例达标的圈与每个外项。另加的非空和被圈覆盖条件没有写入这两项。"}
+{"name": "Recheck.Aufbau.mixedCircle", "back": "三种质各出现过，同位异质互斥，位置 false 每时都有质出现。仍有一个圈同时含 none 和 some true，二者位置各异。按专属条件构成的位置中，没有一个可把 none 作为专属项。", "limit": "none 与 some false 同位，又与另一位置的 some true 从不同现。仅靠已有观察会把 none 收入交叉的圈。"}
+{"name": "Recheck.Aufbau.mixedExclusion", "back": "设 a 以外的每一点都能用包含 a 的圈逐一排除。要让 z 以外的每一点也能用包含 a 的圈逐一排除，充要条件是 a 包含于 z。", "limit": "圈须包住哪个类、哪一类决定外项，在此可以分开读。"}
+{"name": "Recheck.Aufbau.noLargeCircle", "back": "若给定两项 x、y 不具关系 r，则全域能通过 §112 两项检验，当且仅当没有一个圈与全域的交在全域中所占比例达到规定门槛。", "limit": "这里以全域总数作分母。一个达标的圈若按第一项包住全域，就会同时包含 x 和 y。"}
+{"name": "Recheck.Aufbau.noProperSubcircle", "back": "设同一位置的两种不同性质从不同现。任给一个按「相同或从不同现」构成的圈，若全圈落在位置 s，则属于该圈就等价于位于 s。", "limit": "同位互斥保证每个同位项都可加入，圈的闭合条件使它已在圈内。"}
+{"name": "Recheck.Aufbau.onlyUniversalCase", "back": "只用 §112 两项检验，「凡通过者都内部两两相关」等价于「若全域通过，则原关系在全域上处处成立」。", "limit": "真子类尚有外项可供排除，从一次排除即可得到覆盖它的圈。全域须另查。"}
+{"name": "Recheck.Aufbau.pairInCircle", "back": "若有限清单列全每一项，那么任意两项只要相同或从不同现，就同属某个按「相同或从不同现」构成的圈。", "limit": "以这一对为起点扩张到极大类。覆盖全域的清单保证没有漏试的候选项。"}
+{"name": "Recheck.Aufbau.printedChain", "back": "在已构成的质类之间，有一条从 a 到 b 的印字关系链，当且仅当 a 包含于 b。", "limit": "每步传递包含，反过来一次包含就能给出一步链。"}
+{"name": "Recheck.Aufbau.printedOnQualities", "back": "限定 a、b 都已是库中构成的质类，依印字由 a 到 b 的检验成立，当且仅当 a 的成员全是 b 的成员。", "limit": "b 已有覆盖，且其内部两两相关。a 包含于 b 就能保证交叉检验。"}
+{"name": "Recheck.Aufbau.printedTest", "back": "依印字检验 a、b，等价于四项同时成立。a 通过质类检验，凡与 b 的交在 b 中占比达标的圈都包住 b，a 包含于 b，且从 a、b 各取一项都依次有关系 r。", "limit": "把 b 代入时，排除外项的圈仍须包住 a。第三项正从这里得出。"}
+{"name": "Recheck.Aufbau.restored", "back": "在已构成的质类上，两次检验各用自己的成员类来定外项与覆盖，再要求所有从 a 到 b 的交叉对都有 r，恰好等价于质类相似关系 Aq。", "limit": "由代入范围决定末项中的圈应包住哪一类。这里检验了把该范围限制在各次代入里的读法。"}
+{"name": "Recheck.Brandom.exactPaths", "back": "若在每一合格状态上，一步获准恰好等于改变后仍合格，那么从合格起点出发，任何有限序列逐步查表都获准，当且仅当每个前缀结束时都合格。", "limit": "每步用走到的当前状态查表。起点合格才能开始沿用单步等价。"}
+{"name": "Recheck.Brandom.frozen", "back": "原有笼内条件时推论可用，加入磁场、撤去笼内条件各自单查都获准。加入磁场后再查，撤去笼内条件就不获准。按此顺序都做完，推论不可用。", "limit": "一直沿用起初的表，会漏掉后来撤去保护条件的影响。"}
+{"name": "Recheck.Brandom.listCriterion", "back": "在火柴推论可用的任意背景下，六种改动中的任一种获准，当且仅当作了该项改动后推论仍可用。", "limit": "可加入或撤去关于磁场、法拉第笼、缺氧的前提。判准按书中设例给定。"}
+{"name": "Recheck.Brandom.order", "back": "从初始背景出发，先加笼内再加磁场与次序颠倒得到相同的最终背景。前一路径每一步推论都可用，后一路径中途曾经不可用。", "limit": "终点相同，第一步所能使用的理由随加入的先后而异。"}
+{"name": "Recheck.Brandom.pathCriterion", "back": "从推论可用的背景出发，六种改动所成的任意有限序列逐步查表都获准，当且仅当每段改动结束后推论都可用。", "limit": "每次加减前提都随即更新查表所用的背景。"}
+{"name": "Recheck.Brandom.safePaths", "back": "任何合格状态做一次获准的改变后仍合格，当且仅当从任何合格起点出发，凡逐步查表都获准的有限序列，每个前缀结束时都合格。", "limit": "反向取单步序列。这个条件容许表格把一些原可通过的改变留下复查。"}
+{"name": "Recheck.Brandom.sequence", "back": "起初火柴推论可用，加入强磁场后暂停，再加入笼内条件后可用。此后加入缺氧或撤去笼内条件，都会使推论暂停。", "limit": "最后两项分别从已有磁场和笼内条件的同一背景出发。所查的是还能否凭当前理由推出点燃。"}
+{"name": "Recheck.Brandom.throughoutCons", "back": "从状态 s 起先做 e、再做余下各步，整个过程逐段合格，当且仅当 s 合格，且从做完 e 的状态起，余下过程逐段合格。", "limit": "逐段检查包括空前缀和整个序列，因而起点与终点都算在内。"}
+{"name": "Recheck.BrandomStudy.allSupports", "back": "若完整保留任一套支持前提便须承担目标，撤回目标成功，当且仅当每套支持前提中至少有一项没有保留。", "limit": "要逐套检查，但各套漏去的项可以不同。"}
+{"name": "Recheck.BrandomStudy.cityTest", "back": "在三城例里，撤回「费城在匹兹堡以东」成功，当且仅当既不保留直接的向东说法，也不保留逆向的向西说法，同时不把经哈里斯堡相接的两段都留下。", "limit": "前两项各自就足够，后两项合用才足够。第三座城是为检验合用而增设的。"}
+{"name": "Recheck.BrandomStudy.cutAndDeletion", "back": "设 c 达到 R 恰好在 a 达到 R 而未达到 L 时，d 达到 L 恰好在 a 达到 L 或未达到 R 时。则在 a 处可以作切，分别等价于在任意背景可删右侧增添的 c、可删左侧增添的 d。", "limit": "只用 c 在结论处、d 在前提处的这两条约定。取矛盾式和排中式时须先核对取值条件。"}
+{"name": "Recheck.BrandomStudy.cutCriterion", "back": "固定两侧标准，在 a 处可以对任意两组背景作切，当且仅当 a 一旦够格作结论也够格作前提。", "limit": "把第一步作结论的 a 与第二步作前提的 a 切去，合并各自剩下的背景。"}
+{"name": "Recheck.BrandomStudy.deletion", "back": "固定前提标准 L 和结论标准 R。任何通过检验的序列都可删去右面加上的 a，当且仅当 a 不达 R。任何通过检验的序列都可删去左面加上的 a，当且仅当 a 达到 L。", "limit": "检验规定左边全合格时右边须有一项合格。两次删除分别对所有背景量化。"}
+{"name": "Recheck.BrandomStudy.developmentLaw", "back": "产生关系 G 可传递，当且仅当无论取哪类内容、怎样给各知觉配表达范围，「由前项产生且能表达前项所能表达的一切」这层发展关系都可传递。", "limit": "反向让每项知觉都只表出同一内容，便能单独检验来历的传递。"}
+{"name": "Recheck.BrandomStudy.emptyRightLaw", "back": "对任意 A，「A 推出空结论」与「A 不融贯」等价，当且仅当任一不融贯集合的每一个超集都不融贯。", "limit": "空结论要求无论加进哪些前提都不融贯。取空集作添加项可读出其中一向。"}
+{"name": "Recheck.BrandomStudy.finiteWitnessAlone", "back": "在自然数上把有界且含零的集判作不融贯。不融贯在有界集之间向上保持，每个不融贯集都含有界的不融贯子集。{0} 不融贯，却推不出空结论。", "limit": "把全体自然数加到 {0} 后，集合不再有界。有限见证的存在没有限制这类扩大。"}
+{"name": "Recheck.BrandomStudy.greatestCriterion", "back": "存在一份成功撤回目标且包含其他每一份成功保留清单的清单，当且仅当每套支持中都有一项，单留这一项就足以让人仍承担目标。", "limit": "要求的是一份能收全其他各份所留条目的清单。可以有多份各自已不能再添项的清单。"}
+{"name": "Recheck.BrandomStudy.lateNotice", "back": "任给自然数 n，可以给依代次先后排列的知觉分派两种内容，使各代都表出第一种，第 1 至 n+1 代都不构成第 0 代的发展，第 n+2 代却构成它的发展。", "limit": "可以让另一项内容在中间各代都未被辨出。「发展」逐次与第 0 代比。"}
+{"name": "Recheck.BrandomStudy.noGreatest", "back": "在三城的三套支持下，没有一份成功撤回的清单能把别的成功清单所保留的条目全收进来。", "limit": "分别保留东行的两段都可撤回，一并留下就会再次承担目标。"}
+{"name": "Recheck.BrandomStudy.noReturn", "back": "可以让每一代 i 都表出编号 i 的内容，却在任意两代之间都没有既较晚又保留前项全部表达范围的发展关系。", "limit": "取每代只表出自己编号的内容即可。先后关系照旧可传递。"}
+{"name": "Recheck.BrandomStudy.sameBackground", "back": "固定两侧标准，在 a 处每次都用同一组前提与结论作背景的切成立，当且仅当容许两步各带背景、切后合并背景的切成立。", "limit": "在这里的赋值检验中，两种切都归结为 R(a) 蕴含 L(a)。"}
+{"name": "Recheck.CarnapStudy.chicagoEstimate", "back": "总人数 n 大于 80 时，把已知的 60 人和按 0.73 估算的余下 n−80 人合并，以 100n 为共同分母，分子 6000+73(n−80) 等于 73n+160，严格介于 73n 和 75n 之间。", "limit": "预测值 0.73 取自芝加哥例。这里复算合并结果，已调查的八十人仍按已知数计。"}
+{"name": "Recheck.CarnapStudy.massAndWeight", "back": "从「掂来甲重于乙」推出「甲质量较大」。有满足这条规则而质量未较大的情形，此时也必非掂来较重，单凭规则却不能一概排除掂来较重。任给两项各自可满足的质量假设，没有一项只读掂量结果的判断能在规则下由前者保证为真、后者保证为假。", "limit": "两个假设各可选自己的质量值，观察格都填假就仍合于这条单向规则。"}
+{"name": "Recheck.CarnapStudy.sameAssignment", "back": "用布尔对作条件与结果，感觉都读第一位。存在不同条件给出同一感觉。翻转首位的 p 和交换两位的 q 都做两次就复原。经 p 配属的结果感觉恰为起始感觉的反值，经 q 则任意两感觉都能接上。", "limit": "同一配属下，可以逐一检查四个条件。q 的第二位进入第一位，起始感觉没有指定它。"}
+{"name": "Recheck.CarnapStudy.sensoryDetermination", "back": "任一起始感觉至多接上一种结果感觉，当且仅当凡按 z 配到同一起始感觉的两个物理条件，经 p 求结果、再经 r 配感觉，所得都相同。", "limit": "要接上两种感觉，须有物理条件同时给出起点和经 p、r 所得的终点。这里容许某些起始感觉没有对应项。"}
+{"name": "Recheck.DaodejingStudy.ObjectsOfKnowing.firstReading", "back": "若每处都容许自身，则在每处知自己不知 p 时，排除「不知 p 又自称知」与直接排除自称知两条通则等价。", "limit": "先从知道自己的不知得到不知 p，才可以在这个前提下略去合取中的一项。"}
+{"name": "Recheck.DaodejingStudy.ObjectsOfKnowing.gap", "back": "若当前情形本身仍在所容许者中，且知道自己不知道 p，那么在当前情形下确实不知道 p。", "limit": "知按所容许的各情形都成立来读。前一层知所及的对象是「不知 p」。"}
+{"name": "Recheck.DaodejingStudy.ObjectsOfKnowing.twoCircumstances", "back": "可取两种情形，各容许自身，两处都知道自己不知 p。一处 p 真，另一处 p 假，在后一处也不知道非 p。", "limit": "两处可以彼此都不排除。承认自己不知 p 仍容许 p 本身有不同真值。"}
+{"name": "Recheck.DaodejingStudy.ObjectsOfKnowing.twoObjects", "back": "可有两种各容许自身的情形，在指定一处知道自己不知 p，q₁ 与 q₂ 在此都真，却知道 q₁ 而不知道 q₂。", "limit": "把第二层所知的对象另写出来，便能查出单凭两句在本处同真能否替换。"}
+{"name": "Recheck.DaodejingStudy.ObjectsOfKnowing.wangNote", "back": "若凡不知道 q 就有病，则任一无病处必知道 q。", "limit": "就王弼注取 q 为「知之不足任」。由不知则病和无病先得到不能不知，再按经典逻辑得知。"}
+{"name": "Recheck.DaodejingStudy.attention", "back": "从起初到第 n 时刻都尽到照料，等价于在这期间凡安时都持守，凡微时都消散。", "limit": "把时间逐处代入第六十四章注的两项要求。每项只在自己的时机来时适用。"}
+{"name": "Recheck.DaodejingStudy.bothDirections", "back": "任给大国 b、小国 s，约定大国下小国则小国附之，小国下大国则大国纳之。所有遵守这两条的依附和接纳关系都能使双方各得其所，当且仅当大国下小国、小国也下大国。", "limit": "「下」记录向对方所行的事。必要一向要求结论对所有合这两条的关系都成立。"}
+{"name": "Recheck.DaodejingStudy.differentApplications", "back": "「始」与「母」两处施用若所出相同而所称不同，就没有一个只凭所出便能在两处都给对称谓的办法。", "limit": "循第一章注「所施不可同」展开。单用同一个输入，不能同时读出两个不同称谓。"}
+{"name": "Recheck.DaodejingStudy.differentHosts", "back": "取两国供依附、两国求依附，可以使每个小国都各有可附的大国，却没有一个大国可为所有小国共同所附。", "limit": "各取其所附者时，所取可以随小国而变。"}
+{"name": "Recheck.DaodejingStudy.eachDevice", "back": "可以有两种防法都已为人得知，每一种都能找到相应的避法，却没有一种避法能通用于全部已知防法。", "limit": "一术一避足以构成这个例子，逐项的应对可以不同。"}
+{"name": "Recheck.DaodejingStudy.employEach", "back": "能给每人各派一件他能做的事，当且仅当每人都至少有一件自己能做的事。", "limit": "从各有其能到一份分派要逐人作选择。各人可以从事同一种事。"}
+{"name": "Recheck.DaodejingStudy.keepTally", "back": "若每件大怨都至少有一处生怨的缘由未能防住，而谨守左契的事又能把所有这样的缘由逐一防住，则凡能这样谨守的事都不至于成为大怨。", "limit": "按王注「防怨之所由生」展开。先假设大怨已成，找出一处疏漏，就与逐一防住相抵。"}
+{"name": "Recheck.DaodejingStudy.manyNeighbors", "back": "若对任一大小国的配对，都有大国处下则小国附之、小国处下则大国纳之，那么给定一大国，凡它对每个小国都处下、每个小国也各向它处下时，所有小国便都附它，它也一一接纳。", "limit": "把第六十一章的两条条件逐对代入，同一大国在各次代入中保持不变。"}
+{"name": "Recheck.DaodejingStudy.nameAtWork", "back": "任给两处的所出与所称，总可以按所出连同施用之处，逐处给出相应称谓。", "limit": "仅凭施用之别查表就已经够用。此处没有规定所出也必须影响结果。"}
+{"name": "Recheck.DaodejingStudy.nearTheEnd", "back": "任给 n，都能取一段情形，起初安，到 n 为止始终尽到照料，却在 n+1 时事已微而未散，因而照料没有贯穿到 n+1。", "limit": "前段可以任意长。多算最后一个时点，就须把它当时应有的处置也算进来。"}
+{"name": "Recheck.DaodejingStudy.noLowerRank", "back": "任给大国和小国各自的数值位次，不能同时有大国位次严格低于小国、小国位次严格低于大国。", "limit": "用以检验把两次「下」都按同一固定等第理解的后果。"}
+{"name": "Recheck.DaodejingStudy.oneByOne", "back": "若每种已知防法各有避法，那么给出任一张只列已知防法的有限清单，就有一张避法单能逐项依次应对。", "limit": "清单可以有重复。每项都有相应避法即可，未给出事先预知下一术的能力。"}
+{"name": "Recheck.DaodejingStudy.otherOpening", "back": "可以取两个位置、一项用途，有地方空着，这项用途也确有须空着的地方，却仍未把它所需的地方全留空。", "limit": "把空处和所需之处取在不同位置即可。毂的轴孔、器的中空各有所在。"}
+{"name": "Recheck.DaodejingStudy.ownAbility", "back": "可设两人两事，按各人所能可以人人有事可做，却找不到任何一件事能在只派这一件的条件下仍让人人称任。", "limit": "令两人各能做不同的一项，便能逐一检验两种单项限制。"}
+{"name": "Recheck.DaodejingStudy.precedenceAlone", "back": "可以只取一物，让生、畜、形、成的时刻严格相继，却没有一条循所由从成回到生的路径。", "limit": "设时间有序而未给任何所由关系，便能分别检验这两层材料。"}
+{"name": "Recheck.DaodejingStudy.recordedResults", "back": "可以设大小两国，保留大国下则小国附、小国下则大国纳两条条件，两项结果都已出现，双方却都没有向对方处下。", "limit": "两条条件各给出一条足以成事的途径。已记下的结果还可有别的来源。"}
+{"name": "Recheck.DaodejingStudy.remainingHurt", "back": "设每件已经和解的大怨都有人所受之伤未复，伤未复便留怨。若确有大怨已和且处置得当，就有处置得当、已经和解而仍有人留怨的事，因而并非凡处置得当且已和解便人人无余怨。", "limit": "分清对事情的处置和受伤者的恢复。给出的存在前提使两项判断可以在同一件事上查验。"}
+{"name": "Recheck.DaodejingStudy.restrictingWork", "back": "能在准许的事务内给每人分派力所能及的事，当且仅当每人至少有一件既能做又在准许范围内的事。", "limit": "两项条件须落在同一件事上。"}
+{"name": "Recheck.DaodejingStudy.separateRhythms", "back": "可以取两物，各自都依生、畜、形、成严格相继，第一物却在第二物开始生以前已经成。", "limit": "物各有其先后。这里没有另定一个所有东西同时齐进的时刻表。"}
+{"name": "Recheck.DaodejingStudy.singleWork", "back": "若只许派定某一件事 a，仍能人人各得所能，当且仅当人人都能做 a。", "limit": "可派范围缩到一项时，分派给每人的事都已定下。"}
+{"name": "Recheck.DaodejingStudy.sizeAndResponse", "back": "可以为各案定一份处置，使小怨不报、大怨都按众所同欲作处分，当且仅当没有一事同时归为小怨和大怨，且每件大怨都有至少一种合众所欲的处分。", "limit": "据第六十三章注展开。未列入大小的事情在这两条下可另行处置。"}
+{"name": "Recheck.DaodejingStudy.titleAndForm", "back": "若凡可名者都有形，所论者无形而字之曰道，则它没有这样的名，却有所字。于是有字便有名并非普遍成立。", "limit": "依据第二十五章注文分别记录依形定名和取字。所论者本身就是检验通则的例子。"}
+{"name": "Recheck.DaodejingStudy.traceBack", "back": "同一物由成溯形、由形溯畜、由畜溯生，每一步都有相应的所由关系，便可逐步从成追溯到生。", "limit": "按第五十一章注「推而极之」接起三步。追溯始终以这一物为准。"}
+{"name": "Recheck.DaodejingStudy.twoUses", "back": "任凭各处怎样填空，只要甲用途所需的空处都留着，乙用途所需的也都留着，当且仅当乙所需的每一处也是甲所需的。", "limit": "按第十一章分别指定毂、器、室的一种用途。若只空出甲所需的地方，便可反查乙的要求。"}
+{"name": "Recheck.DaodejingStudy.withoutFame", "back": "可以取两人两事，所任都在其能力以内，每个人都至少受任一事，而没有一人得到声名上的嘉显。", "limit": "把能、任、尚名分记，检验王注所写任其所能与显其名的关系。"}
+{"name": "Recheck.DescartesStudy.cornerTriangle", "back": "任取整数 n，两横距依次取 n 和 0，纵坐标依次取 0、0、n，则两倍有向面积为 n²。", "limit": "取 n 为正边长时，三点正好可放在方形的三个角。"}
+{"name": "Recheck.DescartesStudy.endpoints", "back": "表中每一行，ONP 至多为 2490′，SQR 表值和复算值都至少为 3114′。", "limit": "这里核两列的界，达到这些界的具体行由间距证明另取。"}
+{"name": "Recheck.DescartesStudy.fadedEntry", "back": "任取整数角分 u，u 等于 36°24′ 加 180° 减去两倍 89°26′，当且仅当 u 为 37°32′。同样，89°26′ 减 u 等于 51°54′，当且仅当 u 为 37°32′。", "limit": "9500 行的 ONP 可从两边分别复算，另有印本可核。"}
+{"name": "Recheck.DescartesStudy.gapCriterion", "back": "按 HF 逐行任选外弧表值或复算值。任取非负整数角分 r、g，所有内弧和外弧行对各向间隙内移 r 后仍至少相隔 g，当且仅当 2r＋g 不超过 624。", "limit": "同一外弧行在整次比较中沿用选定的读数。"}
+{"name": "Recheck.DescartesStudy.inscribedTriangle", "back": "设 p、q 是非负的相邻横距，和不超过 n，三个纵坐标 a、b、c 都在 0 与 n 之间，含端点。所有量取整数。则两倍有向面积 p(c−b)＋q(a−b) 介于 −n² 与 n² 之间，含两端。", "limit": "边长和三点在方形中的位置只取计算所需的范围。"}
+{"name": "Recheck.DescartesStudy.printedResiduals", "back": "表中 HF 从 8000 到 9800 相隔 100，内弧重算与 ONP 列逐项相同。外弧 SQR 表值减重算值的非零项依次在 8100、8300、8400、8500 行，差数为 10′、60′、60′、60′。", "limit": "按十九行印数核算，保留差数方向。"}
+{"name": "Recheck.DescartesStudy.sharpGap", "back": "按 HF 逐行任选外弧表值或复算值，两弧各向内移 17′ 后，每一行对至少相隔 590′，但不能说每一行对至少相隔 591′。", "limit": "这里的最小间隔只从十九行中取。"}
+{"name": "Recheck.Enz.Orbit.scale", "back": "任给自然数 q、a、b，若 q 为正，则方程 au＋qv＝bu 有正整数解 u、v，当且仅当 a 小于 b。", "limit": "检验比例能否取正值。轨道的几何解释还要另外读所代入的量。"}
+{"name": "Recheck.Frege.Hankel.law", "back": "对任意整数 x、y，用改变后的加法算得结果再对调 5 和 6，等于先对两个输入分别对调 5 和 6，再作普通加法。", "limit": "通过对调整张表给旧运算换一种记号，结果仍可由旧表算出。"}
+{"name": "Recheck.Frege.Hankel.twice", "back": "任取整数 n，把 5 和 6 对调而其余数不动，连续做两次仍得 n。", "limit": "这一对调的逆就是它自身。"}
+{"name": "Recheck.FregeStudy.Vocabulary.identityForced", "back": "用所有对象作名称、所有一元谓词作概念。若把同一号读作关系 R 时，每一份从真前提出发的片段证明仍保真，则任意 a、b 满足 R 当且仅当 a=b。", "limit": "自同一给出一向。另一向把只收 a 的谓词从 a 换到 b，用到了概念词表的范围。"}
+{"name": "Recheck.FregeStudy.Vocabulary.independent", "back": "若按给定两张词表和一份解释，H 中每一前提的译句都真而 s 的译句假，则原句 s 在这一片段中没有从 H 出发的证明。", "limit": "把可能的证明逐步译过去后，上一项的保真条件可直接用于译句。"}
+{"name": "Recheck.FregeStudy.Vocabulary.sound", "back": "给定名称与概念的解释，若 K 中各前提都真，且 t 有该片段中以 K 为前提的证明，则 t 在该解释下也真。", "limit": "逐步检查取前提、自同一、以同一对象替换和分离规则。"}
+{"name": "Recheck.FregeStudy.Vocabulary.transfer", "back": "用 f 换名称、g 换概念。若 H 中每条前提的译句都在 K 中，那么凡有 H 下证明的 s，其译句都有 K 下的证明。", "limit": "按证明逐步改写，保持同一词的替换一致。这里无需反向词表。"}
+{"name": "Recheck.FregeStudy.anyAxes", "back": "若每条轴上有点、每一点都有关于每条轴的像、每对点共处某条直线，则每两条轴都通过这里的 F.6 检验。", "limit": "先在第一条轴上取不动点，重复它作相邻两点，再按第二条轴取像。共线条件随即满足。"}
+{"name": "Recheck.FregeStudy.beforeEquality", "back": "a、b 不同时，令 P 只收 b，Q 为空。在两者以外逐点核对的印式通过，分别除去 a 和 b 作两个方向的文字检验却不通过。", "limit": "在 b 处仍须检查由 P 到 Q 的方向，这一项恰好失败。"}
+{"name": "Recheck.FregeStudy.commonNormal", "back": "设反射把一点移到不同的像时，反射轴垂直于每条通过这两点的线。若沿 l 将 u 映到 v，沿 m 将 v 映到 w，u、v 和 v、w 各不相同且三点共线，则 l、m 有一条共同的垂线。", "limit": "两次都必须实际移动，才能把已给的垂直条件在同一条线上用两次。u 与 w 可以重合。"}
+{"name": "Recheck.FregeStudy.comparison", "back": "若除 a 外 P 都推出 Q，除 b 外 Q 都推出 P，则在既非 a 又非 b 的对象上 P、Q 同值。若再有 a=b，后一个检验也能推出前一个检验。", "limit": "逐向适用文字中的例外，便能分辨两个例外在印式里怎样合在一起。"}
+{"name": "Recheck.FregeStudy.fixedFirst", "back": "v 在轴 l 上，沿轴 m 把 v 映到 w，且 v、w 同在直线 k 上，则 l、m 通过 F.6 的平行检验。", "limit": "在轴上即经该轴反射仍为自身。允许辅助点重复时，可用 v、v、w 三个位置。"}
+{"name": "Recheck.FregeStudy.nonparallel", "back": "在给定的整点反射例中，2x+y=2 和 3x+y=3 分别在 (−3,8)、(−1,6) 与 x+y=5 相交，两条线却各自与这条目标线通过 F.6 的平行检验。", "limit": "交点与反射见证都按给定坐标验算。F.6 在这次代入中容许辅助点重复。"}
+{"name": "Recheck.FregeStudy.retainedDirections", "back": "对以 a 和 b 为唯一成员的两个概念，若每处同值就有 a=b。反过来 a=b 足以保证在 a 以外处处同值，也足以保证在 b 以外处处同值。", "limit": "只查这类单件概念上的三个方向。没有为其他概念指定外延。"}
+{"name": "Recheck.FregeStudy.singletonClash", "back": "a、b 不同，P 只收 a，Q 只收 b。文字检验与印式检验都通过。声称前一种通过就有 a=b、或后一种通过就有 a=b，这两个条件句都不成立。", "limit": "用外延各为所收唯一对象的两项约定检验卷二后记。相异这一条件在此已给出。"}
+{"name": "Recheck.FregeStudy.twice", "back": "按以两次轴对称定义的全等，三点 O、C、D 与自己按原次序全等。", "limit": "取 O=(0,0)、C=(5,0)、D=(0,5)。先关于横轴反射，再按原轴反射回来。"}
+{"name": "Recheck.FregeStudy.twoRepresentatives", "back": "O 与 A 不同。对给定的 O、A 和三点 O、C、D，(0,2) 与 (0,3) 都满足 F.9 中比的表示条件，且两点不同。", "limit": "每个三角形的三个顶点都不共线。辅助构造中仍准许 F.6 的相邻两点重合。"}
+{"name": "Recheck.GPR.Grounds.excludes", "back": "若没有一条已知理由支持回答 a，则不可能既确实选了理由又使每条所选理由都已知且支持 a。", "limit": "选集非空的条件使无根据的回答不能通过。"}
+{"name": "Recheck.GPR.Grounds.incompatible", "back": "任给不同的回答 a、b，能让理由全都已知，每条至多支持一个回答，并给出左右两份选择。左边实际有所选且所选都支持 a，对 b 不满足此条件。右边对 b 满足同一要求，对 a 却不满足。", "limit": "变动的是选用的理由。每条至多支持一项，还容许有理由不支持任何一项。"}
+{"name": "Recheck.GPR.Grounds.selection", "back": "某个回答有已知的理由支持，当且仅当存在一条理由，使仅选它时所选集非空，且所选的每条都已知并支持这个回答。", "limit": "每个回答可由各自的理由支持，没要求所有场合选同一条。"}
+{"name": "Recheck.HegelStudy.pictureTable", "back": "两篇文字都按图上位置 i 编排，各另有提示 a(i)、b(i)。能用同一张按位置和提示读词的表把两篇都读回，当且仅当同一位置上凡提示相同，两篇的词也相同。", "limit": "只核对位置与提示相同处会不会冲突。没有出现过的组合可以另定读法。"}
+{"name": "Recheck.HegelStudy.recitation", "back": "设从第 n 号起恰好都是停止记号。仅凭刚念出的词就能决定下一词或停止，当且仅当 n 以前的同一词从未出现在两个不同位置。", "limit": "一旦同词有相同的接续，两次出现之后到停止的步数也应相同。这里用到了有限词列的终点。"}
+{"name": "Recheck.HegelStudy.repeatedPair", "back": "依次念甲、乙、甲、乙即停。第 0 号与第 2 号相同，第 1 号与第 3 号相同。不存在仅凭当前词决定下一词或停止的规则。", "limit": "第一次念乙后须念甲，第二次念乙后须停止。"}
+{"name": "Recheck.HegelStudy.subtangent", "back": "设 p、y 为正、px=y²，横轴截点为 (−a,0)。y 与 pa/y 都满足交点纵坐标条件。任意分母为正的 u/v 满足此条件便有 u=yv，当且仅当 a=x。等式 p(x+a)=2y² 也恰好在 a=x 成立。", "limit": "p、x、y、a、u、v 取自然数。以第二交点重合作切触判据，此时次切线长 x+a=2x。"}
+{"name": "Recheck.HegelStudy.unequalSides", "back": "对自然数 s、t，若 s 小于 t，则两倍的 st 严格小于 s²+t²。", "limit": "在次切线计算中把 u 与 yv 较小的一项放在 s 的位置，就能排除二者不等。"}
+{"name": "Recheck.HegelStudy.withCues", "back": "词列恰从第 n 号起停止。任给逐处提示，靠当前的词与提示决定下一对或停止，当且仅当 n 之前凡词和提示都相同的位置必相同。直接用位置作提示总能接续。", "limit": "要求同一词的各次出现能被提示分开。不同词可以有相同提示。"}
+{"name": "Recheck.HegelStudy.withoutStop", "back": "存在仅由当前词决定接续的布尔词列，每处都有词，每隔两步复现原词，相邻两词总不同。", "limit": "让两词交替下去。这个例子没有停止位置。"}
+{"name": "Recheck.HumeStudy.anotherImage", "back": "可令第 1 项直接摹写第 0 项，第 2 项直接摹写第 1 项。第 2 项的来源可追溯到第 0 项，却没有直接摹写第 0 项。", "limit": "0、1、2 依次表示印象、初次观念、对先前观念的观念。"}
+{"name": "Recheck.HumeStudy.bedside", "back": "任取床边观察所得的一种征象。远处保留生死和征象的一切组合，近处只保留与所见征象相符的组合。任意只涉及生死的条件，在远处尚可能成立，当且仅当在近处也可能成立。征象本身从未定变为已定。", "limit": "把存活与否和可见的细节各取两值，未给四种组合配上权重。"}
+{"name": "Recheck.HumeStudy.condition", "back": "任取四个自然数 a、b、c、d，给定征象不改变生还比重的交叉乘积等式成立，当且仅当 ad＝bc。", "limit": "按比重理解时还要总重和符合这一征象的总重都为正。"}
+{"name": "Recheck.HumeStudy.correspondingOrigin", "back": "若每次摹写都保留所表性质，且每次的来源都比所得者出现得早，那么经一次或多次有限摹写相连的任意两项，起项与末项所表性质相同，起项也严格在先。", "limit": "从相应的性质和时间两方面检验，不要求起项本身已经判明为印象。"}
+{"name": "Recheck.HumeStudy.linkedShades", "back": "任取一列观念和序号 n。若从第 0 项到第 n 项每对相邻者相同，则第 0 项与第 n 项相同。", "limit": "这里比较同一性，相邻者很难分辨是另一个条件。"}
+{"name": "Recheck.HumeStudy.locatedGap", "back": "从任一自然数起，都能排出一张所见表和两张想象能力表。所见表中连续三格两端可见、中间缺失。两张能力表在中间这一格以外都与所见表一致。在这一格，甲表能想出，乙表不能。", "limit": "两张表只改变一个位置。哪张表合乎观看者实际的能力，仍要读休谟对例子的说明。"}
+{"name": "Recheck.HumeStudy.loss", "back": "设甲乙为不同的儿子，想到其中任何一位遇害都使父亲悲痛。从只知死者为二人之一到知其为甲，姓名由未定到确定。悲痛与否两次都有定论，每种可能的悲痛答复在一条消息下能出现，当且仅当它在另一条下也能出现。", "limit": "两条消息分别留下两种和一种情形。这个答复只记是否悲痛。"}
+{"name": "Recheck.HumeStudy.noCorrespondingImpression", "back": "设每次摹写均保留所表性质，来源都严格在先。若在某一项出现之前的任何印象都与它所表性质不同，就没有一个印象能经一次或多次有限摹写产生这一项。", "limit": "这一步把缺失的印象放回第二层观念的说明，沿途相应的性质始终固定。"}
+{"name": "Recheck.HumeStudy.oneDifference", "back": "任取一列观念，若第 0 项与第 n 项不同，便有 j 小于 n，使第 j 项与其后一项不同。", "limit": "所给论证用经典逻辑保证有这样一对，没有指定位置。"}
+{"name": "Recheck.HumeStudy.possibleImage", "back": "有一种未见过的色调能在某次可行活动中被想出。指定的一次实际活动中所想出的色调却全都见过。因此“凡能想出的都见过”不成立。", "limit": "色调和活动各用两个值。活动的编号本身没有时间含义。"}
+{"name": "Recheck.HumeStudy.samePossibilities", "back": "两组权重 (2,2,2,2) 和 (1,3,3,1) 的前两项之和相同，四项之和也相同。给定征象后，第一组满足比重不变的等式，第二组不满足。", "limit": "前两项是生还，第一和第三项是见此征象。两组中每一项都有正权重。"}
+{"name": "Recheck.HumeStudy.singleGap", "back": "任取连续三格，若两端都看见，中间没有看见，则有个严格居中的未见位置，三格中任一未见位置都等于它。", "limit": "深浅已用连续的整数编号。辨认空位时尚未写入对那种蓝的想象。"}
+{"name": "Recheck.HumeStudy.twoAtStart", "back": "存在一列只有两种取值的观念，第 0 项和第 2 项不同，第 0 项和第 1 项相同，因而前三项中相邻者并非每对都不同。", "limit": "让前两格相同，以检验从首尾有别能得到多强的结论。"}
+{"name": "Recheck.HusserlStudy.Comparison.sameTerms", "back": "任取两句大小比较，依较大者在先排出的对象对相同，当且仅当第二句与第一句相同，或由第一句交换两项并倒转比较词而得。", "limit": "这里的较大者指话中被说成较大的那一项。"}
+{"name": "Recheck.HusserlStudy.directionOfComparison", "back": "在对象相等可判定的域中，若第一句比较的是两个不同对象，则它与交换两项并倒转比较词所得的句子有别。第二句同第一句在每一种自然数大小赋值下都同真同假，恰在它就是第一句或上述倒换句时。", "limit": "只容许“大于”“小于”两种式样，保持主词在句首。"}
+{"name": "Recheck.HusserlStudy.selfComparisons", "back": "可在两个对象上写出两句比较，使它们在所有自然数大小赋值下都同真同假，第二句却既非第一句也非第一句调换两项并倒转比较词所得。", "limit": "各用一个不同对象同自身作严格比较，两句都恒假。"}
+{"name": "Recheck.Inquiry.Assurance.atAllOdds", "back": "在给定的权重结构中，位置 x 在每个大于 1 的赔率门槛下都通过关于 p 的每一层信心检验，当且仅当从 x 可达的每处都满足 p。", "limit": "各层、各门槛使用同一份权重。"}
+{"name": "Recheck.Inquiry.Assurance.commonAtThreeScenes", "back": "任定正整数 d 和三个场景中的一处，在每个大于 1 的门槛下每一层信心都成立，当且仅当沿不可分辨关系可达的每个场景都满足 shared。", "limit": "这是将固定权重下的判准用于三场景模型。"}
+{"name": "Recheck.Inquiry.Assurance.depthFromOdds", "back": "给定符合要求的权重、命题 p、层数 n 和位置 x，若无论下限多高，都有不低于它的门槛使 x 通过第 n 层信心检验，则 p 在 x 满足按可达关系定义的第 n 层条件。", "limit": "每个观察者在每处的权重有上界，反例权重为零恰在没有可达反例时成立。"}
+{"name": "Recheck.Inquiry.Assurance.fixedWeights", "back": "对每个给定的正整数权数 d，都有一个大于 1 的赔率门槛 k 使街上第二层信心失败，因而不能说任一大于 1 的门槛下每一层都成立。", "limit": "门槛的选择可以随固定的 d 而变。"}
+{"name": "Recheck.Inquiry.Assurance.sameLayers", "back": "对任意门槛 k、正整数 d 及层数 n，给三场景配上街景权重后，关于 shared 的一般分层检验与原先的 layer k d n 是同一个谓词。", "limit": "按步骤展开，在每个场景上核对两个定义。"}
+{"name": "Recheck.Inquiry.Questions.advantageous", "back": "若事件有实例，则在只保留该事件成立的各列时，押它发生的选择弱支配押它不发生的选择。", "limit": "按事先给出的二值赌注计算，非空保证至少一列严格胜出。"}
+{"name": "Recheck.Inquiry.Questions.anisaIntersection", "back": "把蓝真列作为给定题的表，以红真列为当前题的表，询问报蓝真是否逐列最优。蓝真满足 Given，却不满足 RCQ。把当前表限于蓝真列后，报蓝真逐列最优。", "limit": "加进日期正确时保留红句为真的原有限定。"}
+{"name": "Recheck.Inquiry.Questions.coinCases", "back": "在给定的掷币表上，B 蕴涵 C 这件事满足 Given 却不满足 RCQ，C 本身也满足 Given 却不满足 RCQ。", "limit": "B 指至少一次正面，C 指首掷以后至少一次正面。"}
+{"name": "Recheck.Inquiry.Questions.coinTest", "back": "在掷币双题中，若 p 在首掷正面且以后也有正面时成立，则 p 满足 Given。它满足 RCQ 当且仅当它在首掷正面、以后没有正面时也成立。", "limit": "第二种情形是押注有严格差别的那一列。"}
+{"name": "Recheck.Inquiry.Questions.fullWeight", "back": "令 p 只取真列，给定题取 p，当前题在全表上比较 modalPrize 中真、假两个选项。两者的零权计分相同，而 p 满足 Given 却不满足 RCQ。", "limit": "一个权重为零的情形仍可以是弱支配所需的严格比较列。"}
+{"name": "Recheck.Inquiry.Questions.fullWeightCoin", "back": "若总重为正，B 和 C 的失败权重相等，B 的失败权重加倍又等于 C 的失败权重，例外权重不超过 C 的失败权重，则总重为正，B 蕴涵 C 和 C 本身都占满总重，两者各自都满足 Given 而不满足 RCQ。", "limit": "B 真 C 假的权重作例外权重。分量为零的列仍保留在表中。"}
+{"name": "Recheck.Inquiry.Questions.keepsTable", "back": "若表 d 中每一列都满足 p，把这张表再限于满足 p 的列后，仍得到原表。", "limit": "把假定 p 写成对当前题的表取交集。"}
+{"name": "Recheck.Inquiry.Questions.singleQuestion", "back": "只有一道可能的题且按列取交集重算答复时，任意 p 只要满足 Given 就满足 RCQ。", "limit": "Given 要求某道采用支配关系且非空的表已给定 p。RCQ 只查关心的题。"}
+{"name": "Recheck.Inquiry.Questions.strictColumn", "back": "若甲在当前表上弱支配乙，则把表限于满足 p 的列后甲仍弱支配乙，当且仅当原表中有一列满足 p 且甲的收益严格高于乙。", "limit": "原表已逐列不差，删列后只须另查严格胜出的一列是否留下。"}
+{"name": "Recheck.Inquiry.Questions.survives", "back": "若事件有实例且都使 p 成立，甲又在当前表上弱支配乙，则把两者的弱支配比较作为当前答复时，p 满足 Given。p 满足 RCQ 恰在原表有一列满足 p 且甲严格胜乙时。", "limit": "第一道题给出 Given，当前这道题的答复能否保持取决于保留的列。"}
+{"name": "Recheck.Inquiry.Questions.twoQuestions", "back": "若事件有实例且成立时总有 p，则在这套双题安排里，第一题的原答复成立，p 满足 Given。p 满足 RCQ 恰在当前题原表的答复与将它限于 p 后的答复等价时。", "limit": "用第一张表提供 Given 的见证，当前关心的题另有自己的表。"}
+{"name": "Recheck.Inquiry.Questions.whenTied", "back": "若当前表既有 p 列又有非 q 列，表中 p 蕴涵 q，所有 q 列上甲乙同奖，其余列上甲严格胜乙，那么以 p 限定原表作给定题，以原表比较弱支配作当前题，p 满足 Given 却不满足 RCQ。", "limit": "p 无须取遍所有 q 列。只要留下的是同奖的列，严格占优的见证便失去。"}
+{"name": "Recheck.Inquiry.Scope.localUse", "back": "只看在当地说当地话，两条规则的判定完全相同。身在 Podunk 讲到 Quintopino 的西班牙语，按目的地给出的规则成立，要求当下就在那个地方的规则不成立。", "limit": "说话处所与所谈地点分列，判断沿用两处各有一种当地语言的例子。"}
+{"name": "Recheck.Inquiry.Speech.after", "back": "得知后还有发言，恰在得知的时刻严格早于末句时。", "limit": "只把严格在得知以后说出的话记作继续。"}
+{"name": "Recheck.Inquiry.Speech.lastWord", "back": "若得知消息与末句同一时刻，发言和已知消息有重叠，得知后却没有继续发言。", "limit": "两个条件在共同端点处分开。"}
+{"name": "Recheck.Inquiry.Speech.overlap", "back": "发言同已知消息的时间有重叠，恰在得知时刻不晚于末句时刻时。", "limit": "从零开始一直发言，得知后消息一直有效。"}
+{"name": "Recheck.Inquiry.Speech.reversed", "back": "规定投入记录 p 和第一种识别记录都只在时刻 1 成立，第二种只在时刻 0 成立。投入和第二种识别各自出现过，二者不重叠，投入和第一种却有重叠。每次第二种识别都早于每次第一种。", "limit": "名称 later 在此没有带来时间先后的规定。"}
+{"name": "Recheck.Inquiry.Speech.sameSpeech", "back": "任给通过时刻，把发言结束定在两步以后。若当即得知，后来还有发言。另可取两个不早于通过的得知时刻 a、b，使在 a 得知后仍继续，在 b 得知后不继续且发言与已知消息也无重叠。", "limit": "固定事件和末句的时刻，只改变听到消息的时刻。"}
+{"name": "Recheck.Inquiry.Translation.back", "back": "若两套图式都能读回自己的行动，且甲的每种表现乙也能作出，那么只要往返两译各按接收者的读法进行，甲方任一行动经乙再回到甲都还原。", "limit": "只要求甲方的表现范围包含于乙方的表现范围。"}
+{"name": "Recheck.Inquiry.Translation.both", "back": "若双方都能读回自己的行动，各自能作出的表现范围相同，则任取依对方解读而得的两向翻译，双方任一行动往返后都能还原。", "limit": "表现范围相同使前一方向的条件也能反过来使用。"}
+{"name": "Recheck.Inquiry.Translation.movesButLoses", "back": "两组代码各自协调，双向跨组解读都按三种标记循环移一位。没有标记在一步后不变，也并非每个标记走两步都还原。", "limit": "本组表现带有组别标签，内部按原样解读。"}
+{"name": "Recheck.KantStudy.disjointErrors", "back": "在无钟声的试验表里，若二人从未同时误听，则按频数乘积检验二人的误听相互独立，当且仅当至少一人一次也没误听。", "limit": "独立用交叉相乘的计数式表示，不须先作除法。"}
+{"name": "Recheck.KantStudy.noExtraOrder", "back": "若已乐意践履时无须另命，只因敬重而践履时另命的驱动办法又同所求心意相抵，则在这两种践履中找不到既须另命又无此抵触的情形。", "limit": "量词只在两种条件至少满足其一的情形上排除这样的另命。"}
+{"name": "Recheck.KantStudy.penaltyByAspect", "back": "设每一应受的苦都由同一人承担，并且从他乐意承担的这一方面看，这项苦不应算作刑罚。只凭当事人和苦就能对每一方面都判准是否应罚，当且仅当没有哪一方面有哪项苦应算作刑罚。", "limit": "同一人承担同一项苦时，从哪一方面归算仍会影响判定。这里给出了略去这一项的确切条件。"}
+{"name": "Recheck.KantStudy.sameBearer", "back": "任给非空的旧债表，可以给同一人标出旧人与新人两个方面。以旧人看应受的苦、以新人看承担的苦都恰好照表列出。每项应受的苦都有本人承担，且就其承担的方面看不应受罚。若还要求两方面标记相同，承担条件就不成立。", "limit": "以表中一项旧债即可检验最后一层。布尔标记随方面改变，当事人标记始终不变。"}
+{"name": "Recheck.KantStudy.sameErrorRates", "back": "可以有两张各十六次的无钟声试验表，两张上每人都各误听四次。第一张二人误听独立且确有同误，第二张不独立且一次也没有同误。", "limit": "固定每人的误听次数，变动共同误听的次数即可分开两种情形。"}
+{"name": "Recheck.KantStudy.sameTotalAndOrder", "back": "存在两张各有三份正整数的应得与获赠表，总量相同、首份相同，任两份的严格大小关系也相同，却没有一个分母为正、分子非负的统一有理数能将每项应得份额换成对应的获赠份额。", "limit": "检验的是逐项成比例的条件。保持排序和总量仍留有改动其余两份的余地。"}
+{"name": "Recheck.KantStudy.stillOpen", "back": "可以在自然数上安排可发生、能听命做到、直接受命三种谓词。直接受命都能听命做到，0 可以发生却不能听命做到，2 和 1 都直接受命，且 0 与 1、1 与 2 各不相同。", "limit": "依次以 0 指倾向之爱，1 指乐意践履的心意，2 指为此努力。只保留对倾向之爱的条件，就容许这份赋值。"}
+{"name": "Recheck.KantStudy.threeObjects", "back": "设凡直接受命之事都能听命做到，倾向之爱可以发生却不能听命做到，乐意践履的心意不直接受命，为此努力则直接受命。那么有可以发生而不直接受命的事，努力能听命做到，且努力既不同于倾向之爱也不同于那种心意。", "limit": "AA V 83 三处用语各有位置。要分开努力与心意，用到了心意不直接受命这一明列的前提。"}
+{"name": "Recheck.KpV.oneSubject", "back": "可用真、假标出主体和场合。具有这项好恶的只能是真主体，且他在两场合都有。v 对他在真场合有效、假场合无效，因而未覆盖所有有此好恶的场合。w 覆盖所有有此好恶的场合，却未对所有主体和场合有效。", "limit": "只固定同一个有此偏好的主体，改变他的处境就能检出 v 的不足。"}
+{"name": "Recheck.KrV.distinctDegrees", "back": "设强弱关系传递且非对称，每个在零以上的度之下还有零以上的度。任给正度 d 和自然数 n，就有以 d 为第 0 项的序列，到第 n 项为止全为正。其中任一较晚项都严格弱于较早项，且两者不同。", "limit": "每给 n 构造一段，约束只到第 n 项。"}
+{"name": "Recheck.KrV.emptyPrefix", "back": "设任两时刻相等或有先后，且先后关系传递。给定世界的开端 b，b 的条件同任一更早时刻相同，恰在每个此前没有世界的时刻 t 都同任一早于 t 的时刻条件相同时成立。", "limit": "这里的“此前”均按给定先后关系判断，比较端点时包括开端本身。"}
+{"name": "Recheck.KrV.oneEarlierMatch", "back": "若在每个假定的世界开端都能找到一个条件相同的更早时刻，而每个开端又都有依据该条件足以保证世界在场的根据，则世界没有开端。", "limit": "只需在假定开端之前找到一个相同条件。开端的定义已排除更早时刻有世界。"}
+{"name": "Recheck.KrV.repeatedMark", "back": "可在两个记号上取关系 r，使假在真之下。凡在假之上的 d，都有 c 使假在 c 之下且 c 在 d 之下。从真出发任意有限步的下降都能做出，假和真之间却找不出异于真的中间记号。", "limit": "没有要求关系非对称，故同一个正记号可以重复充作中间项。"}
+{"name": "Recheck.LeibnizStudy.antecedentDifference", "back": "若初始的许可配对在变化后痛与针刺逐项相应，两组许可配对起初察觉到的内容相同，后来一组有针刺而另一组没有，则两组的初始心灵状态不同，后继心灵状态也不同。只据起初察觉到的内容，不能判准一切心灵状态后来是否痛。", "limit": "原先没有分明察觉的差别仍可在后来产生影响。"}
+{"name": "Recheck.LeibnizStudy.bestWithRestFixed", "back": "若安排 (a,b) 获准且没有更优的许可整体，固定 b 后每一获准的局部改进又都会改善整体，那么 (a,b) 获准且在 b 不变时没有更好的许可局部。任何局部优于 a 的许可安排都必须改变 b。", "limit": "“更好”分别用于局部和整体，假定二者在其余安排不变时的联系。"}
+{"name": "Recheck.LeibnizStudy.jointImprovement", "back": "可令 (3,3) 获准，任意固定其一为 3 的许可安排都使另一项不超过 3。同时准许 (2,5)，它的和大于 3＋3，且没有许可组合的和超过它，(3,5) 却不获准。", "limit": "比较单改某项与两项一起改动能得到的结果。"}
+{"name": "Recheck.LeibnizStudy.needleCriterion", "back": "能在后继心灵状态上标出痛，使每一许可的初始身心配对在各自变化后有痛恰在有针刺时，当且仅当任意两组许可配对只要后继心灵状态相同，后继身体有无针刺就相同。", "limit": "只核某种痛的有无。身体与心灵各以自己的方式从 A 时进到 B 时。"}
+{"name": "Recheck.LeibnizStudy.sleepingCases", "back": "可令真配真、假配假都获准，两种初始心灵状态的觉察都为假。身体从真出发有针刺，从假出发没有。对所有许可配对都能使后继的痛与针刺相应，却没有任何痛的标法能在任意搭配下保持这种相应。", "limit": "为检验针刺例特取两值。把配对全部放开，变化规则照旧。"}
+{"name": "Recheck.MacFarlaneStudy.aboutTheLimit", "back": "赢一输一百，三个算例都输一份。99 胜共 100 份时输额比赢额多 1，100 胜共 101 份时两额相等，101 胜共 102 份时赢额比输额多 1。", "limit": "三项比较的是各自整批的金额。每份期望另须除以各自的总份数。"}
+{"name": "Recheck.MacFarlaneStudy.afterMeasurement", "back": "测得 m 在 190 至 195 之间，则可与 m 配对的门槛恰为 185 至 m。按两边各自可能的值任意重新组合，对每个门槛都与原配对判定相同，当且仅当 m=195。若把门槛定为 194，可配的身高恰为 194 至 195。", "limit": "配对记着门槛不高于实际身高。任取两项重新组合就略去了这层限制。"}
+{"name": "Recheck.MacFarlaneStudy.beforeMeasurement", "back": "身高 h 在原范围内且达到所有门槛，恰当 h 为 195。h 能配到某道合格门槛恰当它在 190 至 195 之间。门槛 t 能配到某个合格身高恰当它在 185 至 195 之间。", "limit": "范围含端点，按整数厘米计算。「高」容许恰好达到门槛。"}
+{"name": "Recheck.MacFarlaneStudy.commonHistory", "back": "若存在一条历史，既与 x 至时刻 s 为止的记录相同，又与 y 至时刻 t 为止的记录相同，那么每条历史进入选出的范围，恰好都以满足这两项要求为条件。", "limit": "两个时刻可以比较。借共同历史，较长记录在较短记录以内的部分可以对齐。"}
+{"name": "Recheck.MacFarlaneStudy.comparable", "back": "使用处范围 u 与评估处范围 a 按选域规则所得恰是两者的交，当且仅当 a 包含于 u 或 u 包含于 a。", "limit": "a 严格缩小时取 a，其余取 u。两域不可按包含比较时，这与逐点取交有差别。"}
+{"name": "Recheck.MacFarlaneStudy.familyScale", "back": "给定 x≤n，赢一输一百时，总赢额超过总输额恰当 101x>100n，打平恰当 101x=100n。若 100x≤99n，则把金额换算为美分后，总赢额再加 n 美分仍不超过总输额。", "limit": "n 为正且各份等权时，临界赢面是 100/101。最后一项在赢面不超过 0.99 时给出每份至少一美分的期望净损失。"}
+{"name": "Recheck.MacFarlaneStudy.levelOfChoice", "back": "若身高达到低门槛而未达高门槛，两份各留一道的计划没有共同的肯定，也没有共同的否定，但每份都能肯定或否定。只用一份兼容两道的计划，连这个析取也不获接受。", "limit": "每份计划须对它容许的所有门槛判断，同一个析取要在该计划内检验。"}
+{"name": "Recheck.MacFarlaneStudy.measured193", "back": "身高 193 未达到所有门槛，能配到的门槛恰为 185 至 193。分别从原有搭配中抽身高和门槛再组合，能得到 (193,195)，这一对在原搭配中却不成立。", "limit": "身高 193 和门槛 195 各在某一可行组合中出现过，见证可以不同。"}
+{"name": "Recheck.MacFarlaneStudy.nextRoom", "back": "令 w 为隔壁说话人，v 为「那位」的赋值。嘉宝或安斯康姆这个条件有可取的赋值。v=w 且 v 满足该条件，恰余两对同名搭配。存在合条件且等于 w 的赋值当且仅当 w 本身合条件。另有合条件且异于考克斯的赋值。", "limit": "两对分别是嘉宝与嘉宝、安斯康姆与安斯康姆。理解指示要求赋值与说话人相同。"}
+{"name": "Recheck.MacFarlaneStudy.permittedCuts", "back": "给一低一高两道不同门槛。从两份各留一道的计划中待选，和只用一份兼容两道的计划，逐一问可用门槛时答案完全相同。但只留低门槛的计划在前一种选项中，在后一种选项外。", "limit": "把可用门槛列在一起，会略去它们分属哪些计划。"}
+{"name": "Recheck.MacFarlaneStudy.sixFeet", "back": "只容许把门槛定为 73 英寸的精确计划时，身高 72 英寸获否定，未获肯定。", "limit": "以六英尺换成 72 英寸，按给定计划逐项检验。"}
+{"name": "Recheck.MacFarlaneStudy.stakes", "back": "在 n 份中有 x 份赢且 x≤n。赢额乘 x 大于、等于、小于输额乘余下份数，分别当且仅当赢输两额之和乘 x 大于、等于、小于输额乘 n。", "limit": "用交叉相乘比较总额。要再读作每份的期望，须取 n 为正。"}
+{"name": "Recheck.Magnitudes.Measure.allTests", "back": "任取正单位 u、z 和开下段 X、Y。两对平移 (D(u·inc X),D(u)) 和 (D(z·inc Y),D(z)) 的每一项正整倍严格超过检验同真同假，当且仅当 R(inc X)＝R(inc Y)。", "limit": "两个单位可以不同，比较时两边使用同一对倍数。这里只保留是否超过。"}
+{"name": "Recheck.Magnitudes.Measure.defFive", "back": "取任意正单位 u、z 和开下段 X、Y。对平移对 (D(u·inc X),D(u)) 和 (D(z·inc Y),D(z))，每对正整数倍下的超过、相等与不足三种判断都逐项一致，当且仅当 R(inc X)＝R(inc Y)。", "limit": "对读《原本》卷五定义五，第一与第三项取同倍，第二与第四项另取同倍。"}
+{"name": "Recheck.Magnitudes.Measure.distinct", "back": "对任一自然数 n 和有号量 x，计数名称 count(n) 与度量名称 amount(x) 总不相同。", "limit": "两类名称以和类型的两个注入表示，区分由该项解释给定。"}
+{"name": "Recheck.Magnitudes.Measure.identify", "back": "量比关系 R(x) 与 R(y) 相等，当且仅当 x 与 y 相等。", "limit": "由取单位为一的那一对关系来认出相同的量比。"}
+{"name": "Recheck.Magnitudes.Measure.iterations", "back": "平移 D(x) 的第 n 项倍量等于 D(x·t(n))，其中 t(n) 表示 n＋1。", "limit": "把反复合成的序号换回通常倍数。"}
+{"name": "Recheck.Magnitudes.Measure.measure", "back": "若单位 u 为正，则对任一 x，恰有一个 r 使 R(r) 联系 D(x) 与 D(u)。", "limit": "对所测的 x 没有正值限制。"}
+{"name": "Recheck.Magnitudes.Measure.order", "back": "若 u 为正，则对任意 x、y，u·x ≤ u·y 当且仅当 x ≤ y。", "limit": "由正单位作同倍伸缩，弱序在两个方向都保留。"}
+{"name": "Recheck.Magnitudes.Measure.plusTimes", "back": "同一平移的第 m 项与第 n 项倍量合成，等于该平移的第 m＋n＋1 项倍量。", "limit": "把序号还原成取倍次数，正好是 m＋1 与 n＋1 之和。"}
+{"name": "Recheck.Magnitudes.Measure.positiveT", "back": "对每个自然数 m，t(m) 都严格大于零。", "limit": "t(0) 取一，因而从最初一项起就能作为倍数。"}
+{"name": "Recheck.Magnitudes.Measure.product", "back": "任取 x 和正的 y，量比关系 R(x) 与 R(y) 依次合成得到 R(x·y)。", "limit": "中间项也要能用作正单位，因而条件落在第二个量比上。"}
+{"name": "Recheck.Magnitudes.Measure.recover", "back": "任取正单位 u、开下段 X 和自然数 m、n。平移 D(u·inc X) 的 n＋1 倍严格超过 D(u) 的 m＋1 倍，当且仅当分数 (m＋1)/(n＋1) 属于 X。", "limit": "inc 将开下段放进有号量。倍数比较的每一个答案对应一个分数的成员资格。"}
+{"name": "Recheck.Magnitudes.Measure.reference", "back": "任给有号量 r，R(r) 联系 D(r) 和单位平移 D(1)。", "limit": "用固定单位可在量比关系中直接找回 r。"}
+{"name": "Recheck.Magnitudes.Measure.rootRatio", "back": "由 2 的正平方根给出的量比与自身合成，等于由 2 给出的量比。对每个分数，该平方根量比都不同于分数的量比。", "limit": "root 和 fractionValue 由有号量模型给定，结论写成关系的合成与不等。"}
+{"name": "Recheck.Magnitudes.Measure.sample", "back": "任给开下段 X 及自然数 m、n，分数 (m＋1)/(n＋1) 在 X 中，当且仅当 X 嵌入有号量后的值严格大于该分数所定开下段嵌入后的值。", "limit": "这里把开下段的成员关系转成有号量的次序。"}
+{"name": "Recheck.Magnitudes.Measure.scale", "back": "任给自然数 m、n，t(n) 乘由 (m＋1)/(n＋1) 的开下段嵌入得到的值，等于 t(m)。", "limit": "t(n) 与 t(m) 各是相应序号加一后得到的正整数值。"}
+{"name": "Recheck.Magnitudes.Measure.timesSum", "back": "任意两平移先合成再取 m＋1 倍，等于各自取 m＋1 倍再合成。", "limit": "只检验两项相加，量取平移。"}
+{"name": "Recheck.Magnitudes.Measure.timesTimes", "back": "把同一个平移先取 m＋1 倍再取 n＋1 倍，结果是原平移的第 (m＋1)n＋m 项倍量。", "limit": "序号再加一，所得实际倍数为 (m＋1)(n＋1)。"}
+{"name": "Recheck.Magnitudes.Measure.transfer", "back": "任取自然数 m、n，它们嵌入有号量后的度量名称相同，当且仅当原来的计数名称相同。", "limit": "两侧各在自己的一类中作相等判断。"}
+{"name": "Recheck.Magnitudes.Measure.unitChange", "back": "若 u 为正，则对任意 x、y、r，R(r) 联系 D(u·x) 与 D(u·y)，当且仅当它联系 D(x) 与 D(y)。", "limit": "这里比较两边是否都属于同一关系。若 y 不能作正单位，两边都不成立。"}
+{"name": "Recheck.Magnitudes.Measure.unitTest", "back": "对任意 r、x、u，量比 R(r) 联系 D(x) 和 D(u)，当且仅当 u 为正且 u·r＝x。", "limit": "先列所测的平移，后列单位平移。"}
+{"name": "Recheck.Magnitudes.MinusOne.abelian", "back": "若 P 满足 M、阿基米德条件和总有更小正量的条件，则任取 P 中两项，合成次序可交换。", "limit": "对同一对正量两度使用严格不等不成立的结论。"}
+{"name": "Recheck.Magnitudes.MinusOne.advances", "back": "若 P 满足 M，a 在 P 中，那么对每个自然数 n，a 的第 n 项倍量都严格小于下一项。", "limit": "在原倍量左边再合成一次 a。"}
+{"name": "Recheck.Magnitudes.MinusOne.archimedean", "back": "若 P 满足 M 和界存在条件 B，那么任给 P 中的 p 和 x，都有 p 的一个正整数倍严格超过 x。", "limit": "界存在只对已含某一初段且遗漏某正量的性质作要求。"}
+{"name": "Recheck.Magnitudes.MinusOne.asymm", "back": "若 P 满足 M 且 a、b 都在 P 中，则 a 小于 b 和 b 小于 a 不可能同时成立。", "limit": "传递性加上禁止自小就能排除。"}
+{"name": "Recheck.Magnitudes.MinusOne.both", "back": "若 P 满足 M 和阿基米德条件，a、b、c、d 都在 P 内，且 a 小于 b，c 小于 d，则 a⋄c 小于 b⋄d。", "limit": "分别改变第一项和第二项，再用次序传递。"}
+{"name": "Recheck.Magnitudes.MinusOne.bracket", "back": "若 P 满足 M 和阿基米德条件，a、b 在 P 中且 b 小于 a，则有自然数 n 使 b 的第 n 项倍量小于 a，下一项倍量却不小于 a。", "limit": "上面的一项可恰好等于 a，下端须严格小于。"}
+{"name": "Recheck.Magnitudes.MinusOne.cancelL", "back": "若 P 满足 M，a、b、c 都在 P 中且 c⋄a＝c⋄b，则 a＝b。", "limit": "在左边消去 c，未交换另两项。"}
+{"name": "Recheck.Magnitudes.MinusOne.cancelR", "back": "若 P 满足 M，a、b、c 都在 P 中且 a⋄c＝b⋄c，则 a＝b。", "limit": "消去在右边共同合成的关系。"}
+{"name": "Recheck.Magnitudes.MinusOne.cap", "back": "若 P 满足 M 和阿基米德条件，a、b、c、d 都在 P 内，b 不小于 a，d 不小于 c，则 b⋄d 不小于 a⋄c。", "limit": "这里容许两组比较中出现相等。"}
+{"name": "Recheck.Magnitudes.MinusOne.common", "back": "若 P 满足 M 且每一成员之下都有更小的成员，则任给 P 中两项，都有同一个 P 中的量严格小于二者。", "limit": "无需假定两项相异。"}
+{"name": "Recheck.Magnitudes.MinusOne.factor", "back": "若 P 满足 M 且 a、b 都在 P 中，则 a 小于 b，当且仅当 P 中有 r 使 b＝r⋄a。", "limit": "较大者在这里由左边添入的一个正量给出。"}
+{"name": "Recheck.Magnitudes.MinusOne.fine", "back": "若 P 满足 M、阿基米德条件和总有更小正量的条件，则对 P 中的 a、b、c，有正量 u 既小于 b 又小于 c，且 u⋄u 小于 a。", "limit": "给出一把能同时满足三个限制的小尺。"}
+{"name": "Recheck.Magnitudes.MinusOne.full", "back": "若 P 满足 M、阿基米德条件和总有更小正量的条件，则 D(P) 中任意两项合成均可交换。", "limit": "此处直接给阿基米德条件，界存在只在其他步骤用来得到这一条件。"}
+{"name": "Recheck.Magnitudes.MinusOne.grow", "back": "若 P 满足 M 和阿基米德条件，a、b 属于 P，则 a 小于 a⋄b。", "limit": "阿基米德条件指任一正量都有倍量可严格超过给定正量。这里从右面添 b。"}
+{"name": "Recheck.Magnitudes.MinusOne.inverseSign", "back": "若 P 满足 M、阿基米德条件和总有更小正量的条件，b 在 P 中，a 属于 D(P)，则 a⋄b⁻＝b⁻⋄a。", "limit": "把交换律推到正量的逆同域内任一量的合成。"}
+{"name": "Recheck.Magnitudes.MinusOne.irr", "back": "若 P 满足 M 且 a 在 P 中，则 a 不小于自身。", "limit": "按定义，严格小于自身会使零也在 P 中。"}
+{"name": "Recheck.Magnitudes.MinusOne.left", "back": "若 P 满足 M 和阿基米德条件，a、b、c 在 P 内，且 a 小于 b，则 c⋄a 小于 c⋄b。", "limit": "共同在左边合成 c，尚未预设合成可交换。"}
+{"name": "Recheck.Magnitudes.MinusOne.many", "back": "若 P 满足 M，且 a 属于 P，则 a 的每一项倍量都属于 P。", "limit": "第 0 项就是 a，以后各次用合成的封闭性。"}
+{"name": "Recheck.Magnitudes.MinusOne.mixed", "back": "若 P 满足 M、阿基米德条件和总有更小正量的条件，a、b 在 P 中，则 a⁻⋄b＝b⋄a⁻。", "limit": "先证正量交换，才将一项换成它的逆。"}
+{"name": "Recheck.Magnitudes.MinusOne.oneSign", "back": "若 P 满足 M、阿基米德条件和总有更小正量的条件，则 P 中任一 a 与 D(P) 中任一 b 合成，a⋄b＝b⋄a。", "limit": "b 还可以取某个成员的逆或零关系。"}
+{"name": "Recheck.Magnitudes.MinusOne.restore", "back": "若 P 满足 M、阿基米德条件和总有更小正量的条件，则对每个 a、b 属于 P，a⁻⋄b 都在 D(P) 中。", "limit": "这正是 Ψ 中先行留出的第七条。"}
+{"name": "Recheck.Magnitudes.MinusOne.right", "back": "若 P 满足 M，a、b、c 都在 P 中，则 a⋄c 小于 b⋄c 当且仅当 a 小于 b。", "limit": "同在右边合成一个量时保持并反映次序。"}
+{"name": "Recheck.Magnitudes.MinusOne.same", "back": "若 P 满足 Ψ 除第七行外的条件 M，a、b 都在 P 中，则 a⋄a⁻＝b⁻⋄b。", "limit": "左边取 a 的首项，右边取 b 的末项，用到二者范围相同。"}
+{"name": "Recheck.Magnitudes.MinusOne.squeeze", "back": "若 P 满足 M、阿基米德条件和总有更小正量的条件，则任取 P 中的 a、b，a⋄b 不小于 b⋄a。", "limit": "用同一把小尺量两项，以两次余量限制次序所能造成的差。"}
+{"name": "Recheck.Magnitudes.MinusOne.trans", "back": "若 P 满足 M，a、b、c 都是它的成员，且 a 小于 b，b 小于 c，则 a 小于 c。", "limit": "先后添上的两个正量可以合成。"}
+{"name": "Recheck.Magnitudes.MinusOne.tri", "back": "若 P 满足 M 且 a、b 都在 P 中，则 a 小于 b，或相等，或 b 小于 a。", "limit": "两项的比较由合成与逆所得的关系在量域中所处的位置给出。"}
+{"name": "Recheck.Magnitudes.MinusOne.unitL", "back": "若 P 满足 M，a、b 都在 P 中，则 (a⋄a⁻)⋄b＝b。", "limit": "检验用 a 得到的零关系放在 b 左面。"}
+{"name": "Recheck.Magnitudes.MinusOne.unitR", "back": "若 P 满足 M，a、b 都在 P 中，则 a⋄(b⋄b⁻)＝a。", "limit": "这次零关系放在 a 右面，取零所用的 b 可以与 a 不同。"}
+{"name": "Recheck.Magnitudes.MinusOne.up", "back": "若 P 满足 M 且 a、b 都在 P 中，则 a 小于 b⋄a。", "limit": "所需的左因子可直接取 b。"}
+{"name": "Recheck.Magnitudes.MinusOne.width", "back": "任取关系 p 和自然数 n、k。p 的第 n＋1 项与第 k＋1 项倍量合成，等于先取 p⋄p，再接第 k 项与第 n 项倍量的合成。", "limit": "两次被取出的增量都是 p，其余倍量仍来自 p。"}
+{"name": "Recheck.Magnitudes.MinusOne.zero", "back": "若 P 满足 M，a、b 都在 P 中，则 a⋄a⁻＝b⋄b⁻。", "limit": "由此可用任一成员表示同一个零关系。"}
+{"name": "Recheck.Magnitudes.Model.allD", "back": "每个 x 所给的平移 D(x) 都在由 Cone 所生成的量域中。", "limit": "量域还包括负位移和零位移。"}
+{"name": "Recheck.Magnitudes.Model.back", "back": "任意平移 D(x) 的逆关系为 D(−x)。", "limit": "对有号量取加法逆元。"}
+{"name": "Recheck.Magnitudes.Model.classD", "back": "正平移类 Cone 满足 Ψ，构成初级的类。", "limit": "这一步包括两种含逆的合成次序。"}
+{"name": "Recheck.Magnitudes.Model.compare", "back": "在 Cone 所给的比较中，D(x) 小于 D(y)，当且仅当 y ≤ x 不成立。", "limit": "右边是对 y ≤ x 整体取否定，亦即 x 严格小于 y。"}
+{"name": "Recheck.Magnitudes.Model.forward", "back": "平移 D(x) 与 D(y) 依次合成，所得为平移 D(x＋y)。", "limit": "D(x) 将一项 a 同满足 a＋x＝b 的 b 关联。"}
+{"name": "Recheck.Magnitudes.Model.limitD", "back": "在 Cone 中，若某一正平移之下的正平移全有性质 Φ，又有一个正平移没有 Φ，则 Φ 在 Cone 中有界点。", "limit": "取所有其下正量皆有 Φ 的正平移，再求这些位移的上确界。这里用 §193 对界的规定。"}
+{"name": "Recheck.Magnitudes.Model.oneHole", "back": "在正平移类中，D(1) 是“不等于 D(1)”这一性质的界，而且仍有大于 D(1) 的正平移不等于 D(1)。", "limit": "这个性质在一个位置留下空缺，空缺以上仍有满足它的成员。"}
+{"name": "Recheck.Magnitudes.Model.pos1", "back": "在有号量 S 中，1 ≤ 0 不成立。", "limit": "这给出一个可作正单位的位移。"}
+{"name": "Recheck.Magnitudes.Model.realExample", "back": "Cone 是正类，而且单位平移 D(1) 属于它。", "limit": "这里给出一个非空实例，使用了本项目中开下段的构造。"}
+{"name": "Recheck.Magnitudes.Model.stepD", "back": "每个正平移之下都有更小的正平移。", "limit": "只在正平移中找较小者。"}
+{"name": "Recheck.Magnitudes.Model.test", "back": "任取 x，D(x) 属于 Cone 恰在 x 不满足 x ≤ 0 时。", "limit": "Cone 取所有正位移所给的平移。"}
+{"name": "Recheck.Magnitudes.Model.unique", "back": "两平移 D(x)、D(y) 相等，当且仅当 x、y 相等。", "limit": "相等按整条关系的外延判断。"}
+{"name": "Recheck.Magnitudes.Model.weak", "back": "若 y ≤ x 不成立，则 x ≤ y。", "limit": "有号量的次序可比较，这里只取一个方向。"}
+{"name": "Recheck.Magnitudes.Model.zeroL", "back": "任取 S 中的 x，0＋x＝x。", "limit": "这里的 S 用有界开下段的差表示有号量。"}
+{"name": "Recheck.Magnitudes.Shift.addLead", "back": "若两条整数序列都有首个非零项且各自该项为正，则逐项相加所得也有首个非零项，且该项为正。", "limit": "两条序列的首个非零位置可以不同。"}
+{"name": "Recheck.Magnitudes.Shift.away", "back": "G(0,零序列) 不属于这里构造的正向关系类 good。", "limit": "位移为零时，入类还要求扰动的首个非零项为正。"}
+{"name": "Recheck.Magnitudes.Shift.back", "back": "任取整数 n 和序列 f，G(n,f) 的逆为 G(−n,h)，其中 h(i)＝−f(i＋n)。", "limit": "倒转移动时同时改变所加序列的指标与符号。"}
+{"name": "Recheck.Magnitudes.Shift.bothSides", "back": "若关系 a 在 D(good) 中，它的逆也在 D(good) 中。", "limit": "依次查正向关系、逆向关系和零关系。"}
+{"name": "Recheck.Magnitudes.Shift.delta", "back": "对任一非负整数 j，零位移、只在第 j 处加一的 G(0,δⱼ) 属于 good。", "limit": "该处就是第一个非零位置。"}
+{"name": "Recheck.Magnitudes.Shift.diff", "back": "对任意整数 n、k 和序列 f、g，G(n,f)⋄G(k,g)⁻＝G(n−k,h)，其中 h(i)＝f(i)−g(i−(n−k))。", "limit": "先合成再比较负位置上的取值。"}
+{"name": "Recheck.Magnitudes.Shift.direct", "back": "若 f、g 在负位置都取零，整数 k 不大于 n，则 G(n,f)⋄G(k,g)⁻ 属于 D(good)。", "limit": "只要求相对位移非负，两个位移各自可为负。"}
+{"name": "Recheck.Magnitudes.Shift.firstDiff", "back": "若整数序列 f 在每一负位置都取零，则它全零，或首个非零项为正，或逐项取负后的序列首个非零项为正。", "limit": "先保证非零位置有最小项，才据符号分类。"}
+{"name": "Recheck.Magnitudes.Shift.ident", "back": "任意 G(n,f) 与其逆依此次序合成，等于 G(0,零序列)。", "limit": "未对 n 的符号或 f 的支集加限制。"}
+{"name": "Recheck.Magnitudes.Shift.independent", "back": "good 满足 M，也满足总有更小成员的条件，却不满足 Ψ 第七行，也不满足界存在条件 B。", "limit": "若有 B，就能恢复第七行。这个例子只表明保留 M 和 N 时仍可失去它。"}
+{"name": "Recheck.Magnitudes.Shift.inside", "back": "若 f 在负位置全为零且 n 非负，则 G(n,f) 在由 good 生成的域中。", "limit": "进入整个域还容许取逆和零关系。"}
+{"name": "Recheck.Magnitudes.Shift.invariant", "back": "若 a 属于 D(good)，则 a 或其逆至少有一个保证，所联系的两带中只要第二带在负位置全零，第一带也如此。", "limit": "依成员类型选取方向，同一关系只须有一个方向满足。"}
+{"name": "Recheck.Magnitudes.Shift.manySmall", "back": "对 good 的每一个成员，总有另一个属于 good 的成员严格小于它。", "limit": "所用次序以两关系合成逆后的结果是否在 good 中定义。"}
+{"name": "Recheck.Magnitudes.Shift.misses", "back": "并非对 good 中任意两项 a、b，a⁻⋄b 都属于 D(good)。", "limit": "这项否定针对 Ψ 第七行。给定的两次移动会把增量留在一个负位置。"}
+{"name": "Recheck.Magnitudes.Shift.preserve", "back": "若关系 a 属于 good，对于它所联系的任一对整数带 x、y，y 在负位置全零，就能保证 x 在负位置也全零。", "limit": "从第二项向第一项检查负位置的取值。"}
+{"name": "Recheck.Magnitudes.Shift.prod", "back": "任取整数 n、k 和序列 f、g，G(n,f)⋄G(k,g)＝G(n＋k,h)，其中 h(i)＝f(i)＋g(i−n)。", "limit": "第二个扰动的下标受第一次平移影响。"}
+{"name": "Recheck.Magnitudes.Shift.rest", "back": "由整数带构造的关系类 good 满足 M，即 Ψ 除第七行以外的各项。", "limit": "这只确定初级条件的一部分，完整的 Ψ 另有一种合成次序。"}
+{"name": "Recheck.Magnitudes.Shift.unit", "back": "G(1,零序列) 属于关系类 good。", "limit": "位移已经为正，扰动可以为零。"}
+{"name": "Recheck.Magnitudes.assoc", "back": "任给三个关系 a、b、c，(a⋄b)⋄c 等于 a⋄(b⋄c)。", "limit": "先走 a 再走 b 写作 a⋄b。改变括号只改写两个中间项的见证。"}
+{"name": "Recheck.Magnitudes.combine", "back": "同一关系的第 n 项倍量与第 k 项倍量合成，等于第 n＋k＋1 项倍量。", "limit": "两项实际各取 n＋1 倍、k＋1 倍，所以结果的序号多一。"}
+{"name": "Recheck.Magnitudes.diag", "back": "若 a 的逆是单值的，则先走 a 再走它的逆能从 x 到 y，恰在 x 等于 y 且 x 是 a 的一个首项时。", "limit": "须先保证从 x 能沿 a 走出一步。"}
+{"name": "Recheck.Magnitudes.edgeUnique", "back": "若 P 满足 M，a 和 b 都是同一性质 Φ 在 P 中按 edge 定义的界，则 a＝b。", "limit": "假设两界有先后，较小界的条件会在较大者之下找出一个不具 Φ 的成员。"}
+{"name": "Recheck.Magnitudes.exchange", "back": "任一关系的第 n 项和第 k 项倍量相合成，互换这两项，结果不变。", "limit": "这里限于用同一个关系反复合成的倍量。"}
+{"name": "Recheck.Magnitudes.law689", "back": "若 P 是正类，且 a、b 都属于 D(P)，则 a⋄b＝b⋄a。", "limit": "第 689 式涉及整个量域。正类条件在这里按 AB 取。"}
+{"name": "Recheck.Magnitudes.oneMore", "back": "对任一关系 a 和自然数 n，第 n＋1 项倍量等于 a⋄第 n 项倍量。", "limit": "从第 0 项为 a 算起。按定义本在右边添 a，结合律也容许添在左边。"}
+{"name": "Recheck.Magnitudes.seventh", "back": "对任意关系类 P，它是正类，当且仅当它满足 Ψ 除第七行外的条件 M、总有更小正量的条件 N 和界存在条件 B。", "limit": "由 B 可得阿基米德条件，再补回第七行。"}
+{"name": "Recheck.Magnitudes.turn", "back": "任给两个关系，先合成再取逆，等于先将二者各自取逆再按相反顺序合成。", "limit": "合成时次序倒转，沿同一中间项走回去。"}
+{"name": "Recheck.Magnitudes.twice", "back": "对任一关系连续取逆两次，仍是原关系。", "limit": "逆关系由交换首项和末项定义。"}
+{"name": "Recheck.MarxStudy.additions", "back": "设 I 的剩余价值 m=a+b+h，II 的 n=x+y+k。两种产品年额配平当且仅当 d+x=v+h+b。配平时 x 等于、大于、小于 b，分别当且仅当 d 等于、小于、大于 v+h。", "limit": "x 是 II 追加的不变资本，b 是 I 追加工资。比较两笔追加额，须连同 II 原不变资本 d 与 I 原工资 v、资本家消费 h 来算。"}
+{"name": "Recheck.MarxStudy.feasible", "back": "若 m=a+b+h，给定 II 的追加工资 y 和资本家最低消费 r，可以选 x、k 使两种产品配平且 k 至少为 r，当且仅当 d 不超过 v+h+b，且 v+h+b+y+r 不超过 d+n。", "limit": "金额取非负整数。II 的追加构成在此放开，仍须留足规定消费额。"}
+{"name": "Recheck.MarxStudy.growthBases", "back": "第一轮 I 在 5000 上加 500，恰为一成，II 在 2250 上加 150，不足一成。第二轮 550 比 5500、240 比 2400 都是一成。追加额的前后比有 240/150 大于 550/500，264/240 等于 605/550。以 11d 和 16v 对比，(1936,1331) 相等，(2129,1464) 前项少 5，(2342,1610) 前项多 2。", "limit": "前后两年追加额的比较和按期初资本计算的增长率各有分母。末两组是取整以后的数。"}
+{"name": "Recheck.MarxStudy.nextProportion", "back": "若 m=v、h=a+b、a=4b 且两部类配平，则 10b=v，11(d+x)=16(v+b)，并且 10x=d 当且仅当 11d=16v。在这个起始比例下，若再有 c=4v、d=2w、x=2y，则 10(a+b)=c+v，10(x+y)=d+w。", "limit": "前两式先由 I 的分配和交换额得到。两部类资本总额各增一成还用到原资本和追加资本的构成。"}
+{"name": "Recheck.MarxStudy.profitBase", "back": "给定同一正利润率，把利润加回耗用成本，按预付资本计算和按耗用成本计算得到同一价格，当且仅当两个基数相等。成本 410、预付 500、利润率 10% 时，前者是 460，后者是 451。", "limit": "式中各价格乘以 100，使用同一期间的百分率。"}
+{"name": "Recheck.MarxStudy.schemeB", "back": "按式中三组年额，配平且 II 的追加构成为 x=2y，分别当且仅当 II 的追加不变资本、追加工资、资本家消费依次为 (100,50,600)、(160,80,560)、(176,88,616)。另有 1600+50+110=1760，800+25+55=880，1760+88 不等于 2640。", "limit": "末三式核对第 507 页。880 是接用的工资总数，下一年的两笔追加工资合为 88。"}
+{"name": "Recheck.MarxStudy.waterfallBases", "back": "以半镑为单位，售价 230、个别成本 180、平均利润率 15%。若把租金也纳入计利基数，配出售价恰须租金 20。若只对 180 计利，恰须租金 23。180 加利润得 207，再加 23 得 230，20 与 23 不等。", "limit": "瀑布例同章两处计算对租金的处理有别，金额需按同一单位比较。"}
+{"name": "Recheck.Points.Pair.allEvents", "back": "在两排事件的例子中，每件事件都在某个点里。", "limit": "完整的一排给出了这样的点。"}
+{"name": "Recheck.Points.Pair.order", "back": "在两排各五件的例子里，若五件互异的事件同排，它们的 R 值便可良序。", "limit": "由行号和列号给出十项次序，再限于所需范围。"}
+{"name": "Recheck.Points.Pair.together", "back": "在两排的模型里，凡组成一个点的事件都在同一排。", "limit": "五项检验要求它们同排，点又至少有五项。"}
+{"name": "Recheck.Points.Pair.tooSmall", "back": "在两排的模型里，每件事件都在某个点里。由两排第 0 项组成的组包含于自己的 R 值，却没有一个点同时包含这两件事件。", "limit": "两项还不够做五项检验，因而组内检验条件空真。"}
+{"name": "Recheck.Points.Scan.earlier", "back": "给定 D 上的良序，对任一 x，考察 x 时已有的事件全在扩充后的组内。", "limit": "已有的事件包括 F 中每一项和较早入选的各项。"}
+{"name": "Recheck.Points.Scan.lastAdded", "back": "给定候选域 D 上的良序和 D 中任意有限一列事件。这些事件或全在 F 中，或列里有一件不在 F 中，列中凡不同于它的事件都在 F 中或排在它以前。", "limit": "在有限列里挑最后加入的一件。允许同一事件在列中多次出现。"}
+{"name": "Recheck.Points.Scan.noBadFive", "back": "给定 D 上的良序，若 F 包含于 D 且全部五项检验通过，则沿此良序扩充所得的组也通过全部五项检验。", "limit": "有限的五项若有新增成员，检查其中最后加入的一件就够。"}
+{"name": "Recheck.Points.Scan.noMore", "back": "给定 D 上的良序，若 R(F) 包含于 D，令 G 是沿此序扩充 F 的结果，则 R(G) 包含于 G。", "limit": "最初可能入选的事件都在考察范围内，结束时没有遗漏仍合格的新成员。"}
+{"name": "Recheck.Points.Scan.reachesPoint", "back": "给定 D 上的良序，若 R(F) 包含于 D 且 F 共点，则沿此序扩充 F 得到一个点。", "limit": "前条的反向包含同保留至少五项及通过五项检验合用。"}
+{"name": "Recheck.Points.Scan.rule", "back": "给定 D 上的良序，事件 x 属于扩充所得的组，恰在 x 原属 F，或 x 在 D 中且能同原有和此前已纳入的事件通过 R 检验时。", "limit": "判定新事件时只回看较早的入选事件和初始组。"}
+{"name": "Recheck.Points.Scan.starts", "back": "给定 D 上的良序，初始组 F 总包含于依此顺序扩充而得的组。", "limit": "保留初始项是构造的第一项约定。"}
+{"name": "Recheck.Points.Scan.within", "back": "给定 D 上的良序，若初始组包含于 D，则扩充后仍包含于 D。", "limit": "初始成员以外的事件只从给定候选域选出。"}
+{"name": "Recheck.Points.Sites.allSites", "back": "在这个事件表中，F 是点恰在有一处使 F 等于在那里发生的全部事件所成的组时。", "limit": "由共处性找到这一处，再由点的极大性取到该处的整列。"}
+{"name": "Recheck.Points.Sites.conditionNotSufficient", "back": "在这张表中，每个合格五项组的 R 值都可良序，每件事件都在某个合格五项组中。六项组 oneEach 至少有五项，R(oneEach) 非空并且包含于 oneEach，但 oneEach 内没有点。", "limit": "单看 R(F) 包含于 F，会漏掉寻找内部共点组时仍需满足的条件。"}
+{"name": "Recheck.Points.Sites.everywhere", "back": "在这张表内，每件事件都属于至少一个点。", "limit": "点可随事件而变，公式没有要求它是唯一的。"}
+{"name": "Recheck.Points.Sites.finiteOrder", "back": "对表中每个有共同位置的五项组 T，R(T) 都能良序。", "limit": "按事件的有限编号继承顺序。"}
+{"name": "Recheck.Points.Sites.five", "back": "对每个位置 i，指定给 i 的五项互异，全部在 i 发生，又全部属于六项组 oneEach。", "limit": "五项取处处发生的那件和四件各漏掉 i 以外一处的事件。"}
+{"name": "Recheck.Points.Sites.noInner", "back": "没有一个点作为事件组被包含在六项组 oneEach 中。", "limit": "每个点都收进了六项组遗漏的事件。"}
+{"name": "Recheck.Points.Sites.residual", "back": "任取事件 x，它能与六项组 oneEach 通过 R 检验，当且仅当 x 是处处出现的事件 none。", "limit": "其余事件各漏一处，再选四件漏掉其他位置的事件即可检出。"}
+{"name": "Recheck.Points.Sites.reversedConclusion", "back": "对每个位置 i，指定的五项组共点，有一个点包含这个组，组内却没有任何点。", "limit": "在同一组上直接比较两个包含方向。"}
+{"name": "Recheck.Points.Sites.shared", "back": "在五处、十一件事件的例子里，F 中每五件不同的事件都有共同位置，当且仅当 F 中所有事件有一个共同位置。", "limit": "这个结论用了每个事件至多漏掉一处的安排。"}
+{"name": "Recheck.Points.Sites.site", "back": "任取五处中的一处，在该处发生的全部事件构成一个点。", "limit": "固定一处后，十一件事件中恰有两件不在这一处发生。"}
+{"name": "Recheck.Points.Sub.trans", "back": "若事件组 F 包含于 G，G 又包含于 L，则 F 包含于 L。", "limit": "对每一个事件传递一次成员关系。"}
+{"name": "Recheck.Points.add", "back": "若 F 的五项检验全通过，且 x 属于 R(F)，则在 F 中加入 x 后五项检验仍全通过。", "limit": "新增的五项组合都含 x。若 x 本就在组中，结论也适用。"}
+{"name": "Recheck.Points.commonAny", "back": "若每个合格五项组的 R 值都可良序，则 F 被某个点包含，当且仅当能找出五件互异的事件，使它们同 F 合起来后每五项都满足 K。", "limit": "这五件可以同 F 已有的成员重合，因而也适用于原来不足五项的组。"}
+{"name": "Recheck.Points.commonPoint", "back": "设每个合格五项组 T 的 R(T) 都可良序。对至少有五项的 F，F 包含于 R(F)，当且仅当有一个包含 F 的点。", "limit": "条件给出点的存在，F 位于这个点之内。"}
+{"name": "Recheck.Points.compatible.smaller", "back": "若 G 的每个五项子组都满足 K 且 F 包含于 G，则 F 的每个五项子组也满足 K。", "limit": "没有另要求 F 已有五项，项目不足时检验条件空真。"}
+{"name": "Recheck.Points.containsPoint", "back": "若点 G 包含于 F，则 R(F) 也包含于 F。", "limit": "先得 R(F) 包含于 R(G)，再用 G 为不动点。"}
+{"name": "Recheck.Points.covers", "back": "若每个合格五项组的 R 值都可良序，则事件 x 属于某个点，当且仅当有一组五件互异的事件满足 K 并含有 x。", "limit": "从较大的组里选足五件时须把 x 本身选进来。"}
+{"name": "Recheck.Points.decreasing", "back": "若 F 包含于 G，则能同 G 内任选四件异于自己的事件通过五项检验的事件，都能对 F 做到这一点，即 R(G) 包含于 R(F)。", "limit": "候选事件增多要逐一检查更多组合，故所得包含方向倒转。"}
+{"name": "Recheck.Points.enough.larger", "back": "若 F 至少有五件不同的事件且包含于 G，则 G 也至少有五件不同的事件。", "limit": "在大组里沿用同一个五元组。"}
+{"name": "Recheck.Points.exhaust", "back": "任给自然数 k，在 k 个序号上取一个从该集合到自身的单射，则每个序号都在像中。", "limit": "用于比较两个列出五件事件的表。k 等于零时没有待取原像的序号。"}
+{"name": "Recheck.Points.fixed", "back": "事件组 F 是一个点，当且仅当它至少有五项且 R(F) 与 F 相等。", "limit": "点按极大共点组定义。至少五项的要求单列。"}
+{"name": "Recheck.Points.incomparable", "back": "若 F、G 都是点，且 F 包含于 G，则 F 等于 G。", "limit": "极大性排除了一个点严格包含另一个点的可能。"}
+{"name": "Recheck.Points.innerCriterion", "back": "若每个合格五项组的 R 值都可良序，则任一 F 内有一个点，当且仅当存在一个共点组 L，使 L 和 R(L) 都包含于 F。", "limit": "从 L 开始扩充。新增者只能来自 R(L)，于是整个点仍在 F 中。"}
+{"name": "Recheck.Points.insidePoint", "back": "若 G 是点，F 包含于 G 且 F 至少有五项，则 F 共点。", "limit": "从组成一个点的事件中取足五项，检验条件随取子组保留。"}
+{"name": "Recheck.Points.restrictOrder", "back": "若全体事件有给定的良序，则对于每个由五件互异事件组成且满足 K 的组 T，都存在 R(T) 上的良序。", "limit": "局部条件只向已通过检验的五项组索取良序。"}
+{"name": "Recheck.Points.sameFive", "back": "任取两份各列五项的表。若第一份的五项互异，且第一份所列的事件都在第二份里，则两份的成员类相同。", "limit": "对第二份没有预加互异的条件，表中顺序也可以不同。"}
+{"name": "Recheck.Points.separated", "back": "任取五件互异的事件，若没有一处同时发生头两件事，则该组至少有五项，对要求有共同位置的 R 检验没有任何事件合格，而且该组内没有点。", "limit": "这里保留事件所占位置的任意关系，只规定头两件不相交。"}
+{"name": "Recheck.Points.test", "back": "F 的每个五项子组都满足 K，当且仅当 F 包含于 R(F)。", "limit": "将五项中的任一件单独取出来，与同组其余四项配对检查。"}
+{"name": "Recheck.Points.throughEvent", "back": "设每个合格五项组 T 的 R(T) 都可良序。任一事件 x 属于某个点，当且仅当它属于某个共点组。", "limit": "由事件所在的共点组扩充，不预先指定所得点。"}
+{"name": "Recheck.Points.withBoth", "back": "若 F 共点且 R(F) 包含于 F，则 F 已是点。", "limit": "共点同时给出反向包含和足够多的成员。"}
+{"name": "Recheck.RussellStudy.noReflection", "back": "只令 0 先于 1，并只把 1 记为真。凡有先后的两项，记录各异，却没有布尔值上的关系能逐对复原原先后关系。", "limit": "0 和 2 的记录都为假。把它们分别与 1 比较，原判断有别。"}
+{"name": "Recheck.RussellStudy.orderedStrokes", "back": "设先后关系反自反、可传递，任意两项或前先、或相等、或后先。能在记录上用反自反、可传递的关系逐对复原先后，当且仅当凡有先后的两项都有不同记录。", "limit": "可比性使不同的两次出现总有一个在先。在这个条件下，分开有先后的两项便也分开了所有不同出现。"}
+{"name": "Recheck.RussellStudy.recoverOrder", "back": "设原先后关系反自反且可传递。能在记录上规定一个也反自反、可传递并逐对准确复原先后的关系，当且仅当把被比较的前后两项各自换成记录相同的项，原来的先后判断总不变。", "limit": "更换两项可以彼此独立。记录相同者在比较中的两个位置都须可替换。"}
+{"name": "Recheck.SongMingStudy.addRecord", "back": "把新旧两批记录合在一起，给定的图合乎合并记录，当且仅当它既合旧记录又合新记录。", "limit": "合并保留两批中的每条记录。哪些契可信另须判断。"}
+{"name": "Recheck.SongMingStudy.arbitrarilyMany", "back": "设每一有气处沿 R 可以聚为物，每一聚处沿 R 可以散入太虚，散入太虚仍有气。由任一有气的起点，给定任意自然数 n，都有做完 n 轮聚散仍有气的终点。", "limit": "给定轮数再取一段历程，终点随轮数而定。零轮取起点。"}
+{"name": "Recheck.SongMingStudy.commonStage", "back": "若每一项在某个阶段都会明白，已经明白的到下一阶段又不会失去，那么任给一张有限清单，都有一个阶段，使从此以后的每个阶段对清单上各项都已明白。", "limit": "可对这张清单取各自阶段的上界。换一张清单，所需阶段可以改变。"}
+{"name": "Recheck.SongMingStudy.coveredObjects", "back": "无论怎样记各事完成与否，只要选定各念所向之事都已完成，就能推出考察范围内每件事都已完成，恰以范围内每件事都有某一选定的念指向它为条件。", "limit": "这里由意及事再核对哪些事进入了视野。取完成范围恰等于所指范围，就能检验必要性。"}
+{"name": "Recheck.SongMingStudy.doubleNegation", "back": "固定 A。若对任意 B、C，给定 A 推 B、B 推 C 及不能兼有非 A 与 C 后，总能从 C 推到 A，这条通则恰好等价于对 A 可以消去双重否定。", "limit": "A 指公于己。在通则中放开 B、C 的取值，才能反查这条逻辑条件。"}
+{"name": "Recheck.SongMingStudy.everyMatter", "back": "若选定的念在所指某事上未照所向去做便不诚，而每个选定的念都诚，又可对每项践履消去双重否定，那么每个选定的念都在它所指的每件事上照所向实行。", "limit": "所向为行便查有没有行，所向为去便查有没有去。两项各随这一念的所向而定。"}
+{"name": "Recheck.SongMingStudy.laterStage", "back": "若循 R 每一步的自然数序号都严格增加，则从起点经历 n 轮聚散，终点序号至少等于起点序号加 2n。", "limit": "每轮含聚、散两步。这里另给了严格增加的序号。"}
+{"name": "Recheck.SongMingStudy.moreThanOneMatter", "back": "可取一念两事，使每念至少在所指的一件事上做到，却没有在其所指的每件事上都做到。", "limit": "这一念可以兼指两事。核过其中一件仍有另一件待查。"}
+{"name": "Recheck.SongMingStudy.noLastFormless", "back": "设有气能聚、聚能散、散后仍有气，从有气处出发。若散入太虚时无形，每一步的自然数序号又严格增加，则任给一个界数，界数以后仍有一处有气而无形。", "limit": "任意晚仍能找到无形处，所用的序号条件和无形条件都须另列。"}
+{"name": "Recheck.SongMingStudy.oneIntention", "back": "可以只取一念、两件事，使每念都有所指，这一念已被选定，凡其所向的事都做到了，却仍有事未做到。", "limit": "所指的一件和未指的一件分开，就能查出「意有所向」的量词方向。"}
+{"name": "Recheck.SongMingStudy.onePlan", "back": "有且只有一份合乎全部记载的全图，当且仅当同指各界的记载彼此相合，且每一处都有记载可据。", "limit": "相合保证能填成一图，各处有据又逐处固定了填法。"}
+{"name": "Recheck.SongMingStudy.particularDirection", "back": "可以有一项所恶和一份合乎絜矩要求的禁条，使我恶其自上而来、不得用以使下，却没有同一条向上的禁令。", "limit": "「所恶于上，毋以使下」从所受的方向换到所施的方向。"}
+{"name": "Recheck.SongMingStudy.possiblePlan", "back": "在每处有两种候选记法的模型中，有一份全图合乎所取邻契的全部记载，当且仅当任何两项同指一界的记载都相合。", "limit": "同一契内也可能有两项相抵。无契可查之处可以另填。"}
+{"name": "Recheck.SongMingStudy.repeatedIndex", "back": "可以只取一个位置，让聚散三项要求都成立，该处有气，任给 n 都能经过 n 轮又回到该处。此时不存在循 R 每步都严格增加的自然数序号。", "limit": "同一位置被反复使用。这份赋值检验聚散条件本身有没有写进严格先后。"}
+{"name": "Recheck.SongMingStudy.requiredBans", "back": "给定 q 与一件事 a，凡遵守絜矩六句的禁条安排都须禁止我把 a 施于 q，当且仅当我不愿从与 q 相对的一面受到 a。", "limit": "遍查所有合要求的安排，才可认出六句本身一定要求哪条禁令。个别安排还可另禁别项。"}
+{"name": "Recheck.SongMingStudy.settledHere", "back": "设 f 已是合乎众契的全图。任一界在所有合图中的填法都与 f 相同，当且仅当至少有一契的一条记载及于该界。", "limit": "若无记载，单改这一处仍可合乎众契。此处各界之间未添形状限制。"}
+{"name": "Recheck.SongMingStudy.twice", "back": "从上、下、前、后、左、右任一面转到相对的一面，再转一次，都回到原面。", "limit": "依《大学章句》絜矩六句逐对记录相应方向。"}
+{"name": "Recheck.SongMingStudy.twoWordings", "back": "由公于己能推到公于人，由公于人能推到能公于人，又排除了不公于己却能公于人的情形。若对公于己可以消去双重否定，则公于己与公于人、公于人与能公于人、能公于人与公于己，三组各自等价。", "limit": "《通书》〈公明〉两处分别写「公于人」和「能公于人」。从已经做到推到能做到是补入的一步。"}
+{"name": "Recheck.SongMingStudy.withoutBridge", "back": "能给三项判断赋值，使公于己推出公于人，且不会不公于己却能公于人，而公于人仍真、公于己却假。", "limit": "这里故意抽出从已公于人到能公于人的一步，检验它在论证中的作用。"}
+{"name": "Recheck.SpinozaStudy.activeDesire", "back": "可以让理解排除受动，悲哀必为受动，凡不受动必有喜悦或欲望。在标为真的一面已理解，不再悲哀，有欲望却没有喜悦，标为假的另一面仍有悲哀。", "limit": "只取第三部命题 59 的分类，未加上理解本身令人喜悦。"}
+{"name": "Recheck.SpinozaStudy.adviceAtEveryPact", "back": "对一切在当事人遇险时劝其行诈的准则，每次可能的缔约都至少有一位当事人被劝行诈，恰在每次可能的缔约都有一位当事人遇险时成立。", "limit": "所有符合条件的劝告都列入。遇险包括可借失信脱险这一条件。"}
+{"name": "Recheck.SpinozaStudy.consequencesInView", "back": "可使可能情形都没有回爱，求回爱须设想至少一种实现，设想的实现都有回爱，毁灭都引致悲哀，有设想的实现且每种都引致悲哀便不会去求。仍可以既有可能情形，又有毁灭的情形，且确实求回爱。", "limit": "只保留对可能情形的限制，未要求在所设想的情形也承认回爱会使所爱者毁灭。"}
+{"name": "Recheck.SpinozaStudy.degreesOfLove", "back": "设理解自己和情感会使人喜悦并伴有神作原因的观念，二者合起来恰是爱神的条件。又设两次都有此理解时，理解更多则喜悦更大，两次都伴有神作原因的观念时，喜悦更大则爱更深。若两次都理解而后一次理解更多，则两次都爱神且后一次爱得更深。", "limit": "只取相比较时次序的传递，没有固定两种强度的比值。"}
+{"name": "Recheck.SpinozaStudy.distinctOccasions", "back": "给定非空的一群人，可以安排两个场合，使遇险者总受劝行诈。在一处人人遇险且受劝，另一处人人都既未遇险也未受劝。于是确实有人受过劝，却并非每次都有人受劝。", "limit": "同一批人参加两次，按场合分别记录危险和劝告。"}
+{"name": "Recheck.SpinozaStudy.equalSupports", "back": "可使两种情感都受全部两个形象滋养，满足“所受滋养的形象范围严格包含另一种时就占据心灵更多”，同时没有任何一种比其余所有情感都更占据心灵。", "limit": "两种情感所联系的形象一样。命题没有要求在范围相同时分出高下。"}
+{"name": "Recheck.SpinozaStudy.firstInterruption", "back": "若此物起初存在，且每步只要存在而未受外来毁坏就延续到下一步，则任取末步 t，或一直到 t 都存在，或有一步 n 早于 t，此前直到 n 都在，n 到下一步间有外来毁坏，下一步已不在。", "limit": "按离散的观察步检验首次消失，允许有外因而未毁灭。"}
+{"name": "Recheck.SpinozaStudy.fixedInadequate", "back": "设两边各有 a、b 个充分观念，同有 n 个不充分观念且 n 为正。第一边充分观念的份额小于第二边，恰好在 a 小于 b 时。第二边不充分观念的份额小于第一边，也恰好在 a 小于 b 时。", "limit": "份额比较写成交叉乘积的不等式。观念按件等重是这项解释的约定。"}
+{"name": "Recheck.SpinozaStudy.fullSupport", "back": "若凡能滋养乙的形象都能滋养甲，另有形象能滋养甲却不能滋养乙时，甲就比乙更占据心灵，那么由所有形象都能滋养爱神，可知它比任何一种漏掉至少一个形象的情感都更占据心灵。", "limit": "以严格包含说明形象较多，并将对活跃频率的比较收进前提。"}
+{"name": "Recheck.SpinozaStudy.oneCouncillor", "back": "一位顾问把反对改为赞成，票数从不足一百变为至少一百，当且仅当其他各族已给九十九票，本族其余顾问全都赞成。", "limit": "全族一致才给指定一案投一票。这里把这位顾问原先不支持记成反对。"}
+{"name": "Recheck.SpinozaStudy.reciprocalAim", "back": "若求神回爱就至少设想一种实现，每种设想的实现都有回爱，且在这些设想中回爱会使所爱者毁灭，毁灭又带来悲哀。再设只要有设想的实现而每一种都带来悲哀，就不会去求，则不会求神回爱。", "limit": "从回爱想到所爱者毁灭的条件只施于设想中的实现。"}
+{"name": "Recheck.SpinozaStudy.sadnessAsUnderstood", "back": "设某一面已被理解就不再受动，悲哀须是被动的，恨须有悲哀，而且理解带来喜悦。于是就每一已理解的方面都没有悲哀，也都没有恨且有喜悦。", "limit": "所有推论保持同一方面。肯定喜悦另用理解带来喜悦这一项。"}
+{"name": "Recheck.SpinozaStudy.smallShare", "back": "任取正整数 n 和 k，都有正数 a 等于 kn，并且 kn 严格小于总数 a 加 n。", "limit": "取 n 个不充分观念与 a 个充分观念，即能使前者的份额小于 1/k。"}
+{"name": "Recheck.SpinozaStudy.togetherOnList", "back": "若可达到的场合非空，每个形象都有可建立联系的场合，又能将任意两个场合已建立的联系一同保留到某个场合，则任意给定的有限形象清单都可在一个场合中全部建立联系。", "limit": "联系指同神的观念相联。保存条件另加，空清单也须有场合。"}
+{"name": "Recheck.SpinozaStudy.withoutLastImage", "back": "可用自然数编号场合和形象，使每个形象都能建立联系，任意两场合的联系也都能在一个场合里保留。任意有限清单都能在一次思考中全部建立联系，却没有一次思考能把所有形象都联系起来。", "limit": "第 n 次只保留编号小于 n 的形象，这给出了一个具体的赋值。"}
+{"name": "Recheck.Tractatus.bareParenthesis", "back": "让两人都懂两种语言。第一人懂第一种语言，它却非他唯一懂的语言，他也非唯一懂它的人。", "limit": "只留下括号里的肯定关系，两个唯一条件就都能失败。"}
+{"name": "Recheck.Tractatus.bitCheck", "back": "按赋值 v 给原子 i 造出的核对式在 w 下为真，当且仅当 w 与 v 给 i 的值相同。", "limit": "v 给真时用该原子，给假时用它的否定。"}
+{"name": "Recheck.Tractatus.bothDirections", "back": "任取两个公式，二者的真域相互包含，当且仅当它们在每一种赋值下真值相同。", "limit": "这里比较全部赋值，未要求两个式子的写法相同。"}
+{"name": "Recheck.Tractatus.byFiniteMarks", "back": "用各对象的二值特征作赋值。存在一个恰好选出 a 的公式，当且仅当能给出一个指标 i 和一份有限指标清单 js，使凡在 i 及清单各项都同 a 相符的对象必为 a。", "limit": "现有句法不含无原子的常式，故另外要求一个指标。"}
+{"name": "Recheck.Tractatus.columnsRead", "back": "任取两个二原子公式，逐行检查前列为真的位置后列是否也真，结果为真当且仅当前一公式的真域包含于后一公式的真域。", "limit": "把二原子的全部四行列出，使列比较和量化到所有赋值相接。"}
+{"name": "Recheck.Tractatus.counts", "back": "对表中各列组成的有序对，双向包含有 16 对，只按正向包含有 65 对，只按反向包含有 65 对，两个方向都不包含有 110 对。", "limit": "一列与自身配成一对也计入。"}
+{"name": "Recheck.Tractatus.determinedByUsed", "back": "对任一公式，若两份赋值在它用到的每个原子上相同，则算出的真值相同。", "limit": "只要求所用原子一致，不要求两份赋值处处相同。"}
+{"name": "Recheck.Tractatus.diagramFormula", "back": "任给公式 p、q 和赋值，记相应真值为 x、y。p 且非 q 的值等于 1921 年首式在 x、y 上的值。该合取的否定等于 1922 年首式在 x、y 上的值。非 q 与 p 合取再取否定，等于末图在 y、x 上的值。", "limit": "允许代入的两个式子共用原子，始终在同一赋值下求值。"}
+{"name": "Recheck.Tractatus.draws", "back": "任给自然数 n，连列 n 个真值真，命中次数为 n。连列 n 个真值假，命中次数为零。", "limit": "允许空记录，用实际序列同配对的可能情形对读。"}
+{"name": "Recheck.Tractatus.finiteAlternatives", "back": "在有可用指标的前提下，若一份有限表列出所有对象，又每个对象或等于 a 或有一项指标异于 a，就存在一个公式在对象的特征赋值中恰好选出 a。", "limit": "有限列举提供了上一条所需的备选范围。"}
+{"name": "Recheck.Tractatus.focus", "back": "用假标记第一人和第一种语言。若两人都只懂第一种语言，它是第一人唯一懂的语言，第一人却非唯一懂它的人。若只有第一人懂语言而他两种都懂，他是唯一懂第一种语言的人，第一种却非他唯一懂的语言。", "limit": "在简单的语言知识关系中分别限定说话者与所懂的语言。"}
+{"name": "Recheck.Tractatus.fromOnePremise", "back": "单以 q 为前提能推出 p，恰在每一个使 q 真的赋值都使 p 真时。", "limit": "included 的第一个参数是取真范围较小或相等的一方。"}
+{"name": "Recheck.Tractatus.givenRows", "back": "两份清单逐项交叉配对，只看第一项是否通过 r，合格对数等于第一份通过 r 的次数乘第二份的长度。", "limit": "分母所数的配对只受第一项限制。"}
+{"name": "Recheck.Tractatus.halfExactly", "back": "在两份清单的全部交叉配对中，若有第一项通过 r 的对，则在这些对中第二项通过 s 的恰占一半，当且仅当第二份清单本身通过 s 的恰占一半。", "limit": "正数前提保证条件行非空，等式中可以消去第一项通过 r 的次数。"}
+{"name": "Recheck.Tractatus.necessaryOnly", "back": "若对每种赋值，语句有意义都要求 q 真，而至少有一种赋值使 q 不真，则至少有一种赋值使语句没有意义。", "limit": "从必要条件的一处落空得到见证。"}
+{"name": "Recheck.Tractatus.noCommonGrounds", "back": "若在一切赋值下 r 真都使 s 不真，则对任一赋值清单，r 与 s 的合取为真的次数是零。", "limit": "对清单没有列全或不重复的要求。"}
+{"name": "Recheck.Tractatus.pairedColours", "back": "若一次变换总翻转是否为白的判定，则任一清单后接它逐项变换所得的清单，白项数的两倍都等于总长度。", "limit": "可取空清单。这里只数配好的情形，没有限制实际抽取的记录。"}
+{"name": "Recheck.Tractatus.plusHits", "back": "对任意二值检验，拼接两份清单后的命中次数等于两份清单各自命中次数之和。", "limit": "同一项若再次列出仍再数一次。"}
+{"name": "Recheck.Tractatus.print1921", "back": "设有获准的 g 在 u 处与 inner 同值。左项是对 inner 在 fx 处的值作 outer 检验。它与右边所写的存在式等价，当且仅当它与对 inner 在 u 处的值作 e 检验等价。", "limit": "按 1921 年印字留住 fx 和 u。存在式要求获准的 g 在 u 处既通过 e 又与 inner 同值。"}
+{"name": "Recheck.Tractatus.print1922", "back": "若 inner 本身获准，则对它在 u 处的值作 outer 检验，等价于存在获准的 g，在 u 处与它同值且通过 outer。", "limit": "按 1922 年的读法统一自变量和谓词字母，可以取 inner 作见证。"}
+{"name": "Recheck.Tractatus.printedColumns", "back": "依目录次序求每个公式的真值列，将真、假记为 W、F，所得清单与录入的德文印本各列相同。", "limit": "按 1922 年第 104 页的十六个字符串逐列核对。版面转录由编者负责。"}
+{"name": "Recheck.Tractatus.productHits", "back": "两份清单逐项交叉配对。第一项通过 r 且第二项通过 s 的对数，等于第一份通过 r 的次数乘第二份通过 s 的次数。", "limit": "每个第一项都配上同样一份第二项清单。"}
+{"name": "Recheck.Tractatus.profileCheck", "back": "按 v 检查指定的 i 和清单 js 所造的公式在 w 下为真，恰在 w 与 v 对 i 以及 js 所列每一项都取值相同时。", "limit": "即使清单为空，仍查 i。"}
+{"name": "Recheck.Tractatus.readLines", "back": "任给 p、q 两真值，1921 年首式读作 p 且非 q，1922 年首式读作非 p 或 q。按 q、p 次序取值的末图，等于 1921 年首式的否定，也等于 1922 年首式。", "limit": "式中以布尔值代入。印字和图中左右位置的核对应回到校记。"}
+{"name": "Recheck.Tractatus.refinement", "back": "在原子相等可判定的条件下，凡两种赋值对大词表能写成的全部公式都同值时，也对小词表的全部公式同值，恰在小词表中每个名称都有大词表中的名称和它指向同一原子时。", "limit": "两个词表按名称映到原子的范围比较，允许几个名称指向同一原子。"}
+{"name": "Recheck.Tractatus.reversedCondition", "back": "在三个原子的八行赋值中，取 r 为第一项，s 为后两项的析取。s 与 r 合取真三行，s 真六行。r 与 s 合取真三行，r 真四行。", "limit": "交换给定项和所求项时，分子相同，分母有别。"}
+{"name": "Recheck.Tractatus.shortlist", "back": "若一份有限备选表中每个对象或等于 a，或至少有一项特征与 a 不同，就能选出一份有限指标清单，使表内对象只要在这些项上都与 a 相同便等于 a。", "limit": "结论只管给定备选表，指标可逐项挑出。"}
+{"name": "Recheck.Tractatus.substitute", "back": "两个输入均取同一个真值 p 时，1921 年首式为假，1922 年首式与末图均为真。", "limit": "同一项在两个位置重复，不再任意组合输入。"}
+{"name": "Recheck.Tractatus.sufficientOnly", "back": "以标为真的那一原子作 q，把有意义规定成对一切赋值成立。于是 q 真足以使语句有意义，q 有时不真，有时为真，语句却始终有意义。", "limit": "将原来所需的必要条件换成充分条件，检查推论是否保留。"}
+{"name": "Recheck.Tractatus.threeReadings", "back": "在二值恒等映射上，以真为输入、以结果为真作检验，左项为真。允许所有函数时，存在式若改用假输入或改检验结果为假，各自都不成立。若输入和检验都保持原样，只准用在真处给假的函数，存在式也不成立。", "limit": "三次各变一处，原先对恒等函数在真处的检验始终不变。"}
+{"name": "Recheck.Tractatus.together", "back": "任取公式 p、q 和赋值 v，两式合取在 v 下为真，当且仅当 p、q 在 v 下都真。", "limit": "这里的合取由现有构式定义。"}
+{"name": "Recheck.Tractatus.unequalDirections", "back": "取 x、y 为标作假和真的两个原子，p 为二者合取，q 为 x。p 的真域包含于 q 的真域，从 q 却推不出 p。从 p 能推出 q，q 的真域却不包含于 p 的真域。", "limit": "两个原子的标签固定，赋值仍可变。"}
+{"name": "Recheck.VellemanStudy.cannotStart", "back": "从第零刻起计时。若甲每次行动都要求乙较早行动过，乙每次行动也要求甲较早行动过，则每个时刻二人都不行动。", "limit": "只要有行动就可取最早一次。相互等待会要求有更早一次。"}
+{"name": "Recheck.VellemanStudy.cautiousFits", "back": "地点相等和是否在证据表 E 中可判定时，以下护士反应符合记录。医生沉默就不动，说手术室 s 或 E 内地点就照办，其他地点一概不动。", "limit": "这给出一种相容的反应。记录已把沉默时的结果定为原地不动。"}
+{"name": "Recheck.VellemanStudy.contrarian", "back": "只给两处可选，护士对医生说的每处都照办。若医生总说传记所写的另一处，就没有一个预先写下的地点能与最后所去相同。", "limit": "取反发生在读完预告以后，护士随后仍按医生说的转送。"}
+{"name": "Recheck.VellemanStudy.earlierBelief", "back": "化验室有别于手术室且已列入 E。对任何相容的护士反应，先前「不会去化验室」的信念，在医生说手术室所得的结果上为真，在他说化验室所得的结果上为假。", "limit": "两次代入都保持先前信念的内容。"}
+{"name": "Recheck.VellemanStudy.entry", "back": "地点相等与 E 的归属可判定。传记写 d，医生据此作答。所有合记录的护士反应都能使这句记载准确，当且仅当医生读到 d 就说 d，且 d 是手术室或已列入 E。", "limit": "从传记所写到医生所说，再到病人所去，经过两次取值。"}
+{"name": "Recheck.VellemanStudy.oneGoesFirst", "back": "可以安排两条自然数时间上的行动记录，使甲有行动当且仅当乙有行动，甲确有行动，乙每次行动前都已有甲的行动，而甲并非每次行动前都已有乙的行动。", "limit": "两人都行动这一点，和谁要先等到对方行动，得分别检查。"}
+{"name": "Recheck.VellemanStudy.supported", "back": "地点相等与表 E 的归属可判定。所有符合记录的护士在医生说 d 时都送病人去 d，当且仅当 d 是手术室或已列入 E。", "limit": "表外可以用谨慎反应作检验，医生预告该处时护士并不转送。"}
+{"name": "Recheck.VellemanStudy.twoReaders", "back": "设化验室有别于手术室且已列入可判定的 E，地点相等可判定。传记写手术室时，照读者与总说手术室者说法相同，记载都有保证。改写化验室，照读者仍有保证。后者恰在写手术室时有保证，写化验室则没有。", "limit": "两位医生在手术室这一条记录上的表现相同。改写传记时，第二位仍坚持原有愿望。"}
+{"name": "Recheck.VellemanStudy.untried", "back": "地点相等可判定，化验室有别于手术室，E 为空。可以有两种符合记录的反应，医生改说化验室时，前一种送去化验室，后一种原地不动。", "limit": "两种反应都在医生沉默时不动，在他说手术室时送去手术室。"}
+{"name": "Recheck.VellemanStudy.withoutFirst", "back": "在整数时刻上，两条记录可以让甲确有行动，又让甲每次行动都有更早的乙的行动，乙每次行动都有更早的甲的行动。", "limit": "两人每刻都行动就满足条件。这份记录没有最早一次行动。"}
+{"name": "Recheck.WeathersonStudy.agreement", "back": "若每一 R 对的首项在 p、q 上同值，且 p、q 能同属一个合格组，则任一物在 p、q 上都同值。", "limit": "要把首项上的一致推到任取的样本，使用的是两项共同入选的条件。"}
+{"name": "Recheck.WeathersonStudy.aloneAllowed", "back": "若 p 对每组配对物的左项取其左边的形状值，对右项取右边的形状值，则有满足要求的组可以收 p。", "limit": "每组形状搭配均有实例，p 对独处者怎样取值在此未限定。"}
+{"name": "Recheck.WeathersonStudy.asPrinted", "back": "设「至少同样真」自反、可传递，且任意 c 至少与 a、b 的合项同样真就有 c 至少与 a 同样真、b 至少与 c 同样真。于是任意 b 都至少与任意 a 同样真。", "limit": "逐字保留网页 A3 末行右侧第二项的方向。把 c 取成合项即可接上两段比较。"}
+{"name": "Recheck.WeathersonStudy.blocking", "back": "在这份配对模型里，立方体、按文字定义的 LCS、按排式定义的 LCS 各自都可进入某一合格组。两种 LCS 都无法与立方体性质同组。", "limit": "取简单物，独处球体和独处立方体分别检出两种读法的差异。合格组只检验原书要求中选取的几条。"}
+{"name": "Recheck.WeathersonStudy.criterion", "back": "p、q 可以同属一组，当且仅当任取 x、y，都有符合 R 的 a、b，a 在 p、q 上分别与 x 同值，b 在这两项上分别与 y 同值。", "limit": "同组须对否定、合取、析取封闭，且任取两项有实例的性质应能分别在 R 配对上实现。"}
+{"name": "Recheck.WeathersonStudy.fromFirst", "back": "设 ≥ 自反、传递，且 J(a,b)≥c 当且仅当 a、b 的每个共同上界都 ≥c。则 c≥J(a,b) 当且仅当 c≥a 且 c≥b。", "limit": "用 A3 首行取得合项为共同上界及其最小性，第二个分量的比较方向由此确定。"}
+{"name": "Recheck.WeathersonStudy.incomparable", "back": "让两个世界分别为假、真，p 在各世界取该世界的布尔值。按逐点真值包含来比，p 未至少与非 p 同样真，非 p 也未至少与 p 同样真。", "limit": "两个世界各有一边真而另一边假，两个包含方向分别受阻。"}
+{"name": "Recheck.WeathersonStudy.jointTest", "back": "若 p 在成对时分别取左右两端自己的形状值，那么 p 能与立方体性质同组，当且仅当它在两种独处物上也各取该物的形状值。", "limit": "合组检验要求同一见证同时复现两项性质的取值。"}
+{"name": "Recheck.WeathersonStudy.literal", "back": "在符合封闭和配对要求的性质组中，给定其中一项 p 和任一物 x，都能找出组内一项 t，使 x 有 t，并使凡有 t 的物在 p 上都与 x 同值。", "limit": "可从 p 和非 p 中选出 x 所有的那一项。这里只需这些性质的一部分封闭条件。"}
+{"name": "Recheck.WeathersonStudy.readings", "back": "网页排式下，任取四个布尔值，LCS 为真就一定是立方体。独处的简单球体在文字读法下有 LCS，在排式下没有。独处的简单立方体在排式下也没有 LCS。", "limit": "第二支按文字是 L、M、H 合取，按排式是 L、C、H 合取。两处分别代值。"}
+{"name": "Recheck.WeathersonStudy.twoLines", "back": "在任意世界集上，以逐点真值包含定义 ≥，以逐点析取作合项。任一析取至少与 r 同样真，恰当两个析取项的每个共同上界都至少与 r 同样真。r 至少与析取同样真，也恰当 r 至少与两项分别同样真。", "limit": "p≥q 读作每个使 q 真的世界都使 p 真。在这份解释中，两个方向的上界式可一并核对。"}
+{"name": "Recheck.WeathersonStudy.uniform", "back": "若每一 R 对的两端在 p 上同值，又有 x 使 p 真、y 使 p 假，则 p 连单独列入一个合格性质组也做不到。", "limit": "对 p 和它的否定各作一次取样，就会要求一对异值的两端。"}
+{"name": "Recheck.WittgensteinStudy.ambiguousTest", "back": "给定试过的各行与两套规则，能有一份答卷对两套规则各至多错一行，当且仅当试过且两规则给出不同结果的行都落在某两个行号中。", "limit": "两个例外行号允许重合。两套规则各自容许的那一次失误可以落在不同的行。"}
+{"name": "Recheck.WittgensteinStudy.changeColumn", "back": "新表沿箭头查到的结果逐行等于原表直查的结果，当且仅当新表每一行填的是原表逆箭头所指行的结果。", "limit": "用相反方向移列可保住每条命令的应答。"}
+{"name": "Recheck.WittgensteinStudy.coverEven", "back": "对每一个颜色串，能由名称串展开恰好等于格数为偶数，这条判准成立当且仅当每个有序色对都至少有一个名称。", "limit": "把任意两格单列可检验覆盖。一个色对可有几个名称。"}
+{"name": "Recheck.WittgensteinStudy.nineSquares", "back": "任给名称与两格颜色的配属，都没有一串名称能展开成 R、R、S、G、G、G、R、W、W 这九格。", "limit": "每个名称沿行占满两格，九是奇数。结论依赖这一铺排约定。"}
+{"name": "Recheck.WittgensteinStudy.recoverNames", "back": "任意两串名称展开成相同的颜色串就一定原串相同，当且仅当任意两个名称配到相同的有序色对就必为同名。", "limit": "固定从头每两格断一次。只取单个名称的串一项就能检验必要性。"}
+{"name": "Recheck.WittgensteinStudy.sameColumn", "back": "四行表里，沿循环箭头查到的结果在每一行都与直查此行相同，当且仅当任两行结果都相同。", "limit": "箭头依次从一到二、二到三、三到四、四到一。"}
+{"name": "Recheck.WittgensteinStudy.squareCount", "back": "任给长方形名称与两格颜色的配属，沿一行展开任意名称串，所得方格数是名称数的两倍。", "limit": "从头逐个取完整长方形，每个都贡献相邻两格。"}
+{"name": "Recheck.WittgensteinStudy.threeCommands", "back": "若四行结果互异，只试第一、二行，可以有一份答卷对直查和沿箭头查各至多错一行。把第四行以外的三行全试过，就没有这样的答卷。", "limit": "每试一行，两种读法就多出一个不合点。允许的两次失误合起来至多遮住两处。"}
+{"name": "Recheck.WittgensteinStudy.twoNames", "back": "只让 U 表红绿、V 表绿白，UV 展开得红绿绿白。任何两串名称只要展开相同就原串相同，却没有一串能展开成绿红。", "limit": "这里只用 §64 明列的两种长方形。原文的「等等」留下了继续命名的余地。"}

@@ -108,6 +108,8 @@
 
 **范围**　要从三种位置推出只有三个东西，须加区分个体的根据。分类中每类一个代表由前提保证。
 
+**相关校读证明**　[Enz.fourthPlace](../companion/Enz.md#s1)
+
 ## 思维、表象与“我”的用法
 
 [第一部，逻辑学，§20，GW 20，63–65 页，对读 §29](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-20>)
@@ -616,6 +618,8 @@
 
 **范围**　取下一数作条件。结论只说没有无条件项，公式本身也容许彼此循环作条件。
 
+**相关校读证明**　[Enz.selfDependency](../companion/Enz.md#s2)
+
 ### 0973
 
 推论　[`renamedAttitude`](../../PhilosophyLean/HegelLogicSystem.lean#L2693)
@@ -736,6 +740,8 @@
 
 **范围**　只须有一个在场而不真，未要求另有一项在场且真。在场怎样与感官相联由解释补入。
 
+**相关校读证明**　[Enz.oneTrueOneFalse](../companion/Enz.md#s3)
+
 ### 0981
 
 反例　[`abstract_assurance_adds_no_determination`](../../PhilosophyLean/HegelLogicSystem.lean#L3086)
@@ -812,6 +818,8 @@
 
 **范围**　三项现在有各自的检验。首位已固定原项，故整条记录的可辨认性仍较弱。此例没有导出各规定怎样过渡。
 
+**相关校读证明**　[Enz.deficientRecords](../companion/Enz.md#s4)
+
 ### 0986
 
 例证　[`bool_dialectic_is_immanent`](../../PhilosophyLean/HegelLogicSystem.lean#L3124)
@@ -835,6 +843,8 @@ ImmanentNegation(notᵦ)
 ~~~
 
 **范围**　所谓保留由构造给定。因反转已定，第一项在本例足够复得第二项，不能用这里的投影说明一概恢复不了。
+
+**相关校读证明**　[Enz.recoverPair](../companion/Enz.md#s5)
 
 ## 有的展开和向内深入
 
@@ -868,6 +878,8 @@ ImmanentNegation(notᵦ)
 
 **范围**　只把已给事实放在一起。§84 的同一次进一步规定为什么有两重意义，仍须解释。
 
+**相关校读证明**　[Enz.separateDirections](../companion/Enz.md#s6)
+
 ### 0990
 
 反例　[`position_labels_do_not_force_return`](../../PhilosophyLean/HegelLogicSystem.lean#L4004)
@@ -879,6 +891,8 @@ ImmanentNegation(notᵦ)
 ~~~
 
 **范围**　可取空关系。三名称容许同指一物，连第一到第二的行程也没有作为条件。
+
+**相关校读证明**　[Enz.threeOnARoute](../companion/Enz.md#s7)
 
 ## 作为开端的纯有尚无特定规定
 
@@ -899,6 +913,8 @@ ImmanentNegation(notᵦ)
 ~~~
 
 **范围**　前提与结论按定义相同。即使称一者为先项，也没有表示中介或最初性。
+
+**相关校读证明**　[Enz.mediatedHasAPrior](../companion/Enz.md#s8)
 
 ### 0992
 
@@ -947,6 +963,8 @@ ImmanentNegation(notᵦ)
 ~~~
 
 **范围**　关系只对起点内容不变，终点仍是逐项分的。若再禁自返，这样的相互过渡就受阻。
+
+**相关校读证明**　[Enz.emptyHasNoArrow](../companion/Enz.md#s9)
 
 ## 从一个表象里认出有和无
 
@@ -1844,6 +1862,8 @@ ImmanentNegation(notᵦ)
 
 **范围**　方程两边同乘六次方。允许零，故按等式读。没有为一颗实际行星算出轨道。
 
+**相关校读证明**　[Enz.Orbit.periodLaw](../companion/Enz.md#s18) · [Enz.Orbit.conics](../companion/Enz.md#s20) · [Enz.Orbit.speed](../companion/Enz.md#s21) · [Enz.Orbit.vertex](../companion/Enz.md#s22) · [Enz.Orbit.threeSpeeds](../companion/Enz.md#s23)
+
 ## 经验物理学提供的材料
 
 [§§246、250，参 §§271–276，GW 20，236、240–241、275–278 页](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-246>)
@@ -1895,6 +1915,8 @@ ImmanentNegation(notᵦ)
 ~~~
 
 **范围**　原体积为零时相等条件按定义失败。用于实际膨胀要有正初始体积，才可进一步说比重降低。
+
+**相关校读证明**　[Enz.lowerAfterExpansion](../companion/Enz.md#s10)
 
 ### 1059
 
@@ -2184,6 +2206,8 @@ ImmanentNegation(notᵦ)
 
 **范围**　关系倒置的双向条件已给。没有标明权利内容，更没有从他人义务推出我自己的义务。
 
+**相关校读证明**　[Enz.whoIsBound](../companion/Enz.md#s11)
+
 ## 契约的约定与履行
 
 [§§488–498，尤 §§491、493–495、498](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-493>)
@@ -2335,6 +2359,8 @@ ImmanentNegation(notᵦ)
 ~~~
 
 **范围**　即使所有人都无保障也满足式子。要说同等权利下福利可以相异，还需另一有保障的实例。
+
+**相关校读证明**　[Enz.unevenWelfare](../companion/Enz.md#s12)
 
 ## 宪制、国家和相互承认
 
@@ -2615,6 +2641,8 @@ ImmanentNegation(notᵦ)
 ~~~
 
 **范围**　最后的失败用了同一位置容有不同步差。限定在给定的平方轨迹上，能否只用位置须再验。
+
+**相关校读证明**　[Enz.alongSquares](../companion/Enz.md#s13)
 
 ## 反思、方向和同时具足的条件
 
@@ -3072,6 +3100,8 @@ ImmanentNegation(notᵦ)
 
 **范围**　每格作十分之一年。原书还举两年又四分之三，十分格不能精确表示此项。这里取区间只为考察决定是否唯一。
 
+**相关校读证明**　[Enz.originalFractions](../companion/Enz.md#s14) · [Enz.middleUnderdetermined](../companion/Enz.md#s15)
+
 ### 1133
 
 例证　[`trial`](../../PhilosophyLean/HegelLogicSystem.lean#L6774)
@@ -3328,6 +3358,8 @@ ImmanentNegation(notᵦ)
 
 **范围**　两主项根本没有传入函数。这是自同式。若要说明换主项何时不变，须先允许内容依赖主项。
 
+**相关校读证明**　[Enz.whenSubjectCanBeOmitted](../companion/Enz.md#s16)
+
 ### 1149
 
 推论　[`equal_emptiness_gives_relative_indiscernibility`](../../PhilosophyLean/HegelLogicSystem.lean#L4031)
@@ -3425,3 +3457,5 @@ ImmanentNegation(notᵦ)
 ~~~
 
 **范围**　连只含一叶的树也算。证明可一直向大前提一边走，未说明叶子已获辩护。
+
+**相关校读证明**　[Enz.immediateLeaves](../companion/Enz.md#s17)

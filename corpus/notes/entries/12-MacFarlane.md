@@ -1560,7 +1560,7 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 例证　[`same_content_can_preclude_joint_satisfaction`](../../PhilosophyLean/Assessment.lean#L1392)
 
-方式相同、内容相同、不能共同满足三个标记可同时给出。
+可把「方式相同」和「内容相同」两个标记都取为真，把「共同满足」标记取为假。
 
 ~~~text
 ∃(sameForce, sameContent, jointlySatisfied : 𝔹) . sameForce = true ∧ sameContent = true ∧ jointlySatisfied = false
@@ -1572,7 +1572,7 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 例证　[`different_contents_can_be_jointly_satisfied`](../../PhilosophyLean/Assessment.lean#L1399)
 
-可以把内容相同记假、能够共同满足记真。
+可把「内容相同」标记取为假，把「共同满足」标记取为真。
 
 ~~~text
 ∃(sameContent, jointlySatisfied : 𝔹) . sameContent = false ∧ jointlySatisfied = true
@@ -1704,7 +1704,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 推论　[`joint_and_reflexive_accuracy_come_apart`](../../PhilosophyLean/Assessment.lean#L1463)
 
-按评估口味的表，给两次使用同一评估就不能同时得肯定与否定。分别取原使用处即可都有根据地取得各自的值。
+第一处喜欢、第二处不喜欢。按评估者的口味定值，给两次使用同一评估时，不能前一次为真而后一次不真。各在原处自评时，前一次为真，后一次为假。
 
 ~~~text
 ∀(C : 𝒰) (likes : C → Prop) (yum, yuk : C) . likes(yum) ⟶ ¬likes(yuk) ⟶ (∀(a : C) . ¬(assessed(likes, yum, a) ∧ ¬assessed(likes, yuk, a))) ∧ assessed(likes, yum, yum) ∧ ¬assessed(likes, yuk, yuk)

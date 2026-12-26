@@ -24,6 +24,8 @@
 
 **范围**　用以后一项结尾的两段记录，一段在先经历前一项，一段没有。历程暂可任编，尚未证明哪一环在事情中真正必要。
 
+**相关校读证明**　[PhG.differentRoutes](../companion/PhG.md#s1)
+
 ### 0742
 
 概念与条件　[`indispensable`](../../PhilosophyLean/HegelSpiritRight.lean#L1154)
@@ -35,6 +37,8 @@
 ~~~
 
 **范围**　若终点本就不可达，避不开也会成立。要说某一环是已能实现的生成所必需，得核实有一条能实现的路线。
+
+**相关校读证明**　[PhG.throughStage](../companion/PhG.md#s2) · [PhG.unreachable](../companion/PhG.md#s3)
 
 ## 填入同一公式与内容自身的展开
 
@@ -339,6 +343,8 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 ~~~
 
 **范围**　分两次避开不同环节，不能合成有一条同时避开二者的路线。
+
+**相关校读证明**　[PhG.jointOmission](../companion/PhG.md#s4)
 
 ## 意识检验自己的知时，对象也随之改变
 
@@ -928,6 +934,8 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 **范围**　相容的定义完全没有使用安排参数。这只暴露规定不足，未证明两种实质解释都能合于黑格尔的行文。
 
+**相关校读证明**　[PhG.oppositeSides](../companion/PhG.md#s5)
+
 ### 0802
 
 概念与条件　[`punishment_restores_and_ends_its_own_motion`](../../PhilosophyLean/HegelSpiritRight.lean#L3172)
@@ -1048,6 +1056,8 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **范围**　原定义已逐项要求两式。它只匹配有没有某条边，未要求同一对相互逆转，两个空关系也满足。
 
+**相关校读证明**　[PhG.cyclesWithoutReversal](../companion/PhG.md#s6)
+
 ### 0810
 
 例证　[`life_does_not_select_observer`](../../PhilosophyLean/HegelSpiritRight.lean#L3929)
@@ -1124,6 +1134,8 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **范围**　双向是定义。没有展出承认者还须看到自己的行动也是对方的行动。
 
+**相关校读证明**　[PhG.mutualUnseen](../companion/PhG.md#s7) · [PhG.noticeEach](../companion/PhG.md#s8)
+
 ### 0815
 
 例证　[`unequal_appearance`](../../PhilosophyLean/HegelSpiritRight.lean#L3990)
@@ -1176,6 +1188,8 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **范围**　三个谓词分别给值。没有写出若无加工就无此享用的依赖，也没证明劳动归属如何形成。
 
+**相关校读证明**　[PhG.workAsMiddle](../companion/PhG.md#s9) · [PhG.workedObject](../companion/PhG.md#s10)
+
 ### 0818
 
 推论　[`dependent_witness_fails`](../../PhilosophyLean/HegelSpiritRight.lean#L4040)
@@ -1208,6 +1222,8 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **范围**　第二个条件把塑形全数落在消耗上。结论只查反面情形，尚未给出持存的成品。
 
+**相关校读证明**　[PhG.enduringAndRecognized](../companion/PhG.md#s18)
+
 ### 0820
 
 概念与条件　[`fear_service_formation_are_jointly_required`](../../PhilosophyLean/HegelSpiritRight.lean#L4063)
@@ -1219,6 +1235,8 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 ~~~
 
 **范围**　没有把原文中每一项缺失的不同后果分别推出。尤其要分辨对个别东西害怕与整个存在震动。
+
+**相关校读证明**　[PhG.discipline](../companion/PhG.md#s17)
 
 ## 从双向行动反查单边承认
 
@@ -1475,6 +1493,8 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 ~~~
 
 **范围**　后半是经典排中律，对任何谓词都成立。它没有证明同一前提下两种情况分别可行。若要主张未决定，仍须两种见证。
+
+**相关校读证明**　[PhG.opposedAndIdentified](../companion/PhG.md#s11)
 
 ### 0839
 
@@ -1760,6 +1780,8 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **范围**　用到了确信必说的方向。只要求不说违心之言时，还可能对那些误信的事保持沉默。
 
+**相关校读证明**　[PhG.withholdingAnError](../companion/PhG.md#s12) · [PhG.errorsKeptBack](../companion/PhG.md#s13)
+
 ## 把财产制度及其取消分别作无矛盾检验
 
 [审核法律的理性 ¶430，GW 9，233–234 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-430>)
@@ -1799,6 +1821,8 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 ~~~
 
 **范围**　把个案冲突加重为全域相斥。此条件远强于原段所需，不能把两个法的内容到处都写成互斥。
+
+**相关校读证明**　[PhG.conflictInOneAct](../companion/PhG.md#s14)
 
 ## 从伦理位置到人格的普遍有效性
 
@@ -2199,6 +2223,8 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 ~~~
 
 **范围**　数量用自然数，未计总量约束。若按需只要求至少给够，就不能用此充要条件。
+
+**相关校读证明**　[PhG.enoughForEach](../companion/PhG.md#s15)
 
 ### 0880
 
@@ -3095,3 +3121,5 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 ~~~
 
 **范围**　两项直接合取，尚未证明这种情形可实现。需给一例同样承认不变者显现却没有归属的安排，才能检验未决定之处。
+
+**相关校读证明**　[PhG.shapeAndOwner](../companion/PhG.md#s16)
