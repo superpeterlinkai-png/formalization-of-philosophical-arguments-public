@@ -8,7 +8,7 @@
 
 ### opposed
 
-[《试将负量概念引入哲学》第一节，AA II 171.3–27](<https://www.korpora.org/Kant/aa02/171.html>) · [正文第 11 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L11) · [Lean 第 105 行](../arguments/Kant.lean#L105)
+[《试将负量概念引入哲学》第一节，AA II 171.3–25、172.1–6](<https://www.korpora.org/Kant/aa02/171.html>) · [正文第 11 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L11) · [Lean 第 105 行](../arguments/Kant.lean#L105)
 
 > beide Tendenzen sind wahrhafte Prädicate
 
@@ -26,7 +26,7 @@
 
 ### mirror
 
-[《未来形而上学导论》§13，AA IV 286.9–18](<https://www.korpora.org/Kant/aa04/286.html>) · [正文第 17 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L17) · [Lean 第 26 行](../arguments/Kant.lean#L26)
+[《未来形而上学导论》§13，AA IV 286.9–20、25–31](<https://www.korpora.org/Kant/aa04/286.html>) · [正文第 17 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L17) · [Lean 第 26 行](../arguments/Kant.lean#L26)
 
 > im Spiegel eine linke
 
@@ -40,7 +40,7 @@
 
 **回译**　两组各有四个标记的点，两两距离的平方全相同，三个向量的行列式分别为六和负六。不存在只据这张表就能对一切配置给出该行列式的函数。
 
-**范围**　此处固定了标记的对应，并选用三维整数坐标和有向量。要把例子接到重合问题，还要说明容许的刚体运动何以保持取向。它没有裁决空间是否独立存在。
+**范围**　此处固定了标记的对应，选用三维整数坐标，以行列式的正负记录取向。要把例子接到重合问题，还要说明容许的刚体运动何以保持取向。它没有裁决空间是否独立存在。
 
 ### markedReflection
 
@@ -48,15 +48,15 @@
 
 > ihr Bild im Spiegel
 
-镜子里的手同原手极相像，却分左右。
+它在镜中的影像。
 
-选点作标记，可以检查所说的相同守住了哪些关系。
+康德说右手的镜像是左手，右耳的镜像是左耳。给四点加上标记，可以逐一核对反射保留的关系。
 
 ~~~lean
 ∀ s : Mark → Point, distances (reflected s) = distances s ∧ oriented (reflected s) = -oriented s ∧ (oriented s ≠ 0 → ¬ ∃ motion : Point → Point, (∀ t, oriented (motion ∘ t) = oriented t) ∧ motion ∘ s = reflected s)
 ~~~
 
-**回译**　任取四个有标记的整点。对第三坐标作反射，保持全距离表而反转六倍有向体积。若原数非零，不存在保持每组标记有向体积的变换把这一组逐点送到镜像。
+**回译**　任取四个有标记的整点。将第三坐标取相反数，所有距离的平方都不变，六倍有向体积则换号。若原数非零，不存在保持每组标记有向体积的变换把这一组逐点送到镜像。
 
 **范围**　变换的保向性在这里列为条件。四点共面时本证明用不到反号的冲突。
 
@@ -76,7 +76,7 @@
 ∀ n : Nat, ∃ L W V : Nat → Prop, (∀ i, i ≤ n → L i ∧ W i ∧ V i) ∧ (∀ i, L i → W i) ∧ ¬ (∀ i, L i → V i)
 ~~~
 
-**回译**　任取一段截至第 n 次的有限记录，两种续法在已记录的每次都同有光照、有升温。一种以后也逢光就升温，另一种至少有一次未如此。
+**回译**　任给截止编号 n，都能造出两种续法。两者从第 0 次到第 n 次都有光照、有升温。一种以后也逢光就升温，另一种至少有一次未如此。
 
 **范围**　两种续法都只谈实然序列。即使第一条在一切时刻为真，还没有给康德所说的必然联结，也没有确立日照的物理条件。
 
@@ -118,7 +118,7 @@
 
 **回译**　设有该物便有迹象，现有迹象。若另有反向规则便可断定有该物。要得双向关系等于排除有迹象而无该物的一切情形。原来的一向容有反例。
 
-**范围**　要在限定场合中排除其他来源。康德在说依经验法则如何越出直接知觉，书中假定的磁性物质没有由此得到物理学证明。
+**范围**　要在限定场合中排除有这种迹象却没有该物质的可能。康德在说依经验法则如何越出直接知觉，书中假定的磁性物质没有由此得到物理学证明。
 
 ### noumenon
 
@@ -174,7 +174,7 @@
 
 **回译**　意见、信念与知识互斥。落在其中一类，恰好是客观不足而意识到相关不足，或主观客观都充足。主观充足、客观不足且未意识到这一点的情形不在这三类里。
 
-**范围**　已在持真的语境中。A 省写意识到本项所说的不足，信念处还要求客观上确实不足。原文的“被认为不足”是否容许主体误判，须另作解释。
+**范围**　已在持真的语境中。A 省写意识到本项所说的不足，信念处还要求客观上确实不足。第 533 页对意见用「自觉」，对信念说「被认为客观上不足」。《什么叫在思维中定向？》AA VIII 141.1–4 也明说信念带有对客观不足的自觉。
 
 ### missing
 
@@ -198,7 +198,7 @@
 
 ### typus
 
-[《实践理性批判》纯粹实践判断力的范型，AA V 69.20–35](<https://www.korpora.org/Kant/aa05/069.html>) · [正文第 93 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L93) · [Lean 第 219 行](../arguments/Kant.lean#L219)
+[《实践理性批判》纯粹实践判断力的范型，AA V 69.20–37、70.1–18](<https://www.korpora.org/Kant/aa05/069.html>) · [正文第 93 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L93) · [Lean 第 219 行](../arguments/Kant.lean#L219)
 
 > du gehörtest mit zu einer solchen Ordnung
 
@@ -222,7 +222,7 @@
 
 幸福与道德性的精确配合。
 
-在一份有限分配表上区分排次相合与逐项按比例相配。表中各项的数值由模型提供。
+把应得与实得按自然数逐项列下去，区分排序相同与各项按同一比例相配。两列数值均由模型给出。
 
 ~~~lean
 ∃ d g : Nat → Nat, (∀ a b, d a < d b ↔ g a < g b) ∧ d 0 = g 0 ∧ d 1 = g 1 ∧ (∀ i, 1 < i → d i ≠ g i) ∧ ¬ (∃ k : Nat, ∀ i, g i = k * d i)
@@ -230,7 +230,7 @@
 
 **回译**　应得与实得的序完全相同，前两项也对得上。此后可以项项不同，且没有统一的自然数倍数可换算。
 
-**范围**　用整数量表加强了原文。论证没有预先许诺德性可精确量化，也没有从次序的不足唯一推出配称必须由何者实现。
+**范围**　模型另设了自然数刻度。论证没有预先许诺德性可精确量化，也没有从次序的不足唯一推出配称必须由何者实现。
 
 ## 再看房屋，再看一棵树
 
@@ -288,7 +288,7 @@
 
 > den Apfel aus der Hand
 
-把苹果从手中取走。
+把苹果从我手中拧走。
 
 康德考察外在物归我所有的含义。即使眼下未持有，对它的使用仍可能侵害我的权利。
 
@@ -308,7 +308,7 @@
 
 暂时在法权上成立的占有。
 
-将各方分头设想有利裁定的条件同能够共同接受的一个裁定相核对。
+每项主张各有一个支持它的可能裁定，仍须另查能否有一个裁定同时支持两项。
 
 ~~~lean
 ∃ R : Bool → Bool → Prop, (∀ x, ∃ d, R x d) ∧ (∀ d, ∃ x, R x d) ∧ (∀ d x y, R x d → R y d → x = y) ∧ ¬ (∃ d, ∀ x, R x d)
@@ -358,7 +358,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### priority
 
-[《单纯理性限度内的宗教》第一篇，AA VI 36.14–32](<https://www.korpora.org/Kant/aa06/036.html>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L159) · [Lean 第 69 行](../arguments/Kant.lean#L69)
+[《单纯理性限度内的宗教》第一篇，AA VI 36.13–37、37.1–7](<https://www.korpora.org/Kant/aa06/036.html>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L159) · [Lean 第 69 行](../arguments/Kant.lean#L69)
 
 > der Unterordnung (der Form derselben)
 
@@ -370,13 +370,13 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 ∀ {X : Type} (S L G : X → Prop), (∀ x, S x → G x → L x) → (∀ x, S x → (preferred (L x) (G x) true ↔ preferred (L x) (G x) false)) ∧ ((∀ x, preferred (L x) (G x) true ↔ preferred (L x) (G x) false) ↔ ∀ x, G x → L x)
 ~~~
 
-**回译**　就有利可图才考虑的行为，一种规则还要求合法，另一种只要有利即可。若已见的有利行为都合法，两规则在所见范围内相同。要处处相同，恰须处处有利即合法。
+**回译**　在逐利选择中，一条规则要求有利可图且合乎道德法则，另一条只要求有利可图。若所见的有利行为都合乎法则，两规则在所见范围内判断相同。两条规则在所有场合都相同，当且仅当凡有利的行为都合乎法则。
 
 **范围**　仅建模追逐利益时的许可门槛，未描述积极义务及无利时的抉择。两条规则由重建者规定。未由此诊断任何人的心术或根本恶。
 
 ### arrears
 
-[《单纯理性限度内的宗教》第二篇，AA VI 72.9–20](<https://www.korpora.org/Kant/aa06/072.html>) · [正文第 163 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L163) · [Lean 第 357 行](../arguments/Kant.lean#L357)
+[《单纯理性限度内的宗教》第二篇，AA VI 72.5–22](<https://www.korpora.org/Kant/aa06/072.html>) · [正文第 163 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L163) · [Lean 第 357 行](../arguments/Kant.lean#L357)
 
 > keinen Überschuß
 
@@ -390,11 +390,13 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 **回译**　每期所做都不超过当期所当做的，把各期超出部分相加，到任何有限期都为零。给定正数的旧欠，没有哪一期结余够用。
 
-**范围**　沿用文中随即受到限制的债务类比。先前罪责不能让他人代偿是另一个判断，不能靠自然数减法推出。
+**范围**　沿用文中随即受到限制的债务类比。罪责不能交给无辜者代偿，另有其理由。第 75 页说因恩典而归算的那一份超出行为的功绩，未计入按期累加的 extra。
+
+## 伦理共同体与教会信仰
 
 ### membership
 
-[《单纯理性限度内的宗教》第三篇，AA VI 96–98](<https://www.korpora.org/Kant/aa06/096.html>) · [正文第 165 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L165) · [Lean 第 303 行](../arguments/Kant.lean#L303)
+[《单纯理性限度内的宗教》第三篇，AA VI 96–98](<https://www.korpora.org/Kant/aa06/096.html>) · [正文第 181 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L181) · [Lean 第 303 行](../arguments/Kant.lean#L303)
 
 > völlig frei
 
@@ -414,7 +416,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### franchise
 
-[《道德形而上学》法权论 §46，AA VI 314–315](<https://www.korpora.org/Kant/aa06/315.html>) · [正文第 181 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L181) · [Lean 第 94 行](../arguments/Kant.lean#L94)
+[《道德形而上学》法权论 §46，AA VI 314–315](<https://www.korpora.org/Kant/aa06/315.html>) · [正文第 199 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L199) · [Lean 第 94 行](../arguments/Kant.lean#L94)
 
 > passiven Zustande zu dem activen empor arbeiten zu können
 
@@ -442,7 +444,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### visit
 
-[《论永久和平》第三项正式条款，AA VIII 358.1–10](<https://www.korpora.org/Kant/aa08/358.html>) · [正文第 191 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L191) · [Lean 第 82 行](../arguments/Kant.lean#L82)
+[《论永久和平》第三项正式条款，AA VIII 358.1–10](<https://www.korpora.org/Kant/aa08/358.html>) · [正文第 209 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L209) · [Lean 第 82 行](../arguments/Kant.lean#L82)
 
 > wenn es ohne seinen Untergang geschehen kann
 
@@ -460,7 +462,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### spectators
 
-[《学部之争》第二篇 §6，AA VII 85–86](<https://www.korpora.org/Kant/aa07/085.html>) · [正文第 193 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L193) · [Lean 第 329 行](../arguments/Kant.lean#L329)
+[《学部之争》第二篇 §6，AA VII 85–86](<https://www.korpora.org/Kant/aa07/085.html>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L211) · [Lean 第 329 行](../arguments/Kant.lean#L329)
 
 > mag gelingen oder scheitern
 
@@ -480,13 +482,13 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### observed
 
-[《实用人类学》序，AA VII 121.1–9](<https://www.korpora.org/Kant/aa07/121.html>) · [正文第 199 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L199) · [Lean 第 311 行](../arguments/Kant.lean#L311)
+[《实用人类学》序，AA VII 121.1–9](<https://www.korpora.org/Kant/aa07/121.html>) · [正文第 219 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L219) · [Lean 第 311 行](../arguments/Kant.lean#L311)
 
 > wenn er sich beobachtet, die Triebfedern ruhen
 
 他观察自己时，动机又静止了。
 
-反观自己的状态要占去注意力。激情最盛与能够细察自身的时刻可能恰好错开。
+康德特别举情动中的自观。动因正起作用的时候，恰好顾不上观察自己。
 
 ~~~lean
 ∀ {T : Type} (A O : T → Prop), (∀ i, A i → ¬ O i) → ∀ t, A t → ∃ f g : T → Nat, (∀ i, O i → f i = g i) ∧ f t ≠ g t ∧ (∀ i, A i → f i < g i) ∧ ¬ (∀ i, A i → O i)
@@ -498,11 +500,11 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### bells
 
-[《实用人类学》§2，AA VII 129](<https://www.korpora.org/Kant/aa07/129.html>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L203) · [Lean 第 322 行](../arguments/Kant.lean#L322)
+[《实用人类学》§2，AA VII 129](<https://www.korpora.org/Kant/aa07/129.html>) · [正文第 225 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L225) · [Lean 第 322 行](../arguments/Kant.lean#L322)
 
 > das Hören wirklich gezogener Glocken
 
-听到确实有人敲响的钟。
+听到确实有人拉响的钟声。
 
 康德举耳鸣与钟声的例子，说明征询旁人的判断怎样帮助发现自己判断中的错误。
 
@@ -510,15 +512,15 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 (∀ r a b : Bool, ¬ (a ∧ b) → (reports r a b = (true,true) ↔ r = true)) ∧ reports false true true = reports true false false ∧ ¬ (∀ r a b : Bool, reports r a b = (true,true) → r = true)
 ~~~
 
-**回译**　设真响两人必闻，无钟声时各有可能误听。若两人不会同时误听，双报告与真响等价。放宽条件，二人都误听与确有钟声可以给出相同报告。
+**回译**　设真响两人必闻，无钟声时各有可能误听。若两人不会一同误听，两人都报告听见当且仅当钟真响了。若容许一同误听，两人误听和真响而两人没误听给出相同的肯定报告，凭这份报告便不能断定钟一定响过。
 
-**范围**　排除两人同时出错强于统计独立。康德建议多方核对，未主张只要获得附和就取得知识。
+**范围**　这里假定钟未响时两人的误听互斥。若两人各有正的误听概率，统计独立就会给同时误听留下正概率。康德建议多方核对，未主张只要获得附和就取得知识。
 
 ## 未写完的过渡
 
 ### physics
 
-[《遗著》第五卷束第四张，AA XXI 524–526](<https://www.korpora.org/Kant/aa21/525.html>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L211) · [Lean 第 341 行](../arguments/Kant.lean#L341)
+[《遗著》第五卷束第四张，AA XXI 524–526](<https://www.korpora.org/Kant/aa21/525.html>) · [正文第 233 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L233) · [Lean 第 341 行](../arguments/Kant.lean#L341)
 
 > gleich als a priori gegeben
 

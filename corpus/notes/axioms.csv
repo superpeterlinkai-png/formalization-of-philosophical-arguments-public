@@ -504,6 +504,10 @@ checks/Hartogs.lean,Recheck.Hartogs.previous,
 checks/Hartogs.lean,Recheck.Hartogs.bernstein,
 checks/Hartogs.lean,Recheck.Hartogs.bothWays,
 checks/Hartogs.lean,Recheck.Hartogs.unequal,
+checks/Hume.lean,Recheck.HumeStudy.loss,
+checks/Hume.lean,Recheck.HumeStudy.bedside,
+checks/Hume.lean,Recheck.HumeStudy.condition,"propext, Classical.choice, Quot.sound"
+checks/Hume.lean,Recheck.HumeStudy.samePossibilities,"propext, Classical.choice, Quot.sound"
 checks/Husserl.lean,Recheck.HusserlStudy.Comparison.sameTerms,propext
 checks/Husserl.lean,Recheck.HusserlStudy.directionOfComparison,"propext, Classical.choice, Quot.sound"
 checks/Husserl.lean,Recheck.HusserlStudy.selfComparisons,"Quot.sound, propext"
@@ -601,6 +605,11 @@ checks/KU.lean,Recheck.KU.honestAndUncertain,
 checks/KU.lean,Recheck.KU.hopeAndOrder,
 checks/KU.lean,Recheck.KU.rootlessReport,
 checks/KU.lean,Recheck.KU.testimony,
+checks/KantStudy.lean,Recheck.KantStudy.penaltyByAspect,
+checks/KantStudy.lean,Recheck.KantStudy.sameBearer,
+checks/KantStudy.lean,Recheck.KantStudy.sameTotalAndOrder,"propext, Classical.choice, Quot.sound"
+checks/KantStudy.lean,Recheck.KantStudy.disjointErrors,propext
+checks/KantStudy.lean,Recheck.KantStudy.sameErrorRates,
 checks/KpV.lean,Recheck.KpV.counsel,
 checks/KpV.lean,Recheck.KpV.knownToEach,
 checks/KpV.lean,Recheck.KpV.proofOfDeposit,
@@ -625,6 +634,11 @@ checks/KrV.lean,Recheck.KrV.repeatedMark,
 checks/KrV.lean,Recheck.KrV.distinctDegrees,"propext, Classical.choice, Quot.sound"
 checks/KrV.lean,Recheck.KrV.oneEarlierMatch,
 checks/KrV.lean,Recheck.KrV.emptyPrefix,
+checks/Leibniz.lean,Recheck.LeibnizStudy.needleCriterion,
+checks/Leibniz.lean,Recheck.LeibnizStudy.antecedentDifference,
+checks/Leibniz.lean,Recheck.LeibnizStudy.sleepingCases,
+checks/Leibniz.lean,Recheck.LeibnizStudy.bestWithRestFixed,
+checks/Leibniz.lean,Recheck.LeibnizStudy.jointImprovement,"propext, Classical.choice, Quot.sound"
 checks/Limits.lean,Recheck.Limits.failure,"propext, Classical.choice, Quot.sound"
 checks/Limits.lean,Recheck.Limits.wide,
 checks/Limits.lean,Recheck.Limits.closedInput,"Classical.choice, propext, Quot.sound"

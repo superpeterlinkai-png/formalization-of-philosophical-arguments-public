@@ -34,7 +34,7 @@
 
 ### perfections
 
-[1676 年《至完善者存在》，A VI.3，N.81，第 578–579 页](<https://www.uni-muenster.de/Leibniz/DatenVI3/A_VI_3.pdf#page=610>) · [正文第 41 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L41) · [Lean 第 91 行](../arguments/Leibniz.lean#L91)
+[1676 年《最完满者存在》，A VI.3，N.81，第 578–579 页](<https://www.uni-muenster.de/Leibniz/DatenVI3/A_VI_3.pdf#page=610>) · [正文第 41 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L41) · [Lean 第 91 行](../arguments/Leibniz.lean#L91)
 
 > non posse demonstrari sine resolutione
 
@@ -110,7 +110,7 @@ contains (130,35) (13,5) ∧ contains (130,35) (10,7) ∧ clash (130,35) ∧ ¬ 
 
 ### meeting
 
-[《论动力学》第二篇，质量三、二的会碰例，GM VI](<https://fr.wikisource.org/wiki/Essay_de_dynamique_sur_les_lois_du_mouvement>) · [正文第 71 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L71) · [Lean 第 133 行](../arguments/Leibniz.lean#L133)
+[《论动力学》第二篇，质量三、二的相遇例，GM VI 第 219 页](<https://fr.wikisource.org/wiki/Essay_de_dynamique_sur_les_lois_du_mouvement>) · [正文第 71 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L71) · [Lean 第 133 行](../arguments/Leibniz.lean#L133)
 
 > A de masse 3 vistesse 2, et B de masse 2 vistesse 3
 
@@ -128,7 +128,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### transport
 
-[同篇，运送一百磅到一里外的例子](<https://fr.wikisource.org/wiki/Essay_de_dynamique_sur_les_lois_du_mouvement>) · [正文第 73 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L73) · [Lean 第 143 行](../arguments/Leibniz.lean#L143)
+[同篇，运送一百磅到一法里外的例子，GM VI 第 221 页](<https://fr.wikisource.org/wiki/Essay_de_dynamique_sur_les_lois_du_mouvement>) · [正文第 73 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L73) · [Lean 第 143 行](../arguments/Leibniz.lean#L143)
 
 > l’action du premier est double de celle du second
 
@@ -168,13 +168,13 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### tendency
 
-[答贝尔《历史批判辞典》第二版“罗拉里乌斯”条，比较原子和灵魂](<https://fr.wikisource.org/wiki/R%C3%A9plique_aux_r%C3%A9flexions_contenues_dans_la_seconde_%C3%A9dition_du_Dictionnaire_critique_de_M._Bayle,_article_Rorarius_sur_le_syst%C3%A8me_de_l%E2%80%99harmonie_pr%C3%A9%C3%A9tablie>) · [正文第 91 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L91) · [Lean 第 112 行](../arguments/Leibniz.lean#L112)
+[答贝尔《历史批判辞典》第二版“罗拉里乌斯”条，比较原子和灵魂](<https://fr.wikisource.org/wiki/R%C3%A9plique_aux_r%C3%A9flexions_contenues_dans_la_seconde_%C3%A9dition_du_Dictionnaire_critique_de_M._Bayle,_article_Rorarius_sur_le_syst%C3%A8me_de_l%E2%80%99harmonie_pr%C3%A9%C3%A9tablie>) · [正文第 110 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L110) · [Lean 第 112 行](../arguments/Leibniz.lean#L112)
 
 > une tendance composée
 
 一种含有多重趋向的倾向。
 
-眼前同样感到愉快，心灵中的其余状态和倾向仍可不同。
+贝尔以原子的惯性比拟心灵。莱布尼茨把当下的倾向说成复合的，眼前同样感到愉快，心灵的其余状态和趋向仍可不同。
 
 ~~~lean
 ∃ (F : Bool × Bool → Bool × Bool) (x y : Bool × Bool), x.1 = y.1 ∧ (F x).1 ≠ (F y).1 ∧ F (F x) = x ∧ F (F y) = y ∧ ¬ ∃ g : Bool → Bool, ∀ s, g s.1 = (F s).1
@@ -186,7 +186,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### bearers
 
-[《论普遍精神的学说》后段，异议及其条件](<https://fr.wikisource.org/wiki/Consid%C3%A9rations_sur_la_doctrine_d%E2%80%99un_esprit_universel>) · [正文第 93 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L93) · [Lean 第 124 行](../arguments/Leibniz.lean#L124)
+[《论普遍精神的学说》，Janet 第一卷第 688–689 页，异议及其条件](<https://fr.wikisource.org/wiki/Consid%C3%A9rations_sur_la_doctrine_d%E2%80%99un_esprit_universel>) · [正文第 112 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L112) · [Lean 第 124 行](../arguments/Leibniz.lean#L124)
 
 > tout le contraire dans un autre
 
@@ -206,11 +206,11 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### organism
 
-[《单子论》§§64–67](<https://fr.wikisource.org/wiki/Monadologie_(%C3%89dition_Janet,_1900)>) · [正文第 97 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L97) · [Lean 第 27 行](../arguments/Leibniz.lean#L27)
+[《单子论》§§64–67](<https://fr.wikisource.org/wiki/Monadologie_(%C3%89dition_Janet,_1900)>) · [正文第 116 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L116) · [Lean 第 27 行](../arguments/Leibniz.lean#L27)
 
 > sont encore machines dans leurs moindres parties jusqu’à l’infini
 
-在最细小的部分里仍有机器，如此直到无穷。
+自然的机器在最细小的部分里仍是机器，如此直到无穷。
 
 自然机器同人工机器的区别被用来说明有机体的内部构成。单子的无部分说的是另一种对象。
 
@@ -226,7 +226,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### places
 
-[致克拉克第五文 §47，1716 年](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/9>) · [正文第 107 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L107) · [Lean 第 53 行](../arguments/Leibniz.lean#L53)
+[致克拉克第五文 §47，1716 年](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/9>) · [正文第 126 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L126) · [Lean 第 53 行](../arguments/Leibniz.lean#L53)
 
 > un certain ordre de coexistence
 
@@ -252,7 +252,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### garden
 
-[莱布尼茨致克拉克第四文 §4，海伦豪森花园](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/7>) · [正文第 109 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L109) · [Lean 第 235 行](../arguments/Leibniz.lean#L235)
+[莱布尼茨致克拉克第四文 §4，海伦豪森花园](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/7>) · [正文第 128 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L128) · [Lean 第 235 行](../arguments/Leibniz.lean#L235)
 
 > il courut longtemps en vain pour en chercher
 
@@ -270,7 +270,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### naturalOrder
 
-[莱布尼茨致克拉克第五文 §§21–26，尤其 §25](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/9>) · [正文第 113 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L113) · [Lean 第 218 行](../arguments/Leibniz.lean#L218)
+[莱布尼茨致克拉克第五文 §§21–26，尤其 §25](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/9>) · [正文第 132 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L132) · [Lean 第 218 行](../arguments/Leibniz.lean#L218)
 
 > je ne dis point qu’il soit impossible absolument d’en poser
 
@@ -290,7 +290,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### doubles
 
-[为 Gallois 写的稿本，约 1672 年末，A II 1，第 109 号，第 349 页第 9–17 行](<https://www.uni-muenster.de/Leibniz/DatenII1/ii1c_tl2.pdf#page=13>) · [正文第 121 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L121) · [Lean 第 247 行](../arguments/Leibniz.lean#L247)
+[为 Gallois 写的稿本，约 1672 年末，A II 1，第 109 号，第 349 页第 9–17 行](<https://www.uni-muenster.de/Leibniz/DatenII1/ii1c_tl2.pdf#page=13>) · [正文第 140 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L140) · [Lean 第 247 行](../arguments/Leibniz.lean#L247)
 
 > quia pares sunt dupli numerorum simpliciter
 
@@ -308,7 +308,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### squares
 
-[《论最小与最大，论物体与心灵》，A VI 3，第 5 号，第 98 页](<https://www.uni-muenster.de/Leibniz/DatenVI3/A_VI_3.pdf#page=130>) · [正文第 121 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L121) · [Lean 第 264 行](../arguments/Leibniz.lean#L264)
+[《论最小与最大，论物体与心灵》，A VI 3，第 5 号，第 98 页](<https://www.uni-muenster.de/Leibniz/DatenVI3/A_VI_3.pdf#page=130>) · [正文第 140 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L140) · [Lean 第 264 行](../arguments/Leibniz.lean#L264)
 
 > tot ergo sunt Numeri, quot Numeri quadrati
 
@@ -326,7 +326,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### wholeNumber
 
-[为 Gallois 写的稿本，A II 1，第 352 页第 5–13 行，参第 349 页](<https://www.uni-muenster.de/Leibniz/DatenII1/ii1c_tl2.pdf#page=16>) · [正文第 123 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L123) · [Lean 第 258 行](../arguments/Leibniz.lean#L258)
+[为 Gallois 写的稿本，A II 1，第 352 页第 5–13 行，参第 349 页](<https://www.uni-muenster.de/Leibniz/DatenII1/ii1c_tl2.pdf#page=16>) · [正文第 142 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L142) · [Lean 第 258 行](../arguments/Leibniz.lean#L258)
 
 > omne totum sua parte majus esse
 
@@ -346,13 +346,13 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### assignable
 
-[1712 年《论比例及无穷小方法的真义》，GM V 387–389，原文第五段](<https://monadica.org/t/169-observatio-quod-rationes-sive-proportiones-non-habeant>) · [正文第 131 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L131) · [Lean 第 151 行](../arguments/Leibniz.lean#L151)
+[1712 年《论比例及无穷小方法的真义》，GM V 387–389，原文第五段](<https://monadica.org/t/169-observatio-quod-rationes-sive-proportiones-non-habeant>) · [正文第 150 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L150) · [Lean 第 151 行](../arguments/Leibniz.lean#L151)
 
 > dato quovis minorem
 
 比任意给定的量小。
 
-每给一个正的倒数界，可以另取更小的一项误差。要固定一项误差满足所有的界，取它自己为界便足以检验。
+原文说误差若小于任给量，实际便是零。这里另取正整数倒数来比较。每给一个倒数界，可以另找更小的一项。若说有一项固定的正倒数能小于所有这些界，取它自己作界便可检验。
 
 ~~~lean
 (∀ k : Nat, 0 < k → ∃ n : Nat, 0 < n ∧ 1*k < 1*n) ∧ ¬ (∃ n : Nat, 0 < n ∧ ∀ k : Nat, 0 < k → 1*k < 1*n)
@@ -366,7 +366,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### appraisers
 
-[《人类理智新论》IV.xvi §9，A VI.6 第 465 页](<https://www.uni-muenster.de/Leibniz/DatenVI6/A_VI_6.pdf#page=510>) · [正文第 147 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L147) · [Lean 第 160 行](../arguments/Leibniz.lean#L160)
+[《人类理智新论》IV.xvi §9，A VI.6 第 465 页](<https://www.uni-muenster.de/Leibniz/DatenVI6/A_VI_6.pdf#page=510>) · [正文第 166 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L166) · [Lean 第 160 行](../arguments/Leibniz.lean#L160)
 
 > trois bandes d’estimateurs
 
@@ -384,7 +384,7 @@ A 的质量三、速率二，B 的质量二、速率三。
 
 ### dice
 
-[《人类理智新论》IV.xvi §9，A VI.6 第 466 页，参 Janet 版转录第 431 页](<https://www.uni-muenster.de/Leibniz/DatenVI6/A_VI_6.pdf#page=511>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L149) · [Lean 第 172 行](../arguments/Leibniz.lean#L172)
+[《人类理智新论》IV.xvi §9，A VI.6 第 466 页，参 Janet 版转录第 431 页](<https://www.uni-muenster.de/Leibniz/DatenVI6/A_VI_6.pdf#page=511>) · [正文第 168 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L168) · [Lean 第 172 行](../arguments/Leibniz.lean#L172)
 
 > par 1 et 6, ou 2 et 5, ou 3 et 4
 
@@ -402,13 +402,13 @@ throws.length = 36 ∧ unordered 7 = [(1,6),(2,5),(3,4)] ∧ unordered 9 = [(3,6
 
 ### copies
 
-[《人类理智新论》IV.xvi §11，A VI.6 第 469 页](<https://www.uni-muenster.de/Leibniz/DatenVI6/A_VI_6.pdf#page=514>) · [正文第 151 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L151) · [Lean 第 181 行](../arguments/Leibniz.lean#L181)
+[《人类理智新论》IV.xvi §11，A VI.6 第 469 页](<https://www.uni-muenster.de/Leibniz/DatenVI6/A_VI_6.pdf#page=514>) · [正文第 170 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L170) · [Lean 第 181 行](../arguments/Leibniz.lean#L181)
 
 > tous ceux qui l’ont copié n’y adjoutent aucun poids
 
 凡抄他的人，都没有给此事再加分量。
 
-若一事只有一位古作者作保，后来的多份抄本都来自这份记述，关于该事的证言仍回到同一来源。
+德奥菲勒说，若一事只有一位古作者作保，后来的人都抄他，证言仍回到同一来源。他另举不同民族的史书在不大可能互抄时相合的例子。
 
 ~~~lean
 ∀ {W : Type} (O : W → Bool) (C : Nat → W → Bool), (∀ i x, C i x = O x) → ∀ x y, O x = O y ↔ ∀ i, C i x = C i y
@@ -422,7 +422,7 @@ throws.length = 36 ∧ unordered 7 = [(1,6),(2,5),(3,4)] ∧ unordered 9 = [(3,6
 
 ### reply
 
-[《神义论》前置《论信仰与理性相合》§5](<https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L157) · [Lean 第 206 行](../arguments/Leibniz.lean#L206)
+[《神义论》前置《论信仰与理性相合》§5，Janet 第二卷第 30 页](<https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier>) · [正文第 176 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L176) · [Lean 第 206 行](../arguments/Leibniz.lean#L206)
 
 > soutenir contre les objections
 
@@ -440,7 +440,7 @@ throws.length = 36 ∧ unordered 7 = [(1,6),(2,5),(3,4)] ∧ unordered 9 = [(3,6
 
 ### connectedGoods
 
-[《神义论》第一部 §9](<https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L159) · [Lean 第 40 行](../arguments/Leibniz.lean#L40)
+[《神义论》第一部 §9](<https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier>) · [正文第 178 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L178) · [Lean 第 40 行](../arguments/Leibniz.lean#L40)
 
 > tout est lié dans chacun des mondes possibles
 
@@ -460,7 +460,7 @@ throws.length = 36 ∧ unordered 7 = [(1,6),(2,5),(3,4)] ∧ unordered 9 = [(3,6
 
 ### drum
 
-[《论正义的一般概念》，A IV.10，N.2，第 32–33 页](<https://leibniz-potsdam.bbaw.de/fileadmin/Webdateien/bilder/biv10text.pdf#page=32>) · [正文第 169 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L169) · [Lean 第 189 行](../arguments/Leibniz.lean#L189)
+[《论正义的一般概念》，A IV.10，N.2，第 32 页第 19–22 行](<https://leibniz-potsdam.bbaw.de/fileadmin/Webdateien/bilder/biv10text.pdf#page=32>) · [正文第 188 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L188) · [Lean 第 189 行](../arguments/Leibniz.lean#L189)
 
 > battit le tambour qui arresta la beste
 
@@ -478,7 +478,7 @@ throws.length = 36 ∧ unordered 7 = [(1,6),(2,5),(3,4)] ∧ unordered 9 = [(3,6
 
 ### judge
 
-[同篇第 35 页，赦免罪犯的质疑](<https://leibniz-potsdam.bbaw.de/fileadmin/Webdateien/bilder/biv10text.pdf#page=35>) · [正文第 171 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L171) · [Lean 第 197 行](../arguments/Leibniz.lean#L197)
+[同篇第 35 页第 1–7 行，作者转述换位会导致赦免罪犯的质疑](<https://leibniz-potsdam.bbaw.de/fileadmin/Webdateien/bilder/biv10text.pdf#page=35>) · [正文第 190 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Leibniz.md?plain=1#L190) · [Lean 第 197 行](../arguments/Leibniz.lean#L197)
 
 > pas seulement dans la place du criminel
 

@@ -164,13 +164,13 @@ theorem diminishing :
   rw [Nat.mul_add n, Nat.mul_add n]
   omega
 
-/-- Dissertation §1. A trace of the previous feeling can accompany
-    the other prospect even if the latest prospect is given more weight. -/
+/-- Dissertation §1. Joy and grief linger as the prospect changes.
+    Hume calls the resulting mixtures hope and fear. -/
 theorem traces (remain fresh : Nat) (pos : 0 < remain) (fades : remain < fresh) :
-    ∃ hope fear : Bool → Nat,
-      (∀ t, 0 < hope t ∧ 0 < fear t) ∧
-      (∀ t, hope t + fear t = remain + fresh) ∧
-      hope true > fear true ∧ fear false > hope false := by
+    ∃ joy grief : Bool → Nat,
+      (∀ t, 0 < joy t ∧ 0 < grief t) ∧
+      (∀ t, joy t + grief t = remain + fresh) ∧
+      joy true > grief true ∧ grief false > joy false := by
   refine ⟨fun t => if t then fresh else remain,fun t => if t then remain else fresh,
     ?_,?_,fades,fades⟩
   · intro i; cases i <;> simp <;> omega

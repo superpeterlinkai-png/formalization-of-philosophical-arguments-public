@@ -14,7 +14,7 @@
 
 三角形的三个角彼此相等。
 
-休谟让人先想到等边的一例，故意说错一句关于所有三角形的话，考察怎样想起别的实例。
+休谟让人先想到等边的一例，设想接着作出一句对这幅形象为真、对三角形一般却为假的断言，考察怎样想起别的实例。
 
 ~~~lean
 triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60) ∧ triangle 50 60 70 ∧ ¬ (∀ a b c, triangle a b c → a = b ∧ b = c)
@@ -96,9 +96,9 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 > supported by _moral Evidence_
 
-有或然的事实证据支持。
+有基于经验的事实证据支持。
 
-辩护人说明他质疑“凡有开端皆有因”凭何种证据成立。这里的 moral 同行为上的善恶无关。
+辩护人说明他质疑“凡有开端皆有因”凭何种证据成立。原段还另列感官证据。这里的 moral 同行为善恶无关，靠它得到的确信可以同数学上的确信一样高。
 
 ~~~lean
 ∃ T I D M : Nat → Prop, (∀ i, I i ∨ D i → T i) ∧ (∃ i, T i ∧ M i ∧ ¬ I i ∧ ¬ D i) ∧ (∃ i, ¬ T i ∧ M i) ∧ (∃ i, I i) ∧ (∃ i, D i)
@@ -118,7 +118,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 它转而变为痛苦。
 
-热度增加，手上觉得温暖，愉快随之增多，再加热却会引起疼痛。原文由此限制随强度增减的推断。
+一定的热度使人愉快，调低热度，愉快也减少。若往上调，超过一定限度却会感到痛苦。原文由此限制随强度增减的推断。
 
 ~~~lean
 ∀ k : Nat, 0 < k → (∀ a b, a < b → b ≤ k → pleasant k a < pleasant k b) ∧ 0 < pleasant k k ∧ pleasant k (k+1) < 0 ∧ ¬ (∀ a b, a < b → pleasant k a < pleasant k b)
@@ -162,7 +162,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (die.filter Bool.not).length = 2 ∧ ∃ w : Nat, 4*1 < 2*w
 ~~~
 
-**回译**　六个面中一种图样有两面，另一种数量加倍。若少数的每面另有较大权重，两面也能胜过四面。
+**回译**　六个面中一种图样有两面，另一种数量加倍。若四面每面各重一份，余下两面每面都重过两份，后两面所得总量就超过前四面。
 
 **范围**　需要各面无差别的前提才可用面数代表机会。异权是假设改变，算术没有证明心理上的活泼性恰好成比例。
 
@@ -182,7 +182,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 **回译**　每次若都保留同一断言，无论传几次它仍与首本相合。另设一项细节每次改一单位，过两次或以上便可多于一单位。
 
-**范围**　精确保持强于把执笔者视为同样可信。后例取每次同向改动。两者都不从抄本数目推出原始证人的可靠性。
+**范围**　精确保持强于把执笔者视为同样可信。后例另取一个数字序列，每次同向改动。式里没有规定这个数字取自前面的同一套抄本。两者都不从抄本数目推出原始证人的可靠性。
 
 ### diminishing
 
@@ -238,15 +238,15 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 ∀ r s : Nat, 0 < r → r < s → ∃ H F : Bool → Nat, (∀ i, 0 < H i ∧ 0 < F i) ∧ (∀ i, H i + F i = r+s) ∧ H true > F true ∧ F false > H false
 ~~~
 
-**回译**　余力为正且小于新力，两次合量可以相同，希望和恐惧也都还在，但占上风的感受可以对调。
+**回译**　给两个正数 r < s，可以让两次的喜意与悲意都为正，合量同为 r+s。一次喜意较强，另一次悲意较强。
 
-**范围**　设两种感受能分别计数只为展示重叠。原文还谈混成之感与几率相等时的摇摆，未给恒定总量定律。
+**范围**　这里的 H、F 分别记喜意、悲意。具体构造把 r、s 对调。休谟用希望或恐惧称呼混成的感受。分开计数只为展示重叠。原文还谈混成之感与几率相等时的摇摆，未给恒定总量定律。
 
 ## 道德赞许的一般观点与正义的形成
 
 ### rowers
 
-[《人性论》III.ii.2，T 3.2.2.10，SBN 490](<https://davidhume.org/texts/t/full>) · [正文第 113 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L113) · [Lean 第 33 行](../arguments/Hume.lean#L33)
+[《人性论》III.ii.2，T 3.2.2.10，SBN 490](<https://davidhume.org/texts/t/full>) · [正文第 127 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L127) · [Lean 第 33 行](../arguments/Hume.lean#L33)
 
 > Two men, who pull the oars of a boat
 
@@ -272,7 +272,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### water
 
-[《道德原则研究》M 3.4–6，SBN 184–185](<https://davidhume.org/texts/m/full>) · [正文第 115 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L115) · [Lean 第 181 行](../arguments/Hume.lean#L181)
+[《道德原则研究》M 3.4–6，SBN 184–185](<https://davidhume.org/texts/m/full>) · [正文第 133 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L133) · [Lean 第 181 行](../arguments/Hume.lean#L181)
 
 > a property in water, none in land
 
@@ -292,7 +292,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### rivers
 
-[《道德原则研究》所附《对话》M D.26，SBN 333](<https://davidhume.org/texts/m/full>) · [正文第 123 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L123) · [Lean 第 194 行](../arguments/Hume.lean#L194)
+[《道德原则研究》所附《对话》M D.26，SBN 333](<https://davidhume.org/texts/m/full>) · [正文第 141 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L141) · [Lean 第 194 行](../arguments/Hume.lean#L194)
 
 > the same principle of gravity
 
@@ -312,7 +312,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### vessel
 
-[《论原始契约》OC 24，Miller 475](<https://davidhume.org/texts/empl2/full>) · [正文第 133 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L133) · [Lean 第 45 行](../arguments/Hume.lean#L45)
+[《论原始契约》OC 24，Miller 475](<https://davidhume.org/texts/empl2/full>) · [正文第 151 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L151) · [Lean 第 45 行](../arguments/Hume.lean#L45)
 
 > by remaining in a vessel, freely consents
 
@@ -326,17 +326,17 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 **回译**　若要从留下本身构成自由同意，得有安全离开的选择。有人留船却无此选择，则他未以留下这一点表示自由同意，普遍推论也被反驳。
 
-**范围**　安全退出作为必要条件是从譬喻抽出的解释。没有排除另行明示同意，也不能从这里推出一切政治义务都不存在。
+**范围**　安全退出作为必要条件是从譬喻抽出的解释。第 23 段还说，默许须以当事人相信自己可以选择为条件。没有排除另行明示同意，也不能从这里推出一切政治义务都不存在。
 
 ### petition
 
-[《理想共和国的构想》IPC 11–16，Mil 517](<https://davidhume.org/texts/empl2/full>) · [正文第 139 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L139) · [Lean 第 207 行](../arguments/Hume.lean#L207)
+[《理想共和国的构想》IPC 11–16，Mil 517](<https://davidhume.org/texts/empl2/full>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L157) · [Lean 第 207 行](../arguments/Hume.lean#L207)
 
 > if five counties concur in the same order
 
 若五郡同发一项指令。
 
-元老院拒绝之后，十位元老坚持抗议，或五郡作相同要求，可分别触发送审。
+元老院即使拒绝，十位元老坚持抗议，或五郡发出同一提案指令，都能使议案下送。五郡还能指定交郡行政官还是郡代表。
 
 ~~~lean
 refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d → refer a b → refer c d)
@@ -348,7 +348,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### counties
 
-[同篇 IPC 7–11，Mil 516–517](<https://davidhume.org/texts/empl2/full>) · [正文第 141 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L141) · [Lean 第 223 行](../arguments/Hume.lean#L223)
+[同篇 IPC 7–11，Mil 516–517](<https://davidhume.org/texts/empl2/full>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L159) · [Lean 第 223 行](../arguments/Hume.lean#L223)
 
 > the greater number of counties deciding the question
 
@@ -368,7 +368,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### brokers
 
-[《论贸易的猜忌》JT 6，Mil 330–331](<https://davidhume.org/texts/empl2/full>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L149) · [Lean 第 235 行](../arguments/Hume.lean#L235)
+[《论贸易的猜忌》JT 6，Mil 330–331](<https://davidhume.org/texts/empl2/full>) · [正文第 167 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L167) · [Lean 第 235 行](../arguments/Hume.lean#L235)
 
 > the brokers, and factors, and carriers of others
 
@@ -388,7 +388,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### innocentPreferences
 
-[《论趣味的标准》ST 28–30，Miller 243–244](<https://davidhume.org/texts/empl1/full>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L157) · [Lean 第 55 行](../arguments/Hume.lean#L55)
+[《论趣味的标准》ST 28–30，Miller 243–244](<https://davidhume.org/texts/empl1/full>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L175) · [Lean 第 55 行](../arguments/Hume.lean#L55)
 
 > Such preferences are innocent and unavoidable
 
@@ -408,7 +408,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### influence
 
-[《人类理解研究》E 11.28，SBN 147](<https://davidhume.org/texts/e/full>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L177) · [Lean 第 244 行](../arguments/Hume.lean#L244)
+[《人类理解研究》E 11.28，SBN 147](<https://davidhume.org/texts/e/full>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L195) · [Lean 第 244 行](../arguments/Hume.lean#L244)
 
 > ought to have no influence
 
@@ -428,7 +428,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### clay
 
-[《论灵魂不朽》IS 5，Mil 591–592](<https://davidhume.org/texts/is>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L195) · [Lean 第 279 行](../arguments/Hume.lean#L279)
+[《论灵魂不朽》IS 5，Mil 591–592](<https://davidhume.org/texts/is>) · [正文第 213 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L213) · [Lean 第 279 行](../arguments/Hume.lean#L279)
 
 > a kind of paste or clay
 
@@ -446,7 +446,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### dissolution
 
-[《论灵魂不朽》IS 30–33，Mil 596](<https://davidhume.org/texts/is>) · [正文第 199 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L199) · [Lean 第 254 行](../arguments/Hume.lean#L254)
+[《论灵魂不朽》IS 30–33，Mil 596](<https://davidhume.org/texts/is>) · [正文第 217 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L217) · [Lean 第 254 行](../arguments/Hume.lean#L254)
 
 > by all rules of analogy
 

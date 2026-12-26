@@ -15,9 +15,9 @@
 | **[亚里士多德　从证明的中项到行动中的判断](Aristotle.md)**<br>从月食、雷声的中项读到生物的部分与活动，再看实践智慧怎样辨认眼下该做的事，悲剧怎样组织事件。 | [21 项](parallel/Aristotle.md) | [50 条](../notes/entries/16-Aristotle.md)<br>[原典与补证](../notes/Aristotle.md) |
 | **[笛卡尔　心智的运用、自然研究与生活准则](Descartes.md)**<br>从线段的乘法、蜡与痛觉读到物体碰撞、伊丽莎白来信中的运动方向、心身联合和情感的调节。 | [18 项](parallel/Descartes.md) | [44 条](../notes/entries/17-Descartes.md)<br>[原典与补证](../notes/Descartes.md) |
 | **[斯宾诺莎　自然的因果秩序、人的自由与共同生活](Spinoza.md)**<br>追踪《伦理学》五部里的因果、个体、情感与理智之爱，再读自然史、预言、经文解释和国家的力量。 | [24 项](parallel/Spinoza.md) | [134 条](../notes/entries/18-Spinoza.md)<br>[原典与补证](../notes/Spinoza.md) |
-| **[莱布尼茨　个体的变化与世界的充分理由](Leibniz.md)**<br>从个体概念、偶然真理和理由的追索，读到单子的知觉、连续性、神义论与证言的估价。 | [25 项](parallel/Leibniz.md) | [23 条](../notes/entries/19-Leibniz.md) |
-| **[休谟　经验推论、激情与共同生活](Hume.md)**<br>由缺失的蓝色、因果信念与激情的对象读到正义、政治忠诚、趣味、证言与自然宗教。 | [23 项](parallel/Hume.md) | [23 条](../notes/entries/20-Hume.md) |
-| **[康德　经验的条件、自由的法则与反思判断力](Kant.md)**<br>从星云、镜中的手与致赫尔茨的信读到三部批判、法权、宗教、历史和晚年的过渡手稿。 | [27 项](parallel/Kant.md) | [纯粹理性批判](../notes/entries/01-KrV.md) · [实践理性批判](../notes/entries/02-KpV.md) · [判断力批判](../notes/entries/03-KU.md)（740 条） |
+| **[莱布尼茨　个体的变化与世界的充分理由](Leibniz.md)**<br>从个体概念、偶然真理和理由的追索，读到单子的知觉、连续性、神义论与证言的估价。 | [25 项](parallel/Leibniz.md) | [23 条](../notes/entries/19-Leibniz.md)<br>[原典与补证](../notes/Leibniz.md) |
+| **[休谟　经验推论、激情与共同生活](Hume.md)**<br>由缺失的蓝色、因果信念与激情的对象读到正义、政治忠诚、趣味、证言与自然宗教。 | [23 项](parallel/Hume.md) | [23 条](../notes/entries/20-Hume.md)<br>[原典与补证](../notes/Hume.md) |
+| **[康德　经验的条件、自由的法则与反思判断力](Kant.md)**<br>从星云、镜中的手与致赫尔茨的信读到三部批判、法权、宗教、历史和晚年的过渡手稿。 | [27 项](parallel/Kant.md) | [纯粹理性批判](../notes/entries/01-KrV.md) · [实践理性批判](../notes/entries/02-KpV.md) · [判断力批判](../notes/entries/03-KU.md)（740 条）<br>[原典与补证](../notes/KantStudy.md) |
 | **[黑格尔　意识的经验、思想的规定和自由的制度](Hegel.md)**<br>从爱、意识的经验和逻辑规定读到自然、身体和习惯，接着看自由怎样在法、伦理和精神的活动中展开。 | [25 项](parallel/Hegel.md) | [精神现象学](../notes/entries/04-PhG.md) · [哲学科学全书](../notes/entries/05-Enz.md) · [法哲学原理](../notes/entries/06-GPR.md) · [逻辑学](../notes/entries/07-WdL.md)（1047 条） |
 | **[马克思　劳动、所有权和人们改变生活条件的能力](Marx.md)**<br>林木盗窃法、异化劳动和实践引入社会关系的历史形成。商品形式、剩余劳动、周转、信用和地租分卷讨论。 | [32 项](parallel/Marx.md) | [49 条](../notes/entries/22-Marx.md) |
 | **[弗雷格　证明的书写、数的对象性与指称](Frege.md)**<br>从《概念文字》的式子和计数的概念读到涵义与指称、外延的矛盾、判断和晚年的几何草稿。 | [34 项](parallel/Frege.md) | [571 条](../notes/entries/08-Frege.md) |

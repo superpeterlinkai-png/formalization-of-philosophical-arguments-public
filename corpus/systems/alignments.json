@@ -901,7 +901,7 @@
     "file": "arguments/Leibniz.lean",
     "line": 91,
     "source": "https://www.uni-muenster.de/Leibniz/DatenVI3/A_VI_3.pdf#page=610",
-    "location": "1676 年《至完善者存在》，A VI.3，N.81，第 578–579 页",
+    "location": "1676 年《最完满者存在》，A VI.3，N.81，第 578–579 页",
     "words": "non posse demonstrari sine resolutione",
     "gloss": "不经分析便不能证明。",
     "context": "将两种完善性视作简单、绝对、肯定的性质以后，莱布尼茨分别检验它们的不相容能否自明或经分析而得。",
@@ -957,7 +957,7 @@
     "file": "arguments/Leibniz.lean",
     "line": 133,
     "source": "https://fr.wikisource.org/wiki/Essay_de_dynamique_sur_les_lois_du_mouvement",
-    "location": "《论动力学》第二篇，质量三、二的会碰例，GM VI",
+    "location": "《论动力学》第二篇，质量三、二的相遇例，GM VI 第 219 页",
     "words": "A de masse 3 vistesse 2, et B de masse 2 vistesse 3",
     "gloss": "A 的质量三、速率二，B 的质量二、速率三。",
     "context": "作者让相向的两体在碰撞过程中彼此停住，再比较它们各能完成的外在效果。",
@@ -971,7 +971,7 @@
     "file": "arguments/Leibniz.lean",
     "line": 143,
     "source": "https://fr.wikisource.org/wiki/Essay_de_dynamique_sur_les_lois_du_mouvement",
-    "location": "同篇，运送一百磅到一里外的例子",
+    "location": "同篇，运送一百磅到一法里外的例子，GM VI 第 221 页",
     "words": "l’action du premier est double de celle du second",
     "gloss": "第一人的作用量是第二人的两倍。",
     "context": "运送同一负荷经同一段路，以一小时或两小时完成，作者要求计入完成的快慢。",
@@ -1002,7 +1002,7 @@
     "location": "答贝尔《历史批判辞典》第二版“罗拉里乌斯”条，比较原子和灵魂",
     "words": "une tendance composée",
     "gloss": "一种含有多重趋向的倾向。",
-    "context": "眼前同样感到愉快，心灵中的其余状态和倾向仍可不同。",
+    "context": "贝尔以原子的惯性比拟心灵。莱布尼茨把当下的倾向说成复合的，眼前同样感到愉快，心灵的其余状态和趋向仍可不同。",
     "formula": "∃ (F : Bool × Bool → Bool × Bool) (x y : Bool × Bool), x.1 = y.1 ∧ (F x).1 ≠ (F y).1 ∧ F (F x) = x ∧ F (F y) = y ∧ ¬ ∃ g : Bool → Bool, ∀ s, g s.1 = (F s).1",
     "back": "两状态的显相相同，按同一规律推进一次后显相相反，再推进一次各自复原。只凭显相不能总预测下一显相。",
     "limit": "第二坐标代替未明说的趋向，两步复原是示例构造。没有把灵魂拆成部分，也没有证明前定和谐。"
@@ -1013,7 +1013,7 @@
     "file": "arguments/Leibniz.lean",
     "line": 124,
     "source": "https://fr.wikisource.org/wiki/Consid%C3%A9rations_sur_la_doctrine_d%E2%80%99un_esprit_universel",
-    "location": "《论普遍精神的学说》后段，异议及其条件",
+    "location": "《论普遍精神的学说》，Janet 第一卷第 688–689 页，异议及其条件",
     "words": "tout le contraire dans un autre",
     "gloss": "在另一个人那里想的恰好相反。",
     "context": "莱布尼茨反问，若思想的实体只有一个，何以两人能持相反的信念。保留信念发生的场合后，便能检查把信念只归于所依实体所需的附加条件。",
@@ -1029,7 +1029,7 @@
     "source": "https://fr.wikisource.org/wiki/Monadologie_(%C3%89dition_Janet,_1900)",
     "location": "《单子论》§§64–67",
     "words": "sont encore machines dans leurs moindres parties jusqu’à l’infini",
-    "gloss": "在最细小的部分里仍有机器，如此直到无穷。",
+    "gloss": "自然的机器在最细小的部分里仍是机器，如此直到无穷。",
     "context": "自然机器同人工机器的区别被用来说明有机体的内部构成。单子的无部分说的是另一种对象。",
     "formula": "∀ {X : Type} (P : X → X → Prop) (L : X → Prop), (∀ u, L u → ∃ v, P v u ∧ L v) → ∀ x, L x → ∀ n : Nat, ∃ z, L z ∧ Descent P L x n z",
     "back": "若每个有机体都有一个也是有机体的组成者，从一个给定的有机体可沿这关系走任意给定的有限步，终点仍是有机体。",
@@ -1128,7 +1128,7 @@
     "location": "1712 年《论比例及无穷小方法的真义》，GM V 387–389，原文第五段",
     "words": "dato quovis minorem",
     "gloss": "比任意给定的量小。",
-    "context": "每给一个正的倒数界，可以另取更小的一项误差。要固定一项误差满足所有的界，取它自己为界便足以检验。",
+    "context": "原文说误差若小于任给量，实际便是零。这里另取正整数倒数来比较。每给一个倒数界，可以另找更小的一项。若说有一项固定的正倒数能小于所有这些界，取它自己作界便可检验。",
     "formula": "(∀ k : Nat, 0 < k → ∃ n : Nat, 0 < n ∧ 1*k < 1*n) ∧ ¬ (∃ n : Nat, 0 < n ∧ ∀ k : Nat, 0 < k → 1*k < 1*n)",
     "back": "对每个正整数 k，可另找正整数 n 让 1/n 小于 1/k，却找不到同一个正整数 n 对所有这些界都奏效。",
     "limit": "乘开两个正分母书写严格比较。前式允许误差随要求改变，不能拿它证明固定量为零，也不裁定无穷小的存在方式。"
@@ -1170,7 +1170,7 @@
     "location": "《人类理智新论》IV.xvi §11，A VI.6 第 469 页",
     "words": "tous ceux qui l’ont copié n’y adjoutent aucun poids",
     "gloss": "凡抄他的人，都没有给此事再加分量。",
-    "context": "若一事只有一位古作者作保，后来的多份抄本都来自这份记述，关于该事的证言仍回到同一来源。",
+    "context": "德奥菲勒说，若一事只有一位古作者作保，后来的人都抄他，证言仍回到同一来源。他另举不同民族的史书在不大可能互抄时相合的例子。",
     "formula": "∀ {W : Type} (O : W → Bool) (C : Nat → W → Bool), (∀ i x, C i x = O x) → ∀ x y, O x = O y ↔ ∀ i, C i x = C i y",
     "back": "每份抄件逐处同原件相符，则两种情形能否由全体抄件分辨，恰同能否由原件分辨。",
     "limit": "只比较所载事实。独立目击、抄本异文、鉴别某个原件曾怎样写，均须另给资料。"
@@ -1181,7 +1181,7 @@
     "file": "arguments/Leibniz.lean",
     "line": 206,
     "source": "https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier",
-    "location": "《神义论》前置《论信仰与理性相合》§5",
+    "location": "《神义论》前置《论信仰与理性相合》§5，Janet 第二卷第 30 页",
     "words": "soutenir contre les objections",
     "gloss": "针对反驳作辩护。",
     "context": "《神义论》区分抵挡反驳与从理性证明所信之事。反驳失败时，原主张的真假仍可能有待证明。",
@@ -1209,7 +1209,7 @@
     "file": "arguments/Leibniz.lean",
     "line": 189,
     "source": "https://leibniz-potsdam.bbaw.de/fileadmin/Webdateien/bilder/biv10text.pdf#page=32",
-    "location": "《论正义的一般概念》，A IV.10，N.2，第 32–33 页",
+    "location": "《论正义的一般概念》，A IV.10，N.2，第 32 页第 19–22 行",
     "words": "battit le tambour qui arresta la beste",
     "gloss": "击鼓，使那头象停了下来。",
     "context": "旅行记中的邻人击鼓救下被象追赶的行人。莱布尼茨另设邻人听到呼救、举手可救却故意拒绝的情形。",
@@ -1223,7 +1223,7 @@
     "file": "arguments/Leibniz.lean",
     "line": 197,
     "source": "https://leibniz-potsdam.bbaw.de/fileadmin/Webdateien/bilder/biv10text.pdf#page=35",
-    "location": "同篇第 35 页，赦免罪犯的质疑",
+    "location": "同篇第 35 页第 1–7 行，作者转述换位会导致赦免罪犯的质疑",
     "words": "pas seulement dans la place du criminel",
     "gloss": "不能只把自己放到犯人的位置上。",
     "context": "犯人希望被赦免，关心罪行受惩者又有相反的愿望。法官换位时要考虑各方愿望的根据。",
@@ -1240,7 +1240,7 @@
     "location": "《人性论》T 1.1.7.8，SBN 21",
     "words": "the three angles of a triangle are equal to each other",
     "gloss": "三角形的三个角彼此相等。",
-    "context": "休谟让人先想到等边的一例，故意说错一句关于所有三角形的话，考察怎样想起别的实例。",
+    "context": "休谟让人先想到等边的一例，设想接着作出一句对这幅形象为真、对三角形一般却为假的断言，考察怎样想起别的实例。",
     "formula": "triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60) ∧ triangle 50 60 70 ∧ ¬ (∀ a b c, triangle a b c → a = b ∧ b = c)",
     "back": "正整数度数、三角之和一百八十度。相等时各为六十度。另有五十、六十、七十度的一例，足以排除所有三角形三角相等。",
     "limit": "只检验想起另一例后能否纠错。未证明听到一个词必然唤回全部有关表象。"
@@ -1295,8 +1295,8 @@
     "source": "https://raw.githubusercontent.com/earlytexts/corpus/715f0cb3a15af3d965ba5ae52ae83a155802accd/data/works/hume/lg/1745.mit",
     "location": "1745 年《一位绅士致爱丁堡友人书》§26，回应第二项指控，第 426–427 页",
     "words": "supported by _moral Evidence_",
-    "gloss": "有或然的事实证据支持。",
-    "context": "辩护人说明他质疑“凡有开端皆有因”凭何种证据成立。这里的 moral 同行为上的善恶无关。",
+    "gloss": "有基于经验的事实证据支持。",
+    "context": "辩护人说明他质疑“凡有开端皆有因”凭何种证据成立。原段还另列感官证据。这里的 moral 同行为善恶无关，靠它得到的确信可以同数学上的确信一样高。",
     "formula": "∃ T I D M : Nat → Prop, (∀ i, I i ∨ D i → T i) ∧ (∃ i, T i ∧ M i ∧ ¬ I i ∧ ¬ D i) ∧ (∃ i, ¬ T i ∧ M i) ∧ (∃ i, I i) ∧ (∃ i, D i)",
     "back": "把直观与证明设成保真。有事实证据而不靠这两途的一例可以为真，同时也容许另一个有事实支持的判断最终落空。",
     "limit": "所设第二例特为检验支持与必真之别。书信明确主张那条通则受支持，未断言它会落空。下划线是所链校本的强调标记。"
@@ -1310,7 +1310,7 @@
     "location": "《人性论》T 1.3.15.9，第七条，SBN 174",
     "words": "it degenerates into pain",
     "gloss": "它转而变为痛苦。",
-    "context": "热度增加，手上觉得温暖，愉快随之增多，再加热却会引起疼痛。原文由此限制随强度增减的推断。",
+    "context": "一定的热度使人愉快，调低热度，愉快也减少。若往上调，超过一定限度却会感到痛苦。原文由此限制随强度增减的推断。",
     "formula": "∀ k : Nat, 0 < k → (∀ a b, a < b → b ≤ k → pleasant k a < pleasant k b) ∧ 0 < pleasant k k ∧ pleasant k (k+1) < 0 ∧ ¬ (∀ a b, a < b → pleasant k a < pleasant k b)",
     "back": "可给任一正阈值配上反应曲线，阈内越热越愉快，阈值处仍为正，再加一级已为负。不能推出全程递增。",
     "limit": "正负只记感受方向及示意强弱。断崖式下降和具体温标都来自模型。"
@@ -1340,7 +1340,7 @@
     "gloss": "假定其中四个面带有相同的图样。",
     "context": "休谟先将倾向分到各面，再按图样汇集。",
     "formula": "die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (die.filter Bool.not).length = 2 ∧ ∃ w : Nat, 4*1 < 2*w",
-    "back": "六个面中一种图样有两面，另一种数量加倍。若少数的每面另有较大权重，两面也能胜过四面。",
+    "back": "六个面中一种图样有两面，另一种数量加倍。若四面每面各重一份，余下两面每面都重过两份，后两面所得总量就超过前四面。",
     "limit": "需要各面无差别的前提才可用面数代表机会。异权是假设改变，算术没有证明心理上的活泼性恰好成比例。"
   },
   {
@@ -1355,7 +1355,7 @@
     "context": "在原有证据已足的假设下，比较相同种类的传递与每次容许改动的记录。",
     "formula": "∀ {X : Type} (v : Nat → X) (P : X → Prop), (∀ i, P (v i) ↔ P (v (i+1))) → (∀ n, P (v 0) ↔ P (v n)) ∧ (∀ n : Nat, 1 < n → ∃ d : Nat → Nat, (∀ i, d (i+1) = d i + 1) ∧ d n > d 0 + 1)",
     "back": "每次若都保留同一断言，无论传几次它仍与首本相合。另设一项细节每次改一单位，过两次或以上便可多于一单位。",
-    "limit": "精确保持强于把执笔者视为同样可信。后例取每次同向改动。两者都不从抄本数目推出原始证人的可靠性。"
+    "limit": "精确保持强于把执笔者视为同样可信。后例另取一个数字序列，每次同向改动。式里没有规定这个数字取自前面的同一套抄本。两者都不从抄本数目推出原始证人的可靠性。"
   },
   {
     "author": "Hume",
@@ -1396,8 +1396,8 @@
     "gloss": "振动仍保留一点余音。",
     "context": "想象比激情转得快，先前的感受在新的景象出现时还未退尽。",
     "formula": "∀ r s : Nat, 0 < r → r < s → ∃ H F : Bool → Nat, (∀ i, 0 < H i ∧ 0 < F i) ∧ (∀ i, H i + F i = r+s) ∧ H true > F true ∧ F false > H false",
-    "back": "余力为正且小于新力，两次合量可以相同，希望和恐惧也都还在，但占上风的感受可以对调。",
-    "limit": "设两种感受能分别计数只为展示重叠。原文还谈混成之感与几率相等时的摇摆，未给恒定总量定律。"
+    "back": "给两个正数 r < s，可以让两次的喜意与悲意都为正，合量同为 r+s。一次喜意较强，另一次悲意较强。",
+    "limit": "这里的 H、F 分别记喜意、悲意。具体构造把 r、s 对调。休谟用希望或恐惧称呼混成的感受。分开计数只为展示重叠。原文还谈混成之感与几率相等时的摇摆，未给恒定总量定律。"
   },
   {
     "author": "Hume",
@@ -1453,7 +1453,7 @@
     "context": "穷苦的农夫或工匠难以迁离。休谟以睡梦中被抬上船、离船就要葬身海中的旅客作比，质疑由继续居住推到自由同意。",
     "formula": "∀ {P : Type} (S E C : P → Prop), (∀ x, C x → E x) → ∀ p, S p → ¬ E p → ¬ C p ∧ ¬ (∀ x, S x → C x)",
     "back": "若要从留下本身构成自由同意，得有安全离开的选择。有人留船却无此选择，则他未以留下这一点表示自由同意，普遍推论也被反驳。",
-    "limit": "安全退出作为必要条件是从譬喻抽出的解释。没有排除另行明示同意，也不能从这里推出一切政治义务都不存在。"
+    "limit": "安全退出作为必要条件是从譬喻抽出的解释。第 23 段还说，默许须以当事人相信自己可以选择为条件。没有排除另行明示同意，也不能从这里推出一切政治义务都不存在。"
   },
   {
     "author": "Hume",
@@ -1464,7 +1464,7 @@
     "location": "《理想共和国的构想》IPC 11–16，Mil 517",
     "words": "if five counties concur in the same order",
     "gloss": "若五郡同发一项指令。",
-    "context": "元老院拒绝之后，十位元老坚持抗议，或五郡作相同要求，可分别触发送审。",
+    "context": "元老院即使拒绝，十位元老坚持抗议，或五郡发出同一提案指令，都能使议案下送。五郡还能指定交郡行政官还是郡代表。",
     "formula": "refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d → refer a b → refer c d)",
     "back": "十与零、零与五分别达到送审条件，九与四凑在一起未达到。两个数都不减少时，达到过的条件仍然达到。",
     "limit": "只统计按各自手续就同一法案行事的两组人。未把达到送审条件译作法律通过，另有五名本郡代表要求全体审议的程序。"
@@ -1559,7 +1559,7 @@
     "file": "arguments/Kant.lean",
     "line": 105,
     "source": "https://www.korpora.org/Kant/aa02/171.html",
-    "location": "《试将负量概念引入哲学》第一节，AA II 171.3–27",
+    "location": "《试将负量概念引入哲学》第一节，AA II 171.3–25、172.1–6",
     "words": "beide Tendenzen sind wahrhafte Prädicate",
     "gloss": "两种趋向都是实在具有的谓词。",
     "context": "康德把方向相反的等大趋力同一物一面在动一面又在同一意义下不动并置。",
@@ -1573,13 +1573,13 @@
     "file": "arguments/Kant.lean",
     "line": 26,
     "source": "https://www.korpora.org/Kant/aa04/286.html",
-    "location": "《未来形而上学导论》§13，AA IV 286.9–18",
+    "location": "《未来形而上学导论》§13，AA IV 286.9–20、25–31",
     "words": "im Spiegel eine linke",
     "gloss": "在镜中就是一只左手。",
     "context": "康德让右手同它的镜像各据同一空间试试看。讨论的对象是相似、相等和不能重合怎样共存，所要说明的是空间直观的地位。",
     "formula": "(∀ a b, distances (frame 3) a b = distances (frame (-3)) a b) ∧ oriented (frame 3) = 6 ∧ oriented (frame (-3)) = -6 ∧ ¬ ∃ f : (Mark → Mark → Int) → Int, ∀ s, f (distances s) = oriented s",
     "back": "两组各有四个标记的点，两两距离的平方全相同，三个向量的行列式分别为六和负六。不存在只据这张表就能对一切配置给出该行列式的函数。",
-    "limit": "此处固定了标记的对应，并选用三维整数坐标和有向量。要把例子接到重合问题，还要说明容许的刚体运动何以保持取向。它没有裁决空间是否独立存在。"
+    "limit": "此处固定了标记的对应，选用三维整数坐标，以行列式的正负记录取向。要把例子接到重合问题，还要说明容许的刚体运动何以保持取向。它没有裁决空间是否独立存在。"
   },
   {
     "author": "Kant",
@@ -1589,10 +1589,10 @@
     "source": "https://www.korpora.org/Kant/aa04/286.html",
     "location": "《导论》§13，AA IV 286，手与镜像",
     "words": "ihr Bild im Spiegel",
-    "gloss": "镜子里的手同原手极相像，却分左右。",
-    "context": "选点作标记，可以检查所说的相同守住了哪些关系。",
+    "gloss": "它在镜中的影像。",
+    "context": "康德说右手的镜像是左手，右耳的镜像是左耳。给四点加上标记，可以逐一核对反射保留的关系。",
     "formula": "∀ s : Mark → Point, distances (reflected s) = distances s ∧ oriented (reflected s) = -oriented s ∧ (oriented s ≠ 0 → ¬ ∃ motion : Point → Point, (∀ t, oriented (motion ∘ t) = oriented t) ∧ motion ∘ s = reflected s)",
-    "back": "任取四个有标记的整点。对第三坐标作反射，保持全距离表而反转六倍有向体积。若原数非零，不存在保持每组标记有向体积的变换把这一组逐点送到镜像。",
+    "back": "任取四个有标记的整点。将第三坐标取相反数，所有距离的平方都不变，六倍有向体积则换号。若原数非零，不存在保持每组标记有向体积的变换把这一组逐点送到镜像。",
     "limit": "变换的保向性在这里列为条件。四点共面时本证明用不到反号的冲突。"
   },
   {
@@ -1606,7 +1606,7 @@
     "gloss": "阳光照在石头上，石头就热起来。",
     "context": "康德让观察者多次见到这样的相随，再改说太阳使石头变热。后一说法把联结置于原因概念之下。",
     "formula": "∀ n : Nat, ∃ L W V : Nat → Prop, (∀ i, i ≤ n → L i ∧ W i ∧ V i) ∧ (∀ i, L i → W i) ∧ ¬ (∀ i, L i → V i)",
-    "back": "任取一段截至第 n 次的有限记录，两种续法在已记录的每次都同有光照、有升温。一种以后也逢光就升温，另一种至少有一次未如此。",
+    "back": "任给截止编号 n，都能造出两种续法。两者从第 0 次到第 n 次都有光照、有升温。一种以后也逢光就升温，另一种至少有一次未如此。",
     "limit": "两种续法都只谈实然序列。即使第一条在一切时刻为真，还没有给康德所说的必然联结，也没有确立日照的物理条件。"
   },
   {
@@ -1635,7 +1635,7 @@
     "context": "以铁屑运动为迹象，解释尚未直接知觉的对象何以能被认作现实。",
     "formula": "∀ {W : Type} (S C : W → Prop), (∀ i, C i → S i) → ∀ u, S u → ((∀ i, S i → C i) → C u) ∧ ((∀ i, S i ↔ C i) ↔ ¬ ∃ i, S i ∧ ¬ C i) ∧ (∃ s c : Bool → Prop, (∀ i, c i → s i) ∧ s true ∧ ¬ c true ∧ c false)",
     "back": "设有该物便有迹象，现有迹象。若另有反向规则便可断定有该物。要得双向关系等于排除有迹象而无该物的一切情形。原来的一向容有反例。",
-    "limit": "要在限定场合中排除其他来源。康德在说依经验法则如何越出直接知觉，书中假定的磁性物质没有由此得到物理学证明。"
+    "limit": "要在限定场合中排除有这种迹象却没有该物质的可能。康德在说依经验法则如何越出直接知觉，书中假定的磁性物质没有由此得到物理学证明。"
   },
   {
     "author": "Kant",
@@ -1677,7 +1677,7 @@
     "context": "意见与信念的说明都涉及主体怎样看待根据的不足。这里将有关不足被本人意识到这一点另记。",
     "formula": "∀ S O A : Prop, ¬ (opines S O A ∧ believes S O A) ∧ ¬ ((opines S O A ∨ believes S O A) ∧ knows S O) ∧ ((opines S O A ∨ believes S O A ∨ knows S O) ↔ (¬ O ∧ A) ∨ (S ∧ O)) ∧ ¬ (opines True False False ∨ believes True False False ∨ knows True False)",
     "back": "意见、信念与知识互斥。落在其中一类，恰好是客观不足而意识到相关不足，或主观客观都充足。主观充足、客观不足且未意识到这一点的情形不在这三类里。",
-    "limit": "已在持真的语境中。A 省写意识到本项所说的不足，信念处还要求客观上确实不足。原文的“被认为不足”是否容许主体误判，须另作解释。"
+    "limit": "已在持真的语境中。A 省写意识到本项所说的不足，信念处还要求客观上确实不足。第 533 页对意见用「自觉」，对信念说「被认为客观上不足」。《什么叫在思维中定向？》AA VIII 141.1–4 也明说信念带有对客观不足的自觉。"
   },
   {
     "author": "Kant",
@@ -1699,7 +1699,7 @@
     "file": "arguments/Kant.lean",
     "line": 219,
     "source": "https://www.korpora.org/Kant/aa05/069.html",
-    "location": "《实践理性批判》纯粹实践判断力的范型，AA V 69.20–35",
+    "location": "《实践理性批判》纯粹实践判断力的范型，AA V 69.20–37、70.1–18",
     "words": "du gehörtest mit zu einer solchen Ordnung",
     "gloss": "你自己也属于这样的秩序。",
     "context": "把对别人的困境漠然以待的准则按自然法则的形式来想，自己将来求助的情形也在其中。",
@@ -1716,10 +1716,10 @@
     "location": "《实践理性批判》最高善，AA V 110、125",
     "words": "genauen Übereinstimmung der Glückseligkeit mit der Sittlichkeit",
     "gloss": "幸福与道德性的精确配合。",
-    "context": "在一份有限分配表上区分排次相合与逐项按比例相配。表中各项的数值由模型提供。",
+    "context": "把应得与实得按自然数逐项列下去，区分排序相同与各项按同一比例相配。两列数值均由模型给出。",
     "formula": "∃ d g : Nat → Nat, (∀ a b, d a < d b ↔ g a < g b) ∧ d 0 = g 0 ∧ d 1 = g 1 ∧ (∀ i, 1 < i → d i ≠ g i) ∧ ¬ (∃ k : Nat, ∀ i, g i = k * d i)",
     "back": "应得与实得的序完全相同，前两项也对得上。此后可以项项不同，且没有统一的自然数倍数可换算。",
-    "limit": "用整数量表加强了原文。论证没有预先许诺德性可精确量化，也没有从次序的不足唯一推出配称必须由何者实现。"
+    "limit": "模型另设了自然数刻度。论证没有预先许诺德性可精确量化，也没有从次序的不足唯一推出配称必须由何者实现。"
   },
   {
     "author": "Kant",
@@ -1757,7 +1757,7 @@
     "source": "https://www.korpora.org/Kant/aa06/248.html",
     "location": "《道德形而上学》法权论私法，AA VI 245–248",
     "words": "den Apfel aus der Hand",
-    "gloss": "把苹果从手中取走。",
+    "gloss": "把苹果从我手中拧走。",
     "context": "康德考察外在物归我所有的含义。即使眼下未持有，对它的使用仍可能侵害我的权利。",
     "formula": "∀ {T : Type} (H M U P W : T → Prop) (a b : T), H a → ¬ H b → M a → (M a → M b) → U b → ¬ P b → (∀ i, M i → U i → ¬ P i → W i) → a ≠ b ∧ W b ∧ ¬ (∀ i, M i ↔ H i) ∧ ¬ (∀ i, W i → H i)",
     "back": "甲时在手，乙时不在手。给定原有权利延续、乙时他人未经同意使用，依侵害标准两时有别，乙时已有侵害。权利与持有不同延，受此侵害也不以当下持有为必要。",
@@ -1772,7 +1772,7 @@
     "location": "《道德形而上学》法权论私法，AA VI 256–257",
     "words": "ein provisorisch rechtlicher Besitz",
     "gloss": "暂时在法权上成立的占有。",
-    "context": "将各方分头设想有利裁定的条件同能够共同接受的一个裁定相核对。",
+    "context": "每项主张各有一个支持它的可能裁定，仍须另查能否有一个裁定同时支持两项。",
     "formula": "∃ R : Bool → Bool → Prop, (∀ x, ∃ d, R x d) ∧ (∀ d, ∃ x, R x d) ∧ (∀ d x y, R x d → R y d → x = y) ∧ ¬ (∃ d, ∀ x, R x d)",
     "back": "有两项竞争的主张，每项各有相符的可能裁定，每一裁定只容一项，没有兼容两项的裁定。",
     "limit": "这是对“可以相合”的一种薄弱读法。康德对暂时占有另有先占及愿进入公共状态等要求，例子未赋给双方同等权利。"
@@ -1811,12 +1811,12 @@
     "file": "arguments/Kant.lean",
     "line": 69,
     "source": "https://www.korpora.org/Kant/aa06/036.html",
-    "location": "《单纯理性限度内的宗教》第一篇，AA VI 36.14–32",
+    "location": "《单纯理性限度内的宗教》第一篇，AA VI 36.13–37、37.1–7",
     "words": "der Unterordnung (der Form derselben)",
     "gloss": "所取决的是从属的次序，也就是准则的形式。",
     "context": "两种动因都在场。就所取的有利行为，看一个人是否以合乎法则为追求利益的条件。康德随即注意到外在举止也可能合乎法则。",
     "formula": "∀ {X : Type} (S L G : X → Prop), (∀ x, S x → G x → L x) → (∀ x, S x → (preferred (L x) (G x) true ↔ preferred (L x) (G x) false)) ∧ ((∀ x, preferred (L x) (G x) true ↔ preferred (L x) (G x) false) ↔ ∀ x, G x → L x)",
-    "back": "就有利可图才考虑的行为，一种规则还要求合法，另一种只要有利即可。若已见的有利行为都合法，两规则在所见范围内相同。要处处相同，恰须处处有利即合法。",
+    "back": "在逐利选择中，一条规则要求有利可图且合乎道德法则，另一条只要求有利可图。若所见的有利行为都合乎法则，两规则在所见范围内判断相同。两条规则在所有场合都相同，当且仅当凡有利的行为都合乎法则。",
     "limit": "仅建模追逐利益时的许可门槛，未描述积极义务及无利时的抉择。两条规则由重建者规定。未由此诊断任何人的心术或根本恶。"
   },
   {
@@ -1825,13 +1825,13 @@
     "file": "arguments/Kant.lean",
     "line": 357,
     "source": "https://www.korpora.org/Kant/aa06/072.html",
-    "location": "《单纯理性限度内的宗教》第二篇，AA VI 72.9–20",
+    "location": "《单纯理性限度内的宗教》第二篇，AA VI 72.5–22",
     "words": "keinen Überschuß",
     "gloss": "没有结余。",
     "context": "改过以后做足分内的善行，每期履行的仍是当期所欠。康德以偿债说明旧日罪责给更新心术者留下的困难。",
     "formula": "∀ f g : Nat → Nat, ∀ q : Nat, 0 < q → (∀ i, f i ≤ g i) → (∀ n, extra f g n = 0) ∧ ¬ (∃ n, q ≤ extra f g n) ∧ (∀ n, extra f g n < q)",
     "back": "每期所做都不超过当期所当做的，把各期超出部分相加，到任何有限期都为零。给定正数的旧欠，没有哪一期结余够用。",
-    "limit": "沿用文中随即受到限制的债务类比。先前罪责不能让他人代偿是另一个判断，不能靠自然数减法推出。"
+    "limit": "沿用文中随即受到限制的债务类比。罪责不能交给无辜者代偿，另有其理由。第 75 页说因恩典而归算的那一份超出行为的功绩，未计入按期累加的 extra。"
   },
   {
     "author": "Kant",
@@ -1898,7 +1898,7 @@
     "location": "《实用人类学》序，AA VII 121.1–9",
     "words": "wenn er sich beobachtet, die Triebfedern ruhen",
     "gloss": "他观察自己时，动机又静止了。",
-    "context": "反观自己的状态要占去注意力。激情最盛与能够细察自身的时刻可能恰好错开。",
+    "context": "康德特别举情动中的自观。动因正起作用的时候，恰好顾不上观察自己。",
     "formula": "∀ {T : Type} (A O : T → Prop), (∀ i, A i → ¬ O i) → ∀ t, A t → ∃ f g : T → Nat, (∀ i, O i → f i = g i) ∧ f t ≠ g t ∧ (∀ i, A i → f i < g i) ∧ ¬ (∀ i, A i → O i)",
     "back": "若动机发动时无自观，且有发动的一刻，便有两种记录在所有自观时刻相同，恰在那一刻能有差别，乃至在全部发动时刻都高低有别。自观未覆盖所有发动时刻。",
     "limit": "按序言所举困难取无交叠的极端情形。没有否认回忆、旁人的叙述和改进观察条件可以增添知识。"
@@ -1911,11 +1911,11 @@
     "source": "https://www.korpora.org/Kant/aa07/129.html",
     "location": "《实用人类学》§2，AA VII 129",
     "words": "das Hören wirklich gezogener Glocken",
-    "gloss": "听到确实有人敲响的钟。",
+    "gloss": "听到确实有人拉响的钟声。",
     "context": "康德举耳鸣与钟声的例子，说明征询旁人的判断怎样帮助发现自己判断中的错误。",
     "formula": "(∀ r a b : Bool, ¬ (a ∧ b) → (reports r a b = (true,true) ↔ r = true)) ∧ reports false true true = reports true false false ∧ ¬ (∀ r a b : Bool, reports r a b = (true,true) → r = true)",
-    "back": "设真响两人必闻，无钟声时各有可能误听。若两人不会同时误听，双报告与真响等价。放宽条件，二人都误听与确有钟声可以给出相同报告。",
-    "limit": "排除两人同时出错强于统计独立。康德建议多方核对，未主张只要获得附和就取得知识。"
+    "back": "设真响两人必闻，无钟声时各有可能误听。若两人不会一同误听，两人都报告听见当且仅当钟真响了。若容许一同误听，两人误听和真响而两人没误听给出相同的肯定报告，凭这份报告便不能断定钟一定响过。",
+    "limit": "这里假定钟未响时两人的误听互斥。若两人各有正的误听概率，统计独立就会给同时误听留下正概率。康德建议多方核对，未主张只要获得附和就取得知识。"
   },
   {
     "author": "Kant",

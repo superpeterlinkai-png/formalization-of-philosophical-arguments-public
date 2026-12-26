@@ -10,11 +10,13 @@ from commentary import commentary_chapters, HERE, ROOT, entries, notes, read_lin
 from check_corpus import require
 
 ESSAYS = {
+    "Leibniz": {"Leibniz": "Leibniz"},
+    "Hume": {"Hume": "Hume"},
     "Spinoza": {"Spinoza": "Spinoza"},
     "Descartes": {"Descartes": "Descartes"},
     "Aristotle": {"Aristotle": "Aristotle"},
     "Husserl": {"Husserl": "Husserl"},
-    "Kant": {"Kant-editions": "KrV KpV KU"},
+    "Kant": {"KantStudy": "KantStudy", "Kant-editions": "KrV KpV KU"},
     "Hegel": {"Hegel-editions": "PhG Enz GPR WdL"},
     "Frege": {"Frege-editions": "Frege", "Replay": "Replay", "Magnitudes": "Magnitudes"},
     "Russell": {"RussellOrder": "RussellOrder", "Russell-editions": "Russell", "Cuts": "Ratios Dedekind",
