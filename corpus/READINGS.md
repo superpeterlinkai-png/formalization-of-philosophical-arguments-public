@@ -10,7 +10,7 @@ Each entry starts with the problem in the text. The Chinese rendering states the
 
 [A115–117, section III and the note at A117](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
 
-At A115–117 Kant asks how sensibility, imagination and apperception cooperate in one experience. The note at A117 relates scattered empirical consciousness to one original consciousness. The common subject in this calculation is supplied at that point. The formula starts after the synthesis that makes such belonging possible.
+At A115–117 Kant relates the functions of sense, imagination and apperception to one experience. The note at A117 connects scattered empirical consciousness with one original consciousness. Kant requires that representations be capable of being connected in one consciousness. Our second premise supplies a common subject.
 
 ~~~text
 ∀(R, E, S : 𝒰) (canEnter : R → E → Prop) (belongs : E → S → Prop) (canOwn : S → R → Prop) . (∀(r : R) . ∃(e : E) . canEnter(r, e)) ⟶ (∃(s : S) . ∀(e : E) . belongs(e, s)) ⟶ (∀(r : R) (e : E) (s : S) . canEnter(r, e) ⟶ belongs(e, s) ⟶ canOwn(s, r)) ⟶ (∃(s : S) . ∀(r : R) . canOwn(s, r))
@@ -18,15 +18,15 @@ At A115–117 Kant asks how sensibility, imagination and apperception cooperate 
 
 **回译**　每个表象都能进入某个经验意识。所有经验意识都归于同一个主体。对任意表象、经验意识和主体，若该表象能进入这个意识，而这个意识归于该主体，则该主体能把该表象算作自己的。在这三个前提下，有一个主体能把每个表象都算作自己的。
 
-**范围**　共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论。第三条规则本身更强。综合如何使共同归属成为可能，仍须回到 A115–117。
+**范围**　共同主体由第二个前提给出。只对这个主体要求第三条规则也足够推出结论，原公式则对任意主体要求它。结论说每个表象都能归于同一主体，并未要求同时意识到所有表象。
 
 [Lean · commonApperception](PhilosophyLean/KantCritiques.lean#L3961) · [Scope test](TranslationTests.lean#L16)
 
 ### C02
 
-[A177–178/B220, the principle of the analogies](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
+[A177–178/B219–220, the principle of the Analogies](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
 
-Kant brings the apprehensions under rules that determine how appearances stand to one another in time. The Analogies take up persistence, succession and simultaneity. The numerical tag used here belongs to our illustration. Losing a tag cannot by itself explain the need for any particular rule.
+At A177–178/B219–220 Kant connects the unity of apperception with the requirement that empirical determinations of time stand under general rules. The Analogies concern persistence, succession and simultaneity. In our example the indices are numbers, but the labels placed on them may be of any type.
 
 ~~~text
 Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order(1) ⟶ ¬FormCriterion(order, λ(i : ℕ) . i = 0))
@@ -34,7 +34,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 **回译**　在给定的过去记录里，一个主体伴随所有项。任何把第 0 项和第 1 项标成一样的次序标记，都无法让人只凭标记认出哪一项是第 0 项。
 
-**范围**　例子检验标记遗漏了什么。经验类比还要给出规定现象间时间关系的规则。
+**范围**　同一主体可以伴随记录中的各项。只要给零号与一号的标记相同，任何只读标记的判据都会把两者同等对待。经验类比中规定时间关系的各条规则还须分别论证。
 
 [Lean · unitedYetUndetermined](PhilosophyLean/KantCritiques.lean#L7314)
 
@@ -50,7 +50,7 @@ The second postulate connects actuality with the material conditions of experien
 
 **回译**　从起点沿给定关系有限步能到的范围，包含所有起点，沿该关系再走一步仍在其中。任何满足这两点的范围都包含它。
 
-**范围**　这里证明的是最小闭包。康德的公设还要求说明经验证据怎样同知觉相连。
+**范围**　从起点到自身的零步也算。最小性只相对于所给起点与关系成立，不能据此决定哪些经验法则有资格把两项连起来。
 
 [Lean · leastExtension](PhilosophyLean/KantCritiques.lean#L9582)
 
@@ -58,7 +58,7 @@ The second postulate connects actuality with the material conditions of experien
 
 [A225–226/B272–273, prior to perception and prior to experience](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
 
-The attraction of iron filings makes Kant’s point about the timing of the judgment. We judge the magnetic matter to exist before perceiving it directly because we already have a perception linked to it by an empirical law. Remove that link and the indirect warrant goes with it.
+Kant calls the warrant “comparatively a priori.” From the observed attraction of iron filings we infer the existence of magnetic matter. Given the constitution of our organs, Kant says, direct perception of this matter is impossible for us. A judgment prior to perception of the thing can still rest on an actual perception connected with it under the Analogies.
 
 ~~~text
 ∀(X : 𝒰) (s : Sensibility(X)) (p : Perception(s)) (edge : X → X → Prop) . (∀(y, x : X) . path(p, y, x) ↔ (∃(n : ℕ) . Steps(edge, y, n, x))) ⟶ (∀(x : X) . Actual(p, x) ↔ reached(perceived(p), edge, x))
@@ -66,7 +66,7 @@ The attraction of iron filings makes Kant’s point about the timing of the judg
 
 **回译**　若知觉所用的联系路径恰好等于沿给定关系走有限步，那么按该知觉判为现实的对象，恰好是从某个已知觉对象有限步可达的对象。
 
-**范围**　零步包含直接知觉。铁屑例所依赖的经验法则由路径前提引入。
+**范围**　左边把直接知觉和从所知觉者经许可路径到达的情形合起来。右边用零步保留直接知觉。路径与有限链双向对应是前提，铁屑受吸引与磁性物质的联系须另由经验法则给出。
 
 [Lean · meetActual](PhilosophyLean/KantCritiques.lean#L9597)
 
@@ -74,7 +74,7 @@ The attraction of iron filings makes Kant’s point about the timing of the judg
 
 [A503/B531, the example of smell](<https://kant.bbaw.de/de/abt-i/die-drei-kritiken>)
 
-At A503/B531 Kant changes the scope of the negation. A body with no smell can defeat both positive descriptions. The denial of the first description still holds of it. This prepares the distinction between contradictory and dialectically opposed judgments.
+Kant first keeps the condition of having a smell in both descriptions. A body with no smell meets neither. When the whole description is denied, an odourless body counts among the bodies that are not fragrant. This change in the scope of negation prepares his treatment of the world’s magnitude.
 
 ~~~text
 ∀(D, P : Prop) . ¬(D ∧ P) ∧ ¬(D ∧ ¬P) ↔ ¬D
@@ -82,7 +82,7 @@ At A503/B531 Kant changes the scope of the negation. A body with no smell can de
 
 **回译**　把两种肯定描述分别写成“有气味且好闻”和“有气味且不好闻”。它们同时不成立，当且仅当没有气味。
 
-**范围**　否定整个合取也容许无气味。式中第二种描述已用共同条件下的补项表示，不能直接读成对一切嗅觉经验的分类。
+**范围**　式中固定一个物体，D 表示有气味，P 表示好闻。第二种描述把非 P 限在 D 成立时。否定整个第一种描述则连全无气味也包括在内。原段从每个物体说到有些物体，量词变化在此略去。
 
 [Lean · neither](PhilosophyLean/KantCritiques.lean#L10550)
 
@@ -98,7 +98,7 @@ In applying the example to the world Kant asks what entitled us to treat the ser
 
 **回译**　若无限等于整体已给定并满足某规定，有限等于整体已给定而不满足该规定，则两者都不成立恰好意味着整体未给定。
 
-**范围**　两个等价式是解释前提。世界作为完成的整体能否给定，仍须回到二律背反的论证。
+**范围**　两条释义都把世界当作大小已经确定的全体。否定无限本身尚未肯定有限，后者还肯定了这个全体。世界能否当作如此现成的全体，要回到二律背反的论证。
 
 [Lean · magnitude](PhilosophyLean/KantCritiques.lean#L10571)
 
@@ -108,7 +108,7 @@ In applying the example to the world Kant asks what entitled us to treat the ser
 
 [Preface, pp. 4–5 n. See also §5, pp. 51–52.](<https://www.deutschestextarchiv.de/kant_pvernunft_1788>)
 
-Kant calls freedom the ground of the being of the moral law at AA 5:4 n. The later problem at AA 5:28–29 starts conditionally from the form of legislation. Varying a desire is our test of dependence. It presupposes that the law applies across the situations being compared.
+At AA 5:4 n. Kant calls freedom the ratio essendi of the moral law. Section 5 asks what sort of will could be determined by the mere legislative form of maxims. Our test treats validity for every subject across variations in desire as a necessary feature of the law.
 
 ~~~text
 ∀(A, I, X : 𝒰) (c : Account(A, I, X)) . RationalForm(c) ⟶ ¬Free(c) ⟶ ¬Universal(valid(rule(c)))
@@ -116,7 +116,7 @@ Kant calls freedom the ground of the being of the moral law at AA 5:4 n. The lat
 
 **回译**　假定立法根据若属于形式就不属于显象。若有显象足以立法，该规则便不可能对每个主体在每个情形中都有效。
 
-**范围**　模型中的自由排除显象成为充分立法根据。自由的积极规定和行动的因果过程另须说明。
+**范围**　模型要求质料立法依赖一项可能缺席的欲求。因此普遍效力排除质料立法，再由形式不属显象推出消极意义的自由。定理取其逆否方向。它没有从自由推出道德律，也未把存在根据当成时间上在先的原因。
 
 [Lean · ratioEssendi](PhilosophyLean/KantCritiques.lean#L1641)
 
@@ -132,7 +132,7 @@ At AA 5:4 Kant distinguishes what makes the law possible from how we first recog
 
 **回译**　在允许的每种解释里，立法的形式根据都不属于显象。若其中一种满足普遍效力，又有一种缺少自由，则至少有一种具有自由。原范围不能保证自由，加入普遍效力限制后，剩余解释非空且全都具有自由。
 
-**范围**　这里改变可接受解释的范围。证人在威胁下怎样认识自己的能力，见增补的证人例。
+**范围**　一种许可解释满足普遍效力，因而符合消极自由的条件。另一种许可解释不自由。按普遍效力筛选以后留下的解释至少有一种，而且每一种都符合自由条件。这是重构中对认识根据的理解。附证所说的证人即使不敢预言自己会拒作伪证，也得承认能够拒绝。
 
 [Lean · ratioCognoscendi](PhilosophyLean/KantCritiques.lean#L1654) · [threatenedWitness](Passages.lean#L24)
 
@@ -148,7 +148,7 @@ Kant restricts what theoretical cognition can establish about freedom. We hold a
 
 **回译**　所构造的两种解释具有相同的自然先因。至少一种容许自由，两种合看不能保证自由。只保留满足普遍法则的解释以后，可以保证自由。
 
-**范围**　两种解释来自特定构造，模型没有穷尽对同一行动的解释。
+**范围**　两例的自然前因谓词逐项相同，立法根据分别取形式和质料。前一种解释满足消极自由，后一种不满足。保留普遍有效者以后，前一种仍在。这项构造未穷尽关于同一行动的解释。
 
 [Lean · sameHistory](PhilosophyLean/KantCritiques.lean#L1698)
 
@@ -166,15 +166,15 @@ The antinomy arises because a judgment of taste solicits agreement even though a
 
 **回译**　给定共同的评判条件、一次纯粹鉴赏及无利害快感的说明。若要求普遍赞同需要某个根据，而任何确定的根据都会使本案由概念决定，则存在不确定的根据，且没有确定的根据。
 
-**范围**　从纯粹性到应赞同已经用到快感说明。此处尚未断定该根据永远无法规定。
+**范围**　快感的说明先列出魅力、目的、概念和协调四种解释。纯粹性排除前三种，由协调连同共同条件得到应当赞同。再由普遍要求引进某一根据。式中尚未要求这项根据就是概念，也未由未确定推出不可规定。
 
 [Lean · antinomyOfTaste](PhilosophyLean/KantCritiques.lean#L1196) · [dispute](Passages.lean#L42)
 
 ### C11
 
-[§57, pp. 232–234, why an obscure concept of perfection will not suffice](<https://www.deutschestextarchiv.de/kant_urtheilskraft_1790>)
+[§57, pp. 232–234, a confused concept of perfection and the possibility of proof](<https://www.deutschestextarchiv.de/kant_urtheilskraft_1790>)
 
-Kant considers whether an obscure concept of perfection could ground taste. Such a concept would still be determinable in principle. The proposed route to clarification below spells out a consequence required of that rival account.
+Kant considers a merely confused concept of the understanding, for example a concept of perfection to which the sensible intuition of the beautiful could correspond. It would leave proof possible in principle. Our reconstruction specifies what a successful clarification of such a ground would imply for the judgment under examination.
 
 ~~~text
 ∀(G, X, A, C, W : 𝒰) (t : Taste(A, X, C)) (a : A) (x : X) . Common(t) ⟶ Pure(t, a, x) ⟶ (actual(t, a, x, false) ⟶ Accounted(t, a, x)) ⟶ (∀(grounds, canSpecify : G → Prop) (clarifies : G → W → Prop) . (Exemplary(t, x) ⟶ (∃(g : G) . grounds(g))) ⟶ (∀(g : G) . canSpecify(g) ⟶ (∃(w : W) . clarifies(g, w))) ⟶ (∀(g : G) (w : W) . grounds(g) ⟶ clarifies(g, w) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g) ∧ ¬canSpecify(g)) ∧ ¬(∃(g : G) (w : W) . grounds(g) ∧ clarifies(g, w)))
@@ -182,7 +182,7 @@ Kant considers whether an obscure concept of perfection could ground taste. Such
 
 **回译**　沿用共同条件、纯粹性和快感说明。若普遍赞同要有根据、凡可规定者都可在某情形中得到澄清、澄清任何根据就会使本案由概念决定，则至少一个根据无法规定，且没有任何根据得到澄清。
 
-**范围**　结论依赖两个关于澄清的前提。仅仅尚未说清楚，不足以推出原则上不可规定。
+**范围**　这里给澄清加了两个条件。可规定的候选项在某种情形下能得到澄清。再假定一个根据只要在任一情形下得到澄清，就会使当前判断由概念决定。凭这条跨情形的联系，才从此刻未确定推进到原则上不可规定。
 
 [Lean · indeterminable](PhilosophyLean/KantCritiques.lean#L9247) · [dispute](Passages.lean#L42)
 
@@ -190,7 +190,7 @@ Kant considers whether an obscure concept of perfection could ground taste. Such
 
 [§57, pp. 233–236, resolving the conflict and identifying its ground](<https://www.deutschestextarchiv.de/kant_urtheilskraft_1790>)
 
-Kant can dissolve the contradiction by allowing an indeterminate ground. His suggestion of a supersensible substrate has a further interpretive role. A consistency argument on its own does not select the referent of that suggestion.
+At AA 5:340 Kant says that dissolving the apparent contradiction requires showing how the two claims could be compatible. He considers a concept indeterminable by intuition and speaks of what might be regarded as the supersensible substrate of humanity. Our example tests what the bare existence of such a ground in each interpretation would establish.
 
 ~~~text
 ∃(grounds : 𝔹 → Option(𝔹) → Prop) (canSpecify : Option(𝔹) → Prop) . (∀(w : 𝔹) . (∃(g : Option(𝔹)) . grounds(w, g)) ∧ ¬(∃(g : Option(𝔹)) . grounds(w, g) ∧ canSpecify(g))) ∧ (∃(g : Option(𝔹)) . canSpecify(g)) ∧ ¬(∃(g : Option(𝔹)) . ∀(w : 𝔹) . grounds(w, g))
@@ -198,7 +198,7 @@ Kant can dissolve the contradiction by allowing an indeterminate ground. His sug
 
 **回译**　有一种安排使两个场合各有根据、各自的根据都不可规定。同时有可规定的候选项，却没有一项在两个场合都充当根据。
 
-**范围**　此例检验各有根据能否推出共享同一根据。它没有确定康德所指的超感性基底。
+**范围**　两个场合分别用不同的候选项作根据。另有一项可规定，却不在任一场合充当根据。因此各有不可规定的根据尚不足以认出同一个根据。康德在第 57 节对超感性基底的说明须另读。
 
 [Lean · resolutionWithoutIdentification](PhilosophyLean/KantCritiques.lean#L9273) · [dispute](Passages.lean#L42)
 
@@ -208,7 +208,7 @@ Kant can dissolve the contradiction by allowing an indeterminate ground. His sug
 
 [IV.A, GW 9, 109–114](<https://hegel.idealismedition.com/text.html?work=gw-9>)
 
-Each consciousness sees the other acting as it acts and does what it demands of the other. Restricting a relation to its symmetric part preserves directed acts. The recognition of the other as recognising still requires an account of what each sees.
+Each consciousness sees the other do what it does itself and acts only in so far as the other does the same. At ¶184 Hegel recalls the play of forces, now a process of which the parties themselves are conscious. The calculation retains only the directions of their acts.
 
 ~~~text
 ∀(A : 𝒰) (r, d : A → A → Prop) . (∀(a, b : A) . d(a, b) ⟶ r(a, b)) ⟶ (∀(a, b : A) . d(a, b) ⟶ d(b, a)) ⟶ (∀(a, b : A) . d(a, b) ⟶ Mutual(r, a, b))
@@ -216,7 +216,7 @@ Each consciousness sees the other acting as it acts and does what it demands of 
 
 **回译**　任取一种只包含实际发生的承认行动且具有对称性的关系，它的每一对成员都在原来的行动关系中相互承认。
 
-**范围**　对称性在候选关系上给定。双方怎样在自己的行动中理解对方，超出了这个包含关系。
+**范围**　候选关系中的每个行动都须是实际行动。凭对称性把方向换一次，便得到反向行动。若要说这是最大的对称子关系，还须看到双向关系本身符合这两个条件。附证再考察一方能否辨别对方没有回应的场合。
 
 [Lean · mutual_maximal](PhilosophyLean/HegelSpiritRight.lean#L260) · [responseAtIssue](RevisitHegel.lean#L26)
 
@@ -224,7 +224,7 @@ Each consciousness sees the other acting as it acts and does what it demands of 
 
 [IV.A, GW 9, 110–114](<https://hegel.idealismedition.com/text.html?work=gw-9>)
 
-At GW 9, 112–114 the positions come apart. What the lord requires from the other and what he does himself are different. Removing the order of the names erases who meets a demand in this particular representation.
+In ¶191 Hegel specifies what is missing. The lord would have to do to himself what he does to the other, and the bondsman to the other what he does to himself. Recognition is one-sided and unequal. Our model takes a directed act in just one direction as its starting point.
 
 ~~~text
 ∀(A : 𝒰) (r : A → A → Prop) (a, b : A) . r(a, b) ⟶ ¬r(b, a) ⟶ ¬Mutual(r, a, b) ∧ ¬Expresses(UnorderedView, λ(q : A × A) . r(π₁(q), π₂(q)))
@@ -232,7 +232,7 @@ At GW 9, 112–114 the positions come apart. What the lord requires from the oth
 
 **回译**　若甲承认乙且乙不承认甲，则二人没有相互承认。只保留无序人对的记录也无法表达原来有方向的承认关系。
 
-**范围**　丢失方向是改动记录造成的，主奴双方如何形成不平等关系还需原文的过程说明。
+**范围**　换位以后两人仍是同一对，承认的方向却变了。只记录成员便分辨不出谁承认谁。由二人各自对待自己和对方的方式形成的不平等，在这里已经简化成单向关系。
 
 [Lean · one_sided](PhilosophyLean/HegelSpiritRight.lean#L268) · [responseAtIssue](RevisitHegel.lean#L26)
 
@@ -240,7 +240,7 @@ At GW 9, 112–114 the positions come apart. What the lord requires from the oth
 
 [IV.A, GW 9, 112](<https://hegel.idealismedition.com/text.html?work=gw-9>)
 
-Each risks life to demonstrate independence from it. Death removes the living consciousness from which acknowledgment was sought. Requiring a surviving participant on both sides expresses why the test defeats its own purpose.
+Each risks life to demonstrate independence from it. Death would leave the negation of life without the independence that was to be demonstrated. At ¶188 Hegel says that the certainty of having risked life is lost to those who fought.
 
 ~~~text
 ∀(A : 𝒰) (alive : A → Prop) (r : A → A → Prop) . (∀(a, b : A) . r(a, b) ⟶ alive(a)) ⟶ (∀(a, b : A) . ¬alive(b) ⟶ ¬Mutual(r, a, b))
@@ -248,7 +248,7 @@ Each risks life to demonstrate independence from it. Death removes the living co
 
 **回译**　假定每个承认行动的发出者活着。乙若已经死亡，任何甲都不能在此时与乙相互承认。
 
-**范围**　此时不能继续承认，仍容许过去发生过承认。把生命置于危险的理由不在断言中。
+**范围**　前提只要求实施承认的一方活着。乙已死就排除乙对甲的行动，这已足以排除当下的互认。甲对乙的态度与过去发生过的行动仍可另作说明。
 
 [Lean · death_breaks_recognition](PhilosophyLean/HegelSpiritRight.lean#L275) · [pastAndPresent](RevisitHegel.lean#L39)
 
@@ -258,7 +258,7 @@ Each risks life to demonstrate independence from it. Death removes the living co
 
 [§§574–577, the three middle terms](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
-Hegel presents the syllogisms successively. What serves as middle changes from nature to spirit to the self-knowing idea. Cycling labels only recovers all three presentations when a rule connecting the distinct mediations has been supplied.
+In §575 nature mediates between the logical and spirit. In §576 spirit presupposes nature and joins it with the logical. In §577 the idea of philosophy has self-knowing reason as its middle term. Identifying this third middle with the first starting position makes a cyclic model possible.
 
 ~~~text
 ∀(A, B, C : 𝒰) (f : A → B) (g : B → C) (h : C → A) . ThreeInferences(f, g, h) ↔ Returns(f, g, h) ∧ Onto(f) ∧ Onto(g)
@@ -266,7 +266,7 @@ Hegel presents the syllogisms successively. What serves as middle changes from n
 
 **回译**　在三个依次相接的映射里，从任一处出发都逐项回到起点，等价于从第一处出发能逐项返回且前两个映射各自覆盖其目标域。
 
-**范围**　把三次推论看成同一组映射轮换，另加逐项复原，才有这个判准。
+**范围**　§189 说各环节都取得中项的位置。式中还把三次中介处理成同一组单值映射的轮换，要求从每处出发都能逐项复原。§79 所列的知性、辩证和思辨则是每个逻辑实在者自身的环节。
 
 [Lean · circleCriterion](PhilosophyLean/HegelLogicSystem.lean#L1251) · [severalPresentations](RevisitHegel.lean#L59)
 
@@ -274,7 +274,7 @@ Hegel presents the syllogisms successively. What serves as middle changes from n
 
 [§§15, 189, 574–577, testing the circle](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
-In §15 each part is itself a whole, developing further and breaking its own limits. A return to the first term can miss that development. The finite circuit tests a reading of return as traversal.
+In §15 each part forms a whole and breaks through the limits of its own element. Section 189 gives each moment the position of the middle. The finite example tests how little a return to the first position alone guarantees about the others.
 
 ~~~text
 ∃(f : 𝟙 → 𝔹) (g : 𝔹 → 𝟙) (h : 𝟙 → 𝟙) . Returns(f, g, h) ∧ ¬ThreeInferences(f, g, h)
@@ -282,7 +282,7 @@ In §15 each part is itself a whole, developing further and breaking its own lim
 
 **回译**　有从单元素域到二元域再经两个单元素域返回的映射。从第一处出发能逐项返回，却不能从三处都这样返回。
 
-**范围**　这是对一次返回的充分性所作的有限试验，原书各中项的作用要另读。
+**范围**　只有三个位置，第一处和第三处各一个元素，第二处有两个。证明让第一步总取假，从第二处的真出发就无法回到真。从第一位置都能逐项返回，因此还不足以推出从另外两处也能逐项返回。
 
 [Lean · oneReturnIsInsufficient](PhilosophyLean/HegelLogicSystem.lean#L1262) · [severalPresentations](RevisitHegel.lean#L59)
 
@@ -290,7 +290,7 @@ In §15 each part is itself a whole, developing further and breaking its own lim
 
 [§§15, 574–577, conditions on the content of the system](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
-The final syllogism makes the idea itself the middle. A test for preserving individual determinations depends on a prior account of which determinations the development must preserve. No criterion for that selection comes from a cycle of names.
+In §577 self-knowing reason divides itself into spirit and nature. Hegel describes the two preceding presentations as its manifestations. Our test examines the cost of requiring a return that preserves every individual starting point in every presentation.
 
 ~~~text
 ∀(A, B, C : 𝒰) (f : A → B) (g : B → C) (h : C → A) . ThreeInferences(f, g, h) ⟶ (Onto(f) ∧ (∀(x, y : A) . f(x) = f(y) ⟶ x = y)) ∧ (Onto(g) ∧ (∀(x, y : B) . g(x) = g(y) ⟶ x = y)) ∧ Onto(h) ∧ (∀(x, y : C) . h(x) = h(y) ⟶ x = y)
@@ -298,7 +298,7 @@ The final syllogism makes the idea itself the middle. A test for preserving indi
 
 **回译**　三个位置各自都能沿同一回路逐项返回时，每一步都覆盖目标域，而且不会合并两个不同的起点。
 
-**范围**　双射是由逐项返回推出的。若同一规定可以有不同呈现，须重新考察返回的含义。
+**范围**　三步都得是双射，才能满足式中逐项返回的前提。附证改用三项关系，允许同一规定有多种自然呈现，便有单值函数无法涵盖的中介。原文未为三个域规定这样的基数关系。
 
 [Lean · allLegsFaithful](PhilosophyLean/HegelLogicSystem.lean#L1270) · [severalPresentations](RevisitHegel.lean#L59)
 
@@ -308,7 +308,7 @@ The final syllogism makes the idea itself the middle. A test for preserving indi
 
 [§245, first printing, p. 233](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf>)
 
-In §245 providing more work would increase the quantity of goods in a society already facing overproduction and insufficient consumption. The calculation assumes how much extra demand accompanies that production. The chapter on civil society supplies no constant rate.
+In §245 Hegel says that providing work would increase the volume of goods. He associates the existing difficulty with an excess of products and a relative shortage of consumers who are themselves producers. We leave the amounts of extra output and extra consumption open.
 
 ~~~text
 ∀(output, demand : ℕ) . demand ≤ output ⟶ (∀(extra, absorbed : ℕ) . output ∸ demand < (output + extra) ∸ (demand + absorbed) ↔ absorbed < extra)
@@ -316,7 +316,7 @@ In §245 providing more work would increase the quantity of goods in a society a
 
 **回译**　产量起初不低于需求时，剩余产品数量严格增加，当且仅当新增产量超过新增吸收量。
 
-**范围**　减法最低取零。这一比较给出数量条件，增加就业的人同时也是消费者。
+**范围**　减法最低取零。在原有产出不低于需求时，若增加就业也增加消费，便须比较两个增量。相等时余量不变。原文没有给出一个就业安排能多吸收多少产品。
 
 [Lean · excess_grows](PhilosophyLean/HegelSpiritRight.lean#L5475) · [workAndConsumption](RevisitHegel.lean#L88)
 
@@ -324,7 +324,7 @@ In §245 providing more work would increase the quantity of goods in a society a
 
 [§245, first printing, pp. 232–233](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf>)
 
-Maintenance without work would deprive beneficiaries of the mediation of their subsistence by work and its accompanying sense of independence. Counting transfers can assess material provision while leaving this objection intact.
+Direct provision from the wealthier class or public resources could secure subsistence. Hegel objects that it bypasses work and conflicts with the sense of independence and honour. The model tests a mixed plan that supplements earned income with a capped transfer.
 
 ~~~text
 ∀(output, demand : ℕ) . demand ≤ output ⟶ (∀(gap, absorbed, cap : ℕ) . (∃(gift, earned : ℕ) . Plan(gap, output, demand, absorbed, cap, gift, earned)) ↔ gap ∸ absorbed ≤ cap)
@@ -332,7 +332,7 @@ Maintenance without work would deprive beneficiaries of the mediation of their s
 
 **回译**　产量起初不低于需求。存在不超过上限的供养和一份劳动收入，足以补足缺口且不增加剩余产品，当且仅当扣除新增吸收量后还剩的缺口不超过供养上限。
 
-**范围**　模型设每单位劳动收入恰好增加一单位产品，尚未表示以自己的活动维生的独立感。
+**范围**　把两种办法合用是另设的检验。每单位劳动所得恰好增加一单位产品，直接给付受上限约束，两项之和至少补足缺口。满足这些数量条件还没有衡量以劳动维生所关涉的独立感和荣誉。
 
 [Lean · relief_condition](PhilosophyLean/HegelSpiritRight.lean#L5486) · [workAtAnyDemand](RevisitHegel.lean#L103)
 
@@ -348,7 +348,7 @@ The two expedients in §245 respond to the difficulty within civil society. The 
 
 **回译**　在产量不低于需求且缺口为正时，若禁止直接供养且没有新增吸收，就无可行方案。新增吸收量恰等于缺口时，存在只靠劳动收入的方案。
 
-**范围**　两组购买量是算例，更一般的需求变化见增补证明。
+**范围**　后半只给出可行的一种情形。按相同单位计酬和计产，并把直接给付限定为零，附证得到一般条件，即新增吸收量至少达到生计缺口。新增吸收能有多少仍待经济上的说明。
 
 [Lean · work_alone](PhilosophyLean/HegelSpiritRight.lean#L5499) · [workAtAnyDemand](RevisitHegel.lean#L103)
 
@@ -358,7 +358,7 @@ The two expedients in §245 respond to the difficulty within civil society. The 
 
 [GW 11, 33, 36–38, the argument from the absolute beginning](<https://hegel.idealismedition.com/text.html?work=gw-11>)
 
-The demand for an immediate beginning excludes determinations that presuppose mediation. The two familiar forms of difference are one account of how mediation could enter. An open family of modes lets the proof display exactly where coverage is needed.
+An analysis of the representation of a beginning can turn up a relation between what is already there and what is yet to be. Taking this concrete unity as the immediate beginning would presuppose the mediation that produced it. At GW 11, 38 Hegel says that the beginning is to be no result.
 
 ~~~text
 ∀(F : 𝒰) (p : F → Prop) (a : Analysis(p)) . Unmediated(a) ⟶ EmptyContent(p)
@@ -366,7 +366,7 @@ The demand for an immediate beginning excludes determinations that presuppose me
 
 **回译**　在给定的规定分析下，若开端没有中介，就不存在属于其内容的规定。
 
-**范围**　分析结构已经要求每种规定引入某种区分，并由区分索取中介。
+**范围**　分析把规定所作的区分分为对外的区别与内部差别，要求每项规定至少占一种，每种区分都须有相应中介。附证放开分类的数目，仍要求对每项规定都能找出一项需要中介的区分。
 
 [Lean · unmediatedBeginning](PhilosophyLean/HegelLogicSystem.lean#L92) · [beginningWithOpenModes](RevisitHegel.lean#L124)
 
@@ -382,7 +382,7 @@ The descriptions of pure being and pure nothing each withhold determinate conten
 
 **回译**　若纯有按给定分析没有中介，纯无又没有任何规定，则两者同具相同内容，且找不到一个纯无具备而纯有缺少的规定。
 
-**范围**　无规定性作为输入出现。这里比较规定，未推出两个名称何以各已过渡到对方。
+**范围**　纯有的内容为空是从开端分析和无中介推出的。纯无的内容为空另列作前提，依据是纯无段对空的直观与思维的说明。逐一比对规定还未涉及过渡。
 
 [Lean · fromOpeningToSameness](PhilosophyLean/HegelLogicSystem.lean#L124) · [forcedDestination](RevisitHegel.lean#L140)
 
@@ -390,7 +390,7 @@ The descriptions of pure being and pure nothing each withhold determinate conten
 
 [GW 11, 44–45, sameness of content and transition](<https://hegel.idealismedition.com/text.html?work=gw-11>)
 
-At GW 11, 44–45 Hegel speaks of each having already passed into the other. He subsequently rejects taking the terms as independently subsisting. The two freely selected relations in C24 test how much follows from a bare list of marks. The proof supplies empty contents. The formula asks only for agreement. The additional example uses a nonempty content, and the later test in RevisitHegel examines a rule required to respect the marks.
+At GW 11, 44–45 Hegel says that being and nothing have each already passed into the other. He insists on their absolute distinction and the immediate vanishing of each in its opposite. The test asks what can be inferred from agreement on a list of determinations when no rule connects that list to the transition relation.
 
 ~~~text
 ∃(v : Pole → 𝔹 → Prop) . SameContent(v(being), v(nothing)) ∧ (∃(r, s : Pole → Pole → Prop) . BothWays(r) ∧ ¬BothWays(s))
@@ -398,7 +398,7 @@ At GW 11, 44–45 Hegel speaks of each having already passed into the other. He 
 
 **回译**　存在一种赋值，使有和无具有相同内容。另可找到两种关系，一种有两个方向的过渡，另一种不具备这两个方向。
 
-**范围**　公式没有要求关系从内容产生，也没有要求每个内容都空。存在这样的赋值，尚不足以解释黑格尔说的消逝。
+**范围**　公式中第二种关系只须并非两向同时成立。证明选的是两个方向都不通的见证，还把两处内容取空。范围检验改用相同的非空内容。若只剩两个位置，另要求处处有去处且不得停在原位，附证已能推出双向通达，无须比较内容。
 
 [Lean · transitionUnderdetermined](PhilosophyLean/HegelLogicSystem.lean#L153) · [forcedDestination](RevisitHegel.lean#L140) · [twoPositions](RevisitHegel.lean#L159) · [Scope test](TranslationTests.lean#L49)
 
@@ -416,7 +416,7 @@ Frege questions the idea that an analytic judgment merely extracts a mark from a
 
 **回译**　若每个给定标志对零与一的判定相同，就不能用这些标志构成一个条件，使它恰好识别有前驱的对象。
 
-**范围**　这里只考察 Marks 允许的构成法，不能据此判定所有分析判断的界限。
+**范围**　Marks 从各个标志出发，有限次用合取和析取组合。一紧接零，零却没有直接前项。若初始标志一概不能区分零和一，这两种组合都划不出所求的边界。
 
 [Lean · newBoundary](PhilosophyLean/FregeRussellBooks.lean#L4322)
 
@@ -432,7 +432,7 @@ Frege names continuity as a case in which the determinations work together. This
 
 **回译**　在这个二元坐标例里，每个由取值标志组成的测试对两个投影给出相同结果。第一个投影在指定点连续，第二个却不连续。
 
-**范围**　邻域、点和测试族取自编者的例子。弗雷格用连续性说明定义怎样共同起作用。
+**范围**　标志只问某个值能否取到。两投影都能取到两个值。在（假，假）处，任一输入邻域都含（假，真），第一坐标不变而第二坐标已变。此例中的邻域和测试族由我们选定。
 
 [Lean · richerTest](PhilosophyLean/FregeRussellBooks.lean#L11934)
 
@@ -440,7 +440,7 @@ Frege names continuity as a case in which the determinations work together. This
 
 [§§88–90, pp. 100–103. Modern composition test](<https://www.gutenberg.org/ebooks/48312>)
 
-The point of §88 is that several definitions can jointly yield a consequence one cannot read off a list of marks. We use the dependence of one neighbourhood choice on another to illustrate this. Frege gives no neighbourhood proof of composition in §§88–90.
+Frege names continuity as a fruitful definition whose determinations work together. In this modern test a neighbourhood in the final space determines the choice of an intermediate neighbourhood, which in turn sets the task for the first map. Frege gives no neighbourhood proof of composition in §§88–90.
 
 ~~~text
 ∀(X, Y, Z : 𝒰) (U : X → (X → Prop) → Prop) (V : Y → (Y → Prop) → Prop) (W : Z → (Z → Prop) → Prop) (f : X → Y) (g : Y → Z) (x : X) . atPoint(U, V, f, x) ⟶ atPoint(V, W, g, f(x)) ⟶ atPoint(U, W, λ(a : X) . g(f(a)), x)
@@ -448,7 +448,7 @@ The point of §88 is that several definitions can jointly yield a consequence on
 
 **回译**　若第一个函数在给定点连续，第二个函数在第一函数给出的像点连续，则它们的复合在原点连续。
 
-**范围**　这里连续指逐个目标邻域找到合适的源邻域。邻域说法属于现代重建。
+**范围**　从终点逐次选回中间邻域和起点邻域就得到复合的条件。式中的三个集合族甚至无须满足通常的邻域系公理。
 
 [Lean · composite](PhilosophyLean/FregeRussellBooks.lean#L11918)
 
@@ -464,7 +464,7 @@ In our reconstruction of the example in §88 the order of the quantifiers matter
 
 **回译**　若一个点的邻域向扩大后的集合封闭，则函数在该点连续，当且仅当像点的每个邻域取逆像后都是原点的邻域。
 
-**范围**　从含有一个邻域到自身是邻域，需要明列的扩张条件。
+**范围**　原点指给定的 x。从逆像含有一个输入邻域到逆像本身也是邻域，这一方向可用扩大封闭。反向只须拿逆像本身作见证。
 
 [Lean · inverseImage](PhilosophyLean/FregeRussellBooks.lean#L11948)
 
@@ -480,7 +480,7 @@ The singleton family tests our abbreviation in case 28. It deliberately lacks up
 
 **回译**　能给二元域选一个邻域族，使恒等映射在指定点按上述逐个选取的定义连续，但某个目标邻域的逆像不属于这个族。
 
-**范围**　此处有意放松源邻域的公理。反例检验的是省去前提后的写法。
+**范围**　证明中输入集合必须含本点而不含另一点。输出取全域，逆像也是全域，虽含合格的单点集合，自己却不合格。这个集合族缺少通常邻域系的扩大封闭。
 
 [Lean · expansionLimit](PhilosophyLean/FregeRussellBooks.lean#L11958)
 
@@ -488,7 +488,7 @@ The singleton family tests our abbreviation in case 28. It deliberately lacks up
 
 ### C30
 
-[Chapter XIV, p. 147, incompatibility](<https://www.gutenberg.org/ebooks/41654>)
+[Chapter XIV, incompatibility. Gutenberg 41654, p. 147. Second edition, p. 148](<https://www.gutenberg.org/ebooks/41654>)
 
 Russell chooses incompatibility as one possible primitive after describing truth functions. Reusing one argument gives negation, which in turn makes the other definitions available. He also mentions joint falsehood as an alternative primitive.
 
@@ -498,15 +498,15 @@ Russell chooses incompatibility as one possible primitive after describing truth
 
 **回译**　用“不同时为真”表示不相容。一个命题与自身不相容给出否定。两命题各自的否定互不相容给出析取。前件同后件的否定不相容给出蕴涵。两命题不相容这一判断的自否定给出合取。
 
-**范围**　四个等价式使用经典命题逻辑，不能把其中的双重否定消去无条件移往其他逻辑。
+**范围**　四个等价式在经典逻辑中按真假分情况证明。例如从两个否定不同时为真得到析取，需要把双重否定消去。这里的蕴涵写作 Lean 条件，C31 起按书中约定展开为否定前件与后件的析取。
 
 [Lean · incompatibilityBasis](PhilosophyLean/FregeRussellBooks.lean#L1080)
 
 ### C31
 
-[Chapter XIV, p. 148, principle (4)](<https://www.gutenberg.org/ebooks/41654>)
+[Chapter XIV, principle (4). Gutenberg 41654, p. 148. Second edition, p. 149](<https://www.gutenberg.org/ebooks/41654>)
 
-A written disjunction puts its arguments in an order. Russell needs an explicit permutation to put a conditional in the order required by a later detachment. The fourth principle supplies that permutation inside the expression.
+Russell distinguishes the simple interchange of two disjuncts in principle (3) from the permutation inside a nested disjunction in (4). Substituting two negations in (4) permits an exchange of the first two antecedents of a nested implication.
 
 ~~~text
 ∀(p, q, r : Prop) . implies(p ∨ q ∨ r, q ∨ p ∨ r)
@@ -514,15 +514,15 @@ A written disjunction puts its arguments in an order. Russell needs an explicit 
 
 **回译**　对任意三个命题，从第一项或括号内的第二、第三项，能按书中的蕴涵定义得到第二项或括号内的第一、第三项。
 
-**范围**　换位改变的是嵌套次序。它在罗素后续推导中安排下一次代入。
+**范围**　前两项交换，末项不动。以非 p 和非 q 占前两处，就从 p 蕴涵（q 蕴涵 r）转到 q 蕴涵（p 蕴涵 r）。
 
 [Lean · fourth](PhilosophyLean/FregeRussellBooks.lean#L12037)
 
 ### C32
 
-[Chapter XIV, p. 149, principle (5)](<https://www.gutenberg.org/ebooks/41654>)
+[Chapter XIV, principle (5). Gutenberg 41654, p. 149. Second edition, p. 150](<https://www.gutenberg.org/ebooks/41654>)
 
-The fifth principle permits one disjunct to be held fixed while an implication changes the other. Substituting the negation of the first antecedent prepares the conditional used as a premise on page 149.
+The fifth principle holds one disjunct fixed as an implication changes the other. Substituting the negation of p for the fixed disjunct gives Russell’s premise A in the derivation of transitivity.
 
 ~~~text
 ∀(p, q, r : Prop) . implies(implies(q, r), implies(p ∨ q, p ∨ r))
@@ -530,13 +530,13 @@ The fifth principle permits one disjunct to be held fixed while an implication c
 
 **回译**　若第二项蕴涵第三项，那么在二者左边各添同一个析取项后，所得的前一析取式蕴涵后一析取式。整个条件也按书中的蕴涵定义表达。
 
-**范围**　左边添入的命题在两处相同，不能随代入改变。
+**范围**　令 p₁、p₂、p₃ 依次表示 p 蕴涵 q、q 蕴涵 r、p 蕴涵 r。两处同添非 p，得到的 A 是 p₂ 蕴涵（p₁ 蕴涵 p₃）。
 
 [Lean · fifth](PhilosophyLean/FregeRussellBooks.lean#L12043)
 
 ### C33
 
-[Chapter XIV, pp. 149–150](<https://www.gutenberg.org/ebooks/41654>)
+[Chapter XIV, the double use of a principle. Gutenberg 41654, pp. 149–150. Second edition, pp. 150–151](<https://www.gutenberg.org/ebooks/41654>)
 
 Russell gives this proof to explain two uses of a principle of deduction. The instance of the fifth supplies a substantive premise. The instance of the fourth supplies the implication by which that premise is used.
 
@@ -546,13 +546,13 @@ Russell gives this proof to explain two uses of a principle of deduction. The in
 
 **回译**　对任意三个命题，第一项蕴涵第二项这件事，蕴涵了“若第二项蕴涵第三项，则第一项蕴涵第三项”。内外各层都用书中定义的蕴涵。
 
-**范围**　要说明罗素怎样得到这个嵌套命题，须检查推导次序和原则的两次应用。
+**范围**　第四条的实例 B 以前一步 A 为前件，以 p₁ 蕴涵（p₂ 蕴涵 p₃）为后件。分离时真正交给规则的两项是 A 和 B。
 
 [Lean · ordered_chain](PhilosophyLean/FregeRussellBooks.lean#L12048)
 
 ### C34
 
-[Compare chapter XIV, pp. 149–150](<https://www.gutenberg.org/ebooks/41654>)
+[Compare chapter XIV. Gutenberg 41654, pp. 148–150. Second edition, pp. 149–151](<https://www.gutenberg.org/ebooks/41654>)
 
 Our shorter proof starts with the two implications available separately. Russell is deriving a single nested implication from his stock of principles. Changing the available premises changes what the example teaches about detachment.
 
@@ -562,7 +562,7 @@ Our shorter proof starts with the two implications available separately. Russell
 
 **回译**　分别给出第一项蕴涵第二项、第二项蕴涵第三项的证明，可以推出第一项蕴涵第三项。
 
-**范围**　两个前提通过 Lean 的函数箭头交给证明。这条短证和上一条的起点与任务有别。
+**范围**　给定的两个前提由 Lean 函数箭头传入。在 q 蕴涵 r 的两端同添非 p，就能用手头已有的 p 蕴涵 q 作分离。C33 要直接取得整个嵌套的蕴涵式。
 
 [Lean · implicationChain](PhilosophyLean/FregeRussellBooks.lean#L1099)
 
@@ -572,7 +572,7 @@ Our shorter proof starts with the two implications available separately. Russell
 
 [4.01–4.0141, German PDF 110–111, English PDF 41–42](<https://www.gutenberg.org/ebooks/5740>)
 
-At 4.013–4.0141 the visible differences among signs prompt a question about their shared logical structure. Wittgenstein explains the internal similarity by a general rule of projection. The function here tests one condition on a rule for reading signs.
+At 4.011–4.0141 Wittgenstein starts from the appearance of a printed sentence and turns to notation, the record, the musical thought and sound waves. A general rule of projection accounts for their internal similarity. We isolate the condition under which the same record always gives the same specified information.
 
 ~~~text
 ∀(S, A, B : 𝒰) (e : S → A) (m : S → B) . recoverable(e, m) ↔ (∀(s, t : S) . e(s) = e(t) ⟶ m(s) = m(t))
@@ -580,7 +580,7 @@ At 4.013–4.0141 the visible differences among signs prompt a question about th
 
 **回译**　从实际出现的记录能读出指定资料，当且仅当任意两个场合只要记录相同，资料也相同。
 
-**范围**　能选择一个读法不保证它就是音乐家使用的投射规则。原段的读谱与写谱另见增补证明。
+**范围**　读法只须在实际生成的记录上成功，其他输入可以不给结果。若相同记录总对应相同资料，就能从每种已出现的记录中选一个产生它的场合作代表，按代表给出读法。音乐家实际使用的投射规则还要说明怎样读谱和写谱。
 
 [Lean · usableRule](PhilosophyLean/LanguageConstruction.lean#L9598) · [fromGroove](Passages.lean#L66)
 
@@ -596,7 +596,7 @@ The musician reads a symphony from a score and a symphony can be derived from th
 
 **回译**　若刻纹和谱面各自足以读出乐曲，它们能相互恢复，当且仅当在演奏同一乐曲的任意两个场合，刻纹相同恰好等价于谱面相同。
 
-**范围**　双向恢复要求保留选定的全部细节。原文说明记号之间如何依规则相通。
+**范围**　两种记录都已能分清不同作品。要逐项互相恢复，还须在同一作品之内保留完全相同的区别。4.0141 从刻纹循规则再写成谱。附证给出从作品写回的那份谱。
 
 [Lean · discAndScore](PhilosophyLean/LanguageConstruction.lean#L9612) · [returnToNotation](Passages.lean#L69)
 
@@ -604,7 +604,7 @@ The musician reads a symphony from a score and a symphony can be derived from th
 
 [4.0141–4.016, the meaning of recovery](<https://www.gutenberg.org/ebooks/5740>)
 
-The definite article in the German expression for deriving the score again leaves a choice of relevant differences. A transcriber can produce a playable score. Determining which manuscript was used at the recording session requires evidence of its provenance.
+Wittgenstein describes deriving the score again by the first rule. We give the score one extra feature representing a choice of notation. Only the first feature is needed to recover the work. The example tests the stronger editorial demand that a transcription reproduce the particular spelling as well.
 
 ~~~text
 [disc : 𝔹 × 𝔹 → 𝔹 ≔ λ(p : 𝔹 × 𝔹) . π₁(p)] recoverable(disc, π₁) ∧ recoverable(id, (π₁ : 𝔹 × 𝔹 → 𝔹)) ∧ ¬recoverable(disc, id)
@@ -612,15 +612,15 @@ The definite article in the German expression for deriving the score again leave
 
 **回译**　把谱面记作两个二值特征，刻纹只记录第一个。两种记录都能确定第一项，刻纹却不能确定整个有序对。
 
-**范围**　第二项代表编者要保留的写法。按规则写出一份谱与识别原来那一份谱仍有距离。
+**范围**　同一作品可用两种写法。附证另给一种约定的写谱法。按此法写后再读，读到的仍是原作。重写后仍得原谱，当且仅当这份谱本来就是该法可以写出的谱。
 
 [Lean · oneWorkTwoSpellings](PhilosophyLean/LanguageConstruction.lean#L9621) · [exactOnProjected](Passages.lean#L75)
 
 ### C38
 
-[5–5.122](<https://www.gutenberg.org/ebooks/5740>)
+[5.11–5.122, German PDF pp. 127–128. Compare the 1921 printing, p. 229](<https://www.gutenberg.org/ebooks/5740>)
 
-At 5.12 the truth grounds of the premise lie among those of its consequence. At 5.122 the sense of the consequence is contained in that of the premise. Complementing the sets illustrates how these directions can coexist under one interpretation of sense.
+At 5.12 the 1922 German text makes the truth grounds of the second proposition, q, truth grounds of the first, p. The 1921 printing on p. 229 puts the two ordinals in the opposite order. The 1922 order agrees with 5.11. When p follows from q, 5.122 places the sense of p within the sense of q.
 
 ~~~text
 ∀(A : 𝒰) (q, p : Formula(A)) . Consequence(q ∷ [], p) ↔ ContentPart(p, q)
@@ -628,7 +628,7 @@ At 5.12 the truth grounds of the premise lie among those of its consequence. At 
 
 **回译**　以排除的赋值表示内容时，从单独的 q 能推出 p，当且仅当 p 的内容包含在 q 的内容中。
 
-**范围**　注意内容的方向。换用使命题为真的赋值来写，集合包含关系也要换向。
+**范围**　依 1922 年版，令 q 真的每个赋值也令 p 真。改用被排除的赋值表示内容，包含方向随取补而反转。5.12 用 wenn 引出一个条件，式中的充要关系来自对单前提推出与内容包含的定义。
 
 [Lean · senseInclusion](PhilosophyLean/LanguageConstruction.lean#L125)
 
@@ -644,7 +644,7 @@ The conjunction at 5.1241 illustrates how a single proposition can affirm both p
 
 **回译**　若 p 既能真又能假，则存在一个既能真又能假且同时推出 p、q 的命题，当且仅当有一个赋值同时使 p 和 q 成立。
 
-**范围**　两极性只要求于 p 和构造出的共同断言。相容性由一个共同的真值见证表达。
+**范围**　只要能给出一个使 p、q 同真的赋值，合取就可真。另取一个使 p 为假的赋值，合取就可假，无须另行假定 q 也可假。这里参照 4.46，把有意义（sinnvoll）具体化为既可能真也可能假。
 
 [Lean · commonAssertion](PhilosophyLean/LanguageConstruction.lean#L1954)
 
@@ -654,7 +654,7 @@ The conjunction at 5.1241 illustrates how a single proposition can affirm both p
 
 [§181, printed p. 257, the apples](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf>)
 
-Carnap asks how arithmetic can enter a domain both parties initially recognise through empirical examples. A conflict with the three reports makes the arithmetical statement relevant. The criterion admits a question to the field of knowledge before its truth has been decided.
+At §181 Carnap starts with empirical claims that both parties count as belonging to the field of knowledge. They need not agree that the claims are true. Three conjectured reports about apples conflict with the equation 3 + 2 = 5 under ordinary separate counting. This connection admits an arithmetical claim to the field.
 
 ~~~text
 Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
@@ -662,7 +662,7 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **回译**　三条报告分别给出三个、两个和合计四个。满足这三条报告的数值存在，但不存在既满足它们又使总数等于前两数之和的取值。
 
-**范围**　报告可进入讨论，还须说明两批苹果如何计数。加法条件是这项冲突的关键。
+**范围**　Reports 只把三个数分别定为 3、2、4。抵触来自另加的合计规则。附证把抵触当作前提，才得到算术句进入知识领域的结论。归入这一领域与断定句子为真分属两步。
 
 [Lean · apple_rule](PhilosophyLean/LanguageConstruction.lean#L9156) · [appleAdmission](Passages.lean#L92)
 
@@ -678,7 +678,7 @@ We vary the convention used to count the apples. Counting one apple in both stoc
 
 **回译**　若两批苹果重合数不超过二，则三加二等于四加重合数，恰在重合一个时成立。去重后共五个，恰在没有重合时成立。
 
-**范围**　改变重合约定可以解释计数差异。这里没有改动加法本身。
+**范围**　准许两人共同占有是这里增设的变例。分别计数时同一只苹果可能算了两遍，合计时只算一次。改变的是报告中合计的算法，三加二仍等于五。
 
 [Lean · apples](PhilosophyLean/LanguageConstruction.lean#L10027) · [appleAdmission](Passages.lean#L92)
 
@@ -686,7 +686,7 @@ We vary the convention used to count the apples. Counting one apple in both stoc
 
 [§181, printed pp. 256–258](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf>)
 
-Carnap proposes extending a shared starting field by both confirmation and contradiction, then repeating the procedure. Taking the least closed field spells out this iteration. A sentence can belong to it even when its negation is true.
+Carnap proposes extending a shared field by confirmation or contradiction and then repeating the procedure. His apple example needs several reports taken together. The least closed field below accommodates dependence on a whole group of statements.
 
 ~~~text
 ∀(A : 𝒰) (seed : A → Prop) (R : (A → Prop) → A → Prop) (C : A → Prop) . (∀(p : A) . seed(p) ⟶ C(p)) ⟶ (∀(P : A → Prop) (p : A) . R(P, p) ⟶ (∀(q : A) . P(q) ⟶ C(q)) ⟶ C(p)) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ C(p))
@@ -694,7 +694,7 @@ Carnap proposes extending a shared starting field by both confirmation and contr
 
 **回译**　一个范围若包含初始材料，又接纳每个由其中一组材料经给定规则引出的判断，它就包含依这些起点和规则形成的领域中的每一项。
 
-**范围**　最小性只处理给定规则。什么联系算确认或反驳仍需解释。
+**范围**　R 可把一组材料与一项判断联系起来，材料不必只有一项，式中也未要求它有限。归纳用到每项根据均已在域内。判断是真是假、具体联系是否构成证实或抵触，仍须另查。
 
 [Lean · minimal](PhilosophyLean/LanguageConstruction.lean#L9131) · [extendByConflict](Passages.lean#L106)
 
@@ -702,7 +702,7 @@ Carnap proposes extending a shared starting field by both confirmation and contr
 
 [§181, printed pp. 256–257, revelation](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf>)
 
-At §181 faith in a report can occasion further inquiry. To assess it one has to identify the claim that can be formulated and examined. An attitude of faith can remain an object of psychological study independently of that claim.
+Carnap distinguishes holding a report or a revelation true from faith as an inner attitude. The first can lead to knowledge on examination. The attitude can itself be studied. Admission of a claim by the rule below requires a specified relation to the shared field.
 
 ~~~text
 ∀(A : 𝒰) (seed : A → Prop) (R : (A → Prop) → A → Prop) (p : A) . R(seed, p) ⟶ InField(seed, R, p)
@@ -710,7 +710,7 @@ At §181 faith in a report can occasion further inquiry. To assess it one has to
 
 **回译**　若一个判断能由初始材料整体按规则直接引出，它属于生成的领域。
 
-**范围**　进入讨论范围并不保证判断为真，也不保证报告可靠。
+**范围**　这里直接假定 R 对整个起始范围和该判断成立。单说判断来自启示还没有给出证实或抵触关系。即使找到了这样的关系，判断进入知识领域，真假仍待考察。
 
 [Lean · contact](PhilosophyLean/LanguageConstruction.lean#L9149) · [extendByConflict](Passages.lean#L106)
 
@@ -718,7 +718,7 @@ At §181 faith in a report can occasion further inquiry. To assess it one has to
 
 [§§181–183, printed pp. 256–260, especially pp. 257–258](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf>)
 
-Carnap asks whether an inexpressible intuition can answer a scientific question. He also expressly leaves its value in life open. The isolated class in the proof represents a stronger assumption about every route of dependence through expressible contents.
+Carnap compares the content of an ineffable vision to an island with no route from the continent of rational knowledge. He distinguishes what an intuition can put into words from the state of having the experience, which can itself be studied. He leaves the value of the experience in life open.
 
 ~~~text
 ∀(A : 𝒰) (seed : A → Prop) (R : (A → Prop) → A → Prop) (I : A → Prop) . (∀(p : A) . seed(p) ⟶ ¬I(p)) ⟶ (∀(P : A → Prop) (p : A) . R(P, p) ⟶ I(p) ⟶ (∃(q : A) . P(q) ∧ I(q))) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ ¬I(p))
@@ -726,7 +726,7 @@ Carnap asks whether an inexpressible intuition can answer a scientific question.
 
 **回译**　若起点里没有某类判断，且每次按规则引入这一类判断时都得先用到同类判断，那么生成的领域里始终没有这一类判断。
 
-**范围**　若要把结论用于不可说的体验，必须另证这两项前提。
+**范围**　岛内各项起初都不在域中。此后每次要引入岛内一项都须先有岛内材料，这就截断了所有间接路线。仅仅同起点没有直接联系还不够。若用来解释不可言说的内容，仍须论证隔绝条件，区分体验状态和所称的内容。
 
 [Lean · island](PhilosophyLean/LanguageConstruction.lean#L9140) · [extendByConflict](Passages.lean#L106)
 
@@ -734,9 +734,9 @@ Carnap asks whether an inexpressible intuition can answer a scientific question.
 
 ### C45
 
-[§1.4, pp. 21–23](<https://www.johnmacfarlane.net/reltruth.pdf>)
+[§1.4, pp. 21–23. Compare the fish sticks on pp. 13–14 and §5.4, p. 108](<https://www.johnmacfarlane.net/reltruth.pdf>)
 
-MacFarlane keeps the flavour at the time of tasting fixed and allows the speaker’s tastes to change. A later retraction addresses the earlier assertion. This explains why the taste parameter at assessment cannot be replaced by the food’s present flavour. The fish sticks example is on pp. 13–14. Holding the flavour constant makes the change in the speaker’s assessment explicit.
+At pp. 13–14 MacFarlane recalls telling his mother that fish sticks are tasty. He would now take that assertion back. The flavour to be assessed is the one the fish sticks had when he spoke. The palate with which he judges it can change. Section 1.4 uses this distinction to formulate the condition on retraction.
 
 ~~~text
 ∀(C : 𝒰) (likes : C → Prop) (y, n : C) . likes(y) ⟶ ¬likes(n) ⟶ (∀(p : Claim(C)) . tracksAssertion(p, likes) ⟶ tracksRetraction(p, likes) ⟶ ¬fixedExtension(p))
@@ -744,7 +744,7 @@ MacFarlane keeps the flavour at the time of tasting fixed and allows the speaker
 
 **回译**　有喜欢和不喜欢两种场合时，任何在当场符合断言条件并在后来不再喜欢时符合撤回条件的判断，都无法在固定使用场合后对所有评估保持同一真值。
 
-**范围**　只固定某次使用。这里把撤回条件限于当初成立而重评时不再喜欢的场合。
+**范围**　当场为真当且仅当喜欢。若当场真而重评时不喜欢，模型要求原句在该次重评中为假。只消一次使用在两处得到不同结果，就能否定所有使用都不随评估而变。式中没有为语境指定时间次序。§5.4 第 108 页另谈尚未撤回的断言及撤回解除的承诺，这些规范后果不在真值函数里。
 
 [Lean · extension_obstruction](PhilosophyLean/Assessment.lean#L29) · [withdrawEarlier](Passages.lean#L163)
 
@@ -752,7 +752,7 @@ MacFarlane keeps the flavour at the time of tasting fixed and allows the speaker
 
 [§1.4, pp. 21–23](<https://www.johnmacfarlane.net/reltruth.pdf>)
 
-The five desiderata in §1.4 include disagreement, the expression of an attitude and generality. The calculation compares specific assignments of an extension for assertion and retraction. Success on those two tests does not settle the other three.
+MacFarlane first considers speakers who know the flavour first-hand. He asks when calling the food tasty is warranted, when a speaker will take the claim back, and how taste claims express attitudes, sustain disagreement and enter complex sentences. The comparison below models two of those demands through truth at use and truth on reassessment.
 
 ~~~text
 ∀(C : 𝒰) (likes : C → Prop) (y, n : C) . likes(y) ⟶ ¬likes(n) ⟶ (∀(constant : Prop) . ¬tracksAssertion(λ(x, x′ : C) . constant, likes)) ∧ (tracksAssertion(personal(likes), likes) ∧ ¬tracksRetraction(personal(likes), likes)) ∧ tracksAssertion(assessed(likes), likes) ∧ tracksRetraction(assessed(likes), likes) ∧ (∀(u : C) . assessed(likes, u, u) ⟶ likes(u)) ∧ (∀(u, v, a : C) . ¬(assessed(likes, u, a) ∧ ¬assessed(likes, v, a)))
@@ -760,7 +760,7 @@ The five desiderata in §1.4 include disagreement, the expression of an attitude
 
 **回译**　有喜欢和不喜欢的场合时，常值方案不能符合断言条件。随使用者口味的方案符合断言条件却不符合撤回条件。随评估者口味的方案满足两条件，当场成立可推出喜欢，同一评估下也不能一真一假。
 
-**范围**　书中还讨论一般性、态度表达和分歧。这几项检验只及模型列出的条件。
+**范围**　亲尝与否未单独列入公式，解释时须选定合适的语境。常值、依使用处的喜好赋值、依评估处的喜好赋值是三种具体方案。末两项只检验当场为真能否推出喜欢，以及一次评估能否给两次使用相反的真值。实际发言怎样表达态度或双方怎样发生分歧，仍须另作说明。
 
 [Lean · taste_comparison](PhilosophyLean/Assessment.lean#L39)
 
@@ -768,7 +768,7 @@ The five desiderata in §1.4 include disagreement, the expression of an attitude
 
 [§1.4, pp. 21–23](<https://www.johnmacfarlane.net/reltruth.pdf>)
 
-At the time of use the two taste parameters can coincide. We extend the resulting agreement through a fragment of the language. To see the reason for introducing assessment, return to the same assertion after the speaker’s tastes have changed.
+The demand for generality in §1.4 includes occurrences of “tasty” inside longer sentences. This restricted language builds formulas by negation and conjunction from the taste claim and other atoms. With use and assessment set to the same context the two assignments agree on the taste claim, and the agreement survives both operations.
 
 ~~~text
 ∀(C : 𝒰) (likes : C → Prop) (rest : ℕ → Claim(C)) (q : TasteForm) (u : C) . interpret(personal(likes), rest, q, u, u) ↔ interpret(assessed(likes), rest, q, u, u)
@@ -776,7 +776,7 @@ At the time of use the two taste parameters can coincide. We extend the resultin
 
 **回译**　对该片段的任意公式和任意其余原子解释，只要使用语境和评估语境相同，按使用者口味与按评估者口味得到的判断等价。
 
-**范围**　结论限于规定的语法片段和重合的语境。对先前断言的重评需让两个位置分开。
+**范围**　其余原子在两套解释中共用同一赋值。归纳只走过否定和合取，原文还关心量词、条件句和态度报告。重评早先一次断言时，使用与评估也可以分处两个语境。
 
 [Lean · diagonal_fragment](PhilosophyLean/Assessment.lean#L66)
 
@@ -786,7 +786,7 @@ At the time of use the two taste parameters can coincide. We extend the resultin
 
 [Chapter 7, pp. 243–244, 264 n. 39 and 269](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
 
-Brandom treats the relevant respects of functional similarity as a parameter of dot quotation. The displayed token illustrates a role governed by norms. We enlarge the range of languages to see whether a proposed specification of that role survives the change.
+Brandom explains how Sellars uses a displayed token to illustrate an expression type. The relevant norms of use determine which other types count with it, even in another language. For the case of a world without language, p. 244 brings in types from merely possible languages. We model this proposal by varying the histories accessible from one starting point.
 
 ~~~text
 ∀(W, T, R : 𝒰) (A, B : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop) . (∀(v : W) . A(w, v) ⟶ B(w, v)) ⟶ distributed(virtualAt(A, actual, w), role, s, cat) ⟶ (distributed(virtualAt(B, actual, w), role, s, cat) ↔ (∀(v : W) . B(w, v) ⟶ (∀(t : T) . actual(v, t) ⟶ role(t) = role(s) ⟶ cat(t))))
@@ -794,7 +794,7 @@ Brandom treats the relevant respects of functional similarity as a parameter of 
 
 **回译**　原可及范围中已有同职实例并且全都符合指定类别。扩大可及范围后，该分类仍成立，恰在扩大后各段历史里每个实际出现的同职实例都符合该类别时。
 
-**范围**　存在见证由原范围带入。要检验何谓同职，先须说明与这次分类有关的用途。
+**范围**　同职的标准先给定。原范围中至少有一个实际出现的同职实例，这一见证在扩展后仍在。因此只需再验扩展后的每段可及历史中，所有实际出现的同职实例都合格。这里允许起点本地没有实例。
 
 [Lean · extend](PhilosophyLean/Brandom.lean#L3010) · [exchangeIllustration](Passages.lean#L123)
 
@@ -802,7 +802,7 @@ Brandom treats the relevant respects of functional similarity as a parameter of 
 
 [Chapter 7, pp. 243–244 and 269, read alongside chapter 5](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
 
-The challenge on page 269 concerns a world without discursive beings. Quantifying over histories in which an expression occurs is one interpretation of the modal force of the reply. A universal conditional can hold in an empty history without explaining its truth there.
+On p. 269 Brandom returns to the tension between a metalinguistic reading of “Triangularity is a property” and its truth even if there had never been discursive beings. The model requires an instance somewhere in the accessible histories. An empty history considered alone would satisfy the universal condition but supply no such instance.
 
 ~~~text
 ∀(W, T, R : 𝒰) (A : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop) . distributed(virtualAt(A, actual, w), role, s, cat) ⟶ ((∀(B : W → W → Prop) . (∀(v : W) . A(w, v) ⟶ B(w, v)) ⟶ distributed(virtualAt(B, actual, w), role, s, cat)) ↔ (∀(t : T) . (∃(v : W) . actual(v, t)) ⟶ role(t) = role(s) ⟶ cat(t)))
@@ -810,7 +810,7 @@ The challenge on page 269 concerns a world without discursive beings. Quantifyin
 
 **回译**　假定原分类已经成立。对可及范围作任何扩大都能维持它，恰在每一个曾在任一候选历史中出现的同职实例都符合所要求的类别时。
 
-**范围**　量化的是模型允许的全部历史，不能由当前样本独自决定其范围。
+**范围**　证明取了一次把所有候选历史都纳入的扩展，因而能检查每一个在某处出现的同职实例。是否把这些词型算在布兰顿所说狭义的世界中，未由可及关系规定。
 
 [Lean · stable](PhilosophyLean/Brandom.lean#L3023) · [exchangeIllustration](Passages.lean#L123)
 
@@ -818,7 +818,7 @@ The challenge on page 269 concerns a world without discursive beings. Quantifyin
 
 [Ch. 7, pp. 236–241 and 243–244, author’s first proofs](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
 
-The early objections ask how the paraphrase travels between languages and how it can hold without actual speakers. On page 243 Brandom returns to the role of the illustrating expression. The example below tests a proposed respect of similarity that ignores a relevant difference in use.
+Dot quotation is intended to let the illustrating expression travel with the translation of the whole sentence. Our example admits two types into different histories. Treating them as alike in every relevant respect admits a type outside the proposed grammatical category. Taking type identity as the test then restores the classification.
 
 ~~~text
 ∃(actual : Option(𝔹) → 𝔹 → Prop) (A, B : Option(𝔹) → Option(𝔹) → Prop) . (∀(t : 𝔹) . ¬actual(none, t)) ∧ (∀(v : Option(𝔹)) . A(none, v) ⟶ B(none, v)) ∧ distributed(virtualAt(A, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ ¬distributed(virtualAt(B, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ distributed(virtualAt(B, actual, none), id, true, λ(t : 𝔹) . t = true)
@@ -826,7 +826,7 @@ The early objections ask how the paraphrase travels between languages and how it
 
 **回译**　有一个当地没有表达式的场合。按粗略角色分类时，从较小的可及范围扩大后，原来成立的分类会失败。改用区分两个词型的角色后，扩大范围内的分类又成立。
 
-**范围**　这是一个存在例。跨历史借用例词和在当地承诺它存在需要分开论证。
+**范围**　例中起点没有当地用例。扩大后失效的分类把两种词型一概算作同职，恢复分类则直接用词型自身区分。后者确实能筛掉反例，跨语言分析仍须给出有关的用法差别。
 
 [Lean · widening](PhilosophyLean/Brandom.lean#L3036) · [exchangeIllustration](Passages.lean#L123)
 
@@ -836,7 +836,7 @@ The early objections ask how the paraphrase travels between languages and how it
 
 [Chapter 2, printed pp. 18–21, reconstructing a disposition](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
 
-Velleman follows a player from a need to be intelligible to others to conduct suited to the avatar and eventually to traits the player avows. His analogy is someone growing into a suit. We ask an additional evidential question about dating the change from reports.
+A jazz musician dressed as a banker risks being misunderstood when he says “bad.” Velleman links the need to be intelligible to a change in behaviour and eventually in the player’s dispositions. His analogy is growing into a suit. We test how much observation would settle whether a trait absent at the outset appeared at least once.
 
 ~~~text
 ∀(obs : ℕ → Prop) . (∀(d, e : ℕ → 𝔹) . sameReport(obs, d, e) ⟶ developed(d) ⟶ developed(e)) ↔ (∀(n : ℕ) . obs(n))
@@ -844,7 +844,7 @@ Velleman follows a player from a need to be intelligible to others to conduct su
 
 **回译**　对任意观察时点集合，要让所有在观察点报告相同的历程都对性情是否从无到有给出相同答案，恰好需要观察每个时点。
 
-**范围**　模型允许任意短暂变化。玩家当下自述是否表达真实感受，属于另一问题。
+**范围**　这里假设报告准确反映该时点的性情，允许性情只在某一时刻出现。漏看起点或漏看后来那一次都可能改判。全称条件保证判明有无这种变化，未要求确定发生的日期。
 
 [Lean · allSamples](PhilosophyLean/RelativityBooks.lean#L6415) · [indexAvowal](Passages.lean#L145)
 
@@ -852,7 +852,7 @@ Velleman follows a player from a need to be intelligible to others to conduct su
 
 [II, printed pp. 20–21, read with pp. 11 and 15](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
 
-On page 21 the first-person avowal bears on whose thoughts and feelings animate a fictional body. The time at which shyness arose is our further question. The model stipulates that later reports track the trait reliably.
+On p. 21 Velleman cites players who say they are shy in Second Life. He takes this avowal as bearing on the thoughts and feelings of the real mind animating the avatar. The two histories isolate a limit of what later reports can tell us about the acquisition of shyness.
 
 ~~~text
 ∃(d, e : ℕ → 𝔹) . persists(d) ∧ persists(e) ∧ sameReport(λ(n : ℕ) . 0 < n, d, e) ∧ developed(d) ∧ ¬developed(e)
@@ -860,7 +860,7 @@ On page 21 the first-person avowal bears on whose thoughts and feelings animate 
 
 **回译**　存在两条性情一旦出现便持续的历程。在零时刻以后的每次观察上两者报告都相同，却只有前一条发生了从无到有的变化。
 
-**范围**　缺少初始资料就分不清后来养成和本来已有。持续性在这个构造中由两条历程同时满足。
+**范围**　本例的两段经历都在第 1 个时点及以后有此性情。其中一段在起点已经有，另一段才获得。即使报告如实且性情一有便保持，漏掉起点仍不能判明性情是否后来才有。附证另把自述所指的身体列明。
 
 [Lean · stableHistories](PhilosophyLean/RelativityBooks.lean#L6444) · [indexAvowal](Passages.lean#L145)
 
@@ -876,7 +876,7 @@ The endpoint test adds a persistence assumption to our account of observation. I
 
 **回译**　若性情一经出现便持续，从初始时刻缺少该性情到截止时刻以前或当时出现过它，等价于初始时刻没有而截止时刻有它。截止时刻取任意正整数。
 
-**范围**　这里证明持续性足以支持端点比较。性情产生的原因仍待说明。
+**范围**　时间起点是 0，截止点是 n＋1。任一较早时刻有此性情就会保持到截止点，反过来截止点本身就是所求见证。两端能判明这段期间有没有获得性情，尚不能据此归因于扮演化身。
 
 [Lean · withinInterval](PhilosophyLean/RelativityBooks.lean#L6453) · [indexAvowal](Passages.lean#L145)
 
@@ -884,9 +884,9 @@ The endpoint test adds a persistence assumption to our account of observation. I
 
 ### C54
 
-[§9.6, printed pp. 235–237](<https://www.openbookpublishers.com/books/10.11647/obp.0425>)
+[§9.6, pp. 234–237, especially the third inference on p. 236](<https://www.openbookpublishers.com/books/10.11647/obp.0425>)
 
-In §9.6 the same observations are available twice. The second step treats a four-mile conclusion as though it supplied evidence to four miles. The intended final conclusion concerns the fifth mile, labelled B in the example.
+Weatherson takes Γ and Δ to be the same observations within three miles. A concerns the ring from three to four miles and B the ring from four to five. The third inference on p. 236 prints A as its conclusion. We read B, as required by the Cut schema on p. 234 and the explanation about five miles immediately following it.
 
 ~~~text
 ∀(d, m : ℕ) . 0 < m ⟶ suggests(m, d, d + m) ∧ suggests(m, max(d, d), d + m) ∧ suggests(m, max(d + m, d), (d + m) + m) ∧ ¬suggests(m, max(d, d), (d + m) + m)
@@ -894,7 +894,7 @@ In §9.6 the same observations are available twice. The second step treats a fou
 
 **回译**　对任意正的单步余量，原观察可外推一步。重复原观察不改变这一步。把推得的范围连同原观察当作新依据才能在此规则下再走一步，原观察本身不能直接走两步。
 
-**范围**　半径按自然数计，合并同心且无缺口的范围取较大者。这个处理保留了例子的推理次序。
+**范围**　式中用累积覆盖的半径表示原文的环带接在已有观察之后所得的范围。两份材料从同一中心向外而没有空隙，合并便取较大半径。把推得的覆盖也当成新依据，第二步才能再用同样的正余量。
 
 [Lean · marginBreaksCut](PhilosophyLean/RelativityBooks.lean#L1191)
 
@@ -910,15 +910,15 @@ The fixed allowance is an idealisation of a short inductive step in a space of s
 
 **回译**　在固定的自然数余量模型中，任意一次中间推断都可从后续推论中消去，当且仅当余量为零。
 
-**范围**　这条等价取决于固定余量及合并规则，不能据此断定所有归纳推理的性质。
+**范围**　切规则允许从 Γ 推到 A、再由 A 和 Δ 推到 B 后，直接从 Γ 和 Δ 推到 B。这里只用同心连续覆盖，合并取较大半径，余量固定。余量为零时只能保持或缩小范围。第 235 页注 6 另提到按比例放大距离。
 
 [Lean · cutBoundary](PhilosophyLean/RelativityBooks.lean#L1208)
 
 ### C56
 
-[§§9.6–9.7, printed pp. 237–239](<https://www.openbookpublishers.com/books/10.11647/obp.0425>)
+[§§9.6–9.7, pp. 237–241, reusing a conclusion and forgetting its source](<https://www.openbookpublishers.com/books/10.11647/obp.0425>)
 
-Weatherson questions whether everything known can do the work of evidence. In §9.7 the example of a forgotten ground complicates equating basic knowledge with knowledge never acquired by inference. This proof addresses the reuse of one freshly inferred conclusion. In Bird’s case the inquirer remembers B after forgetting A, then learns C. Limiting the grounds for B to A and B yields a stronger result than leaving the possible grounds open.
+Weatherson distinguishes knowing that the four-mile claim holds from being able to use it as evidence for the next mile. Observing the fourth mile changes what can be inferred. In §9.7 Bird’s inquirer still remembers B after forgetting its ground A and then learns C. By p. 241 Weatherson allows a retained conclusion to become basic when its source is reasonably forgotten.
 
 ~~~text
 ∀(d, m : ℕ) . 0 < m ⟶ (∀(known, evidence : ℕ → Prop) . known(d + m) ⟶ (∀(a, b : ℕ) . evidence(a) ⟶ suggests(m, a, b) ⟶ suggests(m, d, b)) ⟶ ¬(∀(a : ℕ) . known(a) ⟶ evidence(a)) ∧ ¬evidence(d + m) ∧ ¬suggests(m, d, (d + m) + m) ∧ suggests(m, d + m, (d + m) + m))
@@ -926,6 +926,6 @@ Weatherson questions whether everything known can do the work of evidence. In §
 
 **回译**　若单步余量为正，且已知道一步外推的结论，又规定任何证据支持的外推均能由原观察支持，则这一已知结论不属于证据。它本身能再支持一步，原观察却不能，所以并非所有已知项都属于证据。
 
-**范围**　把刚推得的判断再用作根据与多年后忘掉最初根据的情形不同。后一种情形见增补证明。
+**范围**　当前证据所许可的外推都不得超过原观察的余量。这项前提使刚推得的边界虽已知却不能充作新证据。第一项附证另要求 A、B 中至少一项是基本根据，忘掉 A 后便只剩 B 可作见证。第二项只要求有某个基本根据支持 B，因而只能保证有一个异于 A 的根据。
 
 [Lean · inferredNotBasic](PhilosophyLean/RelativityBooks.lean#L1672) · [rememberedConclusion](Passages.lean#L188) · [openGrounds](Passages.lean#L203)

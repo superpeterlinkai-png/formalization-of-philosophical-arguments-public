@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>哲学原典与形式重构</title>
+<style>
+:root{color-scheme:light dark;--paper:#f9f8f2;--panel:#fffef9;--ink:#222c2e;--soft:#526362;--muted:#66726e;--rule:#d8dcd4;--faint:#eeefe6;--wash:#e5efeb;--link:#08625d;--hot:#9d452b;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",STSong,SimSun,serif;--ui:"Inter","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;--mono:"Sarasa Mono SC","SFMono-Regular",Consolas,"DejaVu Sans Mono","Noto Sans CJK SC",monospace;--size:18px;--bar:67px}
+@media(prefers-color-scheme:dark){:root{--paper:#1d2424;--panel:#232d2e;--ink:#e8ece3;--soft:#c0c9bf;--muted:#a7b6b0;--rule:#405151;--faint:#2a3636;--wash:#283f3c;--link:#8ed6c5;--hot:#eba585}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--bar) + 24px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--ui);-webkit-text-size-adjust:100%}
+body:has(dialog[open]){overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+a,button{color:var(--link);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover,button:hover{color:var(--hot);text-decoration-color:currentColor}
+button{background:transparent;border:0;cursor:pointer;text-decoration:none;padding:0}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.sr{position:absolute;height:1px;width:1px;clip-path:inset(100%);overflow:hidden}
+.skip{position:fixed;top:-4rem;left:1rem;z-index:10;padding:.4em;background:var(--panel)}
+.skip:focus{top:.5rem}
+#bar{position:sticky;z-index:4;top:0;background:var(--paper);border-bottom:1px solid var(--rule)}
+.barinner{display:flex;align-items:center;max-width:1600px;padding:0 clamp(20px,4vw,64px);margin:auto;height:calc(var(--bar) - 1px);gap:22px}
+.brand{display:flex;gap:12px;color:var(--ink);text-decoration:none;align-items:center;white-space:nowrap}
+.brand b{font:700 18px var(--serif);letter-spacing:.08em}
+.seal{color:var(--hot);display:inline-flex}
+#progress{position:absolute;bottom:-1px;left:0;height:2px;width:0;background:var(--hot)}
+.actions,.between,.inline{display:flex;align-items:center;gap:10px}
+.actions{margin-left:auto;font-size:14px;gap:14px;white-space:nowrap}
+.between{justify-content:space-between}
+.inline{flex-wrap:wrap}
+.btn,.btn-muted,.icon{line-height:1.2;border:1px solid var(--rule);border-radius:5px;padding:9px 13px;background:var(--panel);display:inline-flex;align-items:center;justify-content:center;gap:.55rem;text-decoration:none}
+.btn:hover,.icon:hover,.btn-muted:hover{border-color:var(--link);background:var(--wash);color:var(--link)}
+.btn-muted{color:var(--soft);background:none}
+.icon{min-width:34px;height:34px;font-size:19px;padding:4px 7px}
+.group{display:flex;align-items:center;gap:5px}
+svg{flex-shrink:0;display:block}
+#sides{display:grid;margin:0 auto;max-width:1530px;padding:0 clamp(22px,4vw,68px);grid-template-columns:minmax(160px,.82fr) minmax(0,3.15fr) minmax(166px,.98fr);gap:clamp(32px,4.6vw,90px)}
+.shelf{position:sticky;top:var(--bar);max-height:calc(100dvh - var(--bar));scrollbar-width:thin;overflow-y:auto;align-self:start;padding:37px 0 32px}
+.eyebrow,.over,.cardLabel,.mini{font:13px/1.6 var(--ui);letter-spacing:.12em;color:var(--hot)}
+.eyebrow{display:flex;gap:12px;align-items:center;margin:0 0 15px 4px;letter-spacing:.22em}
+.eyebrow:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.shelf a,.jump{display:flex;text-decoration:none;line-height:1.6;align-items:baseline;padding:7px 6px;gap:11px;color:var(--soft);font-size:14px}
+.shelf a span,.jump span{font:12px var(--mono);color:var(--muted)}
+.shelf a:hover,.jump:hover,.shelf a[aria-current]{color:var(--link);background-color:var(--wash);border-radius:4px}
+.shelf a[aria-current] span{color:var(--hot)}
+#local a{font-size:13.5px;padding-block:8px}
+.navfoot{border-top:1px solid var(--rule);margin-top:19px;padding:19px 4px 0;color:var(--muted);font-size:13px}
+.navfoot button{display:block;line-height:2.2;text-align:left}
+#spine{display:none;align-items:center}
+#spine svg{margin-right:5px}
+#main{min-width:0;max-width:840px;width:100%;margin:0 auto}
+#lead{padding-top:44px}
+.over{display:flex;gap:13px;align-items:center;font-weight:500;letter-spacing:.17em}
+.over:before{content:"";width:29px;height:1px;background:currentColor}
+article{font:var(--size)/2.03 var(--serif);overflow-wrap:anywhere;line-break:strict;letter-spacing:.012em;font-kerning:normal}
+article h1,article h2,article h3{font-family:var(--serif);font-weight:700;text-wrap:pretty}
+article h1{font-size:1.65em;margin:.5em 0 .7em;line-height:1.52;letter-spacing:0}
+article h2{font-size:1.3em;margin:2.2em 0 .95em;line-height:1.64;letter-spacing:.015em}
+article h1 small{display:block;font:400 15px/1.7 var(--ui);letter-spacing:.11em;margin-block:0 7px;color:var(--soft)}
+article h1+p{font:14px/2 var(--ui);color:var(--muted);border-block:1px solid var(--rule);padding:14px 0;margin-bottom:2em;text-align:left}
+article h3{font-size:1.08em;margin:1.8em 0 .8em;line-height:1.6;letter-spacing:.02em}
+article h1+p+h2{margin-top:1.25em}
+p{margin:0 0 1.15em}
+article p{text-align:justify}
+article em{font-family:Georgia,var(--serif)}
+article .ref,.showall{line-height:1.55;background:var(--wash);color:var(--link);font: .83em/1.72 var(--mono);padding:0 .3em;border-radius:4px;max-width:100%;overflow-wrap:anywhere;word-break:break-word;vertical-align:baseline}
+article .showall{font:14px/1.68 var(--ui);padding:1px 7px}
+.ref:hover,.showall:hover{color:var(--hot)}
+article>*.pin{box-shadow:-3px 0 0 var(--hot);padding-left:15px}
+.matrix{overflow-x:auto;margin:1.6em 0;padding-bottom:.4em}
+table{width:100%;border-collapse:collapse;font: .86em/1.8 var(--ui);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:7px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:500;background:var(--wash)}
+:is(th,td):first-child{text-align:left;padding-left:6px}
+#next{border-top:1px solid var(--rule);padding:26px 0 5rem;margin-top:3rem;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#next a{text-decoration:none}
+#next a:hover{text-decoration:underline}
+#next button{font-size:14px}
+#local{scrollbar-width:thin}
+dialog{width:min(860px,94vw);max-width:100vw;height:min(91dvh,1030px);max-height:100dvh;padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:12px;overflow:hidden;box-shadow:0 22px 80px #10222740}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(10 23 25 / 42%)}
+#dialogbar{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 22px;border-bottom:1px solid var(--rule)}
+#dialogbar strong{font-weight:500}
+#close{margin-left:auto}
+#headarea{padding:10px 25px 16px;background:var(--panel);border-bottom:1px solid var(--rule)}
+#headarea:empty{display:none}
+#bodyarea{overflow:auto;overscroll-behavior:contain;flex:1;padding:22px 29px 40px;scrollbar-width:thin;font:16px/1.9 var(--ui);overflow-wrap:anywhere}
+dialog h2{font:700 24px/1.65 var(--serif);margin:.3em 0 .5em}
+dialog h3{font-size:17px;margin:1.1em 0 .35em}
+dialog p{white-space:pre-wrap;margin-bottom:1em}
+.mini{color:var(--muted);letter-spacing:.015em}
+.cardLabel{letter-spacing:.08em;margin:1.8em 0 .4em;font-weight:500}
+blockquote{font:19px/1.75 Georgia,var(--serif);margin:14px 0 10px;padding:5px 16px;border-left:3px solid var(--link);overflow-wrap:anywhere}
+code,kbd{font-family:var(--mono);font-size:.88em}
+pre{font:14.5px/1.78 var(--mono);background:var(--faint);border-radius:5px;padding:15px 18px;overflow-wrap:anywhere;white-space:pre-wrap;tab-size:2;letter-spacing:0;margin:.6em 0 1.2em}
+pre.formula{background:var(--wash);font-size:15.5px}
+details{margin-top:15px;padding:10px 0 3px;border-top:1px solid var(--rule)}
+details summary{cursor:pointer;color:var(--link);font-size:15px}
+details[open]>summary{margin-bottom:9px}
+details.long[open]{contain:inline-size}
+.longpre{max-height:50vh;overflow:auto;overscroll-behavior:contain;line-height:1.65;white-space:pre}
+.longpre span{background:var(--wash);color:var(--hot)}
+#bodyarea .proofrow{font:14px/1.65 var(--ui);padding-bottom:12px}
+#bodyarea .proofrow a{text-decoration:none}
+.buttonrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:25px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px}
+#searchfields{display:flex;gap:8px;flex-wrap:wrap}
+input,select{max-width:100%;height:41px;padding:7px 10px;border:1px solid var(--rule);color:var(--ink);background:var(--panel);border-radius:5px}
+input{flex:1 1 270px;min-width:0}
+#totals{margin-top:11px}
+.result{display:block;text-align:left;line-height:1.58;width:100%;padding:14px 6px;border-bottom:1px solid var(--rule);font-size:15px;overflow-wrap:anywhere}
+.result .excerpt,.result .resTitle{display:block}
+.result .excerpt{margin-top:6px;color:var(--soft);font-size:14px}
+.result .resTitle{font-size:16px;font-weight:500;margin-top:4px}
+.result:hover{background:var(--faint)}
+mark{color:var(--ink);background:#dbad513d;border-bottom:2px solid var(--hot)}
+#more{display:flex;margin:16px auto}
+#allprint{display:none}
+@media(max-width:1130px){
+ #sides{grid-template-columns:minmax(146px,.85fr) minmax(0,3.6fr)}
+ #contents{display:none}
+ #spine{display:flex}
+ #bar .brand b{font-size:16px}
+}
+@media(max-width:820px){
+ #authors,.wide{display:none}
+ #sides{display:block;padding:0 6vw}
+ .barinner{padding:0 5vw;gap:16px}
+ #main{max-width:680px}
+ :root{--bar:57px;--size:17.5px}
+ #lead{padding-top:31px}
+ article h1{font-size:1.55em}
+ .brand{gap:7px}
+ .actions{gap:10px}
+ #spine{font-size:14px}
+}
+@media(max-width:620px){
+ #bar .brand b{font-size:15px;letter-spacing:0}
+ #bar .actions button span,.brand .seal,.actions .group{display:none}
+ .barinner{gap:11px}
+ .actions{gap:8px}
+ .actions .btn{height:35px;padding:7px}
+ .actions .btn svg{width:18px}
+ :root{--size:17px}
+ article h1{font-size:1.5em}
+ article h2{font-size:1.23em}
+ article p{line-height:1.98;text-align:left}
+ #bodyarea{padding:15px 6vw 30px;font-size:15px}
+ dialog{width:100vw;height:100dvh;border:0;border-radius:0}
+ #dialogbar{padding:9px 5vw;min-height:54px}
+ #headarea{padding:12px 5vw}
+ input{flex-basis:100%}
+ select{font-size:14px;flex:1}
+ pre,pre.formula{font-size:13px;padding:12px}
+ dialog h2{font-size:19px}
+}
+@media(max-width:386px){.brand{display:none}.barinner{justify-content:space-between}}
+@media print{
+ :root{--ink:#171c1c;--soft:#37413e;--muted:#4c5654;--hot:#733b2e;--link:#18504a;--paper:white;--size:11pt}
+ body{background:white}
+ #sides{display:block;max-width:none;padding:0}
+ #authors,#contents,#next,#bar,.showall,dialog,.skip{display:none!important}
+ .printing #sides{display:none}
+ .printing #allprint{display:block}
+ .printing section{break-before:page}
+ article h2,article h3,article h1,.over{break-after:avoid}
+ article p{orphans:3;widows:3}
+ .ref{background:none!important}
+ .matrix{break-inside:avoid;overflow:visible}
+}
+
+#bodyarea .ref{display:inline;color:var(--link);background:var(--wash);font-size:.94em;line-height:1.7;padding:.08em .3em;overflow-wrap:anywhere;border-radius:.2em;max-width:100%}
+#bodyarea .ref:hover{color:var(--hot)}
+#bodyarea .prooflink{padding:5px 10px;font-size:14px}
+#bodyarea .small{font:14px/1.7 var(--ui);color:var(--soft)}
+#bodyarea img{display:block;width:100%;max-width:850px;margin:1.5em auto}
+#bodyarea .matrix{max-width:100%;font-size:.95em}
+#bodyarea .essay{font:var(--size)/1.97 var(--serif)}
+#bodyarea .essay h3{font:700 1.22em/1.7 var(--serif);margin-top:1.7em}
+#bodyarea .essay p{margin-top:.7em}
+#bodyarea .essay .here{background:var(--wash)}
+#bodyarea .jump{text-align:left}
+#bodyarea .chipset{margin:.45em 0 1.3em;gap:6px}
+#bodyarea .chapter{border-bottom:1px solid var(--rule);padding-bottom:1.25em;margin-bottom:1.25em}
+#bodyarea .chapter .mini{font-size:14px}
+#bodyarea .tlp{margin:0 0 1em;padding:1.5em 0 1.2em;border-bottom:1px solid var(--rule);scroll-margin-top:8px}
+#bodyarea .tlp b{display:block;color:var(--hot);font:600 1.08em var(--mono)}
+.tlp.here{background:var(--wash)}
+.editions{font-size:14px;line-height:2.2}
+#bodyarea .act{padding:.6em .8em;border-left:3px solid var(--hot);background:var(--faint)}
+#bodyarea blockquote{overflow-wrap:anywhere}
+#bodyarea .label{color:var(--hot)}
+#bodyarea .sizer{background:var(--panel);border:0;border-radius:6px;width:100%;height:100%;min-height:72dvh}
+#moreDocs{display:flex;flex-direction:column;align-items:flex-start}
+#next .inline{width:100%}
+#extrahead{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 5px}
+#extrahead button{font-size:13px}
+#dialogbar strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media print{#extrahead{display:none}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header id="bar"><div class="barinner">
+<button id="spine"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>目录</button>
+<a class="brand" href="#Aristotle">
+<span class="seal"><svg width="29" height="32" viewBox="0 0 31 34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1.5" y="1.5" width="28" height="31" rx="2"/><path d="M6 12h19M15.5 6v22M7 6l4 12M24 6l-4 12M6 23h19"/></g></svg></span><b>哲学原典与形式重构</b></a>
+<div class="actions">
+<button id="find" class="btn" aria-label="搜索正文、公式和证明"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><circle cx="7.3" cy="7.3" r="5.6"/><path d="m11.8 11.8 5 5"/></svg><span>全书搜索</span></button>
+<div class="group"><button class="icon" data-resize="-1" aria-label="减小字号">−</button><button class="icon" data-resize="1" aria-label="放大字号">＋</button></div>
+<button id="guide">读法</button><button class="wide" id="print">打印</button>
+</div></div><div id="progress"></div></header>
+<div id="sides">
+<aside id="authors" class="shelf"><div class="eyebrow">作者</div><nav id="books" aria-label="作者"></nav>
+<div class="navfoot">正文、回译和 Lean 可离线阅读。原典链接需联网。</div></aside>
+<main id="main" tabindex="-1"><div id="lead"></div><div id="extrahead"></div><article></article><footer id="next"></footer></main>
+<aside class="shelf" id="contents"><div class="eyebrow">本章</div><nav id="local" aria-label="本章各节"></nav>
+<div class="navfoot"><button id="all">本章对读</button><button id="mutations">反例检验</button><button id="old">证明索引</button><div id="moreDocs"></div></div></aside>
+</div>
+<dialog aria-labelledby="dialogtitle"><div id="dialogbar"><button id="return" class="btn-muted" hidden>返回</button><strong id="dialogtitle">对读</strong><button id="close" class="icon" aria-label="关闭">×</button></div><div id="headarea"></div><div id="bodyarea"></div></dialog>
+<div id="allprint"></div>
+<noscript>离线版需要浏览器启用 JavaScript。各章也可直接阅读同目录的 Markdown 文本。</noscript>
+<script>
+'use strict';
+const db=/*READINGS*/;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const pane=$('dialog'), title=$('#dialogtitle'), head=$('#headarea'), area=$('#bodyarea'), back=$('#return');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=i=>String(i+1).padStart(2,'0');
+const external=(s,t)=>s?'<a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>':'';
+const btn=(s,action,cls='btn-muted')=>'<button class="'+cls+'" data-cmd="'+esc(action)+'">'+esc(s)+'</button>';
+const names=Object.fromEntries(db.articles.map(a=>[a.author,a.name]));
+const articles=Object.fromEntries(db.articles.map(a=>[a.author,a]));
+const who=k=>db.cards[k].author;
+const entryButton=k=>'<button class="ref prooflink" title="'+esc(db.cards[db.ids[k]].reading.title)+'" data-proof="'+esc(db.ids[k])+'">'+esc(k)+'</button>';
+const linksTo=ks=>'<div class="inline chipset">'+ks.map(entryButton).join('')+'</div>';
+function docNames(a){return Object.entries(db.docs).filter(([k,d])=>d.author===a||d.also.includes(a))}
+function toolsFor(a){
+ const count=books(a).filter(k=>db.cards[k].reading).length;
+ return btn('逐条核读 · '+count,'annotated')+(docNames(a).length?btn('校读专文','essays'):'')+
+  (a==='Frege'?btn('初版 133 式','replay'):'')+(a==='Wittgenstein'?btn('全书 526 号','tract'):'')+
+  (a==='Russell'?btn('点与事件','points'):'');
+}
+const books=k=>db.index[k];
+const linesCache={};
+const source=k=>linesCache[k]??(linesCache[k]=db.files[k].split('\n'));
+function declaration(c){
+ const ls=source(c.path);
+ let i=c.line;
+ while(i<ls.length && (!ls[i] || ls[i].startsWith(' '))) i++;
+ return ls.slice(c.line-1,i).join('\n').trimEnd();
+}
+let book='', current=0, at='', prevView=null, view=null, searchList, searchTimer;
+const lineMap={}, paragraphs=[], components={};
+const navHTML=db.articles.map((a,i)=>'<a class="jump" href="#'+a.author+'"><span>'+num(i)+'</span>'+a.name+'</a>').join('');
+$('#books').innerHTML=navHTML;
+db.articles.forEach(a=>{
+ const tmp=document.createElement('div');
+ tmp.innerHTML=a.body;
+ let name=a.name;
+ components[a.author]=[];
+ for(const el of tmp.children){
+  const line=el.dataset.line;
+  if(el.matches('h2,h3')){name=el.textContent;components[a.author].push({name,line})}
+  const text=el.textContent;
+  for(const b of el.querySelectorAll('[data-key]')){
+   const k=b.dataset.key;
+   if(!lineMap[k])lineMap[k]={author:a.author,line,name};
+  }
+  paragraphs.push({a:a.author,line,text,name});
+ }
+});
+function navLink(a,l){return '#'+a+(l?'/'+l:'')}
+function navigate(a,l){
+ if(!articles[a])return;
+ pane.close();
+ const s=navLink(a,l);
+ if(location.hash===s)route();else location.hash=s;
+}
+function contents(a){
+ return components[a].map((h,i)=>'<a class="jump" data-n="'+h.line+'" href="'+navLink(a,h.line)+'"><span>'+num(i)+'</span>'+esc(h.name)+'</a>').join('');
+}
+function articleHTML(a){
+ const el=document.createElement('article');
+ el.innerHTML=a.body;
+ const h=el.querySelector('h1');
+ const text=h.textContent;
+ if(text.includes('　')) h.textContent=text.substring(text.indexOf('　')+1);
+ return el.innerHTML;
+}
+function lead(a,i){
+ return '<div class="over">第 '+num(i)+' 章　'+a.name+'</div>';
+}
+function route(){
+ const parts=location.hash.slice(1).split('/');
+ const a=articles[parts[0]]||db.articles[0];
+ const line=/^\d+$/.test(parts[1])?parts[1]:'';
+ if(book!==a.author){
+  book=a.author;at='';
+  current=db.articles.indexOf(a);
+  $('#lead').innerHTML=lead(a,current);
+  $('article').innerHTML=articleHTML(a);
+  $('#local').innerHTML=contents(book);
+  $('#extrahead').innerHTML=toolsFor(book);
+  $('#moreDocs').innerHTML=btn('全部校读专文','essaysAll','')+btn('逐条核读','annotated','');
+  $('#contents').scrollTop=0;
+  document.title=a.name+' · 哲学原典与形式重构';
+  for(const el of $$('#books a')){
+   if(el.hash==='#'+book){
+    el.setAttribute('aria-current','page');
+    if(el.offsetTop>$('#authors').clientHeight-60||el.offsetTop<$('#authors').scrollTop)$('#authors').scrollTop=Math.max(0,el.offsetTop-90);
+   }else el.removeAttribute('aria-current');
+  }
+  const p=db.articles[current-1],q=db.articles[current+1];
+  $('#next').innerHTML=(p?'<a href="#'+p.author+'">← '+p.name+'</a>':'')+btn('本章逐项对读','this')+btn('回到章首','top')+(q?'<a href="#'+q.author+'">'+q.name+' →</a>':'');
+  $('#all').textContent='本章逐项对读 · '+books(book).filter(k=>db.cards[k].gloss).length;
+  $('#old').textContent='本章证明索引 · '+books(book).length;
+ }
+ if(pane.open)pane.close();
+ for(const el of $$('.pin'))el.classList.remove('pin');
+ const target=line && $('article [data-line="'+line+'"]');
+ if(target){if(target.tagName==='P')target.classList.add('pin');target.scrollIntoView({block:'start'})}
+ else window.scrollTo(0,0);
+ reading();
+}
+function reading(){
+ let currentLine='';
+ for(const h of $$('article h2,article h3')){
+  if(h.getBoundingClientRect().top<130)currentLine=h.dataset.line;
+ }
+ if(at!==currentLine){
+  at=currentLine;
+  for(const el of $$('#local a')){
+   if(el.dataset.n===at)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current');
+  }
+  const chosen=$('#local a[aria-current]'),par=$('#contents');
+  if(chosen && (chosen.offsetTop<par.scrollTop || chosen.offsetTop+chosen.offsetHeight>par.scrollTop+par.clientHeight))par.scrollTop=Math.max(0,chosen.offsetTop-par.clientHeight*.45);
+ }
+ $('#progress').style.width=100*Math.min(1,window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';
+}
+function modal(label,header,body,previous){
+ clearTimeout(searchTimer);
+ title.textContent=label;head.innerHTML=header;area.innerHTML=body;area.scrollTop=0;
+ prevView=previous||null;
+ back.hidden=!previous;
+ if(!pane.open)pane.showModal();
+ if(previous)back.focus();else $('#close').focus();
+}
+function closePanel(){if(pane.open)pane.close()}
+function returnPanel(){
+ if(!prevView){closePanel();return}
+ const s=prevView;
+ if(s.type==='find')find(s.a,s.kind,s.q,s.limit,s.scroll);
+ else if(s.type==='proof')proof(s.k,s.from,s.scroll);
+ else if(s.type==='index')showIndex();
+ else if(s.type==='docs')showDocs(s.a,s.from,s.scroll);
+ else if(s.type==='doc')openDoc(s.doc,'',s.from,s.scroll);
+ else if(s.type==='tract')showTract('',s.from,s.scroll);
+ else if(s.type==='guide')guide();
+ else if(s.type==='replay')showReplay(s.from,s.scroll);
+ else if(s.type==='points')points(s.from);
+ else closePanel();
+}
+function badge(s){return '<div class="cardLabel">'+esc(s)+'</div>'}
+function para(x){return x?'<p>'+esc(x)+'</p>':''}
+function math(x){return '<pre class="formula" dir="ltr">'+esc(x)+'</pre>'}
+function rawProof(c){
+ return '<div class="between proofrow"><span class="mini">'+esc(c.path)+' · L'+c.line+'</span> '+external(c.proof,'GitHub')+'</div><pre dir="ltr">'+esc(declaration(c))+'</pre>'+
+ '<details class="long" data-file="'+esc(c.path)+'" data-n="'+c.line+'"><summary>查看定义和完整源文件</summary></details>';
+}
+function fullFile(el){
+ if(!el.open||el.querySelector('pre'))return;
+ const ls=source(el.dataset.file),line=Number(el.dataset.n);
+ const out=document.createElement('pre');
+ out.className='longpre';out.dir='ltr';out.tabIndex=0;
+ out.innerHTML=ls.map((s,n)=>{
+  const row=String(n+1).padStart(5,' ')+'  '+esc(s);
+  return n+1===line?'<span>'+row+'</span>':row;
+ }).join('\n');
+ el.append(out);
+ out.scrollTop=Math.max(0,(line-6)*parseFloat(getComputedStyle(out).lineHeight));
+}
+area.addEventListener('toggle',event=>{if(event.target.matches('details.long'))fullFile(event.target)},true);
+function proof(k,from,scroll=0){
+ const c=db.cards[k],pos=lineMap[k], t=c?.control;
+ if(!c)return;
+ view={type:'proof',k,from,scroll};
+ const a=c.author, group=c.group;
+ const inventory=books(a).filter(x=>c.reading?!!db.cards[x].reading:db.cards[x].group.split(' ')[0]===group.split(' ')[0]);
+ const ix=inventory.indexOf(k), r=c.reading;
+ let html='';
+ if(r){
+  html+='<section class="chapter"><span class="mini">'+esc(r.work)+'　·　'+esc(c.id)+'　·　'+esc(r.label)+'</span><h2>'+esc(r.title)+'</h2>'+
+   '<div class="between inline"><span class="mini">'+esc(r.location)+'</span>'+external(r.source,'原典位置')+'</div>';
+  if(r.quote)html+='<blockquote>'+esc(r.quote)+'</blockquote>';
+  html+=para(r.context);
+  if(c.number)html+=btn('原书 '+c.number+' · 德英印本','tract:'+c.number);
+  if(c.replay)html+=btn('《概念文字》式 '+c.replay.number,'replay');
+  if(pos)html+=btn('回到正文 · '+pos.name,'nav:'+pos.author+'/'+pos.line);
+  html+='</section><p class="mini">'+esc(c.title)+'</p>'+badge('中文回译')+para(r.claim)+badge('形式表述')+math(c.formula);
+  if(c.symbols)html+=para(c.symbols);
+  html+=badge('模型的范围')+para(r.limit);
+  if(c.replay){
+   const t=c.replay;
+   html+='<details><summary>初版式 '+t.number+' · 横排与重演</summary>'+external(t.source,'初版第 '+t.page+' 页')+math(t.text)+para(t.note)+math(t.trace)+rawProof(t)+'</details>';
+  }
+  if(c.note){
+   html+='<details><summary>'+esc(c.group)+' · 原有版本与释文</summary>'+para(c.loc)+external(c.source,'所用版本')+
+    (c.text?'<blockquote>'+esc(c.text)+'</blockquote>':'')+para(c.note)+para(c.back)+para(c.limit)+'</details>';
+  }
+ }else{
+  html+='<div class="between inline"><span class="mini">'+esc(c.loc)+'</span> '+external(c.source,'原文版本')+'</div>';
+  html+='<h2>'+esc(c.item||c.title)+'</h2>';
+  if(c.item)html+='<p class="mini">'+esc(c.title)+'</p>';
+  if(pos)html+=btn('回到正文 · '+pos.name,'nav:'+pos.author+'/'+pos.line);
+  if(c.supplement)html+=btn('校读专文 · '+db.docs[c.supplement].title,'doc:'+c.supplement);
+  if(c.text)html+=badge('段落中的字句')+'<blockquote>'+esc(c.text)+'</blockquote>'+para(c.gloss);
+  if(c.note)html+=badge('段落与论证')+para(c.note);
+  if(c.formula)html+=badge('形式表述')+math(c.formula)+(c.symbols?'<p class="mini">'+esc(c.symbols)+'</p>':'');
+  if(c.back)html+=badge('回译')+para(c.back);
+  if(c.limit)html+=badge('适用范围')+para(c.limit);
+ }
+ if(c.structural || c.signature){
+  html+='<details><summary>英文释读、按符号展开的说明与 Lean 类型</summary>'+(c.archived||[]).map(para).join('')+para(c.structural)+'<pre>'+esc(c.signature)+'</pre></details>';
+ }
+ if(t)html+='<details class="alter"><summary>试改一个条件后的反证</summary>'+para(t.note)+math(t.formula)+
+  '<details><summary>查看反例和改式的反证</summary>'+para(t.counter)+rawProof(t)+'</details></details>';
+ html+='<details '+(c.formula?'':'open ')+'class="lean"><summary>Lean 声明与证明</summary>'+rawProof(c)+'</details>';
+ for(const q of (c.other||[]))html+='<details><summary>相关证明 · '+esc(q.name)+'</summary>'+rawProof(q)+'</details>';
+ if(c.axioms!==undefined)html+='<p class="small">Lean 公理依赖　'+esc(c.axioms||'未报告依赖')+'</p>';
+ if(c.related?.length)html+=badge('同组条目')+linksTo(c.related);
+ if(c.uses?.length)html+=badge('证明直接使用')+linksTo(c.uses);
+ if(c.later?.length)html+=badge('直接用到本项的证明')+linksTo(c.later);
+ html+='<div class="between buttonrow">'+(ix>0?btn('上一项','prevproof'):'<span></span>')+
+ '<span class="mini">'+(ix+1)+' / '+inventory.length+'</span>'+(ix<inventory.length-1?btn('下一项','nextproof'):'<span></span>')+'</div>';
+ modal(names[a]+' · '+group,'',html,from);
+ if(scroll)area.scrollTop=scroll;
+ const next=$('[data-cmd="nextproof"]'),prev=$('[data-cmd="prevproof"]');
+ if(next)next.onclick=()=>proof(inventory[ix+1],from);
+ if(prev)prev.onclick=()=>proof(inventory[ix-1],from);
+}
+function showIndex(){
+ view={type:'index'};
+ const html='<div class="inline">'+toolsFor(book)+btn('本章逐项对读','this')+btn('反例检验','control')+btn('证明索引','list')+btn('全书校读专文','essaysAll')+'</div>'+
+ '<h2>'+names[book]+'</h2>'+contents(book)+'<h2>作者</h2>'+navHTML;
+ modal('目录','',html);
+}
+function guide(){
+ const aligned=Object.values(db.cards).filter(c=>c.gloss).length, total=Object.values(db.cards).filter(c=>c.control).length;
+ view={type:'guide'};
+ const html='<div class="between"><span>正文字号</span><div class="group"><button class="icon" data-resize="-1">−</button><button class="icon" data-resize="1">＋</button></div></div>'+
+ '<h2>怎样读一条证明</h2>'+
+ '<p>作者名下各节依作品和论证展开。带下划线的题名通向相应版本。绿色底纹的名称打开一条论证，沿着同一条记录可以读到公式、Lean 声明以及完整文件里的定义。</p>'+
+ '<p>新增的 '+aligned+' 项对读各摘录一处原文短语，注明发言者或论证位置，给出一种有限的形式重构。先把式子译回自然语言，再同回译比较，留意“每个”“某个”“才”“可以”等词。读到“试改”时可先自己判断，再看反证。</p>'+
+ '<p>'+total+' 项改动由编者特意设计。反证指出改动后在该模型中会怎样失效。它不代表作者犯过这项错误，也不度量整部作品的忠实度。</p>'+
+ '<p>逐条核读按论证次序编排，含主库 4,391 条及七章的 346 条。每组先列原典位置和论证语境，随后逐式回译，写明重构的取舍。56 个案例取自主库。用同组条目连读同一段落，也可以追踪证明直接调用的定理。原文短语供定位，中文释义为编者所作。</p><p>校读专文另列页图比对、算例与补充证明。弗雷格章可按《概念文字》初版连续读 133 式，维特根斯坦章可按三个印本回查《逻辑哲学论》526 个编号。罗素章可改变事件组合，查看符合条件的点。</p>'+
+ '<p>按 <kbd>/</kbd> 全书搜索，按 <kbd>Esc</kbd> 关闭面板。检索覆盖正文、原文短语、释文、公式、定理名和证明片段。按作者或材料缩小范围，也可直接输入 C01 或 HUS-004。内文和证明可离线使用，外部链接需联网。阅读器不上传搜索内容。</p>'+
+ '<div class="inline">'+btn('浏览反例','allcontrols')+btn('打印本章','print')+btn('打印全书正文','printall')+'</div>';
+ modal('读法','',html);
+}
+const kinds=[['','全部材料'],['annotated','逐条核读'],['docs','校读专文'],['tract','逻辑哲学论逐号'],['replay','概念文字逐式'],['extra','校读证明'],['body','正文'],['aligned','逐项对读'],['probe','含反例检验'],['cases','C01–C56'],['chapters','七章对照'],['base','基础库'],['allproof','所有证明']];
+const options=(rows,value)=>rows.map(([k,n])=>'<option value="'+k+'"'+(k===value?' selected':'')+'>'+n+'</option>').join('');
+function find(a='',kind='',q='',limit=40,scroll=0){
+ const fields='<div id="searchfields"><input id="needle" type="search" autocomplete="off" aria-label="检索词" maxlength="180" placeholder="输入原文、概念、编号或定理名" value="'+esc(q)+'">'+
+ '<select id="which" aria-label="作者范围">'+options([['','全书作者'],...Object.entries(names)],a)+'</select>'+
+ '<select id="what" aria-label="材料范围">'+options(kinds,kind)+'</select></div>'+
+ '<div class="mini" id="totals" aria-live="polite"></div>';
+ modal('全书搜索',fields,'');
+ $('#needle').focus();
+ $('#needle').oninput=()=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>results(),120);
+ };
+ $('#which').onchange=$('#what').onchange=()=>results();
+ results(limit,scroll);
+}
+function norm(s){return s.normalize('NFC').toLowerCase()}
+function context(text,q){
+ if(!text)return '';
+ const i=q?norm(text).indexOf(q):-1;
+ const before=Math.max(0,i-40),end=(i>=0?i+q.length+70:110);
+ return (before?'…':'')+(i>=0?esc(text.slice(before,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length,end)):esc(text.slice(0,end)))+(text.length>end?'…':'');
+}
+function searchable(){
+ const out=paragraphs.map(p=>({a:p.a,kind:'body',group:'正文',name:p.name,line:p.line,fields:[p.text]}));
+ for(const [doc,d] of Object.entries(db.docs)){
+  out.push({a:d.author,also:d.also,cmd:'doc:'+doc,kind:'docs',name:d.title,group:'校读专文',fields:[d.title]});
+  for(const b of d.blocks)out.push({a:d.author,also:d.also,cmd:'doc:'+doc+'/'+b.line,kind:'docs',name:d.title,group:'校读专文',fields:[b.text]});
+ }
+ for(const r of db.tract){
+  out.push({a:'Wittgenstein',cmd:'tract:'+r.number,kind:'tract',name:r.number+' · 《逻辑哲学论》',group:'逐号释读',fields:[r.claim,r.number,...r.items]});
+ }
+ for(const [k,c] of Object.entries(db.cards)){
+  const kind=c.supplement?'extra':c.gloss?'aligned':c.group.startsWith('原文案例')?'cases':c.group==='分章对照'?'chapters':c.group==='基础声明'?'base':'other';
+  const r=c.reading;
+  const fields=[r?.claim,r?.limit,r?.title,r?.context,r?.quote,r?.location,c.id,c.replay?.note,c.replay?.text,c.replay?.trace,c.replay&&'式 '+c.replay.number,c.replay&&'式'+c.replay.number,c.back,c.note,c.loc,c.text,c.gloss,c.limit,c.control?.note,c.control?.counter,c.formula,c.symbols,
+                c.title,c.item,c.group,c.structural,...(c.archived||[]),c.signature,declaration(c),...(c.other||[]).map(declaration),c.control?.formula,c.control&&declaration(c.control),c.replay&&declaration(c.replay)].filter(Boolean);
+  out.push({a:c.author,kind,group:c.group,k,name:r?c.id+' · '+r.title:(c.gloss||c.item||c.title),fields});
+ }
+ return out.map(e=>({...e,values:e.fields.map(norm)}));
+}
+function results(limit=40,scroll=0){
+ clearTimeout(searchTimer);
+ const a=$('#which').value,kind=$('#what').value,q=$('#needle').value.trim();
+ const word=norm(q);
+ view={type:'find',a,kind,q,limit};
+ if(!searchList)searchList=searchable();
+ const rows=[];
+ for(const r of searchList){
+  if(a&&r.a!==a&&!r.also?.includes(a))continue;
+  if(kind&&kind!==r.kind&&!(kind==='annotated'&&db.cards[r.k]?.reading)&&!(kind==='replay'&&db.cards[r.k]?.replay)&&!(kind==='base'&&r.kind==='cases')&&!(kind==='probe'&&db.cards[r.k]?.control)&&!(kind==='allproof'&&r.k))continue;
+  const whole=word&&((r.k && db.cards[r.k].replay && word.replace(/\s+/gu,'')==='式'+db.cards[r.k].replay.number)||norm(r.name).startsWith(word+' · ')||norm(r.name)===word||norm(r.group).endsWith(' '+word)||(r.k&&norm(db.cards[r.k].title).split('.').at(-1)===word));
+  const idx=word?r.values.findIndex(f=>f.includes(word)):0;
+  if(idx<0&&!whole)continue;
+  const row={...r,excerpt:r.fields[Math.max(0,idx)]};
+  if(whole)rows.unshift(row);else rows.push(row);
+ }
+ $('#totals').textContent='共 '+rows.length+' 项'+(rows.length>limit?' · 已显示前 '+limit+' 项':'');
+ area.innerHTML=rows.length?rows.slice(0,limit).map(r=>'<button class="result" '+
+  (r.k?'data-proof="'+esc(r.k)+'"':'data-cmd="'+esc(r.cmd||'nav:'+r.a+'/'+r.line)+'"')+'>'+
+  '<span class="mini">'+names[r.a]+'　／　'+esc(r.group)+'</span><span class="resTitle">'+esc(r.name)+'</span>'+
+  '<span class="excerpt">'+context(r.excerpt,word)+'</span></button>').join('')+
+  (rows.length>limit?'<button id="more" class="btn">再显示 '+Math.min(rows.length-limit,50)+' 项</button>':''):
+  '<p>没有匹配的记录。试试缩短检索词，或把范围调到全书。</p>';
+ area.scrollTop=scroll;
+ const more=$('#more');
+ if(more)more.onclick=()=>results(limit+50,area.scrollTop);
+}
+function printBook(full){
+ closePanel();
+ if(full){
+  $('#allprint').innerHTML=db.articles.map((a,i)=>'<section>'+lead(a,i)+'<article>'+articleHTML(a)+'</article></section>').join('');
+  document.body.classList.add('printing');
+ }
+ window.print();
+}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printing');$('#allprint').innerHTML=''});
+function referer(){
+ if(!pane.open||!view)return null;
+ return {...view,scroll:area.scrollTop};
+}
+function showDocs(a,from,scroll=0){
+ const list=a?docNames(a):Object.entries(db.docs);
+ view={type:'docs',a,from};
+ modal((a?names[a]+' · ':'')+'校读专文','',list.map(([doc,d])=>'<button class="result" data-cmd="doc:'+doc+'"><span class="mini">'+[d.author,...d.also].map(a=>names[a]).join('、')+'</span><span class="resTitle">'+esc(d.title)+'</span></button>').join('')+(a?btn('全书校读专文','essaysAll'):''),from);
+ area.scrollTop=scroll;
+}
+function scrollBlock(selector){
+ const t=area.querySelector(selector);
+ if(t){t.classList.add('here');area.scrollTop+=t.getBoundingClientRect().top-area.getBoundingClientRect().top-12;}
+}
+function openDoc(doc,anchor,from,scroll=0){
+ const d=db.docs[doc];if(!d)return;
+ view={type:'doc',doc,from};
+ const target=d.blocks.find(b=>String(b.line)===anchor||b.anchor===anchor);
+ const tools=btn('专文目录','essaysAll')+(doc==='Points'?btn('点与事件 · 试算','points'):'')+(doc==='Replay'?btn('逐式重演','replay'):'')+
+ (doc==='Tractatus'?btn('逐号释读','tract'):'');
+ const header='<div class="inline">'+tools+'</div><h2>'+esc(d.title)+'</h2>';
+ const html='<div class="essay">'+d.blocks.map(b=>'<div data-where="'+b.line+'">'+b.html+'</div>').join('')+'</div>';
+ modal('校读专文 · '+[d.author,...d.also].map(k=>names[k]).join('、'),'',header+html,from);
+ if(anchor&&target)scrollBlock('[data-where="'+target.line+'"]');else area.scrollTop=scroll;
+}
+function showTract(num,from,scroll=0){
+ view={type:'tract',from};
+ const header='<div class="inline">'+[1,2,3,4,5,6,7].map(n=>btn(n,'tract:'+n)).join('')+btn('印本校记','doc:Tractatus')+'</div>';
+ const html='<p class="small">正文依原书编号连读。德英印本链接标起页。各则为编者释读，四位数通向逐条核读。</p>'+
+ db.tract.map(r=>'<div class="tlp" data-tlp="'+r.number+'"><b>'+r.number+'</b>'+para(r.claim)+
+  '<div class="editions">'+r.links.map(([label,url])=>external(url,label)).join(' · ')+'</div>'+linksTo(r.items)+'</div>').join('');
+ modal('《逻辑哲学论》逐号释读',header,html,from);
+ if(num)scrollBlock('[data-tlp="'+num+'"]');else area.scrollTop=scroll;
+}
+function showReplay(from,scroll=0){
+ view={type:'replay',from};
+ const items=Object.entries(db.replay);
+ const html=items.map(([n,k])=>{
+  const r=db.cards[k].replay;
+  return '<button class="result" data-proof="'+esc(k)+'"><span class="mini">式 '+n+' · 初版 '+r.page+' 页</span><span class="resTitle">'+esc(r.text)+'</span><span class="excerpt">'+esc(r.note)+'</span></button>';
+ }).join('');
+ modal('《概念文字》逐式读法',btn('初版与重演','doc:Replay'),html,from);
+ area.scrollTop=scroll;
+}
+function points(from){
+ view={type:'points',from};
+ modal('点与事件 · 罗素《物的分析》','','<iframe title="点与事件" class="sizer" sandbox="allow-scripts" srcdoc="'+esc(db.points)+'"></iframe>',from);
+}
+const actions={
+ 'annotated':()=>find(book,'annotated'),
+ 'essays':()=>showDocs(book,referer()),
+ 'essaysAll':()=>showDocs('',referer()),
+ 'replay':()=>showReplay(referer()),
+ 'tract':()=>showTract('',referer()),
+ 'points':()=>points(referer()),
+ 'top':()=>navigate(book),
+ 'this':()=>find(book,'aligned'),
+ 'list':()=>find(book,'allproof'),
+ 'control':()=>find(book,'probe'),
+ 'allcontrols':()=>find('','probe'),
+ 'print':()=>printBook(false),
+ 'printall':()=>printBook(true)
+};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('a,button');
+ if(!el)return;
+ const {key,proof:k,cmd,list,resize,chapter}=el.dataset;
+ if(chapter){find(chapter,'chapters');return}
+ if(key)proof(key,null);
+ else if(k)proof(k,referer());
+ else if(cmd?.startsWith('doc:')){const [d,b]=cmd.slice(4).split('/');openDoc(d,b,referer())}
+ else if(cmd?.startsWith('tract:')){
+  const n=cmd.slice(6);
+  if(pane.open&&view?.type==='tract'){
+   for(const t of area.querySelectorAll('.here'))t.classList.remove('here');
+   scrollBlock('[data-tlp="'+n+'"]');
+  }else showTract(n,referer())
+ }
+ else if(cmd?.startsWith('file:')){
+  const file=cmd.slice(5);if(!db.files[file])return;
+  const from=referer();view={type:'file',file,from};
+  modal(file,'','<pre>'+esc(db.files[file])+'</pre>',from)
+ }
+ else if(list)find(list,'aligned');
+ else if(resize){
+  const sz=parseFloat(getComputedStyle($('article')).fontSize);
+  document.documentElement.style.setProperty('--size',Math.max(15,Math.min(26,sz+Number(resize)))+'px');
+ }else if(cmd&&cmd.startsWith('nav:'))navigate(...cmd.slice(4).split('/'));
+ else if(cmd&&actions[cmd])actions[cmd]();
+ else if(el.matches('a[href^="#"]:not(.skip)')){
+  e.preventDefault();
+  navigate(...el.hash.slice(1).split('/'));
+ }
+});
+$('#return').onclick=returnPanel;
+$('#close').onclick=closePanel;
+$('#find').onclick=()=>find();
+$('#spine').onclick=showIndex;
+$('#all').onclick=actions.this;
+$('#guide').onclick=guide;
+$('#old').onclick=actions.list;
+$('#mutations').onclick=actions.control;
+$('#print').onclick=actions.print;
+pane.addEventListener('click',e=>{
+ if(e.target!==pane)return;
+ const r=pane.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel();
+});
+pane.addEventListener('close',()=>{clearTimeout(searchTimer);if(!pane.open){area.innerHTML='';head.innerHTML=''}});
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&pane.open){e.preventDefault();closePanel();return}
+ if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest('input,textarea,select')){
+  e.preventDefault();find();
+ }
+});
+window.addEventListener('scroll',reading,{passive:true});
+window.addEventListener('hashchange',route);
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+route();
+</script>
+</body>
+</html>

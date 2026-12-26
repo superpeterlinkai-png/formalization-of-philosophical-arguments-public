@@ -1,6 +1,9 @@
 """Generate compact source / formal logic / Lean concordances for the main corpus."""
 from pathlib import Path
 import json, csv, re, textwrap
+import studies
+from functools import lru_cache
+crosswalk = lru_cache(None)(studies.links)
 HERE=Path(__file__).resolve().parent
 CORPUS=HERE.parent/'corpus'
 OUT=HERE/'texts'
@@ -45,6 +48,10 @@ def display(r,base=False,users=()):
     url=r['source_url']
     link=f"[{ref}](<{url}>)"
     text=['## '+key,'','**'+r['title']+'**','',r['work']+' · '+link,'']
+    page, author, theorem, statement = crosswalk()[key]
+    if first['name'] != theorem or r['formula'] != statement:
+        raise ValueError('Commentary and proof mismatch for '+key)
+    text.extend([f'[逐条核读](../../corpus/notes/{page}) · [本章](../../corpus/systems/{author}.md)', ''])
     if key.startswith('SPN-'):
         target = re.match(r'[IV]+p[0-9]+', r['locator'])
         if target:

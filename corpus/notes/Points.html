@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点与事件 · 《物的分析》第二十八章</title>
+<style>
+:root{color-scheme:light;--ink:#162f37;--sec:#466167;--line:#c6d6d1;--paper:#fcfcf7;--jade:#14655d;--fill:#e2f1eb;--rust:#9f421c;--warm:#ffe9d3;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"Noto Sans SC",sans-serif}
+*{box-sizing:border-box}body{margin:auto;max-width:1110px;padding:2.7em 4vw 2em}
+h1,h2,.math{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif}h1{font-size:clamp(1.7em,3vw,2.4em);margin:0.1em 0 0.35em;line-height:1.4}h2{margin:0;font-size:1.23em;line-height:1.6}a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:.17em}
+p{margin:.3em 0 .7em}.trail,small,footer{color:var(--sec);font-size:.88rem}.trail{letter-spacing:.1em}header p {max-width:55em}nav{display:flex;flex-wrap:wrap;gap:6px;margin:1em 0 1.3em}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:7px;padding:.36em .76em;cursor:pointer}button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:white}button:hover{border-color:var(--jade)} :focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+main{display:grid;grid-template-columns:0.95fr 1.05fr;gap:4%}
+table{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.18}
+th,td{padding:.35em .2em;border-bottom:1px solid var(--line);text-align:center}th:first-child{width:26%;text-align:left;padding:.3em}thead th{height:2.5em;background:var(--ink);color:var(--paper);font-weight:500}thead th:first-child{padding-left:.6em}tbody{background:white}td{color:var(--jade)}
+td:last-child,th:last-child{width:18%;border-left:1px solid var(--line)}input{accent-color:var(--jade);height:18px;width:18px;vertical-align:middle;cursor:pointer;margin:.12em .5em .22em .15em}
+tbody tr, label{cursor:pointer}label{display:block;font-weight:500;white-space:nowrap}.on{background:var(--fill)}.bad{background:var(--warm);color:var(--rust)}
+.off{color:#8b9b9a;font-size:.93em}.badge{font-size:.88em;color:var(--jade);font-weight:650}tbody tr:hover{box-shadow:inset 3px 0 var(--jade)}
+summary{cursor:pointer;color:var(--jade);font-weight:600}section{min-width:0}#insight{padding:.9em 1.1em;background:#eef1e4;margin-bottom:.9em;border-left:4px solid var(--jade)}#insight p:last-child{margin-bottom:0}
+#cards>div{border-top:1px solid var(--line);padding:.62em 0}#cards span{display:block;font-size:.94em;color:var(--sec)}#cards strong{float:right;background:var(--fill);color:var(--jade);padding:0 .6em;border-radius:4px;font-size:.94em}#cards .false{background:var(--warm);color:var(--rust)}
+details{margin-top:.9em;padding:.8em 0;border-top:1px solid var(--line)}footer{padding-top:.6em}
+@media(max-width:770px){body{padding:1.1em 4vw}main{display:flex;flex-direction:column;gap:1em}nav{margin:.7em 0}nav button{font-size:.93em}header p{font-size:.95em}th:first-child{width:23%}td:last-child,th:last-child{width:21%}input{margin-right:5px}th,td{height:2.5em}h1{font-size:1.5rem}}
+@media print{button:not([aria-pressed=true]){display:none}body{padding:0}nav{margin:.3em 0}main{display:grid;gap:2%}input{appearance:none}input:checked:before{content:"✓"}*{print-color-adjust:exact}}
+</style>
+<header>
+<div class="trail">罗素 · 《物的分析》第二十八章　／　今作例子</div>
+<h1>五个位置，十一件事件</h1>
+<p>选几行组成事件组 F。圆点表示事件发生在该位置，同一列所有带圆点的九件事合成一个「点」。每五件都有共同位置，且再也添不进第十件。试把 F 和这五个点分别比较。</p>
+</header>
+<nav aria-label="试选一组"></nav>
+<main>
+<section aria-label="事件表">
+<table aria-label="选事件，按列看每个位置发生了哪些事">
+<thead><tr><th>组 F</th><th>①</th><th>②</th><th>③</th><th>④</th><th>⑤</th><th>在 R 中</th></tr></thead>
+<tbody></tbody></table>
+<small>o 遍及五处。a₁ 和 b₁ 都只缺第一处，依此类推。点整行或用空格键选取。</small>
+</section>
+<section aria-label="包含方向" aria-live="polite">
+<div id="insight"><h2 id="verdict"></h2><p id="why"></p></div>
+<div id="cards"></div>
+</section>
+</main>
+<details open><summary>R(F) 怎样算</summary>
+<p>取一件事件 x。把它和 F 中异于它的任意四件事凑成五件，每次都能找到一个共同位置，便把 x 收进 R(F)。找不到四件来试时，全称条件成立。即使 x 已在 F 内，也要检验。</p>
+<p>第 299 页规定至少有五件才把一组叫作共点组。本例中若每一列都有入选事件缺席，逐列各取这样一件就得到五件没有共同位置的事。因此能通过全部五项检验的组恰好同在某一列。一般的五元关系未必来自这样的表。</p>
+</details>
+<footer>对读 <a href="https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=308" target="_blank" rel="noopener">1927 年印本第 299–302 页</a>　·　<a href="https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/notes/Points.lean#L291" target="_blank" rel="noopener">Lean 验证</a>　·　<a href="https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/notes/Points.md" target="_blank" rel="noopener">两种包含的证明</a></footer>
+<script>
+"use strict";
+const q = id=>document.querySelector(id), range=n=>Array.from({length:n},(_,i)=>i);
+const names=["o","a₁","a₂","a₃","a₄","a₅","b₁","b₂","b₃","b₄","b₅"], labels="①②③④⑤";
+const indices=range(11), slots=range(5), bit=i=>1<<i,all=2047;
+const subset=(a,b)=>(a&b)===a, elements=m=>indices.filter(i=>m&bit(i));
+const pts=slots.map(i=>all^bit(i+1)^bit(i+6));
+const nameList=m=>elements(m).map(i=>names[i]).join("、")||"空集";
+const named=p=>p.map(i=>labels[i]).join("、");
+const presets=[["选五件",31],["再添 a₅",63],["九件成点",pts[4]],["再添 a₅，共十件",pts[4]|32],["清空",0]];
+const violations=range(all+1).filter(m=>elements(m).length===5&&!pts.some(p=>subset(m,p)));
+function inspect(F){
+  const chosen=elements(F), through=slots.filter(i=>subset(F,pts[i])), inner=slots.filter(i=>subset(pts[i],F));
+  const bad=indices.map(j=>violations.find(m=>(m&bit(j))&&subset(m^bit(j),F)));
+  const R=indices.reduce((acc,j)=>bad[j]?acc:acc|bit(j),0);
+  return {F,R,chosen,through,inner,bad,ok:subset(F,R),narrow:subset(R,F)};
+}
+let F=63;
+const rows=indices.map(i=>{
+  let tr=document.createElement("tr");q("tbody").append(tr);
+  tr.innerHTML='<th scope="row"><label><input type="checkbox">'+names[i]+'</label></th>'+pts.map(m=>m&bit(i)?'<td aria-label="在">●</td>':'<td aria-label="不在" class="off">—</td>').join("")+'<td></td>';
+  let box=tr.querySelector("input");
+  box.addEventListener("change",()=>paint(F^bit(i)));
+  tr.addEventListener("click",e=>{if(!e.target.closest("label")) box.click()});
+  return [tr,box,tr.lastElementChild];
+});
+const choices=presets.map(([txt,m])=>{
+  const b=document.createElement("button");b.type="button";b.textContent=txt;b.onclick=()=>paint(m);q("nav").append(b);return b;
+});
+function paint(m){
+ F=m;
+ const {R,chosen,through,inner,bad,ok,narrow}=inspect(m);
+ rows.forEach(([tr,box,cell],i)=>{
+   const here=!!(F&bit(i)),kept=!!(R&bit(i));
+   tr.className=here?"on":"";box.checked=here;
+   cell.textContent=kept?"是":"否";cell.className=kept?"badge":here?"bad":"off";
+   cell.title=kept?"通过全部检验":nameList(bad[i])+" 没有共同位置";
+ });
+ choices.forEach((b,i)=>b.setAttribute("aria-pressed",String(F===presets[i][1])));
+ const n=chosen.length;
+ let title,explain;
+ if (through.length&&inner.length){title="刚好是点 "+named(through);explain="这一列的九件全选了。再添任一件就找不到所有事件共同所在的位置。"}
+ else if(through.length){title="同在点 "+named(through)+" 里";explain=n?"要凑齐第 "+labels[through[0]]+" 列，还可添 "+nameList(pts[through[0]]&~F)+"。":"空组是每一列的子集。"}
+ else if(inner.length){title="组中已有完整的点 "+named(inner);explain="F 把这一列九件全收进来，又多了缺这一列的事件。"}
+ else if(narrow){title="满足 R(F) ⊆ F，组里仍没有点";explain="R(F) "+(R?"只收 "+nameList(R):"为空集")+"。五列中没有一列的九件事全在 F 里。第 302 页的充分性在这里遇到反例。"}
+ else {title="两种包含都不成立";explain="没有一列收齐 F。也没有一列所收的九件事都已入选。"}
+ q("#verdict").textContent=title;
+ q("#why").textContent="选了 "+n+" 件。"+explain;
+ const at=chosen.find(i=>bad[i]);
+ q("#cards").innerHTML=[
+ ["F ⊆ R(F)",ok,ok?n>=5?"每选五件都有共同位置。":"还选不出五件。第 299 页对组的项数另有限制。":nameList(bad[at])+" 这五件没有共同位置。"],
+ ["R(F) ⊆ F",narrow,narrow?"所有通过检验的事件都已入选。":nameList(R&~F)+" 通过检验，尚未入选。"],
+ ["F ⊆ 某个点",through.length,through.length?"第 "+named(through)+" 列收下全部所选事件。":"所选事件没有共同位置。"],
+ ["某个点 ⊆ F",inner.length,inner.length?"第 "+named(inner)+" 列的九件事全部入选。":"每列都有未入选的事件。"]
+ ].map(([question,ok,detail])=>'<div><strong class="'+(ok?"":"false")+'">'+(ok?"成立":"不成立")+'</strong><b class="math">'+question+'</b><span>'+detail+'</span></div>').join("");
+}
+paint(F);
+</script>
+</html>

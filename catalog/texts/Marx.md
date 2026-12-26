@@ -24,6 +24,8 @@
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.1, p. 55](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-001) · [本章](../../corpus/systems/Marx.md)
+
 Air is useful without labour. A person can also work for their own use. Marx distinguishes value, use value and production for others before asking how value appears in exchange. The last clause models a product kept for one's own needs.
 
 > Wer durch sein Produkt sein eignes Bedürfnis befriedigt
@@ -65,6 +67,8 @@ theorem use_boundary {X : Type} (U V L C O N : X → Prop)
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.1, pp. 53–54](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-002) · [本章](../../corpus/systems/Marx.md)
+
 Power looms change what an hour of hand weaving counts for socially. The calculation idealizes the reported reduction to an exact halving of time per unit.
 
 > Der englische Handweber
@@ -103,6 +107,8 @@ theorem handloom {q a b : Nat} (output : 0 < q)
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.A.1, pp. 63–64](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-003) · [本章](../../corpus/systems/Marx.md)
+
 In the linen expression the coat supplies the material in which the linen expresses its value. The poles belong to that act of expression.
 
 > Pole desselben Wertausdrucks
@@ -120,7 +126,7 @@ Single T a b the sole expression is of a’s value in b · Relative source · Eq
 
 **Back-translation**
 
-Whenever a alone expresses its value in b, a has the relative role and b the equivalent role. No kind occupies both in that expression. Reversing the display leaves only b expressing its value in a.
+Suppose a display contains just one expression, that of a’s value in b. Then a has the relative role and b the equivalent role. No kind occupies both roles in that display. Reversing it leaves only the expression of b’s value in a.
 
 **Scope of the reconstruction**
 
@@ -140,6 +146,8 @@ theorem single_poles {G : Type} {T : Table G} {a b : G} (h : Single T a b) :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.B.3–C.1, pp. 79–80](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-004) · [本章](../../corpus/systems/Marx.md)
+
 Marx asks what the other owners are already doing when the owner of linen expresses its value in many commodities. Reversal applies to the series together.
 
 > Jede dieser Gleichungen enthält aber rückbezüglich auch die identische Gleichung
@@ -158,7 +166,7 @@ Used by [MRX-009](#mrx-009)
 
 **Back-translation**
 
-For every display and kind e, e alone expressing its value in every other kind is equivalent to e serving as the common equivalent after all expressions are reversed.
+In a nonempty display, the expressions are exactly those of e’s value in each other kind if and only if the reversed display consists exactly of the expressions of each other kind’s value in e. In an empty display neither form holds.
 
 **Scope of the reconstruction**
 
@@ -176,6 +184,8 @@ theorem reverse_total {G : Type} (T : Table G) (e : G) :
 **Exclusion from the unified relative form**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.2, pp. 82–83](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-005) · [本章](../../corpus/systems/Marx.md)
 
 The commodity serving as common equivalent has to use the expanded series to express its own relative value. The exclusion is local to the general form.
 
@@ -215,6 +225,8 @@ theorem excluded {G : Type} {T : Table G} {e : G} (h : General T e) :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.2–3, pp. 82–83](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-006) · [本章](../../corpus/systems/Marx.md)
+
 Uniqueness follows once all expressions in one display use the same equivalent. This leaves the choice of commodity open.
 
 > mit einer einzigen Ausnahme
@@ -253,6 +265,8 @@ theorem unique_role {G : Type} {T : Table G} {e f : G} (he : General T e)
 **A new commodity enters the common form**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.1, pp. 80–81](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-007) · [本章](../../corpus/systems/Marx.md)
 
 Marx says that each newly appearing kind of commodity must follow the others in expressing its value in the same equivalent. To track this requirement across two displays, the model carries each earlier expression into the later display.
 
@@ -294,6 +308,8 @@ theorem new_kind {G : Type} {L : Type} {T : Table G} {U : Table L} {e : G} {f : 
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.3, p. 83](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-008) · [本章](../../corpus/systems/Marx.md)
+
 The general equivalent form is available to different commodities. Four named kinds illustrate this formal availability before a particular kind gains social currency.
 
 > Sie kann also jeder Ware zukommen
@@ -329,6 +345,8 @@ theorem common_is_general (e : Good) : General (common e) e
 **Unordered pairs cannot identify the form**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.B.3–C.1, pp. 79–80](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-009) · [本章](../../corpus/systems/Marx.md)
 
 Marx traces the reverse expression already contained in each equation of the expanded series. The following pair of displays tests how much of this change survives if we keep only the commodities paired.
 
@@ -368,6 +386,8 @@ theorem pairing_insufficient :
 **When proposals can coexist without revision**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 2, p. 101](<https://e-und-p.org/mlwerke.de/me/me23/me23_099.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-010) · [本章](../../corpus/systems/Marx.md)
 
 Each owner wants the others to recognize their own commodity as universal equivalent. Joint adoption tests what would happen if all kept their proposals.
 
@@ -410,6 +430,8 @@ theorem joint_iff {G : Type} {I : Type} (plans : I → Table G) (fav : I → G)
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 2, p. 101](<https://e-und-p.org/mlwerke.de/me/me23/me23_099.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-011) · [本章](../../corpus/systems/Marx.md)
+
 Marx turns to social action to explain how a particular commodity is set apart. The example locates the obstacle to making every private proposal effective at once.
 
 > nur die gesellschaftliche Tat kann eine bestimmte Ware zum allgemeinen Äquivalent machen
@@ -445,6 +467,8 @@ theorem own_goods_conflict : (∀ i, General (common i) i) ∧ ¬ Joint common
 **Uniqueness after stabilization**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.C.3–D, pp. 83–84](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-012) · [本章](../../corpus/systems/Marx.md)
 
 Habit fixes the role to gold. Eventual persistence abstracts from the social process through which this happens.
 
@@ -482,6 +506,8 @@ theorem fixed_unique {G : Type} {H : Nat → Table G} {e f : G}
 **A finite run with gold cannot establish permanence**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.3.D, p. 84](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-013) · [本章](../../corpus/systems/Marx.md)
 
 Marx describes the historical acquisition of the role by gold. A further question concerns what observations up to a given date establish about that history.
 
@@ -523,6 +549,8 @@ theorem finite_window (n : Nat) :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 1.4, pp. 86–87](<https://e-und-p.org/mlwerke.de/me/me23/me23_049.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-014) · [本章](../../corpus/systems/Marx.md)
+
 Marx asks how the social character of labour appears as an objective character of its products. Varying the display with the same bodies illustrates one relation that a physical list omits.
 
 > Fetischismus, der den Arbeitsprodukten anklebt
@@ -559,6 +587,8 @@ theorem mediated_role :
 **One value equivalent and two wheat prices**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 3.1, pp. 116–117](<https://e-und-p.org/mlwerke.de/me/me23/me23_109.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-015) · [本章](../../corpus/systems/Marx.md)
 
 Equal amounts of social labour in wheat and gold fix the benchmark at £2. Circumstances permit a quotation of £3 or compel one of £1. Those two possibilities enter as premises.
 
@@ -599,6 +629,8 @@ theorem wheat_prices (possible : Nat → Prop) (low : possible 1) (high : possib
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.1, p. 165](<https://e-und-p.org/mlwerke.de/me/me23/me23_161.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-016) · [本章](../../corpus/systems/Marx.md)
+
 In money–commodity–money the difference at the end is quantitative. A positive increment records the result and leaves its production to the next argument.
 
 > Dieses Inkrement oder den Überschuß über den ursprünglichen Wert
@@ -634,6 +666,8 @@ theorem increment_iff (a b : Nat) : Increment a b ↔ a < b
 **Conservation through successive redistributions**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.2, p. 177](<https://e-und-p.org/mlwerke.de/me/me23/me23_161.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-017) · [本章](../../corpus/systems/Marx.md)
 
 A and B together hold £90 before the exchange and £90 afterward. Marx distinguishes this persistence of total value from the change in its distribution. The model iterates such redistributions.
 
@@ -671,6 +705,8 @@ theorem redistribution {a b x y : Nat} (t : Transfers a b x y) :
 **Private gain and aggregate value**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.2, pp. 177–178](<https://e-und-p.org/mlwerke.de/me/me23/me23_161.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-018) · [本章](../../corpus/systems/Marx.md)
 
 In Marx’s example the extra £10 in the seller’s hands corresponds to a loss for the second owner. The general calculation compares the directions of their changes.
 
@@ -712,13 +748,15 @@ theorem gain_and_loss {a b x y : Nat} (t : Transfers a b x y) :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 6, pp. 223–224, and ch. 7.1, pp. 226–228](<https://e-und-p.org/mlwerke.de/me/me23/me23_214.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-019) · [本章](../../corpus/systems/Marx.md)
+
 The spinner preserves value from means of production while adding new value. The accounting uses only the portion consumed during the period.
 
 > Er reproduziert sein eignes Äquivalent und einen Überschuß darüber
 
 *Conditional inference*
 
-d.c used-up means · d.r value added per hour · d.n necessary hours · d.s surplus hours · advance c + rn · product c + r(n+s)
+d.c value of means of production used up · d.r positive value added per hour · d.n positive necessary hours · d.s surplus hours · advance c + rn · product c + r(n+s) · surplus rs
 
 Used by [MRX-020](#mrx-020) · [MRX-032](#mrx-032) · [MRX-044](#mrx-044) · [MRX-045](#mrx-045) · [MRX-047](#mrx-047)
 
@@ -747,6 +785,8 @@ theorem product_split (d : Day) : product d = advance d + surplus d
 **The threshold of valorization**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 5.2, pp. 208–209](<https://e-und-p.org/mlwerke.de/me/me23/me23_192.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-020) · [本章](../../corpus/systems/Marx.md)
 
 Marx continues the same process beyond the time needed to reproduce the value of labour-power. The inequality depends on a positive rate of value added.
 
@@ -785,6 +825,8 @@ theorem valorization (d : Day) : Increment (advance d) (product d) ↔ d.n < hou
 **Twenty pounds of yarn at the stipulated values**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 5.2, pp. 208–209](<https://e-und-p.org/mlwerke.de/me/me23/me23_192.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-021) · [本章](../../corpus/systems/Marx.md)
 
 The second interval of spinning produces another batch. Twenty pounds of yarn embody 30 shillings against an advance of 27. The proof counts half-shillings.
 
@@ -827,6 +869,8 @@ theorem yarn_case :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 7.1, pp. 231–232](<https://e-und-p.org/mlwerke.de/me/me23/me23_226.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-022) · [本章](../../corpus/systems/Marx.md)
+
 Necessary and surplus labour measure the two portions of newly added value when both hours have the same monetary expression.
 
 > Diesen Teil des Arbeitstags nenne ich Surplusarbeitszeit
@@ -864,6 +908,8 @@ theorem time_ratio (d : Day) :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 16, pp. 553–554](<https://e-und-p.org/mlwerke.de/me/me23/me23_553.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-023) · [本章](../../corpus/systems/Marx.md)
+
 The denominator matters for the apparent division of the product. A share of the entire day understates the ratio to necessary labour when surplus labour is positive.
 
 > II. Mehrarbeit /Arbeitstag
@@ -900,6 +946,8 @@ theorem share_below_rate (d : Day) (s : 0 < d.s) :
 **Necessary labour leaves the length of the day open**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 8.1, pp. 245–246, 249](<https://e-und-p.org/mlwerke.de/me/me23/me23_245.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-024) · [本章](../../corpus/systems/Marx.md)
 
 Marx draws three lines for seven, nine and twelve hours. Their initial segments coincide at six necessary hours. The varying extension measures surplus labour, leaving the limit of the working day to be explained.
 
@@ -944,6 +992,8 @@ theorem open_day :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 9, pp. 321–322](<https://e-und-p.org/mlwerke.de/me/me23/me23_321.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-025) · [本章](../../corpus/systems/Marx.md)
+
 Marx illustrates compensation between the number employed and the rate of surplus value. At a constant value of labour-power, 100 workers supplying three hours of surplus labour each and 50 supplying six each produce the same mass of surplus value.
 
 > ebenfalls einen Mehrwert von 50 Talern ab oder von 50 x 6 Arbeitsstunden
@@ -983,6 +1033,8 @@ theorem mass_not_rate :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 15, §I, pp. 543–544, and III–IV, pp. 547–552](<https://e-und-p.org/mlwerke.de/me/me23/me23_542.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-026) · [本章](../../corpus/systems/Marx.md)
+
 Marx varies productivity, intensity and duration in stages. This identity fixes value added per hour and records the net effect of movement in duration and necessary time.
 
 > Größe des Arbeitstags und Intensität der Arbeit konstant
@@ -1019,6 +1071,8 @@ theorem increase_test (a b : Day) (intensity : a.r = b.r) :
 **Extension with necessary hours held constant**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 14, pp. 532–533](<https://e-und-p.org/mlwerke.de/me/me23/me23_531.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-027) · [本章](../../corpus/systems/Marx.md)
 
 With necessary time held constant, prolonging work increases the surplus. Marx also considers the conditions making such prolongation possible.
 
@@ -1060,6 +1114,8 @@ theorem absolute_route (a b : Day) (intensity : a.r = b.r) (same : a.n = b.n) :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 331–334](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-028) · [本章](../../corpus/systems/Marx.md)
+
 With the endpoint held fixed, Marx shifts the division within the day by shortening necessary labour.
 
 > Subtraktion der notwendigen Arbeitszeit vom Gesamtarbeitstag
@@ -1100,6 +1156,8 @@ theorem relative_route (a b : Day) (intensity : a.r = b.r)
 **Productivity in a subsistence industry**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 333–334, with ch. 1.1, pp. 53–54](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-029) · [本章](../../corpus/systems/Marx.md)
 
 The innovation must reach the cost of reproducing labour-power. Here one component of the subsistence bundle becomes cheaper and the remainder stays fixed.
 
@@ -1143,6 +1201,8 @@ theorem basket_channel (a b : Day) (intensity : a.r = b.r)
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 17, pp. 561–562](<https://e-und-p.org/mlwerke.de/me/me23/me23_557.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-030) · [本章](../../corpus/systems/Marx.md)
+
 The wage form makes the entire day appear paid. Paying the value of labour-power still leaves room for labour beyond its reproduction.
 
 > Gesamtarbeitstags von 12 Stunden, welcher 6 unbezahlte Stunden enthält
@@ -1179,6 +1239,8 @@ theorem wage_appearance (d : Day) :
 **An unchanged daily wage and a falling hourly price**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 18, pp. 565–566](<https://e-und-p.org/mlwerke.de/me/me23/me23_565.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-031) · [本章](../../corpus/systems/Marx.md)
 
 A given daily sum can mask a fall in the hourly price as work is prolonged. The calculation keeps the daily sum unchanged.
 
@@ -1219,6 +1281,8 @@ theorem time_wage (a b : Day) (intensity : a.r = b.r) (same : a.n = b.n)
 **Dividing realized surplus between revenue and capital**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 22.3, pp. 617–618](<https://e-und-p.org/mlwerke.de/me/me23/me23_605.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-032) · [本章](../../corpus/systems/Marx.md)
 
 Marx considers how much of realized surplus goes to the capitalist’s consumption and how much is accumulated. Dividing the entire product value between expenditure and the next advance lets the model compare the latter with the sum originally advanced.
 
@@ -1261,6 +1325,8 @@ theorem division_of_surplus (d : Day) (spent next : Nat) (h : Reinvest d spent n
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 21, pp. 592–595](<https://e-und-p.org/mlwerke.de/me/me23/me23_589.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-033) · [本章](../../corpus/systems/Marx.md)
+
 In simple reproduction the capital advanced stays numerically constant while the capitalist consumes the equivalent of the original advance over successive periods.
 
 > Summe des verzehrten Mehrwerts = 5 × 200
@@ -1302,6 +1368,8 @@ theorem simple_reproduction (d : Day) (k : Nat → Nat) (start : k 0 = advance d
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 22.1, pp. 605–607](<https://e-und-p.org/mlwerke.de/me/me23/me23_605.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-034) · [本章](../../corpus/systems/Marx.md)
+
 Turning surplus into additional means of production and labour-power requires the appropriate material product. The proof assumes realization and full reinvestment.
 
 > ein Fünftel im Ankauf neuer Spinnarbeiter
@@ -1340,6 +1408,8 @@ theorem expanded_reproduction (d : Day) (next : Nat) (h : Reinvest d 0 next) :
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 23.1, pp. 640–641](<https://e-und-p.org/mlwerke.de/me/me23/me23_640.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-035) · [本章](../../corpus/systems/Marx.md)
+
 Marx first considers accumulation with the composition of capital unchanged. The variable component then grows in the stipulated proportion.
 
 > die Zusammensetzung des Kapitals unverändert bleibt
@@ -1376,6 +1446,8 @@ theorem unchanged_composition {k l v w : Nat} (positive : 0 < v)
 **A falling variable share and a rising absolute amount**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 23.2, p. 652](<https://e-und-p.org/mlwerke.de/me/me23/me23_640.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-036) · [本章](../../corpus/systems/Marx.md)
 
 In the worked comparison, 3,000 of 6,000 becomes 3,600 of 18,000. The demand for labour may grow absolutely as its share falls.
 
@@ -1415,6 +1487,8 @@ theorem changing_composition :
 **The two senses of freedom in the purchase of labour-power**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 4.3, pp. 182–184](<https://e-und-p.org/mlwerke.de/me/me23/me23_161.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-037) · [本章](../../corpus/systems/Marx.md)
 
 The seller can dispose of labour-power and lacks the means to put it to work independently. Marx asks how the money owner comes to encounter such a seller. The proof exhibits the same person under both descriptions.
 
@@ -1457,13 +1531,15 @@ theorem double_freedom {P : Type} (L A seller : P → Prop) (C : Prop)
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 21, pp. 595–596, 603](<https://e-und-p.org/mlwerke.de/me/me23/me23_589.htm>)
 
-Production renews the separation on which it depends. The succession premise permits the next seller to be a different person.
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-038) · [本章](../../corpus/systems/Marx.md)
+
+Production renews the separation on which it depends. The succession premise allows a different person to occupy that position in the next period.
 
 > die Scheidung zwischen Arbeitskraft und Arbeitsbedingungen
 
 *Interpretive model*
 
-L disposal of labour-power · A independent access · Available some free seller without means
+L disposal of labour-power · A independent access · Available someone can dispose of their labour-power but lacks independent access to the means of production
 
 Used by [MRX-039](#mrx-039)
 
@@ -1497,6 +1573,8 @@ theorem reproduced_separation {P : Type} (L A : Nat → P → Prop)
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 24.1, pp. 741–743](<https://e-und-p.org/mlwerke.de/me/me23/me23_741.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-039) · [本章](../../corpus/systems/Marx.md)
+
 The historical question concerns the process that separates producers from their conditions of work. Universal initial access and an unchanged population are assumptions of this illustrative history.
 
 > der historische Scheidungsprozeß von Produzent und Produktionsmittel
@@ -1517,7 +1595,7 @@ Uses [MRX-037](#mrx-037) · [MRX-038](#mrx-038)
 
 **Back-translation**
 
-Suppose purchase requires a free seller without means, everyone starts with access, and separation renews itself each period. At any date of purchase there was no purchase initially, someone has lost access since the start, and every subsequent period including that date has an eligible seller.
+Suppose every capitalist purchase of labour-power requires someone free to dispose of their labour-power but without independent access to the means of production. Whenever anyone is in that position, someone is in it the next period. Suppose everyone initially has independent access. If a purchase occurs at a given date, none occurred initially and someone has lost access since the start. In each period from the date of purchase onward, at least one person occupies that position.
 
 **Scope of the reconstruction**
 
@@ -1540,6 +1618,8 @@ theorem prior_expropriation {P : Type} (L A : Nat → P → Prop) (C : Nat → P
 **Peel and the missing social relation**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 25, pp. 793–794](<https://e-und-p.org/mlwerke.de/me/me23/me23_792.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-040) · [本章](../../corpus/systems/Marx.md)
 
 Peel transported people and means of production to Swan River. Independent access to land could let workers leave wage service. The argument tests access for the people who arrived with the stock.
 
@@ -1583,6 +1663,8 @@ theorem peel {P : Type} (stock : Nat) (L origin colony : P → Prop)
 
 Karl Marx · Zur Kritik der politischen Ökonomie · [Vorwort (1859), MEW 13, p. 9](<https://e-und-p.org/mlwerke.de/me/me13/me13_007.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-041) · [本章](../../corpus/systems/Marx.md)
+
 In the 1859 Preface Marx locates the maturation of the material conditions of higher relations inside the old society. A date for each condition encodes just the temporal constraint.
 
 > die materiellen Existenzbedingungen derselben im Schoß der alten Gesellschaft
@@ -1619,6 +1701,8 @@ theorem material_bound {I : Type} (date : I → Nat) (change : Nat → Prop)
 **Readiness alone supplies no deadline**
 
 Karl Marx · Zur Kritik der politischen Ökonomie · [Vorwort (1859), MEW 13, p. 9](<https://e-und-p.org/mlwerke.de/me/me13/me13_007.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-042) · [本章](../../corpus/systems/Marx.md)
 
 The sentence about replacement supplies a necessary condition. Arbitrarily late replacement tests a proposed deadline. Marx's further claim about tasks arising as their solution becomes possible needs a separate premise.
 
@@ -1657,6 +1741,8 @@ theorem no_deadline (lag : Nat) :
 **Transferred value limits the fall in unit value**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 335–336](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-043) · [本章](../../corpus/systems/Marx.md)
 
 The example separates the value transferred to each piece from living labour added. Only the latter halves when output doubles in the same time.
 
@@ -1698,6 +1784,8 @@ theorem doubled_output {q c u v : Nat} (batch : 0 < q) (inputs : 0 < c)
 **The individual value and the realized margin**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 335–337](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-044) · [本章](../../corpus/systems/Marx.md)
 
 A producer can sell above individual value while undercutting social value. Realizing the extra margin requires buyers for the larger output at that price.
 
@@ -1743,6 +1831,8 @@ theorem extra_margin (a x : Day) {q i p : Nat} (batch : 0 < q)
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 336–337](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-045) · [本章](../../corpus/systems/Marx.md)
+
 Marx describes exceptionally productive labour as counting for more value in equal time. At the assumed selling price the innovator replaces the same five-shilling daily wage in seven and a half hours instead of ten.
 
 > Die Arbeit von ausnahmsweiser Produktivkraft wirkt als potenzierte Arbeit
@@ -1783,6 +1873,8 @@ theorem exceptional_labour (a x : Day) (same : hours x = hours a)
 **Twenty-four pieces sold at ten pence each**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 335–337](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-046) · [本章](../../corpus/systems/Marx.md)
 
 At ten pence a piece the sale of twenty-four pieces changes the division of twelve hours. Here fifteen half-hours replace the wage and nine remain.
 
@@ -1830,6 +1922,8 @@ theorem ten_pence (a x : Day) {v : Nat} (added : 24 * v = 12 * 6)
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 337–338](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-047) · [本章](../../corpus/systems/Marx.md)
+
 Once the method spreads, the exceptional advantage disappears. A change in the general rate now depends on the cost of reproducing labour-power.
 
 > Die allgemeine Rate des Mehrwerts wird also durch den ganzen Prozeß schließlich nur berührt
@@ -1870,6 +1964,8 @@ theorem general_rate (a b : Day) (normal : a.r = b.r) (same : hours a = hours b)
 **Direct and indirect contributions to subsistence**
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 334–335, 337–338](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
+
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-048) · [本章](../../corpus/systems/Marx.md)
 
 A cheaper boot affects subsistence only to the extent that boots enter it. The fixed weight also allows an indirect contribution through inputs.
 
@@ -1914,6 +2010,8 @@ theorem basket_weight (a b : Day) (normal : a.r = b.r) (same : hours a = hours b
 
 Karl Marx · Das Kapital, Bd. I · [MEW 23, ch. 10, pp. 334–338](<https://e-und-p.org/mlwerke.de/me/me23/me23_331.htm>)
 
+[逐条核读](../../corpus/notes/entries/22-Marx.md#mrx-049) · [本章](../../corpus/systems/Marx.md)
+
 The initial extra return leaves open how much the commodity enters subsistence. Two bundles illustrate the missing information needed to infer a general change.
 
 > die weder notwendige Lebensmittel liefern noch Produktionsmittel zu ihrer Herstellung
@@ -1936,7 +2034,7 @@ wage d < surplus d * wage a
 
 **Back-translation**
 
-There are four days of 24 half-hours. The baseline and innovator pay 60 pence, and sales of 24 pieces at 10 pence yield 24 pence extra surplus. Two later cases restore the baseline valuation per half-hour and value 24 pieces at 9 pence. With zero units affected by the drop from 12 to 9, wage and surplus stay at baseline. With one unit the surplus rate rises.
+Four cases can be constructed, each with a working day of 24 half-hours. The baseline and innovator both pay 60 pence. Selling 24 pieces at 10 pence each gives the innovator 24 pence more surplus than the baseline. In two later cases, valuation per half-hour returns to the baseline and 24 pieces are valued at 9 pence each. In both cases the unit value falls from 12 to 9 pence and the rest of the subsistence basket costs as much as before. In one case the basket contains none of the item and wage and surplus stay at baseline. In the other it contains one unit and the surplus rate rises.
 
 **Scope of the reconstruction**
 

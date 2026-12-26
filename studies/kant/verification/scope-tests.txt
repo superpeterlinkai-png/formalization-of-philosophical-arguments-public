@@ -3,3 +3,11 @@
 'KantScope.reflectionRange' does not depend on any axioms
 'KantScope.applicationCanFail' does not depend on any axioms
 'KantScope.transitionRange' does not depend on any axioms
+'KantScope.assentForced' does not depend on any axioms
+'KantScope.assentNotCertificate' does not depend on any axioms
+'KantScope.roleOfJ5' does not depend on any axioms
+'KantScope.roleOfJ6' does not depend on any axioms
+'KantScope.watchMotion' does not depend on any axioms
+'KantScope.connectionGap' does not depend on any axioms
+'KantScope.dependenceGap' does not depend on any axioms
+'KantScope.reflectiveStep' does not depend on any axioms

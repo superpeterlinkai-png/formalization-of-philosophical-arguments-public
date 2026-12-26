@@ -112,7 +112,7 @@ require(expected == ["TextTests."+n for n in re.findall(r"^theorem (\w+)",extra,
 scope = (guide/"Scope.lean").read_text(encoding="utf8")
 scope_names = re.findall(r"^#print axioms (\S+)", (guide/"ScopeAudit.lean").read_text(encoding="utf8"),re.M)
 require(scope_names == ["KantScope."+n for n in re.findall(r"^theorem (\w+)",scope,re.M)]
-        and len(scope_names) == 5, "Scope tests")
+        and len(scope_names) == 13, "Scope tests")
 for file in ("TextTests.lean","Routes.lean","TextAudit.lean","Scope.lean","ScopeAudit.lean"):
     require(not re.search(r"(?m)^\s*(?:axiom|opaque|unsafe)\b|\b(?:sorry|admit)\b",
             (guide/file).read_text(encoding="utf-8")),file)

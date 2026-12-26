@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search the English theorem index or check its source references offline."""
+"""Search the base index, including Chinese commentary, or check references offline."""
 import argparse
 import csv
 import json
@@ -78,6 +78,7 @@ def strings(value):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("query", nargs="?", help="case-insensitive substring of any text field")
+    p.add_argument("--id", type=int, metavar="N", help="restrict to a base entry 1–4391")
     p.add_argument("--case", type=int, metavar="N", help="restrict to numbered case 1–56")
     p.add_argument("--limit", type=int, default=5, metavar="N", help="maximum hits (default 5, 0 for all)")
     p.add_argument("--jsonl", action="store_true", help="print complete matching records as JSON Lines")
@@ -85,18 +86,29 @@ def main():
                    help="check all names, source locations and case numbers, then exit")
     args = p.parse_args()
     if args.validate:
-        if args.query is not None or args.case is not None or args.jsonl:
+        if args.query is not None or args.case is not None or args.id is not None or args.jsonl:
             p.error("use --validate without search arguments")
         return validate()
-    if not args.query and args.case is None:
-        p.error("supply a query, --case N or --validate")
+    if not args.query and args.case is None and args.id is None:
+        p.error("supply a query, --id N, --case N or --validate")
+    if args.id is not None and not 1 <= args.id <= 4391:
+        p.error("the base entry must be in 1–4391")
     if args.limit < 0 or (args.case is not None and not 1 <= args.case <= 56):
         p.error("limit must be nonnegative and case must be in 1–56")
     query = (args.query or "").casefold()
     edits = json.loads((ROOT.parent / "catalog/annotations.json").read_text(encoding="utf8"))
     notes = json.loads((ROOT / "passages.json").read_text(encoding="utf8"))
+    from commentary import KINDS, notes as all_notes
+    readings = all_notes()
     hits = 0
-    for row in records():
+    for n, row in enumerate(records(), 1):
+        if args.id is not None and n != args.id:
+            continue
+        key = f"{n:04d}"
+        g = readings[key]
+        if g["name"] != row["name"]:
+            raise ValueError(key)
+        row["commentary"] = dict(g, label=KINDS[g["kind"]])
         if args.case is not None and row["case"] != args.case:
             continue
         if row["name"] in edits:
@@ -118,6 +130,11 @@ def main():
         else:
             label = f"  (case {row['case']})" if row["case"] else ""
             print(f"{row['name']}{label}\n{row['file']}:{row['line']}\n{row['formula']}")
+            print(f"{key} · {g['work']} · {g['title']} · {KINDS[g['kind']]}")
+            print(g["location"])
+            if g["source"]:
+                print(g["source"], g["words"])
+            print(g["context"], g["claim"], g["limit"], "notes/" + g["address"], sep="\n")
             if row["case"]:
                 print(f"{row['case_title']} · {row['case_locator']}")
                 for field in ("edition_url", "reading", "back_translation", "scope_note"):

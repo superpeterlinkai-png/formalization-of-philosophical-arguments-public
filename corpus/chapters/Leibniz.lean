@@ -15,7 +15,7 @@ theorem alexanderAndKing {P : Type} (trueOf complete royal : P → Prop)
   have c := covers p h
   exact ⟨⟨p, c, no⟩, fun eq => no (eq ▸ c)⟩
 
--- LBN-002. Given a selected course and Caesar's crossing under it,
+-- LBN-002. Given a selected course and Caesar's decision to cross under it,
 -- a contrary case is compatible with that conditional only outside it.
 theorem rubiconConditional {W : Type} (D P : W → Prop) (a : W)
     (selected : D a) (settled : ∀ w, D w → P w) :

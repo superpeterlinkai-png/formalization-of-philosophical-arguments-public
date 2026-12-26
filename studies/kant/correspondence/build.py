@@ -58,7 +58,23 @@ def location(source):
     m = re.fullmatch(r"https://(?:www\.)?korpora.org/[Kk]ant/aa0([3456])/(\d{3})\.html", url)
     expect(m and (not span or re.fullmatch(r"\d\d–\d\d", span)), source)
     number = f"AA {m[1]}:{int(m[2])}" + (f".{span}" if span else "")
+    if span:
+        url += "#z" + span[:2]
     return f"[{number}]({url})"
+
+
+def apparatus(c):
+    # The Bonn edition keeps a continued footnote on its page of origin.
+    footnotes = {"Q06": ("05/004", "5:4"), "Q08": ("04/429", "4:429"),
+                 "Q11": ("06/006", "6:6–7"), "Q14": ("05/290", "5:290"),
+                 "Q21": ("06/153", "6:153–154")}
+    links = list(map(location, c["sources"]))
+    if c["id"] in footnotes:
+        key, label = footnotes[c["id"]]
+        pages = {s.partition("#")[0] for s in c["sources"] if "/aa" + key + ".html" in s}
+        expect(len(pages) == 1, "Footnote " + key)
+        links.append(f"[註 · AA {label}]({pages.pop()}#1)")
+    return " · ".join(links)
 
 
 def render():
@@ -130,7 +146,7 @@ def render():
                      ["**命題回譯**　凡被經驗為同時存在的情形，都須有相互作用。", "",
                       "**適用範圍**　這是另列的第三類比。先後知覺兩物尚未給出同時存在的判斷。", ""])
         md += [f"## {key}", "", f"**{title}** · {c['section']} · Paper §{sec}", "",
-               "“" + c["anchor"] + "” · " + " · ".join(map(location, c["sources"])), "",
+               "“" + c["anchor"] + "” · " + apparatus(c), "",
                c["zh"], "", c["en"], "", f"`{formula}`", "", *rendering,
                " + ".join(refs), "",
                f"[按表推導 · Listed inputs](Routes.lean#L{start}) · "

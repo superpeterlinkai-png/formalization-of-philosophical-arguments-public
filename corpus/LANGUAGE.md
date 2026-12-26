@@ -31,7 +31,7 @@
 | 原文 | 论证与检验 |
 | --- | --- |
 | 2.021–2.024、3.42、4.023–4.0311 | 若无实体，一个命题是否有意义就要依赖另一命题是否真，怎么还能作出世界的图像？[dependentSenseFails](PhilosophyLean/LanguageConstruction.lean#L40) 已把这种依赖放在前提中。3.42 说否定、逻辑和、逻辑积无须添入新坐标。[extraCoordinate](PhilosophyLean/LanguageConstruction.lean#L9004) 主动扩大坐标域。[recoverNames](PhilosophyLean/LanguageConstruction.lean#L9653) 又从真值反求名称指派，需额外保证每个名字出现、可比较的世界足以区别对象对。 |
-| 4.011–4.016 | 谱中的升降号看似不规则，依然能表出所要表的东西。乐谱、乐思、声波和刻纹有怎样的内在相似？4.0141 说可以从谱取得交响曲，也可从刻纹取得交响曲，再依前述规则推出谱。[notationFromRule](RevisitLanguage.lean#L129) 用指定的读盘与记谱规则直接构造读法。[Passages.Projection](Passages.lean#L51) 还检查重写后能否读回作品。两者都只抽取这条路径，尚未解释共同的逻辑构造。 |
+| 4.011–4.016 | 谱中的升降号看似不规则，依然能表出所要表的东西。乐谱、乐思、声波和刻纹有怎样的内在相似？4.0141 说可以从谱取得交响曲，也可从刻纹取得交响曲，再依前述规则推出谱。[notationFromRule](RevisitLanguage.lean#L129) 用指定的读盘与记谱规则直接构造读法。[Passages.Projection](Passages.lean#L50) 还检查重写后能否读回作品。两者都只抽取这条路径，尚未解释共同的逻辑构造。 |
 | 从 4.0141 引出的编辑问题 | [criterion](PhilosophyLean/LanguageConstruction.lean#L9039) 与 [usableRule](PhilosophyLean/LanguageConstruction.lean#L9598) 只问是否存在某种读法。[twoWays](PhilosophyLean/LanguageConstruction.lean#L9053) 又要求两个方向都精确复原选定资料。C37 的刻纹没有保留原稿标记。[recoverableByAnotherRule](RevisitLanguage.lean#L142) 让刻纹另存这个标记，因而另有办法找回原稿。即使如此，按作品重新记谱仍可能改掉标记。哪份手稿是原稿，是编辑者加问的。 |
 | 5.101–5.132 | 共同真值根据确定推论方向。5.1311 的问题是为何改换记法能显出原已存在的联系。竖线在该段表示“既非 p 亦非 q”。[consequenceAfterRewriting](RevisitLanguage.lean#L152) 检验改写前后每一项结论都保留。真值相同本身没有解释哪种记法更能显示这种关系。 |
 | 6.5–6.522 | [yesOrNo](PhilosophyLean/LanguageConstruction.lean#L366) 已给一个句子和完整赋值。[doubtNeedsExpression](RevisitLanguage.lean#L168) 回到 6.51 由怀疑追问问题、答复和可说性的次序，容许答复有任意多种。6.521 说从生活问题的消失看出它得到解决。给世界另添一个真假标记，只产生一个新问题。 |

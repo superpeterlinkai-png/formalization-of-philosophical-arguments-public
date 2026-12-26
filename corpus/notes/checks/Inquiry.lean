@@ -1,0 +1,391 @@
+import PhilosophyLean.RelativityBooks
+
+/-!
+# 维勒曼的交往条件与韦瑟森的决策表
+
+见 ../Inquiry.md。前半分别续检地点、行动图式、逐层信心。
+后半沿用 Given 和 RCQ，把每道题的条件答复限定为在该题原表上加条件。
+-/
+namespace Recheck.Inquiry
+
+namespace Scope
+
+open PhilosophyLean.Velleman.AristotleInBali
+
+/-- 第三章第二节，书页 37–40。第一处为说话处，第二处为命令内容所及之处。
+普遍有效的是一条关于到达目的地之后如何说话的条件命令。 -/
+def standing (_ : Place) (there : Place) (l : Language) :=
+  linguisticFact there l
+
+def here (rule : Place → Place → Language → Prop) (atPlace : Place) (l : Language) :=
+  rule atPlace atPlace l
+
+theorem localUse :
+    here standing = here inForceAt ∧
+    standing .podunk .quintopino .spanish ∧
+    ¬ inForceAt .podunk .quintopino .spanish := by
+  refine ⟨?_, rfl, fact_stable_requirement_local.2.2⟩
+  funext place lang
+  exact propext ⟨fun h => ⟨rfl, h⟩, fun h => h.2⟩
+
+end Scope
+
+namespace Translation
+
+open PhilosophyLean.Velleman
+open PhilosophyLean.Velleman.Doables
+
+variable {A B S : Type}
+
+/-- 第三章书页 48–50、第四章书页 56–58、68–69。发送者的每个表现也在
+接收者会用的表现之内时，双方若各自协调，依各自读法往返能复原。 -/
+theorem back (s : Schema A S) (t : Schema B S)
+    (hs : Coordinated s) (ht : Coordinated t)
+    (uses : ∀ a, ∃ b, t.perform b = s.perform a)
+    (f : A → B) (g : B → A) (across : readsAcross s t f)
+    (returning : readsAcross t s g) (a : A) : g (f a) = a := by
+  obtain ⟨b, h⟩ := uses a
+  have e : f a = b := (across a).symm.trans ((congrArg t.interpret h.symm).trans (ht b))
+  rw [e, ← returning b, h]
+  exact hs a
+
+theorem both (s : Schema A S) (t : Schema B S)
+    (hs : Coordinated s) (ht : Coordinated t)
+    (same : ∀ z, (∃ a, s.perform a = z) ↔ ∃ b, t.perform b = z)
+    (f : A → B) (g : B → A) (across : readsAcross s t f)
+    (returning : readsAcross t s g) :
+    (∀ a, g (f a) = a) ∧ (∀ b, f (g b) = b) :=
+  ⟨back s t hs ht (fun a => (same _).mp ⟨a, rfl⟩) f g across returning,
+    back t s ht hs (fun b => (same _).mpr ⟨b, rfl⟩) g f returning across⟩
+
+inductive Mark where
+  | first | second | third
+  deriving DecidableEq
+
+def rotate : Mark → Mark
+  | .first => .second
+  | .second => .third
+  | .third => .first
+
+/-- 两组实际用的表现各带自己的标记，别组的表现却也各有一种读法。 -/
+def code (side : Bool) : Schema Mark (Bool × Mark) where
+  perform a := (side, a)
+  interpret z := if z.1 = side then z.2 else rotate z.2
+
+theorem movesButLoses :
+    Coordinated (code false) ∧ Coordinated (code true) ∧
+    readsAcross (code false) (code true) rotate ∧
+    readsAcross (code true) (code false) rotate ∧
+    (∀ x, rotate x ≠ x) ∧ ¬ (∀ x, rotate (rotate x) = x) := by
+  refine ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, ?_,
+    fun h => Mark.noConfusion (h .first)⟩
+  intro x
+  cases x <;> decide
+
+end Translation
+
+namespace Assurance
+
+open PhilosophyLean.Velleman.Doables
+open PhilosophyLean.Velleman.Sociality
+open PhilosophyLean.Velleman.Confidence
+open Scene
+
+/-- 第四章书页 69–70。把高于一半的门槛写成赔率 k 比 1。
+沿用第 4009 项，若权数固定，则已有一道门槛使街上的第二层失败。 -/
+theorem fixedWeights (d : Nat) (positive : 0 < d) :
+    (∃ k, 1 < k ∧ ¬ layer k d 2 street) ∧
+    ¬ (∀ k, 1 < k → ∀ n, layer k d n street) := by
+  have high : 1 < d + 2 := by omega
+  have fails : ¬ layer (d + 2) d 2 street := by
+    intro h
+    have := (exactThreshold (d + 2) d high positive).1.mp h
+    omega
+  exact ⟨⟨d + 2, high, fails⟩, fun h => fails (h _ high 2)⟩
+
+variable {W : Type}
+
+/-- 一次固定的赋权。每位观察者在每个位置有自己的上界。
+反例的总重为零当且仅当此人从该处达不到任何反例。 -/
+structure Weights (r : Bool → W → W → Prop) where
+  mass : Bool → W → (W → Prop) → Nat
+  cap : Bool → W → Nat
+  bound : ∀ i x p, mass i x p ≤ cap i x
+  support : ∀ i x (p : W → Prop), mass i x (fun y => ¬ p y) = 0 ↔ ∀ y, r i x y → p y
+
+variable {r : Bool → W → W → Prop}
+
+def stage (m : Weights r) (p : W → Prop) (k : Nat) : Nat → W → Prop
+  | 0, x => p x
+  | n+1, x => p x ∧ ∀ i, k * m.mass i x (fun y => ¬ stage m p k n y) ≤
+      m.mass i x (stage m p k n)
+
+/-- 允许每一层另取足够高的门槛。超过该点可给的总权数时，任何一个
+有正权的反例都会使检验失败。 -/
+theorem depthFromOdds (m : Weights r) (p : W → Prop) (n : Nat) (x : W)
+    (high : ∀ lower, ∃ k, lower ≤ k ∧ stage m p k n x) :
+    depth r p n x := by
+  induction n generalizing x with
+  | zero =>
+    obtain ⟨k, _, hx⟩ := high 0
+    exact hx
+  | succ n ih =>
+    obtain ⟨k, _, hx⟩ := high 0
+    refine ⟨hx.1, ?_⟩
+    intro i y edge
+    apply ih
+    intro lower
+    obtain ⟨j, hj, h⟩ := high (lower + m.cap i x + 1)
+    refine ⟨j, by omega, ?_⟩
+    have z : m.mass i x (fun w => ¬ stage m p j n w) = 0 := by
+      apply Nat.eq_zero_of_not_pos
+      intro pos
+      have tooMuch := Nat.mul_le_mul_left j (show 1 ≤ m.mass i x
+        (fun w => ¬ stage m p j n w) from pos)
+      have small := Nat.le_trans (h.2 i) (m.bound i x (stage m p j n))
+      rw [Nat.mul_one] at tooMuch
+      exact Nat.not_le_of_gt (show m.cap i x < j by omega) (Nat.le_trans tooMuch small)
+    exact (m.support i x _).mp z y edge
+
+theorem atAllOdds (m : Weights r) (p : W → Prop) (x : W) :
+    (∀ k, 1 < k → ∀ n, stage m p k n x) ↔ common r x p := by
+  constructor
+  · intro h
+    apply (all_depths r p x).mp
+    intro n
+    exact depthFromOdds m p n x (fun low => ⟨low + 2, by omega, h _ (by omega) n⟩)
+  · intro h k _ n
+    have atReachable : ∀ y, Reach r x y → stage m p k n y := by
+      induction n with
+      | zero => exact h
+      | succ n ih =>
+        intro y seen
+        refine ⟨h y seen, ?_⟩
+        intro i
+        have z := (m.support i y (stage m p k n)).mpr
+          (fun w edge => ih w (.step i seen edge))
+        rw [z, Nat.mul_zero]
+        exact Nat.zero_le _
+    exact atReachable x .here
+
+/-- 在原来的街上、门口、聚会三处，固定的正 d 给出上述赋权。 -/
+noncomputable def streetWeights (d : Nat) (pos : 0 < d) :
+    Weights indistinguishable where
+  mass := weight d
+  cap _ _ := d + 2
+  bound := by
+    intro i x p
+    dsimp only [weight]
+    split <;> split <;> split <;> omega
+  support := by
+    intro i x p
+    have ne := Nat.ne_of_gt pos
+    simp [weight, Nat.add_eq_zero_iff, ne, indistinguishable]
+    constructor
+    · rintro ⟨⟨hs, hd⟩, hg⟩ y
+      cases y with
+      | street => exact hs
+      | doorway => exact hd
+      | gathering => exact hg
+    · intro h
+      exact ⟨⟨h street, h doorway⟩, h gathering⟩
+
+theorem sameLayers (k d : Nat) (pos : 0 < d) (n : Nat) :
+    stage (streetWeights d pos) shared k n = layer k d n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    funext x
+    rw [stage, ih]
+    rfl
+
+theorem commonAtThreeScenes (d : Nat) (pos : 0 < d) (x : Scene) :
+    (∀ k, 1 < k → ∀ n, layer k d n x) ↔ common indistinguishable x shared := by
+  simpa only [sameLayers] using atAllOdds (streetWeights d pos) shared x
+
+end Assurance
+
+namespace Questions
+
+open PhilosophyLean.Weatherson
+open PhilosophyLean.Weatherson.ConditionalInquiry
+open PhilosophyLean.Weatherson.Rationality
+
+variable {Q W A R : Type}
+
+/-- 第 65、69 页。每一题有自己的原表。给定的命题筛选这道题仍可考虑的列。
+答复可以记录不止一项信息，但在这里必须能从题目和所留列求出。 -/
+def restrictTo (d p : W → Prop) := fun w => d w ∧ p w
+
+def onColumns (table : Q → W → Prop) (uses concerns : Q → Prop)
+    (answer : Q → (W → Prop) → R) : Dispositions Q W R where
+  columns := table
+  invokesDominance := uses
+  interested := concerns
+  plain q := answer q (table q)
+  supposing p q := answer q (restrictTo (table q) p)
+
+/-- 在给定 p 的那道题上，加进 p 会保留每一列。 -/
+theorem keepsTable (d p : W → Prop) (fixed : ∀ w, d w → p w) :
+    restrictTo d p = d :=
+  funext (fun w => propext ⟨And.left, fun h => ⟨h, fixed w h⟩⟩)
+
+/-- 只用一道题作为全部可能的题目时，这一读表规则让 Given 已足以推出 RCQ。 -/
+theorem singleQuestion (table : Unit → W → Prop) (uses concerns : Unit → Prop)
+    (answer : Unit → (W → Prop) → R) (p : W → Prop) :
+    Given (onColumns table uses concerns answer) p →
+      RCQ (onColumns table uses concerns answer) p := by
+  rintro ⟨⟨⟩, _, _, fixed⟩ ⟨⟩ _
+  exact congrArg (answer ()) (keepsTable (table ()) p fixed).symm
+
+/-- 另一道可设想的选择题。押中该表认定的事件得 1，押错得 0。
+若容许该事件不成立，奖惩也随之反转。 -/
+noncomputable def bet (event : W → Prop) (side : Bool) (w : W) : Nat := by
+  let _ := Classical.propDecidable
+  exact if event w then (if side then 1 else 0) else (if side then 0 else 1)
+
+theorem advantageous (event : W → Prop) (nonempty : ∃ w, event w) :
+    WeaklyBeats (bet event) event true false := by
+  obtain ⟨x, hx⟩ := nonempty
+  exact ⟨fun w hw => by simp [bet, hw], x, hx, by simp [bet, hx]⟩
+
+/-- false 指可以把一个事件当作已定、据此比较赌注的题目。
+true 指眼下关心的题目，给出其原表及所考察的回答。
+两题都保留对支配的考察。 -/
+noncomputable def paired (event active : W → Prop) (reply : (W → Prop) → Prop) :=
+  onColumns (fun q : Bool => if q then active else event)
+    (fun _ => True) (fun q => q = true)
+    (fun q d => if q then reply d else WeaklyBeats (bet event) d true false)
+
+/-- Given 的见证有实际的一对支配选项。
+假定 p 之后，当前题的答复只在这道题所留的列上重算。 -/
+theorem twoQuestions (event active p : W → Prop) (reply : (W → Prop) → Prop)
+    (nonempty : ∃ w, event w) (settled : ∀ w, event w → p w) :
+    let d := paired event active reply
+    d.plain false ∧ Given d p ∧
+      (RCQ d p ↔ (reply active ↔ reply (restrictTo active p))) := by
+  refine ⟨advantageous event nonempty, ⟨false, trivial, nonempty, settled⟩, ?_⟩
+  constructor
+  · intro stable
+    have eq : reply active = reply (restrictTo active p) := stable true rfl
+    exact ⟨Eq.mp eq, Eq.mpr eq⟩
+  · intro h q hq
+    change q = true at hq
+    subst q
+    exact propext h
+
+/-- 第 68 页。阿妮莎先把红句为真当作已定后，加进日期正确仍保留红题正确这一条件。 -/
+theorem anisaIntersection :
+    let d := paired blueFixed redFixed (fun u => Best prize u blueTrue)
+    Given d blueFixed ∧ ¬ RCQ d blueFixed ∧
+      Best prize (restrictTo redFixed blueFixed) blueTrue := by
+  have b := twoQuestions blueFixed redFixed blueFixed
+    (fun u => Best prize u blueTrue) ⟨(true, true), rfl⟩ (fun _ h => h)
+  have winner : Best prize (restrictTo redFixed blueFixed) blueTrue :=
+    fun a w hw => blue_best_assuming_date a w hw.2
+  exact ⟨b.2.1, fun stable =>
+    beaten_not_best anisa_risk.2.2 ((b.2.2.mp stable).mpr winner), winner⟩
+
+def comparisonOf (t : Table A W) (a b : A) (domain : W → Prop) :=
+  WeaklyBeats t domain a b
+
+/-- 第 83 页。若原表已有弱支配，限定后仍成立当且仅当尚有严格占优的一列。 -/
+theorem strictColumn (t : Table A W) (a b : A) (active p : W → Prop)
+    (old : WeaklyBeats t active a b) :
+    WeaklyBeats t (restrictTo active p) a b ↔
+      ∃ w, active w ∧ p w ∧ t b w < t a w := by
+  constructor
+  · rintro ⟨_, w, ⟨hw, hp⟩, lt⟩
+    exact ⟨w, hw, hp, lt⟩
+  · rintro ⟨w, hw, hp, lt⟩
+    exact ⟨fun y hy => old.1 y hy.1, w, ⟨hw, hp⟩, lt⟩
+
+theorem survives (t : Table A W) (a b : A) (event active p : W → Prop)
+    (nonempty : ∃ w, event w) (settled : ∀ w, event w → p w)
+    (old : WeaklyBeats t active a b) :
+    let d := paired event active (comparisonOf t a b)
+    Given d p ∧ (RCQ d p ↔ ∃ w, active w ∧ p w ∧ t b w < t a w) := by
+  have h := twoQuestions event active p (comparisonOf t a b) nonempty settled
+  exact ⟨h.2.1, fun u => (strictColumn t a b active p old).mp ((h.2.2.mp u).mp old),
+    fun witness => h.2.2.mpr ⟨fun _ => (strictColumn t a b active p old).mpr witness,
+      fun _ => old⟩⟩
+
+/-- 原书只要求 p 排除非 q。允许 q 中有 p 不成立的列。
+在 q 成立的各列同奖，在其余列甲较优。 -/
+theorem whenTied (t : Table A W) (a b : A) (active p q : W → Prop)
+    (keep : ∃ w, active w ∧ p w) (exception : ∃ w, active w ∧ ¬ q w)
+    (entails : ∀ w, active w → p w → q w)
+    (tie : ∀ w, active w → q w → t a w = t b w)
+    (gain : ∀ w, active w → ¬ q w → t b w < t a w) :
+    let d := paired (restrictTo active p) active (comparisonOf t a b)
+    Given d p ∧ ¬ RCQ d p := by
+  obtain ⟨w, hw, nq⟩ := exception
+  have old : WeaklyBeats t active a b := by
+    refine ⟨?_, w, hw, gain w hw nq⟩
+    intro y hy
+    by_cases h : q y
+    · exact Nat.le_of_eq (tie y hy h).symm
+    · exact Nat.le_of_lt (gain y hy h)
+  have both := survives t a b (restrictTo active p) active p keep (fun _ h => h.2) old
+  refine ⟨both.1, ?_⟩
+  intro stable
+  obtain ⟨v, hv, hp, better⟩ := both.2.mp stable
+  exact Nat.ne_of_lt better (tie v hv (entails v hv hp)).symm
+
+theorem fullWeight :
+    let p := fun w : Bool => w = true
+    let d := paired (restrictTo (fun _ => True) p) (fun _ => True)
+      (comparisonOf modalPrize true false)
+    zeroWeightScore true = zeroWeightScore false ∧ Given d p ∧ ¬ RCQ d p := by
+  refine ⟨rfl, whenTied modalPrize true false (fun _ => True) (fun w => w = true)
+    (fun w => w = true) ⟨true, trivial, rfl⟩ ⟨false, trivial, by decide⟩
+    (fun _ _ p => p) ?_ ?_⟩
+  · rintro _ _ rfl
+    rfl
+  · intro w _ h
+    cases w with
+    | false => decide
+    | true => exact False.elim (h rfl)
+
+/-- 第 202 页。唯一有严格差别的列是首掷正面而以后全反面。
+在第二道题中把首掷及后段均有正面当作已定，可同时为两种 Given 作证。 -/
+def laterAndFirst (w : Pair) := w = (true, true)
+noncomputable def coinTables :=
+  paired laterAndFirst (fun _ => True) (comparisonOf headsBet false true)
+
+theorem coinTest (p : Pair → Prop) (fixed : p (true, true)) :
+    Given coinTables p ∧ (RCQ coinTables p ↔ p (true, false)) := by
+  have h := twoQuestions laterAndFirst (fun _ => True) p
+    (comparisonOf headsBet false true) ⟨(true, true), rfl⟩
+    (fun w hw => Eq.mpr (congrArg p hw) fixed)
+  have criterion := coinAgreement (restrictTo (fun _ => True) p)
+  refine ⟨h.2.1, ?_, ?_⟩
+  · intro stable
+    exact (criterion.mp ((h.2.2.mp stable).mp weaker_coin_claim_dominates)).2
+  · intro keep
+    exact h.2.2.mpr ⟨fun _ => criterion.mpr ⟨trivial, keep⟩,
+      fun _ => weaker_coin_claim_dominates⟩
+
+theorem coinCases :
+    (Given coinTables implicationBC ∧ ¬ RCQ coinTables implicationBC) ∧
+    (Given coinTables blueFixed ∧ ¬ RCQ coinTables blueFixed) := by
+  have implication := coinTest implicationBC (Or.inr rfl)
+  have c := coinTest blueFixed rfl
+  exact ⟨⟨implication.1, fun h => (show ¬ implicationBC (true, false) by
+    unfold implicationBC; decide) (implication.2.mp h)⟩,
+    ⟨c.1, fun h => Bool.false_ne_true (c.2.mp h)⟩⟩
+
+/-- 在同一组题目里代回书页 202 的失败权数关系。第一个事件是 B 蕴涵 C，
+第二个是 C。两者的权数都满，作为信念所要求的条件答复都发生变化。 -/
+theorem fullWeightCoin (total failB failC exc : Nat) (pos : 0 < total)
+    (same : failB = failC) (half : failB + failB = failC) (sub : exc ≤ failC) :
+    0 < total ∧
+    (total - exc = total ∧ Given coinTables implicationBC ∧ ¬ RCQ coinTables implicationBC) ∧
+    (total - failC = total ∧ Given coinTables blueFixed ∧ ¬ RCQ coinTables blueFixed) := by
+  obtain ⟨_, zeroC, zeroExc, _⟩ :=
+    probability_one_and_dominance failB failC exc same half sub
+  exact ⟨pos, ⟨by rw [zeroExc]; rfl, coinCases.1⟩, by rw [zeroC]; rfl, coinCases.2⟩
+
+end Questions
+
+end Recheck.Inquiry

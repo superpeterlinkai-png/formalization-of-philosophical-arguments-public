@@ -1,0 +1,971 @@
+file,theorem,standard_axioms
+Magnitudes.lean,Recheck.Magnitudes.assoc,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.turn,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.twice,
+Magnitudes.lean,Recheck.Magnitudes.diag,
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.same,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.zero,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.unitL,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.unitR,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.cancelR,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.cancelL,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.factor,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.up,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.irr,
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.trans,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.asymm,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.tri,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.right,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.edgeUnique,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.oneMore,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.combine,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.exchange,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.many,
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.advances,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.archimedean,"Classical.choice, propext, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.grow,"Classical.choice, propext, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.left,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.both,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.cap,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.common,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.fine,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.bracket,"Classical.choice, propext, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.width,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.squeeze,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.abelian,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.mixed,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.restore,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.oneSign,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.inverseSign,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.MinusOne.full,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.law689,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.seventh,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.Shift.firstDiff,"Classical.choice, propext, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Shift.addLead,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Shift.prod,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.Shift.back,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.Shift.diff,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.Shift.ident,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.Shift.away,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.Shift.unit,
+Magnitudes.lean,Recheck.Magnitudes.Shift.inside,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Shift.direct,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.Shift.bothSides,"Quot.sound, propext"
+Magnitudes.lean,Recheck.Magnitudes.Shift.rest,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.Shift.delta,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Shift.manySmall,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Shift.preserve,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Shift.invariant,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Shift.misses,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Shift.independent,"Quot.sound, propext, Classical.choice"
+Magnitudes.lean,Recheck.Magnitudes.Model.zeroL,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.forward,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.back,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.unique,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.test,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.compare,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.weak,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.pos1,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.allD,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.classD,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.stepD,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.limitD,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.realExample,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Model.oneHole,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.unitTest,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.reference,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.identify,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.measure,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.order,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.unitChange,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.product,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.iterations,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.sample,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.scale,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.positiveT,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.recover,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.allTests,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.rootRatio,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.distinct,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.transfer,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.defFive,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.timesSum,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.timesTimes,"propext, Classical.choice, Quot.sound"
+Magnitudes.lean,Recheck.Magnitudes.Measure.plusTimes,"propext, Classical.choice, Quot.sound"
+Points.lean,Recheck.Points.Sub.trans,
+Points.lean,Recheck.Points.enough.larger,
+Points.lean,Recheck.Points.compatible.smaller,
+Points.lean,Recheck.Points.decreasing,
+Points.lean,Recheck.Points.test,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.add,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.fixed,"Quot.sound, propext, Classical.choice"
+Points.lean,Recheck.Points.incomparable,"Quot.sound, propext"
+Points.lean,Recheck.Points.insidePoint,
+Points.lean,Recheck.Points.containsPoint,"Quot.sound, propext, Classical.choice"
+Points.lean,Recheck.Points.withBoth,"Quot.sound, propext, Classical.choice"
+Points.lean,Recheck.Points.Scan.lastAdded,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Scan.rule,"Quot.sound, propext"
+Points.lean,Recheck.Points.Scan.starts,"Quot.sound, propext"
+Points.lean,Recheck.Points.Scan.earlier,"Quot.sound, propext"
+Points.lean,Recheck.Points.Scan.within,"Quot.sound, propext"
+Points.lean,Recheck.Points.Scan.noBadFive,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Scan.noMore,"Quot.sound, propext"
+Points.lean,Recheck.Points.Scan.reachesPoint,"Quot.sound, propext, Classical.choice"
+Points.lean,Recheck.Points.restrictOrder,
+Points.lean,Recheck.Points.commonPoint,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.throughEvent,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.exhaust,"propext, Quot.sound"
+Points.lean,Recheck.Points.sameFive,"Classical.choice, Quot.sound, propext"
+Points.lean,Recheck.Points.covers,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Sites.shared,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Sites.five,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Sites.site,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Sites.allSites,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Sites.everywhere,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Sites.residual,"Quot.sound, propext, Classical.choice"
+Points.lean,Recheck.Points.Sites.noInner,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Sites.finiteOrder,"propext, Classical.choice, Quot.sound"
+Points.lean,Recheck.Points.Sites.conditionNotSufficient,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Sites.reversedConclusion,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.innerCriterion,"Quot.sound, propext, Classical.choice"
+Points.lean,Recheck.Points.commonAny,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Pair.order,"propext, Classical.choice, Quot.sound"
+Points.lean,Recheck.Points.Pair.allEvents,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Pair.together,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.Pair.tooSmall,"Classical.choice, propext, Quot.sound"
+Points.lean,Recheck.Points.separated,"Classical.choice, propext, Quot.sound"
+checks/Assess.lean,Recheck.Assess.Raisins.noSharedReport,
+checks/Assess.lean,Recheck.Assess.Raisins.openBothWays,
+checks/Assess.lean,Recheck.Assess.Raisins.bothObservers,
+checks/Assess.lean,Recheck.Assess.Here.useAndIndex,
+checks/Assess.lean,Recheck.Assess.Here.worldShift,
+checks/Assess.lean,Recheck.Assess.Occurrences.acrossContexts,
+checks/Assess.lean,Recheck.Assess.Occurrences.fixedUse,
+checks/Assess.lean,Recheck.Assess.Occurrences.twoTests,
+checks/Assess.lean,Recheck.Assess.Norms.projectionPreserves,
+checks/Assess.lean,Recheck.Assess.Norms.allTriggers,"Classical.choice, propext, Quot.sound"
+checks/Assess.lean,Recheck.Assess.Norms.rejectionIsInsufficient,
+checks/Assess.lean,Recheck.Assess.Norms.specificAct,
+checks/Assess.lean,Recheck.Assess.Norms.lottery,
+checks/Assess.lean,Recheck.Assess.Cupcake.bothWhole,
+checks/Assess.lean,Recheck.Assess.Cupcake.separateParts,
+checks/Assess.lean,Recheck.Assess.Cupcake.twoPairs,
+checks/Assess.lean,Recheck.Assess.Cupcake.namingChangesTest,
+checks/Assess.lean,Recheck.Assess.Beliefs.oldConflict,"Classical.choice, propext, Quot.sound"
+checks/Assess.lean,Recheck.Assess.Beliefs.oppositeCenters,
+checks/Assess.lean,Recheck.Assess.Beliefs.differentHours,
+checks/Assess.lean,Recheck.Assess.Beliefs.impossibleTest,
+checks/Assess.lean,Recheck.Assess.Beliefs.dogFood,
+checks/Assess.lean,Recheck.Assess.Branches.laterSettlement,
+checks/Assess.lean,Recheck.Assess.Branches.emptyLater,
+checks/Aufbau.lean,Recheck.Aufbau.intersectionCriterion,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.mixedExclusion,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.localBinding,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.printedTest,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.printedOnQualities,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.printedChain,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.restored,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.asymmetricReading,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.enlarge,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.pairInCircle,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.circlesWithinPlaces,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.noProperSubcircle,
+checks/Aufbau.lean,Recheck.Aufbau.mixedCircle,"Quot.sound, propext, Classical.choice"
+checks/Aufbau.lean,Recheck.Aufbau.onlyUniversalCase,"Classical.choice, propext, Quot.sound"
+checks/Aufbau.lean,Recheck.Aufbau.noLargeCircle,"Classical.choice, propext, Quot.sound"
+checks/Brandom.lean,Recheck.Brandom.throughoutCons,
+checks/Brandom.lean,Recheck.Brandom.safePaths,
+checks/Brandom.lean,Recheck.Brandom.exactPaths,
+checks/Brandom.lean,Recheck.Brandom.listCriterion,"propext, Quot.sound"
+checks/Brandom.lean,Recheck.Brandom.pathCriterion,"propext, Quot.sound"
+checks/Brandom.lean,Recheck.Brandom.sequence,propext
+checks/Brandom.lean,Recheck.Brandom.frozen,"propext, Quot.sound"
+checks/Brandom.lean,Recheck.Brandom.order,"propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.samples,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.left,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.right,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.lastFinite,"Quot.sound, propext, Classical.choice"
+checks/Cantor.lean,Recheck.Cantor.room,"Quot.sound, propext, Classical.choice"
+checks/Cantor.lean,Recheck.Cantor.available,"Quot.sound, propext, Classical.choice"
+checks/Cantor.lean,Recheck.Cantor.samePast,
+checks/Cantor.lean,Recheck.Cantor.makeGreedy,"Quot.sound, propext, Classical.choice"
+checks/Cantor.lean,Recheck.Cantor.agrees,
+checks/Cantor.lean,Recheck.Cantor.slide,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.separated,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.getsTurn,"Quot.sound, propext, Classical.choice"
+checks/Cantor.lean,Recheck.Cantor.covers,"Quot.sound, propext, Classical.choice"
+checks/Cantor.lean,Recheck.Cantor.permutation,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.deterministic,Quot.sound
+checks/Cantor.lean,Recheck.Cantor.reindex,"Quot.sound, propext, Classical.choice"
+checks/Cantor.lean,Recheck.Cantor.test,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.compare,"propext, Classical.choice, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.extendOne,propext
+checks/Cantor.lean,Recheck.Cantor.only,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.extend,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.allSimilar,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.asCuts,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.transfer,propext
+checks/Cantor.lean,Recheck.Cantor.exactly,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.ends,
+checks/Cantor.lean,Recheck.Cantor.endpointTest,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.top,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.empty,"propext, Classical.choice, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.edges,"propext, Classical.choice, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.witness,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.noLower,"Classical.choice, propext, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.agreesWithLimit,"propext, Classical.choice, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.notLeast,"Classical.choice, Quot.sound, propext"
+checks/Cantor.lean,Recheck.Cantor.principal,"propext, Classical.choice, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.closure,"propext, Classical.choice, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.perfectMatch,"Quot.sound, propext, Classical.choice"
+checks/Cantor.lean,Recheck.Cantor.sectionEleven,"propext, Classical.choice, Quot.sound"
+checks/Cantor.lean,Recheck.Cantor.earlier,
+checks/Cantor.lean,Recheck.Cantor.later,
+checks/Cantor.lean,Recheck.Cantor.isolated,
+checks/Cantor.lean,Recheck.Cantor.branched,propext
+checks/Cantor.lean,Recheck.Cantor.fork,propext
+checks/Decimals.lean,Recheck.Decimals.splitCode,propext
+checks/Decimals.lean,Recheck.Decimals.strip,"propext, Classical.choice, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.rangeExists,"propext, Classical.choice, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.sameRange,
+checks/Decimals.lean,Recheck.Decimals.equal,
+checks/Decimals.lean,Recheck.Decimals.assigned,propext
+checks/Decimals.lean,Recheck.Decimals.both,"propext, Classical.choice, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.restricted,"propext, Classical.choice, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.below,
+checks/Decimals.lean,Recheck.Decimals.writeAt,"propext, Classical.choice, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.ordered,"propext, Classical.choice, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.between,"propext, Classical.choice, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.original,"propext, Classical.choice, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.endpoint,"propext, Classical.choice, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.exampleOrder,propext
+checks/Decimals.lean,Recheck.Decimals.infinitelyBetween,"Classical.choice, propext, Quot.sound"
+checks/Decimals.lean,Recheck.Decimals.onNumbers,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.bracketNat,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.shorter,"propext, Quot.sound, Classical.choice"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.rationalIntegral,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.squareCriterion,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.cube,"propext, Quot.sound, Classical.choice"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.preserve,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.direction,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.stays,"propext, Quot.sound, Classical.choice"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.down,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.check,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.segment,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.gap,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.boundary,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.grid,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Roots.reconstructed,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.openSide,
+checks/Dedekind.lean,Recheck.Dedekind.Sections.identify,"Classical.choice, propext, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.baseOrder,
+checks/Dedekind.lean,Recheck.Dedekind.Sections.member,"Classical.choice, propext, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.interpolate,"Classical.choice, propext, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.completion,"Quot.sound, propext, Classical.choice"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.onBase,"Classical.choice, propext, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.fourth,"Classical.choice, propext, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.uniqueSeparator,"Classical.choice, propext, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.twoLocations,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.splitBoth,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.sumComparison,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Sections.closedEndpoint,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Product.test,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Product.injective,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Product.recovers,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Product.combine,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Product.exampleOnPageTwenty,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Missing.room,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Missing.line,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Missing.missing,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Missing.naturalMap,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Missing.traceInj,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Missing.equallyMany,"propext, Classical.choice, Quot.sound"
+checks/Dedekind.lean,Recheck.Dedekind.Missing.sameProper,"propext, Classical.choice, Quot.sound"
+checks/Enz.lean,Recheck.Enz.fourthPlace,
+checks/Enz.lean,Recheck.Enz.selfDependency,
+checks/Enz.lean,Recheck.Enz.oneTrueOneFalse,
+checks/Enz.lean,Recheck.Enz.deficientRecords,
+checks/Enz.lean,Recheck.Enz.recoverPair,
+checks/Enz.lean,Recheck.Enz.separateDirections,
+checks/Enz.lean,Recheck.Enz.threeOnARoute,
+checks/Enz.lean,Recheck.Enz.mediatedHasAPrior,"Classical.choice, propext, Quot.sound"
+checks/Enz.lean,Recheck.Enz.emptyHasNoArrow,
+checks/Enz.lean,Recheck.Enz.lowerAfterExpansion,
+checks/Enz.lean,Recheck.Enz.whoIsBound,
+checks/Enz.lean,Recheck.Enz.unevenWelfare,
+checks/Enz.lean,Recheck.Enz.alongSquares,"Classical.choice, propext, Quot.sound"
+checks/Enz.lean,Recheck.Enz.originalFractions,"propext, Classical.choice, Quot.sound"
+checks/Enz.lean,Recheck.Enz.middleUnderdetermined,
+checks/Enz.lean,Recheck.Enz.whenSubjectCanBeOmitted,
+checks/Enz.lean,Recheck.Enz.immediateLeaves,"propext, Classical.choice, Quot.sound"
+checks/Enz.lean,Recheck.Enz.Orbit.periodLaw,"propext, Quot.sound, Classical.choice"
+checks/Enz.lean,Recheck.Enz.Orbit.scale,"propext, Classical.choice, Quot.sound"
+checks/Enz.lean,Recheck.Enz.Orbit.conics,"propext, Classical.choice, Quot.sound"
+checks/Enz.lean,Recheck.Enz.Orbit.speed,"propext, Quot.sound, Classical.choice"
+checks/Enz.lean,Recheck.Enz.Orbit.vertex,"propext, Classical.choice, Quot.sound"
+checks/Enz.lean,Recheck.Enz.Orbit.threeSpeeds,"propext, Classical.choice, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.ordered,"Classical.choice, propext, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.outerFirst,Quot.sound
+checks/Exponents.lean,Recheck.Exponents.powerPower,Quot.sound
+checks/Exponents.lean,Recheck.Exponents.powerSum,Quot.sound
+checks/Exponents.lean,Recheck.Exponents.two,"Classical.choice, propext, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.areOrders,"Classical.choice, propext, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.twoPlaces,Quot.sound
+checks/Exponents.lean,Recheck.Exponents.onValues,"Quot.sound, Classical.choice"
+checks/Exponents.lean,Recheck.Exponents.decode,"propext, Classical.choice, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.before,"propext, Classical.choice, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.manyRows,"Classical.choice, propext, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.noEmbedding,"Classical.choice, propext, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.unequal,"Quot.sound, Classical.choice, propext"
+checks/Exponents.lean,Recheck.Exponents.printedFails,"Quot.sound, propext, Classical.choice"
+checks/Exponents.lean,Recheck.Exponents.notWell,propext
+checks/Exponents.lean,Recheck.Exponents.inheritWell,
+checks/Exponents.lean,Recheck.Exponents.opposed,"propext, Classical.choice, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.leastOrdinal,"Quot.sound, propext, Classical.choice"
+checks/Exponents.lean,Recheck.Exponents.wellBySelection,"Classical.choice, propext, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.minimal,"Quot.sound, propext, Classical.choice"
+checks/Exponents.lean,Recheck.Exponents.firstAndNext,"propext, Classical.choice, Quot.sound"
+checks/Exponents.lean,Recheck.Exponents.byInduction,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.unchecked,
+checks/Frege.lean,Recheck.Frege.factTest,propext
+checks/Frege.lean,Recheck.Frege.factRequired,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.translation,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.unitFixes,"Quot.sound, propext, Classical.choice"
+checks/Frege.lean,Recheck.Frege.bothDirections,"Quot.sound, propext, Classical.choice"
+checks/Frege.lean,Recheck.Frege.lineUnique,Quot.sound
+checks/Frege.lean,Recheck.Frege.extraLine,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.thousand,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.recoverPairs,"Quot.sound, propext, Classical.choice"
+checks/Frege.lean,Recheck.Frege.straight,"propext, Quot.sound, Classical.choice"
+checks/Frege.lean,Recheck.Frege.noBridge,
+checks/Frege.lean,Recheck.Frege.fourMarks,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.threePictures,propext
+checks/Frege.lean,Recheck.Frege.allBelowOne,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.noEnumeration,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.labelConvention,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.detachedLabel,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.agreementAfter,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.noFinalStage,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.afterAny,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.afterTheOdds,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.wellOrderedDifference,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.extensionalShortcut,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.outsideHollow,
+checks/Frege.lean,Recheck.Frege.closeBoth,
+checks/Frege.lean,Recheck.Frege.wrongArgument,
+checks/Frege.lean,Recheck.Frege.mismatchedEndpoint,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.twoWays,"Classical.choice, propext, Quot.sound"
+checks/Frege.lean,Recheck.Frege.noneOut,
+checks/Frege.lean,Recheck.Frege.Hankel.twoTables,
+checks/Frege.lean,Recheck.Frege.Hankel.secondLaw,
+checks/Frege.lean,Recheck.Frege.Hankel.modulus,
+checks/Frege.lean,Recheck.Frege.Hankel.empty,
+checks/Frege.lean,Recheck.Frege.Hankel.lopsided,
+checks/Frege.lean,Recheck.Frege.Hankel.twice,propext
+checks/Frege.lean,Recheck.Frege.Hankel.law,propext
+checks/Frege.lean,Recheck.Frege.Hankel.sharedZero,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.Kossak.swap,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.Kossak.noChoice,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.Kossak.compareCodes,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.CrossTerms.orderTest,
+checks/Frege.lean,Recheck.Frege.CrossTerms.russellOrder,
+checks/Frege.lean,Recheck.Frege.CrossTerms.orderMatters,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.Cuts.boundNeeded,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.Cuts.agree,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.Cuts.directed,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.TwoSums.whenEqual,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.TwoSums.zeroTest,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.NoReciprocal.unboundedAtZero,"propext, Classical.choice, Quot.sound"
+checks/Frege.lean,Recheck.Frege.NoReciprocal.truncated,"propext, Classical.choice, Quot.sound"
+checks/Functions.lean,Recheck.Functions.sometimes,
+checks/Functions.lean,Recheck.Functions.none,
+checks/Functions.lean,Recheck.Functions.someNot,
+checks/Functions.lean,Recheck.Functions.conversion,
+checks/Functions.lean,Recheck.Functions.accident,
+checks/Functions.lean,Recheck.Functions.hasBall,
+checks/Functions.lean,Recheck.Functions.overlap,
+checks/Functions.lean,Recheck.Functions.mixed,
+checks/Functions.lean,Recheck.Functions.shrink,
+checks/Functions.lean,Recheck.Functions.asName,
+checks/Functions.lean,Recheck.Functions.father,
+checks/Functions.lean,Recheck.Functions.graph,
+checks/Functions.lean,Recheck.Functions.tooMany,
+checks/Functions.lean,Recheck.Functions.scopeIff,
+checks/Functions.lean,Recheck.Functions.twoClues,
+checks/Functions.lean,Recheck.Functions.fewer,
+checks/Functions.lean,Recheck.Functions.restore,
+checks/Functions.lean,Recheck.Functions.localTest,
+checks/Functions.lean,Recheck.Functions.barriers,
+checks/Functions.lean,Recheck.Functions.successive,propext
+checks/Functions.lean,Recheck.Functions.singleton,
+checks/Functions.lean,Recheck.Functions.separated,
+checks/Functions.lean,Recheck.Functions.constant,
+checks/Functions.lean,Recheck.Functions.boolean,propext
+checks/Functions.lean,Recheck.Functions.onlyFirst,
+checks/Functions.lean,Recheck.Functions.noFirst,
+checks/Functions.lean,Recheck.Functions.missingFirst,
+checks/Functions.lean,Recheck.Functions.bothTracks,
+checks/Functions.lean,Recheck.Functions.extra,
+checks/Functions.lean,Recheck.Functions.preimage,
+checks/Functions.lean,Recheck.Functions.alternate,propext
+checks/Functions.lean,Recheck.Functions.skipPair,propext
+checks/Functions.lean,Recheck.Functions.enough,propext
+checks/Functions.lean,Recheck.Functions.parameter,
+checks/Functions.lean,Recheck.Functions.through,
+checks/Functions.lean,Recheck.Functions.needsOne,
+checks/Functions.lean,Recheck.Functions.incompatibleUniversals,
+checks/Functions.lean,Recheck.Functions.notOwnComplement,
+checks/Functions.lean,Recheck.Functions.distinctTop,
+checks/Functions.lean,Recheck.Functions.emptyIff,
+checks/Functions.lean,Recheck.Functions.universalHasMember,
+checks/Functions.lean,Recheck.Functions.noArgument,
+checks/Functions.lean,Recheck.Functions.oneObject,
+checks/Functions.lean,Recheck.Functions.manyObjects,
+checks/Functions.lean,Recheck.Functions.onePredicate,Quot.sound
+checks/Functions.lean,Recheck.Functions.printedThree,
+checks/Functions.lean,Recheck.Functions.conditionThree,"Quot.sound, propext"
+checks/Functions.lean,Recheck.Functions.growsAvailable,propext
+checks/Functions.lean,Recheck.Functions.printedFour,propext
+checks/Functions.lean,Recheck.Functions.cutGrows,"Quot.sound, propext"
+checks/Functions.lean,Recheck.Functions.subsetTest,"Quot.sound, propext"
+checks/Functions.lean,Recheck.Functions.fullTest,"Quot.sound, propext"
+checks/Functions.lean,Recheck.Functions.represented,
+checks/Functions.lean,Recheck.Functions.lookHere,propext
+checks/Functions.lean,Recheck.Functions.visibleAvailable,
+checks/Functions.lean,Recheck.Functions.logic,propext
+checks/Functions.lean,Recheck.Functions.afterAdd,propext
+checks/Functions.lean,Recheck.Functions.visibleCut,propext
+checks/Functions.lean,Recheck.Functions.passAll,"propext, Quot.sound"
+checks/Functions.lean,Recheck.Functions.firstFails,"propext, Quot.sound"
+checks/Functions.lean,Recheck.Functions.exactRange,"propext, Quot.sound"
+checks/Functions.lean,Recheck.Functions.relay,
+checks/Functions.lean,Recheck.Functions.combined,
+checks/GPR.lean,Recheck.GPR.twoDecisions,propext
+checks/GPR.lean,Recheck.GPR.serialGrants,"propext, Classical.choice, Quot.sound"
+checks/GPR.lean,Recheck.GPR.twoCompletePaths,propext
+checks/GPR.lean,Recheck.GPR.oneAnswerWrong,
+checks/GPR.lean,Recheck.GPR.defensibleAndSound,
+checks/GPR.lean,Recheck.GPR.correlated,
+checks/GPR.lean,Recheck.GPR.otherWay,
+checks/GPR.lean,Recheck.GPR.delayed,
+checks/GPR.lean,Recheck.GPR.warIfDecided,
+checks/GPR.lean,Recheck.GPR.openDispute,
+checks/GPR.lean,Recheck.GPR.lostBill,
+checks/GPR.lean,Recheck.GPR.misplacedBlame,
+checks/GPR.lean,Recheck.GPR.threeWays,propext
+checks/GPR.lean,Recheck.GPR.independentView,
+checks/Hartogs.lean,Recheck.Hartogs.self,
+checks/Hartogs.lean,Recheck.Hartogs.rev,
+checks/Hartogs.lean,Recheck.Hartogs.join,
+checks/Hartogs.lean,Recheck.Hartogs.close,
+checks/Hartogs.lean,Recheck.Hartogs.prior,
+checks/Hartogs.lean,Recheck.Hartogs.noDrop,
+checks/Hartogs.lean,Recheck.Hartogs.single,
+checks/Hartogs.lean,Recheck.Hartogs.refl,
+checks/Hartogs.lean,Recheck.Hartogs.sym,
+checks/Hartogs.lean,Recheck.Hartogs.comp,
+checks/Hartogs.lean,Recheck.Hartogs.noCut,
+checks/Hartogs.lean,Recheck.Hartogs.gap,
+checks/Hartogs.lean,Recheck.Hartogs.compareOrders,
+checks/Hartogs.lean,Recheck.Hartogs.present,
+checks/Hartogs.lean,Recheck.Hartogs.same,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.segments,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.never,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.thru,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.serial,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.unique,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.ordered,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.position,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.realizes,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.comparable,
+checks/Hartogs.lean,Recheck.Hartogs.sent,
+checks/Hartogs.lean,Recheck.Hartogs.hartogs,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.back,
+checks/Hartogs.lean,Recheck.Hartogs.justOne,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.equivalence,"Quot.sound, propext"
+checks/Hartogs.lean,Recheck.Hartogs.previous,
+checks/Hartogs.lean,Recheck.Hartogs.bernstein,
+checks/Hartogs.lean,Recheck.Hartogs.bothWays,
+checks/Hartogs.lean,Recheck.Hartogs.unequal,
+checks/Implication.lean,Recheck.Implication.exchange,
+checks/Implication.lean,Recheck.Implication.easy,
+checks/Implication.lean,Recheck.Implication.allCases,
+checks/Implication.lean,Recheck.Implication.unknownSide,
+checks/Implication.lean,Recheck.Implication.oneCase,
+checks/Implication.lean,Recheck.Implication.extremes,
+checks/Implication.lean,Recheck.Implication.denial,
+checks/Implication.lean,Recheck.Implication.s9,
+checks/Implication.lean,Recheck.Implication.s8Test,
+checks/Implication.lean,Recheck.Implication.twoCases,
+checks/Implication.lean,Recheck.Implication.joint,
+checks/Implication.lean,Recheck.Implication.calendar,
+checks/Inquiry.lean,Recheck.Inquiry.Scope.localUse,"Quot.sound, propext"
+checks/Inquiry.lean,Recheck.Inquiry.Translation.back,
+checks/Inquiry.lean,Recheck.Inquiry.Translation.both,
+checks/Inquiry.lean,Recheck.Inquiry.Translation.movesButLoses,
+checks/Inquiry.lean,Recheck.Inquiry.Assurance.fixedWeights,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Assurance.depthFromOdds,"propext, Classical.choice, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Assurance.atAllOdds,"propext, Classical.choice, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Assurance.sameLayers,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Assurance.commonAtThreeScenes,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.keepsTable,"Quot.sound, propext"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.singleQuestion,"Quot.sound, propext"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.advantageous,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.twoQuestions,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.anisaIntersection,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.strictColumn,
+checks/Inquiry.lean,Recheck.Inquiry.Questions.survives,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.whenTied,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.fullWeight,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.coinTest,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.coinCases,"Classical.choice, propext, Quot.sound"
+checks/Inquiry.lean,Recheck.Inquiry.Questions.fullWeightCoin,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.eliminate,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.crossing,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.inhabitedClass,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.pair,
+checks/Instants.lean,Recheck.Instants.noSelf,
+checks/Instants.lean,Recheck.Instants.includeWhen,
+checks/Instants.lean,Recheck.Instants.connects,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.series,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.necessary,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.itself,
+checks/Instants.lean,Recheck.Instants.fixed,
+checks/Instants.lean,Recheck.Instants.first,
+checks/Instants.lean,Recheck.Instants.oneInitial,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.covers,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.recovers,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.interval,
+checks/Instants.lean,Recheck.Instants.fills,
+checks/Instants.lean,Recheck.Instants.earlyInitial,
+checks/Instants.lean,Recheck.Instants.precursors,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.impliesL,
+checks/Instants.lean,Recheck.Instants.impliesW,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.coincidences,"Quot.sound, propext"
+checks/Instants.lean,Recheck.Instants.result,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.basic,
+checks/Instants.lean,Recheck.Instants.transversal,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.both,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.starts,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.cycle,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.four,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.copiesDense,
+checks/Instants.lean,Recheck.Instants.allThree,"propext, Classical.choice, Quot.sound"
+checks/Instants.lean,Recheck.Instants.unequal,"propext, Classical.choice, Quot.sound"
+checks/Instants.lean,Recheck.Instants.notBeginning,"propext, Classical.choice, Quot.sound"
+checks/Instants.lean,Recheck.Instants.window,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.maximal,"Quot.sound, propext"
+checks/Instants.lean,Recheck.Instants.five,"Quot.sound, propext, Classical.choice"
+checks/Instants.lean,Recheck.Instants.specific,
+checks/Instants.lean,Recheck.Instants.someGroup,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.persists,
+checks/Instants.lean,Recheck.Instants.distinct,"Classical.choice, propext, Quot.sound"
+checks/Instants.lean,Recheck.Instants.longFacts,
+checks/Instants.lean,Recheck.Instants.limitFixed,
+checks/Instants.lean,Recheck.Instants.selfTest,
+checks/KU.lean,Recheck.KU.matchedPleasures,
+checks/KU.lean,Recheck.KU.mixedInterest,
+checks/KU.lean,Recheck.KU.sampleSize,
+checks/KU.lean,Recheck.KU.differentHearers,
+checks/KU.lean,Recheck.KU.comparisonAtOnePoint,
+checks/KU.lean,Recheck.KU.fixedCapacity,
+checks/KU.lean,Recheck.KU.possibleClarification,
+checks/KU.lean,Recheck.KU.connectedParts,"Classical.choice, propext, Quot.sound"
+checks/KU.lean,Recheck.KU.examplesOfUnity,
+checks/KU.lean,Recheck.KU.honestAndUncertain,
+checks/KU.lean,Recheck.KU.hopeAndOrder,
+checks/KU.lean,Recheck.KU.rootlessReport,
+checks/KU.lean,Recheck.KU.testimony,
+checks/KpV.lean,Recheck.KpV.counsel,
+checks/KpV.lean,Recheck.KpV.knownToEach,
+checks/KpV.lean,Recheck.KpV.proofOfDeposit,
+checks/KpV.lean,Recheck.KpV.remainingIsNotAdvancing,
+checks/KpV.lean,Recheck.KpV.incentiveCoverage,"Classical.choice, propext, Quot.sound"
+checks/KpV.lean,Recheck.KpV.completeTable,"Classical.choice, propext, Quot.sound"
+checks/KpV.lean,Recheck.KpV.conflicted,
+checks/KrV.lean,Recheck.KrV.predictionWithoutSeeing,
+checks/KrV.lean,Recheck.KrV.rootOnly,
+checks/KrV.lean,Recheck.KrV.reachesIntuition,
+checks/KrV.lean,Recheck.KrV.endlesslyMediated,
+checks/KrV.lean,Recheck.KrV.fourthTerm,propext
+checks/KrV.lean,Recheck.KrV.sunlight,
+checks/KrV.lean,Recheck.KrV.awareBelief,
+checks/KrV.lean,Recheck.KrV.mistakenAssessment,
+checks/KrV.lean,Recheck.KrV.replayCounter,propext
+checks/KrV.lean,Recheck.KrV.allMediations,
+checks/KrV.lean,Recheck.KrV.regroup,"propext, Classical.choice, Quot.sound"
+checks/KrV.lean,Recheck.KrV.twoSizes,"propext, Classical.choice, Quot.sound"
+checks/Limits.lean,Recheck.Limits.failure,"propext, Classical.choice, Quot.sound"
+checks/Limits.lean,Recheck.Limits.wide,
+checks/Limits.lean,Recheck.Limits.closedInput,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.four,
+checks/Limits.lean,Recheck.Limits.choices,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.closedFails,"propext, Classical.choice, Quot.sound"
+checks/Limits.lean,Recheck.Limits.tighten,
+checks/Limits.lean,Recheck.Limits.looseOnly,"propext, Classical.choice, Quot.sound"
+checks/Limits.lean,Recheck.Limits.localEdge,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.edges,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.fourAt,"propext, Classical.choice, Quot.sound"
+checks/Limits.lean,Recheck.Limits.openFour,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.common,
+checks/Limits.lean,Recheck.Limits.allClasses,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.limited,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.only,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.repair,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.onlyRepair,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.scale,"Quot.sound, propext, Classical.choice"
+checks/Limits.lean,Recheck.Limits.up,"propext, Classical.choice, Quot.sound"
+checks/Limits.lean,Recheck.Limits.arrive,"propext, Classical.choice, Quot.sound"
+checks/Limits.lean,Recheck.Limits.phases,"propext, Classical.choice, Quot.sound"
+checks/Limits.lean,Recheck.Limits.twoOnly,"propext, Classical.choice, Quot.sound"
+checks/Limits.lean,Recheck.Limits.imageTest,
+checks/Limits.lean,Recheck.Limits.compareGraphs,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.partialMap,"Classical.choice, propext, Quot.sound"
+checks/Limits.lean,Recheck.Limits.oneBad,"Classical.choice, propext, Quot.sound"
+checks/Nicod.lean,Recheck.Nicod.substitute,
+checks/Nicod.lean,Recheck.Nicod.sound,
+checks/Nicod.lean,Recheck.Nicod.mp,
+checks/Nicod.lean,Recheck.Nicod.twist,
+checks/Nicod.lean,Recheck.Nicod.movePi,
+checks/Nicod.lean,Recheck.Nicod.swing,
+checks/Nicod.lean,Recheck.Nicod.identity,
+checks/Nicod.lean,Recheck.Nicod.perm,
+checks/Nicod.lean,Recheck.Nicod.turn,
+checks/Nicod.lean,Recheck.Nicod.contraction,
+checks/Nicod.lean,Recheck.Nicod.add,
+checks/Nicod.lean,Recheck.Nicod.negative,
+checks/Nicod.lean,Recheck.Nicod.last,
+checks/Nicod.lean,Recheck.Nicod.twisted,
+checks/Nicod.lean,Recheck.Nicod.straight,
+checks/Nicod.lean,Recheck.Nicod.syll,
+checks/Nicod.lean,Recheck.Nicod.chain,
+checks/Nicod.lean,Recheck.Nicod.compose,
+checks/Nicod.lean,Recheck.Nicod.lemmaL,
+checks/Nicod.lean,Recheck.Nicod.association,
+checks/Nicod.lean,Recheck.Nicod.second,
+checks/Nicod.lean,Recheck.Nicod.third,
+checks/Nicod.lean,Recheck.Nicod.fourth,
+checks/Nicod.lean,Recheck.Nicod.fifth,
+checks/Nicod.lean,Recheck.Nicod.outline,
+checks/Nicod.lean,Recheck.Nicod.definingI,
+checks/Nicod.lean,Recheck.Nicod.against,
+checks/Nicod.lean,Recheck.Nicod.definingBar,
+checks/Nicod.lean,Recheck.Nicod.opposite,
+checks/Nicod.lean,Recheck.Nicod.definingC,
+checks/Nicod.lean,Recheck.Nicod.justOne,
+checks/Nicod.lean,Recheck.Nicod.explicitIff,
+checks/Nicod.lean,Recheck.Nicod.separates,
+checks/PhG.lean,Recheck.PhG.differentRoutes,
+checks/PhG.lean,Recheck.PhG.throughStage,"Classical.choice, propext, Quot.sound"
+checks/PhG.lean,Recheck.PhG.unreachable,
+checks/PhG.lean,Recheck.PhG.jointOmission,propext
+checks/PhG.lean,Recheck.PhG.oppositeSides,Quot.sound
+checks/PhG.lean,Recheck.PhG.cyclesWithoutReversal,
+checks/PhG.lean,Recheck.PhG.mutualUnseen,
+checks/PhG.lean,Recheck.PhG.noticeEach,
+checks/PhG.lean,Recheck.PhG.workAsMiddle,
+checks/PhG.lean,Recheck.PhG.workedObject,
+checks/PhG.lean,Recheck.PhG.opposedAndIdentified,
+checks/PhG.lean,Recheck.PhG.withholdingAnError,
+checks/PhG.lean,Recheck.PhG.errorsKeptBack,"Classical.choice, propext, Quot.sound"
+checks/PhG.lean,Recheck.PhG.conflictInOneAct,
+checks/PhG.lean,Recheck.PhG.enoughForEach,
+checks/PhG.lean,Recheck.PhG.shapeAndOwner,
+checks/PhG.lean,Recheck.PhG.discipline,
+checks/PhG.lean,Recheck.PhG.enduringAndRecognized,
+checks/Ratios.lean,Recheck.Ratios.fixedOnce,"Quot.sound, propext, Classical.choice"
+checks/Ratios.lean,Recheck.Ratios.fixedAll,"Quot.sound, propext, Classical.choice"
+checks/Ratios.lean,Recheck.Ratios.common,propext
+checks/Ratios.lean,Recheck.Ratios.factor,propext
+checks/Ratios.lean,Recheck.Ratios.reducible,propext
+checks/Ratios.lean,Recheck.Ratios.only,propext
+checks/Ratios.lean,Recheck.Ratios.empty,propext
+checks/Ratios.lean,Recheck.Ratios.bySteps,propext
+checks/Ratios.lean,Recheck.Ratios.repeatMove,
+checks/Ratios.lean,Recheck.Ratios.measured,"propext, Classical.choice, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.scale,propext
+checks/Ratios.lean,Recheck.Ratios.transfer,"propext, Classical.choice, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.measuredSame,"propext, Quot.sound, Classical.choice"
+checks/Ratios.lean,Recheck.Ratios.completeTest,"Classical.choice, propext, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.sumValid,propext
+checks/Ratios.lean,Recheck.Ratios.addingTop,"Quot.sound, propext, Classical.choice"
+checks/Ratios.lean,Recheck.Ratios.Crossings.along,
+checks/Ratios.lean,Recheck.Ratios.Crossings.injQ,"Classical.choice, propext, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.Crossings.shared,"Classical.choice, propext, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.Crossings.gaps,"Classical.choice, propext, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.Crossings.primeGaps,"propext, Classical.choice, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.Crossings.printed,"propext, Classical.choice, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.Marked.present,"Classical.choice, propext, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.Marked.faithful,Quot.sound
+checks/Ratios.lean,Recheck.Ratios.Marked.signs,"propext, Classical.choice, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.Marked.addition,"propext, Classical.choice, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.Marked.multiplication,"propext, Classical.choice, Quot.sound"
+checks/Ratios.lean,Recheck.Ratios.alsoPositive,"propext, Quot.sound, Classical.choice"
+checks/Ratios.lean,Recheck.Ratios.reducedCode,"Classical.choice, Quot.sound, propext"
+checks/Ratios.lean,Recheck.Ratios.duplicateOne,"Classical.choice, Quot.sound, propext"
+checks/Russell.lean,Recheck.Russell.Peano.inductionScope,
+checks/Russell.lean,Recheck.Russell.Peano.omitZero,
+checks/Russell.lean,Recheck.Russell.Peano.missingThree,
+checks/Russell.lean,Recheck.Russell.Peano.addedCopy,propext
+checks/Russell.lean,Recheck.Russell.Peano.repeats,
+checks/Russell.lean,Recheck.Russell.Peano.clock,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Peano.skipOne,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Peano.half,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Peano.omittedClass,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Peano.mustBeEmpty,
+checks/Russell.lean,Recheck.Russell.Peano.shortList,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Peano.stepTwo,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Peano.dropOne,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Peano.many,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Heredity.emended,
+checks/Russell.lean,Recheck.Russell.Heredity.loose,
+checks/Russell.lean,Recheck.Russell.Heredity.tails,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Dyadic.reversePrint,
+checks/Russell.lean,Recheck.Russell.Dyadic.sameAnswer,propext
+checks/Russell.lean,Recheck.Russell.Dyadic.changedConverse,
+checks/Russell.lean,Recheck.Russell.Line.tighten,
+checks/Russell.lean,Recheck.Russell.Line.splice,
+checks/Russell.lean,Recheck.Russell.Line.swapAnchors,"Quot.sound, propext"
+checks/Russell.lean,Recheck.Russell.Line.shorter,"Quot.sound, propext"
+checks/Russell.lean,Recheck.Russell.Line.slide,"Quot.sound, propext"
+checks/Russell.lean,Recheck.Russell.Line.anyPair,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Line.relativeTo,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Line.orderedTriple,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Line.recoverAll,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Line.fifthExactly,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Circle.Laws.rot,
+checks/Russell.lean,Recheck.Russell.Circle.Laws.back,
+checks/Russell.lean,Recheck.Russell.Circle.Laws.half,
+checks/Russell.lean,Recheck.Russell.Circle.Laws.near,
+checks/Russell.lean,Recheck.Russell.Circle.Laws.omit,
+checks/Russell.lean,Recheck.Russell.Circle.three,
+checks/Russell.lean,Recheck.Russell.Circle.openAt,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Circle.rotate,
+checks/Russell.lean,Recheck.Russell.Circle.earliest,
+checks/Russell.lean,Recheck.Russell.Circle.fromFront,
+checks/Russell.lean,Recheck.Russell.Circle.exactOn,
+checks/Russell.lean,Recheck.Russell.Circle.covers,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Circle.faithful,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Circle.ordered,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Circle.recover,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Circle.coincident,
+checks/Russell.lean,Recheck.Russell.Circle.together,
+checks/Russell.lean,Recheck.Russell.Circle.onward,
+checks/Russell.lean,Recheck.Russell.Circle.cannot,
+checks/Russell.lean,Recheck.Russell.Circle.oneWay,
+checks/Russell.lean,Recheck.Russell.Circle.eitherWay,propext
+checks/Russell.lean,Recheck.Russell.Circle.produces,propext
+checks/Russell.lean,Recheck.Russell.Circle.letterOrder,
+checks/Russell.lean,Recheck.Russell.Circle.reversed,propext
+checks/Russell.lean,Recheck.Russell.Circle.journey,propext
+checks/Russell.lean,Recheck.Russell.Predicates.allSymmetric,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Predicates.noDirection,
+checks/Russell.lean,Recheck.Russell.Predicates.coverFinite,"Quot.sound, propext, Classical.choice"
+checks/Russell.lean,Recheck.Russell.Predicates.fiveObjects,"propext, Classical.choice, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Predicates.family,"Quot.sound, propext"
+checks/Russell.lean,Recheck.Russell.Predicates.onlyChild,"Quot.sound, propext"
+checks/Russell.lean,Recheck.Russell.Maps.allFormulas,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Maps.freeRelation,
+checks/Russell.lean,Recheck.Russell.Maps.freeField,"Quot.sound, propext, Classical.choice"
+checks/Russell.lean,Recheck.Russell.Maps.fieldSum,"Quot.sound, propext, Classical.choice"
+checks/Russell.lean,Recheck.Russell.Maps.noSingleton,
+checks/Russell.lean,Recheck.Russell.Maps.joiningIsolated,"Quot.sound, propext, Classical.choice"
+checks/Russell.lean,Recheck.Russell.Maps.withRecord,
+checks/Russell.lean,Recheck.Russell.Maps.twoAlphabets,"Quot.sound, propext, Classical.choice"
+checks/Russell.lean,Recheck.Russell.Maps.wholeField,"propext, Quot.sound, Classical.choice"
+checks/Russell.lean,Recheck.Russell.Maps.descends,propext
+checks/Russell.lean,Recheck.Russell.Maps.coarseTranslation,"Quot.sound, propext"
+checks/Russell.lean,Recheck.Russell.Maps.withoutEquality,"Classical.choice, propext, Quot.sound"
+checks/Russell.lean,Recheck.Russell.Maps.collapsed,
+checks/Selections.lean,Recheck.Selections.cancellationAlone,
+checks/Selections.lean,Recheck.Selections.nowhereFixed,
+checks/Selections.lean,Recheck.Selections.witness,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.flipDiagonal,
+checks/Selections.lean,Recheck.Selections.flipClass,
+checks/Selections.lean,Recheck.Selections.uniformData,
+checks/Selections.lean,Recheck.Selections.truthRelation,
+checks/Selections.lean,Recheck.Selections.peel,
+checks/Selections.lean,Recheck.Selections.extendPair,
+checks/Selections.lean,Recheck.Selections.carry,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.compareSize,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.numbered,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.erase,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.noRoom,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.noFinite,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.finitePart,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.unionCap,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.budget,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.earliest,
+checks/Selections.lean,Recheck.Selections.byThen,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.stageExists,
+checks/Selections.lean,Recheck.Selections.qualifies,
+checks/Selections.lean,Recheck.Selections.oneIndex,
+checks/Selections.lean,Recheck.Selections.stageLT,
+checks/Selections.lean,Recheck.Selections.everyIndex,
+checks/Selections.lean,Recheck.Selections.shift,
+checks/Selections.lean,Recheck.Selections.blocks,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.newGroups,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.points,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.twice,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.bounded,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.sizeUnique,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.higher,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.middle,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.extract,
+checks/Selections.lean,Recheck.Selections.relationTest,
+checks/Selections.lean,Recheck.Selections.allCodes,
+checks/Selections.lean,Recheck.Selections.uniqueCode,
+checks/Selections.lean,Recheck.Selections.onePlace,
+checks/Selections.lean,Recheck.Selections.occupied,
+checks/Selections.lean,Recheck.Selections.countSocks,
+checks/Selections.lean,Recheck.Selections.selectSocks,
+checks/Selections.lean,Recheck.Selections.socks,
+checks/Selections.lean,Recheck.Selections.rises,
+checks/Selections.lean,Recheck.Selections.successorMisses,
+checks/Selections.lean,Recheck.Selections.doubleKeeps,
+checks/Selections.lean,Recheck.Selections.steps,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.allSizes,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.world,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.practical,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.distinct,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.cancel,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.omissions,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.many,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.back,propext
+checks/Selections.lean,Recheck.Selections.forth,propext
+checks/Selections.lean,Recheck.Selections.double,propext
+checks/Selections.lean,Recheck.Selections.finitePower,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.powers,"propext, Quot.sound"
+checks/Selections.lean,Recheck.Selections.capacityExact,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.rangeSize,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.atCapacity,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.tall,
+checks/Selections.lean,Recheck.Selections.reach,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.emptyStart,
+checks/Selections.lean,Recheck.Selections.digits,
+checks/Selections.lean,Recheck.Selections.exactLimit,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.noSingleLevel,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.byTenThousands,propext
+checks/Selections.lean,Recheck.Selections.paper,propext
+checks/Selections.lean,Recheck.Selections.lost,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.smaller,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.prefixTest,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.eleven,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.depthTest,
+checks/Selections.lean,Recheck.Selections.surplus,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.truthAlone,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.noCollapse,propext
+checks/Selections.lean,Recheck.Selections.properImage,
+checks/Selections.lean,Recheck.Selections.fixedYetMissing,propext
+checks/Selections.lean,Recheck.Selections.exchanged,propext
+checks/Selections.lean,Recheck.Selections.listing,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.liftTest,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.hierarchy,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.betweenMany,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.denseInfinity,"Quot.sound, propext"
+checks/Selections.lean,Recheck.Selections.neighbors,"Quot.sound, propext"
+checks/Tractatus.lean,Recheck.Tractatus.necessaryOnly,
+checks/Tractatus.lean,Recheck.Tractatus.sufficientOnly,
+checks/Tractatus.lean,Recheck.Tractatus.determinedByUsed,propext
+checks/Tractatus.lean,Recheck.Tractatus.bitCheck,propext
+checks/Tractatus.lean,Recheck.Tractatus.together,propext
+checks/Tractatus.lean,Recheck.Tractatus.profileCheck,"propext, Quot.sound"
+checks/Tractatus.lean,Recheck.Tractatus.byFiniteMarks,"propext, Quot.sound"
+checks/Tractatus.lean,Recheck.Tractatus.shortlist,propext
+checks/Tractatus.lean,Recheck.Tractatus.finiteAlternatives,"propext, Quot.sound"
+checks/Tractatus.lean,Recheck.Tractatus.print1921,
+checks/Tractatus.lean,Recheck.Tractatus.print1922,
+checks/Tractatus.lean,Recheck.Tractatus.threeReadings,
+checks/Tractatus.lean,Recheck.Tractatus.fromOnePremise,
+checks/Tractatus.lean,Recheck.Tractatus.unequalDirections,propext
+checks/Tractatus.lean,Recheck.Tractatus.bothDirections,propext
+checks/Tractatus.lean,Recheck.Tractatus.printedColumns,
+checks/Tractatus.lean,Recheck.Tractatus.columnsRead,"propext, Quot.sound"
+checks/Tractatus.lean,Recheck.Tractatus.counts,
+checks/Tractatus.lean,Recheck.Tractatus.noCommonGrounds,propext
+checks/Tractatus.lean,Recheck.Tractatus.plusHits,propext
+checks/Tractatus.lean,Recheck.Tractatus.productHits,propext
+checks/Tractatus.lean,Recheck.Tractatus.givenRows,"propext, Quot.sound"
+checks/Tractatus.lean,Recheck.Tractatus.halfExactly,"propext, Quot.sound"
+checks/Tractatus.lean,Recheck.Tractatus.reversedCondition,
+checks/Tractatus.lean,Recheck.Tractatus.pairedColours,"propext, Classical.choice, Quot.sound"
+checks/Tractatus.lean,Recheck.Tractatus.draws,propext
+checks/Tractatus.lean,Recheck.Tractatus.refinement,"Classical.choice, propext, Quot.sound"
+checks/Tractatus.lean,Recheck.Tractatus.focus,
+checks/Tractatus.lean,Recheck.Tractatus.bareParenthesis,
+checks/Tractatus.lean,Recheck.Tractatus.readLines,
+checks/Tractatus.lean,Recheck.Tractatus.substitute,
+checks/Tractatus.lean,Recheck.Tractatus.diagramFormula,
+checks/WdL.lean,Recheck.WdL.retainingExactly,
+checks/WdL.lean,Recheck.WdL.twoCompletions,
+checks/WdL.lean,Recheck.WdL.survives,"Quot.sound, propext"
+checks/WdL.lean,Recheck.WdL.silenceAtAnyDepth,propext
+checks/WdL.lean,Recheck.WdL.anyAlphabet,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.normalizedScale,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.finiteOrOpenRank,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.checkingNeighbours,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.leastReturn,"propext, Quot.sound"
+checks/WdL.lean,Recheck.WdL.middleDenominator,propext
+checks/WdL.lean,Recheck.WdL.sameEndpoints,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.widthBounds,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.outerFamily,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.separateWidths,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.widthTest,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.nearNarrowEnd,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.endDistance,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.productBoundary,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.noProductCeiling,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.differentRemainders,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.propagateRatio,propext
+checks/WdL.lean,Recheck.WdL.linkedTests,propext
+checks/WdL.lean,Recheck.WdL.exactlyEnough,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.oneBalance,propext
+checks/WdL.lean,Recheck.WdL.spanningChains,
+checks/WdL.lean,Recheck.WdL.reversedPair,propext
+checks/WdL.lean,Recheck.WdL.twoLists,propext
+checks/WdL.lean,Recheck.WdL.fourthEntry,propext
+checks/WdL.lean,Recheck.WdL.entriesDiffer,
+checks/WdL.lean,Recheck.WdL.columnRatio,propext
+checks/WdL.lean,Recheck.WdL.sameCheckDistinctReadings,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.otherEndpoint,
+checks/WdL.lean,Recheck.WdL.selectedLinks,
+checks/WdL.lean,Recheck.WdL.someFamilies,propext
+checks/WdL.lean,Recheck.WdL.noFailure,
+checks/WdL.lean,Recheck.WdL.fallibleUse,
+checks/WdL.lean,Recheck.WdL.standstill,
+checks/WdL.lean,Recheck.WdL.countedWear,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.laterExhaustion,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.properSome,"Classical.choice, propext, Quot.sound"
+checks/WdL.lean,Recheck.WdL.twoSubjects,
+checks/WdL.lean,Recheck.WdL.qualification,
+checks/WdL.lean,Recheck.WdL.firstMissing,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.strengthOfWitness,
+checks/WdL.lean,Recheck.WdL.arbitraryLengths,
+checks/WdL.lean,Recheck.WdL.noEndlessRoute,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.restartEverywhere,Classical.choice
+checks/Zermelo.lean,Recheck.Zermelo.everyFamily,
+checks/Zermelo.lean,Recheck.Zermelo.ofPick,
+checks/Zermelo.lean,Recheck.Zermelo.compareChains,"Quot.sound, propext"
+checks/Zermelo.lean,Recheck.Zermelo.agrees,"Quot.sound, propext"
+checks/Zermelo.lean,Recheck.Zermelo.exhausts,"Quot.sound, propext"
+checks/Zermelo.lean,Recheck.Zermelo.wellOrder,"Quot.sound, propext"
+checks/Zermelo.lean,Recheck.Zermelo.determined,"Quot.sound, propext"
+checks/Zermelo.lean,Recheck.Zermelo.fromOrder,
+checks/Zermelo.lean,Recheck.Zermelo.zermelo,"Quot.sound, propext"
+checks/Zermelo.lean,Recheck.Zermelo.three,
+checks/Zermelo.lean,Recheck.Zermelo.sameOrder,"Quot.sound, propext"
+checks/Zermelo.lean,Recheck.Zermelo.power,
+checks/Zermelo.lean,Recheck.Zermelo.emptyCopies,Quot.sound
+checks/Zermelo.lean,Recheck.Zermelo.choosePairs,
+checks/Zermelo.lean,Recheck.Zermelo.together,
+checks/Zermelo.lean,Recheck.Zermelo.finiteSum,
+checks/Zermelo.lean,Recheck.Zermelo.removeOutsiders,
+checks/Zermelo.lean,Recheck.Zermelo.disjointize,
+checks/Zermelo.lean,Recheck.Zermelo.exclusiveForm,Quot.sound
+checks/Zermelo.lean,Recheck.Zermelo.subrelation,
+checks/Zermelo.lean,Recheck.Zermelo.allOrders,"Quot.sound, propext"
+checks/Zermelo.lean,Recheck.Zermelo.glue,
+checks/Zermelo.lean,Recheck.Zermelo.logicalSum,Quot.sound
+checks/Zermelo.lean,Recheck.Zermelo.twoDistricts,Quot.sound
+checks/Zermelo.lean,Recheck.Zermelo.circuit,
+checks/Zermelo.lean,Recheck.Zermelo.empty,

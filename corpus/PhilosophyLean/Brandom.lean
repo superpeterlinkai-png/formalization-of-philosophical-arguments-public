@@ -56,14 +56,14 @@ def reliable (r : Reporter Stimulus) (red : Stimulus → Prop) :=
 def report (r : Reporter Stimulus) (red : Stimulus → Prop) (x : Stimulus) :=
   reliable r red ∧ r.inReasons ∧ r.soundsRed x ∧ r.endorses x
 
-/-- pp. 97、99–107。从实践角色进入观察报告。若分类肯定某人
-作出了报告，它就同时把此人置于理由关系中。该关系不能从可靠性单独取得。 -/
+/-- 第二章第 99–103 页，参看第 107 页。模型中报告红，刺激就是红，发话者参与理由实践且认可此
+次所说的内容。首项靠对所有刺激都恰好辨准的强定义。书中第 107 页只说一般可靠，现实报告可以失误。 -/
 theorem ascription_requires_reasons (r : Reporter Stimulus) (red : Stimulus → Prop)
     (x : Stimulus) (h : report r red x) : red x ∧ r.inReasons ∧ r.endorses x :=
   ⟨(h.1 x).mp h.2.2.1, h.2.1, h.2.2.2⟩
 
-/-- 让鹦鹉和观察者的声音反应完全相同，给两者不同的推论地位。
-只把声音函数送进任意分类器，无法在这两个对象上同时判对。 -/
+/-- 第二章第 99–103 页，参看第 107 页。在红物前，即使已限于可靠辨别者，也没有只凭逐项声音
+反应就能判准谁作了红色报告的办法。观察者与鹦鹉反应表完全一样，参与理由实践和认可内容两项同时改变。 -/
 theorem no_acoustic_test (red : Stimulus → Prop) (x : Stimulus) (hx : red x) :
     ¬∃ test : (Stimulus → Prop) → Prop,
       ∀ r : Reporter Stimulus, reliable r red → (test r.soundsRed ↔ report r red x) := by
@@ -508,8 +508,8 @@ theorem definedByConduct {D : Type} (record : X → D) (theory : X → Prop) :
     exact ⟨fun d => ∃ x, record x = d ∧ theory x, fun x =>
       ⟨fun t => ⟨x,rfl,t⟩, fun ⟨y,eq,t⟩ => (h _ _ eq).mp t⟩⟩
 
-/-- 多个状态可给同一反应。正向预测覆盖两种结果而且无误，
-仍不足以从这个行为资料反向定义理论状态。 -/
+/-- 导言第 16–17 页。把状态第一位记为行为反应，两种记录都有来源。第二位取真却
+无法仅用记录定义。从状态到记录的映射是预设。例子没有量过某一理论对行为的预测表现。 -/
 theorem predicts_not_defines :
     let recd := fun s : Bool × Bool => s.1
     let latent := fun s : Bool × Bool => s.2 = true

@@ -1,0 +1,408 @@
+import PhilosophyLean.FregeRussellBooks
+
+/- 狄尼 1878 年 §§29–31，《数学原理》卷二 *230–234 与《数学哲学导论》XI。
+   同一符号换了所指的情况分别处理。主要比较全函数、严格全序。 -/
+namespace Recheck.Limits
+open PhilosophyLean.Russell.Book PhilosophyLean.Russell.Book.Oscillation
+open PhilosophyLean.Russell.Book.Kinds PhilosophyLean.Russell.Book.Infinite
+open PhilosophyLean.Russell.Book.Expansion PhilosophyLean.Russell.Book.Likeness
+universe u v w
+variable {A : Type u} {B : Type v} {Q : A → A → Prop} {P : B → B → Prop}
+variable {a : A} {b : B} {f : A → B}
+
+/- 狄尼第 37–38 页。两类邻域可以有不同的索引。
+   取正半径时 N ε a t 就是偏移 t-a 的绝对值严格小于 ε。 -/
+variable {I : Type w} {J : Type} {N : I → A → A → Prop} {M : J → B → B → Prop}
+
+-- @2605 不连续当且仅当有一种输出容差，使每个输入邻域中都能找出一个超出要求的点。|只假定两套邻域各与它那一列的开区间互相细化。否定整个全称，得到一个容差见证。
+theorem failure (i : Basis Q N) (j : Basis P M) :
+    ¬ ContinuousAt Q P f a ↔ ∃ σ, ∀ ε, ∃ t, N ε a t ∧ ¬M σ (f a) (f t) := by
+  rw [prescribedTolerance i j]
+  constructor
+  · intro n
+    apply Classical.byContradiction
+    intro k
+    apply n
+    intro σ
+    apply Classical.byContradiction
+    intro q
+    apply k
+    refine ⟨σ,?_⟩
+    intro ε
+    exact Classical.byContradiction fun z => q ⟨ε,fun t h =>
+      Classical.byContradiction fun r => z ⟨t,h,r⟩⟩
+  · rintro ⟨σ,u⟩ h
+    obtain ⟨ε,c⟩ := h σ
+    obtain ⟨t,d,n⟩ := u ε
+    exact n (c t d)
+
+-- @2605 若有一档宽容差已经覆盖所有值，便不可能每一档容差都失败。|只需存在一个输入邻域。原文的有界函数可选足够大的正容差。
+theorem wide [Nonempty I] (s : J) (h : ∀ t, M s (f a) (f t)) :
+    ¬∀ σ, ∀ ε, ∃ t, N ε a t ∧ ¬M σ (f a) (f t) := by
+  intro k
+  obtain ⟨ε⟩ := ‹Nonempty I›
+  obtain ⟨t,_,n⟩ := k s ε
+  exact n (h t)
+
+/- 开区间对比含端点的输入范围。输出的测试区间始终开。 -/
+def Whole (Q : A → A → Prop) (P : B → B → Prop) (f : A → B) (a : A) :=
+  ∀ l r, Interval P l r (f a) → ∃ u v, Interval Q u v a ∧
+    ∀ t, Weak Q u t → Weak Q t v → Interval P l r (f t)
+
+-- @2622 给定点的左右四项条件，能把输入区间的两端一同包括进来。|两边各有两个起点，分别并到较近的那个起点。比较《数学原理》第 728、741 页。
+theorem closedInput (q : Serial Q) (h : Both Q P f a (f a)) : Whole Q P f a := by
+  intro l r t
+  obtain ⟨u,ua,i⟩ := combine q (h.1.1 l t.1) (h.1.2 r t.2)
+  obtain ⟨v,av,j⟩ := combine (afterReversal q) (h.2.1 l t.1) (h.2.2 r t.2)
+  refine ⟨u,v,⟨ua,av⟩,?_⟩
+  intro x ux xv
+  rcases weakOr q x a with (xa|rfl)|ax
+  · exact i x ⟨ux,xa⟩
+  · exact t
+  · exact j x ⟨xv.imp id Eq.symm,ax⟩
+
+-- @2623 若函数值有前后项，含两端的输入测试推出四项条件。|无需在自变量列中另外找靠近端点的新项。带端点的原区间已经给出半开尾段的起点。
+theorem four (q : Serial Q) (p : Interior P (f a)) (h : Whole Q P f a) :
+    Both Q P f a (f a) := by
+  obtain ⟨⟨l,lb⟩,r,br⟩ := p
+  have k (s t) (sb : P s (f a)) (bt : P (f a) t) :
+      Finally Q a (fun x => Interval P s t (f x)) ∧
+      Finally (rev Q) a (fun x => Interval P s t (f x)) := by
+    obtain ⟨u,v,⟨ua,av⟩,i⟩ := h s t ⟨sb,bt⟩
+    exact ⟨⟨u,ua,fun x hx => i x hx.1 (.inl (q.trans hx.2 av))⟩,
+      ⟨v,av,fun x hx => i x (.inl (q.trans ua hx.2)) (hx.1.imp id Eq.symm)⟩⟩
+  refine ⟨⟨?_,?_⟩,⟨?_,?_⟩⟩
+  · intro s sb
+    obtain ⟨u,ua,i⟩ := (k s r sb br).1
+    exact ⟨u,ua,fun t ht => (i t ht).1⟩
+  · intro t bt
+    obtain ⟨u,ua,i⟩ := (k l t lb bt).1
+    exact ⟨u,ua,fun x hx => (i x hx).2⟩
+  · intro s sb
+    obtain ⟨v,av,i⟩ := (k s r sb br).2
+    exact ⟨v,av,fun t ht => (i t ht).1⟩
+  · intro t bt
+    obtain ⟨v,av,i⟩ := (k l t lb bt).2
+    exact ⟨v,av,fun x hx => (i x hx).2⟩
+
+-- @2623 当两侧都可继续向 a 插点且输出为内点，两种输入范围可以互换。|输入开区间按《导论》第 115 页，输入闭区间按卷二第 728 页。仍假定自变量排成严格全序。
+theorem choices (q : Serial Q) (d : Approached Q a) (e : Approached (rev Q) a)
+    (i : Interior P (f a)) : ContinuousAt Q P f a ↔ Whole Q P f a :=
+  ⟨fun h => closedInput q (fourFromInterval q d e i h),
+   fun h => intervalFromFour q (four q i h)⟩
+
+-- @2632 自然数上的恒等函数在一处通过开输入测试，却未通过含端点的输入测试。|开区间可以只剩一，含端点还得看零。一作自变量时有紧邻项，作函数值时也有。
+theorem closedFails : ContinuousAt usual usual id 1 ∧ ¬Whole usual usual id 1 :=
+  ⟨isolatedArgument.1,fun h => isolatedArgument.2
+    (four natWell.1 ⟨⟨0,Nat.lt_succ_self _⟩,⟨2,Nat.lt_succ_self _⟩⟩ h)⟩
+
+/- *234. 把输出阈值的非严格版本与严格版本分开。 -/
+def Loose (Q : A → A → Prop) (P : B → B → Prop) (f : A → B) (a : A) (b : B) :=
+  (∀ l, P l b → Finally Q a (fun x => Weak P l (f x))) ∧
+  (∀ r, P b r → Finally Q a (fun x => Weak P (f x) r))
+
+def Free (P : B → B → Prop) (b : B) := Approached P b ∧ Approached (rev P) b
+
+-- @2636 若界点两边都没有紧邻项，输出侧的阈值从严或留等号等效。|从卷二第 725 页式 C 的带等号条件走到其下一行。须越过的界点给定后，另选一个更近的。
+theorem tighten (p : Serial P) (i : Free P b) :
+    Loose Q P f a b ↔ Side Q P f a b := by
+  constructor
+  · intro t
+    constructor
+    · intro z zb
+      obtain ⟨c,zc,cb⟩ := i.1 z zb
+      obtain ⟨y,ya,h⟩ := t.1 c cb
+      exact ⟨y,ya,fun x e => beforeWeak p zc (h x e)⟩
+    · intro z bz
+      obtain ⟨c,cz,bc⟩ := i.2 z bz
+      obtain ⟨y,ya,h⟩ := t.2 c bc
+      exact ⟨y,ya,fun x e => weakBefore p (h x e) cz⟩
+  · intro t
+    constructor
+    · intro z zb
+      obtain ⟨y,ya,h⟩ := t.1 z zb
+      exact ⟨y,ya,fun x e => Or.inl (h x e)⟩
+    · intro z bz
+      obtain ⟨y,ya,h⟩ := t.2 z bz
+      exact ⟨y,ya,fun x e => Or.inl (h x e)⟩
+
+-- @2636 若值列有紧邻项，则即使恒取零也可通过对一的非严格单侧检验，却通不过严格检验。|当给定阈值恰为零，恒达到和终于严格超过有区别。这里输入和输出都取自然数。
+theorem looseOnly :
+    Loose usual usual (fun _ => 0) 1 1 ∧ ¬Side usual usual (fun _ => 0) 1 1 := by
+  refine ⟨⟨?_,?_⟩,?_⟩
+  · intro k h
+    change k < 1 at h
+    exact ⟨0,Nat.lt_succ_self _,fun _ _ => Or.inr (show k=0 by omega)⟩
+  · intro k h
+    change 1 < k at h
+    exact ⟨0,Nat.lt_succ_self _,fun _ _ => Or.inl (show 0<k by omega)⟩
+  · intro t
+    obtain ⟨y,p,k⟩ := t.1 0 (Nat.lt_succ_self _)
+    exact Nat.lt_irrefl _ (k y (tailStart p))
+
+-- @2617 一旦使用严格的单侧条件，极限就是最终下截段的上边界，无须在整条值列假定稠密。|若 b 已在该段中，就用 b 作证。否则一段内值都严格低于 b，再从同一段找高于指定值的项。
+theorem localEdge (q : Serial Q) (p : Serial P) (t : Side Q P f a b) :
+    Boundary P (Ultimate Q P f a) b := by
+  intro z
+  constructor
+  · intro zb
+    by_cases h : Ultimate Q P f a b
+    · exact ⟨b,h,zb⟩
+    obtain ⟨y,k,j⟩ := combine q (t.1 z zb) ((outsideSection p).mp h)
+    obtain ⟨u,v⟩ := j y (tailStart k)
+    exact ⟨f y,(sectionCovers q p f a (f y)).resolve_right
+      ((outsideSection (afterReversal p)).mpr (t.1 (f y) v)),u⟩
+  · rintro ⟨c,k,zc⟩
+    rcases weakOr p c b with cb|bc
+    · exact beforeWeak p zc cb
+    · exact False.elim (((outsideSection p).mpr (t.2 c bc)) k)
+
+-- @2617 在两列都是严格全序时，严格的单侧条件恰好给出两条最终截段的同一边界。|补强正文 sameEdges。这里既没有假定所有极限都存在，也没有删掉卷二对连续点另列的限制。
+theorem edges (q : Serial Q) (p : Serial P) :
+    Side Q P f a b ↔ TwoEdges Q P f a b :=
+  ⟨fun t => ⟨localEdge q p t,localEdge q (afterReversal p) ⟨t.2,t.1⟩⟩,
+   fun t => ⟨fun _ e => beyondBoundary (afterReversal p) t.2 e,
+     fun _ e => beyondBoundary p t.1 e⟩⟩
+
+-- @2636 输入含端点时，只要值为内点，两条严格全序就够比较四个界与该点的值。|用闭输入区间和严格的输出阈值。此处专门把两种端点条件分离，未把值无紧邻项写入定义。
+theorem fourAt (q : Serial Q) (p : Serial P) (i : Interior P (f a)) :
+    Whole Q P f a ↔ TwoEdges Q P f a (f a) ∧ TwoEdges (rev Q) P f a (f a) := by
+  rw [← edges q p,← edges (afterReversal q) p]
+  exact ⟨four q i,closedInput q⟩
+
+-- @2636 对于开输入区间，还原四个界时可去掉值列稠密，只要求自变量两边能逼近，值为内点。|这是补强正文 fourEdges 的结果。不能从这里删去自变量的条件，见 closedFails。
+theorem openFour (q : Serial Q) (p : Serial P) (d : Approached Q a)
+    (e : Approached (rev Q) a) (i : Interior P (f a)) :
+    ContinuousAt Q P f a ↔ TwoEdges Q P f a (f a) ∧ TwoEdges (rev Q) P f a (f a) :=
+  (choices q d e i).trans (fourAt q p i)
+
+/- 卷二第 699 页先取一切终于落入的类，再对它们所定的截段求交。
+   这里把变元限在 a 以前，用来和第 110–111 页直接比较。 -/
+def ThroughClasses (Q : A → A → Prop) (P : B → B → Prop) (f : A → B) (a : A) (z : B) :=
+  ∀ U : B → Prop, Finally Q a (fun t => U (f t)) → ∃ v, U v ∧ Weak P z v
+
+-- @2606 取所有从某处起容纳全部值的类，对相应下截段求交，恰好得到逐个尾段求出的最终下截段。|反向直接用一个尾段的值域作容纳类，不要求知道什么叫极限或有任何界。
+theorem common (z : B) : ThroughClasses Q P f a z ↔ Ultimate Q P f a z := by
+  constructor
+  · intro h y ya
+    obtain ⟨_,⟨t,k,rfl⟩,v⟩ := h (fun z => ∃ x, Tail Q a y x ∧ f x=z)
+      ⟨y,ya,fun x e => ⟨x,e,rfl⟩⟩
+    exact ⟨t,k,v⟩
+  · rintro u _ ⟨y,ya,c⟩
+    obtain ⟨x,k,v⟩ := u y ya
+    exact ⟨_,c x k,v⟩
+
+-- @2614 若像第十章一样让值列的每一子类都可取界，则最终振荡至多一项已足够且必要。|从全称取界直接取得最终下截段的界，空和全的情形也算。与对有界非空子类才要求完备的 swingTest 分开。
+theorem allClasses (p : Serial P) (c : Complete P) :
+    (∃ b, Side Q P f a b) ↔ AtMostOne (Swing Q P f a) := by
+  constructor
+  · exact fun ⟨_,h⟩ => twoValuesPrevent p h
+  · intro t
+    obtain ⟨b,h⟩ := c (Ultimate Q P f a)
+    exact ⟨b,sideFromEdge p t h⟩
+
+-- @2614 狄尼给定整段值的上下界，在有界完备的值列中，最终振荡至多含一项也恰好等于有单侧极限。|取 a 以前任一项作起点即可得到所需局部有界性。这里还用到 a 确有前项。
+theorem limited (q : Serial Q) (p : Serial P) (c : BoundedComplete P) (u : ∃ y, Q y a)
+    (bound : ∃ l r, ∀ t, Weak P l (f t) ∧ Weak P (f t) r) :
+    (∃ b, Side Q P f a b) ↔ AtMostOne (Swing Q P f a) := by
+  obtain ⟨l,r,g⟩ := bound
+  obtain ⟨y,k⟩ := u
+  have t : BoundedHere Q P f a := ⟨l,r,y,k,fun x _ => g x⟩
+  obtain ⟨b,h⟩ := edgeExists q p c t
+  exact ⟨fun ⟨_,s⟩ => twoValuesPrevent p s,fun o => ⟨b,sideFromEdge p o h⟩⟩
+
+-- @2620 严格阈值读法下单侧极限若有就唯一。|两列是严格全序即可。本条另由最终下截段的边界唯一性给出，去掉原证明的全局稠密条件。
+theorem only (q : Serial Q) (p : Serial P) {c : B}
+    (h : Side Q P f a b) (k : Side Q P f a c) : b=c :=
+  boundaryUnique p (localEdge q p h) (localEdge q p k)
+
+noncomputable def setAt (f : A → B) (a : A) (b : B) (t : A) :=
+  @ite B (t=a) (Classical.propDecidable _) b (f t)
+
+-- @2620 狄尼第 38 页提出的单点修补，对值列的内点 b 成功当且仅当原来两侧都趋于 b。|两侧须能向 a 逼近。左右极限都不用 a 处的值，区间连续要用该值。
+theorem repair (q : Serial Q) (l : Approached Q a) (r : Approached (rev Q) a)
+    (i : Interior P b) :
+    ContinuousAt Q P (setAt f a b) a ↔ Both Q P f a b := by
+  have eq : setAt f a b a=b := if_pos rfl
+  rw [intervalTest q l r (eq.symm ▸ i),eq]
+  have u (x) (h : Q x a) : setAt f a b x=f x := if_neg
+    (fun e : x=a => q.diverse a (e ▸ h))
+  have v (x) (h : rev Q x a) : setAt f a b x=f x := if_neg
+    (fun e : x=a => q.diverse a (e ▸ h))
+  exact ⟨fun t => ⟨sameOnSide u t.1,sameOnSide v t.2⟩,
+    fun t => ⟨sameOnSide (fun x h => (u x h).symm) t.1,
+      sameOnSide (fun x h => (v x h).symm) t.2⟩⟩
+
+-- @2620 若只改 a 一处就能恢复连续，并且候选值为内点，则改法唯一。|左侧极限唯一已够。若两侧所给的答案不同，前条连一次修补都不允许。
+theorem onlyRepair (q : Serial Q) (p : Serial P) (l : Approached Q a) (r : Approached (rev Q) a)
+    {c : B} (i : Interior P b) (j : Interior P c)
+    (h : ContinuousAt Q P (setAt f a b) a) (t : ContinuousAt Q P (setAt f a c) a) : b=c :=
+  only q p ((repair q l r i).mp h).1 ((repair q l r j).mp t).1
+
+/- 《导论》111 页从负侧看 sin(1/t)。用 u=−πt/2 给 t≤0 编址。
+   u 是正比下段，去掉无穷大的全段，空段表示 0。-/
+abbrev Half := {X : Reals // ∃ p, ¬X.val p}
+def earlier (x y : Half) := before y.val x.val
+def zero : Half := ⟨emptyCut,unity,fun h => h⟩
+def step (n : Nat) : Point := atRatio ⟨1,2*n+1,by decide,Nat.succ_pos _⟩
+def peak (n : Nat) : Half := ⟨rationalCut (step n),step n,pointSerial.diverse _⟩
+
+-- @2602 所取半直线由负侧到零成严格全序。|以正比初段的真包含倒转次序。二分之 π 的缩放只用于给坐标作解释。
+theorem scale : Serial earlier :=
+  ⟨fun _ => realSerial.diverse _,fun h k => realSerial.trans k h,
+    fun _ _ n => realSerial.connected _ _ (fun h => n (Subtype.eq h.symm))⟩
+
+-- @2602 正奇数的倒数给出零以前的一条严格上升点列。|原来坐标是负的二除以奇数与 π 的乘积，随号增加向右走。
+theorem up : Ascends earlier peak ∧ ∀ n, earlier (peak n) zero := by
+  constructor
+  · intro n
+    apply (preservesOrder _ _).mpr
+    apply pointLt.mpr
+    simp [step]
+    omega
+  · intro n
+    obtain ⟨p,h⟩ := (pointOpen (step n)).1
+    exact ⟨fun _ v => False.elim v,fun k => k p h⟩
+
+-- @2602 每个从负侧通向零的尾段最终会包含上述列的所有余项。|选一个落在给定正下段里的比，用其分母作起始号码。任意实数下段均可如此，未把邻域只限于有理点。
+theorem arrive : ∀ y, earlier y zero → ∃ n, ∀ m, n≤m → Tail earlier zero y (peak m) := by
+  intro y h
+  obtain ⟨t,v⟩ : ∃ t, y.val.val t := Classical.byContradiction fun k =>
+    h.2 (fun x u => k ⟨x,u⟩)
+  obtain ⟨p,rfl⟩ := writePoint t
+  refine ⟨p.n,?_⟩
+  intro m j
+  have k : lt (step m) (atRatio p) := by
+    apply pointLt.mpr
+    have z := Nat.mul_le_mul_right (2*m+1) p.pm
+    simp at z ⊢
+    omega
+  refine ⟨Or.inl ⟨?_,fun u => pointSerial.asymmetric _ _ k (u _ v)⟩,up.2 m⟩
+  intro x e
+  exact y.val.property.1 _ _ (pointSerial.trans e k) v
+
+-- @2602 若首个负侧峰点取下端值，每过一个半周期交换两端，且负侧值有此上下界，最终振荡就是闭区间而没有左极限。|此处将正弦的值界、初相与半周期反号明列为外部条件。趋近和交替步骤已证明，未在库内定义三角函数。
+theorem phases {g : Half → B} {c : B} (p : Serial P) (bc : P b c)
+    (bound : ∀ t, earlier t zero → Weak P b (g t) ∧ Weak P (g t) c)
+    (first : g (peak 0)=b) (swap : B → B)
+    (one : swap b=c) (two : swap c=b)
+    (turn : ∀ n, g (peak (n+1))=swap (g (peak n))) :
+    (∀ z, Swing earlier P g zero z ↔ Weak P b z ∧ Weak P z c) ∧
+      ¬∃ z, Side earlier P g zero z := by
+  apply alternatingPeaks p ⟨_,up.2 0⟩ bc bound peak arrive
+  intro n
+  have e : g (peak (2*n))=b := by
+    induction n with
+    | zero => exact first
+    | succ n h => rw [Nat.mul_succ,turn,turn,h,one,two]
+  exact ⟨e,by rw [turn,e,one]⟩
+
+-- @2608 在同一半直线上只跳两个值，也可有整段最终振荡。|第三个阈值若在两者之间，虽也在最终振荡中，却根本不是函数值。第 111 页的定义不要求取遍区间。
+theorem twoOnly {c : B} (p : Serial P) (bc : P b c) :
+    ∃ g : Half → B, (∀ x, g x=b ∨ g x=c) ∧
+      (∀ z, Swing earlier P g zero z ↔ Weak P b z ∧ Weak P z c) ∧
+      ¬∃ z, Side earlier P g zero z := by
+  let F := fun t => ∃ n, t = peak (2*n)
+  let g := fun t => @ite B (F t) (Classical.propDecidable _) b c
+  have vals (x) : g x=b ∨ g x=c := by
+    by_cases t : F x
+    · exact .inl (if_pos t)
+    exact .inr (if_neg t)
+  refine ⟨g,vals,alternatingPeaks p ⟨_,up.2 0⟩ bc ?_ peak arrive ?_⟩
+  · intro x _
+    rcases vals x with h|h <;> rw [h]
+    · exact ⟨Or.inr rfl,Or.inl bc⟩
+    · exact ⟨Or.inl bc,Or.inr rfl⟩
+  · intro n
+    refine ⟨if_pos (show F _ from ⟨n,rfl⟩),if_neg ?_⟩
+    rintro ⟨m,e⟩
+    rcases Nat.lt_trichotomy (2*n+1) (2*m) with h|h|h
+    · have k := ascendsAll scale up.1 h
+      rw [e] at k
+      exact scale.diverse _ k
+    · omega
+    · have k := ascendsAll scale up.1 h
+      rw [e] at k
+      exact scale.diverse _ k
+
+/- 卷二 *234·64 右端的像类包含式，在严格全序和有唯一值的地方展开。
+   y、y′ 要有值。R 的像只收确实由 R 给出的值。 -/
+def ImageAt (Q : A → A → Prop) (P : B → B → Prop) (R : B → A → Prop) (a : A) (b : B) :=
+  R b a ∧ ∀ l r, Interval P l r b → ∃ u v, Interval Q u v a ∧ (∃ s, R s u) ∧
+    (∃ s, R s v) ∧ ∀ t z, Weak Q u t → Weak Q t v → R z t → Interval P l r z
+
+-- @2625 对每项都有值且单值的图，闭输入区间上的像包含，等价于逐项控制同一区间的函数值。|R 的值写在左边，变元写在右边。这里还没有加上卷二对连续点所要求的值无紧邻项。
+theorem imageTest {R : B → A → Prop} (s : OneMany R) (t : ∀ x, R (f x) x) :
+    ImageAt Q P R a (f a) ↔ Whole Q P f a := by
+  constructor
+  · intro h l r e
+    obtain ⟨u,v,k,_,_,p⟩ := h.2 l r e
+    exact ⟨u,v,k,fun x d i => p x (f x) d i (t x)⟩
+  · intro h
+    refine ⟨t a,?_⟩
+    intro l r e
+    obtain ⟨u,v,k,p⟩ := h l r e
+    exact ⟨u,v,k,⟨_,t u⟩,⟨_,t v⟩,fun x _ d i z => (s (t x) z) ▸ p x d i⟩
+
+-- @2625 在没有空缺的全函数上，若输入两边均可逼近、输出为内点，闭输入像包含与开区间逐点有值相合。|卷二与第 115 页的两种写法。若要加上值无紧邻项，两边都须加。
+theorem compareGraphs {R : B → A → Prop} (q : Serial Q) (s : OneMany R)
+    (t : ∀ x, R (f x) x) (d : Approached Q a) (e : Approached (rev Q) a)
+    (i : Interior P (f a)) : GraphAt Q P R a (f a) ↔ ImageAt Q P R a (f a) :=
+  (graphTest s t).trans ((choices q d e i).trans (imageTest s t).symm)
+
+-- @2625 若只在三处有定义且值相同，两个端点间的像包含可以成立，却不能在一个开区间中处处给出值。|自变量取稠密列，中间那一项就是考察处。差异只来自有无定义的量词，输出值也可取稠密列内点。
+theorem partialMap (q : Serial Q) (d : Dense Q) (i : Interior Q a)
+    (j : Interior P b) :
+    ∃ R : B → A → Prop, OneMany R ∧ ImageAt Q P R a b ∧ ¬GraphAt Q P R a b := by
+  obtain ⟨⟨l,la⟩,r,ar⟩ := i
+  let R := fun z t => (t=l ∨ t=a ∨ t=r) ∧ z=b
+  refine ⟨R,fun _ _ _ h k => h.2.trans k.2.symm,
+    ⟨⟨.inr (.inl rfl),rfl⟩,?_⟩,?_⟩
+  · intro x y e
+    exact ⟨l,r,⟨la,ar⟩,⟨b,.inl rfl,rfl⟩,⟨b,.inr (.inr rfl),rfl⟩,
+      fun _ _ _ _ h => h.2.symm ▸ e⟩
+  · obtain ⟨⟨x,xb⟩,y,by'⟩ := j
+    intro g
+    obtain ⟨u,v,⟨ua,av⟩,k⟩ := g.2 x y ⟨xb,by'⟩
+    obtain ⟨t,ut,lt',ta⟩ : ∃ t, Q u t ∧ Q l t ∧ Q t a := by
+      rcases weakOr q u l with ul|lu
+      · obtain ⟨t,m,n⟩ := d la
+        exact ⟨t,weakBefore q ul m,m,n⟩
+      · obtain ⟨t,m,n⟩ := d ua
+        exact ⟨t,m,q.trans lu m,n⟩
+    obtain ⟨_,⟨h,_⟩,_⟩ := k t ⟨ut,q.trans ta av⟩
+    rcases h with h|h|h
+    · exact q.diverse l (h ▸ lt')
+    · exact q.diverse a (h ▸ ta)
+    · exact q.asymmetric a r ar (h ▸ ta)
+
+-- @2605 只把常值函数在一点改成较大值，会有一档容差使所有输入邻域都不合格，但另有一档容差处处合格。|把德译本第 51 页的否定范围拆开。额外要求邻域系有一档能同时容下两个值，如通常正半径。
+theorem oneBad {c : B} (q : Serial Q) (p : Serial P) (d : Approached Q a)
+    (e : Approached (rev Q) a) (i : Interior Q a) (j : Interior P c) (t : P b c)
+    (m : Basis Q N) (n : Basis P M) (s : J) (w : M s c b) (v : M s c c) :
+    let g := setAt (fun _ => b) a c
+    (∃ σ, ∀ ε, ∃ x, N ε a x ∧ ¬M σ (g a) (g x)) ∧
+    (∃ ε, ∀ x, N ε a x → M s (g a) (g x)) := by
+  let g := setAt (fun _ : A => b) a c
+  have ga : g a=c := if_pos rfl
+  constructor
+  · apply (failure (a:=a) (f:=g) m n).mp
+    intro h
+    have k : Both Q P g a c := ga ▸ fourFromInterval q d e (ga.symm ▸ j) h
+    have lift : Side Q P g a b := sameOnSide
+      (fun x h => (show g x=b from if_neg (fun eq : x=a => q.diverse a (eq ▸ h))).symm)
+      (fixedValue i.1 b)
+    exact p.diverse c ((only q p lift k.1) ▸ t)
+  · obtain ⟨⟨l,h⟩,r,k⟩ := i
+    obtain ⟨ε,_⟩ := m.fits l r a ⟨h,k⟩
+    refine ⟨ε,?_⟩
+    intro x _
+    change M s (g a) (g x)
+    rw [ga]
+    by_cases eq : x=a
+    · simpa only [eq,ga] using v
+    · have z : g x=b := if_neg eq
+      rw [z]
+      exact w
+
+end Recheck.Limits

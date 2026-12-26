@@ -1,0 +1,183 @@
+# 黑格尔的论证怎样跨页、跨版和转引
+
+先按作品、段号和印本页码找文字，再核对一句话前面有什么动词、谁在发言、后面保留什么条件。以下 GW 指《黑格尔全集》卷次和书页，影印链接的数字另指 PDF 中的影像序号。检读 GW 用 [Giuliano Infantino, Digitale Hegel-Edition, hegel.idealismedition.com](https://hegel.idealismedition.com/)，据 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 标明数据库来源。该电子版说明其正文为机器采集、编码，不含 GW 的校勘资料。这里按页检出公版原文，合并断行、摘录少量标识词，并逐处另写中文和符号重构。要追究电子文本的缺行从何而来，仍须回到相应版次的纸本或影印。
+
+## 有转入无，在什么时候
+
+翻到 [1812 年本第 25 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=67)「C. Werden」。在说纯有与纯无相同之后，黑格尔立即收回一句容易误解的话中的动词时态。读「nicht übergeht, – sondern übergegangen ist」时，要把两个方向都带入这个完成式。他接着还说，两者绝对有别，每一个都立即在其对方中消逝。[GW 11，44 页](https://hegel.idealismedition.com/text?work=gw-11#page-58)和[第二版 GW 21，69 页](https://hegel.idealismedition.com/text?work=gw-21#page-77)都能核到这一处。不能据这处相同，把早本往下的段落号和例证全套移到后本。
+
+[noCriterion](../PhilosophyLean/HegelLogicSystem.lean#L115)只比较两处的内容。为使问题具体，假定每处恰有一个去向且全部所列规定都保留，[twoCompletions](checks/WdL.lean#L31)仍给出两种图，一种两处互换，一种各留原处。若把只能有两个位置、一定有去处、不能留原处都写入条件，[twoPositions](../RevisitHegel.lean#L159)连内容也不用就给出两向。[survives](checks/WdL.lean#L54)又核对了忘掉方向还能说什么。这几步把由图自身设定的结果标出，原句中的自行消逝仍须在文本中追问。
+
+## 七分之二到哪里才相等
+
+[1812 年本第 215 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=255)将 2/7、0.285714… 和几何级数写在一起。检读时，先把每一个有限写到的值同全部位数的共同条件分开。
+
+第 n 次截断乘回 7，还需要补上余数除以 10ⁿ。[余数计算](../PhilosophyLean/HegelLogicSystem.lean#L4157)和[最小正周期](checks/WdL.lean#L161)给出六步复原，每次有限截断仍有正的短缺。若把每一段前缀解作一个左闭右开的区间，一项非负有理数同时符合全部区间，[allDigits](../PhilosophyLean/HegelLogicSystem.lean#L4213)证明它恰为 2/7。说一项一项总有欠缺，与说整串数字未能确定一个值，用的是两种命题。黑格尔还在问，把关系写作不断接续的数目，哪一种规定失去了直接表达。
+
+## 两个不同心圆从哪来
+
+[GW 11，162 页](https://hegel.idealismedition.com/text?work=gw-11#page-176)和[GW 21，247 页](https://hegel.idealismedition.com/text?work=gw-21#page-255)都有黑格尔关于斯宾诺莎把这幅图当作《伦理学》题辞的说法。想查图的位置，可在同一册 1677 年《遗著》里连续核两处。
+
+一处是[《伦理学》第一部第一页](https://spinozaweb.org/uploads/op.pdf#page=50)，书名下接论神和定义，前面是空白页和肖像。另一处是[致迈耶书信的开头，书页 465](https://spinozaweb.org/uploads/op.pdf#page=514)，编作 XXIX，今通行第 12 信。[书页 469](https://spinozaweb.org/uploads/op.pdf#page=518)才有两个圆，文中明列最大 AB、最小 CD，还强调即使取很小一部分，其中的不等仍超过任何给定的数。至少就这一印本，图的直接出处可以确定。黑格尔那句关于题辞的话不能代替版本说明。这个差别也不直接裁决他后来关于否定与无限的论证。
+
+![不同心两圆的最大、最小间距与一条斜射线](circles.svg)
+
+图重新选了朝向和尺寸。外圆心 O = (4, 0)，半径 4。内圆心 I = (6, 0)，半径 1。取由 I 发出的射线，依次在 Q、P 遇见内、外圆。沿它量得的宽度是 IP 减一。这是对「不等」选定的一种读法。原信还提到在其间运动的物质所受的各种变化，图解没有用这一个长度替代那些变化。
+
+1. 先定界。外圆上的点写成 (x/d, y/d)，d 为正。圆方程等价于 x² + y² = 8xd。由此 0 ≤ x ≤ 8d，IP² 在 4 和 36 之间，两端由 (8,0) 和 (0,0) 取到。[widthBounds](checks/WdL.lean#L202)检查去分母后的不等式，还单独检查自然数减法没有截断。对非负距离开方，沿射线扣去内圆半径，所得区间是 1 至 5。
+2. 再取点。第 n 个点令 d = n² + 1，x = 8n²，y = 8n。[outerFamily](checks/WdL.lean#L225)验证它在外圆上，IP² = 4 + 32/d。第零个点是 A。图中 n = 2 时，IP² = 52/5。
+3. 比较两次。若 m < n，试取有理数 1 + 8/(m² + 3)。[separateWidths](checks/WdL.lean#L253)证明第 m 次宽度严格超过它，第 n 次不超过它。[widthTest](checks/WdL.lean#L283)把这道检验接回圆上距离平方的比较，避免取近似根号。
+4. 把范围缩小。[endDistance](checks/WdL.lean#L308)给出 P 到 D 的距离平方 64/(n² + 1)。[nearNarrowEnd](checks/WdL.lean#L293)表明对每个正整数 k，从第 64k 项往后，距离平方都小于 1/k，逐对区别的证明也仍适用。
+
+这给出了任意靠近 D 的小段内仍有无穷多种宽度的证据。没有主张列尽整段所有宽度，也没有用一个点列决定连续体的大小。旧例 [boundedVariation](../systems/arguments/Spinoza.lean#L118) 只用严格递增的分数，[twoCircles](../PhilosophyLean/HegelLogicSystem.lean#L4294)取的是内圆点到外圆心的距离平方，三处量法可以直接比较。
+
+## 一道等式前面的否定在上一页
+
+[1812 年本第 237 页末](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=277)单留下「Aber es ist unrichtig, daß」，[第 238 页首](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=278)才排出等式。对应 [GW 11，172 页](https://hegel.idealismedition.com/text?work=gw-11#page-186)、[173 页](https://hegel.idealismedition.com/text?work=gw-11#page-187)。[后出的 GW 21，261 页](https://hegel.idealismedition.com/text?work=gw-21#page-269)在否定以前又添了关于牛顿声名的说法。谁的声名都不在以下等式的理由之内。
+
+核对[牛顿 1687 年本第二卷引理二，251 页](https://www.gutenberg.org/cache/epub/28233/pg28233-images.html#page251)及[1726 年本 243–244 页](https://newtonproject.ox.ac.uk/view/texts/normalized/NATP00088#hd13)。两版都在例子以前提醒别把矩理解为有限小块，所看的是初生时的比。后一版说「Particulæ finitæ non sunt momenta」。[例一](https://newtonproject.ox.ac.uk/view/texts/normalized/NATP00088#par50)取长方形两边 A、B，各减半个增量，再各加半个增量，作两个乘积的差。黑格尔用 x、y 写出这一操作，又提出一个同它比较的向前差。以下用 a、b 代 dx、dy。
+
+| 所取的两对端点 | 乘积之差 |
+| --- | --- |
+| (x−a/2, y−b/2) 到 (x+a/2, y+b/2) | ya + xb |
+| (x, y) 到 (x+a, y+b) | ya + xb + ab |
+| 仍从 (x, y) 到 (x+a, y+b)，改以 (x+a/2, y+b/2) 为中点 | (y+b/2)a + (x+a/2)b = ya + xb + ab |
+
+若把它们都当普通有限差，头两行拿同一组字母在一处指中点，在另一处指起点。[centeredProduct](../PhilosophyLean/HegelLogicSystem.lean#L4568)说明两值相同恰要求 a 或 b 为零。[sameEndpoints](checks/WdL.lean#L183)再把中点调到第三行，端点相同，两式便相等。两个证明都在整数上同乘四，避开整除的误差。
+
+还要问一阶项。令两个增量同时带上参数 h。向前差成为 h(ya+xb) + h²ab。[sameLinearPart](../PhilosophyLean/HegelLogicSystem.lean#L4582)说明在这个自然数多项式模型中，两者的一阶系数相同。黑格尔质疑的有限差等式不能当作牛顿原文又写出的一道等式。有限差不同，也没有推翻微分的乘积法则。若要解释矩、初生、消逝，这两次验算仍留下原著的概念问题。
+
+## 「反比」的两种算式
+
+1812 年本[第 253 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=293)说一方增加多少，另一方减少多少。下读至[第 256 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=296)，可以直接读到「Summe der beyden Seiten」。核对 [GW 11，182 页](https://hegel.idealismedition.com/text?work=gw-11#page-196)和[184 页](https://hegel.idealismedition.com/text?work=gw-11#page-198)。称这里的共同规定为 q，两边为 x、y，在非负数上可写 x + y = q。若保持 q，增加的一边就从另一边取得同样多。若 y 须为正，x 达不到 q。若允许 y 等于零，x 可以取 q。[conservedSum](../PhilosophyLean/HegelLogicSystem.lean#L4785)和[wholeAndApproach](../PhilosophyLean/HegelLogicSystem.lean#L4813)分别追究等量转移和趋近的条件。
+
+第二版 [GW 21，313 页](https://hegel.idealismedition.com/text?work=gw-21#page-321)改称两项的积。[315 页](https://hegel.idealismedition.com/text?work=gw-21#page-323)用「um so vielmal kleiner」，多了说倍数的 mal。此处也说每一项以这个共同规定为其最大限度。[316 页](https://hegel.idealismedition.com/text?work=gw-21#page-324)接着说另一量成为零，这一量自身也消逝，又说只能无限靠近。可对照友人版 1833 年重印的[第 386 页](https://hegel.net/hegelwerke/Hegel_Werke_Bd03_WdL_Bd1_Seyn_1aufl_1833.pdf#page=391)和[第 387 页](https://hegel.net/hegelwerke/Hegel_Werke_Bd03_WdL_Bd1_Seyn_1aufl_1833.pdf#page=392)。
+
+用正有理数读 xy = q，先观察 q = 6 时的三对数。
+
+| x | 保持和为六时的 y | 保持积为六时的 y |
+| --- | --- | --- |
+| 3 | 3 | 2 |
+| 4 | 2 | 3/2 |
+| 6 | 0 | 1 |
+
+若 x 还要增加，后一列可取 x = 12、y = 1/2。[noProductCeiling](checks/WdL.lean#L340)给出突破任何自然数上界的构造。若希望两边都小于 q，须逐一说明允许什么因数。[productBoundary](checks/WdL.lean#L320)用交叉相乘给出 x < q 恰在 y > 1 时，x = q 恰在 y = 1 时。把二者都限制为大于一，可以解释严格上界。此时须有 q > 1，若更只取自然数，能取的因数又只剩有限多个。
+
+还有一个能直接比较的检验。令第一项为 q(n+1)/(n+2)，逐次接近 q。为保持和，要给它配 q/(n+2)。为保持积，要配 (n+2)/(n+1)，比 1 多出 1/(n+1)。[differentRemainders](checks/WdL.lean#L348)对正整数 q 检查每步以及后一差最终小于任一正分数。落到数字，消去的是超过一的部分。原文在说 Null 之后随即解释，为何第一项本身也消逝。它只有作为关系的环节才是所说的那一项。若据此把消逝解释为失去作为环节的规定，就需要说明「零」在这里如何使用。单从积算不出另一因数的数值是零。
+
+## 从有分离的情形到整列的比例
+
+[1812 年本第 303 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=353)及 [GW 11，213 页](https://hegel.idealismedition.com/text?work=gw-11#page-227)有一句「und dadurch eine Scheidung entsteht」。条件是两种中性溶液混合，并由此发生分离。黑格尔先转述产物也中性，随后说，由此可以推得，对同一种酸，饱和它所需的两种碱有一定的用量比，换一种酸还保持这个比。这里得把比的两项指清。设 tᵢⱼ 为中和一份碱 j 所需酸 i 的量。于是对每一份酸，所需两种碱 j 和 l 的用量之比为 tᵢₗ 比 tᵢⱼ。换用另一行，所取的倒数次序也要一起换。
+
+### 按黑格尔给出的书页追查费舍尔的理由
+
+这段正文下方列出两个出处。第一处是[1802 年柏林 Nauck 本](https://digisam.ub.uni-giessen.de/ubg-ihd-thaer/content/titleinfo/4723507)，书名页列贝托莱为原作者，恩斯特·戈特弗里德·费舍尔为德译者及评注者。第二处是[贝托莱 1803 年《化学静力学试论》第一部](https://doi.org/10.3931/e-rara-20614)收的费舍尔注二。两处互有详略。不能当成两次独立的测量。
+
+* [德本第 229 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=245)转引里希特时说「fast ohne Ausnahme」，[法本第 134 页](https://www.e-rara.ch/download/pdf/6473012.pdf#page=147)也作「presque sans exception」，几乎无例外。两本随后都谈到金属盐和「中性」一词的适用范围，再就酸与碱性基质的范围提出较强的说法。黑格尔的句子开头已经限定酸与碱，不能单因少了「几乎」就说他取消了一切范围。
+* [德本第 230 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=246)先谈沉淀或结晶，继而明确取实际交换的两份。设 Aa 与 Bb 中的 a、b 换了位置，成为 Ab 与 Ba。[法本第 135 页](https://www.e-rara.ch/download/pdf/6473012.pdf#page=148)写「ils changent complètement de base」。只看分离一词，不能看出全数换位的假定。
+* [德本第 231 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=247)正好讨论 Aa、Bb 不交换时怎么办。费舍尔说可以反过来取 Ab、Ba，断言这时必换。于是已知四个比例中的三个便可计算第四个。这里有两个不同的问题。[reversedPair](checks/WdL.lean#L462)证实在同一张正数表里反向配平与原交叉等价。[fourthEntry](checks/WdL.lean#L486)给出从 a、b、c 求 d 的算式 d = bc/a，若限整数还需整除。两道计算都推不出反过来必发生交换。
+* [德本第 232 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=248)才是黑格尔点名的表。到[第 233 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=249)，费舍尔又说用这些数解释和计算亲和现象还有不足。关于把各数排进等差、等比数列便自以为找到了规律的困难，见[德本第 234–235 页](https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=250)及[法本第 138 页](https://www.e-rara.ch/download/pdf/6473012.pdf#page=151)。排列本身要同数字所代表的事物分开考察。
+
+### 比例相同，格值却可以不同
+
+把德本第 232 页同法本第 136 页的[苏黎世本](https://www.e-rara.ch/download/pdf/6473012.pdf#page=149)、[另一影印本](https://archive.org/download/essaidestatiquec01bert/essaidestatiquec01bert.pdf#page=148)逐数相对。依两列各自的次序，碱列八数与酸列十三数都已录在 [entriesDiffer](checks/WdL.lean#L501) 前。Kali 格首字印得不清，表下接连用 1605 解释它，下一页又用 859 比 1605，录为 1605。以下特列酸栏末三项供核读。
+
+| 德本用名 | 1802 年读数 | 法本用名 | 1803 年读数 |
+| --- | --- | --- | --- |
+| Essigsäure | 1480 | Acétique | 1480 |
+| Citronsäure | 1583 | Citrique | 1683 |
+| Weinsteinsäure | 1694 | Tartareux | 1694 |
+
+没有据这个差异判定哪一次是印误、订正或另有根据。这里有一个只靠数学检查不出的事实。按表下的例子，若碱量 b 对应酸量 a，则每单位碱对应 a/b。同种酸对 Kali 和 Natron 两列所得两格值之比为 (a/1605) ÷ (a/859)，总得 859/1605。将 a 换成 1583 或 1683 都如此，然而这一行每一格的值全变了。[columnRatio](checks/WdL.lean#L510)和[sameCheckDistinctReadings](checks/WdL.lean#L518)同时验证了这两句话。按同一对数字列重建的表天然同比例，拿这张重建表回证比例规则会把译录中最需要查的一行放过去。反过来，[twoLists](checks/WdL.lean#L469)说明有基准行列的正整数表何时可以精确压成两串数和一个公因子。
+
+### 需要多少交叉比较
+
+下表仅供代入验算。格值取正，份数可累加，并假定交叉后全部进入两份指定的产物。
+
+| 每一份碱所需的量 | 甲 | 乙 | 丙 |
+| --- | --- | --- | --- |
+| 第一行 | 2 | 3 | 6 |
+| 第二行 | 4 | 6 | 12 |
+
+甲取三份，乙取两份。第一行有 2 × 3 = 3 × 2，第二行有 4 × 3 = 6 × 2。要在同一个交叉上换用别的正份数 u、v，条件是 2u = 3v，随即也有 4u = 6v。[oneBalance](checks/WdL.lean#L427)给出一般证明。一次配平足够的前提，是同一张精确数表下按份数成比例地计量。测量误差、未进两份产物的余量都未入式。
+
+那么甲与丙若没有直接的资料呢？有了甲乙、乙丙两次比较，两行在甲乙上的比相同，在乙丙上的比也相同。消去同一个正的中间量即可得到甲丙的比。更一般地，可以沿着任意有限条比较接过去。[spanningChains](checks/WdL.lean#L448)把这件事同一个等价条件联系起来。凡在每次比较两端都保持的判断，都要在全部列上保持。[linkedTests](checks/WdL.lean#L388)还容许不同列对借助不同的行来接续。
+
+若只比较甲乙，可以把 12 改成 11。已比较的地方全对，甲丙的比却改变了。[exactlyEnough](checks/WdL.lean#L407)证明一项必要性。每个已选列对都比过两行时，要使任意两行正数表都能由已选检验推出整表的比例，恰须所有列能由这些比较接起来。某一张真表即便只比较一次也可能恰巧处处有同比。检验的是论证还有多大保证。要回到历史的论断，仍须查当时说的分离包括哪些情形，测得的量怎样被订正和整理。
+
+## 在卷末还能不能继续
+
+[GW 12，253 页](https://hegel.idealismedition.com/text?work=gw-12#page-258)结束 1816 年正文。[255 页](https://hegel.idealismedition.com/text?work=gw-12#page-260)的标题是 Beilagen。两处页数较大的引证在附稿中，读它们可以对照正文，不拿来续写正文的次序。
+
+[274 页](https://hegel.idealismedition.com/text?work=gw-12#page-281)说到与另一物发生关系时的静止，这一静止又是过程的直接重新开始。[restAndRenewal](../PhilosophyLean/HegelLogicSystem.lean#L7583)从「处处都可以再开始」推到「任给多少步都能走完」。要看方向，设第一步任选自然数，以后只能逐个倒数，到零便停。
+
+| 想走的步数 | 第一步所选 | 可走的路 |
+| --- | --- | --- |
+| 1 | 0 | 起点 → 0 |
+| 2 | 1 | 起点 → 1 → 0 |
+| 4 | 3 | 起点 → 3 → 2 → 1 → 0 |
+
+每次换个初选，想走多长都办得到，还有一条只需一步就停的路。[arbitraryLengths](checks/WdL.lean#L699)由此检验逆推为什么不行。若要求同一条路能一直走下去，[noEndlessRoute](checks/WdL.lean#L718)把第一次选定的数记作 k。第 n+1 步剩下的数加 n 始终等于 k，取 n 为 k+1 便矛盾。若每一个可达阶段都能再走一步，用经典选择固定各处的后继，就从每一个这样的阶段都能构造出无穷的路。[restartEverywhere](checks/WdL.lean#L744)给出等价式。这个关系模型没有说一切静止都是生机，也没有把附稿的全部讨论化成有无后继。
+
+再读[299 页](https://hegel.idealismedition.com/text?work=gw-12#page-306)玫瑰的红和有色，至[309 页](https://hegel.idealismedition.com/text?work=gw-12#page-316)「Dieser Komet ist zurükgekehrt」。读完这句话还要看紧随的「Dieser Komet ist Komet überhaupt」。由一颗返回的彗星到一切彗星，负担一般性的恰在把这里的个别当成代表何物。只许在原主词范围内进行的[换位](../PhilosophyLean/HegelLogicSystem.lean#L7594)，不能省掉这一步。另对照[1816 年本第 165 页](https://hegel.net/hegelwerke/Hegel1816-Wissenschaft_der_Logik-Bd3.pdf#page=175)关于普卢凯的括注。
+
+## 《哲学全书》§96 读到哪里
+
+检读电子版 [GW 20，133 页](https://hegel.idealismedition.com/text?work=gw-20#page-141)，本次取得的 TEI 将句子收在 und，下一段 [134 页](https://hegel.idealismedition.com/text?work=gw-20#page-142)已是 §97。按[1830 年第三版第 113 页](https://www.e-rara.ch/download/pdf/26175933.pdf#page=174)，§96 在一页中写完。自为有作为同自身的关系是直接性，作为否定者同自身的关系则是自为地存在者，是一。接着说一自身内无区别，由此把他者从自己排除。[另一转写](https://www.hegel-system.de/de/werke/08/08-01.htm#enz-96)也有后半句。缺口只记在查到的转写上，不判作 GW 纸本删节。§97 从一自己同自己的区分讲排斥，§98 才把多者都是一和吸引联系起来。
+
+## 《法哲学原理》里的理由、劳动和权利
+
+### 援引权威在 §140 c 做了什么
+
+翻到[初印本第 140 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=165)。一种做法只要找得到一个好理由就算许可，例如引用一名神学家的权威。另有人同样能提出相反的理由，最后选择这些理由的还是主体。审查这一点不能用引用人数代替根据。
+
+[oneAnswerWrong](checks/GPR.lean#L49)就用本书已讨论过的契约。在手的物还归卖者掌握，权属已转给买者，引用者却一致诉诸在手。每个人只给同一个答案，也能答错。[defensibleAndSound](checks/GPR.lean#L71)再问哪一步必须另证。若要求任何可援引的结论都合于指定判准，必须对每一项实际给出的支持查它是否可靠。文本在这里讨论道德判断的主观性，案例用所有权的区别把一个逻辑缺口单独显出来。
+
+### 为何再给工作仍可能加重过剩
+
+[初印本第 232 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=257)的 §244 把生计下坠同权利感和靠劳动维生的荣誉联系起来。§245 在本页起头，[第 233 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=258)才展开两种救济。直接供养关系到自立。给工作又增加产量，原来已经有了产品过剩和相应的、自己也生产的消费者不足。若就业又使同一批人有收入，就还得问他们能吸收多少新增产品。
+
+[workAndConsumption](../RevisitHegel.lean#L88)让同一安排同时决定工资、产量、吸收量。若起初供给量不低于需求量，没有一种可行工作既足以补收入缺口又不加重过剩，恰在每一种足以补缺的可行工作都使吸收量增得比产量少。若连一种足以补缺的工作都没有，全称条件照样满足。要说问题确由生产过剩造成，还须给出满足收入要求的安排。[honour_and_income](../PhilosophyLean/HegelSpiritRight.lean#L5465)则另外检查收入记载并未给出荣誉感的事实。
+
+### §270 同一条长注中的两件事
+
+从[第 263 页末](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=288)的星号读到[第 264 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=289)。贵格会、再洗礼派等与国家直接义务的关系牵涉宣誓、服役及以别的给付相抵。[substitutions](../PhilosophyLean/HegelSpiritRight.lean#L5806)按人手等量替补作了一个额外假设，得到的数目界限没有规定国家应当宽容谁。
+
+再从第 264 页下半页读至[第 265 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=290)。黑格尔反对以犹太人的分离状态为由拒绝给予市民权利。先说他们首先是人，再说在市民社会中自觉地作为法权人格，这种自觉可以由已经给予的权利促成。他又期待从这种自觉中生长出思想方式和意向的调和。若以排斥延续这种分离，国家自身就须为此受责。[转写参看](https://grundlinien.de/270/)。
+
+[conditions_of_inclusion](../PhilosophyLean/HegelSpiritRight.lean#L5825)只给先获权再形成自觉这一条发展路，另可等待。若再让自觉成为授予的先决条件，两个都没有的人会停在原地。[otherWay](checks/GPR.lean#L95)添上先形成自觉的独立途径，原必要条件随即失效。[delayed](checks/GPR.lean#L101)保留原规则，表明获权之后允许形成自觉与必定形成自觉仍有区别。这些公式都不能把形成某种态度变成一个人有资格取得权利的理由。
+
+## 椭圆的尺度和出发时的速度
+
+[《哲学全书》自然哲学 §270 附释](<https://www.hegel-system.de/de/werke/09/09-01.htm#A620>)（GW 20，268–275 页）里有三条可以分别检查的线索。第一点算 A³/T²＝(A/T²)A²。第二点指名《原理》第一卷第二节命题一，随即谈到不同的圆锥曲线以及使一条轨道成为椭圆的条件。附释末段从自由运动中的时间规定和空间规定再讲回椭圆、等时扫过的面积和周期。下面页码按牛顿 1687 年伦敦初版印页，所链扫描件往后数十四幅。拉丁文 proportion 的项依原次序，字母连写有时指一条线段，计算时另标乘号。
+
+### 由面积到周期
+
+[命题一，37–38 页](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=51>)的前提是指向不动中心的力，三角形面积逐次相等，取极限才有沿弧运动的面积律。这里还没有反平方这个指数。在[命题四推论二和六，41–42 页](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=55>)的匀速圆周运动中，半径为 A 时，向心力按 A/T² 成比例。各圆的半径既给轨道的尺度，也是沿整圆到中心的距离，因而代入 A³/T² 为常数后，A 的两个用法合在一起。
+
+到椭圆，[命题十四与推论，55 页](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=69>)给同一中心、同一反平方力下的几条轨道作比较。通径之比等于等时扫过的面积之比的平方。故整个椭圆的面积之比等于通径之比的平方根乘以周期之比。把长轴、短轴、通径和周期记成 X、B、L、T，另一椭圆记成 Y、D、M、U。椭圆面积跟两轴的积成正比，于是
+
+~~~text
+(X B)² M U² = (Y D)² L T²
+B² = X L       D² = Y M
+X³ L M U² = Y³ M L T²
+X³ U² = Y³ T²
+~~~
+
+[命题十五，56 页](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=70>)说短轴是长轴与通径的比例中项，给出第二行。两条通径都为正，可以约去。[periodLaw](checks/Enz.lean#L197)在统一单位、取值为自然数时检验从第一行到第四行的等价。用半长轴代长轴，两边同除以八。要从这里倒回第一行，仍得用第二行。要把第一行读成物体怎样运动，又得回到命题十四。[1055](entries/05-Enz.md#1055)只沿第四行所给的尺度律再作伸缩。
+
+### 命题十七的第二焦点
+
+[命题十三推论一、二，55 页](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=69>)把前面三题的结果连起来。推论二末尾将圆算入椭圆，排除直向中心运动。黑格尔在这里偏要说明椭圆特有的规定，明确把圆另列出来。两处的「椭圆」外延已有分别。
+
+[命题十七，58–59 页](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=72>)给定力心 S、初始点 P、速度的方向与大小和反平方力的绝对量。设 H 是另一焦点，从 S 向直线 PH 作垂线 SK。在原图的位置下，牛顿得到 (SP＋PH)∶PH＝(2SP＋2KP)∶L。记 p＝SP，c＝2SP＋2KP。沿图中方向取 PH 的长度 u/v，通分得 L·u＋L·p·v＝c·u。因 L 和 p 都为正，有正的有限解就要 L < c。反过来取 u＝L·p、v＝c−L 即可。若 H 换到切线另一侧，就把带方向的 PH 写成 −u/v，得到 c·u＋L·p·v＝L·u。这一次恰在 c < L 有解。
+
+[scale](checks/Enz.lean#L213)和[conics](checks/Enz.lean#L225)验证两个方向的严格不等式。L＝c 时，两式都没有正的有限解。牛顿在第 59 页把这三种情形分别说成椭圆、双曲线和抛物线。说到等号，他让 PH 无限长，用平行于 PH 的轴来给出抛物线。这个关于曲线的步骤用到了几何构造，在两个代数等式的解集之外。
+
+### 初版推论一的一处异文
+
+[第 59 页](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=73>)的比例有「2 SP ＋ 2 KP」。接到[第 60 页](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=74>)，推论一重写这项时印的是「2 SP」，紧接着在顶点 D 却用「4 DS」。[1726 年第三版，64–65 页，牛顿项目整理本](<https://newtonproject.ox.ac.uk/view/texts/normalized/NATP00087#par150>)前一项作「2SP+2KP」。在主轴顶点取 P＝D，此时 K 与 S 重合，SP 和 KP 都等于 DS。于是 c＝4DS，和两版都给出的顶点比例相合。此处只比这两版，不能据此断定改字的时间或经手者。
+
+推论二还给出速度的读法。记 p＝DS，给定速度为 v，同一距离处的圆周速度为 w，L/(2p)＝v²/w²。[speed](checks/Enz.lean#L234)通分后验得 L 与 4p 的大小次序就是 v² 与 2w² 的大小次序。取 v＝w，便有 L＝2p。用 4p 算得 DH＝p，两焦点重合。若沿用第 60 页重述的 2p，有限的 DH 就无解了。[vertex](checks/Enz.lean#L246)对任意正整数 p 作此核算。[threeSpeeds](checks/Enz.lean#L261)再取 p＝2、w＝2，把 v 分别取作 1、2、3，得到通径 1、4、9。第一和第二都小于 8，第三大于 8。
+
+所以黑格尔所说特殊位置和初始冲击强度要从经验取得，可以在问题九里逐项找到数学上的作用。他在[附释末段](<https://www.hegel-system.de/de/werke/09/09-01.htm#seite-twa9-92>)要求空间表现出两重规定，由此走到椭圆。如何凭这个要求得出两焦点距离之和恒定之类足以确定曲线的条件，仍须另外说明。附释之后[补遗](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-270-zusatz>)谈两轴和卵形线，阅读时须另标出这层讲课材料。

@@ -3535,9 +3535,9 @@ theorem fullSlotsMayMiss :
   ⟨some,fun x k => x = some k,fun _ => rfl,fun _ _ _ h g => h.trans g.symm,
    none,fun ⟨_,e⟩ => Option.noConfusion e⟩
 
-/- A68–69。1781 TEI 在同一句先写 veränderlich 后写 Theilbaren，
-   下页又用 Theilbarkeit。项目 B 转录 3205–3210 亦保留这一差异。
-   用金属、物体、谓词的包含链示范间接认识；不擅换原文谓词。 -/
+/- 1781 初印 A68 与 1787 再版 B93 都先印 veränderlich 后印 Theilbaren。
+   学院版 AA IV 58–59 和 III 85–86 均作 theilbar。
+   同词传递见 mediatedPredication。换词须有补充根据，见 changeabilityGap。 -/
 theorem mediatedPredication {X : Type} {metal body predicate : X → Prop}
     (lower : ∀ x, metal x → body x) (higher : ∀ x, body x → predicate x) :
     ∀ x, metal x → predicate x :=
@@ -5218,7 +5218,7 @@ open APath1781
 
 /- A130–132，回查 A57–64。即使推得关系在任意解释下保真，
    若前提的对象效力未定，单凭推理规则不能决定结论。
-   模型只检验这个差别。理性越界必生假象另待辩证论。 -/
+   A131、B170 均印 rein oder empirisch，项目 B 电子转录第 4991 行 und 有误。 -/
 theorem formalCanon :
     ∃ p q : Bool → Prop,
       (∀ w, p w → q w) ∧ (∃ w, p w ∧ q w) ∧
@@ -5729,7 +5729,7 @@ theorem equalVolume :
 
 /- A175–176。只给强度而不给感觉的种类，可使相同强度伴有
    不同经验性质。这一检验采取 A167、175 关于质只能经验给出的读法；
-   A176 与所收 B 转录第6106行原样都作 a priori，不擅改。 -/
+   1781 A176、1787 B218 印 a priori，AA IV 121、III 158 作 a posteriori。 -/
 theorem degreeNotQuality :
     ∃ degree : Bool × Nat → Nat,
       (∀ x, 0 < degree x) ∧ ¬ FormCriterion degree (fun x => x.1 = true) := by
@@ -7310,7 +7310,7 @@ theorem outsidePossibleExperience :
 
 /- A177，回读 A110–117。一个主体可以同时掌握两次不同的把握，
    而无法只凭先后这项共同标志确定对象的关系。若从统觉的统一
-   出发还要得到适用的法则，须说明合格综合为何排除这一分歧。 -/
+   推到法则另需论证。A177、B220 都印 allgemeinen，转录 angeben 有误。 -/
 theorem unitedYetUndetermined :
     Together recordOfPast ∧
     ∀ {K : Type} (order : Nat → K), order 0 = order 1 →
@@ -7327,9 +7327,9 @@ theorem repeatedIllumination {unitSize : Nat} (pos : 0 < unitSize) (m n : Nat) :
   rw [equalParts,equalParts]
   exact ⟨Nat.mul_right_cancel pos,fun h => h ▸ rfl⟩
 
-/- A179。两底本都是数学比例中给两项得第三项。这里仅取可用自然数
-   构造的连比例 a : b = b : c，b = a*k，a 正。没有为原文补一份
-   唯一的数学释义。 -/
+/- A179、B222 两印本均为给两项得第三项，AA IV 123、III 160–161 为
+   给三得四。此处在自然数上取连比例 a : b = b : c，b = a*k，a 正。
+   k 可为零，故严格说检验交叉乘积，不断言文本只有这一种解释。 -/
 theorem proportionalThird (a k : Nat) (pos : 0 < a) :
     let b := a * k
     ∃ c, a * c = b * b ∧ ∀ d, a * d = b * b → d = c := by

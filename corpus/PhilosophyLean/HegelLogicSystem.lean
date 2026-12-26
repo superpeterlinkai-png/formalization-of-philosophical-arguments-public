@@ -298,7 +298,7 @@ theorem sameUnit (u a b : Nat) :
     measured u (a+b) = measured u a + measured u b :=
   Nat.mul_add u a b
 
--- GW 11, 182–187　反比与幂比｜乘积一定时把一个因子移到另一侧不改总量。两因子同时放大则平方改变。
+-- GW 11，182–187 页为定和到幂比。定积另见第二版 GW 21，313–316 页。第一式只验因子重排，第二式在单位与数目相同处验平方缩放。
 theorem ratios (u n k : Nat) :
     measured (u*k) n = measured u (k*n) ∧
     measured (u*k) (u*k) = measured u u * (k*k) := by
@@ -350,11 +350,11 @@ theorem neitherIsolated {p q : X → Prop} (pq : Requires p q)
   ⟨fun x h => ex x h (pq x h), fun x h => ex x (qp x h) h⟩
 
 /- 第 281 页强调结果亦有肯定面。用「以对方为关系项」区别于「对方谓词也
-适用于我」。这是对上一读法的修正。在对立双方都存在时，同一关系可由两端重构。 -/
+适用于我」。给定关联后，从各自一端都能找到另一端。只给两组人还不能重建谁同谁关联，见 differentFamilies。 -/
 def Relational (r : X → X → Prop) (p q : X → Prop) :=
   (∀ x, p x ↔ ∃ y, r x y ∧ q y) ∧ (∀ y, q y ↔ ∃ x, r x y ∧ p x)
 
--- GW 11, 279–283、291　对立两端｜把依存理解为须有另一关系项后，任一方有实例就能推出另一方有异于它的实例。
+-- GW 11，279–283、291 页　若两端相斥且各须有另一关系项，那么给出 p 的一例，就可找到与之相连而有别的 q 的一例。
 theorem opposedTerms {r : X → X → Prop} {p q : X → Prop}
     (rel : Relational r p q) (ex : Excludes p q) (x : X) (px : p x) :
     ∃ y, q y ∧ x ≠ y ∧ r x y := by
@@ -3125,24 +3125,24 @@ theorem bool_dialectic_is_immanent :
     ImmanentNegation Bool.not := by
   constructor <;> intro x <;> cases x <;> decide
 
-inductive LogicalSide where
-  | abstract
-  | dialectical
-  | speculative
-  deriving DecidableEq
-
-def sidePresent (_state : Bool) (_side : LogicalSide) : Prop := True
+inductive LogicalSide where | abstract | dialectical | speculative deriving DecidableEq
+def determinateResult (x : Bool) : Bool × Bool := (x,!x)
+def sideIn (f : Bool → Bool × Bool) (x : Bool) : LogicalSide → Prop
+  | .abstract => (f x).1 = x
+  | .dialectical => (f x).2 ≠ x
+  | .speculative => ∀ y, f y = f x → y = x
+def sidePresent := sideIn determinateResult
 
 theorem three_sides_belong_to_each_logical_instance (state : Bool) :
     sidePresent state .abstract ∧
     sidePresent state .dialectical ∧
     sidePresent state .speculative := by
-  exact ⟨trivial,trivial,trivial⟩
+  refine ⟨rfl, ?_, fun _ e => congrArg Prod.fst e⟩
+  intro h; cases state <;> cases h
 
-/-! GW 20，120，§82。肯定结果不是空无，而是某一确定规定的否定，
-所以原规定仍可从结果的第一分量读回。这个编码只检验“确定的否定保留
-所否定者”这一点。 -/
-def determinateResult (x : Bool) : Bool × Bool := (x,!x)
+/-! GW 20，118–120，§§79–82。三种检验分别看一条记录的原规定、它的
+对向项、合在一起是否保留了足以辨认起点的规定。逐项读回尚未说明
+规定如何扬弃自身，也不把两项并列本身称为思辨统一。 -/
 
 theorem speculative_result_retains_its_determination (x : Bool) :
     (determinateResult x).1 = x ∧
@@ -3150,7 +3150,7 @@ theorem speculative_result_retains_its_determination (x : Bool) :
   exact ⟨rfl,rfl⟩
 
 /-! §82 附释。普通知性逻辑可由完整记录删去辩证与肯定结果而取得；
-反向仅凭首项不能恢复后一分量。 -/
+给定此处的反转规则可由首项重建全对。若记录未受限制，首项才不够。 -/
 def understandingOnly (x : Bool) : Bool := (determinateResult x).1
 
 theorem understanding_is_a_projection (x : Bool) :
@@ -7579,7 +7579,7 @@ namespace PhilosophyLean.HegelLogic.Mediation
 open PhilosophyLean.HegelLogic
 variable {X A : Type}
 
--- 12 271–280 附稿的静止与再开始 以可达的静止态作中项，同一物在任意轮次都能再入过程，要求每个可达的静止态本身容许后继。只许某个早先阶段有后继，不能负担第274页所谓静止即重新开始。与正文第150页的中性产物对读。
+-- GW 12，271–280 页附稿。若每一可达状态皆有后继，就能走完任给的有限步数。这是充分条件。附稿 274 页以静止为重新开始，本文 150 页的中性产物可供对读。
 theorem restAndRenewal {x : X} {r : X → X → Prop} (renew : ∀ y, Arises r x y → ∃ z, r y z) :
     ∀ n, ∃ y, Rounds r n x y ∧ Arises r x y := by
   intro n

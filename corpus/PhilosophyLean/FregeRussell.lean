@@ -102,16 +102,16 @@ namespace PhilosophyLean.Russell
 universe u
 variable {α : Type u}
 
-/-- 《数学哲学导论》XVI，第 173–176 页。直接用名字和说“《威弗利》的作者”有何差别？
+/-- 《数学哲学导论》XVI，第 173–177 页。直接用名字和说“《威弗利》的作者”有何差别？
 后者要求确有作者、至多一位作者，且凡作者都满足述谓。例中 G 为“是苏格兰人”。 -/
 def threeClauses (F G : α → Prop) : Prop :=
   (∃ x, F x) ∧ (∀ x y, F x → F y → x = y) ∧ (∀ x, F x → G x)
 
-/-- 第 176–177 页的简式。定摹状词在整句中消去，以同一见证同时满足刻画与述谓。 -/
+/-- 第 177–178 页的简式。定摹状词在整句中消去，以同一见证同时满足刻画与述谓。 -/
 def descriptionHolds (F G : α → Prop) : Prop :=
   ∃ c, (∀ x, F x ↔ x = c) ∧ G c
 
-/-- 第 176 页还说任取两项均不够。此处合并三项，删去各项的检验见 RevisitLanguage.eachClauseMatters。
+/-- 第 177 页还说任取两项均不够。此处合并三项，删去各项的检验见 RevisitLanguage.eachClauseMatters。
 https://www.gutenberg.org/files/41654/41654-h/41654-h.htm -/
 theorem threeClausesIffDescription (F G : α → Prop) : threeClauses F G ↔ descriptionHolds F G := by
   constructor
@@ -128,7 +128,7 @@ theorem threeClausesIffDescription (F G : α → Prop) : threeClauses F G ↔ de
     · intro x hx
       exact ((only x).mp hx) ▸ gc
 
-/-- 第 175、178 页。空描述在主出现时使整句为假。整句外再加否定时见 Book.kingScope。 -/
+/-- 第 176、179 页。空描述在主出现时使整句为假。整句外再加否定时见 Book.kingScope。 -/
 theorem emptyDescription {F : α → Prop} (noInstance : ∀ x, ¬ F x) (G : α → Prop) :
     ¬ descriptionHolds F G := by
   intro h

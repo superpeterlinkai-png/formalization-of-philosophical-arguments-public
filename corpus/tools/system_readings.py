@@ -1,0 +1,463 @@
+"""Build the Chinese essays' concordance, offline reader and proof audit.
+
+The edited alignment and control files are inputs. Lean checks the printed
+formulae and the refutations of the specified alterations. This checks the
+logical distinction being illustrated, without grading either translation.
+"""
+from collections import Counter
+import csv
+from functools import lru_cache
+from html import escape
+import io
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from check_corpus import ROOT, declarations, require, run
+from logic_check import cases
+from study_notes import supplementary, ESSAYS
+from carnap_tables import audit as carnap_tables
+
+HERE = ROOT / "systems"
+CAT = ROOT.parent / "catalog"
+TESTS = {"Transitions": 11, "Construction": 6, "Practice": 13, "ChapterTests": 5}
+AUTHORS = dict(Aristotle="亚里士多德", Descartes="笛卡尔", Spinoza="斯宾诺莎",
+               Leibniz="莱布尼茨", Hume="休谟", Kant="康德", Hegel="黑格尔",
+               Marx="马克思", Frege="弗雷格", Husserl="胡塞尔", Russell="罗素",
+               Wittgenstein="维特根斯坦", Carnap="卡尔纳普", MacFarlane="麦克法兰",
+               Brandom="布兰顿", Velleman="维勒曼", Weatherson="韦瑟森")
+WEB = ("https://github.com/superpeterlinkai-png/"
+       "formalization-of-philosophical-arguments-public/blob/main/")
+LINK = re.compile(r"\[([^\]]+)\]\((<[^>]+>|[^\s()]+)\)")
+BASE = re.compile(r"\.\./(PhilosophyLean/\w+\.lean)#L([0-9]+)$")
+ARG_FIELDS = set("author theorem file line source location words gloss context formula back limit".split())
+TEST_FIELDS = set("theorem old new note counter test line".split())
+
+
+@lru_cache(None)
+def lines(path):
+    return path.read_text(encoding="utf8").splitlines()
+
+
+def data(name):
+    return json.loads((HERE / (name + ".json")).read_text(encoding="utf8"))
+
+
+def references():
+    """Only the base theorems go here. Definition links are checked separately."""
+    inventory = {(r["file"], r["line"]): r["name"] for r, _ in cases()}
+    for author in AUTHORS:
+        heading = ""
+        essay = HERE / (author + ".md")
+        for n, line in enumerate(lines(essay), 1):
+            if line.startswith("#"):
+                heading = line.lstrip("# ")
+            for label, url in LINK.findall(line):
+                m = BASE.fullmatch(url)
+                if not m:
+                    continue
+                name = inventory.get((m[1], int(m[2])))
+                plain = label.strip(chr(96))
+                if name is None:
+                    source = lines(ROOT / m[1])[int(m[2])-1]
+                    require(source.startswith(("def " + plain + " ", "structure " + plain + " ",
+                                               "inductive " + plain + " ")), url)
+                else:
+                    require(plain == name.split(".")[-1], url + " " + label)
+                    yield author, heading, n, name, m[1], int(m[2])
+
+
+def check_formula(value):
+    """Lean terms in this edition use explicit binders and an occasional let."""
+    require(value and not re.search(
+        r"[\r\n\\#\x60\"]|--|/-|-/|\b(sorry|admit|sorryAx|unsafe|axiom|by|macro|elab|run_meta|theorem)\b",
+        value), value)
+    require(re.fullmatch(r"[\w .,:;!≥≤≠⟩⟨∧∨↔→¬∀∃∘+()\[\]{}*<>=^'|/∣×%∈&-]+", value), value)
+
+
+def check_declaration(path, line, theorem):
+    name = theorem.split(".")[-1]
+    require(0 < line <= len(lines(path)) and re.match(
+        r"theorem " + re.escape(name) + r"(?=\s|:|$)", lines(path)[line-1]), theorem)
+
+
+@lru_cache(None)
+def study():
+    readings, tests = {}, {}
+    require({p.stem for p in (HERE / "arguments").glob("*.lean")} == AUTHORS.keys(),
+            "Check author modules")
+    for r in data("alignments"):
+        name, author = r["theorem"], r["author"]
+        require(set(r) == ARG_FIELDS and all(str(v).strip() for v in r.values()), name)
+        require(name not in readings and name.startswith("Read." + author + "."), name)
+        require(author in AUTHORS and r["file"] == f"arguments/{author}.lean", name)
+        require(r["source"].startswith("https://") and not re.search("[<>\\s]", r["source"]), name)
+        check_formula(r["formula"])
+        check_declaration(HERE / r["file"], r["line"], name)
+        readings[name] = r
+    for t in data("controls"):
+        require(set(t) == TEST_FIELDS and all(str(v).strip() for k, v in t.items() if k != "new"), str(t))
+        name = t["theorem"]
+        r = readings[name]
+        require(name not in tests and t["test"] == "Scope." + r["author"] +
+                ".altered_" + name.split(".")[-1], name)
+        require(t["old"] != t["new"] and r["formula"].count(t["old"]) == 1, name)
+        altered = r["formula"].replace(t["old"], t["new"])
+        check_formula(altered)
+        check_declaration(HERE / r["file"], t["line"], t["test"])
+        tests[name] = dict(t, altered=altered)
+    for a in AUTHORS:
+        names = [k for k, r in readings.items() if r["author"] == a]
+        probes = [tests[k]["test"] for k in names if k in tests]
+        path = HERE / "arguments" / (a + ".lean")
+        require(len(probes) >= 2 and sorted(declarations(path)) == sorted(names + probes), a)
+    return readings, tests
+
+
+def audit_module(path, checks, expected):
+    names = list(declarations(path))
+    require(len(names) == len(set(names)) == expected, path.stem)
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / path.name
+        src.write_text(path.read_text(encoding="utf8") + "\n" + checks +
+                       "".join(f"#print axioms {name}\n" for name in names), encoding="utf8")
+        log = run(ROOT, "env", "lean", "-DautoImplicit=false", "-DwarningAsError=true", str(src))
+    results = re.findall(r"'([\w.]+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", log)
+    require([name for name, _ in results] == names, path.name + " axiom report")
+    for name, deps in results:
+        require({s.strip() for s in deps.split(",") if s.strip()} <=
+                {"Classical.choice", "propext", "Quot.sound"}, name)
+    print(path.stem, len(names), "tested,", sum(not s for _, s in results), "without axioms")
+    return results
+
+
+def table(header, rows):
+    buf = io.StringIO(newline="")
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(header)
+    writer.writerows(rows)
+    return buf.getvalue().encode("utf8")
+
+
+def lean_audit():
+    require("version 4.8.0," in run(ROOT, "env", "lean", "--version"), "Use Lean 4.8.0")
+    require({f.stem for f in HERE.glob("*.lean")} == TESTS.keys(), "Unexpected test module")
+    audited = []
+    for module, count in TESTS.items():
+        audited += audit_module(HERE / (module + ".lean"), "", count)
+    readings, tests = study()
+    for a in AUTHORS:
+        checks = [f"open Read.{a}\n"]
+        for name, r in readings.items():
+            if r["author"] == a:
+                checks.append(f'example : ({r["formula"]}) := @{name}\n')
+                if name in tests:
+                    t = tests[name]
+                    checks.append(f'example : ¬ ({t["altered"]}) := @{t["test"]}\n')
+        audited += audit_module(HERE / "arguments" / (a + ".lean"), "".join(checks), len(checks)-1)
+    print(len(readings), "reconstructions,", len(tests), "alterations refuted,",
+          len(audited), "proofs,", sum(not s for _, s in audited), "without reported axioms")
+    return table(("theorem", "standard_axioms"), audited)
+
+
+def locations():
+    """Keep a paragraph and heading for every first occurrence, in reading order."""
+    found = {}
+    for a in AUTHORS:
+        heading = ""
+        for n, line in enumerate(lines(HERE / (a + ".md")), 1):
+            if line.startswith("#"):
+                heading = line.lstrip("# ")
+            for label, ref in LINK.findall(line):
+                if ref.startswith("arguments/"):
+                    name = "Read." + a + "." + label
+                    r = study()[0][name]
+                    require(ref == r["file"] + "#L" + str(r["line"]), ref + " " + name)
+                    found.setdefault(name, (heading, n))
+    require(list(found) == list(study()[0]), "Check argument links and reading order")
+    return found
+
+
+def concordances():
+    readings, tests = study()
+    loc = locations()
+    for a, zh in AUTHORS.items():
+        result = [f"# {zh}　逐项对读与反例", "",
+                  f"[回到本章](../{a}.md) · [总目](../README.md) · [定义与证明](../arguments/{a}.lean)", "",
+                  "原文一栏只摘便于找到段落的几个字。中文释意随上下文而定。"
+                  "公式明列本次读法所加的条件。回译须连同这些条件阅读。"
+                  "下列改写是编辑为检验范围特意设计的，不能归给原作者。", ""]
+        last = None
+        for name, r in readings.items():
+            if a != r["author"]:
+                continue
+            heading, n = loc[name]
+            if last != heading:
+                result.extend(["## " + heading, ""])
+                last = heading
+            key = name.split(".")[-1]
+            url = WEB + f"corpus/systems/{a}.md?plain=1#L{n}"
+            result.extend([f"### {key}", "",
+                           f"[{r['location']}](<{r['source']}>) · [正文第 {n} 行]({url}) · "
+                           f"[Lean 第 {r['line']} 行](../{r['file']}#L{r['line']})", "",
+                           f"> {r['words']}", "", r["gloss"], "", r["context"], "",
+                           "~~~lean", r["formula"], "~~~", "",
+                           "**回译**　" + r["back"], "", "**范围**　" + r["limit"], ""])
+            if name in tests:
+                t = tests[name]
+                result.extend(["**试改**　" + t["note"], "", "~~~lean", t["altered"], "~~~", "",
+                               f"[反例与反证](../{r['file']}#L{t['line']})　{t['counter']}", ""])
+        yield "parallel/" + a + ".md", ("\n".join(result)).encode("utf8")
+
+
+def citation(url):
+    raw, _, anchor = url.partition("#")
+    path = (HERE / raw).resolve()
+    require(path.is_relative_to(ROOT.parent) and path.is_file(), url)
+    if anchor and path.suffix == ".md":
+        headers = {re.sub(r"[^\w -]", "", x.lstrip("# ").lower()).replace(" ", "-")
+                   for x in lines(path) if x.startswith("#")}
+        require(anchor in headers, url)
+    if path.suffix == ".lean" and anchor:
+        require(re.fullmatch("L[0-9]+", anchor), url)
+        n = int(anchor[1:])
+        require(0 < n <= len(lines(path)), url)
+        require(re.match(r"(?:theorem|lemma|def|structure|inductive) ", lines(path)[n-1]), url)
+    return WEB + path.relative_to(ROOT.parent).as_posix() + ("#" + anchor if anchor else "")
+
+
+def lean_text(path, n):
+    code = lines(path)
+    end = n
+    while end < len(code) and (not code[end] or code[end].startswith(" ")):
+        end += 1
+    return "\n".join(code[n-1:end]).rstrip()
+
+
+def read_data():
+    by_id, by_line = {}, {}
+    notes = json.loads((ROOT / "passages.json").read_text(encoding="utf8"))
+    for r, _ in cases():
+        ref = "../" + r["file"] + "#L" + str(r["line"])
+        by_line[ref] = r
+        if r["case"]:
+            by_id[f"C{r['case']:02}"] = r
+    for chapter in sorted((CAT / "chapters").glob("*.jsonl")):
+        with chapter.open(encoding="utf8") as file:
+            for item in map(json.loads, file):
+                by_id[item["id"]] = item
+    return by_line, by_id, notes
+
+
+def rich(raw, render):
+    parts, pos = [], 0
+    require(raw.count("](") == len(LINK.findall(raw)), raw)
+    def plain(s):
+        # Parse only text nodes. URLs and literal products in code survive intact.
+        return re.sub(r"\x60([^\x60]+)\x60|\*([^*\n]+)\*",
+                      lambda m: f"<code>{m[1]}</code>" if m[1] else f"<em>{m[2]}</em>", escape(s))
+
+    for m in LINK.finditer(raw):
+        parts.extend([plain(raw[pos:m.start()]), render(m)])
+        pos = m.end()
+    parts.append(plain(raw[pos:]))
+    return "".join(parts)
+
+
+def article(author, render):
+    parts = []
+    rows = lines(HERE / (author + ".md"))
+    n = 0
+    while n < len(rows):
+        line = rows[n]
+        n += 1
+        if not line:
+            continue
+        if line.startswith("|"):
+            start = n
+            labels = line.strip("|").split("|")
+            require(re.fullmatch(r"[- |:]+", rows[n]), line)
+            n += 1
+            parts.append(f'<div class="matrix" data-line="{start}"><table><thead><tr>' +
+                         "".join(f"<th>{escape(x.strip())}</th>" for x in labels) +
+                         "</tr></thead><tbody>")
+            while n < len(rows) and rows[n].startswith("|"):
+                cells = rows[n].strip("|").split("|")
+                require(len(cells) == len(labels), rows[n])
+                parts.append("<tr>" + "".join(f"<td>{escape(x.strip())}</td>" for x in cells) + "</tr>")
+                n += 1
+            parts.append("</tbody></table></div>")
+            continue
+        heading = re.match(r"^(#{1,3}) ", line)
+        tag = f"h{len(heading[1])}" if heading else "p"
+        raw = line.lstrip("# ") if tag != "p" else line
+        parts.append(f'<{tag} data-line="{n}">{rich(raw, render)}</{tag}>')
+    require(sum(x.startswith("<h1 ") for x in parts) == 1, author)
+    return "\n".join(parts)
+
+
+def dataset():
+    by_line, by_id, notes = read_data()
+    readings, tests = study()
+    args = {r["file"] + "#L" + str(r["line"]): r for r in readings.values()}
+    cards, articles, used, sources = {}, [], set(), {}
+    index = {a: [] for a in AUTHORS}
+    with (ROOT / "paper/cases.csv").open(encoding="utf-8-sig", newline="") as f:
+        case_book = {f"C{int(r['id']):02}": r["author"] for r in csv.DictReader(f)}
+    chapters = set()
+    ledger = {}
+    for chapter in sorted((CAT / "chapters").glob("*.jsonl")):
+        for line in lines(chapter):
+            ledger[json.loads(line)["id"]] = chapter.stem
+
+    def snippet(src, n):
+        path = src.resolve().relative_to(ROOT).as_posix()
+        sources.setdefault(path, None)
+        return dict(path=path, line=n, proof=WEB + f"corpus/{path}#L{n}")
+
+    for author, zh in AUTHORS.items():
+        def render(m):
+            label, ref = m[1], m[2].strip("<>")
+            title = escape(label.strip(chr(96)))
+            if ref.startswith(("http://", "https://")):
+                return f'<a href="{escape(ref)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+            if ref.startswith("../READINGS.md#c"):
+                row = by_id[ref.rsplit("#", 1)[-1].upper()]
+                ref = "../" + row["file"] + "#L" + str(row["line"])
+            href = citation(ref)
+            if ref == "../../catalog/texts/" + author + ".md":
+                return f'<button class="showall" data-chapter="{author}">{title}</button>'
+            if ref == "parallel/" + author + ".md":
+                return f'<button class="showall" data-list="{author}">{title}</button>'
+            if ref.endswith(".md") and ref[:-3] in AUTHORS:
+                return f'<a class="cross" href="#{ref[:-3]}">{title}</a>'
+            if ref.startswith("../notes/"):
+                file, _, anchor = ref.rpartition("#") if "#" in ref else (ref, "", "")
+                doc = Path(file).stem
+                if file.endswith(".md") and doc in {d for docs in ESSAYS.values() for d in docs}:
+                    return f'<button class="ref" data-cmd="doc:{doc}/{escape(anchor)}">{title}</button>'
+                if file.endswith("Points.html"):
+                    return f'<button class="ref" data-cmd="points">{title}</button>'
+            row = by_line.get(ref)
+            key = ref.rsplit("#", 1)[-1].upper()
+            if key in by_id:
+                row = by_id[key]
+            if ref in args:
+                r = args[ref]
+                require(r["author"] == author, ref)
+                details = dict(title=r["theorem"], loc=r["location"], group="逐项对读",
+                               text=r["words"], gloss=r["gloss"], note=r["context"], back=r["back"],
+                               limit=r["limit"], formula=r["formula"], source=r["source"],
+                               **snippet(HERE / r["file"], r["line"]))
+                if r["theorem"] in tests:
+                    t = tests[r["theorem"]]
+                    details["control"] = dict(note=t["note"], counter=t["counter"], formula=t["altered"],
+                                              **snippet(HERE / r["file"], t["line"]))
+            elif row and "proofs" in row:
+                require(ref.split("/")[-1].split(".")[0] == author and (key == label or
+                        (key == "LBN-011" and label == "《单子论》§§8–9")), ref)
+                chapters.add(key)
+                snippets = [dict(name=p["name"], **snippet(ROOT.parent / p["source"], p["line"]))
+                            for p in row["proofs"]]
+                details = dict(title=key + " · " + row["title"], loc=row["work"] + " · " + row["locator"],
+                               text=row["source_words"], note=row["source_reading"], group="分章对照",
+                               back=row["back_translation"], limit=row["scope_note"],
+                               formula=row["formula"], source=row["source_url"], symbols=row["symbols"],
+                               other=snippets[1:], **snippets[0])
+            elif row:
+                note = notes.get(f"C{row['case']:02}", {}) if row["case"] else {}
+                loc = " · ".join(dict.fromkeys(
+                    x["work"] + (" · " + x["locator"] if x["locator"] else "") for x in row["readings"]))
+                details = dict(title=row["name"], loc=note.get("locator", loc),
+                               work=row["readings"][0]["work"], item=row.get("case_title"),
+                               note=note.get("reading"), back=note.get("back_translation"),
+                               limit=note.get("scope_note"), source=note.get("edition_url"),
+                               formula=row["formula"], signature=row["lean_signature"],
+                               archived=[x["english"] for x in row["readings"]],
+                               structural=row["structural_english"], group="基础声明" if not note else
+                               ("原文案例 C%02d" % row["case"]), **snippet(ROOT / row["file"], row["line"]))
+            elif ".lean#L" in ref:
+                file, n = ref.split("#L")
+                src = (HERE / file).resolve()
+                if src.parent == HERE:
+                    used.add((src.stem, int(n)))
+                details = dict(title=label, loc=ref, group="补充检验或定义", **snippet(src, int(n)))
+            else:
+                return f'<a href="{escape(href)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+            cards[ref] = dict(details, href=href, author=author)
+            if ref not in index[author]:
+                index[author].append(ref)
+            return f'<button class="ref" data-key="{escape(ref)}">{title}</button>'
+
+        body = article(author, render)
+        articles.append(dict(author=author, name=zh, body=body))
+        # C cases and the seven chapter concordances are available even
+        # where the essay does not cite a result in its running text.
+        for key, book in ledger.items():
+            if book == author:
+                render((None, key, f"../../catalog/texts/{author}.md#" + key.lower()))
+        for key, book in case_book.items():
+            if book == author:
+                render((None, key, "../READINGS.md#" + key.lower()))
+        for ref, item in by_line.items():
+            if item["readings"][0]["work"].split(" · ")[0] == author:
+                render((None, item["name"].split(".")[-1], ref))
+    expected = {(mod, n) for mod in TESTS for n, line in enumerate(lines(HERE / (mod+".lean")), 1)
+                if line.startswith("theorem ")}
+    require(used == expected, "Review test links " + str(used ^ expected))
+    require(set(args) <= set(cards), "Missing reading in offline edition")
+    print(len(articles), "essays,", len(chapters), "chapter IDs,", len(cards), "reader links")
+    require(len(chapters) == 346 and set(by_line) <= cards.keys(), "Incomplete offline edition")
+    supplement = supplementary(cards, index, snippet, WEB, LINK)
+    return dict(articles=articles, cards=cards, index=index, **supplement,
+                files={p: "\n".join(lines(ROOT / p)) for p in sorted(sources)})
+
+
+def reader():
+    content = json.dumps(dataset(), ensure_ascii=False, separators=(",", ":"))
+    template = (ROOT / "tools/reader.html").read_text(encoding="utf8")
+    require(template.count("/*READINGS*/") == 1, "Expected one insertion point")
+    page = template.replace("/*READINGS*/", content.replace("<", r"\u003c"))
+    buf = io.BytesIO()
+    with ZipFile(buf, "w") as z:
+        # Compare the actual member, allowing different zlib versions.
+        info = ZipInfo("Reader.html")
+        info.create_system = 3
+        info.external_attr = 0o100644 << 16
+        z.writestr(info, page.encode("utf8"), compress_type=ZIP_DEFLATED, compresslevel=8)
+    return buf.getvalue()
+
+
+def save(name, content, write):
+    path = HERE / name
+    if write:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    elif name.endswith(".zip"):
+        with ZipFile(path) as saved, ZipFile(io.BytesIO(content)) as fresh:
+            require(saved.namelist() == fresh.namelist() == ["Reader.html"], path)
+            require(saved.read("Reader.html") == fresh.read("Reader.html"), "Regenerate " + name)
+    else:
+        require(path.read_bytes() == content, "Regenerate and review " + name)
+
+
+def build(write=False, verify=True):
+    require({p.stem for p in HERE.glob("*.md") if p.stem != "README"} == AUTHORS.keys(), "Essay inventory")
+    refs = list(references())
+    print("Base declarations cited", len({r[3] for r in refs}), Counter(r[0] for r in refs))
+    save("references.csv", table(("author", "section", "paragraph_line", "theorem",
+                                  "file", "declaration_line"), refs), write)
+    for name, content in concordances():
+        save(name, content, write)
+    require({p.stem for p in (HERE / "parallel").glob("*.md")} == AUTHORS.keys(), "Concordance inventory")
+    if verify:
+        carnap_tables()
+        save("axioms.csv", lean_audit(), write)
+    save("Reader.zip", reader(), write)
+
+
+if __name__ == "__main__":
+    build("--write" in sys.argv, "--render-only" not in sys.argv)

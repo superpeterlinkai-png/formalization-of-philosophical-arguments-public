@@ -197,7 +197,7 @@ def F1 : Prop := m.freedom s → m.lawful s ∧ m.independent s
 -- 有法则而非他律的意志只能自律。  AA 4:446–447
 def F2 : Prop := m.lawful s → m.independent s → m.autonomy s
 
--- 自由意志独立于经验的质料，却须可由法则规定。  AA 5:29
+-- 自由意志不以经验质料为规定根据，仍须能受法则规定。  AA 5:29、34
 def F3 : Prop := m.freedom s → m.noMatter s ∧ m.determinable s
 
 -- 穷尽质料与形式两种根据后，只余立法形式。  AA 5:27、29
@@ -263,22 +263,22 @@ def J2 : Prop := ∀ (l : D.Inquiry), m.seekOrder s l → m.presuppose s l
 -- 一般认识的可传达性要求认识能力有共同的主观条件。  AA 5:238–239、290 注
 def J3 : Prop := m.communicate s → m.commonPowers s
 
--- 在具体判断中确实正确涵摄于共同主观条件之下，才可要求普遍赞同。  AA 5:290–291
+-- 在共同主观条件下，若属纯粹鉴赏判断且此例涵摄正确，便有资格要求普遍赞同。  AA 5:290–291
 def J4 : Prop := ∀ (t : D.Taste), m.commonPowers s → m.pureTaste s t → m.correctSubsumption s t → m.claimAssent s t
 
--- 有机组织表现为部分依赖整体且各部分相互生成与维持。  AA 5:373–376
+-- 各部分的存在和形式有赖于它们同整体的关系，各部分又在形式与结合上彼此产生。  AA 5:373–376
 def J5 : Prop := ∀ (o : D.Organism), m.organized s o → m.wholeDepends s o ∧ m.reciprocal s o
 
 -- 具有这两种依赖的自然产物须按自然目的来反思。  AA 5:373–376
 def J6 : Prop := ∀ (o : D.Organism), m.wholeDepends s o → m.reciprocal s o → m.naturalEnd s o
 
--- 自由法则要求终极目的在感性世界中实现。  AA 5:175–176、195–196
+-- 自由法则要求人努力在感性世界实现终极目的。  AA 5:175–176、195–196、450
 def M1 : Prop := ∀ (e : D.End), m.finalAim s e → m.universalTest s → m.realize s e
 
 -- 因而必须能够把自然想成容许这一目的实现。  AA 5:176、195–196
 def M2 : Prop := ∀ (e : D.End), m.realize s e → m.needFit s e
 
--- 就终极目的在自然中实现的条件而言，合目的性提供过渡的中介概念。  AA 5:196–197
+-- 就终极目的在自然中实现的条件而言，合目的性使思维方式的过渡成为可能。  AA 5:196–197
 def M3 : Prop := ∀ (e : D.End) (l : D.Inquiry), m.concernsRealization s l e → m.needFit s e → m.presuppose s l → m.transition s l e
 
 -- 人类的时空直观被解释为我们感性特有的形式。  A26–28/B42–44、A32–36/B49–53
@@ -353,7 +353,7 @@ def Q14 : Prop := ∀ (t : D.Taste), m.pureTaste s t → m.correctSubsumption s 
 -- 自然目的的反思性判断  
 def Q15 : Prop := ∀ (o : D.Organism), m.organized s o → m.naturalEnd s o
 
--- 自然与自由之间的思维过渡  
+-- 判断力使从自然概念的领域到自由概念的领域的过渡成为可能  
 def Q16 : Prop := ∀ (l : D.Inquiry) (e : D.End), m.lawReflection s l → m.finalAim s e → m.concernsRealization s l e → m.transition s l e
 
 -- 先验唯心论的限界读法  

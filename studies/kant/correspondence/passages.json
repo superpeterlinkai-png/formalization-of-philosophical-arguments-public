@@ -3,26 +3,26 @@
     "id": "Q01",
     "section": "A50–51/B74–76 · B146–148 · A34/B50–51",
     "sources": [
-      "https://www.korpora.org/kant/aa03/060.html#13–27",
+      "https://www.korpora.org/Kant/aa03/060.html#13–27",
       "https://www.korpora.org/Kant/aa03/074.html#09–18",
-      "https://www.korpora.org/Kant/aa03/075.html#09–20",
-      "https://www.korpora.org/Kant/aa03/116.html#34–35",
-      "https://www.korpora.org/Kant/aa03/117.html#01–31"
+      "https://www.korpora.org/Kant/aa03/075.html#05–23",
+      "https://www.korpora.org/Kant/aa03/116.html#30–35",
+      "https://www.korpora.org/Kant/aa03/117.html#01–32"
     ],
     "anchor": "ein Gegenstand gegeben",
-    "zh": "康德問，範疇在何種用法下能使我們認識一件事物。人能思維一個概念，與此概念相應的事物仍須能在直觀中給予。A1 說明兩種能力如何合作。T1 取 §22 的限制，把待認識者限於現實事物，數學對純直觀的規定另有其用。",
-    "en": "Kant asks when a category can yield cognition of a thing. A1 joins the thought of the object to the intuition in which it can be given. T1 applies the restriction in §22 to real things. Mathematical determination of a pure intuition has a different scope.",
+    "zh": "§22 區分思維一個對象和認識一個對象。就認識而言，對象須能在直觀中給予，並由概念來思維。A1 合寫這兩項。T1 依 §22 將認識的對象限於現實事物。數學對純直觀的規定在這裡另有其用。",
+    "en": "Section 22 distinguishes thinking an object from cognizing it. A1 joins the thought of the object through a concept to the intuition in which it can be given. T1 takes the restriction in §22 to apply to cognition of real things. The mathematical determination of a pure intuition has a different scope.",
     "proof": "proveQ01 m s hA1 hT1 hT2 hT3"
   },
   {
     "id": "Q02",
     "section": "A23/B38 · A34/B50–51",
     "sources": [
-      "https://www.korpora.org/Kant/aa03/052.html#20–26",
-      "https://www.korpora.org/kant/aa03/060.html#13–27"
+      "https://www.korpora.org/Kant/aa03/052.html#20–29",
+      "https://www.korpora.org/Kant/aa03/060.html#13–27"
     ],
     "anchor": "mittelbar",
-    "zh": "要把兩種感覺表象為分處不同地點，已須有空間表象。時間何以也適用於外部顯象？表象外物時，表象本身是心靈的一種狀態，因而受內感官的時間形式制約。T4、T5 和 T3 分別保存這兩步。",
+    "zh": "要把兩種感覺表象為分處不同地點，已須有空間表象。這是 T4、T5 所說的空間條件。表象外物時，表象本身也是心靈的一種狀態。內感官的時間形式因而還間接地制約著外部顯象。T3 明列了時間條件。",
     "en": "Representing sensations as located apart already presupposes space. Time applies to outer appearances by a further consideration. A representation of something outside us is itself a state of the mind, subject to the form of inner sense. T4 and T5 give the spatial argument and T3 the temporal one.",
     "proof": "proveQ02 m s hT4 hT5 hT3"
   },
@@ -31,26 +31,27 @@
     "section": "A26–28/B42–44 · A32–36/B49–53",
     "sources": [
       "https://www.korpora.org/Kant/aa03/055.html#02–11",
-      "https://www.korpora.org/Kant/aa03/056.html#09–19",
-      "https://www.korpora.org/Kant/aa03/059.html#18–29",
-      "https://www.korpora.org/Kant/aa03/061.html#12–25"
+      "https://www.korpora.org/Kant/aa03/055.html#29–35",
+      "https://www.korpora.org/Kant/aa03/056.html#01–19",
+      "https://www.korpora.org/Kant/aa03/059.html#18–30",
+      "https://www.korpora.org/Kant/aa03/061.html#12–26"
     ],
     "anchor": "absolute Realität",
-    "zh": "康德說空間對一切能在外感官中出現的對象普遍有效。同一句話若刪掉顯現於我們這一條件，就改變了斷言的範圍。I2 記下這一限制。原文還直接否定空間是物自身的屬性，Q17 只取其中關於可轉用範圍的推論。",
-    "en": "Kant states the condition under which the spatial claim holds universally. Dropping the reference to our mode of intuition changes its scope. I2 records this restriction. Kant also expressly denies that space represents a property of things in themselves. Q17 captures only the restriction on transfer.",
+    "zh": "康德把空間命題的普遍效力限於能在我們外感官中顯現的對象。談時間時，他也把時間對感官一切對象的客觀效力，同它離開感性條件仍附於物自身的主張分開。I2 記下對轉用的限制。Q17 只取這一步，關於空間與時間的先驗觀念性，須合讀兩段的論證。",
+    "en": "Kant limits the universal validity of spatial claims to objects that can appear to our outer sense. Time likewise holds for all objects given to our senses. This leaves no basis for attributing time to things apart from the form of our intuition. I2 records this restriction on transfer. Q17 takes only that step in the arguments for the transcendental ideality of space and time.",
     "proof": "proveQ17 m s hI1 hI2"
   },
   {
     "id": "Q03",
     "section": "B136–137 · B143 · B159–163",
     "sources": [
-      "https://www.korpora.org/kant/aa03/111.html#04–15",
+      "https://www.korpora.org/Kant/aa03/111.html#04–15",
       "https://www.korpora.org/Kant/aa03/115.html#05–18",
-      "https://www.korpora.org/Kant/aa03/124.html#27–35",
+      "https://www.korpora.org/Kant/aa03/124.html#11–35",
       "https://www.korpora.org/Kant/aa03/125.html#01–15",
-      "https://www.korpora.org/Kant/aa03/125.html#17–23",
-      "https://www.korpora.org/Kant/aa03/126.html#01–16",
-      "https://www.korpora.org/Kant/aa03/127.html#12–28"
+      "https://www.korpora.org/Kant/aa03/125.html#17–24",
+      "https://www.korpora.org/Kant/aa03/126.html#01–18",
+      "https://www.korpora.org/Kant/aa03/127.html#10–30"
     ],
     "anchor": "Functionen zu urtheilen",
     "zh": "§26 要把 §20 的論證落到人的時空直觀。勾勒房屋的形狀須合於空間統一，康德指出其中起作用的是量的範疇。觀看水結冰時，他轉到原因。deduction 保留判斷機能 f 與範疇 k(f) 的對應。Q03 弱化為某一範疇適用，兩例所需的具體範疇由文本指明。",
@@ -63,7 +64,7 @@
     "sources": [
       "https://www.korpora.org/Kant/aa03/145.html#21–28",
       "https://www.korpora.org/Kant/aa03/145.html#30–37",
-      "https://www.korpora.org/Kant/aa03/146.html#28–35"
+      "https://www.korpora.org/Kant/aa03/146.html#26–33"
     ],
     "anchor": "objective Gültigkeit",
     "zh": "先天綜合判斷怎能關涉對象？康德把直觀的形式、想像力的綜合和統覺的統一聯繫到可能經驗。S1 取經驗之可能性的形式條件也制約經驗對象這一步，S2 將先天效力限定在這些對象上。",
@@ -74,10 +75,11 @@
     "id": "Q19",
     "section": "A182–184/B224–227 · B232–233",
     "sources": [
-      "https://www.korpora.org/Kant/aa03/162.html#04–23",
+      "https://www.korpora.org/Kant/aa03/162.html#04–26",
       "https://www.korpora.org/Kant/aa03/163.html#22–32",
-      "https://www.korpora.org/Kant/aa03/166.html#01–05",
-      "https://www.korpora.org/Kant/aa03/166.html#16–26"
+      "https://www.korpora.org/Kant/aa03/165.html#27–37",
+      "https://www.korpora.org/Kant/aa03/166.html#01–07",
+      "https://www.korpora.org/Kant/aa03/166.html#16–28"
     ],
     "anchor": "beharrt die Substanz",
     "zh": "要知覺一物改變，兩個相繼的規定須屬於某個仍然存在的東西。時間本身無法被知覺，reference 因而在顯象中尋找持存的參照。identify 把它判作實體。Q19 只處理變化的承擔者，第一類比還論及實體量的守恆。",
@@ -88,13 +90,15 @@
     "id": "Q04",
     "section": "B162–163 · A189–195/B234–240",
     "sources": [
-      "https://www.korpora.org/Kant/aa03/126.html#01–16",
-      "https://www.korpora.org/Kant/aa03/166.html#01–05",
-      "https://www.korpora.org/Kant/aa03/168.html#26–33",
-      "https://www.korpora.org/Kant/aa03/169.html#25–35",
-      "https://www.korpora.org/Kant/aa03/170.html#01–25",
-      "https://www.korpora.org/Kant/aa03/170.html#29–37",
-      "https://www.korpora.org/Kant/aa03/171.html#09–17"
+      "https://www.korpora.org/Kant/aa03/126.html#01–18",
+      "https://www.korpora.org/Kant/aa03/166.html#01–07",
+      "https://www.korpora.org/Kant/aa03/166.html#29–33",
+      "https://www.korpora.org/Kant/aa03/167.html#14–34",
+      "https://www.korpora.org/Kant/aa03/168.html#01–07",
+      "https://www.korpora.org/Kant/aa03/168.html#25–35",
+      "https://www.korpora.org/Kant/aa03/169.html#01–37",
+      "https://www.korpora.org/Kant/aa03/170.html#01–37",
+      "https://www.korpora.org/Kant/aa03/171.html#01–24"
     ],
     "anchor": "nach einer Regel",
     "zh": "觀看房屋時可以先看屋頂也可以先看地基。若船正順流而下，對它這次運動的把握就有規定的先後。兩例都有知覺相繼，問題在於後一狀態如何由先行條件取得確定的位置。order 把這個要求落到依規則的相繼，cause 和 causal 才指出相應的範疇。",
@@ -105,10 +109,10 @@
     "id": "III. Analogie",
     "section": "A211–213/B256–259",
     "sources": [
-      "https://www.korpora.org/Kant/aa03/180.html",
-      "https://www.korpora.org/Kant/aa03/181.html#03–27",
-      "https://www.korpora.org/Kant/aa03/182.html#01–16",
-      "https://www.korpora.org/Kant/aa03/182.html#17–26"
+      "https://www.korpora.org/Kant/aa03/180.html#21–26",
+      "https://www.korpora.org/Kant/aa03/180.html#28–30",
+      "https://www.korpora.org/Kant/aa03/181.html#01–37",
+      "https://www.korpora.org/Kant/aa03/182.html#01–26"
     ],
     "anchor": "am Monde",
     "zh": "月球與地球可以先後由任一方被知覺。兩次觀看如何成為同時存在的經驗？康德設想彼此全無影響的實體，說明連續觀看無從給出它們在同一時間中的相互位置。interact 採納這一推論，community 保留直接或間接的交互作用。",
@@ -117,14 +121,14 @@
   },
   {
     "id": "Q05",
-    "section": "A307/B364 · A508–509/B536–537",
+    "section": "A307/B364 · A508–509/B536–537 · A512–514",
     "sources": [
       "https://www.korpora.org/Kant/aa03/242.html#26–35",
       "https://www.korpora.org/Kant/aa03/243.html#01–08",
-      "https://www.korpora.org/Kant/aa03/348.html#29–33",
-      "https://www.korpora.org/Kant/aa03/349.html#01–14",
-      "https://www.korpora.org/Kant/aa03/349.html#18–24",
-      "https://www.korpora.org/Kant/aa03/351.html#04–20"
+      "https://www.korpora.org/Kant/aa03/348.html#25–34",
+      "https://www.korpora.org/Kant/aa03/349.html#01–30",
+      "https://www.korpora.org/Kant/aa03/351.html#04–37",
+      "https://www.korpora.org/Kant/aa03/352.html#01–07"
     ],
     "anchor": "regulatives Princip",
     "zh": "理性要求尋求條件的完全性。到了二律背反的解決，康德還要判定這項要求如何指導顯象系列的回溯。已給定一個人，追溯其祖先與分割直觀中給定的整體，回溯方式有別。A3、R1 只取經驗系列中不得任意停在絕對無條件者這一規則。",
@@ -136,10 +140,11 @@
     "section": "KpV §§5–7",
     "sources": [
       "https://www.korpora.org/Kant/aa05/004.html",
-      "https://www.korpora.org/Kant/aa05/028.html#31–38",
+      "https://www.korpora.org/Kant/aa05/028.html#29–38",
       "https://www.korpora.org/Kant/aa05/029.html#01–09",
-      "https://www.korpora.org/Kant/aa05/029.html#24–35",
-      "https://www.korpora.org/Kant/aa05/030.html#27–39",
+      "https://www.korpora.org/Kant/aa05/029.html#23–35",
+      "https://www.korpora.org/Kant/aa05/030.html#01–09",
+      "https://www.korpora.org/Kant/aa05/030.html#22–39",
       "https://www.korpora.org/Kant/aa05/031.html#07–13",
       "https://www.korpora.org/Kant/aa05/031.html#24–37",
       "https://www.korpora.org/Kant/aa05/047.html#21–30"
@@ -153,15 +158,15 @@
     "id": "Q07K",
     "section": "KpV §§4, 6–8",
     "sources": [
-      "https://korpora.org/Kant/aa05/027.html#07–19",
-      "https://www.korpora.org/Kant/aa05/029.html#12–22",
-      "https://www.korpora.org/Kant/aa05/030.html#38–39",
-      "https://www.korpora.org/Kant/aa05/033.html#08–21",
+      "https://www.korpora.org/Kant/aa05/027.html#01–19",
+      "https://www.korpora.org/Kant/aa05/029.html#10–22",
+      "https://www.korpora.org/Kant/aa05/030.html#36–39",
+      "https://www.korpora.org/Kant/aa05/033.html#06–21",
       "https://www.korpora.org/Kant/aa05/034.html#11–29"
     ],
     "anchor": "dennoch bestimmbar",
-    "zh": "§6 現在給定自由，問仍能必然規定這個意志的是什麼。F3 保留它仍能受法則規定。F4 依 §6 對法則所含質料和形式的窮盡區分排除質料。§8 將形式下的規定解作自己的立法，這一步列在 F5。§7 已陳述普遍立法的要求。",
-    "en": "Given freedom, §6 asks what can still determine the will necessarily. F3 preserves determinability by law. F4 uses the exhaustive division of the law into matter and form in §6. F5 takes up the identification of positive freedom with legislation of one’s own in §8. The requirement of universal legislation has already appeared in §7.",
+    "zh": "§6 給定自由意志，求唯一能必然規定它的法則。F3 說，自由意志不以經驗所給的質料為規定根據，仍須能受法則規定。法則所含只有質料和立法形式，F4 因而只留下準則中的立法形式。§8 把這種規定說成純粹實踐理性自己的立法，這一步列為 F5。P3 由自律引出 §7 所述的普遍立法要求。",
+    "en": "Section 6 takes a free will as given. F3 excludes the empirical matter of the law as its determining ground while retaining determinability by law. Since the law contains only matter and legislative form, F4 leaves the legislative form of the maxim as the sole ground. F5 takes up the account of positive freedom as pure practical reason’s own legislation in §8. P3 draws from autonomy the requirement of universal legislation stated in §7.",
     "proof": "by\n  obtain ⟨noMatter,det⟩ := hF3 hQ06\n  have form := hF4 noMatter det\n  have aut := hF5 form\n  exact ⟨aut,hP3 aut⟩"
   },
   {
@@ -169,26 +174,26 @@
     "section": "GMS III",
     "sources": [
       "https://www.korpora.org/Kant/aa04/446.html#07–24",
-      "https://www.korpora.org/Kant/aa04/447.html#01–10",
+      "https://www.korpora.org/Kant/aa04/447.html#01–14",
       "https://www.korpora.org/Kant/aa04/447.html#26–35",
-      "https://www.korpora.org/Kant/aa04/448.html#05–20"
+      "https://www.korpora.org/Kant/aa04/448.html#01–22"
     ],
     "anchor": "sich selbst ein Gesetz",
-    "zh": "《奠基》第三章以意志為一種因果性。自由的因果性依循何種法則？F1 保留合法則性與不受外因規定兩項。F2 把兩項合讀為自律。此處 Q06 只作自由的假定，下一段才問憑何將自由歸給理性存在者。",
-    "en": "Part III begins with the will as a kind of causality. Under what law can free causality act? F1 keeps lawfulness and independence from alien causes. F2 reads these together as autonomy. Here Q06 names the assumption of freedom. The next argument asks on what grounds to attribute freedom to rational beings.",
+    "zh": "《奠基》第三章把意志理解為理性生物的一種因果性。F1 取自由的因果性仍服從法則、且能不受外來原因規定而起作用。F2 採用康德從這兩點到意志自己給自己立法的推論。P3 進而限制可據以行動的準則。這裡暫依 Q06 假定自由。到 AA 4:448，康德另論有意志的理性存在者須在自由的理念下行動。",
+    "en": "Part III treats the will as a kind of causality belonging to rational living beings. F1 takes free causality to be lawful and capable of acting independently of determination by alien causes. F2 takes Kant’s inference to the will’s giving itself its own law. P3 states the resulting restriction on maxims. Q06 supplies the assumption of freedom here. At 4:448 Kant turns to acting under the idea of freedom.",
     "proof": "by\n  obtain ⟨law,ind⟩ := hF1 hQ06\n  have aut := hF2 law ind\n  exact ⟨aut,hP3 aut⟩"
   },
   {
     "id": "Q11",
     "section": "KpV Dialectic II · RGV Preface",
     "sources": [
-      "https://www.korpora.org/Kant/aa05/109.html#17–26",
-      "https://www.korpora.org/Kant/aa05/110.html#01–12",
-      "https://www.korpora.org/Kant/aa05/110.html#29–35",
+      "https://www.korpora.org/Kant/aa05/109.html#17–37",
+      "https://www.korpora.org/Kant/aa05/110.html#01–35",
+      "https://www.korpora.org/Kant/aa05/111.html#01–05",
       "https://www.korpora.org/Kant/aa05/114.html#02–09",
-      "https://www.korpora.org/Kant/aa05/119.html#11–18",
-      "https://www.korpora.org/Kant/aa06/004.html#11–20",
-      "https://www.korpora.org/Kant/aa06/005.html#01–21",
+      "https://www.korpora.org/Kant/aa05/119.html#11–23",
+      "https://www.korpora.org/Kant/aa06/004.html#11–26",
+      "https://www.korpora.org/Kant/aa06/005.html#01–37",
       "https://www.korpora.org/Kant/aa06/006.html"
     ],
     "anchor": "das ganze Object",
@@ -200,12 +205,11 @@
     "id": "Q12",
     "section": "KpV Dialectic II, IV–V",
     "sources": [
-      "https://www.korpora.org/Kant/aa05/119.html#11–18",
-      "https://www.korpora.org/Kant/aa05/122.html#04–23",
-      "https://www.korpora.org/Kant/aa05/124.html#07–21",
-      "https://www.korpora.org/Kant/aa05/125.html#01–06",
-      "https://www.korpora.org/Kant/aa05/125.html#07–33",
-      "https://www.korpora.org/Kant/aa05/126.html#01–09",
+      "https://www.korpora.org/Kant/aa05/119.html#11–23",
+      "https://www.korpora.org/Kant/aa05/122.html#04–25",
+      "https://www.korpora.org/Kant/aa05/124.html#04–35",
+      "https://www.korpora.org/Kant/aa05/125.html#01–37",
+      "https://www.korpora.org/Kant/aa05/126.html#01–13",
       "https://www.korpora.org/Kant/aa05/132.html#09–29"
     ],
     "anchor": "Unsterblichkeit der Seele",
@@ -215,50 +219,51 @@
   },
   {
     "id": "Q21",
-    "section": "KpV Dialectic II · RGV IV",
+    "section": "KpV Dialectic II · RGV IV, AA 6:153–154 n.",
     "sources": [
-      "https://www.korpora.org/Kant/aa05/129.html#09–15",
-      "https://www.korpora.org/kant/aa05/129.html#16–30",
-      "https://www.korpora.org/Kant/aa06/153.html",
-      "https://www.korpora.org/Kant/aa06/153.html#28–29"
+      "https://www.korpora.org/Kant/aa05/129.html#07–15",
+      "https://www.korpora.org/Kant/aa05/129.html#16–30",
+      "https://www.korpora.org/Kant/aa06/153.html#28–29",
+      "https://www.korpora.org/Kant/aa06/154.html#01–05"
     ],
     "anchor": "göttlicher Gebote",
-    "zh": "康德先交代法則如何藉最高善引向宗教，再說在宗教中如何理解義務。G8 取後一步，將每個自由意志本有的法則承認為神的命令。AA 6:153 的註也排除另有一組向上帝履行的特殊義務。",
-    "en": "The law leads through the highest good to religion. G8 takes up how antecedently binding laws of every free will are then recognized as divine commands. The note at 6:153 also rules out a further class of duties owed directly to God.",
+    "zh": "康德先交代道德法則如何藉最高善引向宗教，再說在宗教中如何理解義務。G8 在普遍立法的要求和對上帝的實踐懸設下，取承認本已成立的義務為神的命令這一步。AA 6:153–154 的註另說，在一般宗教中沒有直接對神負有的特殊義務。續註見電子版第 153 頁的換頁標記之後。",
+    "en": "The moral law leads through the highest good to religion. Given the requirement of universal legislation and the practical postulate of God, G8 concerns recognition of antecedently binding duties as divine commands. A separate point in the note at 6:153–154 excludes a special class of duties directly owed to God in a universal religion. The continuation follows the page break on the digital page for 6:153.",
     "proof": "fun fin => hG8 (hG7 (hG6 (hG3 (hG2 (hQ11 fin))).2)) hQ07.2"
   },
   {
     "id": "Q08",
     "section": "GMS II",
     "sources": [
-      "https://www.korpora.org/Kant/aa04/428.html",
-      "https://www.korpora.org/Kant/aa04/429.html#02–12",
-      "https://www.korpora.org/Kant/aa04/430.html#11–27"
+      "https://www.korpora.org/Kant/aa04/428.html#03–37",
+      "https://www.korpora.org/Kant/aa04/429.html#01–12",
+      "https://www.korpora.org/Kant/aa04/430.html#10–27"
     ],
     "anchor": "niemals bloß als Mittel",
-    "zh": "為何我把自己的存在表象為目的，會約束我對待另一個人的方式？H1 取康德關於同一理性根據的懸設，H2 以這一根據對每一立法者有效為前提。H3 的要求同時及於自己與他人。AA 4:430 還問，成全自己的能力和促進他人目的各要求什麼。",
-    "en": "Why should regarding my own existence as an end constrain my treatment of another? H1 uses Kant’s postulate of a common rational ground. H2 gives that ground force for every legislator. H3 applies to humanity in one’s own person and in others. Kant goes on to consider cultivation of one’s powers and promotion of others’ ends.",
+    "zh": "康德先說，人必然把自己的存在表象為目的自身。接著他把每個其他理性存在者的表象歸於同一理性根據，並在註中稱之為懸設。H1 取這項共同根據，H2 將它與普遍立法的要求合用，推出客觀目的。H3 由此限制對自己和別人的使用。AA 4:430 又論及培養自己的能力和促進他人的目的。",
+    "en": "Kant first says that a human being necessarily represents his or her own existence as an end in itself. He attributes this representation to every other rational being on the same rational ground, marking the claim as a postulate in a note. H1 takes this common ground. H2 combines it with the demand of universal legislation to infer an objective end. H3 constrains the use of humanity in oneself and in others. At 4:430 Kant goes on to cultivating one’s powers and promoting the ends of others.",
     "proof": "fun y person => hH3 y (hH2 y (hH1 y person) hQ07.2)"
   },
   {
     "id": "Q09",
-    "section": "MS, Rechtslehre §§C–D",
+    "section": "MS, Rechtslehre §§C–E",
     "sources": [
-      "https://www.korpora.org/Kant/aa06/230.html",
-      "https://www.korpora.org/Kant/aa06/231.html#26–32",
-      "https://www.korpora.org/Kant/aa06/232.html#21–29"
+      "https://www.korpora.org/Kant/aa06/230.html#27–34",
+      "https://www.korpora.org/Kant/aa06/231.html#01–02",
+      "https://www.korpora.org/Kant/aa06/231.html#22–34",
+      "https://www.korpora.org/Kant/aa06/232.html#16–29"
     ],
     "anchor": "Hindernisses der Freiheit",
-    "zh": "何種強制能與人人的外在自由並存？若某種自由的運用本身妨礙了普遍法則下的自由，抵抗這個妨礙的強制才在所問的關係中取得根據。L1 把抵抗的對象列明，L2、L3 將這一步接回法權的普遍原則。",
-    "en": "Which coercion can coexist with everyone’s external freedom? Kant considers a use of choice that itself obstructs freedom under universal laws. L1 specifies the obstruction opposed by the coercion. L2 and L3 relate that opposition to the universal principle of right.",
+    "zh": "康德先從外在自由能否依普遍法則共存來說明法權。當某種自由的運用本身妨礙這樣的自由，抵抗它的強制就阻止了這項妨礙。L1 指明受抵抗的是什麼，L2、L3 由此說明強制在這一關係上合乎法權。",
+    "en": "Kant relates right to the coexistence of external freedom under universal laws. When a use of freedom itself obstructs such freedom, coercion opposing that use hinders the obstruction. L1 identifies what the coercion opposes. L2 and L3 connect that opposition to the universal principle of right.",
     "proof": "fun a resist => hL3 a (hL2 a (hL1 a resist))"
   },
   {
     "id": "Q10",
-    "section": "MS, Rechtslehre §44",
+    "section": "MS, Rechtslehre §§42, 44",
     "sources": [
-      "https://www.korpora.org/Kant/aa06/307.html#08–12",
-      "https://korpora.org/Kant/aa06/312.html#04–21",
+      "https://www.korpora.org/Kant/aa06/307.html#07–13",
+      "https://www.korpora.org/Kant/aa06/312.html#01–21",
       "https://www.korpora.org/Kant/aa06/312.html#22–33"
     ],
     "anchor": "bürgerlichen Zustand",
@@ -270,80 +275,80 @@
     "id": "Q13",
     "section": "KU Introduction IV–V",
     "sources": [
-      "https://www.korpora.org/Kant/aa05/179.html#19–26",
-      "https://www.korpora.org/kant/aa05/180.html#05–16",
-      "https://www.korpora.org/kant/aa05/180.html#21–28",
-      "https://www.korpora.org/Kant/aa05/183.html#05–10",
-      "https://www.korpora.org/Kant/aa05/183.html#22–35",
-      "https://www.korpora.org/Kant/aa05/185.html#14–22",
+      "https://www.korpora.org/Kant/aa05/179.html#19–35",
+      "https://www.korpora.org/Kant/aa05/180.html#01–30",
+      "https://www.korpora.org/Kant/aa05/183.html#05–37",
+      "https://www.korpora.org/Kant/aa05/184.html#01–10",
+      "https://www.korpora.org/Kant/aa05/185.html#13–22",
       "https://www.korpora.org/Kant/aa05/185.html#23–37",
-      "https://www.korpora.org/Kant/aa05/186.html#01–07",
-      "https://www.korpora.org/Kant/aa05/186.html#11–16"
+      "https://www.korpora.org/Kant/aa05/186.html#01–21"
     ],
     "anchor": "weder der Natur ein Gesetz",
-    "zh": "一切變化都有原因，為何還須一條原則來尋求經驗規律？就算每一變化都有原因，具體規律仍可能紛繁到人無從歸類。J1 在只給出特殊者時要求尋求普遍者，J2 說明要尋找規律間的聯繫就得預設人能認識的秩序。A5 另從探究所需的線索重建 AA 5:185 的理由。判斷力將這條法則給自己的反思。",
-    "en": "Every alteration has a cause. Why does inquiry into empirical laws require another principle? Even under universal causality the specific laws might be too diverse for us to classify. J1 requires a search for higher principles in this setting. J2 presupposes order accessible to us as a condition of that search. A5 reconstructs the role of the guiding thread at 5:185. Judgment gives the law to its own reflection.",
+    "zh": "知道每一變化都有原因，仍未規定自然中的各種原因究竟按哪些經驗規律發生作用。這些規律可以紛繁到人無從歸類。J1 在只給出特殊者時要求尋求普遍者。J2 把規律間有可供人認識的秩序列為尋求這項聯繫的預設。A5 另從探究所需的線索重建 AA 5:185 的理由。判斷力將這條法則給自己的反思。",
+    "en": "Knowing that every alteration has a cause leaves open the particular empirical laws under which causes operate. The laws could be too diverse for us to classify. J1 requires a search for higher principles when only the particular is given. J2 presupposes order accessible to us as a condition of that search. A5 reconstructs the role of the guiding thread at 5:185. Judgment gives the law to its own reflection.",
     "proof": "fun l r => hJ2 l (hJ1 l r)"
   },
   {
     "id": "Q14",
-    "section": "KU §§21, 38",
+    "section": "KU §§21–22, 38",
     "sources": [
-      "https://www.korpora.org/Kant/aa05/238.html#19–29",
-      "https://www.korpora.org/Kant/aa05/239.html#03–10",
-      "https://www.korpora.org/Kant/aa05/239.html#24–33",
-      "https://www.korpora.org/Kant/aa05/290.html",
-      "https://www.korpora.org/Kant/aa05/290.html#17–24",
-      "https://www.korpora.org/Kant/aa05/291.html#03–10"
+      "https://www.korpora.org/Kant/aa05/238.html#17–36",
+      "https://www.korpora.org/Kant/aa05/239.html#01–10",
+      "https://www.korpora.org/Kant/aa05/239.html#11–33",
+      "https://www.korpora.org/Kant/aa05/289.html#30–34",
+      "https://www.korpora.org/Kant/aa05/290.html#01–24",
+      "https://www.korpora.org/Kant/aa05/291.html#01–13"
     ],
     "anchor": "subjectiven Bedingungen",
-    "zh": "鑑賞者憑何要求別人贊同這一次判斷？§21 從認識的可傳達性回溯諸能力的共同條件。§38 及其附註保留個案涵攝出錯的可能。J4 把正確涵攝另列，因此一般資格可以成立，這一次要求贊同的根據仍待檢查。",
-    "en": "What entitles the judge to demand assent in this case? Section 21 traces communicability back to shared conditions of cognition. Section 38 and its note allow error in applying them. J4 requires correct subsumption separately, so the general entitlement leaves the individual application open to examination.",
+    "zh": "§21 從認識的可傳達性回溯諸能力的共同條件。§22 說的是別人應當贊同，並未預言他們實際會贊同。§38 及其附註保留個案涵攝出錯的可能。J3 取第一步。J4 在這些共同條件下，對純粹鑑賞判斷另給出此例涵攝正確的前提，由此推出要求普遍贊同的資格。",
+    "en": "Section 21 traces the communicability of cognition back to shared subjective conditions. Section 22 speaks of the assent others ought to give and leaves their actual response open. Section 38 and its note allow error in subsumption. J3 takes the first step. Given the shared conditions, J4 infers entitlement to demand universal assent for a pure judgment of taste if the subsumption in this case is correct.",
     "proof": "fun t taste correct comm => hJ4 t (hJ3 comm) taste correct"
   },
   {
     "id": "Q20",
-    "section": "KU §46",
+    "section": "KU §§45–47",
     "sources": [
-      "https://www.korpora.org/Kant/aa05/306.html#13–19",
-      "https://www.korpora.org/Kant/aa05/307.html#11–32",
-      "https://www.korpora.org/Kant/aa05/308.html#01–16",
-      "https://www.korpora.org/Kant/aa05/309.html#28–34"
+      "https://www.korpora.org/Kant/aa05/306.html#11–23",
+      "https://www.korpora.org/Kant/aa05/307.html#09–35",
+      "https://www.korpora.org/Kant/aa05/308.html#01–17",
+      "https://www.korpora.org/Kant/aa05/309.html#28–37",
+      "https://www.korpora.org/Kant/aa05/310.html#01–05"
     ],
     "anchor": "Naturgabe",
-    "zh": "藝術製作依循規則，對作品美的評判又無法從確定概念的規則導出。§46 所問的是製作的規則從何而來。K2 採用康德的解答，透過藝術家的自然稟賦，規則表現在足以作範例的作品中。§47 還說到後學如何從作品取得規則。",
-    "en": "Art requires rules, yet no conceptual rule yields a judgment of beauty. Section 46 asks where a rule of production can come from. K2 adopts Kant’s answer that the artist’s natural endowment gives the rule through exemplary work. Section 47 considers how a successor learns from the work.",
+    "zh": "美的藝術作為藝術須有規則，單憑確定概念的規則卻不足以判定作品是美的。K1 把製作對規則的需要與缺少保證美的製作規程合寫。K2 取康德的推論，須由藝術家的自然稟賦給藝術以規則。§§46–47 還談到作品何以能作範例，以及後學如何據此檢驗自己的天賦。",
+    "en": "Fine art as art requires a rule. A rule based on determinate concepts cannot by itself settle the beauty of the work. K1 combines the need for a rule in production with the absence of a recipe guaranteeing beauty. K2 takes Kant’s inference to the artist’s natural endowment as giving the rule to art. Sections 46–47 also discuss the exemplary character of a work and how successors test their own gifts against it.",
     "proof": "fun h art => hK2 h art (hK1 h art).1 (hK1 h art).2"
   },
   {
     "id": "Q15",
     "section": "KU §§65–66",
     "sources": [
-      "https://www.korpora.org/Kant/aa05/373.html#05–25",
-      "https://www.korpora.org/Kant/aa05/374.html#04–21",
-      "https://www.korpora.org/Kant/aa05/374.html#09–21",
+      "https://www.korpora.org/Kant/aa05/373.html#04–37",
+      "https://www.korpora.org/Kant/aa05/374.html#01–26",
       "https://www.korpora.org/Kant/aa05/375.html#17–28",
-      "https://www.korpora.org/Kant/aa05/376.html#11–23"
+      "https://www.korpora.org/Kant/aa05/376.html#01–23"
     ],
     "anchor": "sich selbst organisirendes Wesen",
-    "zh": "鐘錶的齒輪能傳遞運動，卻不能彼此製造。要在一個自然產物上判斷部分的存在與形式如何由整體而可能，還須看到各部分彼此生成。J5 記兩項關係，J6 說明在反思中把這個產物當作自然目的來判斷。",
-    "en": "The wheels of a watch transmit motion but do not produce each other. To judge how a natural product’s parts depend on the whole for their existence and form, Kant also requires reciprocal production. J5 records both relations. J6 licenses judging the product as a natural end in reflection.",
+    "zh": "鐘錶的齒輪能傳遞運動，卻不能彼此製造。J5 從有機組織取出兩項。各部分就其存在和形式而言，只有通過它們與整體的關係才可能。各部分又在形式與結合上彼此產生。整體的理念給判斷者以認識這一系統統一性的根據。J6 要求在反思產物的內在可能性時把它判作自然目的。",
+    "en": "The wheels of a watch transmit motion without producing each other. J5 draws two conditions from the organization of a natural product. The parts depend for their existence and form on their relation to the whole. They also produce one another in form and combination. The idea of the whole provides a ground for cognizing this systematic unity. J6 requires us to judge the product as a natural end in reflecting on its internal possibility.",
     "proof": "fun o org => hJ6 o (hJ5 o org).1 (hJ5 o org).2"
   },
   {
     "id": "Q16",
-    "section": "KU Introduction II, IX",
+    "section": "KU Introduction II, IX · §§84, 87",
     "sources": [
-      "https://www.korpora.org/Kant/aa05/176.html#05–09",
+      "https://www.korpora.org/Kant/aa05/175.html#36–37",
+      "https://www.korpora.org/Kant/aa05/176.html#01–15",
       "https://www.korpora.org/Kant/aa05/195.html#13–30",
       "https://www.korpora.org/Kant/aa05/196.html#01–22",
-      "https://www.korpora.org/Kant/aa05/197.html#06–15",
-      "https://www.korpora.org/Kant/aa05/435.html#17–23",
-      "https://www.korpora.org/Kant/aa05/450.html#05–17"
+      "https://www.korpora.org/Kant/aa05/197.html#05–15",
+      "https://www.korpora.org/Kant/aa05/435.html#15–35",
+      "https://www.korpora.org/Kant/aa05/436.html#01–02",
+      "https://www.korpora.org/Kant/aa05/450.html#04–16"
     ],
     "anchor": "eben demselben",
-    "zh": "自由的法則要求終極目的在感性世界中實現。自然的規律性如何容許這一效果？先看探究是否涉及這個目的在自然中實現的條件。對這一關係，判斷力讓知性留下的基底具有可規定性，理性依實踐法則規定同一基底。link 採取康德下一句給出的過渡。將這一論證逐案表示，是本模型的解釋選擇。",
-    "en": "The law of freedom requires realization of the final end in the sensible world. How can nature’s lawfulness accommodate that effect? The inquiry must address conditions of its realization in nature. Judgment gives determinability to the substratum left undetermined by the understanding. Reason determines that same substratum through its practical law. The premise link adopts the ensuing claim about mediation. Representing this account case by case is an interpretive choice.",
+    "zh": "自由法則要求人努力在感性世界實現終極目的。人因而須能設想自然的合規律性同這個目的的實現相容。知性留下未規定的超感性基底，判斷力使它具有可規定性，理性依實踐法則規定同一基底。判斷力藉自然的合目的性使從理論到實踐的思維方式的過渡成為可能。重構將探究與它所考察的目的逐一相聯，這項條件分別用在 same 和 link。",
+    "en": "The law of freedom binds us to strive for a final end in the sensible world. We must be able to think of nature’s lawfulness as compatible with realizing it. Judgment gives determinability to the supersensible substratum left undetermined by the understanding. Reason determines that same substratum through its practical law. Through the purposiveness of nature judgment makes a transition from theoretical to practical thinking possible. Our reconstruction relates each inquiry to the end whose realization it concerns. Both same and link use this condition.",
     "proof": "by\n  intro l e refl aim rel\n  have det := hopenTo l (hlimit l refl) (hQ13 l refl)\n  have fit := hM2 e (hM1 e aim hQ07.2)\n  exact hlink l e rel det (hsame l e rel det fit)"
   }
 ]

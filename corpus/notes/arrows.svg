@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 370" width="940" height="370" role="img" aria-labelledby="title detail">
+<title id="title">罗素《数学哲学导论》图二重画和增边结果</title>
+<desc id="detail">两边均有五点和 ab、ac、ad、bc、ce、dc、de 七条有向边。右边多一条从 a 到 e 的弧形箭头，令 a 指向其余四点。</desc>
+<rect width="940" height="370" fill="#fafbf6"/>
+<path d="M470 24V346" stroke="#b2c7be"/>
+<defs><marker id="m0" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M0 0 L6 3 L0 6 L1.5 3Z" fill="#23605c"/></marker><marker id="m1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M0 0 L6 3 L0 6 L1.5 3Z" fill="#a8441a"/></marker></defs>
+<g transform="translate(0 0)" font-family="system-ui,sans-serif" text-anchor="middle">
+ <text x="235" y="34" font-size="19" font-weight="600" fill="#27444a">原图的七支箭</text>
+ <g fill="none" stroke="#23605c" marker-end="url(#m0)" stroke-width="3">
+  <path id="g0-ab" d="M143.0 75.0 L324.0 75.0"/>
+  <path id="g0-ac" d="M139.7 87.5 L327.9 195.6"/>
+  <path id="g0-ad" d="M118.0 100.0 L118.0 181.0"/>
+  <path id="g0-bc" d="M353.0 100.0 L353.0 181.0"/>
+  <path id="g0-ce" d="M334.1 226.3 L256.9 293.0"/>
+  <path id="g0-dc" d="M143.0 210.0 L324.0 210.0"/>
+  <path id="g0-de" d="M136.8 226.4 L213.1 292.9"/>
+ </g>
+ 
+ <circle cx="118" cy="75" r="22" stroke="#23605c" fill="#e1f1ec" stroke-width="2"/><text x="118" y="83" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">a</text>
+ <circle cx="353" cy="75" r="22" stroke="#23605c" fill="#e1f1ec" stroke-width="2"/><text x="353" y="83" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">b</text>
+ <circle cx="353" cy="210" r="22" stroke="#23605c" fill="#e1f1ec" stroke-width="2"/><text x="353" y="218" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">c</text>
+ <circle cx="118" cy="210" r="22" stroke="#23605c" fill="#e1f1ec" stroke-width="2"/><text x="118" y="218" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">d</text>
+ <circle cx="235" cy="312" r="22" stroke="#23605c" fill="#e1f1ec" stroke-width="2"/><text x="235" y="320" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">e</text>
+</g>
+<g transform="translate(470 0)" font-family="system-ui,sans-serif" text-anchor="middle">
+ <text x="235" y="34" font-size="19" font-weight="600" fill="#27444a">加上 a → e</text>
+ <g fill="none" stroke="#23605c" marker-end="url(#m0)" stroke-width="3">
+  <path id="g1-ab" d="M143.0 75.0 L324.0 75.0"/>
+  <path id="g1-ac" d="M139.7 87.5 L327.9 195.6"/>
+  <path id="g1-ad" d="M118.0 100.0 L118.0 181.0"/>
+  <path id="g1-bc" d="M353.0 100.0 L353.0 181.0"/>
+  <path id="g1-ce" d="M334.1 226.3 L256.9 293.0"/>
+  <path id="g1-dc" d="M143.0 210.0 L324.0 210.0"/>
+  <path id="g1-de" d="M136.8 226.4 L213.1 292.9"/>
+ </g>
+ <path id="g1-ae" d="M96 86 C-25 167 67 292 207 312" fill="none" stroke="#a8441a" stroke-width="3.5" marker-end="url(#m1)"/>
+ <circle cx="118" cy="75" r="22" stroke="#a8441a" fill="#f9e8da" stroke-width="2"/><text x="118" y="83" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">a</text>
+ <circle cx="353" cy="75" r="22" stroke="#23605c" fill="#e1f1ec" stroke-width="2"/><text x="353" y="83" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">b</text>
+ <circle cx="353" cy="210" r="22" stroke="#23605c" fill="#e1f1ec" stroke-width="2"/><text x="353" y="218" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">c</text>
+ <circle cx="118" cy="210" r="22" stroke="#23605c" fill="#e1f1ec" stroke-width="2"/><text x="118" y="218" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">d</text>
+ <circle cx="235" cy="312" r="22" stroke="#23605c" fill="#e1f1ec" stroke-width="2"/><text x="235" y="320" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#122f37">e</text>
+</g>
+</svg>

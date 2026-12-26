@@ -35,7 +35,7 @@ def CommonGround : List (Formula Atom) → (Atom → Bool) → Prop
 def Consequence (premises : List (Formula Atom)) (conclusion : Formula Atom) : Prop :=
   ∀ v, CommonGround premises v → Ground conclusion v
 
-/-- 5.12–5.121 give the direction of inclusion when p follows from q.
+/-- The 1922 text of 5.12 (pp. 104–105) puts q's grounds inside p's. See notes/Tractatus.md on 1921.
 Here the equivalence follows by unfolding the finite list definition. -/
 theorem single_iff_inclusion (q p : Formula Atom) :
     Consequence [q] p ↔ ∀ v, Ground q v → Ground p v := by

@@ -16,6 +16,8 @@
 
 David Hume · A Treatise of Human Nature · [I.iv.6, ¶2 (T 1.4.6.2)](<https://www.gutenberg.org/cache/epub/4705/pg4705.txt#:~:text=no%20impression%20constant%20and%20invariable>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-001) · [本章](../../corpus/systems/Hume.md)
+
 Pleasure gives way to pain and joy to grief. Hume asks which impression could supply an idea of a self supposed to remain the same throughout life. The matching premise requires that very constancy of the originating impression. The conclusion concerns the idea of a self so conceived.
 
 > no impression constant and invariable
@@ -54,6 +56,8 @@ theorem noInvariantSource {I T : Type} (A : Prop) (D : I → Prop) (C : I → T 
 
 David Hume · A Treatise of Human Nature · [II.iii.3, ¶¶5–6 (T 2.3.3.5–6)](<https://www.gutenberg.org/cache/epub/4705/pg4705.txt#:~:text=means%20insufficient%20for%20the%20end>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-002) · [本章](../../corpus/systems/Hume.md)
+
 A passion can accompany a false supposition about an object or a mistake about the means to an end. Hume locates the error in the accompanying judgment. The first premise makes those grounds exhaustive for calling the passion unreasonable, a use of the term Hume himself qualifies.
 
 > means insufficient for the end
@@ -90,6 +94,8 @@ theorem passionAndJudgment {J : Type} (U : Prop) (S F M : J → Prop)
 **Tracing the introduction of an ought**
 
 David Hume · A Treatise of Human Nature · [III.i.1, final paragraph (T 3.1.1.27)](<https://www.gutenberg.org/cache/epub/4705/pg4705.txt#:~:text=some%20new%20relation%20or%20affirmation>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-003) · [本章](../../corpus/systems/Hume.md)
 
 Hume notices a change in the propositions of moral arguments and asks the writer to explain how the new relation is deduced. Mark each occurrence of ought or ought not and trace the cited lines backwards from the conclusion. If no initial premise carries the mark, one reaches a marked step whose immediate grounds all lack it. The theorem locates a step needing explanation. Its validity remains open.
 
@@ -130,6 +136,8 @@ theorem traceOught (O : Nat → Prop) (uses : Nat → Nat → Prop) (n : Nat)
 
 David Hume · An Enquiry Concerning Human Understanding · [II, Selby-Bigge §16 (EHU 2.8)](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=one%20particular%20shade%20of%20blue>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-004) · [本章](../../corpus/systems/Hume.md)
+
 Hume arranges the other blues in descending order. Can someone with long experience of colour supply the idea of the missing shade by imagination? Hume expects assent and judges the case too singular to alter his general maxim.
 
 > one particular shade of blue
@@ -169,6 +177,8 @@ theorem oneMissingShade {X : Type} (I S : X → Prop) (a : X)
 
 David Hume · An Enquiry Concerning Human Understanding · [IV, Part II, Selby-Bigge §§29–32, especially EHU 4.21](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=the%20future%20will%20resemble%20the%20past>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-005) · [本章](../../corpus/systems/Hume.md)
+
 A loaf with familiar colour and consistency prompts the expectation of nourishment. Hume asks what warrants attributing the same powers to it. Two histories agree on every trial so far and differ at the next. Allowing both histories tests what finite experience supplies before any assumption of uniformity.
 
 > the future will resemble the past
@@ -205,6 +215,8 @@ theorem finitePast (n : Nat) :
 **Regular succession and customary transition**
 
 David Hume · An Enquiry Concerning Human Understanding · [VII, Part II, Selby-Bigge §60 (EHU 7.29)](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=by%20a%20customary%20transition>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-006) · [本章](../../corpus/systems/Hume.md)
 
 Hume describes what experience makes available when the tie between cause and effect escapes us. Each definition starts with one object followed by another. One then ranges over similar instances and the other over presentations of the cause to a mind.
 
@@ -245,6 +257,8 @@ theorem twoDefinitions {X T : Type} (a : X) (similar follows : X → Prop)
 
 David Hume · An Enquiry Concerning Human Understanding · [X, Part I, Selby-Bigge §91 (EHU 10.13)](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=a%20mutual%20destruction%20of%20arguments>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-007) · [本章](../../corpus/systems/Hume.md)
+
 When a witness reports a resurrection, Hume weighs the marvel of false testimony against that of the event. The calculation represents the force left in favour of the testimony after deduction. Its whole-number scale and truncation at zero are choices for measuring one side of the comparison.
 
 > a mutual destruction of arguments
@@ -279,6 +293,8 @@ theorem residualForce (f m : Nat) :
 **The circumstances of justice**
 
 David Hume · An Enquiry Concerning the Principles of Morals · [III, Part I (EPM 3.12)](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=extreme%20abundance%20or%20extreme%20necessity>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-008) · [本章](../../corpus/systems/Hume.md)
 
 Hume varies both material circumstances and human dispositions to see when rules of justice cease to serve the public. This argument takes just the cases of extreme abundance and extreme need. The premise connecting loss of utility to suspension of obligation carries the normative inference.
 
@@ -318,7 +334,9 @@ theorem conditionsOfJustice {W : Type} (A N U O : W → Prop)
 
 David Hume · An Enquiry Concerning the Principles of Morals · [Appendix I, argument V (EPM App. 1.18–20)](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=the%20ultimate%20ends%20of%20human%20actions>)
 
-Hume asks the same person why he exercises, wants health and avoids pain. Other answers are possible. The proof follows an actual sequence of ends served by earlier choices and allows it to stop as soon as something is wanted for its own sake.
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-009) · [本章](../../corpus/systems/Hume.md)
+
+Hume asks the same person why he exercises, wants health and avoids pain. Other answers are possible. The proof constructs a finite sequence by moving to a desired end of lower rank whenever the current aim is not wanted for its own sake.
 
 > the ultimate ends of human actions
 
@@ -356,6 +374,8 @@ theorem chainOfEnds {X : Type} (D I : X → Prop) (forSake : X → X → Prop)
 **The vault and the benefit of a system**
 
 David Hume · An Enquiry Concerning the Principles of Morals · [Appendix III (EPM App. 3.5)](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=the%20building%20of%20a%20vault>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-010) · [本章](../../corpus/systems/Hume.md)
 
 Each stone would fall alone. The vault stands through mutual support. Hume uses this image to explain how the public benefit of justice can depend on general observance. The model uses two supporting parts to exhibit a benefit absent from either part in isolation.
 
@@ -395,6 +415,8 @@ theorem vault :
 
 David Hume · Dialogues Concerning Natural Religion · [Part II, Philo (DNR 2.8)](<https://www.gutenberg.org/cache/epub/4583/pg4583.txt#:~:text=an%20architect%20or%20builder>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-011) · [本章](../../corpus/systems/Hume.md)
+
 Philo grants the experienced connection between houses and builders. The likeness of the universe to a house leaves room for conjecture. Requiring every predicate of observed houses to transfer would force the universe itself into that class. This tests a particularly demanding standard of transfer and leaves degrees of resemblance open.
 
 > an architect or builder
@@ -411,11 +433,11 @@ H observed houses · B unrestricted predicate · u universe
 
 **Back-translation**
 
-For any class of observed houses, every predicate true of all its members holds of the universe exactly when the universe belongs to that class.
+For any class and any target, the target satisfies every predicate common to the class if and only if it belongs to the class.
 
 **Scope of the reconstruction**
 
-The reverse test permits membership in the class itself as a predicate. Philo’s discussion of a weaker inference by resemblance cannot be settled by this test.
+To infer membership from unrestricted transfer, the proof takes membership in the class itself as a predicate. Philo’s discussion of a weaker inference by resemblance cannot be settled by this test.
 
 [Lean 4 · limitsOfTransfer](../../corpus/chapters/Hume.lean#L131)
 
@@ -429,6 +451,8 @@ theorem limitsOfTransfer {X : Type} (H : X → Prop) (u : X) :
 **Dividing the tasks of design**
 
 David Hume · Dialogues Concerning Natural Religion · [Part V, Philo (DNR 5.8)](<https://www.gutenberg.org/cache/epub/4583/pg4583.txt#:~:text=to%20prove%20the%20unity%20of%20the%20Deity>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-012) · [本章](../../corpus/systems/Hume.md)
 
 Philo points to the many people who build a house or ship together. The model assigns each task to a designer and compares a single designer with a division of labour. Both arrangements cover all tasks. The example leaves the coordination of their designs unspecified.
 
@@ -465,6 +489,8 @@ theorem onePlan :
 
 David Hume · Dialogues Concerning Natural Religion · [Part X, Philo on Epicurus (DNR 10.24–25)](<https://www.gutenberg.org/cache/epub/4583/pg4583.txt#:~:text=whence%20then%20is%20evil%3F>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-013) · [本章](../../corpus/systems/Hume.md)
+
 Philo recalls the questions of Epicurus about the power and willingness to prevent evil. Given an evil that occurs, granting either capacity or willingness excludes the other if their conjunction guarantees prevention. The guarantee makes explicit the inference at issue in the final question. Judgments about divine character require further grounds.
 
 > whence then is evil?
@@ -497,11 +523,13 @@ theorem evilAndPrevention (A W E : Prop)
 
 ## HUM-014
 
-**Whose opinion sustains coercive rule?**
+**The soldiers’ support for coercive rule**
 
 David Hume · Essays. Of the First Principles of Government · [Of the First Principles of Government, ¶1](<https://www.gutenberg.org/cache/epub/36120/pg36120.txt#:~:text=support%20them%20but%20opinion>)
 
-The ruler may command subjects against their inclination and still rely on the opinion of the soldiers who enforce his orders. The example allows those roles to be filled by different people. It demonstrates how support among the enforcers can coexist with dissent among the governed.
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-014) · [本章](../../corpus/systems/Hume.md)
+
+The ruler may command subjects against their inclination and still rely on the opinion of the soldiers who enforce his orders. The example allows those roles to be filled by different people. A soldier who supports the ruler can enforce an order on a subject who gives the ruler no such support.
 
 > support them but opinion
 
@@ -518,7 +546,7 @@ C(y,x) ⟶ G(y) ∧ O(y) ∧ y ≠ x
 
 **Back-translation**
 
-In a two-person example a governed dissenter is compelled by someone. Everyone who compels anyone is a distinct governed person who supports the ruler by opinion.
+In a two-person model, a subject who does not support the ruler is compelled to obey. Whenever one person compels another, the enforcer is also a subject, supports the ruler by opinion and is distinct from the person compelled.
 
 **Scope of the reconstruction**
 
@@ -538,6 +566,8 @@ theorem opinionAndForce :
 **Five more pounds for everyone**
 
 David Hume · Political Discourses. Of Interest · [Of Interest, three circumstances of interest and the overnight gift (In 9)](<https://www.gutenberg.org/cache/epub/59792/pg59792.txt#:~:text=any%20more%20lenders>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-015) · [本章](../../corpus/systems/Hume.md)
 
 Hume imagines five pounds added overnight to every pocket without an immediate change in interest. Earlier he names the demand for loans, available wealth and profits from commerce. Holding these conditions fixed isolates the increase in money. The model assumes a common rate rule for the two situations and leaves later effects on trade open.
 
@@ -579,6 +609,8 @@ theorem moneyAndInterest {W : Type} (M D L P : W → Nat) (r : Nat → Nat → N
 
 David Hume · The Natural History of Religion · [1757, II, ¶2 (NHR 2.2)](<https://raw.githubusercontent.com/earlytexts/corpus/715f0cb3a15af3d965ba5ae52ae83a155802accd/data/works/hume/nhr/1757.mit>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-016) · [本章](../../corpus/systems/Hume.md)
+
 Hume asks what the supposition of several authors adds when their attributes and operations cannot be distinguished. If the recorded roles coincide, every test of those roles agrees. In the converse direction the proof uses equality with a particular recorded role as a test. Several bearers can still share that role.
 
 > without any distinction of attributes or operations
@@ -615,6 +647,8 @@ theorem indistinguishableRoles {A X : Type} (s : A → X) :
 
 David Hume · An Abstract of a Book Lately Published · [1740, ¶11 (A 11)](<https://raw.githubusercontent.com/earlytexts/corpus/715f0cb3a15af3d965ba5ae52ae83a155802accd/data/works/hume/a/1740.mit>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-017) · [本章](../../corpus/systems/Hume.md)
+
 Adam sees one ball strike another. Hume asks what a comparison of ideas alone could teach him about the second ball. A conceivable alternative counts here as metaphysically possible. That premise rules out a demonstration of the expected motion and thereby blocks the proposed inference from ideas alone.
 
 > the second ball
@@ -632,7 +666,7 @@ C conceivability · P possibility · E motion of second ball · I inference from
 
 **Back-translation**
 
-Allow a conceivable case without motion in the second ball. If whatever is conceivable is possible, a demonstration would require motion in every possible case, and inference from ideas would require a demonstration, neither route succeeds.
+Suppose an impact followed by no motion in the second ball is conceivable and everything conceivable is possible. If demonstration would require motion in every possible case of that impact, and inference by comparing ideas alone would require demonstration, then neither demonstration nor inference by that route is available.
 
 **Scope of the reconstruction**
 
@@ -654,6 +688,8 @@ theorem adamWithoutExperience {X : Type} (C P E : X → Prop) (I D : Prop)
 **Two reports about Sancho’s cask**
 
 David Hume · Of the Standard of Taste · [1757, Sancho episode and following paragraph](<https://raw.githubusercontent.com/earlytexts/corpus/715f0cb3a15af3d965ba5ae52ae83a155802accd/data/works/hume/st/1757.mit>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-018) · [本章](../../corpus/systems/Hume.md)
 
 One of Sancho’s kinsmen reports leather and the other iron. The discovery of a key and thong gives the company a reason to reconsider its laughter. Hume draws on this episode to discuss sensitivity to small or mixed qualities.
 
@@ -700,7 +736,9 @@ theorem jointReports {Taster Note Object : Type}
 
 David Hume · An Enquiry Concerning Human Understanding · [IV, Part II, Selby-Bigge §§29–32](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=the%20future%20will%20resemble%20the%20past>)
 
-Hume asks how experience could establish the very uniformity on which inferences from it depend. Consider a prediction rule allowed to use every previous trial. On the two continuations from HUM-005 it must issue the same forecast. At least one continuation defeats any guarantee of success.
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-019) · [本章](../../corpus/systems/Hume.md)
+
+Hume traces appeals to past experience back to the supposition that the future will resemble the past. The reconstruction lets a forecast use the entire history of n trials. Both continuations in HUM-005 begin with n successes, so this rule gives the same forecast in both. For each rule there is a continuation on which it fails.
 
 > the future will resemble the past
 
@@ -738,6 +776,8 @@ theorem noCertainForecast (n : Nat) (guess : (Nat → Bool) → Bool)
 **Shared expectation with contrary outcomes**
 
 David Hume · An Enquiry Concerning Human Understanding · [V, Part I, Selby-Bigge §§36–38](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=the%20mind%20is%20carried%20by%20custom>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-020) · [本章](../../corpus/systems/Hume.md)
 
 Repeated conjunction and a fresh impression of flame bring the thought of heat to mind. The model holds the disposition and the present cue fixed across two continuations of the observed history. Those conditions are supplied separately since the number of previous trials alone says little about the formation of a habit.
 
@@ -778,9 +818,11 @@ theorem expectationWithoutSuccess (n : Nat) (D Q : (Nat → Bool) → Prop)
 
 ## HUM-021
 
-**Can the expectation alone identify the next outcome?**
+**One expectation and two possible continuations**
 
 David Hume · An Enquiry Concerning Human Understanding · [IV, Part II and V, Part I, Selby-Bigge §§32, 38](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt#:~:text=to%20expect%20heat%20or%20cold>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-021) · [本章](../../corpus/systems/Hume.md)
 
 Section V explains why an expectation arises. Section IV asks what warrants the inference about the event. Combining these questions, the model tests whether the expectation alone identifies the next outcome. The two continuations in HUM-020 give the same expectation and different outcomes.
 
@@ -824,6 +866,8 @@ theorem expectationAndEvent (n : Nat) (D Q : (Nat → Bool) → Prop)
 
 David Hume · An Enquiry Concerning the Principles of Morals · [Appendix I, paragraph beginning “But though reason”](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=end%20totally%20indifferent%20to%20us>)
 
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-022) · [本章](../../corpus/systems/Hume.md)
+
 Knowledge of usefulness tells us which end an action tends to promote. Hume observes that complete indifference to the end would leave us indifferent to the means on that account. Applying this condition to all the relevant ends yields a necessary condition for a preference grounded in utility.
 
 > end totally indifferent to us
@@ -860,6 +904,8 @@ theorem concernForEnds {A Z : Type} (U : A → Z → Prop) (C : Z → Prop) (P :
 **Agreement about tendencies and disagreement in preference**
 
 David Hume · An Enquiry Concerning the Principles of Morals · [Appendix I, same paragraph on reason and humanity](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=a%20preference%20to%20the%20useful>)
+
+[逐条核读](../../corpus/notes/entries/20-Hume.md#hum-023) · [本章](../../corpus/systems/Hume.md)
 
 Hume assigns the discernment of tendencies to reason and the preference for public benefit to humanity. The comparison introduces a second observer indifferent to every end served by an action. Given the first observer’s preference on grounds of utility, the difference can be traced to an end that matters to that observer.
 

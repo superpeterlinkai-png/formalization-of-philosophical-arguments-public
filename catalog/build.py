@@ -1,6 +1,7 @@
 """Build the reading index and a local SQLite database using the standard library."""
 import argparse
 import parallel
+import studies
 import csv
 import json
 from pathlib import Path
@@ -118,6 +119,8 @@ def build(db):
             if callee:
                 db.execute("INSERT INTO dependency VALUES (?,?)", (caller, callee))
     md = ["# Index of reconstructions", "",
+          "[十七位作者](../corpus/systems/README.md) · [逐条核读](../corpus/notes/README.md) · "
+          "[离线阅读器](../corpus/systems/Reader.zip)", "",
           "[Back-translations and semantic review](../corpus/SEMANTICS.md)", "", "[Source readings and additional proofs](../corpus/READINGS.md)", "",
           "[Research articles and verification](../README.md) · [Database and editorial procedure](README.md)", "",
           "[Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)", "",
@@ -224,6 +227,7 @@ def build(db):
         align(key, "\n".join(readings), note)
     if db.execute("SELECT id FROM argument EXCEPT SELECT argument_id FROM alignment").fetchone():
         raise ValueError("Missing back-translation")
+    studies.fill(db)
     db.commit()
     for table in ("theorem", "dependency", "reading", "argument", "proof", "alignment", "passage", "source_reading", "chapter_use", "ethica", "ethica_reference"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])

@@ -1,0 +1,5157 @@
+# 卡尔纳普　逐条核读
+
+[著述与体系](../../systems/Carnap.md) · [总目](../README.md) · [数据](../readings/11-Carnap.jsonl)
+
+每组先列原典位置和本段的论证。编号下是按公式所作的中文回译，末段交代取值、所加的假设或被省略的步骤。编号沿用主库行号或分章号，按段落关系排列。同组条目可合读。原文短语用来定位，释义中的符号和条件可从 Lean 声明回查。
+
+## 把一条构造规则接到下一条
+
+[1928 年德文转写本 §§1–2，第 1–2 页，详论见 §35](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=13>)
+
+> die Zurückführbarkeit ist also transitiv
+
+从少数概念出发，逐级给各门科学的概念找到位置。这里先说明涉及一个对象的话可以怎样逐句改写。给每句都找到译句之后，卡尔纳普还要求能提出一条通用的翻译规则。
+
+### 3196
+
+推论　[`reductionTransitive`](../../PhilosophyLean/LanguageConstruction.lean#L401)
+
+若上层每式在中层都有逐赋值同真的译式，中层每式在基础层也有，就能为上层每式找到这样的基础层译式。
+
+~~~text
+∀(W, A, B, C : 𝒰) (high : Vocabulary(W, A)) (mid : Vocabulary(W, B)) (base : Vocabulary(W, C)) . ReducibleTo(high, mid) ⟶ ReducibleTo(mid, base) ⟶ ReducibleTo(high, base)
+~~~
+
+**范围**　译式依原式选定，在所有赋值下通用。这里用有限真值公式，给出统一构造规则的一种做法见 3206。
+
+### 3197
+
+概念与条件　[`scaledOrder`](../../PhilosophyLean/LanguageConstruction.lean#L1332)
+
+取正整数 a、b、c、d。若以 b、d 作分母，交叉乘积 ad 大于 cb，恰好等于任意通分至 bx＝dy 都有 ax 大于 cy。
+
+~~~text
+∀(a, b, c, d : Pos) . val(c) · val(b) < val(a) · val(d) ↔ (∀(x, y : Pos) . val(b) · val(x) = val(d) · val(y) ⟶ val(c) · val(y) < val(a) · val(x))
+~~~
+
+**范围**　原例所用的自然数从一开始。容许 x、y 同取零会使右边的严格比较失败。
+
+### 3198
+
+推论　[`sectionTwo`](../../PhilosophyLean/LanguageConstruction.lean#L1345)
+
+任取正整数 x、y，只要 7x＝5y 就有 3x 大于 2y。
+
+~~~text
+∀(x, y : Pos) . 7 · val(x) = 5 · val(y) ⟶ 2 · val(y) < 3 · val(x)
+~~~
+
+**范围**　3/7 大于 2/5 的这句译文已不含分数。书中随后谈实数的还原，所需构造更多。
+
+## 共同起点与对象的种类
+
+[§§4–5，第 4–6 页，对读 §§23–25](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=16>)
+
+> ein einheitliches Gegenstandsgebiet
+
+说一个国家能从心理过程构造出来，意味着相关陈述可以回译。国家存续中承担它的人会更替。§5 又以宽义的对象与概念相配，概念本身所对应的对象须和落在概念之下的各项分开。
+
+### 3199
+
+推论　[`commonBasis`](../../PhilosophyLean/LanguageConstruction.lean#L1532)
+
+两套词汇各具备到同一基础的构造规则，则标明来源合在一起后，一切真值组合也能还原到这个基础。
+
+~~~text
+∀(W, A, B, C : 𝒰) (v : Vocabulary(W, A)) (u : Vocabulary(W, B)) (z : Vocabulary(W, C)) (d : Constitution(v, z)) (e : Constitution(u, z)) . ReducibleTo(joint(v, u), z)
+~~~
+
+**范围**　能混用两套现成原子。跨种类的新关系还得另给译法。
+
+### 3200
+
+推论　[`parallelReadings`](../../PhilosophyLean/LanguageConstruction.lean#L1538)
+
+按给定对应从对象符号取得概念符号的赋值，与先按对应改写公式再赋值，逐式得出同一真假。
+
+~~~text
+∀(W, A, B : 𝒰) (objectOf : A → B) (v : Vocabulary(W, B)) (w : W) (p : Formula(A)) . eval(λ(a : A) . v(w, objectOf(a)), p) = eval(v(w), recode(objectOf, p))
+~~~
+
+**范围**　对应函数先给。卡尔纳普更进一步称概念与其对象同一，并交代这里略去论证。
+
+## 年龄和年龄差
+
+[§10，第 11–12 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=22>)
+
+> a ist 20 Jahre alt
+
+从二十岁和二十一岁读出大一岁，反推时已经丢了信息。这里先查这一推断，后面才问一种关系脱去内容与项名还留下哪些规定。
+
+### 3201
+
+反例　[`ageGapLoss`](../../PhilosophyLean/LanguageConstruction.lean#L1544)
+
+只留第二位比第一位大一岁这一项，无法回译第一位二十岁。
+
+~~~text
+¬ReducibleTo(λ(w : ℕ × ℕ) (x : 𝟙) . decide(π₁(w) = 20), λ(w : ℕ × ℕ) (x : 𝟙) . decide(π₂(w) = π₁(w) + 1))
+~~~
+
+**范围**　书中给二十与二十一。模型另取三十与三十一，比较项相同而待译句异真。
+
+## 关系图中保存的规定
+
+[§§11–12，第 13–15 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=24>)
+
+> Gleichaltrigkeit
+
+卡尔纳普把同龄关系作为对称关系的例子。连接用箭头表示时，自环和双向箭头各有功用。图上的名字可以抹去，任两点间有没有箭头仍要逐一对得上。
+
+### 3467
+
+辅助引理　[`symmetry_iff`](../../PhilosophyLean/Carnap.lean#L34)
+
+给定两关系的同构，其中一个对称，当且仅当另一个也对称。
+
+~~~text
+∀(α : 𝒰[u]) (β : 𝒰[v]) (R : α → α → Prop) (S : β → β → Prop) (iso : RelationIso(R, S)) . IsSymmetric(R) ↔ IsSymmetric(S)
+~~~
+
+**范围**　两个方向借正反向的对应搬运，不限于书中同龄的例子。
+
+### 3468
+
+反例　[`symmetry_alone_does_not_fix_structure`](../../PhilosophyLean/Carnap.lean#L48)
+
+在两点上，相等与不等都对称，却没有联系这两种关系的同构。
+
+~~~text
+IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) ∧ ¬Nonempty(RelationIso(λ(x, y : 𝔹) . x = y, λ(x, y : 𝔹) . x ≠ y))
+~~~
+
+**范围**　相等在两点各有自环，不等没有。只查对称还认不出整张图。
+
+## 没有站名的铁路图
+
+[§§13–16，第 16–21 页。德文第一份 PDF 中第 18 页排在 PDF 第 36 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=28>)
+
+> europäisch-asiatischen Bahnnetzes
+
+从无名图的线路和接续认回站名。若遍查仍有两站分不开，书中建议再添道路网、电话网。§15 还要求经验上查明至少有一站符合，且只有一站符合。
+
+### 3202
+
+推论　[`designationFixed`](../../PhilosophyLean/LanguageConstruction.lean#L414)
+
+若一个条件在同一关系的任意自同构下从原点传到像点，又唯一挑出甲，则这些自同构都把甲送回甲。
+
+~~~text
+∀(A : 𝒰) (R : A → A → Prop) (P : A → Prop) . (∀(i : RelationIso(R, R)) (x : A) . P(x) ⟶ P(forward(i, x))) ⟶ (∀(a : A) . Describes(P, a) ⟶ (∀(i : RelationIso(R, R)) . forward(i, a) = a))
+~~~
+
+**范围**　先假定不变性与唯一指认。证明交代它们对换名的约束。
+
+### 3203
+
+推论　[`mapAlignment`](../../PhilosophyLean/LanguageConstruction.lean#L1554)
+
+若目标图每站都能由某个在自同构下保持的条件唯一挑出，则任意两种从第一图到目标图的同构逐站给出同一对应。
+
+~~~text
+∀(A, B : 𝒰) (R : A → A → Prop) (S : B → B → Prop) (i, j : RelationIso(R, S)) . (∀(b : B) . ∃(p : B → Prop) . Describes(p, b) ∧ (∀(k : RelationIso(S, S)) (y : B) . p(y) ⟶ p(forward(k, y)))) ⟶ (∀(a : A) . forward(i, a) = forward(j, a))
+~~~
+
+**范围**　两种对法都已给定。是否真有这样的对法与条件，要检查网络。
+
+### 3204
+
+反例　[`indistinguishablePair`](../../PhilosophyLean/LanguageConstruction.lean#L420)
+
+两点之间只登记相等关系，凡在自同构下保持的条件都无法只挑出第一点。
+
+~~~text
+∀(P : 𝔹 → Prop) . (∀(i : RelationIso(Eq, Eq)) (x : 𝔹) . P(x) ⟶ P(forward(i, x))) ⟶ ¬Describes(P, false)
+~~~
+
+**范围**　交换两点仍保存关系。此例限于没有另加线路的图。
+
+## 从笔迹追到动作和表达
+
+[§19，第 24 页，对读 §§20–21、24](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=34>)
+
+> Bewegungen der Hand
+
+纸上的线条、执笔的动作、动作所表达的心理过程在书中分占不同的位置。另有由字样「罗马」到一座城市的指称关系。卡尔纳普说明从笔迹作推断要靠动作留下的形态特征。
+
+### 3205
+
+推论　[`viaUnique`](../../PhilosophyLean/LanguageConstruction.lean#L436)
+
+若前一关系和后一关系对各自的起项都至多给出一个终项，借中间项接成的关系也至多给出一个终项。
+
+~~~text
+∀(A, B, C : 𝒰) (r : A → B → Prop) (s : B → C → Prop) . SingleValued(r) ⟶ SingleValued(s) ⟶ SingleValued(Via(r, s))
+~~~
+
+**范围**　两处单值性是假设。关系合成本身不保证笔迹能唯一显出心情，也未要求处处有对应。
+
+## 构造定义怎样用于整句
+
+[§35，第 46–48 页，对读 §§26–27、38](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=58>)
+
+> eine Übersetzungsregel
+
+严格规定还原时，范围延至留有空位的命题函数。译前译后须在各个可许的填法上同真同假。基础项可以继续出现，译文要消去的是正在构造的那一项。
+
+### 3206
+
+推论　[`translationSound`](../../PhilosophyLean/LanguageConstruction.lean#L455)
+
+给每个上层原子一条在所有赋值下正确的基础层译法，照原来的联结方式逐项替换，可在每个赋值下保全整式的值。
+
+~~~text
+∀(W, A, B : 𝒰) (high : Vocabulary(W, A)) (low : Vocabulary(W, B)) (c : Constitution(high, low)) (p : Formula(A)) (w : W) . eval(high(w), p) = eval(low(w), replaceAtoms(rule(c), p))
+~~~
+
+**范围**　对原子、否定、析取与联合否定生成的公式归纳。规则的逐原子正确性由构造资料保证。
+
+### 3469
+
+推论　[`yieldsReduction`](../../PhilosophyLean/LanguageConstruction.lean#L460)
+
+已有这套逐原子构造规则，就满足每个上层公式各有同值译式的要求。
+
+~~~text
+∀(W, A, B : 𝒰) (high : Vocabulary(W, A)) (low : Vocabulary(W, B)) (c : Constitution(high, low)) . ReducibleTo(high, low)
+~~~
+
+**范围**　用同一规则为每式产出译式，许可的构式同 3206。
+
+## 巴黎和月亮填入同一个空位
+
+[§§28–31，第 37–42 页，补类见 §33 第 44 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=49>)
+
+> ein zulässiges Argument
+
+把汉堡填进「……是德国的一座城市」得真，巴黎得假。照此书规定，月亮连这个空位也不能填。到「感激的」分别用于人、眼神和信件时，单凭词形也很难数清究竟有几个条件在用。
+
+### 3207
+
+概念与条件　[`relativeComplement`](../../PhilosophyLean/LanguageConstruction.lean#L2029)
+
+代入某项得到真或得到假，当且仅当这项是准许的变元值。
+
+~~~text
+∀(A, I : 𝒰) (f : I → A → Option(𝔹)) (i : I) (a : A) . f(i, a) = some(true) ∨ f(i, a) = some(false) ↔ accepts(f, i, a)
+~~~
+
+**范围**　类与补类合起来覆盖可代入的域。无读数指这次代入不成有义句。
+
+### 3208
+
+推论　[`typedSpheres`](../../PhilosophyLean/LanguageConstruction.lean#L2039)
+
+若能填入恰由位置和对象同型决定，有一处都能填的两对象就处处同进退，与它们分别同域的对象也全相同。
+
+~~~text
+∀(A, B, I : 𝒰) (f : I → A → Option(𝔹)) (slot : I → B) (kind : A → B) . (∀(i : I) (a : A) . accepts(f, i, a) ↔ slot(i) = kind(a)) ⟶ (∀(a, b : A) . related(f, a, b) ⟶ (∀(j : I) . accepts(f, j, a) ↔ accepts(f, j, b)) ∧ (∀(c : A) . related(f, a, c) ↔ related(f, b, c)))
+~~~
+
+**范围**　每项和每个位置各有唯一类型。§29 提及类型论，模型把这里用到的约束具体写出。
+
+### 3209
+
+反例　[`nontransitive`](../../PhilosophyLean/LanguageConstruction.lean#L2056)
+
+中项可填两个位置，左右两项各只可填一个不同位置。前两项与后两项分别共用过位置，首尾却没有。
+
+~~~text
+related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ ¬related(overlap, some(false), some(true))
+~~~
+
+**范围**　这个重叠表撤去了上条的类型条件，提示 §30 所论同词多义的影响。
+
+## 代表变了，所指保持
+
+[§32，第 42–43 页，参看 §§35、40、43–45](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=54>)
+
+> Extensionszeichen
+
+若同外延的命题函数可以任意换用，才好用一个外延记号替它们行事。书中用一般蕴涵来说明。模型改拿若干正整数对所规定的同一分数关系测试这种换用。
+
+### 3210
+
+概念与条件　[`throughMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L2064)
+
+一项判断能化作只以所指为参数的某个谓词，当且仅当所指相同的表达在这判断中可以互换而不变真假。
+
+~~~text
+∀(A, B : 𝒰) (sense : A → B) (P : A → Prop) . (∃(Q : B → Prop) . ∀(x : A) . P(x) ↔ Q(sense(x))) ↔ (∀(x, y : A) . sense(x) = sense(y) ⟶ (P(x) ↔ P(y)))
+~~~
+
+**范围**　从不变性可取「有这样一个表达通过检验」作谓词。所得谓词还会量化表达，未给基础语言里的译文。
+
+### 3211
+
+概念与条件　[`fractionContext`](../../PhilosophyLean/LanguageConstruction.lean#L2078)
+
+对正整数对的判断能只凭它所给的分数关系决定，当且仅当交叉乘积相等的代表对在这判断中可以互换。
+
+~~~text
+∀(P : Rep → Prop) . (∃(Q : G → Prop) . ∀(r : Rep) . P(r) ↔ Q(denote(r))) ↔ (∀(a, b, c, d : Pos) . val(a) · val(d) = val(c) · val(b) ⟶ (P(⟨a, b⟩) ↔ P(⟨c, d⟩)))
+~~~
+
+**范围**　用的是任意关系谓词，须有额外句法说明才能写成限定语言的表达式。
+
+### 3212
+
+反例　[`numeratorExposed`](../../PhilosophyLean/LanguageConstruction.lean#L2092)
+
+没有对关系本身的判断能逐一认出代表对的首项等于二。
+
+~~~text
+¬(∃(Q : G → Prop) . ∀(r : Rep) . val(π₁(r)) = 2 ↔ Q(denote(r)))
+~~~
+
+**范围**　二与七、四与十四给同一关系，首项却不同。「分子等于二」在这里讲的是写法。
+
+## 以正整数对上的关系表示分数
+
+[§40，第 55 页，回看 §35 第 47 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=66>)
+
+> 3x = 2y
+
+§35 举七分之二，要求给出一般改写办法。§40 实际写的是三分之二。令 a/b 表示满足 bx＝ay 的正整数对 x、y 所成的关系，就能检验不同写法是否还落在同一外延上。
+
+### 3489
+
+辅助引理　[`graphTransfer`](../../PhilosophyLean/LanguageConstruction.lean#L1355)
+
+若 ad＝cb，每一满足 bx＝ay 的正整数对也满足 dx＝cy。
+
+~~~text
+∀(a, b, c, d, x, y : Pos) . val(a) · val(d) = val(c) · val(b) ⟶ graph(a, b, x, y) ⟶ graph(c, d, x, y)
+~~~
+
+**范围**　把等式乘进原关系再消去正因子。单次只推一个包含方向。
+
+### 3213
+
+概念与条件　[`graphEquality`](../../PhilosophyLean/LanguageConstruction.lean#L1366)
+
+两关系在一切正整数对上同真同假，当且仅当 ad＝cb。
+
+~~~text
+∀(a, b, c, d : Pos) . (∀(x, y : Pos) . graph(a, b, x, y) ↔ graph(c, d, x, y)) ↔ val(a) · val(d) = val(c) · val(b)
+~~~
+
+**范围**　反推时把第一组代表 a、b 自己填入两个关系。
+
+### 3214
+
+例证　[`twoSevenths`](../../PhilosophyLean/LanguageConstruction.lean#L1511)
+
+对两个任意项 s、t，检验是否属于 2/7 所给关系的原子句，回译后正是 7s＝2t。
+
+~~~text
+∀(s, t : Term) . back(matrix(atom(atPair(num(Subtype.mk(2, of_decide_eq_true(Eq.refl(true)))), num(Subtype.mk(7, of_decide_eq_true(Eq.refl(true)))), s, t)))) = matrix(atom(eq(mul(num(Subtype.mk(7, of_decide_eq_true(Eq.refl(true)))), s), mul(num(Subtype.mk(2, of_decide_eq_true(Eq.refl(true)))), t))))
+~~~
+
+**范围**　这里证明两种写出的句式相同，代入后的真值另由 3490 核查。
+
+### 3215
+
+概念与条件　[`allFractions`](../../PhilosophyLean/LanguageConstruction.lean#L1497)
+
+对每个形如正整数比的关系均成立，等价于对任意两正整数所给的关系均成立。
+
+~~~text
+∀(P : (Pos → Pos → Prop) → Prop) . (∀(g : Pos → Pos → Prop) . fractionGraph(g) ⟶ P(g)) ↔ (∀(a, b : Pos) . P(graph(a, b)))
+~~~
+
+**范围**　分数的范围在这里正由能这样表示的关系规定。重复表示容许保留。
+
+### 3216
+
+推论　[`representativeIndependent`](../../PhilosophyLean/LanguageConstruction.lean#L1504)
+
+若 ad＝cb，则任意取关系为参数的谓词，在 a/b、c/d 两个表示下同真同假。
+
+~~~text
+∀(a, b, c, d : Pos) . val(a) · val(d) = val(c) · val(b) ⟶ (∀(P : (Pos → Pos → Prop) → Prop) . P(graph(a, b)) ↔ P(graph(c, d)))
+~~~
+
+**范围**　以关系作论元才能直接用外延相等替换，代表对的第一项不是这种论元。
+
+## 从分数原子句到带量词的语句
+
+[§35，第 47 页，参照 §§2、40](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=58>)
+
+> zu jeder Aussagefunktion
+
+取可逐个列出的构式来落实「每个」。从分数关系的应用、相等和比较，进到真值联结，再让正整数变元受量词约束。末一项为自由变元的任意取值都保留译前译后的符合条件。
+
+### 3490
+
+辅助引理　[`atomProof`](../../PhilosophyLean/LanguageConstruction.lean#L1420)
+
+无论正整数怎样赋值，混合语言的原子条件成立，当且仅当消去分数记号后基本算术检验为真。
+
+~~~text
+∀(w : Env) (p : Mixed) . meaning(w, p) ↔ base(w, eraseAtom(p)) = true
+~~~
+
+**范围**　原有等式和小于式原样保留。关系应用、同一与比较分别改写。
+
+### 3491
+
+推论　[`fullMatrix`](../../PhilosophyLean/LanguageConstruction.lean#L1444)
+
+在这一算术片段里，每个混合原子组成的真值公式都有纯基本原子组成的公式在一切赋值下同真。
+
+~~~text
+ReducibleTo(high, base)
+~~~
+
+**范围**　按统一的原子译法替换。这里只看量词以内的真值组合。
+
+### 3217
+
+推论　[`exhaustive`](../../PhilosophyLean/LanguageConstruction.lean#L1470)
+
+对由上述组合再加正整数全称量词得到的每句，在任意赋值下，上层满足原句当且仅当下层满足回译句。
+
+~~~text
+∀(p : Sentence(Mixed)) (w : Env) . satisfies(high, w, p) ↔ satisfies(base, w, back(p))
+~~~
+
+**范围**　归纳范围由语法列全。分数量词另见 3229。
+
+## 「只有一和自己」的读法
+
+[§39，第 53 页，参看 §35 第 47 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=64>)
+
+> nur 1 und x als Teiler
+
+素数用来说明怎样从「x 是素数」这样的句式给出使用定义。若把其中的「只有」译作排除所有别的正因数，还要核对一和自身能否重合。
+
+### 3218
+
+例证　[`onePasses`](../../PhilosophyLean/LanguageConstruction.lean#L1485)
+
+有正整数满足上述排除条件，却不满足「大于一且满足该条件」。
+
+~~~text
+∃(n : Pos) . divisorClause(n) ∧ ¬(1 < val(n) ∧ divisorClause(n))
+~~~
+
+**范围**　取一。只在把原句读成全称限制时才有这个落差。
+
+### 3219
+
+概念与条件　[`exactRepair`](../../PhilosophyLean/LanguageConstruction.lean#L1583)
+
+正整数恰有两个不同正因数，等价于它大于一且每个正因数只可能是一或自身。
+
+~~~text
+∀(n : Pos) . twoDivisors(n) ↔ 1 < val(n) ∧ divisorClause(n)
+~~~
+
+**范围**　用到一与自身总是因数。二者有别把自然语句可能暗含的数目要求写了出来。
+
+### 3220
+
+推论　[`onlyException`](../../PhilosophyLean/LanguageConstruction.lean#L1606)
+
+满足排除条件却没有恰好两个不同正因数，当且仅当这正整数就是一。
+
+~~~text
+∀(n : Pos) . divisorClause(n) ∧ ¬twoDivisors(n) ↔ val(n) = 1
+~~~
+
+**范围**　范围沿用 §2 的正整数，例外只此一个。
+
+## 把分数关系串起来
+
+[§34，第 46 页，配合 §40 第 55 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=57>)
+
+> Relationsprodukt
+
+§34 的关系积要求有一个前后接得上的中项。拿它试算 §40 的正分数，若中项只能填正整数，就可能断在半途。下面是项目对书中例子的延伸。
+
+### 3221
+
+反例　[`missingMiddle`](../../PhilosophyLean/LanguageConstruction.lean#L2104)
+
+把 2/1 与 1/2 的分子、分母各自相乘，所得关系收进一与一。直接合成原来两关系却收不进。
+
+~~~text
+[a : Pos ≔ Subtype.mk(1, of_decide_eq_true(Eq.refl(true)))] [b : Pos ≔ Subtype.mk(2, of_decide_eq_true(Eq.refl(true)))] graph(times(b, a), times(a, b), a, a) ∧ ¬Via(graph(b, a), graph(a, b), a, a)
+~~~
+
+**范围**　第一步就得为一等于二乘中项找到正整数解。
+
+### 3222
+
+推论　[`productGraph`](../../PhilosophyLean/LanguageConstruction.lean#L2117)
+
+允许先把两端同乘某个正整数再找中项，则 a/b 与 c/d 这样合成的关系正是 ac/bd 所给的关系。
+
+~~~text
+∀(a, b, c, d : Pos) . product(graph(a, b), graph(c, d)) = graph(times(a, c), times(b, d))
+~~~
+
+**范围**　放大倍数可随所查端点选。由乘积关系回证时可取 a 作倍数。
+
+### 3223
+
+推论　[`inverseGraph`](../../PhilosophyLean/LanguageConstruction.lean#L2140)
+
+对调 a/b 关系中两个位置恰得 b/a 的关系。
+
+~~~text
+∀(a, b : Pos) . converse(graph(a, b)) = graph(b, a)
+~~~
+
+**范围**　分子也规定为正，才能直接放到分母位置。
+
+## 在复合项里逐层消去分数
+
+[§§35、38–40，第 47、51–55 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=66>)
+
+> Relationen zwischen natürlichen Zahlen
+
+比起只核一个分数的定义，翻译更长的句子还须交代算术运算如何嵌入，正整数对换一种写法后哪些判断保持。这里暂只添入乘积和倒数。
+
+### 3224
+
+推论　[`compileExpr`](../../PhilosophyLean/LanguageConstruction.lean#L2167)
+
+任给正整数赋值及各变元的代表项对，先把项对读为关系再逐层取倒数、乘积，和先算项对再读成关系，结果相同。
+
+~~~text
+∀(w : Env) (r : Terms) (e : Expr) . meaningOf(λ(i : ℕ) . read(w, r(i)), e) = read(w, translate(r, e))
+~~~
+
+**范围**　乘法沿用 3222 的放大规则。归纳按表达式各层进行。
+
+### 3225
+
+推论　[`translateApplication`](../../PhilosophyLean/LanguageConstruction.lean#L2180)
+
+把这样得到的分数项应用于两个正整数项，成立当且仅当消去分数后的乘法等式为真。
+
+~~~text
+∀(w : Env) (r : Terms) (e : Expr) (x, y : Term) . meaningOf(λ(i : ℕ) . read(w, r(i)), e, value(w, x), value(w, y)) ↔ base(w, eraseAtom(applied(r, e, x, y))) = true
+~~~
+
+**范围**　整项先变成一对，最后一步仍用 3490 的原子译法。
+
+### 3226
+
+推论　[`substituteRepresentatives`](../../PhilosophyLean/LanguageConstruction.lean#L2186)
+
+在同一赋值下，若两组输入的对应代表对交叉乘积都相等，任意复合项的关系经任意关系谓词检验都同真同假。
+
+~~~text
+∀(w : Env) (r, t : Terms) . (∀(i : ℕ) . val(value(w, π₁(r(i)))) · val(value(w, π₂(t(i)))) = val(value(w, π₁(t(i)))) · val(value(w, π₂(r(i))))) ⟶ (∀(e : Expr) (Q : G → Prop) . Q(read(w, translate(r, e))) ↔ Q(read(w, translate(t, e))))
+~~~
+
+**范围**　这里只说明换代表保持结果，无须声称每个高阶谓词已有基础语言译法。
+
+## 连分数变元一起改写
+
+[§35，第 47 页，参照 §§2、40](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=58>)
+
+> des Bruches 2/7
+
+若要改写的是「每一个分数」或「有某个分数」，得逐一保证遍历范围、量词先后和自由变元的位置。先利用正分数关系给加法与比较找规则，再检验量化后的语句。这一层的正整数语言已加上加法。
+
+### 3227
+
+推论　[`sumRule`](../../PhilosophyLean/LanguageConstruction.lean#L3805)
+
+把待验的一对同倍放大，让放大后的分母为两关系共用，放大后的分子为所得两分子之和。取遍这样的对，正得 (ad＋cb)/(bd) 的关系。
+
+~~~text
+∀(a, b, c, d : Pos) . sumGraph(graph(a, b), graph(c, d)) = graph(plus(times(a, d), times(c, b)), times(b, d))
+~~~
+
+**范围**　存在合适倍数就够。把放大省掉会限制可用的公分母。
+
+### 3499
+
+概念与条件　[`largerGraph`](../../PhilosophyLean/LanguageConstruction.lean#L3831)
+
+能找一个共同分母使 a/b 所给分子大于 c/d 所给分子，当且仅当 ad 大于 cb。
+
+~~~text
+∀(a, b, c, d : Pos) . larger(graph(a, b), graph(c, d)) ↔ val(c) · val(b) < val(a) · val(d)
+~~~
+
+**范围**　这里要求存在一个，3197 要求每个。交叉相乘让两种检验有了共同判据。
+
+### 3228
+
+推论　[`pairMeaning`](../../PhilosophyLean/LanguageConstruction.lean#L3885)
+
+按正整数对解释自由分数变元后，任意分数项所给关系等于分别算出新分子、分母再组成的关系。
+
+~~~text
+∀(w, u : Env) (p : FractionTerm) . evaluate(w, graphs(u), p) = graph(number(w, u, π₁(pair(p))), number(w, u, π₂(pair(p))))
+~~~
+
+**范围**　项准许嵌套加法、乘法、倒数，也能直接引入整数项之比。
+
+### 3500
+
+辅助引理　[`enterPair`](../../PhilosophyLean/LanguageConstruction.lean#L3944)
+
+在旧赋值前先放分母再放分子，按相邻两项读成关系，恰等于先读旧表再在头部放新关系。
+
+~~~text
+∀(u : Env) (a, b : Pos) . graphs(push(a, push(b, u))) = enter(graph(a, b), graphs(u))
+~~~
+
+**范围**　旧的各对都后移两格，原来那列正整数变元另行保留。
+
+### 3501
+
+辅助引理　[`applicationStep`](../../PhilosophyLean/LanguageConstruction.lean#L3952)
+
+两个正整数项在任意分数项给出的关系中相配，当且仅当相应的下层交叉乘积等式成立。
+
+~~~text
+∀(w, u : Env) (p : FractionTerm) (x, y : Term) . highTruth(w, graphs(u), app(p, x, y)) ↔ lowTruth(w, u, lower(app(p, x, y)))
+~~~
+
+**范围**　连接 3228 与既有的单次应用译法。
+
+### 3229
+
+推论　[`eliminateFractionQuantifiers`](../../PhilosophyLean/LanguageConstruction.lean#L3963)
+
+在这套句法中，逐一把全称或存在分数量词换成同种的两个正整数量词，改写所得句子与原句在相应赋值下同真。
+
+~~~text
+∀(p : High) (w, u : Env) . highTruth(w, graphs(u), p) ↔ lowTruth(w, u, lower(p))
+~~~
+
+**范围**　外层绑定分母，内层绑定分子。量化的关系只取正分数关系，另有正整数全称量词和真值联结。
+
+### 3230
+
+推论　[`quantifiedSubstitution`](../../PhilosophyLean/LanguageConstruction.lean#L3997)
+
+若两张赋值表每对代表的交叉乘积相等，原正整数赋值不变，则任一回译式在两表下同真同假。
+
+~~~text
+∀(p : High) (w, u, t : Env) . (∀(i : ℕ) . val(u(i · 2)) · val(t(i · 2 + 1)) = val(t(i · 2)) · val(u(i · 2 + 1))) ⟶ (lowTruth(w, u, lower(p)) ↔ lowTruth(w, t, lower(p)))
+~~~
+
+**范围**　自由分数可改写，原句内部已绑定的分数仍按自己的量词遍历。
+
+## 从「人都有死」到相信一句话
+
+[§§43–45，第 59、61–63 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=73>)
+
+> x homo est
+
+§43 把关于人的普遍蕴涵放进「我相信」后，同外延的词还可否替换就有了疑问。§45 按字样、意义、所指分开检查，信念例已换成有东西满足该条件。德文与拉丁文在此算同义，「有理性的动物」只假定与它们同外延。
+
+### 3231
+
+例证　[`beliefGap`](../../PhilosophyLean/LanguageConstruction.lean#L2198)
+
+前两种表达共用一个意义号，其余用另一个，全都取同一外延号。只接受前两项能由意义号决定，却不能只由外延号决定。
+
+~~~text
+[content : ℕ → 𝔹 ≔ λ(i : ℕ) . decide(i < 2)] [ext : ℕ → 𝔹 ≔ λ(x : ℕ) . true] [believed : ℕ → Prop ≔ λ(i : ℕ) . content(i) = true] (∃(Q : 𝔹 → Prop) . ∀(i : ℕ) . believed(i) ↔ Q(content(i))) ∧ ¬(∃(Q : 𝔹 → Prop) . ∀(i : ℕ) . believed(i) ↔ Q(ext(i)))
+~~~
+
+**范围**　两种编号和接受范围都由模型给定。自然数二以后的项重复第三类。
+
+### 3232
+
+推论　[`humanMatrices`](../../PhilosophyLean/LanguageConstruction.lean#L2627)
+
+两个谓词逐项同外延时，无论问满足者是否都有死，还是问是否有满足者，替换前后各自同真。
+
+~~~text
+∀(A, E : 𝒰) (human : A → E → Prop) (mortal : E → Prop) (i, j : A) . (∀(x : E) . human(i, x) ↔ human(j, x)) ⟶ ((∀(x : E) . human(i, x) ⟶ mortal(x)) ↔ (∀(x : E) . human(j, x) ⟶ mortal(x))) ∧ ((∃(x : E) . human(i, x)) ↔ (∃(x : E) . human(j, x)))
+~~~
+
+**范围**　核的是被相信的两种语句，尚未把相信这个动作加进去。
+
+### 3233
+
+反例　[`separateBeliefs`](../../PhilosophyLean/LanguageConstruction.lean#L2636)
+
+令存在信念报告接受前两项，全称信念报告只接受第一项。前一报告能由意义号决定，后一报告不能。
+
+~~~text
+[sense : ℕ → 𝔹 ≔ λ(i : ℕ) . decide(i < 2)] [universal : ℕ → Prop ≔ λ(i : ℕ) . i = 0] [existential : ℕ → Prop ≔ λ(i : ℕ) . sense(i) = true] (∃(R : 𝔹 → Prop) . ∀(i : ℕ) . existential(i) ↔ R(sense(i))) ∧ ¬(∃(R : 𝔹 → Prop) . ∀(i : ℕ) . universal(i) ↔ R(sense(i)))
+~~~
+
+**范围**　后一报告在这里被特意设成认字样。仅据存在句的同义替换效果，推不出另一报告怎样接受替换。
+
+## 把每项的基本事态译出来
+
+[§§46–48，第 64–67 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=78>)
+
+> Wärmegleichgewicht
+
+科学著作往往用日常文字，卡尔纳普先换用事态和条件来表述还原要求。以热平衡为例，两个物体若直接接触，或借别的物体间接接触，看有无升温或降温。
+
+### 3234
+
+概念与条件　[`elementaryCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L2651)
+
+新旧词汇合起来的任一真值公式能译回旧词汇，当且仅当每个新原子各有一个旧公式对所有情形和赋值都同真。
+
+~~~text
+∀(W, A, B : 𝒰) (v : Vocabulary(W, A)) (u : Vocabulary(W, B)) . ReducibleTo(joint(v, u), u) ↔ (∀(a : A) . ∃(q : Formula(B)) . ∀(w : W) . v(w, a) = true ↔ eval(u(w), q) = true)
+~~~
+
+**范围**　由逐项存在转向一套同时选定的规则，证明调用经典选择。它没有提供寻找译式的算法。
+
+### 3235
+
+概念与条件　[`equilibriumTest`](../../PhilosophyLean/LanguageConstruction.lean#L2678)
+
+两种接触各查升温与降温，所写的合并否定式为真，当且仅当四个条件全假。
+
+~~~text
+∀(E : 𝒰) (u : (E × E) × (𝔹 × 𝔹) → 𝔹) (p : E × E) . eval(u, equilibriumRule(p)) = true ↔ (∀(i, j : 𝔹) . u(⟨p, ⟨i, j⟩⟩) = false)
+~~~
+
+**范围**　四项说的是若接触会有何变化。没有实际接触过，单凭这一点还不能填上四个假。
+
+## 气压表与认识的先后
+
+[§49，第 67–69 页，参照 §§53–54](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=78>)
+
+> hohem Barometerstand
+
+在书中的例子里，气压高和表读数高互为条件。通常凭先看到的读数认出气压。§49 随后提到艺术风格可以直观认出，仍须有可能回到可理性检验的标志。
+
+### 3236
+
+推论　[`instrumentPriority`](../../PhilosophyLean/LanguageConstruction.lean#L2697)
+
+假定表读数高与气压高处处互推，且通常先知读数。读数因而是气压的标志。高气压仍足以推出读数高，却不满足反过来作标志的要求。
+
+~~~text
+∀(W : 𝒰) (s, p : W → Prop) (i, j : ℕ) . (∀(w : W) . s(w) ↔ p(w)) ⟶ i < j ⟶ mark(s, p, i, j) ∧ (∀(w : W) . p(w) ⟶ s(w)) ∧ ¬mark(p, s, j, i)
+~~~
+
+**范围**　自然数只表认识的先后。仪器可靠性由前提给出。
+
+### 3492
+
+辅助引理　[`signTest`](../../PhilosophyLean/LanguageConstruction.lean#L2709)
+
+有限标志表作析取得真，当且仅当表中至少一项为真。
+
+~~~text
+∀(B : 𝒰) (b : B) (v : B → 𝔹) (signs : List(B)) . eval(v, someSign(b, signs)) = true ↔ (∃(i : B) . i ∈ signs ∧ v(i) = true)
+~~~
+
+**范围**　给空表留一个自相矛盾的式子，故空表从不报真。
+
+### 3237
+
+概念与条件　[`perfectExactlyWhenCovered`](../../PhilosophyLean/LanguageConstruction.lean#L2715)
+
+若有限表中每项各自足以判定目标，合用析取能给充要条件，当且仅当目标每次出现都至少有一项报真。
+
+~~~text
+∀(W, B : 𝒰) (b : B) (u : Vocabulary(W, B)) (p : W → Prop) (signs : List(B)) . (∀(w : W) (i : B) . i ∈ signs ⟶ u(w, i) = true ⟶ p(w)) ⟶ ((∀(w : W) . p(w) ↔ eval(u(w), someSign(b, signs)) = true) ↔ (∀(w : W) . p(w) ⟶ (∃(i : B) . i ∈ signs ∧ u(w, i) = true)))
+~~~
+
+**范围**　单项可靠防止误收，合在一起还得不遗漏。此处只取组合标志的一种办法。
+
+### 3238
+
+反例　[`noFinitePerfectSign`](../../PhilosophyLean/LanguageConstruction.lean#L2727)
+
+给自然数逐一编号的标志，任意一项有就算符合。没有一个有限真值公式能在所有记录上判定这个条件。
+
+~~~text
+¬(∃(q : Formula(ℕ)) . ∀(w : ℕ → 𝔹) . (∃(i : ℕ) . w(i) = true) ↔ eval(w, q) = true)
+~~~
+
+**范围**　只改一个公式没读到的远项，目标跟着变，公式却不变。
+
+### 3239
+
+推论　[`quantifiedPerfectSign`](../../PhilosophyLean/LanguageConstruction.lean#L2740)
+
+准许对这些编号量化，「并非每一项都没有」就等于「至少有一项」。
+
+~~~text
+∀(v : ℕ → 𝔹) . holds(v, neg(every(λ(i : ℕ) . neg(matrix(atom(i)))))) ↔ (∃(i : ℕ) . v(i) = true)
+~~~
+
+**范围**　由否定全无得存在用到经典逻辑。能统一指称这些标志是这步的语言条件。
+
+## 认出一条眼镜蛇
+
+[§§49–51，第 69–71 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=80>)
+
+> Figur einer gebrochenen Brille
+
+§49 指头后折断的眼镜状纹，§50 简写成眼镜纹。卡尔纳普用这例子说，把认出蛇的句子按定义换写，原来有认识价值的话可以变得平常。模型暂把两种说法合为一个鉴别标志。
+
+### 3240
+
+例证　[`cobraTranslation`](../../PhilosophyLean/LanguageConstruction.lean#L2751)
+
+把「有眼镜纹则是眼镜蛇」中的两项都换成有眼镜纹。两项同值时换前换后同真。在任意赋值中原句有假例，译句恒真。
+
+~~~text
+[claim : Formula(𝔹) ≔ disj(neg(atom(false)), atom(true))] [tr : 𝔹 → Formula(𝔹) ≔ λ(x : 𝔹) . atom(false)] (∀(u : 𝔹 → 𝔹) . u(false) = u(true) ⟶ eval(u, claim) = eval(u, replaceAtoms(tr, claim))) ∧ (∃(u : 𝔹 → 𝔹) . eval(u, claim) = false) ∧ (∀(u : 𝔹 → 𝔹) . eval(u, replaceAtoms(tr, claim)) = true)
+~~~
+
+**范围**　把原书关于这只动物的说法改写成条件句，两项同值是书中理想化的鉴别假设。
+
+## 表达动作和他人的愤怒
+
+[§§52–53，第 71–73 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=82>)
+
+> Zorn des Menschen
+
+他人愤怒的构造定义可以诉诸身体变化，还可用在特定刺激下作某种反应的倾向。要说明在科学判断中还有什么差别，得看何种判别在允许的语言中做得到。
+
+### 3241
+
+推论　[`angerContexts`](../../PhilosophyLean/LanguageConstruction.lean#L2768)
+
+若上层可还原，两个不同情形的基础资料全同，则所有上层原子也同值，但任取谓词的范围里确有一个谓词只在两者之一成立。
+
+~~~text
+∀(W, A, B : 𝒰) (v : Vocabulary(W, A)) (u : Vocabulary(W, B)) . ReducibleTo(v, u) ⟶ (∀(x, y : W) . (∀(i : B) . u(x, i) = u(y, i)) ⟶ x ≠ y ⟶ (∀(a : A) . v(x, a) = v(y, a)) ∧ (∃(P : W → Prop) . P(x) ∧ ¬P(y)))
+~~~
+
+**范围**　可取「就是其中前一情形」作谓词。它未必能用科学词汇表达。
+
+### 3242
+
+推论　[`obstruction`](../../PhilosophyLean/LanguageConstruction.lean#L472)
+
+若基础项逐一相同而有一个上层原子取值不同，整个上层就不能在这一基础上回译。
+
+~~~text
+∀(W, A, B : 𝒰) (high : Vocabulary(W, A)) (low : Vocabulary(W, B)) (u, v : W) . (∀(b : B) . low(u, b) = low(v, b)) ⟶ (∀(a : A) . high(u, a) ≠ high(v, a) ⟶ ¬ReducibleTo(high, low))
+~~~
+
+**范围**　只要一对见证。实际的愤怒与表达能否出现这种配对，须另有材料。
+
+## 认识一种宗教所用的材料
+
+[§§54–56，第 74–77 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=86>)
+
+> Schriften, Bildwerken, Bauwerken
+
+《构造》列出宗教性的观念、情感、思想、意愿，以及文字、造像、建筑。由文献回到精神对象显现于其中的心理过程，需要明说哪些文献特征还能从这层材料确定。
+
+### 3243
+
+反例　[`recordNeedsMore`](../../PhilosophyLean/LanguageConstruction.lean#L2782)
+
+若把文献留存设为创作已发生且保存条件具备，留存固然必有创作，是否留存却不能只凭有无创作还原。
+
+~~~text
+(∀(w : 𝔹 × 𝔹) . survivingRecord(w, ⋆) = true ⟶ creation(w, ⋆) = true) ∧ ¬ReducibleTo(survivingRecord, creation)
+~~~
+
+**范围**　固定创作改动保存条件。此例只取一条心理资料。
+
+### 3244
+
+推论　[`removeDocuments`](../../PhilosophyLean/LanguageConstruction.lean#L2791)
+
+若精神对象的陈述能由心理与文献两类词项共同构造，且所用文献词项也各有心理层构造规则，则能还原到心理层。
+
+~~~text
+∀(W, A, B, E : 𝒰) (g : Vocabulary(W, A)) (mind : Vocabulary(W, B)) (docs : Vocabulary(W, E)) (explain : Constitution(g, joint(mind, docs))) (recode : Constitution(docs, mind)) . ReducibleTo(g, mind)
+~~~
+
+**范围**　须满足第二套翻译条件。没有把宗教、国家等解释成心理过程的总和。
+
+## 选择构造体系的基础
+
+[§§57–60，第 77–82 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=89>)
+
+> Parallelvorgang
+
+心理过程与脑过程怎样对应，原书以原则上能把握这种对应为条件。追到认识顺序时，他人的心理还要经由身体活动来识别。§60 由此缩小了草图所用的心理基础。
+
+### 3245
+
+概念与条件　[`brainCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L2798)
+
+给定从心理状态到脑状态的函数，每个心理性质都有通过这函数可读出的脑状态谓词，当且仅当函数为单射。
+
+~~~text
+∀(A, B : 𝒰) (f : A → B) . (∀(P : A → Prop) . ∃(Q : B → Prop) . ∀(x : A) . P(x) ↔ Q(f(x))) ↔ (∀(x, y : A) . f(x) = f(y) ⟶ x = y)
+~~~
+
+**范围**　让所有谓词都能上场，才可用单项性质区分任意两点。经验对应律与可表达的译式仍须交代。
+
+### 3246
+
+推论　[`psychicLevels`](../../PhilosophyLean/LanguageConstruction.lean#L2811)
+
+若自身心理、物理、他人心理、精神文化四层顺次严格上升，则自身心理先于精神文化，两种心理所处层数有别，前两步也不能倒置。
+
+~~~text
+∀(own, body, other, spirit : ℕ) . own < body ⟶ body < other ⟶ other < spirit ⟶ own < spirit ∧ own ≠ other ∧ ¬(body < own ∨ other < body)
+~~~
+
+**范围**　给定自然数次序后推这几条约束。认识何以需要中介仍看 §58。
+
+### 3247
+
+推论　[`alternativeBases`](../../PhilosophyLean/LanguageConstruction.lean#L483)
+
+有从精神文化到心理的规则，又有心理与物理互译的规则，就能把精神文化还原到物理，也能把物理还原到心理。
+
+~~~text
+∀(W, A, B, C : 𝒰) (spirit : Vocabulary(W, A)) (mind : Vocabulary(W, B)) (body : Vocabulary(W, C)) (manifest : Constitution(spirit, mind)) (physical : Constitution(mind, body)) (psychical : Constitution(body, mind)) . ReducibleTo(spirit, body) ∧ ReducibleTo(body, mind)
+~~~
+
+**范围**　不同基础的逻辑可行性取决于所给规则。次序还要表示认识中介时，§60 另作了选择。
+
+## 以哪些项起步，用哪些关系排列
+
+[§61、§75，第 83、104–105 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=116>)
+
+> die undefinierten Grundbegriffe
+
+基本元素处于构造的底层。写定义时却可以先给不再定义的关系，再把曾在关系任一端出现的项收集为基本元素。§75 借此交代两种先后如何并存。
+
+### 3248
+
+推论　[`recoverEndpoints`](../../PhilosophyLean/LanguageConstruction.lean#L3255)
+
+把关系族限制到至少做过一次端点的项上，每条原有的边都在限制后找得到有原来两端的边，每一项也在某一受限关系的场中。
+
+~~~text
+∀(E, I : 𝒰) (r : I → Rel(E)) . (∀(i : I) (x, y : E) . r(i, x, y) ⟶ (∃(a, b : {x′ : E | occurs(r, x′)}) . val(a) = x ∧ val(b) = y ∧ onSupport(r, i, a, b))) ∧ (∀(a : {x : E | occurs(r, x)}) . ∃(i : I) . Field(onSupport(r, i), a))
+~~~
+
+**范围**　事先指定但没参与过的项不会收进来。若没有一条边，就得到空域。
+
+### 3249
+
+反例　[`fieldForgetsDirection`](../../PhilosophyLean/LanguageConstruction.lean#L3267)
+
+两点间一条单向边与它的逆关系都让两点入场，两种关系却不同。
+
+~~~text
+[r : 𝔹 → 𝔹 → Prop ≔ λ(x, y : 𝔹) . x = false ∧ y = true] (∀(x : 𝔹) . Field(r, x) ∧ Field(converse(r), x)) ∧ r ≠ converse(r)
+~~~
+
+**范围**　收齐参与者还不足以恢复箭头的方向。
+
+## 三种物理起点
+
+[§62，第 83–84 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=95>)
+
+> Koinzidenz und Eigenzeitbeziehung
+
+一条路从电子等及其时空关系出发。另一条取时空点的相互位置和势的赋值。第三条从世界线上的点、重合与固有时开始，经过拓扑、度量再引入场。书中说这里只列例子。
+
+### 3250
+
+推论　[`threePhysicalBases`](../../PhilosophyLean/LanguageConstruction.lean#L3306)
+
+若精神文化资料可经心理与文献词项回译，文献可译入心理，心理有可靠且不遗漏的有限身体标志，再给定各步物理构造规则，则精神文化词项可分别还原到三套物理词汇。
+
+~~~text
+∀(W, A, B, C, D, F, H, M, P, U, V, X, Y, Z : 𝒰) (spirit : Vocabulary(W, A)) (mind : Vocabulary(W, M)) (docs : Vocabulary(W, D)) (body : Vocabulary(W, B)) (particle : Vocabulary(W, P)) (atom : Vocabulary(W, H)) (em : Vocabulary(W, U)) (gravity : Vocabulary(W, V)) (location : Vocabulary(W, X)) (topology : Vocabulary(W, Y)) (metric : Vocabulary(W, Z)) (coincidence : Vocabulary(W, C)) (properTime : Vocabulary(W, F)) (explain : Constitution(spirit, joint(mind, docs))) (recode : Constitution(docs, mind)) (seed : B) (signs : M → List(B)) . (∀(a : M) (w : W) (i : B) . i ∈ signs(a) ⟶ body(w, i) = true ⟶ mind(w, a) = true) ⟶ (∀(a : M) (w : W) . mind(w, a) = true ⟶ (∃(i : B) . i ∈ signs(a) ∧ body(w, i) = true)) ⟶ (∀(rest : Constitution(body, joint(particle, joint(em, gravity)))) (fieldLaw : Constitution(em, particle)) (clusters : Constitution(atom, particle)) (gravityLaw : Constitution(gravity, atom)) (singular : Constitution(particle, joint(location, joint(em, gravity)))) (top : Constitution(topology, joint(coincidence, properTime))) (measure : Constitution(metric, joint(joint(coincidence, properTime), topology))) (geometry : Constitution(location, joint(topology, metric))) (potentials : Constitution(joint(em, gravity), joint(topology, metric))) . ReducibleTo(spirit, particle) ∧ ReducibleTo(spirit, joint(location, joint(em, gravity))) ∧ ReducibleTo(spirit, joint(coincidence, properTime)))
+~~~
+
+**范围**　粒子、场、引力、时空几何等之间所需的译法都在前提中。证明把它们接起来。
+
+### 3251
+
+概念与条件　[`projectWorldPoints`](../../PhilosophyLean/LanguageConstruction.lean#L3282)
+
+若两世界点重合恰指它们投到同一时空点，一项世界点性质可以只凭落点判断，当且仅当它在重合者之间总同真。
+
+~~~text
+∀(A, B : 𝒰) (place : A → B) (coincides : Rel(A)) . (∀(x, y : A) . coincides(x, y) ↔ place(x) = place(y)) ⟶ (∀(p : ClassOf(A)) . (∃(q : ClassOf(B)) . ∀(x : A) . p(x) ↔ q(place(x))) ↔ (∀(x, y : A) . coincides(x, y) ⟶ (p(x) ↔ p(y))))
+~~~
+
+**范围**　可有多点共一落点。构造的是任意谓词，未限定用哪些物理量表示。
+
+## 自身经验与起初未分的主体
+
+[§§63–65，第 84–90 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=99>)
+
+> Zu Beginn kann weder
+
+§63 比较把全部心理过程或只把自身经验作基础的做法。§65 又提醒，一开始不能先认出某个经验主体叫「我」。到后来谈别人的经验，这个「我的」才有了用处。
+
+### 3252
+
+推论　[`narrowerBasis`](../../PhilosophyLean/LanguageConstruction.lean#L3346)
+
+在已经登记体验归属且有他人体验的模型中，自身体验真包含于全部体验之内。再按自身心理、物理、他人心理、精神文化逐级升高，便没有一个层数同时给两种心理。
+
+~~~text
+∀(A, E : 𝒰) (owner : E → A) (self : A) . (∃(e : E) . owner(e) ≠ self) ⟶ (∀(own, body, other, spirit : ℕ) . own < body ⟶ body < other ⟶ other < spirit ⟶ Included(λ(e : E) . owner(e) = self, λ(x : E) . ⊤) ∧ ¬Included(λ(x : E) . ⊤, λ(e : E) . owner(e) = self) ∧ ¬(∃(rank : ℕ) . rank = own ∧ rank = other))
+~~~
+
+**范围**　真包含没有比较无穷集的基数。归属表供回顾两套方案时用。
+
+### 3253
+
+反例　[`suspendLabel`](../../PhilosophyLean/LanguageConstruction.lean#L3358)
+
+给出至少一种资料后，再任意附上一个真假标签，若原词汇读不到标签，就不能由原词汇回译它。
+
+~~~text
+∀(W, A : 𝒰) (r : Vocabulary(W, A)) (w : W) . ¬ReducibleTo(λ(u : W × 𝔹) (x : 𝟙) . π₂(u), λ(u : W × 𝔹) . r(π₁(u)))
+~~~
+
+**范围**　标签特意让同一资料下两值皆可取。书中主体和实在的区分需要另行构造。
+
+## 判断有约束，判断对别人也有效
+
+[§66，第 90–91 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=101>)
+
+> Gebundenheit des Urteils
+
+书中分别谈判断不随意愿改变和判断也对别的主体有效。要从个人的体验进到共同有效的陈述，卡尔纳普诉诸共有的结构性质。模型把要传递的式子和两边所需的对应都写在明处。
+
+### 3254
+
+反例　[`determinationAlone`](../../PhilosophyLean/LanguageConstruction.lean#L3411)
+
+两点上各选一种确定的关系。「每点有自环」在相等关系上为真，在不等关系上为假。
+
+~~~text
+[p : Statement ≔ every(edge(0, 0))] interpret(Eq, λ(x : ℕ) . false, p) ∧ ¬interpret(λ(a, b : 𝔹) . a ≠ b, λ(x : ℕ) . true, p)
+~~~
+
+**范围**　各有确定答案并不保证答案相同。
+
+### 3255
+
+推论　[`structuralValidity`](../../PhilosophyLean/LanguageConstruction.lean#L3383)
+
+若两边关系同构，把赋值逐一沿同构搬过去，关系、同一、否定、合取和全称量化组成的任意公式都保持真假。
+
+~~~text
+∀(E, F : 𝒰) (r : Rel(E)) (s : Rel(F)) (i : RelationIso(r, s)) (p : Statement) (w : ℕ → E) . interpret(r, w, p) ↔ interpret(s, forward(i) ∘ w, p)
+~~~
+
+**范围**　这是充分条件。§66 只说某些结构性质共有，未要求两条体验流整体同构。
+
+## 基本体验的不可分性
+
+[§§67–69，第 91–95 页，参看 §74](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=105>)
+
+> nicht durch Konstitution zerlegbar
+
+从一次体验的整个统一出发，所谓颜色、声音等成分要靠比较重新获得。沿已用的构造步骤往回走，到被取作基本项的体验就没有更早的步骤了。
+
+### 3256
+
+推论　[`analysisBound`](../../PhilosophyLean/LanguageConstruction.lean#L3443)
+
+从一个形式沿直接依赖往回走至少一步，终项所含的构造次数严格少于起项，起项也不可能本来就是给定元素。
+
+~~~text
+∀(E : 𝒰) (s, t : Form(E)) . Chain(Immediate, s, t) ⟶ height(t) < height(s) ∧ (∀(x : E) . s ≠ given(x))
+~~~
+
+**范围**　只记录取类与构成关系的有限步骤。没有对体验流是否分成离散片段作判断。
+
+## 从共色的配对表认回色类
+
+[§70，第 95–97 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=107>)
+
+> Begleiter
+
+书里设有五色，每件东西至少一种。手头只知道哪些两件至少共有一色，希望据此恢复各色落在哪些物上。共同带某色的一类内部必两两共色，要成为相似圈还得没有可加的外项。
+
+### 3257
+
+推论　[`companion`](../../PhilosophyLean/LanguageConstruction.lean#L3458)
+
+若有蓝必有红，另有一件有红无蓝，则蓝色类不是相似圈。
+
+~~~text
+∀(E, C : 𝒰) (has : E → C → Prop) (blue, red : C) . (∀(x : E) . has(x, blue) ⟶ has(x, red)) ⟶ (∃(x : E) . has(x, red) ∧ ¬has(x, blue)) ⟶ ¬Circle(share(has), colour(has, blue))
+~~~
+
+**范围**　书中的伴随例。那件红物虽在蓝类外，却与每件蓝物相通。
+
+### 3493
+
+推论　[`pureWitness`](../../PhilosophyLean/LanguageConstruction.lean#L3466)
+
+只要有一件样本只带指定的那一种色，该色类就构成相似圈。
+
+~~~text
+∀(E, C : 𝒰) (has : E → C → Prop) (c : C) . (∃(x : E) . ∀(d : C) . has(x, d) ↔ d = c) ⟶ Circle(share(has), colour(has, c))
+~~~
+
+**范围**　这给极大性提供充分条件。圈外物至少不能同这件单色样本共色。
+
+### 3494
+
+概念与条件　[`circleIsColour`](../../PhilosophyLean/LanguageConstruction.lean#L3477)
+
+在共色关系下，给定一个相似圈，它恰是某个色类，当且仅当有同一种色见于全圈每件物。
+
+~~~text
+∀(E, C : 𝒰) (has : E → C → Prop) (k : ClassOf(E)) . Circle(share(has), k) ⟶ ((∃(c : C) . k = colour(has, c)) ↔ (∃(c : C) . ∀(x : E) . k(x) ⟶ has(x, c)))
+~~~
+
+**范围**　有了全圈共色，带那一色的其他样本都由圈的极大性收进来。
+
+### 3495
+
+辅助引理　[`noCommonHue`](../../PhilosophyLean/LanguageConstruction.lean#L3506)
+
+对任一候选色，红蓝、红绿、蓝绿这三件混色样本里至少有一件不带它。
+
+~~~text
+∀(c : Hue) . ∃(p : PairHue) . ¬wears(inr(p), c)
+~~~
+
+**范围**　每次可以用不同样本排除不同颜色。
+
+### 3258
+
+反例　[`sixthCircle`](../../PhilosophyLean/LanguageConstruction.lean#L3516)
+
+五件单色样本再添上述三件，所有五色各给一个圈且互异，三件混色样本又自成一个不等于任何色类的圈。
+
+~~~text
+(∀(c : Hue) . Circle(share(wears), colour(wears, c))) ∧ (∀(c, d : Hue) . colour(wears, c) = colour(wears, d) ⟶ c = d) ∧ Circle(share(wears), mixedOnly) ∧ ¬(∃(c : Hue) . mixedOnly = colour(wears, c))
+~~~
+
+**范围**　各色都有单色见证，仍会多出一个圈。证明至少有这六个，未逐一排除更多圈。
+
+## 听到钢琴和弦
+
+[§§70–71，第 97–99 页。1966 年第三版第 98 页图](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=60>)
+
+> die Tasten c, e, g
+
+按下 c、e、g 三键，所听的和弦按书中取法是一个统一体。把它同其他声音相比较，可以让它归入几个圈，再把这些类当作准成分。重排文本在列举时重复了一处 g，纸页第 98 页依次为 c、e、g。
+
+### 3268
+
+推论　[`circleMaximal`](../../PhilosophyLean/LanguageConstruction.lean#L500)
+
+两个相似圈若前者包含在后者中，则后者也包含在前者中。
+
+~~~text
+∀(A : 𝒰) (R : Rel(A)) (K, L : ClassOf(A)) . Circle(R, K) ⟶ Circle(R, L) ⟶ Included(K, L) ⟶ Included(L, K)
+~~~
+
+**范围**　圈只要求依包含关系不可再扩。同一关系下圈的项数可以不同。
+
+### 3259
+
+概念与条件　[`chordCircles`](../../PhilosophyLean/LanguageConstruction.lean#L3549)
+
+取至少一种单音，让整体和弦同每个单音相关，单音彼此只同自身相关。相似圈恰由和弦加一个单音组成。
+
+~~~text
+∀(C : 𝒰) (first : C) (k : ClassOf(Option(C))) . Circle(harmony, k) ↔ (∃(c : C) . ∀(x : Option(C)) . k(x) ↔ x = none ∨ x = some(c))
+~~~
+
+**范围**　简化模型只收一和弦和各单音。取三个音便给和弦三个准成分，书中实际还说到许多其他声音。
+
+## 从相似圈分出较细的类
+
+[§§72–73，第 100–102 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=112>)
+
+> Farbähnlichkeitskreise
+
+只要两种颜色足够近就能入同一圈时，圈还要再细分。在关系本身传递的特殊情形，经过一点就能认出整个等价类。对通常的相似关系，日后构造感觉领域还会用到链。
+
+### 3260
+
+推论　[`wholeProfile`](../../PhilosophyLean/LanguageConstruction.lean#L3586)
+
+若「未被切开」要求组内任两点在所有圈的归属上完全同答，那么与一点同答的全体自身不被切开，且包含每一个经过该点的未切开组。
+
+~~~text
+∀(E : 𝒰) (r : Rel(E)) (x : E) . unsplit(r, profile(r, x)) ∧ (∀(k : ClassOf(E)) . k(x) ⟶ unsplit(r, k) ⟶ Included(k, profile(r, x)))
+~~~
+
+**范围**　这是对 §72 的严格试读。§81 还处理只切下一小部分的情形。
+
+### 3261
+
+推论　[`abstractionAt`](../../PhilosophyLean/LanguageConstruction.lean#L3594)
+
+若关系对称、自反又传递，与任一点直接相关的全体就是一个相似圈，经过该点的任何圈都等于它。
+
+~~~text
+∀(E : 𝒰) (r : Rel(E)) . IsSymmetric(r) ⟶ (∀(x : E) . r(x, x)) ⟶ (∀(x, y, z : E) . r(x, y) ⟶ r(y, z) ⟶ r(x, z)) ⟶ (∀(x : E) . Circle(r, r(x)) ∧ (∀(k : ClassOf(E)) . Circle(r, k) ⟶ k(x) ⟶ k = r(x)))
+~~~
+
+**范围**　传递性让一点的两位邻居也互相关联。
+
+### 3269
+
+推论　[`intersectingCoincide`](../../PhilosophyLean/LanguageConstruction.lean#L505)
+
+只加上传递性，两个已有的圈若共有一点，便在每一点的归属上相同。
+
+~~~text
+∀(A : 𝒰) (R : Rel(A)) (K, L : ClassOf(A)) . (∀(x, y, z : A) . R(x, y) ⟶ R(y, z) ⟶ R(x, z)) ⟶ Circle(R, K) ⟶ Circle(R, L) ⟶ (∀(a : A) . K(a) ⟶ L(a) ⟶ (∀(x : A) . K(x) ↔ L(x)))
+~~~
+
+**范围**　用共同点作中项即可。此条不另保证任一点都有圈。
+
+### 3470
+
+辅助引理　[`chainSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L518)
+
+若每一步关系都能倒转，沿它走有限正步形成的链也能倒转。
+
+~~~text
+∀(A : 𝒰) (R : Rel(A)) . IsSymmetric(R) ⟶ IsSymmetric(Chain(R))
+~~~
+
+**范围**　把各步反向后还须倒置先后。链从一步算起。
+
+### 3270
+
+推论　[`abstractClass`](../../PhilosophyLean/LanguageConstruction.lean#L524)
+
+从自反对称关系出发，任一点经链可达的全体是相对于链关系的一个相似圈。
+
+~~~text
+∀(A : 𝒰) (R : Rel(A)) . IsSymmetric(R) ⟶ (∀(x : A) . R(x, x)) ⟶ (∀(a : A) . Circle(Chain(R), Chain(R, a)))
+~~~
+
+**范围**　链可以连通原来不直接相似的两点，用途见 §85。
+
+## 回忆表象同当下体验的比较
+
+[§§75–78，第 104–111 页，参看 §110](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=1>)
+
+> Ähnlichkeitserinnerung
+
+很相近的两种色调和相差很远的两种色调，单看是否同色都得到不同色。卡尔纳普先用心理学语言说明局部相似所需的邻近性，再取有时间方向的相似回忆 Er 作构造起点。较早的 x 可以在 y 中刚刚余响未消。
+
+### 3262
+
+反例　[`partialEqualityLosesNearness`](../../PhilosophyLean/LanguageConstruction.lean#L3617)
+
+让两次体验各带一种独有的质。质间的相似取同一或处处成立，所得的局部相同关系 Gl 不变，局部相似关系 Ae 改变。
+
+~~~text
+[has : 𝔹 → 𝔹 → Prop ≔ Eq] ¬(∃(f : Rel(𝔹) → Rel(𝔹)) . ∀(near : Rel(𝔹)) . IsSymmetric(near) ⟶ (∀(c : 𝔹) . near(c, c)) ⟶ f(share(has)) = approximate(has, near))
+~~~
+
+**范围**　两种相似都自反对称。结论排除了在所有这类解释中仅凭 Gl 统一恢复 Ae 的办法。
+
+### 3263
+
+校读　[`diagonalAndClosure`](../../PhilosophyLean/LanguageConstruction.lean#L3632)
+
+若 Er 非对称，单取 Er 或其逆在每个对角项都失败。补入同一就得到包含 Er 的最小自反对称关系，异项上仍只看两个方向。
+
+~~~text
+∀(E : 𝒰) (r : Rel(E)) . (∀(x, y : E) . r(x, y) ⟶ ¬r(y, x)) ⟶ (∀(x : E) . ¬(r(x, x) ∨ r(x, x))) ∧ (∀(x, y : E) . x ≠ y ⟶ (Ae(r, x, y) ↔ r(x, y) ∨ r(y, x))) ∧ (∀(s : Rel(E)) . IsSymmetric(s) ⟶ (∀(x : E) . s(x, x)) ⟶ (∀(x, y : E) . r(x, y) ⟶ s(x, y)) ⟶ (∀(x, y : E) . Ae(r, x, y) ⟶ s(x, y)))
+~~~
+
+**范围**　§77 要求 Ae 自反。§78 的口头办法用到 §110 明写的同一项才满足此点。这里已把论域限于基本体验。
+
+## 蓝与红在两处同时出现
+
+[§§80–81，第 112–115 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=5>)
+
+> zufällige Überdeckung
+
+把一处视野位置上的五个蓝调和另一处的五个红调各看成一团。某次体验恰有这两处颜色，便同时落入两圈。另一次有同样的蓝而换了别的颜色，就可能落在红圈外。红圈由此切下蓝色某个质类的一小块。
+
+### 3265
+
+概念与条件　[`accidentalOverlap`](../../PhilosophyLean/LanguageConstruction.lean#L3650)
+
+两个质域互不相交时，体验同时归到两域，当且仅当它兼有两种不同的质，各在一域。
+
+~~~text
+∀(E, C : 𝒰) (has : E → C → Prop) (a, b : ClassOf(C)) . (∀(c : C) . a(c) ⟶ ¬b(c)) ⟶ (∀(x : E) . assigned(has, a, x) ∧ assigned(has, b, x) ↔ (∃(c, d : C) . c ≠ d ∧ a(c) ∧ b(d) ∧ has(x, c) ∧ has(x, d)))
+~~~
+
+**范围**　这里只核对相交的来源。出现次数占比很小，以及两域对应的体验团都已成圈，另需资料。
+
+## 质类的两个条件与极大性
+
+[§81，第 115 页，参看 §§72、112](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=6>)
+
+> größtmöglichen Klassen
+
+相似圈只要收进候选类的相当部分，就须收进全类。每个类外体验又须能由某个包含全类的圈排除。卡尔纳普用后一个条件要求类尽可能大。以下以六次体验检验这一步，按 §112 分别取超过一半和至少一半。
+
+### 3496
+
+例证　[`memoryDomain`](../../PhilosophyLean/LanguageConstruction.lean#L3670)
+
+把 0 至 2 和 2 至 5 各组内的小号连向大号。六点都在某对中，且没有反向边。
+
+~~~text
+(∀(x : Fin(6)) . Field(memory, x)) ∧ (∀(x, y : Fin(6)) . memory(x, y) ⟶ ¬memory(y, x))
+~~~
+
+**范围**　共用点 2 在两组中分别处于末端与起端。以下 Ae 补足逆向和对角。
+
+### 3497
+
+推论　[`twoCircles`](../../PhilosophyLean/LanguageConstruction.lean#L3683)
+
+这个 Ae 恰有左圈 {0,1,2} 和右圈 {2,3,4,5}。
+
+~~~text
+∀(k : ClassOf(Fin(6))) . Circle(Ae(memory), k) ↔ k = leftSet ∨ k = rightSet
+~~~
+
+**范围**　一组的独有点不与另一组的独有点相似，故跨组不能再扩成圈。
+
+### 3498
+
+例证　[`nestedTests`](../../PhilosophyLean/LanguageConstruction.lean#L3715)
+
+按文字的半数标准，两圈和交集 {2} 都通过两个条件。交集严格包含在左圈内。
+
+~~~text
+QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memory), leftSet) ∧ QualityTest(prose, six, Ae(memory), rightSet) ∧ Included(coreSet, leftSet) ∧ ¬Included(leftSet, coreSet)
+~~~
+
+**范围**　从交集看，每个圈都收了它的全部。对任一外点，总有一圈能将其排除。
+
+### 3502
+
+推论　[`asSample`](../../PhilosophyLean/LanguageConstruction.lean#L4703)
+
+在六点模型中，按至少一半通过两条件的非空类，只要有圈覆盖，就能在任一门槛下作为质类取出。
+
+~~~text
+∀(mode : Threshold) (k : ClassOf(Fin(6))) . QualityTest(prose, six, Ae(memory), k) ⟶ (∃(x : Fin(6)) . k(x)) ⟶ (∃(l : ClassOf(Fin(6))) . Circle(Ae(memory), l) ∧ Included(k, l)) ⟶ (∃(q : Sample(mode)) . members(q) = k)
+~~~
+
+**范围**　把门槛提高到严格过半，只减少了需要整类纳入的场合。
+
+### 3503
+
+推论　[`sampleClasses`](../../PhilosophyLean/LanguageConstruction.lean#L4713)
+
+两种读法下都能同时取出三个质类，其成员依次为左圈、右圈和交集。
+
+~~~text
+∀(mode : Threshold) . ∃(a, b, d : Sample(mode)) . members(a) = leftSet ∧ members(b) = rightSet ∧ members(d) = coreSet
+~~~
+
+**范围**　此处只断言存在，留待后文考察它们之间的联系。
+
+### 3266
+
+反例　[`properSubquality`](../../PhilosophyLean/LanguageConstruction.lean#L3747)
+
+在两种门槛下都有一个质类真包含另一个质类。
+
+~~~text
+∀(m : Threshold) . ∃(p, q : Quality(m, six, Ae(memory))) . Included(members(p), members(q)) ∧ ¬Included(members(q), members(p))
+~~~
+
+**范围**　非空且有圈覆盖也保留了 {2}。第二条件所给的逐点排除与 §81 要达到的极大性有距离。
+
+## 由共同质类取得局部相同
+
+[§79，第 111 页，§§82–83，第 116–118 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=2>)
+
+> Teilgleichheit
+
+两次体验在同一视野位置有同样的色调，别处的不同仍会影响各自跟哪些体验局部相似。§79 因此舍弃按全体相似对象一致来判定 Gl 的尝试。§82 改取同属至少一个质类，并追问 Er 是否已经够用。
+
+### 3264
+
+例证　[`sharedWithoutSameNeighbours`](../../PhilosophyLean/LanguageConstruction.lean#L3761)
+
+在上述六点模型中，0 与 2、2 与 5 各有共同质类，0 与 5 却没有。0 与 2 的 Ae 邻域也不同。
+
+~~~text
+∀(m : Threshold) . Gl(m, six, Ae(memory), 0, 2) ∧ Gl(m, six, Ae(memory), 2, 5) ∧ ¬Gl(m, six, Ae(memory), 0, 5) ∧ ¬(∀(x : Fin(6)) . Ae(memory, 0, x) ↔ Ae(memory, 2, x))
+~~~
+
+**范围**　这同时说明 Gl 可不传递，按整个邻域相同又会漏掉真的 Gl 对。两种半数判法都如此。
+
+### 3267
+
+概念与条件　[`oneBasisCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L3783)
+
+在布尔命题片段中，把一组旧关系和 Er 合在一起的语言可归约到单用 Er 的语言，当且仅当每次旧关系的原子应用都有跨情形统一的 Er 公式。
+
+~~~text
+∀(W, I, A, B : 𝒰) (old : W → I → A → 𝔹) (er : Vocabulary(W, B)) . ReducibleTo(joint(λ(w : W) (p : I × A) . old(w, π₁(p), π₂(p)), er), er) ↔ (∀(i : I) (a : A) . ∃(q : Formula(B)) . ∀(w : W) . old(w, i, a) = true ↔ eval(er(w), q) = true)
+~~~
+
+**范围**　§83 的旧稿还用较窄的局部相同和局部相似、强度次序、一般回忆和感觉场邻近。逐项译式尚待给出，书中也称单一基础够用为猜想。
+
+## 由体验间的关系重建质的相似
+
+[§§84–85，第 119–121 页，参看 §114](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=11>)
+
+> jedes Element von a
+
+从两类各任取一次体验，若每次都局部相似，就把两质类称为相似，记作 Aq。把这种构造同心理描述对读时，还要查明是哪一种质使每一对体验相似。
+
+### 3271
+
+推论　[`recoverNearness`](../../PhilosophyLean/LanguageConstruction.lean#L4664)
+
+若每种质都独自在某次体验中出现过，那么两质各自所在的全部体验两两跨类局部相似，当且仅当两质相似。
+
+~~~text
+∀(C, E : 𝒰) (has : E → C → Prop) (near : Rel(C)) . (∀(d : C) . ∃(x : E) . ∀(t : C) . has(x, t) ↔ t = d) ⟶ (∀(a, b : C) . allAcross(approximate(has, near), colour(has, a), colour(has, b)) ↔ near(a, b))
+~~~
+
+**范围**　从质到体验只用两质本身。逆向要用特别给定的单质体验排除旁的成因。
+
+### 3272
+
+反例　[`maskedDifference`](../../PhilosophyLean/LanguageConstruction.lean#L4676)
+
+两次体验各有一种只在自己这里出现的质，又同具第三种。即使相似只许同质，两个私有质所属体验仍全部跨类局部相似。
+
+~~~text
+[has : 𝔹 → Option(𝔹) → Prop ≔ λ(x : 𝔹) (y : Option(𝔹)) . y = none ∨ y = some(x)] (∀(x : 𝔹) . colour(has, some(false), x) ↔ x = false) ∧ (∀(x : 𝔹) . colour(has, some(true), x) ↔ x = true) ∧ allAcross(approximate(has, Eq), colour(has, some(false)), colour(has, some(true))) ∧ some(false) ≠ some(true)
+~~~
+
+**范围**　共有的第三种质足以产生这次相似，私有质依然不同。
+
+## 相似链连成感觉类
+
+[§85，第 120–121 页，参看 §§81、114–115](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=11>)
+
+> Sinnesklassen
+
+一次体验可以兼有声音与气味。分类落在质上，逐步从一种质过渡到相似的质，能沿链相通的质归在一个感觉类中。这里的感觉类也包括情感领域。六点例可以追出质类的筛选怎样影响这一步。
+
+### 3273
+
+推论　[`oneSense`](../../PhilosophyLean/LanguageConstruction.lean#L4686)
+
+若体验的相似关系对称，两个有圈覆盖的质类经 Aq 链相通恰好等于从它们出发得到的感觉类相同。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (r : Rel(E)) . IsSymmetric(r) ⟶ (∀(a, b : Quality(m, c, r)) . Sense(a, b) ↔ Sense(a) = Sense(b))
+~~~
+
+**范围**　覆盖保证每类与自己相似。听觉和嗅觉之间确实无链，仍须由质的实际分布说明。
+
+### 3504
+
+推论　[`circleIsMaximal`](../../PhilosophyLean/LanguageConstruction.lean#L4724)
+
+若一个质类的成员已构成整个相似圈，就没有严格包含它的质类。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (r : Rel(E)) (a : Quality(m, c, r)) . Circle(r, members(a)) ⟶ maximalQuality(a)
+~~~
+
+**范围**　扩大后的质类仍须有圈覆盖，这与原圈的极大性相抵。
+
+### 3505
+
+推论　[`maximalChainFixed`](../../PhilosophyLean/LanguageConstruction.lean#L4731)
+
+设相似关系对称。从自身成圈的质类出发，逐步走向相似的极大质类，终点仍有原来的成员。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (r : Rel(E)) . IsSymmetric(r) ⟶ (∀(a, b : Quality(m, c, r)) . Circle(r, members(a)) ⟶ Chain(maximalStep, a, b) ⟶ members(b) = members(a))
+~~~
+
+**范围**　跨类各点都相似便不许走出原圈，极大性又不许缩到真子类。
+
+### 3274
+
+反例　[`bridgeChangesSenses`](../../PhilosophyLean/LanguageConstruction.lean#L4744)
+
+两圈各自是极大质类，彼此不相似，却都与交集 {2} 相似，因而同属一个感觉类。只准经过极大质类就无法从一个走到另一个。
+
+~~~text
+∀(mode : Threshold) . ∃(a, b, d : Sample(mode)) . maximalQuality(a) ∧ maximalQuality(b) ∧ ¬maximalQuality(d) ∧ Aq(a, d) ∧ Aq(d, b) ∧ ¬Aq(a, b) ∧ Sense(a) = Sense(b) ∧ ¬Chain(maximalStep, a, b)
+~~~
+
+**范围**　是否把 §81 的极大性另列为条件，会改变 §85 的分类。超过一半和至少一半两个版本在此相同。
+
+## 用相似排列的维数指认视觉
+
+[§86，第 121–122 页，参看 §115](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=12>)
+
+> Dimensionszahl
+
+视觉质有三维颜色和二维位置。§86 借恰好这个领域为五维来指认视觉，并要求据此替换后原陈述保留真值。落实到各点测得的维数时，还需把两种说法接起来。
+
+### 3275
+
+推论　[`identifyVision`](../../PhilosophyLean/LanguageConstruction.lean#L4773)
+
+假定相似对称，测得五维的点都在所测类内，视觉类各点皆为五维，测出五维的类都属于这一类。按点挑出的视觉域便等于指定的视觉类，因而可在任一类谓词中替换。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (r : Rel(E)) . IsSymmetric(r) ⟶ (∀(dim : ClassOf(Quality(m, c, r)) → Quality(m, c, r) → ℕ) (v : Quality(m, c, r)) . (∀(a, q : Quality(m, c, r)) . dim(Sense(a), q) = 5 ⟶ Sense(a, q)) ⟶ (∀(q : Quality(m, c, r)) . Sense(v, q) ⟶ dim(Sense(v), q) = 5) ⟶ (∀(a, q : Quality(m, c, r)) . dim(Sense(a), q) = 5 ⟶ Sense(v, a)) ⟶ Visual(dim) = Sense(v) ∧ (∀(p : ClassOf(Quality(m, c, r)) → Prop) . p(Visual(dim)) ↔ p(Sense(v))))
+~~~
+
+**范围**　维数函数是给定的。§86 也略去了维数的定义。
+
+## 回忆给出的初步时序
+
+[§87，第 122–123 页，参看 §120](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=13>)
+
+> Zeitverhältnis
+
+由 x Er y 知 x 较早。把已有的早晚关系首尾相接，能再排定一些成对体验。未连通的片段要到物理世界的构造中再补排。
+
+### 3276
+
+推论　[`obligatoryOrder`](../../PhilosophyLean/LanguageConstruction.lean#L4794)
+
+从 x 经一步或多步到 y，等价于每个包含原关系的传递关系都含有这对。
+
+~~~text
+∀(A : 𝒰) (p : Rel(A)) (x, y : A) . Chain(p, x, y) ↔ (∀(q : Rel(A)) . transitive(q) ⟶ (∀(a, b : A) . p(a, b) ⟶ q(a, b)) ⟶ q(x, y))
+~~~
+
+**范围**　把传递关系本身当候选，得到最小传递扩张。要解释为严格早于，须另排除环。
+
+### 3277
+
+例证　[`timeUnderdetermined`](../../PhilosophyLean/LanguageConstruction.lean#L4806)
+
+六点各归入三对中的一对。按原号排序或把第一对整体移到末尾，都保留每对中的早晚，却颠倒 0 与 2，二者之间也无任一方向的链。
+
+~~~text
+(∀(x, y : Fin(6)) . threePairs(x, y) ⟶ val(x) < val(y) ∧ otherDate(x) < otherDate(y)) ∧ (∀(x, y : Fin(6)) . otherDate(x) = otherDate(y) ⟶ x = y) ∧ val((0 : Fin(6))) < val((2 : Fin(6))) ∧ otherDate(2) < otherDate(0) ∧ ¬Chain(threePairs, 0, 2) ∧ ¬Chain(threePairs, 2, 0)
+~~~
+
+**范围**　两个无并列的排法显示初步时序尚未决定这对体验的相对先后。
+
+### 3482
+
+推论　[`chainEarlier`](../../PhilosophyLean/LanguageConstruction.lean#L815)
+
+若每步都走向时读数更大的体验，任意非空有限链的终点也严格晚于起点。
+
+~~~text
+∀(E : 𝒰) (R : Rel(E)) (clock : E → ℕ) . (∀(x, y : E) . R(x, y) ⟶ clock(x) < clock(y)) ⟶ (∀(x, y : E) . Chain(R, x, y) ⟶ clock(x) < clock(y))
+~~~
+
+**范围**　读数取自然数。这个条件排除环，尚未给出从 Er 到一套读数的办法。
+
+## 把视觉质归到视野位置
+
+[§88，1966 年版第 123–124 页，参看 §117 第 156 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=73>)
+
+> entweder identisch oder Teilklassen
+
+五维相似排列中，同色而邻位与同位而色近都给 Aq 对。卡尔纳普利用同一位置上的不同质不同时出现，把不共现或同一记作 Fre。第 124 页先说 Fre 相似圈等于所求位置类或为其子类，随后又考察外项误入圈而使圈更大的可能。两处包含方向需分开检查。
+
+### 3278
+
+推论　[`samePlaceExcludes`](../../PhilosophyLean/LanguageConstruction.lean#L774)
+
+若两种不同的质都已归在同一位置，则在每次其中一种出现的体验中，另一种都不出现。
+
+~~~text
+∀(A, E : 𝒰) (appears : A → E → Prop) (a, b : A) (p : Place(SeparateOrSame(appears))) . AtPlace(p, a) ⟶ AtPlace(p, b) ⟶ a ≠ b ⟶ (∀(x : E) . appears(a, x) ⟶ ¬appears(b, x))
+~~~
+
+**范围**　从共同归位推出互斥，只用圈内各对满足 Fre。
+
+### 3279
+
+概念与条件　[`falseAccession`](../../PhilosophyLean/LanguageConstruction.lean#L4833)
+
+一项已知在所求位置之外的质同该处每个质都满足 Fre，当且仅当在它每次出现时该处都空着。
+
+~~~text
+∀(A, E : 𝒰) (appears : A → E → Prop) (seat : ClassOf(A)) (a : A) . ¬seat(a) ⟶ ((∀(b : A) . seat(b) ⟶ SeparateOrSame(appears, a, b)) ↔ (∀(t : E) . appears(a, t) ⟶ vacant(appears, seat, t)))
+~~~
+
+**范围**　位置类在此先给定。外项若从未出现，条件也会空真。要推出该处至少一次空缺还须外项出现过。
+
+### 3280
+
+推论　[`filledSeat`](../../PhilosophyLean/LanguageConstruction.lean#L4844)
+
+若某处的不同质彼此互斥，每次体验都有该处的质出现，且每种质都曾出现，则这一位置类本身就是 Fre 圈。
+
+~~~text
+∀(A, E : 𝒰) (appears : A → E → Prop) (seat : ClassOf(A)) . (∀(x, y : A) . seat(x) ⟶ seat(y) ⟶ x ≠ y ⟶ (∀(t : E) . appears(x, t) ⟶ ¬appears(y, t))) ⟶ (∀(t : E) . ∃(x : A) . seat(x) ∧ appears(x, t)) ⟶ (∀(x : A) . ∃(t : E) . appears(x, t)) ⟶ Circle(SeparateOrSame(appears), seat)
+~~~
+
+**范围**　任取外质，在它出现时就有一项阻止它加入。此论证仍容许别的圈只取该处的一部分又掺入别处的质。
+
+### 3506
+
+例证　[`observationGraph`](../../PhilosophyLean/LanguageConstruction.lean#L4864)
+
+两端质同现，中间质另一次独现。此时 Fre 正好把同一项以及一端同中间项连起来。
+
+~~~text
+SeparateOrSame(observed) = harmony
+~~~
+
+**范围**　程序用 none 标中间的第三种质，它也实际出现过。这里借用另一例的关系式 harmony。
+
+### 3281
+
+例证　[`ambiguousSeat`](../../PhilosophyLean/LanguageConstruction.lean#L4870)
+
+三种质都出现过，两端质各能归位，中间质没有位置。
+
+~~~text
+(∀(a : Option(𝔹)) . ∃(t : 𝔹) . observed(a, t)) ∧ (∀(u : 𝔹) . ∃(p : Place(SeparateOrSame(observed))) . AtPlace(p, some(u))) ∧ ¬(∃(p : Place(SeparateOrSame(observed))) . AtPlace(p, none))
+~~~
+
+**范围**　两个 Fre 圈都含中间质。按 §117 删掉兼属别圈的成员，两圈各剩一端。
+
+## 位置类只收圈的专属成员
+
+[§117，1966 年版第 156–157 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=89>)
+
+> die nur zu λ
+
+对每一 Fre 圈，从圈内扣去其余各圈成员的并集，留下非空的余类作位置。书中明言有些视觉质的位置归属可能暂时未定。用圈来指示位置时，还须分清整圈和余类。
+
+### 3516
+
+概念与条件　[`exclusiveResidue`](../../PhilosophyLean/LanguageConstruction.lean#L5585)
+
+给定一个圈，某项只属于它一个圈，等价于该项在扣除别圈之后留下。
+
+~~~text
+∀(A : 𝒰) (r : Rel(A)) (k : ClassOf(A)) . Circle(r, k) ⟶ Exclusive(r, k) = residue(Circle(r), k)
+~~~
+
+**范围**　程序用「含这项的任一圈都包含于本圈」写专属。圈的极大性让这样的圈必等于本圈。
+
+### 3318
+
+概念与条件　[`seatFormula`](../../PhilosophyLean/LanguageConstruction.lean#L5602)
+
+一类质是按差集公式得到的位置，当且仅当可取一个有专属成员的圈，使这一类恰为其全体专属成员。
+
+~~~text
+∀(A : 𝒰) (r : Rel(A)) (p : ClassOf(A)) . seats(Circle(r), p) ↔ (∃(k : Place(r)) . p = AtPlace(k))
+~~~
+
+**范围**　两边都舍去空余类。整个圈仍保存在位置的数据里。
+
+### 3479
+
+推论　[`placeUnique`](../../PhilosophyLean/LanguageConstruction.lean#L779)
+
+若同一种质分别归在两处，则对每一种质，两处关于它是否归此的判断一致。
+
+~~~text
+∀(A : 𝒰) (r : Rel(A)) (p, q : Place(r)) (x : A) . AtPlace(p, x) ⟶ AtPlace(q, x) ⟶ (∀(y : A) . AtPlace(p, y) ↔ AtPlace(q, y))
+~~~
+
+**范围**　借共同的专属成员得到两圈互相包含。这里保证的是归属一致。
+
+### 3319
+
+推论　[`partialPlace`](../../PhilosophyLean/LanguageConstruction.lean#L5614)
+
+同位关系对称且传递。某质与自身同位恰好在它有位置时成立。
+
+~~~text
+∀(A : 𝒰) (r : Rel(A)) . IsSymmetric(togetherAt(r)) ∧ transitive(togetherAt(r)) ∧ (∀(x : A) . togetherAt(r, x, x) ↔ (∃(p : Place(r)) . AtPlace(p, x)))
+~~~
+
+**范围**　故在有位置的质上形成等价关系。3281 的中间项在整个论域上留下对角缺口。
+
+## 从一对相似质建立邻位
+
+[§89，第 125 页，对照 §117 第 157 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=16>)
+
+> Nachbarstellen
+
+位置一经分出，仍须确定位置间的排列。考虑到一处可能少了某些色，卡尔纳普只要求两处各有一种质相似就把两处称为邻位。§117 的实在论说明另用了双条件，须辨明它要求的强度。
+
+### 3480
+
+推论　[`neighbouringSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L791)
+
+若质的相似对称，邻位关系也对称。
+
+~~~text
+∀(A : 𝒰) (r, s : Rel(A)) . IsSymmetric(s) ⟶ IsSymmetric(Neighbours[r:=r](s))
+~~~
+
+**范围**　调换作证的两种质即可。没有要求邻位互异。
+
+### 3282
+
+反例　[`onePairIsEnough`](../../PhilosophyLean/LanguageConstruction.lean#L4898)
+
+让仅有的一处先后出现两种质，相似只取同一。这处与自身相邻，所含的两质却不同也不相似。
+
+~~~text
+∃(p : Place(SeparateOrSame(Eq))) . Neighbours(Eq, p, p) ∧ ¬(∀(a, b : 𝔹) . AtPlace(p, a) ⟶ AtPlace(p, b) ⟶ a = b)
+~~~
+
+**范围**　若由同位或邻位直接推出所选任两质相似，便多取了 §117 的邻位定义没有给出的条件。
+
+## 在共同邻位比对颜色
+
+[§§89–91，第 125–127 页，参看 §118](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=16>)
+
+> Ordnung der Farben
+
+对两个相邻位置上的质，找一处与两处都相邻的位置，看该处与前一质相似的质是否正好也都与后一质相似，反之亦然。卡尔纳普先说异色总能由某一色分开。把这个判别移到指定邻位，得考虑那里实际出现过哪些颜色。
+
+### 3320
+
+概念与条件　[`localFormula`](../../PhilosophyLean/LanguageConstruction.lean#L5630)
+
+若质的相似对称，按 §118 把共同邻位分别同两个质的相似前项类相交、要求两交集相同，恰好得到逐质比较的局部同色关系。
+
+~~~text
+∀(A : 𝒰) (r, s : Rel(A)) . IsSymmetric(s) ⟶ localByClasses(s, Circle(r)) = LocalColour(r, s)
+~~~
+
+**范围**　对称性把前项检验改成后项检验。位置沿用差集所得的非空余类。
+
+### 3481
+
+推论　[`colourSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L800)
+
+在相似对称时，局部同色也对称。
+
+~~~text
+∀(A : 𝒰) (r, s : Rel(A)) . IsSymmetric(s) ⟶ IsSymmetric(LocalColour(r, s))
+~~~
+
+**范围**　互换待比两质和它们的位置，仍用原来的共同邻位。
+
+### 3507
+
+例证　[`atSpot`](../../PhilosophyLean/LanguageConstruction.lean#L4947)
+
+三种质同时出现，各自确实归到用该质单独构成的位置。
+
+~~~text
+∀(x : Fin(3)) . AtPlace(spot(x), x)
+~~~
+
+**范围**　任意两个不同质都共现，故每个 Fre 圈只能含一项。
+
+### 3284
+
+反例　[`sparsePalette`](../../PhilosophyLean/LanguageConstruction.lean#L4957)
+
+四种候选色全局两两可分。三处只见 0、1、0，前两处异色且同时可见，却在第三处比较通过，也被同色链连起。
+
+~~~text
+(∀(f, g : Fin(4)) . f ≠ g ⟶ (∃(z : Fin(4)) . toneNear(f, z) ∧ ¬toneNear(g, z))) ∧ paint(0) ≠ paint(1) ∧ coSeen(0, ⋆) ∧ coSeen(1, ⋆) ∧ LocalColour(SeparateOrSame(coSeen), visibleNear, 0, 1) ∧ sameColour(SeparateOrSame(coSeen), visibleNear, 0, 1)
+~~~
+
+**范围**　这里同组或同奇偶的颜色相似。能区别 0 与 1 的 2、3 都未在第三处出现。
+
+### 3283
+
+推论　[`colourRecovery`](../../PhilosophyLean/LanguageConstruction.lean#L4914)
+
+若异色质能在每个可用于比较的共同邻位被区分，且每对同色质可经同色的局部比较步或同一步相连，则两质经链相通恰好等于它们色值相同。
+
+~~~text
+∀(A, F : 𝒰) (s, u : Rel(A)) (tone : A → F) . (∀(p, q, t : Place(u)) . Neighbours(s, p, q) ⟶ Neighbours(s, p, t) ⟶ Neighbours(s, q, t) ⟶ (∀(a, b : A) . AtPlace(p, a) ⟶ AtPlace(q, b) ⟶ tone(a) ≠ tone(b) ⟶ (∃(z : A) . AtPlace(t, z) ∧ ¬(s(a, z) ↔ s(b, z))))) ⟶ (∀(a, b : A) . tone(a) = tone(b) ⟶ Chain(λ(x, y : A) . x = y ∨ LocalColour(u, s, x, y) ∧ tone(x) = tone(y), a, b)) ⟶ (∀(a, b : A) . sameColour(u, s, a, b) ↔ tone(a) = tone(b))
+~~~
+
+**范围**　第一项防止一次比较误连。第二项保证同色各次出现之间有通路。它们在证明中各供一个方向。
+
+## 同色链的对角项与颜色类
+
+[§118，1966 年版第 157–158 页，参看 §104 第 5 条](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=89>)
+
+> Die Glfarbnb-Kette heißt „Gleichfarbigkeit“
+
+书中由邻位上的同色取链，再取抽象类。Lean 给每一种质补了同一步。对尚无位置的质，这项约定会改变它是否归入某一颜色类。
+
+### 3321
+
+校读　[`unplacedColour`](../../PhilosophyLean/LanguageConstruction.lean#L5677)
+
+相似自反时，某质能与自己作局部同色比较，当且仅当它已有位置。无位置的质不能发起任何局部比较链，补同一后只能连到自身。
+
+~~~text
+∀(A : 𝒰) (r, s : Rel(A)) . reflOn(s) ⟶ (∀(a : A) . (LocalColour(r, s, a, a) ↔ (∃(p : Place(r)) . AtPlace(p, a))) ∧ (¬(∃(p : Place(r)) . AtPlace(p, a)) ⟶ (∀(b : A) . ¬Chain(LocalColour(r, s), a, b)) ∧ (∀(b : A) . sameColour(r, s, a, b) ↔ a = b)))
+~~~
+
+**范围**　已有位置时可把本位同时作共同邻位。若只在关系域中补同一，无位置项就不会这样被补入。
+
+### 3317
+
+推论　[`colourClass`](../../PhilosophyLean/LanguageConstruction.lean#L807)
+
+相似对称时，从任一质循补了同一的局部同色关系可达的全体，构成同色关系的一个圈。
+
+~~~text
+∀(A : 𝒰) (r, s : Rel(A)) . IsSymmetric(s) ⟶ (∀(a : A) . Circle(sameColour(r, s), sameColour(r, s, a)))
+~~~
+
+**范围**　成圈所需的传递性来自取链。无位置项依 3321 单独成圈。
+
+### 3517
+
+概念与条件　[`hueClasses`](../../PhilosophyLean/LanguageConstruction.lean#L5651)
+
+相似对称时，一类质是由某质生成的颜色类，当且仅当它非空且为同色关系的圈。
+
+~~~text
+∀(A : 𝒰) (r, s : Rel(A)) . IsSymmetric(s) ⟶ (∀(k : ClassOf(A)) . palette(r, s, k) ↔ (∃(x : A) . k(x)) ∧ Circle(sameColour(r, s), k))
+~~~
+
+**范围**　从右向左任选一项作代表，整圈正好是从该项可达的全体。
+
+### 3322
+
+推论　[`neighboursByParts`](../../PhilosophyLean/LanguageConstruction.lean#L5661)
+
+若质的相似自反对称，给定的各类非空，则凭至少一对相似质建立的类间邻接对称，关系域恰是这些类，每类还与自身相邻。
+
+~~~text
+∀(A : 𝒰) (s : Rel(A)) (parts : ClassOf(ClassOf(A))) . IsSymmetric(s) ⟶ reflOn(s) ⟶ (∀(p : ClassOf(A)) . parts(p) ⟶ (∃(x : A) . p(x))) ⟶ IsSymmetric(adjacency(s, parts)) ∧ (∀(p : ClassOf(A)) . Field(adjacency(s, parts), p) ↔ parts(p)) ∧ (∀(p : ClassOf(A)) . parts(p) ⟶ adjacency(s, parts, p, p))
+~~~
+
+**范围**　取位置类或颜色类都适用。邻接的这些性质尚不能给出 L5、L6 分别所说的二维和三维。
+
+## 只用注视点上的所见
+
+[§§91–92，第 126–129 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=19>)
+
+> Blickpunktempfindungen
+
+除利用位置标志，书中还考虑眼肌运动感觉，以及只从注视点所见着手。后一方案要容许边界相接的两种色同时见于注视点，才有从时间序列重新排列颜色的材料。
+
+### 3285
+
+推论　[`focalBoundary`](../../PhilosophyLean/LanguageConstruction.lean#L4983)
+
+若一次体验有两个不同的质同时出现，就无法给它们找到共同的、按 Fre 圈取得的位置。
+
+~~~text
+∀(A, E : 𝒰) (appears : A → E → Prop) (a, b : A) (t : E) . a ≠ b ⟶ appears(a, t) ⟶ appears(b, t) ⟶ ¬(∃(p : Place(SeparateOrSame(appears))) . AtPlace(p, a) ∧ AtPlace(p, b))
+~~~
+
+**范围**　这指出注视点方案改变了哪一条同位约束。由所见的时序取得二维排列还需要后续步骤。
+
+## 个别感觉与质的重复
+
+[§93，第 129–130 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=21>)
+
+> geordnetes Paar
+
+同质的成分还要靠所属的基本体验来分辨。先由体验间的关系获得质类，再把体验同包含它的质类配成有序对。
+
+### 3286
+
+推论　[`tokenDifference`](../../PhilosophyLean/LanguageConstruction.lean#L4990)
+
+若两次不同体验同属一质类，就有两个质相同而所属体验不同、因而彼此不同的个别感觉。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (r : Rel(E)) (q : Quality(m, c, r)) (x, y : E) . members(q, x) ⟶ members(q, y) ⟶ x ≠ y ⟶ (∃(u, v : Sensation(m, c, r)) . quality(u) = quality(v) ∧ experience(u) ≠ experience(v) ∧ u ≠ v)
+~~~
+
+**范围**　以两次体验各自和该质类配对即可。一次体验中的分解见 §116。
+
+## 由相继的视野安排三维所见
+
+[§94，第 130–132 页，参看 §§125–128](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=22>)
+
+> Farbe, Gestalt und Lage
+
+没有看见变化也无类推变化的理由时，尽可能维持所见的颜色、形状和位置。依这些要求把个别视觉感觉安排到随时间相继的三维空间里，才有构造可见物的材料。
+
+### 3287
+
+例证　[`stableDepth`](../../PhilosophyLean/LanguageConstruction.lean#L5000)
+
+若每次的视线都容许同样两个不同点，就有两种处处合于视线、各自位置恒定的安排，在指定时刻所取的点却不同。
+
+~~~text
+∀(E, P : 𝒰) (ray : E → P → Prop) (t : E) (p, q : P) . p ≠ q ⟶ (∀(x : E) . ray(x, p) ∧ ray(x, q)) ⟶ (∃(a, b : E → P) . (∀(x : E) . ray(x, a(x)) ∧ ray(x, b(x))) ∧ (∀(x, y : E) . a(x) = a(y) ∧ b(x) = b(y)) ∧ a(t) ≠ b(t))
+~~~
+
+**范围**　这里只变动深度的选取，隔离考察位置恒定一项。其余安排规则在 §125 以后展开。
+
+## 同一构造的四种表达
+
+[§§95–99，第 133–138 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=24>)
+
+> Die vier Sprachen
+
+符号定义规定新记号的用法，日常语言的改述供读者跟进。实在论说明指出要认回的熟悉对象，虚构的构造则把取得外延的步骤交给依指示办事的 A。一条条件用来规定类和用来认出某个个体，成功的要求有别。
+
+### 3289
+
+概念与条件　[`namingAndRecognition`](../../PhilosophyLean/LanguageConstruction.lean#L5016)
+
+每个条件都唯一确定一个逐点与它相合的类。该条件唯一刻画指定个体，当且仅当这个类正是该个体的单元类。
+
+~~~text
+∀(E : 𝒰) (d : ClassOf(E)) (name : E) . (∃(k : ClassOf(E)) . Describes(λ(t : ClassOf(E)) . ∀(x : E) . t(x) ↔ d(x), k)) ∧ (Describes(d, name) ↔ d = (λ(x : E) . x = name))
+~~~
+
+**范围**　第一项允许空类和多项类。形式定义是否认出了原来熟悉的对象，仍要另作核对。
+
+## 植物学家事后复查辨认
+
+[§100，第 138–139 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=30>)
+
+> Der Botaniker
+
+植物学家常凭直观认出眼前植物的种属，事后可以列出看见的特征，按特征复查。卡尔纳普借此说明理性重构所要保留的东西。
+
+### 3290
+
+概念与条件　[`recognitionCheck`](../../PhilosophyLean/LanguageConstruction.lean#L5031)
+
+一张有限特征表能恰好认出给定种，当且仅当种内各株逐项通过，每株种外植物至少有一项失败。
+
+~~~text
+∀(A, E : 𝒰) (look : E → A → 𝔹) (signs : List(A)) (kind : ClassOf(E)) . (∀(x : E) . checkSigns(look, signs, x) = true ↔ kind(x)) ↔ (∀(x : E) . kind(x) ⟶ (∀(a : A) . a ∈ signs ⟶ look(x, a) = true)) ∧ (∀(x : E) . ¬kind(x) ⟶ (∃(a : A) . a ∈ signs ∧ look(x, a) = false))
+~~~
+
+**范围**　各项判断取布尔值。这种复查不要求直观辨认当时也逐项作了推论。
+
+## 把已得关系写回各项的描述
+
+[§§101–102，第 139–143 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=33>)
+
+> Bestandsliste
+
+设想把取得材料与加工分开，体验都可留存并任意编号。A 手上有基本关系的有序对清单，知道这个关系所指的解说者却不掌握具体清单。每得一种新关系或类，还可以把归属写回参与项的记录。
+
+### 3291
+
+概念与条件　[`retainEnough`](../../PhilosophyLean/LanguageConstruction.lean#L5058)
+
+对记录情形的判断可由清单表示的关系外延决定，当且仅当任两情形列出同样的有序对便给同样判断。
+
+~~~text
+∀(A, E : 𝒰) (record : E → List(A × A)) (p : ClassOf(E)) . (∃(f : ClassOf(Rel(A))) . ∀(x : E) . p(x) ↔ f(Listed(record(x)))) ↔ (∀(x, y : E) . (∀(a, b : A) . ⟨a, b⟩ ∈ record(x) ↔ ⟨a, b⟩ ∈ record(y)) ⟶ (p(x) ↔ p(y)))
+~~~
+
+**范围**　编号固定，次序和重复次数无关。这里给出外延性质的存在条件，未给 A 计算它的步骤。
+
+### 3292
+
+推论　[`recordBack`](../../PhilosophyLean/LanguageConstruction.lean#L5075)
+
+能判定编号相等时，从 x 出发筛到 y 当且仅当原表有 (x,y)，反向筛到 y 当且仅当有 (y,x)。在 x 的归属表中读到类名 b 当且仅当有一行名为 b 且含 x。
+
+~~~text
+∀(A, B : 𝒰) (inst : DecidableEq(A)) (pairs : List(A × A)) (classes : List(B × List(A))) (x, y : A) (b : B) . (y ∈ outgoing(pairs, x) ↔ Listed(pairs, x, y)) ∧ (y ∈ incoming(pairs, x) ↔ Listed(pairs, y, x)) ∧ (b ∈ memberships(classes, x) ↔ (∃(row : List(A)) . ⟨b, row⟩ ∈ classes ∧ x ∈ row))
+~~~
+
+**范围**　后一项允许类名重用，只要求找到一行作证。
+
+### 3508
+
+辅助引理　[`appendMember`](../../PhilosophyLean/LanguageConstruction.lean#L5091)
+
+某项出现在两表接成的长表中，当且仅当它至少在一张原表里。
+
+~~~text
+∀(A : 𝒰) (x : A) (u, v : List(A)) . x ∈ u ++ v ↔ x ∈ u ∨ x ∈ v
+~~~
+
+**范围**　两表都有也算出现，不比较出现次数。
+
+### 3293
+
+推论　[`moreDescription`](../../PhilosophyLean/LanguageConstruction.lean#L5097)
+
+把同一种关系的两批记录接起来，各点的后项取两批后项的并，前项也相应取并。
+
+~~~text
+∀(A : 𝒰) (inst : DecidableEq(A)) (u, v : List(A × A)) (x, y : A) . (y ∈ outgoing(u ++ v, x) ↔ y ∈ outgoing(u, x) ∨ y ∈ outgoing(v, x)) ∧ (y ∈ incoming(u ++ v, x) ↔ y ∈ incoming(u, x) ∨ y ∈ incoming(v, x))
+~~~
+
+**范围**　这里合并的是同一种关系。若新得的是另一关系，写回时还要保留关系名。
+
+## 为准分析准备适用的关系
+
+[§§103–104，第 143–145 页，第 1–9 条](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=35>)
+
+> Konstitutionsregeln
+
+清单中的实际配对决定关系具有什么性质。卡尔纳普试列若干通用于不同层次的做法，先取关系域，再按对称、自反、传递及经链能否连通全域选择步骤。书中把全域任意两点都能相通的链关系称为平凡的。
+
+### 3288
+
+概念与条件　[`fieldOfList`](../../PhilosophyLean/LanguageConstruction.lean#L535)
+
+某项属于表中关系的域，当且仅当表中至少有一对以它为首项或末项。
+
+~~~text
+∀(A : 𝒰) (pairs : List(A × A)) (x : A) . Field(Listed(pairs), x) ↔ (∃(p : A × A) . p ∈ pairs ∧ (π₁(p) = x ∨ π₂(p) = x))
+~~~
+
+**范围**　这是第 1 条在同类项关系上的落实。没有出现的编号不会自动进入关系域。
+
+### 3294
+
+推论　[`prepareCases`](../../PhilosophyLean/LanguageConstruction.lean#L5163)
+
+对任意同类型两项间的关系，依第 2 至 6 条补逆向、补同一或取链，已经合用时保留原关系，总可得到对称自反的关系。
+
+~~~text
+∀(A : 𝒰) (p : Rel(A)) . ∃(q : Rel(A)) . Prepare(p, q) ∧ IsSymmetric(q) ∧ reflOn(q)
+~~~
+
+**范围**　Lean 在整个给定类型上检验自反和全域可达。对应书中关系域时要先限到参与项。
+
+### 3295
+
+反例　[`ruleFour`](../../PhilosophyLean/LanguageConstruction.lean#L5118)
+
+两点只连异项，双向皆有，恰好对称、不自反、不传递且链遍及全域。补同一后已传递。
+
+~~~text
+[p : 𝔹 → 𝔹 → Prop ≔ λ(x, y : 𝔹) . x ≠ y] IsSymmetric(p) ∧ ¬reflOn(p) ∧ ¬transitive(p) ∧ trivialChain(p) ∧ (∀(x : 𝔹) . Field(p, x)) ∧ transitive(withId(p))
+~~~
+
+**范围**　第 4 条说补后仍不传递。此例补后应直接走第 9 条。
+
+### 3296
+
+概念与条件　[`ruleFourCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L5142)
+
+补同一后传递，当且仅当原来每一条两步路只要首尾不同就已有首尾间的直接边。
+
+~~~text
+∀(A : 𝒰) (p : Rel(A)) . transitive(withId(p)) ↔ (∀(x, y, z : A) . p(x, y) ⟶ p(y, z) ⟶ x ≠ z ⟶ p(x, z))
+~~~
+
+**范围**　首尾相同的一切缺边都由补同一消去。保留一个异端缺边才可断定补后仍不传递。
+
+### 3297
+
+推论　[`ruleSix`](../../PhilosophyLean/LanguageConstruction.lean#L5112)
+
+对称又传递的关系对每个实际参与配对的项都自反。
+
+~~~text
+∀(A : 𝒰) (p : Rel(A)) . IsSymmetric(p) ⟶ transitive(p) ⟶ (∀(x : A) . Field(p, x) ⟶ p(x, x))
+~~~
+
+**范围**　沿一对转回即可。限在关系域内，第 6 条另要求不自反的情形不会出现。
+
+### 3298
+
+推论　[`ruleSelection`](../../PhilosophyLean/LanguageConstruction.lean#L5185)
+
+准备后重验传递性。可得自反对称的结果，或仍不传递而链通全域，或已经传递且每一点所在的圈唯一，正是它的关系后项类。
+
+~~~text
+∀(A : 𝒰) (p : Rel(A)) . ∃(q, r : Rel(A)) . Prepare(p, q) ∧ Analyse(q, r) ∧ IsSymmetric(r) ∧ reflOn(r) ∧ (¬transitive(r) ∧ trivialChain(r) ∨ transitive(r) ∧ (∀(x : A) . Circle(r, r(x)) ∧ (∀(k : ClassOf(A)) . Circle(r, k) ⟶ k(x) ⟶ k = r(x))))
+~~~
+
+**范围**　不传递且链未通全域时依第 7 条先取链。这里覆盖列出的做法，§105 从最高原则推出一般规则的设想仍悬置。
+
+## 准成分之间的邻近
+
+[§104，第 10–15 条，第 145 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=36>)
+
+> Quasibestandteile
+
+圈间很少重叠时，第 10 条直接取圈作准成分。有系统的大量重叠则转到第 11 条取细分的类。第 12 条要求两成分的项跨类全都相关，才据以取得邻近，再取链、分区、确定维数。
+
+### 3299
+
+推论　[`noCrossingCircles`](../../PhilosophyLean/LanguageConstruction.lean#L5202)
+
+对称关系下两个相似圈跨圈各项都相通，当且仅当这两圈相同。
+
+~~~text
+∀(A : 𝒰) (p : Rel(A)) . IsSymmetric(p) ⟶ (∀(k, l : ClassOf(A)) . Circle(p, k) ⟶ Circle(p, l) ⟶ (allAcross(p, k, l) ↔ k = l))
+~~~
+
+**范围**　若照第 10 条保留整圈，第 12 条连不起不同的圈。§85 中不同质的联系因而与前面的细分有关。
+
+## 在引入经验关系以前
+
+[§§106–107，第 147–150 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=40>)
+
+> Unvereinbarkeit zweier Aussagen
+
+本编区分由定义得出的定理和需要查清单的定理。引入 Er 之前，卡尔纳普从两句不相容及命题函数对所有变项值有效开始，先列否定、各联结、同一和存在，随后才谈类、关系和数学对象。
+
+### 3300
+
+推论　[`firstConnectives`](../../PhilosophyLean/LanguageConstruction.lean#L5225)
+
+把不相容读成不能同真，句子同自身不相容给否定，再组合可得合取和析取。并非一概不满足给存在，x 的每一性质也都属于 y 给出且只给出 x＝y。
+
+~~~text
+∀(E : 𝒰) (p, q : Prop) (f : E → Prop) (x, y : E) . (clash(p, p) ↔ ¬p) ∧ (clash(clash(p, q), clash(p, q)) ↔ p ∧ q) ∧ (clash(clash(p, p), clash(q, q)) ↔ p ∨ q) ∧ (¬(∀(t : E) . clash(f(t), f(t))) ↔ (∃(t : E) . f(t))) ∧ ((∀(g : E → Prop) . g(x) ⟶ g(y)) ↔ x = y)
+~~~
+
+**范围**　推导借助经典逻辑。同一的逆推可用「等于 x」作性质。数学诸对象的后续构造不在这五项中。
+
+## 清单里哪些项属于基本体验
+
+[§§108–110，第 150–152 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=42>)
+
+> Die Grundelemente
+
+A 先检查 Er 表有没有同时收进两个方向。L1 的非对称要查实际清单。§109 以表中参与配对的项为基本体验，§110 再加入反向对和这些项的同一对，L2、L3 随定义得到。
+
+### 3301
+
+推论　[`listAsymmetry`](../../PhilosophyLean/LanguageConstruction.lean#L5247)
+
+逐对检查其逆对不在表中，程序通过当且仅当表中关系非对称。
+
+~~~text
+∀(E : 𝒰) (inst : DecidableEq(E)) (pairs : List(E × E)) . checkL1(pairs) = true ↔ (∀(x, y : E) . Listed(pairs, x, y) ⟶ ¬Listed(pairs, y, x))
+~~~
+
+**范围**　自对的逆就是自己，故任一自对也使检查失败。程序要求可判编号相等。
+
+### 3509
+
+辅助引理　[`endpointList`](../../PhilosophyLean/LanguageConstruction.lean#L5256)
+
+逐行取第一项和第二项，合表中出现某项当且仅当它在原关系域中。
+
+~~~text
+∀(E : 𝒰) (pairs : List(E × E)) (x : E) . x ∈ endpoints(pairs) ↔ Field(Listed(pairs), x)
+~~~
+
+**范围**　关系域取前域与后域的并，清单可以保留重复项。
+
+### 3302
+
+推论　[`buildAe`](../../PhilosophyLean/LanguageConstruction.lean#L5267)
+
+补表所得的对恰是原有的、倒过来的，或域内同一项与自己组成的对。
+
+~~~text
+∀(E : 𝒰) (pairs : List(E × E)) (x, y : E) . Listed(completePairs(pairs), x, y) ↔ Listed(pairs, x, y) ∨ Listed(pairs, y, x) ∨ x = y ∧ Field(Listed(pairs), x)
+~~~
+
+**范围**　即使清单外还有别的可用编号，也不为它们添自对。
+
+### 3510
+
+推论　[`onActualField`](../../PhilosophyLean/LanguageConstruction.lean#L5284)
+
+先把两项限在原表关系域中，补表的成员检验就等于在这个较小类型上按定义判 Ae。
+
+~~~text
+∀(E : 𝒰) (pairs : List(E × E)) (x, y : Experience(Listed(pairs))) . Listed(completePairs(pairs), val(x), val(y)) ↔ Ae(restrictEr(Listed(pairs)), x, y)
+~~~
+
+**范围**　这一步把清单的局部同一和程序定义中的类型全体同一接起来。
+
+### 3303
+
+推论　[`partialSimilarity`](../../PhilosophyLean/LanguageConstruction.lean#L560)
+
+给定类型上将任意 Er 同逆向及该类型的同一合并，Ae 对称且处处自反。
+
+~~~text
+∀(E : 𝒰) (Er : Rel(E)) . IsSymmetric(Ae(Er)) ∧ (∀(x : E) . Ae(Er, x, x))
+~~~
+
+**范围**　取基本体验作类型时才正好是 L2、L3。证明不使用 L1。
+
+### 3488
+
+推论　[`tableMatchesAe`](../../PhilosophyLean/LanguageConstruction.lean#L1153)
+
+有可判相等时，查布尔表的正反两项并查同一，所得肯定答复恰好对应 Ae。
+
+~~~text
+∀(E : 𝒰) (inst : DecidableEq(E)) (w : edgeTable(E)) (x, y : E) . simTable(w, ⟨x, y⟩) = true ↔ Ae(λ(a, b : E) . w(⟨a, b⟩) = true, x, y)
+~~~
+
+**范围**　表已对每一对给出真假。与 3302 对照，论域已定，无须再筛参与项。
+
+## 从两两相似的类中删去真子类
+
+[§111，第 152 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=43>)
+
+> Ähnlichkeitskreise
+
+A 从单元类、二元类逐层列出内部两两局部相似的类，删去真包含在别类中的候选。余下的圈重新编号。这里把整批比较与尝试再加一点的办法对读。
+
+### 3305
+
+概念与条件　[`pruneExactly`](../../PhilosophyLean/LanguageConstruction.lean#L5294)
+
+若关系对称自反，一类是圈，当且仅当内部两两相关且任何内部两两相关的扩张都没有新成员。
+
+~~~text
+∀(E : 𝒰) (r : Rel(E)) . IsSymmetric(r) ⟶ reflOn(r) ⟶ (∀(k : ClassOf(E)) . Circle(r, k) ↔ clique(r, k) ∧ (∀(l : ClassOf(E)) . clique(r, l) ⟶ Included(k, l) ⟶ Included(l, k)))
+~~~
+
+**范围**　向圈外试加一点时，对称和自反保证新旧两向及新点对自身都合格。
+
+### 3511
+
+辅助引理　[`enumerateAll`](../../PhilosophyLean/LanguageConstruction.lean#L5313)
+
+给一列可判相等的项和任一布尔标记，候选表中有一行正好选中既在原列又标真的项。
+
+~~~text
+∀(E : 𝒰) (inst : DecidableEq(E)) (xs : List(E)) (p : E → 𝔹) . ∃(row : E → 𝔹) . row ∈ choices(xs) ∧ (∀(x : E) . row(x) = true ↔ x ∈ xs ∧ p(x) = true)
+~~~
+
+**范围**　原列之外一律不选。断言至少出现一行。
+
+### 3512
+
+推论　[`listCircles`](../../PhilosophyLean/LanguageConstruction.lean#L5343)
+
+用有限全域清单枚举并筛选，对任一布尔关系表，保留一行当且仅当该行的真项形成一个圈。
+
+~~~text
+∀(E : 𝒰) (inst : DecidableEq(E)) (cs : Census(E)) (edge : E → E → 𝔹) (row : E → 𝔹) . row ∈ circles(rows(cs), edge) ↔ Circle(λ(x, y : E) . edge(x, y) = true, λ(x : E) . row(x) = true)
+~~~
+
+**范围**　程序逐点对照「是成员」与「和全体成员相关」。与原书按真包含删除等价的条件由 3305 给出。
+
+### 3306
+
+推论　[`circlesFromMemory`](../../PhilosophyLean/LanguageConstruction.lean#L5370)
+
+若有完整无重的有限清单且每项都参与 Er 配对，用补好的关系表筛选，得到的各行恰好表示全部 Ae 圈。
+
+~~~text
+∀(E : 𝒰) (inst : DecidableEq(E)) (cs : Census(E)) (pairs : List(E × E)) (row : E → 𝔹) . (∀(x : E) . Field(Listed(pairs), x)) ⟶ (row ∈ circles(rows(cs), λ(x, y : E) . decide(⟨x, y⟩ ∈ completePairs(pairs))) ↔ Circle(Ae(Listed(pairs)), λ(x : E) . row(x) = true))
+~~~
+
+**范围**　若类型中有未配对的编号，应先作 3510 的限制，否则两种补同一方法不齐。
+
+### 3304
+
+推论　[`pullCircle`](../../PhilosophyLean/LanguageConstruction.lean#L585)
+
+沿保存并反映关系的双射，把目标一侧的圈按原编号取回，得到的仍是圈。
+
+~~~text
+∀(A, B : 𝒰) (R : Rel(A)) (S : Rel(B)) (i : RelationIso(R, S)) (K : ClassOf(B)) . Circle(S, K) ⟶ Circle(R, λ(x : A) . K(forward(i, x)))
+~~~
+
+**范围**　满射性保证检验极大性时不会遗漏目标侧的候选项。
+
+### 3307
+
+反例　[`extraSurvives`](../../PhilosophyLean/LanguageConstruction.lean#L5385)
+
+§70 的红蓝、红绿、蓝绿三件混色样本通过了真包含筛选，仍无一种颜色贯穿全组。
+
+~~~text
+(clique(share(wears), mixedOnly) ∧ (∀(k : ClassOf(Swatch)) . clique(share(wears), k) ⟶ Included(mixedOnly, k) ⟶ Included(k, mixedOnly))) ∧ ¬(∃(d : Hue) . ∀(x : Swatch) . mixedOnly(x) ⟶ wears(x, d))
+~~~
+
+**范围**　筛选正确实现成圈条件。要把每个圈认成一个原有颜色，还欠 3494 的全圈共色条件。
+
+## 半数的两种读法
+
+[§112，1966 年版第 153 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=87>)
+
+> mindestens zur Hälfte
+
+候选类与圈的交集大小除以候选类大小，式中写大于二分之一，文字改述与虚构操作都含恰好一半。达到门槛时要求全类都在圈内。所取门槛越容易达到，要逐一检查的圈就越多。
+
+### 3477
+
+辅助引理　[`tallyMono`](../../PhilosophyLean/LanguageConstruction.lean#L697)
+
+若前类的成员都在后类里，按同一张表逐项计数，前类出现的次数不超过后类。
+
+~~~text
+∀(A : 𝒰) (P, Q : ClassOf(A)) . Included(P, Q) ⟶ (∀(xs : List(A)) . tally(P, xs) ≤ tally(Q, xs))
+~~~
+
+**范围**　重项不妨碍这个不等式。解释成类的基数时另用遍历全域且无重复的表。
+
+### 3308
+
+概念与条件　[`exactHalfSeparates`](../../PhilosophyLean/LanguageConstruction.lean#L605)
+
+计数为 n 与 2n 时，文字的比较式成立，印出的严格不等式不成立。
+
+~~~text
+∀(n : ℕ) . Meets(prose, n, 2 · n) ∧ ¬Meets(formula, n, 2 · n)
+~~~
+
+**范围**　Lean 比较交叉相乘后的自然数。解释成恰占一半须再取 n 大于零。
+
+### 3471
+
+推论　[`proseImpliesFormula`](../../PhilosophyLean/LanguageConstruction.lean#L626)
+
+通过文字版两条件的类必通过公式版。
+
+~~~text
+∀(E : 𝒰) (c : Census(E)) (R : Rel(E)) (K : ClassOf(E)) . QualityTest(prose, c, R, K) ⟶ QualityTest(formula, c, R, K)
+~~~
+
+**范围**　严格过半的圈已在至少一半的检查范围内，逐点排除外项的第二条件相同。
+
+## 按交叠切分与按条件验收
+
+[§112，1966 年版第 153–154 页，参看 §81](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=87>)
+
+> mindestens die Hälfte des einen
+
+A 把相交达一圈半数的两圈分成公共部分和两块余部，再拿所得各块同圈比较。下面把起初的圈和每次切出的非空真部分都列为可得。切分时容许用相交两方中任一方作分母，验收候选类时则始终用候选类作分母。
+
+### 3513
+
+推论　[`littleOverlap`](../../PhilosophyLean/LanguageConstruction.lean#L5424)
+
+在左右两圈只共有 2 的六点例中，若一个圈与另一圈的交叠达到所定比例，两圈必相同。
+
+~~~text
+∀(m : Threshold) (k, l : ClassOf(Fin(6))) . Circle(Ae(memory), k) ⟶ Circle(Ae(memory), l) ⟶ significant(m, six, k, l) ⟶ k = l
+~~~
+
+**范围**　相异时只占三分之一或四分之一，两种读法都不够。
+
+### 3514
+
+推论　[`unsplitRings`](../../PhilosophyLean/LanguageConstruction.lean#L5432)
+
+在这个六点例里，能由起始和反复切分得到的类恰好是原有的圈。
+
+~~~text
+∀(mode : Threshold) (k : ClassOf(Fin(6))) . Fragment(mode, six, Ae(memory), k) ↔ Circle(Ae(memory), k)
+~~~
+
+**范围**　相异的圈不够切，同一圈切不出非空真部分。无从开始第一步。
+
+### 3309
+
+反例　[`missedByCutting`](../../PhilosophyLean/LanguageConstruction.lean#L5446)
+
+两种门槛下都有成员恰为 {2} 的质类，但它并非这样可得的部分。
+
+~~~text
+∀(mode : Threshold) . ∃(q : Sample(mode)) . members(q) = coreSet ∧ ¬Fragment(mode, six, Ae(memory), members(q))
+~~~
+
+**范围**　按 3498，交集自身很小，拿它作分母时却完全落在两圈内。这里漏掉了通过条件的类。
+
+### 3515
+
+例证　[`trioRings`](../../PhilosophyLean/LanguageConstruction.lean#L5461)
+
+以真、假和未定作三项，只令真与假不相容。两个圈各含未定与另一项。
+
+~~~text
+∀(k : ClassOf(Trio)) . Circle(harmony, k) ↔ k = branch(false) ∨ k = branch(true)
+~~~
+
+**范围**　两圈均为二元，恰共享一半，适合直接考察等号的作用。
+
+### 3310
+
+反例　[`halfAtWork`](../../PhilosophyLean/LanguageConstruction.lean#L5475)
+
+含假与未定的圈通过严格版却未通过含等号版。按含等号版切去共同项得到的单元类，两版验收都不通过。
+
+~~~text
+QualityTest(formula, trio, harmony, branch(false)) ∧ ¬QualityTest(prose, trio, harmony, branch(false)) ∧ Fragment(prose, trio, harmony, λ(x : Trio) . branch(false, x) ∧ ¬branch(true, x)) ∧ (∀(mode : Threshold) . ¬QualityTest(mode, trio, harmony, λ(x : Trio) . branch(false, x) ∧ ¬branch(true, x)))
+~~~
+
+**范围**　这次切出的是额外的类。凡含这个单元类的圈都收进未定，无法按第二条件把未定排掉。
+
+## 全域候选类与 L4 的自反性
+
+[§§112–114，1966 年版第 153–154 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=88>)
+
+> Aq ist symmetrisch und reflexiv
+
+Aq 要求两类全部交叉配对都满足 Ae。书中把 Aq 对称且自反列作分析的 L4。为使一类与自身相似，需类内每对都满足 Ae。核查这一步时要留意 §112 的第二条件能否取得一个含全类的圈。
+
+### 3472
+
+推论　[`coverOfOutsider`](../../PhilosophyLean/LanguageConstruction.lean#L632)
+
+只要一个通过两条件的类还有至少一个外项，就有一个相似圈覆盖全类。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (R : Rel(E)) (K : ClassOf(E)) . QualityTest(m, c, R, K) ⟶ (∃(x : E) . ¬K(x)) ⟶ (∃(L : ClassOf(E)) . Circle(R, L) ∧ Included(K, L))
+~~~
+
+**范围**　拿这个外项去用第二条件即可。若候选类是全域，就找不到这样的外项。
+
+### 3478
+
+例证　[`smallCircle`](../../PhilosophyLean/LanguageConstruction.lean#L708)
+
+把六次体验改排为三个互不相交的有向对，补逆对和自对。任一相似圈至多有两项。
+
+~~~text
+∀(L : ClassOf(Fin(6))) . Circle(Ae(threePairs), L) ⟶ tally(L, rows(six)) ≤ 2
+~~~
+
+**范围**　没有跨对的 Ae 边。这里的六点例与交于 2 的两圈例用的是不同的 Er。
+
+### 3311
+
+反例　[`fullClassCounterexample`](../../PhilosophyLean/LanguageConstruction.lean#L725)
+
+新例每点都参与配对，Er 非对称。全域类通过文字的两条件，却有不相似的成员。
+
+~~~text
+(∀(x : Fin(6)) . Field(threePairs, x)) ∧ (∀(x, y : Fin(6)) . threePairs(x, y) ⟶ ¬threePairs(y, x)) ∧ QualityTest(prose, six, Ae(threePairs), λ(x : Fin(6)) . ⊤) ∧ ¬(∀(x, y : Fin(6)) . Ae(threePairs, x, y))
+~~~
+
+**范围**　各圈都不到六项的一半，第一条件无须整类纳入，第二条件没有外项。单用两条件得不到 L4 的自反性。
+
+### 3312
+
+推论　[`qualityReflexive`](../../PhilosophyLean/LanguageConstruction.lean#L653)
+
+把质类限于非空且有圈覆盖的合格类，每一质类都与自身相似。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (R : Rel(E)) (q : Quality(m, c, R)) . Aq(q, q)
+~~~
+
+**范围**　证明只用覆盖及圈内两两相似。覆盖是依切分场景另加的限制，不能算作 §112 两个条件已有的结论。
+
+### 3474
+
+推论　[`qualitySymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L661)
+
+若体验相似对称，按全部交叉对定义的 Aq 也对称。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (R : Rel(E)) . IsSymmetric(R) ⟶ IsSymmetric(Aq[E:=E,m:=m,c:=c,R:=R])
+~~~
+
+**范围**　把两个任取的体验交换即可。这一半的 L4 无须借覆盖。
+
+## 局部相同的两个记法
+
+[§113，1966 年版第 154 页，参看 §116 第 155–156 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=88>)
+
+> zu der beide gehören
+
+§113 的式子从体验沿成员关系进入某一质类，再沿逆向成员关系回到另一次体验。纸页上可辨出两次成员关系的方向。到 §116 又可把中间的同一质类从两次体验各自的个别感觉上读出。
+
+### 3473
+
+推论　[`partialEqualityImpliesSimilarity`](../../PhilosophyLean/LanguageConstruction.lean#L657)
+
+两次体验若局部相同，则满足建圈时所用的关系。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (R : Rel(E)) (x, y : E) . Gl(m, c, R, x, y) ⟶ R(x, y)
+~~~
+
+**范围**　共同质类受同一个圈覆盖。取该关系为 Ae 就得到 Gl 蕴含局部相似。
+
+### 3313
+
+概念与条件　[`decompositionRelation`](../../PhilosophyLean/LanguageConstruction.lean#L5508)
+
+x 与 y 局部相同，当且仅当从 x、y 的第一种分解中各取一个感觉，能使两者的质相同。
+
+~~~text
+∀(E : 𝒰) (x, y : E) (mode : Threshold) (cs : Census(E)) (p : Rel(E)) . Gl(mode, cs, p, x, y) ↔ (∃(u, v : Sensation(mode, cs, p)) . firstKind(mode, cs, p, x, u) ∧ firstKind(mode, cs, p, y, v) ∧ quality(u) = quality(v))
+~~~
+
+**范围**　两个感觉可以是同一个，条件没有要求 x、y 相异。
+
+## 由质类取感觉类
+
+[§115，第 155 页，参看 §§85–86](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=46>)
+
+> Abstraktionsklassen der Aq-Kette
+
+先把逐对相似的质用链连接，再按可达性取抽象类。得到各感觉领域之后，原书才用各点所处的五维排列挑出视觉。维数判别的条件另见 3275。
+
+### 3475
+
+推论　[`senseCircle`](../../PhilosophyLean/LanguageConstruction.lean#L667)
+
+体验相似对称时，从任一质类沿 Aq 链可达的全部质类组成相对于链关系的圈。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (R : Rel(E)) . IsSymmetric(R) ⟶ (∀(q : Quality(m, c, R)) . Circle(Chain(Aq), Sense(q)))
+~~~
+
+**范围**　Aq 自反靠 3312 的覆盖，链的对称靠 3474 和链可逆。
+
+### 3314
+
+推论　[`senseFromEr`](../../PhilosophyLean/LanguageConstruction.lean#L672)
+
+取 Er 生成的 Ae 为底层相似关系，从任一合格且有圈覆盖的质类出发，所得感觉类都是 Aq 链的一个圈。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (Er : Rel(E)) (q : Quality(m, c, Ae(Er))) . Circle(Chain(Aq), Sense(q))
+~~~
+
+**范围**　这里用定义已给的 Ae 对称。还没有用五维条件挑出哪一类是视觉。
+
+## 一次体验的两种分解
+
+[§116，1966 年版第 155–156 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=89>)
+
+> Zerlegungsklasse zweiter Art
+
+给个别感觉记下它的体验与质。凭体验相同定义同时，由此得第一种分解。只列包含这次体验的全体质类，得到第二种分解。
+
+### 3476
+
+概念与条件　[`decomposition`](../../PhilosophyLean/LanguageConstruction.lean#L682)
+
+体验 x 属于质类 q，当且仅当有一个个别感觉的体验为 x、质为 q。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (R : Rel(E)) (x : E) (q : Quality(m, c, R)) . members(q, x) ↔ (∃(a : Sensation(m, c, R)) . experience(a) = x ∧ quality(a) = q)
+~~~
+
+**范围**　组成有序对时必须有这次归属的根据，不能任意把体验和质配在一起。
+
+### 3315
+
+推论　[`twoDecompositions`](../../PhilosophyLean/LanguageConstruction.lean#L5518)
+
+给定一个个别感觉，同次体验的全部感觉构成同时关系的圈。一个质列入这次体验的第二种分解，当且仅当有且只有一个同时的感觉有该质。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (c : Census(E)) (r : Rel(E)) (a : Sensation(m, c, r)) . Circle(simultaneous, firstKind(m, c, r, experience(a))) ∧ (∀(q : Quality(m, c, r)) . secondKind(m, c, r, experience(a), q) ↔ (∃(b : Sensation(m, c, r)) . Describes(λ(u : Sensation(m, c, r)) . simultaneous(a, u) ∧ quality(u) = q, b)))
+~~~
+
+**范围**　唯一性来自配对的两项都已固定。起点是已有感觉的一次体验。
+
+### 3316
+
+例证　[`repeatedProfile`](../../PhilosophyLean/LanguageConstruction.lean#L5539)
+
+在两圈交于 2 的模型中，0 与 1 的第二种分解相同，第一种分解却都非空且互不相交。
+
+~~~text
+∀(mode : Threshold) . secondKind(mode, six, Ae(memory), 0) = secondKind(mode, six, Ae(memory), 1) ∧ (∃(a : Sensation(mode, six, Ae(memory))) . firstKind(mode, six, Ae(memory), 0, a)) ∧ (∃(a : Sensation(mode, six, Ae(memory))) . firstKind(mode, six, Ae(memory), 1, a)) ∧ ¬(∃(a : Sensation(mode, six, Ae(memory))) . firstKind(mode, six, Ae(memory), 0, a) ∧ firstKind(mode, six, Ae(memory), 1, a))
+~~~
+
+**范围**　没有圈能把 0 与 1 分开。第二条件于是让每一合格质类也同收同舍这两项，体验编号仍不同。
+
+## 把感觉类的定义逐层代回
+
+[§119 式 (1)–(3)，1966 年版第 158–159 页，对照 §112 第 153 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=90>)
+
+> die einzige nichtlogische Konstante
+
+按定义逐层替换 Aq、质类、相似圈和 Ae，直至只留下 Er 与逻辑操作。式 (3) 的候选类已改名 ζ，排除外项处却仍印 α ⊂ δ。下列证明按 §112 保持代入前的约束，把它读成 ζ ⊂ δ，并沿用非空与有圈覆盖的限制。
+
+### 3518
+
+概念与条件　[`rawRing`](../../PhilosophyLean/LanguageConstruction.lean#L5737)
+
+直接拿 Er、其逆与同一检验一类是否成圈，和先组成 Ae 再检验等价。
+
+~~~text
+∀(E : 𝒰) (er : Rel(E)) (k : ClassOf(E)) . rawCircle(er, k) ↔ Circle(Ae(er), k)
+~~~
+
+**范围**　内部全配对及排除可添外项两项都一起改写。
+
+### 3519
+
+概念与条件　[`baseCandidate`](../../PhilosophyLean/LanguageConstruction.lean#L5740)
+
+以 Er 展开的候选条件成立，当且仅当这组体验是某个质类的全体成员。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (cs : Census(E)) (er : Rel(E)) (k : ClassOf(E)) . rawCandidate(m, cs, er, k) ↔ (∃(a : Qry(m, cs, er)) . k = members(a))
+~~~
+
+**范围**　条件包括全类非空、按固定门槛验交叠、逐点排除外项及有圈覆盖。沿用这个版本才可逐项代回。
+
+### 3520
+
+推论　[`sameMembers`](../../PhilosophyLean/LanguageConstruction.lean#L5749)
+
+在同一 Er、清单和半数标准下，若两质类的成员完全相同，则两质类相同。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (cs : Census(E)) (er : Rel(E)) (a, b : Qry(m, cs, er)) . members(a) = members(b) ⟶ a = b
+~~~
+
+**范围**　记录中其余各项都是这些成员满足条件的证明，不再区分质类。
+
+### 3521
+
+推论　[`eraseAq`](../../PhilosophyLean/LanguageConstruction.lean#L5758)
+
+先构成两个质类再查 Aq，与对两组体验各验候选条件再直接查每一交叉对，所得关系相等。
+
+~~~text
+∀(E : 𝒰) (mode : Threshold) (c : Census(E)) (p : Rel(E)) . highEdge(mode, c, p) = rawEdge(mode, c, p)
+~~~
+
+**范围**　候选条件分别作用在两组体验上。若两次都拿第一组去验覆盖与排除，改写就会改变关系。
+
+### 3522
+
+概念与条件　[`eraseChain`](../../PhilosophyLean/LanguageConstruction.lean#L5769)
+
+两组体验由上层相似关系的链接通，当且仅当它们各是一个质类的成员集且这两质类同属一个感觉类。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (cs : Census(E)) (er : Rel(E)) (k, l : ClassOf(E)) . Chain(highEdge(m, cs, er), k, l) ↔ (∃(a, b : Qry(m, cs, er)) . k = members(a) ∧ l = members(b) ∧ Sense(a, b))
+~~~
+
+**范围**　在两段链的接头处，成员相同即可由 3520 认作同一个质类。
+
+### 3323
+
+推论　[`eliminateSenses`](../../PhilosophyLean/LanguageConstruction.lean#L5795)
+
+把感觉类都表示成体验类的类，所得全体等于直接用展开后的 Er 条件连成的各分区。
+
+~~~text
+∀(E : 𝒰) (mode : Threshold) (c : Census(E)) (p : Rel(E)) . senseFamily(mode, c, p) = components(rawEdge(mode, c, p))
+~~~
+
+**范围**　每个分区从自身满足关系的项起步。这里核验的是按 §112 统一约束后的代回，印字所生的差异见补证。
+
+## 把颜色体三维的判断代回
+
+[§119 式 (4)–(5)，1966 年版第 159–160 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=90>)
+
+> Dreidimensionalität des Farbkörpers
+
+L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q 暂代 Aq、ν 暂代 Fre 圈的全体，以缩短式子。代回保留判断的真值。第 160 页还提醒，即使在这样的低层次，实际写出的式子已经很长。
+
+### 3324
+
+推论　[`eliminateL6`](../../PhilosophyLean/LanguageConstruction.lean#L5857)
+
+直接按邻色关系判三维，等价于存在 Q 和 ν 满足展开的两个限定等式并使同一维数判断成立。
+
+~~~text
+∀(E : 𝒰) (mode : Threshold) (c : Census(E)) (p : Rel(E)) (five : DzFive(ClassOf(E))) (dim : Homogeneous(ClassOf(E))) . dim(3, colourGraph(mode, c, p, five)) ↔ expressionFive(mode, c, p, five, dim)
+~~~
+
+**范围**　式 (5) 的 α 也依 §112 读回 ζ。点上五维及齐性维数是外给的判据，视觉项补同一步。定理没有测出任何实际维数。
+
+### 3485
+
+推论　[`sameAeConverse`](../../PhilosophyLean/LanguageConstruction.lean#L979)
+
+把 Er 每对都倒过来再取 Ae，所得 Ae 不变。
+
+~~~text
+∀(E : 𝒰) (r : Rel(E)) . Ae(r) = Ae(converse(r))
+~~~
+
+**范围**　两方向在析取中的位置交换，同一项保留。
+
+### 3325
+
+推论　[`reversedVisualTest`](../../PhilosophyLean/LanguageConstruction.lean#L5869)
+
+反转 Er 后，感觉类全体相同，代回的 L6 也同真同假。
+
+~~~text
+∀(E : 𝒰) (mode : Threshold) (c : Census(E)) (p : Rel(E)) (five : DzFive(ClassOf(E))) (dim : Homogeneous(ClassOf(E))) . senseFamily(mode, c, p) = senseFamily(mode, c, converse(p)) ∧ (expressionFive(mode, c, p, five, dim) ↔ expressionFive(mode, c, converse(p), five, dim))
+~~~
+
+**范围**　这条构造线经过 Ae，已经丢掉回忆的方向。时间构造要回到原来的 Er。
+
+## 初步时序中的环
+
+[§120，第 160–161 页，参看 §87](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=51>)
+
+> vorläufige Zeitordnung
+
+卡尔纳普用 Er 的链表示初步的较早关系，说它传递、反自反，尚未使所有相异项可比。把方向理解为真实的较早提供了无环根据，若只拿 L1 来算，还需核对这一步。
+
+### 3326
+
+反例　[`asymmetryInsufficient`](../../PhilosophyLean/LanguageConstruction.lean#L824)
+
+三点有向环的每条边都没有反向边，仍有从 0 回到 0 的正长链。
+
+~~~text
+(∀(x, y : Fin(3)) . cycle3(x, y) ⟶ ¬cycle3(y, x)) ∧ Chain(cycle3, 0, 0)
+~~~
+
+**范围**　这是只假定 L1 时的反例。若已给严格递增的时读数，则 3482 会排除该例。
+
+### 3327
+
+概念与条件　[`noLoop`](../../PhilosophyLean/LanguageConstruction.lean#L5884)
+
+没有任何项能沿正长链返回自己，当且仅当已有从一项到另一项的链就没有逆向的链。
+
+~~~text
+∀(E : 𝒰) (p : Rel(E)) . (∀(x : E) . ¬Chain(p, x, x)) ↔ (∀(x, y : E) . Chain(p, x, y) ⟶ ¬Chain(p, y, x))
+~~~
+
+**范围**　双向可达接成环，环自身已违反非对称。无环后仍可能有 3277 中未排先后的两项。
+
+## 把 Er 换成变元 R
+
+[§§121–122，1966 年版第 161–162 页](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=91>)
+
+> durch eine Variable, etwa R
+
+把已经代回的表达式中的 Er 换成变元 R，用所得结果作前项、R 作后项，便是这个对象的推导关系。第 161 页感觉类的例子沿用第 159 页的 α 字样。这里同样依 §112 处理。§122 至此收束按多种语言并列写出的具体例子。
+
+### 3328
+
+推论　[`recoverSenseFamily`](../../PhilosophyLean/LanguageConstruction.lean#L5894)
+
+固定清单和半数读法，每个 R 唯一确定一族感觉类。把 R 反向，这一族仍同它满足推导关系。
+
+~~~text
+∀(E : 𝒰) (mode : Threshold) (c : Census(E)) (p : Rel(E)) . Describes(λ(k : ClassOf(ClassOf(ClassOf(E)))) . derivation(mode, c, k, p), senseFamily(mode, c, p)) ∧ derivation(mode, c, senseFamily(mode, c, p), converse(p))
+~~~
+
+**范围**　唯一性针对给定的后项。要由感觉类全体倒推出 R，则反向关系已经可能给同一结果。
+
+## 从各个侧面到整个可见世界
+
+[§§123–124，第 163–165 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=55>)
+
+> möglichen Aspekte
+
+到中层，书中改用概要说明。罗素的方案还取可能的侧面。从基本体验起步要先构成那些未给的侧面，卡尔纳普于是尝试一并构成包含各个过程的时空世界。以下只以各观察点露出的部分来试验辨别力。
+
+### 3329
+
+概念与条件　[`allViewsDetermine`](../../PhilosophyLean/LanguageConstruction.lean#L6802)
+
+若侧面是物与该观察点可见范围的交集，所有侧面能区分任意两个点集，当且仅当每一点至少从一处可见。
+
+~~~text
+∀(I, P : 𝒰) (exposed : I → P → Prop) . (∀(a, b : ClassOf(P)) . glimpse(exposed, a) = glimpse(exposed, b) ⟶ a = b) ↔ (∀(p : P) . ∃(i : I) . exposed(i, p))
+~~~
+
+**范围**　漏掉的一点可单独加到空集而不改变任何侧面。若可取的物另受连续性等要求限制，应重查必要性。
+
+## 视野中的消失和重现
+
+[§125，第 165–166 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=56>)
+
+> Weltpunkte
+
+世界点暂用实数坐标组表示，维数取能满足赋色要求的最小值。由二维视野到另需深度，书中援用物体消失又出现的经验。以下以四个投影位置、每维只取两值，分开检验投影覆盖和同一位置还有别的点两步。
+
+### 3523
+
+推论　[`occupiedCells`](../../PhilosophyLean/LanguageConstruction.lean#L6835)
+
+各位置各选一个投回本位的代表，则四个代表互异。有一处另有投到该处的点，当且仅当有一点未被任何位置选作代表。
+
+~~~text
+∀(d : ℕ) (s : Screen(d)) . (∀(i, j : Fin(4)) . chosen(s, i) = chosen(s, j) ⟶ i = j) ∧ (Behind(s) ↔ (∃(p : Fin(2 ^ d)) . ∀(i : Fin(4)) . p ≠ chosen(s, i)))
+~~~
+
+**范围**　只说同一投影还有第二点，未给两点的远近先后。
+
+### 3524
+
+推论　[`screenBound`](../../PhilosophyLean/LanguageConstruction.lean#L6850)
+
+让四处都有代表，每维二值的空间至少需两维。
+
+~~~text
+∀(d : ℕ) (s : Screen(d)) . 2 ≤ d
+~~~
+
+**范围**　用的是点数下界。原书实数空间的维数不能用这个计数法判别。
+
+### 3525
+
+推论　[`extraLayer`](../../PhilosophyLean/LanguageConstruction.lean#L6860)
+
+再有一个同投影的额外点，二值空间就至少要三维。
+
+~~~text
+∀(d : ℕ) (s : Screen(d)) . Behind(s) ⟶ 3 ≤ d
+~~~
+
+**范围**　两维只有四点，无法再放第五点。
+
+### 3330
+
+例证　[`leastGrid`](../../PhilosophyLean/LanguageConstruction.lean#L6886)
+
+三维二值格能容纳四个代表和额外同投影点，任何能这样安排的格加一维时间都至少四维。给定的平面恒等投影没有额外点。
+
+~~~text
+(∃(s : Screen(3)) . Behind(s)) ∧ (∀(d : ℕ) (s : Screen(d)) . Behind(s) ⟶ 4 ≤ d + 1) ∧ ¬Behind(flat)
+~~~
+
+**范围**　三维的例子为这个有限模型给出了上界。一般时空的可行性还系于 §126 各条要求。
+
+### 3331
+
+反例　[`interruptedView`](../../PhilosophyLean/LanguageConstruction.lean#L6896)
+
+平面恒等投影中也能让一条线始终投在 0，时刻 0、2 可见，时刻 1 不可见。没有位置有第二点。
+
+~~~text
+∃(s : Screen(2)) (line : ℕ → Fin(2 ^ 2)) (seen : ℕ → Fin(2 ^ 2) → Prop) . (∀(t : ℕ) . project(s, line(t)) = 0) ∧ seen(0, line(0)) ∧ ¬seen(1, line(1)) ∧ seen(2, line(2)) ∧ ¬Behind(s)
+~~~
+
+**范围**　这里单独规定何时可见。只有一次观测中断，还未说明它由另一点遮挡。
+
+## 给体验定出观察点与时刻
+
+[§125 末及 §126 第 1–4 条，第 165–167 页，对照 §127](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=58>)
+
+> Ausblickpunkte
+
+固定时间坐标得到空间截面。观察点的各空间坐标随时间单值连续地变化，体验与其中一些观察点一一配合，并保留回忆链的先后。视线同负时间方向的夹角近于直角，才可近似把视线放在同一时间截面内。
+
+### 3332
+
+推论　[`classOfTimes`](../../PhilosophyLean/LanguageConstruction.lean#L6907)
+
+给定时刻和一个空间位置，时间坐标取该值的全体点是「第一坐标相同」关系的圈。
+
+~~~text
+∀(S, T : 𝒰) (t : T) (s : S) . Circle(λ(p, q : T × S) . π₁(p) = π₁(q), slice(t))
+~~~
+
+**范围**　空间位置保证这个截面有点。分类只取决于第一坐标。
+
+### 3333
+
+推论　[`completeOrder`](../../PhilosophyLean/LanguageConstruction.lean#L6911)
+
+若用自然数标时，同一时刻的观察点位置唯一，体验到观察点的安排单射且每条边都严格向后，则链亦严格向后，任两次相异体验都能排先后。
+
+~~~text
+∀(E, S : 𝒰) (r : Rel(E)) (station : E → ℕ × S) . (∀(x, y : E) . π₁(station(x)) = π₁(station(y)) ⟶ π₂(station(x)) = π₂(station(y))) ⟶ (∀(x, y : E) . station(x) = station(y) ⟶ x = y) ⟶ (∀(x, y : E) . r(x, y) ⟶ π₁(station(x)) < π₁(station(y))) ⟶ (∀(x, y : E) . Chain(r, x, y) ⟶ π₁(station(x)) < π₁(station(y))) ∧ (∀(x, y : E) . x ≠ y ⟶ π₁(station(x)) < π₁(station(y)) ∨ π₁(station(y)) < π₁(station(x)))
+~~~
+
+**范围**　给出的是已有安排的后果。观察点轨迹的连续性和这种安排的存在须另检验。
+
+### 3334
+
+概念与条件　[`delays`](../../PhilosophyLean/LanguageConstruction.lean#L6925)
+
+两信号各自发出时刻加延迟都等于同一接收时刻，发出时刻相同当且仅当延迟相同。第一个发出时刻等于接收时刻当且仅当其延迟为零。
+
+~~~text
+∀(a, b, u, v, t : ℕ) . a + u = t ⟶ b + v = t ⟶ (a = b ↔ u = v) ∧ (a = t ↔ u = 0)
+~~~
+
+**范围**　这是自然数时标的精确计算。§126 第 3 条忽略光程时差的近似另有物理根据。
+
+### 3340
+
+推论　[`seenInDifferentStates`](../../PhilosophyLean/LanguageConstruction.lean#L849)
+
+若两次感觉的体验以 Er 链依次相连，所见两世界点的时标也严格递增，两点必异。
+
+~~~text
+∀(A, E : 𝒰) (m : Threshold) (c : Census(E)) (Er : Rel(E)) (view : Projection(Er, c, m, A)) (a, b : Sensation(m, c, Ae(Er))) (p, q : A) . seen(view, a, p) ⟶ seen(view, b, q) ⟶ Chain(Er, experience(a), experience(b)) ⟶ time(view, p) < time(view, q) ∧ p ≠ q
+~~~
+
+**范围**　投影数据已令所见点时间等于体验时间，使用了同截面的简化。
+
+## 视野位置和视线夹角
+
+[§126 第 5 条，第 167 页，参看 §§116–117](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=58>)
+
+> Blicklinien
+
+每次视觉感觉尽量配到相应观察点的一条视线。邻位应对应小夹角，给定两位置所对应的夹角在历次体验中保持相同。
+
+### 3335
+
+推论　[`oneToken`](../../PhilosophyLean/LanguageConstruction.lean#L6930)
+
+两个已归在同一视野位置的视觉感觉若同时，就必是同一个感觉。
+
+~~~text
+∀(E : 𝒰) (m : Threshold) (cs : Census(E)) (r : Rel(E)) (a, b : Sensation(m, cs, r)) (vis : ClassOf(Quality(m, cs, r))) . ∀(ha : Prf(vis(quality(a)))) (hb : Prf(vis(quality(b)))) . ∀(p : Place(SeparateOrSame(λ(q : {q : Quality(m, cs, r) | vis(q)}) . members(val(q))))) . AtPlace(p, Subtype.mk(quality(a), ha)) ⟶ AtPlace(p, Subtype.mk(quality(b), hb)) ⟶ simultaneous(a, b) ⟶ a = b
+~~~
+
+**范围**　各自所属的质共现，同位排除异质共现，再凭体验与质都相同认定个别感觉相同。尚未分配具体视线。
+
+### 3336
+
+例证　[`turnOfSight`](../../PhilosophyLean/LanguageConstruction.lean#L6949)
+
+两位置对应两条直角视线。下一次互换对应，所有夹角保持不变，夹角小于十度当且仅当位置相同，首位置的方向却变了。
+
+~~~text
+(∀(i, j, t, u : 𝔹) . angle(rot(t, i), rot(t, j)) = angle(rot(u, i), rot(u, j))) ∧ (∀(i, j, t : 𝔹) . angle(rot(t, i), rot(t, j)) < 10 ↔ i = j) ∧ rot(false, false) ≠ rot(true, false)
+~~~
+
+**范围**　十度和只把本位算作邻位是本例的离散取法。固定相对夹角仍容许整体换向。
+
+## 同一视线上的红蓝两点
+
+[§126 第 6–10 条，第 167–168 页，参看 §127](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=58>)
+
+> nichtgesehene Farbpunkte
+
+除所见颜色点，还要给未见的点配色，但后者不能插在观察点和所见点之间。模型把观察点固定在 (1,0)，红点在 (t,2)，蓝点在 (1,d)，只在 t＝1 不收到蓝色。以前后时刻的图像来检验对 d 的限制。
+
+### 3526
+
+推论　[`sightGeometry`](../../PhilosophyLean/LanguageConstruction.lean#L6968)
+
+把过 (r,2) 的视线编作 r，深度 2、横坐标 t 的点恰在第 t 线，横坐标 1、任意正深度的点恰在第 1 线。
+
+~~~text
+∀(d : ℕ) . 0 < d ⟶ (∀(t, r : ℕ) . (rayAt(r, t, 2) ↔ r = t) ∧ (rayAt(r, 1, d) ↔ r = 1))
+~~~
+
+**范围**　由同一直线上的坐标等式求得编号。下列点对改记视线号和深度。
+
+### 3527
+
+概念与条件　[`onlyHidden`](../../PhilosophyLean/LanguageConstruction.lean#L6995)
+
+有色却未见的点恰是时刻 1 的 (1,d)，并且 d 不等于 2。
+
+~~~text
+∀(d, t : ℕ) (p : ℕ × ℕ) . unseen(d, t, p) ↔ t = 1 ∧ p = ⟨1, d⟩ ∧ d ≠ 2
+~~~
+
+**范围**　深度同为 2 时两色同点，该点已经因红而可见，另由赋色单值性排掉。
+
+### 3337
+
+概念与条件　[`depthCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L7011)
+
+正深度、每点至多一色、未见点不挡住所见点这三项同时成立，当且仅当 d 大于 2。
+
+~~~text
+∀(d : ℕ) . fits(d) ↔ 2 < d
+~~~
+
+**范围**　小于 2 会挡红点，等于 2 会在同一点赋两色。没有把后续关于平滑和相邻的要求并入判据。
+
+### 3528
+
+推论　[`projectedImage`](../../PhilosophyLean/LanguageConstruction.lean#L7037)
+
+时刻 t 的红色出现在第 t 线，蓝色只在第 1 线且只在 t 不等于 1 时出现。
+
+~~~text
+∀(d, t, r : ℕ) (b : 𝔹) . picture(d, t, r, b) ↔ r = t ∧ b = false ∨ r = 1 ∧ b = true ∧ t ≠ 1
+~~~
+
+**范围**　投影抹去深度，给定的接收记录对每个 d 都给出这张图。哪些 d 可用另由 3337 检验。
+
+### 3338
+
+例证　[`occludedTwice`](../../PhilosophyLean/LanguageConstruction.lean#L7049)
+
+蓝点深度取 3 或 4 都可行，所见图相同，时刻 1 的未见点不同。两种安排都可始终保持各自深度。
+
+~~~text
+fits(3) ∧ fits(4) ∧ picture(3) = picture(4) ∧ unseen(3, 1, ⟨1, 3⟩) ∧ unseen(4, 1, ⟨1, 4⟩) ∧ ¬redBlue(4, 1, ⟨1, 3⟩, true) ∧ (∃(f, g : ℕ → ℕ) . (∀(t : ℕ) . fits(f(t)) ∧ fits(g(t))) ∧ (∀(t, u : ℕ) . f(t) = f(u) ∧ g(t) = g(u)) ∧ f(1) ≠ g(1))
+~~~
+
+**范围**　深度为 4 时，深度 3 处并无该蓝点。空出的那一层在所见图中查不到。
+
+## 选择世界线的位置
+
+[§126 第 11 条及 §127，第 168–169 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=59>)
+
+> möglichst wenig gekrümmt
+
+赋色位置还要兼顾世界线尽量少弯曲、尽量贴近时间方向、相邻关系尽量持续，以及成片平行的线束尽量保持成片平行。这里先把前两项用三次离散位置近似，再核对相邻能保留什么。
+
+### 3339
+
+例证　[`competingMotion`](../../PhilosophyLean/LanguageConstruction.lean#L7068)
+
+已见位置先为 0 后为 1，续取 2 使速度不变，续取 1 使末段静止，两项无法同时最优。权重取二比一或一比二时唯一最优各为 2 或 1，等权时两者并列。
+
+~~~text
+¬(∃(x : ℕ) . (∀(y : ℕ) . gap(x, 2) ≤ gap(y, 2)) ∧ (∀(y : ℕ) . gap(x, 1) ≤ gap(y, 1))) ∧ Describes(λ(x : ℕ) . ∀(y : ℕ) . effort(2, 1, x) ≤ effort(2, 1, y), 2) ∧ Describes(λ(x : ℕ) . ∀(y : ℕ) . effort(1, 2, x) ≤ effort(1, 2, y), 1) ∧ (∀(x : ℕ) . (∀(y : ℕ) . effort(1, 1, x) ≤ effort(1, 1, y)) ↔ x = 1 ∨ x = 2)
+~~~
+
+**范围**　代价取与 2、1 距离的加权和。书中只提尽量满足，数值权重出自本例。
+
+### 3344
+
+推论　[`sameChains`](../../PhilosophyLean/LanguageConstruction.lean#L7147)
+
+若各线在每个时刻之间的对应邻接完全相同，则沿邻接链能互达的线对也完全相同。
+
+~~~text
+∀(I, S, T : 𝒰) (near : Rel(S)) (path : I → T → S) . stays(near, path) ⟶ (∀(t, u : T) (i, j : I) . Chain(links(near, path, t), i, j) ↔ Chain(links(near, path, u), i, j))
+~~~
+
+**范围**　这里取严格保持邻接。能连通尚不包含第 11 条 d 所说的平行。
+
+## 可见物、状态与同一条世界线
+
+[§128，第 170 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=61>)
+
+> genidentisch
+
+邻接关系长时保持的世界线束用来构成可见物，它与一个时间截面的交是一个状态。书中把同一世界线上的点，也把同一物的诸状态称为发生同一。以下核对按线追踪各点的情形。
+
+### 3341
+
+概念与条件　[`statesAndLines`](../../PhilosophyLean/LanguageConstruction.lean#L7106)
+
+时刻 t 的状态恰收各线在 t 的点。一个点在线束中，等价于它在某时刻的状态中，也等价于它与自身同处一线。
+
+~~~text
+∀(I, S, T : 𝒰) (path : I → T → S) (t : T) (p : T × S) . (state(bundle(path), t, p) ↔ (∃(i : I) . p = ⟨t, path(i, t)⟩)) ∧ (bundle(path, p) ↔ (∃(u : T) . state(bundle(path), u, p))) ∧ (bundle(path, p) ↔ together(path, p, p))
+~~~
+
+**范围**　模型用从时间到位置的函数表示每条线，线束如何选定在此先给出。
+
+### 3342
+
+推论　[`lineReference`](../../PhilosophyLean/LanguageConstruction.lean#L7118)
+
+若同一时刻同一位置只能属于一条线，则共线传递，且同一线上的同时两点相等。
+
+~~~text
+∀(I, S, T : 𝒰) (path : I → T → S) . (∀(i, j : I) (t : T) . path(i, t) = path(j, t) ⟶ i = j) ⟶ transitive(together(path)) ∧ (∀(p, q : T × S) . together(path, p, q) ⟶ π₁(p) = π₁(q) ⟶ p = q)
+~~~
+
+**范围**　传递用交接点所属线唯一。同时同线两点相等只依靠每条线在每时刻取值唯一。
+
+### 3343
+
+反例　[`crossingLines`](../../PhilosophyLean/LanguageConstruction.lean#L7131)
+
+两条线在时刻 1 相交再分开。首线在 0 的点与交点同线，交点与另一线在 2 的点同线，首尾却不共线。
+
+~~~text
+together(crossing, ⟨0, false⟩, ⟨1, false⟩) ∧ together(crossing, ⟨1, false⟩, ⟨2, true⟩) ∧ ¬together(crossing, ⟨0, false⟩, ⟨2, true⟩) ∧ ¬transitive(together(crossing))
+~~~
+
+**范围**　每条线单值仍容许多条线经过同一点。追踪发生同一须说明交点处怎样接续。
+
+## 线束的邻接、尺度和所见部分
+
+[§128，第 170 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=61>)
+
+> gesehenen Teile
+
+线间邻接大致维持已可谈可见物，度量关系也保持才谈刚性。把从观察点看到的物上各点同这次体验中相应的个别视觉感觉配合，后者的类叫作侧面。
+
+### 3345
+
+推论　[`flexibleBundle`](../../PhilosophyLean/LanguageConstruction.lean#L7163)
+
+线间度量不变会保持任意固定界限内的邻接。两线间距由 1 变为 2 仍满足距离至多 2 的邻接，尺度却改变了。
+
+~~~text
+∀(I, S, T : 𝒰) (metric : S → S → ℕ) (path : I → T → S) (n : ℕ) . (rigid(metric, path) ⟶ stays(close(metric, n), path)) ∧ stays(close(gap, 2), flex) ∧ ¬rigid(gap, flex)
+~~~
+
+**范围**　只对照同一批线和同一度量。原书的近似持续在此取精确保持。
+
+### 3346
+
+反例　[`snapshots`](../../PhilosophyLean/LanguageConstruction.lean#L7177)
+
+两处各有一点，下一刻各留原处或互换去处。各时刻的点集完全相同，两种排列都刚性，前一处的两次出现却只在留原处时同线。
+
+~~~text
+[fixed : 𝔹 → 𝔹 → 𝔹 ≔ λ(i, x : 𝔹) . i] (∀(t : 𝔹) . state(bundle(fixed), t) = state(bundle(rot), t)) ∧ rigid(angle, fixed) ∧ rigid(angle, rot) ∧ together(fixed, ⟨false, false⟩, ⟨true, false⟩) ∧ ¬together(rot, ⟨false, false⟩, ⟨true, false⟩)
+~~~
+
+**范围**　两个时刻截出的点集没有说明跨时怎样配对。
+
+### 3347
+
+推论　[`aspectToState`](../../PhilosophyLean/LanguageConstruction.lean#L864)
+
+属于物在一次体验中侧面的感觉，至少对应其所见部分上一点。这点在相应视线上，且时间同这次体验一致。
+
+~~~text
+∀(A, E : 𝒰) (m : Threshold) (c : Census(E)) (Er : Rel(E)) (v : Projection(Er, c, m, A)) (object : ClassOf(A)) (x : E) (a : Sensation(m, c, Ae(Er))) . Aspect(v, object, x, a) ⟶ (∃(p : A) . SeenPart(v, object, x, p) ∧ onRay(v, a, p) ∧ time(v, p) = date(v, x))
+~~~
+
+**范围**　时刻相同由投影数据给出，采用 §126 第 3 条的近似。
+
+### 3348
+
+概念与条件　[`imageOfAspect`](../../PhilosophyLean/LanguageConstruction.lean#L7201)
+
+一点属于某物此次所见部分，当且仅当它在物上且有此次侧面中的感觉见到它。这样的点都在本次时间截面。
+
+~~~text
+∀(E, P : 𝒰) (m : Threshold) (cs : Census(E)) (r : Rel(E)) (v : Projection(r, cs, m, P)) (k : ClassOf(P)) (x : E) (p : P) . (SeenPart(v, k, x, p) ↔ k(p) ∧ (∃(a : Sensation(m, cs, Ae(r))) . Aspect(v, k, x, a) ∧ seen(v, a, p))) ∧ (SeenPart(v, k, x, p) ⟶ time(v, p) = date(v, x))
+~~~
+
+**范围**　从感觉回到世界点还保留物的成员条件。对应无须一一。
+
+## 从可见物中认出我的身体
+
+[§129，第 171 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=62>)
+
+> Mein Leib
+
+先看每个状态是否靠近观察点、整个状态是否为开放面，再看某处受触时是否出现相应压觉，某些运动是否伴相应运动觉。§129 说合适的一部分条件就能唯一指认。下面固定身体部位与感受的配法，检查接触怎样参与区分。
+
+### 3349
+
+推论　[`touchSelects`](../../PhilosophyLean/LanguageConstruction.lean#L7240)
+
+若 x 满足前四项，且每个别的外观合格者都曾在 x 未受触的部位和时刻受触，而 x 的每次压觉也确有相应接触，那么 x 唯一合格。
+
+~~~text
+∀(A, I, T : 𝒰) (s : Signs(A, I, T)) (x : A) . mine(s, x) ⟶ (∀(y : A) . apparent(s, y) ⟶ x ≠ y ⟶ (∃(i : I) (t : T) . push(s, y, i, t) ∧ ¬push(s, x, i, t))) ⟶ (∀(i : I) (t : T) . respond(s, i, t) ⟶ push(s, x, i, t)) ⟶ Describes(mine(s), x)
+~~~
+
+**范围**　从有压觉回推接触是另加的逆向要求。它使竞争者的那次接触同 x 的记录冲突。
+
+### 3350
+
+反例　[`pressureSurplus`](../../PhilosophyLean/LanguageConstruction.lean#L7257)
+
+两个候选各在不同时刻受触，两时刻却都有压觉，外观和运动条件也都合格。虽能用接触区分，仍不能唯一指认。
+
+~~~text
+(∀(x : 𝔹) . mine(pairedBodies, x)) ∧ (∀(x, y : 𝔹) . x ≠ y ⟶ (∃(i : 𝟙) (t : 𝔹) . push(pairedBodies, y, i, t) ∧ ¬push(pairedBodies, x, i, t))) ∧ ¬(∃(x : 𝔹) . Describes(mine(pairedBodies), x))
+~~~
+
+**范围**　按受触就有压觉来查，额外的一次压觉没有使任何候选出局。
+
+## 皮肤接触与视线上的位置
+
+[§130，第 172 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=63>)
+
+> Tast-Sehdinge
+
+把同一位置标志的压觉质归到世界点，既能给已见处再加规定，也能补充没有颜色点的身体表面。接触如何限制深度，可接着红蓝遮挡例看。
+
+### 3529
+
+概念与条件　[`contactAt`](../../PhilosophyLean/LanguageConstruction.lean#L7270)
+
+某皮肤部位已指向一个确定点。视觉候选与这一点有交集，当且仅当两条件合起来唯一确定该点。
+
+~~~text
+∀(I, P : 𝒰) (sight : ClassOf(P)) (skin : I → P) (i : I) . (∃(p : P) . joint(sight, λ(p′ : P) . p′ = skin(i), p)) ↔ Describes(joint(sight, λ(p : P) . p = skin(i)), skin(i))
+~~~
+
+**范围**　唯一来自给定的单点定位。交集是否非空仍看两方面能否相合。
+
+### 3351
+
+例证　[`touchAndOcclusion`](../../PhilosophyLean/LanguageConstruction.lean#L7278)
+
+视觉容许深度大于 2。触觉限定为 3 则共同确定 3，限定为 2 则无解，限定为 3 或 4 仍无唯一解。
+
+~~~text
+Describes(joint(fits, λ(k : ℕ) . k = 3), 3) ∧ ¬(∃(k : ℕ) . joint(fits, λ(j : ℕ) . j = 2, k)) ∧ ¬(∃(k : ℕ) . Describes(joint(fits, λ(j : ℕ) . j = 3 ∨ j = 4), k))
+~~~
+
+**范围**　三种触觉约束是试设的，示明准确性和相容性各起什么作用。
+
+### 3352
+
+概念与条件　[`tactileRemainder`](../../PhilosophyLean/LanguageConstruction.lean#L7291)
+
+表面各点都有颜色或触觉归属，等价于表面上没有颜色的点全有触觉归属。
+
+~~~text
+∀(P : 𝒰) (surface, coloured, touched : ClassOf(P)) . Included(surface, λ(p : P) . coloured(p) ∨ touched(p)) ↔ Included(λ(p : P) . surface(p) ∧ ¬coloured(p), touched)
+~~~
+
+**范围**　允许同一点两者兼有。只检验覆盖，身体表面是否闭合另须几何条件。
+
+## 凭器官和刺激辨认其他感觉
+
+[§131，第 172–174 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=64>)
+
+> Ohr, Nase, Zunge
+
+先按位置认出耳、鼻、舌等，再查器官被隔开时哪些感觉质通常不出现。暖觉、冷觉同用皮肤，可考察相继出现或在同一部位互斥的情况。两种线索都要核查能否单独给出一个标识。
+
+### 3353
+
+例证　[`commonBlock`](../../PhilosophyLean/LanguageConstruction.lean#L7311)
+
+五次试验中前三次隔断，两种感觉在这三次都未出现，第四次的记录虽已不同，却同被隔断标准选中。
+
+~~~text
+[tests : List(Fin(5)) ≔ 0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ []] [shut : Fin(5) → 𝔹 ≔ λ(t : Fin(5)) . decide(val(t) < 3)] (∀(i : 𝔹) . selected(tests, shut, sourceReading, i)) ∧ sourceReading(false, 3) ≠ sourceReading(true, 3) ∧ ¬(∃(i : 𝔹) . Describes(selected(tests, shut, sourceReading), i))
+~~~
+
+**范围**　模型把通常不出现取成隔断时出现次数少于一半。书中未规定这个数值。
+
+### 3354
+
+推论　[`opposedSenses`](../../PhilosophyLean/LanguageConstruction.lean#L7328)
+
+若二项上的标识随所有保持并反映互异的变换保留，就不能只标出一项。若已知第一项符合，再限定为第一项便可唯一标出它。
+
+~~~text
+∀(label : ClassOf(𝔹)) . (∀(f : 𝔹 → 𝔹) . (∀(x, y : 𝔹) . x ≠ y ↔ f(x) ≠ f(y)) ⟶ (∀(x : 𝔹) . label(x) ⟶ label(f(x)))) ⟶ ¬(∃(i : 𝔹) . Describes(label, i)) ∧ (label(false) ⟶ Describes(λ(i : 𝔹) . label(i) ∧ i = false, false))
+~~~
+
+**范围**　互换保持互斥却交换两项。附加的指定需要来自别处，如特定刺激的次序。
+
+## 补入无意识过程与形成自我状态
+
+[§132，第 174–176 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=66>)
+
+> Erhaltung der Zustandsgleichheit
+
+卡尔纳普仿照由所见补未见的做法，希望补入无意识过程后能认出更完整的规律。成分可按不同方式组合。知觉又能突然出现，不能期待既往的自身心理历程已排定一切。各时刻的内容可作为自我的状态。
+
+### 3355
+
+推论　[`noNewMaterials`](../../PhilosophyLean/LanguageConstruction.lean#L7346)
+
+假定每个补入的质都曾在某时意识到，那么一个质见于某个补全后的自我状态，当且仅当它曾见于某次意识。
+
+~~~text
+∀(Q, T : 𝒰) (conscious, added : T → ClassOf(Q)) . (∀(t : T) (q : Q) . added(t, q) ⟶ (∃(u : T) . conscious(u, q))) ⟶ (∀(q : Q) . (∃(s : ClassOf(Q)) . selfStates(conscious, added, s) ∧ s(q)) ↔ (∃(u : T) . conscious(u, q)))
+~~~
+
+**范围**　把可用材料限到完整质是本模型的取法。见过该质的时刻可与补入时刻不同。
+
+### 3356
+
+例证　[`recombination`](../../PhilosophyLean/LanguageConstruction.lean#L7356)
+
+两种质各自在一次意识中出现，在另一个时刻同时补入，便有包含两者的状态，而原来的任何一次意识都没有这一组合。
+
+~~~text
+[conscious : Option(𝔹) → 𝔹 → Prop ≔ λ(t : Option(𝔹)) (q : 𝔹) . t = some(q)] [added : Option(𝔹) → 𝔹 → Prop ≔ λ(t : Option(𝔹)) (x : 𝔹) . t = none] (∀(t : Option(𝔹)) (q : 𝔹) . added(t, q) ⟶ (∃(u : Option(𝔹)) . conscious(u, q))) ∧ selfStates(conscious, added, λ(x : 𝔹) . ⊤) ∧ ¬(∃(t : Option(𝔹)) . conscious(t) = (λ(x : 𝔹) . ⊤))
+~~~
+
+**范围**　逐质可溯不保证整组曾同时在场。
+
+### 3357
+
+推论　[`suddenPerception`](../../PhilosophyLean/LanguageConstruction.lean#L7373)
+
+若可能的续值至少有两个，对任何 n 都能安排前 n 项完全相同、下一项不同的历程，故没有只靠此前 n 项就对所有这些续法都正确的预测函数。
+
+~~~text
+∀(Q : 𝒰) (n : ℕ) (early : ℕ → Q) (x, y : Q) . x ≠ y ⟶ ([row : Q → ℕ → Q ≔ λ(z : Q) (t : ℕ) . if t < n then early(t) else z] (∀(i : Fin(n)) . row(x, val(i)) = row(y, val(i))) ∧ ¬(∃(f : (Fin(n) → Q) → Q) . ∀(z : Q) . f(λ(i : Fin(n)) . row(z, val(i))) = row(z, n)))
+~~~
+
+**范围**　前提准许两种续法。论证没有从心理资料本身证成续法的可能性。
+
+## 把甜味与声音归到物上
+
+[§133，第 176–178 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=68>)
+
+> Stückes Zucker
+
+糖块一次尝起来甜，往往可把甜味继续归给未尝到的那些点。某次听到的音难以一律延续。书中还借情感与意愿的描述谈到不同主体的归属会冲突。以下只取沿线完全不变的情形。
+
+### 3530
+
+推论　[`sameOnTrack`](../../PhilosophyLean/LanguageConstruction.lean#L7399)
+
+若一条线上已有一次读数 q，则存在同全部记录相容的常值，当且仅当 q 本身是唯一这样的常值。
+
+~~~text
+∀(Q, T : 𝒰) (data : T → Option(Q)) (t : T) (q : Q) . data(t) = some(q) ⟶ ((∃(p : Q) . compatible(data, p)) ↔ Describes(compatible(data), q))
+~~~
+
+**范围**　缺测不施加限制。有一次实测才可用该次值辨认所求常值。
+
+### 3358
+
+例证　[`sugarAndTone`](../../PhilosophyLean/LanguageConstruction.lean#L7407)
+
+味觉有一次 q 其余只有 q 或缺测，故唯一可恒取 q。听觉在两时刻分别记录 q 与另一值，就无法恒取一值。
+
+~~~text
+∀(Q, T : 𝒰) (tasted, heard : T → Option(Q)) (q, r : Q) . (∀(t : T) . tasted(t) = none ∨ tasted(t) = some(q)) ⟶ (∀(t, u : T) . tasted(t) = some(q) ⟶ heard(t) = some(q) ⟶ heard(u) = some(r) ⟶ q ≠ r ⟶ Describes(compatible(tasted), q) ∧ ¬(∃(p : Q) . compatible(heard, p)))
+~~~
+
+**范围**　两路共用值域及起始符号是简化。比较用到的是各自随时间的变化。
+
+### 3359
+
+例证　[`disagreement`](../../PhilosophyLean/LanguageConstruction.lean#L7423)
+
+可给两位主体各自一列读数，每列都唯一允许一个常值，两人却没有共同可用的常值。
+
+~~~text
+∃(data : 𝔹 → ℕ → Option(𝔹)) . (∀(i : 𝔹) . ∃(q : 𝔹) . Describes(compatible(data(i)), q)) ∧ ¬(∃(q : 𝔹) . ∀(i : 𝔹) . compatible(data(i), q))
+~~~
+
+**范围**　各列内部稳定，所得常值仍会因主体而异。
+
+## 借树叶指认绿色
+
+[§134，第 179 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=70>)
+
+> Grün als Farbe des Laubes
+
+其他感觉质归到触视物之后，就能反过来借已辨认的知觉物指认某种感觉质，如借树叶说明绿色。这里检查物类在指认中负担的工作。
+
+### 3360
+
+推论　[`leafAnchor`](../../PhilosophyLean/LanguageConstruction.lean#L7438)
+
+若先圈定的叶类有成员且全都同色，就唯一给出该色。若径取与任一给定样本同色的全体，它们总能证成这个样本色。
+
+~~~text
+∀(P, Q : 𝒰) (leaf : ClassOf(P)) (hue : P → Q) (p : P) . leaf(p) ⟶ (∀(x, y : P) . leaf(x) ⟶ leaf(y) ⟶ hue(x) = hue(y)) ⟶ Describes(hueOf(leaf, hue), hue(p)) ∧ (∀(x : P) . hueOf(λ(y : P) . hue(y) = hue(x), hue, hue(x)))
+~~~
+
+**范围**　后种取法对每种出现过的色都可用。前种另外假定叶类已定且颜色齐一。
+
+## 在时间或空间方向上依类比补全
+
+[§135，第 179–180 页，参看 §126 第 12 条](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=71>)
+
+> verschiedene Koordinatenrichtungen
+
+两段时空的感觉归属在较大部分相合，就借一方已知的余部补另一方的空缺。过程后段与物的未见部分都可以这样补。书中由此把因果性和实体性两个设准联系到坐标方向不同的同一办法。
+
+### 3361
+
+概念与条件　[`completionPreserves`](../../PhilosophyLean/LanguageConstruction.lean#L877)
+
+在已有值处照抄，在缺值处才转取参照记录。
+
+~~~text
+∀(A, B : 𝒰) (known, analogue : A → Option(B)) . (∀(x : A) (y : B) . known(x) = some(y) ⟶ completeByAnalogy(known, analogue, x) = some(y)) ∧ (∀(x : A) . known(x) = none ⟶ completeByAnalogy(known, analogue, x) = analogue(x))
+~~~
+
+**范围**　若参照处也空就仍为空。程序本身不检查参照是否合适。
+
+### 3362
+
+概念与条件　[`orderOfAnalogy`](../../PhilosophyLean/LanguageConstruction.lean#L7455)
+
+先后使用两份参照，交换次序不改结果，当且仅当原来空缺而两份参照都有值的地方两值一致。
+
+~~~text
+∀(P, Q : 𝒰) (data, a, b : P → Option(Q)) . completeByAnalogy(completeByAnalogy(data, a), b) = completeByAnalogy(completeByAnalogy(data, b), a) ↔ overlapAgreement(data, a, b)
+~~~
+
+**范围**　原有值总保留，只有一方能补的点也没有先后冲突。
+
+### 3363
+
+反例　[`rivalDonors`](../../PhilosophyLean/LanguageConstruction.lean#L7474)
+
+任给正数 n，两份参照都可在前 n 处完全符合并通过选取条件，下一处却给相反的值，使补全顺序影响结果。
+
+~~~text
+∀(n : ℕ) . 0 < n ⟶ ([d : ℕ → Option(𝔹) ≔ partialRow(n)] [a : ℕ → Option(𝔹) ≔ sampleRow(n, false)] [b : ℕ → Option(𝔹) ≔ sampleRow(n, true)] (∀(i : 𝔹) . donor(λ(k : ClassOf(ℕ)) . k(0) ∧ (∀(x : ℕ) . x < n ⟶ k(x)), Eq, d, sampleRow(n, i))) ∧ completeByAnalogy(completeByAnalogy(d, a), b) ≠ completeByAnalogy(completeByAnalogy(d, b), a))
+~~~
+
+**范围**　例中「较大」要求覆盖这段前缀，故可任意加长一致段。
+
+### 3364
+
+推论　[`swappedAnalogy`](../../PhilosophyLean/LanguageConstruction.lean#L7498)
+
+若两个坐标用同一类型，转置两列记录并同时转置对较大区域的判据，参照资格不变，先补再转与先转再补结果相同。
+
+~~~text
+∀(Q, T : 𝒰) (large : ClassOf(ClassOf(T × T))) (similar : Rel(Q)) (data, source : T × T → Option(Q)) . [large' : ClassOf(T × T) → Prop ≔ λ(k : ClassOf(T × T)) . large(λ(p : T × T) . k(⟨π₂(p), π₁(p)⟩))] (donor(large, similar, data, source) ↔ donor(large', similar, turn(data), turn(source))) ∧ turn(completeByAnalogy(data, source)) = completeByAnalogy(turn(data), turn(source))
+~~~
+
+**范围**　检验的是步骤对坐标交换的保持。实际时空的量度与方向需另给。
+
+### 3365
+
+推论　[`neverRevises`](../../PhilosophyLean/LanguageConstruction.lean#L7519)
+
+每一轮都可根据当前记录重新挑选参照，只要沿用只补空缺的步骤，任一初始已知值经过任意有限轮仍保持原值。
+
+~~~text
+∀(P, Q : 𝒰) (choose : (P → Option(Q)) → P → Option(Q)) (data : P → Option(Q)) (p : P) (q : Q) . data(p) = some(q) ⟶ (∀(n : ℕ) . stages(choose, data, n, p) = some(q))
+~~~
+
+**范围**　§126 第 12 条还准许以后订正，单靠反复填空做不到。
+
+## 从一个时间截面恢复全过程
+
+[§136，第 180–182 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=72>)
+
+> physikalischen Welt
+
+物理学的世界把数值状态量赋给世界点，以求可用数学规律推算。要说明某时的状态能决定全过程，须先指明哪些历程是许可的。
+
+### 3366
+
+概念与条件　[`extensionFromSlice`](../../PhilosophyLean/LanguageConstruction.lean#L7543)
+
+在许可历程中，同一截面决定同一历程，等价于有一个函数能把每个许可历程的该截面送回整个原历程。
+
+~~~text
+∀(A, S, T : 𝒰) (allowed : ClassOf(T × S → A)) (t : T) . determined(allowed, t) ↔ (∃(extend : (S → A) → T × S → A) . ∀(w : T × S → A) . allowed(w) ⟶ extend(sectionAt(t, w)) = w)
+~~~
+
+**范围**　对从未出现的截面可任意延拓。存在性的证明没有给出物理计算法。
+
+### 3367
+
+推论　[`independentOfCode`](../../PhilosophyLean/LanguageConstruction.lean#L7563)
+
+以单射逐点重编状态值，再把许可历程取作这些重编码的像，某截面的决定性不变。
+
+~~~text
+∀(A, B, S, T : 𝒰) (allowed : ClassOf(T × S → A)) (code : A → B) . (∀(x, y : A) . code(x) = code(y) ⟶ x = y) ⟶ (∀(t : T) . determined(allowed, t) ↔ determined(recoded(allowed, code), t))
+~~~
+
+**范围**　单射保证新码相同就能认回原值。下面由数值读出感觉质可能合并多个原值。
+
+## 数值结构和知觉性质的对应
+
+[§136，第 182 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=73>)
+
+> physikalisch-qualitative Zuordnung
+
+物理学和知觉的世界点一一相配，度量可以有别。点及其邻域的数值结构给出一个可相容地归入的质。由质回推只限定一类数值结构。相应的规律能否只凭当前质写出，取决于演化如何处理同质的不同状态。
+
+### 3368
+
+推论　[`physicalReadout`](../../PhilosophyLean/LanguageConstruction.lean#L7579)
+
+给定互逆的点对应、数值结构和读质规则，若读出值都与已有记录相容，就唯一决定逐点的读数。它保留已有值，填缺后也正得这组读数。
+
+~~~text
+∀(A, P, Q, S : 𝒰) (link : P → S) (back : S → P) . (∀(p : P) . back(link(p)) = p) ⟶ (∀(s : S) . link(back(s)) = s) ⟶ (∀(pattern : P → A) (read : A → Q) (data : S → Option(Q)) . (∀(p : P) . admissible(data(link(p)), read(pattern(p)))) ⟶ Describes(λ(f : S → Q) . ∀(p : P) . f(link(p)) = read(pattern(p)), λ(s : S) . read(pattern(back(s)))) ∧ (∀(s : S) (q : Q) . data(s) = some(q) ⟶ read(pattern(back(s))) = q) ∧ (∀(s : S) . completeByAnalogy(data, λ(x : S) . some(read(pattern(back(x)))), s) = some(read(pattern(back(s))))))
+~~~
+
+**范围**　一个质的通道用一个确定函数表示，未用保距条件。
+
+### 3369
+
+概念与条件　[`lawOnQualities`](../../PhilosophyLean/LanguageConstruction.lean#L7608)
+
+存在只由当前质给出下一步质的规则，当且仅当任何两种当前同质的状态在演化一步后仍同质。
+
+~~~text
+∀(A, Q : 𝒰) (step : A → A) (read : A → Q) . (∃(law : Q → Q) . ∀(a : A) . law(read(a)) = read(step(a))) ↔ (∀(a, b : A) . read(a) = read(b) ⟶ read(step(a)) = read(step(b)))
+~~~
+
+**范围**　只检验一步且输入只有当前一项。借既往序列或邻域的规律范围更广。
+
+### 3370
+
+例证　[`twoDynamics`](../../PhilosophyLean/LanguageConstruction.lean#L7623)
+
+只读自然数奇偶，0 和 2 同读为偶。演化若取整除二，奇偶不能独自预测下一步。演化若加一，则可凭奇偶翻转预测。
+
+~~~text
+parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(a)) = parity(a / 2)) ∧ (∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(a)) = parity(a + 1))
+~~~
+
+**范围**　读数规则相同，分开同一读数下的不同状态的是演化方式。
+
+### 3531
+
+推论　[`anyPair`](../../PhilosophyLean/LanguageConstruction.lean#L7638)
+
+整除二的演化下，任意指定相邻两次的奇偶读数都能实现。
+
+~~~text
+∀(a, b : Fin(2)) . ∃(n : ℕ) . parity(n) = val(a) ∧ parity(n / 2) = val(b)
+~~~
+
+**范围**　取第二次读数的两倍再加第一次读数即可。此处只指定相邻一对。
+
+## 从有机体中划出人类及其他人
+
+[§137，第 182–183 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=74>)
+
+> Organismen
+
+先依物理过程及由之确定的能力区别有机体，再以我的身体所属的类为线索，看大小、形状、运动等应相合到什么程度。排除自身以后所得的其他人将在 §140 用到。
+
+### 3371
+
+推论　[`rangeOfOtherBodies`](../../PhilosophyLean/LanguageConstruction.lean#L7649)
+
+提高容许偏差的上限，其他人的类只会扩大或不变。确有新增成员当且仅当有别于自身的有机体偏差大于旧界而不超过新界。
+
+~~~text
+∀(P : 𝒰) (organic : ClassOf(P)) (me : P) (deviation : P → ℕ) (a, b : ℕ) . a ≤ b ⟶ Included(others(organic, me, deviation, a), others(organic, me, deviation, b)) ∧ ((∃(p : P) . others(organic, me, deviation, b, p) ∧ ¬others(organic, me, deviation, a, p)) ↔ (∃(p : P) . organic(p) ∧ p ≠ me ∧ a < deviation(p) ∧ deviation(p) ≤ b))
+~~~
+
+**范围**　多种相合程度压成一个自然数是这里的简化。有机体的先行分类也已给定。
+
+## 从自身的同时出现取得表达关系
+
+[§138，第 183–184 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=75>)
+
+> Ausdrucksbeziehung
+
+从我身上可察觉的动作、表情等过程与我自己的心理过程经常同时出现入手。为考察日后怎样从动作归属心理，以下把动作发生次数作分母，取严格过半为经常。原文没有规定这个分母和数值。
+
+### 3532
+
+辅助引理　[`disjointCounts`](../../PhilosophyLean/LanguageConstruction.lean#L7666)
+
+若两种情况从不同时发生，它们各自与某动作同现的次数合计不超过动作次数。
+
+~~~text
+∀(T : 𝒰) (g, p, q : T → 𝔹) . (∀(t : T) . p(t) = true ⟶ q(t) = true ⟶ ⊥) ⟶ (∀(ts : List(T)) . countWhen(λ(t : T) . g(t) ∧ᵦ p(t), ts) + countWhen(λ(t : T) . g(t) ∧ᵦ q(t), ts) ≤ countWhen(g, ts))
+~~~
+
+**范围**　逐次计算，没有一条动作记录会在两种情况中都被计入。
+
+### 3372
+
+推论　[`exclusiveExpression`](../../PhilosophyLean/LanguageConstruction.lean#L7678)
+
+若同一时刻记录到的心理项至多一种，则同一动作至多和一种心理项达到所定的同现比例。
+
+~~~text
+∀(A, B, T : 𝒰) (times : List(T)) (gest : A → T → 𝔹) (mental : B → T → 𝔹) . (∀(b, c : B) (t : T) . mental(b, t) = true ⟶ mental(c, t) = true ⟶ b = c) ⟶ SingleValued(expression(times, gest, mental))
+~~~
+
+**范围**　两个互斥项不能都严格过半。也可能没有任何项过半。
+
+### 3373
+
+反例　[`coExpression`](../../PhilosophyLean/LanguageConstruction.lean#L7692)
+
+连续三次都有动作，第一种心理项见于前两次，第二种见于后两次。两种记录有别，却都通过严格过半的检验。
+
+~~~text
+[ex : 𝟙 → 𝔹 → Prop ≔ expression(0 ∷ 1 ∷ 2 ∷ [], λ(x : 𝟙) (x′ : Fin(3)) . true, overlapReading)] ex(⋆, false) ∧ ex(⋆, true) ∧ overlapReading(false, 0) ≠ overlapReading(true, 0) ∧ ¬SingleValued(ex)
+~~~
+
+**范围**　中间那次同时计入两边。容许心理项并存会影响据动作作唯一归属。
+
+## 在他人的身体上归属心理过程
+
+[§§139–140，第 185–188 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=77>)
+
+> Ausdrucksbeziehung
+
+从作为物理对象构造出的其他人出发，凭表达关系及其陈述把心理过程归到那个身体上。已作的归属还可依类似于补全自身心理的规则扩展。以下把直接归属的唯一性和扩展后内容的来历分开查。
+
+### 3374
+
+推论　[`uniqueAttribution`](../../PhilosophyLean/LanguageConstruction.lean#L893)
+
+若从对象取动作至多一种，由动作取相应心理过程也至多一种，则经这两步给对象作的归属至多一种。
+
+~~~text
+∀(A, B, C : 𝒰) (gesture : A → B → Prop) (expression : B → C → Prop) . SingleValued(gesture) ⟶ SingleValued(expression) ⟶ SingleValued(Attributed(gesture, expression))
+~~~
+
+**范围**　两项单值都是假设。缺少动作时可能没有任何归属。
+
+### 3375
+
+推论　[`fromExpressions`](../../PhilosophyLean/LanguageConstruction.lean#L7733)
+
+若每项至多查到一种动作，且同刻的心理记录互斥，则循严格过半的表达关系所得归属单值。
+
+~~~text
+∀(A, B, P, T : 𝒰) (gesture : P → A → Prop) . SingleValued(gesture) ⟶ (∀(ts : List(T)) (visible : A → T → 𝔹) (psyche : B → T → 𝔹) . (∀(b, c : B) (t : T) . psyche(b, t) = true ⟶ psyche(c, t) = true ⟶ b = c) ⟶ SingleValued(Attributed(gesture, expression(ts, visible, psyche))))
+~~~
+
+**范围**　用 3372 给出第二步的单值。多个心理过程可同时出现时须另作检验。
+
+### 3376
+
+推论　[`embodied`](../../PhilosophyLean/LanguageConstruction.lean#L7717)
+
+若动作来自他人的身体，解读与补全只给已知的质，则每次归属都仍落到那一身体、具有已知的质，并可追到某次直接解读或其后的一条补全链。
+
+~~~text
+∀(A, P, Q, T : 𝒰) (sign : P → A → Prop) (decipher : A → T × Q → Prop) (rule : Rel(T × Q)) (other : ClassOf(P)) (known : ClassOf(Q)) . (∀(p : P) (a : A) . sign(p, a) ⟶ other(p)) ⟶ (∀(a : A) (z : T × Q) . decipher(a, z) ⟶ known(π₂(z))) ⟶ (∀(z, w : T × Q) . rule(z, w) ⟶ known(π₂(w))) ⟶ (∀(p : P) (z : T × Q) . Ascribed(sign, decipher, rule, p, z) ⟶ other(p) ∧ known(π₂(z)) ∧ (∃(a : A) (w : T × Q) . sign(p, a) ∧ decipher(a, w) ∧ (w = z ∨ Chain(rule, w, z))))
+~~~
+
+**范围**　同一身体由归属规则逐步保留。可追溯不保证补出的心理事件实际发生。
+
+## 由反复出现的标记取得词义
+
+[§141，第 188–189 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=80>)
+
+> Zuschreibung des Gewichts
+
+书中先考虑物体是否靠近说话者、是否刺激其感官、是否在运动或特别显眼，由此给一次标记可能指向的对象分配权重。同样的标记还会在别处出现。
+
+### 3378
+
+推论　[`repeatedCue`](../../PhilosophyLean/LanguageConstruction.lean#L7743)
+
+若 x 的累积权重已不低于 y，又添一次给 x 更大权重的标记，按相加法 x 就严格领先 y。
+
+~~~text
+∀(A, B : 𝒰) (w : A → B → ℕ) (a : A) (xs : List(A)) (x, y : B) . evidence(w, y, xs) ≤ evidence(w, x, xs) ⟶ w(a, y) < w(a, x) ⟶ evidence(w, y, a ∷ xs) < evidence(w, x, a ∷ xs)
+~~~
+
+**范围**　这里用自然数相加，重现也计入。只比较两个候选。
+
+## 卡尔打弗里茨这句话的解释
+
+[§142，第 190–191 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=81>)
+
+> Karl schlägt Fritz
+
+例句的三个词各指一项，前项、关系、后项合成一个事态。可把各权重相乘，另加分量更重的第四因素，首看候选事态是否成立。句意判定的把握程度又反馈到各词的解释。
+
+### 3483
+
+推论　[`bestReportsTie`](../../PhilosophyLean/LanguageConstruction.lean#L904)
+
+若两种解释都达到全体候选中的最高分，两者分数相等。
+
+~~~text
+∀(A : 𝒰) (score : A → ℕ) (a, b : A) . Best(score, a) ⟶ Best(score, b) ⟶ score(a) = score(b)
+~~~
+
+**范围**　最高分允许并列。并列时不能只凭这个标准选出一项。
+
+### 3377
+
+例证　[`reportAmbiguity`](../../PhilosophyLean/LanguageConstruction.lean#L907)
+
+令两候选在前后两词的权重分别为 1、2 与 2、1，中间都为 3，则两者同为最优。
+
+~~~text
+∃(s, v, o : 𝔹 → ℕ) . Best(reportScore(s, v, o), false) ∧ Best(reportScore(s, v, o), true)
+~~~
+
+**范围**　只用三个词的乘积，两者得分都是 6。
+
+### 3379
+
+例证　[`fourthFactor`](../../PhilosophyLean/LanguageConstruction.lean#L7769)
+
+在三项打平时，给已成立的候选乘 64，未定的乘 32，前者独胜且多 192 分。两者都未定时仍并列。
+
+~~~text
+[three : 𝔹 → ℕ ≔ reportScore(wordA, λ(x : 𝔹) . 3, wordB)] [four : 𝔹 → ℕ ≔ total(wordA, λ(x : 𝔹) . 3, wordB, supported)] Best(three, false) ∧ Best(three, true) ∧ Describes(Best(four), true) ∧ four(true) ∸ four(false) = 192 ∧ (∀(x : 𝔹) . Best(total(wordA, λ(x′ : 𝔹) . 3, wordB, λ(x′ : 𝔹) . unknown), x))
+~~~
+
+**范围**　书中排列事态成立、未知等因素的强弱。这些倍数是示例取值。
+
+### 3380
+
+例证　[`newWordOrder`](../../PhilosophyLean/LanguageConstruction.lean#L7782)
+
+把句子领先的分差加回相应的末词解释，原来权重较小的候选反居其上。若只用三因素并列的得分回填，原分不动。
+
+~~~text
+[sentence : 𝔹 → ℕ ≔ total(wordA, λ(x : 𝔹) . 3, wordB, supported)] [revised : 𝔹 → ℕ ≔ feedback(wordB, sentence)] wordB(true) < wordB(false) ∧ revised(false) < revised(true) ∧ (∀(x : 𝔹) . feedback(wordB, reportScore(wordA, λ(x′ : 𝔹) . 3, wordB), x) = wordB(x))
+~~~
+
+**范围**　变量改变的是词义候选的排序。回填差额是对 §142 互相支持的一种具体实现。
+
+## 直观理解与函数依赖
+
+[§143，第 191–192 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=83>)
+
+> verstandene Inhalt
+
+卡尔纳普把实际理解时可能直接明白一句话，同所理解的内容怎样取决于传达它的表述分别讨论。形式化时必须说明给函数的输入究竟保留了哪些描述。
+
+### 3381
+
+概念与条件　[`functionalDependence`](../../PhilosophyLean/LanguageConstruction.lean#L7796)
+
+在实际记录过的表述特征上有函数逐次给出所理解内容，当且仅当描述相同的两次内容总相同。
+
+~~~text
+∀(A, B, E : 𝒰) (sign : E → A) (content : E → B) . (∃(f : recorded(sign) → B) . ∀(e : E) . f(occurrence(sign, e)) = content(e)) ↔ (∀(x, y : E) . sign(x) = sign(y) ⟶ content(x) = content(y))
+~~~
+
+**范围**　只对已出现的描述取值。证明不安排理解时意识到的推理次序。
+
+### 3382
+
+反例　[`needsContext`](../../PhilosophyLean/LanguageConstruction.lean#L7808)
+
+两次表述给相同的三个词权重，背景各支持一个不同事态，分别得到唯一最优解。若输入只保留那一个共同记号，便无函数重取两次结果。
+
+~~~text
+[score : 𝔹 → 𝔹 → ℕ ≔ λ(i : 𝔹) . total(wordA, λ(x : 𝔹) . 3, wordB, λ(x : 𝔹) . if i = x then holds else unknown)] (∀(i : 𝔹) . Describes(Best(score(i)), i)) ∧ ¬(∃(f : recorded(λ(x : 𝔹) . ⋆) → 𝔹) . ∀(e : 𝔹) . f(occurrence(λ(x : 𝔹) . ⋆, e)) = e)
+~~~
+
+**范围**　检验的是删去第四因素后的输入。保留背景就能区分两次。
+
+## 利用已筛过的他人陈述
+
+[§144，第 192–193 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=84>)
+
+> zuverlässigen Angaben
+
+本节暂定可信的陈述已选出，再看利用它们的内容怎样扩展可以构造的范围。归入一项内容和把它登记在说话者名下会留下不同的信息。
+
+### 3383
+
+概念与条件　[`speakerLost`](../../PhilosophyLean/LanguageConstruction.lean#L7828)
+
+内容进入采信表，当且仅当至少有一位说话者名下录有这项内容。两次说出相同内容，分别只取信其中一次，可使内容表相同而署名表不同。
+
+~~~text
+∀(E, P, Q : 𝒰) (trusted : E → Prop) (speaker : E → P) (say : E → Q) (q : Q) . (conveyed(trusted, say, q) ↔ (∃(p : P) . credited(trusted, speaker, say, p, q))) ∧ (∃(t, u : 𝔹 → Prop) . conveyed(t, λ(x : 𝔹) . ⋆) = conveyed(u, λ(x : 𝔹) . ⋆) ∧ credited(t, id, λ(x : 𝔹) . ⋆) ≠ credited(u, id, λ(x : 𝔹) . ⋆))
+~~~
+
+**范围**　从署名表略去说话者可得内容表，反查有时无法唯一认回来源。
+
+## 用 M 的体验重新展开构造
+
+[§145，第 193–194 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=85>)
+
+> Welt des M
+
+把先前定义中的 Er 换成 M 的体验间的相应关系，新对象加上 M 的标记。这个分支从体系中已经构成的身体和心理归属出发，在较高层次重走先前步骤。
+
+### 3384
+
+推论　[`indexedSenses`](../../PhilosophyLean/LanguageConstruction.lean#L7860)
+
+试把 M 的回忆关系取成先后已定且两次归属的质中有相似一对。按它构造的感觉类正是代回这些条件所得的各分区，每条回忆链也是先后关系的链。
+
+~~~text
+∀(F, Q : 𝒰) (mode : Threshold) (c : Census(F)) (attributed : F → Q → Prop) (prior : Rel(F)) (akin : Rel(Q)) . senseFamily(mode, c, branchEr(attributed, prior, akin)) = components(rawEdge(mode, c, λ(x, y : F) . prior(x, y) ∧ (∃(a, b : Q) . attributed(x, a) ∧ attributed(y, b) ∧ akin(a, b)))) ∧ (∀(x, y : F) . Chain(branchEr(attributed, prior, akin), x, y) ⟶ Chain(prior, x, y))
+~~~
+
+**范围**　ErM 的具体判据由本例选取。代回仍用 §119 经校读的质类条件。
+
+## 同一身体在不同系统中的位置
+
+[§§146–147，第 194–198 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=87>)
+
+> Zuordnung
+
+在 M 的系统中，M 的身体占据从本位出发的角色。要找与我的身体对应的对象，则须找 M 所构造的我的身体。已有的对应还要逐步延伸到低层的体验、质和感觉类。
+
+### 3385
+
+例证　[`twoIndices`](../../PhilosophyLean/LanguageConstruction.lean#L7877)
+
+用有序对分别记系统所属者和所谈者。从 i 转到 M，谈 i 的项由自身变为他人，谈 M 的项由他人变为自身，谈第三者 N 则两边都是他人。
+
+~~~text
+∀(P, Q : 𝒰) (i, m, n : P) . i ≠ m ⟶ n ≠ i ⟶ n ≠ m ⟶ own(⟨i, i⟩) ∧ own(⟨m, m⟩) ∧ ¬own(counterpart(m, ⟨i, i⟩)) ∧ ¬own(⟨i, m⟩) ∧ counterpart(m, ⟨i, m⟩) = ⟨m, m⟩ ∧ ¬own(⟨i, n⟩) ∧ ¬own(counterpart(m, ⟨i, n⟩)) ∧ (∀(colour : P → Q) . colour(π₂(counterpart(m, ⟨i, i⟩))) = colour(i))
+~~~
+
+**范围**　只看所谈者给出的颜色因而保持。若描述还看本位是谁，换系统可能改变判断。
+
+### 3386
+
+概念与条件　[`sharedRecord`](../../PhilosophyLean/LanguageConstruction.lean#L7888)
+
+两份部分记录能同被一份记录逐项保留，当且仅当拿一份补另一份的缺值时两个方向结果相同。
+
+~~~text
+∀(P, Q : 𝒰) (a, b : P → Option(Q)) . (∃(c : P → Option(Q)) . keeps(a, c) ∧ keeps(b, c)) ↔ completeByAnalogy(a, b) = completeByAnalogy(b, a)
+~~~
+
+**范围**　同一索引已先确定。两边已有而相冲突的值无法都保留。
+
+### 3387
+
+例证　[`openSubsystem`](../../PhilosophyLean/LanguageConstruction.lean#L7905)
+
+自然数送到后继是单射而漏掉 0。每一项及其后继都能在足够长的前段中出现，每个非空有限前段又都有一项的后继尚未入段。
+
+~~~text
+¬(∃(x : ℕ) . x + 1 = 0) ∧ (∀(n : ℕ) . ∃(stage : ℕ) . n < stage ∧ n + 1 < stage) ∧ (∀(stage : ℕ) . 0 < stage ⟶ (∃(n : ℕ) . n < stage ∧ ¬(n + 1 < stage))) ∧ (∀(x, y : ℕ) . x + 1 = y + 1 ⟶ x = y)
+~~~
+
+**范围**　对应 §147 末尾「可继续构造」的量词次序。各项终能配到与某一有限阶段配齐有别。
+
+## 从系统间的配合取主体间对象
+
+[§148，第 198–199 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=90>)
+
+> intersubjektiven Gegenstand
+
+从各系统与本系统的对应得到任意两系统间的对应。把各系统中彼此相配的项收成一类，便可对这一类说原来能随代表转移的性质。下面将已完成的对应加强为与共同参照系统之间给定的关系同构。
+
+### 3388
+
+推论　[`intersubjectiveTransfer`](../../PhilosophyLean/LanguageConstruction.lean#L926)
+
+若从共同参照项出发，一项性质在两条对应上都保持真假，则沿这两条对应合成的跨系统映射也保真且保假。
+
+~~~text
+∀(A, B, C : 𝒰) (r : Rel(A)) (s : Rel(B)) (t : Rel(C)) (i : RelationIso(r, s)) (j : RelationIso(r, t)) (P : ClassOf(A)) (Q : ClassOf(B)) (U : ClassOf(C)) . Transfer(i, P, Q) ⟶ Transfer(j, P, U) ⟶ Transfer(across(i, j), Q, U)
+~~~
+
+**范围**　沿第一条的逆回到共同参照，再沿第二条出去。
+
+### 3533
+
+推论　[`oneInEach`](../../PhilosophyLean/LanguageConstruction.lean#L7920)
+
+选定一个带系统编号的对象，指定另一系统，就有且只有一个当地对象与它共用同一参照项。
+
+~~~text
+∀(A, B, I : 𝒰) (base : Rel(B)) (localRel : I → Rel(A)) (charts : Π(i : I) . RelationIso(base, localRel(i))) (p : I × A) (j : I) . Describes(λ(y : A) . align(charts, p, ⟨j, y⟩), forward(across(charts(π₁(p)), charts(j)), π₂(p)))
+~~~
+
+**范围**　存在与唯一依赖给定的双射。是否已完成全部对应须对照 §147。
+
+### 3389
+
+推论　[`throughThird`](../../PhilosophyLean/LanguageConstruction.lean#L7929)
+
+由一个系统经中间系统去第三个，所得项同直接去第三个相等。
+
+~~~text
+∀(A, B, I : 𝒰) (base : Rel(B)) (localRel : I → Rel(A)) (charts : Π(i : I) . RelationIso(base, localRel(i))) (i, j, k : I) (x : A) . forward(across(charts(j), charts(k)), forward(across(charts(i), charts(j)), x)) = forward(across(charts(i), charts(k)), x)
+~~~
+
+**范围**　各对应都由同一套参照映射诱导，中间一进一出互相抵消。
+
+### 3390
+
+推论　[`intersubjectiveClass`](../../PhilosophyLean/LanguageConstruction.lean#L7934)
+
+与给定项相配的所有项构成一个对应关系的圈。两项相配当且仅当它们各自所得的圈相等。
+
+~~~text
+∀(A, B, I : 𝒰) (base : Rel(B)) (localRel : I → Rel(A)) (charts : Π(i : I) . RelationIso(base, localRel(i))) (p, q : I × A) . Circle(align(charts), align(charts, p)) ∧ (align(charts, p, q) ↔ align(charts, p) = align(charts, q))
+~~~
+
+**范围**　以回到同一参照项界定相配，故该关系传递。
+
+### 3391
+
+概念与条件　[`classPredicate`](../../PhilosophyLean/LanguageConstruction.lean#L7946)
+
+一个判断对相配项保持真假，当且仅当可改写为对相应整类的判断。
+
+~~~text
+∀(A, B, I : 𝒰) (base : Rel(B)) (localRel : I → Rel(A)) (charts : Π(i : I) . RelationIso(base, localRel(i))) (f : ClassOf(I × A)) . (∀(p, q : I × A) . align(charts, p, q) ⟶ (f(p) ↔ f(q))) ↔ (∃(F : ClassOf(ClassOf(I × A))) . ∀(p : I × A) . f(p) ↔ F(align(charts, p)))
+~~~
+
+**范围**　这里只给出外延谓词。要在某门具体科学的语言里写出译句还要给表达手段。
+
+## 把陈述所属的主体写进陈述
+
+[§149，第 200 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=91>)
+
+> das Subjekt mit in die Aussage
+
+科学中常以同一词称各系统中的对应项和它们构成的整类。对随本位而变的陈述，卡尔纳普提出把主体也写入陈述，使据以判断的那个本位固定下来。
+
+### 3392
+
+推论　[`observerParameter`](../../PhilosophyLean/LanguageConstruction.lean#L7961)
+
+指定系统 i，每一项都先转到 i 再判原性质。新判断在 i 内同原判断一致，并可全域改写为对对应类的判断。
+
+~~~text
+∀(A, B, I : 𝒰) (base : Rel(B)) (localRel : I → Rel(A)) (charts : Π(i : I) . RelationIso(base, localRel(i))) (f : ClassOf(I × A)) (i : I) . (∀(x : A) . indexed(charts, f, i, ⟨i, x⟩) ↔ f(⟨i, x⟩)) ∧ (∃(F : ClassOf(ClassOf(I × A))) . ∀(p : I × A) . indexed(charts, f, i, p) ↔ F(align(charts, p)))
+~~~
+
+**范围**　这里保持的是「以 i 来看」的结果。没有要求各系统各从自己的位置作同一判断。
+
+## 脱帽致意的习俗
+
+[§150，第 200–201 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=92>)
+
+> Abnehmen des Hutes
+
+在指定的社会范围和时间里，成员有某种心理倾向，遇到某类场合会有某类意愿。卡尔纳普用这种显现来刻画脱帽致意的习俗。这里试把倾向读作对所有适用成员和场合的条件。
+
+### 3393
+
+反例　[`singleGestureInsufficient`](../../PhilosophyLean/LanguageConstruction.lean#L940)
+
+有一位成员满足场合条件并有相应倾向，仍可能不满足群体条件。
+
+~~~text
+∃(member, occasion, disposition : 𝔹 → Prop) . member(false) ∧ occasion(false) ∧ disposition(false) ∧ ¬GreetingCustom(member, occasion, disposition)
+~~~
+
+**范围**　两项例中另一成员也符合场合却无此倾向。这里已假定第一位的倾向，强过只看到一次动作。
+
+### 3394
+
+概念与条件　[`occasions`](../../PhilosophyLean/LanguageConstruction.lean#L7987)
+
+对全体成员及适用场合逐对要求有意愿，等价于要求每个成员具有遍及这些场合的相应倾向。有成员且另有不同适用场合时，全员在一次场合都有意愿也仍可能失败。
+
+~~~text
+∀(I, P : 𝒰) (people : ClassOf(P)) (situation : ClassOf(I)) . (∀(will : P → I → Prop) . inclination(people, situation, will) ↔ GreetingCustom(people, λ(x : P) . ⊤, λ(p : P) . ∀(i : I) . situation(i) ⟶ will(p, i))) ∧ (∀(a, b : I) (p : P) . people(p) ⟶ situation(b) ⟶ a ≠ b ⟶ (∃(will : P → I → Prop) . (∀(x : P) . will(x, a)) ∧ ¬inclination(people, situation, will)))
+~~~
+
+**范围**　失败可以在第二个场合出现。原文没有用数字规定例外的比例。
+
+## 以显现刻画更高层的文化对象
+
+[§151，第 201–203 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=93>)
+
+> Relationsgefüge von Menschen
+
+国家的例子以人之间的关系结构为对象，靠相应显现来刻画它。要从较初级的文化对象继续向上，除了哪些人参与，还要说明他们怎样关联。
+
+### 3395
+
+例证　[`organisation`](../../PhilosophyLean/LanguageConstruction.lean#L8000)
+
+三项都参与关系，排成 0 到 1 再到 2，或由 0 分别指向 1、2。两种结构不能同构。
+
+~~~text
+(∀(i : Fin(3)) . Field(inLine, i) ∧ Field(directed, i)) ∧ ¬Nonempty(RelationIso(inLine, directed))
+~~~
+
+**范围**　前者存在连续两步，后者没有。例子只显示名册之外的结构差别。
+
+### 3484
+
+推论　[`culturalTranslation`](../../PhilosophyLean/LanguageConstruction.lean#L949)
+
+若高层对象到习俗、习俗到心理、心理到底层各有构造规则，依次替换原子句后，每个高层命题在任一情形中的真值不变。
+
+~~~text
+∀(W, A, B, C, D : 𝒰) (higher : Vocabulary(W, A)) (custom : Vocabulary(W, B)) (mind : Vocabulary(W, C)) (base : Vocabulary(W, D)) (institution : Constitution(higher, custom)) (manifestation : Constitution(custom, mind)) (mental : Constitution(mind, base)) (p : Formula(A)) (w : W) . eval(higher(w), p) = eval(base(w), replaceAtoms(rule(mental), replaceAtoms(rule(manifestation), replaceAtoms(rule(institution), p))))
+~~~
+
+**范围**　三段回译规则作为输入给定。§151 的国家例还要实际给出所用显现。
+
+## 价值体验与价值的构造
+
+[§152，第 203–204 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=95>)
+
+> Werterlebnisse
+
+伦理价值可从良心、义务、责任等体验入手，审美价值会用到欣赏和创作。体验的具体特征须待分析。书中还给出实在论的说法，把价值看作感受意向所及的对象，并对其中的形而上学成分保持中立。
+
+### 3396
+
+推论　[`valueAndExistence`](../../PhilosophyLean/LanguageConstruction.lean#L8022)
+
+若价值语句能经体验回译，体验又可回到底层，则价值语句能回到底层。若在同一体验情形上另附一个可独立取真假的标记，体验语言不能决定它。
+
+~~~text
+∀(A, B, I, W : 𝒰) (v : Vocabulary(W, A)) (experience : Vocabulary(W, B)) (base : Vocabulary(W, I)) (branch : Constitution(v, experience)) (prior : Constitution(experience, base)) (w : W) . ReducibleTo(v, base) ∧ ¬ReducibleTo(λ(z : W × 𝔹) (x : 𝟙) . π₂(z), λ(z : W × 𝔹) . experience(π₁(z)))
+~~~
+
+**范围**　独立变化是第二项检验的设定。将其用来说明另附的存在断言时，须先说明这种独立性。
+
+## 用高层规律指认基本关系
+
+[§§153–154，第 204–207 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=98>)
+
+> fundierte Relationen
+
+仅说各层可回到 Er，仍留有一个非逻辑常项。卡尔纳普拟用高层对象的规律指认基本关系，并将候选限于有可经验根据的关系。他把这种有根据性作为逻辑原始概念的想法尚属试探。以下检验各条件都在同构下保持时会怎样。
+
+### 3534
+
+推论　[`exchanged`](../../PhilosophyLean/LanguageConstruction.lean#L8034)
+
+在可判同一的域内，只要有一条单向边，交换这两端的编号就能得到一个与原关系不同且同构的关系。
+
+~~~text
+∀(E : 𝒰) (inst : DecidableEq(E)) (r : Rel(E)) (x, y : E) . r(x, y) ⟶ ¬r(y, x) ⟶ (∃(s : Rel(E)) . r ≠ s ∧ Nonempty(RelationIso(r, s)))
+~~~
+
+**范围**　比较的是同一底集上的两张关系表。各项更名后结构仍一致。
+
+### 3397
+
+推论　[`quantifiedTest`](../../PhilosophyLean/LanguageConstruction.lean#L8070)
+
+对只用关系、同一及所给逻辑操作写成的语句，要求它在全部赋值下为真，这个要求在同构下保持。
+
+~~~text
+∀(E : 𝒰) (p : Statement) . invariant(λ(r : Rel(E)) . ∀(w : ℕ → E) . interpret(r, w, p))
+~~~
+
+**范围**　若有自由变元，此处已按所有赋值封闭。没有检验带固定个体名的语言。
+
+### 3398
+
+推论　[`highLaws`](../../PhilosophyLean/LanguageConstruction.lean#L8060)
+
+若有根据性和任一条所用规律都随同构保持，在有单向边的关系上就不能凭这些条件唯一认出原表。
+
+~~~text
+∀(E, I : 𝒰) (inst : DecidableEq(E)) (r : Rel(E)) (x, y : E) . r(x, y) ⟶ ¬r(y, x) ⟶ (∀(fund : ClassOf(Rel(E))) (law : I → ClassOf(Rel(E))) . invariant(fund) ⟶ (∀(i : I) . invariant(law(i))) ⟶ ¬Describes(λ(u : Rel(E)) . fund(u) ∧ (∀(i : I) . law(i, u)), r))
+~~~
+
+**范围**　即使同时要求整族规律，换名表也同样合格。前提特别包括有根据性也不受换名影响。
+
+## 用唯一描述消去 Er
+
+[§155，1966 年版第 208–209 页，参看 §119](<https://archive.org/download/RudolfCarnapDerLogischeAufbauDerWeltPrint/Rudolf_Carnap_Der_logische_Aufbau_der_Welt-Print.pdf#page=115>)
+
+> die einzige fundierte Relation
+
+取足够高层的经验判断，抽出其中的 Er 得到 L(R)，再把 Er 指认为唯一有根据且满足 L 的关系。书中试取颜色体三维的 L6。页末式 (2)、(3) 保留了 §119 的 α ⊂ δ，以下 L6 的具体检验沿用依 §112 作的校读。
+
+### 3399
+
+推论　[`eliminateEr`](../../PhilosophyLean/LanguageConstruction.lean#L966)
+
+若有根据且满足规律的关系恰有 Er，对 Er 的判断就等价于有某个合格关系使该判断成立。
+
+~~~text
+∀(E : 𝒰) (Er : Rel(E)) (fund, law, statement : Rel(E) → Prop) . Describes(λ(r : Rel(E)) . fund(r) ∧ law(r), Er) ⟶ (statement(Er) ↔ (∃(r : Rel(E)) . fund(r) ∧ law(r) ∧ statement(r)))
+~~~
+
+**范围**　从存在回到原判断用唯一性。这里已把指认的成功作为前提。
+
+### 3400
+
+概念与条件　[`scopeOfElimination`](../../PhilosophyLean/LanguageConstruction.lean#L8091)
+
+对任意关系谓词都准许这样的存在式改写，当且仅当合格条件唯一刻画指定关系。
+
+~~~text
+∀(E : 𝒰) (r : Rel(E)) (fund, law : ClassOf(Rel(E))) . (∀(statement : ClassOf(Rel(E))) . statement(r) ↔ (∃(u : Rel(E)) . fund(u) ∧ law(u) ∧ statement(u))) ↔ Describes(λ(u : Rel(E)) . fund(u) ∧ law(u), r)
+~~~
+
+**范围**　任意谓词也包括直接检查是否就是该关系。把允许的语言限到结构不变句时要重验必要性。
+
+### 3401
+
+概念与条件　[`oneQuestion`](../../PhilosophyLean/LanguageConstruction.lean#L8101)
+
+给定关系已合格。对一个判断和它的否定都能作存在式改写，当且仅当所有合格关系对这个判断给相同答案。
+
+~~~text
+∀(E : 𝒰) (r : Rel(E)) (eligible, answer : ClassOf(Rel(E))) . eligible(r) ⟶ ((answer(r) ↔ (∃(u : Rel(E)) . eligible(u) ∧ answer(u))) ∧ (¬answer(r) ↔ (∃(u : Rel(E)) . eligible(u) ∧ ¬answer(u))) ↔ (∀(u : Rel(E)) . eligible(u) ⟶ (answer(u) ↔ answer(r))))
+~~~
+
+**范围**　只检验一个判断及其否定，可以有多个合格关系。
+
+### 3402
+
+反例　[`reversalOfL6`](../../PhilosophyLean/LanguageConstruction.lean#L8079)
+
+若 Er 有单向边而逆关系也有根据，则有根据性加上代回的 L6 无法唯一刻画 Er。
+
+~~~text
+∀(E : 𝒰) (mode : Threshold) (c : Census(E)) (r : Rel(E)) (five : DzFive(ClassOf(E))) (dim : Homogeneous(ClassOf(E))) (fund : ClassOf(Rel(E))) . fund(converse(r)) ⟶ (∃(x, y : E) . r(x, y) ∧ ¬r(y, x)) ⟶ ¬Describes(λ(u : Rel(E)) . fund(u) ∧ expressionFive(mode, c, u, five, dim), r)
+~~~
+
+**范围**　按 3325，倒转每条边不改变这个维数判断。若它本来为假，原关系也不合格。
+
+### 3403
+
+推论　[`reversalBlocksUniqueness`](../../PhilosophyLean/LanguageConstruction.lean#L985)
+
+若逆关系有根据，原关系有单向边，且原来的 Ae 满足所选规律，那么有根据性和这条只依赖 Ae 的规律不能唯一指认原关系。
+
+~~~text
+∀(E : 𝒰) (Er : Rel(E)) (fund, law : Rel(E) → Prop) . fund(converse(Er)) ⟶ (∃(x, y : E) . Er(x, y) ∧ ¬Er(y, x)) ⟶ law(Ae(Er)) ⟶ ¬Describes(λ(r : Rel(E)) . fund(r) ∧ law(Ae(r)), Er)
+~~~
+
+**范围**　两张表给同一 Ae。具体查逆关系是否有根据，不能靠这个对称化步骤决定。
+
+## 少数基本关系与指定一种基本关系
+
+[§156，第 209–210 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=101>)
+
+> Vermutungen
+
+总结时卡尔纳普把只须少数基本关系、只须一个、恰能选定这种关系分列。第 6 和第 9 条明说是猜想。以下取两个情形试查所选那一种关系能否担负回译。
+
+### 3404
+
+例证　[`whichRelation`](../../PhilosophyLean/LanguageConstruction.lean#L8116)
+
+有一项判断随两种情形取不同真值。让一条有向边随之出现或消失就能回译，若固定保留该边则无法回译。
+
+~~~text
+[aim : Vocabulary(𝔹, 𝟙) ≔ λ(w : 𝔹) (x : 𝟙) . w] [one : Vocabulary(𝔹, 𝔹 × 𝔹) ≔ λ(w : 𝔹) (p : 𝔹 × 𝔹) . w ∧ᵦ (notᵦ(π₁(p)) ∧ᵦ π₂(p))] [fixed : Vocabulary(𝔹, 𝔹 × 𝔹) ≔ λ(x : 𝔹) (p : 𝔹 × 𝔹) . notᵦ(π₁(p)) ∧ᵦ π₂(p)] ReducibleTo(aim, one) ∧ ¬ReducibleTo(aim, fixed)
+~~~
+
+**范围**　两套基础都只给一个关系，区别在它们能否分开待判断的情形。没有在这里代入具体的 Er。
+
+## 用已有概念的排列使判断更精确
+
+[§157，第 211–212 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=102>)
+
+> Ordnung der Begriffe
+
+构造系统将概念在同一秩序里的位置显明出来。以下选取的哲学问题因此可以说得更确切。对那些能逐句回译的上层判断，可以检验重新安排概念究竟保留了什么。
+
+### 3406
+
+推论　[`orderingSharpensNoFact`](../../PhilosophyLean/LanguageConstruction.lean#L9192)
+
+若每项上层判断都有在各情形中同真的基础译文，则两个情形在全体基础判断上没有差异，在全体这类上层判断上也没有差异。
+
+~~~text
+∀(A, Q, W : 𝒰) (base : A → W → Prop) (upper : Q → W → Prop) (translate : Q → A) . (∀(q : Q) (w : W) . upper(q, w) ↔ base(translate(q), w)) ⟶ (∀(x, y : W) . (∀(a : A) . base(a, x) ↔ base(a, y)) ⟶ (∀(q : Q) . upper(q, x) ↔ upper(q, y)))
+~~~
+
+**范围**　前提是译式已给出并逐句保真。比较项是两个情形的真假记录。
+
+## 棕色在两种排列中占据的区域
+
+[§158，第 213–216 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=105>)
+
+> Punkt des Farbkörpers
+
+棕色在时空中可散在互不连通的区域。到了颜色体，指定一种精确棕调就只占一点，泛指棕色又可占一个连通区域。把占据连通区域作为个体性的判据，就得说明依据哪种排列。
+
+### 3407
+
+推论　[`orderRelativeIndividuality`](../../PhilosophyLean/LanguageConstruction.lean#L9207)
+
+若有两个棕色样本，所有棕色样本色码相同，且两样本位置之间有一个空缺的棕色位置，则棕色按色码连通，按位置不连通。
+
+~~~text
+∀(A : 𝒰) (hue, pos : A → ℕ) (brown : ClassOf(A)) (a, b : A) . brown(a) ⟶ brown(b) ⟶ (∀(x : A) . brown(x) ⟶ hue(x) = hue(a)) ⟶ (∀(gap : ℕ) . pos(a) < gap ⟶ gap < pos(b) ⟶ (∀(x : A) . brown(x) ⟶ pos(x) ≠ gap) ⟶ Connected(hue, brown) ∧ ¬Connected(pos, brown))
+~~~
+
+**范围**　这里用自然数坐标，中间每一格都有该类成员才算无间断。色码相同取的是精确色调一例。
+
+### 3408
+
+例证　[`sameCarrierDifferentOrders`](../../PhilosophyLean/LanguageConstruction.lean#L9221)
+
+同一对项都给坐标 0 就连通，分别放在 0 和 2 则不连通。
+
+~~~text
+Connected(λ(x : 𝔹) . 0, λ(x : 𝔹) . ⊤) ∧ ¬Connected(λ(x : 𝔹) . if x = true then 2 else 0, λ(x : 𝔹) . ⊤)
+~~~
+
+**范围**　结构变化只来自坐标 1 在第二种排列中缺项。
+
+## 从不同称谓认出同一所指
+
+[§159，第 216–217 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=108>)
+
+> der 22. März 1832
+
+答复 A 先生的生日是哪一天，答案用日期再指一次所问的那天。两称谓可以有相同所指而给出不同认识。这里分开核对称谓、唯一描述和可用于替换的判断范围。
+
+### 3535
+
+例证　[`differentNamesSameDenotation`](../../PhilosophyLean/LanguageConstruction.lean#L9241)
+
+生日称谓和日历称谓是两个不同记号，给定解释把两者都送到同一项。
+
+~~~text
+birthday ≠ calendar ∧ dateDenotation(birthday) = dateDenotation(calendar)
+~~~
+
+**范围**　单元值域预设了共同所指。例中日期来自书中答句，模型没有查出生日。
+
+### 3405
+
+概念与条件　[`identityByDescription`](../../PhilosophyLean/LanguageConstruction.lean#L1001)
+
+两个描述各自唯一刻画一个对象，所刻画的对象相同，当且仅当有一项同时满足这两个描述。
+
+~~~text
+∀(A : 𝒰) (P, Q : ClassOf(A)) (a, b : A) . Describes(P, a) ⟶ Describes(Q, b) ⟶ (a = b ↔ (∃(x : A) . P(x) ∧ Q(x)))
+~~~
+
+**范围**　若省去唯一性，共同满足者只保证外延有交集。
+
+### 3409
+
+概念与条件　[`reportCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L9183)
+
+同一类型的两项在一切谓词下同真同假，当且仅当两项相同。
+
+~~~text
+∀(A : 𝒰) (x, y : A) . SameReports(x, y) ↔ x = y
+~~~
+
+**范围**　一切谓词包含「与第一项相等」。只取现有报道时未必有这项检验。
+
+## 电车的车型、班次、各时状态和观察者
+
+[§159，第 217–219 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=109>)
+
+> Bautypus
+
+两地车辆同型、今天和昨天搭同一班、眼前的车以前跑十号线、我所搭的车正是你所见的车。四句话分别按车型、时刻表、同一物的状态和系统间对应来认同。卡尔纳普也把每个说法重写为相应高层对象的严格同一。
+
+### 3413
+
+概念与条件　[`representativeEquality`](../../PhilosophyLean/LanguageConstruction.lean#L9248)
+
+同一分类下两项所得结果相同，当且仅当有一个共同的高层项由两者各自代表。
+
+~~~text
+∀(A, H : 𝒰) (classify : A → H) (x, y : A) . classify(x) = classify(y) ↔ (∃(h : H) . Represents(classify, x, h) ∧ Represents(classify, y, h))
+~~~
+
+**范围**　关键在先定分类函数。换到班次，同型车也可能分开。
+
+### 3410
+
+例证　[`sameKindNeedNotSameToken`](../../PhilosophyLean/LanguageConstruction.lean#L9256)
+
+把两个不同项都划到唯一的型，它们同型而仍为两项。
+
+~~~text
+∃(classify : 𝔹 → 𝟙) (x, y : 𝔹) . classify(x) = classify(y) ∧ x ≠ y
+~~~
+
+**范围**　适合第一句按构造与外观归类所作的识别。
+
+### 3411
+
+推论　[`tramStates`](../../PhilosophyLean/LanguageConstruction.lean#L9262)
+
+若车的线束中有一条线，截在两个不同时刻所得的状态一定不同。
+
+~~~text
+∀(I, T, S : 𝒰) (path : I → T → S) (i : I) (t, u : T) . t ≠ u ⟶ state(bundle(path), t) ≠ state(bundle(path), u)
+~~~
+
+**范围**　时间坐标也在点中。两个状态可以同属一车，正是第三句所用的发生同一。
+
+### 3412
+
+推论　[`tramObservers`](../../PhilosophyLean/LanguageConstruction.lean#L9273)
+
+系统编号不同而彼此对应的两项自身不同，取各自的主体间对应类后却在所有类谓词上同答。
+
+~~~text
+∀(I, B, A : 𝒰) (base : Rel(B)) (loc : I → Rel(A)) (charts : Π(i : I) . RelationIso(base, loc(i))) (p, q : I × A) . π₁(p) ≠ π₁(q) ⟶ align(charts, p, q) ⟶ p ≠ q ∧ SameReports(align(charts, p), align(charts, q))
+~~~
+
+**范围**　第四句的共同所指在取类这一步得到。两份有观察者标记的记录仍不同。
+
+## 用句子的真值判据说明构造上的本质
+
+[§§160–161，第 220–223 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=113>)
+
+> Kriterien der Wahrheit
+
+§160 回顾心理、物理和文化对象各自的构造层次。§161 把一项对象记号的意义落实到它能进入的句子上，由构造式逐层给出判明这些句子真假的办法。
+
+### 3414
+
+推论　[`reductionComposes`](../../PhilosophyLean/LanguageConstruction.lean#L9285)
+
+若上层句按第一规则译到中层保真，中层再译到底层也保真，则两规则相接给出保真的底层译式。
+
+~~~text
+∀(Q, A, B : 𝒰) (upper : Q → Prop) (middle : A → Prop) (lower : B → Prop) (f : Q → A) (g : A → B) . Reduces(upper, middle, f) ⟶ Reduces(middle, lower, g) ⟶ Reduces(upper, lower, g ∘ f)
+~~~
+
+**范围**　给出这两步的复合，不替各类对象选定具体译法。
+
+### 3536
+
+推论　[`sentenceCriteriaDetermineUse`](../../PhilosophyLean/LanguageConstruction.lean#L9292)
+
+依同一保真规则译成同一基础句的两个上层句，真值相同。
+
+~~~text
+∀(Q, A : 𝒰) (upper : Q → Prop) (lower : A → Prop) (translate : Q → A) . Reduces(upper, lower, translate) ⟶ (∀(q, r : Q) . translate(q) = translate(r) ⟶ (upper(q) ↔ upper(r)))
+~~~
+
+**范围**　相同的是两句的真值，译式相同本身未说明它们各自的认识价值。
+
+### 3537
+
+例证　[`translationDoesNotFixInItself`](../../PhilosophyLean/LanguageConstruction.lean#L9297)
+
+可让科学判断只有一种输入，另设关于自在情形的判断，在两个标记上分别真和假。
+
+~~~text
+∃(scientific : 𝟙 → Prop) (inItself : 𝔹 → Prop) . (∀(x, y : 𝟙) . scientific(x) ↔ scientific(y)) ∧ inItself(false) ∧ ¬inItself(true)
+~~~
+
+**范围**　两种输入之间没有给定约束。这里只展示额外判断可以另赋值，式中没有实际构造翻译。
+
+## 星的排列与元素种类
+
+[§162，第 223–225 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=115>)
+
+> Ordnungsformen
+
+书中设想星除了相互关系没有可辨属性。即使同一批星有许多可描述的排列方式，用排列方式的数目来数元素种类也会改换计数对象。卡尔纳普以此说明怎样看待身心诸种构造形式。
+
+### 3538
+
+例证　[`oneBaseManyForms`](../../PhilosophyLean/LanguageConstruction.lean#L9307)
+
+两个元素上就有三种不同关系，取同一、全关系和空关系即可。
+
+~~~text
+∃(r, s, t : Rel(𝔹)) . r ≠ s ∧ s ≠ t ∧ r ≠ t
+~~~
+
+**范围**　三者共用一个类型，参与各关系的实际端点却可以不同。
+
+### 3415
+
+概念与条件　[`formsDoNotAddElements`](../../PhilosophyLean/LanguageConstruction.lean#L9324)
+
+把两种关系并起来，所见端点与第一种关系完全相同，当且仅当第二种关系每条边的两端原已在第一种中出现。
+
+~~~text
+∀(A : 𝒰) (r, s : Rel(A)) . (∀(x : A) . Incident(λ(i, j : A) . r(i, j) ∨ s(i, j), x) ↔ Incident(r, x)) ↔ (∀(x, y : A) . s(x, y) ⟶ Incident(r, x) ∧ Incident(r, y))
+~~~
+
+**范围**　这里核对哪些项实际出现。两种关系可在一个类型上谈，是先行设定。
+
+## 自我在构造中的位置
+
+[§163，第 226 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=117>)
+
+> Klasse der Elementarerlebnisse
+
+卡尔纳普用基本体验的类表达自我，把类的统一用法接回 §37。为同他人区别而引进自我是在已有他人心理构造之后，基本体验的表达式里尚未设这个项。
+
+### 3416
+
+概念与条件　[`egoCollectsExactly`](../../PhilosophyLean/LanguageConstruction.lean#L9344)
+
+能从自我这个子类型取出 e 作为底层值，当且仅当 e 属于指定的基本体验类。
+
+~~~text
+∀(E : 𝒰) (experience : ClassOf(E)) (e : E) . (∃(x : Ego(experience)) . val(x) = e) ↔ experience(e)
+~~~
+
+**范围**　这里只检查成员范围。类怎样表达共同性仍要连同 §37 的准对象说来读。
+
+### 3539
+
+反例　[`occurrenceDoesNotEntailSubject`](../../PhilosophyLean/LanguageConstruction.lean#L9352)
+
+从体验类型非空，不能对任意两个类型一律推出另设的主体类型非空。
+
+~~~text
+¬(∀(E, S : 𝒰) . Nonempty(E) ⟶ Nonempty(S))
+~~~
+
+**范围**　让前者有一项、后者为空即可。若主体由体验类构成或二者已有归属联系，应按相应定义另算。
+
+## 感知树时所意指的树
+
+[§164，第 226–228 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=118>)
+
+> gemeinten Baum
+
+所意指的树也可能出现于梦或幻觉。卡尔纳普提出两项条件，体验属于表现那棵树的体验秩序，该秩序又具有可区分现实与非现实的构造形式。是否纳入实际经验世界要另查。
+
+### 3418
+
+例证　[`intentionHasTwoConditions`](../../PhilosophyLean/LanguageConstruction.lean#L9364)
+
+同一归属表可让一对两项条件俱足，另一对只有归属，再一对只有对象形式合格。后两对都不构成这里的意向关系。
+
+~~~text
+∃(belongs : 𝔹 → 𝔹 → Prop) (kind : ClassOf(𝔹)) . Intends(belongs, kind, true, true) ∧ (belongs(false, false) ∧ ¬Intends(belongs, kind, false, false)) ∧ kind(true) ∧ ¬Intends(belongs, kind, false, true)
+~~~
+
+**范围**　两个失败例都在二项模型中，归属取相等，形式只让第二项通过。
+
+### 3540
+
+例证　[`intendedNeedNotBeActual`](../../PhilosophyLean/LanguageConstruction.lean#L9372)
+
+一次体验可以意指一个形式合格但未标为现实的对象。
+
+~~~text
+∃(belongs : 𝟙 → 𝔹 → Prop) (realityLike, actual : ClassOf(𝔹)) . Intends(belongs, realityLike, ⋆, false) ∧ ¬actual(false)
+~~~
+
+**范围**　这里只把现实另作谓词。梦中树的经验判据要到 §§170–174 讨论。
+
+### 3417
+
+推论　[`unrealIntended`](../../PhilosophyLean/LanguageConstruction.lean#L1020)
+
+若已意指的体验秩序没有纳入统一经验世界，则它在所用定义下属经验上非现实，且不属经验上现实。
+
+~~~text
+∀(E : 𝒰) (eligible, integrated : ClassOf(OrderOfExperience(E))) (e : E) (o : OrderOfExperience(E)) . Intends(eligible, e, o) ⟶ ¬integrated(o) ⟶ EmpiricalUnreal(eligible, integrated, o) ∧ ¬EmpiricalReal(eligible, integrated, o)
+~~~
+
+**范围**　意向关系已给出现实性可问这一条件。没有纳入是另外给的事实。
+
+### 3419
+
+概念与条件　[`membershipIsNotIdentity`](../../PhilosophyLean/LanguageConstruction.lean#L9379)
+
+把对象简化成体验类，若体验 e 意指它，则这个类异于只含 e 的类，当且仅当它还有另一项。
+
+~~~text
+∀(E : 𝒰) (kind : ClassOf(ClassOf(E))) (o : ClassOf(E)) (e : E) . Intends(λ(x : E) (c : ClassOf(E)) . c(x), kind, e, o) ⟶ (o ≠ (λ(x : E) . x = e) ↔ (∃(x : E) . o(x) ∧ x ≠ e))
+~~~
+
+**范围**　从归属本身还得不出存在别的成员。比较时已把 e 提为单元类，并略去了秩序中的关系结构。
+
+## 时间相邻的过程和因果律
+
+[§165，第 228–230 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=120>)
+
+> funktionale Abhängigkeit
+
+在知觉世界，卡尔纳普以有时间邻接的前后过程间的规律说明因果律。随后还区分知觉世界中附带条件的规则和物理学里以微分关系表达的严格规律。以下取前一种的条件句形式。
+
+### 3420
+
+推论　[`lawsCompose`](../../PhilosophyLean/LanguageConstruction.lean#L1029)
+
+若每个相关点对都使前点的 p 导向后点的 q，且 q 再导向 r，则每隔两步，起点的 p 导向终点的 r。
+
+~~~text
+∀(A : 𝒰) (adj : Rel(A)) (p, q, r : ClassOf(A)) . ProcessLaw(adj, p, q) ⟶ ProcessLaw(adj, q, r) ⟶ ProcessLaw(Via(adj, adj), p, r)
+~~~
+
+**范围**　复合后的两端有共同中项，未必直接相邻。
+
+### 3421
+
+推论　[`causalIsFunctional`](../../PhilosophyLean/LanguageConstruction.lean#L9402)
+
+若两条过程律还逐步指定先后与邻接，则在存在这样的两步中介的范围内，第一种条件保证第三种条件。
+
+~~~text
+∀(S : 𝒰) (earlier, adjacent : Rel(S)) (a, b, c : ClassOf(S)) . CausalLaw(earlier, adjacent, a, b) ⟶ CausalLaw(earlier, adjacent, b, c) ⟶ FunctionalLaw(λ(x, z : S) . ∃(y : S) . (earlier(x, y) ∧ adjacent(x, y)) ∧ earlier(y, z) ∧ adjacent(y, z), a, c)
+~~~
+
+**范围**　这里所谓函数依赖用条件句表示，不构造一个唯一后继点的函数。
+
+### 3422
+
+例证　[`functionalLawLeavesProductionOpen`](../../PhilosophyLean/LanguageConstruction.lean#L9411)
+
+取后继关系，0 处满足前件而 1 处满足后件，所列因果律成立。另取两种都只连相邻项的关系，一种连 0 与 1，另一种不连这对却连 1 与 2。
+
+~~~text
+[next : ℕ → ℕ → Prop ≔ λ(x, y : ℕ) . y = x + 1] [a : ℕ → Prop ≔ λ(n : ℕ) . n = 0] [b : ℕ → Prop ≔ λ(n : ℕ) . n = 1] CausalLaw(λ(x, x′ : ℕ) . x < x′, next, a, b) ∧ next(0, 1) ∧ a(0) ∧ b(1) ∧ (∃(p, q : Rel(ℕ)) . (∀(x, y : ℕ) . p(x, y) ⟶ next(x, y)) ∧ (∀(x, y : ℕ) . q(x, y) ⟶ next(x, y)) ∧ p(0, 1) ∧ ¬q(0, 1) ∧ q(1, 2))
+~~~
+
+**范围**　若再用一个关系表示产生，仅规定它不越过相邻项，原有规律不能决定它在这一对上成立。
+
+## 从他人身体的表现读出心理
+
+[§§166–167，第 231–233 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=123>)
+
+> Hirnspiegel
+
+旁观者在脑镜中所见及耳中听到的报告都已是物理方面的记录。由身体表现归属他人心理时，两列记录之间又有一部分对应来自所用的归属办法。以下核对这种对应达到双向重现所需的条件。
+
+### 3424
+
+概念与条件　[`otherMindParallelByConstruction`](../../PhilosophyLean/LanguageConstruction.lean#L9456)
+
+把每次身体记录经同一函数读成心理归属，两列双向重现，当且仅当该函数在出现过的身体记录上是单射。
+
+~~~text
+∀(E, B, P : 𝒰) (body : E → B) (report : B → P) . ParallelComponents(body, report ∘ body) ↔ (∀(x, y : recorded(body)) . report(val(x)) = report(val(y)) ⟶ x = y)
+~~~
+
+**范围**　由相同表现给相同归属只保证一个方向。逆向还要归属能区分不同记录。
+
+### 3542
+
+反例　[`sameReportSameAscription`](../../PhilosophyLean/LanguageConstruction.lean#L9466)
+
+把两种不同身体记录都译成同一项，仍满足相同记录给相同归属，双向重现却失败。
+
+~~~text
+(∀(x, y : 𝔹) . x = y ⟶ (λ(x′ : 𝔹) . ⋆)(x) = (λ(x′ : 𝔹) . ⋆)(y)) ∧ ¬ParallelComponents(id, λ(x : 𝔹) . ⋆)
+~~~
+
+**范围**　第二列重复时，第一列可能已经变了。
+
+## 想象旋律时在脑镜中观察
+
+[§168，第 233–234 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=124>)
+
+> dieselbe
+
+这一次在想象中反复听见旋律，同时在脑镜中观看自己的脑过程。若旋律同一阶段再现，镜中相应成分也再现，反过来也如此。下面每次体验从两列各取一个成分，以任两次的相同与否刻画重现。
+
+### 3425
+
+反例　[`simultaneousFails`](../../PhilosophyLean/LanguageConstruction.lean#L9441)
+
+两次都有两列的值，左列总是同一个，右列却两次不同，因而不平行。
+
+~~~text
+(∀(i : 𝔹) . ∃(a : 𝟙) (b : 𝔹) . (λ(x : 𝔹) . ⋆)(i) = a ∧ id(i) = b) ∧ ¬ParallelComponents(λ(x : 𝔹) . ⋆, id)
+~~~
+
+**范围**　同时有项没有保证再次出现同一左项时右项也重现。
+
+### 3541
+
+概念与条件　[`parallelIsSymmetric`](../../PhilosophyLean/LanguageConstruction.lean#L9428)
+
+两列按重现条件平行，当且仅当调换后也平行。
+
+~~~text
+∀(E, A, B : 𝒰) (left : E → A) (right : E → B) . ParallelComponents(left, right) ↔ ParallelComponents(right, left)
+~~~
+
+**范围**　每次比较都是双条件，故可交换两列。
+
+### 3423
+
+推论　[`parallelSeries`](../../PhilosophyLean/LanguageConstruction.lean#L1040)
+
+若任两次的左值相同当且仅当右值相同，则以同一次出现配成的关系两个方向都单值。
+
+~~~text
+∀(A, B, E : 𝒰) (f : E → A) (g : E → B) . (∀(x, y : E) . f(x) = f(y) ↔ g(x) = g(y)) ⟶ SingleValued(Cooccurs(f, g)) ∧ SingleValued(Cooccurs(g, f))
+~~~
+
+**范围**　不要求未出现的成分也有配对。
+
+### 3426
+
+概念与条件　[`pairCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L9433)
+
+两列双向重现恰好等于同次配对关系正反都单值。
+
+~~~text
+∀(E, A, B : 𝒰) (l : E → A) (r : E → B) . ParallelComponents(l, r) ↔ SingleValued(Cooccurs(l, r)) ∧ SingleValued(Cooccurs(r, l))
+~~~
+
+**范围**　由单值回推时，用分别发生在两次体验中的对应项作证。
+
+### 3427
+
+概念与条件　[`pairedReadouts`](../../PhilosophyLean/LanguageConstruction.lean#L9447)
+
+平行也等价于两列各自能在已出现的值上用函数准确读出另一列。
+
+~~~text
+∀(E, A, B : 𝒰) (l : E → A) (r : E → B) . ParallelComponents(l, r) ↔ (∃(f : recorded(l) → B) . ∀(e : E) . f(occurrence(l, e)) = r(e)) ∧ (∃(g : recorded(r) → A) . ∀(e : E) . g(occurrence(r, e)) = l(e))
+~~~
+
+**范围**　两函数只要求在记录内逐次合拍，定义域都限在各自的已见值。
+
+### 3428
+
+例证　[`useIsAdditional`](../../PhilosophyLean/LanguageConstruction.lean#L9473)
+
+固定一个重现的成分对，可以分别指定两端是否具有某种用途，使各列对同值重复给出同样标记。
+
+~~~text
+∀(E, A, B : 𝒰) (l : E → A) (r : E → B) . ParallelComponents(l, r) ⟶ (∀(i : E) (u, v : Prop) . ∃(p : ClassOf(A)) (q : ClassOf(B)) . (∀(x, y : E) . l(x) = l(y) ⟶ (p(l(x)) ↔ p(l(y)))) ∧ (∀(x, y : E) . r(x) = r(y) ⟶ (q(r(x)) ↔ q(r(y)))) ∧ (∀(j : E) . (p(l(j)) ↔ l(j) = l(i) ∧ u) ∧ (q(r(j)) ↔ l(j) = l(i) ∧ v)))
+~~~
+
+**范围**　书中讨论能否用于构造现实物。该用途在这里另作标记，配对规律本身没有指定它。
+
+## 马的形状和毛色
+
+[§168，第 234 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=125>)
+
+> Pferdefarben
+
+书中把见到马形时总有某种马色相伴也列入平行的例子。「某种马色」留下了分类的宽度。模型考察怎样合并颜色名称才能使这种配合满足先前的双向条件。
+
+### 3429
+
+概念与条件　[`regrouping`](../../PhilosophyLean/LanguageConstruction.lean#L9527)
+
+固定形状分类，能把已见的色调重新分组以同形状双向重现，当且仅当每一精确色调重新出现时形状分类不变。
+
+~~~text
+∀(E, F, C : 𝒰) (shape : E → F) (colour : E → C) . (∃(label : recorded(colour) → F) . ParallelComponents(shape, λ(i : E) . label(occurrence(colour, i)))) ↔ (∀(i, j : E) . colour(i) = colour(j) ⟶ shape(i) = shape(j))
+~~~
+
+**范围**　充分性可直接拿形状作色调的新标记，因而没有独立给出自然的颜色分类。
+
+### 3430
+
+例证　[`horseColours`](../../PhilosophyLean/LanguageConstruction.lean#L9556)
+
+骝马和灰马同属马形，逐项区别三次所见时不平行。可把两马的色调合称一类，若另一种形状也恰是那种灰，单靠合并色名又办不到。
+
+~~~text
+(∀(i : Sighting) . horseShape(i) = true ⟶ i = bayHorse ∨ i = greyHorse) ∧ ¬ParallelComponents(horseShape, id) ∧ (∃(regroup : recorded(id) → 𝔹) . ParallelComponents(horseShape, λ(i : Sighting) . regroup(occurrence(id, i)))) ∧ ¬(∃(regroup : recorded(sharedShade) → 𝔹) . ParallelComponents(horseShape, λ(i : Sighting) . regroup(occurrence(sharedShade, i))))
+~~~
+
+**范围**　第一次试验让三次所见各有独立色码，第二次让后两次共用一个色码。
+
+### 3431
+
+概念与条件　[`parallelUnderCoding`](../../PhilosophyLean/LanguageConstruction.lean#L9575)
+
+已有双向平行时，只把一列重编码，仍然平行当且仅当编码在该列实际值上单射。
+
+~~~text
+∀(E, A, B, C : 𝒰) (l : E → A) (r : E → B) (code : B → C) . ParallelComponents(l, r) ⟶ (ParallelComponents(l, code ∘ r) ↔ (∀(x, y : recorded(r)) . code(val(x)) = code(val(y)) ⟶ x = y))
+~~~
+
+**范围**　3429 从尚未平行的情形找合适分组。本条所保护的是已有的重现范围。
+
+## 平行的解释与脑镜的传递延迟
+
+[§169，第 234–236 页，末段论丁勒](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=127>)
+
+> Zeitverlust
+
+书中把成分系列之间可查的配合和进一步追问这种配合的根据分别处理。末段回应仪器传递有延迟的顾虑，提到稳定或周期性过程。周期能消去哪一种延迟，可以精确到相位。
+
+### 3543
+
+例证　[`oneRecordTwoInterpretations`](../../PhilosophyLean/LanguageConstruction.lean#L9491)
+
+可把两个不同解释映到唯一的观察记录。
+
+~~~text
+∃(observe : 𝔹 → 𝟙) . SameObservations(observe, false, true) ∧ false ≠ true
+~~~
+
+**范围**　观察函数在例中固定为常值。两解释实际能否给出同样观察仍需具体材料。
+
+### 3432
+
+反例　[`functionalAnswerDoesNotChooseGround`](../../PhilosophyLean/LanguageConstruction.lean#L9496)
+
+观察结果一样就一定是同一解释，这个推断对任意观察函数不普遍成立。
+
+~~~text
+¬(∀(W, M : 𝒰) (observe : M → W) (x, y : M) . SameObservations(observe, x, y) ⟶ x = y)
+~~~
+
+**范围**　由 3543 的两项即可反驳全称式。没有逐一检验实际的身心学说。
+
+### 3433
+
+推论　[`periodDelay`](../../PhilosophyLean/LanguageConstruction.lean#L9505)
+
+若序列每过 p 拍重现原值，那么延后任意自然数倍的 p 拍仍逐项不变。
+
+~~~text
+∀(A : 𝒰) (s : ℕ → A) (p : ℕ) . (∀(t : ℕ) . s(t + p) = s(t)) ⟶ (∀(k, t : ℕ) . s(t + k · p) = s(t))
+~~~
+
+**范围**　只对整周期的倍数作保证。稳定的常值序列则每拍都可。
+
+### 3434
+
+例证　[`phaseShift`](../../PhilosophyLean/LanguageConstruction.lean#L9514)
+
+奇偶交替的序列周期为二。平移一拍仍与原列双向重现，却在每一时刻都不同值。
+
+~~~text
+[s : ℕ → ℕ ≔ λ(t : ℕ) . t mod 2] (∀(t : ℕ) . s(t + 2) = s(t)) ∧ ParallelComponents(s, λ(t : ℕ) . s(t + 1)) ∧ (∀(t : ℕ) . s(t + 1) ≠ s(t))
+~~~
+
+**范围**　若检验的是平行，错相未必有碍。若还要求逐时相等，仅知周期不足。
+
+## 能否纳入同一个经验世界
+
+[§170，第 237–238 页，对照 §136](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=129>)
+
+> Einordnung in das Gesamtsystem
+
+梦中的事物也可以按物的形式排列。区分现实与非现实时，卡尔纳普另查能否把它们纳入整个体系。以下用有缺项的赋值表检验局部不冲突和能够共同遵守规律两步。
+
+### 3436
+
+概念与条件　[`commonExtension`](../../PhilosophyLean/LanguageConstruction.lean#L9771)
+
+若有可作默认值的一项，两张部分记录能同时延拓到同一张全表，当且仅当它们在共同有记录的点取值一致。
+
+~~~text
+∀(P, Q : 𝒰) (old, part : P → Option(Q)) (defaultValue : Q) . (∃(f : P → Q) . extendsData(old, f) ∧ extendsData(part, f)) ↔ (∀(p : P) (a, b : Q) . old(p) = some(a) ⟶ part(p) = some(b) ⟶ a = b)
+~~~
+
+**范围**　用默认值填两边都空的点即可。尚未给可接受的全表规定演化规律。
+
+### 3437
+
+反例　[`twoInstants`](../../PhilosophyLean/LanguageConstruction.lean#L9792)
+
+要求同一位置两时刻数值相同，且第一时刻决定全过程。两表各填一个时刻而值相反，各可单独合法延拓，也能合为一张全表，却无守律的共同延拓。
+
+~~~text
+[law : (𝔹 × 𝟙 → 𝔹) → Prop ≔ λ(f : 𝔹 × 𝟙 → 𝔹) . f(⟨false, ⋆⟩) = f(⟨true, ⋆⟩)] [atTime : 𝔹 → 𝔹 × 𝟙 → Option(𝔹) ≔ λ(t : 𝔹) (p : 𝔹 × 𝟙) . if π₁(p) = t then some(t) else none] determined(law, false) ∧ (∀(t : 𝔹) . ∃(f : 𝔹 × 𝟙 → 𝔹) . law(f) ∧ extendsData(atTime(t), f)) ∧ (∃(f : 𝔹 × 𝟙 → 𝔹) . extendsData(atTime(false), f) ∧ extendsData(atTime(true), f)) ∧ ¬(∃(f : 𝔹 × 𝟙 → 𝔹) . law(f) ∧ extendsData(atTime(false), f) ∧ extendsData(atTime(true), f))
+~~~
+
+**范围**　重叠处没有冲突是因为两张表恰好错开时间，规律仍跨时限制它们。
+
+## 心理及文化对象的现实判据
+
+[§171，第 238–239 页，对读提要第 272 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=130>)
+
+> Stellung in der Zeitordnung
+
+心理对象能纳入有时序的自身心理系统，或归于一个现实的他人。初级文化对象要看它的心理显现。正文最后列出纳入有规律的系统、已是主体间对象或直接可与别的系统对应、有时间位置三点，提要只列首尾两点。
+
+### 3438
+
+推论　[`otherRoute`](../../PhilosophyLean/LanguageConstruction.lean#L9823)
+
+若某心理项不属自身，候选身体至多一个，动作和解读各自单值，且已有一个身体归到了 n，则该项满足这里的现实心理判据当且仅当它等于 n。
+
+~~~text
+∀(A, M, B : 𝒰) (own : M → Prop) (body : B → Prop) (gesture : B → A → Prop) (expression : A → M → Prop) . SingleValued(gesture) ⟶ SingleValued(expression) ⟶ (∀(m, n : M) . ¬own(m) ⟶ (∀(b, c : B) . body(b) ⟶ body(c) ⟶ b = c) ⟶ (∃(c : B) . body(c) ∧ Attributed(gesture, expression, c, n)) ⟶ (psychic(own, body, gesture, expression, m) ↔ m = n))
+~~~
+
+**范围**　缩到一个截面并只循动作解读。§140 的其他陈述和进一步补全没有纳入。
+
+### 3439
+
+例证　[`manifestationGap`](../../PhilosophyLean/LanguageConstruction.lean#L9843)
+
+要求有显现且所有显现都现实。一个文化项虽有现实显现，若另有不现实的显现就失败。完全没有显现也失败，尽管每个显现都现实的全称句此时为真。
+
+~~~text
+[actual : 𝔹 → Prop ≔ λ(m : 𝔹) . m = true] [r : 𝟙 → 𝔹 → Prop ≔ λ(x : 𝟙) (x′ : 𝔹) . ⊤] (∃(m : 𝔹) . r(⋆, m) ∧ actual(m)) ∧ ¬primary(r, actual, ⋆) ∧ (∀(m : 𝔹) . ⊥ ⟶ actual(m)) ∧ ¬primary(λ(x : 𝟙) (x′ : 𝔹) . ⊥, actual, ⋆)
+~~~
+
+**范围**　这是把 §171 的复数说法读成全部并要求非空，用来对照只看一次显现的办法。
+
+### 3460
+
+例证　[`shorter_list`](../../PhilosophyLean/LanguageConstruction.lean#L9100)
+
+两项都能标为守律且有时间位置，其中仅一项标为可共享。
+
+~~~text
+∃(lawful, timed, shared : 𝔹 → Prop) . (∀(x : 𝔹) . lawful(x) ∧ timed(x)) ∧ (∃(x : 𝔹) . shared(x)) ∧ (∃(x : 𝔹) . ¬shared(x))
+~~~
+
+**范围**　三个标记可独立给定时，提要的两条推不出正文第二条。要说明可省略，须从具体体系找三者间的联系。
+
+## 现实性判别适用的范围
+
+[§172，第 240–241 页，参看 §164](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=131>)
+
+> wirklichkeitsartigen Gegenstände
+
+在作出现实或非现实的判定之前，先要看这项区分适用于哪些对象。把能受这一区分叫作具有现实类的形式。实际纳入哪一个经验系统是此外的一个条件。
+
+### 3435
+
+概念与条件　[`eligibility`](../../PhilosophyLean/LanguageConstruction.lean#L1051)
+
+给定可判定的系统归属，一项具有适用的形式，等价于它是经验上现实的或经验上非现实的。
+
+~~~text
+∀(A : 𝒰) (kind, world : ClassOf(A)) (o : A) (test : Decidable(world(o))) . kind(o) ↔ EmpiricalReal(kind, world, o) ∨ EmpiricalUnreal(kind, world, o)
+~~~
+
+**范围**　两类都要求先有那种形式。可判定条件用于把合格项分入两类。
+
+### 3459
+
+推论　[`outside`](../../PhilosophyLean/LanguageConstruction.lean#L9084)
+
+若形式不合格，则既不属现实也不属非现实。
+
+~~~text
+∀(A : 𝒰) (k, w : A → Prop) (x : A) . ¬k(x) ⟶ ¬EmpiricalReal(k, w, x) ∧ ¬EmpiricalUnreal(k, w, x)
+~~~
+
+**范围**　非现实也保留形式要求，不能只取现实的逻辑否定。
+
+### 3458
+
+推论　[`appearance`](../../PhilosophyLean/LanguageConstruction.lean#L9088)
+
+若两个形式合格者一项进了系统另一项没有，便一项现实而另一项非现实，且没有只读形式是否合格就能判定现实性的函数。
+
+~~~text
+∀(A : 𝒰) (k, w : A → Prop) (x, y : A) . k(x) ⟶ k(y) ⟶ w(x) ⟶ ¬w(y) ⟶ EmpiricalReal(k, w, x) ∧ EmpiricalUnreal(k, w, y) ∧ ¬(∃(decideByKind : Prop → Prop) . ∀(z : A) . EmpiricalReal(k, w, z) ↔ decideByKind(k(z)))
+~~~
+
+**范围**　两者可以有不同的具体形式。此处遮去的是除一个资格真值以外的全部信息。
+
+### 3440
+
+例证　[`eligibilityBeforeDecision`](../../PhilosophyLean/LanguageConstruction.lean#L9853)
+
+固定一个合格对象，在两种系统安排下它各自都有确定归类，却无法一律判为现实或一律判为非现实。
+
+~~~text
+[kind : 𝟙 → Prop ≔ λ(x : 𝟙) . ⊤] [system : 𝔹 → 𝟙 → Prop ≔ λ(w : 𝔹) (x : 𝟙) . w = true] (∀(w : 𝔹) . EmpiricalReal(kind, system(w), ⋆) ∨ EmpiricalUnreal(kind, system(w), ⋆)) ∧ ¬((∀(w : 𝔹) . EmpiricalReal(kind, system(w), ⋆)) ∨ (∀(w : 𝔹) . EmpiricalUnreal(kind, system(w), ⋆)))
+~~~
+
+**范围**　先给定系统再分类，同预先给一个适用于两系统的答案有不同的量词次序。
+
+## 从现实对象的用法推及同形的候选者
+
+[§§172–174，第 241–244 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=132>)
+
+> Grenze des Wirklichkeitsartigen
+
+卡尔纳普先限制在实际世界内看通常用语把界限画在哪里，再把它类推到外部。家具、煤藏等集合性的整体以及心理、文化领域的例子显示通常用法并不整齐。类推还要有可据的实项。
+
+### 3441
+
+推论　[`transferBoundary`](../../PhilosophyLean/LanguageConstruction.lean#L9865)
+
+若每个对象都能找到一个在系统内的同形者，那么只依形式划界的两种方案只要给出相同的现实对象，就在所有已出现的形式上同答。
+
+~~~text
+∀(A, B : 𝒰) (inside : A → Prop) (form : A → B) . (∀(x : A) . ∃(y : A) . inside(y) ∧ form(y) = form(x)) ⟶ (∀(u, v : B → Prop) . (∀(x : A) . EmpiricalReal(u ∘ form, inside, x) ↔ EmpiricalReal(v ∘ form, inside, x)) ⟶ (∀(x : A) . u(form(x)) ↔ v(form(x))))
+~~~
+
+**范围**　同形者提供检验该形式是否合格的系统内见证。结论不及从未出现的形式。
+
+### 3442
+
+反例　[`boundaryNotForced`](../../PhilosophyLean/LanguageConstruction.lean#L9875)
+
+让两项中仅一项在系统内。两种划法都认它为现实，另一项却可在宽读下为非现实，在窄读下连这一区分也不适用。
+
+~~~text
+[inside : 𝔹 → Prop ≔ λ(x : 𝔹) . x = true] [broad : 𝔹 → Prop ≔ λ(x : 𝔹) . ⊤] (∀(x : 𝔹) . EmpiricalReal(broad, inside, x) ↔ EmpiricalReal(inside, inside, x)) ∧ EmpiricalUnreal(broad, inside, false) ∧ ¬EmpiricalUnreal(inside, inside, false)
+~~~
+
+**范围**　单看已经判为现实的那一项不足以确定整个适用域。
+
+## 意识独立性和意愿能否改变对象
+
+[§§175–176，第 245–248 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=137>)
+
+> Mondkrater
+
+形而上学的现实性指相对认识意识的独立。书中试过按意愿能否造成改变来说明它。手边的东西可以因意愿引发的活动改变，月球环形山又在技术所及之外。可由身体动作引起变化与愿望本身就引起变化，在这里给出不同的独立性判据。
+
+### 3444
+
+例证　[`wishAndReach`](../../PhilosophyLean/LanguageConstruction.lean#L9886)
+
+两个场合中有改变也有不变。没有作用途径就没有改变，另有途径和改变同时成立的场合。
+
+~~~text
+[change : 𝔹 → Prop ≔ λ(x : 𝔹) . x = false] [chain : 𝔹 → Prop ≔ λ(x : 𝔹) . x = false] ¬(∀(x : 𝔹) . ¬change(x)) ∧ ¬(∀(x : 𝔹) . change(x)) ∧ (∀(x : 𝔹) . ¬chain(x) ⟶ ¬change(x)) ∧ (∃(x : 𝔹) . change(x) ∧ chain(x))
+~~~
+
+**范围**　本例用同一布尔条件给改变和可及性赋值，抽出技术可及这一差别。
+
+### 3443
+
+反例　[`extraThesisIndependent`](../../PhilosophyLean/LanguageConstruction.lean#L1062)
+
+在任一已有情形旁另附一位可独立改变的真假标记，旧资料保持原值，就不能把该标记回译到这些资料。
+
+~~~text
+∀(W, A : 𝒰) (data : Vocabulary(W, A)) (w : W) . ¬ReducibleTo(λ(x : W × 𝔹) (x′ : 𝟙) . π₂(x), λ(x : W × 𝔹) . data(π₁(x)))
+~~~
+
+**范围**　独立性由乘积情形构成。要用于某一具体形而上学断言，还需说明该断言确能如此变化。
+
+### 3445
+
+推论　[`enrichBasis`](../../PhilosophyLean/LanguageConstruction.lean#L9916)
+
+若两情形的每项基础资料都相同，一项待验观察却不同，那么即使增加整套可由基础构造的语汇，待验观察也不能回译到它。
+
+~~~text
+∀(A, Q, W, B : 𝒰) (base : Vocabulary(W, A)) (richer : Vocabulary(W, B)) (test : Vocabulary(W, Q)) (d : Constitution(richer, base)) (u, v : W) . (∀(a : A) . base(u, a) = base(v, a)) ⟶ (∀(q : Q) . test(u, q) ≠ test(v, q) ⟶ ¬ReducibleTo(test, richer))
+~~~
+
+**范围**　所加语汇有保真构造规则。加入独立的经验资料会改变前提。
+
+## 各说相合的陈述范围
+
+[§§177–178，第 248–251 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=140>)
+
+> Realismus
+
+卡尔纳普分别指出实在论、唯心论与现象论和构造论在什么说法上相合，并把相互冲突的成分归到另一种现实性概念上。下面用留空的判断位置说明相容关系。
+
+### 3461
+
+例证　[`common_part`](../../PhilosophyLean/LanguageConstruction.lean#L9114)
+
+一项已给出肯定判断，另一项留空。把后一项分别补成肯定或否定都与原表相容，两张补表彼此却冲突。
+
+~~~text
+Compatible(position(none), position(some(true))) ∧ Compatible(position(none), position(some(false))) ∧ ¬Compatible(position(some(true)), position(some(false)))
+~~~
+
+**范围**　相容只比较共同有值的位置。此处用两个位置把关系单独列出。
+
+### 3446
+
+推论　[`neutralAndDisagreement`](../../PhilosophyLean/LanguageConstruction.lean#L9904)
+
+任给共同的事实赋值，若两份附加判断在某处给出相反答案，它们各与附加部分全空的立场相容，彼此不相容。
+
+~~~text
+∀(A, B : 𝒰) (facts : A → 𝔹) (u, v : B → Option(𝔹)) (b : B) . u(b) = some(true) ⟶ v(b) = some(false) ⟶ compatible(stance(facts, λ(x : B) . none), stance(facts, u)) ∧ compatible(stance(facts, λ(x : B) . none), stance(facts, v)) ∧ ¬compatible(stance(facts, u), stance(facts, v))
+~~~
+
+**范围**　事实部分相同是前提。具体学说在哪些经验判断上相合要按 §§177–178 的列举核对。
+
+## 从构造式回到可查的基本关系
+
+[§§179–180，第 252–256 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=146>)
+
+> EinzelRelationsaussagen
+
+坐标标出一个地点，气候和土壤仍须另查。§180 讨论原则上的可答性，把合式的陈述逐步代回基本关系，再假定每个基本配对原则上可查，所涉的基本体验有限。以下把这些条件落实为有全域清单和布尔表的语句片段。
+
+### 3486
+
+推论　[`finiteAnswer`](../../PhilosophyLean/LanguageConstruction.lean#L1092)
+
+对完整无重的有限域清单和给定布尔赋值，程序答真当且仅当语句满足其语义条件。
+
+~~~text
+∀(A, E : 𝒰) (cs : Census(E)) (v : A → 𝔹) (q : Query(A, E)) . answers(rows(cs), v, q) = true ↔ holds(v, q)
+~~~
+
+**范围**　语句从命题式出发，可再取否定、合取和对表中域的全称量化。
+
+### 3487
+
+推论　[`queryPreserved`](../../PhilosophyLean/LanguageConstruction.lean#L1110)
+
+每个上层原子都有保真译式时，语句按这些规则译到底层，在各情形中恰与上层原句同真。
+
+~~~text
+∀(W, A, B, E : 𝒰) (high : Vocabulary(W, A)) (base : Vocabulary(W, B)) (d : Constitution(high, base)) (w : W) (q : Query(A, E)) . holds(base(w), lowerQuery(rule(d), q)) ↔ holds(high(w), q)
+~~~
+
+**范围**　这里逐层核查满足关系，无须先假定量化域有限。
+
+### 3447
+
+推论　[`decideAfterReduction`](../../PhilosophyLean/LanguageConstruction.lean#L1120)
+
+两层构造规则相接后，把上层语句译到底层，再沿全域清单计算。得到真的答复当且仅当原句成立。
+
+~~~text
+∀(W, A, B, C, E : 𝒰) (high : Vocabulary(W, A)) (mid : Vocabulary(W, B)) (base : Vocabulary(W, C)) (a : Constitution(high, mid)) (b : Constitution(mid, base)) (cs : Census(E)) (w : W) (q : Query(A, E)) . answers(rows(cs), base(w), lowerQuery(rule(composeRules(a, b)), q)) = true ↔ holds(high(w), q)
+~~~
+
+**范围**　上一步保证翻译保真，3486 保证有限求值符合语义。
+
+### 3455
+
+例证　[`universalNeighbourCheck`](../../PhilosophyLean/LanguageConstruction.lean#L1164)
+
+在可判相等的有限体验域中，程序只查 Er 表就能精确回答是否有一次体验同每次体验都局部相似。
+
+~~~text
+∀(E : 𝒰) (inst : DecidableEq(E)) (cs : Census(E)) (w : edgeTable(E)) . answers(rows(cs), w, lowerQuery(rule(simRule), universalNeighbourQuery(E))) = true ↔ (∃(x : E) . ∀(y : E) . Ae(λ(a, b : E) . w(⟨a, b⟩) = true, x, y))
+~~~
+
+**范围**　存在量词在外，同一次体验要对所有其他项以及自身作证。补同一的论域沿用 3303。
+
+### 3456
+
+推论　[`sameAnswers`](../../PhilosophyLean/LanguageConstruction.lean#L1128)
+
+两个情形若原子赋值逐项相同，那么对同一有限域清单中的任意这类语句，程序给相同答复。
+
+~~~text
+∀(W, A, E : 𝒰) (data : Vocabulary(W, A)) (u, v : W) . (∀(a : A) . data(u, a) = data(v, a)) ⟶ (∀(cs : Census(E)) (q : Query(A, E)) . answers(rows(cs), data(u), q) = answers(rows(cs), data(v), q))
+~~~
+
+**范围**　固定的是整个赋值，下一步再找每句各自所需的有限部分。
+
+## 每个判断究竟要查哪些项
+
+[§180，第 255–256 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=146>)
+
+> endlich vielen Schritten
+
+在有限量化域中，可以把一次答复可能用到的原子记录预先收在一张表里。即使基础词项很多，逐句仍能检验需要多少资料。去掉有限性时，先考察这种预列清单还能否通用。
+
+### 3448
+
+推论　[`collect`](../../PhilosophyLean/LanguageConstruction.lean#L9928)
+
+给定一列量化项和一条语句，有一张有限原子清单使得赋值只要在清单内相同，程序答复就相同。
+
+~~~text
+∀(A, E : 𝒰) (rows : List(E)) (q : Query(A, E)) . ∃(s : List(A)) . supports(rows, q, s)
+~~~
+
+**范围**　原子可重复，未取最短清单。量化项若未列全，此处只保证程序输出。
+
+### 3449
+
+推论　[`finiteEvidence`](../../PhilosophyLean/LanguageConstruction.lean#L9969)
+
+对有保真回译的每条上层语句和有限全域清单，有一张底层资料表，任意两情形只要在表内相合，上层句就同真同假。
+
+~~~text
+∀(A, W, E, B : 𝒰) (high : Vocabulary(W, B)) (base : Vocabulary(W, A)) (d : Constitution(high, base)) (c : Census(E)) (q : Query(B, E)) . ∃(s : List(A)) . ∀(u, v : W) . (∀(i : A) . i ∈ s ⟶ base(u, i) = base(v, i)) ⟶ (holds(high(u), q) ↔ holds(high(v), q))
+~~~
+
+**范围**　清单随语句而定，先于比较哪两个情形选好。
+
+### 3450
+
+反例　[`infiniteEvidence`](../../PhilosophyLean/LanguageConstruction.lean#L9977)
+
+在任意自然数布尔序列中判断是否至少一项为真，没有一张预先固定的有限下标表总够用。
+
+~~~text
+¬(∃(s : List(ℕ)) . ∀(u, v : ℕ → 𝔹) . (∀(i : ℕ) . i ∈ s ⟶ u(i) = v(i)) ⟶ ((∃(i : ℕ) . u(i) = true) ↔ (∃(i : ℕ) . v(i) = true)))
+~~~
+
+**范围**　全假序列可以只改表外一处。这里排除统一的有限取样表，尚未讨论依先前答复改变取样位置的算法。
+
+## 从双方承认的范围逐步扩展
+
+[§181，第 256–258 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=148>)
+
+> Bestätigung oder Widerspruch
+
+卡尔纳普试从双方都承认属于知识领域的内容出发，将能同它们发生证实或抵触关系的内容纳入，再照此继续。可以由一项引到下一项，也可以让几项报告合在一起才发生抵触。
+
+### 3451
+
+概念与条件　[`leastDomain`](../../PhilosophyLean/LanguageConstruction.lean#L10002)
+
+从起始项本身及其后沿关系链可达的各项得到的范围，恰是每个包含起点并对这一步关系封闭的类都收进的那些项。
+
+~~~text
+∀(A : 𝒰) (start : A → Prop) (rel : Rel(A)) (a : A) . fieldOf(start, rel, a) ↔ (∀(k : A → Prop) . Included(start, k) ⟶ (∀(x, y : A) . k(x) ⟶ rel(x, y) ⟶ k(y)) ⟶ k(a))
+~~~
+
+**范围**　这里只按单项到单项扩展，关系本身可表示证实也可表示抵触。
+
+### 3462
+
+推论　[`minimal`](../../PhilosophyLean/LanguageConstruction.lean#L9131) · [C42](../../READINGS.md#c42)
+
+若一个类收进全部起点，且每次一组根据已全在其中就也收进该组所关联的内容，则它包含规则所生成的整个范围。
+
+~~~text
+∀(A : 𝒰) (seed : A → Prop) (R : (A → Prop) → A → Prop) (C : A → Prop) . (∀(p : A) . seed(p) ⟶ C(p)) ⟶ (∀(P : A → Prop) (p : A) . R(P, p) ⟶ (∀(q : A) . P(q) ⟶ C(q)) ⟶ C(p)) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ C(p))
+~~~
+
+**范围**　允许多项共同作根据。推导依各步已进入的内容归纳，没有要求根据集为单元类。
+
+### 3465
+
+推论　[`contact`](../../PhilosophyLean/LanguageConstruction.lean#L9149) · [C43](../../READINGS.md#c43)
+
+只要某内容已与整个初始范围有规定的关联，它就属于可扩展得到的范围。
+
+~~~text
+∀(A : 𝒰) (seed : A → Prop) (R : (A → Prop) → A → Prop) (p : A) . R(seed, p) ⟶ InField(seed, R, p)
+~~~
+
+**范围**　应用到启示时须实际找出相互证实或抵触的内容。仅说明判断得自启示没有给出这种关联。
+
+### 3453
+
+例证　[`noDirectLink`](../../PhilosophyLean/LanguageConstruction.lean#L10020)
+
+以 0 开始，每次取后继，0 与 2 没有一步联系，2 仍会进入。
+
+~~~text
+[seed : ℕ → Prop ≔ λ(n : ℕ) . n = 0] [link : ℕ → ℕ → Prop ≔ λ(x, y : ℕ) . x + 1 = y] ¬link(0, 2) ∧ fieldOf(seed, link, 2)
+~~~
+
+**范围**　还须检查间接联系，才能判定某项与知识范围隔绝。
+
+### 3457
+
+推论　[`island`](../../PhilosophyLean/LanguageConstruction.lean#L9140) · [C44](../../READINGS.md#c44)
+
+若一组内容没有一项在起点中，而且每次要纳入组内一项都得先用组内某项，那么整个生成范围都到不了这一组。
+
+~~~text
+∀(A : 𝒰) (seed : A → Prop) (R : (A → Prop) → A → Prop) (I : A → Prop) . (∀(p : A) . seed(p) ⟶ ¬I(p)) ⟶ (∀(P : A → Prop) (p : A) . R(P, p) ⟶ I(p) ⟶ (∃(q : A) . P(q) ∧ I(q))) ⟶ (∀(p : A) . InField(seed, R, p) ⟶ ¬I(p))
+~~~
+
+**范围**　这两个前提合起来才排除所有路径。§182 讨论直观经验时，要分清体验状态的可描述性与所称不可言说的内容。
+
+### 3466
+
+推论　[`field_not_truth`](../../PhilosophyLean/LanguageConstruction.lean#L9165)
+
+即使已证一项进入范围，仍能另外指定两个谓词，一个在该项上真，另一个假。
+
+~~~text
+∀(A : 𝒰) (s : A → Prop) (R : (A → Prop) → A → Prop) (p : A) . InField(s, R, p) ⟶ (∃(f, g : A → Prop) . InField(s, R, p) ∧ f(p) ∧ ¬g(p))
+~~~
+
+**范围**　谓词任意，规则只决定可否纳入。没有断言两种真值指派都符合证据。
+
+## 三只、两只与合计四只苹果
+
+[§181，第 257 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=148>)
+
+> wir haben zusammen 4 Äpfel
+
+卡尔纳普把「我有三只」「你有两只」「合起来四只」同算术句三加二等于五联系起来，用抵触说明算术判断能与经验报告发生关系。检验抵触时要明确合计怎样数。下列共同占有是为检查算法加入的变例。
+
+### 3463
+
+概念与条件　[`apple_rule`](../../PhilosophyLean/LanguageConstruction.lean#L9156) · [C40](../../READINGS.md#c40)
+
+三项分别取 3、2、4 可以同时记录。若另要求第三数等于前两数相加，就没有满足整组条件的三个数。
+
+~~~text
+Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
+~~~
+
+**范围**　由分别计数到直接相加需要计数约定。
+
+### 3464
+
+例证　[`shared_apple`](../../PhilosophyLean/LanguageConstruction.lean#L9161)
+
+原来三项记录仍取 3、2、4，而 4 加 1 恰好等于 3 加 2。
+
+~~~text
+Reports(3, 2, 4) ∧ 4 + 1 = 3 + 2
+~~~
+
+**范围**　数字 1 可以表示重计的一只。等式本身没有构造苹果的归属集合。
+
+### 3452
+
+概念与条件　[`apples`](../../PhilosophyLean/LanguageConstruction.lean#L10027) · [C41](../../READINGS.md#c41)
+
+若重复计入的只数至多为 2，合计为 4 当且仅当重复一只，扣除重复后合计为 5 当且仅当没有重复。
+
+~~~text
+∀(shared : ℕ) . shared ≤ 2 ⟶ (3 + 2 = 4 + shared ↔ shared = 1) ∧ ((3 + 2) ∸ shared = 5 ↔ shared = 0)
+~~~
+
+**范围**　把共同占有计作唯一的重叠来源。算术与这一组报告的关联还不足以覆盖所有数学语句。
+
+## 关于死亡的生物学问题与生活中的恐惧和震动
+
+[§183，第 259–261 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=151>)
+
+> Rätsel des Todes
+
+他人死亡带来的震动、对自己死亡的恐惧，都可能在关于死亡的生物学问题得到答复后依旧存在。卡尔纳普没有从科学问题的原则可答推出生活中的困难总能克服。
+
+### 3454
+
+例证　[`answerAndAct`](../../PhilosophyLean/LanguageConstruction.lean#L10033)
+
+在有限域上程序的每个答复都合乎语义。若成效须行动与有利条件俱全，就有条件已具而行动一变成效才变的情形，也有怎样行动都无效的条件。
+
+~~~text
+∀(E : 𝒰) (c : Census(E)) . [effective : 𝔹 → 𝔹 → 𝔹 ≔ λ(a, b : 𝔹) . a ∧ᵦ b] [v : 𝔹 → 𝔹 → 𝔹 → 𝔹 ≔ λ(a, b, i : 𝔹) . if i = true then b else a] (∀(a, b : 𝔹) (q : Query(𝔹, E)) . answers(rows(c), v(a, b), q) = true ↔ holds(v(a, b), q)) ∧ (∃(a, b : 𝔹) . v(a, b, true) = true ∧ effective(a, b) = false ∧ effective(notᵦ(a), b) = true) ∧ (∃(b : 𝔹) . ∀(a : 𝔹) . effective(a, b) = false)
+~~~
+
+**范围**　把行动和条件各取一位是说明两种要求的简例。模型没有刻画悲痛怎样发生或消解。

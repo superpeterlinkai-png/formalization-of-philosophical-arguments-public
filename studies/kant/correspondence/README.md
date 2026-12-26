@@ -49,13 +49,41 @@ Material(V) ↔ ∃ a i, ¬ V(a,i)
 
 [《奠基》](Index.md#q08)的人性公式明列我自己和每一位他人（[AA 4:429.10–12](https://www.korpora.org/Kant/aa04/429.html)）。在判定他人也出於對我有效的同一理性根據，把自己的存在表象為目的之後，康德才稱這條原則為客觀的。Q08 把這一步的解釋負擔留在 H2。[humanityIncludesSelf](Scope.lean) 從同一條公式分別取出自己和他人的情形。
 
-## 尋找規律與判斷個案
+## 尋找特殊經驗規律
 
-[《判斷力批判》導言](https://www.korpora.org/kant/aa05/180.html) 指出，即使知道每個變化都有原因，我們仍可能面對彼此差異太大、無法歸類的經驗規律。若不預設自然與我們的認識能力相合，探究者就失去把各種經驗組織起來的線索（[AA 5:185.14–34](https://www.korpora.org/Kant/aa05/185.html)）。[Q13](Index.md#q13) 中，lawReflection 包含反思與考察特殊經驗規律兩項。[reflectionRange](Scope.lean) 讓第二項在另一次反思中缺席，此時無須承擔尋找經驗規律的預設。
+[《判斷力批判》導言](https://www.korpora.org/Kant/aa05/183.html#z07) 指出，即使知道每個變化都有原因，我們仍可能面對彼此差異太大、無法歸類的經驗規律。若不預設自然與我們的認識能力相合，探究者就失去把各種經驗組織起來的線索（[AA 5:185.13–34](https://www.korpora.org/Kant/aa05/185.html#z13)）。[Q13](Index.md#q13) 中，lawReflection 包含反思與考察特殊經驗規律兩項。[reflectionRange](Scope.lean) 讓第二項在另一次反思中缺席，此時無須承擔尋找經驗規律的預設。
 
 J1 和 J2 講探究的方向和它要求的預設。另一推導 A5 取原文「缺少預設便失去線索」的意思。已要求有線索，否認預設就導致矛盾。[proveQ13_2](../lean/KantActivity.lean) 用經典反證法從這一步得到肯定的結論。
 
-[§38](https://www.korpora.org/Kant/aa05/290.html) 談個案時明說涵攝可能失誤。即使人們共有使認識得以傳達的主觀條件，我仍可能把一次判斷錯當作那些條件在此得到滿足的例子。[Q14](Index.md#q14) 將正確涵攝另列為 Correct。[applicationCanFail](Scope.lean) 讓兩次判斷共用一般條件，只有一次具備正確涵攝的根據。原則在這個模型裡仍然有效。
+## 鑑賞判斷中要求贊同的根據
+
+[§22，AA 5:239.20–33](https://www.korpora.org/Kant/aa05/239.html#z20) 說，主張某物美，要求別人應當贊同。至於別人實際會怎樣判斷，這句話並沒有預言。康德隨即把這個判斷當作共同感的一個例子，並加上條件，須能確定這個例子確實涵攝得當。
+
+[§38](https://www.korpora.org/Kant/aa05/289.html#z30) 從純粹鑑賞判斷中對形式的愉悅談起。[第 290 頁注](https://www.korpora.org/Kant/aa05/290.html#1) 把感官感受或對象的概念當作規定根據的情形排除在純粹判斷之外。至於想像力和知性在眼前的表象中是否真有相應的協調，個案涵攝容易失誤（[第 291 頁](https://www.korpora.org/Kant/aa05/291.html#z01)）。[J4](../lean/KantActivity.lean#L267) 將純粹性與這次涵攝正確分列。兩項都成立，並且具有共同的主觀條件，便有資格要求普遍贊同。Claim 記這項資格。
+
+[assentForced](Scope.lean#L98) 固定認識可傳達和 J3，由此已有共同條件。只改變哪些判斷獲得這項資格。在所有符合 J4 的安排中都必定獲得資格的，恰是純粹且涵攝正確的判斷。這裡的「恰是」要連同「所有安排」來讀。
+
+[applicationCanFail](Scope.lean#L64) 給出兩次判斷，共同條件和純粹性都具備，只有一次涵攝正確。[assentNotCertificate](Scope.lean#L111) 先把資格限於成立的個案，再把誤用的一例也列入。兩種安排都滿足 J4 和 [Q14](Index.md#q14)。第二種安排是用來檢查箭頭能否倒轉的反例。若要憑資格本身推回某次涵攝正確，還得給出反向的依據。
+
+## 組織體的部分和自然目的
+
+鐘錶的輪子帶動另一個輪子，卻沒有因此把另一個輪子製造出來（[§65，AA 5:374.09–21](https://www.korpora.org/Kant/aa05/374.html#z09)）。[watchMotion](Scope.lean#L199) 讓每一零件的存在與形式都依整體設計而定，並讓兩個輪子間有運動傳遞。用這兩件事仍然交代不了一個部分怎樣參與另一部分的形成。鐘錶在這裡供比較，沒有把它列入有機自然產物。
+
+[第 373 頁](https://www.korpora.org/Kant/aa05/373.html#z04) 先從部分與整體的關係說每一部分的存在和形式，接著說各部分在形式和聯結上彼此產生，憑自身的因果作用構成整體。就判斷者而言，整體的理念是認識這種系統統一性的根據。若讓一位製作者以這一理念從外部製造並聯結各部分，就回到了人工製品的說明。[第 375 頁](https://www.korpora.org/Kant/aa05/375.html#z17) 把自然目的用於引導反思和探究。
+
+[Q15](Index.md#q15) 對每個產物各作一次推論。[J5](../lean/KantActivity.lean#L270) 從已列為有組織的產物取出兩項關係。欄名 `wholeDepends` 在此讀作各部分就其存在與形式有賴於同整體的關係，`reciprocal` 讀作各部分在形成和聯結上彼此產生。J6 由這兩項關係得出反思其內在可能性時須將它判作自然目的。康德在 §65 從自然目的說到所需的條件，也在 [5:375.26–376.07](https://www.korpora.org/Kant/aa05/375.html#z26) 由有組織的自然物說到這種判斷。J5、J6 是本文把後一推論展開的方式。
+
+[roleOfJ5](Scope.lean#L140) 和 [roleOfJ6](Scope.lean#L151) 固定兩項關係。記 O 為列作有組織的產物，B 為兩項關係兼備的產物，N 為反思時須判作自然目的的產物。J5 寫作 O ⊆ B，J6 寫作 B ⊆ N，[Q15](Index.md#q15) 只說 O ⊆ N。若只知道 J6，N 最小可以就是 B。要保證這時 Q15 仍成立，恰好需要 J5。若只知道 J5，O 最大可以就是 B。要讓 Q15 對這樣的 O 也成立，恰好需要 J6。
+
+原公式只在產物上量化。[Parts](Scope.lean#L169) 另給一種按部分檢查的讀法。每個部分都要有存在和形式兩項依賴。每個有序的相異部分對都要有形成和聯結兩方面的貢獻，容許經別的部分中介。這個讀法將「彼此」逐對展開，並未指定實際生成的途徑。三個部分 a、b、c 只用來逐項改變關係。
+
+| 檢驗 | 第二件產物的情形 | 所見結果 |
+| --- | --- | --- |
+| [connectionGap](Scope.lean#L238) | 保留形成方面的全部貢獻，獨缺 c 對 a 的聯結貢獻 | 整體依賴仍在。J5 的第二項失效，保留 J6 仍可使 Q15 失敗。 |
+| [dependenceGap](Scope.lean#L264) | c 的存在仍依賴整體，形式的依賴缺失 | 相互產生仍在。J5 的第一項失效，保留 J6 仍可使 Q15 失敗。 |
+| [reflectiveStep](Scope.lean#L285) | 兩項關係都齊備，卻只把第一件判作自然目的 | J5 成立，J6 和 Q15 失敗。將判斷擴至兩項關係兼備者，Q15 隨即成立。 |
+
+三次檢驗中第一件產物都具備兩項關係，且判作自然目的。程式每次都試把第二件也收入 O。前兩種情形正可看出，按 J5 應當把它排除。第三種情形則須修正 N 才能保留 J6。
 
 ## 從自然到自由
 
@@ -69,7 +97,17 @@ J1 和 J2 講探究的方向和它要求的預設。另一推導 A5 取原文「
 
 ## Reading the proofs
 
-The argument for [Q13](Index.md#q13) concerns reflection on particular empirical laws. The alternative A5 uses Kant’s explanation of why inquiry needs a guiding thread at AA 5:185. [Q14](Index.md#q14) requires correct subsumption in a particular judgment. In [Q16](Index.md#q16) an inquiry must concern the natural conditions for realizing the final end. The relation records the subject matter of the inquiry, leaving the possibility of realization to the argument. [Scope.lean](Scope.lean) includes a two-pair model. Two indices distinguish interpretations of the final end and their associated inquiries. Each pair supports the transition, while exchanging partners fails. The two indices carry no implication that Kant recognizes two final ends.
+The argument for [Q13](Index.md#q13) concerns reflection on particular empirical laws. The alternative A5 takes up Kant’s explanation of why inquiry needs a guiding thread at [AA 5:185.13–22](https://www.korpora.org/Kant/aa05/185.html#z13).
+
+In [§22](https://www.korpora.org/Kant/aa05/239.html#z20) the demand for agreement concerns what others ought to judge. [§38 and its note](https://www.korpora.org/Kant/aa05/290.html#1) give conditions for making that demand. The application of the principle can go wrong in a particular case. [Q14](Index.md#q14) represents purity and correct subsumption separately. With communicability and J3 fixed, [assentForced](Scope.lean#L98) identifies the judgments for which J4 guarantees a right to demand universal assent under every interpretation of Claim. They are exactly the pure judgments with correct subsumption. The quantifier over interpretations matters. [assentNotCertificate](Scope.lean#L111) extends the entitlement to a misapplied case while retaining a correctly subsumed example. J4 still holds. Its converse would rule out that extension.
+
+In [§65](https://www.korpora.org/Kant/aa05/373.html#z04) the parts depend for their existence and form on their relation to the whole. They also produce one another in respect of form and combination. Kant calls the idea of the whole a ground for the judge’s cognition of systematic unity. He gives the concept of a natural end a [regulative use](https://www.korpora.org/Kant/aa05/375.html#z17) in reflection. The [wheel example](Scope.lean#L199) distinguishes transmitting motion from producing another part.
+
+[Q15](Index.md#q15) quantifies over products. Let B comprise those meeting both conditions. [The premise J5](Scope.lean#L140) puts organized products inside B. [The premise J6](Scope.lean#L151) requires the judge to treat every product in B as a natural end. Holding B fixed, we can test J5 by giving the required judgment its smallest scope consistent with J6, namely B itself. To test J6, take B as the largest class of organized products consistent with J5. Each test gives an equivalence across interpretations. Q15 in a single interpretation need not imply either premise.
+
+[Parts](Scope.lean#L169) adds a reading in which each distinct ordered pair of parts contributes to formation and connection, possibly through other parts. In [one test](Scope.lean#L238) c contributes to forming a but fails to help connect a to the whole. In [a second test](Scope.lean#L264) only the form of c loses its dependence on the whole. Each defeats one component of J5 while J6 holds. In [the last test](Scope.lean#L285) both products meet both conditions. Withholding the judgment from the second preserves J5 and defeats J6. A fully qualifying first product receives the judgment throughout.
+
+In [Q16](Index.md#q16) an inquiry must concern the natural conditions for realizing the final end. The relation records the subject matter of the inquiry, leaving the possibility of realization to the argument. [transitionRange](Scope.lean#L76) distinguishes two interpretations of the final end and their associated inquiries. Each pair supports the transition, while exchanging partners fails. The two indices carry no implication that Kant recognizes two final ends.
 
 Each [entry](Index.md) begins with a short German locator and links to the relevant pages of the Bonn Kant corpus. The AA line numbers refer to the printed text. Compare the distinction drawn in the passage with the domain, antecedent and conclusion of the formula. The proof column opens a Lean example built from the premise list. A successful derivation establishes sufficiency. A separate countermodel can establish the need for a premise relative to the other inputs held fixed.
 
@@ -77,4 +115,4 @@ For [Q06](Index.md#q06), §5 asks a conditional question before §7 supplies the
 
 The tests in [TextTests.lean](TextTests.lean) also isolate the role of objective order in Q04, self-legislation in Q07 and the transition clause in Q16. For §7.3, an unrestricted predicate of desire may be chosen to coincide with validity. The restricted test instead fixes a particular predicate and compares settings for one agent. Holding need and ability constant is an interpretive condition on the settings. A dependence of validity on the stipulated predicate is stronger than failure of validity somewhere.
 
-Run `python3 -B verify.py` from [studies/kant](../). The command checks all 23 derivations, the 13 supplementary results, the five scope checks and the paper’s own audit. It compares the generated pages with the source data offline. It does not download the German pages or judge translations. To change a reading, edit [passages.json](passages.json) and, if necessary, [ProofIndex.csv](../lean/ProofIndex.csv). Regenerate the index and examples with `python3 -B correspondence/build.py --write` and repeat the checks. The fragment after a page URL in the data stores a printed line span. The rendered links open the whole page.
+Run `python3 -B verify.py` from [studies/kant](../). The command checks all 23 derivations, the 13 supplementary results, the [13 scope checks](../verification/scope-tests.txt) and the paper’s own audit. It compares the generated pages with the source data offline. It does not download the German pages or judge translations. To change a reading, edit [passages.json](passages.json) and, if necessary, [ProofIndex.csv](../lean/ProofIndex.csv). Regenerate the index and examples with `python3 -B correspondence/build.py --write` and repeat the checks. The fragment after a page URL in the data stores a printed line span. Links with a line range open at its first numbered line.

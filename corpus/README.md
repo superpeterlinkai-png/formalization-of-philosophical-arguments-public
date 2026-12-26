@@ -1,5 +1,13 @@
 # Philosophical arguments in Lean 4
 
+[十七位哲学家的著作与论证](systems/README.md) · [4,737 条逐条核读](notes/README.md) · [离线读本](systems/Reader.zip) · [回译复核](SECOND_REVIEW.md)
+
+## Reading the works
+
+The [Chinese essays](systems/README.md) trace the roles of examples and arguments in seventeen bodies of writing. The [commentary](notes/README.md) places each of the 4,737 numbered claims in a passage or a mathematical construction. Its 1,873 groups share local context. The [parallel readings](systems/README.md) give a separate set of 548 tests from the essays. Each distinguishes the words at the cited place, the proposed reading, the symbolic claim, its back-translation and the limits of the model. The linked proof includes its assumptions. Unzip [Reader.zip](systems/Reader.zip) and open `Reader.html` to use the search and cross-references locally.
+
+Follow the [numbered propositions in the *Tractatus*](notes/Tractatus-lines.md) through the 1921, 1922 and 1933 editions, or compare [Hegel's account of orbital motion](systems/Hegel.md) with Newton's construction. The [editorial note](EDITORIAL.md) describes changes to both text and proof. [Semantic review](SEMANTICS.md) records the denominators and the wording used in each reading exercise.
+
 [Back-translations and semantic review](SEMANTICS.md) · [Four tests of scope](TranslationTests.lean)
 
 [Research article](paper/Recoverability.pdf) · [Fifty-six reconstructions](paper/Philosophical_Arguments_56.pdf) · [Paper proofs](Recoverability.lean) · [Case index](paper/cases.csv)
@@ -60,7 +68,7 @@ Use Lean 4.8.0 and Lake. The project pins the version in [lean-toolchain](lean-t
 make verify
 ```
 
-The equivalent commands without Make are
+To run just the base and article checks individually, use
 
 ```sh
 python3 tools/find_theorem.py --validate
@@ -74,9 +82,11 @@ The second command builds the base library. The third re-elaborates the separate
 | --- | ---: | ---: | ---: |
 | Base corpus, 17 modules | 4,391 | 2,642 | 1,749 |
 | Article module, including helper results | 37 | 9 | 28 |
-| Total | 4,428 | 2,651 | 1,777 |
+| [Chapters](chapters/axioms.csv), including four related results | 350 | 240 | 110 |
+| [Companion proofs for the commentary](notes/axioms.csv) | 970 | 367 | 603 |
+| [Essay proofs](systems/axioms.csv), including both tests for each of 35 alterations | 618 | 371 | 247 |
 
-The 56 reconstructions are a subset of the base count. [proofs.csv](proofs.csv) lists the standard axioms and project dependencies for each base theorem. Its 5,389 directed edges run from a theorem to the next named theorems reached through definitions and proof terms. [research.csv](research.csv) lists the paper module’s axioms separately. The checks reject proof placeholders, added axioms and disagreement with the committed inventories. The allowed standard axioms are `propext`, `Quot.sound` and `Classical.choice`. An absence of reported axioms is relative to the Lean kernel.
+These rows report individual audits. The 56 cases belong to the base count. Run `make verify` to include the separate passage, back-translation, replay, commentary, essay and link checks. The [Makefile](Makefile) gives each command. The Kant study has its own audit. [proofs.csv](proofs.csv) lists the standard axioms and project dependencies for each base theorem. Its 5,389 directed edges run from a theorem to the next named theorems reached through definitions and proof terms. [research.csv](research.csv) lists the paper module’s axioms separately. The checks reject proof placeholders, added axioms and disagreement with the committed inventories. The allowed standard axioms are `propext`, `Quot.sound` and `Classical.choice`. An absence of reported axioms is relative to the Lean kernel.
 
 ## Typeset the papers
 

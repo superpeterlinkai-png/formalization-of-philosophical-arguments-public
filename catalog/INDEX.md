@@ -1,5 +1,7 @@
 # Index of reconstructions
 
+[十七位作者](../corpus/systems/README.md) · [逐条核读](../corpus/notes/README.md) · [离线阅读器](../corpus/systems/Reader.zip)
+
 [Back-translations and semantic review](../corpus/SEMANTICS.md)
 
 [Source readings and additional proofs](../corpus/READINGS.md)
@@ -18,7 +20,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | C01 | [How one apperception can accompany every representation](texts/Corpus.md#c01) | A115–117, section III and the note at A117 | [`commonApperception`](../corpus/PhilosophyLean/KantCritiques.lean#L3961) |
-| C02 | [A common consciousness and the temporal order of objects](texts/Corpus.md#c02) | A177–178/B220, the principle of the analogies | [`unitedYetUndetermined`](../corpus/PhilosophyLean/KantCritiques.lean#L7314) |
+| C02 | [A common consciousness and the temporal order of objects](texts/Corpus.md#c02) | A177–178/B219–220, the principle of the Analogies | [`unitedYetUndetermined`](../corpus/PhilosophyLean/KantCritiques.lean#L7314) |
 | C03 | [Existence judgments grounded in actual perception](texts/Corpus.md#c03) | A219–226/B266–273, the postulates of empirical thought | [`leastExtension`](../corpus/PhilosophyLean/KantCritiques.lean#L9582) |
 | C04 | [Judging existence before perceiving the object](texts/Corpus.md#c04) | A225–226/B272–273, prior to perception and prior to experience | [`meetActual`](../corpus/PhilosophyLean/KantCritiques.lean#L9597) |
 | C05 | [How an odorless object defeats both judgments](texts/Corpus.md#c05) | A503/B531, the example of smell | [`neither`](../corpus/PhilosophyLean/KantCritiques.lean#L10550) |
@@ -37,7 +39,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | C10 | [The demand for assent and the demonstrability of beauty](texts/Corpus.md#c10) | §§55–57, pp. 228–234, especially pp. 231–234 | [`antinomyOfTaste`](../corpus/PhilosophyLean/KantCritiques.lean#L1196) |
-| C11 | [From an undetermined ground to an indeterminable one](texts/Corpus.md#c11) | §57, pp. 232–234, why an obscure concept of perfection will not suffice | [`indeterminable`](../corpus/PhilosophyLean/KantCritiques.lean#L9247) |
+| C11 | [From an undetermined ground to an indeterminable one](texts/Corpus.md#c11) | §57, pp. 232–234, a confused concept of perfection and the possibility of proof | [`indeterminable`](../corpus/PhilosophyLean/KantCritiques.lean#L9247) |
 | C12 | [Resolving the antinomy and identifying its ground](texts/Corpus.md#c12) | §57, pp. 233–236, resolving the conflict and identifying its ground | [`resolutionWithoutIdentification`](../corpus/PhilosophyLean/KantCritiques.lean#L9273) |
 
 ## Hegel · Phenomenology of Spirit
@@ -86,11 +88,11 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C30 | [Four connectives expressed through incompatibility](texts/Corpus.md#c30) | Chapter XIV, p. 147, incompatibility | [`incompatibilityBasis`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L1080) |
-| C31 | [How the fourth principle exchanges disjuncts](texts/Corpus.md#c31) | Chapter XIV, p. 148, principle (4) | [`fourth`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12037) |
-| C32 | [How the fifth principle preserves a common disjunct](texts/Corpus.md#c32) | Chapter XIV, p. 149, principle (5) | [`fifth`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12043) |
-| C33 | [Transitivity from the fifth and fourth principles](texts/Corpus.md#c33) | Chapter XIV, pp. 149–150 | [`ordered_chain`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12048) |
-| C34 | [A shorter proof when both implications are given](texts/Corpus.md#c34) | Compare chapter XIV, pp. 149–150 | [`implicationChain`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L1099) |
+| C30 | [Four connectives expressed through incompatibility](texts/Corpus.md#c30) | Chapter XIV, incompatibility. Gutenberg 41654, p. 147. Second edition, p. 148 | [`incompatibilityBasis`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L1080) |
+| C31 | [How the fourth principle exchanges disjuncts](texts/Corpus.md#c31) | Chapter XIV, principle (4). Gutenberg 41654, p. 148. Second edition, p. 149 | [`fourth`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12037) |
+| C32 | [How the fifth principle preserves a common disjunct](texts/Corpus.md#c32) | Chapter XIV, principle (5). Gutenberg 41654, p. 149. Second edition, p. 150 | [`fifth`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12043) |
+| C33 | [Transitivity from the fifth and fourth principles](texts/Corpus.md#c33) | Chapter XIV, the double use of a principle. Gutenberg 41654, pp. 149–150. Second edition, pp. 150–151 | [`ordered_chain`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L12048) |
+| C34 | [A shorter proof when both implications are given](texts/Corpus.md#c34) | Compare chapter XIV. Gutenberg 41654, pp. 148–150. Second edition, pp. 149–151 | [`implicationChain`](../corpus/PhilosophyLean/FregeRussellBooks.lean#L1099) |
 
 ## Wittgenstein · Tractatus Logico-Philosophicus
 
@@ -99,7 +101,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | C35 | [When a sign lets us recover a content](texts/Corpus.md#c35) | 4.01–4.0141, German PDF 110–111, English PDF 41–42 | [`usableRule`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9598) |
 | C36 | [Recovering a score from a record and a record from a score](texts/Corpus.md#c36) | 4.0141, the record, the symphony and the score | [`discAndScore`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9612) |
 | C37 | [Recognizing the music without recovering the score](texts/Corpus.md#c37) | 4.0141–4.016, the meaning of recovery | [`oneWorkTwoSpellings`](../corpus/PhilosophyLean/LanguageConstruction.lean#L9621) |
-| C38 | [The direction of inference and the possibilities excluded](texts/Corpus.md#c38) | 5–5.122 | [`senseInclusion`](../corpus/PhilosophyLean/LanguageConstruction.lean#L125) |
+| C38 | [The direction of inference and the possibilities excluded](texts/Corpus.md#c38) | 5.11–5.122, German PDF pp. 127–128. Compare the 1921 printing, p. 229 | [`senseInclusion`](../corpus/PhilosophyLean/LanguageConstruction.lean#L125) |
 | C39 | [When a single bipolar proposition can assert both claims](texts/Corpus.md#c39) | 5.11–5.1241, English PDF 58–59, German PDF 127–128 | [`commonAssertion`](../corpus/PhilosophyLean/LanguageConstruction.lean#L1954) |
 
 ## Carnap · The Logical Structure of the World
@@ -116,7 +118,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C45 | [A change of taste and the truth of an earlier assertion](texts/Corpus.md#c45) | §1.4, pp. 21–23 | [`extension_obstruction`](../corpus/PhilosophyLean/Assessment.lean#L29) |
+| C45 | [A change of taste and the truth of an earlier assertion](texts/Corpus.md#c45) | §1.4, pp. 21–23. Compare the fish sticks on pp. 13–14 and §5.4, p. 108 | [`extension_obstruction`](../corpus/PhilosophyLean/Assessment.lean#L29) |
 | C46 | [Three accounts of truth and retraction](texts/Corpus.md#c46) | §1.4, pp. 21–23 | [`taste_comparison`](../corpus/PhilosophyLean/Assessment.lean#L39) |
 | C47 | [Two accounts agree whenever use and assessment coincide](texts/Corpus.md#c47) | §1.4, pp. 21–23 | [`diagonal_fragment`](../corpus/PhilosophyLean/Assessment.lean#L66) |
 
@@ -140,9 +142,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C54 | [From three miles to five in two extrapolations](texts/Corpus.md#c54) | §9.6, printed pp. 235–237 | [`marginBreaksCut`](../corpus/PhilosophyLean/RelativityBooks.lean#L1191) |
+| C54 | [From three miles to five in two extrapolations](texts/Corpus.md#c54) | §9.6, pp. 234–237, especially the third inference on p. 236 | [`marginBreaksCut`](../corpus/PhilosophyLean/RelativityBooks.lean#L1191) |
 | C55 | [When cut holds for a fixed extrapolation margin](texts/Corpus.md#c55) | §9.6, the limit of the margin model | [`cutBoundary`](../corpus/PhilosophyLean/RelativityBooks.lean#L1208) |
-| C56 | [Inferred knowledge as fresh evidence](texts/Corpus.md#c56) | §§9.6–9.7, printed pp. 237–239 | [`inferredNotBasic`](../corpus/PhilosophyLean/RelativityBooks.lean#L1672) |
+| C56 | [Inferred knowledge as fresh evidence](texts/Corpus.md#c56) | §§9.6–9.7, pp. 237–241, reusing a conclusion and forgetting its source | [`inferredNotBasic`](../corpus/PhilosophyLean/RelativityBooks.lean#L1672) |
 
 ## G. W. Leibniz · Discours de métaphysique
 
@@ -203,7 +205,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-016 | [Does the argument against prime matter establish the identity of Li and God?](texts/Leibniz.md#lbn-016) | Section I, §§ IX, XII, XV, pp. 174–177 | [`liAndMatter`](../corpus/chapters/Leibniz.lean#L207) |
+| LBN-016 | [Li, prime matter and the attribution of perfections](texts/Leibniz.md#lbn-016) | Section I, §§ IX, XII, XV, pp. 174–177 | [`liAndMatter`](../corpus/chapters/Leibniz.lean#L207) |
 
 ## G. W. Leibniz · Dissertatio de arte combinatoria
 
@@ -264,7 +266,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-014 | [Whose opinion sustains coercive rule?](texts/Hume.md#hum-014) | Of the First Principles of Government, ¶1 | [`opinionAndForce`](../corpus/chapters/Hume.lean#L158) |
+| HUM-014 | [The soldiers’ support for coercive rule](texts/Hume.md#hum-014) | Of the First Principles of Government, ¶1 | [`opinionAndForce`](../corpus/chapters/Hume.lean#L158) |
 
 ## David Hume · Political Discourses. Of Interest
 
@@ -296,7 +298,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | --- | --- | --- | --- |
 | HUM-019 | [A forecast based only on the past](texts/Hume.md#hum-019) | IV, Part II, Selby-Bigge §§29–32 | [`noCertainForecast`](../corpus/chapters/Hume.lean#L220) |
 | HUM-020 | [Shared expectation with contrary outcomes](texts/Hume.md#hum-020) | V, Part I, Selby-Bigge §§36–38 | [`expectationWithoutSuccess`](../corpus/chapters/Hume.lean#L233) |
-| HUM-021 | [Can the expectation alone identify the next outcome?](texts/Hume.md#hum-021) | IV, Part II and V, Part I, Selby-Bigge §§32, 38 | [`expectationAndEvent`](../corpus/chapters/Hume.lean#L247) |
+| HUM-021 | [One expectation and two possible continuations](texts/Hume.md#hum-021) | IV, Part II and V, Part I, Selby-Bigge §§32, 38 | [`expectationAndEvent`](../corpus/chapters/Hume.lean#L247) |
 
 ## David Hume · An Enquiry Concerning the Principles of Morals
 
@@ -497,7 +499,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | SPN-113 | [Eternity distinguished from persistence of memory](texts/Spinoza.md#spn-113) | Vp23s, Vp21 and Vp34s | [`p5duration`](../corpus/chapters/Spinoza.lean#L1232) |
 | SPN-114 | [Intuition and the highest object](texts/Spinoza.md#spn-114) | Vp25, Vp24, IVp28 and IIp40s2 | [`p5third`](../corpus/chapters/Spinoza.lean#L1262) |
 | SPN-115 | [Acquiescence in the exercise of understanding](texts/Spinoza.md#spn-115) | Vp27, Vp25 and III Definitions of the Affects 25 | [`p5joy`](../corpus/chapters/Spinoza.lean#L1266) |
-| SPN-116 | [What can give rise to the desire for intuitive knowledge?](texts/Spinoza.md#spn-116) | Vp28, IIp40s2 | [`p5origin`](../corpus/chapters/Spinoza.lean#L1275) |
+| SPN-116 | [Sources of the desire for intuitive knowledge](texts/Spinoza.md#spn-116) | Vp28, IIp40s2 | [`p5origin`](../corpus/chapters/Spinoza.lean#L1275) |
 | SPN-117 | [Delight accompanied by the idea of an eternal cause](texts/Spinoza.md#spn-117) | Vp32 and corollary, Vp27 and Vp30 | [`p5intellectual`](../corpus/chapters/Spinoza.lean#L1284) |
 | SPN-118 | [Eternity along a necessary dependence](texts/Spinoza.md#spn-118) | Vp33, Vp31 and Ia3 | [`p5ever`](../corpus/chapters/Spinoza.lean#L1293) |
 | SPN-119 | [Divine self-love without an increase in perfection](texts/Spinoza.md#spn-119) | Vp35, Vp33s and Vp17c | [`p5selfLove`](../corpus/chapters/Spinoza.lean#L1303) |
@@ -508,12 +510,12 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | SPN-124 | [Blessedness as a virtuous activity](texts/Spinoza.md#spn-124) | Vp42, Vp36s, Vp32c, IIIp3 and IVd8 | [`p5blessed`](../corpus/chapters/Spinoza.lean#L1350) |
 | SPN-125 | [From blessedness to the power of restraint](texts/Spinoza.md#spn-125) | Vp42, Vp3c, Vp32 and Vp38 | [`p5control`](../corpus/chapters/Spinoza.lean#L1358) |
 | SPN-126 | [Why the order of explanation matters](texts/Spinoza.md#spn-126) | Vp42, second step of the proof | [`p5direction`](../corpus/chapters/Spinoza.lean#L1368) |
-| SPN-127 | [Which affect comes under greater control?](texts/Spinoza.md#spn-127) | Vp3c in the proof of Vp42 | [`p5localPower`](../corpus/chapters/Spinoza.lean#L1382) |
+| SPN-127 | [Changes in the understanding of a particular affect](texts/Spinoza.md#spn-127) | Vp3c in the proof of Vp42 | [`p5localPower`](../corpus/chapters/Spinoza.lean#L1382) |
 | SPN-128 | [Blessedness and a gain in power over a particular appetite](texts/Spinoza.md#spn-128) | Vp42, second step of the proof, Vp32 and Vp3c | [`p5measured`](../corpus/chapters/Spinoza.lean#L1395) |
 | SPN-129 | [A gain in understanding outside the relevant class](texts/Spinoza.md#spn-129) | Vp42, Vp3c and Vp38 | [`p5scopeGap`](../corpus/chapters/Spinoza.lean#L1408) |
 | SPN-130 | [What a finite checking force can overcome](texts/Spinoza.md#spn-130) | IVp7, IVp3 and the scope of Vp42 | [`p5finitePower`](../corpus/chapters/Spinoza.lean#L1427) |
 | SPN-131 | [A wider range of successful restraint without universal mastery](texts/Spinoza.md#spn-131) | Vp42 read with IVp7 and IVp15 | [`p5exerciseGap`](../corpus/chapters/Spinoza.lean#L1443) |
-| SPN-132 | [Can public abstention identify self-command?](texts/Spinoza.md#spn-132) | III Definitions of the Affects 48, explanation, IIIp56s and Vp42 | [`p5abstention`](../corpus/chapters/Spinoza.lean#L1457) |
+| SPN-132 | [Expected secrecy, abstention and self-command](texts/Spinoza.md#spn-132) | III Definitions of the Affects 48, explanation, IIIp56s and Vp42 | [`p5abstention`](../corpus/chapters/Spinoza.lean#L1457) |
 | SPN-133 | [The exercise of a power and the order of explanation](texts/Spinoza.md#spn-133) | Vp42, proposition and conclusion of the proof | [`p5priorityOfJoy`](../corpus/chapters/Spinoza.lean#L1472) |
 | SPN-134 | [Why the act must be related to the power in question](texts/Spinoza.md#spn-134) | Vp42, final inference of the proof | [`p5actGap`](../corpus/chapters/Spinoza.lean#L1482) |
 

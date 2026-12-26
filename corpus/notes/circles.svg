@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="455" viewBox="0 0 900 455">
+<title>重画斯宾诺莎第十二信的两个不同心圆</title>
+<desc>从内圆心 I 向外圆周上的 P 发出射线，与内圆交在 Q，间距为 QP。左边最宽为五，右边最窄为一。参数从零开始，点依次沿上半圆接近右端。</desc>
+<rect width="900" height="455" fill="#fcfbf5"/>
+<g transform="translate(238 222)">
+ <circle r="184" fill="#e5f1ee" stroke="#14605e" stroke-width="2.5"/>
+ <circle cx="92" r="46" fill="#fcfbf5" stroke="#14605e" stroke-width="2.5"/>
+ <path d="M-184 0H184 M92 0l18.4 -147.2" stroke="#567576" stroke-dasharray="5,4" stroke-width="1.4" fill="none"/>
+ <path d="M-184 0H46 M138 0H184" stroke="#203f4b" stroke-width="4"/>
+ <path d="M97.7058 -45.64476 L110.4 -147.2" stroke="#a14628" stroke-width="4.5"/>
+ <g fill="#203f4b">
+  <circle r="4"/><circle cx="92" r="4"/>
+  <circle cx="-184" r="4"/><circle cx="46" r="4"/><circle cx="138" r="4"/><circle cx="184" r="4"/>
+ </g>
+ <g fill="#14605e">
+  <circle cy="-184" r="4.2"/><circle cx="147.2" cy="-110.4" r="4.2"/>
+  <circle cx="162.353" cy="-86.588" r="3.9"/><circle cx="169.846" cy="-70.769" r="3.6"/>
+  <circle cx="174.054" cy="-59.676" r="3.5"/><circle cx="176.64" cy="-51.52" r="3.2"/>
+  <circle cx="178.338" cy="-45.292" r="3.1"/>
+ </g>
+ <g fill="#a14628"><circle cx="110.4" cy="-147.2" r="5"/><circle cx="97.7058" cy="-45.64476" r="4.5"/></g>
+ <g font-size="19" font-family="Georgia, 'Times New Roman', serif" fill="#203f4b" text-anchor="middle">
+  <text x="-202" y="7">A</text><text x="35" y="25">B</text><text x="145" y="25">C</text><text x="200" y="7">D</text>
+  <text y="25">O</text><text x="92" y="25">I</text>
+  <text x="-66" y="-14">5</text><text x="159" y="-12">1</text>
+  <text x="119" y="-160" fill="#a14628">P₂</text><text x="75" y="-58" fill="#a14628">Q₂</text>
+  <text x="0" y="-196" fill="#14605e">P₁</text><text x="165" y="-115" fill="#14605e">P₃</text>
+ </g>
+</g>
+<g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" fill="#203f4b">
+ <text x="495" y="61" font-size="17" fill="#14605e">《遗著》书信 XXIX　·　通行第 12 信</text>
+ <text x="495" y="112" font-size="27" font-weight="600">两圆之间的宽度</text>
+ <g font-size="18">
+ <text x="495" y="156">外圆心 O (4, 0)，半径 4</text>
+ <text x="495" y="191">内圆心 I (6, 0)，半径 1</text>
+ <text x="495" y="226">最宽 AB = 5　　最窄 CD = 1</text>
+ <path d="M495 254H840" stroke="#b8cfca"/>
+ <text x="495" y="293">沿射线 IP₂ 扣去内圆半径</text>
+ <text x="495" y="332" fill="#a14628" font-size="22">Q₂P₂ = √(52 / 5) − 1 ≈ 2.225</text>
+ <text x="495" y="382" fill="#47625f" font-size="16">图按比例重绘。尺寸与取点方式为本例所设。</text>
+ <text x="495" y="411" fill="#47625f" font-size="16">P₀ = A，随后各点沿上半圆趋近 D。</text>
+ </g>
+</g>
+</svg>

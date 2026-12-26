@@ -1,0 +1,308 @@
+namespace Read.Hume
+
+/-- EHU VII. Preserve the specified succession under similar conditions,
+    but leave open a second way of producing the effect. The comparison
+    is between this regimentation and a deletion test. -/
+theorem otherSource :
+    ∃ (occurs follows : Bool → Prop),
+      occurs true ∧ follows true ∧ (∀ c, occurs c → follows c) ∧
+      ¬ occurs false ∧ follows false ∧ ¬ (¬ occurs false → ¬ follows false) := by
+  exact ⟨fun c => c = true, fun _ => True, rfl, trivial, fun _ _ => trivial,
+    Bool.false_ne_true, trivial, fun h => h Bool.false_ne_true trivial⟩
+
+/-- Treatise, Appendix 20–21. Relations among perceptions, perception
+    of a real tie, and grouping them into one consciousness differ in
+    role. Even requiring a memory link to stay within a group leaves a
+    question of unity when that relation fails to connect all pairs. -/
+theorem appendix :
+    ∃ (p : Nat → Nat) (seesTie recalls : Nat → Nat → Prop) (self other : Nat → Nat),
+      (∀ i j, i ≠ j → p i ≠ p j) ∧
+      (∀ i j, p i ≠ p j → ¬ seesTie i j) ∧
+      recalls 1 0 ∧
+      (∀ i j, recalls i j → self i = self j ∧ other i = other j) ∧
+      self 0 = self 2 ∧ other 0 ≠ other 2 := by
+  refine ⟨id, fun _ _ => False, fun i j => i = 1 ∧ j = 0,
+    fun _ => 0, fun i => i / 2, fun _ _ h => h, fun _ _ _ => id,
+    ⟨rfl,rfl⟩, ?_, rfl, by decide⟩
+  rintro _ _ ⟨rfl,rfl⟩
+  exact ⟨rfl, rfl⟩
+
+/-- T 3.2.2.10. Two conditional dispositions require an additional
+    basis for expecting co-operation. Hume appeals to mutually
+    signalled interest. No prior promise is among the premises. -/
+theorem rowers (l r : Prop) :
+    ((l → r) ∧ (r → l)) →
+    ((l ∨ r) ↔ (l ∧ r)) ∧
+    (∃ a b : Prop, (a → b) ∧ (b → a) ∧ ¬ a ∧ ¬ b) ∧
+    (∃ a b : Prop, (a → b) ∧ (b → a) ∧ a ∧ b) := by
+  rintro ⟨lr,rl⟩
+  exact ⟨⟨fun h => h.elim (fun x => ⟨x,lr x⟩) (fun y => ⟨rl y,y⟩), fun h => Or.inl h.1⟩,
+    ⟨False, False, id, id, id, id⟩, True, True, id, id, trivial, trivial⟩
+
+/-- Of the Original Contract, §24. Only the inference from *remaining*
+    to free consent by remaining is under examination. Someone with no
+    safe exit might still give an express undertaking. -/
+theorem vessel {P : Type} (stays safe acceptsByStaying : P → Prop)
+    (requiresExit : ∀ p, acceptsByStaying p → safe p)
+    (passenger : P) (aboard : stays passenger) (danger : ¬ safe passenger) :
+    ¬ acceptsByStaying passenger ∧ ¬ (∀ p, stays p → acceptsByStaying p) := by
+  have no := fun h => danger (requiresExit passenger h)
+  exact ⟨no, fun rule => no (rule passenger aboard)⟩
+
+/-- Of the Standard of Taste, §§23,28–30. Two critics can agree that
+    both works meet a threshold without ranking them alike. The numerical
+    threshold and rankings are local conventions, not Hume's tests. -/
+theorem innocentPreferences :
+    ∃ v : Bool → Bool → Nat, (∀ c w, 1 ≤ v c w) ∧
+      v true true > v true false ∧ v false false > v false true ∧
+      ¬ ∃ w, ∀ c x, v c x ≤ v c w := by
+  let f := fun c w : Bool => if c = w then 2 else 1
+  refine ⟨f, ?_, ?_, ?_, ?_⟩
+  · intro c w
+    cases c <;> cases w <;> simp [f]
+  · simp [f]
+  · simp [f]
+  · rintro ⟨w,h⟩
+    cases w with
+    | false => have k := h true true; simp [f] at k
+    | true => have k := h false false; simp [f] at k
+
+/-- T 1.1.7.8. The recalled counter-instance need not have
+    figured in the first idea. The two triples are angles in degrees. -/
+def triangle (a b c : Nat) : Prop := 0 < a ∧ 0 < b ∧ 0 < c ∧ a+b+c = 180
+theorem recalled :
+    triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60) ∧
+    triangle 50 60 70 ∧ ¬ (∀ a b c, triangle a b c → a = b ∧ b = c) := by
+  unfold triangle
+  exact ⟨by decide,by intros; omega,by decide,
+    fun h => (by decide : (50:Nat) ≠ 60) (h 50 60 70 (by decide)).1⟩
+
+/-- T 1.2.1–2. A minimal visible unit need not be a minimal object
+    unless a further claim is made about adequate representation. -/
+theorem ink :
+    ∃ seen magnified : Nat → Nat,
+      (∀ n, seen n = 1) ∧ (∀ n, seen n < magnified n) ∧
+      (∀ n, magnified n < magnified (n+1)) ∧
+      ¬ (∃ f : Nat → Nat, ∀ n, f (seen n) = magnified n) := by
+  refine ⟨fun _ => 1,fun n => n+2,fun _ => rfl,fun _ => by dsimp; omega,
+    fun _ => by dsimp; omega,?_⟩
+  rintro ⟨_,h⟩
+  exact (by decide : (2:Nat) ≠ 3) ((h 0).symm.trans (h 1))
+
+/-- A series of five distinct events. Retaining an unordered list of
+    which events occurred loses order without omitting an extra item. -/
+theorem succession :
+    ∃ xs ys : List Nat, xs.length = 5 ∧ ys.length = 5 ∧
+      (∀ n, n ∈ xs ↔ n ∈ ys) ∧ xs ≠ ys := by
+  refine ⟨[0,1,2,3,4],[1,0,2,3,4],rfl,rfl,?_,by decide⟩
+  intro n
+  simp
+  exact or_left_comm
+
+/-- The 1745 defence. An epistemic classification is an extra claim,
+    as is denial of the causal maxim itself. -/
+theorem evidence :
+    ∃ holds direct proved probable : Nat → Prop,
+      (∀ i, direct i ∨ proved i → holds i) ∧
+      (∃ i, holds i ∧ probable i ∧ ¬ direct i ∧ ¬ proved i) ∧
+      (∃ i, ¬ holds i ∧ probable i) ∧ (∃ i, direct i) ∧ (∃ i, proved i) := by
+  refine ⟨fun i => i ≠ 0,fun i => i = 2,fun i => i = 3,fun i => i ≤ 1, ?_,
+    ⟨1,by decide,by decide,by decide,by decide⟩, ⟨0,by decide,by decide⟩,
+    ⟨2,rfl⟩,3,rfl⟩
+  intro i h
+  dsimp at *
+  omega
+
+/-- T 1.3.11. Count faces, then regroup by mark. -/
+def die : List Bool := [true,true,true,true,false,false]
+theorem faces :
+    die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧
+      (die.filter Bool.not).length = 2 ∧
+      ∃ heavy : Nat, 4*1 < 2*heavy := by
+  exact ⟨rfl,rfl,rfl,3,by decide⟩
+
+/-- T 1.3.15 rule 7. A temperature recorded as an integer on a
+    constructed scale is pleasant through k, then painful. -/
+def pleasant (k n : Nat) : Int := if n ≤ k then n else -1
+
+theorem heat (k : Nat) (onset : 0 < k) :
+    (∀ a b, a < b → b ≤ k → pleasant k a < pleasant k b) ∧
+    0 < pleasant k k ∧ pleasant k (k+1) < 0 ∧
+    ¬ (∀ a b, a < b → pleasant k a < pleasant k b) := by
+  have hi : 0 < pleasant k k := by simp [pleasant,onset]
+  have low : pleasant k (k+1) < 0 := by simp [pleasant,Nat.not_succ_le_self]
+  refine ⟨?_,hi,low,fun rule => ?_⟩
+  · intro a b lt lim
+    simp [pleasant,lim,Nat.le_of_lt (Nat.lt_of_lt_of_le lt lim),lt]
+  · have := rule k (k+1) (Nat.lt_succ_self k)
+    omega
+
+/-- T 1.3.15, rule 8. Two occasions, equal antecedent and different
+    immediate outcomes. The added condition is required to vary. -/
+theorem assistance {X Y : Type} (candidate : X → Nat) (other : X → Y)
+    (effect : X → Bool) (u v : X) (same : candidate u = candidate v)
+    (noneYet : effect u = false) (later : effect v = true) :
+    (¬ ∃ f : Nat → Bool, ∀ x, f (candidate x) = effect x) ∧
+    ((∃ f : Nat → Y → Bool, ∀ x, f (candidate x) (other x) = effect x) →
+      other u ≠ other v) := by
+  constructor
+  · rintro ⟨f,h⟩
+    apply Bool.false_ne_true
+    rw [← noneYet, ← later, ← h, ← h v, same]
+  · rintro ⟨f,h⟩ eq
+    apply Bool.false_ne_true
+    rw [← noneYet, ← later, ← h, ← h v, same, eq]
+
+/-- The doubt about a judgment can itself be doubted. Compare
+    (n+2)/(2n+2) to 1/2 and to the next fraction by cross-products. -/
+theorem diminishing :
+    (∀ n : Nat, 0 < 2*n+2 ∧ 2*n+2 < 2*(n+2)) ∧
+    (∀ n : Nat, (n+3)*(2*n+2) < (n+2)*(2*n+4)) := by
+  refine ⟨fun _ => by omega, ?_⟩
+  intro n
+  rw [Nat.add_mul, Nat.add_mul n 2]
+  rw [Nat.mul_add n, Nat.mul_add n]
+  omega
+
+/-- Dissertation §1. A trace of the previous feeling can accompany
+    the other prospect even if the latest prospect is given more weight. -/
+theorem traces (remain fresh : Nat) (pos : 0 < remain) (fades : remain < fresh) :
+    ∃ hope fear : Bool → Nat,
+      (∀ t, 0 < hope t ∧ 0 < fear t) ∧
+      (∀ t, hope t + fear t = remain + fresh) ∧
+      hope true > fear true ∧ fear false > hope false := by
+  refine ⟨fun t => if t then fresh else remain,fun t => if t then remain else fresh,
+    ?_,?_,fades,fades⟩
+  · intro i; cases i <;> simp <;> omega
+  · intro i; cases i <;> simp [Nat.add_comm]
+
+/-- M 3.4–6. Scarcity is relational. Changes of supply or demand
+    can reverse the comparison for the same kind of good. -/
+theorem water :
+    ∃ (need supply : Bool → Bool → Nat),
+      (∀ t, need t true = need t false) ∧
+      (∀ t g, (supply t g < need t g ↔ t = g)) ∧
+      ¬ (∃ exclusive : Bool → Prop, ∀ t g, exclusive g ↔ supply t g < need t g) := by
+  refine ⟨fun _ _ => 2,fun t g => if t = g then 1 else 3,
+    fun _ => rfl,?_,?_⟩
+  · intro t g; cases t <;> cases g <;> decide
+  · rintro ⟨_,h⟩
+    exact (by decide : ¬ (3:Nat) < 2) ((h false true).mp ((h true true).mpr (by decide)))
+
+/-- M, A Dialogue §26. A single comparison 'move to the lower side'
+    selects opposite directions when the local slopes are reversed. -/
+theorem rivers :
+    ∃ h : Bool → Bool → Nat, (∀ bank, ∃ side, h bank side < h bank (!side)) ∧
+      ¬ (∃ side, ∀ bank, h bank side < h bank (!side)) := by
+  refine ⟨fun b s => if b = s then 0 else 1,fun b => ⟨b,?_⟩,?_⟩
+  · cases b <;> decide
+  · rintro ⟨s,h⟩
+    cases s
+    · exact (by decide : ¬ (1:Nat) < 0) (h true)
+    · exact (by decide : ¬ (1:Nat) < 0) (h false)
+
+/-- Idea of a Perfect Commonwealth §§11–16. Only two specified
+    sufficient objections to a rejection, not an exhaustive law of passage. -/
+def refer (senators counties : Nat) : Prop := 10 ≤ senators ∨ 5 ≤ counties
+theorem petition :
+    refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧
+      (∀ a b c d, a ≤ c → b ≤ d → refer a b → refer c d) := by
+  unfold refer
+  refine ⟨by decide,by decide,by decide,?_⟩
+  intro a b c d
+  omega
+
+/-- Assume simple majorities within the hundred counties, each with
+    a hundred voting representatives. Minimise the votes needed in the
+    51 winners in the no-tie case. -/
+def votes : Nat → Nat := fun county => if county < 51 then 51 else 0
+def tally (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => tally f n + f n
+
+theorem counties :
+    (∀ i, i < 100 → (50 < votes i ↔ i < 51)) ∧
+    tally (fun i => if 50 < votes i then 1 else 0) 100 = 51 ∧
+    tally votes 100 = 2601 ∧ 2601 < 100 * 100 - (2601:Nat) ∧
+    (∀ n k : Nat, 50 < n → 50 < k → 2601 ≤ n*k) := by
+  refine ⟨?_,by decide,by decide,by decide,fun _ _ h j => Nat.mul_le_mul h j⟩
+  intro i _
+  unfold votes
+  split <;> omega
+
+/-- Of the Jealousy of Trade §6. Transaction counts and the share
+    mediated are separate. A doubled market can mask a falling share. -/
+theorem brokers (n : Nat) (pos : 0 < n) :
+    2*n < 3*n ∧ (3*n)*(4*n) < (2*n)*(8*n) ∧
+      (∃ later : Nat, 0 < later ∧ later < 2*n ∧ later < 3*n) := by
+  refine ⟨by omega,?_,n,pos,by omega,by omega⟩
+  rw [Nat.mul_mul_mul_comm 3 n, Nat.mul_mul_mul_comm 2 n]
+  exact Nat.mul_lt_mul_of_pos_right (by decide) (Nat.mul_pos pos pos)
+
+/-- First Enquiry XI. A lack of warrant for drawing a consequence
+    and a lack of practical influence are different claims. -/
+theorem influence :
+    ∃ (licensed accepts acts : Bool → Prop),
+      (∀ i, ¬ licensed i) ∧ (∀ i, accepts i ↔ acts i) ∧ acts true ∧ ¬ acts false ∧
+      ¬ (∀ i, ¬ licensed i → ¬ acts i) := by
+  exact ⟨fun _ => False, fun i => i = true,fun i => i = true, fun _ => id,
+    fun _ => Iff.rfl,rfl,Bool.false_ne_true,fun h => h true id rfl⟩
+
+/-- Immortality §§30–33. Observed proportional decline at every
+    positive level leaves the unobserved endpoint open under the
+    observed data alone. -/
+theorem dissolution :
+    ∃ a b : Nat → Nat, (∀ n, 0 < n → a n = 2*n ∧ b n = 2*n) ∧
+      a 0 = 0 ∧ b 0 > 0 ∧
+      ¬ (∀ f : Nat → Nat, (∀ n, 0 < n → f n = 2*n) → f 0 = 0) := by
+  let b := fun n => if n = 0 then 1 else 2*n
+  have eq : ∀ n, 0 < n → b n = 2*n := fun n h => if_neg (Nat.ne_of_gt h)
+  exact ⟨fun n => 2*n,b,fun n h => ⟨rfl,eq n h⟩, rfl,by decide,
+    fun h => Nat.succ_ne_zero 0 (h b eq)⟩
+
+/-- T 1.3.13.6. Represent exact successive copying by a preserved
+    relation, then compare it with the weaker 'one detail may slip'. -/
+theorem editions {X : Type} (volume : Nat → X) (claim : X → Prop)
+    (faithful : ∀ i, claim (volume i) ↔ claim (volume (i+1))) :
+    (∀ n, claim (volume 0) ↔ claim (volume n)) ∧
+    (∀ n : Nat, 1 < n → ∃ detail : Nat → Nat, (∀ i, detail (i+1) = detail i + 1) ∧
+      detail n > detail 0 + 1) := by
+  constructor
+  · intro n
+    induction n with
+    | zero => exact Iff.rfl
+    | succ i h => exact h.trans (faithful i)
+  · exact fun _ h => ⟨id,fun _ => rfl,h⟩
+
+/-- §§5,31 of the withdrawn essay on immortality. Preserving a
+    subject's material is weaker than preserving a history. -/
+theorem clay :
+    ∃ base : Bool → Nat, ∃ life : Bool → Nat → Prop,
+      base true = base false ∧ (∀ i, ∃ n, life i n) ∧
+      (∀ n, life true n → ¬ life false n) ∧
+      ¬ (∃ f : Nat → Nat → Prop, ∀ i n, life i n ↔ f (base i) n) := by
+  let life := fun i : Bool => fun n : Nat => n = if i then 1 else 0
+  refine ⟨fun _ => 0,life,rfl,fun _ => ⟨_,rfl⟩,?_,?_⟩
+  · intro n h k
+    exact Nat.succ_ne_zero 0 (h.symm.trans k)
+  · rintro ⟨_,h⟩
+    exact Nat.succ_ne_zero 0 ((h false 1).mpr ((h true 1).mp rfl))
+
+end Read.Hume
+
+namespace Scope.Hume
+open Read.Hume
+
+/-- 把没有这一个原因，理解为一定没有相应结果。 -/
+theorem altered_otherSource : ¬ (
+    ∃ A B : Bool → Prop, A true ∧ B true ∧ (∀ i, A i → B i) ∧ ¬ A false ∧ B false ∧ (¬ A false → ¬ B false)) := by
+  rintro ⟨_,_,_,_,_,na,b,h⟩
+  exact h na b
+
+/-- 双方都以对方划桨为条件，就说两人已经都划了。 -/
+theorem altered_rowers : ¬ (
+    ∀ L R : Prop, (L → R) ∧ (R → L) → (L ∧ R) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ ¬ x ∧ ¬ y) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ x ∧ y)) := by
+  intro h
+  exact (h False False ⟨id,id⟩).1.1
+
+end Scope.Hume

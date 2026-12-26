@@ -6,15 +6,15 @@
 
 ## 逐条索引怎样读
 
-每行列出一条基础声明、声明所在行、著作、原有定位和本次能直接指给读者的对读记录。reading_note 列中有原文案例编号、所列段落直接链接的声明或已通读的短模块。open 表示尚未在这些对读文件中得到逐条定位。它也可能在相关段落中被一起讨论。每条的旧解读仍可在 [theorems.jsonl](data/theorems.jsonl) 按名称查找。档案里某项解读没有单列原文位置时，索引保留缺项。若一条辅助引理服务于多处论证，可在 [proofs.csv](proofs.csv) 的 called_by 栏追查使用它的证明。
+索引中每行对应一条基础声明。沿 `reading_note` 进入[中文逐条核读](notes/README.md)，可同页看到原文定位、上下文、回译、适用条件和证明。沿 `argument_in_context` 回到该作者的[整篇论述](systems/README.md)。`essay_paragraphs` 列只记正文直接引用这条声明的段落，`earlier_reading` 保留早期选读的入口。`archived_locator` 是原有定位，新订的版本、页号或节号列在 `location`。有些辅助引理服务于多处论证。[1150](notes/entries/05-Enz.md#1150) 单列数学步骤，使用它的证明可在 [proofs.csv](proofs.csv) 的 `called_by` 栏追查。
 
-基础声明沿用原有命题和行号，修订后的注释指出其中的解释约定。另写的 46 项证明有各自的名称，读者可以同时检查先后两种表述。运行 `make verify` 会核对 4,391 项编译后的类型显示、位置、依赖与标准公理，把经过校订的 4,391 条符号式逐条译入 Lean，另查 46 项增补、4 项回译范围检验、独立论文的证明和本索引。类型一致无法判定原文解释是否成立。索引的生成程序在 [reading_index.py](tools/reading_index.py)。
+条目编号与定理名保持稳定。涉及含义的修订也进入了 Lean 的定义、声明和证明，见[校订说明](EDITORIAL.md)。`make verify` 对照编译后的类型、依赖、标准公理和符号式。另查[七章的 346 条](chapters/README.md)、[读本的 548 条](systems/README.md)、[校读证明](notes/axioms.csv)和各次回译记录。索引的生成程序见 [reading_index.py](tools/reading_index.py)。
 
 ## 读例
 
 **卡尔纳普《世界的逻辑构造》§§11–12，原页 13–14。** [原文](https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=24)从箭头图走到任意编号的有序对清单，再由清单画回图。读者因此知道结构描述保留了什么。[symmetry_iff](PhilosophyLean/Carnap.lean#L34)在双射给定时沿着一条边和反向边检查对称性。卡尔纳普把哪些形式性质足够确定结构留给具体研究。[第二条证明](PhilosophyLean/Carnap.lean#L48)选取有自环与无自环的两个例子，只排除单凭对称性确定结构的猜测。
 
-**麦克法兰《评估敏感性》第三章，原页 63–66。** [例 24–28](https://www.johnmacfarlane.net/reltruth.pdf#page=80)用苏格拉底坐着说明同一个时间参数在句中能承担哪些作用。now 把求值时间移到使用时刻，设想的词 noy 则移到评估时刻。[第一条证明](PhilosophyLean/Contemporary.lean#L39)要求坐姿确有变化，才有真值变化的见证。[第二条](PhilosophyLean/Contemporary.lean#L57)检验两个时刻重合的特例。[第三条](PhilosophyLean/Contemporary.lean#L61)是编者关于怎样区分这两种算子的推论。原文还用例 27–28 考察嵌入时间算子时发生的变化，这三条没有覆盖那一步。
+**麦克法兰《评估敏感性》第三章，原页 63–66。** [例 24–28](https://www.johnmacfarlane.net/reltruth.pdf#page=80)用苏格拉底坐着说明同一个时间参数在句中能承担哪些作用。now 把求值时间移到使用时刻，设想的词 noy 则移到评估时刻。[第一条证明](PhilosophyLean/Contemporary.lean#L39)要求坐姿确有变化，才有真值变化的见证。[第二条](PhilosophyLean/Contemporary.lean#L57)检验两个时刻重合的特例。[第三条](PhilosophyLean/Contemporary.lean#L61)是编者关于怎样区分这两种算子的推论。读到例 27–28 的复合句，还要看外层时间算子改动了哪个参数。
 
 **韦瑟森《知识与人的关切》§§9.6–9.7。** [作者版](https://brian.weatherson.org/kahis/evidence.html)先考察推到四英里的结论能否继续充作根据，随后谈到遗忘。一个人由 A 得知 B，后来只记得 B，又得知 C，仍可据此断定 B 和 C。[增补证明](Passages.lean)分别考虑可用根据限于 A、B 和另有其他根据的场合。后一种情形只允许断言有某项不同于 A 的根据。原有 [C56](READINGS.md#c56) 考察的是刚推出的结论能否复用。
 

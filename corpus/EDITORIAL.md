@@ -6,7 +6,15 @@ The English manuscript *What a Record Leaves Open* develops a comparison of thre
 
 *Philosophical Arguments in Three Forms* retains the numbering of the earlier English collection of 56 worked examples. The continuous exposition replaces the earlier teaching layout. Reference numbers identify the corresponding formulas. All 56 elaborated theorem types appear in the register, with shortened names inside the types. The full names and the original source lines are given separately. For the exact definitions and proof terms consult the Lean modules.
 
-The base edition retains the original theorem statements, proof terms and line numbers. Revised comments and [passage notes](READINGS.md) point to the interpretive premises in individual proofs. The [Kant](KANT.md), [Hegel](HEGEL.md) and [language](LANGUAGE.md) notes give the locations covered by the new readings. These comments sometimes describe the source set used during reconstruction. The texts themselves are not included. The supplement supplies bibliographic entry points. Its edited locators take precedence over the older line-based references for the 56 cases.
+The edition keeps the base theorem names and the numbered crosswalk. Where a definition, premise or proof changed, the current [inventory](data/theorems.jsonl), [proof audit](proofs.csv) and [commentary](notes/README.md) travel together. Earlier versions remain available in Git. Printed papers describe the versions used there. The [passage notes](READINGS.md) and the [numbered readings](notes/README.md) record revised locators, qualifications and differences between editions. The [essays](systems/README.md) give the wider argument and identify further reconstructions. Quotations serve as short locators. Follow the cited edition to read the surrounding passage.
+
+## Changes to the formal readings
+
+- In [Velleman 3994](notes/entries/14-Velleman.md#3994) the second Boolean negation must operate on the translated sign itself. In Lean the previous expression grouped a negation with a decidable equality. Writing `Bool.not (Bool.not x)` makes the two operations explicit.
+- In the [account of retraction](notes/Assess.md), the conditions under which retraction disavows a commitment concern the assertion and retraction in question. The new hypotheses no longer require the effects of arbitrary assertions to be undone by arbitrary retractions.
+- [Descartes 28–30](notes/entries/17-Descartes.md#dsc-028) distinguish the premise about possible separate existence from the reasons for attributing sensory ideas to an external producer. The corresponding [chapter](chapters/Descartes.lean) makes the latter conditions visible in its predicates.
+- The [essay on Hegel](systems/Hegel.md) and the [Newton material](notes/Hegel-editions.md) distinguish a dependency in a geometrical proof from a variant in the printed presentation. The reading of the source and the reconstruction of the calculation are separately identified.
+- [Kant's separate project](../studies/kant/correspondence/Index.md) supplies 23 routes to the claims under discussion. In Q15 the [additional tests](../studies/kant/correspondence/Scope.lean) vary the relations of the parts and the whole.
 
 ## Substantive editorial changes
 

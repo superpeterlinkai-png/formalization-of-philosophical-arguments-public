@@ -840,8 +840,8 @@ theorem dominance_from_partition {I : Type} {a b : Act} {t : Table Act W}
     (fun w hp hq => better w hq _ (cover w hp) rfl)
   exact ⟨d,hd,h⟩
 
-/-- 将第 4 章的两轮剔除与第 10 章原则连接。互知对方不取端点，
-    加上排除许可和不选严格劣势策略，得到双方都取中点。 -/
+/-- 第十章第 248–249 页，注 2，参 §4.2 第 94–98 页。若知道对方只会取内侧，知识许可用该表，又准用全表，
+两车在每张许可表上都避开严格支配，就都取中央。程序让两车共用知识和许可条件。各自如何知道对方不取端点，须回看第四章的推理。 -/
 theorem both_at_centre (a b : Spot) (knows ok : (Spot → Prop) → Prop)
     (exclusion : KAE knows ok) (shared : knows inner)
     (allOpen : ok (fun _ => True))
@@ -1094,7 +1094,7 @@ theorem hero_families {C : Type} (usually : Prop) (home reasonable lost : C → 
 def permitsExclusion {W : Type} (allowed : (W → Prop) → Prop) (p : W → Prop) :=
   ∃ d, allowed d ∧ (∃ w, d w) ∧ ∀ w, d w → p w
 
-/-- 书页 97–98。仅需排除两端的局部许可。支配在任何更窄的表上仍成立。 -/
+/-- §4.2 第 94–98 页，表 4.2、4.3。全表获准，另有一张非空许可表只保留内侧位置，且选择在每张许可表上都不受严格支配，就只能选 3。只保留内侧中的一部分也行，逐列严格占优会沿删列保留。此处直接给出许可，尚未从相互知识推出。 -/
 theorem local_centre (allowed : (Spot → Prop) → Prop) (a : Spot)
     (allOpen : allowed (fun _ => True)) (trim : permitsExclusion allowed inner)
     (avoids : ∀ d, allowed d → Undominated sales d a) : a = 2 := by
@@ -2000,7 +2000,7 @@ theorem contact_can_require_translation :
     let t := AristotleInBali.reversedSchema
     Coordinated s ∧ Coordinated t ∧ ¬ readsAcross s t id ∧
       readsAcross s t Bool.not ∧ readsAcross t s Bool.not ∧
-      ∀ x : Bool, !(!x) = x := by
+      ∀ x : Bool, Bool.not (Bool.not x) = x := by
   have h := AristotleInBali.local_schemas_coordinate_differently
   refine ⟨h.1,h.2.1,fun e => Bool.noConfusion (e false),fun _ => rfl,fun _ => rfl,?_⟩
   intro x

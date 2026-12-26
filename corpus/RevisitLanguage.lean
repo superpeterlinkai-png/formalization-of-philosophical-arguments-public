@@ -80,7 +80,7 @@ section Descriptions
 open Russell Russell.Book
 variable {Person : Type}
 
-/-- XVI，页 176。任取两项都不够。依次省去存在、至多一人、凡作者皆为苏格兰人。
+/-- XVI，页 177。任取两项都不够。依次省去存在、至多一人、凡作者皆为苏格兰人。
 这里的 Bool 只提供构造反例所需的两个人。 -/
 theorem eachClauseMatters :
     (∃ F G : Bool → Prop, (∀ x y, F x → F y → x = y) ∧ (∀ x, F x → G x) ∧
@@ -96,7 +96,7 @@ theorem eachClauseMatters :
   intro h
   exact Bool.false_ne_true (((threeClausesIffDescription _ _).mpr h).2.1 false true trivial trivial)
 
-/-- XVI，页 177 的侦探积累线索。每个尚未排除的案情里都有唯一作案者。
+/-- XVI，页 178 的侦探积累线索。每个尚未排除的案情里都有唯一作案者。
 若有两种案情的作案者不同，已知线索可以排除第三人，同时仍不足以指出是谁。
 “知道”在此限于所有尚可考虑的案情都成立。 -/
 theorem informativeClue {Story : Type} (culprit : Story → Person)
@@ -109,7 +109,7 @@ theorem informativeClue {Story : Type} (culprit : Story → Person)
   rintro ⟨_,all⟩
   exact different ((all u).symm.trans (all v))
 
-/-- XVI，页 178。若希望对所有谓词都能交换否定的辖域，取一个无实例的
+/-- XVI，页 179。若希望对所有谓词都能交换否定的辖域，取一个无实例的
 谓词就能读出所需条件。这样也涵盖有多个满足者的描述。 -/
 theorem scopeForEveryPredicate (F : Person → Prop) :
     (∀ P : Person → Prop, (¬ descriptionHolds F P) ↔ descriptionHolds F (fun x => ¬ P x)) ↔

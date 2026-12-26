@@ -16,6 +16,8 @@
 
 G. W. Leibniz · Discours de métaphysique · [§ VIII, Lestienne 1907, p. 36](<https://fr.wikisource.org/wiki/Discours_de_m%C3%A9taphysique#:~:text=la%20qualit%C3%A9%20de%20Roy>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-001) · [本章](../../corpus/systems/Leibniz.md)
+
 Being king belongs to Alexander. Taken by itself, kingship leaves his other predicates open. Leibniz contrasts this with what God sees in Alexander’s complete individual concept. A single true predicate absent from the account of kingship separates the scopes of the two concepts, given the completeness premise.
 
 > la qualité de Roy
@@ -54,13 +56,15 @@ theorem alexanderAndKing {P : Type} (trueOf complete royal : P → Prop)
 
 G. W. Leibniz · Discours de métaphysique · [§ XIII, Lestienne 1907, pp. 43–45](<https://fr.wikisource.org/wiki/Discours_de_m%C3%A9taphysique#:~:text=contingente%2C%20quoyqu%E2%80%99elle%20soit%20certaine>)
 
-Caesar’s crossing has a reason in the course freely chosen by God. Leibniz says the contrary can be conceived without contradiction. Holding the connection within that course fixed, the proof asks where such a contrary case could fall.
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-002) · [本章](../../corpus/systems/Leibniz.md)
+
+Leibniz considers what leads Caesar to decide to cross the Rubicon instead of stopping there. His reasons make the decision certain in the freely selected course of things. The contrary need imply no contradiction. The model locates any such alternative outside that course.
 
 > contingente, quoyqu’elle soit certaine
 
 *Conditional inference*
 
-W possible cases · D selected course obtains · P Caesar crosses the Rubicon · a actual case
+W possible cases · D selected course obtains · P Caesar decides to cross the Rubicon · a actual case
 
 **Formal logic**
 
@@ -71,7 +75,7 @@ P(w)) ↔ ∃ w, ¬ D(w) ∧ ¬ P(w))
 
 **Back-translation**
 
-If the selected course obtains in the actual case and Caesar crosses in every case following that course, he actually crosses. A possible case in which he fails to cross exists exactly when such a case exists outside the selected course.
+If the selected course obtains in the actual case and Caesar decides to cross in every case following that course, he actually decides to cross. There is a possible case in which he makes no such decision exactly when there is such a case outside the selected course.
 
 **Scope of the reconstruction**
 
@@ -90,6 +94,8 @@ theorem rubiconConditional {W : Type} (D P : W → Prop) (a : W)
 **Equal lifting effects and unequal quantities of motion**
 
 G. W. Leibniz · Discours de métaphysique · [§ XVII, Lestienne 1907, pp. 54–56](<https://fr.wikisource.org/wiki/Discours_de_m%C3%A9taphysique#:~:text=la%20force%20de%20ces%20deux%20corps%20est%20egale>)
+
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-003) · [本章](../../corpus/systems/Leibniz.md)
 
 Raising one pound four toises and four pounds one toise requires equal force on Leibniz’s assumptions. For the corresponding falls he takes the speeds in the ratio two to one. Multiplication by the weights then yields unequal quantities of motion. The arithmetic presupposes his lifting comparison and the stated law of fall.
 
@@ -125,6 +131,8 @@ theorem equalLiftUnequalMotion :
 **Agreement between independently evolving processes**
 
 G. W. Leibniz · Système nouveau de la nature et de la communication des substances · [§§ 14–15, Janet I, pp. 641–642](<https://fr.wikisource.org/wiki/Syst%C3%A8me_nouveau_de_la_nature#:~:text=son%20propre%20fonds>)
+
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-004) · [本章](../../corpus/systems/Leibniz.md)
 
 Leibniz asks how what arises from the soul’s own resources can conform to things outside it. Each sequence here advances by its own rule. Initial agreement extends to every subsequent step if the two rules jointly preserve it. The model takes this coordination as a condition on the rules and leaves its institution unexplained.
 
@@ -167,6 +175,8 @@ theorem concordantPaths {A B : Type} (x : Nat → A) (y : Nat → B)
 
 G. W. Leibniz · De rerum originatione radicali · [Opening paragraph, Janet I, p. 659](<https://la.wikisource.org/wiki/De_rerum_orginatione_radicali#:~:text=semper%20alium%20ex%20alio%20descriptum>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-005) · [本章](../../corpus/systems/Leibniz.md)
+
 Leibniz imagines endless copying of a geometry book and asks why there are books at all and why they are written this way. Numbering copies backwards gives each a predecessor. Perfect copying is compatible with different texts running through the entire series. The example addresses the question about content while presupposing that the series exists.
 
 > semper alium ex alio descriptum
@@ -207,6 +217,8 @@ theorem earlierCopies :
 
 G. W. Leibniz · Nouveaux essais sur l’entendement humain · [Préface, Janet I, pp. 15–16](<https://fr.wikisource.org/wiki/%C5%92uvres_philosophiques_de_Leibniz,_Alcan,_1900/Nouveaux_essais_sur_l%E2%80%99entendement_humain/Pr%C3%A9face#:~:text=les%20sens%20ne%20donnent%20jamais%20que%20des%20exemples>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-006) · [本章](../../corpus/systems/Leibniz.md)
+
 Examples supplied by the senses can confirm a rule. Leibniz asks what could establish its universal necessity. The theorem first tests a weaker demand, transfer of every unrestricted predicate to every instance. Even that demand fails if a case lies outside the observations. Covering all actual cases would still leave necessity open.
 
 > les sens ne donnent jamais que des exemples
@@ -224,7 +236,7 @@ seen observed cases · P unrestricted test predicate
 
 **Back-translation**
 
-Every predicate that holds of each observed instance holds of every instance exactly when every instance is observed.
+The inference from all observed cases to all cases is valid for every predicate if and only if every case has been observed.
 
 **Scope of the reconstruction**
 
@@ -245,6 +257,8 @@ theorem examplesAndCoverage {A : Type} (seen : A → Prop) :
 **Forgetting, testimony and personal identity**
 
 G. W. Leibniz · Nouveaux essais sur l’entendement humain · [II, ch. XXVII, §9 (second occurrence), Théophile, Janet I, pp. 195–196](<https://fr.wikisource.org/wiki/%C5%92uvres_philosophiques_de_Leibniz,_Alcan,_1900/Nouveaux_essais_sur_l%E2%80%99entendement_humain/Livre_second#:~:text=le%20t%C3%A9moignage%20des%20autres>)
+
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-007) · [本章](../../corpus/systems/Leibniz.md)
 
 Théophile imagines an illness that interrupts recollection of a deliberate deed. Testimony can fill the gap and bear on punishment. A finite chain preserves personal attribution if each memory or testimonial link does so. The additional example checks what happens when a witness may be mistaken.
 
@@ -288,6 +302,8 @@ theorem memoryWithTestimony {S A : Type} (R T : S → S → Prop) (owner : S →
 
 G. W. Leibniz · Essais de Théodicée · [Première partie, § 8, Janet II, p. 88](<https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier#:~:text=s%E2%80%99il%20n%E2%80%99y%20avait%20pas%20le%20meilleur>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-008) · [本章](../../corpus/systems/Leibniz.md)
+
 Leibniz argues that perfect wisdom would create nothing if there were no best world. The model expresses this through the rule that any world actually produced must be optimal. It then asks a separate question about the uniqueness of an optimum on a numerical ranking. Two candidates can share the highest score.
 
 > s’il n’y avait pas le meilleur
@@ -330,6 +346,8 @@ theorem uniquelyBest {W : Type} (q : W → Nat) (made : W → Prop)
 
 G. W. Leibniz · Essais de Théodicée · [Première partie, § 24, Janet II, pp. 98–99](<https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier#:~:text=un%20devoir%20indispensable>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-009) · [本章](../../corpus/systems/Leibniz.md)
+
 To prevent a quarrel between soldiers, an officer would have to abandon a post that duty requires him to guard. Given a way of discharging his duty, the model shows why he can fulfil it while allowing the quarrel to proceed. The conflict depends on his having to leave the post to intervene.
 
 > un devoir indispensable
@@ -369,6 +387,8 @@ theorem guardOnDuty {A : Type} (D S I : A → Prop)
 
 G. W. Leibniz · Essais de Théodicée · [Troisième partie, § 288, Janet II, pp. 273–274](<https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier#:~:text=l%E2%80%99incline%20sans%20la%20n%C3%A9cessiter>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-010) · [本章](../../corpus/systems/Leibniz.md)
+
 Leibniz treats intelligence, spontaneity and contingency as conditions of freedom. Given intelligence and self-determination, a choice can be settled under specified conditions while its opposite remains possible elsewhere. The alternative is supplied as a premise, so the argument tests where it can occur.
 
 > l’incline sans la nécessiter
@@ -407,6 +427,8 @@ theorem freedomAndOrder {W : Type} (I S : Prop) (D A : W → Prop) (w : W)
 
 G. W. Leibniz · La Monadologie · [§§ 8–9, Janet I, p. 708](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=une%20diff%C3%A9rence%20interne>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-011) · [本章](../../corpus/systems/Leibniz.md)
+
 Sections 8 and 9 require an internal difference between any two distinct monads. Restrict the available predicates to marks counted as intrinsic. Under classical reasoning this requirement amounts to identity whenever all those marks agree. The range of intrinsic marks still needs a substantive account.
 
 > une différence interne
@@ -443,6 +465,8 @@ theorem internalDiscernment {A P : Type} (F : P → A → Prop) :
 **What one can find inside the mill**
 
 G. W. Leibniz · La Monadologie · [§ 17, Janet I, p. 709](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=comme%20dans%20un%20moulin>)
+
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-012) · [本章](../../corpus/systems/Leibniz.md)
 
 Inside the enlarged machine one would encounter parts pushing one another. For the inspection to exclude a mechanical explanation of perception, such an explanation would have to be discoverable among the inspected items. Passing on to simple substance requires the further premise that the alternatives exhaust the inquiry. The supplementary model varies the first premise.
 
@@ -484,6 +508,8 @@ theorem millTest {P : Type} (M S : Prop) (explains : P → Prop)
 
 G. W. Leibniz · La Monadologie · [§§ 14, 20–23, Janet I, pp. 709–710](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=d%E2%80%99une%20autre%20perception>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-013) · [本章](../../corpus/systems/Leibniz.md)
+
 On waking we become aware of perceptions. Leibniz argues that a perception arises naturally only out of another perception. Applied backwards along a finite series of such transitions, this takes us to a perception at a time stipulated to lack awareness. The first index is a point chosen during the interval.
 
 > d’une autre perception
@@ -523,7 +549,9 @@ theorem perceptionBeforeAwakening (P A : Nat → Prop) (n : Nat)
 
 G. W. Leibniz · Principes de la nature et de la grâce fondés en raison · [§§ 7–8, Janet I, p. 727](<https://fr.wikisource.org/wiki/Principes_de_la_nature_et_de_la_gr%C3%A2ce#:~:text=hors%20de%20cette%20suite%20des%20choses%20contingentes>)
 
-Tracing a movement to a previous movement leaves the existence of the series to be explained. Leibniz says that a sufficient reason in need of no further reason must be outside this series. The reconstruction first excludes contingency, then examines the additional step to necessary existence for that same ground.
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-014) · [本章](../../corpus/systems/Leibniz.md)
+
+Tracing a movement to a previous movement leaves the existence of the series to be explained. Leibniz says that a sufficient reason in need of no further reason must be outside this series. The reconstruction first places the final ground outside the series of contingent things, then examines the further step to its necessary existence.
 
 > hors de cette suite des choses contingentes
 
@@ -562,6 +590,8 @@ theorem beyondTheSeries {A : Type} (G C N : A → Prop) (R : A → A → Prop)
 
 G. W. Leibniz · Troisième écrit de Leibniz à Clarke · [Third reply, §5, Janet I, p. 743. Cf. Clarke, p. 748](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_%28F%C3%A9lix_Alcan%29/5#:~:text=un%20%C3%A9change%20de%20l%E2%80%99Orient%20et%20de%20l%E2%80%99Occident>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-015) · [本章](../../corpus/systems/Leibniz.md)
+
 Exchanging east and west while preserving all relative positions prompts Leibniz to ask what could ground a preference for either arrangement. If the available reasons are invariant under that exchange, the demand for a distinguishing reason rules out counting these as different arrangements. The invariance assumption gives the relational reading its force.
 
 > un échange de l’Orient et de l’Occident
@@ -598,9 +628,11 @@ theorem reversalOfSpace {W C K : Type} (pos : W → C) (reason : K → W → Pro
 
 ## LBN-016
 
-**Does the argument against prime matter establish the identity of Li and God?**
+**Li, prime matter and the attribution of perfections**
 
 G. W. Leibniz · Lettre de M. Leibniz sur la philosophie chinoise · [Section I, §§ IX, XII, XV, pp. 174–177](<https://fr.wikisource.org/wiki/Lettre_de_M._Leibniz_sur_la_philosophie_Chinoise/1#:~:text=la%20Raison%20ou%20la%20R%C3%A8gle>)
+
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-016) · [本章](../../corpus/systems/Leibniz.md)
 
 Longobardi’s reports associate Li with the source of perfections. Leibniz asks how this could fit the purely passive prime matter of the schools. That attribute rules out the proposed identification with matter. A second model lets Li and God share it while remaining distinct, testing what this particular argument contributes to the proposed correspondence.
 
@@ -638,6 +670,8 @@ theorem liAndMatter {A : Type} (S : A → Prop) (l m : A) :
 **A mover distinct from the whole and a mover outside it**
 
 G. W. Leibniz · Dissertatio de arte combinatoria · [Leipzig, 1666, sig. A3v, Demonstratio existentiae Dei, ax. 1 and steps 14–19 (PDF 17)](<https://archive.org/details/ita-bnc-mag-00000844-001/page/n16/mode/1up>)
+
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-017) · [本章](../../corpus/systems/Leibniz.md)
 
 Leibniz collects the moving bodies into one whole and invokes a mover distinct from it. A part can be distinct from the whole. The model exhibits that possibility and shows why the inference to an incorporeal mover needs a reason for excluding the parts as movers of the whole. It takes the motion of the whole and its distinct mover for granted.
 
@@ -681,6 +715,8 @@ theorem moverOfWhole {A : Type} (body part moves : A → Prop) (c : A)
 
 G. W. Leibniz · Meditationes de cognitione, veritate et ideis · [1684, Janet I (1900), pp. 621–622, paragraph beginning Obscura est notio](<https://la.wikisource.org/wiki/Meditationes_de_cognitione%2C_veritate_et_ideis#:~:text=non%20vero%20notis%20enuntiabilibus>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-018) · [本章](../../corpus/systems/Leibniz.md)
+
 A person recognizes red yet may have to show it to someone else to convey the distinction. Under the assumption that discriminating marks exist, a comparison that eludes all the marks one can state requires some mark one cannot state. This distinguishes the performance of recognition from an explicit analysis of its basis.
 
 > non vero notis enuntiabilibus
@@ -722,6 +758,8 @@ theorem discriminatingMarks {X K : Type} (has : K → X → Prop) (say : K → P
 **A nonextended constituent**
 
 G. W. Leibniz · La Monadologie · [§§1–3, Janet I, p. 707](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=aggregatum%20des%20simples>)
+
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-019) · [本章](../../corpus/systems/Leibniz.md)
 
 Leibniz defines a composite as an aggregate of simples. This supplies a simple constituent once a composite is granted. Since extension would allow division into parts, the same constituent must lack extension. The aggregate premise already makes a commitment about what constitutes a composite.
 
@@ -765,7 +803,9 @@ theorem constituent {A : Type} (composite simple extended : A → Prop)
 
 G. W. Leibniz · La Monadologie · [§§7, 10–11, Janet I, pp. 707–708](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=un%20principe%20interne>)
 
-Leibniz argues that a created monad undergoes continual change yet nothing can enter it from outside. What can account for its natural changes? The proof starts by granting some principle of change, then checks its relation to the monad in question.
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-020) · [本章](../../corpus/systems/Leibniz.md)
+
+Leibniz traces the natural changes of each created monad to an internal principle. The proof assumes that each such change has a source and uses the exclusion of outside influence to locate that source within the monad.
 
 > un principe interne
 
@@ -805,6 +845,8 @@ theorem sourceOfChange {A K : Type} (S C : A → Prop)
 **One and the same created simple**
 
 G. W. Leibniz · La Monadologie · [§§1–3, 7, 10–11, Janet I, pp. 707–708](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=les%20changements%20naturels>)
+
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-021) · [本章](../../corpus/systems/Leibniz.md)
 
 Combining the opening account of composition with the later account of change requires both to concern the same created simple. The argument takes the constituent found in LBN-019 and applies LBN-020 to it. The restriction to creatures matters because the premise of continual change concerns created beings.
 
@@ -852,6 +894,8 @@ theorem createdSimple {A K : Type} (B S X C : A → Prop) (P : A → A → Prop)
 
 G. W. Leibniz · La Monadologie · [§§32, 36–37, Janet I, pp. 712–713](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=contingents%20ant%C3%A9rieurs>)
 
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-022) · [本章](../../corpus/systems/Leibniz.md)
+
 Each contingent detail can lead back to another that invites the same analysis. The example indexes these reasons backwards and gives each member a further reason without ever reaching a terminal member. It tests the pointwise requirement alone. Asking for the sufficient reason of the whole series adds a different demand.
 
 > contingents antérieurs
@@ -890,6 +934,8 @@ theorem localReasons :
 **A final ground and the division of beings**
 
 G. W. Leibniz · La Monadologie · [§§36–38, Janet I, pp. 712–713](<https://fr.wikisource.org/wiki/Monadologie_%28%C3%89dition_Janet,_1900%29#:~:text=une%20substance%20n%C3%A9cessaire>)
+
+[逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-023) · [本章](../../corpus/systems/Leibniz.md)
 
 Section 38 locates the last reason in a necessary substance. The reconstruction posits a final ground for the series and uses the assumption that whatever lacks necessity is contingent. That assumption supplies the extra step in LBN-014 from the exclusion of further reasons to necessity. Uniqueness is pursued in the next section.
 

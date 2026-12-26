@@ -46,6 +46,8 @@
 
 Benedictus de Spinoza · Ethica · [Ip1 · Id3, Id5](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit60>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-001) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip1](../ETHICA.md#ip1)
 
 Definitions 3 and 5 give the mode a bearer through which it is conceived. The proof reads priority in nature as this dependence together with the absence of the reverse dependence.
@@ -85,6 +87,8 @@ theorem p1Priority {X A E : Type} {m : P1Lang X A E} {x : X} (mode : m.Mode x) :
 **Disjoint attributes and shared ground**
 
 Benedictus de Spinoza · Ethica · [Ip2 · Id3](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit62>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-002) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip2](../ETHICA.md#ip2)
 
@@ -131,6 +135,8 @@ theorem p1Apart {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
 
 Benedictus de Spinoza · Ethica · [Ip3 · Ia4–5](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit67>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-003) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip3](../ETHICA.md#ip3)
 
 Axiom 5 rules out understanding either thing through the other. Axiom 4 requires just such dependence for an effect on its cause.
@@ -171,6 +177,8 @@ theorem p1NoCommon {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
 **The sources of individuation**
 
 Benedictus de Spinoza · Ethica · [Ip4 · Ia1, Id3–5](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit72>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-004) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip4](../ETHICA.md#ip4)
 
@@ -216,6 +224,8 @@ theorem p1Distinction {X A E : Type} {m : P1Lang X A E} {x y : X}
 
 Benedictus de Spinoza · Ethica · [Ip5 dem. · Ip4, Ip1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem86>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-005) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip5](../ETHICA.md#ip5)
 
 Proposition 5 sets affections aside because substance is prior to them. The proof represents the force of that step by discard, which excludes individuation solely by modifications.
@@ -257,6 +267,8 @@ theorem p1Distinguish {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x y : X}
 **A common attribute and identity of substance**
 
 Benedictus de Spinoza · Ethica · [Ip5 · Id4, Ip4](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit84>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-006) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip5](../ETHICA.md#ip5)
 
@@ -301,6 +313,8 @@ theorem p1Shared {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) 
 **Why one substance cannot produce another**
 
 Benedictus de Spinoza · Ethica · [Ip6 · Ip2–3, Ip5](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit96>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-007) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip6](../ETHICA.md#ip6)
 
@@ -348,6 +362,8 @@ theorem p1NoProduction {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m
 
 Benedictus de Spinoza · Ethica · [Ip6c, second proof · Ia4, Id3](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#cor102>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-008) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip6](../ETHICA.md#ip6)
 
 The alternative demonstration of the corollary asks how a substance caused from outside could be conceived through itself. This route uses conceptual dependence without a comparison of attributes.
@@ -387,6 +403,8 @@ theorem p1External {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x y : X} (s
 **Existence belongs to the nature of substance**
 
 Benedictus de Spinoza · Ethica · [Ip7 · Ip6c, Id1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem114>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-009) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip7](../ETHICA.md#ip7)
 
@@ -429,6 +447,8 @@ theorem p1Being {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x : X} (sx : m
 
 Benedictus de Spinoza · Ethica · [Ip7 and Ip11 dem. 1 · Ia7](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#dem250>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-010) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip7](../ETHICA.md#ip7)
 
 The opening proof of proposition 11 uses axiom 7 to move from conceivable absence to an essence that fails to involve existence. The formal result gives this argument for any substance under proposition 7.
@@ -468,6 +488,8 @@ theorem p1Necessity {X A E : Type} {m : P1Lang X A E} (h : P1Base m) {x : X} (sx
 **A limit would require a second substance**
 
 Benedictus de Spinoza · Ethica · [Ip8 · Id2, Ip5, Ip7](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit119>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-011) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip8](../ETHICA.md#ip8)
 
@@ -511,6 +533,8 @@ theorem p1Unbounded {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Ke
 **Greater reality as strict inclusion**
 
 Benedictus de Spinoza · Ethica · [Ip9 · Id4](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit216>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-012) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip9](../ETHICA.md#ip9)
 
@@ -556,9 +580,11 @@ theorem p1Reality {X A E : Type} (m : P1Lang X A E) (reality : X → E → Prop)
 
 Benedictus de Spinoza · Ethica · [Ip10 · Id3–4](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit219>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-013) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip10](../ETHICA.md#ip10)
 
-The proof proceeds from what constitutes the essence of substance to independent conception. The transfer premise says how dependence on another attribute would involve a distinct bearer.
+The proof proceeds from what constitutes the essence of substance to independent conception. The transfer premise says that if an attribute depends on another, its bearer must be conceived through something distinct from itself.
 
 > Unumquodque unius substantiae attributum per se concipi debet.
 
@@ -580,7 +606,7 @@ Suppose that whenever an attribute needs a different attribute, its bearer is co
 
 **Scope of the reconstruction**
 
-The transfer from a second attribute to a second bearer requires a premise. The conclusion places a restriction on needs without requiring self-dependence.
+A separate premise connects dependence between attributes to the way a bearer is conceived. The conclusion places a restriction on needs without requiring self-dependence.
 
 [Lean 4 · p1Attribute](../../corpus/chapters/Spinoza.lean#L165)
 
@@ -598,6 +624,8 @@ theorem p1Attribute {X A E : Type} {m : P1Lang X A E}
 **The first demonstration of divine necessity**
 
 Benedictus de Spinoza · Ethica · [Ip11 dem. 1 · Id6, Ip7, Ia7](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit248>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-014) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip11](../ETHICA.md#ip11)
 
@@ -638,6 +666,8 @@ theorem p1God {X A E : Type} {m : P1Lang X A E} (h : P1Base m) : m.Necessary m.g
 **An attribute cannot license partition**
 
 Benedictus de Spinoza · Ethica · [Ip12 · Ip6–7](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit341>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-015) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip12](../ETHICA.md#ip12)
 
@@ -684,6 +714,8 @@ theorem p1Partition {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
 
 Benedictus de Spinoza · Ethica · [Ip13 · Ip5, Ip7, Ip11](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit358>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-016) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip13](../ETHICA.md#ip13)
 
 Spinoza asks whether the parts would retain absolutely infinite nature. The proof encodes the consequences of each answer, including the assumption that loss of this nature would make divine absence conceivable.
@@ -727,6 +759,8 @@ theorem p1Indivisible {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.
 
 Benedictus de Spinoza · Ethica · [Ip14 dem., first step · Id6, Ip5, Ip11](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit375>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-017) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip14](../ETHICA.md#ip14)
 
 A second substance would disclose an attribute which cannot be denied of God. The model supplies coverage of attributes and uses Key to move from overlap to identity.
@@ -768,6 +802,8 @@ theorem p1Actual {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) 
 **No second conceivable substance**
 
 Benedictus de Spinoza · Ethica · [Ip14 dem., second step](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit375>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-018) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip14](../ETHICA.md#ip14)
 
@@ -811,6 +847,8 @@ theorem p1Unique {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key) 
 
 Benedictus de Spinoza · Ethica · [Ip15 dem. · Ia1, Id3, Id5, Ip14](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit394>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-019) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip15](../ETHICA.md#ip15)
 
 The argument turns on everything being in itself or in another. The division premise classifies each case and definition 5 locates the mode in its substantial bearer.
@@ -852,6 +890,8 @@ theorem p1Dependence {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.K
 **Being in God and conception through God**
 
 Benedictus de Spinoza · Ethica · [Ip15](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit394>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-020) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip15](../ETHICA.md#ip15)
 
@@ -896,6 +936,8 @@ theorem p1Clauses {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
 
 Benedictus de Spinoza · Ethica · [Ip5 · Ip11, Ip14–15](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit84>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-021) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip5](../ETHICA.md#ip5)
 
 The two samples vary the status of a candidate while retaining the listed premises. They test the assumptions used to read proposition 5. The text offers no enumeration of such models.
@@ -920,7 +962,7 @@ Each setting of the sample’s two-valued parameter satisfies every Part I base 
 
 **Scope of the reconstruction**
 
-The parameter varies the role of the second candidate. These finite examples test joint satisfiability of the selected premises.
+The parameter varies the role of the second candidate. Each model has two objects and an infinite range of attribute indices. Both satisfy the selected premises.
 
 [Lean 4 · p1Variants](../../corpus/chapters/Spinoza.lean#L247)
 
@@ -933,6 +975,8 @@ theorem p1Variants (two : Bool) : P1Base (p1Sample two)
 **Different profiles can share an attribute**
 
 Benedictus de Spinoza · Ethica · [Ip5 · Ip11, Ip14–15](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit84>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-022) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip5](../ETHICA.md#ip5)
 
@@ -978,9 +1022,11 @@ theorem p1Overlap :
 
 Benedictus de Spinoza · Ethica · [Ip5 · Id4](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit84>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-023) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip5](../ETHICA.md#ip5)
 
-Attribute 1 belongs to both bearers of different essences. Altering the assignment of attributes to essences cannot make that assignment single valued in this example.
+Attribute 1 belongs to two substances with different essences. Any function assigning an essence to that attribute must therefore give the wrong answer for at least one of its bearers.
 
 > In rerum natura non possunt dari duae, aut plures substantiae ejusdem naturae, sive attributi.
 
@@ -1017,6 +1063,8 @@ theorem p1NoKey :
 **Inherence without identity**
 
 Benedictus de Spinoza · Ethica · [Ip15 · Id5](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit394>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-024) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip15](../ETHICA.md#ip15)
 
@@ -1062,6 +1110,8 @@ theorem p1DistinctMode :
 
 Benedictus de Spinoza · Ethica · [Ip16, Ip16c1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit542>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-025) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip16](../ETHICA.md#ip16)
 
 The proof compares the consequences of a definition with what follows from divine nature. Coverage of the whole intelligible field and the move to efficient causation enter separately.
@@ -1102,6 +1152,8 @@ theorem p1Consequence {X A E : Type} {m : P1Lang X A E} (f : P1Flow m)
 
 Benedictus de Spinoza · Ethica · [Ip16 dem.](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit542>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-026) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip16](../ETHICA.md#ip16)
 
 The parenthesis in proposition 16 specifies everything falling under infinite intellect. The successor function shows why an infinite collection alone would leave that scope unsettled.
@@ -1139,6 +1191,8 @@ theorem p1Omission :
 **Acting by nature without external constraint**
 
 Benedictus de Spinoza · Ethica · [Ip17 · Ip11, Ip15–16, Id7](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit563>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-027) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip17](../ETHICA.md#ip17)
 
@@ -1183,6 +1237,8 @@ theorem p1NoConstraint {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m
 
 Benedictus de Spinoza · Ethica · [Ip18 · Ip14–15, Ip16c1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit665>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-028) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip18](../ETHICA.md#ip18)
 
 The text first locates the effects in God and then excludes any other substance. The theorem keeps these two grounds of immanence visible.
@@ -1226,6 +1282,8 @@ theorem p1Immanent {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key
 **Eternity of God and of each attribute**
 
 Benedictus de Spinoza · Ethica · [Ip19 · Id4, Id8, Ip7](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit676>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-029) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip19](../ETHICA.md#ip19)
 
@@ -1272,6 +1330,8 @@ theorem p1Eternal {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
 **Coincidence of the explanatory attributes**
 
 Benedictus de Spinoza · Ethica · [Ip20 · Id8, Ip19](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit695>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-030) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip20](../ETHICA.md#ip20)
 
@@ -1321,6 +1381,8 @@ theorem p1Identity {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
 
 Benedictus de Spinoza · Ethica · [Ip21 dem. · Id2](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit712>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-031) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip21](../ETHICA.md#ip21)
 
 In the example of thought and the idea of God, a boundary would leave thought without that idea. Separate premises supply the corresponding tests for a limit in kind and a limit in duration.
@@ -1364,6 +1426,8 @@ theorem p1Immediate {W : Type} (source result : W → Prop) (bounded ends : Prop
 **Consequences through an infinite modification**
 
 Benedictus de Spinoza · Ethica · [Ip22 · Ip21](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit758>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-032) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip22](../ETHICA.md#ip22)
 
@@ -1411,6 +1475,8 @@ theorem p1Mediated {W : Type} (source modification result : W → Prop) (bounded
 
 Benedictus de Spinoza · Ethica · [Ip23 · Ip15, Ip21–22](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit764>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-033) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip23](../ETHICA.md#ip23)
 
 The proof works back to an attribute through which a mode is understood. The theorem keeps that attribute fixed and separates the choice of route from the premise about the intervening modification’s necessary infinite existence.
@@ -1436,7 +1502,7 @@ immediate x a ∨ ∃ y, byMode x y a) ⟶ (∀ x y a, unlimited x ⟶ byMode x 
 
 **Back-translation**
 
-Under the Part I rules and key, take necessarily infinite modes conceived through God to have an attribute route. Assume each route is immediate or mediated, with a necessarily infinite mode as intermediary for any such mediated effect. Every actual necessarily infinite mode then follows through a divine attribute immediately or through a necessarily infinite mode of that same attribute.
+Assume the Part I rules and the attribute key. Suppose each infinite mode that exists necessarily and is conceived through God follows from a divine attribute. Every derivation through an attribute is immediate or mediated. If the effect is infinite and exists necessarily, any intermediary is itself an infinite mode that exists necessarily. Then each actual infinite mode that exists necessarily follows from a divine attribute either immediately or through an infinite mode that exists necessarily under that same attribute.
 
 **Scope of the reconstruction**
 
@@ -1460,6 +1526,8 @@ theorem p1Origin {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
 **Causal dependence without existence by essence**
 
 Benedictus de Spinoza · Ethica · [Ip24 · Id1, Ip14, Ip18](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit784>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-034) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip24](../ETHICA.md#ip24)
 
@@ -1504,6 +1572,8 @@ theorem p1Produced {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key
 
 Benedictus de Spinoza · Ethica · [Ip25s · Ip16](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sch804>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-035) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip25](../ETHICA.md#ip25)
 
 The scholium appeals to proposition 16. Treating the essence as an intelligible object lets the same causal rule apply to the existing thing and to its essence.
@@ -1546,6 +1616,8 @@ theorem p1EssenceCause {X A E : Type} {m : P1Lang X A E} (f : P1Flow m)
 **A particular mode expresses a divine attribute**
 
 Benedictus de Spinoza · Ethica · [Ip25c · Id5, Ip15](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#cor810>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-036) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip25](../ETHICA.md#ip25)
 
@@ -1592,6 +1664,8 @@ theorem p1Expression {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.K
 
 Benedictus de Spinoza · Ethica · [Ip26–27 · Ia3, Ip16, Ip25](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit814>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-037) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip26](../ETHICA.md#ip26)
 
 The determining ground counts as something positive. The model keeps that ground in place across the cases compared and uses its efficacy to fix the operation.
@@ -1636,6 +1710,8 @@ theorem p1Conditioned {X A E D W : Type} {m : P1Lang X A E}
 
 Benedictus de Spinoza · Ethica · [Ip27 · Ia3, Ip26](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit826>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-038) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip27](../ETHICA.md#ip27)
 
 If a thing could undo its determination, some case retaining the determining cause would lack the effect. The proof makes this reading of release explicit.
@@ -1678,6 +1754,8 @@ theorem p1NoRelease {X A E D W : Type} {m : P1Lang X A E}
 
 Benedictus de Spinoza · Ethica · [Ip28 dem. · Ip21–22](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit831>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-039) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip28](../ETHICA.md#ip28)
 
 The proof excludes the unqualified attribute and its necessary infinite modification as immediate sources of a finite thing. The list of available sources is carried by the model.
@@ -1686,7 +1764,7 @@ The proof excludes the unqualified attribute and its necessary infinite modifica
 
 *Conditional inference*
 
-bare absolute attribute · mediated infinite modification · prior determining cause
+bare follows from an attribute’s absolute nature · mediated follows through a modification that exists necessarily and is infinite · prior determining cause
 
 Used by [SPN-040](#spn-040) · [SPN-045](#spn-045)
 
@@ -1699,7 +1777,7 @@ y x
 
 **Back-translation**
 
-Given the order rules, every finite thing has a distinct finite predecessor.
+Suppose each finite thing follows from the absolute nature of an attribute, follows through a modification that exists necessarily and is infinite, or has a distinct finite predecessor. If the first two sources yield only infinite effects and nothing finite is infinite, each finite thing has a distinct finite predecessor.
 
 **Scope of the reconstruction**
 
@@ -1717,6 +1795,8 @@ theorem p1Predecessor {X : Type} (o : P1Order X) {x : X} (finite : o.finite x) :
 **No prescribed finite depth ends the inquiry**
 
 Benedictus de Spinoza · Ethica · [Ip28 dem., iteration](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit831>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-040) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip28](../ETHICA.md#ip28)
 
@@ -1759,6 +1839,8 @@ theorem p1Regress {X : Type} (o : P1Order X) (n : Nat) (x : X)
 
 Benedictus de Spinoza · Ethica · [Ip28 dem., iteration](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit831>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-041) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip28](../ETHICA.md#ip28)
 
 A cycle of two predecessors meets every test of finite depth. This checks how much the iteration captures of the phrase about continuing to infinity.
@@ -1797,6 +1879,8 @@ theorem p1Recurrence :
 **Determination of existence and operation**
 
 Benedictus de Spinoza · Ethica · [Ip29 · Ip15–16, Ip26–27](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit880>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-042) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip29](../ETHICA.md#ip29)
 
@@ -1840,6 +1924,8 @@ theorem p1Determinate {X A E D W : Type} {m : P1Lang X A E} (h : P1Base m) (key 
 **What a true idea can have as its object**
 
 Benedictus de Spinoza · Ethica · [Ip30 · Ia6, Ip14–15](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit916>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-043) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip30](../ETHICA.md#ip30)
 
@@ -1889,6 +1975,8 @@ theorem p1Intellect {X A E I : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.
 
 Benedictus de Spinoza · Ethica · [Ip31 · Ip29s, Id5](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit928>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-044) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip31](../ETHICA.md#ip31)
 
 The text treats actual understanding as a particular way of thinking. Starting from its status as a mode, the proof locates it among what follows from divine nature.
@@ -1930,6 +2018,8 @@ theorem p1NaturaNaturata {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key :
 **A finite or infinite will requires a cause**
 
 Benedictus de Spinoza · Ethica · [Ip32 · Id7, Ip23, Ip28](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit951>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-045) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip32](../ETHICA.md#ip32)
 
@@ -1977,6 +2067,8 @@ theorem p1Will {X : Type} (o : P1Order X) (free : X → Prop)
 
 Benedictus de Spinoza · Ethica · [Ip33 · Ip11, Ip14, Ip29](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit984>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-046) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip33](../ETHICA.md#ip33)
 
 A different order would require a different divine nature. The function law encodes the contested step that one nature fixes one order.
@@ -2020,6 +2112,8 @@ theorem p1SingleOrder {X A E O : Type} {m : P1Lang X A E} (h : P1Base m) (key : 
 
 Benedictus de Spinoza · Ethica · [Ip33 dem., dependence test](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit984>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-047) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip33](../ETHICA.md#ip33)
 
 Replacing the assignment by a relation allows a single substance to support two orders. The sample tests what uniqueness of substance alone contributes.
@@ -2061,6 +2155,8 @@ theorem p1ManyOrders :
 **Power and essence by their causal range**
 
 Benedictus de Spinoza · Ethica · [Ip34 · Ip11, Ip16c1](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit1110>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-048) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip34](../ETHICA.md#ip34)
 
@@ -2108,6 +2204,8 @@ theorem p1PowerProfile {X A E : Type} {m : P1Lang X A E} (h : P1Base m)
 
 Benedictus de Spinoza · Ethica · [Ip35 · Ip34, Ip16](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit1118>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-049) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Ip35](../ETHICA.md#ip35)
 
 The identification of power with essence supplies necessary consequence. The model transfers this consequence to every case retaining the relevant causes.
@@ -2150,6 +2248,8 @@ theorem p1Power {X A E D W : Type} {m : P1Lang X A E} (f : P1Flow m)
 **From determinate expression to some effect**
 
 Benedictus de Spinoza · Ethica · [Ip36 · Ip16, Ip25c, Ip34](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit1123>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-050) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Ip36](../ETHICA.md#ip36)
 
@@ -2195,6 +2295,8 @@ theorem p1Effect {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
 
 Benedictus de Spinoza · Ethica · [I Appendix · Gebhardt II, 80](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#80>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-051) · [本章](../../corpus/systems/Spinoza.md)
+
 To act for an end would involve wanting something one lacks. Whether every proposed end entails lack is precisely what the premise need requires.
 
 > Nam, si Deus propter finem agit, aliquid necessario appetit, quo caret.
@@ -2230,6 +2332,8 @@ theorem p1End {G : Type} (aim lack : G → Prop)
 **The falling stone and an alleged intention**
 
 Benedictus de Spinoza · Ethica · [I Appendix · Gebhardt II, 80–81](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#81>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-052) · [本章](../../corpus/systems/Spinoza.md)
 
 Asked why the wind blew and the passer came, one can trace further causes. A pause in that inquiry supplies no intention. The test states when the same observations fail to distinguish rival accounts and leaves their admissibility to be argued.
 
@@ -2273,6 +2377,8 @@ theorem p1Stone {H V P : Type} (allowed : H → Prop)
 
 Benedictus de Spinoza · Ethica · [IIp1, demonstration from Ip25c](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20I.%20Thought%20is%20an%20attribute%20of%20God%2C%20or%20God>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-053) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp1](../ETHICA.md#iip1)
 
 The proof begins with this or that thought as a mode. To identify the particular attribute expressed, the model restricts the mode as considered to one specified aspect.
@@ -2301,7 +2407,7 @@ Under the Part I rules and key, suppose each thing inhering in a distinct substa
 
 **Scope of the reconstruction**
 
-Calling the specified attribute thought requires identifying the given mode as a thought. The restriction to one aspect supplies that identification.
+The proof identifies the attribute the mode expresses. Reading it as thought requires taking the given mode to be a thought.
 
 [Lean 4 · p2Aspect](../../corpus/chapters/Spinoza.lean#L641)
 
@@ -2317,6 +2423,8 @@ theorem p2Aspect {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
 **Thought and extension of one bearer**
 
 Benedictus de Spinoza · Ethica · [IIp2, with IIp1 and IId1](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20II.%20Extension%20is%20an%20attribute%20of%20God%2C%20or%20God>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-054) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp2](../ETHICA.md#iip2)
 
@@ -2365,6 +2473,8 @@ theorem p2Attributes {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.K
 
 Benedictus de Spinoza · Ethica · [IIp6, demonstration with IIp5 and Ia4](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20VI.%20The%20modes%20of%20any%20given%20attribute%20are%20caused>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-055) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp6](../ETHICA.md#iip6)
 
 Each attribute is conceived through itself. The model uses this to restrict dependence to one attribute and relies on Ia4 to transfer that restriction to causes.
@@ -2407,6 +2517,8 @@ theorem p2Within {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
 
 Benedictus de Spinoza · Ethica · [IIp7, demonstration from Ia4](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20VII.%20The%20order%20and%20connection%20of%20ideas%20is%20the>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-056) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp7](../ETHICA.md#iip7)
 
 The idea of an effect depends on knowledge of its cause. This proves preservation of the causal direction under the map into ideas.
@@ -2448,6 +2560,8 @@ theorem p2Order {X A E I : Type} {m : P1Lang X A E} (h : P1Base m)
 
 Benedictus de Spinoza · Ethica · [IIp7, demonstration and scholium](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20VII.%20The%20order%20and%20connection%20of%20ideas%20is%20the>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-057) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp7](../ETHICA.md#iip7)
 
 The scholium treats a mode and its idea as one thing expressed in two ways. Merely preserving arrows leaves room for an extra connection among ideas, as this example over the natural numbers shows.
@@ -2485,6 +2599,8 @@ theorem p2OrderGap :
 **Human existence and substantial being**
 
 Benedictus de Spinoza · Ethica · [IIp10, via Ip7 and IIa1](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=The%20being%20of%20substance%20does%20not%20appertain%20to%20the%20essence%20of%20man>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-058) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp10](../ETHICA.md#iip10)
 
@@ -2528,6 +2644,8 @@ theorem p2Human {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (x : X)
 
 Benedictus de Spinoza · Ethica · [IIp10c, with Ip15](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=Hence%20it%20follows%2C%20that%20the%20essence%20of%20man%20is%20constituted%20by%20certain%20modifications%20of%20the%20attributes%20of%20God.>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-059) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp10](../ETHICA.md#iip10)
 
 The corollary locates human essence in modifications of divine attributes. The model classifies an existing human as a mode and identifies its bearer.
@@ -2568,6 +2686,8 @@ theorem p2HumanMode {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Ke
 **The finite object of the constitutive idea**
 
 Benedictus de Spinoza · Ethica · [IIp11, demonstration](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XI.%20The%20first%20element%2C%20which%20constitutes%20the%20actual%20being>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-060) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp11](../ETHICA.md#iip11)
 
@@ -2612,6 +2732,8 @@ theorem p2Object {X : Type} (obj actual infinite : X → Prop)
 **How the constitutive object is identified as the body**
 
 Benedictus de Spinoza · Ethica · [IIp13, with IIp11 and IIp12](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XIII.%20The%20object%20of%20the%20idea%20constituting%20the%20human>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-061) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp13](../ETHICA.md#iip13)
 
@@ -2666,6 +2788,8 @@ theorem p2Body {X J : Type} (obj actual infinite : X → Prop)
 
 Benedictus de Spinoza · Ethica · [IIp16, demonstration with Ia4](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XVI.%20The%20idea%20of%20every%20mode%2C%20in%20which%20the>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-062) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp16](../ETHICA.md#iip16)
 
 The affection follows jointly from the affected body and the affecting body. The proof carries each dependence into the content of the idea.
@@ -2706,6 +2830,8 @@ theorem p2Joint {X J : Type} (b x : X) (j : J)
 **Recall through a reinstated bodily disposition**
 
 Benedictus de Spinoza · Ethica · [IIp18, with IIp17c and IIp18s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XVIII.%20If%20the%20human%20body%20has%20once%20been%20affected>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-063) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp18](../ETHICA.md#iip18)
 
@@ -2749,6 +2875,8 @@ theorem p2Memory {T : Type} (link : T → T → Prop) (cue trace recall : T → 
 **Perceiving the ideas of bodily affections**
 
 Benedictus de Spinoza · Ethica · [IIp23, positive argument using IIp22](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XXIII.%20The%20mind%20does%20not%20know%20itself%2C%20except%20in>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-064) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp23](../ETHICA.md#iip23)
 
@@ -2794,6 +2922,8 @@ theorem p2Reflexive {J : Type} (aff perceived reflected : J → Prop) (self : Pr
 
 Benedictus de Spinoza · Ethica · [IIp34, with IIp11c and IIp32](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XXXIV.%20Every%20idea%2C%20which%20in%20us%20is%20absolute%20or>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-065) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp34](../ETHICA.md#iip34)
 
 The qualification concerning God insofar as he constitutes this mind is compressed into the first implication. Truth then follows through the premise from IIp32.
@@ -2831,6 +2961,8 @@ theorem p2True (A G T : Prop) (mind : A → G) (divine : G → T) : A → T
 **The apparent distance of the sun after correction**
 
 Benedictus de Spinoza · Ethica · [IIp35s, with IIp17s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=when%20we%20look%20at%20the%20sun%2C%20we%20imagine%20that%20it%20is%20distant%20from%20us%20about%20two%20hundred%20feet>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-066) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp35](../ETHICA.md#iip35)
 
@@ -2873,6 +3005,8 @@ theorem p2sun (image corrected : Bool → Prop) (seeing : ∀ t, image t)
 
 Benedictus de Spinoza · Ethica · [IIp35s, solar example](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=For%20although%20we%20afterwards%20learn%2C%20that%20the%20sun%20is%20distant%20from%20us%20more%20than%20six%20hundred%20of%20the%20earth%27s%20diameters%2C%20we%20none%20the%20less%20shall%20fancy%20it%20to%20be%20near>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-067) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp35](../ETHICA.md#iip35)
 
 A test confined to apparent nearness must agree before and after the correction. The example isolates why that appearance alone cannot decide whether the observer still errs.
@@ -2913,6 +3047,8 @@ theorem p2ImageTest (image corrected : Bool → Prop) (seeing : ∀ t, image t)
 **Finite consequences of a common notion**
 
 Benedictus de Spinoza · Ethica · [IIp40, with IIp38 and IIp40s1](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XL.%20Whatsoever%20ideas%20in%20the%20mind%20follow%20from%20ideas>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-068) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp40](../ETHICA.md#iip40)
 
@@ -2958,6 +3094,8 @@ theorem p2Common {I : Type} (common equalPart adequate : I → Prop) (R : I → 
 
 Benedictus de Spinoza · Ethica · [IIp41, with IIp40s2 and IIp34](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XLI.%20Knowledge%20of%20the%20first%20kind%20is%20the%20only>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-069) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp41](../ETHICA.md#iip41)
 
 The scholium distinguishes imagination, reason and intuition. The proof needs their coverage to locate error in the first kind, while adequacy suffices to secure truth for the other two.
@@ -2998,6 +3136,8 @@ theorem p2Higher (F S U A G T : Prop)
 **Knowing that one knows**
 
 Benedictus de Spinoza · Ethica · [IIp43, demonstration via IIp34](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=PROP.%20XLIII.%20He%2C%20who%20has%20a%20true%20idea%2C%20simultaneously%20knows>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-070) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp43](../ETHICA.md#iip43)
 
@@ -3043,6 +3183,8 @@ theorem p2Certainty {I : Type} (A G T : I → Prop) (again : I → I)
 
 Benedictus de Spinoza · Ethica · [IIp49, demonstration with IId2](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=This%20affirmation%20involves%20the%20conception%20or%20idea%20of%20a%20triangle%2C%20that%20is%2C%20without%20the%20idea%20of%20a%20triangle%20it%20cannot%20be%20conceived.>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-071) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIp49](../ETHICA.md#iip49)
 
 Affirming the angle sum involves the idea of a triangle, which itself involves that affirmation. The identification of what depends reciprocally uses a further reading of the definition of essence.
@@ -3063,7 +3205,7 @@ assent x ⟶ idea x
 
 **Back-translation**
 
-If each assent and some idea require one another, and any two mutually requiring items are identical, then every assent is an idea.
+Suppose that for each assent there is an idea such that the two require each other. If mutually dependent items are identical, every assent is an idea.
 
 **Scope of the reconstruction**
 
@@ -3083,6 +3225,8 @@ theorem p2Volition {X : Type} (idea assent : X → Prop) (needs : X → X → Pr
 **Mutual dependence without identity**
 
 Benedictus de Spinoza · Ethica · [IIp49, test of the identity step](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=Again%2C%20this%20idea%20of%20a%20triangle%20must%20involve%20this%20same%20affirmation%2C%20namely%2C%20that%20its%20three%20interior%20angles%20are%20equal%20to%20two%20right%20angles.>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-072) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp49](../ETHICA.md#iip49)
 
@@ -3123,6 +3267,8 @@ theorem p2VolitionGap :
 **What an idea produces through a mind**
 
 Benedictus de Spinoza · Ethica · [IIIp1, with IIId1–2 and Ip36](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20I.%20Our%20mind%20is%20in%20certain%20cases%20active%2C%20and>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-073) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIIp1](../ETHICA.md#iiip1)
 
@@ -3169,6 +3315,8 @@ theorem p3Effects {I J : Type} (A : I → Prop) (follows : I → J → Prop)
 
 Benedictus de Spinoza · Ethica · [IIIp2, with IIp6](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20II.%20Body%20cannot%20determine%20mind%20to%20think%2C%20neither%20can>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-074) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp2](../ETHICA.md#iiip2)
 
 The proof restricts the determination of thought to modes of thought and applies the corresponding restriction to motion and rest. The model considers each mode under its specified attribute.
@@ -3214,9 +3362,11 @@ theorem p3Distinct {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
 
 Benedictus de Spinoza · Ethica · [IIIp3, with IIIp1](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=Whatsoever%20therefore%20follows%20from%20the%20nature%20of%20mind%2C%20and%20has%20mind%20for%20its%20proximate%20cause%2C%20through%20which%20it%20must%20be%20understood%2C%20must%20necessarily%20follow%20either%20from%20an%20adequate%20or%20from%20an%20inadequate%20idea.>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-075) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp3](../ETHICA.md#iiip3)
 
-The mind comprises many ideas. The demonstration classifies what follows when the mind is a proximate cause. The revised proof requires an idea of one of the two kinds only for an action or passion under consideration.
+The mind comprises many ideas. The demonstration classifies what follows when the mind is a proximate cause. The formal proof requires an idea of one of the two kinds only for an action or passion under consideration.
 
 > Whatsoever therefore follows from the nature of mind, and has mind for its proximate cause, through which it must be understood, must necessarily follow either from an adequate or from an inadequate idea.
 
@@ -3254,6 +3404,8 @@ theorem p3source (A I Act Pass : Prop) (origin : Act ∨ Pass → A ∨ I)
 **From a common notion to an adequately caused effect**
 
 Benedictus de Spinoza · Ethica · [IIIp1, application of IIp38 and IIp40](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20I.%20Our%20mind%20is%20in%20certain%20cases%20active%2C%20and>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-076) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIIp1](../ETHICA.md#iiip1)
 
@@ -3306,6 +3458,8 @@ theorem p3CommonAction {I J : Type} (common equalPart adequate : I → Prop) (R 
 
 Benedictus de Spinoza · Ethica · [IIIp4, demonstration](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20IV.%20Nothing%20can%20be%20destroyed%2C%20except%20by%20a%20cause>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-077) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp4](../ETHICA.md#iiip4)
 
 The definition affirms the thing’s essence. An internal destroyer would negate that affirmation. Classifying every remaining cause as external requires saying what lies outside the thing.
@@ -3346,6 +3500,8 @@ theorem p3External {C : Type} (inside kills : C → Prop) (E : Prop)
 **Destructive opposition and coexistence**
 
 Benedictus de Spinoza · Ethica · [IIIp5, with IIIp4](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20V.%20Things%20are%20naturally%20contrary%2C%20that%20is%2C%20cannot%20exist>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-078) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIIp5](../ETHICA.md#iiip5)
 
@@ -3390,6 +3546,8 @@ theorem p3Contrary {C : Type} (inside kills together : C → Prop) (E : Prop)
 **The positive step to striving**
 
 Benedictus de Spinoza · Ethica · [IIIp6, with IIIp4–5 and Ip25c, Ip34](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20VI.%20Everything%2C%20in%20so%20far%20as%20it%20is%20in>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-079) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIIp6](../ETHICA.md#iiip6)
 
@@ -3437,6 +3595,8 @@ theorem p3Conatus {C : Type} (inside kills together resists : C → Prop) (E pow
 
 Benedictus de Spinoza · Ethica · [IIIp6, test of the positive step](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20VI.%20Everything%2C%20in%20so%20far%20as%20it%20is%20in>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-080) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp6](../ETHICA.md#iiip6)
 
 The model permits a destructive condition incompatible with the subject while assigning no response to it. This tests the inference after removing the premise about active opposition.
@@ -3457,7 +3617,7 @@ together c) ∧ ∃ c, kills c ∧ ¬ resists c
 
 **Back-translation**
 
-A two-candidate model can have power and some coexistence, with everything coexisting internal and every destroyer excluded from both, yet have a destroyer that meets no resistance.
+In a model with two candidates, a thing can have power and coexist with at least one candidate. All candidates that can coexist with it are internal. No destroyer is internal or can coexist with it, yet at least one destroyer meets no resistance.
 
 **Scope of the reconstruction**
 
@@ -3478,6 +3638,8 @@ theorem p3ConatusGap :
 **Striving and actual essence under an identity condition**
 
 Benedictus de Spinoza · Ethica · [IIIp7, with IIIp6 and Ip29, Ip36](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20VII.%20The%20endeavour%2C%20wherewith%20everything%20endeavours%20to%20persist%20in>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-081) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIIp7](../ETHICA.md#iiip7)
 
@@ -3532,6 +3694,8 @@ theorem p3Essence {P F C : Type} (essence effort : P) (gives : P → F → Prop)
 
 Benedictus de Spinoza · Ethica · [IIIp8, with IIIp4](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20VIII.%20The%20endeavour%2C%20whereby%20a%20thing%20endeavours%20to%20persist>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-082) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp8](../ETHICA.md#iiip8)
 
 An expiry determined by the thing’s own power would put the cause of destruction within it. The theorem tests only the exclusion of that deadline.
@@ -3578,6 +3742,8 @@ theorem p3Indefinite {C : Type} (inside kills : C → Prop) (E : Prop)
 
 Benedictus de Spinoza · Ethica · [IIIp8, test of duration](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20VIII.%20The%20endeavour%2C%20whereby%20a%20thing%20endeavours%20to%20persist>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-083) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp8](../ETHICA.md#iiip8)
 
 A life can end through an external cause even though striving fixes no terminal date. One time step suffices to separate those claims.
@@ -3621,6 +3787,8 @@ theorem p3FiniteLife :
 
 Benedictus de Spinoza · Ethica · [IIIp9, via IIIp7 and IIp23](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20IX.%20The%20mind%2C%20both%20in%20so%20far%20as%20it>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-084) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp9](../ETHICA.md#iiip9)
 
 The text includes both clear and confused ideas in the mind’s striving. This proof transfers awareness of essence to awareness of striving by the identity obtained earlier.
@@ -3648,7 +3816,7 @@ aff j ⟶ perceived j) ⟶ (∀ j, perceived j ⟶ reflected j) ⟶ (∀ j, aff 
 
 **Back-translation**
 
-Under the same resistance, consequence and identity rules that identify striving with essence, suppose some affection occurs, every affection is perceived and perception leads to reflection. If reflection on an affection gives awareness of essence, the mind is aware of its striving.
+Assume the conditions of SPN-081, including the affirmation of essence and the thing’s possession of power. They identify striving with actual essence. Suppose some bodily affection occurs, every affection is perceived and perception leads to reflection. If reflection on any bodily affection gives the mind awareness of its essence, the mind is aware of its striving.
 
 **Scope of the reconstruction**
 
@@ -3676,6 +3844,8 @@ theorem p3Awareness {P F J C : Type} (essence effort : P) (gives : P → F → P
 **Directions of change in bodily and mental power**
 
 Benedictus de Spinoza · Ethica · [IIIp11 and scholium, with IIp7](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20XI.%20Whatsoever%20increases%20or%20diminishes%2C%20helps%20or%20hinders%20the>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-085) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIIp11](../ETHICA.md#iiip11)
 
@@ -3727,6 +3897,8 @@ theorem p3Transition {C I B M : Type} (idea : C → I) (image : B → M)
 
 Benedictus de Spinoza · Ethica · [IIIp14, with IIp18](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20XIV.%20If%20the%20mind%20has%20once%20been%20affected%20by>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-086) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp14](../ETHICA.md#iiip14)
 
 Earlier co-affection supplies a link. Recalling the companion image revives the affect only under the added premise relating recall to renewed affect.
@@ -3772,6 +3944,8 @@ theorem p3Association {T : Type} (link : T → T → Prop) (cue trace recall : T
 **A neutral cue and an accidental affective cause**
 
 Benedictus de Spinoza · Ethica · [IIIp15, with IIIp14](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20XV.%20Anything%20can%2C%20accidentally%2C%20be%20the%20cause%20of%20pleasure%2C>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-087) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIIp15](../ETHICA.md#iiip15)
 
@@ -3819,6 +3993,8 @@ theorem p3Accident {T : Type} (link : T → T → Prop) (cue trace recall : T �
 **Imitation of affects and prior neutrality**
 
 Benedictus de Spinoza · Ethica · [IIIp27, with IIp16–17](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20XXVII.%20By%20the%20very%20fact%20that%20we%20conceive%20a>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-088) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIIp27](../ETHICA.md#iiip27)
 
@@ -3874,6 +4050,8 @@ theorem p3Imitation {X J F : Type} (b x : X) (j : J)
 
 Benedictus de Spinoza · Ethica · [IIIp58, with IIIp53 and IIp43](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20LVIII.%20Besides%20pleasure%20and%20desire%2C%20which%20are%20passivities%20or>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-089) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp58](../ETHICA.md#iiip58)
 
 Reflection on adequate understanding supplies an instance of active joy once rejoicing in that awareness is granted. The other part of the proposition concerns desire.
@@ -3919,6 +4097,8 @@ theorem p3ActiveJoy {I : Type} (A G T : I → Prop) (again : I → I)
 
 Benedictus de Spinoza · Ethica · [IIIp59, with IIIp11s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=PROP.%20LIX.%20Among%20all%20the%20emotions%20attributable%20to%20the%20mind>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-090) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IIIp59](../ETHICA.md#iiip59)
 
 The proof appeals to the earlier classification of affects. Sadness involves a decrease in power, which is excluded in the respect in which the mind acts.
@@ -3960,6 +4140,8 @@ theorem p3ActiveKinds {F : Type} (act joy desire pain loss : F → Prop)
 
 Benedictus de Spinoza · Ethica · [IVp3, IVa1](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20III.%20The%20force%20whereby%20a%20man%20persists%20in%20existing%20is%20limited%2C%20and>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-091) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IVp3](../ETHICA.md#ivp3)
 
 The argument repeatedly introduces a more powerful external thing. Iteration gives paths of any finite length. The relation itself needs a reading as greater power to exclude cycles.
@@ -3997,6 +4179,8 @@ theorem p4outside {X : Type} (R : X → X → Prop) (next : ∀ x, ∃ y, R x y)
 **Bodily opposition and the force of a checking affect**
 
 Benedictus de Spinoza · Ethica · [IVp7 and corollary, IIp12, IIIp5](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20VII.%20An%20emotion%20can%20only%20be%20controlled%20or%20destroyed%20by%20another%20emotion>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-092) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IVp7](../ETHICA.md#ivp7)
 
@@ -4044,6 +4228,8 @@ theorem p4check {B F : Type} (body : F → B) (affect : F → Prop)
 **Truth considered apart from affective force**
 
 Benedictus de Spinoza · Ethica · [IVp14, IVp7–8](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20XIV.%20A%20true%20knowledge%20of%20good%20and%20evil%20cannot%20check%20any%20emotion>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-093) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IVp14](../ETHICA.md#ivp14)
 
@@ -4094,9 +4280,11 @@ theorem p4truth {B F : Type} (body : F → B) (affect : F → Prop)
 
 Benedictus de Spinoza · Ethica · [IVp15, IVp3 and IVp7](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20XV.%20Desire%20arising%20from%20the%20knowledge%20of%20good%20and%20bad%20can%20be>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-094) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IVp15](../ETHICA.md#ivp15)
 
-A stronger opposing desire may arise from external causes. The proof gives an upper bound and adds a sufficient condition for that desire actually to check another.
+A stronger opposing desire may arise from external causes. The proof assumes an upper bound on the force of the desire arising from knowledge and an opponent exceeding that bound. It also assumes that a stronger opposing desire checks the weaker one.
 
 > PROP. XV. Desire arising from the knowledge of good and bad can be quenched or checked by many of the other desires arising from the emotions whereby we are assailed.
 
@@ -4137,6 +4325,8 @@ theorem p4overcome {F : Type} (intensity : F → Nat) (opposes checks : F → F 
 
 Benedictus de Spinoza · Ethica · [IVp7, IVp15](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20VII.%20An%20emotion%20can%20only%20be%20controlled%20or%20destroyed%20by%20another%20emotion>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-095) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IVp7](../ETHICA.md#ivp7)
 
 The numerical example satisfies the necessary condition of opposition and superior force while allowing a stronger opponent that fails to check. It tests the converse needed in the preceding calculation.
@@ -4176,6 +4366,8 @@ theorem p4forceGap :
 
 Benedictus de Spinoza · Ethica · [IVp23, IVd8, IIIp1 and IIIp3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20XXIII.%20Man%2C%20in%20so%20far%20as%20he%20is%20determined%20to%20a%20particular>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-096) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IVp23](../ETHICA.md#ivp23)
 
 The question concerns acting from virtue in a specified respect. The model restricts its claim to that determination, where action is explained through an adequate idea.
@@ -4198,7 +4390,7 @@ Used by [SPN-097](#spn-097) · [SPN-124](#spn-124)
 
 **Back-translation**
 
-For each determination satisfying the origin, activity and virtue conditions, it is virtuous exactly when adequate, and inadequacy excludes virtue.
+Consider a single determination. Suppose action or passion in this respect requires an adequate or inadequate source. An adequate source yields action, an inadequate one yields passion, and action excludes passion. If virtue consists in acting in this respect, the determination is virtuous exactly when its source is adequate. An inadequate source excludes virtue.
 
 **Scope of the reconstruction**
 
@@ -4216,6 +4408,8 @@ theorem p4virtue (m : P4Motive) :
 **Reason and the pursuit of one's true interest**
 
 Benedictus de Spinoza · Ethica · [IVp24, IVp22c, IIIp3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20XXIV.%20To%20act%20absolutely%20in%20obedience%20to%20virtue%20is%20in%20us%20the>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-097) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IVp24](../ETHICA.md#ivp24)
 
@@ -4260,6 +4454,8 @@ theorem p4reason (m : P4Motive) (reason interest : Prop)
 
 Benedictus de Spinoza · Ethica · [IVp28, IVp26–27, Ip15](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20XXVIII.%20The%20mind%27s%20highest%20good%20is%20the%20knowledge%20of%20God%2C%20and%20the>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-098) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IVp28](../ETHICA.md#ivp28)
 
 The text identifies the greatest object of understanding. The rule moving from conceptual dependence to a ranking of cognitive goods is a substantive interpretation.
@@ -4284,7 +4480,7 @@ m.conceivable m.god ∧ ∀ x, m.conceivable x ⟶ below x m.god
 
 **Back-translation**
 
-Under the Part I rules and attribute key, assume God is conceivable and conception through another places the dependent object at or below the other in cognitive value. God is conceivable and ranks at least as high as every conceivable object.
+Under the Part I rules and attribute key, assume God is conceivable and every conceivable object ranks in cognitive value at or below whatever it is conceived through. Then God is conceivable and ranks at least as high as every conceivable object.
 
 **Scope of the reconstruction**
 
@@ -4304,6 +4500,8 @@ theorem p4highest {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
 **One highest good available to all**
 
 Benedictus de Spinoza · Ethica · [IVp36, IVp28, IIp47](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20XXXVI.%20The%20highest%20good%20of%20those%20who%20follow%20virtue%20is%20common%20to>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-099) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IVp36](../ETHICA.md#ivp36)
 
@@ -4350,6 +4548,8 @@ theorem p4shared {X A E H : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key
 
 Benedictus de Spinoza · Ethica · [IVp35, IVp19 and IVp31c](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20XXXV.%20In%20so%20far%20only%20as%20men%20live%20in%20obedience%20to%20reason>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-100) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IVp35](../ETHICA.md#ivp35)
 
 The proof asks how the good judged under reason benefits others. The model explicitly moves from a sound rational judgment to a good helpful to each person.
@@ -4394,6 +4594,8 @@ theorem p4agreement {H D : Type} (reason : H → Prop) (does : H → D → Prop)
 
 Benedictus de Spinoza · Ethica · [IVp37, IVp35c1 and IVp26](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20XXXVII.%20The%20good%20which%20every%20man%2C%20who%20follows%20after%20virtue%2C%20desires%20for>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-101) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IVp37](../ETHICA.md#ivp37)
 
 Others who live by reason are useful to each person. The model needs a further practical step from recognizing that benefit to wishing that others understand.
@@ -4419,7 +4621,7 @@ Used by [SPN-103](#spn-103) · [SPN-123](#spn-123)
 
 **Back-translation**
 
-Given the motive conditions, identify reason with adequacy and let virtue imply self-interest. If each person’s rational life is useful, reason seeks that life for each useful person, and this entails seeking their understanding, virtue leads one to seek understanding for everyone.
+Under the motive conditions, suppose acting by reason is equivalent to having an adequate source and virtue entails pursuing one’s own interest. Suppose everyone’s living by reason benefits us. When guided by reason, we wish others to live by reason whenever their doing so benefits us. If wishing this for someone leads us to seek understanding for them, virtue leads us to seek understanding for everyone.
 
 **Scope of the reconstruction**
 
@@ -4441,6 +4643,8 @@ theorem p4others {H : Type} (m : P4Motive) (reason interest : Prop)
 **Common access without mutual concern**
 
 Benedictus de Spinoza · Ethica · [IVp36–37](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20XXXVI.%20The%20highest%20good%20of%20those%20who%20follow%20virtue%20is%20common%20to>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-102) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IVp36](../ETHICA.md#ivp36)
 
@@ -4480,6 +4684,8 @@ theorem p4shareGap :
 **Common law without fear as motive**
 
 Benedictus de Spinoza · Ethica · [IVp73, IVp37s2 and IVp63](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20LXXIII.%20The%20man%2C%20who%20is%20guided%20by%20reason%2C%20is%20more%20free%20in>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-103) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IVp73](../ETHICA.md#ivp73)
 
@@ -4530,6 +4736,8 @@ theorem p4citizen {H : Type} (m : P4Motive) (reason interest : Prop)
 
 Benedictus de Spinoza · Ethica · [IVp73](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20LXXIII.%20The%20man%2C%20who%20is%20guided%20by%20reason%2C%20is%20more%20free%20in>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-104) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · IVp73](../ETHICA.md#ivp73)
 
 Preserving every solitary opportunity and adding a cooperative one gives one sufficient interpretation of greater freedom. Spinoza’s proof does not supply a list of opportunities.
@@ -4569,6 +4777,8 @@ theorem p4civilPower {D : Type} (alone civic : D → Prop)
 **What clarity excludes in a given determination**
 
 Benedictus de Spinoza · Ethica · [Vp3, IIp21s, IIIp3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20III.%20An%20emotion%2C%20which%20is%20a%20passion%2C%20ceases%20to%20be%20a%20passion>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-105) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp3](../ETHICA.md#vp3)
 
@@ -4612,6 +4822,8 @@ theorem p5clear (m : P4Motive) (clear : Prop) (identify : clear → m.adequate) 
 
 Benedictus de Spinoza · Ethica · [Vp4c and scholium, Vp3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=Hence%20it%20follows%20that%20there%20is%20no%20emotion%2C%20whereof%20we%20cannot%20form%20some%20clear%20and%20distinct%20conception.>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-106) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp4](../ETHICA.md#vp4)
 
 Spinoza first appeals to what is common in bodily affections. The corollary then asks what clear conception we can form of each affect. Applying Vp3 to that aspect keeps the conclusion within the same possible circumstance.
@@ -4635,7 +4847,7 @@ w) ⟶ (∀ d w, clear d w ⟶ (m d w).adequate) ⟶ ∀ f, ∃ d w, aspect f d 
 
 **Back-translation**
 
-Suppose each affect has some aspect clearly understood in a circumstance admissible for that affect. For every aspect and circumstance, clear understanding there entails adequacy there. Each affect then has some aspect free of passivity in a circumstance admissible for it.
+Suppose that for each affect there is an admissible circumstance in which some aspect of that affect is clearly and distinctly understood. In each aspect and circumstance, such understanding entails adequacy, adequacy entails activity, and activity excludes passivity. Then for each affect some aspect is free of passivity in a circumstance admissible for that affect.
 
 **Scope of the reconstruction**
 
@@ -4656,6 +4868,8 @@ theorem p5aspects {F D W : Type} (aspect : F → D → Prop) (possible : F → W
 **Partial understanding and a residual passion**
 
 Benedictus de Spinoza · Ethica · [Vp4s, Vp3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20IV.%20There%20is%20no%20modification%20of%20the%20body%2C%20whereof%20we%20cannot%20form>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-107) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp4](../ETHICA.md#vp4)
 
@@ -4695,6 +4909,8 @@ theorem p5partial :
 **Referring images to the idea of God**
 
 Benedictus de Spinoza · Ethica · [Vp14, Vp4 and Ip15](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XIV.%20The%20mind%20can%20bring%20it%20about%2C%20that%20all%20bodily%20modifications%20or>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-108) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp14](../ETHICA.md#vp14)
 
@@ -4741,6 +4957,8 @@ theorem p5towards {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
 **Self-understanding and love toward God**
 
 Benedictus de Spinoza · Ethica · [Vp15, Vp14, IIIp53 and III Definitions of the Affects 6](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XV.%20He%20who%20clearly%20and%20distinctly%20understands%20himself%20and%20his%20emotions%20loves>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-109) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp15](../ETHICA.md#vp15)
 
@@ -4789,6 +5007,8 @@ theorem p5self {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
 
 Benedictus de Spinoza · Ethica · [Vp17c, Ip20c2 and III Definitions of the Affects 2–3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=Strictly%20speaking%2C%20God%20does%20not%20love%20or%20hate%20anyone.>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-110) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp17](../ETHICA.md#vp17)
 
 A transition to greater or lesser perfection is excluded for God. The corollary applies to love and hatred understood through such transitions.
@@ -4832,6 +5052,8 @@ theorem p5transition (rise fall joy pain ordinaryLove ordinaryHate : Prop)
 
 Benedictus de Spinoza · Ethica · [Vp21, IIp17s and IIp18s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXI.%20The%20mind%20can%20only%20imagine%20anything%2C%20or%20remember%20what%20is%20past>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-111) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp21](../ETHICA.md#vp21)
 
 The mind conceives bodily affections as actual only while its own body endures. Spinoza uses this restriction for imagination, then for recollection through the connection of images.
@@ -4872,6 +5094,8 @@ theorem p5memory {T : Type} (body images recalls : T → Prop)
 **An eternal aspect of mind**
 
 Benedictus de Spinoza · Ethica · [Vp23, Vp22 and IIp13](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXIII.%20The%20human%20mind%20cannot%20be%20absolutely%20destroyed%20with%20the%20body%2C%20but>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-112) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp23](../ETHICA.md#vp23)
 
@@ -4916,6 +5140,8 @@ theorem p5remains {I : Type} (expresses inMind necessary eternal : I → Prop)
 **Eternity distinguished from persistence of memory**
 
 Benedictus de Spinoza · Ethica · [Vp23s, Vp21 and Vp34s](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=Yet%20it%20is%20not%20possible%20that%20we%20should%20remember%20that%20we%20existed%20before%20our%20body%2C%20for%20our%20body%20can%20bear%20no%20trace%20of%20such%20existence%2C%20neither%20can%20eternity%20be%20defined%20in%20terms%20of%20time%2C%20or%20have%20any%20relation%20to%20time.>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-113) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp23](../ETHICA.md#vp23)
 
@@ -4964,6 +5190,8 @@ theorem p5duration {I T : Type} (expresses inMind necessary eternal : I → Prop
 
 Benedictus de Spinoza · Ethica · [Vp25, Vp24, IVp28 and IIp40s2](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXV.%20The%20highest%20endeavour%20of%20the%20mind%2C%20and%20the%20highest%20virtue%20is>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-114) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp25](../ETHICA.md#vp25)
 
 Intuitive knowledge proceeds from attributes to the essences of things. The model assumes that this exercise reaches God and applies the earlier ranking of objects of understanding.
@@ -4987,7 +5215,7 @@ m.conceivable y ⟶ p.below y m.god
 
 **Back-translation**
 
-Under the stated assumptions on the path of knowledge, knowledge of the third kind reaches God, and every conceivable object ranks at or below God.
+Assume the Part I rules and the attribute key. Suppose God is conceivable and each conceivable object ranks in cognitive value at or below whatever it is conceived through. Assume that knowledge of the third kind reaches God. Whenever there is such knowledge, it reaches God and every conceivable object ranks at or below God.
 
 **Scope of the reconstruction**
 
@@ -5005,6 +5233,8 @@ theorem p5third {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
 **Acquiescence in the exercise of understanding**
 
 Benedictus de Spinoza · Ethica · [Vp27, Vp25 and III Definitions of the Affects 25](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXVII.%20From%20this%20third%20kind%20of%20knowledge%20arises%20the%20highest%20possible%20mental>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-115) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp27](../ETHICA.md#vp27)
 
@@ -5028,7 +5258,7 @@ Used by [SPN-117](#spn-117)
 
 **Back-translation**
 
-Under the path assumptions, knowledge of the third kind entails both joy and awareness of one’s own power.
+Under the assumptions of SPN-114, suppose reaching an object at least as high in cognitive value as every conceivable object brings joy, and knowledge of the third kind brings awareness of one’s power. Such knowledge then brings both joy and awareness of one’s power.
 
 **Scope of the reconstruction**
 
@@ -5043,13 +5273,15 @@ theorem p5joy {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
 
 ## SPN-116
 
-**What can give rise to the desire for intuitive knowledge?**
+**Sources of the desire for intuitive knowledge**
 
 Benedictus de Spinoza · Ethica · [Vp28, IIp40s2](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=must%20follow%20from%20adequate%20ideas%2C%20or%20ideas%20of%20the%20second%20and%20third%20kind%20of%20knowledge>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-116) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp28](../ETHICA.md#vp28)
 
-The demonstration allows adequate ideas of either the second or the third kind. The revised proof keeps both and specifies when excluding an already intuitive source leaves the second kind.
+The demonstration allows adequate ideas of either the second or the third kind. The formal proof keeps both and specifies when excluding an already intuitive source leaves the second kind.
 
 > must follow from adequate ideas, or ideas of the second and third kind of knowledge
 
@@ -5088,6 +5320,8 @@ theorem p5origin {I : Type} (first second third adequate leads : I → Prop)
 
 Benedictus de Spinoza · Ethica · [Vp32 and corollary, Vp27 and Vp30](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=From%20the%20third%20kind%20of%20knowledge%20necessarily%20arises%20the%20intellectual%20love%20of%20God.>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-117) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp32](../ETHICA.md#vp32)
 
 The move from self-awareness to the idea of God as eternal cause is supplied separately. The proof then applies the definition of intellectual love.
@@ -5111,7 +5345,7 @@ p.eternalCause
 
 **Back-translation**
 
-Given the path assumptions, knowledge of the third kind yields intellectual love and the accompanying idea of God as eternal cause.
+Under the assumptions of SPN-115, suppose that in knowledge of the third kind, awareness of one’s power brings the idea of God as eternal cause. If intellectual love is joy accompanied by that idea, knowledge of the third kind yields both intellectual love and the idea of God as eternal cause.
 
 **Scope of the reconstruction**
 
@@ -5129,6 +5363,8 @@ theorem p5intellectual {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
 **Eternity along a necessary dependence**
 
 Benedictus de Spinoza · Ethica · [Vp33, Vp31 and Ia3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXXIII.%20The%20intellectual%20love%20of%20God%2C%20which%20arises%20from%20the%20third%20kind>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-118) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp33](../ETHICA.md#vp33)
 
@@ -5176,6 +5412,8 @@ theorem p5ever {X A E D : Type} {m : P1Lang X A E} (p : P5Path m)
 
 Benedictus de Spinoza · Ethica · [Vp35, Vp33s and Vp17c](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXXV.%20God%20loves%20himself%20with%20an%20infinite%20intellectual%20love.%20Proof.%E2%80%94God%20is%20absolutely>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-119) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp35](../ETHICA.md#vp35)
 
 Divine self-love accompanies perfection with the idea of its cause. The proof separates this account from the transition required by ordinary affection. Its infinity is outside the formula.
@@ -5222,6 +5460,8 @@ theorem p5selfLove (rise fall joy pain affection hatred : Prop)
 
 Benedictus de Spinoza · Ethica · [Vp36, Vp32c, Ip25c and IIp11c](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXXVI.%20The%20intellectual%20love%20of%20the%20mind%20towards%20God%20is%20that%20very>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-120) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp36](../ETHICA.md#vp36)
 
 The qualification concerning God insofar as expressed through the human mind is represented by restriction. The model makes explicit how this yields a part of divine self-love.
@@ -5267,6 +5507,8 @@ theorem p5part {X A E D : Type} {m : P1Lang X A E} (p : P5Path m)
 
 Benedictus de Spinoza · Ethica · [Vp36](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXXVI.%20The%20intellectual%20love%20of%20the%20mind%20towards%20God%20is%20that%20very>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-121) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp36](../ETHICA.md#vp36)
 
 Restriction can yield a proper part. An example tests whether identity with a restricted expression alone identifies the human act with the unrestricted whole.
@@ -5306,6 +5548,8 @@ theorem p5wholeGap :
 **Understanding, vulnerability and fear of death**
 
 Benedictus de Spinoza · Ethica · [Vp38, Vp37, Vp29 and Vp23](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XXXVIII.%20In%20proportion%20as%20the%20mind%20understands%20more%20things%20by%20the%20second>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-122) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp38](../ETHICA.md#vp38)
 
@@ -5349,6 +5593,8 @@ theorem p5exposure {D : Type} (knows persists exposed afraid : D → Nat)
 **A practical conclusion without knowledge of eternity**
 
 Benedictus de Spinoza · Ethica · [Vp41, IVp22c, IVp24 and IVp37](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLI.%20Even%20if%20we%20did%20not%20know%20that%20our%20mind%20is%20eternal>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-123) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp41](../ETHICA.md#vp41)
 
@@ -5396,6 +5642,8 @@ theorem p5priority {H : Type} (m : P4Motive) (reason interest : Prop)
 
 Benedictus de Spinoza · Ethica · [Vp42, Vp36s, Vp32c, IIIp3 and IVd8](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=Blessedness%20consists%20in%20love%20towards%20God%20%28V.%20xxxvi%20and%20note%29%2C%20which%20love%20springs%20from%20the%20third%20kind%20of%20knowledge%20%28V.%20xxxii.%20Coroll.%29>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-124) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
 Blessedness is identified with intellectual love. The proof checks how that exercise counts as virtue through adequate activity. The converse for every virtuous act is outside its scope.
@@ -5440,6 +5688,8 @@ theorem p5blessed {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive
 **From blessedness to the power of restraint**
 
 Benedictus de Spinoza · Ethica · [Vp42, Vp3c, Vp32 and Vp38](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=in%20proportion%20as%20the%20mind%20rejoices%20more%20in%20this%20divine%20love%20or%20blessedness%2C%20so%20does%20it%20the%20more%20understand%20%28V.%20xxxii.%29>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-125) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
@@ -5489,6 +5739,8 @@ theorem p5control {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive
 
 Benedictus de Spinoza · Ethica · [Vp42, second step of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=his%20power%20of%20controlling%20his%20lusts%20arises%20from%20this%20blessedness%20itself.>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-126) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
 The demonstration gives a direction of explanation. Its formal asymmetry here depends on transitivity and exclusion of self-grounding.
@@ -5529,9 +5781,11 @@ theorem p5direction {D : Type} (grounds : D → D → Prop)
 
 ## SPN-127
 
-**Which affect comes under greater control?**
+**Changes in the understanding of a particular affect**
 
 Benedictus de Spinoza · Ethica · [Vp3c in the proof of Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=An%20emotion%20therefore%20becomes%20more%20under%20our%20control%2C%20and%20the%20mind%20is%20less%20passive%20in%20respect%20to%20it%2C%20in%20proportion%20as%20it%20is%20more%20known%20to%20us.>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-127) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp3](../ETHICA.md#vp3)
 
@@ -5556,7 +5810,7 @@ u f < power v f ∧ suffer v f < suffer u f
 
 **Back-translation**
 
-Suppose knowing more about a particular affect increases power over it and decreases suffering from it. If knowledge increases somewhere between two cases and nowhere outside the target class, some target affect sees increased power and decreased suffering.
+Suppose that for every affect, understanding it better gives us more power over it and makes us less passive in relation to it. If understanding increases for at least one affect between two cases and for none outside the target class, we have more power over some target affect and are less passive in relation to that same affect.
 
 **Scope of the reconstruction**
 
@@ -5579,6 +5833,8 @@ theorem p5localPower {S F : Type} (know power suffer : S → F → Nat)
 **Blessedness and a gain in power over a particular appetite**
 
 Benedictus de Spinoza · Ethica · [Vp42, second step of the proof, Vp32 and Vp3c](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=so%20much%20the%20more%20power%20has%20it%20over%20the%20emotions%2C%20and%20%28V.%20xxxviii.%29%20so%20much%20the%20less%20is%20it%20subject%20to%20those%20emotions%20which%20are%20evil>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-128) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
@@ -5605,7 +5861,7 @@ f, target f ∧ power u f < power v f ∧ suffer v f < suffer u f
 
 **Back-translation**
 
-Under the path and motive conditions, suppose blessedness holds exactly when intellectual love does, intellectual love entails third-kind knowledge, and this knowledge yields adequacy. Across any two cases, greater understanding of an affect means greater power over it and less suffering from it. In the chosen comparison, understanding improves nowhere outside the target class, and third-kind knowledge entails an improvement for some affect. Blessedness then entails virtue and, for one and the same target affect, increased power and decreased suffering.
+Under the path and motive conditions, suppose blessedness holds exactly when intellectual love does, intellectual love entails third-kind knowledge, and this knowledge yields adequacy. Across any two cases, greater understanding of an affect means greater power over it and less passivity in relation to it. In the chosen comparison, understanding improves nowhere outside the target class, and third-kind knowledge entails an improvement for some affect. Blessedness then entails virtue and, for one and the same target affect, increased power and decreased passivity.
 
 **Scope of the reconstruction**
 
@@ -5632,6 +5888,8 @@ theorem p5measured {X A E S F : Type} {m : P1Lang X A E} (p : P5Path m)
 
 Benedictus de Spinoza · Ethica · [Vp42, Vp3c and Vp38](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=in%20proportion%20as%20the%20mind%20rejoices%20in%20this%20divine%20love%20or%20blessedness%2C%20so%20has%20it%20the%20power%20of%20controlling%20lusts.>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-129) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
 A gain in understanding can occur entirely outside the target class. The example checks which application of the local corollary to proposition 3 would then be unavailable.
@@ -5653,7 +5911,7 @@ false f < power true f)
 
 **Back-translation**
 
-Two cases and two affects suffice for knowledge never to decrease and sometimes to increase, with each gain raising power and reducing suffering for that affect, while a nonempty target class contains no increase in power.
+There is a model with two cases and two affects in which every gain in understanding an affect brings greater power over it and less passivity in relation to it. From the first case to the second, understanding increases for at least one affect and decreases for neither, yet no affect in a nonempty target class shows a gain in power.
 
 **Scope of the reconstruction**
 
@@ -5676,6 +5934,8 @@ theorem p5scopeGap :
 **What a finite checking force can overcome**
 
 Benedictus de Spinoza · Ethica · [IVp7, IVp3 and the scope of Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap04:~:text=PROP.%20VII.%20An%20emotion%20can%20only%20be%20controlled%20or%20destroyed%20by%20another%20emotion>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-130) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IVp7](../ETHICA.md#ivp7)
 
@@ -5721,6 +5981,8 @@ theorem p5finitePower {S F : Type} (power : S → Nat) (force : F → Nat)
 
 Benedictus de Spinoza · Ethica · [Vp42 read with IVp7 and IVp15](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=PROP.%20XLII.%20Blessedness%20is%20not%20the%20reward%20of%20virtue%2C%20but%20virtue%20itself%3B%20neither>)
 
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-131) · [本章](../../corpus/systems/Spinoza.md)
+
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
 Each increase in the example brings another successful check. Every affect can be checked at some level, yet a single level need never cover them all.
@@ -5762,17 +6024,19 @@ theorem p5exerciseGap :
 
 ## SPN-132
 
-**Can public abstention identify self-command?**
+**Expected secrecy, abstention and self-command**
 
 Benedictus de Spinoza · Ethica · [III Definitions of the Affects 48, explanation, IIIp56s and Vp42](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap03:~:text=An%20ambitious%20man%20will%20restrain%20himself%20in%20nothing%2C%20so%20long%20as%20he%20thinks%20his%20indulgences%20are%20secret>)
 
-Spinoza varies whether an ambitious person expects secrecy. Two agents with the same outward abstention can differ when concealment is possible. The model adds a condition connecting self-command to conduct in private.
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-132) · [本章](../../corpus/systems/Spinoza.md)
+
+Spinoza varies whether an ambitious person expects secrecy. The model allows two subjects who abstain when they expect no secrecy to respond differently when they think they can act undetected. It links self-command to abstention under each expectation.
 
 > An ambitious man will restrain himself in nothing, so long as he thinks his indulgences are secret
 
 *Countermodel*
 
-x subject · secret prospect of secrecy · abstains observed conduct · governs self-command · judge classification from public conduct
+x subject · secret whether the subject expects secrecy · abstains observed conduct · governs self-command · judge classification from conduct when secrecy is not expected
 
 **Formal logic**
 
@@ -5784,11 +6048,11 @@ secret = true) ∧ (∀ x, abstains x false = true) ∧ (∃ x, abstains x true 
 
 **Back-translation**
 
-In a two-person model self-command can require abstention with or without secrecy, and both agents abstain publicly while someone fails to abstain in secret. No classifier of the public response alone can identify self-command for both.
+There is a two-person model in which self-command requires abstention whether or not secrecy is expected. Both abstain when they expect no secrecy. At least one fails to abstain when secrecy is expected. No rule using only the response when secrecy is not expected identifies self-command correctly for both.
 
 **Scope of the reconstruction**
 
-The secrecy comparison is drawn from the explanation of ambition. A link from self-command to behaviour in each circumstance is added to interpret it.
+The example of ambition and expected secrecy occurs in the explanation following Definition 48 of the Affects. A link from self-command to behaviour in each circumstance is added to interpret it.
 
 [Lean 4 · p5abstention](../../corpus/chapters/Spinoza.lean#L1457)
 
@@ -5805,6 +6069,8 @@ theorem p5abstention :
 **The exercise of a power and the order of explanation**
 
 Benedictus de Spinoza · Ethica · [Vp42, proposition and conclusion of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=the%20power%20of%20controlling%20lusts.>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-133) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
@@ -5851,6 +6117,8 @@ theorem p5priorityOfJoy {D : Type} (grounds : D → D → Prop)
 **Why the act must be related to the power in question**
 
 Benedictus de Spinoza · Ethica · [Vp42, final inference of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=human%20power%20in%20controlling%20the%20emotions%20consists%20solely%20in%20the%20understanding>)
+
+[逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-134) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 

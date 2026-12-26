@@ -1,0 +1,619 @@
+theorem,standard_axioms
+SystemTransitions.Parts.linkedIffOutgoing,"Classical.choice, propext, Quot.sound"
+SystemTransitions.Parts.localPartnersOnly,"Classical.choice, propext, Quot.sound"
+SystemTransitions.Parts.fromWhole,
+SystemTransitions.Desire.renewedKind,
+SystemTransitions.Desire.renewalWithoutSurvival,
+SystemTransitions.Desire.scopeOfConfirmation,
+SystemTransitions.Desire.secondWitness,
+SystemTransitions.Tools.selection,
+SystemTransitions.Tools.oneSuitable,
+SystemTransitions.Witness.localJudgment,
+SystemTransitions.Witness.aSecondSpeaker,
+SystemConstruction.parenthesesAtFour,
+SystemConstruction.numberAtOneClass,"Quot.sound, propext"
+SystemConstruction.allClassComparisons,"Quot.sound, propext"
+SystemConstruction.tableUsesKeys,propext
+SystemConstruction.finiteDenialCriterion,"propext, Classical.choice, Quot.sound"
+SystemConstruction.bodyRole,"propext, Quot.sound"
+SystemPractice.Speech.oldRuleImpossible,
+SystemPractice.Speech.oneAct,
+SystemPractice.Speech.stillStanding,
+SystemPractice.Speech.twoLiveActs,
+SystemPractice.Reporting.lightMatters,
+SystemPractice.Reporting.shopRestriction,
+SystemPractice.Alternatives.matchMatters,
+SystemPractice.Alternatives.oppositePair,"Classical.choice, propext, Quot.sound"
+SystemPractice.Inquiry.extraQuestion,
+SystemPractice.Inquiry.neglectedQuestion,
+SystemPractice.Inquiry.forgetReasons,
+SystemPractice.Inquiry.sameNumeral,
+SystemPractice.Inquiry.dateSupplied,
+SystemChapters.respectsOfKnowledge,
+SystemChapters.oneCognition,
+SystemChapters.finiteLists,propext
+SystemChapters.localNovelty,
+SystemChapters.changingSellers,
+Read.Aristotle.seaBattle,
+Read.Aristotle.jettison,
+Read.Aristotle.voluntaryWider,
+Read.Aristotle.wealthyMajority,
+Read.Aristotle.together,
+Read.Aristotle.major,
+Read.Aristotle.pittacus,
+Read.Aristotle.recovery,
+Read.Aristotle.bisect,"Classical.choice, propext, Quot.sound"
+Read.Aristotle.opposite,
+Read.Aristotle.recurrence,"propext, Classical.choice, Quot.sound"
+Read.Aristotle.lung,
+Read.Aristotle.middle,"propext, Classical.choice, Quot.sound"
+Read.Aristotle.redress,"Classical.choice, propext, Quot.sound"
+Read.Aristotle.factions,
+Read.Aristotle.ballots,"Classical.choice, propext, Quot.sound"
+Read.Aristotle.division,
+Read.Aristotle.diagonal,"propext, Classical.choice, Quot.sound"
+Read.Aristotle.exposition,
+Read.Aristotle.scatteredKind,"Classical.choice, propext, Quot.sound"
+Read.Aristotle.combinedMarks,"Classical.choice, propext, Quot.sound"
+Scope.Aristotle.altered_seaBattle,
+Scope.Aristotle.altered_jettison,
+Read.Descartes.lostTraveller,
+Read.Descartes.differingExperiment,
+Read.Descartes.wordsAndOccasions,
+Read.Descartes.pupil,
+Read.Descartes.illness,
+Read.Descartes.revisedRange,
+Read.Descartes.sadAir,
+Read.Descartes.grouping,
+Read.Descartes.fixedOrder,
+Read.Descartes.valley,
+Read.Descartes.lion,
+Read.Descartes.surfaces,Quot.sound
+Read.Descartes.fifthRule,"Classical.choice, propext, Quot.sound"
+Read.Descartes.sixthRule,
+Read.Descartes.bows,"Quot.sound, propext, Classical.choice"
+Read.Descartes.attention,
+Read.Descartes.allies,
+Read.Descartes.spring,
+Scope.Descartes.altered_wordsAndOccasions,
+Scope.Descartes.altered_revisedRange,
+Read.Spinoza.externalLimit,"propext, Classical.choice, Quot.sound"
+Read.Spinoza.replacement,propext
+Read.Spinoza.fire,
+Read.Spinoza.deeds,
+Read.Spinoza.repeal,
+Read.Spinoza.quiet,
+Read.Spinoza.union,
+Read.Spinoza.rebound,
+Read.Spinoza.boundedVariation,"Classical.choice, propext, Quot.sound"
+Read.Spinoza.blood,"propext, Classical.choice, Quot.sound"
+Read.Spinoza.child,
+Read.Spinoza.balance,
+Read.Spinoza.priorAffect,
+Read.Spinoza.privation,
+Read.Spinoza.miracle,
+Read.Spinoza.dan,
+Read.Spinoza.infinitive,
+Read.Spinoza.fifty,"propext, Classical.choice, Quot.sound"
+Read.Spinoza.inspectors,"propext, Classical.choice, Quot.sound"
+Read.Spinoza.exclusion,
+Read.Spinoza.ownJudgment,
+Read.Spinoza.circle,"propext, Classical.choice, Quot.sound"
+Read.Spinoza.council,"propext, Classical.choice, Quot.sound"
+Read.Spinoza.propheticSigns,propext
+Scope.Spinoza.altered_fire,
+Scope.Spinoza.altered_externalLimit,
+Read.Leibniz.wheel,
+Read.Leibniz.waves,"propext, Classical.choice, Quot.sound"
+Read.Leibniz.organism,
+Read.Leibniz.connectedGoods,
+Read.Leibniz.places,"propext, Classical.choice, Quot.sound"
+Read.Leibniz.rationalAnimal,propext
+Read.Leibniz.signs,propext
+Read.Leibniz.perfections,
+Read.Leibniz.pairwise,"Classical.choice, propext, Quot.sound"
+Read.Leibniz.tendency,
+Read.Leibniz.bearers,
+Read.Leibniz.meeting,
+Read.Leibniz.transport,"Classical.choice, propext, Quot.sound"
+Read.Leibniz.assignable,"propext, Classical.choice, Quot.sound"
+Read.Leibniz.appraisers,"Classical.choice, propext, Quot.sound"
+Read.Leibniz.dice,
+Read.Leibniz.copies,
+Read.Leibniz.drum,
+Read.Leibniz.judge,
+Read.Leibniz.reply,"propext, Classical.choice, Quot.sound"
+Read.Leibniz.naturalOrder,
+Read.Leibniz.garden,"propext, Classical.choice, Quot.sound"
+Read.Leibniz.doubles,"propext, Classical.choice, Quot.sound"
+Read.Leibniz.wholeNumber,
+Read.Leibniz.squares,"propext, Classical.choice, Quot.sound"
+Scope.Leibniz.altered_wheel,
+Scope.Leibniz.altered_places,"propext, Classical.choice, Quot.sound"
+Read.Hume.otherSource,
+Read.Hume.appendix,
+Read.Hume.rowers,
+Read.Hume.vessel,
+Read.Hume.innocentPreferences,propext
+Read.Hume.recalled,"propext, Classical.choice, Quot.sound"
+Read.Hume.ink,"propext, Classical.choice, Quot.sound"
+Read.Hume.succession,propext
+Read.Hume.evidence,"propext, Classical.choice, Quot.sound"
+Read.Hume.faces,
+Read.Hume.heat,"propext, Classical.choice, Quot.sound"
+Read.Hume.assistance,
+Read.Hume.diminishing,"Classical.choice, propext, Quot.sound"
+Read.Hume.traces,"propext, Classical.choice, Quot.sound"
+Read.Hume.water,
+Read.Hume.rivers,
+Read.Hume.petition,"propext, Classical.choice, Quot.sound"
+Read.Hume.counties,"Classical.choice, propext, Quot.sound"
+Read.Hume.brokers,"propext, Classical.choice, Quot.sound"
+Read.Hume.influence,
+Read.Hume.dissolution,
+Read.Hume.editions,
+Read.Hume.clay,
+Scope.Hume.altered_otherSource,
+Scope.Hume.altered_rowers,
+Read.Kant.mirror,Quot.sound
+Read.Kant.sun,"propext, Classical.choice, Quot.sound"
+Read.Kant.loan,
+Read.Kant.priority,"Quot.sound, propext"
+Read.Kant.visit,
+Read.Kant.franchise,
+Read.Kant.opposed,"propext, Classical.choice, Quot.sound"
+Read.Kant.filling,"propext, Classical.choice, Quot.sound"
+Read.Kant.filings,"Classical.choice, propext, Quot.sound"
+Read.Kant.noumenon,
+Read.Kant.species,
+Read.Kant.assent,"Classical.choice, propext, Quot.sound"
+Read.Kant.missing,"Classical.choice, propext, Quot.sound"
+Read.Kant.typus,
+Read.Kant.portion,"Classical.choice, propext, Quot.sound"
+Read.Kant.mechanism,
+Read.Kant.apple,
+Read.Kant.claims,
+Read.Kant.tribunal,
+Read.Kant.answer,
+Read.Kant.membership,
+Read.Kant.observed,"Classical.choice, propext, Quot.sound"
+Read.Kant.bells,
+Read.Kant.spectators,
+Read.Kant.physics,
+Read.Kant.arrears,propext
+Read.Kant.markedReflection,"propext, Classical.choice, Quot.sound"
+Scope.Kant.altered_loan,
+Scope.Kant.altered_franchise,
+Read.Hegel.midnight,
+Read.Hegel.foundation,
+Read.Hegel.paint,
+Read.Hegel.doubled,
+Read.Hegel.sign,
+Read.Hegel.reprisal,
+Read.Hegel.relief,"Classical.choice, propext, Quot.sound"
+Read.Hegel.bud,"propext, Classical.choice, Quot.sound"
+Read.Hegel.completed,
+Read.Hegel.head,
+Read.Hegel.chronicle,"propext, Classical.choice, Quot.sound"
+Read.Hegel.ratio,"propext, Classical.choice, Quot.sound"
+Read.Hegel.repeated,"propext, Classical.choice, Quot.sound"
+Read.Hegel.feet,
+Read.Hegel.grains,"Classical.choice, propext, Quot.sound"
+Read.Hegel.relation,"propext, Classical.choice, Quot.sound"
+Read.Hegel.together,"propext, Classical.choice, Quot.sound"
+Read.Hegel.rose,
+Read.Hegel.practical,"Classical.choice, propext, Quot.sound"
+Read.Hegel.ellipse,"propext, Quot.sound, Classical.choice"
+Read.Hegel.hours,
+Read.Hegel.tools,"propext, Classical.choice, Quot.sound"
+Read.Hegel.divided,
+Read.Hegel.sentence,"propext, Classical.choice, Quot.sound"
+Read.Hegel.boroughs,"propext, Quot.sound, Classical.choice"
+Scope.Hegel.altered_doubled,
+Scope.Hegel.altered_relief,
+Read.Marx.timber,
+Read.Marx.plots,
+Read.Marx.machine,"Classical.choice, propext, Quot.sound"
+Read.Marx.exchange,"Classical.choice, propext, Quot.sound"
+Read.Marx.capitals,
+Read.Marx.costs,"Classical.choice, propext, Quot.sound"
+Read.Marx.claims,"propext, Classical.choice, Quot.sound"
+Read.Marx.commune,
+Read.Marx.turns,propext
+Read.Marx.growth,"Classical.choice, propext, Quot.sound"
+Read.Marx.rate,"propext, Classical.choice, Quot.sound"
+Read.Marx.waterfall,"Classical.choice, propext, Quot.sound"
+Read.Marx.house,"propext, Classical.choice, Quot.sound"
+Read.Marx.eight,
+Read.Marx.shares,"Classical.choice, propext, Quot.sound"
+Read.Marx.pause,
+Read.Marx.currency,"Classical.choice, propext, Quot.sound"
+Read.Marx.clear,"Classical.choice, propext, Quot.sound"
+Read.Marx.yarn,"Classical.choice, propext, Quot.sound"
+Read.Marx.remaining,"Classical.choice, propext, Quot.sound"
+Read.Marx.senior,"Classical.choice, propext, Quot.sound"
+Read.Marx.hourly,"Classical.choice, propext, Quot.sound"
+Read.Marx.partDay,"Classical.choice, propext, Quot.sound"
+Read.Marx.piece,"Classical.choice, propext, Quot.sound"
+Read.Marx.family,"Classical.choice, propext, Quot.sound"
+Read.Marx.combine,"Classical.choice, propext, Quot.sound"
+Read.Marx.seventh,"Classical.choice, propext, Quot.sound"
+Read.Marx.transport,
+Read.Marx.wear,"propext, Classical.choice, Quot.sound"
+Read.Marx.revolving,"Classical.choice, propext, Quot.sound"
+Read.Marx.paper,"Classical.choice, propext, Quot.sound"
+Read.Marx.offsets,
+Scope.Marx.altered_capitals,
+Scope.Marx.altered_claims,"propext, Classical.choice, Quot.sound"
+Read.Frege.cato,
+Read.Frege.roots,"propext, Classical.choice, Quot.sound"
+Read.Frege.morning,
+Read.Frege.odysseus,"propext, Quot.sound"
+Read.Frege.copernicus,
+Read.Frege.collision,
+Read.Frege.displaced,
+Read.Frege.distances,"propext, Classical.choice, Quot.sound"
+Read.Frege.rectangle,
+Read.Frege.foliage,"propext, Classical.choice, Quot.sound"
+Read.Frege.basePlane,"Classical.choice, propext, Quot.sound"
+Read.Frege.squareNonneg,"propext, Classical.choice, Quot.sound"
+Read.Frege.imaginary,"propext, Classical.choice, Quot.sound"
+Read.Frege.quadrature,
+Read.Frege.powers,
+Read.Frege.gothic,
+Read.Frege.emptyRadical,"propext, Classical.choice, Quot.sound"
+Read.Frege.being,
+Read.Frege.divided,"propext, Classical.choice, Quot.sound"
+Read.Frege.horizontalLaw,propext
+Read.Frege.rename,
+Read.Frege.singleton,
+Read.Frege.article,"Classical.choice, propext, Quot.sound"
+Read.Frege.enlarged,
+Read.Frege.thresholds,"propext, Classical.choice, Quot.sound"
+Read.Frege.berlin,
+Read.Frege.jury,
+Read.Frege.six,
+Read.Frege.someone,
+Read.Frege.movingCode,
+Read.Frege.twoObjects,"Quot.sound, propext"
+Read.Frege.bound,
+Read.Frege.oneObject,
+Read.Frege.direction,
+Scope.Frege.altered_roots,
+Scope.Frege.altered_copernicus,
+Read.Husserl.carry,"propext, Classical.choice, Quot.sound"
+Read.Husserl.norm,
+Read.Husserl.elapsed,"propext, Classical.choice, Quot.sound"
+Read.Husserl.stance,propext
+Read.Husserl.other,
+Read.Husserl.correction,"propext, Quot.sound"
+Read.Husserl.recover,
+Read.Husserl.species,
+Read.Husserl.letterI,
+Read.Husserl.doll,
+Read.Husserl.cover,propext
+Read.Husserl.genus,
+Read.Husserl.engraving,"propext, Classical.choice, Quot.sound"
+Read.Husserl.pole,"propext, Classical.choice, Quot.sound"
+Read.Husserl.stream,"propext, Classical.choice, Quot.sound"
+Read.Husserl.doubt,
+Read.Husserl.colour,
+Read.Husserl.touching,propext
+Read.Husserl.orientation,"Classical.choice, propext, Quot.sound"
+Read.Husserl.response,
+Read.Husserl.piano,
+Read.Husserl.horizon,
+Read.Husserl.definite,
+Read.Husserl.beyond,"propext, Classical.choice, Quot.sound"
+Read.Husserl.tolerance,"propext, Classical.choice, Quot.sound"
+Read.Husserl.qualities,"propext, Quot.sound"
+Read.Husserl.finitude,
+Read.Husserl.intervals,"propext, Classical.choice, Quot.sound"
+Read.Husserl.shifting,"Classical.choice, propext, Quot.sound"
+Scope.Husserl.altered_elapsed,
+Scope.Husserl.altered_norm,
+Read.Russell.scott,
+Read.Russell.orders,
+Read.Russell.directed,"Quot.sound, propext"
+Read.Russell.fed,
+Read.Russell.unobserved,"Classical.choice, propext, Quot.sound"
+Read.Russell.twoTimes,"Classical.choice, propext, Quot.sound"
+Read.Russell.inventory,
+Read.Russell.history,
+Read.Russell.analogy,
+Read.Russell.floorPay,"propext, Classical.choice, Quot.sound"
+Read.Russell.competition,
+Read.Russell.threat,
+Read.Russell.microscope,
+Read.Russell.regress,
+Read.Russell.orderLoss,
+Read.Russell.generals,propext
+Read.Russell.coextension,
+Read.Russell.regain,
+Read.Russell.wording,
+Read.Russell.moor,
+Read.Russell.shades,
+Read.Russell.empiricism,
+Read.Russell.stillTrue,
+Read.Russell.drift,
+Read.Russell.gaps,
+Read.Russell.broadcast,
+Read.Russell.joint,"Classical.choice, propext, Quot.sound"
+Read.Russell.painters,"Classical.choice, propext, Quot.sound"
+Read.Russell.scale,
+Read.Russell.interference,
+Read.Russell.givenTwo,"propext, Classical.choice, Quot.sound"
+Read.Russell.failedUse,
+Read.Russell.recoveredUse,
+Read.Russell.stimulus,
+Read.Russell.frown,
+Read.Russell.pastAll,"propext, Classical.choice, Quot.sound"
+Read.Russell.wholeReturn,"Classical.choice, propext, Quot.sound"
+Scope.Russell.altered_scott,
+Scope.Russell.altered_twoTimes,
+Scope.Russell.altered_stimulus,
+Read.Wittgenstein.twice,"propext, Classical.choice, Quot.sound"
+Read.Wittgenstein.rows,
+Read.Wittgenstein.routes,"propext, Classical.choice, Quot.sound"
+Read.Wittgenstein.slabs,"Quot.sound, propext"
+Read.Wittgenstein.squares,
+Read.Wittgenstein.family,"Classical.choice, propext, Quot.sound"
+Read.Wittgenstein.pupil,"propext, Classical.choice, Quot.sound"
+Read.Wittgenstein.diary,
+Read.Wittgenstein.boxes,
+Read.Wittgenstein.wood,propext
+Read.Wittgenstein.floorTiles,
+Read.Wittgenstein.report,
+Read.Wittgenstein.shelf,
+Read.Wittgenstein.poles,
+Read.Wittgenstein.discriminate,"Classical.choice, propext, Quot.sound"
+Read.Wittgenstein.diagonal,"Classical.choice, propext, Quot.sound"
+Read.Wittgenstein.onePlace,
+Read.Wittgenstein.noneOrJust,"Classical.choice, propext, Quot.sound"
+Read.Wittgenstein.exactlyOne,"Classical.choice, propext, Quot.sound"
+Read.Wittgenstein.shared,
+Read.Wittgenstein.dictionary,
+Read.Wittgenstein.school,
+Read.Wittgenstein.rain,
+Read.Wittgenstein.intermediates,"propext, Classical.choice, Quot.sound"
+Read.Wittgenstein.escape,
+Read.Wittgenstein.unfinished,propext
+Read.Wittgenstein.visible,
+Read.Wittgenstein.phrase,
+Read.Wittgenstein.signal,
+Read.Wittgenstein.sky,"propext, Classical.choice, Quot.sound"
+Read.Wittgenstein.glass,
+Read.Wittgenstein.contextLevels,
+Read.Wittgenstein.sleeping,
+Read.Wittgenstein.glove,"propext, Classical.choice, Quot.sound"
+Scope.Wittgenstein.altered_pupil,"propext, Classical.choice, Quot.sound"
+Scope.Wittgenstein.altered_diary,
+Read.Carnap.smallerSide,
+Read.Carnap.outsideTest,"Classical.choice, propext, Quot.sound"
+Read.Carnap.allSamples,
+Read.Carnap.pendulum,"Classical.choice, propext, Quot.sound"
+Read.Carnap.burnt,
+Read.Carnap.linked,
+Read.Carnap.jack,
+Read.Carnap.responses,
+Read.Carnap.addsEvidence,"Classical.choice, propext, Quot.sound"
+Read.Carnap.project,
+Read.Carnap.rebuild,
+Read.Carnap.conservative,"Classical.choice, propext, Quot.sound"
+Read.Carnap.pull,"Classical.choice, propext, Quot.sound"
+Read.Carnap.analogy,propext
+Read.Carnap.firmness,
+Read.Carnap.dimensions,"Classical.choice, propext, Quot.sound"
+Read.Carnap.moreSpace,
+Read.Carnap.conflict,"Classical.choice, propext, Quot.sound"
+Read.Carnap.closure,
+Read.Carnap.switchLaw,propext
+Read.Carnap.rod,"propext, Classical.choice, Quot.sound"
+Read.Carnap.withoutFive,
+Read.Carnap.horse,
+Read.Carnap.drawings,
+Read.Carnap.vague,"Classical.choice, propext, Quot.sound"
+Read.Carnap.selected,
+Read.Carnap.admissible,"Classical.choice, propext, Quot.sound"
+Read.Carnap.room,"Classical.choice, propext, Quot.sound"
+Read.Carnap.crossed,
+Read.Carnap.stronger,"Classical.choice, propext, Quot.sound"
+Read.Carnap.added,"Classical.choice, propext, Quot.sound"
+Read.Carnap.tableFive,"Classical.choice, propext, Quot.sound"
+Read.Carnap.lastUnit,"Quot.sound, propext"
+Read.Carnap.weather,
+Read.Carnap.rounding,"Classical.choice, propext, Quot.sound"
+Read.Carnap.nested,"Classical.choice, propext, Quot.sound"
+Read.Carnap.pairOfChoices,"Classical.choice, propext, Quot.sound"
+Read.Carnap.fireCover,"Classical.choice, propext, Quot.sound"
+Read.Carnap.conditionalAct,
+Read.Carnap.differentClaims,
+Scope.Carnap.altered_smallerSide,
+Scope.Carnap.altered_project,
+Read.MacFarlane.cows,"Classical.choice, propext, Quot.sound"
+Read.MacFarlane.mustInference,
+Read.MacFarlane.delay,"Classical.choice, propext, Quot.sound"
+Read.MacFarlane.standards,
+Read.MacFarlane.settled,
+Read.MacFarlane.openBranch,"Classical.choice, propext, Quot.sound"
+Read.MacFarlane.anticipation,
+Read.MacFarlane.liftPossible,
+Read.MacFarlane.irreversible,
+Read.MacFarlane.richard,"propext, Classical.choice, Quot.sound"
+Read.MacFarlane.mixed,
+Read.MacFarlane.sorites,"Classical.choice, propext, Quot.sound"
+Read.MacFarlane.repeatAssertion,
+Read.MacFarlane.bill,
+Read.MacFarlane.tonk,
+Read.MacFarlane.familyBet,"Classical.choice, propext, Quot.sound"
+Read.MacFarlane.barbara,
+Read.MacFarlane.numerals,
+Read.MacFarlane.crossed,
+Read.MacFarlane.silence,
+Read.MacFarlane.chiara,
+Read.MacFarlane.japan,"Classical.choice, propext, Quot.sound"
+Read.MacFarlane.startingPoints,"Classical.choice, propext, Quot.sound"
+Read.MacFarlane.boxed,
+Read.MacFarlane.quasi,
+Read.MacFarlane.ceiling,
+Read.MacFarlane.restrict,
+Read.MacFarlane.restrictedMP,
+Read.MacFarlane.shaft,
+Read.MacFarlane.incomparable,
+Read.MacFarlane.boston,
+Read.MacFarlane.unchangedWorld,
+Read.MacFarlane.turning,
+Read.MacFarlane.pay,"propext, Classical.choice, Quot.sound"
+Read.MacFarlane.linked,
+Read.MacFarlane.normalize,"propext, Classical.choice, Quot.sound"
+Read.MacFarlane.menu,
+Read.MacFarlane.marginals,propext
+Scope.MacFarlane.altered_delay,
+Scope.MacFarlane.altered_richard,
+Read.Brandom.superposition,
+Read.Brandom.twoAssessors,
+Read.Brandom.obstruction,"Classical.choice, propext, Quot.sound"
+Read.Brandom.window,
+Read.Brandom.provenance,
+Read.Brandom.counsel,
+Read.Brandom.lecture,
+Read.Brandom.german,
+Read.Brandom.asymmetry,
+Read.Brandom.reassertion,
+Read.Brandom.weakening,
+Read.Brandom.definiteCost,
+Read.Brandom.transport,"Quot.sound, propext"
+Read.Brandom.reconsider,
+Read.Brandom.downward,"Classical.choice, propext, Quot.sound"
+Read.Brandom.walking,
+Read.Brandom.precedent,
+Read.Brandom.spread,
+Read.Brandom.mixing,
+Read.Brandom.finiteCaveat,"propext, Classical.choice, Quot.sound"
+Read.Brandom.witnessExtension,
+Read.Brandom.collapseBox,"propext, Classical.choice, Quot.sound"
+Read.Brandom.modalT,"propext, Classical.choice, Quot.sound"
+Read.Brandom.necessitate,"propext, Classical.choice, Quot.sound"
+Read.Brandom.roles,"Quot.sound, propext"
+Read.Brandom.pedro,
+Read.Brandom.three,"Classical.choice, propext, Quot.sound"
+Read.Brandom.gap,"Classical.choice, propext, Quot.sound"
+Read.Brandom.noncontradiction,
+Read.Brandom.foresee,
+Read.Brandom.novel,
+Read.Brandom.barns,"Classical.choice, propext, Quot.sound"
+Read.Brandom.outside,
+Read.Brandom.selfReport,
+Read.Brandom.cycle,
+Read.Brandom.ten,
+Read.Brandom.triangle,
+Read.Brandom.carried,
+Read.Brandom.repeated,
+Scope.Brandom.altered_twoAssessors,
+Scope.Brandom.altered_superposition,
+Read.Velleman.reinforcement,"propext, Classical.choice, Quot.sound"
+Read.Velleman.aim,
+Read.Velleman.diversion,
+Read.Velleman.awards,
+Read.Velleman.walks,
+Read.Velleman.reception,
+Read.Velleman.leaving,"propext, Classical.choice, Quot.sound"
+Read.Velleman.fission,
+Read.Velleman.exemplar,
+Read.Velleman.partnership,
+Read.Velleman.invitation,
+Read.Velleman.ascent,
+Read.Velleman.careers,
+Read.Velleman.beforeBirth,
+Read.Velleman.distinction,
+Read.Velleman.hearsay,"Classical.choice, propext, Quot.sound"
+Read.Velleman.exchange,"Quot.sound, propext"
+Read.Velleman.meeting,"Classical.choice, propext, Quot.sound"
+Read.Velleman.alongside,
+Read.Velleman.reported,
+Read.Velleman.nurse,
+Read.Velleman.flight,
+Read.Velleman.odds,"propext, Classical.choice, Quot.sound"
+Read.Velleman.tickets,
+Read.Velleman.interrogate,"propext, Classical.choice, Quot.sound"
+Read.Velleman.bothSpeak,"propext, Classical.choice, Quot.sound"
+Read.Velleman.fuse,
+Read.Velleman.mirror,
+Read.Velleman.sufficient,"propext, Classical.choice, Quot.sound"
+Read.Velleman.sameToss,
+Read.Velleman.search,
+Read.Velleman.considered,
+Read.Velleman.brave,
+Read.Velleman.disgust,
+Read.Velleman.stepOut,"Classical.choice, propext, Quot.sound"
+Read.Velleman.pulled,propext
+Read.Velleman.retrospect,
+Read.Velleman.extension,
+Read.Velleman.pump,"propext, Classical.choice, Quot.sound"
+Read.Velleman.thirdParty,
+Scope.Velleman.altered_reinforcement,
+Scope.Velleman.altered_invitation,
+Read.Weatherson.caprice,
+Read.Weatherson.exchangeLoss,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.valuation,propext
+Read.Weatherson.fork,
+Read.Weatherson.linearCost,
+Read.Weatherson.domain,
+Read.Weatherson.mixedWorld,
+Read.Weatherson.conditional,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.fiction,
+Read.Weatherson.inclusion,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.balance,
+Read.Weatherson.particular,
+Read.Weatherson.hamburger,
+Read.Weatherson.newEvidence,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.tigers,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.jelly,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.vocabulary,
+Read.Weatherson.runs,
+Read.Weatherson.actualToss,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.cutoff,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.moveTowardTwo,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.units,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.exposure,"Quot.sound, propext"
+Read.Weatherson.roles,
+Read.Weatherson.separate,
+Read.Weatherson.exitAvailable,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.unionMenu,
+Read.Weatherson.score,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.orderOnly,
+Read.Weatherson.toWhich,propext
+Read.Weatherson.win,propext
+Read.Weatherson.wedding,propext
+Read.Weatherson.nonUnique,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.twoScores,
+Read.Weatherson.threeScores,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.avoidDominance,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.casesAt,
+Read.Weatherson.morePeople,
+Read.Weatherson.magnets,
+Read.Weatherson.threeMagnets,
+Read.Weatherson.tooThin,
+Read.Weatherson.throughUse,
+Read.Weatherson.twoTravellers,propext
+Read.Weatherson.screening,
+Read.Weatherson.regress,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.modelling,
+Read.Weatherson.peter,
+Read.Weatherson.secondGame,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.chicken,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.oneShot,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.sameFactor,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.mix,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.threeStates,
+Read.Weatherson.lessEvidence,
+Read.Weatherson.endpoints,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.bestThreshold,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.coinBet,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.coinRule,propext
+Read.Weatherson.prefixSum,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.bentham,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.conditionalBet,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.zeroEvent,"propext, Classical.choice, Quot.sound"
+Scope.Weatherson.altered_caprice,"propext, Classical.choice, Quot.sound"
+Scope.Weatherson.altered_jelly,

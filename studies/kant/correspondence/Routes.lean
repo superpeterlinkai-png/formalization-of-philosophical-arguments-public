@@ -117,7 +117,7 @@ example
     have gov := hgeneral x obj (hT3 x (hT2 x e)) ap
     exact hcommunity x co (hD4 x d.communityFn (hinteract x co gov))
 
--- Q05   A307/B364 · A508–509/B536–537
+-- Q05   A307/B364 · A508–509/B536–537 · A512–514
 example
     (hA3 : A3 m s)
     (hR1 : R1 m s)
@@ -180,7 +180,7 @@ example
     obtain ⟨holiness,proportion⟩ := hG3 (hG2 (hQ11 fin))
     exact ⟨hG5 (hG4 holiness),hG7 (hG6 proportion)⟩
 
--- Q21   KpV Dialectic II · RGV IV
+-- Q21   KpV Dialectic II · RGV IV, AA 6:153–154 n.
 example
     (hQ07 : Q07 m s)
     (hQ11 : Q11 m s)
@@ -201,7 +201,7 @@ example
     : Q08 m s :=
   fun y person => hH3 y (hH2 y (hH1 y person) hQ07.2)
 
--- Q09   MS, Rechtslehre §§C–D
+-- Q09   MS, Rechtslehre §§C–E
 example
     (hL1 : L1 m s)
     (hL2 : L2 m s)
@@ -209,7 +209,7 @@ example
     : Q09 m s :=
   fun a resist => hL3 a (hL2 a (hL1 a resist))
 
--- Q10   MS, Rechtslehre §44
+-- Q10   MS, Rechtslehre §§42, 44
 example
     (hL4 : L4 m s)
     (hL5 : L5 m s)
@@ -223,14 +223,14 @@ example
     : Q13 m s :=
   fun l r => hJ2 l (hJ1 l r)
 
--- Q14   KU §§21, 38
+-- Q14   KU §§21–22, 38
 example
     (hJ3 : J3 m s)
     (hJ4 : J4 m s)
     : Q14 m s :=
   fun t taste correct comm => hJ4 t (hJ3 comm) taste correct
 
--- Q20   KU §46
+-- Q20   KU §§45–47
 example
     (hK1 : K1 m s)
     (hK2 : K2 m s)
@@ -244,7 +244,7 @@ example
     : Q15 m s :=
   fun o org => hJ6 o (hJ5 o org).1 (hJ5 o org).2
 
--- Q16   KU Introduction II, IX
+-- Q16   KU Introduction II, IX · §§84, 87
 example
     (hQ07 : Q07 m s)
     (hQ13 : Q13 m s)

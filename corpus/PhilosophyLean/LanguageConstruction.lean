@@ -186,7 +186,7 @@ theorem independentHalf :
     countTrue (both (.atom false) (.atom true)) pairRows = 1 ∧
     countTrue (.atom false) pairRows = 2 := by decide
 
-/-- 对 5.152 的范围检验。若“无共同真值自项”也包括复合式，独立性并不指定比值。
+/-- 5.152（1922 年第 110 页）的独立句可包括复合式。1933 年同页把二分之一限定在两个基本命题。
 此处 r 只用第一原子，s 是另两个原子的析取。 -/
 inductive Three where
   | first
@@ -1737,7 +1737,7 @@ theorem noPartialTable {S A : Type} (obj : S → O) (req : S → Option (Formula
   exact Option.noConfusion (hw.symm.trans (h w))
 
 /-! 4.1252、4.1273（英译 PDF 49–51、德文 118–120）。按德文把第零项
-取为一步，逐次在左端接一条边。英文 4.1252 所印第三项另行检验。 -/
+取为一步，逐次在左端接一条边。英译 1922 年第 83 页第三项另验，1933 年该处已改。 -/
 def member (R : O → O → Prop) : Nat → O → O → Prop
   | 0, a, b => R a b
   | n+1, a, b => ∃ x, R a x ∧ member R n x b
@@ -1902,7 +1902,7 @@ end PhilosophyLean.TractatusReview
 namespace PhilosophyLean.TractatusTable
 open PhilosophyLean.Wittgenstein PhilosophyLean.Tractatus PhilosophyLean.TractatusReview
 
--- 5.101，英 PDF 58，德 PDF 127。首个变元 p 先变，依次 TT、FT、TF、FF。
+-- 5.101，1922 年第 104、105 页，重排英 PDF 58，德 127。p 先变，TT、FT、TF、FF。
 def row (x y : Bool) : Bool → Bool
   | false => x
   | true => y
@@ -8875,7 +8875,7 @@ theorem stillFixed :
     fun ⟨_,h⟩ => Bool.false_ne_true ((h false).symm.trans (h true))⟩
 
 /-! 3.332–3.333，德 PDF 107、英 38–39。字形 F 各自承担的角色先分开。
-内层 f 在 u 给出一个值，外层 P 检验这个值。按书中印出的式子，
+内层 f 在 u 给出一个值，外层 P 检验这个值。按 1922 年英德本第 56–57 页末行，
 以 (∃φ) : F(φu) . φu = Fu 代替 F(F(u))。先把等号当作该位置可代入
 的相等，量词跑过 allowed 所许可的候选。下式没有令 f 取自身作参数。 -/
 def expanded (allowed : K → Prop) (app : K → A → B) (outer : B → Prop) (f : K) (u : A) :=

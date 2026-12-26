@@ -4,11 +4,13 @@
 
 [Revised English preprint](preprints/kant-unity-en.pdf) · [LaTeX](paper/en/main.tex) · [Standalone sources with Lean](preprints/kant-unity-en-source.zip) · [原文、公式與證明](correspondence/Index.md) · [Reading guide](correspondence/README.md)
 
-Kant asks whether theoretical and practical reason have a common principle. Yet he explains why their analyses must proceed in opposite directions. What happens to the reasons for each conclusion when we try to derive the conclusions together?
+In the *Critique of Practical Reason* Kant explains why the analysis begins with principles. In the first *Critique* the analytic had proceeded from concepts to principles. The paper compares the grounds of the theoretical, practical and reflective arguments and tests a proposed common principle of activity. The proposal belongs to the paper.
 
 The English revision compares the direct premises for twenty-one propositions with a model that allows a new requirement to be met while retaining those already met. Section 7 characterizes which interpretations admit this expansion. The practical case is decisive. The model retains autonomy while it can lose both routes to autonomy from freedom. Two restrictions on the meaning of legislative form close the gap together. They still leave open the order in which the grounds are established.
 
-The [source index](correspondence/Index.md) follows 23 arguments through the passages and the premises used in each proof. For a short route, start with [judgment and the search for empirical laws](correspondence/Index.md#q13). Then read [the transition to freedom](correspondence/Index.md#q16). Kant asks how nature can admit an effect required by a law of freedom. In this reading the inquiry must concern the realization of that end. The [two-pair example](correspondence/Scope.lean) checks exactly what this qualification changes.
+The [source index](correspondence/Index.md) follows 23 arguments through the passages and the premises used in each proof. For a short route, start with [judgment and the search for empirical laws](correspondence/Index.md#q13). Then read [the transition to freedom](correspondence/Index.md#q16). Kant writes of the effect that the concept of freedom is to have in the sensible world. The laws of nature must allow us to think the possibility of ends that ought to be realized there. In the [two-pair example](correspondence/Scope.lean), restricting a premise to the realization of the relevant end leaves the other inquiry open.
+
+In [§65](correspondence/Index.md#q15), a wheel of a watch drives another wheel. It does not produce it. The [model of parts](correspondence/Scope.lean) tests reciprocal formation and the dependence of the parts on the whole separately. See also [§§20–22](correspondence/Index.md#q14) for the presupposition of a common sense and the condition on a particular judgment of taste.
 
 ## Reading Kant alongside the proofs
 
@@ -47,7 +49,7 @@ Install [Lean 4.8.0](https://github.com/leanprover/lean4/releases/tag/v4.8.0) an
 python3 -B verify.py
 ~~~
 
-The command builds in a fresh temporary directory without Mathlib. It checks the archive against the paper and proof sources, all three appendices, the generated index, the 23 Lean examples and all three axiom reports. Use `python3 -B verify.py --audit` to print the results. The [paper audit](verification/lean-4.8.0.txt) covers 261 named results including supporting lemmas. The [supplementary audit](verification/reading-tests.txt) covers 13 more. [Five checks](verification/scope-tests.txt) concern the scope of the humanity formula, the search for order, correct subsumption and the transition. The checks are offline. The German readings and the interpretation of the premises require textual assessment.
+The command builds in a fresh temporary directory without Mathlib. It checks the archive against the paper and proof sources, all three appendices, the generated index, the 23 Lean examples and all three axiom reports. Use `python3 -B verify.py --audit` to print the results. The [paper audit](verification/lean-4.8.0.txt) covers 261 named results including supporting lemmas. The [supplementary audit](verification/reading-tests.txt) covers 13 more. [Thirteen scope checks](verification/scope-tests.txt) examine the humanity formula, the search for order, correct subsumption, judgments of taste, organized beings and the transition. The checks are offline. The German readings and the interpretation of the premises require textual assessment.
 
 The separate [source archive](preprints/kant-unity-en-source.zip) contains `main.tex` and `anc/`. After extraction run `python3 anc/check.py --audit`. Its original file layout is retained for independent compilation. The corresponding files here are in `paper/en/` and `lean/`.
 

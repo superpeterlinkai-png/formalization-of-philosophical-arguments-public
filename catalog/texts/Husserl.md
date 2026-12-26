@@ -16,6 +16,8 @@
 
 Edmund Husserl · Über den Begriff der Zahl · [1887, p. 27 (PDF 29)](<https://freidok.uni-freiburg.de/files/5870/J0WOc0RQw7a-b8b4/Husserl_Ueber_den_Begriff_der_Zahl.pdf#page=29>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-001) · [本章](../../corpus/systems/Husserl.md)
+
 Gathering A through F in reverse changes which item is sensed last and how the earlier items are presented. The logical collection still comprises the same items. An involution on positions represents reversing the sequence. The proof tracks which items occur and leaves the temporal modifications of their presentation undescribed.
 
 > Alle diese Unterschiede hebt die logische Bedeutung auf
@@ -53,6 +55,8 @@ theorem orderAndCollection {I A : Type} (v : I → A) (r : I → I) (j : I)
 
 Edmund Husserl · Philosophie der Arithmetik · [1891, ch. VI, p. 110 (PDF 126)](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=126>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-002) · [本章](../../corpus/systems/Husserl.md)
+
 Husserl requires an equal counterpart at each step, a fresh one each time, with nothing left over. He allows that a small collection can be grasped at a glance. Given a matching that already respects the relevant equality, the formula expresses freshness and exhaustion together as unique correspondence.
 
 > Schritt für Schritt ein neues
@@ -89,6 +93,8 @@ theorem freshAndExhaustive {A B : Type} (f : A → B) :
 **Four apples and the last one counted**
 
 Edmund Husserl · Philosophie der Arithmetik · [1891, Anhang zum ersten Theile, p. 196 (PDF 212)](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=212>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-003) · [本章](../../corpus/systems/Husserl.md)
 
 In discussing Helmholtz, Husserl asks what we mean by saying that there are four apples. The number abstracts from their arrangement. Enumerating the very same four apples in two orders keeps the count fixed while changing which apple occupies fourth place. This example illustrates the abstraction without settling how a cardinal concept originates.
 
@@ -132,6 +138,8 @@ theorem countAndLast :
 
 Edmund Husserl · Logische Untersuchungen I. Prolegomena zur reinen Logik · [2nd ed., 1913, §14, pp. 41–42 (PDF 63–64)](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=63>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-004) · [本章](../../corpus/systems/Husserl.md)
+
 Husserl distinguishes prohibiting cowardice from denying that cowardice is required. He presents the incompatibility of requiring and prohibiting a characteristic as a formal consequence of his interpretation, then adds that an ought makes no corresponding assertion of existence. Encoding both norms as universals over good instances reveals a problem with an empty domain of exemplars.
 
 > Daß sich Sollen und Nichtsollen ausschließen
@@ -149,7 +157,7 @@ p(x)))) ↔ ∃ x, G(x)
 
 **Back-translation**
 
-For every characteristic, requiring all good cases to have it and all good cases to lack it is impossible, exactly when at least one good case exists in the domain.
+At least one instance meets the standard of goodness if and only if, for every characteristic, the claims that all good instances have it and that all good instances lack it cannot both be true.
 
 **Scope of the reconstruction**
 
@@ -168,6 +176,8 @@ theorem opposedNorms {A : Type} (good : A → Prop) :
 **Species differences and a common truth predicate**
 
 Edmund Husserl · Logische Untersuchungen I. Prolegomena zur reinen Logik · [2nd ed., 1913, §36, point 1, p. 117 (PDF 139)](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=139>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-005) · [本章](../../corpus/systems/Husserl.md)
 
 A proposition can be accessible to one species and inaccessible to another. Husserl asks what happens if its truth itself varies with the species. The theorem characterizes when the species index can be dropped from a proposed truth assignment. Actual agreement among those who judge is a separate matter.
 
@@ -205,6 +215,8 @@ theorem speciesAndTruth {S P : Type} (T : S → P → Prop) :
 **Meaning and reference in both directions**
 
 Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, I, §12, pp. 47–48 (PDF 58–59)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=58>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-006) · [本章](../../corpus/systems/Husserl.md)
 
 The victor at Jena and the vanquished at Waterloo designate one person under different meanings. The expression referring to a horse keeps its meaning when applied to Bucephalus and to a cart horse. Taking occurrences in context, these two examples obstruct a general function in each direction between meaning and referent.
 
@@ -246,6 +258,8 @@ theorem meaningAndReference {E M O : Type} (m : E → M) (r : E → O)
 
 Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, III, §14, Satz 3, pp. 262–263 (PDF 273–274)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=273>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-007) · [本章](../../corpus/systems/Husserl.md)
+
 Suppose a part requires a complement in the larger whole. The independence of the intermediate whole puts that complement inside it. Independence of the part relative to the intermediate whole then puts the complement inside the part. This represents the reasoning in the third proposition as closure under required complements.
 
 > selbständiger Teil eines selbständigen Teils
@@ -282,6 +296,8 @@ theorem independentPart {A : Type} (D : A → A → Prop) (p g w : A → Prop)
 **Dependence on enlargement of a whole and a limit on the converse**
 
 Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, III, §14, Satz 4, p. 263 (PDF 274)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=274>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-008) · [本章](../../corpus/systems/Husserl.md)
 
 In the fourth proposition, a complement witnessing dependence remains available in any larger whole. Husserl adds that drawing a narrower boundary can exclude the complement. The general implication tracks enlargement. In the example the part consists of 0, the narrower whole adds 1, and only the larger whole includes the required 2.
 
@@ -326,6 +342,8 @@ theorem smallerWhole :
 
 Edmund Husserl · Logische Untersuchungen II/1. Untersuchungen zur Phänomenologie und Theorie der Erkenntnis · [2nd ed., 1913, V, §11, p. 373 (PDF 384)](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=384>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-009) · [本章](../../corpus/systems/Husserl.md)
+
 The act of presenting Jupiter occurs even though Jupiter has no actual existence. Husserl also rejects treating Jupiter as a real component of the experience. The proof uses the first observation to test a requirement of actual reference for every intentional act. It leaves the composition of the act unanalysed.
 
 > Stelle ich den Gott Jupiter vor
@@ -363,6 +381,8 @@ theorem emptyIntention {A O : Type} (I : A → Prop) (R : A → O → Prop)
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §24, pp. 43–44 (PDF 57–58)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=57>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-010) · [本章](../../corpus/systems/Husserl.md)
+
 Husserl grants originary intuition a right to ground knowledge within the limits of what is given in it. Consider claims meant simply to express that givenness. Requiring their contents to remain in every range containing what is given amounts to requiring each claimed content to be given. This formalizes the limit and leaves the source of the right open.
 
 > als was es sich gibt
@@ -399,6 +419,8 @@ theorem limitsOfGivenness {C : Type} (given claim : C → Prop) :
 **The scope of epoché and the judgments left in use**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §32, pp. 56–57 (PDF 70–71)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=70>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-011) · [本章](../../corpus/systems/Husserl.md)
 
 Husserl asks what judgments could still be used if every thesis were bracketed. He restricts suspension to the general thesis of the natural attitude and what falls under it. The model puts affirmation and denial of worldly existence within this range. A judgment available for unmodified use remains only if the suspension leaves some available judgment outside its scope.
 
@@ -438,6 +460,8 @@ theorem limitedSuspension {C : Type} (u w : C → Prop) (p n : C)
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §89, pp. 183–184 (PDF 197–198)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=197>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-012) · [本章](../../corpus/systems/Husserl.md)
+
 The flowering tree remains describable as perceived after bracketing its actual existence. The tree in nature can burn, whereas the perceptual sense has no chemical constituents. Using burning as a test of identity, the argument requires just one possible burning of the tree and the exclusion of burning for its sense.
 
 > Der Baum schlechthin kann abbrennen
@@ -474,6 +498,8 @@ theorem treeAndSense {A W : Type} (burn : W → A → Prop) (tree sense : A)
 **The changing now within a single sustained tone**
 
 Edmund Husserl · Vorlesungen zur Phänomenologie des inneren Zeitbewußtseins · [1928, §7, p. 385 (PDF 24)](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=24>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-013) · [本章](../../corpus/systems/Husserl.md)
 
 One might say that we hear only the current tone, remember the earlier ones and anticipate the next. Husserl turns this account back on the single tone. While it sounds it keeps acquiring a new now, with the preceding phase passing into the past. How the whole tone is constituted remains a problem at the end of §7.
 
@@ -515,6 +541,8 @@ theorem currentPhase {T : Type} (now past : T → T → Prop) (a b : T)
 
 Edmund Husserl · Vorlesungen zur Phänomenologie des inneren Zeitbewußtseins · [1928, §13, pp. 393–394 (PDF 32–33)](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=32>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-014) · [本章](../../corpus/systems/Husserl.md)
+
 Husserl answers the objection that one might remember an event which never happened. For a transcendent object he requires a preceding perception, even an unnoticed one. The example keeps this perception and removes the external occurrence. The initial index marks a stipulated beginning of the whole history, so the proof makes no claim about an arbitrary first sample.
 
 > wahrgenommen gewesen sein muß
@@ -551,6 +579,8 @@ theorem retentionAndEvent :
 **A necessary condition on jointly true judgments**
 
 Edmund Husserl · Formale und transzendentale Logik · [1929, §§14–15, pp. 48–49 (PDF 59–60)](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=59>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-015) · [本章](../../corpus/systems/Husserl.md)
 
 Husserl asks how a logic of consequence is related to a logic of truth. If the judgments of a theory can hold together, a judgment and its negation cannot both belong to it. The model treats an explicit contradictory pair only. It gives no criterion for moving from consistency to truth.
 
@@ -589,6 +619,8 @@ theorem truthAndConsistency {J W : Type} (holds : W → J → Prop) (neg : J →
 **The angle sum of a triangle and the color red**
 
 Edmund Husserl · Formale und transzendentale Logik · [1929, §90, pp. 195–196 (PDF 206–207)](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=206>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-016) · [本章](../../corpus/systems/Husserl.md)
 
 Equating the angle sum of a triangle with the colour red yields a grammatical sentence. Husserl asks whether its subject and predicate belong to one possible field of experience. Both confirmation and conflict require such a field. The example lacks one, so neither form of assessment applies. The restriction concerns these assessments of judgments within the model.
 
@@ -631,6 +663,8 @@ theorem restrictedBivalence {J X : Type} (S P : J → X → Prop)
 
 Edmund Husserl · Philosophie als strenge Wissenschaft · [Logos 1 (1910/11), pp. 340–341 (article PDF 52–53, volume PDF 348–349)](<https://archive.org/details/logoszeitschrift1910/page/n348/mode/1up>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-017) · [本章](../../corpus/systems/Husserl.md)
+
 At the end of the essay Husserl describes rigorous findings reached by direct intuition without an apparatus of inference. The theorem takes the occurrence of such a finding as its premise. It tests a proposed requirement that every rigorous finding be reached by proof and leaves the evidence for the intuitive finding to the reader.
 
 > ohne den Apparat der Schlüsse und Beweise
@@ -668,6 +702,8 @@ theorem rigorAndMethod {A : Type} (D P K : A → Prop)
 **The blackbird in the garden and the listener’s understanding**
 
 Edmund Husserl · Logische Untersuchungen II/2. Elemente einer phänomenologischen Aufklärung der Erkenntnis · [2nd ed., 1921, VI, §4, pp. 14–16 (PDF 27–29)](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=27>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-018) · [本章](../../corpus/systems/Husserl.md)
 
 The sight of a blackbird taking flight can support several statements. A listener can understand the very same statement without looking into the garden. Together these observations constrain accounts that identify the meaning of a perceptual statement with the perception accompanying it. Husserl goes on to ask which act gives the words their sense.
 
@@ -710,6 +746,8 @@ theorem blackbird {A O M : Type} (per : A → Option O) (sense : A → M)
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §41, pp. 73–74 (PDF 87–88)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=87>)
 
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-019) · [本章](../../corpus/systems/Husserl.md)
+
 After closing and reopening my eyes, I see the same table again. Husserl attributes this identity to a synthesis connecting the new perception with memory. The model takes that synthesis and the distinctness of the two acts as premises. The table’s identity as intended thus gives no license to identify the acts.
 
 > Nur der Tisch ist derselbe
@@ -746,6 +784,8 @@ theorem tableRevisited {A : Type} (same : A → A → Prop) (a b : A)
 **One intended thing and varying profiles**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §41, p. 74 (PDF 88)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=88>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-020) · [本章](../../corpus/systems/Husserl.md)
 
 The same colour appears through changing shades as I move. Taking two such appearances, the model shows that fixing the intended colour leaves its profile open. The selected pair illustrates variation within a continuous course of experience. It gives no account of that continuity.
 
@@ -785,6 +825,8 @@ theorem shiftingProfiles {A O P : Type} (obj : A → O) (view : A → P)
 **A feature in the horizon can come into view**
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §44, p. 80 (PDF 94)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>)
+
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-021) · [本章](../../corpus/systems/Husserl.md)
 
 A thing appears through profiles. A core of what is displayed is surrounded by a horizon of what is co-given without being displayed. Husserl describes how continuing perception can bring further sides to view and return to earlier ones. A horizon points to possible further perceptions.
 
@@ -828,7 +870,9 @@ theorem sidesAlternate {A S : Type} (shown horizon : A → S → Prop)
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §§24, 32, pp. 43–44, 56–57 (PDF 70–71, cf. 57–58)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=70>)
 
-Reading the two sections together raises a question about the standing of a description after suspension. The reconstruction supplies a judgment outside the bracketed range and requires judgments still used in this way to stay within what is given. Only with those assumptions does the description meet the limit formulated in §24.
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-022) · [本章](../../corpus/systems/Husserl.md)
+
+In §32 Husserl suspends the natural thesis. In §24 he limits the acceptance of what is given to the way in which it is given. The reconstruction applies this constraint to the use of a description that falls outside the scope of the suspension. The example specifies that the description remains available and that every judgment still in use respects the limits of givenness.
 
 > außer Aktion
 
@@ -870,7 +914,9 @@ theorem restrictedClaim {C : Type} (G U W : C → Prop) (p n q : C)
 
 Edmund Husserl · Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I · [1913, §§24, 44, pp. 43–44, 80 (PDF 94, cf. 57–58)](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>)
 
-In §44 a feature can be co-given on the horizon and come to direct display later. Reading this with §24, consider a claim purporting to express only what is directly presented now. How far can this single presentation warrant such a claim?
+[逐条核读](../../corpus/notes/entries/21-Husserl.md#hus-023) · [本章](../../corpus/systems/Husserl.md)
+
+In §44 a side co-given on the horizon can later come into direct view. Applying §24 to reports of what is directly presented now, the model uses the present display itself as a limit on the scope of the report. Further sides of the same intended thing can fall outside that display.
 
 > einem Horizont
 

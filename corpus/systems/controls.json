@@ -1,0 +1,317 @@
+[
+  {
+    "theorem": "Read.Aristotle.seaBattle",
+    "old": "(∀ w, B w ∨ ¬ B w)",
+    "new": "((∀ w, B w) ∨ (∀ w, ¬ B w))",
+    "note": "把每个未来分支上的二择，读成有一项已在所有分支确定。",
+    "counter": "给同一个命题安排一个有海战的分支和一个没有海战的分支，逐支的析取都真。改写后的第一项直接与余下的未定条件冲突。",
+    "test": "Scope.Aristotle.altered_seaBattle",
+    "line": 324
+  },
+  {
+    "theorem": "Read.Aristotle.jettison",
+    "old": "¬ (∀ t, C t)",
+    "new": "(∀ t, ¬ C t)",
+    "note": "把并非无论何时都肯抛货，换成从无一次肯抛。",
+    "counter": "用两个场合，平时不选，遇险时选。后一场合已经推翻一概不选。",
+    "test": "Scope.Aristotle.altered_jettison",
+    "line": 330
+  },
+  {
+    "theorem": "Read.Brandom.twoAssessors",
+    "old": "↔ book.endorse j x",
+    "new": "↔ book.endorse i x",
+    "note": "两位记分人都把相同的承诺和资格归给报告者，据此把第二位自己的认同换成第一位的认同。",
+    "counter": "两人都承认报告者有承诺、有资格，只有第一位认同报告内容。第二位的知识归属就与第一位不同。",
+    "test": "Scope.Brandom.altered_twoAssessors",
+    "line": 642
+  },
+  {
+    "theorem": "Read.Brandom.superposition",
+    "old": "¬Plus (fun w => a w ∧ ¬a w)",
+    "new": "Plus (fun w => a w ∧ ¬a w)",
+    "note": "保留肯定与否定各有一个成分世界支持，把第三项改成还存在同一成分世界同时支持二者。",
+    "counter": "两个不同的布尔位置分别使原项和否定成立。没有一个位置可同时支持它们。",
+    "test": "Scope.Brandom.altered_superposition",
+    "line": 650
+  },
+  {
+    "theorem": "Read.Carnap.smallerSide",
+    "old": "2*n > b",
+    "new": "2*n > a",
+    "note": "在刻意避开恰好一半的试验中，把交集超过小圈一半改成超过大圈一半，仍保留它不到大圈一半的条件。",
+    "counter": "原例交集三项，小圈五项，大圈八项。若要求同时超过大圈一半又不到其一半，无论换哪组数都无法做到。",
+    "test": "Scope.Carnap.altered_smallerSide",
+    "line": 393
+  },
+  {
+    "theorem": "Read.Carnap.project",
+    "old": "Ramsey theory b",
+    "new": "(∀ f, theory b f)",
+    "note": "把观察解释可以扩充成某个理论模型，读成它的每个扩充都得是理论模型。",
+    "counter": "固定观察解释，两个扩充恰有一个满足理论。用恒假作观察结论，全称化后的右边空真，左边却有反例。",
+    "test": "Scope.Carnap.altered_project",
+    "line": 399
+  },
+  {
+    "theorem": "Read.Descartes.wordsAndOccasions",
+    "old": "s u = s v → ",
+    "new": "",
+    "note": "删去两种场合给出的信号相同这项前提。",
+    "counter": "若信号已经指明是哪一种场合，照信号作答便可两次都合适，即使同一个回答不能两用。",
+    "test": "Scope.Descartes.altered_wordsAndOccasions",
+    "line": 197
+  },
+  {
+    "theorem": "Read.Descartes.revisedRange",
+    "old": "F x → K x → A x",
+    "new": "F x → A x",
+    "note": "把书信里的两项条件删去一项，单凭能自由使用理性就断定具备能力。",
+    "counter": "原式留下一个具备第一项、仍未获得所说能力的人。删去识得途径的条件，这个例子便不再可能。",
+    "test": "Scope.Descartes.altered_revisedRange",
+    "line": 205
+  },
+  {
+    "theorem": "Read.Frege.roots",
+    "old": "¬ (∃ n",
+    "new": "(∃ n",
+    "note": "已有一个整数满足条件，便断定那个整数由条件唯一确定。",
+    "counter": "二和负二都满足平方为四，两者不相等。",
+    "test": "Scope.Frege.altered_roots",
+    "line": 392
+  },
+  {
+    "theorem": "Read.Frege.copernicus",
+    "old": "¬ V p → V q → ",
+    "new": "",
+    "note": "拿掉一假一真的前提，只凭 p、q 都被相信，就断定所信并非全真也并非全假，且 p、q 有别。",
+    "counter": "只有一个取值且所信都真时，重复把它作为两项输入，也满足删改后余下的前提。",
+    "test": "Scope.Frege.altered_copernicus",
+    "line": 400
+  },
+  {
+    "theorem": "Read.Hegel.doubled",
+    "old": "2 ^ k",
+    "new": "2 * k",
+    "note": "把第 k 轮的位置数改作轮数的两倍。",
+    "counter": "第三轮有八个待证位置。改写为 2k，第三轮只得到六个。",
+    "test": "Scope.Hegel.altered_doubled",
+    "line": 404
+  },
+  {
+    "theorem": "Read.Hegel.relief",
+    "old": "s - d + m ≤ b",
+    "new": "m ≤ b",
+    "note": "只要新增购买吸收了新增产品，就认为旧的滞销也消失。",
+    "counter": "原有两件只卖一件，再产一件又卖一件，未售量仍为一件。",
+    "test": "Scope.Hegel.altered_relief",
+    "line": 410
+  },
+  {
+    "theorem": "Read.Hume.otherSource",
+    "old": "¬ (¬ A false → ¬ B false)",
+    "new": "(¬ A false → ¬ B false)",
+    "note": "把没有这一个原因，理解为一定没有相应结果。",
+    "counter": "在第二个场合，特定原因缺席，结果仍出现。单向的恒常相随尚未排除另一来源。",
+    "test": "Scope.Hume.altered_otherSource",
+    "line": 297
+  },
+  {
+    "theorem": "Read.Hume.rowers",
+    "old": "(L ∨ R) ↔ (L ∧ R)",
+    "new": "L ∧ R",
+    "note": "双方都以对方划桨为条件，就说两人已经都划了。",
+    "counter": "两人都未动桨时，两条条件句仍然成立。省掉至少一边已经行动这一项，不能推出实际协同。",
+    "test": "Scope.Hume.altered_rowers",
+    "line": 303
+  },
+  {
+    "theorem": "Read.Husserl.elapsed",
+    "old": "¬ still w i i",
+    "new": "still w i i",
+    "note": "把刚在当下出现也当成已过去而仍被留住。",
+    "counter": "先取出现时刻为零，宽度为一。无论保留多长，严格先于当下的要求已经在零这个端点失败。",
+    "test": "Scope.Husserl.altered_elapsed",
+    "line": 498
+  },
+  {
+    "theorem": "Read.Husserl.norm",
+    "old": "∃ E : A → Prop, required",
+    "new": "∀ E : A → Prop, required",
+    "note": "把存在一种缩小范围的办法改成不管怎样限定现实范围，两条相反的规范全都成立。",
+    "counter": "若现实范围取为全体，两个好例恰好一有一无。此时第一个全称要求就不成立。",
+    "test": "Scope.Husserl.altered_norm",
+    "line": 504
+  },
+  {
+    "theorem": "Read.Kant.loan",
+    "old": "G x → T x",
+    "new": "T x → G x",
+    "note": "把凭这句话借得款才可断定有人信以为诺，倒转为听者信以为诺便能借得款。",
+    "counter": "设听者都不信以为诺，仍有人凭这句话借到款项。倒转后的条件因前件为假而满足，首项结论却失败。这个例子只检验倒置后的前提能否保住原结论。",
+    "test": "Scope.Kant.altered_loan",
+    "line": 396
+  },
+  {
+    "theorem": "Read.Kant.franchise",
+    "old": "(∀ x y, R x y → C x → C y) → ",
+    "new": "",
+    "note": "略去取得资格的路径须保持原有身份。",
+    "counter": "两个位置可由消极资格转到积极资格，第二处已不属原身份。这样的通道和整类原身份者都被排除可以并存。",
+    "test": "Scope.Kant.altered_franchise",
+    "line": 403
+  },
+  {
+    "theorem": "Read.Leibniz.wheel",
+    "old": "¬ ∃ x, ∀ y, ¬ R y x",
+    "new": "∃ y, ∀ x, R y x",
+    "note": "把每个候选都有更快的运动，读成存在一个运动比一切运动都快。",
+    "counter": "按自然数的严格大小关系记速度。任何值加一都超过原值。若有一个数超过全部候选，它还得超过自己。",
+    "test": "Scope.Leibniz.altered_wheel",
+    "line": 287
+  },
+  {
+    "theorem": "Read.Leibniz.places",
+    "old": "v x + (u a - v a)",
+    "new": "v x + (u a - u a)",
+    "note": "把全部相对位置保存读成每一物的坐标不动。",
+    "counter": "甲乙两处同时移动一格，全部有向差值都没变，甲的坐标已变。",
+    "test": "Scope.Leibniz.altered_places",
+    "line": 294
+  },
+  {
+    "theorem": "Read.MacFarlane.delay",
+    "old": "↔ r < k",
+    "new": "↔ r ≤ k",
+    "note": "把听者未获知而话已撤回的时段，在立即获知时也算成非空。",
+    "counter": "时刻一同时撤回并获知。该时段既须不早于一又须早于一。",
+    "test": "Scope.MacFarlane.altered_delay",
+    "line": 489
+  },
+  {
+    "theorem": "Read.MacFarlane.richard",
+    "old": "189 ≤ h",
+    "new": "189 < h",
+    "note": "把这一定义中的至少一百八十九读成严格高于一百八十九。",
+    "counter": "刚好一百八十九厘米的那个人符合定义，却不符合严格比较。",
+    "test": "Scope.MacFarlane.altered_richard",
+    "line": 496
+  },
+  {
+    "theorem": "Read.Marx.capitals",
+    "old": "[90,111,131,70,20]",
+    "new": "[90,111,131,40,20]",
+    "note": "将初版第四项四十作为从构成数据算出的结果保留下来。",
+    "counter": "按该行算得七十。四十所在的那份表相加只有三百九十二，不能同时保留四百二十二的合计。",
+    "test": "Scope.Marx.altered_capitals",
+    "line": 301
+  },
+  {
+    "theorem": "Read.Marx.claims",
+    "old": "d < g",
+    "new": "d ≤ g",
+    "note": "容许扣除以后不剩分配额，仍断定按人口平均的两家份额严格不同。",
+    "counter": "若等额扣尽，剩下的数是零，两口和三口都可恰好分尽，每口都是零。",
+    "test": "Scope.Marx.altered_claims",
+    "line": 308
+  },
+  {
+    "theorem": "Read.Russell.scott",
+    "old": "fun s => theAuthor (wroteIn s)",
+    "new": "fun _ => theAuthor (wroteIn true)",
+    "note": "把各个备选情形的唯一作者都固定成实际作者。",
+    "counter": "两种情形的判语随即相同，尚有疑问所需的两种不同答案就不可能并存。",
+    "test": "Scope.Russell.altered_scott",
+    "line": 381
+  },
+  {
+    "theorem": "Read.Russell.twoTimes",
+    "old": "∃ p q, law a p v q ∧ q ≠ w",
+    "new": "∀ p q, law a p v q → q = w",
+    "note": "先前的位置没有给定，仍要求一个中间位置和一项加速度唯一钉住所指定的末位置。",
+    "counter": "加速度取零，中间在零，开头在负一、末尾在一就服从规律。末位置无须等于零。",
+    "test": "Scope.Russell.altered_twoTimes",
+    "line": 387
+  },
+  {
+    "theorem": "Read.Russell.stimulus",
+    "old": "S x y → S x' y'",
+    "new": "S x x' → S y y'",
+    "note": "照 1927 年印本第 255 页连接字母，保留下文两对不等式。",
+    "counter": "S 把两种状态都送到假。取 x、x′ 同为假，y 为真，y′ 为假。印出的两条关系成立，y 与 y′ 相异，x 和 x′ 却相同。",
+    "test": "Scope.Russell.altered_stimulus",
+    "line": 394
+  },
+  {
+    "theorem": "Read.Spinoza.fire",
+    "old": "a = false ∧ b = false",
+    "new": "(a = false ∨ b = false)",
+    "note": "将两边都找不到别的读法才悬置，改成只要有一边找不到就悬置。",
+    "counter": "固定冲突成立，“火”可另读而别处无从改读，按此程序改读“火”。连接词换成析取会要求同一处悬置。",
+    "test": "Scope.Spinoza.altered_fire",
+    "line": 358
+  },
+  {
+    "theorem": "Read.Spinoza.externalLimit",
+    "old": "∀ n, ∃ x, L x n",
+    "new": "∃ x, ∀ n, L x n",
+    "note": "把每个时刻都有一物在，改成有一物在所有时刻都在。",
+    "counter": "每一物都有一个时刻，从那时起它就不在。若选同一物贯穿全部时刻，取它不再存在的起始时刻便得到矛盾。",
+    "test": "Scope.Spinoza.altered_externalLimit",
+    "line": 365
+  },
+  {
+    "theorem": "Read.Velleman.reinforcement",
+    "old": "r ≤ k",
+    "new": "r < k",
+    "note": "把刚好达到最小增援量也算成未反超。",
+    "counter": "按定义最小量本身已足以反超。把它代回严格不等式，就要求一个数严格小于自己。",
+    "test": "Scope.Velleman.altered_reinforcement",
+    "line": 593
+  },
+  {
+    "theorem": "Read.Velleman.invitation",
+    "old": "¬ after .absent",
+    "new": "after .absent",
+    "note": "把受邀后可以不到场，读成仍保有未获邀请而缺席这一选项。",
+    "counter": "赴宴与拒绝都要回应邀请。即使偏好依次为原样缺席、赴宴、拒绝，受邀之后第一种行动已经消失。",
+    "test": "Scope.Velleman.altered_invitation",
+    "line": 600
+  },
+  {
+    "theorem": "Read.Weatherson.caprice",
+    "old": "∃ p, A p ∧ ∀ j, R j p",
+    "new": "∀ j, ∃ p, A p ∧ R j p",
+    "note": "把同一种概率评价支持全部选择，改成各次都可另找一种评价。",
+    "counter": "期望差为六时可支持补五元换入，为负一时可支持换回。要用同一评价，两笔交易会同时要求该差至少为五且至多为零。",
+    "test": "Scope.Weatherson.altered_caprice",
+    "line": 832
+  },
+  {
+    "theorem": "Read.Weatherson.jelly",
+    "old": "a+b < m+m",
+    "new": "a+b ≤ m+m",
+    "note": "把中点不低于两端读成中点是唯一的峰。",
+    "counter": "两表取三、二、一与一、二、三，相加后每项都是四。",
+    "test": "Scope.Weatherson.altered_jelly",
+    "line": 838
+  },
+  {
+    "theorem": "Read.Wittgenstein.pupil",
+    "old": "run 751 = 2006",
+    "new": "run 751 = 2004",
+    "note": "把一千以后接写的几步都加四，延长到两千后的一步仍加四。",
+    "counter": "第七百五十步到两千。下一步按明列的分段规则加六，得到两千零六，改写得两千零四。",
+    "test": "Scope.Wittgenstein.altered_pupil",
+    "line": 385
+  },
+  {
+    "theorem": "Read.Wittgenstein.diary",
+    "old": "∃ r : T → Prop, ∀ i, e i → r i ∧ b i",
+    "new": "∀ r : T → Prop, ∀ i, e i → r i ∧ b i",
+    "note": "由记录总与血压上升相符，认定任何与记录相容的认对标记都只能是成功。",
+    "counter": "只记一天，这天血压升高。认对标记可以取恒假，记录同血压仍旧相合。",
+    "test": "Scope.Wittgenstein.altered_diary",
+    "line": 391
+  }
+]

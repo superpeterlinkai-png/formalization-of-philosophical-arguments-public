@@ -14,8 +14,8 @@ universe u v
 variable {A : Type u} {B : Type v}
 
 /-- §§1–4. 被解释的判断用 P 编码。逻辑初始真理、专门领域的一般律、个别事实
-分别作为证明来源。展开定义时还须给出其许可条件的证明。这里把允许的推理
-和定义规则交给具体演算指定，不把 Lean 中可证直接解释为“分析”。 -/
+分别作为证明来源。旧演算直接指定哪些转写获得许可，GeneralProof 只检查其前件。
+下文 Admission.extend 另把引进新记号的许可根据列作证明的一个分支。 -/
 structure Calculus (P : Type u) where
   logical : P → Prop
   specialLaw : P → Prop
@@ -1131,7 +1131,7 @@ theorem descriptionByNumber (F G : A → Prop) (a : A) :
     exact (Classical.em (F x)).elim (fun f => Or.inr (p x f)) Or.inl
   · rintro ⟨e,g⟩
     exact ⟨(h.mp e).1,(h.mp e).2,fun x fx => detachment fx (g x)⟩
--- XVI，页 178。先否定整句时无王足以使否定为真。把否定移进述谓仍要求有且只有一位王。
+-- XVI，页 179。先否定整句时无王足以使否定为真。把否定移进述谓仍要求有且只有一位王。
 theorem kingScope {F : A → Prop} (vacant : ∀ x, ¬ F x) (bald : A → Prop) :
     (¬ descriptionHolds F bald) ∧ ¬ descriptionHolds F (fun x => ¬ bald x) :=
   ⟨emptyDescription vacant _,emptyDescription vacant _⟩
@@ -1685,9 +1685,9 @@ theorem specialWarrant :
   | define e _ => exact e
   | infer e _ _ => exact e
 
-/-- §6 第 8 页，PDF 31。把正整数列明定为以 1 起始、递加一的列。
+/-- §6 第 8 页，PDF 31。只取引文中的递推式，在自选的正整数列上试验。
 用 n 编码第 n+1 项，故这里的 0 是首项的下标。加一独立地取下标后继。
-只要求右递推时，投影与通常的正整数加法都通过检验。 -/
+格拉斯曼 1861 年本第 7–9、15 条合读的双向列，另见 notes/checks/Frege.lean。 -/
 def rightStep (op : Nat → Nat → Nat) :=
   ∀ a b, op a (b+1) = op a b + 1
 
@@ -5354,9 +5354,9 @@ https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf#pag
 https://rkheck.frege.org/philosophy/pdf/notes/begriffsschrift.pdf#page=5 。
 
 以下按所引编号重建实质推导，保留严格跟随、含起点的系列及两处谓词代入。
-式号标出所据步骤。将支线化成 Lean 的条件式，调整部分前件次序，用相等替换、
-全称引入与消去、经典反证等写出推理。没有把整部《概念文字》先前证明的
-命题演算引理及每个缩写逐一还原为同一条分离规则。
+line 是早期简证的内部标签。若干处取的是别号的结论或额外引理，尤其是
+82、102、105、107、110、111、113、128。按原式查阅请用下文 Original133.n
+和 notes/Replay.md。这里另用相等替换、全称引入与消去、经典反证等。
 -/
 namespace PhilosophyLean.Frege.Book.Begriffsschrift
 universe u
@@ -5387,40 +5387,40 @@ theorem comparisonMeaning :
   unfold Comparable
   rw [unpack,weakMeaning,Reach,eq_comm (a := m)]
 
-/-- 式 69–75，原页 55–58。遗传性的展开、实例化与反向收拢。 -/
+/-- 式 69–75，原页 55–60。遗传性的展开、实例化与反向收拢。 -/
 theorem inheritance :
     Hereditary R P ↔ ∀ a, P a → First R a P :=
   ⟨fun h a ha b e => h a b ha e,fun h a b ha e => h a ha b e⟩
 
-/-- 式 76–77，原页 58–60。先将跟随的定义实例化到指定性质。 -/
+/-- 式 76–77，原页 60–62。先将跟随的定义实例化到指定性质。 -/
 theorem line77 (p : Follows R x y) (step : Hereditary R P) (start : First R x P) :
     P y := p P start step
 
-/-- 式 78–81，原页 60–61。遗传性与起点有 P 给出第一层的全称判断。 -/
+/-- 式 78–81，原页 63。遗传性与起点有 P 给出第一层的全称判断。 -/
 theorem line81 (p : Follows R x y) (step : Hereditary R P) (base : P x) :
     P y := line77 p step (inheritance.mp step x base)
 
 theorem line82 {h g : Prop} (base : h) : EitherOf h g :=
   fun denied => False.elim (denied base)
 
-/-- 式 83，原页 62–63。只要求析取整体遗传，起点处给出第一支即可。
+/-- 式 83，原页 65。只要求析取整体遗传。上行 line82 是式 36 的用法。
 原页 86 将 h、g 换成方向相反、强弱有别的系列关系。 -/
 theorem line83 (h g : A → Prop)
     (step : Hereditary R (fun t => EitherOf (h t) (g t)))
     (p : Follows R x y) (hx : h x) : EitherOf (h y) (g y) :=
   line81 (P := fun t => EitherOf (h t) (g t)) p step (line82 hx)
 
-/-- 式 85–88，原页 64–65。在定义内部多走一步，保留任意的 P 作参数。 -/
+/-- 式 85–88，原页 66–67。在定义内部多走一步，保留任意的 P 作参数。 -/
 theorem line88 (e : R y z) (p : Follows R x y) (step : Hereditary R P)
     (first : First R x P) : P z := step y z (line77 p step first) e
 
-/-- 式 89–91，原页 66–67。直接后项自动满足对第一层作出的要求。 -/
+/-- 式 89–91，原页 68–69。直接后项自动满足对第一层作出的要求。 -/
 theorem line91 (e : R y z) : Follows R y z := fun _ first _ => first z e
 
 theorem line92 (e : R y z) (same : x = y) : Follows R x z :=
   same.symm ▸ line91 e
 
-/-- 式 93–96，原页 67–69。把式 88 对 P 普遍化，再按定义读成跟随。 -/
+/-- 式 93–96，原页 70–71。把式 88 对 P 普遍化，再按定义读成跟随。 -/
 theorem line96 (e : R y z) (p : Follows R x y) : Follows R x z :=
   fun _ first step => line88 e p step first
 
@@ -5428,7 +5428,7 @@ theorem line96 (e : R y z) (p : Follows R x y) : Follows R x z :=
 theorem line102 (e : R y z) (w : Weak R x y) (no : ¬ Follows R x y) :
     Follows R x z := line92 e (w no)
 
-/-- 式 103–105，原页 72–74。两支各自给出同一结论。 -/
+/-- 合并式 102 的两支（原页 72）。下文 line107 用式 106（原页 73）。 -/
 theorem line105 (e : R y z) (w : Weak R x y) : Follows R x z := by
   by_cases p : Follows R x y
   · exact line96 e p
@@ -5439,15 +5439,15 @@ theorem line107 (p : Follows R x z) : Weak R x z := line82 p
 theorem line108 (e : R y z) (w : Weak R x y) : Weak R x z :=
   line107 (line105 e w)
 
-/-- 式 109，原页 75。含起点的系列本身是可代入的遗传性质。 -/
+/-- 式 109，原页 74。含起点的系列本身是可代入的遗传性质。 -/
 theorem line109 (R : A → A → Prop) (m : A) : Hereditary R (Weak R m) :=
   inheritance.mpr fun _ w _ e => line108 e w
 
 theorem line110 (e : R x z) (no : ¬ Weak R m z) : ¬ Weak R m x :=
   fun w => no (line108 e w)
 
-/-- 式 110–111，原页 75–76。把已落在以 m 为首的系列这一支传至下一项。
-这里给出在式 129 需要的条件形式。 -/
+/-- 对应第 75 页式 111 中从系列内推进的一路。line110 另取了 108 的逆否。
+原式 110 用于 124。下文 line113 是 112 加对称性，原式 113 另有前件。 -/
 theorem line111 (e : R x z) (d : Comparable R m x) (no : ¬ Follows R x m) :
     Weak R m z :=
   Classical.byContradiction fun out => line110 e out (d no)
@@ -5455,19 +5455,19 @@ theorem line111 (e : R x z) (d : Comparable R m x) (no : ¬ Follows R x m) :
 theorem line112 (h : x = y) : Weak R x y := fun _ => h
 theorem line113 (h : x = y) : Weak R y x := line112 h.symm
 
-/-- 式 114，原页 77。已知 m 在以 z 为首的系列中。若不严格在 z 之后，
+/-- 式 114，原页 76–77。已知 m 在以 z 为首的系列中。若不严格在 z 之后，
 用同一的对称性把两端倒转。 -/
 theorem line114 (h : Weak R z m) : Comparable R m z :=
   fun no => line113 (h no)
 
-/-- 式 115–120，原页 77–80。eindeutig 限制两个可能的输出，无存在要求。 -/
+/-- 式 115–120，原页 77–78。eindeutig 限制两个可能的输出，无存在要求。 -/
 theorem line120 (u : Unique R) (e : R x z) (a : R x y) : z = y :=
   u x z y e a
 
 theorem line122 (u : Unique R) (e : R x z) : First R x (Weak R z) :=
   fun _ a => line112 (line120 u e a)
 
-/-- 式 123–124，原页 82–83。把式 77 的性质指定为“在以 z 为首的系列中”。
+/-- 式 123–124，原页 79–80。把式 77 的性质指定为“在以 z 为首的系列中”。
 式 122 给第一层，式 109 给遗传性。 -/
 theorem line124 (e : R x z) (u : Unique R) (p : Follows R x m) : Weak R z m :=
   line77 p (line109 R z) (line122 u e)
@@ -5482,7 +5482,7 @@ theorem line126 (e : R x z) (u : Unique R) (p : Follows R x m) :
 theorem line127 (e : R x z) (u : Unique R) (no : ¬ Follows R z m)
     (p : Follows R x m) : Weak R m z := line126 e u p no
 
-/-- 原页 84，式 128 所用的式 51。前提有分支，结论须相同。 -/
+/-- 式 128 见原页 83，用到原页 50 的式 51。此处另取一般的排中分情况法。 -/
 theorem byCases51 {a b : Prop} (yes : a → b) (no : ¬ a → b) : b := by
   by_cases h : a
   · exact yes h
@@ -5495,7 +5495,7 @@ theorem line128 (e : R x z) (u : Unique R) (no : ¬ Follows R z m)
 theorem line129 (e : R x z) (u : Unique R) (d : Comparable R m x) :
     Comparable R m z := fun no => line128 e u no (line111 e d)
 
-/-- 式 130–131，原页 85。改排条件，普遍化两个对象位置。 -/
+/-- 式 130–131，原页 84–85。改排条件，普遍化两个对象位置。 -/
 theorem line130 (u : Unique R) (d : Comparable R m x) :
     First R x (Comparable R m) := fun _ e => line129 e u d
 
@@ -6570,11 +6570,11 @@ n1 至 n133 标原号。为便于检查，兼收未通往 133 的旁支。mp 先
 再写已断定的条件。原书缩写的双冒号也这样展开。拉丁字母覆盖全判断，代入用
 定理的参数，德文字母及其辖域用局部 ∀。g₁、g₂ 的前置条件不依赖新变量。
 
-这是有类型的推导记录。把可判断内容用 Prop 解释，内容同一用等号，性质取整个
-谓词类型。代入位置由函数的参数确定。四个新号 69、76、99、115 用可展开定义，
-引入时的等式为自同一。没有把一般的语义有效性当成可写入的证明行。每一行的
-推导另由 sound 解释。没有对任意排印字串给出解析器，也未断言类型化穷尽所有
-合法代入。以本段的 n 号为准，前段 line 号是转用旧定义、调过条件次序的简证。
+可判断内容取 Prop，内容同一取等号，性质取整个谓词类型。69、76、99、115 设
+缩写，展开后都用自同一。sound 只证从 D p 到 p。若从外部借命题外延性，
+反向也能走，单看 D p 无法认定推演的来路。notes/Replay.lean 为每个原号另给出
+保留构式的证明数据。tools/replay.py 复核本段两套证明的实际用法和图式的校读，
+含 32、45、67 的特例。前段 line 号是转用旧定义、调过条件次序的简证。
 -/
 namespace PhilosophyLean.Frege.Book.Original133
 
@@ -6701,8 +6701,8 @@ theorem n67 : D ((a → b → ∀ t, P t) → a → b → P x) := mp n7 (n58 P x
 theorem n68 (P : A → Prop) (x : A) : D ((∀ t, P t) = b → b → P x) :=
   mp (n67 (P := P) (x := x)) (n57 (fun t : Prop => t))
 
-/- §§24–27，原页 55–65。Y 表示第一层，H 表示遗传，S 表示严格跟随。
-式 76 的条件次序为先遗传、再第一层。与旧定义之间的换序在下文另证。 -/
+/- §§24–27，原页 55–67。Y 为第一层，H 为遗传，S 为跟随（允许环）。
+75 据同页上方 69 的 d、a 辖域校读，见 notes/Replay.md。76 先遗传再第一层。 -/
 variable {R : A → A → Prop}
 def Y (R : A → A → Prop) (x : A) (P : A → Prop) := ∀ t, R x t → P t
 def H (R : A → A → Prop) (P : A → Prop) := ∀ x, P x → Y R x P
@@ -6733,7 +6733,7 @@ theorem n83 : D (H R (fun t => ¬P t → Q t) → P x → S R x y → ¬P y → 
   mp (n82 (P := fun t => ¬P t → Q t)) n36
 theorem n84 : D (H R P → P x → S R x y → P y) := mp n8 n81
 
-/- §28，原页 66–71。式 88 与 96 之间须交换两个条件并对性质普遍化。
+/- §§27–28，原页 66–71。式 88 与 96 之间须交换两个条件并对性质普遍化。
 式 97、98 是严格跟随的遗传性和传递性，原页 88 表中 98 不再作前件。 -/
 theorem n85 : D (S R x y → Y R x P → H R P → P y) := mp n12 n77
 theorem n86 : D (((H R P → P y) → H R P → R y z → P z) →
@@ -7304,20 +7304,20 @@ theorem irrationalWitness : (∀ p, rootCut ≠ toCut p) ∧
       exact h
   · exact rootSquared
 
-/- §§100–101。乘 i 以后取实部等于虚部的负数。需补入右单位律
-与取负再取负得原数。既不预设所有坐标可由编码读出，也不用三角学。 -/
 variable {K B : Type} (D : ScalarRules K)
+def fregeProduct (p q : K × K) :=  -- §100，111 页，ad + bc。罗素第 75 页次序是 ad + cb。
+  (D.sub (D.mul p.1 q.1) (D.mul p.2 q.2), D.add (D.mul p.1 q.2) (D.mul p.2 q.1))
 theorem complexReading (right : ∀ x, D.mul x D.unit = x)
     (neg : ∀ x, D.sub D.zero (D.sub D.zero x) = x)
     (encode : K × K → B) (timesB : B → B → B)
-    (product : ∀ x y, encode (pairProduct D x y) = timesB (encode x) (encode y))
+    (product : ∀ x y, encode (fregeProduct D x y) = timesB (encode x) (encode y))
     (real : ∀ x y, encode x = encode y → x.1 = y.1) :
     (∀ x y, encode x = encode y ↔ x = y) ∧
     (∀ p a, encode p = encode (realCopy D a) ↔ p.1 = a ∧ p.2 = D.zero) := by
   have faithful (x y : K × K) (e : encode x = encode y) : x = y := by
     let i := imagCopy D D.unit
-    have h := real (pairProduct D x i) (pairProduct D y i) (by rw [product,product,e])
-    simp only [i,imagCopy,pairProduct,D.mulZero,right] at h
+    have h := real (fregeProduct D x i) (fregeProduct D y i) (by rw [product,product,e])
+    simp only [i,imagCopy,fregeProduct,D.mulZero,right] at h
     exact Prod.ext (real _ _ e) ((neg _).symm.trans ((congrArg (D.sub D.zero) h).trans (neg _)))
   refine ⟨fun x y => ⟨faithful x y,congrArg encode⟩,?_⟩
   intro p a
@@ -7331,7 +7331,7 @@ def ignoresRight : ScalarRules Nat :=
     Nat.mul_zero,Nat.zero_mul,rfl⟩
 theorem lostImaginary :
     (∀ x, ignoresRight.mul x ignoresRight.unit = x) ∧
-    (∀ x y, (pairProduct ignoresRight x y).1 = x.1*y.1) ∧
+    (∀ x y, (fregeProduct ignoresRight x y).1 = x.1*y.1) ∧
     ∃ x y : Nat × Nat, x.1 = y.1 ∧ x ≠ y :=
   ⟨Nat.mul_one,fun _ _ => rfl,(0,0),(0,1),rfl,by decide⟩
 
@@ -10917,7 +10917,7 @@ theorem intervalTest (q : Serial Q) (d : Approached Q a) (e : Approached (rev Q)
     (p : Interior P (f a)) : ContinuousAt Q P f a ↔ Both Q P f a (f a) :=
   ⟨fourFromInterval q d e p,intervalFromFour q⟩
 
-/- XI 6–10。第8段所印记号冲突。按第7、10段的量词，以正的容差作索引。
+/- XI 6–10。电子转写第8段记号冲突。1920 年印本第 109–110 页为先 σ 后 ε，再遍取 δ。
    两条互含由邻域基提供，允许两个序使用不同的半径类型。 -/
 structure Basis (Q : A → A → Prop) (N : I → A → A → Prop) : Prop where
   inside : ∀ x i, ∃ l r, Interval Q l r x ∧ ∀ t, Interval Q l r t → N i x t
@@ -12069,11 +12069,11 @@ theorem encounter :
     ∃ (human met : Bool → Prop) (jones : Bool),
       human jones ∧ (∃ x, human x ∧ met x) ∧ ¬ met jones :=
   ⟨fun _ => True,fun x => x = true,false,trivial,⟨true,trivial,rfl⟩,by decide⟩
--- 页 174–176。把描述代入同一式时，须有且仅有一人满足该描述。
+-- 页 174–177。把描述代入同一式时，须有且仅有一人满足该描述。
 theorem self_description (F : A → Prop) :
     descriptionHolds F (fun x => x = x) ↔ ∃ a, ∀ x, F x ↔ x = a :=
   ⟨fun ⟨a,h,_⟩ => ⟨a,h⟩,fun ⟨a,h⟩ => ⟨a,h,rfl⟩⟩
--- 页 177。此处 P 恒真。线索能排除某人而仍未锁定作案者的情形见 RevisitLanguage.informativeClue。
+-- 页 178。此处 P 恒真。线索能排除某人而仍未锁定作案者的情形见 RevisitLanguage.informativeClue。
 theorem clues :
     ∃ (who : Bool → Bool → Prop) (P : Bool → Prop),
     (∀ w, descriptionHolds (who w) P) ∧ ¬ ∃ c, ∀ w, who w c := by

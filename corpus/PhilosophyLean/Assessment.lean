@@ -333,20 +333,20 @@ theorem individual_or_group (known likes group : C → Prop) {u v : C}
     fun tp => bad u ((tp u ku).1.mpr yes)⟩
 
 /-- §1.2.1，p. 13，例 (14)–(15c)。两人均喜欢葡萄干。用 Bool 指两人，
-每人只相信自己喜欢。以各人接受的情形中都成立刻画相信。 -/
+每人接受的情形都保留自己喜欢，对方喜不喜欢均开放。相信取这些情形中皆真。 -/
 def eachBelieves (p : (Bool → Prop) → Prop) :=
-  ∀ who : Bool, ∀ view : Bool → Prop, view who → ¬view (!who) → p view
+  ∀ who : Bool, ∀ view : Bool → Prop, view who → p view
 
 theorem raisins_agreement :
     (∃ actual : Bool → Prop, actual true ∧ actual false) ∧
     ¬eachBelieves (fun v => v true) ∧ ¬eachBelieves (fun v => v false) ∧
     ¬eachBelieves (fun v => v true ∧ v false) := by
   have noSam : ¬eachBelieves (fun v => v true) :=
-    fun h => Bool.noConfusion (h false (fun b => b = false) rfl (by decide))
+    fun h => Bool.noConfusion (h false (fun b => b = false) rfl)
   have noSal : ¬eachBelieves (fun v => v false) :=
-    fun h => Bool.noConfusion (h true (fun b => b = true) rfl (by decide))
+    fun h => Bool.noConfusion (h true (fun b => b = true) rfl)
   exact ⟨⟨fun _ => True, trivial, trivial⟩, noSam, noSal,
-    fun h => noSam (fun who view y n => (h who view y n).1)⟩
+    fun h => noSam (fun who view y => (h who view y).1)⟩
 
 /-- §1.2.2，pp. 13–15。把现在的断言理解为对受训后喜好的预测。
 若当前证据没有排除将来不喜欢的情形，喜欢并有亲尝知识就不足以
@@ -841,8 +841,8 @@ end PhilosophyLean.Assessment.Consequence
 namespace PhilosophyLean.Assessment.Content
 variable {C P A : Type}
 
-/-- p. 69 (32)。固定地点。可用语境由说话者在场来限制，索引可指向别时。
-所有可用语境中的真与任意索引中的真，差距恰在说话者可能离场。 -/
+/-- p. 69 (32)，据 p. 62 (19) 的 Now 固定使用时刻，地点同样固定，C 在此取世界。
+每个可用语境的说话者在使用世界在场。在任意索引求值时只变世界，仍取原时原地。 -/
 theorem present_here (present : A → C → Prop) :
     (∀ u : { z : A × C // present z.1 z.2 }, present u.val.1 u.val.2) ∧
     ((∀ u : { z : A × C // present z.1 z.2 }, ∀ i, present u.val.1 i) ↔
@@ -911,8 +911,8 @@ theorem partial_reports (tested : P → Prop) :
     exact (h tested (fun _ => True) (fun _ hp => ⟨fun _ => trivial, fun _ => hp⟩) p).mpr trivial
   · exact fun h _ _ e p => e p (h p)
 
-/-- 只把鞋的品牌列为当事人的明说内容。随语境改变从该品牌到“名贵”的许可，
-便可保留准确报告而撤回宽松转述。 -/
+/-- §4.2，第 74–76 页，例 3–8。原话只提品牌。两种场合都能转述品牌，只有允许宽说的一处能
+改报成鞋很讲究，而原话没有明说讲究。fancy 在这里是转述者加上的评语。许可的来源没有另作分析。 -/
 theorem fancy_shoes :
     let stated := fun fancy : Bool => fancy = false
     let loose := fun (permit fancy : Bool) => stated fancy ∨
@@ -1020,9 +1020,9 @@ theorem contextCompletesAccuracy :
   have b := h true
   exact Bool.false_ne_true (a.symm.trans b)
 
-/-- §4.5.2, pp. 87–88.  A content can fail to be about a particular contextual
-value while the correctness of its use still concerns that value.  The first
-conjunct records content invariance; the second records correctness variation. -/
+/-- A constant content label can coexist with two different values
+for correctness. This does not yet model the separate test
+for being about something at arbitrary circumstances on p. 87. -/
 theorem concernsWithoutBeingAbout :
     ∃ (content : Bool → Unit) (correct : Bool → Bool),
       (∀ c d, content c = content d) ∧ correct false ≠ correct true :=
@@ -1118,15 +1118,15 @@ theorem newtonSmith_N4_countermodel :
   intro h
   cases h
 
-/-- The same defect remains when a use context and an assessment context jointly
-select a circumstance.  Difference of values does not imply difference of intension. -/
+/-- N4‡ (p. 96) compares (Ψ, Ψ) with (Θ, Θ). Both context arguments change.
+In the witness, only the assessment coordinate affects the circumstance selected. -/
 def trueAsUsedAndAssessed (select : C → C → W)
     (p : Intension W) (u a : C) := p (select u a)
 
 theorem newtonSmith_N4_double_countermodel :
     ∃ (select : Bool → Bool → Bool) (p q : Intension Bool),
       sameIntension p q ∧ trueAsUsedAndAssessed select p false false ∧
-        ¬ trueAsUsedAndAssessed select q false true := by
+        ¬ trueAsUsedAndAssessed select q true true := by
   refine ⟨fun _ a => a, (· = false), (· = false), fun _ => Iff.rfl, rfl, ?_⟩
   intro h
   cases h
@@ -1215,13 +1215,13 @@ the text: the duty to answer challenges and the audience's authority to rely. -/
 def EffectsUndone (answerable reliance : Prop) : Prop :=
   ¬ answerable ∧ ¬ reliance
 
-theorem retracting_disavows_commitment
-    (undoes : ∀ answerable reliance, EffectsUndone answerable reliance) :
-    EffectsUndone False False :=
-  undoes False False
+theorem retracting_disavows_commitment (standing answerable reliance : Prop)
+    (withdrawn : ¬ standing) (answer : answerable → standing) (rely : reliance → standing) :
+    EffectsUndone answerable reliance :=
+  ⟨fun h => withdrawn (answer h), fun h => withdrawn (rely h)⟩
 
-/-- A later retraction obligation is compatible with the original assertion
-having been permitted on the diagonal. -/
+/-- The assessor-based taste verdict holds initially. Given later dislike and an unretracted assertion,
+the modeled retraction condition then holds. Changes in answerability and reliance are treated separately. -/
 theorem permitted_then_required (likes : C → Prop) {early late : C}
     (yes : likes early) (no : ¬ likes late) :
     assessed likes early early ∧
@@ -1238,8 +1238,8 @@ theorem diagonal_agreement_off_diagonal_retraction
       ¬ Required (personal likes) True early late := by
   exact ⟨yes, yes, ⟨trivial, no⟩, fun h => h.2 yes⟩
 
-/-- A retraction is not an admission that making the assertion was faulty.
-The two verdicts can consistently take opposite values. -/
+/-- The two flags for initial permission and later obligation can both be
+true. The taste example in diagonal_agreement_off_diagonal_retraction supplies a semantic setting for this combination. -/
 theorem retraction_does_not_imply_original_fault :
     ∃ permittedAtFirst requiredLater : Bool,
       permittedAtFirst = true ∧ requiredLater = true :=
@@ -1252,8 +1252,8 @@ theorem past_reliance_is_not_undone :
       pastRelied = true ∧ answerableNow = false ∧ authorityNow = false :=
   ⟨true, false, false, rfl, rfl, rfl⟩
 
-/-- §5.4.  Commission and omission are not symmetric.  A false assertion can
-be forbidden while a true assertion may still be voluntarily retracted. -/
+/-- §5.4. Two independent flags can record a true content and an actual withdrawal
+together. The example does not represent the agent’s sincerity or reasons for withdrawal. -/
 theorem voluntary_retraction_is_compatible_with_truth :
     ∃ trueNow retracts : Bool, trueNow = true ∧ retracts = true :=
   ⟨true, true, rfl, rfl⟩
@@ -1267,8 +1267,8 @@ theorem two_contexts_are_needed {p : Claim C} {u a : C}
   intro fixed
   exact offDiagonal ((fixed a).mpr onDiagonal)
 
-/-- §5.5.  Permission to reject is weaker than an obligation to retract.
-The former may hold while the latter does not. -/
+/-- §5.5. Permission to reject and absence of a duty to retract are jointly assignable to two
+independent flags. A countermodel to an inference between rules also needs the conditions for their application. -/
 theorem rejection_rule_does_not_entail_retraction_rule :
     ∃ permittedToReject obligedToRetract : Bool,
       permittedToReject = true ∧ obligedToRetract = false :=
@@ -1280,16 +1280,16 @@ theorem content_does_not_identify_the_speaker {a b : A} (ne : a ≠ b) :
     a ≠ b ∧ ∃ content : A → Unit, content a = content b :=
   ⟨ne, fun _ => (), rfl⟩
 
-/-- §5.6.  A truth norm plus a separate norm against lottery belief can make
-the assertion epistemically unsupported without making falsity follow. -/
+/-- §5.6. Three independent flags permit truth, absence of belief, and lack of entitlement together. The discussion
+on p. 112 distinguishes not being entitled to believe assertion is permissible from being prohibited from asserting. -/
 theorem lottery_norm_blocks_entitlement_without_falsity :
     ∃ trueContent believes entitled : Bool,
       trueContent = true ∧ believes = false ∧ entitled = false :=
   ⟨true, false, false, rfl, rfl, rfl⟩
 
-/-- A truth-governed assertion can be challenged by a knowledge question if
-entitlement to the belief is independently conditioned by knowledge.  This
-does not make the Knowledge Rule the only possible assertion rule. -/
+/-- If belief implies truth and belief implies knowledge, then belief
+implies both. These assumptions require a restriction to compliant belief. The
+theorem does not model a lottery, a conjecture, or a challenge. -/
 theorem challenge_can_use_a_belief_norm
     (truth knowledge belief : Prop)
     (truthRule : belief → truth) (beliefNorm : belief → knowledge) :
@@ -1321,8 +1321,8 @@ theorem belief_state_does_not_recover_target {a b : A} (ne : a ≠ b) :
     a ≠ b ∧ ∃ current : A → Bool, current a = current b :=
   ⟨ne, fun _ => false, rfl⟩
 
-/-- Alberto's archive and Bernardo's single carried flag can agree now while
-only the archive preserves a distinct earlier commitment. -/
+/-- Four flags can represent both an old and a new inscription in the archive, with only
+the new one on the current flag. This snapshot does not implement a rule for removing inscriptions. -/
 theorem archive_preserves_what_current_state_loses :
     ∃ archivedOld archivedNew currentOld currentNew : Bool,
       archivedOld = true ∧ archivedNew = true ∧
@@ -1336,8 +1336,8 @@ theorem belief_norm_cannot_see_off_diagonal (p : Claim C) :
     ∀ c, TruthNorms.reflexiveProjection p c c ↔ p c c :=
   fun _ => Iff.rfl
 
-/-- §5.8.  The generalized framework is conservative when content is
-assessment-invariant: every assessment agrees with the diagonal verdict. -/
+/-- §5.8. Assuming agreement throughout with the diagonal projection, this lemma returns that very agreement for
+the given content. Consequences for particular normative rules require applying them to the two tables. -/
 theorem conservative_on_invariant_content {p : Claim C}
     (invariant : ∀ u a, p u a ↔ p u u) :
     ∀ u a, p u a ↔ p u u :=
@@ -1345,16 +1345,16 @@ theorem conservative_on_invariant_content {p : Claim C}
 
 /-! Chapter 6, §§6.1–6.3, book pp. 118–124 (PDF 132–138). -/
 
-/-- Being in disagreement and engaging in a disagreement are independent in
-the examples: unknown opponents can differ, while apparent opponents can
-interact on the basis of a misunderstanding. -/
+/-- Two independent Boolean flags allow either disagreement as a
+state or disagreement as an activity to occur without the
+other. Ignorance and misunderstanding motivate those combinations in the text. -/
 theorem state_and_activity_are_independent :
     (∃ state activity : Bool, state = true ∧ activity = false) ∧
     (∃ state activity : Bool, state = false ∧ activity = true) :=
   ⟨⟨true, false, rfl, rfl⟩, ⟨false, true, rfl, rfl⟩⟩
 
-/-- The same attitude type can occur in different contexts.  Content and force
-alone therefore do not recover the contextual target of disagreement. -/
+/-- Two distinct contextualized attitudes can receive the same type label.
+Recovering the context from that label alone is not guaranteed. -/
 theorem attitude_type_does_not_recover_context {a b : A} (ne : a ≠ b) :
     a ≠ b ∧ ∃ attitudeType : A → Unit,
       attitudeType a = attitudeType b :=
@@ -1368,27 +1368,27 @@ theorem prior_incoherence_overgenerates :
       (∀ attitude, ¬ coherentAfter attitude) :=
   ⟨fun _ => False, fun _ h => h⟩
 
-/-- Claims can be noncotenable while the lawyers' private beliefs coincide.
-Thus disagreement between claims need not be disagreement between beliefs. -/
+/-- The two claim values can differ while the two private belief values coincide,
+as in the lawyers’ case in note 5. Preexisting incoherence is tested separately. -/
 theorem conflicting_claims_without_conflicting_beliefs :
     ∃ claimA claimB beliefA beliefB : Bool,
       claimA ≠ claimB ∧ beliefA = beliefB :=
   ⟨true, false, true, true, by decide, rfl⟩
 
-/-- Different credences can be noncotenable without amounting to full belief
-in opposite propositions. -/
+/-- Seven and eight, used as tenths for the credences on p. 122, differ, while
+the two affirmative flags coincide. No rule converting credence into full belief is specified. -/
 theorem unequal_credences_without_opposite_full_beliefs :
     (7 : Nat) ≠ 8 ∧ true = true :=
   ⟨by decide, rfl⟩
 
-/-- Nondoxastic attitudes can conflict even when all beliefs agree. -/
+/-- Two liking flags can differ while two belief flags coincide, modeling one aspect of Jane and Sarah’s attitudes toward Bob. -/
 theorem nondoxastic_disagreement_with_shared_beliefs :
     ∃ likesA likesB beliefA beliefB : Bool,
       likesA ≠ likesB ∧ beliefA = beliefB :=
   ⟨true, false, false, false, by decide, rfl⟩
 
-/-- §6.3.  Alvin and Melvin can have the same force and content while a
-single indivisible cupcake prevents joint satisfaction. -/
+/-- §6.3. Three flags register matching force, matching content and failure of joint satisfaction. The
+single cupcake and the allocation constraint are supplied by the example on p. 124. -/
 theorem same_content_can_preclude_joint_satisfaction :
     ∃ sameForce sameContent jointlySatisfied : Bool,
       sameForce = true ∧ sameContent = true ∧ jointlySatisfied = false :=
@@ -1401,8 +1401,8 @@ theorem different_contents_can_be_jointly_satisfied :
       sameContent = false ∧ jointlySatisfied = true :=
   ⟨false, true, rfl, rfl⟩
 
-/-- Consequently cotenability and joint satisfaction are logically
-independent once context and available resources are kept distinct. -/
+/-- Two flags can be assigned in either direction of divergence. Whether the cupcake cases
+actually instantiate these assignments depends on the individuation of desires and the available portions. -/
 theorem cotenability_and_satisfaction_are_independent :
     (∃ cotenable jointlySatisfied : Bool,
       cotenable = true ∧ jointlySatisfied = false) ∧
@@ -1412,8 +1412,8 @@ theorem cotenability_and_satisfaction_are_independent :
 
 /-! Chapter 6, §§6.4–6.6, book pp. 125–131 (PDF 139–145). -/
 
-/-- Andy's and David's centered beliefs can be noncotenable while each is
-accurate at its own center. -/
+/-- The flags record noncotenability and accuracy at both centers, the outcome of the
+first sandwich case. The agents and their positions are not represented in this statement. -/
 theorem noncotenable_beliefs_can_both_be_accurate :
     ∃ cotenable accurateA accurateB : Bool,
       cotenable = false ∧ accurateA = true ∧ accurateB = true :=
@@ -1426,8 +1426,8 @@ theorem cotenable_beliefs_can_preclude_joint_accuracy :
       cotenable = true ∧ jointlyAccurate = false :=
   ⟨true, false, rfl, rfl⟩
 
-/-- Material implication with an impossible consequent is too weak to express
-preclusion: it holds regardless of the putative excluding attitude. -/
+/-- If b fails, then a implies not-b regardless of a. The
+modal point on p. 126 requires this test across possible circumstances. -/
 theorem impossible_consequent_trivializes_material_test (a b : Prop)
     (impossibleB : ¬ b) : a → ¬ b :=
   fun _ => impossibleB
@@ -1441,15 +1441,15 @@ theorem symmetric_irreflexive_preclusion {P : A → A → Prop}
     P y x ∧ ¬ P x x ∧ ¬ P y y :=
   ⟨symmetric h, irreflexive x, irreflexive y⟩
 
-/-- Accuracy is a property of an attitude-in-context, not of bare content.
-The same content can be accurate at one center and inaccurate at another. -/
+/-- A constant content label can coexist with an accuracy test that
+distinguishes two centers. The relation of preclusion is not defined here. -/
 theorem same_content_different_accuracy :
     ∃ content : Bool → Unit, ∃ accurate : Bool → Bool,
       content false = content true ∧ accurate false ≠ accurate true :=
   ⟨fun _ => (), id, rfl, Bool.false_ne_true⟩
 
-/-- The Cappelen–Hawthorne pattern equivocates if noncotenability and joint
-accuracy exclusion are represented by independent coordinates. -/
+/-- The two flags for noncotenability and preclusion of joint accuracy can differ in
+either direction. The interpretation of these assignments is discussed through cases on pp. 125–128. -/
 theorem two_disagreement_tests_can_diverge :
     (∃ noncotenable precludesAccuracy : Bool,
       noncotenable = true ∧ precludesAccuracy = false) ∧
@@ -1467,8 +1467,8 @@ theorem joint_and_reflexive_accuracy_come_apart
       assessed likes yum yum ∧ ¬ assessed likes yuk yuk :=
   ⟨fun _ h => h.2 h.1, hy, hk⟩
 
-/-- Practical noncotenability is available to contextualist and relativist
-descriptions alike, so that common verdict cannot distinguish the theories. -/
+/-- It is possible to set the contextualist and relativist flags equal to the practical-conflict flag.
+Even assigning all three false satisfies the statement. The substantive discussion is on pp. 130–131. -/
 theorem practical_conflict_does_not_choose_semantics :
     ∃ contextualist relativist practicalConflict : Bool,
       contextualist = practicalConflict ∧ relativist = practicalConflict :=
@@ -1521,7 +1521,7 @@ theorem distributed_cookies :
   obtain ⟨b,hb,jb⟩ := h false
   cases (ha.trans ja.symm).trans (jb.trans hb.symm)
 
-/-- §§7.2.10–11，书页163–166，例19–32 ︱ 给定两时刻或两世界中风味相同，固定口味的读法保持真值。明说“对我”则随当时／当地的口味变动。由此可同时说明去年的甘草和假设未受训练时的酒。 -/
+/-- §§7.2.10–11，第 162–166 页，例 19–32。风味不变，原先喜欢，现时不喜欢，则原处肯定真，按现时标准重评旧肯定不真，原话仍有效就满足撤回条件。这里实际更换了评估标准。明说「对我」的局部口味和反事实接近关系没有写入此式。 -/
 theorem constant_flavor (flavor : C → F) (favors : C → F → Prop) (u a : C)
     (same : flavor u = flavor a) (thenOk : favors u (flavor u))
     (nowNo : ¬favors a (flavor a)) :
@@ -1551,7 +1551,7 @@ theorem hyperstate_tests (p q : W → Prop) :
     · rintro ⟨w,hq,hs⟩
       exact ⟨w,(h w).mpr hq,hs⟩
 
-/-- §§7.3.3–4，书页172–175，Alex ︱ 同一套理由支配两个问题，至多给出合乎理性时信念和喜好的一致。在允许不理性状态的模型中，可喜欢而未信，故规范同一推不出心理状态同一。 -/
+/-- §§7.3.3–4，第 173–175 页。可让一切理性点上相信都与喜欢等值，确有理性点，另有一点喜欢却不相信。最后一点必不理性。给出理性条件下的配合，不自动得到两种心理状态等同。 -/
 theorem alex :
     ∃ rational likes believes : Bool → Prop,
       (∀ a, rational a → (believes a ↔ likes a)) ∧ rational true ∧
@@ -1559,7 +1559,7 @@ theorem alex :
   ⟨fun a => a = true, fun _ => True, fun a => a = true,
    fun _ h => ⟨fun _ => trivial,fun _ => h⟩,rfl,trivial,by decide⟩
 
-/-- 第8章，书页176–178，Closure ︱ 固定相关备选与排除能力，已知p且p在各可能情形蕴涵q，则即使没有形成q信念，q的真与排除要求也已满足。给出无需新调查即可取得q信念的桥梁后才得到可知，未假定信念自动封闭。 -/
+/-- 第八章开头，第 176–178 页，例 1–2 与 Closure。在同一限制下，给定任何针对 q 的信念条件，只要它满足，就可从已知 p 与逐点蕴涵得到知道 q。把相信 q 明列为前提。能否无需调查便形成这项信念还需说明。 -/
 theorem closure_capacity (p q : W → Prop) (actual : W) (b : Prop)
     (r s : W → Prop) (h : knows p actual b r s) (pq : ∀ w, p w → q w) :
     ∀ bq : Prop, bq → knows q actual bq r s :=
@@ -1832,13 +1832,13 @@ theorem something_true (believes : Sentence W → Prop) (rain : W → Prop)
     (i : W → Prop) (w : W) (wet : might i rain) (b : believes (possibleAt (fact rain))) :
     ∃ φ, believes φ ∧ φ i w := ⟨_,b,wet⟩
 
-/-- 第11章导言，书页280–281，依赖的传递 ︱ 从信息左右概率、概率参与排序到义务随信息改变，还需两种可达的概率落在不同的选择区间。此处给出充分条件，后面以实际可选集不变的矿井例实现。 -/
+/-- 第十一章开头、§§11.1–3，第 280–286 页。若同一策略在两处对估计值一取一舍，按评估处估计的判断随之改变，两估计值也必不同。策略已经对两值给出不同结果。仅有概率差异仍可能留下相同选择。 -/
 theorem decisive_change (estimate : C → X) (policy : X → Prop) (a b : C)
     (yes : policy (estimate a)) (no : ¬policy (estimate b)) :
     varies (assessed (fun c => policy (estimate c))) ∧ estimate a ≠ estimate b :=
   ⟨⟨a,a,b,yes,no⟩,fun e => no (e ▸ yes)⟩
 
-/-- §§11.1–3，书页281–286，赛马与建议 ︱ 把评估者掌握的信息所支持的选择作为输入。相反建议在各自提出时可同获许可，在同一评估中不能同时准确，获悉内幕后的决策人须撤回原话。这是第6章量词结构的复用，不要求把赞同某建议等同于跑赢比赛。 -/
+/-- 第十一章开头、§§11.1–3，第 280–286 页。两处对押这匹马给出相反判断，统一评估时没法一同准确。按知情处评估，押注人未撤的旧话满足撤回条件。用支持该选择来代表判断，未模拟跑马结果。各自在原处满足断言的真值条件可从两前提读出。 -/
 theorem advice (backs : C → Prop) (bettor adviser : C)
     (first : backs bettor) (later : ¬backs adviser) :
     (∀ a, ¬(assessed backs bettor a ∧ ¬assessed backs adviser a)) ∧
@@ -1919,7 +1919,7 @@ theorem rain_not_duty :
   exact ⟨rfl,(ought_conditional p ob (fun _ h _ _ => h) unknown).1 true,
     fun h => by cases h false trivial⟩
 
-/-- §11.7，书页299–302，Jane 的J2 ︱ 取阴性世界与阳性且患病世界。阴性开放、患病开放、若阴性则不可能患病都被接受。因而不能以否后式推出报告非阴性。此为式20的同构实例，未假定现实中阳性即确诊。 -/
+/-- §11.7，第 300–302 页，例 25–30、J2。阴性和患病各自可能，接受「若为阴性就不可能患病」，仍不接受报告非阴性。给定两个点，恰好一阴性一患病。这个最小表省去了阳性而健康等其他情形。 -/
 theorem jane :
     let neg := fun b : Bool => b = true
     let sick := fun b : Bool => b = false
@@ -1960,7 +1960,7 @@ theorem changing_capacity :
     cases h false hf
   · exact fun _ h => h.2 true (.inr trivial) (fun _ => rfl) rfl
 
-/-- §12.1，书页305–310，反思原则 ︱ 若当时保留两种互斥可能，且日后无论哪种结果都将只剩一种，则当时断言两者均可能合乎反身规则，却可预知两种结果都要求撤回。这个模型区分II(a)与II(b)的真值条件，未把许可等同于充分理性。 -/
+/-- §12.1，第 306–310 页，尤见第 307 页和 II(a)、II(b)。「两种结果都可能」在原处自评成立，后来无论得知哪一种结果，仍在案的断言都满足撤回条件。模拟了两种求值位置。第 309 页两条原则还含对日后将有何理由的预期，模型没给出心理或理性判断。 -/
 theorem foreseen_retraction :
     let both : Claim (Bool → Prop) := fun _ i =>
       might i (fun b => b = true) ∧ might i (fun b => b = false)
@@ -2118,8 +2118,8 @@ theorem pasta (f : C → F) (g : C → G) (L : G → F → Prop)
   have ok : L (g a) (f u) := same ▸ old
   exact ⟨ok, stale, fun h => h.2 ok⟩
 
-/-- The two disputants can use different contexts, but the comparison
-on p. 146 assumes the same flavor. -/
+/-- For a common flavor judged positively at u and negatively at v, the two verdicts cannot both be accurate under one standard.
+Reassessing the standing denial from v by the favorable standard at u triggers retraction, as when Yuk comes to like that flavor. -/
 theorem sameFlavor (f : C → F) (g : C → G) (L : G → F → Prop)
     {u v : C} (eq : f u = f v) (y : L (g u) (f u)) (n : ¬L (g v) (f v)) :
     (∀ a, ¬(verdict f g L u a ∧ ¬verdict f g L v a)) ∧
@@ -2255,8 +2255,8 @@ theorem pureTests :
     fun _ => ⟨fun ⟨z,_,h⟩ => ⟨(!z.2,z.2),Ne.symm (ne _),h⟩,
       fun ⟨z,_,h⟩ => ⟨(z.2,z.2),rfl,h⟩⟩⟩
 
-/-- §7.3.4. The same disjoint contents can be evaluated at one or at
-two standards. The compatibility test by itself cannot decide withdrawal. -/
+/-- §7.3.4. Liking and not liking are incompatible at a point. Two opposite use-based verdicts can both succeed, while the
+later unfavorable standard triggers withdrawal of a standing affirmative verdict only under assessment-based evaluation. Alex’s case is treated separately. -/
 theorem disagreementGap (L : C → Prop) {u v : C} (y : L u) (n : ¬L v) :
     ¬compatible L (fun a => ¬L a) ∧
     (∀ a, personal L u a ∧ ¬personal L v a) ∧

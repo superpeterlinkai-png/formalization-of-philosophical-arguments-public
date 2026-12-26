@@ -1,5 +1,9 @@
 # Formalizing Philosophical Texts
 
+[十七位哲学家的著作与论证](corpus/systems/README.md) · [4,737 条逐条核读](corpus/notes/README.md) · [离线读本](corpus/systems/Reader.zip) · [回译复核](corpus/SECOND_REVIEW.md)
+
+The [seventeen Chinese essays](corpus/systems/README.md) follow the arguments through particular works and stages in each author's writing. For [Frege](corpus/systems/Frege.md), open a numbered formula in the [1879 derivation](corpus/notes/Replay-lines.md) to see which earlier steps it uses. For [Marx](corpus/systems/Marx.md), follow a change in hours, pay or prices through the numerical examples. Each of the 548 [reconstructions](corpus/systems/README.md) links a passage, an interpretation, a formula, a Chinese back-translation and a checked Lean declaration. The [numbered commentary](corpus/notes/README.md) treats the 4,391 base theorems and 346 chapter entries individually. Download and unzip the [offline reader](corpus/systems/Reader.zip) to read and search both series.
+
 [Back-translations and semantic review](corpus/SEMANTICS.md) · [Four tests of scope](corpus/TranslationTests.lean)
 
 **English** · [繁體中文](README.zh-TW.md)
@@ -57,7 +61,7 @@ Use Lean 4.8.0 with Lake, Python 3.9 or later, Make and a POSIX shell. The check
 make check
 ~~~
 
-Use `make kant` for the Kant paper’s 261 declarations, 23 argument checks, 13 text tests and 5 scope checks, `make corpus` for the 17 base modules, the seven chapters, the Ethics concordance and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
+Use `make kant` for the Kant paper’s 261 declarations, 23 argument checks, 13 text tests and 13 scope checks, `make corpus` for the 17 base modules, the seven chapters, the Ethics concordance and the recoverability paper, and `make catalog` for the reading index. Run `make database` to regenerate the index and create a local SQLite database. The builds for the two studies remain independent.
 
 ## Statement on the use of AI
 

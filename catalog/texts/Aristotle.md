@@ -24,6 +24,8 @@
 
 Aristotle · Κατηγορίαι · [2, 1a20–1b9](<https://aristotle.johnhboyer.com/Cat/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-001) · [本章](../../corpus/systems/Aristotle.md)
+
 Aristotle says “man” of an individual man and locates a particular piece of grammatical knowledge in a soul. Knowledge itself is in a soul and is said of grammar. The individual man has neither relation to a further subject. The model records these examples separately so the two subjects of knowledge remain visible.
 
 > ἐστι τῇ ψυχῇ, καθ’ ὑποκειμένου δὲ
@@ -65,6 +67,8 @@ theorem fourPositions :
 
 Aristotle · Κατηγορίαι · [5, 2a11–14, 2a19–34](<https://aristotle.johnhboyer.com/Cat/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-002) · [本章](../../corpus/systems/Aristotle.md)
+
 A body can be called white. Applying the definition of the colour white to the body would go further than that use of its name allows. The argument takes the naming of this body as given and uses the rule about definitions to exclude predication in the technical sense of being said of a subject.
 
 > λευκὸν γὰρ σῶμα λέγεται
@@ -104,6 +108,8 @@ theorem definitionBarrier {X : Type} (P I D name : X → X → Prop)
 
 Aristotle · Κατηγορίαι · [5, 2a34–2b6](<https://aristotle.johnhboyer.com/Cat/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-003) · [本章](../../corpus/systems/Aristotle.md)
+
 “Animal” is said of an individual through the species man, while colour is in an individual body. Aristotle generalizes from such cases to the dependence of other things on primary substances. The proof takes that generalization as a premise and follows out the supposition that there are no primary substances.
 
 > τῶν πρώτων οὐσιῶν ἀδύνατον τῶν ἄλλων τι εἶναι
@@ -141,6 +147,8 @@ theorem dependence {X : Type} (P I : X → X → Prop) (E : X → Prop)
 **From genus through species to the individual**
 
 Aristotle · Κατηγορίαι · [3, 1b10–15 and 5, 3a33–3b5](<https://aristotle.johnhboyer.com/Cat/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-004) · [本章](../../corpus/systems/Aristotle.md)
 
 If man is said of this man and animal of man, then animal is said of this man. Chapter 5 adds that a primary substance cannot itself be said of a subject. Applying that restriction to the individual distinguishes it from each term predicated of it.
 
@@ -180,6 +188,8 @@ theorem genusAndSubject {X : Type} (P I : X → X → Prop)
 
 Aristotle · Τὰ μετὰ τὰ φυσικά · [Ζ.13, 1038b8–16](<https://aristotle.johnhboyer.com/Meta/book/7/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-005) · [本章](../../corpus/systems/Aristotle.md)
+
 The first argument in Ζ.13 starts from what is peculiar to each thing. A universal can belong to several things. Here two distinct bearers are actually supplied. Making the shared predicate the peculiar substance of any one thing would identify both bearers with it. This tests one argument about substance in Ζ.
 
 > τὸ δὲ καθόλου κοινόν
@@ -217,6 +227,8 @@ theorem commonAndPeculiar {X : Type} (B S : X → X → Prop)
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a5–7, 14–17](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-006) · [本章](../../corpus/systems/Aristotle.md)
+
 If no pleasure is good, any good thing that was a pleasure would furnish a counterexample to that very premise. The proof takes an arbitrary bearer of the second term and rules out its falling under the first.
 
 > οὐδ’ ἀγαθὸν οὐδὲν ἔσται ἡδονή
@@ -253,6 +265,8 @@ theorem convertE {X : Type} {S P : X → Prop} (h : Apart S P) : Apart P S
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a10–12, 20–22](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-007) · [本章](../../corpus/systems/Aristotle.md)
+
 Some pleasure is good. Aristotle excludes the supposition that no good is a pleasure by converting the latter claim. With “some” read existentially, the proof can also use the very pleasure in question to exhibit a good that is a pleasure.
 
 > εἰ γὰρ ἡδονή τις ἀγαθόν
@@ -288,6 +302,8 @@ theorem convertI {X : Type} {S P : X → Prop} (h : Meet S P) : Meet P S
 **Limited conversion and existential import**
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a7–9, 17–19](<https://aristotle.johnhboyer.com/APr/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-008) · [本章](../../corpus/systems/Aristotle.md)
 
 From every pleasure being good Aristotle infers that some good is a pleasure. His indirect argument would make the denial yield that no pleasure is good. In this formalization a universal statement can hold of an empty subject, so the proof supplies a pleasure explicitly.
 
@@ -328,6 +344,8 @@ theorem convertA {X : Type} {S P : X → Prop} (h : Each S P) (w : ∃ x, S x) :
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.2, 25a12–13, 22–26](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-009) · [本章](../../corpus/systems/Aristotle.md)
+
 A nonhuman animal witnesses the particular negative. Reversing it would require a human outside the animals, although all humans are animals. The example represents two animals, one human, and checks both claims about them.
 
 > ἄνθρωπος μὲν γὰρ οὐ παντὶ ζῴῳ
@@ -362,6 +380,8 @@ theorem noOConversion :
 **Barbara (AAA–1)**
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 25b32–40](<https://aristotle.johnhboyer.com/APr/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-010) · [本章](../../corpus/systems/Aristotle.md)
 
 Aristotle puts B between A and C. A belongs to every B and B to every C. Applying the second premise to an arbitrary C gives precisely the instance of B to which the first applies. The proof calls these terms P, M and S respectively.
 
@@ -400,6 +420,8 @@ theorem barbara {X : Type} {S M P : X → Prop} (major : Each M P) (minor : Each
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 25b40–26a2](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-011) · [本章](../../corpus/systems/Aristotle.md)
+
 The same inclusion of C in B brings any C under the exclusion of A from every B. To prove that no C is A, the argument needs the exclusion to cover the whole middle term.
 
 > ὁμοίως δὲ καὶ εἰ τὸ μὲν Α κατὰ μηδενὸς
@@ -437,7 +459,9 @@ theorem celarent {X : Type} {S M P : X → Prop} (major : Apart M P) (minor : Ea
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 26a23–25](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
-Here the minor premise reaches only some C. Take the C of which B is predicated. The universal premise concerning B gives A of this very instance, which is enough for a particular conclusion.
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-012) · [本章](../../corpus/systems/Aristotle.md)
+
+Here the minor premise gives at least one C of which B is predicated. The universal premise concerning B gives A of this very instance, which is enough for a particular conclusion.
 
 > τὸ μὲν Α παντὶ τῷ Β, τὸ δὲ Β τινὶ τῷ Γ
 
@@ -473,6 +497,8 @@ theorem darii {X : Type} {S M P : X → Prop} (major : Each M P) (minor : Meet S
 **Ferio (EIO–1)**
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.4, 26a25–28](<https://aristotle.johnhboyer.com/APr/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-013) · [本章](../../corpus/systems/Aristotle.md)
 
 With A excluded from every B, the instance of C supplied by the minor premise has B and lacks A. The witness persists through the inference even though the conclusion now denies a predicate of it.
 
@@ -511,6 +537,8 @@ theorem ferio {X : Type} {S M P : X → Prop} (major : Apart M P) (minor : Meet 
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a5–8](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-014) · [本章](../../corpus/systems/Aristotle.md)
+
 In the second figure the middle is predicated of the two extremes. When it is denied of every member of the major extreme, conversion also excludes the major from every middle. The resulting premises have the first figure form of ARI-011.
 
 > τοῦ μὲν Ν μηδενός, τοῦ δὲ Ξ παντός
@@ -547,6 +575,8 @@ theorem cesare {X : Type} {S M P : X → Prop} (major : Apart P M) (minor : Each
 **Camestres (AEE–2)**
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a9–14](<https://aristotle.johnhboyer.com/APr/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-015) · [本章](../../corpus/systems/Aristotle.md)
 
 This time the negative premise concerns the minor extreme. Converting it puts the minor in the predicate position. The first figure then excludes the minor from the major, and a second conversion gives the conclusion in the required order.
 
@@ -585,7 +615,9 @@ theorem camestres {X : Type} {S M P : X → Prop} (major : Each P M) (minor : Ap
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a32–36](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
-The negative universal again converts to exclude the major from the middle. Only some of the minor fall under the middle here. Using ARI-013, the proof takes that instance of the minor and shows that it lacks the major.
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-016) · [本章](../../corpus/systems/Aristotle.md)
+
+The negative universal again converts to exclude the major from the middle. The minor premise places at least one instance of the minor under the middle. Using ARI-013, the proof takes that instance of the minor and shows that it lacks the major.
 
 > εἰ γὰρ τὸ Μ τῷ μὲν Ν μηδενὶ τῷ δὲ Ξ τινὶ
 
@@ -621,6 +653,8 @@ theorem festino {X : Type} {S M P : X → Prop} (major : Apart P M) (minor : Mee
 **Baroco (AOO–2)**
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a36–27b3](<https://aristotle.johnhboyer.com/APr/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-017) · [本章](../../corpus/systems/Aristotle.md)
 
 Suppose the major belonged to every member of the minor term. Since the middle belongs to every major, it would then belong to every minor, contrary to the stated exception. The proof uses classical reasoning to pass from denying a particular exception to a universal premise.
 
@@ -659,6 +693,8 @@ theorem baroco {X : Type} {S M P : X → Prop} (major : Each P M) (minor : Miss 
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.5, 27a18–20](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-018) · [本章](../../corpus/systems/Aristotle.md)
+
 Aristotle keeps substance and animal fixed and replaces man with number in his second triple. Both man and number have the common predicate substance in the example. Animal applies to all of the first and none of the second. An additional animal in the model keeps animal wider than man.
 
 > οὐσία—ζῷον—ἀριθμός
@@ -695,6 +731,8 @@ theorem middleTooWide :
 **Darapti (AAI–3)**
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28a17–26](<https://aristotle.johnhboyer.com/APr/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-019) · [本章](../../corpus/systems/Aristotle.md)
 
 Both extremes belong to the whole middle. Aristotle converts one affirmative and also describes picking out an instance of the middle, N, of which both hold. The formal reduction uses such a witness to license the particular conversion and then applies ARI-012.
 
@@ -733,6 +771,8 @@ theorem darapti {X : Type} {S M P : X → Prop} (major : Each M P) (minor : Each
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28a26–30](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-020) · [本章](../../corpus/systems/Aristotle.md)
+
 One extreme belongs to every middle, the other to none. With an instance of the middle supplied, conversion yields an instance of the minor that falls under the exclusion. The first figure then gives the particular negative conclusion.
 
 > ἂν τὸ μὲν Ρ παντὶ τῷ Σ, τὸ δὲ Π μηδενὶ
@@ -769,6 +809,8 @@ theorem felapton {X : Type} {S M P : X → Prop} (major : Apart M P) (minor : Ea
 **What an empty middle removes**
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28a17–26](<https://aristotle.johnhboyer.com/APr/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-021) · [本章](../../corpus/systems/Aristotle.md)
 
 The option of picking out N at 28a24 motivates a test of the witness requirement. Remove every bearer of the middle while giving the extremes disjoint, inhabited ranges. Both universal premises hold on the reading used here, and there is no instance in common for the conclusion.
 
@@ -807,6 +849,8 @@ theorem emptyMiddle :
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28b5–11](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-022) · [本章](../../corpus/systems/Aristotle.md)
+
 Aristotle converts the particular major so that some member of the major term falls under the middle. The universal minor now gives the minor of that instance. Converting the resulting particular affirmative restores the original order of the extremes.
 
 > παντὶ τῷ Σ τὸ δὲ Π τινί
@@ -843,6 +887,8 @@ theorem disamis {X : Type} {S M P : X → Prop} (major : Meet M P) (minor : Each
 **Datisi (AII–3)**
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28b11–15](<https://aristotle.johnhboyer.com/APr/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-023) · [本章](../../corpus/systems/Aristotle.md)
 
 When the major holds of every middle and the minor of some, the particular minor converts directly. This places an instance of the minor under the universal premise and yields the first figure inference without a further conversion of the conclusion.
 
@@ -881,6 +927,8 @@ theorem datisi {X : Type} {S M P : X → Prop} (major : Each M P) (minor : Meet 
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28b15–21](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-024) · [本章](../../corpus/systems/Aristotle.md)
+
 The passage first supposes the major true of every minor and then offers a direct proof by picking out an exception. The formal proof follows the second suggestion. The instance of the middle that lacks the major is a minor by the universal premise.
 
 > ἐὰν ληφθῇ τι τῶν Σ ᾧ τὸ Π μὴ ὑπάρχει
@@ -916,6 +964,8 @@ theorem bocardo {X : Type} {S M P : X → Prop} (major : Miss M P) (minor : Each
 
 Aristotle · Ἀναλυτικὰ πρότερα · [I.6, 28b31–35](<https://aristotle.johnhboyer.com/APr/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-025) · [本章](../../corpus/systems/Aristotle.md)
+
 The major is excluded from the entire middle and the minor belongs to some middle. Conversion of the particular affirmative gives a minor that falls within the exclusion. This is the reduction Aristotle indicates by exchanging the terms of the minor premise.
 
 > εἰ γὰρ τὸ Π μηδενὶ τῷ Σ, τὸ δὲ Ρ
@@ -938,7 +988,7 @@ If no M is P and some M is S, then some S lacks P.
 
 **Scope of the reconstruction**
 
-Only the particular affirmative needs to be converted. Reversing the particular negative conclusion would require a new argument.
+Only the particular affirmative needs to be converted. The particular negative conclusion cannot be converted in the same way.
 
 [Lean 4 · ferison](../../corpus/chapters/Aristotle.lean#L180)
 
@@ -952,6 +1002,8 @@ theorem ferison {X : Type} {S M P : X → Prop} (major : Apart M P) (minor : Mee
 **The inference from the planets’ steady light**
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a30–36](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-026) · [本章](../../corpus/systems/Aristotle.md)
 
 The planets do not twinkle. Aristotle allows induction or perception to supply the generalization that whatever does not twinkle is near. Applied to the planets, the two premises yield their proximity. The proof gives the first figure pattern with the middle and major left as parameters.
 
@@ -991,6 +1043,8 @@ theorem syllogism {X : Type} {s : Scene X} {m a : SkyTerm} (h : Via s m a) :
 **Exchange of middle and major under conversion**
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a36–78b4](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-027) · [本章](../../corpus/systems/Aristotle.md)
 
 Aristotle next puts proximity in the middle position. The first argument has already yielded that the planets are near. The second also needs the generalization that what is near does not twinkle. Coextension supplies the two generalizations, and each argument still needs its own premise about the planets.
 
@@ -1034,6 +1088,8 @@ theorem exchange {X : Type} {s : Scene X} (h : Converts s) :
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a32–78b4](<https://aristotle.johnhboyer.com/APo/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-028) · [本章](../../corpus/systems/Aristotle.md)
+
 To isolate the role of conversion, the example introduces a nearby object outside the planets that twinkles. All the premises of the first inference remain true, including the observation about the planets. The extra object defeats the universal premise needed for the return inference.
 
 > τοῦτο δ’ εἰλήφθω δι’ ἐπαγωγῆς
@@ -1053,7 +1109,7 @@ Uses [ARI-026](#ari-026)
 
 **Back-translation**
 
-In a scene with two objects, at least one is a planet, every planet shines steadily, all steady objects are near and every planet is near. The reverse deduction fails because some near object does not shine steadily.
+In a two-object scene at least one planet exists. Every planet shines steadily, everything shining steadily is near, and every planet is near. The premises for using nearness as the middle to infer steady light do not both hold.
 
 **Scope of the reconstruction**
 
@@ -1072,6 +1128,8 @@ theorem oneWayOnly :
 **What the observations leave open about causal priority**
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a22–39](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-029) · [本章](../../corpus/systems/Aristotle.md)
 
 Aristotle distinguishes how a fact is known from what accounts for it. We can ask which explanatory priorities follow from observation and conversion alone. In the reconstruction each direction passes the weak tests, and so does leaving the priority relation empty. Aristotle supplies a further judgment in favour of proximity.
 
@@ -1117,13 +1175,15 @@ theorem oppositeReadings {X : Type} {s : Scene X} (h : Converts s)
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a36–78b4](<https://aristotle.johnhboyer.com/APo/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-030) · [本章](../../corpus/systems/Aristotle.md)
+
 Aristotle explicitly attributes the steady light to proximity. Entering that claim as the causal premise lets the second syllogism answer why the planets do not twinkle. The first still establishes their proximity, and asymmetry rules out using the same causal relation in reverse.
 
 > στίλβειν ἐγγύς εἰσιν, ἀλλὰ διὰ τὸ ἐγγὺς εἶναι
 
 *Conditional inference*
 
-Converts coextension · priority near explains steady · Via valid pair of premises · Why adds priority · Fits requires asymmetry
+Converts coextension · priority near explains steady · Via valid pair of premises · Why adds priority · Fits requires inclusion and asymmetry
 
 Uses [ARI-027](#ari-027)
 
@@ -1160,6 +1220,8 @@ theorem priorityTest {X : Type} {s : Scene X} (h : Converts s)
 **Representing the priority of proximity by extensions alone**
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [II.16, 98b16–24 and I.13, 78a30–78b4](<https://aristotle.johnhboyer.com/APo/book/2/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-031) · [本章](../../corpus/systems/Aristotle.md)
 
 In the eclipse example the earth’s interposition enters the definition of the eclipse. This supplies a reason for priority even when each can be inferred from the other. The proof transfers the question to the planetary case. A rule given only identical extensions receives the same inputs in either order and cannot express the stated priority of proximity.
 
@@ -1199,6 +1261,8 @@ theorem noExtensionalReason {X : Type} {s : Scene X} (h : Converts s)
 **Why reciprocal support fails within one order of priority**
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.3, 72b18–34 and I.2, 71b29–72a5](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-032) · [本章](../../corpus/systems/Aristotle.md)
 
 A circle of demonstrations would make a premise prior to itself. Aristotle asks whether what is better known to us and what is better known without qualification might come in different orders. The proof keeps a single order fixed and shows exactly where transitivity and irreflexivity exclude the return step.
 
@@ -1240,6 +1304,8 @@ theorem priorityInOneOrder {X : Type} (earlier : X → X → Prop) (x y : X)
 
 Aristotle · Φυσικὴ ἀκρόασις · [II.3, 194b23–195a11](<https://aristotle.johnhboyer.com/Phys/book/2/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-033) · [本章](../../corpus/systems/Aristotle.md)
+
 Exercise produces fitness, while fitness is the end for which one exercises. Aristotle has just distinguished several senses of cause. The model assigns these two links to the source of change and the end. It imposes asymmetry within each role for this example.
 
 > τὸ πονεῖν τῆς εὐεξίας
@@ -1278,6 +1344,8 @@ theorem crossedCauses :
 **What is lost when causal roles are erased**
 
 Aristotle · Φυσικὴ ἀκρόασις · [II.3, 195a4–11](<https://aristotle.johnhboyer.com/Phys/book/2/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-034) · [本章](../../corpus/systems/Aristotle.md)
 
 The exercise example permits a further test. Place both causal links in one transitive relation and the path from exercise to fitness and back makes exercise prior to itself. This shows why retaining both links in a single strict order would fail.
 
@@ -1322,6 +1390,8 @@ theorem eraseRoles :
 
 Aristotle · Τὰ μετὰ τὰ φυσικά · [Γ.3, 1005b19–22](<https://aristotle.johnhboyer.com/Meta/book/4/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-035) · [本章](../../corpus/systems/Aristotle.md)
+
 The principle in Γ.3 specifies the same attribute of the same subject at the same time and in the same respect. Fixing the subject and attribute leaves time and respect to check. The formal argument assumes the qualified prohibition and derives a restriction on any recorded attribution and denial.
 
 > ἀδύνατον τῷ αὐτῷ καὶ κατὰ τὸ αὐτό
@@ -1358,6 +1428,8 @@ theorem scopeOfOpposition {T R : Type} (A D : T → R → Prop) (q : Qualified A
 
 Aristotle · Τὰ μετὰ τὰ φυσικά · [Γ.3, 1005b19–22 and Categories 5, 4a10–21](<https://aristotle.johnhboyer.com/Meta/book/4/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-036) · [本章](../../corpus/systems/Aristotle.md)
+
 Categories 5 describes one individual who is warm at one time and cold at another. This suggests how to read the time qualification in Γ.3. The example encodes the later state as a denial of warmth. A separate denial at the same time in another respect tests the other qualification.
 
 > τὸ γὰρ αὐτὸ ἅμα ὑπάρχειν τε καὶ μὴ
@@ -1393,6 +1465,8 @@ theorem changeOfIndex :
 **An unexercised but retained craft**
 
 Aristotle · Τὰ μετὰ τὰ φυσικά · [Θ.3, 1046b29–1047a4](<https://aristotle.johnhboyer.com/Meta/book/9/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-037) · [本章](../../corpus/systems/Aristotle.md)
 
 On the view Aristotle ascribes to the Megarians, the builder ceases to be able to build whenever work stops. Aristotle asks how a learned craft could have been lost in the interval. Retaining the craft through a pause without loss supplies an occasion on which ability outlasts its exercise.
 
@@ -1433,6 +1507,8 @@ theorem idleBuilder {T : Type} (craft work : T → Prop) (later lost : T → T �
 
 Aristotle · Τὰ μετὰ τὰ φυσικά · [Λ.6, 1071b12–22, 1072a7–12](<https://aristotle.johnhboyer.com/Meta/book/12/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-038) · [本章](../../corpus/systems/Aristotle.md)
+
 Aristotle asks what can sustain a constant cycle and goes on to distinguish what acts uniformly from what acts in different ways. The example isolates the weaker claim that each successive phase has an active agent. Two agents taking turns satisfy it, leaving the source of the regularity unexplained.
 
 > δεῖ τι ἀεὶ μένειν ὡσαύτως ἐνεργοῦν
@@ -1468,6 +1544,8 @@ theorem alternatingMovers :
 **A source active in every admitted circumstance**
 
 Aristotle · Τὰ μετὰ τὰ φυσικά · [Λ.6, 1071b12–22](<https://aristotle.johnhboyer.com/Meta/book/12/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-039) · [本章](../../corpus/systems/Aristotle.md)
 
 A principle whose essence is potency may fail to act. To bring that possibility into the argument, the model ranges over admitted circumstances and assumes one source active throughout them. This excludes an essence of mere potency under the stated interruption premise. The existence of such a source still requires an argument.
 
@@ -1507,6 +1585,8 @@ theorem uniformSource {X T : Type} (active : X → T → Prop) (potency : X → 
 
 Aristotle · Ἠθικὰ Νικομάχεια · [I.1–2, 1094a6–22 and I.7, 1097a20–30](<https://aristotle.johnhboyer.com/EN/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-040) · [本章](../../corpus/systems/Aristotle.md)
+
 Aristotle lists several arts and their ends, then considers what follows if other pursuits are ordered to one end desired for itself. His warning about endless pursuit raises a narrower question. Two short chains can each terminate while ending at different goods, so termination alone leaves the common end open.
 
 > πρόεισι γὰρ οὕτω γ’ εἰς ἄπειρον
@@ -1524,7 +1604,7 @@ x, ∃ y, Reaches F x y ∧ Terminal F y) ∧ ¬ ∃ y, ∀ x, Reaches F x y
 
 **Back-translation**
 
-On four pursuits there can be at least one relation of pursuing one for the sake of another, with every direct end terminal. Each pursuit is itself terminal or serves a terminal end, yet no end has that relation to every pursuit, even allowing identity.
+On four pursuits one can define a relation of pursuing one for the sake of another that has at least one instance and leads only to terminal ends. Each pursuit is itself terminal or directly serves a terminal end, yet no single item can be reached from every pursuit by identity or one such step.
 
 **Scope of the reconstruction**
 
@@ -1544,6 +1624,8 @@ theorem distinctEnds :
 **Uniqueness under a common ordering of ends**
 
 Aristotle · Ἠθικὰ Νικομάχεια · [I.2, 1094a18–22 and I.7, 1097a25–1097b6](<https://aristotle.johnhboyer.com/EN/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-041) · [本章](../../corpus/systems/Aristotle.md)
 
 The conditional in I.2 directs the other pursuits to one good. I.7 describes the unconditionally final end as chosen for itself and never for another. Given both features of the proposed good, a distinct rival would have to be pursued for its sake and thus fail the second condition.
 
@@ -1584,6 +1666,8 @@ theorem ultimateEnd {X : Type} (F : X → X → Prop) (itself : X → Prop) (g :
 
 Aristotle · Ἠθικὰ Νικομάχεια · [I.7, 1097a30–1097b6](<https://aristotle.johnhboyer.com/EN/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-042) · [本章](../../corpus/systems/Aristotle.md)
+
 Aristotle says that we would choose honour, pleasure, understanding and virtue even if nothing further resulted. He also says we choose them for happiness. With happiness as the common end, the proof shows how a good chosen for itself can still be ordered to a further end.
 
 > τιμὴν δὲ καὶ ἡδονὴν
@@ -1603,7 +1687,7 @@ g) ⟶ (∀ x, Reaches F x g) ⟶ (itself h) ⟶ (h ≠ g) ⟶ F h g ∧ ¬ Term
 
 **Back-translation**
 
-Given a terminal good chosen for itself and reached by all, any distinct good chosen for itself serves that good and is therefore nonterminal.
+Suppose a good is chosen for itself and serves no further end, and everything else is pursued directly for its sake. Then any other good chosen for itself is also pursued for the sake of the first and so serves a further end.
 
 **Scope of the reconstruction**
 
@@ -1622,6 +1706,8 @@ theorem subordinateGood {X : Type} (F : X → X → Prop) (itself : X → Prop)
 **Removing bronze and isosceles from the subject of the angle theorem**
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.4, 73b25–74a3 and I.5, 74a35–74b3](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-043) · [本章](../../corpus/systems/Aristotle.md)
 
 Remove the bronze and then the equal sides of the isosceles triangle. The angle sum remains, yet a square shows that it fails for figures generally. The proof assumes the geometrical facts and locates the last level that passes this test of generality. Aristotle also requires the attribute to belong to its subject as such.
 
@@ -1663,6 +1749,8 @@ theorem removeQualifications {X : Type} {B I T F P : X → Prop}
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.5, 74a25–32](<https://aristotle.johnhboyer.com/APo/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-044) · [本章](../../corpus/systems/Aristotle.md)
+
 Separate proofs for equilateral, scalene and isosceles triangles could cover every triangle. With that coverage assumed, each instance can be sent to a proof for its own species. This is the distributive sense of “all” that still leaves Aristotle asking whether the angle sum is known of triangle as such.
 
 > καθ’ ἕκαστον τὸ τρίγωνον
@@ -1703,6 +1791,8 @@ theorem eachBySpecies {X K J : Type} {S : K → X → Prop} {M : J → X → Pro
 **When a single middle term ranges over the whole subject**
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.5, 74a25–35 and II.17, 99a1–11](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-045) · [本章](../../corpus/systems/Aristotle.md)
 
 In II.17 the alternation of proportionals has something common to lines and numbers even as these differ in kind. Here the question is narrower. Given an exhaustive division into species and a fixed candidate middle, a premise covering every species separately can be used across the whole genus, and conversely.
 
@@ -1747,6 +1837,8 @@ theorem oneMiddleBySpecies {X K J : Type} {S : K → X → Prop} {M : J → X �
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.5, 74a25–32 and II.16, 98b25–31](<https://aristotle.johnhboyer.com/APo/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-046) · [本章](../../corpus/systems/Aristotle.md)
+
 Aristotle allows the proofs for the kinds of triangle to differ. In II.16 he also considers different causes of one attribute in different subjects. In this constructed family each candidate covers two kinds of triangle. Every kind has a proof, yet any proposed common middle misses the kind that indexes it. The restriction to these candidates matters.
 
 > τὸ σκαληνὲς καὶ τὸ ἰσοσκελές
@@ -1788,6 +1880,8 @@ theorem separateMiddles :
 **The middle and the attribute across the deciduous species**
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [II.17, 99a16–29 and II.16, 98b32–38](<https://aristotle.johnhboyer.com/APo/book/2/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-047) · [本章](../../corpus/systems/Aristotle.md)
 
 Shedding leaves extends beyond vine and beyond fig taken separately. The passage gathers all the species concerned and suggests coagulation of sap as a possible proximate middle. If the list exhausts the bearers and the same middle suffices throughout, the three ranges coincide. Showing that the middle defines the attribute would require more.
 
@@ -1833,6 +1927,8 @@ theorem commensurateMiddle {X K J : Type} {S : K → X → Prop} {M : J → X �
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.6, 74b5–18 and I.2, 71b9–25](<https://aristotle.johnhboyer.com/APo/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-048) · [本章](../../corpus/systems/Aristotle.md)
+
 In I.6 Aristotle asks how the necessity of a conclusion depends on its premises. The model keeps one middle term and both premises in force across an admitted range of circumstances. It obtains the conclusion in each. The other demands on demonstration in I.2, including causal priority, remain separate.
 
 > ἡ ἀποδεικτικὴ ἐπιστήμη ἐξ ἀναγκαίων ἀρχῶν
@@ -1872,6 +1968,8 @@ theorem stableConclusion {X W : Type} {s : W → Scene X} {m a : SkyTerm}
 **A conclusion that persists when a premise fails**
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.6, 74b26–39 and I.13, 78a30–36](<https://aristotle.johnhboyer.com/APo/book/1/>)
+
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-049) · [本章](../../corpus/systems/Aristotle.md)
 
 Aristotle supposes a necessary connection of the extremes even though the link through the middle is contingent. Using the vocabulary of I.13, the example lets the steady light shift to a different object while the planet stays near. The premise about the planet’s light fails in one circumstance and the conclusion holds throughout.
 
@@ -1917,13 +2015,15 @@ theorem contingentMiddle :
 
 Aristotle · Ἀναλυτικὰ ὕστερα · [I.13, 78a22–78b4 with I.6, 74b26–32 and II.2, 90a5–11](<https://aristotle.johnhboyer.com/APo/book/1/>)
 
+[逐条核读](../../corpus/notes/entries/16-Aristotle.md#ari-050) · [本章](../../corpus/systems/Aristotle.md)
+
 II.2 connects the search for the middle with the search for a cause. In the planetary example both deductions can be made to hold across all the circumstances considered. The reason for selecting proximity as the explanatory middle still enters through Aristotle’s separate causal claim in I.13.
 
 > ἔστι τοῦ διότι ὁ συλλογισμός
 
 *Interpretive model*
 
-W circumstances · Converts coextension · StableVia premises throughout · Fits asymmetric priority · Why deduction with causal priority · near proximity · steady non-twinkling
+W circumstances · Converts coextension · StableVia premises throughout · Fits asymmetric priority respecting inclusion in the designated scene · Why deduction with causal priority · near proximity · steady non-twinkling
 
 Uses [ARI-030](#ari-030) · [ARI-048](#ari-048)
 

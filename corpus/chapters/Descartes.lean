@@ -304,9 +304,9 @@ theorem separateSubstances {X W : Type} (conceiveApart : X → X → Prop)
   exact n (same ▸ m)
 
 theorem activeOther {X : Type} (ego : X) (makes : X → Prop)
-    (aware joint : Prop) (receiving : ∃ x, makes x)
-    (mental : makes ego → aware ∨ joint)
-    (unbidden : ¬ aware ∧ ¬ joint) :
+    (requiresIntellection cooperate : Prop) (receiving : ∃ x, makes x)
+    (mental : makes ego → requiresIntellection ∨ cooperate)
+    (unbidden : ¬ requiresIntellection ∧ ¬ cooperate) :
     ∃ x, makes x ∧ x ≠ ego := by
   obtain ⟨x, h⟩ := receiving
   refine ⟨x, h, ?_⟩
@@ -318,16 +318,16 @@ theorem actualBodies {C P : Type} (m : Origin C P)
     (adequacy : Adequate m) (source : ∃ c, m.original c)
     (allP : ∀ p, m.represents p) (finite : ∃ p, ¬ m.has m.ego p)
     (defect : ∀ c, m.deceives c → ∃ p, ¬ m.has c p)
-    (makes bodily : C → Prop) (aware joint inclined corrector : Prop)
-    (receiving : ∃ x, makes x) (mental : makes m.ego → aware ∨ joint)
-    (unbidden : ¬ aware ∧ ¬ joint) (bias : inclined) (blind : ¬ corrector)
+    (makes bodily : C → Prop) (requiresIntellection cooperate inclined corrector : Prop)
+    (receiving : ∃ x, makes x) (mental : makes m.ego → requiresIntellection ∨ cooperate)
+    (unbidden : ¬ requiresIntellection ∧ ¬ cooperate) (bias : inclined) (blind : ¬ corrector)
     (origin : ∀ x, makes x → m.actual x)
     (risk : ∀ c, m.actual c → (∀ p, m.has c p) → inclined → ¬ corrector →
       (∃ x, makes x ∧ x ≠ m.ego) →
       (¬ ∃ x, makes x ∧ x ≠ m.ego ∧ bodily x) → m.deceives c) :
     ∃ x, makes x ∧ m.actual x ∧ bodily x ∧ x ≠ m.ego := by
   obtain ⟨c, real, perfect, honest⟩ := nonDeception m adequacy source allP finite defect
-  have external := activeOther m.ego makes aware joint receiving mental unbidden
+  have external := activeOther m.ego makes requiresIntellection cooperate receiving mental unbidden
   have h : ∃ x, makes x ∧ x ≠ m.ego ∧ bodily x :=
     Classical.byContradiction (fun lack => honest (risk c real perfect bias blind external lack))
   obtain ⟨x, h, ne, b⟩ := h
