@@ -248,6 +248,8 @@ IsSymmetric(λ(x, y : 𝔹) . x = y) ∧ IsSymmetric(λ(x, y : 𝔹) . x ≠ y) 
 
 **范围**　类与补类合起来覆盖可代入的域。无读数指这次代入不成有义句。
 
+**相关校读证明**　[ExtensionSigns.sphere](../companion/ExtensionSigns.md#s6) · [ExtensionSigns.outside](../companion/ExtensionSigns.md#s7)
+
 ### 3208
 
 推论　[`typedSpheres`](../../PhilosophyLean/LanguageConstruction.lean#L2039)
@@ -291,6 +293,8 @@ related(overlap, some(false), none) ∧ related(overlap, none, some(true)) ∧ �
 ~~~
 
 **范围**　sense 是任意映射的参数名。下一条用它把代表对映到分数关系。这一步可取「有此映射值的某项满足 P」作谓词，尚未给出基础语言中消去记号的译式。
+
+**相关校读证明**　[ExtensionSigns.membership](../companion/ExtensionSigns.md#s1) · [ExtensionSigns.general](../companion/ExtensionSigns.md#s2) · [ExtensionSigns.invariant](../companion/ExtensionSigns.md#s3) · [ExtensionSigns.exactCondition](../companion/ExtensionSigns.md#s4) · [ExtensionSigns.reflexive](../companion/ExtensionSigns.md#s5) · [ExtensionSigns.threeVersions](../companion/ExtensionSigns.md#s8) · [ExtensionSigns.threeReadings](../companion/ExtensionSigns.md#s9) · [ExtensionSigns.different](../companion/ExtensionSigns.md#s10) · [ExtensionSigns.separateChoices](../companion/ExtensionSigns.md#s11) · [ExtensionSigns.twoPlaces](../companion/ExtensionSigns.md#s12)
 
 ### 3211
 

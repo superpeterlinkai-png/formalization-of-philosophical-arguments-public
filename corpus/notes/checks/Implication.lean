@@ -67,7 +67,7 @@ theorem s9 (p q r : W → Prop) :
 def Eight (W : Type u) := ∀ p q r : W → Prop,
     Strict (either p (either q r)) (either q (either p r))
 
--- @2673 在所有位置都用同一个情形集合解释内涵析取，1914 年式 S8 对所有命题成立恰好要求情形至多一个。|第 243 页。这里明列命题取遍所有谓词和经典排中。只检验这个模型，并未证明作者原演算自身推出这个结论。
+-- @2673 假定排中律。对情形域 W 而言，1914 年的 S8 式普遍成立，当且仅当 W 至多有一个情形。|第 243 页。这里明列命题取遍所有谓词和经典排中。只检验这个模型，并未证明作者原演算自身推出这个结论。
 theorem s8Test (em : ∀ a : Prop, a ∨ ¬ a) :
     Eight W ↔ ∀ a b : W, a = b := by
   constructor
@@ -107,7 +107,7 @@ def tuesday (w : Day) := w = .tue
 def thursday (w : Day) := w = .thu
 def fridayTomorrow (w : Day) := w = .thu
 
--- @2673 星期二和「星期四与明天星期五相容」能相容，三件事却不能同真。|1918 年第 300 页。取两个候选日已经够用。最后一项顺便检验把两层都当相容时不可随便换序。
+-- @2673 在星期二这一处，星期二与「星期四和明天是星期五相容」相容，却与「星期四且明天是星期五」不相容。星期四与「星期二和明天是星期五相容」也不相容。|1918 年第 300 页。取两个候选日已经够用。最后一项顺便检验把两层都当相容时不可随便换序。
 theorem calendar :
     together tuesday (together thursday fridayTomorrow) .tue ∧
     ¬ together tuesday (both thursday fridayTomorrow) .tue ∧

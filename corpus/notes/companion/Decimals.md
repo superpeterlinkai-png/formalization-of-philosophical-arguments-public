@@ -42,7 +42,7 @@
 
 `Recheck.Decimals.sameRange`　[Lean 声明与证明](../checks/Decimals.lean#L69) · [原条 2561](../entries/09-Russell.md#2561)
 
-同一有效部分不能有两种有效位数。
+若有限小数 a 的有效部分 m 小于十的 k+1 次方，则记录的有效位数减一所得的 d 至多为 k。
 
 **范围**　保留「距小数点几位」这个参数，不能只看删掉前导零以后的整数。
 
@@ -90,7 +90,7 @@ PhilosophyLean.Russell.Book.Infinite.Inj Recheck.Decimals.place ∧ PhilosophyLe
 
 `Recheck.Decimals.restricted`　[Lean 声明与证明](../checks/Decimals.lean#L103) · [原条 2561](../entries/09-Russell.md#2561)
 
-限于没有前导零的正小数，编号中恰好删去了十的整倍数。
+前导零个数为零的这类有限小数，和除以十余数非零的自然数之间存在双射。
 
 **范围**　下界是 .1，上界不含 1。先做这一步才能看清原文后来增加了什么。
 
@@ -150,7 +150,7 @@ PhilosophyLean.Russell.Book.Infinite.Dense Recheck.Decimals.sooner
 
 `Recheck.Decimals.original`　[Lean 声明与证明](../checks/Decimals.lean#L169) · [原条 2562](../entries/09-Russell.md#2562)
 
-把原书的两种写法放在一起，得到一一对应、稠密和非良序。
+这些有限小数和正整数间存在双射。按数值先后排列小数，得到稠密的严格全序，且此序不是良序。
 
 **范围**　不借另一条用所有正比来数的证明。取 .1 和 .2 已足以排除良序。
 

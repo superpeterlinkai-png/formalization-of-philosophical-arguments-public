@@ -394,6 +394,23 @@ checks/Exponents.lean,Recheck.Exponents.wellBySelection,"Classical.choice, prope
 checks/Exponents.lean,Recheck.Exponents.minimal,"Quot.sound, propext, Classical.choice"
 checks/Exponents.lean,Recheck.Exponents.firstAndNext,"propext, Classical.choice, Quot.sound"
 checks/Exponents.lean,Recheck.Exponents.byInduction,"Classical.choice, propext, Quot.sound"
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.membership,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.general,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.invariant,propext
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.exactCondition,propext
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.reflexive,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.sphere,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.outside,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.threeVersions,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.threeReadings,propext
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.different,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.separateChoices,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.twoPlaces,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.Whole.atMostOne,
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.Whole.noTwo,"Classical.choice, propext, Quot.sound"
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.Whole.notAll,"Classical.choice, propext, Quot.sound"
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.Whole.none,"Classical.choice, propext, Quot.sound"
+checks/ExtensionSigns.lean,Recheck.ExtensionSigns.Whole.oneCandidate,"Classical.choice, propext, Quot.sound"
 checks/Frege.lean,Recheck.Frege.unchecked,
 checks/Frege.lean,Recheck.Frege.factTest,propext
 checks/Frege.lean,Recheck.Frege.factRequired,"Classical.choice, propext, Quot.sound"

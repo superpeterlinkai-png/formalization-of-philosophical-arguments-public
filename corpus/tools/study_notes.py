@@ -30,7 +30,7 @@ ESSAYS = {
                 "WellOrder": "Zermelo Hartogs", "Infinity": "", "Deduction": "Nicod Implication",
                 "Functions": "Functions", "Points": "Points"},
     "Wittgenstein": {"WittgensteinStudy": "WittgensteinStudy", "Tractatus": "Tractatus"},
-    "Carnap": {"CarnapExamples": "CarnapExamples", "Aufbau": "Aufbau"},
+    "Carnap": {"CarnapExamples": "CarnapExamples", "ExtensionSigns": "ExtensionSigns", "Aufbau": "Aufbau"},
     "MacFarlane": {"MacFarlaneStudy": "MacFarlaneStudy", "Assess": "Assess"},
     "Brandom": {"BrandomStudy": "BrandomStudy", "Brandom": "Brandom"},
     "Velleman": {"VellemanStudy": "VellemanStudy", "Inquiry": "Inquiry"},

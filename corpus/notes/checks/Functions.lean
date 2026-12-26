@@ -7,7 +7,7 @@ open PhilosophyLean.Russell PhilosophyLean.Russell.Book
 universe u v t
 variable {A : Type u} {B : Type v} {F G : A → Prop}
 
--- @2711 至少一次为真，当且仅当并非处处为假。|第 160 页。反向所用的排中只涉及存在判断本身。取值域可空。
+-- @2711 若存在满足 F 的项或不存在这样的项，则 F 至少一次为真，当且仅当 F 并非处处为假。|第 160 页。反向所用的排中只涉及存在判断本身。取值域可空。
 theorem sometimes (em : (∃ x, F x) ∨ ¬ ∃ x, F x) :
     (∃ x, F x) ↔ ¬ ∀ x, ¬ F x :=
   ⟨fun ⟨x,h⟩ all => all x h,fun h => em.resolve_right (fun n => h fun x t => n ⟨x,t⟩)⟩
@@ -27,7 +27,7 @@ theorem someNot (em : ∀ P : Prop, P ∨ ¬P) :
   exact (em (F x)).elim (fun f =>
     Or.inr ((em _).resolve_right fun ng => bad ⟨x,f,ng⟩)) Or.inl
 
--- @2661 固定前一词项，凡能全称肯定的情形都能换位得特称肯定，当且仅当该词项有实例。|第 164 页。正向拿自身作另一词项，需实质自蕴涵。反向交付见证。
+-- @2661 设对每一项 x 都有 F 适用于 x 或不适用于 x。「无论 G 如何，若所有 F 都是 G 则有些 G 是 F」成立，当且仅当 F 有实例。|第 164 页。正向拿自身作另一词项，需实质自蕴涵。反向交付见证。
 theorem conversion (em : ∀ x, F x ∨ ¬F x) :
     (∀ G, AllAre F G → SomeAre G F) ↔ ∃ x, F x := by
   constructor
@@ -164,7 +164,7 @@ theorem localTest (a : A) (s : A → A) (x : A) (d : D)
   refine (u x).mp (h d ((u a).mpr fun _ start _ => start) ?_)
   exact fun b p => (u _).mpr (fun P m n => n b ((u b).mp p P m n))
 
--- @2714 若受限检验没有添错后裔，每一非后裔都有一个可以使用的遗传性质将它排掉。反过来也够。|通常无须同一个性质排除全部非后裔。列明排中律，用于把反例化成存在见证。
+-- @2714 假定排中律。给定始项 a 和后继操作 s，受限的遗传性质检验逐项认准 a 的全部后裔，当且仅当每个非后裔都可被某个可用的性质排除，这个性质须适用于 a 并在取后继时保持。|通常无须同一个性质排除全部非后裔。列明排中律，用于把反例化成存在见证。
 theorem barriers (em : ∀ C : Prop, C ∨ ¬ C) (a : A) (s : A → A) :
     (∀ x, Restricted sat a s x ↔ Posterity a s x) ↔
     (∀ x, ¬ Posterity a s x → ∃ d, sat d a ∧ (∀ b, sat d b → sat d (s b)) ∧ ¬ sat d x) := by
@@ -413,7 +413,7 @@ theorem notOwnComplement (h : NotBoth A) : Diff A := by
   have n : ¬ P x := fun p => e.mpr p p
   exact n (e.mp n)
 
--- @2667 空类和全类外延不相同。|原理 24·1。从补类那条取全类为例。空个体域上不能省去前提。
+-- @2667 若域 A 上任一谓词都不与其否定处处等值，则空类和全类在 A 上不处处等值。|原理 24·1。从补类那条取全类为例。空个体域上不能省去前提。
 theorem distinctTop (h : Diff A) : ¬ ∀ _ : A, False ↔ True :=
   fun same => h (fun _ => True) fun x =>
     ⟨fun _ => trivial, fun yes _ => (same x).mpr yes⟩
@@ -422,13 +422,13 @@ theorem distinctTop (h : Diff A) : ¬ ∀ _ : A, False ↔ True :=
 theorem emptyIff (P : A → Prop) : (¬ ∃ x, P x) ↔ ∀ x, P x ↔ False :=
   ⟨fun no x => ⟨fun p => no ⟨x,p⟩,False.elim⟩,fun h ⟨x,p⟩ => (h x).mp p⟩
 
--- @2667 由全称到存在的过渡，循补类和空类的论证得全类至少有一员。|原理 24·52 回指的较长路线。末步明列对这个存在句作双重否定消去的条件。
+-- @2667 若域 A 上任一谓词从全称成立都能推出存在实例，且「A 至少有一项」满足排中律，则 A 至少有一项。|原理 24·52 回指的较长路线。末步明列对这个存在句作双重否定消去的条件。
 theorem universalHasMember (h : Passage A)
     (d : (∃ _ : A, True) ∨ ¬ ∃ _ : A, True) : ∃ _ : A, True := by
   have z := distinctTop (notOwnComplement (incompatibleUniversals h))
   exact d.resolve_right fun no => z (fun x => ((emptyIff _).mp no x).symm)
 
--- @2667 空域照旧可以从每个给定参数作这两步，却不能去掉对参数的要求。|对原理第 239 页实变项的解释作对照。参数位置量化后，与有名称可填的情形不同。
+-- @2667 在空域上，任一谓词都容许对给定的 y 从全称得到该例，也可从该例推出存在。「全称蕴含存在」「全都不满足就不可能全都满足」「谓词和它的否定不可能处处等价」这三条通则却都不成立。|对原理第 239 页实变项的解释作对照。参数位置量化后，与有名称可填的情形不同。
 theorem noArgument : (∀ P : Empty → Prop,
       (∀ y, (∀ x, P x) → P y) ∧ (∀ y, P y → ∃ x, P x)) ∧
     ¬ Passage Empty ∧ ¬ NotBoth Empty ∧ ¬ Diff Empty :=
@@ -517,7 +517,7 @@ def cut (p q : A → Prop) (x : A) := p x ∧ q x
 def testOn (K : (A → Prop) → Prop) (p : A → Prop) :=
   fun q => K (cut p q)
 
--- @2714 若 K 收空类且容许添加一点，改问「与 α 的交是否进 K」仍有这两项性质。|每一点先分它在不在 α 中。只用 α 在逐点的可判性。
+-- @2714 若对每一项都有它属于 α 或不属于 α，且 K 收空类、对添加一点封闭，则由「与 α 的交属于 K」选出的类族也有这两项性质。|每一点先分它在不在 α 中。只用 α 在逐点的可判性。
 theorem cutGrows (p : A → Prop) (d : ∀ x, p x ∨ ¬ p x)
     (K : (A → Prop) → Prop) (g : grows K) :
     grows (testOn K p) := by
@@ -546,7 +546,7 @@ theorem cutGrows (p : A → Prop) (d : ∀ x, p x ∨ ¬ p x)
     exact fun a => ⟨a.1, .inl a.2⟩
   rw [e]; exact h
 
--- @2714 若这些改过的检验仍在可用范围，归纳类 γ 的子类 α 仍为归纳类。|二版 654 页 89·17 的一种条件证明。只须确保原来就准用且容许添加的 K，可以同 α 取交来检验。未消除阶的限制。
+-- @2714 若 p 是 q 的子类，每一项都属于 p 或不属于 p，性质库中每个含空类且对添加一点封闭的检验 K 换成「与 p 的交属于 K」后仍在库内，且 q 对该库归纳，那么 p 对该库也归纳。|二版 654 页 89·17 的一种条件证明。只须确保原来就准用且容许添加的 K，可以同 α 取交来检验。未消除阶的限制。
 theorem subsetTest {bank : ((A → Prop) → Prop) → Prop} {p q : A → Prop}
     (u : part p q) (d : ∀ x, p x ∨ ¬ p x)
     (admits : ∀ K, bank K → grows K → bank (testOn K p))
@@ -557,7 +557,7 @@ theorem subsetTest {bank : ((A → Prop) → Prop) → Prop} {p q : A → Prop}
     funext fun x => propext ⟨And.left,fun t => ⟨t,u x t⟩⟩
   exact e ▸ m
 
--- @2714 取所有检验时，非归纳类 α 对任何归纳类 γ 都至少多一项。|二版 654 页 89·16 的全域外延读法。用排中律找出不在 γ 中的见证。
+-- @2714 假定排中律，并允许使用所有检验。若 p 非归纳而 q 归纳，便至少有一项属于 p 而不属于 q。|二版 654 页 89·16 的全域外延读法。用排中律找出不在 γ 中的见证。
 theorem fullTest (em : ∀ b : Prop, b ∨ ¬ b) {p q : A → Prop}
     (n : ¬ inductiveIn (fun _ => True) p)
     (h : inductiveIn (fun _ => True) q) : misses p q := by
@@ -566,7 +566,7 @@ theorem fullTest (em : ∀ b : Prop, b ∨ ¬ b) {p q : A → Prop}
   exact n (subsetTest (fun x t => (em _).resolve_right (fun k => m ⟨x,t,k⟩))
     (fun _ => em _) (fun _ _ _ => trivial) h)
 
--- @2714 二版 653 页 89·12 要用到哪条归纳性质，可以写成一步。|设低层类含空类而且对添一项封闭，高层能检验「有低层代表」。那么通过高层归纳的类都有低层代表。
+-- @2714 若可表示的子类包括空类并对添加一点封闭，且「可表示」属于所选的性质库，那么按该库检验为归纳的任一类 p 都可由某个 d 表示。|设低层类含空类而且对添一项封闭，高层能检验「有低层代表」。那么通过高层归纳的类都有低层代表。
 theorem represented {bank : ((A → Prop) → Prop) → Prop}
     {p : A → Prop} (r : grows (fun q => ∃ d, Presents sat q d))
     (k : bank (fun q => ∃ d, Presents sat q d))

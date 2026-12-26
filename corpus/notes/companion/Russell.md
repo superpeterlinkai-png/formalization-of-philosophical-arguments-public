@@ -186,7 +186,7 @@ Recheck.Russell.Heredity.closed fun (n : Nat) => 1000 ≤ n
 
 `Recheck.Russell.Heredity.loose`　[Lean 声明与证明](../checks/Russell.lean#L282) · [原条 2373](../entries/09-Russell.md#2373)
 
-一项性质可以非空且包含整个尾段，仍不遗传。
+把「等于零或至少为一百」看作自然数的性质。零有此性质，某一项起的整个尾段也有此性质，它却不随取后继而保持。
 
 **范围**　令它在零以及一百起的全体上成立。在零到一这一步断掉。
 
@@ -246,7 +246,7 @@ PhilosophyLean.Russell.Book.ancestorOf Recheck.Russell.Dyadic.viaValues (true, 3
 
 `Recheck.Russell.Line.tighten`　[Lean 声明与证明](../checks/Russell.lean#L356) · [原条 2392](../entries/09-Russell.md#2392)
 
-c 在 a 与 d 之间，b 在 a 与 c 之间，则 c 在 b 与 d 之间。
+若居间关系 B 满足所列六条公理，c 在 a 与 d 之间，b 在 a 与 c 之间，则 c 在 b 与 d 之间。
 
 **范围**　皮亚诺 1894 年第 59 页的推论。用中段比较排掉另两种情形。
 
@@ -330,7 +330,7 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 
 `Recheck.Russell.Line.orderedTriple`　[Lean 声明与证明](../checks/Russell.lean#L464) · [原条 2398](../entries/09-Russell.md#2398)
 
-相邻两对点依次从左到右，则三点中的第二点在其余两点之间。
+若 B 满足居间公理，且定线的两点 a、b 不同，在这条线上 l 在 m 左边、m 在 r 左边，就有 m 在 l 和 r 之间。
 
 **范围**　将两对点相对 a 的位置拼接。第五条用于跨段。
 
@@ -390,7 +390,7 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 
 `Recheck.Russell.Circle.Laws.half`　[Lean 声明与证明](../checks/Russell.lean#L578) · [原条 2395](../entries/09-Russell.md#2395)
 
-两次轮转让各对同时换位。
+若 S 满足分隔公理且 S(a,b,c,d) 成立，则 S(c,d,a,b) 也成立。
 
 **范围**　保留的仍是第一、三项与第二、四项分隔。
 
@@ -414,7 +414,7 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 
 `Recheck.Russell.Circle.Laws.omit`　[Lean 声明与证明](../checks/Russell.lean#L586) · [原条 2395](../entries/09-Russell.md#2395)
 
-若 a、b、c、d 以及 a、c、d、e 各成分隔式，则从这五项中任删一项都成分隔式。
+设 S 满足分隔公理。若 a、b、c、d 以及 a、c、d、e 各成分隔式，则 a、b、d、e 和 a、b、c、e 以及 b、c、d、e 也各成分隔式。
 
 **范围**　§204 省去的中间推演。保留原排列，五种分别由两前提和三个结论给出。
 
@@ -426,7 +426,7 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 
 `Recheck.Russell.Circle.three`　[Lean 声明与证明](../checks/Russell.lean#L597) · [原条 2395](../entries/09-Russell.md#2395)
 
-固定一点后，其余三点互异时恰可试三种中项。
+若 S 满足分隔公理，固定一点 p 后，对 p 以外任意三个相异点 x、y、z，切开所得的三项关系至少在 (x,y,z)、(y,z,x)、(z,x,y) 之一成立。
 
 **范围**　这条先给出至少一种，排他性由紧接的推演取得。
 
@@ -486,7 +486,7 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 
 `Recheck.Russell.Circle.exactOn`　[Lean 声明与证明](../checks/Russell.lean#L696) · [原条 2395](../entries/09-Russell.md#2395)
 
-只要每个严格递增四项给分隔，就没有额外的分隔。
+设 S 满足分隔公理，R 是严格全序。若每组严格递增的四项经 f 映到满足 S 的四项，则任意四项的像满足 S，当且仅当原四项具备由 R 定出的八种圆周排列之一。
 
 **范围**　译回分隔式要准许转动次序和反过来读。单向兼容配上排他及对称条件才有这里的等价。
 
@@ -510,7 +510,7 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 
 `Recheck.Russell.Circle.faithful`　[Lean 声明与证明](../checks/Russell.lean#L752) · [原条 2395](../entries/09-Russell.md#2395)
 
-剪开并把起点放回开头，没有增点、漏点或并点。
+若 S 满足分隔公理，且在切点 p 之外另取两点 b₀、c₀ 彼此不同，则从剪开并将 p 放回开头所得的域读回原域的映射是单射也是满射。
 
 **范围**　用空位编码起点，其余编码只取与它相异的点。
 
@@ -558,7 +558,7 @@ a、b、c、d 相邻三项按此顺序有介于关系时，删去中间任一项
 
 `Recheck.Russell.Circle.together`　[Lean 声明与证明](../checks/Russell.lean#L816) · [原条 2395](../entries/09-Russell.md#2395)
 
-从固定 i 看，按一个方向依次见到 j、k，再见到 k、l，正好给出四点同向的四种轮转之一。
+设 R 为严格全序。从 i 看依次见到 j、k，同时从 i 看也依次见到 k、l，当且仅当 i、j、k、l 按 R 形成同向的四种轮转之一。
 
 **范围**　起点落在原序的哪一段不固定。
 
@@ -702,7 +702,7 @@ let R := fun (i j : Nat) => i < j; let Q := fun (i j : Nat) => j < i; Recheck.Ru
 
 `Recheck.Russell.Predicates.fiveObjects`　[Lean 声明与证明](../checks/Russell.lean#L990) · [原条 2408](../entries/09-Russell.md#2408)
 
-若谓词只能在原域中找实例，五点就能让「不相容」读法失效。
+指定的五点冲突关系对称且无自环。若实例也限于这五点，就无法给各点配上谓词，使任意两点冲突恰好等于两谓词没有共同实例。
 
 **范围**　两组各二点、三点，组内异点不相容。跨组的六种相容各需不同见证。此处甚至没有要求每点满足分给自己的谓词。
 
@@ -786,7 +786,7 @@ let p := fun (x y : Bool) => x = false ∧ y = true; let b := fun (x x : Bool) =
 
 `Recheck.Russell.Maps.noSingleton`　[Lean 声明与证明](../checks/Russell.lean#L1140) · [原条 2441](../entries/09-Russell.md#2441)
 
-若严格序的关系域非空，一定能取出两个相异的参关系项。
+若关系 P 无自环，则对每个属于 P 的关系场的 i，都还有一个也在该场内且异于 i 的 j。
 
 **范围**　这解释了单项系列为什么需要指定载体。只使用非自返性。
 

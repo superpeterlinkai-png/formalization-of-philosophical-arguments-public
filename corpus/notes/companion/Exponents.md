@@ -78,7 +78,7 @@ PhilosophyLean.Russell.Book.Serial Recheck.Exponents.bits ∧ PhilosophyLean.Rus
 
 `Recheck.Exponents.twoPlaces`　[Lean 声明与证明](../checks/Exponents.lean#L121) · [原条 2565](../entries/09-Russell.md#2565)
 
-两项指标下的关系幂，可以逐位换成两个值按块排列的积。
+任给关系 P，以两项为指标的关系幂与用 P 作两层的字典序积之间，存在既保持又反映关系的双射。
 
 **范围**　此处以 false、true 指第一和第二位。
 

@@ -54,7 +54,7 @@
 
 `Recheck.Nicod.movePi`　[Lean 声明与证明](../checks/Nicod.lean#L56) · [原条 2676](../entries/09-Russell.md#2676)
 
-把 III 写出的前式保持完整，先把它内含的自身蕴涵移到所需的位置。
+对任意 s、u、t，把 t 对自身的蕴涵式写作 I(t,t)，则从 u ⋏ (I(t,t) ⋏ s) 到 (s ⋏ I(t,t)) ⋏ u 的整个蕴涵式可证。
 
 **范围**　第 36 页 a 至 c。每处小写字母都可代任意式。a 由 III 的前三个位置同放 t 取得。
 
@@ -174,7 +174,7 @@ s 蕴涵 p 与 s 的否定所作的笔画式。
 
 `Recheck.Nicod.straight`　[Lean 声明与证明](../checks/Nicod.lean#L111) · [原条 2676](../entries/09-Russell.md#2676)
 
-把第一笔画的两项交换，能经相同的外项再比较这两式。
+任给 q、s、u，令 A 为 (q ⋏ s) ⋏ u，B 为 (s ⋏ q) ⋏ u，则笔画式 N(A) ⋏ B 可证。
 
 **范围**　第 38 页 a、b。以两次 S′ 和换位来理顺 S′ 中倒着的项。
 
@@ -198,7 +198,7 @@ s 蕴涵 p 与 s 的否定所作的笔画式。
 
 `Recheck.Nicod.chain`　[Lean 声明与证明](../checks/Nicod.lean#L126) · [原条 2675](../entries/09-Russell.md#2675)
 
-从以上三段式代入便得到 p 蕴涵 q 时，q 蕴涵 r 就有 p 蕴涵 r。
+任给 p、q、r，整个式子「若 p 蕴涵 q，则若 q 蕴涵 r 就有 p 蕴涵 r」可证。
 
 **范围**　把第三项换成 q，末项换成 r 与自身的笔画式。这里还保留蕴涵和析取在本语言中各自的展开。
 
@@ -210,7 +210,7 @@ s 蕴涵 p 与 s 的否定所作的笔画式。
 
 `Recheck.Nicod.compose`　[Lean 声明与证明](../checks/Nicod.lean#L130) · [原条 2660](../entries/09-Russell.md#2660)
 
-给两个已经推得的蕴涵式，可在证明中依次分离，得首尾蕴涵。
+若从 x 到 y 和从 y 到 z 的蕴涵式都可证，则从 x 到 z 的蕴涵式也可证。
 
 **范围**　不是直接借用 Lean 函数复合。
 
@@ -222,7 +222,7 @@ s 蕴涵 p 与 s 的否定所作的笔画式。
 
 `Recheck.Nicod.lemmaL`　[Lean 声明与证明](../checks/Nicod.lean#L134) · [原条 2676](../entries/09-Russell.md#2676)
 
-给了 q，便能推出「q 与 p 的笔画式」跟 p 形成的笔画式。
+任给 q 和 p，整个蕴涵式「若 q，则 (q ⋏ p) ⋏ p」可证。
 
 **范围**　第 38–39 页引理 L。把 L 从「q 蕴涵 L」中取出需要第二段和收缩。
 
@@ -270,7 +270,7 @@ p 蕴涵 q 与 r 的笔画式，由此可换得 q 蕴涵 p 与 r 的笔画式。
 
 `Recheck.Nicod.fourth`　[Lean 声明与证明](../checks/Nicod.lean#L159) · [原条 2673](../entries/09-Russell.md#2673)
 
-第四条形式命题从 Association 推出。
+对任意 p、q、r，整个蕴涵式「若 p 或（q 或 r），则 q 或（p 或 r）」可证。
 
 **范围**　第 39 页。三处都用相应的否定式，末项仍然同一。
 

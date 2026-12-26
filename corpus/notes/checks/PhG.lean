@@ -42,7 +42,7 @@ theorem throughStage {n : X → X → Prop} {a b c : X}
     obtain ⟨there,on⟩ := ih (fun p => no (.advance p ⟨last,eq⟩))
     exact ⟨there,.advance on last⟩
 
--- @742 缺少可达前提时，甚至所有环节都可以被判成绕不开，尽管没有一条路通向终点。|反例的起点有一步可走，走完却仍到不了指定终点。这里不靠整个关系为空。
+-- @742 在四个阶段上可给出一种关系，起点 problem 直接通到 foot，却无法到达 result。任取阶段 b，删去所有进入 b 的步子后，仍无法从 problem 到达 result。|反例的起点有一步可走，走完却仍到不了指定终点。这里不靠整个关系为空。
 theorem unreachable :
     ∃ n : Phase → Phase → Prop, n .problem .foot ∧ ¬Develops n .problem .result ∧
       ∀ b, ¬Develops (Avoid n b) .problem .result := by
@@ -90,7 +90,7 @@ theorem oppositeSides :
 
 open SelfConsciousness
 
--- @809 每项都有成形的来路与去向，也都有消解的来路与去向，仍可让每条成形边的反向都不是消解。|成形只变第一位，消解只变第二位。四项中没有空项或自环，显示第 809 项的量词没有把两种变化的对象配在一起。
+-- @809 在四个布尔对上可给出成形和消解两种关系，每项在两种关系中都有来路与去向，两种关系都无自环，且任一成形边的反向都不属于消解。|成形只变第一位，消解只变第二位。四项中没有空项或自环，显示第 809 项的量词没有把两种变化的对象配在一起。
 theorem cyclesWithoutReversal :
     ∃ f g : Bool × Bool → Bool × Bool → Prop,
       LifeCycle f g ∧ (∀ x, (∃ y, f x y) ∧ (∃ y, g x y)) ∧

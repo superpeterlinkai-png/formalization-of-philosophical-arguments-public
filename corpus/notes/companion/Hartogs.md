@@ -150,7 +150,7 @@
 
 `Recheck.Hartogs.compareOrders`　[Lean 声明与证明](../checks/Hartogs.lean#L192) · [原条 2644](../entries/09-Russell.md#2644)
 
-两个良序或者相似，或者一方同另一方某点以前的段相似。
+假定排中律。两个有指定域的良序 C 和 D 或者相似，或者 C 在某一点以前的初段与 D 相似，或者 D 在某一点以前的初段与 C 相似。
 
 **范围**　第 440 页第 6 条。双方都没有落单项便有双向覆盖，空域不需例外。
 
@@ -222,7 +222,7 @@
 
 `Recheck.Hartogs.serial`　[Lean 声明与证明](../checks/Hartogs.lean#L252) · [原条 2644](../entries/09-Russell.md#2644)
 
-不同相似类之间恰有一个先后方向，构成严格全序。
+在排中律下，良序子集的相似类之间以先于为序构成严格全序。
 
 **范围**　第 441 页。这里比较的都是已经给出的良序，用不到任意集合的基数可比。
 
@@ -234,7 +234,7 @@
 
 `Recheck.Hartogs.unique`　[Lean 声明与证明](../checks/Hartogs.lean#L263) · [原条 2644](../entries/09-Russell.md#2644)
 
-同一代表的两个真初段同类，两个截口便相同。
+假定排中律。若两个截口都在同一良序代表的域内，且截得的两个真初段属于同一相似类，则截口相同。
 
 **范围**　由同位唯一性给第 441 页的“一一”。
 
@@ -272,7 +272,7 @@
 
 `Recheck.Hartogs.realizes`　[Lean 声明与证明](../checks/Hartogs.lean#L297) · [原条 2644](../entries/09-Russell.md#2644)
 
-原域中每个良序子集都同类序的一个真初段相似，截口就是它自己所属的类。
+假定排中律。原域的每个良序子集 C 都与相似类全序中严格先于 C 所属类的初段相似。
 
 **范围**　第 442 页。空序也得到自己的位置。
 
@@ -286,7 +286,7 @@
 
 `Recheck.Hartogs.comparable`　[Lean 声明与证明](../checks/Hartogs.lean#L316) · [原条 2644](../entries/09-Russell.md#2644)
 
-两个已给的良序域，至少一个可单射进另一个。
+假定排中律。两个域各有给定的良序时，至少有一个域能单射进另一个。
 
 **范围**　第 438 页。把同位关系取到两域之一全部有像为止。等势时两个方向均可。
 
@@ -298,7 +298,7 @@
 
 `Recheck.Hartogs.sent`　[Lean 声明与证明](../checks/Hartogs.lean#L364) · [原条 2644](../entries/09-Russell.md#2644)
 
-全域一一送进另一域，原序同像上的搬运序相似。
+给定全域上的良序，若一一配对关系给原域每项都配到另一域的一项，则原良序与像上搬得的序相似。
 
 **范围**　第 442 页用来把类序搬回原集合。像外不补点。
 
@@ -310,7 +310,7 @@
 
 `Recheck.Hartogs.hartogs`　[Lean 声明与证明](../checks/Hartogs.lean#L382) · [原条 2644](../entries/09-Russell.md#2644)
 
-给定任意原域，它的良序子集所成相似类的域，不能单射回原域。
+假定排中律。对任意域 A，A 的良序子集所成相似类的域不能单射回 A。
 
 **范围**　第 442 页。否则像上的良序既同类序相似，又同类序的真初段相似。
 
@@ -346,7 +346,7 @@ Recheck.Hartogs.EM → ∀ (A : Type u_1), Recheck.Hartogs.Embeds A (Recheck.Har
 
 `Recheck.Hartogs.equivalence`　[Lean 声明与证明](../checks/Hartogs.lean#L409) · [原条 2644](../entries/09-Russell.md#2644)
 
-同一层的任意两域可按单射比较，当且仅当该层每个域都可以良序。
+假定排中律。同一类型层次中的任意两域都至少有一域能单射进另一域，当且仅当该层每个域都可以良序。
 
 **范围**　第 124 页。包含等势情形。公理只作为两边的全称命题，未将可比性作为已知事实调用。
 
@@ -358,7 +358,7 @@ Recheck.Hartogs.EM → ((∀ (A B : Type u_1), Recheck.Hartogs.Embeds A B ∨ Re
 
 `Recheck.Hartogs.previous`　[Lean 声明与证明](../checks/Hartogs.lean#L428) · [原条 2644](../entries/09-Russell.md#2644)
 
-给定两向的单射关系，某项若是回程所达、又在起点生成的类里，必有上一轮去程到过同一个中间项。
+设回程关系 S 是一一配对。若 x 在从起点依 R、S 往返生成的类里，且 S 把 y 送到 x，就有同一个生成类里的某个 a，使 R 把 a 送到 y。
 
 **范围**　靠回程的单射性排除两个不同的前身。生成类取满足两步封闭的各类之交。
 
@@ -394,7 +394,7 @@ Recheck.Hartogs.EM → ((∀ (A B : Type u_1), Recheck.Hartogs.Embeds A B ∨ Re
 
 `Recheck.Hartogs.unequal`　[Lean 声明与证明](../checks/Hartogs.lean#L479) · [原条 2644](../entries/09-Russell.md#2644)
 
-两域可比较恰好说，若不能配尽，便有且仅有一个严格较小的方向。
+假定排中律。两域中至少有一域能单射进另一域，当且仅当在两域间没有双射的条件下有一域严格较小，即它能单射进另一域且不存在反向单射。
 
 **范围**　第 124 页原句在关系写法下的回译。双向可嵌入却不能配尽的第四种情形已由前证排除。
 

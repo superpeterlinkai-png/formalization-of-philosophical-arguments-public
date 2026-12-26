@@ -162,7 +162,7 @@
 
 `Recheck.Dedekind.Roots.grid`　[Lean 声明与证明](../checks/Dedekind.lean#L216) · [原条 2487](../entries/09-Russell.md#2487)
 
-给出一个低于正整数 D 的正比 z。分母取得足够大，就有同分母的正比 p，其平方在 z 和 D 之间。
+设正比 z 的分子小于自然数 D 乘以 z 的分母。只要自然数 n 大于 z 的分母乘以 (2D+1)，都存在以 n 为分母的正比 p，使 z 小于 p 的平方且 p 的平方小于 D。
 
 **范围**　这是补出的网格估计。平方差的分子至多是两个相邻平方之差。
 
@@ -186,7 +186,7 @@
 
 `Recheck.Dedekind.Sections.openSide`　[Lean 声明与证明](../checks/Dedekind.lean#L294) · [原条 2478](../entries/09-Russell.md#2478)
 
-只收某个下类成员以前的各项，会得到两边有项且下方没有最大项的切分。
+设 R 是无端点的稠密严格全序，F 向下封闭且内外都有项。取所有严格先于某个 F 成员的项，所得下类也向下封闭、内外都有项，且没有最大项。
 
 **范围**　在两头都无端点的稠密序上，原下类即便有最大项也能这样处理。
 
@@ -210,7 +210,7 @@
 
 `Recheck.Dedekind.Sections.baseOrder`　[Lean 声明与证明](../checks/Dedekind.lean#L354) · [原条 2482](../entries/09-Russell.md#2482)
 
-原来两项的先后与它们各自所得段的先后相同。
+若底序 R 是无端点的稠密严格全序，则由 x 构成的下段先于由 y 构成的下段，当且仅当 x 在 R 中先于 y。
 
 **范围**　这里把空段与全段都排除了。
 
@@ -284,7 +284,7 @@
 
 `Recheck.Dedekind.Sections.uniqueSeparator`　[Lean 声明与证明](../checks/Dedekind.lean#L441) · [原条 2483](../entries/09-Russell.md#2483)
 
-两侧都非空的切分恰由一个数产生。
+若底序是两端开放的稠密严格全序，在其上构成的数域中，每一个向下封闭且内外都有数的下类恰有一个边界数。
 
 **范围**　把分隔的两句话同项目按严格前项定义的 Boundary 接合，唯一性只用序的性质。
 
@@ -296,7 +296,7 @@
 
 `Recheck.Dedekind.Sections.twoLocations`　[Lean 声明与证明](../checks/Dedekind.lean#L462) · [原条 2481](../entries/09-Russell.md#2481)
 
-在正比上，所有小于 r 的项与另加 r 本身的下类给同一个严格内部。
+任给正比 r，取全体严格小于 r 的项作为下类，或再加入 r 本身，两种下类的严格内部都恰为全体严格小于 r 的项。
 
 **范围**　只对正比操作，不把原文含负数、零的有理数域偷换成正比全体。
 
@@ -332,7 +332,7 @@
 
 `Recheck.Dedekind.Sections.closedEndpoint`　[Lean 声明与证明](../checks/Dedekind.lean#L516) · [原条 2486](../entries/09-Russell.md#2486)
 
-下类都把一收进来时，戴德金的规则能取到二，严格内部取不到二。
+令两个下类都恰由所有不大于一的正比组成，则二属于按弱和规则形成的和类，却不属于这个和类的严格内部。
 
 **范围**　这一项的差别会被前条的正规化消除，不能提前把两个结果当作同一集合。
 
@@ -392,7 +392,7 @@ let L := fun (x : PhilosophyLean.Russell.Book.Expansion.Point) => PhilosophyLean
 
 `Recheck.Dedekind.Product.exampleOnPageTwenty`　[Lean 声明与证明](../checks/Dedekind.lean#L603) · [原条 2487](../entries/09-Russell.md#2487)
 
-戴德金 1892 年版第 20 页举出的式子在下段算术中成立，且三个因子或结果都没有有理界点。
+在下段算术中，√2 × √3 = √6。对 2、3、6 中每一个 D，由平方小于 D 的正比组成的下段在正比中都没有边界点。
 
 **范围**　书中举例提出证明的需要。这里给出一份现代推导。
 

@@ -6,7 +6,7 @@
 
 `Recheck.Zermelo.everyFamily`　[Lean 声明与证明](../checks/Zermelo.lean#L22) · [原条 2644](../entries/09-Russell.md#2644)
 
-各非空子类各有一个代表，当且仅当任意同层指标的非空子类族都有代表关系。
+存在同一个选择关系为 A 的每一非空子类各选定唯一成员，当且仅当对任意同层指标域 I 及其索引的任意逐项非空子类族，都存在一个为该族每个指标各指定唯一成员的代表关系。
 
 **范围**　第 122–123 页。先确定整个关系，成员在左，每类恰取一员，容许各类共用。
 
@@ -30,7 +30,7 @@
 
 `Recheck.Zermelo.compareChains`　[Lean 声明与证明](../checks/Zermelo.lean#L68) · [原条 2644](../entries/09-Russell.md#2644)
 
-同一个选取 γ 下，两条合规的良序总有一条是另一条的初段，容许相等。
+假定排中律，且 γ 对每一非空类恰好选出一个成员。同一 γ 下的任意两条合规良序，总有一条是另一条的初段，容许相等。
 
 **范围**　1904 年第 514–515 页第 5 步。取第一处分歧，再取另一序在共同前段之后的第一项，免去先比序型的引理。
 
@@ -42,7 +42,7 @@
 
 `Recheck.Zermelo.agrees`　[Lean 声明与证明](../checks/Zermelo.lean#L99) · [原条 2644](../entries/09-Russell.md#2644)
 
-一项在某条 γ 序里出现过，这条序已收尽在任一 γ 序里先于它的项。
+在排中律下，设 γ 在每个非空类中恰选一个成员。若 x 出现在一条 γ 序里，则对每个 y，y 在这条序中先于 x，当且仅当有一条 γ 序让 y 先于 x。
 
 **范围**　第 515 页第 6 步。只在同一个 γ 下取并。
 
@@ -54,7 +54,7 @@
 
 `Recheck.Zermelo.exhausts`　[Lean 声明与证明](../checks/Zermelo.lean#L193) · [原条 2644](../entries/09-Russell.md#2644)
 
-所有 γ 序合起来已经包含全域。
+在排中律下，若 γ 为每一非空类选出唯一的类内成员，每一项都出现在某个依 γ 形成的序中。
 
 **范围**　若漏掉任何项，从并的余部依 γ 只取一次。新序一旦成立，新项便已经在并中。
 
@@ -90,7 +90,7 @@
 
 `Recheck.Zermelo.fromOrder`　[Lean 声明与证明](../checks/Zermelo.lean#L234) · [原条 2644](../entries/09-Russell.md#2644)
 
-反向取每个非空子类的首项，给出同一个代表关系，且该序依此关系逐项取出。
+假定排中律。给定良序 R，取各非空子类的首项可得一个选择关系，且 R 确实依此关系逐项取出。
 
 **范围**　首项的存在来自良序，唯一来自可比性。第 123 页的等价在关系层成立。
 
@@ -138,7 +138,7 @@ Recheck.Zermelo.EM → Recheck.Zermelo.Choice (Recheck.Zermelo.minimum Recheck.Z
 
 `Recheck.Zermelo.power`　[Lean 声明与证明](../checks/Zermelo.lean#L326) · [原条 2642](../entries/09-Russell.md#2642)
 
-同一域逐项复制，处处非空就能同时取一员。
+假定排中律。按任意指标集 I 给同一域 A 的各份副本加标记，能同时从每份取出一员，当且仅当对于每个指标 A 都非空。
 
 **范围**　第 121 页。若有指标，只用一个元素。空指标时函数由空消去给出，底域也可以空。
 
@@ -174,7 +174,7 @@ Recheck.Zermelo.EM → ∀ (I : Type u_2) (A : Type u_1), PhilosophyLean.Russell
 
 `Recheck.Zermelo.together`　[Lean 声明与证明](../checks/Zermelo.lean#L361) · [原条 2645](../entries/09-Russell.md#2645)
 
-每对类各能配尽，加上从双射族同时选取的条件，带标总和可以配尽。
+以各对域之间的双射加上指标所得的总集为域。若其中任意一个按 I 索引、逐项非空的类族都能同时选取，且每个指标处的两域间都有双射，则两边带指标的总和之间也有双射。
 
 **范围**　第 124–125 页。选取完成后用原有的 assemble 逐项粘合。只给这条充分路线。
 
@@ -246,7 +246,7 @@ Recheck.Zermelo.Restricted ↔ ∀ (A : Type u_1), ∃ (γ : Recheck.Zermelo.Mar
 
 `Recheck.Zermelo.allOrders`　[Lean 声明与证明](../checks/Zermelo.lean#L458) · [原条 2644](../entries/09-Russell.md#2644)
 
-从互斥族取横截类等价于每一个域都能良序。
+假定排中律。每个成员类都非空的两两互斥族都可取一个在各类中恰含一项的横截类，当且仅当每个域上都存在良序。
 
 **范围**　加上显式排中律。此处不预设任何已经良序的全集。
 
@@ -306,7 +306,7 @@ Recheck.Zermelo.EM → (Recheck.Zermelo.Exclusive ↔ ∀ (A : Type u_1), ∃ (R
 
 `Recheck.Zermelo.empty`　[Lean 声明与证明](../checks/Zermelo.lean#L583) · [原条 2655](../entries/09-Russell.md#2655)
 
-乘积为空恰有一个或多个因子为空，对所有族成立，等价于相应的乘法公理。
+假定排中律。指标域 I 与个体域 A 的乘法公理成立，当且仅当对 A 上每个以 I 为指标的类族都成立如下等价式，乘积为空当且仅当至少一个因子为空。
 
 **范围**　第 122 页的函数写法。另列排中律，检验没有用内置的选择来证明等价。
 

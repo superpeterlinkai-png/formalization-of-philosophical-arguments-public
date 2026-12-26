@@ -18,7 +18,7 @@ structure Choice (γ : Mark A) : Prop where
 
 variable {γ : Mark A}
 
--- @2644 各非空子类各有一个代表，当且仅当任意同层指标的非空子类族都有代表关系。|第 122–123 页。先确定整个关系，成员在左，每类恰取一员，容许各类共用。
+-- @2644 存在同一个选择关系为 A 的每一非空子类各选定唯一成员，当且仅当对任意同层指标域 I 及其索引的任意逐项非空子类族，都存在一个为该族每个指标各指定唯一成员的代表关系。|第 122–123 页。先确定整个关系，成员在左，每类恰取一员，容许各类共用。
 theorem everyFamily : (∃ γ : Mark A, Choice γ) ↔
     ∀ (I : Type u) (F : I → A → Prop), (∀ i, ∃ a, F i a) → ∃ S, Represents F S := by
   constructor
@@ -64,7 +64,7 @@ def Matches (C D : Chain γ) (x : A) :=
 
 def Initial (C D : Chain γ) := ∀ x, C.mem x → Matches C D x
 
--- @2644 同一个选取 γ 下，两条合规的良序总有一条是另一条的初段，容许相等。|1904 年第 514–515 页第 5 步。取第一处分歧，再取另一序在共同前段之后的第一项，免去先比序型的引理。
+-- @2644 假定排中律，且 γ 对每一非空类恰好选出一个成员。同一 γ 下的任意两条合规良序，总有一条是另一条的初段，容许相等。|1904 年第 514–515 页第 5 步。取第一处分歧，再取另一序在共同前段之后的第一项，免去先比序型的引理。
 theorem compareChains (em : EM) (g : Choice γ) (C D : Chain γ) :
     Initial C D ∨ Initial D C := by
   rcases em (∃ x, C.mem x ∧ ¬ Matches C D x) with ⟨x₀,h₀⟩ | all
@@ -95,7 +95,7 @@ theorem compareChains (em : EM) (g : Choice γ) (C D : Chain γ) :
 def Occurs (γ : Mark A) (x : A) := ∃ C : Chain γ, C.mem x
 def Earlier (γ : Mark A) (y x : A) := ∃ C : Chain γ, C.less y x
 
--- @2644 一项在某条 γ 序里出现过，这条序已收尽在任一 γ 序里先于它的项。|第 515 页第 6 步。只在同一个 γ 下取并。
+-- @2644 在排中律下，设 γ 在每个非空类中恰选一个成员。若 x 出现在一条 γ 序里，则对每个 y，y 在这条序中先于 x，当且仅当有一条 γ 序让 y 先于 x。|第 515 页第 6 步。只在同一个 γ 下取并。
 theorem agrees (em : EM) (g : Choice γ) (C : Chain γ) {x : A} (cx : C.mem x) (y : A) :
     C.less y x ↔ Earlier γ y x := by
   refine ⟨fun m => ⟨C,m⟩, ?_⟩
@@ -189,7 +189,7 @@ def appendOne (em : EM) (g : Choice γ) (C : Chain γ) (z : A)
       rw [e]
       exact p
 
--- @2644 所有 γ 序合起来已经包含全域。|若漏掉任何项，从并的余部依 γ 只取一次。新序一旦成立，新项便已经在并中。
+-- @2644 在排中律下，若 γ 为每一非空类选出唯一的类内成员，每一项都出现在某个依 γ 形成的序中。|若漏掉任何项，从并的余部依 γ 只取一次。新序一旦成立，新项便已经在并中。
 theorem exhausts (em : EM) (g : Choice γ) (x : A) : Occurs γ x := by
   refine (em _).resolve_right ?_
   intro out
@@ -230,7 +230,7 @@ theorem determined (em : EM) (g : Choice γ) {R : A → A → Prop}
 
 def minimum (R : A → A → Prop) : Mark A := fun x P => P x ∧ ∀ y, P y → ¬ R y x
 
--- @2644 反向取每个非空子类的首项，给出同一个代表关系，且该序依此关系逐项取出。|首项的存在来自良序，唯一来自可比性。第 123 页的等价在关系层成立。
+-- @2644 假定排中律。给定良序 R，取各非空子类的首项可得一个选择关系，且 R 确实依此关系逐项取出。|首项的存在来自良序，唯一来自可比性。第 123 页的等价在关系层成立。
 theorem fromOrder (em : EM) {R : A → A → Prop} (w : WellOrdered R) :
     Choice (minimum R) ∧ Follows (minimum R) R := by
   refine ⟨⟨w.2,fun h => h.1,?_⟩,w,fun x => ⟨w.1.diverse x,fun _ h => h⟩⟩
@@ -322,7 +322,7 @@ theorem sameOrder (em : EM) :
   have h : minimum lt c hole := e.symm ▸ (Or.inl ⟨rfl,rfl⟩ : track c hole)
   exact h.2 a (Or.inl rfl) (by decide : lt a c)
 
--- @2642 同一域逐项复制，处处非空就能同时取一员。|第 121 页。若有指标，只用一个元素。空指标时函数由空消去给出，底域也可以空。
+-- @2642 假定排中律。按任意指标集 I 给同一域 A 的各份副本加标记，能同时从每份取出一员，当且仅当对于每个指标 A 都非空。|第 121 页。若有指标，只用一个元素。空指标时函数由空消去给出，底域也可以空。
 theorem power (em : EM) (I : Type v) (A : Type u) :
     ProductNonzero (tagged (fun _ : I => fun _ : A => True)) ↔ (I → Nonempty A) := by
   constructor
@@ -357,7 +357,7 @@ theorem choosePairs (m : Multiplicative I (Sigma (BijAt D E)))
   let b : ∀ i, BijAt D E i := fun i => (pick i : (s i).1 = i) ▸ (s i).2
   exact ⟨fun i => (b i).1,fun i => (b i).2⟩
 
--- @2645 每对类各能配尽，加上从双射族同时选取的条件，带标总和可以配尽。|第 124–125 页。选取完成后用原有的 assemble 逐项粘合。只给这条充分路线。
+-- @2645 以各对域之间的双射加上指标所得的总集为域。若其中任意一个按 I 索引、逐项非空的类族都能同时选取，且每个指标处的两域间都有双射，则两边带指标的总和之间也有双射。|第 124–125 页。选取完成后用原有的 assemble 逐项粘合。只给这条充分路线。
 theorem together (m : Multiplicative I (Sigma (BijAt D E)))
     (p : ∀ i, Same (D i) (E i)) : Same (Sigma D) (Sigma E) := by
   obtain ⟨f,h⟩ := choosePairs m p
@@ -454,7 +454,7 @@ theorem subrelation : Restricted.{u} ↔ ∀ A : Type u, ∃ γ : Mark A, Choice
   obtain ⟨a,t⟩ := g.live (fun x => R x i) (p i q)
   exact ⟨a,q,t⟩
 
--- @2644 从互斥族取横截类等价于每一个域都能良序。|加上显式排中律。此处不预设任何已经良序的全集。
+-- @2644 假定排中律。每个成员类都非空的两两互斥族都可取一个在各类中恰含一项的横截类，当且仅当每个域上都存在良序。|加上显式排中律。此处不预设任何已经良序的全集。
 theorem allOrders (em : EM) : Exclusive.{u} ↔ ∀ A : Type u, ∃ R : A → A → Prop, WellOrdered R :=
   exclusiveForm.trans ⟨fun h A => (zermelo em).mp (h A),fun h A => (zermelo em).mpr (h A)⟩
 
@@ -579,7 +579,7 @@ theorem circuit :
   · intro x
     exact ⟨fun _ => ⟨turn (turn x),by cases x <;> rfl⟩,fun _ => ⟨x,rfl⟩⟩
 
--- @2655 乘积为空恰有一个或多个因子为空，对所有族成立，等价于相应的乘法公理。|第 122 页的函数写法。另列排中律，检验没有用内置的选择来证明等价。
+-- @2655 假定排中律。指标域 I 与个体域 A 的乘法公理成立，当且仅当对 A 上每个以 I 为指标的类族都成立如下等价式，乘积为空当且仅当至少一个因子为空。|第 122 页的函数写法。另列排中律，检验没有用内置的选择来证明等价。
 theorem empty (em : EM) :
     Multiplicative I A ↔ ∀ F : I → A → Prop, ¬ ProductNonzero F ↔ ∃ i, ∀ a, ¬ F i a := by
   constructor

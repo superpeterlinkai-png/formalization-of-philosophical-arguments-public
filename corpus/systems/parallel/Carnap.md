@@ -46,7 +46,7 @@
 
 ### smallerSide
 
-[《世界的逻辑构造》德文转写本 §112 页 153，虚拟构造](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=44>) · [正文第 63 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L63) · [Lean 第 5 行](../arguments/Carnap.lean#L5)
+[《世界的逻辑构造》德文转写本 §112 页 153，虚拟构造](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=44>) · [正文第 67 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L67) · [Lean 第 5 行](../arguments/Carnap.lean#L5)
 
 > mindestens die Hälfte des einen
 
@@ -72,7 +72,7 @@
 
 ### outsideTest
 
-[《构造》§81 页 115，参 §112](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=6>) · [正文第 65 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L65) · [Lean 第 16 行](../arguments/Carnap.lean#L16)
+[《构造》§81 页 115，参 §112](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=6>) · [正文第 69 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L69) · [Lean 第 16 行](../arguments/Carnap.lean#L16)
 
 > zu dem x aber nicht gehört
 
@@ -92,7 +92,7 @@
 
 ### pendulum
 
-[〈论记录句〉摆的例子，P4，转写本第 10–11 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1932-7.pdf#page=11>) · [正文第 115 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L115) · [Lean 第 56 行](../arguments/Carnap.lean#L56)
+[〈论记录句〉摆的例子，P4，转写本第 10–11 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1932-7.pdf#page=11>) · [正文第 119 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L119) · [Lean 第 56 行](../arguments/Carnap.lean#L56)
 
 > 20 Tb = 63
 
@@ -110,7 +110,7 @@
 
 ### conflict
 
-[〈真与经受检验〉1936，第 21 页，第二步](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-5.pdf#page=4>) · [正文第 119 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L119) · [Lean 第 182 行](../arguments/Carnap.lean#L182)
+[〈真与经受检验〉1936，第 21 页，第二步](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-5.pdf#page=4>) · [正文第 123 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L123) · [Lean 第 182 行](../arguments/Carnap.lean#L182)
 
 > mindestens einer
 
@@ -130,7 +130,7 @@
 
 ### closure
 
-[《语义学笔记》，1972 年刊本，V（5）至（8）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1972-1.pdf#page=5>) · [正文第 133 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L133) · [Lean 第 202 行](../arguments/Carnap.lean#L202)
+[《语义学笔记》，1972 年刊本，V（5）至（8）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1972-1.pdf#page=5>) · [正文第 137 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L137) · [Lean 第 202 行](../arguments/Carnap.lean#L202)
 
 > direct derivability
 
@@ -148,7 +148,7 @@
 
 ### switchLaw
 
-[《逻辑和数学的基础》1939，§§19、23，D1 与 D2](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=61>) · [正文第 133 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L133) · [Lean 第 217 行](../arguments/Carnap.lean#L217)
+[《逻辑和数学的基础》1939，§§19、23，D1 与 D2](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=61>) · [正文第 137 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L137) · [Lean 第 217 行](../arguments/Carnap.lean#L217)
 
 > the axioms of the calculus
 
@@ -166,7 +166,7 @@
 
 ### rod
 
-[同书第 201–202 页 D2（1）至（14）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=62>) · [正文第 135 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L135) · [Lean 第 230 行](../arguments/Carnap.lean#L230)
+[同书第 201–202 页 D2（1）至（14）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=62>) · [正文第 139 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L139) · [Lean 第 230 行](../arguments/Carnap.lean#L230)
 
 > 0.6 cm
 
@@ -184,7 +184,7 @@
 
 ### withoutFive
 
-[同书 D2（5）（9）（11）（12）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=61>) · [正文第 135 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L135) · [Lean 第 239 行](../arguments/Carnap.lean#L239)
+[同书 D2（5）（9）（11）（12）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=61>) · [正文第 139 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L139) · [Lean 第 239 行](../arguments/Carnap.lean#L239)
 
 > lg (c, 0) = 1,000
 
@@ -204,7 +204,7 @@
 
 ### burnt
 
-[〈可检验性与意义〉上，§7 页 440](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=22>) · [正文第 139 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L139) · [Lean 第 64 行](../arguments/Carnap.lean#L64)
+[〈可检验性与意义〉上，§7 页 440](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=22>) · [正文第 143 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L143) · [Lean 第 64 行](../arguments/Carnap.lean#L64)
 
 > a certain match
 
@@ -222,7 +222,7 @@
 
 ### linked
 
-[〈可检验性与意义〉上，页 444–445，电流强度](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=26>) · [正文第 141 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L141) · [Lean 第 70 行](../arguments/Carnap.lean#L70)
+[〈可检验性与意义〉上，页 444–445，电流强度](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=26>) · [正文第 145 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L145) · [Lean 第 70 行](../arguments/Carnap.lean#L70)
 
 > several bilateral reduction sentences
 
@@ -242,7 +242,7 @@
 
 ### jack
 
-[〈意义公设〉第 65 页例 (2)，第 67 页 P₁，第 69 页定义 (6)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1952-5.pdf#page=1>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L149) · [Lean 第 82 行](../arguments/Carnap.lean#L82)
+[〈意义公设〉第 65 页例 (2)，第 67 页 P₁，第 69 页定义 (6)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1952-5.pdf#page=1>) · [正文第 153 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L153) · [Lean 第 82 行](../arguments/Carnap.lean#L82)
 
 > If Jack is a bachelor
 
@@ -262,7 +262,7 @@
 
 ### horse
 
-[〈自然语言中的意义与同义〉1955，第 38 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=6>) · [正文第 153 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L153) · [Lean 第 244 行](../arguments/Carnap.lean#L244)
+[〈自然语言中的意义与同义〉1955，第 38 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=6>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L157) · [Lean 第 244 行](../arguments/Carnap.lean#L244)
 
 > horse or unicorn
 
@@ -280,7 +280,7 @@
 
 ### drawings
 
-[同文第 38 页，给卡尔看图](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=6>) · [正文第 155 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L155) · [Lean 第 250 行](../arguments/Carnap.lean#L250)
+[同文第 38 页，给卡尔看图](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=6>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L159) · [Lean 第 250 行](../arguments/Carnap.lean#L250)
 
 > a picture
 
@@ -298,7 +298,7 @@
 
 ### vague
 
-[同文第 42 页，关于模糊性的补充](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=10>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L157) · [Lean 第 258 行](../arguments/Carnap.lean#L258)
+[同文第 42 页，关于模糊性的补充](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=10>) · [正文第 161 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L161) · [Lean 第 258 行](../arguments/Carnap.lean#L258)
 
 > zone of vagueness
 
@@ -316,7 +316,7 @@
 
 ### responses
 
-[〈论信念句〉页 129–130，(iii) 与 (iv)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-1.pdf#page=3>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L159) · [Lean 第 89 行](../arguments/Carnap.lean#L89)
+[〈论信念句〉页 129–130，(iii) 与 (iv)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-1.pdf#page=3>) · [正文第 163 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L163) · [Lean 第 89 行](../arguments/Carnap.lean#L89)
 
 > one of his responses is non-indicative
 
@@ -334,7 +334,7 @@
 
 ### allSamples
 
-[《构造》第二版序，署 1961 年 3 月，XXI–XXII 页](<https://assets.meiner.de/Medien-Dateien/9783787314645.pdf#page=18>) · [正文第 165 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L165) · [Lean 第 36 行](../arguments/Carnap.lean#L36)
+[《构造》第二版序，署 1961 年 3 月，XXI–XXII 页](<https://assets.meiner.de/Medien-Dateien/9783787314645.pdf#page=18>) · [正文第 169 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L169) · [Lean 第 36 行](../arguments/Carnap.lean#L36)
 
 > mit Notwendigkeit
 
@@ -354,7 +354,7 @@
 
 ### addsEvidence
 
-[〈理论概念的方法论性质〉D1(c)–(e)，页 51](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1956-4.pdf#page=14>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L177) · [Lean 第 95 行](../arguments/Carnap.lean#L95)
+[〈理论概念的方法论性质〉D1(c)–(e)，页 51](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1956-4.pdf#page=14>) · [正文第 181 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L181) · [Lean 第 95 行](../arguments/Carnap.lean#L95)
 
 > is not logically implied
 
@@ -372,7 +372,7 @@
 
 ### project
 
-[〈观察语言和理论语言〉页 245，(2)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=10>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L183) · [Lean 第 117 行](../arguments/Carnap.lean#L117)
+[〈观察语言和理论语言〉页 245，(2)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=10>) · [正文第 187 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L187) · [Lean 第 117 行](../arguments/Carnap.lean#L117)
 
 > Jeder Satz ohne T-Terme
 
@@ -398,7 +398,7 @@
 
 ### rebuild
 
-[〈观察语言和理论语言〉页 246，(3a)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=11>) · [正文第 185 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L185) · [Lean 第 121 行](../arguments/Carnap.lean#L121)
+[〈观察语言和理论语言〉页 246，(3a)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=11>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L189) · [Lean 第 121 行](../arguments/Carnap.lean#L121)
 
 > Die Konjunktion
 
@@ -416,7 +416,7 @@
 
 ### conservative
 
-[〈观察语言和理论语言〉页 246，(3b)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=11>) · [正文第 185 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L185) · [Lean 第 125 行](../arguments/Carnap.lean#L125)
+[〈观察语言和理论语言〉页 246，(3b)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=11>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L189) · [Lean 第 125 行](../arguments/Carnap.lean#L125)
 
 > der aus AT folgt
 
@@ -434,7 +434,7 @@
 
 ### crossed
 
-[同文式（15）至（16）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=6>) · [正文第 187 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L187) · [Lean 第 305 行](../arguments/Carnap.lean#L305)
+[同文式（15）至（16）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=6>) · [正文第 191 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L191) · [Lean 第 305 行](../arguments/Carnap.lean#L305)
 
 > an n-tuple
 
@@ -452,7 +452,7 @@
 
 ### selected
 
-[〈希尔伯特 ε 算子在科学理论中的用法〉，式（15）（18）（19）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=7>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L189) · [Lean 第 272 行](../arguments/Carnap.lean#L272)
+[〈希尔伯特 ε 算子在科学理论中的用法〉，式（15）（18）（19）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=7>) · [正文第 193 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L193) · [Lean 第 272 行](../arguments/Carnap.lean#L272)
 
 > representative
 
@@ -470,7 +470,7 @@
 
 ### admissible
 
-[同文第 156 页，式（1）（2）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=1>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L189) · [Lean 第 281 行](../arguments/Carnap.lean#L281)
+[同文第 156 页，式（1）（2）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=1>) · [正文第 193 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L193) · [Lean 第 281 行](../arguments/Carnap.lean#L281)
 
 > coextensive formulas
 
@@ -488,7 +488,7 @@
 
 ### room
 
-[同文，第 8 个 PDF 页，多个候选](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=8>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L189) · [Lean 第 294 行](../arguments/Carnap.lean#L294)
+[同文，第 8 个 PDF 页，多个候选](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=8>) · [正文第 193 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L193) · [Lean 第 294 行](../arguments/Carnap.lean#L294)
 
 > which of the elements
 
@@ -508,7 +508,7 @@
 
 ### pull
 
-[《归纳方法的连续统》§8 十取二的例子，§9 式 (9–8)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1952-1.pdf#page=33>) · [正文第 199 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L199) · [Lean 第 141 行](../arguments/Carnap.lean#L141)
+[《归纳方法的连续统》§8 十取二的例子，§9 式 (9–8)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1952-1.pdf#page=33>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L203) · [Lean 第 141 行](../arguments/Carnap.lean#L141)
 
 > a weighted mean
 
@@ -526,7 +526,7 @@
 
 ### analogy
 
-[〈归纳逻辑中的多样性、类比与周期性〉§4](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1963-2.pdf#page=4>) · [正文第 201 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L201) · [Lean 第 154 行](../arguments/Carnap.lean#L154)
+[〈归纳逻辑中的多样性、类比与周期性〉§4](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1963-2.pdf#page=4>) · [正文第 205 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L205) · [Lean 第 154 行](../arguments/Carnap.lean#L154)
 
 > different degrees of similarity
 
@@ -544,7 +544,7 @@
 
 ### firmness
 
-[〈概率札记〉1963，B 节两组三分表，I 1 与 II 1](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1963-1.pdf#page=5>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L203) · [Lean 第 166 行](../arguments/Carnap.lean#L166)
+[〈概率札记〉1963，B 节两组三分表，I 1 与 II 1](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1963-1.pdf#page=5>) · [正文第 207 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L207) · [Lean 第 166 行](../arguments/Carnap.lean#L166)
 
 > increase in firmness
 
@@ -564,7 +564,7 @@
 
 ### stronger
 
-[卡尔纳普、巴尔希勒尔《语义信息理论纲要》1952，§4](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=12>) · [正文第 209 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L209) · [Lean 第 312 行](../arguments/Carnap.lean#L312)
+[卡尔纳普、巴尔希勒尔《语义信息理论纲要》1952，§4](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=12>) · [正文第 213 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L213) · [Lean 第 312 行](../arguments/Carnap.lean#L312)
 
 > content-elements
 
@@ -582,7 +582,7 @@
 
 ### added
 
-[同报告第 11 页 D4-1](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=13>) · [正文第 209 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L209) · [Lean 第 316 行](../arguments/Carnap.lean#L316)
+[同报告第 11 页 D4-1](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=13>) · [正文第 213 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L213) · [Lean 第 316 行](../arguments/Carnap.lean#L316)
 
 > relative content of j with respect to i
 
@@ -600,7 +600,7 @@ j 相对于 i 的内容。
 
 ### differentClaims
 
-[同报告 §5，T5-1](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=14>) · [正文第 209 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L209) · [Lean 第 377 行](../arguments/Carnap.lean#L377)
+[同报告 §5，T5-1](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=14>) · [正文第 213 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L213) · [Lean 第 377 行](../arguments/Carnap.lean#L377)
 
 > amount
 
@@ -618,7 +618,7 @@ j 相对于 i 的内容。
 
 ### tableFive
 
-[1952 年 MIT 第 247 号报告 §9 第 30–31 页，表五及所附补充勘误第 4 条（PDF 第 53 页）](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=34>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L211) · [Lean 第 325 行](../arguments/Carnap.lean#L325)
+[1952 年 MIT 第 247 号报告 §9 第 30–31 页，表五及所附补充勘误第 4 条（PDF 第 53 页）](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=34>) · [正文第 215 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L215) · [Lean 第 325 行](../arguments/Carnap.lean#L325)
 
 > m/64
 
@@ -636,7 +636,7 @@ j 相对于 i 的内容。
 
 ### lastUnit
 
-[1952 年第 247 号报告，表五与紧接的讨论](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=35>) · [正文第 213 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L213) · [Lean 第 328 行](../arguments/Carnap.lean#L328)
+[1952 年第 247 号报告，表五与紧接的讨论](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=35>) · [正文第 217 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L217) · [Lean 第 328 行](../arguments/Carnap.lean#L328)
 
 > 6 units
 
@@ -656,7 +656,7 @@ j 相对于 i 的内容。
 
 ### conditionalAct
 
-[〈归纳逻辑的目的〉1962，式（1）注与式（15）注](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1962-1.pdf#page=9>) · [正文第 219 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L219) · [Lean 第 372 行](../arguments/Carnap.lean#L372)
+[〈归纳逻辑的目的〉1962，式（1）注与式（15）注](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1962-1.pdf#page=9>) · [正文第 223 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L223) · [Lean 第 372 行](../arguments/Carnap.lean#L372)
 
 > assumption of Am
 
@@ -674,7 +674,7 @@ utilitySum 10 10 4 0 < utilitySum 10 10 5 0 ∧ utilitySum 9 1 4 0 > utilitySum 
 
 ### weather
 
-[〈概率与内容度量〉1966，表一，第 253 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=6>) · [正文第 223 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L223) · [Lean 第 335 行](../arguments/Carnap.lean#L335)
+[〈概率与内容度量〉1966，表一，第 253 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=6>) · [正文第 227 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L227) · [Lean 第 335 行](../arguments/Carnap.lean#L335)
 
 > Values for Four Hypotheses
 
@@ -692,7 +692,7 @@ utilitySum 10 10 4 0 < utilitySum 10 10 5 0 ∧ utilitySum 9 1 4 0 > utilitySum 
 
 ### rounding
 
-[同文，表一下对正态曲线的说明](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=6>) · [正文第 225 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L225) · [Lean 第 340 行](../arguments/Carnap.lean#L340)
+[同文，表一下对正态曲线的说明](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=6>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L229) · [Lean 第 340 行](../arguments/Carnap.lean#L340)
 
 > standard deviation 10
 
@@ -710,7 +710,7 @@ utilitySum 10 10 4 0 < utilitySum 10 10 5 0 ∧ utilitySum 9 1 4 0 > utilitySum 
 
 ### pairOfChoices
 
-[同文，表二之后](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=8>) · [正文第 227 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L227) · [Lean 第 356 行](../arguments/Carnap.lean#L356)
+[同文，表二之后](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=8>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L231) · [Lean 第 356 行](../arguments/Carnap.lean#L356)
 
 > two optimum intervals
 
@@ -728,7 +728,7 @@ utilitySum 10 10 4 0 < utilitySum 10 10 5 0 ∧ utilitySum 9 1 4 0 > utilitySum 
 
 ### nested
 
-[同文，表二及下文的择一约定，第 255 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=8>) · [正文第 227 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L227) · [Lean 第 349 行](../arguments/Carnap.lean#L349)
+[同文，表二及下文的择一约定，第 255 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=8>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L231) · [Lean 第 349 行](../arguments/Carnap.lean#L349)
 
 > arbitrary convention
 
@@ -746,7 +746,7 @@ utilitySum 10 10 4 0 < utilitySum 10 10 5 0 ∧ utilitySum 9 1 4 0 > utilitySum 
 
 ### fireCover
 
-[〈概率与内容度量〉§5，房屋与火险](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=11>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L229) · [Lean 第 360 行](../arguments/Carnap.lean#L360)
+[〈概率与内容度量〉§5，房屋与火险](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=11>) · [正文第 233 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L233) · [Lean 第 360 行](../arguments/Carnap.lean#L360)
 
 > fire insurance
 

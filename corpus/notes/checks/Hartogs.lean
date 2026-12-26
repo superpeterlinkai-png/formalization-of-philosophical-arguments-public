@@ -188,7 +188,7 @@ theorem gap (em : EM) (m : ∃ x, C.dom x ∧ Miss C D x) :
   · intro v vq
     exact (em _).resolve_right fun no => least v no vq
 
--- @2644 两个良序或者相似，或者一方同另一方某点以前的段相似。|第 440 页第 6 条。双方都没有落单项便有双向覆盖，空域不需例外。
+-- @2644 假定排中律。两个有指定域的良序 C 和 D 或者相似，或者 C 在某一点以前的初段与 D 相似，或者 D 在某一点以前的初段与 C 相似。|第 440 页第 6 条。双方都没有落单项便有双向覆盖，空域不需例外。
 theorem compareOrders (em : EM) (C : W A) (D : W B) :
     Similar C D ∨ (∃ x, ∃ cx : C.dom x, Similar (cut C x cx) D) ∨
       (∃ y, ∃ dy : D.dom y, Similar (cut D y dy) C) := by
@@ -248,7 +248,7 @@ theorem thru (p : below j k) (q : below k l) : below j l := by
   obtain ⟨a,ab,rfl⟩ := segments.mp p
   exact segments.mpr ⟨a,F.down fb ab,rfl⟩
 
--- @2644 不同相似类之间恰有一个先后方向，构成严格全序。|第 441 页。这里比较的都是已经给出的良序，用不到任意集合的基数可比。
+-- @2644 在排中律下，良序子集的相似类之间以先于为序构成严格全序。|第 441 页。这里比较的都是已经给出的良序，用不到任意集合的基数可比。
 theorem serial (em : EM) : Serial (below (A:=A)) := by
   refine ⟨never,thru,?_⟩
   intro l k ne
@@ -259,7 +259,7 @@ theorem serial (em : EM) : Serial (below (A:=A)) := by
   · exact Or.inr (segments.mpr ⟨a,ca,(same.mpr m).symm⟩)
   · exact Or.inl (segments.mpr ⟨b,fb,(same.mpr m).symm⟩)
 
--- @2644 同一代表的两个真初段同类，两个截口便相同。|由同位唯一性给第 441 页的“一一”。
+-- @2644 假定排中律。若两个截口都在同一良序代表的域内，且截得的两个真初段属于同一相似类，则截口相同。|由同位唯一性给第 441 页的“一一”。
 theorem unique (em : EM) (cx : C.dom x) (ca : C.dom a)
     (e : rank (cut C x cx) = rank (cut C a ca)) : x = a :=
   single em cx ca (self _ _) ((prior cx ca).mpr (same.mp e))
@@ -293,7 +293,7 @@ theorem position (em : EM) (C : W A) :
     obtain ⟨a,ax,rfl⟩ := segments.mp (show below k (rank (cut C x cx)) from h)
     exact ⟨a,ax,C.down cx ax,rfl⟩
 
--- @2644 原域中每个良序子集都同类序的一个真初段相似，截口就是它自己所属的类。|第 442 页。空序也得到自己的位置。
+-- @2644 假定排中律。原域的每个良序子集 C 都与相似类全序中严格先于 C 所属类的初段相似。|第 442 页。空序也得到自己的位置。
 theorem realizes (em : EM) (C : W A) :
     Similar C (cut (full (ordered em)) (rank C) trivial) := by
   constructor
@@ -312,7 +312,7 @@ def Embeds (A B : Type u) := ∃ R : A → B → Prop, Pairing R ∧ ∀ a, ∃ 
 
 variable {R : A → B → Prop} {r : A → A → Prop}
 
--- @2644 两个已给的良序域，至少一个可单射进另一个。|第 438 页。把同位关系取到两域之一全部有像为止。等势时两个方向均可。
+-- @2644 假定排中律。两个域各有给定的良序时，至少有一个域能单射进另一个。|第 438 页。把同位关系取到两域之一全部有像为止。等势时两个方向均可。
 theorem comparable (em : EM) {s : B → B → Prop}
     (w : WellOrdered r) (u : WellOrdered s) : Embeds A B ∨ Embeds B A := by
   let C := full w
@@ -360,7 +360,7 @@ def image (w : WellOrdered r) (h : Pairing R) : W B where
     rintro d pd ⟨c,a',s,t,u⟩
     exact m c ⟨d,s,pd⟩ (h.inj t q ▸ u)
 
--- @2644 全域一一送进另一域，原序同像上的搬运序相似。|第 442 页用来把类序搬回原集合。像外不补点。
+-- @2644 给定全域上的良序，若一一配对关系给原域每项都配到另一域的一项，则原良序与像上搬得的序相似。|第 442 页用来把类序搬回原集合。像外不补点。
 theorem sent (w : WellOrdered r) (h : Pairing R) (t : ∀ x, ∃ y, R x y) :
     Similar (full w) (image w h) := by
   have bi : Bi (full w) (image w h) R := by
@@ -378,7 +378,7 @@ theorem sent (w : WellOrdered r) (h : Pairing R) (t : ∀ x, ∃ y, R x y) :
   · rintro y ⟨x,m⟩
     exact ⟨x,trivial,R,bi,m⟩
 
--- @2644 给定任意原域，它的良序子集所成相似类的域，不能单射回原域。|第 442 页。否则像上的良序既同类序相似，又同类序的真初段相似。
+-- @2644 假定排中律。对任意域 A，A 的良序子集所成相似类的域不能单射回 A。|第 442 页。否则像上的良序既同类序相似，又同类序的真初段相似。
 theorem hartogs (em : EM) (A : Type u) : ¬ Embeds (L A) A := by
   rintro ⟨R,h,t⟩
   have s := sent (ordered em) h t
@@ -405,7 +405,7 @@ theorem justOne (em : EM) (A : Type u) :
   · rintro ⟨r,w⟩
     exact comparable em w (ordered em)
 
--- @2644 同一层的任意两域可按单射比较，当且仅当该层每个域都可以良序。|第 124 页。包含等势情形。公理只作为两边的全称命题，未将可比性作为已知事实调用。
+-- @2644 假定排中律。同一类型层次中的任意两域都至少有一域能单射进另一域，当且仅当该层每个域都可以良序。|第 124 页。包含等势情形。公理只作为两边的全称命题，未将可比性作为已知事实调用。
 theorem equivalence (em : EM) :
     (∀ A B : Type u, Embeds A B ∨ Embeds B A) ↔ ∀ A : Type u, CanOrder A := by
   constructor
@@ -424,7 +424,7 @@ def Visit (R : A → B → Prop) (S : B → A → Prop) (x : A) :=
 
 variable {S : B → A → Prop}
 
--- @2644 给定两向的单射关系，某项若是回程所达、又在起点生成的类里，必有上一轮去程到过同一个中间项。|靠回程的单射性排除两个不同的前身。生成类取满足两步封闭的各类之交。
+-- @2644 设回程关系 S 是一一配对。若 x 在从起点依 R、S 往返生成的类里，且 S 把 y 送到 x，就有同一个生成类里的某个 a，使 R 把 a 送到 y。|靠回程的单射性排除两个不同的前身。生成类取满足两步封闭的各类之交。
 theorem previous (q : Pairing S) (p : Visit R S x) (s : S y x) :
     ∃ a, Visit R S a ∧ R a y := by
   let T := fun c => (¬ ∃ b, S b c) ∨ ∃ a b, Visit R S a ∧ R a b ∧ S b c
@@ -475,7 +475,7 @@ theorem bothWays (p : Nonempty (Matching A B)) : Embeds A B ∧ Embeds B A := by
   exact ⟨⟨m.relates,⟨m.uniqueRight,m.uniqueLeft⟩,m.hasRight⟩,
     ⟨m.reverse.relates,⟨m.uniqueLeft,m.uniqueRight⟩,m.hasLeft⟩⟩
 
--- @2644 两域可比较恰好说，若不能配尽，便有且仅有一个严格较小的方向。|第 124 页原句在关系写法下的回译。双向可嵌入却不能配尽的第四种情形已由前证排除。
+-- @2644 假定排中律。两域中至少有一域能单射进另一域，当且仅当在两域间没有双射的条件下有一域严格较小，即它能单射进另一域且不存在反向单射。|第 124 页原句在关系写法下的回译。双向可嵌入却不能配尽的第四种情形已由前证排除。
 theorem unequal (em : EM) : (Embeds A B ∨ Embeds B A) ↔
     (¬ Nonempty (Matching A B) → Fewer A B ∨ Fewer B A) := by
   constructor

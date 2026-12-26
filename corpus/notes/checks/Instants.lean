@@ -78,7 +78,7 @@ theorem series (g : W P) : Serial (@Before A P) := by
 def Covered (P : A → A → Prop) : Prop :=
   ∀ {x y}, O P x y → ∃ I : Instant P, I.val x ∧ I.val y
 
--- @2595 假定每对重叠事件同处某瞬间，若瞬间成列，事件关系须满足维纳式传递。|两条交叉箭头都缺失时，两对交叉端点各能放进一个瞬间。两瞬间会互相在先。
+-- @2595 设事件的先后关系传递且无自环，每对重叠事件同处某个瞬间。若瞬间的先后构成严格全序，则事件的先后关系须满足维纳式传递。|两条交叉箭头都缺失时，两对交叉端点各能放进一个瞬间。两瞬间会互相在先。
 theorem necessary (o : OrderFacts P) (c : Covered P) (s : Serial (@Before A P)) : W P := by
   apply (crossing o).mpr
   intro a b x y ab xy
@@ -97,7 +97,7 @@ def Initial (P : A → A → Prop) (d x : A) :=
 def L (P : A → A → Prop) :=
   ∀ {x d y}, O P x d → P x y → ∃ u, Initial P d u ∧ P u y
 
--- @2595 事件本身是自己的最初同时者。|“最初”相对于与它重叠的事件来取。它不必是全域的极小元。
+-- @2595 若没有事件先于自身，每件事都算它自己的一个最初同时者。|“最初”相对于与它重叠的事件来取。它不必是全域的极小元。
 theorem itself (i : ∀ x, ¬P x x) (d : A) : Initial P d d :=
   ⟨⟨i d,i d⟩,fun _ h => h.1⟩
 
@@ -130,7 +130,7 @@ theorem oneInitial (g : W P) (h : O P x y) : Initial P x y ∨ Initial P y x := 
   intro a ax ay
   exact q (fun b by' bx => ax.1 (g ay ⟨by'.2,by'.1⟩ bx))
 
--- @2595 在无自环、维纳式传递和条件 e 下，每对重叠事件同处某瞬间。|可以直接取其中之一的开始，无需在任意相容族上选择极大扩张。
+-- @2595 设无事件先于自身，且满足维纳式传递。再设 x 与 d 重叠且 x 先于 y 时，总有 d 的一个最初同时者先于 y。则每对重叠事件都同处某个瞬间。|可以直接取其中之一的开始，无需在任意相容族上选择极大扩张。
 theorem covers (i : ∀ x, ¬P x x) (g : W P) (l : L P) : Covered P := by
   intro x y h
   rcases oneInitial g h with q|q
@@ -158,7 +158,7 @@ theorem interval (s : Serial (@Before A P)) (a : I.val x) (b : K.val x)
 def Filling (P : A → A → Prop) :=
   ∀ {x y}, P x y → ∃ u v, P x u ∧ O P u v ∧ P v y
 
--- @2595 无自环、条件 e 和 f 足以在前后两瞬间之间找到第三个。|用 e 把第二件过渡事件换成第一件的最初同时者。这个存在式不单独保证成列，成列要另证。
+-- @2595 设无事件先于自身。若 x 与 d 重叠且 x 先于 y，总有 d 的一个最初同时者先于 y。又设每当 x 先于 y，便有相互重叠的 u、v 使 x 先于 u 且 v 先于 y。在这些条件下，前后两瞬间之间总还有一个瞬间。|用 e 把第二件过渡事件换成第一件的最初同时者。这个存在式不单独保证成列，成列要另证。
 theorem fills (i : ∀ x, ¬P x x) (l : L P) (f : Filling P) (p : Before I J) :
     ∃ K, Before I K ∧ Before K J := by
   obtain ⟨x,y,a,b,t⟩ := p
@@ -173,7 +173,7 @@ def Beginning (P : A → A → Prop) (d x : A) := ∀ u, Early P u d → O P x u
 def M (P : A → A → Prop) :=
   ∀ {x d y}, O P x d → P x y → ∃ u, Early P u d ∧ P u y
 
--- @2595 每一早期部分都是最初同时者。|“一切与它重叠的也和原事件重叠”作用在它自己上。第二分句给出极小性。
+-- @2595 若无事件先于自身，且 x 是 d 的早期部分，则 x 是 d 的一个最初同时者。|“一切与它重叠的也和原事件重叠”作用在它自己上。第二分句给出极小性。
 theorem earlyInitial (i : ∀ x, ¬P x x) (e : Early P x d) : Initial P d x :=
   ⟨e.1 x ⟨i x,i x⟩,fun z t p => e.2 z p t⟩
 
@@ -215,7 +215,7 @@ theorem coincidences (i : ∀ x, ¬P x x) (m : M P) :
   · intro t u e
     exact ⟨fun p => e.2 x p t.1,t.2 u (earlyInitial i e).1⟩
 
--- @2595 合用《论时间的经验》末两页的条件，可得瞬间成列、每对重叠事件同处某瞬间、每个事件属于自己的开始，且开始是瞬间。|最后的经验判断、记忆和“现在”的界限仍依原文处理。这个合取没有宣称瞬间稠密。
+-- @2595 设事件的先后关系传递且无自环，又若 x 与 d 重叠且 x 先于 y，就有 d 的早期部分先于 y。则瞬间构成严格全序，每对重叠事件同处某一瞬间，每个事件的开始都是瞬间且包含该事件。|最后的经验判断、记忆和“现在”的界限仍依原文处理。这个合取没有宣称瞬间稠密。
 theorem result (o : OrderFacts P) (m : M P) :
     Serial (@Before A P) ∧ Covered P ∧ ∀ d, Fixed P (Beginning P d) ∧ Beginning P d d := by
   have g : W P := impliesW o m
@@ -229,7 +229,7 @@ theorem result (o : OrderFacts P) (m : M P) :
 def Copies (P : A → A → Prop) (x y : Bool × A) :=
   x.1 = y.1 ∧ P x.2 y.2
 
--- @2595 各自排成一列、列间一概重叠的两列，合起来仍满足普通传递与无自环。|以第一个坐标标明属于哪一列。在此关系中，重叠自动对称，每个事件与自己重叠。
+-- @2595 将同一个严格全序复制两份，列内沿用原序，列间一概重叠，则合起来的先后关系仍传递且无自环。|以第一个坐标标明属于哪一列。在此关系中，重叠自动对称，每个事件与自己重叠。
 theorem basic (o : Serial P) : OrderFacts (Copies P) :=
   ⟨fun _ t => o.diverse _ t.2,fun t h => ⟨t.1.trans h.1,o.trans t.2 h.2⟩⟩
 
@@ -283,7 +283,7 @@ theorem cycle (o : Serial P) (p : P x y) :
   exact ⟨⟨_,transversal o a⟩,⟨_,transversal o b⟩,
     ⟨(false,x),(false,y),rfl,rfl,rfl,p⟩,⟨(true,x),(true,y),rfl,rfl,rfl,p⟩⟩
 
--- @2595 两列各有早晚两件，共四个事件，满足普通条件、条件 e 和重叠即共瞬间，却不成列。|缺少维纳式传递。这里检验的是原来的公设清单，不假定事件已经是同一根数轴上的区间。
+-- @2595 复制两份假在前真在后的两项序，列间一概重叠。先后关系传递且无自环，若 x 与 d 重叠而 x 先于 y，总可取 d 的最初同时者先于 y。每对重叠事件共处某个瞬间，瞬间的先后却不构成严格全序。|缺少维纳式传递。这里检验的是原来的公设清单，不假定事件已经是同一根数轴上的区间。
 theorem four :
     let P := Copies (fun a b : Bool => a=false ∧ b=true)
     OrderFacts P ∧ L P ∧ Covered P ∧ ¬Serial (@Before _ P) := by
@@ -295,7 +295,7 @@ theorem four :
 
 open PhilosophyLean.Russell.Book.Infinite PhilosophyLean.Russell.Book.Expansion
 
--- @2595 把原列加密后，第四讲的条件 f 也满足。|在同一列用一个中项同时担任两个角色，事件与自己重叠。
+-- @2595 把同一稠密严格全序复制两份，列间一概重叠。在所得关系中，每当 x 先于 y，都有相互重叠的 u、v，使 x 先于 u 且 v 先于 y。|在同一列用一个中项同时担任两个角色，事件与自己重叠。
 theorem copiesDense (o : Serial P) (d : Dense P) : Filling (Copies P) := by
   intro x y p
   obtain ⟨z,a,b⟩ := d p.2
@@ -380,7 +380,7 @@ theorem maximal {U V : A → Prop} (h : Fixed P U) (a : ∀ x, U x → V x)
     (b : ∀ x y, V x → V y → O P x y) : U = V :=
   funext fun x => propext ⟨a x,fun t => (h x).mpr fun y k => b x y t (a y k)⟩
 
--- @2595 五声模型恰有三组合听，第三声在每组都出现。|按第一声、末一声是否在组里分情形。只算完这五个位置及所定宽度，并未测定感觉时长。
+-- @2595 在五声模型中，任意一组 U 是极大合听组，当且仅当它是三个连续三声窗口之一且包含第三声。|按第一声、末一声是否在组里分情形。只算完这五个位置及所定宽度，并未测定感觉时长。
 theorem five {U : Fin 5 → Prop} :
     Fixed Gap U ↔ (∃ j, U = Window j) ∧ U 2 := by
   constructor

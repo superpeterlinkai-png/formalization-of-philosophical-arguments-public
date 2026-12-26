@@ -52,7 +52,7 @@ theorem mp (h : Ded (I x y)) (p : Ded x) : Ded y := Ded.rule h p
 theorem twist (s : Form) (h : Ded (x ⋏ (y ⋏ z))) : Ded (I (s ⋏ y) (x ⋏ s)) :=
   Ded.rule (Ded.prop x y z s s) h
 
--- @2676 把 III 写出的前式保持完整，先把它内含的自身蕴涵移到所需的位置。|第 36 页 a 至 c。每处小写字母都可代任意式。a 由 III 的前三个位置同放 t 取得。
+-- @2676 对任意 s、u、t，把 t 对自身的蕴涵式写作 I(t,t)，则从 u ⋏ (I(t,t) ⋏ s) 到 (s ⋏ I(t,t)) ⋏ u 的整个蕴涵式可证。|第 36 页 a 至 c。每处小写字母都可代任意式。a 由 III 的前三个位置同放 t 取得。
 theorem movePi (s u t : Form) :
     Ded (I (u ⋏ (I t t ⋏ s)) ((s ⋏ I t t) ⋏ u)) := by
   have a := Ded.prop t t t s t
@@ -107,7 +107,7 @@ theorem last {p q r : Form} (d : Ded (p ⋏ (q ⋏ r))) : Ded (I p r) := by
 theorem twisted (p q r s : Form) : Ded (I (A p q r) (B p q s)) :=
   last (Ded.prop p q r s r)
 
--- @2676 把第一笔画的两项交换，能经相同的外项再比较这两式。|第 38 页 a、b。以两次 S′ 和换位来理顺 S′ 中倒着的项。
+-- @2676 任给 q、s、u，令 A 为 (q ⋏ s) ⋏ u，B 为 (s ⋏ q) ⋏ u，则笔画式 N(A) ⋏ B 可证。|第 38 页 a、b。以两次 S′ 和换位来理顺 S′ 中倒着的项。
 theorem straight (q s u : Form) : Ded (N ((q ⋏ s) ⋏ u) ⋏ ((s ⋏ q) ⋏ u)) := by
   have a := turn (mp (twisted (q ⋏ s) (s ⋏ q) (s ⋏ q) u) (perm q s))
   have b := mp (twisted ((s ⋏ q) ⋏ u) (u ⋏ (s ⋏ q)) (u ⋏ (s ⋏ q))
@@ -122,15 +122,15 @@ theorem syll (p q r s : Form) :
   have c := mp (twisted (A p q r) (B p q s) (B p q s) (N S)) (twisted p q r s)
   exact mp c b
 
--- @2675 从以上三段式代入便得到 p 蕴涵 q 时，q 蕴涵 r 就有 p 蕴涵 r。|把第三项换成 q，末项换成 r 与自身的笔画式。这里还保留蕴涵和析取在本语言中各自的展开。
+-- @2675 任给 p、q、r，整个式子「若 p 蕴涵 q，则若 q 蕴涵 r 就有 p 蕴涵 r」可证。|把第三项换成 q，末项换成 r 与自身的笔画式。这里还保留蕴涵和析取在本语言中各自的展开。
 theorem chain (p q r : Form) :
     Ded (I (I p q) (I (I q r) (I p r))) := syll p q q (N r)
 
--- @2660 给两个已经推得的蕴涵式，可在证明中依次分离，得首尾蕴涵。|不是直接借用 Lean 函数复合。
+-- @2660 若从 x 到 y 和从 y 到 z 的蕴涵式都可证，则从 x 到 z 的蕴涵式也可证。|不是直接借用 Lean 函数复合。
 theorem compose (h : Ded (I x y)) (j : Ded (I y z)) : Ded (I x z) :=
   mp (mp (chain x y z) h) j
 
--- @2676 给了 q，便能推出「q 与 p 的笔画式」跟 p 形成的笔画式。|第 38–39 页引理 L。把 L 从「q 蕴涵 L」中取出需要第二段和收缩。
+-- @2676 任给 q 和 p，整个蕴涵式「若 q，则 (q ⋏ p) ⋏ p」可证。|第 38–39 页引理 L。把 L 从「q 蕴涵 L」中取出需要第二段和收缩。
 theorem lemmaL (q p : Form) : Ded (I q ((q ⋏ p) ⋏ p)) := by
   let Y := N p ⋏ p
   let Z := (q ⋏ p) ⋏ p
@@ -155,7 +155,7 @@ theorem second (p q : Form) : Ded (I q (O p q)) := add q (N p)
 -- @2676 第三条形式命题从笔画换位得到。|代入两个否定式。颠倒式在语法上还得单独给出。
 theorem third (p q : Form) : Ded (I (O p q) (O q p)) := perm (N p) (N q)
 
--- @2673 第四条形式命题从 Association 推出。|第 39 页。三处都用相应的否定式，末项仍然同一。
+-- @2673 对任意 p、q、r，整个蕴涵式「若 p 或（q 或 r），则 q 或（p 或 r）」可证。|第 39 页。三处都用相应的否定式，末项仍然同一。
 theorem fourth (p q r : Form) : Ded (I (O p (O q r)) (O q (O p r))) :=
   association (N p) (N q) (N r)
 

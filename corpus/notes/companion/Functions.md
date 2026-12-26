@@ -6,7 +6,7 @@
 
 `Recheck.Functions.sometimes`　[Lean 声明与证明](../checks/Functions.lean#L11) · [原条 2711](../entries/09-Russell.md#2711)
 
-至少一次为真，当且仅当并非处处为假。
+若存在满足 F 的项或不存在这样的项，则 F 至少一次为真，当且仅当 F 并非处处为假。
 
 **范围**　第 160 页。反向所用的排中只涉及存在判断本身。取值域可空。
 
@@ -42,7 +42,7 @@
 
 `Recheck.Functions.conversion`　[Lean 声明与证明](../checks/Functions.lean#L31) · [原条 2661](../entries/09-Russell.md#2661)
 
-固定前一词项，凡能全称肯定的情形都能换位得特称肯定，当且仅当该词项有实例。
+设对每一项 x 都有 F 适用于 x 或不适用于 x。「无论 G 如何，若所有 F 都是 G 则有些 G 是 F」成立，当且仅当 F 有实例。
 
 **范围**　第 164 页。正向拿自身作另一词项，需实质自蕴涵。反向交付见证。
 
@@ -222,7 +222,7 @@
 
 `Recheck.Functions.barriers`　[Lean 声明与证明](../checks/Functions.lean#L168) · [原条 2714](../entries/09-Russell.md#2714)
 
-若受限检验没有添错后裔，每一非后裔都有一个可以使用的遗传性质将它排掉。反过来也够。
+假定排中律。给定始项 a 和后继操作 s，受限的遗传性质检验逐项认准 a 的全部后裔，当且仅当每个非后裔都可被某个可用的性质排除，这个性质须适用于 a 并在取后继时保持。
 
 **范围**　通常无须同一个性质排除全部非后裔。列明排中律，用于把反例化成存在见证。
 
@@ -462,7 +462,7 @@ Recheck.Functions.Restricted Recheck.Functions.see (Recheck.Functions.Place.a 0)
 
 `Recheck.Functions.distinctTop`　[Lean 声明与证明](../checks/Functions.lean#L417) · [原条 2667](../entries/09-Russell.md#2667)
 
-空类和全类外延不相同。
+若域 A 上任一谓词都不与其否定处处等值，则空类和全类在 A 上不处处等值。
 
 **范围**　原理 24·1。从补类那条取全类为例。空个体域上不能省去前提。
 
@@ -486,7 +486,7 @@ Recheck.Functions.Restricted Recheck.Functions.see (Recheck.Functions.Place.a 0)
 
 `Recheck.Functions.universalHasMember`　[Lean 声明与证明](../checks/Functions.lean#L426) · [原条 2667](../entries/09-Russell.md#2667)
 
-由全称到存在的过渡，循补类和空类的论证得全类至少有一员。
+若域 A 上任一谓词从全称成立都能推出存在实例，且「A 至少有一项」满足排中律，则 A 至少有一项。
 
 **范围**　原理 24·52 回指的较长路线。末步明列对这个存在句作双重否定消去的条件。
 
@@ -498,7 +498,7 @@ Recheck.Functions.Restricted Recheck.Functions.see (Recheck.Functions.Place.a 0)
 
 `Recheck.Functions.noArgument`　[Lean 声明与证明](../checks/Functions.lean#L432) · [原条 2667](../entries/09-Russell.md#2667)
 
-空域照旧可以从每个给定参数作这两步，却不能去掉对参数的要求。
+在空域上，任一谓词都容许对给定的 y 从全称得到该例，也可从该例推出存在。「全称蕴含存在」「全都不满足就不可能全都满足」「谓词和它的否定不可能处处等价」这三条通则却都不成立。
 
 **范围**　对原理第 239 页实变项的解释作对照。参数位置量化后，与有名称可填的情形不同。
 
@@ -594,7 +594,7 @@ Recheck.Functions.grows Recheck.Functions.Available ∧ ¬Recheck.Functions.Avai
 
 `Recheck.Functions.cutGrows`　[Lean 声明与证明](../checks/Functions.lean#L521) · [原条 2714](../entries/09-Russell.md#2714)
 
-若 K 收空类且容许添加一点，改问「与 α 的交是否进 K」仍有这两项性质。
+若对每一项都有它属于 α 或不属于 α，且 K 收空类、对添加一点封闭，则由「与 α 的交属于 K」选出的类族也有这两项性质。
 
 **范围**　每一点先分它在不在 α 中。只用 α 在逐点的可判性。
 
@@ -606,7 +606,7 @@ Recheck.Functions.grows Recheck.Functions.Available ∧ ¬Recheck.Functions.Avai
 
 `Recheck.Functions.subsetTest`　[Lean 声明与证明](../checks/Functions.lean#L550) · [原条 2714](../entries/09-Russell.md#2714)
 
-若这些改过的检验仍在可用范围，归纳类 γ 的子类 α 仍为归纳类。
+若 p 是 q 的子类，每一项都属于 p 或不属于 p，性质库中每个含空类且对添加一点封闭的检验 K 换成「与 p 的交属于 K」后仍在库内，且 q 对该库归纳，那么 p 对该库也归纳。
 
 **范围**　二版 654 页 89·17 的一种条件证明。只须确保原来就准用且容许添加的 K，可以同 α 取交来检验。未消除阶的限制。
 
@@ -618,7 +618,7 @@ Recheck.Functions.grows Recheck.Functions.Available ∧ ¬Recheck.Functions.Avai
 
 `Recheck.Functions.fullTest`　[Lean 声明与证明](../checks/Functions.lean#L561) · [原条 2714](../entries/09-Russell.md#2714)
 
-取所有检验时，非归纳类 α 对任何归纳类 γ 都至少多一项。
+假定排中律，并允许使用所有检验。若 p 非归纳而 q 归纳，便至少有一项属于 p 而不属于 q。
 
 **范围**　二版 654 页 89·16 的全域外延读法。用排中律找出不在 γ 中的见证。
 
@@ -630,7 +630,7 @@ Recheck.Functions.grows Recheck.Functions.Available ∧ ¬Recheck.Functions.Avai
 
 `Recheck.Functions.represented`　[Lean 声明与证明](../checks/Functions.lean#L570) · [原条 2714](../entries/09-Russell.md#2714)
 
-二版 653 页 89·12 要用到哪条归纳性质，可以写成一步。
+若可表示的子类包括空类并对添加一点封闭，且「可表示」属于所选的性质库，那么按该库检验为归纳的任一类 p 都可由某个 d 表示。
 
 **范围**　设低层类含空类而且对添一项封闭，高层能检验「有低层代表」。那么通过高层归纳的类都有低层代表。
 

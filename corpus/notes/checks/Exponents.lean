@@ -117,7 +117,7 @@ theorem areOrders : Serial bits ∧ Serial square ∧ Serial blocks ∧ Serial s
   have s : Serial square := layersSerial two.1 (fun _ => two.1)
   exact ⟨b,s,layersSerial b (fun _ => b),ordered s natWell⟩
 
--- @2565 两项指标下的关系幂，可以逐位换成两个值按块排列的积。|此处以 false、true 指第一和第二位。
+-- @2565 任给关系 P，以两项为指标的关系幂与用 P 作两层的字典序积之间，存在既保持又反映关系的双射。|此处以 false、true 指第一和第二位。
 theorem twoPlaces (P : A → A → Prop) :
     Nonempty (Correlator (Exp P bit) (lex P P)) := by
   refine ⟨⟨fun f => (f false,f true),?_,?_,?_⟩⟩

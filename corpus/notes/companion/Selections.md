@@ -102,7 +102,7 @@ Recheck.Selections.EM ↔ ∀ (p : Prop), ∃ (b : Bool), (b = true ↔ p) ∧ �
 
 `Recheck.Selections.extendPair`　[Lean 声明与证明](../checks/Selections.lean#L102) · [原条 2650](../entries/09-Russell.md#2650)
 
-两类各留出一点，其余能配尽，则两类能配尽。
+假定排中律。若 a 属于 F、b 属于 G，且 F 去掉 a 后与 G 去掉 b 后等势，则 F 与 G 等势。
 
 **范围**　在新的一对和旧的关系之间作析取。要说明没有落单的项，用一次局部分类。
 
@@ -126,7 +126,7 @@ Recheck.Selections.EM ↔ ∀ (p : Prop), ∃ (b : Bool), (b = true ↔ p) ∧ �
 
 `Recheck.Selections.compareSize`　[Lean 声明与证明](../checks/Selections.lean#L147) · [原条 2650](../entries/09-Russell.md#2650)
 
-能用同样多步数完的两类可以逐项配尽。
+在排中律下，若 F 和 G 都恰有 n 项，则二者等势。
 
 **范围**　零步配两个空类。后继步逐次把一对放回。
 
@@ -162,7 +162,7 @@ Recheck.Selections.EM ↔ ∀ (p : Prop), ∃ (b : Bool), (b = true ↔ p) ∧ �
 
 `Recheck.Selections.noRoom`　[Lean 声明与证明](../checks/Selections.lean#L190) · [原条 2536](../entries/09-Russell.md#2536)
 
-若子类与全类都可用相同步数数完，子类不是真部分。
+假定排中律。若 G 包含于 F，且 F、G 各有 n 项，则 F 也包含于 G。
 
 **范围**　给出一方的删点次序，在另一方照删。
 
@@ -186,7 +186,7 @@ Recheck.Selections.EM ↔ ∀ (p : Prop), ∃ (b : Bool), (b = true ↔ p) ∧ �
 
 `Recheck.Selections.finitePart`　[Lean 声明与证明](../checks/Selections.lean#L209) · [原条 2650](../entries/09-Russell.md#2650)
 
-给定一个有限步数，非归纳类里有恰好这么多项的子类。
+假定排中律。若 F 的基数不是归纳数，则任给自然数 n，F 中都有一个恰含 n 项的子类。
 
 **范围**　每次删去一个见证后剩余仍非归纳。量词只许一次给一个步数。
 
@@ -198,7 +198,7 @@ Recheck.Selections.EM ↔ ∀ (p : Prop), ∃ (b : Bool), (b = true ↔ p) ∧ �
 
 `Recheck.Selections.unionCap`　[Lean 声明与证明](../checks/Selections.lean#L230) · [原条 2651](../entries/09-Russell.md#2651)
 
-给一个有 b 项上界的类添 n 项，并集的项数以 b＋n 为界。
+假定排中律。若 F 至多有 b 项而 G 恰有 n 项，则并集至多有 b+n 项。
 
 **范围**　只约束并集中数得完的子类。给定项数的类可以跟先前的类重叠。
 
@@ -222,7 +222,7 @@ Recheck.Selections.EM ↔ ∀ (p : Prop), ∃ (b : Bool), (b = true ↔ p) ∧ �
 
 `Recheck.Selections.earliest`　[Lean 声明与证明](../checks/Selections.lean#L274) · [原条 2653](../entries/09-Russell.md#2653)
 
-只要界限以后有合格项，就有最早的合格项。
+在排中律下，若有不小于 k 的合格位置，就有最小的一个不小于 k 的合格位置。
 
 **范围**　存在量词留在命题里。没有从一族存在证明中提取函数。
 
@@ -234,7 +234,7 @@ Recheck.Selections.EM → ∀ (P : Nat → Prop) (k : Nat), (∃ (i : Nat), k �
 
 `Recheck.Selections.byThen`　[Lean 声明与证明](../checks/Selections.lean#L284) · [原条 2653](../entries/09-Russell.md#2653)
 
-每过前 n 个类，到第 1＋total n 个类为止，必有某项第一次出现。
+假定排中律。若从零起编号的每个第 i 号类恰有 i+1 项，则任给 n，都有 n 至 total(n) 之间的一个编号 i（含两端），使某项在第 i 号类中首次出现。
 
 **范围**　不能指定恰在该上界出现。保留首次时刻的关系形式。
 
@@ -294,7 +294,7 @@ Recheck.Selections.EM → ∀ (P : Nat → Prop) (k : Nat), (∃ (i : Nat), k �
 
 `Recheck.Selections.everyIndex`　[Lean 声明与证明](../checks/Selections.lean#L344) · [原条 2654](../entries/09-Russell.md#2654)
 
-每个合格的原位置都被编进筛后的列。
+在排中律下，若每个自然数 n 都有不小于它的合格位置 t，则对每个合格的原位置 i，存在一个阶段 k 在筛后的列中取到 i。
 
 **范围**　在它以前若还有合格位置，就从最早那个位置向后推进。
 
@@ -318,7 +318,7 @@ Recheck.Selections.EM → ∀ (P : Nat → Prop) (k : Nat), (∃ (i : Nat), k �
 
 `Recheck.Selections.blocks`　[Lean 声明与证明](../checks/Selections.lean#L396) · [原条 2654](../entries/09-Russell.md#2654)
 
-第一次只取每种正的有限大小的一个子类。
+假定排中律，且域 A 的所有子类所成的域上，每个以自然数为指标的逐项非空族都可同时选取。若 F 的基数不是归纳数，则有一列 F 的子类，第 i 号恰有 i+1 项。
 
 **范围**　这条定理的选择前提只作用于子类族，尚未取出其中的成员。
 
@@ -390,7 +390,7 @@ Recheck.Selections.EM → ∀ (P : Nat → Prop) (k : Nat), (∃ (i : Nat), k �
 
 `Recheck.Selections.higher`　[Lean 声明与证明](../checks/Selections.lean#L464) · [原条 2650](../entries/09-Russell.md#2650)
 
-原类非归纳时，所有子类所成之类的幂类已能同真部分配尽。
+在排中律下，若 F 的基数不是归纳数，则以 F 的子类为成员的所有类族所成的域与它的某个真子类等势。
 
 **范围**　每个步数指向一个子类族，零对应只收空类的族。这里只给了排中律。
 
@@ -486,7 +486,7 @@ Recheck.Selections.EM → ∀ (P : Nat → Prop) (k : Nat), (∃ (i : Nat), k �
 
 `Recheck.Selections.countSocks`　[Lean 声明与证明](../checks/Selections.lean#L664) · [原条 2646](../entries/09-Russell.md#2646)
 
-每双恰两只且各双分离，给出选择关系就能把全体逐只配到自然数。
+假定排中律。各双恰有两只且各双分离，R 在每双中指定一只。将第 i 双选中的排在 2i，另一只排在 2i+1，就按自然数逐只列尽了这些袜子且无重复。
 
 **范围**　到证明每只恰好在某一处时，明列排中律。双号从零起。
 
@@ -594,7 +594,7 @@ Recheck.Selections.EM → ∀ (P : Nat → Prop) (k : Nat), (∃ (i : Nat), k �
 
 `Recheck.Selections.practical`　[Lean 声明与证明](../checks/Selections.lean#L788) · [原条 2706](../entries/09-Russell.md#2706)
 
-无穷公理恰当第八章所说的归纳数都不等于后继。
+在排中律下，无穷公理成立，当且仅当域上的每个归纳数都与它的后继不同。
 
 **范围**　第 132 页。一旦有代表，步数唯一便排除自后继。
 
@@ -690,7 +690,7 @@ Recheck.Selections.EM → ∀ (P : Nat → Prop) (k : Nat), (∃ (i : Nat), k �
 
 `Recheck.Selections.finitePower`　[Lean 声明与证明](../checks/Selections.lean#L901) · [原条 2886](../entries/09-Russell.md#2886)
 
-n 个位置上的所有子类，都能由 2 的 n 次方个编号一一报出。
+在排中律下，对任意自然数 n，大小为 2 的 n 次方的编号域与 n 个位置上的所有子类之间存在双射。
 
 **范围**　第 133 页。每添一个位置，把编号分为收它与不收它两段。只对给定子类逐步用排中律。
 
@@ -702,7 +702,7 @@ Recheck.Selections.EM → ∀ (n : Nat), PhilosophyLean.Russell.Book.Infinite.Sa
 
 `Recheck.Selections.powers`　[Lean 声明与证明](../checks/Selections.lean#L937) · [原条 2497](../entries/09-Russell.md#2497)
 
-两个域间有一个双射，在子类间逐项取像又给出双射。
+若两个域间有双射，两域各自的所有子类之间也有双射。
 
 **范围**　按原像的存在来判断像中的成员，不需要给每个点另选逆像。
 
@@ -738,7 +738,7 @@ Recheck.Selections.EM → ∀ (b i : Nat), PhilosophyLean.Russell.Book.Infinite.
 
 `Recheck.Selections.atCapacity`　[Lean 声明与证明](../checks/Selections.lean#L984) · [原条 2497](../entries/09-Russell.md#2497)
 
-第 i 层的全域有恰好该层容量那么多项。
+在排中律下，对任意自然数 b、i，从 b 项起算的第 i 层的全域恰有该层容量那么多项。
 
 **范围**　把枚举的结论落到罗素的删项数束。
 
@@ -762,7 +762,7 @@ Recheck.Selections.EM → ∀ (b i : Nat), PhilosophyLean.Russell.Book.numeral (
 
 `Recheck.Selections.reach`　[Lean 声明与证明](../checks/Selections.lean#L1002) · [原条 2497](../entries/09-Russell.md#2497)
 
-先定出任意有限需求，哪怕个体域为空也能找到一层和那一层的一个子类满足它。
+假定排中律。任给自然数 b 和 n，从 b 项的个体域起，能找到一层和该层的一个子类，使这个子类恰有 n 项。
 
 **范围**　第 134 页。先由层号给出容量界，再做出被计的类。
 
@@ -774,7 +774,7 @@ Recheck.Selections.EM → ∀ (b n : Nat), ∃ (i : Nat), ∃ (F : Recheck.Selec
 
 `Recheck.Selections.emptyStart`　[Lean 声明与证明](../checks/Selections.lean#L1011) · [原条 2497](../entries/09-Russell.md#2497)
 
-空的个体层之上的五层依次有一、二、四、十六和六万五千五百三十六项。
+容量从零起按取二的幂递推，第一至第五层的容量依次为一、二、四、十六和六万五千五百三十六。
 
 **范围**　第 134 页。零个个体和一个空类相容。
 
@@ -822,7 +822,7 @@ Recheck.Selections.EM → ∀ (b : Nat), (∀ (n : Nat), ∃ (i : Nat), ∃ (F :
 
 `Recheck.Selections.byTenThousands`　[Lean 声明与证明](../checks/Selections.lean#L1039) · [原条 2657](../entries/09-Russell.md#2657)
 
-把指数按万分块，每整块使十进制幂次至少增加 3010，至多 3011。
+对任意自然数 n、k、q、a、b，若 10000k ≤ n ≤ 10000q 且 a ≤ 3010k、3011q \< b，则 10 的 a 次方不超过 2 的 n 次方，而 2 的 n 次方严格小于 10 的 b 次方。
 
 **范围**　为第 133 页的下一层位数提供上下界，不需展开该层的项数。
 
@@ -846,7 +846,7 @@ Recheck.Selections.EM → ∀ (b : Nat), (∀ (n : Nat), ∃ (i : Nat), ∃ (F :
 
 `Recheck.Selections.lost`　[Lean 声明与证明](../checks/Selections.lean#L1065) · [原条 2708](../entries/09-Russell.md#2708)
 
-归纳数束跟其后继相等，恰好是该束没有代表类。
+在排中律下，对任意自然数 n，域 A 上的第 n 个归纳数束跟它的后继数束相等，当且仅当第 n 个数束没有代表类。
 
 **范围**　有限域用完后，空的是类束，跟把一个新项添给一个已给的无穷类有别。
 
@@ -870,7 +870,7 @@ Recheck.Selections.EM → ∀ (b : Nat), (∀ (n : Nat), ∃ (i : Nat), ∃ (F :
 
 `Recheck.Selections.prefixTest`　[Lean 声明与证明](../checks/Selections.lean#L1085) · [原条 2656](../entries/09-Russell.md#2656)
 
-从第零束到第 n 束彼此不同，恰当所有严格小于 n 的步数都有代表。
+在排中律下，任给自然数 n，从第零束到第 n 束彼此不同，当且仅当对每个小于 n 的自然数 i，域内都存在恰有 i 项的子类。
 
 **范围**　第 138 页。末项本身可恰好是第一个空束，末项与再下一项的差别尚未用到。
 
@@ -882,7 +882,7 @@ Recheck.Selections.EM → ∀ (b : Nat), (∀ (n : Nat), ∃ (i : Nat), ∃ (F :
 
 `Recheck.Selections.eleven`　[Lean 声明与证明](../checks/Selections.lean#L1104) · [原条 2657](../entries/09-Russell.md#2657)
 
-只给九个个体，从零到十的束共有十一项，十跟十一已经是同一束。
+假定排中律。以九个个体为底域，从零至十的数束所成的类恰有十一项，第十和第十一号数束却相等。
 
 **范围**　数十一项时改在束的类型上取谓词，结论没有给个体域增添两项。
 
@@ -954,7 +954,7 @@ PhilosophyLean.Russell.Book.numeral Prop 1 fun (p : Prop) => p
 
 `Recheck.Selections.fixedYetMissing`　[Lean 声明与证明](../checks/Selections.lean#L1186) · [原条 2656](../entries/09-Russell.md#2656)
 
-自映射留下一项不动，也能单射且遗漏另一项。
+自然数上的映射 leaveZero 是单射，把零留在原位，且没有一个数的像是一。
 
 **范围**　第 139 页。这里不动的是零，漏掉的是一。此例可见，证明像是真部分并不要求逐项相异。
 
@@ -990,7 +990,7 @@ PhilosophyLean.Russell.Book.Infinite.Inj Bool.not ∧ (∀ (b : Bool), (!b) ≠ 
 
 `Recheck.Selections.liftTest`　[Lean 声明与证明](../checks/Selections.lean#L1233) · [原条 2497](../entries/09-Russell.md#2497)
 
-无穷公理在一层成立，当且仅当它在上一层所有类的域上成立。
+在排中律下，域 A 上的无穷公理成立，当且仅当以 A 的所有子类为域时无穷公理也成立。
 
 **范围**　第 142–143 页。上推把每一项送到它的单元类，下推排除有限域的幂类有无限多项。未假定世界必有最后的个体层。
 
@@ -1002,7 +1002,7 @@ PhilosophyLean.Russell.Book.Infinite.Inj Bool.not ∧ (∀ (b : Bool), (!b) ≠ 
 
 `Recheck.Selections.hierarchy`　[Lean 声明与证明](../checks/Selections.lean#L1258) · [原条 2497](../entries/09-Russell.md#2497)
 
-对任一给定的有限层次，无穷公理和底层同真同假。
+假定排中律。对任意底域 A 和自然数 k，无穷公理在 A 上成立，当且仅当它在 A 上方第 k 层成立。
 
 **范围**　每层可看作一个独立的类型，层号留在外面。没有给所有层求并。
 
@@ -1038,7 +1038,7 @@ PhilosophyLean.Russell.Book.Infinite.Inj Bool.not ∧ (∀ (b : Bool), (!b) ≠ 
 
 `Recheck.Selections.neighbors`　[Lean 声明与证明](../checks/Selections.lean#L1293) · [原条 2497](../entries/09-Russell.md#2497)
 
-有限严格全序中若有两个不同的项，就有一对相邻项。
+在排中律下，若全域的基数是归纳数，且严格全序中有两个不同的项，则有一对先后相接、中间没有其他项的项。
 
 **范围**　第 134 页。用排中律从不稠密返回有相邻项的见证。
 

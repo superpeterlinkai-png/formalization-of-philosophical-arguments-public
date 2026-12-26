@@ -18,7 +18,7 @@
 
 `Recheck.KU.mixedInterest`　[Lean 声明与证明](../checks/KU.lean#L33) · [原条 0536](../entries/03-KU.md#0536)
 
-即使始终是同一形式在起作用，只要无利害时满意，两次都只靠形式便等价于有利害时也没有获益参与。
+若无利害时有愉快，且无利害时形式起作用就意味着有利害时形式仍起作用，则两种情形下愉快的有无相同。此时，两次均只靠形式，当且仅当有利害时也没有获益参与。
 
 **范围**　即使形式的作用不变也须排除混合动机。模型只有两种可能根据，且任何获益参与只发生在有利害时。
 
@@ -42,7 +42,7 @@
 
 `Recheck.KU.differentHearers`　[Lean 声明与证明](../checks/KU.lean#L63) · [原条 0581](../entries/03-KU.md#0581)
 
-即使两人面对两个可行比例，排序相同，最优者唯一且都选了它，允许感受依人而异之后，个人内部最高项感受一致仍不能保证二人感受相同。
+可给两个可行比例同一套排序，使 true 是唯一的最优项。又可安排两人的感受，使每人对任意两项最优比例的感受相符，而对 true 这一比例，标为 true 的人有该感受，标为 false 的人没有。
 
 **范围**　在同一最优比例上改变两人的感受，排除了用并列最佳来说明分歧。两个比例的等级也都固定。
 
@@ -66,7 +66,7 @@
 
 `Recheck.KU.fixedCapacity`　[Lean 声明与证明](../checks/KU.lean#L98) · [原条 0614](../entries/03-KU.md#0614)
 
-对于指定容量，可令两处容量都严格等于它，两处都确有不快，但仅承认法则的一处有愉快。
+任给自然数容量，都可令两种情形的容量同为此数。每处都以不能一次统摄所有大小为不快的充要条件，以不快并承认法则为愉快的充要条件。两处均有不快，真值为真的一处承认法则且有愉快，另一处两者皆无。
 
 **范围**　补上原结论缺少的参数等式。把愉快与不快及承认法则相联系是一种读法，仍无从靠容量选择版本异文。
 
@@ -114,9 +114,9 @@ PhilosophyLean.KantCritiques.KU.Teleology.Together PhilosophyLean.KantCritiques.
 
 `Recheck.KU.honestAndUncertain`　[Lean 声明与证明](../checks/KU.lean#L165) · [原条 0729](../entries/03-KU.md#0729)
 
-设一人合规且出于义务，在他仍考虑的每一情形中都排除神，也排除来世，局部帮助有时可期，有时不可期。单给这些条件，可有两种终极目的解释，一种尚有实现机会，一种没有。
+可取一项合规、有道德价值且不以幸福为动机的行动，并在两个情形上作如下安排。所考虑的情形都排除神和来世，有的有局部帮助，有的没有。按两种读法，在任何情形下，终极目的实现都须有局部帮助。第一种（true）在所考虑的情形中有实现的例子，第二种（false）没有。
 
-**范围**　两种解释均要求实现目的须有帮助，反例检验由局部助益的不可靠推到终极目的的不可能还缺什么。没有把信念写成世界事实。
+**范围**　《判断力批判》§87。若要从局部助益的不可靠推到终极目的的不可能，须检查两种读法的具体条件。这里记录所考虑的可能性。
 
 ~~~text
 ∃ (d : PhilosophyLean.KantCritiques.KpV.Deed), ∃ (openTo : Bool → Prop), ∃ (author : Bool → Prop), ∃ (laterLife : Bool → Prop), ∃ (help : Bool → Prop), ∃ (fulfillment : Bool → Bool → Prop), d.conforms ∧ PhilosophyLean.KantCritiques.KpV.Worth d ∧ ¬PhilosophyLean.KantCritiques.KpV.HappinessMotive d ∧ Recheck.KU.excludes openTo author laterLife ∧ (∃ (w : Bool), openTo w ∧ help w) ∧ (∃ (w : Bool), openTo w ∧ ¬help w) ∧ (∀ (reading w : Bool), fulfillment reading w → help w) ∧ (∃ (w : Bool), openTo w ∧ fulfillment true w) ∧ ¬∃ (w : Bool), openTo w ∧ fulfillment false w

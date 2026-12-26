@@ -30,7 +30,7 @@ theorem knownToEach :
   | speaker => exact ⟨.listener, Person.noConfusion⟩
   | listener => exact ⟨.speaker, Person.noConfusion⟩
 
--- @354 若每人都可抵赖，因而无据时返还预期都消失，且有据与否可判，那么每次仍成立的寄存都得有据。反过来，若所有现存寄存有据，未必所有无据时的返还预期都已消失。|“有据”可以随一对当事人而变。后半举一例仍有预期但没有相应交付，并保留另一笔有据的交付。
+-- @354 若每个保管人都可抵赖，可抵赖而无凭据时返还预期消失，且有无凭据可判，就有每一笔寄存都有凭据。另有一种安排，确有寄存，每笔寄存都有凭据，仍有相异的甲、乙，乙可抵赖、甲对乙无凭据却预期乙返还。|“有据”可以随一对当事人而变。后半举一例仍有预期但没有相应交付，并保留另一笔有据的交付。
 theorem proofOfDeposit (d : Deposit Person) (recorded : Person → Person → Prop)
     (allow : ∀ b, d.mayDeny b)
     (noTrust : ∀ a b, d.mayDeny b → ¬ recorded a b → ¬ d.expectsReturn a b)

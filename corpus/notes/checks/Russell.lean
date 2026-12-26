@@ -278,7 +278,7 @@ def containsTail (P : Nat → Prop) := ∃ k, ∀ n, k ≤ n → P n
 theorem emended : closed (fun n => 1000 ≤ n) :=
   fun n h => Nat.le_trans h (Nat.le_succ n)
 
--- @2373 一项性质可以非空且包含整个尾段，仍不遗传。|令它在零以及一百起的全体上成立。在零到一这一步断掉。
+-- @2373 把「等于零或至少为一百」看作自然数的性质。零有此性质，某一项起的整个尾段也有此性质，它却不随取后继而保持。|令它在零以及一百起的全体上成立。在零到一这一步断掉。
 theorem loose :
     let P := fun n : Nat => n = 0 ∨ 100 ≤ n
     P 0 ∧ containsTail P ∧ ¬ closed P :=
@@ -352,7 +352,7 @@ namespace Line
 open PhilosophyLean.Russell.Book.Orders
 variable {B : A → A → A → Prop} {a b c d x y z : A}
 
--- @2392 c 在 a 与 d 之间，b 在 a 与 c 之间，则 c 在 b 与 d 之间。|皮亚诺 1894 年第 59 页的推论。用中段比较排掉另两种情形。
+-- @2392 若居间关系 B 满足所列六条公理，c 在 a 与 d 之间，b 在 a 与 c 之间，则 c 在 b 与 d 之间。|皮亚诺 1894 年第 59 页的推论。用中段比较排掉另两种情形。
 theorem tighten (T : SixLaws B) (p : B a c d) (q : B a b c) : B b c d := by
   rcases T.inside p (T.inner p q) with e|h|h
   · exact False.elim (T.near (T.turn q) e.symm)
@@ -460,7 +460,7 @@ theorem relativeTo (T : BetweenLaws B) {i j : Nat}
     · rename_i u
       exact T.extend u h
 
--- @2398 相邻两对点依次从左到右，则三点中的第二点在其余两点之间。|将两对点相对 a 的位置拼接。第五条用于跨段。
+-- @2398 若 B 满足居间公理，且定线的两点 a、b 不同，在这条线上 l 在 m 左边、m 在 r 左边，就有 m 在 l 和 r 之间。|将两对点相对 a 的位置拼接。第五条用于跨段。
 theorem orderedTriple (T : BetweenLaws B) (ab : a ≠ b)
     {l m r : Subtype (line B a b)}
     (h : leftOf B a b l m) (g : leftOf B a b m r) :
@@ -574,7 +574,7 @@ theorem rot (t : Laws S) (h : S a b c d) : S b c d a := t.rev (t.swap h)
 -- @2395 分隔的四个点可将末点转到开头。|上述两步交换次序。
 theorem back (t : Laws S) (h : S a b c d) : S d a b c := t.swap (t.rev h)
 
--- @2395 两次轮转让各对同时换位。|保留的仍是第一、三项与第二、四项分隔。
+-- @2395 若 S 满足分隔公理且 S(a,b,c,d) 成立，则 S(c,d,a,b) 也成立。|保留的仍是第一、三项与第二、四项分隔。
 theorem half (t : Laws S) (h : S a b c d) : S c d a b := t.rot (t.rot h)
 
 -- @2395 分隔式里相邻的两点也必须相异。|若重合，第 3 条会把同一判断排掉。对角两点相异另有明文假设。
@@ -582,7 +582,7 @@ theorem near (t : Laws S) (h : S a b c d) : b ≠ c := by
   rintro rfl
   exact t.exclude h h
 
--- @2395 若 a、b、c、d 以及 a、c、d、e 各成分隔式，则从这五项中任删一项都成分隔式。|§204 省去的中间推演。保留原排列，五种分别由两前提和三个结论给出。
+-- @2395 设 S 满足分隔公理。若 a、b、c、d 以及 a、c、d、e 各成分隔式，则 a、b、d、e 和 a、b、c、e 以及 b、c、d、e 也各成分隔式。|§204 省去的中间推演。保留原排列，五种分别由两前提和三个结论给出。
 theorem omit (t : Laws S) (l : S a b c d) (r : S a c d e) :
     S a b d e ∧ S a b c e ∧ S b c d e := by
   have h := t.five l r
@@ -593,7 +593,7 @@ end Laws
 abbrev Rest (p : A) := {x : A // x ≠ p}
 def cut (S : A → A → A → A → Prop) (p : A) (x y z : Rest p) := S p x.val y.val z.val
 
--- @2395 固定一点后，其余三点互异时恰可试三种中项。|这条先给出至少一种，排他性由紧接的推演取得。
+-- @2395 若 S 满足分隔公理，固定一点 p 后，对 p 以外任意三个相异点 x、y、z，切开所得的三项关系至少在 (x,y,z)、(y,z,x)、(z,x,y) 之一成立。|这条先给出至少一种，排他性由紧接的推演取得。
 theorem three (T : Laws S) {x y z : Rest p} (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z) :
     cut S p x y z ∨ cut S p y z x ∨ cut S p z x y :=
   T.split (Ne.symm x.property) (Ne.symm y.property) (Ne.symm z.property)
@@ -692,7 +692,7 @@ theorem fromFront (t : Laws S) (s : Serial R)
     · exact False.elim (t.exclude (t.rev h) (sound _ _ _ _ ⟨b,g,e⟩))
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨c,g,d⟩))))
 
--- @2395 只要每个严格递增四项给分隔，就没有额外的分隔。|译回分隔式要准许转动次序和反过来读。单向兼容配上排他及对称条件才有这里的等价。
+-- @2395 设 S 满足分隔公理，R 是严格全序。若每组严格递增的四项经 f 映到满足 S 的四项，则任意四项的像满足 S，当且仅当原四项具备由 R 定出的八种圆周排列之一。|译回分隔式要准许转动次序和反过来读。单向兼容配上排他及对称条件才有这里的等价。
 theorem exactOn (t : Laws S) (s : Serial R)
     (sound : ∀ a b c d, order4 R a b c d → S (f a) (f b) (f c) (f d)) (i j k l : D) :
     S (f i) (f j) (f k) (f l) ↔ round4 R i j k l := by
@@ -748,7 +748,7 @@ def before : View S p b₀ c₀ → View S p b₀ c₀ → Prop
   | some x, some y => leftOf (cut S p) b₀ c₀ x y
   | _, _ => False
 
--- @2395 剪开并把起点放回开头，没有增点、漏点或并点。|用空位编码起点，其余编码只取与它相异的点。
+-- @2395 若 S 满足分隔公理，且在切点 p 之外另取两点 b₀、c₀ 彼此不同，则从剪开并将 p 放回开头所得的域读回原域的映射是单射也是满射。|用空位编码起点，其余编码只取与它相异的点。
 theorem faithful (t : Laws S) (h : b₀ ≠ c₀) :
     (∀ x y : View S p b₀ c₀, read x = read y → x = y) ∧
     (∀ a, ∃ x : View S p b₀ c₀, read x = a) := by
@@ -812,7 +812,7 @@ def sees (R : D → D → Prop) (i j k : D) :=
 def direct (R : D → D → Prop) (i j k l : D) :=
   order4 R i j k l ∨ order4 R j k l i ∨ order4 R k l i j ∨ order4 R l i j k
 
--- @2395 从固定 i 看，按一个方向依次见到 j、k，再见到 k、l，正好给出四点同向的四种轮转之一。|起点落在原序的哪一段不固定。
+-- @2395 设 R 为严格全序。从 i 看依次见到 j、k，同时从 i 看也依次见到 k、l，当且仅当 i、j、k、l 按 R 形成同向的四种轮转之一。|起点落在原序的哪一段不固定。
 theorem together (s : Serial R) :
     sees R i j k ∧ sees R i k l ↔ direct R i j k l := by
   constructor
@@ -986,7 +986,7 @@ theorem coverFinite {k : Nat} (f : Fin k → Fin k)
 members of the same block are incompatible. -/
 def conflict (x y : Fin 5) := (x.val < 2 ↔ y.val < 2) ∧ x ≠ y
 
--- @2408 若谓词只能在原域中找实例，五点就能让「不相容」读法失效。|两组各二点、三点，组内异点不相容。跨组的六种相容各需不同见证。此处甚至没有要求每点满足分给自己的谓词。
+-- @2408 指定的五点冲突关系对称且无自环。若实例也限于这五点，就无法给各点配上谓词，使任意两点冲突恰好等于两谓词没有共同实例。|两组各二点、三点，组内异点不相容。跨组的六种相容各需不同见证。此处甚至没有要求每点满足分给自己的谓词。
 theorem fiveObjects :
     (∀ x y, conflict x y → conflict y x) ∧ (∀ x, ¬conflict x x) ∧
     ¬∃ P : Fin 5 → Fin 5 → Prop, ∀ x y, conflict x y ↔ apart P x y := by
@@ -1136,7 +1136,7 @@ theorem fieldSum {R : C → C → Prop} {S : D → D → Prop}
   obtain ⟨g⟩ := fieldBridge.mp k
   exact ⟨mappedJoin f g⟩
 
--- @2441 若严格序的关系域非空，一定能取出两个相异的参关系项。|这解释了单项系列为什么需要指定载体。只使用非自返性。
+-- @2441 若关系 P 无自环，则对每个属于 P 的关系场的 i，都还有一个也在该场内且异于 i 的 j。|这解释了单项系列为什么需要指定载体。只使用非自返性。
 theorem noSingleton (asym : ∀ i, ¬ P i i) {i : A} (h : inField P i) :
     ∃ j, inField P j ∧ j ≠ i := by
   rcases h with ⟨j,h⟩|⟨j,h⟩

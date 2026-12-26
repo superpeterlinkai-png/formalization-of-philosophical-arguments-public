@@ -212,7 +212,7 @@ theorem boundary (D : Nat) (p : Pos) :
     exact ⟨fun h => Nat.mul_lt_mul_of_lt_of_lt h h,fun h =>
       Nat.lt_of_not_ge (fun k => Nat.not_le_of_lt h (Nat.mul_le_mul k k))⟩
 
--- @2487 给出一个低于正整数 D 的正比 z。分母取得足够大，就有同分母的正比 p，其平方在 z 和 D 之间。|这是补出的网格估计。平方差的分子至多是两个相邻平方之差。
+-- @2487 设正比 z 的分子小于自然数 D 乘以 z 的分母。只要自然数 n 大于 z 的分母乘以 (2D+1)，都存在以 n 为分母的正比 p，使 z 小于 p 的平方且 p 的平方小于 D。|这是补出的网格估计。平方差的分子至多是两个相邻平方之差。
 theorem grid (z : Pos) (h : z.m < D*z.n) {n : Nat} (hn : (D+D+1)*z.n < n) :
     ∃ p : Pos, p.n = n ∧ p.m*p.m < D*(p.n*p.n) ∧
       z.m*(p.n*p.n) < p.m*p.m*z.n := by
@@ -290,7 +290,7 @@ def inner (R : A → A → Prop) (F : A → Prop) (x : A) := ∃ z, F z ∧ R x 
 def onePlace (F G : A → Prop) :=
   ∀ x y, ¬ (F x ↔ G x) → ¬ (F y ↔ G y) → x = y
 
--- @2478 只收某个下类成员以前的各项，会得到两边有项且下方没有最大项的切分。|在两头都无端点的稠密序上，原下类即便有最大项也能这样处理。
+-- @2478 设 R 是无端点的稠密严格全序，F 向下封闭且内外都有项。取所有严格先于某个 F 成员的项，所得下类也向下封闭、内外都有项，且没有最大项。|在两头都无端点的稠密序上，原下类即便有最大项也能这样处理。
 theorem openSide (l : Line R) (p : Proper R F) :
     Proper R (inner R F) ∧ Segment R (inner R F) := by
   have down : ∀ ⦃x y⦄, R x y → inner R F y → inner R F x :=
@@ -350,7 +350,7 @@ def base (l : Line R) (x : A) : RealOf R :=
       exact ⟨a,v,u⟩⟩,
     fun _ _ => l.trans,l.before x,⟨x,l.diverse x⟩⟩
 
--- @2482 原来两项的先后与它们各自所得段的先后相同。|这里把空段与全段都排除了。
+-- @2482 若底序 R 是无端点的稠密严格全序，则由 x 构成的下段先于由 y 构成的下段，当且仅当 x 在 R 中先于 y。|这里把空段与全段都排除了。
 theorem baseOrder (l : Line R) {x y : A} : earlier (base l x) (base l y) ↔ R x y := by
   constructor
   · intro h
@@ -437,7 +437,7 @@ theorem fourth (l : Line R) {H : RealOf R → Prop} (p : Proper earlier H) :
     have aa := (member l a B).mpr ⟨b,p.1 v x,ab⟩
     exact j.2 aa.1
 
--- @2483 两侧都非空的切分恰由一个数产生。|把分隔的两句话同项目按严格前项定义的 Boundary 接合，唯一性只用序的性质。
+-- @2483 若底序是两端开放的稠密严格全序，在其上构成的数域中，每一个向下封闭且内外都有数的下类恰有一个边界数。|把分隔的两句话同项目按严格前项定义的 Boundary 接合，唯一性只用序的性质。
 theorem uniqueSeparator (l : Line R) {H : RealOf R → Prop} (p : Proper earlier H) :
     ∃ B, Boundary earlier H B ∧ ∀ C, Boundary earlier H C → C = B := by
   let B := normalized l (onBase l p)
@@ -458,7 +458,7 @@ theorem uniqueSeparator (l : Line R) {H : RealOf R → Prop} (p : Proper earlier
 def positive : Line lt :=
   ⟨pointSerial,fun _ _ h => pointDense h,fun x => (pointOpen x).1,fun x => (pointOpen x).2⟩
 
--- @2481 在正比上，所有小于 r 的项与另加 r 本身的下类给同一个严格内部。|只对正比操作，不把原文含负数、零的有理数域偷换成正比全体。
+-- @2481 任给正比 r，取全体严格小于 r 的项作为下类，或再加入 r 本身，两种下类的严格内部都恰为全体严格小于 r 的项。|只对正比操作，不把原文含负数、零的有理数域偷换成正比全体。
 theorem twoLocations (r : Point) :
     inner lt (fun x => lt x r ∨ x = r) = (rationalCut r).val ∧
     inner lt (fun x => lt x r) = (rationalCut r).val := by
@@ -512,7 +512,7 @@ theorem sumComparison {L M : Point → Prop} (l : Proper lt L) (m : Proper lt M)
     rw [plusComm p v,plusComm p q]
     exact (addComparison v q p).mpr j
 
--- @2486 下类都把一收进来时，戴德金的规则能取到二，严格内部取不到二。|这一项的差别会被前条的正规化消除，不能提前把两个结果当作同一集合。
+-- @2486 令两个下类都恰由所有不大于一的正比组成，则二属于按弱和规则形成的和类，却不属于这个和类的严格内部。|这一项的差别会被前条的正规化消除，不能提前把两个结果当作同一集合。
 theorem closedEndpoint :
     let L := fun x => lt x unity ∨ x = unity
     let two := atRatio (plus onePos onePos)
@@ -599,7 +599,7 @@ theorem combine (D E : Nat) : radical D * radical E = radical (D*E) := by
   rw [productAssoc,← productAssoc (radical E),prodComm (radical E) (radical D),
     productAssoc (radical D) (radical E),← productAssoc,recovers,recovers,recovers,wholeTimes]
 
--- @2487 戴德金 1892 年版第 20 页举出的式子在下段算术中成立，且三个因子或结果都没有有理界点。|书中举例提出证明的需要。这里给出一份现代推导。
+-- @2487 在下段算术中，√2 × √3 = √6。对 2、3、6 中每一个 D，由平方小于 D 的正比组成的下段在正比中都没有边界点。|书中举例提出证明的需要。这里给出一份现代推导。
 theorem exampleOnPageTwenty :
     radical 2 * radical 3 = radical 6 ∧
     ∀ D : Nat, D = 2 ∨ D = 3 ∨ D = 6 → ¬ ∃ x, Boundary lt (Roots.below D) x := by

@@ -43,7 +43,7 @@ theorem samples (r : Serial R) (m : CountedMedian R) : ∃ a, Samples R a := by
     · simp only [a,if_neg p]
       exact ⟨⟨_,l⟩,⟨_,t⟩⟩
 
--- @2595 若 x 不在 y 之后，且 y 在 z 之前，则 x 在 z 之前。|在有限表里选最大下邻时容许同值项。
+-- @2595 在严格全序中，若 y 不先于 x，且 y 先于 z，则 x 先于 z。|在有限表里选最大下邻时容许同值项。
 theorem left (r : Serial R) {x y z} (h : ¬R y x) (t : R y z) : R x z := by
   by_cases d : x=y
   · exact d.symm ▸ t
@@ -83,7 +83,7 @@ theorem lastFinite (r : Serial R) (a : Nat → A) (P : Nat → Prop)
       rw [eq i l t,eq j w p]
       exact r.diverse _
 
--- @2595 有限多已配位置中，指定一批应在新项之前、另一批在它之后。两批先后相容时，可以在中介表中选到新项。|一批为空时利用另一批最外一点仍为内部点。两批都空可直接取表首。
+-- @2595 设右边是严格全序，表 b 的各项都有前项和后项，且每一对先后项之间都有表中项。序列 y 的前 n 项也都有前项和后项。给这些位置指定两组 L、U，若每个 L 项都先于每个 U 项，就能在表 b 中找到一项，后于所有 L 项且先于所有 U 项。|一批为空时利用另一批最外一点仍为内部点。两批都空可直接取表首。
 theorem room (s : Serial S) (g : Samples S b) (y : Nat → B)
     (within : ∀ i, i<n → (∃ x, S x (y i)) ∧ ∃ z, S (y i) z)
     (L U : Nat → Prop) (gap : ∀ i j, i<n → j<n → L i → U j → S (y i) (y j)) :
@@ -148,7 +148,7 @@ theorem samePast {h k : Nat → Nat} (u : ∀ i, i<n → h i=k i) (x : A) (y : B
     Fits R S a (b ∘ h) n x y ↔ Fits R S a (b ∘ k) n x y := by
   constructor <;> intro p i l <;> simpa only [Function.comp_apply,u i l] using p i l
 
--- @2595 给定两表及其严格全序，有逐步取最小合格号码的配法。|这里只需右表在每个间隔有项且每项都有左右余地。以号码的自然顺序选第一项，尚待检查右表是否配尽。
+-- @2595 给定两边的严格全序及左表。若右表中每一项都有前项和后项，且右侧任意两项一先一后就有表中某项介于其间，则存在逐步取右表最小合格号码的配法。|这里只需右表在每个间隔有项且每项都有左右余地。以号码的自然顺序选第一项，尚待检查右表是否配尽。
 theorem makeGreedy (r : Serial R) (s : Serial S) (a : Nat → A) (g : Samples S b) :
     ∃ h, Greedy R S a b h := by
   let Table := fun n => {h : Nat → Nat // Agrees R S a (b ∘ h) n}
@@ -202,7 +202,7 @@ theorem agrees (r : Serial R) (s : Serial S) (p : Greedy R S a b h)
   · exact iff_of_false (r.diverse _) (s.diverse _)
   · exact ((p i).1 j l).2
 
--- @2595 假如两个可行配对的严格先后相反或一边同位，前一左项也可取另一右项。|只比较同一批旧项。某一旧项若能把两项隔开，这种倒置便不会出现。
+-- @2595 设 R、S 各为严格全序，同一阶段 x 合于 y，t 合于 z。若在左边 t 不先于 x，且在右边 y 不先于 z，则 x 也合于 z。|只比较同一批旧项。某一旧项若能把两项隔开，这种倒置便不会出现。
 theorem slide (r : Serial R) (s : Serial S) {x t : A} {y z : B}
     (p : Fits R S a b n x y) (q : Fits R S a b n t z)
     (l : ¬ R t x) (k : ¬ S y z) : Fits R S a b n x z := by
@@ -212,7 +212,7 @@ theorem slide (r : Serial R) (s : Serial S) {x t : A} {y z : B}
   exact ⟨⟨fun h => b₁.mp (right r h l),fun h => a₁.mpr (right s h k)⟩,
     fun h => left s k (a₂.mp h),fun h => left r l (b₂.mpr h)⟩
 
--- @2595 若早出的左项不适合指定的右项，就不能改变那个最早合适的左项相对它的位置。|两个方向分别检验，包含同值的边界情形。这里的「早出」专指编号。
+-- @2595 设两边都是严格全序。若在同一配对阶段 x 合于 y、t 合于 z，且 x 不合于 z，那么 x 先于 t 当且仅当 y 先于 z，t 先于 x 当且仅当 z 先于 y。|两个方向分别检验，包含同值的边界情形。这里的「早出」专指编号。
 theorem separated (r : Serial R) (s : Serial S) {x t : A} {y z : B}
     (p : Fits R S a b n x y) (q : Fits R S a b n t z)
     (bad : ¬Fits R S a b n x z) :
@@ -226,7 +226,7 @@ theorem separated (r : Serial R) (s : Serial S) {x t : A} {y z : B}
     fun e => Classical.byContradiction (v (r.asymmetric _ _ e)),
     fun e => Classical.byContradiction fun k => u k (s.asymmetric _ _ e)⟩
 
--- @2595 右表第 j 项以前的各项若都已在前 n 步得到配对，第 j 项迟早也会配到。|按康托尔第 506 页，在左表中取与这时空位相合的最小号码，检查直到轮到它，旧位置都不会挡路。
+-- @2595 设两边都是严格全序，左表各项都有前项和后项且表中有项介于每一对先后项之间。若按最小合格号码逐步配对，且右表第 j 号以前每一项的值都已在前 n 步配到，则某一步会配到右表第 j 号的值。|按康托尔第 506 页，在左表中取与这时空位相合的最小号码，检查直到轮到它，旧位置都不会挡路。
 theorem getsTurn (r : Serial R) (s : Serial S) (f : Samples R a)
     (p : Greedy R S a b h) (n j : Nat)
     (done : ∀ k, k<j → ∃ i, i<n ∧ b (h i)=b k) :
@@ -295,7 +295,7 @@ theorem permutation (r : Serial R) (s : Serial S) (f : Samples R a)
     obtain ⟨k,w⟩ := covers r s f p n
     exact ⟨k,j w⟩
 
--- @2595 只要固定两表的列举和次序，逐次取最小号码的函数就只有一个。|这规定了选取的方式。改动列举后所得同序配法可以随之改变。
+-- @2595 对于固定的两边次序和两张列举表，若 h 和 k 都逐步按规则取最小可用号码，那么 h 与 k 是同一个函数。|这规定了选取的方式。改动列举后所得同序配法可以随之改变。
 theorem deterministic {k : Nat → Nat} (p : Greedy R S a b h) (q : Greedy R S a b k) : h=k := by
   funext n
   induction n using Nat.strongInductionOn with
@@ -349,7 +349,7 @@ theorem extendOne (r : Serial R) (f : Samples R a) (k : Complete S)
   · rintro ⟨_,⟨j,rfl,h⟩,t⟩
     exact r.trans ((c _ _).mpr t) h
 
--- @2595 与左边同一个点相配的右点至多有一个。|两个右点若不同，夹在它们之间的表项会暴露分歧。
+-- @2595 设右侧为严格全序，右表 b 每项有前项和后项，且每一对先后项之间都有表中项。若左表中先于 x 的那些编号，既恰是右表中先于 y 的编号，又恰是右表中先于 z 的编号，则 y 等于 z。|两个右点若不同，夹在它们之间的表项会暴露分歧。
 theorem only {x : A} {y z : B} (s : Serial S) (g : Samples S b)
     (p : Position R S a b x y) (q : Position R S a b x z) : y=z := by
   apply Classical.byContradiction
@@ -428,7 +428,7 @@ theorem exactly : Serial R ∧ Cantorian R ↔ Nonempty (Correlator R before) :=
   ⟨fun h => asCuts h.1 h.2,fun ⟨k⟩ =>
     ⟨k.reverse.transfer realSerial,transfer k.reverse allCutsCantorian⟩⟩
 
--- @2591 按所有子类都有边界来读，必有首项且必有末项。|空类要求首项，全类要求末项。普通无界实直线不满足这个条件。
+-- @2591 若严格全序中每个子类都有边界，则存在没有前项的首项，也存在没有后项的末项。|空类要求首项，全类要求末项。普通无界实直线不满足这个条件。
 theorem ends (r : Serial R) (p : Complete R) :
     (∃ x, ∀ y, ¬ R y x) ∧ (∃ x, ∀ y, ¬ R x y) := by
   obtain ⟨x,u⟩ := p (fun _ => False)
@@ -479,7 +479,7 @@ theorem edges :
 def Actual (R : A → A → Prop) (D : A → Prop) (z : A) :=
   ∃ F, (∃ a, F a) ∧ Included F D ∧ upper R F z
 
--- @2583 若见证必须非空，在原来的上极限点判准上只需另加「这一点确有前项」。|区分无前项与有前项却没有紧邻前项。换为逆序可判断下极限点。
+-- @2583 设 R 是严格全序，每项都在它的关系场内。给定子类 D 和点 x，有非空见证的上极限点判准成立，当且仅当 x 通过 D 的原上极限点判准且确有前项。|区分无前项与有前项却没有紧邻前项。换为逆序可判断下极限点。
 theorem witness (r : Serial R) (full : ∀ x, inField R x) (D : A → Prop) (x : A) :
     Actual R D x ↔ derived R D x ∧ (∃ y, R y x) := by
   constructor
@@ -489,7 +489,7 @@ theorem witness (r : Serial R) (full : ∀ x, inField R x) (D : A → Prop) (x :
     obtain ⟨z,d,_⟩ := ((sequentLimit r full _).mp k).2.2 _ (full y) l
     exact ⟨F,⟨_,d⟩,s,k⟩
 
--- @2583 排除空选择以后，任一良序确实没有由非空子类见证的下极限点。|第 100 页文句若照这个约定读，那一页用数列首项作上极限点的地方也须修改。
+-- @2583 若 R 是良序且每项都属于它的关系场，则在全域中没有一点是由非空子类见证的下极限点。|第 100 页文句若照这个约定读，那一页用数列首项作上极限点的地方也须修改。
 theorem noLower (w : WellOrdered R) (full : ∀ x, inField R x) (x : A) :
     ¬ Actual (rev R) (fun _ => True) x := by
   intro h
@@ -607,7 +607,7 @@ theorem closure (r : Serial R) (full : ∀ x, inField R x) :
     obtain ⟨x,h⟩ := t a p
     exact ⟨x,(agreesWithLimit r full p x).mpr h⟩
 
--- @2595 逐字按 1895 年第 509–510 页的两侧条件取完美性，与库里的进列和退列读法等价。|上行或下行有一边逼近即可。封闭则要逐边对所有这样的基本列检查。
+-- @2595 若 R 是严格全序，且每一项都在它的关系场内，按 1895 年的两侧条件取得的完美性 Perfect1895 与按进列和退列所定的完美性 Perfect 等价。|上行或下行有一边逼近即可。封闭则要逐边对所有这样的基本列检查。
 theorem perfectMatch (r : Serial R) (full : ∀ x, inField R x) :
     Perfect1895 R ↔ Perfect R := by
   have u : ∀ x, inField (rev R) x := fun x => (full x).symm
@@ -635,7 +635,7 @@ theorem earlier (no : ∀ x y, R x y → ¬ R y x) (f : inField R z)
   obtain ⟨y,u,v⟩ := h.2.2 _ q.1 e
   exact no _ _ v (q.2 _ u (.inr ⟨x,v⟩))
 
--- @2573 从极小后项条件往回走，只要 z 的每两个不同前项可比。|用排中律找出那一个被选中而在 x 以后的项。z 以后的分支怎样伸展不影响结论。
+-- @2573 假定排中律，且 z 前任意两个相异的项可比。若 F 无末项，z 又是它的极小后项，则 z 是 F 的上极限。|用排中律找出那一个被选中而在 x 以后的项。z 以后的分支怎样伸展不影响结论。
 theorem later (em : ∀ p : Prop, p ∨ ¬ p)
     (line : ∀ x y, R x z → R y z → x ≠ y → R x y ∨ R y x)
     (h : upper R F z) : upperLimit R F z := by

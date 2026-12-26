@@ -97,7 +97,7 @@ theorem otherWay :
       (false,false) (true,true) :=
   .advance (.advance .start (.inr ⟨rfl,rfl⟩)) (.inl (.grant true (.inr rfl)))
 
--- @1385 授权以后存在取得自觉的下一步，也存在无限延续且始终未取得自觉的历程。|等待没有期限。可达和必经的区分同时在同一规则中验证。
+-- @1385 不要求事先自觉时，从既无授权又无自觉可走到已获授权而尚无自觉，再走到两者俱全。从已获授权而尚无自觉出发，也有逐步合规、无限延续且始终保持该状态的历程。|等待没有期限。可达和必经的区分同时在同一规则中验证。
 theorem delayed :
     Recognition false (false,false) (true,false) ∧
     Recognition false (true,false) (true,true) ∧

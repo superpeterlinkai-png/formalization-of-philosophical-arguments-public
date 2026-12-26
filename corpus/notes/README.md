@@ -70,6 +70,6 @@
 
 罗素的[著作与版本](Russell-editions.md)引出多组补证。[分割与比](Cuts.md)、[幂与十进小数](Powers.md)、[连续与稠密](Continuity.md)、[极限](Limits.md)、[时刻](Instants.md)、[事件与点](Points.md)分别追到原证明用到的次序和构造。[事件表](Points.html)下载后可在浏览器里改动。选择与无穷见[选择关系](Selections.md)、[良序](WellOrder.md)和[归纳](Infinity.md)。逻辑部分见[演绎](Deduction.md)及[函数](Functions.md)。
 
-维特根斯坦[全书 526 个编号](Tractatus-lines.md)按原顺序逐号释读，分别标出 309 条主库命题的入口。[字母与图线的版本差别](Tractatus.md)对读 1921 年德文、1922 年对页本和 1933 年重印本。参看[卡尔纳普的视野构造](Aufbau.md)、[麦克法兰的评估语境与撤回](Assess.md)、[布兰顿的火柴例子](Brandom.md)和[维勒曼、韦瑟森的交往与决策例](Inquiry.md)。
+维特根斯坦[全书 526 个编号](Tractatus-lines.md)按原顺序逐号释读，分别标出 309 条主库命题的入口。[字母与图线的版本差别](Tractatus.md)对读 1921 年德文、1922 年对页本和 1933 年重印本。参看卡尔纳普的[外延记号与类](ExtensionSigns.md)和[视野构造](Aufbau.md)、[麦克法兰的评估语境与撤回](Assess.md)、[布兰顿的火柴例子](Brandom.md)和[维勒曼、韦瑟森的交往与决策例](Inquiry.md)。
 
-校记所附 49 个模块的 1,188 项具名证明见[中文、公式和声明](COMPANION.md)及[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。
+校记所附 50 个模块的 1,205 项具名证明见[中文、公式和声明](COMPANION.md)及[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。

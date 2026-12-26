@@ -162,9 +162,9 @@ PhilosophyLean.Frege.Book.Context.says 4 Recheck.Frege.marks
 
 `Recheck.Frege.threePictures`　[Lean 声明与证明](../checks/Frege.lean#L200) · [原条 1857](../entries/08-Frege.md#1857)
 
-只用两种图像，不可能让三个异指项在全部句子中保持原有真值。
+第一组名字以自然数为标记且各指自身，第二组只有一个名字，指零。若改让两组名字都只在两个布尔值中取所指，则无论分别怎样取，都不能保持每一个句子的原有真值。
 
-**范围**　取三个自然数作所指即可。限制图像为两种是这项反例的前提。
+**范围**　证明只用第一组里零、一、二的相等句，第二组的赋值任意。
 
 ~~~text
 ∀ (i : Nat → Bool) (j : Unit → Bool), ¬∀ (p : PhilosophyLean.Frege.Book.Context.Sentence Nat Unit), PhilosophyLean.Frege.Book.Context.truth id (fun (x : Unit) => 0) p ↔ PhilosophyLean.Frege.Book.Context.truth i j p
@@ -186,7 +186,7 @@ PhilosophyLean.Frege.Book.Context.says 4 Recheck.Frege.marks
 
 `Recheck.Frege.noEnumeration`　[Lean 声明与证明](../checks/Frege.lean#L217) · [原条 1915](../entries/08-Frege.md#1915)
 
-把全部奇数放在所有偶数之前以后，不能用自然数按大小次序无遗漏地列出新序。
+从 k（零或一）起，取开头两数中的偶数 t。所有不小于 k 的数按奇数在前、偶数在后、同类按大小排列。没有从自然数到自然数的函数既列尽这些数，又使指标的严格先后和相应函数值的新次序双向相符。
 
 **范围**　下界可为零或一。若首个偶数出现在某一编号，它既不能是首项，也不可能有编号所给的直接前项。
 
@@ -210,7 +210,7 @@ PhilosophyLean.Frege.Book.Context.says 4 Recheck.Frege.marks
 
 `Recheck.Frege.detachedLabel`　[Lean 声明与证明](../checks/Frege.lean#L249) · [原条 2540](../entries/09-Russell.md#2540)
 
-第 n 步移到末段的 i 号对象，恰是数值至多为 2n 的正偶数。
+从零起编号时，第 n 步把第 i 号对象移到末段，当且仅当它的标号 i+1 为偶数且不超过 2n。
 
 **范围**　本式逐个还原被移走的数，不从序型相同推断标签相同。
 
@@ -498,7 +498,7 @@ PhilosophyLean.Frege.Book.Other.additionTest Int.add ∧ PhilosophyLean.Frege.Bo
 
 `Recheck.Frege.CrossTerms.orderTest`　[Lean 声明与证明](../checks/Frege.lean#L553) · [原条 1961](../entries/08-Frege.md#1961)
 
-乘法可交换时两书的乘积写法相同。若零加任意元仍得该元，则处处相同也能反推出交换律。
+在所列标量运算规则下，若零是加法左单位，则两种有序对乘积对任意输入都相等，当且仅当标量乘法可交换。
 
 **范围**　前一方向不要求这个额外的加法条件。后一方向取纯虚数乘纯实数。
 
@@ -510,7 +510,7 @@ PhilosophyLean.Frege.Book.Other.additionTest Int.add ∧ PhilosophyLean.Frege.Bo
 
 `Recheck.Frege.CrossTerms.russellOrder`　[Lean 声明与证明](../checks/Frege.lean#L564) · [原条 1961](../entries/08-Frege.md#1961)
 
-按罗素第 75 页的交叉项次序也能从同码恢复两坐标。
+给定标量规则，另设右乘单位元不变，且连续两次用零减去所得数可复原。若编码 f 把有序对的乘积送到两码的运算结果，且同码的第一坐标相同，则同码当且仅当两坐标都相同，并且 p 与实数副本 a 同码当且仅当 p 的第一坐标是 a、第二坐标为零。
 
 **范围**　验证保留旧证的条件。证明只取右乘 i 后的第一项，不能由此声称两种乘法在任意这类标量上一样。
 

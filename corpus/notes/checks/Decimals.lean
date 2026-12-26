@@ -65,7 +65,7 @@ theorem rangeExists (t : m%10 ≠ 0) : ∃ d : Nat, 10^d ≤ m ∧ m < 10^(d+1) 
   | zero => simp; omega
   | succ i => exact Nat.le_of_not_gt (fun l => Nat.not_succ_le_self i (u i l))
 
--- @2561 同一有效部分不能有两种有效位数。|保留「距小数点几位」这个参数，不能只看删掉前导零以后的整数。
+-- @2561 若有限小数 a 的有效部分 m 小于十的 k+1 次方，则记录的有效位数减一所得的 d 至多为 k。|保留「距小数点几位」这个参数，不能只看删掉前导零以后的整数。
 theorem sameRange (a : Decimal) (h : a.m < 10^(k+1)) : a.d ≤ k := by
   apply Nat.le_of_not_gt
   intro d
@@ -99,7 +99,7 @@ theorem both : Inj place ∧ Onto place := by
   obtain ⟨d,u,v⟩ := rangeExists t
   exact ⟨⟨m,d,z,u,v,t⟩,rfl⟩
 
--- @2561 限于没有前导零的正小数，编号中恰好删去了十的整倍数。|下界是 .1，上界不含 1。先做这一步才能看清原文后来增加了什么。
+-- @2561 前导零个数为零的这类有限小数，和除以十余数非零的自然数之间存在双射。|下界是 .1，上界不含 1。先做这一步才能看清原文后来增加了什么。
 theorem restricted : Same {a : Decimal // a.z=0} {n : Nat // n%10 ≠ 0} := by
   refine ⟨fun a => ⟨a.val.m,a.val.trimmed⟩,?_,?_⟩
   · rintro ⟨x,h⟩ ⟨y,k⟩ e
@@ -165,7 +165,7 @@ theorem between : Dense sooner := by
     rw [Nat.mul_right_comm y.m,Nat.mul_assoc m,← Nat.pow_add,Nat.add_comm (width y)]
     exact r
 
--- @2562 把原书的两种写法放在一起，得到一一对应、稠密和非良序。|不借另一条用所有正比来数的证明。取 .1 和 .2 已足以排除良序。
+-- @2562 这些有限小数和正整数间存在双射。按数值先后排列小数，得到稠密的严格全序，且此序不是良序。|不借另一条用所有正比来数的证明。取 .1 和 .2 已足以排除良序。
 theorem original : Same Decimal {n : Nat // 0<n} ∧ Serial sooner ∧ Dense sooner ∧ ¬ WellOrdered sooner :=
   ⟨⟨place,both⟩,ordered,between,fun w => noDenseWell w
     (x:=⟨1,0,0,by decide,by decide,by decide⟩)

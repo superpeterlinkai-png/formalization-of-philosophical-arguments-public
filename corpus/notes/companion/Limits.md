@@ -42,7 +42,7 @@
 
 `Recheck.Limits.four`　[Lean 声明与证明](../checks/Limits.lean#L65) · [原条 2623](../entries/09-Russell.md#2623)
 
-若函数值有前后项，含两端的输入测试推出四项条件。
+设输入带严格全序 Q，函数值 f(a) 在 P 中有前项和后项。若每个包住 f(a) 的开区间都包含某个包住 a 的闭区间的全部像，则 f 在 a 处两侧都以 f(a) 为极限。
 
 **范围**　无需在自变量列中另外找靠近端点的新项。带端点的原区间已经给出半开尾段的起点。
 
@@ -162,7 +162,7 @@ Recheck.Limits.Loose PhilosophyLean.Russell.Book.usual PhilosophyLean.Russell.Bo
 
 `Recheck.Limits.allClasses`　[Lean 声明与证明](../checks/Limits.lean#L196) · [原条 2614](../entries/09-Russell.md#2614)
 
-若像第十章一样让值列的每一子类都可取界，则最终振荡至多一项已足够且必要。
+设值域带完备的严格全序 P。函数 f 在 a 处沿 Q 这一侧有极限值 b，当且仅当该侧的最终振荡类至多有一项。
 
 **范围**　从全称取界直接取得最终下截段的界，空和全的情形也算。与对有界非空子类才要求完备的 swingTest 分开。
 
@@ -306,7 +306,7 @@ PhilosophyLean.Russell.Book.Infinite.Ascends Recheck.Limits.earlier Recheck.Limi
 
 `Recheck.Limits.partialMap`　[Lean 声明与证明](../checks/Limits.lean#L354) · [原条 2625](../entries/09-Russell.md#2625)
 
-若只在三处有定义且值相同，两个端点间的像包含可以成立，却不能在一个开区间中处处给出值。
+若输入带稠密严格全序 Q，a 在 Q 中有前项和后项，b 在 P 中也有前项和后项，则存在一个在 a 取值 b 的单值关系。给定 b 的任意开区间，可找包住 a 且端点有值的闭区间，使其全部已有的像落在给定区间。但不能对 b 的每个开区间都找到包住 a 的开区间，使其中每一点都有值落在给定区间。
 
 **范围**　自变量取稠密列，中间那一项就是考察处。差异只来自有无定义的量词，输出值也可取稠密列内点。
 

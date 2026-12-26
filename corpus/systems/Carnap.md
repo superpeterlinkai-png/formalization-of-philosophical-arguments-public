@@ -42,7 +42,11 @@
 
 [structuralValidity](../PhilosophyLean/LanguageConstruction.lean#L3383) 在只谈相连、相等及其逻辑组合的语言里证明，沿着保留全部连接的双射换图，把句中各变项所指的站也一同换过去，真假不变。于是若凭结构唯一认出一站，所有把原图映回自身的这种变换都得把它留在原位，见 [designationFixed](../PhilosophyLean/LanguageConstruction.lean#L414)。若只有两点，各自只与自身相连，[indistinguishablePair](../PhilosophyLean/LanguageConstruction.lean#L420) 把两点对换，便知这样的描述挑不出其中一点。
 
-§§1–2 希望从少数基本概念逐级构造科学概念。§35 第 46–47 页要求对涉及某个对象的语句给出通用变换规则。以 2/7 为例，[twoSevenths](../PhilosophyLean/LanguageConstruction.lean#L1511) 将“正整数对 s、t 满足 2/7 所表示的关系”改写成 7s = 2t。要回译“每个分数”这样的说法，还得处理量词。[eliminateFractionQuantifiers](../PhilosophyLean/LanguageConstruction.lean#L3963) 让分母、分子分别遍历正整数，允许嵌套加、乘、取倒数，整句回译保真。[quantifiedSubstitution](../PhilosophyLean/LanguageConstruction.lean#L3997) 再证自由变元若从 2、7 换成 4、14 等同比例的代表，回译结果仍然同真同假。
+[§§32–33](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=53>) 把构造系统所需的翻译演给读者看。卡尔纳普暂且假定「人」「有理性的动物」「无羽的两足动物」用于同一批对象，给它们配同一个记号 me。若说 d 属于 me，可以写回「d 是人」，也可写回「d 是无羽的两足动物」。若说类 a 包含在类 b 中，就逐项说，凡满足前一谓词的，也满足后一谓词。两处用到的字母各可取同外延的别种谓词。这里的 ⊂ 容许两类恰好相同。把记号换回原来的表达，写下的字句可以有别，读到的真假却相同。
+
+因而说类是准对象，随之就有一项工作要做。每新增一种用类记号说话的方式，就得给出消去这记号的规则。连「不属于」也得留意代入的范围。若 g 根本不能作这个谓词的论元，就不能把它收进补类。在每次准许的代入都有确定真假的条件下，类与补类的并才恰好给出元素的对象域。[外延记号的回译](../notes/ExtensionSigns.md)逐式给出这种规则，并由基本的归属句反查替换所需的条件。
+
+[§35 第 46–47 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%201-109.pdf#page=57>)把通用变换规则用到涉及某个对象的语句。以 2/7 为例，[twoSevenths](../PhilosophyLean/LanguageConstruction.lean#L1511) 将“正整数对 s、t 满足 2/7 所表示的关系”改写成 7s = 2t。要回译“每个分数”这样的说法，还得处理量词。[eliminateFractionQuantifiers](../PhilosophyLean/LanguageConstruction.lean#L3963) 让分母、分子分别遍历正整数，允许嵌套加、乘、取倒数，整句回译保真。[quantifiedSubstitution](../PhilosophyLean/LanguageConstruction.lean#L3997) 再证自由变元若从 2、7 换成 4、14 等同比例的代表，回译结果仍然同真同假。
 
 §§43–45 把构造的任务放在外延上。谓词适用于哪些对象、关系在哪些项之间成立，规定了在外延语境里彼此替换时要保留的东西。后来再版序对这类替换又补入了规律方面的条件。§§59–64 还容许从物理基础排另一套次序。用自己的体验作开头，有望把能较先认识什么也保存在构造次序里。若专要表示实际科学家怎样彼此核对，后来卡尔纳普更看好用物和可观察关系起步。
 

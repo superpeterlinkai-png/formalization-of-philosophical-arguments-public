@@ -30,7 +30,7 @@
 
 `Recheck.PhG.unreachable`　[Lean 声明与证明](../checks/PhG.lean#L46) · [原条 0742](../entries/04-PhG.md#0742)
 
-缺少可达前提时，甚至所有环节都可以被判成绕不开，尽管没有一条路通向终点。
+在四个阶段上可给出一种关系，起点 problem 直接通到 foot，却无法到达 result。任取阶段 b，删去所有进入 b 的步子后，仍无法从 problem 到达 result。
 
 **范围**　反例的起点有一步可走，走完却仍到不了指定终点。这里不靠整个关系为空。
 
@@ -66,7 +66,7 @@ PhilosophyLean.Spirit.Develops (PhilosophyLean.Spirit.Immanent.Avoid (Philosophy
 
 `Recheck.PhG.cyclesWithoutReversal`　[Lean 声明与证明](../checks/PhG.lean#L94) · [原条 0809](../entries/04-PhG.md#0809)
 
-每项都有成形的来路与去向，也都有消解的来路与去向，仍可让每条成形边的反向都不是消解。
+在四个布尔对上可给出成形和消解两种关系，每项在两种关系中都有来路与去向，两种关系都无自环，且任一成形边的反向都不属于消解。
 
 **范围**　成形只变第一位，消解只变第二位。四项中没有空项或自环，显示第 809 项的量词没有把两种变化的对象配在一起。
 

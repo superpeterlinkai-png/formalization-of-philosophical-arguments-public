@@ -98,7 +98,7 @@ theorem peel (m : Matching (Subtype F) (Subtype G)) (x : Subtype F) (y : Subtype
   · exact fun e h => Subtype.eq (congrArg (fun a : Subtype G => a.val) (m.uniqueRight e h))
   · exact fun e h => Subtype.eq (congrArg (fun a : Subtype F => a.val) (m.uniqueLeft e h))
 
--- @2650 两类各留出一点，其余能配尽，则两类能配尽。|在新的一对和旧的关系之间作析取。要说明没有落单的项，用一次局部分类。
+-- @2650 假定排中律。若 a 属于 F、b 属于 G，且 F 去掉 a 后与 G 去掉 b 后等势，则 F 与 G 等势。|在新的一对和旧的关系之间作析取。要说明没有落单的项，用一次局部分类。
 theorem extendPair (em : EM) (fa : F a) (gb : G b)
     (h : Equinumerous (without F a) (without G b)) : Equinumerous F G := by
   obtain ⟨m⟩ := h
@@ -143,7 +143,7 @@ theorem carry (h : numeral A n F) (e : Equinumerous F G) : numeral A n G := by
     obtain ⟨y,p⟩ := m.hasRight ⟨a,ha⟩
     exact ⟨y.val,y.property,ih t (peel m _ _ p)⟩
 
--- @2650 能用同样多步数完的两类可以逐项配尽。|零步配两个空类。后继步逐次把一对放回。
+-- @2650 在排中律下，若 F 和 G 都恰有 n 项，则二者等势。|零步配两个空类。后继步逐次把一对放回。
 theorem compareSize (em : EM) (h : numeral A n F) (t : numeral A n G) :
     Equinumerous F G := by
   induction n generalizing F G with
@@ -186,7 +186,7 @@ theorem erase (em : EM) (h : numeral A (n+1) F) (fa : F a) :
         exact propext ⟨fun u => ⟨⟨u.1.1,u.2⟩,u.1.2⟩,fun u => ⟨⟨u.1.1,u.2⟩,u.1.2⟩⟩
       exact ⟨b,⟨fb,Ne.symm ne⟩,sw.symm ▸ ih t ⟨fa,ne⟩⟩
 
--- @2536 若子类与全类都可用相同步数数完，子类不是真部分。|给出一方的删点次序，在另一方照删。
+-- @2536 假定排中律。若 G 包含于 F，且 F、G 各有 n 项，则 F 也包含于 G。|给出一方的删点次序，在另一方照删。
 theorem noRoom (em : EM) (s : Included G F) (f : numeral A n F) (g : numeral A n G) :
     Included F G := by
   induction n generalizing F G with
@@ -205,7 +205,7 @@ theorem noFinite (em : EM) (r : Reflects F) : ¬ InductiveNumber (numberExtensio
   obtain ⟨G,s,p,m⟩ := r
   exact p (noRoom em s c (carry c m))
 
--- @2650 给定一个有限步数，非归纳类里有恰好这么多项的子类。|每次删去一个见证后剩余仍非归纳。量词只许一次给一个步数。
+-- @2650 假定排中律。若 F 的基数不是归纳数，则任给自然数 n，F 中都有一个恰含 n 项的子类。|每次删去一个见证后剩余仍非归纳。量词只许一次给一个步数。
 theorem finitePart (em : EM) (n : Nat) (h : ¬ InductiveNumber (numberExtension F)) :
     ∃ D, numeral A n D ∧ Included D F := by
   induction n generalizing F with
@@ -226,7 +226,7 @@ theorem finitePart (em : EM) (n : Nat) (h : ¬ InductiveNumber (numberExtension 
     exact ⟨plusPoint G a,⟨a,Or.inr rfl,e.symm ▸ t⟩,
       fun x s => s.elim (fun v => (sub x v).1) (fun u => u.symm ▸ fa)⟩
 
--- @2651 给一个有 b 项上界的类添 n 项，并集的项数以 b＋n 为界。|只约束并集中数得完的子类。给定项数的类可以跟先前的类重叠。
+-- @2651 假定排中律。若 F 至多有 b 项而 G 恰有 n 项，则并集至多有 b+n 项。|只约束并集中数得完的子类。给定项数的类可以跟先前的类重叠。
 theorem unionCap (em : EM) {b : Nat} (f : AtMost F b) (g : numeral A n G) :
     AtMost (fun x => F x ∨ G x) (b+n) := by
   induction n generalizing G with
@@ -270,7 +270,7 @@ theorem budget (em : EM) (D : Nat → A → Prop) (size : ∀ i, numeral A (i+1)
 def First (P : Nat → Prop) (k i : Nat) :=
   k ≤ i ∧ P i ∧ ∀ j, k ≤ j → P j → i ≤ j
 
--- @2653 只要界限以后有合格项，就有最早的合格项。|存在量词留在命题里。没有从一族存在证明中提取函数。
+-- @2653 在排中律下，若有不小于 k 的合格位置，就有最小的一个不小于 k 的合格位置。|存在量词留在命题里。没有从一族存在证明中提取函数。
 theorem earliest (em : EM) (P : Nat → Prop) (k : Nat) (h : ∃ i, k ≤ i ∧ P i) :
     ∃ i, First P k i := by
   obtain ⟨i,l,t⟩ := h
@@ -280,7 +280,7 @@ theorem earliest (em : EM) (P : Nat → Prop) (k : Nat) (h : ∃ i, k ≤ i ∧ 
     · exact ih j s m u
     · exact ⟨i,l,t,fun j m u => Nat.le_of_not_lt (fun s => no ⟨j,s,m,u⟩)⟩
 
--- @2653 每过前 n 个类，到第 1＋total n 个类为止，必有某项第一次出现。|不能指定恰在该上界出现。保留首次时刻的关系形式。
+-- @2653 假定排中律。若从零起编号的每个第 i 号类恰有 i+1 项，则任给 n，都有 n 至 total(n) 之间的一个编号 i（含两端），使某项在第 i 号类中首次出现。|不能指定恰在该上界出现。保留首次时刻的关系形式。
 theorem byThen (em : EM) (D : Nat → A → Prop) (size : ∀ i, numeral A (i+1) (D i))
     (n : Nat) : ∃ i, n ≤ i ∧ i ≤ total n ∧ ∃ a, Fresh D i a := by
   have extra : ∃ x, D (total n) x ∧ ¬ seenBefore D n x := by
@@ -340,7 +340,7 @@ theorem stageLT (l : k < n) (s : Stage P k i) (t : Stage P n j) : i < j := by
     · exact Nat.lt_trans (ih u g) q.1
     · exact (oneIndex g s) ▸ q.1
 
--- @2654 每个合格的原位置都被编进筛后的列。|在它以前若还有合格位置，就从最早那个位置向后推进。
+-- @2654 在排中律下，若每个自然数 n 都有不小于它的合格位置 t，则对每个合格的原位置 i，存在一个阶段 k 在筛后的列中取到 i。|在它以前若还有合格位置，就从最早那个位置向后推进。
 theorem everyIndex (em : EM) (many : ∀ n, ∃ t, n ≤ t ∧ P t) (p : P i) :
     ∃ k, Stage P k i := by
   have bound (n : Nat) (l : n ≤ i) :
@@ -392,7 +392,7 @@ theorem shift (em : EM) (f : Nat → A) (mem : ∀ n, F (f n)) (inj : Inj f) :
     · exact (c (k+1) (e.trans h)).elim
     · exact Subtype.eq (e.trans t.symm)
 
--- @2654 第一次只取每种正的有限大小的一个子类。|这条定理的选择前提只作用于子类族，尚未取出其中的成员。
+-- @2654 假定排中律，且域 A 的所有子类所成的域上，每个以自然数为指标的逐项非空族都可同时选取。若 F 的基数不是归纳数，则有一列 F 的子类，第 i 号恰有 i+1 项。|这条定理的选择前提只作用于子类族，尚未取出其中的成员。
 theorem blocks (em : EM) (classes : Multiplicative Nat (A → Prop))
     (h : ¬ InductiveNumber (numberExtension F)) :
     ∃ D : Nat → A → Prop, ∀ i, numeral A (i+1) (D i) ∧ Included (D i) F :=
@@ -460,7 +460,7 @@ theorem sizeUnique (em : EM) (h : numeral A n F) (g : numeral A k F) : n = k :=
 
 def Family (F : A → Prop) (n : Nat) (D : A → Prop) := numeral A n D ∧ Included D F
 
--- @2650 原类非归纳时，所有子类所成之类的幂类已能同真部分配尽。|每个步数指向一个子类族，零对应只收空类的族。这里只给了排中律。
+-- @2650 在排中律下，若 F 的基数不是归纳数，则以 F 的子类为成员的所有类族所成的域与它的某个真子类等势。|每个步数指向一个子类族，零对应只收空类的族。这里只给了排中律。
 theorem higher (em : EM) (h : ¬ InductiveNumber (numberExtension F)) :
     Reflects (fun C : (A → Prop) → Prop => ∀ D, C D → Included D F) := by
   let P := fun C : (A → Prop) → Prop => ∀ D, C D → Included D F
@@ -660,7 +660,7 @@ def Row (D : Nat → A → Prop) (R : A → Nat → Prop) (n : Nat) (x : A) := �
 def Counted (D : Nat → A → Prop) (T : Nat → A → Prop) :=
   Listed (fun x => ∃ i, D i x) T ∧ ∀ i x, D i x → ∃ n, T n x
 
--- @2646 每双恰两只且各双分离，给出选择关系就能把全体逐只配到自然数。|到证明每只恰好在某一处时，明列排中律。双号从零起。
+-- @2646 假定排中律。各双恰有两只且各双分离，R 在每双中指定一只。将第 i 双选中的排在 2i，另一只排在 2i+1，就按自然数逐只列尽了这些袜子且无重复。|到证明每只恰好在某一处时，明列排中律。双号从零起。
 theorem countSocks (em : EM) (pairs : ∀ i, Two (D i)) (ap : Apart D)
     (rep : Represents D R) : Counted D (Row D R) := by
   refine ⟨⟨?_,?_,?_,?_⟩,?_⟩
@@ -784,7 +784,7 @@ theorem world (em : EM) : Infinity A ↔ ¬ InductiveNumber (numberExtension (fu
   obtain ⟨F,f,_⟩ := finitePart em k h
   exact ⟨F,f⟩
 
--- @2706 无穷公理恰当第八章所说的归纳数都不等于后继。|第 132 页。一旦有代表，步数唯一便排除自后继。
+-- @2706 在排中律下，无穷公理成立，当且仅当域上的每个归纳数都与它的后继不同。|第 132 页。一旦有代表，步数唯一便排除自后继。
 theorem practical (em : EM) : Infinity A ↔ Practical A := by
   constructor
   · intro h N p e
@@ -897,7 +897,7 @@ theorem double (m : Nat) : Same (Fin (m+m)) (Bool × Fin m) :=
 def head (p : Bool × (Fin n → Prop)) : Fin (n+1) → Prop :=
   Fin.cases (p.1 = true) p.2
 
--- @2886 n 个位置上的所有子类，都能由 2 的 n 次方个编号一一报出。|第 133 页。每添一个位置，把编号分为收它与不收它两段。只对给定子类逐步用排中律。
+-- @2886 在排中律下，对任意自然数 n，大小为 2 的 n 次方的编号域与 n 个位置上的所有子类之间存在双射。|第 133 页。每添一个位置，把编号分为收它与不收它两段。只对给定子类逐步用排中律。
 theorem finitePower (em : EM) (n : Nat) : Same (Fin (2^n)) (Fin n → Prop) := by
   induction n with
   | zero =>
@@ -933,7 +933,7 @@ theorem finitePower (em : EM) (n : Nat) : Same (Fin (2^n)) (Fin n → Prop) := b
     | zero => exact t
     | succ j => exact congrFun hi j
 
--- @2497 两个域间有一个双射，在子类间逐项取像又给出双射。|按原像的存在来判断像中的成员，不需要给每个点另选逆像。
+-- @2497 若两个域间有双射，两域各自的所有子类之间也有双射。|按原像的存在来判断像中的成员，不需要给每个点另选逆像。
 theorem powers (p : Same A B) : Same (A → Prop) (B → Prop) := by
   obtain ⟨f,inj,onto⟩ := p
   let image := fun (P : A → Prop) (b : B) => ∃ a, f a = b ∧ P a
@@ -980,7 +980,7 @@ theorem rangeSize {f : Fin n → A} (inj : Inj f) : numeral A n (lists f) := by
         exact ⟨⟨i.succ,rfl⟩,fun e => Nat.succ_ne_zero i.val (congrArg Fin.val (inj e))⟩
     exact ⟨f 0,⟨0,rfl⟩,Eq.mpr (congrArg (numeral A n) eq) (ih j)⟩
 
--- @2497 第 i 层的全域有恰好该层容量那么多项。|把枚举的结论落到罗素的删项数束。
+-- @2497 在排中律下，对任意自然数 b、i，从 b 项起算的第 i 层的全域恰有该层容量那么多项。|把枚举的结论落到罗素的删项数束。
 theorem atCapacity (em : EM) (b i : Nat) : numeral (Layer b i) (capacity b i) (fun _ => True) := by
   obtain ⟨f,j,o⟩ := capacityExact em b i
   have e : lists f = fun _ => True := funext fun x => propext ⟨fun _ => trivial,fun _ => o x⟩
@@ -998,7 +998,7 @@ theorem tall (b n : Nat) : n ≤ capacity b n := by
   | zero => exact Nat.zero_le _
   | succ n h => exact Nat.lt_of_le_of_lt h (increase _)
 
--- @2497 先定出任意有限需求，哪怕个体域为空也能找到一层和那一层的一个子类满足它。|第 134 页。先由层号给出容量界，再做出被计的类。
+-- @2497 假定排中律。任给自然数 b 和 n，从 b 项的个体域起，能找到一层和该层的一个子类，使这个子类恰有 n 项。|第 134 页。先由层号给出容量界，再做出被计的类。
 theorem reach (em : EM) (b n : Nat) : ∃ i, ∃ F, numeral (Layer b i) n F := by
   let i := n
   have h : n ≤ capacity b i := tall b n
@@ -1007,7 +1007,7 @@ theorem reach (em : EM) (b n : Nat) : ∃ i, ∃ F, numeral (Layer b i) n F := b
   have l : Inj g := fun _ _ e => Fin.ext (congrArg (Fin.val (n:=capacity b i)) (j e))
   exact ⟨i,lists g,rangeSize l⟩
 
--- @2497 空的个体层之上的五层依次有一、二、四、十六和六万五千五百三十六项。|第 134 页。零个个体和一个空类相容。
+-- @2497 容量从零起按取二的幂递推，第一至第五层的容量依次为一、二、四、十六和六万五千五百三十六。|第 134 页。零个个体和一个空类相容。
 theorem emptyStart : capacity 0 1 = 1 ∧ capacity 0 2 = 2 ∧ capacity 0 3 = 4 ∧
     capacity 0 4 = 16 ∧ capacity 0 5 = 65536 := by decide
 
@@ -1035,7 +1035,7 @@ theorem noSingleLevel (em : EM) (b : Nat) :
   exact Nat.not_succ_le_self (capacity b i)
     ((exactLimit em b i _).mp (allSizes.mp h (capacity b i + 1)))
 
--- @2657 把指数按万分块，每整块使十进制幂次至少增加 3010，至多 3011。|为第 133 页的下一层位数提供上下界，不需展开该层的项数。
+-- @2657 对任意自然数 n、k、q、a、b，若 10000k ≤ n ≤ 10000q 且 a ≤ 3010k、3011q < b，则 10 的 a 次方不超过 2 的 n 次方，而 2 的 n 次方严格小于 10 的 b 次方。|为第 133 页的下一层位数提供上下界，不需展开该层的项数。
 theorem byTenThousands (n k q a b : Nat) (l : 10000*k ≤ n) (u : n ≤ 10000*q)
     (s : a ≤ 3010*k) (t : 3011*q < b) : 10^a ≤ 2^n ∧ 2^n < 10^b := by
   have lo : 10^3010 ≤ 2^10000 := by decide
@@ -1061,7 +1061,7 @@ theorem paper (n a b : Nat) (e : n = 2^512) (r : a = 4035*10^150) (s : b = 4038*
 
 /- 第 138 页中两个读成 n = n+1 的式子。这里只谈归纳数束。 -/
 
--- @2708 归纳数束跟其后继相等，恰好是该束没有代表类。|有限域用完后，空的是类束，跟把一个新项添给一个已给的无穷类有别。
+-- @2708 在排中律下，对任意自然数 n，域 A 上的第 n 个归纳数束跟它的后继数束相等，当且仅当第 n 个数束没有代表类。|有限域用完后，空的是类束，跟把一个新项添给一个已给的无穷类有别。
 theorem lost (em : EM) (n : Nat) :
     numeral A n = numeral A (n+1) ↔ ¬ ∃ F, numeral A n F := by
   constructor
@@ -1081,7 +1081,7 @@ theorem smaller (f : numeral A n F) (h : k ≤ n) : ∃ D, numeral A k D := by
 
 def prefixList (A : Type u) (n : Nat) (i : Fin (n+1)) := numeral A i.val
 
--- @2656 从第零束到第 n 束彼此不同，恰当所有严格小于 n 的步数都有代表。|第 138 页。末项本身可恰好是第一个空束，末项与再下一项的差别尚未用到。
+-- @2656 在排中律下，任给自然数 n，从第零束到第 n 束彼此不同，当且仅当对每个小于 n 的自然数 i，域内都存在恰有 i 项的子类。|第 138 页。末项本身可恰好是第一个空束，末项与再下一项的差别尚未用到。
 theorem prefixTest (em : EM) (n : Nat) :
     Inj (prefixList A n) ↔ ∀ i, i < n → ∃ F, numeral A i F := by
   constructor
@@ -1100,7 +1100,7 @@ theorem prefixTest (em : EM) (n : Nat) :
   · obtain ⟨F,f⟩ := all _ (Nat.lt_of_lt_of_le gt (Nat.le_of_lt_succ i.isLt))
     exact sizeUnique em (show numeral A i.val F from e.symm ▸ f) f
 
--- @2657 只给九个个体，从零到十的束共有十一项，十跟十一已经是同一束。|数十一项时改在束的类型上取谓词，结论没有给个体域增添两项。
+-- @2657 假定排中律。以九个个体为底域，从零至十的数束所成的类恰有十一项，第十和第十一号数束却相等。|数十一项时改在束的类型上取谓词，结论没有给个体域增添两项。
 theorem eleven (em : EM) :
     numeral (Bundle (Fin 9)) 11 (lists (prefixList (Fin 9) 10)) ∧
     numeral (Fin 9) 10 = numeral (Fin 9) 11 := by
@@ -1182,7 +1182,7 @@ def leaveZero : Nat → Nat
   | 0 => 0
   | n+1 => n+2
 
--- @2656 自映射留下一项不动，也能单射且遗漏另一项。|第 139 页。这里不动的是零，漏掉的是一。此例可见，证明像是真部分并不要求逐项相异。
+-- @2656 自然数上的映射 leaveZero 是单射，把零留在原位，且没有一个数的像是一。|第 139 页。这里不动的是零，漏掉的是一。此例可见，证明像是真部分并不要求逐项相异。
 theorem fixedYetMissing : Inj leaveZero ∧ leaveZero 0 = 0 ∧
     ∀ n, leaveZero n ≠ 1 := by
   refine ⟨?_,rfl,?_⟩
@@ -1229,7 +1229,7 @@ theorem listing (em : EM) (h : numeral A n F) : ∃ f : Fin n → A, Inj f ∧ l
         · obtain ⟨i,eq⟩ := (show lists f x from e.symm ▸ (show without F a x from ⟨hx,ne⟩))
           exact ⟨i.succ,eq⟩
 
--- @2497 无穷公理在一层成立，当且仅当它在上一层所有类的域上成立。|第 142–143 页。上推把每一项送到它的单元类，下推排除有限域的幂类有无限多项。未假定世界必有最后的个体层。
+-- @2497 在排中律下，域 A 上的无穷公理成立，当且仅当以 A 的所有子类为域时无穷公理也成立。|第 142–143 页。上推把每一项送到它的单元类，下推排除有限域的幂类有无限多项。未假定世界必有最后的个体层。
 theorem liftTest (em : EM) : Infinity A ↔ Infinity (A → Prop) := by
   constructor
   · intro h
@@ -1254,7 +1254,7 @@ def tier (A : Type u) : Nat → Type u
   | 0 => A
   | i+1 => tier A i → Prop
 
--- @2497 对任一给定的有限层次，无穷公理和底层同真同假。|每层可看作一个独立的类型，层号留在外面。没有给所有层求并。
+-- @2497 假定排中律。对任意底域 A 和自然数 k，无穷公理在 A 上成立，当且仅当它在 A 上方第 k 层成立。|每层可看作一个独立的类型，层号留在外面。没有给所有层求并。
 theorem hierarchy (em : EM) (k : Nat) : Infinity A ↔ Infinity (tier A k) := by
   induction k with
   | zero => exact Iff.rfl
@@ -1289,7 +1289,7 @@ theorem denseInfinity (s : Serial P) (d : Dense P) (ab : P a b) : Infinity A := 
   obtain ⟨F,p,_⟩ := betweenMany s d ab n
   exact ⟨F,p⟩
 
--- @2497 有限严格全序中若有两个不同的项，就有一对相邻项。|第 134 页。用排中律从不稠密返回有相邻项的见证。
+-- @2497 在排中律下，若全域的基数是归纳数，且严格全序中有两个不同的项，则有一对先后相接、中间没有其他项的项。|第 134 页。用排中律从不稠密返回有相邻项的见证。
 theorem neighbors (em : EM) (s : Serial P) (ab : a ≠ b)
     (fin : InductiveNumber (numberExtension (fun _ : A => True))) :
     ∃ x y, P x y ∧ ¬ ∃ z, P x z ∧ P z y := by

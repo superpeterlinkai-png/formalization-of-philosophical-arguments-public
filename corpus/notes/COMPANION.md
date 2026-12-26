@@ -4,7 +4,7 @@
 
 维勒曼写医生和护士时，先给出说手术室就送去手术室的情形。医生若改说化验室，护士也会照办，还须另有根据。[两种可能的反应](companion/VellemanStudy.md#s3)把已知的安排保持不变，只在化验室这一项给出两个答案。可回到[预告与传记的原段](VellemanStudy.md)查看作者的条件与校读所添的条件。
 
-共 1,188 项。732 项在 Lean 源文件中注明所补的原编号，其余 456 项由校记的论证引出。每页依声明顺序列出中文回译、适用条件和 Lean 读出的命题。同一原段可能需要多次计算、引理或反例，计数按证明声明。
+共 1,205 项。744 项在 Lean 源文件中注明所补的原编号，其余 461 项由校记的论证引出。每页依声明顺序列出中文回译、适用条件和 Lean 读出的命题。同一原段可能需要多次计算、引理或反例，计数按证明声明。
 
 公式取自 Lean 4.8.0 的 `#check @定理名`。花括号标出可由 Lean 补出的参数。出现 ⋯ 时，Lean 在类型中略写了证明项，所填内容可在相应声明中查看。模型里的例子、试改和必要条件都依各篇交代的取法来读。
 
@@ -52,6 +52,7 @@
 | [维特根斯坦　两格的译法与查表的箭头](WittgensteinStudy.md) | [WittgensteinStudy](companion/WittgensteinStudy.md) | 9 | 0 |
 | [《逻辑哲学论》　字母、真值根据和连线的几处异文](Tractatus.md) | [Tractatus](companion/Tractatus.md) | 32 | 0 |
 | [卡尔纳普　从物理条件到感觉、从测量到推论](CarnapExamples.md) | [CarnapExamples](companion/CarnapExamples.md) | 4 | 0 |
+| [卡尔纳普　把外延记号译回去](ExtensionSigns.md) | [ExtensionSigns](companion/ExtensionSigns.md) | 17 | 12 |
 | [卡尔纳普的相似圈、质类和视野位置](Aufbau.md) | [Aufbau](companion/Aufbau.md) | 15 | 0 |
 | [麦克法兰　预言中的历史、身高的门槛与说话的人](MacFarlaneStudy.md) | [MacFarlaneStudy](companion/MacFarlaneStudy.md) | 12 | 0 |
 | [麦克法兰的评估语境、撤回与态度内容](Assess.md) | [Assess](companion/Assess.md) | 24 | 0 |

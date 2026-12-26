@@ -61,7 +61,7 @@ theorem closedInput (q : Serial Q) (h : Both Q P f a (f a)) : Whole Q P f a := b
   · exact t
   · exact j x ⟨xv.imp id Eq.symm,ax⟩
 
--- @2623 若函数值有前后项，含两端的输入测试推出四项条件。|无需在自变量列中另外找靠近端点的新项。带端点的原区间已经给出半开尾段的起点。
+-- @2623 设输入带严格全序 Q，函数值 f(a) 在 P 中有前项和后项。若每个包住 f(a) 的开区间都包含某个包住 a 的闭区间的全部像，则 f 在 a 处两侧都以 f(a) 为极限。|无需在自变量列中另外找靠近端点的新项。带端点的原区间已经给出半开尾段的起点。
 theorem four (q : Serial Q) (p : Interior P (f a)) (h : Whole Q P f a) :
     Both Q P f a (f a) := by
   obtain ⟨⟨l,lb⟩,r,br⟩ := p
@@ -192,7 +192,7 @@ theorem common (z : B) : ThroughClasses Q P f a z ↔ Ultimate Q P f a z := by
     obtain ⟨x,k,v⟩ := u y ya
     exact ⟨_,c x k,v⟩
 
--- @2614 若像第十章一样让值列的每一子类都可取界，则最终振荡至多一项已足够且必要。|从全称取界直接取得最终下截段的界，空和全的情形也算。与对有界非空子类才要求完备的 swingTest 分开。
+-- @2614 设值域带完备的严格全序 P。函数 f 在 a 处沿 Q 这一侧有极限值 b，当且仅当该侧的最终振荡类至多有一项。|从全称取界直接取得最终下截段的界，空和全的情形也算。与对有界非空子类才要求完备的 swingTest 分开。
 theorem allClasses (p : Serial P) (c : Complete P) :
     (∃ b, Side Q P f a b) ↔ AtMostOne (Swing Q P f a) := by
   constructor
@@ -350,7 +350,7 @@ theorem compareGraphs {R : B → A → Prop} (q : Serial Q) (s : OneMany R)
     (i : Interior P (f a)) : GraphAt Q P R a (f a) ↔ ImageAt Q P R a (f a) :=
   (graphTest s t).trans ((choices q d e i).trans (imageTest s t).symm)
 
--- @2625 若只在三处有定义且值相同，两个端点间的像包含可以成立，却不能在一个开区间中处处给出值。|自变量取稠密列，中间那一项就是考察处。差异只来自有无定义的量词，输出值也可取稠密列内点。
+-- @2625 若输入带稠密严格全序 Q，a 在 Q 中有前项和后项，b 在 P 中也有前项和后项，则存在一个在 a 取值 b 的单值关系。给定 b 的任意开区间，可找包住 a 且端点有值的闭区间，使其全部已有的像落在给定区间。但不能对 b 的每个开区间都找到包住 a 的开区间，使其中每一点都有值落在给定区间。|自变量取稠密列，中间那一项就是考察处。差异只来自有无定义的量词，输出值也可取稠密列内点。
 theorem partialMap (q : Serial Q) (d : Dense Q) (i : Interior Q a)
     (j : Interior P b) :
     ∃ R : B → A → Prop, OneMany R ∧ ImageAt Q P R a b ∧ ¬GraphAt Q P R a b := by

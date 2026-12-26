@@ -27,7 +27,7 @@ theorem retainingExactly (neg : (F → Prop) → I → Prop) :
       · rintro ⟨p,d,v⟩
         exact ⟨p,fun j => (d j).trans (e j).symm,v⟩
 
--- @1452 即使每个出发项都恰有一个去处，且每一步保全全部已列规定，仍可有一图双向互过，另一图只回到原位。|对给定的任何两组等内容成立。若另禁止自返，只有两个位置时，反向去处已被强制，参 RevisitHegel.twoPositions。
+-- @1452 若有与无在已列规定上相同，则可作两幅图。两图都使每个出发项恰有一个去处，每一步都保全已列规定，其中一图让有与无双向互过，另一图不满足双向互过。|对给定的任何两组等内容成立。若另禁止自返，只有两个位置时，反向去处已被强制，参 RevisitHegel.twoPositions。
 theorem twoCompletions (v : Pole → F → Prop)
     (same : SameContent (v .being) (v .nothing)) :
     let ok := fun r : Pole → Pole → Prop =>
@@ -198,7 +198,7 @@ theorem sameEndpoints (x y a b : Int) :
 def outer (x y d : Nat) := 0 < d ∧ x*x + y*y = 8*x*d
 def distance2 (x y d : Nat) := x*x + y*y + 36*(d*d) - 12*x*d
 
--- @1585 外圆周上的点离内圆心的距离在二至六之间，两个端点都能取到。沿这条射线扣去内圆半径一，相应间距的两端为一、五。|坐标原点向左平移过。Lean 验证去分母后距离平方的双侧界和取到这两个界的点。沿射线的解释与扣去半径的步骤在图解中列出。
+-- @1585 对满足 d>0、x²+y²=8xd 的自然数 x、y、d，有 12xd ≤ x²+y²+36d²，且去分母后的距离平方 x²+y²+36d²−12xd 介于 4d² 与 36d² 之间，含两端。(0,0,1) 和 (8,0,1) 都满足外圆条件，距离平方分别为 36、4。|坐标原点向左平移过。Lean 验证去分母后距离平方的双侧界和取到这两个界的点。沿射线的解释与扣去半径的步骤在图解中列出。
 theorem widthBounds :
     (∀ x y d, outer x y d →
       12*x*d ≤ x*x+y*y+36*(d*d) ∧
@@ -344,7 +344,7 @@ theorem noProductCeiling (q n : Nat) (hq : 0 < q) :
   simp only [Nat.one_mul,Nat.mul_one] at h t
   exact ⟨q*(n+2),1,1,n+2,by omega,Nat.zero_lt_one,Nat.zero_lt_one,by omega,by simp,by simp;omega,by simp;omega⟩
 
--- @1615 固定从下方趋近 q 的同一列第一项，若保持和，第二项为 q/(n+2)。若保持积，第二项为 1+1/(n+1)，比一大的部分小于任给正分数只须走得足够远。|两种补足方法对任意正整数 q 可逐项并列。第一项与定和余项的逼近见原检验。
+-- @1615 任给正自然数 q。对每个自然数 n，取第一项 q(n+1)/(n+2)，它小于 q，与 q/(n+2) 相加得 q，与 (n+2)/(n+1) 相乘也得 q。这里 n+2 等于 (n+1)+1，对每个给定正分数都有一道界，往后所有 n 的 1/(n+1) 都小于它。|两种补足方法对任意正整数 q 可逐项并列。第一项与定和余项的逼近见原检验。
 theorem differentRemainders (q : Nat) (hq : 0 < q) :
     (∀ n : Nat, q*(n+1)+q=q*(n+2) ∧
       q*(n+1)*(n+2)=q*(n+2)*(n+1) ∧
@@ -370,7 +370,7 @@ variable {A B : Type}
 def spanning (R : B → B → Prop) :=
   ∀ P : B → Prop, (∀ x y, R x y → (P x ↔ P y)) → ∀ x y, P x ↔ P y
 
--- @1642 若每条允许比较的边上两行的比例都相同，且没有判断能沿边保持却把列分成两块，则任意两列上的比例也相同。|固定一列作参照，问其余各列能否给出同一比例。用中间列消去一个正因数。
+-- @1642 给定两行自然数 f、g，且 g 各列为正。若沿每条允许比较的边保持的判断在所有列都相同，且沿每条边 f 与 g 的比例相同，则任意两列上 f 与 g 的比例相同。|固定一列作参照，问其余各列能否给出同一比例。用中间列消去一个正因数。
 theorem propagateRatio (f g : B → Nat) (pg : ∀ j, 0 < g j)
     (R : B → B → Prop) (links : spanning R)
     (edge : ∀ j l, R j l → f j * g l = f l * g j) :
@@ -423,7 +423,7 @@ theorem exactlyEnough (R : B → B → Prop) :
     change t false x * t true y = t true x * t false y at h
     by_cases a : P x <;> by_cases b : P y <;> simp_all [t]
 
--- @1642 固定一个交叉，只要有一对正用量能同时使两行各自配平，就足以保证这个交叉的全称条件，反向也成立。|用同一格值乘任意份数，另用精确相等而无舍入，才可由一次配平推广。没有从一次有误差的读数推出普遍性。
+-- @1642 若系数表各项都是正自然数，则固定任意两行两列，该交叉满足交换的全称条件，当且仅当能找到同一对正自然数用量，使两行各自配平。|用同一格值乘任意份数，另用精确相等而无舍入，才可由一次配平推广。没有从一次有误差的读数推出普遍性。
 theorem oneBalance (t : A → B → Nat) (pos : ∀ i j, 0 < t i j)
     (i k : A) (j l : B) :
     exchangeAt t i k j l ↔ ∃ u v : Nat, 0 < u ∧ 0 < v ∧
@@ -497,7 +497,7 @@ def baseColumn : List Nat := [525,615,672,793,859,1329,1605,2222]
 def germanColumn : List Nat := [427,577,706,712,755,979,988,1000,1209,1405,1480,1583,1694]
 def frenchColumn : List Nat := [427,577,706,712,755,979,988,1000,1209,1405,1480,1683,1694]
 
--- @1639 所录两个版本的酸列各有十三项，只有从一算起的第十二项有别。碱列八项。两列各项皆为正。|这里验证的是抄入的数字。两处字形和栏题须另查影印。没有把两版本中的一个指定为正确测量。
+-- @1639 碱列八项，德本和法本的酸列各十三项，三列各项皆为正。两份酸列前十一项相同，第十二项德本为 1583、法本为 1683，其余项相同。|这里验证的是抄入的数字。两处字形和栏题须另查影印。没有把两版本中的一个指定为正确测量。
 theorem entriesDiffer :
     baseColumn.length = 8 ∧ germanColumn.length = 13 ∧ frenchColumn.length = 13 ∧
     (baseColumn ++ germanColumn ++ frenchColumn).all (fun x => 0 < x) = true ∧
@@ -574,7 +574,7 @@ theorem noFailure {r s : X → X → Prop} {p m g : X → Prop} (good : Means r 
   obtain ⟨z,path,_⟩ := realized good start
   exact ⟨⟨z,path⟩,fun y way => communication good.suitable good.produces x y start way⟩
 
--- @1709 若只要求每个起点都能找到合用且成功的一条路径，可以同时有失败路径，不能恢复原来的手段条件。|即使两条路径取同一中项、每个中项都能行动也如此。成功与不成功只在末项分开。
+-- @1709 在两个值上可选取两步关系及起点、合用中项和目标条件，使每个起点都能迈出第一步，所得中项都合用，每个合用中项都能继续。每个起点都有一条经合用中项到目标的路，却有一个起点能经同一个合用中项既到达目标又走到目标之外，因而不满足手段的全部条件。|即使两条路径取同一中项、每个中项都能行动也如此。成功与不成功只在末项分开。
 theorem fallibleUse :
     ∃ (r s : Bool → Bool → Prop) (p m g : Bool → Prop),
       Enabled r p ∧ Carries r p m ∧ Enabled s m ∧
@@ -647,7 +647,7 @@ theorem twoSubjects (person happy : X → Prop) (x : X) (p : person x) (h : happ
   exact ⟨fun ⟨y,py,nh⟩ => ⟨y,fun e => nh (e ▸ h),p,py,h,nh⟩,
     fun ⟨y,_,_,py,_,nh⟩ => ⟨y,py,nh⟩⟩
 
--- @1749 给定小类都在人中，另有一类与小类不交。由不属「在小类中的人」推到不属「人」，对后一类逐项有效，恰在后一类本已与人不交时。|删去谓词内的范围条件，需要把待证的排除加到前提中。第一项还检查了原来的限定谓词确实等于小类。
+-- @1749 若小类全在人中，另一类与小类不交，则属于小类等价于是人且在小类中。对后一类逐项由不属「在小类中的人」推得不是人，当且仅当后一类本已与人不交。|删去谓词内的范围条件，需要把待证的排除加到前提中。第一项还检查了原来的限定谓词确实等于小类。
 theorem qualification (group person other : X → Prop)
     (part : ∀ x, group x → person x) (out : ∀ x, other x → ¬group x) :
     (∀ x, group x ↔ (person x ∧ group x)) ∧
