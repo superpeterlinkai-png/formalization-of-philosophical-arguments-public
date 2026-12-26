@@ -2,6 +2,7 @@
 import argparse
 import parallel
 import chinese
+import collate
 import studies
 import csv
 import json
@@ -241,6 +242,7 @@ def main():
     parser.add_argument("--write", action="store_true", help="refresh INDEX.md and research.sqlite")
     args = parser.parse_args()
     parallel.build(args.write)
+    collate.audit()
     chinese.build(args.write)
     target = HERE / "INDEX.md"
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:

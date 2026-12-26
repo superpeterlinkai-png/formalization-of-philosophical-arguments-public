@@ -22,7 +22,7 @@
 
 **回译**　按论辩中给定的分类，若只看木头在行为之前是否已经脱离树，就没有一条规则能逐案还原取走它是否侵害所有权的判断。
 
-**范围**　三种情形及两种权利判断写在定义里。它们是所考察的法权解释，尚未从自然事实推出所有权，更未从中推出拾取者的具体动机或今法的裁判。
+**范围**　三种情形及对所有权的判断写在定义里。马克思后面还以行为的内容和形式为标准辨别意图。这一步和对个案动机的查证都没有放进模型。
 
 ## 阶级的形成、交通与持久的组织
 
@@ -34,7 +34,7 @@
 
 仅有地方范围的联系。
 
-描述分散的小农家庭时，马克思先按共同经济处境说构成一个阶级，又问他们能否在全国政治上以自己的名义行动。此式取后一处的地方局限。
+描述分散的小农家庭时，马克思说，共同的经济处境使他们构成一个阶级。就他们之间只有地方联系、没有全国联系和政治组织而言，他们又不构成一个阶级，不能以自己的名义主张阶级利益。此式取后一处的地方局限。
 
 ~~~lean
 ∀ {X V : Type} (v : X → V) (R : X → X → Prop), (∀ x y, R x y → v x = v y) → ∀ a b, v a ≠ v b → ¬ Chain R a b ∧ ∃ f : X → Nat, (∀ i j, f i = f j) ∧ ¬ Chain R a b
@@ -62,7 +62,7 @@
 
 **回译**　两人时数不同，可取两份总额相同的分配表。第一张按工时各给两倍单位，第二张对分，第一人的所得会改变。
 
-**范围**　对分是为检验条件而加的另一安排。生产总量、扣除项和需要结构未建模。检验的是给定工时能否单独确定分配法。
+**范围**　两人各自的工时给定，可分总额取两人工时之和的两倍。对分是另加的安排。各项劳动的社会配比、总产品怎样形成、扣除项和需要结构均未建模。检验的是给定工时能否单独确定分配法。
 
 ## 一笔交易和一串支付
 
@@ -250,7 +250,7 @@
 
 **回译**　日收入低于三十六便士恰在工时不足十二时。六小时得十八便士，八小时得二十四便士。六小时所得达不到二十四便士。
 
-**范围**　印页工时列六或八，钱数列二或一先令半。集合可对上，不能按出现顺序配对。这里按给定单价恢复对应关系。
+**范围**　印页工时列六或八，钱数列二或一先令半。集合可对上，不能按出现顺序配对。这里按给定单价恢复对应关系。同页注 34 明说雇用不足的影响有别于普遍以法律缩短工作日。
 
 ### piece
 
@@ -290,13 +290,13 @@
 
 ### eight
 
-[1865 年《工资、价格和利润》第一节，答韦斯顿](<https://www.marxists.org/archive/marx/works/1865/value-price-profit/ch01.htm#c2>) · [正文第 142 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L142) · [Lean 第 170 行](../arguments/Marx.lean#L170)
+[1865 年《工资、价格和利润》第一节，答韦斯顿](<https://www.marxists.org/archive/marx/works/1865/value-price-profit/ch01.htm#c1>) · [正文第 142 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L142) · [Lean 第 170 行](../arguments/Marx.lean#L170)
 
 > the total amount remain eight
 
 总数仍维持在八。
 
-马克思在答韦斯顿时先让产品总值保持为八，再把工资与利润各自分得的数额调换。
+马克思先反对韦斯顿把国民生产总量当成定数，随后姑且让总量固定为八，调换工资与利润各自所占的份额。
 
 ~~~lean
 2 + 6 = 8 ∧ 6 + 2 = 8 ∧ ¬∀ a b c d : Nat, a+b = 8 → c+d = 8 → a = c
@@ -354,7 +354,7 @@
 
 一年内的周转次数。
 
-预付可变资本五百，每周转一次带来五百剩余价值。每轮只预付同一笔钱，计算年率时将全年剩余价值合计同这笔预付比较。
+预付可变资本五百，每周转一次带来五百剩余价值。按五十周为一年，每五周周转一次。计算年率时把全年剩余价值的合计同这笔预付比较。
 
 ~~~lean
 ∀ s t : Nat, yearly s t = t * s ∧ yearly 500 10 = 5000 ∧ 100 * yearly 500 10 = 1000 * 500
@@ -416,7 +416,7 @@
 
 **回译**　九百镑覆盖十二周，每周至多用七十五。每周仍用一百，至少要补三百。原规模九周用完九百，缩小后九周余钱刚好再用三周。
 
-**范围**　只核对首笔资金回流前。各周所需相同，暂撇固定资本转移和剩余价值。生产规模能否缩小有技术条件。
+**范围**　只核对首笔资金回流前。各周所需相同，暂撇借贷、固定资本转移和剩余价值。生产规模能否缩小有技术条件。
 
 ### exchange
 
@@ -434,7 +434,7 @@
 
 **回译**　两类产品分项的供求都相等，恰好要求第一部类新增价值等于第二部类需补偿的不变部分。两边总数相等却无须这条件。原例分项都合，改动第二部类内部一百单位的构成，总数仍合，分项已不合。
 
-**范围**　只保留两类的年度价值额，全部剩余价值用于消费，排除积累和价格变动。类内的物品是否恰合需要、支付何时到位和固定资本的更新周期都没有保证。
+**范围**　只保留两类产品的年度价值额，暂撇开尚未在年内作实物更新的固定资本磨损，全部剩余价值用于消费，排除积累和价格变动。类内的物品是否恰合需要、支付何时到位和固定资本的更新周期都没有保证。
 
 ### growth
 
@@ -452,13 +452,13 @@
 
 **回译**　第一部类新增生产资料 a 与新增工资 b 共 500。第二部类追加生产资料 x。生产资料 6000 恰好分作 4000、a、1500 和 x，消费资料 3000 恰好分作 1000、b、500 和 1500 减 x，且 x 不超过 1500，这三项合起来恰好要求 x 等于 b。若 a 为 400，则 b 为 100。
 
-**范围**　只追踪这一轮的部类间补偿。第二部类内部的追加工资计入其余消费资料之内，未决定它同资本家个人消费怎样分。没有推断积累率自动相同。
+**范围**　第一部类原有工资和资本家消费共 1,500，恰好补足第二部类原有不变资本。到第 507 页下一轮，两数改为 1,650 和 1,600，两项追加额相等的结论就不适用。第二部类内部的追加工资计入其余消费资料之内，未决定它同资本家个人消费怎样分。没有推断积累率自动相同。
 
 ## 平均利润、信用和瀑布的地租
 
 ### capitals
 
-[《资本论》第三卷第九章，MEW 25，166–167，两张数表及校注](<https://e-und-p.org/mlwerke.de/me/me25/me25_164.htm>) · [正文第 194 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L194) · [Lean 第 77 行](../arguments/Marx.lean#L77)
+[《资本论》第三卷第九章，MEW 25，166–167，两张数表及校注](<https://e-und-p.org/mlwerke.de/me/me25/me25_164.htm>) · [正文第 218 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L218) · [Lean 第 77 行](../arguments/Marx.lean#L77)
 
 > Abweichung des Preises vom Wert
 
@@ -484,13 +484,13 @@ inputs.map cost = [70,81,91,55,15] ∧ inputs.map value = [90,111,131,40,20] ∧
 
 ### costs
 
-[《资本论》第三卷第九章，MEW 25，174–175](<https://e-und-p.org/mlwerke.de/me/me25/me25_164.htm>) · [正文第 198 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L198) · [Lean 第 88 行](../arguments/Marx.lean#L88)
+[《资本论》第三卷第九章，MEW 25，174–175](<https://e-und-p.org/mlwerke.de/me/me25/me25_164.htm>) · [正文第 222 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L222) · [Lean 第 88 行](../arguments/Marx.lean#L88)
 
 > stets ein Irrtum möglich ist
 
 这里始终可能出错。
 
-一种商品以自己的生产价格卖出，又作为别的商品的投入被买进。若把买方所付成本直接等同于所耗生产资料的价值，就会漏掉差额。
+一种商品以自己的生产价格卖出，又作为别的商品的投入被买进。若把买方所付成本直接等同于所耗生产资料的价值，就有可能漏掉差额。
 
 ~~~lean
 ∀ o n m p : Nat, p = m → (n + p = o + m ↔ n = o) ∧ (n + p < o + m ↔ n < o)
@@ -502,7 +502,7 @@ inputs.map cost = [70,81,91,55,15] ∧ inputs.map value = [90,111,131,40,20] ∧
 
 ### offsets
 
-[《资本论》第三卷第九章，MEW 25，166、174–175。以下改数是对表内合计条件的试验](<https://e-und-p.org/mlwerke.de/me/me25/me25_164.htm>) · [正文第 198 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L198) · [Lean 第 287 行](../arguments/Marx.lean#L287)
+[《资本论》第三卷第九章，MEW 25，166、174–175。以下改数是对表内合计条件的试验](<https://e-und-p.org/mlwerke.de/me/me25/me25_164.htm>) · [正文第 222 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L222) · [Lean 第 287 行](../arguments/Marx.lean#L287)
 
 > Für das gesellschaftliche Gesamtkapital, wo Produktionspreis gleich Wert
 
@@ -520,7 +520,7 @@ let revised := [71,80,91,55,15]; revised ≠ inputs.map cost ∧ total revised =
 
 ### rate
 
-[《资本论》第三卷第十三章，MEW 25，232](<https://e-und-p.org/mlwerke.de/me/me25/me25_221.htm>) · [正文第 200 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L200) · [Lean 第 143 行](../arguments/Marx.lean#L143)
+[《资本论》第三卷第十三章，MEW 25，232](<https://e-und-p.org/mlwerke.de/me/me25/me25_221.htm>) · [正文第 224 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L224) · [Lean 第 143 行](../arguments/Marx.lean#L143)
 
 > so muß das Kapital sich verdoppeln
 
@@ -538,7 +538,7 @@ let revised := [71,80,91,55,15]; revised ≠ inputs.map cost ∧ total revised =
 
 ### paper
 
-[《资本论》第三卷第二十九章，MEW 25，485](<https://e-und-p.org/mlwerke.de/me/me25/me25_481.htm>) · [正文第 204 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L204) · [Lean 第 280 行](../arguments/Marx.lean#L280)
+[《资本论》第三卷第二十九章，MEW 25，485](<https://e-und-p.org/mlwerke.de/me/me25/me25_481.htm>) · [正文第 228 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L228) · [Lean 第 280 行](../arguments/Marx.lean#L280)
 
 > der kapitalisierte Ertrag
 
@@ -552,11 +552,11 @@ let revised := [71,80,91,55,15]; revised ≠ inputs.map cost ∧ total revised =
 
 **回译**　利率以半个百分点表示。年收十镑、利率百分之五与年收五镑、利率百分之二点五都给出二百镑。年收五镑按百分之五只值一百镑。
 
-**范围**　将预期、风险等保持不变，只用年收入等于资本化价格乘利率。行情数值不唯一确定收益，更没有推出生产设备已经增加。
+**范围**　每次只改变年收益或利率中的一项，假定收入可按预期取得。未计算市场恐慌时集中出售的影响。行情数值不唯一确定收益，更没有推出生产设备已经增加。
 
 ### waterfall
 
-[《资本论》第三卷第三十八章，MEW 25，653–654、660–661](<https://e-und-p.org/mlwerke.de/me/me25/me25_653.htm>) · [正文第 206 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L206) · [Lean 第 152 行](../arguments/Marx.lean#L152)
+[《资本论》第三卷第三十八章，MEW 25，653–655、658–661](<https://e-und-p.org/mlwerke.de/me/me25/me25_653.htm>) · [正文第 230 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L230) · [Lean 第 152 行](../arguments/Marx.lean#L152)
 
 > der Preis des Wasserfalls verschwände
 
@@ -570,13 +570,13 @@ let revised := [71,80,91,55,15]; revised ≠ inputs.map cost ∧ total revised =
 
 **回译**　取两厂成本差的非负部分作年租，按百分之五资本化。成本一百和九十时租十，资本化为二百。蒸汽成本降到不高于水力厂，资本化额归零。假定售价一百一十五时水力厂利润二十五，比另一厂多十。
 
-**范围**　共同售价、产权排他、全部差额可归所有者和资本化利率都要另给。末句只算原表，未断言降本后价格还停在一百一十五，也未把价格消失说成水力不再有用。
+**范围**　模型沿用第 659、661 页按年租十镑计算的例子。第 655 页水力厂个别生产价格是一百零三镑半，同一般生产价格差十一镑半。第 659 页把所付地租计入厂主成本，计算利润的基数也随之改变。末句只算原表，未断言降本后价格还停在一百一十五，也未把价格消失说成水力不再有用。
 
 ## 公社、劳动时间和分配
 
 ### claims
 
-[《哥达纲领批判》第一部分，MEW 19，20–21](<https://e-und-p.org/mlwerke.de/me/me19/me19_013.htm>) · [正文第 216 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L216) · [Lean 第 95 行](../arguments/Marx.lean#L95)
+[《哥达纲领批判》第一部分，MEW 19，20–21](<https://e-und-p.org/mlwerke.de/me/me19/me19_013.htm>) · [正文第 240 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L240) · [Lean 第 95 行](../arguments/Marx.lean#L95)
 
 > einer hat mehr Kinder als der andre
 
@@ -604,13 +604,13 @@ let revised := [71,80,91,55,15]; revised ≠ inputs.map cost ∧ total revised =
 
 ### commune
 
-[1881 年 3 月 8 日致维·伊·查苏利奇，法文复信，对读 MEW 19，242–243](<https://www.marxists.org/francais/marx/works/1881/03/km18810308.htm>) · [正文第 228 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L228) · [Lean 第 105 行](../arguments/Marx.lean#L105)
+[1881 年 3 月 8 日致维·伊·查苏利奇，法文复信，对读 MEW 19，242–243](<https://www.marxists.org/francais/marx/works/1881/03/km18810308.htm>) · [正文第 252 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Marx.md?plain=1#L252) · [Lean 第 105 行](../arguments/Marx.lean#L105)
 
 > expressément restreinte aux pays de l’Europe occidentale
 
 明确限定于西欧各国。
 
-复信先限缩所论历史运动的地域和所有制起点，随后另据专门研究说明俄国公社若要成为社会新生的支点需要什么条件。
+复信先限缩所论历史运动的地域和所有制起点，随后另据专门研究断定公社是俄国社会新生的支点，并说明它要起到这一作用需要什么条件。
 
 ~~~lean
 ∀ {X : Type} (W T : X → Prop), (∀ x, W x → T x) → ∀ a, ¬ W a → (∃ p q : X → Prop, (∀ x, W x → ((p x ↔ T x) ∧ (q x ↔ T x))) ∧ p a ∧ ¬ q a) ∧ (∀ S P C : Prop, (S → P ∧ C) → (¬ P ∨ ¬ C) → ¬ S)
@@ -618,4 +618,4 @@ let revised := [71,80,91,55,15]; revised ≠ inputs.map cost ∧ total revised =
 
 **回译**　只给一个地区内的过渡判断，可以有两种延伸，在该区完全相同，在区外指定的一例却相反。另若作为支点需要免于破坏并有正常发展条件，少一项就不足以担当这个角色。
 
-**范围**　第一部分单取地域，略去所有权形式与必然性的模态，无法预言俄国。第二部分只读作必要条件。原信还报告作者据专门研究形成的正面判断，不能把两个延伸都当作作者意见。
+**范围**　第一部分单取地域，略去所有权形式与必然性的模态，无法预言俄国。第二部分只保留两个必要条件，原信还有先消除破坏性影响、再保证正常发展条件的次序。原信还报告作者据专门研究形成的正面判断，不能把两个延伸都当作作者意见。

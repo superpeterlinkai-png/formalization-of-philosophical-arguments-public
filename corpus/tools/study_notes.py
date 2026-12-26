@@ -10,6 +10,7 @@ from commentary import commentary_chapters, HERE, ROOT, entries, notes, read_lin
 from check_corpus import require
 
 ESSAYS = {
+    "Marx": {"MarxStudy": "MarxStudy"},
     "Leibniz": {"Leibniz": "Leibniz"},
     "Hume": {"Hume": "Hume"},
     "Spinoza": {"Spinoza": "Spinoza"},
@@ -17,7 +18,7 @@ ESSAYS = {
     "Aristotle": {"Aristotle": "Aristotle"},
     "Husserl": {"Husserl": "Husserl"},
     "Kant": {"KantStudy": "KantStudy", "Kant-editions": "KrV KpV KU"},
-    "Hegel": {"Hegel-editions": "PhG Enz GPR WdL"},
+    "Hegel": {"HegelStudy": "HegelStudy", "Hegel-editions": "PhG Enz GPR WdL"},
     "Frege": {"Frege-editions": "Frege", "Replay": "Replay", "Magnitudes": "Magnitudes"},
     "Russell": {"RussellOrder": "RussellOrder", "Russell-editions": "Russell", "Cuts": "Ratios Dedekind",
                 "Selections": "Selections", "Powers": "Exponents Decimals",

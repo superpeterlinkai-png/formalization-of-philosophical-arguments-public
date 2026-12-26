@@ -18,8 +18,8 @@
 | **[莱布尼茨　个体的变化与世界的充分理由](Leibniz.md)**<br>从个体概念、偶然真理和理由的追索，读到单子的知觉、连续性、神义论与证言的估价。 | [25 项](parallel/Leibniz.md) | [23 条](../notes/entries/19-Leibniz.md)<br>[原典与补证](../notes/Leibniz.md) |
 | **[休谟　经验推论、激情与共同生活](Hume.md)**<br>由缺失的蓝色、因果信念与激情的对象读到正义、政治忠诚、趣味、证言与自然宗教。 | [23 项](parallel/Hume.md) | [23 条](../notes/entries/20-Hume.md)<br>[原典与补证](../notes/Hume.md) |
 | **[康德　经验的条件、自由的法则与反思判断力](Kant.md)**<br>从星云、镜中的手与致赫尔茨的信读到三部批判、法权、宗教、历史和晚年的过渡手稿。 | [27 项](parallel/Kant.md) | [纯粹理性批判](../notes/entries/01-KrV.md) · [实践理性批判](../notes/entries/02-KpV.md) · [判断力批判](../notes/entries/03-KU.md)（740 条）<br>[原典与补证](../notes/KantStudy.md) |
-| **[黑格尔　意识的经验、思想的规定和自由的制度](Hegel.md)**<br>从爱、意识的经验和逻辑规定读到自然、身体和习惯，接着看自由怎样在法、伦理和精神的活动中展开。 | [25 项](parallel/Hegel.md) | [精神现象学](../notes/entries/04-PhG.md) · [哲学科学全书](../notes/entries/05-Enz.md) · [法哲学原理](../notes/entries/06-GPR.md) · [逻辑学](../notes/entries/07-WdL.md)（1047 条） |
-| **[马克思　劳动、所有权和人们改变生活条件的能力](Marx.md)**<br>林木盗窃法、异化劳动和实践引入社会关系的历史形成。商品形式、剩余劳动、周转、信用和地租分卷讨论。 | [32 项](parallel/Marx.md) | [49 条](../notes/entries/22-Marx.md) |
+| **[黑格尔　意识的经验、思想的规定和自由的制度](Hegel.md)**<br>从爱、意识的经验和逻辑规定读到自然、身体和习惯，接着看自由怎样在法、伦理和精神的活动中展开。 | [25 项](parallel/Hegel.md) | [精神现象学](../notes/entries/04-PhG.md) · [哲学科学全书](../notes/entries/05-Enz.md) · [法哲学原理](../notes/entries/06-GPR.md) · [逻辑学](../notes/entries/07-WdL.md)（1047 条）<br>[原典与补证](../notes/HegelStudy.md) |
+| **[马克思　劳动、所有权和人们改变生活条件的能力](Marx.md)**<br>林木盗窃法、异化劳动和实践引入社会关系的历史形成。商品形式、剩余劳动、周转、信用和地租分卷讨论。 | [32 项](parallel/Marx.md) | [49 条](../notes/entries/22-Marx.md)<br>[原典与补证](../notes/MarxStudy.md) |
 | **[弗雷格　证明的书写、数的对象性与指称](Frege.md)**<br>从《概念文字》的式子和计数的概念读到涵义与指称、外延的矛盾、判断和晚年的几何草稿。 | [34 项](parallel/Frege.md) | [571 条](../notes/entries/08-Frege.md) |
 | **[胡塞尔　从数和意义的同一到生活世界的构成](Husserl.md)**<br>从数到最后一个苹果、表达的意义和知觉的侧面，追踪时间、身体、他人、判断、生活世界和历史。 | [29 项](parallel/Husserl.md) | [23 条](../notes/entries/21-Husserl.md)<br>[原典与补证](../notes/Husserl.md) |
 | **[罗素　关系、次序与经验知识的构成](Russell.md)**<br>从几何、关系、数和摹状词读到类型、亲知、信念、事件、物理知识与社会生活中的权力。 | [37 项](parallel/Russell.md) | [528 条](../notes/entries/09-Russell.md)<br>[原典与补证](../notes/RussellOrder.md) |

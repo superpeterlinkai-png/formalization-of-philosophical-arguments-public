@@ -504,6 +504,13 @@ checks/Hartogs.lean,Recheck.Hartogs.previous,
 checks/Hartogs.lean,Recheck.Hartogs.bernstein,
 checks/Hartogs.lean,Recheck.Hartogs.bothWays,
 checks/Hartogs.lean,Recheck.Hartogs.unequal,
+checks/HegelStudy.lean,Recheck.HegelStudy.pictureTable,"Classical.choice, propext, Quot.sound"
+checks/HegelStudy.lean,Recheck.HegelStudy.recitation,"propext, Classical.choice, Quot.sound"
+checks/HegelStudy.lean,Recheck.HegelStudy.repeatedPair,"propext, Quot.sound, Classical.choice"
+checks/HegelStudy.lean,Recheck.HegelStudy.withoutStop,"Quot.sound, propext, Classical.choice"
+checks/HegelStudy.lean,Recheck.HegelStudy.withCues,"propext, Classical.choice, Quot.sound"
+checks/HegelStudy.lean,Recheck.HegelStudy.unequalSides,"propext, Classical.choice, Quot.sound"
+checks/HegelStudy.lean,Recheck.HegelStudy.subtangent,"propext, Quot.sound, Classical.choice"
 checks/Hume.lean,Recheck.HumeStudy.loss,
 checks/Hume.lean,Recheck.HumeStudy.bedside,
 checks/Hume.lean,Recheck.HumeStudy.condition,"propext, Classical.choice, Quot.sound"
@@ -666,6 +673,13 @@ checks/Limits.lean,Recheck.Limits.imageTest,
 checks/Limits.lean,Recheck.Limits.compareGraphs,"Classical.choice, propext, Quot.sound"
 checks/Limits.lean,Recheck.Limits.partialMap,"Classical.choice, propext, Quot.sound"
 checks/Limits.lean,Recheck.Limits.oneBad,"Classical.choice, propext, Quot.sound"
+checks/MarxStudy.lean,Recheck.MarxStudy.additions,"Classical.choice, propext, Quot.sound"
+checks/MarxStudy.lean,Recheck.MarxStudy.schemeB,"Classical.choice, propext, Quot.sound"
+checks/MarxStudy.lean,Recheck.MarxStudy.feasible,"Classical.choice, propext, Quot.sound"
+checks/MarxStudy.lean,Recheck.MarxStudy.profitBase,propext
+checks/MarxStudy.lean,Recheck.MarxStudy.waterfallBases,"Classical.choice, propext, Quot.sound"
+checks/MarxStudy.lean,Recheck.MarxStudy.nextProportion,"Classical.choice, propext, Quot.sound"
+checks/MarxStudy.lean,Recheck.MarxStudy.growthBases,
 checks/Nicod.lean,Recheck.Nicod.substitute,
 checks/Nicod.lean,Recheck.Nicod.sound,
 checks/Nicod.lean,Recheck.Nicod.mp,
