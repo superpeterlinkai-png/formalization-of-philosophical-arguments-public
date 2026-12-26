@@ -1552,7 +1552,7 @@ ImmanentNegation(notᵦ)
 
 推论　[`agentAlsoPatient`](../../PhilosophyLean/HegelLogicSystem.lean#L792)
 
-若关系对称，每个作用于他者的项都受某项作用，且经一中项两步关系连回自己。
+若关系 r 对称，每个同某项有 r 关系的 x 都有某项与 x 有 r 关系，也可从 x 经一中项沿 r 两步回到 x。所涉项可重合。
 
 ~~~text
 ∀(X : 𝒰) (r : X → X → Prop) . (∀(x, y : X) . r(x, y) ⟶ r(y, x)) ⟶ (∀(x : X) . (∃(y : X) . r(x, y)) ⟶ (∃(y : X) . r(y, x)) ∧ Through(r, r, x, x))

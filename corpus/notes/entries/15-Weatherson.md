@@ -520,7 +520,7 @@ BeliefConditions(selectiveQuestionMind, λ(x : 𝟙) . ⊤) ∧ ¬(∀(q : 𝔹)
 
 推论　[`oldNullCase`](../../PhilosophyLean/RelativityBooks.lean#L2757)
 
-若旧检验要求每个真的背景条件下，所考题目加上 p 前后答复一致，代入一个恒真条件便得通常的无附加背景情形。
+若对每个真背景和每个计入的题目，加入 p 前后答复相同，且 no 小于 yes，那么任给的背景 empty 只要为真，各计入题目的答复在加入 p 前后就相同。
 
 ~~~text
 ∀(Q, R, T : 𝒰) (truth : T → Prop) (count : Q → Prop) (keep, add : T → Q → R) (yes, no : ℕ) (empty : T) . OldTest(truth, count, keep, add, yes, no) ⟶ truth(empty) ⟶ (∀(q : Q) . count(q) ⟶ keep(empty, q) = add(empty, q))
@@ -612,7 +612,7 @@ OldTest(λ(x : 𝟙) . ⊤, interested(byTheStream), λ(x : 𝟙) . plain(byTheS
 
 反例　[`cansExpireTogether`](../../PhilosophyLean/RelativityBooks.lean#L2845)
 
-若两罐总是一起过期或一起没过期，两种情况都有正权重，则先前同分，预取第一罐好后依然同分。
+两罐都好、都坏各有正权重 a、c，另两种情形权重为零，好的得分 h 严格高于坏的得分 l。则 a+0 与 0+c 均为正，两罐事先同分。以第一罐好为已知时，a·h+0·l 不低于 a·h+0·h。
 
 ~~~text
 ∀(a, c, h, l : ℕ) . 0 < a ⟶ 0 < c ⟶ l < h ⟶ 0 < a + 0 ∧ 0 < 0 + c ∧ firstScore(a, 0, c, h, l) = secondScore(a, 0, c, h, l) ∧ ¬(a · h + 0 · l < a · h + 0 · h)
@@ -796,7 +796,7 @@ StrictlyBeats(sales, λ(x : Spot) . ⊤, 1, 0) ∧ StrictlyBeats(sales, λ(x : S
 
 推论　[`local_centre`](../../PhilosophyLean/RelativityBooks.lean#L1098)
 
-全表获准，另有一张非空许可表只保留内侧位置，且选择在每张许可表上都不受严格支配，就只能选 3。
+若全表获准，且有一张非空许可表只保留内侧位置，选择在每张许可表上都不受严格支配，那么只能选书中第 3 位（Lean 从 0 起算，a = 2）。
 
 ~~~text
 ∀(allowed : (Spot → Prop) → Prop) (a : Spot) . allowed(λ(x : Spot) . ⊤) ⟶ permitsExclusion(allowed, inner) ⟶ (∀(d : Spot → Prop) . allowed(d) ⟶ Undominated(sales, d, a)) ⟶ a = 2
@@ -896,7 +896,7 @@ StrictlyBeats(sales, λ(x : Spot) . ⊤, 1, 0) ∧ StrictlyBeats(sales, λ(x : S
 
 推论　[`game_refutes_fixed_boundary`](../../PhilosophyLean/RelativityBooks.lean#L509)
 
-若读史时已知年份，局中满足整域许可版的推理前提，则对任一两时共用的把握数值，都无统一下限能恰好刻画两次知识归属。
+若在家读史时知道蓝色所定的年份，局中凡已知范围都可用，在任一许可范围处处最佳的行动都算理性，在红色固定的范围受弱支配的行动一律不理性，那么对两时共用的任何自然数把握值 c，都没有一个自然数下限 t，使两时各自知道该年份都恰等于 t ≤ c。
 
 ~~~text
 ∀(home, game, ok : (Pair → Prop) → Prop) (rational : Pair → Prop) . home(blueFixed) ⟶ KAE(game, ok) ⟶ (∀(d : Pair → Prop) (a : Pair) . ok(d) ⟶ Best(prize, d, a) ⟶ rational(a)) ⟶ (∀(a, b : Pair) . WeaklyBeats(prize, redFixed, a, b) ⟶ ¬rational(b)) ⟶ (∀(c : ℕ) . ¬(∃(t : ℕ) . (home(blueFixed) ↔ t ≤ c) ∧ (game(blueFixed) ↔ t ≤ c)))
@@ -1244,7 +1244,7 @@ Immune(historian(false), ⋆) ∧ ¬risky(historian(true), false, ⋆) ∧ (∀(
 
 例证　[`toriTestimony`](../../PhilosophyLean/RelativityBooks.lean#L3134)
 
-在并做研究而失知的安排中，证据仍可足供普通听众使用，若听者中还有同样追查异常者，就未必够所有人用。
+在托丽同时追查纪年的安排中，若凡所知都须经得起当前各项探究，她就不知道这一纪年。另把证据设为只对普通听众充足，则听者全是普通听众时人人够用，纳入同样追查异常者就不再够所有人用。
 
 ~~~text
 ∀(knows : 𝟙 → Prop) . RespectsIRT(historian(true), knows) ⟶ ¬knows(⋆) ∧ EnoughFor(λ(a : 𝔹) . a = false, λ(a : 𝔹) . a = false) ∧ ¬EnoughFor(λ(x : 𝔹) . ⊤, λ(a : 𝔹) . a = false)
@@ -1644,7 +1644,7 @@ textAt(false, false) = textAt(true, true) ∧ ¬safeText(false) ∧ safeText(tru
 
 例证　[`dispositionAndMerit`](../../PhilosophyLean/RelativityBooks.lean#L4029)
 
-年份在模型中已取为定，问是否接受时再加年份条件，答复仍相同，故两项信念条件成立。把损失从十改为十亿却使上述价值比较反转。另有十小于五十、五十小于十亿。
+任取自然数 w 严格介于 10 与十亿之间。模型中年份已取为定，问是否接受时再加年份条件，答复仍相同，故两项信念条件成立。给押对与押错 w 比 1 的权重，赢 1 输 10 划算，赢 1 输十亿不划算。另有 10\<50\<十亿。
 
 ~~~text
 ∀(w : ℕ) . 10 < w ⟶ w < 1000000000 ⟶ BeliefConditions(betMind, λ(w′ : 𝔹) . w′ = true) ∧ worth(w, 1, 1, 10) ∧ ¬worth(w, 1, 1, 1000000000) ∧ 10 < 50 ∧ 50 < 1000000000
@@ -1876,7 +1876,7 @@ A、B 各出一张箭头牌，只要有一张向上，双方各得一元，否�
 
 概念与条件　[`upDownEquilibria`](../../PhilosophyLean/RelativityBooks.lean#L4222)
 
-共同分母 d，双方向上权重 a、b。互为期望最佳回应恰在两个权重均不越过 d 且至少一个达到 d 时。
+对任意自然数 d、a、b，双方以总权重 d、向上权重各为 a、b 互为最佳回应的代数条件，恰在两项向上权重都不超过 d 且至少一项等于 d 时成立。
 
 ~~~text
 ∀(d, a, b : ℕ) . upDown(d, a, b) ↔ a ≤ d ∧ b ≤ d ∧ (a = d ∨ b = d)
@@ -2504,7 +2504,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 例证　[`stakes_and_evidence`](../../PhilosophyLean/RelativityBooks.lean#L762)
 
-只凭 K 仍有九成把握，输额 100 时就是原表，检验选拒赌和排除。输额改为 11，同一检验改选下注和纳入。
+输额为 100 时，恰有拒赌且不纳入 p 这一种配合通过筛选，人的收益表在各格都与原表相同。输额为 11 时，恰有下注且纳入 p 这一种配合通过。
 
 ~~~text
 (∀(a, e : 𝔹) . screened(100, a, e) ↔ a = false ∧ e = false) ∧ (∀(a, e : 𝔹) . screened(11, a, e) ↔ a = true ∧ e = true) ∧ (∀(a, e : 𝔹) . betReturn(100, a, e) = human(a, e))
@@ -2628,7 +2628,7 @@ L 大于 9 时，接受与纳入通过筛选恰在 L 不超过 19，拒绝与排
 
 推论　[`preciseSignals`](../../PhilosophyLean/RelativityBooks.lean#L4493)
 
-兔收益严格介于 0 与 4 时，获悉精确值后两处配合仍都是纯均衡，且一起猎鹿严格较好。
+兔收益用 x/d 表示，0\<x\<4d。在精确信息的表中，纯策略组合是均衡当且仅当双方选择相同。共同猎鹿时行方的收益严格高于共同取兔时。
 
 ~~~text
 ∀(d, x : ℤ) . 0 < x ⟶ x < 4 · d ⟶ (∀(a, b : 𝔹) . (completeGame(d, x, a, b) ↔ a = b) ∧ row(d, x, false, false) < row(d, x, true, true))
@@ -2708,7 +2708,7 @@ x 落在端点 max(−4k,s−k)、min(20k,s+k) 之间，等价于它在先验范
 
 推论　[`signalDensity`](../../PhilosophyLean/RelativityBooks.lean#L5950)
 
-截面宽在左端区由 s+5k 递增，中央恒为 2k，右端区按 21k−s 递减。两端关于 8k 对称，三块面积之和等于先验宽 24k 乘误差宽 2k。
+取正整数 k 和整数信号 s。截面宽在 \[−5k,−3k\] 是 s+5k，在 \[−3k,19k\] 是 2k，在 \[19k,21k\] 是 21k−s。任将 s 换成 16k−s，左右端点都反射到各自另一端关于 8k 的对称点。两块三角形与中间矩形的面积加倍合计 2(2k)² + 2(22k)(2k)，等于 2(24k)(2k)。
 
 ~~~text
 ∀(k, s : ℤ) . 0 < k ⟶ (−5 · k ≤ s ⟶ s ≤ −3 · k ⟶ right(k, s) − left(k, s) = s + 5 · k) ∧ (−3 · k ≤ s ⟶ s ≤ 19 · k ⟶ right(k, s) − left(k, s) = 2 · k) ∧ (19 · k ≤ s ⟶ s ≤ 21 · k ⟶ right(k, s) − left(k, s) = 21 · k − s) ∧ left(k, 16 · k − s) = 16 · k − right(k, s) ∧ right(k, 16 · k − s) = 16 · k − left(k, s) ∧ 2 · ((2 · k) · (2 · k)) + 2 · ((22 · k) · (2 · k)) = 2 · ((24 · k) · (2 · k))
@@ -2772,7 +2772,7 @@ left(4, 80) = 76 ∧ right(4, 80) = 80 ∧ left(4, 80) + right(4, 80) < 2 · 80 
 
 概念与条件　[`squareSection`](../../PhilosophyLean/RelativityBooks.lean#L5580)
 
-令 x=s−k+t，对方信号为 x−k+u，则低于 y 恰在 u 小于 2k+z−t。若 z 在 0 至 2k 间，截线长在 t 不超过 z 时为 2k，此后为 2k+z−t。
+各数取整数。令 z=y−s，x=s−k+t，对方信号 x−k+u 低于 y 当且仅当 u \< 2k+z−t。若 0 ≤ z ≤ 2k 且 0 ≤ t ≤ 2k，则截线长在 t ≤ z 时为 2k，在 t \> z 时为 2k+z−t。
 
 ~~~text
 ∀(k, s, y, t, u : ℤ) . ((((s − k) + t) − k) + u < y ↔ u < (2 · k + (y − s)) − t) ∧ (0 ≤ y − s ⟶ y − s ≤ 2 · k ⟶ 0 ≤ t ⟶ t ≤ 2 · k ⟶ slice(2 · k, y − s, t) = (if t ≤ y − s then 2 · k else (2 · k + (y − s)) − t))
@@ -2920,7 +2920,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 校读　[`threeReadings`](../../PhilosophyLean/RelativityBooks.lean#L5654)
 
-取 x=22/8、y=23/8。高于 y 的概率为四分之一，印出的式子给八分之五，低于 y 的概率为四分之三。三种猎鹿收益各是 1、2.5、3。
+取 x=22/8、y=23/8。高于 y 的概率为四分之一，印出的式子给八分之五，低于 y 的概率为四分之三。相应的猎鹿收益 1 和 2.5 都小于取兔收益 x，第三种收益 3 大于 x。此时还有 5x\>2+4y 和 9x\<2+8y。
 
 ~~~text
 [low : ℤ ≔ lengthBelow(2, 23 − 22)] [high : ℤ ≔ 4 − low] [printed : ℤ ≔ 5] 2 · high = 2 ∧ 2 · low = 6 ∧ 4 · (2 · high) < 22 ∧ 4 · printed < 22 ∧ 22 < 4 · (2 · low) ∧ 5 · 22 > 2 · 8 + 4 · 23 ∧ 9 · 22 < 2 · 8 + 8 · 23
@@ -3000,7 +3000,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 推论　[`capLinear`](../../PhilosophyLean/RelativityBooks.lean#L4615)
 
-偏移 z 为正时，两种模型的分段上界都不超过 8zd。
+分母 d 和偏移 z 都为正时，单、双噪声两种模型的分段上界都不超过 8zd。
 
 ~~~text
 ∀(two : 𝔹) (d, z : ℤ) . 0 < d ⟶ 0 < z ⟶ cap(two, d, z) ≤ 8 · (z · d)
@@ -3012,7 +3012,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 推论　[`oneDeletion`](../../PhilosophyLean/RelativityBooks.lean#L4631)
 
-若对方切换点的上界偏移为非负的 h，而本方信号 t 满足取兔超额 td 不高于猎鹿上界，则 9t≤8h。
+在单、双噪声两种模型中，设分母 d 为正，对方切换点的上界偏移 h 非负。若本方信号 t 对应的取兔超额 td 不高于偏移 h−t 处的猎鹿上界，则 9t≤8h。
 
 ~~~text
 ∀(two : 𝔹) (d, h, t : ℤ) . 0 < d ⟶ 0 ≤ h ⟶ t · d ≤ cap(two, d, h − t) ⟶ 9 · t ≤ 8 · h
@@ -3024,7 +3024,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 推论　[`pointwiseDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5739)
 
-对方实际偏移 y≤h 且 h 非负，信号满足 9t\>8h 时，取兔严格较佳。把 y、t 同时反号后，猎鹿严格较佳。
+在单、双噪声两种算法中，设 k\>0，对方实际偏移 y≤h 且 h 非负。信号满足 9t\>8h 时，取兔严格较佳。把 y、t 同时反号后，猎鹿严格较佳。
 
 ~~~text
 ∀(two : 𝔹) (k, h, y, t : ℤ) . 0 < k ⟶ 0 ≤ h ⟶ y ≤ h ⟶ 8 · h < 9 · t ⟶ plusA(two, k, y − t) < t · (4 · k) ∧ −t · (4 · k) < plusA(two, k, −y − −t)
@@ -3136,7 +3136,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 推论　[`exAnteBound`](../../PhilosophyLean/RelativityBooks.lean#L5880)
 
-若对方偏移 y 不超过非负 h，8h≤9a 且 a≤b，改用 a 的增益分子至少为 3d(b−a)²。
+在单、双噪声两种算法中，设 k\>0，d=4k。若对方偏移 y 不超过非负的 h，8h≤9a 且 a≤b，由 b 改用 a 的增益分子至少为 3d(b−a)²。
 
 ~~~text
 ∀(two : 𝔹) (k, h, y, a, b : ℤ) . 0 < k ⟶ 0 ≤ h ⟶ y ≤ h ⟶ 8 · h ≤ 9 · a ⟶ a ≤ b ⟶ 3 · ((4 · k) · ((b − a) · (b − a))) ≤ gain(two, k, y, a, b)
@@ -3148,7 +3148,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 推论　[`exAnteDeletion`](../../PhilosophyLean/RelativityBooks.lean#L5896)
 
-再有 a\<b≤h≤9k，变更段与反射段都在信号密度恒定的范围内。对任何介于 −h、h 的对方切换点，从 b 改到 a 及反射后的改法都严格获益。
+无论单噪声还是双噪声，整数 k \> 0、a \< b ≤ h ≤ 9k 且 8h ≤ 9a 时，有 −3k ≤ 8k−b 和 8k+b ≤ 19k。对手的整数偏移 y 只要在 −h 至 h 之间（含两端），己方从 b 改到 a 和从 −b 改到 −a 都严格获益。
 
 ~~~text
 ∀(two : 𝔹) (k, h, a, b : ℤ) . 0 < k ⟶ h ≤ 9 · k ⟶ b ≤ h ⟶ 8 · h ≤ 9 · a ⟶ a < b ⟶ (−3 · k ≤ 8 · k − b ∧ 8 · k + b ≤ 19 · k) ∧ (∀(y : ℤ) . −h ≤ y ⟶ y ≤ h ⟶ 0 < gain(two, k, y, a, b) ∧ 0 < gain(two, k, y, −a, −b))
@@ -3160,7 +3160,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 推论　[`preciseSupport`](../../PhilosophyLean/RelativityBooks.lean#L5914)
 
-一方信号精确时改取 h≤8k，即离 2 不超过 2。上述两段都在 x 的先验范围内，对保留的每个对手仍有严格增益。
+一方信号精确，k\>0、a\<b≤h≤8k 且 8h≤9a 时，−4k≤8k−b 且 8k+b≤20k。任取对方在 −h 至 h 间的整数偏移 y（含两端），己方从 b 改到 a 和从 −b 改到 −a 都严格获益。
 
 ~~~text
 ∀(k, h, a, b : ℤ) . 0 < k ⟶ h ≤ 8 · k ⟶ b ≤ h ⟶ 8 · h ≤ 9 · a ⟶ a < b ⟶ (−4 · k ≤ 8 · k − b ∧ 8 · k + b ≤ 20 · k) ∧ (∀(y : ℤ) . −h ≤ y ⟶ y ≤ h ⟶ 0 < gain(false, k, y, a, b) ∧ 0 < gain(false, k, y, −a, −b))
@@ -3228,7 +3228,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 推论　[`candidateFails`](../../PhilosophyLean/RelativityBooks.lean#L4688)
 
-给定正分母 d、正偏移分子 a 和原界分子 b，某一轮在新的共同分母下，猎鹿收益上界已严格低于该信号处的取兔收益。
+单、双噪声两种算法各自都有如下结果。给定正分母 d、正偏移分子 a 和非负原界分子 b，存在一轮 n，令 D=d·9ⁿ、H=b·8ⁿ、T=a·9ⁿ，则偏移 H−T 处按 D 算的猎鹿超额上界严格低于取兔超额 T·D。
 
 ~~~text
 ∀(two : 𝔹) (d, a, b : ℕ) . 0 < d ⟶ 0 < a ⟶ (∃(n : ℕ) . [D : ℤ ≔ cast(d · 9 ^ n)] [H : ℤ ≔ cast(b · 8 ^ n)] [T : ℤ ≔ cast(a · 9 ^ n)] cap(two, D, H − T) < T · D)
@@ -3300,7 +3300,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 推论　[`finiteStrategyDeletion`](../../PhilosophyLean/RelativityBooks.lean#L6011)
 
-若 0\<a≤b≤9k，某轮换单位后，候选偏移 T 落在 8H 与 9H 之间，下端严格。改到 8H 对所有旧界内的对手都有严格增益，负向也一样。
+无论单噪声还是双噪声，取自然数 0 \< a ≤ b ≤ 9k，均有自然数 n，令 K = k·9^(n+1)、H = b·8^n、T = a·9^(n+1)，则 8H \< T ≤ 9H ≤ 9K。对手的整数偏移 y 在 −9H 到 9H 之间（含两端）时，尺度 K 下由 T 改为 8H、由 −T 改为 −8H 两项增益都严格为正。
 
 ~~~text
 ∀(two : 𝔹) (a, b, k : ℕ) . 0 < a ⟶ a ≤ b ⟶ b ≤ 9 · k ⟶ (∃(n : ℕ) . [K : ℤ ≔ cast(k · 9 ^ (n + 1))] [H : ℤ ≔ cast(b · 8 ^ n)] [T : ℤ ≔ cast(a · 9 ^ (n + 1))] 8 · H < T ∧ T ≤ 9 · H ∧ 9 · H ≤ 9 · K ∧ (∀(y : ℤ) . −(9 · H) ≤ y ⟶ y ≤ 9 · H ⟶ 0 < gain(two, K, y, 8 · H, T) ∧ 0 < gain(two, K, y, −(8 · H), −T)))
@@ -3312,7 +3312,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 推论　[`centreReplies`](../../PhilosophyLean/RelativityBooks.lean#L6327)
 
-对手切换点为 2 时，任一非零偏移 b 改回零都使增益式严格为正。
+无论单噪声还是双噪声，凡整数 k 为正、整数偏移 b 非零，对手偏移为零（切换点为 2）时，把自己的偏移 b 改回零，增益式都严格为正。
 
 ~~~text
 ∀(two : 𝔹) (k, b : ℤ) . 0 < k ⟶ b ≠ 0 ⟶ 0 < gain(two, k, 0, 0, b)
@@ -3344,7 +3344,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 例证　[`lossFifteen`](../../PhilosophyLean/RelativityBooks.lean#L4450)
 
-输 15 时，若确定排除 p，下注值为负 0.6，比拒赌差。归属待定时按总分筛选只剩接受并纳入。输 19 则两种配合都通过。
+输 15 时，按总分筛选恰好只有接受并纳入这一格通过。确定排除 p 时下注的收益按十分之一单位计为 −6，即 −0.6，严格低于拒赌。输 19 时，接受并纳入、拒赌并排除都通过。
 
 ~~~text
 (∀(a, e : 𝔹) . screened(15, a, e) ↔ a = true ∧ e = true) ∧ betReturn(15, true, false) = −6 ∧ betReturn(15, true, false) < betReturn(15, false, false) ∧ screened(19, true, true) ∧ screened(19, false, false)
@@ -3376,7 +3376,7 @@ A 相对 2 的收益乘 d²，恰是两倍有利面积减去方形面积后再�
 
 例证　[`realisedTable`](../../PhilosophyLean/RelativityBooks.lean#L6070)
 
-L 大于 9，取 k=L+1、实际分子 x=16(L−9)，人的每格收益恰为原赌注十分之一单位数的 16 倍。x 低于或高于 8k，分别对应 L 小于或大于 19。
+若 L\>9，取 k=L+1、实际分子 x=16(L−9)，便有 0\<x\<16k。人的每格收益恰为原赌注以十分之一为单位所得数值的 16 倍。x\<8k 当且仅当 L\<19，x\>8k 当且仅当 L\>19。
 
 ~~~text
 ∀(loss : ℤ) . 9 < loss ⟶ ([k : ℤ ≔ loss + 1] [x : ℤ ≔ 16 · (loss − 9)] (0 < x ∧ x < 16 · k) ∧ (∀(a, e : 𝔹) . take(k, x, a, e) = 16 · betReturn(loss, a, e)) ∧ (x < 8 · k ↔ loss < 19) ∧ (8 · k < x ↔ 19 < loss))
@@ -3444,7 +3444,7 @@ k 为正，在非负半轴上，增加距分界的距离便严格增加累积配
 
 概念与条件　[`robustCoordination`](../../PhilosophyLean/RelativityBooks.lean#L6147)
 
-所有可能信号都严格高于 2，恰在 7L\>153 时。全都严格低于 2，恰在 9L\<151 时。
+取整数输额 L \> 9，令 k=L+1、x=16(L−9)，信号 s 遍及 x−k 到 x+k 间的所有整数（含端点）。全部 s 均严格高于 8k 当且仅当 7L \> 153，全部 s 均严格低于 8k 当且仅当 9L \< 151。
 
 ~~~text
 ∀(loss : ℤ) . 9 < loss ⟶ ([k : ℤ ≔ loss + 1] [x : ℤ ≔ 16 · (loss − 9)] ((∀(s : ℤ) . x − k ≤ s ⟶ s ≤ x + k ⟶ 8 · k < s) ↔ 153 < 7 · loss) ∧ ((∀(s : ℤ) . x − k ≤ s ⟶ s ≤ x + k ⟶ s < 8 · k) ↔ 9 · loss < 151))
@@ -3512,7 +3512,7 @@ screened(20, false, false) ∧ ([k : ℤ ≔ 21] [x : ℤ ≔ 16 · 11] 8 · k <
 
 推论　[`constantVerdict`](../../PhilosophyLean/RelativityBooks.lean#L6211)
 
-解释者恒纳入时，人以 16k 为切换点符合各信号上的最优条件。解释者恒排除时，以零为切换点也符合。
+对任一正整数 k 和各整数信号 s，解释者恒纳入时人以 16k 为切换点符合最优条件，解释者恒排除时以零为切换点也符合。
 
 ~~~text
 ∀(k, s : ℤ) . 0 < k ⟶ optimalForHuman(k, s, 16 · k, true) ∧ optimalForHuman(k, s, 0, false)
@@ -3560,7 +3560,7 @@ screened(20, false, false) ∧ ([k : ℤ ≔ 21] [x : ℤ ≔ 16 · 11] 8 · k <
 
 推论　[`interpreterReplies`](../../PhilosophyLean/RelativityBooks.lean#L6246)
 
-合并内段、严格外段与端点，对任意状态，切换点 16k 可由纳入作最佳回应，切换点零可由排除作最佳回应。
+对任一正整数 k 和整数状态 x，切换点 16k 时纳入的期望得分不低于排除，切换点为零时排除的期望得分不低于纳入。
 
 ~~~text
 ∀(k, x : ℤ) . 0 < k ⟶ expectedScore(k, x, 16 · k, false) ≤ expectedScore(k, x, 16 · k, true) ∧ expectedScore(k, x, 0, true) ≤ expectedScore(k, x, 0, false)
@@ -3804,7 +3804,7 @@ infer(3, 4) ∧ infer(max(4, 3), 5) ∧ infer(max(3, 3), 4) ∧ ¬infer(max(3, 3
 
 推论　[`inferredNotBasic`](../../PhilosophyLean/RelativityBooks.lean#L1672) · [C56](../../READINGS.md#c56)
 
-若已知边界 d+m，且任何当前证据能推出的范围都受 d 的原余量限制，则 d+m 不能是这种证据，已知也就未必都入证据。改从 d+m 起步却能再外推 m。
+任取自然数起点 d 与正的自然数余量 m。若已知 d+m，且从任一当前证据可外推的点从 d 也都能外推，那么并非所知都算证据，d+m 本身就不算。终点 d+m+m 不能从 d 推到，却能从 d+m 推到。
 
 ~~~text
 ∀(d, m : ℕ) . 0 < m ⟶ (∀(known, evidence : ℕ → Prop) . known(d + m) ⟶ (∀(a, b : ℕ) . evidence(a) ⟶ suggests(m, a, b) ⟶ suggests(m, d, b)) ⟶ ¬(∀(a : ℕ) . known(a) ⟶ evidence(a)) ∧ ¬evidence(d + m) ∧ ¬suggests(m, d, (d + m) + m) ∧ suggests(m, d + m, (d + m) + m))
@@ -3992,7 +3992,7 @@ infer(3, 4) ∧ infer(max(4, 3), 5) ∧ infer(max(3, 3), 4) ∧ ¬infer(max(3, 3
 
 推论　[`both_at_centre`](../../PhilosophyLean/RelativityBooks.lean#L845)
 
-若知道对方只会取内侧，知识许可用该表，又准用全表，两车在每张许可表上都避开严格支配，就都取中央。
+若凡已知的范围都获准使用，已知对手只在内侧，又准用全部位置，且两车的选址在每一许可范围内都不受严格支配，则两车都取中央，即书中第 3 位（Lean 编号 2）。
 
 ~~~text
 ∀(a, b : Spot) (knows, ok : (Spot → Prop) → Prop) . KAE(knows, ok) ⟶ knows(inner) ⟶ ok(λ(x : Spot) . ⊤) ⟶ (∀(d : Spot → Prop) . ok(d) ⟶ Undominated(sales, d, a) ∧ Undominated(sales, d, b)) ⟶ a = 2 ∧ b = 2

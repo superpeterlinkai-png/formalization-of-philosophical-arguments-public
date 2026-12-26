@@ -1582,7 +1582,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 > idque concomitante idea Dei
 
-心灵能把事物的形象联系到神的观念。清楚理解自身和自身情感所生的喜悦，若伴有神作原因的观念，便符合爱的定义。命题 17 转到神自身，按完善性的增减解释这里普通意义的爱和恨。
+心灵能把事物的形象联系到神的观念。清楚分明地理解自身和自身情感所生的喜悦，若伴有神作原因的观念，便符合爱的定义。命题 17 转到神自身，按完善性的增减解释这里普通意义的爱和恨。
 
 ### SPN-108
 
@@ -1600,7 +1600,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 推论　[`p5self`](../../chapters/Spinoza.lean#L1201) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-109)
 
-按第一部的基本假设，再设实体的任一属性都规定其本质。每个形象都可被构想，也能联系到构想它所凭借者。理解自身带来喜悦，还给出一个形象，只要能把这个形象联系到神，就会有神作原因的观念。若爱神恰是喜悦伴有神作原因的观念，那么理解自身就会引向爱神。
+按第一部的基本假设，再设实体的任一属性都规定其本质。每个形象都可被构想，也能联系到构想它所凭借者。清楚分明地理解自身和自己的情感会带来喜悦，还给出一个形象，只要能把这个形象联系到神，就会有神作原因的观念。若爱神恰是喜悦伴有神作原因的观念，那么清楚分明地理解自身和自己的情感就会引向爱神。
 
 ~~~text
 ∀ (X A E : 𝒰) (m : P1Lang X A E), (P1Base m) ⟶ (m.Key) ⟶ ∀ (image : X ⟶ Prop) (canRefer : X ⟶ X ⟶ Prop), (∀ x, image x ⟶ m.conceivable x) ⟶ (∀ x y, image x ⟶ m.through x y ⟶ canRefer x y) ⟶ ∀ (self joy cause love : Prop), (self ⟶ joy) ⟶ (self ⟶ ∃ x, image x ∧ (canRefer x m.god ⟶ cause)) ⟶ (love ↔ joy ∧ cause) ⟶ self ⟶ love
@@ -1644,19 +1644,19 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 推论　[`p5remains`](../../chapters/Spinoza.lean#L1224) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-112)
 
-若有一个必然的观念表达这个身体的本质，凡表达这一本质的观念都属于此心灵，且凡必然的观念都永恒，那么此心灵中至少有一个永恒的观念。
+若有一个凭永恒的必然性来理解的观念表达这个身体的本质，凡表达这一本质的观念都属于此心灵的本质，且凡凭这种必然性来理解的观念都永恒，那么至少有一个属于此心灵本质的观念是永恒的。
 
 ~~~text
 ∀ (I : 𝒰) (expresses inMind necessary eternal : I ⟶ Prop), (∃ i, expresses i ∧ necessary i) ⟶ (∀ i, expresses i ⟶ inMind i) ⟶ (∀ i, necessary i ⟶ eternal i) ⟶ ∃ i, inMind i ∧ eternal i
 ~~~
 
-**范围**　从必然到永恒另立前提。结论只对取出的这一观念作断言。
+**范围**　证明从神的本质来理解这个观念。式中把归属心灵本质和由必然性推至永恒各写成全称前提。结论只须举出一项。
 
 ### SPN-113
 
 推论　[`p5duration`](../../chapters/Spinoza.lean#L1232) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-113)
 
-设有一个必然的观念表达这个身体的本质，凡表达这一本质的观念都属于此心灵，凡必然的观念都永恒。若每一时刻回忆都须有同时的想象，想象又须有身体在该时刻持续，那么心灵中至少有一个永恒的观念，且在身体持续以外的任一时刻都无回忆。
+设有一个凭永恒的必然性来理解的观念表达这个身体的本质，凡表达这一本质的观念都属于此心灵的本质，凡凭这种必然性来理解的观念都永恒。若每一时刻回忆都须有同时的想象，想象又须有身体在该时刻持续，那么至少有一个属于此心灵本质的观念是永恒的，且在身体持续以外的任一时刻都无回忆。
 
 ~~~text
 ∀ (I T : 𝒰) (expresses inMind necessary eternal : I ⟶ Prop), (∃ i, expresses i ∧ necessary i) ⟶ (∀ i, expresses i ⟶ inMind i) ⟶ (∀ i, necessary i ⟶ eternal i) ⟶ ∀ (body images recalls : T ⟶ Prop), (∀ t, images t ⟶ body t) ⟶ (∀ t, recalls t ⟶ images t) ⟶ (∃ i, inMind i ∧ eternal i) ∧ (∀ t, ¬ body t ⟶ ¬ recalls t)

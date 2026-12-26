@@ -144,7 +144,7 @@
 
 例证　[`geach_contrast`](../../PhilosophyLean/Assessment.lean#L441)
 
-若先喜欢后不喜欢，以表态作小前提，评估者读法当下总可推、后来可失效。使用者读法处处可推。改用同内容断言作小前提也处处可推。
+设在使用处 u 喜欢，在评估处 a 不喜欢。用表示喜欢的表态作小前提，评估者读法在使用处和评估处相同时总可分离推出，在给定的 u、a 配对下推不出。使用者读法在任意两处都可推出。任一内容改以同内容断言作小前提，在任意两处也都可推出。
 
 ~~~text
 ∀(C : 𝒰) (likes : C → Prop) (u, a : C) . likes(u) ⟶ ¬likes(a) ⟶ (∀(x : C) . detaches(likes, display(true), assessed(likes), x, x)) ∧ (∀(x, y : C) . detaches(likes, display(true), personal(likes), x, y)) ∧ ¬detaches(likes, display(true), assessed(likes), u, a) ∧ (∀(p : Claim(C)) (x, y : C) . detaches(likes, state(p), p, x, y))
@@ -2216,7 +2216,7 @@ knows(money, genuine, ⊤, beforeCheck, beforeCheck) ∧ ¬knows(λ(w : Pocket) 
 
 概念与条件　[`recoverRange`](../../PhilosophyLean/Assessment.lean#L2555)
 
-所有不随标准变动的补语都给相同知识判定，等价于两表在相关、未排除、非实际的点上完全相同。
+固定实际点和排除的范围，并把两张表的相信条件都设为真。对每个补语 p，两表对 p 的知识判定相同，当且仅当两表各自相关、未排除且非实际的点恰好相同。
 
 ~~~text
 ∀(W : 𝒰) (actual : W) (excluded, s, t : W → Prop) . (∀(p : W → Prop) . knows(p, actual, ⊤, excluded, s) ↔ knows(p, actual, ⊤, excluded, t)) ↔ (∀(z : W) . residual(actual, excluded, s, z) ↔ residual(actual, excluded, t, z))

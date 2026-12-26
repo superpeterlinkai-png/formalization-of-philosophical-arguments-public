@@ -4962,13 +4962,13 @@ Benedictus de Spinoza · Ethica · [Vp15, Vp14, IIIp53 and III Definitions of th
 
 [Proposition schema · Vp15](../ETHICA.md#vp15)
 
-Understanding oneself brings joy. The text connects that joy with the idea of God as cause. The model supplies the occasion connecting possible reference to this accompanying idea.
+Vp15 qualifies the understanding of oneself and one's affects as clear and distinct. Its proof invokes IIIp53 for the joy and Vp14 for the accompanying idea of God. Vp14 states what the mind can bring under the idea of God.
 
 > PROP. XV. He who clearly and distinctly understands himself and his emotions loves God, and so much the more in proportion as he more understands himself and his emotions.
 
 *Conditional inference*
 
-self clear self-understanding · joy pleasure · cause accompanying idea of God as cause · occasion actual reference in this case
+self understanding oneself and one's affects clearly and distinctly · joy joy · cause accompanying idea of God as cause · occasion premise linking possible reference to that accompanying idea
 
 Uses [SPN-108](#spn-108)
 
@@ -4983,7 +4983,7 @@ m.through x y ⟶ canRefer x y) ⟶ ∀ (self joy cause love : Prop), (self ⟶ 
 
 **Back-translation**
 
-Under the Part I rules, key and reference conditions for images, suppose self-understanding gives joy and some image whose possible reference to God supplies the idea of God as cause. If love is that joy with the idea of its cause, self-understanding entails love.
+Assume the Part I rules and the key condition on attributes. Each image can be conceived and can be related to whatever it is conceived through. Suppose that clearly and distinctly understanding oneself and one's affects brings joy and yields an image for which the possibility of relating it to God supplies the accompanying idea of God as cause. If love of God amounts to joy accompanied by this idea, then such understanding entails love of God.
 
 **Scope of the reconstruction**
 
@@ -5099,7 +5099,7 @@ Benedictus de Spinoza · Ethica · [Vp23, Vp22 and IIp13](<https://www.gutenberg
 
 [Proposition schema · Vp23](../ETHICA.md#vp23)
 
-An idea expressing the essence of this body belongs to the mind. The deduction requires a reading of the necessity of that idea under eternity.
+In Vp22 an idea in God expresses the essence of this body under a form of eternity. The proof of Vp23 appeals to IIp13 to relate that idea to the essence of this mind. It then returns to the eternal necessity with which the idea is conceived through the essence of God.
 
 > PROP. XXIII. The human mind cannot be absolutely destroyed with the body, but there remains of it something which is eternal.
 
@@ -5119,11 +5119,11 @@ inMind i ∧ eternal i
 
 **Back-translation**
 
-Assume some necessary idea expresses the essence of this body, every such expression belongs to this mind, and necessity implies eternity. Then some idea belonging to this mind is eternal.
+Suppose some idea conceived with eternal necessity expresses the essence of this body. Every idea expressing that essence belongs to the essence of this mind, and every idea so conceived is eternal. Then at least one idea belonging to the essence of this mind is eternal.
 
 **Scope of the reconstruction**
 
-The passage from necessity to eternity is a premise. No conclusion about the duration of all mental activity follows.
+The two general implications are premises. Spinoza applies the reasoning to this particular idea. Duration measured by time enters separately in the proof.
 
 [Lean 4 · p5remains](../../corpus/chapters/Spinoza.lean#L1224)
 
@@ -5151,7 +5151,7 @@ The scholium explains why recollection does not reach beyond bodily duration. Di
 
 *Conditional inference*
 
-I ideas · T times · eternal eternal aspect · recalls recollection at t
+I ideas · T times · expresses expresses bodily essence · inMind pertains to the essence of this mind · necessary conceived with eternal necessity · eternal eternal aspect · body body endures at t · images imagination at t · recalls recollection at t
 
 Uses [SPN-111](#spn-111) · [SPN-112](#spn-112)
 
@@ -5166,7 +5166,7 @@ images t) ⟶ (∃ i, inMind i ∧ eternal i) ∧ (∀ t, ¬ body t ⟶ ¬ recal
 
 **Back-translation**
 
-Suppose some necessary idea expresses the essence of this body, every idea expressing that essence belongs to this mind, and every necessary idea is eternal. At each time, recollection requires images and images require the body to endure then. Some idea belonging to the mind is eternal, and recollection is absent at every time outside bodily duration.
+Suppose some idea conceived with eternal necessity expresses the essence of this body. Every idea expressing that essence belongs to the essence of this mind, and every idea so conceived is eternal. At each time, recollection requires imagination and imagination requires the body to endure then. At least one idea belonging to the essence of this mind is eternal, and there is no recollection at any time outside bodily duration.
 
 **Scope of the reconstruction**
 

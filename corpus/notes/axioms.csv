@@ -255,6 +255,36 @@ checks/CarnapExamples.lean,Recheck.CarnapStudy.sensoryDetermination,
 checks/CarnapExamples.lean,Recheck.CarnapStudy.sameAssignment,
 checks/CarnapExamples.lean,Recheck.CarnapStudy.massAndWeight,
 checks/CarnapExamples.lean,Recheck.CarnapStudy.chicagoEstimate,"Classical.choice, propext, Quot.sound"
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.twoUses,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.otherOpening,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.differentApplications,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.nameAtWork,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.titleAndForm,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.traceBack,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.precedenceAlone,propext
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.separateRhythms,propext
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.employEach,Classical.choice
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.restrictingWork,Classical.choice
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.singleWork,"propext, Classical.choice, Quot.sound"
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ownAbility,"propext, Classical.choice, Quot.sound"
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.withoutFame,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.eachDevice,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.oneByOne,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.bothDirections,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.noLowerRank,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.recordedResults,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.differentHosts,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.manyNeighbors,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.remainingHurt,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.keepTally,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.sizeAndResponse,"Classical.choice, propext, Quot.sound"
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.attention,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.nearTheEnd,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.gap,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.twoCircumstances,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.firstReading,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.wangNote,"Classical.choice, propext, Quot.sound"
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.twoObjects,
 checks/Decimals.lean,Recheck.Decimals.splitCode,propext
 checks/Decimals.lean,Recheck.Decimals.strip,"propext, Classical.choice, Quot.sound"
 checks/Decimals.lean,Recheck.Decimals.rangeExists,"propext, Classical.choice, Quot.sound"
@@ -655,6 +685,9 @@ checks/KantStudy.lean,Recheck.KantStudy.sameBearer,
 checks/KantStudy.lean,Recheck.KantStudy.sameTotalAndOrder,"propext, Classical.choice, Quot.sound"
 checks/KantStudy.lean,Recheck.KantStudy.disjointErrors,propext
 checks/KantStudy.lean,Recheck.KantStudy.sameErrorRates,
+checks/KantStudy.lean,Recheck.KantStudy.threeObjects,
+checks/KantStudy.lean,Recheck.KantStudy.stillOpen,
+checks/KantStudy.lean,Recheck.KantStudy.noExtraOrder,
 checks/KpV.lean,Recheck.KpV.counsel,
 checks/KpV.lean,Recheck.KpV.knownToEach,
 checks/KpV.lean,Recheck.KpV.proofOfDeposit,

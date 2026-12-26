@@ -94,6 +94,8 @@ A554/B582 那次恶意说谎，可以追到教养、伙伴、性格和当时的�
 
 对受感性影响的意志，法则首先有限制作用。[AA V 73](<https://www.korpora.org/Kant/aa05/073.html>)说它压低人的自负。自己偏好什么，并不因此就能命令任何人偏好什么。我们受到限制而感到屈抑，能施加这种限制的法则又成为敬重的对象。[limitsOfSelfLove](../PhilosophyLean/KantCritiques.lean#L4455) 仍给合于法则的欲求留了位置。[respectInFiniteSubject](../PhilosophyLean/KantCritiques.lean#L4506) 把「受感触的存在者意识到法则时会感到敬重」列作一条条件。若把敬重的愉快先移到前面，改成渴求这种感受决定我服从，决定根据也就换了。
 
+[爱邻人的诫命，AA V 83](<https://www.korpora.org/Kant/aa05/083.html#z03>) 又牵涉敬重的作用。对人可以有倾向之爱，却不能单凭命令产生它。康德转到实践的爱，用了「乐意」一词。若只因敬重法则而尽责，再藉这份敬重要求当下就乐意，命令借以起作用的方式便同所求的心意抵触。因此他把努力趋近这种心意写入诫命。[听命而爱与乐意尽责](../notes/KantStudy.md#听命而爱与乐意尽责)分开核对这两段推论。
+
 [AA V 110–111](<https://www.korpora.org/Kant/aa05/110.html>) 还要分辨「最高」。作为一切值得欲求者的最高条件，康德讲德性。说到有限理性者所求的完整的善，配得幸福而长久得不到幸福，便显出还有缺失。一群人各得一份，把份额互换，世上幸福总量不变，各人与所得是否相称却变了，见 [impartialityAndProportion](../PhilosophyLean/KantCritiques.lean#L5890)。即使把排序全对上，[portion](arguments/Kant.lean#L229) 仍给得出一张从第三项起份份有差的分配表。这张表按自然数一直列下去，数值也是自然数。若把份额总和也固定，[只列三份](../notes/KantStudy.md#三份幸福的分配)就能让总数和次序都对而比例有差。康德没有给德性一把量尺。[第 125 页](<https://www.korpora.org/Kant/aa05/125.html#z08>)还特意说明，所求的配合须及于当事人的心术，取决于他是否把法则的表象立为意志的最高规定根据。
 
 [实践理性的二律背反，AA V 113–115](<https://www.korpora.org/Kant/aa05/114.html>) 问这两项怎样必然联结。追求幸福成为德性心术的根据，康德断然拒绝。德性心术必然带来幸福，他拒绝的是仅凭感官世界的因果安排便有这种保证。若以智性原因居间，后一关联在他看来仍可设想。[antinomy](../PhilosophyLean/KantCritiques.lean#L929) 的最后一支是已有这种中介且能配称时的条件句。若一个论证还要从经验材料单独不足走到某一特定的中介，就要查有没有穷尽可选项。[sourceInRange](../PhilosophyLean/KantCritiques.lean#L6269) 把这个要求放在允许的解释范围里。[AA V 125–126](<https://www.korpora.org/Kant/aa05/125.html>) 将促进最高善称作义务，把为此设定最高理智称作理性信仰。义务落在人可做的努力上。

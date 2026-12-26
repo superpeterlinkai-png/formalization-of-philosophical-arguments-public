@@ -46,7 +46,7 @@
 | [斯宾诺莎](../systems/Spinoza.md) | [事物的持续、立约的条件和议事会的一票](Spinoza.md) | 4 |
 | [莱布尼茨](../systems/Leibniz.md) | [睡者的状态与两栏的相应](Leibniz.md) | 5 |
 | [休谟](../systems/Hume.md) | [未具名的死讯与探病时见到的征象](Hume.md) | 4 |
-| [康德](../systems/Kant.md) | [刑罚的归算、幸福的份额与钟声](KantStudy.md) | 5 |
+| [康德](../systems/Kant.md) | [刑罚的归算、幸福的份额与钟声](KantStudy.md) | 8 |
 | [黑格尔](../systems/Hegel.md) | [次切线的作图与按序背诵](HegelStudy.md) | 7 |
 | [马克思](../systems/Marx.md) | [再生产表的前后两年与利润的计算基数](MarxStudy.md) | 7 |
 | [弗雷格](../systems/Frege.md) | [概念的外延、证明的转写与反射构图](FregeStudy.md) | 14 |
@@ -58,6 +58,7 @@
 | [布兰顿](../systems/Brandom.md) | [知觉的来历、承诺的撤回和序列中的推论](BrandomStudy.md) | 13 |
 | [维勒曼](../systems/Velleman.md) | [医生的预告、护士的传记与合作的起点](VellemanStudy.md) | 10 |
 | [韦瑟森](../systems/Weatherson.md) | [内在性质的组合与真度的次序](WeathersonStudy.md) | 12 |
+| [《道德经》](../../catalog/texts/Daodejing.md) | [万物的生成、百姓的生活与王弼的读法](DaodejingStudy.md) | 30 |
 | [《论语》](../../catalog/texts/Analects.md) | [师弟之间的问答、礼的实行和从政的条件](AnalectsStudy.md) | 11 |
 | [宋明理学](../../catalog/texts/SongMing.md) | [周敦颐、张载、朱熹、王守仁的著述与讲学](SongMingStudy.md) | 19 |
 
@@ -71,4 +72,4 @@
 
 维特根斯坦[全书 526 个编号](Tractatus-lines.md)按原顺序逐号释读，分别标出 309 条主库命题的入口。[字母与图线的版本差别](Tractatus.md)对读 1921 年德文、1922 年对页本和 1933 年重印本。参看[卡尔纳普的视野构造](Aufbau.md)、[麦克法兰的评估语境与撤回](Assess.md)、[布兰顿的火柴例子](Brandom.md)和[维勒曼、韦瑟森的交往与决策例](Inquiry.md)。
 
-校记所附 48 个模块的 1,135 项具名证明见[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。
+校记所附 49 个模块的 1,168 项具名证明见[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。

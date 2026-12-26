@@ -1248,7 +1248,7 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 反例　[`rival_orders_agree_observationally`](../../PhilosophyLean/RelativityBooks.lean#L965)
 
-让解释先定分量或让分量先定解释，都能在所有常态记录上给出相同的解读和分量。却能在前一地只换入后一地的解读时，前一模型撤去征引的分量，后一模型仍保留。
+在任一地方、就任一考虑，解释先定分量和分量先定解释这两种模型给出的常态解读及分量都相同。有两地，在前一地征引有分量、他人赞赏没有，后一地征引没有分量。给前一地换入后一地对征引的解读，先定解释的模型撤去征引的分量，先定分量的模型仍保留。
 
 ~~~text
 (∀(o : Outlook) (c : Consideration) . (reading(readingFirst, o, c) ↔ reading(weightFirst, o, c)) ∧ (observedWeight(readingFirst, o, c) ↔ observedWeight(weightFirst, o, c))) ∧ (∃(o, u : Outlook) . observedWeight(readingFirst, o, cited) ∧ ¬observedWeight(readingFirst, o, othersAdmire) ∧ ¬observedWeight(readingFirst, u, cited) ∧ ¬weightGiven(readingFirst, o, cited, reading(readingFirst, u, cited)) ∧ weightGiven(weightFirst, o, cited, reading(weightFirst, u, cited)))

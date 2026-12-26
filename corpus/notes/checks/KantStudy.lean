@@ -93,4 +93,36 @@ theorem sameErrorRates :
   exact ⟨⟨9,3,3,1,by decide⟩,⟨8,4,4,0,by decide⟩,
     rfl,rfl,rfl,rfl,rfl,rfl,rfl,by decide,by unfold independent; decide,rfl⟩
 
+/- 《实践理性批判》AA V 83.7–16。
+possible 表示可以发生，atWill 表示听命即可做到，direct 表示直接受命。
+feeling 是倾向之爱，temper 是乐意践履义务的心意，tryFor 是为此努力。 -/
+theorem threeObjects {X : Type} (possible atWill direct : X → Prop)
+    (feeling temper tryFor : X) (requirement : ∀ x, direct x → atWill x)
+    (allowed : possible feeling) (cannot : ¬ atWill feeling)
+    (limit : ¬ direct temper) (pursue : direct tryFor) :
+    (∃ x, possible x ∧ ¬ direct x) ∧ atWill tryFor ∧
+    tryFor ≠ feeling ∧ tryFor ≠ temper := by
+  have h := requirement tryFor pursue
+  exact ⟨⟨feeling,allowed,fun d => cannot (requirement _ d)⟩,h,
+    fun e => cannot (e ▸ h),fun e => limit (e ▸ pursue)⟩
+
+/-- 原条的简化前提适用于倾向之爱。仅据它不能判定
+另一项「乐意践履的心意」是否也不得径命。 -/
+theorem stillOpen :
+    ∃ possible atWill direct : Nat → Prop,
+      (∀ x, direct x → atWill x) ∧ possible 0 ∧ ¬ atWill 0 ∧
+      direct 2 ∧ direct 1 ∧ (0 : Nat) ≠ 1 ∧ (1 : Nat) ≠ 2 :=
+  ⟨fun _ => True,fun x => x ≠ 0,fun x => x ≠ 0,fun _ h => h,trivial,
+    fun h => h rfl,by decide,by decide,by decide,by decide⟩
+
+/- AA V 83.17–22。只取文中谈到的两种践履。
+needed 指尚需另下命令，opposed 指该命令用来驱动行动的办法同所求心意相抵。 -/
+theorem noExtraOrder {S : Type} (glad justRespect needed opposed : S → Prop)
+    (first : ∀ s, glad s → ¬ needed s)
+    (second : ∀ s, justRespect s → opposed s) :
+    ¬ ∃ s, (glad s ∨ justRespect s) ∧ needed s ∧ ¬ opposed s := by
+  rintro ⟨s,g | r,n,ok⟩
+  · exact first s g n
+  · exact ok (second s r)
+
 end Recheck.KantStudy

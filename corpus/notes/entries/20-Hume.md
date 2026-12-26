@@ -76,7 +76,7 @@
 
 推论　[`oneMissingShade`](../../chapters/Hume.lean#L52) · [分章原文与回译](../../../catalog/texts/Hume.md#hum-004)
 
-若确有从未见过却已形成观念的这一色，就不能说凡有观念的色都见过。再假定其余有观念的色全见过，任取两个有观念却未见过的色也必是同一色。
+若观看者能形成这种蓝的简单观念，却从未见过这种蓝，便不能说凡他能形成相应简单观念的颜色都曾见过。再假定其余他能形成这种观念的颜色都曾见过，任取两种他能形成相应观念却从未见过的颜色，便必是同一色。
 
 ~~~text
 ∀ (X : 𝒰) (I S : X → Prop) (a : X), I(a) ⟶ ¬ S(a) ⟶ ¬ (∀ x, I(x) ⟶ S(x)) ∧ ((∀ x, x ≠ a ⟶ I(x) ⟶ S(x)) ⟶ ∀ x y, (I(x) ∧ ¬ S(x)) ⟶ (I(y) ∧ ¬ S(y)) ⟶ x = y)
@@ -424,7 +424,7 @@
 
 推论　[`jointReports`](../../chapters/Hume.lean#L204) · [分章原文与回译](../../../catalog/texts/Hume.md#hum-018)
 
-若第一人尝出皮味，第二人尝出铁味，后来又找到皮带和钥匙，皮带能产生皮味，钥匙能产生铁味，那么两种味道各有报告者，也各有一件已找到的东西能作它的来源。
+若第一人报告皮味、第二人报告铁味，桶里找到皮带和钥匙，前者能产生皮味、后者能产生铁味，那么两种味道各有报告者，也各有一件已找到的东西能作它的来源。
 
 ~~~text
 ∀ (Taster Note Object : 𝒰) (reports : Taster → Note → Prop) (found : Object → Prop) (canYield : Object → Note → Prop) (leather iron : Note) (thong key : Object) (first second : Taster), reports(first,leather) ⟶ reports(second,iron) ⟶ found(thong) ⟶ found(key) ⟶ canYield(thong,leather) ⟶ canYield(key,iron) ⟶ ∀ q, q = leather ∨ q = iron ⟶ (∃ j, reports(j,q)) ∧ ∃ o, found(o) ∧ canYield(o,q)

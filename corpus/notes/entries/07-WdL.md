@@ -548,7 +548,7 @@
 
 反例　[`boundedPlurality`](../../PhilosophyLean/HegelLogicSystem.lean#L2193)
 
-可以每项标记都划出界限，每对有别者也可循某项标记分开，而确实有两个不同对象。
+可给两个不同对象设两项标记。每项标记都能适用于某一对象而不适用于另一对象。任取有别的两项 x、y，都有标记适用于 x 而不适用于 y。
 
 ~~~text
 ∃(mark : 𝔹 → 𝔹 → Prop) . (∀(i : 𝔹) . ∃(x, y : 𝔹) . Limit(mark(i), x, y)) ∧ (∀(x, y : 𝔹) . x ≠ y ⟶ (∃(i : 𝔹) . Limit(mark(i), x, y))) ∧ (∃(x, y : 𝔹) . x ≠ y)
@@ -3832,7 +3832,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 推论　[`transferConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L384)
 
-两个场合就每项所需条件的有无相合，则前一场合条件齐备，后一场合也齐备。
+若两处在每一所需条件的有无上都相合，且前一处的所需条件已齐备，则后一处的所需条件也齐备。
 
 ~~~text
 ∀(X, I : 𝒰) (need : I → Prop) (present : X → I → Prop) (x, y : X) . SameRelevant(need, present, x, y) ⟶ Complete(need, present, x) ⟶ Complete(need, present, y)

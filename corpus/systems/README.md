@@ -32,7 +32,9 @@
 
 ## 中国哲学三章
 
-[《道德经》](../../catalog/texts/Daodejing.md)八十一章各取一处。[《论语》](../../catalog/texts/Analects.md)二十篇各取两条。[宋明理学](../../catalog/texts/SongMing.md)收周敦颐、张载、朱熹、王守仁四家 36 条。这 157 条和上表 4,737 条编号记录在离线本中都能查到。[三章合读](../../catalog/CHINESE.md)从陶器的空处、“闻斯行诸”的两次作答和朱熹的格物补传等例子切入。
+[《道德经》](../../catalog/texts/Daodejing.md)八十一章各取一处。[《论语》](../../catalog/texts/Analects.md)二十篇各取两条。[宋明理学](../../catalog/texts/SongMing.md)收周敦颐、张载、朱熹、王守仁四家 36 条。这 157 条和上表 4,737 条编号记录在离线本中都能查到。[三章合读](../../catalog/CHINESE.md)列出所用版本和各条位置。
+
+三篇专文分别考察[王弼怎样由始与母讲到万物的长养](../notes/DaodejingStudy.md)、[《论语》师弟之间的问答、礼的实行和从政的条件](../notes/AnalectsStudy.md)、[周敦颐、张载、朱熹、王守仁的著述与讲学](../notes/SongMingStudy.md)。经句、注文和后来的征引各自标明出处。
 
 ## 范围与读法
 

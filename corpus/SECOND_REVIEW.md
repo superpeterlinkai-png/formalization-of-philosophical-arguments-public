@@ -529,6 +529,8 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B66　原样　一致**　指定色有观念而未见足以推翻全称。另设其余有观念的色均已见，才断定任意两个例外相同。
 
+**现行回译**　若观看者能形成这种蓝的简单观念，却从未见过这种蓝，便不能说凡他能形成相应简单观念的颜色都曾见过。再假定其余他能形成这种观念的颜色都曾见过，任取两种他能形成相应观念却从未见过的颜色，便必是同一色。
+
 ### Read.Hume.counties
 
 [对读与证明](systems/parallel/Hume.md#counties)

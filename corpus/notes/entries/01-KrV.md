@@ -1408,7 +1408,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 推论　[`unityA`](../../PhilosophyLean/KantCritiques.lean#L354)
 
-在给定的三重综合结构中，对每一个有限截止点，都能用该处的活动作见证，让从零至此的每一项同属一个意识。
+在给定的三重综合结构中，对每一个有限截止点，都有某一意识伴随从第零项到该处的全部项。
 
 ~~~text
 ∀(R, S : 𝒰) (t : Stream(R, S)) (a : Threefold(t)) (n : ℕ) . Unified(t, n)
@@ -3064,7 +3064,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 推论　[`ultimateSubject`](../../PhilosophyLean/KantCritiques.lean#L7743)
 
-设能起作用的项若一时在、一时不在，必有某项的作用使它发生这种改变。某项确有作用且曾在场，若无这样的根据，且各时刻在场与否可判，则它恒在。
+设凡确有作用的项，一时在场而另一时不在场，就有某项施行某个使它改变的作用。若某项确有作用、曾经在场，没有任何项施行使它改变的作用，各时刻在场与否又可判，则它一直在场。
 
 ~~~text
 ∀(S, E, T : 𝒰) (acts : S → E → Prop) (altered : E → S → Prop) (present : S → T → Prop) . (∀(x : S) (i, j : T) . SubjectOf(acts, x) ⟶ present(x, i) ⟶ ¬present(x, j) ⟶ (∃(y : S) . Underlies(acts, altered, x, y))) ⟶ (∀(x : S) . SubjectOf(acts, x) ⟶ (∃(t : T) . present(x, t)) ⟶ (∀(y : S) . ¬Underlies(acts, altered, x, y)) ⟶ (∀(t : T) . present(x, t) ∨ ¬present(x, t)) ⟶ (∀(t : T) . present(x, t)))

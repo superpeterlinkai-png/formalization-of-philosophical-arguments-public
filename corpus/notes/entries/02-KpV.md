@@ -1216,13 +1216,13 @@ FormAlone(determines(pureLaw)) ∧ Need(possibleOrders, Complete(distribution)) 
 
 推论　[`practicalLove`](../../PhilosophyLean/KantCritiques.lean#L4537)
 
-若能命令的事都能做，单凭命令又做不到产生指定的爱，而努力已是受命之事，则不能径令产生该爱，可以努力，且努力与已有该爱不同。
+若凡可直接命令的事都在听命即可做到的范围内，倾向之爱不在这一范围内，而为养成乐意尽责的心意而努力是受命之事，则倾向之爱不可直接命令，这种努力听命可以做到，且它有别于倾向之爱。
 
 ~~~text
 ∀(X : 𝒰) (command, can : X → Prop) (love, strive : X) . (∀(x : X) . command(x) ⟶ can(x)) ⟶ ¬can(love) ⟶ command(strive) ⟶ ¬command(love) ∧ can(strive) ∧ strive ≠ love
 ~~~
 
-**范围**　“命令人努力”是前提，并非由能做推出应该做。所得否定限于命令所不能产生的爱。
+**范围**　can 在三个位置都限为听命即可做到。「命令人努力」是另给的前提。对人自发发生倾向之爱也有可能。乐意尽责的心意本身为何不能径命，康德在 AA V 83.14–22 另有一段推论。
 
 ### 0408
 
@@ -2616,7 +2616,7 @@ Tells(isolated, aloneR) ∧ Tells(isolated, aloneE) ∧ Tells(isolated, neither)
 
 反例　[`completeJudgments`](../../PhilosophyLean/KantCritiques.lean#L8797)
 
-把全部题面逐一给出可以定出每种回答。即使如此，两个均受过训练、任给有限期间资料相同的学习者，仍可一人始终出于义务，一人没有稳定阶段。
+逐一给出全部题面，可以定出每一种回答。无论怎样给题面配行为，每给定一个有限步数 n，仍有两名受训者，对各题的判断和评判的兴致相合，前 n 步实践相同，且每一步行动是否合乎义务也相合，却有一人从一开始就始终出于义务，另一人从哪一步算起都做不到。
 
 ~~~text
 ∀(cases : Presentation → Deed) (n : ℕ) . (∀(target : Presentation) . Tells(λ(x : Presentation) . x, target)) ∧ (∃(a, b : Pupil(Presentation)) . Trained(cases, a) ∧ Trained(cases, b) ∧ Evidence(n, a, b) ∧ SteadyFrom(practice(a), 0) ∧ ¬(∃(k : ℕ) . SteadyFrom(practice(b), k)))

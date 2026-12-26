@@ -60,7 +60,7 @@ m 乘首项得首项，m 乘 n 的后继得先算 m 乘 n 再加 m。
 
 推论　[`positiveTransport`](../../PhilosophyLean/FregeRussellBooks.lean#L2101)
 
-任给进列和下标运算 f。把 f(a,b) 所指的项送过去，处处等于两项送过去的和，恰当 f 沿右下标步进一步，且 f(a,0)＝a＋1。
+任给带加法的进列和下标运算 f，用 s 表示标准映射。对一切自然数 a、b，都有 s(f(a,b)+1)=s(a+1)+s(b+1)，当且仅当总有 f(a,b+1)=f(a,b)+1 和 f(a,0)=a+1。
 
 ~~~text
 ∀(A : 𝒰[u]) (H : Arithmetic(A)) (f : ℕ → ℕ → ℕ) . (∀(a, b : ℕ) . map(standard(H), f(a, b) + 1) = plus(H, map(standard(H), a + 1), map(standard(H), b + 1))) ↔ rightStep(f) ∧ (∀(a : ℕ) . f(a, 0) = a + 1)
@@ -1908,7 +1908,7 @@ Segment(lt, lower) ∧ (∀(x : Point) . ¬lower(x) ⟶ (∃(y : Point) . ¬lowe
 
 推论　[`squareGap`](../../PhilosophyLean/FregeRussellBooks.lean#L6102)
 
-平方小于二的正比在本序没有上界点，另一类在反向序也没有上界点。
+就平方小于二的正比所成的类而言，在正比中找不到这样的界点，其所有前项恰是早于该类某一成员的那些项。对余下的正比取反向序，也找不到这样的界点。
 
 ~~~text
 ¬(∃(z : Point) . Boundary(lt, lower, z)) ∧ ¬(∃(z : Point) . Boundary(rev(lt), λ(x : Point) . ¬lower(x), z))
@@ -3552,7 +3552,7 @@ Serial(splitOrder) ∧ ¬Dense(splitOrder) ∧ (∀(x : Point × Fin(2)) . deriv
 
 推论　[`closedFromComplete`](../../PhilosophyLean/FregeRussellBooks.lean#L9337)
 
-严格全序各项入域且每一子类皆有边界，则每条严格上升的自然数列都在域内有上极限。
+若严格全序中每项都在关系的域内，且每一子类都有边界，那么在这个域中，以自然数为下标的每一严格上升序列都有上极限。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . Serial(R) ⟶ (∀(x : A) . inField(R, x)) ⟶ Complete(R) ⟶ ClosedSide(R)
@@ -3608,7 +3608,7 @@ Cantorian(before)
 
 推论　[`borderFromClosed`](../../PhilosophyLean/FregeRussellBooks.lean#L9345)
 
-同样的序列若还保证每条进列有上极限，便能给每个非空 F 取边界。
+在有可列无穷中介类的严格全序中，若每条进列都有上极限，则每个非空子类 F 都有边界。
 
 ~~~text
 ∀(A : 𝒰[u]) (F : A → Prop) (R : A → A → Prop) . Serial(R) ⟶ CountedMedian(R) ⟶ ClosedSide(R) ⟶ (∃(x : A) . F(x)) ⟶ (∃(x : A) . Boundary(R, F, x))
@@ -4016,13 +4016,13 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 例证　[`globalVersusLocal`](../../PhilosophyLean/FregeRussellBooks.lean#L11334)
 
-严格全序上的恒等映射从 a 起一直落在不早于 a 的类里，却不可能在 a 前的某个左尾段内都如此。
+在严格全序上，任给 a，恒等映射总能从某个起点起一直落在不早于 a 的类里，却不可能在 a 前的某个左尾段内都如此。
 
 ~~~text
 ∀(A : 𝒰[u]) (Q : A → A → Prop) . Serial(Q) ⟶ (∀(a : A) . EventuallyIn(Q, id, Weak(Q, a)) ∧ ¬Finally(Q, a, λ(t : A) . Weak(Q, a, id(t))))
 ~~~
 
-**范围**　左尾段有起点，不能把起点就选成 a。
+**范围**　第一项的证明可直接取 a 作起点。第二项的左尾段要求起点严格早于 a，且包括这个起点。
 
 ### 2622
 
@@ -4516,7 +4516,7 @@ D 的每个有限子类都至多 b 项，E 有 n 项，则并的每个有限子�
 
 推论　[`newBy`](../../PhilosophyLean/FregeRussellBooks.lean#L12526)
 
-在上述大小条件下，对每个 n，从原下标 n 至总和 1＋…＋n 之间，含两头，至少有一批带来一个新成员。
+若从下标 0 起第 i 批恰有 i＋1 个成员，对每个 n，从下标 n 到总和 1＋…＋n 之间，含两头，至少有一批带来一个在此前各批里从未出现过的成员。
 
 ~~~text
 ∀(A : 𝒰[u]) (D : ℕ → A → Prop) . (∀(i : ℕ) . numeral(A, i + 1, D(i))) ⟶ (∀(n : ℕ) . ∃(i : ℕ) . n ≤ i ∧ i ≤ total(n) ∧ (∃(a : A) . Fresh(D, i, a)))
@@ -6988,7 +6988,7 @@ Same(ℕ, Point)
 
 推论　[`readBit`](../../PhilosophyLean/FregeRussellBooks.lean#L8095)
 
-第 n 步所选第一个内点被记入下段，恰好当 n 属于 P。
+在稠密严格全序中，任取起始区间和自然数子集 P，按 P 逐步缩小区间，第 n 步所选第一个内点被记入下段，恰好当 n 属于 P。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . ∀(d : Prf(Dense(R))) . Serial(R) ⟶ (∀(I : Interval(R)) (P : ℕ → Prop) (n : ℕ) . coded(d, I, P, pivot(d, box(d, I, P, n))) ↔ P(n))
@@ -7000,7 +7000,7 @@ Same(ℕ, Point)
 
 推论　[`codeSegment`](../../PhilosophyLean/FregeRussellBooks.lean#L8110)
 
-这样记下的类向下闭，而且每个成员之后还有别的成员。
+在稠密严格全序上，任取起始区间和自然数子集，按逐步缩小区间的办法编码所得的类向下闭，且每个成员之后都有同类成员。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . ∀(d : Prf(Dense(R))) . Serial(R) ⟶ (∀(I : Interval(R)) (P : ℕ → Prop) . Segment(R, coded(d, I, P)))
@@ -7640,7 +7640,7 @@ Complete(before)
 
 推论　[`beyondBoundary`](../../PhilosophyLean/FregeRussellBooks.lean#L10997)
 
-值列严格全序，b 是最终下截段的界点，c 更晚，就终于有函数值严格早于 c。
+若值域有严格全序，b 是 f 在 a 处最终下截段的界点，且 b 严格早于 c，那么存在早于 a 的 y，使从 y 起（含 y）到 a 之前的整个尾段上，函数值都严格早于 c。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (Q : A → A → Prop) (P : B → B → Prop) (a : A) (b, c : B) (f : A → B) . Serial(P) ⟶ Boundary(P, Ultimate(Q, P, f, a), b) ⟶ P(b, c) ⟶ Finally(Q, a, λ(x : A) . P(f(x), c))
@@ -7708,7 +7708,7 @@ Complete(before)
 
 推论　[`boundedSide`](../../PhilosophyLean/FregeRussellBooks.lean#L11074)
 
-变元严格全序，有左极限且它两侧各有值域中的点，就存在一个左尾段使全部函数值落在一对共同界内。
+若变元按严格全序排列，f 在 a 处有左极限 b，陪域内在 b 两侧各有一点，就有一个左尾段，其上全部函数值都落在一对共同界内。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (Q : A → A → Prop) (P : B → B → Prop) (a : A) (b : B) (f : A → B) . Serial(Q) ⟶ Interior(P, b) ⟶ Side(Q, P, f, a, b) ⟶ BoundedHere(Q, P, f, a)
@@ -7764,7 +7764,7 @@ Complete(before)
 
 推论　[`narrowSwing`](../../PhilosophyLean/FregeRussellBooks.lean#L11115)
 
-值列严格全序且逐档满足上述条件，则最终振荡至多有一项。
+若值域按严格全序排列，容差族满足每档在每点附近有小区间、可分开不同两点所隔的两侧且有一档的邻域逐点有界，并且对每档都能在 a 前找到界点，使此后趋近 a 的尾段上任两函数值落在该档容差内，则最终振荡类至多有一项。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (I : 𝒰[w]) (Q : A → A → Prop) (P : B → B → Prop) (a : A) (f : A → B) . Serial(P) ⟶ (∀(E : I → B → B → Prop) . Tolerances(P, E) ⟶ Cauchy(Q, E, f, a) ⟶ AtMostOne(Swing(Q, P, f, a)))

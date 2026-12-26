@@ -968,7 +968,7 @@ ReducibleTo(high, base)
 
 推论　[`threePhysicalBases`](../../PhilosophyLean/LanguageConstruction.lean#L3306)
 
-若精神文化资料可经心理与文献词项回译，文献可译入心理，心理有可靠且不遗漏的有限身体标志，再给定各步物理构造规则，则精神文化词项可分别还原到三套物理词汇。
+设精神文化词项可译入心理和文献词汇，文献可译入心理。给定一个身体词项，每个心理词项有可靠且不遗漏的有限身体标志表。再给定式中各步物理构造规则，精神文化词项可分别还原为单用粒子、合用位置与电磁和引力、合用重合与固有时的三种表述。
 
 ~~~text
 ∀(W, A, B, C, D, F, H, M, P, U, V, X, Y, Z : 𝒰) (spirit : Vocabulary(W, A)) (mind : Vocabulary(W, M)) (docs : Vocabulary(W, D)) (body : Vocabulary(W, B)) (particle : Vocabulary(W, P)) (atom : Vocabulary(W, H)) (em : Vocabulary(W, U)) (gravity : Vocabulary(W, V)) (location : Vocabulary(W, X)) (topology : Vocabulary(W, Y)) (metric : Vocabulary(W, Z)) (coincidence : Vocabulary(W, C)) (properTime : Vocabulary(W, F)) (explain : Constitution(spirit, joint(mind, docs))) (recode : Constitution(docs, mind)) (seed : B) (signs : M → List(B)) . (∀(a : M) (w : W) (i : B) . i ∈ signs(a) ⟶ body(w, i) = true ⟶ mind(w, a) = true) ⟶ (∀(a : M) (w : W) . mind(w, a) = true ⟶ (∃(i : B) . i ∈ signs(a) ∧ body(w, i) = true)) ⟶ (∀(rest : Constitution(body, joint(particle, joint(em, gravity)))) (fieldLaw : Constitution(em, particle)) (clusters : Constitution(atom, particle)) (gravityLaw : Constitution(gravity, atom)) (singular : Constitution(particle, joint(location, joint(em, gravity)))) (top : Constitution(topology, joint(coincidence, properTime))) (measure : Constitution(metric, joint(joint(coincidence, properTime), topology))) (geometry : Constitution(location, joint(topology, metric))) (potentials : Constitution(joint(em, gravity), joint(topology, metric))) . ReducibleTo(spirit, particle) ∧ ReducibleTo(spirit, joint(location, joint(em, gravity))) ∧ ReducibleTo(spirit, joint(coincidence, properTime)))
@@ -1724,7 +1724,7 @@ SeparateOrSame(observed) = harmony
 
 概念与条件　[`localFormula`](../../PhilosophyLean/LanguageConstruction.lean#L5630)
 
-若质的相似对称，按 §118 把共同邻位分别同两个质的相似前项类相交、要求两交集相同，恰好得到逐质比较的局部同色关系。
+若质的相似对称，要求两个质分别处于彼此相邻的两个位置，并有一个共同邻位同两质各自的相似前项类相交后所得的交集相等，这就恰好给出逐质比较的局部同色关系。
 
 ~~~text
 ∀(A : 𝒰) (r, s : Rel(A)) . IsSymmetric(s) ⟶ localByClasses(s, Circle(r)) = LocalColour(r, s)
@@ -2676,7 +2676,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 推论　[`reversedVisualTest`](../../PhilosophyLean/LanguageConstruction.lean#L5869)
 
-反转 Er 后，感觉类全体相同，代回的 L6 也同真同假。
+固定阈值读法、计数、点上五维与齐性维数的判据。反转 Er 后，感觉类全体相同，§119 将 L6 展开的式 (5)（expressionFive）在反转前后同真同假。
 
 ~~~text
 ∀(E : 𝒰) (mode : Threshold) (c : Census(E)) (p : Rel(E)) (five : DzFive(ClassOf(E))) (dim : Homogeneous(ClassOf(E))) . senseFamily(mode, c, p) = senseFamily(mode, c, converse(p)) ∧ (expressionFive(mode, c, p, five, dim) ↔ expressionFive(mode, c, converse(p), five, dim))
@@ -2960,7 +2960,7 @@ L6 说按邻色关系排成的颜色体有齐性维数三。卡尔纳普让 Q �
 
 推论　[`projectedImage`](../../PhilosophyLean/LanguageConstruction.lean#L7037)
 
-时刻 t 的红色出现在第 t 线，蓝色只在第 1 线且只在 t 不等于 1 时出现。
+无论深度参数 d 怎样取，时刻 t 在第 r 线上看见颜色 b，当且仅当 r=t 且 b 是红色，或 r=1 且 b 是蓝色并且 t≠1。
 
 ~~~text
 ∀(d, t, r : ℕ) (b : 𝔹) . picture(d, t, r, b) ↔ r = t ∧ b = false ∨ r = 1 ∧ b = true ∧ t ≠ 1
@@ -3752,7 +3752,7 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 例证　[`twoIndices`](../../PhilosophyLean/LanguageConstruction.lean#L7877)
 
-用有序对分别记系统所属者和所谈者。从 i 转到 M，谈 i 的项由自身变为他人，谈 M 的项由他人变为自身，谈第三者 N 则两边都是他人。
+设 i、M、N 两两相异，有序对先记系统所属者，再记所谈者。从 i 转到 M，谈 i 的项由自身变为他人，谈 M 的项由他人变为自身，谈 N 的项两边都指他人。无论给各人怎样配色，把 i 谈自身那一项移到 M 的系统后，所谈者的颜色仍是 i 的颜色。
 
 ~~~text
 ∀(P, Q : 𝒰) (i, m, n : P) . i ≠ m ⟶ n ≠ i ⟶ n ≠ m ⟶ own(⟨i, i⟩) ∧ own(⟨m, m⟩) ∧ ¬own(counterpart(m, ⟨i, i⟩)) ∧ ¬own(⟨i, m⟩) ∧ counterpart(m, ⟨i, m⟩) = ⟨m, m⟩ ∧ ¬own(⟨i, n⟩) ∧ ¬own(counterpart(m, ⟨i, n⟩)) ∧ (∀(colour : P → Q) . colour(π₂(counterpart(m, ⟨i, i⟩))) = colour(i))
@@ -3968,13 +3968,13 @@ parity(0) = parity(2) ∧ ¬(∃(law : ℕ → ℕ) . ∀(a : ℕ) . law(parity(
 
 推论　[`exchanged`](../../PhilosophyLean/LanguageConstruction.lean#L8034)
 
-在可判同一的域内，只要有一条单向边，交换这两端的编号就能得到一个与原关系不同且同构的关系。
+在可判同一的域内，若原关系中有一条单向边，就有一个同域的关系与原关系不同而同构。
 
 ~~~text
 ∀(E : 𝒰) (inst : DecidableEq(E)) (r : Rel(E)) (x, y : E) . r(x, y) ⟶ ¬r(y, x) ⟶ (∃(s : Rel(E)) . r ≠ s ∧ Nonempty(RelationIso(r, s)))
 ~~~
 
-**范围**　比较的是同一底集上的两张关系表。各项更名后结构仍一致。
+**范围**　证明交换这条单向边两端的编号，便得到所需的第二张关系表。结论只要求有这样的表和同构。
 
 ### 3397
 

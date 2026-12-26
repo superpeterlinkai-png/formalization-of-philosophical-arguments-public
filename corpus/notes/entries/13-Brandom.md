@@ -72,7 +72,7 @@
 
 反例　[`dependence_among_reports`](../../PhilosophyLean/Brandom.lean#L546)
 
-每项报告都依赖另一项，仍可使从报告出发的任意有限链只到达报告。
+三项中可让 some(true) 是报告，none 不是报告，使每项报告都依赖另一项，而从报告出发的任意有限依赖链只到达报告。
 
 ~~~text
 ∃(report : Option(𝔹) → Prop) (link : Option(𝔹) → Option(𝔹) → Prop) . report(some(true)) ∧ ¬report(none) ∧ (∀(x : Option(𝔹)) . report(x) ⟶ (∃(y : Option(𝔹)) . y ≠ x ∧ link(x, y))) ∧ (∀(x, y : Option(𝔹)) . report(x) ⟶ Chain(link, x, y) ⟶ report(y))
@@ -936,7 +936,7 @@
 
 例证　[`shop`](../../PhilosophyLean/Brandom.lean#L1033)
 
-日光下对绿的反应完全准确，同一条非绿领带在店内引出肯定而在日光下没有。合看两处便不满足逐次可靠。
+可以在两种光照、两条领带的记录上作如下安排。日光下的肯定答复恰好对应绿色，既有肯定也有否定。一条领带在非日光下并不绿，却引出肯定，在日光下则得到否定。合看各次报告便不满足逐次可靠。
 
 ~~~text
 ∃(daylight, green, answer : 𝔹 × 𝔹 → Prop) . (∀(x : 𝔹 × 𝔹) . daylight(x) ⟶ (answer(x) ↔ green(x))) ∧ (∃(x : 𝔹 × 𝔹) . daylight(x) ∧ answer(x)) ∧ (∃(x : 𝔹 × 𝔹) . daylight(x) ∧ ¬answer(x)) ∧ (∃(x, y : 𝔹 × 𝔹) . ¬daylight(x) ∧ daylight(y) ∧ π₂(x) = π₂(y) ∧ answer(x) ∧ ¬green(x) ∧ ¬answer(y)) ∧ ¬reliable(mk(answer, ⊤, answer), green)
@@ -1044,7 +1044,7 @@
 
 反例　[`trailAndParticle`](../../PhilosophyLean/Brandom.lean#L1148)
 
-让两种报告的触发情形完全相同，雾迹能为粒子提供理由，大小推论却只跟粒子走。光看触发表不能分出哪项有这个后果。
+可使雾迹与粒子两种报告都在 true 情形触发、在 false 情形不触发。雾迹能给粒子报告提供理由，大小推论却只跟粒子走。因而光看触发表不能分出哪项有这个后果。
 
 ~~~text
 ∃(hit : 𝔹 → 𝔹 → Prop) (marksSmall : 𝔹 → Prop) (canDefend : 𝔹 → 𝔹 → Prop) . (∀(s : 𝔹) . hit(s, true) ↔ hit(s, false)) ∧ hit(true, true) ∧ ¬hit(false, true) ∧ canDefend(false, true) ∧ marksSmall(true) ∧ ¬marksSmall(false) ∧ ¬(∃(d : (𝔹 → Prop) → Prop) . ∀(c : 𝔹) . marksSmall(c) ↔ d(λ(s : 𝔹) . hit(s, c)))
@@ -1064,7 +1064,7 @@
 
 例证　[`localIndependence`](../../PhilosophyLean/Brandom.lean#L1131)
 
-保持另一概念可观察，目标概念的直接反应和推论地位可以分别有无。单有一项还不叫观察到。
+可给两个概念安排四种情形，每种都有某个概念可观察到。目标概念的直接反应和推论地位可分别有无。两项俱备时观察到它，只具其中任一项时都没有观察到它。
 
 ~~~text
 ∃(a : 𝔹 → 𝔹 → Ability(𝔹)) . (∀(i, j : 𝔹) . anchored(a(i, j))) ∧ (∀(i, j : 𝔹) . direct(a(i, j), true) ↔ i = true) ∧ (∀(i, j : 𝔹) . reasons(a(i, j), true) ↔ j = true) ∧ observes(a(true, true), true) ∧ ¬observes(a(true, false), true) ∧ ¬observes(a(false, true), true)
@@ -1088,7 +1088,7 @@
 
 例证　[`insulatedRegion`](../../PhilosophyLean/Brandom.lean#L1173)
 
-两组内容各自互推，一组能直接观察，一组不能。总体有观察用法，却没有从后一组通向前一组的有限链。
+可安排四项内容，每项都能进入理由实践，也各有另一项同它互推。其中有的可作观察报告，有的不能直接辨别，任何不能直接辨别的项都没有通到可直接辨别项的有限推论链。
 
 ~~~text
 ∃(a : Ability(𝔹 × 𝔹)) (edge : 𝔹 × 𝔹 → 𝔹 × 𝔹 → Prop) . anchored(a) ∧ (∀(x : 𝔹 × 𝔹) . reasons(a, x)) ∧ (∀(x : 𝔹 × 𝔹) . ∃(y : 𝔹 × 𝔹) . y ≠ x ∧ edge(x, y) ∧ edge(y, x)) ∧ (∃(x : 𝔹 × 𝔹) . ¬direct(a, x)) ∧ (∀(x, y : 𝔹 × 𝔹) . ¬direct(a, x) ⟶ direct(a, y) ⟶ ¬Chain(edge, x, y))
@@ -1120,7 +1120,7 @@
 
 反例　[`secondaryLimit`](../../PhilosophyLean/Brandom.lean#L1228)
 
-可让第二性质词恰好都配有显相说法，每项都需要别项，仍使从它们出发的全部推论留在第二性质范围。
+在 none、some(false)、some(true) 三项中可令 some(true) 属于第二性质而 none 不属于。第二性质词与配有显相说法的词逐项重合，每个第二性质词都需要某个别项，且从它沿需要关系成链所达的各项都属第二性质。
 
 ~~~text
 ∃(quality, look : Option(𝔹) → Prop) (needs : Option(𝔹) → Option(𝔹) → Prop) . quality(some(true)) ∧ ¬quality(none) ∧ (∀(x : Option(𝔹)) . quality(x) ↔ look(x)) ∧ (∀(x : Option(𝔹)) . quality(x) ⟶ (∃(y : Option(𝔹)) . y ≠ x ∧ needs(x, y))) ∧ (∀(x, y : Option(𝔹)) . quality(x) ⟶ Chain(needs, x, y) ⟶ quality(y))
@@ -1492,7 +1492,7 @@
 
 反例　[`jointUpdate`](../../PhilosophyLean/Brandom.lean#L1593)
 
-两种判断在空背景和每一项单独加入时完全一致，同时列入两项以后却有分歧。
+可以有两种判断，空背景下都成立，单独加入任一项也都成立，依次列入 true、false 两项后，第一种仍成立，第二种不成立。
 
 ~~~text
 ∃(a, b : List(𝔹) → Prop) . a([]) ∧ b([]) ∧ (∀(x : 𝔹) . a(x ∷ []) ∧ b(x ∷ [])) ∧ a(true ∷ false ∷ []) ∧ ¬b(true ∷ false ∷ [])
@@ -1592,7 +1592,7 @@
 
 推论　[`breakInWarrant`](../../PhilosophyLean/Brandom.lean#L1615)
 
-沿保留承诺的有限链，起点已有承诺和资格，终点无资格，则终点仍已承担，且某步由已承担并有资格走到无资格。
+若每个许可步骤都保留承诺，各项有无资格可判，且有有限链由已有承诺和资格的起点通到无资格的终点，则终点仍有承诺，且至少有一个许可步骤从既有承诺又有资格的项通到无资格的项。
 
 ~~~text
 ∀(C : 𝒰) (s : Score(C)) (step : C → C → Prop) . (∀(a, b : C) . step(a, b) ⟶ committed(s, a) ⟶ committed(s, b)) ⟶ (∀(inst : DecidablePred(entitled(s))) (p, q : C) . Chain(step, p, q) ⟶ committed(s, p) ⟶ entitled(s, p) ⟶ ¬entitled(s, q) ⟶ committed(s, q) ∧ (∃(a, b : C) . step(a, b) ∧ committed(s, a) ∧ entitled(s, a) ∧ ¬entitled(s, b)))
@@ -1860,7 +1860,7 @@
 
 推论　[`asymmetry`](../../PhilosophyLean/Brandom.lean#L1827)
 
-若每种性质的补性质都在域内，且每物都有两项互斥的缺失性质，那么性质都有反项，对象却都没有。
+若每种性质的补性质都在域内，且对每个对象都能取 p、q，使对象两者皆缺、没有对象能同时有 p 和 q（不要求 p≠q），则性质都有反项，对象却都没有。
 
 ~~~text
 ∀(P, A : 𝒰) (has : A → P → Prop) . (∀(p : P) . ∃(q : P) . ∀(x : A) . has(x, q) ↔ ¬has(x, p)) ⟶ (∀(x : A) . ∃(p, q : P) . ¬has(x, p) ∧ ¬has(x, q) ∧ (∀(z : A) . has(z, p) ⟶ ¬has(z, q))) ⟶ (∀(p : P) . ∃(q : P) . converseOf(λ(k : P) (x : A) . has(x, k), p, q)) ∧ (∀(x : A) . ¬(∃(y : A) . converseOf(has, x, y)))
@@ -2272,7 +2272,7 @@
 
 例证　[`surfaceOrder`](../../PhilosophyLean/Brandom.lean#L2642)
 
-零时已有长说法，短说法到一时才出现。两套安排中基本分类都已掌握，分析性用法或与它同时具备，或到一时才具备。
+可使长说法在时刻 0 已出现，短说法在 0 未出现而在 1 出现。规定分析性用法要求基本分类，两套安排中每一时刻所掌握的用法都连同所要求的用法一起掌握，有长说法时都掌握基本分类。两套安排下基本分类都从 0 首次掌握，分析性用法一套在 1 首次掌握，另一套在 0 首次掌握。
 
 ~~~text
 ∃(longForm, shortForm : ℕ → Prop) (master : 𝔹 → ℕ → 𝔹 → Prop) (requires : 𝔹 → 𝔹 → Prop) . longForm(0) ∧ ¬shortForm(0) ∧ shortForm(1) ∧ requires(true, false) ∧ (∀(route : 𝔹) (t : ℕ) . closedUnder(master(route, t), requires)) ∧ (∀(route : 𝔹) (t : ℕ) . longForm(t) ⟶ master(route, t, false)) ∧ earliest(master(true), false, 0) ∧ earliest(master(true), true, 1) ∧ earliest(master(false), false, 0) ∧ earliest(master(false), true, 0)
@@ -2748,7 +2748,7 @@
 
 例证　[`twoExtensions`](../../PhilosophyLean/Brandom.lean#L3113)
 
-使每段历史中定律都成立，无人处也成立。由此处扩大可及范围时，粗略分类仍会失效，细分后恢复。
+可让定律在所有历史中恒真，指定历史从无使用者，每段历史只要有实际实例就有使用者。从指定处看可及历史中的实际实例，以 true 为样本并只认可 true，粗分两项为同职时，起初有同职实例且全合格，扩大可及范围后这一判断失效。改为逐项分职，扩大后这一判断又成立。
 
 ~~~text
 ∃(users : Option(𝔹) → 𝟙 → Prop) (actual : Option(𝔹) → 𝔹 → Prop) (a, b : Option(𝔹) → Option(𝔹) → Prop) (law : Option(𝔹) → 𝟙 → Prop) . neverUsers(users, none) ∧ (∀(v : Option(𝔹)) (t : 𝔹) . actual(v, t) ⟶ users(v, ⋆)) ∧ constantInTime(law) ∧ (∀(w : Option(𝔹)) (i : 𝟙) . law(w, i)) ∧ (∀(v : Option(𝔹)) . a(none, v) ⟶ b(none, v)) ∧ distributed(virtualAt(a, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ ¬distributed(virtualAt(b, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ distributed(virtualAt(b, actual, none), id, true, λ(t : 𝔹) . t = true)
@@ -2848,7 +2848,7 @@
 
 推论　[`eventDilemma`](../../PhilosophyLean/Brandom.lean#L3168)
 
-若一切真实者都可命名，则一次真实事件可由真正的非动名词指到，或可由真正的动名词指到。
+若一切真实者都可由真正的名称指到，则对每一真实对象，或有某处的真正名称指到它而该名非动名词，或有某处的真正名称指到它而该名是动名词。
 
 ~~~text
 ∀(W, O, N : 𝒰) (real : O → Prop) (genuine, gerund : N → Prop) (ref : W → N → O → Prop) . reism(real, genuine, ref) ⟶ (∀(x : O) . real(x) ⟶ (∃(w : W) (n : N) . genuine(n) ∧ ref(w, n, x) ∧ ¬gerund(n)) ∨ (∃(w : W) (n : N) . genuine(n) ∧ ref(w, n, x) ∧ gerund(n)))
@@ -2880,7 +2880,7 @@
 
 反例　[`scienceAndNames`](../../PhilosophyLean/Brandom.lean#L2970)
 
-小域中已有两种科学描述且对象都可命名。加入一个描述重复、没有可能名称的对象，描述仍全在科学范围内，所测存在句全不变，普遍可命名性却失败。
+在三项的域上，可以使凡描述用语都在科学范围内，起明示作用的用语都不作描述，指定词 none 负责明示且在两种情形中都无指称。每个对象配有两种科学描述之一。小域已有描述不同的两项，且每项在某种情形下都能由真正名称指到。扩大到全域，一切仅按描述值判断的存在句都不变，普遍可命名性却不再成立。
 
 ~~~text
 ∃(practice : Use(Option(𝔹))) (sci : Option(𝔹) → Prop) (profile : Option(𝔹) → 𝔹) (small, genuine : Option(𝔹) → Prop) (ref : 𝔹 → Option(𝔹) → Option(𝔹) → Prop) . scientificScope(practice, sci) ∧ exclusive(practice) ∧ makesExplicit(practice, none) ∧ (∀(x : Option(𝔹)) . describes(practice, some(profile(x))) ∧ sci(some(profile(x)))) ∧ (∃(x, y : Option(𝔹)) . small(x) ∧ small(y) ∧ profile(x) ≠ profile(y)) ∧ (∀(w : 𝔹) . semanticRestriction(ref(w), λ(n : Option(𝔹)) . n = none)) ∧ (∀(p : 𝔹 → Prop) . (∃(x : Option(𝔹)) . small(x) ∧ p(profile(x))) ↔ (∃(x : Option(𝔹)) . ⊤ ∧ p(profile(x)))) ∧ reism(small, genuine, ref) ∧ ¬reism(λ(x : Option(𝔹)) . ⊤, genuine, ref)

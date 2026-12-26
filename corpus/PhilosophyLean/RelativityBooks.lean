@@ -1094,7 +1094,7 @@ theorem hero_families {C : Type} (usually : Prop) (home reasonable lost : C → 
 def permitsExclusion {W : Type} (allowed : (W → Prop) → Prop) (p : W → Prop) :=
   ∃ d, allowed d ∧ (∃ w, d w) ∧ ∀ w, d w → p w
 
-/-- §4.2 第 94–98 页，表 4.2、4.3。全表获准，另有一张非空许可表只保留内侧位置，且选择在每张许可表上都不受严格支配，就只能选 3。只保留内侧中的一部分也行，逐列严格占优会沿删列保留。此处直接给出许可，尚未从相互知识推出。 -/
+/-- §4.2 第 94–98 页，表 4.2、4.3。若全表获准，且有一张非空许可表只保留内侧位置，选择在每张许可表上都不受严格支配，那么只能选书中第 3 位（Lean 从 0 起算，a = 2）。只保留内侧中的一部分也行，逐列严格占优会沿删列保留。此处直接给出许可，尚未从相互知识推出。 -/
 theorem local_centre (allowed : (Spot → Prop) → Prop) (a : Spot)
     (allOpen : allowed (fun _ => True)) (trim : permitsExclusion allowed inner)
     (avoids : ∀ d, allowed d → Undominated sales d a) : a = 2 := by

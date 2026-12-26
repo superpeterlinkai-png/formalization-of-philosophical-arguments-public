@@ -10,6 +10,7 @@ from commentary import commentary_chapters, HERE, ROOT, entries, notes, read_lin
 from check_corpus import require
 
 ESSAYS = {
+    "Daodejing": {"DaodejingStudy": "DaodejingStudy"},
     "SongMing": {"SongMingStudy": "SongMingStudy"},
     "Weatherson": {"WeathersonStudy": "WeathersonStudy"},
     "Analects": {"AnalectsStudy": "AnalectsStudy"},

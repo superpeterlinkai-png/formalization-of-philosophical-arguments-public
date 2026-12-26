@@ -160,7 +160,7 @@
 
 推论　[`subjective_to_objective`](../../PhilosophyLean/HegelSpiritRight.lean#L1328)
 
-若意志可由空位设定一清单、外部尚未全满足它，且凡可自设的清单都能逐项用手段取得而保留既有目标项，则有一次实际起步及后续步骤使它满足。
+若主体能由未定目的进到自定清单，初始状态尚未满足它，且对他能设的每份清单、任一出发状态、单上任一项目，都可用一步行动取得该项并保留单上已有各项，就能从初始状态实际使用一次手段，再经零步或有限多步行动使原定清单得到满足。
 
 ~~~text
 ∀(A, X, W, M : 𝒰) (canSet : A → List(X) → Prop) (use : A → List(X) → W → M → W → Prop) (holds : W → X → Prop) (a : A) (goal : List(X)) (w : W) . Develops(Volition(canSet), mk(a, none), mk(a, some(goal))) ⟶ ¬Meets(holds, goal, w) ⟶ (∀(g : List(X)) . canSet(a, g) ⟶ (∀(u : W) (x : X) . x ∈ g ⟶ (∃(v : W) . Act(use, a, g, u, v) ∧ holds(v, x) ∧ (∀(y : X) . y ∈ g ⟶ holds(u, y) ⟶ holds(v, y))))) ⟶ Executable(use, holds, a, goal, w)
@@ -1008,7 +1008,7 @@
 
 推论　[`adjustment_or_return`](../../PhilosophyLean/HegelSpiritRight.lean#L2979)
 
-原权属不变而物转手后，凡保持权属并使持有合于权属的记录都等于按权属交付的结果。这个结果恰在原本持有合于权属时才是恢复原状。
+保持权属，把持有人记为 a（也容许原来就是 a）。此后凡保持这一权属并使持有合于权属的记录，都等于按权属交付的结果。交付后恰好恢复原记录，当且仅当原记录中持有合于权属。
 
 ~~~text
 ∀(A : 𝒰) (h : Holding(A)) (a : A) . (∀(k : Holding(A)) . title(k) = title(dispossess(h, a)) ⟶ hands(k) = title(k) ⟶ k = deliver(dispossess(h, a))) ∧ (deliver(dispossess(h, a)) = h ↔ hands(h) = title(h))
@@ -1280,7 +1280,7 @@
 
 推论　[`purpose_and_origin`](../../PhilosophyLean/HegelSpiritRight.lean#L3298)
 
-若目的清单可自设、起先未满足且各项目都能逐项实现并保持已成项，则存在一份经该主体实行而达到目标的历程，唯凭终态还认不出这种来历。
+若主体由未定目的进到自定清单 g，初始状态未满足 g，且对该主体能设的每份清单、每一出发状态、清单内每个项目，都有主体的一步行动能实现该项并保留单上已实现的各项，则有一份历程记载该主体从初始状态实行 g 且终态满足 g，单凭终态却不能判明历程是否出自这样的实行。
 
 ~~~text
 ∀(A, X, W, M : 𝒰) (can : A → List(X) → Prop) (use : A → List(X) → W → M → W → Prop) (holds : W → X → Prop) (a : A) (g : List(X)) (w : W) . Develops(Volition(can), mk(a, none), mk(a, some(g))) ⟶ ¬Meets(holds, g, w) ⟶ (∀(goal : List(X)) . can(a, goal) ⟶ (∀(u : W) (x : X) . x ∈ goal ⟶ (∃(v : W) . Act(use, a, goal, u, v) ∧ holds(v, x) ∧ (∀(y : X) . y ∈ goal ⟶ holds(u, y) ⟶ holds(v, y))))) ⟶ (∃(h : History(W)) . DoneBy(use, holds, a, g, w, h) ∧ Meets(holds, g, result(h))) ∧ ¬Expresses(result, DoneBy(use, holds, a, g, w))
@@ -1516,7 +1516,7 @@
 
 例证　[`limited_injury`](../../PhilosophyLean/HegelSpiritRight.lean#L3590)
 
-两种规则都使甲不能有指定一物。在危险已定、只剩一种救命办法的例子中，若按甲还能否有别物来界定限制，一种规则容救济，另一种不容。
+任取不同的甲乙两人。可以给两物的归属订两种规则，两者都不允许甲持有第一物。设危险既成，唯一的办法可行、能救命却不合原有权属，并以甲仍可持有某物表示侵害范围有限，则一种规则下许可救济，另一种不许可。
 
 ~~~text
 ∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ (∃(u, v : (𝔹 → Option(A)) → Prop) . (∀(f : 𝔹 → Option(A)) . u(f) ⟶ f(false) ≠ some(a)) ∧ (∀(f : 𝔹 → Option(A)) . v(f) ⟶ f(false) ≠ some(a)) ∧ ([permitted : ((𝔹 → Option(A)) → Prop) → Prop ≔ λ(rule : (𝔹 → Option(A)) → Prop) . Relief(λ(x : 𝟙) . ⊤, λ(x : 𝟙) . ⊤, λ(x : 𝟙) . ⊥, λ(x : 𝟙) . CanHold(rule, a), ⊤, ⋆)] permitted(u) ∧ ¬permitted(v)))
@@ -1616,7 +1616,7 @@
 
 反例　[`shared_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L3720)
 
-同一个主体能以自身人格为目标，也可赞同两种只支持已有主张者的裁断。两判有一判合权属，另一判支持自己且不合权属。
+对任意相异的甲乙和任一物，可安排甲先取得该物再转让给乙的一段权属经过，使甲能以自身人格为目标，也可赞同两种只支持已有主张者的裁断。一判合权属且不支持甲，另一判不合权属却支持甲。
 
 ~~~text
 ∀(A, X : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(x : X) . ∃(h : Holding(A)) (can : A → Aim(A) → Prop) (u, v : A → Prop) . HistoryOfClaim(a, b, x, h) ∧ Available(can, a, personality(a)) ∧ Endorsable(can, a, u) ∧ Endorsable(can, a, v) ∧ (∀(j : A) . u(j) ⟶ Claim(h, j)) ∧ (∀(j : A) . v(j) ⟶ Claim(h, j)) ∧ Resolves(h, u) ∧ ¬Resolves(h, v) ∧ v(a) ∧ ¬u(a))
@@ -2196,7 +2196,7 @@
 
 例证　[`possible_new_estate`](../../PhilosophyLean/HegelSpiritRight.lean#L4491)
 
-人在原家产有份，同时可另从无主物取得个人权属，但也有一条允许的历程结尾仍无权属。
+若原财产归该家庭，且甲是其成员，则就每一给定的物，甲在家产中有份，把该物另设为无人持有的无主物、甲意欲取得且取得条件获准，可以使这件物归甲个人。也有一条从该无主状态出发的允许历程，结尾仍无权属。
 
 ~~~text
 ∀(A, X : 𝒰) (h : Holding(Owner(A))) (kin : A → Prop) (a : A) . title(h) = some(household(kin)) ⟶ kin(a) ⟶ (∀(x : X) . [free : Holding(Owner(A)) ≔ Holding.mk(none, none)] [step : Holding(Owner(A)) → Prop ≔ Acquisition(free, Will.mk(person(a), some(x)), x, ⊤)] Share(h, a) ∧ (∃(k : Holding(Owner(A))) . step(k) ∧ title(k) = some(person(a))) ∧ (∃(k : Holding(Owner(A))) . Develops(λ(u, v : Holding(Owner(A))) . u = free ∧ step(v), free, k) ∧ title(k) = none))
@@ -2360,7 +2360,7 @@
 
 概念与条件　[`need_and_imitation`](../../PhilosophyLean/HegelSpiritRight.lean#L4656)
 
-从甲对某物的需要进到乙对另一物的需要，恰好既能沿模仿者的传递从甲到乙，又能沿手段联系从原物到另一物。
+从甲对物 x 的需要发展到乙对物 y 的需要，恰好既能循模仿关系从被模仿者一端由甲走到乙，又能沿手段联系从 x 走到 y。两条路径都容许零步。
 
 ~~~text
 ∀(A, X : 𝒰) (copies : A → A → Prop) (means : X → X → Prop) (a, b : A) (x, y : X) . Develops(Demand(copies, means), ⟨a, x⟩, ⟨b, y⟩) ↔ Develops(λ(i, j : A) . copies(j, i), a, b) ∧ Develops(means, x, y)
@@ -2524,7 +2524,7 @@
 
 反例　[`supply_and_title`](../../PhilosophyLean/HegelSpiritRight.lean#L4873)
 
-不同双方说定转让而未交付时，若供给记作物在谁手中，买方对卖方的依赖可始终不变。即便合看持有与这种供给，仍读不出权属是否已归买方。
+设买卖双方相异，物原在卖方手里，契约转让已成而尚未交付。只把买方记作需用此物的人、把握有实物者记作供给者，转让前后买方都依赖卖方。合看持有与这种供给仍读不出权属是否已归买方。
 
 ~~~text
 ∀(A, X : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∀(x : X) . [need : A → X → Prop ≔ λ(i : A) (y : X) . i = buyer(d) ∧ y = x] [make : Holding(A) → A → X → Prop ≔ λ(u : Holding(A)) (i : A) (y : X) . hands(u) = some(i) ∧ y = x] Source(need, make(h), buyer(d), seller(d)) ∧ Source(need, make(k), buyer(d), seller(d)) ∧ ¬Expresses(λ(u : Holding(A)) . ⟨hands(u), make(u)⟩, λ(u : Holding(A)) . title(u) = some(buyer(d))))
@@ -2662,7 +2662,7 @@
 
 > in der Form der Rache
 
-法作为法律取得独立于特殊意愿的现实性，由公共权力适用于个案。若只把原来的报复过程加上官署名称，过程改变了吗。实际裁判还须有可判的资料和落实判项的步骤。
+§220 说受侵害的普遍者在法院中取得现实性，接替受害一方追诉、惩治犯罪。黑格尔由此说明私人报复中的偶然性如何消去，刑罚中法律如何恢复其效力。下文分别模拟保留报复规则的循环、据以裁判的公示和交付后权属与持有的一致。
 
 ### 1335
 
@@ -2692,7 +2692,7 @@
 
 推论　[`executed_order`](../../PhilosophyLean/HegelSpiritRight.lean#L5032)
 
-对已让与、原由不同的卖方持有的物，资料足以公示权属时可依此裁给买方、排除卖方。按主张人名单原不能判准，交付后却能判准，且重做交付不再改变记录。
+设买卖双方相异，物原在卖方手里，已经让与而未交付。凡资料足以公示权属，就有同一条据此裁判的规则，对每份持有记录都能判准，且在本案中裁给买方、排除卖方。依主张人名单裁断此案，交付前判不准，交付后可以判准，重做交付也不再改变记录。
 
 ~~~text
 ∀(A, Y : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∀(view : Holding(A) → Y) . PublicTitle(view) ⟶ (∃(court : Y → A → Prop) . (∀(u : Holding(A)) . Resolves(u, court(view(u)))) ∧ court(view(k), buyer(d)) ∧ ¬court(view(k), seller(d)) ∧ ¬Resolves(k, Claim(k)) ∧ Resolves(deliver(k), Claim(deliver(k))) ∧ deliver(deliver(k)) = deliver(k)))
@@ -4112,7 +4112,7 @@
 
 推论　[`turnout`](../../PhilosophyLean/HegelSpiritRight.lean#L6893)
 
-仅另一方有人弃投，弃投数不超该方人数时，一方本少却在实际票数上严格胜出，恰要求它本少且对方弃投数超过原票差。
+设一方全员投票，对方弃投数从零到该方人数。前者人数较少却在实际票数上严格胜出，当且仅当前者人数较少且对方弃投数超过双方原有人数之差。
 
 ~~~text
 ∀(bloc, other, abstain : ℕ) . abstain ≤ other ⟶ (bloc < other ∧ other ∸ abstain < bloc ↔ bloc < other ∧ other ∸ bloc < abstain)
