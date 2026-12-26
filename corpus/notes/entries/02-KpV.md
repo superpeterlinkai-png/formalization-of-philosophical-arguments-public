@@ -92,7 +92,7 @@
 
 推论　[`practicalCause`](../../PhilosophyLean/KantCritiques.lean#L2064)
 
-若形式条件和法则效力成立，立法者算原因，理论认识要有直观，直观所及属现象，则有一个立法的原因，既不列作自然前因，也不满足所设理论认识。
+在给定立法结构中，设形式作为立法根据时不属现象，法则又对每个主体和每种好恶条件都有效。若凡立法根据都算原因，理论认识均要有直观，直观所及都属现象，则有一项既是原因又是立法根据，既不列作自然前因，也不为这一理论认识所知。
 
 ~~~text
 ∀(A, I, X : 𝒰) (c : Account(A, I, X)) . RationalForm(c) ⟶ Universal(valid(rule(c))) ⟶ (∀(cause, intuition, known : X → Prop) . (∀(x : X) . legislates(c, x) ⟶ cause(x)) ⟶ (∀(x : X) . known(x) ⟶ intuition(x)) ⟶ (∀(x : X) . intuition(x) ⟶ appears(c, x)) ⟶ (∃(x : X) . cause(x) ∧ legislates(c, x) ∧ ¬antecedent(c, x) ∧ ¬known(x)))

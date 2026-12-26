@@ -328,7 +328,7 @@ finalGround(true) ∧ everyGroundConditioned(false) ∧ (∀(b : 𝔹) . ¬(fina
 
 推论　[`restrictLaw`](../../PhilosophyLean/KantCritiques.lean#L153)
 
-若必然命题全获准使用，给定一般因果律和把变化归入该律的两份证明，可造一份关于变化的证明。它独立当且仅当两份都独立，纯粹还须概念不含经验成分。
+给定一般因果律和把变化归入该律的两份证明。若所有必然命题都获准使用，便能构造一份“每个变化都有原因”的证明。它独立于经验，当且仅当两份证明都独立。无论怎样判定概念有无经验成分，它纯粹当且仅当两份证明都独立且概念不含经验成分。
 
 ~~~text
 ∀(W : 𝒰) (w : W) (L : (W → Prop) → Prop) (X : 𝒰) (rule, change, caused : W → X → Prop) (law : Ground(w, L, applies(rule, caused))) (inc : Ground(w, L, applies(change, rule))) . (∀(q : W → Prop) . Necessary(q) ⟶ L(q)) ⟶ (∃(t : Ground(w, L, applies(change, caused))) . (Independent(t) ↔ Independent(law) ∧ Independent(inc)) ∧ (∀(e : Prop) . Pure(t, e) ↔ (Independent(law) ∧ Independent(inc)) ∧ ¬e))
@@ -976,7 +976,7 @@ UniqueJoin(joins) ∧ ¬TwoSides(joins) ∧ ThreeSides(joins)
 
 推论　[`noUnrestrictedUse`](../../PhilosophyLean/KantCritiques.lean#L3499)
 
-若有效性要求指向对象，指向对象又要求有相合的直观，只须有一个所思概念缺少一切相合直观，就不能让所思的一概有效。
+若概念有效就须指向对象，指向对象又要求有与该概念相合的直观已被给予，那么，只要有一个所思的概念同任何已给予的直观都不相合，就不能说凡所思的概念都有效。
 
 ~~~text
 ∀(I, C : 𝒰) (given : I → Prop) (thought : C → Prop) (matchesObject : I → C → Prop) (refers, valid : C → Prop) . (∀(c : C) . valid(c) ⟶ refers(c)) ⟶ (∀(c : C) . refers(c) ⟶ (∃(i : I) . given(i) ∧ matchesObject(i, c))) ⟶ (∃(c : C) . thought(c) ∧ (∀(i : I) . given(i) ⟶ ¬matchesObject(i, c))) ⟶ ¬(∀(c : C) . thought(c) ⟶ valid(c))
@@ -1268,7 +1268,7 @@ Mirrors(category, rowOf) ∧ Mirrors(λ(f : Function) . permuteRelation(category
 
 例证　[`soleRouteIsNotDemand`](../../PhilosophyLean/KantCritiques.lean#L3741)
 
-可以让合格途径只有真值“真”这一项，同时在一种情形要求演绎而在另一种不要求。
+可把真假两项中的“真”设为唯一合格途径，并在“真”这一项要求演绎，在“假”这一项不要求。
 
 ~~~text
 ∃(legal, required : 𝔹 → Prop) . (∃(k : 𝔹) . legal(k)) ∧ (∀(k : 𝔹) . legal(k) ⟶ k = true) ∧ required(true) ∧ ¬required(false)
@@ -2320,7 +2320,7 @@ Mirrors(λ(f : Function) . switchQuantity(category(f)), λ(c : Category) . rowOf
 
 推论　[`threshold`](../../PhilosophyLean/KantCritiques.lean#L5701)
 
-在非对称的强弱关系下，若每个正度都能再减弱，阈值为正，而阈下记录与零的记录相同，则任意加工这种记录都不能准确判零。
+设强弱关系非对称，每个正度之下都有一个严格较弱的正度，阈值为正。若阈下所有度的记录都与零度相同，任意加工这些记录，都不能仅凭加工结果逐一判准是否为零。
 
 ~~~text
 ∀(D, E : 𝒰) (zero, limit : D) (weaker : D → D → Prop) . (∀(a, b : D) . weaker(a, b) ⟶ ¬weaker(b, a)) ⟶ (∀(d : D) . weaker(zero, d) ⟶ (∃(c : D) . weaker(zero, c) ∧ weaker(c, d))) ⟶ weaker(zero, limit) ⟶ (∀(record : D → E) . (∀(d : D) . weaker(d, limit) ⟶ record(d) = record(zero)) ⟶ (∀(F : 𝒰) (process : E → F) . ¬FormCriterion(λ(d : D) . process(record(d)), λ(d : D) . d = zero)))

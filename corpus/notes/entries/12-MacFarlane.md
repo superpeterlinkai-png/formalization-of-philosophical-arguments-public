@@ -2344,7 +2344,7 @@ fred(false) ∧ ¬fred(true)
 
 概念与条件　[`closedReport`](../../PhilosophyLean/Assessment.lean#L2421)
 
-把世界与时间合成一点，闭合的知识报告遍取赋值，与在使用处取实际点、评估处取相关范围直接检验等价。
+给定一个可用的赋值 d。把世界与时间合成一点，对任一使用语境和评估语境，闭合的知识报告遍取赋值，与在使用处取实际点、评估处取相关范围直接检验等价。
 
 ~~~text
 ∀(W, C, D : 𝒰) (p : (W → Prop) → W → Prop) (bel : W → (W → Prop) → Prop) (exclude : W → W → Prop) (point : C → W) (rangeAt : C → W → Prop) (d : D) (u, a : C) . close(point, λ(x : C) . ⋆, rangeAt, λ(x : W) (x′ : 𝟙) (s : W → Prop) (x′′ : D) . atIndex(p, bel, exclude, x, s), u, a) ↔ report(p, bel, exclude, point, rangeAt, u, a)

@@ -2008,7 +2008,7 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 反例　[`free_cases_insufficient`](../../PhilosophyLean/RelativityBooks.lean#L3810)
 
-可令两种情形都有同一共同首选，满足上述两条保证。自由处都有可辨道德，却仍有情形不具备。
+在这张二值表中，真是共同首选。凡协调自由之处，若某项是共同首选，人人都照此行动。凡有共同首选且人人照此行动之处，就有可辨的道德。因此凡自由处都有可辨的道德，却并非每种情形各地都具备。
 
 ~~~text
 [holds : 𝔹 → 𝔹 → 𝔹 → Prop ≔ λ(w, c, n : 𝔹) . w = true ∧ n = true] [free : 𝔹 → 𝔹 → Prop ≔ λ(w, c : 𝔹) . w = true] [pref : 𝔹 → 𝔹 → 𝔹 → Prop ≔ λ(i, a, b : 𝔹) . a = true ∧ b = false] [act : 𝔹 → 𝔹 → 𝔹 → 𝔹 ≔ λ(w, c, i : 𝔹) . w] jointBest(pref, true) ∧ (∀(w, c, a : 𝔹) . free(w, c) ⟶ jointBest(pref, a) ⟶ (∀(i : 𝔹) . act(w, c, i) = a)) ∧ (∀(w, c, a : 𝔹) . jointBest(pref, a) ⟶ (∀(i : 𝔹) . act(w, c, i) = a) ⟶ recognizable(holds, w, c)) ∧ (∀(w, c : 𝔹) . free(w, c) ⟶ recognizable(holds, w, c)) ∧ ¬necessaryEverywhere(holds)

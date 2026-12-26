@@ -8,7 +8,7 @@
 
 ### recalled
 
-[《人性论》T 1.1.7.8，SBN 21](<https://davidhume.org/texts/t/full>) · [正文第 17 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L17) · [Lean 第 73 行](../arguments/Hume.lean#L73)
+[《人性论》T 1.1.7.8，SBN 21](<https://davidhume.org/texts/t/full>) · [正文第 25 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L25) · [Lean 第 73 行](../arguments/Hume.lean#L73)
 
 > the three angles of a triangle are equal to each other
 
@@ -28,7 +28,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 ### ink
 
-[《人性论》T 1.2.1.4，SBN 27–28](<https://davidhume.org/texts/t/full>) · [正文第 23 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L23) · [Lean 第 82 行](../arguments/Hume.lean#L82)
+[《人性论》T 1.2.1.4，SBN 27–28](<https://davidhume.org/texts/t/full>) · [正文第 31 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L31) · [Lean 第 82 行](../arguments/Hume.lean#L82)
 
 > a spot of ink upon paper
 
@@ -46,7 +46,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 ### succession
 
-[《人性论》T 1.2.3.10，SBN 36–37](<https://davidhume.org/texts/t/full>) · [正文第 25 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L25) · [Lean 第 94 行](../arguments/Hume.lean#L94)
+[《人性论》T 1.2.3.10，SBN 36–37](<https://davidhume.org/texts/t/full>) · [正文第 33 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L33) · [Lean 第 94 行](../arguments/Hume.lean#L94)
 
 > time be not a sixth impression
 
@@ -66,7 +66,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 ### otherSource
 
-[《人类理解研究》VII，第二部，§60](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt>) · [正文第 59 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L59) · [Lean 第 6 行](../arguments/Hume.lean#L6)
+[《人类理解研究》VII，第二部，§60](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt>) · [正文第 67 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L67) · [Lean 第 6 行](../arguments/Hume.lean#L6)
 
 > if the first object had not been, the second never had existed
 
@@ -92,7 +92,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 ### evidence
 
-[1745 年《一位绅士致爱丁堡友人书》§26，回应第二项指控，第 426–427 页](<https://raw.githubusercontent.com/earlytexts/corpus/715f0cb3a15af3d965ba5ae52ae83a155802accd/data/works/hume/lg/1745.mit>) · [正文第 61 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L61) · [Lean 第 104 行](../arguments/Hume.lean#L104)
+[1745 年《一位绅士致爱丁堡友人书》§26，回应第二项指控，第 426–427 页](<https://raw.githubusercontent.com/earlytexts/corpus/715f0cb3a15af3d965ba5ae52ae83a155802accd/data/works/hume/lg/1745.mit>) · [正文第 69 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L69) · [Lean 第 104 行](../arguments/Hume.lean#L104)
 
 > supported by _moral Evidence_
 
@@ -112,7 +112,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 ### heat
 
-[《人性论》T 1.3.15.9，第七条，SBN 174](<https://davidhume.org/texts/t/full>) · [正文第 69 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L69) · [Lean 第 128 行](../arguments/Hume.lean#L128)
+[《人性论》T 1.3.15.9，第七条，SBN 174](<https://davidhume.org/texts/t/full>) · [正文第 77 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L77) · [Lean 第 128 行](../arguments/Hume.lean#L128)
 
 > it degenerates into pain
 
@@ -130,7 +130,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 ### assistance
 
-[《人性论》T 1.3.15.10，第八条，SBN 174–175](<https://davidhume.org/texts/t/full>) · [正文第 69 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L69) · [Lean 第 142 行](../arguments/Hume.lean#L142)
+[《人性论》T 1.3.15.10，第八条，SBN 174–175](<https://davidhume.org/texts/t/full>) · [正文第 77 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L77) · [Lean 第 142 行](../arguments/Hume.lean#L142)
 
 > is not the sole cause of that effect
 
@@ -150,7 +150,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 ### faces
 
-[《人性论》T 1.3.11.6、12–13，SBN 125–130](<https://davidhume.org/texts/t/full>) · [正文第 73 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L73) · [Lean 第 118 行](../arguments/Hume.lean#L118)
+[《人性论》T 1.3.11.6、12–13，SBN 125–130](<https://davidhume.org/texts/t/full>) · [正文第 81 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L81) · [Lean 第 118 行](../arguments/Hume.lean#L118)
 
 > Four sides are suppos'd in the present case to have the same figure
 
@@ -168,7 +168,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### editions
 
-[《人性论》T 1.3.13.6，SBN 146](<https://davidhume.org/texts/t/full>) · [正文第 75 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L75) · [Lean 第 265 行](../arguments/Hume.lean#L265)
+[《人性论》T 1.3.13.6，SBN 146](<https://davidhume.org/texts/t/full>) · [正文第 83 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L83) · [Lean 第 265 行](../arguments/Hume.lean#L265)
 
 > the fidelity of Printers and Copists
 
@@ -186,7 +186,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### diminishing
 
-[《人性论》T 1.4.1.6，SBN 182–183](<https://davidhume.org/texts/t/full>) · [正文第 77 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L77) · [Lean 第 158 行](../arguments/Hume.lean#L158)
+[《人性论》T 1.4.1.6，SBN 182–183](<https://davidhume.org/texts/t/full>) · [正文第 85 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L85) · [Lean 第 158 行](../arguments/Hume.lean#L158)
 
 > No finite object can subsist under a decrease repeated in infinitum
 
@@ -206,7 +206,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### appendix
 
-[《人性论》附录 20–21，SBN 635–636](<https://davidhume.org/texts/t/full>) · [正文第 89 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L89) · [Lean 第 17 行](../arguments/Hume.lean#L17)
+[《人性论》附录 20–21，SBN 635–636](<https://davidhume.org/texts/t/full>) · [正文第 97 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L97) · [Lean 第 17 行](../arguments/Hume.lean#L17)
 
 > the mind never perceives any real connexion among distinct existences
 
@@ -226,7 +226,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### traces
 
-[《论激情》P 1.10–12，Bea 4](<https://davidhume.org/texts/p/full>) · [正文第 105 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L105) · [Lean 第 169 行](../arguments/Hume.lean#L169)
+[《论激情》P 1.10–12，Bea 4](<https://davidhume.org/texts/p/full>) · [正文第 113 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L113) · [Lean 第 169 行](../arguments/Hume.lean#L169)
 
 > the vibrations still retain some sound
 
@@ -246,7 +246,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### rowers
 
-[《人性论》III.ii.2，T 3.2.2.10，SBN 490](<https://davidhume.org/texts/t/full>) · [正文第 127 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L127) · [Lean 第 33 行](../arguments/Hume.lean#L33)
+[《人性论》III.ii.2，T 3.2.2.10，SBN 490](<https://davidhume.org/texts/t/full>) · [正文第 135 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L135) · [Lean 第 33 行](../arguments/Hume.lean#L33)
 
 > Two men, who pull the oars of a boat
 
@@ -272,7 +272,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### water
 
-[《道德原则研究》M 3.4–6，SBN 184–185](<https://davidhume.org/texts/m/full>) · [正文第 133 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L133) · [Lean 第 181 行](../arguments/Hume.lean#L181)
+[《道德原则研究》M 3.4–6，SBN 184–185](<https://davidhume.org/texts/m/full>) · [正文第 141 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L141) · [Lean 第 181 行](../arguments/Hume.lean#L181)
 
 > a property in water, none in land
 
@@ -292,7 +292,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### rivers
 
-[《道德原则研究》所附《对话》M D.26，SBN 333](<https://davidhume.org/texts/m/full>) · [正文第 141 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L141) · [Lean 第 194 行](../arguments/Hume.lean#L194)
+[《道德原则研究》所附《对话》M D.26，SBN 333](<https://davidhume.org/texts/m/full>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L149) · [Lean 第 194 行](../arguments/Hume.lean#L194)
 
 > the same principle of gravity
 
@@ -312,7 +312,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### vessel
 
-[《论原始契约》OC 24，Miller 475](<https://davidhume.org/texts/empl2/full>) · [正文第 151 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L151) · [Lean 第 45 行](../arguments/Hume.lean#L45)
+[《论原始契约》OC 24，Miller 475](<https://davidhume.org/texts/empl2/full>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L159) · [Lean 第 45 行](../arguments/Hume.lean#L45)
 
 > by remaining in a vessel, freely consents
 
@@ -330,7 +330,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### petition
 
-[《理想共和国的构想》IPC 11–16，Mil 517](<https://davidhume.org/texts/empl2/full>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L157) · [Lean 第 207 行](../arguments/Hume.lean#L207)
+[《理想共和国的构想》IPC 11–16，Mil 517](<https://davidhume.org/texts/empl2/full>) · [正文第 165 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L165) · [Lean 第 207 行](../arguments/Hume.lean#L207)
 
 > if five counties concur in the same order
 
@@ -348,7 +348,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### counties
 
-[同篇 IPC 7–11，Mil 516–517](<https://davidhume.org/texts/empl2/full>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L159) · [Lean 第 223 行](../arguments/Hume.lean#L223)
+[同篇 IPC 7–11，Mil 516–517](<https://davidhume.org/texts/empl2/full>) · [正文第 167 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L167) · [Lean 第 223 行](../arguments/Hume.lean#L223)
 
 > the greater number of counties deciding the question
 
@@ -368,7 +368,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### brokers
 
-[《论贸易的猜忌》JT 6，Mil 330–331](<https://davidhume.org/texts/empl2/full>) · [正文第 167 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L167) · [Lean 第 235 行](../arguments/Hume.lean#L235)
+[《论贸易的猜忌》JT 6，Mil 330–331](<https://davidhume.org/texts/empl2/full>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L175) · [Lean 第 235 行](../arguments/Hume.lean#L235)
 
 > the brokers, and factors, and carriers of others
 
@@ -388,7 +388,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### innocentPreferences
 
-[《论趣味的标准》ST 28–30，Miller 243–244](<https://davidhume.org/texts/empl1/full>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L175) · [Lean 第 55 行](../arguments/Hume.lean#L55)
+[《论趣味的标准》ST 28–30，Miller 243–244](<https://davidhume.org/texts/empl1/full>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L183) · [Lean 第 55 行](../arguments/Hume.lean#L55)
 
 > Such preferences are innocent and unavoidable
 
@@ -408,7 +408,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### influence
 
-[《人类理解研究》E 11.28，SBN 147](<https://davidhume.org/texts/e/full>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L195) · [Lean 第 244 行](../arguments/Hume.lean#L244)
+[《人类理解研究》E 11.28，SBN 147](<https://davidhume.org/texts/e/full>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L203) · [Lean 第 244 行](../arguments/Hume.lean#L244)
 
 > ought to have no influence
 
@@ -428,7 +428,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### clay
 
-[《论灵魂不朽》IS 5，Mil 591–592](<https://davidhume.org/texts/is>) · [正文第 213 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L213) · [Lean 第 279 行](../arguments/Hume.lean#L279)
+[《论灵魂不朽》IS 5，Mil 591–592](<https://davidhume.org/texts/is>) · [正文第 221 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L221) · [Lean 第 279 行](../arguments/Hume.lean#L279)
 
 > a kind of paste or clay
 
@@ -446,7 +446,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### dissolution
 
-[《论灵魂不朽》IS 30–33，Mil 596](<https://davidhume.org/texts/is>) · [正文第 217 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L217) · [Lean 第 254 行](../arguments/Hume.lean#L254)
+[《论灵魂不朽》IS 30–33，Mil 596](<https://davidhume.org/texts/is>) · [正文第 225 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L225) · [Lean 第 254 行](../arguments/Hume.lean#L254)
 
 > by all rules of analogy
 

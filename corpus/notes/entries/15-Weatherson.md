@@ -1932,7 +1932,7 @@ A、B 各出一张箭头牌，只要有一张向上，双方各得一元，否�
 
 推论　[`notForcedUp`](../../PhilosophyLean/RelativityBooks.lean#L4299)
 
-若所说的知识能排除对手向下，逐列最优的向下出牌又获准，同时该知识要求一切获准出牌都向上，便不能有此知识。
+若有所说的知识就能排除对手向下，若自己向下在所留各列都最优便准许向下，而有所说的知识又要求一切获准出牌都向上，则不可能有此知识。
 
 ~~~text
 ∀(know : Prop) (domain, allowed : 𝔹 → Prop) . (know ⟶ ¬domain(false)) ⟶ (Best(arrow, domain, false) ⟶ allowed(false)) ⟶ (know ⟶ (∀(b : 𝔹) . allowed(b) ⟶ b = true)) ⟶ ¬know
@@ -2540,7 +2540,7 @@ Nash(true, true) ∧ Nash(false, false) ∧ human(true, true) > human(false, fal
 
 概念与条件　[`evidenceBoundary`](../../PhilosophyLean/RelativityBooks.lean#L4443)
 
-L 大于 9 时，接受与纳入通过筛选恰在 L 不超过 19，拒绝与排除通过恰在 L 不低于 19。
+L 大于 9 时，一项选择通过筛选，当且仅当接受并纳入且 L 不超过 19，或拒绝并排除且 L 不低于 19。
 
 ~~~text
 ∀(loss : ℤ) . 9 < loss ⟶ (∀(a, e : 𝔹) . screened(loss, a, e) ↔ a = true ∧ e = true ∧ loss ≤ 19 ∨ a = false ∧ e = false ∧ 19 ≤ loss)
@@ -3980,7 +3980,7 @@ infer(3, 4) ∧ infer(max(4, 3), 5) ∧ infer(max(3, 3), 4) ∧ ¬infer(max(3, 3
 
 推论　[`dominance_from_partition`](../../PhilosophyLean/RelativityBooks.lean#L833)
 
-可合用的两项前提若保证每个情形都有列出的归属格，且落在任一列出格时甲都严格胜乙，就有许可表让甲逐列严格胜乙。
+设两项前提可在同一张许可表上合用。若第一项保证情形的归属格在所列各格之中，第二项保证落入任一列出格的情形里甲都严格胜乙，则存在一张许可表，甲在表上逐列严格胜乙。
 
 ~~~text
 ∀(W, Act, I : 𝒰) (a, b : Act) (t : Table(Act, W)) (ok : (W → Prop) → Prop) (p, q : W → Prop) . UsableTogether(ok, p, q) ⟶ (∀(cell : W → I) (listed : I → Prop) . (∀(w : W) . p(w) ⟶ listed(cell(w))) ⟶ (∀(w : W) . q(w) ⟶ (∀(j : I) . listed(j) ⟶ cell(w) = j ⟶ t(b, w) < t(a, w))) ⟶ (∃(d : W → Prop) . ok(d) ∧ StrictlyBeats(t, d, a, b)))

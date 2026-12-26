@@ -2328,7 +2328,7 @@
 
 例证　[`choiceOfTests`](../../PhilosophyLean/Brandom.lean#L2303)
 
-只查一项时形容词样本与非形容词相合。加入另一项后分开，并且所有新范围内的同类项都是形容词。
+可取两组检验，细检包含粗检的所有项目。形容词样本与一项非形容词在粗检下相合，在细检下不合。同这个样本在细检下相合的都是形容词，在粗检下相合的却并非全是形容词。
 
 ~~~text
 ∃(test : 𝔹 → 𝔹 × 𝔹 → Prop) (coarse, fine : 𝔹 → Prop) (adjective : 𝔹 × 𝔹 → Prop) (a, b : 𝔹 × 𝔹) . (∀(i : 𝔹) . coarse(i) ⟶ fine(i)) ∧ similar(test, coarse, a, b) ∧ ¬similar(test, fine, a, b) ∧ adjective(a) ∧ ¬adjective(b) ∧ (∀(t : 𝔹 × 𝔹) . similar(test, fine, a, t) ⟶ adjective(t)) ∧ ¬(∀(t : 𝔹 × 𝔹) . similar(test, coarse, a, t) ⟶ adjective(t))

@@ -952,7 +952,7 @@
 
 反例　[`two_defects`](../../PhilosophyLean/HegelSpiritRight.lean#L2927)
 
-若不同双方合意且物可让与，卖方同样持物，权属在卖方时可转让，原在买方时却不能由该卖方转让。即使连持有、权属、契约和所称价值一起给出，也不能总判断转让有效且实际等值。
+若买卖双方相异且都同意，契约已声明，标的可让与，则在卖方同样持物的两种状态中，权属在卖方时可按约转让，原在买方时却不能由该卖方转让。任取一个所称价值，即使同时给出持有、权属、契约和这个数值，也不能总判准转让是否既有效又实际等值。
 
 ~~~text
 ∀(A : 𝒰) (d : Pact(A)) . Agreed(d) ⟶ alienable(d) ⟶ seller(d) ≠ buyer(d) ⟶ (∀(v : ℕ) . [own : Holding(A) ≔ mk(some(seller(d)), some(seller(d)))] [other : Holding(A) ≔ mk(some(buyer(d)), some(seller(d)))] hands(own) = hands(other) ∧ Transfer(own, d, stipulate(own, d)) ∧ ¬(∃(k : Holding(A)) . Transfer(other, d, k)) ∧ ¬Expresses(λ(s : Holding(A) × ℕ) . ⟨π₁(s), ⟨d, v⟩⟩, λ(s : Holding(A) × ℕ) . Valid(π₁(s), d) ∧ π₂(s) = v))
@@ -1360,7 +1360,7 @@
 
 例证　[`circumstances_of_purchase`](../../PhilosophyLean/HegelSpiritRight.lean#L3405)
 
-两人已合意、物可转让且确在卖方手中并归他所有时，确有转让结果。若须知能够有效转让，则按相同权属保留的情形可作归属判断，仅按相同持有保留却不可。
+若买卖双方相异且都同意，契约已声明，标的可让渡、在卖方手中并归他所有，则有转让结果。把所需知道的事实限于能有效转让，保留权属相同的情形时可归责，仅保留持有相同的情形时却不可。
 
 ~~~text
 ∀(A : 𝒰) (d : Pact(A)) . Agreed(d) ⟶ alienable(d) ⟶ seller(d) ≠ buyer(d) ⟶ ([h : Holding(A) ≔ mk(some(seller(d)), some(seller(d)))] [fact : Holding(A) → 𝟙 → Prop ≔ λ(k : Holding(A)) (x : 𝟙) . ∃(v : Holding(A)) . Transfer(k, d, v)] [act : (Holding(A) → Prop) → Deed(𝟙) ≔ λ(view : Holding(A) → Prop) . AsDeed(λ(x : 𝟙) . ⊤, λ(x : 𝟙) . ⊤, view, fact, λ(x, x′ : 𝟙) . ⊤)] (∃(v : Holding(A)) . Transfer(h, d, v)) ∧ Imputed(act(λ(k : Holding(A)) . title(k) = title(h)), ⋆) ∧ ¬Imputed(act(λ(k : Holding(A)) . hands(k) = hands(h)), ⋆))
@@ -3352,7 +3352,7 @@
 
 推论　[`shared_principle`](../../PhilosophyLean/HegelSpiritRight.lean#L5769)
 
-若一项内容可分别由共同项加世俗资料、共同项加信仰资料判定，就恰可只看共同项。
+在全部三元组合上，一项内容既可由共同项与世俗资料判定，也可由共同项与信仰资料判定，当且仅当仅用共同项就能判定这一内容。
 
 ~~~text
 ∀(C, S, F : 𝒰) (content : C × (S × F) → Prop) . Expresses(civilView, content) ∧ Expresses(faithView, content) ↔ Expresses(π₁, content)
@@ -3544,7 +3544,7 @@
 
 例证　[`office_and_sale`](../../PhilosophyLean/HegelSpiritRight.lean#L5975)
 
-权属在合格者手里且另有不合格者时，两人必不同。若按可让渡财产办理，可作双方同意的交易并转移权属，使新权利人不再保证合格。
+设权属在合格的甲名下，乙却不合格，则甲乙必相异。可以订立买方为乙、双方均同意且已声明的契约，标的可让与，按约确有转让结果，却不能保证转让后的权利人总合格。
 
 ~~~text
 ∀(A : 𝒰) (h : Holding(A)) (fit : A → Prop) (a, b : A) . title(h) = some(a) ⟶ fit(a) ⟶ ¬fit(b) ⟶ a ≠ b ∧ (∃(d : Pact(A)) . buyer(d) = b ∧ Agreed(d) ∧ alienable(d) ∧ (∃(k : Holding(A)) . Transfer(h, d, k)) ∧ ¬(∀(k : Holding(A)) . Transfer(h, d, k) ⟶ (∀(i : A) . title(k) = some(i) ⟶ fit(i))))
@@ -3956,7 +3956,7 @@
 
 例证　[`acquired_then_contracted`](../../PhilosophyLean/HegelSpiritRight.lean#L974)
 
-从无主名义出发，出卖人就某物作可见的意志规定，再以双方同意的可让渡契约给另一个人。可使两人都有请求依据，在全体持有状态上只凭在手者不能判权，凭权属可判。
+从尚无权属的任一状态出发，若出卖人对标的物的意志规定可见，双方相异且都表示同意，契约已声明，标的又可让渡，则有先取得再转让的一对状态，转让后买卖双方都有提出请求的依据。就全部状态说，仅凭谁持物不能判权，凭权属可以。
 
 ~~~text
 ∀(A, X : 𝒰) (start : Holding(A)) . title(start) = none ⟶ (∀(w : Will(A, X)) (thing : X) (visible : Prop) . visible ⟶ (∀(d : Pact(A)) . self(w) = seller(d) ⟶ Agreed(d) ⟶ alienable(d) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(h, k : Holding(A)) . Acquisition(start, determine(abstractFrom(w), thing), thing, visible, h) ∧ Transfer(h, d, k) ∧ Claim(k, seller(d)) ∧ Claim(k, buyer(d)) ∧ ¬Adjudicates(hands[A:=A]) ∧ Adjudicates(title[A:=A]))))

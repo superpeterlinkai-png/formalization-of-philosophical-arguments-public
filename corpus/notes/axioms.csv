@@ -583,6 +583,15 @@ checks/Hume.lean,Recheck.HumeStudy.loss,
 checks/Hume.lean,Recheck.HumeStudy.bedside,
 checks/Hume.lean,Recheck.HumeStudy.condition,"propext, Classical.choice, Quot.sound"
 checks/Hume.lean,Recheck.HumeStudy.samePossibilities,"propext, Classical.choice, Quot.sound"
+checks/Hume.lean,Recheck.HumeStudy.linkedShades,
+checks/Hume.lean,Recheck.HumeStudy.oneDifference,"Classical.choice, propext, Quot.sound"
+checks/Hume.lean,Recheck.HumeStudy.twoAtStart,
+checks/Hume.lean,Recheck.HumeStudy.singleGap,"propext, Classical.choice, Quot.sound"
+checks/Hume.lean,Recheck.HumeStudy.locatedGap,"propext, Classical.choice, Quot.sound"
+checks/Hume.lean,Recheck.HumeStudy.possibleImage,
+checks/Hume.lean,Recheck.HumeStudy.correspondingOrigin,
+checks/Hume.lean,Recheck.HumeStudy.anotherImage,
+checks/Hume.lean,Recheck.HumeStudy.noCorrespondingImpression,
 checks/Husserl.lean,Recheck.HusserlStudy.Comparison.sameTerms,propext
 checks/Husserl.lean,Recheck.HusserlStudy.directionOfComparison,"propext, Classical.choice, Quot.sound"
 checks/Husserl.lean,Recheck.HusserlStudy.selfComparisons,"Quot.sound, propext"

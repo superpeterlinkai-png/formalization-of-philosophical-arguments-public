@@ -3896,7 +3896,7 @@ y 任取在 a 前面，每回只看从 y 起、到 a 以前的值。每一回都
 
 反例　[`emptyOnLine`](../../PhilosophyLean/FregeRussellBooks.lean#L11673)
 
-两端有先后的有理下段之间，即使开区间有界完备，在其中任一点也能造出最终振荡空而没有左极限的自映射。
+对任意两个有先后的有理下段以及它们之间开区间里的任一点，该区间有界完备，并且有一个从此区间到自身的映射，在该点最终振荡集为空，也没有左极限。
 
 ~~~text
 ∀(x, y : Point) . lt(x, y) ⟶ (∀(a : Line(x, y)) . BoundedComplete(prior[x:=x,y:=y]) ∧ (∃(g : Line(x, y) → Line(x, y)) . (∀(z : Line(x, y)) . ¬Swing(prior, prior, g, a, z)) ∧ ¬(∃(z : Line(x, y)) . Side(prior, prior, g, a, z))))
@@ -5572,7 +5572,7 @@ n 在从零起的后裔里，n 的后继也在。
 
 推论　[`incrementCancel`](../../PhilosophyLean/FregeRussellBooks.lean#L610)
 
-有这样的列时，两个归纳数若同后继就相等。
+若对象域里有一列按自然数编号、各项互异的对象，则任意两个归纳数，只要后继相同就相等。
 
 ~~~text
 ∀(A : 𝒰[u]) . Supply(λ(x : A) . ⊥) ⟶ (∀(n, m : Bundle(A)) . InductiveNumber(n) ⟶ InductiveNumber(m) ⟶ increment(n) = increment(m) ⟶ n = m)

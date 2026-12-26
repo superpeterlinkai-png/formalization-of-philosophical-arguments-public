@@ -396,7 +396,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 推论　[`revision_required`](../../PhilosophyLean/HegelSpiritRight.lean#L1460)
 
-若能到达一个给出不同值的位置，则初检不符。任一后来的符合方案只要仍承认这个新值，就必须改变最早的尺度。
+若从起点能到达一个给出不同值的位置，则起点的直接检验不符。任一符合的方案，只要承认这个新值，它的尺度就与起点的尺度不同。
 
 ~~~text
 ∀(I, X : 𝒰) (r : I → I → Prop) (v : I → X) (i, j : I) . Develops(r, i, j) ⟶ v(j) ≠ v(i) ⟶ ¬Fits(Immediate(r, v, i)) ∧ (∀(u : Trial(X)) . Fits(u) ⟶ knows(u, v(j)) ⟶ measure(u) ≠ measure(Immediate(r, v, i)))
@@ -672,7 +672,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 反例　[`residue`](../../PhilosophyLean/HegelSpiritRight.lean#L1742)
 
-可在两面之外保留一个不变标签。每个起点都能换面且都包含两面，但所收集的两面不足以认出标签，标签不同的两个指定位置也不能互达。
+在带标签的两面表中，每处都可换面，从每处都能收集到两面，单凭收集结果却不能判准标签是否为真。从标签真、面假的位置不能走到标签假、面假的位置。
 
 ~~~text
 Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, π₂, i, b)) ∧ ¬Expresses(Collected(Tagged, π₂), λ(i : 𝔹 × 𝔹) . π₁(i) = true) ∧ ¬Develops(Tagged, ⟨true, false⟩, ⟨false, false⟩)
