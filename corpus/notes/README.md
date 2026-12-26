@@ -2,7 +2,7 @@
 
 [十七篇著述与体系](../systems/README.md) · [编号总表](index.csv) · [原有定理名与定位对照](../data/reading_index.csv) · [校读证明](axioms.csv) · [4,737 条回译评阅](../NUMBERED_REVIEW.md)
 
-本编把 4,737 条命题按上下文排成 1,873 组。四位数字沿用基础库次序，字母开头的分章号取自[七章对照表](../../catalog/INDEX.md)。C01 至 C56 是基础库的选例。康德专题的 [Q01 至 Q21](../../studies/kant/correspondence/Index.md) 另编。
+本编把 4,737 条命题按上下文排成 1,873 组。四位数字沿用基础库次序，字母开头的分章号按[分章对照表](../../catalog/INDEX.md)查找。[中国哲学三章](../../catalog/CHINESE.md)另收 157 条。C01 至 C56 是基础库的选例。康德专题的 [Q01 至 Q21](../../studies/kant/correspondence/Index.md) 另编。
 
 每组先给版本和定位，接着说明原段中的例子或推理。每条再按公式给出中文读法，并列出该模型的取值、假定或未及之处。短引只供检索。有些地方保留原版的异文或排印错误。《概念文字》的图式可按式号和页图核对。[1150](entries/05-Enz.md#1150) 是本项目的辅助引理，没有另立一段黑格尔原文。
 
@@ -35,6 +35,19 @@
 | [胡塞尔](entries/21-Husserl.md) | 计数、意义、意向性、时间、身体与生活世界 | 19 | 23 |
 | [马克思](entries/22-Marx.md) | 价值形式、劳动、再生产与各卷的算例 | 35 | 49 |
 
+## 从原段到补充证明
+
+读原文时有些步骤需要另行计算。有些地方改动一个条件，才能看清这条条件在推理中的作用。下表各篇写明所据段落、补入的假定和证明的范围。
+
+| 对读 | 另作校验的细节 | 证明 |
+| --- | --- | ---: |
+| [亚里士多德](../systems/Aristotle.md) | [虹的弧、锯的材料与呼吸的条件](Aristotle.md) | 3 |
+| [笛卡尔](../systems/Descartes.md) | [两道虹弧的细表与内接三角形](Descartes.md) | 7 |
+| [斯宾诺莎](../systems/Spinoza.md) | [事物的持续、立约的条件和议事会的一票](Spinoza.md) | 4 |
+| [胡塞尔](../systems/Husserl.md) | [大小关系与判断的主词](Husserl.md) | 3 |
+| [罗素](../systems/Russell.md) | [记号与先后关系](RussellOrder.md) | 3 |
+| [卡尔纳普](../systems/Carnap.md) | [从物理条件到感觉、从测量到推论](CarnapExamples.md) | 4 |
+
 ## 版本、原书的编号和补充推演
 
 康德的[初版与再版](Kant-editions.md)和黑格尔的[正文、附释与转引](Hegel-editions.md)分别记录所据版本。黑格尔《法哲学原理》和《哲学科学全书》都有第 270 节。前者的长注谈给付、市民权与法权人格，后者的力学讨论涉及开普勒、牛顿和椭圆。
@@ -45,4 +58,4 @@
 
 维特根斯坦[全书 526 个编号](Tractatus-lines.md)按原顺序逐号释读，分别标出 309 条主库命题的入口。[字母与图线的版本差别](Tractatus.md)对读 1921 年德文、1922 年对页本和 1933 年重印本。参看[卡尔纳普的视野构造](Aufbau.md)、[麦克法兰的评估语境与撤回](Assess.md)、[布兰顿的火柴例子](Brandom.md)和[维勒曼、韦瑟森的交往与决策例](Inquiry.md)。
 
-校记所附 29 个模块的 983 项具名证明见[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。
+校记所附 35 个模块的 1,007 项具名证明见[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。

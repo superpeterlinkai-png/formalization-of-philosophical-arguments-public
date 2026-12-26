@@ -12,7 +12,7 @@
 
 > tout ensemble tristes et agréables
 
-可以同时使人悲伤且使人愉悦。
+有些曲调可以既悲伤又悦人。
 
 笛卡尔从乐曲引起的感受说到挽歌和悲剧，承认同一曲调可以既悲伤又悦人。
 
@@ -60,13 +60,13 @@
 
 **回译**　有一条始终不换方向的路线，给它配上一个目标方向可以相合，配上另一个则不合。
 
-**范围**　重构把目的地方向当成未给定的参数。原文只说走出去比停在林中好，未要求走到自己想去的地方。模型不含地形、到达时间和走出森林的概率。
+**范围**　重构把目的地方向当成未给定的参数。旅人不应轻易改向，即使目的地未如愿，到了别处境况也很可能好些。模型把方向设成始终不变。模型不含地形、到达时间和走出森林的概率。
 
 ## 山谷相随和卡特鲁斯所说的狮子
 
 ### valley
 
-[《第五沉思》，1641 年版第 80 页，山谷](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html>) · [正文第 83 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L83) · [Lean 第 100 行](../arguments/Descartes.lean#L100)
+[《第五沉思》，1641 年版第 80 页，山谷](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html>) · [正文第 89 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L89) · [Lean 第 100 行](../arguments/Descartes.lean#L100)
 
 > sive existant, sive non existant
 
@@ -84,7 +84,7 @@
 
 ### lion
 
-[卡特鲁斯《第一反驳》末段，Cousin 编法译本](<https://fr.wikisource.org/wiki/M%C3%A9ditations_M%C3%A9taphysiques/Premi%C3%A8res_objections,_faites_par_M._Caterus>) · [正文第 85 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L85) · [Lean 第 109 行](../arguments/Descartes.lean#L109)
+[卡特鲁斯《第一反驳》末段，Cousin 编法译本](<https://fr.wikisource.org/wiki/M%C3%A9ditations_M%C3%A9taphysiques/Premi%C3%A8res_objections,_faites_par_M._Caterus>) · [正文第 91 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L91) · [Lean 第 109 行](../arguments/Descartes.lean#L109)
 
 > un lion existant
 
@@ -104,13 +104,13 @@
 
 ### fixedOrder
 
-[《第六答辩》答第六组问题中关于自由及真善的质疑，三角形例](<https://fr.wikisource.org/wiki/M%C3%A9ditations_M%C3%A9taphysiques/R%C3%A9ponses_aux_Sixi%C3%A8mes_objections>) · [正文第 95 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L95) · [Lean 第 91 行](../arguments/Descartes.lean#L91)
+[《第六答辩》答第六组问题中关于自由及真善的质疑，三角形例](<https://fr.wikisource.org/wiki/M%C3%A9ditations_M%C3%A9taphysiques/R%C3%A9ponses_aux_Sixi%C3%A8mes_objections>) · [正文第 107 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L107) · [Lean 第 91 行](../arguments/Descartes.lean#L91)
 
 > cela est maintenant vrai, et il ne peut pas être autrement
 
 现在它为真，并且不能另有情形。
 
-与 1630 年 5 月致梅森两信合读。此处分别检验在既定安排中的不变与先于任何安排的约束。
+与编者系于 1630 年 5 月的致梅森信及一则残简合读。此处分别检验在既定安排中的不变与先于任何安排的约束。
 
 ~~~lean
 ∃ D P : Bool → Nat → Prop, (∀ d t, D d t ↔ P d t) ∧ (∀ t, P true t) ∧ ¬ (∀ d t, P d t)
@@ -124,7 +124,7 @@
 
 ### fifthRule
 
-[《哲学原理》II.50，第五条碰撞规则](<https://la.wikisource.org/wiki/Principia_philosophiae>) · [正文第 109 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L109) · [Lean 第 127 行](../arguments/Descartes.lean#L127)
+[《哲学原理》II.50，第五条碰撞规则](<https://la.wikisource.org/wiki/Principia_philosophiae>) · [正文第 121 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L121) · [Lean 第 127 行](../arguments/Descartes.lean#L127)
 
 > transferret ipsi tertiam partem sui motus
 
@@ -142,7 +142,7 @@
 
 ### sixthRule
 
-[《哲学原理》II.51，第六条碰撞规则](<https://la.wikisource.org/wiki/Principia_philosophiae>) · [正文第 111 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L111) · [Lean 第 132 行](../arguments/Descartes.lean#L132)
+[《哲学原理》II.51，第六条碰撞规则](<https://la.wikisource.org/wiki/Principia_philosophiae>) · [正文第 123 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L123) · [Lean 第 132 行](../arguments/Descartes.lean#L132)
 
 > cum tribus residuis reflecteretur
 
@@ -160,7 +160,7 @@
 
 ### differingExperiment
 
-[《方法谈》第六部分，AT VI 64–65](<https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Sixi%C3%A8me_partie>) · [正文第 113 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L113) · [Lean 第 13 行](../arguments/Descartes.lean#L13)
+[《方法谈》第六部分，AT VI 64–65](<https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Sixi%C3%A8me_partie>) · [正文第 125 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L125) · [Lean 第 13 行](../arguments/Descartes.lean#L13)
 
 > que leur événement ne soit pas le même
 
@@ -178,7 +178,7 @@
 
 ### bows
 
-[《气象学》第八讲，HF 从 8000 到 9800 的细表及其下段](<https://fr.wikisource.org/wiki/Les_M%C3%A9t%C3%A9ores_(%C3%A9d._Cousin)>) · [正文第 117 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L117) · [Lean 第 148 行](../arguments/Descartes.lean#L148)
+[《气象学》第八讲，HF 从 8000 到 9800 的细表及其下段](<https://fr.wikisource.org/wiki/Les_M%C3%A9t%C3%A9ores_(%C3%A9d._Cousin)>) · [正文第 129 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L129) · [Lean 第 148 行](../arguments/Descartes.lean#L148)
 
 > environ 17 minutes pour le demi-diamètre du soleil
 
@@ -198,7 +198,7 @@
 
 ### surfaces
 
-[《第四答辩》论圣餐，接触界面的解释](<https://fr.wikisource.org/wiki/M%C3%A9ditations_M%C3%A9taphysiques/R%C3%A9ponses_de_l%E2%80%99auteur_aux_quatri%C3%A8mes_objections>) · [正文第 125 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L125) · [Lean 第 118 行](../arguments/Descartes.lean#L118)
+[《第四答辩》论圣餐，接触界面的解释](<https://fr.wikisource.org/wiki/M%C3%A9ditations_M%C3%A9taphysiques/R%C3%A9ponses_de_l%E2%80%99auteur_aux_quatri%C3%A8mes_objections>) · [正文第 143 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L143) · [Lean 第 118 行](../arguments/Descartes.lean#L118)
 
 > rien n’est senti si ce n’est par contact
 
@@ -218,7 +218,7 @@
 
 ### wordsAndOccasions
 
-[《方法谈》第五部分，AT VI 56–57](<https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Cinqui%C3%A8me_partie>) · [正文第 133 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L133) · [Lean 第 27 行](../arguments/Descartes.lean#L27)
+[《方法谈》第五部分，AT VI 56–57](<https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Cinqui%C3%A8me_partie>) · [正文第 151 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L151) · [Lean 第 27 行](../arguments/Descartes.lean#L27)
 
 > répondre au sens de tout ce qui se dira
 
@@ -246,7 +246,7 @@
 
 ### pupil
 
-[《论灵魂的激情》I，第 44 条](<https://fr.wikisource.org/wiki/Les_Passions_de_l%E2%80%99%C3%A2me/Premi%C3%A8re_partie>) · [正文第 143 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L143) · [Lean 第 41 行](../arguments/Descartes.lean#L41)
+[《论灵魂的激情》I，第 44 条](<https://fr.wikisource.org/wiki/Les_Passions_de_l%E2%80%99%C3%A2me/Premi%C3%A8re_partie>) · [正文第 161 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L161) · [Lean 第 41 行](../arguments/Descartes.lean#L41)
 
 > si on pense seulement à élargir la prunelle
 
@@ -266,7 +266,7 @@
 
 ### attention
 
-[《论灵魂的激情》II.75，记住所遇新事物](<https://fr.wikisource.org/wiki/Les_Passions_de_l%E2%80%99%C3%A2me/Seconde_partie>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L149) · [Lean 第 162 行](../arguments/Descartes.lean#L162)
+[《论灵魂的激情》II.75，记住所遇新事物](<https://fr.wikisource.org/wiki/Les_Passions_de_l%E2%80%99%C3%A2me/Seconde_partie>) · [正文第 167 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L167) · [Lean 第 162 行](../arguments/Descartes.lean#L162)
 
 > ou bien aussi par l’application de notre entendement
 
@@ -282,9 +282,11 @@
 
 **范围**　取两次遇见新事物的场合。既未要求两途互斥，也未从必要条件反推专注保证记忆。
 
+## 选路、观剧和内心的满足
+
 ### illness
 
-[伊丽莎白致笛卡尔，1645 年 8 月 16 日，AT IV 268–270](<https://fr.wikisource.org/wiki/Correspondance_avec_%C3%89lisabeth/%C3%89lisabeth_%C3%A0_Descartes_-_La_Haye,_16_ao%C3%BBt_1645>) · [正文第 153 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L153) · [Lean 第 49 行](../arguments/Descartes.lean#L49)
+[伊丽莎白致笛卡尔，1645 年 8 月 16 日，AT IV 268–270](<https://fr.wikisource.org/wiki/Correspondance_avec_%C3%89lisabeth/%C3%89lisabeth_%C3%A0_Descartes_-_La_Haye,_16_ao%C3%BBt_1645>) · [正文第 179 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L179) · [Lean 第 49 行](../arguments/Descartes.lean#L49)
 
 > il y a des maladies
 
@@ -298,11 +300,11 @@
 
 **回译**　可有两个场合，遵行准则以能推理为条件，遵行又足以有满足。一处确实遵行，另一处既不能推理也没有这种满足，因而并非处处遵行。
 
-**范围**　这里的“遵行”指按全部要求行事。后一场合无满足是反例的取值，不能由欠缺推理一项直接推出。原信还区别力量受损和完全失能。
+**范围**　这里的“遵行”指按全部要求行事。只凭式中的两个条件句，推不出欠缺推理时就没有满足。伊丽莎白在信中另有明确判断，失去推理能力也就失去享有合理满足的能力。
 
 ### revisedRange
 
-[笛卡尔致伊丽莎白，1645 年 9 月 1 日，AT IV 280–287](<https://fr.wikisource.org/wiki/Correspondance_avec_%C3%89lisabeth/Descartes_%C3%A0_%C3%89lisabeth_-_Egmond,_1er_septembre_1645>) · [正文第 155 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L155) · [Lean 第 60 行](../arguments/Descartes.lean#L60)
+[笛卡尔致伊丽莎白，1645 年 9 月 1 日，AT IV 280–287](<https://fr.wikisource.org/wiki/Correspondance_avec_%C3%89lisabeth/Descartes_%C3%A0_%C3%89lisabeth_-_Egmond,_1er_septembre_1645>) · [正文第 181 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L181) · [Lean 第 60 行](../arguments/Descartes.lean#L60)
 
 > ne doit eſtre entendu que de ceux qui ont l’vſage libre de leur raiſon
 
@@ -330,7 +332,7 @@
 
 ### allies
 
-[1646 年 9 月致伊丽莎白，AT IV 485–494，论盟友](<https://fr.wikisource.org/wiki/Correspondance_avec_%C3%89lisabeth/Descartes_%C3%A0_%C3%89lisabeth_-_Egmond,_septembre_1646>) · [正文第 163 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L163) · [Lean 第 171 行](../arguments/Descartes.lean#L171)
+[1646 年 9 月致伊丽莎白，AT IV 485–494，论盟友](<https://fr.wikisource.org/wiki/Correspondance_avec_%C3%89lisabeth/Descartes_%C3%A0_%C3%89lisabeth_-_Egmond,_septembre_1646>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L189) · [Lean 第 171 行](../arguments/Descartes.lean#L171)
 
 > le droit des gens le diſpenſe de ſa promeſſe
 
@@ -350,7 +352,7 @@
 
 ### spring
 
-[1646 年 11 月致伊丽莎白，AT IV 528–533，谈泉水](<https://fr.wikisource.org/wiki/Correspondance_avec_%C3%89lisabeth/Descartes_%C3%A0_%C3%89lisabeth_-_Novembre_1646>) · [正文第 173 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L173) · [Lean 第 181 行](../arguments/Descartes.lean#L181)
+[1646 年 11 月致伊丽莎白，AT IV 528–533，谈泉水](<https://fr.wikisource.org/wiki/Correspondance_avec_%C3%89lisabeth/Descartes_%C3%A0_%C3%89lisabeth_-_Novembre_1646>) · [正文第 199 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Descartes.md?plain=1#L199) · [Lean 第 181 行](../arguments/Descartes.lean#L181)
 
 > on ne parle point des autres
 

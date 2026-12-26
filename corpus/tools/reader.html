@@ -215,7 +215,7 @@ mark{color:var(--ink);background:#dbad513d;border-bottom:2px solid var(--hot)}
 <button id="guide">读法</button><button class="wide" id="print">打印</button>
 </div></div><div id="progress"></div></header>
 <div id="sides">
-<aside id="authors" class="shelf"><div class="eyebrow">作者</div><nav id="books" aria-label="作者"></nav>
+<aside id="authors" class="shelf"><div class="eyebrow">作者与原典</div><nav id="books" aria-label="作者与原典"></nav>
 <div class="navfoot">正文、回译和 Lean 可离线阅读。原典链接需联网。</div></aside>
 <main id="main" tabindex="-1"><div id="lead"></div><div id="extrahead"></div><article></article><footer id="next"></footer></main>
 <aside class="shelf" id="contents"><div class="eyebrow">本章</div><nav id="local" aria-label="本章各节"></nav>
@@ -269,7 +269,7 @@ db.articles.forEach(a=>{
   const text=el.textContent;
   for(const b of el.querySelectorAll('[data-key]')){
    const k=b.dataset.key;
-   if(!lineMap[k])lineMap[k]={author:a.author,line,name};
+   if(!lineMap[k]||(a.concordance&&who(k)===a.author&&b.textContent.startsWith(db.cards[k].id+' · ')))lineMap[k]={author:a.author,line,name};
   }
   paragraphs.push({a:a.author,line,text,name});
  }
@@ -317,7 +317,9 @@ function route(){
   }
   const p=db.articles[current-1],q=db.articles[current+1];
   $('#next').innerHTML=(p?'<a href="#'+p.author+'">← '+p.name+'</a>':'')+btn('本章逐项对读','this')+btn('回到章首','top')+(q?'<a href="#'+q.author+'">'+q.name+' →</a>':'');
-  $('#all').textContent='本章逐项对读 · '+books(book).filter(k=>db.cards[k].gloss).length;
+  $('#all').textContent='本章逐项对读 · '+books(book).filter(k=>a.concordance||db.cards[k].gloss).length;
+  $('#mutations').hidden=!books(book).some(k=>db.cards[k].control);
+  $('#old').hidden=!!a.concordance;
   $('#old').textContent='本章证明索引 · '+books(book).length;
  }
  if(pane.open)pane.close();
@@ -445,8 +447,8 @@ function proof(k,from,scroll=0){
 }
 function showIndex(){
  view={type:'index'};
- const html='<div class="inline">'+toolsFor(book)+btn('本章逐项对读','this')+btn('反例检验','control')+btn('证明索引','list')+btn('全书校读专文','essaysAll')+'</div>'+
- '<h2>'+names[book]+'</h2>'+contents(book)+'<h2>作者</h2>'+navHTML;
+ const html='<div class="inline">'+toolsFor(book)+(articles[book].concordance?'':btn('本章逐项对读','this')+(books(book).some(k=>db.cards[k].control)?btn('反例检验','control'):'')+btn('证明索引','list'))+btn('全书校读专文','essaysAll')+'</div>'+
+ '<h2>'+names[book]+'</h2>'+contents(book)+'<h2>作者与原典</h2>'+navHTML;
  modal('目录','',html);
 }
 function guide(){
@@ -455,18 +457,18 @@ function guide(){
  const html='<div class="between"><span>正文字号</span><div class="group"><button class="icon" data-resize="-1">−</button><button class="icon" data-resize="1">＋</button></div></div>'+
  '<h2>怎样读一条证明</h2>'+
  '<p>作者名下各节依作品和论证展开。带下划线的题名通向相应版本。绿色底纹的名称打开一条论证，沿着同一条记录可以读到公式、Lean 声明以及完整文件里的定义。</p>'+
- '<p>新增的 '+aligned+' 项对读各摘录一处原文短语，注明发言者或论证位置，给出一种有限的形式重构。先把式子译回自然语言，再同回译比较，留意“每个”“某个”“才”“可以”等词。读到“试改”时可先自己判断，再看反证。</p>'+
+ '<p>十七篇所附 '+aligned+' 项对读各摘录一处原文短语，注明发言者或论证位置，给出一种有限的形式重构。先把式子译回自然语言，再同回译比较，留意“每个”“某个”“才”“可以”等词。读到“试改”时可先自己判断，再看反证。</p>'+
  '<p>'+total+' 项改动由编者特意设计。反证指出改动后在该模型中会怎样失效。它不代表作者犯过这项错误，也不度量整部作品的忠实度。</p>'+
- '<p>逐条核读按论证次序编排，含主库 4,391 条及七章的 346 条。每组先列原典位置和论证语境，随后逐式回译，写明重构的取舍。56 个案例取自主库。用同组条目连读同一段落，也可以追踪证明直接调用的定理。原文短语供定位，中文释义为编者所作。</p><p>校读专文另列页图比对、算例与补充证明。弗雷格章可按《概念文字》初版连续读 133 式，维特根斯坦章可按三个印本回查《逻辑哲学论》526 个编号。罗素章可改变事件组合，查看符合条件的点。</p>'+
- '<p>按 <kbd>/</kbd> 全书搜索，按 <kbd>Esc</kbd> 关闭面板。检索覆盖正文、原文短语、释文、公式、定理名和证明片段。按作者或材料缩小范围，也可直接输入 C01 或 HUS-004。内文和证明可离线使用，外部链接需联网。阅读器不上传搜索内容。</p>'+
+ '<p>十七篇的逐条核读包括主库 4,391 条及七章的 346 条。后三章按《道德经》八十一章、《论语》二十篇和宋明四家著作编排，共 157 条。全书检索选“逐条核读”可查 4,894 条。每组先列原典位置和论证语境，随后逐式回译，写明重构的取舍。56 个案例取自主库。用同组条目连读同一段落，也可以追踪证明直接调用的定理。原文短语供定位，中文释义为编者所作。《论语》及宋明材料还可按章次或篇名跳读。</p><p>校读专文另列页图比对、算例与补充证明。弗雷格章可按《概念文字》初版连续读 133 式，维特根斯坦章可按三个印本回查《逻辑哲学论》526 个编号。罗素章可改变事件组合，查看符合条件的点。</p>'+
+ '<p>按 <kbd>/</kbd> 全书搜索，按 <kbd>Esc</kbd> 关闭面板。检索覆盖正文、原文短语、释文、公式、定理名和证明片段。按篇章或材料缩小范围，也可直接输入 C01 或 HUS-004。内文和证明可离线使用，外部链接需联网。阅读器不上传搜索内容。</p>'+
  '<div class="inline">'+btn('浏览反例','allcontrols')+btn('打印本章','print')+btn('打印全书正文','printall')+'</div>';
  modal('读法','',html);
 }
-const kinds=[['','全部材料'],['annotated','逐条核读'],['docs','校读专文'],['tract','逻辑哲学论逐号'],['replay','概念文字逐式'],['extra','校读证明'],['body','正文'],['aligned','逐项对读'],['probe','含反例检验'],['cases','C01–C56'],['chapters','七章对照'],['base','基础库'],['allproof','所有证明']];
+const kinds=[['','全部材料'],['annotated','逐条核读'],['docs','校读专文'],['tract','逻辑哲学论逐号'],['replay','概念文字逐式'],['extra','校读证明'],['body','正文'],['aligned','逐项对读'],['probe','含反例检验'],['cases','C01–C56'],['chapters','十章对照'],['base','基础库'],['allproof','所有证明']];
 const options=(rows,value)=>rows.map(([k,n])=>'<option value="'+k+'"'+(k===value?' selected':'')+'>'+n+'</option>').join('');
 function find(a='',kind='',q='',limit=40,scroll=0){
  const fields='<div id="searchfields"><input id="needle" type="search" autocomplete="off" aria-label="检索词" maxlength="180" placeholder="输入原文、概念、编号或定理名" value="'+esc(q)+'">'+
- '<select id="which" aria-label="作者范围">'+options([['','全书作者'],...Object.entries(names)],a)+'</select>'+
+ '<select id="which" aria-label="作者与原典范围">'+options([['','全书各章'],...Object.entries(names)],a)+'</select>'+
  '<select id="what" aria-label="材料范围">'+options(kinds,kind)+'</select></div>'+
  '<div class="mini" id="totals" aria-live="polite"></div>';
  modal('全书搜索',fields,'');
@@ -595,7 +597,7 @@ const actions={
  'tract':()=>showTract('',referer()),
  'points':()=>points(referer()),
  'top':()=>navigate(book),
- 'this':()=>find(book,'aligned'),
+ 'this':()=>find(book,articles[book].concordance?'chapters':'aligned'),
  'list':()=>find(book,'allproof'),
  'control':()=>find(book,'probe'),
  'allcontrols':()=>find('','probe'),

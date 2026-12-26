@@ -18,9 +18,9 @@
 
 ## 專案概覽
 
-[十七位哲學家的著作與論證](corpus/systems/README.md) · [4,737 條逐條核讀](corpus/notes/README.md) · [離線讀本](corpus/systems/Reader.zip) · [回譯複核](corpus/SECOND_REVIEW.md)
+[十七位哲學家的著作與論證](corpus/systems/README.md) · [4,737 條逐條核讀](corpus/notes/README.md) · [離線讀本](corpus/systems/Reader.zip) · [4,737 條回譯評閱](corpus/NUMBERED_REVIEW.md) · [讀本回譯評閱](corpus/READER_REVIEW.md)
 
-十七篇中文長文從著作裡的例子、術語和推理，追索各時期的思想。例如[維根斯坦](corpus/systems/Wittgenstein.md)一篇從早期書評讀到後期筆記，[馬克思](corpus/systems/Marx.md)一篇逐步核算工時、工資與價格。文中的 548 項重構可逐項對讀原典、中文解釋、符號式、回譯和 Lean 證明。另有 4,391 條基礎定理和七章 346 條命題的逐條核讀。離線讀本解壓縮後可在瀏覽器中查找原文定位、條目與證明。
+十七篇中文長文從著作裡的例子、術語和推理，追索各時期的思想。例如[維根斯坦](corpus/systems/Wittgenstein.md)一篇從早期書評讀到後期筆記，[馬克思](corpus/systems/Marx.md)一篇逐步核算工時、工資與價格。文中的 548 項重構可逐項對讀原典、中文解釋、符號式、回譯和 Lean 證明。另有 4,391 條基礎定理和七章 346 條命題的逐條核讀。離線讀本同收[中國哲學三章](catalog/CHINESE.md)的 157 條。解壓縮後以瀏覽器開啟 `Reader.html`，可按編號、原句或定理名查閱全部 4,894 條、各篇正文與補充證明。
 
 [原文、回譯與 Lean 對讀](corpus/SEMANTICS.md) · 56 個案例中，修訂前有 55 個在原樣回譯的評閱中均獲判一致。這項同模型盲測只比較中文回譯和符號式。
 

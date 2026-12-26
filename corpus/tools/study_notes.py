@@ -10,16 +10,20 @@ from commentary import commentary_chapters, HERE, ROOT, entries, notes, read_lin
 from check_corpus import require
 
 ESSAYS = {
+    "Spinoza": {"Spinoza": "Spinoza"},
+    "Descartes": {"Descartes": "Descartes"},
+    "Aristotle": {"Aristotle": "Aristotle"},
+    "Husserl": {"Husserl": "Husserl"},
     "Kant": {"Kant-editions": "KrV KpV KU"},
     "Hegel": {"Hegel-editions": "PhG Enz GPR WdL"},
     "Frege": {"Frege-editions": "Frege", "Replay": "Replay", "Magnitudes": "Magnitudes"},
-    "Russell": {"Russell-editions": "Russell", "Cuts": "Ratios Dedekind",
+    "Russell": {"RussellOrder": "RussellOrder", "Russell-editions": "Russell", "Cuts": "Ratios Dedekind",
                 "Selections": "Selections", "Powers": "Exponents Decimals",
                 "Continuity": "Cantor", "Instants": "Instants", "Limits": "Limits",
                 "WellOrder": "Zermelo Hartogs", "Infinity": "", "Deduction": "Nicod Implication",
                 "Functions": "Functions", "Points": "Points"},
     "Wittgenstein": {"Tractatus": "Tractatus"},
-    "Carnap": {"Aufbau": "Aufbau"},
+    "Carnap": {"CarnapExamples": "CarnapExamples", "Aufbau": "Aufbau"},
     "MacFarlane": {"Assess": "Assess"},
     "Brandom": {"Brandom": "Brandom"},
     "Velleman": {"Inquiry": "Inquiry"},

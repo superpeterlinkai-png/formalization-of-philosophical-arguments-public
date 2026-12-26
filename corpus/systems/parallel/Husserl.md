@@ -60,13 +60,13 @@
 
 同一个判断内容。
 
-胡塞尔允许不同物种能认识的真理范围各异。若把物种的构造当作真理根据，还须说明同一判断内容为何会随判断者而变真变假。
+胡塞尔允许不同物种能认识的真理范围各异。若判断内容同一，「真」「假」仍照通常的意义说，他认为让它对人真、对另一物种假就违背了这些词的意义。
 
 ~~~lean
 ∀ {S C : Type} (J : S → C → Prop) (u v : S) (p : C), J u p → ¬J v p → ¬(∃ T : C → Prop, ∀ s q, J s q ↔ T q) ∧ ¬(J v p ∧ ¬J v p) ∧ u ≠ v
 ~~~
 
-**回译**　同一项有一方承认而另一方不承认，就没有一张去掉判断者的真值表能原样代表各方。第二方自己并未既承认又不承认。两方不同。
+**回译**　同一项有一方承认而另一方不承认，就没有一张去掉判断者的承认记录能原样代表各方。第二方自己并未既承认又不承认。两方不同。
 
 **范围**　不承认不自动表示已断定其假。模型排除无损删去指标，只凭分歧并未驳倒一切把评价位置写明的真理论。
 
@@ -94,13 +94,13 @@
 
 ### cover
 
-[第六研究 §§38–39，1921 年版第 122–124 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=135>) · [正文第 51 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L51) · [Lean 第 196 行](../arguments/Husserl.lean#L196)
+[第六研究 §§38–39，1921 年版第 121–124 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=135>) · [正文第 51 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L51) · [Lean 第 196 行](../arguments/Husserl.lean#L196)
 
 > die volle Übereinstimmung
 
 完全的符合。
 
-对正面白色的预期可以得到满足，背面究竟什么颜色仍未定。局部满足与全部内容逐项重合因而分开。
+若起初只断定正面白，背面的颜色便在这项断定的范围之外。两张背面颜色不同的表都可以满足原来意指的全部内容。
 
 ~~~lean
 ∀ {I D : Type} (p : I → Option D) (x : I → D), confirms p x → ∀ i y, p i = none → y ≠ x i → ∀ [DecidableEq I], confirms p (amend x i y) ∧ x ≠ amend x i y ∧ (∀ a b : I → D, confirms (fun j => some (a j)) b → ∀ j, a j = b j)
@@ -186,7 +186,7 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 **回译**　给定一次肯定或否定立场，可中性化，所得状态无立场再供同一操作。对同一材料逐层想象，第 k 层深度为 k，再加一层结构有变。
 
-**范围**　外层没有结果是操作不再适用，内层没有立场仍是操作成功。想象的层数是记号。未把悬搁、疑问和中性化等同，也未说多想一次画就更暗。
+**范围**　外层没有结果是操作不再适用，内层没有立场仍是操作成功。以肯定或否定作输入是模型的约定，原文容许中性态度从一开始就有。内层空值略去了仿佛存在的显现方式。
 
 ## 同一个音的持续
 
@@ -256,7 +256,7 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 ### doubt
 
-[《经验与判断》§21b 及随后关于可能性的段落，1939 年，第 99–108 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=123>) · [正文第 105 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L105) · [Lean 第 295 行](../arguments/Husserl.lean#L295)
+[《经验与判断》§21b–c，1939 年，第 99–108 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=123>) · [正文第 105 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L105) · [Lean 第 295 行](../arguments/Husserl.lean#L295)
 
 > Schwebezustand des Zweifels
 
@@ -270,11 +270,13 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 **回译**　只要候选中至少有两个不同者，就能造出候选全同的两个状态。一处没有单项突出主张自己，两项也不争持。另一处有两项相争。
 
-**范围**　两种状态另有要求作选择的条件。候选同一只作比较，没有说背面颜色与人偶是同一组选项。理由所具的分量与变化未量化。
+**范围**　另记每一候选是否得到眼前情形的积极支持。两项同获支持便算相争，是模型的简化。候选同一只作比较，没有说背面颜色与人偶是同一组选项。理由所具的分量与变化未量化。
+
+## 从细看铜碗到作出判断
 
 ### beyond
 
-[《经验与判断》论自由变更，第 410–412 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=435>) · [正文第 111 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L111) · [Lean 第 400 行](../arguments/Husserl.lean#L400)
+[《经验与判断》论自由变更，第 410–412 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=435>) · [正文第 127 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L127) · [Lean 第 400 行](../arguments/Husserl.lean#L400)
 
 > eine Invariante
 
@@ -294,13 +296,13 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 ### definite
 
-[《形式逻辑与先验逻辑》§31，1929 年，第 83–85 页](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=95>) · [正文第 119 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L119) · [Lean 第 385 行](../arguments/Husserl.lean#L385)
+[《形式逻辑与先验逻辑》§31，1929 年，第 83–85 页](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=95>) · [正文第 135 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L135) · [Lean 第 385 行](../arguments/Husserl.lean#L385)
 
 > definites Axiomensystem
 
 定准的公理系统。
 
-胡塞尔设想可由给定概念依纯逻辑语法构成的每一命题都能从公理推出或判作矛盾。项目另取一项语义上的加强来比较。
+胡塞尔设想可由给定概念依纯逻辑语法构成的每一命题都能从公理推出或判作矛盾。模型把所有关于解释的谓词都纳入比较，考察容许的解释能否逐一同判。
 
 ~~~lean
 ∀ {M : Type} (p : M → Prop) (a : M), p a → (∀ f : M → Prop, f a ∨ ¬f a) → (resolves p ↔ ∀ b, p b → b = a)
@@ -314,7 +316,7 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 ### horizon
 
-[《笛卡尔式沉思》第一沉思 §§6、9，法译本 PDF 23、29–30](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=30>) · [正文第 131 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L131) · [Lean 第 372 行](../arguments/Husserl.lean#L372)
+[《笛卡尔式沉思》第一沉思 §§6、9，法译本 PDF 23、29–30](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=30>) · [正文第 147 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L147) · [Lean 第 372 行](../arguments/Husserl.lean#L372)
 
 > un horizon ouvert
 
@@ -332,7 +334,7 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 ### stance
 
-[《巴黎讲演》，1929 年 2 月 25 日，论自我的习性](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_par2.html>) · [正文第 133 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L133) · [Lean 第 72 行](../arguments/Husserl.lean#L72)
+[《巴黎讲演》，1929 年 2 月 25 日，论自我的习性](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_par2.html>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L149) · [Lean 第 72 行](../arguments/Husserl.lean#L72)
 
 > so vergeht dieser flüchtige Akt
 
@@ -350,7 +352,7 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 ### other
 
-[《笛卡尔式沉思》第五沉思 §§50–52，佩弗、列维纳斯法译本，PDF 102–107](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=102>) · [正文第 141 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L141) · [Lean 第 94 行](../arguments/Husserl.lean#L94)
+[《笛卡尔式沉思》第五沉思 §§50–52，佩弗、列维纳斯法译本，PDF 102–107](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=102>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L157) · [Lean 第 94 行](../arguments/Husserl.lean#L94)
 
 > la sphère « originale » d’autrui
 
@@ -370,7 +372,7 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 ### touching
 
-[《观念》第二卷，Hua IV，§§36–37，第 146–148 页](<https://link.springer.com/book/9789024702183>) · [正文第 147 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L147) · [Lean 第 326 行](../arguments/Husserl.lean#L326)
+[《观念》第二卷，Hua IV，§§36–37，第 146–148 页](<https://link.springer.com/book/9789024702183>) · [正文第 165 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L165) · [Lean 第 326 行](../arguments/Husserl.lean#L326)
 
 > Bei der Berührung von Hand mit Hand
 
@@ -388,7 +390,7 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 ### orientation
 
-[《观念》第二卷，Hua IV，§41a，第 158–159 页，参 §52 第 205 页](<https://link.springer.com/book/9789024702183>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L149) · [Lean 第 335 行](../arguments/Husserl.lean#L335)
+[《观念》第二卷，Hua IV，§41a，第 158–159 页，参 §52 第 205 页](<https://link.springer.com/book/9789024702183>) · [正文第 167 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L167) · [Lean 第 335 行](../arguments/Husserl.lean#L335)
 
 > Der Leib als Orientierungszentrum
 
@@ -406,7 +408,7 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 ### colour
 
-[《观念》第二卷，Hua IV，§18，第 62–67 页](<https://link.springer.com/book/9789024702183>) · [正文第 151 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L151) · [Lean 第 312 行](../arguments/Husserl.lean#L312)
+[《观念》第二卷，Hua IV，§18，第 62–67 页](<https://link.springer.com/book/9789024702183>) · [正文第 169 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L169) · [Lean 第 312 行](../arguments/Husserl.lean#L312)
 
 > mit der kranken Hand
 
@@ -426,7 +428,7 @@ stairs.lady = exposed.lady ∧ stairs.posited ≠ exposed.posited ∧ exposed.mo
 
 ### response
 
-[《观念》第二卷，Hua IV，§51，第 192–193 页](<https://link.springer.com/book/9789024702183>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L157) · [Lean 第 349 行](../arguments/Husserl.lean#L349)
+[《观念》第二卷，Hua IV，§51，第 192–193 页](<https://link.springer.com/book/9789024702183>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L175) · [Lean 第 349 行](../arguments/Husserl.lean#L349)
 
 > Zustimmung
 
@@ -444,7 +446,7 @@ answered (some .refuses) = true ∧ answered (some .counters) = true ∧ ¬(∀ 
 
 ### piano
 
-[《观念》第二卷，Hua IV，§59，第 253–254 页](<https://link.springer.com/book/9789024702183>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L159) · [Lean 第 362 行](../arguments/Husserl.lean#L362)
+[《观念》第二卷，Hua IV，§58 末至 §59，第 253–254 页](<https://link.springer.com/book/9789024702183>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L177) · [Lean 第 362 行](../arguments/Husserl.lean#L362)
 
 > Ich kann Klavier spielen
 
@@ -464,7 +466,7 @@ performs true false true = performs false true true ∧ performs true true false
 
 ### tolerance
 
-[《欧洲科学的危机》§9a，Hua VI，第 22–26 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=48>) · [正文第 169 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L169) · [Lean 第 410 行](../arguments/Husserl.lean#L410)
+[《欧洲科学的危机》§9a，Hua VI，第 22–26 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=48>) · [正文第 187 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L187) · [Lean 第 410 行](../arguments/Husserl.lean#L410)
 
 > nie zu erreichende Pole
 
@@ -482,7 +484,7 @@ performs true false true = performs false true true ∧ performs true true false
 
 ### qualities
 
-[《危机》§9c，Hua VI，第 32–35 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=59>) · [正文第 171 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L171) · [Lean 第 423 行](../arguments/Husserl.lean#L423)
+[《危机》§9c，Hua VI，第 32–35 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=59>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L189) · [Lean 第 423 行](../arguments/Husserl.lean#L423)
 
 > nicht a priori einzusehen
 
@@ -500,7 +502,7 @@ performs true false true = performs false true true ∧ performs true true false
 
 ### recover
 
-[《几何学的起源》附文，D. Carr 英译，收入《Edmund Husserl’s Origin of Geometry》164–165 页](<https://web.english.upenn.edu/~cavitch/pdf-library/Derrida_Husserl_s_Origin_of_Geometry.pdf#page=86>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L175) · [Lean 第 131 行](../arguments/Husserl.lean#L131)
+[《几何学的起源》附文，D. Carr 英译，收入《Edmund Husserl’s Origin of Geometry》164–165 页](<https://web.english.upenn.edu/~cavitch/pdf-library/Derrida_Husserl_s_Origin_of_Geometry.pdf#page=86>) · [正文第 193 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L193) · [Lean 第 131 行](../arguments/Husserl.lean#L131)
 
 > communication become virtual
 
@@ -518,7 +520,7 @@ performs true false true = performs false true true ∧ performs true true false
 
 ### finitude
 
-[《危机》附文三《几何学的起源》，Hua VI，第 375–376 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=400>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L177) · [Lean 第 448 行](../arguments/Husserl.lean#L448)
+[《危机》附文三《几何学的起源》，Hua VI，第 375–376 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=400>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L195) · [Lean 第 448 行](../arguments/Husserl.lean#L448)
 
 > Ketten von Jahrhunderten
 
@@ -538,7 +540,7 @@ performs true false true = performs false true true ∧ performs true true false
 
 ### intervals
 
-[《危机》§36，Hua VI，第 142–143 页，参 §34b 第 128–129 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=167>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L183) · [Lean 第 462 行](../arguments/Husserl.lean#L462)
+[《危机》§36，Hua VI，第 142–143 页，参 §34b 第 128–129 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=167>) · [正文第 201 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L201) · [Lean 第 462 行](../arguments/Husserl.lean#L462)
 
 > Vorwissenschaftlich ist die Welt schon raumzeitliche Welt
 
@@ -556,7 +558,7 @@ performs true false true = performs false true true ∧ performs true true false
 
 ### shifting
 
-[《危机》§§37–38，Hua VI，第 145–148 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=171>) · [正文第 185 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L185) · [Lean 第 480 行](../arguments/Husserl.lean#L480)
+[《危机》§§37–38，Hua VI，第 145–148 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=171>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Husserl.md?plain=1#L203) · [Lean 第 480 行](../arguments/Husserl.lean#L480)
 
 > jeweils Einzeldinge gegeben sind
 

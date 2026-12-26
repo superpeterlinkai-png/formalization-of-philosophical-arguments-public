@@ -52,7 +52,7 @@
     "gloss": "他将取那本该推出来的东西作前提",
     "context": "以同一条边作参照，L 指长度，d 指对角线，C 指与这条边可通约。前提只有对角线属于长度以及长度的可通约、不可通约之分。",
     "formula": "∀ {A : Type} (L : A → Prop) (d : A), L d → (∀ C : A → Prop, (∀ x, L x → ¬ C x ∨ C x) → ¬ C d ∨ C d) ∧ ¬ (∀ C : A → Prop, (∀ x, L x → ¬ C x ∨ C x) → ¬ C d) ∧ ¬ (∀ C : A → Prop, (∀ x, L x → ¬ C x ∨ C x) → C d)",
-    "back": "设对角线 d 是长度。无论怎样解释「同给定边可通约」这个谓词 C，只要每个长度都不可通约或可通约，就能推出 d 不可通约或可通约。满足该分类的解释中，有的不能推出 d 不可通约，也有的不能推出 d 可通约。",
+    "back": "设对角线 d 是长度。无论怎样解释「同给定边可通约」这个谓词 C，只要每个长度都不可通约或可通约，就能推出 d 不可通约或可通约。可以让 d 可通约，也可以让 d 不可通约，两种解释都满足这条分类前提。单凭分类，推不出其中任何一项。",
     "limit": "两种常值解释只检验分类这一步，未给出可通约的几何模型。若 C 已规定为有共同量度，就要重新给出相应证明。"
   },
   {
@@ -78,9 +78,9 @@
     "location": "《物理学》II.5，196b33–197a5",
     "words": "ἦλθε δ’ οὐ τούτου ἕνεκα",
     "gloss": "但他来并非为了此事",
-    "context": "一件本可追求、罕见且无必然性的收款，在实际是否怀有该目的这点上可以不同。",
+    "context": "来这里有可能收回钱，收回钱却既非惯常结果，也非必然结果。来时是否已有收款的打算，仍会影响对这件事的判断。",
     "formula": "∃ G P A : Bool → Prop, (∀ i, G i ∧ P i) ∧ (∀ i, Fortunate (P i) True False (A i) ↔ i = false) ∧ ¬ ∃ f : Prop → Prop → Prop, ∀ i, f (G i) (P i) ↔ Fortunate (P i) True False (A i)",
-    "back": "可以安排两次到场且收到钱的情形，款项都值得争取，得款都非常规或必然的结果。只有标为假的一次未以收款为目的，因而只有这次算偶然得款。仅凭到场和得款无法逐次辨认偶然得款。",
+    "back": "可以安排两次到场且收到钱的情形，两次都可以把收款作为此行的目的，收款却既不是来此通常会有的结果，也不是必然结果。只有编号为 false 的那一次未以收款为目的，因而只有这次算偶然得款。仅凭到场和得款无法逐次辨认偶然得款。",
     "limit": "把可选择固定为真，把通常或必然固定为假，只在这类事中检查目的所起的区别。没有给出自发事件的一般定义。"
   },
   {
@@ -117,7 +117,7 @@
     "file": "arguments/Aristotle.lean",
     "line": 140,
     "source": "https://aristotle.johnhboyer.com/GC/book/2/",
-    "location": "《论生成和消灭》II.3–4，330a30–b6、331a23–b3",
+    "location": "《论生成和消灭》II.3–4，330a30–b6、331a23–b11",
     "words": "ἔχει σύμβολα πρὸς ἄλληλα",
     "gloss": "彼此有相合的规定",
     "context": "火与水的冷热、干湿两项规定都相反。若每次保留其中一项，中间体须分别同火和水各有一项相同。",
@@ -134,7 +134,7 @@
     "location": "《论生成和消灭》II.11，338b6–19",
     "words": "εἴδει μόνον",
     "gloss": "只在种类上",
-    "context": "水生成气，气又生成水，前后可以同种。另给每次生成编号，记录每一次出现的个体。",
+    "context": "水生成气，气又生成水，他先说前后同种，数上却不相同。模型直接以每次生成的序号标明个体，略去末句对水气互变的让步。",
     "formula": "∃ K : Nat → Bool, (∀ i, K (i+1) ≠ K i ∧ K (i+2) = K i) ∧ (∀ n, ∃ m, n < m ∧ K m = K n ∧ m ≠ n) ∧ ∀ i j, K i = K j ↔ i%2 = j%2",
     "back": "有一串个例，两类交替，每个个例以后都有同类的另一例。两个编号同类恰在奇偶相同之时。",
     "limit": "每次出现取不同编号是构造选择。它显示同类循环与个体不复返相容，不能判定每一次现实的物变是否丧失数的同一性。"
@@ -201,7 +201,7 @@
     "file": "arguments/Aristotle.lean",
     "line": 23,
     "source": "https://aristotle.johnhboyer.com/EN/book/3/",
-    "location": "《尼各马可伦理学》III.1，1110a11–16",
+    "location": "《尼各马可伦理学》III.1，1110a8–19，参 1111a22–24",
     "words": "αἱρεταὶ γάρ εἰσι τότε ὅτε πράττονται",
     "gloss": "这种行动在做出它的那个时候值得选取。",
     "context": "暴风中为了保全船上性命而抛货，行动的开端在作决定的当事者身上。离开这个关头，平白抛货便不在愿意选择之列。",
@@ -243,7 +243,7 @@
     "file": "arguments/Aristotle.lean",
     "line": 43,
     "source": "https://aristotle.johnhboyer.com/Pol/book/3/",
-    "location": "《政治学》III.8，1279b34–1280a6",
+    "location": "《政治学》III.8，1279b20–1280a6",
     "words": "ὅπου ἂν ἄρχωσι διὰ πλοῦτον",
     "gloss": "凡是他们凭财富而统治的地方。",
     "context": "若富者恰占多数并凭财富掌权，照统治者的人数划分便会认作多数统治。原文据此把财富是掌权的根据列为判断寡头制的条件。",
@@ -285,7 +285,7 @@
     "file": "arguments/Aristotle.lean",
     "line": 84,
     "source": "https://aristotle.johnhboyer.com/APr/book/2/",
-    "location": "《分析前篇》II.27，70a16–20、30–34",
+    "location": "《分析前篇》II.27，70a16–20、27–34",
     "words": "Πιττακὸς γὰρ σπουδαῖος",
     "gloss": "因为皮塔科斯是个好人",
     "context": "皮塔科斯既有智慧又是好人，这一事实足以给出一位好的智者。亚里士多德把由此推到智者皆好的说法列入迹象的讨论。",
@@ -301,7 +301,7 @@
     "source": "https://fr.wikisource.org/wiki/Abr%C3%A9g%C3%A9_de_la_musique",
     "location": "1618 年《音乐提要》开篇，Cousin 编法译本，卷 V",
     "words": "tout ensemble tristes et agréables",
-    "gloss": "可以同时使人悲伤且使人愉悦。",
+    "gloss": "有些曲调可以既悲伤又悦人。",
     "context": "笛卡尔从乐曲引起的感受说到挽歌和悲剧，承认同一曲调可以既悲伤又悦人。",
     "formula": "∀ {X : Type} (S P : X → Prop), (∃ x, S x ∧ P x) → ¬ (∀ x, S x → ¬ P x) ∧ ¬ (∀ x, P x → ¬ S x)",
     "back": "若有一曲兼具两种效果，无论从哪一项出发，普遍排斥另一项的说法都不成立。",
@@ -333,7 +333,7 @@
     "context": "森林中的旅人比喻在不能延缓选择时如何行动。限定语收紧了把可疑意见当成确定意见的范围。",
     "formula": "∃ r : Nat → Bool, (∀ t, r (t+1) = r t) ∧ (∃ e : Bool, r 0 = e) ∧ (∃ e : Bool, r 0 ≠ e)",
     "back": "有一条始终不换方向的路线，给它配上一个目标方向可以相合，配上另一个则不合。",
-    "limit": "重构把目的地方向当成未给定的参数。原文只说走出去比停在林中好，未要求走到自己想去的地方。模型不含地形、到达时间和走出森林的概率。"
+    "limit": "重构把目的地方向当成未给定的参数。旅人不应轻易改向，即使目的地未如愿，到了别处境况也很可能好些。模型把方向设成始终不变。模型不含地形、到达时间和走出森林的概率。"
   },
   {
     "author": "Descartes",
@@ -372,7 +372,7 @@
     "location": "《第六答辩》答第六组问题中关于自由及真善的质疑，三角形例",
     "words": "cela est maintenant vrai, et il ne peut pas être autrement",
     "gloss": "现在它为真，并且不能另有情形。",
-    "context": "与 1630 年 5 月致梅森两信合读。此处分别检验在既定安排中的不变与先于任何安排的约束。",
+    "context": "与编者系于 1630 年 5 月的致梅森信及一则残简合读。此处分别检验在既定安排中的不变与先于任何安排的约束。",
     "formula": "∃ D P : Bool → Nat → Prop, (∀ d t, D d t ↔ P d t) ∧ (∀ t, P true t) ∧ ¬ (∀ d t, P d t)",
     "back": "可令一项真值逐点符合规定，在这一规定下始终成立，仍不在所有规定下成立。",
     "limit": "双指标仅分开两种量化。符合关系不表达根据的方向，也不把上帝作另一规定变成对人可构想的几何。"
@@ -501,7 +501,7 @@
     "context": "伊丽莎白针对 8 月 4 日信中由意志取得幸福的办法，指出有些疾病夺去推理能力，另一些使人无力照自己制定的准则行事。",
     "formula": "∃ R F S : Bool → Prop, (∀ t, F t → R t) ∧ (∀ t, F t → S t) ∧ F true ∧ ¬ R false ∧ ¬ S false ∧ ¬ (∀ t, F t)",
     "back": "可有两个场合，遵行准则以能推理为条件，遵行又足以有满足。一处确实遵行，另一处既不能推理也没有这种满足，因而并非处处遵行。",
-    "limit": "这里的“遵行”指按全部要求行事。后一场合无满足是反例的取值，不能由欠缺推理一项直接推出。原信还区别力量受损和完全失能。"
+    "limit": "这里的“遵行”指按全部要求行事。只凭式中的两个条件句，推不出欠缺推理时就没有满足。伊丽莎白在信中另有明确判断，失去推理能力也就失去享有合理满足的能力。"
   },
   {
     "author": "Descartes",
@@ -568,10 +568,10 @@
     "location": "《简论》II.23，Janet 法译，1878 年第 114 页",
     "words": "Quand l’âme n’est unie qu’avec le corps",
     "gloss": "当灵魂仅同身体结合时。",
-    "context": "《简论》第二部第 23 章设身体消亡，再分别讨论灵魂仅同身体相联、同时还同不变者相联的情形。",
+    "context": "《简论》第二部第 23 章先说灵魂若仅与身体结合，身体一毁，灵魂也毁。第二项说灵魂若与不变的对象结合，便以不变的方式继续存在。",
     "formula": "∃ B E P : Bool → Prop, (∀ i, B i → ¬ E i → P i) ∧ (∀ i, E i → ¬ P i) ∧ (∃ i, B i ∧ P i) ∧ (∃ i, B i ∧ E i) ∧ ¬ (∀ i, B i → P i)",
     "back": "可让仅同身体结合的一例随身体消灭，另与不变者结合的一例不消灭。由同身体结合本身推不出两者同归于尽。",
-    "limit": "将“仅”落实为没有第二种结合。未将此章的灵魂延续直接当作《伦理学》第五部的永恒。"
+    "limit": "模型只取两类结合，把身体消亡作为背景，两例都设灵魂与身体结合，另以是否还同不变者结合来表示「仅」的差别。未将此章的灵魂延续直接当作《伦理学》第五部的永恒。"
   },
   {
     "author": "Spinoza",
@@ -648,7 +648,7 @@
     "theorem": "Read.Spinoza.ownJudgment",
     "file": "arguments/Spinoza.lean",
     "line": 254,
-    "source": "https://www.iliesi.cnr.it/spinoza/cogitata/cogitata_xhtml.html#278",
+    "source": "https://www.iliesi.cnr.it/spinoza/cogitata/cogitata_xhtml.html#277",
     "location": "《形而上学思想》II.12，G I 277–278，布里丹的驴",
     "words": "exemplo asinae Buridani",
     "gloss": "借布里丹的母驴这个例子。",
@@ -666,7 +666,7 @@
     "location": "《伦理学》IIp49 附释，答第四项质疑，G II 135",
     "words": "nihil aliud percipit, quam sitim, et famem, talem cibum, et talem potum",
     "gloss": "只觉察到渴、饿以及这样的食物和饮料。",
-    "context": "斯宾诺莎在答复反驳时接受了一个后果。所能觉察的只有同等的饥渴和等距的食物与饮料，严格均衡中的人会死去。",
+    "context": "斯宾诺莎在答复反驳时接受了一个后果。此人只觉察到饥、渴和与自己等距的食物、饮料。斯宾诺莎承认，若处在这样的均衡中，他会因饥渴而死。",
     "formula": "∀ {X : Type} (σ : X → X) (x : X), σ x = x → (¬ ∃ f : X → Bool, ∀ u, f (σ u) = !(f u)) ∧ (∃ g : X → Option Bool, g x = none ∧ ∀ u, g (σ u) = (g u).map Bool.not)",
     "back": "若交换两项不改状态，就不会有在每一状态都二选一并随交换而对调的函数。容许无选择，则有保持这种对称的答法。",
     "limit": "将均衡加强成交换不变，另要求决定规则对称。没有从等距推不行动，也没有给出一直均衡直至死亡的生理过程。"
@@ -696,7 +696,7 @@
     "gloss": "我们先前对它未有任何情感。",
     "context": "斯宾诺莎在证明末句另论先前已有恨的场合。想象同自己相似者所感的喜悲，自己就这一关系起相反的情感。",
     "formula": "∃ (P H : Bool → Prop) (O M : Bool → Bool), (∀ x, H x → P x) ∧ (∀ x, ¬ P x → M x = O x) ∧ (∀ x, H x → M x = !(O x)) ∧ (∃ x, ¬ P x) ∧ (∃ x, H x) ∧ ¬ (∀ x, M x = O x)",
-    "back": "若恨属于先前已有的情感，便能使无先行情感时同向、已有恨时反向各有一例，并排除处处同向。",
+    "back": "可以给出两例。恨属于先前已有的情感。没有先行情感时喜悲同向，已有恨时反向，因而并非处处同向。",
     "limit": "相似只取喜悲方向。没有由例子把一切先行情感都归成恨，对其他或混合情感仍须逐项判断。"
   },
   {
@@ -711,7 +711,7 @@
     "context": "答布莱恩贝赫时，斯宾诺莎用失明说明同从前相比的欠缺与就当下条件所说的否定。",
     "formula": "∀ {X : Type} (V : X → Prop) (x y z : X), ¬ V x → V y → ¬ V z → deprived V y x ∧ ¬ deprived V z x ∧ ¬ ∃ P : X → Prop, ∀ s, P x ↔ deprived V s x",
     "back": "现在看不见，过去看得见，石头也看不见。以过去与以石头作比较，对当下是否欠缺得到不同的判断。只标现在一项无法对齐所有比较。",
-    "limit": "石头在信中还用来说明单纯否定。这里把它移作对照项以检验比较的作用，未改判身体损伤是否存在。"
+    "limit": "石头在信中用于说明单纯否定。模型把它移作比较项，只查更换参照会怎样。由比较进至断定视力本应属于此人的本性，还须读信中对欠缺的界说。"
   },
   {
     "author": "Spinoza",
@@ -725,7 +725,7 @@
     "context": "斯宾诺莎说，足以使某位先知确信的记号，对另有成见的先知可能全无说服力。这里检验记号的效力依赖接受者这一条件。",
     "formula": "∀ {P S : Type} (A : P → S → Prop) (p q : P) (s : S), A p s → ¬ A q s → (¬ ∃ F : S → Prop, ∀ i t, A i t ↔ F t) ∧ ∀ b : Bool, ∃ R : Bool → Bool → Prop, R false false ∧ ¬ R true false ∧ (∀ i, ∃ t, R i t) ∧ ((∃ t, ∀ i, R i t) ↔ b = true)",
     "back": "同一记号使甲确信却不能使乙确信，就无法仅凭记号判定其效力。在两人各有使自己确信的记号时，保留上述差异，另一记号仍可以对双方都有效，也可以只对乙有效。",
-    "limit": "两名接受者与两种记号是为辨明论证范围另设的例子。这里所记的是确信，启示内容和品行的检验要再读原章。"
+    "limit": "两人、两种记号是新构造，保留原来的差异。式中让每人都有能说服他的记号。原章允许耶利米的预言既有律法和别的先知印证，就不另要记号。"
   },
   {
     "author": "Spinoza",
@@ -738,7 +738,7 @@
     "gloss": "相对于人的意见。",
     "context": "讲述者无法借熟悉的事例说明所见的事，就可能把它叫作奇迹。其他听者对自然原因的认识可以更详。",
     "formula": "∃ (C : Nat → Prop) (E : Bool → Nat → Prop), (∃ c, C c) ∧ (∀ i c, E i c → C c) ∧ ¬ (∃ c, E false c) ∧ (∃ c, E true c)",
-    "back": "有一个自然原因，两人只以真因解释，一人没有可给的解释，另一人却有。",
+    "back": "至少有一个自然原因。只把指出真因的说明算作解释时，一人给不出解释，另一人却能。",
     "limit": "把解释限为能指出自然原因的成功说明。原因存在是相容性检验所给的情形，未由无人解释推出。"
   },
   {
@@ -766,7 +766,7 @@
     "gloss": "一直追到但。",
     "context": "用后出的地名为传世措辞断定年代下限。",
     "formula": "∀ d n t : Nat, d < n → n ≤ t → d < t ∧ (∃ s : Nat, s ≤ d ∧ s < t) ∧ ¬ (∀ s, s ≤ t → d < s)",
-    "back": "地名若在摩西死后才有，现有措辞若不早于命名，这段措辞便较晚。早于它的材料仍能取不晚于摩西的年代。",
+    "back": "设地名出现于摩西死后，现有措辞不早于命名，则措辞在摩西死后。仍有不晚于摩西死期的年代可供较早材料取用，不能把不晚于现有措辞的年代一律置于摩西死后。",
     "limit": "用递增的年代编号。地名确指同一城且晚出均待考。未据一个词推出全书首次成文年代或最后编订者。"
   },
   {
@@ -809,7 +809,7 @@
     "context": "提议废除某法和擅自使其失效有别。公民向有权机关陈述理由，等待裁决期间仍守法。",
     "formula": "∀ (A C : Nat → Prop) (r d : Nat), r < d → A r → (∀ t, t < d → C t) → ¬ C d → (∃ t, A t ∧ C t) ∧ (∀ t, ¬ C t → d ≤ t) ∧ ¬ (∀ t, C t)",
     "back": "设提议早于决定，决定前遵行旧规定，决定时已不照旧办。则有人提议时仍遵行旧规定，凡未遵行的时刻都不早于决定，也非永远照旧办。",
-    "limit": "添入后来获准废止且行动改变的例子，以便读清“在这期间”。作者没有保证废法成功。没有把论证方式、动机和国家判断哪些言论有害的条件全写进来。"
+    "limit": "把 d 设为决定时刻，要求此前一向守法，到 d 时行为有变。后来获准废止是这个例子的背景，式中没有表示废法的谓词，作者也没有保证提议成功。没有把论证方式、动机和国家判断哪些言论有害的条件全写进来。"
   },
   {
     "author": "Spinoza",
@@ -851,7 +851,7 @@
     "context": "斯宾诺莎先假定至少需要百名善于议事者，再假定每五十名谋得职位的人中总能遇到一名不逊于最优秀者。",
     "formula": "∀ n : Nat, (∀ k : Nat, n / 50 ≤ k → 100 ≤ k) ↔ 5000 ≤ n",
     "back": "总数 n 每满五十人算一组，余数舍去。任取一个不低于整组数的自然数作为合格人数，它必达一百，当且仅当 n 至少为五千。",
-    "limit": "整除向下取整。可以更少人已有一百位杰出者。此处既没有按期望值计算，也未查出真实比例。"
+    "limit": "每满五十人计一名，人数较少时也可能已有一百位杰出者。式中未写合格者不超过总数，但取整组数作最小见证已经不超过总数。真实比例没有在这里得到验证。"
   },
   {
     "author": "Spinoza",
@@ -865,7 +865,7 @@
     "context": "两项比例各取每五十人至少一名。贵族的人数随民众人数增加，监督者的人数又随贵族人数增加。",
     "formula": "∀ m p s : Nat, m ≤ 50*p → p ≤ 50*s → m ≤ 2500*s ∧ ¬ (∀ a b c : Nat, a ≤ 50*b → a ≤ 2500*c → b ≤ 50*c)",
     "back": "若两层下限均满足，则每两千五百人至少有一监督者。总比例和第一层都合格仍不足以保证第二层处处合格。",
-    "limit": "原文含约数。将两层都作最低数检验，未把精确比例或取整方案说成原书法律条文。"
+    "limit": "第 13 节说约为一比五十，所防的是贵族太少。第 22 节给监督官写明一比五十。这里将两层都按最低数检验。"
   },
   {
     "author": "Spinoza",
@@ -3242,9 +3242,9 @@
     "location": "《逻辑研究》第一卷第二版，§36，第 117–119 页",
     "words": "derselbe Urteilsinhalt",
     "gloss": "同一个判断内容。",
-    "context": "胡塞尔允许不同物种能认识的真理范围各异。若把物种的构造当作真理根据，还须说明同一判断内容为何会随判断者而变真变假。",
+    "context": "胡塞尔允许不同物种能认识的真理范围各异。若判断内容同一，「真」「假」仍照通常的意义说，他认为让它对人真、对另一物种假就违背了这些词的意义。",
     "formula": "∀ {S C : Type} (J : S → C → Prop) (u v : S) (p : C), J u p → ¬J v p → ¬(∃ T : C → Prop, ∀ s q, J s q ↔ T q) ∧ ¬(J v p ∧ ¬J v p) ∧ u ≠ v",
-    "back": "同一项有一方承认而另一方不承认，就没有一张去掉判断者的真值表能原样代表各方。第二方自己并未既承认又不承认。两方不同。",
+    "back": "同一项有一方承认而另一方不承认，就没有一张去掉判断者的承认记录能原样代表各方。第二方自己并未既承认又不承认。两方不同。",
     "limit": "不承认不自动表示已断定其假。模型排除无损删去指标，只凭分歧并未驳倒一切把评价位置写明的真理论。"
   },
   {
@@ -3267,10 +3267,10 @@
     "file": "arguments/Husserl.lean",
     "line": 196,
     "source": "https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=135",
-    "location": "第六研究 §§38–39，1921 年版第 122–124 页",
+    "location": "第六研究 §§38–39，1921 年版第 121–124 页",
     "words": "die volle Übereinstimmung",
     "gloss": "完全的符合。",
-    "context": "对正面白色的预期可以得到满足，背面究竟什么颜色仍未定。局部满足与全部内容逐项重合因而分开。",
+    "context": "若起初只断定正面白，背面的颜色便在这项断定的范围之外。两张背面颜色不同的表都可以满足原来意指的全部内容。",
     "formula": "∀ {I D : Type} (p : I → Option D) (x : I → D), confirms p x → ∀ i y, p i = none → y ≠ x i → ∀ [DecidableEq I], confirms p (amend x i y) ∧ x ≠ amend x i y ∧ (∀ a b : I → D, confirms (fun j => some (a j)) b → ∀ j, a j = b j)",
     "back": "一个未提出要求的位置若可换值，改变那里仍满足全部原要求，所给的两份内容却不同。若每一位置都有指定值且全都满足，就有逐点相同的保证。",
     "limit": "将侧面当成独立栏位是简化。两栏表对齐没有包含亲自经历充实综合的条件，也不能把书中几个真理概念尽归于表格符合。"
@@ -3329,7 +3329,7 @@
     "context": "版画中的形象作为仿佛如此的形象呈现。另论对想象活动还能再作想象。",
     "formula": "∀ {X : Type} (a : X) (k : Nat), (∀ p : Bool, suspend (some p) = some none ∧ (suspend (some p)).bind suspend = none) ∧ depth (nest a k) = k ∧ nest a (k+1) ≠ nest a k",
     "back": "给定一次肯定或否定立场，可中性化，所得状态无立场再供同一操作。对同一材料逐层想象，第 k 层深度为 k，再加一层结构有变。",
-    "limit": "外层没有结果是操作不再适用，内层没有立场仍是操作成功。想象的层数是记号。未把悬搁、疑问和中性化等同，也未说多想一次画就更暗。"
+    "limit": "外层没有结果是操作不再适用，内层没有立场仍是操作成功。以肯定或否定作输入是模型的约定，原文容许中性态度从一开始就有。内层空值略去了仿佛存在的显现方式。"
   },
   {
     "author": "Husserl",
@@ -3379,13 +3379,13 @@
     "file": "arguments/Husserl.lean",
     "line": 295,
     "source": "https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=123",
-    "location": "《经验与判断》§21b 及随后关于可能性的段落，1939 年，第 99–108 页",
+    "location": "《经验与判断》§21b–c，1939 年，第 99–108 页",
     "words": "Schwebezustand des Zweifels",
     "gloss": "疑惑悬而未决的状态。",
     "context": "未看的背面可以有不同颜色。橱窗里站着的是人或衣模，却可能是两种看法都各有理由。",
     "formula": "∀ {D : Type} (p : D → Prop) (a b : D), p a → p b → a ≠ b → ∃ f g : Field D, f.possible = p ∧ g.possible = p ∧ (¬∃ i, f.urged i) ∧ ¬contends f ∧ contends g",
     "back": "只要候选中至少有两个不同者，就能造出候选全同的两个状态。一处没有单项突出主张自己，两项也不争持。另一处有两项相争。",
-    "limit": "两种状态另有要求作选择的条件。候选同一只作比较，没有说背面颜色与人偶是同一组选项。理由所具的分量与变化未量化。"
+    "limit": "另记每一候选是否得到眼前情形的积极支持。两项同获支持便算相争，是模型的简化。候选同一只作比较，没有说背面颜色与人偶是同一组选项。理由所具的分量与变化未量化。"
   },
   {
     "author": "Husserl",
@@ -3410,7 +3410,7 @@
     "location": "《形式逻辑与先验逻辑》§31，1929 年，第 83–85 页",
     "words": "definites Axiomensystem",
     "gloss": "定准的公理系统。",
-    "context": "胡塞尔设想可由给定概念依纯逻辑语法构成的每一命题都能从公理推出或判作矛盾。项目另取一项语义上的加强来比较。",
+    "context": "胡塞尔设想可由给定概念依纯逻辑语法构成的每一命题都能从公理推出或判作矛盾。模型把所有关于解释的谓词都纳入比较，考察容许的解释能否逐一同判。",
     "formula": "∀ {M : Type} (p : M → Prop) (a : M), p a → (∀ f : M → Prop, f a ∨ ¬f a) → (resolves p ↔ ∀ b, p b → b = a)",
     "back": "已给一个容许的解释，在它上对任一谓词取排中。若每个谓词都在全部容许解释间一致肯定或一致否认，其他容许解释就只能等于它，反过来也成立。",
     "limit": "正向要使用「恰好等于这一个解释」作句子。限定在给定语言后未必有此句。模型间同判、对象相同、可推出以及有判定算法必须分开。"
@@ -3519,7 +3519,7 @@
     "file": "arguments/Husserl.lean",
     "line": 362,
     "source": "https://link.springer.com/book/9789024702183",
-    "location": "《观念》第二卷，Hua IV，§59，第 253–254 页",
+    "location": "《观念》第二卷，Hua IV，§58 末至 §59，第 253–254 页",
     "words": "Ich kann Klavier spielen",
     "gloss": "我会弹钢琴。",
     "context": "胡塞尔谈练琴、久病和能力的改变。此刻没有琴声，既可能尚不会弹，也可能会弹而无意弹或没有合宜的条件。",
@@ -3743,7 +3743,7 @@
     "file": "arguments/Russell.lean",
     "line": 349,
     "source": "https://archive.org/download/jstor-27900529/27900529.pdf#page=17",
-    "location": "〈论时间的经验〉第 227 页第 9 条",
+    "location": "〈论时间的经验〉第 227 页第 9 条，另见第 223 页及第 233 页 b–d",
     "words": "earlier than the whole of the present",
     "gloss": "早于现在的整个范围",
     "context": "若现在之内有先后，早于其中一部分的仍可在现在。另须问哪些过去的事实际被记起。",
@@ -3756,8 +3756,8 @@
     "theorem": "Read.Russell.wholeReturn",
     "file": "arguments/Russell.lean",
     "line": 360,
-    "source": "https://archive.org/download/jstor-27900529/27900529.pdf#page=19",
-    "location": "〈论时间的经验〉第 229 页，整个状态重现",
+    "source": "https://archive.org/download/jstor-27900529/27900529.pdf#page=20",
+    "location": "〈论时间的经验〉第 229–230 页，整个状态重现",
     "words": "the whole momentary state",
     "gloss": "一瞬间的整个状态",
     "context": "设不同时刻的成员可以逐一重现，检查用成员类表示先后所需的条件。",
@@ -3903,7 +3903,7 @@
     "context": "罗素把三块颜色排列成相邻两两不能分辨、首尾可分辨的情形。本章查能否给各块贴上固定的色号。",
     "formula": "∀ {A C : Type} (S : A → A → Prop) (x y z : A), S x y → S y z → ¬ S x z → ¬ ∃ f : A → C, ∀ a b, S a b ↔ f a = f b",
     "back": "若第一块颜色和第二块不能分辨、第二块和第三块不能分辨，第一块和第三块却能分辨，就没有任何一套色号能做到两块颜色号码相同当且仅当它们不能分辨。",
-    "limit": "实验证明这三次判断确能同时成立，仍须规定观察者和观察条件。由非传递性到排除任意等号编码是推广。"
+    "limit": "要用实验核实这三次判断能否同时成立，还须规定观察者和观察条件。由非传递性到排除任意等号编码是推广。"
   },
   {
     "author": "Russell",
@@ -3953,7 +3953,7 @@
     "file": "arguments/Russell.lean",
     "line": 97,
     "source": "https://www.homeworksmontana.com/wp-content/uploads/edd/2021/11/russellargumentfromanalogyforotherminds.pdf#page=3",
-    "location": "《人类的知识》1948，第六部第八章，节录 427–428 页",
+    "location": "《人类的知识》1948，第六部第八章，英文节录 PDF 第 3 页，页中标出原书第 428 页起处",
     "words": "plurality of causes",
     "gloss": "多种原因",
     "context": "从行为推回他心。先看严格推理，再看作者提出的概率公设。",
@@ -4054,10 +4054,10 @@
     "location": "《到自由之路》1918，第四章末，劳动和报酬",
     "words": "whether they work or not",
     "gloss": "不论是否工作",
-    "context": "罗素所提方案同时有基本所得和做社会认可工作的另给部分。",
+    "context": "罗素所提方案同时有基本所得和愿意从事共同体认可工作者的增给。",
     "formula": "∀ n k : Nat, 0 < k → ∃ pay : Bool → Nat, (∀ b, n ≤ pay b) ∧ pay true = pay false + k ∧ pay false < pay true",
-    "back": "给定基数与正的增给额，可以安排两种领取额，二者都达下限，计入工作的那份多给这笔金额。",
-    "limit": "是否计入工作只作支付分类。未定义有用劳动、必需品门槛，也未说明总产出能负担选定数额。"
+    "back": "给定基数与正的增给额，可以安排两种领取额，二者都达下限，具增给资格的那份多给这笔金额。",
+    "limit": "增给资格只作支付分类，愿意工作却因非本人过错暂时无工可做者也算在内。未定义有用劳动、必需品门槛，也未说明总产出能负担选定数额。"
   },
   {
     "author": "Russell",
@@ -4753,11 +4753,11 @@
     "source": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=22",
     "location": "〈可检验性与意义〉上，§7 页 440",
     "words": "a certain match",
-    "gloss": "一根已经烧掉的火柴",
-    "context": "作者反驳定义 D，给出该物从未入水的个案。",
+    "gloss": "一根火柴。",
+    "context": "作者反驳定义 D，举一根从未入水就已烧掉的火柴。",
     "formula": "∀ {I : Type} (wet sol : I → Prop), (∀ i, ¬ wet i) → (∀ i, wet i → sol i) ∧ Trial wet sol True ∧ Trial wet sol False",
     "back": "从来没有入水，每次入水都溶解的条件句就成立。把可溶判真或判假都符合此物的带条件双向式。",
-    "limit": "没有相应试验的只是这根火柴。§7 还排除一般检验条件本身不可能的情形。"
+    "limit": "没有相应试验的只是这根火柴。§8 定义 10(c) 另要求，试验条件不能因逻辑规则或物理定律而全无实现的可能。"
   },
   {
     "author": "Carnap",
@@ -4779,7 +4779,7 @@
     "file": "arguments/Carnap.lean",
     "line": 82,
     "source": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1952-5.pdf#page=1",
-    "location": "〈意义公设〉P1 及定义 (6)，页 67–69",
+    "location": "〈意义公设〉第 65 页例 (2)，第 67 页 P₁，第 69 页定义 (6)",
     "words": "If Jack is a bachelor",
     "gloss": "如果杰克是单身汉",
     "context": "在特定语言里说明怎样得到一类较宽的分析真理。",
@@ -5030,10 +5030,10 @@
     "theorem": "Read.Carnap.added",
     "file": "arguments/Carnap.lean",
     "line": 316,
-    "source": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=14",
-    "location": "同报告 D4-1",
-    "words": "class-difference",
-    "gloss": "类差",
+    "source": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=13",
+    "location": "同报告第 11 页 D4-1",
+    "words": "relative content of j with respect to i",
+    "gloss": "j 相对于 i 的内容。",
     "context": "已知 i 再得知 j 时，新增内容对应于仍符合 i 却被 j 排除的那些完整情形。",
     "formula": "∀ {W : Type} (i j : W → Prop) (w : W), (excludes (fun x => i x ∧ j x) w ∧ ¬ excludes i w) ↔ i w ∧ ¬ j w",
     "back": "合起来才排除、原先没有排除的，恰是满足 i 却不满足 j 的那些状态。",

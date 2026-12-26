@@ -153,8 +153,8 @@ theorem opposite (x y : Body) (temp : x.1 ≠ y.1) (moist : x.2 ≠ y.2) :
     · exact ⟨.inl ⟨rfl,moist⟩,.inr ⟨temp,rfl⟩⟩
     · exact ⟨.inr ⟨temp,rfl⟩,.inl ⟨rfl,moist⟩⟩
 
-/- II.11. The numerically same kind can recur forever in an
-   alternating succession while no individual token returns. -/
+/- II.11. A kind can recur in an alternating succession.
+   This construction uses the position as the token identifier. -/
 theorem recurrence :
     ∃ kind : Nat → Bool, (∀ i, kind (i+1) ≠ kind i ∧ kind (i+2) = kind i) ∧
       (∀ n, ∃ j, n < j ∧ kind j = kind n ∧ j ≠ n) ∧

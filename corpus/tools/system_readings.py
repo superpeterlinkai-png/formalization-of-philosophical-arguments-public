@@ -20,6 +20,7 @@ from check_corpus import ROOT, declarations, require, run
 from logic_check import cases
 from study_notes import supplementary, ESSAYS
 from commentary import commentary_chapters
+from chinese_reader import add_chinese
 from carnap_tables import audit as carnap_tables
 
 HERE = ROOT / "systems"
@@ -413,6 +414,8 @@ def dataset():
     print(len(articles), "essays,", len(chapters), "chapter IDs,", len(cards), "reader links")
     require(len(chapters) == 346 and set(by_line) <= cards.keys(), "Incomplete offline edition")
     supplement = supplementary(cards, index, snippet, WEB, LINK)
+    add_chinese(articles, cards, index, supplement['ids'], snippet, WEB)
+    require(len(supplement['ids']) == 4894, 'Reading inventory')
     return dict(articles=articles, cards=cards, index=index, **supplement,
                 files={p: "\n".join(lines(ROOT / p)) for p in sorted(sources)})
 

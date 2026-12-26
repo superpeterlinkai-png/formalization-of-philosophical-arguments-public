@@ -262,7 +262,7 @@ theorem gaps (r : Nat → Nat → Prop) (middle : ∀ x z, r x z →
     obtain ⟨y,_,yz,hy⟩ := middle x z hz
     exact smaller y yz hy
 
-/-- 共同结构可由多个独立起点复制。 -/
+/-- 来源有别仍可有相同的结构记号。 -/
 theorem broadcast :
     ∃ origin : Bool → Bool, ∃ shape : Bool → Nat,
       (∀ i j, shape (origin i) = shape (origin j)) ∧ ¬ ∃ c, ∀ i, origin i = c := by
@@ -345,7 +345,7 @@ theorem frown :
       S true false ∧ S false false ∧ (true : Bool) ≠ false :=
   ⟨fun _ b => b = false, fun _ _ _ h g => h.trans g.symm,rfl,rfl,by decide⟩
 
-/-- 〈论时间的经验〉第 227 页第 9 条。若现在之内有先后，早于其中一部分的仍可在现在。另须问哪些过去的事实际被记起。 -/
+/-- 〈论时间的经验〉第 227 页第 9 条、第 233 页 b–d。若现在之内有先后，早于其中一部分的仍可在现在。另须问哪些过去的事实际被记起。 -/
 theorem pastAll :
     let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y → x < y; let recalled := fun x : Nat => x = 0; (∀ x, recalled x → past x) ∧ (∃ x, past x ∧ ¬recalled x) ∧ ∃ x y, now x ∧ now y ∧ x < y ∧ ¬past x := by
   dsimp
@@ -356,7 +356,7 @@ theorem pastAll :
     omega
   · exact fun h => Nat.lt_irrefl 2 (h 2 (Or.inl rfl))
 
-/-- 〈论时间的经验〉第 229 页，整个状态重现。若两次全由数值上相同的成员组成，用成员类重建先后会碰到什么困难？ -/
+/-- 〈论时间的经验〉第 229–230 页。若有先后的两次全由同一批成员组成，仅用成员类无法同时保留这次先后和无自环的要求。 -/
 theorem wholeReturn :
     ∀ (T E : Type) (atTime : T → E → Prop) (earlier : T → T → Prop), (∃ R : (E → Prop) → (E → Prop) → Prop, (∀ I, ¬R I I) ∧ ∀ s t, earlier s t → R (atTime s) (atTime t)) ↔ ∀ s t, earlier s t → ∃ x, ¬(atTime s x ↔ atTime t x) := by
   intro T E F B

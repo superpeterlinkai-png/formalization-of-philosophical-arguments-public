@@ -28,7 +28,7 @@
 
 ### scott
 
-[〈论指称〉1905，乔治四世段，转录本第 8 页](<https://www2.lawrence.edu/fast/ryckmant/On%20Denoting.pdf#page=8>) · [正文第 39 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L39) · [Lean 第 10 行](../arguments/Russell.lean#L10)
+[〈论指称〉1905，乔治四世段，转录本第 8 页](<https://www2.lawrence.edu/fast/ryckmant/On%20Denoting.pdf#page=8>) · [正文第 41 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L41) · [Lean 第 10 行](../arguments/Russell.lean#L10)
 
 > one and only one man wrote Waverley
 
@@ -54,7 +54,7 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 ### failedUse
 
-[斯特劳森〈论指称〉，Mind 1950，第 330 页。对读罗素《我的哲学发展》第 243 页](<https://semantics.uchicago.edu/kennedy/classes/f09/semprag1/strawson50.pdf#page=12>) · [正文第 45 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L45) · [Lean 第 319 行](../arguments/Russell.lean#L319)
+[斯特劳森〈论指称〉，Mind 1950，第 330 页。对读罗素《我的哲学发展》第 243 页](<https://semantics.uchicago.edu/kennedy/classes/f09/semprag1/strawson50.pdf#page=12>) · [正文第 47 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L47) · [Lean 第 319 行](../arguments/Russell.lean#L319)
 
 > simply didn't arise
 
@@ -72,7 +72,7 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 ### recoveredUse
 
-[罗素《我的哲学发展》第十八章，第 243 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=248>) · [正文第 45 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L45) · [Lean 第 327 行](../arguments/Russell.lean#L327)
+[罗素《我的哲学发展》第十八章，第 243 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=248>) · [正文第 47 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L47) · [Lean 第 327 行](../arguments/Russell.lean#L327)
 
 > wise
 
@@ -92,7 +92,7 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 ### orders
 
-[怀特海、罗素《数学原理》卷一初版，导论第二章 39–40、56 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm>) · [正文第 51 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L51) · [Lean 第 24 行](../arguments/Russell.lean#L24)
+[怀特海、罗素《数学原理》卷一初版，导论第二章 39–40、56 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm>) · [正文第 53 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L53) · [Lean 第 24 行](../arguments/Russell.lean#L24)
 
 > of the lowest order compatible
 
@@ -110,7 +110,7 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 ### generals
 
-[怀特海、罗素《数学原理》卷一，1910，导论第二章第六节，第 59 页及注 20](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_59>) · [正文第 57 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L57) · [Lean 第 172 行](../arguments/Russell.lean#L172)
+[怀特海、罗素《数学原理》卷一，1910，导论第二章第六节，第 59 页及注 20](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_59>) · [正文第 59 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L59) · [Lean 第 172 行](../arguments/Russell.lean#L172)
 
 > given by actual enumeration
 
@@ -128,7 +128,7 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 ### coextension
 
-[《数学原理》卷一，导论第三章，第 78 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_78>) · [正文第 59 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L59) · [Lean 第 190 行](../arguments/Russell.lean#L190)
+[《数学原理》卷一，导论第三章，第 78 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_78>) · [正文第 63 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L63) · [Lean 第 190 行](../arguments/Russell.lean#L190)
 
 > the derived function is always extensional
 
@@ -146,7 +146,7 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 ### wording
 
-[《数学原理》卷一，导论第三章，第 78 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_78>) · [正文第 59 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L59) · [Lean 第 215 行](../arguments/Russell.lean#L215)
+[《数学原理》卷一，导论第三章，第 78 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_78>) · [正文第 63 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L63) · [Lean 第 215 行](../arguments/Russell.lean#L215)
 
 > true when the original function is false
 
@@ -164,7 +164,7 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 ### regain
 
-[《数学原理》卷一，导论第三章，第 78–79 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_78>) · [正文第 61 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L61) · [Lean 第 199 行](../arguments/Russell.lean#L199)
+[《数学原理》卷一，导论第三章，第 78–79 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_78>) · [正文第 65 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L65) · [Lean 第 199 行](../arguments/Russell.lean#L199)
 
 > provided this function is extensional
 
@@ -184,7 +184,7 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 ### pastAll
 
-[〈论时间的经验〉第 227 页第 9 条](<https://archive.org/download/jstor-27900529/27900529.pdf#page=17>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L159) · [Lean 第 349 行](../arguments/Russell.lean#L349)
+[〈论时间的经验〉第 227 页第 9 条，另见第 223 页及第 233 页 b–d](<https://archive.org/download/jstor-27900529/27900529.pdf#page=17>) · [正文第 163 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L163) · [Lean 第 349 行](../arguments/Russell.lean#L349)
 
 > earlier than the whole of the present
 
@@ -202,7 +202,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### wholeReturn
 
-[〈论时间的经验〉第 229 页，整个状态重现](<https://archive.org/download/jstor-27900529/27900529.pdf#page=19>) · [正文第 163 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L163) · [Lean 第 360 行](../arguments/Russell.lean#L360)
+[〈论时间的经验〉第 229–230 页，整个状态重现](<https://archive.org/download/jstor-27900529/27900529.pdf#page=20>) · [正文第 167 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L167) · [Lean 第 360 行](../arguments/Russell.lean#L360)
 
 > the whole momentary state
 
@@ -222,7 +222,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### directed
 
-[《哲学问题》1912，第十二章，奥瑟罗](<https://www.gutenberg.org/cache/epub/5827/pg5827.txt>) · [正文第 253 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L253) · [Lean 第 35 行](../arguments/Russell.lean#L35)
+[《哲学问题》1912，第十二章，奥瑟罗](<https://www.gutenberg.org/cache/epub/5827/pg5827.txt>) · [正文第 259 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L259) · [Lean 第 35 行](../arguments/Russell.lean#L35)
 
 > in a different order
 
@@ -240,7 +240,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### fed
 
-[《哲学问题》第六章，喂鸡的例子](<https://www.gutenberg.org/cache/epub/5827/pg5827.txt>) · [正文第 255 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L255) · [Lean 第 46 行](../arguments/Russell.lean#L46)
+[《哲学问题》第六章，喂鸡的例子](<https://www.gutenberg.org/cache/epub/5827/pg5827.txt>) · [正文第 261 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L261) · [Lean 第 46 行](../arguments/Russell.lean#L46)
 
 > fed the chicken every day
 
@@ -260,7 +260,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### unobserved
 
-[《我们关于外间世界的知识》第三讲，1914，所据 1922 年重印](<https://www.gutenberg.org/cache/epub/37090/pg37090.txt>) · [正文第 261 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L261) · [Lean 第 56 行](../arguments/Russell.lean#L56)
+[《我们关于外间世界的知识》第三讲，1914，所据 1922 年重印](<https://www.gutenberg.org/cache/epub/37090/pg37090.txt>) · [正文第 267 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L267) · [Lean 第 56 行](../arguments/Russell.lean#L56)
 
 > unperceived perspectives
 
@@ -278,7 +278,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### twoTimes
 
-[〈论原因概念〉，收入《神秘主义与逻辑》第九篇，引力方程段](<https://www.gutenberg.org/cache/epub/25447/pg25447.txt>) · [正文第 263 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L263) · [Lean 第 75 行](../arguments/Russell.lean#L75)
+[〈论原因概念〉，收入《神秘主义与逻辑》第九篇，引力方程段](<https://www.gutenberg.org/cache/epub/25447/pg25447.txt>) · [正文第 269 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L269) · [Lean 第 75 行](../arguments/Russell.lean#L75)
 
 > earlier or later instant
 
@@ -306,7 +306,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### inventory
 
-[《逻辑原子主义哲学》1918 年讲演，第一讲，选本第 9 页](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=4>) · [正文第 267 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L267) · [Lean 第 82 行](../arguments/Russell.lean#L82)
+[《逻辑原子主义哲学》1918 年讲演，第一讲，选本第 9 页](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=4>) · [正文第 273 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L273) · [Lean 第 82 行](../arguments/Russell.lean#L82)
 
 > all the particular facts there are
 
@@ -326,7 +326,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### history
 
-[《心的分析》1921，第四讲开头，记忆性现象](<https://www.gutenberg.org/cache/epub/2529/pg2529.txt>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L277) · [Lean 第 87 行](../arguments/Russell.lean#L87)
+[《心的分析》1921，第四讲开头，记忆性现象](<https://www.gutenberg.org/cache/epub/2529/pg2529.txt>) · [正文第 285 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L285) · [Lean 第 87 行](../arguments/Russell.lean#L87)
 
 > past occurrences in the history
 
@@ -346,7 +346,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### frown
 
-[《物的分析》第二十四章，1927 年第 255 页，近看与远看](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=264>) · [正文第 285 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L285) · [Lean 第 342 行](../arguments/Russell.lean#L342)
+[《物的分析》第二十四章，1927 年第 255 页，近看与远看](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=264>) · [正文第 307 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L307) · [Lean 第 342 行](../arguments/Russell.lean#L342)
 
 > his appearance is not changed if he frowns
 
@@ -364,7 +364,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### stimulus
 
-[《物的分析》第二十四章，1927 年第 255 页，依上下文校读](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=264>) · [正文第 285 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L285) · [Lean 第 336 行](../arguments/Russell.lean#L336)
+[《物的分析》第二十四章，1927 年第 255 页，依上下文校读](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=264>) · [正文第 307 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L307) · [Lean 第 336 行](../arguments/Russell.lean#L336)
 
 > differing percepts have differing stimuli
 
@@ -390,7 +390,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### microscope
 
-[《物的分析》1927，第三十八章，400 页](<https://www.gutenberg.org/cache/epub/77427/pg77427-images.html>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L287) · [Lean 第 136 行](../arguments/Russell.lean#L136)
+[《物的分析》1927，第三十八章，400 页](<https://www.gutenberg.org/cache/epub/77427/pg77427-images.html>) · [正文第 309 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L309) · [Lean 第 136 行](../arguments/Russell.lean#L136)
 
 > dissimilar under the microscope
 
@@ -410,7 +410,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### shades
 
-[《意义与真理的探究》1940，所链选页据 Spokesman 版第 126 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=4>) · [正文第 307 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L307) · [Lean 第 231 行](../arguments/Russell.lean#L231)
+[《意义与真理的探究》1940，所链选页据 Spokesman 版第 126 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=4>) · [正文第 329 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L329) · [Lean 第 231 行](../arguments/Russell.lean#L231)
 
 > identity is transitive
 
@@ -424,11 +424,11 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 **回译**　若第一块颜色和第二块不能分辨、第二块和第三块不能分辨，第一块和第三块却能分辨，就没有任何一套色号能做到两块颜色号码相同当且仅当它们不能分辨。
 
-**范围**　实验证明这三次判断确能同时成立，仍须规定观察者和观察条件。由非传递性到排除任意等号编码是推广。
+**范围**　要用实验核实这三次判断能否同时成立，还须规定观察者和观察条件。由非传递性到排除任意等号编码是推广。
 
 ### empiricism
 
-[《意义与真理的探究》，所链选页第 207 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=7>) · [正文第 311 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L311) · [Lean 第 237 行](../arguments/Russell.lean#L237)
+[《意义与真理的探究》，所链选页第 207 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=7>) · [正文第 333 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L333) · [Lean 第 237 行](../arguments/Russell.lean#L237)
 
 > itself cannot be known
 
@@ -446,7 +446,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### stillTrue
 
-[《意义与真理的探究》，所链选页第 207 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=7>) · [正文第 311 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L311) · [Lean 第 242 行](../arguments/Russell.lean#L242)
+[《意义与真理的探究》，所链选页第 207 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=7>) · [正文第 333 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L333) · [Lean 第 242 行](../arguments/Russell.lean#L242)
 
 > may be true
 
@@ -464,7 +464,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### moor
 
-[《我的哲学发展》第十五章，第 186 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=191>) · [正文第 313 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L313) · [Lean 第 223 行](../arguments/Russell.lean#L223)
+[《我的哲学发展》第十五章，第 186 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=191>) · [正文第 335 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L335) · [Lean 第 223 行](../arguments/Russell.lean#L223)
 
 > on the moor
 
@@ -484,7 +484,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### analogy
 
-[《人类的知识》1948，第六部第八章，节录 427–428 页](<https://www.homeworksmontana.com/wp-content/uploads/edd/2021/11/russellargumentfromanalogyforotherminds.pdf#page=3>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L317) · [Lean 第 97 行](../arguments/Russell.lean#L97)
+[《人类的知识》1948，第六部第八章，英文节录 PDF 第 3 页，页中标出原书第 428 页起处](<https://www.homeworksmontana.com/wp-content/uploads/edd/2021/11/russellargumentfromanalogyforotherminds.pdf#page=3>) · [正文第 339 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L339) · [Lean 第 97 行](../arguments/Russell.lean#L97)
 
 > plurality of causes
 
@@ -502,7 +502,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### drift
 
-[《我的哲学发展》第十六章，第 202 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=207>) · [正文第 321 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L321) · [Lean 第 250 行](../arguments/Russell.lean#L250)
+[《我的哲学发展》第十六章，第 202 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=207>) · [正文第 343 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L343) · [Lean 第 250 行](../arguments/Russell.lean#L250)
 
 > quasi-permanence
 
@@ -520,7 +520,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### gaps
 
-[《我的哲学发展》第十六章，第 203 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=208>) · [正文第 323 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L323) · [Lean 第 256 行](../arguments/Russell.lean#L256)
+[《我的哲学发展》第十六章，第 203 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=208>) · [正文第 345 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L345) · [Lean 第 256 行](../arguments/Russell.lean#L256)
 
 > not contiguous
 
@@ -538,7 +538,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### broadcast
 
-[《我的哲学发展》第十六章，第 203 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=208>) · [正文第 325 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L325) · [Lean 第 266 行](../arguments/Russell.lean#L266)
+[《我的哲学发展》第十六章，第 203 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=208>) · [正文第 347 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L347) · [Lean 第 266 行](../arguments/Russell.lean#L266)
 
 > structural postulate
 
@@ -556,7 +556,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### joint
 
-[《我的哲学发展》第十六章，第 204 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=209>) · [正文第 327 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L327) · [Lean 第 274 行](../arguments/Russell.lean#L274)
+[《我的哲学发展》第十六章，第 204 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=209>) · [正文第 349 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L349) · [Lean 第 274 行](../arguments/Russell.lean#L274)
 
 > probability of all three
 
@@ -574,7 +574,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### givenTwo
 
-[《我的哲学发展》第十六章，第 204 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=209>) · [正文第 329 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L329) · [Lean 第 310 行](../arguments/Russell.lean#L310)
+[《我的哲学发展》第十六章，第 204 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=209>) · [正文第 351 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L351) · [Lean 第 310 行](../arguments/Russell.lean#L310)
 
 > mutual coherence
 
@@ -594,7 +594,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### regress
 
-[《我为什么不是基督徒》1927，第一因论证](<https://dhspriory.org/kenny/PhilTexts/Russell/Why%20I%20am%20not%20a%20Christian.htm>) · [正文第 339 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L339) · [Lean 第 150 行](../arguments/Russell.lean#L150)
+[《我为什么不是基督徒》1927，第一因论证](<https://dhspriory.org/kenny/PhilTexts/Russell/Why%20I%20am%20not%20a%20Christian.htm>) · [正文第 361 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L361) · [Lean 第 150 行](../arguments/Russell.lean#L150)
 
 > If everything must have a cause
 
@@ -614,25 +614,25 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### floorPay
 
-[《到自由之路》1918，第四章末，劳动和报酬](<https://www.gutenberg.org/cache/epub/690/pg690.txt>) · [正文第 345 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L345) · [Lean 第 108 行](../arguments/Russell.lean#L108)
+[《到自由之路》1918，第四章末，劳动和报酬](<https://www.gutenberg.org/cache/epub/690/pg690.txt>) · [正文第 367 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L367) · [Lean 第 108 行](../arguments/Russell.lean#L108)
 
 > whether they work or not
 
 不论是否工作
 
-罗素所提方案同时有基本所得和做社会认可工作的另给部分。
+罗素所提方案同时有基本所得和愿意从事共同体认可工作者的增给。
 
 ~~~lean
 ∀ n k : Nat, 0 < k → ∃ pay : Bool → Nat, (∀ b, n ≤ pay b) ∧ pay true = pay false + k ∧ pay false < pay true
 ~~~
 
-**回译**　给定基数与正的增给额，可以安排两种领取额，二者都达下限，计入工作的那份多给这笔金额。
+**回译**　给定基数与正的增给额，可以安排两种领取额，二者都达下限，具增给资格的那份多给这笔金额。
 
-**范围**　是否计入工作只作支付分类。未定义有用劳动、必需品门槛，也未说明总产出能负担选定数额。
+**范围**　增给资格只作支付分类，愿意工作却因非本人过错暂时无工可做者也算在内。未定义有用劳动、必需品门槛，也未说明总产出能负担选定数额。
 
 ### competition
 
-[《自由思想与官方宣传》1922，康韦纪念讲演，开头的自由标准](<https://www.gutenberg.org/cache/epub/44932/pg44932.txt>) · [正文第 349 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L349) · [Lean 第 120 行](../arguments/Russell.lean#L120)
+[《自由思想与官方宣传》1922，康韦纪念讲演，开头的自由标准](<https://www.gutenberg.org/cache/epub/44932/pg44932.txt>) · [正文第 371 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L371) · [Lean 第 120 行](../arguments/Russell.lean#L120)
 
 > free competition among beliefs
 
@@ -652,7 +652,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### painters
 
-[《权力论》1938，第三章，所链印本第 35 页](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=35>) · [正文第 357 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L357) · [Lean 第 280 行](../arguments/Russell.lean#L280)
+[《权力论》1938，第三章，所链印本第 35 页](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=35>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L379) · [Lean 第 280 行](../arguments/Russell.lean#L280)
 
 > paint good pictures
 
@@ -670,7 +670,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### scale
 
-[《权力论》第三章，第 35 页](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=35>) · [正文第 357 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L357) · [Lean 第 293 行](../arguments/Russell.lean#L293)
+[《权力论》第三章，第 35 页](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=35>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L379) · [Lean 第 293 行](../arguments/Russell.lean#L293)
 
 > become rich
 
@@ -688,7 +688,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### interference
 
-[《权力论》第十八章，印本第 290 页（PDF 第 292 页）](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=292>) · [正文第 359 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L359) · [Lean 第 303 行](../arguments/Russell.lean#L303)
+[《权力论》第十八章，印本第 290 页（PDF 第 292 页）](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=292>) · [正文第 381 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L381) · [Lean 第 303 行](../arguments/Russell.lean#L303)
 
 > technical reason
 
@@ -708,7 +708,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 ### threat
 
-[《罗素—爱因斯坦宣言》1955 年 7 月 9 日，风险段与末尾决议](<https://pugwash.org/1955/07/09/statement-manifesto/>) · [正文第 369 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L369) · [Lean 第 127 行](../arguments/Russell.lean#L127)
+[《罗素—爱因斯坦宣言》1955 年 7 月 9 日，风险段与末尾决议](<https://pugwash.org/1955/07/09/statement-manifesto/>) · [正文第 391 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Russell.md?plain=1#L391) · [Lean 第 127 行](../arguments/Russell.lean#L127)
 
 > these results are possible
 

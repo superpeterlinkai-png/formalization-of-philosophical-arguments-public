@@ -134,6 +134,9 @@ Points.lean,Recheck.Points.Pair.allEvents,"Classical.choice, propext, Quot.sound
 Points.lean,Recheck.Points.Pair.together,"Classical.choice, propext, Quot.sound"
 Points.lean,Recheck.Points.Pair.tooSmall,"Classical.choice, propext, Quot.sound"
 Points.lean,Recheck.Points.separated,"Classical.choice, propext, Quot.sound"
+checks/Aristotle.lean,Recheck.AristotleStudy.wallAndBreath,propext
+checks/Aristotle.lean,Recheck.AristotleStudy.horizon,"Classical.choice, propext, Quot.sound"
+checks/Aristotle.lean,Recheck.AristotleStudy.saw,
 checks/Assess.lean,Recheck.Assess.Raisins.noSharedReport,
 checks/Assess.lean,Recheck.Assess.Raisins.openBothWays,
 checks/Assess.lean,Recheck.Assess.Raisins.bothObservers,
@@ -224,6 +227,10 @@ checks/Cantor.lean,Recheck.Cantor.later,
 checks/Cantor.lean,Recheck.Cantor.isolated,
 checks/Cantor.lean,Recheck.Cantor.branched,propext
 checks/Cantor.lean,Recheck.Cantor.fork,propext
+checks/CarnapExamples.lean,Recheck.CarnapStudy.sensoryDetermination,
+checks/CarnapExamples.lean,Recheck.CarnapStudy.sameAssignment,
+checks/CarnapExamples.lean,Recheck.CarnapStudy.massAndWeight,
+checks/CarnapExamples.lean,Recheck.CarnapStudy.chicagoEstimate,"Classical.choice, propext, Quot.sound"
 checks/Decimals.lean,Recheck.Decimals.splitCode,propext
 checks/Decimals.lean,Recheck.Decimals.strip,"propext, Classical.choice, Quot.sound"
 checks/Decimals.lean,Recheck.Decimals.rangeExists,"propext, Classical.choice, Quot.sound"
@@ -281,6 +288,13 @@ checks/Dedekind.lean,Recheck.Dedekind.Missing.naturalMap,"propext, Classical.cho
 checks/Dedekind.lean,Recheck.Dedekind.Missing.traceInj,"propext, Classical.choice, Quot.sound"
 checks/Dedekind.lean,Recheck.Dedekind.Missing.equallyMany,"propext, Classical.choice, Quot.sound"
 checks/Dedekind.lean,Recheck.Dedekind.Missing.sameProper,"propext, Classical.choice, Quot.sound"
+checks/Descartes.lean,Recheck.DescartesStudy.printedResiduals,
+checks/Descartes.lean,Recheck.DescartesStudy.fadedEntry,"Classical.choice, propext, Quot.sound"
+checks/Descartes.lean,Recheck.DescartesStudy.endpoints,"propext, Quot.sound"
+checks/Descartes.lean,Recheck.DescartesStudy.gapCriterion,"propext, Classical.choice, Quot.sound"
+checks/Descartes.lean,Recheck.DescartesStudy.sharpGap,"propext, Classical.choice, Quot.sound"
+checks/Descartes.lean,Recheck.DescartesStudy.inscribedTriangle,"propext, Classical.choice, Quot.sound"
+checks/Descartes.lean,Recheck.DescartesStudy.cornerTriangle,propext
 checks/Enz.lean,Recheck.Enz.fourthPlace,
 checks/Enz.lean,Recheck.Enz.selfDependency,
 checks/Enz.lean,Recheck.Enz.oneTrueOneFalse,
@@ -490,6 +504,9 @@ checks/Hartogs.lean,Recheck.Hartogs.previous,
 checks/Hartogs.lean,Recheck.Hartogs.bernstein,
 checks/Hartogs.lean,Recheck.Hartogs.bothWays,
 checks/Hartogs.lean,Recheck.Hartogs.unequal,
+checks/Husserl.lean,Recheck.HusserlStudy.Comparison.sameTerms,propext
+checks/Husserl.lean,Recheck.HusserlStudy.directionOfComparison,"propext, Classical.choice, Quot.sound"
+checks/Husserl.lean,Recheck.HusserlStudy.selfComparisons,"Quot.sound, propext"
 checks/Implication.lean,Recheck.Implication.exchange,
 checks/Implication.lean,Recheck.Implication.easy,
 checks/Implication.lean,Recheck.Implication.allCases,
@@ -790,6 +807,9 @@ checks/Russell.lean,Recheck.Russell.Maps.descends,propext
 checks/Russell.lean,Recheck.Russell.Maps.coarseTranslation,"Quot.sound, propext"
 checks/Russell.lean,Recheck.Russell.Maps.withoutEquality,"Classical.choice, propext, Quot.sound"
 checks/Russell.lean,Recheck.Russell.Maps.collapsed,
+checks/RussellOrder.lean,Recheck.RussellStudy.recoverOrder,propext
+checks/RussellOrder.lean,Recheck.RussellStudy.noReflection,
+checks/RussellOrder.lean,Recheck.RussellStudy.orderedStrokes,propext
 checks/Selections.lean,Recheck.Selections.cancellationAlone,
 checks/Selections.lean,Recheck.Selections.nowhereFixed,
 checks/Selections.lean,Recheck.Selections.witness,"Quot.sound, propext"
@@ -877,6 +897,10 @@ checks/Selections.lean,Recheck.Selections.hierarchy,"Quot.sound, propext"
 checks/Selections.lean,Recheck.Selections.betweenMany,"Quot.sound, propext"
 checks/Selections.lean,Recheck.Selections.denseInfinity,"Quot.sound, propext"
 checks/Selections.lean,Recheck.Selections.neighbors,"Quot.sound, propext"
+checks/Spinoza.lean,Recheck.SpinozaStudy.firstInterruption,"propext, Classical.choice, Quot.sound"
+checks/Spinoza.lean,Recheck.SpinozaStudy.adviceAtEveryPact,
+checks/Spinoza.lean,Recheck.SpinozaStudy.distinctOccasions,
+checks/Spinoza.lean,Recheck.SpinozaStudy.oneCouncillor,"propext, Quot.sound, Classical.choice"
 checks/Tractatus.lean,Recheck.Tractatus.necessaryOnly,
 checks/Tractatus.lean,Recheck.Tractatus.sufficientOnly,
 checks/Tractatus.lean,Recheck.Tractatus.determinedByUsed,propext

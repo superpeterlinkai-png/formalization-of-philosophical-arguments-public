@@ -1,7 +1,7 @@
 namespace Read.Descartes
 
-/-- Discours III. On the model of the traveller, a practical commitment
-    can be firm although two different continuations remain open. -/
+/-- Discours III. A fixed heading on the route through the forest
+    may or may not match a separately specified destination heading. -/
 theorem lostTraveller :
     ∃ route : Nat → Bool, (∀ n, route (n+1) = route n) ∧
       (∃ exit : Bool, route 0 = exit) ∧ (∃ exit : Bool, route 0 ≠ exit) := by
