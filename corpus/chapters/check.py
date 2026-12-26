@@ -8,6 +8,9 @@ SERIES = {"Leibniz":"LBN","Hume":"HUM","Husserl":"HUS",
 COUNTS = {"Leibniz":23, "Hume":23, "Husserl":23,
           "Spinoza":134, "Descartes":44, "Marx":49, "Aristotle":50}
 
+SERIES.update({"Daodejing":"DDJ", "Analects":"LYU", "SongMing":"SMR"})
+COUNTS.update({"Daodejing":81, "Analects":40, "SongMing":36})
+
 def lean_expr(formula):
     """Decode this edition's typed notation. No proof search or rewriting."""
     src = formula.translate(str.maketrans({"𝒰":"Type","ℕ":"Nat","𝔹":"Bool","⟶":"→","λ":"fun","↦":"=>"}))

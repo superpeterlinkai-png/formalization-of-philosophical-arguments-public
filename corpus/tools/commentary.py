@@ -52,6 +52,12 @@ T33 = "https://archive.org/download/in.ernet.dli.2015.218466/2015.218466.Tractat
 TG = "https://www.gutenberg.org/files/5740/5740-pdf.pdf"
 
 
+def commentary_chapters():
+    """The 4,737-entry commentary and its offline reader cover the books in BOOKS."""
+    authors = {author for author, _ in BOOKS.values()}
+    return sorted(p for p in (CAT / "chapters").glob("*.jsonl") if p.stem in authors)
+
+
 def read_lines(path):
     with path.open(encoding="utf8") as f:
         yield from map(json.loads, f)
@@ -65,7 +71,7 @@ def entries():
         result[f"{j:04}"] = dict(name=r["name"], author=author, formula=r["formula"],
                                  case=r["case"], proofs=[(r["name"], r["file"], r["line"])])
     require(len(result) == 4391, "Base inventory")
-    for path in sorted((CAT / "chapters").glob("*.jsonl")):
+    for path in commentary_chapters():
         for row in read_lines(path):
             key = row["id"]
             require(key not in result, key)

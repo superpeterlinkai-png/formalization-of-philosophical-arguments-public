@@ -19,6 +19,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from check_corpus import ROOT, declarations, require, run
 from logic_check import cases
 from study_notes import supplementary, ESSAYS
+from commentary import commentary_chapters
 from carnap_tables import audit as carnap_tables
 
 HERE = ROOT / "systems"
@@ -245,7 +246,7 @@ def read_data():
         by_line[ref] = r
         if r["case"]:
             by_id[f"C{r['case']:02}"] = r
-    for chapter in sorted((CAT / "chapters").glob("*.jsonl")):
+    for chapter in commentary_chapters():
         with chapter.open(encoding="utf8") as file:
             for item in map(json.loads, file):
                 by_id[item["id"]] = item
@@ -309,7 +310,7 @@ def dataset():
         case_book = {f"C{int(r['id']):02}": r["author"] for r in csv.DictReader(f)}
     chapters = set()
     ledger = {}
-    for chapter in sorted((CAT / "chapters").glob("*.jsonl")):
+    for chapter in commentary_chapters():
         for line in lines(chapter):
             ledger[json.loads(line)["id"]] = chapter.stem
 

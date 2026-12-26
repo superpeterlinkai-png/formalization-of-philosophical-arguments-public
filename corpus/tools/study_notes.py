@@ -6,7 +6,7 @@ from html import escape, unescape
 from pathlib import Path
 import re
 
-from commentary import HERE, ROOT, entries, notes, read_lines, tractatus, KINDS
+from commentary import commentary_chapters, HERE, ROOT, entries, notes, read_lines, tractatus, KINDS
 from check_corpus import require
 
 ESSAYS = {
@@ -53,7 +53,7 @@ def prepare(cards, index, snippet):
             c.update(axioms=dep["standard_axioms"],
                      uses=[by_name[x] for x in dep["calls"].split(" | ") if x],
                      later=[by_name[x] for x in dep["called_by"].split(" | ") if x])
-    for file in (ROOT.parent / "catalog/chapters").glob("*.jsonl"):
+    for file in commentary_chapters():
         for r in read_lines(file):
             c = cards[refs[r["id"]]]
             c["uses"] = r.get("uses", [])

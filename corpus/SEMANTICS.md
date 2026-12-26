@@ -43,8 +43,8 @@ The [notation reader](tools/logic_check.py) translates the 4,391 base formulas w
 
 The [Kant reader](../studies/kant/correspondence/check_formulas.py) decodes the symbolic column of the 21 targets. Nineteen comparisons use definitional equality. Q14 and Q16 require both implications because the printed antecedent joins conditions which Lean takes as successive arguments. The [proof routes](../studies/kant/correspondence/Index.md) show where the premises enter. Q07 has two routes. The Third Analogy has a separate entry outside the 21.
 
-## Seven author chapters
+## Chapter concordances
 
-[The chapter concordances](../catalog/INDEX.md) pair 346 propositions with their textual locations, readings, English back-translations, scope notes and Lean proofs. The [chapter check](chapters/check.py) elaborates each formula and checks the 350 named proofs, including four related results. These entries were reviewed separately. The first 56-case exercise used only the base corpus. The later 85-item exercise included numbered chapter entries.
+[The chapter concordances](../catalog/INDEX.md) pair 503 propositions with their textual locations, readings, English or Chinese back-translations, scope notes and Lean proofs. The [chapter check](chapters/check.py) elaborates each formula and checks the 507 named proofs, including four related results. The [157 Chinese philosophy entries](../catalog/CHINESE.md) have their own source readings and scope notes. Neither earlier review exercise covered these entries. The first 56-case exercise used only the base corpus. The later 85-item exercise included numbered chapter entries.
 
 [Descartes, Principles I §§45–46](../catalog/texts/Descartes.md#dsc-022) distinguishes the clarity of pain from the judgment mixed with it. [Marx on compensation](../catalog/texts/Marx.md#mrx-025) holds the mass constant when the number of workers falls from 100 to 50 and surplus labour rises from three hours to six. [Leibniz on marks](../catalog/texts/Leibniz.md#lbn-018) allows the distinguishing mark to depend on the rival in each comparison.

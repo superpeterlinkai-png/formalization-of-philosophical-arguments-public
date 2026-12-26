@@ -1,6 +1,7 @@
 """Build the reading index and a local SQLite database using the standard library."""
 import argparse
 import parallel
+import chinese
 import studies
 import csv
 import json
@@ -124,6 +125,7 @@ def build(db):
           "[Back-translations and semantic review](../corpus/SEMANTICS.md)", "", "[Source readings and additional proofs](../corpus/READINGS.md)", "",
           "[Research articles and verification](../README.md) · [Database and editorial procedure](README.md)", "",
           "[Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)", "",
+          "[Chinese philosophy · 中國哲學](CHINESE.md) · [道德經](texts/Daodejing.md) · [論語](texts/Analects.md) · [宋明理學](texts/SongMing.md)", "",
           "[Argument map](STRUCTURE.md) · [C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)","",
           "The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.pdf). "
           "The Q numbers belong to the [study of Kant](../studies/kant/README.md). "
@@ -138,7 +140,7 @@ def build(db):
             db.execute("INSERT INTO proof VALUES (?,?,?,?,?)", (key, name, path, n, premises))
         page = 'Corpus' if collection == 'corpus' else collection
         label = cell(title)
-        if page in ('Corpus',) + parallel.AUTHORS:
+        if page in ('Corpus',) + parallel.AUTHORS + chinese.NAMES:
             label = f"[{label}](texts/{page}.md#{key.lower()})"
         md.append(f"| {key} | {label} | {cell(locator)} | " + " · ".join(links) + " |")
     def heading(title):
@@ -158,7 +160,7 @@ def build(db):
     if selected:
         raise ValueError("Case index incomplete")
 
-    order = {a:n for n,a in enumerate(parallel.AUTHORS)}
+    order = {a:n for n,a in enumerate(parallel.AUTHORS + chinese.NAMES)}
     for file in sorted((HERE / "chapters").glob("*.jsonl"), key=lambda f:(order.get(f.stem,99),f.stem)):
         older = None
         entries = list(records(file))
@@ -239,6 +241,7 @@ def main():
     parser.add_argument("--write", action="store_true", help="refresh INDEX.md and research.sqlite")
     args = parser.parse_args()
     parallel.build(args.write)
+    chinese.build(args.write)
     target = HERE / "INDEX.md"
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         path = Path(tmp) / "research.sqlite"

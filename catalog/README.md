@@ -21,17 +21,39 @@ WHERE a.id IN ('C01', 'C24', 'Q07');
 
 ## Compare texts and proofs
 
+[Chinese philosophy · 中國哲學](CHINESE.md) · [道德經](texts/Daodejing.md) · [論語](texts/Analects.md) · [宋明理學](texts/SongMing.md)
+
 [Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)
 
 [Original 56 selections](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Editions](SOURCES.md)
 
-The main corpus contains 402 selected arguments. Kant’s 21 article targets remain a separate collection. The seven chapters contribute 346 statements and 350 named proofs. The source_reading table gives a reading for all 402 selections. The ethica table includes the Latin statement, its page, the formal reconstruction and any additional note. The passage table joins the source and notation to each of those 346 arguments.
+The main corpus contains 559 selections, including the 56 original cases. Its ten chapters contribute 503 statements and 507 named proofs. The separate Kant study has 21 targets. The `source_reading` and `alignment` tables cover all 580 records. The `passage` table supplies the textual fragment and symbol key for each of the 503 chapter entries. The `ethica` table includes the Latin statement, its page, the formal reconstruction and any additional note.
 
 ~~~sql
 SELECT a.id,a.work,a.locator,s.fragment,s.symbols,a.formula,p.name,p.source,p.line
 FROM argument a JOIN passage s ON s.argument_id=a.id
 JOIN proof p ON p.argument_id=a.id
 WHERE a.id IN ('LBN-016','HUM-003','HUS-006');
+~~~
+
+## Chinese philosophy
+
+The three Chinese chapters add 157 reconstructions. The *Daodejing* has one entry for each of its 81 chapters. The *Analects* has two entries per book, covering 39 passages in 20 books. The remaining 36 entries treat Zhou Dunyi, Zhang Zai, Zhu Xi and Wang Shouren. The new entries give Chinese readings and back-translations.
+
+To follow the argument about rectifying names, start with the five successive conditions in [LYU-025](texts/Analects.md#lyu-025). [LYU-026](texts/Analects.md#lyu-026) uses that proof to recover a necessary condition and supplies a countermodel to the converse.
+
+~~~sql
+SELECT a.id, a.locator, t.fragment, s.explanation, a.formula,
+       b.back_translation, b.scope_note, p.name, p.source, p.line
+FROM argument a
+JOIN passage t ON t.argument_id = a.id
+JOIN source_reading s ON s.argument_id = a.id
+JOIN alignment b ON b.argument_id = a.id
+JOIN proof p ON p.argument_id = a.id
+WHERE a.id IN ('LYU-025', 'LYU-026')
+ORDER BY a.id;
+
+SELECT result, premise FROM chapter_use WHERE result = 'LYU-026';
 ~~~
 
 ## Edition notes
@@ -66,6 +88,8 @@ WHERE p.argument_id = 'C37';
 | reading | A textual interpretation associated with a base theorem, including edition and locus |
 | dependency | A directed edge from a base theorem to a named theorem it uses |
 | argument | One edited case, article target or later chapter entry |
+| source_reading | Interpretation of the passage in context, keyed by argument ID |
+| alignment | Back-translation of the displayed proposition and a note on its scope |
 | passage | Source URL, source key, symbol key and kind of reconstruction in the new chapters |
 | chapter_use | One direct use of a numbered chapter proof by another |
 | ethica | A definition of a proposition or foundation, with Latin anchors |
@@ -73,3 +97,7 @@ WHERE p.argument_id = 'C37';
 | proof | One path from an argument to a source declaration, including premises where specified |
 
 An absent dependency entry has different meanings for a theorem with no outgoing edges and a proof outside the base inventory. For chapter-level dependencies consult `chapter_use`. For the selected textual citations in the Ethics consult `ethica_reference`. The full text of the articles, including counterexamples and the case for each interpretive premise, remains essential to interpreting a query result.
+
+## Chinese readings in the database
+
+The `parallel_reading` view joins 4,894 readings to their formulae. The [seventeen-author edition](../corpus/notes/README.md) accounts for the original 4,737 entries. The 157 [Chinese philosophy entries](CHINESE.md) link directly to the relevant chapter pages. The archived offline reader retains the coverage of the seventeen-author edition.

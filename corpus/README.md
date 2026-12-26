@@ -1,5 +1,7 @@
 # Philosophical arguments in Lean 4
 
+[中國哲學 · 157 entries](../catalog/CHINESE.md) · [道德經](../catalog/texts/Daodejing.md) · [論語](../catalog/texts/Analects.md) · [宋明理學](../catalog/texts/SongMing.md)
+
 [十七位哲学家的著作与论证](systems/README.md) · [4,737 条逐条核读](notes/README.md) · [离线读本](systems/Reader.zip) · [回译复核](SECOND_REVIEW.md)
 
 ## Reading the works
@@ -24,7 +26,7 @@ The article **What a Record Leaves Open** develops one argument. The companion *
 
 [Leibniz](../catalog/texts/Leibniz.md) · [Hume](../catalog/texts/Hume.md) · [Husserl](../catalog/texts/Husserl.md) · [C01–C56](../catalog/texts/Corpus.md)
 
-The [seven chapters](chapters/README.md) extend the main corpus. Each comparison page links the passage to a typed formula and the precise Lean source line. The 346 chapter claims and four additional tests have a [separate audit](chapters/axioms.csv). The counts below describe the original edition and its paper.
+The [ten chapters](chapters/README.md) extend the main corpus. Each comparison page links the passage to a typed formula and the precise Lean source line. The 503 chapter claims and four additional tests have a [separate audit](chapters/axioms.csv). The counts below describe the original edition and its paper.
 
 ## Read a proof
 

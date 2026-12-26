@@ -7,6 +7,7 @@ import sys
 BOOK = Path(__file__).resolve().parents[1] / "corpus"
 sys.path.insert(0, str(BOOK / "tools"))
 
+import chinese
 from commentary import KINDS, entries, notes, read_lines, tractatus
 from system_readings import AUTHORS, locations, references, study, lines
 
@@ -101,8 +102,22 @@ def fill(db):
             key, g["author"], g["book"], g["section"], g["work"], g["title"], g["source"],
             g["location"], g["words"], g["context"], KINDS[g["kind"]], g["claim"], g["limit"],
             "corpus/notes/" + g["address"], name, arg))
+    # Each Chinese text has its own chapter page with the full proof in place.
+    extra = {}
+    for chapter in chinese.NAMES:
+        source = BOOK.parent / "catalog/chapters" / (chapter + ".jsonl")
+        for number, row in enumerate(read_lines(source), 1):
+            key = row["id"]
+            extra[key] = row
+            author = row["work"].split(" · ")[0]
+            db.execute("INSERT INTO commentary VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+                key, author, chapter, number, row["work"], row["title"], row["source_url"],
+                row["locator"], row["source_words"], row["source_reading"], row["kind"],
+                row["back_translation"], row["scope_note"],
+                f"catalog/texts/{chapter}.md#{key.lower()}", None, key))
     for key, formula in db.execute("SELECT id, formula FROM parallel_reading"):
-        if formula != entries()[key]["formula"]:
+        record = extra[key] if key in extra else entries()[key]
+        if formula != record["formula"]:
             raise ValueError("Mismatched formula " + key)
     if db.execute("SELECT name FROM theorem EXCEPT SELECT theorem_name FROM commentary").fetchone():
         raise ValueError("Missing Chinese base reading")

@@ -1,6 +1,6 @@
 # Argument map
 
-[Index](INDEX.md) · [Earlier selections](texts/Corpus.md) · [Editions](SOURCES.md) · [Notation](../corpus/chapters/README.md)
+[Chinese philosophy · 中國哲學](CHINESE.md) · [Index](INDEX.md) · [Earlier selections](texts/Corpus.md) · [Editions](SOURCES.md) · [Notation](../corpus/chapters/README.md)
 
 Each row groups readings by question. Arrows and the tables headed “Directly uses” record proof dependencies. Branch order follows the questions addressed by the selections. The selections cover parts of each author’s work.
 

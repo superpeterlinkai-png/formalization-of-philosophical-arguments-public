@@ -1,12 +1,28 @@
 # 哲學原典形式化
 
+[English](README.md) · **繁體中文**
+
+## 中國哲學 · Chinese philosophy
+
+**[中國哲學導讀](catalog/CHINESE.md)** · [原典版本與篇章定位](catalog/SOURCES.md#chinese-texts) · [論證索引](catalog/INDEX.md)
+
+157 條選例逐一對照原典、形式邏輯、中文回譯與 Lean 4 證明。展開每條末尾的完整證明，即可回查所用的前提。
+
+| 原典與作者 | 選錄範圍 | Lean 4 |
+| --- | --- | --- |
+| 老子 · [《道德經》](catalog/texts/Daodejing.md) | 王弼本 81 章，每章一例 | [Daodejing.lean](corpus/chapters/Daodejing.lean) |
+| 孔子及弟子 · [《論語》](catalog/texts/Analects.md) | 20 篇，選取 39 章，分為 40 條 | [Analects.lean](corpus/chapters/Analects.lean) |
+| [宋明理學](catalog/texts/SongMing.md) | 36 條 · [周敦頤](catalog/texts/SongMing.md#smr-001) · [張載](catalog/texts/SongMing.md#smr-009) · [朱熹](catalog/texts/SongMing.md#smr-016) · [王守仁（王陽明）](catalog/texts/SongMing.md#smr-026) | [SongMing.lean](corpus/chapters/SongMing.lean) |
+
+**選讀**　[萬物生於有，有生於無](catalog/texts/Daodejing.md#ddj-040) · [孔子論正名](catalog/texts/Analects.md#lyu-025) · [朱熹論窮理與豁然貫通](catalog/texts/SongMing.md#smr-022) · [王陽明答徐愛論知孝](catalog/texts/SongMing.md#smr-027)
+
+## 專案概覽
+
 [十七位哲學家的著作與論證](corpus/systems/README.md) · [4,737 條逐條核讀](corpus/notes/README.md) · [離線讀本](corpus/systems/Reader.zip) · [回譯複核](corpus/SECOND_REVIEW.md)
 
 十七篇中文長文從著作裡的例子、術語和推理，追索各時期的思想。例如[維根斯坦](corpus/systems/Wittgenstein.md)一篇從早期書評讀到後期筆記，[馬克思](corpus/systems/Marx.md)一篇逐步核算工時、工資與價格。文中的 548 項重構可逐項對讀原典、中文解釋、符號式、回譯和 Lean 證明。另有 4,391 條基礎定理和七章 346 條命題的逐條核讀。離線讀本解壓縮後可在瀏覽器中查找原文定位、條目與證明。
 
 [原文、回譯與 Lean 對讀](corpus/SEMANTICS.md) · 56 個案例中，修訂前有 55 個在原樣回譯的評閱中均獲判一致。這項同模型盲測只比較中文回譯和符號式。
-
-[English](README.md) · **繁體中文**
 
 主專案用形式邏輯與 Lean 4 重構不同哲學著作中的論證。讀者可以對照原典，檢視重構時選取的前提，並核驗從這些前提可以推出哪些結論。
 
@@ -25,7 +41,7 @@
 
 [萊布尼茨](catalog/texts/Leibniz.md) · [大衛・休謨](catalog/texts/Hume.md) · [胡塞爾](catalog/texts/Husserl.md) · [原有選例](catalog/texts/Corpus.md) · [原典版本](catalog/SOURCES.md)
 
-[論證索引](catalog/INDEX.md)收錄主專案 402 條選例，可對讀原典、形式邏輯與 Lean 4 聲明。[論證結構圖](catalog/STRUCTURE.md)分列原典中的問題脈絡與證明之間的依賴。其中七個作者專章共 346 條，逐一比對公式與定理類型。
+[論證索引](catalog/INDEX.md)收錄主專案 559 條選例，可對讀原典、形式邏輯與 Lean 4 聲明。[論證結構圖](catalog/STRUCTURE.md)分列原典中的問題脈絡與證明之間的依賴。其中十個專章共 503 條，逐一比對公式與定理類型。
 
 [《倫理學》逐條對照](catalog/ETHICA.md)收錄五部 259 條命題與 111 條基礎條目，依拉丁文定位，給出形式表達與 Lean 定義。[斯賓諾莎專章](catalog/texts/Spinoza.md)另列 134 項選定的條件推導、模型與反例。[命題檢驗](catalog/ETHICA.md#tests-of-the-displayed-formulae)標出哪些結果在所列前提下推出該條公式，哪些是由此引出的推論，哪些是檢驗前提是否充分的反模型。這些檢驗另計。
 
@@ -57,7 +73,7 @@
 make check
 ~~~
 
-執行 `make kant` 可檢查康德專論所附的 261 項宣告、23 條推導、13 項文本檢驗與 13 項範圍檢驗，`make corpus` 可檢查 17 個基礎模組、七個作者專章、《倫理學》逐條對照及可復原性論文所附的證明，`make catalog` 可檢查閱讀索引。`make database` 會重建索引並在本機產生 SQLite 資料庫。主專案與康德專論可以分開建置。
+執行 `make kant` 可檢查康德專論所附的 261 項宣告、23 條推導、13 項文本檢驗與 13 項範圍檢驗，`make corpus` 可檢查 17 個基礎模組、十個專章、《倫理學》逐條對照及可復原性論文所附的證明，`make catalog` 可檢查閱讀索引。`make database` 會重建索引並在本機產生 SQLite 資料庫。主專案與康德專論可以分開建置。
 
 ## AI 使用聲明
 

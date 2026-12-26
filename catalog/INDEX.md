@@ -10,6 +10,8 @@
 
 [Spinoza](texts/Spinoza.md) · [Descartes](texts/Descartes.md) · [Marx](texts/Marx.md) · [Aristotle](texts/Aristotle.md) · [Ethica I–V](ETHICA.md)
 
+[Chinese philosophy · 中國哲學](CHINESE.md) · [道德經](texts/Daodejing.md) · [論語](texts/Analects.md) · [宋明理學](texts/SongMing.md)
+
 [Argument map](STRUCTURE.md) · [C01–C56](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Kant study](../studies/kant/README.md)
 
 The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.pdf). The Q numbers belong to the [study of Kant](../studies/kant/README.md). Select an argument title in the main corpus to compare its source, formula and Lean type. Each proof link opens the declaration. The C series uses the edited case index with the [edition notes](README.md#edition-notes).
@@ -716,6 +718,208 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ARI-040 | [Finite pursuits can terminate at different ends](texts/Aristotle.md#ari-040) | I.1–2, 1094a6–22 and I.7, 1097a20–30 | [`distinctEnds`](../corpus/chapters/Aristotle.lean#L386) |
 | ARI-041 | [Uniqueness under a common ordering of ends](texts/Aristotle.md#ari-041) | I.2, 1094a18–22 and I.7, 1097a25–1097b6 | [`ultimateEnd`](../corpus/chapters/Aristotle.lean#L406) |
 | ARI-042 | [What can be chosen both for itself and for happiness](texts/Aristotle.md#ari-042) | I.7, 1097a30–1097b6 | [`subordinateGood`](../corpus/chapters/Aristotle.lean#L416) |
+
+## 《道德經》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| DDJ-001 | [可道之道与常道](texts/Daodejing.md#ddj-001) | 王弼本 · 第一章 | [`constantEscapesFixing`](../corpus/chapters/Daodejing.lean#L6) |
+| DDJ-002 | [长短在同一次比较中成立](texts/Daodejing.md#ddj-002) | 王弼本 · 第二章 | [`comparativePair`](../corpus/chapters/Daodejing.lean#L12) |
+| DDJ-003 | [尚贤、贵货各自牵动的行为](texts/Daodejing.md#ddj-003) | 王弼本 · 第三章 | [`removeTwoOccasions`](../corpus/chapters/Daodejing.lean#L23) |
+| DDJ-004 | [「谁之子」与所从出的不确定性](texts/Daodejing.md#ddj-004) | 王弼本 · 第四章 | [`unknownParent`](../corpus/chapters/Daodejing.lean#L31) |
+| DDJ-005 | [橐籥的每次鼓动](texts/Daodejing.md#ddj-005) | 王弼本 · 第五章 | [`bellowsBeyondEachStroke`](../corpus/chapters/Daodejing.lean#L38) |
+| DDJ-006 | [「玄牝之门」的指称](texts/Daodejing.md#ddj-006) | 王弼本 · 第六章 | [`gateOfTheMysterious`](../corpus/chapters/Daodejing.lean#L46) |
+| DDJ-007 | [后身、外身与成其私](texts/Daodejing.md#ddj-007) | 王弼本 · 第七章 | [`selfAsBeneficiary`](../corpus/chapters/Daodejing.lean#L55) |
+| DDJ-008 | [水近道的根据与不争的作用](texts/Daodejing.md#ddj-008) | 王弼本 · 第八章 | [`waterWithoutRivalry`](../corpus/chapters/Daodejing.lean#L66) |
+| DDJ-009 | [满堂金玉与能守之人](texts/Daodejing.md#ddj-009) | 王弼本 · 第九章 | [`noneCanKeepAFullHall`](../corpus/chapters/Daodejing.lean#L76) |
+| DDJ-010 | [玄德中的生、为、长](texts/Daodejing.md#ddj-010) | 王弼本 · 第十章 | [`nurtureWithoutRule`](../corpus/chapters/Daodejing.lean#L85) |
+| DDJ-011 | [把器腹填实之后](texts/Daodejing.md#ddj-011) | 王弼本 · 第十一章 | [`blockedOpening`](../corpus/chapters/Daodejing.lean#L92) |
+| DDJ-012 | [「为目」与感官失用](texts/Daodejing.md#ddj-012) | 王弼本 · 第十二章 | [`bellyAndEyes`](../corpus/chapters/Daodejing.lean#L101) |
+| DDJ-013 | [得宠与失宠时的惊惧](texts/Daodejing.md#ddj-013) | 王弼本 · 第十三章 | [`favourAcrossChanges`](../corpus/chapters/Daodejing.lean#L111) |
+| DDJ-014 | [视、听、搏之「之」](texts/Daodejing.md#ddj-014) | 王弼本 · 第十四章 | [`oneObjectThreeApproaches`](../corpus/chapters/Daodejing.lean#L120) |
+| DDJ-015 | [「徐清」容许的时间间隔](texts/Daodejing.md#ddj-015) | 王弼本 · 第十五章 | [`gradualClearing`](../corpus/chapters/Daodejing.lean#L132) |
+| DDJ-016 | [从知常经容、公、全至久](texts/Daodejing.md#ddj-016) | 王弼本 · 第十六章 | [`knowingConstancy`](../corpus/chapters/Daodejing.lean#L140) |
+| DDJ-017 | [百姓所说的「我自然」](texts/Daodejing.md#ddj-017) | 王弼本 · 第十七章 | [`reportsOfThePeople`](../corpus/chapters/Daodejing.lean#L153) |
+| DDJ-018 | [六亲不和时孝慈之名显出](texts/Daodejing.md#ddj-018) | 王弼本 · 第十八章 | [`whenFilialCareStandsOut`](../corpus/chapters/Daodejing.lean#L159) |
+| DDJ-019 | [三条「绝弃」的归属](texts/Daodejing.md#ddj-019) | 王弼本 · 第十九章 | [`whereTheThreeBelong`](../corpus/chapters/Daodejing.lean#L165) |
+| DDJ-020 | [「众人皆」所及的范围](texts/Daodejing.md#ddj-020) | 王弼本 · 第二十章 | [`voiceApartFromTheCrowd`](../corpus/chapters/Daodejing.lean#L172) |
+| DDJ-021 | [两次「其中有」的量词](texts/Daodejing.md#ddj-021) | 王弼本 · 第二十一章 | [`imageAndThingWithin`](../corpus/chapters/Daodejing.lean#L179) |
+| DDJ-022 | [不自见与不自伐](texts/Daodejing.md#ddj-022) | 王弼本 · 第二十二章 | [`noDisplayNoBoasting`](../corpus/chapters/Daodejing.lean#L186) |
+| DDJ-023 | [从风雨之不久推及人事](texts/Daodejing.md#ddj-023) | 王弼本 · 第二十三章 | [`stormAndHumanLimit`](../corpus/chapters/Daodejing.lean#L193) |
+| DDJ-024 | [自见、自伐两组论断的合读](texts/Daodejing.md#ddj-024) | 王弼本 · 第二十四章 | [`displayAndMeritAcrossChapters`](../corpus/chapters/Daodejing.lean#L201) |
+| DDJ-025 | [「字之曰道」能否定其形](texts/Daodejing.md#ddj-025) | 王弼本 · 第二十五章 | [`callingItDao`](../corpus/chapters/Daodejing.lean#L212) |
+| DDJ-026 | [万乘之主的根本与君位](texts/Daodejing.md#ddj-026) | 王弼本 · 第二十六章 | [`rulerAndFoundation`](../corpus/chapters/Daodejing.lean#L221) |
+| DDJ-027 | [善救人与第三章的治理措施](texts/Daodejing.md#ddj-027) | 王弼本 · 第二十七章 | [`noOneCastAside`](../corpus/chapters/Daodejing.lean#L228) |
+| DDJ-028 | [为天下谿与为天下谷](texts/Daodejing.md#ddj-028) | 王弼本 · 第二十八章 | [`streamAndValley`](../corpus/chapters/Daodejing.lean#L238) |
+| DDJ-029 | [为之与执之各失其所求](texts/Daodejing.md#ddj-029) | 王弼本 · 第二十九章 | [`forcingAndHolding`](../corpus/chapters/Daodejing.lean#L247) |
+| DDJ-030 | [以兵取强的持久性](texts/Daodejing.md#ddj-030) | 王弼本 · 第三十章 | [`forceAsStorm`](../corpus/chapters/Daodejing.lean#L257) |
+| DDJ-031 | [以战胜为美与得志于天下](texts/Daodejing.md#ddj-031) | 王弼本 · 第三十一章 | [`gloryAfterVictory`](../corpus/chapters/Daodejing.lean#L266) |
+| DDJ-032 | [名分既立之后的知止](texts/Daodejing.md#ddj-032) | 王弼本 · 第三十二章 | [`knowingWhereToStop`](../corpus/chapters/Daodejing.lean#L274) |
+| DDJ-033 | [知人和自知的对象](texts/Daodejing.md#ddj-033) | 王弼本 · 第三十三章 | [`knowingOthersAndOneself`](../corpus/chapters/Daodejing.lean#L281) |
+| DDJ-034 | [小与大的两种命名根据](texts/Daodejing.md#ddj-034) | 王弼本 · 第三十四章 | [`twoWarrantsForNaming`](../corpus/chapters/Daodejing.lean#L289) |
+| DDJ-035 | [视听不足与用之不尽](texts/Daodejing.md#ddj-035) | 王弼本 · 第三十五章 | [`unexhaustedInUse`](../corpus/chapters/Daodejing.lean#L300) |
+| DDJ-036 | [「必固张之」的时间方向](texts/Daodejing.md#ddj-036) | 王弼本 · 第三十六章 | [`expansionMustPrecede`](../corpus/chapters/Daodejing.lean#L308) |
+| DDJ-037 | [自化之后欲作的分支](texts/Daodejing.md#ddj-037) | 王弼本 · 第三十七章 | [`desireAfterTransformation`](../corpus/chapters/Daodejing.lean#L320) |
+| DDJ-038 | [「不德」的动词位置](texts/Daodejing.md#ddj-038) | 王弼本 · 第三十八章 | [`virtueNotClaimed`](../corpus/chapters/Daodejing.lean#L335) |
+| DDJ-039 | [「将恐裂」中的可能性](texts/Daodejing.md#ddj-039) | 王弼本 · 第三十九章 | [`riskOfRupture`](../corpus/chapters/Daodejing.lean#L346) |
+| DDJ-040 | [有在万物与无之间的位置](texts/Daodejing.md#ddj-040) | 王弼本 · 第四十章 | [`generationThroughBeing`](../corpus/chapters/Daodejing.lean#L353) |
+| DDJ-041 | [下士之笑与为道的条件](texts/Daodejing.md#ddj-041) | 王弼本 · 第四十一章 | [`laughterIsNoCriterion`](../corpus/chapters/Daodejing.lean#L362) |
+| DDJ-042 | [万物共有的生成环节](texts/Daodejing.md#ddj-042) | 王弼本 · 第四十二章 | [`sharedGenerativeStages`](../corpus/chapters/Daodejing.lean#L368) |
+| DDJ-043 | [入无间给出的依据](texts/Daodejing.md#ddj-043) | 王弼本 · 第四十三章 | [`entryWithoutGap`](../corpus/chapters/Daodejing.lean#L375) |
+| DDJ-044 | [从多藏到厚亡](texts/Daodejing.md#ddj-044) | 王弼本 · 第四十四章 | [`costOfHoarding`](../corpus/chapters/Daodejing.lean#L384) |
+| DDJ-045 | [若缺而用不弊](texts/Daodejing.md#ddj-045) | 王弼本 · 第四十五章 | [`apparentLackDoesNotDisable`](../corpus/chapters/Daodejing.lean#L391) |
+| DDJ-046 | [两种马事所能反推的条件](texts/Daodejing.md#ddj-046) | 王弼本 · 第四十六章 | [`horsesAtHomeAndFront`](../corpus/chapters/Daodejing.lean#L397) |
+| DDJ-047 | [出行之远与所得之少](texts/Daodejing.md#ddj-047) | 王弼本 · 第四十七章 | [`fartherAndLess`](../corpus/chapters/Daodejing.lean#L407) |
+| DDJ-048 | [反复减损何时能到无为](texts/Daodejing.md#ddj-048) | 王弼本 · 第四十八章 | [`diminishToRest`](../corpus/chapters/Daodejing.lean#L418) |
+| DDJ-049 | [两句「吾善之」的对象](texts/Daodejing.md#ddj-049) | 王弼本 · 第四十九章 | [`kindAcrossBothCases`](../corpus/chapters/Daodejing.lean#L435) |
+| DDJ-050 | [无死地与无所容刃](texts/Daodejing.md#ddj-050) | 王弼本 · 第五十章 | [`noFootholdForHarm`](../corpus/chapters/Daodejing.lean#L441) |
+| DDJ-051 | [同一物的生、畜、形、成](texts/Daodejing.md#ddj-051) | 王弼本 · 第五十一章 | [`stagesOfFormation`](../corpus/chapters/Daodejing.lean#L448) |
+| DDJ-052 | [从得母到复守其母](texts/Daodejing.md#ddj-052) | 王弼本 · 第五十二章 | [`returnToTheRoot`](../corpus/chapters/Daodejing.lean#L458) |
+| DDJ-053 | [朝廷修洁与田仓的处境](texts/Daodejing.md#ddj-053) | 王弼本 · 第五十三章 | [`courtAndGranary`](../corpus/chapters/Daodejing.lean#L466) |
+| DDJ-054 | [修之于身与修之于家](texts/Daodejing.md#ddj-054) | 王弼本 · 第五十四章 | [`cultivationAtItsOwnScale`](../corpus/chapters/Daodejing.lean#L473) |
+| DDJ-055 | [赤子的握力](texts/Daodejing.md#ddj-055) | 王弼本 · 第五十五章 | [`infantGrip`](../corpus/chapters/Daodejing.lean#L480) |
+| DDJ-056 | [知者与言者的范围](texts/Daodejing.md#ddj-056) | 王弼本 · 第五十六章 | [`knowingAndSpeaking`](../corpus/chapters/Daodejing.lean#L486) |
+| DDJ-057 | [忌讳与贫困的变化方向](texts/Daodejing.md#ddj-057) | 王弼本 · 第五十七章 | [`prohibitionsAndPoverty`](../corpus/chapters/Daodejing.lean#L498) |
+| DDJ-058 | [相倚相伏与必然转化](texts/Daodejing.md#ddj-058) | 王弼本 · 第五十八章 | [`concealedTurn`](../corpus/chapters/Daodejing.lean#L505) |
+| DDJ-059 | [可以有国与有国之母](texts/Daodejing.md#ddj-059) | 王弼本 · 第五十九章 | [`rootOfLastingRule`](../corpus/chapters/Daodejing.lean#L512) |
+| DDJ-060 | [鬼神与圣人各不伤人](texts/Daodejing.md#ddj-060) | 王弼本 · 第六十章 | [`spiritsAndSage`](../corpus/chapters/Daodejing.lean#L520) |
+| DDJ-061 | [处下时两个「取」的方向](texts/Daodejing.md#ddj-061) | 王弼本 · 第六十一章 | [`twoRolesOfTaking`](../corpus/chapters/Daodejing.lean#L529) |
+| DDJ-062 | [宝道与保全的不同根据](texts/Daodejing.md#ddj-062) | 王弼本 · 第六十二章 | [`shelterForBoth`](../corpus/chapters/Daodejing.lean#L536) |
+| DDJ-063 | [筹划一件难事的早期时机](texts/Daodejing.md#ddj-063) | 王弼本 · 第六十三章 | [`workAtTheBeginning`](../corpus/chapters/Daodejing.lean#L544) |
+| DDJ-064 | [从为者败之到无为故无败](texts/Daodejing.md#ddj-064) | 王弼本 · 第六十四章 | [`nonInterferenceAndFailure`](../corpus/chapters/Daodejing.lean#L552) |
+| DDJ-065 | [智术与随之而生的规避](texts/Daodejing.md#ddj-065) | 王弼本 · 第六十五章 | [`evasionOfSchemes`](../corpus/chapters/Daodejing.lean#L560) |
+| DDJ-066 | [言下与身后各有所属](texts/Daodejing.md#ddj-066) | 王弼本 · 第六十六章 | [`speechAndConduct`](../corpus/chapters/Daodejing.lean#L569) |
+| DDJ-067 | [能勇与取勇](texts/Daodejing.md#ddj-067) | 王弼本 · 第六十七章 | [`compassionAndCourage`](../corpus/chapters/Daodejing.lean#L577) |
+| DDJ-068 | [为谁处下，得谁之力](texts/Daodejing.md#ddj-068) | 王弼本 · 第六十八章 | [`usingOthersStrength`](../corpus/chapters/Daodejing.lean#L584) |
+| DDJ-069 | [「几丧」的时态](texts/Daodejing.md#ddj-069) | 王弼本 · 第六十九章 | [`nearlyLosingTheTreasures`](../corpus/chapters/Daodejing.lean#L591) |
+| DDJ-070 | [易知易行之言与受阻的人](texts/Daodejing.md#ddj-070) | 王弼本 · 第七十章 | [`easeAndObstruction`](../corpus/chapters/Daodejing.lean#L600) |
+| DDJ-071 | [不知与自以为知](texts/Daodejing.md#ddj-071) | 王弼本 · 第七十一章 | [`recognitionOfIgnorance`](../corpus/chapters/Daodejing.lean#L609) |
+| DDJ-072 | [自爱与自贵的界线](texts/Daodejing.md#ddj-072) | 王弼本 · 第七十二章 | [`careWithoutSelfExaltation`](../corpus/chapters/Daodejing.lean#L617) |
+| DDJ-073 | [勇所施的两种方向](texts/Daodejing.md#ddj-073) | 王弼本 · 第七十三章 | [`twoDirectionsOfCourage`](../corpus/chapters/Daodejing.lean#L625) |
+| DDJ-074 | [以死相惧的前提](texts/Daodejing.md#ddj-074) | 王弼本 · 第七十四章 | [`deathAsDeterrent`](../corpus/chapters/Daodejing.lean#L636) |
+| DDJ-075 | [上食税多与民饥](texts/Daodejing.md#ddj-075) | 王弼本 · 第七十五章 | [`removingOneCause`](../corpus/chapters/Daodejing.lean#L642) |
+| DDJ-076 | [同一人的生时与死时](texts/Daodejing.md#ddj-076) | 王弼本 · 第七十六章 | [`oneBodyAcrossLifeAndDeath`](../corpus/chapters/Daodejing.lean#L650) |
+| DDJ-077 | [损有余与补不足怎样改变差距](texts/Daodejing.md#ddj-077) | 王弼本 · 第七十七章 | [`reduceExcessFillLack`](../corpus/chapters/Daodejing.lean#L661) |
+| DDJ-078 | [水在柔弱与攻坚中的位置](texts/Daodejing.md#ddj-078) | 王弼本 · 第七十八章 | [`waterAndBreakingHardness`](../corpus/chapters/Daodejing.lean#L668) |
+| DDJ-079 | [和解之后的余怨](texts/Daodejing.md#ddj-079) | 王弼本 · 第七十九章 | [`whatSurvivesSettlement`](../corpus/chapters/Daodejing.lean#L676) |
+| DDJ-080 | [舟舆之有与乘用之无](texts/Daodejing.md#ddj-080) | 王弼本 · 第八十章 | [`boatsWithoutTravel`](../corpus/chapters/Daodejing.lean#L684) |
+| DDJ-081 | [信言、善者与知者的三组复句](texts/Daodejing.md#ddj-081) | 王弼本 · 第八十一章 | [`threeExclusions`](../corpus/chapters/Daodejing.lean#L691) |
+
+## 《論語》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| LYU-001 | [“习之”所指的内容](texts/Analects.md#lyu-001) | 维基文库《論語》〈學而第一〉一之一（1.1，修订号 12807585） | [`theObjectOfPractice`](../corpus/chapters/Analects.lean#L6) |
+| LYU-002 | [有子所说的“鲜”与“未之有”](texts/Analects.md#lyu-002) | 维基文库《論語》〈學而第一〉一之二（1.2，修订号 12807585） | [`rareSubclass`](../corpus/chapters/Analects.lean#L17) |
+| LYU-003 | [免于罔殆时学与思的关系](texts/Analects.md#lyu-003) | 维基文库《論語》〈爲政第二〉二之十五（2.15，修订号 12969979） | [`studyAndReflection`](../corpus/chapters/Analects.lean#L24) |
+| LYU-004 | [认知与自认相合](texts/Analects.md#lyu-004) | 维基文库《論語》〈爲政第二〉二之十七（2.17，修订号 12969979） | [`acknowledgingKnowledge`](../corpus/chapters/Analects.lean#L33) |
+| LYU-005 | [礼乐之用与仁](texts/Analects.md#lyu-005) | 维基文库《論語》〈八佾第三〉三之三（3.3，修订号 2200702） | [`useOfRitesAndMusic`](../corpus/chapters/Analects.lean#L43) |
+| LYU-006 | [“吾不与祭”中的第一人称](texts/Analects.md#lyu-006) | 维基文库《論語》〈八佾第三〉三之十二（3.12，修订号 2200702） | [`absentFromSacrifice`](../corpus/chapters/Analects.lean#L51) |
+| LYU-007 | [所欲之物及其取得方式](texts/Analects.md#lyu-007) | 维基文库《論語》〈里仁第四〉四之五（4.5，修订号 12969981） | [`wealthAndItsAcquisition`](../corpus/chapters/Analects.lean#L56) |
+| LYU-008 | [所见不同，工夫都回到自己](texts/Analects.md#lyu-008) | 维基文库《論語》〈里仁第四〉四之十七（4.17，修订号 12969981） | [`twoOccasions`](../corpus/chapters/Analects.lean#L64) |
+| LYU-009 | [孔子知道子路能做什么](texts/Analects.md#lyu-009) | 维基文库《論語》〈公冶長第五〉五之八（5.8，修订号 973596） | [`capacityAndKnowledge`](../corpus/chapters/Analects.lean#L73) |
+| LYU-010 | [子贡的“欲”与孔子的“及”](texts/Analects.md#lyu-010) | 维基文库《論語》〈公冶長第五〉五之十二（5.12，修订号 973596） | [`wishAndPerformance`](../corpus/chapters/Analects.lean#L78) |
+| LYU-011 | [颜回身后，“未闻”及于谁](texts/Analects.md#lyu-011) | 维基文库《論語》〈雍也第六〉六之二（6.2，修订号 11118098） | [`afterYanHui`](../corpus/chapters/Analects.lean#L83) |
+| LYU-012 | [推己及人时保留所欲的内容](texts/Analects.md#lyu-012) | 维基文库《論語》〈雍也第六〉六之二八（6.28，另分章作 6.30，修订号 11118098） | [`correspondingAims`](../corpus/chapters/Analects.lean#L92) |
+| LYU-013 | [举一隅之后的再次启示](texts/Analects.md#lyu-013) | 维基文库《論語》〈述而第七〉七之八（7.8，修订号 12969980） | [`returningWithThree`](../corpus/chapters/Analects.lean#L102) |
+| LYU-014 | [同行者的善与不善怎样成为师资](texts/Analects.md#lyu-014) | 维基文库《論語》〈述而第七〉七之二一（7.21，另分章作 7.22，修订号 12969980） | [`learningFromCompanions`](../corpus/chapters/Analects.lean#L110) |
+| LYU-015 | [勇与直所须的礼](texts/Analects.md#lyu-015) | 维基文库《論語》〈泰伯第八〉八之二（8.2，修订号 11118097） | [`ritualConstraint`](../corpus/chapters/Analects.lean#L120) |
+| LYU-016 | [曾子所说的任重与道远](texts/Analects.md#lyu-016) | 维基文库《論語》〈泰伯第八〉八之七（8.7，修订号 11118097） | [`theScholarsBurden`](../corpus/chapters/Analects.lean#L130) |
+| LYU-017 | [一篑未成与一篑已进](texts/Analects.md#lyu-017) | 维基文库《論語》〈子罕第九〉九之十九（9.19，修订号 2018157） | [`basketAndProgress`](../corpus/chapters/Analects.lean#L141) |
+| LYU-018 | [岁寒前后可分辨的差别](texts/Analects.md#lyu-018) | 维基文库《論語》〈子罕第九〉九之二八（9.28，修订号 2018157） | [`winterDistinguishes`](../corpus/chapters/Analects.lean#L151) |
+| LYU-019 | [“似不能言”的判断范围](texts/Analects.md#lyu-019) | 维基文库《論語》〈鄉黨第十〉十之一（10.1，修订号 11118092） | [`speechInContext`](../corpus/chapters/Analects.lean#L158) |
+| LYU-020 | [拜受与尝药](texts/Analects.md#lyu-020) | 维基文库《論語》〈鄉黨第十〉十之十一（10.11，修订号 11118092） | [`acceptingTheMedicine`](../corpus/chapters/Analects.lean#L165) |
+| LYU-021 | [季路两次发问所含的先后条件](texts/Analects.md#lyu-021) | 维基文库《論語》〈先進第十一〉十一之十一（11.11，另分章作 11.12，修订号 11118105） | [`priorConditions`](../corpus/chapters/Analects.lean#L173) |
+| LYU-022 | [“闻斯行诸”与答话所及的弟子](texts/Analects.md#lyu-022) | 维基文库《論語》〈先進第十一〉十一之二一（11.21，另分章作 11.22，修订号 11118105） | [`disciplesAndAdvice`](../corpus/chapters/Analects.lean#L181) |
+| LYU-023 | [颜渊问仁与四勿的逐项落实](texts/Analects.md#lyu-023) | 维基文库《論語》〈顏淵第十二〉十二之一（12.1，修订号 12969984） | [`fourInjunctions`](../corpus/chapters/Analects.lean#L194) |
+| LYU-024 | [仲弓问仁中的禁令与遵行](texts/Analects.md#lyu-024) | 维基文库《論語》〈顏淵第十二〉十二之二（12.2，修订号 12969984） | [`refrainFromImposition`](../corpus/chapters/Analects.lean#L205) |
+| LYU-025 | [由名不正推到民无所措手足](texts/Analects.md#lyu-025) | 维基文库《論語》〈子路第十三〉十三之三（13.3，修订号 11118102） | [`namesToConduct`](../corpus/chapters/Analects.lean#L213) |
+| LYU-026 | [这条推演能为正名提供什么理由](texts/Analects.md#lyu-026) | 维基文库《論語》〈子路第十三〉十三之三（13.3，修订号 11118102） | [`limitsOfRectification`](../corpus/chapters/Analects.lean#L228) |
+| LYU-027 | [报怨之“直”与“德”的两种读法](texts/Analects.md#lyu-027) | 维基文库《論語》〈憲問第十四〉十四之三六（14.36，修订号 12969978） | [`variantResponses`](../corpus/chapters/Analects.lean#L245) |
+| LYU-028 | [晨门眼中的孔子](texts/Analects.md#lyu-028) | 维基文库《論語》〈憲問第十四〉十四之四一（14.41，修订号 12969978） | [`gatekeepersDescription`](../corpus/chapters/Analects.lean#L255) |
+| LYU-029 | [荐举与评言所用的理由](texts/Analects.md#lyu-029) | 维基文库《論語》〈衞靈公第十五〉十五之二二（15.22，修订号 12969985） | [`reasonsForJudgment`](../corpus/chapters/Analects.lean#L261) |
+| LYU-030 | [子贡问“终身行之”与恕的反复实行](texts/Analects.md#lyu-030) | 维基文库《論語》〈衞靈公第十五〉十五之二三（15.23，另分章作 15.24，修订号 12969985） | [`throughoutLife`](../corpus/chapters/Analects.lean#L268) |
+| LYU-031 | [三友之益是否须兼备三项](texts/Analects.md#lyu-031) | 维基文库《論語》〈季氏第十六〉十六之四（16.4，修订号 11118099） | [`severalKindsOfFriends`](../corpus/chapters/Analects.lean#L276) |
+| LYU-032 | [伯鱼过庭所闻的两次教诲](texts/Analects.md#lyu-032) | 维基文库《論語》〈季氏第十六〉十六之十三（16.13，修订号 11118099） | [`courtInstruction`](../corpus/chapters/Analects.lean#L284) |
+| LYU-033 | [相近与相远仍容许怎样的起点](texts/Analects.md#lyu-033) | 维基文库《論語》〈陽貨第十七〉十七之二（17.2，修订号 1075085） | [`nearnessWithoutIdentity`](../corpus/chapters/Analects.lean#L292) |
+| LYU-034 | [六言六蔽中“好学”的共同位置](texts/Analects.md#lyu-034) | 维基文库《論語》〈陽貨第十七〉十七之八（17.8，修订号 1075085） | [`sixObscurations`](../corpus/chapters/Analects.lean#L298) |
+| LYU-035 | [殷之三仁及其不同的遭际](texts/Analects.md#lyu-035) | 维基文库《論語》〈微子第十八〉十八之一（18.1，修订号 1311661） | [`threeOfYin`](../corpus/chapters/Analects.lean#L306) |
+| LYU-036 | [子路所说的仕与道之行](texts/Analects.md#lyu-036) | 维基文库《論語》〈微子第十八〉十八之七（18.7，修订号 1311661） | [`serviceForJustice`](../corpus/chapters/Analects.lean#L316) |
+| LYU-037 | [子夏论日有所得与月有所守](texts/Analects.md#lyu-037) | 维基文库《論語》〈子張第十九〉十九之五（19.5，修订号 1075051） | [`dailyAndMonthly`](../corpus/chapters/Analects.lean#L324) |
+| LYU-038 | [受信于民与进谏受信](texts/Analects.md#lyu-038) | 维基文库《論語》〈子張第十九〉十九之十（19.10，修订号 1075051） | [`trustHasAnAddressee`](../corpus/chapters/Analects.lean#L334) |
+| LYU-039 | [屏四恶中“不教而杀”这一项](texts/Analects.md#lyu-039) | 维基文库《論語》〈堯曰第二十〉二十之二（20.2，修订号 2175814） | [`instructionAndPunishment`](../corpus/chapters/Analects.lean#L339) |
+| LYU-040 | [知礼、学礼与立身](texts/Analects.md#lyu-040) | 维基文库《論語》〈堯曰第二十〉二十之三（20.3，修订号 2175814） | [`learningAndKnowingRites`](../corpus/chapters/Analects.lean#L347) |
+
+## 周敦頤 · 《周元公集》卷一
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-001 | [从动极到复动](texts/SongMing.md#smr-001) | 《周元公集》卷一 · 太極圖說 · 動極 | [`returnToMotion`](../corpus/chapters/SongMing.lean#L6) |
+| SMR-002 | [动静互根与同时俱有](texts/SongMing.md#smr-002) | 《周元公集》卷一 · 太極圖說 · 互根 | [`alternation`](../corpus/chapters/SongMing.lean#L16) |
+| SMR-003 | [静时由虚而明通](texts/SongMing.md#smr-003) | 《周元公集》卷一 · 通書 · 聖學第二十 | [`stillness`](../corpus/chapters/SongMing.lean#L27) |
+| SMR-004 | [动时由直而公溥](texts/SongMing.md#smr-004) | 《周元公集》卷一 · 通書 · 聖學第二十 | [`action`](../corpus/chapters/SongMing.lean#L32) |
+| SMR-005 | [无欲在动静中的两种表现](texts/SongMing.md#smr-005) | 《周元公集》卷一 · 通書 · 聖學第二十 | [`fourAttainments`](../corpus/chapters/SongMing.lean#L37) |
+| SMR-006 | [“庶矣乎”的分寸](texts/SongMing.md#smr-006) | 《周元公集》卷一 · 通書 · 聖學第二十 | [`approach`](../corpus/chapters/SongMing.lean#L44) |
+| SMR-007 | [公于人与公于己的两个方向](texts/SongMing.md#smr-007) | 《周元公集》卷一 · 通書 · 公明第二十一 | [`fairBothWays`](../corpus/chapters/SongMing.lean#L48) |
+| SMR-008 | [颜回居陋巷而不改其乐](texts/SongMing.md#smr-008) | 《周元公集》卷一 · 通書 · 顏子第二十三 | [`yanHui`](../corpus/chapters/SongMing.lean#L56) |
+
+## 張載 · 《正蒙》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-009 | [聚散的必然性放在哪里](texts/SongMing.md#smr-009) | 《正蒙》太和篇第一 · 聚散段 | [`gatherDisperse`](../corpus/chapters/SongMing.lean#L63) |
+| SMR-010 | [复散之后仍有气](texts/SongMing.md#smr-010) | 《正蒙》太和篇第一 · 太虚与气 | [`invisibleQi`](../corpus/chapters/SongMing.lean#L73) |
+| SMR-011 | [以冰释于水检验无形与无气](texts/SongMing.md#smr-011) | 《正蒙》太和篇第一 · 离明段 | [`iceAndWater`](../corpus/chapters/SongMing.lean#L84) |
+| SMR-012 | [张载读“有生于无”时的理由](texts/SongMing.md#smr-012) | 《正蒙》太和篇第一 · 虚能生气段 | [`severance`](../corpus/chapters/SongMing.lean#L91) |
+| SMR-013 | [生成次序本身能否给出有限性](texts/SongMing.md#smr-013) | 《正蒙》太和篇第一 · 虚能生气段 · 与第四十章对读 | [`originWithoutBound`](../corpus/chapters/SongMing.lean#L97) |
+
+## 張載 · 《西銘》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-014 | [同胞之中谁处于无告](texts/SongMing.md#smr-014) | 《西銘》 · 同胞与无告者 | [`kinInDistress`](../corpus/chapters/SongMing.lean#L102) |
+| SMR-015 | [保助无告者何以见子职](texts/SongMing.md#smr-015) | 《西銘》 · 无告者与保之 | [`careAsFilial`](../corpus/chapters/SongMing.lean#L107) |
+
+## 朱熹 · 《論語集注》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-016 | [时习如何使所学成熟](texts/SongMing.md#smr-016) | 《四書章句集註》維基文庫點校本，論語集注卷一 · 學而 1.1 · 朱注 | [`practiceToJoy`](../corpus/chapters/SongMing.lean#L115) |
+| SMR-017 | [从“在我”到“说”](texts/SongMing.md#smr-017) | 《四書章句集註》維基文庫點校本，論語集注卷一 · 學而 1.1 · 引程子 | [`appropriation`](../corpus/chapters/SongMing.lean#L123) |
+| SMR-018 | [从“罔”“殆”回看求心与习事](texts/SongMing.md#smr-018) | 《四書章句集註》維基文庫點校本，論語集注卷一 · 為政 2.15 · 朱注 | [`noNeglect`](../corpus/chapters/SongMing.lean#L127) |
+| SMR-019 | [不尽知而能如实自认](texts/SongMing.md#smr-019) | 《四書章句集註》維基文庫點校本，論語集注卷一 · 為政 2.17 · 朱注 | [`acknowledgedLimit`](../corpus/chapters/SongMing.lean#L134) |
+
+## 朱熹 · 《大學章句》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-020 | [各有所知与穷尽诸理](texts/SongMing.md#smr-020) | 《四書章句集註》維基文庫點校本，大學章句 · 傳第五章 · 朱熹補傳 | [`eachAndAll`](../corpus/chapters/SongMing.lean#L141) |
+| SMR-021 | [由一处未穷定位知的缺口](texts/SongMing.md#smr-021) | 《四書章句集註》維基文庫點校本，大學章句 · 傳第五章 · 朱熹補傳 | [`noGap`](../corpus/chapters/SongMing.lean#L148) |
+| SMR-022 | [每次都有进展与一旦贯通](texts/SongMing.md#smr-022) | 《四書章句集註》維基文庫點校本，大學章句 · 傳第五章 · 朱熹補傳 | [`progressWithoutBreakthrough`](../corpus/chapters/SongMing.lean#L153) |
+| SMR-023 | [在逐项进展中仍能有知不尽](texts/SongMing.md#smr-023) | 《四書章句集註》維基文庫點校本，大學章句 · 傳第五章 · 朱熹補傳 | [`progressStillPartial`](../corpus/chapters/SongMing.lean#L159) |
+| SMR-024 | [“可得而实”的模态](texts/SongMing.md#smr-024) | 《四書章句集註》維基文庫點校本，大學章句 · 經一章 · 知至意誠句注 | [`sincerityPossible`](../corpus/chapters/SongMing.lean#L169) |
+| SMR-025 | [诚意之下如何检出自欺](texts/SongMing.md#smr-025) | 《四書章句集註》維基文庫點校本，大學章句 · 傳第六章 · 誠意注 | [`hiddenIntention`](../corpus/chapters/SongMing.lean#L175) |
+
+## 王守仁 · 《傳習錄》上
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-026 | [徐爱举例时的“知”](texts/SongMing.md#smr-026) | 《王文成全書》四庫本卷一，徐愛錄 · 徐愛舉孝弟之例 | [`xuAiObjection`](../corpus/chapters/SongMing.lean#L180) |
+| SMR-027 | [同一个例子在王阳明答语中的位置](texts/SongMing.md#smr-027) | 《王文成全書》四庫本卷一，徐愛錄 · 答徐愛 · 稱人知孝 | [`claimToKnowledge`](../corpus/chapters/SongMing.lean#L186) |
+| SMR-028 | [移用徐爱之例要增加哪一步](texts/SongMing.md#smr-028) | 《王文成全書》四庫本卷一，徐愛錄 · 答徐愛 · 孝弟之言 | [`failedSubstitution`](../corpus/chapters/SongMing.lean#L192) |
+| SMR-029 | [闻与恶的时间位置](texts/SongMing.md#smr-029) | 《王文成全書》四庫本卷一，徐愛錄 · 答徐愛 · 惡臭 | [`smellAtOnce`](../corpus/chapters/SongMing.lean#L198) |
+| SMR-030 | [鼻塞时所见与所闻](texts/SongMing.md#smr-030) | 《王文成全書》四庫本卷一，徐愛錄 · 答徐愛 · 鼻塞 | [`blockedNose`](../corpus/chapters/SongMing.lean#L205) |
+| SMR-031 | [“自痛”的主词不能转移](texts/SongMing.md#smr-031) | 《王文成全書》四庫本卷一，徐愛錄 · 答徐愛 · 知痛 | [`painSubject`](../corpus/chapters/SongMing.lean#L212) |
+
+## 王守仁 · 《大學問》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-032 | [从孺子、鸟兽、草木到瓦石](texts/SongMing.md#smr-032) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 首問 · 孺子至瓦石 | [`wideningConcern`](../corpus/chapters/SongMing.lean#L219) |
+| SMR-033 | [由四例说到万物时的根据](texts/SongMing.md#smr-033) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 首問 · 一體之仁 | [`fourCases`](../corpus/chapters/SongMing.lean#L226) |
+| SMR-034 | [本有之仁与显现的时机](texts/SongMing.md#smr-034) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 首問 · 小人之心 | [`manifestCare`](../corpus/chapters/SongMing.lean#L231) |
+| SMR-035 | [意所向的事与格物的对象](texts/SongMing.md#smr-035) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 格致誠正問 · 意與事 | [`intentionalObject`](../corpus/chapters/SongMing.lean#L238) |
+| SMR-036 | [一事未实如何牵动格物与诚意](texts/SongMing.md#smr-036) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 格致誠正問 · 實為與實去 | [`oneUnfinishedAct`](../corpus/chapters/SongMing.lean#L247) |
 
 ## Kant · Systematic Unity in Kant’s Three Critiques
 

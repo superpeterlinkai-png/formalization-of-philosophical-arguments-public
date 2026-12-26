@@ -1,8 +1,8 @@
 # Editions and textual witnesses
 
-[Argument index](INDEX.md) · [Notation](../corpus/chapters/README.md) · [Earlier selections](texts/Corpus.md)
+[Argument index](INDEX.md) · [Notation](../corpus/chapters/README.md) · [Earlier selections](texts/Corpus.md) · [Chinese texts](#chinese-texts)
 
-The register covers the seven author chapters. A row can identify a work, a volume, an essay in a collection or a distinct edition. Source IDs and argument IDs are independent. The last column links to the passages selected for formalization. A dash marks material listed for reference. For the precise witness and page used in a proof, follow the passage link.
+The register covers the ten chapters. A row can identify a work, a volume, an essay in a collection or a distinct edition. Source IDs and argument IDs are independent. The last column links to the passages selected for formalization. A dash marks material listed for reference. For the precise witness and page used in a proof, follow the passage link.
 
 ## Gottfried Wilhelm Leibniz
 
@@ -119,3 +119,77 @@ The printed page and the PDF page are given separately where relevant. U12–U22
 | ARIS4 | [Ἀναλυτικὰ ὕστερα](<https://aristotle.johnhboyer.com/APo/book/1/>) | Aristotle Online · Bekker numbers, Greek and English | [ARI-026](texts/Aristotle.md#ari-026) · [ARI-027](texts/Aristotle.md#ari-027) · [ARI-028](texts/Aristotle.md#ari-028) · [ARI-029](texts/Aristotle.md#ari-029) · [ARI-030](texts/Aristotle.md#ari-030) · [ARI-031](texts/Aristotle.md#ari-031) · [ARI-032](texts/Aristotle.md#ari-032) · [ARI-043](texts/Aristotle.md#ari-043) · [ARI-044](texts/Aristotle.md#ari-044) · [ARI-045](texts/Aristotle.md#ari-045) · [ARI-046](texts/Aristotle.md#ari-046) · [ARI-047](texts/Aristotle.md#ari-047) · [ARI-048](texts/Aristotle.md#ari-048) · [ARI-049](texts/Aristotle.md#ari-049) · [ARI-050](texts/Aristotle.md#ari-050) |
 | ARIS5 | [Φυσικὴ ἀκρόασις](<https://aristotle.johnhboyer.com/Phys/book/2/>) | Aristotle Online · Bekker numbers, Greek and English | [ARI-033](texts/Aristotle.md#ari-033) · [ARI-034](texts/Aristotle.md#ari-034) |
 | ARIS6 | [Ἠθικὰ Νικομάχεια](<https://aristotle.johnhboyer.com/EN/book/1/>) | Aristotle Online · Bekker numbers, Greek and English | [ARI-040](texts/Aristotle.md#ari-040) · [ARI-041](texts/Aristotle.md#ari-041) · [ARI-042](texts/Aristotle.md#ari-042) |
+
+## Chinese texts
+
+[中国哲学导读](CHINESE.md) · [道德經](texts/Daodejing.md) · [論語](texts/Analects.md) · [宋明理學](texts/SongMing.md)
+
+下表登记维基文库中文站的电子文本。修订号对应网址中的 oldid，可打开该次修订。篇章链接指向原文，条目编号指向原文节录、解释、公式、回译及 Lean 证明。遇到不同的标点或分章，可用条目中的原文字句在指定页面查找。
+
+版本名称依网页题署。此次按电子本文字及篇章定位核对，未逐叶校对影印本。表中数字为网页修订号、篇章序号或项目编号，均不充作刻本叶码。
+
+### 《道德經》王弼本
+
+页面题作《道德經 (王弼本)》，上篇卷首标「華亭張氏原本」。经文与王弼注同页，条目首引经文，采用王注解释处在正文中标明。例如 [DDJ-027](texts/Daodejing.md#ddj-027) 依王注回读第三章，[DDJ-030](texts/Daodejing.md#ddj-030) 依王注回读第二十三章。
+
+| 原文章次 | 修订号 | 对照条目 |
+| --- | --- | --- |
+| [第 1–10 章](<https://zh.wikisource.org/w/index.php?oldid=14096719#一章>) | [14096719](<https://zh.wikisource.org/w/index.php?oldid=14096719>) | [DDJ-001](texts/Daodejing.md#ddj-001) · [DDJ-002](texts/Daodejing.md#ddj-002) · [DDJ-003](texts/Daodejing.md#ddj-003) · [DDJ-004](texts/Daodejing.md#ddj-004) · [DDJ-005](texts/Daodejing.md#ddj-005) · [DDJ-006](texts/Daodejing.md#ddj-006) · [DDJ-007](texts/Daodejing.md#ddj-007) · [DDJ-008](texts/Daodejing.md#ddj-008) · [DDJ-009](texts/Daodejing.md#ddj-009) · [DDJ-010](texts/Daodejing.md#ddj-010) |
+| [第 11–20 章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十一章>) | [14096719](<https://zh.wikisource.org/w/index.php?oldid=14096719>) | [DDJ-011](texts/Daodejing.md#ddj-011) · [DDJ-012](texts/Daodejing.md#ddj-012) · [DDJ-013](texts/Daodejing.md#ddj-013) · [DDJ-014](texts/Daodejing.md#ddj-014) · [DDJ-015](texts/Daodejing.md#ddj-015) · [DDJ-016](texts/Daodejing.md#ddj-016) · [DDJ-017](texts/Daodejing.md#ddj-017) · [DDJ-018](texts/Daodejing.md#ddj-018) · [DDJ-019](texts/Daodejing.md#ddj-019) · [DDJ-020](texts/Daodejing.md#ddj-020) |
+| [第 21–30 章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十一章>) | [14096719](<https://zh.wikisource.org/w/index.php?oldid=14096719>) | [DDJ-021](texts/Daodejing.md#ddj-021) · [DDJ-022](texts/Daodejing.md#ddj-022) · [DDJ-023](texts/Daodejing.md#ddj-023) · [DDJ-024](texts/Daodejing.md#ddj-024) · [DDJ-025](texts/Daodejing.md#ddj-025) · [DDJ-026](texts/Daodejing.md#ddj-026) · [DDJ-027](texts/Daodejing.md#ddj-027) · [DDJ-028](texts/Daodejing.md#ddj-028) · [DDJ-029](texts/Daodejing.md#ddj-029) · [DDJ-030](texts/Daodejing.md#ddj-030) |
+| [第 31–37 章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十一章>) | [14096719](<https://zh.wikisource.org/w/index.php?oldid=14096719>) | [DDJ-031](texts/Daodejing.md#ddj-031) · [DDJ-032](texts/Daodejing.md#ddj-032) · [DDJ-033](texts/Daodejing.md#ddj-033) · [DDJ-034](texts/Daodejing.md#ddj-034) · [DDJ-035](texts/Daodejing.md#ddj-035) · [DDJ-036](texts/Daodejing.md#ddj-036) · [DDJ-037](texts/Daodejing.md#ddj-037) |
+| [第 38–47 章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十八章>) | [14096719](<https://zh.wikisource.org/w/index.php?oldid=14096719>) | [DDJ-038](texts/Daodejing.md#ddj-038) · [DDJ-039](texts/Daodejing.md#ddj-039) · [DDJ-040](texts/Daodejing.md#ddj-040) · [DDJ-041](texts/Daodejing.md#ddj-041) · [DDJ-042](texts/Daodejing.md#ddj-042) · [DDJ-043](texts/Daodejing.md#ddj-043) · [DDJ-044](texts/Daodejing.md#ddj-044) · [DDJ-045](texts/Daodejing.md#ddj-045) · [DDJ-046](texts/Daodejing.md#ddj-046) · [DDJ-047](texts/Daodejing.md#ddj-047) |
+| [第 48–57 章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十八章>) | [14096719](<https://zh.wikisource.org/w/index.php?oldid=14096719>) | [DDJ-048](texts/Daodejing.md#ddj-048) · [DDJ-049](texts/Daodejing.md#ddj-049) · [DDJ-050](texts/Daodejing.md#ddj-050) · [DDJ-051](texts/Daodejing.md#ddj-051) · [DDJ-052](texts/Daodejing.md#ddj-052) · [DDJ-053](texts/Daodejing.md#ddj-053) · [DDJ-054](texts/Daodejing.md#ddj-054) · [DDJ-055](texts/Daodejing.md#ddj-055) · [DDJ-056](texts/Daodejing.md#ddj-056) · [DDJ-057](texts/Daodejing.md#ddj-057) |
+| [第 58–67 章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十八章>) | [14096719](<https://zh.wikisource.org/w/index.php?oldid=14096719>) | [DDJ-058](texts/Daodejing.md#ddj-058) · [DDJ-059](texts/Daodejing.md#ddj-059) · [DDJ-060](texts/Daodejing.md#ddj-060) · [DDJ-061](texts/Daodejing.md#ddj-061) · [DDJ-062](texts/Daodejing.md#ddj-062) · [DDJ-063](texts/Daodejing.md#ddj-063) · [DDJ-064](texts/Daodejing.md#ddj-064) · [DDJ-065](texts/Daodejing.md#ddj-065) · [DDJ-066](texts/Daodejing.md#ddj-066) · [DDJ-067](texts/Daodejing.md#ddj-067) |
+| [第 68–77 章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十八章>) | [14096719](<https://zh.wikisource.org/w/index.php?oldid=14096719>) | [DDJ-068](texts/Daodejing.md#ddj-068) · [DDJ-069](texts/Daodejing.md#ddj-069) · [DDJ-070](texts/Daodejing.md#ddj-070) · [DDJ-071](texts/Daodejing.md#ddj-071) · [DDJ-072](texts/Daodejing.md#ddj-072) · [DDJ-073](texts/Daodejing.md#ddj-073) · [DDJ-074](texts/Daodejing.md#ddj-074) · [DDJ-075](texts/Daodejing.md#ddj-075) · [DDJ-076](texts/Daodejing.md#ddj-076) · [DDJ-077](texts/Daodejing.md#ddj-077) |
+| [第 78–81 章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十八章>) | [14096719](<https://zh.wikisource.org/w/index.php?oldid=14096719>) | [DDJ-078](texts/Daodejing.md#ddj-078) · [DDJ-079](texts/Daodejing.md#ddj-079) · [DDJ-080](texts/Daodejing.md#ddj-080) · [DDJ-081](texts/Daodejing.md#ddj-081) |
+
+### 《論語》二十篇
+
+每篇采用各自的网页修订号。章次先列所用电子本，括号内保留本项目已标出的异分章次。〈子路〉13.3 正名一章有两条重构，故四十条共取三十九章。
+
+| 篇名 | 修订号 | 选章 | 对照条目 |
+| --- | --- | --- | --- |
+| 〈學而第一〉 | [12807585](<https://zh.wikisource.org/w/index.php?oldid=12807585>) | [1.1](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之一>) · [1.2](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之二>) | [LYU-001](texts/Analects.md#lyu-001) · [LYU-002](texts/Analects.md#lyu-002) |
+| 〈爲政第二〉 | [12969979](<https://zh.wikisource.org/w/index.php?oldid=12969979>) | [2.15](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十五>) · [2.17](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十七>) | [LYU-003](texts/Analects.md#lyu-003) · [LYU-004](texts/Analects.md#lyu-004) |
+| 〈八佾第三〉 | [2200702](<https://zh.wikisource.org/w/index.php?oldid=2200702>) | [3.3](<https://zh.wikisource.org/w/index.php?oldid=2200702#三之三>) · [3.12](<https://zh.wikisource.org/w/index.php?oldid=2200702#三之十二>) | [LYU-005](texts/Analects.md#lyu-005) · [LYU-006](texts/Analects.md#lyu-006) |
+| 〈里仁第四〉 | [12969981](<https://zh.wikisource.org/w/index.php?oldid=12969981>) | [4.5](<https://zh.wikisource.org/w/index.php?oldid=12969981#四之五>) · [4.17](<https://zh.wikisource.org/w/index.php?oldid=12969981#四之十七>) | [LYU-007](texts/Analects.md#lyu-007) · [LYU-008](texts/Analects.md#lyu-008) |
+| 〈公冶長第五〉 | [973596](<https://zh.wikisource.org/w/index.php?oldid=973596>) | [5.8](<https://zh.wikisource.org/w/index.php?oldid=973596#五之八>) · [5.12](<https://zh.wikisource.org/w/index.php?oldid=973596#五之十二>) | [LYU-009](texts/Analects.md#lyu-009) · [LYU-010](texts/Analects.md#lyu-010) |
+| 〈雍也第六〉 | [11118098](<https://zh.wikisource.org/w/index.php?oldid=11118098>) | [6.2](<https://zh.wikisource.org/w/index.php?oldid=11118098#六之二>) · [6.28](<https://zh.wikisource.org/w/index.php?oldid=11118098#六之二八>)（另作 6.30） | [LYU-011](texts/Analects.md#lyu-011) · [LYU-012](texts/Analects.md#lyu-012) |
+| 〈述而第七〉 | [12969980](<https://zh.wikisource.org/w/index.php?oldid=12969980>) | [7.8](<https://zh.wikisource.org/w/index.php?oldid=12969980#七之八>) · [7.21](<https://zh.wikisource.org/w/index.php?oldid=12969980#七之二一>)（另作 7.22） | [LYU-013](texts/Analects.md#lyu-013) · [LYU-014](texts/Analects.md#lyu-014) |
+| 〈泰伯第八〉 | [11118097](<https://zh.wikisource.org/w/index.php?oldid=11118097>) | [8.2](<https://zh.wikisource.org/w/index.php?oldid=11118097#八之二>) · [8.7](<https://zh.wikisource.org/w/index.php?oldid=11118097#八之七>) | [LYU-015](texts/Analects.md#lyu-015) · [LYU-016](texts/Analects.md#lyu-016) |
+| 〈子罕第九〉 | [2018157](<https://zh.wikisource.org/w/index.php?oldid=2018157>) | [9.19](<https://zh.wikisource.org/w/index.php?oldid=2018157#九之十九>) · [9.28](<https://zh.wikisource.org/w/index.php?oldid=2018157#九之二八>) | [LYU-017](texts/Analects.md#lyu-017) · [LYU-018](texts/Analects.md#lyu-018) |
+| 〈鄉黨第十〉 | [11118092](<https://zh.wikisource.org/w/index.php?oldid=11118092>) | [10.1](<https://zh.wikisource.org/w/index.php?oldid=11118092#十之一>) · [10.11](<https://zh.wikisource.org/w/index.php?oldid=11118092#十之十一>) | [LYU-019](texts/Analects.md#lyu-019) · [LYU-020](texts/Analects.md#lyu-020) |
+| 〈先進第十一〉 | [11118105](<https://zh.wikisource.org/w/index.php?oldid=11118105>) | [11.11](<https://zh.wikisource.org/w/index.php?oldid=11118105#十一之十一>)（另作 11.12） · [11.21](<https://zh.wikisource.org/w/index.php?oldid=11118105#十一之二一>)（另作 11.22） | [LYU-021](texts/Analects.md#lyu-021) · [LYU-022](texts/Analects.md#lyu-022) |
+| 〈顏淵第十二〉 | [12969984](<https://zh.wikisource.org/w/index.php?oldid=12969984>) | [12.1](<https://zh.wikisource.org/w/index.php?oldid=12969984#十二之一>) · [12.2](<https://zh.wikisource.org/w/index.php?oldid=12969984#十二之二>) | [LYU-023](texts/Analects.md#lyu-023) · [LYU-024](texts/Analects.md#lyu-024) |
+| 〈子路第十三〉 | [11118102](<https://zh.wikisource.org/w/index.php?oldid=11118102>) | [13.3](<https://zh.wikisource.org/w/index.php?oldid=11118102#十三之三>) | [LYU-025](texts/Analects.md#lyu-025) · [LYU-026](texts/Analects.md#lyu-026) |
+| 〈憲問第十四〉 | [12969978](<https://zh.wikisource.org/w/index.php?oldid=12969978>) | [14.36](<https://zh.wikisource.org/w/index.php?oldid=12969978#十四之三六>) · [14.41](<https://zh.wikisource.org/w/index.php?oldid=12969978#十四之四一>) | [LYU-027](texts/Analects.md#lyu-027) · [LYU-028](texts/Analects.md#lyu-028) |
+| 〈衞靈公第十五〉 | [12969985](<https://zh.wikisource.org/w/index.php?oldid=12969985>) | [15.22](<https://zh.wikisource.org/w/index.php?oldid=12969985#十五之二二>) · [15.23](<https://zh.wikisource.org/w/index.php?oldid=12969985#十五之二三>)（另作 15.24） | [LYU-029](texts/Analects.md#lyu-029) · [LYU-030](texts/Analects.md#lyu-030) |
+| 〈季氏第十六〉 | [11118099](<https://zh.wikisource.org/w/index.php?oldid=11118099>) | [16.4](<https://zh.wikisource.org/w/index.php?oldid=11118099#十六之四>) · [16.13](<https://zh.wikisource.org/w/index.php?oldid=11118099#十六之十三>) | [LYU-031](texts/Analects.md#lyu-031) · [LYU-032](texts/Analects.md#lyu-032) |
+| 〈陽貨第十七〉 | [1075085](<https://zh.wikisource.org/w/index.php?oldid=1075085>) | [17.2](<https://zh.wikisource.org/w/index.php?oldid=1075085#十七之二>) · [17.8](<https://zh.wikisource.org/w/index.php?oldid=1075085#十七之八>) | [LYU-033](texts/Analects.md#lyu-033) · [LYU-034](texts/Analects.md#lyu-034) |
+| 〈微子第十八〉 | [1311661](<https://zh.wikisource.org/w/index.php?oldid=1311661>) | [18.1](<https://zh.wikisource.org/w/index.php?oldid=1311661#十八之一>) · [18.7](<https://zh.wikisource.org/w/index.php?oldid=1311661#十八之七>) | [LYU-035](texts/Analects.md#lyu-035) · [LYU-036](texts/Analects.md#lyu-036) |
+| 〈子張第十九〉 | [1075051](<https://zh.wikisource.org/w/index.php?oldid=1075051>) | [19.5](<https://zh.wikisource.org/w/index.php?oldid=1075051#十九之五>) · [19.10](<https://zh.wikisource.org/w/index.php?oldid=1075051#十九之十>) | [LYU-037](texts/Analects.md#lyu-037) · [LYU-038](texts/Analects.md#lyu-038) |
+| 〈堯曰第二十〉 | [2175814](<https://zh.wikisource.org/w/index.php?oldid=2175814>) | [20.2](<https://zh.wikisource.org/w/index.php?oldid=2175814#二十之二>) · [20.3](<https://zh.wikisource.org/w/index.php?oldid=2175814#二十之三>) | [LYU-039](texts/Analects.md#lyu-039) · [LYU-040](texts/Analects.md#lyu-040) |
+
+### 宋明理学
+
+周敦颐的《太極圖說》和《通書》同见《周元公集》卷一，两组共用该卷修订号。王守仁的两组问答各依《王文成全書》所收记录。
+
+| 作者与原典 | 电子本与篇章位置 | 修订号 | 对照条目 |
+| --- | --- | --- | --- |
+| 周敦頤《太極圖說》 | 《周元公集》卷一，动静互根段 | [1614594](<https://zh.wikisource.org/w/index.php?oldid=1614594>) | [SMR-001](texts/SongMing.md#smr-001) · [SMR-002](texts/SongMing.md#smr-002) |
+| 周敦頤《通書》 | 《周元公集》卷一，〈聖學第二十〉、〈公明第二十一〉、〈顏子第二十三〉 | [1614594](<https://zh.wikisource.org/w/index.php?oldid=1614594>) | [SMR-003](texts/SongMing.md#smr-003) · [SMR-004](texts/SongMing.md#smr-004) · [SMR-005](texts/SongMing.md#smr-005) · [SMR-006](texts/SongMing.md#smr-006) · [SMR-007](texts/SongMing.md#smr-007) · [SMR-008](texts/SongMing.md#smr-008) |
+| 張載《正蒙》 | 〈太和篇第一〉，气之聚散、离明与虚能生气诸段 | [2589369](<https://zh.wikisource.org/w/index.php?oldid=2589369>) | [SMR-009](texts/SongMing.md#smr-009) · [SMR-010](texts/SongMing.md#smr-010) · [SMR-011](texts/SongMing.md#smr-011) · [SMR-012](texts/SongMing.md#smr-012) · [SMR-013](texts/SongMing.md#smr-013) |
+| 張載《西銘》 | 《西銘》单篇，自「民，吾同胞」至「於時保之」 | [2051481](<https://zh.wikisource.org/w/index.php?oldid=2051481>) | [SMR-014](texts/SongMing.md#smr-014) · [SMR-015](texts/SongMing.md#smr-015) |
+| 朱熹《論語集注》 | 《四書章句集註》維基文庫點校本，卷一，〈學而〉1.1、〈為政〉2.15、2.17 | [14099994](<https://zh.wikisource.org/w/index.php?oldid=14099994>) | [SMR-016](texts/SongMing.md#smr-016) · [SMR-017](texts/SongMing.md#smr-017) · [SMR-018](texts/SongMing.md#smr-018) · [SMR-019](texts/SongMing.md#smr-019) |
+| 朱熹《大學章句》 | 《四書章句集註》維基文庫點校本，传第五章补传、经一章注文、传第六章诚意注 | [14099991](<https://zh.wikisource.org/w/index.php?oldid=14099991>) | [SMR-020](texts/SongMing.md#smr-020) · [SMR-021](texts/SongMing.md#smr-021) · [SMR-022](texts/SongMing.md#smr-022) · [SMR-023](texts/SongMing.md#smr-023) · [SMR-024](texts/SongMing.md#smr-024) · [SMR-025](texts/SongMing.md#smr-025) |
+| 王守仁《傳習錄》上 | 《王文成全書》四庫全書本卷一，徐愛录，知行问答 | [818304](<https://zh.wikisource.org/w/index.php?oldid=818304>) | [SMR-026](texts/SongMing.md#smr-026) · [SMR-027](texts/SongMing.md#smr-027) · [SMR-028](texts/SongMing.md#smr-028) · [SMR-029](texts/SongMing.md#smr-029) · [SMR-030](texts/SongMing.md#smr-030) · [SMR-031](texts/SongMing.md#smr-031) |
+| 王守仁《大學問》 | 《王文成全書》四庫全書本卷二十六，錢德洪录，首问与格致诚正问 | [818329](<https://zh.wikisource.org/w/index.php?oldid=818329>) | [SMR-032](texts/SongMing.md#smr-032) · [SMR-033](texts/SongMing.md#smr-033) · [SMR-034](texts/SongMing.md#smr-034) · [SMR-035](texts/SongMing.md#smr-035) · [SMR-036](texts/SongMing.md#smr-036) |
+
+### 引文、补传与问答的归属
+
+[SMR-008](texts/SongMing.md#smr-008) 取周敦颐〈顏子〉对颜回之乐的解释。篇中箪食瓢饮一段由周敦颐引述。[SMR-013](texts/SongMing.md#smr-013) 的「有生於無」随张载《正蒙》引录，对读《道德經》原章见 [DDJ-040](texts/Daodejing.md#ddj-040)。
+
+[SMR-016](texts/SongMing.md#smr-016) 取朱熹释「習」的注文，[SMR-017](texts/SongMing.md#smr-017) 取同一条注文中「程子曰」之后「又曰」所引程子语，经由《論語集注》转引，未另据程氏文集校定。二条所释经文见 [LYU-001](texts/Analects.md#lyu-001)。[SMR-020](texts/SongMing.md#smr-020) 至 [SMR-023](texts/SongMing.md#smr-023) 取朱熹自述采程子之意所作的格物致知补传。
+
+[SMR-026](texts/SongMing.md#smr-026) 的孝弟例由徐爱提出。[SMR-027](texts/SongMing.md#smr-027) 至 [SMR-031](texts/SongMing.md#smr-031) 取同次问答中王守仁的答语。《大學問》篇首有「徳洪受而錄之」的说明，所引答语依此记录。
