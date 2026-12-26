@@ -708,7 +708,7 @@
 
 推论　[`returnWithoutName`](../../PhilosophyLean/HegelLogicSystem.lean#L2336)
 
-异位同规定的两处都可经由对方两步回到自身，却不能单凭这些规定指明哪一处是第一处。
+若两处异位而规定相同，则每处都能沿此关系经某个中间项两步回到自身。单凭这些规定却不能只选出第一处。
 
 ~~~text
 ∀(X, F : 𝒰) (v : X → F → Prop) (x, y : X) . apart(v, x, y) ⟶ (Through(apart(v), apart(v), x, x) ∧ Through(apart(v), apart(v), y, y)) ∧ ¬ByContent(v, λ(t : X) . t = x)
@@ -2256,7 +2256,7 @@
 
 推论　[`unequalRadii`](../../PhilosophyLean/HegelLogicSystem.lean#L4315)
 
-序号较大时，上条的距离平方严格较小。
+任取自然数 m \< n，从指定的内圆点到外圆心，序号 n 的距离平方 (n²+9)/(n²+1) 严格小于序号 m 的距离平方 (m²+9)/(m²+1)。
 
 ~~~text
 ∀(m, n : ℕ) . m < n ⟶ below(radial(n), radial(m))
@@ -2344,7 +2344,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 推论　[`uniqueApproach`](../../PhilosophyLean/HegelLogicSystem.lean#L4436)
 
-同一串整数对若按上述从上方逼近的条件趋向两个目标，两目标交叉相乘相等。
+同一列自然数对若依从上方逼近的条件趋向两个自然数对，则这两个目标的交叉乘积相等。
 
 ~~~text
 ∀(r : ℕ → ℕ × ℕ) (p, q : ℕ × ℕ) . upperApproach(r, p) ⟶ upperApproach(r, q) ⟶ sameRatio(p, q)
@@ -2384,7 +2384,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 反例　[`zeroAndMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L4465)
 
-零对与任意一对都符合交叉乘积等式。然而平方关系在一和二处的差商没有共同终比，也不能把所有原分子分母都乘零后用一个自然数读值普遍复原原比。
+零对 (0,0) 与任意自然数对都符合交叉乘积等式。平方关系在 1 和 2 处的差商却没有共同的从上方逼近的终比。也没有一种给数对取自然数值的办法，使对所有自然数 a 和正整数 b，(a·0,b·0) 的读值乘 b 都等于 a。
 
 ~~~text
 (∀(p : ℕ × ℕ) . sameRatio(⟨0, 0⟩, p)) ∧ ¬(∃(p : ℕ × ℕ) . upperApproach(secant(1), p) ∧ upperApproach(secant(2), p)) ∧ ¬(∃(value : ℕ × ℕ → ℕ) . ∀(a, b : ℕ) . 0 < b ⟶ value(⟨a · 0, b · 0⟩) · b = a)

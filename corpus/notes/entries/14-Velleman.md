@@ -1016,7 +1016,7 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 概念与条件　[`publicCorrection`](../../PhilosophyLean/RelativityBooks.lean#L6616)
 
-公开更新后，共用分类在街上成为共同知识，恰当门口与聚会没有同时被保留。
+若公开更新保留街上的情形，共用分类在街上成为共同知识，恰好当门口与聚会没有同时被保留。
 
 ~~~text
 ∀(live : Scene → Prop) . live(street) ⟶ (common(afterNews(live), street, shared) ↔ ¬(live(doorway) ∧ live(gathering)))
@@ -2276,7 +2276,7 @@ believesProgress(twoStarts) ∧ believesOpening(successive, twoStarts) ∧ ¬pla
 
 例证　[`undertake_or_defer`](../../PhilosophyLean/RelativityBooks.lean#L3915)
 
-改取两种评价有别、都只懂 0 的视角。无论打算如何都有机会信念，只有决意从 0 入手才符合此处的积极承担。
+改取两种评价有别、都只懂 0 的视角。无论打算如何都有机会信念。对任一打算，构成这里所说的积极承担，当且仅当已决意从 0 入手。
 
 ~~~text
 (∀(a : Option(ℕ)) . believesOpening(successive, live(outlookOnProgress(a)))) ∧ (∀(a : Option(ℕ)) . engaged(outlookOnProgress(a)) ↔ a = some(0))

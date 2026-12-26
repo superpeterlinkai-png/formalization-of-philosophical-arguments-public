@@ -68,7 +68,7 @@
 
 推论　[`ideal_prediction`](../../PhilosophyLean/Assessment.lean#L354)
 
-甲熟悉且喜欢某味道，仍未排除往后不喜欢。要求所有未排除的情形都喜欢，就不能逐例满足这里的 TP。
+在 u 处有第一手味觉知识且喜欢这种味道。若从 u 看仍有未排除的情形 v，在 v 处并不喜欢它，则把“在所有未排除的情形中都喜欢”作为味美的充要条件，便不满足这里的 TP。
 
 ~~~text
 ∀(C : 𝒰) (known, likes : C → Prop) (possible : C → C → Prop) (u, v : C) . known(u) ⟶ likes(u) ⟶ possible(u, v) ⟶ ¬likes(v) ⟶ ¬firstHandTP(known, likes, λ(x, x′ : C) . ∀(y : C) . possible(x, y) ⟶ likes(y))
@@ -500,7 +500,7 @@ Yum 喜欢、Yuk 不喜欢。按 Yuk 评估，Yum 的肯定不成立，按 Yum �
 
 推论　[`sitting_time_sensitivity`](../../PhilosophyLean/Contemporary.lean#L39)
 
-若两时坐姿有别，给坐着的原子句加 now 只对使用时间敏感，加 noy 只对评估时间敏感。
+若有两个时刻，一个坐着，一个没有坐着，那么给“坐着”这一原子句加 now 只对使用时间敏感，加 noy 只对评估时间敏感。
 
 ~~~text
 ∀(Time : 𝒰) (sitting : Time → 𝔹) . (∃(t₁, t₂ : Time) . sitting(t₁) ≠ sitting(t₂)) ⟶ (useTimeVaries(atUse(temporalAtom(sitting))) ∧ ¬assessmentTimeVaries(atUse(temporalAtom(sitting)))) ∧ assessmentTimeVaries(atAssessment(temporalAtom(sitting))) ∧ ¬useTimeVaries(atAssessment(temporalAtom(sitting)))
@@ -704,7 +704,7 @@ Yum 喜欢、Yuk 不喜欢。按 Yuk 评估，Yum 的肯定不成立，按 Yum �
 
 例证　[`actually_now`](../../PhilosophyLean/Assessment.lean#L814)
 
-两点模型族中，从 P 到「现实中现在 P」在每一语境对都保真，放到任意索引就会失败。
+在这族两点模型中，从 P 到「现实中现在 P」在每一语境对的初始索引上都保真。允许另取索引，便能找到前提真而结论假的情形。
 
 ~~~text
 allPairs(fragment, λ(x : Phrase) . x = atom, actualNow) ∧ ¬consequence(fragment, λ(x : Phrase) . x = atom, actualNow, λ(x : (𝔹 → Prop) × (𝔹 → Prop)) (x′, x′′ : Ctx(fragment(x))) (x′′′ : Idx(fragment(x))) . ⊤)
@@ -1760,7 +1760,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 推论　[`sharedContent`](../../PhilosophyLean/Assessment.lean#L2067)
 
-无一标准能同时给出同项的肯定和否定。各随使用处时两人都可准确，合在一处评时不能，各人自评时又可以。
+设 u 处喜欢，v 处不喜欢。没有哪一种口味能使喜欢和不喜欢同真。各随使用处取口味时，无论从何处评，u 的肯定和 v 的否定都准确。随评估处取口味时，没有一个评估处让两个答复都准确，各在原处自评却都准确。
 
 ~~~text
 ∀(C : 𝒰) (L : C → Prop) (u, v : C) . L(u) ⟶ ¬L(v) ⟶ ¬(∃(g : C) . L(g) ∧ ¬L(g)) ∧ (∀(a : C) . personal(L, u, a) ∧ ¬personal(L, v, a)) ∧ ¬(∃(a : C) . assessed(L, u, a) ∧ ¬assessed(L, v, a)) ∧ assessed(L, u, u) ∧ ¬assessed(L, v, v)
@@ -2532,7 +2532,7 @@ fred(false) ∧ ¬fred(true)
 
 反例　[`three_attributors`](../../PhilosophyLean/Assessment.lean#L1588)
 
-无法给一个只读双方是否严格的关系，使之对任意两人都恰好反映两人的实际肯定与否有别。
+用自然数给人编号，只有 0 号采用严格标准，只有 1 号作肯定回答。无法给出一个只读双方是否严格的关系，使它对任意两人都恰在两人实际回答一肯定一否定时成立。
 
 ~~~text
 [strict : ℕ → Prop ≔ λ(person : ℕ) . person = 0] [affirms : ℕ → Prop ≔ λ(person : ℕ) . person = 1] ¬(∃(clash : Prop → Prop → Prop) . ∀(i, j : ℕ) . clash(strict(i), strict(j)) ↔ ¬(affirms(i) ↔ affirms(j)))

@@ -1031,6 +1031,17 @@ checks/Spinoza.lean,Recheck.SpinozaStudy.firstInterruption,"propext, Classical.c
 checks/Spinoza.lean,Recheck.SpinozaStudy.adviceAtEveryPact,
 checks/Spinoza.lean,Recheck.SpinozaStudy.distinctOccasions,
 checks/Spinoza.lean,Recheck.SpinozaStudy.oneCouncillor,"propext, Quot.sound, Classical.choice"
+checks/Spinoza.lean,Recheck.SpinozaStudy.togetherOnList,"Quot.sound, propext"
+checks/Spinoza.lean,Recheck.SpinozaStudy.withoutLastImage,"propext, Classical.choice, Quot.sound"
+checks/Spinoza.lean,Recheck.SpinozaStudy.degreesOfLove,
+checks/Spinoza.lean,Recheck.SpinozaStudy.fullSupport,
+checks/Spinoza.lean,Recheck.SpinozaStudy.equalSupports,
+checks/Spinoza.lean,Recheck.SpinozaStudy.sadnessAsUnderstood,
+checks/Spinoza.lean,Recheck.SpinozaStudy.activeDesire,propext
+checks/Spinoza.lean,Recheck.SpinozaStudy.reciprocalAim,
+checks/Spinoza.lean,Recheck.SpinozaStudy.consequencesInView,
+checks/Spinoza.lean,Recheck.SpinozaStudy.fixedInadequate,"propext, Classical.choice, Quot.sound"
+checks/Spinoza.lean,Recheck.SpinozaStudy.smallShare,
 checks/Tractatus.lean,Recheck.Tractatus.necessaryOnly,
 checks/Tractatus.lean,Recheck.Tractatus.sufficientOnly,
 checks/Tractatus.lean,Recheck.Tractatus.determinedByUsed,propext

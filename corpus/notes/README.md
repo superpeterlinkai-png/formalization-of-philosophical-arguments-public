@@ -43,7 +43,7 @@
 | --- | --- | ---: |
 | [亚里士多德](../systems/Aristotle.md) | [虹的弧、锯的材料与呼吸的条件](Aristotle.md) | 3 |
 | [笛卡尔](../systems/Descartes.md) | [两道虹弧的细表与内接三角形](Descartes.md) | 7 |
-| [斯宾诺莎](../systems/Spinoza.md) | [事物的持续、立约的条件和议事会的一票](Spinoza.md) | 4 |
+| [斯宾诺莎](../systems/Spinoza.md) | [事物的持续、立约与表决、爱神和理解情感](Spinoza.md) | 15 |
 | [莱布尼茨](../systems/Leibniz.md) | [睡者的状态与两栏的相应](Leibniz.md) | 5 |
 | [休谟](../systems/Hume.md) | [未具名的死讯与探病时见到的征象](Hume.md) | 4 |
 | [康德](../systems/Kant.md) | [刑罚的归算、幸福的份额与钟声](KantStudy.md) | 8 |
@@ -72,4 +72,4 @@
 
 维特根斯坦[全书 526 个编号](Tractatus-lines.md)按原顺序逐号释读，分别标出 309 条主库命题的入口。[字母与图线的版本差别](Tractatus.md)对读 1921 年德文、1922 年对页本和 1933 年重印本。参看[卡尔纳普的视野构造](Aufbau.md)、[麦克法兰的评估语境与撤回](Assess.md)、[布兰顿的火柴例子](Brandom.md)和[维勒曼、韦瑟森的交往与决策例](Inquiry.md)。
 
-校记所附 49 个模块的 1,168 项具名证明见[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。
+校记所附 49 个模块的 1,179 项具名证明见[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。

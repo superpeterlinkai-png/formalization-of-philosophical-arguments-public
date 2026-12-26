@@ -708,7 +708,7 @@ ReducibleTo(high, base)
 
 概念与条件　[`elementaryCriterion`](../../PhilosophyLean/LanguageConstruction.lean#L2651)
 
-新旧词汇合起来的任一真值公式能译回旧词汇，当且仅当每个新原子各有一个旧公式对所有情形和赋值都同真。
+把新旧词汇合在一起的任一真值公式都能译成在每种给定情形下同值的旧公式，当且仅当每个新原子各有一个旧公式，在两套词汇按同一情形给出的赋值下总与之同真同假。
 
 ~~~text
 ∀(W, A, B : 𝒰) (v : Vocabulary(W, A)) (u : Vocabulary(W, B)) . ReducibleTo(joint(v, u), u) ↔ (∀(a : A) . ∃(q : Formula(B)) . ∀(w : W) . v(w, a) = true ↔ eval(u(w), q) = true)
@@ -1504,7 +1504,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 推论　[`identifyVision`](../../PhilosophyLean/LanguageConstruction.lean#L4773)
 
-假定相似对称，测得五维的点都在所测类内，视觉类各点皆为五维，测出五维的类都属于这一类。按点挑出的视觉域便等于指定的视觉类，因而可在任一类谓词中替换。
+设相似关系对称。任取质 a、q，若以 a 为起点的感觉类在 q 处测得五维，则 q 属于该类，且 a 属于以 v 为起点的指定视觉类。若该视觉类在每个成员处都为五维，按点选出的视觉域就等于该类，两者在任一关于类的谓词中可以互换。
 
 ~~~text
 ∀(E : 𝒰) (m : Threshold) (c : Census(E)) (r : Rel(E)) . IsSymmetric(r) ⟶ (∀(dim : ClassOf(Quality(m, c, r)) → Quality(m, c, r) → ℕ) (v : Quality(m, c, r)) . (∀(a, q : Quality(m, c, r)) . dim(Sense(a), q) = 5 ⟶ Sense(a, q)) ⟶ (∀(q : Quality(m, c, r)) . Sense(v, q) ⟶ dim(Sense(v), q) = 5) ⟶ (∀(a, q : Quality(m, c, r)) . dim(Sense(a), q) = 5 ⟶ Sense(v, a)) ⟶ Visual(dim) = Sense(v) ∧ (∀(p : ClassOf(Quality(m, c, r)) → Prop) . p(Visual(dim)) ↔ p(Sense(v))))
@@ -1760,13 +1760,13 @@ SeparateOrSame(observed) = harmony
 
 反例　[`sparsePalette`](../../PhilosophyLean/LanguageConstruction.lean#L4957)
 
-四种候选色全局两两可分。三处只见 0、1、0，前两处异色且同时可见，却在第三处比较通过，也被同色链连起。
+四种候选色中，任取不同的 f、g，总能找到与 f 相似而与 g 不相似的颜色。按所给着色，位置 0、1 所着颜色相异且同时可见，却满足局部同色判准，并有同色链相连。
 
 ~~~text
 (∀(f, g : Fin(4)) . f ≠ g ⟶ (∃(z : Fin(4)) . toneNear(f, z) ∧ ¬toneNear(g, z))) ∧ paint(0) ≠ paint(1) ∧ coSeen(0, ⋆) ∧ coSeen(1, ⋆) ∧ LocalColour(SeparateOrSame(coSeen), visibleNear, 0, 1) ∧ sameColour(SeparateOrSame(coSeen), visibleNear, 0, 1)
 ~~~
 
-**范围**　这里同组或同奇偶的颜色相似。能区别 0 与 1 的 2、3 都未在第三处出现。
+**范围**　这里同组或同奇偶的颜色相似。三处依次着色 0、1、0。证明取第三处比较，能区别 0 与 1 的 2、3 都未在那里出现。
 
 ### 3283
 

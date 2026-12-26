@@ -100,7 +100,7 @@
 
 推论　[`exhaustsExactlyWhen`](../../PhilosophyLean/HegelLogicSystem.lean#L1347)
 
-沿用三位的给定条件，全域恰由这三项穷尽，当且仅当两项规定上全相同的对象必为同一项。
+若逻辑位不在外也未返回，自然位在外，精神位已返回，并且全域中凡在外者都未返回，那么全域恰由这三项穷尽，当且仅当在外与否、返回与否都相同的两项必为同一项。
 
 ~~~text
 ∀(X : 𝒰) (outside, returned : X → Prop) (l, n, s : X) . ¬outside(l) ∧ ¬returned(l) ⟶ outside(n) ⟶ returned(s) ⟶ (∀(x : X) . outside(x) ⟶ ¬returned(x)) ⟶ ((∀(x : X) . x = l ∨ x = n ∨ x = s) ↔ (∀(x, y : X) . Profile(outside, returned, x, y) ⟶ x = y))

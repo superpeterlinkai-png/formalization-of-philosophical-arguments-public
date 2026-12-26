@@ -468,7 +468,7 @@ R 非自返且传递，恰当凡能由两步接到的端点都已有一步边，
 
 例证　[`independent`](../../PhilosophyLean/FregeRussellBooks.lean#L2512)
 
-两条互不相通的自然数支系给出非自返、传递而不成序的关系。不大于给出传递、可比而不成序的关系。不等给出非自返、可比而不成序的关系。
+两条互不相通的自然数支系给出非自返、传递且每个点都入域的关系，却不成严格全序。自然数上的不大于关系传递且异项可比，不成严格全序。不等关系非自返且异项可比，也不成严格全序。
 
 ~~~text
 ((∀(x : 𝔹 × ℕ) . ¬branches(x, x)) ∧ (∀(x, y, z : 𝔹 × ℕ) . branches(x, y) ⟶ branches(y, z) ⟶ branches(x, z)) ∧ (∀(x : 𝔹 × ℕ) . inField(branches, x)) ∧ ¬Serial(branches)) ∧ ((∀(x, y, z : ℕ) . x ≤ y ⟶ y ≤ z ⟶ x ≤ z) ∧ (∀(x, y : ℕ) . x ≠ y ⟶ x ≤ y ∨ y ≤ x) ∧ ¬Serial(λ(x, y : ℕ) . x ≤ y)) ∧ (∀(x : ℕ) . ¬(x ≠ x)) ∧ (∀(x, y : ℕ) . x ≠ y ⟶ x ≠ y ∨ y ≠ x) ∧ ¬Serial(λ(x, y : ℕ) . x ≠ y)
@@ -1508,7 +1508,7 @@ structureOf(seven) ≠ structureOf(eight) ∧ ¬Like(seven, eight)
 
 反例　[`counterpartLimit`](../../PhilosophyLean/FregeRussellBooks.lean#L5157)
 
-任意给原来的五点赋值，按同名一一对应并向前保边，仍有「存在一点指向每个异点」在旧图假、新图真。
+任取一份从自然数编号的变量到五个点的赋值。两图按同名点一一对应，且从旧图向新图保边，但“有一点指向每个异点”在旧图中假，在新图中真。
 
 ~~~text
 ∀(e : ℕ → Fin(5)) . Matches(inField(seven), inField(eight), Eq) ∧ Preserves(seven, eight, Eq) ∧ ¬readAs(seven, e, universalSource) ∧ readAs(eight, e, universalSource)
@@ -6964,7 +6964,7 @@ Same(ℕ, Point)
 
 推论　[`outside`](../../PhilosophyLean/FregeRussellBooks.lean#L8069)
 
-稠密严格全序中 n 不大于 k 时，晚于第 k 步左端也晚于第 n 步左端，早于第 k 步右端也早于第 n 步右端。
+在稠密严格全序中，从同一初始区间依同一自然数子集逐步缩小区间。若 n≤k，则晚于第 k 步左端的项都晚于第 n 步左端，早于第 k 步右端的项都早于第 n 步右端。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . ∀(d : Prf(Dense(R))) . Serial(R) ⟶ (∀(I : Interval(R)) (P : ℕ → Prop) (n, k : ℕ) . n ≤ k ⟶ (∀(x : A) . R(π₁(val(box(d, I, P, k))), x) ⟶ R(π₁(val(box(d, I, P, n))), x)) ∧ (∀(x : A) . R(x, π₂(val(box(d, I, P, k)))) ⟶ R(x, π₂(val(box(d, I, P, n))))))
@@ -6976,7 +6976,7 @@ Same(ℕ, Point)
 
 推论　[`roof`](../../PhilosophyLean/FregeRussellBooks.lean#L8090)
 
-任意两步，前一指定步的左端都在另一指定步的右端以前。
+在稠密严格全序中，从同一初始区间依同一自然数子集逐步缩小区间。任取步数 n 和 k，第 n 步的左端都严格早于第 k 步的右端。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . ∀(d : Prf(Dense(R))) . Serial(R) ⟶ (∀(I : Interval(R)) (P : ℕ → Prop) (n, k : ℕ) . R(π₁(val(box(d, I, P, n))), π₂(val(box(d, I, P, k)))))
@@ -7012,7 +7012,7 @@ Same(ℕ, Point)
 
 推论　[`codedBetween`](../../PhilosophyLean/FregeRussellBooks.lean#L8133)
 
-这段含有初始左端的全部严格前项，又包含在初始右端的全部严格前项中。
+在稠密严格全序中，给定起始区间和自然数子集，按逐步缩小区间的办法编码所得的段包含初始左端的全部严格前项，又包含在初始右端的全部严格前项中。
 
 ~~~text
 ∀(A : 𝒰[u]) (R : A → A → Prop) . ∀(d : Prf(Dense(R))) . Serial(R) ⟶ (∀(I : Interval(R)) (P : ℕ → Prop) . Included(λ(x : A) . R(x, π₁(val(I))), coded(d, I, P)) ∧ Included(coded(d, I, P), λ(x : A) . R(x, π₂(val(I)))))
@@ -7752,7 +7752,7 @@ Complete(before)
 
 推论　[`pairBound`](../../PhilosophyLean/FregeRussellBooks.lean#L11108)
 
-若每档容差都有一个左尾段，其内任两值都合要求，则函数在某个左尾段上有共同上下界。
+若每档容差在每点周围都有任两值相合的小区间，任给严格分开的两端总有一档能排除分居两端以外（含端点）的值对，且有一档在每点的相合值都有界，又若对每一档都存在一个趋近 a 的左尾段，其内任两函数值都相合，则有一个左尾段，其上函数值有共同上下界。
 
 ~~~text
 ∀(A : 𝒰[u]) (B : 𝒰[v]) (I : 𝒰[w]) (Q : A → A → Prop) (P : B → B → Prop) (a : A) (f : A → B) (E : I → B → B → Prop) . Tolerances(P, E) ⟶ Cauchy(Q, E, f, a) ⟶ BoundedHere(Q, P, f, a)

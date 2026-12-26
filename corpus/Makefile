@@ -3,7 +3,7 @@ XELATEX ?= xelatex
 LATEX_FLAGS = -no-shell-escape -interaction=nonstopmode -halt-on-error
 PAPERS = Recoverability Philosophical_Arguments_56
 
-.PHONY: all verify index pdf
+.PHONY: all verify index pdf epub
 all: verify pdf
 
 index:
@@ -28,6 +28,9 @@ verify: index
 	$(PYTHON) chapters/check.py
 	$(PYTHON) ethics/index.py
 	$(PYTHON) -B tools/check_links.py
+
+epub:
+	$(PYTHON) -B tools/epub.py systems/Reader.epub
 
 pdf:
 	@set -eu; cd paper; for name in $(PAPERS); do \

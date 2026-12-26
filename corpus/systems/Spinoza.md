@@ -252,13 +252,35 @@ XI.4 明问妇女的从属究竟出于自然还是制度。他以所知许多政
 
 ## 在永恒相下理解此身的本质
 
-[《伦理学》Vp10 附释](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit7897>)从日常的冒犯谈起。趁相反情感还没有妨碍思考，先把常见的冒犯同以宽厚回应的准则接在一起，反复用想象使这条准则随时可用。还可以将一次悲哀从那一外因的混乱想象中分离出来，放回更多原因中理解。[Vp20 及附释](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8066>)说，越是想象有更多人同享对神的爱，自己的爱越受滋养。第三部讲到的彼此感染在这里又起了作用。所爱的善人人可以同享，因而少了争夺独占物所生的妒忌。
+[《伦理学》Vp10 附释](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit7897>)从日常的冒犯谈起。趁相反情感还没有妨碍思考，先把常见的冒犯同以宽厚回应的准则接在一起，反复用想象使这条准则随时可用。还可以将一次悲哀从那一外因的混乱想象中分离出来，放回更多原因中理解。
+
+[Vp14](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8009>) 把前面处理某一件冒犯的办法推到一切身体所受的影响。按[命题 4](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit7748>)，对其中任一种我们都能形成某个清楚分明的概念。这里的 aliquem 留下了余地。证明所据的是物体的共同性质，从这些性质入手，已经能有所理解。再用第一部命题 15，一切在神之中，离开神就不能存在或被构想。由此斯宾诺莎说，心灵能够使一切身体所受的影响或事物的形象都联系到神的观念。[SPN-108](../../catalog/texts/Spinoza.md#spn-108) 逐个形象记录这种能力。
+
+[命题 15](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8015>) 随即把能够建立的联系用到了正在发生的喜悦上。清楚分明地理解自身及自己的情感，就会爱神，理解得越多，爱得越深。证明引[第三部命题 53](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit4580>)。那一处写的是心灵考察自己和自己的活动能力时的喜悦，还说把二者想象得越分明，就越喜悦。两处的措辞有出入。要把这一证明用在第五部，须把对自己和情感的理解读作同时看出自己的活动能力。喜悦伴有神的观念，依第三部情感定义 6，便称为爱。定义原有「外因的观念」几个字，命题 15 的证明简写为「伴有神的观念」。[SPN-109](../../catalog/texts/Spinoza.md#spn-109) 取神作原因这一层意思，并把喜悦中实际伴有这个观念的条件列出。要从这里读出「越……越……」，还得保留命题 53 后半句的比较，并让这种喜悦的增进也算作爱的增进。
+
+[命题 16](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8023>) 接着说这种爱应当最占据心灵。身体能受到的种种影响，在这里都成了使爱得到滋养的机会。[命题 11](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit7984>) 先解释过，一种形象所联系的事物越多，能唤起它的原因就越多。由较常活跃再说到较多占据心灵。回看命题 10 附释，预想如何宽厚地回应冒犯，预想怎样镇定地避开危险，原各有其引起回忆的场合。若把这些不同情境中身体所受的影响都联系到神的观念，任一情境再来，都有机会唤起这种爱。至于能联系到神的形象是否都已同爱神相联，命题 16 的证明直接沿用了前两条的结论。
+
+[命题 17](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8029>) 转到神。就一切观念归于神而言，它们都是真实的，因而都是充分的。斯宾诺莎据此说神没有被动情感。再从神的完善性无所增减，排除第三部以完善性的过渡来界定的喜悦和悲哀。绎理据爱和恨的定义说，严格说来，神不爱谁，也不恨谁。[SPN-110](../../catalog/texts/Spinoza.md#spn-110) 只重构后一段。
+
+[命题 18 附释](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sch8051>) 写出一条异议。理解神是一切事物的原因，岂不也就把神看作悲哀的原因？悲哀伴随外因的观念，按定义正是恨。斯宾诺莎在答复中几次连用 quatenus 和 eatenus，把每一步都限定在理解已经达到的程度内。就我们理解悲哀的原因而言，按[本部命题 3](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit7737>)，它已失去被动情感的性质。再按[第三部命题 59](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit4812>)，归于心灵活动的情感只有同喜悦或欲望有关的，因而就此也已不成其为悲哀。他最后还说，就我们理解神是悲哀的原因而言，我们感到喜悦。这最后一句的肯定有赖于前面关于理解和喜悦的论述。仅把悲哀排除，命题 59 还留着欲望。
+
+[命题 19](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8060>) 说爱神者不能力求神也爱自己。依命题 17 绎理，求这样的回爱，便等于愿所爱的神不再是神。斯宾诺莎接着引用[第三部命题 19](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit3745>)与[命题 28](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit3936>)。想象所爱者毁灭，使人悲哀。凡想象会导致悲哀的事，我们都努力排除或消除。这里从愿望所含的后果说到愿求自身悲哀，读者须留心他让爱神者怎样理解所求的回爱及其后果。若只在旁边指出回爱和神性不相容，还没有交代爱神者自己怎样想象此事。
+
+到[命题 20](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8066>)，斯宾诺莎说起同样爱神的其他人。按第四部命题 28、36、37，由理性寻求的最高善人人可以同享，而且我们也愿别人享有它。这样便少了看到别人享有此善而悲哀的缘由。证明又引命题 18 排除爱转为恨的可能，因而也排除了第三部所说爱恨纠缠的妒情。末了援引[第三部命题 31](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit4011>)。想象别人也爱自己所爱的东西，自己的爱就更坚定。命题 20 把这种情感的相互作用用在一个人人可以同享的善上，说越是想象有更多人以同一种爱同神相联，自己的爱就越受滋养。
+
+[命题 20 附释](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sch8079>) 在这里作了一次清点。心灵能认识情感，能把它同混乱想象的外因分开。与所理解的事物相联的身体变化，在持续上占优势。关乎共同性质或神的感受，能从众多原因得到滋养。心灵还可以给诸情感安排次序，使之彼此相接。开头反复预想冒犯和宽厚的练习，在这五项中便落在最后一项。
+
+接下来有一个容易漏读的比较。两颗心灵可以有同样多的不充分观念（tot inadaequatae ideae），一颗仍以受动为主，另一颗却以活动见长。差别要从各自的观念合起来看。充分观念增多，原有不充分观念即使还在，也可以只占很小一部分。斯宾诺莎在下文说清楚分明的认识即便没有把被动情感完全消除，也至少能使它们只占心灵很小的一部分。这就说明，他为什么能在这里回收命题 16 所说的「最占据心灵」。至此他明说，关乎当下这一生的事已经讲完。
 
 [Vp21–23](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8152>)把运用记忆和想象的能力同身体的持续联系起来。身体留下痕迹，过去的事才能借身体的变化再次呈现。命题 22 另说，神中必有表达这个身体在永恒相下的本质的观念。心灵以此身为对象，这一观念便属于此心灵的本质。斯宾诺莎据此说，心灵中有所永恒。[SPN-113](../../catalog/texts/Spinoza.md#spn-113) 将关于永恒观念的断言和回忆发生的时间条件分列。第一部定义 8 已把永恒归于由本质必然推出的存在，时间长短在这里无从适用。
 
 [命题 23 附释](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8174>)把两种经验写在一起。我们无从回忆先于身体存在的往事，却感到、经验到自己是永恒的。接下来的理由是，心灵对借理解所把握的事物也有感受，正如对记忆中的事物有感受。斯宾诺莎把证明比作心灵的眼睛。这一说法给上句的「经验」指了一条途径。要进一步辨清这种经验所涉及的个人性，还要把证明所表达的这个身体的本质同现时的自我记忆分别考察。
 
-[Vp29–36](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8263>) 接回直观知识。就心灵在永恒观点下认识自己和身体而言，它也认识自己在神之中并通过神而被理解。由这种认识生出的喜悦伴随神为原因的观念，称为对神的理智之爱。Vp36 把它说成神爱自身的爱，但有明确限定，取神的爱通过人的心灵本质得到说明的那一面。[SPN-120](../../catalog/texts/Spinoza.md#spn-120) 和 [SPN-121](../../catalog/texts/Spinoza.md#spn-121) 保留了这种限定和部分关系。[命题 36 绎理](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#cor8405>)甚至说神对人的爱与心灵对神的理智之爱是同一个爱。[命题 19](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8060>)说爱神者不能求神回爱自己，证明所用的却是命题 17 绎理。若要神也因我而从较小的完善转到较大的完善，就等于愿所爱的神不再是神。这里说的理智之爱用命题 35 的话来讲，是神享有无限的完善，同时有自身的观念。
+[Vp29–31](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8263>) 接回直观知识。就心灵在永恒相下认识自己和身体而言，它也认识自己在神之中并通过神而被理解。[命题 32](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8332>) 说，由第三种认识生出的喜悦伴有自己的观念，也伴有神作原因的观念。绎理从这种喜悦说到对神的理智之爱。心灵在其中理解神是永恒的。
+
+[命题 33 附释](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sch8354>) 回头说明刚刚用过的「生出」。斯宾诺莎说，先前把这份爱写得像是有一个开端，是我们所作的设想（finximus）。心灵永恒地具有那些完善性，前面叙述时把它们说成刚刚获得。若喜悦在于向较大的完善过渡，至福就在于心灵本具这种完善性。这一回顾让人看出[命题 35](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8384>) 为什么可以说神以无限的理智之爱爱自身。神的本性享有无限的完善，同时有自身的观念，也就是其自身原因的观念。[SPN-119](../../catalog/texts/Spinoza.md#spn-119) 将享有完善和完善的增减分别写入，命题 17 绎理所据的过渡条件在这里仍然有效。
+
+命题 36 把心灵对神的理智之爱说成神爱自身的爱，随即限定，取神的爱通过人的心灵本质得到说明的那一面。[SPN-120](../../catalog/texts/Spinoza.md#spn-120) 和 [SPN-121](../../catalog/texts/Spinoza.md#spn-121) 保留这种限定和部分关系。[命题 36 绎理](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#cor8405>) 因此可以把神对人的爱与心灵对神的理智之爱说成同一个爱。这句话中找不到先由人爱神、继而使神的完善有了变化、于是神也生出爱来的时间次序。
 
 [Vp39 及附释](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8475>)又回到儿童的身体。婴儿身体能做的事很少，极其依赖外物。我们在这一生努力使身体在本性和益处容许的范围内变得能做许多事。这样的人较少为有害情感所困，较能依照知性的次序安排身体所受的影响，并把它们同神的观念联系起来。证明由此引到对神的爱在心灵中占据的分量。斯宾诺莎称心灵的最大或首要部分为永恒者，正是在讲这种能力怎样发展起来时用上这句话。
 

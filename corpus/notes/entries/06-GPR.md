@@ -1732,7 +1732,7 @@
 
 例证　[`unanimous_mistake`](../../PhilosophyLean/HegelSpiritRight.lean#L3825)
 
-可有先占后转让的实情，而每人关于谁有权的意见都同一套共同意见相合，且人人判错。
+任取相异的 a 和 b 以及任一标的 x，都可以安排 a 先占有 x 再转让给 b，人人对谁有权的判断都与同一套共同意见相合，却人人判错。
 
 ~~~text
 ∀(A, X : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(x : X) . ∃(h : Holding(A)) (opinion : A → A → Prop) . HistoryOfClaim(a, b, x, h) ∧ (∃(common : A → Prop) . ∀(i, j : A) . opinion(i, j) ↔ common(j)) ∧ (∀(i : A) . ¬Resolves(h, opinion(i))))
@@ -2580,7 +2580,7 @@
 
 例证　[`positive_rule_can_err`](../../PhilosophyLean/HegelSpiritRight.lean#L896)
 
-在上述转让前后，存在一套据持有人判权属的规则，先判得对，后来判错。
+设买卖双方相异，物原由卖方持有，已转让而未交付。存在一套只根据持有人判权属的规则，在转让前判准了，转让后却判错。
 
 ~~~text
 ∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(decideTitle : Option(A) → A → Prop) . Resolves(h, decideTitle(hands(h))) ∧ ¬Resolves(k, decideTitle(hands(k))))
@@ -3188,7 +3188,7 @@
 
 反例　[`consent_and_force`](../../PhilosophyLean/HegelSpiritRight.lean#L5655)
 
-可以一致主张财物归卖方，卖方又强于买方，而据持有、一致意见和强弱三项合判，仍没有一种规则能在说定前后都判对。
+对一项有效转让，若原由卖方持物且买卖双方相异，就能安排意见和强弱，使人人主张财物归卖方，卖方比买方强，而仅据持有、各人意见和强弱作判断的规则没有一种能在说定前后都判对。
 
 ~~~text
 ∀(A : 𝒰) (inst : DecidableEq(A)) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(vote : A → Option(A)) (rank : A → ℕ) . (∀(a : A) . vote(a) = some(seller(d))) ∧ rank(buyer(d)) < rank(seller(d)) ∧ ¬(∃(rule : Option(A) → (A → Option(A)) → (A → ℕ) → A → Prop) . Resolves(h, rule(hands(h), vote, rank)) ∧ Resolves(k, rule(hands(k), vote, rank))))
@@ -4248,7 +4248,7 @@
 
 例证　[`sovereignty_gap`](../../PhilosophyLean/HegelSpiritRight.lean#L996)
 
-两不同当事方同意、另有第三方未同意，则未达全体同意，还可有一方履行而双方未都履行。
+设契约已经声明，互不相同的买卖双方都已同意，另有一位第三方未同意。于是没有达成全体同意，还可以让卖方履行而买方未履行。
 
 ~~~text
 ∀(A : 𝒰) (d : Pact(A)) (third : A) . Agreed(d) ⟶ ¬consents(d, third) ⟶ seller(d) ≠ buyer(d) ⟶ ¬(∀(i : A) . consents(d, i)) ∧ (∃(performs : A → Prop) . performs(seller(d)) ∧ ¬PactKept(d, performs))

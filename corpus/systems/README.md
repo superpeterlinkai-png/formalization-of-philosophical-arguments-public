@@ -46,4 +46,6 @@
 
 [下载 Reader.zip](Reader.zip) 后解压，用浏览器打开 Reader.html。可按词语、编号和定理名搜索，也可在证明中沿直接依赖查前后条。正文、对读、校记和有关证明保存在本地。外部原书与 GitHub 链接需要联网。
 
+手机或电纸书阅读可在 corpus 目录运行 `make epub`，生成 systems/Reader.epub。此选项另需 Python 的 lxml 包。[生成程序](../tools/epub.py)从同一个 Reader.zip 排版，目录和命题编号可在书内跳转。浏览器版的搜索和交互功能请在 Reader.html 中使用。
+
 在仓库根目录运行 `make check` 可重做检查。数据更新后，在 corpus 目录下运行 `python3 -B tools/system_readings.py --write` 建立对读页、离线读本和证明清单。

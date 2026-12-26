@@ -22,17 +22,17 @@
 | [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 10 |
 | [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 6 |
 | [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 1 |
-| [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 9 |
-| [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 18 |
-| [黑格尔《逻辑学》](notes/entries/07-WdL.md) | 344 | 334 | 10 | 0 | 13 |
-| [弗雷格](notes/entries/08-Frege.md) | 571 | 557 | 11 | 3 | 146 |
-| [罗素](notes/entries/09-Russell.md) | 528 | 507 | 19 | 2 | 37 |
-| [维特根斯坦《逻辑哲学论》](notes/entries/10-Wittgenstein.md) | 309 | 305 | 2 | 2 | 4 |
-| [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 10 |
-| [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 7 |
-| [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 20 |
-| [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 3 |
-| [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 33 |
+| [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 10 |
+| [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 22 |
+| [黑格尔《逻辑学》](notes/entries/07-WdL.md) | 344 | 334 | 10 | 0 | 17 |
+| [弗雷格](notes/entries/08-Frege.md) | 571 | 557 | 11 | 3 | 147 |
+| [罗素](notes/entries/09-Russell.md) | 528 | 507 | 19 | 2 | 43 |
+| [维特根斯坦《逻辑哲学论》](notes/entries/10-Wittgenstein.md) | 309 | 305 | 2 | 2 | 5 |
+| [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 13 |
+| [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 12 |
+| [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 29 |
+| [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 5 |
+| [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 60 |
 | [亚里士多德](notes/entries/16-Aristotle.md) | 50 | 50 | 0 | 0 | 0 |
 | [笛卡尔](notes/entries/17-Descartes.md) | 44 | 44 | 0 | 0 | 0 |
 | [斯宾诺莎](notes/entries/18-Spinoza.md) | 134 | 134 | 0 | 0 | 3 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 336 条回译改过。
+与评阅当时相比，现有 399 条回译改过。
 
 ## 有差异与存疑的各条
 

@@ -3216,7 +3216,7 @@ presents(test, extent(test)) ∧ (∀(z : Complex) . ∃(x : Name) . denote(x) =
 
 反例　[`sameExtentsDifferentObject`](../../PhilosophyLean/FregeRussellBooks.lean#L5321)
 
-自然数域里可重排按二进制位读出的外延，所得外延全体不变，却让原先不代表数的对象 0 改作空概念的数外延的代表。
+在自然数域里可另设外延分配，使每个概念的数外延都恰有一个代表，所得外延全体与按二进制位读取时相同。对象 0 在新分配下代表空概念的数外延，在旧读法下却不代表数。
 
 ~~~text
 ∃(E : ℕ → Bundle(ℕ)) . Represents(E) ∧ (∀(H : Bundle(ℕ)) . (∃(a : ℕ) . E(a) = H) ↔ (∃(a : ℕ) . readBits(a) = H)) ∧ E(0) = numberExtension(λ(n : ℕ) . n ≠ n) ∧ ¬IsNumber(readBits(0))

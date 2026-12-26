@@ -240,7 +240,7 @@
 
 例证　[`accelerationRule`](../../PhilosophyLean/Brandom.lean#L601)
 
-两种情形都满足合力等于质量乘加速度，合力相同，质量相同且为正，则加速度相同。
+若一切情形的合力都等于质量乘加速度，则任取两种情形，只要合力相同，质量相同且为正，加速度也相同。
 
 ~~~text
 ∀(W : 𝒰) (force, mass, accel : W → ℕ) . (∀(w : W) . force(w) = mass(w) · accel(w)) ⟶ (∀(s, t : W) . 0 < mass(s) ⟶ force(s) = force(t) ⟶ mass(s) = mass(t) ⟶ accel(s) = accel(t))
@@ -1196,7 +1196,7 @@
 
 例证　[`embedding`](../../PhilosophyLean/Brandom.lean#L1289)
 
-晴空排除下雨。诚实断言晴空的场合说者相信天晴，也有晴空而说者并未如此相信的场合。
+可以使晴空排除下雨、诚实断言晴空者相信天晴。有一次确实天晴且说者这样断言，也确有下雨的时候，还可有一次天晴而说者并不相信天晴。
 
 ~~~text
 ∃(clear, raining, asserts, believes : 𝔹 × 𝔹 → Prop) . (∀(w : 𝔹 × 𝔹) . clear(w) ⟶ ¬raining(w)) ∧ (∀(w : 𝔹 × 𝔹) . asserts(w) ⟶ believes(w)) ∧ (∃(w : 𝔹 × 𝔹) . asserts(w) ∧ clear(w)) ∧ (∃(w : 𝔹 × 𝔹) . raining(w)) ∧ ¬(∀(w : 𝔹 × 𝔹) . clear(w) ⟶ believes(w))
@@ -1536,7 +1536,7 @@
 
 反例　[`restrictedTests`](../../PhilosophyLean/Brandom.lean#L1603)
 
-若只试一项，p 和 q 可同它相斥且彼此有共同实例，同时另有满足 p 而无 q 的实例。
+可只取一个本身有实例的测试项，q 同它相斥，且只要 q 同它相斥，p 也同它相斥。与此同时，p 和 q 有共同实例，却并非每个 p 的实例都是 q 的实例。
 
 ~~~text
 ∃(p, q, test : Option(𝔹) → Prop) . (∃(w : Option(𝔹)) . p(w) ∧ q(w)) ∧ (∃(w : Option(𝔹)) . test(w)) ∧ incompatible(q, test) ∧ (incompatible(q, test) ⟶ incompatible(p, test)) ∧ ¬(∀(w : Option(𝔹)) . p(w) ⟶ q(w))
@@ -1704,7 +1704,7 @@
 
 反例　[`elaborationVsRules`](../../PhilosophyLean/Brandom.lean#L1694)
 
-两人各能保留旧表并给新项填值，旧表完全一致，新表却有分歧。不存在只取旧表就能复现两份新表的同一函数。
+有两人的旧表和新表，每人的新表都保留旧表的各项取值，增加一项后表中既有真也有假。没有一个函数能只取各自的旧表便同时复现两人的新表。
 
 ~~~text
 ∃(ordinary : 𝔹 → 𝔹 → 𝔹) (modal : 𝔹 → Option(𝔹) → 𝔹) . (∀(p : 𝔹) . ∃(f : Option(𝔹) → 𝔹) . (∀(x : 𝔹) . f(some(x)) = ordinary(p, x)) ∧ (∃(x : Option(𝔹)) . f(x) = true) ∧ (∃(x : Option(𝔹)) . f(x) = false) ∧ modal(p) = f) ∧ ¬(∃(f : (𝔹 → 𝔹) → Option(𝔹) → 𝔹) . ∀(p : 𝔹) . modal(p) = f(ordinary(p)))
@@ -1916,7 +1916,7 @@
 
 例证　[`sunset`](../../PhilosophyLean/Brandom.lean#L1862)
 
-理解美的判准须懂得愉悦反应。无人也无实际愉悦的情形，仍可按有人处的反应给两个对象不同的审美判断。
+可使每件对象在任一处被判为美，恰好当它在所有有人之处都引起愉悦。确有人理解这个判准，凡理解它的都懂得愉悦反应。第一件对象在某个有人之处引起愉悦。在另一个无人且没有任何愉悦的地方，第一件对象仍美，第二件却不美。
 
 ~~~text
 ∃(human : 𝔹 → Prop) (pleasure, beauty : 𝔹 → 𝔹 → Prop) (graspsRule, graspsResponse : 𝔹 → Prop) . (∀(w, x : 𝔹) . beauty(w, x) ↔ (∀(v : 𝔹) . human(v) ⟶ pleasure(v, x))) ∧ (∀(a : 𝔹) . graspsRule(a) ⟶ graspsResponse(a)) ∧ (∃(a : 𝔹) . graspsRule(a)) ∧ (∃(w : 𝔹) . human(w) ∧ pleasure(w, true)) ∧ beauty(false, true) ∧ ¬beauty(false, false) ∧ ¬human(false) ∧ ¬(∃(x : 𝔹) . pleasure(false, x))
@@ -1992,7 +1992,7 @@
 
 反例　[`missedPossibility`](../../PhilosophyLean/Brandom.lean#L1955)
 
-所查两处前件与两个候选后件都同值，但前件在全域只保证其中一个后件。
+可使前件 p 与候选后件 q、r 在 some(true) 处同真，在 some(false) 处同假。遍看全域，p 总能保证 q，却不总能保证 r。
 
 ~~~text
 ∃(p, q, r : Option(𝔹) → Prop) . (∀(w : Option(𝔹)) . p(w) ⟶ q(w)) ∧ (∀(b : 𝔹) . p(some(b)) ↔ b = true) ∧ (∀(b : 𝔹) . (q(some(b)) ↔ b = true) ∧ (r(some(b)) ↔ b = true)) ∧ ¬(∀(w : Option(𝔹)) . p(w) ⟶ r(w))
@@ -2132,7 +2132,7 @@
 
 反例　[`footnoteFourteen`](../../PhilosophyLean/Brandom.lean#L2142)
 
-每项普通描述都推出一项非平凡倾向，每项倾向也都可由有实例的描述推出。仍有两物普通描述全同，倾向却不同。
+可安排两项普通描述和两项倾向，使每项普通描述各有实例且能推出同编号的倾向，每项倾向各有不满足它的对象，也都能由有实例的普通描述推出。仍有两物的普通描述全同，倾向有别。
 
 ~~~text
 ∃(o, s : 𝔹 → 𝔹 × 𝔹 → Prop) . (∀(c : 𝔹) . (∃(x : 𝔹 × 𝔹) . o(c, x)) ∧ (∃(x : 𝔹 × 𝔹) . ¬s(c, x)) ∧ (∀(x : 𝔹 × 𝔹) . o(c, x) ⟶ s(c, x))) ∧ (∀(d : 𝔹) . supported(o, s(d))) ∧ (∃(a, b : 𝔹 × 𝔹) . agrees(o, a, b) ∧ ¬agrees(s, a, b))
@@ -2304,7 +2304,7 @@
 
 例证　[`absentEnglish`](../../PhilosophyLean/Brandom.lean#L2270)
 
-仅有德语的场合没有那个英语谓词，仍有与样本同职的德语表达，且各处在场的同职表达都是谓词。
+可使一处英德两词都在场，另一处只有德语词在场。被算作谓词的词都在场，后一处德语词是谓词、英语词不是。两处各取任一词作样本，都有与之同职的词在场，且在场的同职词都是谓词。
 
 ~~~text
 ∃(present : 𝔹 → 𝔹 → Prop) (role : 𝔹 → 𝟙) (predicate : 𝔹 → 𝔹 → Prop) . present(true, true) ∧ present(true, false) ∧ ¬present(false, true) ∧ present(false, false) ∧ (∀(w, t : 𝔹) . predicate(w, t) ⟶ present(w, t)) ∧ ¬predicate(false, true) ∧ predicate(false, false) ∧ (∀(w, s : 𝔹) . (∃(t : 𝔹) . present(w, t) ∧ sameRole(role, s, t)) ∧ (∀(t : 𝔹) . present(w, t) ⟶ sameRole(role, s, t) ⟶ predicate(w, t)))
@@ -2384,7 +2384,7 @@
 
 反例　[`pawnRecord`](../../PhilosophyLean/Brandom.lean#L2405)
 
-两套棋规都容许所有已走棋步，棋子也全是木制，对未走的一步却一律禁止或一律允许。仅凭木料和棋谱无法判准禁令。
+有两枚木制的棋子，每枚都走过标为 false 的一步。两套棋规都容许所有已走的步，标为 true 的一步在第一套中一律禁止，在第二套中一律允许。只凭材质和棋谱，没有一种判法能对两套规则都判准这一步是否一律禁止。
 
 ~~~text
 ∃(wood : 𝔹 → Prop) (played, a, b : 𝔹 → 𝔹 → Prop) . (∀(pawn : 𝔹) . wood(pawn)) ∧ (∀(pawn : 𝔹) . played(pawn, false)) ∧ (∀(p, m : 𝔹) . played(p, m) ⟶ a(p, m) ∧ b(p, m)) ∧ (∀(p : 𝔹) . ¬a(p, true)) ∧ (∀(p : 𝔹) . b(p, true)) ∧ ¬(∃(test : (𝔹 → Prop) → (𝔹 → 𝔹 → Prop) → Prop) . (test(wood, played) ↔ (∀(p : 𝔹) . ¬a(p, true))) ∧ (test(wood, played) ↔ (∀(p : 𝔹) . ¬b(p, true))))
