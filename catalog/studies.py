@@ -61,6 +61,39 @@ CREATE TABLE begriffsschrift_use (
 CREATE TABLE supplementary_proof (
   name TEXT PRIMARY KEY, path TEXT, line INTEGER, standard_axioms TEXT, UNIQUE(path,line)
 );
+CREATE TABLE paired_review (
+  version TEXT NOT NULL CHECK (version IN ('before','after','chapter','reading','control')),
+  target TEXT NOT NULL,
+  entry TEXT REFERENCES commentary, reconstruction TEXT REFERENCES reconstruction,
+  shown_formula TEXT NOT NULL, shown_back TEXT NOT NULL, shown_symbols TEXT,
+  definitions TEXT NOT NULL, source TEXT NOT NULL,
+  PRIMARY KEY(version,target),
+  CHECK ((entry IS NULL) <> (reconstruction IS NULL)),
+  CHECK (target = coalesce(entry,reconstruction)),
+  CHECK ((version IN ('reading','control')) = (entry IS NULL))
+);
+CREATE TABLE paired_verdict (
+  version TEXT, target TEXT, pass INTEGER NOT NULL CHECK(pass IN (1,2)),
+  number TEXT NOT NULL UNIQUE, verdict TEXT NOT NULL CHECK(verdict IN ('E','D','U')),
+  reason TEXT NOT NULL,
+  PRIMARY KEY(version,target,pass),
+  FOREIGN KEY(version,target) REFERENCES paired_review(version,target)
+);
+CREATE VIEW paired_reading AS
+ SELECT p.*, a.number AS first_number, a.verdict AS first_verdict, a.reason AS first_reason,
+        b.number AS second_number, b.verdict AS second_verdict, b.reason AS second_reason,
+        coalesce(c.claim,r.back_translation) AS current_back
+ FROM paired_review p JOIN paired_verdict a USING (version,target)
+ JOIN paired_verdict b USING (version,target)
+ LEFT JOIN commentary c ON p.entry = c.id
+ LEFT JOIN reconstruction r ON p.reconstruction = r.theorem_name
+ WHERE a.pass = 1 AND b.pass = 2;
+CREATE VIEW paired_counts AS
+ SELECT version, count(*) AS items, sum(first_verdict = second_verdict) AS same_verdict,
+        sum(first_verdict='E' AND second_verdict='E') AS both_equivalent,
+        sum(first_verdict='D' AND second_verdict='D') AS both_different,
+        sum(first_verdict='U' AND second_verdict='U') AS both_uncertain
+ FROM paired_reading GROUP BY version;
 CREATE TABLE review_trial (
   series TEXT NOT NULL, number TEXT NOT NULL, target TEXT NOT NULL,
   entry TEXT REFERENCES commentary, reconstruction TEXT REFERENCES reconstruction,
@@ -101,6 +134,26 @@ def links():
             raise ValueError(name)
         result[name] = (g["address"], g["author"], r["proofs"][0][0], r["formula"])
     return result
+
+
+def paired_records(db):
+    from repeated_review import paired
+    series = paired()
+    for version, items in series.items():
+        for k, row in items.items():
+            entry, reconstruction = (None, k) if k.startswith('Read.') else (k, None)
+            db.execute("INSERT INTO paired_review VALUES (?,?,?,?,?,?,?,?,?)", (
+                version, k, entry, reconstruction, row["formula"], row["back"],
+                row.get("symbols"), row["definitions"], row["source"]))
+            for i, reply in enumerate(row["reviews"], 1):
+                db.execute("INSERT INTO paired_verdict VALUES (?,?,?,?,?,?)", (
+                    version, k, i, reply["number"], reply["verdict"], reply["reason"]))
+    counts = dict(db.execute("SELECT version, items FROM paired_counts"))
+    if counts != {"before": 250, "after": 250, "chapter": 157, "reading": 548, "control": 35}:
+        raise ValueError(counts)
+    for version, k, now in db.execute("SELECT version, target, current_back FROM paired_reading"):
+        if series[version][k]["now"] != now:
+            raise ValueError(("Current wording", version, k))
 
 
 def review_records(db):
@@ -235,8 +288,10 @@ def fill(db):
     if any(inventory.values()):
         raise ValueError("Incomplete supplementary proof inventory")
     review_records(db)
+    paired_records(db)
     if db.execute("PRAGMA foreign_key_check").fetchone() or db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
         raise ValueError("Database integrity check failed")
     for table in ("commentary", "essay_paragraph", "essay_reference", "reconstruction", "scope_test",
-                  "tractatus", "tractatus_entry", "begriffsschrift", "begriffsschrift_use", "supplementary_proof", "review_trial"):
+                  "tractatus", "tractatus_entry", "begriffsschrift", "begriffsschrift_use", "supplementary_proof", "review_trial",
+                  "paired_review", "paired_verdict"):
         print(table, db.execute("SELECT count(*) FROM " + table).fetchone()[0])

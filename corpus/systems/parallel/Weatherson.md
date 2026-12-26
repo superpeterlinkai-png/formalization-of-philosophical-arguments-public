@@ -236,7 +236,7 @@ cosineSign true true = 1 ∧ cosineSign false false = 1 ∧ cosineSign false tru
 ∀ {I X Y Z : Type} (u : I → X) (n : I → Y) (r : I → Z) (a b : I), u a = u b → n a = n b → r a ≠ r b → ¬ Factors (fun t => (u t,n t)) r
 ~~~
 
-**回译**　给定那样一对解释，仅凭前两项不能确定第三项。
+**回译**　若两种解释 a 和 b 的 u、n 两项分别相同，r 项却不同，就不能保证任意两种解释只要前两项分别相同，r 项也相同。
 
 **范围**　没有证明实际两种语言在一切自然性尺度下同分。自然性的作用位置仍是解释争点。
 
@@ -536,7 +536,7 @@ recalled Route.sati ∧ recalled Route.joe ∧ recalled Route.hugh ∧ retained 
 ∀ {A : Type} (p : A → Prop) (v : A → A → Prop) (n : A → Nat), (∀ a b, v b a → n b < n a) → (∀ a b, v b a → p b) → (∃ a, p a) → ¬∀ a, p a → ∃ b, v b a
 ~~~
 
-**回译**　只要有一项可评价的行动，且形成每个先行意愿本身也可评价，在给定次序下就不会有每项可评价行动都由先行意愿发动的情形。
+**回译**　给行动编上自然数号，凡由先行意愿发动的行动，形成这项意愿的行动编号严格较小，且本身可评价。若至少有一项行动可评价，就不能让每项可评价行动都由先行意愿发动。
 
 **范围**　自然数标记是此处明加的限制。原文留意倒退何时才有害，也没有把这一读法断为赖尔本人的意图。
 
@@ -826,7 +826,7 @@ KS findOut mayStart ∧ ¬ KS checkAgain mayStart ∧ KP findOut ∧ ¬ KP check
 ∃ p q r s : Bool → Nat, p ≠ q ∧ r ≠ s ∧ p ≠ r ∧ p ≠ s ∧ (∀ x, weighted p q 3 1 x = weighted r s 4 0 x) ∧ (∀ x, weighted p q 1 3 x = weighted r s 0 4 x) ∧ (∀ f, f = p ∨ f = q ∨ f = r ∨ f = s → f true + f false = 4)
 ~~~
 
-**回译**　两套各含两个相异主题的词频表可以不是彼此换名，却给两篇文章逐词相同的重建值。各主题总量均为四。
+**回译**　对于两个词，可以有主题 p、q、r、s，各词计数为自然数，各主题的两个计数之和都是四。p 与 q 有别，r 与 s 有别，且 p 既非 r 也非 s。逐词加权时，p、q 按三比一和一比三所得的数，分别等于 r、s 按四比零和零比四所得的数。
 
 **范围**　权重同样合计为四，略去共同分母。只谈重建公式，未比较文中实际拟合程序的先验、似然或样本外效果。
 
@@ -1014,7 +1014,7 @@ KS findOut mayStart ∧ ¬ KS checkAgain mayStart ∧ KP findOut ∧ ¬ KP check
 ∀ n x a : Int, 0 ≤ x → x < n → numerator n x a ≤ numerator n x x ∧ (numerator n x a = numerator n x x ↔ a = x)
 ~~~
 
-**回译**　在给定分段式下，选 x 的条件期望最大，也只有选 x 能取到这个值。x 取零就是事前选择。
+**回译**　任取整数 n、x、a，0 ≤ x < n。分子按 a < x 时取 a(n−x)，其余取 a(n−a)−n(a−x)。行动 a 所得分子至多等于选 x 时的分子，且两者相等当且仅当 a = x。
 
 **范围**　能比较有理数形式的阈值。均匀积分与连续统上每个单点的零测度没有在 Lean 里推导。
 
@@ -1070,7 +1070,7 @@ KS findOut mayStart ∧ ¬ KS checkAgain mayStart ∧ KP findOut ∧ ¬ KP check
 ∀ k : Nat, (∀ j, tailReturn k j ≤ tailReturn k (k+1)) ∧ paid (k+1) (k+1) = 0
 ~~~
 
-**回译**　选择第 k 加一号赌注时，没有别的赌注有更高条件收益，在实际停掷点的收入却是零。
+**回译**　对每个自然数 k，在相应条件下任一赌注 j 的收益都不超过第 k+1 号赌注的条件收益。若停掷点恰是 k+1，第 k+1 号赌注实际支付零。
 
 **范围**　并列最优也算推荐。这解释为何固定赌注的期望改正后，策略与赌注的优劣比较依然成立。
 

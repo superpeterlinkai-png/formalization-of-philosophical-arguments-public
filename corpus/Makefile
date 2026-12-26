@@ -24,6 +24,7 @@ verify: index
 	$(PYTHON) -B tools/review_rounds.py
 	$(PYTHON) -B tools/reader_review.py
 	$(PYTHON) -B tools/numbered_review.py
+	$(PYTHON) -B tools/repeated_review.py
 	$(PYTHON) chapters/check.py
 	$(PYTHON) ethics/index.py
 	$(PYTHON) -B tools/check_links.py

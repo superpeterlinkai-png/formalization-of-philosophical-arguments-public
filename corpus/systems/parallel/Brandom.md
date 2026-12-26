@@ -66,7 +66,7 @@
 ∀ {P C : Type} (G : P → P → Prop) (c : P → Batch C) (x y z : P), (∃ a, c x a ∧ ¬c y a) → (∀ p, c x p ↔ c z p) → G x y → ¬G x z → G x y ∧ ¬ Develops G c x y ∧ Sub (c x) (c z) ∧ ¬ Develops G c x z
 ~~~
 
-**回译**　乙由甲产生但漏掉甲的一项内容，丙尽有甲的内容却无该产生关系。乙丙各只满足一项，依这种读法都未承接甲。
+**回译**　设乙由甲产生却漏掉甲的某项内容，丙与甲的内容逐项相同，丙又非由甲产生。则乙虽由甲产生仍未承接甲，丙虽包含甲的全部内容也未承接甲。
 
 **范围**　这是对布兰顿解释中两个条件的检验。没有把由乙漏掉一项推出乙完全无意识。
 
@@ -490,7 +490,7 @@ FiniteUp Unusual ∧ Unusual (One 0) ∧ Consequence Unusual (One 2) (One 2) ∧
 ∀ {F : Type} (I : Batch F → Prop) (L : F → F), Persists I → LI I L → ∀ X p, I (Add X (L p)) ↔ I X ∨ ¬ Forces I NoItems p
 ~~~
 
-**回译**　在持续性与必然引入条款下，加必然 p 后不融贯，恰在原集已不融贯或空前提推不出 p 时。
+**回译**　若不融贯在扩充时保留，且对任一 x 和 p，x 添入必然 p 后不融贯，当且仅当 x 本就不融贯，或有某组 y 与 x 合起来融贯却推不出 p，那么对每一组和每一命题，加必然 p 后不融贯，恰在原组已不融贯或空前提推不出 p 时。
 
 **范围**　分情况用了经典逻辑。空前提推不出 p 就可拿空集作一次选择。该结论涉及指定框架内的有效性。
 
@@ -508,7 +508,7 @@ FiniteUp Unusual ∧ Unusual (One 0) ∧ Consequence Unusual (One 2) (One 2) ∧
 ∀ {F : Type} (I : Batch F → Prop) (L : F → F), Persists I → LI I L → ∀ p, Forces I (One (L p)) p
 ~~~
 
-**回译**　若不融贯在扩充下保留并遵守这条必然引入规则，凡排斥 p 的检验集都排斥必然 p。
+**回译**　若不融贯在扩充时保留，且对任一 x 和 p，x 添入必然 p 后不融贯，当且仅当 x 本就不融贯，或有某组 y 与 x 合起来融贯却推不出 p，那么凡添入 p 就不融贯的检验集，添入必然 p 也不融贯。
 
 **范围**　单一结论，证明不要求有可能世界间的可达关系。没有从 p 得到必然 p。
 
@@ -526,7 +526,7 @@ FiniteUp Unusual ∧ Unusual (One 0) ∧ Consequence Unusual (One 2) (One 2) ∧
 ∀ {F : Type} (I : Batch F → Prop) (L : F → F), Persists I → LI I L → ∀ p, Forces I NoItems p → Forces I NoItems (L p)
 ~~~
 
-**回译**　在相同约定下，若空前提得 p，空前提也得必然 p。
+**回译**　若不融贯在扩充时保留，且对任一 x 和 p，x 添入必然 p 后不融贯，当且仅当 x 本就不融贯，或有某组 y 与 x 合起来融贯却推不出 p，那么凡由空前提可推出的 p，空前提也可推出必然 p。
 
 **范围**　没有把前提下的一次推出提升为必然。这里未重证整套 S5 的完备性。
 

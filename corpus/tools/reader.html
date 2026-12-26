@@ -398,6 +398,7 @@ function proof(k,from,scroll=0){
  if(r){
   html+='<section class="chapter"><span class="mini">'+esc(r.work)+'　·　'+esc(c.id)+'　·　'+esc(r.label)+'</span><h2>'+esc(r.title)+'</h2>'+
    '<div class="between inline"><span class="mini">'+esc(r.location)+'</span>'+external(r.source,'原典位置')+'</div>';
+  if(r.scan)html+='<p>'+external(r.scan.url,r.scan.label)+'</p>';
   if(r.quote)html+='<blockquote>'+esc(r.quote)+'</blockquote>';
   html+=para(r.context);
   if(c.number)html+=btn('原书 '+c.number+' · 德英印本','tract:'+c.number);

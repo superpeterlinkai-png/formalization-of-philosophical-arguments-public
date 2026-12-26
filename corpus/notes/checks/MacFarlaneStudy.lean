@@ -177,4 +177,28 @@ theorem nextRoom (w v : Person) :
   · cases w <;> cases v <;> decide
   · exact ⟨fun ⟨_,e,h⟩ => e ▸ h,fun h => ⟨w,rfl,h⟩⟩
 
+/- 〈Belief: What is it Good for?〉§2, Family shame，PDF 第 7 页。
+n 份等权机会中 x 份赢 gain，其余输 loss。若 n > 0，除以 n 不改变期望净收益的符号。
+先不加文中的 0.99 上界，比较总赢额与总输额。-/
+theorem stakes (gain loss x n : Nat) (hx : x ≤ n) :
+    (gain*x > loss*(n-x) ↔ loss*n < (gain+loss)*x) ∧
+    (gain*x = loss*(n-x) ↔ loss*n = (gain+loss)*x) ∧
+    (gain*x < loss*(n-x) ↔ (gain+loss)*x < loss*n) := by
+  have total : loss*(n-x) + loss*x = loss*n := by
+    rw [← Nat.mul_add, Nat.sub_add_cancel hx]
+  rw [Nat.add_mul]
+  omega
+
+/-- 原例的赔率。门槛在 100/101。把 99/100 放回去后还可给出亏损下界。 -/
+theorem familyScale (x n : Nat) (h : x ≤ n) :
+    (x > 100*(n-x) ↔ 100*n < 101*x) ∧
+    (x = 100*(n-x) ↔ 100*n = 101*x) ∧
+    (100*x ≤ 99*n → 100*x + n ≤ 100*(100*(n-x))) := by
+  omega
+
+/-- 同一赔率下的三种局面，依次是亏一、持平、赢一。列的是各份加总的差额。 -/
+theorem aboutTheLimit :
+    (100*(100-99) = 99+1) ∧ (100*(101-100) = 100) ∧ (100*(102-101)+1 = 101) := by
+  decide
+
 end Recheck.MacFarlaneStudy

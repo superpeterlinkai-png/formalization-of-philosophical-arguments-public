@@ -2,7 +2,7 @@
 
 [中國哲學 · 157 entries](../catalog/CHINESE.md) · [道德經](../catalog/texts/Daodejing.md) · [論語](../catalog/texts/Analects.md) · [宋明理學](../catalog/texts/SongMing.md)
 
-[十七位哲学家的著作与论证](systems/README.md) · [4,737 条逐条核读](notes/README.md) · [离线读本](systems/Reader.zip) · [4,737 条回译评阅](NUMBERED_REVIEW.md) · [读本回译评阅](READER_REVIEW.md)
+[十七位哲学家的著作与论证](systems/README.md) · [4,737 条逐条核读](notes/README.md) · [离线读本](systems/Reader.zip) · [4,737 条回译评阅](NUMBERED_REVIEW.md) · [读本回译评阅](READER_REVIEW.md) · [同题两次判读](REPEATED_REVIEW.md)
 
 ## Reading the works
 
@@ -85,7 +85,7 @@ The second command builds the base library. The third re-elaborates the separate
 | Base corpus, 17 modules | 4,391 | 2,642 | 1,749 |
 | Article module, including helper results | 37 | 9 | 28 |
 | [Chapters](chapters/axioms.csv), including four related results | 350 | 240 | 110 |
-| [Companion proofs for the commentary](notes/axioms.csv) | 1,113 | 443 | 670 |
+| [Companion proofs for the commentary](notes/axioms.csv) | 1,135 | 457 | 678 |
 | [Essay proofs](systems/axioms.csv), including both tests for each of 35 alterations | 618 | 371 | 247 |
 
 These rows report individual audits. The 56 cases belong to the base count. Run `make verify` to include the separate passage, back-translation, replay, commentary, essay and link checks. The [Makefile](Makefile) gives each command. The Kant study has its own audit. [proofs.csv](proofs.csv) lists the standard axioms and project dependencies for each base theorem. Its 5,389 directed edges run from a theorem to the next named theorems reached through definitions and proof terms. [research.csv](research.csv) lists the paper module’s axioms separately. The checks reject proof placeholders, added axioms and disagreement with the committed inventories. The allowed standard axioms are `propext`, `Quot.sound` and `Classical.choice`. An absence of reported axioms is relative to the Lean kernel.

@@ -136,6 +136,10 @@ The printed page and the PDF page are given separately where relevant. U12–U22
 
 ### 《道德經》王弼本
 
+八十一条另附书影链接。所用[《老子王弼注》题页](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=2>)题「石田羊一郎刊誤」，东京文求堂发行。[版权页](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=120>)记昭和九年十二月二十五日（1934 年）发行。链接逐章核到章题所在页。正文原页一是扫描件第 6 页，章题在一页末，经文有时另起一页。例如[第六十七章题](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=100>)在原页九五，首句在[九六](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=101>)。
+
+[第二十七章「資」字注](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=43>)在文求堂本原页三八作「善人以善齊不善。不以善棄不善也。」同页前一句作「舉善以齊不善」。所据[电子录文](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>)分别作「善人以善齊不善，以善棄不善也」「舉善以師不善」。两种文本的用字与句读分列。文求堂本经刊误，不能单据此定两处的早期原貌。
+
 页面题作《道德經 (王弼本)》，上篇卷首标「華亭張氏原本」。经文与王弼注同页，条目首引经文，采用王注解释处在正文中标明。例如 [DDJ-027](texts/Daodejing.md#ddj-027) 依王注回读第三章，[DDJ-030](texts/Daodejing.md#ddj-030) 依王注回读第二十三章。
 
 | 原文章次 | 修订号 | 对照条目 |

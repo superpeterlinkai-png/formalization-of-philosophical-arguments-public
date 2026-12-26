@@ -720,6 +720,9 @@ checks/MacFarlaneStudy.lean,Recheck.MacFarlaneStudy.permittedCuts,
 checks/MacFarlaneStudy.lean,Recheck.MacFarlaneStudy.levelOfChoice,
 checks/MacFarlaneStudy.lean,Recheck.MacFarlaneStudy.sixFeet,
 checks/MacFarlaneStudy.lean,Recheck.MacFarlaneStudy.nextRoom,
+checks/MacFarlaneStudy.lean,Recheck.MacFarlaneStudy.stakes,"propext, Classical.choice, Quot.sound"
+checks/MacFarlaneStudy.lean,Recheck.MacFarlaneStudy.familyScale,"Classical.choice, propext, Quot.sound"
+checks/MacFarlaneStudy.lean,Recheck.MacFarlaneStudy.aboutTheLimit,
 checks/MarxStudy.lean,Recheck.MarxStudy.additions,"Classical.choice, propext, Quot.sound"
 checks/MarxStudy.lean,Recheck.MarxStudy.schemeB,"Classical.choice, propext, Quot.sound"
 checks/MarxStudy.lean,Recheck.MarxStudy.feasible,"Classical.choice, propext, Quot.sound"
@@ -972,6 +975,25 @@ checks/Selections.lean,Recheck.Selections.hierarchy,"Quot.sound, propext"
 checks/Selections.lean,Recheck.Selections.betweenMany,"Quot.sound, propext"
 checks/Selections.lean,Recheck.Selections.denseInfinity,"Quot.sound, propext"
 checks/Selections.lean,Recheck.Selections.neighbors,"Quot.sound, propext"
+checks/SongMingStudy.lean,Recheck.SongMingStudy.twoWordings,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.doubleNegation,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.withoutBridge,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.arbitrarilyMany,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.laterStage,"propext, Classical.choice, Quot.sound"
+checks/SongMingStudy.lean,Recheck.SongMingStudy.noLastFormless,"propext, Classical.choice, Quot.sound"
+checks/SongMingStudy.lean,Recheck.SongMingStudy.repeatedIndex,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.possiblePlan,"Classical.choice, propext, Quot.sound"
+checks/SongMingStudy.lean,Recheck.SongMingStudy.settledHere,"Classical.choice, propext, Quot.sound"
+checks/SongMingStudy.lean,Recheck.SongMingStudy.onePlan,"Classical.choice, propext, Quot.sound"
+checks/SongMingStudy.lean,Recheck.SongMingStudy.addRecord,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.commonStage,"propext, Classical.choice, Quot.sound"
+checks/SongMingStudy.lean,Recheck.SongMingStudy.twice,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.requiredBans,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.particularDirection,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.coveredObjects,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.oneIntention,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.everyMatter,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.moreThanOneMatter,
 checks/Spinoza.lean,Recheck.SpinozaStudy.firstInterruption,"propext, Classical.choice, Quot.sound"
 checks/Spinoza.lean,Recheck.SpinozaStudy.adviceAtEveryPact,
 checks/Spinoza.lean,Recheck.SpinozaStudy.distinctOccasions,

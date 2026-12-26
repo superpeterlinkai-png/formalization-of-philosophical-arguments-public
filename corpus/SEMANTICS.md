@@ -2,6 +2,14 @@
 
 [56 条逐项对读](READINGS.md) · [康德的 21 项命题与 23 条论证](../studies/kant/correspondence/Index.md) · [原始评阅记录](data/back_translation_review.json) · [Lean 范围检验](TranslationTests.lean)
 
+## 同题两次判读
+
+[逐项报告](REPEATED_REVIEW.md)保留 1,240 组题面和 2,480 份判词。每组的公式和中文，交给两个分开的同模型会话。各题保留判为一致、有差异或存疑的具体理由。给同一条换回译或换公式时另换评阅会话。
+
+* 原编号里曾改过回译的 250 条，在这次复评中，旧稿有 117 条两次都判一致，修订稿有 249 条。两稿都获两次一致的有 116 条。第 2179 条修订稿仍以「上述」指代条件，单独阅读时有一次存疑。现行文字已把条件展开。这批按是否曾修订选出，不能用来估计全书的提高幅度。
+* 《老子》《论语》和宋明四家共 157 条，其中 152 条两次都判一致。读本的 548 条中有 530 条两次都判一致。另有 35 条故意换成有 Lean 反例的公式，两次都辨出差异。后来的修订和当时所评文字分列。
+* 例如[第十七篇的性与习](../catalog/texts/Analects.md#lyu-033)，两次评语都指出量表中的两个人始终按同一方向比较。若只翻出差距大小，就会漏掉这一点。至于用一条数轴表达「近」「遠」合适与否，要看原文解读和范围说明。评阅会话都未读到原典，不能凭判词决定这种解释。
+
 ## 4,737 条编号命题的评阅
 
 [逐书结果和修订](NUMBERED_REVIEW.md)把原来 4,391 条基础命题与七章 346 条主命题逐一交给 25 个分开的同模型 AI 会话。**修订前 4,625 条判为相符（97.6%），103 条有差异，9 条存疑**。每条只评一次。评阅时能查定义摘录，未给原段和范围说明。这个分母适合回答「这些中文回译有多少条被判为保留了所给公式的意思」。它不衡量原文诠释的准确率。现行回译改动后仍保留旧判词。
@@ -42,6 +50,8 @@ Uncertain ratings 0. Revised after review C01.
 同一条命题的原文解释、公式回译和 Lean 类型分别需要文本根据、语义判断和形式检查。两次会话若都接受一种误读，仍会得到一致的判词。项目没有独立人类对全库原典解释给出的通过率。
 
 ## Reproducing the checks
+
+From `corpus/`, run `python3 -B tools/repeated_review.py --packets /tmp/paired` to reproduce the 24 anonymous groups and their common instructions. The tool checks their assignments and exact wording against the archive. It does not ask a model to rejudge them.
 
 Run `make check` at the repository root with Lean 4.8.0. From `corpus/`, use `python3 -B tools/numbered_review.py --packets /tmp/numbered` to reconstruct the 25 numbered packets. Use [reader_review.py](tools/reader_review.py) for the 548 readings in the essays and [review_rounds.py](tools/review_rounds.py) for the 85-item sample with the same flag. These scripts verify the original packet digests. The [review script](tools/semantic_review.py) recounts the fixed judgments and checks the current wording against the logged revisions. It never assigns semantic scores to new prose. To reconstruct a presentation, follow the reviewer's order in the JSON file. Use the baseline text and apply the specified replacement only for the named group.
 

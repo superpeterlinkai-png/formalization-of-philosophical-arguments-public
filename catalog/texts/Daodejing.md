@@ -24,7 +24,7 @@
 
 **可道之道与常道**
 
-《道德經》 · [王弼本 · 第一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#一章>)
+《道德經》 · [王弼本 · 第一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#一章>) · [文求堂本章题 · 原页 1 · PDF 6](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=6>)
 
 > 道可道，非常道
 
@@ -64,7 +64,7 @@ theorem constantEscapesFixing (X : Type) (S C : X → Prop)
 
 **长短在同一次比较中成立**
 
-《道德經》 · [王弼本 · 第二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二章>)
+《道德經》 · [王弼本 · 第二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二章>) · [文求堂本章题 · 原页 2 · PDF 7](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=7>)
 
 > 長短相較
 
@@ -108,7 +108,7 @@ theorem comparativePair (X : Type) (L S : X → X → Prop)
 
 **尚贤、贵货各自牵动的行为**
 
-《道德經》 · [王弼本 · 第三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三章>)
+《道德經》 · [王弼本 · 第三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三章>) · [文求堂本章题 · 原页 4 · PDF 9](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=9>)
 
 > 不尚賢，使民不爭；不貴難得之貨，使民不為盜
 
@@ -151,7 +151,7 @@ theorem removeTwoOccasions (P : Type) (H V : Prop) (C T : P → Prop)
 
 **「谁之子」与所从出的不确定性**
 
-《道德經》 · [王弼本 · 第四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四章>)
+《道德經》 · [王弼本 · 第四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四章>) · [文求堂本章题 · 原页 5 · PDF 10](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=10>)
 
 > 吾不知誰之子，象帝之先。
 
@@ -191,7 +191,7 @@ theorem unknownParent :
 
 **橐籥的每次鼓动**
 
-《道德經》 · [王弼本 · 第五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五章>)
+《道德經》 · [王弼本 · 第五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五章>) · [文求堂本章题 · 原页 6 · PDF 11](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=11>)
 
 > 虛而不屈，動而愈出。
 
@@ -232,7 +232,7 @@ theorem bellowsBeyondEachStroke (F : Nat → Nat)
 
 **「玄牝之门」的指称**
 
-《道德經》 · [王弼本 · 第六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六章>)
+《道德經》 · [王弼本 · 第六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六章>) · [文求堂本章题 · 原页 7 · PDF 12](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=12>)
 
 > 谷神不死，是謂玄牝。玄牝之門，是謂天地根。
 
@@ -274,7 +274,7 @@ theorem gateOfTheMysterious (X : Type) (v m : X) (G : X → X) (R D : X → Prop
 
 **后身、外身与成其私**
 
-《道德經》 · [王弼本 · 第七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七章>)
+《道德經》 · [王弼本 · 第七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七章>) · [文求堂本章题 · 原页 8 · PDF 13](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=13>)
 
 > 聖人後其身而身先；外其身而身存。非以其無私邪，故能成其私。
 
@@ -317,7 +317,7 @@ theorem selfAsBeneficiary (U H E F L B : Prop)
 
 **水近道的根据与不争的作用**
 
-《道德經》 · [王弼本 · 第八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#八章>)
+《道德經》 · [王弼本 · 第八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#八章>) · [文求堂本章题 · 原页 9 · PDF 14](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=14>)
 
 > 水善利萬物而不爭，處眾人之所惡
 
@@ -360,7 +360,7 @@ theorem waterWithoutRivalry (X : Type) (B C : X → Prop) (L N F : Prop)
 
 **满堂金玉与能守之人**
 
-《道德經》 · [王弼本 · 第九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#九章>)
+《道德經》 · [王弼本 · 第九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#九章>) · [文求堂本章题 · 原页 9 · PDF 14](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=14>)
 
 > 金玉滿堂，莫之能守
 
@@ -401,7 +401,7 @@ theorem noneCanKeepAFullHall (P W : Type) (K : P → W → Prop) :
 
 **玄德中的生、为、长**
 
-《道德經》 · [王弼本 · 第十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十章>)
+《道德經》 · [王弼本 · 第十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十章>) · [文求堂本章题 · 原页 10 · PDF 15](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=15>)
 
 > 生而不有，為而不恃，長而不宰，是謂玄德。
 
@@ -441,7 +441,7 @@ theorem nurtureWithoutRule (X : Type) (B O A R N M : X → Prop)
 
 **把器腹填实之后**
 
-《道德經》 · [王弼本 · 第十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十一章>)
+《道德經》 · [王弼本 · 第十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十一章>) · [文求堂本章题 · 原页 13 · PDF 18](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=18>)
 
 > 埏埴以為器，當其無，有器之用。
 
@@ -483,7 +483,7 @@ theorem blockedOpening (X : Type) (M E U : X → Prop)
 
 **「为目」与感官失用**
 
-《道德經》 · [王弼本 · 第十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十二章>)
+《道德經》 · [王弼本 · 第十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十二章>) · [文求堂本章题 · 原页 13 · PDF 18](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=18>)
 
 > 是以聖人為腹不為目，故去彼取此。
 
@@ -526,7 +526,7 @@ theorem bellyAndEyes (X : Type) (E B H A : X → Prop)
 
 **得宠与失宠时的惊惧**
 
-《道德經》 · [王弼本 · 第十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十三章>)
+《道德經》 · [王弼本 · 第十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十三章>) · [文求堂本章题 · 原页 14 · PDF 19](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=19>)
 
 > 寵為下，得之若驚，失之若驚，是謂寵辱若驚。
 
@@ -568,7 +568,7 @@ theorem favourAcrossChanges (E : Type) (G L S : E → Prop)
 
 **视、听、搏之「之」**
 
-《道德經》 · [王弼本 · 第十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十四章>)
+《道德經》 · [王弼本 · 第十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十四章>) · [文求堂本章题 · 原页 15 · PDF 20](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=20>)
 
 > 視之不見名曰夷，聽之不聞名曰希，搏之不得名曰微。
 
@@ -613,7 +613,7 @@ theorem oneObjectThreeApproaches (X : Type) (v h t : X) (S A G : X → Prop)
 
 **「徐清」容许的时间间隔**
 
-《道德經》 · [王弼本 · 第十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十五章>)
+《道德經》 · [王弼本 · 第十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十五章>) · [文求堂本章题 · 原页 17 · PDF 22](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=22>)
 
 > 孰能濁以靜之徐清？
 
@@ -654,7 +654,7 @@ theorem gradualClearing (k : Nat)
 
 **从知常经容、公、全至久**
 
-《道德經》 · [王弼本 · 第十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十六章>)
+《道德經》 · [王弼本 · 第十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十六章>) · [文求堂本章题 · 原页 18 · PDF 23](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=23>)
 
 > 知常容，容乃公，公乃全，全乃天，天乃道，道乃久，
 
@@ -700,7 +700,7 @@ theorem knowingConstancy (K R F W H D L : Prop)
 
 **百姓所说的「我自然」**
 
-《道德經》 · [王弼本 · 第十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十七章>)
+《道德經》 · [王弼本 · 第十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十七章>) · [文求堂本章题 · 原页 21 · PDF 26](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=26>)
 
 > 功成事遂，百姓皆謂：我自然。
 
@@ -738,7 +738,7 @@ theorem reportsOfThePeople :
 
 **六亲不和时孝慈之名显出**
 
-《道德經》 · [王弼本 · 第十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十八章>)
+《道德經》 · [王弼本 · 第十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十八章>) · [文求堂本章题 · 原页 22 · PDF 27](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=27>)
 
 > 六親不和，有孝慈
 
@@ -777,7 +777,7 @@ theorem whenFilialCareStandsOut :
 
 **三条「绝弃」的归属**
 
-《道德經》 · [王弼本 · 第十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十九章>)
+《道德經》 · [王弼本 · 第十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#十九章>) · [文求堂本章题 · 原页 23 · PDF 28](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=28>)
 
 > 此三者以為文不足，故令有所屬﹕見素抱樸，少私寡欲。
 
@@ -817,11 +817,11 @@ theorem whereTheThreeBelong :
 
 **「众人皆」所及的范围**
 
-《道德經》 · [王弼本 · 第二十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十章>)
+《道德經》 · [王弼本 · 第二十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十章>) · [文求堂本章题 · 原页 24 · PDF 29](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=29>)
 
 > 眾人皆有餘，而我獨若遺。
 
-「眾人熙熙」以后反复出现「我獨」。王弼在说「有餘」处讲众人的志欲盈溢，又以无欲说「我」。把「眾人」依这段的行文取为说话者以外的那一群人。「若遺」仍是情状的描写。
+「眾人熙熙」以后反复出现「我獨」。王弼在说「有餘」处讲众人的志欲盈溢，又以无欲说「我」。由「而我獨」回看前一句，众人的范围便限在说话者以外。「若遺」说的是仿佛有所丢失的样子。
 
 **形式逻辑**　人称与量词
 
@@ -857,7 +857,7 @@ theorem voiceApartFromTheCrowd :
 
 **两次「其中有」的量词**
 
-《道德經》 · [王弼本 · 第二十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十一章>)
+《道德經》 · [王弼本 · 第二十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十一章>) · [文求堂本章题 · 原页 27 · PDF 32](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=32>)
 
 > 惚兮恍兮，其中有象；恍兮惚兮，其中有物。
 
@@ -896,7 +896,7 @@ theorem imageAndThingWithin :
 
 **不自见与不自伐**
 
-《道德經》 · [王弼本 · 第二十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十二章>)
+《道德經》 · [王弼本 · 第二十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十二章>) · [文求堂本章题 · 原页 29 · PDF 34](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=34>)
 
 > 不自見故明，不自是故彰，不自伐故有功，不自矜故長。
 
@@ -938,7 +938,7 @@ theorem noDisplayNoBoasting (P : Type) (S M B G : P → Prop)
 
 **从风雨之不久推及人事**
 
-《道德經》 · [王弼本 · 第二十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十三章>)
+《道德經》 · [王弼本 · 第二十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十三章>) · [文求堂本章题 · 原页 30 · PDF 35](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=35>)
 
 > 天地尚不能久，而況於人乎？
 
@@ -981,7 +981,7 @@ theorem stormAndHumanLimit (X : Type) (V N H : X → Prop)
 
 **自见、自伐两组论断的合读**
 
-《道德經》 · [王弼本 · 第二十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十四章>)
+《道德經》 · [王弼本 · 第二十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十四章>) · [文求堂本章题 · 原页 32 · PDF 37](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=37>)
 
 > 自見者不明，自是者不彰，自伐者無功，自矜者不長。
 
@@ -1028,7 +1028,7 @@ theorem displayAndMeritAcrossChapters (P : Type) (S M B G : P → Prop)
 
 **「字之曰道」能否定其形**
 
-《道德經》 · [王弼本 · 第二十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十五章>)
+《道德經》 · [王弼本 · 第二十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十五章>) · [文求堂本章题 · 原页 32 · PDF 37](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=37>)
 
 > 吾不知其名，字之曰道，強為之名曰大。
 
@@ -1072,11 +1072,11 @@ theorem callingItDao (X : Type) (S C Z : X → Prop) (d : X)
 
 **万乘之主的根本与君位**
 
-《道德經》 · [王弼本 · 第二十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十六章>)
+《道德經》 · [王弼本 · 第二十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十六章>) · [文求堂本章题 · 原页 36 · PDF 41](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=41>)
 
 > 輕則失本，躁則失君。
 
-章首以重为轻根、静为躁君。圣人终日行不离辎重，前文说重须在行中，接着便问万乘之主怎能「以身輕天下」。王弼释「失本」为丧身，释「失君」为失君位。同一个人既有身又居君位，两句给出的损失各有所指。
+章首以重为轻根、静为躁君。随后写圣人终日行而不离辎重。王弼以「不行者使行」说明这件事。章末才问万乘之主怎能「以身輕天下」。王弼释「失本」为丧身，释「失君」为失君位。同一个人既有身又居君位，两句给出的损失各有所指。
 
 **形式逻辑**　必要条件
 
@@ -1111,11 +1111,11 @@ theorem rulerAndFoundation (L A B R : Prop)
 
 **善救人与第三章的治理措施**
 
-《道德經》 · [王弼本 · 第二十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>)
+《道德經》 · [王弼本 · 第二十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>) · [文求堂本章题 · 原页 37 · PDF 42](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=42>)
 
 > 是以聖人常善救人，故無棄人
 
-「無棄人」前面有五个「善」，善行、善言、善数、善闭、善结。王弼把五者合在「因物之性」下，继而说圣人不立形名以检物，重述第三章的三项措施。到「無欲無惑」才说无弃人。证明复用第三章的前两项，另列不见可欲与心不乱的关系。
+「無棄人」前面有五个「善」，善行、善言、善数、善闭、善结。王弼把五者合在「因物之性」下，继而说圣人不立形名以检物，先说「故曰無棄人也」，又重述第三章的三项措施，借「無欲無惑」再说到无弃人。式中列出不争、不盗、心不乱，把三项足以无弃人另写为解释前提。末尾「資」字注的异文见版本表。
 
 **形式逻辑**　注疏跨章推论
 
@@ -1157,7 +1157,7 @@ theorem noOneCastAside (P : Type) (H V D : Prop) (C T L A : P → Prop)
 
 **为天下谿与为天下谷**
 
-《道德經》 · [王弼本 · 第二十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十八章>)
+《道德經》 · [王弼本 · 第二十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十八章>) · [文求堂本章题 · 原页 39 · PDF 44](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=44>)
 
 > 知其雄，守其雌，為天下谿。為天下谿，常德不離，復歸於嬰兒。
 
@@ -1199,7 +1199,7 @@ theorem streamAndValley (M F S D I H L V B U : Prop)
 
 **为之与执之各失其所求**
 
-《道德經》 · [王弼本 · 第二十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十九章>)
+《道德經》 · [王弼本 · 第二十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十九章>) · [文求堂本章题 · 原页 40 · PDF 45](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=45>)
 
 > 為者敗之，執者失之。
 
@@ -1242,7 +1242,7 @@ theorem forcingAndHolding (X : Type) (F G B L A : X → Prop)
 
 **以兵取强的持久性**
 
-《道德經》 · [王弼本 · 第三十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十章>)
+《道德經》 · [王弼本 · 第三十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十章>) · [文求堂本章题 · 原页 41 · PDF 46](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=46>)
 
 > 物壯則老，是謂不道，不道早已。
 
@@ -1286,7 +1286,7 @@ theorem forceAsStorm (X : Type) (V N H B : X → Prop)
 
 **以战胜为美与得志于天下**
 
-《道德經》 · [王弼本 · 第三十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十一章>)
+《道德經》 · [王弼本 · 第三十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十一章>) · [文求堂本章题 · 原页 43 · PDF 48](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=48>)
 
 > 而美之者，是樂殺人。夫樂殺人者，則不可以得志於天下矣。
 
@@ -1327,7 +1327,7 @@ theorem gloryAfterVictory (P : Type) (G J A : P → Prop)
 
 **名分既立之后的知止**
 
-《道德經》 · [王弼本 · 第三十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十二章>)
+《道德經》 · [王弼本 · 第三十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十二章>) · [文求堂本章题 · 原页 43 · PDF 48](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=48>)
 
 > 始制有名，名亦既有，夫亦將知止，知止所以不殆。
 
@@ -1367,7 +1367,7 @@ theorem knowingWhereToStop :
 
 **知人和自知的对象**
 
-《道德經》 · [王弼本 · 第三十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十三章>)
+《道德經》 · [王弼本 · 第三十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十三章>) · [文求堂本章题 · 原页 45 · PDF 50](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=50>)
 
 > 知人者智，自知者明。
 
@@ -1408,7 +1408,7 @@ theorem knowingOthersAndOneself :
 
 **小与大的两种命名根据**
 
-《道德經》 · [王弼本 · 第三十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十四章>)
+《道德經》 · [王弼本 · 第三十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十四章>) · [文求堂本章题 · 原页 46 · PDF 51](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=51>)
 
 > 衣養萬物而不為主，常無欲，可名於小；萬物歸焉而不為主，可名為大。
 
@@ -1453,7 +1453,7 @@ theorem twoWarrantsForNaming (X : Type) (N R M : X → Prop) (D S G : Prop)
 
 **视听不足与用之不尽**
 
-《道德經》 · [王弼本 · 第三十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十五章>)
+《道德經》 · [王弼本 · 第三十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十五章>) · [文求堂本章题 · 原页 47 · PDF 52](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=52>)
 
 > 視之不足見，聽之不足聞，用之不足既。
 
@@ -1494,7 +1494,7 @@ theorem unexhaustedInUse (X : Type) (d : X) (S H U : X → Prop)
 
 **「必固张之」的时间方向**
 
-《道德經》 · [王弼本 · 第三十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十六章>)
+《道德經》 · [王弼本 · 第三十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十六章>) · [文求堂本章题 · 原页 48 · PDF 53](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=53>)
 
 > 將欲歙之，必固張之
 
@@ -1539,7 +1539,7 @@ theorem expansionMustPrecede (W E : Nat → Prop)
 
 **自化之后欲作的分支**
 
-《道德經》 · [王弼本 · 第三十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十七章>)
+《道德經》 · [王弼本 · 第三十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十七章>) · [文求堂本章题 · 原页 49 · PDF 54](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=54>)
 
 > 侯王若能守之，萬物將自化。化而欲作，吾將鎮之以無名之樸。
 
@@ -1587,7 +1587,7 @@ theorem desireAfterTransformation (K T D R Q S A : Prop)
 
 **「不德」的动词位置**
 
-《道德經》 · [王弼本 · 第三十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十八章>)
+《道德經》 · [王弼本 · 第三十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十八章>) · [文求堂本章题 · 原页 51 · PDF 56](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=56>)
 
 > 上德不德，是以有德；下德不失德，是以無德。
 
@@ -1631,7 +1631,7 @@ theorem virtueNotClaimed (P : Type) (H T V : P → Prop)
 
 **「将恐裂」中的可能性**
 
-《道德經》 · [王弼本 · 第三十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十九章>)
+《道德經》 · [王弼本 · 第三十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十九章>) · [文求堂本章题 · 原页 55 · PDF 60](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=60>)
 
 > 天無以清將恐裂
 
@@ -1671,7 +1671,7 @@ theorem riskOfRupture :
 
 **有在万物与无之间的位置**
 
-《道德經》 · [王弼本 · 第四十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十章>)
+《道德經》 · [王弼本 · 第四十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十章>) · [文求堂本章题 · 原页 57 · PDF 62](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=62>)
 
 > 天下萬物生於有，有生於無。
 
@@ -1714,7 +1714,7 @@ theorem generationThroughBeing (X : Type) (T : X → Prop) (b n : X) (G : X → 
 
 **下士之笑与为道的条件**
 
-《道德經》 · [王弼本 · 第四十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十一章>)
+《道德經》 · [王弼本 · 第四十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十一章>) · [文求堂本章题 · 原页 57 · PDF 62](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=62>)
 
 > 不笑不足以為道。
 
@@ -1752,7 +1752,7 @@ theorem laughterIsNoCriterion :
 
 **万物共有的生成环节**
 
-《道德經》 · [王弼本 · 第四十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十二章>)
+《道德經》 · [王弼本 · 第四十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十二章>) · [文求堂本章题 · 原页 61 · PDF 66](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=66>)
 
 > 道生一，一生二，二生三，三生萬物。
 
@@ -1793,7 +1793,7 @@ theorem sharedGenerativeStages :
 
 **入无间给出的依据**
 
-《道德經》 · [王弼本 · 第四十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十三章>)
+《道德經》 · [王弼本 · 第四十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十三章>) · [文求堂本章题 · 原页 62 · PDF 67](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=67>)
 
 > 無有入無間，吾是以知無為之有益。
 
@@ -1835,7 +1835,7 @@ theorem entryWithoutGap :
 
 **从多藏到厚亡**
 
-《道德經》 · [王弼本 · 第四十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十四章>)
+《道德經》 · [王弼本 · 第四十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十四章>) · [文求堂本章题 · 原页 63 · PDF 68](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=68>)
 
 > 多藏必厚亡
 
@@ -1875,7 +1875,7 @@ theorem costOfHoarding :
 
 **若缺而用不弊**
 
-《道德經》 · [王弼本 · 第四十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十五章>)
+《道德經》 · [王弼本 · 第四十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十五章>) · [文求堂本章题 · 原页 64 · PDF 69](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=69>)
 
 > 大成若缺，其用不弊。
 
@@ -1915,7 +1915,7 @@ theorem apparentLackDoesNotDisable :
 
 **两种马事所能反推的条件**
 
-《道德經》 · [王弼本 · 第四十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十六章>)
+《道德經》 · [王弼本 · 第四十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十六章>) · [文求堂本章题 · 原页 65 · PDF 70](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=70>)
 
 > 天下有道，卻走馬以糞。天下無道，戎馬生於郊。
 
@@ -1958,7 +1958,7 @@ theorem horsesAtHomeAndFront :
 
 **出行之远与所得之少**
 
-《道德經》 · [王弼本 · 第四十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十七章>)
+《道德經》 · [王弼本 · 第四十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十七章>) · [文求堂本章题 · 原页 65 · PDF 70](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=70>)
 
 > 其出彌遠，其知彌少。
 
@@ -2002,7 +2002,7 @@ theorem fartherAndLess :
 
 **反复减损何时能到无为**
 
-《道德經》 · [王弼本 · 第四十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十八章>)
+《道德經》 · [王弼本 · 第四十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十八章>) · [文求堂本章题 · 原页 66 · PDF 71](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=71>)
 
 > 損之又損，以至於無為。無為而無不為。
 
@@ -2052,7 +2052,7 @@ theorem diminishToRest :
 
 **两句「吾善之」的对象**
 
-《道德經》 · [王弼本 · 第四十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十九章>)
+《道德經》 · [王弼本 · 第四十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#四十九章>) · [文求堂本章题 · 原页 68 · PDF 73](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=73>)
 
 > 善者，吾善之；不善者，吾亦善之
 
@@ -2093,7 +2093,7 @@ theorem kindAcrossBothCases :
 
 **无死地与无所容刃**
 
-《道德經》 · [王弼本 · 第五十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十章>)
+《道德經》 · [王弼本 · 第五十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十章>) · [文求堂本章题 · 原页 70 · PDF 75](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=75>)
 
 > 兵無所容其刃。夫何故？以其無死地。
 
@@ -2134,7 +2134,7 @@ theorem noFootholdForHarm :
 
 **同一物的生、畜、形、成**
 
-《道德經》 · [王弼本 · 第五十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十一章>)
+《道德經》 · [王弼本 · 第五十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十一章>) · [文求堂本章题 · 原页 71 · PDF 76](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=76>)
 
 > 道生之，德畜之，物形之，勢成之。
 
@@ -2177,7 +2177,7 @@ theorem stagesOfFormation :
 
 **从得母到复守其母**
 
-《道德經》 · [王弼本 · 第五十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十二章>)
+《道德經》 · [王弼本 · 第五十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十二章>) · [文求堂本章题 · 原页 73 · PDF 78](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=78>)
 
 > 既得其母，以知其子，既知其子，復守其母，沒身不殆。
 
@@ -2218,7 +2218,7 @@ theorem returnToTheRoot :
 
 **朝廷修洁与田仓的处境**
 
-《道德經》 · [王弼本 · 第五十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十三章>)
+《道德經》 · [王弼本 · 第五十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十三章>) · [文求堂本章题 · 原页 74 · PDF 79](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=79>)
 
 > 朝甚除，田甚蕪，倉甚虛
 
@@ -2258,7 +2258,7 @@ theorem courtAndGranary :
 
 **修之于身与修之于家**
 
-《道德經》 · [王弼本 · 第五十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十四章>)
+《道德經》 · [王弼本 · 第五十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十四章>) · [文求堂本章题 · 原页 75 · PDF 80](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=80>)
 
 > 修之於身，其德乃真；修之於家，其德乃餘
 
@@ -2298,7 +2298,7 @@ theorem cultivationAtItsOwnScale :
 
 **赤子的握力**
 
-《道德經》 · [王弼本 · 第五十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十五章>)
+《道德經》 · [王弼本 · 第五十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十五章>) · [文求堂本章题 · 原页 77 · PDF 82](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=82>)
 
 > 骨弱筋柔而握固。
 
@@ -2338,7 +2338,7 @@ theorem infantGrip :
 
 **知者与言者的范围**
 
-《道德經》 · [王弼本 · 第五十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十六章>)
+《道德經》 · [王弼本 · 第五十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十六章>) · [文求堂本章题 · 原页 79 · PDF 84](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=84>)
 
 > 知者不言，言者不知。
 
@@ -2386,7 +2386,7 @@ theorem knowingAndSpeaking :
 
 **忌讳与贫困的变化方向**
 
-《道德經》 · [王弼本 · 第五十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十七章>)
+《道德經》 · [王弼本 · 第五十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十七章>) · [文求堂本章题 · 原页 80 · PDF 85](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=85>)
 
 > 天下多忌諱，而民彌貧
 
@@ -2426,7 +2426,7 @@ theorem prohibitionsAndPoverty :
 
 **相倚相伏与必然转化**
 
-《道德經》 · [王弼本 · 第五十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十八章>)
+《道德經》 · [王弼本 · 第五十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十八章>) · [文求堂本章题 · 原页 82 · PDF 87](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=87>)
 
 > 禍兮福之所倚，福兮禍之所伏。
 
@@ -2466,7 +2466,7 @@ theorem concealedTurn :
 
 **可以有国与有国之母**
 
-《道德經》 · [王弼本 · 第五十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十九章>)
+《道德經》 · [王弼本 · 第五十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十九章>) · [文求堂本章题 · 原页 84 · PDF 89](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=89>)
 
 > 莫知其極，可以有國；有國之母，可以長久
 
@@ -2507,7 +2507,7 @@ theorem rootOfLastingRule :
 
 **鬼神与圣人各不伤人**
 
-《道德經》 · [王弼本 · 第六十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十章>)
+《道德經》 · [王弼本 · 第六十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十章>) · [文求堂本章题 · 原页 86 · PDF 91](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=91>)
 
 > 非其鬼不神，其神不傷人；非其神不傷人，聖人亦不傷人。
 
@@ -2549,7 +2549,7 @@ theorem spiritsAndSage :
 
 **处下时两个「取」的方向**
 
-《道德經》 · [王弼本 · 第六十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十一章>)
+《道德經》 · [王弼本 · 第六十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十一章>) · [文求堂本章题 · 原页 87 · PDF 92](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=92>)
 
 > 大國以下小國，則取小國；小國以下大國，則取大國。
 
@@ -2589,7 +2589,7 @@ theorem twoRolesOfTaking :
 
 **宝道与保全的不同根据**
 
-《道德經》 · [王弼本 · 第六十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十二章>)
+《道德經》 · [王弼本 · 第六十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十二章>) · [文求堂本章题 · 原页 89 · PDF 94](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=94>)
 
 > 善人之寶，不善人之所保。
 
@@ -2632,7 +2632,7 @@ theorem shelterForBoth :
 
 **筹划一件难事的早期时机**
 
-《道德經》 · [王弼本 · 第六十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十三章>)
+《道德經》 · [王弼本 · 第六十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十三章>) · [文求堂本章题 · 原页 91 · PDF 96](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=96>)
 
 > 圖難於其易，為大於其細
 
@@ -2674,7 +2674,7 @@ theorem workAtTheBeginning :
 
 **从为者败之到无为故无败**
 
-《道德經》 · [王弼本 · 第六十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十四章>)
+《道德經》 · [王弼本 · 第六十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十四章>) · [文求堂本章题 · 原页 92 · PDF 97](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=97>)
 
 > 為者敗之，執者失之。是以聖人無為故無敗，無執故無失。
 
@@ -2715,7 +2715,7 @@ theorem nonInterferenceAndFailure :
 
 **智术与随之而生的规避**
 
-《道德經》 · [王弼本 · 第六十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十五章>)
+《道德經》 · [王弼本 · 第六十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十五章>) · [文求堂本章题 · 原页 94 · PDF 99](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=99>)
 
 > 以智治國，國之賊
 
@@ -2758,7 +2758,7 @@ theorem evasionOfSchemes :
 
 **言下与身后各有所属**
 
-《道德經》 · [王弼本 · 第六十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十六章>)
+《道德經》 · [王弼本 · 第六十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十六章>) · [文求堂本章题 · 原页 95 · PDF 100](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=100>)
 
 > 欲上民，必以言下之。欲先民，必以身後之。
 
@@ -2800,7 +2800,7 @@ theorem speechAndConduct :
 
 **能勇与取勇**
 
-《道德經》 · [王弼本 · 第六十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十七章>)
+《道德經》 · [王弼本 · 第六十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十七章>) · [文求堂本章题 · 原页 95 · PDF 100](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=100>)
 
 > 慈故能勇
 
@@ -2839,7 +2839,7 @@ theorem compassionAndCourage :
 
 **为谁处下，得谁之力**
 
-《道德經》 · [王弼本 · 第六十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十八章>)
+《道德經》 · [王弼本 · 第六十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十八章>) · [文求堂本章题 · 原页 97 · PDF 102](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=102>)
 
 > 善用人者為之下
 
@@ -2879,7 +2879,7 @@ theorem usingOthersStrength :
 
 **「几丧」的时态**
 
-《道德經》 · [王弼本 · 第六十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十九章>)
+《道德經》 · [王弼本 · 第六十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十九章>) · [文求堂本章题 · 原页 98 · PDF 103](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=103>)
 
 > 輕敵幾喪吾寶。
 
@@ -2921,7 +2921,7 @@ theorem nearlyLosingTheTreasures :
 
 **易知易行之言与受阻的人**
 
-《道德經》 · [王弼本 · 第七十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十章>)
+《道德經》 · [王弼本 · 第七十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十章>) · [文求堂本章题 · 原页 99 · PDF 104](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=104>)
 
 > 吾言甚易知，甚易行。天下莫能知，莫能行。
 
@@ -2963,7 +2963,7 @@ theorem easeAndObstruction :
 
 **不知与自以为知**
 
-《道德經》 · [王弼本 · 第七十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十一章>)
+《道德經》 · [王弼本 · 第七十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十一章>) · [文求堂本章题 · 原页 100 · PDF 105](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=105>)
 
 > 知不知上，不知知病。
 
@@ -3004,7 +3004,7 @@ theorem recognitionOfIgnorance :
 
 **自爱与自贵的界线**
 
-《道德經》 · [王弼本 · 第七十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十二章>)
+《道德經》 · [王弼本 · 第七十二章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十二章>) · [文求堂本章题 · 原页 100 · PDF 105](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=105>)
 
 > 聖人自知不自見，自愛不自貴
 
@@ -3047,7 +3047,7 @@ theorem careWithoutSelfExaltation :
 
 **勇所施的两种方向**
 
-《道德經》 · [王弼本 · 第七十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十三章>)
+《道德經》 · [王弼本 · 第七十三章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十三章>) · [文求堂本章题 · 原页 101 · PDF 106](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=106>)
 
 > 勇於敢則殺，勇於不敢則活。
 
@@ -3091,7 +3091,7 @@ theorem twoDirectionsOfCourage :
 
 **以死相惧的前提**
 
-《道德經》 · [王弼本 · 第七十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十四章>)
+《道德經》 · [王弼本 · 第七十四章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十四章>) · [文求堂本章题 · 原页 103 · PDF 108](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=108>)
 
 > 民不畏死，奈何以死懼之？
 
@@ -3131,7 +3131,7 @@ theorem deathAsDeterrent :
 
 **上食税多与民饥**
 
-《道德經》 · [王弼本 · 第七十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十五章>)
+《道德經》 · [王弼本 · 第七十五章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十五章>) · [文求堂本章题 · 原页 104 · PDF 109](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=109>)
 
 > 民之饑，以其上食稅之多，是以饑。
 
@@ -3172,7 +3172,7 @@ theorem removingOneCause :
 
 **同一人的生时与死时**
 
-《道德經》 · [王弼本 · 第七十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十六章>)
+《道德經》 · [王弼本 · 第七十六章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十六章>) · [文求堂本章题 · 原页 104 · PDF 109](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=109>)
 
 > 人之生也柔弱，其死也堅強。
 
@@ -3216,7 +3216,7 @@ theorem oneBodyAcrossLifeAndDeath :
 
 **损有余与补不足怎样改变差距**
 
-《道德經》 · [王弼本 · 第七十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十七章>)
+《道德經》 · [王弼本 · 第七十七章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十七章>) · [文求堂本章题 · 原页 105 · PDF 110](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=110>)
 
 > 天之道，損有餘而補不足。
 
@@ -3256,7 +3256,7 @@ theorem reduceExcessFillLack :
 
 **水在柔弱与攻坚中的位置**
 
-《道德經》 · [王弼本 · 第七十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十八章>)
+《道德經》 · [王弼本 · 第七十八章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十八章>) · [文求堂本章题 · 原页 106 · PDF 111](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=111>)
 
 > 天下莫柔弱於水，而攻堅強者，莫之能勝
 
@@ -3297,7 +3297,7 @@ theorem waterAndBreakingHardness :
 
 **和解之后的余怨**
 
-《道德經》 · [王弼本 · 第七十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十九章>)
+《道德經》 · [王弼本 · 第七十九章](<https://zh.wikisource.org/w/index.php?oldid=14096719#七十九章>) · [文求堂本章题 · 原页 106 · PDF 111](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=111>)
 
 > 和大怨，必有餘怨，安可以為善？
 
@@ -3338,7 +3338,7 @@ theorem whatSurvivesSettlement :
 
 **舟舆之有与乘用之无**
 
-《道德經》 · [王弼本 · 第八十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#八十章>)
+《道德經》 · [王弼本 · 第八十章](<https://zh.wikisource.org/w/index.php?oldid=14096719#八十章>) · [文求堂本章题 · 原页 107 · PDF 112](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=112>)
 
 > 雖有舟輿，無所乘之
 
@@ -3380,7 +3380,7 @@ theorem boatsWithoutTravel :
 
 **信言、善者与知者的三组复句**
 
-《道德經》 · [王弼本 · 第八十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#八十一章>)
+《道德經》 · [王弼本 · 第八十一章](<https://zh.wikisource.org/w/index.php?oldid=14096719#八十一章>) · [文求堂本章题 · 原页 108 · PDF 113](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=113>)
 
 > 信言不美，美言不信。善者不辯，辯者不善。
 

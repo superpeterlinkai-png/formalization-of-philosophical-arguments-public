@@ -75,6 +75,9 @@ def add_chinese(articles, cards, index, ids, snippet, web):
                 reading = dict(label=r["kind"], title=r["title"], work=r["work"], location=r["locator"],
                                source=r["source_url"], quote=r["source_words"], context=r["source_reading"],
                                claim=r["back_translation"], limit=r["scope_note"])
+                if name == "Daodejing":
+                    url, label = catalog.print_opening(int(key[-3:]))
+                    reading["scan"] = dict(url=url, label=label)
                 cards[ref] = dict(id=key, title=proof["name"], author=name, group="分章对照", reading=reading,
                                   href=web + "catalog/texts/" + name + ".md#" + key.lower(),
                                   uses=r["uses"], related=[p["id"] for p in group if p["id"] != key],

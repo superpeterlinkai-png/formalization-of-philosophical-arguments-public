@@ -3797,7 +3797,7 @@ The text includes both clear and confused ideas in the mind’s striving. This p
 
 *Conditional inference*
 
-aware awareness of a power · reflected idea of an affection's idea · effort striving · essence actual essence
+E affirmation of essence · inside internal to the thing · together can coexist in one subject · kills destroys the thing · resists the thing resists it · gives has a consequence · aware awareness of a power · reflected idea of an affection’s idea · effort striving · essence actual essence
 
 Uses [SPN-064](#spn-064) · [SPN-081](#spn-081)
 
@@ -3816,7 +3816,7 @@ aff j ⟶ perceived j) ⟶ (∀ j, perceived j ⟶ reflected j) ⟶ (∀ j, aff 
 
 **Back-translation**
 
-Assume the conditions of SPN-081, including the affirmation of essence and the thing’s possession of power. They identify striving with actual essence. Suppose some bodily affection occurs, every affection is perceived and perception leads to reflection. If reflection on any bodily affection gives the mind awareness of its essence, the mind is aware of its striving.
+Suppose the thing’s essence is affirmed, internal destruction would negate that affirmation, and anything that can coexist with the thing in one subject is internal. The thing has power and so resists every destroyer incompatible with it. If it has power and resists every destroyer, whatever follows from its actual essence follows from its striving. The converse holds too. Powers with exactly the same consequences coincide. Suppose there is a bodily affection, all affections are perceived, every perception is reflected on, and reflection on any bodily affection gives the mind awareness of its actual essence. The mind is then aware of its striving.
 
 **Scope of the reconstruction**
 
@@ -5258,7 +5258,7 @@ Used by [SPN-117](#spn-117)
 
 **Back-translation**
 
-Under the assumptions of SPN-114, suppose reaching an object at least as high in cognitive value as every conceivable object brings joy, and knowledge of the third kind brings awareness of one’s power. Such knowledge then brings both joy and awareness of one’s power.
+Assume the Part I rules and the attribute key. God is conceivable. Each conceivable object ranks at or below whatever it is conceived through. Knowledge of the third kind reaches God and brings awareness of one’s own power. Reaching an object that ranks at least as high as every conceivable object brings joy. Knowledge of the third kind therefore brings both joy and awareness of one’s power.
 
 **Scope of the reconstruction**
 
@@ -5345,7 +5345,7 @@ p.eternalCause
 
 **Back-translation**
 
-Under the assumptions of SPN-115, suppose that in knowledge of the third kind, awareness of one’s power brings the idea of God as eternal cause. If intellectual love is joy accompanied by that idea, knowledge of the third kind yields both intellectual love and the idea of God as eternal cause.
+Assume the Part I rules and the attribute key. God is conceivable. Each conceivable object ranks at or below whatever it is conceived through. Knowledge of the third kind reaches God and brings awareness of one’s own power. Reaching an object that ranks at least as high as every conceivable object brings joy. In knowledge of the third kind, awareness of one’s power brings the idea of God as eternal cause. Intellectual love means joy accompanied by that idea. Knowledge of the third kind then yields both intellectual love and the idea of God as eternal cause.
 
 **Scope of the reconstruction**
 

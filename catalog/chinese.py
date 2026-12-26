@@ -14,6 +14,25 @@ INTRO = (
     "周敦颐、张载、朱熹、王守仁的八组文本。每条中的量词和符号依本条解释，跨条引用见证明下的链接。"
 )
 
+# The first five frames contain the title pages, a stamp and the preface.
+WANG_BI = "https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf"
+# Page in the scan where this heading starts, including headings at the foot of a page.
+CHAPTERS = (6, 7, 9, 10, 11, 12, 13, 14, 14, 15,
+            18, 18, 19, 20, 22, 23, 26, 27, 28, 29,
+            32, 34, 35, 37, 37, 41, 42, 44, 45, 46,
+            48, 48, 50, 51, 52, 53, 54, 56, 60, 62,
+            62, 66, 67, 68, 69, 70, 70, 71, 73, 75,
+            76, 78, 79, 80, 82, 84, 85, 87, 89, 91,
+            92, 94, 96, 97, 99, 100, 100, 102, 103, 104,
+            105, 105, 106, 108, 109, 109, 110, 111, 111, 112,
+            113)
+
+
+def print_opening(n):
+    page = CHAPTERS[n-1]
+    return WANG_BI + f"#page={page}", f"文求堂本章题 · 原页 {page-5} · PDF {page}"
+
+
 def sections(name, entries):
     if name == 'Daodejing':
         for lo, hi in ((1,10),(11,20),(21,30),(31,37),(38,47),(48,57),(58,67),(68,77),(78,81)):
@@ -67,8 +86,14 @@ def render(name, title, intro, audits):
         code = '\n'.join(lines[n-1:end])
         if ':=' not in code:
             raise ValueError(r['id'])
+        citation = r['work']+' · ['+r['locator']+'](<'+r['source_url']+'>)'
+        if name == 'Daodejing':
+            if len(rows) != len(CHAPTERS) or r["id"] != f"DDJ-{i+1:03}":
+                raise ValueError("Check Wang Bi chapter sequence")
+            url, label = print_opening(i+1)
+            citation += " · [" + label + "](<" + url + ">)"
         out.extend(['## '+r['id'], '', '**'+r['title']+'**', '',
-                    r['work']+' · ['+r['locator']+'](<'+r['source_url']+'>)', '',
+                    citation, '',
                     '> '+r['source_words'], '', r['source_reading'], '',
                     '**形式逻辑**　'+r['kind'], '', r['symbols'], '', '~~~text',
                     fill(r['formula'], width=80,break_long_words=False,break_on_hyphens=False), '~~~', '',

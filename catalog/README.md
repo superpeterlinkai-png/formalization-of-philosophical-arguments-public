@@ -106,7 +106,18 @@ SELECT * FROM review_counts ORDER BY series, kind;
 | `review_trial` | One presentation to a model session. The displayed Chinese and formula remain as originally judged. E, D and U stand for agreement, difference and uncertainty. |
 | `review_counts` | Counts by series and presentation kind, with distinct targets counted separately. |
 
-The 5,602 recorded presentations comprise `cases` (112), `second` (170), `reader` (583) and `numbered` (4,737). Items recur within and across exercises. Filter on `kind = 'original'` to exclude deliberate changes. A pair of E judgments is a different measure from two identical judgments. These exercises concern the displayed formulas and their Chinese renderings. The cited passages need their own textual review.
+The 5,602 earlier presentations in `review_trial` comprise `cases` (112), `second` (170), `reader` (583) and `numbered` (4,737). Items recur within and across exercises. Filter on `kind = 'original'` to exclude deliberate changes. A pair of E judgments is a different measure from two identical judgments. These exercises concern the displayed formulas and their Chinese renderings. The cited passages need their own textual review.
+
+The [paired exercise](../corpus/REPEATED_REVIEW.md) gives each combination of wording and formula to two separate sessions. The 1,240 pairs in `paired_review` have 2,480 judgments in `paired_verdict`. There are two versions of each of 250 numbered entries (`before`, `after`), 157 entries on Chinese philosophy (`chapter`), 548 reconstructions (`reading`) and 35 altered formulas (`control`). `paired_counts` separates the frequency of identical verdicts from the frequency of two equivalence verdicts. `paired_reading` preserves the wording shown at review alongside the current Chinese.
+
+~~~sql
+SELECT version, target, shown_formula, shown_back,
+       first_reason, second_reason, current_back
+FROM paired_reading
+WHERE version <> 'control'
+  AND (first_verdict <> second_verdict OR shown_back <> current_back)
+ORDER BY version, target;
+~~~
 
 ## Local queries
 
