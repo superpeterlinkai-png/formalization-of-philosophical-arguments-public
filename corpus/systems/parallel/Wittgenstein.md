@@ -122,7 +122,7 @@
 
 > (∃x) . fx. ⊃ .fa
 
-若有合格的就是它
+若有满足条件的，a 就满足条件
 
 原书先改写一个全称条件句，接着才谈有且仅有一个。
 
@@ -278,7 +278,7 @@ indexA 1 = some 1 ∧ indexF 1 = some 2 ∧ indexF 2 = some 3 ∧ indexW 1 = som
 
 横竖迟早会下雨
 
-维特根斯坦追问求雨以后总能看见雨这件事究竟能解释什么。
+弗雷泽用求雨后迟早有雨解释巫术何以长存。维特根斯坦追问，人们怎么没早些想到，横竖迟早要下雨。
 
 ~~~lean
 ∃ rainAt : Bool → Nat → Prop, (∀ t, ∃ s, t < s ∧ rainAt true s) ∧ (∀ s, rainAt true s ↔ rainAt false s) ∧ ¬ rainAt true 0
@@ -316,7 +316,7 @@ indexA 1 = some 1 ∧ indexF 1 = some 2 ∧ indexF 2 = some 3 ∧ indexW 1 = som
 
 五块板！
 
-助手每数一个词就取一块，逐一交付。
+助手从一数到五，每数一声取一块，再把取好的板搬给建筑者。
 
 ~~~lean
 ∀ {X : Type} (k : Nat) (xs : List X), (∃ ys, pack k xs = some ys ∧ ys.length = k) ↔ k ≤ xs.length
@@ -326,7 +326,7 @@ indexA 1 = some 1 ∧ indexF 1 = some 2 ∧ indexF 2 = some 3 ∧ indexW 1 = som
 
 **范围**　从原例五推广到自然数，假定库存已经分好类，一格一件。点数动作的成功不保证已理解其他数词用法。
 
-## 简单成分与家族相似
+## 单色方块和米原器
 
 ### squares
 
@@ -346,9 +346,11 @@ indexA 1 = some 1 ∧ indexF 1 = some 2 ∧ indexF 2 = some 3 ∧ indexW 1 = som
 
 **范围**　检验既定读序。把正方形用作这场游戏中最简单的项，未断言它不能按别的办法再分。
 
+## 从给两格起名到游戏之间的亲缘
+
 ### family
 
-[《哲学研究》§§66–67](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=59>) · [正文第 163 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L163) · [Lean 第 77 行](../arguments/Wittgenstein.lean#L77)
+[《哲学研究》§§66–67](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=59>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L175) · [Lean 第 77 行](../arguments/Wittgenstein.lean#L77)
 
 > die einander übergreifen und kreuzen
 
@@ -368,11 +370,11 @@ indexA 1 = some 1 ∧ indexF 1 = some 2 ∧ indexF 2 = some 3 ∧ indexW 1 = som
 
 ### pupil
 
-[《哲学研究》§185，接写数列](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=128>) · [正文第 171 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L171) · [Lean 第 96 行](../arguments/Wittgenstein.lean#L96)
+[《哲学研究》§185，接写数列](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=128>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L183) · [Lean 第 96 行](../arguments/Wittgenstein.lean#L96)
 
 > 1000, 1004, 1008, 1012
 
-一千之后先写一千零四、一千零八、一千零一十二。
+一千、一千零四、一千零八、一千零一十二。
 
 作者设想学生以为自己还是照样接写，另给分段命令作比。
 
@@ -396,7 +398,7 @@ indexA 1 = some 1 ∧ indexF 1 = some 2 ∧ indexF 2 = some 3 ∧ indexW 1 = som
 
 ### wood
 
-[《数学基础研究札记》第一部 §§149–150，Ts-222 118[2]](<https://www.wittgensteinnachlass.com/w-rfm-1/>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L183) · [Lean 第 137 行](../arguments/Wittgenstein.lean#L137)
+[《数学基础研究札记》第一部 §§149–150，Ts-222 117[2]、118[1]、118[2]](<https://www.wittgensteinnachlass.com/w-rfm-1/>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L195) · [Lean 第 137 行](../arguments/Wittgenstein.lean#L137)
 
 > proportional der Grundfläche
 
@@ -414,7 +416,7 @@ indexA 1 = some 1 ∧ indexF 1 = some 2 ∧ indexF 2 = some 3 ∧ indexW 1 = som
 
 ### floorTiles
 
-[《数学基础研究札记》第七部，Ms-124 113[3]–114[1]](<https://www.wittgensteinnachlass.com/w-rfm-7/>) · [正文第 185 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L185) · [Lean 第 146 行](../arguments/Wittgenstein.lean#L146)
+[《数学基础研究札记》第七部，Ms-124 113[3]–114[1]](<https://www.wittgensteinnachlass.com/w-rfm-7/>) · [正文第 197 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L197) · [Lean 第 146 行](../arguments/Wittgenstein.lean#L146)
 
 > Bring 15 × 18 Platten
 
@@ -434,7 +436,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### escape
 
-[《数学基础研究札记》第二部 §§7–9，Ms-117 101[2]–102[1]](<https://www.wittgensteinnachlass.com/w-rfm-2/>) · [正文第 193 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L193) · [Lean 第 276 行](../arguments/Wittgenstein.lean#L276)
+[《数学基础研究札记》第二部 §§7–9，Ms-117 100[4]–102[1]](<https://www.wittgensteinnachlass.com/w-rfm-2/>) · [正文第 205 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L205) · [Lean 第 276 行](../arguments/Wittgenstein.lean#L276)
 
 > ausweichen
 
@@ -452,7 +454,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### unfinished
 
-[《数学基础研究札记》第二部 §9，Ms-117 101[3]–102[1]](<https://www.wittgensteinnachlass.com/w-rfm-2/>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L195) · [Lean 第 284 行](../arguments/Wittgenstein.lean#L284)
+[《数学基础研究札记》第二部 §9，Ms-117 101[3]–102[1]](<https://www.wittgensteinnachlass.com/w-rfm-2/>) · [正文第 207 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L207) · [Lean 第 284 行](../arguments/Wittgenstein.lean#L284)
 
 > nie ein
 
@@ -470,7 +472,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### visible
 
-[《数学基础研究札记》第三部 §2，Ms-122 6v[3]–7v[2]，1939 年 10 月 27 日起](<https://www.wittgensteinnachlass.com/w-rfm-3/>) · [正文第 197 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L197) · [Lean 第 291 行](../arguments/Wittgenstein.lean#L291)
+[《数学基础研究札记》第三部 §2，Ms-122 6v[3]–7v[2]，1939 年 10 月 27 日起](<https://www.wittgensteinnachlass.com/w-rfm-3/>) · [正文第 209 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L209) · [Lean 第 291 行](../arguments/Wittgenstein.lean#L291)
 
 > Veränderung der Notation
 
@@ -490,7 +492,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### diary
 
-[《哲学研究》§270，E 与压力计](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=161>) · [正文第 205 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L205) · [Lean 第 119 行](../arguments/Wittgenstein.lean#L119)
+[《哲学研究》§270，E 与压力计](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=161>) · [正文第 217 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L217) · [Lean 第 119 行](../arguments/Wittgenstein.lean#L119)
 
 > daß mein Blutdruck steigt
 
@@ -502,7 +504,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 ∀ {T : Type} (e b : T → Prop), reliable e b → (∃ i, e i) → (∃ r : T → Prop, ∀ i, e i → r i ∧ b i) ∧ (∃ r : T → Prop, ∀ i, e i → ¬ r i ∧ b i) ∧ ∃ i, e i ∧ b i
 ~~~
 
-**回译**　有记录且凡记录均有血压上升，另给一个认对与否的标记，可以次次认对，也可次次认错，仍有实际应验的记录。
+**回译**　至少记过一次，且每次记录都有血压上升。给这批记录另添一栏，次次标成「认对」或次次标成「认错」，血压上升的记录都还在。
 
 **范围**　没有另给重认标记与血压的约束。没有由记录推出全部上升都被觉察，更没有判定记录者实际认错。
 
@@ -516,7 +518,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### boxes
 
-[《哲学研究》§293，盒中甲虫](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=170>) · [正文第 207 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L207) · [Lean 第 129 行](../arguments/Wittgenstein.lean#L129)
+[《哲学研究》§293，盒中甲虫](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=170>) · [正文第 219 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L219) · [Lean 第 129 行](../arguments/Wittgenstein.lean#L129)
 
 > die Schachtel könnte auch leer sein
 
@@ -536,7 +538,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### signal
 
-[《纸条集》§§53–57](<https://books.wittgensteinproject.org/pdf/german/Zettel.pdf#page=20>) · [正文第 215 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L215) · [Lean 第 306 行](../arguments/Wittgenstein.lean#L306)
+[《纸条集》§§53–57](<https://books.wittgensteinproject.org/pdf/german/Zettel.pdf#page=20>) · [正文第 227 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L227) · [Lean 第 306 行](../arguments/Wittgenstein.lean#L306)
 
 > Erwartung eines Signals
 
@@ -554,7 +556,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### phrase
 
-[《哲学研究》§§527、531–534](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=241>) · [正文第 217 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L217) · [Lean 第 298 行](../arguments/Wittgenstein.lean#L298)
+[《哲学研究》§§527、531–534](<https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=241>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L229) · [Lean 第 298 行](../arguments/Wittgenstein.lean#L298)
 
 > in diesen Stellungen
 
@@ -568,13 +570,13 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 **回译**　可以给两种说法记下同一消息和不同的诵读方式。在这个例子里，没有一个函数能单凭消息逐一还原两种说法各自的读法。
 
-**范围**　消息和诵读是本文挑的一对记录。维特根斯坦在 §532 不愿就此断定「理解」分属两个互不相干的概念。
+**范围**　消息和诵读是本文挑的一对记录。§532 说，作者宁可把这些用法合看作「理解」的意义。
 
 ## 白色、透明和图中的亮度
 
 ### sky
 
-[《关于颜色的札记》I §§1–2，参 III §§131–132](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=6>) · [正文第 225 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L225) · [Lean 第 319 行](../arguments/Wittgenstein.lean#L319)
+[《关于颜色的札记》I §§1–2，参 III §§131–132](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=6>) · [正文第 237 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L237) · [Lean 第 319 行](../arguments/Wittgenstein.lean#L319)
 
 > heller als
 
@@ -592,7 +594,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### glass
 
-[《关于颜色的札记》III §§136–138，参 I §§25、47](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=53>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L229) · [Lean 第 335 行](../arguments/Wittgenstein.lean#L335)
+[《关于颜色的札记》III §§136–138，参 I §§25、47](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=53>) · [正文第 241 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L241) · [Lean 第 335 行](../arguments/Wittgenstein.lean#L335)
 
 > Töne von Grau
 
@@ -610,7 +612,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### contextLevels
 
-[《关于颜色的札记》I §49](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=15>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L231) · [Lean 第 344 行](../arguments/Wittgenstein.lean#L344)
+[《关于颜色的札记》I §49](<https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=15>) · [正文第 243 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L243) · [Lean 第 344 行](../arguments/Wittgenstein.lean#L344)
 
 > schlechter Beleuchtung
 
@@ -630,7 +632,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### report
 
-[《论确实性》§§341–345，问颜色](<https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=67>) · [正文第 237 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L237) · [Lean 第 152 行](../arguments/Wittgenstein.lean#L152)
+[《论确实性》§§341–345，问颜色](<https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=67>) · [正文第 249 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L249) · [Lean 第 152 行](../arguments/Wittgenstein.lean#L152)
 
 > ob der Angeredete Deutsch versteht
 
@@ -648,7 +650,7 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 ### sleeping
 
-[《论确实性》§676，PDF 第 135–136 页](<https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=136>) · [正文第 241 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L241) · [Lean 第 350 行](../arguments/Wittgenstein.lean#L350)
+[《论确实性》§676，PDF 第 135–136 页](<https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=136>) · [正文第 253 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Wittgenstein.md?plain=1#L253) · [Lean 第 350 行](../arguments/Wittgenstein.lean#L350)
 
 > im Traum
 
@@ -662,4 +664,4 @@ rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 �
 
 **回译**　两次都下雨也都发出了那句话，只把一次算作报告。存在这样的解释，使任何仅凭是否下雨和有无发声的检验都不能恢复报告之别。
 
-**范围**　报告的分界由模型先给。原文在问梦中说中事实能否算作有道理，模型未把这件事当成已经证明的梦理论。
+**范围**　区分报告与梦呓是这个模型的设定。§676 以梦中说「下雨了」而恰好有雨来比梦中说「我在做梦」，认为两者同样谈不上说得对。另配一次清醒时的报告是本例的做法。

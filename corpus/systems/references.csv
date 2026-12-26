@@ -142,9 +142,9 @@ Frege,减法、负数与虚数单位,108,PhilosophyLean.Frege.Book.subtractionEx
 Frege,减法、负数与虚数单位,108,PhilosophyLean.Frege.Book.twoRoots,PhilosophyLean/FregeRussellBooks.lean,453
 Frege,存在和唯一性的判断,114,PhilosophyLean.Frege.Book.Concepts.conditionalAndWitness,PhilosophyLean/FregeRussellBooks.lean,3120
 Frege,结论里已经看不见的辅助线,124,PhilosophyLean.Frege.Book.Other.auxiliary,PhilosophyLean/FregeRussellBooks.lean,4339
-Frege,基本规律 V′ 在概念外延上的限制,200,PhilosophyLean.Frege.Book.ObjectModel.finiteCodes,PhilosophyLean/FregeRussellBooks.lean,1407
-Frege,基本规律 V′ 在概念外延上的限制,200,PhilosophyLean.Frege.Book.ObjectModel.infinityCode,PhilosophyLean/FregeRussellBooks.lean,1413
-Frege,从量到数，从定义到公理,210,PhilosophyLean.Frege.Book.NewNumbers.irrationalWitness,PhilosophyLean/FregeRussellBooks.lean,7294
+Frege,两条保留下来的真值约定,208,PhilosophyLean.Frege.Book.ObjectModel.finiteCodes,PhilosophyLean/FregeRussellBooks.lean,1407
+Frege,两条保留下来的真值约定,208,PhilosophyLean.Frege.Book.ObjectModel.infinityCode,PhilosophyLean/FregeRussellBooks.lean,1413
+Frege,从量到数，从定义到公理,218,PhilosophyLean.Frege.Book.NewNumbers.irrationalWitness,PhilosophyLean/FregeRussellBooks.lean,7294
 Russell,《威弗利》的作者与限定摹状词,35,PhilosophyLean.Russell.Book.Conclusion.common_argument,PhilosophyLean/FregeRussellBooks.lean,12064
 Russell,《威弗利》的作者与限定摹状词,35,PhilosophyLean.Russell.Book.Conclusion.encounter,PhilosophyLean/FregeRussellBooks.lean,12068
 Russell,《威弗利》的作者与限定摹状词,37,PhilosophyLean.Russell.Book.Conclusion.self_description,PhilosophyLean/FregeRussellBooks.lean,12073
@@ -273,6 +273,7 @@ MacFarlane,知识归属的标准和认识可能性的依据,117,PhilosophyLean.A
 MacFarlane,知识归属的标准和认识可能性的依据,119,PhilosophyLean.Assessment.Applications.three_attributors,PhilosophyLean/Assessment.lean,1588
 MacFarlane,知识归属的标准和认识可能性的依据,121,PhilosophyLean.Assessment.Applications.eavesdropper,PhilosophyLean/Assessment.lean,1704
 MacFarlane,回看一个当时尚未决定的星期二,131,PhilosophyLean.Assessment.Applications.jake_branches,PhilosophyLean/Assessment.lean,1658
+MacFarlane,回看一个当时尚未决定的星期二,131,PhilosophyLean.Assessment.Applications.disjoint_not_intersection,PhilosophyLean/Assessment.lean,1676
 MacFarlane,调查的时间与可选行动的变化,157,PhilosophyLean.Assessment.Applications.empty_optima,PhilosophyLean/Assessment.lean,1874
 MacFarlane,调查的时间与可选行动的变化,159,PhilosophyLean.Assessment.Applications.F_valid,PhilosophyLean/Assessment.lean,1941
 MacFarlane,调查的时间与可选行动的变化,159,PhilosophyLean.Assessment.Applications.E_fails,PhilosophyLean/Assessment.lean,1932

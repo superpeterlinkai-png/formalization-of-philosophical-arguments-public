@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 280" width="790" height="280" role="img" aria-label="左、右栏的四处落点和换表时右栏的重排">
+<rect width="790" height="280" fill="#faf8f2"/>
+<g font-family="Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#263d45">
+<text x="137" y="31" font-size="19">沿水平方向读</text>
+<rect x="27" y="57" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="44" y="80">1</text>
+<rect x="207" y="57" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="228" y="80">甲</text>
+<g transform="translate(68 74) rotate(0.000)"><path d="M0 0H125.0" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H125.0" stroke-width="2.8" stroke="#146561"/><path fill="#146561" d="M132.0 0l-12 -5v10Z"/></g>
+<rect x="27" y="105" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="44" y="128">2</text>
+<rect x="207" y="105" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="228" y="128">乙</text>
+<g transform="translate(68 122) rotate(0.000)"><path d="M0 0H125.0" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H125.0" stroke-width="2.8" stroke="#146561"/><path fill="#146561" d="M132.0 0l-12 -5v10Z"/></g>
+<rect x="27" y="153" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="44" y="176">3</text>
+<rect x="207" y="153" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="228" y="176">丙</text>
+<g transform="translate(68 170) rotate(0.000)"><path d="M0 0H125.0" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H125.0" stroke-width="2.8" stroke="#146561"/><path fill="#146561" d="M132.0 0l-12 -5v10Z"/></g>
+<rect x="27" y="201" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="44" y="224">4</text>
+<rect x="207" y="201" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="228" y="224">丁</text>
+<g transform="translate(68 218) rotate(0.000)"><path d="M0 0H125.0" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H125.0" stroke-width="2.8" stroke="#a64c2c"/><path fill="#a64c2c" d="M132.0 0l-12 -5v10Z"/></g>
+<text x="394" y="31" font-size="19">第四行回到第一行</text>
+<path d="M266 20v238" stroke="#c9d2ce"/>
+<rect x="284" y="57" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="301" y="80">1</text>
+<rect x="464" y="105" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="485" y="128">乙</text>
+<g transform="translate(325 74) rotate(19.983)"><path d="M0 0H133.5" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H133.5" stroke-width="2.8" stroke="#146561"/><path fill="#146561" d="M140.5 0l-12 -5v10Z"/></g>
+<rect x="284" y="105" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="301" y="128">2</text>
+<rect x="464" y="153" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="485" y="176">丙</text>
+<g transform="translate(325 122) rotate(19.983)"><path d="M0 0H133.5" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H133.5" stroke-width="2.8" stroke="#146561"/><path fill="#146561" d="M140.5 0l-12 -5v10Z"/></g>
+<rect x="284" y="153" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="301" y="176">3</text>
+<rect x="464" y="201" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="485" y="224">丁</text>
+<g transform="translate(325 170) rotate(19.983)"><path d="M0 0H133.5" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H133.5" stroke-width="2.8" stroke="#146561"/><path fill="#146561" d="M140.5 0l-12 -5v10Z"/></g>
+<rect x="284" y="201" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="301" y="224">4</text>
+<rect x="464" y="57" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="485" y="80">甲</text>
+<g transform="translate(325 218) rotate(-47.490)"><path d="M0 0H188.3" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H188.3" stroke-width="2.8" stroke="#a64c2c"/><path fill="#a64c2c" d="M195.3 0l-12 -5v10Z"/></g>
+<text x="651" y="31" font-size="19">随读法重排右栏</text>
+<path d="M523 20v238" stroke="#c9d2ce"/>
+<rect x="541" y="57" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="558" y="80">1</text>
+<rect x="721" y="105" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="742" y="128">甲</text>
+<g transform="translate(582 74) rotate(19.983)"><path d="M0 0H133.5" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H133.5" stroke-width="2.8" stroke="#146561"/><path fill="#146561" d="M140.5 0l-12 -5v10Z"/></g>
+<rect x="541" y="105" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="558" y="128">2</text>
+<rect x="721" y="153" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="742" y="176">乙</text>
+<g transform="translate(582 122) rotate(19.983)"><path d="M0 0H133.5" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H133.5" stroke-width="2.8" stroke="#146561"/><path fill="#146561" d="M140.5 0l-12 -5v10Z"/></g>
+<rect x="541" y="153" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="558" y="176">3</text>
+<rect x="721" y="201" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="742" y="224">丙</text>
+<g transform="translate(582 170) rotate(19.983)"><path d="M0 0H133.5" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H133.5" stroke-width="2.8" stroke="#146561"/><path fill="#146561" d="M140.5 0l-12 -5v10Z"/></g>
+<rect x="541" y="201" width="35" height="34" rx="5" fill="#e2eae9"/>
+<text x="558" y="224">4</text>
+<rect x="721" y="57" width="42" height="34" rx="5" fill="#efe6d9"/>
+<text x="742" y="80">丁</text>
+<g transform="translate(582 218) rotate(-47.490)"><path d="M0 0H188.3" fill="none" stroke="#faf8f2" stroke-width="7"/><path d="M0 0H188.3" stroke-width="2.8" stroke="#a64c2c"/><path fill="#a64c2c" d="M195.3 0l-12 -5v10Z"/></g>
+</g>
+</svg>

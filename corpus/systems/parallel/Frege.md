@@ -8,7 +8,7 @@
 
 ### squareNonneg
 
-[1873 年博士论文《论平面内虚形的一种几何表示》，第 4 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN867938544/PPN867938544.pdf#page=7>) · [正文第 11 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L11) · [Lean 第 111 行](../arguments/Frege.lean#L111)
+[1873 年博士论文《论平面内虚形的一种几何表示》，印本第 6 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN867938544/PPN867938544.pdf#page=7>) · [正文第 11 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L11) · [Lean 第 111 行](../arguments/Frege.lean#L111)
 
 > auf complexe Zahlen
 
@@ -26,7 +26,7 @@
 
 ### imaginary
 
-[1873 年博士论文，第 2–4 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN867938544/PPN867938544.pdf#page=5>) · [正文第 11 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L11) · [Lean 第 121 行](../arguments/Frege.lean#L121)
+[1873 年博士论文，印本第 4–6 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN867938544/PPN867938544.pdf#page=5>) · [正文第 11 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L11) · [Lean 第 121 行](../arguments/Frege.lean#L121)
 
 > dieselben imaginären Punkte
 
@@ -276,9 +276,9 @@
 
 [《算术基本规律》卷一 §§5–6，1893 年，第 9–10 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=46>) · [正文第 170 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L170) · [Lean 第 212 行](../arguments/Frege.lean#L212)
 
-> Wenn J ein Wahrheitswerth ist
+> Wenn Δ ein Wahrheitswerth ist
 
-若 J 是真值。
+若 Δ 是真值。
 
 横线单取真为真，其余为假。否定记号从这一规定起讲。取二作非真值的例子。
 
@@ -342,7 +342,7 @@
 
 **回译**　加三得五的唯一整数是二。平方为一有两个解，与自己不同没有解。后两案各交回原本给定的输入。
 
-**范围**　三个整数只代指各次输入，谓词另给。这是对取值规则的局部演示，未给所有概念编制整数外延。普通话无指称的名字没有因此获得同样的默认处理。
+**范围**　三个整数只代指各次输入，谓词另给。这是对取值规则的局部演示，未给所有概念编制整数外延。日常语言中无指称的名字没有因此获得同样的默认处理。
 
 ### enlarged
 
@@ -494,7 +494,7 @@
 
 ### distances
 
-[《算术基本规律》卷二，§§162–163，159–160 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ_djvu.txt>) · [正文第 210 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L210) · [Lean 第 66 行](../arguments/Frege.lean#L66)
+[《算术基本规律》卷二，§§162–163，159–160 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ_djvu.txt>) · [正文第 218 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L218) · [Lean 第 66 行](../arguments/Frege.lean#L66)
 
 > Umkehrung der Richtung
 
@@ -514,7 +514,7 @@
 
 ### rectangle
 
-[〈论几何学基础〉1903 第一篇，322–323 页](<https://archive.org/download/bub_gb_LaUGAAAAYAAJ/bub_gb_LaUGAAAAYAAJ_djvu.txt>) · [正文第 220 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L220) · [Lean 第 79 行](../arguments/Frege.lean#L79)
+[〈论几何学基础〉1903 第一篇，322–323 页](<https://archive.org/download/bub_gb_LaUGAAAAYAAJ/bub_gb_LaUGAAAAYAAJ_djvu.txt>) · [正文第 228 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L228) · [Lean 第 79 行](../arguments/Frege.lean#L79)
 
 > Alle Rechtecke sind Parallelogramme
 
@@ -532,7 +532,7 @@
 
 ### thresholds
 
-[〈论几何学基础〉1906 年第二篇，第 400–401 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN37721857X_0015/PPN37721857X_0015.pdf#page=407>) · [正文第 224 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L224) · [Lean 第 267 行](../arguments/Frege.lean#L267)
+[〈论几何学基础〉1906 年第二篇，第 400–401 页](<https://gdz.sub.uni-goettingen.de/download/pdf/PPN37721857X_0015/PPN37721857X_0015.pdf#page=407>) · [正文第 232 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L232) · [Lean 第 267 行](../arguments/Frege.lean#L267)
 
 > unter gewissen Umständen beide
 
@@ -552,7 +552,7 @@
 
 ### foliage
 
-[《思想》1918–19，64、76 页](<https://www.odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Der_Gedanke.pdf#page=4>) · [正文第 234 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L234) · [Lean 第 85 行](../arguments/Frege.lean#L85)
+[《思想》1918–19，64、76 页](<https://www.odysseetheater.org/ftp/bibliothek/Philosophie/Frege/Frege_Der_Gedanke.pdf#page=4>) · [正文第 248 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L248) · [Lean 第 85 行](../arguments/Frege.lean#L85)
 
 > die Zeit des Sprechens
 
@@ -572,7 +572,7 @@
 
 ### berlin
 
-[〈否定〉第 149、153–154 页](<https://www.fregesociety.org/media/archive/Frege1918-V/Frege1918V.pdf#page=7>) · [正文第 240 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L240) · [Lean 第 273 行](../arguments/Frege.lean#L273)
+[〈否定〉第 149、153–154 页](<https://www.fregesociety.org/media/archive/Frege1918-V/Frege1918V.pdf#page=7>) · [正文第 254 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L254) · [Lean 第 273 行](../arguments/Frege.lean#L273)
 
 > nicht in Berlin
 
@@ -590,7 +590,7 @@
 
 ### jury
 
-[〈思想的组合〉1923 年，第 38–39 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=3>) · [正文第 244 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L244) · [Lean 第 282 行](../arguments/Frege.lean#L282)
+[〈思想的组合〉1923 年，第 38–39 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=3>) · [正文第 258 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L258) · [Lean 第 282 行](../arguments/Frege.lean#L282)
 
 > den Holzhaufen
 
@@ -608,7 +608,7 @@
 
 ### six
 
-[〈思想的组合〉第 38–47 页，尤见第 43–45 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=8>) · [正文第 246 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L246) · [Lean 第 293 行](../arguments/Frege.lean#L293)
+[〈思想的组合〉第 38–47 页，尤见第 43–45 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=8>) · [正文第 260 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L260) · [Lean 第 293 行](../arguments/Frege.lean#L293)
 
 > Gedankengefüge
 
@@ -626,9 +626,9 @@
 
 ### someone
 
-[〈思想的组合〉第 46–47 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=12>) · [正文第 248 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L248) · [Lean 第 300 行](../arguments/Frege.lean#L300)
+[〈思想的组合〉第 46–47 页](<https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=12>) · [正文第 262 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L262) · [Lean 第 300 行](../arguments/Frege.lean#L300)
 
-> „jemand" und das „er"
+> „jemand“ und das „er“
 
 「某人」和「他」。
 
@@ -646,7 +646,7 @@
 
 ### basePlane
 
-[遗稿〈为算术奠基的新尝试〉，编定 1924–25，Posthumous Writings 英译本 280–281 页，F.9–10](<https://spaceofreasons.netlify.app/courses/frege2025/Frege_Posthumous%20Writings%20searchable.pdf#page=148>) · [正文第 256 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L256) · [Lean 第 100 行](../arguments/Frege.lean#L100)
+[遗稿〈为算术奠基的新尝试〉，编定 1924–25，Posthumous Writings 英译本 280–281 页，F.9–10](<https://spaceofreasons.netlify.app/courses/frege2025/Frege_Posthumous%20Writings%20searchable.pdf#page=148>) · [正文第 270 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Frege.md?plain=1#L270) · [Lean 第 100 行](../arguments/Frege.lean#L100)
 
 > If the triangle OAC is similar
 

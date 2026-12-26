@@ -1047,6 +1047,8 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B56　原样　一致**　有记录且每次血压上升，两种标记可分别使记录全对或全错，末项仍保证至少一条有上升的实际记录。
 
+**现行回译**　至少记过一次，且每次记录都有血压上升。给这批记录另添一栏，次次标成「认对」或次次标成「认错」，血压上升的记录都还在。
+
 ### Read.Wittgenstein.pupil
 
 [对读与证明](systems/parallel/Wittgenstein.md#pupil)

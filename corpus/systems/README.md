@@ -20,12 +20,12 @@
 | **[康德　经验的条件、自由的法则与反思判断力](Kant.md)**<br>从星云、镜中的手与致赫尔茨的信读到三部批判、法权、宗教、历史和晚年的过渡手稿。 | [27 项](parallel/Kant.md) | [纯粹理性批判](../notes/entries/01-KrV.md) · [实践理性批判](../notes/entries/02-KpV.md) · [判断力批判](../notes/entries/03-KU.md)（740 条）<br>[原典与补证](../notes/KantStudy.md) |
 | **[黑格尔　意识的经验、思想的规定和自由的制度](Hegel.md)**<br>从爱、意识的经验和逻辑规定读到自然、身体和习惯，接着看自由怎样在法、伦理和精神的活动中展开。 | [25 项](parallel/Hegel.md) | [精神现象学](../notes/entries/04-PhG.md) · [哲学科学全书](../notes/entries/05-Enz.md) · [法哲学原理](../notes/entries/06-GPR.md) · [逻辑学](../notes/entries/07-WdL.md)（1047 条）<br>[原典与补证](../notes/HegelStudy.md) |
 | **[马克思　劳动、所有权和人们改变生活条件的能力](Marx.md)**<br>林木盗窃法、异化劳动和实践引入社会关系的历史形成。商品形式、剩余劳动、周转、信用和地租分卷讨论。 | [32 项](parallel/Marx.md) | [49 条](../notes/entries/22-Marx.md)<br>[原典与补证](../notes/MarxStudy.md) |
-| **[弗雷格　证明的书写、数的对象性与指称](Frege.md)**<br>从《概念文字》的式子和计数的概念读到涵义与指称、外延的矛盾、判断和晚年的几何草稿。 | [34 项](parallel/Frege.md) | [571 条](../notes/entries/08-Frege.md) |
+| **[弗雷格　证明的书写、数的对象性与指称](Frege.md)**<br>从《概念文字》的式子和计数的概念读到涵义与指称、外延的矛盾、判断和晚年的几何草稿。 | [34 项](parallel/Frege.md) | [571 条](../notes/entries/08-Frege.md)<br>[原典与补证](../notes/FregeStudy.md) |
 | **[胡塞尔　从数和意义的同一到生活世界的构成](Husserl.md)**<br>从数到最后一个苹果、表达的意义和知觉的侧面，追踪时间、身体、他人、判断、生活世界和历史。 | [29 项](parallel/Husserl.md) | [23 条](../notes/entries/21-Husserl.md)<br>[原典与补证](../notes/Husserl.md) |
 | **[罗素　关系、次序与经验知识的构成](Russell.md)**<br>从几何、关系、数和摹状词读到类型、亲知、信念、事件、物理知识与社会生活中的权力。 | [37 项](parallel/Russell.md) | [528 条](../notes/entries/09-Russell.md)<br>[原典与补证](../notes/RussellOrder.md) |
-| **[维特根斯坦　图像、语法与判断的实践](Wittgenstein.md)**<br>连接图像、命题的运算、语法、接续数列的训练和痛的表达，再读图形、颜色与确信。 | [34 项](parallel/Wittgenstein.md) | [309 条](../notes/entries/10-Wittgenstein.md) |
+| **[维特根斯坦　图像、语法与判断的实践](Wittgenstein.md)**<br>连接图像、命题的运算、语法、接续数列的训练和痛的表达，再读图形、颜色与确信。 | [34 项](parallel/Wittgenstein.md) | [309 条](../notes/entries/10-Wittgenstein.md)<br>[原典与补证](../notes/WittgensteinStudy.md) |
 | **[卡尔纳普　概念的构造、科学语言与归纳逻辑](Carnap.md)**<br>从空间、相似回忆和质类读到句法、宽容原则、内涵、语言框架、确证度和归纳方法。 | [40 项](parallel/Carnap.md) | [348 条](../notes/entries/11-Carnap.md)<br>[原典与补证](../notes/CarnapExamples.md) |
-| **[麦克法兰　从推论的有效性到断言的评估与会话中的计划](MacFarlane.md)**<br>由逻辑的一般性、断言和语境的作用读到口味、未来偶然命题、知识报告、撤回和分歧。 | [38 项](parallel/MacFarlane.md) | [216 条](../notes/entries/12-MacFarlane.md) |
+| **[麦克法兰　从推论的有效性到断言的评估与会话中的计划](MacFarlane.md)**<br>由逻辑的一般性、断言和语境的作用读到口味、未来偶然命题、知识报告、撤回和分歧。 | [38 项](parallel/MacFarlane.md) | [216 条](../notes/entries/12-MacFarlane.md)<br>[原典与补证](../notes/MacFarlaneStudy.md) |
 | **[布兰顿　断言、推论与概念内容的社会实践](Brandom.md)**<br>从实质推论、记分与断言资格读到替代、回指、行动、不相容性，以及回顾过往时的承认和宽恕。 | [39 项](parallel/Brandom.md) | [191 条](../notes/entries/13-Brandom.md) |
 | **[维勒曼　认识自己的行动与理解同伴](Velleman.md)**<br>从行动者参与行动的方式读到第一人称、爱与羞耻、共同注意、相处中的习惯，以及人生叙述。 | [40 项](parallel/Velleman.md) | [159 条](../notes/entries/14-Velleman.md) |
 | **[韦瑟森　选择的理由、信念与探究的起点](Weatherson.md)**<br>从概率和选择、条件句与证据读到实践利害、探究的代价、遗忘和证成。对照原书各次算例的数字。 | [62 项](parallel/Weatherson.md) | [282 条](../notes/entries/15-Weatherson.md) |

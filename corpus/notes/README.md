@@ -49,9 +49,12 @@
 | [康德](../systems/Kant.md) | [刑罚的归算、幸福的份额与钟声](KantStudy.md) | 5 |
 | [黑格尔](../systems/Hegel.md) | [次切线的作图与按序背诵](HegelStudy.md) | 7 |
 | [马克思](../systems/Marx.md) | [再生产表的前后两年与利润的计算基数](MarxStudy.md) | 7 |
+| [弗雷格](../systems/Frege.md) | [概念的外延、证明的转写与反射构图](FregeStudy.md) | 14 |
 | [胡塞尔](../systems/Husserl.md) | [大小关系与判断的主词](Husserl.md) | 3 |
 | [罗素](../systems/Russell.md) | [记号与先后关系](RussellOrder.md) | 3 |
+| [维特根斯坦](../systems/Wittgenstein.md) | [两格的译法与查表的箭头](WittgensteinStudy.md) | 9 |
 | [卡尔纳普](../systems/Carnap.md) | [从物理条件到感觉、从测量到推论](CarnapExamples.md) | 4 |
+| [麦克法兰](../systems/MacFarlane.md) | [预言中的历史、身高的门槛与说话的人](MacFarlaneStudy.md) | 9 |
 
 ## 版本、原书的编号和补充推演
 
@@ -63,4 +66,4 @@
 
 维特根斯坦[全书 526 个编号](Tractatus-lines.md)按原顺序逐号释读，分别标出 309 条主库命题的入口。[字母与图线的版本差别](Tractatus.md)对读 1921 年德文、1922 年对页本和 1933 年重印本。参看[卡尔纳普的视野构造](Aufbau.md)、[麦克法兰的评估语境与撤回](Assess.md)、[布兰顿的火柴例子](Brandom.md)和[维勒曼、韦瑟森的交往与决策例](Inquiry.md)。
 
-校记所附 40 个模块的 1,035 项具名证明见[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。
+校记所附 43 个模块的 1,067 项具名证明见[公理清单](axioms.csv)，另列《概念文字》重演。逐条说明存于 [readings](readings)。修订对应命题时，须回看回译和范围，再用 [commentary.py](../tools/commentary.py) 重建页面。

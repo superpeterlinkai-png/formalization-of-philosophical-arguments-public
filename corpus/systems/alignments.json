@@ -2735,7 +2735,7 @@
     "file": "arguments/Frege.lean",
     "line": 111,
     "source": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN867938544/PPN867938544.pdf#page=7",
-    "location": "1873 年博士论文《论平面内虚形的一种几何表示》，第 4 页",
+    "location": "1873 年博士论文《论平面内虚形的一种几何表示》，印本第 6 页",
     "words": "auf complexe Zahlen",
     "gloss": "用于复数。",
     "context": "弗雷格追问实数的运算与概念在何处还能沿用，专举大小比较为困难。项目先列出整数算例所用的序性质。",
@@ -2749,7 +2749,7 @@
     "file": "arguments/Frege.lean",
     "line": 121,
     "source": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN867938544/PPN867938544.pdf#page=5",
-    "location": "1873 年博士论文，第 2–4 页",
+    "location": "1873 年博士论文，印本第 4–6 页",
     "words": "dieselben imaginären Punkte",
     "gloss": "相同的虚点。",
     "context": "一条直线不与一个圆实交，仍可借一对共轭的交点看出一族圆之间的关系。",
@@ -2918,8 +2918,8 @@
     "line": 212,
     "source": "https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=46",
     "location": "《算术基本规律》卷一 §§5–6，1893 年，第 9–10 页",
-    "words": "Wenn J ein Wahrheitswerth ist",
-    "gloss": "若 J 是真值。",
+    "words": "Wenn Δ ein Wahrheitswerth ist",
+    "gloss": "若 Δ 是真值。",
     "context": "横线单取真为真，其余为假。否定记号从这一规定起讲。取二作非真值的例子。",
     "formula": "∀ t : Item, (horizontal t = t ↔ t = .yes ∨ t = .no) ∧ horizontal (horizontal t) = horizontal t ∧ stroke (stroke t) = horizontal t ∧ stroke (horizontal t) = stroke t ∧ stroke (stroke (.numeral 2)) ≠ .numeral 2",
     "back": "横线恰保持两个真值。重复横线无变化。两次否定等于一次横线。在否定前先加横线也不改变结果。数二经两次否定并不回到二。",
@@ -2965,7 +2965,7 @@
     "context": "为定冠词的形式对应物明列两案。外延恰收一个对象时取该对象，其他情形把原输入交回。",
     "formula": "∀ a b c : Int, Denotes (fun x => x + 3 = 5) a 2 ∧ Denotes (fun x => x*x = 1) b b ∧ Denotes (fun x => x ≠ x) c c",
     "back": "加三得五的唯一整数是二。平方为一有两个解，与自己不同没有解。后两案各交回原本给定的输入。",
-    "limit": "三个整数只代指各次输入，谓词另给。这是对取值规则的局部演示，未给所有概念编制整数外延。普通话无指称的名字没有因此获得同样的默认处理。"
+    "limit": "三个整数只代指各次输入，谓词另给。这是对取值规则的局部演示，未给所有概念编制整数外延。日常语言中无指称的名字没有因此获得同样的默认处理。"
   },
   {
     "author": "Frege",
@@ -3184,7 +3184,7 @@
     "line": 300,
     "source": "https://www.fregesociety.org/media/archive/Frege1923/Frege1923.pdf#page=12",
     "location": "〈思想的组合〉第 46–47 页",
-    "words": "„jemand\" und das „er\"",
+    "words": "„jemand“ und das „er“",
     "gloss": "「某人」和「他」。",
     "context": "若某人是杀人犯，他便是罪犯。两处词项互相指向。试将两半各自封成一句存在断言。",
     "formula": "(∀ p q : Bool → Prop, (∀ x, p x → q x) → (∃ i, p i) → ∃ j, q j) ∧ ¬(∀ p q : Bool → Prop, ((∃ i, p i) → ∃ j, q j) → ∀ x, p x → q x)",
@@ -4221,7 +4221,7 @@
     "source": "https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85",
     "location": "《逻辑哲学论》5.5321，前一改写",
     "words": "(∃x) . fx. ⊃ .fa",
-    "gloss": "若有合格的就是它",
+    "gloss": "若有满足条件的，a 就满足条件",
     "context": "原书先改写一个全称条件句，接着才谈有且仅有一个。",
     "formula": "∀ {X : Type} (P : X → Prop) (c : X), (∀ x, P x → x = c) ↔ (((∃ x, P x) → P c) ∧ ¬ twoPlaces (fun x y => P x ∧ P y))",
     "back": "凡合格的都是 c，等价于若有合格者则 c 合格，并且找不到两个不同的合格者。",
@@ -4334,7 +4334,7 @@
     "location": "《评弗雷泽〈金枝〉》第一部分，求雨段",
     "words": "ohnehin früher oder später regnet",
     "gloss": "横竖迟早会下雨",
-    "context": "维特根斯坦追问求雨以后总能看见雨这件事究竟能解释什么。",
+    "context": "弗雷泽用求雨后迟早有雨解释巫术何以长存。维特根斯坦追问，人们怎么没早些想到，横竖迟早要下雨。",
     "formula": "∃ rainAt : Bool → Nat → Prop, (∀ t, ∃ s, t < s ∧ rainAt true s) ∧ (∀ s, rainAt true s ↔ rainAt false s) ∧ ¬ rainAt true 0",
     "back": "可以每次仪式后某时有雨，且举行和不举行在所有时刻的天气都一样，并有一时确实无雨。",
     "limit": "构造用零时干、此后有雨的两条相同历程。只查事后降雨是否足以区分干预，未赋给参与者某种因果理论。"
@@ -4362,7 +4362,7 @@
     "location": "《棕皮书》第一部，语言练习 2，Ts-310 规范化本 PDF 第 9 页",
     "words": "Five slabs!",
     "gloss": "五块板！",
-    "context": "助手每数一个词就取一块，逐一交付。",
+    "context": "助手从一数到五，每数一声取一块，再把取好的板搬给建筑者。",
     "formula": "∀ {X : Type} (k : Nat) (xs : List X), (∃ ys, pack k xs = some ys ∧ ys.length = k) ↔ k ≤ xs.length",
     "back": "按次取用余下库存的第一块时，恰能取足所报数量，当且仅当库存长度够。",
     "limit": "从原例五推广到自然数，假定库存已经分好类，一格一件。点数动作的成功不保证已理解其他数词用法。"
@@ -4403,7 +4403,7 @@
     "source": "https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=128",
     "location": "《哲学研究》§185，接写数列",
     "words": "1000, 1004, 1008, 1012",
-    "gloss": "一千之后先写一千零四、一千零八、一千零一十二。",
+    "gloss": "一千、一千零四、一千零八、一千零一十二。",
     "context": "作者设想学生以为自己还是照样接写，另给分段命令作比。",
     "formula": "(∀ i, i ≤ 500 → run i = 2*i) ∧ (∀ j, j ≤ 250 → run (500+j) = 1000 + 4*j) ∧ run 751 = 2006",
     "back": "从零开始，至第五百步为二倍步数。接下来二百五十步每次加四，到两千后第一步加六。",
@@ -4415,7 +4415,7 @@
     "file": "arguments/Wittgenstein.lean",
     "line": 137,
     "source": "https://www.wittgensteinnachlass.com/w-rfm-1/",
-    "location": "《数学基础研究札记》第一部 §§149–150，Ts-222 118[2]",
+    "location": "《数学基础研究札记》第一部 §§149–150，Ts-222 117[2]、118[1]、118[2]",
     "words": "proportional der Grundfläche",
     "gloss": "与底面积成比例",
     "context": "设想交易双方以柴堆占地计价，重新摆同一批木柴。",
@@ -4443,7 +4443,7 @@
     "file": "arguments/Wittgenstein.lean",
     "line": 276,
     "source": "https://www.wittgensteinnachlass.com/w-rfm-2/",
-    "location": "《数学基础研究札记》第二部 §§7–9，Ms-117 101[2]–102[1]",
+    "location": "《数学基础研究札记》第二部 §§7–9，Ms-117 100[4]–102[1]",
     "words": "ausweichen",
     "gloss": "逐一避开",
     "context": "本章用两种符号排一张表，拆开算法按哪一位避开哪一行。",
@@ -4490,7 +4490,7 @@
     "gloss": "我的血压上升",
     "context": "给先前日记增添实际用法，检验说自己认对感觉在此处起什么作用。",
     "formula": "∀ {T : Type} (e b : T → Prop), reliable e b → (∃ i, e i) → (∃ r : T → Prop, ∀ i, e i → r i ∧ b i) ∧ (∃ r : T → Prop, ∀ i, e i → ¬ r i ∧ b i) ∧ ∃ i, e i ∧ b i",
-    "back": "有记录且凡记录均有血压上升，另给一个认对与否的标记，可以次次认对，也可次次认错，仍有实际应验的记录。",
+    "back": "至少记过一次，且每次记录都有血压上升。给这批记录另添一栏，次次标成「认对」或次次标成「认错」，血压上升的记录都还在。",
     "limit": "没有另给重认标记与血压的约束。没有由记录推出全部上升都被觉察，更没有判定记录者实际认错。"
   },
   {
@@ -4533,7 +4533,7 @@
     "context": "传达同一消息可以换句话说。诗句的读法还涉及这些词的排列和声调。",
     "formula": "∃ sense : Bool → Nat, ∃ delivery : Bool → Bool, sense true = sense false ∧ delivery true ≠ delivery false ∧ ¬ ∃ f : Nat → Bool, ∀ a, f (sense a) = delivery a",
     "back": "可以给两种说法记下同一消息和不同的诵读方式。在这个例子里，没有一个函数能单凭消息逐一还原两种说法各自的读法。",
-    "limit": "消息和诵读是本文挑的一对记录。维特根斯坦在 §532 不愿就此断定「理解」分属两个互不相干的概念。"
+    "limit": "消息和诵读是本文挑的一对记录。§532 说，作者宁可把这些用法合看作「理解」的意义。"
   },
   {
     "author": "Wittgenstein",
@@ -4603,7 +4603,7 @@
     "context": "把一句话发出了、外面正有此事，与说者作了一次报告分列。",
     "formula": "∃ wet says reports : Bool → Prop, (∀ w, wet w ↔ says w) ∧ wet true ∧ wet false ∧ reports true ∧ ¬ reports false ∧ ¬ ∃ judge : Prop → Prop → Prop, ∀ w, judge (wet w) (says w) ↔ reports w",
     "back": "两次都下雨也都发出了那句话，只把一次算作报告。存在这样的解释，使任何仅凭是否下雨和有无发声的检验都不能恢复报告之别。",
-    "limit": "报告的分界由模型先给。原文在问梦中说中事实能否算作有道理，模型未把这件事当成已经证明的梦理论。"
+    "limit": "区分报告与梦呓是这个模型的设定。§676 以梦中说「下雨了」而恰好有雨来比梦中说「我在做梦」，认为两者同样谈不上说得对。另配一次清醒时的报告是本例的做法。"
   },
   {
     "author": "Carnap",
@@ -5199,13 +5199,13 @@
     "file": "arguments/MacFarlane.lean",
     "line": 188,
     "source": "https://johnmacfarlane.net/abelard.pdf#page=11",
-    "location": "〈阿伯拉尔论形式性〉§§4.1–2，例 16–17",
+    "location": "〈阿伯拉尔为形式性所作的论证〉§§4.1–2，例 16–17",
     "words": "All men are stones",
     "gloss": "所有人都是石头",
     "context": "人全是石头是例中有意采用的假前提。阿伯拉尔借此考察能否凭事物间实际的从属关系保证三段论的推移。",
     "formula": "∀ {X : Type} (H S : X → Prop), (∀ D, Accept S D → Accept H D) ↔ Accept H S",
     "back": "固定人和石头的外延。从所有石头都属某类，能对任意类都推出所有人也属该类，恰在所有人都是石头时。",
-    "limit": "这里只是一个解释内的外延关系。把前提说出口、前提在此为真和它必然为真仍有分别。"
+    "limit": "只在一个解释内比较外延。第 12–13 页注 26 专门指出，把两项前提联合的推移改写成层层嵌套的条件句，在阿伯拉尔那里不保等值。这里的箭头用 Lean 的蕴涵。"
   },
   {
     "author": "MacFarlane",
@@ -5241,13 +5241,13 @@
     "file": "arguments/MacFarlane.lean",
     "line": 239,
     "source": "https://johnmacfarlane.net/CampSymposium.pdf#page=10",
-    "location": "〈混淆的逻辑〉页 10，参 §§3–4",
+    "location": "〈混淆的逻辑〉页 9–11，参 §§3–4",
     "words": "Sam and Sal",
     "gloss": "两位分别从各自角度答话的人",
     "context": "萨姆和萨尔对两题各持相反意见。按题汇总留下的赞成与反对记录，可能丢失究竟由谁同时赞成两题的信息。",
     "formula": "¬ ∃ v : Prop, ∀ a b, Reports a → Reports b → (v ↔ Joined a b)",
     "back": "若每道题都恰有一人答是、一人答否，仍没有一个固定答案说明有没有人会对两题都答是。",
-    "limit": "只取两人各自始终作答的子情形，已可反驳依据两项汇总值判合取。没有否定贝尔纳普逻辑的其他用途。"
+    "limit": "原安排只直接问原子句。程序取始终作答的两人，按各自对原子句的回答推算若问合取会怎样，已能反驳单靠两项汇总值判断合取。"
   },
   {
     "author": "MacFarlane",
@@ -5303,7 +5303,7 @@
     "context": "在实际为真、主体相信等条件之外，知识归属还要求主体排除有关的出错可能。评估标准决定哪些备选须加检验。",
     "formula": "∀ {W : Type} (l h : W → Prop), (∀ openForAgent p, Clears h openForAgent p → Clears l openForAgent p) ↔ ∀ w, l w → h w",
     "back": "所有可能集、所有内容上，从通过 h 的排除检验都能转到通过 l，恰在 l 要求考虑的备选全在 h 内时。",
-    "limit": "真和相信两项固定。反向允许任取可能集与谓词，不保证自然语言恰有每种内容可用。"
+    "limit": "实际为真和主体相信两项另行处理。这里还固定同一内容在各备选处的真值，不让它随所比标准改变。反向允许任取可能集与谓词，不保证自然语言恰有每种内容可用。"
   },
   {
     "author": "MacFarlane",
@@ -5345,7 +5345,7 @@
     "context": "从星期二回评星期一的天气预言，适用的历史可能缩少。「当时已确定」还须回查星期一尚开放的其他历史。",
     "formula": "∀ {H : Type} (u a : H → Prop), (∃ h, u h ∧ a h) → ((∀ p, AtBoth u a p → AtBoth u a (fun _ => Accept u p)) ↔ ∀ h, u h → a h)",
     "back": "有共同历史时，每个在交集上为真的内容都已在原先全体历史上确定，当且仅当评估没有排除任何原先的历史。",
-    "limit": "固定使用时刻，用任意历史谓词作内容。共同历史非空是必要的防空条件，书中的其他时态算子未展开。"
+    "limit": "固定使用时刻，用任意历史谓词作内容。第 226 页原式在评估集严格缩小时取评估集，否则取使用集。按第 204 页的分支树，有共同历史便可用交集。若只给任意集合，还须两集按包含关系可比，才保证交集符合原式。"
   },
   {
     "author": "MacFarlane",
@@ -5468,7 +5468,7 @@
     "location": "科洛德尼、麦克法兰〈如果与应当〉作者稿 §4.5 定理 1",
     "words": "quasi-valid",
     "gloss": "准有效",
-    "context": "依 2010 年修订的条件式，对两前提都加知道所需的全状态要求。",
+    "context": "依 2010 年合著稿的条件句修订式，给两项前提各加一个认知必然算子，检验 MP2 的准有效性。",
     "formula": "∀ {W : Type} (P Q : Sentence W) (I : State W), Throughout P I → (∀ x, I x → Earlier P Q I x) → Throughout Q I",
     "back": "若在给定信息内前件处处真，条件句处处真，后件也处处真。",
     "limit": "在实际世界属于该状态时可取出该点的后件。空状态上只有全称式成立，取不出一个实际世界。"
@@ -5541,7 +5541,7 @@
     "context": "为文中设想的相同更新要求、不同先验另配一组数，观察更新后是否过半。",
     "formula": "∀ f a : Nat, (Most (f + 4*a) f ↔ 4*a < f) ∧ Most (9+4*1) 9 ∧ ¬ Most (3+4*1) 3",
     "back": "证据给反面的相对权重为正面的四倍，更新后正面仍过半恰在先前正面权重大于反面四倍时。九比一够，三比一不够。",
-    "limit": "反推历史当事人的实际概率没有依据。正当性也不在这里定义成概率大于二分之一。"
+    "limit": "把权重读成概率比时，正反两边不可同时为零。这个例子没有反推历史人物的实际概率，也没有把信念有正当理由定义成概率过半。"
   },
   {
     "author": "MacFarlane",
@@ -5591,7 +5591,7 @@
     "file": "arguments/MacFarlane.lean",
     "line": 431,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=170",
-    "location": "《词与计划》页 157–158，例 24",
+    "location": "《词与计划》页 157–158，含 rich and happy 的例 24",
     "words": "happy",
     "gloss": "快乐",
     "context": "弗雷德收入四十万美元，接受他不同时富有且快乐。分别固定两种不同背景。",
@@ -5605,7 +5605,7 @@
     "file": "arguments/MacFarlane.lean",
     "line": 438,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=169",
-    "location": "《词与计划》页 157，例 24 前后",
+    "location": "《词与计划》页 157，含 rich and happy 的例 24 前后",
     "words": "mixed cases",
     "gloss": "混合的情形",
     "context": "把给世界和给用词计划分别附加独立限制的读法拿来试验。",
@@ -5619,7 +5619,7 @@
     "file": "arguments/MacFarlane.lean",
     "line": 463,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=191",
-    "location": "《词与计划》页 178–180，三种菜，式 6.1 至 6.3",
+    "location": "《词与计划》页 178–180，三种菜，参页 176–177 式 6.1 至 6.3",
     "words": "meat",
     "gloss": "肉",
     "context": "按书中等先验和参数四，用四次方整数权重重算听到肉的情形。",

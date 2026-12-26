@@ -46,7 +46,7 @@
 
 ### barbara
 
-[〈阿伯拉尔论形式性〉§§4.1–2，例 16–17](<https://johnmacfarlane.net/abelard.pdf#page=11>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L21) · [Lean 第 188 行](../arguments/MacFarlane.lean#L188)
+[〈阿伯拉尔为形式性所作的论证〉§§4.1–2，例 16–17](<https://johnmacfarlane.net/abelard.pdf#page=11>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L21) · [Lean 第 188 行](../arguments/MacFarlane.lean#L188)
 
 > All men are stones
 
@@ -60,7 +60,7 @@
 
 **回译**　固定人和石头的外延。从所有石头都属某类，能对任意类都推出所有人也属该类，恰在所有人都是石头时。
 
-**范围**　这里只是一个解释内的外延关系。把前提说出口、前提在此为真和它必然为真仍有分别。
+**范围**　只在一个解释内比较外延。第 12–13 页注 26 专门指出，把两项前提联合的推移改写成层层嵌套的条件句，在阿伯拉尔那里不保等值。这里的箭头用 Lean 的蕴涵。
 
 ### numerals
 
@@ -104,7 +104,7 @@
 
 ### crossed
 
-[〈混淆的逻辑〉页 10，参 §§3–4](<https://johnmacfarlane.net/CampSymposium.pdf#page=10>) · [正文第 41 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L41) · [Lean 第 239 行](../arguments/MacFarlane.lean#L239)
+[〈混淆的逻辑〉页 9–11，参 §§3–4](<https://johnmacfarlane.net/CampSymposium.pdf#page=10>) · [正文第 41 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L41) · [Lean 第 239 行](../arguments/MacFarlane.lean#L239)
 
 > Sam and Sal
 
@@ -118,7 +118,7 @@
 
 **回译**　若每道题都恰有一人答是、一人答否，仍没有一个固定答案说明有没有人会对两题都答是。
 
-**范围**　只取两人各自始终作答的子情形，已可反驳依据两项汇总值判合取。没有否定贝尔纳普逻辑的其他用途。
+**范围**　原安排只直接问原子句。程序取始终作答的两人，按各自对原子句的回答推算若问合取会怎样，已能反驳单靠两项汇总值判断合取。
 
 ## 句子、一次使用和所说的内容
 
@@ -206,7 +206,7 @@
 
 **回译**　所有可能集、所有内容上，从通过 h 的排除检验都能转到通过 l，恰在 l 要求考虑的备选全在 h 内时。
 
-**范围**　真和相信两项固定。反向允许任取可能集与谓词，不保证自然语言恰有每种内容可用。
+**范围**　实际为真和主体相信两项另行处理。这里还固定同一内容在各备选处的真值，不让它随所比标准改变。反向允许任取可能集与谓词，不保证自然语言恰有每种内容可用。
 
 ### japan
 
@@ -262,7 +262,7 @@
 
 **回译**　有共同历史时，每个在交集上为真的内容都已在原先全体历史上确定，当且仅当评估没有排除任何原先的历史。
 
-**范围**　固定使用时刻，用任意历史谓词作内容。共同历史非空是必要的防空条件，书中的其他时态算子未展开。
+**范围**　固定使用时刻，用任意历史谓词作内容。第 226 页原式在评估集严格缩小时取评估集，否则取使用集。按第 204 页的分支树，有共同历史便可用交集。若只给任意集合，还须两集按包含关系可比，才保证交集符合原式。
 
 ### anticipation
 
@@ -418,7 +418,7 @@
 
 准有效
 
-依 2010 年修订的条件式，对两前提都加知道所需的全状态要求。
+依 2010 年合著稿的条件句修订式，给两项前提各加一个认知必然算子，检验 MP2 的准有效性。
 
 ~~~lean
 ∀ {W : Type} (P Q : Sentence W) (I : State W), Throughout P I → (∀ x, I x → Earlier P Q I x) → Throughout Q I
@@ -522,7 +522,7 @@
 
 **回译**　证据给反面的相对权重为正面的四倍，更新后正面仍过半恰在先前正面权重大于反面四倍时。九比一够，三比一不够。
 
-**范围**　反推历史当事人的实际概率没有依据。正当性也不在这里定义成概率大于二分之一。
+**范围**　把权重读成概率比时，正反两边不可同时为零。这个例子没有反推历史人物的实际概率，也没有把信念有正当理由定义成概率过半。
 
 ## 模糊谓词的门槛与共同背景
 
@@ -574,7 +574,7 @@
 
 ### sorites
 
-[《词与计划》§3.4 页 72–73，式 (23)–(26)](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=84>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L195) · [Lean 第 142 行](../arguments/MacFarlane.lean#L142)
+[《词与计划》§3.4 页 72–73，式 (23)–(26)](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=84>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L211) · [Lean 第 142 行](../arguments/MacFarlane.lean#L142)
 
 > There is an 𝑛
 
@@ -592,7 +592,7 @@
 
 ### pay
 
-[《词与计划》页 157–158，例 24](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=170>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L203) · [Lean 第 431 行](../arguments/MacFarlane.lean#L431)
+[《词与计划》页 157–158，含 rich and happy 的例 24](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=170>) · [正文第 223 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L223) · [Lean 第 431 行](../arguments/MacFarlane.lean#L431)
 
 > happy
 
@@ -610,7 +610,7 @@
 
 ### linked
 
-[《词与计划》页 157，例 24 前后](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=169>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L203) · [Lean 第 438 行](../arguments/MacFarlane.lean#L438)
+[《词与计划》页 157，含 rich and happy 的例 24 前后](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=169>) · [正文第 223 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L223) · [Lean 第 438 行](../arguments/MacFarlane.lean#L438)
 
 > mixed cases
 
@@ -630,7 +630,7 @@
 
 ### menu
 
-[《词与计划》页 178–180，三种菜，式 6.1 至 6.3](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=191>) · [正文第 209 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L209) · [Lean 第 463 行](../arguments/MacFarlane.lean#L463)
+[《词与计划》页 178–180，三种菜，参页 176–177 式 6.1 至 6.3](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=191>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L229) · [Lean 第 463 行](../arguments/MacFarlane.lean#L463)
 
 > meat
 
@@ -648,7 +648,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### normalize
 
-[《词与计划》页 177，式 6.2 下方，参页 179 三个分母](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=189>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L211) · [Lean 第 452 行](../arguments/MacFarlane.lean#L452)
+[《词与计划》页 177，式 6.2 下方，参页 179 三个分母](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=189>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L231) · [Lean 第 452 行](../arguments/MacFarlane.lean#L452)
 
 > Bayes
 
@@ -666,7 +666,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### marginals
 
-[《词与计划》页 189 注 12](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=201>) · [正文第 213 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L213) · [Lean 第 476 行](../arguments/MacFarlane.lean#L476)
+[《词与计划》页 189 注 12](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=201>) · [正文第 233 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L233) · [Lean 第 476 行](../arguments/MacFarlane.lean#L476)
 
 > independent
 
@@ -684,7 +684,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### bill
 
-[《词与计划》§6.7 页 195–196，(10)、(11) 及图 6.6 后](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=207>) · [正文第 215 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L215) · [Lean 第 159 行](../arguments/MacFarlane.lean#L159)
+[《词与计划》§6.7 页 195–196，(10)、(11) 及图 6.6 后](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=207>) · [正文第 235 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L235) · [Lean 第 159 行](../arguments/MacFarlane.lean#L159)
 
 > at least 185 cm
 
@@ -702,7 +702,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### repeatAssertion
 
-[《词与计划》§6.7 页 193](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=205>) · [正文第 215 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L215) · [Lean 第 153 行](../arguments/MacFarlane.lean#L153)
+[《词与计划》§6.7 页 193](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=205>) · [正文第 235 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L235) · [Lean 第 153 行](../arguments/MacFarlane.lean#L153)
 
 > idempotence
 
@@ -722,7 +722,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### turning
 
-[〈亚里士多德论辨认的定义〉页 376，参页 378 和 381](<https://johnmacfarlane.net/anagnorisis-offprint.pdf#page=10>) · [正文第 221 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L221) · [Lean 第 419 行](../arguments/MacFarlane.lean#L419)
+[〈亚里士多德论辨认的定义〉页 376，参页 378 和 381](<https://johnmacfarlane.net/anagnorisis-offprint.pdf#page=10>) · [正文第 241 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L241) · [Lean 第 419 行](../arguments/MacFarlane.lean#L419)
 
 > same change
 
