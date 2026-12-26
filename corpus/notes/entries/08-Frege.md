@@ -5790,7 +5790,7 @@ Sxy 读作 y 跟随 x。遗传是对每个对象说的，第一层只对 x 的�
 
 推论　[`n90`](../../PhilosophyLean/FregeRussellBooks.lean#L6745) · [初版式 90](../Replay-lines.md#n90)
 
-演算 D 可证「若 a 足以保证上述遍及一切 P 的条件，则 a 足以得到 Sxy」。
+演算 D 可证「若 a 足以保证每一性质 P 在 H(P)、Y(x,P) 两条件下都有 P(y)，则 a 足以得到 Sxy」。
 
 ~~~text
 ∀(a : Prop) (A : 𝒰) (x, y : A) (R : A → A → Prop) . D((a ⟶ (∀(P : A → Prop) . H(R, P) ⟶ Y(R, x, P) ⟶ P(y))) ⟶ a ⟶ S(R, x, y))

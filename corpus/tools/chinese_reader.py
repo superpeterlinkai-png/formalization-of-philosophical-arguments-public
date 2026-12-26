@@ -33,6 +33,8 @@ def overview(name):
         text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escape(line.replace("$n$", "n")))
         text = re.sub(r"\[([^\]]+)\]\(texts/([A-Za-z]+\.md#[a-z0-9-]+)\)",
                       lambda m: f'<button class="ref" data-key="../../catalog/texts/{m[2]}">{m[1]}</button>', text)
+        text = re.sub(r"\[([^\]]+)\]\(\.\./corpus/notes/([A-Za-z]+)\.md\)",
+                      lambda m: f'<button class="ref" data-cmd="doc:{m[2]}">{m[1]}</button>', text)
         require("](" not in text and "$" not in text, text)
         yield text
 

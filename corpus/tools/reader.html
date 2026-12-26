@@ -317,7 +317,7 @@ function route(){
   }
   const p=db.articles[current-1],q=db.articles[current+1];
   $('#next').innerHTML=(p?'<a href="#'+p.author+'">← '+p.name+'</a>':'')+btn('本章逐项对读','this')+btn('回到章首','top')+(q?'<a href="#'+q.author+'">'+q.name+' →</a>':'');
-  $('#all').textContent='本章逐项对读 · '+books(book).filter(k=>a.concordance||db.cards[k].gloss).length;
+  $('#all').textContent='本章逐项对读 · '+books(book).filter(k=>a.concordance?db.cards[k].reading:db.cards[k].gloss).length;
   $('#mutations').hidden=!books(book).some(k=>db.cards[k].control);
   $('#old').hidden=!!a.concordance;
   $('#old').textContent='本章证明索引 · '+books(book).length;

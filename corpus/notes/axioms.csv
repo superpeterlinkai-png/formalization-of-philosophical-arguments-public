@@ -134,6 +134,17 @@ Points.lean,Recheck.Points.Pair.allEvents,"Classical.choice, propext, Quot.sound
 Points.lean,Recheck.Points.Pair.together,"Classical.choice, propext, Quot.sound"
 Points.lean,Recheck.Points.Pair.tooSmall,"Classical.choice, propext, Quot.sound"
 Points.lean,Recheck.Points.separated,"Classical.choice, propext, Quot.sound"
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.forEachTime,
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.forgettingTime,"Classical.choice, propext, Quot.sound"
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.forcedOrder,propext
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.unaskedPair,
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.preservingTrust,propext
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.withoutTrust,propext
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.useSameSpeech,
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.alternateSpeech,
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.twoWaysToSpeak,
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.sameRecord,propext
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.canCoincide,Classical.choice
 checks/Aristotle.lean,Recheck.AristotleStudy.wallAndBreath,propext
 checks/Aristotle.lean,Recheck.AristotleStudy.horizon,"Classical.choice, propext, Quot.sound"
 checks/Aristotle.lean,Recheck.AristotleStudy.saw,
@@ -184,6 +195,19 @@ checks/Brandom.lean,Recheck.Brandom.pathCriterion,"propext, Quot.sound"
 checks/Brandom.lean,Recheck.Brandom.sequence,propext
 checks/Brandom.lean,Recheck.Brandom.frozen,"propext, Quot.sound"
 checks/Brandom.lean,Recheck.Brandom.order,"propext, Quot.sound"
+checks/BrandomStudy.lean,Recheck.BrandomStudy.developmentLaw,
+checks/BrandomStudy.lean,Recheck.BrandomStudy.lateNotice,"propext, Classical.choice, Quot.sound"
+checks/BrandomStudy.lean,Recheck.BrandomStudy.noReturn,
+checks/BrandomStudy.lean,Recheck.BrandomStudy.allSupports,"Classical.choice, propext, Quot.sound"
+checks/BrandomStudy.lean,Recheck.BrandomStudy.greatestCriterion,"Classical.choice, propext, Quot.sound"
+checks/BrandomStudy.lean,Recheck.BrandomStudy.cityTest,
+checks/BrandomStudy.lean,Recheck.BrandomStudy.noGreatest,
+checks/BrandomStudy.lean,Recheck.BrandomStudy.emptyRightLaw,"Quot.sound, propext"
+checks/BrandomStudy.lean,Recheck.BrandomStudy.finiteWitnessAlone,
+checks/BrandomStudy.lean,Recheck.BrandomStudy.deletion,"Classical.choice, propext, Quot.sound"
+checks/BrandomStudy.lean,Recheck.BrandomStudy.cutCriterion,"Classical.choice, propext, Quot.sound"
+checks/BrandomStudy.lean,Recheck.BrandomStudy.cutAndDeletion,"propext, Classical.choice, Quot.sound"
+checks/BrandomStudy.lean,Recheck.BrandomStudy.sameBackground,"Classical.choice, propext, Quot.sound"
 checks/Cantor.lean,Recheck.Cantor.samples,"Classical.choice, propext, Quot.sound"
 checks/Cantor.lean,Recheck.Cantor.left,"Classical.choice, propext, Quot.sound"
 checks/Cantor.lean,Recheck.Cantor.right,"Classical.choice, propext, Quot.sound"
@@ -984,6 +1008,16 @@ checks/Tractatus.lean,Recheck.Tractatus.bareParenthesis,
 checks/Tractatus.lean,Recheck.Tractatus.readLines,
 checks/Tractatus.lean,Recheck.Tractatus.substitute,
 checks/Tractatus.lean,Recheck.Tractatus.diagramFormula,
+checks/VellemanStudy.lean,Recheck.VellemanStudy.cautiousFits,propext
+checks/VellemanStudy.lean,Recheck.VellemanStudy.supported,propext
+checks/VellemanStudy.lean,Recheck.VellemanStudy.untried,propext
+checks/VellemanStudy.lean,Recheck.VellemanStudy.entry,propext
+checks/VellemanStudy.lean,Recheck.VellemanStudy.twoReaders,propext
+checks/VellemanStudy.lean,Recheck.VellemanStudy.contrarian,
+checks/VellemanStudy.lean,Recheck.VellemanStudy.earlierBelief,
+checks/VellemanStudy.lean,Recheck.VellemanStudy.cannotStart,
+checks/VellemanStudy.lean,Recheck.VellemanStudy.oneGoesFirst,"propext, Classical.choice, Quot.sound"
+checks/VellemanStudy.lean,Recheck.VellemanStudy.withoutFirst,"propext, Classical.choice, Quot.sound"
 checks/WdL.lean,Recheck.WdL.retainingExactly,
 checks/WdL.lean,Recheck.WdL.twoCompletions,
 checks/WdL.lean,Recheck.WdL.survives,"Quot.sound, propext"
@@ -1031,6 +1065,18 @@ checks/WdL.lean,Recheck.WdL.strengthOfWitness,
 checks/WdL.lean,Recheck.WdL.arbitraryLengths,
 checks/WdL.lean,Recheck.WdL.noEndlessRoute,"propext, Classical.choice, Quot.sound"
 checks/WdL.lean,Recheck.WdL.restartEverywhere,Classical.choice
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.literal,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.criterion,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.uniform,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.agreement,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.readings,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.aloneAllowed,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.jointTest,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.blocking,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.asPrinted,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.fromFirst,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.twoLines,
+checks/WeathersonStudy.lean,Recheck.WeathersonStudy.incomparable,
 checks/WittgensteinStudy.lean,Recheck.WittgensteinStudy.squareCount,"propext, Classical.choice, Quot.sound"
 checks/WittgensteinStudy.lean,Recheck.WittgensteinStudy.recoverNames,propext
 checks/WittgensteinStudy.lean,Recheck.WittgensteinStudy.coverEven,"propext, Classical.choice, Quot.sound"

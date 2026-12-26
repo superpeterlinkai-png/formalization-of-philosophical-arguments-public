@@ -1351,6 +1351,8 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B14　原样　一致**　受邀后拒绝仍可不到，赴宴可以到，未受邀状态消失。给定排序使新项都较差，也把两种不到区分开来。
 
+**现行回译**　受邀后能到也能不到，原来未受邀便自然缺席这一项已不在其中。若此人最喜欢未受邀，其次赴宴，最后谢绝，每个新选项都更差。只算到场与否无法复原偏好。
+
 ### Read.Velleman.reinforcement
 
 [对读与证明](systems/parallel/Velleman.md#reinforcement)

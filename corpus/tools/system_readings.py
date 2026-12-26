@@ -413,8 +413,11 @@ def dataset():
     require(set(args) <= set(cards), "Missing reading in offline edition")
     print(len(articles), "essays,", len(chapters), "chapter IDs,", len(cards), "reader links")
     require(len(chapters) == 346 and set(by_line) <= cards.keys(), "Incomplete offline edition")
+    chapter_ids = {}
+    add_chinese(articles, cards, index, chapter_ids, snippet, WEB)
     supplement = supplementary(cards, index, snippet, WEB, LINK)
-    add_chinese(articles, cards, index, supplement['ids'], snippet, WEB)
+    require(chapter_ids.keys().isdisjoint(supplement['ids']), 'Overlapping reading IDs')
+    supplement['ids'].update(chapter_ids)
     require(len(supplement['ids']) == 4894, 'Reading inventory')
     return dict(articles=articles, cards=cards, index=index, **supplement,
                 files={p: "\n".join(lines(ROOT / p)) for p in sorted(sources)})

@@ -10,6 +10,8 @@ from commentary import commentary_chapters, HERE, ROOT, entries, notes, read_lin
 from check_corpus import require
 
 ESSAYS = {
+    "Weatherson": {"WeathersonStudy": "WeathersonStudy"},
+    "Analects": {"AnalectsStudy": "AnalectsStudy"},
     "Marx": {"MarxStudy": "MarxStudy"},
     "Leibniz": {"Leibniz": "Leibniz"},
     "Hume": {"Hume": "Hume"},
@@ -28,8 +30,8 @@ ESSAYS = {
     "Wittgenstein": {"WittgensteinStudy": "WittgensteinStudy", "Tractatus": "Tractatus"},
     "Carnap": {"CarnapExamples": "CarnapExamples", "Aufbau": "Aufbau"},
     "MacFarlane": {"MacFarlaneStudy": "MacFarlaneStudy", "Assess": "Assess"},
-    "Brandom": {"Brandom": "Brandom"},
-    "Velleman": {"Inquiry": "Inquiry"},
+    "Brandom": {"BrandomStudy": "BrandomStudy", "Brandom": "Brandom"},
+    "Velleman": {"VellemanStudy": "VellemanStudy", "Inquiry": "Inquiry"},
 }
 ALSO = {"Inquiry": ["Weatherson"]}
 EXTRA = {m: (a, doc) for a, collection in ESSAYS.items() for doc, mods in collection.items() for m in mods.split()}
@@ -153,6 +155,9 @@ def supplementary(cards, index, snippet, web, link):
                     cmd = "points"
                 elif dest.parent == ROOT / "systems" and dest.suffix == ".md":
                     cmd = "nav:" + dest.stem
+                elif dest.parent == ROOT.parent / "catalog" / "texts" and dest.suffix == ".md" and anchor:
+                    key = "../../catalog/texts/" + dest.name + "#" + anchor
+                    require(key in cards, str(path) + " " + url)
                 elif dest.suffix == ".lean":
                     key = files.get(str(dest) + "#" + anchor)
                     if not key and not anchor:

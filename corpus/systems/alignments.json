@@ -5731,7 +5731,7 @@
     "file": "arguments/Brandom.lean",
     "line": 629,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=100",
-    "location": "〈莱布尼茨与知觉的程度〉页 468，同一内容能否构成记忆",
+    "location": "〈莱布尼茨与知觉的程度〉页 468、470，知觉的来源与内容",
     "words": "memory",
     "gloss": "记忆",
     "context": "比较有来源但漏失内容和内容全同却来源不对的两种情形。",
@@ -5751,7 +5751,7 @@
     "context": "依布兰顿的解释，后来的知觉既要由先前的产生，又要把原有内容重现或分得更细。",
     "formula": "∀ {P C : Type} (G : P → P → Prop) (c : P → Batch C) (x y z : P), Develops G c x y → Develops G c y z → Sub (c x) (c z) ∧ (Develops G c x z ↔ G x z)",
     "back": "若中项承接首项、末项承接中项，末项已含首项的内容。末项算不算直接承接首项，恰好取决于前后两项间是否也有指定的产生关系。",
-    "limit": "把产生取为直接产生，未代莱布尼茨规定这种关系传递，也没有把知觉内容等同于一串自觉说出的句子。"
+    "limit": "这里特取直接产生。布兰顿在原刊页 469 明说产生可传递，容许中间几代未有发展，后来才察觉原来的知觉。依他所用的产生关系，前两次发展也保证首尾发展。"
   },
   {
     "author": "Brandom",
@@ -5776,7 +5776,7 @@
     "location": "《使之明晰》第三章页 192，布料的颜色",
     "words": "tinted window",
     "gloss": "有色玻璃窗",
-    "context": "甲知道玻璃无色，丙以为它有色。依甲的评定，丙的这项承诺会妨碍他援引隔窗看布料的乙来为颜色判断作保。",
+    "context": "甲认为玻璃无色，也认为丙把它当成有色的。依甲的评定，丙的这项承诺会妨碍他援引隔窗看布料的乙来为颜色判断作保。",
     "formula": "glass.entitled .judge .source .colour ∧ glass.endorse .judge .plain ∧ Clears glass conflicts .judge .listener .colour ∧ ¬ Route glass conflicts (fun x => x = .plain) .judge .source .listener .colour ∧ Route glass conflicts (fun _ => False) .judge .source .listener .colour",
     "back": "甲承认乙报色有资格，自己承认玻璃无色，归给丙的说法同颜色本身相容。列入无色这一必要条件时援引受阻，漏列时放行。",
     "limit": "只是三个人、三种内容的局部记录。漏列的对照用来发现简化模型可能犯的错，不是另给丙授权。"
@@ -5860,7 +5860,7 @@
     "location": "《使之明晰》第六章页 371–372",
     "words": "Benjamin Franklin walked",
     "gloss": "富兰克林走了路",
-    "context": "富兰克林和美国首任邮政总长在例句中可以互换。走路推出移动，移动却还有走路以外的方式。",
+    "context": "原文先把富兰克林换成美国首任邮政总长，再以双焦眼镜发明者说明单称词项的双向互换。走路推出移动，移动却还有走路以外的方式。",
     "formula": "∀ {X : Type} (a b : X), a = b → ∀ walk move : X → Prop, (∀ x, walk x → move x) → (∃ x, move x ∧ ¬walk x) → (∀ f : X → Prop, f a ↔ f b) ∧ (∀ x, walk x → move x) ∧ ¬ (∀ x, move x → walk x)",
     "back": "若两名已经给定同一对象，在外延框架里可正反替换。若走路必移动且有不靠走路移动者，谓词推论没有普遍逆向。",
     "limit": "从严格同一出发，未从替代行为中定义名称或证明有唯一指称。动而未走的见证是外加条件。"
@@ -5887,7 +5887,7 @@
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=342",
     "location": "《使之明晰》第八章页 606，条件 iv",
     "words": "entitlements",
-    "gloss": "有资格作出的主张",
+    "gloss": "承担承诺的资格",
     "context": "本人所负两项承诺互相冲突，却能如实报告其中一项承诺。",
     "formula": "∀ {P C : Type} (s : Score P C) (a b : P) (p q u : C), (s.commit a b p ↔ s.commit a b u) → (s.commit a b p ∧ s.commit a b q) → (s.commit a b q → ¬s.entitled a b p) → (s.commit a b p → ¬s.entitled a b q) → s.entitled a b u → s.commit a b u ∧ ¬s.entitled a b p ∧ ¬s.entitled a b q ∧ ¬(s.entitled a b u → s.entitled a b p)",
     "back": "按甲的记分，乙承担 p 当且仅当乙承担自述 u。若乙兼负 p、q 两项承诺，任一承诺都使乙失去另一项的资格，且乙有资格作此自述，那么乙承担 u，却既无 p 的资格也无 q 的资格。有资格自述不足以保证有资格承担 p。",
@@ -5902,7 +5902,7 @@
     "location": "《在说与做之间》第二讲附论页 61–63，开讲",
     "words": "The clock reads 5:05 now",
     "gloss": "钟现在指着五点零五分",
-    "context": "讲课时间早已订好，认出现在是五点零五分，才把原先的打算接到当下开讲这一行动上。",
+    "context": "讲课时间早已订好，认出钟现在指着五点零五分，才把原先的打算接到「我现在就讲」的意图上。",
     "formula": "∀ read : Nat → Nat, (∀ t, Activated (fun n => n = 305) read t ↔ t = 305) ↔ read 305 = 305 ∧ ∀ t, read t = 305 → t = 305",
     "back": "把五点零五记为第 305 分。若只靠这个读数激活打算，恰在规定时刻激活，等价于那时读对且别时不误报这个读数。",
     "limit": "固定一次日程的单向计时，略去日期、场所和说话人的辨认。激活仍不保证行动成功。"
@@ -5930,7 +5930,7 @@
     "location": "〈偏好的表达表达什么？〉页 36–37",
     "words": "airport",
     "gloss": "机场",
-    "context": "明早十点送朋友去机场和送孩子去河边是已经许下的两项诺言。各自可以履行，同一时刻却未必能够兼顾。",
+    "context": "我许诺明早十点送你去机场，仍能再许诺同一时刻送儿子去河边练赛艇。两处相距很远，两项各能履行却不能同履。许下第一项就没有资格再许第二项。",
     "formula": "∀ {S : Type} (p q : S → Prop) (x y : S), p x → q y → (∀ z, p z → ¬q z) → x ≠ y ∧ (∃ s, p s) ∧ (∃ s, q s) ∧ ¬ Performable p q",
     "back": "若有去机场的安排和去河边的安排而任何安排都不能同做两事，这两份安排不同，两事各可做到却不可同做。",
     "limit": "不可同做在这里由距离和时间概括成前提。公式没有说诺言本身不能同时许下，也没有解除其中任一项。"
@@ -5955,7 +5955,7 @@
     "file": "arguments/Brandom.lean",
     "line": 610,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Three_Essays_on_the_Metaphysics_of_Objec%20(1).pdf#page=18",
-    "location": "《对象和属性的形而上学三论》第一篇第 IV 节，页 17–21",
+    "location": "《对象和属性的形而上学三论》第一篇第 IV–V 节，页 17–21",
     "words": "unit of account",
     "gloss": "判定不相容时所用的同一单位",
     "context": "先后的两个指示词可以指回同一项。若各自所指确实具有相互排斥的性质，所指的单位就要分开。",
@@ -6028,7 +6028,7 @@
     "location": "《在说与做之间》页 142，后承定义前后",
     "words": "incoherent",
     "gloss": "不融贯",
-    "context": "加上每个不融贯集都含有限的不融贯部分这一约定，可从有限集间的持续性推到任意扩充。",
+    "context": "另约定一批句子不融贯，当且仅当其中有一批有限的句子已不融贯。由此可得任意扩充都保持不融贯。",
     "formula": "∀ {F : Type} (small I : Batch F → Prop), (∀ X, I X ↔ ∃ Y, small Y ∧ Sub Y X ∧ I Y) → Persists I",
     "back": "若任一集不融贯恰在它含某个小而不融贯的子集，那么所有扩充都保持不融贯。",
     "limit": "小可以限为有限。这里需要双向条件，且在同一个框架内说。附录三跨框架的紧致性问题另论。"
@@ -6112,7 +6112,7 @@
     "location": "同书第一章页 52，检查全部承诺",
     "words": "whole set of commitments",
     "gloss": "整套承诺",
-    "context": "改为每次重查全部承诺，先前由 A 排斥 B 的联系仍会使 B 失去资格。两种程序对新近重说的 A 判定不同。",
+    "context": "依作者提出的整套检查，若 A 排斥 B，先说谁都能查出 B 无资格。这个结果还没有判定重说的 A 自己无资格。",
     "formula": "∀ {A : Type} (f : A → A → Prop) (x y : A), f x y → Objection f (fun z => z = x ∨ z = y) ∧ Objection f (fun z => z = y ∨ z = x)",
     "back": "只要有 x 指向 y 的一项排斥，每次在全部承诺中重新寻找有向冲突，先后两种次序都能报告有问题。",
     "limit": "检出某处有错与确定最新一项无资格作出是两个判决。未推出原作者要的每项资格对称。"
@@ -6126,7 +6126,7 @@
     "location": "同书第二章布兰顿执笔，页 79，转引 Hlobil 2016 的推演",
     "words": "forces MO",
     "gloss": "迫使单调性成立",
-    "context": "条件句若能把加前提后的推论双向明说，再许自反和累积传递，便能把任意新增的一项送入原有前提。",
+    "context": "条件句若能把加前提后的推论双向明说，再许直接取用已列前提和累积传递，便能把任意新增的一项送入原有前提。",
     "formula": "∀ {S : Type} (R : (S → Prop) → S → Prop) (imp : S → S → S), Containment R → DD R imp → CT R → ∀ g a b, R g a → R (Add g b) a",
     "back": "包含、双向条件式规则和共用背景的单项切同时成立，那么任意添加一条前提不会丢掉原结论。",
     "limit": "只证明加一项。有限次可反复用，任意无限次的极限还要条件。R 为对象层关系，不用 Lean 自己的蕴涵替换。"
@@ -6140,7 +6140,7 @@
     "location": "同书第二章页 80，保守扩充的代价",
     "words": "forego CT",
     "gloss": "放弃全局累积传递",
-    "context": "以企鹅使通常的飞行推断失效为例。保留反例、自反及能明说推论的条件式，便须限制累积传递的适用。",
+    "context": "以企鹅使通常的飞行推断失效为例。保留反例、前提包含规则及能明说推论的条件式，便须限制累积传递的适用。",
     "formula": "∀ {S : Type} (R : (S → Prop) → S → Prop) (imp : S → S → S), Containment R → DD R imp → ∀ (g : S → Prop) (a b : S), R g a → ¬R (Add g b) a → ¬ CT R",
     "back": "原推论在添加某项后失效，在包含与条件式双向规则下，就不能再对这套关系无条件使用累积传递。",
     "limit": "给定扩充后确实保留成功和失败两件事。未证明书中具体演算的整个保守扩充定理。"
@@ -6179,7 +6179,7 @@
     "file": "arguments/Brandom.lean",
     "line": 388,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=69",
-    "location": "赫洛比尔《逻辑的理由，理由的逻辑》第五章注 16，参布兰顿 2025 年讲稿注 50",
+    "location": "赫洛比尔、布兰顿合著《逻辑的理由，理由的逻辑》第五章，赫洛比尔主笔，页 278 注 16，参布兰顿 2025 年讲稿注 50",
     "words": "context-mixing",
     "gloss": "合并两处推理背景",
     "context": "由可混合背景的切和自反，导出直接后承与两种保推论替换的等价。",
@@ -6238,7 +6238,7 @@
     "location": "普芬道夫讲座页 73、98，对照合著书页 244",
     "words": "Noncontradiction",
     "gloss": "不矛盾",
-    "context": "LP 允许 A 和非 A 都取中值。另须查不矛盾公式本身的取值，以及相反前提能否推出任意结论。",
+    "context": "LP 允许 A 和非 A 都取中值。此处查不矛盾公式本身的取值和相反前提能否推出任意结论。合著书第 244 页 另用结论列的删除规则表述后一原则的一个版本。",
     "formula": "(∀ x, Tolerant (inverse (both x (inverse x)))) ∧ (∃ x, Tolerant x ∧ Tolerant (inverse x) ∧ ¬ Tolerant .low) ∧ ¬ Strict (eitherV .mid (inverse .mid))",
     "back": "用强克莱尼三值表，公式 ¬(A ∧ ¬A) 在 LP 下总有指定值。却有一项与其否定同获指定值而低值结论未获指定值。在 K3 下中值的排中式未获指定值。",
     "limit": "LP 下公式有指定值不等于禁止同取两边，也不能推出爆炸规则。讲稿写不矛盾时须辨明所指。"
@@ -6266,7 +6266,7 @@
     "location": "《实践理性的可能性》第二版新导言页 4，参页 5",
     "words": "doesn’t represent it",
     "gloss": "并没有把它表象出来",
-    "context": "维勒曼把追求理解同解除困惑联系起来。这里考察行动者没有预先表象理解这一目标，动作仍能符合不断调整的自我描述的情形。",
+    "context": "维勒曼把追求理解同解除困惑联系起来。这里考察行动者没有预先表象理解这一目标，动作仍能符合随场合而异的自我描述的情形。",
     "formula": "∀ {S : Type} (d : S → Bool) (imagineGoal : S → Prop), (∀ s, ¬imagineGoal s) → (∃ s t, d s ≠ d t) → (∃ act, Directed d act ∧ ¬∃ s, imagineGoal s) ∧ ∀ act, Directed d act → ¬∃ k, ∀ s, act s = k",
     "back": "假定每个场合都未另行表象「理解」这一目标，且有两个场合的自我描述不同。就有一种能逐处符合描述的行动安排，仍没有哪个场合表象了该目标。凡逐处相符的安排，动作都不会处处固定不变。",
     "limit": "相符只作最低限度的试验。它没说明什么引起变化，没从没有明说目标推出行动无目的。"
@@ -6305,7 +6305,7 @@
     "file": "arguments/Velleman.lean",
     "line": 327,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=353",
-    "location": "〈实践知识札记〉页 346–349",
+    "location": "〈实践知识札记〉页 346–350",
     "words": "only by believing",
     "gloss": "只有通过相信",
     "context": "彼得·潘先说只有相信才能飞。故事接着让孩子们知道，一旦相信就能飞。",
@@ -6333,12 +6333,12 @@
     "file": "arguments/Velleman.lean",
     "line": 46,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=197",
-    "location": "同书第八章〈怎样分享一个意向〉页 190",
+    "location": "《实践理性的可能性》第八章〈怎样分享一个意向〉页 190",
     "words": "research fellowship",
     "gloss": "研究奖助职位",
-    "context": "申请研究奖助职位和申请访问教职都用得上这份履历。同一年兼任两职在例中行不通。",
+    "context": "修订履历时既可想争取研究奖助，也可想争取访问教职。例中同年无法同时得到两项。",
     "formula": "∀ {U : Type} (grant visit : U → Prop), (∃ u, grant u) → (∃ u, visit u) → (∀ u, grant u → ¬visit u) → (∀ g : Bool, ∃ u, if g then grant u else visit u) ∧ ¬∃ u, ∀ g : Bool, if g then grant u else visit u",
-    "back": "假定研究奖助职位和访问教职各有可取得的场合，且凡取得前一职位的场合都无法兼任后一职位。于是任挑其中一职，都能找到可任职的场合，却找不到同一场合使两职都能担任。",
+    "back": "假定两项各有取得的可能，得到研究奖助的场合都得不到访问教职。于是先挑任一项，都能找到实现的场合，却没有一个场合能使两项同时实现。",
     "limit": "没有替行动者决定哪些结果受他控制。知道不相容且要制定一致的计划，是从可行性到计划限制另需的条件。"
   },
   {
@@ -6350,7 +6350,7 @@
     "location": "同书第八章页 208",
     "words": "both of us",
     "gloss": "我们两个",
-    "context": "两人各自说要出门，或者由一方提议、另一方应允来决定散步。结果都是双方出门，撤去一句话便可看出另一句在各自安排中的作用。",
+    "context": "各自说要散步，或一人提出「你去我就去」、对方应允，都可能使两人出门。后一种说法把自己出门的条件系于对方现在也立下相应意向。撤去一句话，能看出另一句在各自安排中的作用。",
     "formula": "separate true true = conditional true true ∧ Mutual conditional ∧ ¬ Mutual separate ∧ ¬∃ p : Result → Prop, ∀ f, Mutual f ↔ p (f true true)",
     "back": "双方的话都有效时全都出门。抽走对方的那句话，自己是否仍出门在两种安排下不同。仅看完整情形的结果不能判定这种相依性。",
     "limit": "把条件依赖作为试验。还未要求双方各自表述这种共同的因果效力，因而不足以定义共享意向。"
@@ -6423,7 +6423,7 @@
     "context": "把自己的行动系于对方行动，或系于对方已作的承诺，会给两人的决定留下不同的余地。",
     "formula": "(∃ x y : Bool, (x = y ∧ y = x) ∧ x = true) ∧ (∃ x y : Bool, (x = y ∧ y = x) ∧ x = false) ∧ ∀ a b, ∃ z, Meets a b z ∧ ∀ u, Meets a b u → u = z",
     "back": "两人都且仅在对方做时才做，既可都做也可都不做。另把两人是否已作相应承诺给定，若各人行动恰随对方有无该承诺，行动组合就唯一。",
-    "limit": "只在承诺能预先判别时才有后半项。正文另问承诺若互相用来指定内容，怎样判断另一份是否同类。"
+    "limit": "双方行动同真同假，还没有谁先做的限制。若要各等对方先做，便遇到第 234 页所说无从开始的困难。后半项另把承诺是否相应设为可预先判别。"
   },
   {
     "author": "Velleman",
@@ -6431,7 +6431,7 @@
     "file": "arguments/Velleman.lean",
     "line": 110,
     "source": "https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=268",
-    "location": "同书第八章〈从自我到自我〉页 251",
+    "location": "《从自我到自我》第八章〈从自我到自我〉页 251",
     "words": "two different perspectives",
     "gloss": "两个不同的视角",
     "context": "分裂后两位继承者都能接续原来的预期。指称随后接续的那一位，在此失去单一的指向。",
@@ -6448,7 +6448,7 @@
     "location": "同书第四章〈作为道德情感的爱〉页 135",
     "words": "What about us?",
     "gloss": "我们之间呢？",
-    "context": "妻子同陌生人一起遇险时，她可以诉诸双方已有的责任。",
+    "context": "威廉斯例中，妻子同陌生人同时遇险。维勒曼认为丈夫应当先救妻子。他借雷尔顿的措辞，让妻子诉诸两人之间的承诺和依赖。",
     "formula": "∀ {P V : Type} (dignity : P → V) (history : P → Prop) (w s : P), dignity w = dignity s → history w → ¬history s → (¬∃ f : V → Prop, ∀ p, history p ↔ f (dignity p)) ∧ ∃ g : V → Prop → Prop, g (dignity w) (history w) ∧ ¬g (dignity s) (history s)",
     "back": "两人在人格价值这一标记上相同。只读它找不出谁与当事人有特定关系。把共同经历也给出便能分开。",
     "limit": "标记相同表示模型不按尊严分级。多了一项分别两人的根据，尚未作出应当先救谁的总裁决。"
@@ -6517,8 +6517,8 @@
     "source": "https://abstracta.journals.hhu.de/article/download/219/236#page=12",
     "location": "菲尔·克拉克〈不可逃避性与行动者的分析〉页 14",
     "words": "Local Search",
-    "gloss": "一次特定的寻找",
-    "context": "克拉克以寻找为例。每次寻找都有对象，两次所找的东西仍可各异。",
+    "gloss": "寻找某物须有找到该物的动机",
+    "context": "克拉克以寻找为例。每次寻找都得有找到某物的动机。校读只比较所找的对象，逐次都有，仍可能各异。",
     "formula": "∃ seek : Bool → Bool → Prop, (∀ x, ∃ y, seek x y) ∧ ¬ ∃ y, ∀ x, seek x y",
     "back": "可让两次寻找各有对象，又没有同一个对象两次都寻找。",
     "limit": "这是克拉克提出的量词疑问，不能据此断定维勒曼所说的共同动力不存在。两个寻找者即使找不同东西也可能同求理解自己的行为。"
@@ -6574,7 +6574,7 @@
     "location": "《道德相对主义的基础》增订版第三章页 36",
     "words": "self-referential role",
     "gloss": "把担当本角色的承诺也写入的角色",
-    "context": "服务员的角色要求担当这个角色的承诺。让承诺记录逐项变化，可查明承诺中所指的角色。",
+    "context": "维勒曼认为，真正的服务员至少有一部分举止出于担任这一角色的承诺。校读先查承诺所指是否恰是这个角色。",
     "formula": "∀ {A R : Type} (does : A → R → Prop) (asks : R → R) (a : A) (r : R), does a r → ((∀ avow, LivesRole does avow asks a r ↔ avow a r) ↔ asks r = r)",
     "back": "在已经做出相应行为时，对任意承诺记录，角色条件都与承担该角色相同，恰好要求所指回的是本角色。",
     "limit": "只有在所有记录都能试时才推出指向相同。此处没有把实际行为由承诺引出的因果要求做进去。"
@@ -6591,7 +6591,7 @@
     "context": "按三个固定对象和每次所放弃的另一项组成的六个描述，各试一次数值表示。",
     "formula": "∀ w a b c d : Nat, 0 < d → Trade w d a → Trade a d b → Trade b d c → c + 3*d = w ∧ c < w ∧ (¬∃ u : Prize → Nat, ∀ p q, Beats p q → u q < u p) ∧ ∃ r : Prize → Prize → Nat, ∀ p q, Beats p q → r q p < r p q",
     "back": "三次交易确实完成、每次收同一正费用，最后钱少三份。循环次序无法给三个对象各配一数来表示。若容许按所放弃者另定数值，三组比较却能一起表示。",
-    "limit": "收下钱是前提。偏好循环本身没推出他付过一次钱还愿意再付。六种描述能拟合记录，也可能失去跨场合的约束。"
+    "limit": "三次都肯付费是前提。偏好循环本身没推出付过一次钱还愿意再付。六种描述能拟合记录，也可能失去跨场合的约束。"
   },
   {
     "author": "Velleman",
@@ -6655,10 +6655,10 @@
     "file": "arguments/Velleman.lean",
     "line": 228,
     "source": "https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=75",
-    "location": "同书第四章页 62",
+    "location": "《道德相对主义的基础》第四章页 62",
     "words": "reportative evidential",
     "gloss": "标明传闻来源的语法形式",
-    "context": "把报告存在写进所断言的内容，便无法否认传闻的存在而保留消息为真的可能。",
+    "context": "把消息 p 和有人这样报告过的事实 r 一同断言，否认 r 就同整个断言冲突。单独的 p 仍有为真的可能。",
     "formula": "∀ {W : Type} (p r : W → Prop), Denies (fun w => p w ∧ r w) (fun w => ¬r w) ∧ ((¬Denies p (fun w => ¬r w)) ↔ ∃ w, p w ∧ ¬r w)",
     "back": "合取同报告不存在相冲突。单取 p 能避开这种冲突，当且仅当有事情如此但并无该报告的情形。",
     "limit": "只比真假条件。可否用一句“不对”直接反驳，另受当下谈论的事与发话责任约束。"
@@ -6672,7 +6672,7 @@
     "location": "交叉复查，Martina Faller〈转述的言语行为承诺〉2019 年作者稿例 2、19 和 §7",
     "words": "direct denials",
     "gloss": "对当前话题直接说不",
-    "context": "法勒区别第三方对消息内容的责任和转述者对证据的责任。转述者是否当即提出异议，也影响其从属承诺。",
+    "context": "法勒以例 19 说明，直接反驳针对所传的消息。她又区分第三方对消息的责任和转述者对证据的责任。转述者是否当即提出异议，也影响其从属承诺。",
     "formula": "(∀ d, record d .source .primary ∧ record d .teller .evidential ∧ ¬record d .teller .primary) ∧ record False .teller .dependent ∧ ¬record True .teller .dependent ∧ ¬∃ f : Prop → Prop, ∀ d, record d .teller .dependent ↔ f (record d .source .primary)",
     "back": "转述者无论是否当即表示异议，第三方对消息内容负原始责任，转述者对证据负责，不负原始责任。转述者未表示异议就有从属承诺，表示异议就没有。只看第三方是否负原始责任，决定不了转述者的从属承诺。",
     "limit": "后出的语用分析，限于指定的对话。没有把法勒的解释追记为维勒曼的原话，也没有按听说的消息定真假。"
@@ -6700,9 +6700,9 @@
     "location": "同书第五章页 98–99",
     "words": "path-dependent",
     "gloss": "要看从哪里出发，经过哪些改变",
-    "context": "两个群体经过共同学习，多理解了同一批行动。起点的差异还可能在所学范围之外留存。",
+    "context": "维勒曼说，生活方式即使日后趋同，结果也同各自走过的路有关。这里假设在两份记录中都补入同一批互相理解的关系，其中有些可以早已存在。",
     "formula": "∀ {P : Type} (a b learn : P → P → Prop), (∀ i j, Learn a learn i j ↔ Learn b learn i j) ↔ ∀ i j, ¬learn i j → (a i j ↔ b i j)",
-    "back": "两个起点都补上同样一组能理解的人际关系，结果相同恰好要求新增范围外原本就相同。",
+    "back": "两个起点都补上同一批关系，结果相同，恰好要求不在这批关系之内的各处原先就相同。",
     "limit": "设共同新增且不损失。作者允许不同社会从各自处境学到不同的东西，没有承诺这种共同课程一定存在。"
   },
   {
@@ -6728,9 +6728,9 @@
     "location": "《无价》第二章〈反对死亡权〉页 10–11",
     "words": "absent",
     "gloss": "缺席",
-    "context": "晚宴邀请使身体去留的选择变多，拒绝赴宴才可缺席。",
+    "context": "晚宴邀请让人能选择出席或缺席，却使他失去了原来无须作选择就可缺席的处境。",
     "formula": "∀ u : Dinner → Nat, u .absent > u .attend → u .attend > u .decline → (∀ b, available (fun a => a = .absent) b → available after b) ∧ available after true ∧ ¬ after .absent ∧ (∀ a, after a → u a < u .absent) ∧ ¬∃ f : Bool → Nat, ∀ d, u d = f (attends d)",
-    "back": "受邀后能到也能不到，已经不能不作答而缺席。若此人最喜欢未受邀，其次赴宴，最后拒绝，每个新选项都更差。只算到场与否无法复原偏好。",
+    "back": "受邀后能到也能不到，原来未受邀便自然缺席这一项已不在其中。若此人最喜欢未受邀，其次赴宴，最后谢绝，每个新选项都更差。只算到场与否无法复原偏好。",
     "limit": "本例限定可用的回应。未必所有人都如此排序，没有由此算出临床上应怎样做。"
   },
   {
@@ -6781,13 +6781,13 @@
     "file": "arguments/Velleman.lean",
     "line": 523,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=130",
-    "location": "《无价》〈前景中的人〉第三部分页 123–124",
+    "location": "《无价》〈前景中的人〉第三部分页 122–124",
     "words": "fourteen",
     "gloss": "十四岁",
-    "context": "同一个孩子在两种描述下，母亲可有不同的回顾态度。",
+    "context": "「十四岁时生下的孩子」和眼前亲自相识的这个孩子是同一人。两种想到孩子的方式，使母亲可以有不同的回顾态度。",
     "formula": "∀ {D P : Type} (child : D → P) (regret : D → Prop) (a b : D), child a = child b → regret a → ¬regret b → a ≠ b ∧ ¬∃ f : P → Prop, ∀ d, regret d ↔ f (child d)",
-    "back": "若两个描述同指一个孩子，母亲在前一个描述下后悔，后一个描述下并不后悔，两个描述必有别，后悔与否不能只由所指的孩子决定。",
-    "limit": "这并不把不后悔定义作爱。面对一次尚能作的选择与事后回顾也有分别。"
+    "back": "若两种呈现方式指向同一个孩子，母亲在前一种方式下后悔，在后一种方式下并不后悔，两种呈现方式必有别。后悔与否不能只由所指的孩子决定。",
+    "limit": "不后悔还没有说出爱或庆幸。第 124 页的母亲当初须决定要不要生一个孩子，日后因熟识这个孩子而有的爱还不能给当时的决定提供理由。"
   },
   {
     "author": "Velleman",
@@ -6868,7 +6868,7 @@
     "location": "《内在性质与组合原则》§3，条款 T",
     "words": "pairwise distinct things",
     "gloss": "彼此不同的事物",
-    "context": "检查两个位置的情形。位置代表不同事物，布尔值记录各位置的性质种类。",
+    "context": "检查两个位置的情形。两个位置代表构成世界的两件物，布尔值记录性质种类。作者允许它们另有真部分。",
     "formula": "(∀ a : Bool, (∃ x, x = a) ∧ ∃ y, AllowedPair a y) ∧ (∃ x y, AllowedPair x y) ∧ ¬ AllowedPair true false",
     "back": "两类各能单独出现，也各能有同伴，有可行的二物世界，指定的混合世界却被同类限制排除。",
     "limit": "单物世界允许任一种类。反例只针对从这些局部可能性推出混合世界的推论。没有穷尽兰顿和刘易斯的全套限制。"
@@ -6907,7 +6907,7 @@
     "file": "arguments/Weatherson.lean",
     "line": 457,
     "source": "https://brian.weatherson.org/quarto/posts/ttt/true-truer-truest.html",
-    "location": "《真、更真、最真》A4、A6 与 §6",
+    "location": "《真、更真、最真》§3 A1、A2、A4、A6、A7 及 §6",
     "words": "order inverting",
     "gloss": "颠倒比较的次序",
     "context": "改用原式 A4 双条件中从否定比较返回原比较的那一向，保留上下端点。",
@@ -6924,7 +6924,7 @@
     "location": "《作为不确定性的模糊性》§2，定义域疑难",
     "words": "a partial function",
     "gloss": "一个部分函数",
-    "context": "同一输入若有两个不同输出，便违背函数的单值要求。部分函数还容得下一处有输出，另一函数在那里没有定义。",
+    "context": "两个候选解释可以把同一个输入送到不同的同类型输出。若是部分函数，两者也可能只差某处有无定义。",
     "formula": "∃ f g : Bool → Option Bool, f ≠ g ∧ (∃ x, f x = some true ∧ g x = some true) ∧ ¬ Varies f g ∧ Varies f (fun _ => some false)",
     "back": "有两个不同的部分函数，在一个输入同真，在所有共同有定义的输入都不分歧。把第二个换成恒假函数就会有分歧。",
     "limit": "只检验同类型输出是否有异。函数的现实指称是否未定另需说明。"
@@ -6990,11 +6990,11 @@
     "theorem": "Read.Weatherson.morePeople",
     "file": "arguments/Weatherson.lean",
     "line": 585,
-    "source": "https://brian.weatherson.org/quarto/posts/possibility-frames/HoPF.html#quantifiers",
-    "location": "《亨伯斯通论可能性框架》§3，两人故事与直接指称的“我们”",
+    "source": "https://brian.weatherson.org/quarto/posts/possibility-frames/HoPF.html#sec-quant",
+    "location": "《亨伯斯通论可能性框架》§3，两人故事、“我们”与关系 I(x,@)",
     "words": "one of us",
     "gloss": "我们中的一员",
-    "context": "作者用墨丘西奥考查量词范围。这里把原来的“我们”固定到最初那段故事。",
+    "context": "作者用墨丘西奥考查量词范围。下文先谈“我们”，再用 @ 指原先的可能情形。这里用 d s 限定在原来那段故事里出场的人。",
     "formula": "∀ {W X : Type} (d : W → X → Prop) (s t : W) (r j m : X), (∀ z, d s z → z = r ∨ z = j) → d t m → (m ≠ r ∧ m ≠ j) → (¬∀ z, d t z → z = r ∨ z = j) ∧ (∀ z, d t z → d s z → z = r ∨ z = j)",
     "back": "新故事中多了不同于两人的第三者，因此“这里只有那两人”不再成立。限到原来那一群，仍无人超出二人。",
     "limit": "前提只给原范围的上界，未断言两人必在，也未定义模态量词或证明必然存在论。"
@@ -7232,7 +7232,7 @@
     "location": "《规范外在论》§§5.6–5.8，进食与无知",
     "words": "a hamburger",
     "gloss": "一个汉堡",
-    "context": "两位食客起初都不知道吃这只汉堡受到禁止。得知禁令后，只有一位改了主意。",
+    "context": "原例的食客即便知道吃肉有错也会照吃。这里另配一位若知道便会改吃别物的食客，比较两人在无知时的表现。",
     "formula": "∃ f g : Bool → Bool, f false = true ∧ f false = g false ∧ Sensitive f ∧ ¬ Sensitive g ∧ ¬ ∃ r : Bool → Prop, ∀ h, Sensitive h ↔ r (h false)",
     "back": "有两人在无知时都会吃，一人在知道后改变，一人不改。只凭无知时的反应，不存在能恰好识别这种差别的准则。",
     "limit": "反应表还没有给出无知在实际行动中所起的作用，尤其没有给出责备或免责的充分条件。"
@@ -7260,7 +7260,7 @@
     "location": "《规范外在论》§11.5，阿里埃拉的预测",
     "words": "a settled prediction",
     "gloss": "定下来的预测",
-    "context": "老虎队有 162 场球可打。韦瑟森先估它赢 76 场，又想每次刚定下来就往上加一场。",
+    "context": "例中老虎队恰打 162 场。阿里埃拉先估会赢 76 场。若她每次定下预测都因以往平均少估一场而再往上加一场，就会反复改报。",
     "formula": "∀ n, update n = 76+n ∧ (update n ≤ 162 ↔ n < 87) ∧ update n ≠ update (n+1)",
     "back": "从 76 开始，第 n 次上调后是 76 加 n。合乎 162 场上限恰在 n 小于 87 时，且没有一步与下一步相同。",
     "limit": "平均低估一场不等于每次都少估一场。反推只针对反复用同一条修正指令，不证明最初的预测正确。"
@@ -7358,7 +7358,7 @@
     "location": "《知识与人的关切》§8.5.1 页 215，回述页 201 的例子",
     "words": "after the second",
     "gloss": "第二次以后",
-    "context": "原文在第一次正面即停和第二次正面即停之间改了措辞。这里逐段计算后一规则允许继续的次数。",
+    "context": "第 201 页规定累计两次正面即停，C 说首掷后再有正面。第 215 页另提第二掷后再有正面。这里沿用同一停掷规则，数哪些前缀还能继续。",
     "formula": "∀ n, (∀ k, stillOpen 2 2 = 3 ∧ stillOpen (k+2) 2 < 2^(k+2)) ∧ (stillOpen n 2 = 2^n ↔ n ≤ 1)",
     "back": "两投后只余三种可继续的前缀。每个至少两投的长度都有停下的情形，所有前缀都能继续仅在长度为零或一时成立。",
     "limit": "所数的是还能投下一次。以后还投出正面另须该投掷序列确有正面。上界已足以检验原句的概率一断言。"
@@ -7400,7 +7400,7 @@
     "location": "《哲学期刊史》§1.8 表 1.6",
     "words": "weighted means",
     "gloss": "加权平均",
-    "context": "主题词分布按文章的主题权重混合，给出整篇文章的词频。这里用两篇文章考察从词频倒推主题的限度。",
+    "context": "主题词分布按文章的主题权重混合，给出模型对整篇文章词频的预测。这里用两篇文章考察从词频倒推主题的限度。",
     "formula": "∃ p q r s : Bool → Nat, p ≠ q ∧ r ≠ s ∧ p ≠ r ∧ p ≠ s ∧ (∀ x, weighted p q 3 1 x = weighted r s 4 0 x) ∧ (∀ x, weighted p q 1 3 x = weighted r s 0 4 x) ∧ (∀ f, f = p ∨ f = q ∨ f = r ∨ f = s → f true + f false = 4)",
     "back": "两套各含两个相异主题的词频表可以不是彼此换名，却给两篇文章逐词相同的重建值。各主题总量均为四。",
     "limit": "权重同样合计为四，略去共同分母。只谈重建公式，未比较文中实际拟合程序的先验、似然或样本外效果。"
@@ -7470,7 +7470,7 @@
     "location": "《服从与无限框架》§1，得知两项报告以后",
     "words": "strictly between",
     "gloss": "严格居间",
-    "context": "当两份报告不同，两个分配情形的后验权重都非零，得出合并后的范围。",
+    "context": "按正文讨论分歧的用法，限两份报告不同时检验严格居间。另需两种角色分配的后验权重都为正。",
     "formula": "∀ a b i j : Nat, a < b → 0 < i → 0 < j → (i+j)*a < i*a+j*b ∧ i*a+j*b < (i+j)*b",
     "back": "在共同尺度上，正权重平均严格大于小的报告而小于大的报告。",
     "limit": "先把分母乘过来。单凭居间还不能满足分别给定每人报告时都完全采信的要求。"
