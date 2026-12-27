@@ -4,11 +4,11 @@ namespace Read.Hume
     but leave open a second way of producing the effect. The comparison
     is between this regimentation and a deletion test. -/
 theorem otherSource :
-    ∃ (occurs follows : Bool → Prop),
-      occurs true ∧ follows true ∧ (∀ c, occurs c → follows c) ∧
-      ¬ occurs false ∧ follows false ∧ ¬ (¬ occurs false → ¬ follows false) := by
-  exact ⟨fun c => c = true, fun _ => True, rfl, trivial, fun _ _ => trivial,
-    Bool.false_ne_true, trivial, fun h => h Bool.false_ne_true trivial⟩
+    ¬ (∀ A B : Bool → Prop, A true → B true → (∀ i, A i → B i) →
+       (¬ A false → ¬ B false)) := by
+  intro rule
+  exact rule (fun i => i = true) (fun _ => True) rfl trivial
+    (fun _ _ => trivial) Bool.false_ne_true trivial
 
 /-- Treatise, Appendix 20–21. Relations among perceptions, perception
     of a real tie, and grouping them into one consciousness differ in
@@ -27,17 +27,17 @@ theorem appendix :
   rintro _ _ ⟨rfl,rfl⟩
   exact ⟨rfl, rfl⟩
 
-/-- T 3.2.2.10. Two conditional dispositions require an additional
-    basis for expecting co-operation. Hume appeals to mutually
-    signalled interest. No prior promise is among the premises. -/
-theorem rowers (l r : Prop) :
-    ((l → r) ∧ (r → l)) →
-    ((l ∨ r) ↔ (l ∧ r)) ∧
-    (∃ a b : Prop, (a → b) ∧ (b → a) ∧ ¬ a ∧ ¬ b) ∧
-    (∃ a b : Prop, (a → b) ∧ (b → a) ∧ a ∧ b) := by
-  rintro ⟨lr,rl⟩
-  exact ⟨⟨fun h => h.elim (fun x => ⟨x,lr x⟩) (fun y => ⟨rl y,y⟩), fun h => Or.inl h.1⟩,
-    ⟨False, False, id, id, id, id⟩, True, True, id, id, trivial, trivial⟩
+/-- T 3.2.2.10. Each acts on an expectation of the other’s conduct.
+    The two implications articulate the move from a common sense
+    of interest, mutually expressed and known, to coordinated action. -/
+theorem rowers (interest expressed expects pulls : Bool → Prop)
+    (aware : ∀ p : Bool, interest p → expressed (!p) → expects p)
+    (act : ∀ p : Bool, interest p → expects p → pulls p)
+    (common : ∀ p, interest p) (shown : ∀ p, expressed p) :
+    ∀ p, expects p ∧ pulls p := by
+  intro p
+  have h := aware p (common p) (shown (!p))
+  exact ⟨h, act p (common p) h⟩
 
 /-- Of the Original Contract, §24. Only the inference from *remaining*
     to free consent by remaining is under examination. Someone with no
@@ -99,27 +99,27 @@ theorem succession :
   simp
   exact or_left_comm
 
-/-- The 1745 defence. An epistemic classification is an extra claim,
-    as is denial of the causal maxim itself. -/
-theorem evidence :
-    ∃ holds direct proved probable : Nat → Prop,
-      (∀ i, direct i ∨ proved i → holds i) ∧
-      (∃ i, holds i ∧ probable i ∧ ¬ direct i ∧ ¬ proved i) ∧
-      (∃ i, ¬ holds i ∧ probable i) ∧ (∃ i, direct i) ∧ (∃ i, proved i) := by
-  refine ⟨fun i => i ≠ 0,fun i => i = 2,fun i => i = 3,fun i => i ≤ 1, ?_,
-    ⟨1,by decide,by decide,by decide,by decide⟩, ⟨0,by decide,by decide⟩,
-    ⟨2,rfl⟩,3,rfl⟩
-  intro i h
-  dsimp at *
-  omega
+/-- The 1745 defence, §§26–28. The writer accepts the causal maxim
+    on moral evidence while disputing a classification of its warrant. -/
+theorem evidence {J : Type} (accepts intuitive demonstrative moral : J → Prop)
+    (m : J) (a : accepts m) (e : moral m)
+    (i : ¬ intuitive m) (d : ¬ demonstrative m) :
+    (∃ j, moral j ∧ accepts j ∧ ¬ intuitive j ∧ ¬ demonstrative j) ∧
+    ¬ (∀ j, ¬ intuitive j → ¬ demonstrative j → ¬ accepts j) :=
+  ⟨⟨m,e,a,i,d⟩, fun charge => charge m i d a⟩
 
 /-- T 1.3.11. Count faces, then regroup by mark. -/
 def die : List Bool := [true,true,true,true,false,false]
 theorem faces :
-    die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧
-      (die.filter Bool.not).length = 2 ∧
-      ∃ heavy : Nat, 4*1 < 2*heavy := by
-  exact ⟨rfl,rfl,rfl,3,by decide⟩
+    die.length = 6 ∧ (die.filter id).length = 4 ∧
+    (die.filter Bool.not).length = 2 ∧
+    ∀ w : Nat, 0 < w →
+      (die.filter id).length * w - (die.filter Bool.not).length * w = 2*w ∧
+      0 < 2*w := by
+  refine ⟨rfl, rfl, rfl, ?_⟩
+  intro w hw
+  change 4*w - 2*w = 2*w ∧ 0 < 2*w
+  omega
 
 /-- T 1.3.15 rule 7. A temperature recorded as an integer on a
     constructed scale is pleasant through k, then painful. -/
@@ -213,8 +213,8 @@ theorem petition :
   omega
 
 /-- Assume simple majorities within the hundred counties, each with
-    a hundred voting representatives. Minimise the votes needed in the
-    51 winners in the no-tie case. -/
+    a hundred voting representatives. Exhibit a winning tally and a
+    lower bound on the product of two majorities. -/
 def votes : Nat → Nat := fun county => if county < 51 then 51 else 0
 def tally (f : Nat → Nat) : Nat → Nat
   | 0 => 0
@@ -293,16 +293,17 @@ end Read.Hume
 namespace Scope.Hume
 open Read.Hume
 
-/-- 把没有这一个原因，理解为一定没有相应结果。 -/
+/-- 在指定的另一个场合，把若无前者就无后者当作单向相随已经保证的结果。 -/
 theorem altered_otherSource : ¬ (
-    ∃ A B : Bool → Prop, A true ∧ B true ∧ (∀ i, A i → B i) ∧ ¬ A false ∧ B false ∧ (¬ A false → ¬ B false)) := by
-  rintro ⟨_,_,_,_,_,na,b,h⟩
-  exact h na b
+    (∀ A B : Bool → Prop, A true → B true → (∀ i, A i → B i) → (¬ A false → ¬ B false))) := by
+  exact Read.Hume.otherSource
 
-/-- 双方都以对方划桨为条件，就说两人已经都划了。 -/
+/-- 去掉双方都已表明共同利益并为对方所知这一项。 -/
 theorem altered_rowers : ¬ (
-    ∀ L R : Prop, (L → R) ∧ (R → L) → (L ∧ R) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ ¬ x ∧ ¬ y) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ x ∧ y)) := by
+    ∀ I S E P : Bool → Prop, (∀ p : Bool, I p → S (!p) → E p) → (∀ p, I p → E p → P p) → (∀ p, I p) → ∀ p, E p ∧ P p) := by
   intro h
-  exact (h False False ⟨id,id⟩).1.1
+  have result := h (fun _ => True) (fun _ => False) (fun _ => False)
+    (fun _ => False) (fun _ _ e => e) (fun _ _ e => e) (fun _ => trivial) true
+  exact result.1
 
 end Scope.Hume

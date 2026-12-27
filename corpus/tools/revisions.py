@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "684ea687f8b3ed2c654ba24ce2394b3d4f5e32041689b875924421d66c405ffd", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "246b477b57625b8710a097e5a8213ae02b38179f89f42bbefc2d907fa2f1c924", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -32,6 +32,16 @@ def check_reading(key, old, new, name, symbols=None, expanded=None):
     if row["chapter"] == "variant":
         require((symbols or old, expanded or new) == (row["old_explicit"], row["explicit"]),
                 key + " revised explicit signature")
+
+
+def check_control(key, previous, current):
+    """Keep the altered exercise on exactly the wording that was shown."""
+    row = revisions().get(key, {})
+    if "prior_test" in row:
+        require(previous != current and (previous, current) == (row["prior_test"], row["current_test"]),
+                key + " historical and current scope tests")
+    else:
+        require(previous == current, key + " unchanged scope test")
 
 
 def report():
@@ -78,11 +88,25 @@ def report():
            "1645 年 8 月 16 日伊丽莎白说，有的疾病能使人失去推理的能力，因而也失去享有合理满足的能力。"
            "原式改论能否照准则行动，漏了“因而”所引出的这层意思。1646 年 9 月笛卡尔谈盟友时特别说到"
            "守约有损才有赢得声誉的机会。相关的两条[对读](systems/parallel/Descartes.md)都照原信调整了前提。", "",
-           "## 休谟《自然宗教对话录》第二部", "",
+           "## 休谟的因果推断、信念和约定", "",
+           "[《人性论》](systems/Hume.md)第三卷第二篇把彼此知道已经表示的共同利益写在行动之前。"
+           "旧式只留下划桨动作之间的两个条件句。第一卷骰子的六个面上有两种图样，休谟要解释一项信念为何较强，"
+           "本次恢复原有的四面和两面及两股倾向相抵的计算。1745 年的辩护谈到对因果通则的确信，"
+           "原来另加的错误判断已移去。《人类理解研究》第七节所说的相继及其反事实改述又有各自的条件。", "",
+           "划桨和反事实两项均另有编辑设计的条件检验。新旧试式另存于版本记录中的 "
+           "`prior_test` 和 `current_test` 两栏，早先的判词仅指原题本的版本。", "",
+           "[《道德原则研究》附录一第 3 段](../catalog/texts/Hume.md#hum-023)从关切某种目的说到关切人类的幸福。"
+           "原式另设两位评判者，让他们在偏好上发生分歧。现在依原段标出休谟用来指明关切对象的理由，"
+           "即德性与恶行所趋向的分别是人类的幸福和苦难。证明取其中关于德性的一步。", "",
+           "## 《自然宗教对话录》第二部", "",
            "[第 7–9 段](https://davidhume.org/texts/d/2#9)从血液循环的几项推断谈到房屋及宇宙，又说到台阶与腿。"
            "克里安西斯承认两项推断的把握有高下，随即质疑把握较少的一项是否就只配称作猜测。"
            "旧式把斐罗的话改成可以移用一切性质的条件，漏掉了这个答复。"
            "[新式](../catalog/texts/Hume.md#hum-011)只把有无中间等级同克里安西斯的让步连起来。", "",
+           "## 维特根斯坦《伦理学讲演》", "",
+           "[讲演中的路](systems/parallel/Wittgenstein.md#routes)通往格兰切斯特。要尽快赶到那里，"
+           "这条路合适，意思可以说成它到得了那里，而且没有别的路能更快到达。"
+           "旧式把各条路所费的时间随意更换，转去讨论一条路能否始终最快，现已撤去这一步。", "",
            "## 马克思致查苏利奇的复信", "",
            "1881 年 3 月 8 日[发出的信](systems/Marx.md)说明《资本论》所述的运动起于私有制。"
            "俄国村社的土地起初共有。原式把西欧以外的地方一概另作一组，漏了马克思在信中说明限制的根据。"

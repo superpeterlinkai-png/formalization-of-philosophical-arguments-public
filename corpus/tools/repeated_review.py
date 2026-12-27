@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 from check_corpus import ROOT, require
-from revisions import check_reading, revisions
+from revisions import check_reading, revisions, check_control
 from commentary import read_lines, entries
 from numbered_review import NUMBERED_HASH
 from reader_review import archive
@@ -132,7 +132,9 @@ def paired(dest=None):
             require(f != changes[k]["altered"], k)
             f = changes[k]["altered"]
         require(r["source"] == path, k)
-        if r["version"] in {"control", "chapter"}:
+        if r["version"] == "control":
+            check_control(k, r["formula"], f)
+        elif r["version"] == "chapter":
             require(r["formula"] == f, k)
         else:
             check_reading(k, r["formula"], f, k if k.startswith("Read.") else entries()[k]["name"])

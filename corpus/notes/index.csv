@@ -4506,7 +4506,7 @@ HUM-019,20-Hume,5,过去吃过的面包,Roundtrip.Hume.noCertainForecast,推,《
 HUM-020,20-Hume,6,习惯使心灵期待火的热与雪的冷,Roundtrip.Hume.expectationWithoutSuccess,推,《人类理解研究》五第一部分，塞尔比－比格 §§36–38，回看四第二部分,https://www.gutenberg.org/cache/epub/9662/pg9662.txt,entries/20-Hume.md#hum-020
 HUM-021,20-Hume,6,习惯使心灵期待火的热与雪的冷,Roundtrip.Hume.expectationAndEvent,推,《人类理解研究》五第一部分，塞尔比－比格 §§36–38，回看四第二部分,https://www.gutenberg.org/cache/epub/9662/pg9662.txt,entries/20-Hume.md#hum-021
 HUM-022,20-Hume,10,有用的手段和切身关心的目的,Roundtrip.Hume.concernForEnds,推,《道德原则研究》附录一，以 But though reason 起首段及第五项 1.18–20,https://www.gutenberg.org/cache/epub/4320/pg4320.txt,entries/20-Hume.md#hum-022
-HUM-023,20-Hume,10,有用的手段和切身关心的目的,Roundtrip.Hume.sharedAssessment,推,《道德原则研究》附录一，以 But though reason 起首段及第五项 1.18–20,https://www.gutenberg.org/cache/epub/4320/pg4320.txt,entries/20-Hume.md#hum-023
+HUM-023,20-Hume,10,有用的手段和切身关心的目的,Roundtrip.Hume.concernForHumanHappiness,推,《道德原则研究》附录一，以 But though reason 起首段及第五项 1.18–20,https://www.gutenberg.org/cache/epub/4320/pg4320.txt,entries/20-Hume.md#hum-023
 HUS-001,21-Husserl,1,依次注意到的 A 至 F,Roundtrip.Husserl.orderAndCollection,推,《论数的概念》（1887），第 27 页,https://freidok.uni-freiburg.de/files/5870/J0WOc0RQw7a-b8b4/Husserl_Ueber_den_Begriff_der_Zahl.pdf#page=29,entries/21-Husserl.md#hus-001
 HUS-002,21-Husserl,2,每一步另取一项,Roundtrip.Husserl.freshAndExhaustive,析,《算术哲学》（1891）第六章，第 110 页,https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=126,entries/21-Husserl.md#hus-002
 HUS-003,21-Husserl,3,四个苹果和第四个苹果,Roundtrip.Husserl.countAndLast,例,《算术哲学》第一编附录，第 196 页,https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=212,entries/21-Husserl.md#hus-003

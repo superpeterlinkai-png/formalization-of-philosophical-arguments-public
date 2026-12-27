@@ -27,18 +27,19 @@ theorem rows (r b : Bool) :
     · exact fun _ => ⟨.red,rfl⟩
     · exact fun h => False.elim (h ⟨rfl,rfl⟩)
 
-/-- Travel times to the fixed destination and which routes meet a relative standard. -/
-def shortest {A : Type} (t : A → Nat) (p : A) := ∀ q, t p ≤ t q
+/-- Lecture on Ethics. The destination and the aim of reaching it in
+    the shortest time fix what counts as the right way in this use. -/
+def quickestWay {R : Type} (leadsThere : R → Prop) (time : R → Nat) (r : R) :=
+  leadsThere r ∧ ∀ q, leadsThere q → time r ≤ time q
 
-theorem routes (t : Bool → Nat) :
-    (∃ r, shortest t r) ∧ ¬ (∃ r, ∀ cost : Bool → Nat, shortest cost r) := by
+theorem routes {R : Type} (leadsThere : R → Prop) (time : R → Nat) (r : R) :
+    quickestWay leadsThere time r ↔
+    leadsThere r ∧ ¬ ∃ q, leadsThere q ∧ time q < time r := by
   constructor
-  · by_cases c : t true ≤ t false
-    · exact ⟨true,fun q => by cases q <;> omega⟩
-    · exact ⟨false,fun q => by cases q <;> omega⟩
-  · rintro ⟨r,h⟩
-    have fail := h (fun p => if p = r then 1 else 0) (!r)
-    cases r <;> contradiction
+  · rintro ⟨arrives, minimum⟩
+    exact ⟨arrives, fun ⟨q, there, faster⟩ => Nat.not_lt_of_ge (minimum q there) faster⟩
+  · rintro ⟨arrives, none⟩
+    exact ⟨arrives, fun q there => Nat.le_of_not_lt (fun h => none ⟨q, there, h⟩)⟩
 
 /-- A local consumer of tokens. The game specifies a separate item per successor. -/
 def pack {A : Type} : Nat → List A → Option (List A)

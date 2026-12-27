@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 from check_corpus import ROOT, require
-from revisions import check_reading, revisions
+from revisions import check_reading, revisions, check_control
 from review_rounds import LABEL, current, digest
 from system_readings import study
 
@@ -77,7 +77,7 @@ def reader(dest=None):
         require(r["author"] == row["author"], k)
         check_reading(k, row["formula"], r["formula"], k)
         require(r["file"] == row["source"] and digest("definition", r["file"])[:8] == row["definitions"], k)
-        require(edits.get(k, {}).get("altered", "") == row["altered"], k)
+        check_control(k, row["altered"], edits.get(k, {}).get("altered", ""))
         require(row["reviews"][0]["number"][0] == "MNP"[j % 3], k)
         if k in edits:
             require(row["reviews"][1]["number"][0] == "MNP"[(j + 1) % 3], k)

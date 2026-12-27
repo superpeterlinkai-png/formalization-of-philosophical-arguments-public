@@ -415,7 +415,7 @@ flowchart TD
 | [HUM-019](texts/Hume.md#hum-019) | [HUM-005](texts/Hume.md#hum-005) | [noCertainForecast](../corpus/chapters/Hume.lean#L220) |
 | [HUM-020](texts/Hume.md#hum-020) | [HUM-005](texts/Hume.md#hum-005) | [expectationWithoutSuccess](../corpus/chapters/Hume.lean#L233) |
 | [HUM-021](texts/Hume.md#hum-021) | [HUM-020](texts/Hume.md#hum-020) | [expectationAndEvent](../corpus/chapters/Hume.lean#L247) |
-| [HUM-023](texts/Hume.md#hum-023) | [HUM-022](texts/Hume.md#hum-022) | [sharedAssessment](../corpus/chapters/Hume.lean#L271) |
+| [HUM-023](texts/Hume.md#hum-023) | [HUM-022](texts/Hume.md#hum-022) | [concernForHumanHappiness](../corpus/chapters/Hume.lean#L271) |
 | [HUS-020](texts/Husserl.md#hus-020) | [HUS-019](texts/Husserl.md#hus-019) | [shiftingProfiles](../corpus/chapters/Husserl.lean#L259) |
 | [HUS-022](texts/Husserl.md#hus-022) | [HUS-010](texts/Husserl.md#hus-010) · [HUS-011](texts/Husserl.md#hus-011) | [restrictedClaim](../corpus/chapters/Husserl.lean#L285) |
 | [HUS-023](texts/Husserl.md#hus-023) | [HUS-021](texts/Husserl.md#hus-021) · [HUS-010](texts/Husserl.md#hus-010) | [presentAndPossible](../corpus/chapters/Husserl.lean#L296) |

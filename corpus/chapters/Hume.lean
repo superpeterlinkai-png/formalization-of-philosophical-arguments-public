@@ -266,15 +266,14 @@ theorem concernForEnds {A Z : Type} (U : A → Z → Prop) (C : Z → Prop) (P :
   exact Classical.byContradiction fun none =>
     indifferent a (fun z u c => none ⟨z,u,c⟩) p
 
--- HUM-023. Morals, Appendix I. An observer comparison. The first
--- observer's preference is given, not deduced from usefulness alone.
-theorem sharedAssessment {A Z : Type} (U : A → Z → Prop) (C D : Z → Prop)
-    (P Q : A → Prop) (a : A)
-    (i : ∀ x, (∀ z, U x z → ¬ C z) → ¬ P x)
-    (j : ∀ x, (∀ z, U x z → ¬ D z) → ¬ Q x)
-    (p : P a) (d : ∀ z, U a z → ¬ D z) :
-    (∃ z, U a z ∧ C z ∧ ¬ D z) ∧ P ≠ Q := by
-  obtain ⟨z,u,c⟩ := concernForEnds U C P i a p
-  exact ⟨⟨z,u,c,d z u⟩,fun h => j a d (h ▸ p)⟩
+-- HUM-023. Morals, Appendix I.3. U tracks the ends in view in the
+-- favourable assessment of virtue. Hume identifies the benefit here.
+theorem concernForHumanHappiness {A Z : Type} (U : A → Z → Prop) (C H : Z → Prop)
+    (P : A → Prop) (a : A)
+    (indifferent : ∀ x, (∀ z, U x z → ¬ C z) → ¬ P x)
+    (benefit : ∀ z, U a z → H z) (prefers : P a) :
+    ∃ z, U a z ∧ H z ∧ C z := by
+  obtain ⟨z, u, c⟩ := concernForEnds U C P indifferent a prefers
+  exact ⟨z, u, benefit z u, c⟩
 
 end Roundtrip.Hume

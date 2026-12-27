@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 from check_corpus import ROOT, require
-from revisions import check_reading
+from revisions import check_reading, check_control, revisions
 from commentary import entries, notes
 from system_readings import study
 
@@ -83,7 +83,8 @@ def sample(dest=None):
             check_reading(k, r["formula"], form, k if k.startswith("Read.") else entries()[k]["name"])
             require(r["definitions"] == digest("glossary", file)[:7], n)
             if r["switch"]:
-                require(r["switch"] in expected and r["changed"] == study()[1][r["id"]]["altered"], n)
+                require(r["switch"] in expected, n)
+                check_control(k, r["changed"], study()[1][k]["altered"])
             else:
                 require(not r["changed"] and len(originals(r)) == 2, n)
             trials[n] = r, r["switch"] == group
@@ -134,13 +135,16 @@ def report(rows):
                 continue
             k = r["id"]
             form, now, href, _, _ = current(k)
-            doc += [f"### {k}", "", f"[对读与证明]({href})", "", "~~~text", form, "~~~", "",
+            doc += [f"### {k}", "", f"[对读与证明]({href})", "", "~~~text", r["formula"], "~~~", "",
                     "**当时的回译**　" + r["back"], ""]
             if r["switch"]:
                 doc += ["**另一次呈现所用的改式**", "", "~~~text", r["changed"], "~~~", ""]
             for t in r["reviews"]:
                 variant = "改式" if t["number"][0] == r["switch"] else "原样"
                 doc += [f"**{t['number']}　{variant}　{LABEL[t['verdict']]}**　{t['reason']}", ""]
+            if k in revisions():
+                doc += ["[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为", "",
+                        "~~~text", form, "~~~", ""]
             if now != r["back"]:
                 doc += ["**现行回译**　" + now, ""]
     return "\n".join(doc)

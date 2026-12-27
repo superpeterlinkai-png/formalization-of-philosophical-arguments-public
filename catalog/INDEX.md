@@ -307,7 +307,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | HUM-022 | [Preference requires some concern for the end](texts/Hume.md#hum-022) | Appendix I, paragraph beginning “But though reason” | [`concernForEnds`](../corpus/chapters/Hume.lean#L262) |
-| HUM-023 | [Agreement about tendencies and disagreement in preference](texts/Hume.md#hum-023) | Appendix I, same paragraph on reason and humanity | [`sharedAssessment`](../corpus/chapters/Hume.lean#L271) |
+| HUM-023 | [Concern for the happiness of mankind](texts/Hume.md#hum-023) | Appendix I, ¶3 (M App1.3, SBN 286) | [`concernForHumanHappiness`](../corpus/chapters/Hume.lean#L271) |
 
 ## Edmund Husserl · Über den Begriff der Zahl
 

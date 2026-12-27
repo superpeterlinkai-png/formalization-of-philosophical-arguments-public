@@ -20,9 +20,21 @@
 
 1645 年 8 月 16 日伊丽莎白说，有的疾病能使人失去推理的能力，因而也失去享有合理满足的能力。原式改论能否照准则行动，漏了“因而”所引出的这层意思。1646 年 9 月笛卡尔谈盟友时特别说到守约有损才有赢得声誉的机会。相关的两条[对读](systems/parallel/Descartes.md)都照原信调整了前提。
 
-## 休谟《自然宗教对话录》第二部
+## 休谟的因果推断、信念和约定
+
+[《人性论》](systems/Hume.md)第三卷第二篇把彼此知道已经表示的共同利益写在行动之前。旧式只留下划桨动作之间的两个条件句。第一卷骰子的六个面上有两种图样，休谟要解释一项信念为何较强，本次恢复原有的四面和两面及两股倾向相抵的计算。1745 年的辩护谈到对因果通则的确信，原来另加的错误判断已移去。《人类理解研究》第七节所说的相继及其反事实改述又有各自的条件。
+
+划桨和反事实两项均另有编辑设计的条件检验。新旧试式另存于版本记录中的 `prior_test` 和 `current_test` 两栏，早先的判词仅指原题本的版本。
+
+[《道德原则研究》附录一第 3 段](../catalog/texts/Hume.md#hum-023)从关切某种目的说到关切人类的幸福。原式另设两位评判者，让他们在偏好上发生分歧。现在依原段标出休谟用来指明关切对象的理由，即德性与恶行所趋向的分别是人类的幸福和苦难。证明取其中关于德性的一步。
+
+## 《自然宗教对话录》第二部
 
 [第 7–9 段](https://davidhume.org/texts/d/2#9)从血液循环的几项推断谈到房屋及宇宙，又说到台阶与腿。克里安西斯承认两项推断的把握有高下，随即质疑把握较少的一项是否就只配称作猜测。旧式把斐罗的话改成可以移用一切性质的条件，漏掉了这个答复。[新式](../catalog/texts/Hume.md#hum-011)只把有无中间等级同克里安西斯的让步连起来。
+
+## 维特根斯坦《伦理学讲演》
+
+[讲演中的路](systems/parallel/Wittgenstein.md#routes)通往格兰切斯特。要尽快赶到那里，这条路合适，意思可以说成它到得了那里，而且没有别的路能更快到达。旧式把各条路所费的时间随意更换，转去讨论一条路能否始终最快，现已撤去这一步。
 
 ## 马克思致查苏利奇的复信
 
@@ -69,10 +81,16 @@
 | 逐项对读 | 伊丽莎白致笛卡尔，1645 年 8 月 16 日，AT IV 268–270 | [失去推理能力的病况](systems/parallel/Descartes.md#illness) | [`illness`](systems/arguments/Descartes.lean#L53) |
 | 逐项对读 | 《方法谈》第三部分，AT VI 24–25 | [旅人在林中逐次决定前行方向](systems/parallel/Descartes.md#losttraveller) | [`lostTraveller`](systems/arguments/Descartes.lean#L5) |
 | 逐项对读 | 1618 年《音乐提要》开篇，Cousin 编法译本，卷 V | [能谱成的悲伤曲调](systems/parallel/Descartes.md#sadair) | [`sadAir`](systems/arguments/Descartes.lean#L75) |
+| 逐项对读 | 1745 年《一位绅士致爱丁堡友人书》§26，回应第二项指控，第 426–427 页 | [辩护者肯定的命题和所据证据](systems/parallel/Hume.md#evidence) | [`evidence`](systems/arguments/Hume.lean#L104) |
+| 逐项对读 | 《人性论》T 1.3.11.6、12–13，SBN 125–130 | [骰子的刻面与图样](systems/parallel/Hume.md#faces) | [`faces`](systems/arguments/Hume.lean#L113) |
+| 逐项对读 | 《人类理解研究》VII，第二部，§60 | [原因的第一种定义及其改述](systems/parallel/Hume.md#othersource) | [`otherSource`](systems/arguments/Hume.lean#L6) |
+| 逐项对读 | 《人性论》III.ii.2，T 3.2.2.10，SBN 490 | [共同利益的表示、预期与动桨](systems/parallel/Hume.md#rowers) | [`rowers`](systems/arguments/Hume.lean#L33) |
 | 逐项对读 | 《形式逻辑与先验逻辑》§31，1929 年，第 83–85 页 | [用虚概念作中间演算的条件](systems/parallel/Husserl.md#definite) | [`definite`](systems/arguments/Husserl.lean#L391) |
 | 逐项对读 | 《危机》附文三《几何学的起源》，Hua VI，第 375–377 页 | [传下的书面前提与重新取得明见](systems/parallel/Husserl.md#recover) | [`recover`](systems/arguments/Husserl.lean#L132) |
 | 逐项对读 | 1881 年 3 月 8 日致维·伊·查苏利奇，法文复信，参见 MEW 19，242–243 | [西欧的转变与俄国村社的土地共有](systems/parallel/Marx.md#commune) | [`commune`](systems/arguments/Marx.lean#L105) |
+| 逐项对读 | 〈伦理学讲演〉英文本，往格兰切斯特的路，电子本 PDF 第 8 页 | [去格兰切斯特的路与赶到那里的用时](systems/parallel/Wittgenstein.md#routes) | [`routes`](systems/arguments/Wittgenstein.lean#L35) |
 | HUM-011 | 《自然宗教对话录》II.7–9 | [克里安西斯对斐罗的答话](notes/entries/20-Hume.md#hum-011) | [`limitsOfTransfer`](chapters/Hume.lean#L131) |
+| HUM-023 | 《道德原则研究》附录一，第 3 段 | [由有用而追溯至人类幸福](notes/entries/20-Hume.md#hum-023) | [`concernForHumanHappiness`](chapters/Hume.lean#L271) |
 | 校记 | 《道德相对主义的基础》III.2，第 49 页，IV，第 69 页 | [行动者预期的读法和目光的朝向](notes/companion/Inquiry.md#s2) | [`direction`](notes/checks/Inquiry.lean#L42) |
 | 校记 | 《道德相对主义的基础》IV，第 69 页 | [第一次注意到对方](notes/companion/Inquiry.md#s3) | [`firstNotice`](notes/checks/Inquiry.lean#L56) |
 | 校记 | 《道德相对主义的基础》IV，第 69 页 | [应邀看去](notes/companion/Inquiry.md#s4) | [`invited`](notes/checks/Inquiry.lean#L67) |

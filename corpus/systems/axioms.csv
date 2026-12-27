@@ -138,8 +138,8 @@ Read.Hume.innocentPreferences,propext
 Read.Hume.recalled,"propext, Classical.choice, Quot.sound"
 Read.Hume.ink,"propext, Classical.choice, Quot.sound"
 Read.Hume.succession,propext
-Read.Hume.evidence,"propext, Classical.choice, Quot.sound"
-Read.Hume.faces,
+Read.Hume.evidence,
+Read.Hume.faces,"Classical.choice, propext, Quot.sound"
 Read.Hume.heat,"propext, Classical.choice, Quot.sound"
 Read.Hume.assistance,
 Read.Hume.diminishing,"Classical.choice, propext, Quot.sound"
@@ -354,7 +354,7 @@ Scope.Russell.altered_twoTimes,
 Scope.Russell.altered_stimulus,
 Read.Wittgenstein.twice,"propext, Classical.choice, Quot.sound"
 Read.Wittgenstein.rows,
-Read.Wittgenstein.routes,"propext, Classical.choice, Quot.sound"
+Read.Wittgenstein.routes,
 Read.Wittgenstein.slabs,"Quot.sound, propext"
 Read.Wittgenstein.squares,
 Read.Wittgenstein.family,"Classical.choice, propext, Quot.sound"

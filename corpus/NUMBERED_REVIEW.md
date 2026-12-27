@@ -37,11 +37,11 @@
 | [笛卡尔](notes/entries/17-Descartes.md) | 44 | 44 | 0 | 0 | 0 |
 | [斯宾诺莎](notes/entries/18-Spinoza.md) | 134 | 134 | 0 | 0 | 3 |
 | [莱布尼茨](notes/entries/19-Leibniz.md) | 23 | 23 | 0 | 0 | 0 |
-| [休谟](notes/entries/20-Hume.md) | 23 | 23 | 0 | 0 | 3 |
+| [休谟](notes/entries/20-Hume.md) | 23 | 23 | 0 | 0 | 5 |
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 473 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 475 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 

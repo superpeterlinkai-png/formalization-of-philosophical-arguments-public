@@ -4,173 +4,215 @@
 
 ## 射影几何的条件和测量所用的假定
 
-1897 年[《几何学基础论》§§141–142、209](<https://www.gutenberg.org/cache/epub/52091/pg52091.txt>) 分别讨论经验外物、用图形表示空间关系和实际测量所需的条件。倘若我们能经验到若干并存、有别又相互关联的东西，就得有某种使它们彼此外在的形式。罗素试从这一点取得射影几何的一组条件。做起测量，还须问尺子能否自由移动，移动时有什么算保持了。同是谈维数，要求维数是有限的整数，在书里与测量可能的条件相联；说维数恰好是三，则同平行公理一道留给对实际空间的调查。
+1897 年[《几何学基础论》§§141–142、209](<https://www.gutenberg.org/cache/epub/52091/pg52091.txt>) 把经验中一个熟悉的事实放在证明的开头。我们能经验到若干并存、有别又相互关联的东西，因而须有某种使它们彼此外在的形式。罗素认为，外在性无论取什么形式，都要满足射影几何中有关齐性、维数和直线的三条公理。仅据这三条，欧氏空间和非欧空间都还可能。要辨别实际空间是哪一种，就得引入量。
 
-到[1903 年《数学的原则》（The Principles of Mathematics）序言、第一章](<https://people.umass.edu/klement/pom/pom.html>)，问题的落点有了变化。若换一套对象，只要规定的关系仍成立就能照样推演，纯数学所说的可以是带条件的整个推论。拿实际空间去充当这个推论的一例，要另有理由。这样就有了两路工作。一路把各科用到的概念逐步追到少数逻辑概念，查看从少数原则能推出什么。另一路把不能再靠定义引出的概念本身说明白。罗素在序言里就为这两件事的把握程度分别措辞。后来他在[〈逻辑原子主义〉1924 年开头数页](<https://sites.ualberta.ca/~francisp/NewPhil448/RussellLogicalAtomism1924.pdf#page=2>) 回顾念几何时对证明的疑虑、在剑桥读康德和黑格尔的经历。回顾里已经知道自己后来选择了哪条路。读 1897 年的证明，仍得按当时那套关于经验条件的要求来读。
+把两点当作一个图形一同移动，它们间的距离须保持不变。罗素把距离公理、自由移动和维数为有限整数列作测量之所以可能的先天条件。实际拿什么作尺，要靠经验认出近于刚性的物体。至于维数恰好是三，或平行公理适用于我们的空间，属于调查和测量的结果。
+
+[1903 年《数学的原则》（The Principles of Mathematics）序言、第一章](<https://people.umass.edu/klement/pom/pom.html>) 规定，纯数学命题说的是整个条件关系。换一套对象，只要规定的关系仍成立就能照样推演。拿实际空间来作例，还须有理由断定它满足这些条件。序言把两项工作分开。第二至七部分把数学概念追到少数逻辑概念，把定理追到少数逻辑原则。罗素相信这部分可以有数学证明的精确性，严格的符号推演则留给拟作的第二卷。第一部分要说明推到尽头时那些不能再定义的概念。分析让人知道必须有这样的东西，要使人像熟悉红色或菠萝的滋味那样认出它们来，又是另一层工夫。罗素说这项哲学工作自己只举出了做法的样例。他在[1924 年〈逻辑原子主义〉开头](<https://sites.ualberta.ca/~francisp/NewPhil448/RussellLogicalAtomism1924.pdf#page=2>) 又从早年学几何时对证明的疑虑讲起，回顾在剑桥读康德和黑格尔的经历。
 
 ## 从个体概念到单子
 
 [1900 年《莱布尼茨哲学述评》序言](<https://russell-j.com/cool/CEPL_1900.pdf#page=14>) 讲了一次重排。罗素原先读到单子，觉得这套学说离奇。后来读到《形而上学谈》及莱布尼茨同阿尔诺讨论个体概念的通信，他看出一条从几项似乎并不出奇的主张走到单子的路。于是他给自己的书另定次序。先讲哪些话可以是真的，一个主词怎样可以在不同时刻有不同的性质，再讲哪一种东西称得上实体。要读到颇后面，才看到通常人们一讲莱布尼茨就介绍的单子。
 
-[第 4 页 §4](<https://russell-j.com/cool/CEPL_1900.pdf#page=28>) 列出五条。命题有主词和谓词。有的主词能有在不同时刻存在的性质。真命题中不在特定时间断定存在的，罗素归作必然且分析的，在特定时间断定存在的则归作偶然且综合的，后者依赖目的因。我是实体。知觉给我关于自身及自身状态以外的存在者的知识。罗素明说其中有些连莱布尼茨也未必自觉当作前提。他想证明头一条同末两条之间有抵牾，凭此判断究竟该舍掉哪些成见。
+[第 4 页 §4](<https://russell-j.com/cool/CEPL_1900.pdf#page=28>) 列出五条。命题有主词和谓词。一个主词可以具有在不同时刻存在的性质，这种主词就叫作实体。真命题中不在特定时间断定存在的，罗素归作必然且分析的，在特定时间断定存在的则归作偶然且综合的，后者依赖目的因。自我是实体。知觉给我关于自身及自身状态以外的存在者的知识。罗素明说其中有些连莱布尼茨也未必自觉当作前提。他想证明头一条同末两条之间有抵牾，凭此判断究竟该舍掉哪些成见。
 
-这份清单能使读者把罗素的解说当作可争论的主张来查。[莱布尼茨章](Leibniz.md) 里一封信追问，连亚当的一切遭际都有根据，是否就只能如此发生。那里的分析要说清从包含关系到必然性的一步，罗素这份清单预先把几种命题排成了组。两份材料各能让人发现另一份略过的困难。到 [1959 年《我的哲学发展》第二章第 24–25 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=29>)，他还请读者借单子想一想空间。我的视野里面可以极为辽阔，这一场知觉的发生在物理世界里却只占极小一处。两种空间需怎样对应，他愿意借这个比拟来讲。要说明这种对应怎样发生，他却要靠因果过程。
+从这里到单子，还得说明何以有许多实体，以及何以最终的单位不可再分。罗素在[§§52–54，第 101–104 页](<https://russell-j.com/cool/CEPL_1900.pdf#page=125>) 区分莱布尼茨这套学说中的逻辑次序和证明次序。照他的重构，先有许多实体，共同性状的重复构成广延，再抽去对这些实有事物的依赖，添入秩序，得到空间。证明时却从物体有广延这一事实入手。既是重复，就有许多被重复者。若每个被重复者都还只是聚集而成的，聚集体赖以实有的真正单位就仍待说明。罗素的异议也落在这个次序上。他认为，说物体有广延，已经说它占了若干空间。由广延回头说明空间，先用到了本来要说明的东西。
+
+第三条也牵涉他读阿尔诺通信所得的区分。[阿尔诺担心](Leibniz.md)，既已选定亚当，后代的一切遭际岂不也随之固定了。莱布尼茨把这一个亚当的完整概念放回上帝所选的整套秩序中，仍许相反的事本身无矛盾。罗素把在具体时刻断定存在的真命题归入偶然命题，再追问目的因在选取这套秩序时做了什么。多年后，[《我的哲学发展》第二章第 24–25 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=29>) 借单子另作一比。我的视野可以极其辽阔，这一场知觉的发生在物理世界中却只占极小一处。要说明两种空间怎样对应，此时他诉诸因果过程。
 
 ## 「甲大于乙」中关系的方向
 
-[《数学的原则》第二十六章 §§212–215](<https://people.umass.edu/klement/pom/pom.html#sec212>) 考察「甲大于乙」同「乙大于甲」的差别。[§214](<https://people.umass.edu/klement/pom/pom.html#sec214>) 先试着给两项各配一种性质。仅说两项的量不同，仍看不出哪一项大。比较两个量，比较又有了方向。干脆把甲的性质写成「大于乙」，在说明甲时已得提到乙。[§215](<https://people.umass.edu/klement/pom/pom.html#sec215>) 再试把大小之别归给甲乙组成的整体。换了次序，整体含有哪些成分一件也没变。为了让两个整体有别，又得承认各部分在里面的关系。这是罗素坚持关系不能一律消入一项的性质或一个整体的性质的一条来路。
+[《数学的原则》第二十六章 §§212–216](<https://people.umass.edu/klement/pom/pom.html#sec212>) 考察「甲大于乙」同「乙大于甲」的差别。[§214](<https://people.umass.edu/klement/pom/pom.html#sec214>) 检验他称为单子论的分析，给两项各配一种性质。仅说两项的量不同，仍看不出哪一项大。比较两个量，比较又有了方向。干脆把甲的性质写成「大于乙」，在说明甲时已得提到乙。[§215](<https://people.umass.edu/klement/pom/pom.html#sec215>) 考察一元论的分析，把大小之别归给甲乙组成的整体。换了次序，整体含有哪些成分一件也没变。为了让两个整体有别，又得承认各部分在里面的关系。这是罗素坚持关系不能一律消入一项的性质或一个整体的性质的一条来路。
 
-[orderLoss](arguments/Russell.lean#L162) 只取那段反驳真用到的两项事实。甲乙两人合成的整体，调过来合还是同一个。比较在这两次却给出不同答案。因此不能靠问整体自身一个问题得到这次比较。可若拿有序对作整体，前提就撤掉了。罗素在 [§215](<https://people.umass.edu/klement/pom/pom.html#sec215>) 特意提到莱布尼茨观察比例时也看出了这个差别，还提醒读者，刚才所批评的整体说不能归给莱布尼茨。
+[orderLoss](arguments/Russell.lean#L162) 把第二种分析的困难写成一个条件推论。如果甲乙组成的整体在调换两项后仍是同一个整体，而甲大于乙为真、乙大于甲为假，就没有一种只属于整体的性质能表示这里的大于关系。用有序对可以区别甲乙和乙甲，代价正在于预先标出谁占哪一位。罗素在 [§215](<https://people.umass.edu/klement/pom/pom.html#sec215>) 说，莱布尼茨谈比时已经看出了不分前后项会损失什么，并把他同这一元论说法区分开来。到 [§216](<https://people.umass.edu/klement/pom/pom.html#sec216>)，结论关乎数学怎样说明次序。任何对不对称关系的分析，最后还得保留某种有方向的关系。
 
-他回忆走出一元论时还记了一次矫枉过正。[《我的哲学发展》第五章第 62–63 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=67>) 说，早先若发现一段证明数、点、时刻不实在的论证不成立，自己简直就要相信它们实在。后来找到一条不必设立这种对象的分析，才看清连反方向的推论也要小心。撤掉一项存在理由，没能证明那些东西不存在。他在这几页仍维护外在关系和多元论，也维护可以孤立查清一条真理的可能。对手的立场在这本回忆里有时被他写成笑话，不能据以给[黑格尔](Hegel.md)重写一套算术观。
+他回忆走出一元论时还记了一次矫枉过正。[《我的哲学发展》第五章第 62–63 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=67>) 说，早先若发现一段证明数、点、时刻不实在的论证不成立，自己简直就要相信它们实在。后来找到一条不必设立这种对象的分析，才看清连反方向的推论也要小心。撤掉一项存在理由，没能证明那些东西不存在。他在这几页仍维护外在关系和多元论，也维护可以孤立查清一条真理的可能。他在此处回忆自己当年所理解的黑格尔。关于定量和比的论证，见[黑格尔《逻辑学》](Hegel.md)。
 
 [§47](<https://people.umass.edu/klement/pom/pom.html#sec47>) 说，凡能成为思想对象，或能在真假命题里出现，或能当作一个来数的，都叫作「项」。关系也能作我们谈论的项。[§54](<https://people.umass.edu/klement/pom/pom.html#sec54>) 拆开「甲不同于乙」，列出甲、差异、乙。即使再把甲乙在关系中各居什么位置添进去，所得仍是一张表。差异怎样在原命题中把两项联系起来，罗素承认还说不清楚。
 
-[§51](<https://people.umass.edu/klement/pom/pom.html#sec51>) 举「我在街上遇到一个人」。到 [§56](<https://people.umass.edu/klement/pom/pom.html#sec56>)，句子简作「我遇到一个人」。遇到的是某个真人。概念「一个人」却不会沿街行走。1903 年的说法是，有种概念出现在命题中，会使整个命题关乎同这概念特别关联的东西。罗素为此逐项讨论所有、每一、任何、某个和那个所带来的差异。[§62](<https://people.umass.edu/klement/pom/pom.html#sec62>) 还特意说，遇到的那个人很确定，他本人却没作为一项进入这个命题。命题只断定一类具体遭遇当中发生了一次。到 1905 年罗素要改写的，是让「指称概念」担负这份工作的一套分析。
+[§51](<https://people.umass.edu/klement/pom/pom.html#sec51>) 举「我在街上遇到一个人」。到 [§56](<https://people.umass.edu/klement/pom/pom.html#sec56>)，句子简作「我遇到一个人」。遇到的是某个真人。概念「一个人」却不会沿街行走。1903 年的说法是，有种概念出现在命题中，会使整个命题关乎同这概念特别关联的东西。罗素为此逐项讨论 all、every、any、a、some 和 the 各自在指称上带来的差异。[§62](<https://people.umass.edu/klement/pom/pom.html#sec62>) 还特意说，遇到的那个人很确定，他本人却没作为一项进入这个命题。命题只断定一类具体遭遇当中发生了一次。到 1905 年罗素要改写的，是让「指称概念」担负这份工作的一套分析。
 
-从概念到类也别急着当成拿到一个独立的项。一面说到许多人，一面又把这些人的类作为一项来讨论，从前一用法转到后一用法也要给出理由。第十章 §§100–106 碰到一个会把做法逼到尽头的例子。若什么条件都能组成一个类，又一律能问每个类是不是自己的成员，就取恰好不收自身的那些类。它收自身，照条件便不能收。它不收，又正合条件。[§101](<https://people.umass.edu/klement/pom/pom.html#sec101>) 依次用谓词、类概念和类来陈述矛盾。讲到类时，他把刚说的结论收窄了一步。那些类不能合成一个再拿来作成员的类。至于能不能把它们作为多项一同说出，这个论证还没有排除。[弗雷格章](Frege.md) 另从两概念同外延的规则推出这个困难。一边拿值程作对象，一边试把多项当作一项，两份写法中引出问题的手续值得分开查。罗素在附录乙 §500 认为，所试的类型说似乎解决了第十章那个特定矛盾。随即又留下全体命题的类似困难。
+[§101](<https://people.umass.edu/klement/pom/pom.html#sec101>) 依次用谓词、类概念和类来陈述矛盾。一个类可以作为一项来谈，也可以就其许多成员而言。取那些作为一项时不属于自身诸成员的类，设它们又组成一类。这个新类本身若入选，依规定就不入选。若不入选，便正好合乎规定。罗素写到这里还把自己的结论修了一次。论证所排除的是把这些类合成一个还可以拿来作成员的类，仍留下把它们作为多项一同说出的可能。[弗雷格章](Frege.md) 另循值程的同一条件来追查这个矛盾。
 
-## 《威弗利》的作者与限定摹状词
+[附录乙 §500](<https://people.umass.edu/klement/pom/pom.html#sec500>) 另试全体命题。给一类命题 m，作出「m 中每个命题都真」这一命题。暂定不同的 m 总给出不同的命题。把这样构成而自身又不在相应 m 之内的那些命题收作 w。于是「w 中每个命题都真」若在 w 内，就不在 w 内，反过来也一样。罗素看到，若把等值的命题函数当作同一个，这个做法会失效。例如给 m 添上「m 中每个命题都真」，再对新的一类作全称判断，所得与原判断等值。他却认为这两个判断有别。附录末尾，他说类型说似已解决第十章的特定矛盾，眼前这个近例仍然棘手。
 
-[〈论指称〉1905 年开头](<https://www2.lawrence.edu/fast/ryckmant/On%20Denoting.pdf>) 改从含有短语的整句话下手。「我遇到一个人」只要求某个 x 是人而且我遇到 x。这样就不用挑出一个名叫「一个人」的特殊成分，再解释它怎样替我指人。若分开写有人、我也遇到过某物，两处的对象可以不同，[common_argument](../PhilosophyLean/FregeRussellBooks.lean#L12064) 专查这个遗漏。反过来，即便知道琼斯是人，这句话也没说我遇到的就是琼斯，见 [encounter](../PhilosophyLean/FregeRussellBooks.lean#L12068)。
+## 〈论指称〉中的三道难题
 
-碰上「那个」，多两步。说《威弗利》的作者是斯科特，要找出一位写了它的人，所有写了它的都同他相同，这个人又是斯科特。这里最好别急着写「作者恰有一个」就收笔。若往下还要用类来定义一，先靠一来讲定描述，再让定描述参与给出类和一，便容易绕回原地。[self_description](../PhilosophyLean/FregeRussellBooks.lean#L12073) 令末一项仅说此人同自身相同，剩下的仍是存在与唯一的要求。已有数的理论之后，[descriptionByNumber](../PhilosophyLean/FregeRussellBooks.lean#L1122) 才能把它改写成同给定单元类等数，再合上一条全称条件。
+[〈论指称〉1905 年开头](<https://www2.lawrence.edu/fast/ryckmant/On%20Denoting.pdf>) 以短语的形式来认定它是不是指称短语。「当今法国国王」没有所指，仍属此类。太阳系在某一时刻的质心有确定的位置，我们又能说出许多关于它的事，却未必同这一点有亲知。罗素要说明思想怎样能从我们亲知的东西出发，谈到未曾亲知的东西。
 
-[Mind 原刊第 485 页](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=8>) 让读者试把「《威弗利》的作者」换成斯科特。照此替换，乔治四世想知道的竟是斯科特是否就是斯科特。[第 488–489 页](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=11>) 把描述展开，句中便找不到一个现成的「《威弗利》的作者」供这样替换。通常读法把是否有唯一作者、他是否就是斯科特，都摆在国王想知道的事里。另一种读法先把实际写书的那个人指出来，国王想知道那个人是不是斯科特。罗素给后一种设了个场景。国王远远望见斯科特，问「那是斯科特吗？」
+他的做法是给出含这类短语的整句话的解释。「我遇到一个人」说的是「我遇到 x 而且 x 是人」并非对所有的 x 都假。同一个 x 贯穿两处。分开说有人、我也遇到过某物，见到的可能恰好不是人，见 [common_argument](../PhilosophyLean/FregeRussellBooks.lean#L12064)。即使知道琼斯是人，这句话也没说我遇到的就是琼斯，见 [encounter](../PhilosophyLean/FregeRussellBooks.lean#L12068)。
 
-[scott](arguments/Russell.lean#L10) 取两个有待区分的设想。每种都有唯一作者，第一种是斯科特，第二种另有其人。让「是否」管到作者条件，答案在两个设想之间会变。若先按第一种设想定好作者，又假定所用的两个人名标签都已认准，剩下的同一问句便不能这样区分两种设想。这个假定也显示出模型还没讲到的事。国王若见过面孔却不知姓名，恰好可能真有后一问。两个固定标签不能代替他认人的方式。
+碰上「那个」，就添了唯一性。说斯科特是《威弗利》的作者，要有一位写了它的人，所有写了它的人都同他相同，他又是斯科特。这个分析也见于[《数学哲学导论》第 176–178 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=188>)。在那里，罗素用「当今法国国王就是当今法国国王」说明，把描述放进原来填名字的位置，连同一式都会添上存在要求。[self_description](../PhilosophyLean/FregeRussellBooks.lean#L12073) 让末一项只说此人同自身相同，剩下的仍是存在与唯一。已有数的定义，[descriptionByNumber](../PhilosophyLean/FregeRussellBooks.lean#L1122) 还可把这两项合写成与给定单元类等数，再合上一条对所有符合描述者的断言。
 
-再看「当今法国国王不秃」。让描述在主位置上，就还有一位这样的国王，且他不秃。若否定管到整个「当今法国国王秃」，无王也就够了。[kingScope](../PhilosophyLean/FregeRussellBooks.lean#L1135) 复算无王情形，[scopeAtUnique](../PhilosophyLean/FregeRussellBooks.lean#L1140) 则让唯一性成立，两读对这个否定才有交换的保证。[原刊第 490 页](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=13>) 用它回答排中律的疑问。排中律照顾的是一句与它的整体否定。把肯定和否定各自塞进同一个还要求有王的句式，两个都落空也没违反排中律。
+罗素先检视自己所理解的迈农和弗雷格。若承认「圆的方形」是个对象，他担心从它既是圆的又是方的会推出矛盾。若区分意义和所指，遇到没有所指的情形，可以另作约定，给描述补上所指。罗素觉得这仍说不清日常使用的句子何以有意义。[第 486–488 页](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=9>) 又拿「格雷《挽歌》的第一行」来试。问这一行的意义，通常问的是诗句的意义。要谈「格雷《挽歌》的第一行」这个描述的意义，用引号引出描述，便又须交代这一次所用的表达怎样指到那个意义。仅凭指到了同一句诗，也倒推不出原用的是哪一个描述。
+
+罗素把指称理论须应付的三道难题比作物理学的实验。[Mind 原刊第 485 页](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=8>) 让读者试把「《威弗利》的作者」换成斯科特。照此替换，乔治四世想知道的竟是斯科特是否就是斯科特。[第 488–489 页](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=11>) 把描述展开，句中便找不到一个现成的「《威弗利》的作者」供这样替换。通常读法把是否有唯一作者、他是否就是斯科特，都摆在国王想知道的事里。这是描述的次要出现。另一种读法先肯定有唯一作者，再说国王想知道那个人是不是斯科特，这是主要出现。罗素给后一种设了个场景。国王远远望见斯科特，问「那是斯科特吗？」
+
+[scott](arguments/Russell.lean#L10) 用两种设想显示辖域的差别。两边都只有一位作者，第一种是斯科特，第二种另有其人。在所问的内容中展开描述，同一判断便有两种答案。若先固定第一种设想里的作者，又总用同一记号认定斯科特，剩下的同一判断在两边都真。罗素的远望例正好显示这个演算省去的一层。国王可能认得眼前有个人，仍不知那人姓甚名谁。
+
+第二道难题关乎排中律。「当今法国国王不秃」若让描述主要出现，就仍断定恰有一位这样的国王，且他不秃。若否定管到整个「当今法国国王秃」，无王也就够了。[kingScope](../PhilosophyLean/FregeRussellBooks.lean#L1135) 复算无王情形，[scopeAtUnique](../PhilosophyLean/FregeRussellBooks.lean#L1140) 则让唯一性成立，两读对这个否定才有交换的保证。[原刊第 490 页](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=13>) 用它回答排中律的疑问。排中律照顾的是一句与它的整体否定。把肯定和否定各自塞进同一个还要求有王的句式，两个都落空也没违反排中律。
+
+[第三道难题](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=13>) 涉及怎样否认有某种对象。若 A 与 B 并无差别，谈「A 与 B 的差别」时似乎已经承认了有这么一个东西。在罗素的分析中，「A 与 B 的差别存在」要有唯一的 x 满足「x 是 A 与 B 的差别」。否定整句，就可以说没有这样的差别。[第 492–493 页](<https://www.uvm.edu/~lderosse/courses/lang/Russell%281905%29.pdf#page=15>) 回到开篇的亲知。我们可以理解关于他人的心灵的描述，知道满足这一描述者有某种性质。我们所理解的命题中，亲知的是构成描述的那些成分。他人的心灵本身无须作为其中一项出现。
 
 1950 年，斯特劳森也举「法国国王明智」为例。听者可以指出法国已经没有国王。这个答复究竟拒绝了原话中的哪一步，关系到真假的判定。[斯特劳森〈论指称〉（On Referring）第 325–330 页](<https://semantics.uchicago.edu/kennedy/classes/f09/semprag1/strawson50.pdf#page=7>) 区分句子、一次使用、一次说出。路易十四在位和路易十五在位时用同一句话，可以各谈一个人。用到根本没有国王的时候，听者可能要先纠正说话者的误会，谈不上同意或反对那人对国王的评价。斯特劳森尤其不肯把说话须有所指这件事一律列作说话者断言的内容。
 
-[罗素的答复，第 241–244 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=246>) 先说自己的意图。比如天文学要把日子分得比日常说话精细，做分析也有理由另行规定一种说法。他愿意让有意义的句子都有真假，承认这样用「假」取决于讨论的方便，也承认普通说话没有一副处处精确的逻辑。[failedUse](arguments/Russell.lean#L319) 并列两项结果。无王时，罗素展开的肯定句不成立。若另要求判假也先有一位合适对象，便连这一条件也不满足。[recoveredUse](arguments/Russell.lean#L327) 给出恰有一王的情形，这项分歧消失。后一套条件只供看清分歧所在。斯特劳森说到的使用还要问场合和听者怎样认人。
+[罗素的答复，第 241–244 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=246>) 说，自己的用意是借分析取得较精确的思想。譬如天文学家划分一日的办法，可以比日常说话精细。他愿意让有意义的句子都有真假，认为这样用「假」出于便利。把两方的话同早先的辖域区分合读，可以看清无王时两种判断的差别。[failedUse](arguments/Russell.lean#L319) 表明，「恰有一王且他明智」与「恰有一王且他不明智」都不成立。罗素可以据前一项的不成立判原句假。斯特劳森所描写的听者连对哪位国王作评价都还无从谈起。[recoveredUse](arguments/Russell.lean#L327) 则固定日期、范围和唯一所指，这时否定整个肯定句，与说这位国王不明智等价。这个等价只涉及两种否定各自的真值条件。
 
 ## 恶性循环、命题函数的阶与计数
 
-[怀特海、罗素合著《数学原理》卷一，1910 年初版，导论第二、三章](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm>) 把这些线索一同带回数学。「全体命题」中是否还包括刚用全体命题才说出来的那一条？若集合要等到这条命题说出来才算齐，这条命题又要先有一个齐备的范围才能说，两边都要等另一边。两位作者称之为恶性循环。
+[怀特海、罗素合著《数学原理》卷一，1910 年初版，导论第二、三章](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm>) 用「一切命题都非真即假」说明恶性循环。这里的「一切命题」须先有确定的范围。若凭这个全体才界定的那条命题自己又要算进来，原先就还没有这样的全体。两位作者说这种情形下「没有全体」，首先指不能对它的一切成员作有意义的断言。这使他们连排中律也得按所论命题的层次分别表述。
 
-看一个表达式，先要查它允许哪一类自变量。把整个函数又搬到它要求填一个个体的位置，句子可能根本没有合式的读法。还要查定义时用量词走遍了什么范围。即使都给个体分组，一个条件只谈个体，另一个说及某一层所有函数，所用的阶也可能不同。第 56 页把相对于给定自变量取得最低相容阶的函数称为谓词性的。[orders](arguments/Russell.lean#L24) 只摘出排除循环的一个够用条件。每次依赖都严格降阶，一串有限的依赖便不能回到自己。给任一实际公式安排哪种变项、哪些地方确有这样的下降，需要逐式交代。Lean 自己的类型系统不会替两位作者作这个决定。
+看一个表达式，先要查它允许哪一类自变量。把整个函数又搬到它要求填一个个体的位置，句子可能根本没有合式的读法。还要查定义时用量词走遍了什么范围。即使都给个体分组，一个条件只谈个体，另一个说及某一层所有函数，所用的阶也可能不同。[第 56 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_56>) 把相对于给定自变量取得最低相容阶的函数称为谓词性的。[orders](arguments/Russell.lean#L24) 只摘出排除循环的一个够用条件。每次依赖都严格降阶，一串有限的依赖便不能回到自己。实际公式中哪些是自变量，哪些是被量词约束的表观变项，决定了这项条件能在哪里用。
 
-这样分得越细，过去用到「一切性质」的证明越值得回头查。第 58–63 页提出可化归公理。给一个函数，要有一个合适的谓词性函数在每个自变量处与它同真同假。[separates_but_not_reducible](../PhilosophyLean/FregeRussellBooks.lean#L12102) 给两个对象配一套检查，能把两个对象认开，却表不出每个条件。区分任意两个对象和能代表任意一类对象，要求差得很远。两位作者没有把公理说成自明。要评价它，还要算它能使哪些原来有理由信赖的推论成立，以及能否另求一条根据。
+这样分得越细，过去用到「一切性质」的证明越值得回头查。[第 58–63 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_58>) 提出可化归公理。给一个函数，要有一个合适的谓词性函数在每个自变量处与它同真同假。[separates_but_not_reducible](../PhilosophyLean/FregeRussellBooks.lean#L12102) 给两个对象配一套检查，能把两个对象认开，却表不出每个条件。区分任意两个对象和能代表任意一类对象，要求差得很远。两位作者没有把公理说成自明。要评价它，还要算它能使哪些原来有理由信赖的推论成立，以及能否另求一条根据。
 
-[第 59 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_59>) 拿「拿破仑具有造就一位伟大将领的一切品性」作例子。这里有个遍历品性的量词。两位作者换了一种说法。把伟大的将领一一列出，假定每人有一种他人没有的特征，逐项问，是有第一个特征，还是有第二个特征，直至问完。如此选中的恰是名单上那些人。要让这两种说法对谁都给出相同结果，这份名单还得恰好列尽具有上述全部品性的人。两位作者甚至举出各人出生的准确时刻来保证可以标识。若真有同刻出生者，这个例子就欠一句说明。若另取一项特征，还须留在原先允许的阶内。
+[第 59 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_59>) 拿「拿破仑具有造就一位伟大将领的一切品性」作例子。这里有个遍历品性的量词。两位作者换了一种说法。把伟大的将领一一列出，假定每人有一种他人没有的特征，逐项问，是有第一个特征，还是有第二个特征，直至问完。如此选中的恰是名单上那些人。要让这两种说法对谁都给出相同结果，这份名单还得恰好列尽具有上述全部品性的人。两位作者举各人出生的准确时刻为例，倚重的是每位将领都有一个唯独他具有的谓词。
 
-[注 20](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Footnote_20>) 要把各项实际列出。在写完的析取式里，无须再用变量遍历一批谓词。[generals](arguments/Russell.lean#L172) 从空名单开始，已有前几个人的判法，新加入一人就把他的个别特征以「或者」接上去。这样做能得任何有限名单的判法，所靠的是有空谓词、能分别指认个人、还准许在原来这层把条件相或。单说一国将领毕竟有限，连这些条件也担保不了。公理却须应付一般的函数。
+[注 20](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Footnote_20>) 要把各项实际列出。在写完的析取式里，无须再用变量遍历一批谓词。[generals](arguments/Russell.lean#L172) 从空名单开始，已有前几个人的判法，新加入一人就把他的个别特征以「或者」接上去。这样做能得任何有限名单的判法，所靠的是有空谓词、能分别指认个人、还准许在原来这层把条件相或。例子展示了在这组条件下怎样找出一个代表。可化归公理要求的是给任一合式的函数都能找到代表。
 
 [第 77 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_77>) 换了个例子。假定自称到过北极的白人恰是库克博士和皮里。说满足这个条件的有两人，改用「是库克或皮里」仍有两人。说有两名白人都自称到过北极是个奇怪的巧合，却未必会觉得恰有两人满足「是库克或皮里」也有什么巧合。
 
 [第 78–79 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_78>) 另造了一个始终只看外延的问法。给表达式甲，再给一个检查表达式的条件。改问有没有合格的谓词性代表，恰好适用于甲所适用的那些人，又通过检查。换成同外延的乙，所能找到的代表一件也不变。[coextension](arguments/Russell.lean#L190) 说明即使一个代表也找不到，改过的问题仍有这种外延性。若检查特意问用哪一种说法，[wording](arguments/Russell.lean#L215) 让写法甲过、写法乙不过，改问后两种却都能过。
 
-若原条件只看外延，输入本来又是谓词性函数，它自己便可充当代表，改问就能恢复原来的答案。第 79 页把结果推广到自变量同型而阶数不同的函数时，才请可化归公理来保证有代表可选。[regain](arguments/Russell.lean#L199) 先把讨论限在原检查对每个输入都有意义的范围。往前推用可化归。倒推时让检查什么都肯接受。原来对每式都肯，改问也得对每式都肯，于是每式都要有一个代表。由这个极简单的检查，就看出要一律还原来意思的代价。
+若原条件只看外延，输入本来又是谓词性函数，它自己便可充当代表，改问就能恢复原来的答案。第 79 页把结果推广到自变量同型而阶数不同的函数时，才请可化归公理来保证有代表可选。[regain](arguments/Russell.lean#L199) 先把讨论限在原检查对每个输入都有意义的范围。正向使用可化归。反向是这里的补证。以恒真的条件为例，若改问以后仍对每个函数都真，就必须为每个函数找到一个代表。
 
-[《我的哲学发展》第十章第 120–126 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=125>) 把 1910 年的辩护和 1925 年第二版卷一导言再放到一起。按罗素的回忆，改写后数学归纳的各项运用已经可以摆脱这条公理。他们试着贯彻外延性时，无限序列、实数和超限比较却出了难题。[第 125–126 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=130>) 有两种分量不同的评价。拉姆齐把「我在说谎」牵涉的语句和意义的混淆，同有没有最大基数一类困难区分开，罗素明确赞成。拉姆齐另给命题函数一种解释，保留个体、个体的类、这些类的类之间的分型，撤掉关于同一类自变量的函数分阶。罗素希望这条路走得通，却担心若自变量和命题任意配对，须先知道每一个别值才能明白一般式，一般命题就失去了原有的用处。书中两种层次承担的任务不同，不能从放弃一项读出他也愿意让一个类任意对自身作成员判断。
+[《我的哲学发展》第十章第 120–126 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=125>) 把 1910 年的辩护和 1925 年第二版卷一导言再放到一起。按罗素的回忆，改写后数学归纳的各项运用已经可以摆脱这条公理。他们试着贯彻外延性时，无限序列、实数和超限比较却出了难题。[第 125–126 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=130>) 有两种分量不同的评价。拉姆齐把「我在说谎」牵涉的语句和意义的混淆，同有没有最大基数一类困难区分开，罗素明确赞成。拉姆齐另给命题函数一种解释，保留个体、个体的类、这些类的类之间的分型，撤掉关于同一类自变量的函数分阶。罗素希望这条路走得通，却担心若自变量和命题任意配对，须先知道每一个别值才能明白一般式，一般命题就失去了原有的用处。
 
-## 读回 1919 年的《数学哲学导论》
+## 《数学哲学导论》从自然数追到逻辑原理
 
-罗素单独写的这部书，从读者已经熟悉的算术一步步往回走。下引页码据 1920 年第二版。先跟他读到数和进列，再到倒数第二章，重看前面句子里那些看起来像名字的「类」。
+1919 年出版的《数学哲学导论》从熟悉的算术往回追。第一章有意把两种工作放在欧几里得身上说。从几何定理追到公理和公设，按罗素的分法，属于数学哲学。已有那些原理，再由它们推出定理，就是通常所说的数学。他也提醒读者，研究同一批命题，兴趣和所到的阶段不同，便可以在做这两种工作。下引页码据 1920 年第二版。
 
 ## 数手指时的一一对应
 
-第一章开头用望远镜和显微镜作比。我们习以为常的整数在逻辑推演中可能处在半途。由此向前走，可以研究更复杂的数学。罗素想试着往回走，找到连整数本身也能加以说明的原理。[第 9–10 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=21>)把两个要求分得很细。把零、数和后继都留作变项，给它们加上皮亚诺的五条条件，所得定理就适用于一切符合这些条件的进列。罗素承认这种推广有价值。可我们还想知道，究竟有没有这样的进列，以及凭什么可以说我们有十根手指、两只眼睛和一个鼻子。
+[第一章第 1–2 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=13>) 用望远镜和显微镜作比。肉眼最容易看到的物体，在大小两端之间。我们最熟悉的整数，在逻辑推演中也可能处在半途。皮亚诺的分析把算术追到三个原始概念和五条原始命题。这里的「数」限于自然数。零是数，数的后继是数，同后继的两个数相同，零不是任何数的后继，最后一条是数学归纳。若一个性质属于零，又能从任何有此性质的数传给它的后继，它便属于每个数。
+
+[第 7 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=19>) 让「零」改指一百，「数」改指从一百起的整数，后继仍按加一取。还可以用通常的零开头，隔一个数取一个，只数偶数。把三个概念都当作变项，所得定理就适用于一切满足五条的进列。罗素在[第 9–10 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=21>) 承认这种推广有价值。他还要知道究竟有没有这样的进列，以及凭什么可以用这些数词来说我们有十根手指、两只眼睛和一个鼻子。
 
 在任选的一套解释里，从首项开始按后继一步步走。[termInj](../PhilosophyLean/FregeRussellBooks.lean#L790) 表明两次走到同一项，步数必相同。证明用到后继可消去，且首项不能是后继。[termOnto](../PhilosophyLean/FregeRussellBooks.lean#L802) 借归纳条件证明每一项都能走到。[progressionsSimilar](../PhilosophyLean/FregeRussellBooks.lean#L818) 由此把任意两套解释按步数配对，来回保存相邻关系。这里以 Lean 的自然数标记步数，是从外面比较已给的进列。现在还要说明手指这个类和第十次走到的那一项有什么关系。
 
-第二章[第 15–19 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=27>)先拿两个类来比。找一个关系，沿任一方向都不会把一项配给两项，并且两端恰好遍及要比较的类。[similarByDomains](../PhilosophyLean/FregeRussellBooks.lean#L1912) 证明这正好给出两类的逐项对应。即使还不会按次序报出数词，也能这样比较。取与某一对东西相似的所有类，就得到了二。每个数都是某个类的数，因而至少要有一个类落在这个数之下。
+罗素在[第二章开头](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=23>) 明问「数是什么？」他把自己的回答追溯到弗雷格 1884 年的《算术基础》。一对眼睛和一对别的东西是两个不同的类，数却都是二。要说明这些类在哪一点上相同，[第 15–19 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=27>) 从一一对应说起。按罗素所设的婚配关系，每位丈夫只配一位妻子，每位妻子也只配一位丈夫。纵然不知道两边各有几人，已知道两边一样多。[similarByDomains](../PhilosophyLean/FregeRussellBooks.lean#L1912) 写出这样的关系怎样把两类逐项配尽。数十根手指时，也把手指逐一配给从一到十的数词，双方恰好用尽。计数已经用到两类相似。相似本身无须先给双方的成员排出次序。
 
-这个末尾的条件会影响后面的算术。[numberByBundle](../PhilosophyLean/FregeRussellBooks.lean#L1949) 写出一个数所收的诸类须彼此相似、凡与其中一类相似的也都在内，还须确有成员。若碰到两个数都包含同一个类，[overlapIsEquality](../PhilosophyLean/FregeRussellBooks.lean#L528) 便断定它们相同。零也有成员，[zeroClass](../PhilosophyLean/FregeRussellBooks.lean#L551) 说一个类属于零，当且仅当它没有成员。一个连空类也不包含的空类族则不能充当任何类的数。
+罗素把同一个给定的类相似的所有类收在一起，称为这个类的数。二就是所有成对的类所组成的类。他的理由是，我们有办法指明这批类，也能查它们是否具有算术中所要求的性质。若再找一个由这些类共同具有的独立的二，他说很难断定这对象存在，更难断定我们找到了它。先定义「某类的数」，再规定凡是某类的数都叫作数，就没有在第一步借用一般的数概念。
 
-这里应当停一下，看看皮亚诺怎样理解这些命题。[1898 年第二卷 §2 第 1–2 页](<https://www.asut.unito.it/peano/pdf/opere/1898f.pdf#page=5>)把他自己会怎样读「零」「数」和「后继」写得很清楚。五条的次序同这章相合。他还告诉读者，若想知道一条能不能去掉，就试着给那些记号一种解释，让别条都真而这条不真。钟上的二十三点后面是零点。任取一个时刻，都能从零点走到。此例中失效的恰是关于零的那条。零成了某一项的后继。若从零到一，以后每回还到一，就能另犯一条，两个不同的项交出同一后继。
+这里两种说法的衔接还需要一个条件。罗素说，一个数收进的诸类彼此相似，凡与其中一类相似的也都在内。空类族也会满足这两句。依[第 19 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=31>) 紧接着的「某个类的数」补上确有成员这一条，才有 [numberByBundle](../PhilosophyLean/FregeRussellBooks.lean#L1949) 的等价。两个数只要有一个共同成员，[overlapIsEquality](../PhilosophyLean/FregeRussellBooks.lean#L528) 就能借这个共同成员证出它们相同。零也有成员。[zeroClass](../PhilosophyLean/FregeRussellBooks.lean#L551) 说，一个类属于零，当且仅当它没有成员。于是空类属于零，零与空类族有别。
 
-皮亚诺也谈满足五条的一切系统，甚至自己拿从一起步作例。他说从这一切系统抽象出数。罗素第 9 页的手指问题因而应当沿着「应用」二字往下读。用头两个数词数一对东西，须让这两个词逐一配上这对东西，恰好用完。再看归纳原则的措辞。若要试去掉某条的后果，归纳步写「每当一个数有此性质」还是写「每当一项有此性质」会有差别。见[各版本归纳步与六个例子](../notes/Russell-editions.md)。
+[皮亚诺 1898 年《数学公式集》第二卷 §2 第 1–2 页](<https://www.asut.unito.it/peano/pdf/opere/1898f.pdf#page=5>) 所列五条的次序同罗素第一章相合。他还说明怎样试验一条能不能去掉。给记号另作解释，让别条都真而这条不真。钟上的二十三点后面是零点。任取一个时刻，都能从零点走到。此例中零成了某一项的后继。若只取零和一，从零到一，以后每回还到一，失效的是另一条，两个不同的项有了同一后继。
+
+皮亚诺自己也谈满足五条的一切系统，拿从一起步作例，说从这些系统抽象出数。罗素重提各种解释，是要交代适用于计数的确定意义。两人试验公理的独立性时，归纳步的措辞尤其要紧。若把零从数域中删掉而仍保留它作起点，只收零的类能通过「每当一个数入选，就把它的后继也收进来」这项检查，因为其中已没有一个数。若改说「每当一项入选」，它就漏收了一。见[各版本归纳步与六个例子](../notes/Russell-editions.md)。
 
 ## 从归纳原则到后继的构造
 
-第三章[第 20–24 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=32>)把先前列作原始命题的归纳原则用来界定一列对象。凡首项具有且能够传给后继的性质，这列中的项都具有。[posteritySteps](../PhilosophyLean/FregeRussellBooks.lean#L1984) 证明这恰好选出从首项走有限步可达的项。要从一族类得到它的后继，先看一个类里有没有这样一个成员，把它取走后，剩下的类属于原来的那一族。把所有能这样做的类收在一起，就得到了后继。[incrementRealized](../PhilosophyLean/FregeRussellBooks.lean#L576) 指出，手头的类外还能找到一个对象时，添上它所得的类恰好实现这个后继。
+[第三章第 20–22 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=32>) 要说明从零到一、二、三「如此等等」中的「等等」。若解释为重复有限次，就先用到了要定义的有限数。罗素转用归纳原则。凡一个类收零又对后继封闭，叫它归纳类。把每个归纳类都收进的项称作零的后裔，用以定义自然数。这样，零是自然数和归纳原则都随定义得出。罗素特意说，原来逐步到达的想法还很含混，不能拿来同明定的后裔概念作精确证明。[posteritySteps](../PhilosophyLean/FregeRussellBooks.lean#L1984) 能证明两者相合，是因为这里先用已有的自然数为步数下了定义。
 
-假定世界总共十个个体。十个全用上后，找不到十一元类。[tenIndividuals](../PhilosophyLean/FregeRussellBooks.lean#L1998) 把罗素[第 24 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=36>)的例子一直算到十二。第十一次和第十二次所得都是空类族，第十次所得却有成员。于是两个不同的项具有相同后继。回看第二章，第十一次的结果甚至已经不满足“某个类的数”这个条件。
+[第 23 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=35>) 从一个类 F 的数转到后继，举的做法是取 F 以外的一项添进去，再取新类的数。外面还有一项时，[incrementRealized](../PhilosophyLean/FregeRussellBooks.lean#L576) 证明这和[第十三章第 132 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=144>) 的删项定义相合。按后一说法，凡能拿掉一个成员、使余下的类属于原来那个数的类，都属于后继。这个定义即使在没有一个类可供添加时，也给出了确定的类族。
 
-第十三章[第 132–133 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=144>)改用九个个体。[nineIndividuals](../PhilosophyLean/FregeRussellBooks.lean#L1064) 复现九和十有同一后继。罗素随即建议换到类的层次去数。九个个体有 512 个子类，原来的困难推迟到了 513。为了完成某次有限运算，可以选够用的层次。要让同一层次始终够用，就得另交代无穷公理。
+现在只剩皮亚诺的第三条最费事。假定世界总共十个个体。十个全用上后，找不到十一元类。[tenIndividuals](../PhilosophyLean/FregeRussellBooks.lean#L1998) 把罗素[第 24 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=36>) 的例子算到十二。按删项条件，第十一次和第十二次所得都是空类族，第十次所得却有成员。这样，十和它的后继有同一个后继。回看第二章，按这个办法取得的「十一」已经不满足「某个类的数」的条件了。
 
-列入归纳的性质要能传给后继。取从一百起的全部自然数，再添零。从一百起，每个数的后继都收在其中，从零却传不到一。[第 21 页的异文](../notes/Russell-editions.md)只差一个否定词，补回它还得分清，外延是整个尾段，抑或外延中含有整个尾段。全无实例的性质也从来没有在某一步失手。
+[第 25–27 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=37>) 进而把「后裔」用于任一关系 R。起点须在这个关系的某一端实际出现。凡包含起点又能沿 R 传下去的类都含有的项，算它的后裔。这样起点本身也在内。下一章从逐项相接的关系转到先后关系时，要用到除去零步的那一种祖先关系。
 
-[levels](../PhilosophyLean/FregeRussellBooks.lean#L12026) 把「先报任一个有限的需求，我再找一层」和「先挑定某个有限层次，此后一切有限需求都由它满足」写在一起。若每次从有限项转到全部子类，前一句成立，后一句失败。又若把无穷当成后继能消去的背景，[differentWorlds](../PhilosophyLean/FregeRussellBooks.lean#L1201) 就给出同一公式在两种个体域中的不同结果。没有出现哪位具体人物的名字，还不足以让一句话在各域通行。
+遗传性质只要求能从有这性质的一项传给后继。[第 21 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=33>) 列出的「小于一千」在九百九十九这一步就传不下去。[校订本据手稿补回否定词](../notes/Russell-editions.md)，读作「不小于一千」。要在已有的自然数列上说清哪些性质可以这样传，还须分清两种情况。没有实例的性质自动满足这项要求。有实例的，取第一个实例，从那里起的整个尾段就恰好是它的外延。仅说外延中含有一个尾段还不够。把零添到从一百起的尾段里，便从零传不到一。
+
+这也说明「从零出发」一语的用处。对于由两条各自向前延伸的数列组成的系统，后一条纵然处处有后继，从第一条的首项也走不过去。第一条本身就是含起点而封闭的类，足以把第二条排除。
 
 ## 从比较两类到比较两种关系
 
-第四章[第 29–30 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=41>)把奇数全放在偶数前面。数一个没少，1 却跑到 0 前面去了。[sameFieldReverse](../PhilosophyLean/FregeRussellBooks.lean#L2464) 证明两种排列的关系域都包括全部项，至少有一对项的次序相反。于是第六章[第 52–53 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=64>)比较关系时，要求所配的项还得逐对保存和反映原来的关系。[fieldBridge](../PhilosophyLean/FregeRussellBooks.lean#L4528) 把这种配对写成两个关系域之间的双射。关系域只取实际在关系任一端出现的项。若两个关系都空，[isolatedMatter](../PhilosophyLean/FregeRussellBooks.lean#L4681) 给出一个极端情形。它们相似，即便一边的背景域有一个对象，另一边有两个。把两个背景域也要求配齐就改写了定义。
+第四章[第 29–34 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=41>) 把奇数全放在偶数前面。数一个没少，一却到了零前面。[sameFieldReverse](../PhilosophyLean/FregeRussellBooks.lean#L2464) 证明两种排列的关系域都包括全部项，至少有一对项的次序相反。罗素据此把序列认作使这些项成序的关系。没有一项在自己以前，先于能够传递，域中相异的两项总能比出先后。
 
-罗素在[第 39–40 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=51>)把直线的左、右从三项关系里取出来。取定 a 在 b 左边。若 x 在 a 左边，y 在 b 右边，直接按所在的区就能排 x 在 y 左边。要由这种排列得出 a 介于 x 和 y 之间，还用到了他列出的第五条。给 x–a–b 和 a–b–y 两项介于判断，连同交换两头得到的两项，已经能把四个点排起来。只给这四项，换用 x、y 两端来画线，连 a 都会漏掉。添回第五条，线上任意两个相异点定回同一条线，排出先后的任意三个点都能读回原有的介于关系。见[皮亚诺的九条和罗素的七条](../notes/Russell-editions.md)。
+从一项接一项的办法入手，只能处理其中一些序列。[第 35–37 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=47>) 的十二位邻座，若从每位走到他的左邻，十二步后就回到本人。这时走一步或更多步能到达的关系会把本人放在本人以前。分数则有另一层困难。任意两个分数之间还有它们的算术平均数，连一对相邻项也找不到。于是罗素转到几何中的「介于」，看先后还可以从怎样的关系中读出来。
+
+罗素在[第 39–40 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=51>)把直线的左、右从三项关系里取出来。取定 a 在 b 左边。若 x 在 a 左边，y 在 b 右边，直接按所在的区就能排 x 在 y 左边。要由这种排列得出 a 介于 x 和 y 之间，还用到了他列出的第五条。只给 x–a–b 和 a–b–y 两项介于判断，连同交换两头得到的两项，已经能按区把四点排出来。换用 x、y 两端来定线，却连 a 都会漏掉。第五条允许由前两项推出 x–b–y，把两头换过来再用一次也得到 x–a–y。添回第五条，线上任意两个相异点定回同一条线，排出先后的任意三个点都能读回原有的介于关系。见[皮亚诺的九条和罗素的七条](../notes/Russell-editions.md)。
 
 闭合的路线还要另外处理。[第 41 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=53>)说从英国到新西兰可以经苏伊士，也可以经旧金山。把航程的方向颠倒，两处谁先谁后变了，英国和新西兰这一对同另两地那一对交错却没有变。[《数学的原则》§§203–205](<https://courses.umass.edu/klement/pom/pom.html#sec203>)要从这种四项的分隔读出有始点的次序。他得先指定三个地点。暂取英国为起点，规定苏伊士在新西兰之前，再顺着读。上面的直线证明也就有了新用处。[把圆周读开](../notes/Russell-editions.md)验证，换一个起点或倒转全程，都能从排好的序里完整读回分隔。只有分隔在手，哪一次实际朝哪里走，便分不出来。
 
-### 五个点的图上添一支箭
+### 关系的方向、相似和结构
 
-罗素想把同一张地图可供两地使用的意思说得精确。到了[第六章第 60–61 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=72>)，纸上只画五点七箭。沿着 a 发出的三支箭可以到 b、c、d，到不了 e，得再走一步。此时加上 a 到 e 的一支箭，一个地名也不用换。说出东西南北的那种具体方位也可以全不提。问是否有一点从那里只走一步就能到其余每一点，答案已经改变。[重画的两图](../notes/arrows.svg) 放在一起，便能看出只报原来的边还在，根本没有说完地图保住了什么。
+[第五章第 42–47 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=54>) 从关系的两端说起。把「大于」与「小于」合在一起，所得「不等」在两端对换后依然成立。从不等本身便认不回哪一个较大。再看父亲关系，x 是 y 的父亲，给出 y 至多有一个 x，给出 x 却可能有好几个 y。罗素把这类关系叫作 one-many。取 y 作自变量，只有它确在这关系的右端出现过，才有相应的函数值 x。第十六章分析「y 的父亲富有」时还要用到这项存在要求。
 
-这个例子用来给「结构」下定义，还同前面的物理学问题相接。读[第 55 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=67>)那句关于自然律的话，他愿意把实质意义还不知道的词留下，先说很可能有某种解释使这条律近似为真。他问只知道语法和句法时一句话还有哪些可能的意义。到[第 61–62 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=73>)，他反过来问承认现象有客观对应项的人，若现象中的关系在那边恰好一一重现，有哪些可以用抽象词语说出的事情还会不同？[translation](../PhilosophyLean/FregeRussellBooks.lean#L4622)只就一种有限制的语言作答。等号、某一种关系及其否定、合取和全称量词一个个看过去，提到某项的地方也得把它换成对应项。有了整套双向对应，翻过去的真假不会变。由两边项数一样多走到这一步，中间还隔着那一支新增的箭。
+[第六章第 52–54 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=64>) 以地图说明两种关系相似。地方要和图上的点逐一配尽，一个地方在另一个以北，图上相应的点也须在上，反过来同样成立。[fieldBridge](../PhilosophyLean/FregeRussellBooks.lean#L4528) 把这套条件写成两个关系域之间的双射，逐对保存和反映关系。这里的域只包括真正出现在关系任一端的项。以两个空关系为例，[isolatedMatter](../PhilosophyLean/FregeRussellBooks.lean#L4681) 证明它们相似，尽管一边的背景中有一个对象，另一边有两个。
+
+如同把与一个类相似的类合成它的数，[第 56 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=68>) 把与一个关系相似的关系合成它的关系数。罗素在[第 60–61 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=72>) 用这个概念解释「结构」。图二有五点七箭，从 a 出发一步能到 b、c、d，到 e 得再走一步。照书里的提议添上 a 到 e 这一箭，五个点原封未动。不妨连字母也擦掉，再看[重画的两图](../notes/arrows.svg)。一图有一点发出的箭直达其余各点，另一图没有。任何换名都消不掉这个差异。
+
+这种对应用在物理学上牵涉两步。[第 55 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=67>) 的问题是，只知道一句话的文法和句法，不懂其中的词，有哪些可能的意义，怎样解释那些词才能使这句话为真？罗素以自然律为例。我们有时只知道很可能有某种解释使一条律近似为真。[第 61–62 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=73>) 则讨论主张现象背后有客观对应项的学说。罗素认为，照这些假说，两边结构相同，一边已知为真的抽象命题就可以传到另一边，连维数和几何性质也如此。
+
+[translation](../PhilosophyLean/FregeRussellBooks.lean#L4622) 把这一步限在用等号、一种关系、否定、合取和全称量词写成的句子上。提到具体某项的地方，也要换成对应项。若两边确已按关系相似的条件配好，翻译就保持真假。图二显示这里究竟用了什么。即使有一一对应，原来有箭的地方也都有箭，只要新图容许再添一箭，关于所有点的判断就可能改变。罗素把客观对应直接读到同一结构的那一步，须有双向的保证。
 
 ### 量的相等、叠加与比
 
-从同一处出发，沿同一直线同向量取两种固定的步长。若前一种量四次和后一种量五次恰好同到一点，四倍前者就等于五倍后者，步长之比为五比四。[第 64 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=76>) 直接拿这个算式所给的整数间关系来定义分数。脚注所指的《数学原理》卷三却先问，比较两件物体的量，实际凭什么判它们相等，又能把怎样的过程算作添上相同的量？
+[第七章第 64 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=76>) 要定义几种新的数。基数 m 是一类类。带正号的 +m 却是 n＋m 对 n 的关系，−m 是它的逆关系。即使只看正的一端，所定义的东西也已换了。分数 m/n 同样是关系。两个归纳数 x、y 满足 xn＝ym 时，x 对 y 就有这一关系。把分母取成一，所得仍是「x 是 y 的 m 倍」这一关系。
 
-[卷三 *303](<https://archive.org/download/PrincipiaMathematicaVol3/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol3.pdf#page=265>) 取两个关系各自重复若干次，要求至少有一对起点、终点相同。书里还规定把步数先约成互素。沿两条各有固定步长的直线走，十步同八步到同一处，五步同四步也可以。两列只有几项重合就未必。[四处交点的表](../notes/Russell-editions.md) 复算原例。里面两组会合的步数约简后都找不到相应的路程，所要说明的事仍可以由别的两段看出来。要问一对关系究竟有哪一个确定的比，还得知道所给的关系有些什么性质。
+罗素把专为测量而作的理论归给怀特海，脚注指向合著的《数学原理》卷三。取两个固定步长，从同一点沿直线同向量，前者量四次、后者量五次恰到同一点，步长之比为五比四。把每次量取看成从起点到终点的一次关系，就能看出这本书多处理了什么。
+
+[卷三 *303](<https://archive.org/download/PrincipiaMathematicaVol3/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol3.pdf#page=265>) 取两个关系各自重复若干次，要求至少有一对起点、终点相同。书里还规定把步数先约成互素。在同一直线上按两种固定步长走，十步同八步到同一处，五步同四步也可以。两套关系只有几项重合时就未必。[四处交点的表](../notes/Russell-editions.md) 复算原例。里面两组会合的步数约简后都找不到相应的路程，所要说明的事仍可以由别的两段看出来。要问一对关系究竟有哪一个确定的比，还得知道所给的关系有些什么性质。
 
 ### 平方根与由比组成的段
 
-[第七章第 68 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=80>)围捕二的平方根。把比按平方是否小于二分成两类，左边找不到最后一个，右边找不到第一个。两边再怎么逼近，所找的比始终没有落网。罗素说网撒错了地方。下一步要弄清楚，人已经能用这两个类做什么了。
+[第七章第 68 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=80>) 把正比按平方小于二或大于二分开。左边没有最后一个，右边没有第一个。继续取更细的小数可以让两边的项愈来愈近，却没有一个比能作它们的分界点。若有最简正整数比 m/n 的平方等于二，m²＝2n² 先迫使 m 为偶数，代回又迫使 n 为偶数，与最简相冲突。罗素说，我们仿佛把平方根围得越来越紧。他把注意力转到这次切分本身。
 
-[第 71 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=83>) 的罗素很不客气，把索性设定所需极限的办法比作偷窃。他说到戴德金，读者可以翻回脚注所引的[《连续性与无理数》第 11–14 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=24>)。假定每次分割都有一点产生它，说的是直线。换了有理数，戴德金自己算给人看，有的切分没有一个有理数能产生。于是造出由切分充分规定的数。到[第 18–19 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=31>)，他还用新旧数之间总能插入有理数这件事，证明整个新数域确有那项连续性。要追问的是，从切分造一个数出来，和干脆拿符合条件的下段充当数，各自要交代些什么。[两种切分的换算](../notes/Cuts.md) 把有理界点可以归在两头时的同一条件也写了出来。
+[第 71 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=83>) 的罗素很不客气，把索性设定所需极限的办法比作偷窃。他说到戴德金，读者可以翻回脚注所引的[《连续性与无理数》第 11–14 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=24>)。假定每次分割都有一点产生它，说的是直线。换了有理数，戴德金自己算给人看，有的切分没有一个有理数能产生。于是造出由切分充分规定的数。到[第 18–19 页](<https://archive.org/download/stetigkeitundir01dedegoog/stetigkeitundir01dedegoog.pdf#page=31>)，他还用新旧数之间总能插入有理数这件事，证明整个新数域确有那项连续性。罗素转取符合条件的下段本身来充当数，因而得说明下段怎样排序、怎样运算。[两种切分的换算](../notes/Cuts.md) 把有理界点可以归在两头时的同一条件也写了出来。
 
-[第 72 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)先规定只用下面没有最大项的切分，取下段作代表。有些下段恰好收尽某一比以下的诸项。譬如小于一的全体正分数，其中没有一。对没有现成的比在边上等着的情形，一样可以问这段是否包含在另一段里。同一套手续也能给一族段取边界，把至少落入其中一段的点都收进来。要以此得到一个有限实数，须查上面有没有界。把每个以正整数为界的下段都拿来，任一正比早晚会进来，得到的就是全段。
+[第 72 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=84>)先规定只用下面没有最大项的切分，取下段作代表。有些下段恰好收尽某一比以下的诸项。譬如小于一的全体正分数，其中没有一。平方小于二的诸比也构成一个下段，它本身就定义了实数 √2。两段按包含关系排出大小。第 73 页说 √2 是上极限，作比较的各项也已换成有理实数，即那些平方小于二的比各自确定的下段。同一套手续也能给一族段取边界，把至少落入其中一段的点都收进来。要以此得到一个有限实数，须查上面有没有界。把每个以正整数为界的下段都拿来，任一正比早晚会进来，得到的就是全段。
 
-这一页还说，有了空隙，段会比原来的项多。把每项配到它以下的段，确实漏配了无界点的段。可是这句话若要算作基数判断，得说明为什么换种配法也无济于事。[删去二的平方根的试验](../notes/Cuts.md) 恰好分得开。正实数里删掉这一项，缺处上下都没有最近的数。余下的序列仍可以同它的全体开下段配尽。要说明正比自身与它的全体下段配不尽，第八章还有对角论证要做。
+这一页还说，有了空隙，段会比原来的项多。把每项配到它以下的段，确实漏配了在原序列中没有边界的段。可是这句话若要算作基数判断，得说明为什么换种配法也无济于事。[删去二的平方根的试验](../notes/Cuts.md) 恰好分得开。正实数里删掉这一项，缺处上下都没有最近的数。余下的序列仍可以同它的全体开下段配尽。回到正比，要比较它们同全部下段的基数，除了第八章的对角论证，还得把自然数的子类同这些段联系起来。
 
 [第 73–74 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=85>)要给两个数作和，就从各段任取一项，收集所能得的一切和。作积也这样做。接着罗素排除比的序列中的零和无穷。把这个构造用于加法，还有一个要紧的例外。若让空段充任零，逐对取项时从空段取不出一项，它同任何段的和便都成了空段。为把零当成加法单位，扩充模型把两个原段也收进结果。[两种和的精确比较](../notes/checks/Frege.lean)证明，当且仅当两段都空或都不空，改法和原法给出同一段。这里的改动针对扩充时作的选择。第七章用作算术例子的那些正的有界非空段，在这个试验中一项也不受影响。[卷三 *310](<https://archive.org/download/PrincipiaMathematicaVol3/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol3.pdf#page=321>) 给出另一种处理。使只含零比的一元类来当零。这样一来，零也有一项可取。[换写的证明](../notes/checks/Ratios.lean) 表明，先换写再逐对加乘，与先依扩充模型计算再换写，所得完全一样。
 
-到[第 75–76 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=87>)，有序对 (x,0) 能在相应的加乘里代替 x。罗素说实践中大可省写，理论上却把两者认作同一个就错了。同页他也让读者回看分母是一的比和那个整数。这里要核对扩大运算范围后旧的等式和次序还能保留到哪一步。[弗雷格章](Frege.md)从一种运算的新旧读法能否接合追到数量的不同用途，[量论补证](../notes/Magnitudes.md)把计数与度量各自的认同条件也列了出来。
+到[第 75–76 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=87>)，有序对 (x,0) 能在相应的加乘里代替 x。罗素说实践中大可省写，理论上却把两者认作同一个就错了。同页他也让读者回看分母是一的比和那个整数。例如依复数乘法，(x,0) 与 (y,0) 相乘得 (xy,0)。这说明省写为什么可行。[弗雷格章](Frege.md)从一种运算的新旧读法能否接合追到数量的不同用途，[量论补证](../notes/Magnitudes.md)把计数与度量各自的认同条件也列了出来。
 
 ### 全类与真部分的一一配对
 
-[第 80 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=92>) 借了罗伊斯的一幅图。要在英格兰的地面上画一幅精确的英格兰地图，连地面上人工添的标记也不能漏掉。那就得在图上画出这幅图，图的图上再画出图的图。对[罗伊斯](<https://en.wikisource.org/wiki/The_World_and_the_Individual%2C_First_Series/Supplementary_Essay#504>)，看到有一幅是最后的一幅，便知道画图人没有贯彻原来的意图。一个要求为什么会规定无尽的多重表现，正是这篇补论要借图说清楚的事。
+[第八章第 80 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=92>) 借了罗伊斯的一幅图。要在英格兰的地面上画一幅精确的英格兰地图，连人工添的标记也不能漏掉。那就得在图上画出这幅图，图的图上再画出图的图。[罗伊斯](<https://en.wikisource.org/wiki/The_World_and_the_Individual%2C_First_Series/Supplementary_Essay#504>) 关注画图的意图怎样规定无穷多重表现。罗素在这页取的是整片地面上每一点恰好配到图上一点这件事。图在英格兰境内，英格兰就同自己的一部分一一配尽了。
 
-罗素从中取出一个能在数列上重做的步骤。每个数配给它的后继，零就在图外。每个数配给它的二倍，奇数都在图外。两次都是整个类同它的一部分配尽，他把这样的类叫作 reflexive。反复取同一个映射的像，每回又少掉一些。两种配法给出的各层之交却有差别。加一那幅的第 n 层只剩从 n 开头的项。任你指哪一项，都有一层已经丢掉它。加倍那幅却把零永远留在原处。罗伊斯说到极限点，特意提了投影的方式。[两次推算](../notes/checks/Selections.lean) 可以检查，单取这个一一关系，能把原来的问题带过来多少。
+每个数配给它的后继，零就在图外。每个数配给它的二倍，奇数都在图外。两次都是整个类同它的一部分配尽，他把这样的类叫作 reflexive。反复取同一个映射的像，每回又少掉一些。两种配法给出的各层之交却有差别。加一那幅的第 n 层只剩从 n 开头的项。任你指哪一项，都有一层已经丢掉它。加倍那幅却把零永远留在原处。罗伊斯说到极限点，特意提了投影的方式。[两次推算](../notes/checks/Selections.lean) 显示，层层映入真部分和各层一直保有共同的一点，所需条件有别。
 
-[莱布尼茨](Leibniz.md) 也从每数都有一个二倍说起。若把正数全体当作有一个数的整体，为什么它能同一部分配尽？罗素把“整体大于部分”放回数得完的场合，去查证明在哪里用了归纳。可是[第 88 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=100>) 仍给读者留下一个问题。归纳走不到的类，是否都能按刚才的办法配给自身的一个真部分？他说自己从前给过一个有毛病的证明。关于康托尔究竟把哪一句当作定义，宜将罗素的归述与[康托尔第 492、493、495 页](../notes/Russell-editions.md) 分开读。
+[第 82–84 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=94>) 又把进列本身写成一一关系。正域中只有一个不在逆域里的项，就是首项。正域恰好是这首项的后裔，因而另有一圈或一列同首项全不相接的情形也被排除了。进列的项数记作 ℵ₀。正比按最简写法先比分子分母之和，同和再比分子，恰好排成一条进列。和为四的一批只有三分之一和三，二比四先约为一比二，也就不会重复入列。
+
+[第 84–86 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=96>) 转到一切子类的数目。任取一套把原类的各项配给某些子类的办法。把不属于自己所配子类的那些项收成 β。对每项 x，β 和配给 x 的子类在是否收 x 上正好相反，所以没有哪一项配到 β，见 [diagonal](../PhilosophyLean/FregeRussellBooks.lean#L835)。反向把每项送到只含它的类，便知全部子类确实较多。要把此结果用于前面的下段，罗素在第 84 页先报出实数有 2 的 ℵ₀ 次幂那么多。这里的[嵌套区间补证](../notes/entries/09-Russell.md#在嵌套区间里写入一个自然数子类) 把每次取左段还是右段用来记录一个自然数是否入选，反向则用排好的正比逐个检查下段收了谁。
+
+[莱布尼茨](Leibniz.md) 也从每数都有一个二倍谈到全体同部分的关系。罗素把「整体大于部分」放回有限类，查它的证明在哪里用了归纳。[第 88 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=100>) 规定，无穷指非归纳。凡能与真部分配尽的类必无穷。他留下的疑问是，无穷类是否都能这样配尽。他说自己从前的证明也有毛病，理由要等第十二章讨论乘法公理才看得清。关于康托尔把哪一句当作定义，见[康托尔第 492、493、495 页与罗素的归述](../notes/Russell-editions.md)。
+
+### 序列数与良序
 
 [第九章第 89–90 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=101>) 再做奇偶数的试验。这回列式从一开始。把二移到末尾，前面一列仍无尽头，后面跟着一个孤单的二。再移四，列尾便有二、四。第 n 次之后，前面一列接上 n 个位置，见 [finiteMove](../PhilosophyLean/FregeRussellBooks.lean#L8459)。若把所有奇数都排到偶数前面，末尾接上的又是一整条进列，见 [allMoves](../PhilosophyLean/FregeRussellBooks.lean#L8486)。
 
-为说明罗素所谓「最后」达到这种排列，先固定待比较的两个数。等移过的偶数连这两个数中较大的都赶上或越过，它们的相对位置便已同目标次序一致。若事先只报一个有限阶段 n，取 2n＋2 与 2n＋3，偶数还排在这奇数之前。[换算下标与补证](../notes/Frege-editions.md) 把这两个量词次序分开写，顺着同一张表还可以读到弗雷格问全体奇数之后第一项的来处。
+[第 91 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=103>) 给出了目标次序的关系式。异组时奇在偶前，同组时小在大前。要理解他所谓「最后」达到这种排列，先固定待比较的两个数。等移过的偶数连这两个数中较大的都赶上或越过，它们的相对位置便已同目标次序一致。若事先只报一个有限阶段 n，取 2n＋2 与 2n＋3，偶数还排在这奇数之前。[换算下标与补证](../notes/Frege-editions.md) 把这两个量词次序分开写，顺着同一张表还可以读到弗雷格问全体奇数之后第一项的来处。
 
-比较两列的次序时，所用的是保序映射。[第 90 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=102>)说，要把前者照原来次序放进后者，还得证明后者放不回前者。罗素两次称 ω 为最小的无穷序列数。若问可有无穷序列数还严格小于它，可以证明没有。但把进列倒排，连一条与原进列同序的子列都找不到。任一非空部分都有最后一项，进列没有。查[《数学原理》卷三第 108、143–144 页](<https://archive.org/download/PrincipiaMathematicaVol3/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol3.pdf#page=114>)，从较宽的说法回到命题所比的无穷序数，中间有一道条件。要让每个非空部分有第一项。
+比较两列的次序时，所用的是保序映射。[第 90 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=102>)说，要把前者照原来次序放进后者，还得证明后者放不回前者。罗素两次称 ω 为最小的无穷序列数。按这个严格比较，确实没有无穷序列数比 ω 更小。但把进列倒排，连一条与原进列同序的子列都找不到。任一非空部分都有最后一项，进列没有。查[《数学原理》卷三第 108、143–144 页](<https://archive.org/download/PrincipiaMathematicaVol3/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol3.pdf#page=114>)，从较宽的说法回到命题所比的无穷序数，中间有一道条件。要让每个非空部分有第一项。限于这样的良序，才能说每个无穷序数都至少有 ω 那么大。
 
-这条件也改变了归纳的用法。给通常进列添上末项，沿着紧邻往下一项项走，永远走不到那里。超限的要求还及于整组。若所选各项都有那性质，在它们全体之后的第一项也须有。取前面的整条进列作这一组，紧跟着它的恰好是那个添上的末项。[第 93 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=105>) 的超限遗传由此多了一次检验。它也让人看出“有第一项，此后每项都有下一项”离良序还差什么。把通常进列接上倒排的进列，再在右端继续接一条通常进列，逐项问下一项都能答。问第一整列之后以哪项为首，就答不出了。
+这条件也改变了归纳的用法。给通常进列添上末项，沿着紧邻往下一项项走，永远走不到那里。超限的要求还及于整组。若所选各项都有那性质，在它们全体之后的第一项也须有。取前面的整条进列作这一组，紧跟着它的恰好是那个添上的末项。[第 93 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=105>) 的超限遗传由此多了一次检验。罗素把良序的关系数专称为序数。只有第一项、此后每项都有下一项，还不足以成为良序。把通常进列接上倒排的进列，再在右端继续接一条通常进列，逐项问下一项都能答。问第一整列之后以哪项为首，就答不出了。
 
 罗素还要从关系算术里认出熟悉的运算。每行写两个格子，行号一直数下去，先左后右逐行读得一条进列。若左列整个排在右列以前，所得是两条前后相接的进列。现在把格子填成零或一的表，用第一处不同来比较表。按列读时，任何两张左列相同的表之间，左列始终只能有这一个样子。每一种无穷二值串都给出这样一段。按行读时，各段只须记下端那张表从第一行到上下端初次相异的一行，就能把互不重叠的段区分开。这样的有限记录可以数过来。
 
-[第 95 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=107>) 的第三条幂律便在这里遇到困难。两种读法下填表的方法恰好一样多，上述区间的计数却已排除了保持先后的一一对应。回到罗素所指的《数学原理》，指数乘积中先出现的是外层指标。把它照原次序写下，幂律就有了证明。[逐式比对与反例](../notes/Powers.md)一并标出康托尔何时改变因子的写法。他在极限处怎样取幂，也不能借这套填表的办法代答。
+这牵涉[第 95 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=107>) 把幂再取一次幂的公式。取底数二，先取 ω 次幂，再平方，比较两张表就要先比完整的左列。书中印成二的 ω·2 次幂，照第 91 页的乘法约定却是逐行比。填法虽然一样多，上述区间的计数已排除保持先后的一一对应。回到罗素所指的《数学原理》卷二 *176·57，指数乘积先写外层指标，得二的 2·ω 次幂，才同按列比较一致。[逐式比对与反例](../notes/Powers.md) 还列出康托尔改变乘法记号的时间，以及他在极限处另用的取幂规定。
 
-数得出一种次序里有多少项，仍未说出这些项之间有没有缝。第十章问，给出两个不同的项，能否从指定的一族里总找出夹在其间的一项？有理数在实数里就能担这个职务，[rationalMedian](../PhilosophyLean/FregeRussellBooks.lean#L9219) 检查在分割之间如何找有理数。但有理数自己也能在两有理数中间再添一个。要使人不能沿着它们一层层逼近却找不到相应的界，得另查极限。[cantorTest](../PhilosophyLean/FregeRussellBooks.lean#L9369) 把所用的连续序列条件拆到各点、上行与下行序列及一族可列的中间项上。两头有无端点、讨论的序列是否有界，须按给定的定义来查。
+### 序列的极限和连续性
+
+第十章用两条直线相交来说明稠密还缺什么。若直线上的点依有理数排布，两线可能在空隙中相交，找不到一个共有的点。[第 104 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=116>) 要求每个子类有边界，还要有一个可列无穷的中介类，使任意两项之间都夹着这个类中的一项。有理数在实数中就能担此职务，[rationalMedian](../PhilosophyLean/FregeRussellBooks.lean#L9219) 检查在两个分割之间怎样找有理数。罗素以这两项合起来表述康托尔连续性。[cantorTest](../PhilosophyLean/FregeRussellBooks.lean#L9369) 对照他先前的完美性说法，逐项考察每一点能否由一条上行或下行的进列逼近，这些进列的极限是否都在原序列中。
 
 「上极限」这几个字已在[第七章第 70 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=82>)用过一遍。到[第十章第 98 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=110>)重说定义，留意他这时想容纳连先后次序都未必形成的关系。把 0，1，2，…… 全放在 z 前面，再放一个 s 在 z 前面，让 s 同所有自然数都不可比。自然数没有最大项，全部自然数之后最先的只有 z。可是 s 虽早于 z，却不早于任何自然数。按第十章 z 算这批数的上极限，按第七章的三条就缺一条。[两种说法的适用范围](../notes/Continuity.md)取决于在 z 以前的诸项能否比较。在整列已有次序而且只谈参加关系的项时，两种办法给同一个答案。
 
+还有一个影响结论的细节。按[第 101 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=113>) 每个子类都有上边界的措辞，空类要有首项作界，全类要有末项作界。若只要求有上界的非空类有边界，无端点的实直线也能通过，就不能一概断定所有合格的序列同序。康托尔所刻画的是含两端点的实数区间。
+
 证明两列同序还要把两边的项全部配上。[康托尔 1895 年的办法](../notes/Continuity.md)是拿两张有号码的表，依第一张的号走，每回只取第二张上仍合适的最小号。若一味取合适的项，却不管号码，走完整张表还能把第二张的一截全漏掉。把两张中介表配好，余下的项各按自己落在表中哪里来配。这一步要靠前面另查过的界。
 
-## 三个声音的历时与瞬间的次序
+## 时间经验、过去与瞬间的次序
 
-[第 105–106 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=117>)说，若把连续想成浓雾，雾里处处没有明显分界，怎样同一个个都有确定位置的数相联？罗素在这里明说这本书交代不完，把读者指到他写时间的文章。走这条路会遇见两种很相近的分组办法。
+[第 105–106 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=117>) 描写一种常见的连续感。浓雾弥漫，眼前分不出几样东西，也看不出哪里有分界。实数列里的每个数却都同别的数有确定的距离。罗素的猜想是，若要在一种可精确定义的意义上称经验材料为连续的，经过适当处理，总应能使材料符合数学给出的抽象条件。这里他把读者引到自己的时间研究。
 
-[〈论时间的经验〉第 218 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=8>)让 A、B、C、D、E 五声接着响起来。假定人能把相连三声听在一起。C 是头一组的末声，也是下一组的中声，还能是最后一组的头声。每组都是再添一声便超出合听限度的一组。哪怕我们没有把 C 切到毫无历时，也可以从这几组的穿插把 C 定得相当准。同一组里已经能听出先后，界定「过去」时便须说明用哪一段「现在」来比较。[pastAll](arguments/Russell.lean#L349)照[第 227 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=17>)把“早于现在的全部”同早于其中一部分分开。[第 233 页 b](<https://archive.org/download/jstor-27900529/27900529.pdf#page=23>) 说记起的已经过去。反过来用记忆划定过去，连无人记得的往事都要划掉。可在 [第 223 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=13>)，罗素也说，知道一件事已经过去，用不着先把整个现在逐一检查过，查明每一件都比它晚。划出过去的范围，还留下认识过去的途径要交代。
+[〈论时间的经验〉（1915）第 212 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=2>) 从我们凭什么经验知道时间谈起。对象彼此之间有同时和先后。说某事对我已是过去，又涉及我以什么方式经验它。
+
+[〈论时间的经验〉第 218 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=8>)让 A、B、C、D、E 五声接着响起来。假定人能把相连三声听在一起。C 是头一组的末声，也是下一组的中声，还能是最后一组的头声。每组都是再添一声便超出合听限度的一组。哪怕我们没有把 C 切到毫无历时，也可以从这几组的穿插把 C 定得相当准。同一组里已经能听出先后。A 早于 C，仍可同在一段「现在」里。[pastAll](arguments/Russell.lean#L349)照[第 227 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=17>)把“早于现在的全部”同早于其中一部分分开。[第 233 页 b](<https://archive.org/download/jstor-27900529/27900529.pdf#page=23>) 说记起的已经过去。反过来用记忆划定过去，连无人记得的往事都要划掉。可在 [第 223 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=13>)，罗素也说，知道一件事已经过去，用不着先把整个现在逐一检查过，查明每一件都比它晚。划出过去的范围，还留下认识过去的途径要交代。
 
 罗素接着讨论「过去」一词的意义在经验中的来源。[第 224–226 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=14>)试过一种答法。我眼下有个意象，判断先前有过与它相似的东西。这个判断本身仍要用到过去。罗素转看刚才还在听觉中给我、此刻还亲知却已感为过去的那一声，把这层关系叫作直接记忆。他又说，要懂得“过去”的意思，还得使这一次记起本身成为我所经验的对象。这里是他 1915 年诉诸亲知和内省的地方。到《心的分析》，他会再问眼前的材料怎样带有过去的意味。
 
-再换一组。画面持续不变，两个声音先后响起。画面同两声都重叠，两声却彼此分开。现在以重叠来组，组中任两件都重叠，凡跟全组每件都重叠的也都归进来。这样一个完整的组叫作瞬间。以成员来辨认瞬间，遇到重复便要格外小心。[wholeReturn](arguments/Russell.lean#L360)把[第 229–230 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=19>)的顾虑缩到第一步。设先后两次的成员数值上全同，连一件都没换。那么只靠这两个类再也给不出一条既承认这次先后又不让任何一刻在自己之前的关系。罗素愿意承认一件事持续不变。消失之后再现的，他要另计一件。
+[第 228–229 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=18>) 转到事件的同时和先后。画面持续不变，两个声音先后响起。画面同两声都重叠，两声却彼此分开。现在以重叠来组，组中任两件都重叠，凡跟全组每件都重叠的也都归进来。这样一个完整的组叫作瞬间。以成员来辨认瞬间，遇到重复便要格外小心。[wholeReturn](arguments/Russell.lean#L360)把[第 229–230 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=19>)的顾虑缩到第一步。设后来的一组逐件都是先前那些事件本身。那么只靠这两个类再也给不出一条既承认这次先后又不让任何一刻在自己之前的关系。罗素愿意承认一件事持续不变。消失之后再现的，他要另计一件。
 
-先后两次若用不同记号，便躲开了这个直接的困难。若还想依着记号把原来的次序恰好读回来，就得看能不能在每一次比较中换用同一记号下的其他成员。[记号与先后关系](../notes/RussellOrder.md)将这一要求同下文听取钟声的例子放在一起检验。
+反过来，只要有先后的两次至少差一个成员，取「两组不同」作关系，就已经容得下原有的每一次先后，又没有一组在自己之前。可两组不同，换个方向也不同。要从组读回原有的先后，还得保证用同一组所代表的别次来替换时，先后的判断照旧。[记号与先后关系](../notes/RussellOrder.md) 也用下文的钟声来检验这一点。
 
-[第 232–233 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=22>)在两组之间找一对事件，一件在另一件之前，完全没有重叠。有这样一对就让第一组在先。第一组和第二组这样比过，再拿第二组去比第三组，中间用的两件事可能不同。因此还须证明由这两对见证可以越过中间一组。[四件事的例子和两份原文](../notes/Instants.md)列出哪里还需要一个条件。论文末两页关于事件怎样开始的假定，可以把这一处也接通。读完这一路，我们得到的是成列的瞬间。还有没有中间项，有没有缺掉的界，都有待另问。
+[第 232–233 页](<https://archive.org/download/jstor-27900529/27900529.pdf#page=22>) 的办法是在两组中各找一件事，第一件完全早于第二件，两件毫不重叠。有这样一对就说第一组在先。设 a 完全早于 b，c 完全早于 d，别的各对都重叠。那么 a、d 一组，b、c 一组，已经各自添不进别的成员。照 a 与 b 比是第一组在先，照 c 与 d 比却是第二组在先。
 
-## 位置随时间变化
+这个[四事件例](../notes/Instants.md) 显出所需的传递条件。若 b 与 c 重叠，a 完全早于 b，c 完全早于 d，就须能断定 a 也完全早于 d。这样才能借同属中间一组的两件事，将前后两次比较接起来。论文末尾关于事件怎样开始的假定能推出这一步。要在两瞬间之间再取瞬间，还须另给条件。
+
+## 函数的极限与连续性
 
 [第十一章开头](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=119>)罗素忽然点名莱布尼茨和黑格尔。他要说明微积分不必取一个比任何有限正量都小、却仍有大小的间隔。将一英寸对半再对半，报出任何一个有限步数，算出的那段都还有一个正比作长度。[finiteHalves](../PhilosophyLean/FregeRussellBooks.lean#L11406) 又证了，指给我任一正比，总能在后面把长度取得更小。这两句话合在一起也没有选出一个能比所有正比都小的正比。
 
@@ -178,111 +220,151 @@
 
 [第十一章第 108 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=120>)说不连续函数还多得多。[moreDiscontinuous](../PhilosophyLean/FregeRussellBooks.lean#L11598) 限在所构造的两有理分割之间的开区间，拿区间到自身的函数比较。处处连续时，一族稠密样点上的取值已经大有用处。不要求处处连续，就有余地把区间上任一子集编进去。证明分别给出与区间、与区间上全体条件的逐项对应，再说明两者不同大。这里「不连续」只要求有地方不连续。
 
-给一个点的连续性下定义时，罗素沿用[《数学原理》卷二第 724 页](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=750>)所引的狄尼。任给一个不许超出的差，能不能在自变量那边找到一段，让这段上每个值都合乎要求？一旦这一段找到了，别人可以在段里挑任何一点来试。次序换不得。若每拿到一个试验点之后才挑区间，完全可能把最难办的点留在区间外面。
+[第 109–110 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=121>) 先在实数上写出一点的连续性。给定正数 σ，要求函数值与 f(a) 的差的绝对值小于 σ。须能找到正数 ε，使每一个离 a 不到 ε 的自变量都满足要求。值的容许误差先定，自变量所能活动的范围随它定下。
 
-他还有另一种问法。无论怎样从左边挨近 a，是否总会再碰到不小于 z 的值，也总会再碰到不大于 z 的值？两个回答都肯定，就把 z 列入最终振荡。若只在负半轴上越来越靠近零的一串点轮流取 −1 和 1，别处全取 1，零也列在最终振荡里。函数却从没取过零，甚至没有一个值靠近零。罗素用 sin(1/x) 作例，这层差别反倒不容易显出来。[狄尼的意大利文、德译本与两部书](../notes/Limits.md)还涉及另一处差别。狄尼事先让所有值夹在两个有限数之间。把这句拿走，纵使最终振荡为空，单侧极限也可能没有着落。
+[第 110–113 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=122>) 又从单侧的值考察极限，沿用[《数学原理》卷二第 724 页](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=750>) 所引的狄尼。无论怎样从左边挨近 a，是否总会再碰到不小于 z 的值，也总会再碰到不大于 z 的值？两个回答都肯定，就把 z 列入最终振荡。我们另取一个例子。在负半轴上越来越靠近零的一串点轮流取 −1 和 1，别处全取 1，零也列在最终振荡里。函数却从没取过零，甚至没有一个值靠近零。罗素用 sin(1/x) 作例，这层差别反倒不容易显出来。[狄尼的意大利文、德译本与两部书](../notes/Limits.md)还涉及另一处差别。狄尼事先让所有值夹在两个有限数之间。这里的有界性很要紧。设自变量从左趋近零，函数值一路增大，终于超过每个指定的实数。这时没有一个实数能列入最终振荡，也没有一个实数可作左极限。
+
+[第 113 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=125>) 还给出四个条件。凡比 f(a) 低的界线，函数值从左挨近 a 时终须全在界线上方。凡比 f(a) 高的界线，函数值终须全在其下。从右挨近时再各作一次。这样直接用 f(a) 限定两侧的值，便将两侧各有极限、彼此相同、又同 f(a) 相同这几步都包括进来。
 
 若两侧趋近同一位置，只有当时的位置与它不合，改动这一个值就能恢复该点的连续性。[第 114 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=126>)举威尔斯笔下忽然从眼前消失的警察来说明两者有别。有趣的是，[原作](<https://en.wikisource.org/wiki/The_Works_of_H._G._Wells_(Atlantic_Edition)/The_Man_Who_Could_Work_Miracles#pageindex_380>)让主人公吩咐他去冥府，随后移往旧金山。给他另一个位置和根本不给这时刻一个位置，在函数里要写成两件事。[missingAtInstant](../PhilosophyLean/FregeRussellBooks.lean#L11291) 只处理后一种。若左右极限都在，且指向两个不同的位置，则补哪一个值也无法把两侧都接上。
 
-到第十二章，[1903 年 §285](<https://people.umass.edu/klement/pom/pom.html#sec285>)那句从略的话成了问题。两列已经逐行对齐，每行左边的类也都和右边的类一样多。要由此给出一个总的配对，还差一次选取。[第 124 页](<https://courses.umass.edu/klement/imp/imp.html#missingline>)追问，合起来的是哪些配对？每行有多种办法，早先那句话还没有替所有行各定下一种。[卷二那幅图](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=97>)把行与行之间的配对画在上方，各对成员之间的配对留在横格里。只要下方每格的箭头都已画好，各行又互不重叠，合并这一步的确不难。
+### 选取与乘法公理
+
+第十二章要定义任意多个基数的积。困难在因子可以有无穷多个。罗素在[第 119–120 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=131>) 介绍怀特海的办法。设各选区的选民互不重叠，每区须从本区选民中选一人入议会。选区有限时，将各区的选民人数相乘，就得到可能组成多少届成员不同的议会。把全部可能的议会数定作这个积，选区无穷多时也有了定义。
+
+若选区可以重叠，同一张议员名单还可能由几种不同的推选办法产生。于是要把谁代表哪个区一起记下，数的是满足条件的关系有多少种。有空选区就一定选不出议会。反过来，每区都有人，能保证选得出一届吗？选区有限时可以证明这一点。罗素在[第 122 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=134>) 先以各类互不重叠的形式写下乘法公理。任给一族互不重叠的非空类，总有一个类同其中每一类恰好共有一项。
+
+这条公理正好用在[1903 年 §285](<https://people.umass.edu/klement/pom/pom.html#sec285>) 略去的一步。两列已经逐行对齐，每行左边的类也都和右边的类一样多。要由此给出一个总的配对，还差一次选取。[第 124 页，电子本标出补行处](<https://courses.umass.edu/klement/imp/imp.html#missingline>) 追问，合起来的是哪些配对？每行有多种办法，早先那句话还没有替所有行各定下一种。[卷二那幅图](<https://archive.org/download/PrincipiaMathematicaVol2/AlfredNorthWhiteheadBertrandRussell-PrincipiaMathematicaVol2.pdf#page=97>)把行与行之间的配对画在上方，各对成员之间的配对留在横格里。只要下方每格的箭头都已画好，各行又互不重叠，合并这一步的确不难。
 
 [1905 年报告的末段](https://fa.ewi.tudelft.nl/~hart/set_theory/material/russell-some-difficulties.pdf#page=24)把这个算术上的疑问带回「类」。由性质过渡到类的条件会影响选择原则本身。容许的类少了，「给每个非空子类选出一员」涉及的范围也随之改变。报告中他还不肯说从各类互不重叠时的选取就能推出一般的选取。后来[《数学原理》卷一第 558–559、564–565 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_558>)把类中每一项连同它所在的类一起看。同一人代表两个选区，在纸上先会占两个不同的位置。选完再读出人和选区的关系，便有了反向的推理。
 
 若能给原集合的每一个非空部分指定一员，能不能把整个集合排成良序？[第 123 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=135>)让我们照此规则从剩下的部分逐一取，直至取完。策梅洛的原证要为「直至」给出理由。他考察所有照同一规则取出的良序，看它们怎样能接在一起。这个办法又通向 §285 当年留下的另一个疑问。拿两个基数来，它们不同，就总有一个较大吗？[从互斥的选区到基数的比较](../notes/WellOrder.md)把罗素在这一页略过的证明和哈托格斯后来给的反向证明接起来。至于前面那一对一对的问题，只需问一列特定的类有没有选取。
 
-[第十二章第 126 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=138>)的财主买一双靴子就买一双袜子，若已有可列无穷多双，该怎样逐只报数？靴子能按左右。袜子若在每双中都看不出这类区别，给每一双作一个选择是额外要交代的手续。[sockNumbers](../PhilosophyLean/FregeRussellBooks.lean#L12369) 同时走两遍。有了选择，各双的选中者在先，另一只在后；若每一只已经有互异的自然数编号，反过来每双可取编号较小的一只。这里给袜子保留所属那双的标签，且证明使用 Lean 的经典选择来取得已规定的见证。它检验两个条件的关联，并没有在一种禁用选择的基础理论里解决独立性问题。另一个小试验 [sock_symmetry](../PhilosophyLean/FregeRussellBooks.lean#L11990) 只翻转某一双的两只，任何已经给定的选法都会改变。无从靠现有的对称关系偏向哪只，与根本没有选法，还是两件事。
+[第十二章第 126 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=138>)的财主买一双靴子就买一双袜子，若已有可列无穷多双，该怎样逐只报数？靴子能按左右。袜子若在每双中都看不出这类区别，给每一双作一个选择是额外要交代的手续。罗素还给实物袜子想了一个办法。倘能找一点，使每双中两只袜子的重心到这点距离各异，就都挑离它较近的。这要靠空间位置另给便利。
+
+[sockNumbers](../PhilosophyLean/FregeRussellBooks.lean#L12369) 同时走两遍。有了选择，各双的选中者在先，另一只在后。若每一只已经有互异的自然数编号，反过来每双可取编号较小的一只。这里给袜子保留所属那双的标签，且证明使用 Lean 的经典选择来取得已规定的见证。因而这份证明所能检查的是两个条件的关联。另一个小试验 [sock_symmetry](../PhilosophyLean/FregeRussellBooks.lean#L11990) 只翻转某一双的两只，任何已经给定的选法都会改变。无从靠现有的对称关系偏向哪只，与根本没有选法，还是两件事。
 
 把能否挑出一只的问题带回第八章。[第 127–129 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=139>) 先问，手上的类若不是归纳数那么多项，我能从中取三项吗？能。取四项、五项，随你先报多少也都能。把这些答案排开来，第一个位置上放的是所有一项子类，第二个位置上放的是所有两项子类。一直排下去，已经有了一条进列。可是进列里的每一项都离原来的成员还有两层。
 
 头一次选择，每处留下一个子类。比如取了 {甲}，继而取 {乙，丙}，再取 {甲，乙，丙}。第三步没有带来任何新成员。罗素让人把这种步子跳过，只收下各处新来的成员。要证明这样做总还有下一步，他算了一笔账。取到第 n 个子类，所见各项至多是一加二直加到 n。只要后来有一个子类的大小越过这个数，必有还没见过的项。这样留下来的一列，所收成员彼此不重复。再作一次选择，从每批新成员中取一个，这才得到原类中一列互异的项。让它们各向后挪一位，其余原地配对，就漏掉了列首。
 
-[第 129–130 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=141>) 在得出结果后再看刚才究竟用了多少选择。两次都只涉及可列多的候选类。[分步复核](../notes/Selections.md) 在证明中也只列出这两项选择条件和排中律，另把袜子编号的两个方向用关系重做了一次。现在再读第八章，较易看清罗素当时还不肯无条件写下哪一句话。
+[第 129–130 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=141>) 在得出结果后再看刚才究竟用了多少选择。两次都只涉及可列多的候选类。[分步复核](../notes/Selections.md) 在证明中也只列出这两项选择条件和排中律，另把袜子编号的两个方向用关系重做了一次。这样才接上第八章留下的反向推论。在这两次选取都可行的条件下，非归纳的类能与自己的真部分配尽。
 
-### 九个个体与数到十的空栏
+### 无穷公理与逻辑类型
 
-[第十三章](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=143>)一下子把这件事放到身边。假设世界上只有九个个体。再问有没有办法数出十，甚至十一。若只数个体，十个也凑不齐。但先把个体的各个类按项数分栏。连一个个体也不收的那一类归零栏。九栏里放着全体个体这一类。十栏头一回没东西放了。按栏里有什么来辨认各栏，连这个空栏在内，刚好十一种。以后的栏也都空着。
+[第十三章第 131 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=143>) 规定无穷公理。对任意归纳基数 n，至少有一个类恰有 n 个个体。若如此，个体的总数就超过每个归纳数。归纳基数本身组成一条进列，因而至少有 ℵ₀ 个类的类。从中取得 ℵ₀ 个个体，罗素却要沿用上一章的选取条件。
+
+[第 132–133 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=144>) 的问题仍是皮亚诺的后继公设。假设世界上只有九个个体。再问有没有办法数出十，甚至十一。若只数个体，十个也凑不齐。但先把个体的各个类按项数分栏。连一个个体也不收的那一类归零栏。九栏里放着全体个体这一类。十栏头一回没东西放了。按栏里有什么来辨认各栏，连这个空栏在内，刚好十一种。以后的栏也都空着。[nineIndividuals](../PhilosophyLean/FregeRussellBooks.lean#L1064) 把第九栏与第十栏的后继算出，所得都是空类族。
+
+改数个体的类，九个个体有 512 个子类，头一回空缺便推到 513。罗素的办法是，做一次有限运算，可以先选够用的层次。[levels](../PhilosophyLean/FregeRussellBooks.lean#L12026) 证明，每次从有限项转到它们的所有子类，总能满足事先报出的有限需要。若先定一个有限层次，却总有大到在这里无法实现的数。[第 135–137 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=147>) 还考察把每一层的项都凑在一起的办法。若凡可数为一项的东西都在这个总类里，它的每个子类也都要算在它的成员中。可第八章已经证明，全体子类比成员多。罗素回忆，1901 年正是想检验康托尔的证明在这样的总类上哪里出了错，才发现了由不属于自身的那些类引起的矛盾。他如今把错误追到混合类型的那一步。按他的分析，有 n 个个体、2 的 n 次幂个个体的类，仍不能把两者加起来作同一个类的成员。到第十七章，这个限制要用含类名的句子怎样译成含命题函数的句子来说明。
+
+[differentWorlds](../PhilosophyLean/FregeRussellBooks.lean#L1201) 在两个个体域分别检查后继能否消去。同一句话没有点名任何人，仍可因个体有多少而有不同的真假。
 
 [第 138 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=150>)借此回看自己[早年的一个证明](<https://people.umass.edu/klement/pom/pom.html#sec339>)。从零数到 n，连两头算进去有 n＋1 个位置。要用它排除 n 作全体有限数的数，还得证明各个位置上的项互异。回到九个个体的例子，头一次列出空栏还没重复。以此作起点再走一步，才遇到重复。[逐步计数](../notes/Infinity.md)还对照了他在这里提到的《巴门尼德》、波尔查诺和戴德金。柏拉图从一、存在与异问到二与三。另两位被他归到「每个对象都有它的观念」名下。回读原文，一位考察以整个命题为主词的下一条真命题，另一位要把可作思想对象的一切同其中一部分配尽。
 
-「个体」这个词到[第 142 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=154>)才得解释。把「布鲁图杀了恺撒」换作被动，语言上的主语变了，杀人与被杀的仍是那两位。罗素称关系的两端都是广义的主体。看似主体的成分也许还可分析。若有只能作主体的最终对象，他把无穷公理的要求放在它们身上。把握这个条件，才好再问第十六、十七章的描述和类名在分析后还算不算一个名字。
+「个体」这个词到[第 142 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=154>)才得解释。把「布鲁图杀了恺撒」换作被动，语言上的主语变了，杀人与被杀的仍是那两位。罗素称关系的两端都是广义的主体。看似主体的成分也许还可分析。若有只能作主体的最终对象，他把无穷公理的要求放在它们身上。[本章末页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=155>) 说，无穷公理究竟是真是假，他还不知道有什么办法可以查明。
 
 ### 刘易斯的授课例与蕴涵
 
-[第十四章第 153 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=165>)说，若因早已知道 q 才知道「非 p 或 q」，再凭这个析取和 p 去推出 q，就没有新知可得。C. I. 刘易斯在[1914 年第 247 页](<https://archive.org/download/sim_mind_1914-04_23_90/sim_mind_1914-04_23_90.pdf#page=79>)请读者听一位老师讲题。老师自己证明过这个定理，因而说它是真的。任何公设都蕴涵一个真定理。老师这样说，学生仍未得到从所给公设推出这个定理的步骤。刘易斯希望演算能说出所取假设下有哪些可能已经排除。罗素则要考察，准许我们知道某个析取为真的形式关系，有没有必要另列入数学的基本概念。他在[下一页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=166>)说，数学在这里所需的关系，取真值函数就够了。
+第十四章以「非 p 或 q」表示「p 蕴涵 q」。已知 p，又知这个析取，就可以推出 q。[第 153 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=165>) 还要分辨据此推论能不能让我们新知道 q。知道析取为真时，可以尚不知道哪一项为真。这样再获知 p，就排除了前一项。若因早已知道 q 才知道「非 p 或 q」，再凭这个析取和 p 去推出 q，就没有新知可得。
 
-往前翻两页，能看见他怎样从一条公式走到另一条。[第 151 页注 36](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=163>)要求说清凭什么在原始命题里代入任一命题式。尼科德的方案把五条减到一条。[从同一笔画重做推导](../notes/Deduction.md)先把反复需要的「每一式蕴涵自己」单独推出来，再取得换位，最后由一条原式恢复五条。删掉代入，连第一步也走不动。
+C. I. 刘易斯在[1914 年第 247 页](<https://archive.org/download/sim_mind_1914-04_23_90/sim_mind_1914-04_23_90.pdf#page=79>)请读者听一位老师讲题。老师自己证明过这个定理，因而说它是真的。任何公设都蕴涵一个真定理。老师这样说，学生仍未得到从所给公设推出这个定理的步骤。刘易斯希望演算能说出所取假设下有哪些可能已经排除。罗素则要考察，准许我们知道某个析取为真的形式关系，有没有必要另列入数学的基本概念。他在[《导论》第 154 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=166>)说，数学在这里所需的关系，取真值函数就够了。
 
-[incompatibilityBasis](../PhilosophyLean/FregeRussellBooks.lean#L1080) 从两个判断不能同真造出一组常用联结词，检查的是给定真假如何组合。[ordered_chain](../PhilosophyLean/FregeRussellBooks.lean#L12048) 则拿书中列出的两条原理连成一条有次序的蕴涵式。量化进来还会添步骤。所有 M 都是 F，所有 M 也都是 G。要得某个 F 是 G，[darapti](../PhilosophyLean/FregeRussellBooks.lean#L1112) 把一个实际的 M 交给两条全称句，[emptyMiddle](../PhilosophyLean/FregeRussellBooks.lean#L1117) 留空 M，两条全称句照真却一项也取不出。第十六章为什么一定要替描述句写出存在要求，到这里已能看见。
+往前翻两页，能看见他怎样从一条公式走到另一条。[第 151 页注 36](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=163>) 指出《数学原理》和尼科德论文都漏说了一条规则，准许在原始命题里代入任一命题式。尼科德的方案把五条减到一条。[从同一笔画重做推导](../notes/Deduction.md)先把反复需要的「每一式蕴涵自己」单独推出来，再取得换位，最后由一条原式恢复五条。删掉代入，连第一步也走不动。
 
-## 命题的空位和小说里的线索
+[incompatibilityBasis](../PhilosophyLean/FregeRussellBooks.lean#L1080) 从两个判断不能同真造出一组常用联结词，检查的是给定真假如何组合。[ordered_chain](../PhilosophyLean/FregeRussellBooks.lean#L12048) 则拿书中列出的两条原理连成一条有次序的蕴涵式。
+
+## 命题函数、存在与描述
 
 [第十五章第 156 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=168>)请人把 A 的名字填进去。「A 的数学著作里最难的命题」，即便恰好有这么一条，我们还没说出这个命题。「A 是人」填上名字就已经说了一句话，可以问真假。沿第二种方式留下一个空位，便有「x 是人」。罗素叫它命题函数。到[第 157 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=169>)，一次闪电，紧接一声雷，成了一例。要问多少次这样的经历才足以相信每次都会这样，牵涉经验归纳。此处只须先辨出它们是哪一句话的例子。
 
-问「有没有人」，让 x 走过凡能问它是不是人的东西，包括那些答案为否的。若只许人入场，正把打算查的事放进了查法。[第 160 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=172>)的无穷公理留了两个空位。给出归纳数 n，问有没有一个类 α 正好有 n 个个体。再问对每个归纳数能否这样做。这个次序容许 n 换了，所用的类也跟着换。
+[第 162 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=174>) 谈到变项的范围。问「有没有人」，让 x 走过凡能问它是不是人的东西，包括那些答案为否的。若只许人入场，正把打算查的事放进了查法。前面[第 160 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=172>)的无穷公理留了两个空位。给出归纳数 n，问有没有一个类 α 正好有 n 个个体。再问对每个归纳数能否这样做。这个次序容许 n 换了，所用的类也跟着换。
 
-[第 165 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=177>)换个场景。知道一只球是从这只袋里摸出的，再问这只球一定白、可能白、还是不可能白。这里「一定」说袋里每只都白，「可能」说至少一只白，「不可能」说全没有白的。按[第 159 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=171>)的「至少一例」来读，全是白球的非空袋子也让「可能白」成立。若想让中间一项单列出来，还须袋里也有别色的球。[袋子里的四个检验](../notes/checks/Functions.lean#L51)还取出一个细节。已摸出一只球，这一条保证了袋子非空。这里考察未定的 x 还准取哪些值，尚未给各种摸法分配概率。
+[第 163–164 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=175>) 用传统三段论说明全称与存在的关系。所有 M 都是 F，所有 M 也都是 G。要得某个 F 是 G，[darapti](../PhilosophyLean/FregeRussellBooks.lean#L1112) 把一个实际的 M 交给两条全称句，[emptyMiddle](../PhilosophyLean/FregeRussellBooks.lean#L1117) 留空 M，两条全称句照真却一项也取不出。罗素把存在归给命题函数。说人存在，就是说「x 是人」有时为真。若 a 是严格意义上的名字，直接说「a 存在」，依他的分析便没有意义。
 
-[第十六章第 178 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=190>)的侦探越查越清楚那个作案者是什么样的人，仍可能叫不出他的名字。试想有四名嫌疑人，甲乙丙丁。第一条线索排掉乙，第二条排掉丙。甲作案和丁作案两种案情都同这两条线索相容，每种也都只有一个人作案。[设一个这样的案子](../notes/checks/Functions.lean#L125)，就能把「在每种尚未排除的案情中，那个作案者都兼有两项特征」同「能点出同一个人在每种案情中都作了案」各自检验。
+[第 165 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=177>)换个场景。知道一只球是从这只袋里摸出的，再问这只球一定白、可能白、还是不可能白。这里「一定」说袋里每只都白，「可能」说至少一只白，「不可能」说全没有白的。按[第 159 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=171>)的「至少一例」来读，全是白球的非空袋子也让「可能白」成立。[袋子里的四个检验](../notes/checks/Functions.lean#L51)还取出一个细节。已摸出一只球，这一条保证了袋子非空。这里考察未定的 x 还准取哪些值，尚未给各种摸法分配概率。
 
-[第 180 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=192>)让人问「y 的父亲富有」。y 已知，还须查谁是他的父亲。给任一 y 都恰有一位这样的 c，就能把关于他的种种断言改作关于 c 的断言。反过来，要把所有述谓都这样代过去，拿「就是 c」一项就能检验唯一性。若要把「y 的父亲」当作一个到处可用的函数 f(y)，[关系同函数图形的核对](../notes/checks/Functions.lean#L95)另把给定整条函数这一条件写出来。
+[第十六章第 178–179 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=190>) 由此重读「荷马存在」。在可以争论荷马是否存在的场合，人们实际用「荷马」代替「《伊利亚特》和《奥德赛》的作者」一类描述。说那样的作者存在，就要说相应的命题函数恰有一个满足者。
+
+[第 178 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=190>) 的侦探越查越清楚那个作案者是什么样的人，仍可能叫不出他的名字。把它写成一个简例。设有四名嫌疑人，甲乙丙丁。第一条线索排掉乙，第二条排掉丙。甲作案和丁作案两种案情都同这两条线索相容，每种也都只有一个人作案。[设一个这样的案子](../notes/checks/Functions.lean#L125)，就能把「在每种尚未排除的案情中，那个作案者都兼有两项特征」同「能点出同一个人在每种案情中都作了案」各自检验。
+
+[第 180 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=192>) 用「y 的父亲富有」说明第五章一多关系的用处。y 已知，还须查谁是他的父亲。给任一 y 都恰有一位这样的 c，就能把关于他的种种断言改作关于 c 的断言。反过来，要把所有述谓都这样代过去，拿「就是 c」一项就能检验唯一性。若要把「y 的父亲」当作一个到处可用的函数 f(y)，[关系同函数图形的核对](../notes/checks/Functions.lean#L95)另把给定整条函数这一条件写出来。
 
 ## 「所有类」的范围与类型限制
 
-第十七章[第 181–193 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=193>)追问，说一个类有某性质时，怎样改写成关于命题函数的句子。两个函数对每个输入同真同假，我们对其中一个的信念却未必会转移到另一个。罗素改问，是否存在某个与指定函数形式等值、且有该性质的函数。[classInvariant](../PhilosophyLean/FregeRussellBooks.lean#L1156) 表明改写以后，换掉指定函数并不改变答案。找到的那个见证仍然管用。
+[第十七章](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=193>) 要把关于类的命题改写成关于定义它的命题函数的命题。罗素在[第 184–185 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=196>) 列出五项要求。每个函数都确定一个类，满足它的项就是成员。两个函数确定同一个类，当且仅当它们对每项同真同假。还要能谈类的类，第二章的基数就属这一层。说一个类属于它自身，或说不属于它自身，都须没有意义。最后，须能谈由同一类型的项组成的所有类。第三章定义后裔时，便要遍取一切包含首项而又能传给后继的类。罗素认为这最后一条最难满足。
 
-现在重读二的定义。要问某个给定的类 G 是否与某一对东西等数，在选定层次里能为 G 找到一个同外延的代表就够了。[单个类的检验](Construction.lean#L25) 进一步证明，若要求 G 同任意类比较时结果都保留，这个代表也必不可少。只须拿 G 同自身比较，等式成立就要求能取出代表。把 G 也任意化，[全部比较](Construction.lean#L45) 恰好要求每个类都能在选定层次得到表示。这就是 [numberAsClass](../PhilosophyLean/FregeRussellBooks.lean#L1176) 所调用的可化归条件在这个模型中的作用。这里用一个满足关系记下哪些个体满足这个层次的哪些函数。罗素在[第 192 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=204>)仍留着将来能否免用这条公理的问题。
+[第 186 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=198>) 设「人」和「有理性的动物」适用于完全相同的对象。说所有人都会死，改用后一种说法，真假照旧。可是我或许相信所有人都会死，又误以为凤凰是有理性而不死的动物，因而不相信所有有理性的动物都会死。把两种说法放进「我相信」之后，所得的命题就可以一真一假。
 
-第十八章[第 204–206 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=216>)又谈起开篇所说的回程。罗素想用重言性来刻画逻辑或纯数学的命题，还须能全用变项与逻辑常项来表达。他坦言当时给不出令自己满意的重言式定义。上面能在既定条件下推出哪些数学结果，和哪些条件本身可以算作纯逻辑，到了全书末尾还须分开来问。
+罗素从关于函数的任一条件另造一个只随外延而定的条件。对指定的函数 φ，问是否有一个函数 ψ，同 φ 逐项相合，又满足原来的条件。[classInvariant](../PhilosophyLean/FregeRussellBooks.lean#L1156) 说明，换用一个同外延的 φ，原先找到的 ψ 仍然管用。这个改写引入了一个新的变项 ψ。[第 190–191 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=202>) 指出，即使能确定 φ 取哪一类型的项为自变量，能取这些项的函数本身仍可分属许多不同的类型。遍取 ψ 却得给它定下一个类型。可化归公理就假定有这样一个类型 τ，任取能以 a 为自变量的函数，总有一个 τ 型的函数同它形式等值。
 
-## 附录 B 中的推导和归纳的范围
+现在重读二的定义。给定一对东西所成的类 F，检验 G 与它等数，可以在选定的层次里先找一个同 G 外延相同的代表，再把代表和 F 配对。若本来就配不成，即使找不到代表，两种检验也都给出否定的答案。要让一切比较都保留结果，情形就变了。
 
-[第 185 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=197>)提到的归纳有一种很特殊的用途。用来做归纳的性质即使能区分任意两项，仍可能把从零走不到的项也收进来。取两列，第一列从零起，第二列左右没有尽头。只准问一些在两列足够远处终归给同一个答案的问题。这批问题能单独挑出任一项，却会把第二列全算进零的后裔。把第二列各项两两成对，在每对中互作后继，同一批问题就能准确排除每一对。[两列的证明](../notes/Functions.md)说明一次归纳真正用到哪些性质，还要看是在什么后继下归纳。
+[单个类的检验](Construction.lean#L25) 让 F 遍取任意类。只须拿 G 同它自己比较，原来等数，改写后就必须找得到代表。反过来，有了代表，便能逐一还原 G 同所有 F 的比较。[全部比较](Construction.lean#L45) 再让 G 也任意取，得到每个类都须在选定层次中得到表示。这是 [numberAsClass](../PhilosophyLean/FregeRussellBooks.lean#L1176) 所用的可化归条件在这个模型中的作用。模型以满足关系记下各个对象满足哪些函数。
 
-再翻到[《数学原理》卷一二版附录 B，第 654 页](<https://archive.org/download/dli.ernet.247278/247278-Principia%20Mathematica%20Vol%201_text.pdf#page=701>)。要保住归纳类的子类仍是归纳类这一条，证明第 (3) 行说，若 α 有一件东西不在 β 里，把 y 加到 β 又足以包下 α，便有 α 恰好是 β 加 y。令 α 只含红球，β 只含白球，y 是红球。等式右边还多着一个白球。原书直到[第 658 页](<https://archive.org/download/dli.ernet.247278/247278-Principia%20Mathematica%20Vol%201_text.pdf#page=705>)才说采用第五阶便能保全所需的归纳证明。[核对第 (3)、(4) 行和一条条件证明](../notes/Functions.md)可见，给任意高阶的子类另作归纳时，究竟获准使用哪些检验，仍会影响结论。
+罗素把可化归公理同无穷公理、乘法公理放在一起讨论。可以假定其中一条成立，推论它有什么后果，也可以试着假定它不成立。若连推论规则一概悬置，刚才的两番推论都做不成。[第 192–193 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=204>) 说，即使经验上可化归公理是真的，他也看不出它在一切可能世界中必真的理由。他仍赞成把关于类的话改述成关于函数的话，却认为类论在这一点上还赶不上描述论。
+
+### 数学与逻辑
+
+[第十八章第 202–203 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=214>) 把问题带回全书开头。无穷公理可以只用变项与逻辑常项来说。即使我们弄清了这句话的形式，仍得问现实中有多少个体。只规定用哪些符号，还挑不出纯数学或逻辑所能断言的命题。罗素想用重言性说明这些命题共有的特点，到[第 204–206 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=216>) 坦言，自己还给不出满意的定义。
+
+书末又数到十。英语里「十个人」和「白人」的语法相像，容易让人以为十也像白那样修饰人。第二章分析计数，十是那个类的数。正因为日常语法把这种区别藏了起来，罗素希望读者接着去学数理逻辑的符号。
+
+## 《数学原理》两版中的存在和归纳
 
 [第 204 页注 43](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=216>)还回到一个很小的数。逻辑本身能担保有一个个体吗？[《数学原理》初版卷一第 239 页](<https://www.gutenberg.org/files/78050/78050-h/78050-h.htm#Page_239>)说，实变项若根本没有可取的值，便没有意义。于是可以对任取的 y 从处处为真推到 y 处为真，再从这一处推到至少有一处为真。到《导论》罗素把这件事看作逻辑纯粹性上的缺憾。若把「请给一个 y」明放在前头，即使一项也没有，给每个 y 的两条规则仍都成立。把这个请求撤去，允许对任意性质径从全称推到存在，就已要求论域非空。至于一元谓词，在空域上仍有一个外延。[空域的检验和两版页码](../notes/Functions.md)可接回第十五章，先查遍取的是哪一级的值。
 
-## 换回日常的桌子
+[第 185 页](<https://archive.org/download/introductiontoma00russuoft/introductiontoma00russuoft.pdf#page=197>) 的第五项要求牵涉归纳时准许遍取哪些性质。我们以两列为例。用来做归纳的性质即使能区分任意两项，仍可能把从零走不到的项也收进来。第一列从零起，第二列左右没有尽头。只准问一些在两列足够远处终归给同一个答案的问题。这批问题能单独挑出任一项，却会把第二列全算进零的后裔。若保留位置、改动后继，把第二列各项两两成对，在每对中互作后继，同一批问题就能准确排除每一对。[两列的证明](../notes/Functions.md)说明一次归纳真正用到哪些性质，还要看是在什么后继下归纳。
 
-逻辑里的许多工作在这些书出版前后，已经移到如何得到关于世界的知识上。1912 年[《哲学问题》第一、二章](<https://www.gutenberg.org/cache/epub/5827/pg5827.txt>) 请读者盯一张桌子。换个位置，光泽就移开了。画家要学着捉住这些细微差别，平常说桌子是褐色的人却习惯略过它们。罗素把当下直接给出的颜色、形状、硬度等叫作感觉材料，把意识到颜色等的经验叫作感觉。桌子可以由多人共用，同一时刻各人看到的材料却随位置而变。两者的联系成为下文讨论物理对象的出发点。
+[《数学原理》卷一二版附录 B，第 654 页](<https://archive.org/download/dli.ernet.247278/247278-Principia%20Mathematica%20Vol%201_text.pdf#page=701>) 要证明，第三阶归纳类的子类仍是第三阶归纳类。*89·16 的证明第 (3) 行说，若 α 有一项不在 β 里，把 y 加到 β 又足以包下 α，便有 α 恰好等于 β 加 y。令 α 只含红球，β 只含白球，y 是红球。等式右边还多着一个白球。由所列条件确能断定 y 在 α 里，要得等式还须 β 的每一项都在 α 里。
 
-房里的猫刚在这边，回头一看在那边。若闭眼期间只好说它不复存在，再度出现时连肚饿都得从头解释。承认一只独立的猫走过这段路，能把许多零散的遭遇放在一起。第二章把简明而贯通的解释当作相信外物的理由，仍承认纯从逻辑上可以另作安排。第十五章说哲学的价值有很大一部分恰在不确定中。能把确信的根据同尚未排除的可能一起看清，人就不必把习惯的看法当作一切可能的边界。
+[核对第 (3)、(4) 行和一条条件证明](../notes/Functions.md) 还试了另一条路。要从 γ 通过检验 K 推到它的子类 α 也能通过，把检验改成对任意 β 先取 α 与 β 的交，再让交去受 K 检验。这个新检验照样收空类，也准添一项。若仍在准用的层次内，就可对 γ 施行，而 α 与 γ 的交恰是 α。要把这一改法用于任意高阶的 α，还须说明新检验属于哪一阶。这也影响我们怎样读[第 658 页](<https://archive.org/download/dli.ernet.247278/247278-Principia%20Mathematica%20Vol%201_text.pdf#page=705>) 关于采用第五阶便能恢复所需归纳的说法。
+
+## 《哲学问题》中的外物、亲知与归纳
+
+1912 年[《哲学问题》第一、二章](<https://www.gutenberg.org/cache/epub/5827/pg5827.txt>) 请读者盯一张桌子。换个位置，光泽就移开了。画家要学着捉住这些细微差别，平常说桌子是褐色的人却习惯略过它们。罗素把当下直接给出的颜色、形状、硬度等叫作感觉材料，把意识到颜色等的经验叫作感觉。桌子可以由多人共用，同一时刻各人看到的材料却随位置而变。两者的联系成为下文讨论物理对象的出发点。
+
+房里的猫刚在这边，回头一看在那边。若闭眼期间只好说它不复存在，再度出现时连肚饿都得从头解释。承认一只独立的猫走过这段路，能把许多零散的遭遇放在一起。罗素说，信有独立的外物本来就是一种本能的信念。哲学要把这类信念从后来掺进去的东西中分出来，考察它们和各自的后果能否彼此相容。若有冲突，才有理由按把握程度修正其中一些。这里承认外物能给出简明贯通的说明，纯从逻辑上仍可以另作安排。
 
 第五章比较俾斯麦本人、认识他的人、只读过史书的人各在说谁。没见过他的人也能靠一个确实只有一人满足的描述下判断。见过他的人曾直接看到过某些面貌和姿势，作为物体的身体和另一个人的心，在这套分析中仍不是这些当下材料。本人似乎还能有一种特殊的认取。只是罗素此时连亲知自身这一点也只判为很可能。[〈亲知的知识和描述的知识〉](<https://www.gutenberg.org/cache/epub/25447/pg25447.txt>) 把困难写得更具体。若把我界定为我所意识到的那些意识中的主体，解释中那个我又从哪儿来？
 
+第六章把另一种不确定交给一只鸡。同一个人天天喂鸡，最后却扭断了鸡的脖子。[fed](arguments/Russell.lean#L46) 给任意长的喂食记录接上两种明天。过去那些个例本身没有演绎地给明天定案。罗素提出的归纳原则谈的是概率。在一直相伴而未见例外的条件下，所见例数越多，新一例仍相伴的概率越高，而且可以任意接近确定。把结论改作「所有场合都相伴」，他另列一遍这两条。普遍命题一旦成立，下一次当然也在内。下一次果真如此，却仍容得下别处有例外，所以相信普遍命题的把握通常还低一层。
+
+过去的归纳大体成功，是关于已经考察过的情形的报告。要凭这份报告相信未考察的情形也如此，恰好又要用归纳原则。罗素把这原则列在超出当前经验所需的根据中。
+
 亲知也可及于普遍者。第九、十章说爱丁堡在伦敦以北。两座城市有地点，关系「在北面」却不能在地图上另外点出一个位置。把它说成一幅心像，会让这一关系太依赖某人恰好形成了心像。即使没有人想起，两个地方的相对位置也不靠这件心理事件才成立。罗素据此另讲普遍者的存在方式，又讨论在人反复见到相似色块时怎样认识白和相似等。这时他所要求的亲知范围比「所见只是感觉」宽。
 
-## 当奥瑟罗相信一件没发生的事
+## 《哲学问题》中的真与假
 
-第十二章要同时说明真假、相信和信念所关乎的外事。奥瑟罗相信苔丝狄蒙娜爱凯西奥。这件事倘若不成立，拿已经成立的「苔丝狄蒙娜爱凯西奥」这一件事实去让奥瑟罗同它建立关系，开头就找不到另一端。罗素试将判断写成一个多项关系。奥瑟罗在判断，另外进入关系的有苔丝狄蒙娜、爱、凯西奥。这样条款中的爱不用在两人之间实际发生，信念仍可以发生。
+第十二章给真理论列出三项要求。它须容得下假，须说明真假何以是信念和陈述的性质，又须说明一个信念的真假何以取决于它以外的事。奥瑟罗相信苔丝狄蒙娜爱凯西奥。这件事倘若不成立，拿已经成立的「苔丝狄蒙娜爱凯西奥」这一件事实去让奥瑟罗同它建立关系，开头就找不到另一端。罗素试将判断写成一个多项关系。奥瑟罗在判断，另外进入关系的有苔丝狄蒙娜、爱、凯西奥。把这几项实际联在一起的是判断。即使爱没有把那两人联起来，这次判断仍可发生。
 
-再问怎样才真。爱得在那两人之间按判断所排的方向实际联系起他们。调换人名，成分还是那些成分，判断已经换了。[directed](arguments/Russell.lean#L35) 另取只有一向成立的例子。只把这两个人当作一份名单，任何只查名单的办法都会把两个方向判成一样。这接上了早年讨论大于的论证，也留下更难的一步，判断如何把关系这一项放在能起联结作用的位置，并排除成分拼得根本不成话的情形。用一个取有序参数的函数写出真假，已经在写法里借了这个次序。
+若要判断为真，爱就得在那两人之间按判断所排的方向实际联系起他们。调换人名，成分还是那些成分，判断已经换了。[directed](arguments/Russell.lean#L35) 另取只有一向成立的关系。若只看两人组成的无序名单，任何只查名单的办法都会把两个方向判成一样。早年讨论大于时，罗素也用换序检验一个整体能否保留关系的方向。这里还多了爱在两处不同的作用。在判断中，它和两个人一同作判断的对象。在相应的事实中，它得亲自起联结作用。
 
-第六章把另一种不确定交给一只鸡。同一个人天天喂鸡，最后却扭断了鸡的脖子。[fed](arguments/Russell.lean#L46) 给任意长的喂食记录接上两种明天。既然两份历程能在先前完全一致，过去那些个例本身没有演绎地给明天定案。罗素在这一章提出的归纳原则分得更细。在一直相伴而未见例外的条件下，新一次仍相伴的概率随例数增多而上升，还会逼近确定。要把新一次换成所有场合，又须另议。判断这条原则本身能不能凭过去归纳得很成功来证明，须看这句话怎样从过去走到未见。
+第十五章把哲学的价值很大一部分放在这种研究所保留的不确定中。我们对习惯的看法把握会小些，能认真考虑的可能性却多起来。罗素还看重沉思对人的影响。能暂且撇开此时此地个人的希望和恐惧，以同样的兴趣看待离自己远近不同的事，这样的公正也可以带进待人和行动中。
 
 ## 各处的所见与公共空间
 
 [《我们关于外间世界的知识》1914 年第三、四讲](<https://www.gutenberg.org/cache/epub/37090/pg37090.txt>) 改试一条路。假设在邻近的两个位置看同一间屋子，两套所见可按相似和变化相互配起来。随着位置继续改变，可以将某一面与其他位置上相应的面联成系统。罗素试以这样的系统构造常识所说的那个时刻的一件东西。在一个视野之中，桌面在椅背的上方。比较两整个视野，从这个位置移到那个位置，是另一种关系。为了建立公共空间，后一种排序大有用处，却没有谁能在自己的一个视野里把所有视野之间的关系直接看遍。
 
-那就会用到没人站过的位置。[〈感觉材料与物理学的关系〉第三节](<https://www.gutenberg.org/cache/epub/25447/pg25447.txt>) 引进 sensibilia，姑称可感项。有男人结婚才是丈夫，类似地，一个可感项进入亲知关系才作某人的感觉材料。问有没有没有给任何人的「被给与者」容易陷入字面打转。问能否有暂不被谁感知的可感项，问题才提得出来。提出术语还不等于已经找到了足够多的项。[unobserved](arguments/Russell.lean#L56) 在所有二值安排都允许时，给出已见各处想定全体会有什么后果。只要有一处未看，便能改动那处而不碰记录。连续、相似和物理规律之类的限制到底能够补上多少，正是构造接下来要做的工作。
+那就会用到没人站过的位置。[〈感觉材料与物理学的关系〉第三节](<https://www.gutenberg.org/cache/epub/25447/pg25447.txt>) 引进 sensibilia，姑称可感项。有男人结婚才是丈夫，类似地，一个可感项进入亲知关系才作某人的感觉材料。问有没有没有给任何人的「被给与者」容易陷入字面打转。问能否有暂不被谁感知的可感项，问题才提得出来。提出术语还不等于已经找到了足够多的项。[unobserved](arguments/Russell.lean#L56) 先试一试单凭已见的记录能确定多少。设每个位置都可以独立取两种值。只要有一处未看，便能改动那处而不碰记录。连续、相似和物理规律之类的限制到底能够补上多少，正是构造接下来要做的工作。
 
-[〈论原因概念〉](<https://www.gutenberg.org/cache/epub/25447/pg25447.txt>) 所举的引力问题也逼人细查「由此推出」的形式。给出一时的位形与速度，或恰当两个时刻的位形，用方程算另一个时刻，所算的可以在先也可以在后。罗素随即声称，整个物理学都可这样说。若到处寻找一次同样的事件又带来另一次同样的事件，可能连方程需要什么资料都看漏。[twoTimes](arguments/Russell.lean#L75) 以相等时间间隔、相邻位移之差恒定为例。只给中间的位置，还有许多走法。再给相邻一次，就能往另一头算。这个例子说明一类函数关系比「发生甲所以发生乙」承载的条件多，远不够把任意时刻的任意物理系统都说成可从两次位置唯一推算。
+[〈论原因概念〉](<https://www.gutenberg.org/cache/epub/25447/pg25447.txt>) 所举的引力问题也逼人细查「由此推出」的形式。给出一时的位形与速度，或恰当两个时刻的位形，用方程算另一个时刻，所算的可以在先也可以在后。罗素随即声称，整个物理学都可这样说。若到处寻找一次同样的事件又带来另一次同样的事件，可能连方程需要什么资料都看漏。[twoTimes](arguments/Russell.lean#L75) 以相等时间间隔、相邻位移之差恒定为例。只给中间的位置，还有许多走法。再给相邻一次，就能往另一头算。这里能两向推算，靠的是方程限定了相邻两段位移的差。罗素关心的规律同时规定几个时刻的量怎样相联，哪一项算作已知，随所求而变。
 
-## 一份把个别事实全记下来的清单
+## 逻辑原子主义中的事实与分析
 
 [《逻辑原子主义哲学》1918 年讲演，第一讲](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=2>) 请听众设想有人记下宇宙中的每一件个别事实。他再也没漏掉一件。读者单从记下的各件事实却无从看出还有没有遗漏。要使记述完备，还得加上「所记的就是全部」。这一句本身已经越出逐件登记的形式。[inventory](arguments/Russell.lean#L82) 让「已列入」本身也可充作一项检查。若对表上各项成立的任一性质都能推广到整个范围，就连「已列入」也能推广了。
 
-讲演里的原子性要从这种逻辑分析来懂。把名字拆到不能再拆，得到的还不就是一条事实。能够使「苏格拉底已死」为真，也使它的否定为假的那件事，单靠指着苏格拉底还没说出来。若用命题来作事实的名字，又要解释为什么相反的两句都同它有关。命题有真假，事实则不能也排成真的一批、假的一批。怎样谈否定的事实，怎样处理相信一句话这样的场合，都会使「找出简单东西，再列出它们的种种搭配」这幅最初的图景复杂起来。罗素在[第一讲第 9 页](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=4>) 明说，完整描述世界还得有一般事实。上面的证明只说明从清单概括到全域须有不遗漏的保证。把这项保证认作一般事实，另有他对事实的理解在内。
+第八讲回顾分析的目的时，把殊相、性质和各种阶的关系列作最终的简单成分。说到事实，还得交代这些成分怎样联在一起。能够使「苏格拉底已死」为真，也使它的否定为假的那件事，单靠指着苏格拉底还没说出来。若用命题来作事实的名字，又要解释为什么相反的两句都同它有关。命题有真假，使它为真或为假的事实则无所谓真假。怎样谈否定的事实，怎样处理相信一句话这样的场合，都会使「找出简单东西，再列出它们的种种搭配」这幅最初的图景复杂起来。罗素在[第一讲第 9 页](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=4>) 明说，完整描述世界还得有一般事实。上面的证明只说明从清单概括到全域须有不遗漏的保证。把这项保证认作一般事实，另有他对事实的理解在内。
 
-[第八讲](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=11>) 拿数和物作分析的例子。若说数是类的类，而关于类的话又能改述，便得回头查，句中那几个像名字的符号到底留下了什么。把物作逻辑构造也有类似好处，原先要另行推断出来的一个承载者，可能有些地方可以省掉。不过讲到一把椅子的显现如何又落在某人的经验史中，罗素在[末尾](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=23>) 还明说不知道中性一元论究竟对不对。1924 年的[〈逻辑原子主义〉](<https://sites.ualberta.ca/~francisp/NewPhil448/RussellLogicalAtomism1924.pdf#page=24>) 改以共现的事件、极小区域和物理规律联系起来的一条条轨迹来试作图解。文章末尾还把这一例留作建议。
+[第八讲](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=11>) 讲分析的另一项用途。按奥卡姆的节约原则，能从已承认的东西构成的，就可以省去一项独立的假定。若说数是类的类，而关于类的话又能改述，便得回头查，句中那几个像名字的符号到底留下了什么。把物作逻辑构造也有类似好处，原先要另行推断出来的一个承载者，可能有些地方可以省掉。不过讲到一把椅子的显现如何又落在某人的经验史中，罗素在[末尾](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=23>) 还明说不知道中性一元论究竟对不对。1924 年的[〈逻辑原子主义〉](<https://sites.ualberta.ca/~francisp/NewPhil448/RussellLogicalAtomism1924.pdf#page=24>) 改以共现的事件、极小区域和物理规律联系起来的一条条轨迹来试作图解。文章末尾还把这一例留作建议。
 
-[1918 年第八讲](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=11>) 把分析在理论上能达到最终的简单成分，当作逻辑原子主义所要辩护的主张。[《我的哲学发展》第 165–166 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=170>) 回头拿原子说这件事。后来人们发现原子有内部结构。早先用「原子」这个名字说过的话，只要没有断定它简单，仍然可以十分准确。许多东西可以知道是复合的，罗素如今却认为没有什么能确知是简单的。他原先设想，倘若我们无所不知，就只须给简单成分起专名，一切复合物都能靠列出成分和结构来说明。这也是他现在明说放弃的看法。
+[1918 年第八讲](<https://web.stanford.edu/~paulsko/papers/Russell_LA_Select.pdf#page=11>) 对简单成分还有一个限定。即使实际分析无法进行到底，他仍主张理论上可以到达终点。[《我的哲学发展》第 165–166 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=170>) 回头拿原子说这件事。后来人们发现原子有内部结构。早先用「原子」这个名字说过的话，只要没有断定它简单，仍然可以十分准确。许多东西可以知道是复合的，罗素如今却认为没有什么能确知是简单的。他原先设想，倘若我们无所不知，就只须给简单成分起专名，一切复合物都能靠列出成分和结构来说明。这也是他现在明说放弃的看法。
 
 ## 听到「纽约」便想起一张画
 
 1921 年[《心的分析》序言和第一讲](<https://www.gutenberg.org/cache/epub/2529/pg2529.txt>) 已经正面尝试用中性材料构成心和物。看到一片色彩，把它同眼睛、光线、周围其他物体的变化接在一起，和把同一片色彩放进这个人接着要说什么、想起什么的历程，是两套相关的工作。他在这里批评动作、内容、对象三分的第一项，试着只用这些材料的联系说明思维，省去另外假定的思维动作和动作背后的主体。读到末讲仍得注意，他用来分辨感觉和意象的主要线索是因果来历，不能从某张心像的清晰程度一眼断定。
 
-第四讲说，听人提起「纽约」，去过的人可能想起实地，没去过的人可能想起见过的一张图画。眼下这几个字能唤起怎样的意象，还取决于听者从前的经历。罗素所谈的记忆性现象包括习惯、意象等，并不限于人能有意复述的回忆。[history](arguments/Russell.lean#L87) 先问，在一个给定的反应函数里何时能够干脆删去经历这一项。回答是无论哪两段经历，固定当前刺激时反应都相同。若把先前的经历留下的脑状态加进当前资料，可用条件就变了。因此不能从实验者现在尚须问经历，直接跳到物理过程必定缺了一环。
+第四讲说，听人提起「纽约」，去过的人可能想起实地，没去过的人可能想起见过的一张图画。眼下这几个字能唤起怎样的意象，还取决于听者从前的经历。罗素所谈的记忆性现象包括习惯、意象等，并不限于人能有意复述的回忆。[history](arguments/Russell.lean#L87) 先问，在一个给定的反应函数里何时能够干脆删去经历这一项。回答是无论哪两段经历，固定当前刺激时反应都相同。若把先前的经历留下的脑状态加进当前资料，可用条件就变了。罗素因此把记忆性现象的经验规律和将来可能给出的生理解释同时保留下来。
 
 到了第十二、十三讲，信念的分析也变了。现在要找相信、迟疑、否认各有怎样的心理表现，语词和意象怎样排列，又怎样同使相信成真的事相联。谈到恺撒比福煦早约两千年，谁也不会让头脑里的两个形象隔两千年出现。罗素自己嫌这个例子里的关系还不够直接，接着便问，若说太阳比月亮亮，是否每回都须太阳的意象也比月亮的意象亮？对应关系不能要求心理材料照原样重演所谈的一切。这里还把语词命题本身发生这一件肯定的事实，同它所说的可能是否定的事分开了。
 
@@ -300,21 +382,23 @@
 
 到[《我的哲学发展》第十四章第 163–165 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=168>)，钟声又出现了。这回罗素在说明，音质极相似的两响何以能数成两响。他把消退中的感觉和直接记忆先后列在一条序列上，称其中的远近之别为「主观的过去性」。如同左右两片红色可以凭红色同不同位置的结合认开，听过的几响各带不同程度的消退，合起来才有几项可数。他还把这一解释用到两人的情形。若甲乙两人的全部心境真的毫无差别，照他的说法，连数目上也只好算同一个心境。他愿意承受这个后果。至于同一心灵某一刻的全部内容此后从未原样重现，他只说经验所及如此，因而连先后关系的传递性也改作一条经验概括来理解。
 
-## 物理学从知觉回到知觉的推论
+## 《物的分析》中的知觉与物理推断
 
-[《物的分析》1927 年开篇和第三十八章](<https://www.gutenberg.org/cache/epub/77427/pg77427-images.html>) 有一个险些把科学的证据撤掉的问题。物理学靠观察得到支持。物理学又告诉我们，从外物到感觉器官到脑，经过许多事，所见未必像直接把外物搬到心里去那样。若据此宣布知觉根本不可靠，原来支持物理学的证据也将失去地位。要同时安放两边，知觉本身也得被放进世界发生的事中去。
+[《物的分析》1927 年开篇和第三十八章](<https://www.gutenberg.org/cache/epub/77427/pg77427-images.html>) 讨论我们怎样凭知觉认识外物。物理学靠观察得到支持。物理学又告诉我们，从外物到感觉器官到脑，经过许多事，所见未必像直接把外物搬到心里去那样。若据此宣布知觉根本不可靠，原来支持物理学的证据也将失去地位。要同时安放两边，知觉本身也得被放进世界发生的事中去。
 
-[第 254–255 页](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=263>) 要读到皱眉那个例子。看一个人皱眉，近在三英尺可以看出变化，远在半英里则看不出。两个近景，可能只有一个远景。罗素给这种多对一的联系留了名字，半相似。若两次远景已有区别，假定一个确定的近景只给出一种远景，那两次近景也得有区别。若远看分不出，便不能照样倒推。[frown](arguments/Russell.lean#L342) 只用两种情况就能试。[stimulus](arguments/Russell.lean#L336) 须按上下文把式中两对字母重新接好，照印本的位置原样接线，结论推不出。读者可在对读表里看这两种写法如何给出不同结果。
+[第 254–255 页](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=263>) 举皱眉的例子。看一个人皱眉，近在三英尺可以看出变化，远在半英里则看不出。两个近景，可能只有一个远景。罗素给这种多对一的联系留了名字，半相似。若两次远景已有区别，假定一个确定的近景只给出一种远景，那两次近景也得有区别。若远看分不出，便不能照样倒推。[frown](arguments/Russell.lean#L342) 只用两种情况就能试。这一推论影响[第 255 页](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=264>) 的校读。罗素用知觉的差别推回刺激的差别。若 x、x′ 是两次刺激，y、y′ 是两次知觉，所需前提应作 xSy、x′Sy′。同一刺激至多给一种知觉，故 y 与 y′ 不同就能推出 x 与 x′ 不同。印本写的却是 xSx′、ySy′。[stimulus](arguments/Russell.lean#L336) 检验了前一种配法，也给出照印本配时推不出结论的例子。
 
-[第 400–402 页](<https://www.gutenberg.org/cache/epub/77427/pg77427-images.html#Page_400>) 试从效果的区别往回推。同样的完整原因若有同样效果，红和绿的不同知觉便要求刺激方面也有某种差别。肉眼看上去一样，放到显微镜下能分开，便借助一般规律推想，给肉眼的刺激原来也有差别，只是没在知觉中显出来，或细微到分辨不出。[microscope](arguments/Russell.lean#L136) 把粗看和细看都当作同一批对象上作出的记录，问后一套要覆盖前一套的所有分类，究竟须保住什么。不能有一对明明粗看能分，细看却被合成一个。若这条成立，任何粗看能作的分类，都可在细记录上取所有相应记录重新划出来。这是额外的数学要求。举出一台仪器能看出更多细节，还不能保证它一项粗看差异也没损失。
+[第 400–402 页](<https://www.gutenberg.org/cache/epub/77427/pg77427-images.html#Page_400>) 试从效果的区别往回推。同样的完整原因若有同样效果，红和绿的不同知觉便要求刺激方面也有某种差别。肉眼看上去一样，放到显微镜下能分开，便借助一般规律推想，给肉眼的刺激原来也有差别，只是没在知觉中显出来，或细微到分辨不出。[microscope](arguments/Russell.lean#L136) 把粗看和细看都当作同一批对象上作出的记录，问后一套要覆盖前一套的所有分类，究竟须保住什么。不能有一对明明粗看能分，细看却被合成一个。若这条成立，任何粗看能作的分类，都可在细记录上取所有相应记录重新划出来。这就写出了从一次看出新差异，到能用细记录重作全部粗分类，须另查的条件。
 
-据此可以慢慢读清罗素那句关于结构的主张。物理推断可以告诉人许多关于未直接经验的事件如何关联的事。至于其自身是怎样的，仅凭差别一一对应还没有答案。在他当时的说法里，知觉是物理世界中我们还以抽象关系以外的方式知道的一部分。保留这些词的力度，才看得见 1914 年「构造」要做的事，如何同 1927 年重新讨论的物理推断并存。
+罗素由此限定物理推断所及的范围。刺激怎样相互区别，结构如何随传递而保留，能从知觉推得许多。刺激就其本身说具有怎样的性质，知道的要少得多。录音机、照相底片和人的知觉都能在因果过程中接收并保留某些结构。把知觉也看作物理世界中发生的一件事，它还有一项特殊之处。对于这一部分世界，我们能以抽象关系以外的方式有所认识。
 
-### 从球的交叠构造点
+### 从有广延的事件构造点
 
-[第二十八章第 298–299 页](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=307>) 先问，如果已有一个三维空间，能不能用一些球把点找回来？他取同半径、以有理坐标为中心的球，搜集一群，每取四个都有公共区域，还要这群球大到再添一个就会坏事。到四维时空，出发的材料换成事件，他要求每取五件都能共点。事件有扩展，一件事可以发生在一个区域。用来定义一个点的，是一组已不能再扩大的共点事件。至此才回头把一事件的区域说成凡是以它为成员的那些点。
+[第二十八章第 298–299 页](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=307>) 先从一个已有点的三维欧氏空间出发。罗素取同半径、以有理坐标为中心的球，搜集一群，每取四个都有公共区域，还要这群球大到再添一个就会坏事。罗素说，这样的球群与原来的点一一对应。到四维时空，出发的材料换成事件。先给五件事之间的「共点」关系，意指它们有公共区域。若一组里至少有五件事，每取五件都共点，就叫作共点组。这样的组若再也不能扩大，就叫作点。于是一个事件所占的区域也能用点来讲，凡以这件事为成员的点都在这个区域里。
 
-读到[第 302 页](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=311>)就会碰到字面的难处。说我们几个人的活动都经过广场上的同一处，是有个点，把我们的活动一件不落地收了进去。若说只靠我们的几件活动就能从中挑出一组，在一切可能同它们共点的活动中已不能扩大，要求高得多。广场上另有别人经过那一处。罗素前一页的良序构造确能从合格的组扩充到点，却不能只靠交换包含号，保证在组里找得到一个点。见[五项条件的逐步推演](../notes/Points.md)和[可以自己选事件的表](../notes/Points.html)。这里验证了定义之间的关系。由此到真实时空的拓扑和度量，仍要另给理由。
+[第 302 页](<https://archive.org/download/in.ernet.dli.2015.221533/2015.221533.The-Analysis.pdf#page=311>) 说一组事件 F 有一个共同点，是说 F 包含在某个点 P 里面。把合乎要求的候选事件排成良序，依次考察能否加入原组，罗素用这个办法把共点组扩充到点。紧接着他又说 F 里可以有一个子类本身就是点。此时要求 P 包含在 F 里面。
+
+这两个方向在五件事上就能分开。按[五项条件的逐步推演](../notes/Points.md)，R(F) 收下能同 F 中任取的另外四件事共点的事件。原书给第二个方向的充要条件是 R(F) 包含在 F 里。取五件事，其中两件发生的区域完全分离。组内任何一件同其余四件合试，都会碰到这一对。组外任一件也能拿这一对加另外两件来试。于是 R(F) 为空，当然包含在 F 里，F 却连一个合格的五件组也没有。[可更换事件的表](../notes/Points.html) 还能检验一条改法。要求 F 中有一个共点组 L，且 R(L) 也包含在 F 里。这样在可作良序扩充的条件下，从 L 扩出来的点就不会跑到 F 外。
 
 ### 纽曼的地铁图与结构描述
 
@@ -324,68 +408,92 @@
 
 [罗素 4 月 24 日的信](<https://www.cdpa.co.uk/Newman/MHAN/view-item.php?Box=2&Folder=15&Item=4&Page=1>) 承认单说容许某个结构时的困难。他回想自己一直假定知觉和非知觉事件有时空上的连续，想过共点这件事本身也可以被知觉。他还拿不准，多承认这一条可以保住多少。[纽曼 5 月 29 日的回信](<https://www.cdpa.co.uk/Newman/MHAN/view-item.php?Box=2&Folder=15&Item=5&Page=1>) 又从数纸上的字母、做完一场演算，说到事情一件接着一件发生。把一段过程写成图，图上的位置都在。已经发生与正在发生的差别，在这样一张图上还待解释。[原文对读和信件页码](../notes/Russell-editions.md) 保留这场交谈停住的地方。1959 年罗素回顾结构公设时，写的是一批相近地方的事件围在一处，通常可沿因果线索回溯到中心的一桩事情。这里已经指明了哪些事件间有哪种联系，还特地留了「通常」这个分寸。
 
-## 看见一块颜色，到说出一句真话
+## 《意义与真理的探究》中的词、知觉与根据
 
-[《意义与真理的探究》1940 年，第 26–28、126 页，链接为英文选页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf>) 开头就讨论许多条狗都叫作「狗」的情形。连这里的「一个词」也得说明。上午读一遍，下午再读一遍，已有两次声音。要把这些声音算作同一个词的实例，也得能从若干次极相似的声音认出一个样式。语言这边的「一」，同样有待说明。书上印得清楚的铅字让逻辑学家省了许多麻烦，颜色斑块之间却很容易出问题。第一块和第二块分不出，第二块和第三块分不出，摆在两头那两块一比就分出了。[shades](arguments/Russell.lean#L231) 说明这时无论发明多少色号，只要每块在几次比较中各有一个固定号，就不能让同号精确等于看不出差别。罗素接着另提一条必要条件。若两块色调相同，拿任一第三块来比，同前一块分辨不出的，也应同后一块分辨不出，反过来一样。
+[《意义与真理的探究》（1940），据 2007 年版第 26–28、126 页英文节选](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf>) 把两条狗同两次说出「狗」放在一起看。连这里的「一个词」也得说明。上午读一遍，下午再读一遍，已有两次声音。要把这些声音算作同一个词的实例，也得能从若干次极相似的声音认出一个样式。语言这边的「一」，同样有待说明。书上印得清楚的铅字让逻辑学家省了许多麻烦，颜色斑块之间却很容易出问题。第一块和第二块分不出，第二块和第三块分不出，摆在两头那两块一比就分出了。[shades](arguments/Russell.lean#L231) 说明这时无论发明多少色号，只要每块在几次比较中各有一个固定号，就不能让同号精确等于看不出差别。罗素接着另提一条必要条件。若两块色调相同，拿任一第三块来比，同前一块分辨不出的，也应同后一块分辨不出，反过来一样。
 
-[选录第 6 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=6>) 举麦哲伦海峡。确有人见过这条海峡，可能是我相信它存在的部分原因。要让我相信那些人真有过这样的知觉，却还得拿出理由来。对我而言，他们的知觉本身有待推知。可见知觉在一条消息的来历中起过作用，未必就能作我眼下相信这条消息的根据。[原书第 207 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=7>) 又提出，作为知识论的经验主义，无论怎样表述都得说到知识一般地依赖经验，而这样的原则如果为真，本身便不能被知道。
+[选录第 6 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=6>) 举麦哲伦海峡。确有人见过这条海峡，可能是我相信它存在的部分原因。要让我相信那些人真有过这样的知觉，却还得拿出理由来。对我而言，他们的知觉本身有待推知。可见知觉在一条消息的来历中起过作用，未必就能作我眼下相信这条消息的根据。
 
-[empiricism](arguments/Russell.lean#L237) 在推导里留下一道可指认的缺口。要得出这条原则不能被知道，还得承认它本身得不到所要求的那种根据。有人若肯说这是一项可以据经验修正的一般假设，争执就在这一步。[stillTrue](arguments/Russell.lean#L242) 让话语中只剩这一条和另一条，另一条有经验根据且被知道。这时原则可以真，知道原则自己却仍不成。因而要查清罗素说的自我反驳，须读到他紧接着留下的这个可能性。
+[选录所据版第 207 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=7>) 又提出，作为知识论的经验主义，无论怎样表述都得说到知识一般地依赖经验，而这样的原则如果为真，本身便不能被知道。
+
+[empiricism](arguments/Russell.lean#L237) 把这几句话的推理写开。所知若都须有相应的经验根据，这一原则本身也须过同一关。要推出它不能成为知识，尚须承认它本身得不到这种根据。第 207 页这段话没有展开后一步。罗素明说，经验主义仍可能是真的。[stillTrue](arguments/Russell.lean#L242) 给出最小的一例。只取两句话，那条原则为真，另一句有经验根据且已知。这样所有已知的话都有经验根据，原则本身却无此根据。
+
+[选录所据版第 382–383 页](<https://www.normalesup.org/~sage/Reflexions/Sciences/BRinquiryMeanTruth.pdf#page=9>) 又从可验证与真的关系说到这点。可验证的命题同某项经验有一定的对应，真的命题同事实有这样的对应。经验本身是事实，反过来，却得容许有些事实无人经验过。要保留日常和科学中普遍承认的信念，罗素认为还须承认一些既不具演绎证明力、也不能由经验推出的推理原则。
 
 [《心的分析》第九讲](<https://www.gutenberg.org/cache/epub/2529/pg2529.txt>) 已用「我遇到一个人」讲记忆的精细程度。「我遇到琼斯」把能使它为真的情形限得更窄。倘若遇到的其实是布朗，这个记忆仍很精细，却不准确。[《我的哲学发展》第十五章第 186–187 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=191>) 又讲在荒野遇到一个人。若真碰见琼斯，正是那次相遇使这句话为真。我能拿得准遇见过人，却答不出是谁。罗素取「我遇到了甲」「我遇到了乙」等所表达的认知状态共有的部分来说明「我遇到一个人」表达了什么。[moor](arguments/Russell.lean#L223) 甚至让每个候选经历中都只遇见一个人，仍找不到一个人在所有经历里都出现。1905 年查句中那个短语要不要对应一个单独成分，此处多了一层关于信念和证据的事。罗素马上把这个解释用到「有些人我从来没遇见过」。连「有些人我从没听说过，日后也不会听说」也能理解和相信，尽管我举不出其中任何一位。
 
-## 从听见演说到推知原因
+## 类比与科学推断的五项公设
 
-[《人类的知识》1948 年第六部第八章](<https://www.homeworksmontana.com/wp-content/uploads/edd/2021/11/russellargumentfromanalogyforotherminds.pdf#page=3>) 谈从言行推知他心。我说「我渴」通常是因为渴了。若眼前发话的人热得无精打采，接着说自己顶着暑气在沙漠里走了二十英里，滴水未进，我会更相信他渴。口渴一项便能说明这一连串细节，别的成因就更难凑出同样的情形。若要由迹象确定地推回这个原因，还得知道只有这个原因能产生这样的迹象。[analogy](arguments/Russell.lean#L97) 刻意给出很强的已查条件，在能两头都查到的范围，前因候选与迹象总是同现同缺。只要还有带迹象却查不到前因的一例，就仍可造出在已查处完全合格、到那里却失效的候选。作者最后诉诸的是一条概率公设。凡能检查的 B 都以 A 为因果先件，使「多数 B 也如此」变得可相信，乃至包括难查的那些。它的根据有多少、有没有别的成因，还须结合科学推断的其他公设判断。可据[英文目录](<https://russell-j.com/cool/39E-IDX.HTM>) 查第六部各章的安排。
+[《人类的知识》（1948）第六部第八章英文节选](<https://www.homeworksmontana.com/wp-content/uploads/edd/2021/11/russellargumentfromanalogyforotherminds.pdf#page=3>) 谈从言行推知他心。我说「我渴」通常是因为渴了。若眼前发话的人热得无精打采，接着说自己顶着暑气在沙漠里走了二十英里，滴水未进，我会更相信他渴。口渴一项便能说明这一连串细节，别的成因就更难凑出同样的情形。若要由迹象确定地推回这个原因，还得知道只有这个原因能产生这样的迹象。[analogy](arguments/Russell.lean#L97) 把能核查的情形同只能看到迹象的情形分开。为检验演绎可及的范围，例中让前因候选与迹象在已查处一直同现同缺。只要还有带迹象却查不到前因的一例，就仍可造出在已查处完全合格、到那里却失效的候选。
 
-要查罗素愿意在什么地方冒错的风险，可以顺着 [1959 年第十六章第 201–205 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=206>) 把其余几项公设合起来读。他说这些原则的具体措辞还可改，数目也许可以减。哪怕一条用的是很强的「必须」，整组提出来是为了给科学推断一个有分量的起点。他在这里还特意把归纳本身同归纳要借助的起点区别开来。
+罗素最后提出类比公设。凡能观察 A、B 是否出现的地方，如果发现每例 B 都以 A 为因果先件，就有理由相信多数 B 也如此，包括无从察看 A 是否出现的那些。它的根据有多少、有没有别的成因，还须结合科学推断的其他公设判断。可据[英文目录](<https://russell-j.com/cool/39E-IDX.HTM>) 查第六部各章的安排。
+
+[《我的哲学发展》（1959）第十六章第 201–205 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=206>) 回顾提出这组公设的用意。按罗素对凯恩斯归纳论的理解，累积例证之前，就得给所考察的假说一定的起始概率。五项公设要使这一步成为可能。罗素认为它们合起来够用，却不敢断言条条都不可少，措辞也还可改进。
 
 桌子留下的一道刻痕，隔一会儿再看还在那里。换用事件的说法，邻近时间和地点往往还出现很相似的事件。第一条准持存帮我们追踪同一件东西。[drift](arguments/Russell.lean#L250) 让测值每步只增一，即便每步都相近，长久也能移得很远。第二条谈可分开的因果线。听见声音，要能从这一两段声波推到同一列事件其余各段的某些特点。倘若非得先知道宇宙中每一件事对它影响几何，我们便没有这种局部推断的机会。推得一些特点和精确预言整件事，分量差得很远。
 
-第三条要求在不邻接的因果事件间有中介。下例在自然数时刻表示事件，试着删掉不邻接的条件。[gaps](arguments/Russell.lean#L256) 追着每一小段索求一个严格居中的时刻，右端一次次减小，连第一段也立不住。这只能驳倒特意改强的离散读法。罗素自己的疑虑是，倘若物理时空次序本要从因果联系排出来，这一条会不会靠说法本身就成立了？
+第三条是时空连续性公设。甲听见乙说话，若两件事不邻接，就得有过程介于发声和听见之间。「不邻接」规定了到哪里还须找中介。借自然数时刻来看，若每段不相邻的联系都可细分、前段仍是联系，沿前段往下取，右端的数一次比一次小，终于会到相邻两刻。[gaps](arguments/Russell.lean#L256) 写出的正是这种下降不能一直继续的理由。罗素自己在这里的疑虑关乎我们如何取得时空次序。若物理时空本是推得的，事件的时空排列又有赖于因果关系，这项公设也许会成为重言式。
 
-第四条把同听讲演的人放在一个中心周围。邻近地方的复杂事件有相应的结构，通常可往回推到中心处同样结构的事情。演说经电波广播，收听的感觉同电磁波不必有同一种质，时空结构的对应仍可一路保留。[broadcast](arguments/Russell.lean#L266) 给两个听者各配一个不同的直接来源，却给两处来源同一个结构记号。单凭记号相同还认不出它们是否同源。至于更早是否有一个共同的发声处，式子没有涉及。回到第五条类比，1959 年重述时连看到前件推后件、看到后件推前件两向都提了。能查处有因果理由，难查处才有这两向的或然过渡。
+第四条把同听讲演的人放在一个中心周围。邻近地方的复杂事件有相应的结构，通常可往回推到中心处同样结构的事情。演说经电波广播，收听的感觉同电磁波不必有同一种质，时空结构的对应仍可一路保留。[broadcast](arguments/Russell.lean#L266) 给两个听者各配一个不同的直接来源，却给两处来源同一个结构记号。原文的推断还用到这些事围绕着一个中心发生，地点相距不远，再循各处的因果线追到共同的起点。
+
+第五条是类比。1948 年的结语从所见的 B 推到多数 B 的前因。1959 年的重述把结论放在具体一例上。若在两方都可观察的地方有理由相信 A 引起 B，在眼前这一例，只能观察到 A，就很可能也有 B。只能观察到 B 时，也可回推 A。
 
 [第 204 页](<https://archive.org/download/in.ernet.dli.2015.125760/2015.125760.My-Philosophical-Development.pdf#page=209>) 说两件事实和联系它们的原则能相互支持，甚至谈三者的概率可以比其中任何一个大。若把这句话读成同一证据下三者合取的概率，[joint](arguments/Russell.lean#L274) 立即遇到上界。把总数固定，三项都有的情形不过是第一项有的情形中的一部分。
 
-另一种读法拿另两项加入证据前后的可信程度来比较。以甲代表第一项，乙代表另两项合起来。假如同有、仅甲、仅乙、同无依次是六次、一次、两次、三次，甲原占十二分之七，有乙时占八分之六，确实上升了。[givenTwo](arguments/Russell.lean#L310) 算清条件，六乘三大过一乘二，才有这种上升。倒换四格中的数也可能下降。这张表是本文为厘清句意试排的。罗素只说科学与日常知识能在一定范围内彼此证实，还得引入联系事实的原则。他也直说，自己愿谈或然性如何受一致性影响，真理问题上仍要问相应的事实。
+另一种读法拿另两项加入证据前后的可信程度来比较。以甲代表第一项，乙代表另两项合起来。假如同有、仅甲、仅乙、同无依次是六次、一次、两次、三次，甲原占十二分之七，有乙时占八分之六，确实上升了。[givenTwo](arguments/Russell.lean#L310) 算清条件，六乘三大过一乘二，才有这种上升。倒换四格中的数也可能下降。这张表是本文为厘清句意试排的。从这张表能看到增加证据怎样提高其中一项的可信程度。要说三项轮番得到支持，还得逐一查。罗素强调，科学与日常知识能在一定范围内彼此证实，事实之间还得有原则把它们联系起来。他也直说，自己愿谈或然性如何受一致性影响，真理问题上仍要问相应的事实。
 
 ## 善的意义和好生活的条件
 
-罗素自己的伦理学有一处很能说明他怎样重读旧作。读 [1910 年〈伦理学要素〉第二、三节](<https://russell-j.com/cool/PE_1910.pdf#page=16>)，人可能想要另一个人受苦。若「善」这个词就等于「被欲求」，评价这个欲望所指向的东西为坏，话便难讲。还有人会说，同一痛苦对你坏，对我好，那就要再查这里「对我」指我的利益还是我赞同。即便一切善的事恰好都是人所欲求的，若两边各有可懂的意义，两者外延相同也会是值得论证的一条发现。接着评价行动时，书里还要分所追求的目的、手段的作用、能预见的后果和应花多少功夫考虑。
+[1910 年收入《哲学论文集》的〈伦理学要素〉第二、三节](<https://russell-j.com/cool/PE_1910.pdf#page=16>) 讨论善和欲求的关系。罗素举例说，有人想要别人受苦。若「善」这个词就等于「被欲求」，评价这个欲望所指向的东西为坏，话便难讲。还有人会说，同一痛苦对你坏，对我好，那就要再查这里「对我」指我的利益还是我赞同。即便一切善的事恰好都是人所欲求的，若两边各有可懂的意义，两者外延相同也会是值得论证的一条发现。
 
-[《神秘主义与逻辑》序言](<https://www.gutenberg.org/cache/epub/25447/pg25447.txt>) 重提写于 1902 年的〈自由人的崇拜〉。作者说，自己对善恶的客观性把握已不如当时，对人在困境中怎样生活的态度却大体保留。到 [1925 年《我的信仰》第一、二章](<https://www.gutenberg.org/cache/epub/73782/pg73782.txt>)，欲望在赋予事物价值上已有正面位置。要把一切分歧都交给证据，也会碰到限度。若争的是某种行动到底能不能阻止战争，还可查效果。若争的是惩罚做错事的人这件事本身值不值得追求，两人可能就目的发生分歧。他承认自己没办法像作数学证明一样，强使别人接受他提出的好生活。
+到第 16–19 段，罗素把「客观上应当怎样做」落实到行动者能做也能想到的几种行动上，依可得的资料比较哪一种预期的后果最好。倘若一周后大灾降临，编明年的航海历就白费了。但我们若连一点预期这种灾变的理由也没有，判断编历应不应该，便用不上这件事。考虑本身也要花时间。每天为选哪种锻炼方式最合算而反复权衡，最不值得的也许正是这番权衡。到讨论个人是否应受责备时，罗素便考察他有无照事情的轻重作相称的考虑，有无诚实查究。这样做了，行动仍可能出错。
+
+[《神秘主义与逻辑》序言](<https://www.gutenberg.org/cache/epub/25447/pg25447.txt>) 重提写于 1902 年的〈自由人的崇拜〉。作者说，自己对善恶的客观性把握已不如当时，对人在困境中怎样生活的态度却大体保留。到 [1925 年《我的信仰》第一、二章](<https://www.gutenberg.org/cache/epub/73782/pg73782.txt>)，欲望在赋予事物价值上已有正面位置。要把一切分歧都交给证据，也会碰到限度。监禁和教育哪一种更能预防犯罪，可以查效果。他举托尔斯泰反对一切战争，另一些人却推崇为正义而战的士兵。双方在惩罚作恶者本身是否值得追求上，可能已经有了不同的目的。他承认自己没办法像作数学证明一样，强使别人接受他提出的好生活。
 
 他愿意推荐的生活受爱激发，由知识指引。爱里有欣赏本身的愉悦，也有愿所爱者过得好的善意，面对一片风景和面对病人，两面的分量不同。以当时书里的例子，医术精湛的人即便对病人并无多少私人感情，也比一番不知怎样施治的热心更能解除病苦。让这些本领也能惠及贫穷者，却又得问谁关心他们能不能用得上医术。这里有他愿人接受的目的，有可以核查的手段，也有让目的得以实行的社会安排。
 
-[1927 年《我为什么不是基督徒》](<https://dhspriory.org/kenny/PhilTexts/Russell/Why%20I%20am%20not%20a%20Christian.htm>) 对宗教的几种批评也该分别衡量。他针对自己所听过的第一因说法反问，若一切都有原因，同一问也落到上帝身上。若承认有例外，为什么不准世界本身为例外？[regress](arguments/Russell.lean#L150) 另查其中常被跳过的一步。沿自然数往大数方向回溯，所设先行关系传递、无自环，每一项都有先行者，却碰不到最先的一项。现实能否有这样的回溯，或若前提改成「凡开始存在者都有原因」，会有别的争执。讲演后面对恐惧、残酷和宗教的议论还涉及人的动机和历史经验，前面的逻辑反例不能替这些判断作证。
+### 1927 年讲演中的第一因与福音书中的基督
+
+[《我为什么不是基督徒》](<https://dhspriory.org/kenny/PhilTexts/Russell/Why%20I%20am%20not%20a%20Christian.htm>) 开头由罗素自己说明，他在这场讲演里把基督徒最低限度的信念定为相信上帝和不朽，并且即使不信基督有神性，也至少认为他是最好、最有智慧的人。讲演据此先谈相信上帝的理由，后谈福音书所写的基督。
+
+第一因论证把因果链往回追，把必须追到的第一因称作上帝。罗素回忆，读穆勒自传时注意到穆勒从父亲那里听到的反问。问谁造了我，接着就会问谁造了上帝。若一切都有原因，同一问也落到上帝身上。若容许有无因的东西，世界本身也可以无因。世界是否有开端，他同样认为还待证明。[regress](arguments/Russell.lean#L150) 单独检查回溯这一步。沿自然数往大数方向回溯，所设的先行关系传递、无自环，每项都有先行者，却没有最先的一项。
+
+罗素把对福音书所写人物的评价同历史上基督是否存在的问题分开。他赞同受人掌掴还把另一边脸转过去的教诲，又认为照书中几处话的意思，基督预期自己在当时一些听众有生之年便会再临。他据此质疑最高的智慧。讲到最高的善，他尤其反对永罚的教义。至于他进而把后来的残酷刑罚部分归因于这种教诲，则是从经文的道德评价走到了一个历史判断。
 
 ## 制度对欲望与冲动的培养
 
-[《政治理想》1917 年第一章](<https://www.gutenberg.org/cache/epub/4776/pg4776.txt>) 从一个人的衣食和一个人掌握的知识谈起。物资不足，给一个人的食物会从留给另一个人的份额里扣掉。一个人懂得一门科学，却能帮另一个人也学会。罗素据此讨论占有的冲动和创造的冲动，并随即提醒，一项创造活动本身就能养出强烈的占有欲。学问可以传给许多人，凭学问换来的名望却有人要独占。拿职业名称给人分成两批，就错过了制度可以怎样改变人在工作中实际追逐的东西。
+[《政治理想》1917 年第一章](<https://www.gutenberg.org/cache/epub/4776/pg4776.txt>) 从一个人的衣食和一个人掌握的知识谈起。物资不足，给一个人的食物会从留给另一个人的份额里扣掉。一个人懂得一门科学，却能帮另一个人也学会。罗素据此讨论占有的冲动和创造的冲动，并随即提醒，占有欲可以进入创造活动。他设想一位发现了癌症的疗法，另一位发现了肺结核的疗法。前者听到对方弄错了，竟可能为少了一个对手高兴，忘了病人因此失去的好处。学问可以传给许多人，凭学问换来的名望却有人要独占。罗素据此衡量制度的好坏，考察它使人的满足多半来自为大家增添了什么，还是来自自己独占了多少。
 
-[1918 年《到自由之路》第四、五、七、八章](<https://www.gutenberg.org/cache/epub/690/pg690.txt>) 讨论社会主义、无政府主义和工团运动的几种安排，最后偏向带有较多自治成分的基尔特社会主义。劳动者自己怎样参与管理，消费者的需要怎样表达，又怎样防止管生产的人同时控制一个人的全部生计，彼此牵连。第四章末的办法是，不管是否工作，先有足够维持必需生活的小笔所得。愿意做共同体承认为有用的工作者，另按总产出所许多得一些。因非本人过错暂时无工可做的也算在内。[floorPay](arguments/Russell.lean#L108) 展开这两条，看出生活下限并不抹平报酬。第四章还提到半日工可领中间一档，特别令人厌恶的工种可领得更高。第七章把这几种安排用到画家身上。画家可以每天另做几小时给薪工作，少领一些钱，画能卖出去也准卖。若只靠维生的那一份也过得去，他便有整天的时间作画。这样安排，尚无人赏识的作品也有人能接着画下去。
+[1918 年《到自由之路》第四、五、七、八章](<https://www.gutenberg.org/cache/epub/690/pg690.txt>) 讨论社会主义、无政府主义和工团运动的几种安排，最后偏向带有较多自治成分的基尔特社会主义。劳动者自己怎样参与管理，消费者的需要怎样表达，又怎样防止管生产的人同时控制一个人的全部生计，彼此牵连。第四章末的办法是，不管是否工作，先有足够维持必需生活的小笔所得。愿意做共同体承认为有用的工作者，在总产出容许的范围内另多得一些。因非本人过错暂时无工可做的也算在内。[floorPay](arguments/Russell.lean#L108) 展开这两条，看出生活下限并不抹平报酬。第四章还提到半日工可领中间一档，特别令人厌恶的工种可领得更高。第七章把这几种安排用到画家身上。画家可以每天另做几小时给薪工作，少领一些钱，画能卖出去也准卖。若只靠维生的那一份也过得去，他便有整天的时间作画。这样安排，尚无人赏识的作品也有人能接着画下去。
 
-[1920 年《布尔什维主义的实践和理论》序言、第二部末两章](<https://www.gutenberg.org/cache/epub/17350/pg17350.txt>) 也不能只摘其中一段。罗素把共产主义作为他当时认为世界需要的目标，也赞赏革命给人点起的希望。他同时怀疑莫斯科所取的方法能建立一种稳定又可欲的制度。战争压力促成权力集中，握有机构的人日后会有什么动机，不能靠说明他们出发时拥护什么目的来回答。他转而考虑从工业自治等处着手。这里谈的是 1920 年这本考察和论辩中的立场。书中的见闻受到参访条件限制，从一时见闻作出的预测应同他赞成的目标分别看待。
+[1920 年《布尔什维主义的实践和理论》序言、第二部末两章](<https://www.gutenberg.org/cache/epub/17350/pg17350.txt>) 提出从俄国革命的经验中能得出怎样的政治判断。罗素把共产主义作为他当时认为世界需要的目标，也赞赏革命给人点起的希望。他同时怀疑莫斯科所取的方法能建立一种稳定又可欲的制度。战争压力促成权力集中，握有机构的人日后会有什么动机，不能靠说明他们出发时拥护什么目的来回答。他以工业自治为例，说明在政治上还有可能逐步接近自己所赞成的目标。
 
-[1922 年《自由思想与官方宣传》](<https://www.gutenberg.org/cache/epub/44932/pg44932.txt>) 说自己曾在剑桥三一学院得到讲师席位，没得到能参与院务又有任期保障的院士席位。按他的叙述，战时反对他的意见的人因此能在 1916 年解聘他。他写道，若当时靠这份讲师薪水过活，自己就要挨饿。注一还补了一句，战时情绪开始平息后，学院又聘用了他。另一种障碍在证据的分布。人人能听见一方最有力的理由，另一方却非要专门花力气搜罗才找得到。哪怕没有法律明禁，实际衡量的机会仍会大不相同。[competition](arguments/Russell.lean#L120) 假定各方已不因信念在法律上受到优待或遭受不利待遇。照讲演的标准，还得看各方是否都能陈述理由，金钱上是否也免于这两种区别待遇。判准出自讲演，它在英国或他当时提到的中国究竟实现了几分，须另外调查。
+[1922 年《自由思想与官方宣传》](<https://www.gutenberg.org/cache/epub/44932/pg44932.txt>) 说自己曾在剑桥三一学院得到讲师席位，没得到能参与院务又有任期保障的院士席位。按他的叙述，战时反对他的意见的人因此能在 1916 年解聘他。他写道，若当时靠这份讲师薪水过活，自己就要挨饿。注一还补了一句，战时情绪开始平息后，学院又聘用了他。另一种障碍在证据的分布。人人能听见一方最有力的理由，另一方却非要专门花力气搜罗才找得到。哪怕没有法律明禁，实际衡量的机会仍会大不相同。[competition](arguments/Russell.lean#L120) 假定各方已不因信念在法律上受到优待或遭受不利待遇。照讲演的标准，还得看各方是否都能陈述理由，金钱上是否也免于这两种区别待遇。罗素把信念之间的自由竞争称作不能完全达到的理想。他在讲演后段提出两件可做的事。教育应培养凭理由相信一项主张的习惯，任用则应专看能否胜任工作。
 
-## 画家的成就与权力的限度
+## 《权力论》中的预期效果与集体决定
 
 [《权力论》1938 年，第一、三章](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=7>) 把前面的问题推进到各种力量怎样互相转变。钱可以拿来组织宣传，舆论可以使人取得职位，军力又能改变财产的分布。若只从一种力量起头，一遇到另一种力量反过来促成它，解释就会卡住。罗素试给这些场合找一个都用得上的起点，先看一个人使哪些预期效果真的发生了。用武力搬走一个人，许诺报偿使他愿意走，或使他改变对去处的看法，即使都出现同样的位移，对他的支配已经经过三条不同的路。
 
-[第 35 页](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=35>) 有一道校读难题。就两个人有相似愿望的场合，前者实现了后者所实现的全部愿望，还多实现了一些，所链印本接着印作「he has no more power than the other」。否定词在版面上看得见。同段末句又准许在一人达到许多预期效果、另一人只达到少数时粗略说前者权力更大。两处是否分别讲精确量和粗比较，抑或排印有误，单凭这份印本不宜径改。
+[第 35 页](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=35>) 有一道校读难题。就两个人有相似愿望的场合，前者实现了后者所实现的全部愿望，还多实现了一些，所链印本接着印作「he has no more power than the other」。否定词在版面上看得见。同段末句又准许在一人达到许多预期效果、另一人只达到少数时粗略说前者权力更大。前一句照字面读，达到全部相同目的还多出一些，权力却「并不更大」。这里保留印本的否定词及其与末句的紧张。
 
-夹在两处之间的例子却很清楚。两个画家都想画好画，也想致富。一个画好了，另一个富了。谁更能达到目的？[painters](arguments/Russell.lean#L280) 先试一种保守的比较，只看一人的成就是否把另一人的全包括在内。双方各有一项对方没有，哪一边也盖不住另一边。若另加分数，[scale](arguments/Russell.lean#L293) 表明即使总分一样，把高分给画还是给钱就会得出相反排序。前一条是本文试用的比较准则，后一条说明想给二人排出先后还缺什么。
+同段还举一例。两个画家都想画好画，也想致富。一个画好了，另一个富了。罗素说这时没有精确比较两人权力的办法。[painters](arguments/Russell.lean#L280) 先试一种比较，只看一人的成就是否把另一人的全包括在内。双方各有一项对方没有，哪一边也盖不住另一边。若另加分数，[scale](arguments/Russell.lean#L293) 表明即使总分一样，把高分给画还是给钱就会得出相反排序。前一条是本文试用的比较准则，后一条说明想给二人排出先后还缺什么。
 
 到了[第十八章第 288–290 页](<https://archive.org/download/poweranewsociala022256mbp/poweranewsociala022256mbp.pdf#page=290>)，题目是怎样约束权力。即使采用民主表决，还须划定交给公众决定的事项。道路得选定一条线路，传染病的处置牵涉旁人的安全。至于不同信仰的人能否安居一地，欧洲自身的经验也曾改变。多数人赢得选票，仍有力量无必要地迫害少数。[interference](arguments/Russell.lean#L303) 抓住罗素留给干预者的说明责任。若在技术上没有共同决定的必要，要干涉自由，关于公共秩序就须另有够强的理由。是哪种秩序、危险有多大，抽象的多数规则一样也答不出。
 
-## 怕影子的孩子与怕战争的人
+## 儿童的勇气与业余兴趣
 
-[《教育与美好生活》1926 年第二、四章](<https://www.gutenberg.org/cache/epub/70302/pg70302.txt>) 把活力、勇气、敏感和智力列成一份还可以补充的清单。讲勇气时，罗素写到孩子怕街上车辆在屋里投下的影子。大人在墙上用手做影子，让孩子自己来做，他慢慢喜欢上了。机械玩具若能看见里面怎样动，也少了可怕之处。一个坐上去便发出哀声的坐垫，机关藏在里面，恐惧持续得就久。作者在例中看重的是孩子自己弄明白、能试着做的过程。由一位父亲对孩子的观察推广到普遍的发展规律，证据还少。
+[《教育与美好生活》1926 年第二、四章](<https://www.gutenberg.org/cache/epub/70302/pg70302.txt>) 把活力、勇气、敏感和智力列成一份还可以补充的清单。讲勇气时，罗素写到孩子怕街上车辆在屋里投下的影子。大人在墙上用手做影子，让孩子自己来做，他慢慢喜欢上了。机械玩具若能看见里面怎样动，也少了可怕之处。一个坐上去便发出哀声的坐垫，机关藏在里面，恐惧持续得就久。作者在例中看重的是孩子自己弄明白、能试着做的过程。他在这里交代了自己的观察次序。起初只注意到孩子怕出乎意料的运动，后来才读到这类恐惧在儿童中很常见，有理由认为出于本能。
 
-[《幸福之路》1930 年第十五章](<https://www.gutenberg.org/cache/epub/77894/pg77894.txt>) 讨论成年人怎样让关心的范围不全挤在自己的成败上。科学家追看本行的文章，职业前途也在其中。读别一科的研究，照样要费脑筋，却可能松弛下来。这种不直接关乎自己的兴趣，并不要求把所爱好的一切都从生活中抽走。教育怎样给人留下可自由发展的兴趣，政治怎样使人有时间和余地享用它们，在这里碰到了一起。
+[《幸福之路》1930 年第十五章](<https://www.gutenberg.org/cache/epub/77894/pg77894.txt>) 讨论成年人怎样让关心的范围不全挤在自己的成败上。科学家追看本行的文章，职业前途也在其中。读别一科的研究，照样要费脑筋，却可能松弛下来。松弛来自读物同本职责任没有牵连。罗素因而还要看业余活动是否继续耗费白天工作中已经用得过多的能力，是否又带来急迫的决定和金钱上的牵挂。
 
-[1950 年讲演〈哪些欲望在政治上重要〉](<https://www.nobelprize.org/prizes/literature/1950/russell/lecture/>) 又列出占有、竞争、虚荣和爱权。即使物质所得会少，有人仍愿看对手损失更多。这让只靠算双方共同利益来解释他们为何争斗变得困难。五年后，[《罗素—爱因斯坦宣言》正文和决议](<https://pugwash.org/1955/07/09/statement-manifesto/>) 想说服敌对的人先考虑一件会让所有目的都落空的事。这里尤须照着原来的语气读。决议对将来的世界大战会使用核武器作了很强的断言。正文说到人类灭绝这一最坏后果，明说不能断定必然发生，危险在于无法保证它不会发生。
+## 政治欲望与战争
 
-[threat](arguments/Russell.lean#L127) 逐个标明场景里是否发生世界大战、动用核武器、出现最坏后果。让每场世界大战都动用核武器，其中一场发生了最坏后果，仍可安排另一场避开这个后果。从这种危险到以和平方法解决争端，宣言还诉诸人是否愿意拿共同生存作赌注，及一旦开战禁令能否守住。文本出自多人联署，约里奥－居里对废除战争的用途范围及限制主权的条件、穆勒对均衡裁军的保留都留在文末。把这些限定也读进去，才能看清联署者在什么条件下共同恳请人采取行动。
+[1950 年讲演〈哪些欲望在政治上重要〉](<https://www.nobelprize.org/prizes/literature/1950/russell/lecture/>) 又列出占有、竞争、虚荣和爱权。即使物质所得会少，有人仍愿看对手损失更多。这让只靠算双方共同利益来解释他们为何争斗变得困难。在讲演末尾罗素以英国在两次大战中取胜为例，认为若免去战争，英国人本会富得多。照他的判断，连明智地顾及本身利益都常被仇恨和爱权妨碍。
+
+### 1955 年的联署宣言
+
+[《罗素—爱因斯坦宣言》正文和决议](<https://pugwash.org/1955/07/09/statement-manifesto/>) 要求各国政府公开承认，世界大战无助于实现自己的目的。决议对将来的世界大战会使用核武器作了很强的断言。正文说到人类灭绝这一最坏后果，明说不能断定必然发生，危险在于无法保证它不会发生。
+
+[threat](arguments/Russell.lean#L127) 逐个标明场景里是否发生世界大战、动用核武器、出现最坏后果。让每场世界大战都动用核武器，其中一场发生了最坏后果，仍可安排另一场避开这个后果。宣言把禁用核武器的协议称作第一步。双方若相信对方认真执行，突袭的恐惧就会减轻。可是一旦开战，倘若只有一方重新制造这类武器，另一方就会冒失败之险。仅靠战时遵守禁令，难以解除开战的危险。决议因此要求以和平方法解决争端。
+
+文末列十一位联署者和三条附注。约里奥－居里希望把放弃战争限定为放弃用战争解决国家之间的分歧，限制国家主权则须经各方同意并为各方利益着想。穆勒要求把全面裁军理解为一切军备同时均衡地削减。

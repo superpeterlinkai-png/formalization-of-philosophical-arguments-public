@@ -22,7 +22,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 **回译**　正整数度数、三角之和一百八十度。相等时各为六十度。另有五十、六十、七十度的一例，足以排除所有三角形三角相等。
 
-**范围**　只检验想起另一例后能否纠错。未证明听到一个词必然唤回全部有关表象。
+**范围**　50、60、70 度是这里另取的一例。合用三角形内角和与这一个实例，即可指出哪句话须改。别例怎样应需要而浮现，休谟诉诸用词的习惯。
 
 ## 墨点的远近和笛声的先后
 
@@ -62,11 +62,11 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 **范围**　这里每个编号在构造中只用一次。时间可否离开变化被想、无变化时怎样估计时长，均未由排列定理解决。
 
-## 经验、习惯和信念的形成
+## 习惯、信念与必然联系
 
 ### otherSource
 
-[《人类理解研究》VII，第二部，§60](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt>) · [正文第 67 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L67) · [Lean 第 6 行](../arguments/Hume.lean#L6)
+[《人类理解研究》VII，第二部，§60](<https://www.gutenberg.org/cache/epub/9662/pg9662.txt>) · [正文第 59 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L59) · [Lean 第 6 行](../arguments/Hume.lean#L6)
 
 > if the first object had not been, the second never had existed
 
@@ -75,24 +75,24 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 休谟先说与前物相似者总有类似后物相随，再将“若无前物，后物也不会有”称作换一种说法。这里另外容许有别的途径带来后物，考察该改述所需的条件。
 
 ~~~lean
-∃ A B : Bool → Prop, A true ∧ B true ∧ (∀ i, A i → B i) ∧ ¬ A false ∧ B false ∧ ¬ (¬ A false → ¬ B false)
+¬ (∀ A B : Bool → Prop, A true → B true → (∀ i, A i → B i) → (¬ A false → ¬ B false))
 ~~~
 
-**回译**　可以让原场合先有甲后有乙，各场合有甲都跟上乙。在指定的撤去甲的场合，甲没有出现而乙出现，故这一场合不支持无甲则无乙。
+**回译**　原场合有甲且随后有乙，凡有甲的场合都跟着乙。单凭这些条件，不能一概推出在指定的另一个场合没有甲就没有乙。
 
-**范围**　把撤去甲的场合指认为反事实所谈的情形，是额外选择。乙随后出现由 B 的读法给出，未另列时序或使乙出现的其他原因。原文还从心灵的习惯过渡另作定义。
+**范围**　把另一个场合作为反事实相比较的情形，是演算的选择。乙的先后位置由 B 的读法给出。式中未指定何谓相关的相似情形。
 
-**编者另设的条件检验**　把没有这一个原因，理解为一定没有相应结果。
+**编者另设的条件检验**　在指定的另一个场合，把若无前者就无后者当作单向相随已经保证的结果。
 
 ~~~lean
-∃ A B : Bool → Prop, A true ∧ B true ∧ (∀ i, A i → B i) ∧ ¬ A false ∧ B false ∧ (¬ A false → ¬ B false)
+(∀ A B : Bool → Prop, A true → B true → (∀ i, A i → B i) → (¬ A false → ¬ B false))
 ~~~
 
-[反例与反证](../arguments/Hume.lean#L297)　在第二个场合，特定原因缺席，结果仍出现。单向的恒常相随尚未排除另一来源。
+[反例与反证](../arguments/Hume.lean#L297)　让甲只在原场合出现，乙在两个场合都有，即可见这一步改写所需的条件。
 
 ### evidence
 
-[1745 年《一位绅士致爱丁堡友人书》§26，回应第二项指控，第 426–427 页](<https://raw.githubusercontent.com/earlytexts/corpus/715f0cb3a15af3d965ba5ae52ae83a155802accd/data/works/hume/lg/1745.mit>) · [正文第 69 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L69) · [Lean 第 104 行](../arguments/Hume.lean#L104)
+[1745 年《一位绅士致爱丁堡友人书》§26，回应第二项指控，第 426–427 页](<https://raw.githubusercontent.com/earlytexts/corpus/715f0cb3a15af3d965ba5ae52ae83a155802accd/data/works/hume/lg/1745.mit>) · [正文第 61 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L61) · [Lean 第 104 行](../arguments/Hume.lean#L104)
 
 > supported by _moral Evidence_
 
@@ -101,18 +101,18 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 辩护人说明他质疑“凡有开端皆有因”凭何种证据成立。原段还另列感官证据。这里的 moral 同行为善恶无关，靠它得到的确信可以同数学上的确信一样高。
 
 ~~~lean
-∃ T I D M : Nat → Prop, (∀ i, I i ∨ D i → T i) ∧ (∃ i, T i ∧ M i ∧ ¬ I i ∧ ¬ D i) ∧ (∃ i, ¬ T i ∧ M i) ∧ (∃ i, I i) ∧ (∃ i, D i)
+∀ {J : Type} (A I D M : J → Prop) (m : J), A m → M m → ¬ I m → ¬ D m → (∃ j, M j ∧ A j ∧ ¬ I j ∧ ¬ D j) ∧ ¬ (∀ j, ¬ I j → ¬ D j → ¬ A j)
 ~~~
 
-**回译**　可以让直观和证明各有实例，凡属其中任何一路的判断都真。有一个判断为真，具事实证据，既非直观也非证明所得。同时另有具事实证据的判断为假。
+**回译**　设辩护者肯定命题 m，认为它有事实证据，却不归入直观或演证。那么确有由事实证据支持、得到他肯定而不属直观或演证的命题。断不能一概从后两类根据的缺席推出他不肯定这项命题。
 
-**范围**　所设第二例特为检验支持与必真之别。书信明确主张那条通则受支持，未断言它会落空。下划线是所链校本的强调标记。
+**范围**　m 取“凡开始存在者皆有因”。A 记辩护者的肯定。结论关乎他在信中持何主张。下划线是所链校本的强调标记。
 
 ## 因果研究的八条规则
 
 ### heat
 
-[《人性论》T 1.3.15.9，第七条，SBN 174](<https://davidhume.org/texts/t/full>) · [正文第 77 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L77) · [Lean 第 128 行](../arguments/Hume.lean#L128)
+[《人性论》T 1.3.15.9，第七条，SBN 174](<https://davidhume.org/texts/t/full>) · [正文第 73 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L73) · [Lean 第 128 行](../arguments/Hume.lean#L128)
 
 > it degenerates into pain
 
@@ -130,7 +130,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 ### assistance
 
-[《人性论》T 1.3.15.10，第八条，SBN 174–175](<https://davidhume.org/texts/t/full>) · [正文第 77 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L77) · [Lean 第 142 行](../arguments/Hume.lean#L142)
+[《人性论》T 1.3.15.10，第八条，SBN 174–175](<https://davidhume.org/texts/t/full>) · [正文第 73 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L73) · [Lean 第 142 行](../arguments/Hume.lean#L142)
 
 > is not the sole cause of that effect
 
@@ -144,31 +144,31 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 **回译**　同一项条件配过不同的紧接结果，单凭它的函数不够。若加另一条件就能确定结果，新条件在这两次必定不同。
 
-**范围**　函数假设完全相同的条件有相同的紧接结果。自然延迟、观察错误或不同的时间尺度需要另建条件。此项没有认出哪一物是辅助原因。
+**范围**　把 E 读作紧接的效果，是取自第八条的解释。函数表达完全相同的条件有相同的结果。时间先后和辅助原因是哪一物仍由原段说明。
 
 ## 骰面上的图样与史书的传抄
 
 ### faces
 
-[《人性论》T 1.3.11.6、12–13，SBN 125–130](<https://davidhume.org/texts/t/full>) · [正文第 81 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L81) · [Lean 第 118 行](../arguments/Hume.lean#L118)
+[《人性论》T 1.3.11.6、12–13，SBN 125–130](<https://davidhume.org/texts/t/full>) · [正文第 77 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L77) · [Lean 第 113 行](../arguments/Hume.lean#L113)
 
 > Four sides are suppos'd in the present case to have the same figure
 
 假定其中四个面带有相同的图样。
 
-休谟先将倾向分到各面，再按图样汇集。
+休谟先把向上一面会出现的预期分到各面。考察将出现哪种图样时，通向同一图样的冲力合在一起，较小的力量按其所能抵去较大力量的一部分。
 
 ~~~lean
-die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (die.filter Bool.not).length = 2 ∧ ∃ w : Nat, 4*1 < 2*w
+die.length = 6 ∧ (die.filter id).length = 4 ∧ (die.filter Bool.not).length = 2 ∧ ∀ w : Nat, 0 < w → (die.filter id).length * w - (die.filter Bool.not).length * w = 2*w ∧ 0 < 2*w
 ~~~
 
-**回译**　这枚骰子有六面，标假的面有两个，标真的面数是它的两倍。可以给前两个面各赋同一个自然数权重 w，使其合重 2w 超过另四面每面一份的总重。
+**回译**　骰子共六面。四面带同一图样，另两面带另一图样。每面若各有 w 份冲力，w 是正整数，按图样汇集再相抵，前者多出 2w 份，这个余量为正。
 
-**范围**　需要各面无差别的前提才可用面数代表机会。异权是假设改变，算术没有证明心理上的活泼性恰好成比例。
+**范围**　用相同整数份额表示想象平分到六面的冲力，按原文取四面与两面。关于信念的活泼程度，休谟另有说明。
 
 ### editions
 
-[《人性论》T 1.3.13.6，SBN 146](<https://davidhume.org/texts/t/full>) · [正文第 83 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L83) · [Lean 第 265 行](../arguments/Hume.lean#L265)
+[《人性论》T 1.3.13.6，SBN 146](<https://davidhume.org/texts/t/full>) · [正文第 79 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L79) · [Lean 第 265 行](../arguments/Hume.lean#L265)
 
 > the fidelity of Printers and Copists
 
@@ -186,7 +186,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### diminishing
 
-[《人性论》T 1.4.1.6，SBN 182–183](<https://davidhume.org/texts/t/full>) · [正文第 85 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L85) · [Lean 第 158 行](../arguments/Hume.lean#L158)
+[《人性论》T 1.4.1.6，SBN 182–183](<https://davidhume.org/texts/t/full>) · [正文第 81 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L81) · [Lean 第 158 行](../arguments/Hume.lean#L158)
 
 > No finite object can subsist under a decrease repeated in infinitum
 
@@ -206,7 +206,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### appendix
 
-[《人性论》附录 20–21，SBN 635–636](<https://davidhume.org/texts/t/full>) · [正文第 97 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L97) · [Lean 第 17 行](../arguments/Hume.lean#L17)
+[《人性论》附录 20–21，SBN 635–636](<https://davidhume.org/texts/t/full>) · [正文第 99 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L99) · [Lean 第 17 行](../arguments/Hume.lean#L17)
 
 > the mind never perceives any real connexion among distinct existences
 
@@ -220,13 +220,13 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 **回译**　可以使各次知觉互异，任两次不同知觉间都觉察不到真实纽带，第 1 次记起第 0 次。两种归组 u、v 都将凡由记忆相连的两次归在同组。第 0 次与第 2 次在 u 中同组，在 v 中异组。
 
-**范围**　记忆联系是另添的，不等于直接知觉到真实纽带。赋组函数由解释者外加，证明可有不同归组，未解释意识统一，也没有将休谟的困惑宣判为形式矛盾。
+**范围**　两种分组都是另设的。记忆牵连会影响分组，未觉察真实纽带这一项没有参与分组。附录中的困难也及于已经互相联想的知觉怎样结合在同一意识中。
 
-## 激情的原因和它所朝向的人
+## 喜悲的混合与亲友的消息
 
 ### traces
 
-[《论激情》P 1.10–12，Bea 4](<https://davidhume.org/texts/p/full>) · [正文第 113 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L113) · [Lean 第 169 行](../arguments/Hume.lean#L169)
+[《论激情》P 1.10–12，Bea 4](<https://davidhume.org/texts/p/full>) · [正文第 129 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L129) · [Lean 第 169 行](../arguments/Hume.lean#L169)
 
 > the vibrations still retain some sound
 
@@ -240,13 +240,13 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 **回译**　给两个正数 r < s，可以让两次的喜意与悲意都为正，合量同为 r+s。一次喜意较强，另一次悲意较强。
 
-**范围**　这里的 H、F 分别记喜意、悲意。具体构造把 r、s 对调。休谟用希望或恐惧称呼混成的感受。分开计数只为展示重叠。原文还谈混成之感与几率相等时的摇摆，未给恒定总量定律。
+**范围**　H 与 F 分记喜意和悲意。构造只示意成分可以重叠，时间、余音和摇摆仍须回看弦声的比喻。
 
-## 道德赞许的一般观点与正义的形成
+## 占有的稳定、约定和允诺
 
 ### rowers
 
-[《人性论》III.ii.2，T 3.2.2.10，SBN 490](<https://davidhume.org/texts/t/full>) · [正文第 135 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L135) · [Lean 第 33 行](../arguments/Hume.lean#L33)
+[《人性论》III.ii.2，T 3.2.2.10，SBN 490](<https://davidhume.org/texts/t/full>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L159) · [Lean 第 33 行](../arguments/Hume.lean#L33)
 
 > Two men, who pull the oars of a boat
 
@@ -255,24 +255,26 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 双方能表示共同利益，彼此知道，然后依对另一方行动的预期行事。此例用来说明约定可以先于允诺。
 
 ~~~lean
-∀ L R : Prop, (L → R) ∧ (R → L) → ((L ∨ R) ↔ (L ∧ R)) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ ¬ x ∧ ¬ y) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ x ∧ y)
+∀ I S E P : Bool → Prop, (∀ p : Bool, I p → S (!p) → E p) → (∀ p, I p → E p → P p) → (∀ p, I p) → (∀ p, S p) → ∀ p, E p ∧ P p
 ~~~
 
-**回译**　互给条件句时，有一边行动就等于两边都行动。可另举满足相同条件型式的两组例子，一组双方都没有行动，另一组都行动了。
+**回译**　设各人在感到共同利益又得知对方也表示了这个意思时，便预期对方会划，在有这份利益意识和预期时便动桨。两人都感到有共同利益，也都向对方表明了这点且为对方所知，那么两人都预期对方会划，自己也划。
 
-**范围**　这里仅看行为间的蕴涵，刻意拿掉彼此表达、预期和历次合作。它们为何会使人真的动手，不能从两个条件句推出。
+**范围**　p 表示划桨者，!p 是同船的另一位。S 包含对方已领会这次表示。两步条件句重构本段从共同利益的意识到行动的过程。下文还用多次经验来说明约定怎样渐渐有了力量。
 
-**编者另设的条件检验**　双方都以对方划桨为条件，就说两人已经都划了。
+**编者另设的条件检验**　去掉双方都已表明共同利益并为对方所知这一项。
 
 ~~~lean
-∀ L R : Prop, (L → R) ∧ (R → L) → (L ∧ R) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ ¬ x ∧ ¬ y) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ x ∧ y)
+∀ I S E P : Bool → Prop, (∀ p : Bool, I p → S (!p) → E p) → (∀ p, I p → E p → P p) → (∀ p, I p) → ∀ p, E p ∧ P p
 ~~~
 
-[反例与反证](../arguments/Hume.lean#L303)　两人都未动桨时，两条条件句仍然成立。省掉至少一边已经行动这一项，不能推出实际协同。
+[反例与反证](../arguments/Hume.lean#L302)　让两人都感觉到共同利益，却尚未相互表示，预期与行动也都未发生。余下的条件容许这种赋值。
+
+## 正义规则的共同效用
 
 ### water
 
-[《道德原则研究》M 3.4–6，SBN 184–185](<https://davidhume.org/texts/m/full>) · [正文第 141 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L141) · [Lean 第 181 行](../arguments/Hume.lean#L181)
+[《道德原则研究》M 3.4–6，SBN 184–185](<https://davidhume.org/texts/m/full>) · [正文第 169 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L169) · [Lean 第 181 行](../arguments/Hume.lean#L181)
 
 > a property in water, none in land
 
@@ -292,7 +294,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 ### rivers
 
-[《道德原则研究》所附《对话》M D.26，SBN 333](<https://davidhume.org/texts/m/full>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L149) · [Lean 第 194 行](../arguments/Hume.lean#L194)
+[《道德原则研究》所附《对话》M D.26，SBN 333](<https://davidhume.org/texts/m/full>) · [正文第 179 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L179) · [Lean 第 194 行](../arguments/Hume.lean#L194)
 
 > the same principle of gravity
 
@@ -308,11 +310,11 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 **范围**　比喻只说明差异可与共同根据相容。没有借水流替作者证明所有文明共享某套具体德目。
 
-## 排干草地、维持政府与政治忠诚
+## 政府的起源和政治忠诚
 
 ### vessel
 
-[《论原始契约》OC 24，Miller 475](<https://davidhume.org/texts/empl2/full>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L159) · [Lean 第 45 行](../arguments/Hume.lean#L45)
+[《论原始契约》OC 24，Miller 475](<https://davidhume.org/texts/empl2/full>) · [正文第 191 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L191) · [Lean 第 45 行](../arguments/Hume.lean#L45)
 
 > by remaining in a vessel, freely consents
 
@@ -328,9 +330,11 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 **范围**　安全退出作为必要条件是从譬喻抽出的解释。第 23 段还说，默许须以当事人相信自己可以选择为条件。没有排除另行明示同意，也不能从这里推出一切政治义务都不存在。
 
+## 《理想共和国的构想》里的分地议事
+
 ### petition
 
-[《理想共和国的构想》IPC 11–16，Mil 517](<https://davidhume.org/texts/empl2/full>) · [正文第 165 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L165) · [Lean 第 207 行](../arguments/Hume.lean#L207)
+[《理想共和国的构想》IPC 11–16，Mil 517](<https://davidhume.org/texts/empl2/full>) · [正文第 199 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L199) · [Lean 第 207 行](../arguments/Hume.lean#L207)
 
 > if five counties concur in the same order
 
@@ -348,7 +352,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### counties
 
-[同篇 IPC 7–11，Mil 516–517](<https://davidhume.org/texts/empl2/full>) · [正文第 167 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L167) · [Lean 第 223 行](../arguments/Hume.lean#L223)
+[同篇 IPC 7–11，Mil 516–517](<https://davidhume.org/texts/empl2/full>) · [正文第 201 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L201) · [Lean 第 223 行](../arguments/Hume.lean#L223)
 
 > the greater number of counties deciding the question
 
@@ -368,7 +372,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### brokers
 
-[《论贸易的猜忌》JT 6，Mil 330–331](<https://davidhume.org/texts/empl2/full>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L175) · [Lean 第 235 行](../arguments/Hume.lean#L235)
+[《论贸易的猜忌》JT 6，Mil 330–331](<https://davidhume.org/texts/empl2/full>) · [正文第 209 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L209) · [Lean 第 235 行](../arguments/Hume.lean#L235)
 
 > the brokers, and factors, and carriers of others
 
@@ -388,7 +392,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### innocentPreferences
 
-[《论趣味的标准》ST 28–30，Miller 243–244](<https://davidhume.org/texts/empl1/full>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L183) · [Lean 第 55 行](../arguments/Hume.lean#L55)
+[《论趣味的标准》ST 28–30，Miller 243–244](<https://davidhume.org/texts/empl1/full>) · [正文第 217 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L217) · [Lean 第 55 行](../arguments/Hume.lean#L55)
 
 > Such preferences are innocent and unavoidable
 
@@ -408,7 +412,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### influence
 
-[《人类理解研究》E 11.28，SBN 147](<https://davidhume.org/texts/e/full>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L203) · [Lean 第 244 行](../arguments/Hume.lean#L244)
+[《人类理解研究》E 11.28，SBN 147](<https://davidhume.org/texts/e/full>) · [正文第 239 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L239) · [Lean 第 244 行](../arguments/Hume.lean#L244)
 
 > ought to have no influence
 
@@ -422,13 +426,13 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 **回译**　即使推论在两处都不获许可，也可让采信与据此行动同行。一处行动，一处没有。无根据推不出无人据以行动。
 
-**范围**　把按理缺少影响资格限于推理根据。共同出现没有独自确立心理因果，也不能据此制定宗教政策。
+**范围**　这里把假说在推论上缺少根据和人们实际上受它影响分开记录。式中采信和行动相伴，未进一步写出心理起因。
 
 ## 关于灵魂不朽和生命长短的遗文
 
 ### clay
 
-[《论灵魂不朽》IS 5，Mil 591–592](<https://davidhume.org/texts/is>) · [正文第 225 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L225) · [Lean 第 279 行](../arguments/Hume.lean#L279)
+[《论灵魂不朽》IS 5，Mil 591–592](<https://davidhume.org/texts/is>) · [正文第 269 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L269) · [Lean 第 279 行](../arguments/Hume.lean#L279)
 
 > a kind of paste or clay
 
@@ -446,7 +450,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### dissolution
 
-[《论灵魂不朽》IS 30–33，Mil 596](<https://davidhume.org/texts/is>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L229) · [Lean 第 254 行](../arguments/Hume.lean#L254)
+[《论灵魂不朽》IS 30–33，Mil 596](<https://davidhume.org/texts/is>) · [正文第 273 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L273) · [Lean 第 254 行](../arguments/Hume.lean#L254)
 
 > by all rules of analogy
 
@@ -460,4 +464,4 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 **回译**　让身体的正值都配两倍的心理量。在未观察的零点，一种延伸取零，另一种为正。正值上的规律未决定该点。
 
-**范围**　把所有正值都给齐，比个别经验强。此反例未取消经验类比的分量，也没有证明人死后有意识。
+**范围**　正值和两倍的比例都是试算所加。零点留空说明最后一步有赖于把已观察到的规律延及解体时刻。休谟认为已有的类比根据很强。

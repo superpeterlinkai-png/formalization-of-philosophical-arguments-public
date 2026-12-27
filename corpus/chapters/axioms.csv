@@ -48,7 +48,7 @@ Roundtrip.Hume.noCertainForecast,
 Roundtrip.Hume.expectationWithoutSuccess,
 Roundtrip.Hume.expectationAndEvent,
 Roundtrip.Hume.concernForEnds,"Classical.choice, Quot.sound, propext"
-Roundtrip.Hume.sharedAssessment,"Classical.choice, Quot.sound, propext"
+Roundtrip.Hume.concernForHumanHappiness,"Classical.choice, Quot.sound, propext"
 Roundtrip.Husserl.orderAndCollection,
 Roundtrip.Husserl.freshAndExhaustive,
 Roundtrip.Husserl.countAndLast,propext

@@ -117,11 +117,13 @@ CREATE VIEW paired_reading AS
         b.number AS second_number, b.verdict AS second_verdict, b.reason AS second_reason,
         coalesce(c.claim,r.back_translation,s.back_translation,v.back_translation) AS current_back,
         coalesce(p.entry,p.reconstruction,p.supplement,p.variant) AS current_target,
-        coalesce(c.formula,r.formula,s.formula,v.formula) AS current_formula
+        CASE WHEN p.version = 'control' THEN t.altered_formula
+             ELSE coalesce(c.formula,r.formula,s.formula,v.formula) END AS current_formula
  FROM paired_review p JOIN paired_verdict a USING (version,target)
  JOIN paired_verdict b USING (version,target)
  LEFT JOIN parallel_reading c ON p.entry = c.id
  LEFT JOIN reconstruction r ON p.reconstruction = r.theorem_name
+ LEFT JOIN scope_test t ON r.theorem_name = t.theorem_name
  LEFT JOIN supplementary_proof s ON p.supplement = s.name
  LEFT JOIN variant_proof v ON p.variant = v.name
  WHERE a.pass = 1 AND b.pass = 2;
@@ -243,6 +245,12 @@ def paired_records(db):
         " WHERE current_formula IS NOT shown_formula")}
     if deltas != {k: (r["current"],r["prior"],r["formula"]) for k,r in revisions().items()}:
         raise ValueError(("Unrecorded formula change", sorted(deltas)[:25]))
+    ctrl_changes = {k: (prior, current) for k, prior, current in db.execute(
+        "SELECT target,shown_formula,current_formula FROM paired_reading"
+        " WHERE version = 'control' AND current_formula IS NOT shown_formula")}
+    if ctrl_changes != {k: (r["prior_test"],r["current_test"]) for k,r in revisions().items()
+                        if "prior_test" in r}:
+        raise ValueError(("Unrecorded change to a scope test", sorted(ctrl_changes)))
     for version, k, now in db.execute("SELECT version, target, current_back FROM paired_reading"):
         if series[version][k]["now"] != now:
             raise ValueError(("Current wording", version, k))

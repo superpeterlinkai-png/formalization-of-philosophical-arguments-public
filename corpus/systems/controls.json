@@ -109,21 +109,21 @@
   },
   {
     "theorem": "Read.Hume.otherSource",
-    "old": "¬ (¬ A false → ¬ B false)",
-    "new": "(¬ A false → ¬ B false)",
-    "note": "把没有这一个原因，理解为一定没有相应结果。",
-    "counter": "在第二个场合，特定原因缺席，结果仍出现。单向的恒常相随尚未排除另一来源。",
+    "old": "¬ (∀ A B",
+    "new": "(∀ A B",
+    "note": "在指定的另一个场合，把若无前者就无后者当作单向相随已经保证的结果。",
+    "counter": "让甲只在原场合出现，乙在两个场合都有，即可见这一步改写所需的条件。",
     "test": "Scope.Hume.altered_otherSource",
     "line": 297
   },
   {
     "theorem": "Read.Hume.rowers",
-    "old": "(L ∨ R) ↔ (L ∧ R)",
-    "new": "L ∧ R",
-    "note": "双方都以对方划桨为条件，就说两人已经都划了。",
-    "counter": "两人都未动桨时，两条条件句仍然成立。省掉至少一边已经行动这一项，不能推出实际协同。",
+    "old": "(∀ p, S p) → ",
+    "new": "",
+    "note": "去掉双方都已表明共同利益并为对方所知这一项。",
+    "counter": "让两人都感觉到共同利益，却尚未相互表示，预期与行动也都未发生。余下的条件容许这种赋值。",
     "test": "Scope.Hume.altered_rowers",
-    "line": 303
+    "line": 302
   },
   {
     "theorem": "Read.Husserl.elapsed",
@@ -303,7 +303,7 @@
     "note": "把一千以后接写的几步都加四，延长到两千后的一步仍加四。",
     "counter": "第七百五十步到两千。下一步按明列的分段规则加六，得到两千零六，改写得两千零四。",
     "test": "Scope.Wittgenstein.altered_pupil",
-    "line": 385
+    "line": 386
   },
   {
     "theorem": "Read.Wittgenstein.diary",
@@ -312,6 +312,6 @@
     "note": "由记录总与血压上升相符，认定任何与记录相容的认对标记都只能是成功。",
     "counter": "只记一天，这天血压升高。认对标记可以取恒假，记录同血压仍旧相合。",
     "test": "Scope.Wittgenstein.altered_diary",
-    "line": 391
+    "line": 392
   }
 ]

@@ -1243,7 +1243,7 @@
     "context": "休谟让人先想到等边的一例，设想接着作出一句对这幅形象为真、对三角形一般却为假的断言，考察怎样想起别的实例。",
     "formula": "triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60) ∧ triangle 50 60 70 ∧ ¬ (∀ a b c, triangle a b c → a = b ∧ b = c)",
     "back": "正整数度数、三角之和一百八十度。相等时各为六十度。另有五十、六十、七十度的一例，足以排除所有三角形三角相等。",
-    "limit": "只检验想起另一例后能否纠错。未证明听到一个词必然唤回全部有关表象。"
+    "limit": "50、60、70 度是这里另取的一例。合用三角形内角和与这一个实例，即可指出哪句话须改。别例怎样应需要而浮现，休谟诉诸用词的习惯。"
   },
   {
     "author": "Hume",
@@ -1283,9 +1283,9 @@
     "words": "if the first object had not been, the second never had existed",
     "gloss": "如果前一个对象未曾出现，后一个也就从未存在。",
     "context": "休谟先说与前物相似者总有类似后物相随，再将“若无前物，后物也不会有”称作换一种说法。这里另外容许有别的途径带来后物，考察该改述所需的条件。",
-    "formula": "∃ A B : Bool → Prop, A true ∧ B true ∧ (∀ i, A i → B i) ∧ ¬ A false ∧ B false ∧ ¬ (¬ A false → ¬ B false)",
-    "back": "可以让原场合先有甲后有乙，各场合有甲都跟上乙。在指定的撤去甲的场合，甲没有出现而乙出现，故这一场合不支持无甲则无乙。",
-    "limit": "把撤去甲的场合指认为反事实所谈的情形，是额外选择。乙随后出现由 B 的读法给出，未另列时序或使乙出现的其他原因。原文还从心灵的习惯过渡另作定义。"
+    "formula": "¬ (∀ A B : Bool → Prop, A true → B true → (∀ i, A i → B i) → (¬ A false → ¬ B false))",
+    "back": "原场合有甲且随后有乙，凡有甲的场合都跟着乙。单凭这些条件，不能一概推出在指定的另一个场合没有甲就没有乙。",
+    "limit": "把另一个场合作为反事实相比较的情形，是演算的选择。乙的先后位置由 B 的读法给出。式中未指定何谓相关的相似情形。"
   },
   {
     "author": "Hume",
@@ -1297,9 +1297,9 @@
     "words": "supported by _moral Evidence_",
     "gloss": "有基于经验的事实证据支持。",
     "context": "辩护人说明他质疑“凡有开端皆有因”凭何种证据成立。原段还另列感官证据。这里的 moral 同行为善恶无关，靠它得到的确信可以同数学上的确信一样高。",
-    "formula": "∃ T I D M : Nat → Prop, (∀ i, I i ∨ D i → T i) ∧ (∃ i, T i ∧ M i ∧ ¬ I i ∧ ¬ D i) ∧ (∃ i, ¬ T i ∧ M i) ∧ (∃ i, I i) ∧ (∃ i, D i)",
-    "back": "可以让直观和证明各有实例，凡属其中任何一路的判断都真。有一个判断为真，具事实证据，既非直观也非证明所得。同时另有具事实证据的判断为假。",
-    "limit": "所设第二例特为检验支持与必真之别。书信明确主张那条通则受支持，未断言它会落空。下划线是所链校本的强调标记。"
+    "formula": "∀ {J : Type} (A I D M : J → Prop) (m : J), A m → M m → ¬ I m → ¬ D m → (∃ j, M j ∧ A j ∧ ¬ I j ∧ ¬ D j) ∧ ¬ (∀ j, ¬ I j → ¬ D j → ¬ A j)",
+    "back": "设辩护者肯定命题 m，认为它有事实证据，却不归入直观或演证。那么确有由事实证据支持、得到他肯定而不属直观或演证的命题。断不能一概从后两类根据的缺席推出他不肯定这项命题。",
+    "limit": "m 取“凡开始存在者皆有因”。A 记辩护者的肯定。结论关乎他在信中持何主张。下划线是所链校本的强调标记。"
   },
   {
     "author": "Hume",
@@ -1327,21 +1327,21 @@
     "context": "考察候选原因已齐备而一时未有效果，后来却见效果发生。",
     "formula": "∀ {X Y : Type} (C : X → Nat) (A : X → Y) (E : X → Bool) (x y : X), C x = C y → E x = false → E y = true → (¬ ∃ f : Nat → Bool, ∀ u, f (C u) = E u) ∧ ((∃ g : Nat → Y → Bool, ∀ u, g (C u) (A u) = E u) → A x ≠ A y)",
     "back": "同一项条件配过不同的紧接结果，单凭它的函数不够。若加另一条件就能确定结果，新条件在这两次必定不同。",
-    "limit": "函数假设完全相同的条件有相同的紧接结果。自然延迟、观察错误或不同的时间尺度需要另建条件。此项没有认出哪一物是辅助原因。"
+    "limit": "把 E 读作紧接的效果，是取自第八条的解释。函数表达完全相同的条件有相同的结果。时间先后和辅助原因是哪一物仍由原段说明。"
   },
   {
     "author": "Hume",
     "theorem": "Read.Hume.faces",
     "file": "arguments/Hume.lean",
-    "line": 118,
+    "line": 113,
     "source": "https://davidhume.org/texts/t/full",
     "location": "《人性论》T 1.3.11.6、12–13，SBN 125–130",
     "words": "Four sides are suppos'd in the present case to have the same figure",
     "gloss": "假定其中四个面带有相同的图样。",
-    "context": "休谟先将倾向分到各面，再按图样汇集。",
-    "formula": "die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (die.filter Bool.not).length = 2 ∧ ∃ w : Nat, 4*1 < 2*w",
-    "back": "这枚骰子有六面，标假的面有两个，标真的面数是它的两倍。可以给前两个面各赋同一个自然数权重 w，使其合重 2w 超过另四面每面一份的总重。",
-    "limit": "需要各面无差别的前提才可用面数代表机会。异权是假设改变，算术没有证明心理上的活泼性恰好成比例。"
+    "context": "休谟先把向上一面会出现的预期分到各面。考察将出现哪种图样时，通向同一图样的冲力合在一起，较小的力量按其所能抵去较大力量的一部分。",
+    "formula": "die.length = 6 ∧ (die.filter id).length = 4 ∧ (die.filter Bool.not).length = 2 ∧ ∀ w : Nat, 0 < w → (die.filter id).length * w - (die.filter Bool.not).length * w = 2*w ∧ 0 < 2*w",
+    "back": "骰子共六面。四面带同一图样，另两面带另一图样。每面若各有 w 份冲力，w 是正整数，按图样汇集再相抵，前者多出 2w 份，这个余量为正。",
+    "limit": "用相同整数份额表示想象平分到六面的冲力，按原文取四面与两面。关于信念的活泼程度，休谟另有说明。"
   },
   {
     "author": "Hume",
@@ -1383,7 +1383,7 @@
     "context": "同段另一条是相区别的知觉各为不同的存在。休谟承认无法满意地说明这些知觉如何在意识中连成一体。",
     "formula": "∃ (p : Nat → Nat) (T M : Nat → Nat → Prop) (u v : Nat → Nat), (∀ i j, i ≠ j → p i ≠ p j) ∧ (∀ i j, p i ≠ p j → ¬ T i j) ∧ M 1 0 ∧ (∀ i j, M i j → u i = u j ∧ v i = v j) ∧ u 0 = u 2 ∧ v 0 ≠ v 2",
     "back": "可以使各次知觉互异，任两次不同知觉间都觉察不到真实纽带，第 1 次记起第 0 次。两种归组 u、v 都将凡由记忆相连的两次归在同组。第 0 次与第 2 次在 u 中同组，在 v 中异组。",
-    "limit": "记忆联系是另添的，不等于直接知觉到真实纽带。赋组函数由解释者外加，证明可有不同归组，未解释意识统一，也没有将休谟的困惑宣判为形式矛盾。"
+    "limit": "两种分组都是另设的。记忆牵连会影响分组，未觉察真实纽带这一项没有参与分组。附录中的困难也及于已经互相联想的知觉怎样结合在同一意识中。"
   },
   {
     "author": "Hume",
@@ -1397,7 +1397,7 @@
     "context": "想象比激情转得快，先前的感受在新的景象出现时还未退尽。",
     "formula": "∀ r s : Nat, 0 < r → r < s → ∃ H F : Bool → Nat, (∀ i, 0 < H i ∧ 0 < F i) ∧ (∀ i, H i + F i = r+s) ∧ H true > F true ∧ F false > H false",
     "back": "给两个正数 r < s，可以让两次的喜意与悲意都为正，合量同为 r+s。一次喜意较强，另一次悲意较强。",
-    "limit": "这里的 H、F 分别记喜意、悲意。具体构造把 r、s 对调。休谟用希望或恐惧称呼混成的感受。分开计数只为展示重叠。原文还谈混成之感与几率相等时的摇摆，未给恒定总量定律。"
+    "limit": "H 与 F 分记喜意和悲意。构造只示意成分可以重叠，时间、余音和摇摆仍须回看弦声的比喻。"
   },
   {
     "author": "Hume",
@@ -1409,9 +1409,9 @@
     "words": "Two men, who pull the oars of a boat",
     "gloss": "两人各自操桨划同一条船。",
     "context": "双方能表示共同利益，彼此知道，然后依对另一方行动的预期行事。此例用来说明约定可以先于允诺。",
-    "formula": "∀ L R : Prop, (L → R) ∧ (R → L) → ((L ∨ R) ↔ (L ∧ R)) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ ¬ x ∧ ¬ y) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ x ∧ y)",
-    "back": "互给条件句时，有一边行动就等于两边都行动。可另举满足相同条件型式的两组例子，一组双方都没有行动，另一组都行动了。",
-    "limit": "这里仅看行为间的蕴涵，刻意拿掉彼此表达、预期和历次合作。它们为何会使人真的动手，不能从两个条件句推出。"
+    "formula": "∀ I S E P : Bool → Prop, (∀ p : Bool, I p → S (!p) → E p) → (∀ p, I p → E p → P p) → (∀ p, I p) → (∀ p, S p) → ∀ p, E p ∧ P p",
+    "back": "设各人在感到共同利益又得知对方也表示了这个意思时，便预期对方会划，在有这份利益意识和预期时便动桨。两人都感到有共同利益，也都向对方表明了这点且为对方所知，那么两人都预期对方会划，自己也划。",
+    "limit": "p 表示划桨者，!p 是同船的另一位。S 包含对方已领会这次表示。两步条件句重构本段从共同利益的意识到行动的过程。下文还用多次经验来说明约定怎样渐渐有了力量。"
   },
   {
     "author": "Hume",
@@ -1523,7 +1523,7 @@
     "context": "叙述者回应那位曾扮演伊壁鸠鲁的朋友，质疑从推论无根据到它不会影响生活的跨越。",
     "formula": "∃ L B A : Bool → Prop, (∀ i, ¬ L i) ∧ (∀ i, B i ↔ A i) ∧ A true ∧ ¬ A false ∧ ¬ (∀ i, ¬ L i → ¬ A i)",
     "back": "即使推论在两处都不获许可，也可让采信与据此行动同行。一处行动，一处没有。无根据推不出无人据以行动。",
-    "limit": "把按理缺少影响资格限于推理根据。共同出现没有独自确立心理因果，也不能据此制定宗教政策。"
+    "limit": "这里把假说在推论上缺少根据和人们实际上受它影响分开记录。式中采信和行动相伴，未进一步写出心理起因。"
   },
   {
     "author": "Hume",
@@ -1551,7 +1551,7 @@
     "context": "由身体变化与精神变化的伴随，休谟类推身体完全解体时的情形。另给两个在解体前完全相符的例子，标出类推须延伸到的边界。",
     "formula": "∃ f g : Nat → Nat, (∀ n, 0 < n → f n = 2*n ∧ g n = 2*n) ∧ f 0 = 0 ∧ g 0 > 0 ∧ ¬ (∀ h : Nat → Nat, (∀ n, 0 < n → h n = 2*n) → h 0 = 0)",
     "back": "让身体的正值都配两倍的心理量。在未观察的零点，一种延伸取零，另一种为正。正值上的规律未决定该点。",
-    "limit": "把所有正值都给齐，比个别经验强。此反例未取消经验类比的分量，也没有证明人死后有意识。"
+    "limit": "正值和两倍的比例都是试算所加。零点留空说明最后一步有赖于把已观察到的规律延及解体时刻。休谟认为已有的类比根据很强。"
   },
   {
     "author": "Kant",
@@ -3620,10 +3620,10 @@
     "location": "《数学的原则》1903，§215",
     "words": "symmetrical with regard to a and b",
     "gloss": "调换 a、b，整体没有改变",
-    "context": "把配对所得缩减到无序的整体，检查换序后整体保持而关系真值改变的情况。",
+    "context": "§215 检查把不对称关系归给两项组成的整体这一分析。",
     "formula": "∀ {X Y : Type} (u : X → X → Y) (R : X → X → Prop) (s t : X), u s t = u t s → R s t → ¬ R t s → ¬ ∃ Q : Y → Prop, ∀ x y, R x y ↔ Q (u x y)",
     "back": "只要有一对调换后所成整体相同、关系真假却不同，就不存在一个整体的性质在所有对象对上都给出这个关系。",
-    "limit": "若位置本就编码在整体里，第一项条件失败。这也说明罗素为何追问分出位置时已动用了什么。"
+    "limit": "若用有序对，调换两项已经会改变整体。罗素进一步追问，这时怎样说明用以区分两个位置的关系。"
   },
   {
     "author": "Russell",
@@ -3634,10 +3634,10 @@
     "location": "〈论指称〉1905，乔治四世段，转录本第 8 页",
     "words": "one and only one man wrote Waverley",
     "gloss": "恰有一人写了《威弗利》",
-    "context": "两种辖域。先在所问的内容中展开描述，或先固定实际作者再提问。",
+    "context": "乔治四世想知道斯科特是不是《威弗利》的作者。描述在所问内容中展开，是次要出现。先认定实际的唯一作者再说国王想知道什么，是主要出现。",
     "formula": "openQuestion (fun s => theAuthor (wroteIn s) (fun a => true = a)) ∧ ¬ theAuthor (wroteIn true) (fun a => openQuestion (fun _ => true = a))",
     "back": "把「《威弗利》的唯一作者」放在所问内容中，实际情形下斯科特是唯一作者，另一设想下他不是。若先固定实际的唯一作者，再问斯科特和这位作者是不是同一人，就得不到这一真一假的两个答案。",
-    "limit": "模型把真用作实际情形的标签，也用作斯科特的姓名标签。openQuestion 指实际情形中肯定、另一设想中否定。它只为区分辖域而设，未解释「想知道」的各种用法，尤其未处理见过某人却叫不出名字的情形。"
+    "limit": "true 分别标记实际情形和斯科特。openQuestion 只记前一情形答是、后一情形答否。原文中见其人而不知其名的认知差别，还要另作说明。"
   },
   {
     "author": "Russell",
@@ -3648,10 +3648,10 @@
     "location": "斯特劳森〈论指称〉，Mind 1950，第 330 页。对读罗素《我的哲学发展》第 243 页",
     "words": "simply didn't arise",
     "gloss": "根本还谈不上",
-    "context": "这里记的是对罗素的异议。比较无王时整句的外否与先有指称再否定智慧。",
+    "context": "斯特劳森说，在没有国王的场合，明智与否的问题无从谈起。下式分别检查肯定句和描述主要出现的否定句。",
     "formula": "∀ {A : Type} (K W : A → Prop), (∀ x, ¬ K x) → ¬ theAuthor K W ∧ ¬ theAuthor K (fun a => ¬ W a)",
     "back": "无王时，恰有一王且他明智不成立，恰有一王且他不明智也不成立。",
-    "limit": "以后一种正面条件试作成功使用时的判假根据。两个都不成立本身不强迫采纳任何一方的假值制度。"
+    "limit": "两句都要求有唯一的国王。罗素据前一句不成立判它为假，斯特劳森所谈的是这次使用能否成功指到对象。"
   },
   {
     "author": "Russell",
@@ -3662,10 +3662,10 @@
     "location": "罗素《我的哲学发展》第十八章，第 243 页",
     "words": "wise",
     "gloss": "明智的",
-    "context": "本章把视野限制到有唯一国王的语境，让两套条件再比一次。",
+    "context": "给定日期、范围和唯一所指，再比较整句的外否定和对这位国王的否定判断。",
     "formula": "∀ {A : Type} (K W : A → Prop) (a : A), (∀ x, K x ↔ x = a) → (¬ theAuthor K W ↔ theAuthor K (fun x => ¬ W x))",
     "back": "给定恰好一位符合描述者，整句的外否与这唯一的人不明智等价。",
-    "limit": "王的范围、日期已固定，且取相同人选作成功指称。未把斯特劳森关于实际使用的全部条件缩减为逻辑唯一性。"
+    "limit": "在同一个人被成功指到的前提下，两者真值条件相同。斯特劳森还讨论说话场合与听者能否辨认所指。"
   },
   {
     "author": "Russell",
@@ -3676,10 +3676,10 @@
     "location": "怀特海、罗素《数学原理》卷一初版，导论第二章 39–40、56 页",
     "words": "of the lowest order compatible",
     "gloss": "与所取自变量相容的最低阶",
-    "context": "两位作者讨论恶性循环及谓词性的要求。项目摘出严格降阶的依赖链。",
+    "context": "两位作者从恶性循环谈到表观变项的范围与谓词性。下式抽出一条足以防止循环的条件。",
     "formula": "∀ {X : Type} (U : X → X → Prop) (r : X → Nat), (∀ p q, U p q → r q < r p) → ∀ x, ¬ Needs U x x",
     "back": "每次定义依赖若严格降阶，经一步或更多有限步就不可能又依赖自身。",
-    "limit": "只检查下降这一项充分条件。类型、表观变项的范围、阶与可化归公理尚须各自解释。"
+    "limit": "式中用自然数标记层次。实际表达式可取哪些自变量、量化涉及哪些阶，须依原书另定。"
   },
   {
     "author": "Russell",
@@ -3690,10 +3690,10 @@
     "location": "怀特海、罗素《数学原理》卷一，1910，导论第二章第六节，第 59 页及注 20",
     "words": "given by actual enumeration",
     "gloss": "能逐个写出这些谓词",
-    "context": "作者用拿破仑示范怎样在一个特例里找到同外延的谓词。注中说明析取内无须再量化遍历谓词。",
+    "context": "两位作者用拿破仑与将领作例，指出实际列举各谓词后作析取，可以不再量化遍取谓词。",
     "formula": "∀ {A Q : Type} (V : Q → A → Prop), (∃ q, ∀ a, ¬ V q a) → (∀ a, ∃ q, ∀ x, V q x ↔ x = a) → (∀ p q, ∃ r, ∀ x, V r x ↔ V p x ∨ V q x) → ∀ xs : List A, ∃ f, ∀ a, V f a ↔ a ∈ xs",
     "back": "能表示空项、每个单项且能作二项析取，便能对任何有限列出的名单造出一个恰好圈中名单上那些人的谓词。",
-    "limit": "把个别化推广到任意人，为空名单补充恒假谓词。出生时刻能否真把人一一分开，未在证明中假定为史实。"
+    "limit": "例中以出生时刻为个别化特征。下式把可逐一指认每位成员写作条件，并为空名单添上恒假谓词。"
   },
   {
     "author": "Russell",
@@ -3704,7 +3704,7 @@
     "location": "《数学原理》卷一，导论第三章，第 78 页",
     "words": "the derived function is always extensional",
     "gloss": "所构成的函数总是外延的",
-    "context": "作者把应用条件改作寻找一个同外延且满足原条件的谓词性代表。此步不靠普遍可化归。",
+    "context": "新条件要求有一个同外延的谓词性代表满足原条件。即使有些函数找不到代表，新条件本身仍只依外延而定。",
     "formula": "∀ {F A : Type} (v : F → A → Prop) (L C : F → Prop) (p q : F), (∀ a, v p a ↔ v q a) → (derived v L C p ↔ derived v L C q)",
     "back": "两个表达式在所有对象上相合，寻找满足条件的低阶同外延代表就给出同一答案，原条件本身可以检查写法。",
     "limit": "只把表达式、适用对象和代表资格分型。限制到同一自变量类型，未恢复原书的整套阶次。"
@@ -3718,7 +3718,7 @@
     "location": "《数学原理》卷一，导论第三章，第 78 页",
     "words": "true when the original function is false",
     "gloss": "衍生问法可真而直接问为假",
-    "context": "作者保留非外延语境的差别。测试用两个外延相同、写法不同的标签。",
+    "context": "原书指出非外延条件可能在原函数处为假，在同外延的代表处为真。下式取两个写法标签来演示。",
     "formula": "∃ v : Bool → Unit → Prop, ∃ C : Bool → Prop, (∀ a, v true a ↔ v false a) ∧ derived v (fun _ => True) C false ∧ ¬ C false",
     "back": "有两种写法，对唯一对象是否适用，两者判断相同。两种写法都可充当代表。第二种有同外延的代表能通过检查，自己却通不过。",
     "limit": "布尔值标记写法。证明取两式都适用于唯一对象，且只让第一种写法通过。式中只要求两式同外延，即使两式都不适用，仍可作出同样的区分。"
@@ -3732,7 +3732,7 @@
     "location": "《数学原理》卷一，导论第三章，第 78–79 页",
     "words": "provided this function is extensional",
     "gloss": "在原函数具有外延性的条件下",
-    "context": "正向重建作者所用的公理。逆向由本章追加，查要求对所有外延条件恢复原意的代价。",
+    "context": "原书用可化归公理恢复原有外延条件的真值。反向是这里的补证，用来说明一律恢复时的要求。",
     "formula": "∀ {F A : Type} (v : F → A → Prop) (L : F → Prop), (∀ f, ∃ p, L p ∧ ∀ x, v p x ↔ v f x) ↔ (∀ C : F → Prop, (∀ p q, (∀ x, v p x ↔ v q x) → (C p ↔ C q)) → ∀ f, derived v L C f ↔ C f)",
     "back": "每式有低阶同外延代表，恰好当每一个只看外延的条件改经代表判定都能恢复原值。反向把条件取成恒真即够。",
     "limit": "本模型的 C 在全体 F 上有意义。不能把结论拿到原条件只在低阶有意义、直接应用会越型之处。"
@@ -3746,7 +3746,7 @@
     "location": "〈论时间的经验〉第 227 页第 9 条，另见第 223 页及第 233 页 b–d",
     "words": "earlier than the whole of the present",
     "gloss": "早于现在的整个范围",
-    "context": "若现在之内有先后，早于其中一部分的仍可在现在。另须问哪些过去的事实际被记起。",
+    "context": "一段现在之内能听出先后。罗素因此把过去规定在整个现在之前，并区分已经过去和被记起。",
     "formula": "let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y → x < y; let recalled := fun x : Nat => x = 0; (∀ x, recalled x → past x) ∧ (∃ x, past x ∧ ¬recalled x) ∧ ∃ x y, now x ∧ now y ∧ x < y ∧ ¬past x",
     "back": "把二、三划入现在，只有零被记起。记起的都过去，一也过去却没被记起。二早于三，仍在现在。",
     "limit": "用四个有先后的样本检验蕴含方向。编号沿用自然数，未从数值序列解释意识怎样识别过去。"
@@ -3763,21 +3763,7 @@
     "context": "设不同时刻的成员可以逐一重现，检查用成员类表示先后所需的条件。",
     "formula": "∀ (T E : Type) (atTime : T → E → Prop) (earlier : T → T → Prop), (∃ R : (E → Prop) → (E → Prop) → Prop, (∀ I, ¬R I I) ∧ ∀ s t, earlier s t → R (atTime s) (atTime t)) ↔ ∀ s t, earlier s t → ∃ x, ¬(atTime s x ↔ atTime t x)",
     "back": "可以只据两次的成员类给出一条无自环而保留每次在先的关系，当且仅当凡有先后的两次至少有一个成员不同。",
-    "limit": "只要求保留箭头与无自环，尚未要求保序且反映次序。次数 T 是用来检查表述是否丢信息的外部参数。"
-  },
-  {
-    "author": "Russell",
-    "theorem": "Read.Russell.directed",
-    "file": "arguments/Russell.lean",
-    "line": 35,
-    "source": "https://www.gutenberg.org/cache/epub/5827/pg5827.txt",
-    "location": "《哲学问题》1912，第十二章，奥瑟罗",
-    "words": "in a different order",
-    "gloss": "按不同次序",
-    "context": "信念判断中关系的两个位置不能由所涉人员的无序名单代替。",
-    "formula": "∀ {A : Type} (R : A → A → Prop) (x y : A), R x y → ¬ R y x → ¬ ∃ V : (A → Prop) → Prop, ∀ i j, V (fun z => z = i ∨ z = j) ↔ R i j",
-    "back": "只要有一对人正向关系成立、倒过来不成立，便不能只凭这两人的无序集合在所有场合判关系是否成立。",
-    "limit": "为隔离方向问题，项目另设单向成立的关系，未断言剧中哪一人实际爱哪一人。也未给全套判断理论担保。"
+    "limit": "反向可取两组不相同作关系。这已保留每一对先后，反过来还不能凭组的差异判定哪次在先。"
   },
   {
     "author": "Russell",
@@ -3788,10 +3774,24 @@
     "location": "《哲学问题》第六章，喂鸡的例子",
     "words": "fed the chicken every day",
     "gloss": "每天喂鸡",
-    "context": "区分已经观察的规则性、期待和归纳原则。",
+    "context": "鸡已形成对下次喂食的期待。罗素接着分别讨论预期下一例和相信普遍规律所依据的归纳原则。",
     "formula": "∀ k : Nat, ∃ P Q : Nat → Prop, (∀ i, i < k → P i ∧ Q i) ∧ (∀ i, P i) ∧ ¬ Q k",
     "back": "任给一段有限时间，有两份历程在此期间天天都喂。一份一直喂，另一份到下一日不喂。",
-    "limit": "这只否定从该有限记录演绎出下一次。没有比较两种延续的概率，没说作者一概反对归纳。"
+    "limit": "演算只用已见的有限记录。两种延续的概率如何随观察改变，还得另给原则。"
+  },
+  {
+    "author": "Russell",
+    "theorem": "Read.Russell.directed",
+    "file": "arguments/Russell.lean",
+    "line": 35,
+    "source": "https://www.gutenberg.org/cache/epub/5827/pg5827.txt",
+    "location": "《哲学问题》1912，第十二章，奥瑟罗",
+    "words": "in a different order",
+    "gloss": "按不同次序",
+    "context": "奥瑟罗作判断时，爱是判断的对象之一。若信念为真，爱又应在事实中按判断的方向把两个人联起来。",
+    "formula": "∀ {A : Type} (R : A → A → Prop) (x y : A), R x y → ¬ R y x → ¬ ∃ V : (A → Prop) → Prop, ∀ i j, V (fun z => z = i ∨ z = j) ↔ R i j",
+    "back": "只要有一对人正向关系成立、倒过来不成立，便不能只凭这两人的无序集合在所有场合判关系是否成立。",
+    "limit": "演算另设一个只在单向成立的关系，检查把两个人收进同一张名单时丢失的次序。"
   },
   {
     "author": "Russell",
@@ -3802,10 +3802,10 @@
     "location": "《我们关于外间世界的知识》第三讲，1914，所据 1922 年重印",
     "words": "unperceived perspectives",
     "gloss": "未被感知的透视",
-    "context": "考察用实际看见的各面补成一物时，未见处受什么约束。",
+    "context": "罗素从各位置所见的面貌构成一物，进一步用到无人占据的位置。",
     "formula": "∀ {X : Type} (O : X → Prop) (v : X → Bool), (∀ w, fits O v w → ∀ i, v i = w i) ↔ ∀ i, O i",
     "back": "允许所有二值分配时，只凭已观察各处的值就能唯一确定整份分配，恰在处处都已观察时。",
-    "limit": "故意拿掉相似性、连续性和因果条件。未见处能翻转是这套宽松模型的结果，未证明作者拟定的约束无效。"
+    "limit": "各处可独立取值，因而未见处可以翻转。把相似、连续或物理规律作为约束后，可允许的分配会改变。"
   },
   {
     "author": "Russell",
@@ -3819,7 +3819,7 @@
     "context": "从两个时刻的位置向两面推算。下式取等时距、二阶差分恒定的离散示例。",
     "formula": "∀ a u v w : Int, (law a u v w ↔ w = 2*v-u+a) ∧ (law a u v w ↔ u = 2*v-w+a) ∧ ∃ p q, law a p v q ∧ q ≠ w",
     "back": "在所取规律中，知道相邻两次位置，可以向前或向后算出第三次。只给中间一次，即便固定加速度项，仍能找到不同于指定末项的解。",
-    "limit": "只演示给定公式中的信息量。没有为所有微分方程断言解的存在、唯一或时间可逆。"
+    "limit": "这个例子用相邻两段位移的差作已知量，左右两端均可由另一端和中点解出。罗素原例谈引力方程。"
   },
   {
     "author": "Russell",
@@ -3832,8 +3832,8 @@
     "gloss": "所有的个别事实",
     "context": "罗素要求把清单已列尽这件事也交代出来。",
     "formula": "∀ {X : Type} (L : X → Prop), (∀ P : X → Prop, (∀ i, L i → P i) → ∀ i, P i) ↔ ∀ i, L i",
-    "back": "可以把每个在清单中逐项成立的条件都推广到全域，恰当清单没有遗漏。",
-    "limit": "把是否已列入也作为可查条件。这里只给出全称概括的要求，未证明一般事实是独立存在的一类实体。"
+    "back": "清单里逐项成立的每个条件都能推广到全域，当且仅当清单已列尽。",
+    "limit": "反向检验只需让「已列入」本身充当一个条件。罗素把完备记述所需的补充称作一般事实，这还涉及他的事实观。"
   },
   {
     "author": "Russell",
@@ -3844,10 +3844,10 @@
     "location": "《心的分析》1921，第四讲开头，记忆性现象",
     "words": "past occurrences in the history",
     "gloss": "经历中过去发生的事",
-    "context": "研究只写当前刺激的规律在哪些情形会有遗漏。",
+    "context": "罗素借「纽约」一词在不同听者心中引起的意象，说明经历怎样进入反应规律。",
     "formula": "∀ {A B C : Type} (r : A → B → C) (_a : A), (∃ g : B → C, ∀ h s, r h s = g s) ↔ ∀ h k s, r h s = r k s",
     "back": "给定一个可用的经历，反应函数可去掉经历项，恰在同一刺激下换经历从不改变反应时。",
-    "limit": "只检验已有描述中的确定函数。若给当前脑状态加资料，或改问条件概率，需重做检验。没有断言过去越过物理中介直接作用。"
+    "limit": "这里从确定的反应函数中消去一个变项。若将经历留下的脑状态计入当前刺激的资料，比较的条件也就改变。"
   },
   {
     "author": "Russell",
@@ -3861,7 +3861,7 @@
     "context": "两种近处看得出差别的表情，从远处可能显得一样。这里追踪两种表情同远处外观的对应方向。",
     "formula": "∃ S : Bool → Bool → Prop, (∀ a b c, S a b → S a c → b = c) ∧ S true false ∧ S false false ∧ (true : Bool) ≠ false",
     "back": "有一种对应，每个左项至多有一个右项，但两个不同的左项都配到同一右项。",
-    "limit": "右项的两个标签中只用到一个，未另设满射。距离和分辨率是原例的物理条件，未定量建模。"
+    "limit": "两个近景都配到同一远景。原例中影响分辨的观看距离，在这里由两组标签代替。"
   },
   {
     "author": "Russell",
@@ -3872,10 +3872,10 @@
     "location": "《物的分析》第二十四章，1927 年第 255 页，依上下文校读",
     "words": "differing percepts have differing stimuli",
     "gloss": "不同的知觉有不同的刺激",
-    "context": "印本前提写 xSx′、ySy′，随后却分别比较 y 与 y′、x 与 x′。本条按须由知觉之异回推刺激之异的语句配对，另证照印本原样连不成立。",
+    "context": "印本写 xSx′、ySy′。依知觉之异回推刺激之异的上下文，改试 xSy、x′Sy′。",
     "formula": "∀ {D : Type} (S : D → D → Prop), (∀ a b c, S a b → S a c → b = c) → ∀ x x' y y', S x y → S x' y' → y ≠ y' → x ≠ x'",
     "back": "若每一个左项至多对应一个右项，x 配到 y，x′ 配到 y′，而右边两项相异，那么左边两项也相异。",
-    "limit": "为使两种写法都可成式，暂将两端放入同一类型。互换字母是本次校读，原书没采用这套变量配对。"
+    "limit": "为使两种写法都能成式，暂让两端同属一个类型。校读的配对由本章提出，照印本配对的反例另见证明文件中 Scope 部分。"
   },
   {
     "author": "Russell",
@@ -3886,10 +3886,10 @@
     "location": "《物的分析》1927，第三十八章，400 页",
     "words": "dissimilar under the microscope",
     "gloss": "在显微镜下显得有别",
-    "context": "从效果的差别推到刺激的差别。项目另问精细记录在何种条件下足以承载粗看的分别。",
+    "context": "罗素凭一般规律从显微镜下的差别推想肉眼所受刺激也有差异。下式另求细记录能保留全部粗分类的条件。",
     "formula": "∀ {D E F : Type} (p : D → E) (q : D → F), (∀ a b, q a = q b → p a = p b) ↔ ∀ C : E → Prop, ∃ K : F → Prop, ∀ a, C (p a) ↔ K (q a)",
     "back": "精细记录相同总能保证粗看相同，恰好每个对粗看分类的条件都能在精细记录中找出等效条件。",
-    "limit": "书中举有时能多看出差别的例子。覆盖全部粗看差别是项目拿来检验的前提，没有保证每台仪器都满足，也未从结构反推感觉质。"
+    "limit": "从一对物体可看出新的差异，扩展到同一批对象上的一切分类，才要逐对查此条件。"
   },
   {
     "author": "Russell",
@@ -3903,7 +3903,7 @@
     "context": "罗素把三块颜色排列成相邻两两不能分辨、首尾可分辨的情形。本章查能否给各块贴上固定的色号。",
     "formula": "∀ {A C : Type} (S : A → A → Prop) (x y z : A), S x y → S y z → ¬ S x z → ¬ ∃ f : A → C, ∀ a b, S a b ↔ f a = f b",
     "back": "若第一块颜色和第二块不能分辨、第二块和第三块不能分辨，第一块和第三块却能分辨，就没有任何一套色号能做到两块颜色号码相同当且仅当它们不能分辨。",
-    "limit": "要用实验核实这三次判断能否同时成立，还须规定观察者和观察条件。由非传递性到排除任意等号编码是推广。"
+    "limit": "罗素另给出辨认同一色调的必要条件。与任一第三色块比较，可分和不可分的判断都须一致。"
   },
   {
     "author": "Russell",
@@ -3914,10 +3914,10 @@
     "location": "《意义与真理的探究》，所链选页第 207 页",
     "words": "itself cannot be known",
     "gloss": "这条原则自身不能成为知识",
-    "context": "罗素针对一类知识论的自我应用。本章把他所需的经验根据缺口明列为前提。",
+    "context": "罗素说经验主义作为知识论即使为真，也不能被知道。下式将原则自身缺乏相应经验根据列作一个前提。",
     "formula": "∀ {P : Type} (T K E : P → Prop) (e : P), (T e → ∀ p, K p → E p) → ¬ E e → (K e → T e) → ¬ K e",
     "back": "若原则真则所知皆具相应经验根据，原则本身欠缺它，又若知道这个原则就要求它真，那么不能知道它。",
-    "limit": "关键争点在第二个前提，尤其什么叫依赖经验。不能仅由一般命题这一语法特征推出缺乏经验根据。"
+    "limit": "节选第 207 页没有展开为何这一原则自身不能得到所要求的根据。要证明第二个前提，须说明知识依赖经验的具体方式。"
   },
   {
     "author": "Russell",
@@ -3928,10 +3928,10 @@
     "location": "《意义与真理的探究》，所链选页第 207 页",
     "words": "may be true",
     "gloss": "它仍可能是真的",
-    "context": "给上一则结论找一个真原则、非空知识的解释。",
+    "context": "同一段还保留经验主义可能为真的判断。演算检验它与原则自身不可知如何相容。",
     "formula": "∃ T K E : Bool → Prop, T true ∧ K false ∧ ¬ E true ∧ (∀ p, K p → T p) ∧ (T true ↔ ∀ p, K p → E p)",
     "back": "两句话都真，第二句已知也有根据。第一句没有这样的根据，且它真当且仅当凡所知都有根据。",
-    "limit": "用两个命题标签检查相容性，只约束真值和知识分布。没有给自指语言提供一般真理定义。"
+    "limit": "两个命题标签分指原则和另一句已知的话。把原则判真后，每一条已知的话都有经验根据。"
   },
   {
     "author": "Russell",
@@ -3942,10 +3942,10 @@
     "location": "《我的哲学发展》第十五章，第 186 页",
     "words": "on the moor",
     "gloss": "在荒野上",
-    "context": "以遇见一个男人为例。罗素说明知道遇见人同辨明是谁之间的距离。",
+    "context": "罗素在荒野相遇的例子中区分使一项判断为真的遭遇和作判断时能说清的内容。",
     "formula": "∀ {A : Type} (a b : A), a ≠ b → ∃ met : Bool → A → Prop, (∀ w, ∃ x, met w x ∧ ∀ y, met w y → y = x) ∧ ¬ ∃ x, ∀ w, met w x",
     "back": "只要有两个不同候选人，就能给出两种情况，各自都恰好遇见一人，却没有哪一人两种情况都遇见。",
-    "limit": "把候选都限为男人并把每种情况加强为唯一，仍无共同人选。备选解释只重建信息差，没有给出知道的心理分析。"
+    "limit": "每种经历都限定只遇见一人。各个具体判断所表达的认知状态有哪些共同成分，仍须依第 186–187 页的分析说明。"
   },
   {
     "author": "Russell",
@@ -3956,10 +3956,10 @@
     "location": "《人类的知识》1948，第六部第八章，英文节录 PDF 第 3 页，页中标出原书第 428 页起处",
     "words": "plurality of causes",
     "gloss": "多种原因",
-    "context": "从行为推回他心。先看严格推理，再看作者提出的概率公设。",
+    "context": "罗素先讨论能否由言行确定地推回他心，随后把结论限于多数情形的或然推断。",
     "formula": "∀ {D : Type} (O B : D → Prop), (∀ A : D → Prop, (∀ i, O i → (A i ↔ B i)) → ∀ i, B i → A i) ↔ ∀ i, B i → O i",
     "back": "即使已查范围内原因候选与迹象同现同缺，要对任意这种候选都能从迹象必然推回，必须且只须凡有迹象都已查过。",
-    "limit": "已查范围内给了强于单向的条件，同时允许域外任意补全。只查必然性，未把作者的或然公设译成全称定律。"
+    "limit": "演算在已查处给了双向条件，在其余地方容许任意补全。原文公设以能查处每例 B 都有前因 A 为据，支持对多数 B 的推断。"
   },
   {
     "author": "Russell",
@@ -3970,10 +3970,10 @@
     "location": "《我的哲学发展》第十六章，第 202 页",
     "words": "quasi-permanence",
     "gloss": "准持存",
-    "context": "罗素由邻近时地的相似事件说到事物的延续。下例追踪许多次局部微小变化累积起来的差值。",
+    "context": "准持存公设说，在邻近时地往往会有极相似的事件。下式取一列测值来观察逐步积累的变化。",
     "formula": "∀ n : Nat, 1 < n → ∃ v : Nat → Nat, (∀ t, v t ≤ v (t+1) ∧ v (t+1) ≤ v t + 1) ∧ v 0 + 1 < v n",
     "back": "不论给出哪一个大于一的时刻，都有每步非降且最多增一的序列，到那里已超出初值的一单位范围。",
-    "limit": "把地点固定，往往相近加强为步步相近。不能把远端相似或实物持久等同于这个局部条件。"
+    "limit": "为便于计算，固定地点，取每一步都相差一单位的例子。原文借局部相似说明常识如何把各次事件归给同一人或物。"
   },
   {
     "author": "Russell",
@@ -3984,10 +3984,10 @@
     "location": "《我的哲学发展》第十六章，第 203 页",
     "words": "not contiguous",
     "gloss": "彼此不邻接",
-    "context": "公设要求非邻接的因果联系有中介。此处故意撤掉非邻接的限制，在自然数时刻上检验。",
+    "context": "时空连续性公设在因果相联的事件不邻接时要求中介。自然数时刻上的例子让每次细分取出的前段也保留联系。",
     "formula": "∀ R : Nat → Nat → Prop, (∀ s t, R s t → ∃ u, s < u ∧ u < t ∧ R s u) → ∀ s t, ¬ R s t",
     "back": "若每段联系都须能取严格居中的时刻且首段还是联系，就连一段联系也留不下。右端时刻不能无限下降。",
-    "limit": "反例针对强化读法。自然数的离散性由本章加入，罗素另有如何由因果排列时空的保留。"
+    "limit": "原文的要求到相邻处便可停止。下式用右端的严格下降标明这一界限。罗素自己关心时空次序对因果联系的依赖是否会使公设成为重言式。"
   },
   {
     "author": "Russell",
@@ -3998,10 +3998,10 @@
     "location": "《我的哲学发展》第十六章，第 203 页",
     "words": "structural postulate",
     "gloss": "结构公设",
-    "context": "对照两个听众所得的结构，另查能否据此认定他们有共同的直接来源。",
+    "context": "广播的电磁波和听者的感觉可以在结构上对应。下式单取结构相同来检验能认出什么。",
     "formula": "∃ s : Bool → Bool, ∃ form : Bool → Nat, (∀ i j, form (s i) = form (s j)) ∧ ¬ ∃ o, ∀ i, s i = o",
     "back": "两个听者的直接来源可在所取的结构记号上完全一样，却是两个来源。",
-    "limit": "舍去了中心分布、因果线路和背景概率。仅检验重复结构能否单独给出同一来源，也未排除更早的共同成因。"
+    "limit": "两个来源取同一记号。原文推至共同起点还用到各事件围绕中心分布、相隔不远和各条因果线索。"
   },
   {
     "author": "Russell",
@@ -4012,10 +4012,10 @@
     "location": "《我的哲学发展》第十六章，第 204 页",
     "words": "probability of all three",
     "gloss": "三项的概率",
-    "context": "罗素说起两个事实与一个原则相互支持。这一则查按同一背景、同一分母读成合取时的限制。",
+    "context": "罗素说两件事实和联系它们的原则能彼此支持。若把三者的概率读作同一证据下的合取概率，就会遇到下列上界。",
     "formula": "∀ a b c : Nat, a ≤ a + b ∧ a + b ≤ a + b + c",
     "back": "三项都成立的次数不多于第一项成立的次数，后者不多于总数。b 包括第一项成立却未三项齐全的所有情况。",
-    "limit": "比较共同正分母下的频数。前后证据不同，或比较的是得到支持前后的可信程度，就不能照此解读。"
+    "limit": "取共同正分母即可比较频率。若新证据改变了分母，要改用下一则的计算。"
   },
   {
     "author": "Russell",
@@ -4026,10 +4026,10 @@
     "location": "《我的哲学发展》第十六章，第 204 页",
     "words": "mutual coherence",
     "gloss": "相互协调",
-    "context": "本章提出一种条件概率读法，把另两项合在一起当作新证据。",
+    "context": "这里试按取得另外两项作证据前后，第一项可信程度的变化来解释相互支持。",
     "formula": "∀ a b c d : Nat, (a+b)*(a+c) < a*(a+b+c+d) ↔ b*c < a*d",
     "back": "按第一项与新证据同有、仅前者、仅后者、同无依次计数。得到证据后第一项的频率严格升高，交叉相乘恰等于异侧两格之积小于对角两格之积。",
-    "limit": "要说频率需总数和证据例数均为正。原文未列这张表。要轮流提高三项的可信度还得逐项过条件。"
+    "limit": "总数和证据例数须为正。这个条件只保证第一项的可信度提高。要轮流提高三项的可信度，还得逐项检验。"
   },
   {
     "author": "Russell",
@@ -4040,10 +4040,10 @@
     "location": "《我为什么不是基督徒》1927，第一因论证",
     "words": "If everything must have a cause",
     "gloss": "如果一切必有原因",
-    "context": "罗素追问将全称前提用于上帝本身会怎样。项目另查一路回溯是否必然终止。",
+    "context": "罗素用「谁造了上帝」追问因果前提的适用范围。他还认为世界可以没有开端。下式单查回溯必至第一项这一步。",
     "formula": "∃ R : Nat → Nat → Prop, (∀ x y z, R x y → R y z → R x z) ∧ (∀ x, ¬ R x x) ∧ (∀ x, ∃ y, R y x) ∧ ¬ ∃ x, ∀ y, ¬ R y x",
     "back": "有传递且无自环的先行关系，每一项都另有先行者，找不到一个完全没有先行者的起点。",
-    "limit": "用反向自然数序测试无条件回溯。只处理演讲所举推法，不裁决凡开始存在者有因等其他论证或现实因果链的长度。"
+    "limit": "演算以反向自然数序给出例子。它考察所设关系的次序条件，实际世界的因果历程另须考察。"
   },
   {
     "author": "Russell",
@@ -4054,10 +4054,10 @@
     "location": "《到自由之路》1918，第四章末，劳动和报酬",
     "words": "whether they work or not",
     "gloss": "不论是否工作",
-    "context": "罗素所提方案同时有基本所得和愿意从事共同体认可工作者的增给。",
+    "context": "一笔所得足以维持必需生活，愿意做共同体认可的有用工作者再多得一些。",
     "formula": "∀ n k : Nat, 0 < k → ∃ pay : Bool → Nat, (∀ b, n ≤ pay b) ∧ pay true = pay false + k ∧ pay false < pay true",
     "back": "给定基数与正的增给额，可以安排两种领取额，二者都达下限，具增给资格的那份多给这笔金额。",
-    "limit": "增给资格只作支付分类，愿意工作却因非本人过错暂时无工可做者也算在内。未定义有用劳动、必需品门槛，也未说明总产出能负担选定数额。"
+    "limit": "暂取两档，增给额设为正。罗素还讨论了半日工、特别令人厌恶的工种和非因自身过错闲着的人。增给多少受总产出限制。"
   },
   {
     "author": "Russell",
@@ -4068,10 +4068,10 @@
     "location": "《自由思想与官方宣传》1922，康韦纪念讲演，开头的自由标准",
     "words": "free competition among beliefs",
     "gloss": "不同信念之间的自由竞争",
-    "context": "把法律、发言机会与谋生条件分开检查。",
+    "context": "罗素用信念能否自由竞争界定思想自由。各方要有机会陈述理由，并在法律和经济上受到平等对待。",
     "formula": "∀ {X : Type} (A L E : X → Prop), (∀ x, L x) → (freeOn A L E ↔ (∀ x, A x) ∧ (∀ x, E x))",
     "back": "若各意见所受法律待遇均合要求，在三项并取的判准下，还要每一方都能陈述理由并免于经济上的区别待遇。",
-    "limit": "三项并取写在定义里，推论只消去已满足的一项。如何衡量宣传造成的证据歪曲、实际社会离此多远，仍需事实。"
+    "limit": "三项要求来自讲演，推论消去已满足的法律条件。可得证据是否受宣传歪曲、求职是否受信念影响，要看具体情形。"
   },
   {
     "author": "Russell",
@@ -4082,10 +4082,10 @@
     "location": "《权力论》1938，第三章，所链印本第 35 页",
     "words": "paint good pictures",
     "gloss": "画出好画",
-    "context": "两位画家各实现一个不同的愿望。本章考察一种只看愿望实现范围的比较。",
+    "context": "罗素说两位画家各实现一个不同的愿望，无法据此精确比较权力。下式只比愿望实现的范围。",
     "formula": "∀ {G : Type} (a b : G → Prop), (¬ atLeast a b ∧ ¬ atLeast b a) ↔ (∃ g, b g ∧ ¬ a g) ∧ (∃ g, a g ∧ ¬ b g)",
     "back": "在共同愿望清单上，双方都不能涵盖另一方的成就，恰当双方各有一项对方未实现的愿望。",
-    "limit": "采用包含作弱比较，依赖经典逻辑从非全称取出见证。扫描页同段有 no more，见正文保留读法。"
+    "limit": "用包含关系比较实现的愿望。第 35 页另一个例子印作 no more，正文按页图保留。"
   },
   {
     "author": "Russell",
@@ -4096,10 +4096,10 @@
     "location": "《权力论》第三章，第 35 页",
     "words": "become rich",
     "gloss": "致富",
-    "context": "另作赋权检验缺了哪条标准。把作品和财产这两项目的分别看得更重。",
+    "context": "把两位画家的成就按画作与财产分别赋权，检验排序怎样随权重而变。",
     "formula": "∀ p q : Nat, p < q → ∃ V : Bool → Bool → Nat, V true false < V true true ∧ V false true < V false false ∧ (∀ w, V w true + V w false = p + q)",
     "back": "给定一低一高两档，总权重相同的两种分法可使两项目的各在一种分法中占先。",
-    "limit": "本章自设分数揭示排序对权重的依赖。书里没有给画作和钱规定换算率。"
+    "limit": "权重由这里的例子指定，原书没有规定二者的换算率。"
   },
   {
     "author": "Russell",
@@ -4113,7 +4113,7 @@
     "context": "罗素询问哪些事情需要共同决定，什么理由才足以容许干预。",
     "formula": "∀ {D : Type} (T O L : D → Prop), (∀ x, ¬ T x → L x → O x) → ∀ x, ¬ T x → ¬ O x → ¬ L x",
     "back": "若无技术需要时每次可正当限制自由都须有重要公共秩序理由，那么两项理由俱缺时没有这种许可。",
-    "limit": "L 是可正当采取限制，O 是够强的公共秩序理由。没有断言事实中不会受到限制，也无任一理由足以允许干预的逆命题。"
+    "limit": "L 表示干涉自由有正当理由，O 表示有足够重要的公共秩序理由。原文给出缺少技术需要时的一项必要条件。"
   },
   {
     "author": "Russell",
@@ -4124,150 +4124,150 @@
     "location": "《罗素—爱因斯坦宣言》1955 年 7 月 9 日，风险段与末尾决议",
     "words": "these results are possible",
     "gloss": "这些后果有可能发生",
-    "context": "联署声明。把对战争中会使用武器的判断和对最坏后果的风险判断分开。",
+    "context": "十一位联署者认为未来世界大战必动用核武器。正文说最坏后果可能发生，无法保证它不会发生。",
     "formula": "∃ W U E : Nat → Prop, (∀ i, W i → U i) ∧ (∃ i, W i ∧ U i ∧ E i) ∧ ¬ (∀ i, W i → E i) ∧ ∃ i, ¬ W i ∧ ¬ E i",
     "back": "可以这样安排场景。凡发生世界大战就动用核武器。其中有一场世界大战动用了核武器且出现最坏后果，另有世界大战没有出现最坏后果。还有场景既没有世界大战，也没有出现最坏后果。",
-    "limit": "反例检验由可能到必然的越步，未给真实风险赋值。无最坏后果的情形只是逻辑安排，宣言并不保证这种情形必定可行。"
+    "limit": "这些场景显示两句判断如何并立。最坏后果在现实中有多大风险，宣言诉诸科学家和军事专家的判断。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.shelf",
     "file": "arguments/Wittgenstein.lean",
-    "line": 161,
+    "line": 162,
     "source": "https://books.wittgensteinproject.org/pdf/english/Review%20of%20P.%20Coffey%2C%20%E2%80%9CThe%20Science%20of%20Logic%E2%80%9D.pdf#page=6",
     "location": "评科菲《逻辑科学》，1913 年 3 月 6 日，举图书馆的段落",
     "words": "books become parts",
     "gloss": "书成为其中的部分",
-    "context": "在评科菲的文字里，维特根斯坦把书所处的空间关系纳入图书馆的例子。这里用位置先后来检验一份书目能保留什么。",
+    "context": "书评在分清个物与类之后，接着分清类与复合物。书彼此处在一定空间关系中，才成为图书馆的部分。",
     "formula": "∃ l r : Bool → Nat, (∀ b, l b < 2 ↔ r b < 2) ∧ l true < l false ∧ r false < r true",
-    "back": "用小于二的格号表示在架上。两本书可以有两种摆法，每本书在不在架上，两次答案都相同。第一种摆法甲在乙前，第二种乙在甲前。",
-    "limit": "证明把甲乙安在第零和第一格，再将它们对调。式中只要求两次在架的书目相同，证明选的例子恰好两书都在。怎样的空间关系才构成图书馆，仍须另作说明。"
+    "back": "用小于二的格号表示在架上。两本书可以有两种摆法，每本书在不在架上，两次答案相同。第一种摆法甲在乙前，第二种乙在甲前。",
+    "limit": "证明把两本书放在第零格和第一格，再对调位置。式中只要求两次在架的书目相同。哪一种空间关系足以构成图书馆，书评没有在这里规定。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.poles",
     "file": "arguments/Wittgenstein.lean",
-    "line": 170,
+    "line": 171,
     "source": "https://books.wittgensteinproject.org/pdf/english/Notes%20on%20Logic.pdf#page=6",
     "location": "《逻辑笔记》1913，Wittgenstein Project 电子本 PDF 第 6 页",
     "words": "two poles",
     "gloss": "两极",
-    "context": "考察把肯定换成否定时保住哪项区别。",
+    "context": "懂得一句话就知道它若真与若假各是怎样的情形。笔记把这两极所给的称为 sense，把实际对应的事实称为 meaning。",
     "formula": "∀ {W : Type} (p : W → Bool) (v w : W), (distinction (fun t => !(p t)) v w ↔ distinction p v w) ∧ p v ≠ !(p v)",
-    "back": "原句在两种情况给不同真值，否定句也给不同真值，反过来也一样。但每一处的真值恰好相反。",
-    "limit": "用二值表模拟极的对调。这只解释一种相同之处，不能由此把早期笔记中的 meaning 和 sense 混译成一个词。"
+    "back": "任给两种情形，原句在其间取得不同真值，当且仅当否定句也取得不同真值。在每一种情形下，原句和否定句的真值相反。",
+    "limit": "二值表表示极的对调。命题和它的否定据同一事实核对，这层联系取自笔记对 meaning 的说明。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.discriminate",
     "file": "arguments/Wittgenstein.lean",
-    "line": 177,
+    "line": 178,
     "source": "https://books.wittgensteinproject.org/pdf/english/Notes%20on%20Logic.pdf#page=18",
     "location": "《逻辑笔记》，谈 a、b 记法，PDF 第 18 页",
     "words": "generate new discriminations",
     "gloss": "产生新的区分",
-    "context": "复合判断按输入的诸极给出一个极。比较输入与输出各自能够区分的情形。",
+    "context": "给 n 个命题各取一极，再给每组所取的极配上一个输出极，便能利用已有的区分形成新的区分。",
     "formula": "∀ {I W : Type} (P : I → W → Bool) (F : (I → Bool) → Bool) (a b : W), distinction (fun w => F (fun i => P i w)) a b → ∃ i, distinction (P i) a b",
-    "back": "只要复合判断分开两种情形，就至少有一项输入判断分开这两种情形。",
-    "limit": "把有限列放宽到任意指标族，以经典逻辑取见证。区分可以重新组合，并未说某一句输入跟整句处处同值。"
+    "back": "任取两种情形，复合命题若能用真假分开两者，至少有一个自项已经能这样分开它们。",
+    "limit": "公式从有限列放宽到任意指标族，用经典逻辑取得见证。析取可以把不同的输入排列同归到真这一边。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.shared",
     "file": "arguments/Wittgenstein.lean",
-    "line": 225,
+    "line": 226,
     "source": "https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85",
     "location": "《逻辑哲学论》5.5302",
     "words": "alle Eigenschaften gemeinsam",
     "gloss": "一切性质都共同具有",
-    "context": "维特根斯坦提出一句话要能说得通，即使它从未成立。检查 Lean 不经限制的谓词域会带进什么。",
+    "context": "5.5302 说，即使两个对象从未有过完全相同的性质，说两者有一切相同的性质也应有意义。这里把「一切」所及的范围写出来。",
     "formula": "∀ {X : Type} (a b : X), a ≠ b → (∃ T : (X → Prop) → Prop, (∃ p, T p) ∧ ∀ p, T p → (p a ↔ p b)) ∧ ¬ (∀ p : X → Prop, p a ↔ p b)",
-    "back": "两异物可以在一个非空的测试族中项项相同，却不能对所有 Lean 谓词都如此。与 a 相等本身就能分开它们。",
-    "limit": "第一项只给出一种受限语言的可能。第二项谈可满足性。原书恰要求区分有没有意义与是否曾真，不能拿第二项消除这一区分。"
+    "back": "任给两个不同对象，能选一组非空的检验条件，使两者逐项相合。若让检验遍及所有 Lean 谓词，两者便无法逐项相合。",
+    "limit": "第一组只取对所有对象都成立的条件。后一组还包括「与 a 相等」，已经用到等号。这里检验条件能否共同满足，原文另谈一句话有没有意义。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.diagonal",
     "file": "arguments/Wittgenstein.lean",
-    "line": 191,
+    "line": 192,
     "source": "https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85",
     "location": "《逻辑哲学论》5.532",
     "words": "statt des Russell’schen",
     "gloss": "替换罗素的写法",
-    "context": "按这段所提的规则，量化中不同符号取不同对象。要恢复原来的宽读须补一道析取。",
+    "context": "5.532 的新写法让不同变项占不同对象的位置。原来容许两个变项同值的存在句，须把同一个变项用两次的情形也写出来。",
     "formula": "∀ {X : Type} (F : X → X → Prop), (∃ a b, F a b) ↔ twoPlaces F ∨ ∃ c, F c c",
-    "back": "允许重复取值的存在断言相当于有异物成对满足条件，或有同一物独占两处满足条件。",
-    "limit": "在解释记法的语言中用不等号刻画异位，分类用经典逻辑。对象语言中能否处处删去等号是更大问题。"
+    "back": "有两个可重复取值的位置满足关系 F，等价于有不同对象填满两处而满足 F，或有同一对象填满两处而满足 F。",
+    "limit": "Lean 用不等号说明异名异值的约定，再以经典逻辑区分取值是否相同。所得等价适用于这里的二元存在句。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.onePlace",
     "file": "arguments/Wittgenstein.lean",
-    "line": 202,
+    "line": 203,
     "source": "https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85",
     "location": "《逻辑哲学论》5.532，括号内的补项",
     "words": "f (x, x)",
     "gloss": "同一个变项占两处",
-    "context": "测试翻译时漏掉同一对象的危险。",
+    "context": "书中给原来的存在句补上同一个变项占两处的分句。只用一个对象就能看出这一项的作用。",
     "formula": "(∃ a b : Unit, a = b) ∧ ¬ twoPlaces (fun a b : Unit => a = b)",
-    "back": "在单对象域上两处都填该对象就可满足相等，规定两处必须填异物则不能。",
-    "limit": "把相等用作一条示范关系。任一在唯一对角位置为真的关系都会有同样结果。"
+    "back": "在只有一个对象的论域里，存在一对相等的取值。若要求两次取值不同，便找不到这样的对。",
+    "limit": "示范关系取相等。单对象域里，唯一的取值对就在对角线上。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.noneOrJust",
     "file": "arguments/Wittgenstein.lean",
-    "line": 206,
+    "line": 207,
     "source": "https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85",
     "location": "《逻辑哲学论》5.5321，前一改写",
     "words": "(∃x) . fx. ⊃ .fa",
     "gloss": "若有满足条件的，a 就满足条件",
-    "context": "原书先改写一个全称条件句，接着才谈有且仅有一个。",
+    "context": "5.5321 先改写「凡满足 f 的都是 a」。改写后的第一项是一个条件句。",
     "formula": "∀ {X : Type} (P : X → Prop) (c : X), (∀ x, P x → x = c) ↔ (((∃ x, P x) → P c) ∧ ¬ twoPlaces (fun x y => P x ∧ P y))",
-    "back": "凡合格的都是 c，等价于若有合格者则 c 合格，并且找不到两个不同的合格者。",
-    "limit": "两边在空外延上都真。不可把「若有」省去。原文点号的分组在这里显写成括号。"
+    "back": "凡满足 P 的都是 c，恰好等于若有对象满足 P 则 c 满足 P，同时没有两个不同的对象都满足 P。",
+    "limit": "当 P 的外延为空，两边都真。这里按原文点号划定条件句的范围，把「没有两个」另列为合取项。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.exactlyOne",
     "file": "arguments/Wittgenstein.lean",
-    "line": 216,
+    "line": 217,
     "source": "https://books.wittgensteinproject.org/pdf/german/Logisch-philosophische%20Abhandlung.pdf#page=85",
     "location": "《逻辑哲学论》5.5321，后一改写",
     "words": "nur Ein x",
     "gloss": "只有一个 x",
-    "context": "相接的两句要保留断言存在的差别。",
+    "context": "5.5321 后一句直接断言存在满足者，再排除有两个不同的满足者。",
     "formula": "∀ {X : Type} (P : X → Prop), (∃ c, P c ∧ ∀ z, P z → z = c) ↔ ((∃ x, P x) ∧ ¬ twoPlaces (fun x y => P x ∧ P y))",
-    "back": "恰有一项合格，等于至少一项合格，另找不到不同的两项都合格。",
-    "limit": "省去存在项就剩至多一个。由不能有异项回到相等，此处通过上一条用了经典反证。"
+    "back": "恰有一个对象满足 P，等价于至少有一项满足 P，并且找不到两项不同的对象都满足 P。",
+    "limit": "存在项使这一句在空外延上为假。从没有两个不同的满足者回到唯一性，此处借上一条用了经典反证。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.glove",
     "file": "arguments/Wittgenstein.lean",
-    "line": 367,
+    "line": 368,
     "source": "https://archive.org/download/in.ernet.dli.2015.221720/2015.221720.Tractatus-Logico_text.pdf#page=181",
-    "location": "《逻辑哲学论》6.36111，德文第 178 页",
+    "location": "《逻辑哲学论》6.36111，1922 年德文第 178 页，扫描 PDF 第 181 页",
     "words": "Den rechten Handschuh",
-    "gloss": "右手的手套。",
-    "context": "线段的两端用圆圈和交叉标明。紧接着，作者请人设想在四维空间翻转手套。",
+    "gloss": "右手套",
+    "context": "维特根斯坦让两端有不同标志的线段离开一维空间再叠合。接着说，在四维空间翻转右手套，就能把它戴到左手上。",
     "formula": "(∀ p q : Point4, distance4 (turn4 p) (turn4 q) = distance4 p q) ∧ (∀ x y z : Int, turn4 (turn4 (x,y,z,0)) = (x,y,-z,0) ∧ (z ≠ 0 → (turn4 (x,y,z,0)).2.2.2 ≠ 0))",
-    "back": "在第三和第四坐标构成的平面中转四分之一周，保持每对整点的距离平方。原空间中的点转两回便回到原空间，第三坐标变号。若它起初非零，转完第一回时已经离开原空间。",
-    "limit": "这里演算两次转动的端点。连续经过的中间角度和实物的变形均未放进整点模型。"
+    "back": "在第三和第四坐标构成的平面中转四分之一周，保持每对整点的距离平方。原空间中的点转两回便回到原空间，第三坐标变号。若它起初非零，转完第一回就离开了原空间。",
+    "limit": "这里演算两次转动的端点，坐标取整数。原文的手套用来说明增加一维如何容许叠合。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.routes",
     "file": "arguments/Wittgenstein.lean",
-    "line": 33,
+    "line": 35,
     "source": "https://books.wittgensteinproject.org/pdf/english/Lecture%20on%20Ethics.pdf#page=8",
     "location": "〈伦理学讲演〉英文本，往格兰切斯特的路，电子本 PDF 第 8 页",
     "words": "in the shortest time",
     "gloss": "所花时间最短",
-    "context": "作者先给相对评价补齐目标与比较标准。",
-    "formula": "∀ t : Bool → Nat, (∃ r, shortest t r) ∧ ¬ ∃ r, ∀ f : Bool → Nat, shortest f r",
-    "back": "对每一种给两条路安排自然数用时的办法，总有一条路不慢于另一条。却没有哪条路在所有安排下都不慢于另一条。",
-    "limit": "容许并列。任意换用时只检验相对标准的量词顺序。绝对伦理价值不被解释成对用时全称量化。"
+    "context": "说到往格兰切斯特该走哪条路，讲演补出了「想用最短时间到达」这个条件。规定一条路合于这项目的，意思是它到得了那里，用时也不多于任何一条能到那里的路。",
+    "formula": "∀ (R : Type) (D : R → Prop) (t : R → Nat) (r : R), quickestWay D t r ↔ D r ∧ ¬ ∃ q, D q ∧ t q < t r",
+    "back": "给定哪些路能到那里和各条路的用时。这条路合于赶在最短时间到达的目的，当且仅当它能到那里，没有另一条能到那里的路花的时间更少。",
+    "limit": "用时按自然数计，可以并列。证明将讲演中的相对评价改写成关于路线与用时的陈述。第 10 页提到的「绝对正确的路」另有说明。"
   },
   {
     "author": "Wittgenstein",
@@ -4278,10 +4278,10 @@
     "location": "〈逻辑形式略论〉1929，167–168 页",
     "words": "E(b) & E(b)",
     "gloss": "把同一句亮度断定合取两次",
-    "context": "作者检验把程度二分析成两个同样的程度一是否可行。",
+    "context": "作者曾试把程度分析成若干单位的合取。用一单位亮度的断定重复两次，已经显示出这种分析的困难。",
     "formula": "∀ m : Nat, 0 < m → (∀ t, (hasDegree m t ∧ hasDegree m t) ↔ hasDegree m t) ∧ (∃ t, hasDegree (2*m) t ∧ ¬ (hasDegree m t ∧ hasDegree m t)) ∧ (∃ t, hasDegree m t ∧ hasDegree m t ∧ ¬ hasDegree (2*m) t)",
-    "back": "正的整级读数上，合取同一等级条件两次只得原条件。二倍等级和这份合取各有成立而另一方不成立的场合。",
-    "limit": "取恰好某等级，未读成至少。读数单位已给，不断定经验颜色必有这种等距刻度。"
+    "back": "任给正整数等级 m，对任何读数，重复合取「恰为 m」都等于原条件。读数为 2m 时仅二倍等级的断定成立，读数为 m 时仅重复的合取成立。",
+    "limit": "正整数等级、读数和相等条件由演算给出。原文还试过给两个单位分别命名，随之会多出究竟具有哪一个单位的区别。"
   },
   {
     "author": "Wittgenstein",
@@ -4292,318 +4292,318 @@
     "location": "〈逻辑形式略论〉169–171 页，RPT 与 BPT",
     "words": "The true possibilities",
     "gloss": "真正容许的可能情形",
-    "context": "移去两种互斥颜色同时取真的一行，考察表的构成。",
+    "context": "原文由一个位置只能容纳一种颜色说明排斥。两真这一行须整个删去。若保留两真再给合取填假，表中仍多出一个输入组合。",
     "formula": "∀ u v : Bool, (∃ c, row c = (u,v)) ↔ ¬ (u = true ∧ v = true)",
-    "back": "用红、蓝、其他三个标签，能够读出的红蓝真值对恰好是除两真之外的三行。",
-    "limit": "同地同时，同一方面。其余颜色合存一类。「不成一行」没有被改作合取的值为假。"
+    "back": "从红、蓝、其他三个标签能读出的红蓝真值对，恰好是红真蓝假、红假蓝真、两者都假。",
+    "limit": "同一时刻、同一视野位置，R 和 B 在例中取红、蓝，其余各色合为一项。每个输入只含一个颜色标签，互斥性已在这种取值方式中。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.school",
     "file": "arguments/Wittgenstein.lean",
-    "line": 246,
+    "line": 247,
     "source": "https://books.wittgensteinproject.org/pdf/german/W%C3%B6rterbuch%20f%C3%BCr%20Volksschulen.pdf#page=7",
     "location": "《小学词典》序言稿 Ts-205，PDF 第 6–7 页",
     "words": "gegenseitige Verbesserung",
     "gloss": "互相批改",
-    "context": "比较两名学生各自的拼写能力和互改以后呈交的卷子。",
+    "context": "教师想从甲的作文看出甲会怎样拼写。互改以后的卷子还会留下同伴的贡献。",
     "formula": "∃ first peer : Bool → Bool → Bool, (∀ w i, (first w i || peer w (!i)) = true) ∧ (∀ i, first true i ≠ first false i) ∧ (∀ w i, peer w i = first w i)",
-    "back": "两名学生只有一位会写，也恰是他会改。在两种班况下能写对的人互换，改后两张纸上却都对。",
-    "limit": "只看一个词，假定会者能改对且不会者不改坏。两种班况平均分相同，所以本例只证看不出各人的初稿，未证关于全班的一切结论。"
+    "back": "存在这样的两次互改，两次都人人交来正确的答案，初稿中写对的人却恰好互换。每一次，能改对的人正是自己能写对的人。",
+    "limit": "取两名学生和一个词，会写者能改对，不会写者不改坏。两次初稿的班级平均相同，这个例子变动的是各人的成绩。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.dictionary",
     "file": "arguments/Wittgenstein.lean",
-    "line": 237,
+    "line": 238,
     "source": "https://books.wittgensteinproject.org/pdf/german/W%C3%B6rterbuch%20f%C3%BCr%20Volksschulen.pdf#page=11",
-    "location": "Ts-205 排词示例，对照 1926 年词表，PDF 第 20 页",
+    "location": "《小学词典》序言稿 Ts-205，PDF 第 10–11 页，参 1926 年词表同一电子本第 20 页",
     "words": "das Alter",
     "gloss": "年龄",
-    "context": "把四个词按字母、按亲属关系、按词表投影的三种次序相对照。",
+    "context": "序言权衡字母顺序、同族词的联系、查找难度和版面。这里取所举五词中的四个，再同实表核对。",
     "formula": "indexA 1 = some 1 ∧ indexF 1 = some 2 ∧ indexF 2 = some 3 ∧ indexW 1 = some 2 ∧ indexW 2 = some 1 ∧ indexW 3 = some 3 ∧ ¬ ∃ o : Nat → Option Nat, o 1 = some 1 ∧ o 1 = some 2",
-    "back": "从零计位。第二位按字母放 Altar，按两种并族办法放 Alter。纯并族把 Altertum 接在它后面，实表抽样把 Altar 放在这两者之间。同一位置无法兼收两个不同编号。",
-    "limit": "次序由转录的四项给定。这里没有字典排序算法，也没有从次序推出任何儿童学习效果。"
+    "back": "位置从零计。第二位按字母放 Altar，按词族或照实表摘录都放 Alter。纯按词族，第三位接 Altertum。实表摘录的第三、四位分别是 Altar 和 Altertum。第二位无法同时放两个不同编号。",
+    "limit": "实表中 Altar 和 Altertum 之间还有 alterieren。这里只比较四个指定词的相对次序。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.rain",
     "file": "arguments/Wittgenstein.lean",
-    "line": 258,
+    "line": 259,
     "source": "https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20Frazers%20%E2%80%9CThe%20Golden%20Bough%E2%80%9D.pdf#page=8",
     "location": "《评弗雷泽〈金枝〉》第一部分，求雨段",
     "words": "ohnehin früher oder später regnet",
     "gloss": "横竖迟早会下雨",
-    "context": "弗雷泽用求雨后迟早有雨解释巫术何以长存。维特根斯坦追问，人们怎么没早些想到，横竖迟早要下雨。",
+    "context": "据维特根斯坦转述，弗雷泽用祈雨后迟早有雨解释错误何以难被发现。维特根斯坦反问，人们怎么没早些想到，横竖迟早要下雨？",
     "formula": "∃ rainAt : Bool → Nat → Prop, (∀ t, ∃ s, t < s ∧ rainAt true s) ∧ (∀ s, rainAt true s ↔ rainAt false s) ∧ ¬ rainAt true 0",
-    "back": "可以每次仪式后某时有雨，且举行和不举行在所有时刻的天气都一样，并有一时确实无雨。",
-    "limit": "构造用零时干、此后有雨的两条相同历程。只查事后降雨是否足以区分干预，未赋给参与者某种因果理论。"
+    "back": "可给出两份天气记录。第一份从任一时刻往后都能找到下雨的时候，第零时刻却没有雨。第二份在每个时刻都与第一份相同。",
+    "limit": "演算取零时无雨、此后有雨的两份记录，分别代表施咒和未施咒。它查的是事后有雨这一项能否分开两份记录。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.intermediates",
     "file": "arguments/Wittgenstein.lean",
-    "line": 265,
+    "line": 266,
     "source": "https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20Frazers%20%E2%80%9CThe%20Golden%20Bough%E2%80%9D.pdf#page=17",
     "location": "《评弗雷泽〈金枝〉》第一部分，椭圆例。参《哲学研究》§122",
     "words": "Kreisform zur Ellipse",
     "gloss": "圆形和椭圆的关系",
-    "context": "插入中间形状可以显示关联。另给同一组形状排列先后，检查图形的过渡所能支持的历史推断。",
+    "context": "假设一个中间环节，可以让人注意两件事的联系。原例由椭圆渐变成圆，帮助读者看出形状的关系。",
     "formula": "∀ n : Nat, 0 < n → ∃ d : Nat → Nat × Nat, d 0 = (1,1) ∧ d n = (n+1,1) ∧ (∀ i, (d (i+1)).1 = (d i).1 + 1) ∧ ∃ t : Bool → Nat → Nat, t true 0 < t true n ∧ t false n < t false 0",
-    "back": "对任一正整数 n，能排出一列半轴长度。第 0 项为（1，1），第 n 项为（n＋1，1），沿序列每走一步第一项长度就加一。另可配上两套年表，一套把起点放在第 n 项之前，另一套把它放在第 n 项之后。",
-    "limit": "只取前 n 步。配年表只约束两端，未假定哪个年代真有这些形状。反转排列即可同作者由椭圆到圆的方向一致。"
+    "back": "对任一正整数 n，可以列出一串半轴数对。第零项为（1，1），第 n 项为（n＋1，1），每一步第一项的长度加一。另配两套年表，分别使第零项早于、晚于第 n 项。",
+    "limit": "构造把第二项固定为一，定理只写明两端的第二项。逆读前 n 步就是从椭圆到圆。年表只约束首尾的先后。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.slabs",
     "file": "arguments/Wittgenstein.lean",
-    "line": 49,
+    "line": 50,
     "source": "https://books.wittgensteinproject.org/pdf/english/Brown%20Book.pdf#page=9",
     "location": "《棕皮书》第一部，语言练习 2，Ts-310 规范化本 PDF 第 9 页",
     "words": "Five slabs!",
     "gloss": "五块板！",
-    "context": "助手从一数到五，每数一声取一块，再把取好的板搬给建筑者。",
+    "context": "数词加入后，助手要学会背数列。接到命令，助手从一数到五，每说一个数词取一块板，再把板搬给建筑者。",
     "formula": "∀ {X : Type} (k : Nat) (xs : List X), (∃ ys, pack k xs = some ys ∧ ys.length = k) ↔ k ≤ xs.length",
-    "back": "按次取用余下库存的第一块时，恰能取足所报数量，当且仅当库存长度够。",
-    "limit": "从原例五推广到自然数，假定库存已经分好类，一格一件。点数动作的成功不保证已理解其他数词用法。"
+    "back": "每次取余下库存的第一项。能成功取出恰好 k 项，当且仅当库存至少有 k 项。",
+    "limit": "从五推广到任意自然数。清单只含所需的石板，一项一件。教数词时怎样指给人看，还须连同其他练习来读。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.squares",
     "file": "arguments/Wittgenstein.lean",
-    "line": 69,
+    "line": 70,
     "source": "https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=45",
     "location": "《哲学研究》§48，编号图与次页彩图",
     "words": "RRSGGGRWW",
     "gloss": "红红黑、绿绿绿、红白白",
-    "context": "按原图行序检验字串。S 表黑色 schwarz。",
+    "context": "给单色方格起名，按图中写定的行序报告组合。德文的 S 指黑色 schwarz。",
     "formula": "(List.range 3).map (fun r => (List.range 3).map (grid r)) = [[some Tile.R,some Tile.R,some Tile.S],[some Tile.G,some Tile.G,some Tile.G],[some Tile.R,some Tile.W,some Tile.W]] ∧ grid 0 1 ≠ grid 1 0",
-    "back": "从零起编号，三行依次读得红红黑、绿绿绿、红白白。第 0 行第 1 格为红，第 1 行第 0 格为绿，两格不同。",
-    "limit": "检验既定读序。把正方形用作这场游戏中最简单的项，未断言它不能按别的办法再分。"
+    "back": "从零起给行和列编号，依次读得红红黑、绿绿绿、红白白。第零行第一格为红，第一行第零格为绿，两格不同。",
+    "limit": "按原文编号和次页彩图核对。行列交换会改变指定格子上的颜色。§49 另谈只剩一格时，说一声 R 在什么场合已是整句描述。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.family",
     "file": "arguments/Wittgenstein.lean",
-    "line": 77,
+    "line": 78,
     "source": "https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=59",
     "location": "《哲学研究》§§66–67",
     "words": "die einander übergreifen und kreuzen",
     "gloss": "彼此交叠穿插",
-    "context": "作者请人遍看游戏的各种类似处。项目构造一个比逐段交叠要求更强的例子。",
+    "context": "§66 从棋盘游戏、纸牌一直看到围圈游戏，技巧、竞争和逗乐等特征时现时隐。§67 把这类相似称作家族相似。",
     "formula": "(∀ i j, ∃ k, feature i k ∧ feature j k) ∧ ¬ ∃ k, ∀ i, feature i k",
-    "back": "给三个对象各去掉同号特征，任意两项仍有共享特征，却没有一项所列特征贯穿全体。",
-    "limit": "只有三种指定特征。新设析取、承认某种亲缘或换一种分类，答案可变。没有规定凡成家族的活动都须两两相似。"
+    "back": "给三个对象各去掉同号特征。任选两个仍有一项共同特征，三者却没有一项所列特征全都具备。",
+    "limit": "例中只列三种特征，还让任意两项都有共同特征。原文谈数的种类时也承认经别项联系起来的间接亲缘。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.pupil",
     "file": "arguments/Wittgenstein.lean",
-    "line": 96,
+    "line": 97,
     "source": "https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=128",
     "location": "《哲学研究》§185，接写数列",
     "words": "1000, 1004, 1008, 1012",
     "gloss": "一千、一千零四、一千零八、一千零一十二。",
-    "context": "作者设想学生以为自己还是照样接写，另给分段命令作比。",
+    "context": "学生觉得自己一直按原来的方式接写。维特根斯坦另举一道分段加数的口令，说明学生怎样听懂「加二」或许可以同我们怎样听懂这条分段口令相比。",
     "formula": "(∀ i, i ≤ 500 → run i = 2*i) ∧ (∀ j, j ≤ 250 → run (500+j) = 1000 + 4*j) ∧ run 751 = 2006",
-    "back": "从零开始，至第五百步为二倍步数。接下来二百五十步每次加四，到两千后第一步加六。",
-    "limit": "只核对这些步。程序对所有输入另有约定，文本没有说学生心里执行着一段特定程序，也没有断言任意续写同样正确。"
+    "back": "从零开始，到第五百步为止，每步所得为步数的两倍。接下来二百五十步每次加四。到两千后第一步加六，得到两千零六。",
+    "limit": "程序按当前数跨过的整千数选定增量。证明核对到第七百五十一步，原文写出的学生续答止于一千零一十二。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.wood",
     "file": "arguments/Wittgenstein.lean",
-    "line": 137,
+    "line": 138,
     "source": "https://www.wittgensteinnachlass.com/w-rfm-1/",
     "location": "《数学基础研究札记》第一部 §§149–150，Ts-222 117[2]、118[1]、118[2]",
     "words": "proportional der Grundfläche",
     "gloss": "与底面积成比例",
-    "context": "设想交易双方以柴堆占地计价，重新摆同一批木柴。",
+    "context": "买主接受计算作为付款的依据。现在把同一批木柴摊开，按占地面积收费的人或许会说，如今柴更多，理应付得更多。",
     "formula": "∀ w h : Nat, 0 < w → 1 < h → w * h = (w * h) * 1 ∧ w < w * h",
     "back": "正底面积、高度超过一的整齐柴堆铺成一层，体积未变，所占面积却更大。",
-    "limit": "每一格等量且无空隙。等体积是否应付同价恰是需要了解的交易做法，未列为物理定律。"
+    "limit": "按等量的整格堆放，格间无空隙。摊开同一堆柴能否说服对方，要看交易中怎样用「多」和「少」。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.floorTiles",
     "file": "arguments/Wittgenstein.lean",
-    "line": 146,
+    "line": 147,
     "source": "https://www.wittgensteinnachlass.com/w-rfm-7/",
     "location": "《数学基础研究札记》第七部，Ms-124 113[3]–114[1]",
     "words": "Bring 15 × 18 Platten",
     "gloss": "拿十五乘十八块板来",
-    "context": "一条命令可以引发乘算、点数，等式本身未必说出口。",
+    "context": "建筑者量过长宽后发令，助手照训练乘算、点数。整个过程中，等式本身未必说出口。",
     "formula": "rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 ∧ i ≠ 18",
-    "back": "两边相乘得二百七十，换序也如此，另有不同边长也给出同一数量。",
-    "limit": "数量相同没有给出原地面形状，也不能担保现场量准、无损耗或铺得合适。"
+    "back": "十五乘十八与十八乘十五都得二百七十。还能找到两个自然数相乘也得二百七十，其中第一个既非十五也非十八。",
+    "limit": "证明另取十乘二十七。乘积确定总数，原先量到的长宽还得另记。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.escape",
     "file": "arguments/Wittgenstein.lean",
-    "line": 276,
+    "line": 277,
     "source": "https://www.wittgensteinnachlass.com/w-rfm-2/",
     "location": "《数学基础研究札记》第二部 §§7–9，Ms-117 100[4]–102[1]",
     "words": "ausweichen",
     "gloss": "逐一避开",
-    "context": "本章用两种符号排一张表，拆开算法按哪一位避开哪一行。",
+    "context": "§8 把对角法说成教人在一次展开中依次避开给出的各个展开。这里用两个符号来写出所教的手续。",
     "formula": "∀ A : Nat → Nat → Bool, ∀ i, evade A i ≠ A i i ∧ evade A ≠ A i",
-    "back": "给定整张表，取第 i 行第 i 格的反值为新列的第 i 项。对任一指定行，就在这一位不合，整列也不等于该行。",
-    "limit": "用符号序列免去实数小数展开的双重表示。已假定各行各位都有给定的值，不涉及如何教人辨认一条新算规。"
+    "back": "给定整张表，取第 i 行第 i 格的反值作为新序列的第 i 项。任给一行，两者就在这一位不同，所以新序列也不同于该行。",
+    "limit": "取符号序列，各行各位的值已经给定。原文还讨论得到的数可以拿去比较大小、作平方等数学用途。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.unfinished",
     "file": "arguments/Wittgenstein.lean",
-    "line": 284,
+    "line": 285,
     "source": "https://www.wittgensteinnachlass.com/w-rfm-2/",
     "location": "《数学基础研究札记》第二部 §9，Ms-117 101[3]–102[1]",
-    "words": "nie ein",
-    "gloss": "始终追不上",
-    "context": "用一个例子查每逢给定一行就能避开，与在有限步内已见所有差异的距离。",
+    "words": "die Entwicklung der andern Reihen nie ein",
+    "gloss": "始终追不上其余各列的展开",
+    "context": "§9 设想先把原列再往后算几位，才能决定对角位该加一还是减一。这里另造一张表，检验读到一个有限开头时能否已经看出与每一行的差异。",
     "formula": "∃ A : Nat → Nat → Bool, (∀ r, evade A ≠ A r) ∧ ∀ n, ∃ j, n ≤ j ∧ ∀ k, k < n → evade A k = A j k",
-    "back": "有一张表，对角改写的列不同于任何一行。每次只读有限开头，总还有一行前面这几位全同。",
-    "limit": "两句由同一张表实现。把原例迟到的差异改成共同前缀，未把前缀不足误作对数学结论的否定。"
+    "back": "有一张表，对角改写所得的序列与每一行都不同。任给 n，总还有编号至少为 n 的一行与它前 n 位全同。",
+    "limit": "构造让编号 i 的行恰好前 i 格填实。第 n 行在编号 n 的位置才与新序列不同。§9 延后取值的办法与这里考察共同开头的做法各有设定。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.visible",
     "file": "arguments/Wittgenstein.lean",
-    "line": 291,
+    "line": 292,
     "source": "https://www.wittgensteinnachlass.com/w-rfm-3/",
     "location": "《数学基础研究札记》第三部 §2，Ms-122 6v[3]–7v[2]，1939 年 10 月 27 日起",
     "words": "Veränderung der Notation",
     "gloss": "改变记法",
-    "context": "比较改变记法后还能否按原样复得，以及人能否从头到尾看明白。",
+    "context": "§1 说要能可靠重现证明中要紧的部分。§2 考虑一种改记法的情形，到图式能看清的时候才有了证明。",
     "formula": "∀ {X Y : Type} (write : X → Y) (read : Y → X), (∀ x, read (write x) = x) → ∀ x z, write x = write z → x = z",
-    "back": "若依新写法都能照原样复得，两份不同的推演不会被写成同一份新稿。",
-    "limit": "只保证无损，连表达变短也不担保。原段对可综观性的要求以及简写如何参加计算仍须另问。"
+    "back": "每份原稿改写后若都能依新写法复原，那么写成同一份新稿的两份原稿必定相同。",
+    "limit": "证明只查能否复原。原样重抄也能复原，§2 还要看新记法能否让人看清整个证明，以及定义如何参与计算。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.diary",
     "file": "arguments/Wittgenstein.lean",
-    "line": 119,
+    "line": 120,
     "source": "https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=161",
     "location": "《哲学研究》§270，E 与压力计",
     "words": "daß mein Blutdruck steigt",
     "gloss": "我的血压上升",
-    "context": "给先前日记增添实际用法，检验说自己认对感觉在此处起什么作用。",
+    "context": "§260 说记录须有用途。§270 给 E 加上一种用处，凭它不用看仪表就能报告血压上升，继而看「认错了感觉」的假定在这里还起什么作用。",
     "formula": "∀ {T : Type} (e b : T → Prop), reliable e b → (∃ i, e i) → (∃ r : T → Prop, ∀ i, e i → r i ∧ b i) ∧ (∃ r : T → Prop, ∀ i, e i → ¬ r i ∧ b i) ∧ ∃ i, e i ∧ b i",
-    "back": "至少记过一次，且每次记录都有血压上升。给这批记录另添一栏，次次标成「认对」或次次标成「认错」，血压上升的记录都还在。",
-    "limit": "没有另给重认标记与血压的约束。没有由记录推出全部上升都被觉察，更没有判定记录者实际认错。"
+    "back": "至少记过一次，且每次记录都有血压上升。给这批记录另添一栏，每次标「认对」或每次标「认错」都保留了上升的结果，且至少有一次记录与上升同时出现。",
+    "limit": "重认标记可以独立改动。可靠性只要求有记录时血压上升，血压上升时是否都有记录另当别论。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.boxes",
     "file": "arguments/Wittgenstein.lean",
-    "line": 129,
+    "line": 130,
     "source": "https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=170",
     "location": "《哲学研究》§293，盒中甲虫",
     "words": "die Schachtel könnte auch leer sein",
     "gloss": "盒子也可以是空的",
-    "context": "假定盒中物无论怎样换，所查的游戏都不受影响。",
+    "context": "把感觉的表达按物件和名称的关系来构造，盒中物却能在说明中约去。这里把盒内怎样改变都不影响所考察的玩法写成条件。",
     "formula": "∀ {I B A Y : Type} (g : (I → Option B) → A → Y), (∀ u v a, g u a = g v a) → ∃ f : A → Y, (∀ u a, g u a = f a) ∧ ∀ h : A → Y, (∀ u a, g u a = h a) → ∀ a, h a = f a",
-    "back": "若改变所有人的盒中物都不改玩法，就有唯一的逐项结果函数可以略去整栏盒内资料。",
-    "limit": "不变性是前提。允许空盒只为了给出一个代表。不能反推人没有感觉，也不等于所有谈感觉的场合都满足前提。"
+    "back": "若任意改变各人盒中物都不改结果，就有一个函数只取余下的输入并给出同样的结果。任何其他满足这一要求的函数都与它逐项相同。",
+    "limit": "取全空的安排作代表。原例也规定各人不能看别人的盒子，证明用到的是玩法对盒中变化保持不变。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.signal",
     "file": "arguments/Wittgenstein.lean",
-    "line": 306,
+    "line": 307,
     "source": "https://books.wittgensteinproject.org/pdf/german/Zettel.pdf#page=20",
     "location": "《纸条集》§§53–57",
     "words": "Erwartung eines Signals",
     "gloss": "期待一个信号",
-    "context": "把旁人所见的烦躁与所等的信号分开记录，检验只凭前一项辨认后一项的条件。",
+    "context": "§53 追问等爆炸、等一个信号、等一个很相近的信号时，究竟凭什么分清所等的是什么。口中说出的话也可以是期待的表达。",
     "formula": "∃ symptom target : Bool → Bool, symptom true = symptom false ∧ target true ≠ target false ∧ ¬ ∃ test : Bool → Bool → Prop, ∀ w s, test (symptom w) s ↔ s = target w",
-    "back": "两次所记录的表现相同，所等的信号不同，便没有只看这种表现就能对每个信号判定是否所等的办法。",
-    "limit": "表现特指抽掉说话、前史和反应后的一个症候。未推出期待必定是一件旁人看不到的事。"
+    "back": "可以有这样两次期待，记录的症候相同，所等的信号却不同。没有一种只凭这个症候的检验，能在两次中都逐一判明哪个信号才算等到了。",
+    "limit": "例中只记心神不宁，略去说的话和前后的反应。§57 还写到旁观者怎样从等候者见到来人后的变化推测他等的是谁。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.phrase",
     "file": "arguments/Wittgenstein.lean",
-    "line": 298,
+    "line": 299,
     "source": "https://books.wittgensteinproject.org/pdf/german/Philosophische%20Untersuchungen.pdf#page=241",
     "location": "《哲学研究》§§527、531–534",
     "words": "in diesen Stellungen",
     "gloss": "在这些位置上",
-    "context": "传达同一消息可以换句话说。诗句的读法还涉及这些词的排列和声调。",
+    "context": "§531 说「理解」有时看能否换句话传达同一内容，有时恰好在于只有这些词按这个位置排列才能表达。§532 主张合看这些用法。",
     "formula": "∃ sense : Bool → Nat, ∃ delivery : Bool → Bool, sense true = sense false ∧ delivery true ≠ delivery false ∧ ¬ ∃ f : Nat → Bool, ∀ a, f (sense a) = delivery a",
     "back": "可以给两种说法记下同一消息和不同的诵读方式。在这个例子里，没有一个函数能单凭消息逐一还原两种说法各自的读法。",
-    "limit": "消息和诵读是本文挑的一对记录。§532 说，作者宁可把这些用法合看作「理解」的意义。"
+    "limit": "消息和诵读是演算选取的记录。§533 还请读者看怎样引人听懂一个主题、读懂一首诗。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.sky",
     "file": "arguments/Wittgenstein.lean",
-    "line": 319,
+    "line": 320,
     "source": "https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=6",
     "location": "《关于颜色的札记》I §§1–2，参 III §§131–132",
     "words": "heller als",
     "gloss": "比它亮",
-    "context": "调色板与画里天空、白纸之间的比较。",
+    "context": "「比它亮」能报告物体此刻的亮度关系，也能说明色调的明暗次序。白纸受蓝天照亮的画面与调色板给出不同的比较。",
     "formula": "∃ rank seen : Paint → Nat, rank Paint.blue < rank Paint.white ∧ seen Paint.white < seen Paint.blue ∧ ¬ ∃ f : Nat → Nat, (∀ a b, a ≤ b → f a ≤ f b) ∧ (∀ c, seen c = f (rank c))",
-    "back": "可有两套亮度次序，一套白比蓝亮，另一套蓝比白亮。没有一条保序的数值换算能从第一套得到第二套中每个颜色的亮度。",
-    "limit": "以数表表现次序，未把句中用法差异化成某个测光仪的读数差。"
+    "back": "可以有两份数表，第一份蓝比白暗，第二份白比蓝暗。没有对所有数值都保序的换算，能从第一份得到第二份各色的数值。",
+    "limit": "数表只表示次序。原文一处的关系随时间而定，另一处是内在关系。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.glass",
     "file": "arguments/Wittgenstein.lean",
-    "line": 335,
+    "line": 336,
     "source": "https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=53",
     "location": "《关于颜色的札记》III §§136–138，参 I §§25、47",
     "words": "Töne von Grau",
     "gloss": "深浅不同的灰",
-    "context": "设想透过一种介质，彩色消去，黑白图样不变。",
+    "context": "按其他颜色的透明玻璃类推，透过白玻璃看黑白图案，图案应保持不变。作者又试想看起来像黑白照片的一种效果。",
     "formula": "(∀ c : Paint, c = Paint.white ∨ c = Paint.black → wash c = c) ∧ (∀ c, wash c = Paint.white ∨ wash c = Paint.black ∨ wash c = Paint.grey) ∧ (∃ c, wash c ≠ c)",
-    "back": "一张四色表可以保持纯白、纯黑两项不动，让所有输出都只剩黑白灰，并有一项真的改变。",
-    "limit": "表中蓝转灰。满足这些要求尚不足以给滤片起名「透明的白」，也没有演示实际光路。"
+    "back": "一张四色表可保持白、黑两项不动，输出只有黑、白、灰，并且至少一色发生改变。",
+    "limit": "表中蓝转灰。§137 仍问为什么要把这种玻璃叫作白玻璃，§138 接着问「透明的白色物体」和「正二边形」是否同类。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.contextLevels",
     "file": "arguments/Wittgenstein.lean",
-    "line": 344,
+    "line": 345,
     "source": "https://books.wittgensteinproject.org/pdf/german/Bemerkungen%20%C3%BCber%20die%20Farben.pdf#page=15",
     "location": "《关于颜色的札记》I §49",
     "words": "schlechter Beleuchtung",
     "gloss": "照明不佳",
-    "context": "换照明和换表面都可能留下一样的局部记录。",
+    "context": "两处地方在一种意义下显得同色，放在各自环境里却可分别显成暗处的白和亮处的灰。",
     "formula": "∀ n : Nat, 0 < n → ∃ w g light dim : Nat, g < w ∧ dim < light ∧ g * light = w * dim ∧ g = n ∧ 0 < dim",
-    "back": "给定一个正灰度，可选更高的白度与两档正照明，使灰乘强光与白乘弱光相等。",
-    "limit": "用乘积是本文设的简化读数。段落所关心的是同色这个说法依上下文可以怎样变化。"
+    "back": "任给正整数 n 作灰色表面的数值，能选更高的白色表面数值和一强一弱两档正照明，使灰乘强光与白乘弱光相等。",
+    "limit": "表面数值和光照相乘是演算加的办法。§50 又以白漆桶说明有明暗变化而仍显出通体同色的情形。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.report",
     "file": "arguments/Wittgenstein.lean",
-    "line": 152,
+    "line": 153,
     "source": "https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=67",
     "location": "《论确实性》§§341–345，问颜色",
     "words": "ob der Angeredete Deutsch versteht",
     "gloss": "对方是否懂德语",
-    "context": "把为获知颜色而提问所暂且不疑的条件之一分出来。",
+    "context": "§345 说，若问别人眼下看到什么颜色，是为了获知那里的颜色，就得信得过对方懂自己的话，也信得过自己记得色名。",
     "formula": "(∀ s : Bool → Bool, (∀ a b, s a = s b → a = b) → ∀ t a b, s a = t → s b = t → a = b) ∧ ∃ a b : Bool, id a = (!b) ∧ a ≠ b",
-    "back": "用同一套一一可辨的二色报告规则，同一句答语只合一种颜色。若可换成对调编码，同句也能配不同色。",
-    "limit": "共享词义只模拟一项条件，另假定作答照实。记忆、诚实及为何会查问这些条件没有化成永不变的公理。"
+    "back": "同一套能区分两色的编码下，同一答语只能对应一种颜色。改用恰好对调的编码，则能让不同颜色产生相同答语。",
+    "limit": "以按编码如实作答为前提，取两色、两个答语。原文还提到诚实和自己对色名意义的记忆。"
   },
   {
     "author": "Wittgenstein",
     "theorem": "Read.Wittgenstein.sleeping",
     "file": "arguments/Wittgenstein.lean",
-    "line": 350,
+    "line": 351,
     "source": "https://books.wittgensteinproject.org/pdf/german/%C3%9Cber%20Gewi%C3%9Fheit.pdf#page=136",
     "location": "《论确实性》§676，PDF 第 135–136 页",
     "words": "im Traum",
     "gloss": "在梦里",
-    "context": "把一句话发出了、外面正有此事，与说者作了一次报告分列。",
+    "context": "作者以梦中说「下雨了」而外面真下着雨，比梦中说「我在做梦」。两处都还谈不上说对了，纵使雨声确实引起了这个梦。",
     "formula": "∃ wet says reports : Bool → Prop, (∀ w, wet w ↔ says w) ∧ wet true ∧ wet false ∧ reports true ∧ ¬ reports false ∧ ¬ ∃ judge : Prop → Prop → Prop, ∀ w, judge (wet w) (says w) ↔ reports w",
-    "back": "两次都下雨也都发出了那句话，只把一次算作报告。存在这样的解释，使任何仅凭是否下雨和有无发声的检验都不能恢复报告之别。",
-    "limit": "区分报告与梦呓是这个模型的设定。§676 以梦中说「下雨了」而恰好有雨来比梦中说「我在做梦」，认为两者同样谈不上说得对。另配一次清醒时的报告是本例的做法。"
+    "back": "两次都下雨，也都发出了那句话，只把一次算作报告。可以作出这样的安排，使任何仅凭是否下雨和是否发声的检验都无法辨认哪次在报告天气。",
+    "limit": "演算另配一次清醒时的报告。哪次是报告事先给定，天气与发声的记录没有包含这项分别。"
   },
   {
     "author": "Carnap",
@@ -4614,10 +4614,10 @@
     "location": "〈空间的三维性与因果性〉1924，印本第 129 页",
     "words": "mindestens gleich 4",
     "gloss": "至少为四",
-    "context": "原刊扫描页用不等号。从给定点所属自由类的最大维数与决定度重算下界。",
+    "context": "原刊与转写本页图同为 p ≥ 3。p 是通过 E 的各自由类在 E 处的最大维数。给定齐次一阶的决定关系，据此重算总维数下界。",
     "formula": "∀ D p : Nat, 3 ≤ p → D = p + 1 → 4 ≤ D ∧ (D = 4 ↔ p = 3)",
     "back": "最大值 p 至少为三，决定度为一，因而总维数至少为四。恰为四还要求 p 恰为三。",
-    "limit": "把决定度公式直接写成加法，限于文中选择的齐次一阶情形。未从视野本身推导 p 的下界。"
+    "limit": "以 p 至少为三和总维数比 p 大一为前提。从感觉到物理项的配属，以及保留邻近关系的区域是否足够大，仍须分别论证。"
   },
   {
     "author": "Carnap",
@@ -4628,10 +4628,10 @@
     "location": "同文第 129 页末至第 130 页",
     "words": "nicht weniger als drei Dimensionen",
     "gloss": "不少于三维",
-    "context": "保留一个时间维和文中的一阶决定度，另给空间维数大于三的取值，标清前段推导所得的下界。",
+    "context": "原文末段先说空间至少三维，又以空间不超过三维推出决定度至多为一。本例只检验前一个推断容许的取值。",
     "formula": "∃ s p : Nat, 3 ≤ p ∧ s + 1 = p + 1 ∧ 3 < s",
     "back": "固定一个时间维，存在大于三的空间维数 s 和至少为三的最大自由类维数 p，满足 s＋1＝p＋1。",
-    "limit": "证明取 s＝p＝4。这里只查从数值条件到选定维数的那一步，尚未构造这样的物理世界。"
+    "limit": "取四个空间维、一个时间维，令 p 等于四。这里只给数字，尚未给出满足物理和感觉配属条件的实例。"
   },
   {
     "author": "Carnap",
@@ -4642,10 +4642,10 @@
     "location": "《世界的逻辑构造》德文转写本 §112 页 153，虚拟构造",
     "words": "mindestens die Hälfte des einen",
     "gloss": "至少占其中一圈的一半",
-    "context": "操作说明对两个圈作初次分割，性质类判准另以待验类为分母。",
+    "context": "虚拟构造据交集占任一圈的比例决定是否分割。按定义检验其中一个圈能否作质类，要以这个候选类本身为分母。",
     "formula": "∃ n a b : Nat, 0 < n ∧ n < b ∧ b < a ∧ 2*n > b ∧ ¬ (2*n ≥ a)",
     "back": "有正的交集数，小于两圈各自的大小，超过小圈一半，又不到大圈一半。",
-    "limit": "3、8、5。给出可实现的基数组合，未要求先造出全部体验、记忆方向与相似圈。"
+    "limit": "八项和五项的两圈共三项。这里只比较两种算法用的分母，三既超过五的一半又不到八的一半，恰等于一半时怎样办不影响此例。"
   },
   {
     "author": "Carnap",
@@ -4656,10 +4656,10 @@
     "location": "《构造》§81 页 115，参 §112",
     "words": "zu dem x aber nicht gehört",
     "gloss": "那个圈又不含类外的 x",
-    "context": "第二条件要为每个类外者找排除它的圈。",
+    "context": "§81 想用逐项排除保证选到尽可能大的类。先把这条要求写成取交，再看一个交集本身也能满足它。",
     "formula": "∀ {A : Type} (C : (A → Prop) → Prop) (K : A → Prop), (∀ u, ¬ K u → ∃ d, C d ∧ (∀ z, K z → d z) ∧ ¬ d u) ↔ ∀ u, K u ↔ Envelope C K u",
     "back": "逐个排除类外项，恰好要求 K 等于所有包住 K 的圈的交。",
-    "limit": "用经典逻辑。没有这种圈时按全域取交，故此条件单独不供给包围圈。这里不涉及第一条件。"
+    "limit": "用经典逻辑。若没有圈包住 K，空族的交是全域。给定类外项才能由此条件取得一个包围圈。第一条所用的比例还要另查。"
   },
   {
     "author": "Carnap",
@@ -4670,10 +4670,10 @@
     "location": "〈论记录句〉摆的例子，P4，转写本第 10–11 页",
     "words": "20 Tb = 63",
     "gloss": "二十个周期共六十三秒",
-    "context": "卡尔纳普说相差一百分之一秒相对于这套装置的精度很小。",
+    "context": "卡尔纳普把约数相差的百分之一秒同装置的观测精度相比，又让 P4 的钟表读数接受进一步检验。",
     "formula": "∀ b e : Nat, 20*b = 6300 → b = 315 ∧ ((b ≤ 314 + e ∧ 314 ≤ b + e) ↔ 1 ≤ e)",
     "back": "以百分之一秒计时，记录给出 315。若容差含端点，相对于 314 的比较通过恰在容差至少为 1 时。",
-    "limit": "采用作者给的约数和项目另定的闭区间。没从摆长和重力加速度推出周期，也没论证仪器合格。"
+    "limit": "转写本正文写重力加速度 980，式中写 981，按摆长 245.3 厘米均可近取 3.14 秒。证明从这个约数和另设的含端点容差起算。"
   },
   {
     "author": "Carnap",
@@ -4684,10 +4684,10 @@
     "location": "〈真与经受检验〉1936，第 21 页，第二步",
     "words": "mindestens einer",
     "gloss": "至少一条",
-    "context": "比较新记录同已经接受的句子。出现不相容时，保留哪些句子要另有决定。",
+    "context": "由观察提出一句话以后，查它能否同已经接受的句子共同成立。证明计算的是这第二步的后果。",
     "formula": "∀ {S W : Type} (V : S → W → Prop) (before after : S → Prop) (n : S), (¬ ∃ w, V n w ∧ ∀ s, before s → V s w) → (∃ w, ∀ s, after s → V s w) → ¬ after n ∨ ∃ s, before s ∧ ¬ after s",
     "back": "新句连同旧句全体没有共同成立情形，留下的句子却有，就必少了新句或至少一条旧句。",
-    "limit": "没有指定撤哪一句，甚至没要求最后只留原有句子。发现冲突、接受观测和证明为真各有条件。"
+    "limit": "要求复查后的句子有共同成立的情形，容许增添新句。保留哪一次观察，要靠查看观察和记录的条件决定。"
   },
   {
     "author": "Carnap",
@@ -4698,10 +4698,10 @@
     "location": "《语义学笔记》，1972 年刊本，V（5）至（8）",
     "words": "direct derivability",
     "gloss": "直接可导关系",
-    "context": "用封闭类的交刻画可证与可推得。这一则把二前提一步规则和有限推导树明确化。",
+    "context": "从初始句和前提出发，对直接可导关系封闭。这里把每次使用两条输入的规则写成有限推导树。",
     "formula": "∀ {S : Type} (A B : S → Prop) (R : S → S → S → Prop) (q : S), Derivable A B R q ↔ ∀ K : S → Prop, (∀ x, A x → K x) → (∀ x, B x → K x) → (∀ x y z, R x y z → K x → K y → K z) → K q",
-    "back": "可从原句和前提出发按规则得到 q，当且仅当每个含原句、含前提、对一步规则封闭的类都收 q。前提为空就只从原句出发。",
-    "limit": "第二方向以可导句本身为类。取的是任意封闭类，不能把它们径称为关于世界的各种容许解释。"
+    "back": "能从初始句和前提出发按规则得到 q，恰好等于每个含初始句和前提、对一步规则封闭的类都收 q。前提为空就只从初始句出发。",
+    "limit": "反向取所有有推导树的句子作封闭类。所取的是句子组成的类，求交时用到每一个符合条件的类。"
   },
   {
     "author": "Carnap",
@@ -4712,10 +4712,10 @@
     "location": "《逻辑和数学的基础》1939，§§19、23，D1 与 D2",
     "words": "the axioms of the calculus",
     "gloss": "演算的公理",
-    "context": "同一组物理定律从推导的前提栏移入演算，检查在给定演算中可引什么变化。",
+    "context": "D1 把物理定律同单称测量报告一起列为前提。D2 把定律列为公理，同样的观察报告便足以在这套演算中推出预测。",
     "formula": "∀ {S : Type} (A L E : S → Prop) (R : S → S → S → Prop) (p : S), Derivable A (fun s => E s ∨ L s) R p ↔ Derivable (fun s => A s ∨ L s) E R p",
-    "back": "固定数学原句、物理定律、测量记录和规则，物理定律作前提或作原句，能推到同样的句子。",
-    "limit": "只在新旧两种安排都给出这些定律时成立。改栏不会令定律的物理解释自动为真。"
+    "back": "固定数学初始句、物理定律、测量记录和规则，物理定律作前提或作初始句，能推出同样的句子。",
+    "limit": "两次可用的句子合起来相同，规则也相同。D2 的公理中已包括需要用经验检验的物理定律。"
   },
   {
     "author": "Carnap",
@@ -4726,10 +4726,10 @@
     "location": "同书第 201–202 页 D2（1）至（14）",
     "words": "0.6 cm",
     "gloss": "零点六厘米",
-    "context": "由铁棒的初长、温度变化和膨胀系数复算伸长。转写本第 12 行回引自身，照式中所用的初长改取第 5 行。",
+    "context": "转写本 D2 第 12 行回引自身，照式中所用的初长改取第 5 行。代入两次温度和膨胀系数复算预言的伸长。",
     "formula": "∀ (S F : Prop) (a b l r k : Int), expansion S a b l r k → (S → F → k = 12) → S → F → a = 300 → b = 350 → l = 10000 → r-l = 6",
     "back": "在这次测量上代入线性热胀律和铁的系数，初长一万毫米、温标从三百到三百五十，增长六毫米。",
-    "limit": "固态和铁是材料前提。系数按百万分之一计。只实例化两时点，不含转录所列所有变量的通式，也不保证测量会符合。"
+    "limit": "只实例化两时点。固态和铁是材料前提，系数以百万分之一为单位。检验预测还须另量末长。"
   },
   {
     "author": "Carnap",
@@ -4740,10 +4740,10 @@
     "location": "同书 D2（5）（9）（11）（12）",
     "words": "lg (c, 0) = 1,000",
     "gloss": "初长为一千厘米",
-    "context": "删去报告初长的第 5 行，保留原有的材质、温差和膨胀系数，分别给两根初长不同的铁棒计算伸长量。",
+    "context": "第 9 行留下原长变量，第 11 行只给铁的系数。去掉第 5 行，另给相同材料、相同温差而初长不同的铁棒。",
     "formula": "∃ l r : Int, 0 < l ∧ expansion True 300 350 l r 12 ∧ r-l ≠ 6",
     "back": "初长可改为二万毫米，末长二万零十二毫米，同温差、同系数，满足该律而增量不同。",
-    "limit": "反例只针对漏掉初长。改正的是所链转写本中列出的依赖，未断定原版有相同印误。"
+    "limit": "这根铁棒只检验漏去初长的推导。自引见所链转写本，未据此推定初版的印字。"
   },
   {
     "author": "Carnap",
@@ -4753,11 +4753,11 @@
     "source": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=22",
     "location": "〈可检验性与意义〉上，§7 页 440",
     "words": "a certain match",
-    "gloss": "一根火柴。",
-    "context": "作者反驳定义 D，举一根从未入水就已烧掉的火柴。",
+    "gloss": "一根火柴",
+    "context": "昨天烧掉的火柴从未入水。按定义 D 它竟是可溶的。改成仅在实际试验时要求符合，留出两种赋值。",
     "formula": "∀ {I : Type} (wet sol : I → Prop), (∀ i, ¬ wet i) → (∀ i, wet i → sol i) ∧ Trial wet sol True ∧ Trial wet sol False",
     "back": "从来没有入水，每次入水都溶解的条件句就成立。把可溶判真或判假都符合此物的带条件双向式。",
-    "limit": "没有相应试验的只是这根火柴。§8 定义 10(c) 另要求，试验条件不能因逻辑规则或物理定律而全无实现的可能。"
+    "limit": "§8 定义 10(c) 要求试验条件在逻辑上和物理上可能。§9 由同种木材的试验作判断，还要借经验规律。"
   },
   {
     "author": "Carnap",
@@ -4768,10 +4768,10 @@
     "location": "〈可检验性与意义〉上，页 444–445，电流强度",
     "words": "several bilateral reduction sentences",
     "gloss": "几条双向还原句",
-    "context": "比较各条单独引入与合起来约束实验结果的差别。",
+    "context": "以不同方法测电流强度，磁针偏转与单位时间的析银量须彼此配合。同一判定对多条还原句都适用，就能约束已有观察词所说的结果。",
     "formula": "∀ {I : Type} (on yes : I → Prop), (∃ d : Prop, Trial on yes d) ↔ ∀ i j, on i → on j → (yes i ↔ yes j)",
     "back": "给每种满足条件的试验找同一个二值判定，恰好需要这些试验的结果两两等值。",
-    "limit": "化为同一对象、同一状态和同一阈值的一组测法。现象与强度之间的定量函数没有进入。"
+    "limit": "把原来的定量函数简化为同一对象在同一状态下是否达到同一档。没有一次符合试验条件时，结果两两相符也会空真。"
   },
   {
     "author": "Carnap",
@@ -4782,10 +4782,10 @@
     "location": "〈意义公设〉第 65 页例 (2)，第 67 页 P₁，第 69 页定义 (6)",
     "words": "If Jack is a bachelor",
     "gloss": "如果杰克是单身汉",
-    "context": "在特定语言里说明怎样得到一类较宽的分析真理。",
+    "context": "杰克这一句能否同排中式一起算分析真，取决于是否把 B 与 M 的不相容写进语言的规定。",
     "formula": "∀ {A : Type} (x : A), (∀ B M : A → Prop, (∀ y, B y → ¬ M y) → B x → ¬ M x) ∧ ¬ (∀ B M : A → Prop, B x → ¬ M x)",
     "back": "遵守排斥公设的每个解释都排除杰克既 B 又 M，放开对解释的限制就做不到。",
-    "limit": "只测排斥规则，不反推所有未婚者都是单身汉。英语使用者怎样用词仍须另查。"
+    "limit": "P₁ 只排除同时单身且已婚。第 68 页以“乌鸦”是否蕴涵“黑”说明如何选定一条意义公设。"
   },
   {
     "author": "Carnap",
@@ -4796,10 +4796,10 @@
     "location": "〈自然语言中的意义与同义〉1955，第 38 页",
     "words": "horse or unicorn",
     "gloss": "马或独角兽",
-    "context": "给两本德英词典列出仅靠实有事例做检验的盲点。",
+    "context": "两份词典把 Pferd 分别译作“马”和“马或独角兽”。把两种译法对实有对象的预期写出，确定何时单靠这些对象分不开译法。",
     "formula": "∀ {D : Type} (A H U : D → Prop), (∀ x, A x → (H x ↔ H x ∨ U x)) ↔ ∀ x, A x → U x → H x",
     "back": "实有范围内两种译法同用，当且仅当实有事例中凡独角兽也都算马。",
-    "limit": "原文所设现实无独角兽是充分条件。即使满足这里更宽的条件，也未判定哪个译法合说者的用法。"
+    "limit": "卡尔纳普给的充分条件是现实中没有独角兽。本式容许实际考查的独角兽也都算马。词典是否合乎卡尔的用法还需另查。"
   },
   {
     "author": "Carnap",
@@ -4810,10 +4810,10 @@
     "location": "同文第 38 页，给卡尔看图",
     "words": "a picture",
     "gloss": "一幅图",
-    "context": "以现实对照和假想情形来检查两份词义假说。",
+    "context": "语言学家给卡尔看图，请他把 Pferd 用到图中设想的动物上。两种译法在实物上无从辨别时，图中动物仍可使预期分开。",
     "formula": "∃ A H U : Bool → Prop, (∃ x, A x ∧ H x) ∧ (∀ x, A x → ¬ U x) ∧ (∀ x, A x → (H x ↔ H x ∨ U x)) ∧ ∃ y, ¬ A y ∧ (H y ∨ U y) ∧ ¬ H y",
     "back": "有真马而没有真实独角兽时，两读可在全部实物上一致，在一个非现实样例上分开。",
-    "limit": "取假想的独角兽不属马，才能构成区分。给卡尔看过图后他的实际反应须另问，不能从表内代答。"
+    "limit": "把设想的独角兽放在马的范围外。实际应答将支持哪一种译法，取决于卡尔怎样回答。"
   },
   {
     "author": "Carnap",
@@ -4824,10 +4824,10 @@
     "location": "同文第 42 页，关于模糊性的补充",
     "words": "zone of vagueness",
     "gloss": "未定地带",
-    "context": "说者对设想的例子可能既无肯定倾向又无否定倾向。把两者分别登记，便能在否定区以外保留这块未定地带。",
+    "context": "原文为同一说者在一定时间分别规定可引起肯定和否定的两种性质，二者之外还可能有未定地带。",
     "formula": "∀ {X : Type} (Y N : X → Prop), (∀ x, Y x → ¬ N x) → ((∀ x, N x ↔ ¬ Y x) ↔ ¬ ∃ x, ¬ Y x ∧ ¬ N x)",
     "back": "两种反应互斥时，否定区等于肯定区的补集，当且仅当不存在两种反应都没有的样例。",
-    "limit": "在经典解释下，固定说者与时点，互斥作为条件。暂时没答或听错话未必是用法未定。"
+    "limit": "取经典逻辑，假定肯定和否定倾向互斥。原式限于表示可观察性质的物谓词。一次没有应答仍不足以证明缺少相应倾向。"
   },
   {
     "author": "Carnap",
@@ -4838,10 +4838,10 @@
     "location": "〈论信念句〉页 129–130，(iii) 与 (iv)",
     "words": "one of his responses is non-indicative",
     "gloss": "他有一次应答未能表明所信",
-    "context": "卡尔纳普考虑两句同义而一赞同一反对的情形。",
+    "context": "梅茨指出，即便 D 与 D′ 同义，也可能得到相反应答。据卡尔纳普转述，丘奇建议放弃把肯定应答当作信念的决定性证据。",
     "formula": "∀ u v good₁ good₂ : Prop, (u ↔ v) → (good₁ → u) → (good₂ → ¬ v) → ¬ (good₁ ∧ good₂)",
     "back": "若两项所信同进退，第一次应答若可靠便信前者，第二次若可靠便不信后者，两次不能都可靠。",
-    "limit": "同进退另作前提。将第二应答解释为足以排除相信，未从同义的句法证明其可替换。"
+    "limit": "两项所信同进退是前提。这里的可靠指足以断定相信或不信。原文还容许应答给相信某句的假设以不同程度的支持。"
   },
   {
     "author": "Carnap",
@@ -4852,10 +4852,10 @@
     "location": "《构造》第二版序，署 1961 年 3 月，XXI–XXII 页",
     "words": "mit Notwendigkeit",
     "gloss": "外延相等须有必然性",
-    "context": "回顾 §§43–45，交代逻辑规则或自然规律如何限制比较。",
+    "context": "再版序要求替换所据的外延相等由逻辑规则或自然规律保证。把这两种根据容许的情形先规定下来。",
     "formula": "∀ {S X : Type} (allowed : S → Prop) (P Q : S → X → Prop), (∀ s, allowed s → ∀ x, P s x ↔ Q s x) ↔ ∀ sample : S → X → Prop, (∀ s x, sample s x → allowed s) → ((∃ s x, sample s x ∧ P s x) ↔ ∃ s x, sample s x ∧ Q s x)",
     "back": "每种许可情形中逐物同外延，等价于每份只取许可情形的样本对有没有符合项给出相同结果。",
-    "limit": "反向能取任意单项样本。没有设定人能实际作出每项观察，也没有从有限资料证明某条自然规律。"
+    "limit": "反向证明能单取一物在一种情形下作样本，连实际从未遇见的情形也包括在内。关于正常视觉的规律得另凭经验查明。"
   },
   {
     "author": "Carnap",
@@ -4866,10 +4866,10 @@
     "location": "〈理论概念的方法论性质〉D1(c)–(e)，页 51",
     "words": "is not logically implied",
     "gloss": "原先还不蕴涵",
-    "context": "一个只含待考术语的描述性假设须对观察上的推论有贡献。",
+    "context": "把理论公设、对应规则及辅助假设合为背景，看加上关于 M 的假设后是否多出一个可推出的观察句。",
     "formula": "∀ {M : Type} (b s q : M → Prop), ((∃ m, b m ∧ s m) ∧ (∀ m, b m → s m → q m) ∧ ¬ (∀ m, b m → q m)) ↔ ((∀ m, b m → s m → q m) ∧ ∃ i j, (b i ∧ s i ∧ q i) ∧ (b j ∧ ¬ s j ∧ ¬ q j))",
     "back": "在背景加新假设推出观察句的条件下，合起来相容且背景不独自推出，等价于背景容许新假设和观察都真的情形，也容许两者都假的情形。",
-    "limit": "相容按有模型读，用经典逻辑。两模型只须同满足背景。D1(a)(b) 的词项限制和 D2 的先后次序另行检查。"
+    "limit": "用经典逻辑把相容读作有模型。两模型只须同满足背景。D1(a)(b) 限定两个假设各能用什么词，D2 又限制辅助假设中各词进入的次序。"
   },
   {
     "author": "Carnap",
@@ -4880,10 +4880,10 @@
     "location": "〈观察语言和理论语言〉页 245，(2)",
     "words": "Jeder Satz ohne T-Terme",
     "gloss": "每个不含理论术语的句子",
-    "context": "由 TC 消去理论词，考察其观察后果。",
+    "context": "用适当类型的变项统一替换理论词并加存在量词。比较原理论和拉姆齐句所蕴涵的不含理论词的句子。",
     "formula": "∀ {B F : Type} (theory : B → F → Prop) (q : B → Prop), (∀ b f, theory b f → q b) ↔ ∀ b, Ramsey theory b → q b",
     "back": "仅依赖观察解释的结论在每个理论模型中成立，等价于它在每个能扩充成理论模型的观察解释中成立。",
-    "limit": "量化整套理论解释，假定可用的扩充都在指定类型内。没有给出一阶语言消去关系量词的算法。"
+    "limit": "理论解释的类型须收尽允许的扩充。量化这些解释仍可用到数、类等数学对象，见卡尔纳普 1963 年答亨佩尔第 963 页。"
   },
   {
     "author": "Carnap",
@@ -4894,10 +4894,10 @@
     "location": "〈观察语言和理论语言〉页 246，(3a)",
     "words": "Die Konjunktion",
     "gloss": "两句合取",
-    "context": "保留理论术语，拆开综合公设和分析公设。",
+    "context": "综合公设 R 说存在某种合适扩充。分析公设 A_T 要求一旦有合适扩充，当前理论词的解释就满足 TC。",
     "formula": "∀ {B F : Type} (S : B → F → Prop) (b : B) (f : F), (Ramsey S b ∧ Bridge S b f) ↔ S b f",
-    "back": "存在某种合适扩充，且一旦有这种扩充当前解释就满足理论。这两项合起来等价于当前解释满足理论。",
-    "limit": "存在一种扩充没有说它唯一。选用这种分析、综合的区分属作者的提案。"
+    "back": "在同一份观察解释和理论解释下，R 与 A_T 合取恰与 TC 同真同假。",
+    "limit": "考察每个给定的理论解释。符合 TC 的解释可以有多个，下一篇用 ε 说明代表怎样选取。"
   },
   {
     "author": "Carnap",
@@ -4908,10 +4908,10 @@
     "location": "〈观察语言和理论语言〉页 246，(3b)",
     "words": "der aus AT folgt",
     "gloss": "单由分析公设 AT 推出",
-    "context": "将拉姆齐句 R 作为条件，给出若 R 则 TC 这条分析公设。对每种观察解释检验这条公设容许怎样的理论扩充。",
+    "context": "单独取条件句 A_T 来查它能否推出新的纯观察句。证明对每种观察解释都找出一种能使 A_T 为真的理论解释。",
     "formula": "∀ {B F : Type} [Nonempty F] (S : B → F → Prop) (q : B → Prop), (∀ b f, Bridge S b f → q b) ↔ ∀ b, q b",
     "back": "在理论解释类型非空时，每个满足桥接条件的解释都使纯观察句真，当且仅当所有观察解释都使它真。",
-    "limit": "在不能扩充成理论模型时仍须能任取一个解释。只考 AT，不把另定的观察语言意义公设混进去。"
+    "limit": "即使没有满足理论的扩充，候选解释仍须非空。这里单用 A_T。第 246 页 D3 定义整个语言中的分析真，还计入观察词的 A_B。"
   },
   {
     "author": "Carnap",
@@ -4922,10 +4922,10 @@
     "location": "同文式（15）至（16）",
     "words": "an n-tuple",
     "gloss": "一个 n 元组",
-    "context": "各理论词在公设中互有关联。先选整组代表，再取各分量，才能保留合格解之间的配合。此例检验分头选择会丢掉的关联。",
+    "context": "定义（15）先选使整套公设成立的 n 元组，定义（16）再从这同一组取出各分量。用二元关系说明分头选取会丢掉什么。",
     "formula": "∃ C : Bool → Bool → Prop, (∃ y, C true y) ∧ (∃ x, C x false) ∧ ¬ C true false",
     "back": "第一项取真能配成合格一对，第二项取假也能配成合格一对。但两项拼在一起不合格。",
-    "limit": "模型只要求坐标相同，真假当作对象。把共同量词误拆为分头选择会遗失关联。"
+    "limit": "假定有合格解。真假只作两个对象的名称，另设的配合条件是两坐标相同。"
   },
   {
     "author": "Carnap",
@@ -4936,10 +4936,10 @@
     "location": "〈希尔伯特 ε 算子在科学理论中的用法〉，式（15）（18）（19）",
     "words": "representative",
     "gloss": "代表",
-    "context": "取整组理论量的一个代表。合适者一旦存在，选中的也须合适。",
+    "context": "用第一条 ε 公理和代表的定义推出 A_T。再取综合公设 R，原理论的各条公设便都能恢复。",
     "formula": "∀ {O T : Type} (C : O → T → Prop) (e : (T → Prop) → T), Selects e → ∀ o, Ramsey C o ↔ C o (e (C o))",
     "back": "设选择规则在有合格项时必选合格项，且对外延相同的条件选同一项。对任一观察解释，有满足理论和对应规则的整组量，当且仅当按这条规则选出的代表满足整套条件。",
-    "limit": "Selects 把两项要求都列为前提。这一步证明只调用有合格项就选合格项的要求。若无解，选出某个对象也不令理论成立。"
+    "limit": "Selects 列出两项公理，这一证明只要有合格项就必取到合格项。若无解，选出某个对象也不能使理论成立。"
   },
   {
     "author": "Carnap",
@@ -4950,10 +4950,10 @@
     "location": "同文第 156 页，式（1）（2）",
     "words": "coextensive formulas",
     "gloss": "同外延的公式",
-    "context": "在两个对象上实作两种都满足公理的选择办法。",
+    "context": "在两个对象上分别指定优先取哪一个。两种选择都满足 ε 的两项公理。",
     "formula": "∀ b : Bool, Selects (prefer b)",
     "back": "给定优先对象，它满足条件就选它，否则选另一个。非空时必取到成员，同外延时总取同一个。",
-    "limit": "两者都不合格时仍返回另一个，此分支不受非空要求约束。未将特殊的优先次序算作原文规则。"
+    "limit": "两者都不合格时仍返回另一个。非空要求在这时不适用，同外延仍要选同一个。优先次序是本章演示所用的规定。"
   },
   {
     "author": "Carnap",
@@ -4961,13 +4961,13 @@
     "file": "arguments/Carnap.lean",
     "line": 294,
     "source": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=8",
-    "location": "同文，第 8 个 PDF 页，多个候选",
+    "location": "同文第 163 页，多个候选",
     "words": "which of the elements",
     "gloss": "究竟哪一个",
-    "context": "用两个选择函数检验同一解释内选取一致与跨解释唯一的差别。",
+    "context": "卡尔纳普用 1、2、3 中的选取说明，ε 的解释只规定到有合格项就要取得其一，同一集合的代表固定。",
     "formula": "∃ f g : (Bool → Prop) → Bool, Selects f ∧ Selects g ∧ f (fun _ => True) ≠ g (fun _ => True) ∧ ∀ b, f (fun x => x = b) = g (fun x => x = b)",
     "back": "两函数各在同一外延上选同一代表。它们在各单项集上一致，对两个全合格的情形却选得不同。",
-    "limit": "用两个对象代替作者的三个数。分歧发生于两种许可的解释间，绝非同一解释中每次求值随意变动。"
+    "limit": "这里用两个对象。分歧发生在不同的许可解释之间。给定一种解释，同一集合每次取到的代表都相同。"
   },
   {
     "author": "Carnap",
@@ -4978,10 +4978,10 @@
     "location": "《归纳方法的连续统》§8 十取二的例子，§9 式 (9–8)",
     "words": "a weighted mean",
     "gloss": "加权平均",
-    "context": "将样本中所占比例和该属性的逻辑宽度比例一起计入。",
+    "context": "十项中有两项具备 M，M 占最细分类的一半。§9 采用 C11 后固定格数 K，样本改变时同一方法的 λ 保持不变。",
     "formula": "∀ k : Nat, let r := binaryForecast 10 2 k; 0 < r.2 ∧ (5*r.1 > r.2 ↔ 0 < k) ∧ 2*r.1 < r.2",
     "back": "样本十取二，两个基本格中占一个的性质，预测值分母为正。值严格大于五分之一恰在权重大于零时，始终小于二分之一。",
-    "limit": "整权重有限，按分子分母交叉相乘。无穷权重的极端方法须另述。"
+    "limit": "分子分母交叉相乘，只查有限的自然数权重。书中还容许非负实数权重，另论无穷权重的端点。"
   },
   {
     "author": "Carnap",
@@ -4992,10 +4992,10 @@
     "location": "〈归纳逻辑中的多样性、类比与周期性〉§4",
     "words": "different degrees of similarity",
     "gloss": "相似的程度不同",
-    "context": "作者用三个基元谓词下 Q₂、Q₄、Q₈ 距 Q₁ 的差别说明原方法的不足。",
+    "context": "相对 Q₁，Q₂、Q₄、Q₈ 缺的特征逐项增加。按旧方法，见过其中任一类的一项，下次是 Q₁ 的预测值都相同。",
     "formula": "∀ k : Nat, misses true true false < misses true false false ∧ misses true false false < misses false false false ∧ ∀ x y z, 0 < misses x y z → nextQ 1 (if misses x y z = 0 then 1 else 0) k = (k,8*(1+k))",
     "back": "相对三个特征全有的目标，依次看只具前两项、只具第一项和一项都不具备的样本，所缺特征的数目严格增加。对每个自然数参数 k，若唯一的样本至少缺一项，原式给目标的预测一律记作分子 k、分母 8(1＋k)。",
-    "limit": "把特征等权计数，只举旧式会抹去差别的个案。没有预设三个特征在物理上都同样重要，也未实现新的多族方法。"
+    "limit": "这里只取一项样本，按所缺的特征数比较相似程度。卡尔纳普在 §§1–3 对样例多样性所作的辩护，另用相同的事前材料比较不同选样。"
   },
   {
     "author": "Carnap",
@@ -5006,10 +5006,10 @@
     "location": "〈概率札记〉1963，B 节两组三分表，I 1 与 II 1",
     "words": "increase in firmness",
     "gloss": "支持程度的增加",
-    "context": "回看过去混用的分类、比较、计量三个层次。",
+    "context": "按 §B 对旧书公式的回看，原来分类看支持是否提高，比较和计量却看已有证据下的支持程度。",
     "formula": "∃ x y : Nat, x ≤ 20 ∧ y ≤ 7 ∧ y ≤ x ∧ x-y ≤ 13 ∧ Gained x 20 y 7 ∧ ¬ AboveHalf y 7 ∧ AboveHalf (7-y) 7 ∧ ¬ Gained (20-x) 20 (7-y) 7",
     "back": "二十个等权情形中保留七个。一假设所占比例提高却不过半，其否定过半却没有提高。两种计数可在同一次筛选实现。",
-    "limit": "自行选取八与三作例，固定门槛为一半。增加还可以另选度量函数，此处只比较方向。"
+    "limit": "八和三是本章另配的数，一半是演示用的界值。原文暂以概率差量增加的幅度，此例只检验升降方向。"
   },
   {
     "author": "Carnap",
@@ -5020,10 +5020,10 @@
     "location": "卡尔纳普、巴尔希勒尔《语义信息理论纲要》1952，§4",
     "words": "content-elements",
     "gloss": "内容元",
-    "context": "以被排除的完整状态描写标记内容，查蕴涵和包含的方向。",
+    "context": "一份完整状态描述的否定构成一个内容元。查甲乙间的蕴涵怎样决定内容元集合的包含方向。",
     "formula": "∀ {W : Type} (p q : W → Prop), (∀ w, p w → q w) ↔ ∀ w, excludes q w → excludes p w",
     "back": "甲蕴涵乙，当且仅当乙所排除的状态甲也都排除。",
-    "limit": "把每个完整状态同否定这个状态的内容元配对。采用经典语义。状态空间和句子真值由外部给定。"
+    "limit": "采用经典语义。给定状态空间和两句的真值条件，只需逐个状态对照是否排除。"
   },
   {
     "author": "Carnap",
@@ -5033,11 +5033,11 @@
     "source": "https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=13",
     "location": "同报告第 11 页 D4-1",
     "words": "relative content of j with respect to i",
-    "gloss": "j 相对于 i 的内容。",
-    "context": "已知 i 再得知 j 时，新增内容对应于仍符合 i 却被 j 排除的那些完整情形。",
+    "gloss": "j 相对于 i 的内容",
+    "context": "用 D4-1 对内容元取差，找出已经接受 i 时再得知 j 所增加的内容。",
     "formula": "∀ {W : Type} (i j : W → Prop) (w : W), (excludes (fun x => i x ∧ j x) w ∧ ¬ excludes i w) ↔ i w ∧ ¬ j w",
     "back": "合起来才排除、原先没有排除的，恰是满足 i 却不满足 j 的那些状态。",
-    "limit": "说的是内容元，不是信息量相减时选哪一种数值尺度。"
+    "limit": "这组状态也恰是实质条件句“若 i 则 j”排除的状态。引入数值尺度 cont 后相应的计量见 T6-6。"
   },
   {
     "author": "Carnap",
@@ -5048,10 +5048,10 @@
     "location": "同报告 §5，T5-1",
     "words": "amount",
     "gloss": "量",
-    "context": "检查从内容相同到量相同的逆向。本例取两个等权状态。",
+    "context": "T5-1 从内容相同推出度量相同。交换两个等权状态，检验相同的数能否反过来识别原有的内容。",
     "formula": "∃ p q : Bool → Prop, (∀ w, p w ↔ q (!w)) ∧ (∃ w, excludes p w ∧ ¬ excludes q w) ∧ ∃ w, excludes q w ∧ ¬ excludes p w",
     "back": "对调两种状态后两句相合，各有被自己排除而他句不排除的状态。",
-    "limit": "一一对应只在等权时给出同量。句子本身可相互冲突，不能单按一个数判定同义。"
+    "limit": "证明给出对换和两侧各缺的一项。由此读成等量还用到两项等权，度量只计排去的权重。"
   },
   {
     "author": "Carnap",
@@ -5062,10 +5062,10 @@
     "location": "1952 年 MIT 第 247 号报告 §9 第 30–31 页，表五及所附补充勘误第 4 条（PDF 第 53 页）",
     "words": "m/64",
     "gloss": "累计排除 m 个等权状态",
-    "context": "补充勘误要求对调表五第二、三栏的数值。用表前公式核对累计量和新增量。",
+    "context": "用表前公式核对累计量和增加量。所附补充勘误要求对调第二、三栏的数值。",
     "formula": "∀ m : Nat, 2 ≤ m ∧ m ≤ 64 → m - (m-1) = 1 ∧ m ≠ 1 ∧ 64 - m < 64 - (m-1)",
     "back": "从第二步到第六十四步，以六十四为共同分母，新增分子一，累计分子 m 已不同于一，还剩的状态越来越少。",
-    "limit": "要求每次排除一个此前未排除的状态。第一步两栏相同，单查首行看不出换栏。"
+    "limit": "每次排除一个此前未排除的状态。第一步两栏相同。表中列出开头、结尾各六步，证明也覆盖略去的各步。"
   },
   {
     "author": "Carnap",
@@ -5076,10 +5076,10 @@
     "location": "1952 年第 247 号报告，表五与紧接的讨论",
     "words": "6 units",
     "gloss": "六个单位",
-    "context": "把以二为底的对数等式中能整除的几行改写成整数幂。",
+    "context": "信息量 inf 取剩余份额倒数的以二为底的对数。从第 62 步再排一个还剩一种可能，再排最后一个就发生矛盾。",
     "formula": "(64 : Nat) = 2^6 * (64-63) ∧ (64 : Nat) = 2^5 * (64-62) ∧ ¬ ∃ n : Nat, 64 = 2^n * (64 - 64)",
     "back": "剩一项时比为二的六次方，剩两项时为二的五次方，剩零项时再没有自然数指数能以这个乘法等式表达该比。",
-    "limit": "最后一栏的无穷由尺度的延拓规定。这里只证有限幂乘零不可能回到六十四，不是极限证明。"
+    "limit": "最后一栏把尺度延伸到无穷。这里只证任一自然数次幂乘零都得不到六十四，未处理极限。"
   },
   {
     "author": "Carnap",
@@ -5090,10 +5090,10 @@
     "location": "〈归纳逻辑的目的〉1962，式（1）注与式（15）注",
     "words": "assumption of Am",
     "gloss": "以实行该行动为假定",
-    "context": "本章配数示范把行动也放进给定条件后，行动排序可以改变。",
+    "context": "原文规定，若假定采取该行动会改变对状态的估计，就把行动也列入条件。本章配数说明行动排序可随之改变。",
     "formula": "utilitySum 10 10 4 0 < utilitySum 10 10 5 0 ∧ utilitySum 9 1 4 0 > utilitySum 1 9 5 0",
     "back": "先一律按二十次十次有利，成功收益五优于四。再按各自十次中甲九次有利、乙一次有利，收益四的甲反而领先。",
-    "limit": "每次相比较的两式分母相同。只讲条件化改变预测，没从两组频率推断行动改变了状态的原因。"
+    "limit": "每次比较的两个分母相同，第一次是二十，第二次是十。两组的频率有别只能直接用于这项条件估计。"
   },
   {
     "author": "Carnap",
@@ -5104,10 +5104,10 @@
     "location": "〈概率与内容度量〉1966，表一，第 253 页",
     "words": "Values for Four Hypotheses",
     "gloss": "四个假设的值",
-    "context": "核表中区间宽度及作者给出的当前概率近似数。",
+    "context": "表一用四个预测说明，内容量由初始概率决定，当前概率还受气象材料影响。第二、四项可同时比较精度和当前概率。",
     "formula": "72-69 < 89-84 ∧ (5 : Nat) < 12 ∧ 71-70 = 87-86 ∧ (1 : Nat) < 4 ∧ (4 : Nat) < 5",
     "back": "第二个区间比第四个窄而当前概率更高。第一、第三同宽，第一概率较高，却略低于第四。",
-    "limit": "将原表百分数看作整数。精度由区间宽度给，未把百分数当作精确积分。"
+    "limit": "区间宽度越小内容量越大。按表上所给的整数百分比验算，后面另以积分复核次序。"
   },
   {
     "author": "Carnap",
@@ -5118,10 +5118,10 @@
     "location": "同文，表一下对正态曲线的说明",
     "words": "standard deviation 10",
     "gloss": "标准差十",
-    "context": "给四项积分分别留出百万分之一宽的范围，再检验结论对这个误差是否敏感。",
+    "context": "按均值七十、标准差十的正态曲线给四项积分各留百万分之一宽的范围，看比较结果是否随取整而变。",
     "formula": "∀ u a b c d : Nat, 0 < u → 39827*u ≤ a ∧ a ≤ 39828*u → 119087*u ≤ b ∧ b ≤ 119088*u → 10233*u ≤ c ∧ c ≤ 10234*u → 52040*u ≤ d ∧ d ≤ 52041*u → c < a ∧ a < d ∧ d < b ∧ 5*b > 3*d",
     "back": "在共同单位下把四项质量分别夹在指定的两个整数倍之间，则第三小于第一、第一小于第四、第四小于第二，第二的每度平均也超过第四。",
-    "limit": "有理上下界由 tools/carnap_tables.py 校验，未在 Lean 中引进积分理论。数值条件用自然数，可取任意正比例单位作有理近似。"
+    "limit": "上下界由 tools/carnap_tables.py 校验。证明只使用给定范围，按共同正比例单位比较整数倍。曲线在两端没有截断。"
   },
   {
     "author": "Carnap",
@@ -5132,10 +5132,10 @@
     "location": "同文，表二之后",
     "words": "two optimum intervals",
     "gloss": "两个最优区间",
-    "context": "在作约定之前，奇数长度有两种等宽且最靠近七十度的放法。",
+    "context": "表二后举 69–72 与 68–71 为例。对任一奇数长度，都可以把多出的一度放在七十度左边或右边。",
     "formula": "∀ k : Nat, (70+(k:Int)+1)-(70-k) = (70+k)-(70-k-1) ∧ (70-k-1 : Int) < 70-k ∧ (70+k : Int) < 70+k+1",
     "back": "右边多一度与左边多一度，宽度相同，两端却都错开了，彼此都未包住对方。",
-    "limit": "同宽并不自动等概率。对称性须从所选分布另给。此处允许任意 k 作端点运算，没有截去量程外部分。"
+    "limit": "同宽给出同样的初始概率。要推出当前概率相等，另用曲线关于七十度对称。这里只算端点，未限制量程。"
   },
   {
     "author": "Carnap",
@@ -5146,10 +5146,10 @@
     "location": "同文，表二及下文的择一约定，第 255 页",
     "words": "arbitrary convention",
     "gloss": "任取的一条约定",
-    "context": "将长度为奇数时居中区间向右多给一度的规则补进整数端点。",
+    "context": "卡尔纳普把比较限在尽量居中的区间，奇数长度时约定右边多一度。于是较窄的预测蕴涵较宽的预测。",
     "formula": "∀ a b : Nat, a ≤ b → (window b).1 ≤ (window a).1 ∧ (window a).2 ≤ (window b).2 ∧ (window a).2 - (window a).1 = (a : Int)",
     "back": "按书中围绕七十度的择一规则，较窄区间落在较宽区间之内，端点差等于给定宽度。",
-    "limit": "只检验端点算术。靠近中心最优还需对称单峰等分布条件，端点不越出预定量程也须另查。"
+    "limit": "只检验端点算术。靠近中心最优还要用到对称单峰的分布，规定量程以外的端点在计算中仍允许出现。"
   },
   {
     "author": "Carnap",
@@ -5160,10 +5160,10 @@
     "location": "〈概率与内容度量〉§5，房屋与火险",
     "words": "fire insurance",
     "gloss": "火灾保险",
-    "context": "用费率相差一个单位的两份全额保险，试算同一罕见风险下怎样选。",
+    "context": "卡尔纳普用房屋失火说明行动选择要计入损益。本章另设两份保费相差一个单位的全额保险，固定风险和损失。",
     "formula": "∀ N p : Nat, 2 < N → ∃ L : Nat, N - 1 > 1 ∧ N*p < 1*L ∧ 1*L < N*(p+1)",
     "back": "N 大于二，N 个等权情形中只有一个着火，无火比着火更可能。任给非负整数保费 p，都可取一个非负整数损失额，使平均损失严格落在 p 与 p 加一之间。",
-    "limit": "损失额取 Np 加一。假设只按金钱期望计且保险全赔，未代入真实人的效用，更未推出遇到火险总要购买。"
+    "limit": "取损失额 Np 加一，只按金钱期望计，假设保险全赔。当事人对大笔损失的评价还可另用效用表示。"
   },
   {
     "author": "MacFarlane",

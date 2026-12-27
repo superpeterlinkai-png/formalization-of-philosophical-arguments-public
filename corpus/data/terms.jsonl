@@ -6938,12 +6938,12 @@
 {"calls": [], "kind": "theorem", "line": 235, "name": "Read.Hume.brokers", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 279, "name": "Read.Hume.clay", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 223, "name": "Read.Hume.counties", "path": "systems/arguments/Hume.lean", "terms": ["Read.Hume.tally", "Read.Hume.votes"]}
-{"kind": "def", "line": 117, "name": "Read.Hume.die", "path": "systems/arguments/Hume.lean", "terms": []}
+{"kind": "def", "line": 112, "name": "Read.Hume.die", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 158, "name": "Read.Hume.diminishing", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 254, "name": "Read.Hume.dissolution", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 265, "name": "Read.Hume.editions", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 104, "name": "Read.Hume.evidence", "path": "systems/arguments/Hume.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 118, "name": "Read.Hume.faces", "path": "systems/arguments/Hume.lean", "terms": ["Read.Hume.die"]}
+{"calls": [], "kind": "theorem", "line": 113, "name": "Read.Hume.faces", "path": "systems/arguments/Hume.lean", "terms": ["Read.Hume.die"]}
 {"calls": [], "kind": "theorem", "line": 128, "name": "Read.Hume.heat", "path": "systems/arguments/Hume.lean", "terms": ["Read.Hume.pleasant"]}
 {"calls": [], "kind": "theorem", "line": 244, "name": "Read.Hume.influence", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 82, "name": "Read.Hume.ink", "path": "systems/arguments/Hume.lean", "terms": []}
@@ -7505,65 +7505,65 @@
 {"kind": "def", "line": 257, "name": "Read.Weatherson.weighted", "path": "systems/arguments/Weatherson.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 501, "name": "Read.Weatherson.win", "path": "systems/arguments/Weatherson.lean", "terms": ["Read.Weatherson.Scene", "Read.Weatherson.extStory", "Read.Weatherson.tells"]}
 {"calls": [], "kind": "theorem", "line": 822, "name": "Read.Weatherson.zeroEvent", "path": "systems/arguments/Weatherson.lean", "terms": []}
-{"kind": "inductive", "line": 314, "name": "Read.Wittgenstein.Paint", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "abbrev", "line": 360, "name": "Read.Wittgenstein.Point4", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "inductive", "line": 315, "name": "Read.Wittgenstein.Paint", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "abbrev", "line": 361, "name": "Read.Wittgenstein.Point4", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
 {"kind": "inductive", "line": 13, "name": "Read.Wittgenstein.Shade", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "inductive", "line": 62, "name": "Read.Wittgenstein.Tile", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 129, "name": "Read.Wittgenstein.boxes", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "def", "line": 67, "name": "Read.Wittgenstein.code", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Tile"]}
-{"calls": [], "kind": "theorem", "line": 344, "name": "Read.Wittgenstein.contextLevels", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 191, "name": "Read.Wittgenstein.diagonal", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.twoPlaces"]}
-{"calls": [], "kind": "theorem", "line": 119, "name": "Read.Wittgenstein.diary", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.reliable"]}
-{"calls": [], "kind": "theorem", "line": 237, "name": "Read.Wittgenstein.dictionary", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.indexA", "Read.Wittgenstein.indexF", "Read.Wittgenstein.indexW"]}
-{"calls": [], "kind": "theorem", "line": 177, "name": "Read.Wittgenstein.discriminate", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.distinction"]}
-{"kind": "def", "line": 363, "name": "Read.Wittgenstein.distance4", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Point4", "Read.Wittgenstein.gap"]}
-{"kind": "def", "line": 168, "name": "Read.Wittgenstein.distinction", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 276, "name": "Read.Wittgenstein.escape", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.evade"]}
-{"kind": "def", "line": 274, "name": "Read.Wittgenstein.evade", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": ["Read.Wittgenstein.noneOrJust"], "kind": "theorem", "line": 216, "name": "Read.Wittgenstein.exactlyOne", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.twoPlaces"]}
-{"calls": [], "kind": "theorem", "line": 77, "name": "Read.Wittgenstein.family", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.feature"]}
-{"kind": "def", "line": 75, "name": "Read.Wittgenstein.feature", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 146, "name": "Read.Wittgenstein.floorTiles", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.rect"]}
-{"kind": "def", "line": 362, "name": "Read.Wittgenstein.gap", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 335, "name": "Read.Wittgenstein.glass", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Paint", "Read.Wittgenstein.wash"]}
-{"calls": [], "kind": "theorem", "line": 367, "name": "Read.Wittgenstein.glove", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Point4", "Read.Wittgenstein.distance4", "Read.Wittgenstein.turn4"]}
-{"kind": "def", "line": 68, "name": "Read.Wittgenstein.grid", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Tile", "Read.Wittgenstein.code"]}
+{"kind": "inductive", "line": 63, "name": "Read.Wittgenstein.Tile", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 130, "name": "Read.Wittgenstein.boxes", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "def", "line": 68, "name": "Read.Wittgenstein.code", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Tile"]}
+{"calls": [], "kind": "theorem", "line": 345, "name": "Read.Wittgenstein.contextLevels", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 192, "name": "Read.Wittgenstein.diagonal", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.twoPlaces"]}
+{"calls": [], "kind": "theorem", "line": 120, "name": "Read.Wittgenstein.diary", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.reliable"]}
+{"calls": [], "kind": "theorem", "line": 238, "name": "Read.Wittgenstein.dictionary", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.indexA", "Read.Wittgenstein.indexF", "Read.Wittgenstein.indexW"]}
+{"calls": [], "kind": "theorem", "line": 178, "name": "Read.Wittgenstein.discriminate", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.distinction"]}
+{"kind": "def", "line": 364, "name": "Read.Wittgenstein.distance4", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Point4", "Read.Wittgenstein.gap"]}
+{"kind": "def", "line": 169, "name": "Read.Wittgenstein.distinction", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 277, "name": "Read.Wittgenstein.escape", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.evade"]}
+{"kind": "def", "line": 275, "name": "Read.Wittgenstein.evade", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": ["Read.Wittgenstein.noneOrJust"], "kind": "theorem", "line": 217, "name": "Read.Wittgenstein.exactlyOne", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.twoPlaces"]}
+{"calls": [], "kind": "theorem", "line": 78, "name": "Read.Wittgenstein.family", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.feature"]}
+{"kind": "def", "line": 76, "name": "Read.Wittgenstein.feature", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 147, "name": "Read.Wittgenstein.floorTiles", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.rect"]}
+{"kind": "def", "line": 363, "name": "Read.Wittgenstein.gap", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 336, "name": "Read.Wittgenstein.glass", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Paint", "Read.Wittgenstein.wash"]}
+{"calls": [], "kind": "theorem", "line": 368, "name": "Read.Wittgenstein.glove", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Point4", "Read.Wittgenstein.distance4", "Read.Wittgenstein.turn4"]}
+{"kind": "def", "line": 69, "name": "Read.Wittgenstein.grid", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Tile", "Read.Wittgenstein.code"]}
 {"kind": "def", "line": 4, "name": "Read.Wittgenstein.hasDegree", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "def", "line": 233, "name": "Read.Wittgenstein.indexA", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "def", "line": 234, "name": "Read.Wittgenstein.indexF", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "def", "line": 235, "name": "Read.Wittgenstein.indexW", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 265, "name": "Read.Wittgenstein.intermediates", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "def", "line": 91, "name": "Read.Wittgenstein.next", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 206, "name": "Read.Wittgenstein.noneOrJust", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.twoPlaces"]}
-{"calls": [], "kind": "theorem", "line": 202, "name": "Read.Wittgenstein.onePlace", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.twoPlaces"]}
-{"kind": "def", "line": 44, "name": "Read.Wittgenstein.pack", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 298, "name": "Read.Wittgenstein.phrase", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 170, "name": "Read.Wittgenstein.poles", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.distinction"]}
-{"calls": [], "kind": "theorem", "line": 96, "name": "Read.Wittgenstein.pupil", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.run"]}
-{"calls": [], "kind": "theorem", "line": 258, "name": "Read.Wittgenstein.rain", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "def", "line": 144, "name": "Read.Wittgenstein.rect", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "def", "line": 117, "name": "Read.Wittgenstein.reliable", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 152, "name": "Read.Wittgenstein.report", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 33, "name": "Read.Wittgenstein.routes", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.shortest"]}
+{"kind": "def", "line": 234, "name": "Read.Wittgenstein.indexA", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "def", "line": 235, "name": "Read.Wittgenstein.indexF", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "def", "line": 236, "name": "Read.Wittgenstein.indexW", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 266, "name": "Read.Wittgenstein.intermediates", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "def", "line": 92, "name": "Read.Wittgenstein.next", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 207, "name": "Read.Wittgenstein.noneOrJust", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.twoPlaces"]}
+{"calls": [], "kind": "theorem", "line": 203, "name": "Read.Wittgenstein.onePlace", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.twoPlaces"]}
+{"kind": "def", "line": 45, "name": "Read.Wittgenstein.pack", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 299, "name": "Read.Wittgenstein.phrase", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 171, "name": "Read.Wittgenstein.poles", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.distinction"]}
+{"calls": [], "kind": "theorem", "line": 97, "name": "Read.Wittgenstein.pupil", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.run"]}
+{"kind": "def", "line": 32, "name": "Read.Wittgenstein.quickestWay", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 259, "name": "Read.Wittgenstein.rain", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "def", "line": 145, "name": "Read.Wittgenstein.rect", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "def", "line": 118, "name": "Read.Wittgenstein.reliable", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 153, "name": "Read.Wittgenstein.report", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 35, "name": "Read.Wittgenstein.routes", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.quickestWay"]}
 {"kind": "def", "line": 17, "name": "Read.Wittgenstein.row", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Shade"]}
 {"calls": [], "kind": "theorem", "line": 19, "name": "Read.Wittgenstein.rows", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Shade", "Read.Wittgenstein.row"]}
-{"kind": "def", "line": 92, "name": "Read.Wittgenstein.run", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.next"]}
-{"calls": [], "kind": "theorem", "line": 246, "name": "Read.Wittgenstein.school", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 225, "name": "Read.Wittgenstein.shared", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 161, "name": "Read.Wittgenstein.shelf", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "def", "line": 31, "name": "Read.Wittgenstein.shortest", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 306, "name": "Read.Wittgenstein.signal", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 319, "name": "Read.Wittgenstein.sky", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Paint"]}
-{"calls": [], "kind": "theorem", "line": 49, "name": "Read.Wittgenstein.slabs", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.pack"]}
-{"calls": [], "kind": "theorem", "line": 350, "name": "Read.Wittgenstein.sleeping", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 69, "name": "Read.Wittgenstein.squares", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Tile", "Read.Wittgenstein.grid"]}
-{"kind": "def", "line": 361, "name": "Read.Wittgenstein.turn4", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Point4"]}
+{"kind": "def", "line": 93, "name": "Read.Wittgenstein.run", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.next"]}
+{"calls": [], "kind": "theorem", "line": 247, "name": "Read.Wittgenstein.school", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 226, "name": "Read.Wittgenstein.shared", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 162, "name": "Read.Wittgenstein.shelf", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 307, "name": "Read.Wittgenstein.signal", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 320, "name": "Read.Wittgenstein.sky", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Paint"]}
+{"calls": [], "kind": "theorem", "line": 50, "name": "Read.Wittgenstein.slabs", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.pack"]}
+{"calls": [], "kind": "theorem", "line": 351, "name": "Read.Wittgenstein.sleeping", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 70, "name": "Read.Wittgenstein.squares", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Tile", "Read.Wittgenstein.grid"]}
+{"kind": "def", "line": 362, "name": "Read.Wittgenstein.turn4", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Point4"]}
 {"calls": [], "kind": "theorem", "line": 6, "name": "Read.Wittgenstein.twice", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.hasDegree"]}
-{"kind": "def", "line": 189, "name": "Read.Wittgenstein.twoPlaces", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"calls": ["Read.Wittgenstein.escape"], "kind": "theorem", "line": 284, "name": "Read.Wittgenstein.unfinished", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.evade"]}
-{"calls": [], "kind": "theorem", "line": 291, "name": "Read.Wittgenstein.visible", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "def", "line": 331, "name": "Read.Wittgenstein.wash", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Paint"]}
-{"calls": [], "kind": "theorem", "line": 137, "name": "Read.Wittgenstein.wood", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "def", "line": 190, "name": "Read.Wittgenstein.twoPlaces", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"calls": ["Read.Wittgenstein.escape"], "kind": "theorem", "line": 285, "name": "Read.Wittgenstein.unfinished", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.evade"]}
+{"calls": [], "kind": "theorem", "line": 292, "name": "Read.Wittgenstein.visible", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
+{"kind": "def", "line": 332, "name": "Read.Wittgenstein.wash", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Paint"]}
+{"calls": [], "kind": "theorem", "line": 138, "name": "Read.Wittgenstein.wood", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
 {"kind": "structure", "line": 82, "name": "Recheck.AnalectsStudy.Left", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
 {"kind": "def", "line": 87, "name": "Recheck.AnalectsStudy.Left.has", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Left", "Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.stage"]}
 {"kind": "inductive", "line": 41, "name": "Recheck.AnalectsStudy.Provision", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
@@ -9697,6 +9697,7 @@
 {"calls": [], "kind": "theorem", "line": 192, "name": "Roundtrip.Hume.adamWithoutExperience", "path": "chapters/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 107, "name": "Roundtrip.Hume.chainOfEnds", "path": "chapters/Hume.lean", "terms": ["Roundtrip.Hume.Pursuit"]}
 {"calls": [], "kind": "theorem", "line": 262, "name": "Roundtrip.Hume.concernForEnds", "path": "chapters/Hume.lean", "terms": []}
+{"calls": ["Roundtrip.Hume.concernForEnds"], "kind": "theorem", "line": 271, "name": "Roundtrip.Hume.concernForHumanHappiness", "path": "chapters/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 94, "name": "Roundtrip.Hume.conditionsOfJustice", "path": "chapters/Hume.lean", "terms": []}
 {"kind": "def", "line": 136, "name": "Roundtrip.Hume.covered", "path": "chapters/Hume.lean", "terms": []}
 {"kind": "def", "line": 78, "name": "Roundtrip.Hume.customary", "path": "chapters/Hume.lean", "terms": []}
@@ -9716,7 +9717,6 @@
 {"calls": [], "kind": "theorem", "line": 18, "name": "Roundtrip.Hume.passionAndJudgment", "path": "chapters/Hume.lean", "terms": []}
 {"kind": "def", "line": 75, "name": "Roundtrip.Hume.regular", "path": "chapters/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 89, "name": "Roundtrip.Hume.residualForce", "path": "chapters/Hume.lean", "terms": []}
-{"calls": ["Roundtrip.Hume.concernForEnds"], "kind": "theorem", "line": 271, "name": "Roundtrip.Hume.sharedAssessment", "path": "chapters/Hume.lean", "terms": []}
 {"kind": "def", "line": 137, "name": "Roundtrip.Hume.sole", "path": "chapters/Hume.lean", "terms": []}
 {"kind": "def", "line": 218, "name": "Roundtrip.Hume.successes", "path": "chapters/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 32, "name": "Roundtrip.Hume.traceOught", "path": "chapters/Hume.lean", "terms": ["Roundtrip.Hume.Cited"]}
@@ -10053,8 +10053,8 @@
 {"calls": [], "kind": "theorem", "line": 392, "name": "Scope.Frege.altered_roots", "path": "systems/arguments/Frege.lean", "terms": []}
 {"calls": ["Read.Hegel.doubled"], "kind": "theorem", "line": 404, "name": "Scope.Hegel.altered_doubled", "path": "systems/arguments/Hegel.lean", "terms": ["Read.Hegel.Demand"]}
 {"calls": [], "kind": "theorem", "line": 410, "name": "Scope.Hegel.altered_relief", "path": "systems/arguments/Hegel.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 297, "name": "Scope.Hume.altered_otherSource", "path": "systems/arguments/Hume.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 303, "name": "Scope.Hume.altered_rowers", "path": "systems/arguments/Hume.lean", "terms": []}
+{"calls": ["Read.Hume.otherSource"], "kind": "theorem", "line": 297, "name": "Scope.Hume.altered_otherSource", "path": "systems/arguments/Hume.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 302, "name": "Scope.Hume.altered_rowers", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 502, "name": "Scope.Husserl.altered_elapsed", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.still"]}
 {"calls": [], "kind": "theorem", "line": 508, "name": "Scope.Husserl.altered_norm", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.required"]}
 {"calls": [], "kind": "theorem", "line": 403, "name": "Scope.Kant.altered_franchise", "path": "systems/arguments/Kant.lean", "terms": []}
@@ -10074,8 +10074,8 @@
 {"calls": [], "kind": "theorem", "line": 593, "name": "Scope.Velleman.altered_reinforcement", "path": "systems/arguments/Velleman.lean", "terms": []}
 {"calls": ["Read.Weatherson.exchangeLoss"], "kind": "theorem", "line": 832, "name": "Scope.Weatherson.altered_caprice", "path": "systems/arguments/Weatherson.lean", "terms": ["Read.Weatherson.Permits"]}
 {"calls": [], "kind": "theorem", "line": 838, "name": "Scope.Weatherson.altered_jelly", "path": "systems/arguments/Weatherson.lean", "terms": ["Read.Weatherson.Count", "Read.Weatherson.Peak", "Read.Weatherson.blend", "Read.Weatherson.symmetric"]}
-{"calls": [], "kind": "theorem", "line": 391, "name": "Scope.Wittgenstein.altered_diary", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.reliable"]}
-{"calls": ["Read.Wittgenstein.pupil"], "kind": "theorem", "line": 385, "name": "Scope.Wittgenstein.altered_pupil", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.run"]}
+{"calls": [], "kind": "theorem", "line": 392, "name": "Scope.Wittgenstein.altered_diary", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.reliable"]}
+{"calls": ["Read.Wittgenstein.pupil"], "kind": "theorem", "line": 386, "name": "Scope.Wittgenstein.altered_pupil", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.run"]}
 {"kind": "inductive", "line": 31, "name": "SystemChapters.Respect", "path": "systems/ChapterTests.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 96, "name": "SystemChapters.changingSellers", "path": "systems/ChapterTests.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 57, "name": "SystemChapters.finiteLists", "path": "systems/ChapterTests.lean", "terms": []}

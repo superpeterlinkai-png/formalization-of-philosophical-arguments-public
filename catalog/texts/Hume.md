@@ -58,13 +58,13 @@ David Hume · A Treatise of Human Nature · [II.iii.3, ¶¶5–6 (T 2.3.3.5–6)
 
 [逐条核读](../../corpus/notes/entries/20-Hume.md#hum-002) · [本章](../../corpus/systems/Hume.md)
 
-A passion can accompany a false supposition about an object or a mistake about the means to an end. Hume locates the error in the accompanying judgment. The first premise makes those grounds exhaustive for calling the passion unreasonable, a use of the term Hume himself qualifies.
+A passion can accompany the mistaken supposition that an object exists or a mistake about the means to an end. Hume locates the error in the accompanying judgment. The first premise makes those grounds exhaustive for calling the passion unreasonable, a use of the term Hume himself qualifies.
 
 > means insufficient for the end
 
 *Conditional inference*
 
-U unreasonable passion · S accompanying judgment · F false supposition · M ineffective means
+U unreasonable passion · S accompanying judgment · F supposing a nonexistent object to exist · M ineffective means
 
 **Formal logic**
 
@@ -75,7 +75,7 @@ S(j) ⟶ ¬ F(j) ∧ ¬ M(j)) ⟶ ¬ U
 
 **Back-translation**
 
-Suppose that calling the passion unreasonable requires some accompanying judgment to involve a false supposition or a mistake about means. If each accompanying judgment avoids both mistakes, that charge fails.
+Suppose that calling the passion unreasonable requires some accompanying judgment to involve a mistake about the existence of its object or a mistake about means. If each accompanying judgment avoids both mistakes, that charge fails.
 
 **Scope of the reconstruction**
 
@@ -901,45 +901,43 @@ theorem concernForEnds {A Z : Type} (U : A → Z → Prop) (C : Z → Prop) (P :
 
 ## HUM-023
 
-**Agreement about tendencies and disagreement in preference**
+**Concern for the happiness of mankind**
 
-David Hume · An Enquiry Concerning the Principles of Morals · [Appendix I, same paragraph on reason and humanity](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=a%20preference%20to%20the%20useful>)
+David Hume · An Enquiry Concerning the Principles of Morals · [Appendix I, ¶3 (M App1.3, SBN 286)](<https://www.gutenberg.org/cache/epub/4320/pg4320.txt#:~:text=a%20feeling%20for%20the%20happiness%20of%20mankind>)
 
 [逐条核读](../../corpus/notes/entries/20-Hume.md#hum-023) · [本章](../../corpus/systems/Hume.md)
 
-Hume assigns the discernment of tendencies to reason and the preference for public benefit to humanity. The comparison introduces a second observer indifferent to every end served by an action. Given the first observer’s preference on grounds of utility, the difference can be traced to an end that matters to that observer.
+Hume first says that indifference to an end would leave us indifferent to the means. He goes on to identify the ends towards which virtue and vice tend as human happiness and misery. The positive case here uses his identification of the benefit in view. The first step alone did not specify the end.
 
-> a preference to the useful
+> a feeling for the happiness of mankind
 
-*Comparison of observers*
+*Conditional reconstruction of the favourable judgment*
 
-U common assessment of tendencies · C, D concern for ends · P, Q preferences on grounds of utility · a action
+U ends considered in assessing an action’s usefulness · C concern for the end · H an aspect of human happiness · P preference on grounds of utility · a action under consideration
 
 Uses [HUM-022](#hum-022)
 
 **Formal logic**
 
 ```text
-∀ (A Z : 𝒰) (U : A → Z → Prop) (C D : Z → Prop) (P Q : A → Prop) (a : A), (∀ x, (∀
-z, U(x,z) ⟶ ¬ C(z)) ⟶ ¬ P(x)) ⟶ (∀ x, (∀ z, U(x,z) ⟶ ¬ D(z)) ⟶ ¬ Q(x)) ⟶ P(a) ⟶ (∀
-z, U(a,z) ⟶ ¬ D(z)) ⟶ (∃ z, U(a,z) ∧ C(z) ∧ ¬ D(z)) ∧ P ≠ Q
+∀ (A Z : 𝒰) (U : A → Z → Prop) (C H : Z → Prop) (P : A → Prop) (a : A), (∀ x, (∀ z,
+U(x,z) ⟶ ¬ C(z)) ⟶ ¬ P(x)) ⟶ (∀ z, U(a,z) ⟶ H(z)) ⟶ P(a) ⟶ ∃ z, U(a,z) ∧ H(z) ∧ C(z)
 ```
 
 **Back-translation**
 
-Two observers agree about which ends each action tends to promote. Each withholds a utility-based preference for an action when indifferent to all those ends. Suppose the first prefers one action on grounds of utility while the second is indifferent to every end it tends to promote. Some such end matters to the first and leaves the second indifferent, and their utility-based preferences differ.
+Suppose that indifference to every relevant end of an action precludes preferring it for its utility. Suppose also that the ends considered in the favourable assessment of this action all pertain to human happiness. If we prefer it for its utility, at least one of the ends it tends to promote is an aspect of human happiness that matters to us.
 
 **Scope of the reconstruction**
 
-The first observer’s preference is supplied. The disagreement illustrates the role of concern without reducing moral appraisal to disagreement between observers.
+The restriction to the ends in view is interpretive. It leaves incidental effects open. The proof treats only the favourable judgment. Hume also speaks of resentment of human misery and gives humanity a role in discriminating between tendencies.
 
-[Lean 4 · sharedAssessment](../../corpus/chapters/Hume.lean#L271)
+[Lean 4 · concernForHumanHappiness](../../corpus/chapters/Hume.lean#L271)
 
 ```lean
-theorem sharedAssessment {A Z : Type} (U : A → Z → Prop) (C D : Z → Prop)
-    (P Q : A → Prop) (a : A)
-    (i : ∀ x, (∀ z, U x z → ¬ C z) → ¬ P x)
-    (j : ∀ x, (∀ z, U x z → ¬ D z) → ¬ Q x)
-    (p : P a) (d : ∀ z, U a z → ¬ D z) :
-    (∃ z, U a z ∧ C z ∧ ¬ D z) ∧ P ≠ Q
+theorem concernForHumanHappiness {A Z : Type} (U : A → Z → Prop) (C H : Z → Prop)
+    (P : A → Prop) (a : A)
+    (indifferent : ∀ x, (∀ z, U x z → ¬ C z) → ¬ P x)
+    (benefit : ∀ z, U a z → H z) (prefers : P a) :
+    ∃ z, U a z ∧ H z ∧ C z
 ```

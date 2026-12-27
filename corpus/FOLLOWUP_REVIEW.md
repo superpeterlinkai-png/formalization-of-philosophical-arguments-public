@@ -8,7 +8,7 @@
 
 表中每项取截至本轮最后一份有两次判读的题面。原有编号的 4,737 条，中国哲学三章的 157 条，十七篇的 548 条对读，校记中的 1,211 条证明，正文检验和莱布尼茨附证的 39 条，均按不同的命题编号或声明计数。一处材料可引出多项证明，不能用这个分母数原典段落。
 
-合计 6,692 项，6,683 项两次都判中文和公式相符（99.87%）。有 9 项至少一次判有差异或存疑。之后另有 92 项的中文或符号说明发生过变化，其中 38 个位置已更换命题。8 项新增证明未收入这些题本。原来的判断只对应当时的题面。
+合计 6,692 项，6,683 项两次都判中文和公式相符（99.87%）。有 9 项至少一次判有差异或存疑。之后另有 134 项的中文或符号说明发生过变化，其中 44 个位置已更换命题。8 项新增证明未收入这些题本。原来的判断只对应当时的题面。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -128,6 +128,64 @@ Z04-095　有差异　两次增益都固定取单噪声 false，中文未交代�
 Z11-064　一致　两个增益在闭区间 \[−h,h\] 检验，面积比较换成 \[−a,a\]，减 y、加 y 两式都是 a 侧严格较小。
 
 现行回译　在只有一方信号带噪声的模型中，取整数 k、h、a、b，令 k\>0、a\<b≤h≤9k 且 8h≤9a。对方偏移 y 位于 −h 到 h 之间时，人的切换点由 b 改到 a 和由 −b 改到 −a 都严格获益。若 y 位于 −a 到 a 之间，则配合差额的累积面积在 a−y 处小于 b−y 处，在 a+y 处也小于 b+y 处。偏移取整数，两个区间都含端点。
+
+**[HUM-002](notes/entries/20-Hume.md#hum-002)**
+
+~~~text
+∀ (J : 𝒰) (U : Prop) (S F M : J → Prop), (U ⟶ ∃ j, S(j) ∧ (F(j) ∨ M(j))) ⟶ (∀ j, S(j) ⟶ ¬ F(j) ∧ ¬ M(j)) ⟶ ¬ U
+~~~
+
+所读回译　假定要说这种激情不合理，至少须有一个伴随它的判断出错，或误设事实，或误以为所选手段足以达成目的。若每个伴随的判断都避开了这两种错误，便不能说这种激情不合理。
+
+题面符号　U unreasonable passion · S accompanying judgment · F false supposition · M ineffective means
+
+N18-135　一致　不合理要求某个伴随判断犯两类错误之一，而逐个判断都同时避开二者，故不存在所需见证。
+
+N35-041　一致　不合理须有同一伴随判断犯两错之一，逐个排除两错就否定这种不合理性。
+
+现行回译　假定要说这种激情不合理，至少须有一个伴随它的判断出错，或误以为并不存在的对象确实存在，或误以为所选手段足以达成目的。若每个伴随的判断都避开了这两种错误，便不能说这种激情不合理。
+
+**[Read.Carnap.closure](systems/parallel/Carnap.md#closure)**
+
+~~~text
+∀ {S : Type} (A B : S → Prop) (R : S → S → S → Prop) (q : S), Derivable A B R q ↔ ∀ K : S → Prop, (∀ x, A x → K x) → (∀ x, B x → K x) → (∀ x y z, R x y z → K x → K y → K z) → K q
+~~~
+
+所读回译　可从原句和前提出发按规则得到 q，当且仅当每个含原句、含前提、对一步规则封闭的类都收 q。前提为空就只从原句出发。
+
+T03-004　一致　q 可导恰指每个含原句和前提且对二前件规则封闭的类都含 q。前提为空时，包含前提的条件自动满足。
+
+T09-078　一致　每个候选类都须包含两类起点并对二前提规则封闭。属于所有这样的类等价于可推导，前提为空时相应要求自动满足。
+
+现行回译　能从初始句和前提出发按规则得到 q，恰好等于每个含初始句和前提、对一步规则封闭的类都收 q。前提为空就只从初始句出发。
+
+**[Read.Carnap.rebuild](systems/parallel/Carnap.md#rebuild)**
+
+~~~text
+∀ {B F : Type} (S : B → F → Prop) (b : B) (f : F), (Ramsey S b ∧ Bridge S b f) ↔ S b f
+~~~
+
+所读回译　存在某种合适扩充，且一旦有这种扩充当前解释就满足理论。这两项合起来等价于当前解释满足理论。
+
+T01-069　一致　第一项只要求存在一个合适扩充，第二项据此推出当前解释也合适，反过来当前解释本身可作扩充见证。
+
+T08-082　一致　Ramsey 要求存在合适扩充，Bridge 从该存在推出当前满足。反向用当前解释本身就能见证存在。
+
+现行回译　在同一份观察解释和理论解释下，R 与 A\_T 合取恰与 TC 同真同假。
+
+**[Read.Carnap.switchLaw](systems/parallel/Carnap.md#switchlaw)**
+
+~~~text
+∀ {S : Type} (A L E : S → Prop) (R : S → S → S → Prop) (p : S), Derivable A (fun s => E s ∨ L s) R p ↔ Derivable (fun s => A s ∨ L s) E R p
+~~~
+
+所读回译　固定数学原句、物理定律、测量记录和规则，物理定律作前提或作原句，能推到同样的句子。
+
+T05-043　一致　两边只把定律从记录一侧移到原句一侧，规则照旧，对任意结论可推导性双向一致。
+
+T09-021　一致　左侧把定律并入记录作前提，右侧并入原句。两类起点都可直接用，推导规则与待推句保持相同。
+
+现行回译　固定数学初始句、物理定律、测量记录和规则，物理定律作前提或作初始句，能推出同样的句子。
 
 **[Read.Frege.cato](systems/parallel/Frege.md#cato)**
 
@@ -758,6 +816,454 @@ T01-089　一致　固定的三只扣一次，差等于批数减一之后再乘�
 T10-095　一致　收入扣除两类支出，差额为批数减一后再乘三。差额为正恰在批数大于一，一批和两批分别得到零和三。
 
 现行回译　每批十五先令，扣去每批的十二和整日只付一次的三，余额等于批数减一再乘三。超过一批才有正余额。一批恰好补回预付，两批多出三先令。
+
+**[Read.Russell.inventory](systems/parallel/Russell.md#inventory)**
+
+~~~text
+∀ {X : Type} (L : X → Prop), (∀ P : X → Prop, (∀ i, L i → P i) → ∀ i, P i) ↔ ∀ i, L i
+~~~
+
+所读回译　可以把每个在清单中逐项成立的条件都推广到全域，恰当清单没有遗漏。
+
+T02-003　一致　左侧把清单上成立的任意谓词推广到全域，取清单谓词自身便得右侧的无遗漏条件。
+
+T09-059　一致　推广规则遍及所有谓词，故可用入选清单这一条件本身推出全域入选。若本无遗漏，逐项成立就已覆盖全域。
+
+现行回译　清单里逐项成立的每个条件都能推广到全域，当且仅当清单已列尽。
+
+**[Read.Wittgenstein.boxes](systems/parallel/Wittgenstein.md#boxes)**
+
+~~~text
+∀ {I B A Y : Type} (g : (I → Option B) → A → Y), (∀ u v a, g u a = g v a) → ∃ f : A → Y, (∀ u a, g u a = f a) ∧ ∀ h : A → Y, (∀ u a, g u a = h a) → ∀ a, h a = f a
+~~~
+
+所读回译　若改变所有人的盒中物都不改玩法，就有唯一的逐项结果函数可以略去整栏盒内资料。
+
+T05-088　一致　固定玩法项后任换整栏盒中资料结果不变，存在略去该栏的函数，且任何另一表示都与它逐点相等。
+
+T12-017　一致　固定玩法参数时任换盒内资料都同值，故可略去盒内资料。任何同样复现结果的函数都与所取函数逐项相同。
+
+现行回译　若任意改变各人盒中物都不改结果，就有一个函数只取余下的输入并给出同样的结果。任何其他满足这一要求的函数都与它逐项相同。
+
+**[Read.Wittgenstein.contextLevels](systems/parallel/Wittgenstein.md#contextlevels)**
+
+~~~text
+∀ n : Nat, 0 < n → ∃ w g light dim : Nat, g < w ∧ dim < light ∧ g * light = w * dim ∧ g = n ∧ 0 < dim
+~~~
+
+所读回译　给定一个正灰度，可选更高的白度与两档正照明，使灰乘强光与白乘弱光相等。
+
+T06-031　一致　先给正灰度再选白度与两档光照，白度较高、强光大于正的弱光，两项指定乘积相等。
+
+T09-041　一致　灰度必须等于所给正数，白度严格更高。弱光为正且低于强光，灰配强光的乘积恰等于白配弱光。
+
+现行回译　任给正整数 n 作灰色表面的数值，能选更高的白色表面数值和一强一弱两档正照明，使灰乘强光与白乘弱光相等。
+
+**[Read.Wittgenstein.diagonal](systems/parallel/Wittgenstein.md#diagonal)**
+
+~~~text
+∀ {X : Type} (F : X → X → Prop), (∃ a b, F a b) ↔ twoPlaces F ∨ ∃ c, F c c
+~~~
+
+所读回译　允许重复取值的存在断言相当于有异物成对满足条件，或有同一物独占两处满足条件。
+
+T04-094　一致　任一满足关系的有序对按两项是否相同分为异物配对和同物重复。两类中的任一见证也都满足原存在式。
+
+T07-069　一致　原来的两个存在量词允许见证重合。分开看就得到一对不同对象满足关系，或某对象与自身满足关系。
+
+现行回译　有两个可重复取值的位置满足关系 F，等价于有不同对象填满两处而满足 F，或有同一对象填满两处而满足 F。
+
+**[Read.Wittgenstein.diary](systems/parallel/Wittgenstein.md#diary)**
+
+~~~text
+∀ {T : Type} (e b : T → Prop), reliable e b → (∃ i, e i) → (∃ r : T → Prop, ∀ i, e i → r i ∧ b i) ∧ (∃ r : T → Prop, ∀ i, e i → ¬ r i ∧ b i) ∧ ∃ i, e i ∧ b i
+~~~
+
+所读回译　至少记过一次，且每次记录都有血压上升。给这批记录另添一栏，次次标成「认对」或次次标成「认错」，血压上升的记录都还在。
+
+T01-077　一致　两种标注分开选择，分别使全部记录标对或标错。原记录非空且每次血压都升，故仍有上升记录。
+
+T08-029　一致　记录非空且都伴随升压。两种标记分别在所有记录上为真和为假，都保留了升压这一共同事实。
+
+现行回译　至少记过一次，且每次记录都有血压上升。给这批记录另添一栏，每次标「认对」或每次标「认错」都保留了上升的结果，且至少有一次记录与上升同时出现。
+
+**[Read.Wittgenstein.dictionary](systems/parallel/Wittgenstein.md#dictionary)**
+
+~~~text
+indexA 1 = some 1 ∧ indexF 1 = some 2 ∧ indexF 2 = some 3 ∧ indexW 1 = some 2 ∧ indexW 2 = some 1 ∧ indexW 3 = some 3 ∧ ¬ ∃ o : Nat → Option Nat, o 1 = some 1 ∧ o 1 = some 2
+~~~
+
+所读回译　从零计位。第二位按字母放 Altar，按两种并族办法放 Alter。纯并族把 Altertum 接在它后面，实表抽样把 Altar 放在这两者之间。同一位置无法兼收两个不同编号。
+
+T06-068　一致　字母表第二位为编号一，两并族表均为二。编号三在纯并族中紧随二，实表中间插入一，单一位置也不能兼取一和二。
+
+T08-052　一致　从零编号，字母表第二位为 1，两种并族表自第二位起分别为 2、3 和 2、1、3，单值位置不能兼取 1、2。
+
+现行回译　位置从零计。第二位按字母放 Altar，按词族或照实表摘录都放 Alter。纯按词族，第三位接 Altertum。实表摘录的第三、四位分别是 Altar 和 Altertum。第二位无法同时放两个不同编号。
+
+**[Read.Wittgenstein.discriminate](systems/parallel/Wittgenstein.md#discriminate)**
+
+~~~text
+∀ {I W : Type} (P : I → W → Bool) (F : (I → Bool) → Bool) (a b : W), distinction (fun w => F (fun i => P i w)) a b → ∃ i, distinction (P i) a b
+~~~
+
+所读回译　只要复合判断分开两种情形，就至少有一项输入判断分开这两种情形。
+
+T05-003　一致　复合输出在同一对情形上不同，结论只需某个输入在这对情形上取值不同。
+
+T11-086　一致　若每项输入在这两种情形下都相同，同一函数的输出也相同，所以输出有别就要有一项输入有别。
+
+现行回译　任取两种情形，复合命题若能用真假分开两者，至少有一个自项已经能这样分开它们。
+
+**[Read.Wittgenstein.escape](systems/parallel/Wittgenstein.md#escape)**
+
+~~~text
+∀ A : Nat → Nat → Bool, ∀ i, evade A i ≠ A i i ∧ evade A ≠ A i
+~~~
+
+所读回译　给定整张表，取第 i 行第 i 格的反值为新列的第 i 项。对任一指定行，就在这一位不合，整列也不等于该行。
+
+T01-091　一致　对每一行，取反的对角格恰给出新列与该行不等的具体位置，从而二者整列不等。
+
+T12-081　一致　新列第 i 项取对角格的布尔反值，在这一项上必与第 i 行相异，因而对每一行都有整列不相等的根据。
+
+现行回译　给定整张表，取第 i 行第 i 格的反值作为新序列的第 i 项。任给一行，两者就在这一位不同，所以新序列也不同于该行。
+
+**[Read.Wittgenstein.exactlyOne](systems/parallel/Wittgenstein.md#exactlyone)**
+
+~~~text
+∀ {X : Type} (P : X → Prop), (∃ c, P c ∧ ∀ z, P z → z = c) ↔ ((∃ x, P x) ∧ ¬ twoPlaces (fun x y => P x ∧ P y))
+~~~
+
+所读回译　恰有一项合格，等于至少一项合格，另找不到不同的两项都合格。
+
+T06-050　一致　右侧先保证存在合格项，再排除由两个不同合格项构成的有序对，合起来正是左侧的存在且唯一。
+
+T11-070　一致　twoPlaces 要求两个位置所填对象相异。排除两个不同的合格者再加上存在性，恰得唯一合格者。
+
+现行回译　恰有一个对象满足 P，等价于至少有一项满足 P，并且找不到两项不同的对象都满足 P。
+
+**[Read.Wittgenstein.family](systems/parallel/Wittgenstein.md#family)**
+
+~~~text
+(∀ i j, ∃ k, feature i k ∧ feature j k) ∧ ¬ ∃ k, ∀ i, feature i k
+~~~
+
+所读回译　给三个对象各去掉同号特征，任意两项仍有共享特征，却没有一项所列特征贯穿全体。
+
+T03-093　一致　三项各缺同号特征，任意两项可取一个异于双方的编号。每个特征又被同号对象排除，故无全体共有者。
+
+T12-040　一致　对象只缺同号特征。三个编号中总能找到有别于指定两个对象号的编号，但任一特征都会被同号对象排除。
+
+现行回译　给三个对象各去掉同号特征。任选两个仍有一项共同特征，三者却没有一项所列特征全都具备。
+
+**[Read.Wittgenstein.floorTiles](systems/parallel/Wittgenstein.md#floortiles)**
+
+~~~text
+rect 15 18 = 270 ∧ rect 18 15 = 270 ∧ ∃ i j, rect i j = 270 ∧ i ≠ 15 ∧ i ≠ 18
+~~~
+
+所读回译　两边相乘得二百七十，换序也如此，另有不同边长也给出同一数量。
+
+T01-034　一致　题给的十五与十八交换次序仍乘得二百七十，另一组的首边排除这两个数，因而确为不同边长。
+
+T10-007　一致　题中的两边为十五和十八。新乘积仍为二百七十，第一边排除原来的两个数，因而换序不算新例。
+
+现行回译　十五乘十八与十八乘十五都得二百七十。还能找到两个自然数相乘也得二百七十，其中第一个既非十五也非十八。
+
+**[Read.Wittgenstein.glass](systems/parallel/Wittgenstein.md#glass)**
+
+~~~text
+(∀ c : Paint, c = Paint.white ∨ c = Paint.black → wash c = c) ∧ (∀ c, wash c = Paint.white ∨ wash c = Paint.black ∨ wash c = Paint.grey) ∧ (∃ c, wash c ≠ c)
+~~~
+
+所读回译　一张四色表可以保持纯白、纯黑两项不动，让所有输出都只剩黑白灰，并有一项真的改变。
+
+T01-024　一致　四色中的蓝被改成灰，白黑保持原色，所以输出只含白黑灰且至少发生一次改变。
+
+T12-016　一致　洗色表将蓝改成灰，白和黑各自不变。四种输入的输出都在黑白灰内，也有确实改色的实例。
+
+现行回译　一张四色表可保持白、黑两项不动，输出只有黑、白、灰，并且至少一色发生改变。
+
+**[Read.Wittgenstein.glove](systems/parallel/Wittgenstein.md#glove)**
+
+~~~text
+(∀ p q : Point4, distance4 (turn4 p) (turn4 q) = distance4 p q) ∧ (∀ x y z : Int, turn4 (turn4 (x,y,z,0)) = (x,y,-z,0) ∧ (z ≠ 0 → (turn4 (x,y,z,0)).2.2.2 ≠ 0))
+~~~
+
+所读回译　在第三和第四坐标构成的平面中转四分之一周，保持每对整点的距离平方。原空间中的点转两回便回到原空间，第三坐标变号。若它起初非零，转完第一回时已经离开原空间。
+
+T06-078　一致　第三、四坐标作四分之一周旋转且保距，第四坐标初为零时转两次得第三坐标取负，初始第三坐标非零则一次即离开。
+
+T07-021　一致　后两坐标从 (z,w) 变为 (−w,z)，保持平方距离。从 (z,0) 出发，一转得 (0,z)，再转得 (−z,0)。
+
+现行回译　在第三和第四坐标构成的平面中转四分之一周，保持每对整点的距离平方。原空间中的点转两回便回到原空间，第三坐标变号。若它起初非零，转完第一回就离开了原空间。
+
+**[Read.Wittgenstein.intermediates](systems/parallel/Wittgenstein.md#intermediates)**
+
+~~~text
+∀ n : Nat, 0 < n → ∃ d : Nat → Nat × Nat, d 0 = (1,1) ∧ d n = (n+1,1) ∧ (∀ i, (d (i+1)).1 = (d i).1 + 1) ∧ ∃ t : Bool → Nat → Nat, t true 0 < t true n ∧ t false n < t false 0
+~~~
+
+所读回译　对任一正整数 n，能排出一列半轴长度。第 0 项为（1，1），第 n 项为（n＋1，1），沿序列每走一步第一项长度就加一。另可配上两套年表，一套把起点放在第 n 项之前，另一套把它放在第 n 项之后。
+
+T05-065　一致　第零项和第 n 项的半轴对及第一坐标逐步加一均一致，两套年表仅对这两项规定相反先后。
+
+T10-055　一致　序列起点和第 n 项的两轴均已指定，中间仅要求第一轴逐步加一。两套年表分别正排和倒排这两个端点。
+
+现行回译　对任一正整数 n，可以列出一串半轴数对。第零项为（1，1），第 n 项为（n＋1，1），每一步第一项的长度加一。另配两套年表，分别使第零项早于、晚于第 n 项。
+
+**[Read.Wittgenstein.noneOrJust](systems/parallel/Wittgenstein.md#noneorjust)**
+
+~~~text
+∀ {X : Type} (P : X → Prop) (c : X), (∀ x, P x → x = c) ↔ (((∃ x, P x) → P c) ∧ ¬ twoPlaces (fun x y => P x ∧ P y))
+~~~
+
+所读回译　凡合格的都是 c，等价于若有合格者则 c 合格，并且找不到两个不同的合格者。
+
+T03-066　一致　凡合格者皆为 c 容许无人合格。有实例时 c 必合格，排除两个不同的合格者就能反推全都等于 c。
+
+T09-053　一致　有合格者时须包括 c，且不能有互异的两名合格者，合起来恰使凡合格者都等于 c，也容许无人合格。
+
+现行回译　凡满足 P 的都是 c，恰好等于若有对象满足 P 则 c 满足 P，同时没有两个不同的对象都满足 P。
+
+**[Read.Wittgenstein.onePlace](systems/parallel/Wittgenstein.md#oneplace)**
+
+~~~text
+(∃ a b : Unit, a = b) ∧ ¬ twoPlaces (fun a b : Unit => a = b)
+~~~
+
+所读回译　在单对象域上两处都填该对象就可满足相等，规定两处必须填异物则不能。
+
+T04-060　一致　单元素域里两个位置可以同取唯一元素，故相等可满足。另加两位置取值相异的要求后就没有见证。
+
+T11-074　一致　单对象可在两个位置重复使用而相等。要求两处必须取不同对象时，便没有符合的填法。
+
+现行回译　在只有一个对象的论域里，存在一对相等的取值。若要求两次取值不同，便找不到这样的对。
+
+**[Read.Wittgenstein.poles](systems/parallel/Wittgenstein.md#poles)**
+
+~~~text
+∀ {W : Type} (p : W → Bool) (v w : W), (distinction (fun t => !(p t)) v w ↔ distinction p v w) ∧ p v ≠ !(p v)
+~~~
+
+所读回译　原句在两种情况给不同真值，否定句也给不同真值，反过来也一样。但每一处的真值恰好相反。
+
+T03-036　一致　否定前后，两处取值相异这一关系等价。对任意单独一处，原真值又与否定所得的值相反。
+
+T09-011　一致　两处原值有别恰在两处否定值有别时成立。任取一处，其布尔值又与自身否定相异。
+
+现行回译　任给两种情形，原句在其间取得不同真值，当且仅当否定句也取得不同真值。在每一种情形下，原句和否定句的真值相反。
+
+**[Read.Wittgenstein.pupil](systems/parallel/Wittgenstein.md#pupil)**
+
+~~~text
+(∀ i, i ≤ 500 → run i = 2*i) ∧ (∀ j, j ≤ 250 → run (500+j) = 1000 + 4*j) ∧ run 751 = 2006
+~~~
+
+所读回译　从零开始，至第五百步为二倍步数。接下来二百五十步每次加四，到两千后第一步加六。
+
+T03-073　一致　前段在第 500 步达到 1000，此后 250 步每步加四而至 2000，第 751 步的 2006 正多六。
+
+T11-042　一致　前五百步每次加二至一千，接着二百五十步每次加四至两千，第七百五十一步明确给出两千零六。
+
+现行回译　从零开始，到第五百步为止，每步所得为步数的两倍。接下来二百五十步每次加四。到两千后第一步加六，得到两千零六。
+
+**[Read.Wittgenstein.rain](systems/parallel/Wittgenstein.md#rain)**
+
+~~~text
+∃ rainAt : Bool → Nat → Prop, (∀ t, ∃ s, t < s ∧ rainAt true s) ∧ (∀ s, rainAt true s ↔ rainAt false s) ∧ ¬ rainAt true 0
+~~~
+
+所读回译　可以每次仪式后某时有雨，且举行和不举行在所有时刻的天气都一样，并有一时确实无雨。
+
+T03-030　一致　同一雨况安排中，每个时刻之后都有雨，举行与未举行两者逐时降雨情况相同，并在时刻零给出无雨实例。
+
+T11-013　一致　任一时刻之后均有雨，两个方案在每一时刻降雨与否相同。公式用零时见证中文所说的一时无雨。
+
+现行回译　可给出两份天气记录。第一份从任一时刻往后都能找到下雨的时候，第零时刻却没有雨。第二份在每个时刻都与第一份相同。
+
+**[Read.Wittgenstein.report](systems/parallel/Wittgenstein.md#report)**
+
+~~~text
+(∀ s : Bool → Bool, (∀ a b, s a = s b → a = b) → ∀ t a b, s a = t → s b = t → a = b) ∧ ∃ a b : Bool, id a = (!b) ∧ a ≠ b
+~~~
+
+所读回译　用同一套一一可辨的二色报告规则，同一句答语只合一种颜色。若可换成对调编码，同句也能配不同色。
+
+T06-027　一致　同一个单射编码下答语相同就要求颜色相同，改用恒等与取反两套编码则有不同颜色对应同一答语。
+
+T09-037　一致　同一单射下输出相同就迫使输入相同。换用原码和反码，两种不同颜色可给出同一句答语。
+
+现行回译　同一套能区分两色的编码下，同一答语只能对应一种颜色。改用恰好对调的编码，则能让不同颜色产生相同答语。
+
+**[Read.Wittgenstein.rows](systems/parallel/Wittgenstein.md#rows)**
+
+~~~text
+∀ u v : Bool, (∃ c, row c = (u,v)) ↔ ¬ (u = true ∧ v = true)
+~~~
+
+所读回译　用红、蓝、其他三个标签，能够读出的红蓝真值对恰好是除两真之外的三行。
+
+T04-056　一致　红、蓝、其他依次给出真假、假真、假假。存在读出某行的标签恰好等价于该行不同时取真。
+
+T11-069　一致　红、蓝、其他依次给出真假、假真、假假，任何标签都不会同时是红和蓝，恰缺两真一行。
+
+现行回译　从红、蓝、其他三个标签能读出的红蓝真值对，恰好是红真蓝假、红假蓝真、两者都假。
+
+**[Read.Wittgenstein.school](systems/parallel/Wittgenstein.md#school)**
+
+~~~text
+∃ first peer : Bool → Bool → Bool, (∀ w i, (first w i || peer w (!i)) = true) ∧ (∀ i, first true i ≠ first false i) ∧ (∀ w i, peer w i = first w i)
+~~~
+
+所读回译　两名学生只有一位会写，也恰是他会改。在两种班况下能写对的人互换，改后两张纸上却都对。
+
+T02-015　一致　互改能力与初答能力相同，两纸都对排除全员不会。若两人都会，换班况后便全不会，故恰有一人会。
+
+T07-018　一致　每人改错能力同写对能力。每班至少一人写对，又逐人随班况反转，故每班恰一人写对并能改对另一张。
+
+现行回译　存在这样的两次互改，两次都人人交来正确的答案，初稿中写对的人却恰好互换。每一次，能改对的人正是自己能写对的人。
+
+**[Read.Wittgenstein.shared](systems/parallel/Wittgenstein.md#shared)**
+
+~~~text
+∀ {X : Type} (a b : X), a ≠ b → (∃ T : (X → Prop) → Prop, (∃ p, T p) ∧ ∀ p, T p → (p a ↔ p b)) ∧ ¬ (∀ p : X → Prop, p a ↔ p b)
+~~~
+
+所读回译　两异物可以在一个非空的测试族中项项相同，却不能对所有 Lean 谓词都如此。与 a 相等本身就能分开它们。
+
+T04-086　一致　非空测试族可只含对两者同判的谓词。全体谓词还包括与a相等这一项，凭两物相异就能直接区分。
+
+T07-015　一致　测试族可只含一个恒真谓词，使两物表现一致。若扩大到全部谓词，与 a 相等这项测试就会区分它们。
+
+现行回译　任给两个不同对象，能选一组非空的检验条件，使两者逐项相合。若让检验遍及所有 Lean 谓词，两者便无法逐项相合。
+
+**[Read.Wittgenstein.shelf](systems/parallel/Wittgenstein.md#shelf)**
+
+~~~text
+∃ l r : Bool → Nat, (∀ b, l b < 2 ↔ r b < 2) ∧ l true < l false ∧ r false < r true
+~~~
+
+所读回译　用小于二的格号表示在架上。两本书可以有两种摆法，每本书在不在架上，两次答案都相同。第一种摆法甲在乙前，第二种乙在甲前。
+
+T04-069　一致　每本书的格号是否小于二在两次摆放中等值，两组严格不等式又把甲乙的先后顺序颠倒。
+
+T12-053　一致　每本书两次格号是否小于二保持等值，但两次对书的格号作严格比较时方向相反，正对应先后颠倒。
+
+现行回译　用小于二的格号表示在架上。两本书可以有两种摆法，每本书在不在架上，两次答案相同。第一种摆法甲在乙前，第二种乙在甲前。
+
+**[Read.Wittgenstein.signal](systems/parallel/Wittgenstein.md#signal)**
+
+~~~text
+∃ symptom target : Bool → Bool, symptom true = symptom false ∧ target true ≠ target false ∧ ¬ ∃ test : Bool → Bool → Prop, ∀ w s, test (symptom w) s ↔ s = target w
+~~~
+
+所读回译　两次所记录的表现相同，所等的信号不同，便没有只看这种表现就能对每个信号判定是否所等的办法。
+
+T04-054　一致　两次表现相同而目标不同。对同一个候选信号，只输入表现和该信号的检验无法在两次都判准它是否为目标。
+
+T08-028　一致　两次表现相同而目标不同，拿其中一个目标去检验会要求同一输入得出相反判断。
+
+现行回译　可以有这样两次期待，记录的症候相同，所等的信号却不同。没有一种只凭这个症候的检验，能在两次中都逐一判明哪个信号才算等到了。
+
+**[Read.Wittgenstein.sky](systems/parallel/Wittgenstein.md#sky)**
+
+~~~text
+∃ rank seen : Paint → Nat, rank Paint.blue < rank Paint.white ∧ seen Paint.white < seen Paint.blue ∧ ¬ ∃ f : Nat → Nat, (∀ a b, a ≤ b → f a ≤ f b) ∧ (∀ c, seen c = f (rank c))
+~~~
+
+所读回译　可有两套亮度次序，一套白比蓝亮，另一套蓝比白亮。没有一条保序的数值换算能从第一套得到第二套中每个颜色的亮度。
+
+T06-029　一致　白蓝在两套数值中的严格次序互逆，任何非降函数都不能把第一套逐色换算成第二套。
+
+T07-019　一致　第一套蓝低于白，第二套白低于蓝。任何弱保序换算都不能在白、蓝这两点同时给出第二套数值。
+
+现行回译　可以有两份数表，第一份蓝比白暗，第二份白比蓝暗。没有对所有数值都保序的换算，能从第一份得到第二份各色的数值。
+
+**[Read.Wittgenstein.slabs](systems/parallel/Wittgenstein.md#slabs)**
+
+~~~text
+∀ {X : Type} (k : Nat) (xs : List X), (∃ ys, pack k xs = some ys ∧ ys.length = k) ↔ k ≤ xs.length
+~~~
+
+所读回译　按次取用余下库存的第一块时，恰能取足所报数量，当且仅当库存长度够。
+
+T06-039　一致　逐次取表头的操作须成功返回长度恰为所报数量的列表，这与原库存长度至少为该数互推。
+
+T12-058　一致　取用规则逐次移去首件，成功还要求所得列表恰有 k 件。这与库存长度至少为 k 互为充要条件。
+
+现行回译　每次取余下库存的第一项。能成功取出恰好 k 项，当且仅当库存至少有 k 项。
+
+**[Read.Wittgenstein.sleeping](systems/parallel/Wittgenstein.md#sleeping)**
+
+~~~text
+∃ wet says reports : Bool → Prop, (∀ w, wet w ↔ says w) ∧ wet true ∧ wet false ∧ reports true ∧ ¬ reports false ∧ ¬ ∃ judge : Prop → Prop → Prop, ∀ w, judge (wet w) (says w) ↔ reports w
+~~~
+
+所读回译　两次都下雨也都发出了那句话，只把一次算作报告。存在这样的解释，使任何仅凭是否下雨和有无发声的检验都不能恢复报告之别。
+
+T01-099　一致　两次都下雨且发声与下雨逐次等值，两输入完全相同，报告判断却有真假之分，故不能只据两输入判定。
+
+T07-029　一致　两场的雨与发声都为真，报告的真假却不同，所以以这两个命题为输入的同一判据无法重现差别。
+
+现行回译　两次都下雨，也都发出了那句话，只把一次算作报告。可以作出这样的安排，使任何仅凭是否下雨和是否发声的检验都无法辨认哪次在报告天气。
+
+**[Read.Wittgenstein.squares](systems/parallel/Wittgenstein.md#squares)**
+
+~~~text
+(List.range 3).map (fun r => (List.range 3).map (grid r)) = [[some Tile.R,some Tile.R,some Tile.S],[some Tile.G,some Tile.G,some Tile.G],[some Tile.R,some Tile.W,some Tile.W]] ∧ grid 0 1 ≠ grid 1 0
+~~~
+
+所读回译　从零起编号，三行依次读得红红黑、绿绿绿、红白白。第 0 行第 1 格为红，第 1 行第 0 格为绿，两格不同。
+
+T02-031　一致　三行编码分别为 RRS、GGG、RWW，零起算的两处互换行列后分别是 R 和 G，确实不同。
+
+T07-073　一致　按行号乘三加列号取格，三行依次为 RRS、GGG、RWW。互换零和一所得的两个格位分别为红与绿。
+
+现行回译　从零起给行和列编号，依次读得红红黑、绿绿绿、红白白。第零行第一格为红，第一行第零格为绿，两格不同。
+
+**[Read.Wittgenstein.twice](systems/parallel/Wittgenstein.md#twice)**
+
+~~~text
+∀ m : Nat, 0 < m → (∀ t, (hasDegree m t ∧ hasDegree m t) ↔ hasDegree m t) ∧ (∃ t, hasDegree (2*m) t ∧ ¬ (hasDegree m t ∧ hasDegree m t)) ∧ (∃ t, hasDegree m t ∧ hasDegree m t ∧ ¬ hasDegree (2*m) t)
+~~~
+
+所读回译　正的整级读数上，合取同一等级条件两次只得原条件。二倍等级和这份合取各有成立而另一方不成立的场合。
+
+T03-021　一致　读数等于 m 两次与一次等价。取正数 m 和 2m 作读数，分别见证合取与二倍等级可以彼此分离。
+
+T07-095　一致　同一等级条件重复合取逐点等于自身。正数 m 与 2m 有别，分别取这两个读数就得到两个方向的反例。
+
+现行回译　任给正整数等级 m，对任何读数，重复合取「恰为 m」都等于原条件。读数为 2m 时仅二倍等级的断定成立，读数为 m 时仅重复的合取成立。
+
+**[Read.Wittgenstein.unfinished](systems/parallel/Wittgenstein.md#unfinished)**
+
+~~~text
+∃ A : Nat → Nat → Bool, (∀ r, evade A ≠ A r) ∧ ∀ n, ∃ j, n ≤ j ∧ ∀ k, k < n → evade A k = A j k
+~~~
+
+所读回译　有一张表，对角改写的列不同于任何一行。每次只读有限开头，总还有一行前面这几位全同。
+
+T01-011　一致　匹配前 n 位的行号必不小于 n，否则那行的对角位就在前缀内，必与改写值相反。
+
+T08-066　一致　对角取反使每行都在自身行号处失配。因此匹配前 n 位的行号必至少为 n，且公式保证总有这样的行。
+
+现行回译　有一张表，对角改写所得的序列与每一行都不同。任给 n，总还有编号至少为 n 的一行与它前 n 位全同。
+
+**[Read.Wittgenstein.visible](systems/parallel/Wittgenstein.md#visible)**
+
+~~~text
+∀ {X Y : Type} (write : X → Y) (read : Y → X), (∀ x, read (write x) = x) → ∀ x z, write x = write z → x = z
+~~~
+
+所读回译　若依新写法都能照原样复得，两份不同的推演不会被写成同一份新稿。
+
+T03-014　一致　同一新稿经同一读法只能复得一个原稿，故能逐一还原就保证不同推演有不同写法。
+
+T11-068　一致　新写法相同，读回后也相同。读回恰好复原，故原推演相同，逆否即不同推演不会合并。
+
+现行回译　每份原稿改写后若都能依新写法复原，那么写成同一份新稿的两份原稿必定相同。
 
 **[Recheck.ExtensionSigns.threeReadings](notes/companion/ExtensionSigns.md#s9)**
 

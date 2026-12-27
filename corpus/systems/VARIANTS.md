@@ -248,7 +248,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V13
 
-`SystemConstruction.numberAtOneClass`　[罗素正文第 233 行](Russell.md#L233) · [Lean 声明与证明](../systems/Construction.lean#L25)
+`SystemConstruction.numberAtOneClass`　[罗素正文第 303 行](Russell.md#L303) · [Lean 声明与证明](../systems/Construction.lean#L25)
 
 给定表示关系 sat 和类 G。对每个 F，「有表示 G 的 d 且 d 所表的类同 F 等势」与「G 和 F 的数外延相等」等价，这项全称判断当且仅当 G 有表示者才成立。
 
@@ -268,7 +268,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V14
 
-`SystemConstruction.allClassComparisons`　[罗素正文第 233 行](Russell.md#L233) · [Lean 声明与证明](../systems/Construction.lean#L45)
+`SystemConstruction.allClassComparisons`　[罗素正文第 303 行](Russell.md#L303) · [Lean 声明与证明](../systems/Construction.lean#L45)
 
 给定表示关系 sat。任意 G、F 都满足「有表示 G 的 d 且所表的类同 F 等势，当且仅当 G、F 的数外延相同」，这恰好要求每个类都有表示者。
 
@@ -288,7 +288,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V15
 
-`SystemConstruction.tableUsesKeys`　[维特根斯坦正文第 83 行](Wittgenstein.md#L83) · [Lean 声明与证明](../systems/Construction.lean#L54)
+`SystemConstruction.tableUsesKeys`　[维特根斯坦正文第 121 行](Wittgenstein.md#L121) · [Lean 声明与证明](../systems/Construction.lean#L54)
 
 若字母的相等可判定，给定种子字母、布尔检验和有限字母表，两个赋值在所列字母上逐一相同，则不论制表的初始赋值是什么，它们对所制公式都给出同一值。
 
@@ -308,7 +308,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V16
 
-`SystemConstruction.finiteDenialCriterion`　[维特根斯坦正文第 83 行](Wittgenstein.md#L83) · [Lean 声明与证明](../systems/Construction.lean#L73)
+`SystemConstruction.finiteDenialCriterion`　[维特根斯坦正文第 121 行](Wittgenstein.md#L121) · [Lean 声明与证明](../systems/Construction.lean#L73)
 
 给定一个字母及一族公式。有一棵有限的 N 运算树在每个赋值下都表达这一族的共同否定，当且仅当有一张有限字母表，使在表上逐项相同的任意两赋值对这一共同否定给出相同真假。
 
@@ -328,7 +328,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V17
 
-`SystemConstruction.bodyRole`　[卡尔纳普正文第 87 行](Carnap.md#L87) · [Lean 声明与证明](../systems/Construction.lean#L104)
+`SystemConstruction.bodyRole`　[卡尔纳普正文第 131 行](Carnap.md#L131) · [Lean 声明与证明](../systems/Construction.lean#L104)
 
 给定各套图与同一底图的关系同构，每套图各指定一具身体。存在对配准类的判准能从每一项的配准类恰好认出该项是不是本图指定的身体，当且仅当任意两图所指定的身体彼此配准。
 
