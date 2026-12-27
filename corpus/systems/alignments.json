@@ -5171,13 +5171,13 @@
     "file": "arguments/MacFarlane.lean",
     "line": 6,
     "source": "https://johnmacfarlane.net/MacFarlane_Philosophical_Logic_revised_2024_11_06_web.pdf#page=54",
-    "location": "《哲学逻辑》修订文件 §2.1.3 页 38",
+    "location": "《哲学逻辑》修订稿 §2.1.3，第 38 页",
     "words": "Most cows eat grass",
     "gloss": "大多数牛吃草",
     "context": "「大多数牛吃草」只在牛中比较数量。改在全域里数过半者，条件句会把非牛都计入，合取则要求吃草的牛在全域也占多数。",
     "formula": "∀ n c : Nat, 0 < c → 2*c < n → (Most n (n-c+0) ∧ ¬ Most c 0) ∧ Most c c ∧ ¬ Most n c",
     "back": "牛非空且不到全域一半。没有牛吃草时，条件式在全域过半，牛中并未过半。牛全吃草时，合取在全域不过半，牛中却过半。",
-    "limit": "只排除两种译法。这里的计数已按无重复有限域给定，没有证明一般的不可定义性。"
+    "limit": "两种译法都把「过半」用在全域上。计数给定无重复的有限域，检验限于这两种译法。"
   },
   {
     "author": "MacFarlane",
@@ -5186,12 +5186,12 @@
     "line": 168,
     "source": "https://johnmacfarlane.net/MacFarlane_Philosophical_Logic_revised_2024_11_06_web.pdf#page=163",
     "location": "《哲学逻辑》第六章，页 147–149，讨论普赖尔的连接词",
-    "words": "tonk Intro",
-    "gloss": "从左项引入这个连接词",
-    "context": "从 A 引入 A tonk B 再消去为 B，原先互无关系的两句便直接相接。",
+    "words": "we can derive anything from anything",
+    "gloss": "任何一句都能从任意一句推出",
+    "context": "普赖尔给 tonk 规定一对规则。从 A 引入 A tonk B，再消去为 B。由此可以检查，只列出引入和消去规则对确定一个逻辑词的意义是否已经足够。",
     "formula": "∀ {F : Type} (R : F → F → Prop), (∀ x y z, R x y → R y z → R x z) → ((∃ k : F → F → F, (∀ x y, R x (k x y)) ∧ ∀ x y, R (k x y) y) ↔ ∀ x y, R x y)",
     "back": "设推导关系具有传递性。存在这样的二元运算 k，任取 x、y，均可从 x 推出 k(x,y)，又可从 k(x,y) 推出 y，当且仅当从任一式都可推出任一式。",
-    "limit": "反向只构造一个运算，不要求语法树上可唯一读出左右子式。正向依赖切规则。"
+    "limit": "正向用到推导关系的传递性。逆向另造一个满足两条规则的运算，未要求结果能唯一分解成原来的两个子式。"
   },
   {
     "author": "MacFarlane",
@@ -5200,9 +5200,9 @@
     "line": 188,
     "source": "https://johnmacfarlane.net/abelard.pdf#page=11",
     "location": "〈阿伯拉尔为形式性所作的论证〉§§4.1–2，例 16–17",
-    "words": "All men are stones",
-    "gloss": "所有人都是石头",
-    "context": "人全是石头是例中有意采用的假前提。阿伯拉尔借此考察能否凭事物间实际的从属关系保证三段论的推移。",
+    "words": "All men are stones. All stones are asses.",
+    "gloss": "所有人都是石头。所有石头都是驴。",
+    "context": "这组有意采用的假前提也能推出「所有人都是驴」。阿伯拉尔借此考察，事物间的实际从属关系如何能为这种三段论的推移作保证。",
     "formula": "∀ {X : Type} (H S : X → Prop), (∀ D, Accept S D → Accept H D) ↔ Accept H S",
     "back": "固定人和石头的外延。从所有石头都属某类，能对任意类都推出所有人也属该类，恰在所有人都是石头时。",
     "limit": "只在一个解释内比较外延。第 12–13 页注 26 专门指出，把两项前提联合的推移改写成层层嵌套的条件句，在阿伯拉尔那里不保等值。这里的箭头用 Lean 的蕴涵。"
@@ -5214,12 +5214,12 @@
     "line": 199,
     "source": "https://johnmacfarlane.net/doublevision.pdf#page=8",
     "location": "〈双重视觉〉作者稿页 8，HP2",
-    "words": "HP2",
-    "gloss": "用关系改述的休谟原则",
-    "context": "把「F 的数」当作定描述后，休谟原则的关系式也带入了唯一存在的要求。令 F 与自身一一对应就能检验这一步。",
+    "words": "taking numerical definite descriptions as quantifiers",
+    "gloss": "把数的定描述当作量词",
+    "context": "麦克法兰问，新逻辑主义是否一定要把数的定描述算作单称项。若保留经典逻辑而改用量词，关系版休谟原则 HP2 带入唯一存在的要求。取 F 与自身等数便可检验这一步。",
     "formula": "∀ {C N : Type} (R : N → C → Prop) (E : C → C → Prop), (∀ f, E f f) → (HP2 R E ↔ (∀ f, UniqueNumber R f) ∧ ∀ f g x y, R x f → R y g → (x = y ↔ E f g))",
     "back": "若每个概念都与自身等数，关系版原则等价于每个概念恰有一个数，且任两概念的数相同恰在概念等数时。",
-    "limit": "只假定等数自反。没有构造算术的模型，也没有拿此等价代替对隐定义正当性的讨论。"
+    "limit": "只假定等数关系自反。这个等价式说明 HP2 的存在承诺，隐定义能否赋予词项意义还得另行论证。"
   },
   {
     "author": "MacFarlane",
@@ -5228,12 +5228,12 @@
     "line": 16,
     "source": "https://johnmacfarlane.net/normative.pdf#page=9",
     "location": "〈逻辑是一门规范学科吗？〉作者预印本页 9，(VP)n 后",
-    "words": "preservation of acceptance",
-    "gloss": "保持接受",
-    "context": "同一信息状态内处处 P，便接受「必定 P」。单在实际世界有 P，尚可在别处留下非 P 的可能。",
+    "words": "preservation of acceptance at an information state",
+    "gloss": "在一个信息状态中保持接受",
+    "context": "第 9 页用这项有效性标准检验菲尔德的信度要求。即使「必定 P」的信度为零，P 的信度仍可很高。若从 P 推到「必定 P」保持接受，这种推法按上述标准就有效。",
     "formula": "∀ {W : Type} (I P : W → Prop), (∃ x, I x ∧ P x) → (∃ x, I x ∧ ¬ P x) → (∀ J, Accept J P → Accept J (Must J P)) ∧ ¬ (∀ x, I x → P x → Must I P x)",
     "back": "凡在整个状态中接受 P，便同样接受“必定 P”。若所给状态既容许 P 也容许非 P，P 为真的那一点未必满足“必定 P”。",
-    "limit": "只比较逐点真与状态接受。没有据此判定哪种有效性才合适，也没有引入概率分布。"
+    "limit": "只核对保持接受与逐点保真的差别。文章反驳菲尔德的论证另用到信度及其规范。"
   },
   {
     "author": "MacFarlane",
@@ -5242,12 +5242,12 @@
     "line": 239,
     "source": "https://johnmacfarlane.net/CampSymposium.pdf#page=10",
     "location": "〈混淆的逻辑〉页 9–11，参 §§3–4",
-    "words": "Sam and Sal",
-    "gloss": "两位分别从各自角度答话的人",
-    "context": "萨姆和萨尔对两题各持相反意见。按题汇总留下的赞成与反对记录，可能丢失究竟由谁同时赞成两题的信息。",
+    "words": "each would say No to A&B if asked",
+    "gloss": "若问到 A 与 B 的合取，两人都会答否",
+    "context": "萨姆对 A 答是、对 B 答否，萨尔恰好相反。麦克法兰指出，按贝尔纳普的运算表，合取会同时有赞成和反对的意见，两位顾问却都会反对。",
     "formula": "¬ ∃ v : Prop, ∀ a b, Reports a → Reports b → (v ↔ Joined a b)",
     "back": "若每道题都恰有一人答是、一人答否，仍没有一个固定答案说明有没有人会对两题都答是。",
-    "limit": "原安排只直接问原子句。程序取始终作答的两人，按各自对原子句的回答推算若问合取会怎样，已能反驳单靠两项汇总值判断合取。"
+    "limit": "原例只直接询问原子句。这里另取两题由同一个人答是的情形，同原例具有相同的逐题汇总值，合取的回答却不同。论证限于两人总会作答的情形。"
   },
   {
     "author": "MacFarlane",
@@ -5256,9 +5256,9 @@
     "line": 259,
     "source": "https://johnmacfarlane.net/semantic-minimalism.pdf#page=10",
     "location": "〈语义极简主义与非指示语境主义〉页 1、10",
-    "words": "Chiara",
-    "gloss": "基亚拉",
-    "context": "保留女孩、时间和性质，改变评价情形给出的算作高的标准。",
+    "words": "even if the same proposition is expressed by both",
+    "gloss": "即使两次发言表达同一命题",
+    "context": "两次说「基亚拉个子高」，谈论的女孩、时间和性质相同。两处使用场合各自给出评价情形，算作高的标准可随之改变。",
     "formula": "∀ h s t : Nat, s ≤ h → h < t → let P := Tall h; P s ∧ ¬ P t ∧ ¬ (∀ x y, P x ↔ P y)",
     "back": "若身高达到第一标准而未到第二标准，同一个依标准给出真值的函数在两处先真后假，因而并非常值。",
     "limit": "数值门槛是对算作函数的一个实现。这里没有固定一次发言再让日后的评估人改判。"
@@ -5270,9 +5270,9 @@
     "line": 253,
     "source": "https://johnmacfarlane.net/assertion.pdf#page=12",
     "location": "〈什么是断言？〉作者稿页 12，两条候选撤回规则",
-    "words": "only when",
-    "gloss": "只有当",
-    "context": "发言人已经知道当初违反断言规则，却保持沉默。许可撤回的条件与要求撤回的条件对此各有不同后果。",
+    "words": "retract a previous assertion A only when one knows",
+    "gloss": "只有在知道……时才撤回先前的断言 A",
+    "context": "第一条候选规则接着要求知道 A 原先违反知识规则。第二条则在知道时要求撤回。让发言人已经知道当初违规却保持沉默，两条规则就有不同后果。",
     "formula": "∀ k r : Prop, k → ¬r → (r → k) ∧ ¬ (k → r)",
     "back": "若已知道当初违反知识规则却没有撤回，以知道违规为撤回的必要条件，这一行为符合。以它为充分触发条件，这一行为违反。",
     "limit": "这里刻画在一次记录中合不合规则，没有把义务直接当作实际行为，也没有替作者采纳其中任一条。"
@@ -5284,12 +5284,12 @@
     "line": 29,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=122",
     "location": "《评估敏感性》§5.4，页 108 括注",
-    "words": "before they knew",
-    "gloss": "听者知道撤回以前",
+    "words": "before they knew that it was retracted",
+    "gloss": "在听者知道原断言已撤回之前",
     "context": "发言人收回断言时已放弃这项承诺，听者却可能尚未知情，仍据原断言行事。原文就这段时间保留了发言人负道德责任的可能。",
     "formula": "∀ s r k : Nat, s < r → r ≤ k → (∀ t, Standing s r t → BeforeNotice s k t) ∧ (∀ t, BeforeNotice s k t ∧ ¬ Standing s r t ↔ r ≤ t ∧ t < k) ∧ ((∃ t, BeforeNotice s k t ∧ ¬ Standing s r t) ↔ r < k)",
     "back": "发言早于撤回，听者获知不早于撤回。承诺仍然有效的每一刻，听者都还没有获知撤回。自发言起，听者尚未知情而承诺已失效的时段从撤回时刻开始，止于获知之前。这个时段非空当且仅当听者获知晚于撤回。",
-    "limit": "离散时间，只有一次撤回。没有说每个时刻都有人依赖，也未从尚未知晓推出依赖的资格。"
+    "limit": "按离散时间记录一次发言、一次撤回和一次获知。时间差说明责任问题在何时可能出现，听者是否真的据此行动还得另查。"
   },
   {
     "author": "MacFarlane",
@@ -5298,26 +5298,12 @@
     "line": 48,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=202",
     "location": "《评估敏感性》§8.3，页 188–189",
-    "words": "relevant alternatives",
-    "gloss": "相关备选可能",
-    "context": "在实际为真、主体相信等条件之外，知识归属还要求主体排除有关的出错可能。评估标准决定哪些备选须加检验。",
+    "words": "the relevant alternatives to be determined by the context of assessment",
+    "gloss": "由评估语境决定哪些备选情形相关",
+    "context": "真和相信之外，知识归属还要求主体排除有关的出错可能。原书的备选情形是世界与时间的配对。检验补语时，沿用评估语境给的同一标准。",
     "formula": "∀ {W : Type} (l h : W → Prop), (∀ openForAgent p, Clears h openForAgent p → Clears l openForAgent p) ↔ ∀ w, l w → h w",
     "back": "所有可能集、所有内容上，从通过 h 的排除检验都能转到通过 l，恰在 l 要求考虑的备选全在 h 内时。",
     "limit": "实际为真和主体相信两项另行处理。这里还固定同一内容在各备选处的真值，不让它随所比标准改变。反向允许任取可能集与谓词，不保证自然语言恰有每种内容可用。"
-  },
-  {
-    "author": "MacFarlane",
-    "theorem": "Read.MacFarlane.japan",
-    "file": "arguments/MacFarlane.lean",
-    "line": 266,
-    "source": "https://johnmacfarlane.net/ppr_replies.pdf#page=2",
-    "location": "〈答拉夫曼、斯坦利与赖特〉页 2，例 5–6",
-    "words": "Japan",
-    "gloss": "日本",
-    "context": "乔治说乔同样可能在日本，仍给乔在中国留有余地。这声反对可以针对「很可能」，同时保留内句的可能性。",
-    "formula": "∀ c j n : Nat, 0 < c → c = j → c + j ≤ n → ¬ Most n c ∧ c ≠ 0 ∧ j < n",
-    "back": "在中国与在日本两组情形互斥等多，且在中国仍有可能。此时在中国的份额不过半，在日本也未占全部。",
-    "limit": "用等权有限可能和严格过半试译这一次 probably。没有规定概率词的一般词义，也没有把未排除写成实际在中国。"
   },
   {
     "author": "MacFarlane",
@@ -5326,12 +5312,12 @@
     "line": 69,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=240",
     "location": "《评估敏感性》§§9.8–9.9，页 226–232",
-    "words": "worlds that overlap",
-    "gloss": "贯穿两个语境的世界",
+    "words": "worlds that overlap at the context of use and the context of assessment",
+    "gloss": "贯穿使用语境与评估语境的世界",
     "context": "星期一尚有晴雨两种延续。先在每条历史中求析取的真值，再对所有历史作检验，和分别要求每个分句遍及所有历史所得有别。",
     "formula": "∀ {H : Type} (u p : H → Prop), (∃ h, u h ∧ p h) → (∃ h, u h ∧ ¬p h) → ¬ AtBoth u u p ∧ ¬ AtBoth u u (fun h => ¬p h) ∧ AtBoth u u (fun h => p h ∨ ¬p h) ∧ AtBoth u p p ∧ ¬ AtBoth u p (fun _ => Accept u p)",
     "back": "原有两路时正反两句都未通过全称检验，逐史作出的析取却通过。留下正路后原判断通过，“当时已经确定”仍未通过。",
-    "limit": "用 p 代表后来留下的历史范围，不把当初没有通过说成反面通过。末项采用书中确定版本的检验。"
+    "limit": "p 兼作后来留下的历史范围。末项仍按使用时的全部历史检验「已定」。这里采用第 226 页的条款，第 232 页另有修改案。"
   },
   {
     "author": "MacFarlane",
@@ -5340,9 +5326,9 @@
     "line": 60,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=243",
     "location": "《评估敏感性》§9.8.3，页 229",
-    "words": "diagonal consequence",
-    "gloss": "在使用与评估重合时保留",
-    "context": "从星期二回评星期一的天气预言，适用的历史可能缩少。「当时已确定」还须回查星期一尚开放的其他历史。",
+    "words": "a diagonal consequence, but not an absolute consequence",
+    "gloss": "是对角逻辑后承，却非绝对逻辑后承",
+    "context": "每次从使用语境自评，p 都能推出已定 p。若从晴朗的星期二回评星期一的预言，「会晴」可以准确，「当时已定会晴」却仍须回查当时的下雨分支。",
     "formula": "∀ {H : Type} (u a : H → Prop), (∃ h, u h ∧ a h) → ((∀ p, AtBoth u a p → AtBoth u a (fun _ => Accept u p)) ↔ ∀ h, u h → a h)",
     "back": "有共同历史时，每个在交集上为真的内容都已在原先全体历史上确定，当且仅当评估没有排除任何原先的历史。",
     "limit": "固定使用时刻，用任意历史谓词作内容。第 226 页原式在评估集严格缩小时取评估集，否则取使用集。按第 204 页的分支树，有共同历史便可用交集。若只给任意集合，还须两集按包含关系可比，才保证交集符合原式。"
@@ -5354,12 +5340,26 @@
     "line": 81,
     "source": "https://johnmacfarlane.net/todd.pdf#page=12",
     "location": "〈未来偶然句为何并非全假〉2025，作者稿页 11–13",
-    "words": "Settledness of Belief",
-    "gloss": "相信什么在当时就已经定了",
-    "context": "逐条历史看，预信海战可以与后来发生海战一致。再要求当初信什么也已确定，才会同海战的开放性冲突。",
+    "words": "Open Future and Retro-closure",
+    "gloss": "开放的未来与从现在所见回推先前的预言",
+    "context": "麦克法兰逐项列出托德的全知者论证所需的条件。若每条历史里预信海战同后来发生海战相配，且当初信什么也已确定，海战便不能仍是开放的。",
     "formula": "∀ {H : Type} (u p b : H → Prop), (∃ x, u x ∧ p x) → (∃ x, u x ∧ ¬p x) → (∀ x, u x → (b x ↔ p x)) → ¬ (∀ x, u x → b x → Accept u b)",
     "back": "若正反两路都开放，且在每条原有历史上当下预信与未来事件相符，预信就不能一旦成立便遍及全部历史。",
-    "limit": "只假定有关这一件事的逐史符合。未证明神有何种能力，未演绎全篇关于将来时的主张。"
+    "limit": "用 b 与 p 在每条历史上一致，概括原论证中有关这一件事的预信与应验。文章还要考察全知是否要求这样强的准确性。"
+  },
+  {
+    "author": "MacFarlane",
+    "theorem": "Read.MacFarlane.japan",
+    "file": "arguments/MacFarlane.lean",
+    "line": 266,
+    "source": "https://johnmacfarlane.net/ppr_replies.pdf#page=2",
+    "location": "〈答拉夫曼、斯坦利与赖特〉页 2，例 5–6",
+    "words": "No, he is just as likely to be in Japan.",
+    "gloss": "不，他同样可能在日本。",
+    "context": "乔治说乔同样可能在日本，仍给乔在中国留有余地。这声反对可以针对「很可能」，同时保留内句的可能性。",
+    "formula": "∀ c j n : Nat, 0 < c → c = j → c + j ≤ n → ¬ Most n c ∧ c ≠ 0 ∧ j < n",
+    "back": "在中国与在日本两组情形互斥等多，且在中国仍有可能。此时在中国的份额不过半，在日本也未占全部。",
+    "limit": "用等权有限可能和严格过半试译这一次 probably。没有规定概率词的一般词义，也没有把未排除写成实际在中国。"
   },
   {
     "author": "MacFarlane",
@@ -5368,9 +5368,9 @@
     "line": 329,
     "source": "https://johnmacfarlane.net/ifs-and-oughts.pdf#page=30",
     "location": "〈如果与应当〉页 29–30，定理 3 证明第二项",
-    "words": "information-invariant",
-    "gloss": "不随信息改变",
-    "context": "给证明中包含指定世界的极大收缩一个显式构造。",
+    "words": "the antecedent is either world-invariant or information-invariant",
+    "gloss": "前件或者不随世界改变，或者不随信息改变",
+    "context": "只取定理 3 的第二种情形。前件不随信息改变，可以直接构造证明所需的包含给定世界的极大收缩。",
     "formula": "∀ {W : Type} (P : Sentence W) (I K : State W), Fixed P → (MaxAt P I K ↔ ∀ w, K w ↔ I w ∧ P I w)",
     "back": "前件不随信息变化时，一个收缩合格且极大，恰在它保留原范围内所有且仅有前件成真的世界时。",
     "limit": "没有用有限性。前件也问信息状态时，直接逐点筛选就可能不再保住前件。"
@@ -5382,8 +5382,8 @@
     "line": 369,
     "source": "https://johnmacfarlane.net/ifs-and-oughts.pdf#page=24",
     "location": "〈如果与应当〉§4.3 例 31–32",
-    "words": "maximal",
-    "gloss": "按包含关系极大",
+    "words": "all of the maximal contracted information states",
+    "gloss": "收缩所得的所有极大信息状态",
     "context": "依矿井例的行动排序，只在位置已知时才接受「应当恰好封一口井」。分别保留甲井或乙井的情形都能满足要求。",
     "formula": "∀ {W : Type} (I A : State W), (∃ x, I x ∧ A x) → (∃ y, I y ∧ ¬ A y) → let J := fun w => I w ∧ A w; let K := fun w => I w ∧ ¬ A w; let P := KnownShaft A; MaxAt P I J ∧ MaxAt P I K ∧ ¬ Accept J K ∧ ¬ Accept K J ∧ ¬ Later P (fun _ => A) I ∧ ¬ Later P (fun _ v => ¬ A v) I",
     "back": "若两井均未排除，只留甲和只留乙都是极大收缩，互不包含。用要求接受后件的读法，条件后接在甲、接在乙都不成立。",
@@ -5396,8 +5396,8 @@
     "line": 397,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=285",
     "location": "《评估敏感性》页 271，例 45",
-    "words": "Boston",
-    "gloss": "波士顿",
+    "words": "Joe is in Boston but might not be in Boston",
+    "gloss": "乔在波士顿，却可能不在波士顿",
     "context": "前件说人就在波士顿，又保留了不在的可能。分别检查能否接受和条件句真值。",
     "formula": "∀ {W : Type} (B I : State W) (Q : Sentence W), (Throughout (InDoubt B) I ↔ ∀ x, ¬ I x) ∧ Later (InDoubt B) Q I",
     "back": "这个前件仅在空状态被接受。只按书面真值条款，把它放在任一后件前都得到真。",
@@ -5410,9 +5410,9 @@
     "line": 314,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=284",
     "location": "《评估敏感性》页 270，[if φ]，对照合著稿页 24",
-    "words": "every",
-    "gloss": "每一个",
-    "context": "检查把极大性的比较范围扩大到当前信息之外会有什么后果。",
+    "words": "a unique maximal subset of i",
+    "gloss": "i 的唯一一个极大子集",
+    "context": "注 25 明说不假设极大子集唯一。展示式在第二次比较时没有重写「在 i 之内」。这里据注释和合著稿检验比较范围对真值的影响。",
     "formula": "∀ {W : Type} (I : State W), (∃ w, I w) → (∃ v, ¬ I v) → let T : Sentence W := fun _ _ => True; let F : Sentence W := fun _ _ => False; MaxAt T I I ∧ ¬ Later T F I ∧ (∀ K, Unbounded T I K → Throughout F K)",
     "back": "若当前信息既非空又未涵盖一切，恒真前件在原范围内以自身为极大，接恒假后件得到假。若后续比较不受原范围限制，要求恒假后件遍及所有合格收缩却空真。",
     "limit": "用来核查第 270 页公式的省略范围。无界比较只作试读，正文依上下文限定在当前信息之内。"
@@ -5424,8 +5424,8 @@
     "line": 407,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=284",
     "location": "《评估敏感性》页 270 注 25",
-    "words": "accepted",
-    "gloss": "被接受",
+    "words": "accepted, rather than just true, at the shifted information state",
+    "gloss": "在改换后的信息状态中被接受，仅仅为真还不够",
     "context": "取恒真前件，按旧版保留未加认知算子的事实后件，在实际世界为真与在信息状态中处处为真可以分开。",
     "formula": "∀ {W : Type} (I B : State W) (w : W), I w → B w → (∃ v, I v ∧ ¬ B v) → let P : Sentence W := fun _ _ => True; let Q : Sentence W := fun _ => B; I w ∧ Earlier P Q I w ∧ ¬ Later P Q I",
     "back": "取恒真前件。给定世界属于信息状态，事实后件在这个世界为真，在同一信息状态中的另一个世界为假。把事实后件直接代入，早期定义在给定世界判真，后期定义在这份信息状态下不予接受。",
@@ -5438,9 +5438,9 @@
     "line": 301,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=284",
     "location": "《评估敏感性》页 270 注 25，比较合著稿页 24",
-    "words": "modalized",
-    "gloss": "带模态算子",
-    "context": "明确 2014 年改写的适用条件，把早版后件先放进认知必然算子。",
+    "words": "we no longer need to require that ψ be modalized",
+    "gloss": "我们不再需要要求 ψ 带有模态算子",
+    "context": "2014 年直接在收缩后的信息状态上要求接受后件。将 2010 年的后件先放进认知必然算子，便能看出这处改写的效果。",
     "formula": "∀ {W : Type} (P Q : Sentence W) (I : State W) (x : W), Later P Q I ↔ Earlier P (Boxed Q) I x",
     "back": "新条款要求在每个极大收缩上接受后件。旧条款在指定世界检查加了必然算子的后件，得出同一条件。",
     "limit": "这是固定时间、语境、赋值以后的定义展开。并非一切自然语言后件都暗带该算子。"
@@ -5452,8 +5452,8 @@
     "line": 356,
     "source": "https://johnmacfarlane.net/ifs-and-oughts.pdf#page=26",
     "location": "〈如果与应当〉§4.4 例 33",
-    "words": "shaft A",
-    "gloss": "甲井",
+    "words": "We ought to block shaft A.",
+    "gloss": "我们应当封住甲井。",
     "context": "矿工实际在甲井与已经知道矿工在甲井对行动的影响有别。只给前件实际成立，不能把条件句在缩小信息后支持的选择直接搬回原处。",
     "formula": "∀ {W : Type} (I A : State W) (w : W), I w → A w → (∃ v, I v ∧ ¬ A v) → let P : Sentence W := fun _ => A; let Q : Sentence W := Boxed P; I w ∧ P I w ∧ Earlier P Q I w ∧ Later P Q I ∧ ¬ Q I w",
     "back": "实际在甲井而乙井仍未排除时，前件真，两个版本的条件句都真，原状态却不支持只可能在甲井。",
@@ -5466,12 +5466,12 @@
     "line": 304,
     "source": "https://johnmacfarlane.net/ifs-and-oughts.pdf#page=27",
     "location": "科洛德尼、麦克法兰〈如果与应当〉作者稿 §4.5 定理 1",
-    "words": "quasi-valid",
-    "gloss": "准有效",
+    "words": "Theorem 1 MP2 is quasi-valid.",
+    "gloss": "定理 1　MP2 准有效。",
     "context": "依 2010 年合著稿的条件句修订式，给两项前提各加一个认知必然算子，检验 MP2 的准有效性。",
     "formula": "∀ {W : Type} (P Q : Sentence W) (I : State W), Throughout P I → (∀ x, I x → Earlier P Q I x) → Throughout Q I",
     "back": "若在给定信息内前件处处真，条件句处处真，后件也处处真。",
-    "limit": "在实际世界属于该状态时可取出该点的后件。空状态上只有全称式成立，取不出一个实际世界。"
+    "limit": "原定理从两个带必然算子的前提取出实际世界的后件，要求实际世界在该状态内。公式汇总状态内所有点。空状态只满足全称式，取不出实际世界。"
   },
   {
     "author": "MacFarlane",
@@ -5480,8 +5480,8 @@
     "line": 341,
     "source": "https://johnmacfarlane.net/ifs-and-oughts.pdf#page=29",
     "location": "〈如果与应当〉§4.5 定理 3",
-    "words": "Restricted modus ponens",
-    "gloss": "受限的肯定前件",
+    "words": "Theorem 3 (Restricted modus ponens)",
+    "gloss": "定理 3（受限的肯定前件）",
     "context": "重作合著者的两个适用条件，保留后件前的认知算子。",
     "formula": "∀ {W : Type} (P Q : Sentence W) (I : State W) (w : W), (Uniform P ∨ Fixed P) → Fixed Q → I w → P I w → Earlier P (Boxed Q) I w → Q I w",
     "back": "若前件不随世界变或不随信息变，后件不随信息变，在当前信息容许的世界，前件和带必然后件的条件句都真可推出后件真。",
@@ -5494,12 +5494,12 @@
     "line": 95,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=317",
     "location": "《评估敏感性》§11.7，页 302–303，E 与 F",
-    "words": "informationally sensitive",
-    "gloss": "随所给信息改变",
-    "context": "矿工有风镐的事实在恢复原信息范围后仍能保持，封甲井的行动判断却可能因乙井重新成为可能而改变。",
+    "words": "the consequents of the conditionals are not informationally sensitive",
+    "gloss": "条件句的后件不随信息状态改变",
+    "context": "第 303 页以风镐和喷灯说明从两井各有可能推出两种工具各有可能的推理。若换回第 302 页的封井义务，补回乙井的可能就会改变封甲井的判断。",
     "formula": "∀ {W : Type} (i p : W → Prop) (q : (W → Prop) → W → Prop), (∃ x, i x ∧ p x) → (∀ x, i x ∧ p x → q (fun y => i y ∧ p y) x) → (∀ x, i x ∧ p x → q (fun y => i y ∧ p y) x → q i x) → Possible i q",
     "back": "前件在原信息中有可能，缩到前件情形时后件普遍成立。若在这些点上将信息放宽不破坏后件，原信息就容许后件。",
-    "limit": "只给够用的保留方向，未要求任意信息下都不变。取事实前件，未一般化为任意条件句。"
+    "limit": "公式只取一支，以事实前件限定信息，给出一个比后件完全不随信息改变更弱的充分条件。"
   },
   {
     "author": "MacFarlane",
@@ -5508,12 +5508,12 @@
     "line": 106,
     "source": "https://www.johnmacfarlane.net/reltruth.pdf#page=327",
     "location": "《评估敏感性》§12.2，页 313–314",
-    "words": "delete records",
-    "gloss": "删除未达标的记录",
-    "context": "旧标准删去的记录在放宽标准后可能重新有用。把两次筛选同只按新标准筛选的结果逐人比较。",
+    "words": "The computer would simply delete records",
+    "gloss": "计算机会直接删除记录",
+    "context": "第十二章比较储存知识归属的办法。若只存符合当前标准的记录，旧标准删去的记录在放宽标准后可能重新有用。",
     "formula": "∀ {X : Type} (f g : X → Prop), (∀ r x, Filtered (Filtered r f) g x ↔ Filtered r g x) ↔ ∀ x, g x → f x",
     "back": "任何记录先过前一道再过后一道，都等于只过后一道，恰在后者放行的前者也放行时。",
-    "limit": "假定没有补录和重新调查。未对记忆成本、使用频率或最佳策略赋值。"
+    "limit": "量化到任意初始名单，假定没有补录或重新调查。只算保留下来的记录，储存和检索的代价留待另估。"
   },
   {
     "author": "MacFarlane",
@@ -5522,9 +5522,9 @@
     "line": 180,
     "source": "https://johnmacfarlane.net/belief.pdf#page=7",
     "location": "〈信念有什么用？〉§2，Family shame",
-    "words": "not above 0.99",
-    "gloss": "不超过 0.99",
-    "context": "沿用欧文斯的例子，已经相信家族史上的一件事，仍可能不愿按这个赔率下注。",
+    "words": "your credence, while high, is not above 0.99",
+    "gloss": "虽然很有把握，信度却不超过 0.99",
+    "context": "欧文斯例中的当事人为祖先蓄奴感到羞耻，已相信家里确有此事。赢一美元、输一百美元的赌注仍可以令人有理由拒绝。",
     "formula": "∀ x n : Nat, 0 < n → x ≤ n → 100*x ≤ 99*n → x < 100*(n-x) ∧ (x > 100*(n-x) ↔ 100*n < 101*x)",
     "back": "n 份等权机会中有 x 份赢一元，其余各输一百元，n 为正，0 ≤ x ≤ n。若赢面至多百分之九十九，那么总赢额小于总输额。在这个范围内，总赢额严格大于总输额与 101x > 100n 等价。",
     "limit": "按钱数线性计。原式把百分之九十九的限制放在整个结论前。一般赔率和去掉上界后的门槛另见专文「祖先的家业和一美元的赌注」。"
@@ -5536,9 +5536,9 @@
     "line": 274,
     "source": "https://johnmacfarlane.net/boghossian.pdf#page=9",
     "location": "〈博戈西安、贝拉明与贝叶斯〉页 9–10",
-    "words": "starting points",
-    "gloss": "起点",
-    "context": "为文中设想的相同更新要求、不同先验另配一组数，观察更新后是否过半。",
+    "words": "Bellarmine is no less justified, given his starting points",
+    "gloss": "就贝拉明自己的出发点而言，他所持的理由并不更差",
+    "context": "在共同的更新要求下，贝拉明与伽利略从不同的先验出发，获得同一证据后仍可能有不同的判断。这里另配一组数，观察更新后是否过半。",
     "formula": "∀ f a : Nat, (Most (f + 4*a) f ↔ 4*a < f) ∧ Most (9+4*1) 9 ∧ ¬ Most (3+4*1) 3",
     "back": "证据给反面的相对权重为正面的四倍，更新后正面仍过半恰在先前正面权重大于反面四倍时。九比一够，三比一不够。",
     "limit": "把权重读成概率比时，正反两边不可同时为零。这个例子没有反推历史人物的实际概率，也没有把信念有正当理由定义成概率过半。"
@@ -5550,12 +5550,12 @@
     "line": 119,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=78",
     "location": "《词与计划》§3.2 页 66，式 (16) 下两条，参页 193",
-    "words": "exactly 189 cm",
-    "gloss": "界线恰定在 189 厘米",
+    "words": "set the threshold for tall at exactly 189 cm",
+    "gloss": "把「高」的界线恰好定在 189 厘米",
     "context": "式 (16) 采用大于等于号。门槛已定为 189 厘米时，理查德的身高可以正好达到也可以超过它。",
     "formula": "(∀ t, Tall 189 t ↔ t ≤ 189) ∧ (∀ h, Tall h 189 ↔ 189 ≤ h) ∧ (∀ h, h = 189 → Tall h 189) ∧ ¬ (∀ h, Tall h 189 → h = 189)",
     "back": "身高为 189 厘米时，算高当且仅当界线不超过 189。界线为 189 时，算高当且仅当身高至少 189。此时恰好 189 足以算高，190 也算高，故不能从算高反推身高恰好为 189。",
-    "limit": "采用式 (16) 和页 193 平行例。页 66 第二条以无附加修饰的数词写身高，若数词本已是下界读法，两处相容。未改动引文。"
+    "limit": "依注 14 固定比较人群。第 66 页第二条用无修饰数词写身高。若按下限读，便同式 (16) 及第 193 页的平行例相容。"
   },
   {
     "author": "MacFarlane",
@@ -5564,9 +5564,9 @@
     "line": 128,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=79",
     "location": "《词与计划》§3.2 页 67，第三种共同背景",
-    "words": "a conditional commitment",
-    "gloss": "把两类可能绑在一起的条件性承诺",
-    "context": "身高和门槛都未定时，接受「高」会限制二者可以怎样配合。",
+    "words": "a conditional commitment that ties together plans and factual beliefs",
+    "gloss": "把计划同事实信念联系起来的条件性承诺",
+    "context": "身高和门槛都未定时，接受「理查德个子高」会限制二者可以怎样配合。这层约束也能影响后来量准身高以后还容许哪些门槛。",
     "formula": "∀ l u : Nat, l < u → let g := fun h t => l ≤ h ∧ h ≤ u ∧ l ≤ t ∧ t ≤ u; (∀ h, (∃ t, Update g h t) ↔ l ≤ h ∧ h ≤ u) ∧ (∀ t, (∃ h, Update g h t) ↔ l ≤ t ∧ t ≤ u) ∧ g l u ∧ ¬ Update g l u",
     "back": "两坐标先各取同一个非退化区间，接受“高”后每个身高仍有可能，每道门槛也仍有可能，最低身高配最高门槛却不再有可能。",
     "limit": "项目把两段范围特意取齐。书中 185–195 与 180–200 不同，某些门槛自身也会被排除。"
@@ -5578,9 +5578,9 @@
     "line": 142,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=84",
     "location": "《词与计划》§3.4 页 72–73，式 (23)–(26)",
-    "words": "There is an 𝑛",
-    "gloss": "有某个数会在减一时跨界",
-    "context": "每份完整计划都有富有的分界点。要求所有计划同时在同一个数值上跨界，还要这些计划已选中同一门槛。",
+    "words": "There is an 𝑛 such that people whose net worth is 𝑛 dollars are rich",
+    "gloss": "存在某个 n，净资产为 n 美元的人算富有",
+    "context": "式 (26) 续说，少一美元的人却不富有。每份完整计划都有分界点，足以共同接受这个存在句。要共同接受某一个具体数值，还需所有计划选定同一门槛。",
     "formula": "∀ g : Nat → Prop, (∀ t, g t → 1 < t) → (∀ t, g t → ∃ n, Boundary t n) ∧ ((∃ n, ∀ t, g t → Boundary t n) ↔ ∃ n, ∀ t, g t → t = n)",
     "back": "把门槛取作自然数，且保留的门槛都大于一。每个保留的门槛都有跨界点。存在一个数同时是所有保留门槛的跨界点，当且仅当存在一个数与每个保留门槛都相等。",
     "limit": "按整元、单调、门槛大于一处理。只测每个完整计划都作出精确划定的版本，不预断有意不分的情形。"
@@ -5592,9 +5592,9 @@
     "line": 431,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=170",
     "location": "《词与计划》页 157–158，含 rich and happy 的例 24",
-    "words": "happy",
-    "gloss": "快乐",
-    "context": "弗雷德收入四十万美元，接受他不同时富有且快乐。分别固定两种不同背景。",
+    "words": "Fred is happy and makes $400,000 a year",
+    "gloss": "弗雷德很快乐，年薪四十万美元",
+    "context": "接受「弗雷德肯定不在又富有又快乐的人之列」时，已知收入和门槛上限的背景与已知收入和快乐的背景，会让这句话各有用处。",
     "formula": "∀ t : Nat, ∀ p : Prop, (t ≤ 300 → (Fred p t ↔ ¬p)) ∧ (p → (Fred p t ↔ 400 < t))",
     "back": "若门槛不高于三十万，余下条件恰为不快乐。若已知他快乐，余下条件恰为门槛高于四十万。",
     "limit": "金额按千美元记。边界按达到即可，固定收入，省去 certainly 的单独分析。"
@@ -5606,9 +5606,9 @@
     "line": 438,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=169",
     "location": "《词与计划》页 157，含 rich and happy 的例 24 前后",
-    "words": "mixed cases",
-    "gloss": "混合的情形",
-    "context": "把给世界和给用词计划分别附加独立限制的读法拿来试验。",
+    "words": "Fred certainly isn’t one of the rich and happy people.",
+    "gloss": "弗雷德肯定不在又富有又快乐的人之列。",
+    "context": "普伦克特与桑德尔的解释把对世界的判断和对用词的态度分开。麦克法兰用此例说明，一次断言可以只约束二者怎样搭配。",
     "formula": "(∀ t, ∃ h, Fred h t) ∧ (∀ h, ∃ t, Fred h t) ∧ ¬ ∃ (W : Prop → Prop) (V : Nat → Prop), ∀ h t, Fred h t ↔ W h ∧ V t",
     "back": "每个门槛都能配一个快乐状况，每个快乐状况也都有门槛可配。却无法把合格的搭配写成两项独立条件的合取。",
     "limit": "让全部门槛可选，快乐与否都开着。在先已固定其中一边的交谈中，结论不能沿用。"
@@ -5620,9 +5620,9 @@
     "line": 463,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=191",
     "location": "《词与计划》页 178–180，三种菜，参页 176–177 式 6.1 至 6.3",
-    "words": "meat",
-    "gloss": "肉",
-    "context": "按书中等先验和参数四，用四次方整数权重重算听到肉的情形。",
+    "words": "Pr(“meat”) = (0.06/3) + (0.84/3) + (0/3)",
+    "gloss": "说「肉」的概率按三种菜各占三分之一来加权",
+    "context": "第 179 页使用已取近似的三项数值。这里依同一等先验和参数四，直接用四次方整数权重重算说「肉」和听到「肉」两种概率。",
     "formula": "let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v := 3^4*b; b = 1393 ∧ c = 97 ∧ 297*(3*b*c) < 1000*(u+v) ∧ 1000*(u+v) < 298*(3*b*c) ∧ 1490*u = 97*(u+v) ∧ 65*(u+v) < 1000*u ∧ 1000*u < 66*(u+v)",
     "back": "两种肉菜对应的整数权重总和各为 1393、97。说肉的概率在 0.297 与 0.298 之间，听到肉后是牛肉的概率恰为 97/1490，在 0.065 与 0.066 之间。",
     "limit": "先把字面概率统一放大六倍再取四次方，Lean 核对交叉乘。未在 Lean 里定义指数或对数，也没假定听到泛称总有这种效应。"
@@ -5634,8 +5634,8 @@
     "line": 452,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=189",
     "location": "《词与计划》页 177，式 6.2 下方，参页 179 三个分母",
-    "words": "Bayes",
-    "gloss": "贝叶斯",
+    "words": "derive new probabilities for states of affairs by exploiting Bayes’ theorem",
+    "gloss": "借助贝叶斯定理求出各事态的新概率",
     "context": "按印本原式和同章例解各算一遍，检验后验总和。各状态等可能且必说同一句。",
     "formula": "∀ n : Nat, 1 < n → let d := n; let c : Nat := 1; 1+0 < d ∧ n < n*d ∧ n = n*c",
     "back": "状态数超过一时，不加先验的和为 n，大于一。把共同分母写成 n 乘该和，后验分子总和 n 偏小。用加权和一，分子总和与分母相等。",
@@ -5648,26 +5648,12 @@
     "line": 476,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=201",
     "location": "《词与计划》页 189 注 12",
-    "words": "independent",
-    "gloss": "独立",
+    "words": "they will not be independent after an assertion has been made",
+    "gloss": "断言作出以后，二者就不再独立",
     "context": "身高和门槛各取高低两值，四组原本等可能。接受「高」后只剩三组，下一次计算须保留二者已有的关联。",
     "formula": "∀ a b : Nat, a < b → let l := keepPair a a + keepPair a b; let h := keepPair a b + keepPair b b; let n := l + keepPair b a + keepPair b b; n = 3 ∧ l = 1 ∧ h = 1 ∧ keepPair a b*n ≠ l*h",
     "back": "任取两个自然数 a、b，a 小于 b。用它们分别作身高和门槛，接受「高」后四种配对留下三种。身高 a 和门槛 b 各出现一次。两者共同出现的次数乘三，不等于它们各自出现次数的乘积。",
-    "limit": "这只检验在联合分布里直接删去不合句义的配对。没有复算图 6.5 递归推断的曲线。"
-  },
-  {
-    "author": "MacFarlane",
-    "theorem": "Read.MacFarlane.bill",
-    "file": "arguments/MacFarlane.lean",
-    "line": 159,
-    "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=207",
-    "location": "《词与计划》§6.7 页 195–196，(10)、(11) 及图 6.6 后",
-    "words": "at least 185 cm",
-    "gloss": "至少一百八十五厘米",
-    "context": "作者比较两句分别留下哪些身高，又允许日后怎样决定门槛。",
-    "formula": "(∀ h, (∃ t, options t ∧ Tall h t) ↔ 185 ≤ h) ∧ options 200 ∧ 185 ≤ 195 ∧ ¬ Tall 195 200",
-    "back": "门槛在 185 到 200 之间自由选择时，两句留下相同的可能身高，195 配 200 却只符合身高下限句。",
-    "limit": "默认各身高都可先同最低门槛配对。以厘米整数化，不从集合运算推出听者概率会变多少。"
+    "limit": "按联合分布删去不合句义的配对，检验注 12 所说的关联。图 6.5 还另算了听者如何从说话人的用词推断身高。"
   },
   {
     "author": "MacFarlane",
@@ -5676,12 +5662,26 @@
     "line": 153,
     "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=205",
     "location": "《词与计划》§6.7 页 193",
-    "words": "idempotence",
-    "gloss": "重复同一步的结果不再改变",
-    "context": "在共同背景没有其他变化的条件下，重复接受有关比尔身高的同一提议。",
+    "words": "Asserting “Bill is tall” twice in a row",
+    "gloss": "接连两次断言「比尔个子高」",
+    "context": "第 189 页两个概率模型中，重复断言会使听者对比尔身高的估计继续上升。第 193 页检查的是共同背景里接受同一提议两次会有什么变化。",
     "formula": "∀ (c : Nat → Nat → Prop) (x t : Nat), Update (Update c) x t ↔ Update c x t",
     "back": "同一判准筛两次，与只筛一次留下的每对身高和门槛完全相同。",
     "limit": "固定提案和中间背景。重复说话的语气、可信度、另寻证人的信息都不在筛选之中。"
+  },
+  {
+    "author": "MacFarlane",
+    "theorem": "Read.MacFarlane.bill",
+    "file": "arguments/MacFarlane.lean",
+    "line": 159,
+    "source": "https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=207",
+    "location": "《词与计划》§6.7 页 195–196，(10)、(11) 及图 6.6 后",
+    "words": "Bill is at least 185 cm tall.",
+    "gloss": "比尔身高至少 185 厘米。",
+    "context": "作者比较「比尔个子高」与这句分别留下哪些身高，又允许日后怎样决定门槛。额外的承诺有时让听者把身高估得更高。",
+    "formula": "(∀ h, (∃ t, options t ∧ Tall h t) ↔ 185 ≤ h) ∧ options 200 ∧ 185 ≤ 195 ∧ ¬ Tall 195 200",
+    "back": "门槛在 185 到 200 之间自由选择时，两句留下相同的可能身高，195 配 200 却只符合身高下限句。",
+    "limit": "默认各身高都可先同最低门槛配对。以厘米整数化，不从集合运算推出听者概率会变多少。"
   },
   {
     "author": "MacFarlane",
@@ -5690,12 +5690,12 @@
     "line": 419,
     "source": "https://johnmacfarlane.net/anagnorisis-offprint.pdf#page=10",
     "location": "〈亚里士多德论辨认的定义〉页 376，参页 378 和 381",
-    "words": "same change",
-    "gloss": "同一个变化",
-    "context": "作者对《诗学》11 的一种系属解释。福祸变化作共同属，另给两个种差。",
+    "words": "the change of fortune will be both a reversal and a recognition",
+    "gloss": "这次福祸转变既是突转也是辨认",
+    "context": "麦克法兰把《诗学》第十一章辨认定义末尾的属格解释为部分属格。辨认同突转以福祸变化为共同的属，两个种差可以恰好在同一事件中具备。",
     "formula": "∀ {X : Type} (F L C : X → Prop), (∀ x, (F x ∧ L x) ↔ (F x ∧ C x)) ↔ ∀ x, F x → (L x ↔ C x)",
-    "back": "辨认与突转在事件中外延相同，当且仅当在每次福祸变化上，从无知到知而进入友敌关系和出自情节本身的构造恰好同时满足或同时落空。",
-    "limit": "这给出把两类等同所需的强条件。作者只须同一变化能兼有两种描述。句法取舍还要另查希腊语。"
+    "back": "若把两类事件的外延都取成一样，就要求在每次福祸变化上，从无知到知而导向友爱或敌对，和出自情节本身的构造，两项总是同时具备或同时缺少。反过来也成立。",
+    "limit": "第 381 页图 1 另标有「其他辨认」。作者说的是一次变化可兼具两种描述。公式另算两类处处重合需要什么条件。"
   },
   {
     "author": "Brandom",
@@ -5703,13 +5703,13 @@
     "file": "arguments/Brandom.lean",
     "line": 532,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Truth_and_Assertibility.pdf#page=7",
-    "location": "〈真与可断言性〉页 142–143，F4、例 5–8",
-    "words": "foresee",
-    "gloss": "预见",
-    "context": "作者依特意放宽的预见用法让两个单句的可断言条件相同，再试条件句环境。",
+    "location": "〈真与可断言性〉第 141–144 页，F4、F5 与例 5–8",
+    "words": "I foresee that I will marry Jane.",
+    "gloss": "我预见我将同简结婚。",
+    "context": "作者约定把凡是能支持「我将同简结婚」的根据都算作支持预见句的根据，使两句的可断言条件相同。再把它们分别放到同一条件句的前件上。",
     "formula": "∀ {S A B : Type} (a : S → A) (b : S → B) (f : S → S) (x y : S), a x = a y → a (f x) ≠ a (f y) → (¬∃ g : A → A, ∀ z, a (f z) = g (a z)) ∧ ((∃ h : A → B → A, ∀ z, a (f z) = h (a z) (b z)) → b x ≠ b y)",
     "back": "若两句可断言条件相同，嵌入同一构造后却有别，单靠原条件便算不出新条件。多给一项若够用，那一项就得能区分两句。",
-    "limit": "必要条件不决定那一项只能是真值条件。也没有证明辅助项自身怎样递归算出。"
+    "limit": "F4 和 F5 还有怎样递归计算复合句两种条件的要求。即使某项差别能解释这一个条件句，能否把它当作真值条件还要看它能解释哪些构造。"
   },
   {
     "author": "Brandom",
@@ -5718,12 +5718,12 @@
     "line": 7,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/The%20Logic%20of%20Inconsistency.%20A%20Study%20in%20Non-Standard%20Possible-World%20Semantics%20and%20Ontology%20by%20Nicholas%20Rescher,%20Robert%20Brandom.pdf#page=20",
     "location": "雷舍尔与布兰顿《不一致的逻辑》§4 页 10，参 §5 页 18–19",
-    "words": "World-disjunction",
+    "words": "World-disjunction (superposition)",
     "gloss": "世界的析取，亦称叠加",
-    "context": "合成世界中，分句各有成立的成分世界。要使合取成立，还须在同一个成分世界中同时找到两项。",
+    "context": "雷舍尔和布兰顿把两个世界叠加。一个命题只要在其中一个世界里成立，在叠加世界里就成立。这个条件也逐一适用于合取句和否定句。",
     "formula": "∀ {W : Type} (a : W → Prop), (∃ w, a w) → (∃ w, ¬a w) → Plus a ∧ Plus (fun w => ¬a w) ∧ ¬Plus (fun w => a w ∧ ¬a w) ∧ ¬Plus (fun _ : W => False)",
-    "back": "成分中有正例也有反例。叠加后正句、负句各有成立根据，它们的合取没有，恒假句也没有。",
-    "limit": "对象语言否定在每个成分里解释。未在 Lean 里同时肯定与否定同一个命题，也未处理全书所有世界构造。"
+    "back": "取两个通常的一致世界，正句在一个世界成立，否定句在另一个世界成立。合取句在两处都不成立，叠加以后正句、负句各自成立，合取句和恒假句仍不成立。",
+    "limit": "在这个构造中，要让合取句也成立，两项得有同一个成分世界作根据。结论限于这种叠加及所取的成分。"
   },
   {
     "author": "Brandom",
@@ -5732,12 +5732,12 @@
     "line": 629,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=100",
     "location": "〈莱布尼茨与知觉的程度〉页 468、470，知觉的来源与内容",
-    "words": "memory",
-    "gloss": "记忆",
-    "context": "比较有来源但漏失内容和内容全同却来源不对的两种情形。",
+    "words": "Mere repetition of representative content",
+    "gloss": "仅仅重复表象内容",
+    "context": "我今天见到桌子，与你昨天所见可以内容相同，却没有因此在回忆你的经验。另有些后来知觉虽由先前知觉产生，却漏掉了原有内容。",
     "formula": "∀ {P C : Type} (G : P → P → Prop) (c : P → Batch C) (x y z : P), (∃ a, c x a ∧ ¬c y a) → (∀ p, c x p ↔ c z p) → G x y → ¬G x z → G x y ∧ ¬ Develops G c x y ∧ Sub (c x) (c z) ∧ ¬ Develops G c x z",
     "back": "设乙由甲产生却漏掉甲的某项内容，丙与甲的内容逐项相同，丙又非由甲产生。则乙虽由甲产生仍未承接甲，丙虽包含甲的全部内容也未承接甲。",
-    "limit": "这是对布兰顿解释中两个条件的检验。没有把由乙漏掉一项推出乙完全无意识。"
+    "limit": "这里只检验对某一先前知觉的察觉是否成立。后来知觉还可能发展了别的知觉。"
   },
   {
     "author": "Brandom",
@@ -5746,12 +5746,12 @@
     "line": 623,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=100",
     "location": "布兰顿〈莱布尼茨与知觉的程度〉页 468–470",
-    "words": "production",
-    "gloss": "产生",
-    "context": "依布兰顿的解释，后来的知觉既要由先前的产生，又要把原有内容重现或分得更细。",
+    "words": "metaphysical production",
+    "gloss": "形而上学意义的产生",
+    "context": "在布兰顿对莱布尼茨的解读中，后来的知觉既要由先前的知觉产生，又要重现或进一步规定先前的内容。",
     "formula": "∀ {P C : Type} (G : P → P → Prop) (c : P → Batch C) (x y z : P), Develops G c x y → Develops G c y z → Sub (c x) (c z) ∧ (Develops G c x z ↔ G x z)",
-    "back": "若中项承接首项、末项承接中项，末项已含首项的内容。末项算不算直接承接首项，恰好取决于前后两项间是否也有指定的产生关系。",
-    "limit": "这里特取直接产生。布兰顿在原刊页 469 明说产生可传递，容许中间几代未有发展，后来才察觉原来的知觉。依他所用的产生关系，前两次发展也保证首尾发展。"
+    "back": "若乙承接甲、丙承接乙，丙已包含甲的内容。此时丙承接甲，当且仅当所给的产生关系也从甲连到丙。",
+    "limit": "公式把产生关系留作参数。布兰顿在第 469 页明说产生可传递，依这个条件，两次承接就能保证首尾承接。"
   },
   {
     "author": "Brandom",
@@ -5760,12 +5760,12 @@
     "line": 548,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Inference%20Expression%20and%20Induction.pdf#page=22",
     "location": "〈推论、表达与归纳〉页 275–277，温度概念",
-    "words": "temperature",
-    "gloss": "温度",
-    "context": "检验引入新词后从其适用根据到应用后果是否添了新推论。",
+    "words": "As new ways of measuring temperature are introduced",
+    "gloss": "随着测量温度的新方法出现",
+    "context": "测量温度的方法和由读数可推出的后果都会变化。作者由此说明，采用经验概念所认可的某些推论可能是原来没有的。",
     "formula": "∀ {S : Type} (R : S → S → Prop) (G C : S → Prop), Conserves R (fun a b => R a b ∨ G a ∧ C b) ↔ ∀ a b, G a → C b → R a b",
     "back": "若新关系只给旧关系增添每个根据到每个后果的直接过渡，没有新增旧句间的过渡恰在这些配对原已全数认可时。",
-    "limit": "未取传递闭包，也未断言需要多个根据时单个根据就够。保守性本身不给出实质推断值不值得采纳的判断。"
+    "limit": "只比较直接的过渡，每一项根据视为已经给足。要评价新推论是否应当认可，还得考察测量方法和据此所作的判断。"
   },
   {
     "author": "Brandom",
@@ -5774,12 +5774,12 @@
     "line": 68,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216",
     "location": "《使之明晰》第三章页 192，布料的颜色",
-    "words": "tinted window",
-    "gloss": "有色玻璃窗",
+    "words": "looking through a tinted window",
+    "gloss": "隔着有色玻璃窗看",
     "context": "甲认为玻璃无色，也认为丙把它当成有色的。依甲的评定，丙的这项承诺会妨碍他援引隔窗看布料的乙来为颜色判断作保。",
     "formula": "glass.entitled .judge .source .colour ∧ glass.endorse .judge .plain ∧ Clears glass conflicts .judge .listener .colour ∧ ¬ Route glass conflicts (fun x => x = .plain) .judge .source .listener .colour ∧ Route glass conflicts (fun _ => False) .judge .source .listener .colour",
     "back": "甲承认乙报色有资格，自己承认玻璃无色，归给丙的说法同颜色本身相容。列入无色这一必要条件时援引受阻，漏列时放行。",
-    "limit": "只是三个人、三种内容的局部记录。漏列的对照用来发现简化模型可能犯的错，不是另给丙授权。"
+    "limit": "去掉观察条件以后，模型漏报了甲所看到的冲突。甲自己怎样看玻璃，和甲认为丙怎样看玻璃，记在两处。"
   },
   {
     "author": "Brandom",
@@ -5788,12 +5788,12 @@
     "line": 42,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216",
     "location": "《使之明晰》第三章页 192，丙援引乙",
-    "words": "incompatible with q",
-    "gloss": "同根据 q 不相容",
-    "context": "甲还要检查丙自己的承诺同乙所据的理由或观察条件是否冲突。",
+    "words": "some claim incompatible with q",
+    "gloss": "某项同 q 不相容的主张",
+    "context": "乙的报告要靠理由 q 才有根据。依甲看来，若丙已经承诺了同 q 冲突的内容，丙援引乙来为同一句话作保就遇到了阻碍。",
     "formula": "∀ {A S : Type} (book : Score A S) (opp : S → S → Prop) (presupp : S → Prop) (i j k : A) (x : S), book.entitled i j x → Clears book opp i k x → (¬ Route book opp presupp i j k x ↔ ∃ q u, presupp q ∧ book.commit i k u ∧ opp u q)",
     "back": "在原报告有资格、听者同报告内容无直接冲突时，这条转授路径失败恰好能找出一个依赖条件和一个被归给听者的承诺相冲突。",
-    "limit": "用经典逻辑从检验失败提取反例。只有一条候选路径，未将这三项当作现实中资格的充分条件。"
+    "limit": "证明按经典逻辑，从一条指定路径上的检验失败找出冲突。其他根据仍须逐一另查。"
   },
   {
     "author": "Brandom",
@@ -5802,12 +5802,12 @@
     "line": 86,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=199",
     "location": "《使之明晰》第三章页 175–177",
-    "words": "inheritance of entitlement",
-    "gloss": "资格的承接",
-    "context": "听者用发言人的话作理由，遇到质疑可以把答辩转请原发言人承担。沿有限的转请记录可以回查最初的根据。",
+    "words": "inheritance of entitlement by communication",
+    "gloss": "通过交流承接资格",
+    "context": "交流可把为同一内容作保的责任转请原发言人承担。追问下去，答辩还可能转而援引别的内容为理由。布兰顿以默认资格和有根据的质疑说明实际的追问怎样开始、怎样停下来。",
     "formula": "∀ {A : Type} {base : A → Prop} {step : A → A → Prop} {x : A} {n : Nat}, Credit base step x n → ∃ y, base y",
     "back": "只准从起点获得资格或沿链接传递，任一有限的转授证明都能找回至少一处起点。",
-    "limit": "起点可以只是眼下未受有效质疑的地位。不是说一切知识有绝对不可错的基础，也未讨论无限链。"
+    "limit": "证明只检查给定的有限转授记录。起点可以是尚未受到有效质疑、因而默认有资格的发言。"
   },
   {
     "author": "Brandom",
@@ -5815,13 +5815,13 @@
     "file": "arguments/Brandom.lean",
     "line": 22,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=226",
-    "location": "《使之明晰》卷一，第四章页 202",
+    "location": "《使之明晰》第四章第 202 页",
     "words": "taking someone to be a knower",
     "gloss": "把某人看作知者",
-    "context": "说你知道 p，我既把相信 p 及其资格归给你，也亲自认可 p。前两项归属一致，评定人仍可在第三项上有分歧。",
+    "context": "说你知道 p，我把相信 p 及其资格归给你，还亲自认可 p。两位记分人可以对前两项作同样的归属。",
     "formula": "∀ {A S : Type} (book : Score A S) (i j k : A) (x : S), (book.commit i k x ↔ book.commit j k x) → (book.entitled i k x ↔ book.entitled j k x) → TakesToKnow book i k x → (TakesToKnow book j k x ↔ book.endorse j x) ∧ (¬book.endorse j x → i ≠ j)",
     "back": "两位记分人对某人的承诺及资格看法相同，第一位作了知识归属。第二位是否也这样归属取决于其本人是否承接同一内容。若不承接，两人有别。",
-    "limit": "跟踪的是如何归属。记在账上不等于真的知道，承接也不等于获得资格。"
+    "limit": "“知道”在这里按记分人作知识归属所承担的三项责任来分析。其中亲自认可 p 仍与亲自取得说 p 的资格有别。"
   },
   {
     "author": "Brandom",
@@ -5830,12 +5830,12 @@
     "line": 560,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Insights%20and%20Blindspots%20of%20Reliabilism.pdf#page=11",
     "location": "〈可靠论的洞见和盲点〉作者存本页 9–11、13",
-    "words": "reference class",
-    "gloss": "参照类",
-    "context": "同一个真谷仓，在四重相套的参照类下考察相应报告的可靠性。",
+    "words": "Which is the correct reference class?",
+    "gloss": "哪一个才是正确的参照类？",
+    "context": "眼前这座谷仓始终是真的。把其他真假谷仓算进来，按此处、全县、全州、全国考察，辨认的可靠性会怎样变化，取决于各地布景的分布。",
     "formula": "∀ k : Nat, 0 < k → Enough k 1 0 ∧ ¬ Enough k 1 2 ∧ Enough k (k*2) 2 ∧ ¬ Enough k (k*2) 3 ∧ 1 < k*2",
     "back": "取正整数 k，让真例数至少为假例的 k 倍才算通过。从一真零假，到一真两假，再到2k 真两假、2k 真三假，判定依次通过、不过、通过、不过，并且第三次确有真例增添。",
-    "limit": "数字与门槛由本章另配，重现书中的地点次序。并未声称有这样一条可以直接界定知道的比率。"
+    "limit": "模型另配数目和门槛，记录四批总数，未给每座谷仓编号。原文还把参照类扩到全世界。"
   },
   {
     "author": "Brandom",
@@ -5846,10 +5846,10 @@
     "location": "《使之明晰》第八章页 505–506",
     "words": "a trustworthy witness",
     "gloss": "一位可信的证人",
-    "context": "检察官选用的描述和他归给辩护人的那一项判断责任有别。",
+    "context": "作证者被检察官称为惯于说谎的人。辩护人愿意承认自己信任刚才作证的那个人。检察官作从物归属时要自己为前一种称呼负责。",
     "formula": "∀ {A : Type} (prosecutor defence trust : A → Prop), (∃ x, prosecutor x ∧ trust x) → (∀ x, defence x → ¬trust x) → About prosecutor trust ∧ ¬ About defence trust ∧ ∃ x, prosecutor x ∧ ¬defence x",
-    "back": "若检方称作惯说谎者的一人正被辩方当作可信证人，而辩方所称惯说谎者都不被它信任，改用辩方自己的描述就得不到原归属。",
-    "limit": "第二条件是为分开两种读法所设的一种情形。只按所涉之人与两方分类记录，未编码信念句的全部内涵。"
+    "back": "检方列作惯于说谎者的一人正被辩方当作可信证人。再设辩方不信任任何自己列作惯于说谎的人。依检方的描述可以作出的这项归属，换成辩方自己的分类便得不到。",
+    "limit": "第二项条件是本例为分开两种读法而加的。记录中只涉及证人和双方对人的分类。"
   },
   {
     "author": "Brandom",
@@ -5860,10 +5860,10 @@
     "location": "《使之明晰》第六章页 371–372",
     "words": "Benjamin Franklin walked",
     "gloss": "富兰克林走了路",
-    "context": "原文先把富兰克林换成美国首任邮政总长，再以双焦眼镜发明者说明单称词项的双向互换。走路推出移动，移动却还有走路以外的方式。",
+    "context": "原文先把富兰克林换成美国首任邮政总长，再以双焦眼镜发明者说明单称词项的双向互换。从走路推到移动，替换谓词的推论却有方向。",
     "formula": "∀ {X : Type} (a b : X), a = b → ∀ walk move : X → Prop, (∀ x, walk x → move x) → (∃ x, move x ∧ ¬walk x) → (∀ f : X → Prop, f a ↔ f b) ∧ (∀ x, walk x → move x) ∧ ¬ (∀ x, move x → walk x)",
     "back": "若两名已经给定同一对象，在外延框架里可正反替换。若走路必移动且有不靠走路移动者，谓词推论没有普遍逆向。",
-    "limit": "从严格同一出发，未从替代行为中定义名称或证明有唯一指称。动而未走的见证是外加条件。"
+    "limit": "这里把名称同指和确有动而未走者作为条件。布兰顿借替换方式来刻画两类表达式，证明从给定的同指出发。"
   },
   {
     "author": "Brandom",
@@ -5872,12 +5872,12 @@
     "line": 568,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=341",
     "location": "《使之明晰》第八章页 605，条件 iii",
-    "words": "Moore",
-    "gloss": "摩尔",
-    "context": "把某人有资格说事情如此、又有资格说我没这样主张，同我自己一口气这么说分开。",
+    "words": "Moore's paradox",
+    "gloss": "摩尔悖论",
+    "context": "我没有资格一并说 p 和「我没这样主张」。布兰顿提醒读者，别人可以对事情如此和我没有这样主张这两项同时有资格。",
     "formula": "∀ {P C : Type} (s : Score P C) (m x : P) (p n : C), (∀ j, s.entitled j m p → ¬s.entitled j m n) → (s.entitled m x p ∧ s.entitled m x n) → x ≠ m ∧ ¬ (∀ j z, s.entitled j z p → ¬s.entitled j z n)",
     "back": "若各评判人都不把这两资格同时归给我，而我能同时归给某人，则此人有别于我，并且普遍排斥两项同归任何人的规则不成立。",
-    "limit": "模型预设这份可容的他人记录，n 的人称始终指我。只是归属资格上的差别，没有化约语用悖论。"
+    "limit": "模型把我能将两项资格一同归给某人列作前提。无论谁在作判断，第二句话中的「我」都指同一人。"
   },
   {
     "author": "Brandom",
@@ -5886,12 +5886,12 @@
     "line": 577,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=342",
     "location": "《使之明晰》第八章页 606，条件 iv",
-    "words": "entitlements",
-    "gloss": "承担承诺的资格",
-    "context": "本人所负两项承诺互相冲突，却能如实报告其中一项承诺。",
+    "words": "the same does not go for entitlements",
+    "gloss": "资格却并不随之这样传递",
+    "context": "第 606 页区分由 p 到「我主张 p」的承诺联系和相应的资格联系。一个人兼负两项不相容的承诺，仍可以如实报告其中一项。",
     "formula": "∀ {P C : Type} (s : Score P C) (a b : P) (p q u : C), (s.commit a b p ↔ s.commit a b u) → (s.commit a b p ∧ s.commit a b q) → (s.commit a b q → ¬s.entitled a b p) → (s.commit a b p → ¬s.entitled a b q) → s.entitled a b u → s.commit a b u ∧ ¬s.entitled a b p ∧ ¬s.entitled a b q ∧ ¬(s.entitled a b u → s.entitled a b p)",
     "back": "按甲的记分，乙承担 p 当且仅当乙承担自述 u。若乙兼负 p、q 两项承诺，任一承诺都使乙失去另一项的资格，且乙有资格作此自述，那么乙承担 u，却既无 p 的资格也无 q 的资格。有资格自述不足以保证有资格承担 p。",
-    "limit": "允许甲乙同人。自述的资格另作条件，未从实际有所承诺就给自知以保证。"
+    "limit": "甲和乙可以是同一人。能够有资格作出自述是这个例子的条件。"
   },
   {
     "author": "Brandom",
@@ -5905,7 +5905,7 @@
     "context": "讲课时间早已订好，认出钟现在指着五点零五分，才把原先的打算接到「我现在就讲」的意图上。",
     "formula": "∀ read : Nat → Nat, (∀ t, Activated (fun n => n = 305) read t ↔ t = 305) ↔ read 305 = 305 ∧ ∀ t, read t = 305 → t = 305",
     "back": "把五点零五记为第 305 分。若只靠这个读数激活打算，恰在规定时刻激活，等价于那时读对且别时不误报这个读数。",
-    "limit": "固定一次日程的单向计时，略去日期、场所和说话人的辨认。激活仍不保证行动成功。"
+    "limit": "这里把日期、地点和说话人固定下来。证明检验凭一次读数辨认时刻的办法，后续行动能否成功另有条件。"
   },
   {
     "author": "Brandom",
@@ -5914,12 +5914,12 @@
     "line": 591,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=10",
     "location": "〈偏好的表达表达什么？〉2011 年稿页 10–11",
-    "words": "cyclical",
-    "gloss": "循环的",
-    "context": "三次选择形成严格循环，给各选项都配一个固定的效用数就要能同时满足三个严格不等式。",
+    "words": "cyclical, intransitive choices",
+    "gloss": "循环而不传递的选择",
+    "context": "若三次选择形成严格循环，给各选项都配一个固定的效用数就得满足三个首尾相接的严格不等式。布兰顿由此转向选择行为同认可一种偏好的关系。",
     "formula": "∀ {X : Type} (a b c : X), ¬∃ u : X → Nat, u b < u a ∧ u c < u b ∧ u a < u c",
     "back": "固定同一背景，不能用一份自然数效用表同时严格排列甲胜乙、乙胜丙、丙胜甲。",
-    "limit": "排除的是用同一标量表示这个严格循环。实际选择仍可能随场合出现这种循环。"
+    "limit": "反例限制的是以同一组数值表示三次严格偏好的办法。要看说出偏好有什么后果，还得追踪当事人就后来的选择承担了什么。"
   },
   {
     "author": "Brandom",
@@ -5928,12 +5928,12 @@
     "line": 598,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=36",
     "location": "〈偏好的表达表达什么？〉页 36–37",
-    "words": "airport",
-    "gloss": "机场",
+    "words": "the airport tomorrow morning at ten",
+    "gloss": "明天上午十点到机场",
     "context": "我许诺明早十点送你去机场，仍能再许诺同一时刻送儿子去河边练赛艇。两处相距很远，两项各能履行却不能同履。许下第一项就没有资格再许第二项。",
     "formula": "∀ {S : Type} (p q : S → Prop) (x y : S), p x → q y → (∀ z, p z → ¬q z) → x ≠ y ∧ (∃ s, p s) ∧ (∃ s, q s) ∧ ¬ Performable p q",
     "back": "若有去机场的安排和去河边的安排而任何安排都不能同做两事，这两份安排不同，两事各可做到却不可同做。",
-    "limit": "不可同做在这里由距离和时间概括成前提。公式没有说诺言本身不能同时许下，也没有解除其中任一项。"
+    "limit": "时间和距离在证明中合成不能同时履行的条件。原文借这个例子区分能许下两个诺言与对两个诺言同时有资格。"
   },
   {
     "author": "Brandom",
@@ -5942,12 +5942,12 @@
     "line": 120,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/SKSMIW%2026-5-14%20d.pdf#page=27",
     "location": "〈塞拉斯、康德与独立于心灵的世界的结构〉2026 年 5 月 14 日稿，页 27",
-    "words": "monoglot German speakers",
-    "gloss": "只讲德语的说话者",
-    "context": "布兰顿重述塞拉斯的点引号，区分我们用来示范的标记和被描述世界里的标记。",
+    "words": "obligate monoglot German speakers",
+    "gloss": "只能说德语的人",
+    "context": "布兰顿解释塞拉斯的分配式单称词时，区分我们用来示范的英语词，和所谈世界中起相应作用的一次次德语用例。",
     "formula": "∀ {T R : Type} (role : T → R) (there en : T → Prop) (e g : T), en e → (∀ x, there x → ¬en x) → there g → role g = role e → ¬there e ∧ (∃ x, there x ∧ role x = role e) ∧ ¬∃ x, there x ∧ en x",
     "back": "被谈的世界没有英语标记，那里却有和我们用的英语样本担当同一作用的标记。示范样本本身不在那个世界中。",
-    "limit": "角色相同是检验条件，R 便于索引。它是否需要作为另一个抽象对象存在，证明没有裁定。"
+    "limit": "证明把角色当作归类的依据。若所谈世界中从未有过说话者，就需另行说明能否算入仅仅可能的语言。"
   },
   {
     "author": "Brandom",
@@ -5958,9 +5958,9 @@
     "location": "《对象和属性的形而上学三论》第一篇第 IV–V 节，页 17–21",
     "words": "unit of account",
     "gloss": "判定不相容时所用的同一单位",
-    "context": "先后的两个指示词可以指回同一项。若各自所指确实具有相互排斥的性质，所指的单位就要分开。",
+    "context": "「那」若回指第一次说的「这」，最初的指示便能在另一次判断中继续起作用。三角与圆的排斥要落实到这同一项上。",
     "formula": "∀ {T U : Type} (k : T → U) (a b : T), TwoFeatures (k a) (k b) ↔ k a ≠ k b",
-    "back": "只问是否能选出两个处处互斥的谓词，分别适用于两次指示所依的单位，恰在两个单位有别时能选出。",
+    "back": "两个单位有别，当且仅当能选出一对处处互斥的谓词，分别适用于这两次指示所依的单位。",
     "limit": "反向取单点谓词。若已有指定的三角和圆两个性质，分属不同单位只让这项排斥不生效，并不保证形状属实。"
   },
   {
@@ -5970,12 +5970,12 @@
     "line": 232,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/A_Hegelian_Model_of_Legal_Concept_Determ.pdf#page=17",
     "location": "〈法律概念确定的黑格尔式模型〉页 33–36",
-    "words": "prior uses",
-    "gloss": "先前的应用",
-    "context": "两种裁决都能保留全部旧案的结果，仍可对新案作出不同判断。法官还须说明新旧案件的哪些相似之处足以支持沿用先例。",
+    "words": "Prior uses do not determine",
+    "gloss": "先前的用法并不决定……",
+    "context": "没有预先规定的成文法或定义时，法官须选出哪些判决是先例，说明新旧案件的哪些相似之处足以支持沿用先例。",
     "formula": "∀ {X : Type} (record decide : X → Prop) (n : X), ¬record n → ∃ f g : X → Prop, Answerable record decide f ∧ Answerable record decide g ∧ f n ∧ ¬g n",
     "back": "一个案子从未收在记录中，就有两种分类在旧案上都照原判，在此案却相反。",
-    "limit": "这是最弱的逐案符合，没给相似性、先例权重、可辩护性。不能据此说两个裁决都合理。"
+    "limit": "模型只保留旧案判决的结果。要评价判决的理由，还得考察法官如何重述旧案、后人怎样援引这次判决。"
   },
   {
     "author": "Brandom",
@@ -5986,7 +5986,7 @@
     "location": "《在说与做之间》第五讲，附录一 2.1，页 143",
     "words": "Weakening",
     "gloss": "弱化",
-    "context": "布兰顿与阿尔普·阿克尔合作的附录，按右方多公式的定义重作证明。",
+    "context": "一批句子若能同结论列中的每句话分别冲突，就拿来同前提合并，考察合并后是否总不融贯。这种读法把右侧多项当作析取。",
     "formula": "∀ {F : Type} (I : Batch F → Prop), Persists I → ∀ X Y U V, Consequence I X Y → Consequence I (Join X U) (Join Y V)",
     "back": "若不融贯在所有有关扩充下都保留，那么一条成立的后承，任给前提或结论添项仍成立。",
     "limit": "书中右侧限于有限集，这里证明推广到任意右集的同一条款。左侧添项用到持续性，右侧添项只减少检验对象。"
@@ -6000,10 +6000,10 @@
     "location": "《在说与做之间》第五讲，附录一 2.2，页 143",
     "words": "Cut",
     "gloss": "切",
-    "context": "中间句在第一条后承的结论位置和第二条的前提位置出现。",
+    "context": "第一条后承把 p 列为候选结论之一，第二条用 p 作前提。检验时把第二条的其余前提并到原来的检验集中。",
     "formula": "∀ {F : Type} (I : Batch F → Prop), Persists I → ∀ X Y U V p, Consequence I X (Add Y p) → Consequence I (Add U p) V → Consequence I (Join X U) (Join Y V)",
     "back": "若不融贯向上保持，由 X 得 Y 或 p，且由 U 和 p 得 V，就能合用 X 和 U，得到 Y 或 V。",
-    "limit": "这里的或读作右侧各项一并列出。两份背景允许不同，合并用集合并，不能直接套给后来讨论的任意理由关系。"
+    "limit": "两处背景可以不同。合并前提后，还要保留检验集与第一条其余候选结论的每一项冲突，这里用到了持续性。"
   },
   {
     "author": "Brandom",
@@ -6012,9 +6012,9 @@
     "line": 293,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=168",
     "location": "《在说与做之间》页 141–143，持续性公式与 2.1",
-    "words": "Persistence",
-    "gloss": "持续性",
-    "context": "附录第 141 页给持续性公理写出的量词只管有限集。让不融贯另及一类无限原子集，可检验前提弱化是否仍成立。",
+    "words": "For ﬁnite X, Y",
+    "gloss": "对有限的 X、Y",
+    "context": "第 141 页把持续性的量词写在有限集上，第 142 页用整个幂集来定义后承。此处用一个只含原子句的例子检验两条合用的结果。",
     "formula": "FiniteUp Unusual ∧ Unusual (One 0) ∧ Consequence Unusual (One 2) (One 2) ∧ ¬ Consequence Unusual (Add (One 2) 1) (One 2)",
     "back": "给定的不融贯判准满足任意两有限集间的持续性，单含零已不融贯。从二得二成立，添一为前提却不成立。",
     "limit": "前提和结论都有限，区分它们的是一个无限检验集。若检验也限于有限，或持续性遍及任意扩充，此反例就被挡住。"
@@ -6026,12 +6026,12 @@
     "line": 314,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169",
     "location": "《在说与做之间》页 142，后承定义前后",
-    "words": "incoherent",
-    "gloss": "不融贯",
-    "context": "另约定一批句子不融贯，当且仅当其中有一批有限的句子已不融贯。由此可得任意扩充都保持不融贯。",
+    "words": "X can be an inﬁnite set",
+    "gloss": "X 可以是无限集",
+    "context": "第 142 页允许无限前提。为把有限部分上的检验延伸到全体，这里另约定，一组句子不融贯当且仅当其中一组有限的句子已不融贯。",
     "formula": "∀ {F : Type} (small I : Batch F → Prop), (∀ X, I X ↔ ∃ Y, small Y ∧ Sub Y X ∧ I Y) → Persists I",
     "back": "若任一集不融贯恰在它含某个小而不融贯的子集，那么所有扩充都保持不融贯。",
-    "limit": "小可以限为有限。这里需要双向条件，且在同一个框架内说。附录三跨框架的紧致性问题另论。"
+    "limit": "小可以取作有限。双向条件说的是同一框架中哪些集合不融贯。附录三的紧致性还涉及选取框架。"
   },
   {
     "author": "Brandom",
@@ -6044,8 +6044,8 @@
     "gloss": "必然算子的引入",
     "context": "第 142 页关于必然的子句中，第二项要求有一份相容的材料推不出 p。后承符号上的斜划影响这项要求的方向。",
     "formula": "∀ {F : Type} (I : Batch F → Prop) (L : F → F), Persists I → LI I L → ∀ X p, I (Add X (L p)) ↔ I X ∨ ¬ Forces I NoItems p",
-    "back": "若不融贯在扩充时保留，且对任一 x 和 p，x 添入必然 p 后不融贯，当且仅当 x 本就不融贯，或有某组 y 与 x 合起来融贯却推不出 p，那么对每一组和每一命题，加必然 p 后不融贯，恰在原组已不融贯或空前提推不出 p 时。",
-    "limit": "分情况用了经典逻辑。空前提推不出 p 就可拿空集作一次选择。该结论涉及指定框架内的有效性。"
+    "back": "依 LI 和一般持续性，给 X 添入「必然 p」后不融贯，恰在 X 本已不融贯，或者空前提推不出 p 时。空前提若能推出 p，任一候选材料都能推出 p。若推不出，在 X 融贯时空集自己就是所需的相容材料。",
+    "limit": "分情况时用了经典逻辑。有效性始终相对于给定的不相容框架。"
   },
   {
     "author": "Brandom",
@@ -6056,10 +6056,10 @@
     "location": "《在说与做之间》第五讲，附录一 3.5，页 144",
     "words": "T axiom",
     "gloss": "模态公理 T",
-    "context": "将「必然 p」放进检验集时，不融贯的定义已容纳与 p 冲突的情形。",
+    "context": "若 X 本来融贯，添 p 却会冲突，空前提就推不出 p。用空集作与 X 相容的材料，LI 也使 X 与「必然 p」冲突。",
     "formula": "∀ {F : Type} (I : Batch F → Prop) (L : F → F), Persists I → LI I L → ∀ p, Forces I (One (L p)) p",
-    "back": "若不融贯在扩充时保留，且对任一 x 和 p，x 添入必然 p 后不融贯，当且仅当 x 本就不融贯，或有某组 y 与 x 合起来融贯却推不出 p，那么凡添入 p 就不融贯的检验集，添入必然 p 也不融贯。",
-    "limit": "单一结论，证明不要求有可能世界间的可达关系。没有从 p 得到必然 p。"
+    "back": "以 LI 和一般持续性为条件，凡添入 p 就不融贯的检验集，添入「必然 p」也不融贯，故由「必然 p」可得 p。",
+    "limit": "这是单一结论后承。用到的检验项是同一框架中的句子集。"
   },
   {
     "author": "Brandom",
@@ -6070,10 +6070,10 @@
     "location": "《在说与做之间》第五讲，附录一 3.4，页 144",
     "words": "Necessitation",
     "gloss": "必然化",
-    "context": "与公理 T 对读，把前提项和空前提下的有效性分开。",
+    "context": "若空前提可推出 p，扩大前提以后也能推出 p。于是 LI 中找得到相容材料却推不出 p 的条件不可能满足。",
     "formula": "∀ {F : Type} (I : Batch F → Prop) (L : F → F), Persists I → LI I L → ∀ p, Forces I NoItems p → Forces I NoItems (L p)",
-    "back": "若不融贯在扩充时保留，且对任一 x 和 p，x 添入必然 p 后不融贯，当且仅当 x 本就不融贯，或有某组 y 与 x 合起来融贯却推不出 p，那么凡由空前提可推出的 p，空前提也可推出必然 p。",
-    "limit": "没有把前提下的一次推出提升为必然。这里未重证整套 S5 的完备性。"
+    "back": "给定一般持续性和 LI，凡由空前提可推出的 p，空前提也可推出「必然 p」。",
+    "limit": "前一项的前提必须为空。若给定某些特定前提才能推出 p，就不能据此排除别的材料推不出 p。"
   },
   {
     "author": "Brandom",
@@ -6084,10 +6084,10 @@
     "location": "赫洛比尔、布兰顿《逻辑的理由，理由的逻辑》第一章布兰顿执笔，页 50",
     "words": "This argument is not decisive",
     "gloss": "到这里论证还没有决定性",
-    "context": "从承诺 A 排斥对 B 的资格，不能仅靠没有共同资格就推出逆向。",
+    "context": "第 50 页指出，从承诺 A 排除对 B 的资格，可以得出两项资格不能并存。若要从承诺 B 排除对 A 的资格，还得另给理由。",
     "formula": "∃ a b ea eb : Bool → Prop, (∀ k, ea k → a k) ∧ (∀ k, eb k → b k) ∧ (∃ k, ea k) ∧ (∃ k, eb k) ∧ Bars a eb ∧ (∀ k, ¬ (ea k ∧ eb k)) ∧ ¬ Bars b ea",
     "back": "有两种记分状态，各项资格都连着相应承诺且各有实例。承担 A 时无 B 的资格，两资格从未并存，承担 B 却仍可有 A 的资格。",
-    "limit": "构造最低限度的关系反例，没有赋予它合格的对话制度。作者随后补充了实践论证。"
+    "limit": "这个例子检验由资格不能并存到承诺反向排斥资格的一步。作者在第 51–52 页转而考察对话中怎样提出反对。"
   },
   {
     "author": "Brandom",
@@ -6097,11 +6097,11 @@
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=23",
     "location": "同书第一章页 51，撤回后重说的论证",
     "words": "immediately reassert A",
-    "gloss": "随即重作 A 断言",
+    "gloss": "随即重新断言 A",
     "context": "先收回 A，保留 B，再重说 A。若只准用留下的 B 挑战刚说的 A，重现原先的反对就需要从 B 到 A 的排斥。",
     "formula": "∀ {X : Type} (f : X → X → Prop), (∀ x y, f x y → Blocks f (fun u => u = y) x) ↔ ∀ x y, f x y → f y x",
     "back": "若曾可凭 x 反对 y，留下 y 单独反对重提的 x 总能奏效，恰当且仅当排斥关系对称。",
-    "limit": "只看重提是否合法，未断定每个对话都只查新的一项，未把配对扩大到任意多前提。"
+    "limit": "这里每次只许从留下的一项出发，质疑刚重提的一项。这一限制决定了为何需要反向排斥。"
   },
   {
     "author": "Brandom",
@@ -6115,7 +6115,7 @@
     "context": "依作者提出的整套检查，若 A 排斥 B，先说谁都能查出 B 无资格。这个结果还没有判定重说的 A 自己无资格。",
     "formula": "∀ {A : Type} (f : A → A → Prop) (x y : A), f x y → Objection f (fun z => z = x ∨ z = y) ∧ Objection f (fun z => z = y ∨ z = x)",
     "back": "只要有 x 指向 y 的一项排斥，每次在全部承诺中重新寻找有向冲突，先后两种次序都能报告有问题。",
-    "limit": "检出某处有错与确定最新一项无资格作出是两个判决。未推出原作者要的每项资格对称。"
+    "limit": "重查整套承诺能发现同一项 B 失去资格。若反对的对象限定为刚重说的 A，就还需要排斥关系指向 A。"
   },
   {
     "author": "Brandom",
@@ -6124,12 +6124,12 @@
     "line": 166,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=25",
     "location": "同书第二章布兰顿执笔，页 79，转引 Hlobil 2016 的推演",
-    "words": "forces MO",
-    "gloss": "迫使单调性成立",
+    "words": "forces MO (Hlobil, 2016)",
+    "gloss": "使单调性成为推论结果（赫洛比尔，2016）",
     "context": "条件句若能把加前提后的推论双向明说，再许直接取用已列前提和累积传递，便能把任意新增的一项送入原有前提。",
     "formula": "∀ {S : Type} (R : (S → Prop) → S → Prop) (imp : S → S → S), Containment R → DD R imp → CT R → ∀ g a b, R g a → R (Add g b) a",
     "back": "包含、双向条件式规则和共用背景的单项切同时成立，那么任意添加一条前提不会丢掉原结论。",
-    "limit": "只证明加一项。有限次可反复用，任意无限次的极限还要条件。R 为对象层关系，不用 Lean 自己的蕴涵替换。"
+    "limit": "条件句是所研究语言中的表达式。证明每次增加一条前提，重复有限次即可增加有限项。对任意无限扩充还须另给理由。"
   },
   {
     "author": "Brandom",
@@ -6138,12 +6138,12 @@
     "line": 174,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=26",
     "location": "同书第二章页 80，保守扩充的代价",
-    "words": "forego CT",
-    "gloss": "放弃全局累积传递",
+    "words": "forego CT as a global principle",
+    "gloss": "放弃把累积传递当作全局原则",
     "context": "以企鹅使通常的飞行推断失效为例。保留反例、前提包含规则及能明说推论的条件式，便须限制累积传递的适用。",
     "formula": "∀ {S : Type} (R : (S → Prop) → S → Prop) (imp : S → S → S), Containment R → DD R imp → ∀ (g : S → Prop) (a b : S), R g a → ¬R (Add g b) a → ¬ CT R",
     "back": "原推论在添加某项后失效，在包含与条件式双向规则下，就不能再对这套关系无条件使用累积传递。",
-    "limit": "给定扩充后确实保留成功和失败两件事。未证明书中具体演算的整个保守扩充定理。"
+    "limit": "这里以扩充后仍保留旧推论的成败为条件。第三章第 114 页的事实 3 另就 NMMS 给出保守扩充的结果。"
   },
   {
     "author": "Brandom",
@@ -6154,10 +6154,10 @@
     "location": "同书第四章 Hlobil 执笔，页 201，命题 53",
     "words": "Downward-Closure",
     "gloss": "可能状态向下封闭",
-    "context": "合并事态若已不可能，在任何可能事态的部分也均可能这一假设下，再合并新事态仍不可能。",
+    "context": "原先使前提真、使结论假的事态合在一起已不可能。若可能性向所有部分传递，再添别的事态也无法使这个整体变得可能。",
     "formula": "∀ {X : Type} (p : X → Prop) (join : X → X → X), (∀ a b, p (join a b) → p a) ↔ ∀ s : X → Prop, (∀ a, s a → ¬p a) → ∀ a b, s a → ¬p (join a b)",
     "back": "合并后可能就要求原状态可能，等价于任取一批不可能的状态，它们各自再合并任何状态都仍不可能。",
-    "limit": "用任意单点试验才得反向。仅还原命题里关乎弱化的集合论步骤，不担保每个试验都能用实际语言表达。"
+    "limit": "反向证明要用单个事态作检验。第 177 页假设 39 保证可以给这样的事态配一句话，使它成为该句话唯一的使真者。"
   },
   {
     "author": "Brandom",
@@ -6166,12 +6166,12 @@
     "line": 184,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=6",
     "location": "同书第五章 Hlobil 执笔，页 213–215，定义 63–65",
-    "words": "parallel additions",
-    "gloss": "对两边作相应添加",
-    "context": "考察候选推论在怎样的前提和结论扩展后仍好或变好。",
+    "words": "parallel additions of premises or conclusions",
+    "gloss": "平行地添加前提或结论",
+    "context": "第五章以可使候选推论成立的附加背景的范围来规定角色。在各对背景下同成同败的候选推论，算起同一种作用。",
     "formula": "∀ {F : Type} (good : (F → Prop) → (F → Prop) → Prop) (p q u v : F → Prop), (∀ a b, Robust good p q a b ↔ Robust good u v a b) → ∀ i j a b, Robust good (Join p i) (Join q j) a b ↔ Robust good (Join u i) (Join v j) a b",
     "back": "两项在每种前提和结论的添加下同成同败，先给它们添上同一对材料，以后仍同成同败。",
-    "limit": "一次添加能改变成败，只要求两边同变。用集合并的结合律，不需要单调性。未穷尽书中对候选推论集合的运算。"
+    "limit": "集合并的结合律让两次添加可以合成一次。每项推论自身的成败仍能改变。这里先取单个候选，书中还处理候选推论的集合。"
   },
   {
     "author": "Brandom",
@@ -6180,9 +6180,9 @@
     "line": 388,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=69",
     "location": "赫洛比尔、布兰顿合著《逻辑的理由，理由的逻辑》第五章，赫洛比尔主笔，页 278 注 16，参布兰顿 2025 年讲稿注 50",
-    "words": "context-mixing",
-    "gloss": "合并两处推理背景",
-    "context": "由可混合背景的切和自反，导出直接后承与两种保推论替换的等价。",
+    "words": "context-mixing Cut",
+    "gloss": "允许合并背景的切规则",
+    "context": "合著书注 16 从前提替换推到反向的结论替换。把中间用到的单句后承也列出来，就可以核对三种检验。",
     "formula": "∀ {F : Type} (R : Seq F), (∀ x, Internal R x x) → MixCut R → ∀ a b, (PreRole R a b ↔ Internal R a b) ∧ (EndRole R a b ↔ Internal R a b)",
     "back": "若每句支持自身又允许合并背景来切，从甲到乙，恰在任何用乙作前提的好推论都能换上甲，也恰在任何得甲为结论的好推论都能换成得乙。",
     "limit": "单句自反已够，不必要求一般包含。合并背景的切强于只在同一背景内转接的规则。"
@@ -6194,12 +6194,12 @@
     "line": 419,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97",
     "location": "布兰顿 2025 年普芬道夫讲座第三讲，页 97 注 50，对照页 73",
-    "words": "donkey",
-    "gloss": "驴",
-    "context": "让佩德罗是驴，另有一只哺乳动物并非驴，可用来回查讲义第 73 页和第 97 页注 50 所列的替换方向。",
+    "words": "‘Pedro is a donkey’ implies ‘Pedro is a mammal,’",
+    "gloss": "「佩德罗是驴」推出「佩德罗是哺乳动物」",
+    "context": "把佩德罗可能是驴或是另一种哺乳动物作为两种情况，核对讲义第 73 页、第 97 页首段和注 50 所列的替换方向。",
     "formula": "let D := fun x : Bool => x = true; let M := fun _ : Bool => True; PreRole Animals D M ∧ EndRole Animals D M ∧ ¬PreRole Animals M D ∧ ¬EndRole Animals M D",
     "back": "在只有驴和另一只非驴哺乳动物的保真解释里，哺乳动物前提可换作驴，驴结论可放宽为哺乳动物。两个反方向都有反例。",
-    "limit": "这检验结构封闭时的方向。若另有驴特有的推翻条件，第一项也可能失去。"
+    "limit": "讲义注 50 所用的方向与此一致。第 73 页两处范围包含及第 97 页首段的真子集说法方向相反。"
   },
   {
     "author": "Brandom",
@@ -6208,12 +6208,12 @@
     "line": 461,
     "source": "https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=34",
     "location": "第五章命题 95 页 243，参 2025 年讲稿页 97–98",
-    "words": "conic",
-    "gloss": "锥形的",
+    "words": "all conic implication-space models",
+    "gloss": "所有锥形推论空间模型",
     "context": "在一份三值赋值下，分别把待换句放在前提位置和结论位置，检验替换后哪些后承得以保存。",
     "formula": "∀ {a b : Val}, (Internal ST a b ↔ (Strict a → Tolerant b)) ∧ (PreRole ST a b ↔ (Strict a → Strict b)) ∧ (EndRole ST a b ↔ (Tolerant a → Tolerant b))",
     "back": "把前提全取高值时有一项结论不取低值记为好。单句后承从高保到非低。前提替换要求从高保到高，结论替换要求从非低保到非低。",
-    "limit": "只在单份赋值上量化所有附加位置。专著命题还要跨锥形模型处理公式集及其角色运算，不能据这条宣布证明了原命题。"
+    "limit": "这里在一份赋值下遍取附加的前提和结论。命题 95 还要在所有锥形模型上解释成组公式的角色怎样合成。"
   },
   {
     "author": "Brandom",
@@ -6222,12 +6222,12 @@
     "line": 496,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97",
     "location": "普芬道夫讲座第三讲，页 97，注 50 前",
-    "words": "come apart",
-    "gloss": "分开",
+    "words": "where transitivity fails, these notions can come apart",
+    "gloss": "传递性失效时，这些概念可以分离",
     "context": "在严格至宽容后承中，高到中、中到低两段都能通过，高到低却失效。前提替换和结论替换各在其中一段受阻。",
     "formula": "(∀ a, Internal ST a a) ∧ ¬ MixCut ST ∧ Internal ST .high .mid ∧ ¬ PreRole ST .high .mid ∧ EndRole ST .high .mid ∧ Internal ST .mid .low ∧ PreRole ST .mid .low ∧ ¬ EndRole ST .mid .low",
     "back": "每值自反，合并背景切失败。高到中是内部后承，只过结论替换。中到低也是内部后承，只过前提替换。",
-    "limit": "这里使用三种值本身作可添加的项。未断言每一对象语言都有三个常值句。"
+    "limit": "这里直接用三个值作可添加的项。在特定语言中使用这个例子，还要有能取相应值的语句。"
   },
   {
     "author": "Brandom",
@@ -6236,12 +6236,12 @@
     "line": 522,
     "source": "https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=73",
     "location": "普芬道夫讲座页 73、98，对照合著书页 244",
-    "words": "Noncontradiction",
-    "gloss": "不矛盾",
-    "context": "LP 允许 A 和非 A 都取中值。此处查不矛盾公式本身的取值和相反前提能否推出任意结论。合著书第 244 页 另用结论列的删除规则表述后一原则的一个版本。",
+    "words": "LP invalidates Noncontradiction",
+    "gloss": "LP 中不矛盾失效",
+    "context": "讲义用「不矛盾」概括 LP 的特点。有必要分清公式 ¬(A ∧ ¬A) 能否恒取指定值，A 与非 A 能否同获指定值，以及从这两项能否推出任意结论。",
     "formula": "(∀ x, Tolerant (inverse (both x (inverse x)))) ∧ (∃ x, Tolerant x ∧ Tolerant (inverse x) ∧ ¬ Tolerant .low) ∧ ¬ Strict (eitherV .mid (inverse .mid))",
     "back": "用强克莱尼三值表，公式 ¬(A ∧ ¬A) 在 LP 下总有指定值。却有一项与其否定同获指定值而低值结论未获指定值。在 K3 下中值的排中式未获指定值。",
-    "limit": "LP 下公式有指定值不等于禁止同取两边，也不能推出爆炸规则。讲稿写不矛盾时须辨明所指。"
+    "limit": "合著书第 244 页另外把爆炸原则的一个版本写成从结论列中删去「A 且非 A」的规则。"
   },
   {
     "author": "Velleman",
@@ -6810,12 +6810,12 @@
     "line": 9,
     "source": "https://brian.weatherson.org/quarto/posts/vdt/vdt.html",
     "location": "《用不精确概率作决定》§5，Caprice 条款",
-    "words": "some non-empty subset",
-    "gloss": "某个非空子集",
-    "context": "每次选择都由同一组许可的概率评价支持。R 记某项评价下选中项不差于另一个备选的结果。",
+    "words": "some non-empty subset G of P",
+    "gloss": "P 的某个非空子集 G",
+    "context": "Caprice 把一批实际选择合在一起评价。A 表示估计属于原来的概率集合，R 表示按这项估计，所选行动的期望效用不低于相应的备选。",
     "formula": "∀ {P J : Type} (A : P → Prop) (R : J → P → Prop), Permits A R ↔ ∃ p, A p ∧ ∀ j, R j p",
     "back": "在允许取单点集的读法下，一批选择有共同的非空支持子集，等价于有一种许可的概率评价同时支持每一项。",
-    "limit": "抽掉了计算期望值的一步。若对子集另加厚度要求，单点见证这一步就得重审。"
+    "limit": "原条款只要求子集非空，所以单个成员就能作证。证明从每项期望效用的比较开始。"
   },
   {
     "author": "Weatherson",
@@ -6826,10 +6826,10 @@
     "location": "《用不精确概率作决定》§5 前段，换回原赌注",
     "words": "an irrational combination",
     "gloss": "合起来失当的一组选择",
-    "context": "第一笔放弃多得的五元，第二笔换回起初的赌注。以同一尺度记两赌注的期望差。",
+    "context": "交易者先拿 ψ 加五元换 φ，再把 φ 换回 ψ。两笔各有可取的估计，合在一起却净失五元。",
     "formula": "let p : Int → Prop := fun v => -1 ≤ v ∧ v ≤ 6; (∀ i, ∃ v, p v ∧ trade i v) ∧ ¬ Permits p trade",
     "back": "若差值可在负一到六之间取整数，两笔各能找到许可值，合在一起却没有共同的支持集。",
-    "limit": "人为缩成整数期望差。若交易之间得到新证据或五元的效用变化，不能直接沿用。"
+    "limit": "检验采用整数期望差，假定交易之间没有新证据，货币的边际效用固定。"
   },
   {
     "author": "Weatherson",
@@ -6840,10 +6840,10 @@
     "location": "《从经典概率到直觉主义概率》§1，P0–P3",
     "words": "consequence relation",
     "gloss": "后承关系",
-    "context": "作者相对于后承关系规定概率要求。用逐点蕴涵和在一处取值来检查可满足性。",
+    "context": "原文 P0–P3 的零、一与保序都相对于背景逻辑来定。这里用各句的成立域及其包含关系解释句子和后承。",
     "formula": "∀ {W : Type} (w : W) (A B : W → Prop) [Decidable (A w)] [Decidable (B w)], ((∀ v, ¬ A v) → mass w A = 0) ∧ ((∀ v, A v) → mass w A = 1) ∧ ((∀ v, A v → B v) → mass w A ≤ mass w B) ∧ mass w A + mass w B = mass w (fun i => A i ∨ B i) + mass w (fun i => A i ∧ B i)",
     "back": "在一点读真假得到零一质量。处处不成立者取零，处处成立者取一，蕴涵保序，两项之和等于析取与合取之和。",
-    "limit": "把句子当作解释后的成立域，已给该点的可判定性。未证明演算完备或一切概率皆这样产生。"
+    "limit": "在指定点能判定是否成立，就可以这样构造零一取值。所得是一类实例。"
   },
   {
     "author": "Weatherson",
@@ -6854,10 +6854,10 @@
     "location": "《从经典概率到直觉主义概率》导入问题与 §1",
     "words": "a proposition and its negation",
     "gloss": "一命题及其否定",
-    "context": "考察当下未成立而有可达后继使之成立的句子。对象语言的否定要求在所有可达点均不成立。",
+    "context": "有些句子眼下还没有确立，以后却能得到确立。在直觉主义解释下，否定要求所有可达点都不能确立原句。",
     "formula": "∀ {W : Type} (R : W → W → Prop) (A : W → Prop) (w v : W) [Decidable (A w)] [Decidable (FutureNot R A w)], ¬ A w → R w v → A v → mass w A = 0 ∧ mass w (FutureNot R A) = 0 ∧ mass w (fun t => A t ∨ FutureNot R A t) = 0",
     "back": "设原句在此点未成立，在某个可达的点却成立，且当下可判定原句和所译否定。则原句、要求一切可达点均无此事的否定、这两句的析取，在此点的质量都为零。",
-    "limit": "没有把元语言中的未成立当成对象语言中的否定成立。只用两点间局部条件，未建立整个模型类的表示定理。"
+    "limit": "当前没有确立和确立其否定有不同的成立条件。此例只需局部的可达关系。"
   },
   {
     "author": "Weatherson",
@@ -6867,11 +6867,11 @@
     "source": "https://brian.weatherson.org/quarto/posts/ipacp/intrinsic-properties-and-combinatorial-principles.html",
     "location": "《内在性质与组合原则》§3，条款 T",
     "words": "pairwise distinct things",
-    "gloss": "彼此不同的事物",
-    "context": "检查两个位置的情形。两个位置代表构成世界的两件物，布尔值记录性质种类。作者允许它们另有真部分。",
+    "gloss": "两两无共同部分的东西",
+    "context": "§1 已说明，distinct 的意义强于不相同。§3 允许构成世界的各件东西还有自己的真部分。此处取 n＝1，两种布尔值分别记两类性质。",
     "formula": "(∀ a : Bool, (∃ x, x = a) ∧ ∃ y, AllowedPair a y) ∧ (∃ x y, AllowedPair x y) ∧ ¬ AllowedPair true false",
     "back": "两类各能单独出现，也各能有同伴，有可行的二物世界，指定的混合世界却被同类限制排除。",
-    "limit": "单物世界允许任一种类。反例只针对从这些局部可能性推出混合世界的推论。没有穷尽兰顿和刘易斯的全套限制。"
+    "limit": "这个构造让两类性质各自独立于有无同伴，却限制同伴的种类。条款 T 正要求容许相应的混合。"
   },
   {
     "author": "Weatherson",
@@ -6880,12 +6880,12 @@
     "line": 145,
     "source": "https://brian.weatherson.org/quarto/posts/mfp/morality-fiction-and-possibility.html",
     "location": "《道德、虚构与可能性》§6，电视机与刀",
-    "words": "certain functional roles",
-    "gloss": "某些功能角色",
-    "context": "作者为依赖别的事实而成立的描写提出初步说明。把理由的必要性和细节的排斥力分别设为条件。",
+    "words": "being indistinguishable from a common knife probably precludes that",
+    "gloss": "同一把普通的刀无从区别，恐怕就难以具备那些功能",
+    "context": "物件之所以是电视机，在于承担某些功能。这里把符合描写的实现、具备必需的功能和算作电视机分开。",
     "formula": "∀ {X : Type} (D G V : X → Prop), (∀ x, V x → G x) → (∀ x, D x → ¬ G x) → (∃ x, D x) → (∃ x, D x ∧ ¬ V x) ∧ ¬ Supports D V",
     "back": "若有符合细节的实现，且每个实现都排除判语所需的条件，则有满足细节而不具判语的实现，且没有兼具两者的实现。",
-    "limit": "原文只说这些细节很可能排除功能。这里检验加强后的条件推理，未将根据关系本身化为蕴涵，未判定读者实际能否想象。"
+    "limit": "原文有 probably。演算加强为各项实现都排斥相应功能，才得到不相容。故事中是否仍然说得通，取决于故事有没有交代相应的根据。"
   },
   {
     "author": "Weatherson",
@@ -6896,10 +6896,10 @@
     "location": "《真、更真、最真》§6，线性问题",
     "words": "greatest lower bound",
     "gloss": "最大下界",
-    "context": "作者列出若干难以共存的原则。这里抽出每个真值与自身否定的比较，另列双重否定。",
+    "context": "把一句的真度同它自己的否定相比。若二者可比，较低的一项本身就是共同下界，因而不高于矛盾句。",
     "formula": "∀ {T : Type} (r : T → T → Prop) (n : T → T) (c : T → T → T) (b : T), (∀ a, r a a) → (∀ a, r b a) → (∀ a d, r a d → r d a → a = d) → (∀ z a d, r z a → r z d → r z (c a d)) → (∀ a, c a (n a) = b) → (∀ a, n (n a) = a) → ∀ v, r v (n v) ∨ r (n v) v → v = b ∨ v = n b",
     "back": "有最小元，比较自反、反对称，任一共同下界都在合取之下，矛盾落底，否定两次还原。任何与自己否定可比的值只能是底或底的否定。",
-    "limit": "使用了合取为最大下界的一半条件。仅由否定反序未必取得双重否定。把底的否定读成顶还要相应解释。"
+    "limit": "这里用合取为最大下界的一个方向，另用 A5。要把底的否定认作顶，还须有端点的约定。"
   },
   {
     "author": "Weatherson",
@@ -6908,12 +6908,12 @@
     "line": 457,
     "source": "https://brian.weatherson.org/quarto/posts/ttt/true-truer-truest.html",
     "location": "《真、更真、最真》§3 A1、A2、A4、A6、A7 及 §6",
-    "words": "order inverting",
-    "gloss": "颠倒比较的次序",
+    "words": "negation is order inverting",
+    "gloss": "否定颠倒真度次序",
     "context": "改用原式 A4 双条件中从否定比较返回原比较的那一向，保留上下端点。",
     "formula": "∀ {T : Type} (r : T → T → Prop) (n : T → T) (c : T → T → T) (b t : T), (∀ a, r a a) → (∀ a, r b a) → (∀ a, r a t) → (∀ a d, r a d → r d a → a = d) → (∀ z a d, r z a → r z d → r z (c a d)) → (∀ a, c a (n a) = b) → (∀ a d, r (n d) (n a) → r a d) → ∀ v, r v (n v) ∨ r (n v) v → v = b ∨ v = t",
     "back": "若有底和顶，在自反、反对称、合取的最大性和矛盾落底条件下，再有从否定比较倒推原比较的规则，每个与自身否定可比的值必在两端。",
-    "limit": "用相等表示同真程度，假定已把等价者并在一起。证明只需原式半个方向，未用 A5。"
+    "limit": "等真的句子合为同一值。这里用了 A4 双条件中从否定值的比较倒推的一向，因而可以省去 A5。"
   },
   {
     "author": "Weatherson",
@@ -6922,12 +6922,12 @@
     "line": 95,
     "source": "https://brian.weatherson.org/quarto/posts/vai/vagueness-as-indeterminacy.html",
     "location": "《作为不确定性的模糊性》§2，定义域疑难",
-    "words": "a partial function",
-    "gloss": "一个部分函数",
+    "words": "a partial function, which maps every member of its domain to true",
+    "gloss": "把定义域内的每个成员都映到真的部分函数",
     "context": "两个候选解释可以把同一个输入送到不同的同类型输出。若是部分函数，两者也可能只差某处有无定义。",
     "formula": "∃ f g : Bool → Option Bool, f ≠ g ∧ (∃ x, f x = some true ∧ g x = some true) ∧ ¬ Varies f g ∧ Varies f (fun _ => some false)",
     "back": "有两个不同的部分函数，在一个输入同真，在所有共同有定义的输入都不分歧。把第二个换成恒假函数就会有分歧。",
-    "limit": "只检验同类型输出是否有异。函数的现实指称是否未定另需说明。"
+    "limit": "这个例子检验同一输入有没有两个同类型的不同输出。最终定义还须判断两种指称可能是否各自未定。"
   },
   {
     "author": "Weatherson",
@@ -6936,12 +6936,12 @@
     "line": 601,
     "source": "https://brian.weatherson.org/quarto/posts/tamp/the-asymmetric-magnets-problem.html#the-asymmetric-magnets-problem",
     "location": "《不对称磁铁问题》§3 三块磁铁，对读 §6",
-    "words": "one sharp end",
-    "gloss": "一头削尖",
+    "words": "one sharp end and one flat end",
+    "gloss": "一端削尖，一端平整",
     "context": "真记朝右，第一项是北极方向，第二项是尖端方向。C 的北极在左侧平端。",
     "formula": "cosineSign true true = 1 ∧ cosineSign false false = 1 ∧ cosineSign false true = -1",
     "back": "甲乙各得一，丙得负一。单看北极同在左边的乙丙，会把随形状变化的关系漏掉。",
-    "limit": "余弦不同足以否决保持该量的同构。余弦相同尚未给出全部同构。"
+    "limit": "不同余弦排除保持该量的同构。确认两整体互为复制品还须比较其余结构。"
   },
   {
     "author": "Weatherson",
@@ -6950,12 +6950,12 @@
     "line": 596,
     "source": "https://brian.weatherson.org/quarto/posts/tamp/The%20Asymmetric%20Magnets%20Problem.pdf#page=12",
     "location": "《不对称磁铁问题》§6，页 12，夹角余弦",
-    "words": "cosine",
-    "gloss": "余弦",
+    "words": "cosine of the angle",
+    "gloss": "夹角的余弦",
     "context": "在一条轴上取磁场方向与从平端到尖端的方向，复核旋转前后有何不变量。",
     "formula": "∀ a b c d : Bool, cosineSign a b = cosineSign c d ↔ (a = c ∧ b = d) ∨ (a = !c ∧ b = !d)",
     "back": "两磁铁的方向余弦相等，当且仅当两个方向都保持，或两个方向一同反转。",
-    "limit": "只考察平行或反平行，且指定哪个部分对应哪个部分。一般空间同构还需其他量。"
+    "limit": "给定部分之间的对应，仅取轴上平行或反平行两种方向。一般情形还须处理多组中心和各部分上的场。"
   },
   {
     "author": "Weatherson",
@@ -6969,7 +6969,7 @@
     "context": "将论证条件化。两个解释在表面使用和给定自然性指标上打平，关于听者行动得到的说明不同。",
     "formula": "∀ {I X Y Z : Type} (u : I → X) (n : I → Y) (r : I → Z) (a b : I), u a = u b → n a = n b → r a ≠ r b → ¬ Factors (fun t => (u t,n t)) r",
     "back": "若两种解释 a 和 b 的 u、n 两项分别相同，r 项却不同，就不能保证任意两种解释只要前两项分别相同，r 项也相同。",
-    "limit": "没有证明实际两种语言在一切自然性尺度下同分。自然性的作用位置仍是解释争点。"
+    "limit": "这里把自然性指标相等写成条件。要用这个结果裁断正文的两种解释，还得说明选取何种自然性标准。"
   },
   {
     "author": "Weatherson",
@@ -6978,12 +6978,12 @@
     "line": 615,
     "source": "https://brian.weatherson.org/quarto/posts/naturalness/the-role-of-naturalness-in-lewiss-theory-of-meaning.html#what-is-the-use-of-a-predicate",
     "location": "《自然性在刘易斯意义理论中的作用》§7 末，较丰富的使用",
-    "words": "management of belief",
-    "gloss": "信念的调整",
+    "words": "management of belief and the generation of rational action",
+    "gloss": "调节信念并产生合理行动",
     "context": "若把说听双方的心态及其变化算进使用，所用语言相同已能保证这些心态相同。",
     "formula": "∀ {I X Y Z : Type} (m : I → X) (u : I → Y) (s : I → Z), Factors u m → Factors (fun t => (u t,m t)) s → Factors u s",
     "back": "若使用相同保证心态相同，且两者合在一起足以固定意义，那么使用相同已足以固定意义。",
-    "limit": "这里只消去重复输入。心态怎样随自然性而定、实际释义工作可先固定哪些资料，另待说明。"
+    "limit": "只检验把心态纳入使用以后，心态是否还要作为独立输入。心态本身怎样依赖自然性是下一层问题。"
   },
   {
     "author": "Weatherson",
@@ -6997,7 +6997,7 @@
     "context": "作者用墨丘西奥考查量词范围。下文先谈“我们”，再用 @ 指原先的可能情形。这里用 d s 限定在原来那段故事里出场的人。",
     "formula": "∀ {W X : Type} (d : W → X → Prop) (s t : W) (r j m : X), (∀ z, d s z → z = r ∨ z = j) → d t m → (m ≠ r ∧ m ≠ j) → (¬∀ z, d t z → z = r ∨ z = j) ∧ (∀ z, d t z → d s z → z = r ∨ z = j)",
     "back": "新故事中多了不同于两人的第三者，因此“这里只有那两人”不再成立。限到原来那一群，仍无人超出二人。",
-    "limit": "前提只给原范围的上界，未断言两人必在，也未定义模态量词或证明必然存在论。"
+    "limit": "原来那一群至多两人。这里把量词限域的效果单列出来。作者在后文还要用实际性算子区别原来的故事和它的续写。"
   },
   {
     "author": "Weatherson",
@@ -7008,7 +7008,7 @@
     "location": "《登普斯特–谢弗函数的新用途》§1，R-Win 与图 1",
     "words": "R-Win",
     "gloss": "可达关系满足的交替条件",
-    "context": "作者对可达关系和细化次序作的限制。图中虚线加自反，实线按箭头逐条录入。",
+    "context": "图 1 的实线表示可达，虚线加自反给出细化。按 R-Win 顺序逐个选择见证。",
     "formula": "∀ x y, tells x y ↔ ∀ z, extStory y z → ∃ s, extStory x s ∧ ∀ t, extStory s t → ∃ v, extStory z v ∧ tells t v",
     "back": "x 可达 y 恰好当，对 y 的每次细化，都能细化 x，使此后每个进一步细化点都可达那次 y 的细化的某个后续点。",
     "limit": "六点上的穷举。末项的见证依赖前面各步，不能把它先固定。"
@@ -7022,7 +7022,7 @@
     "location": "《登普斯特–谢弗函数的新用途》§§1–2，图 1 与孙辈例",
     "words": "have grandchildren",
     "gloss": "有孙辈",
-    "context": "令 p 仅在 y₂ 成立。辨别故事中有、故事中没有、对故事中有作外否定，再检查两种析取。",
+    "context": "只在 y₂ 让 p 成立。分别比较「故事中有孙辈」「故事中没有孙辈」以及「并非故事中有孙辈」，再检查两种析取。",
     "formula": "(¬Necess kin Scene.x1 ∧ ¬Necess (unsettledNot kin) Scene.x1 ∧ ¬unsettledNot (Necess kin) Scene.x1) ∧ eitherWay (Necess kin) (Necess (unsettledNot kin)) Scene.x1 ∧ eitherWay (Necess kin) (unsettledNot (Necess kin)) Scene.x1",
     "back": "在 x₁，「故事里 p」「故事里非 p」「并非故事里 p」各自都未成立。把第一句分别同第二句、第三句作框架内的析取，两项析取在 x₁ 都成立。",
     "limit": "这里的元语言“未成立”不能直接移进框架，当作在该点满足对象语言否定。"
@@ -7039,7 +7039,7 @@
     "context": "作者解释框架为何能使一项通常同单值性相连的式子有效。此处直接在图上证明。",
     "formula": "(∃ a b, tells Scene.x1 a ∧ tells Scene.x1 b ∧ a ≠ b) ∧ ∀ f s, eitherWay (Necess f) (Necess (unsettledNot f)) s",
     "back": "x₁ 至少有两个不同的可达点，然而对于每种赋值和每一点，“故事中 p 或故事中非 p”的细化式析取都成立。",
-    "limit": "这里甚至不要求 p 的赋值持续，原因在于图里总能细化到出边至多一条且终点无真后继的点。换图得重证。"
+    "limit": "六点图中总能细化到出边至多一条且终点没有严格后继的点。这也说明此处为何连赋值的持续性都用不着。"
   },
   {
     "author": "Weatherson",
@@ -7048,12 +7048,12 @@
     "line": 498,
     "source": "https://ojs.victoria.ac.nz/ajl/article/download/5680/9707#page=186",
     "location": "霍利迪《可能性框架与模态逻辑的力迫》例 6.26，印页 229 第二点。对读韦瑟森《登普斯特–谢弗函数的新用途》§1 式（13）",
-    "words": "Familiar Axioms",
-    "gloss": "熟悉的公理",
+    "words": "Example 6.26 (Familiar Axioms)",
+    "gloss": "例 6.26（熟悉的公理）",
     "context": "霍利迪从细化后的点沿可达关系找 z。韦瑟森网页这一处改印了序关系。两式的其他量词均照录到图 1。",
     "formula": "clause13 tells ∧ ¬ clause13 (fun a z => extStory z a)",
     "back": "在图中，每条 x 到 y 的实线都允许先细化 x，使该细化点实线所达的每个 z 各与 y 有共同细化。改成取该点的所有前身就失败。",
-    "limit": "只判断该框架。未形式化霍利迪的一般对应定理，也无法从符号不符确定其成因。"
+    "limit": "在给定六点图上，x₂ 指向 y₂ 这一条边已足以分辨两种写法。一般的对应定理由霍利迪另证。"
   },
   {
     "author": "Weatherson",
@@ -7067,7 +7067,7 @@
     "context": "把三组前提各自的同时成立记为 g、d、f。先在当前点使用 f，再把另两组带到细化点。",
     "formula": "∀ {X : Type} (r : X → X → Prop) (g d f a b c : X → Prop), (∀ s t u, r s t → r t u → r s u) → (∀ s t, g s → r s t → g t) → (∀ s t, d s → r s t → d t) → (∀ s, (∀ t, r s t → ∃ u, r t u ∧ c u) → c s) → (∀ s, g s → a s → c s) → (∀ s, d s → b s → c s) → (∀ s, f s → Through r a b s) → ∀ s, g s → d s → f s → c s",
     "back": "在传递的细化关系下，前两组前提持续且结论可由稠密成立收回。若两边各能导出结论，第三组能导出细化式析取，则三组同真处结论成立。",
-    "limit": "将原文反证改成直接使用结论的可细化条件，省去第三组的持续性。没有诉诸“析取真处必有某支真”。"
+    "limit": "从第三组只取在当前点成立的析取，接着按细化条件得到各支见证。前两组需要持续到相应的细化点。"
   },
   {
     "author": "Weatherson",
@@ -7081,7 +7081,7 @@
     "context": "韦瑟森逐问按是否成立来比较。这里选平方损失，用同一把尺比较两个各报二分之一和两个各报三分之一的预报。预报与目标都乘六。",
     "formula": "(∀ t, SquareLoss 6 3 3 (some t) = 18 ∧ SquareLoss 6 2 2 (some t) = 20) ∧ SquareLoss 6 3 3 none = 18 ∧ SquareLoss 6 2 2 none = 8",
     "back": "有确定结果的两点，均分的损失为十八，各给三分之一的损失为二十。两句都未成立的点，前一损失仍为十八，后一损失降至八。",
-    "limit": "损失越小越好。第三个点的理想报告是两个零。若评分只在有确定结果处进行，就得不到这次次序反转。"
+    "limit": "平方损失越小越好。第三点上完全准确的两项预报都是零。若只计有确定结果的两点，均分反而处处占优。"
   },
   {
     "author": "Weatherson",
@@ -7090,9 +7090,9 @@
     "line": 542,
     "source": "https://brian.weatherson.org/quarto/posts/new-work/new-work.html",
     "location": "《登普斯特–谢弗函数的新用途》§4，可能的完全准确预测的加权平均",
-    "words": "weighted average",
-    "gloss": "加权平均",
-    "context": "用平方损失重算等权三点。取三倍 u 作共同分母，a、b 分别作两项预报的分子。",
+    "words": "weighted average of the possibly perfectly accurate forecasts",
+    "gloss": "可能完全准确的那些预测的加权平均",
+    "context": "用平方损失重算等权三点。取 3u 作共同分母，x、y 分别作两项报告的分子。",
     "formula": "∀ u x y : Int, let sum := fun a b => SquareLoss (3*u) a b none + SquareLoss (3*u) a b (some true) + SquareLoss (3*u) a b (some false); sum x y = sum u u + 3*((x-u)*(x-u)+(y-u)*(y-u))",
     "back": "任取整数 u、x、y。用 3u 作共同尺度，分别取 x、y 作两个预报的分子。三个等权点的总损失等于两分子都取 u 时的总损失，加上 x 与 u、y 与 u 两项差的平方和的三倍。",
     "limit": "代数式对任意整数成立。读作预测时要取 u 为正，预测在单位区间里。推广到各类评分须添条件。"
@@ -7109,7 +7109,7 @@
     "context": "沿用上项的平方损失，三点等权的平均落在两个报告各为三分之一处。",
     "formula": "∀ n x y : Int, (∀ i, SquareLoss (3*n) x y i ≤ SquareLoss (3*n) n n i) → ¬∃ j, SquareLoss (3*n) x y j < SquareLoss (3*n) n n j",
     "back": "若另一对预测的损失在三点都不高于原预测，就没有一点更低。",
-    "limit": "给共同分母即可涵盖有理数。没有另证任意实数、任意有限报告列和所有严格适当可加评分规则的定理。"
+    "limit": "两个有理数预报可共用分母。文中另引普雷德等人关于有限列预报和可加的严格适当评分的一般结果。"
   },
   {
     "author": "Weatherson",
@@ -7118,12 +7118,12 @@
     "line": 123,
     "source": "https://brian.weatherson.org/quarto/posts/cair/conditionals-and-indexical-relativism.html",
     "location": "《条件句与索引式相对主义》§2，简化的认识论分析",
-    "words": "a priori entail",
-    "gloss": "先天地蕴涵",
-    "context": "把信息解释成尚未排除的情形，在其间逐点核对前件与后件。",
+    "words": "p plus X a priori entail q",
+    "gloss": "p 连同 X 先天地蕴涵 q",
+    "context": "X 是取为已定的背景命题。部分约束允许外层前件补入其中。这里把信息写成尚未排除的情形。",
     "formula": "∀ {W : Type} (I J A B : W → Prop), (∀ w, J w → I w) → (Under I A B → Under J A B) ∧ (Under J A B → (¬Under I A B ↔ ∃ w, I w ∧ ¬J w ∧ A w ∧ ¬B w))",
     "back": "增加信息只删情形，原有的逐点蕴涵得以保持。新蕴涵成立时，旧蕴涵失败恰因删去的情形中有前真后不真的一项。",
-    "limit": "这里将一种先天蕴涵的候选解释固定为经典逐点语义。未决定谁提供信息，也不能由单调性推出相对主义。"
+    "limit": "逐点蕴涵只检验加入假定的效果。让评估者的语境填入 X 的其他部分，另靠论文所说的赞同和转述现象。"
   },
   {
     "author": "Weatherson",
@@ -7134,10 +7134,10 @@
     "location": "《余量与误差》§1，830 与 832",
     "words": "The reading is 832",
     "gloss": "读数是 832",
-    "context": "明列基于仪器所得知识的上限和据读数相信的证成。保留一个使该知识归属失败的数值。",
+    "context": "实际 830 克，读数 832 克，误差限十克。作者用最优测量仍然留下的可能性，限制单凭本次测量可以知道的事。",
     "formula": "∀ K J : (Int → Prop) → Prop, (∀ p, K p → ∀ v, Band 830 10 v → p v) → J (Band 832 10) → J (Band 832 10) ∧ Band 832 10 830 ∧ ¬ K (Band 832 10) ∧ Band 830 10 821 ∧ ¬ Band 832 10 821",
     "back": "若所知须在 820 至 840 的每一点都真，且 822 至 842 这一判断有证成，则该判断在 830 为真、有证成，却没有被知道。821 区分了两段范围。",
-    "limit": "还要当事人实际相信这个判断才能成其为有证成的真信念。不能将知识上限移到独立证据更强的情形。"
+    "limit": "还须像原例那样假设测量者相信自己的读数区间，才能得到有证成的真信念。"
   },
   {
     "author": "Weatherson",
@@ -7151,7 +7151,7 @@
     "context": "用同宽闭区间表示两次测量分别留下的可能值。",
     "formula": "∀ v a m : Int, 0 ≤ m → ((∀ x, Band v m x → Band a m x) ↔ a = v)",
     "back": "给定非负余量，以真值为中心的每一个可能值都落在读数区间内，恰在读数等于真值时。",
-    "limit": "须允许取两端点。若另有背景知识截断区间，或两次余量不同，包含关系须另算。"
+    "limit": "设两次误差限相同，可能范围含两端。若另有背景材料可以排除某些质量，须重新确定这两个区间。"
   },
   {
     "author": "Weatherson",
@@ -7165,7 +7165,7 @@
     "context": "取休确实走山路的情形。乔的记忆被替换，休有直接理由怀疑记忆，萨蒂两者都没有。",
     "formula": "recalled Route.sati ∧ recalled Route.joe ∧ recalled Route.hugh ∧ retained Route.sati ∧ ¬retained Route.joe ∧ ¬retained Route.hugh ∧ ¬Factors recalled retained",
     "back": "三人都仿佛记得走山路，只有萨蒂在给定条件下保有这条根据。现有的这一种印象不能单独决定传递。",
-    "limit": "只编码一个共同的表象。三人全部当前证据是否一样、哪些变化足够切近，不能由三个人名的取值证明。"
+    "limit": "三人共享的是一种回忆表象。现有证据是否处处相同、哪些干扰足以撤销旧根据，须看个案细节。"
   },
   {
     "author": "Weatherson",
@@ -7179,7 +7179,7 @@
     "context": "作者替只考察当前情形的论者提出反应。假设一旦原根据给定，另算作过的判断不改变证成程度。",
     "formula": "∀ {X J Y : Type} (w : X → J → Y), (∀ e i k, w e i = w e k) → ∀ a b i k, w a i ≠ w b k → a ≠ b ∧ ∀ j, w a j ≠ w b j",
     "back": "若两项原有证成不同，遮断条件保证根据有别。把判断记录改成相同，两项证成仍不同。",
-    "limit": "假定相关证据都在，且遮断跨时有效。这使一个反例变弱，没有证明一切合理记忆都可只用现在的情况解释。"
+    "limit": "假设相关证据都还在，遮断原则跨时有效。金姆遗失根据的情形需另论。"
   },
   {
     "author": "Weatherson",
@@ -7188,12 +7188,12 @@
     "line": 651,
     "source": "https://brian.weatherson.org/quarto/posts/ryle-regress/ryle-regress.html",
     "location": "《智力技能与赖尔式倒退》§1，意愿的形成",
-    "words": "forming a volition",
-    "gloss": "形成意愿",
+    "words": "forming a volition is normatively assessable",
+    "gloss": "形成一项意愿本身可以受规范评价",
     "context": "加一条足够强的先后要求，形成意愿的步骤都排在其所针对的活动之前，次序用自然数标记。",
     "formula": "∀ {A : Type} (p : A → Prop) (v : A → A → Prop) (n : A → Nat), (∀ a b, v b a → n b < n a) → (∀ a b, v b a → p b) → (∃ a, p a) → ¬∀ a, p a → ∃ b, v b a",
     "back": "给行动编上自然数号，凡由先行意愿发动的行动，形成这项意愿的行动编号严格较小，且本身可评价。若至少有一项行动可评价，就不能让每项可评价行动都由先行意愿发动。",
-    "limit": "自然数标记是此处明加的限制。原文留意倒退何时才有害，也没有把这一读法断为赖尔本人的意图。"
+    "limit": "把先后次序编成自然数，是这里保证倒退不能继续的条件。韦瑟森对赖尔本人意指哪种倒退持保留态度。"
   },
   {
     "author": "Weatherson",
@@ -7202,12 +7202,12 @@
     "line": 668,
     "source": "https://brian.weatherson.org/quarto/posts/ryle-regress/ryle-regress.html#fourobjections",
     "location": "《智力技能与赖尔式倒退》§3，经济学试题",
-    "words": "knowledge of relevance",
-    "gloss": "知道该模型切题",
+    "words": "Ross and Rachel have shown intellectual skill",
+    "gloss": "罗斯和瑞秋展现了智力技能",
     "context": "按作者倾向接受的案例判断，瑞秋和罗斯都显出选模型的本领，只有前者知道这个模型切题。",
     "formula": "∀ {A : Type} (s k : A → Prop) (r t : A), (s r ∧ s t) → (k r ∧ ¬k t) → ¬(∀ x, s x → k x) ∧ ∃ i j, s i ∧ s j ∧ k i ∧ ¬k j",
     "back": "若瑞秋和罗斯都显出选模型的本领，瑞秋知道所选模型切题，罗斯却不知道，那么有本领不保证具有这项知识。同有本领的两人可以在这一知识上分开。",
-    "limit": "罗斯的真信念算不算知道正可争论。没有排除其他命题知识帮助他选模型，也没有断言所有“知道怎样”句的语义。"
+    "limit": "罗斯是靠本领还是靠运气，作者容许争论。他也保留其他命题知识构成或促成这一技能的可能。"
   },
   {
     "author": "Weatherson",
@@ -7221,7 +7221,7 @@
     "context": "公主的后悔指向一件件具体过错。能逐件指出避免办法，仍可能无法避开全部过错。",
     "formula": "∃ avoid : Bool → Bool → Prop, (∀ f, ∃ a, avoid a f) ∧ ¬ ∃ a, ∀ f, avoid a f",
     "back": "可以让每件过错各有一种避免办法，却没有一种办法避开全部过错。",
-    "limit": "只排除一种从各别到合并的读法。没有替公主断定全部过错不可能同时避免，也没有将后人的学说归给她。"
+    "limit": "这里检验从「每一件」移到「一切」的推理。公主以每件可免说明为何后悔，韦瑟森另把这种可能性用于解释应当与能够。"
   },
   {
     "author": "Weatherson",
@@ -7230,12 +7230,12 @@
     "line": 189,
     "source": "https://brian.weatherson.org/ne/blame.html",
     "location": "《规范外在论》§§5.6–5.8，进食与无知",
-    "words": "a hamburger",
-    "gloss": "一个汉堡",
+    "words": "this ignorance plays no role",
+    "gloss": "这种无知没有起作用",
     "context": "原例的食客即便知道吃肉有错也会照吃。这里另配一位若知道便会改吃别物的食客，比较两人在无知时的表现。",
     "formula": "∃ f g : Bool → Bool, f false = true ∧ f false = g false ∧ Sensitive f ∧ ¬ Sensitive g ∧ ¬ ∃ r : Bool → Prop, ∀ h, Sensitive h ↔ r (h false)",
     "back": "有两人在无知时都会吃，一人在知道后改变，一人不改。只凭无知时的反应，不存在能恰好识别这种差别的准则。",
-    "limit": "反应表还没有给出无知在实际行动中所起的作用，尤其没有给出责备或免责的充分条件。"
+    "limit": "这张反应表只区分两种假设下的行动。§§5.7–5.8 还分别考察反事实依赖和实际动机与免责的关系。"
   },
   {
     "author": "Weatherson",
@@ -7244,12 +7244,12 @@
     "line": 206,
     "source": "https://brian.weatherson.org/ne/level.html",
     "location": "《规范外在论》§7.2，Change Evidentialism",
-    "words": "unless their evidence",
-    "gloss": "除非其证据有所变化",
+    "words": "unless their evidence for or against p changes",
+    "gloss": "除非赞成或反对 p 的证据有变",
     "context": "原先态度合理且后来有义务改变时，针对同一命题的相关证据须变动。",
     "formula": "∀ {T E : Type} (G : T → Prop) (D : T → T → Prop) (S : T → E → Prop), Change G D S → ∀ a b, G a → D a b → (∀ e, S b e → S a e) → ∃ e, S a e ∧ ¬ S b e",
     "back": "若接受此原则，原态度合理，如今必须修正，又未增加相关材料，就至少失去过一项原有材料。",
-    "limit": "证据按所含项目记录。若支持分量变化也算变化，项目须包括有关分量。没有从证据变动推出修正义务。"
+    "limit": "按项目记录证据。若支持强度的变动也算，项目须包含相应分量。原原则只给出改变态度的义务所需的条件。"
   },
   {
     "author": "Weatherson",
@@ -7258,12 +7258,12 @@
     "line": 222,
     "source": "https://brian.weatherson.org/ne/screening.html",
     "location": "《规范外在论》§11.5，阿里埃拉的预测",
-    "words": "a settled prediction",
-    "gloss": "定下来的预测",
+    "words": "76 wasn’t a settled prediction, but 77 is",
+    "gloss": "76 还没有定下来，77 才定下来",
     "context": "例中老虎队恰打 162 场。阿里埃拉先估会赢 76 场。若她每次定下预测都因以往平均少估一场而再往上加一场，就会反复改报。",
     "formula": "∀ n, update n = 76+n ∧ (update n ≤ 162 ↔ n < 87) ∧ update n ≠ update (n+1)",
     "back": "从 76 开始，第 n 次上调后是 76 加 n。合乎 162 场上限恰在 n 小于 87 时，且没有一步与下一步相同。",
-    "limit": "平均低估一场不等于每次都少估一场。反推只针对反复用同一条修正指令，不证明最初的预测正确。"
+    "limit": "平均低估一场是她的过往记录。越过上界针对的是反复照同一条指令上调。为何停在 76，作者还考察了原先掌握的球队资料。"
   },
   {
     "author": "Weatherson",
@@ -7272,12 +7272,12 @@
     "line": 241,
     "source": "https://brian.weatherson.org/ne/disagreement.html",
     "location": "《规范外在论》§§12.6.2、12.7，糖豆罐",
-    "words": "the peak",
-    "gloss": "峰值处",
+    "words": "the peak of the new distribution",
+    "gloss": "新分布的峰值所在",
     "context": "拿对称的两份三点权重代替书里的两条分布，比较各自众数和平均后的众数。",
     "formula": "∀ a m b, b < m → m < a → Peak (symmetric a m b) .low ∧ Peak (symmetric b m a) .high ∧ (Peak (blend (symmetric a m b) (symmetric b m a)) .middle ↔ a+b < m+m)",
     "back": "三点权重严格递减，另一份次序颠倒，两端各是其中一份的独峰。两份等权相加后，中点独占最高，恰在两端之和小于中值两倍时。",
-    "limit": "两份总量相等，相加与取平均保留同样的比较次序。没有验证连续正态密度，也没有把各人判断的分量定为总应相同。"
+    "limit": "两份权重的总数相等，相加与取平均保留相同次序。这是离散例。原文还以正态分布说明混合后的峰可以落在两人报数的中间。"
   },
   {
     "author": "Weatherson",
@@ -7288,10 +7288,10 @@
     "location": "《答评论者》2026 年稿 §2.1，星号式",
     "words": "two (salient) options",
     "gloss": "两个切题的选项",
-    "context": "在效用决定选择的两项局面里，用正反情形的权重交叉相乘比较预期差。",
+    "context": "只剩两个切题的选项，以期望效用最大化作判断时，星号式比较成败机会之比与得失之比。",
     "formula": "∀ u d g l k : Nat, 0 < k → (Prefers u d (g*k) (l*k) ↔ Prefers u d g l)",
     "back": "得、失同乘一个正整数，严格有利的比较不变。",
-    "limit": "以自然数表示权重与效用差的比例。将原分式交叉相乘时须分母为正，零分母另按乘积解释。"
+    "limit": "得失以效用量计。将原分式交叉相乘须有正分母，零分母情形只读作乘积比较。"
   },
   {
     "author": "Weatherson",
@@ -7305,7 +7305,7 @@
     "context": "固定真、假两种情形的权重与有利时的收益，单改不利时损失。以整数为单位。",
     "formula": "∀ u d g : Nat, 0 < d → 0 < u*g → Prefers u d g 0 ∧ ∃ b, (∀ l, b ≤ l → ¬ Prefers u d g l) ∧ ∀ l, l < b → Prefers u d g l",
     "back": "失败有正权重，加权收益也为正，零损失时严格有利，且存在首个临界值。从该值起不再严格有利，所有较小损失都严格有利。",
-    "limit": "平手列入未严格占优的一边。这里比较行动的净收益，未由数字大小直接判定知识。"
+    "limit": "把平手算在失去严格优势的一边。作者还要求考察行动者是否真在作这个比较，以及是否有其他切题选项。"
   },
   {
     "author": "Weatherson",
@@ -7316,7 +7316,7 @@
     "location": "《答评论者》§1.1，手电、档案与同事",
     "words": "checking and finding out",
     "gloss": "核查与查明",
-    "context": "查手电、翻档案、应同事之请核实系主任在场，三件事都允许进行。KS 规定可用的前提，KP 规定可查明的目标。",
+    "context": "一边查明一边核查手电，翻档案时查明而无所复核，替同事去看时核查已知的事。KS 限定可用的前提，KP 限定探究的对象。",
     "formula": "KS findOut mayStart ∧ ¬ KS checkAgain mayStart ∧ KP findOut ∧ ¬ KP checkAgain ∧ (∃ a, findOut a ∧ checkAgain a) ∧ (∃ a, findOut a ∧ ¬checkAgain a) ∧ (∃ a, checkAgain a ∧ ¬findOut a) ∧ (∀ a, ∃ f, known a f ∧ relevant a f ∧ mayStart a f)",
     "back": "查明允许从所有相关已知事实起步，所求还未知。核查两项全称条件都失败。两类活动有重合、各有独例，并且每项任务都有可取用的相关已知背景。",
     "limit": "手电承载两种用意。档案例把尚未指定的发现只记为未知目标。具体何种背景可以使用是本模型的赋值。"
@@ -7328,12 +7328,12 @@
     "line": 407,
     "source": "https://brian.weatherson.org/quarto/posts/kahis-symposium/reply.html",
     "location": "《答评论者》§1.1，KS 与 KP",
-    "words": "makes sense to accept",
-    "gloss": "这样接受有其道理",
+    "words": "accept KP-FIND, and reject KP-CHECK",
+    "gloss": "接受针对查明的 KP，拒绝针对核查的 KP",
     "context": "同样保留三项任务及当事人原来所知。改变前提的取用规则，便能分别检验它与探究目标的限制。",
     "formula": "(KP findOut ∧ ¬ KS findOut (fun _ _ => False)) ∧ (¬KP checkAgain ∧ KS checkAgain (fun _ _ => True))",
     "back": "若禁用一切前提，查明任务全都针对未知而 KS 失败。若放行一切前提，核查可以针对已知且 KS 成立。",
-    "limit": "分别展示 KP 不足以推出 KS 和 KS 不足以推出 KP。刻意改动前提规则，只检验逻辑强度。"
+    "limit": "禁用与放行一切前提是此处安排的对照，用以检验蕴涵。作者同时接受 KS-FIND 和 KP-FIND。"
   },
   {
     "author": "Weatherson",
@@ -7342,12 +7342,12 @@
     "line": 286,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=210",
     "location": "《知识与人的关切》§8.2 页 201，投掷规则",
-    "words": "lands heads twice",
-    "gloss": "出现两次正面",
+    "words": "It will be tossed repeatedly until it lands heads twice",
+    "gloss": "不断掷这枚硬币，直到出现两次正面",
     "context": "预先想定长度 n 的整段结果。递推统计尚可继续掷的前缀，分别以第一次和第二次正面为停止目标。",
     "formula": "∀ n : Nat, stillOpen n 1 = 1 ∧ stillOpen n 2 = n+1",
     "back": "还没出第一次正面的长度 n 前缀有一种，还没出第二次的有 n 加一种。",
-    "limit": "前缀按首投分解。计数本身未用概率假设，只有独立公平时才可将这些前缀看作等权。"
+    "limit": "按首投递推的是前缀个数。把所有预排的长度 n 序列看成等权，须再用独立、公平的假定。"
   },
   {
     "author": "Weatherson",
@@ -7356,12 +7356,12 @@
     "line": 295,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=224",
     "location": "《知识与人的关切》§8.5.1 页 215，回述页 201 的例子",
-    "words": "after the second",
-    "gloss": "第二次以后",
+    "words": "after the second will land heads",
+    "gloss": "第二掷以后会有一掷正面朝上",
     "context": "第 201 页规定累计两次正面即停，C 说首掷后再有正面。第 215 页另提第二掷后再有正面。这里沿用同一停掷规则，数哪些前缀还能继续。",
     "formula": "∀ n, (∀ k, stillOpen 2 2 = 3 ∧ stillOpen (k+2) 2 < 2^(k+2)) ∧ (stillOpen n 2 = 2^n ↔ n ≤ 1)",
     "back": "两投后只余三种可继续的前缀。每个至少两投的长度都有停下的情形，所有前缀都能继续仅在长度为零或一时成立。",
-    "limit": "所数的是还能投下一次。以后还投出正面另须该投掷序列确有正面。上界已足以检验原句的概率一断言。"
+    "limit": "定理数的是还有没有下一投。事件「以后还有正面」包含在「还能再投」中，后者的上界已可用来核对第 215 页。"
   },
   {
     "author": "Weatherson",
@@ -7370,12 +7370,12 @@
     "line": 319,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=240",
     "location": "《知识与人的关切》§9.4.2 页 231，收益上界",
-    "words": "the upper bound",
-    "gloss": "上界",
+    "words": "an upper bound on that expected return",
+    "gloss": "该项预期收益的上界",
     "context": "按书给的半宽四分之一和低于阈值才配合的规则，先截取有利区间。数值同乘 4k。",
     "formula": "∀ k x y : Int, 0 < k → 8*k ≤ y → y ≤ 17*k → (x < offered k x y ↔ 9*x < 8*k + 8*y) ∧ (x = offered k x y ↔ 9*x = 8*k + 8*y) ∧ (offered k x y < x ↔ 8*k + 8*y < 9*x)",
     "back": "取正整数 k，每单位 4k 格。旧上界 y 在第 8k 至第 17k 格，含两端，按原单位即二至四又四分之一。任给整数格点 x，安全所得 x 低于、等于或高于配合的预期所得上界，分别等价于 9x 低于、等于或高于 8k 加 8y。",
-    "limit": "这里的 x、y 都已缩放。另从均匀区间的长度比例计算收益，不沿用印本中间式。没有形式化连续概率和博弈的全套假定。"
+    "limit": "把均匀分布的概率换成长度比，由正文完成。这里按实际半宽和配合方向重算，仅限列方知道 x 的模型。"
   },
   {
     "author": "Weatherson",
@@ -7384,12 +7384,12 @@
     "line": 326,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/94843/obp.0425.pdf?sequence=1&isAllowed=y#page=240",
     "location": "《知识与人的关切》§9.4.2 页 231，下一轮上界",
-    "words": "lower still",
-    "gloss": "进一步下降",
+    "words": "which is lower still",
+    "gloss": "它还要更低",
     "context": "在同一信号模型中检查恰好无差别的位置，用离二的差给出缩小倍数。",
     "formula": "∀ k x y : Int, 0 < k → 8*k < y → y ≤ 17*k → x = offered k x y → 8*k < x ∧ x < y ∧ 9*(x-8*k) = 8*(y-8*k)",
     "back": "k 为正整数，每单位分成 4k 格，二对应第 8k 格。旧上界 y 高于 8k 且至多为 17k 格。若格点 x 恰好无差别，x 严格落在 8k 与 y 之间，x 离 8k 的格数为 y 离 8k 的格数的九分之八。",
-    "limit": "给定分母时没有保证存在这样的格点。有限步排除每个特定候选还须接上迭代论证。"
+    "limit": "这是恰有无差别格点时的等式。逐个排除大于二的阈值，另用每轮上界的递推。"
   },
   {
     "author": "Weatherson",
@@ -7398,12 +7398,12 @@
     "line": 259,
     "source": "https://public.websites.umich.edu/weath/lda/the-output.html",
     "location": "《哲学期刊史》§1.8 表 1.6",
-    "words": "weighted means",
-    "gloss": "加权平均",
+    "words": "weighted means of these columns",
+    "gloss": "这些列的加权平均",
     "context": "主题词分布按文章的主题权重混合，给出模型对整篇文章词频的预测。这里用两篇文章考察从词频倒推主题的限度。",
     "formula": "∃ p q r s : Bool → Nat, p ≠ q ∧ r ≠ s ∧ p ≠ r ∧ p ≠ s ∧ (∀ x, weighted p q 3 1 x = weighted r s 4 0 x) ∧ (∀ x, weighted p q 1 3 x = weighted r s 0 4 x) ∧ (∀ f, f = p ∨ f = q ∨ f = r ∨ f = s → f true + f false = 4)",
     "back": "对于两个词，可以有主题 p、q、r、s，各词计数为自然数，各主题的两个计数之和都是四。p 与 q 有别，r 与 s 有别，且 p 既非 r 也非 s。逐词加权时，p、q 按三比一和一比三所得的数，分别等于 r、s 按四比零和零比四所得的数。",
-    "limit": "权重同样合计为四，略去共同分母。只谈重建公式，未比较文中实际拟合程序的先验、似然或样本外效果。"
+    "limit": "总数都为四，可略去共同分母。这里的不同分解只考察重建公式。作者选取模型时还比较代表文章和关键词。"
   },
   {
     "author": "Weatherson",
@@ -7417,7 +7417,7 @@
     "context": "两种选择与两种道德判断交叉，四格按百分数记。E 在行动行内条件化，C 换行而保留道德列。",
     "formula": "56 + 14 = 70 ∧ 3 + 27 = 30 ∧ 56*10 = 8*70 ∧ 27*10 = 9*30 ∧ 56*30 < 27*70 ∧ 56 + 3 = 59 ∧ 14 + 27 = 41 ∧ 59 > 41",
     "back": "做时做对占八成，不做时不做对占九成。按道德列合计，做是对的占五成九，不做是对的占四成一。两比较反向。",
-    "limit": "假设正好一项是对的。C 的移置办法额外保持道德事实，四格本身不规定应怎样移置。"
+    "limit": "假定恰有一项做法是对的。C 在改变做法时另行固定道德判断。两种算法分别说明拒绝等式和拒绝加法的理由。"
   },
   {
     "author": "Weatherson",
@@ -7426,12 +7426,12 @@
     "line": 680,
     "source": "https://brian.weatherson.org/quarto/posts/aadab/aadab.html#sec-auntie-c",
     "location": "《为欲望即信念说回应反驳》§4 表 2，第二次选择",
-    "words": "second choice",
-    "gloss": "第二次选择",
+    "words": "Peter’s second choice",
+    "gloss": "彼得的第二次选择",
     "context": "取正总权重固定左右列，再与向上预示左、向下预示右的极端消息比较。",
     "formula": "∀ u d : Nat, 0 < u+d → 3*u < 5*u + d ∧ (3:Nat) > 1",
     "back": "同一列分布下向下的加权总值较大，若只比较上左和下右，三又大于一。",
-    "limit": "原文说行动能给出很好的证据。后半用了完全预示作极限情形，未把可靠程度定作作者的经验假设。"
+    "limit": "原文的行动是很强的证据。后半改取完全预示左右列的端点，突出消息价值与推动行动的欲望可以分开。"
   },
   {
     "author": "Weatherson",
@@ -7440,12 +7440,12 @@
     "line": 689,
     "source": "https://brian.weatherson.org/quarto/posts/symmetric-permissivism/permissivism-and-symmetric-games.html",
     "location": "《认识论宽容论与对称博弈》§2 表 1，迎面行车",
-    "words": "indifferent",
-    "gloss": "两项同样可取",
+    "words": "indifferent between Stay and Swerve",
+    "gloss": "在直行和转向之间无差异",
     "context": "用 s、t 记转向和直行的权重。双方相同且有正权重的行动都须为最优回应。",
     "formula": "∀ s t : Int, 0 ≤ s → 0 ≤ t → 0 < s+t → (Mutual s t ↔ s = 99*t)",
     "back": "设转向和直行的权重是非负整数且和为正。两方按同一权重分配，所有权重为正的行动都是对这份分配的最优回应，当且仅当转向的权重等于直行的九十九倍。",
-    "limit": "把从共有知识与理性态度唯一性到对称最优回应的步骤留在文字里。一次行动的合理预测是否必须对称正有争议。"
+    "limit": "对称的最优回应在这里作为输入。文中从共同掌握的证据、理性与对唯一性的了解来说明这个输入。"
   },
   {
     "author": "Weatherson",
@@ -7454,12 +7454,12 @@
     "line": 694,
     "source": "https://brian.weatherson.org/quarto/posts/symmetric-permissivism/permissivism-and-symmetric-games.html",
     "location": "《认识论宽容论与对称博弈》§2，转向概率",
-    "words": "one-shot",
-    "gloss": "只玩一次的",
+    "words": "one-shot version of Chicken",
+    "gloss": "只玩一次的胆小鬼博弈",
     "context": "将双方同用的权重归一到一百，直接验算纯策略的两个端点和内部值。",
     "formula": "∀ s : Int, (Mutual s (100-s) ∧ 0 ≤ s ∧ s ≤ 100) ↔ s = 99",
     "back": "在整数百分数里，恰好转向九十九、直行一满足对称的最优回应条件。",
-    "limit": "接受此均衡的计算，仍可拒绝把它当作在场者唯一合理的预期。"
+    "limit": "一次相遇缺少反复调整的机会。由均衡推出预测也须如此，正是韦瑟森认为很难接受的一步。"
   },
   {
     "author": "Weatherson",
@@ -7468,12 +7468,12 @@
     "line": 707,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-gallow",
     "location": "《服从与无限框架》§1，得知两项报告以后",
-    "words": "strictly between",
-    "gloss": "严格居间",
+    "words": "strictly between a and b",
+    "gloss": "严格介于 a 和 b 之间",
     "context": "按正文讨论分歧的用法，限两份报告不同时检验严格居间。另需两种角色分配的后验权重都为正。",
     "formula": "∀ a b i j : Nat, a < b → 0 < i → 0 < j → (i+j)*a < i*a+j*b ∧ i*a+j*b < (i+j)*b",
     "back": "在共同尺度上，正权重平均严格大于小的报告而小于大的报告。",
-    "limit": "先把分母乘过来。单凭居间还不能满足分别给定每人报告时都完全采信的要求。"
+    "limit": "这里只验最后的加权比较。只听一方时完全采信的条件，由两种角色下各自给出的概率说明。"
   },
   {
     "author": "Weatherson",
@@ -7482,12 +7482,12 @@
     "line": 701,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=4",
     "location": "《服从与无限框架》§1，页 4，两个联合密度",
-    "words": "density",
-    "gloss": "密度",
+    "words": "joint density function for A and B",
+    "gloss": "A 与 B 的联合密度函数",
     "context": "核算改用两个报告作坐标时出现的共同因子。设两项原权重为 a 和 b。",
     "formula": "∀ k a b : Nat, 0 < k → (k*a)*(a+b) = a*(k*a + k*b) ∧ (k*a < k*b ↔ a < b)",
     "back": "两权重同乘正数，第一项所占份额的交叉乘积相等，大小次序不变。",
-    "limit": "这里只核算整数比例。解释份额要求两项不都为零。求正态密度和换元的微分步骤写在正文。"
+    "limit": "这里只核算整数份额。两权重不能同为零。正文另算换元的雅可比，说明两项为何有共同因子。"
   },
   {
     "author": "Weatherson",
@@ -7501,7 +7501,7 @@
     "context": "三态等重，按本态留下的候选对赌注求和，正就下注，否则拿零，再按实际所在点收钱。",
     "formula": "(outcome State.one + outcome State.two + outcome State.three = 3*2) ∧ (takeBet fine State.one + takeBet fine State.two + takeBet fine State.three = 3*3) ∧ (takeBet coarse State.one + takeBet coarse State.two + takeBet coarse State.three = 3*4)",
     "back": "事先总下注、按较细实验下注、按较粗实验下注，三点的总收入依次是六、九、十二。等重期望依次是二、三、四。",
-    "limit": "候选中的条件和用于选行动，实际收入另取本态的结果。较粗实验在本例也没有把三点分成互不交叠的格子。"
+    "limit": "候选中的条件和决定选择，实际收入按本态计。较粗实验的证据集相交而不相等，破坏的是要求它构成划分的条件。"
   },
   {
     "author": "Weatherson",
@@ -7510,12 +7510,12 @@
     "line": 729,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9",
     "location": "《服从与无限框架》§2，页 8–9，传递性与三点例",
-    "words": "more refined experiments",
-    "gloss": "区分更细的实验",
+    "words": "more refined experiments do not necessarily have higher expected value",
+    "gloss": "较细的实验未必有较高的期望价值",
     "context": "按原表枚举两项证据关系，再对照正文规定的集合包含方向。",
     "formula": "(∀ w v, fine w v → coarse w v) ∧ (∀ w v z, fine w v → fine v z → fine w z) ∧ (∀ w v z, coarse w v → coarse v z → coarse w z) ∧ ¬(∀ w v z, fine w v → fine w z → fine v z) ∧ ¬(∀ w v z, coarse w v → coarse w z → coarse v z)",
     "back": "细实验逐点缩小候选范围。两种关系沿两步均可直达。若照印文倒过来要求在后点仍保有前点全部候选，两者各有反例。",
-    "limit": "原表和原定义同时保留。不能只凭关系叫“传递”就认定表符合书面条件。"
+    "limit": "第 8 页印文和第 9 页表格分别核对。按通常的传递性，应把两步可达的点包含在起点的证据集中。"
   },
   {
     "author": "Weatherson",
@@ -7524,12 +7524,12 @@
     "line": 755,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9",
     "location": "《服从与无限框架》§2，页 9，连续区间例",
-    "words": "guaranteed return",
-    "gloss": "确定可得的收益",
+    "words": "guaranteed return of -1",
+    "gloss": "保证得到负一",
     "context": "作者说选零恒得零，印出的不等式却使它恒得负一。并排核算印文与复核者所提修读。",
     "formula": "∀ n y : Int, 0 < y → y < n → asWritten n 0 y = -n ∧ asWritten n n y = n ∧ inverted n 0 y = 0 ∧ inverted n y y = -n",
     "back": "把单位放大 n 倍。任取内点，印文下两端行动分别得负 n、正 n。交换比较的两项后，零行动得零，行动恰等于实情时得负 n。",
-    "limit": "以有理点检验。这足以反驳原式“恒得零”，新式只是一种可恢复后文推理的改读。"
+    "limit": "取内点已能核对印文与后文的冲突。交换比较两项是按其余推理提出的修读。"
   },
   {
     "author": "Weatherson",
@@ -7538,12 +7538,12 @@
     "line": 761,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=9",
     "location": "《服从与无限框架》§2，页 9–10，改读后验算",
-    "words": "higher than all",
-    "gloss": "高过其余各项",
+    "words": "higher than all the alternatives",
+    "gloss": "高于所有其他选项",
     "context": "在修读下，已知实情从 x 起往上均匀分布。把每项条件期望乘共同正分母后，用 numerator 表示。",
     "formula": "∀ n x a : Int, 0 ≤ x → x < n → numerator n x a ≤ numerator n x x ∧ (numerator n x a = numerator n x x ↔ a = x)",
     "back": "任取整数 n、x、a，0 ≤ x < n。分子按 a < x 时取 a(n−x)，其余取 a(n−a)−n(a−x)。行动 a 所得分子至多等于选 x 时的分子，且两者相等当且仅当 a = x。",
-    "limit": "能比较有理数形式的阈值。均匀积分与连续统上每个单点的零测度没有在 Lean 里推导。"
+    "limit": "在整数格点上比较相同分母下的分子。条件均值的积分和端点的零概率由正文说明。"
   },
   {
     "author": "Weatherson",
@@ -7552,12 +7552,12 @@
     "line": 781,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=11",
     "location": "《服从与无限框架》§3，页 11，Coin 的固定赌注",
-    "words": "positive integer",
-    "gloss": "正整数",
+    "words": "For any positive integer",
+    "gloss": "对任一正整数",
     "context": "第 11 页写固定赌注的期望为二分之一。永远正面取 F＝1，概率为零。对正整数 j，F 大于 j 的概率仍是 2⁻ʲ。",
     "formula": "∀ j : Nat, tailReturn 0 j = 1 ∧ 2 * paid j (j+1) ≠ 2^j",
     "back": "事前每项固定赌注的期望是一。要使期望为二分之一，胜时奖金的两倍应当等于 2ʲ，给定奖金不满足这条等式。",
-    "limit": "正文以正整数编号，公式顺带允许零。若把奖金减半，文中的数值才可沿用。"
+    "limit": "原文的赌注从一开始编号。代数等式也允许零。若将奖金减半，才得到第 11 页写的二分之一。"
   },
   {
     "author": "Weatherson",
@@ -7566,8 +7566,8 @@
     "line": 813,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=11",
     "location": "《服从与无限框架》§3，页 11，Coin 的条件收益",
-    "words": "flipped",
-    "gloss": "抛掷",
+    "words": "A fair coin will be flipped repeatedly",
+    "gloss": "反复抛掷一枚公平硬币",
     "context": "已知 F ≥ k+1。赌注 j 在 F > j 时付 2ʲ。依第 11 页，始终正面取 F＝1，因此 j 为正时，赢钱还要求最终出现反面。",
     "formula": "∀ k j : Nat, tailReturn k j * (2^(max k j)) = (2^k)*(2^j)",
     "back": "条件收益取 2ᵏ 与 2ʲ 中较小的一个，乘以 2 的 max(k,j) 次幂，得到 2ᵏ 与 2ʲ 的积。",
@@ -7580,12 +7580,12 @@
     "line": 787,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/Deference%20and%20Infinite%20Frames.pdf#page=11",
     "location": "《服从与无限框架》§3，页 11，Coin 的推荐策略",
-    "words": "recommended",
-    "gloss": "获推荐",
+    "words": "is recommended, as can be easily checked",
+    "gloss": "容易核实，这一策略属于所推荐的策略",
     "context": "在 F＝k+1 处，实验只告知 F ≥ k+1，计算条件收益要把所有更迟出现反面的情形也包括进来。",
     "formula": "∀ k : Nat, (∀ j, tailReturn k j ≤ tailReturn k (k+1)) ∧ paid (k+1) (k+1) = 0",
     "back": "对每个自然数 k，在相应条件下任一赌注 j 的收益都不超过第 k+1 号赌注的条件收益。若停掷点恰是 k+1，第 k+1 号赌注实际支付零。",
-    "limit": "并列最优也算推荐。这解释为何固定赌注的期望改正后，策略与赌注的优劣比较依然成立。"
+    "limit": "并列最优也可推荐。因此固定赌注的期望改为一，仍保留了对价值条件的反例。"
   },
   {
     "author": "Weatherson",
@@ -7594,12 +7594,12 @@
     "line": 797,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-dorst",
     "location": "《服从与无限框架》§3，Bentham 的有限前段",
-    "words": "finite n",
-    "gloss": "有限的 n",
+    "words": "for all finite n",
+    "gloss": "对一切有限的 n",
     "context": "第 12 页改给首次反面出现的上界。将前 n 项的概率加权和乘 4ⁿ，得整数 Bₙ。增加一项时将旧和乘四，再加 2ⁿ⁺¹−1。",
     "formula": "∀ n : Nat, 3*partialBentham n + 3*2^n = 2*4^n+1",
     "back": "放大后的总和乘三，加上二的 n 次幂的三倍，等于四的 n 次幂的两倍加一。",
-    "limit": "尚未除以头 n 项的总概率。不能拿有限的未归一化总和直接代替条件期望。"
+    "limit": "递推算出前 n 项加权和。求条件期望还要除以前 n 项的总概率。"
   },
   {
     "author": "Weatherson",
@@ -7608,12 +7608,12 @@
     "line": 806,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-dorst",
     "location": "《服从与无限框架》§3，Bentham 的三分之二门槛",
-    "words": "only world",
-    "gloss": "唯一的情形",
+    "words": "The only world w where",
+    "gloss": "满足该条件的唯一情形",
     "context": "始终正面在第 12 页改记为 F＝∞。每个有限上界留下一个有限前段。前 n+1 项的概率和与相应的加权和同乘 4ⁿ⁺¹，即可同三分之二作比较。",
     "formula": "∀ n : Nat, 3*partialBentham (n+1) < 2*(4^(n+1)-2^(n+1))",
     "back": "任一非空有限前段的条件期望严格低于三分之二。",
-    "limit": "与门槛相等只在未给出任何有限上界时才有可能。无限和取极限的步骤由正文说明。"
+    "limit": "有限前段逐项比较。无限前段的均值由正文求极限，恰好达到门槛。"
   },
   {
     "author": "Weatherson",
@@ -7622,12 +7622,12 @@
     "line": 822,
     "source": "https://brian.weatherson.org/quarto/posts/defer-infinite/defer-infinite.html#sec-dorst",
     "location": "《服从与无限框架》§3，Bentham 中永不出反面的情形",
-    "words": "probability 0",
-    "gloss": "概率为零",
+    "words": "If it never lands Tails, which has probability 0",
+    "gloss": "若始终不出反面，这件事的概率为零",
     "context": "永远正面这一点的概率为零。将条件均值乘事件概率来计算事件上积分，在这一点会丢失确定条件均值所需的信息。",
     "formula": "∀ d : Nat, 0 < d → ∃ a b : Nat, a ≤ d ∧ b ≤ d ∧ (0:Nat)*a = 0 ∧ 0*b = 0 ∧ a ≠ b",
     "back": "任取正分母，零乘分子等于零这一条件容许至少两个不同的单位区间内的值。",
-    "limit": "只说明乘法等式不足。若条件化另规定单点按点值算，原文取零有了额外依据。"
+    "limit": "乘法等式在零概率处不足以定值。若另规定单点按点值算，作者取零便有依据。正文还用两个行动检验了门槛事件有正概率时的方向。"
   },
   {
     "author": "Weatherson",
@@ -7636,12 +7636,12 @@
     "line": 421,
     "source": "https://brian.weatherson.org/quarto/posts/binary-choice/binary-choice.html",
     "location": "《选择是二元的吗？》§15 表 5",
-    "words": "Exit",
-    "gloss": "退出",
+    "words": "Exit is not choiceworthy",
+    "gloss": "退出不值得选",
     "context": "记录两种预测状态的非负整数权重。退出固定得一，上和下分别只在预测相应时得六和四。",
     "formula": "∀ up down : Prop, ExitFits up down ↔ ¬ (up ∧ down)",
     "back": "存在一组总量为正的权重使退出不比菜单上任何行动差，恰在上、下未同时供应时。",
-    "limit": "权重可以逐菜单另取。这里只做期望收益检验。预测如何跟随实际选择、何时许可某组权重，仍属论证的另一步。"
+    "limit": "每张菜单可另取权重。两个小菜单中许可退出，还借用了作者从斯宾塞那里接受的判断，选定之后可知收益最好时便允许选它。"
   },
   {
     "author": "Weatherson",
@@ -7655,7 +7655,7 @@
     "context": "用一条固定的二元关系解释菜单中的选择资格，对照表 5。",
     "formula": "∀ {X : Type} (R : X → X → Prop) (A B : X → Prop) (x : X), Binary R A x → Binary R B x → Binary R (fun y => A y ∨ B y) x",
     "back": "若同一项属于两菜单，并在同一关系下分别不差于各自所有成员，它也属于并菜单且不差于其中每项。",
-    "limit": "无须关系完备或传递。若关系本身随菜单或选择变，不能照搬这一步。"
+    "limit": "这里不需完备性或传递性，起作用的是比较关系固定。若偏好随选择确定才形成，便须重看这个条件。"
   },
   {
     "author": "Weatherson",
@@ -7664,11 +7664,11 @@
     "line": 446,
     "source": "https://brian.weatherson.org/quarto/posts/guessing/lessprob.html",
     "location": "《猜中较不可能的答案》§1 表 3，ABDC 与 ABCD 两行",
-    "words": "Expected pairs",
-    "gloss": "预期排对的对数",
+    "words": "Expected pairs Expected places",
+    "gloss": "预期排对的队伍对数和预期猜准的名次数",
     "context": "对整列全中、成对次序、名次正好三项按非负整数加权。将表中的显示值统一放大一千倍。",
     "formula": "∀ a p q : Nat, (abdc a p q < abcd a p q ↔ 8*a < 163*p + 40*q) ∧ (abdc a p q = abcd a p q ↔ 8*a = 163*p + 40*q)",
     "back": "ABCD 比 ABDC 总分高，恰在全中权重的八倍小于成对权重的一百六十三倍加名次权重的四十倍时。等号对应平手。",
-    "limit": "线性合分是本章另加的检验。分界只适用于表中显示的三位小数和这两行，未重建未舍入的概率分布。"
+    "limit": "按三项线性合分是本项目的检验。作者诉诸整张排名已经包含的部分答案。此处分界只适用于表中两行经舍入的数。"
   }
 ]

@@ -358,11 +358,11 @@ A³/T² 是那个不变量。
 
 **范围**　只用两种恰能自逆的规则举证。记号能脱开自身内容指别的东西，并不使个人随意改动公共语言。没有把黑格尔的象征也规定成这种编码。
 
-## 《法哲学原理》的人格、所有权和契约
+## 人格、所有权和契约
 
 ### hours
 
-[《法哲学原理》§67](<https://www.hegel-system.de/de/werke/07/07-01.htm#P67>) · [正文第 247 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L247) · [Lean 第 342 行](../arguments/Hegel.lean#L342)
+[《法哲学原理》§67](<https://www.hegel-system.de/de/werke/07/07-01.htm#P67>) · [正文第 255 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L255) · [Lean 第 342 行](../arguments/Hegel.lean#L342)
 
 > einen in der Zeit beschränkten Gebrauch
 
@@ -380,7 +380,7 @@ A³/T² 是那个不变量。
 
 ### reprisal
 
-[《法哲学原理》§§102–103，TWA 7，196–198](<https://www.hegel-system.de/de/werke/07/07-01.htm#P102>) · [正文第 251 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L251) · [Lean 第 81 行](../arguments/Hegel.lean#L81)
+[《法哲学原理》§§102–103，TWA 7，196–198](<https://www.hegel-system.de/de/werke/07/07-01.htm#P102>) · [正文第 259 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L259) · [Lean 第 81 行](../arguments/Hegel.lean#L81)
 
 > eine neue Verletzung
 
@@ -400,7 +400,7 @@ A³/T² 是那个不变量。
 
 ### tools
 
-[《法哲学原理》§127 附释](<https://www.hegel-system.de/de/werke/07/07-01.htm#A447>) · [正文第 257 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L257) · [Lean 第 353 行](../arguments/Hegel.lean#L353)
+[《法哲学原理》§127 附释](<https://www.hegel-system.de/de/werke/07/07-01.htm#A447>) · [正文第 265 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L265) · [Lean 第 353 行](../arguments/Hegel.lean#L353)
 
 > daß einem Schuldner Handwerkszeuge
 
@@ -416,11 +416,11 @@ A³/T² 是那个不变量。
 
 **范围**　模型把工具等折成可分的整单位。留多少才够维持与身份相应的生计，以及何以紧急状态能成一项法权，要读正文。
 
-## 家庭、市民社会和国家
+## 市民社会的相互依赖
 
 ### divided
 
-[《法哲学原理》§198](<https://www.hegel-system.de/de/werke/07/07-01.htm#P198>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L271) · [Lean 第 364 行](../arguments/Hegel.lean#L364)
+[《法哲学原理》§198](<https://www.hegel-system.de/de/werke/07/07-01.htm#P198>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L287) · [Lean 第 364 行](../arguments/Hegel.lean#L364)
 
 > die Abhängigkeit und die Wechselbeziehung
 
@@ -438,7 +438,7 @@ A³/T² 是那个不变量。
 
 ### sentence
 
-[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 273 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L273) · [Lean 第 373 行](../arguments/Hegel.lean#L373)
+[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 289 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L289) · [Lean 第 373 行](../arguments/Hegel.lean#L373)
 
 > ein Tag Gefängnis zuviel oder zuwenig
 
@@ -456,7 +456,7 @@ A³/T² 是那个不变量。
 
 ### relief
 
-[《法哲学原理》§245，TWA 7，390–391](<https://www.hegel-system.de/de/werke/07/07-01.htm#P245>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L277) · [Lean 第 99 行](../arguments/Hegel.lean#L99)
+[《法哲学原理》§245，TWA 7，390–391](<https://www.hegel-system.de/de/werke/07/07-01.htm#P245>) · [正文第 293 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L293) · [Lean 第 99 行](../arguments/Hegel.lean#L99)
 
 > die Menge der Produktionen vermehrt
 
@@ -480,9 +480,11 @@ A³/T² 是那个不变量。
 
 [反例与反证](../arguments/Hegel.lean#L410)　原有两件只卖一件，再产一件又卖一件，未售量仍为一件。
 
+## 国家、行政和等级会议
+
 ### boroughs
 
-[《论英国改革法案》1831，TWA 11 83–88](<https://www.hegel-system.de/de/werke/11/11-01.htm#A112>) · [正文第 289 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L289) · [Lean 第 385 行](../arguments/Hegel.lean#L385)
+[《论英国改革法案》1831，TWA 11 83–88](<https://www.hegel-system.de/de/werke/11/11-01.htm#A112>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L317) · [Lean 第 385 行](../arguments/Hegel.lean#L385)
 
 > nach der damaligen Bevölkerung
 

@@ -21,7 +21,7 @@
 | **[罗素　关系、次序与经验知识的构成](Russell.md)**<br>几何、关系、数、摹状词与类型。亲知、信念和物理知识，以及社会生活中的权力。 | [37 项](parallel/Russell.md) | [528 条](../notes/entries/09-Russell.md)<br>[原典与补证](../notes/RussellOrder.md) |
 | **[维特根斯坦　图像、语法与判断的实践](Wittgenstein.md)**<br>《逻辑哲学论》的图像与命题运算，后来著作中语法、遵守规则、感觉表达、看出形象、颜色与确信的讨论。 | [34 项](parallel/Wittgenstein.md) | [309 条](../notes/entries/10-Wittgenstein.md)<br>[原典与补证](../notes/WittgensteinStudy.md) |
 | **[卡尔纳普　概念的构造、科学语言与归纳逻辑](Carnap.md)**<br>空间和经验概念的构造，句法、宽容原则、内涵与语言框架，以及确证度与归纳方法。 | [40 项](parallel/Carnap.md) | [348 条](../notes/entries/11-Carnap.md)<br>[原典与补证](../notes/CarnapExamples.md) |
-| **[麦克法兰　从推论的有效性到断言的评估与会话中的计划](MacFarlane.md)**<br>逻辑的一般性，断言与评估语境，口味、未来偶然命题与知识报告，以及撤回和分歧。 | [38 项](parallel/MacFarlane.md) | [216 条](../notes/entries/12-MacFarlane.md)<br>[原典与补证](../notes/MacFarlaneStudy.md) |
+| **[麦克法兰　逻辑的形式性、评估敏感性与用词计划](MacFarlane.md)**<br>逻辑的一般性，断言与评估语境，口味、未来偶然命题与知识报告，以及撤回和分歧。 | [38 项](parallel/MacFarlane.md) | [216 条](../notes/entries/12-MacFarlane.md)<br>[原典与补证](../notes/MacFarlaneStudy.md) |
 | **[布兰顿　断言、推论与概念内容的社会实践](Brandom.md)**<br>实践中的推论、记分和断言资格，替代与回指，行动和不相容性，以及回顾过往时的承认与宽恕。 | [39 项](parallel/Brandom.md) | [191 条](../notes/entries/13-Brandom.md)<br>[原典与补证](../notes/BrandomStudy.md) |
 | **[维勒曼　认识自己的行动与理解同伴](Velleman.md)**<br>实践知识和行动者的参与，第一人称的自我理解，相处之中形成的行动类型，道德的地方效力与人生叙述。 | [40 项](parallel/Velleman.md) | [159 条](../notes/entries/14-Velleman.md)<br>[原典与补证](../notes/VellemanStudy.md) |
 | **[韦瑟森　选择的理由、信念与探究的起点](Weatherson.md)**<br>概率、选择与条件句，实践利害对知识归属的影响，探究的代价、遗忘与证成。 | [62 项](parallel/Weatherson.md) | [282 条](../notes/entries/15-Weatherson.md)<br>[原典与补证](../notes/WeathersonStudy.md) |

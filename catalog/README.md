@@ -58,7 +58,7 @@ SELECT result, premise FROM chapter_use WHERE result = 'LYU-026';
 
 ## Edition notes
 
-The [argument map](STRUCTURE.md) separates philosophical affinities from Lean dependencies. The [notation supplement](annotations.json) clarifies grouping, types and implicit arguments in 31 of the 4,391 base formulae. In a subscript written as `prior[x:=x,y:=y]`, the two assignments supply named implicit parameters. The local database applies this supplement, including the type of the second projection occurrence in C37. The historical JSONL preserves the archived notation. Consult the revised papers for the new readings. For C26–C29 the catalogue labels the modern neighbourhood models explicitly. C50 distinguishes the relevant pages of the author's first proofs.
+The [argument map](STRUCTURE.md) separates philosophical affinities from Lean dependencies. The [notation supplement](annotations.json) clarifies grouping, types and implicit arguments in 29 of the 4,391 base formulae. In a subscript written as `prior[x:=x,y:=y]`, the two assignments supply named implicit parameters. The local database applies this supplement, including the type of the second projection occurrence in C37. The [revision record](../corpus/REVISIONS.md) identifies formulas changed since the original reading exercises. Consult the revised papers for the new readings. For C26–C29 the catalogue labels the modern neighbourhood models explicitly. C50 distinguishes the relevant pages of the author's first proofs.
 
 ## Data and scope
 

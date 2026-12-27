@@ -3564,93 +3564,93 @@
 
 **范围**　契约依财产规则构造。问题正出在若把这种让渡方式用于公职，任职条件如何维持。
 
-## 最后决定、一人和君位的承继
+## 对内主权、君主的个人形态与继承
 
-[§§279–281，初印本 285–292 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P279>)
+[§§278–281 及附释，初印本 283–293 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P279>)
 
 > das Letzte der Entscheidung
 
-从意志最后的自决到作决定的单个人，再到此人的出生，黑格尔分别给出思辨论证。模型拆开表决函数、单个人能决定与承继次序所需的条件。
+§278 把各项职能追到国家的统一，§279 从最后决定的主体性说到君主个人。由此人被指定为君主到出生与世袭，黑格尔用直接性与自然性的过渡来说明。§281 的附释还交代防止派系争夺在这段论证中的位置。
 
 ### 1395
 
-推论　[`at_most_one`](../../PhilosophyLean/HegelSpiritRight.lean#L5991)
+概念与条件　[`public_functions`](../../PhilosophyLean/HegelSpiritRight.lean#L5993)
 
-只要有两套意见产生不同结果，若两人各自仅凭本人一票就足以确定全部结果，他们必是同一个人。
+按 §278 的两项限定，国家职能逐项都不独立自存，也都不以个人的特殊意志为最后根据，等价于对全部职能分别作出这两项限定。
 
 ~~~text
-∀(A : 𝒰) (inst : DecidableEq(A)) (result : (A → 𝔹) → 𝔹) (p, q : A → 𝔹) . result(p) ≠ result(q) ⟶ (∀(i, j : A) . Controls(result, i) ⟶ Controls(result, j) ⟶ i = j)
+∀(A : 𝒰) (office, independent, privateWill : A → Prop) . InternalSovereignty(office, independent, privateWill) ↔ (∀(i : A) . office(i) ⟶ ¬independent(i)) ∧ (∀(i : A) . office(i) ⟶ ¬privateWill(i))
 ~~~
 
-**范围**　容许任意意见组合。结论只说至多一位，连一位也没有仍相容。
+**范围**　黑格尔把各项职能的最终根源放在国家的统一中。式中只展开「既不……也不……」所及的范围。
 
 ### 1396
 
-反例　[`one_result`](../../PhilosophyLean/HegelSpiritRight.lean#L6002)
+推论　[`decisive_subject`](../../PhilosophyLean/HegelSpiritRight.lean#L6009)
 
-三人多数决在全体一致时尊重其选择，每次都有唯一结果，却没有谁单凭自己一票就能控制结果。
+若有最后决定这一环节，凡起最后决定作用的环节都具有人格形式，而具有人格形式的环节都体现于一个人，那么便有一个人体现了具有人格形式的最后决定环节。
 
 ~~~text
-(∀(b : 𝔹) . majority(λ(x : Three) . b) = b) ∧ (∀(p : Three → 𝔹) . ∃(b : 𝔹) . majority(p) = b ∧ (∀(c : 𝔹) . majority(p) = c ⟶ b = c)) ∧ ¬(∃(i : Three) . Controls(majority, i))
+∀(A, X : 𝒰) (decisive, personal : X → Prop) (embodies : A → X → Prop) . (∃(m : X) . decisive(m)) ⟶ (∀(m : X) . decisive(m) ⟶ personal(m)) ⟶ (∀(m : X) . personal(m) ⟶ (∃(a : A) . embodies(a, m))) ⟶ (∃(a : A) (m : X) . decisive(m) ∧ personal(m) ∧ embodies(a, m))
 ~~~
 
-**范围**　这项反例检查从结果唯一到个人决定的跳步。君主的最终签署能否用控制投票结果刻画还须另论。
+**范围**　§279 还说，宪制的各环节都有自己的独立形态。这里只写从人格到具体的人的存在条件，人数的唯一性另须说明。
 
 ### 1397
 
-推论　[`succession`](../../PhilosophyLean/HegelSpiritRight.lean#L6020)
+推论　[`birth`](../../PhilosophyLean/HegelSpiritRight.lean#L6023)
 
-合资格者存在且每人有自然数序号，便有序号不大于其他合资格者的人。
+就国家意志最后的自我而言，若君主是直接的个体，这一直接性带有自然的规定，这里的自然规定又落实为出生，那么君主因出生而被指定。
 
 ~~~text
-∀(A : 𝒰) (eligible : A → Prop) (rank : A → ℕ) . (∃(a : A) . eligible(a)) ⟶ (∃(a : A) . FirstInLine(eligible, rank, a))
+∀(A : 𝒰) (monarch, immediate, natural, byBirth : A → Prop) . (∀(a : A) . monarch(a) ⟶ immediate(a)) ⟶ (∀(a : A) . immediate(a) ⟶ natural(a)) ⟶ (∀(a : A) . natural(a) ⟶ byBirth(a)) ⟶ (∀(a : A) . monarch(a) ⟶ byBirth(a))
 ~~~
 
-**范围**　自然数有最小元。序号可并列，且未由证明选定按出生排序。
+**范围**　§280 把从纯粹自决到存在的直接性和自然性的过渡称为思辨性质的过渡。式中各步均列作前提。
 
 ### 1398
 
-推论　[`succession_ties`](../../PhilosophyLean/HegelSpiritRight.lean#L6034)
+推论　[`vacancy`](../../PhilosophyLean/HegelSpiritRight.lean#L6037)
 
-已居首位者是唯一的首位者，等价于任何合资格且与其同号的人都是他本人。
+若每逢王位空缺，继承次序都已确定，且这种确定能使各派免于争夺空缺的王位，则没有一次空缺伴有派系争位。
 
 ~~~text
-∀(A : 𝒰) (eligible : A → Prop) (rank : A → ℕ) (a : A) . FirstInLine(eligible, rank, a) ⟶ ((∀(b : A) . FirstInLine(eligible, rank, b) ⟶ b = a) ↔ (∀(b : A) . eligible(b) ⟶ rank(b) = rank(a) ⟶ b = a))
+∀(X : 𝒰) (vacant, fixed, rivalry : X → Prop) . (∀(x : X) . vacant(x) ⟶ fixed(x)) ⟶ (∀(x : X) . vacant(x) ⟶ fixed(x) ⟶ ¬rivalry(x)) ⟶ ¬(∃(x : X) . vacant(x) ∧ rivalry(x))
 ~~~
 
-**范围**　只须排除首位并列，容许后面多人同号。
+**范围**　第二个条件是黑格尔对这种安排的效果所作的判断。他在 §281 附释把防止争位列作后果。
 
 ### 1399
 
-例证　[`opposed_orders`](../../PhilosophyLean/HegelSpiritRight.lean#L6044)
+推论　[`different_consequences`](../../PhilosophyLean/HegelSpiritRight.lean#L6052)
 
-两位皆合资格，换用相反的两项排序，各有唯一继承人且人选相反。
+把可从人民福祉经某个可用中项引出的判断称为这里的结论。若世袭可以这样推出，又有可用的中项引出不同的判断，世袭便是可得的结论之一，结论并不唯一。
 
 ~~~text
-[rank₁ : 𝔹 → ℕ ≔ λ(i : 𝔹) . if i = true then 1 else 0] [rank₂ : 𝔹 → ℕ ≔ λ(i : 𝔹) . if i = true then 0 else 1] [eligible : 𝔹 → Prop ≔ λ(x : 𝔹) . ⊤] (∀(i : 𝔹) . FirstInLine(eligible, rank₁, i) ↔ i = false) ∧ (∀(i : 𝔹) . FirstInLine(eligible, rank₂, i) ↔ i = true)
+∀(A, X : 𝒰) (admissible : X → Prop) (yields : X → A → Prop) (heredity : A) . Consequence(admissible, yields, heredity) ⟶ (∃(m : X) (a : A) . admissible(m) ∧ yields(m, a) ∧ a ≠ heredity) ⟶ Consequence(admissible, yields, heredity) ∧ ¬(∀(a : A) . Consequence(admissible, yields, a) ⟶ a = heredity)
 ~~~
 
-**范围**　次序唯一确定一个人，还要另问采用这一次序的根据。
+**范围**　§281 附释明确说还容许别的中项和后果。式中保留此项条件。末段另有黑格尔对选举君主制的讨论。
 
-## 赦免所及
+## 主权所包含的赦免权
 
 [§282，初印本 293–294 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P282>)
 
 > das Geschehene ungeschehen zu machen
 
-黑格尔用使既成之事归于未成、宽恕和遗忘来谈赦免。下面把赦免的效力与事后查明原来发生的事所需的记录分别写出。
+黑格尔从主权说到赦免权，用「使既成之事归于未成」、宽恕和遗忘来讲精神的力量。
 
 ### 1400
 
-反例　[`pardon`](../../PhilosophyLean/HegelSpiritRight.lean#L6074)
+推论　[`right_of_pardon`](../../PhilosophyLean/HegelSpiritRight.lean#L6067)
 
-只要有做了事而获赦者，也有未做者，就无法从「做了而且未获赦」一项判定做过没有。
+设主权者能实现黑格尔所说使已发生之事归于未发生的精神力量，由此有赦免权，而且这种实现能力专属于主权者。于是主权者有赦免权，非主权者没有上述实现能力。
 
 ~~~text
-∀(X : 𝒰) (act, pardoned : X → Prop) . (∃(x : X) . act(x) ∧ pardoned(x)) ⟶ (∃(y : X) . ¬act(y)) ⟶ ¬Expresses(λ(x : X) . act(x) ∧ ¬pardoned(x), act)
+∀(A : 𝒰) (sovereign, undo, pardon : A → Prop) . (∀(a : A) . sovereign(a) ⟶ undo(a)) ⟶ (∀(a : A) . undo(a) ⟶ pardon(a)) ⟶ (∀(a : A) . undo(a) ⟶ sovereign(a)) ⟶ (∀(a : A) . sovereign(a) ⟶ pardon(a)) ∧ (∀(a : A) . ¬sovereign(a) ⟶ ¬undo(a))
 ~~~
 
-**范围**　另留历史事实供比较，省略悔过与和解，未把已发生的事实从过去抹掉。
+**范围**　§282 以宽恕与遗忘说明这种力量。式子所记的是能力和权利的归属。
 
 ## 商议的根据与责任
 
@@ -3658,31 +3658,31 @@
 
 > des Beweises der Objektivität
 
-法律、案情与根据可以要求提出证明，黑格尔据此把责任系于提供商议的机关和人员。以下检验仅据署名能够辨认的范围。
+商议机关和人员把案情、法律及根据呈交君主。黑格尔认为能就决断的客观方面提出证明，由此把责任系于商议者。
 
 ### 1401
 
-推论　[`named_advice`](../../PhilosophyLean/HegelSpiritRight.lean#L6086)
+推论　[`advice`](../../PhilosophyLean/HegelSpiritRight.lean#L6083)
 
-有署名的报告总能分辨根据，恰在两名报告人各自的写法都足以分辨根据时。
+设呈请裁断某一事务的商议者都要提出该事的客观根据，提出根据者须就此负责。凡经呈请的事务，都有一位商议者既呈请此事，又提出根据并为此负责。
 
 ~~~text
-∀(X, Y, Z : 𝒰) (brief : 𝔹 → X → Y) (grounds : X → Z) . Discerns(λ(w : 𝔹 × X) . ⟨π₁(w), Report(brief, w)⟩, λ(w : 𝔹 × X) . grounds(π₂(w))) ↔ (∀(i : 𝔹) . Discerns(brief(i), grounds))
+∀(A, X : 𝒰) (submitted, objective, accountable : A → X → Prop) . (∀(a : A) (x : X) . submitted(a, x) ⟶ objective(a, x)) ⟶ (∀(a : A) (x : X) . objective(a, x) ⟶ accountable(a, x)) ⟶ (∀(x : X) . (∃(a : A) . submitted(a, x)) ⟶ (∃(a : A) . submitted(a, x) ∧ objective(a, x) ∧ accountable(a, x)))
 ~~~
 
-**范围**　对每个可能根据查它是不是这一项。姓名允许分人解读，不给报告增加内容。
+**范围**　依 §283，商议者可以是机关或个人。§284 把能就客观性提出证明同应负责任联系起来。
 
 ### 1402
 
-例证　[`anonymous_advice`](../../PhilosophyLean/HegelSpiritRight.lean#L6098)
+推论　[`final_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L6098)
 
-一人照录，一人颠倒两种信号时，有署名就能恢复根据，匿名则不能。
+若就政府行为负此责任的只有商议职分，而作最后决断这一职分有别于商议职分，那么最后决断这一职分不负此责，凡负此责的职分都与之有别。
 
 ~~~text
-[brief : 𝔹 → 𝔹 → 𝔹 ≔ λ(i, x : 𝔹) . if i = true then notᵦ(x) else x] [grounds : 𝔹 × 𝔹 → 𝔹 ≔ λ(w : 𝔹 × 𝔹) . π₂(w)] Discerns(λ(w : 𝔹 × 𝔹) . ⟨π₁(w), Report(brief, w)⟩, grounds) ∧ ¬Discerns(Report(brief), grounds)
+∀(A : 𝒰) (advisory, accountable : A → Prop) (finalRole : A) . (∀(a : A) . accountable(a) ⟶ advisory(a)) ⟶ ¬advisory(finalRole) ⟶ ¬accountable(finalRole) ∧ (∀(a : A) . accountable(a) ⟶ a ≠ finalRole)
 ~~~
 
-**范围**　这只是编码方式不同的例子。能解读和须担责还有距离。
+**范围**　按 §284，黑格尔据此把作为最后决断主体的君主置于这种责任之外。这里只在他所分的职分上量化。
 
 ## 君权的客观保证与各领域保持其权利义务
 
@@ -3718,23 +3718,23 @@
 
 ## 从合格到任命
 
-[§§287–294，初印本 298–303 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P292>)
+[§§291–292，初印本 300–301 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P292>)
 
 > unter denen der Vorzug nichts absolut Bestimmbares ist
 
-知识和技能可以用来判断任职资格。合格者有多名，选定其中一人就还涉及君主的决定。模型只取名单与实际当选人之间的关系。
+任职的客观条件是对能力的认识和证明。合格者有多名，选定其中一人并授权他执行公务，还涉及君主的决定。
 
 ### 1405
 
-反例　[`appointment`](../../PhilosophyLean/HegelSpiritRight.lean#L6512)
+推论　[`another_qualified`](../../PhilosophyLean/HegelSpiritRight.lean#L6510)
 
-仅两人而两人都合格时，人人合格，知道整张合格名单仍不能分辨实际人选。
+给定这一职位的获任者。若有至少两位不同的人具备任职能力，就有一位具备能力的人有别于获任者。
 
 ~~~text
-∀(eligible : 𝔹 → Prop) . eligible(true) ⟶ eligible(false) ⟶ (∀(x : 𝔹) . eligible(x)) ∧ ¬Determines(λ(x : 𝔹) . eligible, id)
+∀(A : 𝒰) (fit : A → Prop) (named : A) . (∃(x, y : A) . fit(x) ∧ fit(y) ∧ x ≠ y) ⟶ (∃(z : A) . fit(z) ∧ z ≠ named)
 ~~~
 
-**范围**　对两种人选都显示固定的同一张名单。名单没有逐人差异的附加信息。
+**范围**　§292 把任命归于君主的决定。证明只取合格者可以有多位这一点，并未假定任命的依据就是能力的高下。
 
 ## 上下两处的监督
 
@@ -3746,7 +3746,7 @@
 
 ### 1406
 
-推论　[`local_check`](../../PhilosophyLean/HegelSpiritRight.lean#L6519)
+推论　[`local_check`](../../PhilosophyLean/HegelSpiritRight.lean#L6522)
 
 上级和地方材料合用足以分辨事实，恰当且仅当上级资料相同而事实不同的每一对情况都能由地方资料分开。
 
@@ -3758,75 +3758,75 @@
 
 ### 1407
 
-例证　[`partial_reports`](../../PhilosophyLean/HegelSpiritRight.lean#L6529)
+推论　[`individual_conduct`](../../PhilosophyLean/HegelSpiritRight.lean#L6533)
 
-两个可独立变化的是非事实，分别只报一项都不能还原全貌，合报则能。
+设上级与地方的材料合在一起能辨明某项行为。若有上级材料相同而行为有别的情形，就有这样一组情形，地方材料能显出差别。
 
 ~~~text
-¬Determines((π₁ : 𝔹 × 𝔹 → 𝔹), id) ∧ ¬Determines((π₂ : 𝔹 × 𝔹 → 𝔹), id) ∧ Determines(λ(x : 𝔹 × 𝔹) . ⟨π₁(x), π₂(x)⟩, id)
+∀(W, A, B, C : 𝒰) (up : W → A) (town : W → B) (act : W → C) . Determines(λ(w : W) . ⟨up(w), town(w)⟩, act) ⟶ (∃(x, y : W) . up(x) = up(y) ∧ act(x) ≠ act(y)) ⟶ (∃(x, y : W) . up(x) = up(y) ∧ act(x) ≠ act(y) ∧ town(x) ≠ town(y))
 ~~~
 
-**范围**　这里须恢复二元组本身。若只查其中一项，单方或已足够。
+**范围**　这里把上级监督所不及的「个别行为」定为所要查明的事。两处材料合用便足够，是对「补足」的一种解释。
 
 ## 代表的选派与受托商议
 
-[§§302、308–311，初印本 311–320 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P309>)
+[§§309–311，初印本 318–320 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P309>)
 
 > Abgeordneten
 
-议员出自具体社会领域，选派者委托较熟悉公共事务的人同其他议员一起商议。确保有关团体有人出席同预先规定每项表决意见各有不同的条件。
+代表出自具体社会领域，切身了解行业的需要和障碍。选派出于信任，议员须和其他代表相互告知、说服，商议公共事务。
 
 ### 1408
 
-例证　[`present_without_mandate`](../../PhilosophyLean/HegelSpiritRight.lean#L6540)
+推论　[`deputy`](../../PhilosophyLean/HegelSpiritRight.lean#L6542)
 
-可以两个领域各有人在席，每名在席者却都投了与所属领域愿望相反的一票。
+若每个部门都派出代表，凡获派者都熟悉本部门的需要，也都负有商议公共利益的职责，那么各部门都派出了兼具这份见识和职责的代表。
 
 ~~~text
-∃(sphere : 𝔹 → 𝔹) (seat : 𝔹 → Prop) (wish, vote : 𝔹 → 𝔹) . Present(sphere, seat) ∧ (∀(a : 𝔹) . seat(a) ⟶ vote(a) ≠ wish(sphere(a)))
+∀(S, A : 𝒰) (sent, familiar : S → A → Prop) (common : A → Prop) . (∀(s : S) . ∃(a : A) . sent(s, a)) ⟶ (∀(s : S) (a : A) . sent(s, a) ⟶ familiar(s, a)) ⟶ (∀(s : S) (a : A) . sent(s, a) ⟶ common(a)) ⟶ (∀(s : S) . ∃(a : A) . sent(s, a) ∧ familiar(s, a) ∧ common(a))
 ~~~
 
-**范围**　只要求各领域有人出席。没有表示代表按何种理由形成意见。
+**范围**　§309 交代所议事务，§311 说明切身的了解从何而来。这里按两节说的选派目的列条件，表决结果留待商议。
 
-## 言论的公开与作用
+## 公开发表言论的危险
 
-[§§316–320，初印本 322–329 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P319>)
+[§319 附释，初印本 328 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P319>)
 
-> Freiheit der öffentlichen Mitteilung
+> wie ein Funke auf einen Pulverhaufen
 
-舆论中共同的利益、个人意见和偶然性相杂。公共表达的效果还牵涉说话发生的关系与情境。
+第 319 节附释回引第 218 节。黑格尔以火星落处说明判断言论的危险要考虑言论在怎样的环境里发生作用。
 
 ### 1409
 
-反例　[`reception`](../../PhilosophyLean/HegelSpiritRight.lean#L6547)
+推论　[`spark`](../../PhilosophyLean/HegelSpiritRight.lean#L6552)
 
-把效果设为表达和接受条件同时具备，则单看表达不能确定效果。
+就同一火星说，若落在火药堆上和落在坚实地上所生的危险有别，就没有一种危险程度适用于所有落处。
 
 ~~~text
-¬Determines(π₁, λ(x : 𝔹 × 𝔹) . π₁(x) ∧ᵦ π₂(x))
+∀(G, D : 𝒰) (danger : G → D) (powder, earth : G) . danger(powder) ≠ danger(earth) ⟶ ¬(∃(d : D) . ∀(g : G) . danger(g) = d)
 ~~~
 
-**范围**　二值合取是假设。没有说明具体什么言论会如何被接受。
+**范围**　这是 §319 附释的比喻。黑格尔用它说明言论的危险同接收它的情境有关。式中没有给危险定量。
 
-## 有限性与牺牲的根据
+## 保全和牺牲生命财产
 
-[§324 及说明，参 §337，初印本 332–333、341 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P324>)
+[§324 及附释，初印本 332–333 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P324>)
 
 > Aufopferung ihres Eigentums und Lebens
 
-黑格尔由国家个体性的维持谈到冒生命财产危险的义务，又在说明中论战争与有限者的无常。两段理由须辨清。
+黑格尔以维持国家的独立和主权来说明公民冒生命和财产危险的义务。附释批评一种计算，它把国家的终极目的限定在保障个人生命和财产上。
 
 ### 1410
 
-反例　[`finitude`](../../PhilosophyLean/HegelSpiritRight.lean#L6553)
+推论　[`sacrifice`](../../PhilosophyLean/HegelSpiritRight.lean#L6558)
 
-可以每个对象都有一个时间使终止条件成立，同时没有一个被记为受害。
+若实际牺牲掉的东西就没有保住，而本要保全的生命或财产中确有一项被牺牲，便没有把原要保全的每一项都保住。
 
 ~~~text
-∃(ends : ℕ → ℕ → Prop) (harmed : ℕ → Prop) . (∀(x : ℕ) . ∃(t : ℕ) . ends(x, t)) ∧ (∀(x : ℕ) . ¬harmed(x))
+∀(A : 𝒰) (atStake, taken, kept : A → Prop) . (∀(x : A) . taken(x) ⟶ ¬kept(x)) ⟶ (∃(x : A) . atStake(x) ∧ taken(x)) ⟶ ¬(∀(x : A) . atStake(x) ⟶ kept(x))
 ~~~
 
-**范围**　终止取编号小于时间，受害取空。只排除由有限性本身推出损害，未触及国家个体性何以值得牺牲。
+**范围**　§324 附释针对把保护个人生命财产当作国家唯一终极目的的算法。这里按同一项来核算。正文以维持国家的独立与主权来说明义务。
 
 ## 国家间未达协议时的争议裁决
 
@@ -3838,61 +3838,61 @@
 
 ### 1411
 
-例证　[`suspended_dispute`](../../PhilosophyLean/HegelSpiritRight.lean#L6559)
+推论　[`means_of_decision`](../../PhilosophyLean/HegelSpiritRight.lean#L6566)
 
-若只把协议或有法庭算作裁决的必要途径，可以二者始终都没有，裁决也始终没有。
+设仲裁须得同意，而有关国家没有同意仲裁。再设在各可能结局中，若未达协议而争执得以裁决，就只能诉诸战争。若确有未达协议而得以裁决的可能结局，那么仲裁行不通，并且有一种可能结局是在未达协议时经战争裁决。
 
 ~~~text
-∃(agrees, court, decides : ℕ → Prop) . (∀(t : ℕ) . decides(t) ⟶ agrees(t) ∨ court(t)) ∧ (∀(t : ℕ) . ¬agrees(t) ∧ ¬court(t)) ∧ ¬(∃(t : ℕ) . decides(t))
+∀(O : 𝒰) (openTo, agreed, decided, war : O → Prop) (consent, arbitration : Prop) . (arbitration ⟶ consent) ⟶ ¬consent ⟶ (∀(o : O) . openTo(o) ⟶ ¬agreed(o) ⟶ decided(o) ⟶ war(o)) ⟶ (∃(o : O) . openTo(o) ∧ ¬agreed(o) ∧ decided(o)) ⟶ ¬arbitration ∧ (∃(o : O) . openTo(o) ∧ ¬agreed(o) ∧ decided(o) ∧ war(o))
 ~~~
 
-**范围**　直接令三项全空的弱例，定义中漏掉了 §334 指出的战争。补证另纳入战争，检验哪一种条件才要求实际开战。
+**范围**　§333 所说的同意仲裁和 §334 所说的达成协议分开记。这里只说一种可能结局，实际是否发生战争仍未定。
 
 **相关校读证明**　[GPR.warIfDecided](../companion/GPR.md#s9) · [GPR.openDispute](../companion/GPR.md#s10) · [GPR.Interstate.retained](../companion/GPR.md#s18) · [GPR.Interstate.envoys](../companion/GPR.md#s19) · [GPR.Interstate.remainsOpen](../companion/GPR.md#s20) · [GPR.Interstate.changedConduct](../companion/GPR.md#s21) · [GPR.Interstate.possibility](../companion/GPR.md#s22) · [GPR.Interstate.noException](../companion/GPR.md#s23)
 
-## 四个世界历史原则与四个历史王国的对应
+## 世界历史中的承担者、四项原则和最后一节的和解
 
-[§§346–354、355–360，初印本 346–355 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P354>)
+[§§346–347、352–360，初印本 346–355 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P354>)
 
 > der welthistorischen Reiche die viere
 
-§353 由实体性统一、伦理个体、抽象普遍性和精神的和解来区分原则，§354 再列东方、希腊、罗马、日耳曼四界。这里查验仅保留列举的做法会遗失什么。
+§347 回指一个民族所担负的原则。§352 先说原则有四项，§353 再依次说明实体性的统一、伦理的个体性、抽象普遍性和精神的和解。§354 依此列出东方、希腊、罗马、日耳曼四个历史世界的名称。§360 收束对和解的叙述。
 
 ### 1412
 
-例证　[`fifth_possible`](../../PhilosophyLean/HegelSpiritRight.lean#L6572)
+推论　[`once_in_history`](../../PhilosophyLean/HegelSpiritRight.lean#L6576)
 
-把序号本身当原则，前四项可依次给定为零至三，每个时期原则都不同，第五项也不在前四项中。
+若同一民族所担负的时代使命总属同一原则，又以原则相同为同一时代的充分条件，则一个民族至多能担负一个时代的使命。
 
 ~~~text
-∃(principle : ℕ → ℕ) . FirstFour(principle, 0, 1, 2, 3) ∧ (∀(i, j : ℕ) . principle(i) = principle(j) ⟶ i = j) ∧ (∀(i : ℕ) . i < 4 ⟶ principle(4) ≠ principle(i))
+∀(N, E, P : 𝒰) (carries : N → E → Prop) (p : E → P) . (∀(n : N) (i, j : E) . carries(n, i) ⟶ carries(n, j) ⟶ p(i) = p(j)) ⟶ (∀(i, j : E) . p(i) = p(j) ⟶ i = j) ⟶ (∀(n : N) (i, j : E) . carries(n, i) ⟶ carries(n, j) ⟶ i = j)
 ~~~
 
-**范围**　只据列表无法封闭序列。没有重建四种原则的内容，不能据此给黑格尔另加一个世界历史王国。
+**范围**　「在世界历史中开创时代」在这里限于充当一个发展阶段的承担者。§347 回指 §346。由同一原则辨认同一时代，是本次读法补明的条件。
 
 ### 1413
 
-推论　[`exhaustion`](../../PhilosophyLean/HegelSpiritRight.lean#L6579)
+概念与条件　[`fourth_principle`](../../PhilosophyLean/HegelSpiritRight.lean#L6583)
 
-给定前四项且整个取值域中每个值都等于其中一项，则第五项必重复先前的一个值。
+把第四种形态写成包含一次返回，把这里的返回限定为从无限对立中返回。若 x 属第四种形态，便有一种以无限对立为特征的形态，x 是从它返回的。
 
 ~~~text
-∀(A : 𝒰) (f : ℕ → A) (a, b, c, d : A) . FirstFour(f, a, b, c, d) ⟶ (∀(x : A) . x = a ∨ x = b ∨ x = c ∨ x = d) ⟶ (∃(i : ℕ) . i < 4 ∧ f(4) = f(i))
+∀(S : 𝒰) (fourth : S → Prop) (returns : S → S → Prop) (opposition : S → Prop) (x : S) . (∀(s : S) . fourth(s) ⟶ (∃(t : S) . returns(s, t))) ⟶ (∀(s, t : S) . returns(s, t) ⟶ opposition(t)) ⟶ fourth(x) ⟶ (∃(t : S) . opposition(t) ∧ returns(x, t))
 ~~~
 
-**范围**　关键是另加的穷尽前提。未要求四项互异，也未推出历史活动终止。
+**范围**　§353 第四项说精神经由无限对立而返回最初的实体性。式中保留了「从何处返回」，四项的数目在 §352 已经提出。
 
 ### 1414
 
-辅助引理　[`relabel`](../../PhilosophyLean/HegelSpiritRight.lean#L6591)
+概念与条件　[`forms_of_truth`](../../PhilosophyLean/HegelSpiritRight.lean#L6592)
 
-把每一原则统一按某函数改记，改记后的序列仍以相应四个值按原次序开头。
+给定同一真理 t，自我意识在国家中见到它的现实，在宗教中有对它的感受和表象，在科学中有对它的概念认识。由此可以说，有一项真理在这三种形式中呈现。
 
 ~~~text
-∀(A, B : 𝒰) (f : ℕ → A) (g : A → B) (a, b, c, d : A) . FirstFour(f, a, b, c, d) ⟶ FirstFour(g ∘ f, g(a), g(b), g(c), g(d))
+∀(T : 𝒰) (actual, represented, understood : T → Prop) (t : T) . actual(t) ⟶ represented(t) ⟶ understood(t) ⟶ (∃(u : T) . actual(u) ∧ represented(u) ∧ understood(u))
 ~~~
 
-**范围**　函数可合并不同原则。位置相同不能保障译名保留区别或过渡根据。
+**范围**　§360 末句连续回指「这一真理」。同一性按原句写在三个前提里。此式只标明指代关系。
 
 ## 选任、资格与履职内容
 
@@ -4234,89 +4234,89 @@
 
 **范围**　接受取决于听者，所有消息与听者的组合都容许。具体言论的法律责任需其他条件。
 
-## 一致的表决结果与最后的决断
+## 舆论末尾回到君权
 
-[§320，初印本 329 页，参 §279](<https://www.hegel-system.de/de/werke/07/07-01.htm#P320>)
+[§320，初印本 329 页，参 §279，初印本 285 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P320>)
 
 > Subjektivität als identisch mit dem substantiellen Willen
 
-从任意见解的主体性过渡到与实体意志同一的主体性，篇章在这里回到君权。以下固定全体意见一致的情形，检查不同的决定规则可能给出的结果。
+§320 从舆论中各自发表意见的主体性回到同实体性意志合一的主体性。黑格尔由此重提君权。
 
 ### 1435
 
-例证　[`consensus`](../../PhilosophyLean/HegelSpiritRight.lean#L6988)
+推论　[`princely_power`](../../PhilosophyLean/HegelSpiritRight.lean#L6988)
 
-三人都按同一个评判选择时，多数决与指定个人的意见逐案相同。无论指定谁，总有一组投票使两者不同。
+若有与实体性意志同一的主体性环节，这种主体性具有人格形式，而人格形式又体现于具体的人，则有人体现这种同实体性意志合一的主体性。
 
 ~~~text
-∀(X : 𝒰) (ruler : Three) (good : X → 𝔹) . (∀(x : X) . majority(λ(x′ : Three) . good(x)) = (λ(x′ : Three) . good(x))(ruler)) ∧ (∃(p : Three → 𝔹) . majority(p) ≠ p(ruler))
+∀(X, A : 𝒰) (united, personal : X → Prop) (embodies : A → X → Prop) . (∃(m : X) . united(m)) ⟶ (∀(m : X) . united(m) ⟶ personal(m)) ⟶ (∀(m : X) . personal(m) ⟶ (∃(a : A) . embodies(a, m))) ⟶ (∃(a : A) (m : X) . embodies(a, m) ∧ united(m))
 ~~~
 
-**范围**　最后遍历全部投票配置，未要求存在让这一组出现的现实议案。
+**范围**　§320 在舆论之后重提君权的概念。从主体性到个人这一步据 §279 补入，证明调用第 1396 条。
 
-## 国家间有约与履约
+## 国家间的条约与履行
 
-[§§321、330–333，初印本 337–340 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P333>)
+[§333，初印本 338–339 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P333>)
 
 > gehalten werden sollen
 
-国家相互承认，特定权利义务依约而立。条约应当遵守，缔约者仍各具主权。以下把共同意志的约束范围同实际履行分开。
+黑格尔将国际法的一般原则同个别条约的特定内容分开。一般原则是条约应当遵守。权利的现实仍取决于各国的特殊意志。
 
 ### 1436
 
-例证　[`sovereignty_gap`](../../PhilosophyLean/HegelSpiritRight.lean#L996)
+概念与条件　[`treaty`](../../PhilosophyLean/HegelSpiritRight.lean#L994)
 
-设契约已经声明，互不相同的买卖双方都已同意，另有一位第三方未同意。于是没有达成全体同意，还可以让卖方履行而买方未履行。
+设「条约应当遵守」在一切场合都成立，国家之间先前的关系符合条约，后来不再符合。那么这项原则先前有效，后来关系不再符合条约时也仍有效。
 
 ~~~text
-∀(A : 𝒰) (d : Pact(A)) (third : A) . Agreed(d) ⟶ ¬consents(d, third) ⟶ seller(d) ≠ buyer(d) ⟶ ¬(∀(i : A) . consents(d, i)) ∧ (∃(performs : A → Prop) . performs(seller(d)) ∧ ¬PactKept(d, performs))
+∀(X : 𝒰) (ought, conforms : X → Prop) (before, after : X) . (∀(x : X) . ought(x)) ⟶ conforms(before) ⟶ ¬conforms(after) ⟶ (ought(before) ∧ conforms(before)) ∧ ought(after) ∧ ¬conforms(after)
 ~~~
 
-**范围**　复用契约的买卖双方作记号。第三方未表示同意不能代表不存在共同裁判者，履行谓词也容许另行选择。
+**范围**　这里前后沿用的是国际法的一般原则。某一条约后来是否仍有效，须看这项条约本身。
 
-## 一个民族在世界历史中占有的时期
+## 世界历史的进展和一个时代的承担者
 
-[§§340–347，初印本 343–347 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P347>)
+[§§342–347，初印本 344–347 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P347>)
 
 > nur einmal Epoche machen
 
-黑格尔把特定原则的实现系于一个民族的一次世界历史职分，又在 §342 排除单由强力作裁判。§347 还把其他民族置于无权地位，这一等级判断不随以下推理成立。
+§347 把实现一定原则的使命交给一个民族，说其余民族的精神对这项绝对权利而言是无权的。要了解这里所说的阶段，还须回到 §343 对精神把握自己的说明。
 
 ### 1437
 
-推论　[`one_epoch`](../../PhilosophyLean/HegelSpiritRight.lean#L1008)
+推论　[`stage_bearer`](../../PhilosophyLean/HegelSpiritRight.lean#L1002)
 
-给每个民族固定一个原则，各时期原则互异，则同一民族的原则与两个时期的原则都相同，这两个时期只能是同一期。
+固定当下的发展阶段。若其承担者享有黑格尔所称的这项权利，又若某民族一旦承担此阶段，其他民族就都无此权利，那么本阶段至多有一个承担民族。
 
 ~~~text
-∀(A, X, Y : 𝒰) (national : A → X) (epoch : Y → X) . (∀(i, j : Y) . epoch(i) = epoch(j) ⟶ i = j) ⟶ (∀(a : A) (i, j : Y) . Bears(national, epoch, a, i) ⟶ Bears(national, epoch, a, j) ⟶ i = j)
+∀(A : 𝒰) (carries, entitled : A → Prop) . (∀(a : A) . carries(a) ⟶ entitled(a)) ⟶ (∀(a : A) . carries(a) ⟶ (∀(b : A) . b ≠ a ⟶ ¬entitled(b))) ⟶ (∀(a, b : A) . carries(a) ⟶ carries(b) ⟶ b = a)
 ~~~
 
-**范围**　结论是至多一次。固定一族一原则、异时异原则均须独立说明，未推出一期只有一个民族。
+**范围**　§347 原文有 rechtlos。排他性是黑格尔赋予这一地位的规定。第 1412 条所计的则是一个民族能担负几个时代的使命。
 
 ### 1438
 
-推论　[`power_not_criterion`](../../PhilosophyLean/HegelSpiritRight.lean#L1013)
+推论　[`grasping_anew`](../../PhilosophyLean/HegelSpiritRight.lean#L1012)
 
-时期原则互异，某民族承载其中一期的原则，另一期却与这期具有同一权势记录，则只凭权势不能辨明该民族在哪一期承载原则。
+若每次完成的自我把握又成为下一次把握的对象，而且这次再把握相对于它所把握的那一次处在更高阶段，则每次完成的自我把握，都有一次以它为对象且处在更高阶段的把握。
 
 ~~~text
-∀(A, X, Y, Z : 𝒰) (national : A → X) (epoch : Y → X) (power : Y → Z) . (∀(i, j : Y) . epoch(i) = epoch(j) ⟶ i = j) ⟶ (∀(i, j : Y) (a : A) . Bears(national, epoch, a, i) ⟶ i ≠ j ⟶ power(i) = power(j) ⟶ ¬Expresses(power, Bears(national, epoch, a)))
+∀(X : 𝒰) (completed : X → Prop) (grasps, higher : X → X → Prop) . (∀(x : X) . completed(x) ⟶ (∃(y : X) . grasps(y, x))) ⟶ (∀(y, x : X) . grasps(y, x) ⟶ higher(y, x)) ⟶ (∀(x : X) . completed(x) ⟶ (∃(y : X) . grasps(y, x) ∧ higher(y, x)))
 ~~~
 
-**范围**　须已给出两期权势相同的事例。没有断言所有衡量权势的方式都会相同。
+**范围**　§343 用「再把握这一把握」说明精神同前一阶段的联系。每次都发生再把握，是对过渡的条件性读法。
 
-## 和解后国家、宗教与科学的不同呈现
+## 宗教领域与世俗领域的和解
 
-[§360，初印本 354–355 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P360>)
+[§§359–360，初印本 354–355 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P360>)
 
 > die freie begriffene Erkenntnis
 
-结尾提及现实的知与意志、宗教中的感情与表象、科学中的概念认识。先检验前两种呈现各能把握一项共同内容究竟有多强。
+第 360 节先讲世俗与宗教这两个领域的对立怎样失去力量，再说自我意识在国家、宗教、科学中如何把握同一真理。第 1439 条是编者对前两种呈现的检验，第 1440 条取原段关于和解的判断。
 
 ### 1439
 
-推论　[`common_truth`](../../PhilosophyLean/HegelSpiritRight.lean#L1028)
+推论　[`common_truth`](../../PhilosophyLean/HegelSpiritRight.lean#L1029)
 
 国家和宗教各自能判定某项真理，恰在每一步保持国家呈现或宗教呈现不变的任意有限链上，这项真理都从首项传至末项。
 
@@ -4330,15 +4330,15 @@
 
 ### 1440
 
-反例　[`civil_distinction_required`](../../PhilosophyLean/HegelSpiritRight.lean#L1044)
+推论　[`reconciliation`](../../PhilosophyLean/HegelSpiritRight.lean#L1045)
 
-出卖人持物且买卖双方不同，契约转移权属后，无论取何种宗教呈现，若世俗呈现只看在手，沿上述连接就不能始终保持每人的权属判定。
+设宗教领域进入世俗生活、世俗领域发展到法和法律的合理性，二者合在一起使和解成为客观的。再设这种和解使国家成为理性的现实。若上述两种变化发生，便有客观的和解，国家也成为理性的现实。
 
 ~~~text
-∀(A, Z : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∀(faith : Holding(A) → Z) . ¬(∀(owner : A) (x, y : Holding(A)) . Connected(hands, faith, x, y) ⟶ title(x) = some(owner) ⟶ title(y) = some(owner)))
+∀(X : 𝒰) (worldly, lawful, reconciled, actual : X → Prop) . (∀(x : X) . worldly(x) ⟶ lawful(x) ⟶ reconciled(x)) ⟶ (∀(x : X) . reconciled(x) ⟶ actual(x)) ⟶ (∀(x : X) . worldly(x) ⟶ lawful(x) ⟶ reconciled(x) ∧ actual(x))
 ~~~
 
-**范围**　一条世俗连接已足以暴露原有的遗漏。给另一呈现加资料不能补回这一条边漏掉的权属区别。
+**范围**　§§359–360 所说的变化还包含两者的冲突及其共同根源。这里抽出 §360 末句中先后用到的两重判断。
 
 ## 法权给予的许可
 

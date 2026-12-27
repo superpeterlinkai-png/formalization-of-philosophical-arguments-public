@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "246b477b57625b8710a097e5a8213ae02b38179f89f42bbefc2d907fa2f1c924", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "340c3cddd93231727e2cc10794b6d7da5ac924716219dab551b83453c16eec40", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -71,6 +71,14 @@ def report():
            "第 191 段把主人和服役者的行动逐项写明，两条附证据此重写。第 194 段说，意识为自己的整个存在而恐惧。"
            "动摇的是它里面原来固定的一切，第 196 段由此区分一般的赋形和局部的技能。第 197 段的「对我们」限定了"
            "形式和自为存在的同一在何处得以把握。下表沿用通行段号和 GW 第九卷的页码。", "",
+           "## 黑格尔《法哲学原理》", "",
+           "[§§278–284](systems/Hegel.md)从国家职能在整体中的地位转入主权、君主的个人形态、出生和世袭，继而谈赦免、商议与责任。"
+           "早先的命题把这段论证换成了三人投票、数列排序和报告的编码。"
+           "现行证明在由人格说到具体的人、由直接性说到自然性之处标明各自要用的前提。", "",
+           "[§§309–311](notes/entries/06-GPR.md#1408)说明受派代表怎样兼有本业知识和商议公共利益的职责。"
+           "[§§333–334](notes/Hegel-editions.md#国家之间的争执与和平的可能)分别说明仲裁所赖的同意和未达协议时裁决的途径。"
+           "第 347 节谈一个民族与一个时代的关系。第 352 节已经列定四项原则，第 353 节才逐项交代。"
+           "旧式另设的第五项已撤去。末段的命题现以第 360 节的和解以及同一真理如何呈现为据。", "",
            "## 维勒曼《道德相对主义的基础》", "",
            "维勒曼在第 1 页问，多种道德能否各在当地有效。第 2–3 页说明，风习可以有共同的道德题材，"
            "人们却未必能对一项具体选择形成意见。第 74 页暂许读者已经理解当地各种做法。"

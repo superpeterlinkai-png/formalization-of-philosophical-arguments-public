@@ -989,34 +989,35 @@ theorem acquired_then_contracted {start : Holding A} (vacant : start.title = non
     fun known => possession_insufficient tr sell different (public_adjudication.mp known),
     caseLaw.2.2⟩
 
--- §§321、331–333。缔约双方都有义务，并无共同裁判者时，合意给不出履行事实。
--- 复用 §75 关于双方共同意志的限制，不把国家等同于个人。
-def PactKept (d : Pact A) (acts : A → Prop) := acts d.seller ∧ acts d.buyer
+/-- §333. The general prescription can remain in force while
+    the relation conforming to the treaties gives way. -/
+theorem treaty (ought conforms : X → Prop) (before after : X)
+    (rule : ∀ x, ought x) (observed : conforms before)
+    (lapse : ¬ conforms after) :
+    (ought before ∧ conforms before) ∧ (ought after ∧ ¬ conforms after) :=
+  ⟨⟨rule before, observed⟩,rule after,lapse⟩
 
-theorem sovereignty_gap {d : Pact A} {third : A} (treaty : Agreed d)
-    (noCommon : ¬ d.consents third) (two : d.seller ≠ d.buyer) :
-    (¬ ∀ i, d.consents i) ∧
-    ∃ performs : A → Prop, performs d.seller ∧ ¬ PactKept d performs :=
-  ⟨(agreement_is_particular treaty noCommon).2.2,
-    fun i => i = d.seller, rfl, fun h => two h.2.symm⟩
+/-- §347. The right in question is the one Hegel claims on
+    behalf of a people as bearer of the present stage. -/
+theorem stage_bearer (carries entitled : A → Prop)
+    (standing : ∀ a, carries a → entitled a)
+    (exclusion : ∀ a, carries a → ∀ b, b ≠ a → ¬ entitled b) :
+    ∀ a b, carries a → carries b → b = a := by
+  intro a b h k
+  apply Classical.byContradiction
+  intro other
+  exact exclusion a h b other (standing b k)
 
--- §§340–347。区分权势与世界历史的评判。若每民族只承担一个原则，
--- 且不同年代由不同原则界定，则同一民族不能两次担任这一意义的代表。
-def Bears (national : A → X) (epoch : Y → X) (a : A) (t : Y) :=
-  national a = epoch t
+/-- §§342–343. Spirit makes its earlier grasp of itself an object. -/
+theorem grasping_anew (completed : X → Prop) (grasps higher : X → X → Prop)
+    (again : ∀ x, completed x → ∃ y, grasps y x)
+    (advance : ∀ y x, grasps y x → higher y x) :
+    ∀ x, completed x → ∃ y, grasps y x ∧ higher y x := by
+  intro x h
+  obtain ⟨y,k⟩ := again x h
+  exact ⟨y,k,advance y x k⟩
 
-theorem one_epoch {national : A → X} {epoch : Y → X}
-    (distinguish : ∀ i j, epoch i = epoch j → i = j) {a : A} {i j : Y}
-    (first : Bears national epoch a i) (second : Bears national epoch a j) : i = j :=
-  distinguish i j (first.symm.trans second)
-
-theorem power_not_criterion {national : A → X} {epoch : Y → X} {power : Y → Z}
-    (distinguish : ∀ i j, epoch i = epoch j → i = j) {i j : Y} {a : A}
-    (first : Bears national epoch a i) (two : i ≠ j) (equalForce : power i = power j) :
-    ¬ Expresses power (Bears national epoch a) :=
-  lost_distinction equalForce first (fun second => two (one_epoch distinguish first second))
-
--- §§352–359：从精神原则推到四个历史王国及其民族归属，未由 one_epoch 推出。
+-- §360。以下分别检验国家和宗教的呈现能否保留同一内容。
 -- §360（初印本 354–355，PDF 379–380）。若国家与宗教各自呈现同一内容，
 -- 沿各自呈现交替连接的事例，不能改变该内容。给出反向构造以检验这一强假设。
 inductive Connected (state : X → Y) (faith : X → Z) : X → X → Prop where
@@ -1038,18 +1039,17 @@ theorem common_truth {state : X → Y} {faith : X → Z} {truth : X → Prop} :
     exact ⟨expresses_iff.mpr fun a b eq => h a b (.civil eq),
            expresses_iff.mpr fun a b eq => h a b (.religious eq)⟩
 
--- 一个贯穿性必要条件。若契约前后占有未变，以占有作国家唯一信息，
--- 再丰富的宗教表象也不能令所有权在两种呈现中各自都可确定。
--- 这只检验同一内容的读法，并不把 §360 的真理缩减为所有权。
-theorem civil_distinction_required {h k : Holding A} {d : Pact A}
-    (tr : Transfer h d k) (held : h.hands = some d.seller) (two : d.seller ≠ d.buyer)
-    (faith : Holding A → Z) :
-    ¬ ∀ owner : A, ∀ x y : Holding A, Connected Holding.hands faith x y →
-      x.title = some owner → y.title = some owner := by
-  intro all
-  exact possession_insufficient tr held two fun owner =>
-    (common_truth (state := Holding.hands) (faith := faith)
-      (truth := fun x => x.title = some owner) |>.mpr (all owner)).1
+/-- §§359–360. The temporal realm comes to rational law, the spiritual
+    realm moves into worldly existence. Hegel takes this process to
+    yield objective reconciliation and the state as actuality of reason. -/
+theorem reconciliation (worldly lawful reconciled actual : X → Prop)
+    (overcome : ∀ x, worldly x → lawful x → reconciled x)
+    (state : ∀ x, reconciled x → actual x) :
+    ∀ x, worldly x → lawful x → reconciled x ∧ actual x := by
+  intro x h k
+  have r := overcome x h k
+  have a := state x r
+  exact ⟨r,a⟩
 
 end PhilosophyLean.RightDevelopment
 
@@ -5982,131 +5982,131 @@ theorem office_and_sale {h : Holding A} {fit : A → Prop} {a b : A}
   exact ⟨fun eq => bar (eq ▸ skilled),d,rfl,⟨trivial,trivial,trivial⟩,trivial,
     ⟨_,tr⟩,fun all => bar (all _ tr b rfl)⟩
 
--- §§273、279。唯一的决定结果同能独自决定结果的个人。
--- 若全体可能的意见配置均可取，则有不同可能结果的决定至多有一个
--- 这种个人。这个结论不包含存在性。
-def Controls (result : (A → Bool) → Bool) (i : A) :=
-  ∀ p q, p i = q i → result p = result q
+/-- §278. The dependence of an office on the whole is at stake even
+    when its concrete exercise has been assigned to an individual.
+    The two exclusions in this description concern the standing of
+    the office, not an official's discretion on a particular occasion. -/
+def InternalSovereignty (office : A → Prop)
+    (independent privateWill : A → Prop) :=
+  ∀ i, office i → ¬ independent i ∧ ¬ privateWill i
 
-theorem at_most_one [DecidableEq A] {result : (A → Bool) → Bool}
-    {p q : A → Bool} (varies : result p ≠ result q)
-    {i j : A} (x : Controls result i) (y : Controls result j) : i = j := by
-  by_cases eq : j = i
-  · exact eq.symm
-  let mix := fun k => if k = i then p i else q k
-  exact False.elim (varies ((x p mix (by simp [mix])).trans (y mix q (by simp [mix,eq]))))
-
-def majority (p : Three → Bool) :=
-  (p .first && p .second) || (p .first && p .third) || (p .second && p .third)
-
-theorem one_result :
-    (∀ b, majority (fun _ => b) = b) ∧
-    (∀ p, ∃ b, majority p = b ∧ ∀ c, majority p = c → b = c) ∧
-    ¬ ∃ i, Controls majority i := by
-  refine ⟨fun b => by cases b <;> rfl,fun p => ⟨_,rfl,fun _ eq => eq⟩,?_⟩
-  rintro ⟨i,controls⟩
-  let except : Three → Three → Bool
-    | .first,.first | .second,.second | .third,.third => false
-    | _,_ => true
-  have e := controls (fun _ => false) (except i) (by cases i <;> rfl)
-  have two : majority (except i) = true := by cases i <;> rfl
-  exact Bool.noConfusion (e.trans two)
-
--- §§280–281。序位由预先选定的规则赋给有资格者。至少一人有
--- 资格时，在自然数序位上选出首位不需预设继承人存在或唯一。
-def FirstInLine (eligible : A → Prop) (rank : A → Nat) (a : A) :=
-  eligible a ∧ ∀ b, eligible b → rank a ≤ rank b
-
-theorem succession (eligible : A → Prop) (rank : A → Nat) (some : ∃ a, eligible a) :
-    ∃ a, FirstInLine eligible rank a := by
-  have descent : ∀ n, (∃ a, eligible a ∧ rank a = n) → ∃ a, FirstInLine eligible rank a := by
-    intro n
-    induction n using Nat.strongInductionOn with
-    | ind n ih =>
-      rintro ⟨a,ha,rfl⟩
-      by_cases smaller : ∃ b, eligible b ∧ rank b < rank a
-      · obtain ⟨b,hb,less⟩ := smaller
-        exact ih (rank b) less ⟨b,hb,rfl⟩
-      · exact ⟨a,ha,fun b hb => Nat.le_of_not_gt (fun lt => smaller ⟨b,hb,lt⟩)⟩
-  obtain ⟨a,ha⟩ := some
-  exact descent (rank a) ⟨a,ha,rfl⟩
-
-theorem succession_ties {eligible : A → Prop} {rank : A → Nat} {a : A}
-    (first : FirstInLine eligible rank a) :
-    (∀ b, FirstInLine eligible rank b → b = a) ↔
-      ∀ b, eligible b → rank b = rank a → b = a := by
+theorem public_functions (office independent privateWill : A → Prop) :
+    InternalSovereignty office independent privateWill ↔
+    (∀ i, office i → ¬ independent i) ∧ (∀ i, office i → ¬ privateWill i) := by
   constructor
-  · exact fun only b hb same => only b ⟨hb,fun c hc => same ▸ first.2 c hc⟩
-  · exact fun noTie b h => noTie b h.1 (Nat.le_antisymm (h.2 _ first.1) (first.2 _ h.1))
-
--- 同一套唯一性检验也适用于完全不同的排序。若以排除争位为
--- 惟一标准，仅凭它选不出哪一项排序才是正当的。
-theorem opposed_orders :
-    let rank₁ := fun i : Bool => if i then 1 else 0
-    let rank₂ := fun i : Bool => if i then 0 else 1
-    let eligible := fun _ : Bool => True
-    (∀ i, FirstInLine eligible rank₁ i ↔ i = false) ∧
-      (∀ i, FirstInLine eligible rank₂ i ↔ i = true) := by
-  intro rank₁ rank₂ eligible
-  constructor
-  · intro i
+  · intro h
     constructor
-    · intro h
-      have e := h.2 false trivial
-      cases i
-      · rfl
-      · exact False.elim (Nat.not_succ_le_zero 0 e)
-    · rintro rfl
-      exact ⟨trivial,fun _ _ => Nat.zero_le _⟩
-  · intro i
+    · exact fun i u => (h i u).1
+    · exact fun i u => (h i u).2
+  · rintro ⟨h,k⟩ i u
     constructor
-    · intro h
-      have e := h.2 true trivial
-      cases i
-      · exact False.elim (Nat.not_succ_le_zero 0 e)
-      · rfl
-    · rintro rfl
-      exact ⟨trivial,fun _ _ => Nat.zero_le _⟩
+    · exact h i u
+    · exact k i u
 
--- §282。把赦免只读为免除本次追究。保持事实与当下后果的分别。
--- 若允许其中一件实有行为获赦，而另有未犯者，当下是否追究
--- 就不能充分辨明是否有该行为。
-theorem pardon {act pardoned : X → Prop} (case₁ : ∃ x, act x ∧ pardoned x)
-    (case₂ : ∃ y, ¬ act y) :
-    ¬ Expresses (fun x => act x ∧ ¬ pardoned x) act := by
-  obtain ⟨x,hx,yes⟩ := case₁
-  obtain ⟨y,hy⟩ := case₂
-  exact lost_distinction (a := x) (b := y)
-    (propext ⟨fun h => False.elim (h.2 yes),fun h => False.elim (hy h.1)⟩) hx hy
+/-- §279. The subjectivity of the final decision and its separate,
+    personal embodiment are two steps. The latter is a premise Hegel
+    uses in identifying the individual monarch. -/
+theorem decisive_subject (decisive personal : X → Prop)
+    (embodies : A → X → Prop)
+    (decision : ∃ m, decisive m)
+    (subjectivity : ∀ m, decisive m → personal m)
+    (individual : ∀ m, personal m → ∃ a, embodies a m) :
+    ∃ a m, decisive m ∧ personal m ∧ embodies a m := by
+  obtain ⟨m,h⟩ := decision
+  have s := subjectivity m h
+  obtain ⟨a,k⟩ := individual m s
+  exact ⟨a,m,h,s,k⟩
 
--- §§283–285。若决断者可从两个报告人中任取一名，能辨明客观
--- 根据的最低条件取决于报告人姓名是否随报告保留。
-def Report (brief : Bool → X → Y) (w : Bool × X) := brief w.1 w.2
+/-- §280. Hegel describes this transition as speculative.
+    The last step records his specification of natural immediacy
+    as determination by birth. -/
+theorem birth (monarch immediate natural byBirth : A → Prop)
+    (simple : ∀ a, monarch a → immediate a)
+    (nature : ∀ a, immediate a → natural a)
+    (designation : ∀ a, natural a → byBirth a) :
+    ∀ a, monarch a → byBirth a := by
+  intro a h
+  have i := simple a h
+  have n := nature a i
+  have b := designation a n
+  exact b
 
-theorem named_advice (brief : Bool → X → Y) (grounds : X → Z) :
-    Discerns (fun w => (w.1,Report brief w)) (fun w => grounds w.2) ↔
-      ∀ i, Discerns (brief i) grounds := by
-  rw [discerning_iff]
+/-- §281. A vacancy, a fixed succession, and the resulting exclusion
+    of factional competition for the throne. The implication in the
+    second premise is Hegel's claim about this consequence. -/
+theorem vacancy (vacant fixed rivalry : X → Prop)
+    (succession : ∀ x, vacant x → fixed x)
+    (effect : ∀ x, vacant x → fixed x → ¬ rivalry x) :
+    ¬ ∃ x, vacant x ∧ rivalry x := by
+  rintro ⟨x,v,r⟩
+  exact effect x v (succession x v) r
+
+/-- §281 remark. For an argument invoking public welfare, Hegel
+    distinguishes the end invoked from the middle terms by which
+    a particular conclusion is reached. The alternative middle
+    terms and their results are given, not generated by the proof. -/
+def Consequence (admissible : X → Prop)
+    (yields : X → A → Prop) (a : A) :=
+  ∃ m, admissible m ∧ yields m a
+
+theorem different_consequences (admissible : X → Prop)
+    (yields : X → A → Prop)
+    (heredity : A)
+    (caseFor : Consequence admissible yields heredity)
+    (other : ∃ m a, admissible m ∧ yields m a ∧ a ≠ heredity) :
+    Consequence admissible yields heredity ∧
+    ¬ ∀ a, Consequence admissible yields a → a = heredity := by
+  obtain ⟨m,a,h,k,d⟩ := other
+  refine ⟨caseFor,?_⟩
+  intro unique
+  exact d (unique a ⟨m,h,k⟩)
+
+/-- §282. Trace the attribution of the power of pardon.
+    The premise about undoing names the power of spirit as
+    exercised through forgiving and forgetting. -/
+theorem right_of_pardon (sovereign undo pardon : A → Prop)
+    (manifest : ∀ a, sovereign a → undo a)
+    (exercise : ∀ a, undo a → pardon a)
+    (prerogative : ∀ a, undo a → sovereign a) :
+    (∀ a, sovereign a → pardon a) ∧
+    (∀ a, ¬ sovereign a → ¬ undo a) := by
   constructor
-  · exact fun all i => (discerning_iff _ _).mpr fun x y eq =>
-      all (i,x) (i,y) (Prod.ext rfl eq)
-  · rintro each ⟨i,x⟩ ⟨j,y⟩ eq
-    have same : i = j := congrArg Prod.fst eq
-    subst j
-    exact (discerning_iff _ _).mp (each i) x y (congrArg Prod.snd eq)
+  · intro a h
+    exact exercise a (manifest a h)
+  · intro a h u
+    exact h (prerogative a u)
 
-theorem anonymous_advice :
-    let brief := fun i x : Bool => if i then !x else x
-    let grounds := fun w : Bool × Bool => w.2
-    Discerns (fun w => (w.1,Report brief w)) grounds ∧ ¬ Discerns (Report brief) grounds := by
-  intro brief grounds
-  refine ⟨(named_advice brief id).mpr ?_,?_⟩
-  · intro i
-    rw [discerning_iff]
-    intro x y eq
-    cases i <;> cases x <;> cases y <;> first | rfl | contradiction
-  · intro seen
-    exact Bool.noConfusion ((discerning_iff _ _).mp seen (true,false) (false,true) rfl)
+/-- §§283–284. Advisers lay before the monarch the matter for
+    decision together with its objective grounds. Here the relation
+    'submitted' records a particular officer and a particular case.
+    The responsibility in question attaches to the objective part. -/
+theorem advice (submitted objective accountable : A → X → Prop)
+    (brief : ∀ a x, submitted a x → objective a x)
+    (answer : ∀ a x, objective a x → accountable a x) :
+    ∀ x, (∃ a, submitted a x) →
+      ∃ a, submitted a x ∧ objective a x ∧ accountable a x := by
+  intro x reports
+  obtain ⟨a,h⟩ := reports
+  have o := brief a x h
+  exact ⟨a,h,o,answer a x o⟩
+
+/-- §284. Hegel restricts this accountability to the advisory
+    bodies and persons. The role of making the final decision as
+    such is outside the advisory role. The formula is about those
+    capacities, even where the same person does other things.
+    It records the constitutional argument as Hegel gives it. -/
+theorem final_capacity (advisory accountable : A → Prop)
+    (finalRole : A)
+    (limit : ∀ a, accountable a → advisory a)
+    (distinct : ¬ advisory finalRole) :
+    ¬ accountable finalRole ∧
+    ∀ a, accountable a → a ≠ finalRole := by
+  have exempt : ¬ accountable finalRole := by
+    intro h
+    exact distinct (limit finalRole h)
+  refine ⟨exempt,?_⟩
+  intro a h equal
+  exact exempt (equal ▸ h)
 
 end PhilosophyLean.RightDevelopment.Constitution
 
@@ -6505,17 +6505,20 @@ end PhilosophyLean.Spirit.Passage
 
 namespace PhilosophyLean.RightDevelopment.LastPart
 
-/-- §§291–295. A file records eligibility, not which of two qualified people is appointed. -/
+/-- §§291–292. The proof of fitness can qualify more than one candidate
+    for the same office. Fix the person appointed to that office. -/
+theorem another_qualified {A : Type} (fit : A → Prop) (named : A)
+    (several : ∃ x y, fit x ∧ fit y ∧ x ≠ y) : ∃ z, fit z ∧ z ≠ named := by
+  obtain ⟨x,y,h,k,d⟩ := several
+  by_cases e : x = named
+  · exact ⟨y,k,fun f => d (e.trans f.symm)⟩
+  · exact ⟨x,h,e⟩
+
+/-- The information test used below concerns a specified act of an official. -/
 def Determines {W A B : Type} (record : W → A) (fact : W → B) :=
   ∀ x y, record x = record y → fact x = fact y
 
-theorem appointment (eligible : Bool → Prop) (a : eligible true) (b : eligible false) :
-    (∀ x : Bool, eligible x) ∧ ¬ Determines (fun _ : Bool => eligible) id := by
-  constructor
-  · intro x; cases x <;> assumption
-  · intro d; exact Bool.noConfusion (d true false rfl)
-
-/-- A complementary local check is needed exactly on cases the upper office conflates. -/
+/-- §295. Here the question of coverage is restricted to one fact about conduct. -/
 theorem local_check {W A B C : Type} (up : W → A) (localView : W → B) (fact : W → C) :
     Determines (fun x => (up x, localView x)) fact ↔
       ∀ x y, up x = up y → fact x ≠ fact y → localView x ≠ localView y := by
@@ -6526,73 +6529,70 @@ theorem local_check {W A B C : Type} (up : W → A) (localView : W → B) (fact 
     intro n
     exact h x y (congrArg Prod.fst e) n (congrArg Prod.snd e)
 
-theorem partial_reports :
-    ¬ Determines (@Prod.fst Bool Bool) id ∧ ¬ Determines (@Prod.snd Bool Bool) id ∧
-    Determines (fun x : Bool × Bool => (x.1,x.2)) id := by
-  refine ⟨fun h => ?_, fun h => ?_, fun _ _ e => e⟩
-  · exact Bool.noConfusion (congrArg Prod.snd (h (true,true) (true,false) rfl))
-  · exact Bool.noConfusion (congrArg Prod.fst (h (true,true) (false,true) rfl))
+/-- §295. What a local body must distinguish when supervision misses a detail. -/
+theorem individual_conduct {W A B C : Type} (up : W → A) (town : W → B) (act : W → C)
+    (cover : Determines (fun w => (up w, town w)) act)
+    (gap : ∃ x y, up x = up y ∧ act x ≠ act y) :
+    ∃ x y, up x = up y ∧ act x ≠ act y ∧ town x ≠ town y := by
+  obtain ⟨x,y,e,d⟩ := gap
+  exact ⟨x,y,e,d,(local_check up town act).mp cover x y e d⟩
 
-/-- §§308–311. Presence of every sphere does not fix how a representative must vote. -/
-def Present {A S : Type} (sphere : A → S) (seat : A → Prop) :=
-  ∀ s, ∃ a, seat a ∧ sphere a = s
+/-- §§309–311. The same deputy brings knowledge of the particular sphere
+    and is charged with deliberating on the common interest. -/
+theorem deputy {S A : Type} (sent familiar : S → A → Prop) (common : A → Prop)
+    (seats : ∀ s, ∃ a, sent s a)
+    (knowledge : ∀ s a, sent s a → familiar s a)
+    (task : ∀ s a, sent s a → common a) :
+    ∀ s, ∃ a, sent s a ∧ familiar s a ∧ common a := by
+  intro s
+  obtain ⟨a,h⟩ := seats s
+  exact ⟨a,h,knowledge s a h,task s a h⟩
 
-theorem present_without_mandate :
-    ∃ (sphere : Bool → Bool) (seat : Bool → Prop) (wish vote : Bool → Bool),
-    Present sphere seat ∧ ∀ a, seat a → vote a ≠ wish (sphere a) := by
-  refine ⟨id, fun _ => True, id, Bool.not, fun s => ⟨s,trivial,rfl⟩, ?_⟩
-  intro a _; cases a <;> decide
+/-- §319 remark. The ground on which the spark falls affects its danger. -/
+theorem spark {G D : Type} (danger : G → D) (powder earth : G)
+    (differs : danger powder ≠ danger earth) : ¬ ∃ d, ∀ g, danger g = d := by
+  rintro ⟨d,h⟩
+  exact differs ((h powder).trans (h earth).symm)
 
-/-- §§316–319. Publicity records an utterance. Same utterance, distinct reception. -/
-theorem reception :
-    ¬ Determines (@Prod.fst Bool Bool) (fun x => x.1 && x.2) := by
-  intro h
-  exact Bool.noConfusion (h (true,true) (true,false) rfl)
+/-- §324 remark. The particular thing sacrificed is itself at issue. -/
+theorem sacrifice {A : Type} (atStake taken kept : A → Prop)
+    (cost : ∀ x, taken x → ¬ kept x) (loss : ∃ x, atStake x ∧ taken x) :
+    ¬ ∀ x, atStake x → kept x := by
+  obtain ⟨x,h,k⟩ := loss
+  exact fun all => cost x k (all x h)
 
-/-- §§324,337. Universal transience is compatible with the absence of concrete injury. -/
-theorem finitude :
-    ∃ (ends : Nat → Nat → Prop) (harmed : Nat → Prop),
-    (∀ x, ∃ t, ends x t) ∧ (∀ x, ¬ harmed x) := by
-  exact ⟨fun x t => x < t, fun _ => False, fun x => ⟨x+1, Nat.lt_succ_self _⟩, fun _ h => h⟩
+/-- §§333–334. Consent to arbitration is a particular accord.
+    The restriction on ways of deciding the dispute is stated separately. -/
+theorem means_of_decision {O : Type} (openTo agreed decided war : O → Prop)
+    (consent arbitration : Prop) (requiresConsent : arbitration → consent)
+    (refusal : ¬ consent)
+    (only : ∀ o, openTo o → ¬ agreed o → decided o → war o)
+    (possible : ∃ o, openTo o ∧ ¬ agreed o ∧ decided o) :
+    ¬ arbitration ∧ ∃ o, openTo o ∧ ¬ agreed o ∧ decided o ∧ war o := by
+  obtain ⟨o,h,k,d⟩ := possible
+  exact ⟨fun a => refusal (requiresConsent a),o,h,k,d,only o h k d⟩
 
-/-- §§333–334. No agreement or compulsory court. The dispute may remain unresolved. -/
-theorem suspended_dispute :
-    ∃ (agrees court decides : Nat → Prop),
-    (∀ t, decides t → agrees t ∨ court t) ∧
-    (∀ t, ¬ agrees t ∧ ¬ court t) ∧ ¬ (∃ t, decides t) := by
-  refine ⟨fun _ => False, fun _ => False, fun _ => False, fun _ h => False.elim h,
-    fun _ => ⟨id,id⟩, ?_⟩
-  rintro ⟨_,h⟩; exact h
+/-- §§346–347. This reading takes distinct epochs to have distinct principles. -/
+theorem once_in_history {N E P : Type} (carries : N → E → Prop) (p : E → P)
+    (single : ∀ n i j, carries n i → carries n j → p i = p j)
+    (stages : ∀ i j, p i = p j → i = j) :
+    ∀ n i j, carries n i → carries n j → i = j :=
+  fun n i j h k => stages i j (single n i j h k)
 
-/-- §§346–354. Grant a distinct principle per epoch and a single principle per people.
-Even adding the four recorded stages in order leaves the length of history open. -/
-def FirstFour {A : Type} (f : Nat → A) (a b c d : A) : Prop :=
-  f 0 = a ∧ f 1 = b ∧ f 2 = c ∧ f 3 = d
+/-- §353. The fourth principle presupposes an opposition from which spirit returns. -/
+theorem fourth_principle {S : Type} (fourth : S → Prop) (returns : S → S → Prop)
+    (opposition : S → Prop) (x : S)
+    (path : ∀ s, fourth s → ∃ t, returns s t)
+    (fromWhere : ∀ s t, returns s t → opposition t) (h : fourth x) :
+    ∃ t, opposition t ∧ returns x t := by
+  obtain ⟨t,k⟩ := path x h
+  exact ⟨t,fromWhere x t k,k⟩
 
-theorem fifth_possible :
-    ∃ principle : Nat → Nat, FirstFour principle 0 1 2 3 ∧
-     (∀ i j, principle i = principle j → i = j) ∧
-     (∀ i, i < 4 → principle 4 ≠ principle i) := by
-  exact ⟨id, ⟨rfl,rfl,rfl,rfl⟩, fun _ _ h => h, fun _ h => Ne.symm (Nat.ne_of_lt h)⟩
-
-/-- If the four forms are exhaustive, no fifth distinct stage is possible. -/
-theorem exhaustion {A : Type} (f : Nat → A) (a b c d : A)
-    (initial : FirstFour f a b c d)
-    (closed : ∀ x, x = a ∨ x = b ∨ x = c ∨ x = d) :
-    ∃ i, i < 4 ∧ f 4 = f i := by
-  rcases initial with ⟨rfl,rfl,rfl,rfl⟩
-  rcases closed (f 4) with h|h|h|h
-  · exact ⟨0, by decide, h⟩
-  · exact ⟨1, by decide, h⟩
-  · exact ⟨2, by decide, h⟩
-  · exact ⟨3, by decide, h⟩
-
-/-- The ordinal pattern survives a change of the names of its bearers. -/
-theorem relabel {A B : Type} (f : Nat → A) (g : A → B) (a b c d : A)
-    (initial : FirstFour f a b c d) :
-    FirstFour (g ∘ f) (g a) (g b) (g c) (g d) := by
-  rcases initial with ⟨rfl,rfl,rfl,rfl⟩
-  exact ⟨rfl,rfl,rfl,rfl⟩
+/-- §360. The one truth is presented in distinct forms. -/
+theorem forms_of_truth {T : Type} (actual represented understood : T → Prop)
+    (t : T) (state : actual t) (religion : represented t) (science : understood t) :
+    ∃ u, actual u ∧ represented u ∧ understood u :=
+  ⟨t,state,religion,science⟩
 
 end PhilosophyLean.RightDevelopment.LastPart
 
@@ -6983,16 +6983,16 @@ theorem reception (message : A) (receptive : B → Prop) {u v : B}
   have h := (danger_in_context v (fun a b => a = message ∧ receptive b)).mp read
   exact no ((h message u).mp ⟨rfl,yes⟩).2
 
-/- §320. The old majority example becomes a failure of identification
-even where a common verdict is both unanimous and correct on observations. -/
-theorem consensus (ruler : Three) (good : X → Bool) :
-    (∀ x, majority (fun _ => good x) = (fun _ : Three => good x) ruler) ∧
-    ∃ p : Three → Bool, majority p ≠ p ruler := by
-  refine ⟨fun x => one_result.1 _,?_⟩
-  apply Classical.byContradiction
-  intro no
-  have h (p : Three → Bool) : majority p = p ruler :=
-    Classical.byContradiction (fun ne => no ⟨p,ne⟩)
-  exact one_result.2.2 ⟨ruler,fun p q eq => (h p).trans (eq.trans (h q).symm)⟩
+/-- §320 returns to §279. In the moment of final decision, the subjectivity
+    identified with the substantial will takes a personal form. -/
+theorem princely_power (united personal : X → Prop)
+    (embodies : A → X → Prop)
+    (decision : ∃ m, united m)
+    (asSubject : ∀ m, united m → personal m)
+    (asPerson : ∀ m, personal m → ∃ a, embodies a m) :
+    ∃ a m, embodies a m ∧ united m := by
+  obtain ⟨a,m,h,_,k⟩ :=
+    decisive_subject united personal embodies decision asSubject asPerson
+  exact ⟨a,m,k,h⟩
 
 end PhilosophyLean.RightDevelopment.Deputation

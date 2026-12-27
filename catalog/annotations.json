@@ -27,10 +27,6 @@
     "original": "∀(A, X : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(x : X) . [need : A → X → Prop ≔ λ(i : A) (y : X) . i = a ∧ y = x] [make : A → X → Prop ≔ λ(i : A) (y : X) . i = b ∧ y = x] [h : Holding(A) ≔ mk(some(b), some(b))] [permitted : A → A → X → Prop ≔ λ(i, x′ : A) (x′′ : X) . title(h) = some(i)] Adjudicates(title) ∧ Supplied(need, make, a) ∧ ¬Accessible(need, make, permitted, a))",
     "formula": "∀(A, X : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(x : X) . [need : A → X → Prop ≔ λ(i : A) (y : X) . i = a ∧ y = x] [make : A → X → Prop ≔ λ(i : A) (y : X) . i = b ∧ y = x] [h : Holding(A) ≔ mk(some(b), some(b))] [permitted : A → A → X → Prop ≔ λ(i, x′ : A) (x′′ : X) . title(h) = some(i)] Adjudicates(title[A:=A]) ∧ Supplied(need, make, a) ∧ ¬Accessible(need, make, permitted, a))"
   },
-  "PhilosophyLean.RightDevelopment.LastPart.partial_reports": {
-    "original": "¬Determines(π₁, id) ∧ ¬Determines(π₂, id) ∧ Determines(λ(x : 𝔹 × 𝔹) . ⟨π₁(x), π₂(x)⟩, id)",
-    "formula": "¬Determines((π₁ : 𝔹 × 𝔹 → 𝔹), id) ∧ ¬Determines((π₂ : 𝔹 × 𝔹 → 𝔹), id) ∧ Determines(λ(x : 𝔹 × 𝔹) . ⟨π₁(x), π₂(x)⟩, id)"
-  },
   "PhilosophyLean.RightDevelopment.acquired_then_contracted": {
     "original": "∀(A, X : 𝒰) (start : Holding(A)) . title(start) = none ⟶ (∀(w : Will(A, X)) (thing : X) (visible : Prop) . visible ⟶ (∀(d : Pact(A)) . self(w) = seller(d) ⟶ Agreed(d) ⟶ alienable(d) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(h, k : Holding(A)) . Acquisition(start, determine(abstractFrom(w), thing), thing, visible, h) ∧ Transfer(h, d, k) ∧ Claim(k, seller(d)) ∧ Claim(k, buyer(d)) ∧ ¬Adjudicates(hands) ∧ Adjudicates(title))))",
     "formula": "∀(A, X : 𝒰) (start : Holding(A)) . title(start) = none ⟶ (∀(w : Will(A, X)) (thing : X) (visible : Prop) . visible ⟶ (∀(d : Pact(A)) . self(w) = seller(d) ⟶ Agreed(d) ⟶ alienable(d) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(h, k : Holding(A)) . Acquisition(start, determine(abstractFrom(w), thing), thing, visible, h) ∧ Transfer(h, d, k) ∧ Claim(k, seller(d)) ∧ Claim(k, buyer(d)) ∧ ¬Adjudicates(hands[A:=A]) ∧ Adjudicates(title[A:=A]))))"

@@ -6,6 +6,12 @@
 
 第 175 段用满足离不开所取消的对象，说明欲望和对象都会再生。第 190 段说明主人的享用经过服役者的加工。第 191 段把主人和服役者的行动逐项写明，两条附证据此重写。第 194 段说，意识为自己的整个存在而恐惧。动摇的是它里面原来固定的一切，第 196 段由此区分一般的赋形和局部的技能。第 197 段的「对我们」限定了形式和自为存在的同一在何处得以把握。下表沿用通行段号和 GW 第九卷的页码。
 
+## 黑格尔《法哲学原理》
+
+[§§278–284](systems/Hegel.md)从国家职能在整体中的地位转入主权、君主的个人形态、出生和世袭，继而谈赦免、商议与责任。早先的命题把这段论证换成了三人投票、数列排序和报告的编码。现行证明在由人格说到具体的人、由直接性说到自然性之处标明各自要用的前提。
+
+[§§309–311](notes/entries/06-GPR.md#1408)说明受派代表怎样兼有本业知识和商议公共利益的职责。[§§333–334](notes/Hegel-editions.md#国家之间的争执与和平的可能)分别说明仲裁所赖的同意和未达协议时裁决的途径。第 347 节谈一个民族与一个时代的关系。第 352 节已经列定四项原则，第 353 节才逐项交代。旧式另设的第五项已撤去。末段的命题现以第 360 节的和解以及同一真理如何呈现为据。
+
 ## 维勒曼《道德相对主义的基础》
 
 维勒曼在第 1 页问，多种道德能否各在当地有效。第 2–3 页说明，风习可以有共同的道德题材，人们却未必能对一项具体选择形成意见。第 74 页暂许读者已经理解当地各种做法。批评若诉诸当事人当时能采取的其他做法，便在当地生活的脉络中展开。第 76 页承认实践上的分歧，接着辨认许可判断中「对我们」的所指。
@@ -62,6 +68,28 @@
 | 0829 | 《精神现象学》IV B, ¶199, GW 9, 117–118 | [思维中的自由与依附处境](notes/entries/04-PhG.md#0829) | [`stoic_freedom`](PhilosophyLean/HegelSpiritRight.lean#L289) |
 | 0931 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少服役的约束](notes/entries/04-PhG.md#0931) | [`fear_alone_is_formal`](PhilosophyLean/HegelSpiritRight.lean#L4069) |
 | 0932 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少赋形时的恐惧](notes/entries/04-PhG.md#0932) | [`fear_without_formation`](PhilosophyLean/HegelSpiritRight.lean#L4073) |
+| 1395 | 《法哲学原理》§278, pp. 283–285 | [各项国家职能与对内主权](notes/entries/06-GPR.md#1395) | [`public_functions`](PhilosophyLean/HegelSpiritRight.lean#L5993) |
+| 1396 | 《法哲学原理》§279, p. 285 | [最后决定的主体和它的个人形态](notes/entries/06-GPR.md#1396) | [`decisive_subject`](PhilosophyLean/HegelSpiritRight.lean#L6009) |
+| 1397 | 《法哲学原理》§280, pp. 290–291 | [从直接的个别性到出生](notes/entries/06-GPR.md#1397) | [`birth`](PhilosophyLean/HegelSpiritRight.lean#L6023) |
+| 1398 | 《法哲学原理》§281 and remark, pp. 291–292 | [王位空缺时预定继承次序的作用](notes/entries/06-GPR.md#1398) | [`vacancy`](PhilosophyLean/HegelSpiritRight.lean#L6037) |
+| 1399 | 《法哲学原理》§281 remark, p. 292 | [从人民福祉作推论时所用的中项](notes/entries/06-GPR.md#1399) | [`different_consequences`](PhilosophyLean/HegelSpiritRight.lean#L6052) |
+| 1400 | 《法哲学原理》§282, pp. 293–294 | [主权与赦免权](notes/entries/06-GPR.md#1400) | [`right_of_pardon`](PhilosophyLean/HegelSpiritRight.lean#L6067) |
+| 1401 | 《法哲学原理》§§283–284, pp. 294–295 | [提出客观根据的商议者](notes/entries/06-GPR.md#1401) | [`advice`](PhilosophyLean/HegelSpiritRight.lean#L6083) |
+| 1402 | 《法哲学原理》§284, p. 295 | [最后决断这一职分的责任范围](notes/entries/06-GPR.md#1402) | [`final_capacity`](PhilosophyLean/HegelSpiritRight.lean#L6098) |
+| 1405 | 《法哲学原理》§§291–292, pp. 300–301 | [几位合格者中的任命](notes/entries/06-GPR.md#1405) | [`another_qualified`](PhilosophyLean/HegelSpiritRight.lean#L6510) |
+| 1407 | 《法哲学原理》§295, pp. 303–304 | [地方监督补及的具体行为](notes/entries/06-GPR.md#1407) | [`individual_conduct`](PhilosophyLean/HegelSpiritRight.lean#L6533) |
+| 1408 | 《法哲学原理》§§309–311, pp. 318–320 | [代表对本业的了解和商议公共事务的职责](notes/entries/06-GPR.md#1408) | [`deputy`](PhilosophyLean/HegelSpiritRight.lean#L6542) |
+| 1409 | 《法哲学原理》§319 remark, p. 328 | [言论的危险与火星落下的地方](notes/entries/06-GPR.md#1409) | [`spark`](PhilosophyLean/HegelSpiritRight.lean#L6552) |
+| 1410 | 《法哲学原理》§324 remark, p. 332 | [以保全生命财产为唯一目的的计算](notes/entries/06-GPR.md#1410) | [`sacrifice`](PhilosophyLean/HegelSpiritRight.lean#L6558) |
+| 1411 | 《法哲学原理》§§333–334, p. 339 | [仲裁所需的同意与争执的可能结局](notes/entries/06-GPR.md#1411) | [`means_of_decision`](PhilosophyLean/HegelSpiritRight.lean#L6566) |
+| 1412 | 《法哲学原理》§§346–347, pp. 346–347 | [一个民族在世界历史中开创时代的次数](notes/entries/06-GPR.md#1412) | [`once_in_history`](PhilosophyLean/HegelSpiritRight.lean#L6576) |
+| 1413 | 《法哲学原理》§§352–354, pp. 349–350 | [第四项原则中的返回](notes/entries/06-GPR.md#1413) | [`fourth_principle`](PhilosophyLean/HegelSpiritRight.lean#L6583) |
+| 1414 | 《法哲学原理》§360, pp. 354–355 | [国家、宗教和科学中同一真理的表现](notes/entries/06-GPR.md#1414) | [`forms_of_truth`](PhilosophyLean/HegelSpiritRight.lean#L6592) |
+| 1435 | 《法哲学原理》§320, p. 329, read with §279, p. 285 | [同实体性意志合一的主体性](notes/entries/06-GPR.md#1435) | [`princely_power`](PhilosophyLean/HegelSpiritRight.lean#L6988) |
+| 1436 | 《法哲学原理》§333, pp. 338–339 | [履约原则与国家间关系的变化](notes/entries/06-GPR.md#1436) | [`treaty`](PhilosophyLean/HegelSpiritRight.lean#L994) |
+| 1437 | 《法哲学原理》§347, pp. 346–347 | [特定阶段的承担者和黑格尔所称的权利](notes/entries/06-GPR.md#1437) | [`stage_bearer`](PhilosophyLean/HegelSpiritRight.lean#L1002) |
+| 1438 | 《法哲学原理》§§342–343, pp. 344–345 | [精神再把握先前的把握](notes/entries/06-GPR.md#1438) | [`grasping_anew`](PhilosophyLean/HegelSpiritRight.lean#L1012) |
+| 1440 | 《法哲学原理》§§359–360, pp. 354–355 | [和解取得客观形态](notes/entries/06-GPR.md#1440) | [`reconciliation`](PhilosophyLean/HegelSpiritRight.lean#L1045) |
 | 3952 | 《道德相对主义的基础》I, p. 2 | [从未想到的做法与形成意见的条件](notes/entries/14-Velleman.md#3952) | [`unimagined_option`](PhilosophyLean/RelativityBooks.lean#L27) |
 | 3953 | 《道德相对主义的基础》I, pp. 2–3 | [同一题材下能否对具体事项形成意见](notes/entries/14-Velleman.md#3953) | [`shared_theme_without_clash`](PhilosophyLean/RelativityBooks.lean#L878) |
 | 3982 | 《道德相对主义的基础》III, pp. 49–50 | [预想解释者读法的条件](notes/entries/14-Velleman.md#3982) | [`anticipated_uptake`](PhilosophyLean/RelativityBooks.lean#L1829) |

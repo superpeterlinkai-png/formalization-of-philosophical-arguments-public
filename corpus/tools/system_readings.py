@@ -51,6 +51,12 @@ def data(name):
 def references():
     """Only the base theorems go here. Definition links are checked separately."""
     inventory = {(r["file"], r["line"]): r["name"] for r, _ in cases()}
+    # An embedded Chinese phrase is tied to the declaration in the checked
+    # revision record. An arbitrary descriptive caption cannot stand in for it.
+    with (ROOT / "data" / "revisions.jsonl").open(encoding="utf8") as handle:
+        captions = {r["name"]: r["caption"] for r in map(json.loads, handle) if "caption" in r}
+    require(len(captions) == len(set(captions.values())), "Ambiguous proof captions")
+    seen = set()
     for author in AUTHORS:
         heading = ""
         essay = HERE / (author + ".md")
@@ -68,8 +74,12 @@ def references():
                     require(source.startswith(("def " + plain + " ", "structure " + plain + " ",
                                                "inductive " + plain + " ")), url)
                 else:
-                    require(plain == name.split(".")[-1], url + " " + label)
+                    if plain == captions.get(name):
+                        seen.add(name)
+                    else:
+                        require(plain == name.split(".")[-1], url + " " + label)
                     yield author, heading, n, name, m[1], int(m[2])
+    require(seen == set(captions), "Unused proof captions")
 
 
 def check_formula(value):

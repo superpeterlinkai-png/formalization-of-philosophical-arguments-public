@@ -1297,6 +1297,8 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B20　原样　一致**　以正反例兼有为前提，Plus 只需一处满足，正负各可成立，同处合取和恒假均不可成立。
 
+**现行回译**　取两个通常的一致世界，正句在一个世界成立，否定句在另一个世界成立。合取句在两处都不成立，叠加以后正句、负句各自成立，合取句和恒假句仍不成立。
+
 ### Read.Brandom.twoAssessors
 
 [对读与证明](systems/parallel/Brandom.md#twoassessors)

@@ -348,7 +348,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V18
 
-`SystemPractice.Speech.oldRuleImpossible`　[麦克法兰正文第 93 行](MacFarlane.md#L93) · [Lean 声明与证明](../systems/Practice.lean#L14)
+`SystemPractice.Speech.oldRuleImpossible`　[麦克法兰正文第 137 行](MacFarlane.md#L137) · [Lean 声明与证明](../systems/Practice.lean#L14)
 
 「对任意两个命题 a、r，都同时有 a 不成立且 r 不成立」不能成立。
 
@@ -368,7 +368,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V19
 
-`SystemPractice.Speech.oneAct`　[麦克法兰正文第 3 行](MacFarlane.md#L3) · [麦克法兰正文第 93 行](MacFarlane.md#L93) · [Lean 声明与证明](../systems/Practice.lean#L38)
+`SystemPractice.Speech.oneAct`　[麦克法兰正文第 3 行](MacFarlane.md#L3) · [麦克法兰正文第 137 行](MacFarlane.md#L137) · [Lean 声明与证明](../systems/Practice.lean#L38)
 
 从任意记录撤回行动 i 后，与 i 相连的答辩责任和凭它行事的资格均告解除。先前是否已被人依据的记录保持原样，对每项不同于 i 的行动，承诺、答辩责任和依赖资格各自保持。
 
@@ -388,7 +388,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V20
 
-`SystemPractice.Speech.stillStanding`　[麦克法兰正文第 93 行](MacFarlane.md#L93) · [Lean 声明与证明](../systems/Practice.lean#L53)
+`SystemPractice.Speech.stillStanding`　[麦克法兰正文第 137 行](MacFarlane.md#L137) · [Lean 声明与证明](../systems/Practice.lean#L53)
 
 若第 i 项承诺还在，p 在使用处 u 据 u 评为真、据 a 评为假，则按 u 评不要求撤回，按 a 评要求撤回。撤去第 i 项后，按 a 评也不再要求撤回这一项。
 
@@ -408,7 +408,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V21
 
-`SystemPractice.Speech.twoLiveActs`　[麦克法兰正文第 93 行](MacFarlane.md#L93) · [Lean 声明与证明](../systems/Practice.lean#L59)
+`SystemPractice.Speech.twoLiveActs`　[麦克法兰正文第 137 行](MacFarlane.md#L137) · [Lean 声明与证明](../systems/Practice.lean#L59)
 
 以自然数编号，可以有记录和一项主张，使第零项承诺在撤回前有效，该主张在使用处零据零评为真、据一评为假。撤回第零项后仍有它先前被人依据的记录，第一项仍有答辩责任和依赖资格。
 
@@ -428,7 +428,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V22
 
-`SystemPractice.Reporting.lightMatters`　[布兰顿正文第 125 行](Brandom.md#L125) · [Lean 声明与证明](../systems/Practice.lean#L74)
+`SystemPractice.Reporting.lightMatters`　[布兰顿正文第 161 行](Brandom.md#L161) · [Lean 声明与证明](../systems/Practice.lean#L74)
 
 若日光下的回答与是否绿色逐项相符，且有一次在日光之外回答绿色而实际并非绿色，则这套以回答为反应及认可、处于理由关系中的报告记录，限在日光下是可靠的，通看全部情形却不可靠。
 
@@ -448,7 +448,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V23
 
-`SystemPractice.Reporting.shopRestriction`　[布兰顿正文第 125 行](Brandom.md#L125) · [Lean 声明与证明](../systems/Practice.lean#L84)
+`SystemPractice.Reporting.shopRestriction`　[布兰顿正文第 161 行](Brandom.md#L161) · [Lean 声明与证明](../systems/Practice.lean#L84)
 
 在四个布尔对表示的情形中，可安排日光、绿色和回答，使日光下既有答绿又有不答绿的例子。以回答为反应及认可、处于理由关系中的报告记录，对绿色的识别限于日光就可靠，考察全部情形就不可靠。
 
@@ -508,7 +508,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V26
 
-`SystemPractice.Inquiry.extraQuestion`　[韦瑟森正文第 187 行](Weatherson.md#L187) · [Lean 声明与证明](../systems/Practice.lean#L132)
+`SystemPractice.Inquiry.extraQuestion`　[韦瑟森正文第 267 行](Weatherson.md#L267) · [Lean 声明与证明](../systems/Practice.lean#L132)
 
 把 q 也列为必问的问题后，p 对所有当前或必问的问题免于风险，当且仅当 p 在原来免于这类风险，且 q 对 p 不构成风险。
 
@@ -528,7 +528,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V27
 
-`SystemPractice.Inquiry.neglectedQuestion`　[韦瑟森正文第 187 行](Weatherson.md#L187) · [Lean 声明与证明](../systems/Practice.lean#L148)
+`SystemPractice.Inquiry.neglectedQuestion`　[韦瑟森正文第 267 行](Weatherson.md#L267) · [Lean 声明与证明](../systems/Practice.lean#L148)
 
 可以用自然数标问题，只给一个命题。零号问题在当前或必问之列，一号问题未被实际考虑。这个命题原先免于风险，增列一号为必问后失去这种豁免。
 
@@ -548,7 +548,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V28
 
-`SystemPractice.Inquiry.forgetReasons`　[韦瑟森正文第 173 行](Weatherson.md#L173) · [Lean 声明与证明](../systems/Practice.lean#L191)
+`SystemPractice.Inquiry.forgetReasons`　[韦瑟森正文第 249 行](Weatherson.md#L249) · [Lean 声明与证明](../systems/Practice.lean#L191)
 
 若对每个感兴趣的问题，直接回答与假定 p 后回答的结果相同，除了给定的那项理由，其他理由在辩护和实际促成回答两方面也逐项相符，那么只取回答结果时，所有感兴趣的问题在两种问法下答案相同。
 
@@ -568,7 +568,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V29
 
-`SystemPractice.Inquiry.sameNumeral`　[韦瑟森正文第 173 行](Weatherson.md#L173) · [Lean 声明与证明](../systems/Practice.lean#L197)
+`SystemPractice.Inquiry.sameNumeral`　[韦瑟森正文第 249 行](Weatherson.md#L249) · [Lean 声明与证明](../systems/Practice.lean#L197)
 
 可以只有一个问题、一个情形，报告以自然数为结果，用两个布尔值标记理由。问题受关注，p 满足 Given 条件，两种问法结果相同。日期 false 在直接回答中既是辩护又是动机，在假定 p 后均不再充当这两种理由。其余辩护相符，但除日期外还要求动机也相符的 SameAnswers 不成立。
 
@@ -588,7 +588,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V30
 
-`SystemPractice.Inquiry.dateSupplied`　[韦瑟森正文第 173 行](Weatherson.md#L173) · [Lean 声明与证明](../systems/Practice.lean#L213)
+`SystemPractice.Inquiry.dateSupplied`　[韦瑟森正文第 249 行](Weatherson.md#L249) · [Lean 声明与证明](../systems/Practice.lean#L213)
 
 在只有一个问题和一个情形的模型中，可以有一个受关注的问题，使日期 false 在直接回答中既作辩护又作动机，在假定 p 后均不再作理由。回答的自然数结果相同，其余各项辩护和动机仍相符，比较整份报告时 RCQ 却不成立。
 
