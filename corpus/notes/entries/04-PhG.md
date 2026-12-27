@@ -1058,17 +1058,25 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **相关校读证明**　[PhG.cyclesWithoutReversal](../companion/PhG.md#s6)
 
+## 欲望的对象须在场
+
+[自我意识 ¶¶174–175，GW 9，107–108 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-174>)
+
+> daß dies Aufheben sei
+
+自我意识以取消独立的对象来取得自身的确定性。要取消它，须先有这个对象。满足使这一依赖关系显现出来。
+
 ### 0810
 
-例证　[`life_does_not_select_observer`](../../PhilosophyLean/HegelSpiritRight.lean#L3929)
+推论　[`desire_depends_on_its_object`](../../PhilosophyLean/HegelSpiritRight.lean#L3931)
 
-给定两个不同的主体，可取一种观察者资格使一人有、另一人没有。
+若取消一个对象总要有这个对象，则满足恰好在确有一个对象被取消时发生。这里以取消一个在场对象来表示欲望的满足。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ (∃(observes : A → Prop) . observes(a) ∧ ¬observes(b))
+∀(O : 𝒰) (present, cancelled : O → Prop) . (∀(o : O) . cancelled(o) ⟶ present(o)) ⟶ (Satisfaction(present, cancelled) ↔ (∃(o : O) . cancelled(o)))
 ~~~
 
-**范围**　只使用主体不等。生命关系根本没有入式，不能仅凭题名说已经证明生命如何对观察者显现。
+**范围**　第 175 段用「要有这种取消，就得有这个他物」说明满足对对象的依赖。定义只取这里的满足。
 
 ## 欲望在满足中经验到对象的独立
 
@@ -1076,19 +1084,19 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 > Selbständigkeit seines Gegenstandes
 
-欲望要取消对象来取得自身的确定性，满足却须有这个对象。黑格尔进而要求对象自己完成否定，在否定中仍保持独立。下面将对象重现、另有一个自我意识和对象自己作否定分别检验。
+自我意识在取消对象之后重新产生对象和欲望。要得到满足，对象自身须实施否定，又能在否定中保持独立。到此处黑格尔才说，自我意识只在另一个自我意识中得到满足。
 
 ### 0811
 
-推论　[`independent_object_regenerates`](../../PhilosophyLean/HegelSpiritRight.lean#L3938)
+推论　[`independent_object_regenerates`](../../PhilosophyLean/HegelSpiritRight.lean#L3937)
 
-若原先有一个在场且被取消的对象，凡被取消者后来又在场，则有一项在先前和后来都在场。
+设欲望由取消在场的对象得到满足，并且每次取消之后欲望又生，也又有对象。于是欲望复起，先前有对象在场并被取消，后来又有对象。
 
 ~~~text
-∀(O : 𝒰) (present, cancelled, later : O → Prop) . Satisfaction(present, cancelled) ⟶ (∀(o : O) . cancelled(o) ⟶ later(o)) ⟶ (∃(o : O) . present(o) ∧ later(o))
+∀(O : 𝒰) (present, cancelled, later : O → Prop) (desire : Prop) . Satisfaction(present, cancelled) ⟶ (∀(o : O) . cancelled(o) ⟶ desire ∧ (∃(y : O) . later(y))) ⟶ desire ∧ (∃(x, y : O) . present(x) ∧ cancelled(x) ∧ later(y))
 ~~~
 
-**范围**　后来重现已作为条件，并且按同一对象读取。欲望和同类对象不断再生产的意思可以比这弱。
+**范围**　再生产对象和欲望是第 175 段给出的条件。先后的对象各有一个量词，原句没有规定两者在数上同一。
 
 ### 0812
 
@@ -1154,7 +1162,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 > Bewährung aber durch den Tod
 
-用生命作投入要显出自己不受直接的生命束缚。可是对方死了，原来期待从他那里获得的有意识的确证又如何实现。
+双方各以性命担保自己能脱离直接的生命。一旦到死亡，彼此失去了可以通过对方回到自身的两个端项。第 189 段因而把生命也列为自我意识的本质环节。
 
 ### 0816
 
@@ -1178,29 +1186,29 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0817
 
-例证　[`mediated_enjoyment`](../../PhilosophyLean/HegelSpiritRight.lean#L4032)
+推论　[`mediated_enjoyment`](../../PhilosophyLean/HegelSpiritRight.lean#L4031)
 
-对给定的物可以安排服役者加工，主人不加工而享用。
+设主人享用某物，所享用的都经过服役者的加工，物在加工中对服役者仍有独立性。于是就此次享用，可以指出经他加工、为这次享用作中介而对他仍有独立性的物。
 
 ~~~text
-∀(O : 𝒰) (o : O) . ∃(servantWorks, lordWorks, lordEnjoys : O → Prop) . servantWorks(o) ∧ ¬lordWorks(o) ∧ lordEnjoys(o)
+∀(O : 𝒰) (enjoys, works, resists : O → Prop) (via : O → O → Prop) (o : O) . enjoys(o) ⟶ (∀(x : O) . enjoys(x) ⟶ (∃(y : O) . via(x, y) ∧ works(y))) ⟶ (∀(y : O) . works(y) ⟶ resists(y)) ⟶ (∃(y : O) . via(o, y) ∧ works(y) ∧ resists(y))
 ~~~
 
-**范围**　三个谓词分别给值。没有写出若无加工就无此享用的依赖，也没证明劳动归属如何形成。
+**范围**　第 190 段还说主人也通过物与服役者发生关系。此式只写通过服役者而及于物的这一重中介。via 连接物在享用和加工中的两个规定。
 
 **相关校读证明**　[PhG.workAsMiddle](../companion/PhG.md#s9) · [PhG.workedObject](../companion/PhG.md#s10)
 
 ### 0818
 
-推论　[`dependent_witness_fails`](../../PhilosophyLean/HegelSpiritRight.lean#L4040)
+推论　[`dependent_confirmation`](../../PhilosophyLean/HegelSpiritRight.lean#L4041)
 
-若服役者不独立而且给出确证，则确有这份确证，却没有一个等于此人且独立的见证者。
+在这段主奴关系内，若主人确实得到确证，而作出这份确证的意识都不独立，则确有不独立的意识给他确证，这份确证没有来自独立的意识。
 
 ~~~text
-∀(A : 𝒰) (independent, confirms : A → Prop) (servant : A) . ¬independent(servant) ⟶ confirms(servant) ⟶ confirms(servant) ∧ ¬(∃(x : A) . x = servant ∧ independent(x))
+∀(A : 𝒰) (confirms, independent : A → Prop) . (∃(s : A) . confirms(s)) ⟶ (∀(s : A) . confirms(s) ⟶ ¬independent(s)) ⟶ (∃(s : A) . confirms(s) ∧ ¬independent(s)) ∧ ¬(∃(s : A) . confirms(s) ∧ independent(s))
 ~~~
 
-**范围**　独立是要求另一方具备的资格。没有排除另有第三者独立地给出确证，也没有把服役者的意见抹去。
+**范围**　量词只及第 192 段所述关系中的确证。给出这种确证的意识如何成了不独立的意识，要回看争斗和服役的过程。
 
 ## 劳动延缓对象的消逝，使活动的形式持存
 
@@ -1208,7 +1216,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 > Das Gefühl der absoluten Macht
 
-欲望得到满足，对象随即消逝。劳动把这种消逝延缓，活动的形状留在对象中，劳动者才有机会在异己对象里看到自己。黑格尔继续追问没有普遍的恐惧、没有服役的约束，单有塑形会怎样。
+欲望得到满足，对象随即消逝。劳动把这种消逝延缓，活动的形状留在对象中，劳动者才有机会在异己对象里看到自己。赋形也取消原来同自己对立的形状，意识曾为之战栗的异己力量，如今在自己的活动中呈现。
 
 ### 0819
 
@@ -1226,15 +1234,15 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0820
 
-概念与条件　[`fear_service_formation_are_jointly_required`](../../PhilosophyLean/HegelSpiritRight.lean#L4063)
+推论　[`fear_service_formation_are_jointly_required`](../../PhilosophyLean/HegelSpiritRight.lean#L4061)
 
-模型中经塑形而反观自己，恰好定义为恐惧、服役与成形并具。
+设在自己的活动中重新找到自己，需要为整个存在而恐惧，需要这种震动贯彻到现实生活，还需要自身的活动向自己显现。若贯彻到生活需要服役，活动显现需要赋形，则这种反思需要恐惧、服役和赋形。
 
 ~~~text
-∀(fear, service, forms : Prop) . FormativeReflection(fear, service, forms) ↔ fear ∧ service ∧ forms
+∀(reflection, fear, service, forming, lived, visible : Prop) . (reflection ⟶ fear) ⟶ (reflection ⟶ lived) ⟶ (reflection ⟶ visible) ⟶ (lived ⟶ service) ⟶ (visible ⟶ forming) ⟶ reflection ⟶ fear ∧ service ∧ forming
 ~~~
 
-**范围**　没有把原文中每一项缺失的不同后果分别推出。尤其要分辨对个别东西害怕与整个存在震动。
+**范围**　第 196 段明说必要。此处把服役和赋形各自的作用列成条件，未给出充分性。
 
 **相关校读证明**　[PhG.discipline](../companion/PhG.md#s17)
 
@@ -1284,7 +1292,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ## 在作品中认出自己的形式
 
-[自我意识 A 末，¶¶195–196，GW 9，113–116 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-196>)
+[自我意识 A 末，¶¶194–196，GW 9，114–116 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-196>)
 
 > Ohne die Zucht des Dienstes
 
@@ -1292,39 +1300,39 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0824
 
-推论　[`labour_preserves_form`](../../PhilosophyLean/HegelSpiritRight.lean#L280)
+推论　[`labour_preserves_form`](../../PhilosophyLean/HegelSpiritRight.lean#L281)
 
-若每位作者的作品都有能读回本人的标记，那么任取两位不同的作者甲、乙，二人的作品必有别，且把所有作品记录都清空以后，就无法仅凭所余记录逐一判准作者是否为甲。
+设劳动者赋予物以形式 x，由他赋予的形式能保存下来，而他能在这样保存下来的形式中认出自己的活动。则有一个形式，既由他赋予，又持续存在，并且为他认作自己的活动。
 
 ~~~text
-∀(X, A : 𝒰) (work : A → X) (mark : X → A) . (∀(a : A) . mark(work(a)) = a) ⟶ (∀(a, b : A) . a ≠ b ⟶ work(a) ≠ work(b) ∧ ¬Expresses(λ(x : A) . (none : Option(X)), λ(x : A) . x = a))
+∀(X, A : 𝒰) (gives : A → X → Prop) (remains : X → Prop) (own : A → X → Prop) (a : A) (x : X) . gives(a, x) ⟶ (∀(y : X) . gives(a, y) ⟶ remains(y)) ⟶ (∀(y : X) . gives(a, y) ⟶ remains(y) ⟶ own(a, y)) ⟶ (∃(y : X) . gives(a, y) ∧ remains(y) ∧ own(a, y))
 ~~~
 
-**范围**　准确回读每一位作者比认出自己的塑形活动强。此处不讨论合作制作或作品雷同。
+**范围**　量词所指是这里劳动给予物的形式。能在成形的物中认出自己已作前提。第 196 段还写到，赋形也取消了原来同自己相对的形状。
 
 ### 0825
 
-推论　[`skill_over_some_is_not_universal`](../../PhilosophyLean/HegelSpiritRight.lean#L5191)
+推论　[`skill_over_some_is_not_universal`](../../PhilosophyLean/HegelSpiritRight.lean#L5190)
 
-只要某人有一件对象还不能驾驭，就不能说他能驾驭全部对象。
+若确有 a 能够驾驭的东西，也有 a 不能驾驭的东西，就可找出相异的两项，一项能驾驭，一项不能，因而这本领未及全部。
 
 ~~~text
-∀(A, O : 𝒰) (masters : A → O → Prop) (a : A) (o : O) . ¬masters(a, o) ⟶ ¬(∀(x : O) . masters(a, x))
+∀(A, O : 𝒰) (masters : A → O → Prop) (a : A) . (∃(o : O) . masters(a, o)) ⟶ (∃(o : O) . ¬masters(a, o)) ⟶ (∃(x, y : O) . masters(a, x) ∧ ¬masters(a, y) ∧ x ≠ y) ∧ ¬(∀(o : O) . masters(a, o))
 ~~~
 
-**范围**　题名提到部分本领，前提其实只需一件不会做。还没有见证他已会做什么。
+**范围**　第 196 段末所说的技能有其所能，也有其所限。用对象范围表示这层限制。
 
 ### 0826
 
-反例　[`one_local_formation_does_not_close_the_domain`](../../PhilosophyLean/HegelSpiritRight.lean#L5203)
+推论　[`partial_fear`](../../PhilosophyLean/HegelSpiritRight.lean#L5199)
 
-给定两个不同对象，可以同一人在第一项上有恐惧、服役和塑形，却不满足三项各自遍及全部对象的要求。
+设为整个存在而恐惧时，意识中一切原先固定的规定都动摇。若 a 有些固定的规定已动摇，有些仍未动摇，则 a 确有固定的规定动摇了，恐惧尚未触及他的整个存在。
 
 ~~~text
-∀(A, O : 𝒰) (a : A) (o₀, o₁ : O) . o₀ ≠ o₁ ⟶ (∃(fear, service, forms : A → O → Prop) . fear(a, o₀) ∧ service(a, o₀) ∧ forms(a, o₀) ∧ ¬UniversalDiscipline(fear, service, forms, a))
+∀(A, D : 𝒰) (fixed, shaken : A → D → Prop) (a : A) (whole : A → Prop) . (∀(p : A) . whole(p) ⟶ (∀(d : D) . fixed(p, d) ⟶ shaken(p, d))) ⟶ (∃(d : D) . fixed(a, d) ∧ shaken(a, d)) ⟶ (∃(d : D) . fixed(a, d) ∧ ¬shaken(a, d)) ⟶ (∃(d : D) . fixed(a, d) ∧ shaken(a, d)) ∧ ¬whole(a)
 ~~~
 
-**范围**　逐物要求三者是有意加强的读法。原段论绝对恐惧触及全体规定，和每件事都另怕一次并不等同。
+**范围**　第 194 段说为整个存在而恐惧。全称量词管的是意识中原先固定的规定。第 196 段说，尚有未动摇之处便仍依附于特定存在。
 
 ## 从成形的物到思维中的自由
 
@@ -1332,19 +1340,19 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 > Dem selbständigen Selbstbewußtsein
 
-先前成形的物与我自己的独立分别落在两端。在概念里，把握对象的思想又是我自己的活动。斯多亚主义由此说人在王座上和锁链中都能自由。随后遇到的问题是，这样的思维如何给出具体什么才是真的、好的。
+服役的意识在物中见到自己赋予的形式，在主人身上见到作为意识的自为存在。在概念里，把握对象的思想又是我自己的活动。斯多亚主义由此说人在王座上和锁链中都能自由。要说出何者真实、何者善，到了第 200 段还须看思维对内容能作出哪些规定。
 
 ### 0827
 
-例证　[`formed_object_and_selfhood_do_not_force_identity`](../../PhilosophyLean/HegelSpiritRight.lean#L5216)
+推论　[`form_for_us`](../../PhilosophyLean/HegelSpiritRight.lean#L5210)
 
-给定物与人，可令物有客观形式、人有自为的规定，另有一种把两者联系起来的关系却不联系这两项。
+设形式见于成形的物，自为存在见于主人。若形式和自为存在是同一的，便有同一内容两处都能见到，对这两者应用任一谓词也会得到同样的真值。
 
 ~~~text
-∀(A, O : 𝒰) (o : O) (a : A) . ∃(objectiveForm : O → Prop) (forItself : A → Prop) . objectiveForm(o) ∧ forItself(a) ∧ (∃(bridge : O → A → Prop) . ¬bridge(o, a))
+∀(C : 𝒰) (form, self : C) (inThing, inLord : C → Prop) . inThing(form) ⟶ inLord(self) ⟶ form = self ⟶ (∃(c : C) . inThing(c) ∧ inLord(c)) ∧ (∀(description : C → Prop) . description(form) ↔ description(self))
 ~~~
 
-**范围**　任取空关系就够。式中没有指定何种关系有资格表示同一，单凭这个存在式分不出它是否符合文本。
+**范围**　同一是第 197 段「对我们或自在地」给出的前提。形式化采用相等代换。服役意识此时仍把两者分开。
 
 ### 0828
 
@@ -1360,15 +1368,15 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0829
 
-反例　[`stoic_freedom`](../../PhilosophyLean/HegelSpiritRight.lean#L292)
+推论　[`stoic_freedom`](../../PhilosophyLean/HegelSpiritRight.lean#L289)
 
-若两人在是否思维上相同，一人却依附，另一人不依附，就不能仅据是否思维看出依附关系。
+设 a 身在服役的依附处境，b 不在此处境，二者都在思维中行使自由。于是思维中的自由在这两种处境中都有，仅从它的行使推不出处境上已经脱离依附。
 
 ~~~text
-∀(A : 𝒰) (thinks, dependent : A → Prop) (a, b : A) . (thinks(a) ↔ thinks(b)) ⟶ dependent(a) ⟶ ¬dependent(b) ⟶ ¬(∃(infer : Prop → Prop) . ∀(i : A) . infer(thinks(i)) ↔ dependent(i))
+∀(A : 𝒰) (thinking, dependent : A → Prop) (a, b : A) . dependent(a) ⟶ ¬dependent(b) ⟶ thinking(a) ⟶ thinking(b) ⟶ (∃(x : A) . thinking(x) ∧ dependent(x)) ∧ (∃(x : A) . thinking(x) ∧ ¬dependent(x)) ∧ ¬(∀(x : A) . thinking(x) ⟶ ¬dependent(x))
 ~~~
 
-**范围**　没有要求两人真在思维，甚至可同为否定。这一限制比王座和锁链中都实际行使思想自由的说法弱。
+**范围**　第 199 段说「在王座上如同在锁链中」。dependent 只记后者的依附处境，thinking 取这里退回思想的自由活动之义。
 
 ### 0830
 
@@ -3070,37 +3078,37 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 **范围**　两个角色依输入指定。为何有此地位差异、承认者的独立性有何影响都要另看。
 
-## 只有恐惧、或只有服役和塑形
+## 恐惧怎样贯彻到生活并向意识显现
 
 [自我意识 A 末 ¶196，GW 9，115–116 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-196>)
 
 > Ohne die Zucht des Dienstes
 
-原文细看若缺这番约束，恐惧如何停在形式上，若缺深切的恐惧，塑形又只是局部技能。以下两个否定只取第 820 项合取读法的后果。
+没有服役和服从的约束，恐惧停在形式上。没有赋形，恐惧停在内心，缄默无声。两处都说恐惧已有，分别指出它还缺少什么。
 
 ### 0931
 
-概念与条件　[`fear_alone_is_formal`](../../PhilosophyLean/HegelSpiritRight.lean#L4067)
+推论　[`fear_alone_is_formal`](../../PhilosophyLean/HegelSpiritRight.lean#L4069)
 
-若既无服役也无塑形，无论是否有恐惧，都达不到所定义的塑形反观。
+若确有恐惧，恐惧贯彻到现实生活中需要服役的约束，而此种约束缺失，就有恐惧却没有贯彻到现实生活中。
 
 ~~~text
-∀(fear : Prop) . ¬FormativeReflection(fear, ⊥, ⊥)
+∀(fear, service, lived : Prop) . fear ⟶ (lived ⟶ service) ⟶ ¬service ⟶ fear ∧ ¬lived
 ~~~
 
-**范围**　连确有恐惧都未要求，也未正面证明留存的是形式上的恐惧。
+**范围**　第 196 段用「停留在形式上」写这种情形。此式取紧接着说的未能遍及有意识的现实生活。
 
 ### 0932
 
-概念与条件　[`formation_without_fear_is_partial`](../../PhilosophyLean/HegelSpiritRight.lean#L4072)
+推论　[`fear_without_formation`](../../PhilosophyLean/HegelSpiritRight.lean#L4073)
 
-若没有恐惧而有服役，无论是否有塑形，都达不到所定义的塑形反观。
+若确有恐惧，自己的活动要向自己显现需要给物赋形，而赋形缺失，就有恐惧却没有这种显现。
 
 ~~~text
-∀(forms : Prop) . ¬FormativeReflection(⊥, ⊤, forms)
+∀(fear, forming, visible : Prop) . fear ⟶ (visible ⟶ forming) ⟶ ¬forming ⟶ fear ∧ ¬visible
 ~~~
 
-**范围**　“局部”只通过未达完整条件表示。要判定形成了哪一种技能还要给出正面规定。
+**范围**　第 196 段称这时的恐惧「停在内心而无声」。visible 指自为存在在成形的物中作为意识自己的活动向它显现。
 
 ## 不变者采取个别形象以后
 

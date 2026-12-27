@@ -117,7 +117,7 @@ theorem threeVersions (d : X) :
     translate (fromWord .featherlessBiped) (exampleOf d) = .pred .featherlessBiped d :=
   ⟨rfl,rfl,rfl⟩
 
--- @3210 假定「人」逐项与「有理性的动物」等值，也逐项与「无羽的两足动物」等值。对每个只用 me 作基本记号的句子，第一种译文与第二种同真，也与第三种同真。|§33 明说为举例而假定。此处保留两项假定，不作生物学断言。
+-- @3210 任给词项解释，假定「人」逐项与「有理性的动物」等值，也逐项与「无羽的两足动物」等值。对每个只用 me 作基本记号的句子，按「人」翻译的句子与分别按另两个词翻译的句子真值相同。|§33 明说为举例而假定。此处保留两项假定，不作生物学断言。
 theorem threeReadings (v : Word → X → Prop)
     (h : ∀ x, v .human x ↔ v .rationalAnimal x)
     (j : ∀ x, v .human x ↔ v .featherlessBiped x) (p : Sentence X Mark) :

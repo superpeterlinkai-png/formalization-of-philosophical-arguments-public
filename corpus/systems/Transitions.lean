@@ -89,24 +89,24 @@ theorem renewalWithoutSurvival :
   · rintro ⟨_, rfl, h⟩
     cases h
 
-/- PhG IV A, ¶¶191–192. Let 'counts' specify whose acknowledgement
-   is at issue in this relation. The dependence of one witness says
-   nothing about an independent witness outside that relation. -/
-theorem scopeOfConfirmation {A : Type} (counts confirms independent : A → Prop)
-    (servant : A) (thisOne : counts servant) (yes : confirms servant)
-    (dependent : ¬ independent servant)
-    (scope : ∀ x, counts x → confirms x → x = servant) :
-    (∃ x, counts x ∧ confirms x) ∧ ¬ ∃ x, counts x ∧ confirms x ∧ independent x := by
-  have original := dependent_witness_fails dependent yes
-  refine ⟨⟨servant, thisOne, original.1⟩, ?_⟩
-  rintro ⟨x, counted, attests, free⟩
-  exact original.2 ⟨x, scope x counted attests, free⟩
+/- ¶¶182–183, 191. Each action has a direction. Recognition would require
+   the lord's treatment of the servant to recur in his own case and
+   the servant's treatment of himself to recur in his treatment of the lord. -/
+variable {A : Type}
+def doubled (act : A → A → Prop) (lord servant : A) :=
+  (act lord servant → act lord lord) ∧ (act servant servant → act servant lord)
 
-theorem secondWitness :
-    ∃ confirms independent : Bool → Prop, confirms false ∧ ¬ independent false ∧
-      ∃ x, confirms x ∧ independent x :=
-  ⟨fun _ => True, fun x => x = true, trivial, by decide, true, trivial, rfl⟩
+theorem missingActs (act : A → A → Prop) (lord servant : A)
+    (ls : act lord servant) (ss : act servant servant)
+    (lackL : ¬ act lord lord) (lackS : ¬ act servant lord) :
+    ¬ doubled act lord servant ∧ ¬ (act lord servant → act lord lord) ∧
+      ¬ (act servant servant → act servant lord) :=
+  ⟨fun h => lackL (h.1 ls),fun h => lackL (h ls),fun h => lackS (h ss)⟩
 
+theorem requiredActs (act : A → A → Prop) (lord servant : A)
+    (ls : act lord servant) (ss : act servant servant) :
+    doubled act lord servant ↔ act lord lord ∧ act servant lord :=
+  ⟨fun h => ⟨h.1 ls,h.2 ss⟩,fun h => ⟨fun _ => h.1,fun _ => h.2⟩⟩
 end Desire
 namespace Tools
 open PhilosophyLean.HegelLogic

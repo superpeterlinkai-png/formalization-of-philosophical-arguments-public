@@ -76,8 +76,8 @@ theorem sign :
   · intro s t
     cases s <;> cases t <;> decide
 
-/-- Right §102. As long as every privately answered injury can be
-    claimed as a fresh injury, no natural-valued countdown works. -/
+/-- Right §102. Given one injury and a further injurious response to every injury,
+    no natural-valued rank decreases along all such responses. -/
 theorem reprisal {E : Type} (injury : E → Prop) (answers : E → E → Prop)
     (first : ∃ x, injury x)
     (again : ∀ x, injury x → ∃ y, answers x y ∧ injury y) :

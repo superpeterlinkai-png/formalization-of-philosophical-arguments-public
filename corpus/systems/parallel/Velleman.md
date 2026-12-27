@@ -8,7 +8,7 @@
 
 ### reinforcement
 
-[《实践理性的可能性》第二版，〈一个人行动时发生了什么〉页 123](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=130>) · [正文第 15 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L15) · [Lean 第 5 行](../arguments/Velleman.lean#L5)
+[《实践理性的可能性》第二版，〈一个人行动时发生了什么〉页 123](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=130>) · [正文第 17 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L17) · [Lean 第 5 行](../arguments/Velleman.lean#L5)
 
 > the weaker motive
 
@@ -36,7 +36,7 @@
 
 ### aim
 
-[《实践理性的可能性》第二版新导言页 4，参页 5](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=11>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L21) · [Lean 第 20 行](../arguments/Velleman.lean#L20)
+[《实践理性的可能性》第二版新导言页 4，参页 5](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=11>) · [正文第 23 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L23) · [Lean 第 20 行](../arguments/Velleman.lean#L20)
 
 > doesn’t represent it
 
@@ -54,7 +54,7 @@
 
 ### diversion
 
-[同书第十章〈信念的目的〉页 249](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=256>) · [正文第 27 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L27) · [Lean 第 32 行](../arguments/Velleman.lean#L32)
+[同书第十章〈信念的目的〉页 249](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=256>) · [正文第 29 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L29) · [Lean 第 32 行](../arguments/Velleman.lean#L32)
 
 > a biased belief
 
@@ -74,7 +74,7 @@
 
 ### nurse
 
-[〈认识上的自由〉页 50、54–55，安斯康姆的医生和护士](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=57>) · [正文第 33 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L33) · [Lean 第 312 行](../arguments/Velleman.lean#L312)
+[〈认识上的自由〉页 50、54–55，安斯康姆的医生和护士](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=57>) · [正文第 35 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L35) · [Lean 第 312 行](../arguments/Velleman.lean#L312)
 
 > lab
 
@@ -92,7 +92,7 @@
 
 ### flight
 
-[〈实践知识札记〉页 346–350](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=353>) · [正文第 47 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L47) · [Lean 第 327 行](../arguments/Velleman.lean#L327)
+[〈实践知识札记〉页 346–350](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=353>) · [正文第 49 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L49) · [Lean 第 327 行](../arguments/Velleman.lean#L327)
 
 > only by believing
 
@@ -112,7 +112,7 @@
 
 ### leaving
 
-[《从自我到自我》第二版，〈作为叙述者的自我〉页 301](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=318>) · [正文第 53 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L53) · [Lean 第 87 行](../arguments/Velleman.lean#L87)
+[《从自我到自我》第二版，〈作为叙述者的自我〉页 301](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=318>) · [正文第 55 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L55) · [Lean 第 87 行](../arguments/Velleman.lean#L87)
 
 > I’m leaving
 
@@ -130,7 +130,7 @@
 
 ### awards
 
-[《实践理性的可能性》第八章〈怎样分享一个意向〉页 190](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=197>) · [正文第 55 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L55) · [Lean 第 46 行](../arguments/Velleman.lean#L46)
+[《实践理性的可能性》第八章〈怎样分享一个意向〉页 190](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=197>) · [正文第 57 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L57) · [Lean 第 46 行](../arguments/Velleman.lean#L46)
 
 > research fellowship
 
@@ -148,7 +148,7 @@
 
 ### walks
 
-[同书第八章页 208](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=215>) · [正文第 57 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L57) · [Lean 第 66 行](../arguments/Velleman.lean#L66)
+[同书第八章页 208](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=215>) · [正文第 59 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L59) · [Lean 第 66 行](../arguments/Velleman.lean#L66)
 
 > both of us
 
@@ -166,7 +166,7 @@ separate true true = conditional true true ∧ Mutual conditional ∧ ¬ Mutual 
 
 ### reception
 
-[同书第八章页 206](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=213>) · [正文第 57 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L57) · [Lean 第 79 行](../arguments/Velleman.lean#L79)
+[同书第八章页 206](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=213>) · [正文第 59 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L59) · [Lean 第 79 行](../arguments/Velleman.lean#L79)
 
 > I must recognize
 
@@ -186,7 +186,7 @@ separate true true = conditional true true ∧ Mutual conditional ∧ ¬ Mutual 
 
 ### interrogate
 
-[〈决定怎样决定〉页 212–213](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=219>) · [正文第 61 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L61) · [Lean 第 365 行](../arguments/Velleman.lean#L365)
+[〈决定怎样决定〉页 212–213](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=219>) · [正文第 63 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L63) · [Lean 第 365 行](../arguments/Velleman.lean#L365)
 
 > one year
 
@@ -204,7 +204,7 @@ separate true true = conditional true true ∧ Mutual conditional ∧ ¬ Mutual 
 
 ### bothSpeak
 
-[〈决定怎样决定〉页 213](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=220>) · [正文第 61 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L61) · [Lean 第 378 行](../arguments/Velleman.lean#L378)
+[〈决定怎样决定〉页 213](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=220>) · [正文第 63 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L63) · [Lean 第 378 行](../arguments/Velleman.lean#L378)
 
 > irrespective
 
@@ -222,7 +222,7 @@ separate true true = conditional true true ∧ Mutual conditional ∧ ¬ Mutual 
 
 ### fuse
 
-[〈决定怎样决定〉页 231–232，前后决定与自主](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=238>) · [正文第 67 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L67) · [Lean 第 395 行](../arguments/Velleman.lean#L395)
+[〈决定怎样决定〉页 231–232，前后决定与自主](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=238>) · [正文第 69 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L69) · [Lean 第 395 行](../arguments/Velleman.lean#L395)
 
 > lit fuse
 
@@ -240,7 +240,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### mirror
 
-[〈决定怎样决定〉页 236 注 35](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=243>) · [正文第 69 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L69) · [Lean 第 410 行](../arguments/Velleman.lean#L410)
+[〈决定怎样决定〉页 236 注 35](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=243>) · [正文第 71 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L71) · [Lean 第 410 行](../arguments/Velleman.lean#L410)
 
 > commitments
 
@@ -260,7 +260,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### fission
 
-[《从自我到自我》第八章〈从自我到自我〉页 251](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=268>) · [正文第 79 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L79) · [Lean 第 110 行](../arguments/Velleman.lean#L110)
+[《从自我到自我》第八章〈从自我到自我〉页 251](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=268>) · [正文第 81 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L81) · [Lean 第 110 行](../arguments/Velleman.lean#L110)
 
 > two different perspectives
 
@@ -280,7 +280,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### partnership
 
-[同书第四章〈作为道德情感的爱〉页 135](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=152>) · [正文第 93 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L93) · [Lean 第 130 行](../arguments/Velleman.lean#L130)
+[同书第四章〈作为道德情感的爱〉页 135](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=152>) · [正文第 95 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L95) · [Lean 第 130 行](../arguments/Velleman.lean#L130)
 
 > What about us?
 
@@ -298,7 +298,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### exemplar
 
-[同书第六章〈理性的超我〉页 191](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=208>) · [正文第 95 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L95) · [Lean 第 119 行](../arguments/Velleman.lean#L119)
+[同书第六章〈理性的超我〉页 191](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=208>) · [正文第 97 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L97) · [Lean 第 119 行](../arguments/Velleman.lean#L119)
 
 > reevaluating the instances
 
@@ -318,7 +318,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### thirdParty
 
-[〈别担心，感到内疚吧〉页 210–212](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=228>) · [正文第 101 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L101) · [Lean 第 578 行](../arguments/Velleman.lean#L578)
+[〈别担心，感到内疚吧〉页 210–212](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=228>) · [正文第 103 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L103) · [Lean 第 578 行](../arguments/Velleman.lean#L578)
 
 > third parties
 
@@ -338,7 +338,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### stepOut
 
-[《从自我到自我》〈意愿法则〉页 413–414](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=430>) · [正文第 107 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L107) · [Lean 第 493 行](../arguments/Velleman.lean#L493)
+[《从自我到自我》〈意愿法则〉页 413–414](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=430>) · [正文第 109 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L109) · [Lean 第 493 行](../arguments/Velleman.lean#L493)
 
 > step out
 
@@ -356,7 +356,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### pulled
 
-[〈理想的激励〉页 425–427](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=442>) · [正文第 109 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L109) · [Lean 第 510 行](../arguments/Velleman.lean#L510)
+[〈理想的激励〉页 425–427](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=442>) · [正文第 111 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L111) · [Lean 第 510 行](../arguments/Velleman.lean#L510)
 
 > pull a punch
 
@@ -376,7 +376,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### search
 
-[菲尔·克拉克〈不可逃避性与行动者的分析〉页 14](<https://abstracta.journals.hhu.de/article/download/219/236#page=12>) · [正文第 119 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L119) · [Lean 第 447 行](../arguments/Velleman.lean#L447)
+[菲尔·克拉克〈不可逃避性与行动者的分析〉页 14](<https://abstracta.journals.hhu.de/article/download/219/236#page=12>) · [正文第 121 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L121) · [Lean 第 447 行](../arguments/Velleman.lean#L447)
 
 > Local Search
 
@@ -394,7 +394,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### considered
 
-[〈答《我们怎样相处》的批评者〉页 33–34，答克拉克](<https://abstracta.journals.hhu.de/article/download/222/239#page=4>) · [正文第 121 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L121) · [Lean 第 457 行](../arguments/Velleman.lean#L457)
+[〈答《我们怎样相处》的批评者〉页 33–34，答克拉克](<https://abstracta.journals.hhu.de/article/download/222/239#page=4>) · [正文第 123 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L123) · [Lean 第 457 行](../arguments/Velleman.lean#L457)
 
 > as soon as
 
@@ -412,7 +412,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### brave
 
-[〈答批评者〉页 36，答沙皮罗](<https://abstracta.journals.hhu.de/article/download/222/239#page=6>) · [正文第 123 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L123) · [Lean 第 468 行](../arguments/Velleman.lean#L468)
+[〈答批评者〉页 36，答沙皮罗](<https://abstracta.journals.hhu.de/article/download/222/239#page=6>) · [正文第 125 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L125) · [Lean 第 468 行](../arguments/Velleman.lean#L468)
 
 > self-fulfilling
 
@@ -430,7 +430,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### disgust
 
-[〈答批评者〉页 38，答达姆斯](<https://abstracta.journals.hhu.de/article/download/222/239#page=8>) · [正文第 125 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L125) · [Lean 第 482 行](../arguments/Velleman.lean#L482)
+[〈答批评者〉页 38，答达姆斯](<https://abstracta.journals.hhu.de/article/download/222/239#page=8>) · [正文第 127 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L127) · [Lean 第 482 行](../arguments/Velleman.lean#L482)
 
 > disgusting meal
 
@@ -446,11 +446,11 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 **范围**　把两处反感都定作足够强，模型只处理作者给的强例。笑是否说得过去同实际上笑没笑也还可分开。
 
-## 从聊天窗口里的角色到日常的举止
+## 夏尔巴人的纠纷与行动者怎样说明自己的行为
 
 ### distinction
 
-[《道德相对主义的基础》增订版第三章页 36](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=49>) · [正文第 139 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L139) · [Lean 第 216 行](../arguments/Velleman.lean#L216)
+[《道德相对主义的基础》增订版第三章页 36](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=49>) · [正文第 155 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L155) · [Lean 第 216 行](../arguments/Velleman.lean#L216)
 
 > self-referential role
 
@@ -466,103 +466,11 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 **范围**　只有在所有记录都能试时才推出指向相同。此处没有把实际行为由承诺引出的因果要求做进去。
 
-## 选择之间的联系与够用的界限
-
-### pump
-
-[〈理性行动的故事〉页 132–135、138](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=139>) · [正文第 153 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L153) · [Lean 第 558 行](../arguments/Velleman.lean#L558)
-
-> money pump
-
-凭循环交易不断收钱的办法
-
-按三个固定对象和每次所放弃的另一项组成的六个描述，各试一次数值表示。
-
-~~~lean
-∀ w a b c d : Nat, 0 < d → Trade w d a → Trade a d b → Trade b d c → c + 3*d = w ∧ c < w ∧ (¬∃ u : Prize → Nat, ∀ p q, Beats p q → u q < u p) ∧ ∃ r : Prize → Prize → Nat, ∀ p q, Beats p q → r q p < r p q
-~~~
-
-**回译**　三次交易确实完成、每次收同一正费用，最后钱少三份。循环次序无法给三个对象各配一数来表示。若容许按所放弃者另定数值，三组比较却能一起表示。
-
-**范围**　三次都肯付费是前提。偏好循环本身没推出付过一次钱还愿意再付。六种描述能拟合记录，也可能失去跨场合的约束。
-
-### odds
-
-[〈理性行动的故事〉页 126 注 3，参次页](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=133>) · [正文第 155 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L155) · [Lean 第 338 行](../arguments/Velleman.lean#L338)
-
-> proportion
-
-比值
-
-取确定选项以上的收益 g，以下的损失 d。胜负权重 w、l 不须已归一。
-
-~~~lean
-∀ g d w l : Nat, 0 < d → 0 < l → (w*g = l*d ↔ w*(g+d) = (w+l)*d) ∧ (w*g = l*d → w*g < (w+l)*d)
-~~~
-
-**回译**　损失和负方权重为正。两面加权损益相等恰在胜方权重乘收益损失之和等于总权重乘损失时。此时胜方权重乘收益却严格小于总权重乘损失。
-
-**范围**　第一项给出从赔率到概率的换算，第二项排除把概率直接写作反比。没有从一场赌局恢复整套信度与效用函数。
-
-### tickets
-
-[〈理性行动的故事〉页 127，连续性一段](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=134>) · [正文第 155 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L155) · [Lean 第 354 行](../arguments/Velleman.lean#L354)
-
-> continuity
-
-连续性
-
-项目另配三项效用 7、3、1，检验上一页等式在两种读法下的结果。
-
-~~~lean
-1*(7-3 : Nat) = 2*(3-1 : Nat) ∧ 1*7 + 2*1 = (1+2 : Nat)*3 ∧ 1*(7-3 : Nat) ≠ (1+2 : Nat)*(3-1) ∧ 1*7 + 1*1 ≠ (1+1 : Nat)*3
-~~~
-
-**回译**　胜负一比二，收益四和损失二正好抵消，赌局与确定的三同值。胜率却不等于二除四，胜负各半时赌局也不与三同值。
-
-**范围**　数字仅供辨认原文中比例的两个分母，不能代替连续性公理。
-
-### sufficient
-
-[〈理性行动的故事〉页 148–149](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=155>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L157) · [Lean 第 422 行](../arguments/Velleman.lean#L422)
-
-> two million
-
-两百万
-
-宁取稳得的一百万，即使赢两百万的胜算任意高也不愿放弃它。有限的效用损失会在足够高的胜算下被抵消。
-
-~~~lean
-∀ g l : Nat, 0 < g → ∀ n : Nat, ∃ w, n < w ∧ l < w*g ∧ w < w+1
-~~~
-
-**回译**　只要胜出的额外效用为正，用同一整数刻度记有限损益，给定任一界都能找到比它多的胜签，再放一张负签。期望净收益已正，风险仍未消失。
-
-**范围**　可放大有理数刻度。须允许这样一系列胜算，且按相同比例的主观权重评定。没有把实际人对小概率的态度写成效用定理。
-
-### sameToss
-
-[〈理性行动的故事〉页 149 注 33](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=156>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L159) · [Lean 第 435 行](../arguments/Velleman.lean#L435)
-
-> the same toss
-
-同一次掷币
-
-两张赌票押的是同一次掷币的相反两面。合并收益时能实现的结果取决于这项联系。
-
-~~~lean
-(∀ s, (∃ r, coupon s r < 2) ∧ ∃ r, 2 < coupon s r) ∧ (∀ r, coupon true r + coupon false r = 5 ∧ 2+2 < coupon true r + coupon false r) ∧ ¬ (∀ x y, 2+2 < coupon true x + coupon false y)
-~~~
-
-**回译**　以五十万美元为单位。两张票单独各有低于二和高于二的结果。押同一次掷币的相反两面，合计总是五，超过两份确定的二。结果若能独立指定便无此保证。
-
-**范围**　按两笔可累加、每次都可取确定款处理，正文另同最初单笔一百万比较。只证明收入，不曾把收入等同于人的效用。
-
 ## 传闻式说法中的消息与来源
 
 ### hearsay
 
-[《道德相对主义的基础》第四章页 62](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=75>) · [正文第 163 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L163) · [Lean 第 228 行](../arguments/Velleman.lean#L228)
+[《道德相对主义的基础》第四章页 62](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=75>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L183) · [Lean 第 228 行](../arguments/Velleman.lean#L228)
 
 > reportative evidential
 
@@ -580,7 +488,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### reported
 
-[交叉复查，Martina Faller〈转述的言语行为承诺〉2019 年作者稿例 2、19 和 §7](<https://pure.manchester.ac.uk/ws/portalfiles/portal/82760228/Faller_Reportatives_and_Commitments_final.pdf#page=12>) · [正文第 165 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L165) · [Lean 第 299 行](../arguments/Velleman.lean#L299)
+[交叉复查，Martina Faller〈转述的言语行为承诺〉2019 年作者稿例 2、19 和 §7](<https://pure.manchester.ac.uk/ws/portalfiles/portal/82760228/Faller_Reportatives_and_Commitments_final.pdf#page=12>) · [正文第 185 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L185) · [Lean 第 299 行](../arguments/Velleman.lean#L299)
 
 > direct denials
 
@@ -596,11 +504,11 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 **范围**　后出的语用分析，限于指定的对话。没有把法勒的解释追记为维勒曼的原话，也没有按听说的消息定真假。
 
-## 钦佩学者的理由与共同观看的经验
+## 各地道德涉及的共同题材
 
 ### exchange
 
-[《道德相对主义的基础》第五章页 97](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=110>) · [正文第 173 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L173) · [Lean 第 243 行](../arguments/Velleman.lean#L243)
+[《道德相对主义的基础》第五章页 97](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=110>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L231) · [Lean 第 243 行](../arguments/Velleman.lean#L243)
 
 > mutual interpretability
 
@@ -618,7 +526,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### meeting
 
-[同书第五章页 98–99](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=112>) · [正文第 173 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L173) · [Lean 第 263 行](../arguments/Velleman.lean#L263)
+[同书第五章页 98–99](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=112>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L231) · [Lean 第 263 行](../arguments/Velleman.lean#L263)
 
 > path-dependent
 
@@ -634,9 +542,11 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 **范围**　设共同新增且不损失。作者允许不同社会从各自处境学到不同的东西，没有承诺这种共同课程一定存在。
 
+## 客观自我意识、相伴与独处
+
 ### alongside
 
-[同书第六章页 111，转述温尼科特](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=124>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L175) · [Lean 第 277 行](../arguments/Velleman.lean#L277)
+[同书第六章页 111，转述温尼科特](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=124>) · [正文第 237 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L237) · [Lean 第 277 行](../arguments/Velleman.lean#L277)
 
 > alone in the presence
 
@@ -652,11 +562,103 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 **范围**　意识关系是给出的可行记录，未从分头专注推出确实互知，更没有验证儿童成长过程。
 
+## 选择之间的联系与够用的界限
+
+### pump
+
+[〈理性行动的故事〉页 132–135、138](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=139>) · [正文第 253 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L253) · [Lean 第 558 行](../arguments/Velleman.lean#L558)
+
+> money pump
+
+凭循环交易不断收钱的办法
+
+按三个固定对象和每次所放弃的另一项组成的六个描述，各试一次数值表示。
+
+~~~lean
+∀ w a b c d : Nat, 0 < d → Trade w d a → Trade a d b → Trade b d c → c + 3*d = w ∧ c < w ∧ (¬∃ u : Prize → Nat, ∀ p q, Beats p q → u q < u p) ∧ ∃ r : Prize → Prize → Nat, ∀ p q, Beats p q → r q p < r p q
+~~~
+
+**回译**　三次交易确实完成、每次收同一正费用，最后钱少三份。循环次序无法给三个对象各配一数来表示。若容许按所放弃者另定数值，三组比较却能一起表示。
+
+**范围**　三次都肯付费是前提。偏好循环本身没推出付过一次钱还愿意再付。六种描述能拟合记录，也可能失去跨场合的约束。
+
+### odds
+
+[〈理性行动的故事〉页 126 注 3，参次页](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=133>) · [正文第 255 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L255) · [Lean 第 338 行](../arguments/Velleman.lean#L338)
+
+> proportion
+
+比值
+
+取确定选项以上的收益 g，以下的损失 d。胜负权重 w、l 不须已归一。
+
+~~~lean
+∀ g d w l : Nat, 0 < d → 0 < l → (w*g = l*d ↔ w*(g+d) = (w+l)*d) ∧ (w*g = l*d → w*g < (w+l)*d)
+~~~
+
+**回译**　损失和负方权重为正。两面加权损益相等恰在胜方权重乘收益损失之和等于总权重乘损失时。此时胜方权重乘收益却严格小于总权重乘损失。
+
+**范围**　第一项给出从赔率到概率的换算，第二项排除把概率直接写作反比。没有从一场赌局恢复整套信度与效用函数。
+
+### tickets
+
+[〈理性行动的故事〉页 127，连续性一段](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=134>) · [正文第 255 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L255) · [Lean 第 354 行](../arguments/Velleman.lean#L354)
+
+> continuity
+
+连续性
+
+项目另配三项效用 7、3、1，检验上一页等式在两种读法下的结果。
+
+~~~lean
+1*(7-3 : Nat) = 2*(3-1 : Nat) ∧ 1*7 + 2*1 = (1+2 : Nat)*3 ∧ 1*(7-3 : Nat) ≠ (1+2 : Nat)*(3-1) ∧ 1*7 + 1*1 ≠ (1+1 : Nat)*3
+~~~
+
+**回译**　胜负一比二，收益四和损失二正好抵消，赌局与确定的三同值。胜率却不等于二除四，胜负各半时赌局也不与三同值。
+
+**范围**　数字仅供辨认原文中比例的两个分母，不能代替连续性公理。
+
+### sufficient
+
+[〈理性行动的故事〉页 148–149](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=155>) · [正文第 257 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L257) · [Lean 第 422 行](../arguments/Velleman.lean#L422)
+
+> two million
+
+两百万
+
+宁取稳得的一百万，即使赢两百万的胜算任意高也不愿放弃它。有限的效用损失会在足够高的胜算下被抵消。
+
+~~~lean
+∀ g l : Nat, 0 < g → ∀ n : Nat, ∃ w, n < w ∧ l < w*g ∧ w < w+1
+~~~
+
+**回译**　只要胜出的额外效用为正，用同一整数刻度记有限损益，给定任一界都能找到比它多的胜签，再放一张负签。期望净收益已正，风险仍未消失。
+
+**范围**　可放大有理数刻度。须允许这样一系列胜算，且按相同比例的主观权重评定。没有把实际人对小概率的态度写成效用定理。
+
+### sameToss
+
+[〈理性行动的故事〉页 149 注 33](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=156>) · [正文第 259 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L259) · [Lean 第 435 行](../arguments/Velleman.lean#L435)
+
+> the same toss
+
+同一次掷币
+
+两张赌票押的是同一次掷币的相反两面。合并收益时能实现的结果取决于这项联系。
+
+~~~lean
+(∀ s, (∃ r, coupon s r < 2) ∧ ∃ r, 2 < coupon s r) ∧ (∀ r, coupon true r + coupon false r = 5 ∧ 2+2 < coupon true r + coupon false r) ∧ ¬ (∀ x y, 2+2 < coupon true x + coupon false y)
+~~~
+
+**回译**　以五十万美元为单位。两张票单独各有低于二和高于二的结果。押同一次掷币的相反两面，合计总是五，超过两份确定的二。结果若能独立指定便无此保证。
+
+**范围**　按两笔可累加、每次都可取确定款处理，正文另同最初单笔一百万比较。只证明收入，不曾把收入等同于人的效用。
+
 ## 晚宴邀请、患者的选择与一生的福祉
 
 ### invitation
 
-[《无价》第二章〈反对死亡权〉页 10–11](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=17>) · [正文第 199 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L199) · [Lean 第 145 行](../arguments/Velleman.lean#L145)
+[《无价》第二章〈反对死亡权〉页 10–11](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=17>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L271) · [Lean 第 145 行](../arguments/Velleman.lean#L145)
 
 > absent
 
@@ -682,7 +684,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### ascent
 
-[同书第七章〈福祉与时间〉页 144](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=151>) · [正文第 205 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L205) · [Lean 第 172 行](../arguments/Velleman.lean#L172)
+[同书第七章〈福祉与时间〉页 144](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=151>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L277) · [Lean 第 172 行](../arguments/Velleman.lean#L172)
 
 > an upward trend
 
@@ -700,7 +702,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### careers
 
-[同书第七章页 150](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=157>) · [正文第 205 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L205) · [Lean 第 185 行](../arguments/Velleman.lean#L185)
+[同书第七章页 150](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=157>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L277) · [Lean 第 185 行](../arguments/Velleman.lean#L185)
 
 > electoral victory
 
@@ -720,7 +722,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### beforeBirth
 
-[同书第六章第一部页 97，参该章页 79 注 1](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=104>) · [正文第 209 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L209) · [Lean 第 202 行](../arguments/Velleman.lean#L202)
+[同书第六章第一部页 97，参该章页 79 注 1](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=104>) · [正文第 281 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L281) · [Lean 第 202 行](../arguments/Velleman.lean#L202)
 
 > prenatal selves
 
@@ -738,7 +740,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### retrospect
 
-[《无价》〈前景中的人〉第三部分页 122–124](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=130>) · [正文第 213 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L213) · [Lean 第 523 行](../arguments/Velleman.lean#L523)
+[《无价》〈前景中的人〉第三部分页 122–124](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=130>) · [正文第 285 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L285) · [Lean 第 523 行](../arguments/Velleman.lean#L523)
 
 > fourteen
 
@@ -756,7 +758,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### extension
 
-[《无价》页 125，比较继续一段人生与开始一段人生](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=132>) · [正文第 215 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L215) · [Lean 第 535 行](../arguments/Velleman.lean#L535)
+[《无价》页 125，比较继续一段人生与开始一段人生](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=132>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L287) · [Lean 第 535 行](../arguments/Velleman.lean#L535)
 
 > continuing
 

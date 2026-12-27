@@ -2342,7 +2342,7 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.retained_without_independence
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.two_objects_of_desire
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.life_cycle_reverses
-#print axioms PhilosophyLean.Spirit.SelfConsciousness.life_does_not_select_observer
+#print axioms PhilosophyLean.Spirit.SelfConsciousness.desire_depends_on_its_object
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.independent_object_regenerates
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.consumed_is_not_yet_self_negating
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.another_is_not_already_recognition
@@ -2354,11 +2354,11 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.risk_is_not_recognition
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.lordship_is_one_sided
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.mediated_enjoyment
-#print axioms PhilosophyLean.Spirit.SelfConsciousness.dependent_witness_fails
+#print axioms PhilosophyLean.Spirit.SelfConsciousness.dependent_confirmation
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.consumption_cannot_leave_form
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.fear_service_formation_are_jointly_required
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.fear_alone_is_formal
-#print axioms PhilosophyLean.Spirit.SelfConsciousness.formation_without_fear_is_partial
+#print axioms PhilosophyLean.Spirit.SelfConsciousness.fear_without_formation
 #print axioms PhilosophyLean.RightDevelopment.EthicalLife.shared_actuality
 #print axioms PhilosophyLean.RightDevelopment.EthicalLife.separate_witnesses_fail
 #print axioms PhilosophyLean.RightDevelopment.EthicalLife.survives_one_absence
@@ -2425,8 +2425,8 @@ import PhilosophyLean
 #print axioms PhilosophyLean.RightDevelopment.Justice.public_understanding
 #print axioms PhilosophyLean.RightDevelopment.Justice.judgment_and_need
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.skill_over_some_is_not_universal
-#print axioms PhilosophyLean.Spirit.SelfConsciousness.one_local_formation_does_not_close_the_domain
-#print axioms PhilosophyLean.Spirit.SelfConsciousness.formed_object_and_selfhood_do_not_force_identity
+#print axioms PhilosophyLean.Spirit.SelfConsciousness.partial_fear
+#print axioms PhilosophyLean.Spirit.SelfConsciousness.form_for_us
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.owned_concept_is_not_alien
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.constant_criterion_has_no_determinate_contrast
 #print axioms PhilosophyLean.Spirit.SelfConsciousness.abstraction_can_preserve_arbitrary_content
@@ -3975,14 +3975,14 @@ import PhilosophyLean
 #print axioms PhilosophyLean.AufbauReality.answerAndAct
 
 -- RelativityBooks
-#print axioms PhilosophyLean.Velleman.no_common_choice
+#print axioms PhilosophyLean.Velleman.unimagined_option
 #print axioms PhilosophyLean.Velleman.rigid_reply_fails
 #print axioms PhilosophyLean.Velleman.public_distinctions
 #print axioms PhilosophyLean.Velleman.standard_in_plan
 #print axioms PhilosophyLean.Velleman.shared_aim_distinct_specs
 #print axioms PhilosophyLean.Velleman.ambiguous_signal
 #print axioms PhilosophyLean.Velleman.missing_alternative
-#print axioms PhilosophyLean.Velleman.overlap_permits_clash
+#print axioms PhilosophyLean.Velleman.invention_changes_frame
 #print axioms PhilosophyLean.Velleman.local_reason
 #print axioms PhilosophyLean.Velleman.local_grounds
 #print axioms PhilosophyLean.Velleman.improvement_trans
@@ -4093,7 +4093,7 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Velleman.AristotleInBali.locality_depends_on_contact
 #print axioms PhilosophyLean.Velleman.AristotleInBali.underperformance_redescription
 #print axioms PhilosophyLean.Velleman.AristotleInBali.mean_and_ceremony_share_form_not_content
-#print axioms PhilosophyLean.Velleman.AristotleInBali.local_schemas_coordinate_differently
+#print axioms PhilosophyLean.Velleman.AristotleInBali.anticipated_uptake
 #print axioms PhilosophyLean.Velleman.AristotleInBali.private_collapse_breaks_interpretation
 #print axioms PhilosophyLean.Velleman.AristotleInBali.better_schema_not_yet_available
 #print axioms PhilosophyLean.Weatherson.sameChoiceDifferentRoutes
@@ -4102,7 +4102,7 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Weatherson.sullyTakesHistoryGiven
 #print axioms PhilosophyLean.Weatherson.relevantQuestionsNotUnrestricted
 #print axioms PhilosophyLean.Velleman.Doables.matching_and_anticipating
-#print axioms PhilosophyLean.Velleman.Doables.contact_can_require_translation
+#print axioms PhilosophyLean.Velleman.Doables.gaze_needs_context
 #print axioms PhilosophyLean.Velleman.Doables.extension_criterion
 #print axioms PhilosophyLean.Velleman.Doables.context_reopens_extension
 #print axioms PhilosophyLean.Velleman.Doables.collapse_blocks_recovery
@@ -4195,7 +4195,7 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Weatherson.Changes.newEnvironment
 #print axioms PhilosophyLean.Weatherson.Changes.environmentMatters
 #print axioms PhilosophyLean.Velleman.CrossReadings.opposite_reports_iff
-#print axioms PhilosophyLean.Velleman.CrossReadings.one_choice_two_facts
+#print axioms PhilosophyLean.Velleman.CrossReadings.indexed_contents
 #print axioms PhilosophyLean.Velleman.CrossReadings.fit_test
 #print axioms PhilosophyLean.Velleman.CrossReadings.no_best_no_requirement
 #print axioms PhilosophyLean.Velleman.CrossReadings.single_support
@@ -4317,7 +4317,7 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Velleman.Agency.only_one_way
 #print axioms PhilosophyLean.Velleman.Agency.two_styles
 #print axioms PhilosophyLean.Velleman.Agency.hidden_readings
-#print axioms PhilosophyLean.Velleman.Agency.reversal_test
+#print axioms PhilosophyLean.Velleman.Agency.deliberate_opacity
 #print axioms PhilosophyLean.Velleman.Agency.before_twice
 #print axioms PhilosophyLean.Velleman.Agency.no_first
 #print axioms PhilosophyLean.Velleman.Agency.explicit_only

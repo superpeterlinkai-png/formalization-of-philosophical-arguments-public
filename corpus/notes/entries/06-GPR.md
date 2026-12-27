@@ -1590,7 +1590,7 @@
 
 反例　[`familiarity_and_validity`](../../PhilosophyLean/HegelSpiritRight.lean#L3669)
 
-物原在卖方手中，买卖双方不同，转让说定却尚未交付。把物恰判给持有者的规则起初判对，转让后判错。于是不能造出只凭谁持有物就总能判定这条规则是否判对的办法。
+设物原归卖方所有，也由卖方持有。买卖双方不同，双方同意并已声明，标的可转让。现依约把所有权转给买方，仍由卖方持有。存在一条规则，只把物判给实际持有它的人。这条规则起初判对，转让后判错，单凭持有记录不能总是判出这条规则是否判对。
 
 ~~~text
 ∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(rule : Option(A) → A → Prop) . (∀(f : Option(A)) (b : A) . rule(f, b) ↔ f = some(b)) ∧ Resolves(h, rule(hands(h))) ∧ ¬Resolves(k, rule(hands(k))) ∧ ¬Expresses(hands, λ(v : Holding(A)) . Resolves(v, rule(hands(v)))))
@@ -3196,7 +3196,7 @@
 
 反例　[`consent_and_force`](../../PhilosophyLean/HegelSpiritRight.lean#L5655)
 
-对一项有效转让，若原由卖方持物且买卖双方相异，就能安排意见和强弱，使人人主张财物归卖方，卖方比买方强，而仅据持有、各人意见和强弱作判断的规则没有一种能在说定前后都判对。
+设能判定任意两位当事人是否为同一人。对一项有效转让，若原由卖方持物且买卖双方相异，就能安排意见和强弱，使人人主张财物归卖方，卖方比买方强，而仅据持有、各人意见和强弱作判断的规则没有一种能在说定前后都判对。
 
 ~~~text
 ∀(A : 𝒰) (inst : DecidableEq(A)) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(vote : A → Option(A)) (rank : A → ℕ) . (∀(a : A) . vote(a) = some(seller(d))) ∧ rank(buyer(d)) < rank(seller(d)) ∧ ¬(∃(rule : Option(A) → (A → Option(A)) → (A → ℕ) → A → Prop) . Resolves(h, rule(hands(h), vote, rank)) ∧ Resolves(k, rule(hands(k), vote, rank))))

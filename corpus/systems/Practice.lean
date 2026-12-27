@@ -90,37 +90,37 @@ theorem shopRestriction :
   exact ⟨d, g, a, yes, no, lightMatters d g a cal ⟨x, dark, says, wrong⟩⟩
 end Reporting
 
-namespace Alternatives
-open PhilosophyLean.Velleman
 
-/-- Change only the matching of actions, keeping availability and preferences
-    fixed. A translation needs a reason even if both lists are exhaustive. -/
-theorem matchMatters {A : Type} (f : Frame A)
-    (asym : ∀ a b, f.prefer a b → ¬ f.prefer b a)
-    (perm : A → A) (a b : A) (ha : f.available a) (hb : f.available b)
-    (pref : f.prefer a b) (ab : perm a = b) (ba : perm b = a) :
-    ¬ Clash f f Eq ∧ Clash f f (fun x y => perm x = y) := by
-  have diff : a ≠ b := by
-    intro eq
-    cases eq
-    exact asym a a pref pref
+
+namespace Perspective
+variable {C Act : Type}
+
+/-- Foundations, pp. 77–78. A report names a person and time. The criterion
+    below asks when every predicate true there also holds at every location
+    still possible for the hearer. A particular direction may need less. -/
+theorem fromNamedFact (possible : C → Prop) (named : C) :
+    (∀ p : C → Prop, p named → ∀ c, possible c → p c) ↔
+      ∀ c, possible c → c = named := by
   constructor
-  · rintro ⟨x, y, u, v, ⟨_, _, _, _, _, _, rfl, rfl⟩, xy, yx⟩
-    exact asym x y xy yx
-  · exact ⟨a, b, b, a, ⟨diff, Ne.symm diff, ha, hb, hb, ha, ab, ba⟩, pref, pref⟩
+  · intro transfer
+    exact transfer (fun c => c = named) rfl
+  · intro locate p fact c live
+    exact (locate c live).symm ▸ fact
 
-theorem oppositePair :
-    ∃ f : Frame Nat, ¬ Clash f f Eq ∧ Clash f f (fun x y => Nat.succ 0 - x = y) ∧
-      (∀ x, f.available x → f.available (1 - x) ∧ 1 - (1 - x) = x) := by
-  let f : Frame Nat := ⟨fun x => x ≤ 1, fun x y => x < y⟩
-  have pair := matchMatters f (fun _ _ h => Nat.not_lt_of_ge (Nat.le_of_lt h))
-    (fun x => 1 - x) 0 1 (Nat.zero_le _) (Nat.le_refl _) (by decide) rfl rfl
-  refine ⟨f, pair.1, pair.2, ?_⟩
-  intro x hx
-  change x ≤ 1 at hx
-  change 1 - x ≤ 1 ∧ _
-  omega
-end Alternatives
+/-- Foundations, pp. 79–80. In the shelter example the author considers
+    incorporating membership in the description of the act. Outside the
+    group, doing anything satisfies such a conditional. A specific way of
+    building would still exclude some courses of action. -/
+theorem conditionalShelter (member : Prop) (build : Act → Prop)
+    (outside : ¬ member) (omits : ∃ a, ¬ build a) :
+    (∀ a, member → build a) ∧
+    (∃ a, (member → build a) ∧ ¬ build a) ∧
+    ¬ (∀ a, (member → build a) → build a) := by
+  obtain ⟨a,ha⟩ := omits
+  have automatic : ∀ a, member → build a :=
+    fun _ h => False.elim (outside h)
+  exact ⟨automatic,⟨a,automatic a,ha⟩,fun rule => ha (rule a (automatic a))⟩
+end Perspective
 
 namespace Inquiry
 open PhilosophyLean.Weatherson

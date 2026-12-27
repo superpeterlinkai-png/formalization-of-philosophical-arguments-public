@@ -1,16 +1,16 @@
 {
   "lean": "4.8.0",
   "base_corpus": {
+    "modules": 17,
+    "theorems": 4391,
+    "no_axioms": 2643,
+    "with_axioms": 1748,
+    "edges": 5382,
     "axiom_occurrences": {
       "Classical.choice": 1183,
       "Quot.sound": 1378,
-      "propext": 1715
-    },
-    "edges": 5389,
-    "modules": 17,
-    "no_axioms": 2642,
-    "theorems": 4391,
-    "with_axioms": 1749
+      "propext": 1714
+    }
   },
   "article": {
     "axiom_occurrences": {

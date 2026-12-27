@@ -148,6 +148,12 @@ checks/AnalectsStudy.lean,Recheck.AnalectsStudy.canCoincide,Classical.choice
 checks/Aristotle.lean,Recheck.AristotleStudy.wallAndBreath,propext
 checks/Aristotle.lean,Recheck.AristotleStudy.horizon,"Classical.choice, propext, Quot.sound"
 checks/Aristotle.lean,Recheck.AristotleStudy.saw,
+checks/Aristotle.lean,Recheck.AristotleStudy.Drama.consistent,propext
+checks/Aristotle.lean,Recheck.AristotleStudy.Drama.switches,
+checks/Aristotle.lean,Recheck.AristotleStudy.Drama.omission,
+checks/Aristotle.lean,Recheck.AristotleStudy.Drama.knowledgeAlone,
+checks/Aristotle.lean,Recheck.AristotleStudy.Drama.recover,
+checks/Aristotle.lean,Recheck.AristotleStudy.Drama.preserves,propext
 checks/Assess.lean,Recheck.Assess.Raisins.noSharedReport,
 checks/Assess.lean,Recheck.Assess.Raisins.openBothWays,
 checks/Assess.lean,Recheck.Assess.Raisins.bothObservers,
@@ -1163,6 +1169,8 @@ checks/WdL.lean,Recheck.WdL.strengthOfWitness,
 checks/WdL.lean,Recheck.WdL.arbitraryLengths,
 checks/WdL.lean,Recheck.WdL.noEndlessRoute,"propext, Classical.choice, Quot.sound"
 checks/WdL.lean,Recheck.WdL.restartEverywhere,Classical.choice
+checks/WdL.lean,Recheck.WdL.constantAtDoubleRoot,"propext, Classical.choice, Quot.sound"
+checks/WdL.lean,Recheck.WdL.constantExample,"propext, Classical.choice, Quot.sound"
 checks/WeathersonStudy.lean,Recheck.WeathersonStudy.literal,
 checks/WeathersonStudy.lean,Recheck.WeathersonStudy.criterion,
 checks/WeathersonStudy.lean,Recheck.WeathersonStudy.uniform,

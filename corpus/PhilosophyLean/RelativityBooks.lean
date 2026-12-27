@@ -1,37 +1,37 @@
 /-!
-# 两种关系的形式化重建
-
-J. David Velleman, Foundations for Moral Relativism, 2nd expanded ed., 2015,
-DOI 10.11647/OBP.0086。Brian Weatherson, Knowledge: A Human Interest Story,
-2024, DOI 10.11647/OBP.0425。下列页码用书页，PDF 序号依次加 13、9。
-两书共享的是研究方法上的问题：什么随处境改变，什么仍可比较。
-两个命名空间互相独立。有限模型中的约定、作者的主张及检验结果分别标明。
+# J. David Velleman, Foundations for Moral Relativism
+第二增订版，2015，DOI 10.11647/OBP.0086。正文页加 13 得 PDF 页。
+同一文件另收 Brian Weatherson, Knowledge: A Human Interest Story，
+2024，DOI 10.11647/OBP.0425。正文页加 9 得 PDF 页。
+各章依所属书的题目和页码标注。后列的演绎须具备各条写明的前提。
 -/
+
 namespace PhilosophyLean.Velleman
 
 /-! ## I. Introduction, pp. 1–4
-每个共同体有自己的行动类型。比较双方靠对译关系，不预设一套共同的可选行动。
-一次正面冲突要求同一对备选项在两边都可用，且对同一选择作相反判断。
-这里取二选一的特例，正面冲突与共用论题是两个不同层次。 -/
-
-structure Frame (A : Type) where
-  available : A → Prop
-  prefer : A → A → Prop
+维勒曼要说明多种道德何以可能各在当地有效。这要求说明地方风习
+怎样有道德的约束力和题材。第 1 页注 2 从近居而须经常交往说起。
+第 2 页给出行动分类方面的一项限制。第 3 页谈共享题材，
+第 4 页指明第五章在全书中的位置。 -/
 
 variable {A B S : Type}
 
-def MatchChoice (f : Frame A) (g : Frame B) (link : A → B → Prop)
-    (a b : A) (x y : B) : Prop :=
-  a ≠ b ∧ x ≠ y ∧ f.available a ∧ f.available b ∧
-  g.available x ∧ g.available y ∧ link a x ∧ link b y
+/-- 第 2 页。若所涉选项从未进入考虑，便谈不上对这次选择已有意见
+或有形成意见的根据。这里提取一项必要条件。grasp 记录这种理解
+所及的行动描述，issue q a 表示具体选择 q 涉及做法 a。
+形成意见还需要什么根据，留给相应的实践情形。 -/
+def presupposes {Q : Type} (issue : Q → A → Prop) (grasp : A → Prop)
+    (judgment : Q → Prop) :=
+  ∀ q, judgment q → ∀ a, issue q a → grasp a
 
-def Clash (f : Frame A) (g : Frame B) (link : A → B → Prop) : Prop :=
-  ∃ a b x y, MatchChoice f g link a b x y ∧ f.prefer a b ∧ g.prefer y x
+theorem unimagined_option {Q : Type} (issue : Q → A → Prop)
+    (grasp : A → Prop) (opinion grounds : Q → Prop)
+    (view : presupposes issue grasp opinion)
+    (reason : presupposes issue grasp grounds)
+    (q : Q) (a : A) (involved : issue q a) (unseen : ¬ grasp a) :
+    ¬ opinion q ∧ ¬ grounds q :=
+  ⟨fun h => unseen (view q h a involved), fun h => unseen (reason q h a involved)⟩
 
-theorem no_common_choice (f : Frame A) (g : Frame B) (link : A → B → Prop)
-    (h : ∀ a b x y, ¬ MatchChoice f g link a b x y) : ¬ Clash f g link := by
-  rintro ⟨a,b,x,y,matchAB,_⟩
-  exact h a b x y matchAB
 
 /-! ## II. Virtual Selves, pp. 19–21
 表现的连贯性与根据对方的理解调整下一步可以分开。模型只观察一次反馈。
@@ -121,46 +121,46 @@ theorem shared_aim_distinct_specs :
     cases s <;> rfl
 
 /-! ## IV. Doables, pp. 55–58, 68–74
-常规行动由本地的描述与表演配对。暂不处理个人发明。对译者可以理解
-某个孤立描述，却找不到对应的选择。若二者都有可对应的备选项，词表
-其余部分有差别也可能形成争执。 -/
+人在意向和计划中所用的描述，也得让一同生活的人听懂或看懂。
+第 68–69 页的目光涉及被注意的先后以及是否曾招人注意。
+先把情形限于每种完整表现有一种解读的图式。 -/
 
-def repertoire (s : Schema A S) (p : A → A → Prop) : Frame A :=
-  ⟨fun a => s.interpret (s.perform a) = a, p⟩
+def recognized (s : Schema A S) (a : A) :=
+  s.interpret (s.perform a) = a
 
-/-- 若同一信号需被解读成两种行动，至少有一种无法在这套解读模式中
+/-- 若同一表现需被解读成两种行动，至少有一种无法在这套解读模式中
     作为独立选项被辨认。这里直接使用上章对公共区分的要求。 -/
-theorem ambiguous_signal (s : Schema A S) (p : A → A → Prop) {a b : A}
+theorem ambiguous_signal (s : Schema A S) {a b : A}
     (diff : a ≠ b) (same : s.perform a = s.perform b) :
-    ¬ Coordinated s ∧
-    ¬ ((repertoire s p).available a ∧ (repertoire s p).available b) := by
+    ¬ Coordinated s ∧ ¬ (recognized s a ∧ recognized s b) := by
   refine ⟨fun h => public_distinctions s h diff same,?_⟩
   rintro ⟨ha,hb⟩
   exact diff (Eq.trans (Eq.symm ha) (Eq.trans (congrArg s.interpret same) hb))
 
-theorem missing_alternative (s : Schema A S) (g : Frame B)
-    (p : A → A → Prop) (link : A → B → Prop)
-    (one : ∀ a b x y, link a x → link b y → a = b) :
-    ¬ Clash (repertoire s p) g link := by
-  apply no_common_choice
-  rintro a b x y ⟨ne,_,_,_,_,_,ax,by'⟩
-  exact ne (one a b x y ax by')
+/-- 第 73 页。原文以放弃观光去登山为例。记录作此描述的最低条件。
+    即便两项皆可考虑，也可能没有谁真的在它们之间作了选择。 -/
+def insteadOf (doable : A → Prop) (act forgone : A) :=
+  doable act ∧ doable forgone ∧ act ≠ forgone
 
-/-- 第一组有两种描述，另一组有三种。两边都能区分前两项。
-    这是对“只要词表有异就无从争执”这一强读法的反例。 -/
-theorem overlap_permits_clash :
-    ∃ (s : Schema Bool Bool) (g : Frame (Fin 3)) (link : Bool → Fin 3 → Prop),
-      Coordinated s ∧ (∀ a, ¬ link a 2) ∧
-      Clash (repertoire s (fun a b => a = false ∧ b = true)) g link := by
-  let s : Schema Bool Bool := ⟨id,id⟩
-  let g : Frame (Fin 3) := ⟨fun _ => True, fun a b => a = 1 ∧ b = 0⟩
-  let link := fun (a : Bool) (x : Fin 3) => x = (if a then 1 else 0)
-  refine ⟨s,g,link,fun _ => rfl,?_,false,true,0,1,?_,⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
-  · intro a
-    cases a with
-    | false => exact (by decide : (2 : Fin 3) ≠ 0)
-    | true => exact (by decide : (2 : Fin 3) ≠ 1)
-  · exact ⟨by decide,by decide,rfl,rfl,True.intro,True.intro,rfl,rfl⟩
+theorem missing_alternative (doable : A → Prop) (newAct : A)
+    (missing : ¬ doable newAct) :
+    ∀ a, ¬ insteadOf doable a newAct :=
+  fun _ h => missing h.2.1
+
+/-- 第 73 页及注 42。把发明后取得的做法添入可选范围，旧做法仍在。
+    比较描述随之增加。维勒曼说这可能改变实践上的考虑。 -/
+theorem invention_changes_frame (before after : A → Prop) (newAct : A)
+    (kept : ∀ a, before a → after a) (missing : ¬ before newAct)
+    (added : after newAct) :
+    (∀ a b, insteadOf before a b → insteadOf after a b) ∧
+    ∀ a, before a → insteadOf after a newAct ∧ ¬ insteadOf before a newAct := by
+  refine ⟨fun a b h => ⟨kept a h.1, kept b h.2.1, h.2.2⟩, ?_⟩
+  intro a ha
+  have ne : a ≠ newAct := fun eq => missing (eq ▸ ha)
+  exact ⟨⟨kept a ha, added, ne⟩, missing_alternative before newAct missing a⟩
+
+
+
 
 /-! ## V. Foundations for Moral Relativism, pp. 84–94
 “广受引证”与“当地人通常钦佩学者”分别占据对象特征与解释框架的位置。
@@ -872,21 +872,21 @@ theorem extrinsic_motives_insufficient {Person : Type}
   intro explain
   exact (explain p hp (scope p hp)).elim hf hd
 
-/-- I，页 2–3。两边都在处理同一主题，各有两个选项，各有严格取舍。
-两边各有一项可对译的做法，余下一项只在本地可用。
-这是把粗粒度归类与可对译的选项分开的示例。 -/
-theorem shared_theme_without_clash :
-    ∃ (f g : Frame Bool) (theme : Bool → Bool)
-      (link : Bool → Bool → Prop),
-      (∀ i, f.available i ∧ g.available i ∧ theme i = false) ∧
-      f.prefer false true ∧ g.prefer true false ∧ link false false ∧ ¬ Clash f g link := by
-  let s : Schema Bool Bool := ⟨id,id⟩
-  let p := fun a b : Bool => a = false ∧ b = true
-  let g : Frame Bool := ⟨fun _ => True, fun a b => a = true ∧ b = false⟩
-  let link := fun a b : Bool => a = false ∧ b = false
-  refine ⟨repertoire s p,g,fun _ => false,link,fun _ => ⟨rfl,True.intro,rfl⟩,
-    ⟨rfl,rfl⟩,⟨rfl,rfl⟩,⟨rfl,rfl⟩,?_⟩
-  exact missing_alternative s g p link (fun _ _ _ _ h k => h.1.trans k.1.symm)
+/-- I，页 2–3。把题材看作许多具体事项可涉及的内容。这里检验
+一个局部情形。两项要求确有共同题材，其中一项所涉的行动却超出
+另一处已有的理解。此处没有把这项假设推广到所有道德要求。 -/
+theorem shared_theme_without_clash {Q T : Type} (issue : Q → A → Prop)
+    (grasp : A → Prop) (opinion grounds : Q → Prop) (topic : Q → T)
+    (view : presupposes issue grasp opinion)
+    (reason : presupposes issue grasp grounds)
+    (q r : Q) (a : A) (same : topic q = topic r) (own : opinion r)
+    (involved : issue q a) (unseen : ¬ grasp a) :
+    (∃ x, opinion x ∧ topic x = topic q) ∧ q ≠ r ∧ ¬ opinion q ∧ ¬ grounds q := by
+  have absent := unimagined_option issue grasp opinion grounds view reason q a involved unseen
+  exact ⟨⟨r,own,same.symm⟩,fun eq => absent.1 (eq.symm ▸ own),absent⟩
+
+
+
 
 /-- II，页 7–9。同一段动作在两种约定下产生不同结果。只看动作回放的
 判定函数无法同时给出两个结果。固定虚拟环境及界面后，两个函数的复合则能
@@ -1820,25 +1820,25 @@ theorem mean_and_ceremony_share_form_not_content :
   · exact Bool.noConfusion
   · exact Bool.noConfusion
 
+/-- A finite alphabet used later for the calculation about new signals. -/
 def directSchema : Schema Bool Bool := ⟨id, id⟩
 
-def reversedSchema : Schema Bool Bool := ⟨Bool.not, Bool.not⟩
+/-- III, pp. 49–50. To let someone else recognize a particular activity
+    I must anticipate their reading of my performance. Only the cues
+    I use enter the calculation. Accuracy on those cues is an assumption. -/
+theorem anticipated_uptake (s : Schema A S) (other : S → A)
+    (forecast : ∀ a, s.interpret (s.perform a) = other (s.perform a)) :
+    Coordinated s ↔ ∀ a, other (s.perform a) = a := by
+  constructor
+  · intro h a
+    exact (forecast a).symm.trans (h a)
+  · intro h a
+    exact (forecast a).trans (h a)
 
-/-- Two isolated groups can each package and unpack behavior successfully by a
-    different public code.  Coordination within either group therefore does not
-    by itself select one globally privileged conception of agency. -/
-theorem local_schemas_coordinate_differently :
-    Coordinated directSchema ∧ Coordinated reversedSchema ∧
-    ∀ a, directSchema.perform a ≠ reversedSchema.perform a := by
-  refine ⟨fun _ => rfl, ?_, ?_⟩
-  · intro a
-    cases a <;> rfl
-  · intro a
-    cases a <;> decide
+/-- III, pp. 49–50. An observer who can distinguish entertaining a
+    child from playing to win must have some way of telling the respective
+    performances apart. The calculation concerns recognizability. -/
 
-/-- A private collapse of publicly distinct action descriptions is incompatible
-    with successful mutual interpretation.  This is the point at which the
-    socially learned well/bad distinction acquires authority in the argument. -/
 theorem private_collapse_breaks_interpretation (s : Schema A S)
     (coordinated : Coordinated s) {well badly : A} (different : well ≠ badly)
     (collapsed : s.perform well = s.perform badly) : False :=
@@ -1990,21 +1990,21 @@ theorem matching_and_anticipating :
   ⟨fun _ _ => ⟨rfl,rfl⟩,fun _ => false,fun _ => true,rfl,
     fun h => Bool.noConfusion (h false).1⟩
 
-/-- 同一信号可供两组人内部使用。一旦交往，保持各自读法并要求对方
-按自己的原描述理解，有别于经过对译再识别。 -/
+/-- 表现怎样被另一位参与者解读。也供补证中考察转述之用。 -/
 def readsAcross (sender : Schema A S) (hearer : Schema B S) (translate : A → B) :=
   ∀ a, hearer.interpret (sender.perform a) = translate a
 
-theorem contact_can_require_translation :
-    let s := AristotleInBali.directSchema
-    let t := AristotleInBali.reversedSchema
-    Coordinated s ∧ Coordinated t ∧ ¬ readsAcross s t id ∧
-      readsAcross s t Bool.not ∧ readsAcross t s Bool.not ∧
-      ∀ x : Bool, Bool.not (Bool.not x) = x := by
-  have h := AristotleInBali.local_schemas_coordinate_differently
-  refine ⟨h.1,h.2.1,fun e => Bool.noConfusion (e false),fun _ => rfl,fun _ => rfl,?_⟩
-  intro x
-  cases x <;> rfl
+/-- IV，68–69 页。交往中若有多种目光能被区别，单看眼睛的朝向却
+    无法区别其中两项，就不能靠朝向读出全部用意。 -/
+theorem gaze_needs_context (s t : Schema A S) (direction : S → W)
+    (uptake : readsAcross s t id) (a b : A) (diff : a ≠ b)
+    (same : direction (s.perform a) = direction (s.perform b)) :
+    ¬ ∃ decode : W → A, ∀ x, decode (direction (s.perform x)) = t.interpret (s.perform x) := by
+  rintro ⟨decode,h⟩
+  have first : decode (direction (s.perform a)) = a := (h a).trans (uptake a)
+  have last : decode (direction (s.perform b)) = b := (h b).trans (uptake b)
+  exact diff (first.symm.trans ((congrArg decode same).trans last))
+
 
 /-- 书页 57 的发明例外。Option A 标出一种刚增添的描述，没有事先列出
 所有可发明之事。此处额外固定旧表现与信号域，并要求新做法也获准确解读。
@@ -2043,7 +2043,7 @@ theorem context_reopens_extension :
     (¬ ∃ t, publicExtension s t) ∧
     (∃ t : Schema (Option Bool) (Bool × Bool),
       Coordinated t ∧ ∀ a, (t.perform (some a)).1 = s.perform a) := by
-  have h := AristotleInBali.local_schemas_coordinate_differently.1
+  have h : Coordinated AristotleInBali.directSchema := fun _ => rfl
   constructor
   · intro ext
     obtain ⟨z,fresh⟩ := (extension_criterion AristotleInBali.directSchema h).mp ext
@@ -2236,24 +2236,24 @@ theorem broome_cycle :
   intro h
   exact Bool.noConfusion ((indifference_test prefers).mp h .sights .mountain .home rfl rfl)
 
-/-- IV，73–74 页。理解外地所有选项不保证它们在本地都是可选项。
-显式区分理解与实际可选。对方框架内则能就同一对选项提出相反判断。 -/
-theorem understanding_and_local_dispute :
-    ∃ (visitor localView reassessment : Frame Bool) (understands : Bool → Prop),
-      (∀ a, understands a ∧ localView.available a) ∧
-      visitor.prefer false true ∧ localView.prefer true false ∧
-      ¬ Clash visitor localView Eq ∧ Clash reassessment localView Eq := by
-  let p := fun a b : Bool => a = false ∧ b = true
-  let visitor : Frame Bool := ⟨fun a => a = false,p⟩
-  let localView : Frame Bool := ⟨fun _ => True,fun a b => a = true ∧ b = false⟩
-  let reassessment : Frame Bool := ⟨localView.available,p⟩
-  refine ⟨visitor,localView,reassessment,fun _ => True,fun _ => ⟨True.intro,True.intro⟩,
-    ⟨rfl,rfl⟩,⟨rfl,rfl⟩,?_,false,true,false,true,
-    ⟨by decide,by decide,True.intro,True.intro,True.intro,True.intro,rfl,rfl⟩,
-    ⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
-  apply no_common_choice
-  rintro a b _ _ ⟨diff,_,ha,hb,_⟩
-  exact diff (Eq.trans ha (Eq.symm hb))
+/-- IV，73–74 页。每项批评说明打算诉诸哪一种实际可行的替代做法。
+    它在当地是否突出、批评者是否据此提出异议，都留给具体情境。 -/
+def localObjection (options : A → Prop) (act : A) (objects : A → Prop) :=
+  ∃ alt, insteadOf options act alt ∧ objects alt
+
+/-- 原书暂许通过民族志已经了解当地可选的各种做法。即使把讨论
+    限于已经理解的做法，能就当地选项提出的异议也完全保留。 -/
+theorem understanding_and_local_dispute (options understands : A → Prop)
+    (act : A) (objects : A → Prop) (learned : ∀ a, options a → understands a) :
+    localObjection options act objects ↔
+      localObjection (fun a => options a ∧ understands a) act objects := by
+  constructor
+  · rintro ⟨alt,⟨ha,hb,ne⟩,obj⟩
+    exact ⟨alt,⟨⟨ha,learned act ha⟩,⟨hb,learned alt hb⟩,ne⟩,obj⟩
+  · rintro ⟨alt,⟨ha,hb,ne⟩,obj⟩
+    exact ⟨alt,⟨ha.1,hb.1,ne⟩,obj⟩
+
+
 
 end PhilosophyLean.Velleman.Doables
 
@@ -3367,20 +3367,20 @@ theorem opposite_reports_iff (a b : C) (q : Q) :
   · intro ne
     exact ⟨fun c t => a = c ∧ t = q,⟨rfl,rfl⟩,fun h => ne h.1⟩
 
-/-- 给双方同一对可选项，并赋予相反偏好。保留两人的判断内容中不同的
-社群索引时，两份许可报告可同真。一旦来访者也在当地索引下提出否定，
-两份报告便不能同真。此处从选择到报告的搭配是例设，不从偏好推出许可。 -/
-def ownChoice (a : Bool) : Frame Bool :=
-  ⟨fun _ => True,fun x y => x = a ∧ y ≠ a⟩
+/-- V，76、79 页。许可在具体共同体内成立。若对同一做法的两份
+    报告均真，一份说许可，一份说不许可，补足「对我们」的所指
+    便会得到不同的事实参数。这里只核查命题内容。
+    第 76 页对实际怎样做的分歧另有明确说明。 -/
+theorem indexed_contents (permit : C → Q → Prop) (a b : C) (q : Q)
+    (yes : permit a q) (no : ¬ permit b q) :
+    (a,q) ≠ (b,q) ∧ ¬ consistentReports a a q ∧ ¬ consistentReports b b q := by
+  have distinct := (opposite_reports_iff a b q).mp ⟨permit,yes,no⟩
+  refine ⟨?_, fun h => (opposite_reports_iff a a q).mp h rfl,
+    fun h => (opposite_reports_iff b b q).mp h rfl⟩
+  intro e
+  exact distinct (congrArg Prod.fst e)
 
-theorem one_choice_two_facts (q : Q) :
-    Clash (ownChoice true) (ownChoice false) Eq ∧
-    consistentReports true false q ∧ ¬ consistentReports true true q :=
-  ⟨⟨true,false,true,false,
-      ⟨by decide,by decide,True.intro,True.intro,True.intro,True.intro,rfl,rfl⟩,
-      ⟨rfl,by decide⟩,⟨rfl,by decide⟩⟩,
-    (opposite_reports_iff _ _ q).mpr (by decide),
-    fun h => (opposite_reports_iff _ _ q).mp h rfl⟩
+
 
 /-! V，88–91。整体解释以行为与态度的一组描述为单位。
 约定一种较强的检验：至少一组最合适，而且每组最合适的描述都要求同一行动。
@@ -5173,35 +5173,35 @@ theorem hidden_readings (cue : W → C) (read : W → S → A) (aim : A → A) :
     exact ⟨fun c a s => ∀ v, cue v = c → read v s = aim a,h,
       fun w _ _ good => good w rfl⟩
 
-def convention (w : Bool) :=
-  if w then AristotleInBali.reversedSchema else AristotleInBali.directSchema
+/-! III.2，第 49 页。若为了某个目的有意不让对方读懂行为，
+仍须考虑对方会怎样解读。此处只取一个目标，把能想到的读法都
+纳入考虑。一个线索可在许多不同场合出现。 -/
+def keepsHidden (cue : W → C) (read : W → S → A) (secret : A)
+    (allow : C → S → Prop) :=
+  (∀ w, ∃ s, allow (cue w) s) ∧
+  (∀ w s, allow (cue w) s → read w s ≠ secret)
 
-/-- 书页 49 的有意不让别人看懂。为便于检验，取故意使对方把二项中
-这一项读成另一项。能准确误导和能准确传达在这里都需要辨别两种读法。 -/
-theorem reversal_test (cue : Bool → Bool) (aim : Bool → Bool) :
-    (∃ allow, answers cue (fun w => (convention w).interpret) aim allow) ↔
-    cue false ≠ cue true := by
-  apply Iff.trans (hidden_readings _ _ _)
+/-- 哪些表现方式能让预定的意图不被识别，取决于现在手头的线索
+    所容许的各种读法。证明从整个可用范围中取一项，再从每个场合
+    都不会泄露的条件构造可用范围。 -/
+theorem deliberate_opacity (cue : W → C) (read : W → S → A) (secret : A) :
+    (∃ allow, keepsHidden cue read secret allow) ↔
+    ∀ w, ∃ s, ∀ v, cue v = cue w → read v s ≠ secret := by
   constructor
-  · intro h eq
-    obtain ⟨x,ok⟩ := h false false
-    have f : x = aim false := ok false rfl
-    have t : (!x) = aim false := ok true eq.symm
-    have bad := f.trans t.symm
-    cases x <;> exact Bool.noConfusion bad
-  · intro distinct w a
-    refine ⟨(convention w).perform (aim a),?_⟩
+  · rintro ⟨allow,live,safe⟩ w
+    obtain ⟨s,ok⟩ := live w
+    refine ⟨s,?_⟩
     intro v eq
-    have same : v = w := by
-      cases v <;> cases w
-      · rfl
-      · exact False.elim (distinct eq)
-      · exact False.elim (distinct eq.symm)
-      · rfl
-    rw [same]
-    cases w
-    · exact AristotleInBali.local_schemas_coordinate_differently.1 (aim a)
-    · exact AristotleInBali.local_schemas_coordinate_differently.2.1 (aim a)
+    exact safe v s (eq.symm ▸ ok)
+  · intro h
+    let allow := fun c s => ∀ v, cue v = c → read v s ≠ secret
+    refine ⟨allow,h,?_⟩
+    intro w s ok
+    exact ok w rfl
+
+
+
+
 
 /-! III.2，50–51。区分先取得「施事」的一般观念与先掌握如何使行为
 可解读的方式。假如前者只能从先前已经亲历的施事学会，而每次施事

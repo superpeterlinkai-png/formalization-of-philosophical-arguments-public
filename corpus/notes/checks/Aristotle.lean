@@ -65,4 +65,98 @@ theorem saw {X : Type} (cuts teeth iron : X → Prop)
   · rintro ⟨x,h,n⟩ reverse
     exact n (needsTeeth x (reverse x h))
 
+
+/- 《诗学》14，1453b27–1454a8。行动限定为行将伤害亲属的情形。
+   后两项分别在行动后与动手前认出。这里只列本段比较的四种，
+   「临事认出」专指因认出而没有下手。 -/
+namespace Drama
+
+inductive Plot where
+  | knowsStops
+  | knowsActs
+  | learnsAfter
+  | learnsInTime
+
+open Plot
+
+def knew : Plot → Bool
+  | knowsStops | knowsActs => true
+  | learnsAfter | learnsInTime => false
+
+def did : Plot → Bool
+  | knowsActs | learnsAfter => true
+  | knowsStops | learnsInTime => false
+
+/-- 只列本段相邻的三次比较。用一个不对称的关系来读「较好」。 -/
+def Comparisons (better : Plot → Plot → Prop) :=
+  better knowsActs knowsStops ∧
+  better learnsAfter knowsActs ∧
+  better learnsInTime learnsAfter
+
+/-- 三处比较可以同时满足。其余比较取相邻三项的传递结果。 -/
+def order : Plot → Plot → Prop
+  | knowsActs, knowsStops => True
+  | learnsAfter, knowsActs | learnsAfter, knowsStops => True
+  | learnsInTime, learnsAfter | learnsInTime, knowsActs | learnsInTime, knowsStops => True
+  | _, _ => False
+
+theorem consistent :
+    Comparisons order ∧ (∀ x y, order x y → ¬ order y x) ∧
+    (∀ x y z, order x y → order y z → order x z) := by
+  refine ⟨⟨True.intro, True.intro, True.intro⟩, ?_, ?_⟩
+  · intro x y; cases x <;> cases y <;> simp [order]
+  · intro x y z; cases x <;> cases y <;> cases z <;> simp [order]
+
+/-- 换成行动之前才认出这一路情节，动手与停手的次序倒过来。 -/
+theorem switches (better : Plot → Plot → Prop)
+    (asym : ∀ x y, better x y → ¬ better y x)
+    (reading : Comparisons better) :
+    better knowsActs knowsStops ∧ ¬ better learnsAfter learnsInTime ∧
+    better learnsInTime learnsAfter ∧ ¬ better knowsStops knowsActs :=
+  ⟨reading.1, asym _ _ reading.2.2, reading.2.2, asym _ _ reading.1⟩
+
+/-- 只比较做与未做，无从在两种知情次序下都复现原判断。
+    此处不先规定「做」较好或「未做」较好。 -/
+theorem omission (better : Plot → Plot → Prop)
+    (asym : ∀ x y, better x y → ¬ better y x)
+    (reading : Comparisons better) :
+    ¬ ∃ compare : Bool → Bool → Prop,
+      ∀ p q, knew p = knew q → (better p q ↔ compare (did p) (did q)) := by
+  rintro ⟨compare,matchup⟩
+  have yes : compare true false := (matchup knowsActs knowsStops rfl).mp reading.1
+  exact (switches better asym reading).2.1
+    ((matchup learnsAfter learnsInTime rfl).mpr yes)
+
+/-- 明知时，加害与停手这两种情形已有高下，只记动念时是否知情亦不够。 -/
+theorem knowledgeAlone (better : Plot → Plot → Prop)
+    (asym : ∀ x y, better x y → ¬ better y x)
+    (reading : Comparisons better) :
+    ¬ ∃ compare : Bool → Bool → Prop, ∀ p q, better p q ↔ compare (knew p) (knew q) := by
+  rintro ⟨compare,matchup⟩
+  have yes := (matchup knowsActs knowsStops).mp reading.1
+  exact asym _ _ reading.1 ((matchup knowsStops knowsActs).mpr yes)
+
+/-- 保留两栏时能无歧义地读回段中所列的一种情节。 -/
+def reconstruct : Bool → Bool → Plot
+  | true, true => knowsActs
+  | true, false => knowsStops
+  | false, true => learnsAfter
+  | false, false => learnsInTime
+
+theorem recover :
+    (∀ p, reconstruct (knew p) (did p) = p) ∧
+    ∀ k d, knew (reconstruct k d) = k ∧ did (reconstruct k d) = d := by
+  constructor
+  · intro p; cases p <;> rfl
+  · intro k d; cases k <;> cases d <;> exact ⟨rfl,rfl⟩
+
+theorem preserves (better : Plot → Plot → Prop) :
+    ∃ compare : (Bool × Bool) → (Bool × Bool) → Prop,
+      ∀ p q, better p q ↔ compare (knew p, did p) (knew q, did q) := by
+  refine ⟨fun x y => better (reconstruct x.1 x.2) (reconstruct y.1 y.2), ?_⟩
+  intro p q
+  simp only [recover.1]
+
+end Drama
+
 end Recheck.AristotleStudy

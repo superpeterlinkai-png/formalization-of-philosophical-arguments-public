@@ -20,9 +20,16 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ("lean-toolchain", "lakefile.lean", "lake-manifest.json", "PhilosophyLean.lean",
         "Audit.lean", "Dependencies.lean", "proofs.csv")
 EXPECTED = {
-    "modules": 17, "theorems": 4391, "no_axioms": 2642, "with_axioms": 1749,
-    "edges": 5389,
-    "axiom_occurrences": {"Classical.choice": 1183, "Quot.sound": 1378, "propext": 1715},
+    "modules": 17,
+    "theorems": 4391,
+    "no_axioms": 2643,
+    "with_axioms": 1748,
+    "edges": 5382,
+    "axiom_occurrences": {
+        "Classical.choice": 1183,
+        "Quot.sound": 1378,
+        "propext": 1714
+    }
 }
 NAME = r"PhilosophyLean\.[\w'.]+"
 REPORT = re.compile(

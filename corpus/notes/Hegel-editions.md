@@ -47,6 +47,12 @@
 
 还要问一阶项。令两个增量同时带上参数 h。向前差成为 h(ya+xb) + h²ab。[sameLinearPart](../PhilosophyLean/HegelLogicSystem.lean#L4582)说明在这个自然数多项式模型中，两者的一阶系数相同。黑格尔质疑的有限差等式不能当作牛顿原文又写出的一道等式。有限差不同，也没有推翻微分的乘积法则。若要解释矩、初生、消逝，这两次验算仍留下原著的概念问题。
 
+## 省去常数与已知重根
+
+在[《逻辑学》存在论附注二](https://www.hegel-system.de/de/werke/05/05-01.htm#A646)末尾，黑格尔写道，省去常数之所以无碍于确定根的值，有一个限定，*im Falle ihrer Gleichheit*，即诸根相等时。他随即说，常数也是根的函数。二次方程 x²＝ax＋b 已知有重根 x，取 a 的一半就够了，b 也同时被规定成 −x²。[constantAtDoubleRoot](checks/WdL.lean#L767) 取整数，先给 2x＝a，再把任意整数 t 代回去，方程化成 (t−x)²＝0。这里能先写 2x＝a 的根据见[已知一根时的计算](../systems/arguments/Hegel.lean#L201)。
+
+[constantExample](checks/WdL.lean#L786) 是据这段话另作的验算。a 都取六。常数 b 为负九时只有三这一个根，换成负八，原式的根变成二与四。导式 2x−6 在三仍为零。要从导式找到原方程的根，原文所说的相等条件确实在起作用。
+
 ## 「反比」的两种算式
 
 1812 年本[第 253 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=293)说一方增加多少，另一方减少多少。下读至[第 256 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=296)，可以直接读到「Summe der beyden Seiten」。核对 [GW 11，182 页](https://hegel.idealismedition.com/text?work=gw-11#page-196)和[184 页](https://hegel.idealismedition.com/text?work=gw-11#page-198)。称这里的共同规定为 q，两边为 x、y，在非负数上可写 x + y = q。若保持 q，增加的一边就从另一边取得同样多。若 y 须为正，x 达不到 q。若允许 y 等于零，x 可以取 q。[conservedSum](../PhilosophyLean/HegelLogicSystem.lean#L4785)和[wholeAndApproach](../PhilosophyLean/HegelLogicSystem.lean#L4813)分别追究等量转移和趋近的条件。

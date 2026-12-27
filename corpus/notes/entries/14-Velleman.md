@@ -4,13 +4,13 @@
 
 每组先列原典位置和本段的论证。编号下是按公式所作的中文回译，末段交代取值、所加的假设或被省略的步骤。编号沿用主库行号或分章号，按段落关系排列。同组条目可合读。原文短语用来定位，释义中的符号和条件可从 Lean 声明回查。
 
-## 共同体里的要求、共同题材与具体选择
+## 地方风习的约束力与道德题材
 
-[2015 年增订第二版，第一章第 1–3 页、注 2，参第五章第 76–77 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=15>)
+[2015 年增订第二版，第一章第 1–3 页、注 2，参第五章第 76–77 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=14>)
 
 > subject matter
 
-维勒曼把相近而不得不经常往来的一群人暂称为共同体。求合群、怕制裁足以影响行为，地方道德的约束还得及于不关心这两件事的成员。共同体即使都面对有道德意义的事情，也未必按同样的描述分出行动来供选择。
+维勒曼要说明多种道德何以可能各在当地有效。他暂把因近居而不得不经常交往的人们称为共同体。地方道德要约束不怕制裁、不想合群的成员。各地的道德还要有相认的题材，尽管他们对一项具体选择未必谈得上赞成或反对。
 
 ### 3951
 
@@ -26,27 +26,27 @@
 
 ### 3952
 
-推论　[`no_common_choice`](../../PhilosophyLean/RelativityBooks.lean#L31)
+推论　[`unimagined_option`](../../PhilosophyLean/RelativityBooks.lean#L27)
 
-两方若找不到各自有两个不同可选项、且两项都能对应的情形，就没有这里定义的相反选择。
+设对一项选择已有意见和有根据形成意见，都要求能想到它涉及的每种做法。若选择 q 涉及做法 a，而 a 从未想到，则对 q 既没有意见，也没有形成意见的根据。
 
 ~~~text
-∀(A, B : 𝒰) (f : Frame(A)) (g : Frame(B)) (link : A → B → Prop) . (∀(a, b : A) (x, y : B) . ¬MatchChoice(f, g, link, a, b, x, y)) ⟶ ¬Clash(f, g, link)
+∀(A, Q : 𝒰) (issue : Q → A → Prop) (grasp : A → Prop) (opinion, grounds : Q → Prop) . presupposes(issue, grasp, opinion) ⟶ presupposes(issue, grasp, grounds) ⟶ ∀(q : Q) (a : A) . issue(q, a) ⟶ ¬grasp(a) ⟶ ¬opinion(q) ∧ ¬grounds(q)
 ~~~
 
-**范围**　检验限于一对备选行动。要谈同一命题的肯否，另须确定所说的许可对谁有效。
+**范围**　把第 2 页说的限制列作两项前提。这里的「想到」指已有这种行动概念。
 
 ### 3953
 
-例证　[`shared_theme_without_clash`](../../PhilosophyLean/RelativityBooks.lean#L878)
+推论　[`shared_theme_without_clash`](../../PhilosophyLean/RelativityBooks.lean#L878)
 
-两方各有两项可选，每项都归入同一题材，偏好次序恰好颠倒。能使首项相应而没有一对相应的选项可供冲突。
+设对一项选择已有意见和有根据形成意见，都要求能想到所涉的每种做法。q 与 r 属同一题材，对 r 已有意见，q 却涉及未曾想到的 a。于是同题材中有已有意见的事项，q 与 r 相异，对 q 既没有意见，也没有形成意见的根据。
 
 ~~~text
-∃(f, g : Frame(𝔹)) (theme : 𝔹 → 𝔹) (link : 𝔹 → 𝔹 → Prop) . (∀(i : 𝔹) . available(f, i) ∧ available(g, i) ∧ theme(i) = false) ∧ prefer(f, false, true) ∧ prefer(g, true, false) ∧ link(false, false) ∧ ¬Clash(f, g, link)
+∀(A, Q, T : 𝒰) (issue : Q → A → Prop) (grasp : A → Prop) (opinion, grounds : Q → Prop) (topic : Q → T) . presupposes(issue, grasp, opinion) ⟶ presupposes(issue, grasp, grounds) ⟶ ∀(q, r : Q) (a : A) . topic(q) = topic(r) ⟶ opinion(r) ⟶ issue(q, a) ⟶ ¬grasp(a) ⟶ (∃(x : Q) . opinion(x) ∧ topic(x) = topic(q)) ∧ q ≠ r ∧ ¬opinion(q) ∧ ¬grounds(q)
 ~~~
 
-**范围**　证明选的译法只连起首项。共同题材用一个相同的标记表示。
+**范围**　共同题材是前提。第五章另须说明怎样的共同题材有道德意义。
 
 ## 海盗游戏里的一刀
 
@@ -558,15 +558,15 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3982
 
-例证　[`local_schemas_coordinate_differently`](../../PhilosophyLean/RelativityBooks.lean#L1830)
+概念与条件　[`anticipated_uptake`](../../PhilosophyLean/RelativityBooks.lean#L1829)
 
-两套图式分别照原值和反转值表现及解读，都能在本套内读回行动，却对每项行动都给出不同表现。
+设图式 s 对每一项依它作出的表现，预想的读法都符合对方实际的读法。则 s 能逐项读回本意，恰好在对方从每项表现都能认出原来行动时成立。
 
 ~~~text
-Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . perform(directSchema, a) ≠ perform(reversedSchema, a))
+∀(A, S : 𝒰) (s : Schema(A, S)) (other : S → A) . (∀(a : A) . interpret(s, perform(s, a)) = other(perform(s, a))) ⟶ (Coordinated(s) ↔ ∀(a : A) . other(perform(s, a)) = a)
 ~~~
 
-**范围**　彼此隔绝时，各自协调无需共用一个编码。
+**范围**　前提限于这套图式实际用到的表现。维勒曼还说明人怎样逐渐学会从将要解读自己的人那里看自己的举止。
 
 ### 3992
 
@@ -638,15 +638,15 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 ### 3986
 
-概念与条件　[`reversal_test`](../../PhilosophyLean/RelativityBooks.lean#L5181)
+概念与条件　[`deliberate_opacity`](../../PhilosophyLean/RelativityBooks.lean#L5187)
 
-两处解释约定恰好相反时，给任何指定的二值目标函数，这样的办法存在当且仅当线索能区分两处。
+给定各场合的线索、对各种表现的读法和要隐瞒的意图。有一种按线索准许表现的办法，每个场合都有可用的表现，凡获准的表现都不会让对方认出该意图，恰当每个场合都有某种表现，能在所有线索相同的场合保住这项秘密。
 
 ~~~text
-∀(cue, aim : 𝔹 → 𝔹) . (∃(allow : 𝔹 → 𝔹 → 𝔹 → Prop) . answers(cue, λ(w : 𝔹) . interpret(convention(w)), aim, allow)) ↔ cue(false) ≠ cue(true)
+∀(C, W, A, S : 𝒰) (cue : W → C) (read : W → S → A) (secret : A) . (∃(allow : C → S → Prop) . keepsHidden(cue, read, secret, allow)) ↔ ∀(w : W) . ∃(s : S) . ∀(v : W) . cue(v) = cue(w) ⟶ read(v, s) ≠ secret
 ~~~
 
-**范围**　包括谋求正确读法和谋求恰相反的读法。约定本身在试验里已知。
+**范围**　只取有意不让人看懂某项意图的情形。要求每次都能隐瞒是这里加的检验条件。
 
 ## 由学会解读到成为行动者
 
@@ -740,13 +740,13 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 **范围**　交通枢纽可成为迁居理由，未到之前不能全照那里的路线走。改进在此只取严格扩充这一种情形。
 
-## 过一个平常的晚上
+## 日常交往中能彼此领会的举止
 
-[第四章第 53–58 页，参第三章第 49–51 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=67>)
+[第四章第 53–58、68–69 页，参第三章第 49–51 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=67>)
 
 > evening of TV
 
-萨克斯所说的开电视，还牵涉知道在这种情形下人们通常怎样过一晚。维勒曼接着追问大家何以有某些行动可做。可进入意向的描述也在相互理解的交往里形成。
+萨克斯所说的开电视，还牵涉知道在这种情形下人们通常怎样过一晚。维勒曼由此说明可进入意向的描述怎样在交往中形成。第 69 页乘客察觉别人以为自己在盯着他看，这时才注意到他的脸。要让对方明白这个先后，需要他们都能分辨几种看人的方式。
 
 ### 3993
 
@@ -762,15 +762,15 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 ### 3994
 
-例证　[`contact_can_require_translation`](../../PhilosophyLean/RelativityBooks.lean#L1998)
+推论　[`gaze_needs_context`](../../PhilosophyLean/RelativityBooks.lean#L1999)
 
-两套各自协调的图式，从第一套直读到第二套不能原样认回。将二值行动标签翻转则两个方向都对，而且翻转两次逐项还原。
+设解读者 t 能从 s 的每种表现认出原来的行动。若两种不同行动 a、b 表现出来的目光朝向相同，就没有仅凭朝向的函数能对 s 的所有表现给出 t 的读法。
 
 ~~~text
-[s : Schema(𝔹, 𝔹) ≔ directSchema] [t : Schema(𝔹, 𝔹) ≔ reversedSchema] Coordinated(s) ∧ Coordinated(t) ∧ ¬readsAcross(s, t, id) ∧ readsAcross(s, t, notᵦ) ∧ readsAcross(t, s, notᵦ) ∧ (∀(x : 𝔹) . notᵦ(notᵦ(x)) = x)
+∀(A, S, W : 𝒰) (s, t : Schema(A, S)) (direction : S → W) . readsAcross(s, t, id) ⟶ ∀(a, b : A) . a ≠ b ⟶ direction(perform(s, a)) = direction(perform(s, b)) ⟶ ¬(∃(decode : W → A) . ∀(x : A) . decode(direction(perform(s, x))) = interpret(t, perform(s, x)))
 ~~~
 
-**范围**　二值时每次改换标签便会如此。补证 Translation.movesButLoses 换用三种标签，每次都换却无法往返还原。
+**范围**　第 69 页写先前有没有招来对方的注意、何时才见到对方的脸。把完整表现都能读对和有两种朝向相同写成前提。
 
 ## 新做法进入共同的行动分类
 
@@ -796,13 +796,13 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 推论　[`ambiguous_signal`](../../PhilosophyLean/RelativityBooks.lean#L133)
 
-不同描述若发同一信号，则全套协调失败，而且按读回原意才计入可选项的办法，这两项不能同时可选。
+在图式 s 中，若不同行动 a、b 的完整表现相同，则 s 未达成逐项协调，而且这两项不能都按原意被认出。
 
 ~~~text
-∀(A, S : 𝒰) (s : Schema(A, S)) (p : A → A → Prop) (a, b : A) . a ≠ b ⟶ perform(s, a) = perform(s, b) ⟶ ¬Coordinated(s) ∧ ¬(available(repertoire(s, p), a) ∧ available(repertoire(s, p), b))
+∀(A, S : 𝒰) (s : Schema(A, S)) (a, b : A) . a ≠ b ⟶ perform(s, a) = perform(s, b) ⟶ ¬Coordinated(s) ∧ ¬(recognized(s, a) ∧ recognized(s, b))
 ~~~
 
-**范围**　至少有一项读不回，未断定损失哪项。偏好如何排对此无影响。
+**范围**　只把解读时用得到的线索算进表现。每种表现只赋一种读法。
 
 ### 3997
 
@@ -1114,47 +1114,47 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 ### 4016
 
-推论　[`missing_alternative`](../../PhilosophyLean/RelativityBooks.lean#L141)
+推论　[`missing_alternative`](../../PhilosophyLean/RelativityBooks.lean#L145)
 
-若凡在对方有对应的本地项都相同，本地可选项与对方之间就构不成针对一对选项的相反选择。
+若某种做法尚不可选，则无论选择哪一项，都不符合这里给出的「放弃那种做法而做这一项」的条件。
 
 ~~~text
-∀(A, B, S : 𝒰) (s : Schema(A, S)) (g : Frame(B)) (p : A → A → Prop) (link : A → B → Prop) . (∀(a, b : A) (x, y : B) . link(a, x) ⟶ link(b, y) ⟶ a = b) ⟶ ¬Clash(repertoire(s, p), g, link)
+∀(A : 𝒰) (doable : A → Prop) (newAct : A) . ¬doable(newAct) ⟶ ∀(a : A) . ¬insteadOf(doable, a, newAct)
 ~~~
 
-**范围**　容许根本没有对应。一次选择冲突在模型中至少要有两项。
+**范围**　第 73 页谈观光与登山。这里要求被放弃的做法也在可选范围内。
 
 ### 4017
 
-例证　[`overlap_permits_clash`](../../PhilosophyLean/RelativityBooks.lean#L151)
+推论　[`invention_changes_frame`](../../PhilosophyLean/RelativityBooks.lean#L152)
 
-一方图式协调，两种行动可同另一方的三个位置形成冲突，即使第三个位置完全没有对应。
+若原来的做法全都保留，另有一项原来不可选的做法变得可选，则从前可以说成「放弃某项而做另一项」的情形现在都还可以这样说。对每个原有选项，还可说成「放弃新增的做法而选这一项」，从前不具备这样说的条件。
 
 ~~~text
-∃(s : Schema(𝔹, 𝔹)) (g : Frame(Fin(3))) (link : 𝔹 → Fin(3) → Prop) . Coordinated(s) ∧ (∀(a : 𝔹) . ¬link(a, 2)) ∧ Clash(repertoire(s, λ(a, b : 𝔹) . a = false ∧ b = true), g, link)
+∀(A : 𝒰) (before, after : A → Prop) (newAct : A) . (∀(a : A) . before(a) ⟶ after(a)) ⟶ ¬before(newAct) ⟶ after(newAct) ⟶ (∀(a, b : A) . insteadOf(before, a, b) ⟶ insteadOf(after, a, b)) ∧ ∀(a : A) . before(a) ⟶ insteadOf(after, a, newAct) ∧ ¬insteadOf(before, a, newAct)
 ~~~
 
-**范围**　有差异的行动表还可能在另两项上交叠。所验冲突只取两两比较。
+**范围**　保留全部旧选项是补设。新描述有多大实践分量，仍须考察具体情形。
 
 ### 4018
 
-例证　[`understanding_and_local_dispute`](../../PhilosophyLean/RelativityBooks.lean#L2241)
+概念与条件　[`understanding_and_local_dispute`](../../PhilosophyLean/RelativityBooks.lean#L2246)
 
-可以都理解当地两项，访客与当地排序相反却未构成冲突，改到另一套评价条件下则与当地构成冲突。
+设已理解当地每一种可选做法。固定被批评的行动和批评所援引的替代做法，则在当地可选范围内存在这样的异议，恰当在当地可选且已被理解的范围内存在这样的异议。
 
 ~~~text
-∃(visitor, localView, reassessment : Frame(𝔹)) (understands : 𝔹 → Prop) . (∀(a : 𝔹) . understands(a) ∧ available(localView, a)) ∧ prefer(visitor, false, true) ∧ prefer(localView, true, false) ∧ ¬Clash(visitor, localView, Eq) ∧ Clash(reassessment, localView, Eq)
+∀(A : 𝒰) (options, understands : A → Prop) (act : A) (objects : A → Prop) . (∀(a : A) . options(a) ⟶ understands(a)) ⟶ (localObjection(options, act, objects) ↔ localObjection((λ(a : A) . options(a) ∧ understands(a)), act, objects))
 ~~~
 
-**范围**　证明让访客本来只有一项可选，再让他可选当地两项，保留其原有偏好。
+**范围**　这里只核对暂许已完全理解时异议的范围。把依当地实际选项展开的争论称为当地内部的分歧，是维勒曼接着作的解释。
 
-## 同一做法牵涉的两份事实
+## 实践上的分歧与许可判断的内容
 
-[第五章第 75–76、79–80 页，参第一章第 2 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=89>)
+[第五章第 75–80 页，参第一章第 2 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=89>)
 
 > wrong-for-the-Mbuti
 
-书中谈基库尤与姆布蒂时暂且准许两方谈论同一种做法，再问何者对「我们」获准。这里把「我们」所指写出，辨明一方肯定而另一方否定时说到了几项事实。书中的例设不充当田野调查，也不直接裁断该做法。
+维勒曼说，基库尤人和姆布蒂人在实际怎样对待年轻女性上有分歧。照他对相对主义的表述，两地的人说到当地是否许可某种做法时，各自发话的语境为「对我们」给出所指。第 77–79 页借问路说明把所指明说出来怎样影响话语对行动的指引。这里核对他所举的例子。
 
 ### 4019
 
@@ -1170,15 +1170,15 @@ Coordinated(directSchema) ∧ Coordinated(reversedSchema) ∧ (∀(a : 𝔹) . p
 
 ### 4020
 
-例证　[`one_choice_two_facts`](../../PhilosophyLean/RelativityBooks.lean#L3376)
+推论　[`indexed_contents`](../../PhilosophyLean/RelativityBooks.lean#L3374)
 
-两方能对同一对选项作相反选择，对任一指定做法按不同索引给出的肯定和否定可同真，换到同一索引便不能。
+给定许可关系。若做法 q 在 a 获准，在 b 不获准，则 (a,q) 和 (b,q) 不同。只对 a 或只对 b，都不存在一个许可关系能使对 q 的肯定和否定同时为真。
 
 ~~~text
-∀(Q : 𝒰) (q : Q) . Clash(ownChoice(true), ownChoice(false), Eq) ∧ consistentReports(true, false, q) ∧ ¬consistentReports(true, true, q)
+∀(C, Q : 𝒰) (permit : C → Q → Prop) (a, b : C) (q : Q) . permit(a, q) ⟶ ¬permit(b, q) ⟶ ⟨a, q⟩ ≠ ⟨b, q⟩ ∧ ¬consistentReports(a, a, q) ∧ ¬consistentReports(b, b, q)
 ~~~
 
-**范围**　偏好与许可分别给出。两项事实相容没有把选择差别抹掉。
+**范围**　第 76 页明确承认实践上的分歧。这一步只把「对我们」所指的共同体写入命题内容。
 
 ### 4021
 

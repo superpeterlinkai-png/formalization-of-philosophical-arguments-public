@@ -1,5 +1,5 @@
 /-!
-# 两部著作中的中介、承认与制度
+# 黑格尔《精神现象学》《法哲学原理》
 
 《精神现象学》用 GW 9 印刷页，《法哲学原理》用题名页署 1821 年的初印本节号。
 复核承认与贫困两段时，以正文和作者附释为限。工作用的 XML 未随库分发。
@@ -276,24 +276,24 @@ theorem death_breaks_recognition {alive : A → Prop} {r : A → A → Prop}
     (acts : ∀ a b, r a b → alive a) {a b : A} (dead : ¬ alive b) :
     ¬ Mutual r a b := fun m => dead (acts b a m.2)
 
--- 115–116：消费后无物，劳动的成形结果在劳动之后尚可辨认。
-theorem labour_preserves_form {work : A → X} {mark : X → A} (formed : ∀ a, mark (work a) = a)
-    {a b : A} (diff : a ≠ b) :
-    work a ≠ work b ∧ ¬ Expresses (fun _ : A => (none : Option X)) (fun x => x = a) := by
-  constructor
-  · intro e
-    exact diff ((formed a).symm.trans ((congrArg mark e).trans (formed b)))
-  · exact pointing (word := fun _ : A => (none : Option X)) (referent := id)
-      (a := a) (b := b) rfl diff
+-- ¶¶195–196。活动赋予对象的形式，在活动过去后仍能显现。
+-- 只跟踪该形式及其被劳动者认作自己所为的条件。
+theorem labour_preserves_form (gives : A → X → Prop) (remains : X → Prop)
+    (own : A → X → Prop) (a : A) (x : X) (made : gives a x)
+    (lasts : ∀ y, gives a y → remains y)
+    (finds : ∀ y, gives a y → remains y → own a y) :
+    ∃ y, gives a y ∧ remains y ∧ own a y :=
+  ⟨x, made, lasts x made, finds x made (lasts x made)⟩
+
+-- ¶199。「在王座上如在锁链中」。以思维为自由的活动在两种处境中都发生。
+theorem stoic_freedom (thinking dependent : A → Prop) (a b : A)
+    (inChains : dependent a) (onThrone : ¬ dependent b)
+    (thoughtA : thinking a) (thoughtB : thinking b) :
+    (∃ x, thinking x ∧ dependent x) ∧ (∃ x, thinking x ∧ ¬ dependent x) ∧
+    ¬ (∀ x, thinking x → ¬ dependent x) :=
+  ⟨⟨a,thoughtA,inChains⟩,⟨b,thoughtB,onThrone⟩,fun free => free a thoughtA inChains⟩
 
 
--- IV B，117–119。若思想自由在不同处境中均能维持，则单凭这一自由
--- 无法反推劳动者是否已摆脱外在依附。
-theorem stoic_freedom {thinks dependent : A → Prop} {a b : A}
-    (same : thinks a ↔ thinks b) (serves : dependent a) (free : ¬ dependent b) :
-    ¬ ∃ infer : Prop → Prop, ∀ i, infer (thinks i) ↔ dependent i := by
-  rintro ⟨infer,h⟩
-  exact free ((h b).mp ((congrArg infer (propext same)) ▸ ((h a).mpr serves)))
 
 -- IV B, 119–122。怀疑者否认的规定同时支配行动，合在同一意识中无法相符。
 theorem skeptical_split {speech practice : X → Prop} {x : X}
@@ -3924,23 +3924,23 @@ theorem life_cycle_reverses {shape dissolves : S → S → Prop}
       ((∃ y, dissolves x y) ↔ ∃ y, shape y x) :=
   ⟨h.1 x, h.2 x⟩
 
-/-- p. 107.  Even a fully specified life-cycle does not by itself select the one
-consciousness for which the cycle is grasped as genus. -/
-theorem life_does_not_select_observer {a b : A} (ne : a ≠ b) :
-    ∃ observes : A → Prop, observes a ∧ ¬ observes b :=
-  ⟨(· = a), rfl, fun h => ne h.symm⟩
-
-/-- pp. 107–108.  Satisfaction cancels an object, while the object's independence
-regenerates a later instance.  Under that premise the cancellation cannot be final. -/
+/-- ¶¶174–175. Satisfaction depends on the object it cancels. -/
 def Satisfaction (present cancelled : O → Prop) :=
   ∃ o, present o ∧ cancelled o
 
+theorem desire_depends_on_its_object (present cancelled : O → Prop)
+    (through : ∀ o, cancelled o → present o) :
+    Satisfaction present cancelled ↔ ∃ o, cancelled o :=
+  ⟨fun ⟨x,_,h⟩ => ⟨x,h⟩, fun ⟨x,h⟩ => ⟨x,through x h,h⟩⟩
+
+/-- ¶175. Both the object and desire recur. No identity of tokens is assumed. -/
 theorem independent_object_regenerates {present cancelled later : O → Prop}
-    (s : Satisfaction present cancelled)
-    (independent : ∀ o, cancelled o → later o) :
-    ∃ o, present o ∧ later o := by
-  obtain ⟨o,hp,hc⟩ := s
-  exact ⟨o,hp,independent o hc⟩
+    (desire : Prop) (s : Satisfaction present cancelled)
+    (renew : ∀ o, cancelled o → desire ∧ ∃ y, later y) :
+    desire ∧ ∃ x y, present x ∧ cancelled x ∧ later y := by
+  obtain ⟨x,h,c⟩ := s
+  obtain ⟨d,y,hy⟩ := renew x c
+  exact ⟨d,x,y,h,c,hy⟩
 
 /-- p. 108.  A merely consumed living shape ceases with its difference.  What the
 next step requires is an object that negates its otherness while remaining present. -/
@@ -4026,23 +4026,23 @@ theorem lordship_is_one_sided {recognizes : A → A → Prop} {lord servant : A}
     recognizes servant lord ∧ ¬ MutualRecognition recognizes lord servant :=
   ⟨servantToLord, fun h => notLordToServant h.1⟩
 
-/-- p. 113.  Mediation through the servant allows enjoyment without the lord's
-own formative relation to the independent thing.  This is a possibility result,
-not an endorsement of the social relation. -/
-theorem mediated_enjoyment (o : O) :
-    ∃ servantWorks lordWorks lordEnjoys : O → Prop,
-      servantWorks o ∧ ¬ lordWorks o ∧ lordEnjoys o :=
-  ⟨fun _ => True, fun _ => False, fun _ => True,
-    trivial, fun h => h, trivial⟩
+/-- ¶190. In enjoyment mediated by service, the servant works on what
+    still has independence for him. The mediating relation is explicit. -/
+theorem mediated_enjoyment (enjoys works resists : O → Prop)
+    (via : O → O → Prop) (o : O) (use : enjoys o)
+    (middle : ∀ x, enjoys x → ∃ y, via x y ∧ works y)
+    (stands : ∀ y, works y → resists y) :
+    ∃ y, via o y ∧ works y ∧ resists y := by
+  obtain ⟨y,m,w⟩ := middle o use
+  exact ⟨y,m,w,stands y w⟩
 
-/-- pp. 113–114.  If the lord requires confirmation from an independent other,
-confirmation by a dependent other cannot satisfy that requirement. -/
-theorem dependent_witness_fails {independent confirms : A → Prop} {servant : A}
-    (dep : ¬ independent servant) (yes : confirms servant) :
-    confirms servant ∧ ¬ ∃ x, x = servant ∧ independent x := by
-  refine ⟨yes, ?_⟩
-  rintro ⟨_,rfl,h⟩
-  exact dep h
+/-- ¶192. The very consciousness from which the lord's certainty comes
+    is dependent. This is a claim about the relation just described. -/
+theorem dependent_confirmation (confirms independent : A → Prop)
+    (actual : ∃ s, confirms s) (bound : ∀ s, confirms s → ¬ independent s) :
+    (∃ s, confirms s ∧ ¬ independent s) ∧ ¬ ∃ s, confirms s ∧ independent s := by
+  obtain ⟨s,h⟩ := actual
+  exact ⟨⟨s,h,bound s h⟩,fun ⟨t,q,i⟩ => bound t q i⟩
 
 /-- pp. 114–115.  Desire consumes the object; formative labour preserves a lasting
 form.  Pure consumption cannot provide such a stable objective form. -/
@@ -4055,24 +4055,24 @@ theorem consumption_cannot_leave_form {present consumed formed : O → Prop}
   rintro ⟨o,hp,hf⟩
   exact gone o (allFormingConsumes o hf) hp
 
-/-- pp. 114–115.  Hegel names fear, service, and formative labour together.
-Encoding this as the reconstructed condition makes each omission visibly fatal;
-it does not prove from prior pages that all three must occur historically. -/
-def FormativeReflection (fear service forms : Prop) := fear ∧ service ∧ forms
-
+/-- ¶¶194–196. Fear concerns the whole being of this consciousness.
+    In service its attachments are worked through. In shaping the thing
+    it comes to see its own activity in an enduring form. -/
 theorem fear_service_formation_are_jointly_required
-    (fear service forms : Prop) :
-    FormativeReflection fear service forms ↔ fear ∧ service ∧ forms := Iff.rfl
+    (reflection fear service forming lived visible : Prop)
+    (depth : reflection → fear) (actual : reflection → lived)
+    (object : reflection → visible) (throughService : lived → service)
+    (throughForm : visible → forming) :
+    reflection → fear ∧ service ∧ forming :=
+  fun h => ⟨depth h,throughService (actual h),throughForm (object h)⟩
 
-theorem fear_alone_is_formal (fear : Prop) :
-    ¬ FormativeReflection fear False False := by
-  intro h
-  exact h.2.1
+theorem fear_alone_is_formal (fear service lived : Prop) (felt : fear)
+    (requiresService : lived → service) (absent : ¬ service) : fear ∧ ¬ lived :=
+  ⟨felt,fun h => absent (requiresService h)⟩
 
-theorem formation_without_fear_is_partial (forms : Prop) :
-    ¬ FormativeReflection False True forms := by
-  intro h
-  exact h.1
+theorem fear_without_formation (fear forming visible : Prop) (felt : fear)
+    (requiresForm : visible → forming) (absent : ¬ forming) : fear ∧ ¬ visible :=
+  ⟨felt,fun h => absent (requiresForm h)⟩
 
 end PhilosophyLean.Spirit.SelfConsciousness
 
@@ -5186,39 +5186,39 @@ servile consciousness has achieved, (ii) what is only available “for us,” an
 (iii) the additional identifications needed for the transitions to Stoicism,
 Scepticism, and the unhappy consciousness. -/
 
-/-- p. 116.  Skill over some objects is not yet formation over the whole
-objective domain. -/
-theorem skill_over_some_is_not_universal {masters : A → O → Prop}
-    {a : A} {o : O} (missing : ¬ masters a o) :
-    ¬ ∀ x, masters a x := by
-  intro all
-  exact missing (all o)
+/-- ¶196. Skill extends to some objects and fails on others. -/
+theorem skill_over_some_is_not_universal (masters : A → O → Prop) (a : A)
+    (someSkill : ∃ o, masters a o) (limit : ∃ o, ¬ masters a o) :
+    (∃ x y, masters a x ∧ ¬ masters a y ∧ x ≠ y) ∧ ¬ ∀ o, masters a o := by
+  obtain ⟨x,h⟩ := someSkill
+  obtain ⟨y,k⟩ := limit
+  exact ⟨⟨x,y,h,k,fun e => k (e ▸ h)⟩,fun all => k (all y)⟩
 
-/-- p. 116.  Fear, service, and formation must each range universally in the
-strong reading of the closing qualification.  A merely local instance does not
-yield that conclusion. -/
-def UniversalDiscipline (fear service forms : A → O → Prop) (a : A) :=
-  (∀ o, fear a o) ∧ (∀ o, service a o) ∧ (∀ o, forms a o)
+/-- ¶¶194, 196. What trembles is whatever was fixed in consciousness.
+    A remaining attachment limits the scope of this experience. -/
+theorem partial_fear {D : Type} (fixed shaken : A → D → Prop) (a : A)
+    (whole : A → Prop) (depth : ∀ p, whole p → ∀ d, fixed p d → shaken p d)
+    (someFear : ∃ d, fixed a d ∧ shaken a d)
+    (persists : ∃ d, fixed a d ∧ ¬ shaken a d) :
+    (∃ d, fixed a d ∧ shaken a d) ∧ ¬ whole a := by
+  obtain ⟨d,h,k⟩ := persists
+  exact ⟨someFear,fun w => k (depth a w d h)⟩
 
-theorem one_local_formation_does_not_close_the_domain (a : A) (o₀ o₁ : O)
-    (ne : o₀ ≠ o₁) :
-    ∃ fear service forms : A → O → Prop,
-      fear a o₀ ∧ service a o₀ ∧ forms a o₀ ∧
-        ¬ UniversalDiscipline fear service forms a := by
-  let nearby := fun (_ : A) (o : O) => o = o₀
-  refine ⟨nearby, nearby, nearby, rfl, rfl, rfl, ?_⟩
-  intro h
-  exact ne (h.1 o₁).symm
+/-- ¶197. The servant encounters his own form in the thing and being
+    for itself in the lord. The text identifies the two 'for us'.
+    A common description follows under that identification. -/
+theorem form_for_us (form self : C) (inThing inLord : C → Prop)
+    (labour : inThing form) (lordship : inLord self)
+    (forUs : form = self) :
+    (∃ c, inThing c ∧ inLord c) ∧
+      (∀ description : C → Prop, description form ↔ description self) := by
+  cases forUs
+  exact ⟨⟨_,labour,lordship⟩,fun _ => Iff.rfl⟩
 
-/-- pp. 116–117.  Having an objective form and seeing selfhood elsewhere do not
-by themselves identify objective form with one's own for-itself being.  The
-identification is the bridge explicitly marked as “for us” or “in itself.” -/
-theorem formed_object_and_selfhood_do_not_force_identity (o : O) (a : A) :
-    ∃ objectiveForm : O → Prop, ∃ forItself : A → Prop,
-      objectiveForm o ∧ forItself a ∧
-        ∃ bridge : O → A → Prop, ¬ bridge o a := by
-  exact ⟨fun _ => True, fun _ => True, trivial, trivial,
-    fun _ _ => False, fun h => h⟩
+
+
+
+
 
 /-- p. 117.  On the reconstructed conceptual reading, an object counts as alien
 exactly when its content is not owned as the subject's concept. -/
@@ -6622,7 +6622,7 @@ theorem thanksAndCounsel {work : A → Y} {mark : Y → A}
     (a, donor) ≠ (b, donor) ∧
     following advice (choose a, work a) ≠ following advice (choose b, work b) ∧
     following advice (choose a, work b) = following advice (choose b, work b) := by
-  have h := (labour_preserves_form read different).1
+  have h : work a ≠ work b := fun e => different ((read a).symm.trans ((congrArg mark e).trans (read b)))
   exact ⟨fun e => different (congrArg Prod.fst e), fun e => h (congrArg Prod.snd e), rfl⟩
 
 /- 129. Monitoring a function whenever one sets out to suppress it.

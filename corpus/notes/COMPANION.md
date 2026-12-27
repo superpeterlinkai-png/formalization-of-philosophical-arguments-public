@@ -4,7 +4,7 @@
 
 维勒曼写医生和护士时，先给出说手术室就送去手术室的情形。医生若改说化验室，护士也会照办，还须另有根据。[两种可能的反应](companion/VellemanStudy.md#s3)把已知的安排保持不变，只在化验室这一项给出两个答案。可回到[预告与传记的原段](VellemanStudy.md)查看作者的条件与校读所添的条件。
 
-共 1,211 项。750 项在 Lean 源文件中注明所补的原编号，其余 461 项由校记的论证引出。每页依声明顺序列出中文回译、适用条件和 Lean 读出的命题。同一原段可能需要多次计算、引理或反例，计数按证明声明。
+共 1,219 项。750 项在 Lean 源文件中注明所补的原编号，其余 469 项由校记的论证引出。每页依声明顺序列出中文回译、适用条件和 Lean 读出的命题。同一原段可能需要多次计算、引理或反例，计数按证明声明。
 
 公式取自 Lean 4.8.0 的 `#check @定理名`。花括号标出可由 Lean 补出的参数。默认印法还会隐藏可以推知的实参。例如[测量比的两个关系](companion/Ratios.md#s13)，展开后可见它们都取自然数作载体。可在各式下方展开同一声明开启 `pp.explicit` 后的读数，其中还可见相等关系两边的类型和运算使用的实例。出现 ⋯ 时，Lean 略写了证明项，可再查声明。模型里的例子、试改和必要条件都依各篇交代的取法来读。
 
@@ -19,7 +19,7 @@
 | [休谟　颜色的次序、未具名的死讯与探病时见到的征象](Hume.md) | [Hume](companion/Hume.md) | 13 | 0 |
 | [斯宾诺莎　事物的持续、立约与表决、爱神和理解情感](Spinoza.md) | [Spinoza](companion/Spinoza.md) | 15 | 0 |
 | [笛卡尔　两道虹弧的细表与内接三角形](Descartes.md) | [Descartes](companion/Descartes.md) | 7 | 0 |
-| [亚里士多德　虹的弧、锯的材料与呼吸的条件](Aristotle.md) | [Aristotle](companion/Aristotle.md) | 3 | 0 |
+| [亚里士多德　虹的弧、锯的材料与呼吸的条件](Aristotle.md) | [Aristotle](companion/Aristotle.md) | 9 | 0 |
 | [胡塞尔　大小关系与判断的主词](Husserl.md) | [Husserl](companion/Husserl.md) | 3 | 0 |
 | [康德　刑罚的归算、幸福的份额与钟声](KantStudy.md) | [KantStudy](companion/KantStudy.md) | 8 | 0 |
 | [康德的版本异文、转录与推理条件](Kant-editions.md) | [KrV](companion/KrV.md) | 16 | 12 |
@@ -29,7 +29,7 @@
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](Hegel-editions.md) | [PhG](companion/PhG.md) | 18 | 18 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](Hegel-editions.md) | [Enz](companion/Enz.md) | 23 | 22 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](Hegel-editions.md) | [GPR](companion/GPR.md) | 23 | 20 |
-| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](Hegel-editions.md) | [WdL](companion/WdL.md) | 47 | 47 |
+| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](Hegel-editions.md) | [WdL](companion/WdL.md) | 49 | 47 |
 | [弗雷格　概念的外延、证明的转写与反射构图](FregeStudy.md) | [FregeStudy](companion/FregeStudy.md) | 14 | 0 |
 | [《算术基础》引文校读　加法、数列和复数的相等](Frege-editions.md) | [Frege](companion/Frege.md) | 51 | 49 |
 | [弗雷格的量域与关系合成的交换律](Magnitudes.md) | [Magnitudes](companion/Magnitudes.md) | 93 | 0 |

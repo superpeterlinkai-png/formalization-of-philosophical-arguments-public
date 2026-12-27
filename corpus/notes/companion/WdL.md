@@ -941,3 +941,43 @@ Not (@Exists (Nat → Option Nat) fun (f : Nat → Option Nat) => And (@Eq (Opti
 ~~~
 
 </details>
+
+## S48
+
+`Recheck.WdL.constantAtDoubleRoot`　[Lean 声明与证明](../checks/WdL.lean#L767)
+
+给定整数 a、b、x，设 2x−a＝0。此时 x²＝ax＋b 等价于 b＝−x²。若 b＝−x²，则对每个整数 t，t²＝at＋b 当且仅当 t＝x。
+
+**范围**　导式的零点先给定。这里只求这一类整系数二次方程的整数根。
+
+~~~text
+∀ (a b x : Int), 2 * x - a = 0 → (x * x = a * x + b ↔ b = -(x * x)) ∧ (b = -(x * x) → ∀ (t : Int), t * t = a * t + b ↔ t = x)
+~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (a b x : Int), @Eq Int (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) 2 x) a) 0 → And (Iff (@Eq Int (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) x x) (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) a x) b)) (@Eq Int b (@Neg.neg Int Int.instNegInt (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) x x)))) (@Eq Int b (@Neg.neg Int Int.instNegInt (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) x x)) → ∀ (t : Int), Iff (@Eq Int (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) t t) (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) a t) b)) (@Eq Int t x))
+~~~
+
+</details>
+
+## S49
+
+`Recheck.WdL.constantExample`　[Lean 声明与证明](../checks/WdL.lean#L786)
+
+对每个整数 t，t²＝6t−9 恰当 t＝3，t²＝6t−8 恰当 t＝2 或 t＝4。2×3−6＝0，3² 却不等于 6×3−8。
+
+**范围**　按《逻辑学》A646 论省去常数所补算的数值。两式在左边减右边后都有导式 2t−6。
+
+~~~text
+(∀ (t : Int), t * t = 6 * t - 9 ↔ t = 3) ∧ (∀ (t : Int), t * t = 6 * t - 8 ↔ t = 2 ∨ t = 4) ∧ 2 * 3 - 6 = 0 ∧ 3 * 3 ≠ 6 * 3 - 8
+~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (t : Int), Iff (@Eq Int (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) t t) (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) 6 t) 9)) (@Eq Int t 3)) (And (∀ (t : Int), Iff (@Eq Int (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) t t) (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) 6 t) 8)) (Or (@Eq Int t 2) (@Eq Int t 4))) (And (@Eq Int (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) 2 3) 6) 0) (@Ne Int (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) 3 3) (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) 6 3) 8))))
+~~~
+
+</details>

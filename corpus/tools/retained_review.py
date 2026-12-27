@@ -4,6 +4,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from check_corpus import ROOT, require
+from revisions import check_reading, revisions
+from commentary import entries
 from commentary import BOOKS, notes
 from numbered_review import NUMBERED_HASH
 from reader_review import archive
@@ -27,7 +29,8 @@ def retained(previous, dest=None):
     for k, r in {**lookup, **before}.items():
         old = early[k]
         f, b, url, _, p = current(k)
-        require(old["formula"] == r["formula"] == f and r["back"] == old["back"], k)
+        require(old["formula"] == r["formula"] and r["back"] == old["back"], k)
+        check_reading(k, r["formula"], f, entries()[k]["name"])
         require(old["source"] == r["source"] == p, k)
         r.update(now=b, link=url, legend=r.get("legend", r.get("symbols")),
                  early=old["reviews"][0]["verdict"])
@@ -111,7 +114,10 @@ def report(previous, fresh):
         if subset:
             lines.extend(["### " + label, ""])
             for item in sorted(subset, key=lambda r: r["id"]):
-                lines += detail(item)
+                if item["id"] in revisions():
+                    lines += [f"**{item['id']}**　[原命题已更换](REVISIONS.md)。两份旧判词仍保存在题本中。", ""]
+                else:
+                    lines += detail(item)
     return "\n".join(lines).rstrip() + "\n"
 
 

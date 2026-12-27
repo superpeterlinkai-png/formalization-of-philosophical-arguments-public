@@ -760,4 +760,42 @@ theorem restartEverywhere (r : X → X → Prop) (x : X) :
     obtain ⟨f,first,_,step⟩ := routes y a
     exact ⟨f 1,first ▸ step 0⟩
 
+
+/-- Wissenschaft der Logik, quantitative infinity, note 2, A645–646.
+    Complete the square without dividing by two. A common integer root
+    of the equation and its formal derivative fixes the constant term. -/
+theorem constantAtDoubleRoot (a b x : Int) (stationary : 2*x-a = 0) :
+    (x*x = a*x+b ↔ b = -(x*x)) ∧
+    (b = -(x*x) → ∀ t : Int, t*t = a*t+b ↔ t = x) := by
+  have e : a = x+x := by omega
+  rw [e, Int.add_mul]
+  refine ⟨by omega,?_⟩
+  intro value t
+  constructor
+  · intro h
+    rw [Int.add_mul] at h
+    have square : (t-x)*(t-x) = 0 := by
+      rw [Int.sub_mul,Int.mul_sub,Int.mul_sub,Int.mul_comm t x]
+      omega
+    rcases Int.mul_eq_zero.mp square with z|z <;> omega
+  · intro same
+    rw [same, Int.add_mul]
+    omega
+
+/-- Editorial calculation for the remark on the constant at A646. -/
+theorem constantExample :
+    (∀ t : Int, t*t = 6*t-9 ↔ t = 3) ∧
+    (∀ t : Int, t*t = 6*t-8 ↔ t = 2 ∨ t = 4) ∧
+    2*(3:Int)-6 = 0 ∧ (3:Int)*3 ≠ 6*3-8 := by
+  refine ⟨?_,?_,by decide,by decide⟩
+  · exact (constantAtDoubleRoot 6 (-9) 3 (by decide)).2 (by decide)
+  · intro t
+    constructor
+    · intro h
+      have zero : (t-2)*(t-4) = 0 := by
+        rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+        omega
+      rcases Int.mul_eq_zero.mp zero with z|z <;> omega
+    · rintro (rfl|rfl) <;> decide
+
 end Recheck.WdL

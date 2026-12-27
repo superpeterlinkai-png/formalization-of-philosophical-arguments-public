@@ -123,7 +123,7 @@ theorem noDrop (cx : C.dom x) (ax : C.lt a x) (t : Twin C a C x) : False := by
   obtain ⟨v,h,n⟩ := (close r).2 q qp
   exact m q ⟨v,h,n⟩ qp
 
--- @2644 假定排中律。若 y、b 均在良序代表 D 的域内，且两者在 D 中都与 C 中的 x 同位，则 y 等于 b。|在另一侧倒过来用就有单射性。这里用排中律消去两项不等的反设。
+-- @2644 假定排中律。若 y、b 都在良序代表 D 的域内，相对于 C、D，x 与 y 同位，x 也与 b 同位，则 y 等于 b。|这里只用到 y、b 在 D 的域内。未另设 x 在 C 的域内。
 theorem single (em : EM) (dy : D.dom y) (db : D.dom b)
     (p : Twin C x D y) (q : Twin C x D b) : y = b :=
   (em _).resolve_right fun ne => (D.cmp dy db ne).elim

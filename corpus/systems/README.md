@@ -2,33 +2,29 @@
 
 [离线读本](Reader.zip) · [逐条核读与版本校记](../notes/README.md) · [回译与检验记录](../SEMANTICS.md) · [数据库](../../catalog/README.md)
 
-在《哲学研究》§185 里，学生照「加二」的口令练习。过了一千，他写下一千零四、一千零八、一千零一十二，还说自己一直照样做。维特根斯坦接着给出一条分段口令。按这条口令，加二到一千，加四到两千，此后加六。[从师生这场交谈读起](Wittgenstein.md#学生在一千以后写了一千零四)，可以看到教师的示范、学生的回答和另拟的口令各在何处出现。
-
-[逐步验算](parallel/Wittgenstein.md#pupil)把这条分段口令写成函数。从第零步的零算起，两条口令在练习范围内写出同样的数。第七百五十步写到两千，下一步写两千零六。若误把最后一段也读成加四，反例就在这一步出现。关于怎样理解「照样做」的讨论，还须读 §§186–202。
-
 ## 各篇
 
 点篇名读连续论述。第二列按正文顺序列出短引、释意、形式命题、中文回译、适用范围和证明。末列通往较早的基础条目或分章条目。同一段原典可支撑几步推演，也会引出不同的解释。表中数字按条目计。
 
 | 著述与体系 | 逐项对读 | 逐条核读 |
 | --- | --- | --- |
-| **[亚里士多德　从证明的中项到行动中的判断](Aristotle.md)**<br>从月食、雷声的中项读到生物的部分与活动，再看实践智慧怎样辨认眼下该做的事，悲剧怎样组织事件。 | [21 项](parallel/Aristotle.md) | [50 条](../notes/entries/16-Aristotle.md)<br>[原典与补证](../notes/Aristotle.md) |
-| **[笛卡尔　心智的运用、自然研究与生活准则](Descartes.md)**<br>从线段的乘法、蜡与痛觉读到物体碰撞、伊丽莎白来信中的运动方向、心身联合和情感的调节。 | [18 项](parallel/Descartes.md) | [44 条](../notes/entries/17-Descartes.md)<br>[原典与补证](../notes/Descartes.md) |
-| **[斯宾诺莎　自然的因果秩序、人的自由与共同生活](Spinoza.md)**<br>追踪《伦理学》五部里的因果、个体、情感与理智之爱，再读自然史、预言、经文解释和国家的力量。 | [24 项](parallel/Spinoza.md) | [134 条](../notes/entries/18-Spinoza.md)<br>[原典与补证](../notes/Spinoza.md) |
-| **[莱布尼茨　个体的变化与世界的充分理由](Leibniz.md)**<br>从个体概念、偶然真理和理由的追索，读到单子的知觉、连续性、神义论与证言的估价。 | [25 项](parallel/Leibniz.md) | [23 条](../notes/entries/19-Leibniz.md)<br>[原典与补证](../notes/Leibniz.md) |
-| **[休谟　经验推论、激情与共同生活](Hume.md)**<br>由缺失的蓝色、因果信念与激情的对象读到正义、政治忠诚、趣味、证言与自然宗教。 | [23 项](parallel/Hume.md) | [23 条](../notes/entries/20-Hume.md)<br>[原典与补证](../notes/Hume.md) |
-| **[康德　经验的条件、自由的法则与反思判断力](Kant.md)**<br>从星云、镜中的手与致赫尔茨的信读到三部批判、法权、宗教、历史和晚年的过渡手稿。 | [27 项](parallel/Kant.md) | [纯粹理性批判](../notes/entries/01-KrV.md) · [实践理性批判](../notes/entries/02-KpV.md) · [判断力批判](../notes/entries/03-KU.md)（740 条）<br>[原典与补证](../notes/KantStudy.md) |
-| **[黑格尔　意识的经验、思想的规定和自由的制度](Hegel.md)**<br>从爱、意识的经验和逻辑规定读到自然、身体和习惯，接着看自由怎样在法、伦理和精神的活动中展开。 | [25 项](parallel/Hegel.md) | [精神现象学](../notes/entries/04-PhG.md) · [哲学科学全书](../notes/entries/05-Enz.md) · [法哲学原理](../notes/entries/06-GPR.md) · [逻辑学](../notes/entries/07-WdL.md)（1047 条）<br>[原典与补证](../notes/HegelStudy.md) |
-| **[马克思　劳动、所有权和人们改变生活条件的能力](Marx.md)**<br>林木盗窃法、异化劳动和实践引入社会关系的历史形成。商品形式、剩余劳动、周转、信用和地租分卷讨论。 | [32 项](parallel/Marx.md) | [49 条](../notes/entries/22-Marx.md)<br>[原典与补证](../notes/MarxStudy.md) |
-| **[弗雷格　证明的书写、数的对象性与指称](Frege.md)**<br>从《概念文字》的式子和计数的概念读到涵义与指称、外延的矛盾、判断和晚年的几何草稿。 | [34 项](parallel/Frege.md) | [571 条](../notes/entries/08-Frege.md)<br>[原典与补证](../notes/FregeStudy.md) |
-| **[胡塞尔　从数和意义的同一到生活世界的构成](Husserl.md)**<br>从数到最后一个苹果、表达的意义和知觉的侧面，追踪时间、身体、他人、判断、生活世界和历史。 | [29 项](parallel/Husserl.md) | [23 条](../notes/entries/21-Husserl.md)<br>[原典与补证](../notes/Husserl.md) |
-| **[罗素　关系、次序与经验知识的构成](Russell.md)**<br>从几何、关系、数和摹状词读到类型、亲知、信念、事件、物理知识与社会生活中的权力。 | [37 项](parallel/Russell.md) | [528 条](../notes/entries/09-Russell.md)<br>[原典与补证](../notes/RussellOrder.md) |
-| **[维特根斯坦　图像、语法与判断的实践](Wittgenstein.md)**<br>连接图像、命题的运算、语法、接续数列的训练和痛的表达，再读图形、颜色与确信。 | [34 项](parallel/Wittgenstein.md) | [309 条](../notes/entries/10-Wittgenstein.md)<br>[原典与补证](../notes/WittgensteinStudy.md) |
-| **[卡尔纳普　概念的构造、科学语言与归纳逻辑](Carnap.md)**<br>从空间、相似回忆和质类读到句法、宽容原则、内涵、语言框架、确证度和归纳方法。 | [40 项](parallel/Carnap.md) | [348 条](../notes/entries/11-Carnap.md)<br>[原典与补证](../notes/CarnapExamples.md) |
-| **[麦克法兰　从推论的有效性到断言的评估与会话中的计划](MacFarlane.md)**<br>由逻辑的一般性、断言和语境的作用读到口味、未来偶然命题、知识报告、撤回和分歧。 | [38 项](parallel/MacFarlane.md) | [216 条](../notes/entries/12-MacFarlane.md)<br>[原典与补证](../notes/MacFarlaneStudy.md) |
-| **[布兰顿　断言、推论与概念内容的社会实践](Brandom.md)**<br>从实质推论、记分与断言资格读到替代、回指、行动、不相容性，以及回顾过往时的承认和宽恕。 | [39 项](parallel/Brandom.md) | [191 条](../notes/entries/13-Brandom.md)<br>[原典与补证](../notes/BrandomStudy.md) |
-| **[维勒曼　认识自己的行动与理解同伴](Velleman.md)**<br>从行动者参与行动的方式读到第一人称、爱与羞耻、共同注意、相处中的习惯，以及人生叙述。 | [40 项](parallel/Velleman.md) | [159 条](../notes/entries/14-Velleman.md)<br>[原典与补证](../notes/VellemanStudy.md) |
-| **[韦瑟森　选择的理由、信念与探究的起点](Weatherson.md)**<br>从概率和选择、条件句与证据读到实践利害、探究的代价、遗忘和证成。对照原书各次算例的数字。 | [62 项](parallel/Weatherson.md) | [282 条](../notes/entries/15-Weatherson.md)<br>[原典与补证](../notes/WeathersonStudy.md) |
+| **[亚里士多德　从证明的中项到行动中的判断](Aristotle.md)**<br>论证中说明原因的中项，物理学里的运动与连续，实体、生命与心灵，实践和制作中的各种知识。 | [21 项](parallel/Aristotle.md) | [50 条](../notes/entries/16-Aristotle.md)<br>[原典与补证](../notes/Aristotle.md) |
+| **[笛卡尔　心智的运用、自然研究与生活准则](Descartes.md)**<br>方法与确定性、心灵对自身的把握、物体的广延和运动，以及身心联合在感受和情感中的表现。 | [18 项](parallel/Descartes.md) | [44 条](../notes/entries/17-Descartes.md)<br>[原典与补证](../notes/Descartes.md) |
+| **[斯宾诺莎　自然的因果秩序、人的自由与共同生活](Spinoza.md)**<br>《伦理学》五部中的因果、个体、情感与理智之爱。自然史、预言、经文解释和国家的力量各依相应著作展开。 | [24 项](parallel/Spinoza.md) | [134 条](../notes/entries/18-Spinoza.md)<br>[原典与补证](../notes/Spinoza.md) |
+| **[莱布尼茨　个体的变化与世界的充分理由](Leibniz.md)**<br>个体概念、偶然真理与充足理由，单子的知觉和变化，连续性、神义论与证言的估价。 | [25 项](parallel/Leibniz.md) | [23 条](../notes/entries/19-Leibniz.md)<br>[原典与补证](../notes/Leibniz.md) |
+| **[休谟　经验推论、激情与共同生活](Hume.md)**<br>观念的来源与经验推论，激情、道德情感和正义，政治忠诚、趣味、证言与自然宗教。 | [23 项](parallel/Hume.md) | [23 条](../notes/entries/20-Hume.md)<br>[原典与补证](../notes/Hume.md) |
+| **[康德　经验的条件、自由的法则与反思判断力](Kant.md)**<br>早期自然科学与形而上学，三部批判中经验、实践和判断的原则，法权、宗教、历史与晚年手稿。 | [27 项](parallel/Kant.md) | [纯粹理性批判](../notes/entries/01-KrV.md) · [实践理性批判](../notes/entries/02-KpV.md) · [判断力批判](../notes/entries/03-KU.md)（740 条）<br>[原典与补证](../notes/KantStudy.md) |
+| **[黑格尔　意识的经验、思想的规定和自由的制度](Hegel.md)**<br>《精神现象学》中意识的经验，《逻辑学》中思想规定的发展，《全书》的自然与精神哲学，以及《法哲学原理》的伦理生活。 | [25 项](parallel/Hegel.md) | [精神现象学](../notes/entries/04-PhG.md) · [哲学科学全书](../notes/entries/05-Enz.md) · [法哲学原理](../notes/entries/06-GPR.md) · [逻辑学](../notes/entries/07-WdL.md)（1047 条）<br>[原典与补证](../notes/HegelStudy.md) |
+| **[马克思　劳动、所有权和人们改变生活条件的能力](Marx.md)**<br>从异化劳动、实践和社会关系的历史形成，进入《资本论》各卷关于商品形式、剩余价值、周转、信用和地租的论证。 | [32 项](parallel/Marx.md) | [49 条](../notes/entries/22-Marx.md)<br>[原典与补证](../notes/MarxStudy.md) |
+| **[弗雷格　证明的书写、数的对象性与指称](Frege.md)**<br>《概念文字》的推演，数与概念，涵义与指称，外延的矛盾、判断和晚年的几何草稿。 | [34 项](parallel/Frege.md) | [571 条](../notes/entries/08-Frege.md)<br>[原典与补证](../notes/FregeStudy.md) |
+| **[胡塞尔　从数和意义的同一到生活世界的构成](Husserl.md)**<br>数概念的形成、表达与意义、知觉和时间意识。身体、他人和共同世界的构成，生活世界与历史。 | [29 项](parallel/Husserl.md) | [23 条](../notes/entries/21-Husserl.md)<br>[原典与补证](../notes/Husserl.md) |
+| **[罗素　关系、次序与经验知识的构成](Russell.md)**<br>几何、关系、数、摹状词与类型。亲知、信念和物理知识，以及社会生活中的权力。 | [37 项](parallel/Russell.md) | [528 条](../notes/entries/09-Russell.md)<br>[原典与补证](../notes/RussellOrder.md) |
+| **[维特根斯坦　图像、语法与判断的实践](Wittgenstein.md)**<br>《逻辑哲学论》的图像与命题运算，后来著作中语法、遵守规则、感觉表达、看出形象、颜色与确信的讨论。 | [34 项](parallel/Wittgenstein.md) | [309 条](../notes/entries/10-Wittgenstein.md)<br>[原典与补证](../notes/WittgensteinStudy.md) |
+| **[卡尔纳普　概念的构造、科学语言与归纳逻辑](Carnap.md)**<br>空间和经验概念的构造，句法、宽容原则、内涵与语言框架，以及确证度与归纳方法。 | [40 项](parallel/Carnap.md) | [348 条](../notes/entries/11-Carnap.md)<br>[原典与补证](../notes/CarnapExamples.md) |
+| **[麦克法兰　从推论的有效性到断言的评估与会话中的计划](MacFarlane.md)**<br>逻辑的一般性，断言与评估语境，口味、未来偶然命题与知识报告，以及撤回和分歧。 | [38 项](parallel/MacFarlane.md) | [216 条](../notes/entries/12-MacFarlane.md)<br>[原典与补证](../notes/MacFarlaneStudy.md) |
+| **[布兰顿　断言、推论与概念内容的社会实践](Brandom.md)**<br>实践中的推论、记分和断言资格，替代与回指，行动和不相容性，以及回顾过往时的承认与宽恕。 | [39 项](parallel/Brandom.md) | [191 条](../notes/entries/13-Brandom.md)<br>[原典与补证](../notes/BrandomStudy.md) |
+| **[维勒曼　认识自己的行动与理解同伴](Velleman.md)**<br>实践知识和行动者的参与，第一人称的自我理解，相处之中形成的行动类型，道德的地方效力与人生叙述。 | [40 项](parallel/Velleman.md) | [159 条](../notes/entries/14-Velleman.md)<br>[原典与补证](../notes/VellemanStudy.md) |
+| **[韦瑟森　选择的理由、信念与探究的起点](Weatherson.md)**<br>概率、选择与条件句，实践利害对知识归属的影响，探究的代价、遗忘与证成。 | [62 项](parallel/Weatherson.md) | [282 条](../notes/entries/15-Weatherson.md)<br>[原典与补证](../notes/WeathersonStudy.md) |
 
 ## 中国哲学三章
 

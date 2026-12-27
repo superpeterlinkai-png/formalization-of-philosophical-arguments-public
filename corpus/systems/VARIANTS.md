@@ -68,7 +68,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V4
 
-`SystemTransitions.Desire.renewedKind`　[黑格尔正文第 35 行](Hegel.md#L35) · [Lean 声明与证明](../systems/Transitions.lean#L72)
+`SystemTransitions.Desire.renewedKind`　[黑格尔正文第 45 行](Hegel.md#L45) · [Lean 声明与证明](../systems/Transitions.lean#L72)
 
 若有一个在场的对象被消去，每个被消去者都有同类对象随后在场，且被消去者自身都不再在场，则存在原先在场而被消去的 x 和后来在场的 y，二者同类且相异。
 
@@ -88,7 +88,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V5
 
-`SystemTransitions.Desire.renewalWithoutSurvival`　[黑格尔正文第 35 行](Hegel.md#L35) · [Lean 声明与证明](../systems/Transitions.lean#L81)
+`SystemTransitions.Desire.renewalWithoutSurvival`　[黑格尔正文第 45 行](Hegel.md#L45) · [Lean 声明与证明](../systems/Transitions.lean#L81)
 
 在两个对象、一个种类的安排中，可有在场对象被消去，每个被消去者都有同类后来在场，自己则后来不在场，而且没有任何原先在场者后来还在场。
 
@@ -108,47 +108,47 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V6
 
-`SystemTransitions.Desire.scopeOfConfirmation`　[黑格尔正文第 39 行](Hegel.md#L39) · [Lean 声明与证明](../systems/Transitions.lean#L95)
+`SystemTransitions.Desire.missingActs`　[黑格尔正文第 53 行](Hegel.md#L53) · [Lean 声明与证明](../systems/Transitions.lean#L99)
 
-若仆人算在内、作了确认却不独立，且凡算在内又作确认的都是这名仆人，则有人算在内且作确认，算在内的确认者却无一独立。
+设主人对仆人、仆人对自己都作了所说的行动，主人对自己、仆人对主人却都没有做。则两项回应要求合在一起不成立，分开来看也各不成立。
 
-**范围**　结论限于所考察的承认关系。唯一性只约束在此关系内作确认者。
+**范围**　第 191 段列出缺的两个方向。只取同一种关系作用于谁，未给行动赋予额外的心理动机。
 
 ~~~text
-∀ {A : Type} (counts confirms independent : A → Prop) (servant : A), counts servant → confirms servant → ¬independent servant → (∀ (x : A), counts x → confirms x → x = servant) → (∃ (x : A), counts x ∧ confirms x) ∧ ¬∃ (x : A), counts x ∧ confirms x ∧ independent x
+∀ {A : Type} (act : A → A → Prop) (lord servant : A), act lord servant → act servant servant → ¬act lord lord → ¬act servant lord → ¬SystemTransitions.Desire.doubled act lord servant ∧ ¬(act lord servant → act lord lord) ∧ ¬(act servant servant → act servant lord)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A : Type} (counts confirms independent : A → Prop) (servant : A), counts servant → confirms servant → Not (independent servant) → (∀ (x : A), counts x → confirms x → @Eq A x servant) → And (@Exists A fun (x : A) => And (counts x) (confirms x)) (Not (@Exists A fun (x : A) => And (counts x) (And (confirms x) (independent x))))
+∀ {A : Type} (act : A → A → Prop) (lord servant : A), act lord servant → act servant servant → Not (act lord lord) → Not (act servant lord) → And (Not (@SystemTransitions.Desire.doubled A act lord servant)) (And (Not (act lord servant → act lord lord)) (Not (act servant servant → act servant lord)))
 ~~~
 
 </details>
 
 ## V7
 
-`SystemTransitions.Desire.secondWitness`　[黑格尔正文第 39 行](Hegel.md#L39) · [Lean 声明与证明](../systems/Transitions.lean#L105)
+`SystemTransitions.Desire.requiredActs`　[黑格尔正文第 53 行](Hegel.md#L53) · [Lean 声明与证明](../systems/Transitions.lean#L106)
 
-可以用两个布尔值表示两方，使 false 作确认却不独立，同时存在一个既确认又独立的主体。
+若主人对仆人、仆人对自己已经作了这种行动，两项回应要求同时满足，恰当主人也向自己、仆人也向主人作了这种行动。
 
-**范围**　这次允许别的主体提供独立的确认。
+**范围**　第 182、183、191 段。这里核对行动的方向。彼此都看见对方在做什么，仍是另一层规定。
 
 ~~~text
-∃ (confirms : Bool → Prop), ∃ (independent : Bool → Prop), confirms false ∧ ¬independent false ∧ ∃ (x : Bool), confirms x ∧ independent x
+∀ {A : Type} (act : A → A → Prop) (lord servant : A), act lord servant → act servant servant → (SystemTransitions.Desire.doubled act lord servant ↔ act lord lord ∧ act servant lord)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Prop) fun (confirms : Bool → Prop) => @Exists (Bool → Prop) fun (independent : Bool → Prop) => And (confirms false) (And (Not (independent false)) (@Exists Bool fun (x : Bool) => And (confirms x) (independent x)))
+∀ {A : Type} (act : A → A → Prop) (lord servant : A), act lord servant → act servant servant → Iff (@SystemTransitions.Desire.doubled A act lord servant) (And (act lord lord) (act servant lord))
 ~~~
 
 </details>
 
 ## V8
 
-`SystemTransitions.Tools.selection`　[黑格尔正文第 153 行](Hegel.md#L153) · [Lean 声明与证明](../systems/Transitions.lean#L122)
+`SystemTransitions.Tools.selection`　[黑格尔正文第 185 行](Hegel.md#L185) · [Lean 声明与证明](../systems/Transitions.lean#L122)
 
 给定备选关系、使用关系、起点和目标。每个起点都能选到一个可用且凡使用都达到目标的备选项，当且仅当备选关系中有一个子关系与某一工具条件一起满足手段的各项要求。
 
@@ -168,7 +168,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V9
 
-`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 153 行](Hegel.md#L153) · [Lean 声明与证明](../systems/Transitions.lean#L138)
+`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 185 行](Hegel.md#L185) · [Lean 声明与证明](../systems/Transitions.lean#L138)
 
 在两项的域中，可让每个起点都有合用的备选项，且每项都至少有一种使用结果，却找不到一个工具条件，能以整个备选关系作为准备关系而满足手段的全部要求。
 
@@ -468,40 +468,40 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V24
 
-`SystemPractice.Alternatives.matchMatters`　[维勒曼正文第 3 行](Velleman.md#L3) · [维勒曼正文第 147 行](Velleman.md#L147) · [Lean 声明与证明](../systems/Practice.lean#L98)
+`SystemPractice.Perspective.fromNamedFact`　[维勒曼正文第 207 行](Velleman.md#L207) · [Lean 声明与证明](../systems/Practice.lean#L101)
 
-设同一选择框架中的偏好不允许反向偏好，a、b 都可选，a 优先于 b。若有一个映射交换 a 和 b，则把框架与自身按原项相配不会有正面冲突，按该映射相配就有正面冲突。
+给定一个指明的人与时刻，以及听者认为自己可能所在的各个人与时刻。对任意性质，若它在指明处成立就能推出它在每个可能处成立，这一条件等价于每个可能处都等于指明处。
 
-**范围**　维勒曼跨群体的选择。映射只要求对指定两项作交换。
+**范围**　第五章第 77–78 页。这里要求能转用任意性质。眼前这一次的指路也可能碰巧适用于几处。若可能处为空，两边都成立。
 
 ~~~text
-∀ {A : Type} (f : PhilosophyLean.Velleman.Frame A), (∀ (a b : A), f.prefer a b → ¬f.prefer b a) → ∀ (perm : A → A) (a b : A), f.available a → f.available b → f.prefer a b → perm a = b → perm b = a → ¬PhilosophyLean.Velleman.Clash f f Eq ∧ PhilosophyLean.Velleman.Clash f f fun (x y : A) => perm x = y
+∀ {C : Type} (possible : C → Prop) (named : C), (∀ (p : C → Prop), p named → ∀ (c : C), possible c → p c) ↔ ∀ (c : C), possible c → c = named
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A : Type} (f : PhilosophyLean.Velleman.Frame A), (∀ (a b : A), @PhilosophyLean.Velleman.Frame.prefer A f a b → Not (@PhilosophyLean.Velleman.Frame.prefer A f b a)) → ∀ (perm : A → A) (a b : A), @PhilosophyLean.Velleman.Frame.available A f a → @PhilosophyLean.Velleman.Frame.available A f b → @PhilosophyLean.Velleman.Frame.prefer A f a b → @Eq A (perm a) b → @Eq A (perm b) a → And (Not (@PhilosophyLean.Velleman.Clash A A f f (@Eq A))) (@PhilosophyLean.Velleman.Clash A A f f fun (x y : A) => @Eq A (perm x) y)
+∀ {C : Type} (possible : C → Prop) (named : C), Iff (∀ (p : C → Prop), p named → ∀ (c : C), possible c → p c) (∀ (c : C), possible c → @Eq C c named)
 ~~~
 
 </details>
 
 ## V25
 
-`SystemPractice.Alternatives.oppositePair`　[维勒曼正文第 147 行](Velleman.md#L147) · [Lean 声明与证明](../systems/Practice.lean#L112)
+`SystemPractice.Perspective.conditionalShelter`　[维勒曼正文第 209 行](Velleman.md#L209) · [Lean 声明与证明](../systems/Practice.lean#L114)
 
-可取一个以自然数为项的框架，使自身按相同项配对时没有正面冲突，而按自然数减法 y=1−x 配对时有。对每个可选的 x，1−x 也可选，再换一次又得 x。
+设行动者不属于所说的共同体，且至少有一种做法没有搭建所说的住处。每种做法都满足「若属该共同体，就搭建」。有的做法满足这句话而没有搭建。因而不能对每种做法都从这句话推出已经搭建。
 
-**范围**　这一有限安排检验同一框架上两种配对的后果。只在可选项上要求换两次复原。
+**范围**　第五章第 79–80 页。按材料蕴涵读带条件的行动描述。这里检验维勒曼自己举出的困难，成员身份如何影响理由的分量还需解释。
 
 ~~~text
-∃ (f : PhilosophyLean.Velleman.Frame Nat), ¬PhilosophyLean.Velleman.Clash f f Eq ∧ (PhilosophyLean.Velleman.Clash f f fun (x y : Nat) => Nat.succ 0 - x = y) ∧ ∀ (x : Nat), f.available x → f.available (1 - x) ∧ 1 - (1 - x) = x
+∀ {Act : Type} (member : Prop) (build : Act → Prop), ¬member → (∃ (a : Act), ¬build a) → (∀ (a : Act), member → build a) ∧ (∃ (a : Act), (member → build a) ∧ ¬build a) ∧ ¬∀ (a : Act), (member → build a) → build a
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (PhilosophyLean.Velleman.Frame Nat) fun (f : PhilosophyLean.Velleman.Frame Nat) => And (Not (@PhilosophyLean.Velleman.Clash Nat Nat f f (@Eq Nat))) (And (@PhilosophyLean.Velleman.Clash Nat Nat f f fun (x y : Nat) => @Eq Nat (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (Nat.succ 0) x) y) (∀ (x : Nat), @PhilosophyLean.Velleman.Frame.available Nat f x → And (@PhilosophyLean.Velleman.Frame.available Nat f (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) 1 x)) (@Eq Nat (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) 1 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) 1 x)) x)))
+∀ {Act : Type} (member : Prop) (build : Act → Prop), Not member → (@Exists Act fun (a : Act) => Not (build a)) → And (∀ (a : Act), member → build a) (And (@Exists Act fun (a : Act) => And (member → build a) (Not (build a))) (Not (∀ (a : Act), (member → build a) → build a)))
 ~~~
 
 </details>

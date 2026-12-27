@@ -80,8 +80,14 @@ CREATE TABLE variant_proof (
   formula TEXT NOT NULL, expanded TEXT NOT NULL, back_translation TEXT NOT NULL,
   scope_note TEXT NOT NULL, address TEXT NOT NULL UNIQUE
 );
+CREATE TABLE revision (
+  prior_target TEXT PRIMARY KEY, current_target TEXT UNIQUE NOT NULL,
+  prior_name TEXT NOT NULL, current_name TEXT NOT NULL,
+  prior_formula TEXT NOT NULL, current_formula TEXT NOT NULL, locator TEXT NOT NULL,
+  UNIQUE(prior_target,current_target), CHECK (prior_formula != current_formula)
+);
 CREATE TABLE paired_review (
-  version TEXT NOT NULL CHECK (version IN ('before','after','retained','chapter','reading','control','supplement')),
+  version TEXT NOT NULL CHECK (version IN ('before','after','retained','chapter','reading','control','supplement','followup')),
   target TEXT NOT NULL,
   entry TEXT REFERENCES commentary, reconstruction TEXT REFERENCES reconstruction,
   shown_formula TEXT NOT NULL, shown_back TEXT NOT NULL, shown_symbols TEXT,
@@ -89,10 +95,15 @@ CREATE TABLE paired_review (
   supplement TEXT REFERENCES supplementary_proof, variant TEXT REFERENCES variant_proof,
   PRIMARY KEY(version,target),
   CHECK ((entry IS NOT NULL) + (reconstruction IS NOT NULL) + (supplement IS NOT NULL) + (variant IS NOT NULL) = 1),
-  CHECK (target = coalesce(entry,reconstruction,supplement,variant)),
-  CHECK ((version IN ('reading','control')) = (reconstruction IS NOT NULL)),
-  CHECK ((version = 'supplement') = (supplement IS NOT NULL))
+  CHECK (target = coalesce(entry,reconstruction,supplement,variant) OR (variant IS NOT NULL AND target != variant)),
+  CHECK (version='followup' OR (version IN ('reading','control')) = (reconstruction IS NOT NULL)),
+  CHECK (version='followup' OR (variant IS NULL AND (version='supplement') = (supplement IS NOT NULL)))
 );
+CREATE TRIGGER check_revised_target BEFORE INSERT ON paired_review
+WHEN NEW.variant IS NOT NULL AND NEW.target != NEW.variant
+  AND NOT EXISTS (SELECT 1 FROM revision x WHERE x.prior_target=NEW.target
+                  AND x.current_target=NEW.variant AND x.prior_formula=NEW.shown_formula)
+BEGIN SELECT RAISE(ABORT,'No checked revision for historical variant'); END;
 CREATE TABLE paired_verdict (
   version TEXT, target TEXT, pass INTEGER NOT NULL CHECK(pass IN (1,2)),
   number TEXT NOT NULL UNIQUE, verdict TEXT NOT NULL CHECK(verdict IN ('E','D','U')),
@@ -103,10 +114,12 @@ CREATE TABLE paired_verdict (
 CREATE VIEW paired_reading AS
  SELECT p.*, a.number AS first_number, a.verdict AS first_verdict, a.reason AS first_reason,
         b.number AS second_number, b.verdict AS second_verdict, b.reason AS second_reason,
-        coalesce(c.claim,r.back_translation,s.back_translation,v.back_translation) AS current_back
+        coalesce(c.claim,r.back_translation,s.back_translation,v.back_translation) AS current_back,
+        coalesce(p.entry,p.reconstruction,p.supplement,p.variant) AS current_target,
+        coalesce(c.formula,r.formula,s.formula,v.formula) AS current_formula
  FROM paired_review p JOIN paired_verdict a USING (version,target)
  JOIN paired_verdict b USING (version,target)
- LEFT JOIN commentary c ON p.entry = c.id
+ LEFT JOIN parallel_reading c ON p.entry = c.id
  LEFT JOIN reconstruction r ON p.reconstruction = r.theorem_name
  LEFT JOIN supplementary_proof s ON p.supplement = s.name
  LEFT JOIN variant_proof v ON p.variant = v.name
@@ -117,6 +130,14 @@ CREATE VIEW paired_counts AS
         sum(first_verdict='D' AND second_verdict='D') AS both_different,
         sum(first_verdict='U' AND second_verdict='U') AS both_uncertain
  FROM paired_reading GROUP BY version;
+CREATE VIEW paired_latest AS
+ SELECT p.* FROM paired_reading p
+ WHERE p.version NOT IN ('before','control') AND
+       (p.version='followup' OR NOT EXISTS
+        (SELECT 1 FROM paired_review z WHERE z.version='followup' AND z.target=p.target));
+CREATE VIEW paired_unchanged AS
+ SELECT * FROM paired_latest
+ WHERE current_formula = shown_formula AND current_back = shown_back;
 CREATE TABLE review_trial (
   series TEXT NOT NULL, number TEXT NOT NULL, target TEXT NOT NULL,
   entry TEXT REFERENCES commentary, reconstruction TEXT REFERENCES reconstruction,
@@ -191,12 +212,18 @@ def paired_records(db):
     series["retained"] = retained(series)
     from companion_review import supplementary
     series["supplement"] = supplementary()
+    from followup_review import followup
+    series["followup"] = followup(series)
+    from revisions import revisions, current_key
+    for k, r in revisions().items():
+        db.execute("INSERT INTO revision VALUES (?,?,?,?,?,?,?)",
+                   (k, r["current"], r["prior_name"], r["name"], r["prior"], r["formula"], r["locator"]))
     variants = {k for k, in db.execute("SELECT name FROM variant_proof")}
     for version, items in series.items():
         for k, row in items.items():
             supplement = k if k.startswith("Recheck.") else None
             reconstruction = k if k.startswith("Read.") else None
-            variant = k if k in variants else None
+            variant = current_key(k) if current_key(k) in variants else None
             entry = k if not (supplement or reconstruction or variant) else None
             db.execute("INSERT INTO paired_review VALUES (?,?,?,?,?,?,?,?,?,?,?)", (
                 version, k, entry, reconstruction, row["formula"], row["back"],
@@ -206,8 +233,15 @@ def paired_records(db):
                     version, k, i, reply["number"], reply["verdict"], reply["reason"]))
     counts = dict(db.execute("SELECT version, items FROM paired_counts"))
     if counts != {"before": 250, "after": 250, "retained": 4487, "chapter": 157,
-                  "reading": 548, "control": 35, "supplement": 1188}:
+                  "reading": 548, "control": 35, "supplement": 1188, "followup": 609}:
         raise ValueError(counts)
+    if db.execute("SELECT count(*), count(DISTINCT target) FROM paired_latest").fetchone() != (6692,6692):
+        raise ValueError("Review targets")
+    deltas = {k: (new,shown,form) for k,new,shown,form in db.execute(
+        "SELECT target,current_target,shown_formula,current_formula FROM paired_latest"
+        " WHERE current_formula IS NOT shown_formula")}
+    if deltas != {k: (r["current"],r["prior"],r["formula"]) for k,r in revisions().items()}:
+        raise ValueError(("Unrecorded formula change", sorted(deltas)[:25]))
     for version, k, now in db.execute("SELECT version, target, current_back FROM paired_reading"):
         if series[version][k]["now"] != now:
             raise ValueError(("Current wording", version, k))

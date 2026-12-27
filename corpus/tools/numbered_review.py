@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from check_corpus import ROOT, require
+from revisions import check_reading
 from commentary import BOOKS, entries, notes
 from reader_review import archive, exercise, measures, original_review
 from review_rounds import current, digest
@@ -28,7 +29,7 @@ def numbered(dest=None):
         require(len(row["reviews"]) == 1 and row["book"] == readings[k]["book"], k)
         require(row["source"] == targets[k]["proofs"][0][1], k)
         require(row["definitions"] == digest("glossary", row["source"])[:7], k)
-        require(row["formula"] == targets[k]["formula"], k)
+        check_reading(k, row["formula"], targets[k]["formula"], targets[k]["name"])
     return rows
 
 
@@ -59,7 +60,7 @@ def report(rows):
         changed += revised
         doc.append(f"| [{label}](notes/entries/{book}.md) | {len(part)} | {result['E']} | "
                    f"{result['D']} | {result['U']} | {revised} |")
-    doc += ["", f"与评阅当时相比，现有 {changed:,} 条回译改过。", "",
+    doc += ["", f"与评阅当时相比，现有 {changed:,} 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。", "",
             "## 有差异与存疑的各条", "",
             "例见 [2540](notes/entries/09-Russell.md#2540)。罗素把二和四移到无穷列末尾。"
             "书中从一开始计数，Lean 的下标从零开始。删去的两个下标是一和三。"

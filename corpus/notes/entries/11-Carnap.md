@@ -1508,7 +1508,7 @@ QualityTest(prose, six, Ae(memory), coreSet) ∧ QualityTest(prose, six, Ae(memo
 
 推论　[`identifyVision`](../../PhilosophyLean/LanguageConstruction.lean#L4773)
 
-设相似关系对称。任取质 a、q，若以 a 为起点的感觉类在 q 处测得五维，则 q 属于该类，且 a 属于以 v 为起点的指定视觉类。若该视觉类在每个成员处都为五维，按点选出的视觉域就等于该类，两者在任一关于类的谓词中可以互换。
+设相似关系对称。任取维数函数和质 v，指定从 v 出发的感觉类作视觉类。再作三项假定。凡质 a 的感觉类在 q 处测得五维，q 都属于 a 的感觉类。指定视觉类在其每个成员处都为五维。只要 a 的感觉类在某个 q 处测得五维，a 就属于指定视觉类。在这些条件下，按点选出的视觉域等于指定视觉类，二者在任何关于类的谓词中都可以互换。
 
 ~~~text
 ∀(E : 𝒰) (m : Threshold) (c : Census(E)) (r : Rel(E)) . IsSymmetric(r) ⟶ (∀(dim : ClassOf(Quality(m, c, r)) → Quality(m, c, r) → ℕ) (v : Quality(m, c, r)) . (∀(a, q : Quality(m, c, r)) . dim(Sense(a), q) = 5 ⟶ Sense(a, q)) ⟶ (∀(q : Quality(m, c, r)) . Sense(v, q) ⟶ dim(Sense(v), q) = 5) ⟶ (∀(a, q : Quality(m, c, r)) . dim(Sense(a), q) = 5 ⟶ Sense(v, a)) ⟶ Visual(dim) = Sense(v) ∧ (∀(p : ClassOf(Quality(m, c, r)) → Prop) . p(Visual(dim)) ↔ p(Sense(v))))

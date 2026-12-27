@@ -61,3 +61,123 @@
 ~~~
 
 </details>
+
+## S4
+
+`Recheck.AristotleStudy.Drama.consistent`　[Lean 声明与证明](../checks/Aristotle.lean#L103)
+
+所列次序满足三项比较，既不容两种安排相互更好，也满足传递律。
+
+**范围**　本段把四种情节逐一排出高下。这里只按本段次序给出一个可行的比较关系。
+
+~~~text
+Recheck.AristotleStudy.Drama.Comparisons Recheck.AristotleStudy.Drama.order ∧ (∀ (x y : Recheck.AristotleStudy.Drama.Plot), Recheck.AristotleStudy.Drama.order x y → ¬Recheck.AristotleStudy.Drama.order y x) ∧ ∀ (x y z : Recheck.AristotleStudy.Drama.Plot), Recheck.AristotleStudy.Drama.order x y → Recheck.AristotleStudy.Drama.order y z → Recheck.AristotleStudy.Drama.order x z
+~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (Recheck.AristotleStudy.Drama.Comparisons Recheck.AristotleStudy.Drama.order) (And (∀ (x y : Recheck.AristotleStudy.Drama.Plot), Recheck.AristotleStudy.Drama.order x y → Not (Recheck.AristotleStudy.Drama.order y x)) (∀ (x y z : Recheck.AristotleStudy.Drama.Plot), Recheck.AristotleStudy.Drama.order x y → Recheck.AristotleStudy.Drama.order y z → Recheck.AristotleStudy.Drama.order x z))
+~~~
+
+</details>
+
+## S5
+
+`Recheck.AristotleStudy.Drama.switches`　[Lean 声明与证明](../checks/Aristotle.lean#L111)
+
+取任一不对称的「较好」关系，假定三项比较成立。知情在先时，动手优于停手，反过来不成立。原来不知情时，临事认出而未下手优于事后认出，反过来也不成立。
+
+**范围**　下手前才认出和起初已知亲属关系，二者在这里记作不同的情形。
+
+~~~text
+∀ (better : Recheck.AristotleStudy.Drama.Plot → Recheck.AristotleStudy.Drama.Plot → Prop), (∀ (x y : Recheck.AristotleStudy.Drama.Plot), better x y → ¬better y x) → Recheck.AristotleStudy.Drama.Comparisons better → better Recheck.AristotleStudy.Drama.Plot.knowsActs Recheck.AristotleStudy.Drama.Plot.knowsStops ∧ ¬better Recheck.AristotleStudy.Drama.Plot.learnsAfter Recheck.AristotleStudy.Drama.Plot.learnsInTime ∧ better Recheck.AristotleStudy.Drama.Plot.learnsInTime Recheck.AristotleStudy.Drama.Plot.learnsAfter ∧ ¬better Recheck.AristotleStudy.Drama.Plot.knowsStops Recheck.AristotleStudy.Drama.Plot.knowsActs
+~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (better : Recheck.AristotleStudy.Drama.Plot → Recheck.AristotleStudy.Drama.Plot → Prop), (∀ (x y : Recheck.AristotleStudy.Drama.Plot), better x y → Not (better y x)) → Recheck.AristotleStudy.Drama.Comparisons better → And (better Recheck.AristotleStudy.Drama.Plot.knowsActs Recheck.AristotleStudy.Drama.Plot.knowsStops) (And (Not (better Recheck.AristotleStudy.Drama.Plot.learnsAfter Recheck.AristotleStudy.Drama.Plot.learnsInTime)) (And (better Recheck.AristotleStudy.Drama.Plot.learnsInTime Recheck.AristotleStudy.Drama.Plot.learnsAfter) (Not (better Recheck.AristotleStudy.Drama.Plot.knowsStops Recheck.AristotleStudy.Drama.Plot.knowsActs))))
+~~~
+
+</details>
+
+## S6
+
+`Recheck.AristotleStudy.Drama.omission`　[Lean 声明与证明](../checks/Aristotle.lean#L120)
+
+若「较好」关系不对称且满足三项比较，就不存在只按两段情节各自动手与否来比较的关系，能在一切起初知情状况相同的情节对上准确复现「较好」。
+
+**范围**　若两段情节都是起初知情，或都起初不知，才要求复现。两类比较共用一个规则。
+
+~~~text
+∀ (better : Recheck.AristotleStudy.Drama.Plot → Recheck.AristotleStudy.Drama.Plot → Prop), (∀ (x y : Recheck.AristotleStudy.Drama.Plot), better x y → ¬better y x) → Recheck.AristotleStudy.Drama.Comparisons better → ¬∃ (compare : Bool → Bool → Prop), ∀ (p q : Recheck.AristotleStudy.Drama.Plot), Recheck.AristotleStudy.Drama.knew p = Recheck.AristotleStudy.Drama.knew q → (better p q ↔ compare (Recheck.AristotleStudy.Drama.did p) (Recheck.AristotleStudy.Drama.did q))
+~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (better : Recheck.AristotleStudy.Drama.Plot → Recheck.AristotleStudy.Drama.Plot → Prop), (∀ (x y : Recheck.AristotleStudy.Drama.Plot), better x y → Not (better y x)) → Recheck.AristotleStudy.Drama.Comparisons better → Not (@Exists (Bool → Bool → Prop) fun (compare : Bool → Bool → Prop) => ∀ (p q : Recheck.AristotleStudy.Drama.Plot), @Eq Bool (Recheck.AristotleStudy.Drama.knew p) (Recheck.AristotleStudy.Drama.knew q) → Iff (better p q) (compare (Recheck.AristotleStudy.Drama.did p) (Recheck.AristotleStudy.Drama.did q)))
+~~~
+
+</details>
+
+## S7
+
+`Recheck.AristotleStudy.Drama.knowledgeAlone`　[Lean 声明与证明](../checks/Aristotle.lean#L131)
+
+若「较好」关系不对称且满足三项比较，就不能只凭两段情节各自起初是否知情，准确复现四种情节之间的所有高下判断。
+
+**范围**　明知而动手与明知却停手，起初知情相同，仍有高下之别。
+
+~~~text
+∀ (better : Recheck.AristotleStudy.Drama.Plot → Recheck.AristotleStudy.Drama.Plot → Prop), (∀ (x y : Recheck.AristotleStudy.Drama.Plot), better x y → ¬better y x) → Recheck.AristotleStudy.Drama.Comparisons better → ¬∃ (compare : Bool → Bool → Prop), ∀ (p q : Recheck.AristotleStudy.Drama.Plot), better p q ↔ compare (Recheck.AristotleStudy.Drama.knew p) (Recheck.AristotleStudy.Drama.knew q)
+~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (better : Recheck.AristotleStudy.Drama.Plot → Recheck.AristotleStudy.Drama.Plot → Prop), (∀ (x y : Recheck.AristotleStudy.Drama.Plot), better x y → Not (better y x)) → Recheck.AristotleStudy.Drama.Comparisons better → Not (@Exists (Bool → Bool → Prop) fun (compare : Bool → Bool → Prop) => ∀ (p q : Recheck.AristotleStudy.Drama.Plot), Iff (better p q) (compare (Recheck.AristotleStudy.Drama.knew p) (Recheck.AristotleStudy.Drama.knew q)))
+~~~
+
+</details>
+
+## S8
+
+`Recheck.AristotleStudy.Drama.recover`　[Lean 声明与证明](../checks/Aristotle.lean#L146)
+
+由每种情节的起初知情与否、实际动手与否，可以依表还原该情节。反过来，任取两项是非值，所还原的情节也恰有这两项记录。
+
+**范围**　两项合用能辨别此处列出的四种安排。临事认出以外的其他停手原因未列在表内。
+
+~~~text
+(∀ (p : Recheck.AristotleStudy.Drama.Plot), Recheck.AristotleStudy.Drama.reconstruct (Recheck.AristotleStudy.Drama.knew p) (Recheck.AristotleStudy.Drama.did p) = p) ∧ ∀ (k d : Bool), Recheck.AristotleStudy.Drama.knew (Recheck.AristotleStudy.Drama.reconstruct k d) = k ∧ Recheck.AristotleStudy.Drama.did (Recheck.AristotleStudy.Drama.reconstruct k d) = d
+~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+And (∀ (p : Recheck.AristotleStudy.Drama.Plot), @Eq Recheck.AristotleStudy.Drama.Plot (Recheck.AristotleStudy.Drama.reconstruct (Recheck.AristotleStudy.Drama.knew p) (Recheck.AristotleStudy.Drama.did p)) p) (∀ (k d : Bool), And (@Eq Bool (Recheck.AristotleStudy.Drama.knew (Recheck.AristotleStudy.Drama.reconstruct k d)) k) (@Eq Bool (Recheck.AristotleStudy.Drama.did (Recheck.AristotleStudy.Drama.reconstruct k d)) d))
+~~~
+
+</details>
+
+## S9
+
+`Recheck.AristotleStudy.Drama.preserves`　[Lean 声明与证明](../checks/Aristotle.lean#L153)
+
+任取四种情节之间的一种比较关系，总有一个以两份记录为输入的比较关系，使对任意两种情节的判断与对其记录的判断等值。每份记录包括起初知情与否、实际动手与否。
+
+**范围**　这里甚至不要求原比较满足本段的三项判断。四种情节都能由记录复原，因而可以沿用原先的比较。
+
+~~~text
+∀ (better : Recheck.AristotleStudy.Drama.Plot → Recheck.AristotleStudy.Drama.Plot → Prop), ∃ (compare : Bool × Bool → Bool × Bool → Prop), ∀ (p q : Recheck.AristotleStudy.Drama.Plot), better p q ↔ compare (Recheck.AristotleStudy.Drama.knew p, Recheck.AristotleStudy.Drama.did p) (Recheck.AristotleStudy.Drama.knew q, Recheck.AristotleStudy.Drama.did q)
+~~~
+
+<details><summary>显示 Lean 隐含的参数与实例</summary>
+
+~~~text
+∀ (better : Recheck.AristotleStudy.Drama.Plot → Recheck.AristotleStudy.Drama.Plot → Prop), @Exists (Prod Bool Bool → Prod Bool Bool → Prop) fun (compare : Prod Bool Bool → Prod Bool Bool → Prop) => ∀ (p q : Recheck.AristotleStudy.Drama.Plot), Iff (better p q) (compare (@Prod.mk Bool Bool (Recheck.AristotleStudy.Drama.knew p) (Recheck.AristotleStudy.Drama.did p)) (@Prod.mk Bool Bool (Recheck.AristotleStudy.Drama.knew q) (Recheck.AristotleStudy.Drama.did q)))
+~~~
+
+</details>

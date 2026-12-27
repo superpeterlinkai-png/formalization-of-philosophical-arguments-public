@@ -8,7 +8,7 @@
 
 索引中每行对应一条基础声明。沿 `reading_note` 进入[中文逐条核读](notes/README.md)，可同页看到原文定位、上下文、回译、适用条件和证明。沿 `argument_in_context` 回到该作者的[整篇论述](systems/README.md)。`essay_paragraphs` 列只记正文直接引用这条声明的段落，`earlier_reading` 保留早期选读的入口。`archived_locator` 是原有定位，新订的版本、页号或节号列在 `location`。有些辅助引理服务于多处论证。[1150](notes/entries/05-Enz.md#1150) 单列数学步骤，使用它的证明可在 [proofs.csv](proofs.csv) 的 `called_by` 栏追查。
 
-条目编号与定理名保持稳定。涉及含义的修订也进入了 Lean 的定义、声明和证明，见[校订说明](EDITORIAL.md)。`make verify` 对照编译后的类型、依赖、标准公理和符号式。另查[七章的 346 条](chapters/README.md)、[读本的 548 条](systems/README.md)、[校读证明](notes/axioms.csv)和各次回译记录。索引的生成程序见 [reading_index.py](tools/reading_index.py)。
+条目编号沿用旧版。随命题更换的 Lean 名称见[修订对照表](REVISIONS.md)。涉及含义的修订也进入了 Lean 的定义、声明和证明，见[校订说明](EDITORIAL.md)。`make verify` 对照编译后的类型、依赖、标准公理和符号式。另查[七章的 346 条](chapters/README.md)、[读本的 548 条](systems/README.md)、[校读证明](notes/axioms.csv)和各次回译记录。索引的生成程序见 [reading_index.py](tools/reading_index.py)。
 
 ## 读例
 

@@ -8,7 +8,7 @@
 
 ### exposition
 
-[《分析前篇》I.6，28a17–26](<https://aristotle.johnhboyer.com/APr/book/1/#L28a-23>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L21) · [Lean 第 261 行](../arguments/Aristotle.lean#L261)
+[《分析前篇》I.6，28a17–26](<https://aristotle.johnhboyer.com/APr/book/1/#L28a-23>) · [正文第 17 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L17) · [Lean 第 261 行](../arguments/Aristotle.lean#L261)
 
 > ἂν ληφθῇ τι τῶν Σ
 
@@ -26,7 +26,7 @@
 
 ### major
 
-[《分析前篇》I.9，30a15–32](<https://aristotle.johnhboyer.com/APr/book/1/>) · [正文第 25 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L25) · [Lean 第 69 行](../arguments/Aristotle.lean#L69)
+[《分析前篇》I.9，30a15–32](<https://aristotle.johnhboyer.com/APr/book/1/>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L21) · [Lean 第 69 行](../arguments/Aristotle.lean#L69)
 
 > τῆς πρὸς τὸ μεῖζον ἄκρον
 
@@ -44,7 +44,7 @@
 
 ### together
 
-[《辨谬篇》4，166a23–30](<https://aristotle.johnhboyer.com/SE/book/1/>) · [正文第 27 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L27) · [Lean 第 55 行](../arguments/Aristotle.lean#L55)
+[《辨谬篇》4，166a23–30](<https://aristotle.johnhboyer.com/SE/book/1/>) · [正文第 23 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L23) · [Lean 第 55 行](../arguments/Aristotle.lean#L55)
 
 > καθήμενον βαδίζειν
 
@@ -62,7 +62,7 @@
 
 ### division
 
-[《分析前篇》I.31，46b26–37](<https://aristotle.johnhboyer.com/APr/book/1/#L46b-29>) · [正文第 29 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L29) · [Lean 第 234 行](../arguments/Aristotle.lean#L234)
+[《分析前篇》I.31，46b26–37](<https://aristotle.johnhboyer.com/APr/book/1/#L46b-29>) · [正文第 25 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L25) · [Lean 第 234 行](../arguments/Aristotle.lean#L234)
 
 > ὃ ἔδει συλλογίσασθαι λήψεται
 
@@ -80,7 +80,7 @@
 
 ### diagonal
 
-[《分析前篇》I.23，41a21–32。算术细节对照海贝格版《几何原本》卷十附录 27](<https://aristotle.johnhboyer.com/APr/book/1/#L41a-26>) · [正文第 31 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L31) · [Lean 第 243 行](../arguments/Aristotle.lean#L243)
+[《分析前篇》I.23，41a21–32。算术细节对照海贝格版《几何原本》卷十附录 27](<https://aristotle.johnhboyer.com/APr/book/1/#L41a-26>) · [正文第 27 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L27) · [Lean 第 243 行](../arguments/Aristotle.lean#L243)
 
 > τὰ περιττὰ ἴσα τοῖς ἀρτίοις
 
@@ -100,7 +100,7 @@
 
 ### recovery
 
-[《物理学》II.5，196b33–197a5](<https://aristotle.johnhboyer.com/Phys/book/2/>) · [正文第 61 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L61) · [Lean 第 100 行](../arguments/Aristotle.lean#L100)
+[《物理学》II.5，196b33–197a5](<https://aristotle.johnhboyer.com/Phys/book/2/>) · [正文第 65 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L65) · [Lean 第 100 行](../arguments/Aristotle.lean#L100)
 
 > ἦλθε δ’ οὐ τούτου ἕνεκα
 
@@ -120,7 +120,7 @@
 
 ### seaBattle
 
-[《解释篇》9，19a30–32](<https://aristotle.johnhboyer.com/Int/book/1/>) · [正文第 73 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L73) · [Lean 第 8 行](../arguments/Aristotle.lean#L8)
+[《解释篇》9，19a30–32](<https://aristotle.johnhboyer.com/Int/book/1/>) · [正文第 77 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L77) · [Lean 第 8 行](../arguments/Aristotle.lean#L8)
 
 > ἀνάγκη μὲν ἔσεσθαι ναυμαχίαν αὔριον ἢ μὴ ἔσεσθαι
 
@@ -148,7 +148,7 @@
 
 ### bisect
 
-[《物理学》III.6，206a25–29，参 VIII.8，263a23–b3](<https://aristotle.johnhboyer.com/Phys/book/3/>) · [正文第 91 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L91) · [Lean 第 122 行](../arguments/Aristotle.lean#L122)
+[《物理学》III.6，206a25–29，参 VIII.8，263a23–b3](<https://aristotle.johnhboyer.com/Phys/book/3/>) · [正文第 95 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L95) · [Lean 第 122 行](../arguments/Aristotle.lean#L122)
 
 > τὸ λαμβανόμενον μὲν
 
@@ -168,7 +168,7 @@
 
 ### opposite
 
-[《论生成和消灭》II.3–4，330a30–b6、331a23–b11](<https://aristotle.johnhboyer.com/GC/book/2/>) · [正文第 101 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L101) · [Lean 第 140 行](../arguments/Aristotle.lean#L140)
+[《论生成和消灭》II.3–4，330a30–b6、331a23–b11](<https://aristotle.johnhboyer.com/GC/book/2/>) · [正文第 105 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L105) · [Lean 第 140 行](../arguments/Aristotle.lean#L140)
 
 > ἔχει σύμβολα πρὸς ἄλληλα
 
@@ -186,7 +186,7 @@
 
 ### recurrence
 
-[《论生成和消灭》II.11，338b6–19](<https://aristotle.johnhboyer.com/GC/book/2/>) · [正文第 103 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L103) · [Lean 第 158 行](../arguments/Aristotle.lean#L158)
+[《论生成和消灭》II.11，338b6–19](<https://aristotle.johnhboyer.com/GC/book/2/>) · [正文第 107 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L107) · [Lean 第 158 行](../arguments/Aristotle.lean#L158)
 
 > εἴδει μόνον
 
@@ -206,7 +206,7 @@
 
 ### scatteredKind
 
-[《动物部分》I.2，642b10–20，参 I.3，643b1–3](<https://aristotle.johnhboyer.com/PA/book/1/#L642b-10>) · [正文第 125 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L125) · [Lean 第 274 行](../arguments/Aristotle.lean#L274)
+[《动物部分》I.2，642b10–20，参 I.3，643b1–3](<https://aristotle.johnhboyer.com/PA/book/1/#L642b-10>) · [正文第 129 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L129) · [Lean 第 274 行](../arguments/Aristotle.lean#L274)
 
 > προσήκει μὴ διασπᾶν ἕκαστον γένος
 
@@ -224,7 +224,7 @@
 
 ### combinedMarks
 
-[《动物部分》I.3，643b10–26，参 I.4，644a12–23](<https://aristotle.johnhboyer.com/PA/book/1/#L643b-12>) · [正文第 127 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L127) · [Lean 第 298 行](../arguments/Aristotle.lean#L298)
+[《动物部分》I.3，643b10–26，参 I.4，644a12–23](<https://aristotle.johnhboyer.com/PA/book/1/#L643b-12>) · [正文第 131 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L131) · [Lean 第 298 行](../arguments/Aristotle.lean#L298)
 
 > ἕκαστον πολλαῖς ὥρισται διαφοραῖς
 
@@ -244,7 +244,7 @@
 
 ### lung
 
-[《动物的生成》II.1，734a18–25](<https://aristotle.johnhboyer.com/GA/book/2/>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L149) · [Lean 第 174 行](../arguments/Aristotle.lean#L174)
+[《动物的生成》II.1，734a18–25](<https://aristotle.johnhboyer.com/GA/book/2/>) · [正文第 153 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L153) · [Lean 第 174 行](../arguments/Aristotle.lean#L174)
 
 > ὕστερον φαίνεται τῆς καρδίας
 
@@ -264,7 +264,7 @@
 
 ### middle
 
-[《论记忆和回忆》2，452a17–24](<https://aristotle.johnhboyer.com/Mem/book/1/>) · [正文第 159 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L159) · [Lean 第 184 行](../arguments/Aristotle.lean#L184)
+[《论记忆和回忆》2，452a17–24](<https://aristotle.johnhboyer.com/Mem/book/1/>) · [正文第 163 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L163) · [Lean 第 184 行](../arguments/Aristotle.lean#L184)
 
 > ἐπ’ ἄμφω κινηθῆναι ἐνδέχεται
 
@@ -284,7 +284,7 @@
 
 ### jettison
 
-[《尼各马可伦理学》III.1，1110a8–19，参 1111a22–24](<https://aristotle.johnhboyer.com/EN/book/3/>) · [正文第 169 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L169) · [Lean 第 23 行](../arguments/Aristotle.lean#L23)
+[《尼各马可伦理学》III.1，1110a8–19，参 1111a22–24](<https://aristotle.johnhboyer.com/EN/book/3/>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L175) · [Lean 第 23 行](../arguments/Aristotle.lean#L23)
 
 > αἱρεταὶ γάρ εἰσι τότε ὅτε πράττονται
 
@@ -310,7 +310,7 @@
 
 ### voluntaryWider
 
-[《尼各马可伦理学》III.2，1111b6–10](<https://aristotle.johnhboyer.com/EN/book/3/>) · [正文第 169 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L169) · [Lean 第 33 行](../arguments/Aristotle.lean#L33)
+[《尼各马可伦理学》III.2，1111b6–10](<https://aristotle.johnhboyer.com/EN/book/3/>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L175) · [Lean 第 33 行](../arguments/Aristotle.lean#L33)
 
 > ἐπὶ πλέον τὸ ἑκούσιον
 
@@ -330,7 +330,7 @@
 
 ### redress
 
-[《尼各马可伦理学》V.4，1132a24–30](<https://aristotle.johnhboyer.com/EN/book/5/>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L183) · [Lean 第 198 行](../arguments/Aristotle.lean#L198)
+[《尼各马可伦理学》V.4，1132a24–30](<https://aristotle.johnhboyer.com/EN/book/5/>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L189) · [Lean 第 198 行](../arguments/Aristotle.lean#L198)
 
 > ὁ δὲ δικαστὴς ἐπανισοῖ
 
@@ -350,7 +350,7 @@
 
 ### wealthyMajority
 
-[《政治学》III.8，1279b20–1280a6](<https://aristotle.johnhboyer.com/Pol/book/3/>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L195) · [Lean 第 43 行](../arguments/Aristotle.lean#L43)
+[《政治学》III.8，1279b20–1280a6](<https://aristotle.johnhboyer.com/Pol/book/3/>) · [正文第 207 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L207) · [Lean 第 43 行](../arguments/Aristotle.lean#L43)
 
 > ὅπου ἂν ἄρχωσι διὰ πλοῦτον
 
@@ -368,7 +368,7 @@
 
 ### factions
 
-[《政治学》V.1，1301a28–36、1301b35–1302a2](<https://aristotle.johnhboyer.com/Pol/book/5/>) · [正文第 199 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L199) · [Lean 第 210 行](../arguments/Aristotle.lean#L210)
+[《政治学》V.1，1301a28–36、1301b35–1302a2](<https://aristotle.johnhboyer.com/Pol/book/5/>) · [正文第 213 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L213) · [Lean 第 210 行](../arguments/Aristotle.lean#L210)
 
 > ἴσους ὁτιοῦν ὄντας
 
@@ -386,7 +386,7 @@
 
 ### ballots
 
-[《雅典政制》68–69，依传本末章，纸草缺字见所引文本](<https://aristotle.johnhboyer.com/AthPol/book/1/>) · [正文第 201 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L201) · [Lean 第 221 行](../arguments/Aristotle.lean#L221)
+[《雅典政制》68–69，依传本末章，纸草缺字见所引文本](<https://aristotle.johnhboyer.com/AthPol/book/1/>) · [正文第 215 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L215) · [Lean 第 221 行](../arguments/Aristotle.lean#L221)
 
 > ἂν δὲ ἴσαι, ὁ φ[εύ]γων
 
@@ -406,7 +406,7 @@
 
 ### pittacus
 
-[《分析前篇》II.27，70a16–20、27–34](<https://aristotle.johnhboyer.com/APr/book/2/>) · [正文第 207 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L207) · [Lean 第 84 行](../arguments/Aristotle.lean#L84)
+[《分析前篇》II.27，70a16–20、27–34](<https://aristotle.johnhboyer.com/APr/book/2/>) · [正文第 221 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Aristotle.md?plain=1#L221) · [Lean 第 84 行](../arguments/Aristotle.lean#L84)
 
 > Πιττακὸς γὰρ σπουδαῖος
 

@@ -91,6 +91,16 @@ WHERE u.result = 133 ORDER BY u.premise;
 
 SELECT * FROM review_counts ORDER BY series, kind;
 
+SELECT version, count(*) AS pairings,
+       sum(first_verdict = 'E' AND second_verdict = 'E') AS both_equivalent,
+       sum(first_verdict = second_verdict) AS same_verdict,
+       sum(current_back != shown_back) AS edited_since
+FROM paired_latest GROUP BY version ORDER BY version;
+
+SELECT target, version, shown_formula, shown_back, first_reason, second_reason
+FROM paired_reading WHERE target = 'Recheck.Frege.twoWays'
+ORDER BY version;
+
 SELECT l.kind, l.target, d.path, d.line, s.back_translation
 FROM lean_link l JOIN lean_declaration d ON d.name = l.target
 LEFT JOIN supplementary_proof s ON s.name = d.name
@@ -122,7 +132,16 @@ ORDER BY s.path, s.line;
 
 The 5,602 earlier presentations in `review_trial` comprise `cases` (112), `second` (170), `reader` (583) and `numbered` (4,737). Items recur within and across exercises. Filter on `kind = 'original'` to exclude deliberate changes. A pair of E judgments is a different measure from two identical judgments. These exercises concern the displayed formulas and their Chinese renderings. The cited passages need their own textual review.
 
-The [paired exercise](../corpus/REPEATED_REVIEW.md) gives each combination of wording and formula to two separate sessions. The 6,915 pairs in `paired_review` have 13,830 judgments in `paired_verdict`. They cover two versions of each of 250 numbered entries (`before`, `after`), [the other 4,487 numbered entries](../corpus/RETAINED_REVIEW.md) in the wording used at first review (`retained`), 157 entries on Chinese philosophy (`chapter`), 548 reconstructions (`reading`), 35 altered formulas (`control`) and [1,188 proofs from the critical notes](../corpus/COMPANION_REVIEW.md) (`supplement`). `paired_counts` separates the frequency of identical verdicts from the frequency of two equivalence verdicts. `paired_reading` preserves the wording shown at review alongside the current Chinese.
+The [paired exercise](../corpus/REPEATED_REVIEW.md) gives each combination of wording and formula to two separate sessions. The 7,524 pairs in `paired_review` have 15,048 judgments in `paired_verdict`. They cover two versions of each of 250 numbered entries (`before`, `after`), [the other 4,487 numbered entries](../corpus/RETAINED_REVIEW.md) in the wording used at first review (`retained`), 157 entries on Chinese philosophy (`chapter`), 548 reconstructions (`reading`), 35 altered formulas (`control`), [1,188 proofs from the critical notes](../corpus/COMPANION_REVIEW.md) (`supplement`) and [609 later readings](../corpus/FOLLOWUP_REVIEW.md) (`followup`). The view `paired_latest` selects one reviewed version for each of 6,692 statements. It excludes deliberately altered formulas and separates the wording shown to the readers from later changes. `paired_counts` separates the frequency of identical verdicts from the frequency of two equivalence verdicts. `paired_reading` preserves the wording shown at review alongside the current Chinese.
+
+The [revision register](../corpus/REVISIONS.md) identifies proofs whose propositions have changed. The table `revision` stores earlier and current names and formulas with their source locations. In `paired_latest` the judgments apply to `shown_formula` and `shown_back`. The view `paired_unchanged` restricts those rows to the ones where both strings still match. This test of the two strings leaves the interpretation of the source open.
+
+~~~sql
+SELECT p.target, p.current_target, r.locator, r.prior_name, r.current_name
+FROM paired_latest AS p JOIN revision AS r ON r.prior_target = p.target
+WHERE p.shown_formula <> p.current_formula
+ORDER BY r.locator, p.target;
+~~~
 
 ~~~sql
 SELECT version, target, shown_formula, shown_back,

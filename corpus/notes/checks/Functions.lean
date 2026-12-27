@@ -71,7 +71,7 @@ theorem mixed (em : ∀ p : Prop, p ∨ ¬ p) (bag white : A → Prop) :
   · rintro ⟨m,x,h,p⟩
     exact ⟨m,fun n => p (n x h)⟩
 
--- @2711 若 F 包含在 G 中，则在 G 中必为白，在 F 中也必为白。又可在两个布尔对象上取 F、G 和白色条件，使 F 包含在 G 中且 F 非空，在 G 中可能取到白球，在 F 中却不可能取到白球。|第 165 页。限制在仍有对象的新域也能失去白球。这里变化的是未定的 x 可取哪些值。
+-- @2711 若 F 包含在 G 中，且在 G 中必为白，则在 F 中也必为白。又可在两个布尔对象上取 F、G 和白色条件，使 F 包含在 G 中且 F 非空，在 G 中可能取到白球，在 F 中却不可能取到白球。|第 165 页。限制在仍有对象的新域也能失去白球。这里变化的是未定的 x 可取哪些值。
 theorem shrink : (∀ F G white : A → Prop, (∀ x, F x → G x) → Must G white → Must F white) ∧
     (∃ F G white : Bool → Prop, (∀ x, F x → G x) ∧ (∃ x, F x) ∧
       May G white ∧ Cannot F white) := by
