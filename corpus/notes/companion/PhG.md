@@ -224,87 +224,87 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S12
 
-`Recheck.PhG.withholdingAnError`　[Lean 声明与证明](../checks/PhG.lean#L173) · [原条 0855](../entries/04-PhG.md#0855)
+`Recheck.PhG.speakingAccordingToConviction`　[Lean 声明与证明](../checks/PhG.lean#L173) · [原条 0855](../entries/04-PhG.md#0855)
 
-可以有一件自己确信却不真的事，仍有人只说自己相信的，确实说了一件事，而且所说全真。
+原先的命令要求说真话，修订后只依发言时的所知所信。若所信可以有误，且在有误的这一次仍依其所信说出，那么确有合乎新措辞的发言没有说出真话。
 
-**范围**　他没有说出所信的另一件事。去掉“相信的全说”后，原反例前提没有保证说出错误。
+**范围**　第 424 段说如此一来，说出真理便听凭知识与确信的偶然性。这里把说错的可能情形列为前提，只对实际说出的那句话立论。
 
 ~~~text
-∃ (trueOf : Bool → Prop), ∃ (convinced : Bool → Prop), ∃ (says : Bool → Prop), (∀ (x : Bool), says x → convinced x) ∧ (∃ (x : Bool), convinced x ∧ ¬trueOf x ∧ ¬says x) ∧ (∃ (y : Bool), says y) ∧ ∀ (z : Bool), says z → trueOf z
+∀ {U C : Type} (says believes : U → C → Prop) (trueOf : C → Prop) (conforms speaksTruly : U → Prop), (∃ (u : U), ∃ (c : C), says u c ∧ believes u c ∧ ¬trueOf c) → (∀ (u : U) (c : C), says u c → believes u c → conforms u) → (∀ (u : U) (c : C), speaksTruly u → says u c → trueOf c) → (∃ (u : U), conforms u ∧ ¬speaksTruly u) ∧ ¬∀ (u : U), conforms u → speaksTruly u
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Prop) fun (trueOf : Bool → Prop) => @Exists (Bool → Prop) fun (convinced : Bool → Prop) => @Exists (Bool → Prop) fun (says : Bool → Prop) => And (∀ (x : Bool), says x → convinced x) (And (@Exists Bool fun (x : Bool) => And (convinced x) (And (Not (trueOf x)) (Not (says x)))) (And (@Exists Bool fun (y : Bool) => says y) (∀ (z : Bool), says z → trueOf z)))
+∀ {U C : Type} (says believes : U → C → Prop) (trueOf : C → Prop) (conforms speaksTruly : U → Prop), (@Exists U fun (u : U) => @Exists C fun (c : C) => And (says u c) (And (believes u c) (Not (trueOf c)))) → (∀ (u : U) (c : C), says u c → believes u c → conforms u) → (∀ (u : U) (c : C), speaksTruly u → says u c → trueOf c) → And (@Exists U fun (u : U) => And (conforms u) (Not (speaksTruly u))) (Not (∀ (u : U), conforms u → speaksTruly u))
 ~~~
 
 </details>
 
 ## S13
 
-`Recheck.PhG.errorsKeptBack`　[Lean 声明与证明](../checks/PhG.lean#L181) · [原条 0855](../entries/04-PhG.md#0855)
+`Recheck.PhG.knowledgeAddedToTheCommand`　[Lean 声明与证明](../checks/PhG.lean#L186) · [原条 0855](../entries/04-PhG.md#0855)
 
-只说自己相信的话时，说出的全是真的，当且仅当一切误信之事都没有说出。
+若为了排除所知所信的偶然性，又要求先取得关于真理的知识，而这项要求承认说者尚不能直接说出真理，那么这次修订便同起初假定的直接能力相冲突。
 
-**范围**　所述事情的真假按通常经典逻辑。无需假定每件确信之事都说了，关注的是误信与开口有无相交。
+**范围**　第 424 段末从「应当知道」转到「还不会直接说出」。后一层是黑格尔对这次修订的解释，限于健全理性原先自认已经具有的能力。
 
 ~~~text
-∀ {X : Type} (trueOf convinced says : X → Prop), (∀ (x : X), says x → convinced x) → ((∀ (x : X), says x → trueOf x) ↔ ∀ (x : X), convinced x → ¬trueOf x → ¬says x)
+∀ {A : Type} (revised mustAcquire immediate : A → Prop), (∀ (a : A), revised a → mustAcquire a) → (∀ (a : A), mustAcquire a → ¬immediate a) → ∀ (a : A), revised a → mustAcquire a ∧ ¬immediate a
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (trueOf convinced says : X → Prop), (∀ (x : X), says x → convinced x) → Iff (∀ (x : X), says x → trueOf x) (∀ (x : X), convinced x → Not (trueOf x) → Not (says x))
+∀ {A : Type} (revised mustAcquire immediate : A → Prop), (∀ (a : A), revised a → mustAcquire a) → (∀ (a : A), mustAcquire a → Not (immediate a)) → ∀ (a : A), revised a → And (mustAcquire a) (Not (immediate a))
 ~~~
 
 </details>
 
 ## S14
 
-`Recheck.PhG.conflictInOneAct`　[Lean 声明与证明](../checks/PhG.lean#L188) · [原条 0857](../entries/04-PhG.md#0857)
+`Recheck.PhG.theHiddenPowerAfterTheDeed`　[Lean 声明与证明](../checks/PhG.lean#L196) · [原条 0857](../entries/04-PhG.md#0857)
 
-若人法对这次行动作肯定判断而神法否定，就没有与这两法逐项都等值的判准。另可在两个布尔项上安排两法，使它们对 true 分别肯定和否定，对 false 则都肯定。
+若行动起初未见另一项法的效力，履行一方却因两项法的内在联系而侵犯并唤起另一方，这一唤起又让行动者认识到自己已经侵犯对方，那么行动前没有认出的法也能在行动做成以后显露。
 
-**范围**　后半直接构造局部冲突与别处相合，撤销第 857 项把一切合人的法者都排除于神的法之外的要求。没有论证冲突怎样发生。
+**范围**　第 469 段说受侵犯的力量在事情做成后才出现，接着举儿子没有认出被他杀死的人是父亲。第 470 段另说安提戈涅早已知道对面的禁令。
 
 ~~~text
-∀ {X : Type} (human divine : X → Prop) (act : X), human act → ¬divine act → (¬∃ (law : X → Prop), PhilosophyLean.Spirit.Embodies (fun (i : Bool) => if i = true then human else divine) law) ∧ ∃ (h : Bool → Prop), ∃ (d : Bool → Prop), h true ∧ ¬d true ∧ h false ∧ d false
+∀ {D L : Type} (united : L → L → Prop) (executesAgainst : D → L → L → Prop) (fulfils injures rouses knownBefore knownAfter : D → L → Prop) (d : D) (l m : L), united l m → executesAgainst d l m → (∀ (x : D) (a b : L), executesAgainst x a b → fulfils x a ∧ injures x b) → (∀ (x : D) (a b : L), united a b → fulfils x a → injures x b → rouses x b) → ¬knownBefore d m → (∀ (x : D) (b : L), injures x b → rouses x b → knownAfter x b) → ¬knownBefore d m ∧ injures d m ∧ knownAfter d m
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (human divine : X → Prop) (act : X), human act → Not (divine act) → And (Not (@Exists (X → Prop) fun (law : X → Prop) => @PhilosophyLean.Spirit.Embodies X Bool (fun (i : Bool) => @ite (X → Prop) (@Eq Bool i true) (instDecidableEqBool i true) human divine) law)) (@Exists (Bool → Prop) fun (h : Bool → Prop) => @Exists (Bool → Prop) fun (d : Bool → Prop) => And (h true) (And (Not (d true)) (And (h false) (d false))))
+∀ {D L : Type} (united : L → L → Prop) (executesAgainst : D → L → L → Prop) (fulfils injures rouses knownBefore knownAfter : D → L → Prop) (d : D) (l m : L), united l m → executesAgainst d l m → (∀ (x : D) (a b : L), executesAgainst x a b → And (fulfils x a) (injures x b)) → (∀ (x : D) (a b : L), united a b → fulfils x a → injures x b → rouses x b) → Not (knownBefore d m) → (∀ (x : D) (b : L), injures x b → rouses x b → knownAfter x b) → And (Not (knownBefore d m)) (And (injures d m) (knownAfter d m))
 ~~~
 
 </details>
 
 ## S15
 
-`Recheck.PhG.enoughForEach`　[Lean 声明与证明](../checks/PhG.lean#L198) · [原条 0879](../entries/04-PhG.md#0879)
+`Recheck.PhG.provisionForTheWholeOfLife`　[Lean 声明与证明](../checks/PhG.lean#L212) · [原条 0879](../entries/04-PhG.md#0879)
 
-任给两人的自然数需求量，都有一项分配使两人所得相等且各自所得不少于所需。两人所需不同时，按各自所需原数分配就不构成等分。
+若有意识者须为自己的整个生活作准备，为整个生活作准备便须有持久的财物，而仅在需要时偶然分得供眼前使用的东西并未确保持久的财物，那么这种给予即使能满足眼前的需要，也没有达到为整个生活作准备的要求。
 
-**范围**　取两人需要的总和作每一份，没有预算约束。它让“正好给所需”在第 879 项里所起的作用显出。
+**范围**　第 430 段先谈无主物遇有需要便归个别者立即使用，再说有意识者必须把自己的需要表象为普遍的。这一步引出持久安排及公有财物的分取。
 
 ~~~text
-∀ (need : Bool → Nat), (∃ (allocation : Bool → Nat), PhilosophyLean.Spirit.Passage.EqualShares allocation ∧ ∀ (a : Bool), need a ≤ allocation a) ∧ (need true ≠ need false → ¬PhilosophyLean.Spirit.Passage.EqualShares need)
+∀ {A : Type} (conscious presentUse durable adequate : A → Prop), (∀ (a : A), conscious a → adequate a → durable a) → (∀ (a : A), presentUse a → ¬durable a) → (∃ (a : A), conscious a ∧ presentUse a) → ∃ (a : A), conscious a ∧ presentUse a ∧ ¬adequate a
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (need : Bool → Nat), And (@Exists (Bool → Nat) fun (allocation : Bool → Nat) => And (@PhilosophyLean.Spirit.Passage.EqualShares Bool allocation) (∀ (a : Bool), @LE.le Nat instLENat (need a) (allocation a))) (@Ne Nat (need true) (need false) → Not (@PhilosophyLean.Spirit.Passage.EqualShares Bool need))
+∀ {A : Type} (conscious presentUse durable adequate : A → Prop), (∀ (a : A), conscious a → adequate a → durable a) → (∀ (a : A), presentUse a → Not (durable a)) → (@Exists A fun (a : A) => And (conscious a) (presentUse a)) → @Exists A fun (a : A) => And (conscious a) (And (presentUse a) (Not (adequate a)))
 ~~~
 
 </details>
 
 ## S16
 
-`Recheck.PhG.individualAndGrave`　[Lean 声明与证明](../checks/PhG.lean#L210) · [原条 0933](../entries/04-PhG.md#0933)
+`Recheck.PhG.individualAndGrave`　[Lean 声明与证明](../checks/PhG.lean#L222) · [原条 0933](../entries/04-PhG.md#0933)
 
 设所寻的个别者曾经出现，已在时间中消逝，仍远在别处，而坟墓本身在眼下可以找到，那么坟墓同所寻的个别者有别。若这种现实不能让人长久占有，那么能见到坟墓也不等于可以保有它。
 
@@ -324,7 +324,7 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S17
 
-`Recheck.PhG.discipline`　[Lean 声明与证明](../checks/PhG.lean#L233) · [原条 0820](../entries/04-PhG.md#0820)
+`Recheck.PhG.discipline`　[Lean 声明与证明](../checks/PhG.lean#L245) · [原条 0820](../entries/04-PhG.md#0820)
 
 在已经同时服役和塑形的范围，至少有一项真正做成时，每一项都达到三者结合的标准，恰好要求全局的震动。若只取局部成功，仍不能推出所有范围都已受这种训练。
 
@@ -344,7 +344,7 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S18
 
-`Recheck.PhG.formAndRemoval`　[Lean 声明与证明](../checks/PhG.lean#L243) · [原条 0819](../entries/04-PhG.md#0819)
+`Recheck.PhG.formAndRemoval`　[Lean 声明与证明](../checks/PhG.lean#L255) · [原条 0819](../entries/04-PhG.md#0819)
 
 若劳动者通过否定给物以持久的形式，能在这形式中认出自己，并且每次赋形也取消原先同他相对的形状，那么能就同一件物说出留下的是何种形式、从中认出谁的活动、取消的又是哪一个形状。
 

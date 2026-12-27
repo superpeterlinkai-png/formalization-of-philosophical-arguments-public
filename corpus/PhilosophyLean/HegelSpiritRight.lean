@@ -305,32 +305,47 @@ theorem whatMovesTheSceptic :
   obtain ⟨e,d,done,ground,verdict⟩ := instanceOfAction
   exact agreement a e d fits done ground verdict
 
-/-! V A. 142–143，169–171，178–179，188–192。观察同一外在条件或体征，
-若能容许不同的行为，观察者就无法从它恢复行为差别。 -/
+/-- V A a, ¶¶249–250, GW 9, 142–143. The observer does not demand an experiment on every
+stone. Analogy is offered as a justification that would yield only probability. Hegel locates
+the observer's actual acceptance of the law in its appearance together with its character as
+concept. -/
+theorem validityOfTheLawOfFalling :
+    ∀ (O : Type) (stone tried : O → Prop) (accepted appears concept probabilityAlone : Prop),
+      accepted → (∃ (x : O), (stone x) ∧ ¬tried x) → (accepted → appears ∧ concept) →
+      (probabilityAlone → ¬concept) → appears ∧ concept ∧ ¬probabilityAlone ∧ ¬(accepted → (∀ (x :
+      O), (stone x) → (tried x))) := by
+  intro O stone tried accepted appears concept probabilityAlone assent untested law merely
+  obtain ⟨x,h,missing⟩ := untested
+  obtain ⟨shown,universal⟩ := law assent
+  exact ⟨shown,universal,fun only => merely only universal,fun all => missing (all assent x h)⟩
 
--- 石头坠落的例子（143）。所有已观察者都满足，仍能在保持每条记录的条件下
--- 构成未观察个体的反例。这里检验枚举，未给出黑格尔要求的概念必然性。
-theorem observation_not_necessity {tested : X → Prop} {x : X}
-    (untested : ¬ tested x) :
-    ∃ holds : X → Prop, (∀ y, tested y → holds y) ∧ ¬ ∀ y, holds y :=
-  ⟨fun y => y ≠ x, fun _ t e => untested (e ▸ t), fun all => all x rfl⟩
+/-- V A c, ¶322, GW 9, 178–179. After citing Lichtenberg on physiognomy, Hegel identifies the
+deed as the actuality of individuality. A completed deed is determinately murder, theft,
+beneficence or a courageous deed. Such determination brings the indefinite possibilities of
+what was merely meant to an end. -/
+theorem actualityInTheDeed :
+    ∀ (A D K : Type) (done actualIn : A → D → Prop) (isKind : D → K → Prop) (sayable ineffable : D
+      → Prop) (a : A), (∃ (d : D), (done a d)) → (∀ (d : D), (done a d) → (actualIn a d) ∧ (∃ (k :
+      K), (isKind d k))) → (∀ (d : D) (k : K), (isKind d k) → (sayable d)) → (∀ (d : D), (sayable
+      d) → ¬ineffable d) → (∃ (d : D) (k : K), (done a d) ∧ (actualIn a d) ∧ (isKind d k) ∧
+      (sayable d) ∧ ¬ineffable d) := by
+  intro A D K done actualIn isKind sayable ineffable a exampleOf actuality speaks limit
+  obtain ⟨d,act⟩ := exampleOf
+  obtain ⟨real,k,h⟩ := actuality d act
+  have expressed := speaks d k h
+  exact ⟨d,k,act,real,h,expressed,limit d expressed⟩
 
-theorem observation_limit {sign : X → Y} {act : X → Z} {a b : X}
-    (same : sign a = sign b) (acts : act a ≠ act b) :
-    ¬ ∃ rule : Y → Z, ∀ x, rule (sign x) = act x := by
-  rintro ⟨rule, h⟩
-  apply pointing same acts
-  exact ⟨fun y => rule y = act a, fun x => Iff.intro
-    (fun e => (h x).symm.trans e) (fun e => (h x).trans e)⟩
-
--- V B，203–206。相抵触的心法若都要作为所有人的现实法则，任何单一秩序都会失败。
-def Embodies (demands : A → X → Prop) (order : X → Prop) :=
-  ∀ a x, demands a x ↔ order x
-
-theorem hearts_clash {d : A → X → Prop} {a b : A} {x : X}
-    (yes : d a x) (no : ¬ d b x) : ¬ ∃ order, Embodies d order := by
-  rintro ⟨_, h⟩
-  exact no ((h b x).mpr ((h a x).mp yes))
+/-- V B b, ¶¶373–374, GW 9, 204–205. Hegel specifies the content raised to the rank of law.
+Each heart must recognize itself in what is law. It is by this very demand that the other
+hearts oppose what they experience as the realization of another's law. -/
+theorem oppositionOfTheOtherHearts :
+    ∀ (A L : Type) (enacts findsOwn resists : A → L → Prop) (universal : L → Prop) (a b : A) (l :
+      L), a ≠ b → (enacts a l) → (∀ (x : A), (enacts a l) → (findsOwn x l) → x = a) → ((universal
+      l) → (∀ (x : A), (findsOwn x l))) → (∀ (x : A), ¬findsOwn x l → (resists x l)) → ¬findsOwn b
+      l ∧ (resists b l) ∧ ¬universal l := by
+  intro A L enacts findsOwn resists universal a b l distinct act only requirement reaction
+  have alien : ¬ findsOwn b l := fun h => distinct (only b act h).symm
+  exact ⟨alien,reaction b alien,fun all => alien (requirement all b)⟩
 
 
 -- V B，211–213。若普遍善只有通过个体活动才现实，以去除一切个体活动为手段
@@ -342,12 +357,17 @@ theorem virtue_and_world {active : A → Prop} {good : Prop}
   obtain ⟨i,h⟩ := mediated realised
   exact sacrifice i h
 
--- V C，226–230。说出自己确信的内容与说出真话，在有错误确信时无法合并。
-theorem truthful_speech {trueOf convinced says : X → Prop}
-    (sincere : ∀ x, says x ↔ convinced x)
-    (error : ∃ x, convinced x ∧ ¬ trueOf x) : ¬ ∀ x, says x → trueOf x := by
-  obtain ⟨x,yes,no⟩ := error
-  exact fun h => no (h x ((sincere x).mpr yes))
+/-- V C b, ¶424, GW 9, 229–230. Hegel first applies the command to the act of proclaiming it.
+Common reason replies that it meant the condition all along. That very reply lets Hegel say
+that it spoke otherwise than it meant. He then considers the corrected wording. -/
+theorem truthfulnessOfTheCommand :
+    ∀ (U C : Type) (utters : U → C → Prop) (intends : U → C → Prop) (speaksTruly conforms : U →
+      Prop) (u : U) (unqualified qualified : C), unqualified ≠ qualified → (utters u unqualified)
+      → (intends u qualified) → (∀ (x : U) (c d : C), (speaksTruly x) → (utters x c) → (intends x
+      d) → c = d) → (∀ (x : U), (conforms x) → (speaksTruly x)) → ¬speaksTruly u ∧ ¬conforms u := by
+  intro U C utters intends speaksTruly conforms u unqualified qualified different spoken meant truth duty
+  have failure : ¬ speaksTruly u := fun h => different (truth u unqualified qualified h spoken meant)
+  exact ⟨failure,fun h => failure (duty u h)⟩
 
 -- V C，233–234。以存在一个满足规则的占有分配解释“孤立地无矛盾”。
 -- 每一物用 Option 表示唯一所有人或者无主，选定一物即可区分两个制度。
@@ -365,147 +385,236 @@ theorem law_test_underdetermines (person : A) (thing : X) :
   have eq := ha.symm.trans (noneHeld thing)
   cases eq
 
--- 234–238：这里的形式检验只覆盖孤立规定。引入需要、占有和他人之后，
--- 两端各自的内在冲突，以及现实伦理实体的成立仍待重构。
-/-! VI A，251–256，260–262。行动只实践一方，反方要求遂受侵害。
-人格的形式平等不能重新判别被排除的义务。 -/
-theorem ethical_collision {human divine : X → Prop} {act : X}
-    (incompatible : ∀ x, human x → ¬ divine x) (done : human act) :
-    ¬ divine act ∧ ¬ ∃ order, Embodies (fun b : Bool => if b then human else divine) order :=
-  ⟨incompatible act done, hearts_clash (a := true) (b := false) (x := act)
-    (d := fun b : Bool => if b then human else divine) done (incompatible act done)⟩
+/-- VI A b, ¶¶468–469, GW 9, 253–255. Hegel describes the deed that carries out one law
+against the other. What makes the fulfilment of one call forth the other as an injured power
+demanding vengeance is their connection in the ethical essence. The opposition is specified
+for this deed. -/
+theorem theOtherLawRousedByTheDeed :
+    ∀ (D L : Type) (united : L → L → Prop) (executesAgainst : D → L → L → Prop) (fulfils injures
+      rouses : D → L → Prop) (d : D) (l m : L), (united l m) → (executesAgainst d l m) → (∀ (x :
+      D) (a b : L), (executesAgainst x a b) → (fulfils x a) ∧ (injures x b)) → (∀ (x : D) (a b :
+      L), (united a b) → (fulfils x a) → (injures x b) → (rouses x b)) → (fulfils d l) ∧ (injures
+      d m) ∧ (rouses d m) := by
+  intro D L united executesAgainst fulfils injures rouses d l m bond act effect returnOf
+  obtain ⟨done,hurt⟩ := effect d l m act
+  exact ⟨done,hurt,returnOf d l m bond done hurt⟩
 
-theorem bare_person {duty : A → Prop} {a b : A}
-    (ha : duty a) (hb : ¬ duty b) : ¬ Expresses (fun _ : A => ()) duty :=
-  lost_distinction (s := fun _ : A => ()) (a := a) (b := b) rfl ha hb
+/-- VI A c, ¶¶477–480, GW 9, 260–262. Paragraph 477 describes the universal standing of
+persons. In paragraph 480 Hegel distinguishes the universal form impressed upon possession
+from what each person happens to possess. The premise that the latter falls within the power
+of contingency and arbitrary choice is specific to his account of this legal condition. -/
+theorem possessionInTheWorldOfPersons :
+    ∀ (A O : Type) (member person : A → Prop) (possesses givenContent receivesForm property
+      determinedByForm contingent : A → O → Prop), (∀ (a : A), (member a) → (person a)) → (∀ (a :
+      A) (x : O), (person a) → (possesses a x) → (givenContent a x) ∧ (receivesForm a x)) → (∀ (a
+      : A) (x : O), (possesses a x) → (receivesForm a x) → (property a x)) → (∀ (a : A) (x : O),
+      (givenContent a x) → ¬determinedByForm a x) → (∀ (a : A) (x : O), (possesses a x) →
+      ¬determinedByForm a x → (contingent a x)) → (∀ (a : A), (member a) → (person a) ∧ (∀ (x :
+      O), (possesses a x) → (property a x) ∧ ¬determinedByForm a x ∧ (contingent a x))) := by
+  intro A O member person possesses givenContent receivesForm property determinedByForm contingent all persons title empty chance a here
+  have standing := all a here
+  refine ⟨standing,?_⟩
+  intro x has
+  obtain ⟨contents,form⟩ := persons a x standing has
+  have openContent := empty a x contents
+  exact ⟨title a x has form,openContent,chance a x has openContent⟩
 
--- VI B，282–284，300–301。启蒙的对象与信仰者所信之物是否同义，
--- 不能由双方指着同一物来断定。例中以两种使用语境为 X。
-theorem faith_and_insight {material : X → Y} {meaning : X → Z} {a b : X}
-    (same : material a = material b) (other : meaning a ≠ meaning b) :
-    ¬ ∃ read : Y → Z, ∀ x, read (material x) = meaning x :=
-  observation_limit same other
+/-- VI B II a, ¶¶552–553, GW 9, 299–300. Hegel allows that the devotee too knows the object is
+also wood or stone. He places this also outside adoration. This restriction on the relevance
+of the material character within worship is a separate premise from the devotee's knowledge of
+it. -/
+theorem theMaterialOutsideWorship :
+    ∀ (O : Type) (material knowsMaterial outsideWorship adorersView ascribedView : O → Prop) (o :
+      O), (material o) → (∀ (x : O), (material x) → (knowsMaterial x) ∧ (outsideWorship x)) → (∀
+      (x : O), (material x) → (ascribedView x)) → (∀ (x : O), (adorersView x) → ¬outsideWorship x)
+      → (knowsMaterial o) ∧ (ascribedView o) ∧ ¬adorersView o ∧ ¬(∀ (x : O), (ascribedView x) →
+      (adorersView x)) := by
+  intro O material knowsMaterial outsideWorship adorersView ascribedView o matter also attributes worship
+  obtain ⟨knows,outside⟩ := also o matter
+  have attributed := attributes o matter
+  have denied : ¬adorersView o := fun h => worship o h outside
+  exact ⟨knows,attributed,denied,fun all => denied (all o attributed)⟩
 
--- VI B III，318–322。定在的行动集中于一人时，“人人直接实行”与该条件冲突。
-theorem absolute_freedom {acts : A → Prop} {a b : A}
-    (two : a ≠ b) (single : ∀ i j, acts i → acts j → i = j) :
-    ¬ ∀ i, acts i := fun all => two (single a b (all a) (all b))
+/-- VI B III, ¶¶584–589, GW 9, 317–319. In paragraph 584 universal will is the will of all the
+individuals as such. Paragraph 589 argues that for the universal to act it must concentrate
+itself in an individual. Others still have a part, but a restricted one. -/
+theorem theUniversalWillInAParticularDeed :
+    ∀ (A D : Type) (member : A → Prop) (positive whole : D → Prop) (heads restricted actsEntirely
+      : A → D → Prop), (∀ (d : D), (positive d) → (∃ (a : A), (member a) ∧ (heads a d))) → (∀ (a :
+      A), (member a) → (∃ (b : A), (member b) ∧ b ≠ a)) → (∀ (a b : A) (d : D), (heads a d) →
+      (member b) → b ≠ a → (restricted b d)) → (∀ (b : A) (d : D), (restricted b d) →
+      ¬actsEntirely b d) → (∀ (d : D) (a : A), (whole d) → (member a) → (actsEntirely a d)) → (∀
+      (d : D), (positive d) → (∃ (b : A), (member b) ∧ (restricted b d)) ∧ ¬whole d) := by
+  intro A D member positive whole heads restricted actsEntirely head plurality limit partialAct demand d deed
+  obtain ⟨a,one,leads⟩ := head d deed
+  obtain ⟨b,other,different⟩ := plurality a one
+  have part := limit a b d leads other different
+  exact ⟨⟨b,other,part⟩,fun all => partialAct b d part (demand d b all other)⟩
 
--- 尚未演绎恐怖的历史发生，亦未从效用推出绝对自由。
--- VI C，328、335。若履行义务以未完成为条件，完成时不能同时维持这一形式的行动。
-theorem moral_completion {complete active : X → Prop}
-    (task : ∀ x, active x → ¬ complete x) {x : X} (endState : complete x) :
-    ¬ active x := fun h => task x h endState
+/-- VI C a, ¶603, GW 9, 326–328. The nature at issue is the acting self's own sensibility. The
+same consciousness that is to bring it into harmony with duty exists as moral consciousness in
+the opposition of the two. Hegel describes completion as a task pushed to infinity. -/
+theorem harmonyAndMoralConsciousness :
+    ∀ (A : Type) (moralConsciousness opposition harmony required completed : A → Prop), (∀ (a :
+      A), (moralConsciousness a) → (opposition a) ∧ (required a)) → (∀ (a : A), (harmony a) →
+      ¬opposition a) → (∀ (a : A), (completed a) → (harmony a)) → (∀ (a : A), (moralConsciousness
+      a) → (required a) ∧ ¬completed a) ∧ (∀ (a : A), (completed a) → ¬moralConsciousness a) := by
+  intro A moralConsciousness opposition harmony required completed moral unity finish
+  have excludes : ∀ a, completed a → ¬ moralConsciousness a :=
+    fun a h m => unity a (finish a h) (moral a m).1
+  exact ⟨fun a m => ⟨(moral a m).2,fun h => excludes a h m⟩,excludes⟩
 
--- 359–362。以坦白者向另一方的行动、判断者反向的宽恕解释双向回应。
-def Response (confess pardon : A → A → Prop) (a b : A) :=
-  confess a b ∨ pardon a b
+/-- VI C c, ¶¶669–671, GW 9, 360–362. Hegel describes a return into self on each side. In
+paragraph 670 he qualifies the thought of recognizing the other as good by saying more
+precisely that the judge releases the determining distinction. The distinct movements of agent
+and judge enter the same word of reconciliation. -/
+theorem theWordOfReconciliation :
+    ∀ (A : Type) (confesses givesUpDeed pardons givesUpJudgment recognizes : A → A → Prop), (∀ (a
+      b : A), (confesses a b) → (givesUpDeed a b)) → (∀ (b a : A), (pardons b a) →
+      (givesUpJudgment b a)) → (∀ (a b : A), (givesUpDeed a b) → (givesUpJudgment b a) →
+      (recognizes a b) ∧ (recognizes b a)) → (∀ (a b : A), (confesses a b) → (pardons b a) →
+      (givesUpDeed a b) ∧ (givesUpJudgment b a) ∧ (recognizes a b) ∧ (recognizes b a)) := by
+  intro A confesses givesUpDeed pardons givesUpJudgment recognizes confession forgiveness reconciliation a b avow pardon
+  have deed := confession a b avow
+  have judgment := forgiveness b a pardon
+  exact ⟨deed,judgment,reconciliation a b deed judgment⟩
 
-theorem reconciliation {c f : A → A → Prop} {a b : A}
-    (spoken : c a b) (judge : ¬ c b a) :
-    Mutual (Response c f) a b ↔ f b a := by
-  constructor
-  · intro m
-    exact m.2.resolve_left judge
-  · intro h
-    exact ⟨Or.inl spoken, Or.inr h⟩
-
-/-! VII，365–368，373–376，379，398，411，420–422。
-作品、行动者与面具。区分“对象携带内容”与“对象恢复全部行动者关系”。
-对呈示取直接像，再把内容读回到原处，恰多出在同一呈示中被混同的情形。 -/
+/-- 登记关系的直接像，供下文《法哲学原理》中的登记证明使用。 -/
 def Presented (s : X → Y) (p : X → Prop) (y : Y) := ∃ x, s x = y ∧ p x
 
-theorem image_surplus {s : X → Y} {p : X → Prop} {a b : X}
-    (same : s a = s b) (yes : p a) (no : ¬ p b) :
-    Presented s p (s b) ∧ ¬ p b ∧ ¬ Expresses s p :=
-  ⟨⟨a, same, yes⟩, no, lost_distinction same yes no⟩
+/-- VII, ¶¶678–679, GW 9, 364–366. Hegel distinguishes spirit in its actual world and spirit
+conscious of itself as spirit. He says that for us they are one. Their equality for spirit
+itself requires that its object enjoy a free actuality in which spirit remains conscious of
+itself. -/
+theorem actualityAsTheGarmentOfRepresentation :
+    ∀ (F : Type) (represents garmentOnly freeActuality expressesSpirit complete : F → Prop), (∃ (f
+      : F), (represents f) ∧ (garmentOnly f)) → (∀ (f : F), (garmentOnly f) → ¬freeActuality f) →
+      (∀ (f : F), (expressesSpirit f) → (freeActuality f)) → (∀ (f : F), (complete f) →
+      (expressesSpirit f)) → (∃ (f : F), (represents f) ∧ ¬freeActuality f ∧ ¬expressesSpirit f ∧
+      ¬complete f) := by
+  intro F represents garmentOnly freeActuality expressesSpirit complete initial clothing expression perfection
+  obtain ⟨f,rep,image⟩ := initial
+  have lacks := clothing f image
+  have fallsShort : ¬ expressesSpirit f := fun h => lacks (expression f h)
+  exact ⟨f,rep,lacks,fallsShort,fun h => fallsShort (perfection f h)⟩
 
+/-- VII A c, ¶¶695–697, GW 9, 374–375. The work bears the figure of self-consciousness. Hegel
+says that the sound generated by light shows only an outer self. In paragraph 697 he specifies
+that the soul of this human-shaped statue does not yet come from within. -/
+theorem theSoundOfTheStatue :
+    ∀ (W : Type) (humanShape needsSun sounds externalSound speaks innerVoice : W → Prop), (∃ (w :
+      W), (humanShape w) ∧ (needsSun w) ∧ (sounds w)) → (∀ (w : W), (needsSun w) → (sounds w) →
+      (externalSound w)) → (∀ (w : W), (externalSound w) → ¬innerVoice w) → (∀ (w : W), (speaks w)
+      → (innerVoice w)) → (∃ (w : W), (humanShape w) ∧ (sounds w) ∧ (externalSound w) ∧ ¬speaks w) := by
+  intro W humanShape needsSun sounds externalSound speaks innerVoice statue light outside language
+  obtain ⟨w,human,sun,tone⟩ := statue
+  have external := light w sun tone
+  exact ⟨w,human,tone,external,fun h => outside w external (language w h)⟩
 
--- VII A，373–375。若同一雕像在有光与无光时发声情形有别，
--- 发声就不是单由雕像形制可读出的活动。由发声至语言还须表达意义。
-theorem dependent_sound {form : X → Y} {sounds : X → Prop} {dawn dark : X}
-    (same : form dawn = form dark) (light : sounds dawn) (silent : ¬ sounds dark) :
-    ¬ Expresses form sounds ∧ Presented form sounds (form dark) :=
-  ⟨(image_surplus same light silent).2.2, (image_surplus same light silent).1⟩
+/-- VII B c, ¶¶742–743, GW 9, 397. In paragraph 742 the distinction of actual self-
+consciousness from substance and fate is traced both in the audience and in those who take
+part in the action. The actor and mask come apart before that very audience. Paragraph 743
+calls for the heroes' self-consciousness to emerge from its mask. -/
+theorem theTragicHeroOnStage :
+    ∀ (S A R : Type) (stillDivided : Prop) (spectator fears pities : S → Prop) (watches : S → R →
+      Prop) (plays joinedOutwardly : A → R → Prop) (seesActor : S → A → Prop) (seesMask : S → R →
+      Prop), stillDivided → (∃ (s : S) (a : A) (r : R), (spectator s) ∧ (watches s r) ∧ (plays a
+      r)) → (∀ (s : S), stillDivided → (spectator s) → (fears s) ∨ (pities s)) → (∀ (a : A) (r :
+      R), stillDivided → (plays a r) → (joinedOutwardly a r)) → (∀ (s : S) (a : A) (r : R),
+      (watches s r) → (joinedOutwardly a r) → (seesActor s a) ∧ (seesMask s r)) → (∃ (s : S) (a :
+      A) (r : R), ((fears s) ∨ (pities s)) ∧ (plays a r) ∧ (joinedOutwardly a r) ∧ (seesActor s a)
+      ∧ (seesMask s r)) := by
+  intro S A R stillDivided spectator fears pities watches plays joinedOutwardly seesActor seesMask separation play audience acting divides
+  obtain ⟨s,a,r,present,looks,role⟩ := play
+  have outward := acting a r separation role
+  exact ⟨s,a,r,audience s separation present,role,outward,divides s a r looks outward⟩
 
--- VII B，398。同一演员戴上、放下面具，不能由演员身份固定面具。
-theorem actor_changes_mask {actor : X → A} {mask : X → Y} {x y : X}
-    (same : actor x = actor y) (changes : mask x ≠ mask y) :
-    ¬ Expresses actor (fun z => mask z = mask x) := pointing same changes
+/-- VII B c, ¶¶744–747, GW 9, 397–400. The actor can play with the mask and come forward again
+in ordinary actuality. In paragraph 747 Hegel describes the singular self as the power through
+which the gods disappear and which maintains itself in that very disappearance. -/
+theorem theSelfPlaysWithTheMask :
+    ∀ (A M : Type) (assumes laysAside outlives mocks : A → M → Prop) (claimsIndependence
+      losesIndependence : M → Prop) (a : A), (∃ (m : M), (assumes a m) ∧ (claimsIndependence m) ∧
+      (laysAside a m)) → (∀ (m : M), (assumes a m) → (claimsIndependence m) → (mocks a m)) → (∀ (m
+      : M), (mocks a m) → (laysAside a m) → (losesIndependence m) ∧ (outlives a m)) → (∃ (m : M),
+      (assumes a m) ∧ (mocks a m) ∧ (losesIndependence m) ∧ (outlives a m)) := by
+  intro A M assumes laysAside outlives mocks claimsIndependence losesIndependence a play irony result
+  obtain ⟨m,wears,claim,drops⟩ := play
+  have mockery := irony m wears claim
+  exact ⟨m,wears,mockery,result m mockery drops⟩
 
-theorem mask_and_actor {mask : A → Y} {a b : A} (wear : mask a = mask b)
-    (different : a ≠ b) :
-    Presented mask (fun who => who = a) (mask b) ∧ b ≠ a :=
-  ⟨⟨a, wear, rfl⟩, Ne.symm different⟩
+/-- VII C, ¶¶784–785, GW 9, 418–419. Hegel describes how the natural meaning of the death of
+this individual is transformed in the spiritual self-consciousness of the community. He then
+stresses that the abstraction of the divine essence also dies. The premise of apprehending
+this event in spirit governs the inference. -/
+theorem theDeathOfTheMediator :
+    ∀ (E C : Type) (death endsSeparateSelf endsAbstractEssence : E → Prop) (grasps universalSelf
+      actualityOfSpirit : C → E → Prop) (c : C) (e : E), (death e) → (grasps c e) → (∀ (x : E),
+      (death x) → (grasps c x) → (endsSeparateSelf x) ∧ (endsAbstractEssence x)) → (∀ (x : E),
+      (grasps c x) → (endsSeparateSelf x) → (universalSelf c x)) → (∀ (x : E), (universalSelf c x)
+      → (endsAbstractEssence x) → (actualityOfSpirit c x)) → (endsSeparateSelf e) ∧
+      (endsAbstractEssence e) ∧ (universalSelf c e) ∧ (actualityOfSpirit c e) := by
+  intro E C death endsSeparateSelf endsAbstractEssence grasps universalSelf actualityOfSpirit c e died understood twoSides universal actual
+  obtain ⟨individual,abstraction⟩ := twoSides e died understood
+  have shared := universal e understood individual
+  exact ⟨individual,abstraction,shared,actual e shared abstraction⟩
 
--- VII C，420–421。把和解投向过去或未来，与当前共同体是否已实践和解分开。
-theorem represented_reconciliation {s : X → Y} {c f : X → A → A → Prop}
-    {past now : X} {a b : A} (same : s past = s now)
-    (said : ∀ t, c t a b) (judge : ∀ t, ¬ c t b a)
-    (thenYes : f past b a) (nowNo : ¬ f now b a) :
-    ¬ Expresses s (fun t => Mutual (Response (c t) (f t)) a b) :=
-  lost_distinction (p := fun t => Mutual (Response (c t) (f t)) a b) same
-    ((reconciliation (said past) (judge past)).mpr thenYes)
-    (fun h => nowNo ((reconciliation (said now) (judge now)).mp h))
+/-- VIII, ¶¶794–798, GW 9, 425–428. Paragraph 796 returns to confession and to the
+relinquishing of a hardened universality. The inference carries forward the mutual recognition
+of paragraph 670. The further identification of this activity with the content of religion
+belongs to paragraph 797 and enters as a separate premise. Paragraph 798 names the resulting
+form of knowing. -/
+theorem theContentInTheFormOfTheSelf :
+    ∀ (A C : Type) (confesses givesUpDeed pardons givesUpJudgment recognizes : A → A → Prop)
+      (religiousContent representedAsOther formOfSelf conceptuallyKnown : C → Prop) (ownActivity :
+      A → A → C → Prop) (a b : A), (∀ (x y : A), (confesses x y) → (givesUpDeed x y)) → (∀ (y x :
+      A), (pardons y x) → (givesUpJudgment y x)) → (∀ (x y : A), (givesUpDeed x y) →
+      (givesUpJudgment y x) → (recognizes x y) ∧ (recognizes y x)) → (confesses a b) → (pardons b
+      a) → (∃ (c : C), (religiousContent c) ∧ (representedAsOther c)) → (∀ (c : C),
+      (religiousContent c) → (representedAsOther c) → (recognizes a b) → (recognizes b a) →
+      (ownActivity a b c)) → (∀ (c : C), (ownActivity a b c) → (formOfSelf c)) → (∀ (c : C),
+      (religiousContent c) → (formOfSelf c) → (conceptuallyKnown c)) → (∃ (c : C),
+      (religiousContent c) ∧ (representedAsOther c) ∧ (ownActivity a b c) ∧ (formOfSelf c) ∧
+      (conceptuallyKnown c)) := by
+  intro A C confesses givesUpDeed pardons givesUpJudgment recognizes religiousContent representedAsOther formOfSelf conceptuallyKnown ownActivity a b release forgive together avow pardon represented identity shape concept
+  have accord := theWordOfReconciliation A confesses givesUpDeed pardons givesUpJudgment recognizes release forgive together a b avow pardon
+  obtain ⟨c,content,other⟩ := represented
+  have own := identity c content other accord.2.2.1 accord.2.2.2
+  have form := shape c own
+  exact ⟨c,content,other,own,form,concept c content form⟩
 
-/-! VIII，422–427。若宗教的表象内容恰好区别了宽恕是否实现，
-该内容的回读才与 VI C 的双方现实回应相合。等价式也给出反向要求。 -/
-theorem two_reconciliations {s : X → Y} {c f : X → A → A → Prop} {a b : A}
-    (said : ∀ t, c t a b) (judge : ∀ t, ¬ c t b a) :
-    Expresses s (fun t => Mutual (Response (c t) (f t)) a b) ↔
-    ∀ x y, s x = s y → f x b a → f y b a := by
-  refine expresses_iff.trans ?_
-  constructor
-  · intro h x y same hx
-    exact (reconciliation (said y) (judge y)).mp
-      (h x y same ((reconciliation (said x) (judge x)).mpr hx))
-  · intro h x y same hx
-    exact (reconciliation (said y) (judge y)).mpr
-      (h x y same ((reconciliation (said x) (judge x)).mp hx))
+/-- VIII, ¶808, GW 9, 433. The opening movement of paragraph 808 is a going into self. Spirit
+leaves its existence, which is preserved in the night of its self-consciousness. What is
+preserved is this vanished existence, now sublated. -/
+theorem theVanishedExistencePreserved :
+    ∀ (S F : Type) (knowsSubstance returns : S → Prop) (inhabits leaves entrusts preserved : S → F
+      → Prop), (∀ (s : S), (knowsSubstance s) → (returns s)) → (∀ (s : S) (f : F), (returns s) →
+      (inhabits s f) → (leaves s f) ∧ (entrusts s f)) → (∀ (s : S) (f : F), (entrusts s f) →
+      (preserved s f)) → (∀ (s : S) (f : F), (knowsSubstance s) → (inhabits s f) → (leaves s f) ∧
+      (preserved s f)) := by
+  intro S F knowsSubstance returns inhabits leaves entrusts preserved knowing movement memory s f attained inForm
+  obtain ⟨left,committed⟩ := movement s f (knowing s attained) inForm
+  exact ⟨left,memory s f committed⟩
 
--- 433–434。历史与概念组织。对历程逐项作概念化，回读曾出现的规定。
-def organise (s : X → Y) (h : History X) : History Y :=
-  ⟨h.earlier.map s, s h.result⟩
+/-- VIII, ¶808, GW 9, 433–434. The two clauses at the close of paragraph 808 qualify one and
+the same preservation of the spirits. Both range over the spirits whose world and formation
+pass into the new beginning. The identification of their union with comprehended history and
+thus with recollection is taken from Hegel's closing sentence. -/
+theorem historyAndTheScienceOfAppearingKnowledge :
+    ∀ (S R : Type) (spirit : S → Prop) (preserves contingentExistence conceptualOrganization : R →
+      S → Prop) (history science comprehendedHistory recollection : R → Prop), (∀ (r : R), (∀ (s :
+      S), (spirit s) → (preserves r s) ∧ (contingentExistence r s)) → (history r)) → (∀ (r : R),
+      (∀ (s : S), (spirit s) → (preserves r s) ∧ (conceptualOrganization r s)) → (science r)) → (∀
+      (r : R), (history r) → (science r) → (comprehendedHistory r)) → (∀ (r : R),
+      (comprehendedHistory r) → (recollection r)) → (∀ (r : R), (∀ (s : S), (spirit s) →
+      (preserves r s) ∧ (contingentExistence r s) ∧ (conceptualOrganization r s)) → (history r) ∧
+      (science r) ∧ (comprehendedHistory r) ∧ (recollection r)) := by
+  intro S R spirit preserves contingentExistence conceptualOrganization history science comprehendedHistory recollection freeSide organizedSide joint memory r keeps
+  have historical := freeSide r (fun s h => ⟨(keeps s h).1,(keeps s h).2.1⟩)
+  have scientific := organizedSide r (fun s h => ⟨(keeps s h).1,(keeps s h).2.2⟩)
+  have concept := joint r historical scientific
+  exact ⟨historical,scientific,concept,memory r concept⟩
 
-theorem recollect {s : X → Y} {p : X → Prop} :
-    Expresses (organise s) (Retains p) ↔ Expresses s p := by
-  constructor
-  · intro e
-    apply expresses_iff.mpr
-    intro x y same px
-    have eq : organise s ⟨[],x⟩ = organise s ⟨[],y⟩ :=
-      congrArg (fun u => History.mk [] u) same
-    have r := expresses_iff.mp e ⟨[],x⟩ ⟨[],y⟩ eq (Or.inl px)
-    rcases r with py | ⟨z,mem,_⟩
-    · exact py
-    · cases mem
-  · rintro ⟨read, h⟩
-    refine ⟨Retains read, fun trace => ?_⟩
-    constructor
-    · rintro (last | ⟨z,mem,yes⟩)
-      · exact Or.inl ((h _).mp last)
-      · obtain ⟨x,hx,rfl⟩ := List.mem_map.mp mem
-        exact Or.inr ⟨x,hx,(h x).mp yes⟩
-    · rintro (last | ⟨x,mem,yes⟩)
-      · exact Or.inl ((h _).mpr last)
-      · exact Or.inr ⟨s x, List.mem_map.mpr ⟨x,mem,rfl⟩, (h _).mpr yes⟩
-
--- 结论把序言、承认、良心、宗教、绝对知识接在一起。只读取末项时，
--- 同一“现在”不能区分是否经历过和解。概念组织的充分条件明确落在不同情境上。
-theorem recollected_recognition {s : X → Y} {c f : X → A → A → Prop} {a b : A}
-    (said : ∀ t, c t a b) (judge : ∀ t, ¬ c t b a)
-    {x y : X} (once : f x b a) (later : ¬ f y b a) :
-    let reconciled := fun t => Mutual (Response (c t) (f t)) a b
-    (¬ Expresses History.result (Retains reconciled)) ∧
-    (Expresses (organise s) (Retains reconciled) ↔
-      ∀ i j, s i = s j → f i b a → f j b a) := by
-  refine ⟨result_without_becoming (a := x) (b := y) ?_ ?_, ?_⟩
-  · exact (reconciliation (said x) (judge x)).mpr once
-  · exact fun h => later ((reconciliation (said y) (judge y)).mp h)
-  · exact recollect.trans (two_reconciliations said judge)
-
--- 未决：自然宗教、艺术宗教和启示宗教间形态如何内生更替，为什么概念能满足
--- 上述条件并把握外化本身；记忆中的“曾出现”只读取历程的一项性质。
 end PhilosophyLean.Spirit
 
 
@@ -6260,8 +6369,6 @@ end PhilosophyLean.RightDevelopment.Constitution
 
 namespace PhilosophyLean.Spirit.Passage
 
-variable {X Y A : Type}
-
 /-- IV B, ¶¶222–223, GW 9, 128–129. Paragraph 222 calls giving thanks the individual's own
 doing. The two occurrences of agency belong to the deed and to the act of thanking for it. The
 movement thus returns to individuality even in the acknowledgment meant to set it aside. -/
@@ -6304,369 +6411,559 @@ theorem universalWillAsCounsel :
   obtain ⟨positive,other⟩ := meaning e (sacrifice e act)
   exact ⟨positive,mediation e other⟩
 
-/- V. Observations as maps. Interventions may separate inputs
-previously assigned the same material description. -/
-theorem context_matters {kind : X → Y} {sign : X → Prop}
-    {x y : X} (same : kind x = kind y) (pos : sign x) (neg : ¬ sign y) :
-    ¬ Expresses kind sign ∧ Expresses (fun t => (kind t, sign t)) sign :=
-  ⟨lost_distinction same pos neg,fun z => z.2,fun _ => Iff.rfl⟩
+/-- V A a, ¶¶251–252, GW 9, 143–144. After the example of electricity Hegel turns to acid and
+base. The point of the neutral product is that their relation belongs to their very being.
+Separation cannot give them the standing of a tooth or claw that one can point out on its own. -/
+theorem acidAndBaseInTheProcess :
+    ∀ (M P : Type) (opposed : M → M → Prop) (enters : M → P → Prop) (neutralProduct : P → Prop)
+      (remainsSeparate : M → P → Prop) (acid base : M), (opposed acid base) → (∀ (a b : M),
+      (opposed a b) → (∃ (p : P), (enters a p) ∧ (enters b p) ∧ (neutralProduct p))) → (∀ (x : M)
+      (p : P), (enters x p) → (neutralProduct p) → ¬remainsSeparate x p) → (∃ (p : P), (enters
+      acid p) ∧ (enters base p) ∧ (neutralProduct p) ∧ ¬remainsSeparate acid p ∧ ¬remainsSeparate
+      base p) := by
+  intro M P opposed enters neutralProduct remainsSeparate acid base pair common change
+  obtain ⟨p,a,b,product⟩ := common acid base pair
+  exact ⟨p,a,b,product,change acid p a product,change base p b product⟩
 
-theorem cooccurrence_without_equal_measure :
-    ∃ feel react : Nat → Nat, (∀ n, 0 < feel n ↔ 0 < react n) ∧
-      (∀ n, feel n < react n) := by
-  refine ⟨fun n => n+1, fun n => n+2, fun n => ?_, fun n => ?_⟩ <;> dsimp <;> omega
-
-/-- V A c, 185–187. Permutation ambiguity even under a requirement
-of one trait per site. Replacing actuality by an unconstrained latent
-variable excuses one direction of deviation only. -/
-theorem two_site_assignments :
-    ∃ f g : Bool → Bool, (∀ b, f (f b) = b ∧ g (g b) = b) ∧
-      (∀ b, f b ≠ g b) := by
-  refine ⟨id,Bool.not,?_,?_⟩ <;> intro b <;> cases b <;> decide
-
-theorem hidden_talent {site actual : X → Prop} :
-    (∃ latent enabled : X → Prop,
-      (∀ x, site x ↔ latent x) ∧
-      (∀ x, actual x ↔ latent x ∧ enabled x)) ↔
-    (∀ x, actual x → site x) := by
+/-- V A a, ¶¶267–271, GW 9, 151–153. Paragraph 270 argues for the inseparability of reflection
+and reaction. Paragraph 271 compares the enlargement of a hole with the increase in what has
+been removed. Treating both magnitudes as the magnitude of one and the same reality is the
+additional premise for Hegel's quantitative conclusion. -/
+theorem reflectionAndReaction :
+    ∀ (E M : Type) (sensitive irritable reflects reacts organic : E → Prop) (sensitivity
+      irritability magnitude : E → M) (grows : M → M → Prop), (∀ (e : E), (sensitive e) →
+      (reflects e) ∧ (reacts e)) → (∀ (e : E), (irritable e) → (reacts e) ∧ (reflects e)) → (∀ (e
+      : E), (reflects e) → (reacts e) → (organic e)) → (∀ (e : E), (organic e) → (sensitivity e) =
+      (magnitude e)) → (∀ (e : E), (organic e) → (irritability e) = (magnitude e)) → (∀ (e : E),
+      (sensitive e) ∨ (irritable e) → (organic e) ∧ (sensitivity e) = (irritability e)) ∧ (∀ (e f
+      : E), (organic e) → (organic f) → ((grows ((sensitivity e)) ((sensitivity f))) ↔ (grows
+      ((irritability e)) ((irritability f))))) := by
+  intro E M sensitive irritable reflects reacts organic sensitivity irritability magnitude grows first second unity measureS measureI
+  have same : ∀ e, organic e → sensitivity e = irritability e :=
+    fun e h => (measureS e h).trans (measureI e h).symm
   constructor
-  · rintro ⟨lat, en, s, a⟩ x h
-    exact (s x).mpr ((a x).mp h).1
-  · intro h
-    exact ⟨site, actual, fun _ => Iff.rfl, fun x =>
-      ⟨fun hx => ⟨h x hx,hx⟩,fun hx => hx.2⟩⟩
+  · intro e h
+    have both : reflects e ∧ reacts e := h.elim (first e) (fun i => (second e i).symm)
+    have active := unity e both.1 both.2
+    exact ⟨active,same e active⟩
+  · intro e f left right
+    rw [same e left,same f right]
 
-/-- V B a. An attainable union contains the other independent agent. -/
-theorem union_exceeds_singleton {a b : A} (ne : a ≠ b) :
-    ¬ ∀ c, (c = a ∨ c = b) ↔ c = a :=
-  fun h => ne ((h b).mp (.inr rfl)).symm
+/-- V A c, ¶335, GW 9, 185–186. The murderer in Hegel's example also has other traits and
+other elevations and depressions. In paragraph 335 the arbitrary choice runs both from the
+disposition to the sites and back from a site to the traits. Eligibility records only this
+choice under the stated rule. -/
+theorem freedomOfPairingSitesAndTraits :
+    ∀ (A S T : Type) (hasSite : A → S → Prop) (hasTrait : A → T → Prop) (eligible : T → S → Prop)
+      (a : A) (s r : S) (murderous other : T), s ≠ r → murderous ≠ other → (hasSite a s) →
+      (hasSite a r) → (hasTrait a murderous) → (hasTrait a other) → (∀ (t : T) (p : S), (hasTrait
+      a t) → (hasSite a p) → (eligible t p)) → ¬(∀ (p : S), (eligible murderous p) → p = s) ∧ ¬(∀
+      (t : T), (eligible t s) → t = murderous) := by
+  intro A S T hasSite hasTrait eligible a s r murderous other sites traits first second urge another pair
+  exact ⟨fun unique => sites (unique r (pair murderous r urge second)).symm,
+    fun unique => traits (unique other (pair other s another first)).symm⟩
 
-/- V C a. Each possible outcome allows a retrospective standard.
-No single standard has to succeed in both. -/
-theorem retrospective_success :
-    (∀ outcome : Bool, ∃ chosen : Bool, outcome = chosen) ∧
-    ¬ ∃ chosen : Bool, ∀ outcome : Bool, outcome = chosen := by
-  refine ⟨fun b => ⟨b,rfl⟩,?_⟩
-  rintro ⟨_,h⟩
-  exact Bool.false_ne_true ((h false).trans (h true).symm)
+/-- V A c, ¶¶337–338, GW 9, 186–187. Hegel recalls that actual occurrences provided the
+observer with the ground for the law. In the conflicting observation a mere possibility now
+counts for as much. The proof keeps the proposed mark fixed and distinguishes what the
+observer reports from the explanation supplied after the fact. -/
+theorem unfulfilledDispositionAndTheLaw :
+    ∀ (A M : Type) (marked : A → M → Prop) (actual disposition undeveloped : A → Prop) (m : M), (∃
+      (a : A), (marked a m) ∧ (actual a)) → (∃ (a : A), (marked a m) ∧ ¬actual a) → (∀ (a : A),
+      (marked a m) → ¬actual a → (disposition a) ∧ (undeveloped a)) → (∃ (a b : A), a ≠ b ∧
+      (marked a m) ∧ (marked b m) ∧ (actual a) ∧ (disposition b) ∧ (undeveloped b) ∧ ¬actual b) ∧
+      ¬(∀ (a : A), (marked a m) → (actual a)) := by
+  intro A M marked actual disposition undeveloped m original conflicting excuse
+  obtain ⟨a,first,trait⟩ := original
+  obtain ⟨b,second,absent⟩ := conflicting
+  obtain ⟨possible,latent⟩ := excuse b second absent
+  have different : a ≠ b := fun eq => absent (eq ▸ trait)
+  exact ⟨⟨a,b,different,first,second,trait,possible,latent,absent⟩,fun law => absent (law b second)⟩
 
-/- V C c. Exact need vs equal shares. Equal standing in recognition
-need not mean equality of title to this one object. -/
-def EqualShares (amount : A → Nat) := ∀ a b, amount a = amount b
+/-- V B a, ¶¶362–363, GW 9, 199–200. Hegel specifies the end as the realization of this
+individual self in an other. What actually becomes an object for the self is the unity of both
+independent self-consciousnesses. This is the sense in which attaining the end sublates it. -/
+theorem theEndAttainedInEnjoyment :
+    ∀ (A E : Type) (enjoysWith united : A → A → E → Prop) (realized appearsAlone universal : A → E
+      → Prop), (∀ (a b : A) (e : E), (enjoysWith a b e) → (realized a e) ∧ (united a b e)) → (∀ (a
+      b : A) (e : E), (united a b e) → ¬appearsAlone a e ∧ (universal a e)) → (∀ (a b : A) (e :
+      E), (enjoysWith a b e) → (realized a e) ∧ ¬appearsAlone a e ∧ (universal a e)) := by
+  intro A E enjoysWith united realized appearsAlone universal pleasure content a b e h
+  obtain ⟨achieved,both⟩ := pleasure a b e h
+  exact ⟨achieved,content a b e both⟩
 
-theorem need_and_equality (need : A → Nat) :
-    (∃ alloc : A → Nat, EqualShares alloc ∧ ∀ a, alloc a = need a) ↔
-    EqualShares need := by
+/-- V C a, ¶¶413–414, GW 9, 224–225. For the consciousness Hegel calls honest, the
+disappearance of the work itself can count as its doing. The individual provoked others to
+bring it about. Hegel compares the satisfaction with a naughty child's pleasure at being the
+cause of the slap received. -/
+theorem satisfactionInTheVanishingWork :
+    ∀ (A W : Type) (produces provokesOthers countsAsOwn satisfied : A → W → Prop) (destroyed : W →
+      Prop) (a : A), (∃ (w : W), (produces a w) ∧ (destroyed w) ∧ (provokesOthers a w)) → (∀ (w :
+      W), (destroyed w) → (provokesOthers a w) → (countsAsOwn a w)) → (∀ (w : W), (countsAsOwn a
+      w) → (satisfied a w)) → (∃ (w : W), (produces a w) ∧ (destroyed w) ∧ (countsAsOwn a w) ∧
+      (satisfied a w)) := by
+  intro A W produces provokesOthers countsAsOwn satisfied destroyed a loss prompted pleasure
+  obtain ⟨w,made,gone,caused⟩ := loss
+  have own := prompted w gone caused
+  exact ⟨w,made,gone,own,pleasure w own⟩
+
+/-- V C c, ¶430, GW 9, 233. Hegel considers the community of goods as a way to make provision
+general and lasting. What is at issue is the share each needs. The incompatibility is
+conditional on needs requiring different shares. Equality here concerns shares under the
+proposed principle of division. -/
+theorem divisionInTheCommunityOfGoods :
+    ∀ (A S : Type) (fits : A → S → Prop) (share : A → S) (a b : A), (∀ (s : S), (fits a s) → ¬fits
+      b s) → ((∀ (x : A), (fits x ((share x)))) → (share a) ≠ (share b)) ∧ ((share a) = (share b)
+      → ¬(∀ (x : A), (fits x ((share x))))) := by
+  intro A S fits share a b differ
+  have unequal : (∀ x, fits x (share x)) → share a ≠ share b := by
+    intro exactNeed same
+    have h := exactNeed b
+    rw [← same] at h
+    exact differ (share a) (exactNeed a) h
+  exact ⟨unequal,fun same all => unequal all same⟩
+
+/-- V C c, ¶431, GW 9, 233–234. Hegel says that equality with all is contained in my being
+recognized and calls it the opposite of exclusion. The last conditional isolates the step from
+equal standing in recognition to the exclusion of another from this particular thing. -/
+theorem recognitionAndExclusionInProperty :
+    ∀ (A O : Type) (owns excluded : A → O → Prop) (acknowledges : A → A → O → Prop) (equalStanding
+      : A → A → Prop) (a b : A) (o : O), a ≠ b → (owns a o) → (∀ (x : A), x ≠ a → (owns a o) →
+      (acknowledges x a o) ∧ (excluded x o)) → (∀ (x : A), (acknowledges x a o) → (equalStanding a
+      x)) → ((equalStanding a b) ∧ (excluded b o)) ∧ ((∀ (x : A), (equalStanding a x) → ¬excluded
+      x o) → False) := by
+  intro A O owns excluded acknowledges equalStanding a b o distinct title property parity
+  obtain ⟨recognition,out⟩ := property b (Ne.symm distinct) title
+  have equal := parity b recognition
+  exact ⟨⟨equal,out⟩,fun opposite => opposite b equal out⟩
+
+/-- V C c, ¶437, GW 9, 236–237. Hegel calls a change of view free of contradiction and
+compares it with the shift involved in making a gift. The other's title is already the basis
+of the relation of deposit. The two claims apply to the custodian's changed view and to the
+deposit respectively. -/
+theorem changeOfViewAboutADeposit :
+    ∀ (D : Type) (deposit belongsToOther treatsAsOthers keeps consistentWithView respectsTitle : D
+      → Prop), (∀ (x : D), (deposit x) → (belongsToOther x)) → (∀ (x : D), (keeps x) →
+      ¬treatsAsOthers x → (consistentWithView x)) → (∀ (x : D), (belongsToOther x) → (keeps x) →
+      ¬respectsTitle x) → (∃ (x : D), (deposit x) ∧ (keeps x) ∧ ¬treatsAsOthers x) → (∃ (x : D),
+      (belongsToOther x) ∧ (consistentWithView x) ∧ ¬respectsTitle x) ∧ ¬(∀ (x : D),
+      (consistentWithView x) → (respectsTitle x)) := by
+  intro D deposit belongsToOther treatsAsOthers keeps consistentWithView respectsTitle basis coherent violation instanceOf
+  obtain ⟨x,held,retained,revised⟩ := instanceOf
+  have owner := basis x held
+  have fits := coherent x retained revised
+  have breach := violation x owner retained
+  exact ⟨⟨x,owner,fits,breach⟩,fun all => breach (all x fits)⟩
+
+/-- VI A a, ¶¶452–453, GW 9, 244–245. Hegel corrects his own wording in paragraph 452. The
+family snatches its member from destruction, or more precisely takes the deed of destruction
+upon itself, since the dissolution is necessary. The dead individual is thereby raised to
+universal individuality. -/
+theorem theFamilyTakesOverTheDeed :
+    ∀ (A E : Type) (kin : A → A → Prop) (naturalEnd necessaryDissolution raised : A → E → Prop)
+      (buries takesOver : A → A → E → Prop) (consciousAct : A → E → Prop) (r d : A) (e : E), (kin
+      r d) → (naturalEnd d e) → (necessaryDissolution d e) → (buries r d e) → (∀ (x y : A) (t :
+      E), (kin x y) → (buries x y t) → (necessaryDissolution y t) → (takesOver x y t)) → (∀ (x y :
+      A) (t : E), (takesOver x y t) → (consciousAct x t)) → (∀ (x y : A) (t : E), (naturalEnd y t)
+      → (takesOver x y t) → (consciousAct x t) → (raised y t)) → (naturalEnd d e) ∧ (takesOver r d
+      e) ∧ (consciousAct r e) ∧ (raised d e) := by
+  intro A E kin naturalEnd necessaryDissolution raised buries takesOver consciousAct r d e relation endOfLife necessity burial assumes action elevates
+  have deed := assumes r d e relation burial necessity
+  have aware := action r d e deed
+  exact ⟨endOfLife,deed,aware,elevates r d e endOfLife deed aware⟩
+
+/-- VI A b, ¶¶469–471, GW 9, 255–256. Hegel distinguishes a right that lay hidden from what
+happens with Antigone. She already knows the opposing power and takes it to be force and
+wrong. The accomplished deed reverses this estimate. Acknowledgment is of a power in her own
+ethical essence. -/
+theorem acknowledgingTheInjuredLaw :
+    ∀ (A L D : Type) (knowsBefore regardsAsForce ownsAsLaw : A → L → Prop) (does acknowledgesGuilt
+      : A → D → Prop) (injures revealsPower : D → L → Prop) (a : A) (l : L) (d : D), (knowsBefore
+      a l) → (regardsAsForce a l) → (does a d) → (injures d l) → (∀ (x : D) (m : L), (injures x m)
+      → (revealsPower x m)) → (∀ (b : A) (x : D) (m : L), (does b x) → (revealsPower x m) →
+      (ownsAsLaw b m)) → (∀ (b : A) (x : D) (m : L), (does b x) → (injures x m) → (ownsAsLaw b m)
+      → (acknowledgesGuilt b x)) → (knowsBefore a l) ∧ (regardsAsForce a l) ∧ (ownsAsLaw a l) ∧
+      (acknowledgesGuilt a d) := by
+  intro A L D knowsBefore regardsAsForce ownsAsLaw does acknowledgesGuilt injures revealsPower a l d knew estimate act hurt shows reverses guilt
+  have owned := reverses a d l act (shows d l hurt)
+  exact ⟨knew,estimate,owned,guilt a d l act hurt owned⟩
+
+/-- VI A b, ¶473, GW 9, 256–257. Paragraph 473 characterizes the government as the simple self
+of the spirit of the people and explicitly excludes a doubling of its individuality. Birth
+order supplies a natural difference which has no force as a distinction of right for the
+brothers. -/
+theorem equalRightOfTheBrothers :
+    ∀ (A : Type) (brothers earlier equalRight : A → A → Prop) (claims governs : A → Prop) (a b :
+      A), (brothers a b) → (earlier a b) → (claims a) → (∀ (x y : A), (earlier x y) → x ≠ y) → (∀
+      (x y : A), (brothers x y) → (earlier x y) → (equalRight x y)) → (∀ (x y : A), (equalRight x
+      y) → (claims x) → (claims y)) → (∀ (x y : A), (governs x) → (governs y) → x = y) →
+      (equalRight a b) ∧ (claims b) ∧ ¬(∀ (x : A), (claims x) → (governs x)) := by
+  intro A brothers earlier equalRight claims governs a b kin order first distinct parity same unity
+  have right := parity a b kin order
+  have second := same a b right first
+  exact ⟨right,second,fun all => distinct a b order (unity a b (all a first) (all b second))⟩
+
+/-- VI A b, ¶¶473–474, GW 9, 257–258. The brothers have destroyed each other when the
+government distinguishes the defender from the attacker. Paragraph 474 locates the root of the
+public spirit's strength in what the public law has dishonoured. The punishment is taken from
+this narrative. -/
+theorem denialOfTheLastHonour :
+    ∀ (C A : Type) (attacks : A → C → Prop) (deniesHonour violatesPiety : C → A → Prop)
+      (restsOnPiety underminesItself : C → Prop) (city : C) (brother : A), (attacks brother city)
+      → (restsOnPiety city) → (∀ (a : A), (attacks a city) → (deniesHonour city a)) → (∀ (a : A),
+      (deniesHonour city a) → (violatesPiety city a)) → (∀ (a : A), (restsOnPiety city) →
+      (violatesPiety city a) → (underminesItself city)) → (deniesHonour city brother) ∧
+      (violatesPiety city brother) ∧ (underminesItself city) := by
+  intro C A attacks deniesHonour violatesPiety restsOnPiety underminesItself city brother attack root punishment breach loss
+  have refusal := punishment brother attack
+  have wrong := breach brother refusal
+  exact ⟨refusal,wrong,loss brother root wrong⟩
+
+/-- VI B I a, ¶¶496–498, GW 9, 271–272. Individual action is subjected to obedience, while
+wealth affords enjoyment. Assessed in terms of universal essence, state power organizes and
+sustains common action, while enjoyment of wealth is transient and individual. Both modes of
+judgment employ the principle given in paragraph 496. -/
+theorem twoJudgmentsOfStateAndWealth :
+    ∀ (P S : Type) (findsSelf findsOpposite good bad : S → P → Prop) (individual substantial : S)
+      (state wealth : P), (findsOpposite individual state) → (findsSelf individual wealth) →
+      (findsSelf substantial state) → (findsOpposite substantial wealth) → (∀ (s : S) (p : P),
+      (findsSelf s p) → (good s p)) → (∀ (s : S) (p : P), (findsOpposite s p) → (bad s p)) → ((bad
+      individual state) ∧ (good individual wealth)) ∧ ((good substantial state) ∧ (bad substantial
+      wealth)) := by
+  intro P S findsSelf findsOpposite good bad individual substantial state wealth obeys enjoys organized passing positive negative
+  exact ⟨⟨negative individual state obeys,positive individual wealth enjoys⟩,
+    ⟨positive substantial state organized,negative substantial wealth passing⟩⟩
+
+/-- VI B I a, ¶¶499–501, GW 9, 272–273. In paragraph 499 the modes of judging are themselves
+judged. Both measures are moments of actual consciousness. Hegel now distinguishes the shapes
+according to how each relates to both powers and spells out their conduct in paragraphs 500
+and 501. -/
+theorem judgingTheRelationItself :
+    ∀ (A P : Type) (findsSelf findsOpposite serves thanks hates despises : A → P → Prop) (noble
+      base : A → Prop) (state wealth : P), (∀ (a : A), (noble a) → (findsSelf a state) ∧
+      (findsSelf a wealth)) → (∀ (a : A), (base a) → (findsOpposite a state) ∧ (findsOpposite a
+      wealth)) → (∀ (a : A), (findsSelf a state) → (serves a state)) → (∀ (a : A), (findsSelf a
+      wealth) → (thanks a wealth)) → (∀ (a : A), (findsOpposite a state) → (hates a state)) → (∀
+      (a : A), (findsOpposite a wealth) → (despises a wealth)) → (∀ (a : A), (noble a) → (serves a
+      state) ∧ (thanks a wealth)) ∧ (∀ (a : A), (base a) → (hates a state) ∧ (despises a wealth)) := by
+  intro A P findsSelf findsOpposite serves thanks hates despises noble base state wealth first second obey grateful enemy contempt
   constructor
-  · rintro ⟨alloc,e,h⟩ a b
-    exact (h a).symm.trans ((e a b).trans (h b))
-  · intro h
-    exact ⟨need,h,fun _ => rfl⟩
+  · intro a h
+    obtain ⟨s,w⟩ := first a h
+    exact ⟨obey a s,grateful a w⟩
+  · intro a h
+    obtain ⟨s,w⟩ := second a h
+    exact ⟨enemy a s,contempt a w⟩
 
-theorem equal_status_exclusive_title (a b : A) (ne : a ≠ b) :
-    ∃ accepts : A → A → Prop, ∃ title : A → Prop,
-      (∀ x y, Mutual accepts x y) ∧ title a ∧ ¬ title b ∧
-      (∀ x y, title x → title y → x = y) :=
-  ⟨fun _ _ => True,fun x => a = x, fun _ _ => ⟨trivial,trivial⟩,rfl,ne,
-    fun _ _ hx hy => hx.symm.trans hy⟩
+/-- VI B II a, ¶549, GW 9, 297–298. Hegel qualifies “only through” with “or rather, not
+without.” The activity of the community is an essential moment of the spirit of the community.
+The correction explicitly concerns whether this activity can be made the only ground of the
+essence. -/
+theorem activityOfTheCommunity :
+    ∀ (E A : Type) (asSpirit : E → Prop) (produces acts soleGround : A → E → Prop) (alsoInItself :
+      E → Prop) (community : A), (∀ (e : E), (asSpirit e) → (produces community e) ∧ (alsoInItself
+      e)) → (∀ (e : E), (produces community e) → (acts community e)) → (∀ (e : E), (alsoInItself
+      e) → ¬soleGround community e) → (∀ (e : E), (asSpirit e) → (acts community e) ∧ ¬soleGround
+      community e) ∧ (∀ (e : E), ¬acts community e → ¬asSpirit e) := by
+  intro E A asSpirit produces acts soleGround alsoInItself community spirit activity further
+  have both := fun e h => And.intro (activity e (spirit e h).1) (further e (spirit e h).2)
+  exact ⟨both,fun e absent h => absent (both e h).1⟩
 
-theorem deposit_transition (owner keeper : A) (ne : owner ≠ keeper) :
-    ∃ changes : Bool → A, (∀ t, ∃ a, changes t = a ∧ ∀ b, changes t = b → a = b) ∧
-      changes false = owner ∧ changes true = keeper ∧
-      ¬ (changes false = changes true) := by
-  let c := fun t : Bool => if t then keeper else owner
-  exact ⟨c,fun t => ⟨c t,rfl,fun _ e => e⟩,rfl,rfl,ne⟩
-
-/- VI A. A public action can complete a natural event without
-changing the fact of death. Cf. the distinction of image and deed. -/
-theorem burial_requires_history :
-    ∃ naturalEnd : Bool × Bool → Bool,
-      ¬ Expresses naturalEnd (fun event => event.2 = true) := by
-  refine ⟨Prod.fst,?_⟩
-  exact lost_distinction (a := (true,true)) (b := (true,false)) rfl rfl Bool.false_ne_true
-
-def Guilty (law : X → Prop) (x : X) := ¬ law x
-
-theorem ethical_knowledge {one other : X → Prop} {x : X}
-    (commit : one x) (exclusive : ∀ y, one y → ¬ other y) :
-    Guilty other x ∧
-      (∃ aware : Bool → Prop, aware true ∧ ¬ aware false ∧
-        (∀ t, ¬ (Guilty other x ∧ aware t) ↔ ¬ aware t)) := by
-  have g : Guilty other x := exclusive x commit
-  exact ⟨g,fun t => t = true,rfl,Bool.false_ne_true,
-    fun _ => ⟨fun h a => h ⟨g,a⟩,fun h pair => h pair.2⟩⟩
-
-theorem two_claimants {entitled rules : A → Prop} {a b : A}
-    (neq : a ≠ b) (ha : entitled a) (hb : entitled b)
-    (unique : ∀ x y, rules x → rules y → x = y) :
-    ¬ ∀ x, entitled x → rules x :=
-  fun h => neq (unique _ _ (h a ha) (h b hb))
-
-theorem possible_joint_office {a b : A} (ne : a ≠ b) :
-    ∃ rules : A → Prop, rules a ∧ rules b ∧ (∀ x, rules x → x = a ∨ x = b) ∧
-      ¬ (∀ x y, rules x → rules y → x = y) :=
-  ⟨fun x => x = a ∨ x = b, Or.inl rfl, Or.inr rfl, fun _ h => h,
-    fun h => ne (h a b (Or.inl rfl) (Or.inr rfl))⟩
-
-/- VI B I a, 271–273. Rows are standpoints. Columns are powers.
-The later grouping takes one diagonal and then the other. -/
-inductive Basis where
-  | universal
-  | individual
-inductive Power where
-  | state
-  | wealth
-
-def matchesSelf : Basis → Power → Prop
-  | .universal, .state => True
-  | .individual, .wealth => True
-  | _, _ => False
-
-theorem neither_row_suffices (b : Basis) :
-    ¬ (∀ p, matchesSelf b p) ∧ ¬ (∀ p, ¬ matchesSelf b p) := by
-  cases b
-  · exact ⟨fun h => h .wealth,fun h => h .state trivial⟩
-  · exact ⟨fun h => h .state,fun h => h .wealth trivial⟩
-
-theorem diagonal (choose : Power → Basis) :
-    (∀ p, matchesSelf (choose p) p) ↔
-      choose .state = .universal ∧ choose .wealth = .individual := by
+/-- VI B II a, ¶¶569–571, GW 9, 308–310. In paragraph 570 enlightenment criticizes the
+disproportion between a single fast and the intended liberation from enjoyment as such.
+Paragraph 571 turns to enlightenment's emphasis on the inner intention. Hegel observes that
+this leaves out the actual accomplishment. The proof applies both considerations to the stated
+aim of showing oneself free. -/
+theorem theScopeOfRenunciation :
+    ∀ (A E : Type) (renounces merelyParticular : A → E → Prop) (aims remainsAttached showsFreedom
+      intentionAlone carriedOut : A → Prop), (∀ (a : A) (e : E), (renounces a e) →
+      (merelyParticular a e) → (remainsAttached a)) → (∀ (a : A), (showsFreedom a) →
+      ¬remainsAttached a ∧ (carriedOut a)) → (∀ (a : A), (intentionAlone a) → ¬carriedOut a) → (∀
+      (a : A) (e : E), (aims a) → (renounces a e) → (merelyParticular a e) → (aims a) ∧
+      (remainsAttached a) ∧ ¬showsFreedom a) ∧ (∀ (a : A), (aims a) → (intentionAlone a) → (aims
+      a) ∧ ¬carriedOut a ∧ ¬showsFreedom a) := by
+  intro A E renounces merelyParticular aims remainsAttached showsFreedom intentionAlone carriedOut partialAct freedom inward
   constructor
-  · intro h
-    constructor
-    · have a := h .state
-      cases e : choose .state
-      · rfl
-      · rw [e] at a; exact False.elim a
-    · have a := h .wealth
-      cases e : choose .wealth
-      · rw [e] at a; exact False.elim a
-      · rfl
-  · rintro ⟨hs,hw⟩ p
-    cases p
-    · rw [hs]; trivial
-    · rw [hw]; trivial
+  · intro a e goal abstains limited
+    have still := partialAct a e abstains limited
+    exact ⟨goal,still,fun h => (freedom a h).1 still⟩
+  · intro a goal only
+    have omitted := inward a only
+    exact ⟨goal,omitted,fun h => omitted (freedom a h).2⟩
 
-/-- VI B II a, 298. Two readings of "produced by consciousness". -/
-theorem necessary_participation :
-    ∃ community spirit : Bool × Bool → Prop,
-      (∀ x, spirit x → community x) ∧ (∃ x, spirit x) ∧
-      ¬ (∀ x, community x → spirit x) := by
-  refine ⟨fun x => x.1 = true,fun x => x.1 = true ∧ x.2 = true,
-    fun _ h => h.1, ⟨(true,true),rfl,rfl⟩, ?_⟩
-  intro h
-  exact Bool.false_ne_true (h (true,false) rfl).2
+/-- VI B III, ¶591, GW 9, 320. In paragraph 591 the government appears as the victorious
+faction through what it actually does. The will confronting it has yet to act. Hegel goes on
+to describe the effect of suspicion. The premise about that effect is specific to this
+relation under absolute freedom and does not follow from the particularity of a decision
+alone. -/
+theorem governmentAsTheVictoriousFaction :
+    ∀ (G D A : Type) (governs faction : G → Prop) (orders excludes particularWill : G → D → Prop)
+      (opposes intentionOnly outwardGround suspected treatedAsGuilty : G → A → Prop), (∀ (g : G),
+      (governs g) → (∃ (d : D), (orders g d))) → (∀ (g : G) (d : D), (orders g d) → (excludes g d)
+      ∧ (particularWill g d)) → (∀ (g : G) (d : D), (excludes g d) → (particularWill g d) →
+      (faction g)) → (∀ (g : G) (a : A), (governs g) → (opposes g a) → (intentionOnly g a)) → (∀
+      (g : G) (a : A), (intentionOnly g a) → ¬outwardGround g a) → (∀ (g : G) (a : A), (faction g)
+      → (opposes g a) → ¬outwardGround g a → (suspected g a) → (treatedAsGuilty g a)) → (∀ (g :
+      G), (governs g) → (faction g) ∧ (∃ (d : D), (orders g d) ∧ (excludes g d) ∧ (particularWill
+      g d)) ∧ (∀ (a : A), (opposes g a) → (suspected g a) → ¬outwardGround g a ∧ (treatedAsGuilty
+      g a))) := by
+  intro G D A governs faction orders excludes particularWill opposes intentionOnly outwardGround suspected treatedAsGuilty decision effects division opposition intention suspicion g rules
+  obtain ⟨d,act⟩ := decision g rules
+  obtain ⟨excluded,particular⟩ := effects g d act
+  have party := division g d excluded particular
+  refine ⟨party,⟨d,act,excluded,particular⟩,?_⟩
+  intro a opposed underSuspicion
+  have absent := intention g a (opposition g a rules opposed)
+  exact ⟨absent,suspicion g a party opposed absent underSuspicion⟩
 
-/- VI B II a. A single omission and a disposition across occasions. -/
-theorem particular_renunciation (a b : X) (ne : a ≠ b) :
-    ∃ fast : X → Prop, fast a ∧ ¬ (∀ t, fast t) ∧ ¬ (∀ t, ¬ fast t) :=
-  ⟨fun t => a = t,rfl,fun h => ne (h b),fun h => h a rfl⟩
+/-- VI C a, ¶¶612–615, GW 9, 331–332. Paragraph 613 moves from the absence of moral perfection
+to the absence of moral actuality by requiring conformity with unmixed duty. The first
+proposition in paragraph 612 asserted an actual moral consciousness. Its restoration in
+paragraph 615 is qualified by representation. -/
+theorem actualityAndTheDemandForPerfection :
+    ∀ (A : Type) (actual moral perfect harmonious : A → Prop), (∀ (a : A), (actual a) →
+      ¬harmonious a) → (∀ (a : A), (perfect a) → (harmonious a)) → ¬(∃ (a : A), (actual a) ∧
+      (perfect a)) ∧ ((∀ (a : A), (moral a) → (perfect a)) → ¬(∃ (a : A), (actual a) ∧ (moral a))) := by
+  intro A actual moral perfect harmonious disharmony complete
+  have first : ¬ ∃ a, actual a ∧ perfect a := by
+    rintro ⟨a,real,p⟩
+    exact disharmony a real (complete a p)
+  refine ⟨first,?_⟩
+  rintro strict ⟨a,real,m⟩
+  exact first ⟨a,real,strict a m⟩
 
-/- VI B III. Singularity of the final decision, and the proposed
-alternative of allowing everyone participation in SOME office. -/
-theorem every_office (a b : A) (ne : a ≠ b) :
-    (¬ ∃ lead : A → A → Prop, (∀ act x, lead act x) ∧
-      ∀ act x y, lead act x → lead act y → x = y) ∧
-    (∃ lead : A → A → Prop, (∀ x, ∃ act, lead act x) ∧
-      ∀ act x y, lead act x → lead act y → x = y) := by
-  constructor
-  · rintro ⟨f,h,u⟩
-    exact ne (u a a b (h a a) (h a b))
-  · exact ⟨Eq,fun x => ⟨x,rfl⟩,fun _ _ _ hx hy => hx.symm.trans hy⟩
+/-- VI C b, ¶¶618–621, GW 9, 333–335. Hegel begins with the unity achieved in a particular
+deed. He then considers the highest good as a state in which nature already accords with the
+moral law. The inference about the disappearance of action concerns that latter state. -/
+theorem actionAndTheHighestGood :
+    ∀ (D S : Type) (accomplished presentHarmony : D → Prop) (highestGood requiresChange
+      moralAction : S → Prop), (∃ (d : D), (accomplished d)) → (∀ (d : D), (accomplished d) →
+      (presentHarmony d)) → (∀ (s : S), (moralAction s) → (requiresChange s)) → (∀ (s : S),
+      (highestGood s) → ¬requiresChange s) → (∃ (d : D), (accomplished d) ∧ (presentHarmony d)) ∧
+      (∀ (s : S), (highestGood s) → ¬moralAction s) := by
+  intro D S accomplished presentHarmony highestGood requiresChange moralAction deed present needs complete
+  obtain ⟨d,done⟩ := deed
+  exact ⟨⟨d,done,present d done⟩,fun s good acting => complete s good (needs s acting)⟩
 
-/- VI C. The diagnosis of inconsistency needs the same subject
-and the same sense of 'moral' throughout. -/
-theorem purity_test (real moral perfect : X → Prop) (acts : ∃ x, real x ∧ moral x)
-    (finite : ∀ x, real x → ¬ perfect x) :
-    (∃ x, moral x ∧ ¬ perfect x) ∧ ¬ (∀ x, moral x → perfect x) := by
-  obtain ⟨x,r,m⟩ := acts
-  exact ⟨⟨x,m,finite x r⟩, fun h => finite x r (h x m)⟩
+/-- VI C c, ¶¶665–666, GW 9, 358–359. Hegel says that the judging consciousness cannot deny
+the aspect under which the action is taken as duty. It singles out the individual's share and
+interprets this as an inner motive. The result concerns what the moral valet ascribes. It
+leaves the actor's actual motives open. -/
+theorem theValetOfMorality :
+    ∀ (D A : Type) (acts : A → D → Prop) (dutyAspect particular selfEnjoyment fame
+      ascribedHappiness ascribedAmbition : D → Prop), (∀ (a : A) (d : D), (acts a d) → (dutyAspect
+      d) ∧ (particular d)) → (∀ (a : A) (d : D), (acts a d) → (particular d) → (selfEnjoyment d))
+      → (∀ (d : D), (selfEnjoyment d) → (ascribedHappiness d)) → (∀ (d : D), (particular d) →
+      (fame d) → (ascribedAmbition d)) → (∀ (a : A) (d : D), (acts a d) → (dutyAspect d) ∧
+      (selfEnjoyment d) ∧ (ascribedHappiness d) ∧ ((fame d) → (ascribedAmbition d))) := by
+  intro D A acts dutyAspect particular selfEnjoyment fame ascribedHappiness ascribedAmbition aspects feeling interest reputation a d deed
+  obtain ⟨duty,own⟩ := aspects a d deed
+  have enjoyment := feeling a d deed own
+  exact ⟨duty,enjoyment,interest d enjoyment,reputation d own⟩
 
-/-- VI C b. Bringing a disruption to an end is compatible with 
-the occurrence of rectifying action at an earlier time. -/
-theorem completion_in_time :
-    ∃ aligned works : Nat → Prop, (∀ t, works t → ¬ aligned t) ∧
-      (∀ t, works t → aligned (t+1)) ∧ (∃ t, works t) ∧
-      ∃ n, ∀ t, n ≤ t → aligned t ∧ ¬ works t := by
-  refine ⟨fun t => 0 < t,fun t => t = 0,?_,?_,⟨0,rfl⟩,⟨1,?_⟩⟩
-  · intro t h; omega
-  · intro t h; omega
-  · intro t h; omega
+/-- VI C c, ¶¶666–667, GW 9, 359–360. The confessing consciousness has already given up its
+isolated being for self in speech. Hegel locates the contradiction of the hard heart in
+withholding from the other's speech the standing it assigns to the speech of its own judgment. -/
+theorem refusalOfTheConfession :
+    ∀ (A U : Type) (confession judgment : A → U → Prop) (acknowledges : A → U → Prop)
+      (relinquishes : A → U → Prop) (sameMeasure : A → Prop) (a b : A) (u v : U), (confession a u)
+      → (judgment b v) → (acknowledges b v) → ¬acknowledges b u → (∀ (x : A) (w : U), (confession
+      x w) → (relinquishes x w)) → (∀ (x y : A) (w z : U), (sameMeasure y) → (judgment y z) →
+      (acknowledges y z) → (relinquishes x w) → (acknowledges y w)) → (relinquishes a u) ∧
+      ¬acknowledges b u ∧ ¬sameMeasure b := by
+  intro A U confession judgment acknowledges relinquishes sameMeasure a b u v said judged accepted refused releases consistency
+  have givenUp := releases a u said
+  exact ⟨givenUp,refused,fun h => refused (consistency a b u v h judged accepted givenUp)⟩
 
-/-- VI C c. A public outcome (first coordinate) leaves open
-a private aim (second). Even two equally celebrated agents may differ. -/
-theorem attendant :
-    ¬ Expresses (Prod.fst : Bool × Bool → Bool) (fun x => x.2 = true) ∧
-    Expresses (fun x : Bool × Bool => (x.1,x.2)) (fun x => x.2 = true) :=
-  ⟨lost_distinction (a := (true,true)) (b := (true,false)) rfl rfl Bool.false_ne_true,
-    ⟨fun x => x.2 = true,fun _ => Iff.rfl⟩⟩
+/-- VI C c, ¶¶669–670, GW 9, 360–361. The necessity of the breaking of the hard heart is
+explained in paragraph 670. The actor presents itself as universal in relinquishing its
+particular actuality, so the universal consciousness sees itself there. The premises specify
+this transition beyond the earlier refusal. -/
+theorem theJudgeRecognizesItself :
+    ∀ (A : Type) (confesses givesUpDeed pardons givesUpJudgment recognizes seesSelfIn : A → A →
+      Prop) (a b : A), (∀ (x y : A), (confesses x y) → (givesUpDeed x y)) → (∀ (y x : A), (pardons
+      y x) → (givesUpJudgment y x)) → (∀ (x y : A), (givesUpDeed x y) → (givesUpJudgment y x) →
+      (recognizes x y) ∧ (recognizes y x)) → (∀ (x y : A), (givesUpDeed x y) → (seesSelfIn y x)) →
+      (∀ (y x : A), (seesSelfIn y x) → (pardons y x)) → (confesses a b) → (seesSelfIn b a) ∧
+      (pardons b a) ∧ (givesUpJudgment b a) ∧ (recognizes a b) ∧ (recognizes b a) := by
+  intro A confesses givesUpDeed pardons givesUpJudgment recognizes seesSelfIn a b release forgive together reflection change avow
+  have seen := reflection a b (release a b avow)
+  have pardon := change b a seen
+  have accord := theWordOfReconciliation A confesses givesUpDeed pardons givesUpJudgment recognizes release forgive together a b avow pardon
+  exact ⟨seen,pardon,accord.2⟩
 
-/-- A judge can recognize the confession without reiterating it.
-The required bridge is an operative rule of parity, not resemblance alone. -/
-theorem hard_heart {c f : A → A → Prop} {a b : A}
-    (say : c a b) (silent : ¬ c b a) (refusal : ¬ f b a) :
-    (¬ Mutual (Response c f) a b) ∧
-    (¬ ∀ i j, c i j → Response c f j i) := by
-  have m : ¬ Mutual (Response c f) a b :=
-    fun h => refusal ((reconciliation say silent).mp h)
-  exact ⟨m,fun h => m ⟨Or.inl say,h a b say⟩⟩
+/-- VII–VII A, ¶¶681–684, GW 9, 366–370. Hegel distinguishes the forms contained in spirit for
+us from the determination in which spirit knows itself. In paragraph 684 he invokes his own
+characterization of a religion in which incarnation is represented while the corresponding
+reconciliation is absent. The inference takes that characterization as a premise. -/
+theorem religionAndItsDeterminingShape :
+    ∀ (R F : Type) (occurs enacted principle borneOut : R → F → Prop), (∀ (r : R) (f : F),
+      (principle r f) → (borneOut r f)) → (∀ (r : R) (f : F), (borneOut r f) → (enacted r f)) → (∃
+      (r : R) (f : F), (occurs r f) ∧ ¬enacted r f) → (∃ (r : R) (f : F), (occurs r f) ∧ ¬borneOut
+      r f ∧ ¬principle r f) ∧ ¬(∀ (r : R) (f : F), (occurs r f) → (principle r f)) := by
+  intro R F occurs enacted principle borneOut ground actual instanceOf
+  obtain ⟨r,f,seen,absent⟩ := instanceOf
+  have unsupported : ¬ borneOut r f := fun h => absent (actual r f h)
+  have secondary : ¬ principle r f := fun h => unsupported (ground r f h)
+  exact ⟨⟨r,f,seen,unsupported,secondary⟩,fun rule => secondary (rule r f seen)⟩
 
-theorem pardoning_without_repetition {c f : A → A → Prop} {a b : A}
-    (say : c a b) (silent : ¬ c b a) (parity : ∀ i j, c i j → Response c f j i) :
-    f b a ∧ Mutual (Response c f) a b :=
-  ⟨(parity a b say).resolve_left silent,Or.inl say,parity a b say⟩
+/-- VII A c–VII B, ¶¶696–699, GW 9, 375–376. The two presentations in paragraphs 695 and 696
+distribute inwardness and existence differently. The mixed figures of paragraph 697 speak a
+difficult wisdom. Paragraph 698 describes spirit meeting spirit when a self-expressing
+interior answers the artificer's activity. -/
+theorem theArtificerMeetsAnExpressiveInterior :
+    ∀ (A W : Type) (makes encounters : A → W → Prop) (combines expressesItself : W → Prop) (artist
+      : A → Prop) (a : A), (∃ (w : W), (makes a w) ∧ (combines w)) → (∀ (w : W), (combines w) →
+      (expressesItself w)) → (∀ (x : A) (w : W), (makes x w) → (expressesItself w) → (encounters x
+      w)) → (∀ (x : A) (w : W), (encounters x w) → (artist x)) → (artist a) ∧ (∃ (w : W), (makes a
+      w) ∧ (expressesItself w) ∧ (encounters a w)) := by
+  intro A W makes encounters combines expressesItself artist a work speech meet transition
+  obtain ⟨w,made,joined⟩ := work
+  have speaks := speech w joined
+  have answer := meet a w made speaks
+  exact ⟨transition a w answer,w,made,speaks,answer⟩
 
-/- VII A. Availability of a religious representation and its
-governing place among representations can come apart. -/
-theorem common_stock {p q : X} (ne : p ≠ q) :
-    ∃ appears : Bool → X → Prop, ∃ principal : Bool → X,
-      (∀ t, appears t (principal t)) ∧
-      (∀ x, appears false x ↔ appears true x) ∧
-      ¬ Expresses appears (fun t => principal t = p) := by
-  refine ⟨fun _ x => x = p ∨ x = q, fun t => if t then q else p,?_,fun _ => Iff.rfl,?_⟩
-  · intro t
-    cases t
-    · exact Or.inl rfl
-    · exact Or.inr rfl
-  · exact lost_distinction (a := false) (b := true) rfl rfl (Ne.symm ne)
+/-- VII B a, ¶¶717–718, GW 9, 383–384. Hegel first describes the owner's relinquishment and
+the prior self-offering of the essence in animal or fruit. He then distinguishes the offering
+wholly assigned to the underworld from the one prepared for the feast. The conclusion concerns
+the latter. -/
+theorem offeringAndTheSacrificialMeal :
+    ∀ (A O : Type) (offers relinquishes prepares enjoys knowsUnity : A → O → Prop) (embodied : O →
+      Prop) (a : A), (∃ (x : O), (offers a x) ∧ (prepares a x)) → (∀ (x : O), (offers a x) →
+      (relinquishes a x) ∧ (embodied x)) → (∀ (x : O), (prepares a x) → (enjoys a x)) → (∀ (x :
+      O), (embodied x) → (enjoys a x) → (knowsUnity a x)) → (∃ (x : O), (offers a x) ∧
+      (relinquishes a x) ∧ (embodied x) ∧ (enjoys a x) ∧ (knowsUnity a x)) := by
+  intro A O offers relinquishes prepares enjoys knowsUnity embodied a feast offering meal unity
+  obtain ⟨x,given,prepared⟩ := feast
+  obtain ⟨released,present⟩ := offering x given
+  have enjoyed := meal x prepared
+  exact ⟨x,given,released,present,enjoyed,unity x present enjoyed⟩
 
-/-- VII A c to B. An externally supplied sound may indicate
-the illumination and still leave the intended meaning undecidable. -/
-theorem sound_without_speech :
-    ∃ sounds : Bool × Bool → Bool, (∀ x, sounds x = true ↔ x.1 = true) ∧
-      ¬ Expresses sounds (fun x => x.2 = true) :=
-  ⟨Prod.fst,fun _ => Iff.rfl,attendant.1⟩
+/-- VII B c, ¶¶729–731, GW 9, 389–391. In Hegel's account the substantial powers acquire
+individual shape and hence the principle of action. The epic can then assign one and the same
+deed to gods and to mortals. The apparent redundancy belongs to this distribution of the unity
+of acting in representation. -/
+theorem oneDeedOfGodsAndMortals :
+    ∀ (D : Type) (epic undertakenByMortals directedByGods ownHumanAct ownDivineAct
+      humanEffortRedundant divineEffortRedundant : D → Prop), (∀ (d : D), (epic d) →
+      (undertakenByMortals d) ∧ (directedByGods d)) → (∀ (d : D), (undertakenByMortals d) →
+      (ownHumanAct d)) → (∀ (d : D), (directedByGods d) → (ownDivineAct d)) → (∀ (d : D),
+      (ownHumanAct d) → (divineEffortRedundant d)) → (∀ (d : D), (ownDivineAct d) →
+      (humanEffortRedundant d)) → (∀ (d : D), (epic d) → (ownHumanAct d) ∧ (ownDivineAct d) ∧
+      (divineEffortRedundant d) ∧ (humanEffortRedundant d)) := by
+  intro D epic undertakenByMortals directedByGods ownHumanAct ownDivineAct humanEffortRedundant divineEffortRedundant story human divine first second d narrated
+  obtain ⟨undertaken,directed⟩ := story d narrated
+  have people := human d undertaken
+  have gods := divine d directed
+  exact ⟨people,gods,first d people,second d gods⟩
 
-/-- VI B and VII B. An act of sacrifice is represented by a
-triple of quantities, not by a single switch. -/
-theorem feast (offered destroyed enjoyed : Nat) (split : offered = destroyed + enjoyed)
-    (usable : 0 < enjoyed) :
-    destroyed < offered ∧ ¬ (destroyed = offered) := by omega
+/-- VII B c, ¶¶736–738, GW 9, 393–395. Paragraph 736 explicitly returns to the account of
+ethical substance. Its powers are those of family and state. Hegel adds the distinction in
+respect of knowledge. In paragraph 738 the deed turns the right of the character into the
+right of the opposed power. -/
+theorem disclosureInTragicAction :
+    ∀ (D L : Type) (united : L → L → Prop) (executesAgainst : D → L → L → Prop) (fulfils injures
+      rouses known hidden revealed : D → L → Prop) (d : D) (l m : L), (united l m) →
+      (executesAgainst d l m) → (∀ (x : D) (a b : L), (executesAgainst x a b) → (fulfils x a) ∧
+      (injures x b)) → (∀ (x : D) (a b : L), (united a b) → (fulfils x a) → (injures x b) →
+      (rouses x b)) → (known d l) → (hidden d m) → (∀ (x : D) (b : L), (rouses x b) → (revealed x
+      b)) → ((known d l) ∧ (fulfils d l)) ∧ ((hidden d m) ∧ (injures d m) ∧ (revealed d m)) := by
+  intro D L united executesAgainst fulfils injures rouses known hidden revealed d l m bond act effect rebound aware unseen disclosure
+  obtain ⟨done,hurt,awake⟩ := theOtherLawRousedByTheDeed D L united executesAgainst fulfils injures rouses d l m bond act effect rebound
+  exact ⟨⟨aware,done⟩,⟨unseen,hurt,disclosure d m awake⟩⟩
 
-/-- The redundancy of divine and human agency requires independent
-sufficiency. Actual joint presence alone does not provide that. -/
-theorem epic_agency :
-    ∃ all one : Bool → Bool → Prop,
-      all true true ∧ one true true ∧
-      (∀ h, one true h) ∧ (∀ d, one d true) ∧
-      ¬ all true false ∧ ¬ all false true :=
-  ⟨fun d h => d = true ∧ h = true,fun d h => d = true ∨ h = true,
-    ⟨rfl,rfl⟩,Or.inl rfl,fun _ => Or.inl rfl,fun _ => Or.inr rfl,
-    fun h => Bool.false_ne_true h.2,fun h => Bool.false_ne_true h.1⟩
+/-- VII C, ¶¶763–766, GW 9, 407–409. Paragraph 766 distinguishes the simplicity of the concept
+from the beginning as first historical appearance. The reduction that Hegel criticizes strips
+away the representations of the community and its activity toward them, whereas the spirit's
+becoming subject takes place in that community. -/
+theorem theFirstAppearanceAndTheLifeOfSpirit :
+    ∀ (A : Type) (reducesToOrigin retainsCommunityActivity graspsLife graspsConcept : A → Prop),
+      (∀ (a : A), (reducesToOrigin a) → ¬retainsCommunityActivity a) → (∀ (a : A), (graspsLife a)
+      → (retainsCommunityActivity a)) → (∀ (a : A), (graspsConcept a) → (graspsLife a)) → (∀ (a :
+      A), (reducesToOrigin a) → ¬graspsLife a ∧ ¬graspsConcept a) := by
+  intro A reducesToOrigin retainsCommunityActivity graspsLife graspsConcept reduction life concept a first
+  have lacks : ¬ graspsLife a := fun understood => reduction a first (life a understood)
+  exact ⟨lacks,fun h => lacks (concept a h)⟩
 
-/-- VII B c. The two objects of knowledge are shared, even where
-the protagonists' explicit commitments are distributed. -/
-theorem two_axes (a b : A) (no : a ≠ b) (p q : X) (ne : p ≠ q) :
-    ∃ known : A → X → Prop,
-      (known a p ∧ ¬ known b p) ∧ (known b q ∧ ¬ known a q) ∧
-      ∀ x, (∃ y, known x y) ∧ (∃ y, ¬ known x y) := by
-  let k := fun x y => (x = a ∧ y = p) ∨ (x ≠ a ∧ y = q)
-  have left : ∀ x, x = a → k x p ∧ ¬ k x q := by
-    intro x eq
-    exact ⟨Or.inl ⟨eq,rfl⟩,fun h => h.elim (fun u => ne u.2.symm) (fun u => u.1 eq)⟩
-  have right : ∀ x, x ≠ a → k x q ∧ ¬ k x p := by
-    intro x diff
-    exact ⟨Or.inr ⟨diff,rfl⟩,fun h => h.elim (fun u => diff u.1) (fun u => ne u.2)⟩
-  refine ⟨k,⟨(left a rfl).1,(right b no.symm).2⟩,⟨(right b no.symm).1,(left a rfl).2⟩,?_⟩
-  intro x
-  by_cases e : x = a
-  · exact ⟨⟨p,(left x e).1⟩,⟨q,(left x e).2⟩⟩
-  · exact ⟨⟨q,(right x e).1⟩,⟨p,(right x e).2⟩⟩
+/-- VII C, ¶¶777, 782–783, GW 9, 413–418. In representation the turning inward of the natural
+self was the actuality of evil. Paragraph 783 takes up this movement in the element of self-
+consciousness as the thought of evil. Hegel qualifies the departure from nature as a departure
+from natural existence known as evil. -/
+theorem knowingEvilAsTheFirstMoment :
+    ∀ (E : Type) (turnsInward knowsNaturalAsEvil leavesImmediacy dyingToSin firstMoment : E →
+      Prop), (∀ (e : E), (turnsInward e) → (knowsNaturalAsEvil e)) → (∀ (e : E), (turnsInward e) →
+      (knowsNaturalAsEvil e) → (leavesImmediacy e)) → (∀ (e : E), (leavesImmediacy e) →
+      (dyingToSin e)) → (∀ (e : E), (dyingToSin e) → (firstMoment e)) → (∀ (e : E), (turnsInward
+      e) → (knowsNaturalAsEvil e) ∧ (dyingToSin e) ∧ (firstMoment e)) := by
+  intro E turnsInward knowsNaturalAsEvil leavesImmediacy dyingToSin firstMoment thought departure dying beginning e inward
+  have known := thought e inward
+  have death := dying e (departure e inward known)
+  exact ⟨known,death,beginning e death⟩
 
-/- VII C. The current version is compatible with histories that
-diverge after an identical first appearance. -/
-theorem first_witness (seed : X) (p : X → Prop) {a b : X} (yes : p a) (no : ¬ p b) :
-    ¬ Expresses (fun development : X × X => development.1)
-      (fun development => p development.2) :=
-  lost_distinction (a := (seed,a)) (b := (seed,b)) rfl yes no
+/-- VII C, ¶787, GW 9, 420–421. Hegel says that the community feels eternal love and that
+reconciliation is in its heart. In its consciousness the positive significance of its activity
+is still the deed of another. The two temporal distances articulate this division. -/
+theorem reconciliationAsDistant :
+    ∀ (C : Type) (reconciledInItself ascribesToOther recognizesInOwnAct otherInPast ownInFuture
+      presentAsSpirit : C → Prop), (∀ (c : C), (ascribesToOther c) → ¬recognizesInOwnAct c ∧
+      (otherInPast c)) → (∀ (c : C), (reconciledInItself c) → ¬recognizesInOwnAct c → (ownInFuture
+      c)) → (∀ (c : C), (ownInFuture c) → ¬presentAsSpirit c) → (∀ (c : C), (reconciledInItself c)
+      → (ascribesToOther c) → (otherInPast c) ∧ (ownInFuture c) ∧ ¬presentAsSpirit c) := by
+  intro C reconciledInItself ascribesToOther recognizesInOwnAct otherInPast ownInFuture presentAsSpirit attribution prospect present c unity other
+  obtain ⟨missed,past⟩ := attribution c other
+  have future := prospect c unity missed
+  exact ⟨past,future,present c future⟩
 
-/-- A quotient that identifies opposites can preserve their shared
-properties, never a predicate distinguishing them as opposites. -/
-theorem opposed {way : X → Y} {good : X → Prop} {a b : X}
-    (same : way a = way b) (ga : good a) (ngb : ¬ good b) :
-    (¬ Expresses way good) ∧
-      ∀ p, Expresses way p → (p a ↔ p b) := by
-  refine ⟨lost_distinction same ga ngb,?_⟩
-  intro p e
-  exact ⟨expresses_iff.mp e a b same,expresses_iff.mp e b a same.symm⟩
+/-- VIII, ¶¶789–793, GW 9, 422–425. Hegel recalls the object as immediate thing, as relation
+and as essence. In paragraph 793 these determinations recur within reconciliation. The
+transition from recognizing another to knowing the individual self in the other, and the
+further significance of this knowing for both, are separate premises in this reading. -/
+theorem forgivenessAndTheUnityOfTheMoments :
+    ∀ (A : Type) (confesses givesUpDeed pardons givesUpJudgment recognizes knowsSelf
+      knowsUniversal existenceAsKnowing : A → A → Prop) (a b : A), (∀ (x y : A), (confesses x y) →
+      (givesUpDeed x y)) → (∀ (y x : A), (pardons y x) → (givesUpJudgment y x)) → (∀ (x y : A),
+      (givesUpDeed x y) → (givesUpJudgment y x) → (recognizes x y) ∧ (recognizes y x)) → (∀ (x y :
+      A), (givesUpDeed x y) → (givesUpJudgment y x) → (existenceAsKnowing x y)) → (∀ (x y : A),
+      (recognizes x y) → (knowsSelf x y)) → (∀ (x y : A), (knowsSelf x y) → (knowsSelf y x) →
+      (knowsUniversal x y)) → (confesses a b) → (pardons b a) → (existenceAsKnowing a b) ∧
+      ((knowsSelf a b) ∧ (knowsSelf b a)) ∧ ((knowsUniversal a b) ∧ (knowsUniversal b a)) := by
+  intro A confesses givesUpDeed pardons givesUpJudgment recognizes knowsSelf knowsUniversal existenceAsKnowing a b release forgive together immediate individual universal avow pardon
+  have accord := theWordOfReconciliation A confesses givesUpDeed pardons givesUpJudgment recognizes release forgive together a b avow pardon
+  obtain ⟨one,other,forward,backward⟩ := accord
+  have x := individual a b forward
+  have y := individual b a backward
+  exact ⟨immediate a b one other,⟨x,y⟩,universal a b x y,universal b a y x⟩
 
-/- VII C to VIII. The same report of past and promised resolution
-can accompany opposite current responses. -/
-theorem distant_resolution :
-    ∃ story : Bool → Bool × Bool, ∃ now : Bool → Prop,
-      (∀ x, story x = (true,true)) ∧ ¬ Expresses story now ∧
-      Expresses (fun x => (story x,now x)) now := by
-  refine ⟨fun _ => (true,true), fun x => x = true,fun _ => rfl,?_,
-    ⟨fun y => y.2,fun _ => Iff.rfl⟩⟩
-  exact lost_distinction (a := true) (b := false) rfl rfl Bool.false_ne_true
+/-- VIII, ¶¶805–806, GW 9, 431–433. Hegel says that existing spirit is neither richer nor
+poorer in content than science. Each abstract moment has a corresponding shape of appearing
+spirit. The inference isolates the direction from the moments of science to those shapes. -/
+theorem aShapeForEachMomentOfScience :
+    ∀ (M F C : Type) (moment : M → Prop) (corresponds : M → F → Prop) (content : M → C → Prop)
+      (appears : F → C → Prop), (∀ (m : M), (moment m) → (∃ (f : F), (corresponds m f))) → (∀ (m :
+      M) (f : F) (c : C), (corresponds m f) → (content m c) → (appears f c)) → (∀ (c : C), (∃ (m :
+      M), (moment m) ∧ (content m c)) → (∃ (f : F), (appears f c))) := by
+  intro M F C moment corresponds content appears shape expression c h
+  obtain ⟨m,part,has⟩ := h
+  obtain ⟨f,relation⟩ := shape m part
+  exact ⟨f,expression m f c relation has⟩
 
-/-- VIII. Knowing every determination is stronger than completeness
-of the collection as viewed by the analyst. -/
-theorem several_standpoints (a b : A) (ne : a ≠ b) :
-    ∃ knows : A → A → Prop, (∀ x, ∃ who, knows who x) ∧
-      ¬ (∃ who, ∀ x, knows who x) := by
-  refine ⟨Eq,fun x => ⟨x,rfl⟩,?_⟩
-  rintro ⟨who,h⟩
-  exact ne ((h a).symm.trans (h b))
-
-/-- All one-place occurrence queries, even taken together, can fail
-to distinguish a change of order. This is a limit of Retains,
-not a limit of the ordered organisation of the history. -/
-theorem transposed (a b stop : X) (s : X → Y) :
-    let forward : History X := ⟨[a,b],stop⟩
-    let swapped : History X := ⟨[b,a],stop⟩
-    (∀ p, Retains p forward ↔ Retains p swapped) ∧
-      (organise s forward = organise s swapped ↔ s a = s b) := by
-  dsimp
-  constructor
-  · intro p
-    have flip : ∀ u v : X,
-        Retains p ⟨[u,v],stop⟩ → Retains p ⟨[v,u],stop⟩ := by
-      intro u v h
-      rcases h with endp | ⟨x,mem,px⟩
-      · exact Or.inl endp
-      · refine Or.inr ⟨x,?_,px⟩
-        change x ∈ [u,v] at mem
-        change x ∈ [v,u]
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at mem ⊢
-        exact mem.symm
-    exact ⟨flip a b, flip b a⟩
-  · constructor
-    · intro h
-      have eq : [s a,s b] = [s b,s a] := congrArg History.earlier h
-      exact (List.cons.inj eq).1
-    · intro h
-      simp [organise,h]
-
-/-- Exact recovery of full input histories from the pointwise
-organisation is equivalent to distinguishability at each occurrence. -/
-theorem full_recovery (s : X → Y) :
-    (∀ u v, organise s u = organise s v → u = v) ↔
-      (∀ x y, s x = s y → x = y) := by
-  constructor
-  · intro all x y same
-    exact congrArg History.result (all ⟨[],x⟩ ⟨[],y⟩
-      (congrArg (fun t => History.mk [] t) same))
-  · intro one
-    have entry : ∀ l m : List X, l.map s = m.map s → l = m := by
-      intro l
-      induction l with
-      | nil =>
-        intro m h
-        cases m
-        · rfl
-        · contradiction
-      | cons a t ih =>
-        intro m h
-        cases m with
-        | nil => contradiction
-        | cons b u =>
-          have both := List.cons.inj h
-          rw [one a b both.1, ih u both.2]
-    rintro ⟨l,x⟩ ⟨m,y⟩ h
-    have first : l.map s = m.map s := congrArg History.earlier h
-    have last : s x = s y := congrArg History.result h
-    rw [entry l m first, one x y last]
+/-- VIII, ¶808, GW 9, 433–434. The previous existence, born anew out of knowing, is a new
+world and shape of spirit. The appearance of beginning entirely afresh is compatible with
+inheriting the world of one's predecessor. The premise about the higher beginning follows
+Hegel's description of recollection as the higher form of substance. -/
+theorem beginningAnewInRecollection :
+    ∀ (S F : Type) (knowsSubstance returns : S → Prop) (inhabits leaves entrusts preserved : S → F
+      → Prop) (succeeds inherits : S → S → Prop) (startsAnew higher : S → Prop), (∀ (s : S),
+      (knowsSubstance s) → (returns s)) → (∀ (s : S) (f : F), (returns s) → (inhabits s f) →
+      (leaves s f) ∧ (entrusts s f)) → (∀ (s : S) (f : F), (entrusts s f) → (preserved s f)) → (∀
+      (s t : S) (f : F), (succeeds t s) → (leaves s f) → (preserved s f) → (inherits t s) ∧
+      (startsAnew t)) → (∀ (s t : S), (inherits t s) → (startsAnew t) → (higher t)) → (∀ (s t : S)
+      (f : F), (knowsSubstance s) → (inhabits s f) → (succeeds t s) → (inherits t s) ∧ (startsAnew
+      t) ∧ (higher t)) := by
+  intro S F knowsSubstance returns inhabits leaves entrusts preserved succeeds inherits startsAnew higher knowing movement memory successor formation s t f complete here after
+  obtain ⟨left,kept⟩ := theVanishedExistencePreserved S F knowsSubstance returns inhabits leaves entrusts preserved knowing movement memory s f complete here
+  obtain ⟨received,fresh⟩ := successor s t f after left kept
+  exact ⟨received,fresh,formation s t received fresh⟩
 
 end PhilosophyLean.Spirit.Passage
 
@@ -6842,75 +7139,101 @@ theorem whatTheMiddleSaysToEach :
   obtain ⟨toU,toI⟩ := message m h
   exact ⟨m,h,toU,toI,insight m i reconciliation h toI,insight m u renunciation h toU⟩
 
-/- 132–134. Instantaneous assurances and the path they leave behind. -/
-theorem twoCertainties {p : X → Prop} {first last : X} (old : p first) (new : ¬ p last) :
-    ¬ Expresses History.result (Retains p) ∧
-    ¬ ∃ verdict : X → Bool, (∀ x, p x → verdict x = true) ∧
-      (∀ x, ¬ p x → verdict x = false) ∧ (∀ x y, verdict x = verdict y) := by
-  refine ⟨result_without_becoming old new, ?_⟩
-  rintro ⟨rule,h,k,c⟩
-  have clash : true = false :=
-    (h first old).symm.trans ((c first last).trans (k last new))
-  exact Bool.noConfusion clash
+/-- V, ¶¶233–234, GW 9, 133–134. Reason appeals to the self-consciousness of each
+consciousness. Hegel points out that the appeal also sanctions the certainty of an other. The
+reflection out of this opposed certainty is precisely the path omitted when idealism begins
+with its assertion. -/
+theorem immediacyOfTheTwoAssurances :
+    ∀ (C : Type) (immediate warranted : C → Prop) (i other : C), i ≠ other → (immediate i) →
+      (immediate other) → (∀ (c : C), (immediate c) → (warranted c)) → (warranted i) ∧ (warranted
+      other) ∧ ¬(∀ (c : C), (warranted c) → c = i) := by
+  intro C immediate warranted i other distinct own alien appeal
+  have h := appeal other alien
+  exact ⟨appeal i own,h,fun only => distinct (only other h).symm⟩
 
-/- 135–138. Fixed ownership cannot supply the missing differences. -/
-theorem abstractMine (mine : X → Y) (same : ∀ x y, mine x = mine y)
-    (detail : X → Z) :
-    (∃ obtainDetail : Y → Z, ∀ x, obtainDetail (mine x) = detail x) →
-    ∀ a b, detail a = detail b := by
-  intro read a b
-  exact ((read.choose_spec a).symm.trans (congrArg read.choose (same a b))).trans
-    (read.choose_spec b)
+/-- V, ¶¶238–239, GW 9, 136–137. The empty idealism of paragraph 238 claims to have exhibited
+complete reality by calling things sensations or representations. Their manifold first enters
+through an alien impulse. Hegel uses that dependence to explain why this idealism must also be
+absolute empiricism. -/
+theorem contentOfTheEmptyMine :
+    ∀ (C S : Type) (differentiated derivesFromI : C → Prop) (requires : C → S → Prop) (foreign : S
+      → Prop), (∃ (c : C), (differentiated c)) → (∀ (c : C), (differentiated c) → (∃ (s : S),
+      (requires c s) ∧ (foreign s))) → (∀ (c : C) (s : S), (derivesFromI c) → (requires c s) →
+      ¬foreign s) → (∃ (c : C) (s : S), (differentiated c) ∧ (requires c s) ∧ (foreign s) ∧
+      ¬derivesFromI c) ∧ ¬(∀ (c : C), (differentiated c) → (derivesFromI c)) := by
+  intro C S differentiated derivesFromI requires foreign someContent impulse alone
+  obtain ⟨c,h⟩ := someContent
+  obtain ⟨s,needs,alien⟩ := impulse c h
+  have limit : ¬ derivesFromI c := fun origin => alone c s origin needs alien
+  exact ⟨⟨c,s,h,needs,alien,limit⟩,fun all => limit (all c h)⟩
 
-/- 139–142. Exhaustively separating the initial kinds need not mean
-tracking them across the things' own relations. -/
-theorem changingMark :
-    ∃ mark : Bool → Bool → Bool,
-      (∀ a b, mark false a = mark false b ↔ a = b) ∧
-      (∀ a, mark true a ≠ mark false a) ∧
-      ¬ ∃ read : Bool → Bool, ∀ c a, read (mark c a) = a := by
-  refine ⟨fun c a => if c then !a else a, by decide, by decide, ?_⟩
-  rintro ⟨read,h⟩
-  have e : false = true := (h false false).symm.trans (h true true)
-  contradiction
+/-- V A a, ¶¶246–248, GW 9, 140–142. Hegel asks what distinguishes things in their own right.
+In the transitions encountered in the natural kinds, observation finds joined what it had
+taken to be separate and separate what it had reckoned together. Both reports concern the
+classification already made. -/
+theorem transitionsAmongMarks :
+    ∀ (M O : Type) (separated grouped : M → M → Prop) (bears : O → M → Prop) (fixed : Prop), (∃ (a
+      b : M) (x : O), (separated a b) ∧ (bears x a) ∧ (bears x b)) → (∃ (c d : M) (y : O),
+      (grouped c d) ∧ (bears y c) ∧ ¬bears y d) → (fixed → (∀ (a b : M) (x : O), (separated a b) →
+      (bears x a) → ¬bears x b) ∧ (∀ (c d : M) (y : O), (grouped c d) → (bears y c) → (bears y
+      d))) → ¬(∀ (a b : M) (x : O), (separated a b) → (bears x a) → ¬bears x b) ∧ ¬(∀ (c d : M) (y
+      : O), (grouped c d) → (bears y c) → (bears y d)) ∧ ¬fixed := by
+  intro M O separated grouped bears fixed together apart full
+  obtain ⟨a,b,x,h,ha,hb⟩ := together
+  obtain ⟨c,d,y,k,hc,hd⟩ := apart
+  have clash := fun (f : ∀ a b x, separated a b → bears x a → ¬ bears x b) => f a b x h ha hb
+  have gap := fun (g : ∀ c d y, grouped c d → bears y c → bears y d) => hd (g c d y k hc)
+  exact ⟨clash,gap,fun valid => clash (full valid).1⟩
 
-/- 143–146. A material can change roles while the opposition within each
-trial remains exact. This is a test of relative predication. -/
-theorem changingPoles (pole : X → Y → Bool) (opposite : X → X)
-    (paired : ∀ x y, pole (opposite x) y = !(pole x y))
-    {x : X} {u v : Y} (switch : pole x u ≠ pole x v) :
-    (∀ y, pole (opposite x) y ≠ pole x y) ∧
-    ¬ ∃ fixed : X → Bool, ∀ a y, fixed a = pole a y := by
-  constructor
-  · intro y
-    rw [paired]
-    cases pole x y <;> decide
-  · rintro ⟨fixed,h⟩
-    exact switch ((h x u).symm.trans (h x v))
+/-- V A a, ¶251, GW 9, 143–144. The observation of what happens under varying circumstances
+has the inner significance of finding the pure conditions of the law. The names glass
+electricity and resin electricity record an initial appearance from which Hegel says the two
+moments are freed. -/
+theorem electricityReleasedFromItsMaterial :
+    ∀ (P K : Type) (moment purified : P → Prop) (firstAppearsIn tiedTo : P → K → Prop) (positive
+      negative : P) (glass resin : K), (moment positive) → (moment negative) → (firstAppearsIn
+      positive glass) → (firstAppearsIn negative resin) → (∀ (p : P), (moment p) → (purified p)) →
+      (∀ (p : P) (k : K), (purified p) → ¬tiedTo p k) → ((firstAppearsIn positive glass) ∧ ¬tiedTo
+      positive glass) ∧ ((firstAppearsIn negative resin) ∧ ¬tiedTo negative resin) ∧ ¬(∃ (k : K),
+      (tiedTo positive k) ∨ (tiedTo negative k)) := by
+  intro P K moment purified firstAppearsIn tiedTo positive negative glass resin pos neg initialP initialN experiment free
+  have p := fun k => free positive k (experiment positive pos)
+  have n := fun k => free negative k (experiment negative neg)
+  refine ⟨⟨initialP,p glass⟩,⟨initialN,n resin⟩,?_⟩
+  rintro ⟨k,h⟩
+  exact h.elim (p k) (n k)
 
-/- 146–149. Two actions may restore the same living form. Distinguish
-preservation along every admissible path from the recovery of the action. -/
-def process (step : X → A → X) (x : X) : List A → X
-  | [] => x
-  | a :: rest => process step (step x a) rest
+/-- V A a, ¶¶254–257, GW 9, 145–147. Hegel distinguishes the organic unity that binds its
+determinations from a thing that loses itself in its relation to the other. Self-maintenance
+makes the result also the first term of the process. What the organism produces is already
+there. -/
+theorem organismAsItsOwnEnd :
+    ∀ (O E : Type) (organic : O → Prop) (acts maintains begins results realizesItself : O → E →
+      Prop), (∀ (x : O) (e : E), (organic x) → (acts x e) → (maintains x e)) → (∀ (x : O) (e : E),
+      (maintains x e) → (begins x e) ∧ (results x e)) → (∀ (x : O) (e : E), (begins x e) →
+      (results x e) → (realizesItself x e)) → (∀ (x : O) (e : E), (organic x) → (acts x e) →
+      (begins x e) ∧ (results x e) ∧ (realizesItself x e)) := by
+  intro O E organic acts maintains begins results realizesItself preservation terms purpose x e life act
+  obtain ⟨first,last⟩ := terms x e (preservation x e life act)
+  exact ⟨first,last,purpose x e first last⟩
 
-theorem throughActivity (step : X → A → X) (form : X → Y) :
-    (∀ x a, form (step x a) = form x) ↔
-    ∀ x actions, form (process step x actions) = form x := by
-  constructor
-  · intro one x actions
-    induction actions generalizing x with
-    | nil => rfl
-    | cons a l ih => exact (ih (step x a)).trans (one x a)
-  · exact fun all x a => all x [a]
-
-theorem concealedActivity (step : X → A → X) (form : X → Y)
-    (one : ∀ x a, form (step x a) = form x)
-    {a b : A} (ne : a ≠ b) (x : X) :
-    ¬ ∃ read : Y → A, ∀ act, read (form (process step x [act])) = act := by
-  have h := (throughActivity step form).mp one x
-  exact observation_limit (sign := fun act => form (process step x [act]))
-    (act := id) ((h [a]).trans (h [b]).symm) ne
+/-- V A a, ¶¶258–260, GW 9, 147–149. Paragraph 259 says that the return into itself can be
+observed. The observer separates what is seen from the concept of purpose and takes the
+activity to be indifferent to its result. The first three premises retain the account of self-
+maintenance. -/
+theorem purposeInWhatIsObserved :
+    ∀ (O E : Type) (organic : O → Prop) (acts maintains begins results realizesItself
+      observesMaintenance putsEndOutside graspsEndWithin : O → E → Prop), (∀ (x : O) (e : E),
+      (organic x) → (acts x e) → (maintains x e)) → (∀ (x : O) (e : E), (maintains x e) → (begins
+      x e) ∧ (results x e)) → (∀ (x : O) (e : E), (begins x e) → (results x e) → (realizesItself x
+      e)) → (∀ (x : O) (e : E), (observesMaintenance x e) → (putsEndOutside x e)) → (∀ (x : O) (e
+      : E), (putsEndOutside x e) → ¬graspsEndWithin x e) → (∃ (x : O) (e : E), (organic x) ∧ (acts
+      x e) ∧ (observesMaintenance x e)) → (∃ (x : O) (e : E), (observesMaintenance x e) ∧
+      (realizesItself x e) ∧ ¬graspsEndWithin x e) := by
+  intro O E organic acts maintains begins results realizesItself observesMaintenance putsEndOutside graspsEndWithin preservation terms purpose projects misses seen
+  obtain ⟨x,e,life,act,observed⟩ := seen
+  have reached := organismAsItsOwnEnd O E organic acts maintains begins results realizesItself preservation terms purpose x e life act
+  exact ⟨x,e,observed,reached.2.2,misses x e (projects x e observed)⟩
 
 end PhilosophyLean.Spirit.Devotion
 

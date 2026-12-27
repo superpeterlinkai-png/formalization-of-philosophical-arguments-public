@@ -32,7 +32,6 @@ theorem unimagined_option {Q : Type} (issue : Q → A → Prop)
     ¬ opinion q ∧ ¬ grounds q :=
   ⟨fun h => unseen (view q h a involved), fun h => unseen (reason q h a involved)⟩
 
-
 /-! ## II. Virtual Selves, pp. 18–20
 维勒曼提到垃圾消息也能让人看懂，继而考察回信者怎样显出自己
 正在和对方谋求相互理解。相邻章节也用 Tracks 标明逐项符合。 -/
@@ -130,108 +129,111 @@ theorem invention_changes_frame (before after : A → Prop) (newAct : A)
   have ne : a ≠ newAct := fun eq => missing (eq ▸ ha)
   exact ⟨⟨kept a ha, added, ne⟩, missing_alternative before newAct missing a⟩
 
+/-- V, pp. 88–89. The perspective is that of Velleman speaking as a resident of Greenwich
+Village. His attribution of this force to scholarship supplies the major premise. The example
+involves no numerical criterion for being widely cited. -/
+theorem widelyCitedScholars :
+    ∀ (P : Type) (widelyCited reasonToAdmire : P → Prop) (arendt anscombe : P), (∀ (p : P),
+      (widelyCited p) → (reasonToAdmire p)) → (widelyCited arendt) → (widelyCited anscombe) →
+      (reasonToAdmire arendt) ∧ (reasonToAdmire anscombe) := by
+  intro P widelyCited reasonToAdmire arendt anscombe localForce first second
+  exact ⟨localForce arendt first,localForce anscombe second⟩
 
+/-- V, pp. 93–94 and nn. 17–19. The quantifier ranges over possible practical frames and the
+dependence on sociality holds separately within each. Page 93 note 18 sets epistemic norms
+aside. -/
+theorem normsOperativeWithinEachPerspective :
+    ∀ (C : Type) (frame social interpretEachOther asReader asRead charity generosity : C → Prop),
+      (∀ (c : C), (frame c) → (social c)) → (∀ (c : C), (social c) → (interpretEachOther c)) → (∀
+      (c : C), (interpretEachOther c) → (asReader c) ∧ (asRead c)) → (∀ (c : C), (asReader c) →
+      (charity c)) → (∀ (c : C), (asRead c) → (generosity c)) → ∀ (c : C), (frame c) → (charity c)
+      ∧ (generosity c) := by
+  intro C frame social interpretEachOther asReader asRead charity generosity needs connection roles first other c existsHere
+  obtain ⟨reads,read⟩ := roles c (connection c (needs c existsHere))
+  exact ⟨first c reads,other c read⟩
 
+/-- V, pp. 79–81. The example states a target for an explanation. Membership determines the
+first argument of the relation. The fact and the descriptions of the proposed actions do not
+have a membership clause added to them. -/
+theorem needingShelter :
+    ∀ (C F A : Type) (favours : C → F → A → Prop) (m k : C) (shelter : F) (leanTo hut : A), leanTo
+      ≠ hut → (favours m shelter leanTo) → (favours k shelter hut) → ∃ (f : F) (u v : A), (favours
+      m f u) ∧ (favours k f v) ∧ u ≠ v := by
+  intro C F A favours m k shelter leanTo hut different one other
+  exact ⟨shelter,leanTo,hut,one,other,different⟩
 
-/-! ## V. Foundations for Moral Relativism, pp. 84–94
-“广受引证”与“当地人通常钦佩学者”分别占据对象特征与解释框架的位置。
-只对书中钦佩学者的常规例子给出条件分析。把解释中起作用的考虑视为
-有规范分量的理由是作者在 pp. 89–90 提出的解释假说。 -/
+/-- V, pp. 95–96. The existence and salience conditions correspond to Velleman’s repeated
+qualifications on page 96. The final link concerns the benefit of doing this job together. The
+broader tendency of mores is a further conjecture. -/
+theorem aSalientLevelOfEffort :
+    ∀ (E : Type) (worksWithoutStrain preferred salient coordinate benefit : E → Prop), (∀ (e : E),
+      (worksWithoutStrain e) → (preferred e)) → (∀ (e : E), (preferred e) → (salient e)) → (∀ (e :
+      E), (salient e) → (coordinate e)) → (∀ (e : E), (worksWithoutStrain e) → (coordinate e) →
+      (benefit e)) → (∃ (e : E), (worksWithoutStrain e)) → ∃ (e : E), (preferred e) ∧ (salient e)
+      ∧ (coordinate e) ∧ (benefit e) := by
+  intro E worksWithoutStrain preferred salient coordinate benefit attractive standsOut converge effective available
+  obtain ⟨e,fits⟩ := available
+  have both := attractive e fits
+  have clear := standsOut e both
+  have together := converge e clear
+  exact ⟨e,both,clear,together,effective e fits together⟩
 
-inductive Consideration where
-  | cited | othersAdmire
-  deriving DecidableEq
+/-- V, pp. 81–83. Page 82 compares considering the fact from within the perspective to feeling
+the weight of the rock in one’s hand. The role of consideration is a premise of the account. A
+report about another perspective does not supply occupancy. -/
+theorem guidedFromAPerspective :
+    ∀ (P F A : Type) (weight : P → F → A → Prop) (occupies : P → Prop) (considers : F → Prop)
+      (guided : F → A → Prop), (∀ (p : P) (f : F) (a : A), (occupies p) → (weight p f a) →
+      (considers f) → (guided f a)) → ∀ (f : F) (a : A), (∃ (p : P), (occupies p) ∧ (weight p f
+      a)) → (considers f) → (guided f a) := by
+  intro P F A weight occupies considers guided directs f a place think
+  obtain ⟨p,here,force⟩ := place
+  exact directs p f a here force think
 
-structure Outlook where
-  appreciatesScholarship : Bool
-  canInterpret : Nat → Prop
+/-- V, pp. 83–85. This starts from the specific account introduced at the end of page 83 as
+speculative sociology. The predicates concern requirements of interaction. Success in any
+particular exchange is left open. -/
+theorem socialityAndInterpretation :
+    ∀ (P : Type) (social interpretEachOther interprets interpretable : P → Prop), (∀ (p : P),
+      (social p) → (interpretEachOther p)) → (∀ (p : P), (interpretEachOther p) → (interprets p) ∧
+      (interpretable p)) → ∀ (p : P), (social p) → (interprets p) ∧ (interpretable p) := by
+  intro P social interpretEachOther interprets interpretable requires roles p drive
+  exact roles p (requires p drive)
 
-def supportsAdmiration (o : Outlook) (c : Consideration) : Prop :=
-  o.appreciatesScholarship = true ∧ c = .cited
+/-- V, pp. 84–85, 93–94. Velleman invokes charity to get a first reading in time and describes
+generosity as responding in ways others can read in the same spirit. He names the two together
+on pages 93–94. -/
+theorem charityAndGenerosity :
+    ∀ (P : Type) (social interpretEachOther interprets interpretable charity generosity : P →
+      Prop), (∀ (p : P), (social p) → (interpretEachOther p)) → (∀ (p : P), (interpretEachOther p)
+      → (interprets p) ∧ (interpretable p)) → (∀ (p : P), (interprets p) → (charity p)) → (∀ (p :
+      P), (interpretable p) → (generosity p)) → ∀ (p : P), (social p) → (charity p) ∧ (generosity
+      p) := by
+  intro P social interpretEachOther interprets interpretable charity generosity needed roles read respond p drive
+  have both := socialityAndInterpretation P social interpretEachOther interprets interpretable needed roles p drive
+  exact ⟨read p both.1,respond p both.2⟩
 
-theorem local_reason (o u : Outlook) (yes : o.appreciatesScholarship = true)
-    (no : u.appreciatesScholarship = false) :
-    supportsAdmiration o .cited ∧ ¬ supportsAdmiration o .othersAdmire ∧
-    ¬ supportsAdmiration u .cited := by
-  refine ⟨⟨yes,rfl⟩,fun h => Consideration.noConfusion h.2,?_⟩
-  intro h
-  exact Bool.noConfusion (no.symm.trans h.1)
+/-- V, p. 98 and n. 24. The first argument fixes the way of life already in place. The change
+is considered from there. Note 24 expressly sets revolutionary change apart. -/
+theorem interpretableFromTheStart :
+    ∀ (L F : Type) (reason : L → F → L → Prop) (intelligible : L → F → L → Prop), (∀ (l m : L) (f
+      : F), (reason l f m) → (intelligible l f m)) → ∀ (l m : L), (∃ (f : F), (reason l f m)) → ∃
+      (f : F), (reason l f m) ∧ (intelligible l f m) := by
+  intro L F reason intelligible needed l m available
+  obtain ⟨f,basis⟩ := available
+  exact ⟨f,basis,needed l m f basis⟩
 
-/-- pp. 93–94。每处都有当地依据，与存在一项处境无关的共同依据，量词顺序不同。
-    后者只是普遍性的必要检验。即使同一依据处处奏效，其独立性仍需另证。 -/
-theorem local_grounds :
-    ∃ ground : Bool → Bool → Prop, (∀ f, ∃ g, ground f g) ∧ ¬ (∃ g, ∀ f, ground f g) := by
-  refine ⟨fun f g => f = g, fun f => ⟨f,rfl⟩, ?_⟩
-  rintro ⟨g,h⟩
-  exact Bool.noConfusion ((h false).trans (h true).symm)
-
-/-! pp. 97–98。用可相互解读的情境集的真包含表示一种可比较的改进。
-模型只比较可解释性单向扩张的情形，尚未给有得有失的改变排序。
-Change 保留在出发处可理解的改革这项约束。 -/
-
-def Improves (o u : Outlook) : Prop :=
-  (∀ n, o.canInterpret n → u.canInterpret n) ∧
-  ∃ n, u.canInterpret n ∧ ¬ o.canInterpret n
-
-def Change (allowed : Outlook → Outlook → Prop) (o u : Outlook) : Prop :=
-  allowed o u ∧ Improves o u
-
-theorem improvement_trans {o u v : Outlook} (a : Improves o u) (b : Improves u v) :
-    Improves o v := by
-  obtain ⟨n,hn,missing⟩ := a.2
-  exact ⟨fun i h => b.1 i (a.1 i h),n,b.1 n hn,missing⟩
-
-inductive Journey (allowed : Outlook → Outlook → Prop) : Outlook → Outlook → Prop where
-  | step {o u} : Change allowed o u → Journey allowed o u
-  | more {o u v} : Journey allowed o u → Change allowed u v → Journey allowed o v
-
-theorem path_improves {allowed : Outlook → Outlook → Prop} {o u : Outlook}
-    (j : Journey allowed o u) : Improves o u := by
-  induction j with
-  | step h => exact h.2
-  | more _ h ih => exact improvement_trans ih h.2
-
-/-- 一个假设性的变迁规则。既有的钦佩标准不在此次改革范围内。 -/
-def preservesPractice (o u : Outlook) : Prop :=
-  o.appreciatesScholarship = u.appreciatesScholarship
-
-def stage (values : Bool) (n : Nat) : Outlook := ⟨values, fun i => i < n⟩
-
-theorem next_stage (b : Bool) (n : Nat) :
-    Change preservesPractice (stage b n) (stage b (n+1)) :=
-  ⟨rfl,fun _ h => Nat.lt_succ_of_lt h,n,Nat.lt_succ_self n,Nat.lt_irrefl n⟩
-
-theorem iterated_change (b : Bool) (n : Nat) :
-    Journey preservesPractice (stage b 0) (stage b (n+1)) := by
-  induction n with
-  | zero => exact .step (next_stage b 0)
-  | succ n ih => exact .more ih (next_stage b (n+1))
-
-theorem path_preserves {o u : Outlook} (j : Journey preservesPractice o u) :
-    preservesPractice o u := by
-  induction j with
-  | step h => exact h.1
-  | more _ h ih => exact Eq.trans ih h.1
-
-theorem no_shared_destination (u : Outlook)
-    (j : Journey preservesPractice (stage true 0) u) :
-    ¬ Journey preservesPractice (stage false 0) u := by
-  intro k
-  have conflict : true = false := Eq.trans (path_preserves j) (Eq.symm (path_preserves k))
-  exact Bool.noConfusion conflict
-
-/-- 孤立的两种生活方式即便有同一功能也可停留在原地。
-    这给第 VII 章“共有功能”到“仍可改善”之间画出缺少的条件。 -/
-theorem common_function_no_room :
-    ∃ o u : Outlook, o.appreciatesScholarship ≠ u.appreciatesScholarship ∧
-      (∀ i, o.canInterpret i ↔ u.canInterpret i) ∧
-      ¬ (∃ v, Improves o v) ∧ ¬ (∃ v, Improves u v) := by
-  refine ⟨⟨true,fun _ => True⟩,⟨false,fun _ => True⟩,by decide,
-    fun _ => Iff.rfl,?_,?_⟩
-  · rintro ⟨_,_,_,_,missing⟩
-    exact missing True.intro
-  · rintro ⟨_,_,_,_,missing⟩
-    exact missing True.intro
+/-- VII, p. 119. The objects are typed separately because Velleman first reads the tale in
+Macbeth’s image and then assesses the attempt to tell it. His initial use of absurd for the
+tale belongs to the image, before his reconstruction of Nagel’s later argument. -/
+theorem theTaleAndItsTelling :
+    ∀ (T A : Type) (tells : A → T → Prop) (signifies : T → Prop) (aspires nonsense ridiculous : A
+      → Prop) (emptyTale : T → Prop) (a : A) (t : T), (tells a t) → (aspires a) → ¬signifies t →
+      (∀ (u : T), ¬signifies u → (emptyTale u)) → (∀ (x : A) (u : T), (tells x u) → ¬signifies u →
+      (nonsense x)) → (∀ (x : A), (aspires x) → (nonsense x) → (ridiculous x)) → (emptyTale t) ∧
+      (ridiculous a) := by
+  intro T A tells signifies aspires nonsense ridiculous emptyTale a t speak aim nothing empty words failure
+  exact ⟨empty t nothing,failure a aim (words a t speak nothing)⟩
 
 /-- VI, p. 109. On p. 109 the sunset and the painting illustrate the reflexive content of
 joint attention. The second perception includes the original viewer as seen by the other. Both
@@ -258,26 +260,20 @@ theorem readingTheLabel :
   have levels := (sharingTheView P X joint seesOther seesAnotherSee content reciprocal p q x h).1
   exact gap.elim (fun missing => missing levels.1) (fun missing => missing levels.2)
 
-/-! ## VII. Life Absurd? Don’t Be Ridiculous, pp. 126–127
-只检验对持续改善的期望是否有对象。相信这种可能并立志追求它足以
-构成道德上的认真，是作者对 Nagel 的答复，不能从路径存在推出信念。 -/
-
-def FurtherProgress (o : Outlook) := ∃ u, Change preservesPractice o u
-
-theorem progress_without_consensus (n : Nat) :
-    let l := stage true (n+1)
-    let r := stage false (n+1)
-    Improves (stage true 0) l ∧ Improves (stage false 0) r ∧
-    (∀ i, l.canInterpret i ↔ r.canInterpret i) ∧
-    FurtherProgress l ∧ FurtherProgress r ∧
-    supportsAdmiration l .cited ∧ ¬ supportsAdmiration r .cited := by
-  have diff := local_reason (stage true (n+1)) (stage false (n+1)) rfl rfl
-  exact ⟨path_improves (iterated_change true n),path_improves (iterated_change false n),
-    fun _ => Iff.rfl, ⟨_,next_stage true (n+1)⟩, ⟨_,next_stage false (n+1)⟩,
-    diff.1,diff.2.2⟩
+/-- VII, p. 127. The text says that the plurality of moralities suggests and may entail a
+common function. Their capacity to develop is another premise. The quantifier for a
+development remains within the one for a present morality. -/
+theorem fromEachExistingMorality :
+    ∀ (M F : Type) (moral : M → Prop) (serves : M → F → Prop) (canDevelop : M → M → Prop) (better
+      : F → M → M → Prop) (f : F), (∀ (m : M), (moral m) → (serves m f)) → (∀ (m : M), (moral m) →
+      (serves m f) → ∃ (n : M), (canDevelop m n) ∧ (serves n f) ∧ (better f n m)) → ∀ (m : M),
+      (moral m) → ∃ (n : M), (serves m f) ∧ (canDevelop m n) ∧ (serves n f) ∧ (better f n m) := by
+  intro M F moral serves canDevelop better f same growth m h
+  have old := same m h
+  obtain ⟨n,fromM,also,more⟩ := growth m h old
+  exact ⟨n,old,fromM,also,more⟩
 
 end PhilosophyLean.Velleman
-
 
 namespace PhilosophyLean.Weatherson
 
@@ -499,8 +495,6 @@ theorem shared_table_closed {ok : (W → Prop) → Prop} {p q r : W → Prop}
   obtain ⟨d,ad,hpq⟩ := h
   exact ⟨d,ad,fun w hw => deduce w (hpq w hw).1 (hpq w hw).2⟩
 
-
-
 /-! ## 5. Inquiry, §§5.1–5.2, pp. 136–138；§§5.5–5.6, pp. 146–149
 同一时刻的知识归属于主体。对他进行中或应当进行的探究统一量化。
 不能用 p 来独立复核 p，和 p 可能为假，是两种不同的批评。 -/
@@ -667,8 +661,6 @@ theorem probability_one_and_dominance (failB failC exception : Nat)
   exact ⟨zero,zc,Nat.eq_zero_of_le_zero (zc ▸ subset),
     beaten_not_best weaker_coin_claim_dominates⟩
 
-
-
 /-! ## 9. Evidence, §§9.2–9.4, pp. 218–223
 表 9.2。人的收益以十分之一效用单位计，解释者的收益仍为 0、1。
 true 表示接受赌约，或把 p 计入证据。未计入时 9 次赢 1、1 次输 100
@@ -818,9 +810,6 @@ theorem both_at_centre (a b : Spot) (knows ok : (Spot → Prop) → Prop)
 
 end PhilosophyLean.Weatherson
 
-
-
-
 namespace PhilosophyLean.Velleman
 
 /-! 2015 年第二增订版，以下用正文页码，PDF 页序加 13。 -/
@@ -850,9 +839,6 @@ theorem shared_theme_without_clash {A Q T : Type} (issue : Q → A → Prop)
   have absent := unimagined_option issue grasp opinion grounds view reason q a involved unseen
   exact ⟨⟨r,own,same.symm⟩,fun eq => absent.1 (eq.symm ▸ own),absent⟩
 
-
-
-
 /-- II, pp. 7–9 and n. 3. On the account of spontaneous play in this chapter, how badly the
 pirate is hurt may still be open after the pretended stabbing. An enactment here means a
 further relevant act such as pretending to die. The original blow is already in the story. -/
@@ -880,93 +866,58 @@ theorem deliberationOnScreen :
   exact ⟨fun all => missing (all x plans),x,y,fun eq => missing (eq.symm ▸ thinks),
     plans,thinks,aware⟩
 
-/-! V，页 83–87。将初步解读理想化为对一组日常场合的预测。
-两人都能准确解读同一位交往者。若两人分别以自己的态度为默认读法，
-在两套例外清单以外，自己的态度必须相合。清单有多小须另给材料。 -/
-theorem ordinary_attitudes_align {Occasion Attitude : Type}
-    (other left right readL readR : Occasion → Attitude)
-    (exceptL exceptR : Occasion → Prop)
-    (successL : Tracks other readL) (successR : Tracks other readR)
-    (defaultL : ∀ x, ¬ exceptL x → readL x = left x)
-    (defaultR : ∀ x, ¬ exceptR x → readR x = right x) :
-    ∀ x, ¬ (exceptL x ∨ exceptR x) → left x = right x := by
-  intro x hx
-  exact (defaultL x (fun h => hx (.inl h))).symm.trans
-    ((successL x).trans ((successR x).symm.trans (defaultR x (fun h => hx (.inr h)))))
+/-- V, pp. 84–85. The predicate fits is restricted to cases where charity works as Velleman
+describes. The result concerns the attitudes supporting these successful readings. Page 85
+allows for eccentricities. -/
+theorem beingUnderstoodOnTheFly :
+    ∀ (P A : Type) (startsFrom holds : P → A → Prop) (fits : P → P → A → Prop), (∀ (p q : P) (a :
+      A), (fits p q a) → (startsFrom p a) ∧ (holds q a)) → (∀ (p : P) (a : A), (startsFrom p a) →
+      (holds p a)) → ∀ (p q : P) (a : A), (fits p q a) → (holds p a) ∧ (holds q a) := by
+  intro P A startsFrom holds fits fitsHere own p q a success
+  have shared := fitsHere p q a success
+  exact ⟨own p a shared.1,shared.2⟩
 
-/-- V，页 84–87。彼此熟悉相反的反应方式时，用反向读法就能互相预测。
-这检验即时理解本身能否迫使态度相同。 -/
-theorem opposite_defaults_interpretable :
-    ∃ (left right : Bool → Bool) (read : Bool → Bool),
-      Tracks right (read ∘ left) ∧ Tracks left (read ∘ right) ∧
-      ∀ x, left x ≠ right x := by
-  refine ⟨id,Bool.not,Bool.not,fun _ => rfl,?_,?_⟩
-  · intro x
-    cases x <;> rfl
-  · intro x
-    cases x <;> decide
+/-- V, pp. 86–87. The subject says that they are serious. Velleman is concerned with
+recognizing the way those very words are said. He then discusses matters about which
+seriousness is a recognized default. -/
+theorem whenSeriousnessIsRecognized :
+    ∀ (U : Type) (declares readSeriously helps : U → Prop), (∀ (u : U), (declares u) → (helps u) →
+      (readSeriously u)) → ∀ (u : U), (declares u) → ¬readSeriously u → ¬helps u := by
+  intro U declares readSeriously helps only u says misses effective
+  exact misses (only u says effective)
 
-/-- V，页 87–91。区分对某特征的常规解读与它作为初步理由的效力。
-两个依赖模型只表示解释次序。常态下，两种模型都沿用原有的地方实例。
-考察单独替换解读方式时，第一种让理由随解读改变，第二种保留先定理由。
-替换操作是对解释的检验，未断定社群真能独立改变这一项。 -/
-structure ExplanationOrder where
-  reading : Outlook → Consideration → Prop
-  weightGiven : Outlook → Consideration → Prop → Prop
+/-- V, pp. 87–88. These are two of the dissenter’s observations in the imagined community.
+They open the discussion of the community’s ordinary responses. The predicates concern actual
+admiration in the supposition. -/
+theorem theDissenterOnWealth :
+    ∀ (P : Type) (rich poor admired : P → Prop), (∃ (p : P), (rich p) ∧ ¬admired p) → (∃ (p : P),
+      (poor p) ∧ (admired p)) → (∀ (p : P), (poor p) → ¬rich p) → ¬(∀ (p : P), (rich p) → (admired
+      p)) ∧ ¬(∀ (p : P), (admired p) → (rich p)) := by
+  intro P rich poor admired first second apart
+  obtain ⟨p,wealth,lack⟩ := first
+  obtain ⟨q,poverty,respect⟩ := second
+  exact ⟨fun allRich => lack (allRich p wealth),fun onlyRich => apart q poverty (onlyRich q respect)⟩
 
-def observedWeight (m : ExplanationOrder) (o : Outlook) (c : Consideration) : Prop :=
-  m.weightGiven o c (m.reading o c)
+/-- V, pp. 77–79. The equalities encode the identifications available to the traveller in the
+inference from the fully spelled out report. Velleman contrasts what is needed for this
+inference with what it takes to use the direct answer. -/
+theorem theNamedPedestrianAndTheTime :
+    ∀ (P T : Type) (ahead : P → T → Prop) (traveller named : P) (now date : T), (ahead named date)
+      → traveller = named → now = date → (ahead traveller now) := by
+  intro P T ahead traveller named now date report person time
+  rw [person,time]
+  exact report
 
-def readingFirst : ExplanationOrder :=
-  ⟨fun o c => o.appreciatesScholarship = true ∧ c = .cited, fun _ _ r => r⟩
-
-def weightFirst : ExplanationOrder :=
-  ⟨fun o c => supportsAdmiration o c, fun o c _ => supportsAdmiration o c⟩
-
-theorem rival_orders_agree_observationally :
-    (∀ o c, (readingFirst.reading o c ↔ weightFirst.reading o c) ∧
-      (observedWeight readingFirst o c ↔ observedWeight weightFirst o c)) ∧
-    (∃ o u, observedWeight readingFirst o .cited ∧
-      ¬ observedWeight readingFirst o .othersAdmire ∧
-      ¬ observedWeight readingFirst u .cited ∧
-      ¬ readingFirst.weightGiven o .cited (readingFirst.reading u .cited) ∧
-      weightFirst.weightGiven o .cited (weightFirst.reading u .cited)) := by
-  let o := stage true 0
-  let u := stage false 0
-  have h := local_reason o u rfl rfl
-  exact ⟨fun _ _ => ⟨Iff.rfl,Iff.rfl⟩,o,u,h.1,h.2.1,h.2.2,h.2.2,h.1⟩
-
-/-- V，页 77–79。将只知道具名路标事实的听者还可能占据的方位记作 live。
-给定每个方位的唯一正确指令，询问有无一句固定指令在所有尚可能的方位都正确。
-这允许听者有时不知自身方位却恰可照办。 -/
-theorem fixed_report_guides_iff {Position Direction : Type}
-    (live : Position → Prop) (turn : Position → Direction) (somewhere : ∃ p, live p) :
-    (∃ d, ∀ p, live p → turn p = d) ↔
-    (∀ p q, live p → live q → turn p = turn q) := by
-  constructor
-  · rintro ⟨d,h⟩ p q hp hq
-    exact (h p hp).trans (h q hq).symm
-  · intro h
-    obtain ⟨p,hp⟩ := somewhere
-    exact ⟨turn p,fun q hq => h q p hq hp⟩
-
-/-- V，页 95–96。两人须合力采用同一级别才算协调。补设每人单独偏离
-的收益为零。两种协调都能稳定，尽管其中一个结果对两人都更好。
-因此只检验单方偏离的代价还缺少作者强调的共同显著性与选择机制。 -/
-def pairBenefit (own other : Bool) : Nat :=
-  if own = other then (if own then 2 else 1) else 0
-
-theorem coordination_not_selection :
-    (∀ u v : Bool, v ≠ u → pairBenefit v u < pairBenefit u u ∧
-      pairBenefit u v < pairBenefit u u) ∧
-    pairBenefit false false < pairBenefit true true := by
-  constructor
-  · intro u v
-    cases u <;> cases v <;> decide
-  · decide
+/-- V, p. 95 and nn. 20–21. The description follows Velleman’s use of Hume’s rowers on this
+page. The conditions concern the boat and the manner of rowing as described there. -/
+theorem travellingByRowboat :
+    ∀ (T E : Type) (left right : T → E) (forward circles : T → Prop), (∀ (t : T), (left t) ≠
+      (right t) → (circles t)) → (∀ (t : T), (forward t) → ¬circles t) → ∀ (t : T), (forward t) →
+      (left t) = (right t) := by
+  intro T E left right forward circles uneven opposed t going
+  exact Classical.byContradiction fun diff => opposed t going (uneven t diff)
 
 end PhilosophyLean.Velleman
-
 
 namespace PhilosophyLean.Weatherson
 
@@ -1226,38 +1177,26 @@ theorem enactingTheInjuredRole :
   obtain ⟨conduct,reason⟩ := role hurt x actual
   exact ⟨appeal x conduct,reason⟩
 
-/-! III.1，书页 30；V，书页 79、88–91。以“广受引证”本身能提供当地理由
-表示内容完整。另补一个有限或无限异议域、可成立性和自然数分量。
-假设只要有一项成立的反向理由分量至少相等，就不足以决定钦佩。
-原文没有规定分量算法，以下是在这个比较假设下检验缺少的条件。 -/
-def decisiveCitation {D : Type} (o : Outlook) (force : Nat)
-    (relevant : D → Prop) (weight : D → Nat) :=
-  supportsAdmiration o .cited ∧ ¬ ∃ d, relevant d ∧ force ≤ weight d
+/-- V, pp. 87–88. The attitudes reached may concern what one wants in a mentor, takes an
+interest in, or regrets lacking. The claim about where justification has to lead comes from
+Velleman’s account of the imagined discussion. -/
+theorem whereAnExplanationOfDissentLeads :
+    ∀ (D A : Type) (justified : D → Prop) (leadsTo : D → A → Prop) (ordinary : A → Prop), (∀ (d :
+      D), (justified d) → ∃ (a : A), (leadsTo d a) ∧ (ordinary a)) → ∀ (d : D), (∀ (a : A),
+      (leadsTo d a) → ¬ordinary a) → ¬justified d := by
+  intro D A justified leadsTo ordinary requires d none attempt
+  obtain ⟨a,reached,usual⟩ := requires d attempt
+  exact none a reached usual
 
-theorem citationBound {D : Type} (o : Outlook) (ordinary : o.appreciatesScholarship = true)
-    (force : Nat) (relevant : D → Prop) (weight : D → Nat) :
-    decisiveCitation o force relevant weight ↔ ∀ d, relevant d → weight d < force := by
-  constructor
-  · intro h d hd
-    exact Nat.lt_of_not_ge (fun ge => h.2 ⟨d,hd,ge⟩)
-  · intro h
-    refine ⟨⟨ordinary,rfl⟩,?_⟩
-    rintro ⟨d,hd,ge⟩
-    exact Nat.not_lt_of_ge ge (h d hd)
-
-/-- 即使固定同一社群、同一依据、同一项可提的反向考虑，是否有压倒性
-仍取决于比较规则。取任一正分量，两模型都保留这项异议。 -/
-theorem completeYetDefeasible (n : Nat) (pos : 0 < n) :
-    let o := stage true n
-    supportsAdmiration o .cited ∧ ¬ supportsAdmiration o .othersAdmire ∧
-    decisiveCitation o (n+1) (fun _ : Unit => True) (fun _ => n) ∧
-    ¬ decisiveCitation o (n+1) (fun _ : Unit => True) (fun _ => n+n) := by
-  have old := local_reason (stage true n) (stage false n) rfl rfl
-  refine ⟨old.1,old.2.1,⟨old.1,?_⟩,?_⟩
-  · rintro ⟨_,_,h⟩
-    exact Nat.not_succ_le_self n h
-  · intro h
-    exact h.2 ⟨(),True.intro,Nat.add_le_add_left pos n⟩
+/-- V, pp. 88–90. The premises follow Velleman’s reply on page 89. Explaining why scholarship
+counts as a reason within this frame is the further explanatory task he takes up on pages
+89–90. -/
+theorem referenceFrameAndReason :
+    ∀ (F : Type) (isFrame isReason : F → Prop) (admiringScholars scholarship : F), (isFrame
+      admiringScholars) → ¬isReason admiringScholars → (isReason scholarship) → admiringScholars ≠
+      scholarship ∧ ∃ (f : F), (isFrame f) ∧ ¬isReason f := by
+  intro F isFrame isReason admiringScholars scholarship frame background ground
+  exact ⟨fun eq => background (eq.symm ▸ ground),admiringScholars,frame,background⟩
 
 end PhilosophyLean.Velleman
 
@@ -1702,9 +1641,6 @@ theorem readingALectureWell :
   have aloud := carry lecture read first reading
   exact ⟨carry lecture write first composing,aloud,carry read speak aloud clear⟩
 
-/-- A finite alphabet used later for the calculation about new signals. -/
-def directSchema : Schema Bool Bool := ⟨id, id⟩
-
 /-- III, pp. 49–50. To let someone else recognize a particular activity
     I must anticipate their reading of my performance. Only the cues
     I use enter the calculation. Accuracy on those cues is an assumption. -/
@@ -1726,17 +1662,15 @@ theorem private_collapse_breaks_interpretation {A S : Type} (s : Schema A S)
     (collapsed : s.perform well = s.perform badly) : False :=
   public_distinctions s coordinated different collapsed
 
-/-- Interpretive resources newly supplied by a strictly better outlook are not
-    already available from the old outlook.  Hence improvement can recommend a
-    move, but cannot yet function as guidance from the unaltered standpoint. -/
-def AvailableFrom (current candidate : Outlook) : Prop :=
-  ∀ n, candidate.canInterpret n → current.canInterpret n
-
-theorem better_schema_not_yet_available {current candidate : Outlook}
-    (better : Improves current candidate) : ¬ AvailableFrom current candidate := by
-  intro available
-  obtain ⟨n, inCandidate, notCurrent⟩ := better.2
-  exact notCurrent (available n inCandidate)
+/-- III.2, p. 51. The route is considered from its starting point. C may have many more
+connections than A. Velleman can allow that comparative judgment while still requiring
+guidance from one’s present position. -/
+theorem directionsFromWhereOneIs :
+    ∀ (L D : Type) (startsAt usable : D → L → Prop) (toB : D → Prop) (a c : L) (route : D), a ≠ c
+      → (toB route) → (startsAt route a) → (∀ (d : D) (l k : L), (usable d l) → (startsAt d k) → k
+      = l) → (toB route) ∧ ¬usable route c := by
+  intro L D startsAt usable toB a c route apart goal origin need
+  exact ⟨goal,fun h => apart (need route c a h origin)⟩
 
 end PhilosophyLean.Velleman.AristotleInBali
 
@@ -1859,18 +1793,16 @@ open PhilosophyLean.Velleman
 
 variable {A B S W : Type}
 
-/-! IV，53–58、68–69 页。用描述的行动者选项与可观察表现取不同的域。
-先检验“做平常人”中的预期。两位行动者都能预见他人通常怎样做，
-不等于只要碰巧做法相同便已在按预期行事。 -/
-
-def followsOthers (act expect : Bool → A) :=
-  ∀ i, act i = expect i ∧ expect i = act (!i)
-
-theorem matching_and_anticipating :
-    (∀ a : Bool, followsOthers (fun _ => a) (fun _ => a)) ∧
-    (∃ act expect : Bool → Bool, act false = act true ∧ ¬ followsOthers act expect) :=
-  ⟨fun _ _ => ⟨rfl,rfl⟩,fun _ => false,fun _ => true,rfl,
-    fun h => Bool.noConfusion (h false).1⟩
+/-- IV, pp. 53–54. The quotation turns on knowing how a usual evening is spent. The context
+includes who the participants take themselves to be and the sort of occasion. Frequency of
+viewing is not used as a measure of this knowledge. -/
+theorem aUsualEvening :
+    ∀ (P A E : Type) (enacts : P → A → Prop) (knowsHow : P → A → E → Prop) (ordinary : P → E →
+      Prop) (television : A) (evening : E), (∀ (p : P) (a : A) (e : E), (enacts p a) → (knowsHow p
+      a e) → (ordinary p e)) → ∀ (p : P), (enacts p television) → (knowsHow p television evening)
+      → (ordinary p evening) ∧ ∃ (a : A), (knowsHow p a evening) ∧ (enacts p a) := by
+  intro P A E enacts knowsHow ordinary television evening usual p turns knows
+  exact ⟨usual p television evening turns knows,television,knows,turns⟩
 
 /-- 表现怎样被另一位参与者解读。也供补证中考察转述之用。 -/
 def readsAcross (sender : Schema A S) (hearer : Schema B S) (translate : A → B) :=
@@ -1887,124 +1819,68 @@ theorem gaze_needs_context (s t : Schema A S) (direction : S → W)
   have last : decode (direction (s.perform b)) = b := (h b).trans (uptake b)
   exact diff (first.symm.trans ((congrArg decode same).trans last))
 
+/-- IV, p. 57. Velleman connects what can be done with the concepts that can figure in
+intentions. Availability allows for what the agent invents as well as for the socially
+provided repertoire. -/
+theorem enactingADescription :
+    ∀ (P A D : Type) (acts : P → A → Prop) (under : P → A → D → Prop) (available : P → D → Prop),
+      (∀ (p : P) (a : A), (acts p a) → ∃ (d : D), (under p a d)) → (∀ (p : P) (a : A) (d : D),
+      (under p a d) → (available p d)) → ∀ (p : P) (a : A), (acts p a) → ∃ (d : D), (available p
+      d) ∧ (under p a d) := by
+  intro P A D acts under available enacting needs p a done
+  obtain ⟨d,used⟩ := enacting p a done
+  exact ⟨d,needs p a d used,used⟩
 
-/-- 书页 57 的发明例外。Option A 标出一种刚增添的描述，没有事先列出
-所有可发明之事。此处额外固定旧表现与信号域，并要求新做法也获准确解读。
-这项要求比“有人首先想出了这种做法”严格。 -/
-def publicExtension (s : Schema A S) (t : Schema (Option A) S) :=
-  Coordinated t ∧ ∀ a, t.perform (some a) = s.perform a
+/-- IV, pp. 57–58. The group and its accepted system are fixed as in the quotation from
+Schutz. In the second use the agent anticipates another’s interpretation of an intended act. -/
+theorem typificationsForPlansAndUptake :
+    ∀ (P S : Type) (interprets projects : P → P → Prop) (usesForReading usesForPlanning : P → P →
+      S → Prop) (system : S), (∀ (p q : P), (interprets p q) → (usesForReading p q system)) → (∀
+      (p q : P), (projects p q) → (usesForPlanning p q system)) → ∀ (p q : P), (interprets p q) →
+      (projects p q) → ∃ (s : S), (usesForReading p q s) ∧ (usesForPlanning p q s) := by
+  intro P S interprets projects usesForReading usesForPlanning system reading plans p q sees aims
+  exact ⟨system,reading p q sees,plans p q aims⟩
 
-theorem extension_criterion [DecidableEq S] (s : Schema A S) (h : Coordinated s) :
-    (∃ t, publicExtension s t) ↔ ∃ z : S, ∀ a, s.perform a ≠ z := by
-  constructor
-  · rintro ⟨t,ok,old⟩
-    refine ⟨t.perform none,?_⟩
-    intro a e
-    exact public_distinctions t ok (show some a ≠ none from fun f => Option.noConfusion f)
-      ((old a).trans e)
-  · rintro ⟨z,fresh⟩
-    let t : Schema (Option A) S :=
-      ⟨fun p => match p with
-        | none => z
-        | some a => s.perform a,
-        fun x => if x = z then none else some (s.interpret x)⟩
-    refine ⟨t,?_,fun _ => rfl⟩
-    intro p
-    cases p with
-    | none =>
-      change (if z = z then none else some (s.interpret z)) = none
-      exact if_pos rfl
-    | some a =>
-      change (if s.perform a = z then none else some (s.interpret (s.perform a))) = some a
-      exact (if_neg (fresh a)).trans (congrArg some (h a))
+/-- IV, p. 58 and nn. 8–9. The example concerns the verb named in Velleman’s account. The
+inference is limited to information in that verb taken alone. It leaves speakers free to use
+context and further description. -/
+theorem aSingleVerb :
+    ∀ (A V : Type) (verb : A → V) (eating drinking : A), eating ≠ drinking → (verb eating) = (verb
+      drinking) → ∀ (read : V → A), (read ((verb eating))) = eating → (read ((verb drinking))) ≠
+      drinking := by
+  intro A V verb eating drinking separate same read eats drinks
+  exact separate (eats.symm.trans ((congrArg read same).trans drinks))
 
-/-- 标注语境这一补设改变识别的条件。在原信号已经用尽的情形也能
-保留投影到旧域的全部表现，且可加入新描述。 -/
-theorem context_reopens_extension :
-    let s := AristotleInBali.directSchema
-    (¬ ∃ t, publicExtension s t) ∧
-    (∃ t : Schema (Option Bool) (Bool × Bool),
-      Coordinated t ∧ ∀ a, (t.perform (some a)).1 = s.perform a) := by
-  have h : Coordinated AristotleInBali.directSchema := fun _ => rfl
-  constructor
-  · intro ext
-    obtain ⟨z,fresh⟩ := (extension_criterion AristotleInBali.directSchema h).mp ext
-    exact fresh z rfl
-  · let t : Schema (Option Bool) (Bool × Bool) :=
-      ⟨fun p => match p with
-        | none => (false,true)
-        | some a => (a,false),
-        fun x => if x.2 then none else some x.1⟩
-    refine ⟨t,?_,fun _ => rfl⟩
-    intro p
-    cases p <;> rfl
+/-- IV, pp. 58–59. The variables name the two greetings as classified in the quotation.
+Degrees of warmth and range of movement can supply further information. The proof uses just
+the class of greeting. -/
+theorem aHandAndAnArmGrip :
+    ∀ (G E I : Type) (english : G → E) (ibo : G → I) (hand arm : G), (english hand) ≠ (english
+      arm) → (ibo hand) = (ibo arm) → ¬(∃ (f : I → E), (f ((ibo hand))) = (english hand) ∧ (f
+      ((ibo arm))) = (english arm)) := by
+  intro G E I english ibo hand arm separate same possible
+  obtain ⟨f,h,a⟩ := possible
+  exact separate (h.symm.trans ((congrArg f same).trans a))
 
-/-- 58 页注 9、59、67 页。以同一批被描述的表现为比较材料。
-一个分类将两例分开，另一个归并时，逐例翻回细分类的函数不存在。
-粗分类仍可有覆盖全部实例的单向译法。未用词形数目判定概念数目。 -/
-theorem collapse_blocks_recovery (fine : S → A) (coarse : S → B)
-    {x y : S} (split : fine x ≠ fine y) (same : coarse x = coarse y) :
-    (¬ ∃ decode : B → A, ∀ z, decode (coarse z) = fine z) ∧
-    ¬ (∀ p : A → Prop, ∃ q : B → Prop, ∀ z, p (fine z) ↔ q (coarse z)) := by
-  constructor
-  · rintro ⟨d,h⟩
-    exact split ((h x).symm.trans ((congrArg d same).trans (h y)))
-  · intro all
-    obtain ⟨q,h⟩ := all (fun a => fine x = a)
-    have yes := (h x).mp rfl
-    rw [same] at yes
-    exact split ((h y).mpr yes)
+/-- IV, pp. 61–63, esp. p. 62. The examples concern the utterance about hunting. The three
+expressions stand for their uses as characterized here. A challenge that misses the point in
+this exchange is not a judgment that the speaker may invent a source. -/
+theorem reportingAndDenying :
+    ∀ (U : Type) (allowsDenial allowsKnownFalse sourceChallenge : U → Prop) (si modal told : U),
+      (allowsDenial si) → (allowsKnownFalse si) → ¬sourceChallenge si → ¬allowsDenial modal →
+      (sourceChallenge told) → si ≠ modal ∧ si ≠ told ∧ (allowsKnownFalse si) := by
+  intro U allowsDenial allowsKnownFalse sourceChallenge si modal told deny known source cannot can
+  exact ⟨fun eq => cannot (eq ▸ deny),fun eq => source (eq.symm ▸ can),known⟩
 
-/-- “每地都有这个大类下的做法”允许某地无涵盖整类的单一行动概念。
-补设两个不同的实例与两种概念划分。同一语言中也可能另有非单词的表达。 -/
-theorem shared_category_not_shared_concept :
-    ∃ recognizes : Bool → Bool → Bool → Prop,
-      (∀ place token, ∃ concept, recognizes place concept token) ∧
-      (∃ concept, ∀ token, recognizes true concept token) ∧
-      (¬ ∃ concept, ∀ token, recognizes false concept token) := by
-  let r := fun place concept token : Bool => if place then True else concept = token
-  refine ⟨r,?_,⟨true,fun _ => True.intro⟩,?_⟩
-  · intro place token
-    cases place
-    · exact ⟨token,rfl⟩
-    · exact ⟨token,True.intro⟩
-  · rintro ⟨c,h⟩
-    have f : c = false := h false
-    exact Bool.noConfusion (f.symm.trans (h true))
-
-/-! 60–67 页。以下记录 Velleman 援用的语用测试，非所有方言的语法。
-“未见报道”是否直接驳到断言内容，与说话人能否接着说“我知道并非如此”、
-听者可否拒绝受请考虑该命题，构成三种独立测试。 -/
-inductive Move where
-  | reportative | bare | lexicalReport | modal | invitation
-
-inductive Probe where
-  | denyReport | appendKnownFalse | declineInvitation
-
-def felicitous : Move → Probe → Prop
-  | .reportative, .appendKnownFalse => True
-  | .lexicalReport, .denyReport => True
-  | .invitation, .declineInvitation => True
-  | .invitation, .appendKnownFalse => True
-  | _, _ => False
-
-/-- 只需对每个候选找到一个不合的应答。其余格子的约定不参与排除。 -/
-theorem presentation_not_among_candidates (m : Move) (other : m ≠ .reportative) :
-    ∃ q, ¬ (felicitous .reportative q ↔ felicitous m q) := by
-  cases m with
-  | reportative => exact False.elim (other rfl)
-  | bare => exact ⟨.appendKnownFalse,fun h => h.mp True.intro⟩
-  | lexicalReport => exact ⟨.denyReport,fun h => h.mpr True.intro⟩
-  | modal => exact ⟨.appendKnownFalse,fun h => h.mp True.intro⟩
-  | invitation => exact ⟨.declineInvitation,fun h => h.mpr True.intro⟩
-
-/-- 书页 65。以说法被当作假而不问说话人意向，无法重建另须故意的
-评价。只取同样被当作假的两项，命题真值与被认为假也不可混写。 -/
-theorem perceived_falsity_underdetermines_intent :
-    ¬ ∀ p : Bool → Prop, ∃ q : Unit → Prop,
-        ∀ z : Bool, p (id z) ↔ q ((fun _ : Bool => ()) z) :=
-  (collapse_blocks_recovery id (fun _ : Bool => ())
-    (x := false) (y := true) (by decide) rfl).2
+/-- IV, p. 65 and n. 27. The domain is restricted to the cases in the quoted account. The
+dependence is on the truth value as perceived. No intention to deceive is a premise of the
+attribution. -/
+theorem tusInTheReportedUse :
+    ∀ (U : Type) (seenAsFalse calledTus repeats : U → Prop), (∀ (u v : U), ((seenAsFalse u) ↔
+      (seenAsFalse v)) → ((calledTus u) ↔ (calledTus v))) → ∀ (u v : U), (calledTus u) →
+      (seenAsFalse u) → (repeats v) → (seenAsFalse v) → (repeats v) ∧ (calledTus v) := by
+  intro U seenAsFalse calledTus repeats depends u v tagged first copy second
+  exact ⟨copy,(depends u v ⟨fun _ => second,fun _ => first⟩).mp tagged⟩
 
 /-! IV，69–71 页，VI，108–109 页。交往双方各自认为哪些处境还可能。
 任一方引出的任意有限链刻画共同知识。把事实、各知及共同知识分层。
@@ -2025,43 +1901,27 @@ theorem common_transfer (r : Bool → W → W → Prop) (w : W) (p q : W → Pro
   ⟨bridge w (hp _ .here), fun i x e => bridge x (hp _ (.step i .here e)),
     fun x e => bridge x (hp x e)⟩
 
-/-- 以处境中所见信号相同构造两项等价关系。实际情形及双方直接
-认为可能的情形均共享分类，但经另一方再看一步就可能失效。 -/
-inductive Scene where
-  | street | doorway | gathering
-  deriving DecidableEq
+/-- IV, pp. 69–70. The relation records which intention figures in the content of which other
+intention. The pedestrians do not have to enact their parts before having these intentions. -/
+theorem leavingOneAnotherAlone :
+    ∀ (I : Type) (leaveAlone : I → Prop) (condition : I → I → Prop) (first second : I),
+      (leaveAlone first) → (leaveAlone second) → (condition first second) → (condition second
+      first) → ∀ (i : I), i = first ∨ i = second → ∃ (j : I), (leaveAlone j) ∧ (condition i j) ∧
+      (condition j i) := by
+  intro I leaveAlone condition first second one other forward reverse i which
+  rcases which with rfl | rfl
+  · exact ⟨second,other,forward,reverse⟩
+  · exact ⟨first,one,reverse,forward⟩
 
-def cue : Bool → Scene → Bool
-  | false, .gathering => true
-  | true, .street => true
-  | _, _ => false
-
-def indistinguishable (i : Bool) (x y : Scene) := cue i x = cue i y
-
-theorem each_knows_but_not_common :
-    let shared := fun x : Scene => x ≠ .gathering
-    shared .street ∧ everyone indistinguishable .street shared ∧
-    ¬ common indistinguishable .street shared := by
-  refine ⟨by decide,?_,?_⟩
-  · intro i x e bad
-    change x = .gathering at bad
-    subst x
-    cases i <;> exact Bool.noConfusion e
-  · intro c
-    have first : Reach indistinguishable .street .doorway :=
-      Reach.step (r := indistinguishable) (w := Scene.street) (x := Scene.street) (y := Scene.doorway) false .here rfl
-    have path : Reach indistinguishable .street .gathering :=
-      Reach.step (r := indistinguishable) (w := Scene.street) (x := Scene.doorway) (y := Scene.gathering) true first rfl
-    exact c _ path rfl
-
-/-- 只有相互条件化的意向才满足此处的共同意向前件。
-桥接条件说明为何必须识别彼此所意向的行动，非由共同知识的形式推出。 -/
-theorem taxonomy_for_joint_plans (r : Bool → W → W → Prop) (w : W)
-    (conditional identifies : W → Bool → Prop)
-    (jointPlan : common r w (fun x => ∀ i, conditional x i))
-    (need : ∀ x i, conditional x i → conditional x (!i) → identifies x i) :
-    common r w (fun x => ∀ i, identifies x i) :=
-  (common_transfer r w _ _ (fun x both i => need x i (both i) (both (!i))) jointPlan).2.2
+/-- IV, p. 70. The requirement linking understanding to shared ways of classifying what can be
+intended is Velleman’s claim. The proof uses that requirement throughout the situations under
+consideration. -/
+theorem knownDoablesForAJointIntention :
+    ∀ (W : Type) (r : Bool → W → W → Prop) (w : W) (intentions shared : W → Prop), (common r w
+      intentions) → (∀ (x : W), (intentions x) → (shared x)) → (shared w) ∧ (everyone r w shared)
+      ∧ (common r w shared) := by
+  intro W r w intentions shared joint require
+  exact common_transfer r w intentions shared require joint
 
 /-! IV，72–73 页。Broome 例只重建成对的严格选择。给定任意非对称
 的选择资料，将“选择 a、放弃 b”作为新单位。记录中的胜项严格优于
@@ -2081,21 +1941,13 @@ theorem splitting_rationalizes (p : A → A → Prop) (h : asymmetric p) :
   ⟨fun _ _ xy yx => xy.2 yx.1,fun _ _ _ xy yz => ⟨xy.1,yz.2⟩,
     fun a b => ⟨fun h' => h'.1,fun h' => ⟨h',h a b h'⟩⟩⟩
 
-/-- 一个强于逐案筛查的无差别原则。若被舍弃的选项永远无关，
-细分后的传递排序恰好只能复现本来就传递的严格选择。 -/
-def ignoresForgone (q : A × A → A × A → Prop) :=
-  ∀ a b u v x y, q (a,u) (b,v) ↔ q (a,x) (b,y)
-
-theorem indifference_test (p : A → A → Prop) :
-    (∃ q, transitive q ∧ reproduces p q ∧ ignoresForgone q) ↔ transitive p := by
-  constructor
-  · rintro ⟨q,t,h,neutral⟩ a b c ab bc
-    have first := (neutral a b b a c c).mp ((h a b).mpr ab)
-    have second := (neutral b c c b c c).mp ((h b c).mpr bc)
-    exact (h a c).mp ((neutral a c c c c a).mp (t _ _ _ first second))
-  · intro t
-    exact ⟨fun x y => p x.1 y.1,fun x y z => t x.1 y.1 z.1,
-      fun _ _ => Iff.rfl,fun _ _ _ _ _ _ => Iff.rfl⟩
+/-- IV, p. 72. The three comparisons occur in Broome’s example as recounted on page 72, before
+subdividing the descriptions according to what is forgone. -/
+theorem threePreferencesInACircle :
+    ∀ (A : Type) (p : A → A → Prop) (sightseeing mountain home : A), (asymmetric p) → (p
+      sightseeing mountain) → (p mountain home) → (p home sightseeing) → ¬transitive p := by
+  intro A p sightseeing mountain home strict first second third trans
+  exact strict home sightseeing third (trans sightseeing mountain home first second)
 
 inductive Outing where
   | sights | mountain | home
@@ -2107,16 +1959,17 @@ def beats : Outing → Outing → Bool
 
 def prefers (a b : Outing) := beats a b = true
 
-theorem broome_cycle :
-    (∃ q, transitive q ∧ reproduces prefers q) ∧
-    (¬ ∃ q, transitive q ∧ reproduces prefers q ∧ ignoresForgone q) := by
+/-- IV, pp. 72–73. Each pair records what is done and what is forgone, such as mountaineering
+instead of sightseeing. This construction shows the possibility of representing the choices.
+Broome’s reasons for finding a particular subdivision illuminating are discussed in the prose. -/
+theorem broomeSubdividesTheOutings :
+    ¬transitive prefers ∧ ∃ (q : (Outing × Outing) → (Outing × Outing) → Prop), (asymmetric q) ∧
+      (transitive q) ∧ (reproduces prefers q) := by
   have asym : asymmetric prefers := by
     intro a b
     cases a <;> cases b <;> unfold prefers <;> decide
-  have lifted := splitting_rationalizes prefers asym
-  refine ⟨⟨_,lifted.2.1,lifted.2.2⟩,?_⟩
-  intro h
-  exact Bool.noConfusion ((indifference_test prefers).mp h .sights .mountain .home rfl rfl)
+  have cycle := threePreferencesInACircle Outing prefers .sights .mountain .home asym rfl rfl rfl
+  exact ⟨cycle,splitPreference prefers,splitting_rationalizes prefers asym⟩
 
 /-- IV，73–74 页。每项批评说明打算诉诸哪一种实际可行的替代做法。
     它在当地是否突出、批评者是否据此提出异议，都留给具体情境。 -/
@@ -2134,8 +1987,6 @@ theorem understanding_and_local_dispute (options understands : A → Prop)
     exact ⟨alt,⟨⟨ha,learned act ha⟩,⟨hb,learned alt hb⟩,ne⟩,obj⟩
   · rintro ⟨alt,⟨ha,hb,ne⟩,obj⟩
     exact ⟨alt,⟨ha.1,hb.1,ne⟩,obj⟩
-
-
 
 end PhilosophyLean.Velleman.Doables
 
@@ -2338,170 +2189,140 @@ namespace PhilosophyLean.Velleman.Seriousness
 
 open PhilosophyLean.Velleman
 
-/-! VII，119–120 页。遥远时点的状态与由当下延续到那个时点的关系
-不是同一项事实。取只使涉及当下的事项有分量的一种可能评价。 -/
-inductive Occasion where
-  | now | remote
-  deriving DecidableEq
+/-- VII, pp. 119–120. The delight Velleman imagines concerns the life of this essay beginning
+now. The principle connecting relevance to the present with importance belongs to his reply to
+Nagel and ranges here over the facts under discussion. -/
+theorem lastingFromNow :
+    ∀ (F T : Type) (concerns : F → T → Prop) (matters : F → Prop) (now later : T) (lasts : F), now
+      ≠ later → (concerns lasts now) → (concerns lasts later) → (∀ (f : F), (concerns f now) →
+      (matters f)) → (concerns lasts later) ∧ (matters lasts) ∧ ¬(∀ (t : T), (concerns lasts t) →
+      t = later) := by
+  intro F T concerns matters now later lasts different current future relevant
+  have distinct : ¬(∀ t, concerns lasts t → t = later) := fun only => different (only now current)
+  exact ⟨future,relevant lasts current,distinct⟩
 
-def relevantAt (t : Occasion) (start finish : Occasion) := t = start ∨ t = finish
-
-theorem interval_not_remote_state :
-    ¬ relevantAt .remote .now .now ∧ ¬ relevantAt .now .remote .remote ∧
-    relevantAt .now .now .remote := by
-  refine ⟨?_,?_,.inl rfl⟩
-  · intro h
-    exact h.elim Occasion.noConfusion Occasion.noConfusion
-  · intro h
-    exact h.elim Occasion.noConfusion Occasion.noConfusion
-
-/-! 120–122 页。忠实于修订例子，只检验“仍在坚持时已看见问题”。
-不以此公式定义一切荒诞，也未把继续演讲等同于命题矛盾。 -/
+/-- The overlap of speaking and being aware in the accompanying analysis of pp. 121–122. -/
 def collision (persists recognizes : Nat → Prop) :=
   ∃ t, persists t ∧ recognizes t
 
-theorem simultaneous_not_alternating :
-    ∃ (p first later : Nat → Prop), (∃ t, p t) ∧
-      (∃ t, later t) ∧ ¬ collision p later ∧ collision p first := by
-  refine ⟨fun t => t ≤ 1,fun t => 1 ≤ t,fun t => 2 ≤ t,
-    ⟨0,Nat.zero_le _⟩,⟨2,Nat.le_refl _⟩,?_,1,Nat.le_refl _,Nat.le_refl _⟩
-  rintro ⟨t,h,k⟩
-  exact Nat.not_succ_le_self 1 (Nat.le_trans k h)
+/-- VII, pp. 121–122. Nagel’s first example mentions the vote. Velleman adds the speaker’s
+realization. The persistence premise records retention over the episode. The times order
+events in this speech only. -/
+theorem stillSpeakingAware :
+    ∀ (speaking aware : Nat → Prop) (learn : Nat), (aware learn) → (∀ (u v : Nat), u < v → (aware
+      u) → (aware v)) → (∃ (t : Nat), learn < t ∧ (speaking t)) → ∃ (t : Nat), learn < t ∧
+      (speaking t) ∧ (aware t) := by
+  intro speaking aware learn knows retains still
+  obtain ⟨t,lt,talk⟩ := still
+  exact ⟨t,lt,talk,retains learn t lt knows⟩
 
-/-- 122–124 页。正当性要求与可提供根据分别给定。
-只在应交代根据而交代不出时，认定这一项留下了相应的疑问。 -/
-structure Justification (A : Type) where
-  required : A → Prop
-  supplied : A → Prop
+/-- VII, pp. 123–124. Velleman considers Nagel’s account of where justifications end. The last
+premise connects that account with the unsatisfied demand discussed on pages 122 and 124. The
+claim is restricted to this source of doubt. -/
+theorem atTheEndOfReasons :
+    ∀ (A : Type) (reached satisfied requiresMore doubtful : A → Prop), (∀ (a : A), (reached a) →
+      (satisfied a)) → (∀ (a : A), (satisfied a) → ¬requiresMore a) → (∀ (a : A), (doubtful a) →
+      (requiresMore a)) → ∀ (a : A), (reached a) → (satisfied a) ∧ ¬requiresMore a ∧ ¬doubtful a := by
+  intro A reached satisfied requiresMore doubtful content enough need a endPoint
+  have full := content a endPoint
+  have no := enough a full
+  exact ⟨full,no,fun doubt => no (need a doubt)⟩
 
-variable {A : Type}
+/-- VII, p. 122. The invitation gives the range. Within it Velleman sees no answer that would
+be the correct one. The predicate inDoubt is restricted to doubt arising from an unmet demand
+for justification. -/
+theorem noCorrectNumber :
+    ∀ (standard required inDoubt : Nat → Prop), (∀ (n : Nat), 1 ≤ n → n ≤ 10 → ¬standard n) → (∀
+      (n : Nat), (required n) → (standard n)) → (∀ (n : Nat), (inDoubt n) → (required n)) → ∀ (n :
+      Nat), 1 ≤ n → n ≤ 10 → ¬required n ∧ ¬inDoubt n := by
+  intro standard required inDoubt free needs criterion n lo hi
+  have none : ¬required n := fun h => free n lo hi (needs n h)
+  exact ⟨none,fun h => none (criterion n h)⟩
 
-def challenge (j : Justification A) (x : A) := j.required x ∧ ¬ j.supplied x
+/-- VII, pp. 124–125. The move from a specific detail to the impression of strangeness is made
+explicit in Velleman’s reading of the unfamiliar ritual. The premise concerns the outsiders of
+this passage. Particularity alone is not used to supply it. -/
+theorem fromAParticularStandpoint :
+    ∀ (R D P : Type) (feature : R → D → Prop) (peculiar : R → D → Prop) (outsider : P → R → Prop)
+      (odd : P → D → Prop) (r : R), (∃ (d : D), (feature r d) ∧ (peculiar r d)) → (∀ (p : P) (d :
+      D), (outsider p r) → (peculiar r d) → (odd p d)) → ∀ (p : P), (outsider p r) → ∃ (d : D),
+      (feature r d) ∧ (peculiar r d) ∧ (odd p d) := by
+  intro R D P feature peculiar outsider odd r specific notice p out
+  obtain ⟨d,ofR,itsOwn⟩ := specific
+  exact ⟨d,ofR,itsOwn,notice p d out itsOwn⟩
 
-theorem stopping_without_a_gap (j : Justification A) (responded : ∀ x, j.required x → j.supplied x)
-    (stop : A) (terminal : ¬ j.supplied stop) :
-    ¬ j.required stop ∧ (∀ x, ¬ challenge j x) ∧ (∃ x, ¬ j.supplied x) :=
-  ⟨fun h => terminal (responded stop h), fun x h => h.2 (responded x h.1), stop,terminal⟩
+/-- VII, pp. 125–126. Velleman’s only and if on page 126 limit who might see the clash.
+Confidence means the undoubting belief of the person described there. The aspiration concerns
+valuing independently of contingent features of valuers. -/
+theorem theReachOfTheAspiration :
+    ∀ (P : Type) (aspires doubts canModerate collisionHere trusts : P → Prop), (∀ (p : P),
+      (collisionHere p) → (aspires p) ∧ (doubts p)) → (∀ (p : P), (collisionHere p) → ¬canModerate
+      p) → (∀ (p : P), (trusts p) → ¬doubts p) → ∀ (p : P), (trusts p) ∨ (canModerate p) →
+      ¬collisionHere p := by
+  intro P aspires doubts canModerate collisionHere trusts difficulty unable confident p alternative h
+  rcases alternative with trust | lower
+  · exact confident p trust (difficulty p h).2
+  · exact unable p h lower
 
-/-- 同一项无根据的选择，若只改有没有适用标准，能否质疑就改变。
-取数例中限定 1 到 10 只限定合格选项，未规定其中哪一个才对。 -/
-theorem two_kinds_of_baselessness :
-    ∃ (free assessed : Justification (Fin 10)),
-      (∀ x, ¬ free.supplied x ∧ ¬ assessed.supplied x) ∧
-      (∀ x, ¬ challenge free x ∧ challenge assessed x) :=
-  ⟨⟨fun _ => False,fun _ => False⟩,⟨fun _ => True,fun _ => False⟩,
-    fun _ => ⟨id,id⟩,fun _ => ⟨fun h => h.1,True.intro,id⟩⟩
+/-- VII, pp. 120–121. The two passages Velleman quotes from Nagel concern the action and the
+point of attending to one’s own comfort. The question concerns that very point. It is not
+translated into a negation of the particular justification. -/
+theorem takingAspirin :
+    ∀ (A E : Type) (pursues : A → E → Prop) (enough : E → A → Prop) (justified : A → Prop)
+      (canQuestion : E → Prop) (pill : A) (relief : E), (pursues pill relief) → (enough relief
+      pill) → (∀ (a : A) (e : E), (pursues a e) → (enough e a) → (justified a)) → (canQuestion
+      relief) → (justified pill) ∧ ∃ (e : E), (pursues pill e) ∧ (enough e pill) ∧ (canQuestion e) := by
+  intro A E pursues enough justified canQuestion pill relief aim reason warrants ask
+  exact ⟨warrants pill relief aim reason,relief,aim,reason,ask⟩
 
-/-- 124–126 页。模型中的性状表未必足以区分个体。又即使它恰能区分，
-观察者也未必把这种殊异当成古怪。两个反例限于给定的性状及反应。 -/
-theorem particular_and_peculiar :
-    ∃ (coarse fine : Bool → Bool) (odd : Bool → Prop),
-      false ≠ true ∧ coarse false = coarse true ∧
-      (∀ x y, fine x = fine y → x = y) ∧ (∀ x, ¬ odd (fine x)) :=
-  ⟨fun _ => false,id,fun _ => False,by decide,rfl,fun _ _ e => e,fun _ => id⟩
+/-- VII, p. 121. The domain is restricted to the mouse considered as returning to its life in
+Nagel’s supposition. Velleman cites it to explain the coexistence of doubt and seriousness. No
+actual capacities of mice are inferred. -/
+theorem theMouseRemainsAMouse :
+    ∀ (P D A : Type) (becomesAware remains : P → Prop) (cannotAnswer : P → D → Prop)
+      (cannotAbandon : P → A → Prop) (m : P), (becomesAware m) → (∀ (p : P), (becomesAware p) →
+      (remains p)) → (∀ (p : P), (becomesAware p) → ∃ (d : D), (cannotAnswer p d)) → (∀ (p : P),
+      (remains p) → ∃ (a : A), (cannotAbandon p a)) → ∃ (d : D) (a : A), (remains m) ∧
+      (cannotAnswer m d) ∧ (cannotAbandon m a) := by
+  intro P D A becomesAware remains cannotAnswer cannotAbandon m self same doubts purposes
+  have still := same m self
+  obtain ⟨d,doubt⟩ := doubts m self
+  obtain ⟨a,aim⟩ := purposes m still
+  exact ⟨d,a,still,doubt,aim⟩
 
-/-- 回读 I，3 页。若仅以两两有相似点来重建家族相似，
-三种生活可以两两相似而无同一特征贯穿三者。此结论没有排除
-另行论证的共同功能。 -/
-inductive Way where
-  | first | second | third
-  deriving DecidableEq
+/-- VII, p. 126, cf. pp. 124–125. Velleman answers the question about his own way of life in
+the first person. The dependence of this specific clash on aspiring to transcend specificity
+is his proposed account on page 125. -/
+theorem beingThisParticularPerson :
+    ∀ (P : Type) (knowsPeculiarity wantsToBeEveryman clash : P → Prop) (d : P), (knowsPeculiarity
+      d) → ¬wantsToBeEveryman d → (∀ (p : P), (clash p) → (wantsToBeEveryman p)) →
+      (knowsPeculiarity d) ∧ ¬clash d := by
+  intro P knowsPeculiarity wantsToBeEveryman clash d knows satisfied necessary
+  exact ⟨knows,fun h => satisfied (necessary d h)⟩
 
-def shares (w feature : Way) := w ≠ feature
+/-- VII, pp. 126–127. The opening demand is ascribed to many philosophers. Velleman
+subsequently disputes it. The demand and the actual conviction are kept distinct, so the
+premises do not simply assert and deny that a single person has the conviction. -/
+theorem theReductioHeReports :
+    ∀ (P : Type) (serious demandsConviction persuaded localOnly conflict : P → Prop), (∀ (p : P),
+      (serious p) → (demandsConviction p)) → (∀ (p : P), (localOnly p) → ¬persuaded p) → (∀ (p :
+      P), (demandsConviction p) → ¬persuaded p → (conflict p)) → ∀ (p : P), (localOnly p) →
+      (serious p) → (demandsConviction p) ∧ ¬persuaded p ∧ (conflict p) := by
+  intro P serious demandsConviction persuaded localOnly conflict demands lacks clash p localView persists
+  have need := demands p persists
+  have without := lacks p localView
+  exact ⟨need,without,clash p need without⟩
 
-theorem family_need_not_supply_function :
-    (∀ x y, ∃ f, shares x f ∧ shares y f) ∧ ¬ ∃ f, ∀ x, shares x f := by
-  constructor
-  · intro x y
-    cases x <;> cases y
-    · exact ⟨.second,by unfold shares; decide,by unfold shares; decide⟩
-    · exact ⟨.third,by unfold shares; decide,by unfold shares; decide⟩
-    · exact ⟨.second,by unfold shares; decide,by unfold shares; decide⟩
-    · exact ⟨.third,by unfold shares; decide,by unfold shares; decide⟩
-    · exact ⟨.first,by unfold shares; decide,by unfold shares; decide⟩
-    · exact ⟨.first,by unfold shares; decide,by unfold shares; decide⟩
-    · exact ⟨.second,by unfold shares; decide,by unfold shares; decide⟩
-    · exact ⟨.first,by unfold shares; decide,by unfold shares; decide⟩
-    · exact ⟨.first,by unfold shares; decide,by unfold shares; decide⟩
-  · rintro ⟨f,h⟩
-    exact h f rfl
-
-/-! 127 页，回读 III.2，51 页和 V，97–99 页。保留钦佩标准是先前
-模型的变迁约束。新资源在旧出发点未必可得。以下把“未饱和”、
-“有可行的改进”、“相信”与“追求”分开。 -/
-def room (o : Outlook) := ∃ n, ¬ o.canInterpret n
-
-def adjoin (o : Outlook) (n : Nat) : Outlook :=
-  ⟨o.appreciatesScholarship,fun i => o.canInterpret i ∨ i = n⟩
-
-/-- 若唯一限制是保持既有钦佩标准，那么只要有一个新情境可加入，
-就可构造严格扩展。变迁限制一旦收紧，反向推导须另给可行性。 -/
-theorem progress_iff_room (o : Outlook) : FurtherProgress o ↔ room o := by
-  constructor
-  · rintro ⟨_,_,_,n,_,gap⟩
-    exact ⟨n,gap⟩
-  · rintro ⟨n,gap⟩
-    exact ⟨adjoin o n,rfl,fun _ h => .inl h,n,.inr rfl,gap⟩
-
-/-- 若要求每项新增资源在改变以前已可直接使用，任何严格改进都被排除。
-这比书页 98 只要求改变本身能被所处社群理解严格得多。 -/
-theorem too_strong_a_starting_constraint :
-    ∃ o, room o ∧ FurtherProgress o ∧
-      ¬ ∃ u, Change AristotleInBali.AvailableFrom o u := by
-  let o := stage true 0
-  have gap : room o := ⟨0,Nat.lt_irrefl _⟩
-  refine ⟨o,gap,(progress_iff_room o).mpr gap,?_⟩
-  rintro ⟨u,h,k⟩
-  exact AristotleInBali.better_schema_not_yet_available k h
-
-/-- 以主体现仍视为可能的情形来刻画他相信某件事。
-承认信念可误，但另列实际情形仍属所信可能范围的加强条件。 -/
-def believesProgress (live : Outlook → Prop) :=
-  (∃ o, live o) ∧ ∀ o, live o → FurtherProgress o
-
-theorem belief_test (live : Outlook → Prop) :
-    believesProgress live ↔ (∃ o, live o) ∧ ∀ o, live o → room o :=
-  ⟨fun h => ⟨h.1,fun o l => (progress_iff_room o).mp (h.2 o l)⟩,
-    fun h => ⟨h.1,fun o l => (progress_iff_room o).mpr (h.2 o l)⟩⟩
-
-/-- 对同一实际处境，一人只考虑此处境，另一人还未排除饱和情形。
-实际有余地与两人都相信有余地由此分开。反过来，排除实际处境的
-信念也可能落空。 -/
-theorem room_and_belief_come_apart :
-    ∃ (actual full : Outlook) (narrow wide : Outlook → Prop),
-      FurtherProgress actual ∧ narrow actual ∧ wide actual ∧
-      believesProgress narrow ∧ ¬ believesProgress wide ∧
-      ¬ FurtherProgress full ∧ ¬ narrow full := by
-  let actual := stage false 0
-  let full : Outlook := ⟨false,fun _ => True⟩
-  have yes : FurtherProgress actual := ⟨_,next_stage false 0⟩
-  have no : ¬ FurtherProgress full := by
-    intro h
-    obtain ⟨_,gap⟩ := (progress_iff_room full).mp h
-    exact gap True.intro
-  refine ⟨actual,full,fun o => o = actual,fun o => o = actual ∨ o = full,
-    yes,rfl,Or.inl rfl,⟨⟨actual,rfl⟩,?_⟩,fun h => no (h.2 full (Or.inr rfl)),no,?_⟩
-  · rintro o rfl
-    exact yes
-  · intro eq
-    exact no (Eq.mpr (congrArg FurtherProgress eq) yes)
-
-/-- 末段的充分条件分两种写法。相信可能已足够，是第 127 页前半的
-强说法。承认已有进展、还愿继续追求，给出后半的更丰富事例。
-这里只在明确采纳充分性前提后，才推出认真的判断。 -/
-theorem seriousness_without_a_single_standard
-    (serious : (Outlook → Prop) → Prop)
-    (sufficient : ∀ live, believesProgress live → serious live) (n : Nat) :
-    let l := stage true (n+1)
-    let r := stage false (n+1)
-    let live := fun o : Outlook => o = l ∨ o = r
-    serious live ∧ (∀ i, l.canInterpret i ↔ r.canInterpret i) ∧
-    supportsAdmiration l .cited ∧ ¬ supportsAdmiration r .cited := by
-  have h := progress_without_consensus n
-  refine ⟨sufficient _ ⟨⟨_,Or.inl rfl⟩,?_⟩,h.2.2.1,h.2.2.2.2.2⟩
-  rintro o (rfl|rfl)
-  · exact h.2.2.2.1
-  · exact h.2.2.2.2.1
+/-- VII, p. 127. The condition is stated on page 127 and then applied to our own morality. The
+possibility occurs in the content of the belief. The proof applies the condition to the
+morality about which that belief is held. -/
+theorem theBeliefThatSuffices :
+    ∀ (P M : Type) (own believesFurther : P → M → Prop) (serious : P → Prop), (∀ (p : P) (m : M),
+      (own p m) → (believesFurther p m) → (serious p)) → ∀ (p : P), (∃ (m : M), (own p m) ∧
+      (believesFurther p m)) → (serious p) := by
+  intro P M own believesFurther serious sufficient p belief
+  obtain ⟨m,held,expects⟩ := belief
+  exact sufficient p m held expects
 
 end PhilosophyLean.Velleman.Seriousness
 
@@ -3184,440 +3005,259 @@ namespace PhilosophyLean.Velleman.CrossReadings
 open PhilosophyLean.Velleman
 open PhilosophyLean.Velleman.Seriousness
 
-/-! I，2；IV，55、73–74；V，76、79、92、99。
-把许可判断的内容按实践和适用的社群索引。给同一实践固定相反答案。
-这里以社群索引区分两项事实，是对第 79 页立场的重建。
-社群未充当采取某种行动的又一项理由。若两地另受一条共同法则约束，
-以下反向构造未必遵守它。 -/
-variable {C Q : Type}
+/-- V, pp. 76–77, 79. Velleman takes these indexed claims to be capable of being true
+together. The inference uses the reports as given. Their truth is an assumption in this
+example. -/
+theorem theReferenceOfUs :
+    ∀ (C Q : Type) (permitted : C → Q → Prop) (a b : C) (q : Q), (permitted a q) → ¬permitted b q
+      → a ≠ b := by
+  intro C Q permitted a b q yes no same
+  exact no (same ▸ yes)
 
-def consistentReports (a b : C) (practice : Q) :=
-  ∃ permit : C → Q → Prop, permit a practice ∧ ¬ permit b practice
+/-- V, pp. 76–77, 79. Velleman explicitly says there is practical disagreement over how to
+treat young women. It is recorded on its own. The pair indexes what the permission report is
+about. The communities are idealized as in note 2. -/
+theorem differentFactsAndPracticalDisagreement :
+    ∀ (C Q : Type) (permitted : C → Q → Prop) (disagreeInPractice : C → C → Q → Prop) (a b : C) (q
+      : Q), (permitted a q) → ¬permitted b q → (disagreeInPractice a b q) → (a , q) ≠ (b , q) ∧
+      (disagreeInPractice a b q) ∧ ¬(∃ (c : C), (permitted c q) ∧ ¬permitted c q) := by
+  intro C Q permitted disagreeInPractice a b q yes no practice
+  have distinct := theReferenceOfUs C Q permitted a b q yes no
+  exact ⟨fun same => distinct (congrArg Prod.fst same),practice,fun ⟨_,h,k⟩ => k h⟩
 
-theorem opposite_reports_iff (a b : C) (q : Q) :
-    consistentReports a b q ↔ a ≠ b := by
-  constructor
-  · rintro ⟨p,ha,hb⟩ e
-    exact hb (e ▸ ha)
-  · intro ne
-    exact ⟨fun c t => a = c ∧ t = q,⟨rfl,rfl⟩,fun h => ne h.1⟩
+/-- V, pp. 90–91 and n. 14. The history includes past and present behaviour. An attitude
+ascribed in a best fitting interpretation is an ascription. Note 14 allows for a gap between
+the ascription and what the subject actually feels or believes. -/
+theorem interpretingTheWhole :
+    ∀ (S H A D : Type) (best : S → H → Prop) (ascribes : S → A → Prop) (describes : S → D → Prop)
+      (h : H), (∃ (s : S), (best s h)) → (∀ (s : S), (best s h) → (∃ (a : A), (ascribes s a)) ∧ ∃
+      (d : D), (describes s d)) → ∃ (s : S) (a : A) (d : D), (best s h) ∧ (ascribes s a) ∧
+      (describes s d) := by
+  intro S H A D best ascribes describes h found whole
+  obtain ⟨s,fit⟩ := found
+  obtain ⟨⟨a,attitude⟩,d,action⟩ := whole s fit
+  exact ⟨s,a,d,fit,attitude,action⟩
 
-/-- V，76、79 页。许可在具体共同体内成立。若对同一做法的两份
-    报告均真，一份说许可，一份说不许可，补足「对我们」的所指
-    便会得到不同的事实参数。这里只核查命题内容。
-    第 76 页对实际怎样做的分歧另有明确说明。 -/
-theorem indexed_contents (permit : C → Q → Prop) (a b : C) (q : Q)
-    (yes : permit a q) (no : ¬ permit b q) :
-    (a,q) ≠ (b,q) ∧ ¬ consistentReports a a q ∧ ¬ consistentReports b b q := by
-  have distinct := (opposite_reports_iff a b q).mp ⟨permit,yes,no⟩
-  refine ⟨?_, fun h => (opposite_reports_iff a a q).mp h rfl,
-    fun h => (opposite_reports_iff b b q).mp h rfl⟩
-  intro e
-  exact distinct (congrArg Prod.fst e)
+/-- V, pp. 90–91. The map called situation gives the description indicated by the
+circumstances under this convention. The inference concerns conformity. The interpreter may
+still wish to understand a departure from the convention. -/
+theorem actingByConvention :
+    ∀ (H D : Type) (situation : H → D) (relevant : H → Prop) (action : H → D), (∀ (h : H),
+      (relevant h) → (action h) = (situation h)) → ∀ (h k : H), (relevant h) → (relevant k) →
+      (situation h) = (situation k) → (action h) = (action k) := by
+  intro H D situation relevant action conventional h k first next same
+  exact (conventional h first).trans (same.trans (conventional k next).symm)
 
+/-- V, p. 91. Velleman says only if. The requirement concerns the participants’ capacity to
+understand the agent’s having a strong motive to depart. -/
+theorem accountingForADeparture :
+    ∀ (A M : Type) (departs intelligible : A → Prop) (understood : A → M → Prop) (strong : M →
+      Prop), (∀ (a : A), (departs a) → (intelligible a) → ∃ (m : M), (strong m) ∧ (understood a
+      m)) → ∀ (a : A), (departs a) → (∀ (m : M), (strong m) → ¬understood a m) → ¬intelligible a := by
+  intro A M departs intelligible understood strong need a unusual no read
+  obtain ⟨m,force,seen⟩ := need a unusual read
+  exact no m force seen
 
+/-- V, p. 91 and n. 16. Velleman includes keeping a secret among the cases in which an agent
+has reason to be opaque to others in one respect. The condition about losing self-
+understanding comes from the end of the paragraph. -/
+theorem keepingASecret :
+    ∀ (P M : Type) (motive forConcealment wouldLoseSelfUnderstanding reason : P → M → Prop), (∀ (p
+      : P) (m : M), (motive p m) → (forConcealment p m) → (wouldLoseSelfUnderstanding p m) →
+      (reason p m)) → ∀ (p : P), (∃ (m : M), (motive p m) ∧ (forConcealment p m) ∧
+      (wouldLoseSelfUnderstanding p m)) → ∃ (m : M), (forConcealment p m) ∧ (reason p m) := by
+  intro P M motive forConcealment wouldLoseSelfUnderstanding reason makes p exampleCase
+  obtain ⟨m,force,hidden,cost⟩ := exampleCase
+  exact ⟨m,hidden,makes p m force hidden cost⟩
 
-/-! V，88–91。整体解释以行为与态度的一组描述为单位。
-约定一种较强的检验：至少一组最合适，而且每组最合适的描述都要求同一行动。
-这是把某行动视为解释上不可替代的条件。把这种不可替代性当成规范的
-决定力还需要作者的解释方向与规范前提。 -/
-variable {S : Type}
+/-- V, p. 92. Velleman says that the practice may violate other Kikuyu mores. Both the
+conflict and the normative role of those mores are conditions of this argument. Their actual
+presence is left open. -/
+theorem otherMoresWithinTheSameWayOfLife :
+    ∀ (C M A : Type) (localMores : C → M → Prop) (violates : A → M → Prop) (reasonToAbolish : C →
+      A → M → Prop), (∀ (c : C) (a : A) (m : M), (localMores c m) → (violates a m) →
+      (reasonToAbolish c a m)) → ∀ (c : C) (a : A), (∃ (m : M), (localMores c m) ∧ (violates a m))
+      → ∃ (m : M), (localMores c m) ∧ (reasonToAbolish c a m) := by
+  intro C M A localMores violates reasonToAbolish yields c a conflict
+  obtain ⟨m,localRule,breach⟩ := conflict
+  exact ⟨m,localRule,yields c a m localRule breach⟩
 
-def unbeaten (better : S → S → Prop) (s : S) := ¬ ∃ t, better t s
+/-- V, p. 92. The second premise is drawn from Velleman’s description of what one can say to
+the members in that case. The ability to point out a consideration leaves their response open. -/
+theorem drawingAttentionToThoseReasons :
+    ∀ (C M A : Type) (localMores : C → M → Prop) (violates : A → M → Prop) (reason : C → A → M →
+      Prop) (canIndicate : C → M → Prop), (∀ (c : C) (a : A) (m : M), (localMores c m) → (violates
+      a m) → (reason c a m)) → (∀ (c : C) (a : A) (m : M), (reason c a m) → (canIndicate c m)) → ∀
+      (c : C) (a : A), (∃ (m : M), (localMores c m) ∧ (violates a m)) → ∃ (m : M), (localMores c
+      m) ∧ (reason c a m) ∧ (canIndicate c m) := by
+  intro C M A localMores violates reason canIndicate yields showThem c a conflict
+  obtain ⟨m,here,basis⟩ := otherMoresWithinTheSameWayOfLife C M A localMores violates reason yields c a conflict
+  exact ⟨m,here,basis,showThem c a m basis⟩
 
-def requiredByFit (better : S → S → Prop) (callsFor : S → Prop) :=
-  (∃ s, unbeaten better s) ∧ ∀ s, unbeaten better s → callsFor s
+/-- V, p. 92. The domain is possible conversations about this practice. The existence premise
+is the possibility expressly left open on page 92, not a prediction of how any actual
+conversation ends. -/
+theorem aConversationMayEndWithoutAgreement :
+    ∀ (T : Type) (discuss hopes shared : T → Prop), (∃ (t : T), (discuss t) ∧ (hopes t) ∧ ¬shared
+      t) → ¬(∀ (t : T), (discuss t) → (hopes t) → (shared t)) := by
+  intro T discuss hopes shared possible necessary
+  obtain ⟨t,exchange,hope,missing⟩ := possible
+  exact missing (necessary t exchange hope)
 
-/-- 比较可不完全。无需每个劣项都被同一项压过。存在最佳解释另计，
-以免一条无穷上升链使任何行动在空域上自动合格。 -/
-theorem fit_test (better : S → S → Prop) (callsFor : S → Prop)
-    (existsBest : ∃ s, unbeaten better s) :
-    requiredByFit better callsFor ↔
-      ∀ s, ¬ callsFor s → ∃ t, better t s := by
-  constructor
-  · intro h s no
-    exact Classical.byContradiction fun lack => no (h.2 s lack)
-  · intro h
-    exact ⟨existsBest,fun s hs => Classical.byContradiction fun no => hs (h s no)⟩
+/-- IV, p. 74. The domain of descriptions is restricted to those under which the move is
+considered. Velleman raises the possibility that emigrating itself is a local type of action. -/
+theorem consideringARelocation :
+    ∀ (P C D : Type) (home considers : P → C → Prop) (under : P → C → D → Prop) (available : C → D
+      → Prop), (∀ (p : P) (c : C), (considers p c) → ∃ (d : D), (under p c d)) → (∀ (p : P) (c h :
+      C) (d : D), (home p h) → (under p c d) → (available h d)) → ∀ (p : P) (c h : C), (home p h)
+      → (considers p c) → ∃ (d : D), (available h d) ∧ (under p c d) := by
+  intro P C D home considers under available describes localUse p c h here move
+  obtain ⟨d,words⟩ := describes p c move
+  exact ⟨d,localUse p c h d here words,words⟩
 
-/-- 一条逐步改进但从未达到最佳的解释链。 -/
-theorem no_best_no_requirement (a : Nat → Prop) :
-    (∀ s : Nat, ¬ a s → ∃ t, s < t) ∧ ¬ requiredByFit (fun t s => s < t) a := by
-  refine ⟨fun s _ => ⟨s+1,Nat.lt_succ_self _⟩,?_⟩
-  rintro ⟨⟨s,best⟩,_⟩
-  exact best ⟨s+1,Nat.lt_succ_self _⟩
+/-- Finite changes, with grounds indexed to the way of life before each change (p. 98). -/
+inductive revisionPath {L F : Type} (reason : L → F → L → Prop) : L → L → Prop where
+  | one {x y : L} (f : F) : reason x f y → revisionPath reason x y
+  | next {x y z : L} (f : F) : revisionPath reason x y → reason y f z → revisionPath reason x z
 
-/-! 把此前单项比较嵌入该检验。none 是赞成解释，some d 是依据 d 的反向
-解释。凡成立的解释都胜过未成立的，成立的解释之间再按分量比较。
-这是一项为比较两个模型而加的约定，原文没有给解释的数值评分。 -/
-variable {D : Type}
+/-- V, p. 98 and n. 24. A sequence is a way of applying the condition on page 98 repeatedly.
+Each link uses the practices then current. The proof retains the intermediate stages and
+supplies no independent ordering of the endpoint. -/
+theorem eachRevisionFromWhereItStarts :
+    ∀ (L F : Type) (reason intelligible : L → F → L → Prop), (∀ (l m : L) (f : F), (reason l f m)
+      → (intelligible l f m)) → ∀ (l m : L), (revisionPath reason l m) → (revisionPath (fun (x :
+      L) (f : F) (y : L) => (reason x f y) ∧ (intelligible x f y)) l m) := by
+  intro L F reason intelligible account l m path
+  induction path with
+  | one f h => exact .one f ⟨h,account _ _ _ h⟩
+  | next f _ h ih => exact .next f ih ⟨h,account _ _ _ h⟩
 
-def score (force : Nat) (weight : D → Nat) : Option D → Nat
-  | none => force
-  | some d => weight d
+/-- V, p. 98. The claim concerns a possible first step. The first and last changes may be
+distinct. The argument does not treat the final way of life as an option available at the
+start. -/
+theorem theFirstReasonForChange :
+    ∀ (L F : Type) (reason intelligible : L → F → L → Prop), (∀ (l m : L) (f : F), (reason l f m)
+      → (intelligible l f m)) → ∀ (l m : L), (revisionPath reason l m) → ∃ (f : F) (n : L),
+      (reason l f n) ∧ (intelligible l f n) := by
+  intro L F reason intelligible account l m path
+  have marked := eachRevisionFromWhereItStarts L F reason intelligible account l m path
+  clear path
+  induction marked with
+  | one f h => exact ⟨f,_,h⟩
+  | next _ _ _ ih => exact ih
 
-def eligible (relevant : D → Prop) : Option D → Prop
-  | none => True
-  | some d => relevant d
+/-- V, p. 98. This consequence keeps the time of assessment of a reason tied to the life
+already lived. The proof uses page 98’s condition for the last change only. -/
+theorem howTheLastChangeIsUnderstood :
+    ∀ (L F : Type) (reason intelligible : L → F → L → Prop), (∀ (l m : L) (f : F), (reason l f m)
+      → (intelligible l f m)) → ∀ (l m : L), (revisionPath reason l m) → ∃ (n : L) (f : F), (l = n
+      ∨ (revisionPath reason l n)) ∧ (reason n f m) ∧ (intelligible n f m) := by
+  intro L F reason intelligible account l m path
+  cases path with
+  | one f h => exact ⟨_,f,Or.inl rfl,h,account _ _ _ h⟩
+  | next f before h => exact ⟨_,f,Or.inr before,h,account _ _ _ h⟩
 
-def stronger (force : Nat) (relevant : D → Prop) (weight : D → Nat)
-    (x y : Option D) :=
-  eligible relevant x ∧ (¬ eligible relevant y ∨ score force weight y < score force weight x)
+/-- V, pp. 98–99. The antecedent is Velleman’s supposition about the reach of transport and
+communication. Holding the eventual way of life fixed gives the scope of the conclusion. Why
+this particular one prevailed remains a matter of history. -/
+theorem aWayOfLifeBecomingGlobal :
+    ∀ (P L F : Type) (lives : P → L → Prop) (reason : P → F → Prop) (ground : L → F → Prop)
+      (global : L), (∀ (p : P), (lives p global)) → (∀ (p : P) (l : L) (f : F), (lives p l) →
+      (reason p f) → (ground l f)) → ∀ (p : P) (f : F), (reason p f) → (ground global f) := by
+  intro P L F lives reason ground global allHere localGround p f hasReason
+  exact localGround p global f (allHere p) hasReason
 
-/-- 数值模型与解释上不可替代的条件在单一赞成解释时一致。
-反向证明不能从“每项异议都被某项压过”直接推出它们被赞成解释压过，
-而要先把已知的最佳项确定为赞成解释。 -/
-theorem single_support (o : Outlook) (ordinary : o.appreciatesScholarship = true)
-    (force : Nat) (relevant : D → Prop) (weight : D → Nat) :
-    requiredByFit (stronger force relevant weight) (fun x => x = none) ↔
-      decisiveCitation o force relevant weight := by
-  rw [citationBound o ordinary]
-  constructor
-  · rintro ⟨⟨s,best⟩,only⟩ d hd
-    have idBest := only s best
-    subst s
-    apply Nat.lt_of_not_ge
-    intro ge
-    apply Option.noConfusion (only (some d) ?_)
-    rintro ⟨x,hx,lt⟩
-    exact best ⟨x,hx,.inr (Nat.lt_of_le_of_lt ge (lt.resolve_left (fun h => h hd)))⟩
-  · intro all
-    constructor
-    · refine ⟨none,?_⟩
-      rintro ⟨x,hx,gt⟩
-      have lt := gt.resolve_left (fun h => h True.intro)
-      cases x with
-      | none => exact Nat.lt_irrefl _ lt
-      | some d => exact Nat.lt_asymm (all d hx) lt
-    · intro s best
-      cases s with
-      | none => rfl
-      | some d =>
-        apply False.elim
-        apply best
-        refine ⟨none,True.intro,?_⟩
-        by_cases h : relevant d
-        · exact .inr (all d h)
-        · exact .inl h
+/-- V, p. 99. The predicates refer to this particular kind of conversation, as recommended on
+page 99. The same accounts occur in speaking and listening. What can be learned on returning
+to daily life has yet to be tried. -/
+theorem articulatingOurSelfUnderstanding :
+    ∀ (P A : Type) (speaks listens : P → P → A → Prop) (converses : P → P → Prop), (∀ (p q : P),
+      (converses p q) → ∃ (a : A), (speaks p q a) ∧ (listens q p a)) → ∀ (p q : P), (converses p
+      q) → (converses q p) → ∃ (a b : A), (speaks p q a) ∧ (listens p q b) ∧ (speaks q p b) ∧
+      (listens q p a) := by
+  intro P A speaks listens converses exchange p q first second
+  obtain ⟨a,said,heard⟩ := exchange p q first
+  obtain ⟨b,spoke,listened⟩ := exchange q p second
+  exact ⟨a,b,said,listened,spoke,heard⟩
 
-/-- 一个常规行动在社群中便于理解，保密在当事人看来可以另有强烈根据。
-用两个互不压倒的方案检验公共解释、私人解释与完整比较的差异。 -/
-def moreTests {T : Type} (fits : S → T → Prop) (x y : S) :=
-  (∀ t, fits y t → fits x t) ∧ ∃ t, fits x t ∧ ¬ fits y t
+/-- V, p. 99. Velleman advises returning to the collective experiment to see whether anything
+has been learned. The premise records success in this respect. Participation and listening
+alone are not made sufficient. -/
+theorem learningByLivingDifferently :
+    ∀ (P A L : Type) (hears : P → A → Prop) (tries learns : P → A → L → Prop) (better : P → L →
+      Prop), (∀ (p : P) (a : A) (l : L), (hears p a) → (tries p a l) → (learns p a l) → (better p
+      l)) → ∀ (p : P) (a : A), (hears p a) → (∃ (l : L), (tries p a l) ∧ (learns p a l)) → ∃ (l :
+      L), (tries p a l) ∧ (better p l) := by
+  intro P A L hears tries learns better account p a listened test
+  obtain ⟨l,trial,learned⟩ := test
+  exact ⟨l,trial,account p a l listened trial learned⟩
 
-theorem public_and_private :
-    let fits : Bool → Bool → Prop := fun x t => x = t
-    let publicOnly : Bool → Bool → Prop := fun x t => fits x t ∧ t = true
-    requiredByFit (moreTests publicOnly) (fun s => s = true) ∧
-    (∀ s, unbeaten (moreTests fits) s) ∧
-    (∀ a, ¬ requiredByFit (moreTests fits) (fun s => s = a)) := by
-  refine ⟨⟨⟨true,?_⟩,?_⟩,?_,?_⟩
-  · rintro ⟨_,_,t,⟨_,ht⟩,no⟩
-    exact no ⟨ht.symm,ht⟩
-  · intro s best
-    cases s with
-    | true => rfl
-    | false =>
-      exact False.elim (best ⟨true,fun _ h => ⟨h.2.symm,h.2⟩,true,
-        ⟨rfl,rfl⟩,fun h => Bool.noConfusion h.1⟩)
-  · rintro s ⟨x,all,t,xt,st⟩
-    exact st ((all s rfl).symm.trans xt)
-  · intro a h
-    have best : ∀ s : Bool, unbeaten (moreTests (fun x t : Bool => x = t)) s := by
-      rintro s ⟨x,all,t,xt,st⟩
-      exact st ((all s rfl).symm.trans xt)
-    exact Bool.noConfusion ((h.2 false (best false)).trans (h.2 true (best true)).symm)
+/-- V, pp. 94–95. The argument draws out one source of the difficulty described on page 95.
+Here defer and emulate name tendencies, and reject concerns ordinary attitudes. The conclusion
+is about an inclination, without attributing actual approval. -/
+theorem theRoleOfAdmiration :
+    ∀ (P O : Type) (admire defer emulate : P → Prop) (holds inclinedToApprove : P → O → Prop)
+      (reject : O → Prop), (∀ (p : P), (admire p) → (defer p) ∧ (emulate p) ∧ ∀ (o : O), (holds p
+      o) → (inclinedToApprove p o)) → ∀ (p : P), (admire p) → (∃ (o : O), (holds p o) ∧ (reject
+      o)) → (defer p) ∧ (emulate p) ∧ ∃ (o : O), (reject o) ∧ (inclinedToApprove p o) := by
+  intro P O admire defer emulate holds inclinedToApprove reject dispositions p person opinion
+  obtain ⟨o,said,opposed⟩ := opinion
+  obtain ⟨listens,imitates,approves⟩ := dispositions p person
+  exact ⟨listens,imitates,o,opposed,approves o said⟩
 
-/-! III.2，51；IV，55、73–74；V，92、97–99。
-旧生活中能理解的事由 k 可使尝试某种改变显得有根据。机会关系 e k n 由研究者
-事后记下：这次尝试能使原先不懂的情境 n 变得可理解。只供重建此类成功尝试，
-不假定参与者能预先列举发明，或凡是讲得通的改变都有决定性理由。
-继续沿用此前的限制，暂不改动钦佩标准。 -/
-abbrev Opportunities := Nat → Nat → Prop
+/-- V, p. 95. The antecedent is the specific conjunction in Velleman’s example. What fails is
+the proposed role of this pattern of admiration in making people understandable to one
+another. -/
+theorem harmonizingWithOtherAttitudes :
+    ∀ (P : Type) (rejectOpinions disdainInterests dislikeResemblances illFits assistsUnderstanding
+      : P → Prop), (∀ (p : P), (rejectOpinions p) → (disdainInterests p) → (dislikeResemblances p)
+      → (illFits p)) → (∀ (p : P), (illFits p) → ¬assistsUnderstanding p) → ∀ (p : P),
+      (rejectOpinions p) → (disdainInterests p) → (dislikeResemblances p) → ¬assistsUnderstanding
+      p := by
+  intro P rejectOpinions disdainInterests dislikeResemblances illFits assistsUnderstanding conflict impedes p opinions interests resemblance
+  exact impedes p (conflict p opinions interests resemblance)
 
-def trial (e : Opportunities) (o u : Outlook) :=
-  ∃ k n, o.canInterpret k ∧ e k n ∧ u = adjoin o n
+/-- V, pp. 97–98 and n. 23. The parameter is the aim of facilitating mutual interpretation.
+Velleman includes people’s understanding of themselves as human beings. He specifies the
+respect of comparison on page 98 and discusses its practical difficulty on page 99. -/
+theorem theSocialAimOfWaysOfLife :
+    ∀ (L F : Type) (serves : L → F → Prop) (better advanced : F → L → L → Prop) (interpretation :
+      F), (∀ (l : L), (serves l interpretation)) → (∀ (f : F) (l m : L), (serves l f) → (serves m
+      f) → (better f l m) → (advanced f l m)) → ∀ (l m : L), (better interpretation l m) →
+      (advanced interpretation l m) := by
+  intro L F serves better advanced interpretation commonAim criterion l m more
+  exact criterion interpretation l m (commonAim l) (commonAim m) more
 
-def frontier (e : Opportunities) (o : Outlook) :=
-  ∃ k n, o.canInterpret k ∧ e k n ∧ ¬ o.canInterpret n
+/-- V, pp. 93–94. Velleman denies necessary ubiquity to any particular moral norm. This denial
+is his stated commitment. The scope of the second premise is all possible frames, not the
+places a survey happened to cover. -/
+theorem noMoralNormOfThatStatus :
+    ∀ (C N : Type) (frame : C → Prop) (operative : C → N → Prop) (moral : N → Prop) (principle :
+      N), (∀ (n : N), (moral n) → ¬(∀ (c : C), (frame c) → (operative c n))) → (∀ (c : C), (frame
+      c) → (operative c principle)) → ¬moral principle := by
+  intro C N frame operative moral principle position ubiquity norm
+  exact position principle norm ubiquity
 
-theorem one_new_test (o : Outlook) (n : Nat) :
-    Improves o (adjoin o n) ↔ ¬ o.canInterpret n := by
-  constructor
-  · rintro ⟨_,j,h,no⟩ known
-    exact no (h.elim id (fun e => e.symm ▸ known))
-  · intro gap
-    exact ⟨fun _ h => .inl h,n,.inr rfl,gap⟩
+/-- V, pp. 94–96. The first premise is a minimal consequence of having a recognizably moral
+way of life. The second records the denial on page 94. Keeping each norm inside the scope of
+its community shows where the two claims apply. -/
+theorem recognizablyMoralWaysOfLife :
+    ∀ (C N : Type) (community : C → Prop) (norm : N → Prop) (embodies : C → N → Prop), (∀ (c : C),
+      (community c) → ∃ (n : N), (norm n) ∧ (embodies c n)) → (∀ (n : N), (norm n) → ¬(∀ (c : C),
+      (community c) → (embodies c n))) → (∀ (c : C), (community c) → ∃ (n : N), (norm n) ∧
+      (embodies c n)) ∧ ¬(∃ (n : N), (norm n) ∧ ∀ (c : C), (community c) → (embodies c n)) := by
+  intro C N community norm embodies each noSingle
+  exact ⟨each,fun ⟨n,moral,allPlaces⟩ => noSingle n moral allPlaces⟩
 
-theorem trial_iff (e : Opportunities) (o : Outlook) :
-    (∃ u, Change (trial e) o u) ↔ frontier e o := by
-  constructor
-  · rintro ⟨u,⟨k,n,h,p,rfl⟩,better⟩
-    exact ⟨k,n,h,p,(one_new_test o n).mp better⟩
-  · rintro ⟨k,n,h,p,gap⟩
-    exact ⟨_,⟨k,n,h,p,rfl⟩,(one_new_test o n).mpr gap⟩
-
-/-- 缺口虽多，唯一机会却从一个尚不懂的情境出发。此时既有一般意义上的
-改善余地，也确实有一个可以学会的新项，偏偏没有从现处起步的试验。 -/
-theorem room_without_entry :
-    let o := stage true 1
-    let e : Opportunities := fun k n => k = 1 ∧ n = 2
-    FurtherProgress o ∧ e 1 2 ∧ ¬ o.canInterpret 2 ∧ ¬ ∃ u, Change (trial e) o u := by
-  refine ⟨⟨_,next_stage true 1⟩,⟨rfl,rfl⟩,by change ¬ 2 < 1; decide,?_⟩
-  intro h
-  obtain ⟨_,_,known,⟨rfl,_⟩,_⟩ := (trial_iff _ _).mp h
-  exact Nat.lt_irrefl _ known
-
-/-- 同一尝试从已可说明的事由 0 出发。它可能带来不同发现。
-若只按可理解范围严格扩大评判，尝试在两种结果下都胜过不变。
-模型中的结果从外部回记。不能从结果有别推出尝试者事前毫无预见，
-也没有用这种理由说明应当发明哪一项。 -/
-def discovery (b : Bool) : Nat := if b then 1 else 2
-
-theorem search_without_specifying_result :
-    let o := stage true 1
-    let e : Opportunities := fun k n => k = 0 ∧ ∃ b, discovery b = n
-    (∀ b, Change (trial e) o (adjoin o (discovery b)) ∧
-      ¬ AristotleInBali.AvailableFrom o (adjoin o (discovery b))) ∧
-    (¬ ∃ n, ∀ b, discovery b = n) ∧
-    (¬ ∃ n, (¬ o.canInterpret n) ∧ ∀ b, (adjoin o (discovery b)).canInterpret n) := by
-  constructor
-  · intro b
-    have h := (one_new_test (stage true 1) (discovery b)).mpr (by
-      change ¬ discovery b < 1
-      cases b <;> unfold discovery <;> decide)
-    exact ⟨⟨⟨0,_,Nat.zero_lt_succ _,⟨rfl,b,rfl⟩,rfl⟩,h⟩,
-      AristotleInBali.better_schema_not_yet_available h⟩
-  · constructor
-    · rintro ⟨n,h⟩
-      exact (by decide : (1 : Nat) ≠ 2) ((h true).trans (h false).symm)
-    · rintro ⟨n,old,h⟩
-      exact (by decide : (1 : Nat) ≠ 2)
-        (((h true).resolve_left old).symm.trans ((h false).resolve_left old))
-
-/-- 前一项试验揭示的情形也能成为下一项的事由。由原先已经理解的情形
-逐次沿机会关系扩展。以归纳生成的最小关系记录这些有限路径。 -/
-inductive Learnable (e : Opportunities) (o : Outlook) : Nat → Prop where
-  | known {k} : o.canInterpret k → Learnable e o k
-  | discover {k n} : Learnable e o k → e k n → Learnable e o n
-
-def afterTrials (e : Opportunities) (o u : Outlook) :=
-  u = o ∨ Journey (trial e) o u
-
-theorem trial_sound {e : Opportunities} {o u : Outlook} (j : Journey (trial e) o u) :
-    ∀ n, u.canInterpret n → Learnable e o n := by
-  induction j with
-  | step h =>
-    obtain ⟨k,n,hk,p,rfl⟩ := h.1
-    rintro m (old|rfl)
-    · exact .known old
-    · exact .discover (.known hk) p
-  | more _ h ih =>
-    obtain ⟨k,n,hk,p,rfl⟩ := h.1
-    rintro m (old|rfl)
-    · exact ih m old
-    · exact .discover (ih _ hk) p
-
-/-- 已懂的中间项可以跳过，无须假造一次严格进步。这说明为何结论容许
-零次试验。右侧按项存在一条路径，没有声称一条有限路径能穷尽所有项。 -/
-theorem learnable_iff (e : Opportunities) (o : Outlook) (n : Nat) :
-    Learnable e o n ↔ ∃ u, afterTrials e o u ∧ u.canInterpret n := by
-  constructor
-  · intro h
-    induction h with
-    | known hk => exact ⟨o,.inl rfl,hk⟩
-    | @discover k n _ p ih =>
-      obtain ⟨u,j,hk⟩ := ih
-      by_cases old : u.canInterpret n
-      · exact ⟨u,j,old⟩
-      · have ch : Change (trial e) u (adjoin u n) :=
-          ⟨⟨k,n,hk,p,rfl⟩,(one_new_test u n).mpr old⟩
-        refine ⟨adjoin u n,.inr ?_,.inr rfl⟩
-        rcases j with rfl | prev
-        · exact .step ch
-        · exact .more prev ch
-  · rintro ⟨u,(rfl|j),hn⟩
-    · exact .known hn
-    · exact trial_sound j n hn
-
-/-- 不可直接借用另一种生活的理由，同听其解释而学到新做法可以并存。
-初始双方只会解释 0，钦佩标准相反。两边都可经两步理解 2，任何两条
-这类改进路径都不能走到同一终点。改动钦佩标准被排除是本例的限制。 -/
-theorem retains_practice {e : Opportunities} {o u : Outlook} (j : Journey (trial e) o u) :
-    Journey preservesPractice o u := by
-  induction j with
-  | step h =>
-    obtain ⟨_,_,_,_,rfl⟩ := h.1
-    exact .step ⟨rfl,h.2⟩
-  | more _ h ih =>
-    obtain ⟨_,_,_,_,rfl⟩ := h.1
-    exact .more ih ⟨rfl,h.2⟩
-
-def successive : Opportunities := fun k n => n = k + 1
-
-theorem local_learning_no_consensus :
-    (∀ b, ∃ u, Journey (trial successive) (stage b 1) u ∧ u.canInterpret 2 ∧
-      ¬ ∃ v, Change (trial successive) (stage b 1) v ∧ v.canInterpret 2) ∧
-    (¬ ∃ u, Journey (trial successive) (stage true 1) u ∧
-      Journey (trial successive) (stage false 1) u) := by
-  constructor
-  · intro b
-    have h : Learnable successive (stage b 1) 2 :=
-      .discover (.discover (.known (k := 0) (Nat.zero_lt_succ _)) rfl) rfl
-    obtain ⟨u,j,hn⟩ := (learnable_iff _ _ _).mp h
-    have missing : ¬ (stage b 1).canInterpret 2 := by change ¬ 2 < 1; decide
-    refine ⟨u,j.resolve_left (fun e => missing (e ▸ hn)),hn,?_⟩
-    rintro ⟨_,⟨⟨k,n,hk,p,rfl⟩,_⟩,hv⟩
-    have eq : 2 = k+1 := (hv.resolve_left missing).trans p
-    have below : k+1 < 2 := Nat.succ_lt_succ hk
-    exact Nat.lt_irrefl 2 (Nat.lt_of_le_of_lt (Nat.le_of_eq eq) below)
-  · rintro ⟨u,a,b⟩
-    have x : true = u.appreciatesScholarship := path_preserves (retains_practice a)
-    have y : false = u.appreciatesScholarship := path_preserves (retains_practice b)
-    exact Bool.noConfusion (x.trans y.symm)
-
-/-! V，92、99。交谈可以带来新线索。问它能否增加由某社群原先的生活
-出发能学会的东西，必须把已可经几次试验学到的情形也计入。
-这里让新线索只增加机会，不取代旧机会。 -/
-def exchange (e talk : Opportunities) : Opportunities :=
-  fun k n => e k n ∨ talk k n
-
-theorem dialogue_test (e talk : Opportunities) (o : Outlook) :
-    (∀ n, Learnable (exchange e talk) o n ↔ Learnable e o n) ↔
-    (∀ k n, Learnable e o k → talk k n → Learnable e o n) := by
-  constructor
-  · intro same k n before t
-    exact (same n).mp (.discover ((same k).mpr before) (.inr t))
-  · intro closed n
-    constructor
-    · intro h
-      induction h with
-      | known hk => exact .known hk
-      | discover _ edge ih =>
-        exact edge.elim (fun old => .discover ih old) (closed _ _ ih)
-    · intro h
-      induction h with
-      | known hk => exact .known hk
-      | discover _ edge ih => exact .discover ih (.inl edge)
-
-/-- 两边都听到从 1 到 2 的线索。一边已能从 0 学会 1，另一边还没有
-这样的机会。互相听懂可供尝试的建议也不能代替从自身起点取得的事由。 -/
-theorem same_suggestion_different_reach :
-    let first : Opportunities := fun k n => k = 0 ∧ n = 1
-    let talk : Opportunities := fun k n => k = 1 ∧ n = 2
-    let empty : Opportunities := fun _ _ => False
-    let o := stage true 1
-    ¬ Learnable first o 2 ∧ Learnable (exchange first talk) o 2 ∧
-      (∀ n, Learnable (exchange empty talk) o n ↔ Learnable empty o n) := by
-  refine ⟨?_,.discover (.discover (.known (k := 0) (Nat.zero_lt_succ _))
-    (.inl ⟨rfl,rfl⟩)) (.inr ⟨rfl,rfl⟩),?_⟩
-  · intro h
-    cases h with
-    | known hk => exact (by decide : ¬ 2 < 1) hk
-    | discover _ edge => exact (by decide : (2 : Nat) ≠ 1) edge.2
-  · apply (dialogue_test _ _ _).mpr
-    rintro k n h ⟨rfl,_⟩
-    cases h with
-    | known hk => exact False.elim (Nat.lt_irrefl _ hk)
-    | discover _ edge => exact False.elim edge
-
-/-! V，97–99。只规定情境集真包含时必须判优，能否比较一边增加一边损失的
-两种生活？给一个情境优先权，先看它是否从不能解释变成能解释；
-若在这点上没有差别，再看原来的严格扩展。无需给情境赋数值。
-这种优先权来自检验者，书中没有指定哪一项应当优先。 -/
-def priority (k : Nat) (o u : Outlook) :=
-  (¬ o.canInterpret k ∧ u.canInterpret k) ∨
-  ((o.canInterpret k ↔ u.canInterpret k) ∧ Improves o u)
-
-def extendsImprovement (r : Outlook → Outlook → Prop) :=
-  (∀ o, ¬ r o o) ∧
-  (∀ o u v, r o u → r u v → r o v) ∧
-  ∀ o u, Improves o u → r o u
-
-theorem priority_order (k : Nat) : extendsImprovement (priority k) := by
-  refine ⟨?_,?_,?_⟩
-  · rintro o (⟨no,yes⟩|⟨_,_,_,yes,no⟩) <;> exact no yes
-  · rintro o u v (⟨a,b⟩|⟨a,b⟩) (⟨c,d⟩|⟨c,d⟩)
-    · exact False.elim (c b)
-    · exact .inl ⟨a,c.mp b⟩
-    · exact .inl ⟨fun h => c (a.mp h),d⟩
-    · exact .inr ⟨a.trans c,improvement_trans b d⟩
-  · intro o u h
-    by_cases yes : u.canInterpret k
-    · by_cases old : o.canInterpret k
-      · exact .inr ⟨⟨h.1 k,fun _ => old⟩,h⟩
-      · exact .inl ⟨old,yes⟩
-    · exact .inr ⟨⟨h.1 k,fun hu => False.elim (yes hu)⟩,h⟩
-
-/-- 上述优先次序全都同意的严格改进，恰好就是原先的真包含。 -/
-theorem robust_comparison (o u : Outlook) :
-    (∀ k, priority k o u) ↔ Improves o u := by
-  constructor
-  · intro h
-    constructor
-    · intro k known
-      exact (h k).elim (fun a => a.2) (fun b => b.1.mp known)
-    · rcases h 0 with ⟨gap,here⟩|⟨_,better⟩
-      · exact ⟨0,here,gap⟩
-      · exact better.2
-  · exact fun better k => (priority_order k).2.2 o u better
-
-/-- 任意一次有得有失的变化，均有两条保留全部原判的传递严格次序
-给出相反结论。原检验只给部分次序，不推出两者同样好。 -/
-theorem mixed_reverses {o u : Outlook}
-    (gain : ∃ n, u.canInterpret n ∧ ¬ o.canInterpret n)
-    (loss : ∃ n, o.canInterpret n ∧ ¬ u.canInterpret n) :
-    (¬ Improves o u ∧ ¬ Improves u o) ∧
-    ∃ r s, extendsImprovement r ∧ extendsImprovement s ∧ r o u ∧ s u o := by
-  obtain ⟨n,yes,no⟩ := gain
-  obtain ⟨m,before,after⟩ := loss
-  exact ⟨⟨fun h => after (h.1 m before),fun h => no (h.1 n yes)⟩,
-    priority n,priority m,priority_order n,priority_order m,.inl ⟨no,yes⟩,.inl ⟨after,before⟩⟩
-
-/-! V，93–96；VI，101–102、117。w 是可能处境，c 是该处境中的社群。
-把“存在可辨认的当地道德区分”写作存在一项起作用的道德规范。
-仍须给出哪些区分够得上道德区分的判准。以下检验量词与适用范围，
-不以某种互惠行为给出这个判准。 -/
-variable {W N : Type}
-
-def recognizable (holds : W → C → N → Prop) (w : W) (c : C) :=
-  ∃ n, holds w c n
-
-def necessaryEverywhere (holds : W → C → N → Prop) :=
-  ∀ w c, recognizable holds w c
-
-/-- 每个世界各有一条在那里各地均有效的规范，且每个社群在另一世界换一条。
-这甚至容许实际世界在一条规范上趋同，仍不保证有哪一条必然遍在。 -/
-theorem convergence_not_necessity :
-    let holds := fun w _c n : Bool => n = w
-    necessaryEverywhere holds ∧ (∀ w, ∃ n, ∀ c, holds w c n) ∧
-      ¬ ∃ n, ∀ w c, holds w c n := by
-  refine ⟨fun w _ => ⟨w,rfl⟩,fun w => ⟨w,fun _ => rfl⟩,?_⟩
-  rintro ⟨_,h⟩
-  exact Bool.noConfusion ((h false true).symm.trans (h true true))
-
-/-- 更接近作者的多种道德：两种处境下各社群的规范彼此不同，
-依然处处有辨得出的道德。不能由“没有哪一条必然遍在”推出一个道德黑洞。 -/
-theorem diverse_yet_recognizable :
-    let holds := fun w c n : Bool => n = (if w then c else !c)
-    necessaryEverywhere holds ∧ ∀ w, ¬ ∃ n, ∀ c, holds w c n := by
-  refine ⟨fun _ _ => ⟨_,rfl⟩,?_⟩
-  rintro w ⟨_,h⟩
-  cases w <;> exact Bool.noConfusion ((h true).symm.trans (h false))
-
-/-! 第 95–96 页划船与搬沙发的条件。每个行动者在与人配合时有一项
-严格最偏好的出力方式。检验额外要求它对两人相同，双方在自发状态下
-都按它行动。仅在这两个条件外另列从配合成功到有道德区分的桥接。 -/
-variable {A : Type}
-
-def jointBest (pref : Bool → A → A → Prop) (a : A) :=
-  ∀ i b, a ≠ b → pref i a b
-
-theorem joint_best_unique (pref : Bool → A → A → Prop)
-    (strict : ∀ i, Doables.asymmetric (pref i))
-    {a b : A} (ha : jointBest pref a) (hb : jointBest pref b) : a = b :=
-  Classical.byContradiction fun ne =>
-    strict true a b (ha true b ne) (hb true a (Ne.symm ne))
+/-- V, p. 96. The argument is about directly lifting the sofa by its ends. Velleman next
+discusses the availability of a salient level of effort, which is a separate condition. -/
+theorem liftingTheSofa :
+    ∀ (T V H : Type) (lifting : T → Prop) (leftSpeed rightSpeed : T → V) (leftHeight rightHeight :
+      T → H), (∀ (t : T), (lifting t) → (leftSpeed t) = (rightSpeed t)) → (∀ (t : T), (lifting t)
+      → (leftHeight t) = (rightHeight t)) → ∀ (t : T), (lifting t) → ((leftSpeed t) , (leftHeight
+      t)) = ((rightSpeed t) , (rightHeight t)) := by
+  intro T V H lifting leftSpeed rightSpeed leftHeight rightHeight speed height t together
+  rw [speed t together,height t together]
 
 /-- VI, p. 117, cf. V, p. 96. Page 117 attaches the proviso about freedom to the community’s
 coming to coordinate. The last sentence concerns the likelihood of an absence of moral
@@ -3640,124 +3280,98 @@ theorem permittingAnUnsavoryPractice :
   obtain ⟨a,_,yes⟩ := there
   exact (none a).1 yes
 
-/-! VII，126–127，回读 I，4；V，98–99。
-相信有机会、找到一个可据以着手的方案、决意采取某项方案，须分别考察。
-下述“方案”只指定从哪一件已经懂的事出发，未要求预先选择发明的结果。
-有机会是可能成功的条件，无须每次都获益。 -/
-def opening (e : Opportunities) (o : Outlook) (k : Nat) :=
-  o.canInterpret k ∧ ∃ n, e k n ∧ ¬ o.canInterpret n
+/-- VII, p. 127. The antecedent preserves the reference to one’s own morality across the
+attitudes. The co-presence of the attitudes is taken from Velleman’s claim of compatibility.
+It is not inferred from a collection of possible social changes. -/
+theorem aspiringToProgress :
+    ∀ (P M : Type) (embodies hopesForMore peculiar : P → M → Prop) (serious : P → Prop), (∀ (p :
+      P) (m : M), (embodies p m) → (hopesForMore p m) → (serious p)) → ∀ (p : P), (∃ (m : M),
+      (embodies p m) ∧ (hopesForMore p m) ∧ (peculiar p m)) → (serious p) ∧ ∃ (m : M), (peculiar p
+      m) ∧ (hopesForMore p m) := by
+  intro P M embodies hopesForMore peculiar serious sufficient p attitudes
+  obtain ⟨m,already,more,here⟩ := attitudes
+  exact ⟨sufficient p m already more,m,here,more⟩
 
-def believesOpening (e : Opportunities) (live : Outlook → Prop) :=
-  (∃ o, live o) ∧ ∀ o, live o → ∃ k, opening e o k
+/-- VII, pp. 119, 121–122. Velleman changes Nagel’s declaration of love to a marriage
+proposal. The timing of the recognition is retained in the conclusion. The order relation
+refers only to this call. -/
+theorem theRecordedVoice :
+    ∀ (T : Type) (after : T → T → Prop) (heardRecording proposes : T → Prop) (knows : T → Prop),
+      (∀ (u t : T), (heardRecording u) → (after t u) → (knows t)) → (∃ (u t : T), (heardRecording
+      u) ∧ (after t u) ∧ (proposes t)) → ∃ (t : T), (proposes t) ∧ (knows t) ∧ ∃ (u : T),
+      (heardRecording u) ∧ (after t u) := by
+  intro T after heardRecording proposes knows retained event
+  obtain ⟨u,t,heard,later,words⟩ := event
+  exact ⟨t,words,retained u t heard later,u,heard,later⟩
 
-theorem stronger_belief (e : Opportunities) (live : Outlook → Prop)
-    (h : believesOpening e live) : believesProgress live := by
-  refine ⟨h.1,?_⟩
-  intro o ho
-  obtain ⟨k,_,n,_,gap⟩ := h.2 o ho
-  exact (progress_iff_room o).mpr ⟨n,gap⟩
+/-- VII, p. 127, cf. I, p. 3. Velleman suggests this way of explaining a common name. Its
+functional ground is a premise. Page 3 also discusses a family resemblance. The use of the
+same word by itself is not the functional premise. -/
+theorem theQuestionOfAFunction :
+    ∀ (M F : Type) (countsAsMorality : M → Prop) (serves : M → F → Prop) (ground : F → Prop), (∃
+      (f : F), (ground f)) → (∀ (f : F), (ground f) → ∀ (m : M), (countsAsMorality m) → (serves m
+      f)) → ∃ (f : F), ∀ (m : M), (countsAsMorality m) → (serves m f) := by
+  intro M F countsAsMorality serves ground basis applies
+  obtain ⟨f,h⟩ := basis
+  exact ⟨f,applies f h⟩
 
-/-- 在逐项学习的例子里，唯一能接着走的起点是最后学到的那一项。 -/
-theorem last_known (b : Bool) (n k : Nat) :
-    opening successive (stage b (n+1)) k ↔ k = n := by
-  constructor
-  · rintro ⟨hk,m,eq,gap⟩
-    have step : m = k+1 := eq
-    subst m
-    exact Nat.le_antisymm (Nat.le_of_lt_succ hk)
-      (Nat.le_of_not_gt fun lt => gap (Nat.succ_lt_succ lt))
-  · rintro rfl
-    exact ⟨Nat.lt_succ_self _,_,rfl,Nat.lt_irrefl _⟩
+/-- VII, p. 127. The variable p ranges over people forming communities collectively. The
+assumptions spell out what Velleman takes to belong to the human form of life. The norms and
+the aspects may depend on the community. -/
+theorem normsInACommunity :
+    ∀ (P C N H : Type) (forms : P → C → Prop) (shares : C → N → Prop) (expresses : N → H → Prop)
+      (aspect : H → Prop), (∀ (p : P), ∃ (c : C), (forms p c)) → (∀ (p : P) (c : C), (forms p c) →
+      ∃ (n : N), (shares c n)) → (∀ (c : C) (n : N), (shares c n) → ∃ (h : H), (aspect h) ∧
+      (expresses n h)) → ∀ (p : P), ∃ (c : C) (n : N) (h : H), (forms p c) ∧ (shares c n) ∧
+      (aspect h) ∧ (expresses n h) := by
+  intro P C N H forms shares expresses aspect form share express p
+  obtain ⟨c,people⟩ := form p
+  obtain ⟨n,values⟩ := share p c people
+  obtain ⟨h,part,about⟩ := express c n values
+  exact ⟨c,n,h,people,values,part,about⟩
 
-def twoStarts (o : Outlook) := o = stage true 1 ∨ o = stage true 2
+/-- VII, p. 127. Velleman points out what would be required by this way of thinking. The
+predicate groundedInValue refers to the proposed justification common to all moralities, not
+to any appreciation of particular goods in their own settings. -/
+theorem aFunctionAndItsValue :
+    ∀ (F : Type) (groundedInValue acrossBoundaries : F → Prop) (f : F), (∀ (u : F),
+      (groundedInValue u) → (acrossBoundaries u)) → ¬acrossBoundaries f → ¬groundedInValue f := by
+  intro F groundedInValue acrossBoundaries f must noValue proposed
+  exact noValue (must f proposed)
 
-def planFrom {T : Type} (e : Opportunities) (live : Outlook → Prop) (cue : Outlook → T) :=
-  ∃ choose : T → Nat, ∀ o, live o → opening e o (choose (cue o))
+/-- VII, p. 127, cf. V, pp. 98–99. The earlier inference about a development is applied to
+developments restricted to those that retain specificity. Whether such a development is
+possible is left as the premise expressed by Velleman’s may. The comparison is of a morality
+with a possible development of its own. -/
+theorem developingWithoutConvergence :
+    ∀ (M F : Type) (moral : M → Prop) (serves : M → F → Prop) (develops : M → M → Prop) (better :
+      F → M → M → Prop) (f : F) (remainsSpecific : M → M → Prop), (∀ (m : M), (moral m) → (serves
+      m f)) → (∀ (m : M), (moral m) → (serves m f) → ∃ (n : M), (develops m n) ∧ (serves n f) ∧
+      (better f n m) ∧ (remainsSpecific m n)) → ∀ (m : M), (moral m) → ∃ (n : M), (serves m f) ∧
+      (develops m n) ∧ (remainsSpecific m n) ∧ (serves n f) ∧ (better f n m) := by
+  intro M F moral serves develops better f remainsSpecific same growth m old
+  let specific := fun x y => develops x y ∧ remainsSpecific x y
+  have route : ∀ x, moral x → serves x f → ∃ y, specific x y ∧ serves y f ∧ better f y x := by
+    intro x earlier role
+    obtain ⟨y,step,still,more,own⟩ := growth x earlier role
+    exact ⟨y,⟨step,own⟩,still,more⟩
+  obtain ⟨n,first,⟨step,own⟩,now,more⟩ :=
+    PhilosophyLean.Velleman.fromEachExistingMorality M F moral serves specific better f same route m old
+  exact ⟨n,first,step,own,now,more⟩
 
-theorem possible_from_either : believesOpening successive twoStarts := by
-  refine ⟨⟨_,.inl rfl⟩,?_⟩
-  rintro o (rfl|rfl)
-  · exact ⟨0,(last_known _ 0 _).mpr rfl⟩
-  · exact ⟨1,(last_known _ 1 _).mpr rfl⟩
-
-/-- 各种情况都能进步，仍不足以在未辨出处境时选定从何入手。
-在这两个起点间，恰好能分辨二者时才有一份据所见线索选择起点的方案。
-没有要求行动者先消除所有不确定性。 -/
-theorem plan_iff_distinguish {T : Type} [DecidableEq T] (cue : Outlook → T) :
-    planFrom successive twoStarts cue ↔ cue (stage true 1) ≠ cue (stage true 2) := by
-  constructor
-  · rintro ⟨choose,h⟩ eq
-    have a := (last_known true 0 _).mp (h _ (.inl rfl))
-    have b := (last_known true 1 _).mp (h _ (.inr rfl))
-    exact (by decide : (0 : Nat) ≠ 1) (a.symm.trans ((congrArg choose eq).trans b))
-  · intro ne
-    refine ⟨fun x => if x = cue (stage true 1) then 0 else 1,?_⟩
-    rintro o (rfl|rfl)
-    · exact (last_known _ 0 _).mpr (if_pos rfl)
-    · exact (last_known _ 1 _).mpr (if_neg (Ne.symm ne))
-
-theorem belief_without_uniform_plan :
-    believesProgress twoStarts ∧ believesOpening successive twoStarts ∧
-      ¬ planFrom successive twoStarts (fun _ => ()) :=
-  ⟨stronger_belief _ _ possible_from_either,possible_from_either,
-    fun h => (plan_iff_distinguish _).mp h rfl⟩
-
-/-! 第 127 页后段充分条件的一个加强实例。
-把“把向来所得当作进步”落实为当事人认可一段可以查验的既往改善，
-把“立志”具体化为已决定从一项有机会的旧事由着手。这个充分例比一般志向窄，
-并不排除有人先立志而尚未形成方案。 -/
-structure Resolution where
-  live : Outlook → Prop
-  countsAsProgress : Outlook → Outlook → Prop
-  intends : Option Nat
-
-def engaged (r : Resolution) :=
-  (∃ o, r.live o) ∧ ∃ k, r.intends = some k ∧ ∀ o, r.live o →
-    (∃ p, Improves p o ∧ r.countsAsProgress p o) ∧ opening successive o k
-
-def twoPractices (o : Outlook) := o = stage true 1 ∨ o = stage false 1
-
-def outlookOnProgress (a : Option Nat) : Resolution :=
-  ⟨twoPractices,fun p o => Journey preservesPractice p o,a⟩
-
-theorem undertake_or_defer :
-    (∀ a, believesOpening successive (outlookOnProgress a).live) ∧
-    (∀ a, engaged (outlookOnProgress a) ↔ a = some 0) := by
-  constructor
-  · intro a
-    refine ⟨⟨_,.inl rfl⟩,?_⟩
-    rintro o (rfl|rfl) <;> exact ⟨0,(last_known _ 0 _).mpr rfl⟩
-  · intro a
-    constructor
-    · rintro ⟨_,k,h,starts⟩
-      have eq := (last_known true 0 k).mp (starts _ (.inl rfl)).2
-      exact h.trans (congrArg some eq)
-    · rintro rfl
-      refine ⟨⟨_,.inl rfl⟩,0,rfl,?_⟩
-      rintro o (rfl|rfl)
-      · exact ⟨⟨_,path_improves (iterated_change true 0),iterated_change true 0⟩,
-          (last_known true 0 _).mpr rfl⟩
-      · exact ⟨⟨_,path_improves (iterated_change false 0),iterated_change false 0⟩,
-          (last_known false 0 _).mpr rfl⟩
-
-/-- 两个论证负担不同。仅以上述积极承担为充分条件，可给出与地方分歧
-相容的认真事例。它还容许把认真限定于这种承担，故推不出仅有信念就足够。
-这没有证明确实存在缺乏道德认真的信念持有者。 -/
-theorem compatibility_needs_less :
-    (∀ serious : Resolution → Prop, (∀ r, engaged r → serious r) →
-      ∃ r, serious r ∧ believesProgress r.live ∧
-      ∃ o u, r.live o ∧ r.live u ∧ supportsAdmiration o .cited ∧ ¬ supportsAdmiration u .cited) ∧
-    (∃ serious : Resolution → Prop, (∀ r, engaged r → serious r) ∧
-      ¬ ∀ r, believesProgress r.live → serious r) := by
-  obtain ⟨belief,act⟩ := undertake_or_defer
-  constructor
-  · intro serious enough
-    have split := local_reason (stage true 1) (stage false 1) rfl rfl
-    exact ⟨_,enough _ ((act (some 0)).mpr rfl),stronger_belief _ _ (belief (some 0)),
-      _,_,Or.inl rfl,Or.inr rfl,split.1,split.2.2⟩
-  · refine ⟨engaged,fun _ h => h,?_⟩
-    intro sufficient
-    exact Option.noConfusion ((act none).mp (sufficient _ (stronger_belief _ _ (belief none))))
+/-- VII, pp. 126–127. Here p ranges over the attitudes possible on Velleman’s account. The
+witness is the possibility he describes for a relativist, not a claim to have surveyed an
+actual population. The necessity under discussion is the demand introduced at the foot of page
+126. -/
+theorem seriousnessWithLocalValidity :
+    ∀ (P M : Type) (own believesFurther : P → M → Prop) (serious persuaded : P → Prop), (∀ (p : P)
+      (m : M), (own p m) → (believesFurther p m) → (serious p)) → (∃ (p : P) (m : M), (own p m) ∧
+      (believesFurther p m) ∧ ¬persuaded p) → (∃ (p : P), (serious p) ∧ ¬persuaded p) ∧ ¬(∀ (p :
+      P), (serious p) → (persuaded p)) := by
+  intro P M own believesFurther serious persuaded sufficient possible
+  obtain ⟨p,m,ours,canImprove,without⟩ := possible
+  have engaged := theBeliefThatSuffices P M own believesFurther serious sufficient p ⟨m,ours,canImprove⟩
+  exact ⟨⟨p,engaged,without⟩,fun demand => without (demand p engaged)⟩
 
 end PhilosophyLean.Velleman.CrossReadings
 
@@ -4741,16 +4355,6 @@ theorem adaptingWhatIsSaid :
   obtain ⟨change,showing⟩ := practice a b c r read answer
   exact ⟨showing,r,read,change⟩
 
-/-! III.1，31、33，回读 V，90–91 注 14、15。固定一人、一种行动。
-basis w c 表示 w 中实际据 c 而行。对何者可作理由设两条界限。
-实际据以行动的列入，可列入的至少在某一容许情形下能据以行动。
-前一条是为检验补入的，后一条取自书页 31。两处 c 要有跨情形的同一标准。 -/
-def mayGuide (possible : W → W → Prop) (basis : W → C → Prop) (w : W) (c : C) :=
-  ∃ v, possible w v ∧ basis v c
-
-def withinBounds (possible : W → W → Prop) (basis reason : W → C → Prop) :=
-  (∀ w c, basis w c → reason w c) ∧ (∀ w c, reason w c → mayGuide possible basis w c)
-
 /-- III.1, p. 31. Velleman lays down these conditions without argument. In the cough example
 the consideration is that coughing will relieve the tickle. A possible occasion of acting on
 it need not be the occasion on which a cough actually escapes. -/
@@ -4764,26 +4368,30 @@ theorem potentialBasisOfAnAction :
   have h := cause c w b
   exact ⟨w,b,h,does c w h⟩
 
-/-- 若实际据以行事的项全属某一类，且同一项跨情形不改类别，才可用
-可能性条件作种类推论。类别列在情形之外是这里额外给定的。 -/
-theorem transfer_kind {possible : W → W → Prop} {basis reason : W → C → Prop}
-    (potential : ∀ w c, reason w c → mayGuide possible basis w c)
-    (kind : C → Prop) (actual : ∀ w c, basis w c → kind c) :
-    ∀ w c, reason w c → kind c := by
-  intro w c h
-  obtain ⟨v,_,b⟩ := potential w c h
-  exact actual v c b
+/-- V, p. 91 n. 15, cf. III.1, p. 31. W ranges over occasions possible for this agent and this
+act. The condition is the one he endorses in note 15 and uses on page 31. No converse is
+needed. -/
+theorem possibleReasonForActing :
+    ∀ (C W : Type) (reason : C → Prop) (actsOn : C → W → Prop), (∀ (c : C), (reason c) → ∃ (w :
+      W), (actsOn c w)) → ∀ (c : C), (∀ (w : W), ¬actsOn c w) → ¬reason c := by
+  intro C W reason actsOn possible c never used
+  obtain ⟨w,actual⟩ := possible c used
+  exact never w actual
 
-/-- 有两项同属一类的考虑。它们都能成为根据，每次实际只据其中一项行事。 -/
-theorem one_kind_two_extensions :
-    let actual := fun w c : Bool => w = c
-    let possible := fun _ _ : Bool => True
-    withinBounds possible actual actual ∧
-    withinBounds possible actual (fun _ _ => True) ∧
-    ¬ actual false true ∧ mayGuide possible actual false true :=
-  ⟨⟨fun _ _ h => h,fun w _ h => ⟨w,True.intro,h⟩⟩,
-    ⟨fun _ _ _ => True.intro,fun _ c _ => ⟨c,True.intro,rfl⟩⟩,
-    by decide,⟨true,True.intro,rfl⟩⟩
+/-- V, p. 91 n. 15. The example comes from Davidson. Velleman is unsure how Davidson would
+resolve the dispute over reasons for acting. The identification of reasons with attitudes is
+Velleman’s own and is left undefended in note 15. The two possibility claims do not fix a
+joint occasion. -/
+theorem addingSageToTheStew :
+    ∀ (A F W : Type) (attitude reason : A → Prop) (content : A → F) (actsOn : A → W → Prop)
+      (desire belief : A) (better sage : F), (content desire) = better → (content belief) = sage →
+      (reason desire) → (reason belief) → (∀ (a : A), (reason a) → (attitude a)) → (∀ (a : A),
+      (reason a) → ∃ (w : W), (actsOn a w)) → (∃ (a : A) (w : W), (attitude a) ∧ (content a) =
+      better ∧ (actsOn a w)) ∧ ∃ (b : A) (v : W), (attitude b) ∧ (content b) = sage ∧ (actsOn b v) := by
+  intro A F W attitude reason content actsOn desire belief better sage dc bc rd rb view potential
+  obtain ⟨w,onDesire⟩ := potential desire rd
+  obtain ⟨v,onBelief⟩ := potential belief rb
+  exact ⟨⟨desire,w,view desire rd,dc,onDesire⟩,belief,v,view belief rb,bc,onBelief⟩
 
 /-- III.1, p. 32 and n. 20. Velleman supplies a reading of Kant for the purposes of this
 section. The universal condition concerns recognizability under the proposal. It makes no
@@ -4930,10 +4538,6 @@ theorem intendingToBeUnintelligible :
   intro P needsDangerous mustObscure needsAnticipation needs anticipate p h
   exact anticipate p (needs p h)
 
-
-
-
-
 /-! III.2，50–51。区分先取得「施事」的一般观念与先掌握如何使行为
 可解读的方式。假如前者只能从先前已经亲历的施事学会，而每次施事
 又都需要先有按该观念作的承诺，一段有开端的历史里便没有第一次。
@@ -5017,44 +4621,23 @@ open PhilosophyLean.Velleman.Doables
 
 variable {C W P F : Type}
 
-/-! IV，69–70，VI，108。在模型中只按各人自己所见排除可能情况。
-每一方可有自己的识别方式。只有进一步保证一方一旦看到相应线索，
-另一方也有把握见到自己的相应线索，场合又确实符合要求，才得到下列证书。
-此处不把有根据的信心直接定义为知识。 -/
-def sameCue (see : Bool → W → C) (i : Bool) (u v : W) := see i u = see i v
+/-- IV, pp. 69–70. Here common knowledge is represented by truth along finite sequences of the
+two participants’ epistemic alternatives. The first step gives each person’s knowledge. The
+proposition contains both conditional intentions. -/
+theorem bothKnowTheIntentions :
+    ∀ (W : Type) (r : Bool → W → W → Prop) (w : W) (one other : W → Prop), (common r w (fun (x :
+      W) => (one x) ∧ (other x))) → (everyone r w one) ∧ (everyone r w other) := by
+  intro W r w one other known
+  exact ⟨fun i x e => (known x (.step i .here e)).1,fun i x e => (known x (.step i .here e)).2⟩
 
-def sharedSignal (see : Bool → W → C) (w : W) (p : W → Prop) :=
-  ∃ accepts : Bool → C → Prop,
-    (∀ i, accepts i (see i w)) ∧
-    (∀ x i, accepts i (see i x) → p x ∧ ∀ j, accepts j (see j x))
-
-/-- 从共同知识取出一个识别办法。在从本处经过有限多次换位可达的
-场合里出现过的线索全部接纳。反向沿换位路径逐步传递双方的接纳。 -/
-theorem signal_criterion (see : Bool → W → C) (w : W) (p : W → Prop) :
-    common (sameCue see) w p ↔ sharedSignal see w p := by
-  constructor
-  · intro h
-    refine ⟨fun i c => ∃ y, Reach (sameCue see) w y ∧ see i y = c,
-      fun _ => ⟨w,.here,rfl⟩,?_⟩
-    rintro x i ⟨y,path,eq⟩
-    have step : Reach (sameCue see) w x := .step i path eq
-    exact ⟨h x step,fun _ => ⟨x,step,rfl⟩⟩
-  · rintro ⟨accepts,first,secure⟩ x path
-    have register : ∀ i, accepts i (see i x) := by
-      induction path with
-      | here => exact first
-      | @step u v i _ e ih =>
-        have h : see i u = see i v := e
-        exact (secure v i (h ▸ ih i)).2
-    exact (secure x false (register false)).1
-
-/-- 旧例中每个参与者都能凭自己的线索断定分类共享，但不存在能
-相互保证的两套接纳办法。并非先把某一特定的接纳办法判作失败。 -/
-theorem tacit_without_assurance :
-    let p := fun x : Scene => x ≠ .gathering
-    (∀ i x, cue i x = cue i .street → p x) ∧ ¬ sharedSignal cue .street p :=
-  ⟨fun i x e => each_knows_but_not_common.2.1 i x e.symm,
-    fun h => each_knows_but_not_common.2.2 ((signal_criterion _ _ _).mpr h)⟩
+/-- IV, pp. 69–70. Velleman says that each knows the intentions and that both know that they
+know. This is the second step of his description. The accessibility relations are the same at
+both steps. -/
+theorem knowingThatTheOtherKnows :
+    ∀ (W : Type) (r : Bool → W → W → Prop) (w : W) (intentions : W → Prop), (common r w
+      intentions) → (everyone r w (fun (x : W) => (everyone r x intentions))) := by
+  intro W r w intentions known i x first j y second
+  exact known y (.step j (.step i .here first) second)
 
 /-- VI, p. 103 and n. 4. Note 4 distinguishes the reference to the thinker from the additional
 reference to this very reflexive thought. The two occurrences of the thought are kept in place
@@ -6150,155 +5733,93 @@ theorem strictness (a b : Nat) (ha : 0 < a) (hb : 0 < b) (w : Bool) :
 
 end PhilosophyLean.Weatherson.Games.Belief
 
-/-! IV，书页 69–71，回读 VI，108–109（第二增订版 PDF 页码加 13）。
-原文的信心未量化。以下对它作一种可检验的加强。每一层都按同一先验、
-同一线索计算，各层所询问的事件则不同。严格知识仍按原有的路径模型解释。 -/
+/-! IV, pp. 69–71. Signals, justified confidence, common knowledge and shared scenarios. -/
 namespace PhilosophyLean.Velleman.Confidence
 
 open PhilosophyLean.Velleman.Doables
 open PhilosophyLean.Velleman.Sociality
-open Scene
+/-- IV, pp. 69–70. The episode includes avoiding prolonged looks, standing too close or
+following too closely. The meaning attached to these gestures is supplied by Velleman. The
+predicates range over these pedestrians and their conduct. -/
+theorem implicitSignalsOnTheStreet :
+    ∀ (P G : Type) (uses : P → G → Prop) (signals : G → Prop) (saysSo : P → Prop), (∀ (p : P), ∃
+      (g : G), (uses p g) ∧ (signals g)) → (∀ (p : P), ¬saysSo p) → ∀ (p : P), ∃ (g : G), (signals
+      g) ∧ (uses p g) ∧ ¬saysSo p := by
+  intro P G uses signals saysSo tacit silent p
+  obtain ⟨g,gesture,message⟩ := tacit p
+  exact ⟨g,message,gesture,silent p⟩
 
-def shared (x : Scene) := x ≠ gathering
+/-- IV, p. 70. The conditional is specific to Velleman’s description of these signals and
+intentions. The finite levels are obtained from common knowledge by the earlier equivalence.
+Vindication is a premise. -/
+theorem vindicatedInTheEvent :
+    ∀ (W : Type) (r : Bool → W → W → Prop) (w : W) (intentions grounded vindicated : W → Prop), (∀
+      (x : W), (grounded x) → (vindicated x) → (common r x intentions)) → (grounded w) →
+      (vindicated w) → (common r w intentions) ∧ ∀ (n : Nat), (depth r intentions n w) := by
+  intro W r w intentions grounded vindicated account confidence support
+  have knew := account w confidence support
+  exact ⟨knew,(all_depths r intentions w).mpr knew⟩
 
-/-- 街上、门口、聚会的权数依次为 1、d、1，d 为正。
-把一人所见和实际相同的情形中，属于事件 p 的权数相加。 -/
-noncomputable def weight (d : Nat) (i : Bool) (x : Scene) (p : Scene → Prop) : Nat := by
-  let _ := Classical.propDecidable
-  exact (if cue i x = cue i street ∧ p street then 1 else 0) +
-    (if cue i x = cue i doorway ∧ p doorway then d else 0) +
-    (if cue i x = cue i gathering ∧ p gathering then 1 else 0)
+/-- IV, p. 70. The ascription is the one at stake in the encounter. Whether the confidence is
+vindicated in the event is a further condition in this paragraph. -/
+theorem justifiedConfidenceOnTheStreet :
+    ∀ (P I : Type) (otherIntention confident justified certain : P → I → Prop), (∀ (p : P), ∃ (i :
+      I), (otherIntention p i)) → (∀ (p : P) (i : I), (otherIntention p i) → (confident p i) ∧
+      (justified p i)) → (∀ (p : P) (i : I), (otherIntention p i) → ¬certain p i) → ∀ (p : P), ∃
+      (i : I), (otherIntention p i) ∧ (justified p i) ∧ (confident p i) ∧ ¬certain p i := by
+  intro P I otherIntention confident justified certain other grounds short p
+  obtain ⟨i,assigned⟩ := other p
+  have pair := grounds p i assigned
+  exact ⟨i,assigned,pair.2,pair.1,short p i assigned⟩
 
-def confident (k d : Nat) (x : Scene) (p : Scene → Prop) :=
-  ∀ i, k * weight d i x (fun y => ¬ p y) ≤ weight d i x p
+/-- IV, pp. 69–70. The first condition belongs to the example. The second comes from the next
+paragraph on the doables one can intend. The proof connects their conclusions using one pair
+of participants throughout. -/
+theorem sharingTheClassification :
+    ∀ (W : Type) (r : Bool → W → W → Prop) (w : W) (intentions shared grounded vindicated : W →
+      Prop), (∀ (x : W), (grounded x) → (vindicated x) → (common r x intentions)) → (∀ (x : W),
+      (intentions x) → (shared x)) → (grounded w) → (vindicated w) → (∀ (n : Nat), (depth r
+      intentions n w)) ∧ ∀ (n : Nat), (depth r shared n w) := by
+  intro W r w intentions shared grounded vindicated account require confidence support
+  have known := vindicatedInTheEvent W r w intentions grounded vindicated account confidence support
+  have kinds := knownDoablesForAJointIntention W r w intentions shared known.1 require
+  exact ⟨known.2,(all_depths r shared w).mpr kinds.2.2⟩
 
-/-- 事实得到印证也计入各层的检验。门槛为 k/(k+1)。 -/
-def layer (k d : Nat) : Nat → Scene → Prop
-  | 0, x => shared x
-  | n+1, x => shared x ∧ confident k d x (layer k d n)
+/-- IV, pp. 70–71. Velleman suggests asking at the door. The disjunction restricts the proof
+to the routes he mentions. Its point is the practical knowledge still needed on the suggested
+route. -/
+theorem restaurantAndDirections :
+    ∀ (P S : Type) (knows : P → S → Prop) (participates asks : P → Prop) (meal directions : S), (∀
+      (p : P), (participates p) → (knows p meal) ∨ (asks p)) → (∀ (p : P), (asks p) → (knows p
+      directions)) → ∀ (p : P), (participates p) → ¬knows p meal → (asks p) ∧ (knows p directions) := by
+  intro P S knows participates asks meal directions routes need p proceeds newHere
+  have requested := (routes p proceeds).resolve_left newHere
+  exact ⟨requested,need p requested⟩
 
-/-- 第一人把街上和门口合看。第二人在街上能认准，在门口却不能
-排除聚会，因而门口的第一层恰有一道权数条件。 -/
-theorem firstLayer (k d : Nat) :
-    layer k d 1 street ∧ (layer k d 1 doorway ↔ k ≤ d) ∧ ¬ layer k d 1 gathering := by
-  refine ⟨⟨by unfold shared; decide,?_⟩,⟨fun h => ?_, fun h => ⟨by unfold shared; decide,?_⟩⟩,fun h => h.1 rfl⟩
-  · intro i
-    cases i <;> simp [weight,cue,layer,shared]
-  · simpa [weight,cue,layer,shared] using h.2 true
-  · intro i
-    cases i <;> simp [weight,cue,layer,shared,h]
+/-- IV, p. 71. Velleman allows both ways of finding out. The order is the order for the
+present course in the scenario as recounted. Dessert comes later and condiments already on the
+table are left out. -/
+theorem aMenuAndAnOrder :
+    ∀ (T : Type) (before : T → T → Prop) (menu told deliberates orders : T → Prop), (∀ (x y z :
+      T), (before x y) → (before y z) → (before x z)) → (∀ (t : T), (orders t) → ∃ (u : T),
+      (deliberates u) ∧ (before u t)) → (∀ (u : T), (deliberates u) → ∃ (v : T), ((menu v) ∨ (told
+      v)) ∧ (before v u)) → ∀ (t : T), (orders t) → ∃ (v : T), ((menu v) ∨ (told v)) ∧ (before v
+      t) := by
+  intro T before menu told deliberates orders earlier consider inform t order
+  obtain ⟨u,think,thenOrder⟩ := consider t order
+  obtain ⟨v,choice,thenThink⟩ := inform u think
+  exact ⟨v,choice,earlier v u t thenThink thenOrder⟩
 
-/-- 只要门口的条件成立，每一层的成功事件仍是街上和门口。
-归纳没有假设参与者知道一个已经算出的无穷层次。 -/
-theorem stableLayers (k d : Nat) (enough : k ≤ d) (n : Nat) :
-    layer k d n = shared := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    funext x
-    rw [layer, ih]
-    have h := firstLayer k d
-    apply propext
-    refine ⟨And.left, fun hx => ?_⟩
-    cases x with
-    | street => exact h.1
-    | doorway => exact h.2.1.mpr enough
-    | gathering => exact False.elim (hx rfl)
-
-/-- 门口的第一层若失败，街上第一人对上一层的胜算降为 1 比 d。
-当门槛高于一半时，这会使第二层失败。因此在本例两层即能检验各层。 -/
-theorem exactThreshold (k d : Nat) (strict : 1 < k) (positive : 0 < d) :
-    (layer k d 2 street ↔ k ≤ d) ∧ ((∀ n, layer k d n street) ↔ k ≤ d) := by
-  have atTwo : layer k d 2 street → k ≤ d := by
-    intro h
-    by_cases e : k ≤ d
-    · exact e
-    have ⟨s,m,g⟩ := firstLayer k d
-    have nd : ¬ layer k d 1 doorway := fun u => e (m.mp u)
-    have impossible : k * d ≤ 1 := by
-      simpa [weight,cue,s,nd,g] using h.2 false
-    have low : k * 1 ≤ k * d := Nat.mul_le_mul_left k positive
-    omega
-  have all : k ≤ d → ∀ n, layer k d n street := by
-    intro e n
-    rw [stableLayers k d e n]
-    unfold shared; decide
-  exact ⟨⟨atTwo,fun e => all e 2⟩,⟨fun h => atTwo (h 2),all⟩⟩
-
-/-- 先任取一个小于一的高门槛，再构造一组权数。并未断言一组固定
-权数能通过一切门槛。复用严格知识与反复换位等价的旧证。 -/
-theorem confidentAtEveryDepth (k : Nat) (strict : 1 < k) :
-    ∃ d : Nat, 0 < d ∧ (∀ n, layer k d n street) ∧
-      ¬ common indistinguishable street shared ∧
-      ¬ (∀ n, depth indistinguishable shared n street) := by
-  have pos : 0 < k := by omega
-  have no : ¬ common indistinguishable street shared := each_knows_but_not_common.2.2
-  exact ⟨k,pos,(exactThreshold k k strict pos).2.mpr (Nat.le_refl _),no,
-    fun h => no ((all_depths _ _ _).mp h)⟩
-
-/-- 另作一种解释，双方公开承认哪些处境还须考虑。
-这一步会改变各人可达的处境，和只重算原处境的权数不同。 -/
-def afterNews (live : Scene → Prop) (i : Bool) (x y : Scene) :=
-  indistinguishable i x y ∧ live y
-
-theorem publicCorrection (live : Scene → Prop) (actual : live street) :
-    common (afterNews live) street shared ↔ ¬ (live doorway ∧ live gathering) := by
-  constructor
-  · rintro h ⟨d,g⟩
-    have e : Reach (afterNews live) street doorway := .step false .here ⟨rfl,d⟩
-    have f : Reach (afterNews live) street gathering := .step true e ⟨rfl,g⟩
-    exact h gathering f rfl
-  · intro cut x path
-    have inv : live x ∧ shared x := by
-      induction path with
-      | here => exact ⟨actual,by unfold shared; decide⟩
-      | @step x y i _ e ih =>
-        refine ⟨e.2,?_⟩
-        intro bad
-        change y = gathering at bad
-        subst y
-        cases x with
-        | street => cases i <;> exact Bool.noConfusion e.1
-        | doorway => exact cut ⟨ih.1,e.2⟩
-        | gathering => exact ih.2 rfl
-    exact inv.2
-
-/-- 以 shared 代表两项互以对方为条件的意向俱在。即使聚会时
-其中一人不打算配合，双方仍能理解那种行动。沿用前章的识别要求，
-分别检验分类和意向两个层次。 -/
-def intends (x : Scene) (i : Bool) := i = false ∨ shared x
-
-def readsAction (x : Scene) (i : Bool) := x = gathering ∨ intends x i
-
-theorem sharedTaxonomyAlone :
-    (∀ x i, intends x i → intends x (!i) → readsAction x i) ∧
-    common indistinguishable street (fun x => ∀ i, readsAction x i) ∧
-    ¬ common indistinguishable street (fun x => ∀ i, intends x i) := by
-  refine ⟨fun _ _ h _ => .inr h,?_,?_⟩
-  · intro x _ i
-    by_cases e : x = gathering
-    · exact .inl e
-    · exact .inr (.inr e)
-  · intro h
-    apply each_knows_but_not_common.2.2
-    intro x path
-    exact (h x path true).resolve_left (by decide)
-
-theorem correctedPlans (live : Scene → Prop) (actual : live street)
-    (identifies : Scene → Bool → Prop)
-    (need : ∀ x i, intends x i → intends x (!i) → identifies x i) :
-    (common (afterNews live) street (fun x => ∀ i, intends x i) ∧
-      common (afterNews live) street (fun x => ∀ i, identifies x i)) ↔
-      ¬ (live doorway ∧ live gathering) := by
-  constructor
-  · intro h
-    exact (publicCorrection live actual).mp
-      (fun x path => (h.1 x path true).resolve_left (by decide))
-  · intro cut
-    have p := (publicCorrection live actual).mpr cut
-    have both : common (afterNews live) street (fun x => ∀ i, intends x i) :=
-      fun x path _ => .inr (p x path)
-    exact ⟨both,taxonomy_for_joint_plans _ _ _ _ both need⟩
+/-- IV, p. 71. The predicates have the same episode as their setting. Velleman locates joint
+performance at the level of the handoff. The conclusion concerns participation in this
+exchange alone. -/
+theorem handingOverTheWallet :
+    ∀ (P O : Type) (gives takes : P → O → Prop) (handoff : P → P → O → Prop) (wallet : O) (victim
+      robber : P), victim ≠ robber → (gives victim wallet) → (takes robber wallet) → (∀ (p q : P),
+      (gives p wallet) → (takes q wallet) → (handoff p q wallet)) → ∃ (p q : P), p ≠ q ∧ (gives p
+      wallet) ∧ (takes q wallet) ∧ (handoff p q wallet) := by
+  intro P O gives takes handoff wallet victim robber different surrendered took together
+  exact ⟨victim,robber,different,surrendered,took,together victim robber surrendered took⟩
 
 end PhilosophyLean.Velleman.Confidence
 

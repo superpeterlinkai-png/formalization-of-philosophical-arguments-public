@@ -28,7 +28,7 @@
 
 ### 0742
 
-概念与条件　[`indispensable`](../../PhilosophyLean/HegelSpiritRight.lean#L1158)
+概念与条件　[`indispensable`](../../PhilosophyLean/HegelSpiritRight.lean#L1267)
 
 若起点异于待检验的环节，则从起点到终点没有避开该环节的路径，恰好当可划出一个含起点而不含终点的范围，凡从中出去的一步都只能落在该环节上。
 
@@ -50,7 +50,7 @@
 
 ### 0743
 
-概念与条件　[`exhaustion`](../../PhilosophyLean/HegelSpiritRight.lean#L1078)
+概念与条件　[`exhaustion`](../../PhilosophyLean/HegelSpiritRight.lean#L1187)
 
 对一组已纳入考察的项，再没有可按规定关联添入的新项，恰好当这组项对关联封闭。
 
@@ -62,7 +62,7 @@
 
 ### 0744
 
-反例　[`external_addition`](../../PhilosophyLean/HegelSpiritRight.lean#L1147)
+反例　[`external_addition`](../../PhilosophyLean/HegelSpiritRight.lean#L1256)
 
 若目的并未要求某项，就有一个把它和开端一起收进来、再也无缺可补的集合，却不能从开端逐项展开得到。
 
@@ -138,7 +138,7 @@
 
 ### 0749
 
-概念与条件　[`differentiation`](../../PhilosophyLean/HegelSpiritRight.lean#L1133)
+概念与条件　[`differentiation`](../../PhilosophyLean/HegelSpiritRight.lean#L1242)
 
 从只记开端的状态能添一次新项，且添完不能再走回原记录，恰好当开端有一步能到某个异于自身的项。
 
@@ -150,7 +150,7 @@
 
 ### 0750
 
-推论　[`justified`](../../PhilosophyLean/HegelSpiritRight.lean#L1096)
+推论　[`justified`](../../PhilosophyLean/HegelSpiritRight.lean#L1205)
 
 若从只记开端出发按要求逐次扩充，则所得记录中的每项都可以从开端展开到。
 
@@ -162,7 +162,7 @@
 
 ### 0751
 
-推论　[`attainable`](../../PhilosophyLean/HegelSpiritRight.lean#L1111)
+推论　[`attainable`](../../PhilosophyLean/HegelSpiritRight.lean#L1220)
 
 若眼前记录已按要求展开，且目的蕴含某一项，那么可以继续到一份包含这项的记录。
 
@@ -174,7 +174,7 @@
 
 ### 0752
 
-推论　[`completed`](../../PhilosophyLean/HegelSpiritRight.lean#L1124)
+推论　[`completed`](../../PhilosophyLean/HegelSpiritRight.lean#L1233)
 
 若一份记录已从开端展开得到，又穷尽了可添的内容，则其中各项恰好是目的所蕴含的各项。
 
@@ -258,7 +258,7 @@
 
 ### 0757
 
-推论　[`finite_completion`](../../PhilosophyLean/HegelSpiritRight.lean#L1245)
+推论　[`finite_completion`](../../PhilosophyLean/HegelSpiritRight.lean#L1354)
 
 若从开端能达的一切项都在一个有限清单里，则存在一份从开端逐步扩充而成、再无可添项的记录。
 
@@ -278,7 +278,7 @@
 
 ### 0758
 
-概念与条件　[`discrepancy`](../../PhilosophyLean/HegelSpiritRight.lean#L1180)
+概念与条件　[`discrepancy`](../../PhilosophyLean/HegelSpiritRight.lean#L1289)
 
 从空标记能展开出一个不能撤销的差异记录，恰好当知与尺度未逐项相符。
 
@@ -290,7 +290,7 @@
 
 ### 0759
 
-推论　[`exact_differences`](../../PhilosophyLean/HegelSpiritRight.lean#L1197)
+推论　[`exact_differences`](../../PhilosophyLean/HegelSpiritRight.lean#L1306)
 
 若由起始标记展开出的记录再无可加，则逐项看，有该项的标记恰好当知与尺度在它上面不相符。
 
@@ -302,7 +302,7 @@
 
 ### 0760
 
-推论　[`two_repairs`](../../PhilosophyLean/HegelSpiritRight.lean#L1214)
+推论　[`two_repairs`](../../PhilosophyLean/HegelSpiritRight.lean#L1323)
 
 若两表不符，既能使之相符且保留原尺度，也能使之相符且保留原知，这两种改法所得的尺度不同。
 
@@ -322,7 +322,7 @@
 
 ### 0761
 
-推论　[`two_constructions`](../../PhilosophyLean/HegelSpiritRight.lean#L1399)
+推论　[`two_constructions`](../../PhilosophyLean/HegelSpiritRight.lean#L1508)
 
 若斜边分成两段，两直角边的平方各等于相应段与斜边的积，则两平方之和等于斜边平方。若两直角边和的平方等于斜边平方加两倍直角边之积，也得同一结果。
 
@@ -334,7 +334,7 @@
 
 ### 0762
 
-例证　[`dispensable_choice`](../../PhilosophyLean/HegelSpiritRight.lean#L1426)
+例证　[`dispensable_choice`](../../PhilosophyLean/HegelSpiritRight.lean#L1535)
 
 对边长十五、二十、二十五的算例，有从问题到结果而不取垂足的路线，也有不取拼方的路线。
 
@@ -388,7 +388,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0765
 
-概念与条件　[`test_immediate`](../../PhilosophyLean/HegelSpiritRight.lean#L1451)
+概念与条件　[`test_immediate`](../../PhilosophyLean/HegelSpiritRight.lean#L1560)
 
 从最初位置能指示出的各值，恰好与最初这个值所定的单项尺度符合，当且仅当一切可达位置都给出与起点相同的值。
 
@@ -400,7 +400,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0766
 
-推论　[`revision_required`](../../PhilosophyLean/HegelSpiritRight.lean#L1464)
+推论　[`revision_required`](../../PhilosophyLean/HegelSpiritRight.lean#L1573)
 
 若从起点能到达一个给出不同值的位置，则起点的直接检验不符。任一符合的方案，只要承认这个新值，它的尺度就与起点的尺度不同。
 
@@ -436,7 +436,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0769
 
-概念与条件　[`movement_and_object`](../../PhilosophyLean/HegelSpiritRight.lean#L1478)
+概念与条件　[`movement_and_object`](../../PhilosophyLean/HegelSpiritRight.lean#L1587)
 
 沿指示过程所呈现的值，与每一份含起点又封闭的清单里都能找到的呈现值逐项相符。
 
@@ -456,7 +456,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0770
 
-推论　[`determinate_result`](../../PhilosophyLean/HegelSpiritRight.lean#L1489)
+推论　[`determinate_result`](../../PhilosophyLean/HegelSpiritRight.lean#L1598)
 
 若初次指示的差异清单已从开端展开到无可再添，则某值属运动的共同内容，恰好当它是初值或已在差异清单中。
 
@@ -468,7 +468,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0771
 
-推论　[`remains_through_change`](../../PhilosophyLean/HegelSpiritRight.lean#L1519)
+推论　[`remains_through_change`](../../PhilosophyLean/HegelSpiritRight.lean#L1628)
 
 若从甲能到乙，两处出发展开的值全相同，恰好当甲所及的每一位置，都有乙所及的某位置重现它的值。
 
@@ -480,7 +480,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0772
 
-例证　[`successive_now`](../../PhilosophyLean/HegelSpiritRight.lean#L1540)
+例证　[`successive_now`](../../PhilosophyLean/HegelSpiritRight.lean#L1649)
 
 自然数时刻不断递增，内容每次交替。只拿起始值作尺度就检验失败，下一刻回不到这一刻，两处能展开的内容却完全相同。
 
@@ -500,7 +500,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0773
 
-概念与条件　[`retained_content`](../../PhilosophyLean/HegelSpiritRight.lean#L1580)
+概念与条件　[`retained_content`](../../PhilosophyLean/HegelSpiritRight.lean#L1689)
 
 某性质在收集起来的内容中有一处成立，恰好当沿指示运动可达的一处呈现具有它。
 
@@ -512,7 +512,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0774
 
-反例　[`separated_parts`](../../PhilosophyLean/HegelSpiritRight.lean#L1593)
+反例　[`separated_parts`](../../PhilosophyLean/HegelSpiritRight.lean#L1702)
 
 可以从每一位置收集到的内容相同，两种性质各有所在，却没有一个位置两者兼有。
 
@@ -524,7 +524,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0775
 
-推论　[`distributed`](../../PhilosophyLean/HegelSpiritRight.lean#L1608)
+推论　[`distributed`](../../PhilosophyLean/HegelSpiritRight.lean#L1717)
 
 若所及位置都能回到起点，且某性质沿每一步保留，那么该性质在收集范围内有一处成立就等于处处成立。
 
@@ -544,7 +544,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0776
 
-推论　[`salt`](../../PhilosophyLean/HegelSpiritRight.lean#L1626)
+推论　[`salt`](../../PhilosophyLean/HegelSpiritRight.lean#L1735)
 
 若白遍及整个范围，辛至少见于一处，白与辛各异，且白排斥黑，则范围内无一处黑，白不排斥辛，也不能说同处的两种性质必相同。
 
@@ -576,7 +576,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0778
 
-概念与条件　[`two_attributions`](../../PhilosophyLean/HegelSpiritRight.lean#L1640)
+概念与条件　[`two_attributions`](../../PhilosophyLean/HegelSpiritRight.lean#L1749)
 
 若把物与感受一端配成报告，单看物和单看感受一端两种办法都能判明报告，恰好当任意一份报告成立就使任一别的配对也成立。
 
@@ -588,7 +588,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0779
 
-推论　[`crossed_tests`](../../PhilosophyLean/HegelSpiritRight.lean#L1653)
+推论　[`crossed_tests`](../../PhilosophyLean/HegelSpiritRight.lean#L1762)
 
 若一配对有肯定报告，固定一端分别换掉另一端两次都不再肯定，那么任一端都不够判明，保留整个配对则足够。
 
@@ -608,7 +608,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0780
 
-推论　[`character_and_relation`](../../PhilosophyLean/HegelSpiritRight.lean#L1667)
+推论　[`character_and_relation`](../../PhilosophyLean/HegelSpiritRight.lean#L1776)
 
 若甲具有某性质而乙没有，则在全域中甲可就此与人相对，仅在甲自身的域内却不能。固定甲的属性记录，不能读出任取范围内有无这种对立。
 
@@ -620,7 +620,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0781
 
-例证　[`necessary_without_characterising`](../../PhilosophyLean/HegelSpiritRight.lean#L1681)
+例证　[`necessary_without_characterising`](../../PhilosophyLean/HegelSpiritRight.lean#L1790)
 
 可有实际非空的类别，该类每项均有某细节，依第一坐标能识别该类，单据细节的有无却不能识别。
 
@@ -632,7 +632,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0782
 
-推论　[`return_to_object`](../../PhilosophyLean/HegelSpiritRight.lean#L1696)
+推论　[`return_to_object`](../../PhilosophyLean/HegelSpiritRight.lean#L1805)
 
 若可达之处显出异于初始的内容，则拿初值作尺度会失败，且仅取末项判不出历程中有过那个新内容。
 
@@ -652,7 +652,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0783
 
-推论　[`both_moments`](../../PhilosophyLean/HegelSpiritRight.lean#L1718)
+推论　[`both_moments`](../../PhilosophyLean/HegelSpiritRight.lean#L1827)
 
 若从每一位置都能走一步换到另一形态，则在任何起点只取当前形态都不能符合，收集起来的内容则含两种形态。
 
@@ -664,7 +664,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0784
 
-推论　[`no_private_invariant`](../../PhilosophyLean/HegelSpiritRight.lean#L1734)
+推论　[`no_private_invariant`](../../PhilosophyLean/HegelSpiritRight.lean#L1843)
 
 在上述可变换两面的条件下，若一项规定沿边保留且只靠目前是哪一面就能认出，那么任一处有它就处处有它。
 
@@ -676,7 +676,7 @@ Develops(Avoid(Pass(15, 20, 25), foot), problem, result) ∧ Develops(Avoid(Pass
 
 ### 0785
 
-反例　[`residue`](../../PhilosophyLean/HegelSpiritRight.lean#L1746)
+反例　[`residue`](../../PhilosophyLean/HegelSpiritRight.lean#L1855)
 
 在带标签的两面表中，每处都可换面，从每处都能收集到两面，单凭收集结果却不能判准标签是否为真。从标签真、面假的位置不能走到标签假、面假的位置。
 
@@ -696,7 +696,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0786
 
-推论　[`counterpart`](../../PhilosophyLean/HegelSpiritRight.lean#L1768)
+推论　[`counterpart`](../../PhilosophyLean/HegelSpiritRight.lean#L1877)
 
 若第一列每处能沿关系换到另一面，第二列在每处都与第一列相反，则第二列也每处能换面，每处出发都可收集到两面。
 
@@ -708,7 +708,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0787
 
-反例　[`two_separate_sources`](../../PhilosophyLean/HegelSpiritRight.lean#L1781)
+反例　[`two_separate_sources`](../../PhilosophyLean/HegelSpiritRight.lean#L1890)
 
 对每一面都找得到不同于它的另一面，却找不到一个固定的面同时异于所有面。
 
@@ -720,7 +720,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0788
 
-概念与条件　[`reciprocal_support`](../../PhilosophyLean/HegelSpiritRight.lean#L1788)
+概念与条件　[`reciprocal_support`](../../PhilosophyLean/HegelSpiritRight.lean#L1897)
 
 原关系中每个对称的子关系都含在双向关系中。双向关系本身可换位。若原关系不容反向，则这种相互支持全无实例。
 
@@ -740,7 +740,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0789
 
-概念与条件　[`exact_invariant`](../../PhilosophyLean/HegelSpiritRight.lean#L1804)
+概念与条件　[`exact_invariant`](../../PhilosophyLean/HegelSpiritRight.lean#L1913)
 
 一项规定在同时翻转两位时总被保留，恰好当仅看两位相同与否就能认出这项规定。
 
@@ -752,7 +752,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0790
 
-推论　[`two_pairings`](../../PhilosophyLean/HegelSpiritRight.lean#L1825)
+推论　[`two_pairings`](../../PhilosophyLean/HegelSpiritRight.lean#L1934)
 
 只靠同时翻转，不能从两位都肯定走到第一位否定第二位肯定。若某规定既经得住同时翻转又经得住单独翻转第二位，那么一处有它就处处有它。
 
@@ -772,7 +772,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0791
 
-反例　[`empty_and_unseen`](../../PhilosophyLean/HegelSpiritRight.lean#L1847)
+反例　[`empty_and_unseen`](../../PhilosophyLean/HegelSpiritRight.lean#L1956)
 
 若有的项合某规定而有的不合，则可造两套前后相接的呈现和读取，终报完全相同。一套在呈现处失去区别而读取本可分辨，另一套在呈现处保留却在读取处失去。
 
@@ -792,7 +792,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0792
 
-推论　[`law_and_instance`](../../PhilosophyLean/HegelSpiritRight.lean#L1858)
+推论　[`law_and_instance`](../../PhilosophyLean/HegelSpiritRight.lean#L1967)
 
 两位相同在换端前后等价，单看任一位都读不出相同与否，而只看相同与否又读不出第一位是否肯定。
 
@@ -816,7 +816,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0794
 
-概念与条件　[`bundled_laws_retain_each`](../../PhilosophyLean/HegelSpiritRight.lean#L2574)
+概念与条件　[`bundled_laws_retain_each`](../../PhilosophyLean/HegelSpiritRight.lean#L2683)
 
 某事例符合捆在一起的法则，恰好当它逐条符合所列法则。
 
@@ -828,7 +828,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0795
 
-反例　[`general_attraction_does_not_fix_determinate_law`](../../PhilosophyLean/HegelSpiritRight.lean#L2585)
+反例　[`general_attraction_does_not_fix_determinate_law`](../../PhilosophyLean/HegelSpiritRight.lean#L2694)
 
 可有两个不同的量值规律，都使每对不同对象之间的吸引量为正。
 
@@ -848,7 +848,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0796
 
-推论　[`opposite_is_necessary_only_conditionally`](../../PhilosophyLean/HegelSpiritRight.lean#L2603)
+推论　[`opposite_is_necessary_only_conditionally`](../../PhilosophyLean/HegelSpiritRight.lean#L2712)
 
 若任一极出现都带来相反一极，则肯定极出现可推出另一极出现。也有满足这种配对规则却无一极出现的例子。
 
@@ -860,7 +860,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0797
 
-反例　[`simple_force_does_not_determine_internal_pairing`](../../PhilosophyLean/HegelSpiritRight.lean#L2623)
+反例　[`simple_force_does_not_determine_internal_pairing`](../../PhilosophyLean/HegelSpiritRight.lean#L2732)
 
 只知两项怎样配对，判不出第一项是哪一面。只称为同一简单的力，又判不出内部配对是否一致。
 
@@ -880,7 +880,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0798
 
-反例　[`mere_division_does_not_fix_relation`](../../PhilosophyLean/HegelSpiritRight.lean#L2638)
+反例　[`mere_division_does_not_fix_relation`](../../PhilosophyLean/HegelSpiritRight.lean#L2747)
 
 仅有已分作两方面的记录，判不出两方面的取值是否相同。
 
@@ -892,7 +892,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0799
 
-推论　[`tautological_explanation_adds_no_content`](../../PhilosophyLean/HegelSpiritRight.lean#L2652)
+推论　[`tautological_explanation_adds_no_content`](../../PhilosophyLean/HegelSpiritRight.lean#L2761)
 
 若被称为力的谓词与被称为法则的谓词在每个事例上等价，则二者作为命题函数相等。
 
@@ -912,7 +912,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0800
 
-推论　[`second_law_reverses_and_returns`](../../PhilosophyLean/HegelSpiritRight.lean#L3139)
+推论　[`second_law_reverses_and_returns`](../../PhilosophyLean/HegelSpiritRight.lean#L3248)
 
 若第二法则规定对每一值都取它的相反值，则一步异于自身，连做两次回到原值。
 
@@ -924,7 +924,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0801
 
-反例　[`inversion_does_not_choose_two_worlds`](../../PhilosophyLean/HegelSpiritRight.lean#L3153)
+反例　[`inversion_does_not_choose_two_worlds`](../../PhilosophyLean/HegelSpiritRight.lean#L3262)
 
 有一种反转和两份不同的世界安排，两份都满足所定义的相容条件。
 
@@ -938,7 +938,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0802
 
-概念与条件　[`punishment_restores_and_ends_its_own_motion`](../../PhilosophyLean/HegelSpiritRight.lean#L3176)
+概念与条件　[`punishment_restores_and_ends_its_own_motion`](../../PhilosophyLean/HegelSpiritRight.lean#L3285)
 
 任何起态一经处置都到平复态，重复处置也不给出新状态。
 
@@ -958,7 +958,7 @@ Moves(Tagged, π₂) ∧ (∀(i : 𝔹 × 𝔹) (b : 𝔹) . Collected(Tagged, �
 
 ### 0803
 
-例证　[`bool_internal_difference`](../../PhilosophyLean/HegelSpiritRight.lean#L3186)
+例证　[`bool_internal_difference`](../../PhilosophyLean/HegelSpiritRight.lean#L3295)
 
 在两值域上，取相反值处处有别且做两次复原，符合这里的内在差别条件。
 
@@ -970,7 +970,7 @@ InternalDifference(opposite)
 
 ### 0804
 
-反例　[`bare_unity_loses_which_opposite`](../../PhilosophyLean/HegelSpiritRight.lean#L3193)
+反例　[`bare_unity_loses_which_opposite`](../../PhilosophyLean/HegelSpiritRight.lean#L3302)
 
 若两端只留下同一个统一标记，就不能据此指出处在哪一端。
 
@@ -982,7 +982,7 @@ InternalDifference(opposite)
 
 ### 0805
 
-反例　[`internal_difference_does_not_yet_give_reflection`](../../PhilosophyLean/HegelSpiritRight.lean#L3211)
+反例　[`internal_difference_does_not_yet_give_reflection`](../../PhilosophyLean/HegelSpiritRight.lean#L3320)
 
 同一反转既能配上未觉察标记也能配上觉察标记，两标记有别。
 
@@ -994,7 +994,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0806
 
-例证　[`distinguished_positions_same_subject`](../../PhilosophyLean/HegelSpiritRight.lean#L3224)
+例证　[`distinguished_positions_same_subject`](../../PhilosophyLean/HegelSpiritRight.lean#L3333)
 
 可以有两个不同的位置，主体却相同。
 
@@ -1014,7 +1014,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0807
 
-推论　[`returnFromOtherness`](../../PhilosophyLean/HegelSpiritRight.lean#L3899)
+推论　[`returnFromOtherness`](../../PhilosophyLean/HegelSpiritRight.lean#L4008)
 
 若自我意识是从他在返回自身的运动，这种返回又要求意识区分出来的某个差别对它也具有存在的形态，那么每个差别都一经区分便失去这种形态的场合，既没有这种返回，也还没有自我意识。
 
@@ -1026,7 +1026,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0808
 
-推论　[`objectOfDesireIsLiving`](../../PhilosophyLean/HegelSpiritRight.lean#L3925)
+推论　[`objectOfDesireIsLiving`](../../PhilosophyLean/HegelSpiritRight.lean#L4034)
 
 设欲望已有直接对象。若每个这样的对象对自我意识都带着否定的标记，而自在地又已反思回自身，这种反思使它成为有生命的东西，作为有生命的东西它又有独立性，那么有同一直接对象对欲望带着否定的标记，又有生命和独立性。
 
@@ -1046,7 +1046,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0809
 
-推论　[`lifeArticulatesItself`](../../PhilosophyLean/HegelSpiritRight.lean#L3941)
+推论　[`lifeArticulatesItself`](../../PhilosophyLean/HegelSpiritRight.lean#L4050)
 
 在同一生命过程中，设有个体形态维持自身。若这种维持要耗用与之相对的他物，由此也就消解了它赖以自立的对立，而这种消解又使生命本身分化，分化便有形态产生，则在维持某一形态、消解其独立对立的这个过程中也有形态生成。
 
@@ -1068,7 +1068,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0810
 
-推论　[`desire_depends_on_its_object`](../../PhilosophyLean/HegelSpiritRight.lean#L3957)
+推论　[`desire_depends_on_its_object`](../../PhilosophyLean/HegelSpiritRight.lean#L4066)
 
 若取消一个对象总要有这个对象，则满足恰好在确有一个对象被取消时发生。这里以取消一个在场对象来表示欲望的满足。
 
@@ -1088,7 +1088,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0811
 
-推论　[`independent_object_regenerates`](../../PhilosophyLean/HegelSpiritRight.lean#L3963)
+推论　[`independent_object_regenerates`](../../PhilosophyLean/HegelSpiritRight.lean#L4072)
 
 设欲望由取消在场的对象得到满足，并且每次取消之后欲望又生，也又有对象。于是欲望复起，先前有对象在场并被取消，后来又有对象。
 
@@ -1108,7 +1108,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0812
 
-推论　[`satisfactionInAnotherSelf`](../../PhilosophyLean/HegelSpiritRight.lean#L3989)
+推论　[`satisfactionInAnotherSelf`](../../PhilosophyLean/HegelSpiritRight.lean#L4098)
 
 若自我意识要在某一他物中达到满足，须由这个他物自己实行否定，并且它在这一否定中仍独立，而能自行否定又在其中独立的对象是自我意识，那么自我意识只能在一个对它为他者的自我意识中得到这种满足。
 
@@ -1120,7 +1120,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0813
 
-推论　[`disappearanceOfTheLivingShape`](../../PhilosophyLean/HegelSpiritRight.lean#L3974)
+推论　[`disappearanceOfTheLivingShape`](../../PhilosophyLean/HegelSpiritRight.lean#L4083)
 
 设有仅仅有生命的形态在生命过程中取消自己的独立性，且这种形态随其差别的取消便不再是原来那个独立形态。若这里要求的对象须自行取消差别而在其中仍独立，就既有自行取消差别而不能保持独立的实例，又可知凡满足这一要求的对象都超出了仅仅有生命的形态。
 
@@ -1140,7 +1140,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0814
 
-推论　[`actionAskedOfTheOther`](../../PhilosophyLean/HegelSpiritRight.lean#L4002)
+推论　[`actionAskedOfTheOther`](../../PhilosophyLean/HegelSpiritRight.lean#L4111)
 
 在承认的运动实现时，若每一方自己都做它要求对方做的事，又看见对方也做自己做的事，而这里的看见要求对方确实这样做了，那么就每一项这样的要求而言，双方都做了所要求的事，提出要求的一方也看见了对方这样做。
 
@@ -1162,7 +1162,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0815
 
-推论　[`certaintyBeforeTheTest`](../../PhilosophyLean/HegelSpiritRight.lean#L4042)
+推论　[`certaintyBeforeTheTest`](../../PhilosophyLean/HegelSpiritRight.lean#L4151)
 
 设双方各自确信自己，彼此却都还只以寻常对象的样子出现。若在这种直接相遇中各自还没有向对方显出纯粹的自为存在，而每一方的确定性取得真理又须对方向它这样显示自己，那么双方虽各自确信自己，各自的确定性却都还没有取得这种真理。
 
@@ -1182,7 +1182,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0816
 
-推论　[`deathEndsTheExchange`](../../PhilosophyLean/HegelSpiritRight.lean#L4054)
+推论　[`deathEndsTheExchange`](../../PhilosophyLean/HegelSpiritRight.lean#L4163)
 
 若争斗中死亡的一方不能存续，而各自经对方回到自身须双方都经受住这次否定继续存在，所求的承认又须有这种返回，那么任一方在争斗中死去，两方都不能再经对方回到自己，也都得不到这次考验所求的承认。
 
@@ -1202,7 +1202,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0817
 
-推论　[`mediated_enjoyment`](../../PhilosophyLean/HegelSpiritRight.lean#L4097)
+推论　[`mediated_enjoyment`](../../PhilosophyLean/HegelSpiritRight.lean#L4206)
 
 设主人享用某物，所享用的都经过服役者的加工，物在加工中对服役者仍有独立性。于是就此次享用，可以指出经他加工、为这次享用作中介而对他仍有独立性的物。
 
@@ -1216,7 +1216,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0818
 
-推论　[`dependent_confirmation`](../../PhilosophyLean/HegelSpiritRight.lean#L4107)
+推论　[`dependent_confirmation`](../../PhilosophyLean/HegelSpiritRight.lean#L4216)
 
 在这段主奴关系内，若主人确实得到确证，而作出这份确证的意识都不独立，则确有不独立的意识给他确证，这份确证没有来自独立的意识。
 
@@ -1236,7 +1236,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0819
 
-推论　[`labourHoldsBackDisappearance`](../../PhilosophyLean/HegelSpiritRight.lean#L4116)
+推论　[`labourHoldsBackDisappearance`](../../PhilosophyLean/HegelSpiritRight.lean#L4225)
 
 设劳动者确有加工的物。他否定自己加工的物，物对他却仍有独立性。若这种否定在物仍独立时赋予它形式，物的独立性又使所赋形式得以留存，就有同一件物，受劳动者加工和否定，对他仍独立，承受并保有他赋予的形式。
 
@@ -1250,7 +1250,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0820
 
-推论　[`fear_service_formation_are_jointly_required`](../../PhilosophyLean/HegelSpiritRight.lean#L4131)
+推论　[`fear_service_formation_are_jointly_required`](../../PhilosophyLean/HegelSpiritRight.lean#L4240)
 
 设在自己的活动中重新找到自己，需要为整个存在而恐惧，需要这种震动贯彻到现实生活，还需要自身的活动向自己显现。若贯彻到生活需要服役，活动显现需要赋形，则这种反思需要恐惧、服役和赋形。
 
@@ -1328,7 +1328,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0825
 
-推论　[`skill_over_some_is_not_universal`](../../PhilosophyLean/HegelSpiritRight.lean#L5260)
+推论　[`skill_over_some_is_not_universal`](../../PhilosophyLean/HegelSpiritRight.lean#L5369)
 
 若确有 a 能够驾驭的东西，也有 a 不能驾驭的东西，就可找出相异的两项，一项能驾驭，一项不能，因而这本领未及全部。
 
@@ -1340,7 +1340,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0826
 
-推论　[`partial_fear`](../../PhilosophyLean/HegelSpiritRight.lean#L5269)
+推论　[`partial_fear`](../../PhilosophyLean/HegelSpiritRight.lean#L5378)
 
 设为整个存在而恐惧时，意识中一切原先固定的规定都动摇。若 a 有些固定的规定已动摇，有些仍未动摇，则 a 确有固定的规定动摇了，恐惧尚未触及他的整个存在。
 
@@ -1360,7 +1360,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0827
 
-推论　[`form_for_us`](../../PhilosophyLean/HegelSpiritRight.lean#L5280)
+推论　[`form_for_us`](../../PhilosophyLean/HegelSpiritRight.lean#L5389)
 
 设形式见于成形的物，自为存在见于主人。若形式和自为存在是同一的，便有同一内容两处都能见到，对这两者应用任一谓词也会得到同样的真值。
 
@@ -1372,7 +1372,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0828
 
-推论　[`atHomeInTheConcept`](../../PhilosophyLean/HegelSpiritRight.lean#L5291)
+推论　[`atHomeInTheConcept`](../../PhilosophyLean/HegelSpiritRight.lean#L5400)
 
 若思维一个对象时把握它的确定内容，所把握的概念又直接就是自己的概念，因而在对象中仍与自己同在，且这样思维就是自由的，那么每当这样思维时，意识都是自由的，并有同一个确定内容，既是对象的内容，又被把握且直接被意识为自己的。
 
@@ -1404,7 +1404,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0830
 
-推论　[`contentForActionAndThought`](../../PhilosophyLean/HegelSpiritRight.lean#L5307)
+推论　[`contentForActionAndThought`](../../PhilosophyLean/HegelSpiritRight.lean#L5416)
 
 若要单凭思维指导行动，须从思维自身得出善的内容，要把握活的世界为思想体系，须从思维自身得出真的内容，而这里涉及的善或真的内容都从外部得到，其规定性又都未从思维自身产生，那么单凭这种抽象思维，两项要求都无法满足。
 
@@ -1416,7 +1416,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0831
 
-推论　[`determinacyOfTheGivenConcept`](../../PhilosophyLean/HegelSpiritRight.lean#L5326)
+推论　[`determinacyOfTheGivenConcept`](../../PhilosophyLean/HegelSpiritRight.lean#L5435)
 
 设这里涉及的善与真的内容都已纳入思维。内容一经思维就不再作为异己存在同意识相对，概念却总有规定性，且规定性仍是给定的。若规定性从外面取得，内容便不能单由思维产生。按第 830 项对行动和思想的要求，所思内容虽已失去异己存在的地位，却仍带有给定的规定，单凭抽象思维仍不能指导行动、把握活的世界。
 
@@ -1436,7 +1436,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0832
 
-推论　[`negatingHowTheObjectCounts`](../../PhilosophyLean/HegelSpiritRight.lean#L5351)
+推论　[`negatingHowTheObjectCounts`](../../PhilosophyLean/HegelSpiritRight.lean#L5460)
 
 若怀疑者所否定的每个对象都有一种由他自己使之算作实在的方式，而怀疑的否定也及于使这个对象有效的方式，那么就每个这样的对象，都有怀疑者自己对待它的一种方式也被他否定。
 
@@ -1456,7 +1456,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0833
 
-推论　[`speakingAndSeeing`](../../PhilosophyLean/HegelSpiritRight.lean#L5363)
+推论　[`speakingAndSeeing`](../../PhilosophyLean/HegelSpiritRight.lean#L5472)
 
 设怀疑者说出绝对的消逝，说出这话是他自己的活动，凡他做的事都确实发生。他又把看和听都说成虚妄，自己却在看也在听。由此可见，说出绝对消逝这件事本身就发生了。就看和听分别说来，他都亲自在做那件被他说成虚妄的事。
 
@@ -1468,7 +1468,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0834
 
-推论　[`tranquillityInNegation`](../../PhilosophyLean/HegelSpiritRight.lean#L5383)
+推论　[`tranquillityInNegation`](../../PhilosophyLean/HegelSpiritRight.lean#L5492)
 
 若怀疑者得以维持自由的确信，是由于他在否定某种偶然的个别规定，而否定某个规定本身就得同它打交道，那么在这种确信中就能指出一项偶然规定，怀疑者正以否定它的活动同它打交道。
 
@@ -1480,7 +1480,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0835
 
-推论　[`answeringWhatWasJustSaid`](../../PhilosophyLean/HegelSpiritRight.lean#L5395)
+推论　[`answeringWhatWasJustSaid`](../../PhilosophyLean/HegelSpiritRight.lean#L5504)
 
 有人向怀疑者指出相等。设他听到这样的话便指出不相等，他用以作答的那句不相等又被人摆到他面前，遇到这样的质问他便指出相等。这样就有先后两次回答，头一次指出不相等，第二次恰好针对自己刚才说出的那句不相等又指出相等。
 
@@ -1512,7 +1512,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0837
 
-推论　[`individualityInTheAscent`](../../PhilosophyLean/HegelSpiritRight.lean#L5412)
+推论　[`individualityInTheAscent`](../../PhilosophyLean/HegelSpiritRight.lean#L5521)
 
 若这个意识向不变者上升时仍意识到自己，此时它所意识到的自己又正是同不变者相对的个别者，且不变者在这里正是经这样的上升向它呈现，那么只要确有这种呈现，就有一次不变者与它自己的个别性一道呈现，没有一次不变者呈现而个别性消失。
 
@@ -1532,7 +1532,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0838
 
-推论　[`thisIndividualInTheUnchangeable`](../../PhilosophyLean/HegelSpiritRight.lean#L5428)
+推论　[`thisIndividualInTheUnchangeable`](../../PhilosophyLean/HegelSpiritRight.lean#L5537)
 
 设在一种经验中，不变者身上已有个别性呈现，所见还不是寻求者自己的个别性。在另一种经验中，寻求者已在不变者中找到自己。若找到自己便在其中见到自己的个别性并意识到和解，那么前一种经验中出现的是另一个个别者，寻求者还没有在那里找到自己。两种经验有别，后一种才具有这里所说的自我发现与和解意识。
 
@@ -1546,7 +1546,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0839
 
-推论　[`distanceOfTheSensibleIndividual`](../../PhilosophyLean/HegelSpiritRight.lean#L5456)
+推论　[`distanceOfTheSensibleIndividual`](../../PhilosophyLean/HegelSpiritRight.lean#L5565)
 
 设这里所寻的感性个别者曾在早先某时出现，那时就在远方。若曾经出现的这位个别者如今已消逝，原先的距离也一直保持到现在，而在此要求不在远处，当下呈现要求尚未消逝，那么同一位个别者确曾出现，如今已经消逝且仍在远方，于此地找不到，于此刻也已无从把握。
 
@@ -1566,7 +1566,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0840
 
-推论　[`relinquishingTheGrave`](../../PhilosophyLean/HegelSpiritRight.lean#L6774)
+推论　[`relinquishingTheGrave`](../../PhilosophyLean/HegelSpiritRight.lean#L7071)
 
 设生命的坟墓确实在场，坟墓本身又是感性的现实，这种现实不能让意识长久占有。若经历坟墓虽在却不能长久占有的落空，使意识放弃按这种方式寻找和执守个别者，这次放弃使它有能力找到作为普遍者的个别性，那么坟墓虽能呈现却无法长久占有，意识也由放弃这种追寻而获得了这种能力。
 
@@ -1586,7 +1586,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0841
 
-推论　[`powersAndWorldAsGifts`](../../PhilosophyLean/HegelSpiritRight.lean#L6788)
+推论　[`powersAndWorldAsGifts`](../../PhilosophyLean/HegelSpiritRight.lean#L7085)
 
 若个别意识能改变某物，须不变者把这物交给它，而改变这物又用到一种力量，所用的力量在它看来也都是赐予的，那么每当它改变一物，便既有不变者交给它的这件物，又有一种由不变者赐予而实际用于改变这件物的力量。
 
@@ -1606,7 +1606,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0842
 
-推论　[`absorbedInCombatingItself`](../../PhilosophyLean/HegelSpiritRight.lean#L6802)
+推论　[`absorbedInCombatingItself`](../../PhilosophyLean/HegelSpiritRight.lean#L7099)
 
 不幸意识在某种身体活动中看到它要克服的那个个别的自己，因而竭力对付这项活动。设这种努力把心思钉在所要对付的事上，又须经由对不变者的思想才能进行。若这样牵住它心思的事便变得要紧，而想到不变者也就同它发生了关系，那么在对付同一项身体活动的努力中，这项活动占住了意识的心思，成了要紧的事，意识也同不变者发生了关系。
 
@@ -1626,7 +1626,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0843
 
-推论　[`renouncingMoreThanDecision`](../../PhilosophyLean/HegelSpiritRight.lean#L6818)
+推论　[`renouncingMoreThanDecision`](../../PhilosophyLean/HegelSpiritRight.lean#L7115)
 
 设听从别人的决定便交出了自己的决定，保留全部所得就还没有让出财物。若要证实已放弃自己，必须实际作出牺牲，其中包括交出决定、让出财物、放弃享用和从事自己不理解的事，那么只要劳动所得仍全数保留，听命行事虽已交出决定，却还没有证实放弃了自己。凡已证实的放弃，四个环节都在其中。
 
@@ -1646,7 +1646,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0844
 
-推论　[`whatTheMiddleSaysToEach`](../../PhilosophyLean/HegelSpiritRight.lean#L6833)
+推论　[`whatTheMiddleSaysToEach`](../../PhilosophyLean/HegelSpiritRight.lean#L7130)
 
 若两端有一个中项相接，中项向不变者说出个别意识已放弃自己，向个别意识说出不变者已与它和解，并直接知道它所面对的每一端，那么有同一中项，把两端联系起来，分别向两端说出这两件事，也直接知道两端。
 
@@ -1656,161 +1656,185 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **范围**　第 227 段说中项在这一方那里替另一方服务。第 231 段在理性开头写明向各方说出的内容，并把直接知道两端而使它们发生关系的统一置于中项。knows 的后项是它所知道的那一端。
 
-## 理性确信自己是一切实在
+## 以直接的自我意识为根据
 
-[理性开头及观察的理性，¶¶231–240，GW 9，132–138 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-231>)
+[理性 ¶¶233–234，GW 9，133–134 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-234>)
 
-> die Gewißheit, alle Wahrheit zu sein
+> Mit gleichem Rechte
 
-从不幸意识的中介经过来，意识把自身确信为全部实在。黑格尔指出，抽去这段来路而径直断言这种确定性，就会遇到同样直接的相反确信。随后还须由简单的范畴表现出一切差别。
+理性把「我是一切实在」当作已经到手的确信。黑格尔让它回头看自己成为理性的经过。开头那种只知对象的意识也曾同样直接地确信，对象在它之外。
 
 ### 0845
 
-反例　[`twoCertainties`](../../PhilosophyLean/HegelSpiritRight.lean#L6846)
+推论　[`immediacyOfTheTwoAssurances`](../../PhilosophyLean/HegelSpiritRight.lean#L7146)
 
-若一项规定在前者有而后者无，则仅据历程末项不能判定是否曾有这规定，也没有总报同一值却对已有和没有都判得对的判词。
+「我的对象和本质是我」同「另一个东西是我的对象和本质」是两份有别的直接确信。若直接性足以给确信提供根据，那么这两份确信就都有了根据，不能只许第一份有这样的根据。
 
 ~~~text
-∀(X : 𝒰) (p : X → Prop) (first, last : X) . p(first) ⟶ ¬p(last) ⟶ ¬Expresses(result, Retains(p)) ∧ ¬(∃(verdict : X → 𝔹) . (∀(x : X) . p(x) ⟶ verdict(x) = true) ∧ (∀(x : X) . ¬p(x) ⟶ verdict(x) = false) ∧ (∀(x, y : X) . verdict(x) = verdict(y)))
+∀(C : 𝒰) (immediate, warranted : C → Prop) (i, other : C) . i ≠ other ⟶ immediate(i) ⟶ immediate(other) ⟶ (∀(c : C) . immediate(c) ⟶ warranted(c)) ⟶ warranted(i) ∧ warranted(other) ∧ ¬(∀(c : C) . warranted(c) ⟶ c = i)
 ~~~
 
-**范围**　两次检验分别丢掉经历和丢掉当前差别。没有把两种哲学立场本身规定成一真一假。
+**范围**　第 234 段说，理性诉诸每个意识的自我意识，同时也就认可了另一份确信。warranted 只说在这种诉诸中有同等理由提出。第 233 段先回顾了理性作为结果所经过的路。
+
+## 「我的」与感受的多样内容
+
+[理性 ¶¶238–239，GW 9，136–137 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-239>)
+
+> das leere Mein zu erfüllen
+
+各种感受和表象都可以说成「我的」。若只靠这一点来说明它们，仍得从外来的刺激接过一个个不同的内容。理性于是走向观察，去求自己这份确信的真理。
 
 ### 0846
 
-推论　[`abstractMine`](../../PhilosophyLean/HegelSpiritRight.lean#L6857)
+推论　[`contentOfTheEmptyMine`](../../PhilosophyLean/HegelSpiritRight.lean#L7158)
 
-若每样东西都只得同一个“我的”标记，任何能从这标记读出的细节也处处相同。
+设已有分化的内容，而这种内容每一项都须有对于抽象的「我」而言异己的刺激。若单从这个「我」得出的内容无须异己的刺激，那么就能指出一项内容及其所需的异己刺激，这项内容无法单从「我」得出。因而也不能单凭这个「我」推出一切差别。
 
 ~~~text
-∀(X, Y, Z : 𝒰) (mine : X → Y) . (∀(x, y : X) . mine(x) = mine(y)) ⟶ (∀(detail : X → Z) . (∃(obtainDetail : Y → Z) . ∀(x : X) . obtainDetail(mine(x)) = detail(x)) ⟶ (∀(a, b : X) . detail(a) = detail(b)))
+∀(C, S : 𝒰) (differentiated, derivesFromI : C → Prop) (requires : C → S → Prop) (foreign : S → Prop) . (∃(c : C) . differentiated(c)) ⟶ (∀(c : C) . differentiated(c) ⟶ (∃(s : S) . requires(c,s) ∧ foreign(s))) ⟶ (∀(c : C) (s : S) . derivesFromI(c) ⟶ requires(c,s) ⟶ ¬foreign(s)) ⟶ (∃(c : C) (s : S) . differentiated(c) ∧ requires(c,s) ∧ foreign(s) ∧ ¬derivesFromI(c)) ∧ ¬(∀(c : C) . differentiated(c) ⟶ derivesFromI(c))
 ~~~
 
-**范围**　该模型以常值代表抽象归己。要展出范畴的多样规定必须允许更多内容。
+**范围**　第 238 段把感受与表象的多样性放在刺激一边。这里的 derivesFromI 特指由「都是我的」这一抽象规定本身取得内容。黑格尔据内容的来历说这种唯心主义也必是绝对经验主义。
 
-## 描述、标志与法则的观察
+## 自然界中标志的过渡
 
-[观察自然 ¶¶245–250，GW 9，139–143 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-246>)
+[观察自然 ¶¶246–248，GW 9，140–142 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-247>)
 
-> die Merkmale
+> was das Tier, die Pflanze
 
-拿某个特征辨别事物，先遇到哪些差别才算重要，又遇到特征会随处境而变。观察还要从已经看见的事例走到有普遍意义的法则。
+描述追求能把事物本身分开的标志。观察愈深入动植物的不同种类，愈会遇到原来以为分开的标志相互过渡，原来以为相随的标志分开出现。
 
 ### 0847
 
-反例　[`changingMark`](../../PhilosophyLean/HegelSpiritRight.lean#L6867)
+推论　[`transitionsAmongMarks`](../../PhilosophyLean/HegelSpiritRight.lean#L7174)
 
-可让一个环境里的标志足以辨认每件东西，换环境后各自的标志都变，因而在这两值例中没有跨环境只看标志的读法。
+观察在事物中看到，原判为相互排斥的标志可以同现，原归在一起的标志又可以只见其一。若要坚持这番划分固定有效，就得在各事物上保持所定的相斥和相随。两项要求已各有反证，原来的划分也就不能这样维持。
 
 ~~~text
-∃(mark : 𝔹 → 𝔹 → 𝔹) . (∀(a, b : 𝔹) . mark(false, a) = mark(false, b) ↔ a = b) ∧ (∀(a : 𝔹) . mark(true, a) ≠ mark(false, a)) ∧ ¬(∃(read : 𝔹 → 𝔹) . ∀(c, a : 𝔹) . read(mark(c, a)) = a)
+∀(M, O : 𝒰) (separated, grouped : M → M → Prop) (bears : O → M → Prop) (fixed : Prop) . (∃(a, b : M) (x : O) . separated(a,b) ∧ bears(x,a) ∧ bears(x,b)) ⟶ (∃(c, d : M) (y : O) . grouped(c,d) ∧ bears(y,c) ∧ ¬bears(y,d)) ⟶ (fixed ⟶ (∀(a, b : M) (x : O) . separated(a,b) ⟶ bears(x,a) ⟶ ¬bears(x,b)) ∧ (∀(c, d : M) (y : O) . grouped(c,d) ⟶ bears(y,c) ⟶ bears(y,d))) ⟶ ¬(∀(a, b : M) (x : O) . separated(a,b) ⟶ bears(x,a) ⟶ ¬bears(x,b)) ∧ ¬(∀(c, d : M) (y : O) . grouped(c,d) ⟶ bears(y,c) ⟶ bears(y,d)) ∧ ¬fixed
 ~~~
 
-**范围**　两组各自可以分辨，混在一起却有同标异物。没有概括为一切变动都妨碍识别。
+**范围**　第 246 段要找事物自身据以区别的标志。第 247 段以动植物为例写出过渡。separated 记原判为绝对分开的标志，grouped 记原来以为相随的标志，后者只取从前项到后项这一方向。
+
+## 石头下落的规律
+
+[观察自然 ¶¶249–250，GW 9，142–143 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-250>)
+
+> das Sein des Gesetzes
+
+观察者说自己只凭经验。谈到石头落向地面，他并没有等每块石头都试过才承认规律。由此黑格尔反观他在承认为规律时已经承认的普遍性。
 
 ### 0848
 
-反例　[`observation_not_necessity`](../../PhilosophyLean/HegelSpiritRight.lean#L313)
+推论　[`validityOfTheLawOfFalling`](../../PhilosophyLean/HegelSpiritRight.lean#L312)
 
-只要有一项未检验，就有一种性质在全部已检项成立却不遍及全域。
+设观察者已把石头举起后放手就会下落当作规律接受，仍有石头没有拿来试过。若规律的有效性包含它在现象中呈现和它自在地是概念这两方面，而仅仅或然的根据还缺后者，那么这条规律有这两个方面，不能归结为或然性。观察者既承认它，也没有因此就已试过所有石头。
 
 ~~~text
-∀(X : 𝒰) (tested : X → Prop) (x : X) . ¬tested(x) ⟶ (∃(holds : X → Prop) . (∀(y : X) . tested(y) ⟶ holds(y)) ∧ ¬(∀(y : X) . holds(y)))
+∀(O : 𝒰) (stone, tried : O → Prop) (accepted, appears, concept, probabilityAlone : Prop) . accepted ⟶ (∃(x : O) . stone(x) ∧ ¬tried(x)) ⟶ (accepted ⟶ appears ∧ concept) ⟶ (probabilityAlone ⟶ ¬concept) ⟶ appears ∧ concept ∧ ¬probabilityAlone ∧ ¬(accepted ⟶ (∀(x : O) . stone(x) ⟶ tried(x)))
 ~~~
 
-**范围**　可直接取“受过检验”为性质。尚未触及法则以概念把握必然性的根据，也没有把这个反例当成反驳经验研究。
+**范围**　第 250 段把观察者实际承认规律为真，同诉诸类比时只能说极为可能的辩解连起来。accepted 取按规律承认为真。概念的规定取自段末，观察者自己还未洞见这种必然性。
 
-## 从玻璃电、树脂电到电性的相对规定
+## 玻璃电和树脂电
 
-[观察自然 ¶251，GW 9，143–145 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-251>)
+[观察自然 ¶251，GW 9，143–144 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-251>)
 
 > als Glaselektrizität
 
-起初把负电称作树脂电，正电称作玻璃电。试验改变两物的条件，原先依附在材料上的区别逐渐显为相对的规定。
+实验改变带电物及其所处的情形。电性的区别起初仿佛就在玻璃、树脂这些特定物体上，实验越过这种结合，才显出两种电性彼此的规定。
 
 ### 0849
 
-推论　[`changingPoles`](../../PhilosophyLean/HegelSpiritRight.lean#L6879)
+推论　[`electricityReleasedFromItsMaterial`](../../PhilosophyLean/HegelSpiritRight.lean#L7192)
 
-若对应物在各条件上都显相反的极，且同一物在两种条件下极性不同，则对应物在每种条件下都异极，也不能为每个物各指定一个跨条件有效的固定极性。
+正电、负电是规律的两个环节，起初分别作为玻璃电、树脂电出现。若实验能把规律的各环节提纯，解开它们同特定种类物体的固定联系，那么正电虽先见于玻璃却不专属玻璃，负电虽先见于树脂却不专属树脂，也没有哪一种物体独占这两种电的任何一种。
 
 ~~~text
-∀(X, Y : 𝒰) (pole : X → Y → 𝔹) (opposite : X → X) . (∀(x : X) (y : Y) . pole(opposite(x), y) = notᵦ(pole(x, y))) ⟶ (∀(x : X) (u, v : Y) . pole(x, u) ≠ pole(x, v) ⟶ (∀(y : Y) . pole(opposite(x), y) ≠ pole(x, y)) ∧ ¬(∃(fixed : X → 𝔹) . ∀(a : X) (y : Y) . fixed(a) = pole(a, y)))
+∀(P, K : 𝒰) (moment, purified : P → Prop) (firstAppearsIn, tiedTo : P → K → Prop) (positive, negative : P) (glass, resin : K) . moment(positive) ⟶ moment(negative) ⟶ firstAppearsIn(positive,glass) ⟶ firstAppearsIn(negative,resin) ⟶ (∀(p : P) . moment(p) ⟶ purified(p)) ⟶ (∀(p : P) (k : K) . purified(p) ⟶ ¬tiedTo(p,k)) ⟶ (firstAppearsIn(positive,glass) ∧ ¬tiedTo(positive,glass)) ∧ (firstAppearsIn(negative,resin) ∧ ¬tiedTo(negative,resin)) ∧ ¬(∃(k : K) . tiedTo(positive,k) ∨ tiedTo(negative,k))
 ~~~
 
-**范围**　后一个结论仅须同一物的两次差别。极性反转和对应物的指定是模型条件。
+**范围**　第 251 段先说实验察看不同情形下会发生什么，随即指出这样做的内在意义是求得规律的纯粹条件。tiedTo 指某一电性专属某类物体。
 
-## 有机物在活动中保持形式
+## 有机体所产生的已经在那里
 
-[观察自然 ¶254 及下文，GW 9，145–149 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-254>)
+[观察自然 ¶¶254–257，GW 9，145–147 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-256>)
 
-> diese absolute Flüssigkeit
+> Das Organische bringt nicht etwas hervor
 
-观察来到有机物时，个别规定不像孤立的物性那样自立。一个组织可在摄取和改变外物时保存自己。要是只记录被保存的形式，还能看见怎样的活动。
+有机物同环境相接，经历变化。活动的结果是维持这个有机物本身。黑格尔据此把发端、结果和目的连在一起。
 
 ### 0850
 
-概念与条件　[`throughActivity`](../../PhilosophyLean/HegelSpiritRight.lean#L6897)
+推论　[`organismAsItsOwnEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L7210)
 
-每一状态经任一单步活动都保持所选形式，等价于每一状态沿任意有限串活动都保持它。
+若有机体在与他物发生关系的活动中维持自身，维持自身就意味着发动这场运动的有机体也正是运动的结果，而同一个有机体既是开端又是结果，就实现了作为目的的自己，那么有机体在这样的活动中自己发动运动，以自身为结果，也实现自己这个目的。
 
 ~~~text
-∀(A, X, Y : 𝒰) (step : X → A → X) (form : X → Y) . (∀(x : X) (a : A) . form(step(x, a)) = form(x)) ↔ (∀(x : X) (actions : List(A)) . form(process(step, x, actions)) = form(x))
+∀(O, E : 𝒰) (organic : O → Prop) (acts, maintains, begins, results, realizesItself : O → E → Prop) . (∀(x : O) (e : E) . organic(x) ⟶ acts(x,e) ⟶ maintains(x,e)) ⟶ (∀(x : O) (e : E) . maintains(x,e) ⟶ begins(x,e) ∧ results(x,e)) ⟶ (∀(x : O) (e : E) . begins(x,e) ⟶ results(x,e) ⟶ realizesItself(x,e)) ⟶ (∀(x : O) (e : E) . organic(x) ⟶ acts(x,e) ⟶ begins(x,e) ∧ results(x,e) ∧ realizesItself(x,e))
 ~~~
 
-**范围**　反向取只做一次。形式是预先选定的观察量，并没有要求状态的其他部分不变。
+**范围**　第 254 段把有机体向他物敞开的各项规定归到有机的统一中。第 256 段说它所产生的已经在那里。E 只取有机体在这里同他物发生关系的活动。
+
+## 观察者眼中的有机目的
+
+[观察自然 ¶¶258–260，GW 9，147–149 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-259>)
+
+> zwischen dem Zweckbegriffe und dem Fürsichsein
+
+观察者看见有机物在活动中保持自己，却把目的放在另一知性里。这样，活动同它所达到的结果便显得只有偶然的关系。
 
 ### 0851
 
-推论　[`concealedActivity`](../../PhilosophyLean/HegelSpiritRight.lean#L6907)
+推论　[`purposeInWhatIsObserved`](../../PhilosophyLean/HegelSpiritRight.lean#L7224)
 
-若每步都保持形式且至少有两种不同活动，则从同一起态出发，不存在只读最后形式就能认出所做的任一单步活动的办法。
+沿用第 850 项对有机体活动的说明。设观察意识看见有机体在活动中维持自己，却把目的安放在另一个知性那里，因而没有在这活动本身中认出目的。那么有机体实现自身目的的这次活动，观察者确实看到了其中的自我维持，还没有在其中认出目的。
 
 ~~~text
-∀(A, X, Y : 𝒰) (step : X → A → X) (form : X → Y) . (∀(x : X) (a : A) . form(step(x, a)) = form(x)) ⟶ (∀(a, b : A) . a ≠ b ⟶ (∀(x : X) . ¬(∃(read : Y → A) . ∀(act : A) . read(form(process(step, x, act ∷ []))) = act)))
+∀(O, E : 𝒰) (organic : O → Prop) (acts, maintains, begins, results, realizesItself, observesMaintenance, putsEndOutside, graspsEndWithin : O → E → Prop) . (∀(x : O) (e : E) . organic(x) ⟶ acts(x,e) ⟶ maintains(x,e)) ⟶ (∀(x : O) (e : E) . maintains(x,e) ⟶ begins(x,e) ∧ results(x,e)) ⟶ (∀(x : O) (e : E) . begins(x,e) ⟶ results(x,e) ⟶ realizesItself(x,e)) ⟶ (∀(x : O) (e : E) . observesMaintenance(x,e) ⟶ putsEndOutside(x,e)) ⟶ (∀(x : O) (e : E) . putsEndOutside(x,e) ⟶ ¬graspsEndWithin(x,e)) ⟶ (∃(x : O) (e : E) . organic(x) ∧ acts(x,e) ∧ observesMaintenance(x,e)) ⟶ (∃(x : O) (e : E) . observesMaintenance(x,e) ∧ realizesItself(x,e) ∧ ¬graspsEndWithin(x,e))
 ~~~
 
-**范围**　固定初态仍不能辨认。若还看过程或别的痕迹，所需信息可能保留下来。
+**范围**　第 258 段说目的落在另一知性中。第 259 段明说有机体返回自身是感性地在场、可以观察的。putsEndOutside 只记这段观察意识对自己所见的理解。
 
-## 面相、头骨和所做的事
+## 从相面转到所做的事
 
-[个体与外在现实的观察，¶¶309–340，尤 ¶322，GW 9，169–171、178–179、188–192 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-322>)
+[观察个体与外在现实的关系 ¶322，GW 9，178–179 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-322>)
 
 > vielmehr seine Tat
 
-脸色与身体可以被解释为内心的征象，行动中这个人却把自己的规定做成现实。黑格尔随后把对头骨的解释推到“精神是骨头”的难题。此处只检验征象如何读出行动。
+利希滕贝格把相面者依相貌而下的判断，放到当事人当面作出的反应中去。黑格尔顺此转向行动。谋杀、盗窃、善举和勇敢的行动都给个体以公开而可说出的规定。
 
 ### 0852
 
-推论　[`observation_limit`](../../PhilosophyLean/HegelSpiritRight.lean#L318)
+推论　[`actualityInTheDeed`](../../PhilosophyLean/HegelSpiritRight.lean#L326)
 
-若两个事例外在征象相同而行为不同，就无一条只读征象而能对每一例说出其行为的规则。
+设个体已做成一件事。若个体在做成的事中才有这里所说的现实性，所做的事又有确定的普遍规定，因而能说出它是什么，那么可以指出同一件已经做成的事，个体在其中获得现实性，它有确定的规定，可以说出是什么，越出了意谓中那种不可言说性。
 
 ~~~text
-∀(X, Y, Z : 𝒰) (sign : X → Y) (act : X → Z) (a, b : X) . sign(a) = sign(b) ⟶ act(a) ≠ act(b) ⟶ ¬(∃(rule : Y → Z) . ∀(x : X) . rule(sign(x)) = act(x))
+∀(A, D, K : 𝒰) (done, actualIn : A → D → Prop) (isKind : D → K → Prop) (sayable, ineffable : D → Prop) (a : A) . (∃(d : D) . done(a,d)) ⟶ (∀(d : D) . done(a,d) ⟶ actualIn(a,d) ∧ (∃(k : K) . isKind(d,k))) ⟶ (∀(d : D) (k : K) . isKind(d,k) ⟶ sayable(d)) ⟶ (∀(d : D) . sayable(d) ⟶ ¬ineffable(d)) ⟶ (∃(d : D) (k : K) . done(a,d) ∧ actualIn(a,d) ∧ isKind(d,k) ∧ sayable(d) ∧ ¬ineffable(d))
 ~~~
 
-**范围**　同征异行要有见证。即便给出反例也只排除这种无误的读法，没有对统计相关作出判断。
+**范围**　第 322 段引利希滕贝格论相面的话，随即举谋杀、偷窃、善举和勇敢的行动。K 记这样能说出的规定。黑格尔说行动是事情本身，个体就在其中实际存在。
 
-## 把心的法则做成现实以后
+## 心的法则取得公共的现实
 
-[心的法则与自大之狂，¶¶370–375，GW 9，203–206 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-374>)
+[心的法则与自大之狂 ¶¶373–374，GW 9，204–205 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-373>)
 
-> Gesetz aller Herzen
+> jedes Herz sich selbst erkennen muß
 
-个人把内心所认定的法则说成众人本有的东西。一旦实行，它就以公共秩序出现，又面对别人的心及其自认的法则。要求一项秩序原样体现每颗心会怎样。
+相信心的法则的人要使每颗心都能在法则中认出自己。等他把自己的法则实行出来，别的心看见的是他这个个体的心。先前推动他实行的要求也推动别人反对。
 
 ### 0853
 
-推论　[`hearts_clash`](../../PhilosophyLean/HegelSpiritRight.lean#L330)
+推论　[`oppositionOfTheOtherHearts`](../../PhilosophyLean/HegelSpiritRight.lean#L341)
 
-若甲的要求包括某事而乙的不包括，就没有一项秩序对每个人都逐事恰好体现其全部要求。
+甲实行了自己心中的法则，只有甲在这次实现中见到自己的心。若普遍法则须让每颗心都能在其中认出自己，而见不到自己的心就会起来反对，那么同甲有别的乙在这项法则中见不到自己的心，也就反对它。这项法则没有达到自己所要求的普遍性。
 
 ~~~text
-∀(X, A : 𝒰) (d : A → X → Prop) (a, b : A) (x : X) . d(a, x) ⟶ ¬d(b, x) ⟶ ¬(∃(order : X → Prop) . Embodies(d, order))
+∀(A, L : 𝒰) (enacts, findsOwn, resists : A → L → Prop) (universal : L → Prop) (a, b : A) (l : L) . a ≠ b ⟶ enacts(a,l) ⟶ (∀(x : A) . enacts(a,l) ⟶ findsOwn(x,l) ⟶ x = a) ⟶ (universal(l) ⟶ (∀(x : A) . findsOwn(x,l))) ⟶ (∀(x : A) . ¬findsOwn(x,l) ⟶ resists(x,l)) ⟶ ¬findsOwn(b,l) ∧ resists(b,l) ∧ ¬universal(l)
 ~~~
 
-**范围**　体现按双条件取义。不包括比明确禁止弱，已经足以妨碍完全相同，却不排除能兼顾各方的安排。
+**范围**　第 373 段说，成为法律的应是每颗心都能在法律中认出自己这一思想。别人的反对正循着这个普遍要求而来。resists 依本段对其他人的说明取义。
 
 ## 德性在世道的个别活动中遇见自己的手段
 
@@ -1822,7 +1846,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0854
 
-推论　[`virtue_and_world`](../../PhilosophyLean/HegelSpiritRight.lean#L338)
+推论　[`virtue_and_world`](../../PhilosophyLean/HegelSpiritRight.lean#L353)
 
 若善的实现须至少一个个体活动，而无一个体活动，则善没有实现。
 
@@ -1832,27 +1856,27 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **范围**　“须有个体活动”已写成条件，未说明哪些个体行为会实现善，更没有宣布世道凡事都好。
 
-## 说实话的命令添上“按各人所知和所信”之后
+## 说真话的命令及其宣布
 
-[立法的理性 ¶424，GW 9，226–230 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-424>)
+[立法的理性 ¶424，GW 9，229–230 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-424>)
 
 > Jeder soll die Wahrheit sprechen
 
-“人人须说真话”一出口，就要加上知道真相的条件。声称自己本来就指依各人当时的知识和确信说话，又等于承认原先说的和心里所指不合。下文检验按所信说话与所言为真的联系。
+宣布这条命令的健全理性补充说，它原本就是指照各人所知所信说话。这番补充使黑格尔把命令用回宣布命令时的那一句话。
 
 ### 0855
 
-反例　[`truthful_speech`](../../PhilosophyLean/HegelSpiritRight.lean#L346)
+推论　[`truthfulnessOfTheCommand`](../../PhilosophyLean/HegelSpiritRight.lean#L363)
 
-若一切且仅是自己确信的都说出口，而确有一件确信却不真的事，则所言并非件件真。
+说出「人人都应当讲真话」时，原意已有「依他当时所知和所信」这一条件。若带条件和不带条件的命令内容有别，说真话又要求说出的正是原意，而服从这道命令就应当说真话，那么就连这次宣布命令也没有说真话，已经违背了自己所宣布的命令。
 
 ~~~text
-∀(X : 𝒰) (trueOf, convinced, says : X → Prop) . (∀(x : X) . says(x) ↔ convinced(x)) ⟶ (∃(x : X) . convinced(x) ∧ ¬trueOf(x)) ⟶ ¬(∀(x : X) . says(x) ⟶ trueOf(x))
+∀(U, C : 𝒰) (utters : U → C → Prop) (intends : U → C → Prop) (speaksTruly, conforms : U → Prop) (u : U) (unqualified, qualified : C) . unqualified ≠ qualified ⟶ utters(u,unqualified) ⟶ intends(u,qualified) ⟶ (∀(x : U) (c, d : C) . speaksTruly(x) ⟶ utters(x,c) ⟶ intends(x,d) ⟶ c = d) ⟶ (∀(x : U) . conforms(x) ⟶ speaksTruly(x)) ⟶ ¬speaksTruly(u) ∧ ¬conforms(u)
 ~~~
 
-**范围**　用到了确信必说的方向。只要求不说违心之言时，还可能对那些误信的事保持沉默。
+**范围**　第 424 段先让健全理性答称，原意已经带有这一条件。黑格尔抓住这句话，把说真话的要求用在宣布命令这次发言上。这里取的是他说「说的与想的不同」的判断。
 
-**相关校读证明**　[PhG.withholdingAnError](../companion/PhG.md#s12) · [PhG.errorsKeptBack](../companion/PhG.md#s13)
+**相关校读证明**　[PhG.speakingAccordingToConviction](../companion/PhG.md#s12) · [PhG.knowledgeAddedToTheCommand](../companion/PhG.md#s13)
 
 ## 把财产制度及其取消分别作无矛盾检验
 
@@ -1864,7 +1888,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0856
 
-例证　[`law_test_underdetermines`](../../PhilosophyLean/HegelSpiritRight.lean#L357)
+例证　[`law_test_underdetermines`](../../PhilosophyLean/HegelSpiritRight.lean#L377)
 
 有人有物时，可给所有东西各配一名所有人，也能另配成样样无主，但没有同一份分配能兼合这两条全称规则。
 
@@ -1874,251 +1898,267 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **范围**　每物至多一主来自函数表示。无主与全体共同所有不能直接互换，例子未处理共同使用的制度。
 
-## 行动使另一项法则也显出效力
+## 行动唤起受侵犯的一方
 
-[精神 A，伦理行动，¶¶463–472，GW 9，251–256 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-468>)
+[伦理行动 ¶¶468–469，GW 9，253–255 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-469>)
 
-> durch die Tat zur Schuld
+> die von ihm verletzte und feindlich erregte Macht
 
-在人的法与神的法各自要求的行动中，一方遵奉自己所知的法，做出来的事却会触动被它搁在一边的权力。行动、过错以及对另一方法的认识怎样相继显露，是这段的重心。
+行动者把自己所奉行的法当作整个伦理本质。事情做成，显出来的还有与这项法相联、在行动中受了侵犯的另一项法。它已经在行动者本人的行为之中。
 
 ### 0857
 
-推论　[`ethical_collision`](../../PhilosophyLean/HegelSpiritRight.lean#L372)
+推论　[`theOtherLawRousedByTheDeed`](../../PhilosophyLean/HegelSpiritRight.lean#L392)
 
-若凡合人的法者都不合神的法，且有一行动合前者，则这个行动不合后者，也没有逐项同两套法都等值的秩序。
+两项法则在伦理实体中相连。设这次行动是针对另一项法则去实行一项法则，因而履行前者、侵犯后者。若正由于两者相连，履行一方而侵犯另一方会把受侵犯者唤起，那么同一次行动便既履行了一项法则，又侵犯了另一项，还使后者作为受侵犯的力量起来反对它。
 
 ~~~text
-∀(X : 𝒰) (human, divine : X → Prop) (act : X) . (∀(x : X) . human(x) ⟶ ¬divine(x)) ⟶ human(act) ⟶ ¬divine(act) ∧ ¬(∃(order : X → Prop) . Embodies(λ(b : 𝔹) . if b = true then human else divine, order))
+∀(D, L : 𝒰) (united : L → L → Prop) (executesAgainst : D → L → L → Prop) (fulfils, injures, rouses : D → L → Prop) (d : D) (l, m : L) . united(l,m) ⟶ executesAgainst(d,l,m) ⟶ (∀(x : D) (a, b : L) . executesAgainst(x,a,b) ⟶ fulfils(x,a) ∧ injures(x,b)) ⟶ (∀(x : D) (a, b : L) . united(a,b) ⟶ fulfils(x,a) ⟶ injures(x,b) ⟶ rouses(x,b)) ⟶ fulfils(d,l) ∧ injures(d,m) ∧ rouses(d,m)
 ~~~
 
-**范围**　把个案冲突加重为全域相斥。此条件远强于原段所需，不能把两个法的内容到处都写成互斥。
+**范围**　第 469 段说无论奉行神法还是人法，行动者都从做成的事上有这种经验。executesAgainst 取这里以一方反对另一方的行动，rouses 指被侵犯的一方作为索取报偿的力量出现。
 
-**相关校读证明**　[PhG.conflictInOneAct](../companion/PhG.md#s14)
+**相关校读证明**　[PhG.theHiddenPowerAfterTheDeed](../companion/PhG.md#s14)
 
-## 从伦理位置到人格的普遍有效性
+## 人格与占有的财物
 
-[精神 A，法权状态，¶¶476–479，GW 9，260–262 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-477>)
+[法权状态 ¶¶477–480，GW 9，260–262 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-480>)
 
-> als Personen gelten
+> die der Zufall und die Willkür ist
 
-法权状态中，每个人都作为人格有效。这一抽象普遍性还容得下偶然的具体内容。下例检验只给人格身份时，先前的伦理规定还可以认出多少。
+法权状态承认每个人都有人格。财物已经有人占有，法权给这种占有以所有权的普遍形式。至于各人所占的是些什么，法权在这里碰到它所没有规定的内容。
 
 ### 0858
 
-反例　[`bare_person`](../../PhilosophyLean/HegelSpiritRight.lean#L378)
+推论　[`possessionInTheWorldOfPersons`](../../PhilosophyLean/HegelSpiritRight.lean#L406)
 
-若一人负某义务而另一人不负，则凭处处相同的人格标记不能辨出这项义务。
+若人人都作为人格而有效，法权又给各人已有的占有加上普遍形式，使占有成为所有，那么各人的占有便取得了所有权的地位。设已有的占有究竟含有什么，并不由这一形式规定，又因此付诸偶然。那么这些已取得所有权地位的占有，其实际内容仍然没有由法权形式规定，仍取决于偶然。
 
 ~~~text
-∀(A : 𝒰) (duty : A → Prop) (a, b : A) . duty(a) ⟶ ¬duty(b) ⟶ ¬Expresses(λ(x : A) . ⋆, duty)
+∀(A, O : 𝒰) (member, person : A → Prop) (possesses, givenContent, receivesForm, property, determinedByForm, contingent : A → O → Prop) . (∀(a : A) . member(a) ⟶ person(a)) ⟶ (∀(a : A) (x : O) . person(a) ⟶ possesses(a,x) ⟶ givenContent(a,x) ∧ receivesForm(a,x)) ⟶ (∀(a : A) (x : O) . possesses(a,x) ⟶ receivesForm(a,x) ⟶ property(a,x)) ⟶ (∀(a : A) (x : O) . givenContent(a,x) ⟶ ¬determinedByForm(a,x)) ⟶ (∀(a : A) (x : O) . possesses(a,x) ⟶ ¬determinedByForm(a,x) ⟶ contingent(a,x)) ⟶ (∀(a : A) . member(a) ⟶ person(a) ∧ (∀(x : O) . possesses(a,x) ⟶ property(a,x) ∧ ¬determinedByForm(a,x) ∧ contingent(a,x)))
 ~~~
 
-**范围**　把人格抽象为不变的一位。并没有由此否认人格本身可以给人共同权利。
+**范围**　第 477 段说所有人都作为人格有效。第 480 段把占有（Besitz）同加上普遍形式而称为所有（Eigentum）的关系连起来。contingent 据段末所说，内容落在偶然和任性的力量之下，限于这里描写的法权状态。
 
-## 信仰者看见的对象与启蒙指出的木石
+## 敬拜中的形象与木石
 
-[精神 B，信仰与纯粹识见、启蒙与迷信的斗争，¶552，GW 9，282–284、300–301 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-552>)
+[启蒙与迷信的斗争 ¶¶552–553，GW 9，299–300 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-552>)
 
 > ein Steinstück, ein Holzblock
 
-启蒙指着木块石块质问信仰者所敬奉的究竟是什么。黑格尔让人听到信仰的答复，辨明对方是在说对象的感性材料，还是它在信仰中所是的东西。
+启蒙把敬拜的对象指给信仰者看，说这只是石头、木块。信仰者也知道它是木石。黑格尔顺着「也是」说下去，把信仰者对材料的认识放在敬拜之外。
 
 ### 0859
 
-推论　[`faith_and_insight`](../../PhilosophyLean/HegelSpiritRight.lean#L384)
+推论　[`theMaterialOutsideWorship`](../../PhilosophyLean/HegelSpiritRight.lean#L426)
 
-若材料相同而意义有别的两例确实存在，就不能由材料一项总是还原其意义。
+取启蒙所举的木石等物。设信仰者也知道眼前之物是木石，这一考虑在敬拜活动之外。启蒙却把敬拜这材料本身的看法归给了他。若真以材料本身为敬拜对象，这一考虑就会进入敬拜。那么信仰者确实知道材料是什么，启蒙归给他的看法却不合他的敬拜，不能把这一归说当成信仰者自己的看法。
 
 ~~~text
-∀(X, Y, Z : 𝒰) (material : X → Y) (meaning : X → Z) (a, b : X) . material(a) = material(b) ⟶ meaning(a) ≠ meaning(b) ⟶ ¬(∃(read : Y → Z) . ∀(x : X) . read(material(x)) = meaning(x))
+∀(O : 𝒰) (material, knowsMaterial, outsideWorship, adorersView, ascribedView : O → Prop) (o : O) . material(o) ⟶ (∀(x : O) . material(x) ⟶ knowsMaterial(x) ∧ outsideWorship(x)) ⟶ (∀(x : O) . material(x) ⟶ ascribedView(x)) ⟶ (∀(x : O) . adorersView(x) ⟶ ¬outsideWorship(x)) ⟶ knowsMaterial(o) ∧ ascribedView(o) ∧ ¬adorersView(o) ∧ ¬(∀(x : O) . ascribedView(x) ⟶ adorersView(x))
 ~~~
 
-**范围**　相同材料和不同意义均作条件。没有据此替任何一种意义的真实性背书。
+**范围**　第 552 段列举石头、木块和面团。第 553 段承认信仰者也知道这个「也」，随即说它在敬拜之外。outsideWorship 专记后一层。ascribedView 和 adorersView 分别记启蒙的归说与信仰者是否把这一感性事物本身当作所敬奉者。
 
-## 普遍工作取得确定内容时出现的职分区别
+## 普遍意志集中于一项行动
 
-[精神 B，绝对自由与恐怖，¶¶583–590，GW 9，314–322 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-585>)
+[绝对自由与恐怖 ¶¶584–589，GW 9，317–319 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-589>)
 
-> das allgemeine Werk
+> von dem Ganzen dieser Tat ausgeschlossen
 
-个人要求在普遍工作中直接看见自己的整个行动。工作一旦有确定内容，就要形成特定职分，出现执掌和未执掌的分别。下例把执掌集中到唯一行动者，是为检验人人直接行动而加的限制。
+每个人都要在整个行动中直接认出自己的意志。黑格尔先写有职分之别的制度容不下这个要求，又设想全体一同决定的一项行动，追到决断和实行落在一处的时候。
 
 ### 0860
 
-推论　[`absolute_freedom`](../../PhilosophyLean/HegelSpiritRight.lean#L390)
+推论　[`theUniversalWillInAParticularDeed`](../../PhilosophyLean/HegelSpiritRight.lean#L441)
 
-若至少有两个不同的人，凡行动者又必须彼此相同，则不可能人人都行动。
+若要完成一件积极的事，普遍意志须集中于一个居首的个体。设总还有别的成员，居首者一经确定，其他成员对这次行动的参与便受限制，只做一部分也就没有亲自实行这整件事。若绝对自由要求整体的行动是每个成员直接实行的整个行动，那么每次这样的积极行动都有参与受限的成员，达不到绝对自由的这项要求。
 
 ~~~text
-∀(A : 𝒰) (acts : A → Prop) (a, b : A) . a ≠ b ⟶ (∀(i, j : A) . acts(i) ⟶ acts(j) ⟶ i = j) ⟶ ¬(∀(i : A) . acts(i))
+∀(A, D : 𝒰) (member : A → Prop) (positive, whole : D → Prop) (heads, restricted, actsEntirely : A → D → Prop) . (∀(d : D) . positive(d) ⟶ (∃(a : A) . member(a) ∧ heads(a,d))) ⟶ (∀(a : A) . member(a) ⟶ (∃(b : A) . member(b) ∧ b ≠ a)) ⟶ (∀(a, b : A) (d : D) . heads(a,d) ⟶ member(b) ⟶ b ≠ a ⟶ restricted(b,d)) ⟶ (∀(b : A) (d : D) . restricted(b,d) ⟶ ¬actsEntirely(b,d)) ⟶ (∀(d : D) (a : A) . whole(d) ⟶ member(a) ⟶ actsEntirely(a,d)) ⟶ (∀(d : D) . positive(d) ⟶ (∃(b : A) . member(b) ∧ restricted(b,d)) ∧ ¬whole(d))
 ~~~
 
-**范围**　把行动者限为至多一人是很强的缩写。没有证明公共行动一定排斥分工与代表，也没有由人数推出恐怖。
+**范围**　第 584 段把普遍意志说成每个个体的意志。第 589 段说其余个体只有受限制的一份。restricted 记这种参与。whole 只取绝对自由据以要求行动属于全体的意义。
 
-## 道德意识把完成推到无限远处
+## 道德意识对自身提出的任务
 
-[精神 C，道德世界观，¶¶603–605 及下文，GW 9，328、335 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-603>)
+[道德世界观 ¶603，GW 9，326–328 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-603>)
 
-> Die Vollendung
+> Die Vollendung derselben aber ist ins Unendliche hinauszuschieben
 
-现实的道德行动还要面对感性倾向。道德意识要求意志与感性完全和谐，可一旦达到这种状态，克服感性阻碍的道德活动就失去了条件。它于是把完成推到无限远处。
+道德意识要求自身的感性合乎纯粹义务。它有这项任务，正在于二者还没有达到和谐。完成的要求和它把完成推到无限远处的做法，就从这同一项任务中生出。
 
 ### 0861
 
-推论　[`moral_completion`](../../PhilosophyLean/HegelSpiritRight.lean#L396)
+推论　[`harmonyAndMoralConsciousness`](../../PhilosophyLean/HegelSpiritRight.lean#L457)
 
-若凡还在行动就尚未完成，那么凡已完成就不再行动。
+若道德意识在感性与纯粹义务的对立中存在，同时要求自己使二者和谐，而一旦完善便达到和谐、取消对立，那么这种道德意识存在时，完善仍是它的任务，尚未实现。若完善实现，这种形态的道德意识也就消失了。
 
 ~~~text
-∀(X : 𝒰) (complete, active : X → Prop) . (∀(x : X) . active(x) ⟶ ¬complete(x)) ⟶ (∀(x : X) . complete(x) ⟶ ¬active(x))
+∀(A : 𝒰) (moralConsciousness, opposition, harmony, required, completed : A → Prop) . (∀(a : A) . moralConsciousness(a) ⟶ opposition(a) ∧ required(a)) ⟶ (∀(a : A) . harmony(a) ⟶ ¬opposition(a)) ⟶ (∀(a : A) . completed(a) ⟶ harmony(a)) ⟶ (∀(a : A) . moralConsciousness(a) ⟶ required(a) ∧ ¬completed(a)) ∧ (∀(a : A) . completed(a) ⟶ ¬moralConsciousness(a))
 ~~~
 
-**范围**　只是互斥条件换向。没有规定已完成的例子，更未处理无穷进展可能有何意义。
+**范围**　第 603 段说的是行动者自身的感性同纯粹意识的和谐。required 记它自己有达成这一和谐的任务。完善被推到无限远处，黑格尔紧接着说任务的内容又必须实现。
 
-## 行动者的坦白、判断者的拒绝与宽恕
+## 宽恕与相互承认
 
-[精神 C，恶及其宽恕，¶¶667–671，GW 9，359–362 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-670>)
+[恶及其宽恕 ¶¶669–671，GW 9，360–362 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-670>)
 
 > Die Verzeihung
 
-行动者坦白后，期待判断者也说出自身。判断者先以冷硬的心拒绝回应。说到宽恕，黑格尔写普遍意识放弃自己脱离实际行动的本质，在行动者身上认出自身。下例只检验双方回应的方向。
+说出过错的意识放下了对自己这一次行动的坚持。评判者由此在它身上认出自己，放下自己对那次行动所作的确定判断。双方的放弃在和解的话里得到共同的表达。
 
 ### 0862
 
-推论　[`reconciliation`](../../PhilosophyLean/HegelSpiritRight.lean#L404)
+推论　[`theWordOfReconciliation`](../../PhilosophyLean/HegelSpiritRight.lean#L471)
 
-若甲已对乙坦白，乙没有向甲坦白，而回应只按坦白或宽恕来计，那么双向回应成立恰好当乙宽恕甲。
+若行动者在坦白中放下自己对行动的片面规定，评判者在宽恕中放下自己所作的规定性判断，这两种放弃在和解的话语中构成相互承认，那么甲向乙坦白、乙宽恕甲时，甲放下对行动的片面规定，乙放下判断，两者彼此承认。
 
 ~~~text
-∀(A : 𝒰) (c, f : A → A → Prop) (a, b : A) . c(a, b) ⟶ ¬c(b, a) ⟶ (Mutual(Response(c, f), a, b) ↔ f(b, a))
+∀(A : 𝒰) (confesses, givesUpDeed, pardons, givesUpJudgment, recognizes : A → A → Prop) . (∀(a, b : A) . confesses(a,b) ⟶ givesUpDeed(a,b)) ⟶ (∀(b, a : A) . pardons(b,a) ⟶ givesUpJudgment(b,a)) ⟶ (∀(a, b : A) . givesUpDeed(a,b) ⟶ givesUpJudgment(b,a) ⟶ recognizes(a,b) ∧ recognizes(b,a)) ⟶ (∀(a, b : A) . confesses(a,b) ⟶ pardons(b,a) ⟶ givesUpDeed(a,b) ∧ givesUpJudgment(b,a) ∧ recognizes(a,b) ∧ recognizes(b,a))
 ~~~
 
-**范围**　乙不能反向坦白是这个条件句的情境限制。宽恕的意义、双方怎样相认，未被两条有向边穷尽。
+**范围**　第 669 段把硬心的破裂同坦白者的运动连起来。第 670 段说评判者承认对方是善的，紧接着修正为放下这个确定的区分和判断。这里把相互承认的根据放在双方各自放弃了什么上。
 
-## 精神以表象的形象把自己当作对象
+## 现实成为表象的衣裳
 
-[宗教导论 ¶678 及下文，GW 9，365–368 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-678>)
+[宗教导论 ¶¶678–679，GW 9，364–366 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-678>)
 
 > das Kleid seiner Vorstellung
 
-精神在它所描绘的形象中把自己当作对象。若把某种形象能承载一项内容直接理解为见到形象就可认出内容，要检查一个形象可以由多少不同的处境呈现。
+精神生活在现实世界里，又在宗教中把自己的本质当作对象。它把现实借来表现自己时，现实还只给表象作衣裳。黑格尔由此规定精神在对象中认识自己所要达到的形态。
 
 ### 0863
 
-推论　[`image_surplus`](../../PhilosophyLean/HegelSpiritRight.lean#L418)
+推论　[`actualityAsTheGarmentOfRepresentation`](../../PhilosophyLean/HegelSpiritRight.lean#L489)
 
-若甲乙形象相同而某内容只在甲有，则乙所呈的形象确曾承载这一内容，乙本身却没有它，故形象不足以判定该内容。
+设精神已有表象自己的形态，其中的现实还只是表象的衣裳，尚无独立自由的实存。若形态要表达自觉的精神本身就须有自由的现实，宗教的完成又要求这样表达精神，那么当下这形态虽已有精神的自我表象，却还没有自由的现实，未能充分表达精神自身，宗教也尚未完成。
 
 ~~~text
-∀(X, Y : 𝒰) (s : X → Y) (p : X → Prop) (a, b : X) . s(a) = s(b) ⟶ p(a) ⟶ ¬p(b) ⟶ Presented(s, p, s(b)) ∧ ¬p(b) ∧ ¬Expresses(s, p)
+∀(F : 𝒰) (represents, garmentOnly, freeActuality, expressesSpirit, complete : F → Prop) . (∃(f : F) . represents(f) ∧ garmentOnly(f)) ⟶ (∀(f : F) . garmentOnly(f) ⟶ ¬freeActuality(f)) ⟶ (∀(f : F) . expressesSpirit(f) ⟶ freeActuality(f)) ⟶ (∀(f : F) . complete(f) ⟶ expressesSpirit(f)) ⟶ (∃(f : F) . represents(f) ∧ ¬freeActuality(f) ∧ ¬expressesSpirit(f) ∧ ¬complete(f))
 ~~~
 
-**范围**　能呈示只要求有一个来源满足。反向逐例读回时会把别的来源也算进去。
+**范围**　第 678 段先说处在现实世界中的精神与在宗教中自知为精神的精神，对我们说来是同一精神。expressesSpirit 指形态已表达精神本身，精神以自由的现实为对象，在其中也仍自知。
 
-## 晨光下的石像
+## 日光使石像发声
 
-[自然宗教，工匠，¶695，GW 9，373–375 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-695>)
+[自然宗教，工匠 ¶¶695–697，GW 9，374–375 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-695>)
 
 > des Strahls der aufgehenden Sonne bedarf
 
-石像要靠朝阳的光线才有声音。发声若仰赖外来的条件，这个形体本身在多大程度上已经把生命和言说据为己有。
+工匠雕成了完整的人形，声音却要等日光照来才发出。作品的外形、它发出的声音和它自己说出意义之间还有一段距离。
 
 ### 0864
 
-推论　[`dependent_sound`](../../PhilosophyLean/HegelSpiritRight.lean#L426)
+推论　[`theSoundOfTheStatue`](../../PhilosophyLean/HegelSpiritRight.lean#L504)
 
-若日出和黑暗中形状相同，仅日出时发声，就不能凭形状判定是否发声，暗中所见的形状仍是曾与发声并见的那一种。
+人形雕像须借初升的日光才发声。设它已经发声，这样产生的声响来自外面，还没有把作品的内在意义从自身说出，而语言要求这种内在的表达。那么这件作品有人的形象，也有外力唤起的声响，却还没有语言。
 
 ~~~text
-∀(X, Y : 𝒰) (form : X → Y) (sounds : X → Prop) (dawn, dark : X) . form(dawn) = form(dark) ⟶ sounds(dawn) ⟶ ¬sounds(dark) ⟶ ¬Expresses(form, sounds) ∧ Presented(form, sounds, form(dark))
+∀(W : 𝒰) (humanShape, needsSun, sounds, externalSound, speaks, innerVoice : W → Prop) . (∃(w : W) . humanShape(w) ∧ needsSun(w) ∧ sounds(w)) ⟶ (∀(w : W) . needsSun(w) ⟶ sounds(w) ⟶ externalSound(w)) ⟶ (∀(w : W) . externalSound(w) ⟶ ¬innerVoice(w)) ⟶ (∀(w : W) . speaks(w) ⟶ innerVoice(w)) ⟶ (∃(w : W) . humanShape(w) ∧ sounds(w) ∧ externalSound(w) ∧ ¬speaks(w))
 ~~~
 
-**范围**　两种情形给出对照。声音的物理原因和是否说出自身意义都未由公式推出。
+**范围**　第 695 段说，形象即使已全然脱去动物形态，仍要靠日光才有声音。innerVoice 指作品自己说出所含的意义，第 697 段据此说这尊人形雕像的灵魂还没有从内部出来。
 
-## 喜剧演员与面具
+## 悲剧英雄在观众眼前的分开
 
-[艺术宗教，精神的艺术作品，¶744，GW 9，379、398 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-744>)
+[艺术宗教，精神的艺术作品 ¶¶742–743，GW 9，397 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-742>)
 
-> und läßt die Maske fallen
+> in seine Maske und in den Schauspieler
 
-演员戴上面具成为某个人物，又能在扮演中露出本人。若同一个演员可以变换面具，用演员的名字认出角色就会遇到困难。
+观众在舞台上看见的是悲剧英雄。演出同时把英雄分作面具所示的人物和扮演他的现实自我。对台下的观众，神圣生活还在面前上演，激起恐惧和怜悯。
 
 ### 0865
 
-推论　[`actor_changes_mask`](../../PhilosophyLean/HegelSpiritRight.lean#L432)
+推论　[`theTragicHeroOnStage`](../../PhilosophyLean/HegelSpiritRight.lean#L518)
 
-若同一演员两次所用面具不同，则单凭是谁在演，不能判定他是否戴着第一次那张面具。
+设悲剧中的现实自我意识还同实体和命运分开。若这种分离使观众怀有恐惧或不参与行动的怜悯，使演员与角色只从外面结合，而这种结合又使台上的英雄分作面具和演员，那么在这场演出中，感到恐惧或怜悯的观众就在所见的英雄身上同时看到面具和扮演角色的演员。
 
 ~~~text
-∀(X, Y, A : 𝒰) (actor : X → A) (mask : X → Y) (x, y : X) . actor(x) = actor(y) ⟶ mask(x) ≠ mask(y) ⟶ ¬Expresses(actor, λ(z : X) . mask(z) = mask(x))
+∀(S, A, R : 𝒰) (stillDivided : Prop) (spectator, fears, pities : S → Prop) (watches : S → R → Prop) (plays, joinedOutwardly : A → R → Prop) (seesActor : S → A → Prop) (seesMask : S → R → Prop) . stillDivided ⟶ (∃(s : S) (a : A) (r : R) . spectator(s) ∧ watches(s,r) ∧ plays(a,r)) ⟶ (∀(s : S) . stillDivided ⟶ spectator(s) ⟶ fears(s) ∨ pities(s)) ⟶ (∀(a : A) (r : R) . stillDivided ⟶ plays(a,r) ⟶ joinedOutwardly(a,r)) ⟶ (∀(s : S) (a : A) (r : R) . watches(s,r) ⟶ joinedOutwardly(a,r) ⟶ seesActor(s,a) ∧ seesMask(s,r)) ⟶ (∃(s : S) (a : A) (r : R) . (fears(s) ∨ pities(s)) ∧ plays(a,r) ∧ joinedOutwardly(a,r) ∧ seesActor(s,a) ∧ seesMask(s,r))
 ~~~
 
-**范围**　两次换面具是便于检验的读法。喜剧中角色的普遍权力如何被个别自我消解还须回到剧情中的行动。
+**范围**　第 742 段从现实自我意识尚与实体和命运分开，分别说到观看和出演。joinedOutwardly 取这里尚属外在的结合。第 743 段进一步要求英雄的自我意识从面具中走出来。
 
-## 和解作为表象与当下的相互回应
+## 中介者之死在共同体中的意义
 
-[启示宗教末至绝对知识 ¶¶787–793，GW 9，411、420–427 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-787>)
+[启示宗教 ¶¶784–785，GW 9，418–419 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-785>)
 
-> Vorstellung seiner Versöhnung
+> die reine Subjektivität der Substanz
 
-共同体已经有了和解的表象，现实中的和解仍须发生在各自的行动里。卷末回顾精神在宗教与行动意识两方面的历程。下面借第 862 项的坦白和宽恕检验从表象重建双方关系的条件。
+这一个人的死亡，在共同体中取得了精神的意义。黑格尔又把死亡说到神圣本质本身上，连同它作为抽象的彼岸那一面也在这里死去。
 
 ### 0866
 
-推论　[`represented_reconciliation`](../../PhilosophyLean/HegelSpiritRight.lean#L442)
+推论　[`theDeathOfTheMediator`](../../PhilosophyLean/HegelSpiritRight.lean#L550)
 
-若各场合甲都已向乙坦白而乙从未反向坦白，两处表象相同，乙却先宽恕甲、后未宽恕，则单据表象判不定双方是否相互回应。
+设共同体在精神的自我意识中把握中介者之死。若这次死亡既扬弃了特殊的自为存在，也使神圣本质的抽象性消亡，前一面由共同体把握便成为普遍的自我意识，普遍的自我意识在神圣本质的抽象性消亡时又使精神成为现实，那么两种消亡和这两方面的结果就同属共同体所把握的这次死亡。
 
 ~~~text
-∀(X, Y, A : 𝒰) (s : X → Y) (c, f : X → A → A → Prop) (past, now : X) (a, b : A) . s(past) = s(now) ⟶ (∀(t : X) . c(t, a, b)) ⟶ (∀(t : X) . ¬c(t, b, a)) ⟶ f(past, b, a) ⟶ ¬f(now, b, a) ⟶ ¬Expresses(s, λ(t : X) . Mutual(Response(c(t), f(t)), a, b))
+∀(E, C : 𝒰) (death, endsSeparateSelf, endsAbstractEssence : E → Prop) (grasps, universalSelf, actualityOfSpirit : C → E → Prop) (c : C) (e : E) . death(e) ⟶ grasps(c,e) ⟶ (∀(x : E) . death(x) ⟶ grasps(c,x) ⟶ endsSeparateSelf(x) ∧ endsAbstractEssence(x)) ⟶ (∀(x : E) . grasps(c,x) ⟶ endsSeparateSelf(x) ⟶ universalSelf(c,x)) ⟶ (∀(x : E) . universalSelf(c,x) ⟶ endsAbstractEssence(x) ⟶ actualityOfSpirit(c,x)) ⟶ endsSeparateSelf(e) ∧ endsAbstractEssence(e) ∧ universalSelf(c,e) ∧ actualityOfSpirit(c,e)
 ~~~
 
-**范围**　名为过去、现在的两个参数没有时间次序约束。这个读法只比较回应是否发生，未把宗教内容等同于一次人际事件。
+**范围**　第 784 段先说死亡直接意味着这一个人不再存在，再说它在共同体的精神生活中取得的意义。第 785 段又说神圣本质的抽象性也死去。grasps 取共同体在精神上把握这个表象。
+
+## 完整的内容取得自我的形式
+
+[绝对知识 ¶¶794–798，GW 9，425–428 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-798>)
+
+> die Form des Selbsts gibt
+
+黑格尔回看宗教里表象出来的和解和意识自己实行的和解。前者已有完整的内容，后者使意识在自己的行动中知道自己。在绝对知识中取得自我形式的正是这同一内容。
 
 ### 0867
 
-概念与条件　[`two_reconciliations`](../../PhilosophyLean/HegelSpiritRight.lean#L453)
+推论　[`theContentInTheFormOfTheSelf`](../../PhilosophyLean/HegelSpiritRight.lean#L567)
 
-在坦白一向固定、逆向没有坦白时，能由表象读出相互回应，恰好当凡同一表象下乙对甲的宽恕可从一例传到任一例。
+沿用第 862 项，设甲向乙坦白，乙宽恕甲。设宗教中有作为他者来表象的完整内容，概念使人认出这内容就是双方相互承认中自我本身的活动。若这样取得的自我形式使完整内容成为概念所知的内容，那么在宗教中作为他者表象出来的，正是在这次和解中作为自我活动而得到概念把握的同一内容。
 
 ~~~text
-∀(X, Y, A : 𝒰) (s : X → Y) (c, f : X → A → A → Prop) (a, b : A) . (∀(t : X) . c(t, a, b)) ⟶ (∀(t : X) . ¬c(t, b, a)) ⟶ (Expresses(s, λ(t : X) . Mutual(Response(c(t), f(t)), a, b)) ↔ (∀(x, y : X) . s(x) = s(y) ⟶ f(x, b, a) ⟶ f(y, b, a)))
+∀(A, C : 𝒰) (confesses, givesUpDeed, pardons, givesUpJudgment, recognizes : A → A → Prop) (religiousContent, representedAsOther, formOfSelf, conceptuallyKnown : C → Prop) (ownActivity : A → A → C → Prop) (a, b : A) . (∀(x, y : A) . confesses(x,y) ⟶ givesUpDeed(x,y)) ⟶ (∀(y, x : A) . pardons(y,x) ⟶ givesUpJudgment(y,x)) ⟶ (∀(x, y : A) . givesUpDeed(x,y) ⟶ givesUpJudgment(y,x) ⟶ recognizes(x,y) ∧ recognizes(y,x)) ⟶ confesses(a,b) ⟶ pardons(b,a) ⟶ (∃(c : C) . religiousContent(c) ∧ representedAsOther(c)) ⟶ (∀(c : C) . religiousContent(c) ⟶ representedAsOther(c) ⟶ recognizes(a,b) ⟶ recognizes(b,a) ⟶ ownActivity(a,b,c)) ⟶ (∀(c : C) . ownActivity(a,b,c) ⟶ formOfSelf(c)) ⟶ (∀(c : C) . religiousContent(c) ⟶ formOfSelf(c) ⟶ conceptuallyKnown(c)) ⟶ (∃(c : C) . religiousContent(c) ∧ representedAsOther(c) ∧ ownActivity(a,b,c) ∧ formOfSelf(c) ∧ conceptuallyKnown(c))
 ~~~
 
-**范围**　表象辨不出的情形必须在宽恕上也无别。用这一条件说明何时可以合并两种记录，还未说实际都满足。
+**范围**　第 794 段以自在和自为区分和解的两面。第 796 段复述坦白和放下坚执的普遍性的运动。把第 670 段的相互承认同宗教内容联系起来，另据第 797 段列为前提。第 798 段把真实完整的内容取得自我的形式称为绝对知识。
 
-## 结尾的回忆与开头所说的结果
+## 消逝的实存在回忆中保存
 
-[绝对知识 ¶808，GW 9，433–434 页，对读序言 ¶3](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-808>)
+[绝对知识 ¶808，GW 9，433 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-808>)
 
-> die begriffene Geschichte
+> Nacht seines Selbstbewußtseins
 
-精神把经历过的形态交给回忆。黑格尔把历史和对其中组织的概念把握一同写在结尾。若形式上保留每个环节的呈示，可以判定哪些曾经有过的内容。
+一个精神形态完成了对自己的认识，便离开了它的直接实存。接下来的形态可以重新从头开始，黑格尔却在新开端的深处写出先前实存的保存。
 
 ### 0868
 
-概念与条件　[`recollect`](../../PhilosophyLean/HegelSpiritRight.lean#L470)
+推论　[`theVanishedExistencePreserved`](../../PhilosophyLean/HegelSpiritRight.lean#L589)
 
-由逐项呈示的整段记录能判定某规定是否曾出现，恰好当单项呈示就能判定该规定。
+若精神充分知道自己的实体就是返回自身，在这一返回中它离开原先的实存，把自己的形态交给回忆，而交给回忆的形态在其中得到保存，那么精神充分知道自己的实体时，离开的是自己原先所在的形态，保存的也是这一形态。
 
 ~~~text
-∀(X, Y : 𝒰) (s : X → Y) (p : X → Prop) . Expresses(organise(s), Retains(p)) ↔ Expresses(s, p)
+∀(S, F : 𝒰) (knowsSubstance, returns : S → Prop) (inhabits, leaves, entrusts, preserved : S → F → Prop) . (∀(s : S) . knowsSubstance(s) ⟶ returns(s)) ⟶ (∀(s : S) (f : F) . returns(s) ⟶ inhabits(s,f) ⟶ leaves(s,f) ∧ entrusts(s,f)) ⟶ (∀(s : S) (f : F) . entrusts(s,f) ⟶ preserved(s,f)) ⟶ (∀(s : S) (f : F) . knowsSubstance(s) ⟶ inhabits(s,f) ⟶ leaves(s,f) ∧ preserved(s,f))
 ~~~
 
-**范围**　逆向考察只含一个末项的历程。organise 保留顺序，却没有说明各环节在概念上的必然组织。
+**范围**　第 808 段说精神沉入自我意识的夜里，已消逝的实存在其中保存。leaves 记离开这形态的直接实存，preserved 记这一实存作为已扬弃的实存而被保存。
+
+## 被把握了的历史
+
+[绝对知识 ¶808，GW 9，433–434 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-808>)
+
+> beide zusammen, die begriffene Geschichte
+
+末段以两种说法说明对诸精神的保存。显现在时间里的自由实存有偶然的形式，显现着的知识的科学则把握诸形态的组织。黑格尔合说二者时，仍说的是这些精神的回忆。
 
 ### 0869
 
-推论　[`recollected_recognition`](../../PhilosophyLean/HegelSpiritRight.lean#L495)
+推论　[`historyAndTheScienceOfAppearingKnowledge`](../../PhilosophyLean/HegelSpiritRight.lean#L603)
 
-若坦白方向始终固定而反向宽恕有时有、有时无，则仅看末项判不出是否曾经和解。逐项保存表象能判定曾经和解，恰好当同一表象下反向宽恕总可传递。
+对诸精神的保存，就它们以偶然形式显现的自由实存而言是历史，就其已由概念把握的组织而言是显现着的知识的科学。若两面合起来构成被把握了的历史，从而构成绝对精神的回忆，那么一一保存这些精神的实存及其在组织中的位置，也就同时有了历史和科学，二者合起来构成被把握了的历史和回忆。
 
 ~~~text
-∀(X, Y, A : 𝒰) (s : X → Y) (c, f : X → A → A → Prop) (a, b : A) . (∀(t : X) . c(t, a, b)) ⟶ (∀(t : X) . ¬c(t, b, a)) ⟶ (∀(x, y : X) . f(x, b, a) ⟶ ¬f(y, b, a) ⟶ ([reconciled : X → Prop ≔ λ(t : X) . Mutual(Response(c(t), f(t)), a, b)] ¬Expresses(result, Retains(reconciled)) ∧ (Expresses(organise(s), Retains(reconciled)) ↔ (∀(i, j : X) . s(i) = s(j) ⟶ f(i, b, a) ⟶ f(j, b, a)))))
+∀(S, R : 𝒰) (spirit : S → Prop) (preserves, contingentExistence, conceptualOrganization : R → S → Prop) (history, science, comprehendedHistory, recollection : R → Prop) . (∀(r : R) . (∀(s : S) . spirit(s) ⟶ preserves(r,s) ∧ contingentExistence(r,s)) ⟶ history(r)) ⟶ (∀(r : R) . (∀(s : S) . spirit(s) ⟶ preserves(r,s) ∧ conceptualOrganization(r,s)) ⟶ science(r)) ⟶ (∀(r : R) . history(r) ⟶ science(r) ⟶ comprehendedHistory(r)) ⟶ (∀(r : R) . comprehendedHistory(r) ⟶ recollection(r)) ⟶ (∀(r : R) . (∀(s : S) . spirit(s) ⟶ preserves(r,s) ∧ contingentExistence(r,s) ∧ conceptualOrganization(r,s)) ⟶ history(r) ∧ science(r) ∧ comprehendedHistory(r) ∧ recollection(r))
 ~~~
 
-**范围**　和解在此仍按第 862 项的双向回应读。将回忆理解为逐项保存，只测试记录能否挽回结尾所遗漏的东西。
+**范围**　第 808 段末用两次「就……一面而言」说明对诸精神的保存。R 记保存，S 记为后继者留下一个世界的诸精神。两次说明始终说到同一批精神。末项「合起来」取黑格尔本人的说法，另见第 906 项关于新开端的说明。
 
 ## 归功于不变者的致谢也是自己的事
 
@@ -2130,7 +2170,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0870
 
-推论　[`givingThanksIsAnAct`](../../PhilosophyLean/HegelSpiritRight.lean#L6268)
+推论　[`givingThanksIsAnAct`](../../PhilosophyLean/HegelSpiritRight.lean#L6375)
 
 设个别意识为自己完成的事向不变者致谢。若致谢时它把功劳归给不变者，而致谢本身又由它自己实行，并且它能在所做的事中感到自己的活动，那么就有一件事由它完成，功劳归于不变者，连为这件事致谢也是它自己做的，它也在致谢中感到自己的活动。
 
@@ -2150,7 +2190,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0871
 
-推论　[`decisionAndResponsibility`](../../PhilosophyLean/HegelSpiritRight.lean#L6282)
+推论　[`decisionAndResponsibility`](../../PhilosophyLean/HegelSpiritRight.lean#L6389)
 
 若个别意识在这里听从中介者的指示便把决定交给中介者，交出决定也就不再自己拿主意，并把这次行动的罪责推给他，那么每次这样听命行事，个别意识都不再为此事自行作主，它听命于谁也就把罪责推给谁。
 
@@ -2162,7 +2202,7 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 ### 0872
 
-推论　[`universalWillAsCounsel`](../../PhilosophyLean/HegelSpiritRight.lean#L6297)
+推论　[`universalWillAsCounsel`](../../PhilosophyLean/HegelSpiritRight.lean#L6404)
 
 若完成牺牲时放弃了自己的个别意志，这一放弃自在地就是设定普遍意志，而在当事意识看来却是另一个意志，须由中介者以劝告传来，也还没有被它认作自己的作为，那么就同一次牺牲而言，普遍意志已自在地得到设定，意识却仍未认出这是自己的作为，得到的是中介者的劝告。
 
@@ -2172,615 +2212,687 @@ ReflectiveReading(false, opposite) ∧ ReflectiveReading(true, opposite) ∧ fal
 
 **范围**　第 230 段说放弃自身意志按概念有积极意义。takenAsAnothers 记不幸意识把这积极意义归于另一端。这里的普遍性依黑格尔对放弃的解释取得。
 
-## 再看正负电和有机活动的量
+## 酸和碱在过程中的规定
 
-[观察自然 ¶¶251、267，GW 9，143–144、151–152 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-251>)
+[观察自然 ¶¶251–252，GW 9，143–144 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-251>)
 
-> Harzelektrizität
+> das Verhältnis von Säure
 
-电性不能始终钉在材料种类上。再到有机体，感受性与刺激反应是否同时出现，与两者之间可立什么量的规律，也是两种要求。
+酸和碱起初像两种现成的物体。黑格尔却要追到它们彼此发生作用而过渡到中性产物时，才从这个过程里说出酸与碱各自的规定。
 
 ### 0873
 
-推论　[`context_matters`](../../PhilosophyLean/HegelSpiritRight.lean#L6309)
+推论　[`acidAndBaseInTheProcess`](../../PhilosophyLean/HegelSpiritRight.lean#L6417)
 
-若两例同类却一处显出标志另一处没有，则类名不足以判定标志。把类名同标志本身一并给出就能判定。
+取黑格尔所说的酸与碱这对相对的规定。若这两项进入同一过程而生成中性产物，进入这种生成的各项都在其中失去原来分立的存在，那么可以指明同一过程，酸与碱都进入其中，都随中性产物的生成而失去那种分立的存在。
 
 ~~~text
-∀(X, Y : 𝒰) (kind : X → Y) (sign : X → Prop) (x, y : X) . kind(x) = kind(y) ⟶ sign(x) ⟶ ¬sign(y) ⟶ ¬Expresses(kind, sign) ∧ Expresses(λ(t : X) . ⟨kind(t), sign(t)⟩, sign)
+∀(M, P : 𝒰) (opposed : M → M → Prop) (enters : M → P → Prop) (neutralProduct : P → Prop) (remainsSeparate : M → P → Prop) (acid, base : M) . opposed(acid,base) ⟶ (∀(a, b : M) . opposed(a,b) ⟶ (∃(p : P) . enters(a,p) ∧ enters(b,p) ∧ neutralProduct(p))) ⟶ (∀(x : M) (p : P) . enters(x,p) ⟶ neutralProduct(p) ⟶ ¬remainsSeparate(x,p)) ⟶ (∃(p : P) . enters(acid,p) ∧ enters(base,p) ∧ neutralProduct(p) ∧ ¬remainsSeparate(acid,p) ∧ ¬remainsSeparate(base,p))
 ~~~
 
-**范围**　后半把答案也列入记录，只为对照信息有无。要作解释还应找出独立的条件。
+**范围**　第 251 段在玻璃电、树脂电之后举酸与碱。黑格尔把过渡到中性产物说成它们的本质。所述限于这段化学例证中规定的意义。
+
+## 感受性和激惹性
+
+[观察自然 ¶¶267–271，GW 9，151–153 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-270>)
+
+> ebensosehr irritabel
+
+在有机活动中，感受已经含有反应，反应也含有返回自身的反思。正当观察想把两项特性分开来量的时候，黑格尔先指出两者各须以同一有机活动为条件。
 
 ### 0874
 
-反例　[`cooccurrence_without_equal_measure`](../../PhilosophyLean/HegelSpiritRight.lean#L6314)
+推论　[`reflectionAndReaction`](../../PhilosophyLean/HegelSpiritRight.lean#L6432)
 
-可使两种量在每项上同时为正或同时不为正，第一种却总比第二种小。
+若感受性与激惹性都要求反思和反应结合，两者的结合构成有机活动，又若从感受性和激惹性两面所量的分别就是这同一活动的大小，那么无论从哪一面描述这一活动，两项大小都相等。对前后两次有机活动，就感受性而言有增长，当且仅当就激惹性而言有增长。
 
 ~~~text
-∃(feel, react : ℕ → ℕ) . (∀(n : ℕ) . 0 < feel(n) ↔ 0 < react(n)) ∧ (∀(n : ℕ) . feel(n) < react(n))
+∀(E, M : 𝒰) (sensitive, irritable, reflects, reacts, organic : E → Prop) (sensitivity, irritability, magnitude : E → M) (grows : M → M → Prop) . (∀(e : E) . sensitive(e) ⟶ reflects(e) ∧ reacts(e)) ⟶ (∀(e : E) . irritable(e) ⟶ reacts(e) ∧ reflects(e)) ⟶ (∀(e : E) . reflects(e) ⟶ reacts(e) ⟶ organic(e)) ⟶ (∀(e : E) . organic(e) ⟶ sensitivity(e) = magnitude(e)) ⟶ (∀(e : E) . organic(e) ⟶ irritability(e) = magnitude(e)) ⟶ (∀(e : E) . sensitive(e) ∨ irritable(e) ⟶ organic(e) ∧ sensitivity(e) = irritability(e)) ∧ (∀(e, f : E) . organic(e) ⟶ organic(f) ⟶ (grows(sensitivity(e),sensitivity(f)) ↔ grows(irritability(e),irritability(f))))
 ~~~
 
-**范围**　构造取 n 加一和 n 加二，两项实际都一直为正。没检验共同消失，也未排除其他数量关系。
+**范围**　第 270 段论反思与反应相互包含。第 271 段用洞的扩大与取出填充物的增多打比方。两种大小都取自同一现实的同一个量，是这里从环节的不可分走到数量结论时另外写出的前提。grows 记前后两量的增长关系。
 
-## 头骨的部位与尚未显出的才能
+## 据同现把性情配给头骨部位
 
-[观察个体 ¶¶335–337，GW 9，185–187 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-335>)
+[观察个体与外在现实的关系 ¶335，GW 9，185–186 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-335>)
 
 > eine Menge ruhender Schädelstellen
 
-一边是一组头骨部位，另一边是诸精神性质。除了要说它们一一对应，还得说明何处对应何种规定。若改说骨相只表示潜能，还须知道什么条件使潜能实际发挥。
+颅相观察面对头骨上许多静止的部位，又从现实生活中得知许多性情。单凭它们出现于同一个人身上，一处凸起所能配给的性情和一种性情所能配给的部位都还很多。
 
 ### 0875
 
-反例　[`two_site_assignments`](../../PhilosophyLean/HegelSpiritRight.lean#L6322)
+推论　[`freedomOfPairingSitesAndTraits`](../../PhilosophyLean/HegelSpiritRight.lean#L6456)
 
-两项之间可有两套配法，各自配两遍都还原，每一点的配法却都不一样。
+被观察的行凶者身上有两处不同的骨相，除杀人的性情外也有别的性情。若仅凭同见于此人身上便可把性情同骨相配在一起，那么就杀人的性情而言，可配的不限于选定的那一处。就这处骨相而言，可配的也不限于这一种性情。
 
 ~~~text
-∃(f, g : 𝔹 → 𝔹) . (∀(b : 𝔹) . f(f(b)) = b ∧ g(g(b)) = b) ∧ (∀(b : 𝔹) . f(b) ≠ g(b))
+∀(A, S, T : 𝒰) (hasSite : A → S → Prop) (hasTrait : A → T → Prop) (eligible : T → S → Prop) (a : A) (s, r : S) (murderous, other : T) . s ≠ r ⟶ murderous ≠ other ⟶ hasSite(a,s) ⟶ hasSite(a,r) ⟶ hasTrait(a,murderous) ⟶ hasTrait(a,other) ⟶ (∀(t : T) (p : S) . hasTrait(a,t) ⟶ hasSite(a,p) ⟶ eligible(t,p)) ⟶ ¬(∀(p : S) . eligible(murderous,p) ⟶ p = s) ∧ ¬(∀(t : T) . eligible(t,s) ⟶ t = murderous)
 ~~~
 
-**范围**　恒等和对调同样是一一对应。未给出把某个实际部位配给某种才能的证据。
+**范围**　第 335 段一面说杀人的性情可以配到哪一个突起或凹陷上，另一面又由突起或凹陷说回各项性情。eligible 只记在同现这个根据下可供挑选，并不表示两者已有必然联系。
+
+## 用尚未实现的禀赋解释反例
+
+[观察个体与外在现实的关系 ¶¶337–338，GW 9，186–187 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-338>)
+
+> durch diesen Knochen irgend etwas angedeutet
+
+观察者从实际表现出来的性情立下规律。遇到性情没有表现的情形，他把骨形改说成只标出一种可能。黑格尔随即把同一辩解用回原来的观察。
 
 ### 0876
 
-概念与条件　[`hidden_talent`](../../PhilosophyLean/HegelSpiritRight.lean#L6327)
+推论　[`unfulfilledDispositionAndTheLaw`](../../PhilosophyLean/HegelSpiritRight.lean#L6470)
 
-能令潜能恰由该部位标记，实绩恰为潜能加实现条件，当且仅当凡有实绩处都有该部位标记。
+颅相观察者凭实际见到的性情和某种骨相立下规律，随后又见到有这种骨相而没有这种性情的情形。设他对后一种情形都诉诸尚未发展的禀赋。那么同一种骨相在两人身上，一次配着实际的性情，一次配着所谓未发展的禀赋，所说的性情并不存在。凭这种骨相一律推出现实性情的原说仍不成立。
 
 ~~~text
-∀(X : 𝒰) (site, actual : X → Prop) . (∃(latent, enabled : X → Prop) . (∀(x : X) . site(x) ↔ latent(x)) ∧ (∀(x : X) . actual(x) ↔ latent(x) ∧ enabled(x))) ↔ (∀(x : X) . actual(x) ⟶ site(x))
+∀(A, M : 𝒰) (marked : A → M → Prop) (actual, disposition, undeveloped : A → Prop) (m : M) . (∃(a : A) . marked(a,m) ∧ actual(a)) ⟶ (∃(a : A) . marked(a,m) ∧ ¬actual(a)) ⟶ (∀(a : A) . marked(a,m) ⟶ ¬actual(a) ⟶ disposition(a) ∧ undeveloped(a)) ⟶ (∃(a, b : A) . a ≠ b ∧ marked(a,m) ∧ marked(b,m) ∧ actual(a) ∧ disposition(b) ∧ undeveloped(b) ∧ ¬actual(b)) ∧ ¬(∀(a : A) . marked(a,m) ⟶ actual(a))
 ~~~
 
-**范围**　实现条件本身任取，甚至可照抄实绩。能挡住有标记无实绩的反例，挡不住有实绩无标记。
+**范围**　第 337 段把立下规律所据的现实性情同反例出现后所说的空洞可能性连在一起。第 338 段说这番辩解反过来可以用来反驳所要维护的说法。m 是两次观察认定的同种骨相，disposition 属于观察者的辩解。
 
-## 享乐中实现的是两个独立自我意识的统一
+## 享乐中的目的及其实现
 
-[理性 B，享乐与必然性，¶¶360–364，GW 9，198–201 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-362>)
+[享乐与必然性 ¶¶362–363，GW 9，199–200 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-362>)
 
 > Einheit beider
 
-个别者追求在另一个自我意识中实现自己。目的达到时，现实给它看到的却是两个独立自我意识的统一。下例检验只记录起初追求享乐的个别者时遗漏的内容。
+个体要在另一个独立的自我意识里享有自己。达到了这个目的，他所看见的已是两个自我意识的统一。目的就在其实现中改变了起初那种孤立的形式。
 
 ### 0877
 
-推论　[`union_exceeds_singleton`](../../PhilosophyLean/HegelSpiritRight.lean#L6340)
+推论　[`theEndAttainedInEnjoyment`](../../PhilosophyLean/HegelSpiritRight.lean#L6486)
 
-若甲乙有别，则由甲乙共同组成的范围不可能逐项等于只含甲的范围。
+若个体在享乐中于另一个独立的自我意识里实现自己，眼前呈现的是双方的统一，而在这统一中它把自己看作普遍者，不再只是孤立的这个个别者，那么这次享乐既让它实现了自己，也使它不再以起初所求的孤立个别者的样子成为自己的对象。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ ¬(∀(c : A) . c = a ∨ c = b ↔ c = a)
+∀(A, E : 𝒰) (enjoysWith, united : A → A → E → Prop) (realized, appearsAlone, universal : A → E → Prop) . (∀(a, b : A) (e : E) . enjoysWith(a,b,e) ⟶ realized(a,e) ∧ united(a,b,e)) ⟶ (∀(a, b : A) (e : E) . united(a,b,e) ⟶ ¬appearsAlone(a,e) ∧ universal(a,e)) ⟶ (∀(a, b : A) (e : E) . enjoysWith(a,b,e) ⟶ realized(a,e) ∧ ¬appearsAlone(a,e) ∧ universal(a,e))
 ~~~
 
-**范围**　借成员资格保留双方。没有表述欲望、消逝和必然性为何成为个别者的命运。
+**范围**　第 362 段用「目的的实现本身就是目的的扬弃」说明这次经验。realized 记在他者中实现自己，appearsAlone 记只把自己作为这个独立个别者当成对象，两个谓词分承原文的两个方面。
 
-## “事情本身”随行动结果而改变所指
+## 作品消失时仍然得到的满足
 
-[理性 C，精神的动物王国，¶¶411–415，GW 9，224–225 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-414>)
+[精神的动物王国 ¶¶413–414，GW 9，224–225 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-413>)
 
-> der leere Zweck
+> in der Ohrfeige
 
-个人可把目的、行动、事情的现实轮流算成自己真正在意的“事情本身”。若成败以后再换所要的东西，就算每回都说成功，也要问先前是否已有同一个目的。
+个体做成的作品被别人毁掉。只要他还能说是自己招来了这次毁坏，消失这件事也能算在自己头上。「事情本身」又从做成的东西移到了引起毁坏的活动上。
 
 ### 0878
 
-反例　[`retrospective_success`](../../PhilosophyLean/HegelSpiritRight.lean#L6346)
+推论　[`satisfactionInTheVanishingWork`](../../PhilosophyLean/HegelSpiritRight.lean#L6499)
 
-每种结果都能另选一项与它相合，却无同一项能与两种结果都相合。
+设个体做成的作品被毁，毁掉它的那些人又是个体自己惹来的。若正因为是自己招来的，作品的消失也被它算作自己的行动，并因此使自己感到满意，那么就有同一件作品，自己做成，后来毁掉，它连作品的消失也算作自己的行动，并从中得到满足。
 
 ~~~text
-(∀(outcome : 𝔹) . ∃(chosen : 𝔹) . outcome = chosen) ∧ ¬(∃(chosen : 𝔹) . ∀(outcome : 𝔹) . outcome = chosen)
+∀(A, W : 𝒰) (produces, provokesOthers, countsAsOwn, satisfied : A → W → Prop) (destroyed : W → Prop) (a : A) . (∃(w : W) . produces(a,w) ∧ destroyed(w) ∧ provokesOthers(a,w)) ⟶ (∀(w : W) . destroyed(w) ⟶ provokesOthers(a,w) ⟶ countsAsOwn(a,w)) ⟶ (∀(w : W) . countsAsOwn(a,w) ⟶ satisfied(a,w)) ⟶ (∃(w : W) . produces(a,w) ∧ destroyed(w) ∧ countsAsOwn(a,w) ∧ satisfied(a,w))
 ~~~
 
-**范围**　把成功压缩成等值，选择的先后只由量词次序体现。未直接归给行动者欺骗的意图。
+**范围**　第 413 段说个体挑起他人毁掉作品，在作品消失中仍能感到满意。黑格尔把这种满足比作淘气的孩子挨了耳光，觉得这一巴掌毕竟是自己招来的。countsAsOwn 的宾语是作品的消失。
 
-## 按需、均分与某物的排他归属
+## 为整个生活作准备与公有财物的分取
 
-[审核法律的理性 ¶430，GW 9，233–234 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-430>)
+[审核法律的理性 ¶430，GW 9，233 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-430>)
 
 > jedem nach seinem Bedürfnisse
 
-全体共有以后仍有分配问题。每个人需要的与每个人同样多的，在哪些场合才能兼得。再说到财产，彼此平等承认与某件物的归属是否必然冲突，也须看所指的平等是什么。
+黑格尔先沿着「无所有权」来想。东西无人占有，便就一时的需要拿来用。有意识者还要为整个生活打算。财物若为大家共有，就得分取。按需和均分这两种安排也就都进入了审查。
 
 ### 0879
 
-概念与条件　[`need_and_equality`](../../PhilosophyLean/HegelSpiritRight.lean#L6357)
+推论　[`divisionInTheCommunityOfGoods`](../../PhilosophyLean/HegelSpiritRight.lean#L6514)
 
-存在一份既人人相等又逐人正好符合所需的分配，恰好当每个人需要的数目相等。
+设甲乙所需各异，没有同一份额能正合两人的所需。若每人都按所需分取，甲乙分到的就不相等。若让甲乙均分，就不能使分给每人的都正合所需。
 
 ~~~text
-∀(A : 𝒰) (need : A → ℕ) . (∃(alloc : A → ℕ) . EqualShares(alloc) ∧ (∀(a : A) . alloc(a) = need(a))) ↔ EqualShares(need)
+∀(A, S : 𝒰) (fits : A → S → Prop) (share : A → S) (a, b : A) . (∀(s : S) . fits(a,s) ⟶ ¬fits(b,s)) ⟶ ((∀(x : A) . fits(x,share(x))) ⟶ share(a) ≠ share(b)) ∧ (share(a) = share(b) ⟶ ¬(∀(x : A) . fits(x,share(x))))
 ~~~
 
-**范围**　数量用自然数，未计总量约束。若按需只要求至少给够，就不能用此充要条件。
+**范围**　第 430 段先说有意识者要为整个生活作打算，再在财物公有的设想下讨论分取。fits 取「恰如其所需」。要从按需分取推出黑格尔所说的不平等，须有甲乙所需份额不同这一条件。
 
-**相关校读证明**　[PhG.enoughForEach](../companion/PhG.md#s15)
+**相关校读证明**　[PhG.provisionForTheWholeOfLife](../companion/PhG.md#s15)
+
+## 所有权所含的承认和排除
+
+[审核法律的理性 ¶431，GW 9，233–234 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-431>)
+
+> meine Gleichheit mit allen
+
+审查法则的理性已经把无所有权展开为需要、持久的财物和分取。黑格尔照样展开所有权，写出所有者彼此承认的关系，以及别人承认这东西归我、也就把自己排除在这东西之外的关系。
 
 ### 0880
 
-例证　[`equal_status_exclusive_title`](../../PhilosophyLean/HegelSpiritRight.lean#L6366)
+推论　[`recognitionAndExclusionInProperty`](../../PhilosophyLean/HegelSpiritRight.lean#L6529)
 
-任给不同的两人，可以人人两两相互承认，同时一项权利只归前者、后者没有，任两位有此权利者都须相同。
+甲所有的一件物，别人承认它属于甲，同时把自己排除在这件物之外。若这种承认蕴含甲同承认者的平等，那么有别于甲的乙便同甲平等，又把自己排除在物之外。若把这里的平等理解成不容这种排除，两项规定便相抵。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ (∃(accepts : A → A → Prop) (title : A → Prop) . (∀(x, y : A) . Mutual(accepts, x, y)) ∧ title(a) ∧ ¬title(b) ∧ (∀(x, y : A) . title(x) ⟶ title(y) ⟶ x = y))
+∀(A, O : 𝒰) (owns, excluded : A → O → Prop) (acknowledges : A → A → O → Prop) (equalStanding : A → A → Prop) (a, b : A) (o : O) . a ≠ b ⟶ owns(a,o) ⟶ (∀(x : A) . x ≠ a ⟶ owns(a,o) ⟶ acknowledges(x,a,o) ∧ excluded(x,o)) ⟶ (∀(x : A) . acknowledges(x,a,o) ⟶ equalStanding(a,x)) ⟶ (equalStanding(a,b) ∧ excluded(b,o)) ∧ ((∀(x : A) . equalStanding(a,x) ⟶ ¬excluded(x,o)) ⟶ False)
 ~~~
 
-**范围**　承认与归属未规定相互限制。这里说明形式相容，未以相容性裁断何种财产安排正当。
+**范围**　第 431 段把我受到承认所包含的平等称为排除的反面。式中 equalStanding 所说的平等在人与人之间，excluded 所说的排除涉及这一件物。末项把使两层规定相抵的读法单列出来。
 
-## 寄存已包含对他人所有的承认
+## 寄存物与看法的改变
 
 [审核法律的理性 ¶437，GW 9，236–237 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-437>)
 
 > ein Depositum bei mir gemacht
 
-东西交给我保管时，我已承认它属于别人。如果先把这种承认悬置再问现在归谁才不矛盾，时间前后的归属关系可能一并被抹去。
+把自己的东西送给别人，原先看作自己的也就改看作别人的。黑格尔说，看法这样变动本身并无矛盾，反过来改也一样。寄存却已经以东西属于别人为根据。把这项归属也交给看法来决定，连寄存本身也就动摇了。
 
 ### 0881
 
-例证　[`deposit_transition`](../../PhilosophyLean/HegelSpiritRight.lean#L6373)
+推论　[`changeOfViewAboutADeposit`](../../PhilosophyLean/HegelSpiritRight.lean#L6544)
 
-若物主与保管人不同，可让各时点的归属都存在而且唯一，前一点属物主，后一点属保管人，两时归属不同。
+寄存物原属他人。设保管者已不把它看作别人的，因而据为己有同他改过的看法相合，但扣下别人的财物归自己却违背原有的归属。在这次寄存中，物原属他人，扣下它同新看法相合，仍然违背所有关系。可见同自己的看法相合不足以保证尊重这项归属。
 
 ~~~text
-∀(A : 𝒰) (owner, keeper : A) . owner ≠ keeper ⟶ (∃(changes : 𝔹 → A) . (∀(t : 𝔹) . ∃(a : A) . changes(t) = a ∧ (∀(b : A) . changes(t) = b ⟶ a = b)) ∧ changes(false) = owner ∧ changes(true) = keeper ∧ ¬(changes(false) = changes(true)))
+∀(D : 𝒰) (deposit, belongsToOther, treatsAsOthers, keeps, consistentWithView, respectsTitle : D → Prop) . (∀(x : D) . deposit(x) ⟶ belongsToOther(x)) ⟶ (∀(x : D) . keeps(x) ⟶ ¬treatsAsOthers(x) ⟶ consistentWithView(x)) ⟶ (∀(x : D) . belongsToOther(x) ⟶ keeps(x) ⟶ ¬respectsTitle(x)) ⟶ (∃(x : D) . deposit(x) ∧ keeps(x) ∧ ¬treatsAsOthers(x)) ⟶ (∃(x : D) . belongsToOther(x) ∧ consistentWithView(x) ∧ ¬respectsTitle(x)) ∧ ¬(∀(x : D) . consistentWithView(x) ⟶ respectsTitle(x))
 ~~~
 
-**范围**　只满足每一时刻的唯一性。这个变化是否为寄存关系所许、要归还给谁，式子本身没有判决。
+**范围**　第 437 段举把自己的东西送给别人的例子，说明改换看法本身没有矛盾，接着说他人的所有是这里既有的根据。keeps 指保管者据为己有，consistentWithView 只就他改换以后的看法说。
 
-## 亲属以安葬把自然死亡纳入有意识的行动
+## 安葬使亲属承担死者身上的最后行动
 
-[精神 A，伦理世界，¶452 及下文，GW 9，244–245 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-452>)
+[伦理世界 ¶¶452–453，GW 9，244–245 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-452>)
 
-> der Tod
+> das reine Sein, der Tod
 
-死亡作为自然发生的完成落在死者自身活动之外。亲属承担安葬，使这最后的事也成为有意识的行动。只凭已经死去，不能认出这样的行动有没有发生。
+死亡是个体为共同体所能作的最后一件事，又会作为自然事件发生在他身上。亲属在这里接手，亲自去做原要由自然的力量完成的事情。
 
 ### 0882
 
-例证　[`burial_requires_history`](../../PhilosophyLean/HegelSpiritRight.lean#L6382)
+推论　[`theFamilyTakesOverTheDeed`](../../PhilosophyLean/HegelSpiritRight.lean#L6562)
 
-可以有一种自然终局记录，读不出表示另一项行动的第二位是否肯定。
+死者自然终结，形体的毁坏不可免。设亲属为他安葬，因毁坏不可免便自己承担了这一行动，从而在死者的终局中加入有意识的活动。若这样承担使死者上升为普遍的个体，那么同一终局既是死者的自然终结，也由亲属自觉承担，死者由此上升为普遍的个体。
 
 ~~~text
-∃(naturalEnd : 𝔹 × 𝔹 → 𝔹) . ¬Expresses(naturalEnd, λ(event : 𝔹 × 𝔹) . π₂(event) = true)
+∀(A, E : 𝒰) (kin : A → A → Prop) (naturalEnd, necessaryDissolution, raised : A → E → Prop) (buries, takesOver : A → A → E → Prop) (consciousAct : A → E → Prop) (r, d : A) (e : E) . kin(r,d) ⟶ naturalEnd(d,e) ⟶ necessaryDissolution(d,e) ⟶ buries(r,d,e) ⟶ (∀(x, y : A) (t : E) . kin(x,y) ⟶ buries(x,y,t) ⟶ necessaryDissolution(y,t) ⟶ takesOver(x,y,t)) ⟶ (∀(x, y : A) (t : E) . takesOver(x,y,t) ⟶ consciousAct(x,t)) ⟶ (∀(x, y : A) (t : E) . naturalEnd(y,t) ⟶ takesOver(x,y,t) ⟶ consciousAct(x,t) ⟶ raised(y,t)) ⟶ naturalEnd(d,e) ∧ takesOver(r,d,e) ∧ consciousAct(r,e) ∧ raised(d,e)
 ~~~
 
-**范围**　证明取第一坐标为记录，第二坐标解释作安葬。存在式没有规定记录必须以死亡为义，也未表述家族义务。
+**范围**　第 452 段先说亲属把死者从毁坏中夺回，随即用「或者说得更好些」改成亲属自己承担毁坏的行动。e 指死者归于纯粹存在这一过程，亲属所做的是安葬。
 
-## 犯过与知道自己犯过
+## 从已做成的事承认过错
 
-[精神 A，伦理行动，¶¶468–471，GW 9，254–255 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-468>)
+[伦理行动 ¶¶469–471，GW 9，255–256 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-470>)
 
-> die Schuld erhält
+> es muß seine Schuld anerkennen
 
-伦理行动者只把一方当作自己的法，却在自己的行动中触及另一方。是否知道自己冒犯了另一权力，与做出的事情在那一方看来是什么，要逐项分辨。
+儿子杀了侮辱他的人，事后才认出那是父亲。安提戈涅事前已经知道禁令。黑格尔仍写她从所受的痛苦承认犯过。承认在这里涉及对方的法也有其现实的效力。
 
 ### 0883
 
-推论　[`ethical_knowledge`](../../PhilosophyLean/HegelSpiritRight.lean#L6390)
+推论　[`acknowledgingTheInjuredLaw`](../../PhilosophyLean/HegelSpiritRight.lean#L6579)
 
-若行动合一方，且合这一方就不合另一方，则按另一方法有过。可使两处对过错的认识有异，各处“不兼有过错和自知”都恰好等于没有自知。
+行动者事先知道对立的法，却把它看作强力。设她所做的事侵犯这项法，也由此显出它的现实力量。若行动者必须承认行动所显出的这项法也是自己的法，侵犯自己的法又须承认自己的过错，那么她事先知道而曾看作强力的那项法，正是事后所承认的法。她也须承认自己在这件事上的过错。
 
 ~~~text
-∀(X : 𝒰) (one, other : X → Prop) (x : X) . one(x) ⟶ (∀(y : X) . one(y) ⟶ ¬other(y)) ⟶ Guilty(other, x) ∧ (∃(aware : 𝔹 → Prop) . aware(true) ∧ ¬aware(false) ∧ (∀(t : 𝔹) . ¬(Guilty(other, x) ∧ aware(t)) ↔ ¬aware(t)))
+∀(A, L, D : 𝒰) (knowsBefore, regardsAsForce, ownsAsLaw : A → L → Prop) (does, acknowledgesGuilt : A → D → Prop) (injures, revealsPower : D → L → Prop) (a : A) (l : L) (d : D) . knowsBefore(a,l) ⟶ regardsAsForce(a,l) ⟶ does(a,d) ⟶ injures(d,l) ⟶ (∀(x : D) (m : L) . injures(x,m) ⟶ revealsPower(x,m)) ⟶ (∀(b : A) (x : D) (m : L) . does(b,x) ⟶ revealsPower(x,m) ⟶ ownsAsLaw(b,m)) ⟶ (∀(b : A) (x : D) (m : L) . does(b,x) ⟶ injures(x,m) ⟶ ownsAsLaw(b,m) ⟶ acknowledgesGuilt(b,x)) ⟶ knowsBefore(a,l) ∧ regardsAsForce(a,l) ∧ ownsAsLaw(a,l) ∧ acknowledgesGuilt(a,d)
 ~~~
 
-**范围**　有过只记为不合另一方的法。意识的改变另配，未由遭遇的后果推得。全域互斥可弱化为此案两法相冲。
+**范围**　第 469 段先举儿子杀死侮辱他的人，却不知对方是父亲。第 470 段转到安提戈涅，她已经知道自己将违反的禁令。knowsBefore 指预先知道，ownsAsLaw 指在行动做成之后承认对立面也属于自身的伦理本质。
 
-## 两兄弟以相等权利要求执掌
+## 兄弟对同一执掌权的要求
 
-[精神 A，伦理行动 ¶473，GW 9，257 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-473>)
+[伦理行动 ¶473，GW 9，256–257 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-473>)
 
 > zweier Brüder
 
-同等资格在两个兄弟身上分开出现，执掌共同体却要求统一。接着发生的争执又把城邦和家族的权力都带了进来。
+兄弟离开家庭，同样有资格进入共同体的生活。民族精神的政府要由一个个体来体现，这就使两个同有根据的要求无法一同实现。
 
 ### 0884
 
-推论　[`two_claimants`](../../PhilosophyLean/HegelSpiritRight.lean#L6399)
+推论　[`equalRightOfTheBrothers`](../../PhilosophyLean/HegelSpiritRight.lean#L6595)
 
-若两人不同而同有资格，现实执掌者至多一人，则不能使每个有资格者都实际执掌。
+兄弟二人出生有先后，兄长有理由要求执政。若先后使二人有别，在他们进入伦理生活时却不给任何一人优先的权利，因而兄长有理由提出的要求，弟弟也同样有理由提出，而政府的执掌者只能有一人，那么弟弟也有同等权利要求执政，两人的要求却不能都成为现实。
 
 ~~~text
-∀(A : 𝒰) (entitled, rules : A → Prop) (a, b : A) . a ≠ b ⟶ entitled(a) ⟶ entitled(b) ⟶ (∀(x, y : A) . rules(x) ⟶ rules(y) ⟶ x = y) ⟶ ¬(∀(x : A) . entitled(x) ⟶ rules(x))
+∀(A : 𝒰) (brothers, earlier, equalRight : A → A → Prop) (claims, governs : A → Prop) (a, b : A) . brothers(a,b) ⟶ earlier(a,b) ⟶ claims(a) ⟶ (∀(x, y : A) . earlier(x,y) ⟶ x ≠ y) ⟶ (∀(x, y : A) . brothers(x,y) ⟶ earlier(x,y) ⟶ equalRight(x,y)) ⟶ (∀(x, y : A) . equalRight(x,y) ⟶ claims(x) ⟶ claims(y)) ⟶ (∀(x, y : A) . governs(x) ⟶ governs(y) ⟶ x = y) ⟶ equalRight(a,b) ∧ claims(b) ∧ ¬(∀(x : A) . claims(x) ⟶ governs(x))
 ~~~
 
-**范围**　没有说其中必有一人执掌，也未规定由谁承继或能否轮流。
+**范围**　第 473 段说政府是民族精神单一的自我，容不下双重的个体性。这里把这一点明列为条件。claims 指有根据的要求，governs 指现实执掌。
+
+## 拒绝安葬损及城邦的力量
+
+[伦理行动 ¶¶473–474，GW 9，257–258 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-474>)
+
+> die Pietät der Familie
+
+政府以保卫和攻打城邦来区别两兄弟。它不肯把最后的敬礼给其中一人，恰好毁伤了给自己以力量的家庭敬爱。未归入地下的死者也在地上找到报复的力量。
 
 ### 0885
 
-例证　[`possible_joint_office`](../../PhilosophyLean/HegelSpiritRight.lean#L6405)
+推论　[`denialOfTheLastHonour`](../../PhilosophyLean/HegelSpiritRight.lean#L6610)
 
-若两人有别，总能设置一个恰由二人执掌的安排，因而违反一时最多一人执掌的限制。
+在两兄弟互相毁灭以后，共同体以其中一人曾进攻自己为由，拒绝给他最后的荣誉。若这样做侵犯了家族对死者的敬奉，而共同体的力量恰以这种敬奉为根基，那么政府拒绝给进攻者最后的荣誉，便在侵犯家族义务的同时损伤了自己力量的根基。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ (∃(rules : A → Prop) . rules(a) ∧ rules(b) ∧ (∀(x : A) . rules(x) ⟶ x = a ∨ x = b) ∧ ¬(∀(x, y : A) . rules(x) ⟶ rules(y) ⟶ x = y))
+∀(C, A : 𝒰) (attacks : A → C → Prop) (deniesHonour, violatesPiety : C → A → Prop) (restsOnPiety, underminesItself : C → Prop) (city : C) (brother : A) . attacks(brother,city) ⟶ restsOnPiety(city) ⟶ (∀(a : A) . attacks(a,city) ⟶ deniesHonour(city,a)) ⟶ (∀(a : A) . deniesHonour(city,a) ⟶ violatesPiety(city,a)) ⟶ (∀(a : A) . restsOnPiety(city) ⟶ violatesPiety(city,a) ⟶ underminesItself(city)) ⟶ deniesHonour(city,brother) ∧ violatesPiety(city,brother) ∧ underminesItself(city)
 ~~~
 
-**范围**　撤掉排他限制才有这份构造。它试探第 884 项前提，不是城邦已经采行共治的历史记载。
+**范围**　第 473 段从人法一面交代政府对两人的不同处置。第 474 段转到公开的精神如何失去自己的根基。deniesHonour 只取这次拒绝安葬的处罚，后文另述遭尸骸玷污祭坛的其他共同体起而报复。
 
-## 国家权力与财富在两次衡量中的位置
+## 对国家权力与财富先后作出的判断
 
-[精神 B，教化及其现实王国，¶¶495–499，GW 9，271–273 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-497>)
+[教化及其现实王国 ¶¶496–498，GW 9，271–272 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-497>)
 
 > in der Staatsmacht
 
-个人在国家权力中见到自己得以存立的普遍本质，又可能在那里感到自己的个别行动受到压制。看财富时，取自己能否享用与取普遍性为根据也会分歧。先把两次衡量所依据的方面摆明。
+意识从自己能否作为个别者享用和活动来看，又从使众人工作得以维系的普遍性来看。对国家权力和财富的好坏判断，都随它取作尺度的那个方面而变。
 
 ### 0886
 
-例证　[`neither_row_suffices`](../../PhilosophyLean/HegelSpiritRight.lean#L6425)
+推论　[`twoJudgmentsOfStateAndWealth`](../../PhilosophyLean/HegelSpiritRight.lean#L6626)
 
-按所给的四格表，无论固定普遍还是个别这一个根据，都不会两项权力全与自身相合，也不会两项全不合。
+从个别的自为存在看，国家权力使个别行动服从，财富让自己得到享用，意识在前者看到自己的反面，在后者找到自己。从普遍本质看，意识在国家权力中找到自己，在财富的享用中看到自己的反面。若凡从中找到自己的便判为善，看到自己反面的便判为恶，那么前一次判国家权力为恶、财富为善，后一次判国家权力为善、财富为恶。
 
 ~~~text
-∀(b : Basis) . ¬(∀(p : Power) . matchesSelf(b, p)) ∧ ¬(∀(p : Power) . ¬matchesSelf(b, p))
+∀(P, S : 𝒰) (findsSelf, findsOpposite, good, bad : S → P → Prop) (individual, substantial : S) (state, wealth : P) . findsOpposite(individual,state) ⟶ findsSelf(individual,wealth) ⟶ findsSelf(substantial,state) ⟶ findsOpposite(substantial,wealth) ⟶ (∀(s : S) (p : P) . findsSelf(s,p) ⟶ good(s,p)) ⟶ (∀(s : S) (p : P) . findsOpposite(s,p) ⟶ bad(s,p)) ⟶ (bad(individual,state) ∧ good(individual,wealth)) ∧ (good(substantial,state) ∧ bad(substantial,wealth))
 ~~~
 
-**范围**　表中只有普遍与国家、个别与财富两格为真。各格为何转变还得回看主体怎样评价自身。
+**范围**　第 496 段先说出判断的根据。第 497–498 段分别交代从服从和享用、从公共活动的组织与个别享用的短暂性所得的判断。S 指意识取自己的哪一方面作尺度。
+
+## 从所评之物转到评判者的行动
+
+[教化及其现实王国 ¶¶499–501，GW 9，272–273 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-500>)
+
+> als Wohltäter anerkennt
+
+现实的自我意识既有自己的个别生活，又有普遍的本质。黑格尔接着看它在国家权力与财富里是否认出自身。这时服役、感恩、憎恨与轻视都成了判断的内容。
 
 ### 0887
 
-概念与条件　[`diagonal`](../../PhilosophyLean/HegelSpiritRight.lean#L6431)
+推论　[`judgingTheRelationItself`](../../PhilosophyLean/HegelSpiritRight.lean#L6641)
 
-若对两种权力分别挑选衡量根据，则要使两项都相合，恰须为国家选普遍，为财富选个别。
+高贵意识在国家权力和财富中都找到自身，卑贱意识则坚持两者都同自己不相等。若从公共权力中找到自己便服役，从财富中找到自己便感到应当致谢，在公共权力中看到自己的反面便憎恨它，在财富中看到自己的反面便轻视它，那么高贵意识服役并感恩，卑贱意识憎恨统治权力并轻视自己所享用的财富。
 
 ~~~text
-∀(choose : Power → Basis) . (∀(p : Power) . matchesSelf(choose(p), p)) ↔ choose(state) = universal ∧ choose(wealth) = individual
+∀(A, P : 𝒰) (findsSelf, findsOpposite, serves, thanks, hates, despises : A → P → Prop) (noble, base : A → Prop) (state, wealth : P) . (∀(a : A) . noble(a) ⟶ findsSelf(a,state) ∧ findsSelf(a,wealth)) ⟶ (∀(a : A) . base(a) ⟶ findsOpposite(a,state) ∧ findsOpposite(a,wealth)) ⟶ (∀(a : A) . findsSelf(a,state) ⟶ serves(a,state)) ⟶ (∀(a : A) . findsSelf(a,wealth) ⟶ thanks(a,wealth)) ⟶ (∀(a : A) . findsOpposite(a,state) ⟶ hates(a,state)) ⟶ (∀(a : A) . findsOpposite(a,wealth) ⟶ despises(a,wealth)) ⟶ (∀(a : A) . noble(a) ⟶ serves(a,state) ∧ thanks(a,wealth)) ∧ (∀(a : A) . base(a) ⟶ hates(a,state) ∧ despises(a,wealth))
 ~~~
 
-**范围**　穷尽两种根据才有唯一搭配。临时换标准不等于从同一立场获得两项肯定。
+**范围**　第 499 段转而判断意识自身与这两种力量的关系，实际意识兼有自为存在和普遍本质这两个环节。第 500 段的 thanks 指向施惠者致谢。第 501 段还说卑贱意识爱财富又轻视它。
 
-## 共同体的活动是信仰中精神的一个必要环节
+## 信仰中的共同体及其活动
 
-[精神 B，启蒙与信仰的争执，¶549，GW 9，297–298 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-549>)
+[启蒙与迷信的斗争 ¶549，GW 9，297–298 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-549>)
 
 > der Geist der Gemeinde
 
-启蒙指责信仰的对象是意识造出来的。黑格尔说，信仰的绝对本质是共同体的精神，其中确有共同体自身的活动。下例只检验从离不开这种活动推到凭它就足够的一步。
+启蒙说信仰所朝向的本质出于意识自己的活动。黑格尔在这一说法中认出了共同体的活动，又特意改写了它同信仰的对象之间的关系。
 
 ### 0888
 
-例证　[`necessary_participation`](../../PhilosophyLean/HegelSpiritRight.lean#L6451)
+推论　[`activityOfTheCommunity`](../../PhilosophyLean/HegelSpiritRight.lean#L6662)
 
-可让有精神的情况都须有共同体，并有精神在场的实例，却并非一有共同体就有精神。
+若绝对本质作为共同体的精神，包含由共同体的意识产生出来这一面，同时又是自在自为的，而产生这一面须有共同体的活动，自在自为又使共同体的活动不能成为唯一根据，那么这种精神必有共同体的活动参与，活动却并非它的唯一根据。若缺少共同体的活动，也就说不上是共同体的精神。
 
 ~~~text
-∃(community, spirit : 𝔹 × 𝔹 → Prop) . (∀(x : 𝔹 × 𝔹) . spirit(x) ⟶ community(x)) ∧ (∃(x : 𝔹 × 𝔹) . spirit(x)) ∧ ¬(∀(x : 𝔹 × 𝔹) . community(x) ⟶ spirit(x))
+∀(E, A : 𝒰) (asSpirit : E → Prop) (produces, acts, soleGround : A → E → Prop) (alsoInItself : E → Prop) (community : A) . (∀(e : E) . asSpirit(e) ⟶ produces(community,e) ∧ alsoInItself(e)) ⟶ (∀(e : E) . produces(community,e) ⟶ acts(community,e)) ⟶ (∀(e : E) . alsoInItself(e) ⟶ ¬soleGround(community,e)) ⟶ (∀(e : E) . asSpirit(e) ⟶ acts(community,e) ∧ ¬soleGround(community,e)) ∧ (∀(e : E) . ¬acts(community,e) ⟶ ¬asSpirit(e))
 ~~~
 
-**范围**　两个标记间只规定必要性的一向。共同体如何认识或产生对象的因果解释均未入式。
+**范围**　第 549 段先写「只通过」意识的产生，随即改口说「或者毋宁说，不能没有」这种产生。soleGround 取本段所说的唯一根据。产生所涉及的是本质作为共同体的精神这一规定。
 
-## 一次禁食与对享用的关系
+## 禁食、意向与实际的舍弃
 
-[精神 B，启蒙对信仰的批评，¶570，GW 9，302–309 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-570>)
+[启蒙与迷信的斗争 ¶¶569–571，GW 9，308–310 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-570>)
 
 > es ist zu naiv zu fasten
 
-启蒙以禁食为例，批评一次外在的克制还消除不了内在而普遍的欲求。黑格尔随即指出，把要紧的全放在意图里，也就省去了实际摆脱自然目的的行动。下例只检查一次禁食同每次禁食的区别。
+启蒙指出，少吃一顿饭还达不到从一切享用中独立出来的目的。黑格尔接着转向启蒙自己所推重的内在意向，指出只留意向，恰好省去了把它做出来这一步。
 
 ### 0889
 
-例证　[`particular_renunciation`](../../PhilosophyLean/HegelSpiritRight.lean#L6461)
+推论　[`theScopeOfRenunciation`](../../PhilosophyLean/HegelSpiritRight.lean#L6677)
 
-给定两次不同机会，可以在指定一次禁食，既非次次禁食，也非从不禁食。
+设要表明已经摆脱享用的支配，须解除依恋，也须实际实行这种解脱。若舍弃一次享用仍留下根深蒂固的欲求，那么虽有这个目的，禁食这件事还没有表明已达到所求的自由。若只看内在意向又省去了实际实行这一步，那么即使意向如此，也还没有表明已达到自由。
 
 ~~~text
-∀(X : 𝒰) (a, b : X) . a ≠ b ⟶ (∃(fast : X → Prop) . fast(a) ∧ ¬(∀(t : X) . fast(t)) ∧ ¬(∀(t : X) . ¬fast(t)))
+∀(A, E : 𝒰) (renounces, merelyParticular : A → E → Prop) (aims, remainsAttached, showsFreedom, intentionAlone, carriedOut : A → Prop) . (∀(a : A) (e : E) . renounces(a,e) ⟶ merelyParticular(a,e) ⟶ remainsAttached(a)) ⟶ (∀(a : A) . showsFreedom(a) ⟶ ¬remainsAttached(a) ∧ carriedOut(a)) ⟶ (∀(a : A) . intentionAlone(a) ⟶ ¬carriedOut(a)) ⟶ (∀(a : A) (e : E) . aims(a) ⟶ renounces(a,e) ⟶ merelyParticular(a,e) ⟶ aims(a) ∧ remainsAttached(a) ∧ ¬showsFreedom(a)) ∧ (∀(a : A) . aims(a) ⟶ intentionAlone(a) ⟶ aims(a) ∧ ¬carriedOut(a) ∧ ¬showsFreedom(a))
 ~~~
 
-**范围**　没有把摆脱依赖规定成每一餐都不吃。一次行为对整个意向有何意义仍开放。
+**范围**　第 570 段是启蒙批评信仰者禁食的手段与目的不相称。第 571 段是黑格尔指出启蒙突出意向，反而省去实际的解脱。这里把两段放回「表明自己已自由」这同一目的来读。merelyParticular 限定舍弃只及于个别享用。
 
-## 每人参与全部事业与各有一件亲自作主的事业
+## 获胜的一派与怀疑的效力
 
-[精神 B，绝对自由与恐怖，¶¶585–590，GW 9，317–320 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-585>)
+[绝对自由与恐怖 ¶591，GW 9，320 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-591>)
 
-> sein Werk das allgemeine Werk
+> Verdächtigwerden
 
-回看第 860 项。每个人要求在每一个特定事业中都亲自作主，与在许多事业中人人都有自己作主的一件事，对公共行动的要求不同。
+政府所意愿和实行的事情有确定的内容。绝对自由原来把政府当作普遍意志集中处，它在行动中却显为获胜的一派。对它的反对还只在意图里，政府的反应已经落在这个人的实存上。
 
 ### 0890
 
-推论　[`every_office`](../../PhilosophyLean/HegelSpiritRight.lean#L6467)
+推论　[`governmentAsTheVictoriousFaction`](../../PhilosophyLean/HegelSpiritRight.lean#L6699)
 
-若有两个不同的人，每事最多一人主事，就不能每人主每事。却可以每人都主某事，且每事仍最多一人。
+若政府必实行一项确定的安排，因而排除其余个体，显出特定意志，这两面使它显为一派，就能指出使它显为一派的那次行动。再设同它对立的意志还只有意图，未见外在的罪证，而在这种情形下执政的一派使怀疑发生判罪的效力，那么受怀疑的反对者虽没有外在罪证，也已经受到有罪的处置。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ ¬(∃(lead : A → A → Prop) . (∀(act, x : A) . lead(act, x)) ∧ (∀(act, x, y : A) . lead(act, x) ⟶ lead(act, y) ⟶ x = y)) ∧ (∃(lead : A → A → Prop) . (∀(x : A) . ∃(act : A) . lead(act, x)) ∧ (∀(act, x, y : A) . lead(act, x) ⟶ lead(act, y) ⟶ x = y))
+∀(G, D, A : 𝒰) (governs, faction : G → Prop) (orders, excludes, particularWill : G → D → Prop) (opposes, intentionOnly, outwardGround, suspected, treatedAsGuilty : G → A → Prop) . (∀(g : G) . governs(g) ⟶ (∃(d : D) . orders(g,d))) ⟶ (∀(g : G) (d : D) . orders(g,d) ⟶ excludes(g,d) ∧ particularWill(g,d)) ⟶ (∀(g : G) (d : D) . excludes(g,d) ⟶ particularWill(g,d) ⟶ faction(g)) ⟶ (∀(g : G) (a : A) . governs(g) ⟶ opposes(g,a) ⟶ intentionOnly(g,a)) ⟶ (∀(g : G) (a : A) . intentionOnly(g,a) ⟶ ¬outwardGround(g,a)) ⟶ (∀(g : G) (a : A) . faction(g) ⟶ opposes(g,a) ⟶ ¬outwardGround(g,a) ⟶ suspected(g,a) ⟶ treatedAsGuilty(g,a)) ⟶ (∀(g : G) . governs(g) ⟶ faction(g) ∧ (∃(d : D) . orders(g,d) ∧ excludes(g,d) ∧ particularWill(g,d)) ∧ (∀(a : A) . opposes(g,a) ⟶ suspected(g,a) ⟶ ¬outwardGround(g,a) ∧ treatedAsGuilty(g,a)))
 ~~~
 
-**范围**　事务与人用同一域编号，故能一一安排。若只有一个职位，后一种可行性还要另看。
+**范围**　第 591 段说政府已有现实行动，面对的反对意志却还只在意图里。怀疑取得判罪的效力，是黑格尔在绝对自由这一节进一步写出的关系。这里把它单列为前提。treatedAsGuilty 只说实际处置。
 
-## 道德的现实与完善的时点
+## 完善的道德被放到现实之外
 
-[精神 C，道德世界观与移置，¶603、¶617 前后，GW 9，325–336 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-603>)
+[道德世界观 ¶¶612–615，GW 9，331–332 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-614>)
 
-> ins Unendliche hinauszuschieben
+> als die vollendete Moralität
 
-道德意识既确信实际行动，又把感性和意志的完全和谐推到无限远处。把现实行动算不算道德，与行动本身发生时完满状态是否已经到来，这两个问题要分开。
+道德意识先从自己现实存在出发，按纯粹义务来衡量现实，又只肯把完善的道德承认为道德现实。它由此走到一个在现实之外却应当是现实的对象。
 
 ### 0891
 
-推论　[`purity_test`](../../PhilosophyLean/HegelSpiritRight.lean#L6479)
+推论　[`actualityAndTheDemandForPerfection`](../../PhilosophyLean/HegelSpiritRight.lean#L6723)
 
-若有既现实又道德的一例，而现实者均未达完善，则确有道德却未完善者，不能把一切道德者都算作完善。
+设现实的自我意识还处在义务与现实的不和谐之中，而完善就要求和谐，那么没有完善的现实自我意识。再加上只有完善才算道德这一条件，就连现实的道德自我意识也没有了，同起初所说有现实的道德自我意识相抵。
 
 ~~~text
-∀(X : 𝒰) (real, moral, perfect : X → Prop) . (∃(x : X) . real(x) ∧ moral(x)) ⟶ (∀(x : X) . real(x) ⟶ ¬perfect(x)) ⟶ (∃(x : X) . moral(x) ∧ ¬perfect(x)) ∧ ¬(∀(x : X) . moral(x) ⟶ perfect(x))
+∀(A : 𝒰) (actual, moral, perfect, harmonious : A → Prop) . (∀(a : A) . actual(a) ⟶ ¬harmonious(a)) ⟶ (∀(a : A) . perfect(a) ⟶ harmonious(a)) ⟶ ¬(∃(a : A) . actual(a) ∧ perfect(a)) ∧ ((∀(a : A) . moral(a) ⟶ perfect(a)) ⟶ ¬(∃(a : A) . actual(a) ∧ moral(a)))
 ~~~
 
-**范围**　“现实者均未完善”是很强的假设。为否定全称式其实只须有一个合适的反例。
+**范围**　第 612 段先给出起点。第 613 段以纯粹义务为准才从没有完善推到没有道德的现实。第 615 段恢复起点时加上了「只在表象中」这一限定。
+
+## 个别行动与至善
+
+[移置 ¶¶618–621，GW 9，333–335 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-620>)
+
+> der absolute Zweck
+
+个别行动做成了，就把道德目的带进现实。若已实现的至善使自然全都合乎道德法则，改变现状的那种道德行动也就失去了必要的条件。
 
 ### 0892
 
-例证　[`completion_in_time`](../../PhilosophyLean/HegelSpiritRight.lean#L6487)
+推论　[`actionAndTheHighestGood`](../../PhilosophyLean/HegelSpiritRight.lean#L6738)
 
-可令工作发生时尚未和谐，下个时点已和谐，确有一次工作，并从某一时点起永久和谐且无工作。
+已有一项道德行动完成，完成的行动使这项目的同现实的和谐当下呈现。若道德行动须有违背道德法则的东西有待改变，而至善实现时自然已经合乎道德法则，那么在个别行动中已有当下的和谐，在至善实现的状态中却不再有这种道德行动。
 
 ~~~text
-∃(aligned, works : ℕ → Prop) . (∀(t : ℕ) . works(t) ⟶ ¬aligned(t)) ∧ (∀(t : ℕ) . works(t) ⟶ aligned(t + 1)) ∧ (∃(t : ℕ) . works(t)) ∧ (∃(n : ℕ) . ∀(t : ℕ) . n ≤ t ⟶ aligned(t) ∧ ¬works(t))
+∀(D, S : 𝒰) (accomplished, presentHarmony : D → Prop) (highestGood, requiresChange, moralAction : S → Prop) . (∃(d : D) . accomplished(d)) ⟶ (∀(d : D) . accomplished(d) ⟶ presentHarmony(d)) ⟶ (∀(s : S) . moralAction(s) ⟶ requiresChange(s)) ⟶ (∀(s : S) . highestGood(s) ⟶ ¬requiresChange(s)) ⟶ (∃(d : D) . accomplished(d) ∧ presentHarmony(d)) ∧ (∀(s : S) . highestGood(s) ⟶ ¬moralAction(s))
 ~~~
 
-**范围**　让完成在有限时间到来，检验哪些局部要求能并存。该例不足以说明为何还要把完善推到无限。
+**范围**　第 618 段从已完成的行动说目的和现实的统一。第 620 段说若自然本已合乎道德法则，再扬弃现有的东西反会破坏法则。D 指个别行动，S 指世界的状态，两处和谐所及的范围有别。
 
-## 侍从眼中的英雄与判断者的心
+## 道德侍从看见的动机
 
-[精神 C，良心、美的灵魂、恶与宽恕，¶¶665–670，GW 9，347–362 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-665>)
+[恶及其宽恕 ¶¶665–666，GW 9，358–359 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-665>)
 
 > Helden für den Kammerdiener
 
-判断者可以把追求声誉或别的特殊动机从行动的普遍方面分离出来。侍从眼中的英雄一例引人留意判断者本身的活动。行动者坦白时，判断者拒绝以同样的坦白相答，冷硬的心也就显露出来。
+行动也给行动者带来名声，给他以自己的感受。评判者取出行动里总有的这个个别方面，便把它说成行动的动机。黑格尔把这种眼光称作道德侍从的眼光。
 
 ### 0893
 
-反例　[`attendant`](../../PhilosophyLean/HegelSpiritRight.lean#L6498)
+推论　[`theValetOfMorality`](../../PhilosophyLean/HegelSpiritRight.lean#L6752)
 
-只保留公开结果，读不出是否有某种私人目的。把这两个方面都记下则能读出。
+若每个具体行动都有可以当作义务来看的方面，也有行动者个人参与的一面，个人在自己做的事情中享有自我感受，那么评判者只要把这种享受一概说成求自己的幸福，便能给每个行动安上这种动机，哪怕它也可从义务一面来看。若他还从名声说到好名，那么遇到伴有名声的行动，便又会说它出于好名。
 
 ~~~text
-¬Expresses(π₁, λ(x : 𝔹 × 𝔹) . π₂(x) = true) ∧ Expresses(λ(x : 𝔹 × 𝔹) . ⟨π₁(x), π₂(x)⟩, λ(x : 𝔹 × 𝔹) . π₂(x) = true)
+∀(D, A : 𝒰) (acts : A → D → Prop) (dutyAspect, particular, selfEnjoyment, fame, ascribedHappiness, ascribedAmbition : D → Prop) . (∀(a : A) (d : D) . acts(a,d) ⟶ dutyAspect(d) ∧ particular(d)) ⟶ (∀(a : A) (d : D) . acts(a,d) ⟶ particular(d) ⟶ selfEnjoyment(d)) ⟶ (∀(d : D) . selfEnjoyment(d) ⟶ ascribedHappiness(d)) ⟶ (∀(d : D) . particular(d) ⟶ fame(d) ⟶ ascribedAmbition(d)) ⟶ (∀(a : A) (d : D) . acts(a,d) ⟶ dutyAspect(d) ∧ selfEnjoyment(d) ∧ ascribedHappiness(d) ∧ (fame(d) ⟶ ascribedAmbition(d)))
 ~~~
 
-**范围**　后式直接包含目的。没有从“私心也许有”推出所有人的功绩都可用私心说明。
+**范围**　第 665 段先说评判者不能否认行动可以从义务来看，接着举出名声和自我感受的例子。dutyAspect 记行动可从义务一面来考察，ascribedHappiness 和 ascribedAmbition 记道德侍从的归因。行动者真实的动机留在这里的判断之外。
+
+## 硬心拒绝回应坦白
+
+[恶及其宽恕 ¶¶666–667，GW 9，359–360 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-667>)
+
+> in der Rede seines Urteils
+
+评判者以自己的话说出内心对义务的确信，却只按对方已经做成的事来定他，拒绝听取对方从行动返回自身的那句话。两人之间还剩下的不平等在这里产生。
 
 ### 0894
 
-推论　[`hard_heart`](../../PhilosophyLean/HegelSpiritRight.lean#L6506)
+推论　[`refusalOfTheConfession`](../../PhilosophyLean/HegelSpiritRight.lean#L6767)
 
-若甲已坦白，乙既不坦白也不宽恕，就没有双向回应，“每次坦白都得到回答”也不成立。
+甲说出坦白，乙作出评判。乙承认自己的判断之辞能表明内在确信，却不承认甲已在言辞中作出放弃。若坦白确已放下行动者孤立的自为存在，而且一贯看待这两次发言就应当也承认坦白成就的放弃，那么甲虽已放弃，乙仍拒绝承认，乙对这两次发言的看待也就不一致。
 
 ~~~text
-∀(A : 𝒰) (c, f : A → A → Prop) (a, b : A) . c(a, b) ⟶ ¬c(b, a) ⟶ ¬f(b, a) ⟶ ¬Mutual(Response(c, f), a, b) ∧ ¬(∀(i, j : A) . c(i, j) ⟶ Response(c, f, j, i))
+∀(A, U : 𝒰) (confession, judgment : A → U → Prop) (acknowledges : A → U → Prop) (relinquishes : A → U → Prop) (sameMeasure : A → Prop) (a, b : A) (u, v : U) . confession(a,u) ⟶ judgment(b,v) ⟶ acknowledges(b,v) ⟶ ¬acknowledges(b,u) ⟶ (∀(x : A) (w : U) . confession(x,w) ⟶ relinquishes(x,w)) ⟶ (∀(x, y : A) (w, z : U) . sameMeasure(y) ⟶ judgment(y,z) ⟶ acknowledges(y,z) ⟶ relinquishes(x,w) ⟶ acknowledges(y,w)) ⟶ relinquishes(a,u) ∧ ¬acknowledges(b,u) ∧ ¬sameMeasure(b)
 ~~~
 
-**范围**　回应限定为坦白或宽恕，甲的坦白提供反例。没有穷尽乙可能说出的句子。
+**范围**　第 667 段写评判者拒绝作出相应的坦白。sameMeasure 限于这两次发言体现各自内在态度的效力。这里把黑格尔据以判定硬心自相矛盾的要求明列出来。
+
+## 评判者在坦白者身上看见自己
+
+[恶及其宽恕 ¶¶669–670，GW 9，360–361 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-669>)
+
+> durch die Anschauung seiner selbst im Anderen
+
+行动者已经放下自己对那一次行动的坚持，作为普遍者站在评判者面前。黑格尔由普遍的意识在对方身上认出自己，说明它怎样也能放下自己作出的那个判断。
 
 ### 0895
 
-推论　[`pardoning_without_repetition`](../../PhilosophyLean/HegelSpiritRight.lean#L6514)
+推论　[`theJudgeRecognizesItself`](../../PhilosophyLean/HegelSpiritRight.lean#L6782)
 
-若甲已坦白，乙不作同样坦白，而每次坦白都得到所定义的反向回应，则乙必须宽恕甲，双方也已相互回应。
+沿用第 862 项写和解的条件。若行动者放下对自己行动的片面坚持，评判者便在他身上认出自己，因而宽恕他，那么甲向乙坦白后，乙就在甲身上认出自己，宽恕甲，放下自己的判断。两人由此彼此承认。
 
 ~~~text
-∀(A : 𝒰) (c, f : A → A → Prop) (a, b : A) . c(a, b) ⟶ ¬c(b, a) ⟶ (∀(i, j : A) . c(i, j) ⟶ Response(c, f, j, i)) ⟶ f(b, a) ∧ Mutual(Response(c, f), a, b)
+∀(A : 𝒰) (confesses, givesUpDeed, pardons, givesUpJudgment, recognizes, seesSelfIn : A → A → Prop) (a, b : A) . (∀(x, y : A) . confesses(x,y) ⟶ givesUpDeed(x,y)) ⟶ (∀(y, x : A) . pardons(y,x) ⟶ givesUpJudgment(y,x)) ⟶ (∀(x, y : A) . givesUpDeed(x,y) ⟶ givesUpJudgment(y,x) ⟶ recognizes(x,y) ∧ recognizes(y,x)) ⟶ (∀(x, y : A) . givesUpDeed(x,y) ⟶ seesSelfIn(y,x)) ⟶ (∀(y, x : A) . seesSelfIn(y,x) ⟶ pardons(y,x)) ⟶ confesses(a,b) ⟶ seesSelfIn(b,a) ∧ pardons(b,a) ∧ givesUpJudgment(b,a) ∧ recognizes(a,b) ∧ recognizes(b,a)
 ~~~
 
-**范围**　回答的保证是预设的。不能从一次坦白必然引来实际宽恕，也未限定宽恕是原样重复对方的话。
+**范围**　第 670 段说，行动者放下自己特殊的现实性，把自己呈现为普遍者，普遍的意识因而在这里认出自己。这里取硬心破裂这一步。第 667 段的拒绝尚未经过这种自我认识。
 
-## 各种宗教形态共有的表象
+## 一种表象成为宗教规定的条件
 
-[宗教导论 ¶681 前后，GW 9，365–370 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-681>)
+[宗教导论与自然宗教 ¶¶681–684，GW 9，366–370 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-681>)
 
 > welche Bestimmtheit
 
-把光、植物、动物、人的形象逐一列出来，未必能看出哪一个规定在这一形态里表现精神对自己的认识。哪些东西出现过和哪一个是主导项是两种记录。
+读者回看各种宗教形态，可以在一种宗教里找到另一种的表象。黑格尔要进一步看，精神自己借哪一种形态认识自己的本质，又在怎样的现实生活中证实它。
 
 ### 0896
 
-反例　[`common_stock`](../../PhilosophyLean/HegelSpiritRight.lean#L6521)
+推论　[`religionAndItsDeterminingShape`](../../PhilosophyLean/HegelSpiritRight.lean#L6799)
 
-有两个不同的候选时，可以两种形态中出现的项目完全相同，各自主导项也都在其中，却不能由出现清单读出某一候选是否居主导。
+若一种形态要成为某一宗教的原则，须经它的现实精神证实，现实精神本身也就须具有这种规定，那么只要在某一宗教里有一项表象出现，而相应的规定并未在现实精神中实现，就有在这宗教中出现却未得到证实、也未成为其原则的表象。可见仅仅出现还不足以成为原则。
 
 ~~~text
-∀(X : 𝒰) (p, q : X) . p ≠ q ⟶ (∃(appears : 𝔹 → X → Prop) (principal : 𝔹 → X) . (∀(t : 𝔹) . appears(t, principal(t))) ∧ (∀(x : X) . appears(false, x) ↔ appears(true, x)) ∧ ¬Expresses(appears, λ(t : 𝔹) . principal(t) = p))
+∀(R, F : 𝒰) (occurs, enacted, principle, borneOut : R → F → Prop) . (∀(r : R) (f : F) . principle(r,f) ⟶ borneOut(r,f)) ⟶ (∀(r : R) (f : F) . borneOut(r,f) ⟶ enacted(r,f)) ⟶ (∃(r : R) (f : F) . occurs(r,f) ∧ ¬enacted(r,f)) ⟶ (∃(r : R) (f : F) . occurs(r,f) ∧ ¬borneOut(r,f) ∧ ¬principle(r,f)) ∧ ¬(∀(r : R) (f : F) . occurs(r,f) ⟶ principle(r,f))
 ~~~
 
-**范围**　主导者另由函数指定。未说明一种宗教形态为什么转成下一种。
+**范围**　第 681 段把对我们而言所含的各形态同精神自己据以知道本质的形态分开。第 684 段举他所谓「东方宗教」中的神成为人为例，认为相应的和解尚未实现。存在前提依黑格尔的说法列出，这个史实判断没有在这里得到独立论证。
 
-## 发声与自己说出意义
+## 工匠制作会说话的形象
 
-[自然宗教，工匠 ¶695，GW 9，373–376 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-695>)
+[从工匠到艺术宗教 ¶¶696–699，GW 9，375–376 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-698>)
 
-> um Ton zu haben
+> Der Geist ist Künstler
 
-石像受初升太阳的照射才发声，所发仍只是声响。下例给声音一个完全确定的外部原因，检验这项规定对作品自己说出意义的作用。
+工匠把自然形态与自我意识的形态结合起来。作品一度说出艰深的智慧，内在意义同表达它的外形还彼此为谜。等到精神从自己给自己以相应的形态，工匠就走到了艺术家的位置。
 
 ### 0897
 
-反例　[`sound_without_speech`](../../PhilosophyLean/HegelSpiritRight.lean#L6535)
+推论　[`theArtificerMeetsAnExpressiveInterior`](../../PhilosophyLean/HegelSpiritRight.lean#L6814)
 
-可让是否发声恰由第一项光照标记决定，仍无法据声音判定第二项言说标记。
+设工匠在这件作品中结合自然形态与自觉的形态。若这样结合的形象开始自己说出内在的意义，制作者在自己所做的作品中便遇到一个也有自我意识的内心，而这一相遇使工匠成为艺术家，那么工匠就在自己的制作中遇到了能自行表达的内心，由此成为艺术家。
 
 ~~~text
-∃(sounds : 𝔹 × 𝔹 → 𝔹) . (∀(x : 𝔹 × 𝔹) . sounds(x) = true ↔ π₁(x) = true) ∧ ¬Expresses(sounds, λ(x : 𝔹 × 𝔹) . π₂(x) = true)
+∀(A, W : 𝒰) (makes, encounters : A → W → Prop) (combines, expressesItself : W → Prop) (artist : A → Prop) (a : A) . (∃(w : W) . makes(a,w) ∧ combines(w)) ⟶ (∀(w : W) . combines(w) ⟶ expressesItself(w)) ⟶ (∀(x : A) (w : W) . makes(x,w) ⟶ expressesItself(w) ⟶ encounters(x,w)) ⟶ (∀(x : A) (w : W) . encounters(x,w) ⟶ artist(x)) ⟶ artist(a) ∧ (∃(w : W) . makes(a,w) ∧ expressesItself(w) ∧ encounters(a,w))
 ~~~
 
-**范围**　第二项完全开放。第 864 项讨论由形到声，这次查由声到言说。
+**范围**　第 697 段说混合的形象道出艰深的智慧，第 698 段称这一相遇为精神遇到精神。combines 限于黑格尔接合第 695–696 段两种呈现方式所得的作品。
 
-## 祭献中的毁弃和宴饮
+## 祭品与共同的宴饮
 
-[艺术宗教，抽象艺术作品，¶¶717–718，GW 9，383–385 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-718>)
+[艺术宗教，抽象艺术作品 ¶¶717–718，GW 9，383–384 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-718>)
 
 > zum Mahle
 
-献祭把自然物交付和否定，同时成了献祭者自己享受的宴饮。若把否定严格读成祭品全数毁去，先要解释留作享用的一份。
+祭献要把财物献给神。黑格尔从作祭品的牲畜、果实说到神的自我给予，又顺着备餐的细节，写出祭献者在舍弃自己财物之际所享用的东西。
 
 ### 0898
 
-推论　[`feast`](../../PhilosophyLean/HegelSpiritRight.lean#L6542)
+推论　[`offeringAndTheSacrificialMeal`](../../PhilosophyLean/HegelSpiritRight.lean#L6830)
 
-若所献数量恰为毁去与享用两份之和，且享用量为正，则所毁比所献少，不会等于全部。
+在为宴饮作准备的献祭中，祭献者献出财物，放下对它的占有要求，神圣本质也已经在这份祭品里给了自己一个实存。若把祭品备作餐食而加以享用，使祭献者在享用中意识到自己同本质的统一，那么同一祭品既经过献出和舍弃，又被享用，祭献者在其中自知同本质相合。
 
 ~~~text
-∀(offered, destroyed, enjoyed : ℕ) . offered = destroyed + enjoyed ⟶ 0 < enjoyed ⟶ destroyed < offered ∧ ¬(destroyed = offered)
+∀(A, O : 𝒰) (offers, relinquishes, prepares, enjoys, knowsUnity : A → O → Prop) (embodied : O → Prop) (a : A) . (∃(x : O) . offers(a,x) ∧ prepares(a,x)) ⟶ (∀(x : O) . offers(a,x) ⟶ relinquishes(a,x) ∧ embodied(x)) ⟶ (∀(x : O) . prepares(a,x) ⟶ enjoys(a,x)) ⟶ (∀(x : O) . embodied(x) ⟶ enjoys(a,x) ⟶ knowsUnity(a,x)) ⟶ (∃(x : O) . offers(a,x) ∧ relinquishes(a,x) ∧ embodied(x) ∧ enjoys(a,x) ∧ knowsUnity(a,x))
 ~~~
 
-**范围**　按相加计数，假定没有重叠或其他去向。享用本身也可被说成消耗，须先固定所取的意义。
+**范围**　第 718 段先从牲畜、果实说神圣本质已经作出献身。黑格尔另说地下的抽象本质所得的祭物会整个交出。这里取把可用部分留下来备餐的另一种祭献，enjoys 只取对该部分的享用。
 
-## 史诗从神和英雄两处复述同一行动
+## 史诗复述神与人的同一行动
 
-[艺术宗教，精神的艺术作品，¶¶729–731，GW 9，389–391 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-730>)
+[艺术宗教，精神的艺术作品 ¶¶729–731，GW 9，389–391 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-730>)
 
 > die Handlung überflüssigerweise
 
-史诗把同一行动归给神，又归给英雄，叙事因而显出重复。下例另把二者到场和完成行动须有二者分别列出，检验关于各自作用的推断。
+神以个体的面貌进入史诗，便也有主动作为。于是英雄自己所做的事又由神来做。黑格尔在同一行动的两次叙述里看到两边都能独立行动，又各自显得多余。
 
 ### 0899
 
-反例　[`epic_agency`](../../PhilosophyLean/HegelSpiritRight.lean#L6548)
+推论　[`oneDeedOfGodsAndMortals`](../../PhilosophyLean/HegelSpiritRight.lean#L6846)
 
-可有两种作用关系，都在神与人齐备时成立。一种任一方在就足够，另一种只有一方时都不成立。
+史诗把同一行动既写作凡人承担的事业，又写作神的支配，双方都显得完全从自己出发而行动。若从人的主动看，神的干预显为多余，从神的主动看，人的辛劳又显为白费，那么史诗在说人神都作了同一件事时，也就让双方的努力分别在另一种叙述中显得多余。
 
 ~~~text
-∃(all, one : 𝔹 → 𝔹 → Prop) . all(true, true) ∧ one(true, true) ∧ (∀(h : 𝔹) . one(true, h)) ∧ (∀(d : 𝔹) . one(d, true)) ∧ ¬all(true, false) ∧ ¬all(false, true)
+∀(D : 𝒰) (epic, undertakenByMortals, directedByGods, ownHumanAct, ownDivineAct, humanEffortRedundant, divineEffortRedundant : D → Prop) . (∀(d : D) . epic(d) ⟶ undertakenByMortals(d) ∧ directedByGods(d)) ⟶ (∀(d : D) . undertakenByMortals(d) ⟶ ownHumanAct(d)) ⟶ (∀(d : D) . directedByGods(d) ⟶ ownDivineAct(d)) ⟶ (∀(d : D) . ownHumanAct(d) ⟶ divineEffortRedundant(d)) ⟶ (∀(d : D) . ownDivineAct(d) ⟶ humanEffortRedundant(d)) ⟶ (∀(d : D) . epic(d) ⟶ ownHumanAct(d) ∧ ownDivineAct(d) ∧ divineEffortRedundant(d) ∧ humanEffortRedundant(d))
 ~~~
 
-**范围**　公式没有规定双方都缺场的两格。构造虽分别用且与或，结论只比较明列的三种情况。
+**范围**　第 730 段先说普遍的力量取得个体形态，由此也有了行动的原则。ownHumanAct 与 ownDivineAct 记两边各以主动者的面貌出现。多余是黑格尔对史诗分派同一行动方式的评语。
 
-## 悲剧中的两种差别
+## 悲剧行动中显露的另一方
 
-[艺术宗教，精神的艺术作品，¶¶736–739，GW 9，393–396 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-737>)
+[艺术宗教，精神的艺术作品 ¶¶736–738，GW 9，393–395 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-737>)
 
 > dem Wissen nach
 
-家族和国家表现相冲的伦理力量，行动者对所做的事还有知道与不知道的差别。若按各人承认的一方把人整齐分作知和不知两群，第二种差别便丢了。
+从行动的内容看，是家庭和国家各自的力量。从行动者所知来看，又有显露和隐蔽的区别。行动实行其中一方，便把另一方也唤醒，使它从隐蔽处显现。
 
 ### 0900
 
-例证　[`two_axes`](../../PhilosophyLean/HegelSpiritRight.lean#L6559)
+推论　[`disclosureInTragicAction`](../../PhilosophyLean/HegelSpiritRight.lean#L6864)
 
-给定不同的两人、两事，可使甲知第一事乙不知，乙知第二事甲不知，而且每个人都既有所知又有所不知。
+沿用第 857 项中两项法则相连而行动履行一方、侵犯另一方的说明。设悲剧人物按自己的性格只知道其中一种力量，另一种原来隐而不见，而受侵犯的力量一经唤起便会显出。那么人物所知的法在行动中得以实行，原先隐而不见的力量又在同一次行动中受侵犯，由此显出自己。
 
 ~~~text
-∀(X, A : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(p, q : X) . p ≠ q ⟶ (∃(known : A → X → Prop) . (known(a, p) ∧ ¬known(b, p)) ∧ (known(b, q) ∧ ¬known(a, q)) ∧ (∀(x : A) . (∃(y : X) . known(x, y)) ∧ (∃(y : X) . ¬known(x, y)))))
+∀(D, L : 𝒰) (united : L → L → Prop) (executesAgainst : D → L → L → Prop) (fulfils, injures, rouses, known, hidden, revealed : D → L → Prop) (d : D) (l, m : L) . united(l,m) ⟶ executesAgainst(d,l,m) ⟶ (∀(x : D) (a, b : L) . executesAgainst(x,a,b) ⟶ fulfils(x,a) ∧ injures(x,b)) ⟶ (∀(x : D) (a, b : L) . united(a,b) ⟶ fulfils(x,a) ⟶ injures(x,b) ⟶ rouses(x,b)) ⟶ known(d,l) ⟶ hidden(d,m) ⟶ (∀(x : D) (b : L) . rouses(x,b) ⟶ revealed(x,b)) ⟶ (known(d,l) ∧ fulfils(d,l)) ∧ (hidden(d,m) ∧ injures(d,m) ∧ revealed(d,m))
 ~~~
 
-**范围**　包括给定两人以外的人。逻辑例未将某一特定悲剧人物的见闻预先填进两格。
+**范围**　第 736 段明说回到伦理实体的内容，指家庭和国家的两种力量。第 737 段再就知识说显露和隐蔽。第 738 段在行动中写出转变。hidden 取行动前，revealed 取行动唤起另一方之时。
 
-## 最初显现与共同体精神
+## 神的初次显现与共同体的精神生活
 
-[启示宗教 ¶¶761–765，GW 9，407–409 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-765>)
+[启示宗教 ¶¶763–766，GW 9，407–409 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-765>)
 
 > der wahre Inhalt
 
-宗教的对象以个别的人显现出来，直接见证如何进入精神对自身的理解。仅记录最初所见，能否决定后来共同体中所达到的内容。
+黑格尔回顾神显现为一个现实的人。这一个人的直接显现消逝了，共同体在自己的活动中才把它知道为精神。若只追溯初次显现时的话，恰把后来展开的生活拆掉了。
 
 ### 0901
 
-反例　[`first_witness`](../../PhilosophyLean/HegelSpiritRight.lean#L6578)
+推论　[`theFirstAppearanceAndTheLifeOfSpirit`](../../PhilosophyLean/HegelSpiritRight.lean#L6879)
 
-若后续可能的两项对某规定一有一无，只看最初一项不能判定第二项有没有该规定。
+若把精神的生活还原为起初的直接显现就抽去了共同体对自己表象的活动，而理解这种生活须保留这一活动，把握精神的概念又须理解这种生活，那么这样的还原既没有把握共同体中精神的生活，也没有把握精神的概念。
 
 ~~~text
-∀(X : 𝒰) (seed : X) (p : X → Prop) (a, b : X) . p(a) ⟶ ¬p(b) ⟶ ¬Expresses(λ(development : X × X) . π₁(development), λ(development : X × X) . p(π₂(development)))
+∀(A : 𝒰) (reducesToOrigin, retainsCommunityActivity, graspsLife, graspsConcept : A → Prop) . (∀(a : A) . reducesToOrigin(a) ⟶ ¬retainsCommunityActivity(a)) ⟶ (∀(a : A) . graspsLife(a) ⟶ retainsCommunityActivity(a)) ⟶ (∀(a : A) . graspsConcept(a) ⟶ graspsLife(a)) ⟶ (∀(a : A) . reducesToOrigin(a) ⟶ ¬graspsLife(a) ∧ ¬graspsConcept(a))
 ~~~
 
-**范围**　证明把两对的第一项都固定为给定的起点。发展暂取任意二元组，并没有施加共同体如何从见证形成的限制。
+**范围**　第 766 段说，把共同体丰富的生活拆回最初的一根线，追到早期共同体的表象甚至那位现实的人所说的话，是把初次显现的直接起源同概念的单纯性混在一起。reducesToOrigin 专指抽去了后来活动的还原。
 
-## 善与恶的内转在运动形式上的对应
+## 从恶的表象到自我意识知道恶
 
-[启示宗教 ¶777 及前后，GW 9，414–417 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-777>)
+[启示宗教 ¶¶777，782–783，GW 9，413–418 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-777>)
 
 > Insichgehen des natürlichen Daseins
 
-善进入现实、恶作为自然存在的内转，叙述中有运动形式的对应。只留下共有的方式，能否还分出互相对立的内容。
+表象把内返说成恶，自我意识则把自己的自然实存知道为恶，正由此离开自然的直接性。在这一步中产生的是恶的思想，进一步的变化还要展开。
 
 ### 0902
 
-推论　[`opposed`](../../PhilosophyLean/HegelSpiritRight.lean#L6585)
+推论　[`knowingEvilAsTheFirstMoment`](../../PhilosophyLean/HegelSpiritRight.lean#L6892)
 
-若两例运动方式相同而善的断言一真一假，则方式不足以判定善。任何仅依这种方式可判定的规定在两例上都等价。
+在自我意识这一环节里，若内返是认识到自然的直接存在为恶，在这种认识中内返便离开了这种直接性，由此向罪而死，而这正是和解的第一个环节，那么这一次内返既是对恶的认识，也是向罪而死和和解的开始。
 
 ~~~text
-∀(X, Y : 𝒰) (way : X → Y) (good : X → Prop) (a, b : X) . way(a) = way(b) ⟶ good(a) ⟶ ¬good(b) ⟶ ¬Expresses(way, good) ∧ (∀(p : X → Prop) . Expresses(way, p) ⟶ (p(a) ↔ p(b)))
+∀(E : 𝒰) (turnsInward, knowsNaturalAsEvil, leavesImmediacy, dyingToSin, firstMoment : E → Prop) . (∀(e : E) . turnsInward(e) ⟶ knowsNaturalAsEvil(e)) ⟶ (∀(e : E) . turnsInward(e) ⟶ knowsNaturalAsEvil(e) ⟶ leavesImmediacy(e)) ⟶ (∀(e : E) . leavesImmediacy(e) ⟶ dyingToSin(e)) ⟶ (∀(e : E) . dyingToSin(e) ⟶ firstMoment(e)) ⟶ (∀(e : E) . turnsInward(e) ⟶ knowsNaturalAsEvil(e) ∧ dyingToSin(e) ∧ firstMoment(e))
 ~~~
 
-**范围**　这里先给出同方式异内容的两例作为条件。相反规定的生成及化解没有化成同一个谓词。
+**范围**　第 777 段在表象中把精神的自然实存的内返说成恶。第 783 段转到自我意识，强调在这里产生的是恶的思想。leavesImmediacy 特指离开已被认识为恶的自然实存这一直接状态。
 
-## 过去的和解和未来的期望之间
+## 共同体把和解表象为遥远的事
 
-[启示宗教末 ¶787，GW 9，418–422 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-787>)
+[启示宗教 ¶787，GW 9，420–421 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-787>)
 
 > ein Fernes der Zukunft
 
-共同体把他者所实现的和解表象为遥远的过去，又把自身的和解放到遥远的将来。两头的叙述都齐全时，眼前在做什么却可能还读不出来。
+和解已经在共同体心里。它把和解说出来，却说成另一个自我过去所做的事和自己将来要达到的事。当下现实在它的意识中还没有精神的形态。
 
 ### 0903
 
-反例　[`distant_resolution`](../../PhilosophyLean/HegelSpiritRight.lean#L6595)
+推论　[`reconciliationAsDistant`](../../PhilosophyLean/HegelSpiritRight.lean#L6906)
 
-可让每处叙述都肯定过去与未来两项，眼前的情形却不能由叙述决定，另把眼前情形也记下便能决定。
+设共同体自在地已同本质和解，却把和解的积极意义归给另一个自我过去所做的事，在自己的活动中没有认出这层意义。若因此把自己的和解看成尚在将来，眼前的世界对它便还没有精神的形态。那么另一自我的和解在它看来远在过去，它自己的和解远在将来，眼前世界仍有待转化。
 
 ~~~text
-∃(story : 𝔹 → 𝔹 × 𝔹) (now : 𝔹 → Prop) . (∀(x : 𝔹) . story(x) = ⟨true, true⟩) ∧ ¬Expresses(story, now) ∧ Expresses(λ(x : 𝔹) . ⟨story(x), now(x)⟩, now)
+∀(C : 𝒰) (reconciledInItself, ascribesToOther, recognizesInOwnAct, otherInPast, ownInFuture, presentAsSpirit : C → Prop) . (∀(c : C) . ascribesToOther(c) ⟶ ¬recognizesInOwnAct(c) ∧ otherInPast(c)) ⟶ (∀(c : C) . reconciledInItself(c) ⟶ ¬recognizesInOwnAct(c) ⟶ ownInFuture(c)) ⟶ (∀(c : C) . ownInFuture(c) ⟶ ¬presentAsSpirit(c)) ⟶ (∀(c : C) . reconciledInItself(c) ⟶ ascribesToOther(c) ⟶ otherInPast(c) ∧ ownInFuture(c) ∧ ¬presentAsSpirit(c))
 ~~~
 
-**范围**　两端用相同常值。加上第三项只是示范信息缺口，不能代替和解的实际完成。
+**范围**　第 787 段同时说和解在共同体心里。这里两处远近都说和解怎样进入它的意识。presentAsSpirit 指当下现实对这个自我意识已具有精神的形态。
 
-## 分散出现的环节与精神对整个历程的认识
+## 宽恕中重新出现的各个环节
 
-[绝对知识 ¶¶788–793，GW 9，422–427 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-789>)
+[绝对知识 ¶¶789–793，GW 9，422–425 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-793>)
 
-> in seinen Momenten
+> In der Verzeihung sahen wir
 
-到了绝对知识，需把已经分散出现的各个环节放回同一次运动。下例把知识按环节分配给认识者，检验只要求每项分别有人知道的后果。
+黑格尔依次回顾观察、教化、有用性、道德和良心。他从宽恕中读出个别的自我与普遍的知识怎样在相互承认中相遇，并把这最后的环节看成先前诸环节的统一。
 
 ### 0904
 
-反例　[`several_standpoints`](../../PhilosophyLean/HegelSpiritRight.lean#L6605)
+推论　[`forgivenessAndTheUnityOfTheMoments`](../../PhilosophyLean/HegelSpiritRight.lean#L6921)
 
-若至少两项不同，可有一种知道关系，使每项都有人知道，却没有一个知道全部的人。
+沿用第 862 项，设甲坦白，乙宽恕。若双方的放弃使直接实存在这里有了纯粹知识的意义，相互承认使每一方在另一方那里知道这个个别自我，而彼此这样知道又使普遍本质对每一方都作为知识而有效，那么这同一次和解就同时显出三个环节。直接实存有知识的意义，彼此的关系是对个别自我的知，双方都把普遍本质知道为知识。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ (∃(knows : A → A → Prop) . (∀(x : A) . ∃(who : A) . knows(who, x)) ∧ ¬(∃(who : A) . ∀(x : A) . knows(who, x)))
+∀(A : 𝒰) (confesses, givesUpDeed, pardons, givesUpJudgment, recognizes, knowsSelf, knowsUniversal, existenceAsKnowing : A → A → Prop) (a, b : A) . (∀(x, y : A) . confesses(x,y) ⟶ givesUpDeed(x,y)) ⟶ (∀(y, x : A) . pardons(y,x) ⟶ givesUpJudgment(y,x)) ⟶ (∀(x, y : A) . givesUpDeed(x,y) ⟶ givesUpJudgment(y,x) ⟶ recognizes(x,y) ∧ recognizes(y,x)) ⟶ (∀(x, y : A) . givesUpDeed(x,y) ⟶ givesUpJudgment(y,x) ⟶ existenceAsKnowing(x,y)) ⟶ (∀(x, y : A) . recognizes(x,y) ⟶ knowsSelf(x,y)) ⟶ (∀(x, y : A) . knowsSelf(x,y) ⟶ knowsSelf(y,x) ⟶ knowsUniversal(x,y)) ⟶ confesses(a,b) ⟶ pardons(b,a) ⟶ existenceAsKnowing(a,b) ∧ (knowsSelf(a,b) ∧ knowsSelf(b,a)) ∧ (knowsUniversal(a,b) ∧ knowsUniversal(b,a))
 ~~~
 
-**范围**　人和所知使用同一个域，取各自只知自身即可。没有把绝对知识规定成某个人的百科全知。
+**范围**　第 789 段分说物、关系与本质。第 790–792 段依观察、有用性和道德意识回顾这些环节。第 793 段把三者重新读进宽恕。由相互承认到彼此知道个别自我、再到普遍者对双方的意义，是这里据第 793 段末尾另列的两步。
 
-## 两种次序中的回忆
+## 科学的环节与显现着的精神形态
 
-[绝对知识 ¶808，GW 9，432–434 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-808>)
+[绝对知识 ¶¶805–806，GW 9，431–433 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-805>)
 
-> ihrer begriffenen Organisation
+> eine Gestalt des erscheinenden Geistes
 
-黑格尔把诸精神在自由而显得偶然的定在中的保存称为历史，按其得到概念把握的组织来保存，便是关于显现着的知识的科学。两者合在一起才构成得到概念把握的历史。以下同第 868 项合读，取调换两项先后的例子检验记录方式能保存多少历程。
+科学在概念中陈述自己的内容。黑格尔说，每一个抽象环节又同显现着的精神的一种形态相应。到下一段，他循着概念走回最初的感性意识。
 
 ### 0905
 
-概念与条件　[`transposed`](../../PhilosophyLean/HegelSpiritRight.lean#L6615)
+推论　[`aShapeForEachMomentOfScience`](../../PhilosophyLean/HegelSpiritRight.lean#L6940)
 
-固定结尾而对调此前两项，凡只问有没有过某个规定，答案全相同。按次序逐项呈示的两段记录完全相同，则恰好要求那两项的呈示相同。
+若科学中每一抽象环节都有显现着的精神的一种形态与之相应，这一环节的内容又在相应形态中表现出来，那么凡属科学某个环节的内容，都能在显现着的精神的一种形态中见到。
 
 ~~~text
-∀(X, Y : 𝒰) (a, b, stop : X) (s : X → Y) . [forward : History(X) ≔ mk(a ∷ b ∷ [], stop)] [swapped : History(X) ≔ mk(b ∷ a ∷ [], stop)] (∀(p : X → Prop) . Retains(p, forward) ↔ Retains(p, swapped)) ∧ (organise(s, forward) = organise(s, swapped) ↔ s(a) = s(b))
+∀(M, F, C : 𝒰) (moment : M → Prop) (corresponds : M → F → Prop) (content : M → C → Prop) (appears : F → C → Prop) . (∀(m : M) . moment(m) ⟶ (∃(f : F) . corresponds(m,f))) ⟶ (∀(m : M) (f : F) (c : C) . corresponds(m,f) ⟶ content(m,c) ⟶ appears(f,c)) ⟶ (∀(c : C) . (∃(m : M) . moment(m) ∧ content(m,c)) ⟶ (∃(f : F) . appears(f,c)))
 ~~~
 
-**范围**　先前两项允许相等。只查出现与否既不辨顺序也不计次数。
+**范围**　第 805 段说实存着的精神在内容上同科学一样丰富，这里取从科学的抽象环节到精神形态的方向。corresponds 只记相应，第 806 段再由纯概念向意识的过渡说到原先的感性意识。
+
+## 在更高的阶段重新开始
+
+[绝对知识 ¶808，GW 9，433–434 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-808>)
+
+> auf einer höheren Stufe
+
+新形态尚须从自己的直接性开始，仿佛没有从过去的精神那里学到什么。回忆保存了那些经验，使新精神得以接过先前的世界。重头开始因而有了更高的起点。
 
 ### 0906
 
-概念与条件　[`full_recovery`](../../PhilosophyLean/HegelSpiritRight.lean#L6643)
+推论　[`beginningAnewInRecollection`](../../PhilosophyLean/HegelSpiritRight.lean#L6954)
 
-由逐项呈示的记录能区分任意两段不同历程，恰好当单项呈示从不混淆两个不同项。
+沿用第 868 项对回忆所保存的形态的说明。设新的精神接替前一个精神时，前一精神离开而仍保存在回忆中的形态使后继者接过原有世界，同时从自己眼前的直接性重新开始。若带着这份承继重新开始，就在较高的阶段开始，那么后继的精神便既接过前一精神的世界，又从头开始，且这开端已在较高的阶段。
 
 ~~~text
-∀(X, Y : 𝒰) (s : X → Y) . (∀(u, v : History(X)) . organise(s, u) = organise(s, v) ⟶ u = v) ↔ (∀(x, y : X) . s(x) = s(y) ⟶ x = y)
+∀(S, F : 𝒰) (knowsSubstance, returns : S → Prop) (inhabits, leaves, entrusts, preserved : S → F → Prop) (succeeds, inherits : S → S → Prop) (startsAnew, higher : S → Prop) . (∀(s : S) . knowsSubstance(s) ⟶ returns(s)) ⟶ (∀(s : S) (f : F) . returns(s) ⟶ inhabits(s,f) ⟶ leaves(s,f) ∧ entrusts(s,f)) ⟶ (∀(s : S) (f : F) . entrusts(s,f) ⟶ preserved(s,f)) ⟶ (∀(s, t : S) (f : F) . succeeds(t,s) ⟶ leaves(s,f) ⟶ preserved(s,f) ⟶ inherits(t,s) ∧ startsAnew(t)) ⟶ (∀(s, t : S) . inherits(t,s) ⟶ startsAnew(t) ⟶ higher(t)) ⟶ (∀(s, t : S) (f : F) . knowsSubstance(s) ⟶ inhabits(s,f) ⟶ succeeds(t,s) ⟶ inherits(t,s) ∧ startsAnew(t) ∧ higher(t))
 ~~~
 
-**范围**　恢复按不丢区别来读。保全整个有序列表比保全某一项内容强，仍未说明怎样理解各形态间的过渡。
+**范围**　第 808 段说旧的实存从知识中重生，成为新的世界和精神形态。succeeds 的前项是后继者。higher 依据黑格尔把回忆说成实体的内部和更高形式，所指是开端已包含以往的教养。
 
 ## 同一张纸在夜间和中午的两种读法
 
@@ -2958,25 +3070,25 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 **范围**　第 917 项在双向关系名称下的重写。没有要求相互者必为二人。
 
-## 由面具倒推演员的限制
+## 喜剧中演员摆弄自己的面具
 
-[艺术宗教 ¶744，参第 865 项](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-744>)
+[艺术宗教，精神的艺术作品 ¶¶744–747，GW 9，397–400 页](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-744>)
 
-> die Maske fallen
+> und läßt die Maske fallen
 
-前面保持演员不变而换面具。再由面具向演员追溯，须查是否容许同一角色由不同的人扮演。
+喜剧演员自己戴上角色的面具，又把它放下，以日常的样子走出来。观众接着看到，神圣力量在戏里失去独立地位，能扮演这些力量的自我却在这场消失中保存了自己。
 
 ### 0919
 
-推论　[`mask_and_actor`](../../PhilosophyLean/HegelSpiritRight.lean#L436)
+推论　[`theSelfPlaysWithTheMask`](../../PhilosophyLean/HegelSpiritRight.lean#L535)
 
-若甲乙不同却戴相同面具，则乙所戴面具确能呈示甲，乙却仍异于甲。
+喜剧的自我戴上一副面具，面具所代表的力量自称能独立存在。若自我戴着面具就能说出这种自命不凡的可笑，随后又在游戏中放下面具，使那种力量失去独立的外观，而自我在这场消解中仍保持自己，那么这同一副面具既由它戴上，又由它加以嘲弄，角色的独立外观消失，扮演的自我仍在。
 
 ~~~text
-∀(Y, A : 𝒰) (mask : A → Y) (a, b : A) . mask(a) = mask(b) ⟶ a ≠ b ⟶ Presented(mask, λ(who : A) . who = a, mask(b)) ∧ b ≠ a
+∀(A, M : 𝒰) (assumes, laysAside, outlives, mocks : A → M → Prop) (claimsIndependence, losesIndependence : M → Prop) (a : A) . (∃(m : M) . assumes(a,m) ∧ claimsIndependence(m) ∧ laysAside(a,m)) ⟶ (∀(m : M) . assumes(a,m) ⟶ claimsIndependence(m) ⟶ mocks(a,m)) ⟶ (∀(m : M) . mocks(a,m) ⟶ laysAside(a,m) ⟶ losesIndependence(m) ∧ outlives(a,m)) ⟶ (∃(m : M) . assumes(a,m) ∧ mocks(a,m) ∧ losesIndependence(m) ∧ outlives(a,m))
 ~~~
 
-**范围**　能呈示甲只要求甲戴过这种面具。没有把所有戴它的人都认作甲。
+**范围**　第 744 段写演员戴上面具又在自己的寻常样子里走出来。第 747 段把神的消失同个别自我在这种消失中的自我保持连起来。outlives 记自我在这场表演中仍然存在。
 
 ## 展开清单与收集所示内容
 
@@ -2988,7 +3100,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0920
 
-辅助引理　[`inherited`](../../PhilosophyLean/HegelSpiritRight.lean#L1088)
+辅助引理　[`inherited`](../../PhilosophyLean/HegelSpiritRight.lean#L1197)
 
 经逐项添加的有限展开，原清单的每一项都还在新清单中。
 
@@ -3000,7 +3112,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0921
 
-辅助引理　[`finite_list`](../../PhilosophyLean/HegelSpiritRight.lean#L1226)
+辅助引理　[`finite_list`](../../PhilosophyLean/HegelSpiritRight.lean#L1335)
 
 给定由开端展开所得的一份清单，任给一张有限表，都可以把原清单再展开，使表中凡为目的所要求的项全在所得的新清单内。
 
@@ -3012,7 +3124,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0922
 
-推论　[`same_collection`](../../PhilosophyLean/HegelSpiritRight.lean#L1509)
+推论　[`same_collection`](../../PhilosophyLean/HegelSpiritRight.lean#L1618)
 
 若两个位置能彼此展开到达，则从两边收集的呈现值逐项等价。
 
@@ -3032,7 +3144,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0923
 
-辅助引理　[`same_becomes_unequal`](../../PhilosophyLean/HegelSpiritRight.lean#L3133)
+辅助引理　[`same_becomes_unequal`](../../PhilosophyLean/HegelSpiritRight.lean#L3242)
 
 任一两值标记取反后与本身不同。
 
@@ -3044,7 +3156,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0924
 
-辅助引理　[`unequal_becomes_same`](../../PhilosophyLean/HegelSpiritRight.lean#L3136)
+辅助引理　[`unequal_becomes_same`](../../PhilosophyLean/HegelSpiritRight.lean#L3245)
 
 任一两值标记取反两次都回到原值。
 
@@ -3056,7 +3168,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0925
 
-例证　[`division_and_return_are_one_cycle`](../../PhilosophyLean/HegelSpiritRight.lean#L3201)
+例证　[`division_and_return_are_one_cycle`](../../PhilosophyLean/HegelSpiritRight.lean#L3310)
 
 同一个取反运算使每项一步有别、两步复原。
 
@@ -3076,7 +3188,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0926
 
-推论　[`preservedAsMoments`](../../PhilosophyLean/HegelSpiritRight.lean#L3914)
+推论　[`preservedAsMoments`](../../PhilosophyLean/HegelSpiritRight.lean#L4023)
 
 若前几种意识形态的规定在自我意识中保存下来，保存下来便作为它的环节，而作为这种环节的规定已经不再独立地充当本质，那么这些规定一一得到保存，同时又失去了原有的本质地位。
 
@@ -3096,7 +3208,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0927
 
-推论　[`onePartyCannotPerformForBoth`](../../PhilosophyLean/HegelSpiritRight.lean#L4016)
+推论　[`onePartyCannotPerformForBoth`](../../PhilosophyLean/HegelSpiritRight.lean#L4125)
 
 按第 814 项的三个条件，若甲已做了自己要求乙做的事，乙却没有做，那么承认的运动未能实现，甲也没有看见乙照所要求的那样做。
 
@@ -3108,7 +3220,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0928
 
-推论　[`returnAlsoReleasesTheOther`](../../PhilosophyLean/HegelSpiritRight.lean#L4029)
+推论　[`returnAlsoReleasesTheOther`](../../PhilosophyLean/HegelSpiritRight.lean#L4138)
 
 设甲在乙身上发现自己，因而甲扬弃自己的他在也就是扬弃自己在乙中的存在。若扬弃他在使甲经乙回到自身，扬弃自己在乙中的存在又使乙得到自由，那么甲这一次扬弃既使自己经乙回到自身，也把乙放还给乙自己。
 
@@ -3128,7 +3240,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0929
 
-推论　[`riskingLifeAndBeingRecognizedAsAPerson`](../../PhilosophyLean/HegelSpiritRight.lean#L4070)
+推论　[`riskingLifeAndBeingRecognizedAsAPerson`](../../PhilosophyLean/HegelSpiritRight.lean#L4179)
 
 若取得作为独立自我意识而被承认的真理须证实自由，证实自由又须冒生命之险，那么只要容许有未经这种冒险而作为人格得到承认的情形，就有作为人格被承认却未取得这种真理的情形。凡取得这种真理者，都曾冒生命之险。
 
@@ -3148,7 +3260,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0930
 
-推论　[`unequalActionInLordship`](../../PhilosophyLean/HegelSpiritRight.lean#L4084)
+推论　[`unequalActionInLordship`](../../PhilosophyLean/HegelSpiritRight.lean#L4193)
 
 设主人取消服役者的独立自为，服役者也这样对待自己。若严格意义的承认要求各方对自己和对方都作相应的事，它便要求主人也这样对自己、服役者也这样对主人。这两步少了哪一步，都还没有成就严格意义的承认。
 
@@ -3168,7 +3280,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0931
 
-推论　[`fear_alone_is_formal`](../../PhilosophyLean/HegelSpiritRight.lean#L4139)
+推论　[`fear_alone_is_formal`](../../PhilosophyLean/HegelSpiritRight.lean#L4248)
 
 若确有恐惧，恐惧贯彻到现实生活中需要服役的约束，而此种约束缺失，就有恐惧却没有贯彻到现实生活中。
 
@@ -3180,7 +3292,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0932
 
-推论　[`fear_without_formation`](../../PhilosophyLean/HegelSpiritRight.lean#L4143)
+推论　[`fear_without_formation`](../../PhilosophyLean/HegelSpiritRight.lean#L4252)
 
 若确有恐惧，自己的活动要向自己显现需要给物赋形，而赋形缺失，就有恐惧却没有这种显现。
 
@@ -3200,7 +3312,7 @@ recorded(night, noon) ∧ ¬reapplied(noon)
 
 ### 0933
 
-推论　[`hopeAndDistanceInOneShape`](../../PhilosophyLean/HegelSpiritRight.lean#L5443)
+推论　[`hopeAndDistanceInOneShape`](../../PhilosophyLean/HegelSpiritRight.lean#L5552)
 
 设不变者已有个别的形象。若这样的形象既给同它合一的希望以根据，又带着感性现实的偶然性，而这种偶然性阻隔所盼的当下实现，那么有同一形象，既寄托希望又不能使希望实现。循着这种形象去求，也找不到能这样实现希望的形象。
 

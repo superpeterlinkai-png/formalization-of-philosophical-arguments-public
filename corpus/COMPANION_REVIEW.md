@@ -6,11 +6,11 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 378 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 387 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 378 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 387 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 30 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 18 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -27,7 +27,7 @@
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KpV](notes/companion/KpV.md) | 8 | 4（50.0%） | 2 | 0 | 2 | 6/8（75.0%） | 4 |
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KU](notes/companion/KU.md) | 13 | 7（53.8%） | 4 | 0 | 2 | 11/13（84.6%） | 6 |
 | [黑格尔　次切线的作图与按序背诵](notes/HegelStudy.md) · [HegelStudy](notes/companion/HegelStudy.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
-| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 9 |
+| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 11 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [Enz](notes/companion/Enz.md) | 23 | 16（69.6%） | 5 | 0 | 2 | 21/23（91.3%） | 7 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [GPR](notes/companion/GPR.md) | 17 | 14（82.4%） | 3 | 0 | 0 | 17/17（100.0%） | 4 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [WdL](notes/companion/WdL.md) | 47 | 31（66.0%） | 14 | 0 | 2 | 45/47（95.7%） | 16 |
@@ -59,7 +59,7 @@
 | [布兰顿　知觉的来历、承诺的撤回和序列中的推论](notes/BrandomStudy.md) · [BrandomStudy](notes/companion/BrandomStudy.md) | 13 | 13（100.0%） | 0 | 0 | 0 | 13/13（100.0%） | 0 |
 | [布兰顿的火柴例子与理由的重查](notes/Brandom.md) · [Brandom](notes/companion/Brandom.md) | 8 | 8（100.0%） | 0 | 0 | 0 | 8/8（100.0%） | 0 |
 | [维勒曼　医生的预告、护士的传记与合作的起点](notes/VellemanStudy.md) · [VellemanStudy](notes/companion/VellemanStudy.md) | 10 | 10（100.0%） | 0 | 0 | 0 | 10/10（100.0%） | 0 |
-| [维勒曼的交往条件与韦瑟森的决策表](notes/Inquiry.md) · [Inquiry](notes/companion/Inquiry.md) | 26 | 25（96.2%） | 0 | 0 | 1 | 25/26（96.2%） | 4 |
+| [维勒曼的交往条件与韦瑟森的决策表](notes/Inquiry.md) · [Inquiry](notes/companion/Inquiry.md) | 26 | 25（96.2%） | 0 | 0 | 1 | 25/26（96.2%） | 11 |
 
 ## 逐项判读
 
@@ -1899,7 +1899,21 @@ C20-112　有差异　任意两个情形相等确实允许空集，但公式在�
 
 ### Inquiry
 
+原题 `Recheck.Inquiry.Assurance.atAllOdds` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Inquiry.Assurance.commonAtThreeScenes` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Inquiry.Assurance.depthFromOdds` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Inquiry.Assurance.fixedWeights` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Inquiry.Assurance.sameLayers` 的命题已更换。见[对照表](REVISIONS.md)。
+
 原题 `Recheck.Inquiry.Scope.localUse` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Inquiry.Speech.reversed` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Inquiry.Speech.sameSpeech` 的命题已更换。见[对照表](REVISIONS.md)。
 
 原题 `Recheck.Inquiry.Translation.back` 的命题已更换。见[对照表](REVISIONS.md)。
 
@@ -2903,37 +2917,15 @@ C20-074　存疑　公式断言可推导的是 A(p,q,r) 蕴涵 B(p,q,s)。释义
 
 ### PhG
 
-**[Recheck.PhG.conflictInOneAct](notes/companion/PhG.md#s14)**
-
-~~~text
-∀ {X : Type} (human divine : X → Prop) (act : X), human act → ¬divine act → (¬∃ (law : X → Prop), PhilosophyLean.Spirit.Embodies (fun (i : Bool) => if i = true then human else divine) law) ∧ ∃ (h : Bool → Prop), ∃ (d : Bool → Prop), h true ∧ ¬d true ∧ h false ∧ d false
-~~~
-
-所读回译　只要两法在这次行动上判得不同，就没有一个与两者逐项都等值的判准。两法完全可以在另一项上相合。
-
-C07-025　一致　两法可互换名称，任一方向的不合都排除共同判准，另取布尔例显示别处相合仍有可能。
-
-C11-032　有差异　前提指定人法肯定而神法否定，中文泛称判得不同。相合例另取布尔域上的两法，未保证原两法另有相合处。
-
-现行回译　若人法对这次行动作肯定判断而神法否定，就没有与这两法逐项都等值的判准。另可在两个布尔项上安排两法，使它们对 true 分别肯定和否定，对 false 则都肯定。
+原题 `Recheck.PhG.conflictInOneAct` 的命题已更换。见[对照表](REVISIONS.md)。
 
 原题 `Recheck.PhG.cyclesWithoutReversal` 的命题已更换。见[对照表](REVISIONS.md)。
 
 原题 `Recheck.PhG.enduringAndRecognized` 的命题已更换。见[对照表](REVISIONS.md)。
 
-**[Recheck.PhG.enoughForEach](notes/companion/PhG.md#s15)**
+原题 `Recheck.PhG.enoughForEach` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∀ (need : Bool → Nat), (∃ (allocation : Bool → Nat), PhilosophyLean.Spirit.Passage.EqualShares allocation ∧ ∀ (a : Bool), need a ≤ allocation a) ∧ (need true ≠ need false → ¬PhilosophyLean.Spirit.Passage.EqualShares need)
-~~~
-
-所读回译　如果把按需改读为至少给够，任意两人均能等分且不短缺，即使两人所需不同。
-
-C10-040　一致　任意需求都可由同额给付逐人覆盖，需求不同时需求表本身不等分，正合所述宽松读法。
-
-C12-086　有差异　中文说等分仍能覆盖不同需求，只译出存在分配一项。原式另说两人需求不同时，需求表本身不构成等分。
-
-现行回译　任给两人的自然数需求量，都有一项分配使两人所得相等且各自所得不少于所需。两人所需不同时，按各自所需原数分配就不构成等分。
+原题 `Recheck.PhG.errorsKeptBack` 的命题已更换。见[对照表](REVISIONS.md)。
 
 原题 `Recheck.PhG.mutualUnseen` 的命题已更换。见[对照表](REVISIONS.md)。
 
@@ -2956,6 +2948,8 @@ C04-106　有差异　中文遗漏从 problem 到 foot 的实际一步。公式�
 C12-027　有差异　反例还要求从问题到 foot 确有一步，中文只说终点不通且任一环节都绕不开，连完全无边也符合。
 
 现行回译　在四个阶段上可给出一种关系，起点 problem 直接通到 foot，却无法到达 result。任取阶段 b，删去所有进入 b 的步子后，仍无法从 problem 到达 result。
+
+原题 `Recheck.PhG.withholdingAnError` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### Ratios
 

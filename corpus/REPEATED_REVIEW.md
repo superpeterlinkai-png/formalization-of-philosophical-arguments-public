@@ -48,7 +48,7 @@
 
 ### 同一批命题的修订稿
 
-列出 2 项。在本组全部题目中，回译有 2 项调整，符号释义有 0 项调整。
+列出 4 项。在本组全部题目中，回译有 4 项调整，符号释义有 0 项调整。
 
 **[0397](notes/entries/02-KpV.md#0397)**
 
@@ -83,6 +83,46 @@ R01-017　存疑　“上述”缺少明确所指。S 的定义提供一种读�
 R10-062　一致　Sxy 的定义恰为对每个 P 从 H(P)、Y(x,P) 得 P(y)。把这一整项收成 Sxy 时，条件 a 原样保留。
 
 现行回译　演算 D 可证「若 a 足以保证每一性质 P 在 H(P)、Y(x,P) 两条件下都有 P(y)，则 a 足以得到 Sxy」。
+
+**[4012](notes/entries/14-Velleman.md#4012)**
+
+~~~text
+∀(live : Scene → Prop) . live(street) ⟶ (∀(identifies : Scene → 𝔹 → Prop) . (∀(x : Scene) (i : 𝔹) . intends(x, i) ⟶ intends(x, notᵦ(i)) ⟶ identifies(x, i)) ⟶ (common(afterNews(live), street, λ(x : Scene) . ∀(i : 𝔹) . intends(x, i)) ∧ common(afterNews(live), street, λ(x : Scene) . ∀(i : 𝔹) . identifies(x, i)) ↔ ¬(live(doorway) ∧ live(gathering))))
+~~~
+
+所读回译　设公开修正保留了街上这一场景。在三个场景中，双方若都有意向，便都能识别该行动。修正后从街上看，「双方都有意向」与「双方都能识别」同时成为共同知识，当且仅当门口与聚会没有同时保留。
+
+R04-048　一致　共同知识的两项都从街上按修正后的关系求得，右边只排除门口与聚会同时保留。
+
+R08-019　一致　保留街景并给定双方意向足以识别的条件后，两项共同知识的合取等价于门口、聚会不全保留。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(P O : 𝒰) (gives takes : P → O → Prop) (handoff : P → P → O → Prop) (wallet : O) (victim robber : P) . victim ≠ robber ⟶ gives(victim,wallet) ⟶ takes(robber,wallet) ⟶ (∀(p q : P) . gives(p,wallet) ⟶ takes(q,wallet) ⟶ handoff(p,q,wallet)) ⟶ ∃(p q : P) . p ≠ q ∧ gives(p,wallet) ∧ takes(q,wallet) ∧ handoff(p,q,wallet)
+~~~
+
+现行回译　在这次劫财的遭遇中，受害者交出钱包，劫匪接过它。若这两项举动合在一起构成该次交接，就有两名有别的参与者，交出和接过的是同一只钱包，共同完成的是这次交接。
+
+**[4071](notes/entries/14-Velleman.md#4071)**
+
+~~~text
+∃(p, first, later : ℕ → Prop) . (∃(t : ℕ) . p(t)) ∧ (∃(t : ℕ) . later(t)) ∧ ¬collision(p, later) ∧ collision(p, first)
+~~~
+
+所读回译　存在一段有过认真投入的历程，以及两种记录认出问题的方式。一种记录至少有一次认出，却从不与投入同时发生。另一种记录至少有一次认出与投入同时发生。
+
+R04-019　一致　投入和 later 各有实例却没有同刻实例，first 则与投入共享至少一个时刻，正合两种记录。
+
+R07-070　一致　两种记录共用同一投入历程，一种曾认出但从未与投入同刻，另一种至少有一刻两者并存。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(speaking aware : ℕ → Prop) (learn : ℕ) . aware(learn) ⟶ (∀(u v : ℕ) . u < v ⟶ aware(u) ⟶ aware(v)) ⟶ (∃(t : ℕ) . learn < t ∧ speaking(t)) ⟶ ∃(t : ℕ) . learn < t ∧ speaking(t) ∧ aware(t)
+~~~
+
+现行回译　发言者得知议案已经通过，在这段发言里始终记着所知的结果，得知以后还有支持这项议案的话说出口。那么有一个晚于得知的时刻，他既在发言，也知道议案已经通过。
 
 ### 《老子》《论语》与宋明三章
 
@@ -3114,7 +3154,7 @@ R09-100　一致　给定善愿，未做会同时否定物格和意诚，任一�
 
 ### 十七章的逐项对读
 
-列出 285 项。在本组全部题目中，回译有 285 项调整，符号释义有 0 项调整。
+列出 318 项。在本组全部题目中，回译有 318 项调整，符号释义有 0 项调整。
 
 **[Read.Brandom.asymmetry](systems/parallel/Brandom.md#asymmetry)**
 
@@ -3990,6 +4030,100 @@ T10-009　一致　同一曲同时具有两种效果，既是从第一种排除�
 
 现行回译　有曲调可以写成，既悲伤又悦人。用限定了范围的说法来表达，便是可写成的悲伤曲调中有悦人的。两种写法指向同一支曲调。
 
+**[Read.Frege.article](systems/parallel/Frege.md#article)**
+
+~~~text
+∀ a b c : Int, Denotes (fun x => x + 3 = 5) a 2 ∧ Denotes (fun x => x*x = 1) b b ∧ Denotes (fun x => x ≠ x) c c
+~~~
+
+所读回译　加三得五的唯一整数是二。平方为一有两个解，与自己不同没有解。后两案各交回原本给定的输入。
+
+T06-046　一致　加三得五唯一解二，平方为一有正负一两解，自异无解。后两者均触发无唯一解时原样返回的规则。
+
+T08-063　一致　加三得五唯一确定二。平方为一有正负一两个解，自异没有解，故后两项都按非唯一条款返回原输入。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {O : Type} (course : (Int → Output) → O) (num : Int → O) (theOf : O → O), (∀ (g : Int → Output) (a : Int), onlyAt g a → theOf (course g) = num a) → (∀ (g : Int → Output), (¬∃ (a : Int), onlyAt g a) → theOf (course g) = course g) → theOf (course plusThreeEqFive) = num 2 ∧ theOf (course squareEqOne) = course squareEqOne ∧ theOf (course unlikeItself) = course unlikeItself ∧ theOf (course addThree) = course addThree
+~~~
+
+现行回译　加三得五的唯一整数是二。平方等于一至少有一和负一两个解，不同于自身没有解。「加三」处处给数。后面三次所得都是原来的值程。
+
+**[Read.Frege.basePlane](systems/parallel/Frege.md#baseplane)**
+
+~~~text
+(radii 0 1 = radii 0 (-1) ∧ (1 : Int) ≠ -1) ∧ ∀ i j r s : Int, radii i j = radii r s → signed i j = signed r s → i = r ∧ j = s
+~~~
+
+所读回译　固定原点、横轴单位点。上下两点到两端的平方距离各相同，纵坐标不同。若还保留有向面积的两倍，两个整数坐标都唯一。
+
+T04-040　一致　纵坐标一和负一给出相同的两项平方距离。有向面积的两倍恰是纵坐标，连同两距离相同便可确定两坐标。
+
+T08-011　一致　点 (0,1) 与 (0,−1) 的两项距离平方相同。有向面积的两倍给出纵坐标，合用即可定点。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {P L : Type} (mirror : L → P → P), (∀ (l : L) (x : P), mirror l (mirror l x) = x) → (∀ (x y : P), ∃ (l : L), onAxis mirror x l ∧ onAxis mirror y l) → ∀ (o a c d : P) (i j m : L), atCrossing mirror o i j → onAxis mirror a i → ¬onAxis mirror a j → atCrossing mirror c i m → atCrossing mirror d j m → o ≠ c → (∀ (b : P), onAxis mirror b j → ¬onAxis mirror b i → ratioAt mirror o a b o c d) ∧ ((∃ (b : P), ∃ (b' : P), onAxis mirror b j ∧ ¬onAxis mirror b i ∧ onAxis mirror b' j ∧ ¬onAxis mirror b' i ∧ b ≠ b') → ¬∀ (b b' : P), ratioAt mirror o a b o c d → ratioAt mirror o a b' o c d → b = b')
+~~~
+
+现行回译　A 在第一条线上而不在第二条线上。若容许上述重合，第二条线上凡不在第一条线上的 B，都能按图使 OAB 同 OCD 相似，从而对应 OC∶OD。只要有两个这样的 B，F.10 所说的唯一性就不能成立。
+
+**[Read.Frege.being](systems/parallel/Frege.md#being)**
+
+~~~text
+∀ {T : Type} (b : T → Prop), ((∀ p : T → Prop, (∃ z, p z) ↔ ∃ z, b z ∧ p z) ↔ ∀ z, b z) ∧ (∀ p : T → Prop, (∃ z, p z) ↔ ∃ z, z = z ∧ p z)
+~~~
+
+所读回译　对每一个条件，若有满足者等价于有满足它又具备某种存在性质的对象，此性质就须遍及全域，反之亦然。以自同一作附加项永远不改变结果。
+
+T03-046　一致　附加性质在任意谓词的存在判断中都可略去，恰须它处处成立。自同一在每点成立，符合这一条件。
+
+T10-054　一致　将所有条件都不受附加限制影响作为判据，恰要求附加性质遍及全域。每个对象与自身同一，故第二项总成立。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (hasBeing : A → Prop), ((∀ (f : A → Prop), (∃ (x : A), f x) ↔ ∃ (x : A), hasBeing x ∧ f x) ↔ ∀ (x : A), hasBeing x) ∧ ((∃ (x : A), ¬hasBeing x) → ¬((∃ (x : A), ¬hasBeing x) ↔ ∃ (x : A), hasBeing x ∧ ¬hasBeing x))
+~~~
+
+现行回译　改读对任一概念都保持原来存在判断的真假，当且仅当每个对象都具有附加的规定。若有对象不具备它，改读后的话要求有对象既具备又不具备它。
+
+**[Read.Frege.berlin](systems/parallel/Frege.md#berlin)**
+
+~~~text
+∀ b r g : Prop, (¬b → ¬g) → (r → ¬g) → (¬b → ¬g) ∧ (r → ¬g) ∧ (¬b ∨ r → ¬g)
+~~~
+
+所读回译　若不在柏林就未犯这桩谋杀，若在罗马也未犯，则分别给出否定的、肯定的小前提都能以同一规则得结论。只知道两者至少一项成立也够。
+
+T06-076　一致　两条规则分别以不在柏林和在罗马为前提，结论都是未犯案。末项把两前提合成析取，任一成立即可。
+
+T11-043　一致　不在柏林和在罗马分别都能推出未犯案，末项再以两前提的析取推出同一结论。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (inBerlin inRome guilty : Prop), ((¬inBerlin → ¬guilty) ∧ ¬inBerlin → ¬guilty) ∧ ((inRome → ¬guilty) ∧ inRome → ¬guilty)
+~~~
+
+现行回译　在每一段里，断定条件句，又断定它的前件，便能推出被告没有犯这件谋杀案。两次应用同一个推理规则，前一次拿否定的思想作前件。
+
+**[Read.Frege.bound](systems/parallel/Frege.md#bound)**
+
+~~~text
+∀ {X : Type} (e : (X → Prop) → X), revised e → ∀ x y : X, ¬ x ≠ y
+~~~
+
+所读回译　若全部概念的外延满足所写的双向判准，就不能有任意两个可区分的对象。
+
+T01-060　一致　双向判准遍及所有概念对，结论逐对否定对象不相等，因而没有可区分的两个对象。
+
+T08-037　一致　revised 的双向判准只在两外延自身以外检验概念是否相符。结论对任意两对象都否定它们相异。
+
+现行回译　若有这样的外延指派，论域里便找不到两个不同对象。
+
 **[Read.Frege.cato](systems/parallel/Frege.md#cato)**
 
 ~~~text
@@ -4002,7 +4136,113 @@ T03-019　一致　关系在 (0,0) 处成立。用 a 只换首位成功，用 b 
 
 T11-096　一致　在零零成立之外，一试值只换首位成功，另一只换末位成功。两者各自同换两位都失败。
 
-现行回译　存在一个二元关系 S，使 S(0,0) 成立。另有一个试值只在单换第一处时使关系成立，还有一个只在单换第二处时使它成立。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A T : Type} (verb : A → A → T) (c : A), (subjectGap c ≠ objectGap c ∧ subjectGap c ≠ bothGaps A ∧ objectGap c ≠ bothGaps A) ∧ (∀ (x : A), fill verb (subjectGap c) x = verb x c ∧ fill verb (objectGap c) x = verb c x ∧ fill verb (bothGaps A) x = verb x x) ∧ fill verb (subjectGap c) c = verb c c ∧ fill verb (objectGap c) c = verb c c ∧ fill verb (bothGaps A) c = verb c c
+~~~
+
+现行回译　三种空位安排两两有别。填 x 依次得到 R(x,c)、R(c,x)、R(x,x)。以加图 c 自己填入，三次都还原 R(c,c)。
+
+**[Read.Frege.collision](systems/parallel/Frege.md#collision)**
+
+~~~text
+∀ {D : Type} (e : (D → Prop) → D), ¬ ∀ F G, e F = e G → ∀ a, F a ↔ G a
+~~~
+
+所读回译　若给域上所有谓词在同域内各派一个外延，无法保证外延相同的两谓词在每点都符合。
+
+T03-055　一致　任给同域内的外延分派，所否定的都是同外延必处处同判这一全称保证，范围涵盖所有谓词。
+
+T12-071　一致　外延指派接受域上任意谓词且取值仍在原域。否定所及是对所有谓词对从外延相同推出逐点等值的保证。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (ext : (A → Prop) → A), ¬∀ (P Q : A → Prop), ext P = ext Q → ∀ (x : A), P x → Q x
+~~~
+
+现行回译　若给全部谓词在原来的对象域里各取一个外延，从外延相同到第一个概念的每个实例也是第二个概念的实例，这一步不可能通行。
+
+**[Read.Frege.copernicus](systems/parallel/Frege.md#copernicus)**
+
+~~~text
+∀ {I : Type} (B V : I → Prop) (p q : I), B p → B q → ¬ V p → V q → ¬ (∀ x, B x → V x) ∧ ¬ (∀ x, B x → ¬ V x) ∧ p ≠ q
+~~~
+
+所读回译　若人相信这两项，一项假一项真，则相信既不一律担保真也不一律担保假，两项有别。
+
+T04-083　一致　所信两项中，一假反驳所信皆真，一真反驳所信皆假。同一真假谓词给出相反结果也保证两项不同。
+
+T10-002　一致　所信的 p 为假，q 为真，分别反驳了所信必真与所信必假，真假相反也排除了 p 与 q 同一。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {C T : Type} (thought : C → T) (believes trueOf : T → Prop) (orbits motion : C), reported thought believes orbits → reported thought believes motion → ¬trueOf (thought orbits) → trueOf (thought motion) → (reported thought believes orbits ↔ reported thought believes motion) ∧ (¬∀ (r : C), reported thought believes r → trueOf (thought r)) ∧ (¬∀ (r : C), reported thought believes r → ¬trueOf (thought r)) ∧ ∀ (r s : C), thought r = thought s → (reported thought believes r ↔ reported thought believes s)
+~~~
+
+现行回译　两条报告同真，却既不能从报告真一概推出所信的思想真，也不能一概推出它假。若两个从句表达同一思想，互换它们便保持这类报告的真假。
+
+**[Read.Frege.direction](systems/parallel/Frege.md#direction)**
+
+~~~text
+∃ e : (Bool → Prop) → Bool, (∀ p q, (∀ x, x ≠ e p → x ≠ e q → (p x ↔ q x)) → e p = e q) ∧ ¬(∀ p q, e p = e q → ∀ x, x ≠ e p → x ≠ e q → (p x ↔ q x))
+~~~
+
+所读回译　有一种二元域指派，例外之外同判总能推出同一外延，同一外延却不能保证在其余点同判。
+
+T01-001　一致　同一指派排除两外延点后，同判足以推出外延相等，反向全称式则被否定。
+
+T10-034　一致　例外是两项指派所得的对象。公式肯定在其余点同判足以保证指派相同，同时否定反向的普遍保证。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (P Q : A → Prop) (p q : A), pairLaw P Q p q → ((∀ (x : A), P x ↔ Q x) → p = q) ∧ (p = q → ∀ (x : A), x ≠ p → (P x ↔ Q x)) ∧ (p = q → ∀ (x : A), x ≠ q → (P x ↔ Q x)) ∧ ((∀ (x : A), P x ↔ x = p) → (∀ (x : A), Q x ↔ x = q) → p = q)
+~~~
+
+现行回译　处处同判便有同一外延。若外延相同，除去第一个或除去第二个外延，余处都同判。若两个概念各只收自己的外延，印式还会要求两个外延相等。
+
+**[Read.Frege.displaced](systems/parallel/Frege.md#displaced)**
+
+~~~text
+∀ {D : Type} (f : D → D), (∀ x y, f x = f y → x = y) → (∀ x, f x ≠ x) → ∀ e : (D → Prop) → D, ¬ ∀ F G, e F = e G → ∀ a, a ≠ e F → (F a ↔ G a)
+~~~
+
+所读回译　若有无不动点的单射，则即使准许同外延谓词在其外延处不同，也无法为全部谓词安排这样的同域外延。
+
+T03-058　一致　前提同时要求单射与无不动点。即使逐点相合只查共同外延以外的对象，仍排除了对所有谓词的这种指派。
+
+T07-054　一致　给定无不动点的单射，公式排除所有把谓词送回同域且让同外延谓词在该外延以外处处一致的指派。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (s : A → A), (∀ (a b : A), s a = s b → a = b) → (∀ (a : A), s a ≠ a) → ∀ (ext : (A → Prop) → A), ¬∀ (P Q : A → Prop), ext P = ext Q → ∀ (x : A), x ≠ ext P → P x → Q x
+~~~
+
+现行回译　若有这样的单射，且每一谓词在本域中都有外延，即使除去了共同的外延，也不能通行地把第一个概念的其余实例都归入第二个概念。
+
+**[Read.Frege.distances](systems/parallel/Frege.md#distances)**
+
+~~~text
+∀ d e a c : Int, ((∃ b, shift d a b ∧ shift e b c) ↔ shift (d+e) a c) ∧ (shift d a c ↔ shift (-d) c a)
+~~~
+
+所读回译　从一点先移 d 再移 e 有一个中间点，恰好等于总共移 d 加 e。反向走原路的位移是原来的负数。
+
+T06-016　一致　两次位移经同一中间点相接，与起终点相差 d 加 e 等价。倒换起终点时位移取负。
+
+T11-022　一致　经过同一中间点连续加 d 和 e 等价于一次加两者之和，交换起终点则位移取负。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (R S : A → A → Prop), (∀ (a c : A), converse (follow R S) c a ↔ follow (converse S) (converse R) c a) ∧ (inhabitedRel (follow R S) ↔ ∃ (b : A), (∃ (a : A), R a b) ∧ ∃ (c : A), S b c) ∧ (¬inhabitedRel R → ¬inhabitedRel (converse R) ∧ ¬inhabitedRel (follow R (converse R))) ∧ ((∀ (a c b : A), R a b → R c b → a = c) → ∀ (a c : A), follow R (converse R) a c ↔ a = c ∧ ∃ (b : A), R a b)
+~~~
+
+现行回译　逆转合成后的路程，可以倒换次序逐段逆转。合成有实例，恰在有一点既是前一段的终点又是后一段的起点。空关系求逆或同其逆合成仍为空。若终点能确定起点，关系同其逆相接恰在原来能出发的点上给出恒等关系。
 
 **[Read.Frege.divided](systems/parallel/Frege.md#divided)**
 
@@ -4016,7 +4256,295 @@ T02-068　一致　每个诗号都可有卷号对应，故能满射。不同卷�
 
 T10-001　一致　前项要求唯一的诗号有卷号对应，后项否认能把二十四个卷号彼此区分地映入这个单元素集。
 
-现行回译　把二十四个歌号都配给同一诗号，能覆盖诗号，却无从使不同歌号仍配到不同诗号。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {W U : Type} (count : W → U → Nat) (iliad : W) (poem song : U), count iliad poem = 1 → count iliad song = 24 → poem ≠ song ∧ ¬∃ (intrinsic : W → Nat), ∀ (unit : U), count iliad unit = intrinsic iliad
+~~~
+
+现行回译　这两种计数所依据的单位有别。只给作品本身配一个数，无法在按诗和按歌计数时都给出应得的数。
+
+**[Read.Frege.emptyRadical](systems/parallel/Frege.md#emptyradical)**
+
+~~~text
+(∀ n : Int, (∃ x, x*x = n) → (∀ y, y*y = n → y = n) → n = 0) ∧ ¬(∀ n : Int, (∀ y, y*y = n → y = n) → n = 0)
+~~~
+
+所读回译　整数有平方根且每个平方根都等于原数，原数必零。若略去存在条件，对所有整数就不成立。
+
+T03-009　一致　取任一整数根，它和相反数都须等于原数，故原数为零。略去存在前提后，无根的负数就能反驳全称句。
+
+T09-004　一致　有根时正负两根都得等于原数，只能是零。负整数无根，使删去存在条件的版本失效。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {N : Type} (square neg : N → N) (zero : N), (∀ (x : N), ∃ (a : N), square a = x) → (∀ (a : N), square (neg a) = square a) → (∀ (a : N), neg a = a → a = zero) → (∃ (x : N), x ≠ zero) → (∀ (x : N), (∀ (a : N), square a = x → a = x) → x = zero) ∧ ¬∀ (x a : N), (square a = x → a = x) → x = zero
+~~~
+
+现行回译　若 x 的每一个平方根都等于 x，根 a 和 −a 便都等于 x，所以 x＝0。若将 a 的全称移到整句外，对任意非零 x 取 a＝x，内层条件式成立，外层结论却不成立。
+
+**[Read.Frege.enlarged](systems/parallel/Frege.md#enlarged)**
+
+~~~text
+∃ f : Bool → Option Bool, (∀ x, x = true → ∃ y, f x = some y) ∧ ¬(∀ x, ∃ y, f x = some y)
+~~~
+
+所读回译　存在一个在旧输入上总有返回值的运算，加进另一个输入后就不能保证处处有值。
+
+T02-051　一致　旧域只取 true，运算在该处必有返回值。扩至两个输入后不再处处有值，缺值处只能为 false。
+
+T07-070　一致　旧输入 true 一定返回某个值，而全域处处返回被否定。布尔域只多出 false，故无值处只能是它。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} [DecidableEq A] (rep : (A → A) → A → Prop), (∀ (F G : A → A) (u v : A), rep F u → rep G v → (u = v ↔ ∀ (x : A), F x = G x)) → ∀ (t f : A), f ≠ t → rep (equalsOne t f t) t → rep (equalsOne t f f) f → ∀ (F G : A → A) (u v : A), rep F u → rep G v → (u = v ↔ ∀ (x : A), F x = G x) ∧ (u = f ↔ ∀ (x : A), F x = equalsOne t f f x) ∧ (horizontal t f u = t ↔ ∀ (x : A), F x = equalsOne t f t x) ∧ (stroke t f u = t ↔ ¬∀ (x : A), F x = equalsOne t f t x) ∧ (conditional t f u v = t ↔ (∀ (x : A), G x = equalsOne t f t x) → ∀ (x : A), F x = equalsOne t f t x)
+~~~
+
+现行回译　两个值程相等归于两函数逐项同值。一个值程等于假，归于它的函数同「等于假」逐项同值。横线、否定及条件式的真，分别归于相应函数与「等于真」逐项同值、并非逐项同值、由下支的同值推出上支的同值。
+
+**[Read.Frege.foliage](systems/parallel/Frege.md#foliage)**
+
+~~~text
+∀ {T : Type} (p : T → Int → Prop) (x : T) (d : Int), (p x (indicated d 0) ↔ p x (indicated (d+1) (-1))) ∧ ¬ (∀ q : T → Int → Prop, q x (indicated d 0) ↔ q x (indicated (d+1) 0))
+~~~
+
+所读回译　同一棵树在当日的今天与次日的昨天就任何给定性质同判。若两天都说今天，不能对所有性质保证同判。
+
+T01-051　一致　次日减一天仍是当日，故同一对象的性质判定相同。两次都取当天则日期有别，存在能区别它们的性质。
+
+T10-053　一致　同一棵树的两个时间指称都算到 d，故任一性质同判。若次日偏移仍取零，两个日期便可被某一性质区分。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Tree Day Thought : Type} (leafy : Tree → Day → Thought) (trueOf : Thought → Prop) (tree : Tree) (yesterday : Day → Day) (today tomorrow later : Day), yesterday tomorrow = today → trueOf (leafy tree today) → ¬trueOf (leafy tree later) → leafy tree (yesterday tomorrow) = leafy tree today ∧ trueOf (leafy tree (yesterday tomorrow)) ∧ leafy tree (yesterday tomorrow) ≠ leafy tree later
+~~~
+
+现行回译　次日的「昨天」指回今天，所重述的还是今天这棵树枝叶青绿的思想。若今天说这话为真，半年后照原样说那时的树却为假，两次所表达的思想就不同。
+
+**[Read.Frege.gothic](systems/parallel/Frege.md#gothic)**
+
+~~~text
+(∀ k : Int, (∀ z : Int, z*z = 4 → fourth z = k) → k = 16) ∧ ¬(∀ k z : Int, (z*z = 4 → fourth z = k) → k = 16) ∧ (((3:Int)*3 = 4 → fourth 3 = 17) ∧ (17:Int) ≠ 16)
+~~~
+
+所读回译　若四的一切平方根都是某数的四次根，该数须为十六。只让任意一个给定数满足内层条件式就推不出。取三和十七，内层条件式真，结论假。
+
+T04-004　一致　前一式要求所有平方根都满足四次方条件。后一式单取三时内层前件为假，故十七也可通过，却不等于十六。
+
+T08-038　一致　前式对全部平方根共用同一个 k。后式只给一个 z，取三时前件假，故十七通过条件却不等于十六。
+
+现行回译　在整数上，前件若对每个 x 成立，由二就是四的平方根，可知 m 为十六。若把全称移到整个判断外，取三和十七，内层条件式成立，外层结论不成立。
+
+**[Read.Frege.horizontalLaw](systems/parallel/Frege.md#horizontallaw)**
+
+~~~text
+∀ t : Item, (horizontal t = t ↔ t = .yes ∨ t = .no) ∧ horizontal (horizontal t) = horizontal t ∧ stroke (stroke t) = horizontal t ∧ stroke (horizontal t) = stroke t ∧ stroke (stroke (.numeral 2)) ≠ .numeral 2
+~~~
+
+所读回译　横线恰保持两个真值。重复横线无变化。两次否定等于一次横线。在否定前先加横线也不改变结果。数二经两次否定并不回到二。
+
+T06-074　一致　横线不动点恰为两个真值，重复横线、两次否定、否定前加横线三式均对应，数二还给出双否定未还原的特例。
+
+T12-072　一致　横线只固定两真值且可重复，两次否定等于横线，先加横线不影响否定。数二经两次否定落在否值，确已改变。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} [DecidableEq A] (t f x two : A), f ≠ t → two ≠ t → two ≠ f → (horizontal t f x = x ↔ x = t ∨ x = f) ∧ horizontal t f (horizontal t f x) = horizontal t f x ∧ stroke t f (stroke t f x) = horizontal t f x ∧ stroke t f (horizontal t f x) = stroke t f x ∧ horizontal t f two = f ∧ stroke t f two = t ∧ stroke t f (stroke t f two) ≠ two
+~~~
+
+现行回译　横线的值与原对象相等，恰好说明原对象是真或假。再加横线不变，两次否定合为一条横线，否定前的横线也可省去。输入数二依次得假、真，双重否定的值异于二。
+
+**[Read.Frege.imaginary](systems/parallel/Frege.md#imaginary)**
+
+~~~text
+(∀ u : Int, (u*u+4 = 3 ↔ u*u+9 = 8) ∧ u*u+4 ≠ 3) ∧ squarePair 0 1 = (-1,0) ∧ squarePair 0 (-1) = (-1,0) ∧ (1 : Int) ≠ -1
+~~~
+
+所读回译　固定纵坐标二。两个圆对整数横坐标的条件等价且无解。改按实部、虚部算平方，正负两个虚数单位都给出负一，二者的虚部有别。
+
+T01-025　一致　两个整数条件都化为横坐标平方等于负一。虚部取一或负一、实部为零的两对数平方后同为负一。
+
+T08-056　一致　两个圆的横坐标条件都化为整数平方等于负一。另两对虚部相反，按复数乘法平方同得 (−1,0)。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {R : Type} (s : Components R) (d : R), (∀ (a b : R), onSection s (s.neg (squared s d)) a b ↔ a = s.zero ∧ (b = d ∨ b = s.neg d)) ∧ (∀ (a b : R), onSection s s.zero a b ↔ a = s.zero ∧ b = s.zero) ∧ (∀ (a b : R), onSection s (squared s d) a b ↔ b = s.zero ∧ (a = d ∨ a = s.neg d)) ∧ (d ≠ s.zero → d ≠ s.neg d ∧ ∀ (a : R), ¬onSection s (s.neg (squared s d)) a s.zero)
+~~~
+
+现行回译　g 为 −d² 时得 di、−di，为零时只得零，为 d² 时得 d、−d。d 非零时，第一种情形的两个交点不同，且无实交点。保持 g 不变，圆心和半径便可一起变而不移动交点。
+
+**[Read.Frege.jury](systems/parallel/Frege.md#jury)**
+
+~~~text
+∀ p q : Bool, (joint p q = false ↔ (p,q) = (false,false) ∨ (p,q) = (true,false) ∨ (p,q) = (false,true)) ∧ (joint p q = true ↔ p = true ∧ q = true)
+~~~
+
+所读回译　若合取为假，两件事可皆假或恰一真。合取为真才要求两件事皆真。
+
+T05-039　一致　皆假及恰一真列尽合取为假的三种组合，余下的双真恰是合取为真的唯一组合。
+
+T11-102　一致　假值列出双假和两种单真，真值只对应双真。四种输入已穷尽，中文的两种判断与此相合。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (intentWood intentForest : Prop), (intentWood ∧ ¬intentForest → ¬(intentWood ∧ intentForest)) ∧ (intentWood → (¬(intentWood ∧ intentForest) ↔ ¬intentForest)) ∧ (¬(intentWood ∧ intentForest) ↔ ¬intentWood ∨ ¬intentForest)
+~~~
+
+现行回译　故意点火而无意引起林火，就须对整个合取答否。若已经知道故意点火，合取为假恰好表明引起林火并非出于故意。只判整个合取为假，所得是至少有一项不真。
+
+**[Read.Frege.morning](systems/parallel/Frege.md#morning)**
+
+~~~text
+∀ {I X : Type} (denote : I → X) (a b : I), denote a = denote b → a ≠ b → (∀ p : X → Prop, p (denote a) ↔ p (denote b)) ∧ ∃ q : I → Prop, q a ∧ ¬ q b
+~~~
+
+所读回译　给定不同且同指的两种呈现，一切只查对象的性质对它们所指同判。却有检查呈现的条件只接受其一。
+
+T04-034　一致　同指保证任一对象性质同判，呈现本身却不同，因而可取在第一种呈现上真、第二种上假的条件。
+
+T11-001　一致　同指使任一对象谓词同判，呈现本身相异，故可用只接受第一种呈现的条件区分它们。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {S A T : Type} (denote : S → A) (illumination : S → T) (morningName eveningName : S), denote morningName = denote eveningName → ∀ (accept reject : T → Prop), (∀ (t : T), accept t → ¬reject t) → accept (illumination morningName) → reject (illumination eveningName) → (∀ (p : A → Prop), p (denote morningName) ↔ p (denote eveningName)) ∧ illumination morningName ≠ illumination eveningName ∧ ¬∀ (x y : S), denote x = denote y → illumination x = illumination y
+~~~
+
+现行回译　只察看对象，任一性质对两名所指的判定都相同。若有上述听者，两句所表达的思想却须有别，同指替换因而不能总保持思想。
+
+**[Read.Frege.movingCode](systems/parallel/Frege.md#movingcode)**
+
+~~~text
+∀ {X : Type} (i j : X), i ≠ j → ∀ e : (X → Prop) → X, (∀ p q, (∀ t, p t ↔ q t) → e p = e q) → ¬∀ p q, e p = e q → ∀ t, t ≠ e p → (p t ↔ q t)
+~~~
+
+所读回译　有两异物，若逐点同判的概念得到相同对象，就不能保证同一对象所代表的各概念只在该对象上才可能不同。
+
+T03-075　一致　域中有异物且逐点同判保证同一指派。否定项精确针对同指派时除该对象外处处同判的保证。
+
+T11-056　一致　前提由逐点同判推出同一代表。结论否定了同一代表总能保证除代表自身外各处都同判。
+
+现行回译　若处处同判的概念有同一外延，就不能再让同一外延的概念在这个外延之外都同判。
+
+**[Read.Frege.odysseus](systems/parallel/Frege.md#odysseus)**
+
+~~~text
+∀ {X : Type} (p : X → Bool) (n : Option X), (evaluate p n = none ↔ n = none) ∧ (evaluate p n = some false ↔ ∃ a, n = some a ∧ p a = false)
+~~~
+
+所读回译　对全定义的二值谓词，普通述谓缺值恰在名缺指称时，取假恰在名有所指且该对象不满足谓词时。
+
+T06-021　一致　缺值与名缺指称互推。取假也有双向条件，即名须指称一个具体对象，且谓词在该对象上取假。
+
+T11-094　一致　谓词对所有对象都有二值输出，缺值只源于名无所指。输出假恰要求有指称且谓词在该对象上为假。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A T : Type} (thought : T) (p : A → Prop) (name : Option A), (ordinary thought p name).fst = (ordinary thought p none).fst ∧ ((ordinary thought p name).snd = none ↔ name = none) ∧ ((ordinary thought p name).snd = some True ↔ ∃ (x : A), name = some x ∧ p x) ∧ ((ordinary thought p name).snd = some False ↔ ∃ (x : A), name = some x ∧ ¬p x)
+~~~
+
+现行回译　名字有所指与否不改动这里保留的思想。若没有所指，述谓缺少真值。若有，所指满足谓词时句子为真，不满足时句子为假。
+
+**[Read.Frege.oneObject](systems/parallel/Frege.md#oneobject)**
+
+~~~text
+∃ f : (Unit → Prop) → Unit, revised f
+~~~
+
+所读回译　在只有一个对象的域中，可以给每个概念指派一个外延，使两个概念的外延相同当且仅当它们在各自外延以外的每个对象上同真同假。
+
+T02-012　一致　revised 比较两个概念时同时排除两者的外延对象，余处同真同假与外延相等互为充要条件。
+
+T07-091　一致　修订条件排除两个概念各自的外延后才逐点比较。单元素域中两外延必同，域内也无余下对象，故这种指派存在。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (A : Type), (∃ (e : (A → Prop) → A), revised e) ↔ ∃ (a : A), ∀ (b : A), b = a
+~~~
+
+现行回译　能给论域中一切谓词指派符合印式的外延，恰好在这个论域只有一个对象的情形。
+
+**[Read.Frege.powers](systems/parallel/Frege.md#powers)**
+
+~~~text
+(∀ t : Int, t*t = 9 → fourth t = 81) ∧ ((1:Int)*1 ≠ 9 ∧ fourth 1 ≠ 81 ∧ (1*1 = (9:Int) → fourth 1 = 81))
+~~~
+
+所读回译　每个整数平方若为九，四次方就是八十一。一的平方与四次方都不符，条件式在一上仍成立。
+
+T02-059　一致　整数平方为九便得四次方为八十一。代入一时前后两项各自为假，整个蕴涵仍为真。
+
+T08-005　一致　平方为九保证四次方为八十一。取一时前后件都假，所写蕴涵仍真。
+
+现行回译　在整数中，凡平方是九的数，四次方就是八十一。一的平方不是九，四次方也不是八十一，条件判断在一上仍然成立。
+
+**[Read.Frege.quadrature](systems/parallel/Frege.md#quadrature)**
+
+~~~text
+(∃ a b : Prop, (a → b) ∧ a ∧ b) ∧ (∃ a b : Prop, (a → b) ∧ ¬a ∧ ¬b) ∧ (∃ a b : Prop, (a → b) ∧ ¬a ∧ b)
+~~~
+
+所读回译　条件式在前后件都真、都假、前假后真三种赋值下分别可成立。
+
+T04-020　一致　三个存在式都要求条件式成立，前后件分别同真、同假、前假后真，恰为中文列出的三种赋值。
+
+T07-088　一致　三个合取项分别另取前后件，在真真、假假、假真三种赋值中各要求蕴涵成立，回译保留了分别存在的意思。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (A B Γ : Prop), (B → A ↔ A ∧ B ∨ A ∧ ¬B ∨ ¬A ∧ ¬B) ∧ (¬(B → A) ↔ ¬A ∧ B) ∧ (¬(Γ → B → A) ↔ (¬A ∧ B) ∧ Γ) ∧ (¬((B → A) → Γ) ↔ ¬Γ ∧ (B → A)) ∧ (B ∧ ¬A ∧ ¬Γ → (B → A) → Γ)
+~~~
+
+现行回译　B→A 排除 A 假而 B 真。放在上支，外式排除 A 假而 B、Γ 都真。放在下支，外式排除 Γ 假而 B→A 真。第 7 页末说要排除的 B 真而 A、Γ 都假，反倒使后一式为真。
+
+**[Read.Frege.rectangle](systems/parallel/Frege.md#rectangle)**
+
+~~~text
+∀ {D : Type} (P Q : D → Prop), (∀ x, (P x ∧ Q x) ↔ Q x) ↔ (∀ x, Q x → P x)
+~~~
+
+所读回译　删去第一个标志后，逐点外延不变，当且仅当第二个标志已蕴涵第一个。
+
+T01-083　一致　从合取删去第一项后只剩第二项。要逐点保持原值，正须每个满足第二项的对象也满足第一项。
+
+T09-090　一致　逐点比较合取与第二标志，合取本就推出第二项，反向所需恰是每个满足第二项的对象也满足第一项。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D : Type} (par right : D → Prop), obtained (Generalization.mk (fullRectangle par right) par) ∧ obtained (Generalization.mk (fullRectangle par right) right) ∧ obtained (Generalization.mk right right) ∧ ((∃ (x : D), right x ∧ ¬par x) → Generalization.mk (fullRectangle par right) right ≠ Generalization.mk right right)
+~~~
+
+现行回译　按两个标志合成的定义，矩形都是平行四边形，也都有一对相互垂直的边。只留后一标志后，第二句仍真。若有具备后一标志而欠缺前一标志的图形，两句虽同真，主词概念已不同。
+
+**[Read.Frege.rename](systems/parallel/Frege.md#rename)**
+
+~~~text
+∀ {D X : Type} (e : D → X) (r : X → X), (∀ a b, r a = r b → a = b) → (∃ d, r (e d) ≠ e d) → (∀ a b, r (e a) = r (e b) ↔ e a = e b) ∧ ¬(∀ a x, r (e a) = x ↔ e a = x)
+~~~
+
+所读回译　后接一个单射并实际移动至少一项，所有成对等式仍同真同假。再同外部指定的对象逐一比较就不可能全都保持。
+
+T03-090　一致　单射既保留也反映成对相等。对实际移动的那一项，取原值作外部比较对象，相等的判断便会改变。
+
+T07-064　一致　单射使后接前后的成对等式同真同假。取被移动项的原值作外部比较对象，逐项比较就有一处失效。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {F O : Type} [DecidableEq O] (e : F → O) (p q : F) (t f : O), e p ≠ e q → t ≠ f → ∃ (s : O → O), s (e p) = t ∧ s (e q) = f ∧ (∀ (u v : F), s (e u) = s (e v) ↔ e u = e v) ∧ (e p ≠ t → s (e p) ≠ e p)
+~~~
+
+现行回译　任给两个异值程及相异的真、假，可以重新指派，使前者依次指真和假，而所有值程间的等式仍同真同假。若第一项原来不指真，改派后便与原指称相异。
 
 **[Read.Frege.roots](systems/parallel/Frege.md#roots)**
 
@@ -4030,7 +4558,133 @@ T03-082　一致　第一项保证有整数根，第二项否定有某个根等�
 
 T11-024　一致　整数平方等于四有解，正二和负二使任何一个候选都无法成为唯一解。
 
-现行回译　在整数中二和负二都是四的平方根，因而有根且根不唯一。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+(∃ (x : Int), rootOf 4 x) ∧ (∀ (n : Int), thereIs (Wording.conceptWord (rootOf n)) = isFulfilled (Wording.conceptTitle (rootOf n)) ∧ ((∃ (x : Int), rootOf n x) ↔ isSquare n)) ∧ thereIs (Wording.conceptTitle (rootOf 4)) = none
+~~~
+
+现行回译　二是四的平方根。对整数 n，「有 n 的平方根」同「n 的平方根这个概念有满足者」有相同的成立条件，也等价于「n 是某数的平方」。把完整名称径放在第一句概念词的位置，得不到合式的判断。
+
+**[Read.Frege.singleton](systems/parallel/Frege.md#singleton)**
+
+~~~text
+∀ {X : Type} (single : X → X) (z : X), (∀ x, single x ≠ z) → (∃ a, single a ≠ a) ∧ ¬(∀ a, single a = a)
+~~~
+
+所读回译　若各单件外延都异于空外延，至少在空外延这个对象上，把单件外延等同于其唯一成员的规定必失效。
+
+T01-057　一致　前提适用于空外延自身，代入它即得其单件外延与它不同，直接见证存在不相等者并否定普遍相等。
+
+T12-056　一致　把前提中的任意对象取为空外延 z，就有单件外延异于 z 本身，既给出了失败实例，也排除了普遍同一。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (rep : A → (A → Prop) → Prop), (∀ (a : A) (P Q : A → Prop), rep a P → rep a Q → ∀ (x : A), P x ↔ Q x) → ((∀ (a : A), rep a fun (x : A) => x = a) → ∀ (a : A) (P : A → Prop), rep a P → ∀ (x : A), P x ↔ x = a) ∧ ((∃ (a : A), ∃ (P : A → Prop), rep a P ∧ ¬∃ (b : A), ∀ (x : A), P x ↔ x = b) → ¬∀ (a : A), rep a fun (x : A) => x = a)
+~~~
+
+现行回译　若这项规定普遍成立，凡以 a 为外延的概念便恰好只收 a。只要已有一个外延所对应的概念并非恰收一项，普遍规定就不能成立。
+
+**[Read.Frege.six](systems/parallel/Frege.md#six)**
+
+~~~text
+∀ x y : Bool, compound x y = [x && y, !x || !y, !(x || y), x || y, y && !x, !y || x] ∧ (compound x y = compound y x ↔ x = y)
+~~~
+
+所读回译　六个真值依次为两者都真、至少一假、两者都假、至少一真、第二真而第一假、若第二真则第一真。交换后整列相等恰在两个输入同值时。
+
+T01-061　一致　前四项交换输入不变，第五项为第二真且第一假，第六项为其否定。输入不同便会改变后两项。
+
+T09-025　一致　六项中第五项是第二真第一假，第六项是其否定，即第二蕴涵第一。两输入异值时交换会改变第五项。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type}, (∀ (p q : Prop), (joined Kind.fourth p q ↔ p ∨ q) ∧ (joined Kind.sixth p q ↔ q → p)) ∧ (∀ (k : Kind) (v : A → Prop) (t : Compound A Kind.first), holds v (express k t) ↔ holds v t) ∧ ∀ (k : Kind) (v w : A → Prop), (∀ (p : A), v p ↔ w p) → ∀ (t : Compound A k), holds v t ↔ holds w t
+~~~
+
+现行回译　第四种相当于包含同真的「或」，第六种相当于「若第二则第一」。把只用合取和否定写成的任意组合改用六种中的任一种及否定来写，真值不变。再把成分逐一换成同真值的思想，整个组合也保持真值。
+
+**[Read.Frege.someone](systems/parallel/Frege.md#someone)**
+
+~~~text
+(∀ p q : Bool → Prop, (∀ x, p x → q x) → (∃ i, p i) → ∃ j, q j) ∧ ¬(∀ p q : Bool → Prop, ((∃ i, p i) → ∃ j, q j) → ∀ x, p x → q x)
+~~~
+
+所读回译　在两人域内，逐人蕴涵足以从有人满足前件推出有人满足后件。反向不保，因为两项可能分别由不同人满足。
+
+T05-090　一致　逐人蕴涵可沿用前件见证，反过来两个存在式的见证可以分属两人，故不保证逐人蕴涵。
+
+T09-052　一致　逐人蕴涵能沿用前件的同一见证推出后件存在。两人各自只满足一项时，存在蕴涵成立却不能逐人推出。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (murderer criminal : A → Prop), (linked murderer criminal ↔ ∀ (x : A), murderer x → criminal x) ∧ (linked murderer criminal ↔ ¬∃ (x : A), murderer x ∧ ¬criminal x)
+~~~
+
+现行回译　先让两处字眼同指一个待定对象，再把整句普遍化，所得是每个杀人犯都是罪犯，也就是不存在既为杀人犯又不是罪犯的人。
+
+**[Read.Frege.squareNonneg](systems/parallel/Frege.md#squarenonneg)**
+
+~~~text
+∀ n : Int, 0 ≤ n*n
+~~~
+
+所读回译　任意整数与自身的积非负。
+
+T04-062　一致　量词遍及全体整数，包括零和负数，不等式说每个整数乘自身的结果大于或等于零。
+
+T09-081　一致　量词覆盖正、负整数和零，所断言的下界是零，允许零与自身的积取到该界。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {K : Type} (mul : K → K → K) (neg : K → K) (nonneg : K → Prop), (∀ (x : K), nonneg x ∨ nonneg (neg x)) → (∀ (x y : K), nonneg x → nonneg y → nonneg (mul x y)) → (∀ (x : K), mul (neg x) (neg x) = mul x x) → (∀ (x : K), nonneg (mul x x)) ∧ ∀ (b : K), ¬nonneg b → ¬∃ (x : K), mul x x = b
+~~~
+
+现行回译　在这三项条件下，每个平方都非负。给定一个不属于非负数的值，就没有数以它为平方。
+
+**[Read.Frege.thresholds](systems/parallel/Frege.md#thresholds)**
+
+~~~text
+(∃ x : Int, x > 1 ∧ x > 0) ∧ (∃ x : Int, ¬(x > 1 ∧ x > 0)) ∧ (∀ x : Int, x > 1 → x > 0) ∧ ¬(∀ x : Int, x > 0 → x > 1)
+~~~
+
+所读回译　有时两式都真，有时不都真。从大于一却仍能推出大于零，反推不成。
+
+T04-036　一致　前两项各给出一个见证，分别使合取成立和不成立。大于一恒蕴涵大于零，取一即可否定反向全称式。
+
+T12-045　一致　整数二使两式同真，一使两式不都真且见证反推失败。任一大于一的整数则必大于零。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (less : A → A → Prop), (∀ (x : A), ¬less x x) → (∀ (x y z : A), less x y → less y z → less x z) → ∀ (zero one two three : A), less zero one → less one two → less two three → (less one two ∧ less zero two) ∧ (less one three ∧ less zero three) ∧ (¬less one one ∧ less zero one) ∧ (¬less one zero ∧ ¬less zero zero) ∧ subordinate (less one) (less zero) ∧ ¬subordinate (less zero) (less one) ∧ (¬subordinate (less zero) fun (x : A) => less x one) ∧ ¬subordinate (fun (x : A) => less x one) (less zero)
+~~~
+
+现行回译　在二和三上，头两个条件都真。在一上仅后一个真，在零上都假。大于一从属于大于零，反过来不成立。大于零与小于一则彼此都不从属，分别用一和零就能看出。
+
+**[Read.Frege.twoObjects](systems/parallel/Frege.md#twoobjects)**
+
+~~~text
+∀ {X : Type} (i j : X), i ≠ j → ∀ e : (X → Prop) → X, ¬∀ p q, e p = e q → ∀ t, t ≠ e p → (p t ↔ q t)
+~~~
+
+所读回译　同一对象域至少有两个不同对象。任取从全部谓词到本域的函数，外延相同不足以总保证在这个外延之外处处判得相同。
+
+T06-061　一致　域中有两个不同对象时，每个外延指定函数都容许两谓词取得同一值，却在这个值以外某处判得不同。
+
+T11-078　一致　外延指函数 e 给出的域内对象。公式否定同一外延能保证两个谓词在该对象以外处处一致。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (u v : A), u ≠ v → ∀ (ext : (A → Prop) → A), ¬∀ (P Q : A → Prop), ext P = ext Q → ∀ (x : A), x ≠ ext P → P x → Q x
+~~~
+
+现行回译　即使只规定同外延时第一个概念在这个外延以外的每个实例都在第二个概念之下，这项规定也不能通行。
 
 **[Read.Hegel.completed](systems/parallel/Hegel.md#completed)**
 
@@ -7480,7 +8134,7 @@ T05-088　一致　固定玩法项后任换整栏盒中资料结果不变，存�
 
 T12-017　一致　固定玩法参数时任换盒内资料都同值，故可略去盒内资料。任何同样复现结果的函数都与所取函数逐项相同。
 
-现行回译　若任意改变各人盒中物都不改结果，就有一个函数只取余下的输入并给出同样的结果。任何其他满足这一要求的函数都与它逐项相同。
+现行回译　给定一项玩法。若任意改动各人盒中的内容，余下条件相同时结果始终一样，就可以只从余下条件得到结果。任何这样给结果的办法都逐项相合。
 
 **[Read.Wittgenstein.contextLevels](systems/parallel/Wittgenstein.md#contextlevels)**
 
@@ -7494,7 +8148,13 @@ T06-031　一致　先给正灰度再选白度与两档光照，白度较高、�
 
 T09-041　一致　灰度必须等于所给正数，白度严格更高。弱光为正且低于强光，灰配强光的乘积恰等于白配弱光。
 
-现行回译　任给正整数 n 作灰色表面的数值，能选更高的白色表面数值和一强一弱两档正照明，使灰乘强光与白乘弱光相等。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Spot Patch Colour : Type} (patch : Spot → Patch) (surface : Spot → Colour) (brighter : Patch → Patch → Prop), (∀ p, ¬ brighter p p) → ∀ (white grey : Colour), white ≠ grey → ∀ (dim lit shine rest : Spot), patch dim = patch lit → surface dim = white → surface lit = grey → brighter (patch shine) (patch rest) → surface shine = surface rest → (∃ x y, patch x = patch y ∧ surface x ≠ surface y) ∧ (∃ x y, surface x = surface y ∧ patch x ≠ patch y)
+~~~
+
+现行回译　暗处与亮处按第一种看法同色，在各自环境里却一白一灰。白桶的高光和其余部分有明暗之别，桶面所显的颜色却相同。两种「相同」各有其用处，一种成立时，另一种未必成立。
 
 **[Read.Wittgenstein.diagonal](systems/parallel/Wittgenstein.md#diagonal)**
 
@@ -7508,7 +8168,7 @@ T04-094　一致　任一满足关系的有序对按两项是否相同分为异�
 
 T07-069　一致　原来的两个存在量词允许见证重合。分开看就得到一对不同对象满足关系，或某对象与自身满足关系。
 
-现行回译　有两个可重复取值的位置满足关系 F，等价于有不同对象填满两处而满足 F，或有同一对象填满两处而满足 F。
+现行回译　有 x 和 y 满足关系 r，容许两处同值，恰好等于有两个不同的对象满足 r，或有某个对象同自身满足 r。
 
 **[Read.Wittgenstein.diary](systems/parallel/Wittgenstein.md#diary)**
 
@@ -7522,7 +8182,13 @@ T01-077　一致　两种标注分开选择，分别使全部记录标对或标�
 
 T08-029　一致　记录非空且都伴随升压。两种标记分别在所有记录上为真和为假，都保留了升压这一共同事实。
 
-现行回译　至少记过一次，且每次记录都有血压上升。给这批记录另添一栏，每次标「认对」或每次标「认错」都保留了上升的结果，且至少有一次记录与上升同时出现。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D : Type} (occasion entry rise announce : D → Prop), Reliable occasion rise → (∀ d, entry d ↔ occasion d) → (∀ d, announce d ↔ entry d) → (∃ d, entry d) → Reliable announce rise ∧ (∀ recognized : D → Prop, (∀ d, entry d → ¬ recognized d) → (∃ d, announce d ∧ rise d ∧ ¬ recognized d) ∧ ¬ Reliable announce recognized)
+~~~
+
+现行回译　把从仪表学到的对应沿用于报告。引起记号 E 的场合总有血压上升，写 E 和据此作报告又同在这些场合，报告就总能说中上升。若至少记过一回，即使每回都算认错，也有说中上升而未认对的一回，报告便不能保证认对了感觉。
 
 **[Read.Wittgenstein.dictionary](systems/parallel/Wittgenstein.md#dictionary)**
 
@@ -7536,7 +8202,13 @@ T06-068　一致　字母表第二位为编号一，两并族表均为二。编�
 
 T08-052　一致　从零编号，字母表第二位为 1，两种并族表自第二位起分别为 2、3 和 2、1、3，单值位置不能兼取 1、2。
 
-现行回译　位置从零计。第二位按字母放 Altar，按词族或照实表摘录都放 Alter。纯按词族，第三位接 Altertum。实表摘录的第三、四位分别是 Altar 和 Altertum。第二位无法同时放两个不同编号。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+Selection = Proposed ∧ Selection.join ≠ Alphabetic ∧ Selection.join ≠ Together ∧ (∀ w, w ∈ Selection.join ↔ w ∈ Alphabetic)
+~~~
+
+现行回译　从原词表那几行摘出这五个词，留下三组。alt 和 Alter 同组，Altar 单列，Altertum 和 altertümlich 同组。顺次读下来的次序与纯按字母、纯按词族都不同，五个词和原来的字母表逐一相合。
 
 **[Read.Wittgenstein.discriminate](systems/parallel/Wittgenstein.md#discriminate)**
 
@@ -7550,7 +8222,13 @@ T05-003　一致　复合输出在同一对情形上不同，结论只需某个�
 
 T11-086　一致　若每项输入在这两种情形下都相同，同一函数的输出也相同，所以输出有别就要有一项输入有别。
 
-现行回译　任取两种情形，复合命题若能用真假分开两者，至少有一个自项已经能这样分开它们。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {W : Type} (n : Nat) (p : Fin n → W → Mark) (x y : W), (∃ table : (Fin n → Mark) → Mark, distinction (fun w => table (fun i => p i w)) x y) ↔ ∃ i, distinction (p i) x y
+~~~
+
+现行回译　对两种给定的情形，能找到一个这样的函数把二者分开，当且仅当有一个自项已经能把它们分开。
 
 **[Read.Wittgenstein.escape](systems/parallel/Wittgenstein.md#escape)**
 
@@ -7564,7 +8242,13 @@ T01-091　一致　对每一行，取反的对角格恰给出新列与该行不�
 
 T12-081　一致　新列第 i 项取对角格的布尔反值，在这一项上必与第 i 行相异，因而对每一行都有整列不相等的根据。
 
-现行回译　给定整张表，取第 i 行第 i 格的反值作为新序列的第 i 项。任给一行，两者就在这一位不同，所以新序列也不同于该行。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (rows : Nat → Nat → Digit) (out : Nat → Digit), (∀ i, Change (rows i i) (out i)) → ∀ i, out i ≠ rows i i ∧ out ≠ rows i
+~~~
+
+现行回译　把每一位看成一个十进数字。若新列的第 i 位由第 i 行第 i 位加一或减一而来，则这一位和原位有别，因而新列不同于第 i 行。对每一行都如此。
 
 **[Read.Wittgenstein.exactlyOne](systems/parallel/Wittgenstein.md#exactlyone)**
 
@@ -7578,7 +8262,7 @@ T06-050　一致　右侧先保证存在合格项，再排除由两个不同合�
 
 T11-070　一致　twoPlaces 要求两个位置所填对象相异。排除两个不同的合格者再加上存在性，恰得唯一合格者。
 
-现行回译　恰有一个对象满足 P，等价于至少有一项满足 P，并且找不到两项不同的对象都满足 P。
+现行回译　恰有一个对象满足条件，等价于至少有一个满足，而且找不到两个不同的满足者。
 
 **[Read.Wittgenstein.family](systems/parallel/Wittgenstein.md#family)**
 
@@ -7592,7 +8276,13 @@ T03-093　一致　三项各缺同号特征，任意两项可取一个异于双�
 
 T12-040　一致　对象只缺同号特征。三个编号中总能找到有别于指定两个对象号的编号，但任一特征都会被同号对象排除。
 
-现行回译　给三个对象各去掉同号特征。任选两个仍有一项共同特征，三者却没有一项所列特征全都具备。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {X F : Type} (shows : X → F → Prop) (a b : X), Related shows a b → Related shows b a ∧ (∀ c f, shows b f → shows c f → Related shows a c) ∧ (¬ (∃ f, shows a f ∧ shows b f) → ¬ ∃ f, ∀ x, Related shows a x → shows x f)
+~~~
+
+现行回译　两项因共享某一特征而直接相连，或经别项间接相连，便可以反向追溯。末项和新项又有相似，联系就能延伸。若已相连的两端没有一项共同特征，则与起点相连的项也不可能全具备同一特征。
 
 **[Read.Wittgenstein.floorTiles](systems/parallel/Wittgenstein.md#floortiles)**
 
@@ -7606,7 +8296,13 @@ T01-034　一致　题给的十五与十八交换次序仍乘得二百七十，�
 
 T10-007　一致　题中的两边为十五和十八。新乘积仍为二百七十，第一边排除原来的两个数，因而换序不算新例。
 
-现行回译　十五乘十八与十八乘十五都得二百七十。还能找到两个自然数相乘也得二百七十，其中第一个既非十五也非十八。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Stone : Type} (slab : Stone → Prop) (items : List Stone), CountOut slab (15 * 18) items → items.length = 270 ∧ (∀ s, s ∈ items → slab s)
+~~~
+
+现行回译　照十五乘十八所得的数目，每步另取一块板，点出的清单恰有二百七十项，每一项都是板。
 
 **[Read.Wittgenstein.glass](systems/parallel/Wittgenstein.md#glass)**
 
@@ -7620,7 +8316,13 @@ T01-024　一致　四色中的蓝被改成灰，白黑保持原色，所以输�
 
 T12-016　一致　洗色表将蓝改成灰，白和黑各自不变。四种输入的输出都在黑白灰内，也有确实改色的实例。
 
-现行回译　一张四色表可保持白、黑两项不动，输出只有黑、白、灰，并且至少一色发生改变。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Colour : Type} (white black : Colour) (grey : Colour → Prop) (view : Colour → Colour), view white = white → view black = black → (∀ c, c ≠ white → c ≠ black → grey (view c)) → (∀ {Spot : Type} (picture : Spot → Colour), Drawing white black picture → view ∘ picture = picture) ∧ (∀ {Spot : Type} (picture : Spot → Colour) x, view (picture x) = white ∨ view (picture x) = black ∨ grey (view (picture x)))
+~~~
+
+现行回译　若透过玻璃看，白与黑各自不变，其余颜色都呈某种灰色，那么任何黑白图案逐处都不变。任何图案透过它看，各处只呈白、黑或某种灰。
 
 **[Read.Wittgenstein.glove](systems/parallel/Wittgenstein.md#glove)**
 
@@ -7634,7 +8336,7 @@ T06-078　一致　第三、四坐标作四分之一周旋转且保距，第四�
 
 T07-021　一致　后两坐标从 (z,w) 变为 (−w,z)，保持平方距离。从 (z,0) 出发，一转得 (0,z)，再转得 (−z,0)。
 
-现行回译　在第三和第四坐标构成的平面中转四分之一周，保持每对整点的距离平方。原空间中的点转两回便回到原空间，第三坐标变号。若它起初非零，转完第一回就离开了原空间。
+现行回译　在第三、第四坐标构成的平面里转四分之一周，整点间的距离平方不变。原空间的点转两次回到原空间，第三个坐标变号。初始第三坐标非零的点转完第一回已在原空间之外。
 
 **[Read.Wittgenstein.intermediates](systems/parallel/Wittgenstein.md#intermediates)**
 
@@ -7648,7 +8350,13 @@ T05-065　一致　第零项和第 n 项的半轴对及第一坐标逐步加一�
 
 T10-055　一致　序列起点和第 n 项的两轴均已指定，中间仅要求第一轴逐步加一。两套年表分别正排和倒排这两个端点。
 
-现行回译　对任一正整数 n，可以列出一串半轴数对。第零项为（1，1），第 n 项为（n＋1，1），每一步第一项的长度加一。另配两套年表，分别使第零项早于、晚于第 n 项。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {P L : Type} [_addition : Add L] [_order : LE L] (d : P → P → L), (∀ a b, d a b = d b a) → (∀ a b c, d a b ≤ d a c + d c b) → (∀ a b c : L, (a + b) + c = a + (b + c)) → (∀ a b c : L, b ≤ c → a + b ≤ a + c) → (∀ a b : L, a + a = b + b → a = b) → ∀ (f : P) (r : L), (∀ g x, Oval d f g r x → d x f + d x f ≤ (r + r) + d f g ∧ r + r ≤ (d x f + d x f) + d f g) ∧ (∀ x, Oval d f f r x ↔ d x f = r)
+~~~
+
+现行回译　取两个焦点。椭圆上每一点到两焦点的距离之和都是半长轴的两倍。到第一焦点的距离加倍后，与这个和相差至多一个焦距。焦点重合时，曲线上的点恰是到该点距离等于半长轴的点。
 
 **[Read.Wittgenstein.noneOrJust](systems/parallel/Wittgenstein.md#noneorjust)**
 
@@ -7662,7 +8370,7 @@ T03-066　一致　凡合格者皆为 c 容许无人合格。有实例时 c 必�
 
 T09-053　一致　有合格者时须包括 c，且不能有互异的两名合格者，合起来恰使凡合格者都等于 c，也容许无人合格。
 
-现行回译　凡满足 P 的都是 c，恰好等于若有对象满足 P 则 c 满足 P，同时没有两个不同的对象都满足 P。
+现行回译　凡满足条件的都是 a，恰好等于若有满足者则 a 满足，而且没有两个不同的对象都满足。
 
 **[Read.Wittgenstein.onePlace](systems/parallel/Wittgenstein.md#oneplace)**
 
@@ -7676,7 +8384,33 @@ T04-060　一致　单元素域里两个位置可以同取唯一元素，故相�
 
 T11-074　一致　单对象可在两个位置重复使用而相等。要求两处必须取不同对象时，便没有符合的填法。
 
-现行回译　在只有一个对象的论域里，存在一对相等的取值。若要求两次取值不同，便找不到这样的对。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (r : A → A → Prop), ((∃ x y, r x y ∧ x = y) ↔ ∃ x, r x x) ∧ (((∃ x y, r x y) ∧ ¬ twoPlaces r) ↔ ((∃ x, r x x) ∧ ¬ twoPlaces r))
+~~~
+
+现行回译　存在满足关系而取值相等的一对，等价于有一个对象同自身满足该关系。在没有互异的一对满足关系时，容许重复取值的存在句也恰好由这一项成立。
+
+**[Read.Wittgenstein.phrase](systems/parallel/Wittgenstein.md#phrase)**
+
+~~~text
+∃ sense : Bool → Nat, ∃ delivery : Bool → Bool, sense true = sense false ∧ delivery true ≠ delivery false ∧ ¬ ∃ f : Nat → Bool, ∀ a, f (sense a) = delivery a
+~~~
+
+所读回译　可以给两种说法记下同一消息和不同的诵读方式。在这个例子里，没有一个函数能单凭消息逐一还原两种说法各自的读法。
+
+T01-096　一致　两种说法给消息函数相同的值，给诵读函数不同的值，因此仅以消息为输入的函数不能同时还原两项。
+
+T07-037　一致　同一消息值要被映到两个不同诵读值，违反函数对同一输入只给一个输出的要求。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {W : Type} (s poem : List W) (sameThought samePoem : List W → Prop), Replaceable sameThought s → (∀ t, samePoem t → ∀ i : Nat, AtWord t i = AtWord poem i) → (∃ t, sameThought t ∧ ∃ i : Nat, AtWord t i ≠ AtWord s i) ∧ ¬ Replaceable samePoem poem
+~~~
+
+现行回译　若同一个思想能换一句话说，就有另一种表达，至少有一处所用的词或有无这个词不同。若传达一首诗所表达的东西须合于原来每一处的用词，便找不出另一个词序列来替代。
 
 **[Read.Wittgenstein.poles](systems/parallel/Wittgenstein.md#poles)**
 
@@ -7690,7 +8424,13 @@ T03-036　一致　否定前后，两处取值相异这一关系等价。对任�
 
 T09-011　一致　两处原值有别恰在两处否定值有别时成立。任取一处，其布尔值又与自身否定相异。
 
-现行回译　任给两种情形，原句在其间取得不同真值，当且仅当否定句也取得不同真值。在每一种情形下，原句和否定句的真值相反。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {W : Type} (p : W → Mark) (x y : W), (distinction (fun w => opposite (p w)) x y ↔ distinction p x y) ∧ p x ≠ opposite (p x) ∧ (fun w => opposite (opposite (p w))) = p
+~~~
+
+现行回译　任取两种情形，否定句能用真假分开它们，恰在原句也能分开它们时。就任一情形看，否定取得相反的一极。再否定一次，各处都回到原来的极。
 
 **[Read.Wittgenstein.pupil](systems/parallel/Wittgenstein.md#pupil)**
 
@@ -7704,7 +8444,13 @@ T03-073　一致　前段在第 500 步达到 1000，此后 250 步每步加四�
 
 T11-042　一致　前五百步每次加二至一千，接着二百五十步每次加四至两千，第七百五十一步明确给出两千零六。
 
-现行回译　从零开始，到第五百步为止，每步所得为步数的两倍。接下来二百五十步每次加四。到两千后第一步加六，得到两千零六。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (step : Nat → Nat), (∀ n, n < 1000 → step n = n+2) → (∀ n, 1000 ≤ n → n < 2000 → step n = n+4) → (∀ k, 2*k ≤ 1000 → Run step k = 2*k) ∧ Run step 500 = 1000 ∧ Run step 501 = 1004 ∧ Run step 502 = 1008 ∧ Run step 503 = 1012 ∧ Run step 501 ≠ 1002
+~~~
+
+现行回译　照比较所用的口令，从零开始，一千以前每步加二，一千至不足两千时加四。两倍步数不超过一千时，所写的数总是步数的两倍。第五百步写一千，随后三步写一千零四、一千零八、一千零一十二。第一步续答便同通常应写的一千零二有别。
 
 **[Read.Wittgenstein.rain](systems/parallel/Wittgenstein.md#rain)**
 
@@ -7718,7 +8464,13 @@ T03-030　一致　同一雨况安排中，每个时刻之后都有雨，举行�
 
 T11-013　一致　任一时刻之后均有雨，两个方案在每一时刻降雨与否相同。公式用零时见证中文所说的一时无雨。
 
-现行回译　可给出两份天气记录。第一份从任一时刻往后都能找到下雨的时候，第零时刻却没有雨。第二份在每个时刻都与第一份相同。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Time : Type} (later : Time → Time → Prop) (wet spell : Time → Prop), ((∀ t, ∃ u, later t u ∧ wet u) ↔ ∀ dates, FollowedByRain later wet dates) ∧ ((∀ t, ∃ u, later t u ∧ wet u) → FollowedByRain later wet spell)
+~~~
+
+现行回译　从任何时刻往后都能等到雨，等价于任取一组日子，从其中每一天往后都能等到雨。这样看来，专取施咒求雨的日子也会得到同一结果。
 
 **[Read.Wittgenstein.report](systems/parallel/Wittgenstein.md#report)**
 
@@ -7732,7 +8484,13 @@ T06-027　一致　同一个单射编码下答语相同就要求颜色相同，�
 
 T09-037　一致　同一单射下输出相同就迫使输入相同。换用原码和反码，两种不同颜色可给出同一句答语。
 
-现行回译　同一套能区分两色的编码下，同一答语只能对应一种颜色。改用恰好对调的编码，则能让不同颜色产生相同答语。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Case Colour : Type} (live : Case → Prop) (seen intended : Case → Colour) (german remembered : Colour), (∀ c, live c → intended c = german) → (∀ c, live c → intended c = seen c) → remembered = german → (∀ c, live c → remembered = seen c) ∧ (∀ c d, live c → live d → seen c = seen d)
+~~~
+
+现行回译　把听到的答语固定下来。若对方使用该色名时所指的正是德语中它指的颜色，所报也是自己所见，我又没有记错词义，那么照此理解，所见颜色就与我记得的词义相符。满足这些条件的不同读法在这一点上相合。
 
 **[Read.Wittgenstein.routes](systems/parallel/Wittgenstein.md#routes)**
 
@@ -7749,10 +8507,10 @@ T09-032　一致　每种用时函数可有自己的最短路线，允许并列�
 以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
 
 ~~~text
-∀ (R : Type) (D : R → Prop) (t : R → Nat) (r : R), quickestWay D t r ↔ D r ∧ ¬ ∃ q, D q ∧ t q < t r
+∀ {Road Time : Type} (leads : Road → Prop) (duration : Road → Time) (sooner : Time → Time → Prop), (∀ x y, x = y ∨ sooner x y ∨ sooner y x) → (∀ x y, sooner x y → ¬ sooner y x) → ∀ (r : Road), Quickest leads duration sooner r ↔ leads r ∧ ¬ ∃ q, leads q ∧ sooner (duration q) (duration r)
 ~~~
 
-现行回译　给定哪些路能到那里和各条路的用时。这条路合于赶在最短时间到达的目的，当且仅当它能到那里，没有另一条能到那里的路花的时间更少。
+现行回译　设各条路的用时能分出长短或相等，短于的关系不能倒过来同时成立。那么一条路能到目的地且用时不多于其他可行路线，恰好等于这条路能到，且没有一条可行路线用时更少。
 
 **[Read.Wittgenstein.rows](systems/parallel/Wittgenstein.md#rows)**
 
@@ -7766,7 +8524,13 @@ T04-056　一致　红、蓝、其他依次给出真假、假真、假假。存�
 
 T11-069　一致　红、蓝、其他依次给出真假、假真、假假，任何标签都不会同时是红和蓝，恰缺两真一行。
 
-现行回译　从红、蓝、其他三个标签能读出的红蓝真值对，恰好是红真蓝假、红假蓝真、两者都假。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Case Colour : Type} (atPT : Case → Colour) (r b : Colour), r ≠ b → (∃ w, atPT w = r) → (∃ w, atPT w = b) → (∃ w, atPT w ≠ r ∧ atPT w ≠ b) → ∀ (u v : Mark), (∃ w, Answers u (atPT w = r) ∧ Answers v (atPT w = b)) ↔ (u = .T ∧ v = .F) ∨ (u = .F ∧ v = .T) ∨ (u = .F ∧ v = .F)
+~~~
+
+现行回译　设一处此刻只能取一种颜色，红和蓝有别，能有红、能有蓝、也能两色皆非。可实现的真假组合恰有红真蓝假、红假蓝真、红假蓝假三行。
 
 **[Read.Wittgenstein.school](systems/parallel/Wittgenstein.md#school)**
 
@@ -7780,7 +8544,13 @@ T02-015　一致　互改能力与初答能力相同，两纸都对排除全员�
 
 T07-018　一致　每人改错能力同写对能力。每班至少一人写对，又逐人随班况反转，故每班恰一人写对并能改对另一张。
 
-现行回译　存在这样的两次互改，两次都人人交来正确的答案，初稿中写对的人却恰好互换。每一次，能改对的人正是自己能写对的人。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {P : Type} (checks : P → P → Prop) (a b : P), a ≠ b → checks b a → (¬ (∀ q, Contributors checks a q → q = a) ∧ (AllPeers checks ↔ ∀ p q, Contributors checks p q) ∧ ((∀ c, checks c a → c = b) → (∃ c, c ≠ a ∧ c ≠ b) → ¬ AllPeers checks))
+~~~
+
+现行回译　把作者和参与批改的同学都计入。B 参与了 A 的卷子，便不能说参加者只有 A。每人批改其余所有人的作业，恰好等于每份卷子都有全班参与。若 A 的卷子只交 B 批改，班里还有别的同学，就没有做到这一点。
 
 **[Read.Wittgenstein.shared](systems/parallel/Wittgenstein.md#shared)**
 
@@ -7794,7 +8564,13 @@ T04-086　一致　非空测试族可只含对两者同判的谓词。全体谓�
 
 T07-015　一致　测试族可只含一个恒真谓词，使两物表现一致。若扩大到全部谓词，与 a 相等这项测试就会区分它们。
 
-现行回译　任给两个不同对象，能选一组非空的检验条件，使两者逐项相合。若让检验遍及所有 Lean 谓词，两者便无法逐项相合。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A P H : Type} (pred : P → A → Prop) (higher : H → A → Prop) (a b : A), ((∀ p, pred p a ↔ pred p b) ↔ (PMEqual pred a b ∧ PMEqual pred b a)) ∧ (¬ PMEqual pred a b → ¬ ∀ p, pred p a ↔ pred p b) ∧ ((∀ q, ∃ p, ∀ x, higher q x ↔ pred p x) → PMEqual pred a b → ∀ q, higher q a → higher q b)
+~~~
+
+现行回译　在所取的谓词性函数范围内，a 和 b 逐项同具或同缺，恰好等于从 a 到 b 和从 b 到 a 的传递都成立。若用前一传递的否定表示相异，就不能又使它们逐项相合。若每一高阶性质都有外延相同的谓词性函数作代表，从 a 到 b 的传递也适用于这些高阶性质。
 
 **[Read.Wittgenstein.shelf](systems/parallel/Wittgenstein.md#shelf)**
 
@@ -7808,7 +8584,13 @@ T04-069　一致　每本书的格号是否小于二在两次摆放中等值，�
 
 T12-053　一致　每本书两次格号是否小于二保持等值，但两次对书的格号作严格比较时方向相反，正对应先后颠倒。
 
-现行回译　用小于二的格号表示在架上。两本书可以有两种摆法，每本书在不在架上，两次答案相同。第一种摆法甲在乙前，第二种乙在甲前。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Arrangement Book : Type} (has : Arrangement → Book → Prop) (library arranged : Arrangement → Prop), (∀ a, library a → arranged a) → ∀ (x y : Arrangement), (∀ b, has x b ↔ has y b) → library x → ¬ arranged y → (¬ library y ∧ ¬ ∃ f : (Book → Prop) → Prop, ∀ a, library a ↔ f (has a))
+~~~
+
+现行回译　设书保持某种空间关系是构成图书馆的必要条件。两处有完全相同的书，若第一处构成图书馆而第二处缺了这种关系，第二处便不构成图书馆。单凭有哪些书，也就无法判定这件事。
 
 **[Read.Wittgenstein.signal](systems/parallel/Wittgenstein.md#signal)**
 
@@ -7822,7 +8604,13 @@ T04-054　一致　两次表现相同而目标不同。对同一个候选信号�
 
 T08-028　一致　两次表现相同而目标不同，拿其中一个目标去检验会要求同一输入得出相反判断。
 
-现行回译　可以有这样两次期待，记录的症候相同，所等的信号却不同。没有一种只凭这个症候的检验，能在两次中都逐一判明哪个信号才算等到了。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {E F D U : Type} (expected : E → D) (trueOf : F → D → Prop) (expresses : U → E → Prop) (indicates : U → D), (∀ u e, expresses u e → indicates u = expected e) → ((∀ u e f, expresses u e → (Fits expected trueOf e f ↔ trueOf f (indicates u))) ∧ (∀ u v e e', expresses u e → expresses v e' → (expected e ≠ expected e' → indicates u ≠ indicates v) ∧ (indicates u = indicates v → ∀ f, Fits expected trueOf e f ↔ Fits expected trueOf e' f)))
+~~~
+
+现行回译　若一句话确在表达这次期待，所指明的就是这次所等的事。事实符合期待，也就是这句话所指明的情形在事实中成立。所等的事有别，表达所指也有别。两次表达所指相同，能满足一次期待的事实也能满足另一次。
 
 **[Read.Wittgenstein.sky](systems/parallel/Wittgenstein.md#sky)**
 
@@ -7836,7 +8624,13 @@ T06-029　一致　白蓝在两套数值中的严格次序互逆，任何非降�
 
 T07-019　一致　第一套蓝低于白，第二套白低于蓝。任何弱保序换算都不能在白、蓝这两点同时给出第二套数值。
 
-现行回译　可以有两份数表，第一份蓝比白暗，第二份白比蓝暗。没有对所有数值都保序的换算，能从第一份得到第二份各色的数值。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Object Colour : Type} (brighter : Object → Object → Prop) (lighter : Colour → Colour → Prop) (colour : Object → Colour), (∀ x y, brighter x y → ¬ brighter y x) → (∀ x y, lighter x y → ¬ lighter y x) → ∀ (heaven paper : Object), brighter heaven paper → ∀ (blue white : Colour), blue ≠ white → colour heaven = blue → colour paper = white → (∀ c, c ≠ white → lighter white c) → (brighter heaven paper ∧ ¬ lighter (colour heaven) (colour paper)) ∧ (lighter (colour paper) (colour heaven) ∧ ¬ brighter paper heaven)
+~~~
+
+现行回译　画里的天是蓝的，纸是白的，天比纸亮。若在调色板上白色比其余各色都亮，白便比蓝亮。每种比较里的「较亮」各有方向，不能倒过来也成立，因此画中纸没有比天亮，蓝色也没有比白色亮。
 
 **[Read.Wittgenstein.slabs](systems/parallel/Wittgenstein.md#slabs)**
 
@@ -7850,7 +8644,13 @@ T06-039　一致　逐次取表头的操作须成功返回长度恰为所报数�
 
 T12-058　一致　取用规则逐次移去首件，成功还要求所得列表恰有 k 件。这与库存长度至少为 k 互为充要条件。
 
-现行回译　每次取余下库存的第一项。能成功取出恰好 k 项，当且仅当库存至少有 k 项。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Stone : Type} (slab : Stone → Prop) (n : Nat) (items : List Stone), CountOut slab n items → items.length = n ∧ (∀ s, s ∈ items → slab s) ∧ (∀ k, (SayAndTake k items).map Prod.fst = Numerals k n ∧ (SayAndTake k items).map Prod.snd = items ∧ NoDoubleCount (SayAndTake k items)) ∧ (n = 5 → (SayAndTake 1 items).map Prod.fst = [1,2,3,4,5])
+~~~
+
+现行回译　照每步另取一块板的办法点出 n 块，清单就有 n 项，每项都是板。按这份清单给每一项配上从指定起点接着说的数词，读出的是连续 n 个数，取物的次序也完整保留，同一块板不会配上两个不同的数词。五块从一数起正是一、二、三、四、五。
 
 **[Read.Wittgenstein.sleeping](systems/parallel/Wittgenstein.md#sleeping)**
 
@@ -7864,7 +8664,13 @@ T01-099　一致　两次都下雨且发声与下雨逐次等值，两输入完�
 
 T07-029　一致　两场的雨与发声都为真，报告的真假却不同，所以以这两个命题为输入的同一判据无法重现差别。
 
-现行回译　两次都下雨，也都发出了那句话，只把一次算作报告。可以作出这样的安排，使任何仅凭是否下雨和是否发声的检验都无法辨认哪次在报告天气。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {S : Type} (dream wet : S → Prop) (says claims right : S → DreamWords → Prop), (∀ s w, right s w → claims s w) → (∀ s w, dream s → says s w → ¬ claims s w) → ∀ (d r : S), (dream d ∧ says d .dreaming) → (dream r ∧ says r .raining ∧ wet r) → (TrueHere dream wet d .dreaming ∧ ¬ right d .dreaming) ∧ (TrueHere dream wet r .raining ∧ ¬ right r .raining)
+~~~
+
+现行回译　把「说对」理解为得先确有相应的断言。就梦中所说的这两句话，若梦话尚不构成这种断言，则说「我在做梦」时确在梦中，说「下雨」时也确有雨，两次都合于实情，两次都还谈不上说对。
 
 **[Read.Wittgenstein.squares](systems/parallel/Wittgenstein.md#squares)**
 
@@ -7878,7 +8684,13 @@ T02-031　一致　三行编码分别为 RRS、GGG、RWW，零起算的两处互
 
 T07-073　一致　按行号乘三加列号取格，三行依次为 RRS、GGG、RWW。互换零和一所得的两个格位分别为红与绿。
 
-现行回译　从零起给行和列编号，依次读得红红黑、绿绿绿、红白白。第零行第一格为红，第一行第零格为绿，两格不同。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+ColourRows.join = Code ∧ Code.length = 9 ∧ Code.eraseDups = [Tile.R,Tile.S,Tile.G,Tile.W] ∧ Code.eraseDups.length = 4 ∧ (∀ t : Tile, t ∈ Code)
+~~~
+
+现行回译　依次连起三行，正得 RRSGGGRWW，共九个字母。每类只保留第一次出现，留下 R、S、G、W 四种。约定的四种字母在此句全都出现。
 
 **[Read.Wittgenstein.twice](systems/parallel/Wittgenstein.md#twice)**
 
@@ -7892,7 +8704,13 @@ T03-021　一致　读数等于 m 两次与一次等价。取正数 m 和 2m 作
 
 T07-095　一致　同一等级条件重复合取逐点等于自身。正数 m 与 2m 有别，分别取这两个读数就得到两个方向的反例。
 
-现行回译　任给正整数等级 m，对任何读数，重复合取「恰为 m」都等于原条件。读数为 2m 时仅二倍等级的断定成立，读数为 m 时仅重复的合取成立。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {E : Type} (one two first second : E → Prop), (∀ e, two e → ¬ one e) → (∃ e, two e) → ((∀ e, (one e ∧ one e) ↔ one e) ∧ ¬ (∀ e, two e ↔ one e ∧ one e) ∧ ((∀ e, two e ↔ first e ∧ second e) → (∀ e, one e → first e ∨ second e) → ∀ e, one e → (first e ∧ ¬ second e) ∨ (second e ∧ ¬ first e)))
+~~~
+
+现行回译　若确有亮度为两个单位的情形，且此时不能恰为一个单位，则把一单位的断言同自身合取只得到原断言，无法表示两单位。若两单位改由 b′ 和 b″ 同在来表示，一单位时又须有其中之一，就得分成只有前者和只有后者两种情形。
 
 **[Read.Wittgenstein.unfinished](systems/parallel/Wittgenstein.md#unfinished)**
 
@@ -7906,7 +8724,13 @@ T01-011　一致　匹配前 n 位的行号必不小于 n，否则那行的对�
 
 T08-066　一致　对角取反使每行都在自身行号处失配。因此匹配前 n 位的行号必至少为 n，且公式保证总有这样的行。
 
-现行回译　有一张表，对角改写所得的序列与每一行都不同。任给 n，总还有编号至少为 n 的一行与它前 n 位全同。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (rows : Nat → Nat → Digit) (out : Nat → Digit), (∀ i, Change (rows i i) (out i)) → ∀ (needs : Nat → Nat), (∀ i, i < needs i) → (∀ k, ∃ n, ∀ i, i ≤ k → Reached needs rows out n i) ∧ (∀ n, ∃ i, i ≤ n ∧ ¬ Reached needs rows out n i) ∧ (∀ i, out ≠ rows i)
+~~~
+
+现行回译　设每个对角位都有一个须等到的较后位置。任取开头有限多行，总有一步能把这些行的差别全部核出。可是任取算到的一步，当时已经排到的行中又有一行仍未到核对的时候。依给出的改位规则，新列仍和每一行有别。
 
 **[Read.Wittgenstein.visible](systems/parallel/Wittgenstein.md#visible)**
 
@@ -7920,7 +8744,33 @@ T03-014　一致　同一新稿经同一读法只能复得一个原稿，故能�
 
 T11-068　一致　新写法相同，读回后也相同。读回恰好复原，故原推演相同，逆否即不同推演不会合并。
 
-现行回译　每份原稿改写后若都能依新写法复原，那么写成同一份新稿的两份原稿必定相同。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Page Form Notation : Type} (essential : Page → Form) (record : Page → Notation) (replay : Notation → Page), (∀ p, essential (replay (record p)) = essential p) → (∀ p q, essential p = essential q → record p = record q) → ((∀ p q, record p = record q ↔ essential p = essential q) ∧ (∀ n p, essential (CopyAgain (fun q => replay (record q)) n p) = essential p))
+~~~
+
+现行回译　若依记录重写能还原证明的要点，具备相同要点的原稿又得到同一记录，那么两份记录相同恰在两稿要点相同时。按这个办法反复记录、重写任意有限次，要点不变。
+
+**[Read.Wittgenstein.wood](systems/parallel/Wittgenstein.md#wood)**
+
+~~~text
+∀ w h : Nat, 0 < w → 1 < h → w * h = (w * h) * 1 ∧ w < w * h
+~~~
+
+所读回译　正底面积、高度超过一的整齐柴堆铺成一层，体积未变，所占面积却更大。
+
+T05-077　一致　铺成高一层后的底面积为原底面积乘原高，体积等式照旧，正底面积与高度条件保证严格变大。
+
+T10-005　一致　铺开后的底面积为原来的 w 乘 h，高为一，体积乘一不变。底为正且 h 大于一使面积严格增加。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {Stack Log : Type} (contains : Stack → Log → Prop) (wider dearer : Stack → Stack → Prop), (∀ x y, wider x y → dearer x y) → (∀ x y, dearer x y → ¬ dearer y x) → ∀ (before after : Stack), (∀ l, contains before l ↔ contains after l) → wider after before → (dearer after before ∧ ¬ dearer before after ∧ ¬ ∃ more : (Log → Prop) → (Log → Prop) → Prop, ∀ x y, dearer x y ↔ more (contains x) (contains y))
+~~~
+
+现行回译　若占地较广就较贵，较贵的一方不可能同时较便宜，把同一批柴摊得更开便要多付。前后较贵的次序不能倒过来。若只按两堆各有哪些柴来排价钱高低，两次输入相同，无法得到这个次序。
 
 ### 改动公式的检验题
 

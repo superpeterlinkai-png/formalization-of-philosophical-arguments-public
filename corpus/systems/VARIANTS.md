@@ -148,7 +148,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V8
 
-`SystemTransitions.Tools.selection`　[黑格尔正文第 211 行](Hegel.md#L211) · [Lean 声明与证明](../systems/Transitions.lean#L122)
+`SystemTransitions.Tools.selection`　[黑格尔正文第 275 行](Hegel.md#L275) · [Lean 声明与证明](../systems/Transitions.lean#L122)
 
 给定备选关系、使用关系、起点和目标。每个起点都能选到一个可用且凡使用都达到目标的备选项，当且仅当备选关系中有一个子关系与某一工具条件一起满足手段的各项要求。
 
@@ -168,7 +168,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V9
 
-`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 211 行](Hegel.md#L211) · [Lean 声明与证明](../systems/Transitions.lean#L138)
+`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 275 行](Hegel.md#L275) · [Lean 声明与证明](../systems/Transitions.lean#L138)
 
 在两项的域中，可让每个起点都有合用的备选项，且每项都至少有一种使用结果，却找不到一个工具条件，能以整个备选关系作为准备关系而满足手段的全部要求。
 
@@ -228,7 +228,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V12
 
-`SystemConstruction.parenthesesAtFour`　[弗雷格正文第 70 行](Frege.md#L70) · [Lean 声明与证明](../systems/Construction.lean#L10)
+`SystemConstruction.parenthesesAtFour`　[弗雷格正文第 80 行](Frege.md#L80) · [Lean 声明与证明](../systems/Construction.lean#L10)
 
 在自然数上可以两次选取运算 ⊕，都使 1⊕1=2、2⊕1=3、3⊕1=4。第一种有 2⊕2≠4，第二种有 2⊕2=4 但 1⊕(1⊕1)≠(1⊕1)⊕1。
 
@@ -288,7 +288,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V15
 
-`SystemConstruction.tableUsesKeys`　[维特根斯坦正文第 121 行](Wittgenstein.md#L121) · [Lean 声明与证明](../systems/Construction.lean#L54)
+`SystemConstruction.tableUsesKeys`　[维特根斯坦正文第 127 行](Wittgenstein.md#L127) · [Lean 声明与证明](../systems/Construction.lean#L54)
 
 若字母的相等可判定，给定种子字母、布尔检验和有限字母表，两个赋值在所列字母上逐一相同，则不论制表的初始赋值是什么，它们对所制公式都给出同一值。
 
@@ -308,7 +308,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V16
 
-`SystemConstruction.finiteDenialCriterion`　[维特根斯坦正文第 121 行](Wittgenstein.md#L121) · [Lean 声明与证明](../systems/Construction.lean#L73)
+`SystemConstruction.finiteDenialCriterion`　[维特根斯坦正文第 127 行](Wittgenstein.md#L127) · [Lean 声明与证明](../systems/Construction.lean#L73)
 
 给定一个字母及一族公式。有一棵有限的 N 运算树在每个赋值下都表达这一族的共同否定，当且仅当有一张有限字母表，使在表上逐项相同的任意两赋值对这一共同否定给出相同真假。
 
@@ -468,7 +468,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V24
 
-`SystemPractice.Perspective.fromNamedFact`　[维勒曼正文第 349 行](Velleman.md#L349) · [Lean 声明与证明](../systems/Practice.lean#L101)
+`SystemPractice.Perspective.fromNamedFact`　[维勒曼正文第 363 行](Velleman.md#L363) · [Lean 声明与证明](../systems/Practice.lean#L101)
 
 给定一个指明的人与时刻，以及听者认为自己可能所在的各个人与时刻。对任意性质，若它在指明处成立就能推出它在每个可能处成立，这一条件等价于每个可能处都等于指明处。
 
@@ -488,7 +488,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V25
 
-`SystemPractice.Perspective.conditionalShelter`　[维勒曼正文第 351 行](Velleman.md#L351) · [Lean 声明与证明](../systems/Practice.lean#L114)
+`SystemPractice.Perspective.conditionalShelter`　[维勒曼正文第 365 行](Velleman.md#L365) · [Lean 声明与证明](../systems/Practice.lean#L114)
 
 设行动者不属于所说的共同体，且至少有一种做法没有搭建所说的住处。每种做法都满足「若属该共同体，就搭建」。有的做法满足这句话而没有搭建。因而不能对每种做法都从这句话推出已经搭建。
 

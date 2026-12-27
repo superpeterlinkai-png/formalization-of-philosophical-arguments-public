@@ -21,7 +21,7 @@
 | [康德《纯粹理性批判》](notes/entries/01-KrV.md) | 326 | 316 | 9 | 1 | 20 |
 | [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 12 |
 | [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 8 |
-| [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 49 |
+| [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 107 |
 | [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 10 |
 | [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 50 |
 | [黑格尔《逻辑学》](notes/entries/07-WdL.md) | 344 | 334 | 10 | 0 | 22 |
@@ -31,7 +31,7 @@
 | [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 15 |
 | [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 43 |
 | [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 33 |
-| [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 77 |
+| [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 150 |
 | [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 66 |
 | [亚里士多德](notes/entries/16-Aristotle.md) | 50 | 50 | 0 | 0 | 0 |
 | [笛卡尔](notes/entries/17-Descartes.md) | 44 | 44 | 0 | 0 | 0 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 625 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 756 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 
@@ -1565,7 +1565,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G22-005　有差异**　公式以仍保留的街上为共同知识的考察点，回译未交代。若只保留聚会并从聚会看，门口与聚会未同时保留，双方却并非都有意向。
 
-**现行回译**　设公开修正保留了街上这一场景。在三个场景中，双方若都有意向，便都能识别该行动。修正后从街上看，「双方都有意向」与「双方都能识别」同时成为共同知识，当且仅当门口与聚会没有同时保留。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(P O : 𝒰) (gives takes : P → O → Prop) (handoff : P → P → O → Prop) (wallet : O) (victim robber : P) . victim ≠ robber ⟶ gives(victim,wallet) ⟶ takes(robber,wallet) ⟶ (∀(p q : P) . gives(p,wallet) ⟶ takes(q,wallet) ⟶ handoff(p,q,wallet)) ⟶ ∃(p q : P) . p ≠ q ∧ gives(p,wallet) ∧ takes(q,wallet) ∧ handoff(p,q,wallet)
+~~~
+
+**现行回译**　在这次劫财的遭遇中，受害者交出钱包，劫匪接过它。若这两项举动合在一起构成该次交接，就有两名有别的参与者，交出和接过的是同一只钱包，共同完成的是这次交接。
 
 ### 4071
 
@@ -1579,7 +1585,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G22-050　有差异**　公式只要求投入与 later 各非空且不重叠、与 first 重叠，未要求 first 的识别先于 later。回译的提前和后来补入了时间次序。
 
-**现行回译**　存在一段有过认真投入的历程，以及两种记录认出问题的方式。一种记录至少有一次认出，却从不与投入同时发生。另一种记录至少有一次认出与投入同时发生。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(speaking aware : ℕ → Prop) (learn : ℕ) . aware(learn) ⟶ (∀(u v : ℕ) . u < v ⟶ aware(u) ⟶ aware(v)) ⟶ (∃(t : ℕ) . learn < t ∧ speaking(t)) ⟶ ∃(t : ℕ) . learn < t ∧ speaking(t) ∧ aware(t)
+~~~
+
+**现行回译**　发言者得知议案已经通过，在这段发言里始终记着所知的结果，得知以后还有支持这项议案的话说出口。那么有一个晚于得知的时刻，他既在发言，也知道议案已经通过。
 
 ## 韦瑟森
 

@@ -3,13 +3,13 @@
   "base_corpus": {
     "modules": 17,
     "theorems": 4391,
-    "no_axioms": 2650,
-    "with_axioms": 1741,
-    "edges": 5367,
+    "no_axioms": 2669,
+    "with_axioms": 1722,
+    "edges": 5297,
     "axiom_occurrences": {
-      "Classical.choice": 1182,
-      "Quot.sound": 1377,
-      "propext": 1707
+      "Classical.choice": 1166,
+      "Quot.sound": 1360,
+      "propext": 1689
     }
   },
   "article": {

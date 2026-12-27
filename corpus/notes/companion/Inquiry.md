@@ -84,107 +84,107 @@
 
 ## S5
 
-`Recheck.Inquiry.Assurance.fixedWeights`　[Lean 声明与证明](../checks/Inquiry.lean#L84)
+`Recheck.Inquiry.Assurance.eachDependsOnTheOther`　[Lean 声明与证明](../checks/Inquiry.lean#L86)
 
-对每个给定的正整数权数 d，都有一个大于 1 的赔率门槛 k 使街上第二层信心失败，因而不能说任一大于 1 的门槛下每一层都成立。
+双方意在互不打扰，各以对方有另一份意向为条件。从任一份意向出发，它所指向的意向也指向一份意向，这一份正是出发时的那份。
 
-**范围**　门槛的选择可以随固定的 d 而变。
+**范围**　回指的是意向本身。原文的 similarly contingent 要求对方也有这样一份带条件的意向。
 
 ~~~text
-∀ (d : Nat), 0 < d → (∃ (k : Nat), 1 < k ∧ ¬PhilosophyLean.Velleman.Confidence.layer k d 2 PhilosophyLean.Velleman.Doables.Scene.street) ∧ ¬∀ (k : Nat), 1 < k → ∀ (n : Nat), PhilosophyLean.Velleman.Confidence.layer k d n PhilosophyLean.Velleman.Doables.Scene.street
+∀ {I : Type} (aim : I → Prop) (condition : I → I → Prop) (a b : I), aim a → aim b → condition a b → condition b a → ∀ (i : I), i = a ∨ i = b → ∃ (j : I), aim j ∧ condition i j ∧ ∃ (k : I), k = i ∧ condition j k
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (d : Nat), @LT.lt Nat instLTNat 0 d → And (@Exists Nat fun (k : Nat) => And (@LT.lt Nat instLTNat 1 k) (Not (PhilosophyLean.Velleman.Confidence.layer k d 2 PhilosophyLean.Velleman.Doables.Scene.street))) (Not (∀ (k : Nat), @LT.lt Nat instLTNat 1 k → ∀ (n : Nat), PhilosophyLean.Velleman.Confidence.layer k d n PhilosophyLean.Velleman.Doables.Scene.street))
+∀ {I : Type} (aim : I → Prop) (condition : I → I → Prop) (a b : I), aim a → aim b → condition a b → condition b a → ∀ (i : I), Or (@Eq I i a) (@Eq I i b) → @Exists I fun (j : I) => And (aim j) (And (condition i j) (@Exists I fun (k : I) => And (@Eq I k i) (condition j k)))
 ~~~
 
 </details>
 
 ## S6
 
-`Recheck.Inquiry.Assurance.depthFromOdds`　[Lean 声明与证明](../checks/Inquiry.lean#L113)
+`Recheck.Inquiry.Assurance.eachIntention`　[Lean 声明与证明](../checks/Inquiry.lean#L96)
 
-给定符合要求的权重、命题 p、层数 n 和位置 x，若无论下限多高，都有不低于它的门槛使 x 通过第 n 层信心检验，则 p 在 x 满足按可达关系定义的第 n 层条件。
+两份意向合在一起为共同知识，当且仅当两份分别都是共同知识。
 
-**范围**　每个观察者在每处的权重有上界，反例权重为零恰在没有可达反例时成立。
+**范围**　各处仍是同一对参与者，所知的意向可以分别说出。
 
 ~~~text
-∀ {W : Type} {r : Bool → W → W → Prop} (m : Recheck.Inquiry.Assurance.Weights r) (p : W → Prop) (n : Nat) (x : W), (∀ (lower : Nat), ∃ (k : Nat), lower ≤ k ∧ Recheck.Inquiry.Assurance.stage m p k n x) → PhilosophyLean.Velleman.Sociality.depth r p n x
+∀ {W : Type} (r : Bool → W → W → Prop) (p q : W → Prop) (x : W), (PhilosophyLean.Velleman.Doables.common r x fun (y : W) => p y ∧ q y) ↔ PhilosophyLean.Velleman.Doables.common r x p ∧ PhilosophyLean.Velleman.Doables.common r x q
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {W : Type} {r : Bool → W → W → Prop} (m : @Recheck.Inquiry.Assurance.Weights W r) (p : W → Prop) (n : Nat) (x : W), (∀ (lower : Nat), @Exists Nat fun (k : Nat) => And (@LE.le Nat instLENat lower k) (@Recheck.Inquiry.Assurance.stage W r m p k n x)) → @PhilosophyLean.Velleman.Sociality.depth W r p n x
+∀ {W : Type} (r : Bool → W → W → Prop) (p q : W → Prop) (x : W), Iff (@PhilosophyLean.Velleman.Doables.common W r x fun (y : W) => And (p y) (q y)) (And (@PhilosophyLean.Velleman.Doables.common W r x p) (@PhilosophyLean.Velleman.Doables.common W r x q))
 ~~~
 
 </details>
 
 ## S7
 
-`Recheck.Inquiry.Assurance.atAllOdds`　[Lean 声明与证明](../checks/Inquiry.lean#L138)
+`Recheck.Inquiry.Assurance.knownAlongTheWay`　[Lean 声明与证明](../checks/Inquiry.lean#L103)
 
-在给定的权重结构中，位置 x 在每个大于 1 的赔率门槛下都通过关于 p 的每一层信心检验，当且仅当从 x 可达的每处都满足 p。
+若一项内容是共同知识，那么它是共同知识这一点也为共同知识。
 
-**范围**　各层、各门槛使用同一份权重。
+**范围**　对原段的 and so on 采用沿双方认为可能的处境作有限次推移的读法。从已经到达的处境继续推移，合起来仍是有限次。
 
 ~~~text
-∀ {W : Type} {r : Bool → W → W → Prop} (m : Recheck.Inquiry.Assurance.Weights r) (p : W → Prop) (x : W), (∀ (k : Nat), 1 < k → ∀ (n : Nat), Recheck.Inquiry.Assurance.stage m p k n x) ↔ PhilosophyLean.Velleman.Doables.common r x p
+∀ {W : Type} (r : Bool → W → W → Prop) (p : W → Prop) (x : W), PhilosophyLean.Velleman.Doables.common r x p → PhilosophyLean.Velleman.Doables.common r x fun (y : W) => PhilosophyLean.Velleman.Doables.common r y p
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {W : Type} {r : Bool → W → W → Prop} (m : @Recheck.Inquiry.Assurance.Weights W r) (p : W → Prop) (x : W), Iff (∀ (k : Nat), @LT.lt Nat instLTNat 1 k → ∀ (n : Nat), @Recheck.Inquiry.Assurance.stage W r m p k n x) (@PhilosophyLean.Velleman.Doables.common W r x p)
+∀ {W : Type} (r : Bool → W → W → Prop) (p : W → Prop) (x : W), @PhilosophyLean.Velleman.Doables.common W r x p → @PhilosophyLean.Velleman.Doables.common W r x fun (y : W) => @PhilosophyLean.Velleman.Doables.common W r y p
 ~~~
 
 </details>
 
 ## S8
 
-`Recheck.Inquiry.Assurance.sameLayers`　[Lean 声明与证明](../checks/Inquiry.lean#L181)
+`Recheck.Inquiry.Assurance.seeingTheOtherKnows`　[Lean 声明与证明](../checks/Inquiry.lean#L112)
 
-对任意门槛 k、正整数 d 及层数 n，给三场景配上街景权重后，关于 shared 的一般分层检验与原先的 layer k d n 是同一个谓词。
+若两份意向分别是共同知识，双方知道双方知道这两份意向这件事也是共同知识。
 
-**范围**　按步骤展开，在每个场景上核对两个定义。
+**范围**　先合并两份意向，再将相互知晓展开两层。
 
 ~~~text
-∀ (k d : Nat) (pos : 0 < d) (n : Nat), Recheck.Inquiry.Assurance.stage (Recheck.Inquiry.Assurance.streetWeights d pos) PhilosophyLean.Velleman.Confidence.shared k n = PhilosophyLean.Velleman.Confidence.layer k d n
+∀ {W : Type} (r : Bool → W → W → Prop) (p q : W → Prop) (x : W), PhilosophyLean.Velleman.Doables.common r x p → PhilosophyLean.Velleman.Doables.common r x q → PhilosophyLean.Velleman.Doables.common r x fun (y : W) => PhilosophyLean.Velleman.Doables.everyone r y fun (z : W) => PhilosophyLean.Velleman.Doables.everyone r z fun (t : W) => p t ∧ q t
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (k d : Nat) (pos : @LT.lt Nat instLTNat 0 d) (n : Nat), @Eq (PhilosophyLean.Velleman.Doables.Scene → Prop) (@Recheck.Inquiry.Assurance.stage PhilosophyLean.Velleman.Doables.Scene PhilosophyLean.Velleman.Doables.indistinguishable (Recheck.Inquiry.Assurance.streetWeights d pos) PhilosophyLean.Velleman.Confidence.shared k n) (PhilosophyLean.Velleman.Confidence.layer k d n)
+∀ {W : Type} (r : Bool → W → W → Prop) (p q : W → Prop) (x : W), @PhilosophyLean.Velleman.Doables.common W r x p → @PhilosophyLean.Velleman.Doables.common W r x q → @PhilosophyLean.Velleman.Doables.common W r x fun (y : W) => @PhilosophyLean.Velleman.Doables.everyone W r y fun (z : W) => @PhilosophyLean.Velleman.Doables.everyone W r z fun (t : W) => And (p t) (q t)
 ~~~
 
 </details>
 
 ## S9
 
-`Recheck.Inquiry.Assurance.commonAtThreeScenes`　[Lean 声明与证明](../checks/Inquiry.lean#L190)
+`Recheck.Inquiry.Assurance.pedestriansOnTheStreet`　[Lean 声明与证明](../checks/Inquiry.lean#L121)
 
-任定正整数 d 和三个场景中的一处，在每个大于 1 的门槛下每一层信心都成立，当且仅当沿不可分辨关系可达的每个场景都满足 shared。
+若双方有根据的信心得到印证便构成对彼此意向的共同知识，而这样相互理解意向须共用行动分类，那么在这份信心得到印证时，双方各自的意向及共用的分类都成为共同知识，双方也知道双方知道共用这套分类。
 
-**范围**　这是将固定权重下的判准用于三场景模型。
+**范围**　两项前提都限于原段写的街头交往。信心的根据和事情的印证由事例给出。
 
 ~~~text
-∀ (d : Nat), 0 < d → ∀ (x : PhilosophyLean.Velleman.Doables.Scene), (∀ (k : Nat), 1 < k → ∀ (n : Nat), PhilosophyLean.Velleman.Confidence.layer k d n x) ↔ PhilosophyLean.Velleman.Doables.common PhilosophyLean.Velleman.Doables.indistinguishable x PhilosophyLean.Velleman.Confidence.shared
+∀ {W : Type} (r : Bool → W → W → Prop) (p q shared grounded vindicated : W → Prop) (x : W), (∀ (y : W), grounded y → vindicated y → PhilosophyLean.Velleman.Doables.common r y fun (z : W) => p z ∧ q z) → (∀ (y : W), p y ∧ q y → shared y) → grounded x → vindicated x → PhilosophyLean.Velleman.Doables.common r x p ∧ PhilosophyLean.Velleman.Doables.common r x q ∧ PhilosophyLean.Velleman.Doables.common r x shared ∧ PhilosophyLean.Velleman.Doables.everyone r x fun (y : W) => PhilosophyLean.Velleman.Doables.everyone r y shared
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (d : Nat), @LT.lt Nat instLTNat 0 d → ∀ (x : PhilosophyLean.Velleman.Doables.Scene), Iff (∀ (k : Nat), @LT.lt Nat instLTNat 1 k → ∀ (n : Nat), PhilosophyLean.Velleman.Confidence.layer k d n x) (@PhilosophyLean.Velleman.Doables.common PhilosophyLean.Velleman.Doables.Scene PhilosophyLean.Velleman.Doables.indistinguishable x PhilosophyLean.Velleman.Confidence.shared)
+∀ {W : Type} (r : Bool → W → W → Prop) (p q shared grounded vindicated : W → Prop) (x : W), (∀ (y : W), grounded y → vindicated y → @PhilosophyLean.Velleman.Doables.common W r y fun (z : W) => And (p z) (q z)) → (∀ (y : W), And (p y) (q y) → shared y) → grounded x → vindicated x → And (@PhilosophyLean.Velleman.Doables.common W r x p) (And (@PhilosophyLean.Velleman.Doables.common W r x q) (And (@PhilosophyLean.Velleman.Doables.common W r x shared) (@PhilosophyLean.Velleman.Doables.everyone W r x fun (y : W) => @PhilosophyLean.Velleman.Doables.everyone W r y shared)))
 ~~~
 
 </details>
 
 ## S10
 
-`Recheck.Inquiry.Questions.keepsTable`　[Lean 声明与证明](../checks/Inquiry.lean#L217)
+`Recheck.Inquiry.Questions.keepsTable`　[Lean 声明与证明](../checks/Inquiry.lean#L156)
 
 若表 d 中每一列都满足 p，把这张表再限于满足 p 的列后，仍得到原表。
 
@@ -204,7 +204,7 @@
 
 ## S11
 
-`Recheck.Inquiry.Questions.singleQuestion`　[Lean 声明与证明](../checks/Inquiry.lean#L222)
+`Recheck.Inquiry.Questions.singleQuestion`　[Lean 声明与证明](../checks/Inquiry.lean#L161)
 
 只有一道可能的题且按列取交集重算答复时，任意 p 只要满足 Given 就满足 RCQ。
 
@@ -224,7 +224,7 @@
 
 ## S12
 
-`Recheck.Inquiry.Questions.advantageous`　[Lean 声明与证明](../checks/Inquiry.lean#L235)
+`Recheck.Inquiry.Questions.advantageous`　[Lean 声明与证明](../checks/Inquiry.lean#L174)
 
 若事件有实例，则在只保留该事件成立的各列时，押它发生的选择弱支配押它不发生的选择。
 
@@ -244,7 +244,7 @@
 
 ## S13
 
-`Recheck.Inquiry.Questions.twoQuestions`　[Lean 声明与证明](../checks/Inquiry.lean#L250)
+`Recheck.Inquiry.Questions.twoQuestions`　[Lean 声明与证明](../checks/Inquiry.lean#L189)
 
 若事件有实例且成立时总有 p，则在这套双题安排里，第一题的原答复成立，p 满足 Given。p 满足 RCQ 恰在当前题原表的答复与将它限于 p 后的答复等价时。
 
@@ -264,7 +264,7 @@
 
 ## S14
 
-`Recheck.Inquiry.Questions.anisaIntersection`　[Lean 声明与证明](../checks/Inquiry.lean#L266)
+`Recheck.Inquiry.Questions.anisaIntersection`　[Lean 声明与证明](../checks/Inquiry.lean#L205)
 
 把蓝真列作为给定题的表，以红真列为当前题的表，询问报蓝真是否逐列最优。蓝真满足 Given，却不满足 RCQ。把当前表限于蓝真列后，报蓝真逐列最优。
 
@@ -284,7 +284,7 @@ let d := @Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.Pair Philos
 
 ## S15
 
-`Recheck.Inquiry.Questions.strictColumn`　[Lean 声明与证明](../checks/Inquiry.lean#L281)
+`Recheck.Inquiry.Questions.strictColumn`　[Lean 声明与证明](../checks/Inquiry.lean#L220)
 
 若甲在当前表上弱支配乙，则把表限于满足 p 的列后甲仍弱支配乙，当且仅当原表中有一列满足 p 且甲的收益严格高于乙。
 
@@ -304,7 +304,7 @@ let d := @Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.Pair Philos
 
 ## S16
 
-`Recheck.Inquiry.Questions.survives`　[Lean 声明与证明](../checks/Inquiry.lean#L291)
+`Recheck.Inquiry.Questions.survives`　[Lean 声明与证明](../checks/Inquiry.lean#L230)
 
 若事件有实例且都使 p 成立，甲又在当前表上弱支配乙，则把两者的弱支配比较作为当前答复时，p 满足 Given。p 满足 RCQ 恰在原表有一列满足 p 且甲严格胜乙时。
 
@@ -324,7 +324,7 @@ let d := @Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.Pair Philos
 
 ## S17
 
-`Recheck.Inquiry.Questions.whenTied`　[Lean 声明与证明](../checks/Inquiry.lean#L303)
+`Recheck.Inquiry.Questions.whenTied`　[Lean 声明与证明](../checks/Inquiry.lean#L242)
 
 若当前表既有 p 列又有非 q 列，表中 p 蕴涵 q，所有 q 列上甲乙同奖，其余列上甲严格胜乙，那么以 p 限定原表作给定题，以原表比较弱支配作当前题，p 满足 Given 却不满足 RCQ。
 
@@ -344,7 +344,7 @@ let d := @Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.Pair Philos
 
 ## S18
 
-`Recheck.Inquiry.Questions.fullWeight`　[Lean 声明与证明](../checks/Inquiry.lean#L323)
+`Recheck.Inquiry.Questions.fullWeight`　[Lean 声明与证明](../checks/Inquiry.lean#L262)
 
 令 p 只取真列，给定题取 p，当前题在全表上比较 modalPrize 中真、假两个选项。两者的零权计分相同，而 p 满足 Given 却不满足 RCQ。
 
@@ -364,7 +364,7 @@ let p := fun (w : Bool) => @Eq Bool w true; let d := @Recheck.Inquiry.Questions.
 
 ## S19
 
-`Recheck.Inquiry.Questions.coinTest`　[Lean 声明与证明](../checks/Inquiry.lean#L344)
+`Recheck.Inquiry.Questions.coinTest`　[Lean 声明与证明](../checks/Inquiry.lean#L283)
 
 在掷币双题中，若 p 在首掷正面且以后也有正面时成立，则 p 满足 Given。它满足 RCQ 当且仅当它在首掷正面、以后没有正面时也成立。
 
@@ -384,7 +384,7 @@ let p := fun (w : Bool) => @Eq Bool w true; let d := @Recheck.Inquiry.Questions.
 
 ## S20
 
-`Recheck.Inquiry.Questions.coinCases`　[Lean 声明与证明](../checks/Inquiry.lean#L357)
+`Recheck.Inquiry.Questions.coinCases`　[Lean 声明与证明](../checks/Inquiry.lean#L296)
 
 在给定的掷币表上，B 蕴涵 C 这件事满足 Given 却不满足 RCQ，C 本身也满足 Given 却不满足 RCQ。
 
@@ -404,7 +404,7 @@ And (And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair P
 
 ## S21
 
-`Recheck.Inquiry.Questions.fullWeightCoin`　[Lean 声明与证明](../checks/Inquiry.lean#L368)
+`Recheck.Inquiry.Questions.fullWeightCoin`　[Lean 声明与证明](../checks/Inquiry.lean#L307)
 
 若总重为正，B 和 C 的失败权重相等，B 的失败权重加倍又等于 C 的失败权重，例外权重不超过 C 的失败权重，则总重为正，B 蕴涵 C 和 C 本身都占满总重，两者各自都满足 Given 而不满足 RCQ。
 
@@ -424,27 +424,27 @@ And (And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair P
 
 ## S22
 
-`Recheck.Inquiry.Speech.reversed`　[Lean 声明与证明](../checks/Inquiry.lean#L386)
+`Recheck.Inquiry.Speech.awareInTheSpeech`　[Lean 声明与证明](../checks/Inquiry.lean#L325)
 
-规定投入记录 p 和第一种识别记录都只在时刻 1 成立，第二种只在时刻 0 成立。投入和第二种识别各自出现过，二者不重叠，投入和第一种却有重叠。每次第二种识别都早于每次第一种。
+若发言者得知议案已经通过，一直记得这一点，得知后还继续为议案发言，那么他在发言中有知道结果的时刻。
 
-**范围**　名称 later 在此没有带来时间先后的规定。
+**范围**　沿用第 4071 项，只取同时发言与知情。时刻仍按同一段发言中的先后来记。
 
 ~~~text
-let p := fun (t : Nat) => t = 1; let first := fun (t : Nat) => t = 1; let later := fun (t : Nat) => t = 0; (∃ (t : Nat), p t) ∧ (∃ (t : Nat), later t) ∧ ¬PhilosophyLean.Velleman.Seriousness.collision p later ∧ PhilosophyLean.Velleman.Seriousness.collision p first ∧ ∀ (i j : Nat), first i → later j → j < i
+∀ (says knows : Nat → Prop) (learn : Nat), knows learn → (∀ (t u : Nat), t < u → knows t → knows u) → (∃ (t : Nat), learn < t ∧ says t) → PhilosophyLean.Velleman.Seriousness.collision says knows
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-let p := fun (t : Nat) => @Eq Nat t 1; let first := fun (t : Nat) => @Eq Nat t 1; let later := fun (t : Nat) => @Eq Nat t 0; And (@Exists Nat fun (t : Nat) => p t) (And (@Exists Nat fun (t : Nat) => later t) (And (Not (PhilosophyLean.Velleman.Seriousness.collision p later)) (And (PhilosophyLean.Velleman.Seriousness.collision p first) (∀ (i j : Nat), first i → later j → @LT.lt Nat instLTNat j i))))
+∀ (says knows : Nat → Prop) (learn : Nat), knows learn → (∀ (t u : Nat), @LT.lt Nat instLTNat t u → knows t → knows u) → (@Exists Nat fun (t : Nat) => And (@LT.lt Nat instLTNat learn t) (says t)) → PhilosophyLean.Velleman.Seriousness.collision says knows
 ~~~
 
 </details>
 
 ## S23
 
-`Recheck.Inquiry.Speech.overlap`　[Lean 声明与证明](../checks/Inquiry.lean#L405)
+`Recheck.Inquiry.Speech.overlap`　[Lean 声明与证明](../checks/Inquiry.lean#L336)
 
 发言同已知消息的时间有重叠，恰在得知时刻不晚于末句时刻时。
 
@@ -464,7 +464,7 @@ let p := fun (t : Nat) => @Eq Nat t 1; let first := fun (t : Nat) => @Eq Nat t 1
 
 ## S24
 
-`Recheck.Inquiry.Speech.after`　[Lean 声明与证明](../checks/Inquiry.lean#L415)
+`Recheck.Inquiry.Speech.after`　[Lean 声明与证明](../checks/Inquiry.lean#L346)
 
 得知后还有发言，恰在得知的时刻严格早于末句时。
 
@@ -484,7 +484,7 @@ let p := fun (t : Nat) => @Eq Nat t 1; let first := fun (t : Nat) => @Eq Nat t 1
 
 ## S25
 
-`Recheck.Inquiry.Speech.lastWord`　[Lean 声明与证明](../checks/Inquiry.lean#L422)
+`Recheck.Inquiry.Speech.lastWord`　[Lean 声明与证明](../checks/Inquiry.lean#L353)
 
 若得知消息与末句同一时刻，发言和已知消息有重叠，得知后却没有继续发言。
 
@@ -504,20 +504,20 @@ let p := fun (t : Nat) => @Eq Nat t 1; let first := fun (t : Nat) => @Eq Nat t 1
 
 ## S26
 
-`Recheck.Inquiry.Speech.sameSpeech`　[Lean 声明与证明](../checks/Inquiry.lean#L427)
+`Recheck.Inquiry.Speech.passedAndLearned`　[Lean 声明与证明](../checks/Inquiry.lean#L359)
 
-任给通过时刻，把发言结束定在两步以后。若当即得知，后来还有发言。另可取两个不早于通过的得知时刻 a、b，使在 a 得知后仍继续，在 b 得知后不继续且发言与已知消息也无重叠。
+若发言人得知议案通过的时刻不早于表决，得知后又有发言，那么议案通过后仍有发言，且发言与知情在时间上有重合。
 
-**范围**　固定事件和末句的时刻，只改变听到消息的时刻。
+**范围**　在末句以前一直发言，得知以后一直知道。表决和知情的顺序由得知的内容给出。
 
 ~~~text
-∀ (passed : Nat), let last := passed + 2; Recheck.Inquiry.Speech.continues last passed ∧ ∃ (a : Nat), ∃ (b : Nat), passed ≤ a ∧ passed ≤ b ∧ Recheck.Inquiry.Speech.continues last a ∧ ¬Recheck.Inquiry.Speech.continues last b ∧ ¬PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking last) (Recheck.Inquiry.Speech.aware b)
+∀ (last learn passed : Nat), passed ≤ learn → Recheck.Inquiry.Speech.continues last learn → Recheck.Inquiry.Speech.continues last passed ∧ PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking last) (Recheck.Inquiry.Speech.aware learn)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (passed : Nat), let last := @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) passed 2; And (Recheck.Inquiry.Speech.continues last passed) (@Exists Nat fun (a : Nat) => @Exists Nat fun (b : Nat) => And (@LE.le Nat instLENat passed a) (And (@LE.le Nat instLENat passed b) (And (Recheck.Inquiry.Speech.continues last a) (And (Not (Recheck.Inquiry.Speech.continues last b)) (Not (PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking last) (Recheck.Inquiry.Speech.aware b)))))))
+∀ (last learn passed : Nat), @LE.le Nat instLENat passed learn → Recheck.Inquiry.Speech.continues last learn → And (Recheck.Inquiry.Speech.continues last passed) (PhilosophyLean.Velleman.Seriousness.collision (Recheck.Inquiry.Speech.speaking last) (Recheck.Inquiry.Speech.aware learn))
 ~~~
 
 </details>

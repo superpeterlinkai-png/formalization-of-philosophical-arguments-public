@@ -169,42 +169,54 @@ theorem feelingOnReturn {A O : Type}
   obtain ⟨o,feeling,noConcept⟩ := devotion
   exact ⟨o,feeling,foreign o feeling noConcept,reflection o feeling⟩
 
--- @855 可以有一件自己确信却不真的事，仍有人只说自己相信的，确实说了一件事，而且所说全真。|他没有说出所信的另一件事。去掉“相信的全说”后，原反例前提没有保证说出错误。
-theorem withholdingAnError :
-    ∃ trueOf convinced says : Bool → Prop,
-      (∀ x, says x → convinced x) ∧ (∃ x, convinced x ∧ ¬trueOf x ∧ ¬says x) ∧
-      (∃ y, says y) ∧ ∀ z, says z → trueOf z :=
-  ⟨fun x => x = true,fun _ => True,fun x => x = true,fun _ _ => True.intro,
-    ⟨false,True.intro,Bool.noConfusion,Bool.noConfusion⟩,⟨true,rfl⟩,fun _ h => h⟩
+-- @855 原先的命令要求说真话，修订后只依发言时的所知所信。若所信可以有误，且在有误的这一次仍依其所信说出，那么确有合乎新措辞的发言没有说出真话。|第 424 段说如此一来，说出真理便听凭知识与确信的偶然性。这里把说错的可能情形列为前提，只对实际说出的那句话立论。
+theorem speakingAccordingToConviction {U C : Type}
+    (says believes : U → C → Prop) (trueOf : C → Prop)
+    (conforms speaksTruly : U → Prop)
+    (possible : ∃ u c, says u c ∧ believes u c ∧ ¬trueOf c)
+    (qualification : ∀ u c, says u c → believes u c → conforms u)
+    (truth : ∀ u c, speaksTruly u → says u c → trueOf c) :
+    (∃ u, conforms u ∧ ¬speaksTruly u) ∧ ¬(∀ u, conforms u → speaksTruly u) := by
+  obtain ⟨u,c,uttered,convinced,falsehood⟩ := possible
+  have fits := qualification u c uttered convinced
+  have misses : ¬ speaksTruly u := fun h => falsehood (truth u c h uttered)
+  exact ⟨⟨u,fits,misses⟩,fun all => misses (all u fits)⟩
 
--- @855 只说自己相信的话时，说出的全是真的，当且仅当一切误信之事都没有说出。|所述事情的真假按通常经典逻辑。无需假定每件确信之事都说了，关注的是误信与开口有无相交。
-theorem errorsKeptBack (trueOf convinced says : X → Prop)
-    (sincere : ∀ x, says x → convinced x) :
-    (∀ x, says x → trueOf x) ↔ (∀ x, convinced x → ¬trueOf x → ¬says x) :=
-  ⟨fun h x _ wrong said => wrong (h x said),
-    fun h x said => Classical.byContradiction (fun wrong => h x (sincere x said) wrong said)⟩
+-- @855 若为了排除所知所信的偶然性，又要求先取得关于真理的知识，而这项要求承认说者尚不能直接说出真理，那么这次修订便同起初假定的直接能力相冲突。|第 424 段末从「应当知道」转到「还不会直接说出」。后一层是黑格尔对这次修订的解释，限于健全理性原先自认已经具有的能力。
+theorem knowledgeAddedToTheCommand {A : Type}
+    (revised mustAcquire immediate : A → Prop)
+    (requiresKnowledge : ∀ a, revised a → mustAcquire a)
+    (acknowledgesLack : ∀ a, mustAcquire a → ¬immediate a) :
+    ∀ a, revised a → mustAcquire a ∧ ¬immediate a := by
+  intro a h
+  have knowledge := requiresKnowledge a h
+  exact ⟨knowledge,acknowledgesLack a knowledge⟩
 
--- @857 若人法对这次行动作肯定判断而神法否定，就没有与这两法逐项都等值的判准。另可在两个布尔项上安排两法，使它们对 true 分别肯定和否定，对 false 则都肯定。|后半直接构造局部冲突与别处相合，撤销第 857 项把一切合人的法者都排除于神的法之外的要求。没有论证冲突怎样发生。
-theorem conflictInOneAct (human divine : X → Prop) (act : X)
-    (judge : human act) (object : ¬divine act) :
-    (¬ ∃ law, Embodies (fun i : Bool => if i then human else divine) law) ∧
-    (∃ h d : Bool → Prop, h true ∧ ¬d true ∧ h false ∧ d false) := by
-  refine ⟨?_,fun _ => True, fun i => i = false, True.intro,Bool.noConfusion,
-    True.intro,rfl⟩
-  rintro ⟨law,same⟩
-  exact object ((same false act).mpr ((same true act).mp judge))
+-- @857 若行动起初未见另一项法的效力，履行一方却因两项法的内在联系而侵犯并唤起另一方，这一唤起又让行动者认识到自己已经侵犯对方，那么行动前没有认出的法也能在行动做成以后显露。|第 469 段说受侵犯的力量在事情做成后才出现，接着举儿子没有认出被他杀死的人是父亲。第 470 段另说安提戈涅早已知道对面的禁令。
+theorem theHiddenPowerAfterTheDeed {D L : Type}
+    (united : L → L → Prop) (executesAgainst : D → L → L → Prop)
+    (fulfils injures rouses knownBefore knownAfter : D → L → Prop)
+    (d : D) (l m : L) (bond : united l m)
+    (act : executesAgainst d l m)
+    (effect : ∀ x a b, executesAgainst x a b → fulfils x a ∧ injures x b)
+    (rebound : ∀ x a b, united a b → fulfils x a → injures x b → rouses x b)
+    (hidden : ¬knownBefore d m)
+    (shows : ∀ x b, injures x b → rouses x b → knownAfter x b) :
+    ¬knownBefore d m ∧ injures d m ∧ knownAfter d m := by
+  obtain ⟨_,hurt,awake⟩ :=
+    theOtherLawRousedByTheDeed D L united executesAgainst fulfils injures rouses d l m
+      bond act effect rebound
+  exact ⟨hidden,hurt,shows d m hurt awake⟩
 
--- @879 任给两人的自然数需求量，都有一项分配使两人所得相等且各自所得不少于所需。两人所需不同时，按各自所需原数分配就不构成等分。|取两人需要的总和作每一份，没有预算约束。它让“正好给所需”在第 879 项里所起的作用显出。
-theorem enoughForEach (need : Bool → Nat) :
-    (∃ allocation : Bool → Nat, Passage.EqualShares allocation ∧
-      (∀ a, need a ≤ allocation a)) ∧
-    (need true ≠ need false → ¬ Passage.EqualShares need) := by
-  refine ⟨⟨fun _ => need false + need true,fun _ _ => rfl,?_⟩,
-    fun ne eq => ne (eq true false)⟩
-  intro a
-  cases a with
-  | false => exact Nat.le_add_right _ _
-  | true => exact Nat.le_add_left _ _
+-- @879 若有意识者须为自己的整个生活作准备，为整个生活作准备便须有持久的财物，而仅在需要时偶然分得供眼前使用的东西并未确保持久的财物，那么这种给予即使能满足眼前的需要，也没有达到为整个生活作准备的要求。|第 430 段先谈无主物遇有需要便归个别者立即使用，再说有意识者必须把自己的需要表象为普遍的。这一步引出持久安排及公有财物的分取。
+theorem provisionForTheWholeOfLife {A : Type}
+    (conscious presentUse durable adequate : A → Prop)
+    (demand : ∀ a, conscious a → adequate a → durable a)
+    (casual : ∀ a, presentUse a → ¬durable a)
+    (instanceOf : ∃ a, conscious a ∧ presentUse a) :
+    ∃ a, conscious a ∧ presentUse a ∧ ¬adequate a := by
+  obtain ⟨a,awake,now⟩ := instanceOf
+  exact ⟨a,awake,now,fun h => casual a now (demand a awake h)⟩
 
 -- @933 设所寻的个别者曾经出现，已在时间中消逝，仍远在别处，而坟墓本身在眼下可以找到，那么坟墓同所寻的个别者有别。若这种现实不能让人长久占有，那么能见到坟墓也不等于可以保有它。|接读第 212 段与第 217 段。个别者的时间与空间规定沿用第 839 项。坟墓的可见与能否长久保有分开记。
 theorem individualAndGrave {O T : Type}

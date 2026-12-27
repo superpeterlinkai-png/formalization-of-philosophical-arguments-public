@@ -189,7 +189,13 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B57　原样　有差异**　式子断言存在消息相同而诵读方式有别的实例，回译改作假设。应改为“可有两种说法消息相同、读法不同，因而无法单凭消息恢复读法”。
 
-**现行回译**　可以给两种说法记下同一消息和不同的诵读方式。在这个例子里，没有一个函数能单凭消息逐一还原两种说法各自的读法。
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {W : Type} (s poem : List W) (sameThought samePoem : List W → Prop), Replaceable sameThought s → (∀ t, samePoem t → ∀ i : Nat, AtWord t i = AtWord poem i) → (∃ t, sameThought t ∧ ∃ i : Nat, AtWord t i ≠ AtWord s i) ∧ ¬ Replaceable samePoem poem
+~~~
+
+**现行回译**　若同一个思想能换一句话说，就有另一种表达，至少有一处所用的词或有无这个词不同。若传达一首诗所表达的东西须合于原来每一处的用词，便找不出另一个词序列来替代。
 
 ### Read.Carnap.selected
 
@@ -885,6 +891,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B68　原样　一致**　将两圆条件读作 u²+4=3 与 u²+9=8，回译保留整数上等价且无解，以及两对数平方同为负一而虚部相异。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {R : Type} (s : Components R) (d : R), (∀ (a b : R), onSection s (s.neg (squared s d)) a b ↔ a = s.zero ∧ (b = d ∨ b = s.neg d)) ∧ (∀ (a b : R), onSection s s.zero a b ↔ a = s.zero ∧ b = s.zero) ∧ (∀ (a b : R), onSection s (squared s d) a b ↔ b = s.zero ∧ (a = d ∨ a = s.neg d)) ∧ (d ≠ s.zero → d ≠ s.neg d ∧ ∀ (a : R), ¬onSection s (s.neg (squared s d)) a s.zero)
+~~~
+
+**现行回译**　g 为 −d² 时得 di、−di，为零时只得零，为 d² 时得 d、−d。d 非零时，第一种情形的两个交点不同，且无实交点。保持 g 不变，圆心和半径便可一起变而不移动交点。
+
 ### Read.Frege.copernicus
 
 [对读与证明](systems/parallel/Frege.md#copernicus)
@@ -904,6 +918,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 **A22　改式　有差异**　公式只假设两项都被相信，回译另加一真一假。应把一真一假补入公式前提，或在回译删去这一条件。
 
 **B24　原样　一致**　两项都被相信，p 假而 q 真，恰好分别推翻两条全称断言并保证两项有别。
+
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {C T : Type} (thought : C → T) (believes trueOf : T → Prop) (orbits motion : C), reported thought believes orbits → reported thought believes motion → ¬trueOf (thought orbits) → trueOf (thought motion) → (reported thought believes orbits ↔ reported thought believes motion) ∧ (¬∀ (r : C), reported thought believes r → trueOf (thought r)) ∧ (¬∀ (r : C), reported thought believes r → ¬trueOf (thought r)) ∧ ∀ (r s : C), thought r = thought s → (reported thought believes r ↔ reported thought believes s)
+~~~
+
+**现行回译**　两条报告同真，却既不能从报告真一概推出所信的思想真，也不能一概推出它假。若两个从句表达同一思想，互换它们便保持这类报告的真假。
 
 ### Read.Frege.roots
 
@@ -925,7 +947,13 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B10　改式　有差异**　第二项断定有一个整数平方根，所有整数平方根都等于它。应把不能排尽其他实例改为“这样的实例恰有一个”。
 
-**现行回译**　在整数中二和负二都是四的平方根，因而有根且根不唯一。
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+(∃ (x : Int), rootOf 4 x) ∧ (∀ (n : Int), thereIs (Wording.conceptWord (rootOf n)) = isFulfilled (Wording.conceptTitle (rootOf n)) ∧ ((∃ (x : Int), rootOf n x) ↔ isSquare n)) ∧ thereIs (Wording.conceptTitle (rootOf 4)) = none
+~~~
+
+**现行回译**　二是四的平方根。对整数 n，「有 n 的平方根」同「n 的平方根这个概念有满足者」有相同的成立条件，也等价于「n 是某数的平方」。把完整名称径放在第一句概念词的位置，得不到合式的判断。
 
 ### HUS-021
 
@@ -1113,7 +1141,13 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B56　原样　一致**　有记录且每次血压上升，两种标记可分别使记录全对或全错，末项仍保证至少一条有上升的实际记录。
 
-**现行回译**　至少记过一次，且每次记录都有血压上升。给这批记录另添一栏，每次标「认对」或每次标「认错」都保留了上升的结果，且至少有一次记录与上升同时出现。
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {D : Type} (occasion entry rise announce : D → Prop), Reliable occasion rise → (∀ d, entry d ↔ occasion d) → (∀ d, announce d ↔ entry d) → (∃ d, entry d) → Reliable announce rise ∧ (∀ recognized : D → Prop, (∀ d, entry d → ¬ recognized d) → (∃ d, announce d ∧ rise d ∧ ¬ recognized d) ∧ ¬ Reliable announce recognized)
+~~~
+
+**现行回译**　把从仪表学到的对应沿用于报告。引起记号 E 的场合总有血压上升，写 E 和据此作报告又同在这些场合，报告就总能说中上升。若至少记过一回，即使每回都算认错，也有说中上升而未认对的一回，报告便不能保证认对了感觉。
 
 ### Read.Wittgenstein.pupil
 
@@ -1135,7 +1169,13 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B22　改式　有差异**　依定义回译的加六会到 2006，式末写的却是 2004。按式回译须改为“到两千后第一步加四”。
 
-**现行回译**　从零开始，到第五百步为止，每步所得为步数的两倍。接下来二百五十步每次加四。到两千后第一步加六，得到两千零六。
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ (step : Nat → Nat), (∀ n, n < 1000 → step n = n+2) → (∀ n, 1000 ≤ n → n < 2000 → step n = n+4) → (∀ k, 2*k ≤ 1000 → Run step k = 2*k) ∧ Run step 500 = 1000 ∧ Run step 501 = 1004 ∧ Run step 502 = 1008 ∧ Run step 503 = 1012 ∧ Run step 501 ≠ 1002
+~~~
+
+**现行回译**　照比较所用的口令，从零开始，一千以前每步加二，一千至不足两千时加四。两倍步数不超过一千时，所写的数总是步数的两倍。第五百步写一千，随后三步写一千零四、一千零八、一千零一十二。第一步续答便同通常应写的一千零二有别。
 
 ### 3463
 

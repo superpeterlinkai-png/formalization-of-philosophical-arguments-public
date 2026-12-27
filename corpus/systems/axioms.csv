@@ -245,39 +245,39 @@ Read.Marx.paper,"Classical.choice, propext, Quot.sound"
 Read.Marx.offsets,
 Scope.Marx.altered_capitals,
 Scope.Marx.altered_claims,"propext, Classical.choice, Quot.sound"
-Read.Frege.cato,
-Read.Frege.roots,"propext, Classical.choice, Quot.sound"
+Read.Frege.cato,propext
+Read.Frege.roots,
 Read.Frege.morning,
 Read.Frege.odysseus,"propext, Quot.sound"
 Read.Frege.copernicus,
 Read.Frege.collision,
 Read.Frege.displaced,
-Read.Frege.distances,"propext, Classical.choice, Quot.sound"
+Read.Frege.distances,
 Read.Frege.rectangle,
-Read.Frege.foliage,"propext, Classical.choice, Quot.sound"
-Read.Frege.basePlane,"Classical.choice, propext, Quot.sound"
-Read.Frege.squareNonneg,"propext, Classical.choice, Quot.sound"
-Read.Frege.imaginary,"propext, Classical.choice, Quot.sound"
-Read.Frege.quadrature,
+Read.Frege.foliage,
+Read.Frege.basePlane,
+Read.Frege.squareNonneg,
+Read.Frege.imaginary,propext
+Read.Frege.quadrature,"Classical.choice, propext, Quot.sound"
 Read.Frege.powers,
 Read.Frege.gothic,
-Read.Frege.emptyRadical,"propext, Classical.choice, Quot.sound"
-Read.Frege.being,
+Read.Frege.emptyRadical,
+Read.Frege.being,"Classical.choice, propext, Quot.sound"
 Read.Frege.divided,"propext, Classical.choice, Quot.sound"
 Read.Frege.horizontalLaw,propext
-Read.Frege.rename,
+Read.Frege.rename,"propext, Quot.sound"
 Read.Frege.singleton,
 Read.Frege.article,"Classical.choice, propext, Quot.sound"
-Read.Frege.enlarged,
-Read.Frege.thresholds,"propext, Classical.choice, Quot.sound"
+Read.Frege.enlarged,propext
+Read.Frege.thresholds,
 Read.Frege.berlin,
-Read.Frege.jury,
-Read.Frege.six,
-Read.Frege.someone,
+Read.Frege.jury,"Classical.choice, propext, Quot.sound"
+Read.Frege.six,"Classical.choice, propext, Quot.sound"
+Read.Frege.someone,"Classical.choice, propext, Quot.sound"
 Read.Frege.movingCode,
 Read.Frege.twoObjects,"Quot.sound, propext"
 Read.Frege.bound,
-Read.Frege.oneObject,
+Read.Frege.oneObject,"Classical.choice, propext, Quot.sound"
 Read.Frege.direction,
 Scope.Frege.altered_roots,
 Scope.Frege.altered_copernicus,
@@ -352,37 +352,37 @@ Read.Russell.wholeReturn,"Classical.choice, propext, Quot.sound"
 Scope.Russell.altered_scott,
 Scope.Russell.altered_twoTimes,
 Scope.Russell.altered_stimulus,
-Read.Wittgenstein.twice,"propext, Classical.choice, Quot.sound"
+Read.Wittgenstein.twice,
 Read.Wittgenstein.rows,
 Read.Wittgenstein.routes,
 Read.Wittgenstein.slabs,"Quot.sound, propext"
-Read.Wittgenstein.squares,
-Read.Wittgenstein.family,"Classical.choice, propext, Quot.sound"
+Read.Wittgenstein.squares,propext
+Read.Wittgenstein.family,
 Read.Wittgenstein.pupil,"propext, Classical.choice, Quot.sound"
 Read.Wittgenstein.diary,
 Read.Wittgenstein.boxes,
-Read.Wittgenstein.wood,propext
-Read.Wittgenstein.floorTiles,
+Read.Wittgenstein.wood,"Quot.sound, propext"
+Read.Wittgenstein.floorTiles,"Quot.sound, propext"
 Read.Wittgenstein.report,
-Read.Wittgenstein.shelf,
-Read.Wittgenstein.poles,
+Read.Wittgenstein.shelf,"Quot.sound, propext"
+Read.Wittgenstein.poles,"propext, Quot.sound"
 Read.Wittgenstein.discriminate,"Classical.choice, propext, Quot.sound"
 Read.Wittgenstein.diagonal,"Classical.choice, propext, Quot.sound"
-Read.Wittgenstein.onePlace,
+Read.Wittgenstein.onePlace,"Classical.choice, propext, Quot.sound"
 Read.Wittgenstein.noneOrJust,"Classical.choice, propext, Quot.sound"
 Read.Wittgenstein.exactlyOne,"Classical.choice, propext, Quot.sound"
 Read.Wittgenstein.shared,
-Read.Wittgenstein.dictionary,
-Read.Wittgenstein.school,
+Read.Wittgenstein.dictionary,propext
+Read.Wittgenstein.school,"Classical.choice, propext, Quot.sound"
 Read.Wittgenstein.rain,
-Read.Wittgenstein.intermediates,"propext, Classical.choice, Quot.sound"
-Read.Wittgenstein.escape,
-Read.Wittgenstein.unfinished,propext
+Read.Wittgenstein.intermediates,
+Read.Wittgenstein.escape,"propext, Classical.choice, Quot.sound"
+Read.Wittgenstein.unfinished,"propext, Classical.choice, Quot.sound"
 Read.Wittgenstein.visible,
-Read.Wittgenstein.phrase,
+Read.Wittgenstein.phrase,"Classical.choice, propext, Quot.sound"
 Read.Wittgenstein.signal,
-Read.Wittgenstein.sky,"propext, Classical.choice, Quot.sound"
-Read.Wittgenstein.glass,
+Read.Wittgenstein.sky,
+Read.Wittgenstein.glass,"Quot.sound, Classical.choice, propext"
 Read.Wittgenstein.contextLevels,
 Read.Wittgenstein.sleeping,
 Read.Wittgenstein.glove,"propext, Classical.choice, Quot.sound"

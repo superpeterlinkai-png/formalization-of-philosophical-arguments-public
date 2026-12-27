@@ -73,21 +73,21 @@
   },
   {
     "theorem": "Read.Frege.roots",
-    "old": "¬ (∃ n",
-    "new": "(∃ n",
-    "note": "已有一个整数满足条件，便断定那个整数由条件唯一确定。",
-    "counter": "二和负二都满足平方为四，两者不相等。",
+    "old": "thereIs (Wording.conceptTitle (rootOf 4)) = none",
+    "new": "thereIs (Wording.conceptTitle (rootOf 4)) = some (∃ x, rootOf 4 x)",
+    "note": "把「四的平方根这个概念」直接放进「至少有一个……」的空位。",
+    "counter": "第 200 页将这个完整名称留给「……有满足者」，前一句须填概念词。",
     "test": "Scope.Frege.altered_roots",
-    "line": 392
+    "line": 805
   },
   {
     "theorem": "Read.Frege.copernicus",
-    "old": "¬ V p → V q → ",
-    "new": "",
-    "note": "拿掉一假一真的前提，只凭 p、q 都被相信，就断定所信并非全真也并非全假，且 p、q 有别。",
-    "counter": "只有一个取值且所信都真时，重复把它作为两项输入，也满足删改后余下的前提。",
+    "old": "(¬∀ (r : C), reported thought believes r → trueOf (thought r))",
+    "new": "(∀ (r : C), reported thought believes r → trueOf (thought r))",
+    "note": "把信念报告的真转给它所报告的思想。",
+    "counter": "按第 36 至 37 页的例子，哥白尼确曾相信行星轨道是圆的，圆轨道说却是假的。",
     "test": "Scope.Frege.altered_copernicus",
-    "line": 400
+    "line": 812
   },
   {
     "theorem": "Read.Hegel.doubled",
@@ -298,20 +298,20 @@
   },
   {
     "theorem": "Read.Wittgenstein.pupil",
-    "old": "run 751 = 2006",
-    "new": "run 751 = 2004",
-    "note": "把一千以后接写的几步都加四，延长到两千后的一步仍加四。",
-    "counter": "第七百五十步到两千。下一步按明列的分段规则加六，得到两千零六，改写得两千零四。",
+    "old": "2*k ≤ 1000",
+    "new": "2*k ≤ 1002",
+    "note": "把每步加二的核对范围延到一千零二，跨过练习止于一千的界线。",
+    "counter": "按维特根斯坦用来比较的分段口令，从零走五百步写到一千。下一步加四，写一千零四。「加二」通常要求的一千零二恰在此处落空。",
     "test": "Scope.Wittgenstein.altered_pupil",
-    "line": 386
+    "line": 686
   },
   {
     "theorem": "Read.Wittgenstein.diary",
-    "old": "∃ r : T → Prop, ∀ i, e i → r i ∧ b i",
-    "new": "∀ r : T → Prop, ∀ i, e i → r i ∧ b i",
-    "note": "由记录总与血压上升相符，认定任何与记录相容的认对标记都只能是成功。",
-    "counter": "只记一天，这天血压升高。认对标记可以取恒假，记录同血压仍旧相合。",
+    "old": "Reliable occasion rise",
+    "new": "Reliable occasion entry",
+    "note": "把压力计所示的血压上升换成日记里照例写下 E。",
+    "counter": "只留一笔 E。这笔记录和随之作出的报告都照约定发生，血压却没有上升。改动删去了仪表所示的关系，照例落笔这一点仍然满足。",
     "test": "Scope.Wittgenstein.altered_diary",
-    "line": 392
+    "line": 696
   }
 ]

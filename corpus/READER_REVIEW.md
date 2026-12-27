@@ -161,4 +161,10 @@
 
 **M102　有差异**　公式只要求同一本书在两次摆放中是否低于二相同，允许两次都在第二、三格且次序颠倒。中文要求两次都低于二，应把 ↔ 改为 ∧。
 
-**现行回译**　用小于二的格号表示在架上。两本书可以有两种摆法，每本书在不在架上，两次答案相同。第一种摆法甲在乙前，第二种乙在甲前。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀ {Arrangement Book : Type} (has : Arrangement → Book → Prop) (library arranged : Arrangement → Prop), (∀ a, library a → arranged a) → ∀ (x y : Arrangement), (∀ b, has x b ↔ has y b) → library x → ¬ arranged y → (¬ library y ∧ ¬ ∃ f : (Book → Prop) → Prop, ∀ a, library a ↔ f (has a))
+~~~
+
+**现行回译**　设书保持某种空间关系是构成图书馆的必要条件。两处有完全相同的书，若第一处构成图书馆而第二处缺了这种关系，第二处便不构成图书馆。单凭有哪些书，也就无法判定这件事。

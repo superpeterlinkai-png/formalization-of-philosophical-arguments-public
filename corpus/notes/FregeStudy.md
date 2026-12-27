@@ -15,7 +15,7 @@
 
 [第 263 页左栏](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=581>)保留[卷一第 17 页](<https://archive.org/download/bub_gb_LZ5tAAAAMAAJ/bub_gb_LZ5tAAAAMAAJ.pdf#page=53>)的两个规定。把 a 取为真，b 取为假，P 只收 a，Q 只收 b。[singletonClash](checks/FregeStudy.lean#L32) 这次让两种检验都通过。无论用哪一种作同外延的充分条件，便要同时承认 a＝b 和 a≠b。这是我们把两页合读所得的推论。
 
-[retainedDirections](checks/FregeStudy.lean#L44) 查这两个概念之间的 Va 及 V′b、V′c。若处处同判，特取 a 就有 a＝b。若已有 a＝b，则两条件在每一处都一样，略去任何一处都不碍事。因此，单核这三条不会暴露前一个冲突。换成给一切概念取外延，即使只保留其中部分方向，[移动对角位置的证明](../systems/arguments/Frege.lean#L311)还会用到别的概念。
+[retainedDirections](checks/FregeStudy.lean#L44) 查这两个概念之间的 Va 及 V′b、V′c。若处处同判，特取 a 就有 a＝b。若已有 a＝b，则两条件在每一处都一样，略去任何一处都不碍事。因此，单核这三条不会暴露前一个冲突。换成给一切概念取外延，即使只保留其中部分方向，[移动对角位置的证明](../systems/arguments/Frege.lean#L707)还会用到别的概念。
 
 ## 左栏若有一份证明
 

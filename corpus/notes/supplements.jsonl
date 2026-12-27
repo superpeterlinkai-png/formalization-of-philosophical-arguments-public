@@ -167,11 +167,11 @@
 {"name": "Recheck.HusserlStudy.Comparison.sameTerms", "back": "任取两句大小比较，依较大者在先排出的对象对相同，当且仅当第二句与第一句相同，或由第一句交换两项并倒转比较词而得。", "limit": "这里的较大者指话中被说成较大的那一项。"}
 {"name": "Recheck.HusserlStudy.directionOfComparison", "back": "在对象相等可判定的域中，若第一句比较的是两个不同对象，则它与交换两项并倒转比较词所得的句子有别。第二句同第一句在每一种自然数大小赋值下都同真同假，恰在它就是第一句或上述倒换句时。", "limit": "只容许“大于”“小于”两种式样，保持主词在句首。"}
 {"name": "Recheck.HusserlStudy.selfComparisons", "back": "可在两个对象上写出两句比较，使它们在所有自然数大小赋值下都同真同假，第二句却既非第一句也非第一句调换两项并倒转比较词所得。", "limit": "各用一个不同对象同自身作严格比较，两句都恒假。"}
-{"name": "Recheck.Inquiry.Assurance.atAllOdds", "back": "在给定的权重结构中，位置 x 在每个大于 1 的赔率门槛下都通过关于 p 的每一层信心检验，当且仅当从 x 可达的每处都满足 p。", "limit": "各层、各门槛使用同一份权重。"}
-{"name": "Recheck.Inquiry.Assurance.commonAtThreeScenes", "back": "任定正整数 d 和三个场景中的一处，在每个大于 1 的门槛下每一层信心都成立，当且仅当沿不可分辨关系可达的每个场景都满足 shared。", "limit": "这是将固定权重下的判准用于三场景模型。"}
-{"name": "Recheck.Inquiry.Assurance.depthFromOdds", "back": "给定符合要求的权重、命题 p、层数 n 和位置 x，若无论下限多高，都有不低于它的门槛使 x 通过第 n 层信心检验，则 p 在 x 满足按可达关系定义的第 n 层条件。", "limit": "每个观察者在每处的权重有上界，反例权重为零恰在没有可达反例时成立。"}
-{"name": "Recheck.Inquiry.Assurance.fixedWeights", "back": "对每个给定的正整数权数 d，都有一个大于 1 的赔率门槛 k 使街上第二层信心失败，因而不能说任一大于 1 的门槛下每一层都成立。", "limit": "门槛的选择可以随固定的 d 而变。"}
-{"name": "Recheck.Inquiry.Assurance.sameLayers", "back": "对任意门槛 k、正整数 d 及层数 n，给三场景配上街景权重后，关于 shared 的一般分层检验与原先的 layer k d n 是同一个谓词。", "limit": "按步骤展开，在每个场景上核对两个定义。"}
+{"name": "Recheck.Inquiry.Assurance.knownAlongTheWay", "back": "若一项内容是共同知识，那么它是共同知识这一点也为共同知识。", "limit": "对原段的 and so on 采用沿双方认为可能的处境作有限次推移的读法。从已经到达的处境继续推移，合起来仍是有限次。"}
+{"name": "Recheck.Inquiry.Assurance.pedestriansOnTheStreet", "back": "若双方有根据的信心得到印证便构成对彼此意向的共同知识，而这样相互理解意向须共用行动分类，那么在这份信心得到印证时，双方各自的意向及共用的分类都成为共同知识，双方也知道双方知道共用这套分类。", "limit": "两项前提都限于原段写的街头交往。信心的根据和事情的印证由事例给出。"}
+{"name": "Recheck.Inquiry.Assurance.eachIntention", "back": "两份意向合在一起为共同知识，当且仅当两份分别都是共同知识。", "limit": "各处仍是同一对参与者，所知的意向可以分别说出。"}
+{"name": "Recheck.Inquiry.Assurance.eachDependsOnTheOther", "back": "双方意在互不打扰，各以对方有另一份意向为条件。从任一份意向出发，它所指向的意向也指向一份意向，这一份正是出发时的那份。", "limit": "回指的是意向本身。原文的 similarly contingent 要求对方也有这样一份带条件的意向。"}
+{"name": "Recheck.Inquiry.Assurance.seeingTheOtherKnows", "back": "若两份意向分别是共同知识，双方知道双方知道这两份意向这件事也是共同知识。", "limit": "先合并两份意向，再将相互知晓展开两层。"}
 {"name": "Recheck.Inquiry.Questions.advantageous", "back": "若事件有实例，则在只保留该事件成立的各列时，押它发生的选择弱支配押它不发生的选择。", "limit": "按事先给出的二值赌注计算，非空保证至少一列严格胜出。"}
 {"name": "Recheck.Inquiry.Questions.anisaIntersection", "back": "把蓝真列作为给定题的表，以红真列为当前题的表，询问报蓝真是否逐列最优。蓝真满足 Given，却不满足 RCQ。把当前表限于蓝真列后，报蓝真逐列最优。", "limit": "加进日期正确时保留红句为真的原有限定。"}
 {"name": "Recheck.Inquiry.Questions.coinCases", "back": "在给定的掷币表上，B 蕴涵 C 这件事满足 Given 却不满足 RCQ，C 本身也满足 Given 却不满足 RCQ。", "limit": "B 指至少一次正面，C 指首掷以后至少一次正面。"}
@@ -188,8 +188,8 @@
 {"name": "Recheck.Inquiry.Speech.after", "back": "得知后还有发言，恰在得知的时刻严格早于末句时。", "limit": "只把严格在得知以后说出的话记作继续。"}
 {"name": "Recheck.Inquiry.Speech.lastWord", "back": "若得知消息与末句同一时刻，发言和已知消息有重叠，得知后却没有继续发言。", "limit": "两个条件在共同端点处分开。"}
 {"name": "Recheck.Inquiry.Speech.overlap", "back": "发言同已知消息的时间有重叠，恰在得知时刻不晚于末句时刻时。", "limit": "从零开始一直发言，得知后消息一直有效。"}
-{"name": "Recheck.Inquiry.Speech.reversed", "back": "规定投入记录 p 和第一种识别记录都只在时刻 1 成立，第二种只在时刻 0 成立。投入和第二种识别各自出现过，二者不重叠，投入和第一种却有重叠。每次第二种识别都早于每次第一种。", "limit": "名称 later 在此没有带来时间先后的规定。"}
-{"name": "Recheck.Inquiry.Speech.sameSpeech", "back": "任给通过时刻，把发言结束定在两步以后。若当即得知，后来还有发言。另可取两个不早于通过的得知时刻 a、b，使在 a 得知后仍继续，在 b 得知后不继续且发言与已知消息也无重叠。", "limit": "固定事件和末句的时刻，只改变听到消息的时刻。"}
+{"name": "Recheck.Inquiry.Speech.awareInTheSpeech", "back": "若发言者得知议案已经通过，一直记得这一点，得知后还继续为议案发言，那么他在发言中有知道结果的时刻。", "limit": "沿用第 4071 项，只取同时发言与知情。时刻仍按同一段发言中的先后来记。"}
+{"name": "Recheck.Inquiry.Speech.passedAndLearned", "back": "若发言人得知议案通过的时刻不早于表决，得知后又有发言，那么议案通过后仍有发言，且发言与知情在时间上有重合。", "limit": "在末句以前一直发言，得知以后一直知道。表决和知情的顺序由得知的内容给出。"}
 {"name": "Recheck.Inquiry.Uptake.direction", "back": "假定行动者能按自己的读法认出自己做的事，且对所用表现，预想的解读与对方实际的解读相合。另有两种不同的行动，其目光朝向相同。则对方能认出每种行动，且无从单凭朝向把这些读法一一给出。", "limit": "联用第 3982、3994 项。对预期的准确性和辨识范围所作的限定是推演的条件。"}
 {"name": "Recheck.Inquiry.Uptake.firstNotice", "back": "看出对方把我的目光当成盯视，或确在盯着他看，都要求已注意到他。若在 n 才第一次注意到他，当时就看出他的这种理解，那么我在 n 也是第一次看出这一点，此前从未盯着他看。", "limit": "自然数只记这次相遇的先后。第 69 页写的是当事人想要传达的经过。目光曾落在这个位置仍可早于 n。"}
 {"name": "Recheck.Inquiry.Uptake.invited", "back": "若应邀看去有别于盯视，且尚未排除的解释中有应邀看去的情形，就有一种尚未排除的解释，在其中这一眼应邀而来，因而不算盯视。", "limit": "第 69 页先说当事人可能觉得自己仿佛曾主动求得注意。将应邀看去保留为可能是这里明说的条件。"}

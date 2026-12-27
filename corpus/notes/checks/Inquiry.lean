@@ -3,7 +3,7 @@ import PhilosophyLean.RelativityBooks
 /-!
 # 维勒曼的交往条件与韦瑟森的决策表
 
-见 ../Inquiry.md。前半分别续检地点、行动图式、逐层信心。
+见 ../Inquiry.md。前半分别续检地点、目光、行人的共同意向和对彼此意向的知晓。
 后半沿用 Given 和 RCQ，把每道题的条件答复限定为在该题原表上加条件。
 -/
 namespace Recheck.Inquiry
@@ -76,120 +76,59 @@ namespace Assurance
 
 open PhilosophyLean.Velleman.Doables
 open PhilosophyLean.Velleman.Sociality
+open PhilosophyLean.Velleman.Agency
 open PhilosophyLean.Velleman.Confidence
-open Scene
 
-/-- 第四章书页 69–70。把高于一半的门槛写成赔率 k 比 1。
-沿用第 4009 项，若权数固定，则已有一道门槛使街上的第二层失败。 -/
-theorem fixedWeights (d : Nat) (positive : 0 < d) :
-    (∃ k, 1 < k ∧ ¬ layer k d 2 street) ∧
-    ¬ (∀ k, 1 < k → ∀ n, layer k d n street) := by
-  have high : 1 < d + 2 := by omega
-  have fails : ¬ layer (d + 2) d 2 street := by
-    intro h
-    have := (exactThreshold (d + 2) d high positive).1.mp h
-    omega
-  exact ⟨⟨d + 2, high, fails⟩, fun h => fails (h _ high 2)⟩
+variable {W : Type} (r : Bool → W → W → Prop)
 
-variable {W : Type}
+/-- IV, p. 70. A pedestrian’s intention includes the other’s
+    similarly conditional intention. -/
+theorem eachDependsOnTheOther {I : Type} (aim : I → Prop) (condition : I → I → Prop)
+    (a b : I) (left : aim a) (right : aim b)
+    (first : condition a b) (second : condition b a) :
+    ∀ i, i = a ∨ i = b → ∃ j, aim j ∧ condition i j ∧ ∃ k, k = i ∧ condition j k := by
+  intro i part
+  obtain ⟨j, goal, forward, back⟩ :=
+    leavingOneAnotherAlone I aim condition a b left right first second i part
+  exact ⟨j, goal, forward, i, rfl, back⟩
 
-/-- 一次固定的赋权。每位观察者在每个位置有自己的上界。
-反例的总重为零当且仅当此人从该处达不到任何反例。 -/
-structure Weights (r : Bool → W → W → Prop) where
-  mass : Bool → W → (W → Prop) → Nat
-  cap : Bool → W → Nat
-  bound : ∀ i x p, mass i x p ≤ cap i x
-  support : ∀ i x (p : W → Prop), mass i x (fun y => ¬ p y) = 0 ↔ ∀ y, r i x y → p y
-
-variable {r : Bool → W → W → Prop}
-
-def stage (m : Weights r) (p : W → Prop) (k : Nat) : Nat → W → Prop
-  | 0, x => p x
-  | n+1, x => p x ∧ ∀ i, k * m.mass i x (fun y => ¬ stage m p k n y) ≤
-      m.mass i x (stage m p k n)
-
-/-- 允许每一层另取足够高的门槛。超过该点可给的总权数时，任何一个
-有正权的反例都会使检验失败。 -/
-theorem depthFromOdds (m : Weights r) (p : W → Prop) (n : Nat) (x : W)
-    (high : ∀ lower, ∃ k, lower ≤ k ∧ stage m p k n x) :
-    depth r p n x := by
-  induction n generalizing x with
-  | zero =>
-    obtain ⟨k, _, hx⟩ := high 0
-    exact hx
-  | succ n ih =>
-    obtain ⟨k, _, hx⟩ := high 0
-    refine ⟨hx.1, ?_⟩
-    intro i y edge
-    apply ih
-    intro lower
-    obtain ⟨j, hj, h⟩ := high (lower + m.cap i x + 1)
-    refine ⟨j, by omega, ?_⟩
-    have z : m.mass i x (fun w => ¬ stage m p j n w) = 0 := by
-      apply Nat.eq_zero_of_not_pos
-      intro pos
-      have tooMuch := Nat.mul_le_mul_left j (show 1 ≤ m.mass i x
-        (fun w => ¬ stage m p j n w) from pos)
-      have small := Nat.le_trans (h.2 i) (m.bound i x (stage m p j n))
-      rw [Nat.mul_one] at tooMuch
-      exact Nat.not_le_of_gt (show m.cap i x < j by omega) (Nat.le_trans tooMuch small)
-    exact (m.support i x _).mp z y edge
-
-theorem atAllOdds (m : Weights r) (p : W → Prop) (x : W) :
-    (∀ k, 1 < k → ∀ n, stage m p k n x) ↔ common r x p := by
+/-- IV, p. 69. The participants know about both intentions. -/
+theorem eachIntention (p q : W → Prop) (x : W) :
+    common r x (fun y => p y ∧ q y) ↔ common r x p ∧ common r x q := by
   constructor
-  · intro h
-    apply (all_depths r p x).mp
-    intro n
-    exact depthFromOdds m p n x (fun low => ⟨low + 2, by omega, h _ (by omega) n⟩)
-  · intro h k _ n
-    have atReachable : ∀ y, Reach r x y → stage m p k n y := by
-      induction n with
-      | zero => exact h
-      | succ n ih =>
-        intro y seen
-        refine ⟨h y seen, ?_⟩
-        intro i
-        have z := (m.support i y (stage m p k n)).mpr
-          (fun w edge => ih w (.step i seen edge))
-        rw [z, Nat.mul_zero]
-        exact Nat.zero_le _
-    exact atReachable x .here
+  · exact fun h => ⟨fun y path => (h y path).1, fun y path => (h y path).2⟩
+  · exact fun h y path => ⟨h.1 y path, h.2 y path⟩
 
-/-- 在原来的街上、门口、聚会三处，固定的正 d 给出上述赋权。 -/
-noncomputable def streetWeights (d : Nat) (pos : 0 < d) :
-    Weights indistinguishable where
-  mass := weight d
-  cap _ _ := d + 2
-  bound := by
-    intro i x p
-    dsimp only [weight]
-    split <;> split <;> split <;> omega
-  support := by
-    intro i x p
-    have ne := Nat.ne_of_gt pos
-    simp [weight, Nat.add_eq_zero_iff, ne, indistinguishable]
-    constructor
-    · rintro ⟨⟨hs, hd⟩, hg⟩ y
-      cases y with
-      | street => exact hs
-      | doorway => exact hd
-      | gathering => exact hg
-    · intro h
-      exact ⟨⟨h street, h doorway⟩, h gathering⟩
+/-- IV, p. 69. The continuation of the sequence of mutual knowledge. -/
+theorem knownAlongTheWay (p : W → Prop) (x : W) (h : common r x p) :
+    common r x (fun y => common r y p) := by
+  intro y first z rest
+  apply h
+  induction rest with
+  | here => exact first
+  | step i _ e ih => exact .step i ih e
 
-theorem sameLayers (k d : Nat) (pos : 0 < d) (n : Nat) :
-    stage (streetWeights d pos) shared k n = layer k d n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    funext x
-    rw [stage, ih]
-    rfl
+/-- IV, pp. 69–70. At each step both know that both know. -/
+theorem seeingTheOtherKnows (p q : W → Prop) (x : W)
+    (one : common r x p) (other : common r x q) :
+    common r x (fun y => everyone r y (fun z => everyone r z (fun t => p t ∧ q t))) := by
+  have both := (eachIntention r p q x).mpr ⟨one, other⟩
+  intro y path
+  exact knowingThatTheOtherKnows W r y _ (knownAlongTheWay r _ x both y path)
 
-theorem commonAtThreeScenes (d : Nat) (pos : 0 < d) (x : Scene) :
-    (∀ k, 1 < k → ∀ n, layer k d n x) ↔ common indistinguishable x shared := by
-  simpa only [sameLayers] using atAllOdds (streetWeights d pos) shared x
+/-- IV, p. 70. Keep vindication and the need for shared action concepts
+    explicit when spelling out what both participants know. -/
+theorem pedestriansOnTheStreet (p q shared grounded vindicated : W → Prop) (x : W)
+    (account : ∀ y, grounded y → vindicated y → common r y (fun z => p z ∧ q z))
+    (uses : ∀ y, (p y ∧ q y) → shared y)
+    (trust : grounded x) (confirmed : vindicated x) :
+    common r x p ∧ common r x q ∧ common r x shared ∧
+      everyone r x (fun y => everyone r y shared) := by
+  have paired := sharingTheClassification W r x (fun y => p y ∧ q y)
+    shared grounded vindicated account uses trust confirmed
+  have both := (eachIntention r p q x).mp ((all_depths r _ x).mp paired.1)
+  have kinds := (all_depths r shared x).mp paired.2
+  exact ⟨both.1, both.2, kinds, knowingThatTheOtherKnows W r x shared kinds⟩
 
 end Assurance
 
@@ -381,22 +320,14 @@ namespace Speech
 
 open PhilosophyLean.Velleman.Seriousness
 
-/- 第七章 120–122 页。4071 只涉及重叠。即使把两种认出记录的
-首次出现强行倒置，也可能满足该式中全部条件。 -/
-theorem reversed :
-    let p := fun t : Nat => t = 1
-    let first := fun t : Nat => t = 1
-    let later := fun t : Nat => t = 0
-    (∃ t, p t) ∧ (∃ t, later t) ∧ ¬collision p later ∧ collision p first ∧
-      ∀ i j, first i → later j → j < i := by
-  refine ⟨⟨1,rfl⟩, ⟨0,rfl⟩, ?_, ⟨1,rfl,rfl⟩, ?_⟩
-  · rintro ⟨t,e,f⟩
-    exact Nat.one_ne_zero (e.symm.trans f)
-  · intro i j h k
-    change i = 1 at h
-    change j = 0 at k
-    rw [h,k]
-    exact Nat.zero_lt_one
+/-- VII, pp. 121–122. The speaker has learned of the vote, keeps that
+    knowledge and still speaks in favour of the motion. -/
+theorem awareInTheSpeech (says knows : Nat → Prop) (learn : Nat)
+    (heard : knows learn)
+    (remembers : ∀ t u, t < u → knows t → knows u)
+    (speaksOn : ∃ t, learn < t ∧ says t) : collision says knows := by
+  obtain ⟨t, _, spoken, aware⟩ := stillSpeakingAware says knows learn heard remembers speaksOn
+  exact ⟨t, spoken, aware⟩
 
 /-- 讲话从零开始，最后一句说在 last，得知的消息持续有效。 -/
 def speaking (last t : Nat) := t ≤ last
@@ -423,18 +354,16 @@ theorem lastWord (t : Nat) :
     collision (speaking t) (aware t) ∧ ¬continues t t :=
   ⟨(overlap t t).mpr (Nat.le_refl t), fun h => Nat.lt_irrefl t ((after t t).mp h)⟩
 
-/-- 记录到提案已通过并且一直发言，只在补上何时得知后才能作此区分。 -/
-theorem sameSpeech (passed : Nat) :
-    let last := passed + 2
-    continues last passed ∧
-    (∃ a b, passed ≤ a ∧ passed ≤ b ∧
-      continues last a ∧ ¬continues last b ∧ ¬collision (speaking last) (aware b)) := by
-  have c : continues (passed + 2) passed :=
-    (after _ _).mpr (Nat.lt_succ_of_le (Nat.le_succ passed))
-  have h : passed + 2 < passed + 3 := Nat.lt_succ_self _
-  refine ⟨c, passed, passed+3, Nat.le_refl _, Nat.le_of_lt (Nat.lt_trans ((after _ _).mp c) h),
-    c, fun k => Nat.lt_asymm h ((after _ _).mp k), ?_⟩
-  exact fun k => Nat.not_le_of_gt h ((overlap _ _).mp k)
+/-- The speaker learns the result no earlier than the vote. Speech
+    after learning it is also speech after the vote. -/
+theorem passedAndLearned (last learn passed : Nat) (order : passed ≤ learn)
+    (speaksOn : continues last learn) :
+    continues last passed ∧ collision (speaking last) (aware learn) := by
+  refine ⟨(after last passed).mpr (Nat.lt_of_le_of_lt order ((after last learn).mp speaksOn)), ?_⟩
+  apply awareInTheSpeech (speaking last) (aware learn) learn (Nat.le_refl _)
+  · exact fun _ _ earlier fromLearn => Nat.le_trans fromLearn (Nat.le_of_lt earlier)
+  · obtain ⟨t, speaks, later⟩ := speaksOn
+    exact ⟨t, later, speaks⟩
 
 end Speech
 

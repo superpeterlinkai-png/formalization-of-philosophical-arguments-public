@@ -14,7 +14,7 @@
 
 ### 1156
 
-推论　[`later_understanding`](../../PhilosophyLean/HegelSpiritRight.lean#L521)
+推论　[`later_understanding`](../../PhilosophyLean/HegelSpiritRight.lean#L630)
 
 假定各项不早于形成时才被把握。若把握甲还早于乙形成，则甲先于乙形成，也先于乙被把握。
 
@@ -34,7 +34,7 @@
 
 ### 1157
 
-推论　[`changed_circumstances`](../../PhilosophyLean/HegelSpiritRight.lean#L1267)
+推论　[`changed_circumstances`](../../PhilosophyLean/HegelSpiritRight.lean#L1376)
 
 若昔日所做确有一项当时需要，今日这些事却都不再需要它做，则只凭它做过什么，不能总判断有没有需要它的这类根据。
 
@@ -54,7 +54,7 @@
 
 ### 1158
 
-概念与条件　[`remains_itself`](../../PhilosophyLean/HegelSpiritRight.lean#L536)
+概念与条件　[`remains_itself`](../../PhilosophyLean/HegelSpiritRight.lean#L645)
 
 把意志现有内容撤掉再给定一项，主体仍同前，内容已异于撤空状态，再撤空则同第一次相同。
 
@@ -66,7 +66,7 @@
 
 ### 1159
 
-概念与条件　[`free_determinations`](../../PhilosophyLean/HegelSpiritRight.lean#L555)
+概念与条件　[`free_determinations`](../../PhilosophyLean/HegelSpiritRight.lean#L664)
 
 从某人没有特定内容的状态可到达的，恰是主体仍为此人且若有内容便可由他设定的状态。
 
@@ -78,7 +78,7 @@
 
 ### 1160
 
-推论　[`empty_freedom`](../../PhilosophyLean/HegelSpiritRight.lean#L1278)
+推论　[`empty_freedom`](../../PhilosophyLean/HegelSpiritRight.lean#L1387)
 
 若目标的每一种实现都要有某项确定组织，就无从既实现目标又不容任何组织。
 
@@ -90,7 +90,7 @@
 
 ### 1161
 
-概念与条件　[`freely_recovered`](../../PhilosophyLean/HegelSpiritRight.lean#L578)
+概念与条件　[`freely_recovered`](../../PhilosophyLean/HegelSpiritRight.lean#L687)
 
 从原状态和撤空后能到达的范围完全相同，恰好当原有内容若存在就可由自己设定。
 
@@ -102,7 +102,7 @@
 
 ### 1162
 
-推论　[`imposed_content`](../../PhilosophyLean/HegelSpiritRight.lean#L588)
+推论　[`imposed_content`](../../PhilosophyLean/HegelSpiritRight.lean#L697)
 
 若给到一人的内容不能由他自己设定，则撤空后主体仍是他，却不能由撤空状态重新得到原状态。
 
@@ -114,7 +114,7 @@
 
 ### 1163
 
-推论　[`willing_as_mediation`](../../PhilosophyLean/HegelSpiritRight.lean#L596)
+推论　[`willing_as_mediation`](../../PhilosophyLean/HegelSpiritRight.lean#L705)
 
 若一项内容可自设，则凡从空位起并随意志活动封闭的每个范围都包含的状态，恰是从已设该项可达者。空位还可到达不同状态，且单看末态判不出含末态在内的整个历程中是否出现过该规定。
 
@@ -136,7 +136,7 @@
 
 ### 1164
 
-推论　[`first_means`](../../PhilosophyLean/HegelSpiritRight.lean#L1302)
+推论　[`first_means`](../../PhilosophyLean/HegelSpiritRight.lean#L1411)
 
 若由起点可达终点，则两点相同，或能从起点走一步后再达终点。
 
@@ -148,7 +148,7 @@
 
 ### 1165
 
-推论　[`assemble`](../../PhilosophyLean/HegelSpiritRight.lean#L1315)
+推论　[`assemble`](../../PhilosophyLean/HegelSpiritRight.lean#L1424)
 
 若在每一状态对目标每项都能走一步取得且不丢失目标中已成立的项，则从任一起点可达一个满足任给目标子清单的状态。
 
@@ -160,7 +160,7 @@
 
 ### 1166
 
-推论　[`subjective_to_objective`](../../PhilosophyLean/HegelSpiritRight.lean#L1332)
+推论　[`subjective_to_objective`](../../PhilosophyLean/HegelSpiritRight.lean#L1441)
 
 若主体能由未定目的进到自定清单，初始状态尚未满足它，且对他能设的每份清单、任一出发状态、单上任一项目，都可用一步行动取得该项并保留单上已有各项，就能从初始状态实际使用一次手段，再经零步或有限多步行动使原定清单得到满足。
 
@@ -172,7 +172,7 @@
 
 ### 1167
 
-反例　[`separate_means_fail`](../../PhilosophyLean/HegelSpiritRight.lean#L1354)
+反例　[`separate_means_fail`](../../PhilosophyLean/HegelSpiritRight.lean#L1463)
 
 两灯全亮可以是可设目标，也有全亮的状态。任意时候每盏灯各能点亮，从全暗起仍可能不能使两灯同亮。
 
@@ -192,7 +192,7 @@
 
 ### 1168
 
-概念与条件　[`one_offer_suffices`](../../PhilosophyLean/HegelSpiritRight.lean#L1890)
+概念与条件　[`one_offer_suffices`](../../PhilosophyLean/HegelSpiritRight.lean#L1999)
 
 把各期备选合在一起后能从空位决定这一项，恰好当有一期单凭那期备选就能决定它。
 
@@ -204,7 +204,7 @@
 
 ### 1169
 
-反例　[`unbounded_replacement`](../../PhilosophyLean/HegelSpiritRight.lean#L1911)
+反例　[`unbounded_replacement`](../../PhilosophyLean/HegelSpiritRight.lean#L2020)
 
 每期旧选项都保留且再添一项。新项前期从空位不可达，后期从任一状态都可达。即使汇集全部时期，仍不能从空位决定以自身为目的的另一个值。
 
@@ -216,7 +216,7 @@
 
 ### 1170
 
-推论　[`origin_not_read_off_choice`](../../PhilosophyLean/HegelSpiritRight.lean#L1937)
+推论　[`origin_not_read_off_choice`](../../PhilosophyLean/HegelSpiritRight.lean#L2046)
 
 若某人可选一项，则在该选择表中他能达到相应决断。仅凭同一份可选范围却不能判断在变动的自设关系下他能否自行达到这一项。
 
@@ -228,7 +228,7 @@
 
 ### 1171
 
-推论　[`arbitrary_choice_limit`](../../PhilosophyLean/HegelSpiritRight.lean#L617)
+推论　[`arbitrary_choice_limit`](../../PhilosophyLean/HegelSpiritRight.lean#L726)
 
 若自由这一内容根本不在所给选项里，选择任一已给项都不能与设定自由得到同一意志状态。
 
@@ -248,7 +248,7 @@
 
 ### 1172
 
-推论　[`rival_measures`](../../PhilosophyLean/HegelSpiritRight.lean#L1958)
+推论　[`rival_measures`](../../PhilosophyLean/HegelSpiritRight.lean#L2067)
 
 若两项冲动各有许可的满足者而无共同满足者，则给前者较大权重时前者的满足者最优，倒换权重后后者的满足者最优，没有两表共同最优者。
 
@@ -268,7 +268,7 @@
 
 ### 1173
 
-反例　[`execution_varies`](../../PhilosophyLean/HegelSpiritRight.lean#L1989)
+反例　[`execution_varies`](../../PhilosophyLean/HegelSpiritRight.lean#L2098)
 
 同一位主体能设两灯同亮的目标。若手段可一同点亮就能从全暗执行，若只能一亮一灭则不能。
 
@@ -280,7 +280,7 @@
 
 ### 1174
 
-推论　[`preserve_self_determination`](../../PhilosophyLean/HegelSpiritRight.lean#L2002)
+推论　[`preserve_self_determination`](../../PhilosophyLean/HegelSpiritRight.lean#L2111)
 
 若主体按原则能定的内容恰由有限清单列尽，且可逐项取得相应能力并保留已具的各项，则由任一处可达一处，凡按原则能作的意志规定在此都有能力做到。
 
@@ -300,7 +300,7 @@
 
 ### 1175
 
-反例　[`formation_order`](../../PhilosophyLean/HegelSpiritRight.lean#L2023)
+反例　[`formation_order`](../../PhilosophyLean/HegelSpiritRight.lean#L2132)
 
 可以每项都在形成时或以后才被把握，甲先被把握，乙却先形成，且甲的把握没有早到乙形成之前。
 
@@ -320,7 +320,7 @@
 
 ### 1176
 
-概念与条件　[`remove_particular_purposes`](../../PhilosophyLean/HegelSpiritRight.lean#L2047)
+概念与条件　[`remove_particular_purposes`](../../PhilosophyLean/HegelSpiritRight.lean#L2156)
 
 一种判断在彼此可达的意志状态间不变，恰好当在内容可自设的状态上仅凭主体就能判定它。
 
@@ -332,7 +332,7 @@
 
 ### 1177
 
-反例　[`status_difference`](../../PhilosophyLean/HegelSpiritRight.lean#L2079)
+反例　[`status_difference`](../../PhilosophyLean/HegelSpiritRight.lean#L2188)
 
 即使两位主体都能设同一内容，一种在彼此可达状态间不变的资格判断也能让其中一人合格、另一人不合格。
 
@@ -344,7 +344,7 @@
 
 ### 1178
 
-反例　[`simultaneous_renaming`](../../PhilosophyLean/HegelSpiritRight.lean#L2101)
+反例　[`simultaneous_renaming`](../../PhilosophyLean/HegelSpiritRight.lean#L2210)
 
 只许不害自己的规则能使每个人自己受保护，改写人的名字及受害记录仍相配，保护关系也对称。两个不同的人之间却无相互保护。
 
@@ -356,7 +356,7 @@
 
 ### 1179
 
-推论　[`greatest_permission`](../../PhilosophyLean/HegelSpiritRight.lean#L2126)
+推论　[`greatest_permission`](../../PhilosophyLean/HegelSpiritRight.lean#L2235)
 
 不许伤害任何人的规则既保护自己，亦容固定行动者后对调各受害位置。凡同时符合这两点的规则所许情形都在它以内，并使人人互受保护。
 
@@ -376,7 +376,7 @@
 
 ### 1180
 
-概念与条件　[`noninjury_of_title`](../../PhilosophyLean/HegelSpiritRight.lean#L2145)
+概念与条件　[`noninjury_of_title`](../../PhilosophyLean/HegelSpiritRight.lean#L2254)
 
 就给定行为人看，没有人受此种侵害，恰好当未获同意的每一他人旧权属都保留。
 
@@ -388,7 +388,7 @@
 
 ### 1181
 
-推论　[`distinct_possibilities`](../../PhilosophyLean/HegelSpiritRight.lean#L2155)
+推论　[`distinct_possibilities`](../../PhilosophyLean/HegelSpiritRight.lean#L2264)
 
 若物无主且表示可见，每位主体都可保持现状或各自以自己的意志取得而不犯这项禁令。两个不同的人却不能在同一个记录里各有该物的单独权属。
 
@@ -400,7 +400,7 @@
 
 ### 1182
 
-推论　[`owner_consent`](../../PhilosophyLean/HegelSpiritRight.lean#L2178)
+推论　[`owner_consent`](../../PhilosophyLean/HegelSpiritRight.lean#L2287)
 
 若卖方确有权属且异于买方，则把权属换到买方名下对买方而言不构成所说侵害，恰好当卖方同意。有效的契约满足这个条件。
 
@@ -412,7 +412,7 @@
 
 ### 1183
 
-反例　[`common_will_needed`](../../PhilosophyLean/HegelSpiritRight.lean#L2200)
+反例　[`common_will_needed`](../../PhilosophyLean/HegelSpiritRight.lean#L2309)
 
 对两个不同的人，只有卖方同意时可不侵害其旧权属，试写入的结果又与双方同意时一样，单方情形却无有效转让，双方情形可有效。
 
@@ -424,7 +424,7 @@
 
 ### 1184
 
-反例　[`same_debtor`](../../PhilosophyLean/HegelSpiritRight.lean#L2218)
+反例　[`same_debtor`](../../PhilosophyLean/HegelSpiritRight.lean#L2327)
 
 同一债务人若涉及两件有别的给付，单凭债务人不能判断所涉是否第一件，也不能说这两件都等于第一件。
 
@@ -444,7 +444,7 @@
 
 ### 1185
 
-推论　[`outward_difference`](../../PhilosophyLean/HegelSpiritRight.lean#L2242)
+推论　[`outward_difference`](../../PhilosophyLean/HegelSpiritRight.lean#L2351)
 
 若可凭外部记录判断是否意欲某一内容，则由撤空状态设定它时，主体虽未变，外部至少有一项记录得有差别。
 
@@ -456,7 +456,7 @@
 
 ### 1186
 
-反例　[`public_without_property`](../../PhilosophyLean/HegelSpiritRight.lean#L2258)
+反例　[`public_without_property`](../../PhilosophyLean/HegelSpiritRight.lean#L2367)
 
 可把每项意志内容都表示出来，各状态的权属却全都空着，任意两状态间也都不伤及原有他人权属。
 
@@ -468,7 +468,7 @@
 
 ### 1187
 
-例证　[`one_performance`](../../PhilosophyLean/HegelSpiritRight.lean#L2269)
+例证　[`one_performance`](../../PhilosophyLean/HegelSpiritRight.lean#L2378)
 
 若同一人有两种不同给付，要问交的是不是第一种，可凭给付项判断，单凭人不能判断，两种也不能混同。
 
@@ -480,7 +480,7 @@
 
 ### 1188
 
-推论　[`protected_even_without_command`](../../PhilosophyLean/HegelSpiritRight.lean#L2278)
+推论　[`protected_even_without_command`](../../PhilosophyLean/HegelSpiritRight.lean#L2387)
 
 若规则既保护每个人自己又许固定行为人、交换受害人，而某种处分许可一旦成立就容许伤及被处分者，则该处分不能获准。
 
@@ -500,7 +500,7 @@
 
 ### 1189
 
-例证　[`equal_capacity_unequal_shares`](../../PhilosophyLean/HegelSpiritRight.lean#L2291)
+例证　[`equal_capacity_unequal_shares`](../../PhilosophyLean/HegelSpiritRight.lean#L2400)
 
 两人对四件无主物各有取得资格，逐件的分配也合此资格，两人均有所得。其中一人只得一件，另一人至少得两件。
 
@@ -512,7 +512,7 @@
 
 ### 1190
 
-例证　[`private_and_shared`](../../PhilosophyLean/HegelSpiritRight.lean#L2309)
+例证　[`private_and_shared`](../../PhilosophyLean/HegelSpiritRight.lean#L2418)
 
 给定一名家庭成员，可以有一份记录使他享有家庭财产中的份而不为个人独有，又有一份记录归他个人独有。
 
@@ -532,7 +532,7 @@
 
 ### 1191
 
-推论　[`bodily_condition`](../../PhilosophyLean/HegelSpiritRight.lean#L2321)
+推论　[`bodily_condition`](../../PhilosophyLean/HegelSpiritRight.lean#L2430)
 
 若行使任何能力都需具身，原能做一事、后来不再具身，而两处意向记载相同，则后来无一事可做，且凭这份意向不能判断原先那事能否做。
 
@@ -552,7 +552,7 @@
 
 ### 1192
 
-推论　[`first_possession`](../../PhilosophyLean/HegelSpiritRight.lean#L2338)
+推论　[`first_possession`](../../PhilosophyLean/HegelSpiritRight.lean#L2447)
 
 若起初权属已归一人，沿本处所许的占有步骤走任意有限次，权属仍是他的，谁都不能再当无主物初次取得。
 
@@ -564,7 +564,7 @@
 
 ### 1193
 
-例证　[`control_can_change`](../../PhilosophyLean/HegelSpiritRight.lean#L2351)
+例证　[`control_can_change`](../../PhilosophyLean/HegelSpiritRight.lean#L2460)
 
 两人不同时，可从无人持有也无主的状态走到物在乙手而权属在甲的状态，此时依然不能再当无主物取得。
 
@@ -576,7 +576,7 @@
 
 ### 1194
 
-概念与条件　[`notice_test`](../../PhilosophyLean/HegelSpiritRight.lean#L2368)
+概念与条件　[`notice_test`](../../PhilosophyLean/HegelSpiritRight.lean#L2477)
 
 一项标记能判断权属人是否任给的某人以及各物是否落在范围内，恰好当同记号总同人且逐物范围相同。
 
@@ -588,7 +588,7 @@
 
 ### 1195
 
-反例　[`disputed_extent`](../../PhilosophyLean/HegelSpiritRight.lean#L2382)
+反例　[`disputed_extent`](../../PhilosophyLean/HegelSpiritRight.lean#L2491)
 
 可使标记始终指同一人，对谁是该人足以判定，却因有一块地时而在内时而在外而不能完成范围公示。
 
@@ -608,7 +608,7 @@
 
 ### 1196
 
-推论　[`reversion`](../../PhilosophyLean/HegelSpiritRight.lean#L2396)
+推论　[`reversion`](../../PhilosophyLean/HegelSpiritRight.lean#L2505)
 
 若每一时点每种使用只能归一人，期限前全归甲，则不同的乙若有任何使用，其时不早于届期，且甲并未包揽一切时间的一切使用。
 
@@ -620,7 +620,7 @@
 
 ### 1197
 
-推论　[`entire_use`](../../PhilosophyLean/HegelSpiritRight.lean#L2408)
+推论　[`entire_use`](../../PhilosophyLean/HegelSpiritRight.lean#L2517)
 
 若使用逐项排他且全归甲，所有人必有至少一项使用，且确有所有人，那么恰好甲是所有人。
 
@@ -632,7 +632,7 @@
 
 ### 1198
 
-反例　[`empty_title`](../../PhilosophyLean/HegelSpiritRight.lean#L2420)
+反例　[`empty_title`](../../PhilosophyLean/HegelSpiritRight.lean#L2529)
 
 任取相异的甲乙。可使使用权排他，甲享有唯一一项使用权而没有名义权属，乙有名义权属却无一项使用权。
 
@@ -652,7 +652,7 @@
 
 ### 1199
 
-反例　[`comparison_needs_scale`](../../PhilosophyLean/HegelSpiritRight.lean#L2432)
+反例　[`comparison_needs_scale`](../../PhilosophyLean/HegelSpiritRight.lean#L2541)
 
 两个尺度都保持同类物数量的次序，却能把两类各一单位排成相反高低。
 
@@ -664,7 +664,7 @@
 
 ### 1200
 
-反例　[`disuse`](../../PhilosophyLean/HegelSpiritRight.lean#L2448)
+反例　[`disuse`](../../PhilosophyLean/HegelSpiritRight.lean#L2557)
 
 任取相邻的 n 与 n 加一两个时刻。设始终没有使用，只有 n 时刻有标记。含两刻的时段能见意志表现，单看后一刻却见不到。另把标记全部撤去，让使用情况变化，也无法只凭后一刻的使用判定整段是否有使用。
 
@@ -684,7 +684,7 @@
 
 ### 1201
 
-推论　[`finite_terms`](../../PhilosophyLean/HegelSpiritRight.lean#L2472)
+推论　[`finite_terms`](../../PhilosophyLean/HegelSpiritRight.lean#L2581)
 
 若只列有限份让与且每份往后都有一刻起不再约束，则有一个共同时间，从此不再受这些让与中任何一份约束。
 
@@ -696,7 +696,7 @@
 
 ### 1202
 
-推论　[`finite_and_total`](../../PhilosophyLean/HegelSpiritRight.lean#L2487)
+推论　[`finite_and_total`](../../PhilosophyLean/HegelSpiritRight.lean#L2596)
 
 有限份终有届期的约束不能包尽总还有更晚工作时刻的活动。容许按自然数无限列约时，每份都到期仍可合起来覆盖一切时刻。
 
@@ -710,7 +710,7 @@
 
 ### 1203
 
-反例　[`bounded_life`](../../PhilosophyLean/HegelSpiritRight.lean#L2505)
+反例　[`bounded_life`](../../PhilosophyLean/HegelSpiritRight.lean#L2614)
 
 在只有两段的时间内，两份约定可以各自留一段不约束，合起来却无一段余下。
 
@@ -730,7 +730,7 @@
 
 ### 1204
 
-概念与条件　[`specimen_and_reproduction`](../../PhilosophyLean/HegelSpiritRight.lean#L2514)
+概念与条件　[`specimen_and_reproduction`](../../PhilosophyLean/HegelSpiritRight.lean#L2623)
 
 读者与作者为两人时，存在一套逐项独占的授权，单件使用都给读者、复制都给作者，恰好当两类活动没有重合。
 
@@ -742,7 +742,7 @@
 
 ### 1205
 
-推论　[`repetition`](../../PhilosophyLean/HegelSpiritRight.lean#L2534)
+推论　[`repetition`](../../PhilosophyLean/HegelSpiritRight.lean#L2643)
 
 若教学重述和仿写出现相同字句，所主张的那项资格或归属却一无一有，就不能仅按字句判这项差异。
 
@@ -762,7 +762,7 @@
 
 ### 1206
 
-例证　[`consent_and_recognition`](../../PhilosophyLean/HegelSpiritRight.lean#L2546)
+例证　[`consent_and_recognition`](../../PhilosophyLean/HegelSpiritRight.lean#L2655)
 
 若让与有效且双方有别，则可得到约定后的转让，能配上使双方互认的关系，也能配上只有一向承认而不满足互认契约的关系。
 
@@ -774,7 +774,7 @@
 
 ### 1207
 
-概念与条件　[`range_of_settlement`](../../PhilosophyLean/HegelSpiritRight.lean#L2678)
+概念与条件　[`range_of_settlement`](../../PhilosophyLean/HegelSpiritRight.lean#L2787)
 
 对不同且互认的两人，按给定提议办法可说定一物并使其改归乙，恰好当原属甲、甲愿给且乙愿取。
 
@@ -786,7 +786,7 @@
 
 ### 1208
 
-例证　[`distinct_wills`](../../PhilosophyLean/HegelSpiritRight.lean#L2695)
+例证　[`distinct_wills`](../../PhilosophyLean/HegelSpiritRight.lean#L2804)
 
 甲乙相异，且彼此承认。任给满足这一条件的承认关系，三物起初均由甲占有、归甲所有，都可以安排如下意愿。甲有愿给而乙不取的物，乙有愿取而甲不给的物。恰是第三物可以完成把权属从甲转给乙的手续。
 
@@ -798,7 +798,7 @@
 
 ### 1209
 
-反例　[`unanimity_and_scope`](../../PhilosophyLean/HegelSpiritRight.lean#L2718)
+反例　[`unanimity_and_scope`](../../PhilosophyLean/HegelSpiritRight.lean#L2827)
 
 任取彼此承认的甲乙，起初由甲占有并享有权属。可安排两段服务，各自都能说定，合起来人人都同意且已表达合意，却没有任何有效转让的结果。
 
@@ -818,7 +818,7 @@
 
 ### 1210
 
-推论　[`barter`](../../PhilosophyLean/HegelSpiritRight.lean#L2746)
+推论　[`barter`](../../PhilosophyLean/HegelSpiritRight.lean#L2855)
 
 若同一对不同当事人就两物反向说定转让，则物必不同，各失原物权属并得对方原物。计入不变的其余财产后，人人总值保持恰好当两物等值。
 
@@ -830,7 +830,7 @@
 
 ### 1211
 
-概念与条件　[`loss_boundary`](../../PhilosophyLean/HegelSpiritRight.lean#L2779)
+概念与条件　[`loss_boundary`](../../PhilosophyLean/HegelSpiritRight.lean#L2888)
 
 让出和所得都以自然数计，损失超过让出价值一半，恰好当所得的两倍还小于让出值。若所得为正，恰好让出所得的两倍时双方已不等值，损失却未越界。这时再多让出一单位就越界。
 
@@ -850,7 +850,7 @@
 
 ### 1212
 
-推论　[`reversal_requires_recipient`](../../PhilosophyLean/HegelSpiritRight.lean#L2789)
+推论　[`reversal_requires_recipient`](../../PhilosophyLean/HegelSpiritRight.lean#L2898)
 
 若不同双方已说定且物仍在卖方手中，持有就与权属分开。无论此时还是交付后，卖方要恢复旧权属而不犯这项侵害，恰好须新权利人同意。
 
@@ -862,7 +862,7 @@
 
 ### 1213
 
-推论　[`no_first_installment`](../../PhilosophyLean/HegelSpiritRight.lean#L2818)
+推论　[`no_first_installment`](../../PhilosophyLean/HegelSpiritRight.lean#L2927)
 
 若起始不严格早于自己、先后传递、确有稍后时点且起始和任一稍后时点之间还可插入一点，则“严格晚于起始”可以有实例、往后持续、起始时不成立，却没有第一个成立点。
 
@@ -882,7 +882,7 @@
 
 ### 1214
 
-推论　[`security_and_surplus`](../../PhilosophyLean/HegelSpiritRight.lean#L2837)
+推论　[`security_and_surplus`](../../PhilosophyLean/HegelSpiritRight.lean#L2946)
 
 可将担保物价值分为清偿与余值，清偿不超债额且有余时债已满偿。任何这样的分法都清偿债额和物值中较小者，足额恰在物值不低于债额，余值为截零后的差且物值较高时才为正。
 
@@ -902,7 +902,7 @@
 
 ### 1215
 
-推论　[`compliance_after_stipulation`](../../PhilosophyLean/HegelSpiritRight.lean#L2865)
+推论　[`compliance_after_stipulation`](../../PhilosophyLean/HegelSpiritRight.lean#L2974)
 
 两人说定后物仍在卖方手中。从卖方未决定起，可经决定使物交到买方手里恰好当卖方可决定交付。权属总归买方，每一可达决断又可撤空，此种未决定的结果仍持有、权属分离。
 
@@ -922,7 +922,7 @@
 
 ### 1216
 
-例证　[`two_grounds`](../../PhilosophyLean/HegelSpiritRight.lean#L2900)
+例证　[`two_grounds`](../../PhilosophyLean/HegelSpiritRight.lean#L3009)
 
 对任意不同两人和一物，可先由甲取得并约定让与乙，物仍归甲持有而权属归乙。两人各有一据，照收双方主张却不能裁出权属。
 
@@ -934,7 +934,7 @@
 
 ### 1217
 
-反例　[`parties_alone_inconclusive`](../../PhilosophyLean/HegelSpiritRight.lean#L2913)
+反例　[`parties_alone_inconclusive`](../../PhilosophyLean/HegelSpiritRight.lean#L3022)
 
 可把取得和受让角色对换，两段历程有同一组主张者而权属不同。所以单凭主张人名单不能判物归不归乙。
 
@@ -954,7 +954,7 @@
 
 ### 1218
 
-反例　[`two_defects`](../../PhilosophyLean/HegelSpiritRight.lean#L2931)
+反例　[`two_defects`](../../PhilosophyLean/HegelSpiritRight.lean#L3040)
 
 若买卖双方相异且都同意，契约已声明，标的可让与，则在卖方同样持物的两种状态中，权属在卖方时可按约转让，原在买方时却不能由该卖方转让。任取一个所称价值，即使同时给出持有、权属、契约和这个数值，也不能总判准转让是否既有效又实际等值。
 
@@ -974,7 +974,7 @@
 
 ### 1219
 
-反例　[`withdrawal_and_action`](../../PhilosophyLean/HegelSpiritRight.lean#L2948)
+反例　[`withdrawal_and_action`](../../PhilosophyLean/HegelSpiritRight.lean#L3057)
 
 可让主体撤回并重新设定给定内容，却有一种处境什么都不能做。仅记同一意志状态读不出实际能否做这一件事。
 
@@ -986,7 +986,7 @@
 
 ### 1220
 
-推论　[`external_step`](../../PhilosophyLean/HegelSpiritRight.lean#L2964)
+推论　[`external_step`](../../PhilosophyLean/HegelSpiritRight.lean#L3073)
 
 若说定时物由卖方持有，后来沿一段过程到达不同的买方持有的状态，则途中至少有一次外在步骤改变了实际持有人。
 
@@ -998,7 +998,7 @@
 
 ### 1221
 
-例证　[`denial_and_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L3001)
+例证　[`denial_and_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L3110)
 
 可有两套许可，都不许第一件物归甲。较窄的否定仍许甲有别物，较广的否定使甲任何物都不能有而乙仍能有物。
 
@@ -1010,7 +1010,7 @@
 
 ### 1222
 
-推论　[`adjustment_or_return`](../../PhilosophyLean/HegelSpiritRight.lean#L2983)
+推论　[`adjustment_or_return`](../../PhilosophyLean/HegelSpiritRight.lean#L3092)
 
 保持权属，把持有人记为 a（也容许原来就是 a）。此后凡保持这一权属并使持有合于权属的记录，都等于按权属交付的结果。交付后恰好恢复原记录，当且仅当原记录中持有合于权属。
 
@@ -1022,7 +1022,7 @@
 
 ### 1223
 
-反例　[`value_replacement`](../../PhilosophyLean/HegelSpiritRight.lean#L3016)
+反例　[`value_replacement`](../../PhilosophyLean/HegelSpiritRight.lean#L3125)
 
 被毁之物已不在库存。两个都保持同类数量次序的尺度，一个可在库存中找到等值替代，另一个却找不到。
 
@@ -1042,7 +1042,7 @@
 
 ### 1224
 
-推论　[`effects_and_attribution`](../../PhilosophyLean/HegelSpiritRight.lean#L3031)
+推论　[`effects_and_attribution`](../../PhilosophyLean/HegelSpiritRight.lean#L3140)
 
 若所涉行为人与另一个人不同而效果记录一样，则仅凭效果判不出是不是此人，也不能对所有人由效果倒认是谁。
 
@@ -1054,7 +1054,7 @@
 
 ### 1225
 
-推论　[`inverse_application`](../../PhilosophyLean/HegelSpiritRight.lean#L3045)
+推论　[`inverse_application`](../../PhilosophyLean/HegelSpiritRight.lean#L3154)
 
 若关系在任意交换两个姓名后仍成立，甲对乙适用就可反过来。此外可有两条如此的规则均适用于不同的甲乙，却只有一条适用于甲对自己。
 
@@ -1066,7 +1066,7 @@
 
 ### 1226
 
-例证　[`two_best_approximations`](../../PhilosophyLean/HegelSpiritRight.lean#L3065)
+例证　[`two_best_approximations`](../../PhilosophyLean/HegelSpiritRight.lean#L3174)
 
 给定奇数目标而只许取偶数，无法恰好相等，左右相邻的两个不同偶数却都达最小差距。
 
@@ -1086,7 +1086,7 @@
 
 ### 1227
 
-推论　[`retaliation_cycle`](../../PhilosophyLean/HegelSpiritRight.lean#L3076)
+推论　[`retaliation_cycle`](../../PhilosophyLean/HegelSpiritRight.lean#L3185)
 
 给定不同双方间的侵害且每次都会产生反向侵害，则交替的每一段都有侵害，隔两次角色复原，头两次不同。也没有只按双方次序计的自然数等级能每次严格下降。
 
@@ -1098,7 +1098,7 @@
 
 ### 1228
 
-反例　[`judgment_and_self_relation`](../../PhilosophyLean/HegelSpiritRight.lean#L3099)
+反例　[`judgment_and_self_relation`](../../PhilosophyLean/HegelSpiritRight.lean#L3208)
 
 可以两套意愿范围都让人人以恢复各人的权利为目标，却只有一套让所论者以自身人格为目标。只看前一类目标不能判定后一类。
 
@@ -1118,7 +1118,7 @@
 
 ### 1229
 
-推论　[`initial_acquisition`](../../PhilosophyLean/HegelSpiritRight.lean#L640)
+推论　[`initial_acquisition`](../../PhilosophyLean/HegelSpiritRight.lean#L749)
 
 若原来无主且表示可见，则一个人定意取得给定物后可按初占规则得到它，权属归他，此后谁都不能对该状态再行初占。
 
@@ -1130,7 +1130,7 @@
 
 ### 1230
 
-推论　[`all_use`](../../PhilosophyLean/HegelSpiritRight.lean#L651)
+推论　[`all_use`](../../PhilosophyLean/HegelSpiritRight.lean#L760)
 
 若使用逐项排他，一人拥有全部使用而另一被指称者至少有一项使用，则两称呼必指同一人。
 
@@ -1142,7 +1142,7 @@
 
 ### 1231
 
-推论　[`limited_service`](../../PhilosophyLean/HegelSpiritRight.lean#L658)
+推论　[`limited_service`](../../PhilosophyLean/HegelSpiritRight.lean#L767)
 
 若有一项属人的活动而没有让出，就不能说该范围的一切都已让出。
 
@@ -1162,7 +1162,7 @@
 
 ### 1232
 
-推论　[`agreement_is_particular`](../../PhilosophyLean/HegelSpiritRight.lean#L682)
+推论　[`agreement_is_particular`](../../PhilosophyLean/HegelSpiritRight.lean#L791)
 
 若契约双方同意且已作声明，却有一人不同意，则这人不等于任一契约方，也并非所有人都同意。
 
@@ -1174,7 +1174,7 @@
 
 ### 1233
 
-推论　[`title_before_delivery`](../../PhilosophyLean/HegelSpiritRight.lean#L687)
+推论　[`title_before_delivery`](../../PhilosophyLean/HegelSpiritRight.lean#L796)
 
 若两位不同的人已作有效转让，原物在卖方手中，则权属已归买方而持有与之分离。随后交付不再变动权属，持有才归买方。
 
@@ -1186,7 +1186,7 @@
 
 ### 1234
 
-推论　[`competing_grounds`](../../PhilosophyLean/HegelSpiritRight.lean#L701)
+推论　[`competing_grounds`](../../PhilosophyLean/HegelSpiritRight.lean#L810)
 
 在这种已转让而未交付的情形，卖方、买方各能提出主张。原封接受有主张者的名单无法正好判给享有权属者。
 
@@ -1198,7 +1198,7 @@
 
 ### 1235
 
-推论　[`apparent_title`](../../PhilosophyLean/HegelSpiritRight.lean#L710)
+推论　[`apparent_title`](../../PhilosophyLean/HegelSpiritRight.lean#L819)
 
 若虽有合意声明、权属却在卖方以外的人名下，合意仍在却没有有效转让的结果。
 
@@ -1218,7 +1218,7 @@
 
 ### 1236
 
-推论　[`civil_repair`](../../PhilosophyLean/HegelSpiritRight.lean#L721)
+推论　[`civil_repair`](../../PhilosophyLean/HegelSpiritRight.lean#L830)
 
 若起先持有与权属一致，单改持有人后再按权属交付，会得到最初记录。
 
@@ -1230,7 +1230,7 @@
 
 ### 1237
 
-推论　[`repeated_revenge`](../../PhilosophyLean/HegelSpiritRight.lean#L734)
+推论　[`repeated_revenge`](../../PhilosophyLean/HegelSpiritRight.lean#L843)
 
 若已有一个方向的侵害，每项侵害反向也算侵害，则无论对调多少回，按那时的角色顺序仍有侵害关系。
 
@@ -1250,7 +1250,7 @@
 
 ### 1238
 
-概念与条件　[`adjudication_conditions`](../../PhilosophyLean/HegelSpiritRight.lean#L3255)
+概念与条件　[`adjudication_conditions`](../../PhilosophyLean/HegelSpiritRight.lean#L3364)
 
 本模型中能裁断，恰好须能以自身人格为目标、能以恢复任何人权利为目标，且相同可见资料总指向相同权属。
 
@@ -1262,7 +1262,7 @@
 
 ### 1239
 
-反例　[`two_limits`](../../PhilosophyLean/HegelSpiritRight.lean#L3283)
+反例　[`two_limits`](../../PhilosophyLean/HegelSpiritRight.lean#L3392)
 
 有两位不同的人和一件物时，可在一种能力表下凭权属裁断，换成仍可意愿恢复人人权利的另一表就不行。保留第一表而只给主张名单也不行。
 
@@ -1282,7 +1282,7 @@
 
 ### 1240
 
-推论　[`purpose_and_origin`](../../PhilosophyLean/HegelSpiritRight.lean#L3302)
+推论　[`purpose_and_origin`](../../PhilosophyLean/HegelSpiritRight.lean#L3411)
 
 若主体由未定目的进到自定清单 g，初始状态未满足 g，且对该主体能设的每份清单、每一出发状态、清单内每个项目，都有主体的一步行动能实现该项并保留单上已实现的各项，则有一份历程记载该主体从初始状态实行 g 且终态满足 g，单凭终态却不能判明历程是否出自这样的实行。
 
@@ -1296,7 +1296,7 @@
 
 ### 1241
 
-反例　[`delivery_and_approval`](../../PhilosophyLean/HegelSpiritRight.lean#L3321)
+反例　[`delivery_and_approval`](../../PhilosophyLean/HegelSpiritRight.lean#L3430)
 
 互认的双方可分别约定两段服务。把两段合起来，即使人人同意又见物在受让方手中，也可能没有一次合法转让经交付造成这种持有。
 
@@ -1308,7 +1308,7 @@
 
 ### 1242
 
-推论　[`abstention_and_performance`](../../PhilosophyLean/HegelSpiritRight.lean#L3337)
+推论　[`abstention_and_performance`](../../PhilosophyLean/HegelSpiritRight.lean#L3446)
 
 若说定后物仍留在不同于买方的卖方手中且他能决定交付，则每种备选决定都可保留他人权属，却既有可达决定使买方持物，也可撤空该决定而仍未交付。
 
@@ -1328,7 +1328,7 @@
 
 ### 1243
 
-例证　[`plural_conditions`](../../PhilosophyLean/HegelSpiritRight.lean#L3360)
+例证　[`plural_conditions`](../../PhilosophyLean/HegelSpiritRight.lean#L3469)
 
 只要有两个不同的条件，就能构造一件在条件全备时发生、独去任一项就不发生的事，故必要条件没有唯一的一项。
 
@@ -1340,7 +1340,7 @@
 
 ### 1244
 
-概念与条件　[`liability_for_things`](../../PhilosophyLean/HegelSpiritRight.lean#L3370)
+概念与条件　[`liability_for_things`](../../PhilosophyLean/HegelSpiritRight.lean#L3479)
 
 给定物归某人，若按归属、控制、受损三项相合计算负担，则对任意损害表，较前控制范围下须负担者都在后一范围也须负担，恰好当控制范围包含关系如此。
 
@@ -1352,7 +1352,7 @@
 
 ### 1245
 
-推论　[`what_was_known`](../../PhilosophyLean/HegelSpiritRight.lean#L3390)
+推论　[`what_was_known`](../../PhilosophyLean/HegelSpiritRight.lean#L3499)
 
 在实情列入可能情形时，对于已经发生且属固有的变化，若可归责则所需事实确实具备。不可归责恰好当某一未排除的情形里缺一项所需事实。
 
@@ -1364,7 +1364,7 @@
 
 ### 1246
 
-例证　[`circumstances_of_purchase`](../../PhilosophyLean/HegelSpiritRight.lean#L3409)
+例证　[`circumstances_of_purchase`](../../PhilosophyLean/HegelSpiritRight.lean#L3518)
 
 若买卖双方相异且都同意，契约已声明，标的可让渡、在卖方手中并归他所有，则有转让结果。把所需知道的事实限于能有效转让，保留权属相同的情形时可归责，仅保留持有相同的情形时却不可。
 
@@ -1376,7 +1376,7 @@
 
 ### 1247
 
-推论　[`external_intervention`](../../PhilosophyLean/HegelSpiritRight.lean#L3429)
+推论　[`external_intervention`](../../PhilosophyLean/HegelSpiritRight.lean#L3538)
 
 若从起点借内部或外来步骤可达某后果，单凭内部步骤却到不了，则有一外来步骤从内部可达处走到内部不可达处，余程仍能到该后果。
 
@@ -1388,7 +1388,7 @@
 
 ### 1248
 
-反例　[`consequences_alone`](../../PhilosophyLean/HegelSpiritRight.lean#L3448)
+反例　[`consequences_alone`](../../PhilosophyLean/HegelSpiritRight.lean#L3557)
 
 可以实际变化与所知内容在两案都相同，两案第一项都可归责，第二项却只有一案可归责。前两张记录不能判出这第二项。
 
@@ -1400,7 +1400,7 @@
 
 ### 1249
 
-推论　[`imputability_limits`](../../PhilosophyLean/HegelSpiritRight.lean#L752)
+推论　[`imputability_limits`](../../PhilosophyLean/HegelSpiritRight.lean#L861)
 
 若既有已经发生却非固有的变化，也有可归责的变化，则不能将每一变化尽归行动者，也不能一概排除归责。
 
@@ -1420,7 +1420,7 @@
 
 ### 1250
 
-概念与条件　[`scope_of_kind`](../../PhilosophyLean/HegelSpiritRight.lean#L3478)
+概念与条件　[`scope_of_kind`](../../PhilosophyLean/HegelSpiritRight.lean#L3587)
 
 若把懂得一类定义成其中至少有一项可归责，则凡已发生且固有的项目都能由懂得此类推出知道该项，恰好当这样的同类项目在是否知道上总相同。
 
@@ -1432,7 +1432,7 @@
 
 ### 1251
 
-反例　[`known_kind_variable_detail`](../../PhilosophyLean/HegelSpiritRight.lean#L3493)
+反例　[`known_kind_variable_detail`](../../PhilosophyLean/HegelSpiritRight.lean#L3602)
 
 可有两项都属于已发生的固有变化，归在同一个类，这一类按上述办法已懂得，却仍有一项不知、不能归责。
 
@@ -1444,7 +1444,7 @@
 
 ### 1252
 
-推论　[`intentional_kind`](../../PhilosophyLean/HegelSpiritRight.lean#L760)
+推论　[`intentional_kind`](../../PhilosophyLean/HegelSpiritRight.lean#L869)
 
 若预设凡已发生且固有的变化只要懂得其类便知道它，则同属已懂得的一类而已发生且固有的另一变化也可归责。
 
@@ -1464,7 +1464,7 @@
 
 ### 1253
 
-推论　[`further_ends`](../../PhilosophyLean/HegelSpiritRight.lean#L3512)
+推论　[`further_ends`](../../PhilosophyLean/HegelSpiritRight.lean#L3621)
 
 若从给定目的可达的每一目的都可通向下一目的，且每走一步某个自然数等级都严格上升，则任给自然数 n，都有可达目的的等级比起点至少高 n 级，因而可达等级没有共同上界。
 
@@ -1476,7 +1476,7 @@
 
 ### 1254
 
-反例　[`series_and_motive`](../../PhilosophyLean/HegelSpiritRight.lean#L3537)
+反例　[`series_and_motive`](../../PhilosophyLean/HegelSpiritRight.lean#L3646)
 
 可有两套行动方式。有回报时两者每次都做，撤去回报后第一种每次仍做，第二种每次都不做。仅凭有回报时的全部行动，判不出是否每逢有回报会做，无回报就不做。
 
@@ -1496,7 +1496,7 @@
 
 ### 1255
 
-反例　[`benefit_and_right`](../../PhilosophyLean/HegelSpiritRight.lean#L3554)
+反例　[`benefit_and_right`](../../PhilosophyLean/HegelSpiritRight.lean#L3663)
 
 可给定完全相同的受益者表，让甲保持乙的全部原有权属或擅自改变它。一个合于不侵害要求，另一个不合，故只凭受益者表不能定。
 
@@ -1508,7 +1508,7 @@
 
 ### 1256
 
-概念与条件　[`last_resort`](../../PhilosophyLean/HegelSpiritRight.lean#L3579)
+概念与条件　[`last_resort`](../../PhilosophyLean/HegelSpiritRight.lean#L3688)
 
 对确实可行、能救命却未保全原权属的选择，本条救济条件成立恰好当有危险、损害有限且无另一可行救命又保全权属的办法。
 
@@ -1520,7 +1520,7 @@
 
 ### 1257
 
-例证　[`limited_injury`](../../PhilosophyLean/HegelSpiritRight.lean#L3594)
+例证　[`limited_injury`](../../PhilosophyLean/HegelSpiritRight.lean#L3703)
 
 任取不同的甲乙两人。可以给两物的归属订两种规则，两者都不允许甲持有第一物。设危险既成，唯一的办法可行、能救命却不合原有权属，并以甲仍可持有某物表示侵害范围有限，则一种规则下许可救济，另一种不许可。
 
@@ -1532,7 +1532,7 @@
 
 ### 1258
 
-推论　[`debtor_reserve`](../../PhilosophyLean/HegelSpiritRight.lean#L3610)
+推论　[`debtor_reserve`](../../PhilosophyLean/HegelSpiritRight.lean#L3719)
 
 有一笔不超债额且留足生活需要的偿款，恰好当资产至少够维生。此时可付上限是所欠与预留后余额的较小者，足额偿付恰需资产兼够维生与还债。
 
@@ -1544,7 +1544,7 @@
 
 ### 1259
 
-概念与条件　[`necessity_boundary`](../../PhilosophyLean/HegelSpiritRight.lean#L771)
+概念与条件　[`necessity_boundary`](../../PhilosophyLean/HegelSpiritRight.lean#L880)
 
 若原权属未受尊重而损害有限，则按“尊重权属或生命有险且损害有限”这个判准，能否辩护只随生命是否有险而定。
 
@@ -1556,7 +1556,7 @@
 
 ### 1260
 
-推论　[`collision_and_priority`](../../PhilosophyLean/HegelSpiritRight.lean#L3641)
+推论　[`collision_and_priority`](../../PhilosophyLean/HegelSpiritRight.lean#L3750)
 
 若资产够维生却不足兼还全债，则无足额方案，但有低于债额的可还上限，且任何合条件方案达到最大恰好当数额等于它。
 
@@ -1576,7 +1576,7 @@
 
 ### 1261
 
-概念与条件　[`judgment_and_publicity`](../../PhilosophyLean/HegelSpiritRight.lean#L3657)
+概念与条件　[`judgment_and_publicity`](../../PhilosophyLean/HegelSpiritRight.lean#L3766)
 
 可按所设条件裁断，恰好当判者能意欲自己的人格和恢复各人的权利，同时能由可见记录逐人判断权属。
 
@@ -1588,7 +1588,7 @@
 
 ### 1262
 
-反例　[`familiarity_and_validity`](../../PhilosophyLean/HegelSpiritRight.lean#L3673)
+反例　[`familiarity_and_validity`](../../PhilosophyLean/HegelSpiritRight.lean#L3782)
 
 设物原归卖方所有，也由卖方持有。买卖双方不同，双方同意并已声明，标的可转让。现依约把所有权转给买方，仍由卖方持有。存在一条规则，只把物判给实际持有它的人。这条规则起初判对，转让后判错，单凭持有记录不能总是判出这条规则是否判对。
 
@@ -1608,7 +1608,7 @@
 
 ### 1263
 
-推论　[`two_tests`](../../PhilosophyLean/HegelSpiritRight.lean#L3701)
+推论　[`two_tests`](../../PhilosophyLean/HegelSpiritRight.lean#L3810)
 
 有两人时，同一物不能各为人人独有。每物有主和全无主却都可原封保持而合乎每人的不侵害检验。无人同意让出时，这一检验恰要求保留一切旧主的权属。
 
@@ -1620,7 +1620,7 @@
 
 ### 1264
 
-反例　[`shared_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L3724)
+反例　[`shared_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L3833)
 
 对任意相异的甲乙和任一物，可安排甲先取得该物再转让给乙的一段权属经过，使甲能以自身人格为目标，也可赞同两种只支持已有主张者的裁断。一判合权属且不支持甲，另一判不合权属却支持甲。
 
@@ -1632,7 +1632,7 @@
 
 ### 1265
 
-推论　[`formal_duty`](../../PhilosophyLean/HegelSpiritRight.lean#L784)
+推论　[`formal_duty`](../../PhilosophyLean/HegelSpiritRight.lean#L893)
 
 若物本归别人、没有同意便改到自己名下，则尽管全无主和每物有主两种安排各可构造，此次变更不尊重他人。
 
@@ -1652,7 +1652,7 @@
 
 ### 1266
 
-推论　[`pretense_limits`](../../PhilosophyLean/HegelSpiritRight.lean#L3752)
+推论　[`pretense_limits`](../../PhilosophyLean/HegelSpiritRight.lean#L3861)
 
 在此定义下伪善必有坏良心，有坏良心却可没有伪善。只看实施、禁止、自我称许三项也不足判定伪善。
 
@@ -1672,7 +1672,7 @@
 
 ### 1267
 
-概念与条件　[`rival_authorities`](../../PhilosophyLean/HegelSpiritRight.lean#L3769)
+概念与条件　[`rival_authorities`](../../PhilosophyLean/HegelSpiritRight.lean#L3878)
 
 在两个相反答案中，恰有一个能找到支持理由，恰好当至少有支持某答复的理由，又找不到分别支持两答复的理由。
 
@@ -1694,7 +1694,7 @@
 
 ### 1268
 
-推论　[`favorable_aspect`](../../PhilosophyLean/HegelSpiritRight.lean#L3789)
+推论　[`favorable_aspect`](../../PhilosophyLean/HegelSpiritRight.lean#L3898)
 
 若每项行动都有某一正面且确有受禁者，则只问是否有正面会让全部通过、包括受禁者。再加任何限制，合并后的效力恰等于那条限制本身。
 
@@ -1706,7 +1706,7 @@
 
 ### 1269
 
-反例　[`same_end_different_means`](../../PhilosophyLean/HegelSpiritRight.lean#L3801)
+反例　[`same_end_different_means`](../../PhilosophyLean/HegelSpiritRight.lean#L3910)
 
 在两个同样救命的场合，有限侵害的一项手段可于别无选择时合乎前述紧急救济条件，却在有可行而保全权属的替代时不合。
 
@@ -1726,7 +1726,7 @@
 
 ### 1270
 
-概念与条件　[`conviction_and_error`](../../PhilosophyLean/HegelSpiritRight.lean#L3820)
+概念与条件　[`conviction_and_error`](../../PhilosophyLean/HegelSpiritRight.lean#L3929)
 
 至少有一人时，一套标准可与每个人对每一项的意见完全符合，恰好当任何一人认可一项就人人都认可该项。
 
@@ -1738,7 +1738,7 @@
 
 ### 1271
 
-例证　[`unanimous_mistake`](../../PhilosophyLean/HegelSpiritRight.lean#L3829)
+例证　[`unanimous_mistake`](../../PhilosophyLean/HegelSpiritRight.lean#L3938)
 
 任取相异的 a 和 b 以及任一标的 x，都可以安排 a 先占有 x 再转让给 b，人人对谁有权的判断都与同一套共同意见相合，却人人判错。
 
@@ -1750,7 +1750,7 @@
 
 ### 1272
 
-推论　[`reversal_and_authority`](../../PhilosophyLean/HegelSpiritRight.lean#L3843)
+推论　[`reversal_and_authority`](../../PhilosophyLean/HegelSpiritRight.lean#L3952)
 
 若主体能设某条规则不许的内容，则由一个已有内容出发仍能转到该项，不能说每一可达状态的每一内容都合规则。
 
@@ -1770,7 +1770,7 @@
 
 ### 1273
 
-反例　[`empty_agreement`](../../PhilosophyLean/HegelSpiritRight.lean#L3857)
+反例　[`empty_agreement`](../../PhilosophyLean/HegelSpiritRight.lean#L3966)
 
 对任意两不同项，可令善和确信处处相当且这两项都受肯定，找不到唯一一项可统摄所有同受肯定者为同一项。
 
@@ -1782,7 +1782,7 @@
 
 ### 1274
 
-推论　[`realized_and_public`](../../PhilosophyLean/HegelSpiritRight.lean#L3867)
+推论　[`realized_and_public`](../../PhilosophyLean/HegelSpiritRight.lean#L3976)
 
 若各次行动所知恰与权属相合且权利所归者都有相应的固有变化，则能从资料逐人判定归责，恰好当有一种依据这些资料裁对每件权属的办法。
 
@@ -1794,7 +1794,7 @@
 
 ### 1275
 
-推论　[`practice_required`](../../PhilosophyLean/HegelSpiritRight.lean#L797)
+推论　[`practice_required`](../../PhilosophyLean/HegelSpiritRight.lean#L906)
 
 若所知恰与善相合，则可归责的所为恰好实现全部善，等价于每项善都实际发生且是行动的固有内容。
 
@@ -1814,7 +1814,7 @@
 
 ### 1276
 
-推论　[`shared_actuality`](../../PhilosophyLean/HegelSpiritRight.lean#L4163)
+推论　[`shared_actuality`](../../PhilosophyLean/HegelSpiritRight.lean#L4272)
 
 假定各人就自己意欲之事，所知恰与善相合。有人意愿且可归于此人所为的项目恰为善，等价于每项善都有同一人意愿它并使之作为固有变化发生。
 
@@ -1826,7 +1826,7 @@
 
 ### 1277
 
-反例　[`separate_witnesses_fail`](../../PhilosophyLean/HegelSpiritRight.lean#L4179)
+反例　[`separate_witnesses_fail`](../../PhilosophyLean/HegelSpiritRight.lean#L4288)
 
 即使两人都知道一项，有人意欲它，也有人可就它归责，仍可无人既意欲又亲自实现。
 
@@ -1838,7 +1838,7 @@
 
 ### 1278
 
-概念与条件　[`survives_one_absence`](../../PhilosophyLean/HegelSpiritRight.lean#L4191)
+概念与条件　[`survives_one_absence`](../../PhilosophyLean/HegelSpiritRight.lean#L4300)
 
 给定至少一名成员，不论剔除谁的意愿资格该项都仍有人愿而实行，恰好当已有两位不同的人各自愿且实行。
 
@@ -1858,7 +1858,7 @@
 
 ### 1279
 
-概念与条件　[`secure_uses`](../../PhilosophyLean/HegelSpiritRight.lean#L4212)
+概念与条件　[`secure_uses`](../../PhilosophyLean/HegelSpiritRight.lean#L4321)
 
 用同一域给人和各自专用项编号，人人能用自己的项且别人不能用它，恰好当许可关系只把每个人连到自己的编号。
 
@@ -1870,7 +1870,7 @@
 
 ### 1280
 
-例证　[`restriction_and_freedom`](../../PhilosophyLean/HegelSpiritRight.lean#L4230)
+例证　[`restriction_and_freedom`](../../PhilosophyLean/HegelSpiritRight.lean#L4339)
 
 改由人人随便用为各人专用，可达决定缩少，乙不能再选甲那一项，却使人人的专用有保障，原先甲没有这种保障。
 
@@ -1882,7 +1882,7 @@
 
 ### 1281
 
-例证　[`ordinary_collision`](../../PhilosophyLean/HegelSpiritRight.lean#L4245)
+例证　[`ordinary_collision`](../../PhilosophyLean/HegelSpiritRight.lean#L4354)
 
 从两灯全暗开始，交替开关可使每个单项目标各自实现，却不能使它们一同实现。改用联动开关便能同亮。
 
@@ -1902,7 +1902,7 @@
 
 ### 1282
 
-概念与条件　[`stable_practice`](../../PhilosophyLean/HegelSpiritRight.lean#L4266)
+概念与条件　[`stable_practice`](../../PhilosophyLean/HegelSpiritRight.lean#L4375)
 
 从当前状态能到达之处全合宜，恰好当有一种倾向在当前成立、随每一步都保持、且凡具有它的状态都合宜。
 
@@ -1914,7 +1914,7 @@
 
 ### 1283
 
-反例　[`no_finite_test`](../../PhilosophyLean/HegelSpiritRight.lean#L4275)
+反例　[`no_finite_test`](../../PhilosophyLean/HegelSpiritRight.lean#L4384)
 
 任给有限截止时刻，两种历程到这里可以次次合宜，由此以后却一种一直合宜、另一种做不到。
 
@@ -1926,7 +1926,7 @@
 
 ### 1284
 
-反例　[`conformity_not_endorsement`](../../PhilosophyLean/HegelSpiritRight.lean#L4285)
+反例　[`conformity_not_endorsement`](../../PhilosophyLean/HegelSpiritRight.lean#L4394)
 
 只一名行动者时，可使每一时刻的可归责结果都恰合所给的善，仍不能由这串记录读出该人是否也意欲并实行它。
 
@@ -1946,7 +1946,7 @@
 
 ### 1285
 
-推论　[`common_membership`](../../PhilosophyLean/HegelSpiritRight.lean#L813)
+推论　[`common_membership`](../../PhilosophyLean/HegelSpiritRight.lean#L922)
 
 若负有义务的双方都是成员且每名成员都有权利也有义务，则对任一人有权利恰好当有义务。
 
@@ -1958,7 +1958,7 @@
 
 ### 1286
 
-推论　[`circulation`](../../PhilosophyLean/HegelSpiritRight.lean#L4302)
+推论　[`circulation`](../../PhilosophyLean/HegelSpiritRight.lean#L4411)
 
 若每一项有向义务都能沿若干项义务从受益人走回义务人，则任给一人，有权利恰好当他也有义务。
 
@@ -1970,7 +1970,7 @@
 
 ### 1287
 
-例证　[`indirect_return`](../../PhilosophyLean/HegelSpiritRight.lean#L4324)
+例证　[`indirect_return`](../../PhilosophyLean/HegelSpiritRight.lean#L4433)
 
 三人各向下一人负有义务成环，人人有权利恰好也有义务，可是每项直接义务都没有反向那一项。
 
@@ -1982,7 +1982,7 @@
 
 ### 1288
 
-反例　[`scope_without_return`](../../PhilosophyLean/HegelSpiritRight.lean#L4341)
+反例　[`scope_without_return`](../../PhilosophyLean/HegelSpiritRight.lean#L4450)
 
 可有四个位置，每人都既受益又有所负，却有一项义务从受益方无路走回负担方。
 
@@ -2002,7 +2002,7 @@
 
 ### 1289
 
-推论　[`member_and_claim`](../../PhilosophyLean/HegelSpiritRight.lean#L4371)
+推论　[`member_and_claim`](../../PhilosophyLean/HegelSpiritRight.lean#L4480)
 
 财物归家庭且某人是成员时，他在其中有份而无个人独占权。对给定正额，未分离时没有单独请求，进入分离状态则有。
 
@@ -2014,7 +2014,7 @@
 
 ### 1290
 
-推论　[`no_household_by_exchange`](../../PhilosophyLean/HegelSpiritRight.lean#L4387)
+推论　[`no_household_by_exchange`](../../PhilosophyLean/HegelSpiritRight.lean#L4496)
 
 若起初是个人所有，每次转让又只在个人间进行，则有限次后仍属个人，没有任何成员以家庭共有方式有份。
 
@@ -2026,7 +2026,7 @@
 
 ### 1291
 
-推论　[`declaration_and_confirmation`](../../PhilosophyLean/HegelSpiritRight.lean#L4409)
+推论　[`declaration_and_confirmation`](../../PhilosophyLean/HegelSpiritRight.lean#L4518)
 
 在所给不同双方转让而卖方仍持有的情形中，权属已归买方。可给同一份合意配上家庭和共同体确认使仪式齐备，却不能只凭合意记录判定仪式是否齐备。
 
@@ -2046,7 +2046,7 @@
 
 ### 1292
 
-例证　[`roles_not_assigned`](../../PhilosophyLean/HegelSpiritRight.lean#L4425)
+例证　[`roles_not_assigned`](../../PhilosophyLean/HegelSpiritRight.lean#L4534)
 
 把两人和两职各只取两个值，若二人任职不同，则分派或照原编号或正好反转，两种都能满足差异要求。
 
@@ -2066,7 +2066,7 @@
 
 ### 1293
 
-推论　[`exclusive_moment`](../../PhilosophyLean/HegelSpiritRight.lean#L4444)
+推论　[`exclusive_moment`](../../PhilosophyLean/HegelSpiritRight.lean#L4553)
 
 若至少有一项对同一给与者至多有一个接受者，那么该人把全部都给乙又全给丙时，乙丙必为同一人。
 
@@ -2078,7 +2078,7 @@
 
 ### 1294
 
-反例　[`reciprocity_without_exclusivity`](../../PhilosophyLean/HegelSpiritRight.lean#L4451)
+反例　[`reciprocity_without_exclusivity`](../../PhilosophyLean/HegelSpiritRight.lean#L4560)
 
 有三个不同的人和至少一项内容时，可以一切全体给与都相互、无人给自己，而甲对乙丙都给出全部，且没有一项要求甲的接受者唯一。
 
@@ -2090,7 +2090,7 @@
 
 ### 1295
 
-概念与条件　[`origins_and_kinship`](../../PhilosophyLean/HegelSpiritRight.lean#L4466)
+概念与条件　[`origins_and_kinship`](../../PhilosophyLean/HegelSpiritRight.lean#L4575)
 
 不同出身者沿亲属关系都到不了同一项，恰好当每一步亲属联系都不改变所记出身。
 
@@ -2102,7 +2102,7 @@
 
 ### 1296
 
-反例　[`separate_but_related`](../../PhilosophyLean/HegelSpiritRight.lean#L4484)
+反例　[`separate_but_related`](../../PhilosophyLean/HegelSpiritRight.lean#L4593)
 
 只要有两个不同的家庭编号，就可以两人家庭有别而所记亲代相同。
 
@@ -2122,7 +2122,7 @@
 
 ### 1297
 
-推论　[`family_estate`](../../PhilosophyLean/HegelSpiritRight.lean#L834)
+推论　[`family_estate`](../../PhilosophyLean/HegelSpiritRight.lean#L943)
 
 权属既归某家庭，则它的每名成员都有一份却不以个人身份独有。
 
@@ -2134,7 +2134,7 @@
 
 ### 1298
 
-概念与条件　[`provision_boundary`](../../PhilosophyLean/HegelSpiritRight.lean#L4497)
+概念与条件　[`provision_boundary`](../../PhilosophyLean/HegelSpiritRight.lean#L4606)
 
 一定另项开支下仍能安排足额的生活和教育费用，恰好当家产至少够两项合计且另项开支不超过预留后的余额。
 
@@ -2146,7 +2146,7 @@
 
 ### 1299
 
-推论　[`power_and_claim`](../../PhilosophyLean/HegelSpiritRight.lean#L4507)
+推论　[`power_and_claim`](../../PhilosophyLean/HegelSpiritRight.lean#L4616)
 
 若家长和孩子同属这个财产所属的家庭，生活教育所需为正且不超家产，则孩子有份、家长并非独有。另项开支在财产之内既有能留足的数也有留不足的数。
 
@@ -2158,7 +2158,7 @@
 
 ### 1300
 
-推论　[`care_limited`](../../PhilosophyLean/HegelSpiritRight.lean#L4521)
+推论　[`care_limited`](../../PhilosophyLean/HegelSpiritRight.lean#L4630)
 
 若可要求孩子承担的服务都属共同家事，又有能做却不属家事的工作，就不能认为能做的全都应做。
 
@@ -2178,7 +2178,7 @@
 
 ### 1301
 
-推论　[`formation_and_departure`](../../PhilosophyLean/HegelSpiritRight.lean#L4529)
+推论　[`formation_and_departure`](../../PhilosophyLean/HegelSpiritRight.lean#L4638)
 
 若沿变化一直符合原来的准备条件，从初态走到后来一态时新得设定一项目标的能力，则后来仍持续符合条件；从相应的未决定状态出发，先前不能定此目标，后来可以。
 
@@ -2190,7 +2190,7 @@
 
 ### 1302
 
-反例　[`estrangement_test`](../../PhilosophyLean/HegelSpiritRight.lean#L4546)
+反例　[`estrangement_test`](../../PhilosophyLean/HegelSpiritRight.lean#L4655)
 
 任给一段有限观察，两段历程可在这段中都一直疏离，一种始终如此，一种终会结束。只依这段资料的判法无法收进所有前者又排除所有后者。
 
@@ -2202,7 +2202,7 @@
 
 ### 1303
 
-例证　[`possible_new_estate`](../../PhilosophyLean/HegelSpiritRight.lean#L4561)
+例证　[`possible_new_estate`](../../PhilosophyLean/HegelSpiritRight.lean#L4670)
 
 若原财产归该家庭，且甲是其成员，则就每一给定的物，甲在家产中有份，把该物另设为无人持有的无主物、甲意欲取得且取得条件获准，可以使这件物归甲个人。也有一条从该无主状态出发的允许历程，结尾仍无权属。
 
@@ -2214,7 +2214,7 @@
 
 ### 1304
 
-推论　[`emancipation`](../../PhilosophyLean/HegelSpiritRight.lean#L843)
+推论　[`emancipation`](../../PhilosophyLean/HegelSpiritRight.lean#L952)
 
 若家庭财产中有某成员一份，而他以个人身份就另一无主物定意，表示可见，则旧物仍无个人独有权，新物可归私人。
 
@@ -2234,7 +2234,7 @@
 
 ### 1305
 
-推论　[`shared_or_vacant`](../../PhilosophyLean/HegelSpiritRight.lean#L4574)
+推论　[`shared_or_vacant`](../../PhilosophyLean/HegelSpiritRight.lean#L4683)
 
 若一人已在家产中有份，则任何后来者不能按无主物规则取得。若抹掉权属而保留手中持有的情况，则同一个人可以依这套规则取得。
 
@@ -2246,7 +2246,7 @@
 
 ### 1306
 
-概念与条件　[`room_for_discretion`](../../PhilosophyLean/HegelSpiritRight.lean#L4593)
+概念与条件　[`room_for_discretion`](../../PhilosophyLean/HegelSpiritRight.lean#L4702)
 
 把全部财产分给两名继承人且各不少于同一底额，有一种可行分法恰好当财产不少于两倍底额。
 
@@ -2258,7 +2258,7 @@
 
 ### 1307
 
-概念与条件　[`different_bequests`](../../PhilosophyLean/HegelSpiritRight.lean#L4602)
+概念与条件　[`different_bequests`](../../PhilosophyLean/HegelSpiritRight.lean#L4711)
 
 在上述两人等底额条件下，至少有两种不同可行分配，恰好当财产严格大于两倍底额。
 
@@ -2270,7 +2270,7 @@
 
 ### 1308
 
-推论　[`excluded_heir`](../../PhilosophyLean/HegelSpiritRight.lean#L4612)
+推论　[`excluded_heir`](../../PhilosophyLean/HegelSpiritRight.lean#L4721)
 
 若底额为正，无论家产多少，全给第一人或使第一人分文不得都不合条件。
 
@@ -2282,7 +2282,7 @@
 
 ### 1309
 
-概念与条件　[`equality_and_unique_choice`](../../PhilosophyLean/HegelSpiritRight.lean#L4620)
+概念与条件　[`equality_and_unique_choice`](../../PhilosophyLean/HegelSpiritRight.lean#L4729)
 
 若所许两人分配都用尽家产且互换二人仍可行，则至多有一种分配，恰好当每一可行分配都均等。
 
@@ -2302,7 +2302,7 @@
 
 ### 1310
 
-推论　[`distinct_households`](../../PhilosophyLean/HegelSpiritRight.lean#L4636)
+推论　[`distinct_households`](../../PhilosophyLean/HegelSpiritRight.lean#L4745)
 
 若某人为第一家成员却不属第二家，两项财产各归其家，则权属不同，他在前项有份、在后项无份。
 
@@ -2322,7 +2322,7 @@
 
 ### 1311
 
-概念与条件　[`extent_of_dependence`](../../PhilosophyLean/HegelSpiritRight.lean#L4663)
+概念与条件　[`extent_of_dependence`](../../PhilosophyLean/HegelSpiritRight.lean#L4772)
 
 由任何人沿依赖都能走到任何人，恰好当每个非空且把成员所依赖的生产者都包括进来的群体已经包含所有人。
 
@@ -2334,7 +2334,7 @@
 
 ### 1312
 
-反例　[`two_markets`](../../PhilosophyLean/HegelSpiritRight.lean#L4675)
+反例　[`two_markets`](../../PhilosophyLean/HegelSpiritRight.lean#L4784)
 
 四人可各有需要他人之物且所需都有人制造，每条依赖也能绕回。仍可分为两个市场，不能处处相通。
 
@@ -2346,7 +2346,7 @@
 
 ### 1313
 
-例证　[`plenty_with_want`](../../PhilosophyLean/HegelSpiritRight.lean#L4704)
+例证　[`plenty_with_want`](../../PhilosophyLean/HegelSpiritRight.lean#L4813)
 
 任给种数，可让甲所需都有来源，且前述任意多类需要都由乙生产，乙自己却有一项需要没有供给。
 
@@ -2366,7 +2366,7 @@
 
 ### 1314
 
-概念与条件　[`need_and_imitation`](../../PhilosophyLean/HegelSpiritRight.lean#L4726)
+概念与条件　[`need_and_imitation`](../../PhilosophyLean/HegelSpiritRight.lean#L4835)
 
 从甲对物 x 的需要发展到乙对物 y 的需要，恰好既能循模仿关系从被模仿者一端由甲走到乙，又能沿手段联系从 x 走到 y。两条路径都容许零步。
 
@@ -2378,7 +2378,7 @@
 
 ### 1315
 
-推论　[`new_kinds`](../../PhilosophyLean/HegelSpiritRight.lean#L4747)
+推论　[`new_kinds`](../../PhilosophyLean/HegelSpiritRight.lean#L4856)
 
 若需要一项还能引出编号恰加一的手段，同一人从零号可进到任何正编号。若只有模仿而无手段步骤，就不能把零号传成别的物项。
 
@@ -2398,7 +2398,7 @@
 
 ### 1316
 
-概念与条件　[`blocked_item`](../../PhilosophyLean/HegelSpiritRight.lean#L4766)
+概念与条件　[`blocked_item`](../../PhilosophyLean/HegelSpiritRight.lean#L4875)
 
 在所需每项都有人生产时，未能全部取得，恰好当有一所需之物虽有人生产，却没有任何生产者向此人开放该项。
 
@@ -2410,7 +2410,7 @@
 
 ### 1317
 
-推论　[`machine_and_access`](../../PhilosophyLean/HegelSpiritRight.lean#L4790)
+推论　[`machine_and_access`](../../PhilosophyLean/HegelSpiritRight.lean#L4899)
 
 若某人原有所需都可取得，以机器替换指定生产者并沿用他的开放条件后仍能取得全部，恰好当此人原来只能经这个生产者取得的物品机器都能生产。
 
@@ -2422,7 +2422,7 @@
 
 ### 1318
 
-推论　[`division_of_labour`](../../PhilosophyLean/HegelSpiritRight.lean#L858)
+推论　[`division_of_labour`](../../PhilosophyLean/HegelSpiritRight.lean#L967)
 
 某人有所需而不能自己生产，若所需各项都有生产者，就有一个别人生产他所需的至少一项。
 
@@ -2434,7 +2434,7 @@
 
 ### 1319
 
-推论　[`contribution`](../../PhilosophyLean/HegelSpiritRight.lean#L4817)
+推论　[`contribution`](../../PhilosophyLean/HegelSpiritRight.lean#L4926)
 
 若某人的需要都有来源且有他不能自制的物品，并且每一依赖都可循路回行，则确有另一人需要他所生产而那人不能自制的一项。
 
@@ -2454,7 +2454,7 @@
 
 ### 1320
 
-推论　[`unequal_opportunities`](../../PhilosophyLean/HegelSpiritRight.lean#L4831)
+推论　[`unequal_opportunities`](../../PhilosophyLean/HegelSpiritRight.lean#L4940)
 
 若资本与技能都不减，原能进入的仍能进入。确有新增机会恰好当有一项同时过了新门槛而费用或训练至少一项超过旧能力。
 
@@ -2466,7 +2466,7 @@
 
 ### 1321
 
-反例　[`unequal_means_equal_access`](../../PhilosophyLean/HegelSpiritRight.lean#L4847)
+反例　[`unequal_means_equal_access`](../../PhilosophyLean/HegelSpiritRight.lean#L4956)
 
 两种机会的费用和训练分别都为一或都为五。资本技能各一和各四的人能进的范围完全相同，较富者也只有低门槛一项能进。
 
@@ -2478,7 +2478,7 @@
 
 ### 1322
 
-概念与条件　[`supplement`](../../PhilosophyLean/HegelSpiritRight.lean#L4863)
+概念与条件　[`supplement`](../../PhilosophyLean/HegelSpiritRight.lean#L4972)
 
 用自有所得与薪俸合计足以维生表示能专务公务，则能专务公务当且仅当薪俸至少补齐缺口，已有盈余时缺口计零。两项各自不足又合计足够，恰是缺口为正、薪俸够填而单独仍不足。
 
@@ -2498,7 +2498,7 @@
 
 ### 1323
 
-反例　[`no_joint_placement`](../../PhilosophyLean/HegelSpiritRight.lean#L4877)
+反例　[`no_joint_placement`](../../PhilosophyLean/HegelSpiritRight.lean#L4986)
 
 三人各有可入等级，每等级分别都有人可入，却无法给每人定一职而同时遍及三等级。
 
@@ -2510,7 +2510,7 @@
 
 ### 1324
 
-推论　[`opening_a_choice`](../../PhilosophyLean/HegelSpiritRight.lean#L4893)
+推论　[`opening_a_choice`](../../PhilosophyLean/HegelSpiritRight.lean#L5002)
 
 若原有意愿都保留，能找到兼顾个人意愿又遍及三等级的安排，恰好当头两人中至少有一人也愿进工商业或一般等级。
 
@@ -2530,7 +2530,7 @@
 
 ### 1325
 
-反例　[`supply_and_title`](../../PhilosophyLean/HegelSpiritRight.lean#L4943)
+反例　[`supply_and_title`](../../PhilosophyLean/HegelSpiritRight.lean#L5052)
 
 设买卖双方相异，物原在卖方手里，契约转让已成而尚未交付。只把买方记作需用此物的人、把握有实物者记作供给者，转让前后买方都依赖卖方。合看持有与这种供给仍读不出权属是否已归买方。
 
@@ -2542,7 +2542,7 @@
 
 ### 1326
 
-推论　[`equal_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L4976)
+推论　[`equal_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L5085)
 
 若所有许可的权属表经任一换两次可还原的人名替换后仍许可，则有一人可能取得财物就人人都可能取得。
 
@@ -2554,7 +2554,7 @@
 
 ### 1327
 
-概念与条件　[`precedents`](../../PhilosophyLean/HegelSpiritRight.lean#L5000)
+概念与条件　[`precedents`](../../PhilosophyLean/HegelSpiritRight.lean#L5109)
 
 任一规则只要与给定规则在案例记录所及都相符就处处相符，恰好当记录遍及所有案件。
 
@@ -2566,7 +2566,7 @@
 
 ### 1328
 
-推论　[`possession_insufficient`](../../PhilosophyLean/HegelSpiritRight.lean#L870)
+推论　[`possession_insufficient`](../../PhilosophyLean/HegelSpiritRight.lean#L979)
 
 给定双方有别的已转让未交付一例，若卖方此前持物，则仅凭持有不足公示全部权属。
 
@@ -2586,7 +2586,7 @@
 
 ### 1329
 
-例证　[`positive_rule_can_err`](../../PhilosophyLean/HegelSpiritRight.lean#L900)
+例证　[`positive_rule_can_err`](../../PhilosophyLean/HegelSpiritRight.lean#L1009)
 
 设买卖双方相异，物原由卖方持有，已转让而未交付。存在一套只根据持有人判权属的规则，在转让前判准了，转让后却判错。
 
@@ -2598,7 +2598,7 @@
 
 ### 1330
 
-推论　[`limits_of_legislation`](../../PhilosophyLean/HegelSpiritRight.lean#L5013)
+推论　[`limits_of_legislation`](../../PhilosophyLean/HegelSpiritRight.lean#L5122)
 
 固定成员和家庭财产，知道是否进入分离情形以及应付数额就能判定所设分立请求，却不能凭它们判断另一个内在标记。
 
@@ -2610,7 +2610,7 @@
 
 ### 1331
 
-概念与条件　[`bounds_and_decision`](../../PhilosophyLean/HegelSpiritRight.lean#L5026)
+概念与条件　[`bounds_and_decision`](../../PhilosophyLean/HegelSpiritRight.lean#L5135)
 
 若各案下限不超过上限，就可选到一套合乎范围的数额。任意两套都相同恰好当每案上下限相等。
 
@@ -2630,7 +2630,7 @@
 
 ### 1332
 
-反例　[`continuing_code`](../../PhilosophyLean/HegelSpiritRight.lean#L5040)
+反例　[`continuing_code`](../../PhilosophyLean/HegelSpiritRight.lean#L5149)
 
 任给一套规则和一个有限截止编号，总能作出两套在此前连同截止项都与它相合、下一项却一肯一否的规则。
 
@@ -2642,7 +2642,7 @@
 
 ### 1333
 
-概念与条件　[`adequate_form`](../../PhilosophyLean/HegelSpiritRight.lean#L5051)
+概念与条件　[`adequate_form`](../../PhilosophyLean/HegelSpiritRight.lean#L5160)
 
 旧资料加一项新资料足以据之正确裁断权属，恰好当旧资料相同而权属不同的任何两案都有不同的新资料。
 
@@ -2654,7 +2654,7 @@
 
 ### 1334
 
-概念与条件　[`danger_in_context`](../../PhilosophyLean/HegelSpiritRight.lean#L5077)
+概念与条件　[`danger_in_context`](../../PhilosophyLean/HegelSpiritRight.lean#L5186)
 
 只凭行为本身足以判定危险，恰好当每一行为在任意社会情境中的危险判断都与指定基准情境相同。
 
@@ -2674,7 +2674,7 @@
 
 ### 1335
 
-反例　[`office_alone`](../../PhilosophyLean/HegelSpiritRight.lean#L5090)
+反例　[`office_alone`](../../PhilosophyLean/HegelSpiritRight.lean#L5199)
 
 假如不同两人的侵害按原规则反复倒转，每一步加同一个机关名，也不存在只按机关和双方次序算出的自然数等级会步步严格降低。
 
@@ -2686,7 +2686,7 @@
 
 ### 1336
 
-概念与条件　[`public_adjudication`](../../PhilosophyLean/HegelSpiritRight.lean#L884)
+概念与条件　[`public_adjudication`](../../PhilosophyLean/HegelSpiritRight.lean#L993)
 
 存在一种依登记能正确裁出每项权属的办法，恰好当登记足以逐人判定是否权利人。
 
@@ -2698,7 +2698,7 @@
 
 ### 1337
 
-推论　[`executed_order`](../../PhilosophyLean/HegelSpiritRight.lean#L5102)
+推论　[`executed_order`](../../PhilosophyLean/HegelSpiritRight.lean#L5211)
 
 设买卖双方相异，物原在卖方手里，已经让与而未交付。凡资料足以公示权属，就有同一条据此裁判的规则，对每份持有记录都能判准，且在本案中裁给买方、排除卖方。依主张人名单裁断此案，交付前判不准，交付后可以判准，重做交付也不再改变记录。
 
@@ -2718,7 +2718,7 @@
 
 ### 1338
 
-推论　[`procedural_end`](../../PhilosophyLean/HegelSpiritRight.lean#L5118)
+推论　[`procedural_end`](../../PhilosophyLean/HegelSpiritRight.lean#L5227)
 
 若各状态或已结案或能走一步，且每步都令一个自然数指标降低，则从任何状态都能走到某一结案状态。
 
@@ -2730,7 +2730,7 @@
 
 ### 1339
 
-推论　[`no_endless_process`](../../PhilosophyLean/HegelSpiritRight.lean#L5139)
+推论　[`no_endless_process`](../../PhilosophyLean/HegelSpiritRight.lean#L5248)
 
 若每步都使某一自然数指标严格减少，就没有能照规则一直走下去的无限序列。
 
@@ -2742,7 +2742,7 @@
 
 ### 1340
 
-反例　[`possible_settlement`](../../PhilosophyLean/HegelSpiritRight.lean#L5158)
+反例　[`possible_settlement`](../../PhilosophyLean/HegelSpiritRight.lean#L5267)
 
 每次听审都可直接和解结案，仍可每回都转下一次听审而无穷继续，故也不存在每步都递减的自然数指标。
 
@@ -2754,7 +2754,7 @@
 
 ### 1341
 
-例证　[`preliminary_hearing`](../../PhilosophyLean/HegelSpiritRight.lean#L5167)
+例证　[`preliminary_hearing`](../../PhilosophyLean/HegelSpiritRight.lean#L5276)
 
 若每次准备都恰好转入下一次准备，从零可到任何编号，每处都有后续，没有可达的最后一次。
 
@@ -2774,7 +2774,7 @@
 
 ### 1342
 
-概念与条件　[`discerning_iff`](../../PhilosophyLean/HegelSpiritRight.lean#L5185)
+概念与条件　[`discerning_iff`](../../PhilosophyLean/HegelSpiritRight.lean#L5294)
 
 资料能对每种可能的事实值判定它是不是实情，恰好当相同资料的案件必同实情。
 
@@ -2786,7 +2786,7 @@
 
 ### 1343
 
-推论　[`subsumption`](../../PhilosophyLean/HegelSpiritRight.lean#L5193)
+推论　[`subsumption`](../../PhilosophyLean/HegelSpiritRight.lean#L5302)
 
 若资料足以辨认事实，则对任一按该事实所定的法律条件，资料也足以判定是否合乎。
 
@@ -2798,7 +2798,7 @@
 
 ### 1344
 
-反例　[`same_result_different_facts`](../../PhilosophyLean/HegelSpiritRight.lean#L5200)
+反例　[`same_result_different_facts`](../../PhilosophyLean/HegelSpiritRight.lean#L5309)
 
 两项事实中只看第一项可判一个只依第一项的法条，却不能据此把两项事实都辨明。
 
@@ -2810,7 +2810,7 @@
 
 ### 1345
 
-推论　[`testimony`](../../PhilosophyLean/HegelSpiritRight.lean#L5212)
+推论　[`testimony`](../../PhilosophyLean/HegelSpiritRight.lean#L5321)
 
 若两案逐人报告完全相同而事实不同，则报告总表不足辨明事实，且任何据总表决定事实的办法都不会在两案同对。
 
@@ -2822,7 +2822,7 @@
 
 ### 1346
 
-推论　[`public_understanding`](../../PhilosophyLean/HegelSpiritRight.lean#L5222)
+推论　[`public_understanding`](../../PhilosophyLean/HegelSpiritRight.lean#L5331)
 
 若原资料足以辨明事实，则经一定读法所得仍然足够，恰好当资料和事实都有差异的案件经此读法仍得不同结果。
 
@@ -2842,7 +2842,7 @@
 
 ### 1347
 
-例证　[`judgment_and_need`](../../PhilosophyLean/HegelSpiritRight.lean#L5236)
+例证　[`judgment_and_need`](../../PhilosophyLean/HegelSpiritRight.lean#L5345)
 
 甲需要一物，乙生产并享有权属。若仅许权利人取得，则按权属可以裁断且甲所需有人生产，甲本人依然取不到。
 
@@ -2854,7 +2854,7 @@
 
 ### 1348
 
-概念与条件　[`spare_source`](../../PhilosophyLean/HegelSpiritRight.lean#L5485)
+概念与条件　[`spare_source`](../../PhilosophyLean/HegelSpiritRight.lean#L5594)
 
 任一生产者退出后某人都仍能取得所需，恰好当对他的每项需要都有两个不同且向他开放的生产者。
 
@@ -2874,7 +2874,7 @@
 
 ### 1349
 
-概念与条件　[`greatest_safe_rule`](../../PhilosophyLean/HegelSpiritRight.lean#L5506)
+概念与条件　[`greatest_safe_rule`](../../PhilosophyLean/HegelSpiritRight.lean#L5615)
 
 一种只据记录许可的办法在一切场合都避免损害，恰好当它只许可那些无论何种相同记录下都不会有害的项。
 
@@ -2886,7 +2886,7 @@
 
 ### 1350
 
-反例　[`contingent_effect`](../../PhilosophyLean/HegelSpiritRight.lean#L5513)
+反例　[`contingent_effect`](../../PhilosophyLean/HegelSpiritRight.lean#L5622)
 
 若同一记录在一处有害、另一处无害，则那处无害者的记录也通不过上述审慎条件，不存在既绝不放过有害项又尽放无害项的办法。
 
@@ -2898,7 +2898,7 @@
 
 ### 1351
 
-概念与条件　[`joint_inquiry`](../../PhilosophyLean/HegelSpiritRight.lean#L5524)
+概念与条件　[`joint_inquiry`](../../PhilosophyLean/HegelSpiritRight.lean#L5633)
 
 添查一项以后所有无害场合都能通过审慎条件，恰好当每一对旧记录相同而有害与否不同的场合在新项上都有区别。
 
@@ -2910,7 +2910,7 @@
 
 ### 1352
 
-反例　[`label_and_goods`](../../PhilosophyLean/HegelSpiritRight.lean#L5534)
+反例　[`label_and_goods`](../../PhilosophyLean/HegelSpiritRight.lean#L5643)
 
 若不实在于标签和实物两项不符，单看任一项都读不出是否不符。两项同查时所有相符情形都可通过审慎条件。
 
@@ -2922,7 +2922,7 @@
 
 ### 1353
 
-例证　[`duration`](../../PhilosophyLean/HegelSpiritRight.lean#L5550)
+例证　[`duration`](../../PhilosophyLean/HegelSpiritRight.lean#L5659)
 
 任定一个截止点，自行恢复可迟至此点之后。虽恢复后一定不缺，若储备也等到恢复才动用，截止当时仍缺。提前至截止点动用就不再缺，且不会增添短缺时刻。
 
@@ -2942,7 +2942,7 @@
 
 ### 1354
 
-概念与条件　[`training`](../../PhilosophyLean/HegelSpiritRight.lean#L5558)
+概念与条件　[`training`](../../PhilosophyLean/HegelSpiritRight.lean#L5667)
 
 能在预算内加训练而进入一项适合的工作，恰好当有适合的工作费用不超资本，训练要求扣掉现有技能后的不足也不超预算。
 
@@ -2954,7 +2954,7 @@
 
 ### 1355
 
-概念与条件　[`saving`](../../PhilosophyLean/HegelSpiritRight.lean#L5571)
+概念与条件　[`saving`](../../PhilosophyLean/HegelSpiritRight.lean#L5680)
 
 能削减不超过原有额的另项开支而保全生活和教育，恰好当家产本身足付这两项。
 
@@ -2966,7 +2966,7 @@
 
 ### 1356
 
-推论　[`least_cut`](../../PhilosophyLean/HegelSpiritRight.lean#L5580)
+推论　[`least_cut`](../../PhilosophyLean/HegelSpiritRight.lean#L5689)
 
 在家产足付生活和教育且削减不超另项开支时，减后可以保全这两项，恰好当削减量至少补上三项合计超出家产的部分。
 
@@ -2978,7 +2978,7 @@
 
 ### 1357
 
-推论　[`common_relief`](../../PhilosophyLean/HegelSpiritRight.lean#L5588)
+推论　[`common_relief`](../../PhilosophyLean/HegelSpiritRight.lean#L5697)
 
 若每人都可能一次得不到私人施与，则不论怎样施与都使每人生活有着落，恰好当固定救济单独已够每人所需。
 
@@ -2998,7 +2998,7 @@
 
 ### 1358
 
-推论　[`unequal_growth`](../../PhilosophyLean/HegelSpiritRight.lean#L5601)
+推论　[`unequal_growth`](../../PhilosophyLean/HegelSpiritRight.lean#L5710)
 
 两人起初同处原生活水平。若一人的增收低于必要水平的上升，后者又低于另一人增收，则新收入一低一高地分处新界线两侧，总收入上升，差距等于增收之差。
 
@@ -3010,7 +3010,7 @@
 
 ### 1359
 
-推论　[`honour_and_income`](../../PhilosophyLean/HegelSpiritRight.lean#L5613)
+推论　[`honour_and_income`](../../PhilosophyLean/HegelSpiritRight.lean#L5722)
 
 给定一非空群体都收入低于界线，若可以独立变更是否丧失上述感受，只给全体收入和界线就判不出该群体是否人人既贫乏又失去这些感受。
 
@@ -3030,7 +3030,7 @@
 
 ### 1360
 
-推论　[`poverty_by_more_output`](../../PhilosophyLean/HegelSpiritRight.lean#L915)
+推论　[`poverty_by_more_output`](../../PhilosophyLean/HegelSpiritRight.lean#L1024)
 
 在需求原已不超过产出的条件下，若需求不动而产出增加正量，未被吸收的余量就上升。
 
@@ -3042,7 +3042,7 @@
 
 ### 1361
 
-推论　[`excess_grows`](../../PhilosophyLean/HegelSpiritRight.lean#L5623) · [C19](../../READINGS.md#c19)
+推论　[`excess_grows`](../../PhilosophyLean/HegelSpiritRight.lean#L5732) · [C19](../../READINGS.md#c19)
 
 若起初产出不少于需求，则加入新产出和新吸收量后，余量增大恰好当吸收增量小于产出增量。
 
@@ -3054,7 +3054,7 @@
 
 ### 1362
 
-推论　[`relief_condition`](../../PhilosophyLean/HegelSpiritRight.lean#L5634) · [C20](../../READINGS.md#c20)
+推论　[`relief_condition`](../../PhilosophyLean/HegelSpiritRight.lean#L5743) · [C20](../../READINGS.md#c20)
 
 在原来已无需求超额时，能以有上限的直接给付加劳动所得补足生计缺口而不使产品余量增加，恰好当缺口扣去新增吸收量后余下的不超过给付上限。
 
@@ -3066,7 +3066,7 @@
 
 ### 1363
 
-推论　[`work_alone`](../../PhilosophyLean/HegelSpiritRight.lean#L5647) · [C21](../../READINGS.md#c21)
+推论　[`work_alone`](../../PhilosophyLean/HegelSpiritRight.lean#L5756) · [C21](../../READINGS.md#c21)
 
 若缺口为正、起初已有足够产出，既不准直接给付又无新吸收，便没有补齐而不增余量的方案。新增吸收恰等于缺口时可全凭劳动所得办到。
 
@@ -3086,7 +3086,7 @@
 
 ### 1364
 
-推论　[`reciprocal_exports`](../../PhilosophyLean/HegelSpiritRight.lean#L5658)
+推论　[`reciprocal_exports`](../../PhilosophyLean/HegelSpiritRight.lean#L5767)
 
 若第一地原余量加进口再减出口后小于原量，第二地按反向的同一批货算，新余量就不小于原量。
 
@@ -3106,7 +3106,7 @@
 
 ### 1365
 
-例证　[`outward_order`](../../PhilosophyLean/HegelSpiritRight.lean#L5673)
+例证　[`outward_order`](../../PhilosophyLean/HegelSpiritRight.lean#L5782)
 
 同一组可归责的行为可以人人都实现指定内容。若成员意欲这件事就构成此处所说共同实践，换成无人意欲它却不构成。
 
@@ -3118,7 +3118,7 @@
 
 ### 1366
 
-推论　[`two_vacancies`](../../PhilosophyLean/HegelSpiritRight.lean#L5684)
+推论　[`two_vacancies`](../../PhilosophyLean/HegelSpiritRight.lean#L5793)
 
 若两人各至少适合一职，则能分就两个不同且各自合适的位置，恰好当他们的可选位置合起来至少有两个。
 
@@ -3130,7 +3130,7 @@
 
 ### 1367
 
-推论　[`credential`](../../PhilosophyLean/HegelSpiritRight.lean#L5717)
+推论　[`credential`](../../PhilosophyLean/HegelSpiritRight.lean#L5826)
 
 若会员都合格且确有不合格者，则凭会员与否就能判资格，恰好当合格者全已入会。
 
@@ -3150,7 +3150,7 @@
 
 ### 1368
 
-推论　[`corporate_limit`](../../PhilosophyLean/HegelSpiritRight.lean#L927)
+推论　[`corporate_limit`](../../PhilosophyLean/HegelSpiritRight.lean#L1036)
 
 若每个团体都帮助所属成员，却有人不属任何团体，则每一入会者都得到所属团体保护，但并非人人有这种保护。
 
@@ -3162,7 +3162,7 @@
 
 ### 1369
 
-概念与条件　[`purpose_across_branches`](../../PhilosophyLean/HegelSpiritRight.lean#L5736)
+概念与条件　[`purpose_across_branches`](../../PhilosophyLean/HegelSpiritRight.lean#L5845)
 
 任何在同一团体成员间都能传递的性质都可从一人传到所有人，恰好当任两人可沿共同成员关系连通。
 
@@ -3174,7 +3174,7 @@
 
 ### 1370
 
-反例　[`all_assisted`](../../PhilosophyLean/HegelSpiritRight.lean#L5749)
+反例　[`all_assisted`](../../PhilosophyLean/HegelSpiritRight.lean#L5858)
 
 四人分两会，每会至少两人，每人都得会内保护，两会仍可完全不相通。
 
@@ -3194,7 +3194,7 @@
 
 ### 1371
 
-反例　[`consent_and_force`](../../PhilosophyLean/HegelSpiritRight.lean#L5803)
+反例　[`consent_and_force`](../../PhilosophyLean/HegelSpiritRight.lean#L5912)
 
 设能判定任意两位当事人是否为同一人。对一项有效转让，若原由卖方持物且买卖双方相异，就能安排意见和强弱，使人人主张财物归卖方，卖方比买方强，而仅据持有、各人意见和强弱作判断的规则没有一种能在说定前后都判对。
 
@@ -3206,7 +3206,7 @@
 
 ### 1372
 
-推论　[`natural_maxim`](../../PhilosophyLean/HegelSpiritRight.lean#L5820)
+推论　[`natural_maxim`](../../PhilosophyLean/HegelSpiritRight.lean#L5929)
 
 若某一项未向某人索求，则可有两套债务表都让索求不超出所欠，一套不欠这一项，一套欠这一项。
 
@@ -3218,7 +3218,7 @@
 
 ### 1373
 
-反例　[`same_levy`](../../PhilosophyLean/HegelSpiritRight.lean#L5829)
+反例　[`same_levy`](../../PhilosophyLean/HegelSpiritRight.lean#L5938)
 
 任给征额，都可有两人同样足付、所征相同，一个付后全无所余，一个仍有剩余。所征额不能判别有无剩余。
 
@@ -3238,7 +3238,7 @@
 
 ### 1374
 
-例证　[`projects_without_participation`](../../PhilosophyLean/HegelSpiritRight.lean#L5778)
+例证　[`projects_without_participation`](../../PhilosophyLean/HegelSpiritRight.lean#L5887)
 
 可以每一共同事项都有人愿而实行，一位成员在其中有自己的利益并参与，另一位却没有实际参与任何一项。
 
@@ -3250,7 +3250,7 @@
 
 ### 1375
 
-例证　[`participation_without_projects`](../../PhilosophyLean/HegelSpiritRight.lean#L5790)
+例证　[`participation_without_projects`](../../PhilosophyLean/HegelSpiritRight.lean#L5899)
 
 每人都愿意并实际参与与自身利益相联的一项共同事务，仍可有另一共同事项无人实行。
 
@@ -3262,7 +3262,7 @@
 
 ### 1376
 
-推论　[`enacted_rights`](../../PhilosophyLean/HegelSpiritRight.lean#L942)
+推论　[`enacted_rights`](../../PhilosophyLean/HegelSpiritRight.lean#L1051)
 
 若所欠双方都是成员，每个成员都享权且负义务，行动所知恰及负义务者，又在每一负义务者上产生内在于行动的改变，那么可归责的范围正好是享权者。
 
@@ -3282,7 +3282,7 @@
 
 ### 1377
 
-推论　[`local_reciprocity`](../../PhilosophyLean/HegelSpiritRight.lean#L5841)
+推论　[`local_reciprocity`](../../PhilosophyLean/HegelSpiritRight.lean#L5950)
 
 每个领域中如每项负欠都可沿该领域的负欠链走回，则在各领域分别看、合起来看，享有任一权利与负有任一义务都同在一人身上或都无。
 
@@ -3294,7 +3294,7 @@
 
 ### 1378
 
-反例　[`cross_sphere`](../../PhilosophyLean/HegelSpiritRight.lean#L5855)
+反例　[`cross_sphere`](../../PhilosophyLean/HegelSpiritRight.lean#L5964)
 
 甲只在第一域欠乙，乙只在第二域欠甲。合看人人都有权有责，各域内却不成立。
 
@@ -3306,7 +3306,7 @@
 
 ### 1379
 
-例证　[`unlike_performances`](../../PhilosophyLean/HegelSpiritRight.lean#L5866)
+例证　[`unlike_performances`](../../PhilosophyLean/HegelSpiritRight.lean#L5975)
 
 双方互有权责，任何一笔给付都没有同内容的反向给付。
 
@@ -3326,7 +3326,7 @@
 
 ### 1380
 
-推论　[`two_interests`](../../PhilosophyLean/HegelSpiritRight.lean#L5881)
+推论　[`two_interests`](../../PhilosophyLean/HegelSpiritRight.lean#L5990)
 
 从现状每经有限次变化仍兼保己利与公益，当且仅当可分别找两个含现状、经一步变化就仍在内的范围，其中一个保己利，另一个保公益。
 
@@ -3338,7 +3338,7 @@
 
 ### 1381
 
-反例　[`exceptional_pledge`](../../PhilosophyLean/HegelSpiritRight.lean#L5889)
+反例　[`exceptional_pledge`](../../PhilosophyLean/HegelSpiritRight.lean#L5998)
 
 任定截至哪天，只记一项特殊表态和截至当日的满足纪录，都无法判定从当日起己利是否始终受保障，即使公益一直有保障。
 
@@ -3358,7 +3358,7 @@
 
 ### 1382
 
-推论　[`shared_principle`](../../PhilosophyLean/HegelSpiritRight.lean#L5917)
+推论　[`shared_principle`](../../PhilosophyLean/HegelSpiritRight.lean#L6026)
 
 在全部三元组合上，一项内容既可由共同项与世俗资料判定，也可由共同项与信仰资料判定，当且仅当仅用共同项就能判定这一内容。
 
@@ -3372,7 +3372,7 @@
 
 ### 1383
 
-例证　[`distinct_matters`](../../PhilosophyLean/HegelSpiritRight.lean#L5935)
+例证　[`distinct_matters`](../../PhilosophyLean/HegelSpiritRight.lean#L6044)
 
 两个视角都可判定同一原则，秩序还看世俗项，信念还看信仰项。各自增添的内容不能只从另一视角读出。
 
@@ -3392,7 +3392,7 @@
 
 ### 1384
 
-推论　[`substitutions`](../../PhilosophyLean/HegelSpiritRight.lean#L5954)
+推论　[`substitutions`](../../PhilosophyLean/HegelSpiritRight.lean#L6063)
 
 免役数和所需数都不超总数时，能从储备中替补且替补不超免役数并满足需要，恰要求免役数不超原来富余数加储备。
 
@@ -3412,7 +3412,7 @@
 
 ### 1385
 
-推论　[`conditions_of_inclusion`](../../PhilosophyLean/HegelSpiritRight.lean#L5973)
+推论　[`conditions_of_inclusion`](../../PhilosophyLean/HegelSpiritRight.lean#L6082)
 
 从权利和相应自觉都缺乏到两者俱有，存在有限步骤恰好要求授予时不先索取这种自觉。
 
@@ -3434,7 +3434,7 @@
 
 ### 1386
 
-概念与条件　[`inward_limit`](../../PhilosophyLean/HegelSpiritRight.lean#L5993)
+概念与条件　[`inward_limit`](../../PhilosophyLean/HegelSpiritRight.lean#L6102)
 
 规则只凭外部情况可判定，恰当且仅当在任一固定外部情况下，只要对一种内在信念成立，就对任意另一种也成立。
 
@@ -3446,7 +3446,7 @@
 
 ### 1387
 
-例证　[`teaching_is_expression`](../../PhilosophyLean/HegelSpiritRight.lean#L6005)
+例证　[`teaching_is_expression`](../../PhilosophyLean/HegelSpiritRight.lean#L6114)
 
 若争点要求世俗项与信仰项都为真，合看两项可判定，单看共同项或给共同项添其中任一项都不够。
 
@@ -3458,7 +3458,7 @@
 
 ### 1388
 
-推论　[`no_single_church`](../../PhilosophyLean/HegelSpiritRight.lean#L6020)
+推论　[`no_single_church`](../../PhilosophyLean/HegelSpiritRight.lean#L6129)
 
 若有两位市民所属教会不同，就没有一个教会的成员范围恰等于全体市民。
 
@@ -3470,7 +3470,7 @@
 
 ### 1389
 
-反例　[`one_community`](../../PhilosophyLean/HegelSpiritRight.lean#L6028)
+反例　[`one_community`](../../PhilosophyLean/HegelSpiritRight.lean#L6137)
 
 即便人人所属教会相同，仍可以按具体个人分辨某项资格而无法按其教会分辨。
 
@@ -3490,7 +3490,7 @@
 
 ### 1390
 
-推论　[`continuous_operation`](../../PhilosophyLean/HegelSpiritRight.lean#L6055)
+推论　[`continuous_operation`](../../PhilosophyLean/HegelSpiritRight.lean#L6164)
 
 一项职能经得起任意有限层的依赖检查，恰在它自身和从它沿需要关系可到的一切职能都有履行能力时。
 
@@ -3502,7 +3502,7 @@
 
 ### 1391
 
-例证　[`mutual_veto`](../../PhilosophyLean/HegelSpiritRight.lean#L6098)
+例证　[`mutual_veto`](../../PhilosophyLean/HegelSpiritRight.lean#L6207)
 
 两方都须赞成所选结果时，每方都能使任何指定结果被否决。某个结果能获通过恰在两方选择相同之时。
 
@@ -3522,7 +3522,7 @@
 
 ### 1392
 
-推论　[`accepted_revisions`](../../PhilosophyLean/HegelSpiritRight.lean#L6109)
+推论　[`accepted_revisions`](../../PhilosophyLean/HegelSpiritRight.lean#L6218)
 
 起点已获接受时，所有有限次修订可达的文本都获接受，恰当且仅当从每一可达且已获接受的文本再改一次仍获接受。
 
@@ -3542,7 +3542,7 @@
 
 ### 1393
 
-推论　[`powers_coordinate`](../../PhilosophyLean/HegelSpiritRight.lean#L957)
+推论　[`powers_coordinate`](../../PhilosophyLean/HegelSpiritRight.lean#L1066)
 
 若分类后再作决定的结果足以判定某案是否合乎法律，只看分类也一定足以判定。
 
@@ -3554,7 +3554,7 @@
 
 ### 1394
 
-例证　[`office_and_sale`](../../PhilosophyLean/HegelSpiritRight.lean#L6123)
+例证　[`office_and_sale`](../../PhilosophyLean/HegelSpiritRight.lean#L6232)
 
 设权属在合格的甲名下，乙却不合格，则甲乙必相异。可以订立买方为乙、双方均同意且已声明的契约，标的可让与，按约确有转让结果，却不能保证转让后的权利人总合格。
 
@@ -3574,7 +3574,7 @@
 
 ### 1395
 
-概念与条件　[`public_functions`](../../PhilosophyLean/HegelSpiritRight.lean#L6141)
+概念与条件　[`public_functions`](../../PhilosophyLean/HegelSpiritRight.lean#L6250)
 
 按 §278 的两项限定，国家职能逐项都不独立自存，也都不以个人的特殊意志为最后根据，等价于对全部职能分别作出这两项限定。
 
@@ -3586,7 +3586,7 @@
 
 ### 1396
 
-推论　[`decisive_subject`](../../PhilosophyLean/HegelSpiritRight.lean#L6157)
+推论　[`decisive_subject`](../../PhilosophyLean/HegelSpiritRight.lean#L6266)
 
 若有最后决定这一环节，凡起最后决定作用的环节都具有人格形式，而具有人格形式的环节都体现于一个人，那么便有一个人体现了具有人格形式的最后决定环节。
 
@@ -3598,7 +3598,7 @@
 
 ### 1397
 
-推论　[`birth`](../../PhilosophyLean/HegelSpiritRight.lean#L6171)
+推论　[`birth`](../../PhilosophyLean/HegelSpiritRight.lean#L6280)
 
 就国家意志最后的自我而言，若君主是直接的个体，这一直接性带有自然的规定，这里的自然规定又落实为出生，那么君主因出生而被指定。
 
@@ -3610,7 +3610,7 @@
 
 ### 1398
 
-推论　[`vacancy`](../../PhilosophyLean/HegelSpiritRight.lean#L6185)
+推论　[`vacancy`](../../PhilosophyLean/HegelSpiritRight.lean#L6294)
 
 若每逢王位空缺，继承次序都已确定，且这种确定能使各派免于争夺空缺的王位，则没有一次空缺伴有派系争位。
 
@@ -3622,7 +3622,7 @@
 
 ### 1399
 
-推论　[`different_consequences`](../../PhilosophyLean/HegelSpiritRight.lean#L6200)
+推论　[`different_consequences`](../../PhilosophyLean/HegelSpiritRight.lean#L6309)
 
 把可从人民福祉经某个可用中项引出的判断称为这里的结论。若世袭可以这样推出，又有可用的中项引出不同的判断，世袭便是可得的结论之一，结论并不唯一。
 
@@ -3642,7 +3642,7 @@
 
 ### 1400
 
-推论　[`right_of_pardon`](../../PhilosophyLean/HegelSpiritRight.lean#L6215)
+推论　[`right_of_pardon`](../../PhilosophyLean/HegelSpiritRight.lean#L6324)
 
 设主权者能实现黑格尔所说使已发生之事归于未发生的精神力量，由此有赦免权，而且这种实现能力专属于主权者。于是主权者有赦免权，非主权者没有上述实现能力。
 
@@ -3662,7 +3662,7 @@
 
 ### 1401
 
-推论　[`advice`](../../PhilosophyLean/HegelSpiritRight.lean#L6231)
+推论　[`advice`](../../PhilosophyLean/HegelSpiritRight.lean#L6340)
 
 设呈请裁断某一事务的商议者都要提出该事的客观根据，提出根据者须就此负责。凡经呈请的事务，都有一位商议者既呈请此事，又提出根据并为此负责。
 
@@ -3674,7 +3674,7 @@
 
 ### 1402
 
-推论　[`final_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L6246)
+推论　[`final_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L6355)
 
 若就政府行为负此责任的只有商议职分，而作最后决断这一职分有别于商议职分，那么最后决断这一职分不负此责，凡负此责的职分都与之有别。
 
@@ -3694,7 +3694,7 @@
 
 ### 1403
 
-推论　[`guarantees`](../../PhilosophyLean/HegelSpiritRight.lean#L6072)
+推论　[`guarantees`](../../PhilosophyLean/HegelSpiritRight.lean#L6181)
 
 任意配置能力时，只要甲经得起任意有限层依赖检查就保证乙也经得起，恰好要求从甲沿需要关系能走到乙。
 
@@ -3706,7 +3706,7 @@
 
 ### 1404
 
-例证　[`circle_of_offices`](../../PhilosophyLean/HegelSpiritRight.lean#L6083)
+例证　[`circle_of_offices`](../../PhilosophyLean/HegelSpiritRight.lean#L6192)
 
 三职务单向成环，没有一对直接互相依赖，仍在任何能力配置下各自的持续运作都能保证其余两项。
 
@@ -3726,7 +3726,7 @@
 
 ### 1405
 
-推论　[`another_qualified`](../../PhilosophyLean/HegelSpiritRight.lean#L6677)
+推论　[`another_qualified`](../../PhilosophyLean/HegelSpiritRight.lean#L6974)
 
 给定这一职位的获任者。若有至少两位不同的人具备任职能力，就有一位具备能力的人有别于获任者。
 
@@ -3746,7 +3746,7 @@
 
 ### 1406
 
-推论　[`local_check`](../../PhilosophyLean/HegelSpiritRight.lean#L6689)
+推论　[`local_check`](../../PhilosophyLean/HegelSpiritRight.lean#L6986)
 
 上级和地方材料合用足以分辨事实，恰当且仅当上级资料相同而事实不同的每一对情况都能由地方资料分开。
 
@@ -3758,7 +3758,7 @@
 
 ### 1407
 
-推论　[`individual_conduct`](../../PhilosophyLean/HegelSpiritRight.lean#L6700)
+推论　[`individual_conduct`](../../PhilosophyLean/HegelSpiritRight.lean#L6997)
 
 设上级与地方的材料合在一起能辨明某项行为。若有上级材料相同而行为有别的情形，就有这样一组情形，地方材料能显出差别。
 
@@ -3778,7 +3778,7 @@
 
 ### 1408
 
-推论　[`deputy`](../../PhilosophyLean/HegelSpiritRight.lean#L6709)
+推论　[`deputy`](../../PhilosophyLean/HegelSpiritRight.lean#L7006)
 
 若每个部门都派出代表，凡获派者都熟悉本部门的需要，也都负有商议公共利益的职责，那么各部门都派出了兼具这份见识和职责的代表。
 
@@ -3798,7 +3798,7 @@
 
 ### 1409
 
-推论　[`spark`](../../PhilosophyLean/HegelSpiritRight.lean#L6719)
+推论　[`spark`](../../PhilosophyLean/HegelSpiritRight.lean#L7016)
 
 就同一火星说，若落在火药堆上和落在坚实地上所生的危险有别，就没有一种危险程度适用于所有落处。
 
@@ -3818,7 +3818,7 @@
 
 ### 1410
 
-推论　[`sacrifice`](../../PhilosophyLean/HegelSpiritRight.lean#L6725)
+推论　[`sacrifice`](../../PhilosophyLean/HegelSpiritRight.lean#L7022)
 
 若实际牺牲掉的东西就没有保住，而本要保全的生命或财产中确有一项被牺牲，便没有把原要保全的每一项都保住。
 
@@ -3838,7 +3838,7 @@
 
 ### 1411
 
-推论　[`means_of_decision`](../../PhilosophyLean/HegelSpiritRight.lean#L6733)
+推论　[`means_of_decision`](../../PhilosophyLean/HegelSpiritRight.lean#L7030)
 
 设仲裁须得同意，而有关国家没有同意仲裁。再设在各可能结局中，若未达协议而争执得以裁决，就只能诉诸战争。若确有未达协议而得以裁决的可能结局，那么仲裁行不通，并且有一种可能结局是在未达协议时经战争裁决。
 
@@ -3860,7 +3860,7 @@
 
 ### 1412
 
-推论　[`once_in_history`](../../PhilosophyLean/HegelSpiritRight.lean#L6743)
+推论　[`once_in_history`](../../PhilosophyLean/HegelSpiritRight.lean#L7040)
 
 若同一民族所担负的时代使命总属同一原则，又以原则相同为同一时代的充分条件，则一个民族至多能担负一个时代的使命。
 
@@ -3872,7 +3872,7 @@
 
 ### 1413
 
-概念与条件　[`fourth_principle`](../../PhilosophyLean/HegelSpiritRight.lean#L6750)
+概念与条件　[`fourth_principle`](../../PhilosophyLean/HegelSpiritRight.lean#L7047)
 
 把第四种形态写成包含一次返回，把这里的返回限定为从无限对立中返回。若 x 属第四种形态，便有一种以无限对立为特征的形态，x 是从它返回的。
 
@@ -3884,7 +3884,7 @@
 
 ### 1414
 
-概念与条件　[`forms_of_truth`](../../PhilosophyLean/HegelSpiritRight.lean#L6759)
+概念与条件　[`forms_of_truth`](../../PhilosophyLean/HegelSpiritRight.lean#L7056)
 
 给定同一真理 t，自我意识在国家中见到它的现实，在宗教中有对它的感受和表象，在科学中有对它的概念认识。由此可以说，有一项真理在这三种形式中呈现。
 
@@ -3904,7 +3904,7 @@
 
 ### 1415
 
-概念与条件　[`localAndHigher`](../../PhilosophyLean/HegelSpiritRight.lean#L6924)
+概念与条件　[`localAndHigher`](../../PhilosophyLean/HegelSpiritRight.lean#L7247)
 
 无人既当选又获认可，等价于每个当选者都未获认可。
 
@@ -3916,7 +3916,7 @@
 
 ### 1416
 
-推论　[`appointment`](../../PhilosophyLean/HegelSpiritRight.lean#L6952)
+推论　[`appointment`](../../PhilosophyLean/HegelSpiritRight.lean#L7275)
 
 若两位不同的人都有能力，资格真假无法单独挑出指定一人。任给任务范围，都可安排所有合格者恰好履行这些任务，使两人的履职范围相同。
 
@@ -3936,7 +3936,7 @@
 
 ### 1417
 
-推论　[`complementaryReview`](../../PhilosophyLean/HegelSpiritRight.lean#L6930)
+推论　[`complementaryReview`](../../PhilosophyLean/HegelSpiritRight.lean#L7253)
 
 合看上级和地方资料能认出滥权，恰要求上级看来相同的一件滥权和一件无滥权的事必有地方资料的差异。
 
@@ -3948,7 +3948,7 @@
 
 ### 1418
 
-例证　[`aloneInsufficient`](../../PhilosophyLean/HegelSpiritRight.lean#L6940)
+例证　[`aloneInsufficient`](../../PhilosophyLean/HegelSpiritRight.lean#L7263)
 
 若两份是非记录互异算作违规，单看哪一份都不足以判别，合看就够。
 
@@ -3968,7 +3968,7 @@
 
 ### 1419
 
-例证　[`acquired_then_contracted`](../../PhilosophyLean/HegelSpiritRight.lean#L978)
+例证　[`acquired_then_contracted`](../../PhilosophyLean/HegelSpiritRight.lean#L1087)
 
 从尚无权属的任一状态出发，若出卖人对标的物的意志规定可见，双方相异且都表示同意，契约已声明，标的又可让渡，则有先取得再转让的一对状态，转让后买卖双方都有提出请求的依据。就全部状态说，仅凭谁持物不能判权，凭权属可以。
 
@@ -3988,7 +3988,7 @@
 
 ### 1420
 
-概念与条件　[`equalBurden`](../../PhilosophyLean/HegelSpiritRight.lean#L6963)
+概念与条件　[`equalBurden`](../../PhilosophyLean/HegelSpiritRight.lean#L7286)
 
 存在某一金额可由两项不同的可行给付达到，等价于价格在可行范围上不具单射性。
 
@@ -4008,7 +4008,7 @@
 
 ### 1421
 
-推论　[`officesAndEstates`](../../PhilosophyLean/HegelSpiritRight.lean#L6976)
+推论　[`officesAndEstates`](../../PhilosophyLean/HegelSpiritRight.lean#L7299)
 
 若甲需要中项、中项需要乙、乙又需要甲，则任意能力条件下甲与乙能持续运作等价。
 
@@ -4028,7 +4028,7 @@
 
 ### 1422
 
-推论　[`estateAndSupport`](../../PhilosophyLean/HegelSpiritRight.lean#L6994)
+推论　[`estateAndSupport`](../../PhilosophyLean/HegelSpiritRight.lean#L7317)
 
 最低所需为正时，把全部收入给一方不合双方都有保障的条件。等分且双方够用恰要求总额至少为两倍所需并能整分为两份。
 
@@ -4048,7 +4048,7 @@
 
 ### 1423
 
-推论　[`seats`](../../PhilosophyLean/HegelSpiritRight.lean#L7010)
+推论　[`seats`](../../PhilosophyLean/HegelSpiritRight.lean#L7333)
 
 两个领域各有合资格者时，能各选一名合资格且彼此不同的人，恰在两个候选范围合起来至少有两人时。
 
@@ -4060,7 +4060,7 @@
 
 ### 1424
 
-反例　[`oneInsider`](../../PhilosophyLean/HegelSpiritRight.lean#L7018)
+反例　[`oneInsider`](../../PhilosophyLean/HegelSpiritRight.lean#L7341)
 
 人人都有所属领域，各领域也都有合资格者，却仍可能选不出两位不同代表。
 
@@ -4080,7 +4080,7 @@
 
 ### 1425
 
-推论　[`fixedVote`](../../PhilosophyLean/HegelSpiritRight.lean#L7031)
+推论　[`fixedVote`](../../PhilosophyLean/HegelSpiritRight.lean#L7354)
 
 能按议题预先列定与每次实际表决相符的投票表，当且仅当议题相同的两次投票必相同。
 
@@ -4092,7 +4092,7 @@
 
 ### 1426
 
-例证　[`revisedVote`](../../PhilosophyLean/HegelSpiritRight.lean#L7049)
+例证　[`revisedVote`](../../PhilosophyLean/HegelSpiritRight.lean#L7372)
 
 每个原意见都兼容两种情况。若赞成要原已赞成且新材料也支持，事前意见不能独定最终票，加上新材料就能。
 
@@ -4104,7 +4104,7 @@
 
 ### 1427
 
-例证　[`authorizedRevision`](../../PhilosophyLean/HegelSpiritRight.lean#L7063)
+例证　[`authorizedRevision`](../../PhilosophyLean/HegelSpiritRight.lean#L7386)
 
 每领域有合格人、合计不少于两名，就能选出分属两席的合格者，安排他们见同一证据时同投一票，却没有只依领域预定的表能涵盖所有证据下的投票。
 
@@ -4124,7 +4124,7 @@
 
 ### 1428
 
-推论　[`turnout`](../../PhilosophyLean/HegelSpiritRight.lean#L7079)
+推论　[`turnout`](../../PhilosophyLean/HegelSpiritRight.lean#L7402)
 
 设一方全员投票，对方弃投数从零到该方人数。前者人数较少却在实际票数上严格胜出，当且仅当前者人数较少且对方弃投数超过双方原有人数之差。
 
@@ -4144,7 +4144,7 @@
 
 ### 1429
 
-推论　[`secondChamber`](../../PhilosophyLean/HegelSpiritRight.lean#L7087)
+推论　[`secondChamber`](../../PhilosophyLean/HegelSpiritRight.lean#L7410)
 
 加设两院都同意才通过，则共同误准必为第一院误准。至少拦下一项误准，恰在第二院不通过某项第一院误准的议案时。
 
@@ -4166,7 +4166,7 @@
 
 ### 1430
 
-推论　[`publishedProceedings`](../../PhilosophyLean/HegelSpiritRight.lean#L7100)
+推论　[`publishedProceedings`](../../PhilosophyLean/HegelSpiritRight.lean#L7423)
 
 结果连同公布的辩论内容能判明某事，恰在结果一样、该事一真一假的情形下，所公布内容必有区别。
 
@@ -4178,7 +4178,7 @@
 
 ### 1431
 
-推论　[`publicLearning`](../../PhilosophyLean/HegelSpiritRight.lean#L7110)
+推论　[`publicLearning`](../../PhilosophyLean/HegelSpiritRight.lean#L7433)
 
 旧材料能确定的，加上辩论仍能确定。某一事实在此时才可确定，恰要求旧材料容有反例，且辩论把本案同每一这类反例分开。
 
@@ -4190,7 +4190,7 @@
 
 ### 1432
 
-例证　[`recordAndMandate`](../../PhilosophyLean/HegelSpiritRight.lean#L7130)
+例证　[`recordAndMandate`](../../PhilosophyLean/HegelSpiritRight.lean#L7453)
 
 原先赞成而新证据不支持，可由原意见加证据判明，重复原意见两遍则不行。在实际给定的一例上，增加证据才可确认这种变化条件。
 
@@ -4210,7 +4210,7 @@
 
 ### 1433
 
-例证　[`publicMixture`](../../PhilosophyLean/HegelSpiritRight.lean#L7149)
+例证　[`publicMixture`](../../PhilosophyLean/HegelSpiritRight.lean#L7472)
 
 每次如实报告需要却一律指称有责任时，有一例从无信息到能确定需要。报告不能判明是否真负责任，而且可使每次有需要时都有指称。
 
@@ -4224,7 +4224,7 @@
 
 ### 1434
 
-反例　[`reception`](../../PhilosophyLean/HegelSpiritRight.lean#L7165)
+反例　[`reception`](../../PhilosophyLean/HegelSpiritRight.lean#L7488)
 
 只要有接受者也有不接受者，是否发出指定消息并得到接受，就不能由消息本身判定。
 
@@ -4244,7 +4244,7 @@
 
 ### 1435
 
-推论　[`princely_power`](../../PhilosophyLean/HegelSpiritRight.lean#L7174)
+推论　[`princely_power`](../../PhilosophyLean/HegelSpiritRight.lean#L7497)
 
 若有与实体性意志同一的主体性环节，这种主体性具有人格形式，而人格形式又体现于具体的人，则有人体现这种同实体性意志合一的主体性。
 
@@ -4264,7 +4264,7 @@
 
 ### 1436
 
-概念与条件　[`treaty`](../../PhilosophyLean/HegelSpiritRight.lean#L998)
+概念与条件　[`treaty`](../../PhilosophyLean/HegelSpiritRight.lean#L1107)
 
 设「条约应当遵守」在一切场合都成立，国家之间先前的关系符合条约，后来不再符合。那么这项原则先前有效，后来关系不再符合条约时也仍有效。
 
@@ -4284,7 +4284,7 @@
 
 ### 1437
 
-推论　[`stage_bearer`](../../PhilosophyLean/HegelSpiritRight.lean#L1006)
+推论　[`stage_bearer`](../../PhilosophyLean/HegelSpiritRight.lean#L1115)
 
 固定当下的发展阶段。若其承担者享有黑格尔所称的这项权利，又若某民族一旦承担此阶段，其他民族就都无此权利，那么本阶段至多有一个承担民族。
 
@@ -4296,7 +4296,7 @@
 
 ### 1438
 
-推论　[`grasping_anew`](../../PhilosophyLean/HegelSpiritRight.lean#L1016)
+推论　[`grasping_anew`](../../PhilosophyLean/HegelSpiritRight.lean#L1125)
 
 若每次完成的自我把握又成为下一次把握的对象，而且这次再把握相对于它所把握的那一次处在更高阶段，则每次完成的自我把握，都有一次以它为对象且处在更高阶段的把握。
 
@@ -4316,7 +4316,7 @@
 
 ### 1439
 
-推论　[`common_truth`](../../PhilosophyLean/HegelSpiritRight.lean#L1033)
+推论　[`common_truth`](../../PhilosophyLean/HegelSpiritRight.lean#L1142)
 
 国家和宗教各自能判定某项真理，恰在每一步保持国家呈现或宗教呈现不变的任意有限链上，这项真理都从首项传至末项。
 
@@ -4330,7 +4330,7 @@
 
 ### 1440
 
-推论　[`reconciliation`](../../PhilosophyLean/HegelSpiritRight.lean#L1049)
+推论　[`reconciliation`](../../PhilosophyLean/HegelSpiritRight.lean#L1158)
 
 设宗教领域进入世俗生活、世俗领域发展到法和法律的合理性，二者合在一起使和解成为客观的。再设这种和解使国家成为理性的现实。若上述两种变化发生，便有客观的和解，国家也成为理性的现实。
 
@@ -4382,7 +4382,7 @@
 
 ### 1443
 
-反例　[`constitutional_case`](../../PhilosophyLean/HegelSpiritRight.lean#L964)
+反例　[`constitutional_case`](../../PhilosophyLean/HegelSpiritRight.lean#L1073)
 
 买卖双方不同、卖者持物而权属已转，双方都有主张依据。按在手人分类，无论事后如何处理都无法普遍判对所有人的权属，按权属记载则可以。
 

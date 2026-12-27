@@ -51,10 +51,17 @@ def data(name):
 def references():
     """Only the base theorems go here. Definition links are checked separately."""
     inventory = {(r["file"], r["line"]): r["name"] for r, _ in cases()}
-    # An embedded Chinese phrase is tied to the declaration in the checked
-    # revision record. An arbitrary descriptive caption cannot stand in for it.
+    # Bind each Chinese label to one particular declaration. Some unchanged
+    # statements occur inside revised paragraphs and have no revision record.
     with (ROOT / "data" / "revisions.jsonl").open(encoding="utf8") as handle:
         captions = {r["name"]: r["caption"] for r in map(json.loads, handle) if "caption" in r}
+    retained_labels = {
+        "PhilosophyLean.Spirit.virtue_and_world": "德性与世道",
+        "PhilosophyLean.Spirit.law_test_underdetermines": "形式审查的证明",
+        "PhilosophyLean.Velleman.Doables.splitting_rationalizes": "将所做和所弃一起记下",
+    }
+    require(not captions.keys() & retained_labels.keys(), "Check revised label")
+    captions.update(retained_labels)
     require(len(captions) == len(set(captions.values())), "Ambiguous proof captions")
     seen = set()
     for author in AUTHORS:

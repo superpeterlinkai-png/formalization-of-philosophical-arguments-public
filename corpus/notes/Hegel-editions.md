@@ -147,15 +147,15 @@
 
 [初印本第 232 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=257)的 §244 把生计下坠同权利感和靠劳动维生的荣誉联系起来。§245 在本页起头，[第 233 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=258)才展开两种救济。直接供养关系到自立。给工作又增加产量，原来已经有了产品过剩和相应的、自己也生产的消费者不足。若就业又使同一批人有收入，就还得问他们能吸收多少新增产品。
 
-[workAndConsumption](../RevisitHegel.lean#L88)让同一安排同时决定工资、产量、吸收量。若起初供给量不低于需求量，没有一种可行工作既足以补收入缺口又不加重过剩，恰在每一种足以补缺的可行工作都使吸收量增得比产量少。若连一种足以补缺的工作都没有，全称条件照样满足。要说问题确由生产过剩造成，还须给出满足收入要求的安排。[honour_and_income](../PhilosophyLean/HegelSpiritRight.lean#L5613)则另外检查收入记载并未给出荣誉感的事实。
+[workAndConsumption](../RevisitHegel.lean#L88)让同一安排同时决定工资、产量、吸收量。若起初供给量不低于需求量，没有一种可行工作既足以补收入缺口又不加重过剩，恰在每一种足以补缺的可行工作都使吸收量增得比产量少。若连一种足以补缺的工作都没有，全称条件照样满足。要说问题确由生产过剩造成，还须给出满足收入要求的安排。[honour_and_income](../PhilosophyLean/HegelSpiritRight.lean#L5722)则另外检查收入记载并未给出荣誉感的事实。
 
 ### §270 同一条长注中的两件事
 
-从[第 263 页末](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=288)的星号读到[第 264 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=289)。贵格会、再洗礼派等与国家直接义务的关系牵涉宣誓、服役及以别的给付相抵。[substitutions](../PhilosophyLean/HegelSpiritRight.lean#L5954)按人手等量替补作了一个额外假设，得到的数目界限没有规定国家应当宽容谁。
+从[第 263 页末](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=288)的星号读到[第 264 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=289)。贵格会、再洗礼派等与国家直接义务的关系牵涉宣誓、服役及以别的给付相抵。[substitutions](../PhilosophyLean/HegelSpiritRight.lean#L6063)按人手等量替补作了一个额外假设，得到的数目界限没有规定国家应当宽容谁。
 
 再从第 264 页下半页读至[第 265 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=290)。黑格尔反对以犹太人的分离状态为由拒绝给予市民权利。先说他们首先是人，再说在市民社会中自觉地作为法权人格，这种自觉可以由已经给予的权利促成。他又期待从这种自觉中生长出思想方式和意向的调和。若以排斥延续这种分离，国家自身就须为此受责。[转写参看](https://grundlinien.de/270/)。
 
-[conditions_of_inclusion](../PhilosophyLean/HegelSpiritRight.lean#L5973)只给先获权再形成自觉这一条发展路，另可等待。若再让自觉成为授予的先决条件，两个都没有的人会停在原地。[otherWay](checks/GPR.lean#L95)添上先形成自觉的独立途径，原必要条件随即失效。[delayed](checks/GPR.lean#L101)保留原规则，表明获权之后允许形成自觉与必定形成自觉仍有区别。这些公式都不能把形成某种态度变成一个人有资格取得权利的理由。
+[conditions_of_inclusion](../PhilosophyLean/HegelSpiritRight.lean#L6082)只给先获权再形成自觉这一条发展路，另可等待。若再让自觉成为授予的先决条件，两个都没有的人会停在原地。[otherWay](checks/GPR.lean#L95)添上先形成自觉的独立途径，原必要条件随即失效。[delayed](checks/GPR.lean#L101)保留原规则，表明获权之后允许形成自觉与必定形成自觉仍有区别。这些公式都不能把形成某种态度变成一个人有资格取得权利的理由。
 
 ### 国家之间的争执与和平的可能
 

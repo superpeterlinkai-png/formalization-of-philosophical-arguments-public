@@ -14,7 +14,7 @@
 
 ### 3951
 
-推论　[`extrinsic_motives_insufficient`](../../PhilosophyLean/RelativityBooks.lean#L831)
+推论　[`extrinsic_motives_insufficient`](../../PhilosophyLean/RelativityBooks.lean#L820)
 
 若要求约束全体成员，而成员中有既不怕制裁也不求合群者，「受约束的成员总有这两种动机之一」便不成立。
 
@@ -38,7 +38,7 @@
 
 ### 3953
 
-推论　[`shared_theme_without_clash`](../../PhilosophyLean/RelativityBooks.lean#L843)
+推论　[`shared_theme_without_clash`](../../PhilosophyLean/RelativityBooks.lean#L832)
 
 设对一项选择已有意见和有根据形成意见，都要求能想到所涉的每种做法。q 与 r 属同一题材，对 r 已有意见，q 却涉及未曾想到的 a。于是同题材中有已有意见的事项，q 与 r 相异，对 q 既没有意见，也没有形成意见的根据。
 
@@ -58,7 +58,7 @@
 
 ### 3954
 
-推论　[`woundNeedsSettlement`](../../PhilosophyLean/RelativityBooks.lean#L859)
+推论　[`woundNeedsSettlement`](../../PhilosophyLean/RelativityBooks.lean#L845)
 
 若伤势确定须有约定或相应表演，而孩子曾比划了一刀，既未约定伤势也未作相应表演，就有比划了一刀而伤势未定的场合，故不能由每一次比划都推出伤势已定。
 
@@ -78,7 +78,7 @@
 
 ### 3955
 
-推论　[`intelligibleSpam`](../../PhilosophyLean/RelativityBooks.lean#L46)
+推论　[`intelligibleSpam`](../../PhilosophyLean/RelativityBooks.lean#L45)
 
 若显出参与相互理解的消息也显出发信者自觉在参与，又有一条可懂的消息没有显出这种自觉，就有可懂的消息没有显出参与相互理解。可懂本身不保证显示这种参与。
 
@@ -90,7 +90,7 @@
 
 ### 3956
 
-推论　[`deliberationOnScreen`](../../PhilosophyLean/RelativityBooks.lean#L872)
+推论　[`deliberationOnScreen`](../../PhilosophyLean/RelativityBooks.lean#L858)
 
 若有一幕显出盘算而还不显得真在想，又有一幕显得真在想且像是觉察到自己的状态，则显出盘算尚不足以使角色显得真在想。可取相异的两幕，一幕显出盘算，另一幕显得真在想且有这份自觉。
 
@@ -102,7 +102,7 @@
 
 ### 3957
 
-推论　[`adaptingWhatIsSaid`](../../PhilosophyLean/RelativityBooks.lean#L4734)
+推论　[`adaptingWhatIsSaid`](../../PhilosophyLean/RelativityBooks.lean#L4348)
 
 设在相互迁就的交谈中，乙的来信 b 显出他把甲的前信 a 读作 r，甲答 b 的信 c 便照顾到 r，也显出甲怎样读 b。若 b 显出某种读法而甲作了这种回复，则 c 显出甲怎样读 b，也有一种 b 所显出的对 a 的读法为 c 所照顾。
 
@@ -122,7 +122,7 @@
 
 ### 3959
 
-推论　[`lookingAroundCorner`](../../PhilosophyLean/RelativityBooks.lean#L4693)
+推论　[`lookingAroundCorner`](../../PhilosophyLean/RelativityBooks.lean#L4307)
 
 若看见拐角那边须有化身转身去看的动作，化身这样转又须玩家给出能促成该动作的输入，则凡玩家得以看见的这类场合，都有一次转身和玩家促成它的输入。
 
@@ -134,7 +134,7 @@
 
 ### 3960
 
-推论　[`skilledManipulation`](../../PhilosophyLean/RelativityBooks.lean#L4706)
+推论　[`skilledManipulation`](../../PhilosophyLean/RelativityBooks.lean#L4320)
 
 设熟练运用化身时意在游戏中有所作为，仍要用到手上的动作，这些细部动作已不逐项列入明确意向。只要有这种熟练操作，就有一次行动是有意做的，所用的某个手上动作却不曾明确打算。并非凡有意为之的行动都要逐项打算用到的动作。
 
@@ -146,7 +146,7 @@
 
 ### 3961
 
-推论　[`firstPersonReference`](../../PhilosophyLean/RelativityBooks.lean#L4721)
+推论　[`firstPersonReference`](../../PhilosophyLean/RelativityBooks.lean#L4335)
 
 设此类指着说「那就是我」的话，按具身的读法为真，恰当所指是说话者自己的身体。若 b 是 p 的身体，p 以这句话指向 b，这句话依此读法为真。
 
@@ -166,7 +166,7 @@
 
 ### 4087
 
-推论　[`actingWithAvatar`](../../PhilosophyLean/RelativityBooks.lean#L6047) · [C51](../../READINGS.md#c51)
+推论　[`actingWithAvatar`](../../PhilosophyLean/RelativityBooks.lean#L5630) · [C51](../../READINGS.md#c51)
 
 若在所取的每次化身行动中，都有一项由玩家自己的信念和欲望促成的意向直接支配它，而这样的支配足以使动作具有身体行动中有关施事的特征，则所取的每次化身行动都具有这一特征。
 
@@ -178,7 +178,7 @@
 
 ### 3958
 
-推论　[`growingIntoTheSuit`](../../PhilosophyLean/RelativityBooks.lean#L6060) · [C52](../../READINGS.md#c52)
+推论　[`growingIntoTheSuit`](../../PhilosophyLean/RelativityBooks.lean#L5643) · [C52](../../READINGS.md#c52)
 
 若有一种性情与化身的外表相称，且已在举止中表现出来，若据此可以预期玩家会养成相应性情，进而可以预期它会引导后来的行动，就有这样一种性情，与外表相称，见于举止，两项预期也都关乎它。
 
@@ -190,7 +190,7 @@
 
 ### 4088
 
-推论　[`selvesOfOneMind`](../../PhilosophyLean/RelativityBooks.lean#L6073) · [C53](../../READINGS.md#c53)
+推论　[`selvesOfOneMind`](../../PhilosophyLean/RelativityBooks.lean#L5656) · [C53](../../READINGS.md#c53)
 
 若 x 与 y 是不同的生灵，同属一个心灵，这心灵对每一位都有以其为对象的自我构想，而每项构想都指向特定的一位，则有同一心灵持有相异的两项构想，分别关于 x 与 y。
 
@@ -210,7 +210,7 @@
 
 ### 3962
 
-推论　[`continuingToLiveTogether`](../../PhilosophyLean/RelativityBooks.lean#L1187)
+推论　[`continuingToLiveTogether`](../../PhilosophyLean/RelativityBooks.lean#L1138)
 
 若长久留下罪犯的名目会使当事人被隔开，而在双方还得共居的地方，隔开一方的处理办法行不通，那么须继续共居时，行得通的处理就不能给一方留下这样的名目。
 
@@ -230,7 +230,7 @@
 
 ### 3964
 
-推论　[`northFromHere`](../../PhilosophyLean/RelativityBooks.lean#L1209)
+推论　[`northFromHere`](../../PhilosophyLean/RelativityBooks.lean#L1160)
 
 若 B 在 A 之北，此处即 A，且去北边的目的地可以按身体所辨认出的北向走，那么一旦辨出了北向，便有一个方向既是所辨认的北向，又是从这里去 B 的走法。
 
@@ -250,7 +250,7 @@
 
 ### 3963
 
-推论　[`reasonsWithAllFacts`](../../PhilosophyLean/RelativityBooks.lean#L1197)
+推论　[`reasonsWithAllFacts`](../../PhilosophyLean/RelativityBooks.lean#L1148)
 
 若全部事实 f 在某个视角下构成反对做 a 的压倒性理由，在另一视角下却不构成，就没有一条只取事实和行动类型为参数的规则能逐项给出这样的理由判断。
 
@@ -270,7 +270,7 @@
 
 ### 3965
 
-推论　[`potentialBasisOfAnAction`](../../PhilosophyLean/RelativityBooks.lean#L4757)
+推论　[`potentialBasisOfAnAction`](../../PhilosophyLean/RelativityBooks.lean#L4361)
 
 设每一理由都有可能成为行事的根据，成为所据的考虑便是作为理由而促成这一行为，这样促成的行为就是行动。那么对每一理由，都有一种可能的场合，行动者据此而行，它以理由的身份促成该行为，行为也是行动。
 
@@ -290,7 +290,7 @@
 
 ### 3966
 
-推论　[`proposalForAnyAgent`](../../PhilosophyLean/RelativityBooks.lean#L4791)
+推论　[`proposalForAnyAgent`](../../PhilosophyLean/RelativityBooks.lean#L4399)
 
 设一项欲望合格须有所说行动有助于满足它，也须能照章中所说一致地提出它作充分理由。若按这项提议，任何理性行动者都能认出它有这样的资格，那么欲望合格时，该行动有助于满足它，也没有哪位理性行动者认不出这份提议所说的理由资格。
 
@@ -302,7 +302,7 @@
 
 ### 3967
 
-推论　[`respectBlocksTheDesire`](../../PhilosophyLean/RelativityBooks.lean#L4816)
+推论　[`respectBlocksTheDesire`](../../PhilosophyLean/RelativityBooks.lean#L4424)
 
 设在所取的反事实场合中，欲望不合理由条件时，敬重自主便会制止该欲望起作用，而受到制止的欲望不能促成所论举动。那么在每一个这样的场合，欲望不合条件就不会由它促成该举动。
 
@@ -314,7 +314,7 @@
 
 ### 3968
 
-推论　[`agencyWithoutThisConception`](../../PhilosophyLean/RelativityBooks.lean#L4804)
+推论　[`agencyWithoutThisConception`](../../PhilosophyLean/RelativityBooks.lean#L4412)
 
 若行动者都依某种对行动的理解而行，且有一位行动者并不依这里的康德式理解而行，就有行动者依另一种理解而行，因而并非行动者全都依这种康德式理解行事。
 
@@ -334,7 +334,7 @@
 
 ### 4089
 
-推论　[`claimInReciprocity`](../../PhilosophyLean/RelativityBooks.lean#L74)
+推论　[`claimInReciprocity`](../../PhilosophyLean/RelativityBooks.lean#L73)
 
 依所引互惠习俗，若蒙受损失便应得相应回报，应得回报便有根据期待补偿，那么就同一项损失，受损者既应得回报，也有根据期待补偿。
 
@@ -346,7 +346,7 @@
 
 ### 3972
 
-推论　[`angerAfterLoss`](../../PhilosophyLean/RelativityBooks.lean#L85)
+推论　[`angerAfterLoss`](../../PhilosophyLean/RelativityBooks.lean#L84)
 
 依前条互惠关系所给的两项条件，再依维勒曼对跺脚申诉的解释，蒙受损失而有根据期待补偿者在这样申诉时，损失本身给了他这样做的理由。于是对所举的申诉，受损者应得回报，所说的损失也就是申诉的理由。
 
@@ -358,7 +358,7 @@
 
 ### 3973
 
-推论　[`enactingTheInjuredRole`](../../PhilosophyLean/RelativityBooks.lean#L1221)
+推论　[`enactingTheInjuredRole`](../../PhilosophyLean/RelativityBooks.lean#L1172)
 
 若履行角色须有角色规定的举动，且部分出于承担该角色的承诺，在所举情形中又把向众人求助列作受损者的举动，那么这样履行受损者的角色，就既有求助的举动，也有对同一角色的承诺在起作用。
 
@@ -378,7 +378,7 @@
 
 ### 3969
 
-推论　[`guidanceInFirstPerson`](../../PhilosophyLean/RelativityBooks.lean#L4826)
+推论　[`guidanceInFirstPerson`](../../PhilosophyLean/RelativityBooks.lean#L4434)
 
 若把关于某种行动者的说明用于持此理解的自己，就得到怎样行动的指引，而要按这种理解行动的承诺使该指引对自己有约束力，则这样理解自己并作出相应承诺的行动者，在有所说说明时既有指引，也受其约束。
 
@@ -390,7 +390,7 @@
 
 ### 3970
 
-推论　[`proposingLawAsAnUndertaking`](../../PhilosophyLean/RelativityBooks.lean#L4838)
+推论　[`proposingLawAsAnUndertaking`](../../PhilosophyLean/RelativityBooks.lean#L4446)
 
 沿用前条从自我理解到指引、从承诺到约束两项条件。设有关普遍法则之提议的行动说明成立，且持这种理解者决意使举动出于自己时，便决意按这种理解行事。那么决意使举动出于自己又持这种理解者，就得照相应的指引去做。
 
@@ -402,7 +402,7 @@
 
 ### 3971
 
-推论　[`perspectiveOfShould`](../../PhilosophyLean/RelativityBooks.lean#L4850)
+推论　[`perspectiveOfShould`](../../PhilosophyLean/RelativityBooks.lean#L4458)
 
 若「应当」只有从某一立场出发才有约束力，而撇开一切立场提出的要求不借助任何立场，那么以后一种方式提出的要求没有所说的约束力。
 
@@ -422,7 +422,7 @@
 
 ### 3974
 
-概念与条件　[`commitmentInTheRole`](../../PhilosophyLean/RelativityBooks.lean#L4860)
+概念与条件　[`commitmentInTheRole`](../../PhilosophyLean/RelativityBooks.lean#L4468)
 
 若角色 r 所规定的承诺对象就是 r，那么对每次举动，既合于 r 又部分出于对所指角色的承诺，恰好就是既合于 r 又部分出于对 r 的承诺。
 
@@ -434,7 +434,7 @@
 
 ### 3975
 
-概念与条件　[`beingAWaiterHereby`](../../PhilosophyLean/RelativityBooks.lean#L4879)
+概念与条件　[`beingAWaiterHereby`](../../PhilosophyLean/RelativityBooks.lean#L4487)
 
 服务员角色若指回本身，且真正履行这一角色就是按其规定行事，又部分地出于承担所指角色的承诺，那么在已经有了规定的举动时，真正履行角色就取决于对服务员角色的这份承诺是否参与促成举动。
 
@@ -446,7 +446,7 @@
 
 ### 3976
 
-推论　[`autonomyOutOfCommitment`](../../PhilosophyLean/RelativityBooks.lean#L4869)
+推论　[`autonomyOutOfCommitment`](../../PhilosophyLean/RelativityBooks.lean#L4477)
 
 设自主的构想指回自身。若所取的这一番实践使举动受普遍法则的提议约束，部分地也正出于对自主的承诺，那么举动和承诺的作用都合于这一构想所指的要求。
 
@@ -466,7 +466,7 @@
 
 ### 3977
 
-推论　[`forceOutsideRome`](../../PhilosophyLean/RelativityBooks.lean#L1640)
+推论　[`forceOutsideRome`](../../PhilosophyLean/RelativityBooks.lean#L1579)
 
 若「在罗马时照罗马人的做法行事」这项要求只在罗马有效，且有罗马以外的地方，就不能在任何地方都对每一处规定，到了那一处便须依当地习俗行事。
 
@@ -486,7 +486,7 @@
 
 ### 4094
 
-推论　[`languageHereAndThere`](../../PhilosophyLean/RelativityBooks.lean#L1629)
+推论　[`languageHereAndThere`](../../PhilosophyLean/RelativityBooks.lean#L1568)
 
 若「这里」指发话地，某处讲西班牙语这句话的真假在任何评定地点都由该处讲不讲西班牙语而定，又有 Quintopino 讲西班牙语、Podunk 不讲，那么在两处说「这里讲西班牙语」所指不同。无论在哪儿评定，前一处说出的命题都真，后一处说出的命题都假。
 
@@ -498,7 +498,7 @@
 
 ### 3978
 
-推论　[`locatingAConversation`](../../PhilosophyLean/RelativityBooks.lean#L1650)
+推论　[`locatingAConversation`](../../PhilosophyLean/RelativityBooks.lean#L1589)
 
 若 Quintopino 讲西班牙语，此处便是 Quintopino，那么所指的语言只要是西班牙语，就在此处通行。
 
@@ -510,7 +510,7 @@
 
 ### 4095
 
-推论　[`languageOfInterlocutors`](../../PhilosophyLean/RelativityBooks.lean#L1660)
+推论　[`languageOfInterlocutors`](../../PhilosophyLean/RelativityBooks.lean#L1599)
 
 若 Quintopino 讲西班牙语，眼下就在当地，而想让这里的听者听懂就得讲他们的语言，那么要使他们听懂，就得讲西班牙语。
 
@@ -522,7 +522,7 @@
 
 ### 3979
 
-推论　[`languageAlongEncounters`](../../PhilosophyLean/RelativityBooks.lean#L1670)
+推论　[`languageAlongEncounters`](../../PhilosophyLean/RelativityBooks.lean#L1609)
 
 若每人至多会一种语言，交谈成功的双方又有共同语言，那么在两场有同一人参加的交谈里，所涉及的人就有一种都会的语言。
 
@@ -542,7 +542,7 @@
 
 ### 3981
 
-推论　[`readingALectureWell`](../../PhilosophyLean/RelativityBooks.lean#L1697)
+推论　[`readingALectureWell`](../../PhilosophyLean/RelativityBooks.lean#L1636)
 
 就维勒曼这一次讲课而言，若他想把某项活动做好时，也想把为此安排的各项工作做好，讲课要先撰稿再朗读，朗读又要说得清楚而有精神，那么他想讲好这一课，就也想写好、念好，并把话说得清楚而有精神。
 
@@ -554,7 +554,7 @@
 
 ### 3980
 
-推论　[`entertainingOnCourt`](../../PhilosophyLean/RelativityBooks.lean#L1684)
+推论　[`entertainingOnCourt`](../../PhilosophyLean/RelativityBooks.lean#L1623)
 
 若按这次想做好的事来说明所做的活动，想做差一件事又排除了想把同一件事做好，那么故意把球打差而想把孩子逗好的大人，依此是在逗孩子，打网球并非这样认出的活动，两项所指也不同。
 
@@ -574,7 +574,7 @@
 
 ### 3985
 
-推论　[`interpretingAndMakingInterpretable`](../../PhilosophyLean/RelativityBooks.lean#L4912)
+推论　[`interpretingAndMakingInterpretable`](../../PhilosophyLean/RelativityBooks.lean#L4520)
 
 设同用一套图式的人能照它把自己的举动做得让对方能懂，也能照它解读对方。凡有共用图式的双方，就有同一套图式，能供每一方向对方表明所做的事，也能供对方解读。
 
@@ -586,7 +586,7 @@
 
 ### 3986
 
-推论　[`intendingToBeUnintelligible`](../../PhilosophyLean/RelativityBooks.lean#L4926)
+推论　[`intendingToBeUnintelligible`](../../PhilosophyLean/RelativityBooks.lean#L4534)
 
 若在所论情形中，要显得危险得让人看不懂自己的举动，而有意使人看不懂又得预想别人会怎样试着解读，便是要显得危险也仍须作此预想。
 
@@ -606,7 +606,7 @@
 
 ### 3983
 
-推论　[`tellingWhatIsBeingDone`](../../PhilosophyLean/RelativityBooks.lean#L4890)
+推论　[`tellingWhatIsBeingDone`](../../PhilosophyLean/RelativityBooks.lean#L4498)
 
 若依行动者想把什么做好来辨认活动，需要看的人也懂得怎样算做好，那么不懂怎样算把孩子逗好的人，便不能据此在球场上辨认出大人这一次是在逗孩子。
 
@@ -618,7 +618,7 @@
 
 ### 3984
 
-推论　[`sharedDistinctionAndCommitment`](../../PhilosophyLean/RelativityBooks.lean#L4900)
+推论　[`sharedDistinctionAndCommitment`](../../PhilosophyLean/RelativityBooks.lean#L4508)
 
 设用来把举动做成自己的行动的这项共同区分，在这种行动理解下不可缺，而不可缺的区分会因行动者的承诺而有约束力。那么已有这份承诺且依这样的区分行事者，有一项他切实依据而又对他有约束力的区分。
 
@@ -630,7 +630,7 @@
 
 ### 3982
 
-概念与条件　[`anticipated_uptake`](../../PhilosophyLean/RelativityBooks.lean#L1711)
+概念与条件　[`anticipated_uptake`](../../PhilosophyLean/RelativityBooks.lean#L1647)
 
 设图式 s 对每一项依它作出的表现，预想的读法都符合对方实际的读法。则 s 能逐项读回本意，恰好在对方从每项表现都能认出原来行动时成立。
 
@@ -642,7 +642,7 @@
 
 ### 3992
 
-推论　[`public_distinctions`](../../PhilosophyLean/RelativityBooks.lean#L66)
+推论　[`public_distinctions`](../../PhilosophyLean/RelativityBooks.lean#L65)
 
 若从表现能读回原来的行动，则不同的行动一定有不同的表现。
 
@@ -654,7 +654,7 @@
 
 ### 4096
 
-推论　[`private_collapse_breaks_interpretation`](../../PhilosophyLean/RelativityBooks.lean#L1724)
+推论　[`private_collapse_breaks_interpretation`](../../PhilosophyLean/RelativityBooks.lean#L1660)
 
 同样要求读回时，若事先区分做得好与做得差，却又让两者的表现相同，就会矛盾。
 
@@ -674,7 +674,7 @@
 
 ### 4108
 
-辅助引理　[`before_twice`](../../PhilosophyLean/RelativityBooks.lean#L4943)
+辅助引理　[`before_twice`](../../PhilosophyLean/RelativityBooks.lean#L4547)
 
 某时之前已有甲，且每一次甲之前都有乙，则该时之前已有乙。
 
@@ -686,7 +686,7 @@
 
 ### 4109
 
-辅助引理　[`no_first`](../../PhilosophyLean/RelativityBooks.lean#L4949)
+辅助引理　[`no_first`](../../PhilosophyLean/RelativityBooks.lean#L4553)
 
 若某事每次发生都须在更早时已发生过，则它在任何时点都不发生。
 
@@ -698,7 +698,7 @@
 
 ### 3987
 
-推论　[`explicit_only`](../../PhilosophyLean/RelativityBooks.lean#L4975)
+推论　[`explicit_only`](../../PhilosophyLean/RelativityBooks.lean#L4579)
 
 设先有行动经验才有明确观念，先有观念才有承诺。每次行动若还须先有明确承诺，则从未有行动。
 
@@ -710,7 +710,7 @@
 
 ### 3988
 
-推论　[`firstDeedAndIdea`](../../PhilosophyLean/RelativityBooks.lean#L4982)
+推论　[`firstDeedAndIdea`](../../PhilosophyLean/RelativityBooks.lean#L4586)
 
 若形成明确观念以前须有行动经验，明确承诺以前又须有这项观念，那么在首次行动以前，既未有这样的明确观念，也未有这样的明确承诺。
 
@@ -722,7 +722,7 @@
 
 ### 3989
 
-推论　[`actingByASharedSchema`](../../PhilosophyLean/RelativityBooks.lean#L4992)
+推论　[`actingByASharedSchema`](../../PhilosophyLean/RelativityBooks.lean#L4596)
 
 保留前述形成明确观念的次序，另设先已有从解释者的位置看自己的能力和共有图式，继而以符合图式为目标，便成了行动者。若在这样做以前还没有行动，就有这次行动，先前却没有把成为行动者明说为目标的承诺。
 
@@ -734,7 +734,7 @@
 
 ### 3990
 
-推论　[`purposeOfTheSchema`](../../PhilosophyLean/RelativityBooks.lean#L5003)
+推论　[`purposeOfTheSchema`](../../PhilosophyLean/RelativityBooks.lean#L4607)
 
 设原来用来互相解读的图式一经人们用作塑造举止的目标，就成为对如何行动的理解。若已有一套这样使用的共有图式，那么同一图式既曾供人彼此解读，也已成为对行动的理解，并在塑造行为。
 
@@ -746,39 +746,151 @@
 
 ### 3991
 
-推论　[`better_schema_not_yet_available`](../../PhilosophyLean/RelativityBooks.lean#L1735)
+推论　[`directionsFromWhereOneIs`](../../PhilosophyLean/RelativityBooks.lean#L1668)
 
-若新图式保留当前能解读的所有项，还新增至少一项，则当前尚未掌握它的全部资源。
+从 A 往 B 的路线指定 A 为起点。若一套指路的话照原样使用，须从它所指定的地点出发，而 C 与 A 有别，那么这条路线虽通往 B，在 C 却不能照它原样走。
 
 ~~~text
-∀(current, candidate : Outlook) . Improves(current, candidate) ⟶ ¬AvailableFrom(current, candidate)
+∀(L D : 𝒰) (startsAt usable : D → L → Prop) (toB : D → Prop) (a c : L) (route : D) . a ≠ c ⟶ toB(route) ⟶ startsAt(route,a) ⟶ (∀(d : D) (l k : L) . usable(d,l) ⟶ startsAt(d,k) ⟶ k = l) ⟶ toB(route) ∧ ¬usable(route,c)
 ~~~
 
-**范围**　交通枢纽可成为迁居理由，未到之前不能全照那里的路线走。改进在此只取严格扩充这一种情形。
+**范围**　第 51 页先让旅人在 C，手里拿的是从 A 往 B 的路线。C 是交通枢纽这项考虑随后才引入。比较两处交通之便和照一条具体路线走所需的条件各有用处。
 
-## 日常交往中能彼此领会的举止
+## 萨克斯说的寻常晚间
 
-[第四章第 53–58、68–69 页，参第三章第 49–51 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=67>)
+[第四章第 53–55 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=67>)
 
-> evening of TV
+> the way to do
 
-萨克斯所说的开电视，还牵涉知道在这种情形下人们通常怎样过一晚。维勒曼由此说明可进入意向的描述怎样在交往中形成。第 69 页乘客察觉别人以为自己在盯着他看，这时才注意到他的脸。要让对方明白这个先后，需要他们都能分辨几种看人的方式。
+萨克斯说到打开电视。照他在这里的说法，过一个寻常晚间，包括知道在这样的场合怎样做就算是在过一个寻常晚间。维勒曼由此说到，共同体形成通常做法的时候，也在形成其中的人可以有意去做的事。
 
 ### 3993
 
-例证　[`matching_and_anticipating`](../../PhilosophyLean/RelativityBooks.lean#L1869)
+推论　[`aUsualEvening`](../../PhilosophyLean/RelativityBooks.lean#L1799)
 
-任取两项之一，双方都这样做又都预期如此，就都做了自己准确预期对方会做的事。也能让双方做法一样却不满足这种预期关系。
+按萨克斯在这里的说法，照自己熟知的通常办法过这样的晚间，算是在做一个平常人所做的事。若知道过寻常晚间的办法是打开电视，也照做了，便是在这样过一个寻常的晚间，而且确有自己熟知又实行了的做法。
 
 ~~~text
-(∀(a : 𝔹) . followsOthers(λ(x : 𝔹) . a, λ(x : 𝔹) . a)) ∧ (∃(act, expect : 𝔹 → 𝔹) . act(false) = act(true) ∧ ¬followsOthers(act, expect))
+∀(P A E : 𝒰) (enacts : P → A → Prop) (knowsHow : P → A → E → Prop) (ordinary : P → E → Prop) (television : A) (evening : E) . (∀(p : P) (a : A) (e : E) . enacts(p,a) ⟶ knowsHow(p,a,e) ⟶ ordinary(p,e)) ⟶ ∀(p : P) . enacts(p,television) ⟶ knowsHow(p,television,evening) ⟶ ordinary(p,evening) ∧ ∃(a : A) . knowsHow(p,a,evening) ∧ enacts(p,a)
 ~~~
 
-**范围**　模型记录了行为和预期的相合。行动因这种预期而发生还须另证。
+**范围**　第 53–54 页引萨克斯论看电视。knowsHow 指知道对处在这种场合的这类人来说，怎样做就是寻常地过晚间。萨克斯留意的是这种知道。
+
+## 做一件事时所用的描述
+
+[第四章第 56–58 页、注 7](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=70>)
+
+> enacting some act-description
+
+能做哪些事，和能将哪些描述放进意向有关。维勒曼先引斯威德勒说到安排行动时已经有的环节，再引舒茨说到同一套典型化既用来理解旁人，也用来安排自己要做的事。
+
+### 3995
+
+推论　[`enactingADescription`](../../PhilosophyLean/RelativityBooks.lean#L1825)
+
+若采取一项行动要实行某种行动描述，而实行的描述须是行动者能够采用的，那么每次采取行动都有一种当事人能用并实际照着做的描述。
+
+~~~text
+∀(P A D : 𝒰) (acts : P → A → Prop) (under : P → A → D → Prop) (available : P → D → Prop) . (∀(p : P) (a : A) . acts(p,a) ⟶ ∃(d : D) . under(p,a,d)) ⟶ (∀(p : P) (a : A) (d : D) . under(p,a,d) ⟶ available(p,d)) ⟶ ∀(p : P) (a : A) . acts(p,a) ⟶ ∃(d : D) . available(p,d) ∧ under(p,a,d)
+~~~
+
+**范围**　第 57 页把行动者能做的事同能进入意向的行动概念联系起来。available 包括社会已有的做法，也容得下偶有的发明。
+
+### 3997
+
+推论　[`typificationsForPlansAndUptake`](../../PhilosophyLean/RelativityBooks.lean#L1836)
+
+依舒茨的说明，同一群体的成员理解同伴的举动时要用群体接受的典型化系统，打算使同伴明白自己时也要用它。若一位成员对同伴既有这样的理解又有这样的打算，就有同一系统用在解读和计划两处。
+
+~~~text
+∀(P S : 𝒰) (interprets projects : P → P → Prop) (usesForReading usesForPlanning : P → P → S → Prop) (system : S) . (∀(p q : P) . interprets(p,q) ⟶ usesForReading(p,q,system)) ⟶ (∀(p q : P) . projects(p,q) ⟶ usesForPlanning(p,q,system)) ⟶ ∀(p q : P) . interprets(p,q) ⟶ projects(p,q) ⟶ ∃(s : S) . usesForReading(p,q,s) ∧ usesForPlanning(p,q,s)
+~~~
+
+**范围**　第 58 页开头引舒茨，projects 指为了使自己能被对方理解而筹划自己的行动。群体和已有的典型化系统依原引文给定。
+
+## 动词的范围和握手的幅度
+
+[第四章第 58–59 页、注 8–11](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=72>)
+
+> degrees of intensity
+
+先说到一个动词能统摄哪些做法，随后引阿德纳谈彼此招呼时伸出的手。在后一例中，手这一身体部位划到哪里，同哪些问候方式算作一类有关系。两条分别考察只听到动词、只留下问候的类别时能分辨到哪里。
+
+### 3999
+
+推论　[`aSingleVerb`](../../PhilosophyLean/RelativityBooks.lean#L1847)
+
+就维勒曼举出的吃和喝，若两者有别却共用一个动词，仅由这个动词读出行动的办法，在吃的场合读出吃，便不能同时在喝的场合读出喝。
+
+~~~text
+∀(A V : 𝒰) (verb : A → V) (eating drinking : A) . eating ≠ drinking ⟶ verb(eating) = verb(drinking) ⟶ ∀(read : V → A) . read(verb(eating)) = eating ⟶ read(verb(drinking)) ≠ drinking
+~~~
+
+**范围**　第 58 页及注 8–9 谈这些动词使哪种动作容易受到留意。公式只取孤立的动词，语境和补充说明仍能使听者明白所做的事。
+
+### 3998
+
+推论　[`aHandAndAnArmGrip`](../../PhilosophyLean/RelativityBooks.lean#L1857)
+
+若照阿德纳引文，对握手和握臂，英语的分类分作两种问候，伊博的分类归入同一种问候，那么只凭后一种分类中所得的问候种类，没有一种对应能把这两项各自还原为英语所分的种类。
+
+~~~text
+∀(G E I : 𝒰) (english : G → E) (ibo : G → I) (hand arm : G) . english(hand) ≠ english(arm) ⟶ ibo(hand) = ibo(arm) ⟶ ¬(∃(f : I → E) . f(ibo(hand)) = english(hand) ∧ f(ibo(arm)) = english(arm))
+~~~
+
+**范围**　第 59 页还说到动作幅度和亲热程度。ibo 只记问候的种类。这里检查只留下这种类时丢掉的分别，材料限于所引记述。
+
+## 说到打猎的消息以后
+
+[第四章第 61–63 页、注 18](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=75>)
+
+> He’s out hunting-si
+
+维勒曼根据接下来可以说什么、对方怎样反驳才切题，分辨克丘亚语传闻式使说话者能够做的事。第 62 页用出猎作例。第 63 页才接到塞尔所列的言语行为。
+
+### 4000
+
+推论　[`reportingAndDenying`](../../PhilosophyLean/RelativityBooks.lean#L1868)
+
+依维勒曼对出猎一例的说明，用传闻式说过以后，可以接着否认所说的内容，甚至说自己知道这件事不真，直接用没人这样说过来反驳却不切题。若英语中表示可能的说法不容接着否认内容，而明说听人说的说法又容许这项来源反驳，那么传闻式的这套用法与二者都有别，且可接上知道其不真的话。
+
+~~~text
+∀(U : 𝒰) (allowsDenial allowsKnownFalse sourceChallenge : U → Prop) (si modal told : U) . allowsDenial(si) ⟶ allowsKnownFalse(si) ⟶ ¬sourceChallenge(si) ⟶ ¬allowsDenial(modal) ⟶ sourceChallenge(told) ⟶ si ≠ modal ∧ si ≠ told ∧ allowsKnownFalse(si)
+~~~
+
+**范围**　si、modal、told 记第 62 页所说的三种用法。sourceChallenge 是这一次应答能否直接反驳原话。第 62–63 页据此谈呈示命题的言语行为。
+
+## 复述别人的话也可以被称为 tus
+
+[第四章第 65 页、注 27](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=78>)
+
+> the perceived truth value
+
+维勒曼引莫潘语材料说明，说话者即使在翻译或复述，也可能受到这一评价。引文把判断依据放在所说的话看来是否属实。
+
+### 4001
+
+推论　[`tusInTheReportedUse`](../../PhilosophyLean/RelativityBooks.lean#L1878)
+
+在所引记述内，若称作 tus 只随话语被看作真还是假而定，一句话被看作不实，称作 tus，另一句即使只是复述别人的话，只要也被看作不实，便同样称作 tus。
+
+~~~text
+∀(U : 𝒰) (seenAsFalse calledTus repeats : U → Prop) . (∀(u v : U) . (seenAsFalse(u) ↔ seenAsFalse(v)) ⟶ (calledTus(u) ↔ calledTus(v))) ⟶ ∀(u v : U) . calledTus(u) ⟶ seenAsFalse(u) ⟶ repeats(v) ⟶ seenAsFalse(v) ⟶ repeats(v) ∧ calledTus(v)
+~~~
+
+**范围**　第 65 页引文特别提到翻译、复述和可能另归入错误的事例。seenAsFalse 指评价者看来不实。此项归类不取说话人的意图为条件。
+
+## 目光的朝向与彼此会意
+
+[第四章第 68–69 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=82>)
+
+> an invited gaze
+
+视线落在对方脸上，注意到他误以为自己在盯着看，再设法让他明白刚才还没注意到他。这里既有朝向，又有彼此察觉的先后。两条把只见朝向同可以用来辨认的全部表现分开。
 
 ### 3994
 
-推论　[`gaze_needs_context`](../../PhilosophyLean/RelativityBooks.lean#L1881)
+推论　[`gaze_needs_context`](../../PhilosophyLean/RelativityBooks.lean#L1813)
 
 设解读者 t 能从 s 的每种表现认出原来的行动。若两种不同行动 a、b 表现出来的目光朝向相同，就没有仅凭朝向的函数能对 s 的所有表现给出 t 的读法。
 
@@ -788,29 +900,9 @@
 
 **范围**　第 69 页写先前有没有招来对方的注意、何时才见到对方的脸。把完整表现都能读对和有两种朝向相同写成前提。
 
-## 新做法进入共同的行动分类
-
-[第四章第 57–58、68–69 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=70>)
-
-> invent new things
-
-发明一种新做法是一回事，让同伴认出这件事又要看他们能取得什么线索。街上无意望向一张脸与应邀把目光投过去，不能只看目光的方向来分。
-
-### 3995
-
-概念与条件　[`extension_criterion`](../../PhilosophyLean/RelativityBooks.lean#L1897)
-
-给定可判等的信号和已协调的图式。保留所有旧表现还能增添一种能被认出的行动，恰当还剩至少一个原来没用的信号。
-
-~~~text
-∀(A, S : 𝒰) (inst : DecidableEq(S)) (s : Schema(A, S)) . Coordinated(s) ⟶ ((∃(t : Schema(Option(A), S)) . publicExtension(s, t)) ↔ (∃(z : S) . ∀(a : A) . perform(s, a) ≠ z))
-~~~
-
-**范围**　信号范围固定，新旧都须能解读。没有排除先做出别人认不出的新事。
-
 ### 3996
 
-推论　[`ambiguous_signal`](../../PhilosophyLean/RelativityBooks.lean#L104)
+推论　[`ambiguous_signal`](../../PhilosophyLean/RelativityBooks.lean#L103)
 
 在图式 s 中，若不同行动 a、b 的完整表现相同，则 s 未达成逐项协调，而且这两项不能都按原意被认出。
 
@@ -820,129 +912,85 @@
 
 **范围**　只把解读时用得到的线索算进表现。每种表现只赋一种读法。
 
-### 3997
+## 街头行人怎样示意愿意互不打扰
 
-例证　[`context_reopens_extension`](../../PhilosophyLean/RelativityBooks.lean#L1923)
+[第四章第 69–70 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=83>)
 
-两个信号已由两项分别占用，旧域内容不下扩充。另加一位情境记录后能协调地容下三项，旧表现第一位保持不动。
+> a similarly contingent intention
 
-~~~text
-[s : Schema(𝔹, 𝔹) ≔ directSchema] ¬(∃(t : Schema(Option(𝔹), 𝔹)) . publicExtension(s, t)) ∧ (∃(t : Schema(Option(𝔹), 𝔹 × 𝔹)) . Coordinated(t) ∧ (∀(a : 𝔹) . π₁(perform(t, some(a))) = perform(s, a)))
-~~~
-
-**范围**　保住的是投影到原信号的结果。情境位能被看见是新增条件。
-
-## 同一动作所归入的类
-
-[第四章第 58 页注 9、第 59、65–68 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=72>)
-
-> Ibo ji aka
-
-书中转引阿德纳对握手与握臂的描述，又谈俄语对几种不实言说的区分。即便研究者能把若干做法并列在一类下，交往者据以形成意向的概念还要从每种做法中辨认。
-
-### 3998
-
-例证　[`shared_category_not_shared_concept`](../../PhilosophyLean/RelativityBooks.lean#L1960)
-
-可以每地每例各有概念可归。一地有单个概念覆盖两例，另一地却找不到这种概念。
-
-~~~text
-∃(recognizes : 𝔹 → 𝔹 → 𝔹 → Prop) . (∀(place, token : 𝔹) . ∃(concept : 𝔹) . recognizes(place, concept, token)) ∧ (∃(concept : 𝔹) . ∀(token : 𝔹) . recognizes(true, concept, token)) ∧ ¬(∃(concept : 𝔹) . ∀(token : 𝔹) . recognizes(false, concept, token))
-~~~
-
-**范围**　概念归类只给了二例二地。一个词的有无并不能穷尽描述办法。
-
-### 3999
-
-推论　[`collapse_blocks_recovery`](../../PhilosophyLean/RelativityBooks.lean#L1945)
-
-若细分把两例分开、粗分把它们合并，则单由粗分无法处处还原细分，也无法重现细分之上的一切判定。
-
-~~~text
-∀(A, B, S : 𝒰) (fine : S → A) (coarse : S → B) (x, y : S) . fine(x) ≠ fine(y) ⟶ coarse(x) = coarse(y) ⟶ ¬(∃(decode : B → A) . ∀(z : S) . decode(coarse(z)) = fine(z)) ∧ ¬(∀(p : A → Prop) . ∃(q : B → Prop) . ∀(z : S) . p(fine(z)) ↔ q(coarse(z)))
-~~~
-
-**范围**　只需举出一个判定把两例判得不同。仍可能有不少判定在合并后保留。
-
-## 传闻来源、说话者的判断与听者的应答
-
-[第四章第 62–63 页及注 18–19，第 65–67 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=75>)
-
-> reportative evidential
-
-维勒曼采用对克丘亚语传闻标记的一种分析，比较能否直接反驳来源、能否接说自己知道内容为假、能否拒绝考虑。转到莫潘语的 tus 时，问题又落在话被当作假与说话者是否有意说假之间的距离。
-
-### 4000
-
-推论　[`presentation_not_among_candidates`](../../PhilosophyLean/RelativityBooks.lean#L1992)
-
-按给定的应答表，裸断言、明说有人报告、表示可能、请人考虑，各自至少有一项应答的适当性与传闻式呈示不同。
-
-~~~text
-∀(m : Move) . m ≠ reportative ⟶ (∃(q : Probe) . ¬(felicitous(reportative, q) ↔ felicitous(m, q)))
-~~~
-
-**范围**　先给定五种说法与三种应答的判定。没有穷尽英语说法，也未直接检验塞尔的全部分类。
-
-### 4001
-
-反例　[`perceived_falsity_underdetermines_intent`](../../PhilosophyLean/RelativityBooks.lean#L2003)
-
-两个可分的情形若只留下同一个标记，便有对原情形的判定无法单凭标记重现。
-
-~~~text
-¬(∀(p : 𝔹 → Prop) . ∃(q : 𝟙 → Prop) . ∀(z : 𝔹) . p(id(z)) ↔ q((λ(x : 𝔹) . ⋆)(z)))
-~~~
-
-**范围**　把两情形读作故意与误说是对应用例。形式里没有给任何群体作诚实程度的评定。
-
-## 街上相让所需的相互知情
-
-[第四章第 69–70 页及注 36–37](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=82>)
-
-> invited gaze
-
-各自愿意让别人走自己的路，还以对方也持类似的条件意向为前提。维勒曼说行人能靠举止默示。先把共同知识取作经任意有限次换位、逐次保留该人所见仍成立，考察看见的线索能支持到哪一步。
+行人以对方有同样的有条件意向为条件。彼此站多近、跟多紧、看多久，都能传达这份意向。维勒曼说行人颇有信心，信心有根据，还说谁都没有十足把握。
 
 ### 4002
 
-反例　[`each_knows_but_not_common`](../../PhilosophyLean/RelativityBooks.lean#L2041)
+推论　[`leavingOneAnotherAlone`](../../PhilosophyLean/RelativityBooks.lean#L1906)
 
-街上确有共用分类，双方也各自知道，却没有关于它的共同知识。
+两位行人都有互不打扰的意向，每一份意向都以对方有那另一份意向为条件。那么从其中任一份意向出发，它所指向的那份意向也是要互不打扰，又以先说的这份意向为条件。
 
 ~~~text
-[shared : Scene → Prop ≔ λ(x : Scene) . x ≠ gathering] shared(street) ∧ everyone(indistinguishable, street, shared) ∧ ¬common(indistinguishable, street, shared)
+∀(I : 𝒰) (leaveAlone : I → Prop) (condition : I → I → Prop) (first second : I) . leaveAlone(first) ⟶ leaveAlone(second) ⟶ condition(first,second) ⟶ condition(second,first) ⟶ ∀(i : I) . i = first ∨ i = second ⟶ ∃(j : I) . leaveAlone(j) ∧ condition(i,j) ∧ condition(j,i)
 ~~~
 
-**范围**　甲还容许是门口，乙在门口还容许是聚会，而聚会时分类不再共用。失败出现在两步之后。
+**范围**　condition 记一份意向的内容里，以对方有哪一份意向为条件。第 70 页特别写到的 similarly contingent 就在这层回指。
+
+### 4006
+
+推论　[`implicitSignalsOnTheStreet`](../../PhilosophyLean/RelativityBooks.lean#L5744)
+
+这次街头相遇中，各人都有举动示意愿意互不打扰，谁也没有把这份意向明说出来。那么就各人而言，都有一种他用来示意的举动，同时他没有作那项口头表示。
+
+~~~text
+∀(P G : 𝒰) (uses : P → G → Prop) (signals : G → Prop) (saysSo : P → Prop) . (∀(p : P) . ∃(g : G) . uses(p,g) ∧ signals(g)) ⟶ (∀(p : P) . ¬saysSo(p)) ⟶ ∀(p : P) . ∃(g : G) . signals(g) ∧ uses(p,g) ∧ ¬saysSo(p)
+~~~
+
+**范围**　第 70 页说到避免盯得太久、站得太近、跟得太紧等。signals 是这些举动在这一场合的意思。维勒曼还写了举止中防备和礼让的意味。
+
+### 4007
+
+推论　[`justifiedConfidenceOnTheStreet`](../../PhilosophyLean/RelativityBooks.lean#L5765)
+
+每位行人都把一项意向归给对方。照这一段的描述，他们对此颇有信心，信心也有根据，却没有十足的把握。因而各人对他所归给对方的同一项意向，既有根据地抱有信心，也还未到确信无疑的地步。
+
+~~~text
+∀(P I : 𝒰) (otherIntention confident justified certain : P → I → Prop) . (∀(p : P) . ∃(i : I) . otherIntention(p,i)) ⟶ (∀(p : P) (i : I) . otherIntention(p,i) ⟶ confident(p,i) ∧ justified(p,i)) ⟶ (∀(p : P) (i : I) . otherIntention(p,i) ⟶ ¬certain(p,i)) ⟶ ∀(p : P) . ∃(i : I) . otherIntention(p,i) ∧ justified(p,i) ∧ confident(p,i) ∧ ¬certain(p,i)
+~~~
+
+**范围**　第 70 页原文的 fairly confident、justified 和 certain 都针对他们对彼此意向的看法。原文随后还说到事情的发展是否印证了信心。
+
+## 知道彼此的意向，知道双方都知道
+
+[第四章第 69–70 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=82>)
+
+> know that they know
+
+知道对方的意向，还要知道对方也知道，依此类推。维勒曼将这条对共同意向的要求用于人们能意向哪些事，提出共用相关的行动分类也须是共同知识。
 
 ### 4003
 
-概念与条件　[`signal_criterion`](../../PhilosophyLean/RelativityBooks.lean#L5033)
+推论　[`bothKnowTheIntentions`](../../PhilosophyLean/RelativityBooks.lean#L4627)
 
-各人以自身线索相同为不可辨时，共同知识等价于各有一组认可线索，当下双方都认出，且任何地方一方认出就保证事实成立和双方都认出。
+若两人的有条件意向一同是共同知识，那么各人都知道第一人的意向，也都知道第二人的意向。
 
 ~~~text
-∀(C, W : 𝒰) (see : 𝔹 → W → C) (w : W) (p : W → Prop) . common(sameCue(see), w, p) ↔ sharedSignal(see, w, p)
+∀(W : 𝒰) (r : 𝔹 → W → W → Prop) (w : W) (one other : W → Prop) . common(r,w,λ(x : W) . one(x) ∧ other(x)) ⟶ everyone(r,w,one) ∧ everyone(r,w,other)
 ~~~
 
-**范围**　不要求双方亲见同一信号。可用经有限次换位可达处出现的线索构造这两组。
+**范围**　依第 69 页所列知晓的层次，common 沿双方认为可能的处境逐步展开，everyone 取各人直接认为可能的处境。布尔值在这里仅用来指代两位参与者。
 
 ### 4004
 
-反例　[`tacit_without_assurance`](../../PhilosophyLean/RelativityBooks.lean#L5053)
+推论　[`knowingThatTheOtherKnows`](../../PhilosophyLean/RelativityBooks.lean#L4636)
 
-各人用他当下所见单独就能保证分类共用，却不存在上述相互保证的认可办法。
+若这些意向是共同知识，那么双方都知道双方知道这些意向。
 
 ~~~text
-[p : Scene → Prop ≔ λ(x : Scene) . x ≠ gathering] (∀(i : 𝔹) (x : Scene) . cue(i, x) = cue(i, street) ⟶ p(x)) ∧ ¬sharedSignal(cue, street, p)
+∀(W : 𝒰) (r : 𝔹 → W → W → Prop) (w : W) (intentions : W → Prop) . common(r,w,intentions) ⟶ everyone(r,w,λ(x : W) . everyone(r,x,intentions))
 ~~~
 
-**范围**　仍用街上、门口和聚会。这种严格排除错误的解释与作者容许有根据而不确定的信心须分开。
+**范围**　第 69 页说两人知道各自有这份意向，还知道两人都知道。这里顺两人所能设想的处境接着再走一步，仍取同一内容。
 
 ### 4097
 
-辅助引理　[`common_transfer`](../../PhilosophyLean/RelativityBooks.lean#L2022)
+辅助引理　[`common_transfer`](../../PhilosophyLean/RelativityBooks.lean#L1898)
 
 若每一情形下甲都推出乙，且甲在此为共同知识，则乙在此真，双方各自知道乙，乙也为共同知识。
 
@@ -954,127 +1002,115 @@
 
 ### 4005
 
-推论　[`taxonomy_for_joint_plans`](../../PhilosophyLean/RelativityBooks.lean#L2059)
+推论　[`knownDoablesForAJointIntention`](../../PhilosophyLean/RelativityBooks.lean#L1919)
 
-若双方各持条件意向是共同知识，且每处双方都有这些意向便要求各自识别行动，则双方都识别行动也是共同知识。
-
-~~~text
-∀(W : 𝒰) (r : 𝔹 → W → W → Prop) (w : W) (conditional, identifies : W → 𝔹 → Prop) . common(r, w, λ(x : W) . ∀(i : 𝔹) . conditional(x, i)) ⟶ (∀(x : W) (i : 𝔹) . conditional(x, i) ⟶ conditional(x, notᵦ(i)) ⟶ identifies(x, i)) ⟶ common(r, w, λ(x : W) . ∀(i : 𝔹) . identifies(x, i))
-~~~
-
-**范围**　识别与意向的联系单列为前提。形式中以谓词记录条件意向，未构造它的心理机制。
-
-## 有根据的信心和层层换位
-
-[第四章第 70 页，参第六章第 108–109 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=83>)
-
-> confidence is justified
-
-行人并不确信彼此意向。维勒曼认为有根据的信心若经事实印证可以构成共同知识。试算给街上、门口、聚会以 1、d、1 的权数。每升一层，要求本处事实为真，且两人在各自线索下对上一层成立的支持权数都至少是反面权数的 k 倍。
-
-### 4006
-
-概念与条件　[`firstLayer`](../../PhilosophyLean/RelativityBooks.lean#L6182)
-
-第一层在街上成立，在门口成立恰当 k 不大于 d，在聚会不成立。
+若双方相互理解的那一对意向是共同知识，而在所考察的每一处境中这样理解它们都须共用有关行动分类，那么双方共用这套分类，各自知道共用它，共用它也是共同知识。
 
 ~~~text
-∀(k, d : ℕ) . layer(k, d, 1, street) ∧ (layer(k, d, 1, doorway) ↔ k ≤ d) ∧ ¬layer(k, d, 1, gathering)
+∀(W : 𝒰) (r : 𝔹 → W → W → Prop) (w : W) (intentions shared : W → Prop) . common(r,w,intentions) ⟶ (∀(x : W) . intentions(x) ⟶ shared(x)) ⟶ shared(w) ∧ everyone(r,w,shared) ∧ common(r,w,shared)
 ~~~
 
-**范围**　甲混同街上与门口，乙混同门口与聚会。自然数不等式容许零值，读成通常的正权数时另取 d 大于零。
+**范围**　第 70 页从知道彼此的意向说到知道能意向哪些行动。把共用分类列为理解这些意向的条件是维勒曼的论断。这里明列它在各有关处境下的适用。
 
-### 4007
+## 得到事态印证的信心
 
-推论　[`exactThreshold`](../../PhilosophyLean/RelativityBooks.lean#L6210)
+[第四章第 70 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=83>)
 
-当 k 大于 1、d 大于零时，街上第二层成立与各层全成立分别等价于 k 不大于 d。
+> if vindicated in the event
 
-~~~text
-∀(k, d : ℕ) . 1 < k ⟶ 0 < d ⟶ (layer(k, d, 2, street) ↔ k ≤ d) ∧ ((∀(n : ℕ) . layer(k, d, n, street)) ↔ k ≤ d)
-~~~
-
-**范围**　若门口第一层失手，甲在街上对第一层的支持与反对权数之比只剩 1 比 d。
+第 70 页先写有根据的信心，接着说若得到事态印证，回头看就已构成共同知识。两条将这句话列作条件，用第 4056 项逐层展开知晓的内容。
 
 ### 4008
 
-推论　[`stableLayers`](../../PhilosophyLean/RelativityBooks.lean#L6193)
+推论　[`vindicatedInTheEvent`](../../PhilosophyLean/RelativityBooks.lean#L5755)
 
-只要 d 至少为 k，每一层认定的情形集都正好是最初的街上和门口。
+依维勒曼在此所说，行人有根据的信心若得到事态印证，就构成对彼此意向的共同知识。在这次相遇中，给定这种信心及其得到印证，彼此的意向便是共同知识，也满足每一有限层的相互知晓。
 
 ~~~text
-∀(k, d : ℕ) . k ≤ d ⟶ (∀(n : ℕ) . layer(k, d, n) = shared)
+∀(W : 𝒰) (r : 𝔹 → W → W → Prop) (w : W) (intentions grounded vindicated : W → Prop) . (∀(x : W) . grounded(x) ⟶ vindicated(x) ⟶ common(r,x,intentions)) ⟶ grounded(w) ⟶ vindicated(w) ⟶ common(r,w,intentions) ∧ ∀(n : ℕ) . depth(r,intentions,n,w)
 ~~~
 
-**范围**　线索与权数不变，逐层更换受评的事件。
+**范围**　grounded 指这次相遇中双方有根据的信心。首项条件限在原段所写的举止和意向内。第 4056 项把共同知识展开到各有限层。得到印证这一步另列为条件。
 
 ### 4009
 
-反例　[`confidentAtEveryDepth`](../../PhilosophyLean/RelativityBooks.lean#L6230)
+推论　[`sharingTheClassification`](../../PhilosophyLean/RelativityBooks.lean#L5778)
 
-每给一个大于 1 的 k，都能选正 d 让街上各层信心检验通过，严格共同知识仍失败，逐层的严格认知也有一层失败。
+依街头一例，若有根据的信心得到印证就构成对彼此意向的共同知识，且相互理解这些意向须共用有关行动分类，那么给定这种信心及其印证，在每一有限层上，彼此的意向和共用这套分类都为双方所知。
 
 ~~~text
-∀(k : ℕ) . 1 < k ⟶ (∃(d : ℕ) . 0 < d ∧ (∀(n : ℕ) . layer(k, d, n, street)) ∧ ¬common(indistinguishable, street, shared) ∧ ¬(∀(n : ℕ) . depth(indistinguishable, shared, n, street)))
+∀(W : 𝒰) (r : 𝔹 → W → W → Prop) (w : W) (intentions shared grounded vindicated : W → Prop) . (∀(x : W) . grounded(x) ⟶ vindicated(x) ⟶ common(r,x,intentions)) ⟶ (∀(x : W) . intentions(x) ⟶ shared(x)) ⟶ grounded(w) ⟶ vindicated(w) ⟶ (∀(n : ℕ) . depth(r,intentions,n,w)) ∧ ∀(n : ℕ) . depth(r,shared,n,w)
 ~~~
 
-**范围**　可取 d 等于 k。先给门槛再选权数。若反过来固定权数，补证 Assurance.fixedWeights 取 k 等于 d 加 2，街上第二层便失败。
+**范围**　第 70 页先写行人，随后写能进入意向的行动分类。这里在同一场合沿用这两个条件。两处 depth 的零层都只记事实，之后各层才展开知晓。
 
-## 公开修正后的意向与分类
+## 进餐、点菜和钱包的交接
 
-[第四章第 70–71 页，参第六章第 108 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=83>)
+[第四章第 70–72 页、注 38](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=84>)
 
-> implicitly signaled
+> the restaurant scenario
 
-认错所在的场合会把下一步举止也读错。试把矫正理解成公开排除一些场合，保留真实的街景，再分开检查共同认得行动与共同知道彼此怎样打算。
+到门口问人也有一套问法，点菜要知道先后次序。维勒曼再写到交出钱包和接过钱包，指明在这次遭遇里双方共同做成的是哪一个动作。第 72 页将这样的整套交往过程也列入可用的做法。
 
 ### 4010
 
-概念与条件　[`publicCorrection`](../../PhilosophyLean/RelativityBooks.lean#L6244)
+推论　[`restaurantAndDirections`](../../PhilosophyLean/RelativityBooks.lean#L5791)
 
-若公开更新保留街上的情形，共用分类在街上成为共同知识，恰好当门口与聚会没有同时被保留。
+限于原段提到的做法，进餐馆办成这件事，或已熟悉在餐馆用餐的一套程序，或开口请人指点，开口求助也要知道求助的程序。那么原先不懂用餐程序而照此行事的顾客，开口请人指点，也懂得怎样求助。
 
 ~~~text
-∀(live : Scene → Prop) . live(street) ⟶ (common(afterNews(live), street, shared) ↔ ¬(live(doorway) ∧ live(gathering)))
+∀(P S : 𝒰) (knows : P → S → Prop) (participates asks : P → Prop) (meal directions : S) . (∀(p : P) . participates(p) ⟶ knows(p,meal) ∨ asks(p)) ⟶ (∀(p : P) . asks(p) ⟶ knows(p,directions)) ⟶ ∀(p : P) . participates(p) ⟶ ¬knows(p,meal) ⟶ asks(p) ∧ knows(p,directions)
 ~~~
 
-**范围**　去掉门口也能切断通往聚会的路。行人自己注意到了握手等提示，还须区别私下会意与公开更新。
+**范围**　第 71 页说到可以在门口求教。两项选择限于这几句所提的办法，并未穷举顾客可能怎样学会点餐。
 
 ### 4011
 
-反例　[`sharedTaxonomyAlone`](../../PhilosophyLean/RelativityBooks.lean#L6273)
+推论　[`aMenuAndAnOrder`](../../PhilosophyLean/RelativityBooks.lean#L5802)
 
-有一例中双方有意向就各自认得行动，双方认得行动是共同知识，双方有意向却非共同知识。
+在这段用餐程序中，点菜前有一段考虑，考虑以前店家递上菜单、口头报上能点的菜，或两者都做。若先后次序可传递，点菜以前就至少已有一种这样的告知。
 
 ~~~text
-(∀(x : Scene) (i : 𝔹) . intends(x, i) ⟶ intends(x, notᵦ(i)) ⟶ readsAction(x, i)) ∧ common(indistinguishable, street, λ(x : Scene) . ∀(i : 𝔹) . readsAction(x, i)) ∧ ¬common(indistinguishable, street, λ(x : Scene) . ∀(i : 𝔹) . intends(x, i))
+∀(T : 𝒰) (before : T → T → Prop) (menu told deliberates orders : T → Prop) . (∀(x y z : T) . before(x,y) ⟶ before(y,z) ⟶ before(x,z)) ⟶ (∀(t : T) . orders(t) ⟶ ∃(u : T) . deliberates(u) ∧ before(u,t)) ⟶ (∀(u : T) . deliberates(u) ⟶ ∃(v : T) . (menu(v) ∨ told(v)) ∧ before(v,u)) ⟶ ∀(t : T) . orders(t) ⟶ ∃(v : T) . (menu(v) ∨ told(v)) ∧ before(v,t)
 ~~~
 
-**范围**　在聚会仍可认得行动，却有一方不再持该意向。借此核对 4005 的方向。
+**范围**　第 71 页的 or both 容许两种做法都有。此处的点菜只取眼下这一次。桌上已有的调料和以后才点的甜食另说。
 
 ### 4012
 
-概念与条件　[`correctedPlans`](../../PhilosophyLean/RelativityBooks.lean#L6287)
+推论　[`handingOverTheWallet`](../../PhilosophyLean/RelativityBooks.lean#L5816)
 
-设公开修正保留了街上这一场景。在三个场景中，双方若都有意向，便都能识别该行动。修正后从街上看，「双方都有意向」与「双方都能识别」同时成为共同知识，当且仅当门口与聚会没有同时保留。
+在这次劫财的遭遇中，受害者交出钱包，劫匪接过它。若这两项举动合在一起构成该次交接，就有两名有别的参与者，交出和接过的是同一只钱包，共同完成的是这次交接。
 
 ~~~text
-∀(live : Scene → Prop) . live(street) ⟶ (∀(identifies : Scene → 𝔹 → Prop) . (∀(x : Scene) (i : 𝔹) . intends(x, i) ⟶ intends(x, notᵦ(i)) ⟶ identifies(x, i)) ⟶ (common(afterNews(live), street, λ(x : Scene) . ∀(i : 𝔹) . intends(x, i)) ∧ common(afterNews(live), street, λ(x : Scene) . ∀(i : 𝔹) . identifies(x, i)) ↔ ¬(live(doorway) ∧ live(gathering))))
+∀(P O : 𝒰) (gives takes : P → O → Prop) (handoff : P → P → O → Prop) (wallet : O) (victim robber : P) . victim ≠ robber ⟶ gives(victim,wallet) ⟶ takes(robber,wallet) ⟶ (∀(p q : P) . gives(p,wallet) ⟶ takes(q,wallet) ⟶ handoff(p,q,wallet)) ⟶ ∃(p q : P) . p ≠ q ∧ gives(p,wallet) ∧ takes(q,wallet) ∧ handoff(p,q,wallet)
 ~~~
 
-**范围**　正向只需意向一项便能排除那条路径，反向须借识别条件。
+**范围**　第 71 页末只把交接这个动作说成双方有意一同做的事。gives 和 takes 限在同一次遭遇，结论只涉及递交和接取钱包。
 
-## 观光、登山、待在家里的偏好次序
+## 观光、登山和留在家里
 
-[第四章第 72–73 页，注 40–42](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=85>)
+[第四章第 72–73 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=85>)
 
-> mountaineering
+> alternatives rejected
 
-布鲁姆的例子里，观光胜过登山，登山胜过待在家里，待在家里又胜过观光。改把放弃哪项也写进选择，能让顾及教养、勇气或疲劳等差异显出来。这样的细分也能造出只有排序合要求的结果。
+布鲁姆列出一圈偏好，再把每次放弃的做法写进描述。这一改写可以重现三次选择。他举风雅、怯懦和疲累来解释这些分别在此例里为什么可能有道理。
+
+### 4098
+
+推论　[`threePreferencesInACircle`](../../PhilosophyLean/RelativityBooks.lean#L1946)
+
+若严格偏好是非对称的，观光胜过登山，登山胜过留在家里，留在家里又胜过观光，那么这个偏好关系不传递。
+
+~~~text
+∀(A : 𝒰) (p : A → A → Prop) (sightseeing mountain home : A) . asymmetric(p) ⟶ p(sightseeing,mountain) ⟶ p(mountain,home) ⟶ p(home,sightseeing) ⟶ ¬transitive(p)
+~~~
+
+**范围**　第 72 页转述布鲁姆的次序。此时尚未把放弃的另一种做法写入描述。
 
 ### 4013
 
-推论　[`splitting_rationalizes`](../../PhilosophyLean/RelativityBooks.lean#L2078)
+推论　[`splitting_rationalizes`](../../PhilosophyLean/RelativityBooks.lean#L1938)
 
 对任一非对称偏好，把所选与放弃项配对，以原先能胜过所弃项的对排在不能的对之前。新关系非对称且传递，比较正反两对重现原偏好。
 
@@ -1084,53 +1120,29 @@
 
 **范围**　所造关系容许不可比。数学上能如此整理，没有挑出合理的细分。
 
-### 4098
-
-概念与条件　[`indifference_test`](../../PhilosophyLean/RelativityBooks.lean#L2089)
-
-存在传递的细分关系，既重现原来全部两两比较，又在任意比较中都不受所弃项变化影响，当且仅当原关系已经传递。
-
-~~~text
-∀(A : 𝒰) (p : A → A → Prop) . (∃(q : A × A → A × A → Prop) . transitive(q) ∧ reproduces(p, q) ∧ ignoresForgone(q)) ↔ transitive(p)
-~~~
-
-**范围**　一概忽略所弃项是特设的强条件。布鲁姆所说的无差别原则须看区别是否相关。
-
 ### 4014
 
-例证　[`broome_cycle`](../../PhilosophyLean/RelativityBooks.lean#L2110)
+例证　[`broomeSubdividesTheOutings`](../../PhilosophyLean/RelativityBooks.lean#L1965)
 
-三项循环能在细分后由传递关系重现。若还要求比较一律忽略所弃项，就办不到。
-
-~~~text
-(∃(q : Outing × Outing → Outing × Outing → Prop) . transitive(q) ∧ reproduces(prefers, q)) ∧ ¬(∃(q : Outing × Outing → Outing × Outing → Prop) . transitive(q) ∧ reproduces(prefers, q) ∧ ignoresForgone(q))
-~~~
-
-**范围**　将观光等三项填入前两条，单看这组原比较已不传递。
-
-## 发明、移居和当地可选的行动
-
-[第四章第 73–74 页，回看第 55 页和第三章第 51 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=87>)
-
-> our emigrating
-
-没有观光这一行动类型时，连放弃观光去登山都还谈不上。维勒曼又请读者设想已懂得爪哇一种说话方式的各种替代办法。真要在这些办法间争取舍，便已进入当地的选择范围。
-
-### 4015
-
-例证　[`search_without_specifying_result`](../../PhilosophyLean/RelativityBooks.lean#L3377)
-
-同一初始图式有两种试验结果，都严格增广理解且超出现有资源。二者没有同一个发现，连共同新学会的一项也没有。
+布鲁姆列出的偏好不传递。把所做和所弃一起写进描述以后，有一种非对称而传递的关系，逐对重现原来的选择。
 
 ~~~text
-[o : Outlook ≔ stage(true, 1)] [e : Opportunities ≔ λ(k, n : ℕ) . k = 0 ∧ (∃(b : 𝔹) . discovery(b) = n)] (∀(b : 𝔹) . Change(trial(e), o, adjoin(o, discovery(b))) ∧ ¬AvailableFrom(o, adjoin(o, discovery(b)))) ∧ ¬(∃(n : ℕ) . ∀(b : 𝔹) . discovery(b) = n) ∧ ¬(∃(n : ℕ) . ¬canInterpret(o, n) ∧ (∀(b : 𝔹) . canInterpret(adjoin(o, discovery(b)), n)))
+¬transitive(prefers) ∧ ∃(q : (Outing × Outing) → (Outing × Outing) → Prop) . asymmetric(q) ∧ transitive(q) ∧ reproduces(prefers,q)
 ~~~
 
-**范围**　从事后列出可能结果，只能说明尝试有可能在各种结果下都扩展理解。未假定当事人事前能给发明命名。
+**范围**　prefers 依原书登记观光、登山、在家三项之间的比较。所构造的关系只表明可以重现这些选择。哪些分别有助于解释选择还要看第 72 页所举的考虑。
+
+## 发明一种做法、移居和评价当地的说法
+
+[第四章第 73–74 页、注 42](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=87>)
+
+> under an act-description
+
+观光成为可做的事以后，登山就可能是放弃观光去登山。考虑移居也用到眼下可用的行动描述。章末维勒曼暂且承认读者已了解爪哇的各种说法，让读者就其中的实际选择提出异议。
 
 ### 4016
 
-推论　[`missing_alternative`](../../PhilosophyLean/RelativityBooks.lean#L116)
+推论　[`missing_alternative`](../../PhilosophyLean/RelativityBooks.lean#L115)
 
 若某种做法尚不可选，则无论选择哪一项，都不符合这里给出的「放弃那种做法而做这一项」的条件。
 
@@ -1142,7 +1154,7 @@
 
 ### 4017
 
-推论　[`invention_changes_frame`](../../PhilosophyLean/RelativityBooks.lean#L123)
+推论　[`invention_changes_frame`](../../PhilosophyLean/RelativityBooks.lean#L122)
 
 若原来的做法全都保留，另有一项原来不可选的做法变得可选，则从前可以说成「放弃某项而做另一项」的情形现在都还可以这样说。对每个原有选项，还可说成「放弃新增的做法而选这一项」，从前不具备这样说的条件。
 
@@ -1152,9 +1164,21 @@
 
 **范围**　保留全部旧选项是补设。新描述有多大实践分量，仍须考察具体情形。
 
+### 4015
+
+推论　[`consideringARelocation`](../../PhilosophyLean/RelativityBooks.lean#L3109)
+
+若考虑移居须在某种行动描述下考虑，而且所用描述须在现居的共同体中可用，那么居民考虑移往另一地时，就有一种当前居处能用、自己也用来考虑这次迁移的描述。
+
+~~~text
+∀(P C D : 𝒰) (home considers : P → C → Prop) (under : P → C → D → Prop) (available : C → D → Prop) . (∀(p : P) (c : C) . considers(p,c) ⟶ ∃(d : D) . under(p,c,d)) ⟶ (∀(p : P) (c h : C) (d : D) . home(p,h) ⟶ under(p,c,d) ⟶ available(h,d)) ⟶ ∀(p : P) (c h : C) . home(p,h) ⟶ considers(p,c) ⟶ ∃(d : D) . available(h,d) ∧ under(p,c,d)
+~~~
+
+**范围**　第 74 页说，移居本身也可能是带有地方特点的行动类型。home 指考虑时的居处，considers 的后项才是考虑移往的地方。
+
 ### 4018
 
-概念与条件　[`understanding_and_local_dispute`](../../PhilosophyLean/RelativityBooks.lean#L2128)
+概念与条件　[`understanding_and_local_dispute`](../../PhilosophyLean/RelativityBooks.lean#L1981)
 
 设已理解当地每一种可选做法。固定被批评的行动和批评所援引的替代做法，则在当地可选范围内存在这样的异议，恰当在当地可选且已被理解的范围内存在这样的异议。
 
@@ -1164,549 +1188,613 @@
 
 **范围**　这里只核对暂许已完全理解时异议的范围。把依当地实际选项展开的争论称为当地内部的分歧，是维勒曼接着作的解释。
 
-## 实践上的分歧与许可判断的内容
+## 实践上的分歧与许可判断所关涉的事实
 
-[第五章第 75–80 页，参第一章第 2 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=89>)
+[第五章第 75–77、79 页，注 2–4](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=89>)
 
-> wrong-for-the-Mbuti
+> a practical disagreement
 
-维勒曼说，基库尤人和姆布蒂人在实际怎样对待年轻女性上有分歧。照他对相对主义的表述，两地的人说到当地是否许可某种做法时，各自发话的语境为「对我们」给出所指。第 77–79 页借问路说明把所指明说出来怎样影响话语对行动的指引。这里核对他所举的例子。
+维勒曼在第 76 页明确说到怎样对待年轻女子的实践分歧。他同时说，判断中隐含的「我们」指向不同共同体，两句话可能各自说出了一件事实。以下就他已给的许可判断考察这层所指。
 
 ### 4019
 
-概念与条件　[`opposite_reports_iff`](../../PhilosophyLean/RelativityBooks.lean#L3197)
+推论　[`theReferenceOfUs`](../../PhilosophyLean/RelativityBooks.lean#L3011)
 
-就固定做法，存在一张许可表使甲处许可、乙处不许可恰当甲乙有别。
+若同一做法在第一个共同体中许可，在第二个共同体中不许可，那么两份这样说的真实报告里，「我们」指的共同体有别。
 
 ~~~text
-∀(C, Q : 𝒰) (a, b : C) (q : Q) . consistentReports(a, b, q) ↔ a ≠ b
+∀(C Q : 𝒰) (permitted : C → Q → Prop) (a b : C) (q : Q) . permitted(a,q) ⟶ ¬permitted(b,q) ⟶ a ≠ b
 ~~~
 
-**范围**　这是可安排性，未要求两处照一条共同规则填写。
+**范围**　第 76 页说两个判断可以都真。这里给定许可关系和两项判断的真，考察「我们」的所指。没有凭地域有别就给出两地的判断。
 
 ### 4020
 
-推论　[`indexed_contents`](../../PhilosophyLean/RelativityBooks.lean#L3209)
+推论　[`differentFactsAndPracticalDisagreement`](../../PhilosophyLean/RelativityBooks.lean#L3020)
 
-给定许可关系。若做法 q 在 a 获准，在 b 不获准，则 (a,q) 和 (b,q) 不同。只对 a 或只对 b，都不存在一个许可关系能使对 q 的肯定和否定同时为真。
+若一项做法对前一共同体许可、对后一共同体不许可，双方在实践上有分歧，那么把共同体和做法合起来看，两个判断所涉及的组合不同，实践分歧仍在，也没有一个共同体在同一许可关系下对这件事既许可又不许可。
 
 ~~~text
-∀(C, Q : 𝒰) (permit : C → Q → Prop) (a, b : C) (q : Q) . permit(a, q) ⟶ ¬permit(b, q) ⟶ ⟨a, q⟩ ≠ ⟨b, q⟩ ∧ ¬consistentReports(a, a, q) ∧ ¬consistentReports(b, b, q)
+∀(C Q : 𝒰) (permitted : C → Q → Prop) (disagreeInPractice : C → C → Q → Prop) (a b : C) (q : Q) . permitted(a,q) ⟶ ¬permitted(b,q) ⟶ disagreeInPractice(a,b,q) ⟶ (a,q) ≠ (b,q) ∧ disagreeInPractice(a,b,q) ∧ ¬(∃(c : C) . permitted(c,q) ∧ ¬permitted(c,q))
 ~~~
 
-**范围**　第 76 页明确承认实践上的分歧。这一步只把「对我们」所指的共同体写入命题内容。
+**范围**　第 76 页明说怎样对待年轻女子有实践分歧，这一点据原文另列。对共同体的简化沿用注 2。把共同体和做法配在一起是为指明两份报告分别谈什么。
+
+## 华盛顿广场在正前方
+
+[第五章第 77–79 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=91>)
+
+> straight ahead of me then
+
+问路的维勒曼即使误以为自己是华顿，仍能照着「一直往前」走。听到说全人名和日期的那句话，要由这句话推到自己的眼下处境，还须认出说到的就是自己和此时。
 
 ### 4021
 
-概念与条件　[`fixed_report_guides_iff`](../../PhilosophyLean/RelativityBooks.lean#L942)
+推论　[`theNamedPedestrianAndTheTime`](../../PhilosophyLean/RelativityBooks.lean#L904)
 
-若至少还可能处在一个位置，且每处有唯一所需方向，则存在一条处处合用的固定指示，恰当余下位置两两所需方向一致。
-
-~~~text
-∀(Position, Direction : 𝒰) (live : Position → Prop) (turn : Position → Direction) . (∃(p : Position) . live(p)) ⟶ ((∃(d : Direction) . ∀(p : Position) . live(p) ⟶ turn(p) = d) ↔ (∀(p, q : Position) . live(p) ⟶ live(q) ⟶ turn(p) = turn(q)))
-~~~
-
-**范围**　问路者误记姓名或年份仍可照「正前方」走。固定地名事实怎样联系当前朝向，还须结合位置。
-
-## 要来得及读懂对方
-
-[第五章第 84–87 页，参第 93–94 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=98>)
-
-> real-time interpretation
-
-交往常须当下会意。维勒曼从就手可用的自己所信所欲，说到既要据此理解同伴，也得让同伴这样理解自己。收藏瓶盖之类爱好还给例外留出了地方。
-
-### 4022
-
-推论　[`ordinary_attitudes_align`](../../PhilosophyLean/RelativityBooks.lean#L886)
-
-两位解释者若都准确预期同一对象的态度，且各自在例外之外以自己的态度推想，则凡不在双方例外中的场合，两位的态度相同。
+若华盛顿广场在指明的那个人于指明时刻的正前方，问路人又能认出那就是自己、那个时刻就是现在，便可推得广场在自己眼下的正前方。
 
 ~~~text
-∀(Occasion, Attitude : 𝒰) (other, left, right, readL, readR : Occasion → Attitude) (exceptL, exceptR : Occasion → Prop) . Tracks(other, readL) ⟶ Tracks(other, readR) ⟶ (∀(x : Occasion) . ¬exceptL(x) ⟶ readL(x) = left(x)) ⟶ (∀(x : Occasion) . ¬exceptR(x) ⟶ readR(x) = right(x)) ⟶ (∀(x : Occasion) . ¬(exceptL(x) ∨ exceptR(x)) ⟶ left(x) = right(x))
+∀(P T : 𝒰) (ahead : P → T → Prop) (traveller named : P) (now date : T) . ahead(named,date) ⟶ traveller = named ⟶ now = date ⟶ ahead(traveller,now)
 ~~~
 
-**范围**　例外有多少未定。要说大体相合还须有关于例外范围的说明。
+**范围**　第 78 页点出戴维·维勒曼和 2020 年元旦正午。两个等式是问路人从具名报告推到眼下方向时可以使用的认同。原段另说直接听到「一直往前」的情形。
 
-### 4023
+## 需要住处和支持不同做法的理由
 
-反例　[`opposite_defaults_interpretable`](../../PhilosophyLean/RelativityBooks.lean#L899)
+[第五章第 79–81 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=93>)
 
-两方可以每次反应都相反，却各用同一个反转办法从自身反应准确读出对方反应。
+> determining what qualifies as a reason
 
-~~~text
-∃(left, right, read : 𝔹 → 𝔹) . Tracks(right, read ∘ left) ∧ Tracks(left, read ∘ right) ∧ (∀(x : 𝔹) . left(x) ≠ right(x))
-~~~
-
-**范围**　这里只看预测正误。原文还要解释这种办法能否在互动中就手、及时地用上。
-
-## 敬佩学者的理由
-
-[第五章第 87–90 页，参第 79–80 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=101>)
-
-> Hannah Arendt
-
-第 88 页的富人例容许提出异议。转到格林尼治村，阿伦特和安斯康姆广受征引，正是维勒曼列出的敬佩理由。当地通常敬佩学者，使这个特征在此有分量。作者把理由的完整与罗列所属共同体区别开。
-
-### 4024
-
-概念与条件　[`local_reason`](../../PhilosophyLean/RelativityBooks.lean#L152)
-
-若一地看重学问而另一地不看重，则广受征引在前处支持敬佩，其他人敬佩本身不算同类理由，广受征引在后处也不作此支持。
-
-~~~text
-∀(o, u : Outlook) . appreciatesScholarship(o) = true ⟶ appreciatesScholarship(u) = false ⟶ supportsAdmiration(o, cited) ∧ ¬supportsAdmiration(o, othersAdmire) ∧ ¬supportsAdmiration(u, cited)
-~~~
-
-**范围**　按给定支持关系展开。没有从当地人的行为独立推出其规范效力。
-
-### 4025
-
-反例　[`rival_orders_agree_observationally`](../../PhilosophyLean/RelativityBooks.lean#L926)
-
-在任一地方、就任一考虑，解释先定分量和分量先定解释这两种模型给出的常态解读及分量都相同。有两地，在前一地征引有分量、他人赞赏没有，后一地征引没有分量。给前一地换入后一地对征引的解读，先定解释的模型撤去征引的分量，先定分量的模型仍保留。
-
-~~~text
-(∀(o : Outlook) (c : Consideration) . (reading(readingFirst, o, c) ↔ reading(weightFirst, o, c)) ∧ (observedWeight(readingFirst, o, c) ↔ observedWeight(weightFirst, o, c))) ∧ (∃(o, u : Outlook) . observedWeight(readingFirst, o, cited) ∧ ¬observedWeight(readingFirst, o, othersAdmire) ∧ ¬observedWeight(readingFirst, u, cited) ∧ ¬weightGiven(readingFirst, o, cited, reading(readingFirst, u, cited)) ∧ weightGiven(weightFirst, o, cited, reading(weightFirst, u, cited)))
-~~~
-
-**范围**　单独改变解读是另加的检验。作者在第 89–90 页为解释次序给出的是对现象的解释。
-
-### 4026
-
-概念与条件　[`citationBound`](../../PhilosophyLean/RelativityBooks.lean#L1237)
-
-在看重学问的前提下，按逐项比较且平手阻断的算法，征引具有决定力恰当每项适用异议的分量都严格低于它。
-
-~~~text
-∀(D : 𝒰) (o : Outlook) . appreciatesScholarship(o) = true ⟶ (∀(force : ℕ) (relevant : D → Prop) (weight : D → ℕ) . decisiveCitation(o, force, relevant, weight) ↔ (∀(d : D) . relevant(d) ⟶ weight(d) < force))
-~~~
-
-**范围**　比较的是单项，以自然数衡量。把理由完整说出仍可有反对理由。
-
-### 4027
-
-例证　[`completeYetDefeasible`](../../PhilosophyLean/RelativityBooks.lean#L1250)
-
-任给正整数 n，在保留征引算理由、他人敬佩不算理由的同一处，让征引重 n＋1。唯一适用的异议重 n 时征引能决定，改重为两倍 n 就不能。
-
-~~~text
-∀(n : ℕ) . 0 < n ⟶ ([o : Outlook ≔ stage(true, n)] supportsAdmiration(o, cited) ∧ ¬supportsAdmiration(o, othersAdmire) ∧ decisiveCitation(o, n + 1, λ(x : 𝟙) . ⊤, λ(x : 𝟙) . n) ∧ ¬decisiveCitation(o, n + 1, λ(x : 𝟙) . ⊤, λ(x : 𝟙) . n + n))
-~~~
-
-**范围**　同一项理由、同一种异议，改变后者分量就能换结果。当 n 为 1，平手已经足够。
-
-## 行动、态度和整套解释
-
-[第五章第 90–91 页，注 14–16](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=104>)
-
-> holistic reasoning
-
-要解释所作所为，常须把多项行动与态度连起来看，连过去和当前的举止也得一齐安放。这里把一项要求理解成在各种未被胜过的解释里都不能少的条件。
-
-### 4028
-
-概念与条件　[`fit_test`](../../PhilosophyLean/RelativityBooks.lean#L3233)
-
-若至少有一套解释未被胜过，这一要求在所有未被胜过者中都成立，恰当凡省去它的解释各有更好的对手。
-
-~~~text
-∀(S : 𝒰) (better : S → S → Prop) (callsFor : S → Prop) . (∃(s : S) . unbeaten(better, s)) ⟶ (requiredByFit(better, callsFor) ↔ (∀(s : S) . ¬callsFor(s) ⟶ (∃(t : S) . better(t, s))))
-~~~
-
-**范围**　各套解释可有不同对手。只要求未被胜过，无须能胜过其余所有解释。
-
-### 4029
-
-反例　[`no_best_no_requirement`](../../PhilosophyLean/RelativityBooks.lean#L3244)
-
-以较大的自然数代表更好的解释，则凡不接受某要求者都能被胜过，可任一要求都通不过整体检验。
-
-~~~text
-∀(a : ℕ → Prop) . (∀(s : ℕ) . ¬a(s) ⟶ (∃(t : ℕ) . s < t)) ∧ ¬requiredByFit(λ(t, s : ℕ) . s < t, a)
-~~~
-
-**范围**　没有哪套解释能留在未被胜过者之列。存在条件不可省。
-
-### 4030
-
-推论　[`single_support`](../../PhilosophyLean/RelativityBooks.lean#L3270)
-
-当地看重学问时，设只有一套解释要求敬佩，各项异议各成一套对手。按适用性和分量比较，敬佩在整体检验下不可少，等价于征引有决定力。
-
-~~~text
-∀(D : 𝒰) (o : Outlook) . appreciatesScholarship(o) = true ⟶ (∀(force : ℕ) (relevant : D → Prop) (weight : D → ℕ) . requiredByFit(stronger(force, relevant, weight), λ(x : Option(D)) . x = none) ↔ decisiveCitation(o, force, relevant, weight))
-~~~
-
-**范围**　适用者胜过不适用者，适用者之间比分量。若有多套支持解释，这个模型须另调。
-
-### 4031
-
-例证　[`public_and_private`](../../PhilosophyLean/RelativityBooks.lean#L3308)
-
-只算同伴一项检验时，一种做法不可少。把自己也算入后，两种做法各满足一项，均未被胜过，哪一种都非必选。
-
-~~~text
-[fits : 𝔹 → 𝔹 → Prop ≔ λ(x, t : 𝔹) . x = t] [publicOnly : 𝔹 → 𝔹 → Prop ≔ λ(x, t : 𝔹) . fits(x, t) ∧ t = true] requiredByFit(moreTests(publicOnly), λ(s : 𝔹) . s = true) ∧ (∀(s : 𝔹) . unbeaten(moreTests(fits), s)) ∧ (∀(a : 𝔹) . ¬requiredByFit(moreTests(fits), λ(s : 𝔹) . s = a))
-~~~
-
-**范围**　比较用满足项目的严格包含。书中保密的例子说明让自己懂得何以如此也有分量。
-
-## 炖菜加鼠尾草的例子
-
-[第五章第 91 页注 15，参第三章第 31、33 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=104>)
-
-> adding sage
-
-想改善味道并相信添香草能奏效，与改善味道可欲且添香草有效，在注 15 中被分开说明。维勒曼在这里表明自己把理由看成态度，也说明此处未作辩护。他对戴维森是否持异议保留判断。
-
-### 4032
-
-推论　[`transfer_kind`](../../PhilosophyLean/RelativityBooks.lean#L4769)
-
-若每项行动理由都可能成为据以行动的根据，而各情形中的实际根据都属某类，则每项行动理由也属此类。
-
-~~~text
-∀(C, W : 𝒰) (possible : W → W → Prop) (basis, reason : W → C → Prop) . (∀(w : W) (c : C) . reason(w, c) ⟶ mayGuide(possible, basis, w, c)) ⟶ (∀(kind : C → Prop) . (∀(w : W) (c : C) . basis(w, c) ⟶ kind(c)) ⟶ (∀(w : W) (c : C) . reason(w, c) ⟶ kind(c)))
-~~~
-
-**范围**　分类只对考虑项取值，不随情形变。实际根据都属态度这一前提须另给。
-
-### 4033
-
-例证　[`one_kind_two_extensions`](../../PhilosophyLean/RelativityBooks.lean#L4778)
-
-在两情形、两项考虑之间，实际每处只用一项。只取实际项和两项全取都合理由的上下限。在首种情形未用的另一项，仍有可能成为根据。
-
-~~~text
-[actual : 𝔹 → 𝔹 → Prop ≔ λ(w, c : 𝔹) . w = c] [possible : 𝔹 → 𝔹 → Prop ≔ λ(x, x′ : 𝔹) . ⊤] withinBounds(possible, actual, actual) ∧ withinBounds(possible, actual, λ(x, x′ : 𝔹) . ⊤) ∧ ¬actual(false, true) ∧ mayGuide(possible, actual, false, true)
-~~~
-
-**范围**　两项可取自同一类型。判明类型没有决定眼前哪几项应算理由。
-
-## 各处都有道德生活
-
-[第五章第 93–96 页，参第 99 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=109>)
-
-> recognizably moral
-
-维勒曼把各个视角里分别起作用和独立于视角起作用分开，又把各处有可辨的道德生活与某一套道德必然处处通行分开。以下只把有效或可辨记为满足关系。
-
-### 4034
-
-反例　[`local_grounds`](../../PhilosophyLean/RelativityBooks.lean#L162)
-
-可给每处各一个根据，仍没有哪一个根据在所有地方都成立。
-
-~~~text
-∃(ground : 𝔹 → 𝔹 → Prop) . (∀(f : 𝔹) . ∃(g : 𝔹) . ground(f, g)) ∧ ¬(∃(g : 𝔹) . ∀(f : 𝔹) . ground(f, g))
-~~~
-
-**范围**　纵能找到处处成立者，它是否独立于一切视角还需另一层根据。
-
-### 4035
-
-反例　[`convergence_not_necessity`](../../PhilosophyLean/RelativityBooks.lean#L3591)
-
-在每个设想情形中各处都有规范，且每个情形都可找到当地各方一致的那一条，仍无一条在所有情形所有地方都成立。
-
-~~~text
-[holds : 𝔹 → 𝔹 → 𝔹 → Prop ≔ λ(w, c, n : 𝔹) . n = w] necessaryEverywhere(holds) ∧ (∀(w : 𝔹) . ∃(n : 𝔹) . ∀(c : 𝔹) . holds(w, c, n)) ∧ ¬(∃(n : 𝔹) . ∀(w, c : 𝔹) . holds(w, c, n))
-~~~
-
-**范围**　此例让一致同意哪一条随情形改换。第 99 页的全球趋同也还涉及先前走的路。
-
-### 4036
-
-例证　[`diverse_yet_recognizable`](../../PhilosophyLean/RelativityBooks.lean#L3601)
-
-也可以每个情形每处都有规范，而每个情形下都没有各处共持的那一条。
-
-~~~text
-[holds : 𝔹 → 𝔹 → 𝔹 → Prop ≔ λ(w, c, n : 𝔹) . n = (if w = true then c else notᵦ(c))] necessaryEverywhere(holds) ∧ (∀(w : 𝔹) . ¬(∃(n : 𝔹) . ∀(c : 𝔹) . holds(w, c, n)))
-~~~
-
-**范围**　将有规范当作能认出某种道德生活的形式标志。原书还得靠共同的人性与协调需要说明所认出的具体题材。
-
-## 划船和合抬沙发
-
-[第五章第 95–96 页、注 20–22](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=109>)
-
-> move a sofa
-
-两人抬沙发既须同速同高，又希望把事办成而不扭到腰。维勒曼说到双方都明显偏好的用力程度，还一再保留有这样一个程度的条件。
-
-### 4037
-
-反例　[`coordination_not_selection`](../../PhilosophyLean/RelativityBooks.lean#L959)
-
-能有两种配合办法，无论从哪种出发，单方偏离时双方所得都更低，但一起改到第二种比第一种都好。
-
-~~~text
-(∀(u, v : 𝔹) . v ≠ u ⟶ pairBenefit(v, u) < pairBenefit(u, u) ∧ pairBenefit(u, v) < pairBenefit(u, u)) ∧ pairBenefit(false, false) < pairBenefit(true, true)
-~~~
-
-**范围**　试算同取两种水平的收益分别为 1 和 2，不合时为 0。稳定性尚未挑出显著且双方更愿取的水平。
-
-### 4038
-
-推论　[`joint_best_unique`](../../PhilosophyLean/RelativityBooks.lean#L3616)
-
-若两人的严格偏好各自非对称，双方都把它排在所有不同选项之前的选项至多一个。
-
-~~~text
-∀(A : 𝒰) (pref : 𝔹 → A → A → Prop) . (∀(i : 𝔹) . asymmetric(pref(i))) ⟶ (∀(a, b : A) . jointBest(pref, a) ⟶ jointBest(pref, b) ⟶ a = b)
-~~~
-
-**范围**　没有断定存在、双方都看得出或实际会遵从。
-
-## 相互理解范围的改进
-
-[第五章第 97–99 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=110>)
-
-> mutual interpretability
-
-维勒曼看人们多大程度能借一套行动和反应的理由，既懂彼此又懂自身。先取便于比较的一种改进，旧有会意的情形一项不失，还能多懂一些。再让不同情形轮流优先。
+维勒曼要说明同一事实如何在不同地方支持不同做法。需要住处这项考虑照旧，搭斜棚和盖小屋这些描述里也没有附加条件。共同体的不同落在事实怎样成为行动理由的关系上。
 
 ### 4090
 
-辅助引理　[`improvement_trans`](../../PhilosophyLean/RelativityBooks.lean#L179)
+推论　[`needingShelter`](../../PhilosophyLean/RelativityBooks.lean#L158)
 
-若第二种视角保留第一种能懂的全部情形并有所增加，第三种对第二种也如此，第三种就同样严格扩充了第一种。
-
-~~~text
-∀(o, u, v : Outlook) . Improves(o, u) ⟶ Improves(u, v) ⟶ Improves(o, v)
-~~~
-
-**范围**　用前一步新增而后一步仍保留的情形作见证。
-
-### 4039
-
-推论　[`path_improves`](../../PhilosophyLean/RelativityBooks.lean#L188)
-
-在任意准许改变的规则下，循一段每步都是严格改进的非空有限行程，终点严格优于起点。
+按维勒曼要求说明的情形，同一项需要住处的事实，在一处是搭斜棚的完整理由，在另一处是盖小屋的完整理由。若做法有别，那么有同一项事实，在各自所处的情境下支持不同的做法。
 
 ~~~text
-∀(allowed : Outlook → Outlook → Prop) (o, u : Outlook) . Journey(allowed, o, u) ⟶ Improves(o, u)
+∀(C F A : 𝒰) (favours : C → F → A → Prop) (m k : C) (shelter : F) (leanTo hut : A) . leanTo ≠ hut ⟶ favours(m,shelter,leanTo) ⟶ favours(k,shelter,hut) ⟶ ∃(f : F) (u v : A) . favours(m,f,u) ∧ favours(k,f,v) ∧ u ≠ v
 ~~~
 
-**范围**　只保证首尾有改进关系。未断定按原规则可一步直达。
+**范围**　第 79–80 页把所属共同体留给理由关系的第一项。需要住处这件事和两项行动描述各自保留。这个例子说明一种理论须解释什么。
 
-### 4040
+## 亲自考虑一项有分量的事实
 
-推论　[`priority_order`](../../PhilosophyLean/RelativityBooks.lean#L3537)
+[第五章第 81–83 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=95>)
 
-任选一项优先看能否读懂它，平手再看整体是否严格扩充。得到的次序不自胜、可传递且保留原先所有严格改进。
+> hefting a heavy rock
 
-~~~text
-∀(k : ℕ) . extendsImprovement(priority(k))
-~~~
-
-**范围**　哪些情形优先由检验者指定，尚有可能两边都排不前。
-
-### 4041
-
-概念与条件　[`robust_comparison`](../../PhilosophyLean/RelativityBooks.lean#L3553)
-
-轮遍优先项都认作改进，恰当后一视角保留全部旧理解并有所增加。
-
-~~~text
-∀(o, u : Outlook) . (∀(k : ℕ) . priority(k, o, u)) ↔ Improves(o, u)
-~~~
-
-**范围**　凡有一项旧理解失去，就可让它优先而挡住一致通过。
-
-### 4042
-
-推论　[`mixed_reverses`](../../PhilosophyLean/RelativityBooks.lean#L3567)
-
-一处有所得，另一处有所失时，原比较两个方向都不成立。却可给出两套都保留旧次序的传递比较，各把不同的一方排前。
-
-~~~text
-∀(o, u : Outlook) . (∃(n : ℕ) . canInterpret(u, n) ∧ ¬canInterpret(o, n)) ⟶ (∃(n : ℕ) . canInterpret(o, n) ∧ ¬canInterpret(u, n)) ⟶ (¬Improves(o, u) ∧ ¬Improves(u, o)) ∧ (∃(r, s : Outlook → Outlook → Prop) . extendsImprovement(r) ∧ extendsImprovement(s) ∧ r(o, u) ∧ s(u, o))
-~~~
-
-**范围**　未能由包含关系判先后，不能直接记为同等。第 99 页还提醒实际差别常不易由外人辨认。
-
-## 出发处留下的痕迹
-
-[第五章第 98–99 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=111>)
-
-> path-dependent
-
-即便理由指向改变，给出改变之理由的仍是眼下的生活方式。下面另取一条很窄的变迁规则，每步都维持是否看重学问的旧标准，所懂情形则可增加。
+亲自考虑这项事实，像手里拿起一块石头掂量。维勒曼接着用引力规定了哪里算下方，说明规范的力量怎样使某个行动或态度成为应当采取的。
 
 ### 4091
 
-例证　[`next_stage`](../../PhilosophyLean/RelativityBooks.lean#L200)
+推论　[`guidedFromAPerspective`](../../PhilosophyLean/RelativityBooks.lean#L184)
 
-任取对学问的态度，把能懂的范围从编号小于 n 推到小于 n＋1，就是一次维持该态度的严格改进。
+依维勒曼对直接指引的说明，若一项事实在当事人所处的某个视角中具有支持某项行动或态度的分量，当事人在那里考虑它，这项事实就对采取该行动或态度起指引作用。
 
 ~~~text
-∀(b : 𝔹) (n : ℕ) . Change(preservesPractice, stage(b, n), stage(b, n + 1))
+∀(P F A : 𝒰) (weight : P → F → A → Prop) (occupies : P → Prop) (considers : F → Prop) (guided : F → A → Prop) . (∀(p : P) (f : F) (a : A) . occupies(p) ⟶ weight(p,f,a) ⟶ considers(f) ⟶ guided(f,a)) ⟶ ∀(f : F) (a : A) . (∃(p : P) . occupies(p) ∧ weight(p,f,a)) ⟶ considers(f) ⟶ guided(f,a)
 ~~~
 
-**范围**　新增一项，编号为 n，允许从空集开始。
+**范围**　第 82 页以手里掂着石头感到重量来比当事人亲自考虑理由。occupies 指当事人正处在那个视角。这里把直接指引怎样发生列作前提。
+
+## 当场理解他人和让人理解自己
+
+[第五章第 83–85、93–94 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=97>)
+
+> on the fly
+
+从第 83 页末开始，维勒曼给出一种社会学推想。日常交往中要来得及看明白对方，解读者从自己熟悉的信念和愿望着手，自己也须让对方这样揣摩时能大体猜得准。
 
 ### 4092
 
-推论　[`iterated_change`](../../PhilosophyLean/RelativityBooks.lean#L204)
+推论　[`socialityAndInterpretation`](../../PhilosophyLean/RelativityBooks.lean#L196)
 
-任取上述态度和自然数 n，都有一段维持该态度的行程从空范围走到第 n＋1 阶段。
+若交往的冲动要求人参与相互解读，而参与相互解读既要解读他人又要使自己能被理解，那么这份交往的冲动就带来两项要求。
 
 ~~~text
-∀(b : 𝔹) (n : ℕ) . Journey(preservesPractice, stage(b, 0), stage(b, n + 1))
+∀(P : 𝒰) (social interpretEachOther interprets interpretable : P → Prop) . (∀(p : P) . social(p) ⟶ interpretEachOther(p)) ⟶ (∀(p : P) . interpretEachOther(p) ⟶ interprets(p) ∧ interpretable(p)) ⟶ ∀(p : P) . social(p) ⟶ interprets(p) ∧ interpretable(p)
 ~~~
 
-**范围**　每次只取有限行程，终点随 n 指定。
+**范围**　维勒曼在第 83 页末标出从理论轮廓转到社会学推想的地方。这里记参与交往所需做的事。这些要求怎样得到满足要看具体交往。
+
+### 4022
+
+推论　[`beingUnderstoodOnTheFly`](../../PhilosophyLean/RelativityBooks.lean#L872)
+
+在以自己的态度来理解对方的场合，若一次切合的初步解读用了某项态度，而对方确有这项态度，解读所据的态度又是解读者自己持有的，那么这次解读所用的态度就是双方共有的。
+
+~~~text
+∀(P A : 𝒰) (startsFrom holds : P → A → Prop) (fits : P → P → A → Prop) . (∀(p q : P) (a : A) . fits(p,q,a) ⟶ startsFrom(p,a) ∧ holds(q,a)) ⟶ (∀(p : P) (a : A) . startsFrom(p,a) ⟶ holds(p,a)) ⟶ ∀(p q : P) (a : A) . fits(p,q,a) ⟶ holds(p,a) ∧ holds(q,a)
+~~~
+
+**范围**　fits 只取第 84–85 页说的善意推想在这次交往中确实合适的情形。第 85 页允许人还有独特的爱好和反应。
 
 ### 4093
 
-推论　[`path_preserves`](../../PhilosophyLean/RelativityBooks.lean#L210)
+推论　[`charityAndGenerosity`](../../PhilosophyLean/RelativityBooks.lean#L206)
 
-凡每一步都维持态度的改进行程，首尾对学问的态度相同。
-
-~~~text
-∀(o, u : Outlook) . Journey(preservesPractice, o, u) ⟶ preservesPractice(o, u)
-~~~
-
-**范围**　这里只保留一项，其他特征未要求不变。
-
-### 4043
-
-推论　[`no_shared_destination`](../../PhilosophyLean/RelativityBooks.lean#L216)
-
-若某终点从看重学问的空范围能照此到达，便不能从相反态度的空范围也照此到达。
+若交往要求相互解读，参与相互解读要能理解他人并让自己能被理解，解读者须怀有善意，被解读者须使对方的善意推想有所着落，那么承担这两重工作的参与者就有后面两项要求。
 
 ~~~text
-∀(u : Outlook) . Journey(preservesPractice, stage(true, 0), u) ⟶ ¬Journey(preservesPractice, stage(false, 0), u)
+∀(P : 𝒰) (social interpretEachOther interprets interpretable charity generosity : P → Prop) . (∀(p : P) . social(p) ⟶ interpretEachOther(p)) ⟶ (∀(p : P) . interpretEachOther(p) ⟶ interprets(p) ∧ interpretable(p)) ⟶ (∀(p : P) . interprets(p) ⟶ charity(p)) ⟶ (∀(p : P) . interpretable(p) ⟶ generosity(p)) ⟶ ∀(p : P) . social(p) ⟶ charity(p) ∧ generosity(p)
 ~~~
 
-**范围**　共同终点要求连态度都相同。两方都能增加相同的理解，不合流靠的是特设保留条件。
+**范围**　第 84–85 页说到怎样来得及初步看懂对方和怎样回应对方的善意。第 93–94 页将后者称作 generosity。四个条件连用，取原段的实践要求。
 
-## 从能懂的事出发试着改变
+## 表示自己是认真的
 
-[第五章第 98 页、注 24，参第三章第 51 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=111>)
+[第五章第 86–87 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=99>)
 
-> social change
+> just saying so
 
-把一次尝试的出发处记成已懂的情形，把事后确认的所得记成新懂的情形。一条机会把这两端接在一起。这里试渐进的改变，只从可作起点的地方出发。
+连说自己是认真的，也须让人听得出说这句话的认真。维勒曼接着说，哪些事通常须当真，哪些事通常会让人生气，彼此得有所了解。他也给不必当场让人理解的爱好留下余地。
+
+### 4023
+
+推论　[`whenSeriousnessIsRecognized`](../../PhilosophyLean/RelativityBooks.lean#L883)
+
+若说自己是认真的，须这句话本身被当真才能起到说明作用，那么说了这句话而听者没听出认真时，便起不到这项作用。
+
+~~~text
+∀(U : 𝒰) (declares readSeriously helps : U → Prop) . (∀(u : U) . declares(u) ⟶ helps(u) ⟶ readSeriously(u)) ⟶ ∀(u : U) . declares(u) ⟶ ¬readSeriously(u) ⟶ ¬helps(u)
+~~~
+
+**范围**　第 86 页先说到「我是认真的」这句话本身要能被当真，随后说当地有哪些事通常须当真。helps 只指这句话在这里能否使对方明白说话人是认真的。
+
+## 在设想中钦佩富人的地方提出异议
+
+[第五章第 87–88 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=101>)
+
+> somehow ordinary
+
+异议者举出大家平常钦佩什么人、不钦佩什么人，或说大家都钦佩错了人。说到为什么时，又要谈平常希望从榜样那里学到什么，缺了什么会遗憾。维勒曼由此说明这里的钦佩为何还有待申辩和修正。
+
+### 4025
+
+推论　[`theDissenterOnWealth`](../../PhilosophyLean/RelativityBooks.lean#L892)
+
+依持异议者所举的事例，若有富而不受大家钦佩的，也有穷而受大家钦佩的，而穷人不算富人，那么凡是富人都受大家钦佩和凡是受大家钦佩的都是富人，这两句话都说不通。
+
+~~~text
+∀(P : 𝒰) (rich poor admired : P → Prop) . (∃(p : P) . rich(p) ∧ ¬admired(p)) ⟶ (∃(p : P) . poor(p) ∧ admired(p)) ⟶ (∀(p : P) . poor(p) ⟶ ¬rich(p)) ⟶ ¬(∀(p : P) . rich(p) ⟶ admired(p)) ∧ ¬(∀(p : P) . admired(p) ⟶ rich(p))
+~~~
+
+**范围**　第 87 页在设想中的共同体里提出这两项观察，由此才开始讨论平常钦佩什么人，以及是否有理由钦佩。admired 只记设想中实际的钦佩。
+
+### 4026
+
+推论　[`whereAnExplanationOfDissentLeads`](../../PhilosophyLean/RelativityBooks.lean#L1183)
+
+按维勒曼的说明，异议者的辩护须最终引到在某种意义上寻常的态度。若沿着这番说明所能找到的态度都不具备这一点，这番辩护就没有成立。
+
+~~~text
+∀(D A : 𝒰) (justified : D → Prop) (leadsTo : D → A → Prop) (ordinary : A → Prop) . (∀(d : D) . justified(d) ⟶ ∃(a : A) . leadsTo(d,a) ∧ ordinary(a)) ⟶ ∀(d : D) . (∀(a : A) . leadsTo(d,a) ⟶ ¬ordinary(a)) ⟶ ¬justified(d)
+~~~
+
+**范围**　第 87–88 页先后谈到期望从榜样那里学到什么，留意什么，缺了什么会觉得遗憾。ordinary 依第 88 页 somehow ordinary 的宽度来读。
+
+## 在格林尼治村说到阿伦特和安斯康姆
+
+[第五章第 88–90 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=102>)
+
+> widely cited scholars
+
+维勒曼让当地人说出钦佩的理由，指到二人是著述广受征引的学者。惯常钦佩学者这一点构成这个理由的参照背景。接下来维勒曼才解释，日常相互理解的需要如何使这项考虑有了分量。
+
+### 4024
+
+推论　[`widelyCitedScholars`](../../PhilosophyLean/RelativityBooks.lean#L135)
+
+在维勒曼所说的视角中，若著述广受征引的学者有这一点值得钦佩，而阿伦特和安斯康姆都是这样的学者，那么有这条理由钦佩阿伦特，也有这条理由钦佩安斯康姆。
+
+~~~text
+∀(P : 𝒰) (widelyCited reasonToAdmire : P → Prop) (arendt anscombe : P) . (∀(p : P) . widelyCited(p) ⟶ reasonToAdmire(p)) ⟶ widelyCited(arendt) ⟶ widelyCited(anscombe) ⟶ reasonToAdmire(arendt) ∧ reasonToAdmire(anscombe)
+~~~
+
+**范围**　第 88–89 页用格林尼治村居民的口吻说到二人。首项条件依维勒曼对当地视角的理解。广受征引沿用原文的说法。
+
+### 4027
+
+推论　[`referenceFrameAndReason`](../../PhilosophyLean/RelativityBooks.lean#L1194)
+
+若平常钦佩学者这一点在此构成参照背景，本身没有给出钦佩他们的理由，而学问给出了理由，那么这两项考虑有别，其中前一项提供背景，在这里并不充当那条理由。
+
+~~~text
+∀(F : 𝒰) (isFrame isReason : F → Prop) (admiringScholars scholarship : F) . isFrame(admiringScholars) ⟶ ¬isReason(admiringScholars) ⟶ isReason(scholarship) ⟶ admiringScholars ≠ scholarship ∧ ∃(f : F) . isFrame(f) ∧ ¬isReason(f)
+~~~
+
+**范围**　第 89 页把这两种作用分别说出。isFrame 记构成参照背景的一项。学问在这种背景里何以有理由的分量，须再看第 89–90 页给的解释。
+
+## 从整个行为经过读出态度和行动
+
+[第五章第 90–91 页、注 14、16](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=103>)
+
+> Interpretation is holistic
+
+解释者将以往和眼下的行为合起来揣摩。当事人较能调整的是自己的举止。照惯例行事、偏离惯例和保守秘密，在第 91 页分别用来说明人在这些情形下所顾及的事。
+
+### 4028
+
+推论　[`interpretingTheWhole`](../../PhilosophyLean/RelativityBooks.lean#L3031)
+
+若有整套描述最切合当事人以往和眼下的行为，且每套这样的描述都说明他持怎样的态度、做什么事，那么可以从同一套切合这些行为的解释中，找出一项归给他的态度和一种行动描述。
+
+~~~text
+∀(S H A D : 𝒰) (best : S → H → Prop) (ascribes : S → A → Prop) (describes : S → D → Prop) (h : H) . (∃(s : S) . best(s,h)) ⟶ (∀(s : S) . best(s,h) ⟶ (∃(a : A) . ascribes(s,a)) ∧ ∃(d : D) . describes(s,d)) ⟶ ∃(s : S) (a : A) (d : D) . best(s,h) ∧ ascribes(s,a) ∧ describes(s,d)
+~~~
+
+**范围**　第 90 页说解释者要一起揣摩所感、所信和所做。ascribes 指解释者归给当事人的态度。第 91 页注 14 留下了所归的态度同实情不符的可能。
+
+### 4029
+
+推论　[`actingByConvention`](../../PhilosophyLean/RelativityBooks.lean#L3044)
+
+在照惯例行事的场合，若从处境就能读出所做之事，而两次处境依惯例都指向同一行动描述，那么在这两次照办的场合中所做的事也同属这一描述。
+
+~~~text
+∀(H D : 𝒰) (situation : H → D) (relevant : H → Prop) (action : H → D) . (∀(h : H) . relevant(h) ⟶ action(h) = situation(h)) ⟶ ∀(h k : H) . relevant(h) ⟶ relevant(k) ⟶ situation(h) = situation(k) ⟶ action(h) = action(k)
+~~~
+
+**范围**　situation 给出处境按惯例提示的行动描述。relevant 限于遵从惯例的场合。第 91 页随后还说到怎样理解偏离惯例的举动。
+
+### 4030
+
+推论　[`accountingForADeparture`](../../PhilosophyLean/RelativityBooks.lean#L3053)
+
+若同伴要看得懂偏离惯例的举动，须能理解当事人何以有强烈的动机这样做，那么在找不到一项他们能理解的强烈动机时，他们就看不懂这次偏离。
+
+~~~text
+∀(A M : 𝒰) (departs intelligible : A → Prop) (understood : A → M → Prop) (strong : M → Prop) . (∀(a : A) . departs(a) ⟶ intelligible(a) ⟶ ∃(m : M) . strong(m) ∧ understood(a,m)) ⟶ ∀(a : A) . departs(a) ⟶ (∀(m : M) . strong(m) ⟶ ¬understood(a,m)) ⟶ ¬intelligible(a)
+~~~
+
+**范围**　第 91 页的 only if 给出必要条件。understood 记同伴能理解当事人有这种动机，同当事人有没有这种动机分开。
+
+### 4031
+
+推论　[`keepingASecret`](../../PhilosophyLean/RelativityBooks.lean#L3064)
+
+依维勒曼的解释，若有强烈的动机要隐瞒，忽略这个动机自己就无法理解自己的举动，这个动机便给人隐瞒的理由。遇到具备这些条件的情形，便有同一项动机，既催人隐瞒，又给出隐瞒的理由。
+
+~~~text
+∀(P M : 𝒰) (motive forConcealment wouldLoseSelfUnderstanding reason : P → M → Prop) . (∀(p : P) (m : M) . motive(p,m) ⟶ forConcealment(p,m) ⟶ wouldLoseSelfUnderstanding(p,m) ⟶ reason(p,m)) ⟶ ∀(p : P) . (∃(m : M) . motive(p,m) ∧ forConcealment(p,m) ∧ wouldLoseSelfUnderstanding(p,m)) ⟶ ∃(m : M) . forConcealment(p,m) ∧ reason(p,m)
+~~~
+
+**范围**　第 91 页末说到保密。motive 限于所论的强烈动机，wouldLoseSelfUnderstanding 指忽略它对理解自己所作所为的影响。原文说有理由在某一方面不让旁人看懂。
+
+## 添鼠尾草的欲望、信念和理由
+
+[第五章第 91 页注 15，参第三章第 31 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=104>)
+
+> adding sage to a stew
+
+维勒曼列出戴维森的例子，说自己拿不准戴维森怎样看行动的理由和实践推理的前提。维勒曼自己认为，行动理由须能成为据以行动的理由，二者都是态度。他说明此处还无法为后一项主张辩护。
+
+### 4033
+
+推论　[`addingSageToTheStew`](../../PhilosophyLean/RelativityBooks.lean#L4385)
+
+把想让味道变好和相信鼠尾草会改善味道都当作添香料的理由。若理由是态度，又都能成为据以行动的理由，那么分别就这两项内容而言，各有一种以它为内容的态度，能成为当事人据以行动的理由。
+
+~~~text
+∀(A F W : 𝒰) (attitude reason : A → Prop) (content : A → F) (actsOn : A → W → Prop) (desire belief : A) (better sage : F) . content(desire) = better ⟶ content(belief) = sage ⟶ reason(desire) ⟶ reason(belief) ⟶ (∀(a : A) . reason(a) ⟶ attitude(a)) ⟶ (∀(a : A) . reason(a) ⟶ ∃(w : W) . actsOn(a,w)) ⟶ (∃(a : A) (w : W) . attitude(a) ∧ content(a) = better ∧ actsOn(a,w)) ∧ ∃(b : A) (v : W) . attitude(b) ∧ content(b) = sage ∧ actsOn(b,v)
+~~~
+
+**范围**　第 91 页注 15 引戴维森的例子。维勒曼不确定戴维森会如何回答争论中的问题。理由是态度这一说由维勒曼自己提出，他明说这里不能为它辩护。两项可能各自给出。
+
+### 4032
+
+推论　[`possibleReasonForActing`](../../PhilosophyLean/RelativityBooks.lean#L4374)
+
+若一项行动理由必须能够成为当事人据以行动的理由，那么在所有可能场合都不可能据以这样做的考虑，就不能是这样做的理由。
+
+~~~text
+∀(C W : 𝒰) (reason : C → Prop) (actsOn : C → W → Prop) . (∀(c : C) . reason(c) ⟶ ∃(w : W) . actsOn(c,w)) ⟶ ∀(c : C) . (∀(w : W) . ¬actsOn(c,w)) ⟶ ¬reason(c)
+~~~
+
+**范围**　W 只取这位行动者做这件事的可能场合。第 91 页注 15 说出这项要求，第三章第 31 页也用到它。公式只用这一个方向。
+
+## 本地可能已经有的废除理由
+
+[第五章第 92 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=105>)
+
+> other Kikuyu mores
+
+原段给出一种可能，现有做法同当地别的风习相抵触，由此就有了废除的理由。交谈时能请对方留意这些考虑。末段仍然允许谈完也没有找到共同根据。
 
 ### 4103
 
-辅助引理　[`one_new_test`](../../PhilosophyLean/RelativityBooks.lean#L3344)
+推论　[`otherMoresWithinTheSameWayOfLife`](../../PhilosophyLean/RelativityBooks.lean#L3076)
 
-保留原有理解并加入指定的一项，恰在原来不懂这一项时构成严格改进。
+设当地另一些风习在受到这项做法违反时会给人废除它的理由。若确有一项这样的本地风习受到违反，就有一项本地风习给出废除这项做法的理由。
 
 ~~~text
-∀(o : Outlook) (n : ℕ) . Improves(o, adjoin(o, n)) ↔ ¬canInterpret(o, n)
+∀(C M A : 𝒰) (localMores : C → M → Prop) (violates : A → M → Prop) (reasonToAbolish : C → A → M → Prop) . (∀(c : C) (a : A) (m : M) . localMores(c,m) ⟶ violates(a,m) ⟶ reasonToAbolish(c,a,m)) ⟶ ∀(c : C) (a : A) . (∃(m : M) . localMores(c,m) ∧ violates(a,m)) ⟶ ∃(m : M) . localMores(c,m) ∧ reasonToAbolish(c,a,m)
 ~~~
 
-**范围**　同一项再加入一次不增加范围。
+**范围**　第 92 页用 may 说到基库尤人的其他风习可能与该做法抵触。抵触是否存在、这种风习能否给出废除理由都列为条件。
 
 ### 4044
 
-概念与条件　[`trial_iff`](../../PhilosophyLean/RelativityBooks.lean#L3352)
+推论　[`drawingAttentionToThoseReasons`](../../PhilosophyLean/RelativityBooks.lean#L3087)
 
-有一次获准尝试能改进，恰当存在一条机会从已懂的项通向未懂的项。
+若做法与当地另一些风习抵触时这些风习给出废除它的理由，又能把这类理由指给当地的成员看，那么在确有抵触时，就有一项本地的考虑，既是废除理由，也可以指给当事人看。
 
 ~~~text
-∀(e : Opportunities) (o : Outlook) . (∃(u : Outlook) . Change(trial(e), o, u)) ↔ frontier(e, o)
+∀(C M A : 𝒰) (localMores : C → M → Prop) (violates : A → M → Prop) (reason : C → A → M → Prop) (canIndicate : C → M → Prop) . (∀(c : C) (a : A) (m : M) . localMores(c,m) ⟶ violates(a,m) ⟶ reason(c,a,m)) ⟶ (∀(c : C) (a : A) (m : M) . reason(c,a,m) ⟶ canIndicate(c,m)) ⟶ ∀(c : C) (a : A) . (∃(m : M) . localMores(c,m) ∧ violates(a,m)) ⟶ ∃(m : M) . localMores(c,m) ∧ reason(c,a,m) ∧ canIndicate(c,m)
 ~~~
 
-**范围**　机会关系另外给定。书中容许的剧烈变革未被这一小步条件穷尽。
+**范围**　第 92 页从能够报告某处有理由废除一种做法，写到能把有关考虑提到对方眼前。能指出来这一点也须列入条件，原文还留着谈话的结果。
 
 ### 4045
 
-反例　[`room_without_entry`](../../PhilosophyLean/RelativityBooks.lean#L3362)
+推论　[`aConversationMayEndWithoutAgreement`](../../PhilosophyLean/RelativityBooks.lean#L3100)
 
-初始只懂第 0 项，范围尚有余地，也有从 1 到 2 的机会且不懂 2，仍不能成功迈出第一步。
+若容许带着希望去交谈，想找到共同根据，谈到最后却仍找不到的可能，交谈和这份希望合起来便不能保证找到共同根据。
 
 ~~~text
-[o : Outlook ≔ stage(true, 1)] [e : Opportunities ≔ λ(k, n : ℕ) . k = 1 ∧ n = 2] FurtherProgress(o) ∧ e(1, 2) ∧ ¬canInterpret(o, 2) ∧ ¬(∃(u : Outlook) . Change(trial(e), o, u))
+∀(T : 𝒰) (discuss hopes shared : T → Prop) . (∃(t : T) . discuss(t) ∧ hopes(t) ∧ ¬shared(t)) ⟶ ¬(∀(t : T) . discuss(t) ⟶ hopes(t) ⟶ shared(t))
 ~~~
 
-**范围**　唯一试验要求先懂 1。旁观者列得出机会，并不供给当地出发点。
+**范围**　第 92 页末明确留下这一可能。范围只及谈论这项做法的可能交谈。shared 指就这里说的改变找到了共同根据。
+
+## 每一种视角内各自起作用的要求
+
+[第五章第 93–94 页、注 17–19](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=106>)
+
+> independently within each one
+
+各处分别起作用，原文称作 ubiquitous。维勒曼据自己的交往学说把善意和回应善意说成必然处处起作用。他接着申明，没有哪项道德规范也必有这种地位。注 18 将论述限于实践规范。
+
+### 4034
+
+推论　[`normsOperativeWithinEachPerspective`](../../PhilosophyLean/RelativityBooks.lean#L145)
+
+依维勒曼的说明，若每种实践视角都由交往的冲动建立，交往又须相互解读，而解读者须有善意，被解读者须回应善意，那么这两项要求在每种实践视角中都起作用。
+
+~~~text
+∀(C : 𝒰) (frame social interpretEachOther asReader asRead charity generosity : C → Prop) . (∀(c : C) . frame(c) ⟶ social(c)) ⟶ (∀(c : C) . social(c) ⟶ interpretEachOther(c)) ⟶ (∀(c : C) . interpretEachOther(c) ⟶ asReader(c) ∧ asRead(c)) ⟶ (∀(c : C) . asReader(c) ⟶ charity(c)) ⟶ (∀(c : C) . asRead(c) ⟶ generosity(c)) ⟶ ∀(c : C) . frame(c) ⟶ charity(c) ∧ generosity(c)
+~~~
+
+**范围**　第 93–94 页说这两项要求各自在每种视角内成立。量词所及是可能的实践视角，第 93 页注 18 把认识规范另置。
+
+### 4035
+
+推论　[`noMoralNormOfThatStatus`](../../PhilosophyLean/RelativityBooks.lean#L3234)
+
+若没有哪一项道德规范必定在每种实践视角内起作用，而这项解释原则在每一种可能的实践视角内都起作用，那么按这里的划分它不在那些道德规范之列。
+
+~~~text
+∀(C N : 𝒰) (frame : C → Prop) (operative : C → N → Prop) (moral : N → Prop) (principle : N) . (∀(n : N) . moral(n) ⟶ ¬(∀(c : C) . frame(c) ⟶ operative(c,n))) ⟶ (∀(c : C) . frame(c) ⟶ operative(c,principle)) ⟶ ¬moral(principle)
+~~~
+
+**范围**　任一具体道德规范都没有这种必然性，是维勒曼在第 94 页申明的立场。c 及于可能的实践视角。只看已考察的各处不能满足第二个前提。
+
+## 钦佩所带来的倾向和其他态度
+
+[第五章第 94–95 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=108>)
+
+> disposes one to emulate
+
+钦佩使人倾向于效法和赞同被钦佩者。维勒曼把所钦佩者持何意见、有什么爱好、与哪些人相像也列进考察，说明哪些钦佩可以让人更容易理解，哪些钦佩会和其他态度抵触。
+
+### 4040
+
+推论　[`theRoleOfAdmiration`](../../PhilosophyLean/RelativityBooks.lean#L3198)
+
+若钦佩使我们倾向于听从、效法被钦佩者并赞同他的言论，而我们所钦佩的人说出一项我们平常不赞成的意见，那么除了倾向于听从和效法他，还有一项我们平常不赞成的意见，因为由他说出而使我们有了赞同的倾向。
+
+~~~text
+∀(P O : 𝒰) (admire defer emulate : P → Prop) (holds inclinedToApprove : P → O → Prop) (reject : O → Prop) . (∀(p : P) . admire(p) ⟶ defer(p) ∧ emulate(p) ∧ ∀(o : O) . holds(p,o) ⟶ inclinedToApprove(p,o)) ⟶ ∀(p : P) . admire(p) ⟶ (∃(o : O) . holds(p,o) ∧ reject(o)) ⟶ defer(p) ∧ emulate(p) ∧ ∃(o : O) . reject(o) ∧ inclinedToApprove(p,o)
+~~~
+
+**范围**　第 94–95 页先谈态度对行为的影响，再说到所钦佩者的意见同平日看法如何相合。defer、emulate 也只记倾向。这一步说明彼此理解的困难可能从何而来。
+
+### 4041
+
+推论　[`harmonizingWithOtherAttitudes`](../../PhilosophyLean/RelativityBooks.lean#L3211)
+
+就维勒曼所写的这类人，若平常不赞成他们的意见、鄙弃他们的志趣、厌恶与他们相像的人，合在一起使共同钦佩他们同其余态度难以相合，而这样的不合又妨碍相互理解，那么共同钦佩他们就无助于相互理解。
+
+~~~text
+∀(P : 𝒰) (rejectOpinions disdainInterests dislikeResemblances illFits assistsUnderstanding : P → Prop) . (∀(p : P) . rejectOpinions(p) ⟶ disdainInterests(p) ⟶ dislikeResemblances(p) ⟶ illFits(p)) ⟶ (∀(p : P) . illFits(p) ⟶ ¬assistsUnderstanding(p)) ⟶ ∀(p : P) . rejectOpinions(p) ⟶ disdainInterests(p) ⟶ dislikeResemblances(p) ⟶ ¬assistsUnderstanding(p)
+~~~
+
+**范围**　第 95 页把三项考虑连用。结论限于这种钦佩能否起到帮助理解的作用。
+
+## 划船和抬沙发
+
+[第五章第 95–96 页、注 20–22](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=109>)
+
+> without straining anyone’s back
+
+划船要两桨出力一样，直接抬沙发要两头同高同速。再谈出力多少，维勒曼一再用 if there is one 限定双方都看得出的合适程度。由这种自发配合说到有利于彼此受益的风习，原段说的是一种趋向。
+
+### 4037
+
+推论　[`travellingByRowboat`](../../PhilosophyLean/RelativityBooks.lean#L913)
+
+在一人一支桨的情形，若两边出力不等船就打转，而船顺利前行时没有打转，那么要这样前行，两人须出力相等。
+
+~~~text
+∀(T E : 𝒰) (left right : T → E) (forward circles : T → Prop) . (∀(t : T) . left(t) ≠ right(t) ⟶ circles(t)) ⟶ (∀(t : T) . forward(t) ⟶ ¬circles(t)) ⟶ ∀(t : T) . forward(t) ⟶ left(t) = right(t)
+~~~
+
+**范围**　第 95 页维勒曼用休谟的划船例说明要配合的事项。出力不等使船打转，依这一页给的情形列作条件。
+
+### 4038
+
+推论　[`liftingTheSofa`](../../PhilosophyLean/RelativityBooks.lean#L3254)
+
+若两人各抬沙发一头，这样抬起来须两头同样快、同样高，那么把抬升速度和高度合起来记，两端的记录也相同。
+
+~~~text
+∀(T V H : 𝒰) (lifting : T → Prop) (leftSpeed rightSpeed : T → V) (leftHeight rightHeight : T → H) . (∀(t : T) . lifting(t) ⟶ leftSpeed(t) = rightSpeed(t)) ⟶ (∀(t : T) . lifting(t) ⟶ leftHeight(t) = rightHeight(t)) ⟶ ∀(t : T) . lifting(t) ⟶ (leftSpeed(t),leftHeight(t)) = (rightSpeed(t),rightHeight(t))
+~~~
+
+**范围**　第 96 页的这两项要求限于直接抬起沙发。原段还要另看有没有一个出力程度显然最合两人的心意。
+
+### 4039
+
+推论　[`aSalientLevelOfEffort`](../../PhilosophyLean/RelativityBooks.lean#L168)
+
+若办成这件事又不使谁伤腰的用力程度显然合两人的心意，因而特别突出，足以使两人自发配合，这样合力办成事又对双方有益，那么只要有这种用力程度，就有双方都看得出合意又突出的配合办法，实行起来双方受益。
+
+~~~text
+∀(E : 𝒰) (worksWithoutStrain preferred salient coordinate benefit : E → Prop) . (∀(e : E) . worksWithoutStrain(e) ⟶ preferred(e)) ⟶ (∀(e : E) . preferred(e) ⟶ salient(e)) ⟶ (∀(e : E) . salient(e) ⟶ coordinate(e)) ⟶ (∀(e : E) . worksWithoutStrain(e) ⟶ coordinate(e) ⟶ benefit(e)) ⟶ (∃(e : E) . worksWithoutStrain(e)) ⟶ ∃(e : E) . preferred(e) ∧ salient(e) ∧ coordinate(e) ∧ benefit(e)
+~~~
+
+**范围**　第 96 页一再加上 if there is one。worksWithoutStrain 取这一例中能办成事且不使人伤腰的程度，salient 指特别突出到只此一项。随后对风习的推想仍要另读。
+
+## 每处都能认出道德生活
+
+[第五章第 94–96 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=109>)
+
+> a recognizably moral way of life
+
+相近的题材可以有彼此不相容的表现。维勒曼说每处必有能够辨认的道德生活。第 94 页另有他对任一道德规范都未必处处生效的申明。这里把两句话的量词范围并列。
+
+### 4036
+
+概念与条件　[`recognizablyMoralWaysOfLife`](../../PhilosophyLean/RelativityBooks.lean#L3244)
+
+若每个可能的共同体都体现了某种我们认得出的道德规范，又没有哪项特定的道德规范必定在所有可能的共同体都体现出来，那么每处都有这样的道德规范，却不存在一项必须处处体现出来的道德规范。
+
+~~~text
+∀(C N : 𝒰) (community : C → Prop) (norm : N → Prop) (embodies : C → N → Prop) . (∀(c : C) . community(c) ⟶ ∃(n : N) . norm(n) ∧ embodies(c,n)) ⟶ (∀(n : N) . norm(n) ⟶ ¬(∀(c : C) . community(c) ⟶ embodies(c,n))) ⟶ (∀(c : C) . community(c) ⟶ ∃(n : N) . norm(n) ∧ embodies(c,n)) ∧ ¬(∃(n : N) . norm(n) ∧ ∀(c : C) . community(c) ⟶ embodies(c,n))
+~~~
+
+**范围**　第 96 页说有可辨认的道德生活，这里只取其中至少可辨认出一项道德规范。前提的另一半据第 94 页。把存在量词留在各处之内，每处体现的内容可以有别。
+
+## 就相互理解比较生活方式
+
+[第五章第 97–98 页、注 23](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=110>)
+
+> the degree to which they facilitate mutual interpretability
+
+维勒曼把实践视角放在共同生活赖以成立的条件上作比较。人能否彼此明白这样做和这样反应的理由，也能否更懂得自己身为人的特点，都在他所说的相互理解之内。
+
+### 4042
+
+推论　[`theSocialAimOfWaysOfLife`](../../PhilosophyLean/RelativityBooks.lean#L3223)
+
+若所比的生活方式都要使人能相互理解，在共有的用途上做得更好便算在这一点上发展得更远，那么比较之下更能促成相互理解的生活方式就在这方面发展得更远。
+
+~~~text
+∀(L F : 𝒰) (serves : L → F → Prop) (better advanced : F → L → L → Prop) (interpretation : F) . (∀(l : L) . serves(l,interpretation)) ⟶ (∀(f : F) (l m : L) . serves(l,f) ⟶ serves(m,f) ⟶ better(f,l,m) ⟶ advanced(f,l,m)) ⟶ ∀(l m : L) . better(interpretation,l,m) ⟶ advanced(interpretation,l,m)
+~~~
+
+**范围**　第 97 页把人能否理解自己作为人的特点也算在内。advanced 始终带着在哪一点上比较的参数。第 98 页说明这个限度，第 99 页接着说实际辨认差别的困难。
+
+## 依已有生活中说得通的理由而改变
+
+[第五章第 98 页、注 24](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=111>)
+
+> what the community is already like
+
+一项改变的理由要能让当时的成员明白这样改变的道理。将这一点逐次用于相接的改变，可以分别指出最初一步和最后一步前面已有的生活。注 24 另置革命性的改变。
+
+### 4043
+
+推论　[`interpretableFromTheStart`](../../PhilosophyLean/RelativityBooks.lean#L218)
+
+若使共同体有理由改变生活方式的情形，须也使成员能据此理解这项改变，那么凡有这种理由的改变，便有同一情形，既给出了理由，也能让成员据以理解改变。
+
+~~~text
+∀(L F : 𝒰) (reason : L → F → L → Prop) (intelligible : L → F → L → Prop) . (∀(l m : L) (f : F) . reason(l,f,m) ⟶ intelligible(l,f,m)) ⟶ ∀(l m : L) . (∃(f : F) . reason(l,f,m)) ⟶ ∃(f : F) . reason(l,f,m) ∧ intelligible(l,f,m)
+~~~
+
+**范围**　reason 与 intelligible 的首项都指已有的生活方式。第 98 页注 24 把革命性的改变另置。
 
 ### 4104
 
-辅助引理　[`trial_sound`](../../PhilosophyLean/RelativityBooks.lean#L3407)
+推论　[`eachRevisionFromWhereItStarts`](../../PhilosophyLean/RelativityBooks.lean#L3126)
 
-沿一连串成功试验走到终点，终点所懂的每一项都能由起初所懂者沿机会逐步学到。
+若给出改变理由的情形都使成员能从已有的生活理解这项改变，那么在一连串各有根据的改变中，每一步都能保留原来所据的情形，并且从该步的出发处理解它。
 
 ~~~text
-∀(e : Opportunities) (o, u : Outlook) . Journey(trial(e), o, u) ⟶ (∀(n : ℕ) . canInterpret(u, n) ⟶ Learnable(e, o, n))
+∀(L F : 𝒰) (reason intelligible : L → F → L → Prop) . (∀(l m : L) (f : F) . reason(l,f,m) ⟶ intelligible(l,f,m)) ⟶ ∀(l m : L) . revisionPath(reason,l,m) ⟶ revisionPath(λ(x : L) (f : F) (y : L) . reason(x,f,y) ∧ intelligible(x,f,y),l,m)
 ~~~
 
-**范围**　可学范围把原已懂的也算在内。
+**范围**　revisionPath 把第 98 页的条件用于一次或相接的若干次改变。论证沿用原来的中间环节。每次改变都回到当时的生活，注 24 所说的革命性改变不在此列。
 
 ### 4046
 
-概念与条件　[`learnable_iff`](../../PhilosophyLean/RelativityBooks.lean#L3423)
+推论　[`theFirstReasonForChange`](../../PhilosophyLean/RelativityBooks.lean#L3138)
 
-某一项能沿机会从已有理解逐步学得，恰当有一条容许零步的有限试验路线，到达能理解此项的视角。
+若每次改变都能从给出理由的情形来理解，那么循理由而有一次或多次改变时，从原来的生活方式出发，至少有一项改变，在原处就有理由也能据此理解。
 
 ~~~text
-∀(e : Opportunities) (o : Outlook) (n : ℕ) . Learnable(e, o, n) ↔ (∃(u : Outlook) . afterTrials(e, o, u) ∧ canInterpret(u, n))
+∀(L F : 𝒰) (reason intelligible : L → F → L → Prop) . (∀(l m : L) (f : F) . reason(l,f,m) ⟶ intelligible(l,f,m)) ⟶ ∀(l m : L) . revisionPath(reason,l,m) ⟶ ∃(f : F) (n : L) . reason(l,f,n) ∧ intelligible(l,f,n)
 ~~~
 
-**范围**　重复遇到已懂者就跳过。是每项各有一条路，不保证一条有限路线学完全部。
+**范围**　归纳时一直取最先那一步。公式里的 n 可以是中间一站，结论只及从原处可以作何改变。
 
 ### 4105
 
-辅助引理　[`retains_practice`](../../PhilosophyLean/RelativityBooks.lean#L3446)
+推论　[`howTheLastChangeIsUnderstood`](../../PhilosophyLean/RelativityBooks.lean#L3151)
 
-凡按上述试验作的改进行程，也是保持原有学问评价标准的改进行程。
+若每次依理由所作的改变都能据其理由来理解，那么在这样一段经过的末次改变以前，有一种生活方式，或者就是起初那种，或者经先前的改变而来，末次改变在这里有理由也可理解。
 
 ~~~text
-∀(e : Opportunities) (o, u : Outlook) . Journey(trial(e), o, u) ⟶ Journey(preservesPractice, o, u)
+∀(L F : 𝒰) (reason intelligible : L → F → L → Prop) . (∀(l m : L) (f : F) . reason(l,f,m) ⟶ intelligible(l,f,m)) ⟶ ∀(l m : L) . revisionPath(reason,l,m) ⟶ ∃(n : L) (f : F) . (l = n ∨ revisionPath(reason,l,n)) ∧ reason(n,f,m) ∧ intelligible(n,f,m)
 ~~~
 
-**范围**　保持来自每次试验只添一项的定义。
+**范围**　只对最后一次改变用第 98 页的条件，指明用来理解它的生活方式在何时已成立。
+
+## 全球共同生活怎样形成
+
+[第五章第 98–99 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=112>)
+
+> a global way of life
+
+交通和交流的发达也可能使每个人都得准备好同几乎任何人交往。维勒曼暂且设想形成了全球共同体，说明即便如此，人们有什么理由仍取决于实际形成的生活方式。
 
 ### 4047
 
-例证　[`local_learning_no_consensus`](../../PhilosophyLean/RelativityBooks.lean#L3458)
+推论　[`aWayOfLifeBecomingGlobal`](../../PhilosophyLean/RelativityBooks.lean#L3163)
 
-两种态度下都可从只懂 0 起逐步学到 2，均无法一步做到，却无同一视角可从两处都到达。
+设以后有一种生活方式通行于世界，人们有什么理由仍取决于自己身在其中的生活。那么届时任何人有的这类理由，都在实际通行于世界的那一种生活方式里有根据。
 
 ~~~text
-(∀(b : 𝔹) . ∃(u : Outlook) . Journey(trial(successive), stage(b, 1), u) ∧ canInterpret(u, 2) ∧ ¬(∃(v : Outlook) . Change(trial(successive), stage(b, 1), v) ∧ canInterpret(v, 2))) ∧ ¬(∃(u : Outlook) . Journey(trial(successive), stage(true, 1), u) ∧ Journey(trial(successive), stage(false, 1), u))
+∀(P L F : 𝒰) (lives : P → L → Prop) (reason : P → F → Prop) (ground : L → F → Prop) (global : L) . (∀(p : P) . lives(p,global)) ⟶ (∀(p : P) (l : L) (f : F) . lives(p,l) ⟶ reason(p,f) ⟶ ground(l,f)) ⟶ ∀(p : P) (f : F) . reason(p,f) ⟶ ground(global,f)
 ~~~
 
-**范围**　可先学 1 再学 2。虽同走两步，学问评价照旧不同。
+**范围**　第 98–99 页因交通和交往范围的扩大，设想可能形成全球共同体。结论指一旦出现这种生活方式，理由在哪里成立。究竟是哪一种生活方式通行开来仍与此前的经历有关。
 
-## 从别人的讲述取得新线索
+## 说出自己怎样理解自己，再回到日常生活
 
-[第五章第 99 页，参第 92 页与第四章第 74 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=112>)
+[第五章第 99 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=112>)
 
-> respective experiments
+> collective experiment in living
 
-各自说明怎样理解自己的生活，听过对方再回去试。把谈话所得加在旧机会之上，就可以考察一项提醒是否真能把原来学不到的事带进来。
+维勒曼让哲学家回到共同生活中细看自己如何理解别人、如何让自己能被理解。听过对方的说明，各自试着作些改变，从中才看得出这番交谈使自己学到了什么。
 
 ### 4048
 
-概念与条件　[`dialogue_test`](../../PhilosophyLean/RelativityBooks.lean#L3485)
+概念与条件　[`articulatingOurSelfUnderstanding`](../../PhilosophyLean/RelativityBooks.lean#L3173)
 
-交谈前后最终可学的项目逐项相同，恰当从原先可学的任一项出发，所有新线索指向的仍是原先可学的项目。
+在维勒曼建议的这种交谈里，一方作出说明，是说出自己怎样理解自己，由对方听取。若双方都这样交谈，便有各自的说明，就每一方而言，自己说出的由对方听取，自己听取的由对方说出。
 
 ~~~text
-∀(e, talk : Opportunities) (o : Outlook) . (∀(n : ℕ) . Learnable(exchange(e, talk), o, n) ↔ Learnable(e, o, n)) ↔ (∀(k, n : ℕ) . Learnable(e, o, k) ⟶ talk(k, n) ⟶ Learnable(e, o, n))
+∀(P A : 𝒰) (speaks listens : P → P → A → Prop) (converses : P → P → Prop) . (∀(p q : P) . converses(p,q) ⟶ ∃(a : A) . speaks(p,q,a) ∧ listens(q,p,a)) ⟶ ∀(p q : P) . converses(p,q) ⟶ converses(q,p) ⟶ ∃(a b : A) . speaks(p,q,a) ∧ listens(p,q,b) ∧ speaks(q,p,b) ∧ listens(q,p,a)
 ~~~
 
-**范围**　原先可学不限于眼下已知。即使终能学到的没增加，路线也可能缩短。
+**范围**　第 99 页将各自说出的内容同对方听取的内容联系起来。converses 限于此处所建议的往来。听取以后有无所得，仍须回到生活中试。
 
 ### 4049
 
-例证　[`same_suggestion_different_reach`](../../PhilosophyLean/RelativityBooks.lean#L3505)
+推论　[`learningByLivingDifferently`](../../PhilosophyLean/RelativityBooks.lean#L3186)
 
-同从只懂 0 开始。原有 0 到 1 的机会时，听到 1 到 2 的线索会让原先学不到的 2 也能学到。原无机会的一方添上同一线索，所能学到的全不变。
+若听取对方的说明，回去试着改变生活，由此所得能增进对自己的理解，那么在听取之后确有这样一项尝试并且确实有所学时，就有一项自己试过而能更好理解自己的改变。
 
 ~~~text
-[first : Opportunities ≔ λ(k, n : ℕ) . k = 0 ∧ n = 1] [talk : Opportunities ≔ λ(k, n : ℕ) . k = 1 ∧ n = 2] [empty : Opportunities ≔ λ(x, x′ : ℕ) . ⊥] [o : Outlook ≔ stage(true, 1)] ¬Learnable(first, o, 2) ∧ Learnable(exchange(first, talk), o, 2) ∧ (∀(n : ℕ) . Learnable(exchange(empty, talk), o, n) ↔ Learnable(empty, o, n))
+∀(P A L : 𝒰) (hears : P → A → Prop) (tries learns : P → A → L → Prop) (better : P → L → Prop) . (∀(p : P) (a : A) (l : L) . hears(p,a) ⟶ tries(p,a,l) ⟶ learns(p,a,l) ⟶ better(p,l)) ⟶ ∀(p : P) (a : A) . hears(p,a) ⟶ (∃(l : L) . tries(p,a,l) ∧ learns(p,a,l)) ⟶ ∃(l : L) . tries(p,a,l) ∧ better(p,l)
 ~~~
 
-**范围**　谈话的内容相同，能接上它的先前经验各异。
+**范围**　第 99 页说回到各自的共同生活中，看看是否学到能藉改变生活增进自我理解的东西。learns 表示确实有了这种收获。这一步在公式中仍是条件。
 
 ## 一种生活中还辨认得出的道德区分
 
@@ -1718,7 +1806,7 @@
 
 ### 4066
 
-概念与条件　[`absenceOfMoralDistinctions`](../../PhilosophyLean/RelativityBooks.lean#L2312)
+概念与条件　[`absenceOfMoralDistinctions`](../../PhilosophyLean/RelativityBooks.lean#L2163)
 
 在一种生活中，找不到一件事可在能认作道德的意义上说成许可或禁止，恰好是每一件事都既无这样的许可地位也无这样的禁止地位。
 
@@ -1730,7 +1818,7 @@
 
 ### 4069
 
-推论　[`permittingAnUnsavoryPractice`](../../PhilosophyLean/RelativityBooks.lean#L3636)
+推论　[`permittingAnUnsavoryPractice`](../../PhilosophyLean/RelativityBooks.lean#L3276)
 
 若有一项令人反感的做法在这种生活中确实得到道德上的许可，那么就不能说这种生活中每件事都既无可辨的道德许可地位也无可辨的道德禁止地位。
 
@@ -1750,7 +1838,7 @@
 
 ### 4050
 
-概念与条件　[`referenceToThisVeryThought`](../../PhilosophyLean/RelativityBooks.lean#L5062)
+概念与条件　[`referenceToThisVeryThought`](../../PhilosophyLean/RelativityBooks.lean#L4645)
 
 若一种思想把自己的主体表象为怀有这一思想的人，那么有一人既是其主体，又被它表象为怀有这一思想的人。凡与主体相同的人都可以代入，而所指的仍是这一思想。
 
@@ -1762,7 +1850,7 @@
 
 ### 4051
 
-推论　[`whatFunctionsManifest`](../../PhilosophyLean/RelativityBooks.lean#L5072)
+推论　[`whatFunctionsManifest`](../../PhilosophyLean/RelativityBooks.lean#L4655)
 
 设本章所选活动在实际进行时都显出客观的自我构想，而显出这种构想须有相应能力。那么只要确实从事其中某项活动，就有这种能力。
 
@@ -1774,7 +1862,7 @@
 
 ### 4052
 
-推论　[`higherApesConditional`](../../PhilosophyLean/RelativityBooks.lean#L5083)
+推论　[`higherApesConditional`](../../PhilosophyLean/RelativityBooks.lean#L4666)
 
 若有客观的自我构想便具有人格，又若有高等猿类具有这种构想，那就有高等猿类具有人格。
 
@@ -1794,7 +1882,7 @@
 
 ### 4099
 
-推论　[`hangingTogether`](../../PhilosophyLean/RelativityBooks.lean#L2152)
+推论　[`hangingTogether`](../../PhilosophyLean/RelativityBooks.lean#L2003)
 
 你我有别，计划 p 是你我一起挂画。若每个一起挂画的计划都把共同挂画的各方列为挂画者，p 就把我列入，也把一位有别于我的人列入，因而也包含有人挂画。
 
@@ -1806,7 +1894,7 @@
 
 ### 4053
 
-推论　[`planGuidesFuture`](../../PhilosophyLean/RelativityBooks.lean#L2165)
+推论　[`planGuidesFuture`](../../PhilosophyLean/RelativityBooks.lean#L2016)
 
 挂画和卖画的计划表象了不同的未来。若各计划都能引导行动而实现所表象的未来，这种可能性又容许该计划的表象为真，则各自都有可能为真，不存在一个未来是一切可能为真的计划都须表象的。
 
@@ -1818,7 +1906,7 @@
 
 ### 4054
 
-推论　[`tellingRecognised`](../../PhilosophyLean/RelativityBooks.lean#L2181)
+推论　[`tellingRecognised`](../../PhilosophyLean/RelativityBooks.lean#L2032)
 
 若告知须有让听者通过认出该意向而相信所告之事的意向，这种意向中既表象自己是说话者，又表象这项意向本身，而前一层须有客观的自我构想，则告知时有这种构想，也有一项包括其自身在内的上述意向。
 
@@ -1838,7 +1926,7 @@
 
 ### 4055
 
-推论　[`likewiseInJointIntention`](../../PhilosophyLean/RelativityBooks.lean#L2246)
+推论　[`likewiseInJointIntention`](../../PhilosophyLean/RelativityBooks.lean#L2097)
 
 若对我这一意向而言，换了人称以后相应的是你的意向，对你那一意向而言相应的又是我的，而这样的意向在内容上有赖于相应的意向，那么两者的内容彼此相依，从我的意向沿此关系取两次又回到我的意向。
 
@@ -1850,7 +1938,7 @@
 
 ### 4100
 
-推论　[`uponResale`](../../PhilosophyLean/RelativityBooks.lean#L2221)
+推论　[`uponResale`](../../PhilosophyLean/RelativityBooks.lean#L2072)
 
 若首位购买者受该条件约束，受约束者每次按规定转手时又把相似条件加给下一位购买者，那么不论转手多少次，只要到这一回为止次次按规定转手，受让者就也受这类条件约束。
 
@@ -1862,7 +1950,7 @@
 
 ### 4059
 
-推论　[`passingOnTheCondition`](../../PhilosophyLean/RelativityBooks.lean#L2235)
+推论　[`passingOnTheCondition`](../../PhilosophyLean/RelativityBooks.lean#L2086)
 
 沿用购买者所受条件与合规转手的规定，在任何一段有限的合规转手之后，现有购买者仍受这类条件约束。他再按规定转手，下一位就也受约束。
 
@@ -1882,7 +1970,7 @@
 
 ### 4056
 
-概念与条件　[`all_depths`](../../PhilosophyLean/RelativityBooks.lean#L2200)
+概念与条件　[`all_depths`](../../PhilosophyLean/RelativityBooks.lean#L2051)
 
 从当前事实起，每层再要求双方各自可达处具备上一层。每个有限层都成立，等价于沿任何有限换位路径都保持该事实。
 
@@ -1902,7 +1990,7 @@
 
 ### 4057
 
-推论　[`sharingTheView`](../../PhilosophyLean/RelativityBooks.lean#L239)
+推论　[`sharingTheView`](../../PhilosophyLean/RelativityBooks.lean#L241)
 
 设共同观看时，看画者既看见对方也在看这幅画，又看见对方看着自己在看这幅画。若共同观看的关系是相互的，那么换到每一方的位置上，这两层所见都以同一幅画为对象。
 
@@ -1914,7 +2002,7 @@
 
 ### 4058
 
-推论　[`readingTheLabel`](../../PhilosophyLean/RelativityBooks.lean#L250)
+推论　[`readingTheLabel`](../../PhilosophyLean/RelativityBooks.lean#L252)
 
 沿用共同观看时相互看见的两项要求。若两人都在看画，其中一人却没有看到对方在看画，或没有看到对方也看见自己在看画，那么两人虽都看这幅画，却还没有共同观看它。
 
@@ -1926,7 +2014,7 @@
 
 ### 4101
 
-推论　[`lookingAway`](../../PhilosophyLean/RelativityBooks.lean#L2260)
+推论　[`lookingAway`](../../PhilosophyLean/RelativityBooks.lean#L2111)
 
 若共同看画时，所见内容包含这幅画正由彼此同看，同伴移开目光时所见便不再包含这一层，那么从共同观看到同伴移开目光，经验所表象的内容有了改变。
 
@@ -1938,7 +2026,7 @@
 
 ### 4060
 
-推论　[`coloursAndShapes`](../../PhilosophyLean/RelativityBooks.lean#L2273)
+推论　[`coloursAndShapes`](../../PhilosophyLean/RelativityBooks.lean#L2124)
 
 沿用同伴移开目光前后共同观看在所见内容中的变化。若这时视野的色形排列保持不变，便不能用一个只依这种排列而定的函数给出各时刻经验所表象的内容。
 
@@ -1958,7 +2046,7 @@
 
 ### 4061
 
-推论　[`attentionOnTheSunset`](../../PhilosophyLean/RelativityBooks.lean#L2287)
+推论　[`attentionOnTheSunset`](../../PhilosophyLean/RelativityBooks.lean#L2138)
 
 若在独处中看落日须觉察到自己独自在此，而又有可能在这样看落日时不专注于自己，那么这种觉察可以伴着全未放在自己身上的注意。不能说有这种觉察就必定在注意自己。
 
@@ -1970,7 +2058,7 @@
 
 ### 4062
 
-推论　[`valuingWhatEnables`](../../PhilosophyLean/RelativityBooks.lean#L2300)
+推论　[`valuingWhatEnables`](../../PhilosophyLean/RelativityBooks.lean#L2151)
 
 设本章所举的各项活动都以形成客观自我构想的能力为所依。再依维勒曼的主张，珍视这类活动也就理当珍视其中显出的那项能力。那么珍视其中一项活动者也就理当珍视这种能力。
 
@@ -1990,7 +2078,7 @@
 
 ### 4063
 
-推论　[`wonderAtThePerson`](../../PhilosophyLean/RelativityBooks.lean#L5093)
+推论　[`wonderAtThePerson`](../../PhilosophyLean/RelativityBooks.lean#L4676)
 
 若留意到某人身上这层张力就有了崇高的体验，且这一体验是爱的一种成分，那么在此人身上察觉到这层张力时，便既有这种体验，也已有对他的爱中的这一成分。
 
@@ -2002,7 +2090,7 @@
 
 ### 4064
 
-推论　[`companyWithAStranger`](../../PhilosophyLean/RelativityBooks.lean#L5104)
+推论　[`companyWithAStranger`](../../PhilosophyLean/RelativityBooks.lean#L4687)
 
 若陌生人与看画者原来没有私人交情，而有可能看重一位可相伴的陌生人身上使相伴成为可能的那份人格，那么在可相伴者身上看重这项能力，并不一概须有原来的交情。
 
@@ -2022,7 +2110,7 @@
 
 ### 4065
 
-推论　[`longingForCompany`](../../PhilosophyLean/RelativityBooks.lean#L5115)
+推论　[`longingForCompany`](../../PhilosophyLean/RelativityBooks.lean#L4698)
 
 若感到只有自己作伴已经不够的孤寂会使人盼望有更多陪伴，而这份盼望既让人珍视他人的人格，又让人珍视自己尚未实现的可能，那么在这种孤寂中就有这份盼望及其所及的两项珍视。
 
@@ -2034,7 +2122,7 @@
 
 ### 4067
 
-推论　[`friendshipWithTheBeloved`](../../PhilosophyLean/RelativityBooks.lean#L2327)
+推论　[`friendshipWithTheBeloved`](../../PhilosophyLean/RelativityBooks.lean#L2178)
 
 若爱某人增进同他的友谊，也增进与他的相伴之情，那么对有所爱者，可以指出同一位所爱之人，这两种增益都关乎与他的关系。
 
@@ -2054,7 +2142,7 @@
 
 ### 4068
 
-推论　[`freeConvergence`](../../PhilosophyLean/RelativityBooks.lean#L3625)
+推论　[`freeConvergence`](../../PhilosophyLean/RelativityBooks.lean#L3265)
 
 若社群自发协调时所倾向的生活方式适合人们照日常的方式珍视人格，而在这样的生活中，完全没有可辨道德区分的情形不大可能，那么在社群得以自发协调时所偏向的生活里，完全没有这类区分也就不大可能。
 
@@ -2064,282 +2152,314 @@
 
 **范围**　free 取第 117 页明写的自发协调条件。favour 记作者所说的偏好。unlikelyDark 保留末句 unlikely 的语气，未给出数值。
 
-## 百万年以后与持续百万年
+## 麦克白的故事和长久流传的文章
 
-[第七章第 119–122 页，注 1–2](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=133>)
+[第七章第 119–120 页，注 1](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=132>)
 
-> million-year-long fact
+> the tale itself
 
-纳格尔把百万年后的看法反转过来。维勒曼设想这篇文章到时还有人读，眼下使他高兴的会是文字流传之久。谈到演说例时，他又把已经知道提案通过却继续发言的情形加进来。
-
-### 4070
-
-例证　[`interval_not_remote_state`](../../PhilosophyLean/RelativityBooks.lean#L2349)
-
-在只看评价时刻是否是所谈起点或终点的规则下，单说现在与单说远期彼此无涉，起于现在延至远期的事却同现在相关。
-
-~~~text
-¬relevantAt(remote, now, now) ∧ ¬relevantAt(now, remote, remote) ∧ relevantAt(now, now, remote)
-~~~
-
-**范围**　把一段延续当作与两端有关的事实。未声称任何长久存在的东西都重要。
-
-### 4071
-
-例证　[`simultaneous_not_alternating`](../../PhilosophyLean/RelativityBooks.lean#L2363)
-
-存在一段有过认真投入的历程，以及两种记录认出问题的方式。一种记录至少有一次认出，却从不与投入同时发生。另一种记录至少有一次认出与投入同时发生。
-
-~~~text
-∃(p, first, later : ℕ → Prop) . (∃(t : ℕ) . p(t)) ∧ (∃(t : ℕ) . later(t)) ∧ ¬collision(p, later) ∧ collision(p, first)
-~~~
-
-**范围**　证明取第 0、1 刻投入。一种记录从第 2 刻起认出，另一种从第 1 刻起认出。命题本身只比较是否重叠，两种记录孰先孰后要另加时间条件。
-
-## 选择范围与理由的终点
-
-[第七章第 122–126 页，注 3–5，参第六章第 112–114 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=135>)
-
-> one to ten
-
-任取一到十中的一个数，划定了可取的范围，并未指定有哪一个才对。由此维勒曼分辨无根据与有待说明，再回到人类构造为何能让追问停止，和纳格尔所说生活样态的特殊性。
-
-### 4072
-
-例证　[`two_kinds_of_baselessness`](../../PhilosophyLean/RelativityBooks.lean#L2388)
-
-同是十个选项一概没有交出根据。一种情形下每项都没有欠下解释，另一种情形下每项都欠解释。
-
-~~~text
-∃(free, assessed : Justification(Fin(10))) . (∀(x : Fin(10)) . ¬supplied(free, x) ∧ ¬supplied(assessed, x)) ∧ (∀(x : Fin(10)) . ¬challenge(free, x) ∧ challenge(assessed, x))
-~~~
-
-**范围**　差别在要求说明是否适用。十个编号只代表获准挑选的选项。
-
-### 4073
-
-推论　[`stopping_without_a_gap`](../../PhilosophyLean/RelativityBooks.lean#L2381)
-
-若凡要求给根据处皆已给出，而止点没有给出根据，则止点无此要求，处处都没有未满足的要求，但确有未给根据之项。
-
-~~~text
-∀(A : 𝒰) (j : Justification(A)) . (∀(x : A) . required(j, x) ⟶ supplied(j, x)) ⟶ (∀(stop : A) . ¬supplied(j, stop) ⟶ ¬required(j, stop) ∧ (∀(x : A) . ¬challenge(j, x)) ∧ (∃(x : A) . ¬supplied(j, x)))
-~~~
-
-**范围**　前提已假定一切要求得到满足。人的实际构造何以令人知足由原文讨论。
-
-### 4074
-
-例证　[`particular_and_peculiar`](../../PhilosophyLean/RelativityBooks.lean#L2397)
-
-两项本来有别，粗看特征相同，细看可逐项分辨，却没有一个细分特征被判为古怪。
-
-~~~text
-∃(coarse, fine : 𝔹 → 𝔹) (odd : 𝔹 → Prop) . false ≠ true ∧ coarse(false) = coarse(true) ∧ (∀(x, y : 𝔹) . fine(x) = fine(y) ⟶ x = y) ∧ (∀(x : 𝔹) . ¬odd(fine(x)))
-~~~
-
-**范围**　把个体有别、凭某种性状可辨和感到奇特分开。作者还要看严肃追求中是否含有超出特殊性的抱负。
-
-## 不同道德所做的事和继续改进的余地
-
-[第七章第 126–127 页，回看第一章第 3 页、第五章第 97–99 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=140>)
-
-> common function
-
-维勒曼提出，既然称为道德，也许各地道德有共同功能，因而各可把自己的事情做得更好。第一章讲家族相似。这里分开检验两两相似、共同功能与仍可改进，沿用前章相互理解的读法。
-
-### 4075
-
-反例　[`family_need_not_supply_function`](../../PhilosophyLean/RelativityBooks.lean#L2412)
-
-三种生活每两种都能找到共具的一项特征，却没有一项三者共具。
-
-~~~text
-(∀(x, y : Way) . ∃(f : Way) . shares(x, f) ∧ shares(y, f)) ∧ ¬(∃(f : Way) . ∀(x : Way) . shares(x, f))
-~~~
-
-**范围**　各缺一项即可。若要据社会交往说明共同功能，还得用第五章另给的理由。
-
-### 4076
-
-例证　[`progress_without_consensus`](../../PhilosophyLean/RelativityBooks.lean#L267)
-
-任一正阶段，两条路径都比各自开端多懂一些，两方逐项能懂的相同且都还可改进。征引在一方是敬佩理由，在另一方却不是。
-
-~~~text
-∀(n : ℕ) . [l : Outlook ≔ stage(true, n + 1)] [r : Outlook ≔ stage(false, n + 1)] Improves(stage(true, 0), l) ∧ Improves(stage(false, 0), r) ∧ (∀(i : ℕ) . canInterpret(l, i) ↔ canInterpret(r, i)) ∧ FurtherProgress(l) ∧ FurtherProgress(r) ∧ supportsAdmiration(l, cited) ∧ ¬supportsAdmiration(r, cited)
-~~~
-
-**范围**　每个有限阶段都留有下一项。持续差异源于保留评价标准的试算约定。
+维勒曼从麦克白说故事毫无所指读起。纳格尔所举的情形显出的是想要做的和实际做到的相去多远。接着维勒曼读纳格尔关于百万年以后的说法，提醒读者注意，若自己的文章能流传那样久，令人高兴的将是一件从眼下就已开始的事。
 
 ### 4077
 
-反例　[`common_function_no_room`](../../PhilosophyLean/RelativityBooks.lean#L225)
+推论　[`theTaleAndItsTelling`](../../PhilosophyLean/RelativityBooks.lean#L229)
 
-两种视角可有不同的学问评价而所懂逐项相同，并且任何视角都不能再严格扩充其中任何一方。
+就麦克白所说的故事，若毫无所指使故事在这个比喻中显得荒诞，讲它时也就说了通没有意义的话，而想讲故事却说了通无意义的话使这番尝试可笑，那么在这个比喻中故事荒诞，这番尝试可笑。
 
 ~~~text
-∃(o, u : Outlook) . appreciatesScholarship(o) ≠ appreciatesScholarship(u) ∧ (∀(i : ℕ) . canInterpret(o, i) ↔ canInterpret(u, i)) ∧ ¬(∃(v : Outlook) . Improves(o, v)) ∧ ¬(∃(v : Outlook) . Improves(u, v))
+∀(T A : 𝒰) (tells : A → T → Prop) (signifies : T → Prop) (aspires nonsense ridiculous : A → Prop) (emptyTale : T → Prop) (a : A) (t : T) . tells(a,t) ⟶ aspires(a) ⟶ ¬signifies(t) ⟶ (∀(u : T) . ¬signifies(u) ⟶ emptyTale(u)) ⟶ (∀(x : A) (u : T) . tells(x,u) ⟶ ¬signifies(u) ⟶ nonsense(x)) ⟶ (∀(x : A) . aspires(x) ⟶ nonsense(x) ⟶ ridiculous(x)) ⟶ emptyTale(t) ∧ ridiculous(a)
 ~~~
 
-**范围**　两边都取已经全懂。共同用一把尺度仍可到顶。
+**范围**　t 记故事，a 记讲它的尝试，emptyTale 取维勒曼在这里对比喻的解释。到第 121 页他才重读纳格尔自己后来所说的荒诞。
+
+### 4070
+
+推论　[`lastingFromNow`](../../PhilosophyLean/RelativityBooks.lean#L2195)
+
+若现在和百万年后是不同的时间，文章一直有人读这一事实既涉及现在又涉及百万年后，而所论事实中关涉现在的在当下就有分量，那么文章的持久流传关涉远期，在当下就有分量，所关涉的时间也不限于百万年后。
+
+~~~text
+∀(F T : 𝒰) (concerns : F → T → Prop) (matters : F → Prop) (now later : T) (lasts : F) . now ≠ later ⟶ concerns(lasts,now) ⟶ concerns(lasts,later) ⟶ (∀(f : F) . concerns(f,now) ⟶ matters(f)) ⟶ concerns(lasts,later) ∧ matters(lasts) ∧ ¬(∀(t : T) . concerns(lasts,t) ⟶ t = later)
+~~~
+
+**范围**　原文第 120 页说，令他高兴的是从此刻开始的持久。matters 以现在为评价时点。关于现在的事实当下就有分量，依维勒曼在这段答复中的说法列作前提。
+
+## 服阿司匹林和有了自我意识的老鼠
+
+[第七章第 120–121 页、注 2](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=134>)
+
+> a collision within ourselves
+
+维勒曼先后引纳格尔说缓解头痛已足以说明服药的理由，又说还可以追问自己为什么要顾及舒适。纳格尔所设想的老鼠，带着自己放不下的目的和回答不了的疑虑回到原来的生活。这使维勒曼留意到它们在同一个经历者那里可以并存。
 
 ### 4078
 
-概念与条件　[`progress_iff_room`](../../PhilosophyLean/RelativityBooks.lean#L2439)
+推论　[`takingAspirin`](../../PhilosophyLean/RelativityBooks.lean#L2270)
 
-若只要求保留学问评价、严格扩充所懂，则还有进步可能当且仅当有至少一项尚不懂。
+若服阿司匹林为的是缓解头痛，缓解不适在这里已足以说明服药有道理，而照顾自己的舒适本身又是可以追问的，那么这次服药有它的根据，而且用来说明它的目的本身正可以追问。
 
 ~~~text
-∀(o : Outlook) . FurtherProgress(o) ↔ room(o)
+∀(A E : 𝒰) (pursues : A → E → Prop) (enough : E → A → Prop) (justified : A → Prop) (canQuestion : E → Prop) (pill : A) (relief : E) . pursues(pill,relief) ⟶ enough(relief,pill) ⟶ (∀(a : A) (e : E) . pursues(a,e) ⟶ enough(e,a) ⟶ justified(a)) ⟶ canQuestion(relief) ⟶ justified(pill) ∧ ∃(e : E) . pursues(pill,e) ∧ enough(e,pill) ∧ canQuestion(e)
 ~~~
 
-**范围**　可把缺的一项直接加入。这一步没有要求交代从现状怎样走得到。
+**范围**　第 120 页先后引纳格尔原文第 12、19 页。canQuestion 指可以追问顾及这种舒适的理由，第三项前提说明已给的目的怎样用于这次服药。
 
 ### 4079
 
-反例　[`too_strong_a_starting_constraint`](../../PhilosophyLean/RelativityBooks.lean#L2448)
+推论　[`theMouseRemainsAMouse`](../../PhilosophyLean/RelativityBooks.lean#L2281)
 
-可有视角尚有空缺，按上一条确能改进。但若要求新视角的一切资源在旧处都已可用，就没有一次合格改进。
-
-~~~text
-∃(o : Outlook) . room(o) ∧ FurtherProgress(o) ∧ ¬(∃(u : Outlook) . Change(AvailableFrom, o, u))
-~~~
-
-**范围**　第 98 页要求当下能理解改变的理由。预先掌握一切所得比这更严。
-
-## 相信还有进步的可能
-
-[第七章第 127 页前半，参第五章第 98–99 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=140>)
-
-> possibility of progress
-
-这一页先把相信进步可能说成足以认真对待道德的条件。将仍视为可能的情形逐个列出，就能把实际上有余地、相信有余地、还相信有着手之处分别检查。
-
-### 4102
-
-概念与条件　[`belief_test`](../../PhilosophyLean/RelativityBooks.lean#L2462)
-
-相信还可进步，恰当仍视为可能的视角至少一个，并且每个都有尚不懂的事。
+在纳格尔的设想中，老鼠有了自我意识，仍得继续过老鼠的生活。有了这种意识便有无法解答的疑虑，继续这种生活又有放不下的目的。于是有一项疑虑和一项目的，同一只老鼠回到自己的生活时，既解答不了这项疑虑，也放不下这项目的。
 
 ~~~text
-∀(live : Outlook → Prop) . believesProgress(live) ↔ (∃(o : Outlook) . live(o)) ∧ (∀(o : Outlook) . live(o) ⟶ room(o))
+∀(P D A : 𝒰) (becomesAware remains : P → Prop) (cannotAnswer : P → D → Prop) (cannotAbandon : P → A → Prop) (m : P) . becomesAware(m) ⟶ (∀(p : P) . becomesAware(p) ⟶ remains(p)) ⟶ (∀(p : P) . becomesAware(p) ⟶ ∃(d : D) . cannotAnswer(p,d)) ⟶ (∀(p : P) . remains(p) ⟶ ∃(a : A) . cannotAbandon(p,a)) ⟶ ∃(d : D) (a : A) . remains(m) ∧ cannotAnswer(m,d) ∧ cannotAbandon(m,a)
 ~~~
 
-**范围**　信念取可能范围非空且所信处处成立。进步取 4078 的宽读法。
+**范围**　这里的对象只取原设想中带着新得的自我意识回到原来生活中的老鼠。第 121 页维勒曼引它来说明疑虑和认真可以并存。
 
-### 4080
+## 继续支持已经通过的议案
 
-例证　[`room_and_belief_come_apart`](../../PhilosophyLean/RelativityBooks.lean#L2470)
+[第七章第 119、121–122 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=134>)
 
-有一个仍可改进的实际起点和两套都含它的可能范围，第一套支持相信能进步，第二套不支持。另有一个已无改进余地的视角，第一套将它排除。
+> after having realized
+
+纳格尔原先的听众知道议案已经通过。维勒曼让台上的发言者也已明白这件事，明白以后还在为通过提案说话。电话一例也增入了认出录音的时刻。两条只取改写后的时间关系。
+
+### 4071
+
+推论　[`stillSpeakingAware`](../../PhilosophyLean/RelativityBooks.lean#L2211)
+
+发言者得知议案已经通过，在这段发言里始终记着所知的结果，得知以后还有支持这项议案的话说出口。那么有一个晚于得知的时刻，他既在发言，也知道议案已经通过。
 
 ~~~text
-∃(actual, full : Outlook) (narrow, wide : Outlook → Prop) . FurtherProgress(actual) ∧ narrow(actual) ∧ wide(actual) ∧ believesProgress(narrow) ∧ ¬believesProgress(wide) ∧ ¬FurtherProgress(full) ∧ ¬narrow(full)
+∀(speaking aware : ℕ → Prop) (learn : ℕ) . aware(learn) ⟶ (∀(u v : ℕ) . u < v ⟶ aware(u) ⟶ aware(v)) ⟶ (∃(t : ℕ) . learn < t ∧ speaking(t)) ⟶ ∃(t : ℕ) . learn < t ∧ speaking(t) ∧ aware(t)
 ~~~
 
-**范围**　例中较宽的一套还考虑已经全懂的情形。实际能改进与相信能改进可分别成立。
-
-### 4081
-
-推论　[`seriousness_without_a_single_standard`](../../PhilosophyLean/RelativityBooks.lean#L2492)
-
-若相信进步可能就足以认真对待道德，则把两种同一正阶段视角当作尚可能者时，可以有这种认真。两者能懂的逐项相同，对征引的评价仍不同。
-
-~~~text
-∀(serious : (Outlook → Prop) → Prop) . (∀(live : Outlook → Prop) . believesProgress(live) ⟶ serious(live)) ⟶ (∀(n : ℕ) . [l : Outlook ≔ stage(true, n + 1)] [r : Outlook ≔ stage(false, n + 1)] [live : Outlook → Prop ≔ λ(o : Outlook) . o = l ∨ o = r] serious(live) ∧ (∀(i : ℕ) . canInterpret(l, i) ↔ canInterpret(r, i)) ∧ supportsAdmiration(l, cited) ∧ ¬supportsAdmiration(r, cited))
-~~~
-
-**范围**　认真来自作者的充分条件，前面各条只提供这项信念的对象。
-
-### 4082
-
-推论　[`stronger_belief`](../../PhilosophyLean/RelativityBooks.lean#L3653)
-
-相信每个可能起点都有旧有理解可接上一项尚不懂的事，就相信还可进步。
-
-~~~text
-∀(e : Opportunities) (live : Outlook → Prop) . believesOpening(e, live) ⟶ believesProgress(live)
-~~~
-
-**范围**　由机会找到未懂项。仅知有未懂项未必能找出机会，参 4045。
-
-## 已有的进步与继续改进的决心
-
-[第七章第 127 页后半，对读第一章第 4 页、第五章第 98–99 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=140>)
-
-> progress to date
-
-末段还说到把已有道德看成迄今进步所成，并立志继续。先在只能从当前项目学下一项的例子里找起点，再把认可已有进步和决意着手写成一个较具体的充分事例。
+**范围**　speaking 指继续为通过这项议案发言。维勒曼在第 121 页末加上当事人已经意识到表决结果，再在第 122 页写听众反应的变化。时间只给这段发言中的事件排序。
 
 ### 4106
 
-辅助引理　[`last_known`](../../PhilosophyLean/RelativityBooks.lean#L3661)
+推论　[`theRecordedVoice`](../../PhilosophyLean/RelativityBooks.lean#L3298)
 
-恰已懂编号 0 到 n 的各项时，能从它走到新项的旧项恰是 n。
+在通话中，听出是录音以后一直知道这是录音。若听出以后还在求婚，就有一个仍在求婚且知道这是录音的时刻，并有一个更早的时刻已经辨认出录音。
 
 ~~~text
-∀(b : 𝔹) (n, k : ℕ) . opening(successive, stage(b, n + 1), k) ↔ k = n
+∀(T : 𝒰) (after : T → T → Prop) (heardRecording proposes : T → Prop) (knows : T → Prop) . (∀(u t : T) . heardRecording(u) ⟶ after(t,u) ⟶ knows(t)) ⟶ (∃(u t : T) . heardRecording(u) ∧ after(t,u) ∧ proposes(t)) ⟶ ∃(t : T) . proposes(t) ∧ knows(t) ∧ ∃(u : T) . heardRecording(u) ∧ after(t,u)
 ~~~
 
-**范围**　从更早一项只能走到已懂者。此处把机会限为紧邻后继。
+**范围**　原文第 119 页引纳格尔时说表白爱情，第 122 页维勒曼改说求婚。heardRecording 指认出了这是录音，after 的第一项在后。
+
+## 任挑一个数和不再需要理由的地方
+
+[第七章第 122–124 页，注 3](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=135>)
+
+> one to ten
+
+从一到十任挑一个数，无所谓答对。需要交代理由而交不出来，才留下这里说的可疑处。维勒曼再引纳格尔写审慎考虑过的选择和理由的终点，谈到我们的构造使我们在哪里觉得已经满足。
+
+### 4072
+
+推论　[`noCorrectNumber`](../../PhilosophyLean/RelativityBooks.lean#L2234)
+
+从一到十任挑一个数，在此范围内没有哪一个数才对的标准。若要求说明为何偏挑这个数须有这种标准，而这里的可疑之处以存在这种要求为前提，那么在范围内任挑一个数，既无须给出这样的理由，也不会因此留下可疑之处。
+
+~~~text
+∀(standard required inDoubt : ℕ → Prop) . (∀(n : ℕ) . 1 ≤ n ⟶ n ≤ 10 ⟶ ¬standard(n)) ⟶ (∀(n : ℕ) . required(n) ⟶ standard(n)) ⟶ (∀(n : ℕ) . inDoubt(n) ⟶ required(n)) ⟶ ∀(n : ℕ) . 1 ≤ n ⟶ n ≤ 10 ⟶ ¬required(n) ∧ ¬inDoubt(n)
+~~~
+
+**范围**　范围出自第 122 页的邀请语。inDoubt 只指需要交代理由而未能交代所留下的可疑之处。
+
+### 4073
+
+推论　[`atTheEndOfReasons`](../../PhilosophyLean/RelativityBooks.lean#L2222)
+
+依纳格尔的说明，理由到了由人的构造决定的止处，人们便已满足，看不出再找理由的必要。若维勒曼此处说的可疑须有这样的要求，那么到了这里，人们已满足，无须再找理由，也没有这一层可疑。
+
+~~~text
+∀(A : 𝒰) (reached satisfied requiresMore doubtful : A → Prop) . (∀(a : A) . reached(a) ⟶ satisfied(a)) ⟶ (∀(a : A) . satisfied(a) ⟶ ¬requiresMore(a)) ⟶ (∀(a : A) . doubtful(a) ⟶ requiresMore(a)) ⟶ ∀(a : A) . reached(a) ⟶ satisfied(a) ∧ ¬requiresMore(a) ∧ ¬doubtful(a)
+~~~
+
+**范围**　reached 指考量到了人依自身构造就已知足之处。requiresMore 就当事人觉得有必要继续找而言。维勒曼在第 124 页回用第 122 页所说的未满足的要求。
+
+## 自己生活的特殊性
+
+[第七章第 124–126 页，注 4–5](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=138>)
+
+> The rituals of an alien religion
+
+维勒曼先分辨是一个特定的个体、具有特有的性状、看上去奇异的几层意思，随后再读纳格尔谈局外人眼中的宗教仪式。第 125 页末给出一种确实想超出自身特殊性的志向，第 126 页写他自己怎样看自己的生活。
+
+### 4074
+
+推论　[`fromAParticularStandpoint`](../../PhilosophyLean/RelativityBooks.lean#L2245)
+
+就纳格尔所比的陌生仪式而言，若其中有它特有的细节，而这类细节使这里的外人觉得奇特，那么这里的外人各自都会遇到一个觉得奇特的、这个仪式特有的细节。
+
+~~~text
+∀(R D P : 𝒰) (feature : R → D → Prop) (peculiar : R → D → Prop) (outsider : P → R → Prop) (odd : P → D → Prop) (r : R) . (∃(d : D) . feature(r,d) ∧ peculiar(r,d)) ⟶ (∀(p : P) (d : D) . outsider(p,r) ⟶ peculiar(r,d) ⟶ odd(p,d)) ⟶ ∀(p : P) . outsider(p,r) ⟶ ∃(d : D) . feature(r,d) ∧ peculiar(r,d) ∧ odd(p,d)
+~~~
+
+**范围**　第 124 页先谈个体、具体的性状与独特的性状。第 125 页写仪式时才有局外人眼里的奇特。odd 留下了觉得奇特的是谁。从特有到显得奇特采用这一段的说明。
+
+### 4075
+
+推论　[`theReachOfTheAspiration`](../../PhilosophyLean/RelativityBooks.lean#L2257)
+
+若这里所说的冲突须有超出自身特殊性的志向，又怀疑这件事能否办到，还须无法相应地调低这份志向，那么确信能够办到而没有这种疑虑的人，或能够相应调低志向的人，都没有这里所说的冲突。
+
+~~~text
+∀(P : 𝒰) (aspires doubts canModerate collisionHere trusts : P → Prop) . (∀(p : P) . collisionHere(p) ⟶ aspires(p) ∧ doubts(p)) ⟶ (∀(p : P) . collisionHere(p) ⟶ ¬canModerate(p)) ⟶ (∀(p : P) . trusts(p) ⟶ ¬doubts(p)) ⟶ ∀(p : P) . trusts(p) ∨ canModerate(p) ⟶ ¬collisionHere(p)
+~~~
+
+**范围**　第 125 页说到不受评价者偶然特点左右而珍视事物的志向。第 126 页开头的 only 和 if 限定可能有这种冲突的人。trusts 取原句中对这种可能性深信不疑的意思。
+
+### 4102
+
+推论　[`beingThisParticularPerson`](../../PhilosophyLean/RelativityBooks.lean#L2296)
+
+若维勒曼知道自己的生活有它的特殊之处，并不想成为代表所有人的 Everyman，而这层认识同认真之间的冲突须有这种志向，那么他既知道自己生活的特殊之处，也没有这里说的冲突。
+
+~~~text
+∀(P : 𝒰) (knowsPeculiarity wantsToBeEveryman clash : P → Prop) (d : P) . knowsPeculiarity(d) ⟶ ¬wantsToBeEveryman(d) ⟶ (∀(p : P) . clash(p) ⟶ wantsToBeEveryman(p)) ⟶ knowsPeculiarity(d) ∧ ¬clash(d)
+~~~
+
+**范围**　第 126 页的 Everyman 留在这个人对自己生活的说明里。clash 专指一面看见这种特殊性、一面又有超出特殊性的志向所生的冲突。
+
+## 认真对待道德所需的确信
+
+[第七章第 126–127 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=139>)
+
+> moral seriousness requires
+
+第一条依维勒曼所述的归谬论证，须确信我们所说的道德效力超出地方风习。第二条取维勒曼接着给的充分条件，相信道德进步有可能。两条的主张者和推论方向都不同。
+
+### 4080
+
+推论　[`theReductioHeReports`](../../PhilosophyLean/RelativityBooks.lean#L2306)
+
+若认真对待道德就有一项要求，须确信它有超出当地的效力，而相信只有地方效力的人没有这种确信，再假定有这项要求却无相应的确信会发生文中所说的冲突，那么坚持认真的相对主义者便有这项要求、无相应的确信，因而有这种冲突。
+
+~~~text
+∀(P : 𝒰) (serious demandsConviction persuaded localOnly conflict : P → Prop) . (∀(p : P) . serious(p) ⟶ demandsConviction(p)) ⟶ (∀(p : P) . localOnly(p) ⟶ ¬persuaded(p)) ⟶ (∀(p : P) . demandsConviction(p) ⟶ ¬persuaded(p) ⟶ conflict(p)) ⟶ ∀(p : P) . localOnly(p) ⟶ serious(p) ⟶ demandsConviction(p) ∧ ¬persuaded(p) ∧ conflict(p)
+~~~
+
+**范围**　第 126 页末把第一项要求归给许多哲学家。要求具有某种确信和实际具有这种确信分别记录。这里先重述维勒曼将要回应的归谬。
+
+### 4081
+
+推论　[`theBeliefThatSuffices`](../../PhilosophyLean/RelativityBooks.lean#L2319)
+
+依维勒曼在此提出的充分条件，只要有一套自己所持的道德，而自己相信这套道德还有进步的可能，便足以认真对待道德。
+
+~~~text
+∀(P M : 𝒰) (own believesFurther : P → M → Prop) (serious : P → Prop) . (∀(p : P) (m : M) . own(p,m) ⟶ believesFurther(p,m) ⟶ serious(p)) ⟶ ∀(p : P) . (∃(m : M) . own(p,m) ∧ believesFurther(p,m)) ⟶ serious(p)
+~~~
+
+**范围**　第 127 页开头提出相信道德进步可能这一充分条件，随后用于我们自己的道德。believesFurther 记信念，进步的可能属于所信的内容。
+
+## 每种道德从自身发展
+
+[第七章第 127 页，参第一章第 3 页、第五章第 98–99 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=140>)
+
+> serving that function better
+
+维勒曼从各地的道德都称作道德这一点想到共同的作用。要说各自能更好地发挥这种作用，还须承认各自有发展的可能。原文说改进以已有的道德为起点，后来仍可能各有地方特点。
 
 ### 4107
 
-例证　[`possible_from_either`](../../PhilosophyLean/RelativityBooks.lean#L3677)
+推论　[`theQuestionOfAFunction`](../../PhilosophyLean/RelativityBooks.lean#L3310)
 
-若尚可能一处只懂 0，另一处还懂 1，就可以相信总有着手处。
-
-~~~text
-believesOpening(successive, twoStarts)
-~~~
-
-**范围**　两种起点各有所接，选出的旧项可以不同。
-
-### 4083
-
-反例　[`belief_without_uniform_plan`](../../PhilosophyLean/RelativityBooks.lean#L3699)
-
-这两处都支持相信能改进，也都支持相信有着手处。若得到的线索完全一样，便没有能在两处都奏效的选点方案。
+若有一种作用构成把这些生活规范都称作道德的根据，因而凡在这个名称所及之列的都起着这样的作用，就有一项作用是这些道德共有的。
 
 ~~~text
-believesProgress(twoStarts) ∧ believesOpening(successive, twoStarts) ∧ ¬planFrom(successive, twoStarts, λ(x : Outlook) . ⋆)
+∀(M F : 𝒰) (countsAsMorality : M → Prop) (serves : M → F → Prop) (ground : F → Prop) . (∃(f : F) . ground(f)) ⟶ (∀(f : F) . ground(f) ⟶ ∀(m : M) . countsAsMorality(m) ⟶ serves(m,f)) ⟶ ∃(f : F) . ∀(m : M) . countsAsMorality(m) ⟶ serves(m,f)
 ~~~
 
-**范围**　一个须从 0 走，一个须从 1 走。先分情形找办法与先定一个通用办法不同。
+**范围**　第 127 页说的是由多种道德想到共同的功能，语气是 suggests，随后说 may even entail。ground 记作者在此考虑的功能上的根据。第一章第 3 页还说到家族相似。
 
-### 4084
+### 4076
 
-概念与条件　[`plan_iff_distinguish`](../../PhilosophyLean/RelativityBooks.lean#L3686)
+推论　[`fromEachExistingMorality`](../../PhilosophyLean/RelativityBooks.lean#L266)
 
-线索可判等时，能凭它在这两个起点间选对出发项，恰当两处给出的线索有别。
+若各地的道德都起着某一共同作用，且每一种起这种作用的道德都能从自身发展成更能发挥这种作用的样子，那么对每一种现有的道德，都有一种从它发展出来的可能形态，前后都起该作用，后者把这件事做得更好。
 
 ~~~text
-∀(T : 𝒰) (inst : DecidableEq(T)) (cue : Outlook → T) . planFrom(successive, twoStarts, cue) ↔ cue(stage(true, 1)) ≠ cue(stage(true, 2))
+∀(M F : 𝒰) (moral : M → Prop) (serves : M → F → Prop) (canDevelop : M → M → Prop) (better : F → M → M → Prop) (f : F) . (∀(m : M) . moral(m) ⟶ serves(m,f)) ⟶ (∀(m : M) . moral(m) ⟶ serves(m,f) ⟶ ∃(n : M) . canDevelop(m,n) ∧ serves(n,f) ∧ better(f,n,m)) ⟶ ∀(m : M) . moral(m) ⟶ ∃(n : M) . serves(m,f) ∧ canDevelop(m,n) ∧ serves(n,f) ∧ better(f,n,m)
 ~~~
 
-**范围**　这里所需只是选中开始的地方，未规定要事先描述整个改革结果。
+**范围**　维勒曼说，各有地方性的多种道德提示人想到共同作用。共同作用和各自能改进分作前提。可能达到的形态在每一处分别取得。
 
 ### 4085
 
-例证　[`undertake_or_defer`](../../PhilosophyLean/RelativityBooks.lean#L3723)
+推论　[`developingWithoutConvergence`](../../PhilosophyLean/RelativityBooks.lean#L3346)
 
-改取两种评价有别、都只懂 0 的视角。无论打算如何都有机会信念。对任一打算，构成这里所说的积极承担，当且仅当已决意从 0 入手。
+若各道德共同起一种作用，又各能从自身发展得更能发挥这种作用，同时还保有本地的特点，那么逐一看来，前后的道德起着同一作用，后者既有改进，又仍可以是当地特有的。
 
 ~~~text
-(∀(a : Option(ℕ)) . believesOpening(successive, live(outlookOnProgress(a)))) ∧ (∀(a : Option(ℕ)) . engaged(outlookOnProgress(a)) ↔ a = some(0))
+∀(M F : 𝒰) (moral : M → Prop) (serves : M → F → Prop) (develops : M → M → Prop) (better : F → M → M → Prop) (f : F) (remainsSpecific : M → M → Prop) . (∀(m : M) . moral(m) ⟶ serves(m,f)) ⟶ (∀(m : M) . moral(m) ⟶ serves(m,f) ⟶ ∃(n : M) . develops(m,n) ∧ serves(n,f) ∧ better(f,n,m) ∧ remainsSpecific(m,n)) ⟶ ∀(m : M) . moral(m) ⟶ ∃(n : M) . serves(m,f) ∧ develops(m,n) ∧ remainsSpecific(m,n) ∧ serves(n,f) ∧ better(f,n,m)
 ~~~
 
-**范围**　还要求在每种可能情形中都认可一段已经走过的改进。未落实到方案的志向可以比此宽。
+**范围**　第 4076 项中的发展关系在这里限于仍有地方性的那些发展。维勒曼用 may 说到这项可能，故保留作前提。每处都只同它自身的一种可能发展相比较。
+
+## 结成共同体，分享规范和价值
+
+[第七章第 127 页后半](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=140>)
+
+> particular aspects of our humanity
+
+若拿道德所起的这种作用本身的价值来说明各地的进步，这项价值就得超出各地的界限。维勒曼在这里说到人们怎样结成共同体，以共同的规范和价值表现人性的某些方面。
+
+### 4083
+
+推论　[`aFunctionAndItsValue`](../../PhilosophyLean/RelativityBooks.lean#L3336)
+
+若用道德所起的这种作用本身的价值说明各地为何都应如此改进，须给这种价值以超越各地界限的效力，那么不承认有这份超越效力时，就不能这样说明改进。
+
+~~~text
+∀(F : 𝒰) (groundedInValue acrossBoundaries : F → Prop) (f : F) . (∀(u : F) . groundedInValue(u) ⟶ acrossBoundaries(u)) ⟶ ¬acrossBoundaries(f) ⟶ ¬groundedInValue(f)
+~~~
+
+**范围**　第 127 页说，这样提出的价值就得跨越任一共同体的界限。groundedInValue 仅指把这种价值用作各处道德进步的共同根据。
+
+### 4084
+
+推论　[`normsInACommunity`](../../PhilosophyLean/RelativityBooks.lean#L3321)
+
+若人们结成共同体，这样的共同体有共同的价值和规范，而这些价值和规范表现人性的某些方面，那么从结成共同体的人们出发，可以指出他们结成的共同体、共有的规范与价值，及其所表现的人性中的某一方面。
+
+~~~text
+∀(P C N H : 𝒰) (forms : P → C → Prop) (shares : C → N → Prop) (expresses : N → H → Prop) (aspect : H → Prop) . (∀(p : P) . ∃(c : C) . forms(p,c)) ⟶ (∀(p : P) (c : C) . forms(p,c) ⟶ ∃(n : N) . shares(c,n)) ⟶ (∀(c : C) (n : N) . shares(c,n) ⟶ ∃(h : H) . aspect(h) ∧ expresses(n,h)) ⟶ ∀(p : P) . ∃(c : C) (n : N) (h : H) . forms(p,c) ∧ shares(c,n) ∧ aspect(h) ∧ expresses(n,h)
+~~~
+
+**范围**　p 就原段所说结成共同体的人们合在一起取值，n 指其共有的一套规范与价值。它们所表现的人性中的方面随之取出。人有这种生活形式是维勒曼在此接受的前提。
+
+## 已有的进步与继续改进的志向
+
+[第七章第 127 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=140>)
+
+> progress to date
+
+前一项考察把自己已有的道德当作迄今进步的体现，又希望继续改进。后一项回到这一页开头的信念，看相信道德进步可能就足以认真这一说法用到相对主义者身上，怎样回应上一页末所述的归谬。
+
+### 4082
+
+推论　[`aspiringToProgress`](../../PhilosophyLean/RelativityBooks.lean#L3286)
+
+若把本地道德看作迄今进步的体现，又立志继续改进，就足以认真对待道德，那么对同一套道德既有这两种态度又知道它为本地所特有的人，认真对待道德，同时知道自己还望改进的这套道德有其地方性。
+
+~~~text
+∀(P M : 𝒰) (embodies hopesForMore peculiar : P → M → Prop) (serious : P → Prop) . (∀(p : P) (m : M) . embodies(p,m) ⟶ hopesForMore(p,m) ⟶ serious(p)) ⟶ ∀(p : P) . (∃(m : M) . embodies(p,m) ∧ hopesForMore(p,m) ∧ peculiar(p,m)) ⟶ serious(p) ∧ ∃(m : M) . peculiar(p,m) ∧ hopesForMore(p,m)
+~~~
+
+**范围**　embodies 和 peculiar 都指当事人怎样看待自己的道德。三种态度共处的可能依原段列明，这里考察它们既已同在时能说到哪一步。
 
 ### 4086
 
-推论　[`compatibility_needs_less`](../../PhilosophyLean/RelativityBooks.lean#L3746)
+推论　[`seriousnessWithLocalValidity`](../../PhilosophyLean/RelativityBooks.lean#L3366)
 
-凡把上述承担视作足够认真的解释，都能给出一个认真且相信进步可能、仍容纳相反学问评价的事例。另有满足此充分条件的解释，不能从相信进步可能一概推出认真。
+若相信自己的道德能够改进足以认真对待道德，且容许有人有这种信念而没有超出地方效力的确信，那么就可以有认真对待道德而没有那种确信的情形。因而，具有那种确信并非认真的必要条件。
 
 ~~~text
-(∀(serious : Resolution → Prop) . (∀(r : Resolution) . engaged(r) ⟶ serious(r)) ⟶ (∃(r : Resolution) . serious(r) ∧ believesProgress(live(r)) ∧ (∃(o, u : Outlook) . live(r, o) ∧ live(r, u) ∧ supportsAdmiration(o, cited) ∧ ¬supportsAdmiration(u, cited)))) ∧ (∃(serious : Resolution → Prop) . (∀(r : Resolution) . engaged(r) ⟶ serious(r)) ∧ ¬(∀(r : Resolution) . believesProgress(live(r)) ⟶ serious(r)))
+∀(P M : 𝒰) (own believesFurther : P → M → Prop) (serious persuaded : P → Prop) . (∀(p : P) (m : M) . own(p,m) ⟶ believesFurther(p,m) ⟶ serious(p)) ⟶ (∃(p : P) (m : M) . own(p,m) ∧ believesFurther(p,m) ∧ ¬persuaded(p)) ⟶ (∃(p : P) . serious(p) ∧ ¬persuaded(p)) ∧ ¬(∀(p : P) . serious(p) ⟶ persuaded(p))
 ~~~
 
-**范围**　后一例把认真限定到这种承担。它检验两种说法的逻辑关系，没有裁定现实中哪位行动者不认真。
+**范围**　p 取维勒曼认为可能有的立场。存在前提据他对相对主义者所能有的信念的说明。末一项正针对第 126 页末他所转述的必要条件。
