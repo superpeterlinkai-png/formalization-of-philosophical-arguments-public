@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 
 from check_corpus import ROOT, require
+from revisions import check_reading, revisions
 from review_rounds import LABEL, current, digest
 from system_readings import study
 
@@ -73,7 +74,8 @@ def reader(dest=None):
     for j, row in enumerate(rows):
         k = row["id"]
         r = forms[k]
-        require(r["formula"] == row["formula"] and r["author"] == row["author"], k)
+        require(r["author"] == row["author"], k)
+        check_reading(k, row["formula"], r["formula"], k)
         require(r["file"] == row["source"] and digest("definition", r["file"])[:8] == row["definitions"], k)
         require(edits.get(k, {}).get("altered", "") == row["altered"], k)
         require(row["reviews"][0]["number"][0] == "MNP"[j % 3], k)
@@ -101,10 +103,14 @@ def original_review(row, now, url):
     review = row["reviews"][0]
     k = row["id"]
     before = row["back"]
+    current_form = []
+    if k in revisions():
+        current_form = ["[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为", "",
+                        "~~~text", revisions()[k]["formula"], "~~~", ""]
     return [f"### {k}", "", f"[对读与证明]({url})", "", "~~~text", row["formula"], "~~~", "",
             "**评阅时的回译**　" + before, "",
             f"**{review['number']}　{LABEL[review['verdict']]}**　{review['reason']}", "",
-            "**现行回译**　" + now, ""]
+            *current_form, "**现行回译**　" + now, ""]
 
 
 def report(rows):

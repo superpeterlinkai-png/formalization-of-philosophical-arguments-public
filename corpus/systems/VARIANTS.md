@@ -228,7 +228,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V12
 
-`SystemConstruction.parenthesesAtFour`　[弗雷格正文第 58 行](Frege.md#L58) · [Lean 声明与证明](../systems/Construction.lean#L10)
+`SystemConstruction.parenthesesAtFour`　[弗雷格正文第 70 行](Frege.md#L70) · [Lean 声明与证明](../systems/Construction.lean#L10)
 
 在自然数上可以两次选取运算 ⊕，都使 1⊕1=2、2⊕1=3、3⊕1=4。第一种有 2⊕2≠4，第二种有 2⊕2=4 但 1⊕(1⊕1)≠(1⊕1)⊕1。
 
@@ -668,7 +668,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V34
 
-`SystemChapters.localNovelty`　[胡塞尔正文第 69 行](Husserl.md#L69) · [Lean 声明与证明](../systems/ChapterTests.lean#L81)
+`SystemChapters.localNovelty`　[胡塞尔正文第 113 行](Husserl.md#L113) · [Lean 声明与证明](../systems/ChapterTests.lean#L81)
 
 可以取两个位置、两个侧面来安排显现、视域和可到达性。视域中的侧面尚未显现，每一位置都能到达另一位置看见自己视域中的某一侧面。每走两步即回原位，每一步相连的两位置合起来已显现所有侧面。
 
@@ -688,7 +688,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V35
 
-`SystemChapters.changingSellers`　[马克思正文第 146 行](Marx.md#L146) · [Lean 声明与证明](../systems/ChapterTests.lean#L96)
+`SystemChapters.changingSellers`　[马克思正文第 284 行](Marx.md#L284) · [Lean 声明与证明](../systems/ChapterTests.lean#L96)
 
 可用自然数记时期和人。初期有人能处置自己的劳动力而不能独立取得生产条件。有这样的人则下期仍有，且每期确有。每个处于这一地位的人下一期都已取得生产条件，没有谁每期都处于这一地位。
 

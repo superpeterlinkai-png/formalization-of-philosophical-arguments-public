@@ -127,10 +127,10 @@ theorem vault :
   intro b h
   exact Bool.false_ne_true ((h false).trans (h true).symm)
 
--- HUM-011. Dialogues II, Philo
-theorem limitsOfTransfer {X : Type} (H : X → Prop) (u : X) :
-    (∀ B : X → Prop, (∀ x, H x → B x) → B u) ↔ H u := by
-  exact ⟨fun h => h H (fun _ hx => hx), fun hu _ h => h u hu⟩
+-- HUM-011. Dialogues II.7–9. Only the order of strengths matters here.
+theorem limitsOfTransfer (guess stairs : Nat) (room : ∃ d, guess < d ∧ d < stairs) :
+    ¬ ∀ d, d < stairs → d ≤ guess := by
+  obtain ⟨d, lo, hi⟩ := room; exact fun all => Nat.not_le_of_gt lo (all d hi)
 
 -- HUM-012. Dialogues V, Philo
 def covered (P : Bool → Bool → Prop) : Prop := ∀ t, ∃ a, P a t

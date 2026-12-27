@@ -274,23 +274,23 @@
 
 ## 从房屋推到宇宙的类比
 
-[《自然宗教对话录》第二部分，斐罗，2.8](<https://www.gutenberg.org/cache/epub/4583/pg4583.txt>)
+[《自然宗教对话录》第二部分，斐罗和克里安西斯，2.7–9](<https://www.gutenberg.org/cache/epub/4583/pg4583.txt>)
 
-> precisely that species of effect
+> not altogether so certain
 
-斐罗向克里安西斯指出，从房屋推到建筑者有过往同类经验。把宇宙同房屋相比时，推断能保有多少确定性取决于相似的程度。
+斐罗把从宇宙推测类似造屋者的原因降到猜测的程度。克里安西斯承认，说腿的构造为行走登高所设，比说台阶为人登高所设少一分把握。他接着质疑，这就只配叫作猜测吗？
 
 ### HUM-011
 
-校读　[`limitsOfTransfer`](../../chapters/Hume.lean#L131) · [分章原文与回译](../../../catalog/texts/Hume.md#hum-011)
+推论　[`limitsOfTransfer`](../../chapters/Hume.lean#L131) · [分章原文与回译](../../../catalog/texts/Hume.md#hum-011)
 
-目标具有某一类共有的每一种性质，当且仅当它就在这一类中。
+若在猜测与断定台阶的用途这两种把握之间还有中间一档，就不能说，凡不如断定台阶用途那样确定的推断至多都只算猜测。
 
 ~~~text
-∀ (X : 𝒰) (H : X → Prop) (u : X), (∀ B : X → Prop, (∀ x, H(x) ⟶ B(x)) ⟶ B(u)) ↔ H(u)
+∀ (guess stairs : ℕ), (∃ d, guess < d ∧ d < stairs) ⟶ ¬ ∀ d, d < stairs ⟶ d ≤ guess
 ~~~
 
-**范围**　逆推时把属于该类本身也当作性质。这个强条件只检验无保留的移用，斐罗谈的相似程度还容许较弱推断。
+**范围**　把握的强弱用自然数表示，只取先后次序。有中间一档是重构所给的条件。腿的用途和宇宙的起因各能推到哪一步，仍要考虑有关的相似之处。
 
 ## 合造一船
 

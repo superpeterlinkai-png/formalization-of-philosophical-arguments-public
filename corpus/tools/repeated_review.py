@@ -12,7 +12,8 @@ from pathlib import Path
 import re
 
 from check_corpus import ROOT, require
-from commentary import read_lines
+from revisions import check_reading, revisions
+from commentary import read_lines, entries
 from numbered_review import NUMBERED_HASH
 from reader_review import archive
 from review_rounds import LABEL, current
@@ -130,7 +131,11 @@ def paired(dest=None):
             require(r["back"] == by["reading"][k]["back"], k)
             require(f != changes[k]["altered"], k)
             f = changes[k]["altered"]
-        require(r["source"] == path and r["formula"] == f, k)
+        require(r["source"] == path, k)
+        if r["version"] in {"control", "chapter"}:
+            require(r["formula"] == f, k)
+        else:
+            check_reading(k, r["formula"], f, k if k.startswith("Read.") else entries()[k]["name"])
         r["link"] = url
         r["now"] = b
         r["legend"] = symbols.get(k)
@@ -159,6 +164,10 @@ def detail(r):
         out += ["题面符号　" + md(r["symbols"]), ""]
     for s in r["reviews"]:
         out += [s["number"] + "　" + LABEL[s["verdict"]] + "　" + md(s["reason"]), ""]
+    if k in revisions():
+        row = revisions()[k]
+        out += ["以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为", "",
+                "~~~text", row["formula"], "~~~", ""]
     if r["back"] != r["now"]:
         out += ["现行回译　" + md(r["now"]), ""]
     if r.get("symbols") != r["legend"] and r["legend"]:

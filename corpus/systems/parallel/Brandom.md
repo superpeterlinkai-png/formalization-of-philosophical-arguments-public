@@ -42,7 +42,7 @@
 
 **范围**　对象语言否定在每个成分里解释。未在 Lean 里同时肯定与否定同一个命题，也未处理全书所有世界构造。
 
-**试改**　保留肯定与否定各有一个成分世界支持，把第三项改成还存在同一成分世界同时支持二者。
+**编者另设的条件检验**　保留肯定与否定各有一个成分世界支持，把第三项改成还存在同一成分世界同时支持二者。
 
 ~~~lean
 ∀ {W : Type} (a : W → Prop), (∃ w, a w) → (∃ w, ¬a w) → Plus a ∧ Plus (fun w => ¬a w) ∧ Plus (fun w => a w ∧ ¬a w) ∧ ¬Plus (fun _ : W => False)
@@ -182,7 +182,7 @@ glass.entitled .judge .source .colour ∧ glass.endorse .judge .plain ∧ Clears
 
 **范围**　跟踪的是如何归属。记在账上不等于真的知道，承接也不等于获得资格。
 
-**试改**　两位记分人都把相同的承诺和资格归给报告者，据此把第二位自己的认同换成第一位的认同。
+**编者另设的条件检验**　两位记分人都把相同的承诺和资格归给报告者，据此把第二位自己的认同换成第一位的认同。
 
 ~~~lean
 ∀ {A S : Type} (book : Score A S) (i j k : A) (x : S), (book.commit i k x ↔ book.commit j k x) → (book.entitled i k x ↔ book.entitled j k x) → TakesToKnow book i k x → (TakesToKnow book j k x ↔ book.endorse i x) ∧ (¬book.endorse j x → i ≠ j)

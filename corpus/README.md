@@ -84,7 +84,7 @@ The second command builds the base library. The third re-elaborates the separate
 | --- | ---: | ---: | ---: |
 | Base corpus, 17 modules | 4,391 | 2,643 | 1,748 |
 | Article module, including helper results | 37 | 9 | 28 |
-| [Chapters](chapters/axioms.csv), including four related results | 350 | 240 | 110 |
+| [Chapters](chapters/axioms.csv), including four related results | 507 | 374 | 133 |
 | [Companion proofs and readings](notes/COMPANION.md) | 1,219 | 515 | 704 |
 | [Essay proofs](systems/axioms.csv), including both tests for each of 35 alterations | 618 | 372 | 246 |
 

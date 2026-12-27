@@ -32,6 +32,7 @@ verify: index
 	$(PYTHON) -B tools/followup_review.py
 	$(PYTHON) -B tools/revisions.py
 	$(PYTHON) chapters/check.py
+	$(PYTHON) -B tools/audit_counts.py
 	$(PYTHON) ethics/index.py
 	$(PYTHON) -B tools/check_links.py
 

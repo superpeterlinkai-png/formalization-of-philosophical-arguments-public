@@ -5,6 +5,7 @@ from pathlib import Path
 
 from check_corpus import ROOT, require
 from companion import sheets
+from revisions import current_key, check_reading, revisions
 from reader_review import archive
 from repeated_review import reproduce, table, verdicts, detail
 
@@ -26,10 +27,11 @@ def supplementary(dest=None):
     rows = reproduce("C", d["C"], dest)
     lookup = {r["id"]: r for r in rows}
     fresh = dict(present())
-    require(len(lookup) == len(rows) == 1188 and lookup.keys() <= fresh.keys(), "Supplementary series")
+    require(len(lookup) == len(rows) == 1188 and {current_key(k) for k in lookup} <= fresh.keys(), "Supplementary series")
     for k, r in lookup.items():
-        f, b, url, title, path = fresh[k]
-        require(r["formula"] == f and r["source"] == path, k)
+        f, b, url, title, path = fresh[current_key(k)]
+        require(r["source"] == path, k)
+        check_reading(k, r["formula"], f, current_key(k))
         r.update(now=b, link=url, title=title, legend=None)
     return lookup
 
@@ -76,7 +78,10 @@ def report(rows):
         if items:
             lines.extend(["### " + stem, ""])
         for item in items:
-            lines.extend(detail(item))
+            if item["id"] in revisions():
+                lines.extend([f"原题 `{item['id']}` 的命题已更换。见[对照表](REVISIONS.md)。", ""])
+            else:
+                lines.extend(detail(item))
     return "\n".join(lines).rstrip() + "\n"
 
 

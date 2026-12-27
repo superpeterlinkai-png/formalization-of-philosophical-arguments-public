@@ -82,7 +82,7 @@ triangle 60 60 60 ∧ (∀ a b c, triangle a b c → a = b → b = c → a = 60)
 
 **范围**　把撤去甲的场合指认为反事实所谈的情形，是额外选择。乙随后出现由 B 的读法给出，未另列时序或使乙出现的其他原因。原文还从心灵的习惯过渡另作定义。
 
-**试改**　把没有这一个原因，理解为一定没有相应结果。
+**编者另设的条件检验**　把没有这一个原因，理解为一定没有相应结果。
 
 ~~~lean
 ∃ A B : Bool → Prop, A true ∧ B true ∧ (∀ i, A i → B i) ∧ ¬ A false ∧ B false ∧ (¬ A false → ¬ B false)
@@ -262,7 +262,7 @@ die.length = 6 ∧ (die.filter id).length = 2*(die.filter Bool.not).length ∧ (
 
 **范围**　这里仅看行为间的蕴涵，刻意拿掉彼此表达、预期和历次合作。它们为何会使人真的动手，不能从两个条件句推出。
 
-**试改**　双方都以对方划桨为条件，就说两人已经都划了。
+**编者另设的条件检验**　双方都以对方划桨为条件，就说两人已经都划了。
 
 ~~~lean
 ∀ L R : Prop, (L → R) ∧ (R → L) → (L ∧ R) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ ¬ x ∧ ¬ y) ∧ (∃ x y : Prop, (x → y) ∧ (y → x) ∧ x ∧ y)
@@ -428,7 +428,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### clay
 
-[《论灵魂不朽》IS 5，Mil 591–592](<https://davidhume.org/texts/is>) · [正文第 221 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L221) · [Lean 第 279 行](../arguments/Hume.lean#L279)
+[《论灵魂不朽》IS 5，Mil 591–592](<https://davidhume.org/texts/is>) · [正文第 225 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L225) · [Lean 第 279 行](../arguments/Hume.lean#L279)
 
 > a kind of paste or clay
 
@@ -446,7 +446,7 @@ refer 10 0 ∧ refer 0 5 ∧ ¬ refer 9 4 ∧ (∀ a b c d, a ≤ c → b ≤ d 
 
 ### dissolution
 
-[《论灵魂不朽》IS 30–33，Mil 596](<https://davidhume.org/texts/is>) · [正文第 225 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L225) · [Lean 第 254 行](../arguments/Hume.lean#L254)
+[《论灵魂不朽》IS 30–33，Mil 596](<https://davidhume.org/texts/is>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hume.md?plain=1#L229) · [Lean 第 254 行](../arguments/Hume.lean#L254)
 
 > by all rules of analogy
 

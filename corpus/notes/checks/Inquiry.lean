@@ -30,59 +30,48 @@ theorem localUse :
 
 end Scope
 
-namespace Translation
+namespace Uptake
 
 open PhilosophyLean.Velleman
+open PhilosophyLean.Velleman.AristotleInBali
 open PhilosophyLean.Velleman.Doables
 
-variable {A B S : Type}
+/-- 第 49、69 页。只看实际采用的表现。
+    行动者按预期能读出自己的用意，实际解读者也如其所料，
+    因此，相同朝向的两种目光还要借其余线索来认。 -/
+theorem direction {A S W : Type} (s t : Schema A S) (line : S → W)
+    (makesSense : Coordinated s)
+    (forecast : ∀ a, s.interpret (s.perform a) = t.interpret (s.perform a))
+    (a b : A) (apart : a ≠ b) (same : line (s.perform a) = line (s.perform b)) :
+    (∀ x, t.interpret (s.perform x) = x) ∧
+      ¬ ∃ read : W → A, ∀ x, read (line (s.perform x)) = t.interpret (s.perform x) := by
+  have uptake := (anticipated_uptake s t.interpret forecast).mp makesSense
+  exact ⟨uptake, gaze_needs_context s t line uptake a b apart same⟩
 
-/-- 第三章书页 48–50、第四章书页 56–58、68–69。发送者的每个表现也在
-接收者会用的表现之内时，双方若各自协调，依各自读法往返能复原。 -/
-theorem back (s : Schema A S) (t : Schema B S)
-    (hs : Coordinated s) (ht : Coordinated t)
-    (uses : ∀ a, ∃ b, t.perform b = s.perform a)
-    (f : A → B) (g : B → A) (across : readsAcross s t f)
-    (returning : readsAcross t s g) (a : A) : g (f a) = a := by
-  obtain ⟨b, h⟩ := uses a
-  have e : f a = b := (across a).symm.trans ((congrArg t.interpret h.symm).trans (ht b))
-  rw [e, ← returning b, h]
-  exact hs a
+/-- 第 69 页。发觉对方把目光当成盯视的那一刻，
+    才第一次注意到对方。看着一个位置与留意到那里的人分记。 -/
+def firstAt (p : Nat → Prop) (n : Nat) : Prop :=
+  p n ∧ ∀ i, i < n → ¬ p i
 
-theorem both (s : Schema A S) (t : Schema B S)
-    (hs : Coordinated s) (ht : Coordinated t)
-    (same : ∀ z, (∃ a, s.perform a = z) ↔ ∃ b, t.perform b = z)
-    (f : A → B) (g : B → A) (across : readsAcross s t f)
-    (returning : readsAcross t s g) :
-    (∀ a, g (f a) = a) ∧ (∀ b, f (g b) = b) :=
-  ⟨back s t hs ht (fun a => (same _).mp ⟨a, rfl⟩) f g across returning,
-    back t s ht hs (fun b => (same _).mpr ⟨b, rfl⟩) g f returning across⟩
+theorem firstNotice (notice seesConcern stare : Nat → Prop) (n : Nat)
+    (aware : ∀ i, seesConcern i → notice i)
+    (directed : ∀ i, stare i → notice i)
+    (first : firstAt notice n) (discovery : seesConcern n) :
+    firstAt seesConcern n ∧ (∀ i, i < n → ¬ stare i) := by
+  constructor
+  · exact ⟨discovery, fun i hi h => first.2 i hi (aware i h)⟩
+  · exact fun i hi h => first.2 i hi (directed i h)
 
-inductive Mark where
-  | first | second | third
-  deriving DecidableEq
+/-- 第 69 页。对方也会考虑自己是否露出了想引起注意的样子。
+    这里把尚未排除的解释列为 openCase。 -/
+theorem invited {S : Type} (openCase invitedGaze stare : S → Prop)
+    (distinction : ∀ s, invitedGaze s → ¬ stare s)
+    (possible : ∃ s, openCase s ∧ invitedGaze s) :
+    ∃ s, openCase s ∧ invitedGaze s ∧ ¬ stare s := by
+  obtain ⟨s, valid, requested⟩ := possible
+  exact ⟨s, valid, requested, distinction s requested⟩
 
-def rotate : Mark → Mark
-  | .first => .second
-  | .second => .third
-  | .third => .first
-
-/-- 两组实际用的表现各带自己的标记，别组的表现却也各有一种读法。 -/
-def code (side : Bool) : Schema Mark (Bool × Mark) where
-  perform a := (side, a)
-  interpret z := if z.1 = side then z.2 else rotate z.2
-
-theorem movesButLoses :
-    Coordinated (code false) ∧ Coordinated (code true) ∧
-    readsAcross (code false) (code true) rotate ∧
-    readsAcross (code true) (code false) rotate ∧
-    (∀ x, rotate x ≠ x) ∧ ¬ (∀ x, rotate (rotate x) = x) := by
-  refine ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, ?_,
-    fun h => Mark.noConfusion (h .first)⟩
-  intro x
-  cases x <;> decide
-
-end Translation
+end Uptake
 
 namespace Assurance
 

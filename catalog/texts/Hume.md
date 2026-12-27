@@ -411,39 +411,39 @@ theorem vault :
 
 ## HUM-011
 
-**How far the inference from houses can travel**
+**The degree of certainty Cleanthes concedes**
 
-David Hume · Dialogues Concerning Natural Religion · [Part II, Philo (DNR 2.8)](<https://www.gutenberg.org/cache/epub/4583/pg4583.txt#:~:text=an%20architect%20or%20builder>)
+David Hume · Dialogues Concerning Natural Religion · [Part II, Philo and Cleanthes (D 2.7–9, KS 144–145)](<https://www.gutenberg.org/cache/epub/4583/pg4583.txt#:~:text=not%20altogether%20so%20certain>)
 
 [逐条核读](../../corpus/notes/entries/20-Hume.md#hum-011) · [本章](../../corpus/systems/Hume.md)
 
-Philo grants the experienced connection between houses and builders. The likeness of the universe to a house leaves room for conjecture. Requiring every predicate of observed houses to transfer would force the universe itself into that class. This tests a particularly demanding standard of transfer and leaves degrees of resemblance open.
+Philo moves from familiar instances of circulation to increasingly weak analogies. He rates an inference from the universe to a cause like the builder of a house as conjectural. Cleanthes points to the adjustment of means to ends. He concedes that the inference about the use of human legs is less certain than the inference about the arrangement of stairs. He disputes the further reduction to conjecture.
 
-> an architect or builder
+> not altogether so certain
 
-*Test of unrestricted transfer*
+*Conditional reconstruction of a reply*
 
-H observed houses · B unrestricted predicate · u universe
+guess and stairs are ordinal ranks for conjecture and for the inference about the steps of a stair. Larger ranks indicate greater assurance. d ranges over ranks.
 
 **Formal logic**
 
 ```text
-∀ (X : 𝒰) (H : X → Prop) (u : X), (∀ B : X → Prop, (∀ x, H(x) ⟶ B(x)) ⟶ B(u)) ↔ H(u)
+∀ (guess stairs : ℕ), (∃ d, guess < d ∧ d < stairs) ⟶ ¬ ∀ d, d < stairs ⟶ d ≤ guess
 ```
 
 **Back-translation**
 
-For any class and any target, the target satisfies every predicate common to the class if and only if it belongs to the class.
+If some rank lies strictly between conjecture and the certainty assigned to the stairs, then it is false that every rank below the latter is at most conjectural.
 
 **Scope of the reconstruction**
 
-To infer membership from unrestricted transfer, the proof takes membership in the class itself as a predicate. Philo’s discussion of a weaker inference by resemblance cannot be settled by this test.
+The scale supplies only an order. The intermediate rank is a premise in this reconstruction. The proof assigns no rank to the inference concerning legs or to the argument for a deity.
 
 [Lean 4 · limitsOfTransfer](../../corpus/chapters/Hume.lean#L131)
 
 ```lean
-theorem limitsOfTransfer {X : Type} (H : X → Prop) (u : X) :
-    (∀ B : X → Prop, (∀ x, H x → B x) → B u) ↔ H u
+theorem limitsOfTransfer (guess stairs : Nat) (room : ∃ d, guess < d ∧ d < stairs) :
+    ¬ ∀ d, d < stairs → d ≤ guess
 ```
 
 ## HUM-012

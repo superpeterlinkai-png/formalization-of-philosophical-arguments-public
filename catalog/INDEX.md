@@ -260,7 +260,7 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| HUM-011 | [How far the inference from houses can travel](texts/Hume.md#hum-011) | Part II, Philo (DNR 2.8) | [`limitsOfTransfer`](../corpus/chapters/Hume.lean#L131) |
+| HUM-011 | [The degree of certainty Cleanthes concedes](texts/Hume.md#hum-011) | Part II, Philo and Cleanthes (D 2.7–9, KS 144–145) | [`limitsOfTransfer`](../corpus/chapters/Hume.lean#L131) |
 | HUM-012 | [Dividing the tasks of design](texts/Hume.md#hum-012) | Part V, Philo (DNR 5.8) | [`onePlan`](../corpus/chapters/Hume.lean#L139) |
 | HUM-013 | [Philo on willingness and the power to prevent an evil](texts/Hume.md#hum-013) | Part X, Philo on Epicurus (DNR 10.24–25) | [`evilAndPrevention`](../corpus/chapters/Hume.lean#L149) |
 

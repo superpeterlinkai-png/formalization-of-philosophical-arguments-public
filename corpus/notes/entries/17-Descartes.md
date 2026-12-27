@@ -206,7 +206,7 @@
 
 ## 感觉观念不随意志而来
 
-[《沉思》三，第 39 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html>)
+[《沉思》三，第 38–39 页](<https://www.gutenberg.org/cache/epub/23306/pg23306-images.html>)
 
 > a voluntate mea non pendeant
 
@@ -242,7 +242,7 @@
 ∀ (C P : 𝒰) (m : Origin C P), (Adequate m) ⟶ (∃ p, m.represents p ∧ ¬ m.has m.ego p) ⟶ ∀ c, m.original c ⟶ c ≠ m.ego
 ~~~
 
-**范围**　此处排除了我充当根源的资格。要举出一个根源还须给存在条件。
+**范围**　每一个这样的根源都异于我。另有存在前提，才能进而说确有一个。
 
 ### DSC-015
 
@@ -538,7 +538,7 @@
 
 > cum tota reliqua vita connecto
 
-文末回到梦，加入所见何来、何处、何时来到眼前，以及知觉能否不间断地接到整个生活中的记忆联系。
+文末回到梦。我分明留意到所见从何而来、何处何时来到眼前，又能把这些知觉与其余生活连续地接在一起，便确信是在醒时遇见的。接下来检验所见是否为真，笛卡尔还要求动用感官、记忆、知性而彼此没有冲突。
 
 ### DSC-033
 
@@ -550,7 +550,7 @@
 ∀ (W S : 𝒰) (seen : W ⟶ S) (waking joined : W ⟶ Prop) (a b : W), (seen a = seen b) ⟶ (joined a) ⟶ (¬ waking b) ⟶ (∀ w, ¬ waking w ⟶ ¬ joined w) ⟶ (waking a ∧ (¬ ∃ test : S ⟶ Prop, ∀ w, test (seen w) ↔ waking w) ∧ joined a ∧ ¬ joined b)
 ~~~
 
-**范围**　加进来的联系足以在这一对中作区分。醒时记忆偶有残缺仍符合前提。
+**范围**　这里取记忆的连续性作判别醒梦的条件。原文还述及何时、何地和来处。所见是否为真另有一层检验。
 
 ## 空间中的广延和占位者
 
@@ -578,7 +578,7 @@
 
 > proiecta perseuerent aliquandiu in motu
 
-第一条自然律说每物就其自身而言保持其状态。抛出物离手仍动，直到遭遇别的物体。以下依次记录状态，用相邻两次之间有无外来作用表达限制。
+第一条自然律说每物就其自身而言保持其状态。抛出物离手后仍继续运动，在空气等流体的阻碍下逐渐减慢。以下依次记录状态，用相邻两次之间有无外来作用表达限制。
 
 ### DSC-035
 
@@ -722,4 +722,4 @@
 ∃ j : 𝔹 ⟶ Judgment Ground, (∀ b p, Illuminated (j b) p ∧ (j b).assent p ∧ ((j b).right p ↔ Holds (causalCase b) p)) ∧ (∀ b c, (causalCase b).actual c ⟶ (∀ p, (causalCase b).has c p) ⟶ ∀ x, Illuminated (j b) x ⟶ ¬ (j b).right x ⟶ (causalCase b).deceives c) ∧ Veracious (causalCase true) ∧ Guarantee (j true) ∧ ¬ Veracious (causalCase false) ∧ ¬ (j false).right .adequacy
 ~~~
 
-**范围**　后一处没有实存完备者，归责条件因而空真。这里暂时容许清楚分明而判断错误，用来检查取得真理保证所需的条件。
+**范围**　第二种安排让清楚分明的赞同和判断出错同时出现。这里的赞同是实际发生的。归责的条件遍及实存完备者，恰因这个范围在此为空而成立。这是检查因果论证所用前提的设例。

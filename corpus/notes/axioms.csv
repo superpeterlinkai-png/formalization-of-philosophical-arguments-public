@@ -637,9 +637,9 @@ checks/Implication.lean,Recheck.Implication.twoCases,
 checks/Implication.lean,Recheck.Implication.joint,
 checks/Implication.lean,Recheck.Implication.calendar,
 checks/Inquiry.lean,Recheck.Inquiry.Scope.localUse,"Quot.sound, propext"
-checks/Inquiry.lean,Recheck.Inquiry.Translation.back,
-checks/Inquiry.lean,Recheck.Inquiry.Translation.both,
-checks/Inquiry.lean,Recheck.Inquiry.Translation.movesButLoses,
+checks/Inquiry.lean,Recheck.Inquiry.Uptake.direction,
+checks/Inquiry.lean,Recheck.Inquiry.Uptake.firstNotice,
+checks/Inquiry.lean,Recheck.Inquiry.Uptake.invited,
 checks/Inquiry.lean,Recheck.Inquiry.Assurance.fixedWeights,"Classical.choice, propext, Quot.sound"
 checks/Inquiry.lean,Recheck.Inquiry.Assurance.depthFromOdds,"propext, Classical.choice, Quot.sound"
 checks/Inquiry.lean,Recheck.Inquiry.Assurance.atAllOdds,"propext, Classical.choice, Quot.sound"

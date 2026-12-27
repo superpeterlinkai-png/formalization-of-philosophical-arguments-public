@@ -173,6 +173,8 @@ def lean_audit():
 def locations():
     """Keep a paragraph and heading for every first occurrence, in reading order."""
     found = {}
+    by_line = {r["file"] + "#L" + str(r["line"]): name for name, r in study()[0].items()}
+    require(len(by_line) == len(study()[0]), "One argument per Lean declaration")
     for a in AUTHORS:
         heading = ""
         for n, line in enumerate(lines(HERE / (a + ".md")), 1):
@@ -180,9 +182,12 @@ def locations():
                 heading = line.lstrip("# ")
             for label, ref in LINK.findall(line):
                 if ref.startswith("arguments/"):
-                    name = "Read." + a + "." + label
-                    r = study()[0][name]
-                    require(ref == r["file"] + "#L" + str(r["line"]), ref + " " + name)
+                    name = by_line.get(ref)
+                    require(name is not None and study()[0][name]["author"] == a, ref)
+                    # A prose link can describe the step in the language of the essay.
+                    # An identifier in a link must still name the exact declaration.
+                    if re.fullmatch(r"[A-Za-z_][A-Za-z_0-9']*", label):
+                        require(name == "Read." + a + "." + label, ref + " " + label)
                     found.setdefault(name, (heading, n))
     require(list(found) == list(study()[0]), "Check argument links and reading order")
     return found
@@ -215,7 +220,7 @@ def concordances():
                            "**回译**　" + r["back"], "", "**范围**　" + r["limit"], ""])
             if name in tests:
                 t = tests[name]
-                result.extend(["**试改**　" + t["note"], "", "~~~lean", t["altered"], "~~~", "",
+                result.extend(["**编者另设的条件检验**　" + t["note"], "", "~~~lean", t["altered"], "~~~", "",
                                f"[反例与反证](../{r['file']}#L{t['line']})　{t['counter']}", ""])
         yield "parallel/" + a + ".md", ("\n".join(result)).encode("utf8")
 
@@ -364,8 +369,9 @@ def dataset():
                     details["control"] = dict(note=t["note"], counter=t["counter"], formula=t["altered"],
                                               **snippet(HERE / r["file"], t["line"]))
             elif row and "proofs" in row:
-                require(ref.split("/")[-1].split(".")[0] == author and (key == label or
-                        (key == "LBN-011" and label == "《单子论》§§8–9")), ref)
+                require(ref.split("/")[-1].split(".")[0] == author and key == row["id"], ref)
+                if re.fullmatch(r"[A-Z]+-[0-9]+", label):
+                    require(key == label, ref + " " + label)
                 chapters.add(key)
                 snippets = [dict(name=p["name"], **snippet(ROOT.parent / p["source"], p["line"]))
                             for p in row["proofs"]]

@@ -12,6 +12,26 @@
 
 旧版把实践分歧定义成对两项行动的相反排序，另用调换标签的算例评判作者。这给原书增加了条件。本次重写相关命题，另按第 49、69、73、77–80 页重读举止的解读、行动的发明、指路与搭建住处。本书两条附证改写了论题。下表所列页码按原书，PDF 序号加 13。
 
+[第 69 页的校记](notes/Inquiry.md)另有三处重写。原书接连写了目光停留、看出对方的反应和对方可能流露过想引人注意的样子。现据此说明注视的方向、注意的时间和解读的条件。
+
+## 笛卡尔的著作和通信
+
+[《方法谈》第三部分](systems/Descartes.md)的旅人每一步都受原先决定的引导，除非有足够的理由改向。《音乐提要》把悲伤和悦人写在同一曲调上。《论灵魂的激情》第 75 条在讨论记忆时说到印象的加强。对于仅仅显得罕见的事物，笛卡尔点明起这种作用的激情是惊奇。
+
+1645 年 8 月 16 日伊丽莎白说，有的疾病能使人失去推理的能力，因而也失去享有合理满足的能力。原式改论能否照准则行动，漏了“因而”所引出的这层意思。1646 年 9 月笛卡尔谈盟友时特别说到守约有损才有赢得声誉的机会。相关的两条[对读](systems/parallel/Descartes.md)都照原信调整了前提。
+
+## 休谟《自然宗教对话录》第二部
+
+[第 7–9 段](https://davidhume.org/texts/d/2#9)从血液循环的几项推断谈到房屋及宇宙，又说到台阶与腿。克里安西斯承认两项推断的把握有高下，随即质疑把握较少的一项是否就只配称作猜测。旧式把斐罗的话改成可以移用一切性质的条件，漏掉了这个答复。[新式](../catalog/texts/Hume.md#hum-011)只把有无中间等级同克里安西斯的让步连起来。
+
+## 马克思致查苏利奇的复信
+
+1881 年 3 月 8 日[发出的信](systems/Marx.md)说明《资本论》所述的运动起于私有制。俄国村社的土地起初共有。原式把西欧以外的地方一概另作一组，漏了马克思在信中说明限制的根据。对村社的积极判断出于他的专门研究。它要能起到社会新生的支点作用，复信又列了有先后关系的两项条件。
+
+## 胡塞尔的演算和明见
+
+[《形式逻辑与先验逻辑》](systems/Husserl.md)第 85 页列出三问。旧式把确定性归结为只剩一个容许的解释。现取胡塞尔列出的第二问，在明列的充分条件下考察借虚概念推出的结论如何回到原系统。《几何学的起源》第 375–377 页讨论怎样重新取得明见。有关例证现在保留同样的推导规则，让读者看出书面前提虽保存下来，能重新取得明见的起点却可能不齐。
+
 ## 对照表
 
 旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。附证的原位置用于追溯版本。
@@ -44,3 +64,15 @@
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [各自对自己和对方的行动](systems/VARIANTS.md#v7) | [`requiredActs`](systems/Transitions.lean#L106) |
 | 正文附证 | 《道德相对主义的基础》V, pp. 77–78 | [指明人和时刻的事实如何用于自己](systems/VARIANTS.md#v24) | [`fromNamedFact`](systems/Practice.lean#L101) |
 | 正文附证 | 《道德相对主义的基础》V, pp. 79–80 | [把群体身份写进行动描述的后果](systems/VARIANTS.md#v25) | [`conditionalShelter`](systems/Practice.lean#L114) |
+| 逐项对读 | 1646 年 9 月致伊丽莎白，AT IV 485–494，论盟友 | [履约的损失和守诺的声名](systems/parallel/Descartes.md#allies) | [`allies`](systems/arguments/Descartes.lean#L178) |
+| 逐项对读 | 《论灵魂的激情》II.75，记住所遇新事物 | [惊奇、专注与记忆](systems/parallel/Descartes.md#attention) | [`attention`](systems/arguments/Descartes.lean#L168) |
+| 逐项对读 | 伊丽莎白致笛卡尔，1645 年 8 月 16 日，AT IV 268–270 | [失去推理能力的病况](systems/parallel/Descartes.md#illness) | [`illness`](systems/arguments/Descartes.lean#L53) |
+| 逐项对读 | 《方法谈》第三部分，AT VI 24–25 | [旅人在林中逐次决定前行方向](systems/parallel/Descartes.md#losttraveller) | [`lostTraveller`](systems/arguments/Descartes.lean#L5) |
+| 逐项对读 | 1618 年《音乐提要》开篇，Cousin 编法译本，卷 V | [能谱成的悲伤曲调](systems/parallel/Descartes.md#sadair) | [`sadAir`](systems/arguments/Descartes.lean#L75) |
+| 逐项对读 | 《形式逻辑与先验逻辑》§31，1929 年，第 83–85 页 | [用虚概念作中间演算的条件](systems/parallel/Husserl.md#definite) | [`definite`](systems/arguments/Husserl.lean#L391) |
+| 逐项对读 | 《危机》附文三《几何学的起源》，Hua VI，第 375–377 页 | [传下的书面前提与重新取得明见](systems/parallel/Husserl.md#recover) | [`recover`](systems/arguments/Husserl.lean#L132) |
+| 逐项对读 | 1881 年 3 月 8 日致维·伊·查苏利奇，法文复信，参见 MEW 19，242–243 | [西欧的转变与俄国村社的土地共有](systems/parallel/Marx.md#commune) | [`commune`](systems/arguments/Marx.lean#L105) |
+| HUM-011 | 《自然宗教对话录》II.7–9 | [克里安西斯对斐罗的答话](notes/entries/20-Hume.md#hum-011) | [`limitsOfTransfer`](chapters/Hume.lean#L131) |
+| 校记 | 《道德相对主义的基础》III.2，第 49 页，IV，第 69 页 | [行动者预期的读法和目光的朝向](notes/companion/Inquiry.md#s2) | [`direction`](notes/checks/Inquiry.lean#L42) |
+| 校记 | 《道德相对主义的基础》IV，第 69 页 | [第一次注意到对方](notes/companion/Inquiry.md#s3) | [`firstNotice`](notes/checks/Inquiry.lean#L56) |
+| 校记 | 《道德相对主义的基础》IV，第 69 页 | [应邀看去](notes/companion/Inquiry.md#s4) | [`invited`](notes/checks/Inquiry.lean#L67) |

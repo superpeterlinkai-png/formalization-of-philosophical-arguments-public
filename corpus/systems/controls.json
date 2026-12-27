@@ -60,7 +60,7 @@
     "note": "删去两种场合给出的信号相同这项前提。",
     "counter": "若信号已经指明是哪一种场合，照信号作答便可两次都合适，即使同一个回答不能两用。",
     "test": "Scope.Descartes.altered_wordsAndOccasions",
-    "line": 197
+    "line": 204
   },
   {
     "theorem": "Read.Descartes.revisedRange",
@@ -69,7 +69,7 @@
     "note": "把书信里的两项条件删去一项，单凭能自由使用理性就断定具备能力。",
     "counter": "原式留下一个具备第一项、仍未获得所说能力的人。删去识得途径的条件，这个例子便不再可能。",
     "test": "Scope.Descartes.altered_revisedRange",
-    "line": 205
+    "line": 212
   },
   {
     "theorem": "Read.Frege.roots",
@@ -132,7 +132,7 @@
     "note": "把刚在当下出现也当成已过去而仍被留住。",
     "counter": "先取出现时刻为零，宽度为一。无论保留多长，严格先于当下的要求已经在零这个端点失败。",
     "test": "Scope.Husserl.altered_elapsed",
-    "line": 498
+    "line": 502
   },
   {
     "theorem": "Read.Husserl.norm",
@@ -141,7 +141,7 @@
     "note": "把存在一种缩小范围的办法改成不管怎样限定现实范围，两条相反的规范全都成立。",
     "counter": "若现实范围取为全体，两个好例恰好一有一无。此时第一个全称要求就不成立。",
     "test": "Scope.Husserl.altered_norm",
-    "line": 504
+    "line": 508
   },
   {
     "theorem": "Read.Kant.loan",
@@ -204,7 +204,7 @@
     "note": "将初版第四项四十作为从构成数据算出的结果保留下来。",
     "counter": "按该行算得七十。四十所在的那份表相加只有三百九十二，不能同时保留四百二十二的合计。",
     "test": "Scope.Marx.altered_capitals",
-    "line": 301
+    "line": 299
   },
   {
     "theorem": "Read.Marx.claims",
@@ -213,7 +213,7 @@
     "note": "容许扣除以后不剩分配额，仍断定按人口平均的两家份额严格不同。",
     "counter": "若等额扣尽，剩下的数是零，两口和三口都可恰好分尽，每口都是零。",
     "test": "Scope.Marx.altered_claims",
-    "line": 308
+    "line": 306
   },
   {
     "theorem": "Read.Russell.scott",

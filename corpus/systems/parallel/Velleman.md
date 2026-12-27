@@ -24,7 +24,7 @@
 
 **范围**　设了可以相加的量和严格胜出。数字不能衡量一个理由该不该接受，也未辨出什么干预才算行动者参与。
 
-**试改**　把刚好达到最小增援量也算成未反超。
+**编者另设的条件检验**　把刚好达到最小增援量也算成未反超。
 
 ~~~lean
 ∀ a b : Nat, a < b → ∃ r : Nat, b < a + r ∧ ∀ k : Nat, b < a + k ↔ r < k
@@ -674,7 +674,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 **范围**　本例限定可用的回应。未必所有人都如此排序，没有由此算出临床上应怎样做。
 
-**试改**　把受邀后可以不到场，读成仍保有未获邀请而缺席这一选项。
+**编者另设的条件检验**　把受邀后可以不到场，读成仍保有未获邀请而缺席这一选项。
 
 ~~~lean
 ∀ u : Dinner → Nat, u .absent > u .attend → u .attend > u .decline → (∀ b, available (fun a => a = .absent) b → available after b) ∧ available after true ∧ after .absent ∧ (∀ a, after a → u a < u .absent) ∧ ¬∃ f : Bool → Nat, ∀ d, u d = f (attends d)

@@ -1,11 +1,16 @@
 namespace Read.Descartes
 
-/-- Discours III. A fixed heading on the route through the forest
-    may or may not match a separately specified destination heading. -/
-theorem lostTraveller :
-    ∃ route : Nat → Bool, (∀ n, route (n+1) = route n) ∧
-      (∃ exit : Bool, route 0 = exit) ∧ (∃ exit : Bool, route 0 ≠ exit) := by
-  exact ⟨fun _ => true, fun _ => rfl, ⟨true, rfl⟩, false, Ne.symm Bool.false_ne_true⟩
+/-- Discours III. As long as reasons for turning remain too slight,
+    the second maxim keeps the traveller on the chosen heading. -/
+theorem lostTraveller {D : Type} (heading : Nat → D) (grounds : Nat → Prop)
+    (firm : ∀ k, ¬ grounds k → heading (k + 1) = heading k)
+    (n : Nat) (slight : ∀ k, k < n → ¬ grounds k) :
+    heading n = heading 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    exact (firm n (slight n (Nat.lt_succ_self n))).trans
+      (ih fun k hk => slight k (Nat.lt_succ_of_lt hk))
 
 /-- Discours VI. Predictions are deterministic in this test. A new
     observation need only be decisive between the two explanations
@@ -43,16 +48,14 @@ theorem pupil {V : Type} (widens : V → Prop) (direct distant : V)
     (∃ v, widens v) ∧ direct ≠ distant ∧ ¬ ((∃ v, widens v) → widens direct) :=
   ⟨⟨distant, works⟩, fun e => fails (e.symm ▸ works), fun f => fails (f ⟨distant,works⟩)⟩
 
-/-- Elisabeth, 16 August 1645. Preserve a sufficient conditional without
-    concluding that every person can fulfil its antecedent at every time.
-    A healthy occasion is included to ensure an actual positive instance. -/
-theorem illness :
-    ∃ (reason follows content : Bool → Prop),
-      (∀ t, follows t → reason t) ∧ (∀ t, follows t → content t) ∧
-      follows true ∧ ¬ reason false ∧ ¬ content false ∧ ¬ (∀ t, follows t) := by
-  exact ⟨fun t => t = true, fun t => t = true, fun t => t = true,
-    fun _ => id, fun _ => id, rfl, Bool.false_ne_true, Bool.false_ne_true,
-    fun h => Bool.false_ne_true (h false)⟩
+/-- Elisabeth, 16 August 1645. The letter infers loss of the capacity
+    for reasonable satisfaction from loss of the power of reasoning. -/
+theorem illness {T : Type} (ill canReason canEnjoy : T → Prop)
+    (needs : ∀ t, canEnjoy t → canReason t)
+    (loss : ∃ t, ill t ∧ ¬ canReason t) :
+    ∃ t, ill t ∧ ¬ canReason t ∧ ¬ canEnjoy t := by
+  obtain ⟨t, sick, lost⟩ := loss
+  exact ⟨t, sick, lost, fun h => lost (needs t h)⟩
 
 /-- Descartes, 1 September 1645. Neither restriction can be dropped
     just by treating it as implicit in the other. The outcome is ability
@@ -67,13 +70,16 @@ theorem revisedRange :
   · exact fun h => h.2 rfl
   · exact fun h => h.1 rfl
 
-/-- Compendium, opening. Sadness is compatible with pleasure. No claim
-    about every sad air is needed for the counterexample. -/
-theorem sadAir {T : Type} (sad pleases : T → Prop)
-    (air : ∃ x, sad x ∧ pleases x) :
-    ¬ (∀ x, sad x → ¬ pleases x) ∧ ¬ (∀ x, pleases x → ¬ sad x) := by
-  obtain ⟨x,h,p⟩ := air
-  exact ⟨fun v => v x h p, fun v => v x p h⟩
+/-- Compendium, opening. Restricting the range to sad airs that can
+    be composed retains the very same air as the bearer of pleasure. -/
+theorem sadAir {A : Type} (canCompose sad pleases : A → Prop) :
+    (∃ x, canCompose x ∧ sad x ∧ pleases x) ↔
+      ∃ x : {a // canCompose a ∧ sad a}, pleases x.val := by
+  constructor
+  · rintro ⟨x, c, s, p⟩
+    exact ⟨⟨x, c, s⟩, p⟩
+  · rintro ⟨⟨x, c, s⟩, p⟩
+    exact ⟨x, c, s, p⟩
 
 /-- Compendium, time. At three, the first pair is regarded as one
     member. At four, the third is regrouped with the fourth. -/
@@ -85,8 +91,8 @@ theorem grouping {T : Type} (a b c d : T) :
   refine ⟨rfl, fun h => ?_⟩
   exact (by decide : (3 : Nat) ≠ 2) (congrArg List.length h)
 
-/-- Letter to Mersenne. Necessity with a fixed decree and lack of an
-    independent constraint are tested by *separate* index sets.
+/-- Sixth Replies, triangle. Truth at every time under one decree
+    and quantification over decrees have distinct scopes here.
     No worlds containing inconsistent geometries are postulated. -/
 theorem fixedOrder :
     ∃ (decreed holds : Bool → Nat → Prop),
@@ -157,24 +163,25 @@ theorem bows :
   have := lo b hb
   omega
 
-/-- Passions II.75. Deliberate attention provides a second candidate
-    source of reinforcement. The disjunction states a necessary condition. -/
-theorem attention :
-    ∃ kept moved attend : Bool → Prop,
-      (∀ x, kept x → moved x ∨ attend x) ∧
-      (∃ x, kept x ∧ ¬ moved x) ∧ (∃ x, attend x ∧ ¬ kept x) := by
-  exact ⟨fun x => x = true, fun _ => False, fun _ => True, fun _ _ => .inr trivial,
-    ⟨true,rfl,id⟩, false,trivial,Bool.false_ne_true⟩
+/-- Passions II.75. For what seems merely rare, wonder is the passion
+    specified by Descartes. He also allows deliberate attention. -/
+theorem attention {T : Type} (kept passion attention merelyRare wonder : T → Prop)
+    (retention : ∀ t, kept t → passion t ∨ attention t)
+    (rarity : ∀ t, merelyRare t → passion t → wonder t)
+    (t : T) (newMemory : kept t) (rare : merelyRare t) :
+    wonder t ∨ attention t := by
+  exact (retention t newMemory).imp (rarity t rare) id
 
-/-- September 1646. Ordinary loss and complete ruin are tested as
-    different cases. A dispensation imposes no command to break faith. -/
-theorem allies :
-    ∃ loss ruin obliged keep : Bool → Prop, (∀ i, loss i) ∧
-      (∀ i, ¬ ruin i → obliged i) ∧ (∀ i, ruin i → ¬ obliged i) ∧
-      (∃ i, loss i ∧ obliged i) ∧ (∃ i, ruin i ∧ keep i) := by
-  exact ⟨fun _ => True, fun i => i = false, fun i => i ≠ false,
-    fun _ => True, fun _ => trivial, fun _ => id,
-    fun _ e n => n e, ⟨true,trivial,by decide⟩,false,rfl,trivial⟩
+/-- To Elisabeth, September 1646. Acquiring a reputation for fidelity
+    presupposes an occasion of costly performance. The law of nations
+    releases the prince where performance would ruin him altogether. -/
+theorem allies {T : Type} (earns loss ruin obliged : T → Prop)
+    (cost : ∀ t, earns t → loss t)
+    (faith : ∀ t, ¬ ruin t → obliged t)
+    (release : ∀ t, ruin t → ¬ obliged t) :
+    (∀ t, earns t → ¬ ruin t → loss t ∧ obliged t) ∧
+    (∀ t, ruin t → ¬ obliged t) :=
+  ⟨fun t reputation safe => ⟨cost t reputation, faith t safe⟩, release⟩
 
 /-- November 1646. Keep exactly one favourable testimony and heard
     outcome fixed as the number of silent failures grows without bound. -/

@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 
 from check_corpus import ROOT, require
+from revisions import check_reading
 from commentary import entries, notes
 from system_readings import study
 
@@ -77,7 +78,9 @@ def sample(dest=None):
             t = r["reviews"]["AB".index(group)]
             require(t["number"] == n and t["verdict"] in LABEL and t["reason"].strip(), n)
             form, _, _, author, file = current(r["id"])
-            require((form, author, file) == (r["formula"], r["author"], r["source"]), n)
+            require((author, file) == (r["author"], r["source"]), n)
+            k = r["id"]
+            check_reading(k, r["formula"], form, k if k.startswith("Read.") else entries()[k]["name"])
             require(r["definitions"] == digest("glossary", file)[:7], n)
             if r["switch"]:
                 require(r["switch"] in expected and r["changed"] == study()[1][r["id"]]["altered"], n)

@@ -17,7 +17,7 @@
 | **[黑格尔　意识的经验、思想的规定和自由的制度](Hegel.md)**<br>《精神现象学》中意识的经验，《逻辑学》中思想规定的发展，《全书》的自然与精神哲学，以及《法哲学原理》的伦理生活。 | [25 项](parallel/Hegel.md) | [精神现象学](../notes/entries/04-PhG.md) · [哲学科学全书](../notes/entries/05-Enz.md) · [法哲学原理](../notes/entries/06-GPR.md) · [逻辑学](../notes/entries/07-WdL.md)（1047 条）<br>[原典与补证](../notes/HegelStudy.md) |
 | **[马克思　劳动、所有权和人们改变生活条件的能力](Marx.md)**<br>从异化劳动、实践和社会关系的历史形成，进入《资本论》各卷关于商品形式、剩余价值、周转、信用和地租的论证。 | [32 项](parallel/Marx.md) | [49 条](../notes/entries/22-Marx.md)<br>[原典与补证](../notes/MarxStudy.md) |
 | **[弗雷格　证明的书写、数的对象性与指称](Frege.md)**<br>《概念文字》的推演，数与概念，涵义与指称，外延的矛盾、判断和晚年的几何草稿。 | [34 项](parallel/Frege.md) | [571 条](../notes/entries/08-Frege.md)<br>[原典与补证](../notes/FregeStudy.md) |
-| **[胡塞尔　从数和意义的同一到生活世界的构成](Husserl.md)**<br>数概念的形成、表达与意义、知觉和时间意识。身体、他人和共同世界的构成，生活世界与历史。 | [29 项](parallel/Husserl.md) | [23 条](../notes/entries/21-Husserl.md)<br>[原典与补证](../notes/Husserl.md) |
+| **[胡塞尔　数和意义、判断的形成与生活世界](Husserl.md)**<br>数概念的形成、表达与意义、知觉和时间意识。身体、他人和共同世界的构成，生活世界与历史。 | [29 项](parallel/Husserl.md) | [23 条](../notes/entries/21-Husserl.md)<br>[原典与补证](../notes/Husserl.md) |
 | **[罗素　关系、次序与经验知识的构成](Russell.md)**<br>几何、关系、数、摹状词与类型。亲知、信念和物理知识，以及社会生活中的权力。 | [37 项](parallel/Russell.md) | [528 条](../notes/entries/09-Russell.md)<br>[原典与补证](../notes/RussellOrder.md) |
 | **[维特根斯坦　图像、语法与判断的实践](Wittgenstein.md)**<br>《逻辑哲学论》的图像与命题运算，后来著作中语法、遵守规则、感觉表达、看出形象、颜色与确信的讨论。 | [34 项](parallel/Wittgenstein.md) | [309 条](../notes/entries/10-Wittgenstein.md)<br>[原典与补证](../notes/WittgensteinStudy.md) |
 | **[卡尔纳普　概念的构造、科学语言与归纳逻辑](Carnap.md)**<br>空间和经验概念的构造，句法、宽容原则、内涵与语言框架，以及确证度与归纳方法。 | [40 项](parallel/Carnap.md) | [348 条](../notes/entries/11-Carnap.md)<br>[原典与补证](../notes/CarnapExamples.md) |

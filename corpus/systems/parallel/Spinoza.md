@@ -198,7 +198,7 @@
 
 **范围**　证明所举的例子中每一物连续存在到自己的终点，公式本身还容许中间有空档。全族没有统一上限与某物本质中没有规定其消亡期限有别。外因的作用和第五部所说的永恒都须另查。
 
-**试改**　把每个时刻都有一物在，改成有一物在所有时刻都在。
+**编者另设的条件检验**　把每个时刻都有一物在，改成有一物在所有时刻都在。
 
 ~~~lean
 ∃ L : Nat → Nat → Prop, (∃ x, ∀ n, L x n) ∧ (∀ x, L x 0 ∧ ∃ t, ∀ n, t ≤ n → ¬ L x n) ∧ ¬ ∃ x, ∀ n, L x n
@@ -302,7 +302,7 @@
 
 **范围**　先检查能否少改字面、优先尝试这一处的规则已写进 compareTexts。证明没有独立裁定希伯来文词义，也没有给整部经书规定同一套消歧法。
 
-**试改**　将两边都找不到别的读法才悬置，改成只要有一边找不到就悬置。
+**编者另设的条件检验**　将两边都找不到别的读法才悬置，改成只要有一边找不到就悬置。
 
 ~~~lean
 (∀ b, compareTexts true true b = Decision.rereadFire) ∧ compareTexts true false true = Decision.rereadOthers ∧ (∀ c a b, compareTexts c a b = Decision.suspend ↔ c = true ∧ (a = false ∨ b = false))

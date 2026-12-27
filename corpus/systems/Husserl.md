@@ -1,110 +1,166 @@
-# 胡塞尔　从数和意义的同一到生活世界的构成
+# 胡塞尔　数和意义、判断的形成与生活世界
 
 [《逻辑研究》《观念》与时间讲座的德文影印本](../../catalog/SOURCES.md#edmund-husserl) · [分章命题表](../../catalog/texts/Husserl.md) · [分章证明](../chapters/Husserl.lean) · [逐项对读与反例](parallel/Husserl.md)
 
-“我睁开眼睛，又有了那次知觉。那次知觉？”在[《观念》第一卷 §41，1913 年版第 73–74 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=87>)，胡塞尔讲自己绕着桌子走，闭眼，再睁眼。写到这里，他停下来，重新斟酌那个定冠词。和刚才相同的只有桌子（*Nur der Tisch ist derselbe*）。前后是数目有别的两次知觉。原句后半接着交代，桌子被意识为同一张，依靠的是将新知觉与记忆连在一起的综合。
+胡塞尔绕着桌子走，位置变了，眼前桌子的样子也一直在变。他闭上眼睛，别的感官同桌子也没有接触。接下来是[《观念》第一卷 §41，1913 年版第 73–75 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=87>)里的一句自我纠正。
 
-[HUS-019](../../catalog/texts/Husserl.md#hus-019) 把综合的成果记为两次知觉所指相同，同时保留活动在数目上的差别。怎样把记忆同新知觉联系起来，仍须在体验中说明。若绕着桌子继续走，同一种颜色在光照变化中又有不同的显现方式。[HUS-020](../../catalog/texts/Husserl.md#hus-020) 表明单凭所指无法决定一次显现的具体样子。怎样的变化能被经验为同一种颜色，还得在变化连续进行时考察。
+「我睁开眼睛，又有了那次知觉。那次知觉？」
 
-## 最后数到的那个苹果
+胡塞尔在第二句「那次知觉？」（*Die Wahrnehmung?*）里特意把定冠词 *die* 印得醒目。重新出现的知觉，怎么也不会是先前那一次。「相同的只有桌子」（*Nur der Tisch ist derselbe*）。后半句交代了我怎样把它认作同一张。记忆和新的知觉联结在一起，桌子就在这次综合中被意识为原来的桌子。[HUS-019](../../catalog/texts/Husserl.md#hus-019) 记下了这个结果，知觉有两次，我在其中认作同一的桌子只有一张。
 
-1891 年[《算术哲学》第一部附录](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=212>) 把「这些苹果的数目是四」同「在某种排法里最后数到的是第四个」并列。调换两个苹果的次序，最后一个已经换了，还是这四个苹果。[HUS-003](../../catalog/texts/Husserl.md#hus-003) 让每个苹果都有名字，核对两份实记的次序。这样既查得出各次的末项，又能逐个核对两列所含的苹果。
+§41 要辨明哪些东西实在地组成了一次知觉体验。胡塞尔称它们为体验的实项成分。绕着桌子走，即便一直看着桌面上同一片颜色，眼前的色调也在逐渐过渡。桌面这片颜色有它在空间里的位置，和桌面一样可以保持原样。随我走动而流变的色彩感觉则属于我的体验。把[同一片颜色的不同显现](../../catalog/texts/Husserl.md#hus-020)逐一分开，还可以沿两条线索继续看。那片颜色怎样在显现的过渡中不断得到确认，刚才的看又怎样在我继续看的时候退成刚刚过去的经历。
 
-早在[1887 年《论数的概念》](<https://freidok.uni-freiburg.de/files/5870/J0WOc0RQw7a-b8b4/Husserl_Ueber_den_Begriff_der_Zahl.pdf#page=29>)，胡塞尔已把注意力放在集合起来的活动上。先看这件，再看那件，单有先后还不足以说把它们作为一多来把握。总括的联结可以把性质很不同的项一同收入关注。换次序时，哪一项先看见、哪一项由刚才保留下来都会变，谈同一个集体时却能撇开这些差异。[HUS-001](../../catalog/texts/Husserl.md#hus-001) 以重排两次恰好复原为条件，保证每个旧成员在新列中仍能找到。再比较两堆的数量，[第六章](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=126>) 要求每一步都另找一个，最后另一边也不剩一个。[HUS-002](../../catalog/texts/Husserl.md#hus-002) 把配对反过来查，后两条要求合起来，正好让对面每一项都能找到唯一的对应者。
+## 数目、序数与计数时用的记号
 
-大数却很少这样一项项同时在场。我们甚至可以凭记号算出一个数，再经由所得记号去认取它。第二部追究这种间接的、象征的表象有何根据。[第十三章第 291、309 页](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=325>) 把按记号的规则作变换同在数和数的关系上作运算并排。[carry](arguments/Husserl.lean#L18) 从个位写起，遇到的数字是九就置零并向高位进一，遇到别的数字就原位加一，越出最高位便新写一个一。对任意长的合法数字串，这样操作仍得合法数字，而解释所得的数也恰好加一。把数交给记号代办，理由之一在于这两条路可以逐步核对。证明开头已经用了自然数。「一个」「又一个」和「一共几个」这些概念的来源还须回到早先的总括活动。
+[1887 年《论数的概念》](<https://freidok.uni-freiburg.de/files/5870/J0WOc0RQw7a-b8b4/Husserl_Ueber_den_Begriff_der_Zahl.pdf#page=29>)里，胡塞尔指出，听见一声接一声的敲击，我们未必就把这几声合在一起想了。即便有意把它们逐一收在一起，等到最后一项出现，先前的几项也已变了样。依次从 A 数到 F，或许只有 F 还是感觉直接给出的，先前的几项只凭变了样的表象留在意识里。要合起来想，最后还得让这些表象一同在场。
+
+把次序倒过来，从 F 数到 A，留到最后还由感觉给出的是 A。整个过程换了样子，合起来想的仍是 A、B、C、D、E、F。我们没有把「刚过去的 E」「更早过去的 D」这些时间规定一并算进去。胡塞尔在这里分开了形成集合表象的心理过程和这一表象的逻辑内容。[把次序倒过来再复原](../../catalog/texts/Husserl.md#hus-001)，可以核对原先各项在改排后都还找得到。
+
+1891 年[《算术哲学》第一部附录，第 195–198 页](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=212>)讨论亥姆霍兹的定义。逐一给每个成员配上从一开始的数号，亥姆霍兹把最后用到的数号称为这组东西的数目。照这个定义，不漏不重地换个次序数，末了仍用到同一个数号，就成了一条必须证明的定理。
+
+若把数号解作「第一」「第二」这样的序数，胡塞尔便请我们听听「这些苹果的数目是四」这句话。我说的是有一个、一个、一个、又一个苹果。无论怎么排列，哪一只最后被叫作「第四个」都不在这句话的意思里。[给四个苹果分别起名，调换首尾](../../catalog/texts/Husserl.md#hus-003)，末位换了一只苹果，两次用到的最后一个数号却都是四。
+
+这个定义何以能说中数数时的情形，胡塞尔接着用了两页来解释。平常我们照念惯了的次序，把一个个数词配给眼前的东西，并不每念一个就重想一次它的含义。数完才把最后念出的那个词当作所求数目的名称。于是数词在计数中所起的作用，很容易被当作了数目本身。
+
+[《算术哲学》第六章](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=126>)在比较两个集合时先要求，在一边取出一项，就在另一边新找一项相等的。只比数目，每件东西都只算一个，彼此作为单位已经相等。因而可以径直逐一配对，最后两边都没有剩下的。[把配对反过来查](../../catalog/texts/Husserl.md#hus-002)，每一项都应当能查到唯一的来处。
+
+[第 113–114 页](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=129>)又推举了另一种办法。两堆分开数，往往更快、更稳妥，还知道两边各有几个。能够一一配对，是胡塞尔承认的等数的必要充分判据。可是我数过两堆，已经知道它们一样多，却未必想到两边还能逐一配对。这也就说明了为什么这个判据还没有给出「一样多」的词义。
+
+大数很少能像这几个苹果一样逐项摆在面前。我们却能从一串数字算出另一串，再由它认取所得的数。《算术哲学》第二部就要说明这种象征表象和借助它的运算有什么根据。[第十三章第 291 页](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=307>)把说明一种算法同实际使用它分开。说明时须弄清楚的数的关系，熟练运算时可以省去重想。到[第 309 页](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=325>)，胡塞尔要求按规则从记号取得记号，同数和数的关系严格相应。
+
+拿[十进制加一的进位](arguments/Husserl.lean#L18)来试。由个位起，遇九置零，向高位进一，遇到小于九的数字就在原位加一。若一路都是九，再在最高位前添一个一。对任意有限串合法的十进制数字，这样改写仍得合法数字，按位读出的数也恰好增加一。这一步核对要先懂得一串记号表示哪个数，也要先有数的加法。
 
 ## 计算装置的因果规律与逻辑根据
 
-[《逻辑研究》第一卷第二版第 68 页](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=90>) 又有一台计算机。机械装置依自然因果弹出数字，弹出的数字可恰好满足算术命题对它们的意义所要求的关系。说明机械部件怎样转动要诉诸物理定律，说明所得的数按其意义为何合乎算术则要诉诸算术原理。胡塞尔把这项区别用于判断活动。即使思想进程每次都合逻辑，支配心理事实发生的因果规律和判断内容须符合的逻辑法则，仍各有其所说明的东西。
+[《逻辑研究》第一卷第二版第 68 页](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=90>)写到一台计算机。机械装置依因果规律带动各个部件，机器弹出一串数字。把这些记号作为数字来读，恰能满足算术原理所说的关系。要说明部件怎么动，得用物理定律。要说明所得的数为何算得对，得看数之间的关系。胡塞尔随即把这项区别用于判断。即使一连串念头的发生每次都合乎逻辑，支配心理事实发生的因果规律、判断内容应当遵循的逻辑法则，所说明的事情也各有不同。
 
-第一卷 1900 年问世，和《算术哲学》的关系可以由这个例子细看。早书确实追问概念出自怎样的心理活动，也明文提出怎样说明记号操作在逻辑上可靠。后来坚决反对从人通常怎样思维导出真理如何有效，没有撤销研究人如何把握真理的任务。第二卷有那么多页逐项检查思维的体验，正因为要给后一项任务找出适当的研究方式。为便于同已录公式核对，以下引第一卷和第二卷前五项研究用 1913 年修订本，第六研究用 1921 年本。修订本关于自我和现象学立场的改动，不宜都算到 1901 年的初版头上。
+《逻辑研究》第一卷初版于 1900 年。回看《算术哲学》，那时胡塞尔既研究数概念出自怎样的心理活动，也已在追问记号操作的逻辑根据。到《逻辑研究》，他集中批评从人通常怎样思维推论真理何以有效的做法。人实际怎样理解一句话、看出一句话说得对，仍须细查思维的体验。第二卷六项研究有很大一部分用在这里。
 
-逻辑用于指导判断时还会出现规范性的要求。[《导论》§14](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=63>) 举「战士应当勇敢」。先规定何者算好战士，说不勇敢就够不上这个评价，才有相应的要求。否认某项要求和禁止那件事又有距离。拿好例中可有可无的一项性质来试，[norm](arguments/Husserl.lean#L39) 让好例里既有具备的也有不具备的，因而既不能要求人人具备也不能要求人人不具备。这里刻意没拿勇敢作那项可有可无的性质。
+下文引第一卷和第二卷前五项研究用 1913 年修订本，第六研究用 1921 年本。第五研究谈纯粹自我时，正文和修订时的脚注还保留着两次不同的判断。
 
-[HUS-004](../../catalog/texts/Husserl.md#hus-004) 再检验「应当」和「不应当」的排斥。若只在恰好存在的好战士中量化，当没有这种人时，「每个好战士都有」和「每个好战士都没有」对任何性质竟能一起成立。把评价所许的可能个案列入范围能躲开这个困难，但这一步怎样给出可能个案、评价有没有根据，还要另查。
+[《导论》§14，第 40–44 页](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=63>)要从指导判断和行动的规范中分辨出可单独研究的理论内容。「战士应当勇敢」凭的是一种一般的评价。照这种评价，不勇敢便算不上好战士。勇敢在这里是必要条件。某种性质单独具备是否已经足以使他成为好战士，胡塞尔接着另列一种判断。先弄清某种评价以哪些条件为必要、以哪些条件为充分，就能抽出一批有关这些条件的命题来研究。
 
-[《导论》§36，第 117–119 页](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=139>)讨论把真理系于物种构造的说法。胡塞尔承认「对人类的真理」可以指人类所能认识的那些真理。物种的构造可以影响这个范围。若说判断内容相同，「真」「假」也照常使用，而同一内容对这个物种真、对另一个物种假，他认为这就违反了这些词的意义。[HUS-005](../../catalog/texts/Husserl.md#hus-005) 把主张试写成按物种分列的真值表。能去掉物种一列、仍保留全部真值，恰以逐命题在各物种处同值为条件。
+否认一项要求，也还没有作出一项禁止。另取好例中有的具备、有的不具备的一项性质。在这种评价下，它既[不必具备，也可以具备](arguments/Husserl.lean#L39)。
 
-[species](arguments/Husserl.lean#L154) 把所记录的关系改成「承认」。两方各有一张承认表，同一项读数不同。擦去表头那个主体，还让一份表的每个答案与两方各自原有的答案完全相合，办不到。若把主体留在关系里，甲承认、乙不承认不会使乙自己陷入矛盾。《导论》第 118 页还特意指出，人类自身的心理活动也会违反逻辑法则。判断的事实与所判内容的有效性之分，在这里重新出现。对读[麦克法兰第 4 章](MacFarlane.md)时还需留意，他在定义真值时另列了评估语境，语境这一参数的作用要连同使用语境所固定的内容来查。
+胡塞尔一面说「应当」与「不应当」互相排斥，一面又说两者都不包含相应的存在断言。[把要求译成关于好例的全称句](../../catalog/texts/Husserl.md#hus-004)时会碰上一个细节。现实中若恰好一个好战士也没有，「每个现实中的好战士都具备」和「每个现实中的好战士都不具备」就能同时成立。要用好例来检验互斥，得能在评价所容许的范围里举出一例。这是全称句这种写法带进来的条件。
 
-## 表达、种属、部分与意向的充实
+[《导论》§36，第 117–119 页](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=139>)转向物种的构造。「对人类的真理」可以指人类所能认识的那些真理。我们的构造会限制所能认识的范围。胡塞尔批评的是另一种主张，同一判断内容，依照一类生物的构造对它们应当算真，依照另一类生物的构造对后者却应当算假。如果「真」「假」仍照通常的意义来用，胡塞尔认为这已经违背了这些词的意义。说有些生物的判断过程时而不合逻辑，倒不难理解，我们人自己就会这样。
 
-第一研究从记号的使用说起。听见别人说话，我凭声音获知对方正在判断、询问或盼望，同时我也理解所说的事。[§§7–8](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=46>) 考察默想时表达仍保留的意义，由此把昭示说话者体验的作用同表达的意义分开。到[§12](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=58>)，「耶拿的胜利者」和「滑铁卢的败将」所指都是拿破仑，意义各异。反过来，「一匹马」用于布塞法洛斯和车前这匹马，意义保持，具体关涉发生变化。[HUS-006](../../catalog/texts/Husserl.md#hus-006) 分别用这两对用例，说明单凭所指不能恢复意义，单凭意义也未必认得出这次说的是哪一匹马。
+[把真值按物种分列](../../catalog/texts/Husserl.md#hus-005)，可以查出消去这一栏的条件。每一命题都须在各物种处同值，才能省去物种而保全每次的答案。若所记的是[各自有没有承认这一命题](arguments/Husserl.lean#L160)，有分歧时当然得保留判断者。这时所说的还是判断活动的事实。
 
-[第一研究 §26](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=93>)谈到一张不知谁写的纸。纸上的「我」还看得出是词，知晓通常由说者指向自己，却不能由此认出这一次所说的这个人。把「我很高兴」改成「此刻那个自称的说者很高兴」，胡塞尔也不肯承认这只是句法不习惯。给出词的一般职能，距给出这次话的意义还有一层。[letterI](arguments/Husserl.lean#L164) 用同样字样和两个书写者，否决单由字样恢复说者。让程序再读一份写明作者的场合记录，它就能答出人名。这个进步离听话时理解对方怎样指自己还有一段路。
+[第 119 页](<https://freidok.uni-freiburg.de/files/6096/_BrxMZpVxEzxmst1/Husserl_Logische_Untersuchungen_1_1913.pdf#page=141>)把前面计算机的例子推进一步。物种有怎样的构造，本身是个事实。由这种构造和有关的自然规律，可以说明我为什么在某时作出「2 × 2 ＝ 4」的判断。这次判断有它发生的时刻，「2 × 2 ＝ 4」的真却没有随这次判断的发生才开始。就连说一件昨天发生的事情，时间规定也是落在所说的那件事上。
 
-第二研究将注意力从两张红纸各自的红移到二者共有的那一种红。即使我借一小片颜色来想红本身，我这次注意的东西也可由那个单独的红转成它所属的种。列出许多相似的个例，仍要指出在何方面把它们认作相似。第三研究转向这些规定与整体的联系。颜色不能脱开某种广延，纸的一角却可以割下去。这两种「部分」独立的可能性不同。所谓奠基首先是某类内容按本质要求另一类内容同处一个更广的统一体。[第三研究 §14](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=273>) 把要求传到较大的整体时，[HUS-007](../../catalog/texts/Husserl.md#hus-007) 和 [HUS-008](../../catalog/texts/Husserl.md#hus-008) 分别检验相对独立的传递和改变参照整体的方向。单凭我能单独注意颜色，推不出颜色能作为无任何广延的东西独存。
+## 表达的意义、种属和部分
 
-部分对整体的需要也见于表达。「而且」在句子里有功用，孤零零说它，期待的意义组合却没有出现。第四研究由独立和不独立的意义追究组合的法则。[§12](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=337>) 坚持圆的方形仍组成一个可理解的意义，只是这样的对象不可能成立。这同几个词根本组不成一个意义有别。第五研究再把意指同一件事的方式分开。判断、询问、希望有所不同，可以对准相近的事态。对象以何种规定被意指和怎样对它采取立场，各自有变动的余地。第六研究追问空指、见到所指、同一性的认取以及期待落空之间的接合。
+第一研究从记号在交谈中的使用说起。听见别人说话，我凭声音知道对方正在判断、询问或盼望，同时也听懂他说的事。[§§7–8](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=46>)转到默想，表达在这里仍有意义，说话时用来昭示自己体验的作用却可以消失。
 
-## 园中一只乌鸫
+[§12](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=58>)把「耶拿的胜利者」和「滑铁卢的败将」并列。两个名称意义不同，同指拿破仑。再听两句判断，「布塞法洛斯是一匹马」，「这匹拉车的马是一匹马」。用「一匹马」来规定两匹不同的马，这一说法保留着同一意义。胡塞尔随即说明，通名有一个可适用的范围，所以能这样改换具体所指。[把两对用法放在一起](../../catalog/texts/Husserl.md#hus-006)，可以把每一次表达的意义和它在这一次所关涉的对象分别标出来。
 
-[《逻辑研究》第六研究 §4，第二版第 14–16 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=27>) 记下另一种变换。我往花园里看，说“一只乌鸫飞起来了”。保持这次知觉，还可以说“这是黑的”或“这只黑色动物飞起来了”。听者只听见我的话也能理解它。这里特意保持同一次知觉，才看得出语句的意义如何还要靠表达活动来确定。若只让两个人看见同一只鸟，根据桌子的例子，他们的知觉本就可能有别。[乌鸫的推导](../chapters/Husserl.lean#L238) 因而把同一次知觉作为共同输入，把听者未有相应知觉单列为另一条件。
+[第一研究 §26](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=93>)里，一张不知道谁写的纸上有个「我」。我认得这是用来自称的词，却还不能从这个字认出写者。[把同样的字留在两位写者的纸上](arguments/Husserl.lean#L170)，要逐一说出所指的人，便得另外知道各自是谁写的。
 
-第五研究 §11 举出想及朱庇特的例子。即使没有这位神，表象朱庇特这件事仍然发生。[1913 年修订本第 373 页](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=384>) 还指出，逐一分析这一体验的实项成分，也找不到一个缩在体验里的朱庇特。[HUS-009](../../catalog/texts/Husserl.md#hus-009) 只取第一个判断，检验每个意向活动都能配给一个实际对象的设想。第二个判断又防止我们把配给失败当成改去心里寻找同一对象的理由。
+当面听见「我」时，听者从这个词领会到说者在指自己，由这层提示认出所说的恰是眼前这位。胡塞尔把这两层分别叫作指示的意义和被指示的意义。后者随说者而变。因而把「我很高兴」改成「此刻自称的那位说者很高兴」，虽能说出这个词的一般职能，原来那句话的具体意义却变了。
 
-[第六研究 §§40–45](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=143>) 把问题压到「这张纸是白的」。纸能看见，白能在纸上看到。让人再找一个像白那样占据纸面一角的「是」，找不到。可我们确能从看纸，转到看出这张纸是白的。胡塞尔为这种奠基于较简单活动、又把事态本身给出的活动扩展了直观一词的用法，称为范畴直观。这里有两重约束。一个语法上合格的「是」并不保证有相应事态。一个事态能被给出，也不要求连系词另有一块颜色来对应。
+第二研究由两张红纸各自的红转向二者共有的那一种红。只借一小片颜色，我就可以把目光从这一个红转向它所属的种。即使列出许多彼此相似的个例，还须指出是在什么方面认出了它们相似。
 
-[第六研究 §§38–39](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=135>)在最严格的充实问题上，把读者可能都叫作「真理」的几件事挨个摆出。先从对象这头看，所意指的和亲自给出的正是同一件，二者的完全符合在明见中被经历。换到活动一边，可以看见这次经验体现了一种理想的完全适合关系。再单看给出充实的一侧，对象作为使意向得实的东西，也会被叫作真。最后从意向看，便是它指得对、判断得对。说真理具有理想性，不能抹去人在这一次看见和认取中如何获得明见。把人这一刻觉得笃定取作真理，同样漏掉了这些环节。
+第三研究转向这些规定与整体的联系。纸的一角可以割下去，颜色却不能脱开一切广延而单独存在。某一类内容按其本质要求另一类内容一起处在一个较广的统一体中，胡塞尔称这种关系为奠基。
 
-[cover](arguments/Husserl.lean#L196) 借两张表看[第 121 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=134>)对充分显现的限定。只就原来意指的内容来判断是否充分。前一张只写正面白，后一张填正面白、背面灰。前一张的要求已全部满足，把背面换成黄仍能满足。要从这种相合直接推出两表逐处一致，需要补足未规定的地方。表格比较甚至还没问白是凭文字许诺，还是此时亲自见到。拿两份碰巧逐字相同的清单去代表明见，缺了充实的一侧。
+[第三研究 §14，第 262–263 页](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=273>)让我们单取一片显现出来的广延来考察。其中的一小片相对于整片可以独立。把受感性性质充实的广延作为具体整体取来，广延本身却还要靠使它得到充实的东西来补足。一个部分[相对于另一个独立部分已经独立](../../catalog/texts/Husserl.md#hus-007)，这种独立可以逐层传到整体。若某部分在小整体内已有它必需的补足，那份补足在更大的整体内也还在。[反过来把范围缩小](../../catalog/texts/Husserl.md#hus-008)，所需的补足就可能恰好落在范围以外。
+
+第四研究还在表达中区分能独立的意义和须由别的意义补足的成分。「而且」要连起别的词句，它自己怎样参加组合也有一定的法则。[§12，第 326 页](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=337>)把「一个圆的四边形」同「一个圆的或者」摆在一起。前几个词能合成一个意义，所说的东西却不可能有。后几个词连这样的一个意义也没有组成。
+
+第五研究把由表达朝向一个对象的活动本身分开考察。谈到一件事，可以断定它发生了，询问它是否发生，或盼望它发生。意指什么、以哪些规定来意指，同对它采取怎样的立场可以分别变化。
+
+## 从意向的对象到表达的意义
+
+第五研究 §11 举出朱庇特。即使没有这位神，我表象朱庇特这件事仍然发生。[1913 年修订本第 373 页](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=384>)还说，把这一体验的实项成分一一分析，也找不到一个缩在体验里的朱庇特。说这次表象有它朝向的对象，已经说明我在想谁。[这位神是否存在](../../catalog/texts/Husserl.md#hus-009)又须另论。
+
+[第六研究 §4，第二版第 14–16 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=27>)从一句知觉陈述追问，哪一个活动担负着这句话的意义？我望着花园，说「一只乌鸫飞起来了」。凭眼下这次知觉，还可以说「这是黑的」，或「这只黑色动物飞起来了」。换个位置看，知觉变了，原话却可以保持原意。胡塞尔接着替一种解释留了余地。也许同看这只鸟的多次知觉有什么共同的成分，意义就在其中。
+
+于是胡塞尔把听者也引了进来。听者无须朝花园看一眼，就能听懂这句话，相信我说的，还能作出同一判断。[乌鸫一例的推导](../chapters/Husserl.lean#L238)分别记下了我凭这一次知觉能说的几句话，以及听者没有看见这件事却懂得我说了什么。两处合看，才看得出在语音与知觉之间还要分出赋予话语以意义的表达活动。
+
+到[§5，第 17–19 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=30>)，胡塞尔把「一只」换成「这只」。我要指明这只鸟，得靠眼前的知觉。其实就连说「一只乌鸫飞起来了」，说的也是此时此地的一件事。听者若熟悉花园，可以把鸟飞起来的情形想象在那个地方。胡塞尔又指着面前的纸说「这个」。知觉使指示有了确定的方向，以知觉为根据、顺着这个方向指明眼前这件东西的活动，才担负着这次用词的意义。
+
+[第六研究 §§40–45](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=143>)让我们先看「这张白纸」，再说「这张纸是白的」。纸能看见，白也在纸上看得见。从认出这张纸到看出白是这张纸的规定，所把握的已经是一个事态。再在纸面找一片颜色来对应那个「是」，就会错过这一层活动。胡塞尔把直观一词扩展到这种以较简单的活动为基础、又让事态自身显现的活动，称之为范畴直观。
+
+知觉给表达以确定的方向，还能使它先前只凭字词意指的东西亲自呈现。这后一种关系叫作充实。[第六研究 §38，第 121 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=134>)限定，谈充分显现要就意向原先怎样意指对象来说。假定我只说纸的正面是白的，[把纸的两面分别记下](arguments/Husserl.lean#L202)，背面记作灰色或黄色，所得的两份记录虽有出入，正面所记的白都能满足原要求。至于白究竟是由别人告诉我的，还是我亲眼看见的，要到记录形成的活动里去看。
+
+[§39，第 122–124 页](<https://freidok.uni-freiburg.de/files/6158/qKt37Hjm98ZK_G98/Husserl_Logische_Untersuchungen_22_1921.pdf#page=135>)从这次明见中分出「真理」的几种用法。所意指的同亲自给出的完全符合，这是从对象一面说的。看两种活动在这次重合中体现的理想关系，可以说到完全相合本身。单从给予充实的一面看，使原来意向得以实现的对象也可以叫作真的。从起初的意向看，便是它指得对，判断得对。
+
+接下来胡塞尔特别叮嘱把两层符合分清。看出纸是白的时，我断定白是纸的规定。所说的同眼前亲见的事态恰好相合，这层符合也在明见中被经历了。要把后一层符合本身说出来，目光还须再转一次，它才成为另一判断的题材。「这张纸是白的」里面那个「是」，还没有把整句话的真说出来。
 
 ## 本质直观和「一切原则之原则」
 
-1910–1911 年[《哲学作为严格的科学》末段](<https://archive.org/details/logoszeitschrift1910/page/n348/mode/1up>) 指出，近代数理科学所做的大量间接推演容易使人低估直接把握的价值。他把现象学的本质把握看成一项广阔的研究，可以省去间接的符号化、数学化和整套推论证明的装置，仍取得极严格的认识。[HUS-017](../../catalog/texts/Husserl.md#hus-017) 从确有这类认识的前提出发，说明凡严格认识必备的条件，都能在未经推论证明的本质把握中得到满足。这里仍需由具体研究说明哪次把握符合前提。
+《哲学作为严格的科学》刊于《逻各斯》1910–1911 年卷。第 300 页先考察以自然科学的方法研究意识时用到了哪些前提。实验研究感官怎样受刺激、记忆怎样衰退，已经用到了自然界中的物体、从事认识的人及其种种能力。如今要说明自然怎样成为认识的对象，再凭这些研究的结论来奠定整个自然认识的根据，便已经用上了所要说明的东西。
 
-《哲学作为严格的科学》前面分别考察了自然主义和历史主义。把意识当作自然事件，能研究记忆为什么衰退、感受如何受刺激影响，却总已把实验物、他人和客观时间当作可以共同确认的东西来使用。若现在要弄清对象性怎样对认识者有效，拿这门科学的成立作全部答复便会循环。从一个时代的精神和需要了解一种哲学何以流行，也还有同一困难。判断它提出的问题是否成立、理由能否支持主张，不能靠确定它属于哪个时代来代替。
+第 326–327 页讨论历史研究时，胡塞尔举了一种历史评价。走进过去的思想世界，按照当时所能凭借的知识来衡量，可以看出某项成就多么了不起。今天一个中学生也许已能解出当年的难题。反过来，要指出过去一种哲学的论证错在何处，我们自己也须提出哲学上的理由。
 
-1913 年《观念》第一卷把研究任务分得更细。[§4](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=26>) 允许用自由想象给出个例来察看本质。给定一张真的桌子和想象一张桌子，研究「如何可能有一个具有多个未见侧面的空间物」时都可能有用。[§§27–30](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=66>) 还要指出，在日常看桌子和使用它时，我通常不先作一句「有一个世界」的判断。这个世界连同别人的存在、我的身体、眼下不注意的环境早已在那里有效。由个别事实转向可能本质，和改变这一整个世界之有效性在探究中的用法，是两个可以分别说明的改变。
+写到[第 341 页](<https://archive.org/details/logoszeitschrift1910/page/n348/mode/1up>)，他提醒读者，近代数理科学大量采用间接的推演，很容易使人低估直接把握的价值。本质可以亲自呈现，现象学就在这个范围内谋求严格的认识。[以这种认识确有实例为前提](../../catalog/texts/Husserl.md#hus-017)，一切严格认识都少不了的条件，也就要能在不经符号演算和间接证明的把握中得到满足。
 
-[§13，第 26–27 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=40>)区别一般化与形式化。红归于感性性质，三角形归于空间形状。沿着内容从这一个红色深浅到红、到颜色，是在同类中取一般。三角形和红却还都可以写成「某物」，谈它们与自身同一，或给它们配置谓词。此时在形式里给对象留空，换上不同材料。把那空位称为颜色和形状所共有的最高种属，就把两项工作混起来了。[genus](arguments/Husserl.lean#L223) 试着在同一个类型里同时容纳红、蓝、三角形、圆。「是这四者之一」收尽四项，三角形与颜色也由此可占同一变量的位置。从红上升到颜色时还保留着感性性质这一类内容，放入同一变量则毋须这种内容上的共同性。
+1913 年《观念》第一卷[§4](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=26>)给了自由想象一个明确的用处。要察看空间物怎样经由侧面的显现而被知觉，可以拿眼前一张真的桌子作例子，也可以想象一张桌子。现在要看的是这样的知觉依其本质须具备什么，桌子碰巧在不在这里已无关紧要。
+
+[§13，第 26–27 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=40>)又分开一般化和形式化。由某一种深浅的红上升到红、到颜色，较一般的规定已经含在较特殊的本质里。红归于感性性质，三角形归于空间形状。现在把红和三角形都算作「某物」，可以用[同一个变量](arguments/Husserl.lean#L229)指称其中任一项。「对象一般」在这里是容许不同内容填入的空形式。「某物」并不像颜色包含在红里那样包含在三角形和红里，因而也说不上是它们共同的最高种属。从空间转到欧几里得流形，胡塞尔也把这一步算作形式化。
 
 ## 悬搁世界的总设定与描述所见
 
-《观念》第一卷 §32 指出，一律悬搁便没有判断可按原样使用。胡塞尔把这项操作限定于自然态度的总设定及它所涵盖的范围。[HUS-011](../../catalog/texts/Husserl.md#hus-011) 把对外部世界的肯定和否定一同置于停用范围。要使对知觉的描述依旧可用，还得说明这份描述从什么意义上置身于该范围之外（[HUS-022](../../catalog/texts/Husserl.md#hus-022)）。在 [§§88–89，第 183–184 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=197>)，说“这棵开花的苹果树”用词依旧，描述转向树在这次知觉中怎样显现。树能烧掉，这一知觉的意义无从烧掉。[HUS-012](../../catalog/texts/Husserl.md#hus-012) 依两者的燃烧条件有别，说明所说的树和知觉意义有别。
+[§24，第 43–44 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=57>)提出「一切原则之原则」。原初给予的直观把什么呈现给我们，我们就照它自身所给的样子接受它，同时[限于它给出的范围](../../catalog/texts/Husserl.md#hus-010)。看桌子时，我看见朝着我的这一面，又已经意指一张有背面的桌子。背面尚未亲见，我却已期待走过去会怎样看见它。这里须分清[当下的显现](../../catalog/texts/Husserl.md#hus-021)和随之敞开的[进一步察看的可能](../../catalog/texts/Husserl.md#hus-023)。
 
-[§24，第 43–44 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=57>) 主张接受原初直观所给予的东西，如其自身所给，同时限于所给的范围。[HUS-010](../../catalog/texts/Husserl.md#hus-010) 把后半句写作对主张内容的限制。在桌子这一例中，当前呈现的部分周围还有一个共同被意指的视域。我还没有直接看见桌子的背面，就已经期待着绕过去时它会怎样显现（[HUS-021](../../catalog/texts/Husserl.md#hus-021)、[HUS-023](../../catalog/texts/Husserl.md#hus-023)）。
+在日常生活中，桌子、身旁的人、我自己的身体，连同眼下根本没有留意的环境，早已作为现实世界在这里。我用桌子时无须先作出「有一个世界」的判断。[§§27–30](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=66>) 把这种平日一直在起作用的确信叫作自然态度的总设定。
 
-[§44，第 80 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>) 说到不断展现新的侧面，立刻在括号中添上“或转回时展现旧的侧面”。[两次换位的检验](ChapterTests.lean#L81) 允许随时转向眼下看不见的一面，转两次便回到原位。两次所见加起来，已经穷尽这个小模型的内容。可见每一回都能展露当下未见的一面，仍不足以刻画原段所说的无穷不充分性。尤其欠缺的是各种显现如何依一定样式连续过渡。
+[§32](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=70>) 要求把这个总设定和它所涵盖的一切都加上括号。若连一切可能的判断都一律停用，便连做研究的余地也没有了。胡塞尔把悬搁限定在这个范围里。研究时既[不凭世界存在这份确信作判断，也不改用相反的判断](../../catalog/texts/Husserl.md#hus-011)。我仍能回头看，在这次知觉中我怎样把某物当成真实在场的东西，怎样又对它起了怀疑。[这样的描述](../../catalog/texts/Husserl.md#hus-022)把原有的确信和怀疑当成了考察对象。
 
-§§85–90 在体验中区别感觉材料、使对象以某种方式被意指的活动和这活动所意指者如其所意指。拿树来说，在日照移动中变样的色彩材料，认取它为此树这一面的知觉活动，所见树在这次知觉中作为开着花的、此刻向我呈现的树，描述各落在不同处。常译作「意向作用」和「意向相关项」的 *noesis* 与 *noema* 由此成对出现。在燃烧的例子里，胡塞尔写出「物」「植物」「树」「开花」等带引号的词，说明还原之后怎样描述被知觉者。树仍是这次知觉所朝向的树，关于它显现为何物的描述同时保留了这次知觉特有的意义。
+[§§88–89，第 183–184 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=197>)仍说「这棵开花的苹果树」。还原以后，「物」「植物」「树」「开花」这些词都用得着，书里却给它们加上引号。它们现在照着树在这次知觉里显现的样子来描述它。[树可以烧掉，这次知觉的意义却无从烧掉](../../catalog/texts/Husserl.md#hus-012)。
 
-[§§130–132](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=283>)给这种描述再分层。树梢开着白花，背面还看不清，香气令人愉快，都是此刻被意指的树在不同活动中带着的规定。背面有某种颜色，至于哪种颜色，还没有确定。说它正清楚地在眼前、是在记忆中重新出现，又转入给予方式。再从这许多规定里抽出那个可以一直由不同谓词规定的「这一个」，便有纯 X。[pole](arguments/Husserl.lean#L266) 就此并读三对记录。第一对保留树的编号，同时变更花色和给予方式。第二对保留编号和花色，只把亲见换成回忆。第三对换了树，花色和给予方式仍旧。程序用一个编号替同一极留位置，实际再认这株树却不能靠先从树上读出那个编号。
+[§44，第 80–82 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=94>)写到事物不断显出新的侧面，立刻在括号中添上，转回去时也可以再显出旧的侧面。只考虑换位，[来回两次](ChapterTests.lean#L81)就足以走遍一个只有两面的例子。胡塞尔说的是，哪怕一直看了很久，又回到原先那一面，已经显现的周围仍留着一片有待进一步确定的地方。怎样继续看、会看见什么，又受先前所见的约束。他把这一层叫作「可进一步确定的未定性」的视域。
 
-[§49](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=105>) 甚至设想经验再也不能协调成一个世界。对事物的确认一再破裂，经历着破裂的意识仍有所经历。胡塞尔借此安排意识的绝对存在和实在之物依赖于可能的协调经验而有效的地位。§32 的悬搁先改变世界设定在研究中的用法，§49 又试图借经验可能失去协调这一设想，说明两种存在的依存关系。「构成」在这里涉及这些活动怎样使某物以某一意义对我有效。
+[§§85–90](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=185>)把苹果树的例子再拆细些。阳光移动，我眼前的色彩材料也跟着变。我一直把眼前所见认作这棵开花的树。让这些材料呈现出树来的知觉活动，同色彩材料都实在地组成这次体验。描述我所看见的树怎样开着花、怎样向着我显出这一面，描述的就是这次活动的意向相关项。胡塞尔用 *noesis* 指意向作用，用 *noema* 指对象如其在这种作用中被意指的样子。回看开头桌面颜色的例子，那片颜色仍在桌面原处，组成体验的感觉材料却随我走动而变化，分属这两种描述。
 
-## 一位挥手的女士和一张版画
+[§§130–132](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=283>)又在意向相关项上分层。沿用树的例子，我期待背面也有某种颜色，还未确定是哪一种。这叫作规定尚未确定。回想树梢的白花，白色这一规定可以很确定，花的样子在记忆里却只模糊地浮现。这一次变的是给予的清晰程度。
 
-[第五研究 §27，第 442–444 页](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=454>)请人走上蜡像馆的楼梯。迎面见到一位挥手的女士，起先看见的就是人。识破了，是个人偶。眼前仍有足够多的相同处，那位女士还能同人偶交叠地显现，目光来回偏向两种把握。胡塞尔特意排除了另一种情形，在馆中看拿破仑蜡像，把它作为那个人的肖像。[第 444 页](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=455>)从这里说明把知觉拆成现成的表象和添上去的信念会漏掉什么。识破之后，女士的显现已带上被人偶知觉抵消的性质。最初看见真人时，体验里还没有这一层抵消。[doll](arguments/Husserl.lean#L182) 只保留相同处与相信眼前真有这位女士的变化。若从同一形象还在就读出同一确信还在，前后的差别便没法说。
+树在眼前开着白花，后来在记忆里重新出现，花色也可能在进一步察看中得到修正。不同的规定要能归给这同一株树。把规定逐一撇开来想，抽出来的那个还能由不同谓词继续规定的「这一个」，胡塞尔叫作纯 X。[把树、花色和给予方式分栏记录](arguments/Husserl.lean#L272)时，第一栏便是给这个同一极留的位置。它只有在带着种种规定的意义中才能被指出。
 
-[《观念》第一卷 §111](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=240>)请人看丢勒《骑士、死神与魔鬼》。夹在画册里的是这一张纸，黑线间显出无彩的小形象，借它们所看的又是那骑在马上的人等。检查纸张、让眼前的小形象作图像起作用、朝向所表现的血肉之躯，所说的对象已有分别。那个中介形象仿佛在那里，欣赏时并不需要先受骗再识破。这里谈到把原本设定存在的活动中性化，并不作一条相反的存在判断。
+[§49，第 91–92 页](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=105>)把经验的不协调设想得很彻底。若这一次看错了，还能走近察看，改掉原先的判断。现在设想个别经验虽能暂时相合，随着经验继续，却再没有一种持久的秩序能让一次次冲突得到解决，事物也不能稳定地显现为同一世界中的事物。这样来想世界的消失，意识的历程会变，体验仍会发生。
 
-[§112](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=241>)指出，还可以想象自己正在想象一件事。这样的再现可以一层层继续。对已经成为中性的立场再作同一中性化，已无原来的立场可供操作。[engraving](arguments/Husserl.lean#L248) 让两种「没有」各占一层。第一次成功，所得已经不取肯定或否定的立场。第二次没有可作的操作，程序才不给结果。若用「假」代表观画的态度，就会误读成观者断言骑士根本不存在。[第 226 页末](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=240>)还说，中性化有时接在一次设定之后，也可以一开始就如此。程序只记录这里没有实际的肯定或否定，略去了骑士仿佛存在的显现方式。
+胡塞尔借此说明他所谓意识的绝对存在。反过来，实在世界的存在要求有现实的意识生活，经验能在其中依一定规则继续，相互印证。我和别的主体须实际能够开展这样的经验，单在逻辑上设想一个意识还不够。§32 所作的悬搁先使研究者停用平日的世界设定，到 §49，胡塞尔才提出这项关于存在的依存关系的论证。
 
-## 同一个音的持续
+## 识破蜡像和观看版画
 
-[《内时间意识现象学讲座》§7，1928 年本第 385 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=24>) 把这种连续性放到一个音上来问。即便只听一个音，它也有延续。前一阶段成为刚刚过去的阶段时，仍留在听到这个音的体验中。[HUS-013](../../catalog/texts/Husserl.md#hus-013) 把“不再是当下”和“每刻只能有一个当下阶段”分开。后者只在排除全部阶段同时为现在时才需要。§13 进一步要求滞留连续接续先前的原印象。[HUS-014](../../catalog/texts/Husserl.md#hus-014) 只留下先后次序，容许先有知觉而外部并无相应事件。回看那张桌子，睁眼后借记忆重新认出它，和一个音持续时刚过去的阶段仍被保持，所需描述各有不同。
+[第五研究 §27，第 442–444 页](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=454>)请人走上蜡像馆的楼梯。迎面一位女士在挥手。定睛再看，原来是个人偶。即使已经识破，那位女士仍照原样显现，目光来回偏向两种把握。这同站在拿破仑蜡像前、借那具蜡像去看它所表现的拿破仑，原文特意分开。
 
-[《内时间意识现象学讲稿》§12，第 392 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=31>) 把当下听见的微弱余音和对刚逝强音的滞留分开。余音虽弱，仍作为现在的声音被听到。强音已经过去，仍在滞留中被意识为刚刚响过的音。旋律往前走时，一个正在发生的相位以原印象的方式出现，刚过去的相位在后续相位中不断改变被保持的方式，前摄又向着尚未来到的继续敞开。[§14，第 395 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=34>) 改看对音乐会上听过的旋律的回忆。重走这条旋律，又有再现的「现在」和围绕着它的先后。
+胡塞尔称前后两次活动的「质料」相同，我所见的是同一位女士，连她显出的那些规定也一样。[把女士是否显现同我是否相信眼前有真人分别记下](arguments/Husserl.lean#L188)，前一项不变，后一项变了。[第 444 页](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=455>)还有更细的一层观察。识破之后，女士的显现本身已经带有同人偶知觉冲突、因而被抵消的性质。若把这时的整个表象放回起初的知觉里，再往上添一个信念，就把这层抵消也带回去了。
 
-[1929 年第一次巴黎讲演](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_par1.html>) 仍以已不再听到、却尚在意识场的一段旋律来讲这种差别。[elapsed](arguments/Husserl.lean#L54) 临时画一个有宽度的区间，某段在开始时尚未过去，下一步还留在区间内，退出后又能被回忆。区间长度可以任选，用来表示当下、刚逝和后来回想的时间次序。更深的困难在[1928 年刊本第 434–435 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=73>)。意识到音的持续时，意识的流动自身也作为一个过程相连。若另找一条流来意识到它，追问可以不断重复。滞留的双重意向性要使朝向音的诸相位和朝向刚过去的意识相位同属这一流动。把先后编号再精细化，也还没有给出这一层自显现。
+[《观念》第一卷 §111](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=240>)转到丢勒的《骑士、死神与魔鬼》。夹在画册里的纸真实地摆在眼前。黑线之间显出灰色的小形象，借它们看的又是马背上的骑士。这些小形象仿佛在那里，观看者并未断定有这样的东西在场。全然以审美态度观画时，连所画的血肉之躯也在这种中性化中显现。欣赏版画从一开始就可以如此，无须先受骗再识破。
 
-沿着[§39，第 434–436 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=74>)取一次具体的回望。第一音相刚过去，第二音相连同关于第一音相的滞留一起在场。再一刻，过去的既有第二音相，也有刚才那种「第二在响、第一刚逝」的意识情形。看向同一音怎样延续，和看向那段刚才的意识怎样整体退后，所看的统一体有别。胡塞尔把这两种方向说成滞留的横向和纵向意向性。[stream](arguments/Husserl.lean#L279) 给第一音相记一个不变的标记，旁边另记它已退到第几步。后面接着退，原标记仍能认，带着退移方式看的整个记录却已不同。记录给出了两种方向可追踪的内容，滞留如何使那段「刚才还在这样听」的意识自身继续显现，仍须回到具体的听觉进程。
+[§112](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=241>)接着写，我可以想象自己正在想象一件事，还能把这一整段想象再放进想象里。对已经成为中性的立场重作中性化，却已没有原来的设定可供操作。[把这两种重作写成步骤](arguments/Husserl.lean#L254)，想象每加一层就多出一层结构，中性化只能从已有的肯定或否定立场做一次。[第 226 页末](<https://freidok.uni-freiburg.de/files/5973/wGPLuf1CC2osF-1T/Husserl_Ideen_zu_einer_reinen_Phaenomenologie_1.pdf#page=240>)还专门说明，实际经历的中性态度可以接在一次设定之后，也可以从一开始就有。
 
-书题说讲座，流传的文本却不能一律注明为 1905 年课堂逐字记录。埃迪特·施泰因据不同时期材料参与整理，1928 年刊本由海德格尔编出。把后来分析中的结论逐字提前到最初讲课之年，会遮住关于原印象、滞留和流的表述本身经过的修改。
+## 一个音的持续和听的持续
 
-## 红球、橱窗与否定的发生
+《观念》第一卷 §44 还写到小提琴。走到琴旁，隔着门听，琴声听来不同。当下的听觉感受本身却没有背着我的一面等我转过去听。胡塞尔紧接着指出，就连一次体验也从未被完整地知觉。反思的目光得跟着体验往前走。我注意着现在的听，刚才的听已经过去，要靠滞留才仍然在场。
 
-初看似乎是一个通红的圆球。一直看着它转，先前的预期都在逐步得到满足。现在背面露出来一块绿的，那里还有个凹陷。[《经验与判断》§21a](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=118>) 让这个小小的不合先于明确说出「它并非通红」。若恰有东西挡到球的前面，我只是看不见了，有些期待没得到充实。要经验到期待落空，还得有新给出的绿同原来预期在同一处的红相争。两者要在同一处相争，原先所见同现在所见又须继续属于我正在看的这个东西。
+[《内时间意识现象学讲座》§7，1928 年刊本第 385 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=24>)把旋律缩到一个音。若说每一刻只听眼下这个音，先前的由记忆补来，接着的靠期待，还得再看这一个音自身的延续。现在还听见它在响，起头那一段已经作为刚响过的部分留在这次听里。[前一段不再是现在](../../catalog/texts/Husserl.md#hus-013)，我却仍在听这个持续的音。[§13，第 393–394 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=32>) 要求滞留连续接续先前的原印象。即使对外面到底响了什么还有疑问，[先有了那份听觉经历](../../catalog/texts/Husserl.md#hus-014)这一点仍有它自己的确定性。
 
-[correction](arguments/Husserl.lean#L109) 保持位置和对象，只改单处颜色。原判被划掉的位置可以一一指出，别处的规定仍在。若把旧值也留下，可以复原旧表。胡塞尔说旧的把握还作为已取消者被意识到，比手里有旧表多出它现在以什么资格留下来。[第 96 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=120>)写出这次划销怎样往回发生作用。刚才看到的正面仍然是红的。现在回想刚才那几眼，贯穿它们的通红预期已处处带着被划掉的痕迹。表里只改一处，先前的整段知觉却都要重读。
+[时间讲座 §12，第 392 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=31>)把两种容易混淆的听分得很细。强音刚落，耳边还有很弱的余响。我现在听到的是弱响。那一声强音已过去，却仍然作为刚才响得很强的音留在意识里。当前正在响的阶段以原印象的方式出现，刚过去的阶段在滞留中不断改变着被保持的方式，前摄又朝着尚未到来的继续敞开。
 
-[§21b–c，第 99–108 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=123>)又把人带到橱窗前。先看见店员在那里忙，接着怀疑那其实是个穿好衣服的人体模型。凑近就可能看清，也可能两种把握轮番占上风，长久定不下来。与楼梯上已经识破又还显着女士的情形对读，转折可以停在不同处。
+[§14，第 395 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=34>)转到对音乐会上听过的旋律的回忆。我重新走过这支曲子，又有再现的「现在」，有围绕着它的先后。[1929 年第一次巴黎讲演](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_par1.html>)再说到已不听见却尚在意识场中的一段旋律，着眼于它在这些变化中仍被认作这一段。若只标[当下、刚逝和后来回想的次序](arguments/Husserl.lean#L54)，可以给刚逝的一段暂取任一正长度，另记日后又想起了它。具体听下去，每个音相刚逝的方式却一直在变。
 
-未见过的背面是什么颜色，也还定不下来。想象绕过去，会有某种确定的色彩在想象里出现，换一种往往同样适合。若已经期待背面有斑点，任意也得守着「有某种斑点」的限度。这里有开放的可能。橱窗前的疑惑却有互相争持的趋向。[doubt](arguments/Husserl.lean#L295) 让两种状态容许的选项一模一样，仍把有没有两项在争着得到认取分开。若只给每一项记一份「尚未排除」，再精细的选项表也看不出这一层。
+[1928 年刊本第 434–435 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=73>)由此进入意识流自身的统一。我听出同一个音在延续，这一段听的经历也在流动。若要靠另一条流来意识到这一条流的相连，说明第二条流时就会遇到同样的困难。胡塞尔把这两种联系放在同一次滞留中来说明。
 
-1939 年刊本的书名页写明路德维希·兰德格雷贝加工、编订这部著作。[编者前言，第 IX–X 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=9>)交代胡塞尔的委托和参与。最后的行文由编者负责。胡塞尔授权他整理全书，成稿中哪些话来自口述和手稿、哪些出自编者的补写，已难逐句分清。
+沿[§39，第 434–436 页](<https://freidok.uni-freiburg.de/files/5974/2bmlJKvwRR9TH1Rz/Husserl_Vorlesungen_zur_Phaenomenologie_des_inneren_Zeitbewusstseins.pdf#page=74>)回看三个相继的时刻。第二个音相还在响，第一音相刚刚过去。再一刻，退过去的既有第二音相，也有刚才那种「第二在响、第一刚逝」的意识情形。前一次滞留本身也被滞留了。沿着音的各个相位听到同一个音在持续，这是横向意向性。沿着刚才那一整段听怎样退过去，听的过程在它本身的流动中接续起来，这是纵向意向性。只给[一个音相标出已经退过的步数](arguments/Husserl.lean#L285)，就会漏掉前一刻连同它已有的滞留一起被保持的那一层。
+
+这里所引的 1928 年刊本由海德格尔编出。埃迪特·施泰因曾据不同时期的材料参与整理。书里关于原印象、滞留和意识流的这些分析，不能一概当作 1905 年课堂上的原话。
+
+## 红球背面的绿色和橱窗前的疑惑
+
+1939 年刊本《经验与判断》的书名页写明，路德维希·兰德格雷贝加工、编订这部著作。[编者前言，第 IX–X 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=9>)叙述胡塞尔的委托和参与。全书最后的行文由编者负责，口述、手稿和编者的补写已很难逐句分清。
+
+[§21a，第 94–98 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=118>)里，起先看见一个通红的圆球。球转动，先前的预期逐步得到满足。现在背面露出一块绿的，那里还有个凹陷。即使尚未说出「它并非通红」，先前的把握已经有一部分被划掉。
+
+若有东西恰好挡到球的前面，我只是看不见了，先前的预期没有得到充实。现在有眼前这一片绿，正好同预期中的红在同一处相争。能这样相争，还以我一直确信正在看同一个东西为条件。
+
+[第 96 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=120>)说，这次划销还往回发生作用。刚才看到的正面依旧是红的。刚才那几眼还没有从意识中退尽，贯穿它们的通红预期便在这一整段里被划掉。先前怎样把握这个球，仍然作为已经遭到取消的把握被意识到。只在[颜色记录里改写一处](arguments/Husserl.lean#L109)，保留旧值还可把原表复原，划销往回所及的却是刚才这一整段知觉。
+
+[§21b–c，第 99–108 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=123>)把人带到橱窗前。起先看见店员在那里忙，随后又觉得可能是个穿着衣服的人体模型。衣服和头发还照原样显现，露出的地方一会儿看成血肉，一会儿又看成涂了颜色的木头。两种把握各有根据，轮番占上风，彼此相争，哪一种都还没有被划掉。楼梯上认出了人偶，回头看女士的显现已有被抵消的性质。橱窗前的疑惑却可以久久停在这一步。
+
+未见过的背面是什么颜色，同样还定不下来。若我早已期待背面有斑点，任意想象也须留在「有某种斑点」的范围内。把红想得再鲜明，也没有多得一条断定它是红的根据。胡塞尔把这里的可能称为开放的可能。此时甚至还没有几种特定的颜色在彼此争持。事后把[同一方面互不相容的候选项](arguments/Husserl.lean#L301)列出来，要记下疑惑，还得记明是哪两项各有眼前的情形支持。
 
 ## 从细看铜碗到作出判断
 
@@ -114,104 +170,182 @@
 
 [§50a，第 242–246 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=266>) 分析目光重新转向 S 的那一步。沿用铜碗的例子，我可以把那一段弧线再看几遍，好记住它的样子。即使记得很牢，也还可以一个判断都没作。要断定「这只碗在这里不大圆」，我得把注意力重新放在刚才那只碗上，再从碗转向弧度。先前，转向碗、再转向弧度都已是我主动做的事。书中说被动发生的是那层重合。我一看出弧度的偏差，眼前所见就已是带着这个特征的碗。现在我要把这项所得确定下来，主动完成的正是把这项规定归给这只碗的综合。碗由此取得判断主词的形式，弧度方面的规定取得谓词的形式。这也说明前面讲「纸是白的」时，何以能看出纸是白的，而无须在纸面上再看出一件东西来充当「是」。
 
-先前专门断定过的内容，后来可以直接带进主词里。[§55b，第 274 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=298>) 举「冷空气令人精神一振」。此刻我已经把空气当作冷的来谈，正在断定它令人精神一振。[§60，第 288–291 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=312>) 因而把判断句的完整意义同这次判断所规定的事态分开。将「这股空气令人精神一振」改成「这股冷空气令人精神一振」，句子的完整意义变了。只要谈的是同一股空气，「冷」只带进先前判断的结果，眼下断定的事态就可以相同。
+先前专门断定过的内容，后来可以直接带进主词里。[§55b，第 274 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=298>)举「冷空气令人精神一振」。此刻我已经把空气当作冷的来谈，正在断定它令人精神一振。[§60，第 288–291 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=312>)因而把判断句的完整意义同这次判断所规定的事态分开。将「这股空气令人精神一振」改成「这股冷空气令人精神一振」，句子的完整意义变了。只要谈的是同一股空气，「冷」只带进先前判断的结果，眼下断定的事态就可以相同。
 
-一旦换了作主词的对象，哪怕两句等值，所断定的事态也可能不同。[§59，第 285–288 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=309>) 举地球大于月亮的例子，随即把两种判断写作 a ＞ b 和 b ＜ a。顺着这个例子，也可以从月亮说起，断定月亮小于地球。作比较时显出来的大小关系（*Sachlage*）相同。前一句在规定地球，后一句在规定月亮。书中把所断定的算作两个事态（*Sachverhalte*）。[把比较写成两种句式](../notes/Husserl.md)可以检验，若只记录随大小而变的真假，能从中读出哪些信息。
+再把主词或谓词里带进来的附加规定一项项展开，追到两边都不再带有任何附加规定的简单判断。书里称这为一个极限情形。在这一点上，判断的完整意义同所断定的事态才重合。
+
+换了作主词的对象，两句即便等值，所断定的事态也会有别。[§59，第 285–288 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=309>)举地球大于月亮，接着把两种判断写作 a ＞ b 和 b ＜ a。按后一种写法就从月亮说起，断定月亮小于地球。前一句在规定地球，后一句在规定月亮。这里有两个事态（*Sachverhalte*）。
+
+比较的时候，目光在地球和月亮之间来回，大小关系就已显出来。那时留心的是地球和月亮。等作过这两个判断，再回头说它们根据的是同一个大小关系（*Sachlage*），这个共同的根据才被单独取作对象。回看[第一研究第 48 页](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=59>)，胡塞尔已写过[a 大于 b 和 b 小于 a 两句话](../notes/Husserl.md)，说到陈述的对象时可以指主词所指的东西，也可以指整个 *Sachlage*。到这里，每一句在规定谁、各自断定了什么、二者在比较中有怎样的共同根据，才分得这样细。
 
 已经断定的事态又可以接着拿来作判断。[§58，第 283–284 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=307>) 写出一句开头「S 是 p 这件事……」。若把冷空气的例子续写成「这股冷空气令人精神一振，这一点出乎意料」，后半句的「这一点」指向刚才断定的整个事态。先前要从主词走到谓词才能把握的东西，现在可以整个儿取来作下一次判断的主词。
 
-[§61，第 292–294 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=316>) 又把这种回过头来把握所得的活动用到集合上。把 A 和 B 一起把握，接着留意 C，原来那两项还可以保持着特别的联系。书中写作 `([A, B], C)`。这时逐一关心的仍是 A、B、C。等到转而谈「这一对」，前两项结成的对子才作为一个对象，可以再从中逐一指出它的成员。回到[那四个苹果](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=212>)，[HUS-003](../../catalog/texts/Husserl.md#hus-003) 已把四个苹果分别记下，重排后可以逐个核对。在数到末项的那一刻，刚数过的各个苹果仍同眼下这一个连在一起。等到说「这些苹果的数目是四」，这几个苹果合在一起已经成了我们要加以规定的那一项。
+[§61，第 292–294 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=316>)又把这种回过头来把握所得的活动用到集合上。把 A 和 B 一起把握，接着留意 C，原来那两项还可以保持着特别的联系。书中写作 `([A, B], C)`。这时逐一关心的仍是 A、B、C。等到转而谈「这一对」，前两项结成的对子才作为一个对象，可以再从中逐一指出它的成员。
 
-书的末部转入普遍认识的取得。[第 410 页以下](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=434>) 让个例任意变样，寻找诸变样在重合中显出的恒常结构。变式从一个例子出发，允许把它想成另外的样子，也容许把已经得到的变式再作变样。[第 423 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=447>) 甚至提醒，变式很自由也可能还拴在某个事实世界上。本质的纯粹性还需要解除这种牵连。例子的可变范围怎样确定、拿来相互重合的为何是同类现象，都是这项方法自己要担的工作。
+用这一节的区分重读[那四个苹果](<https://freidok.uni-freiburg.de/files/6159/n_8AJ6nXQxUIp6c0/Husserl_Philosophie_der_Arithmetik_1891.pdf#page=212>)，数到最后一个时，刚数过的苹果仍同眼下这一个连在一起。[把它们按次序逐一列出](../../catalog/texts/Husserl.md#hus-003)，可以核对成员。等到说「这些苹果的数目是四」，这几个苹果合在一起，已经成了我们要加以规定的那一项。
 
-[beyond](arguments/Husserl.lean#L400) 对每个指定的有限长度造两份记录。头若干项全一样，下一项就可有别。用归纳法把所看过的长度任意增大，仍没有从这种记录方式走出一条例外不可能发生的规律。胡塞尔要从一个变样随时还可在同一类里继续变化这一点，读出一种事先贯穿所有可能例子的结构。从考察过的各项都如此走到本质必然，所凭的正是对变样中恒常结构的把握。有限记录只供检验归纳那一步的限度。
+## 在变式中把握本质
 
-## 判断的形式、相容和确证
+《经验与判断》[§87，第 410 页以下](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=434>)又用到了音。同一个音从强转弱，经历这番变化的始终是这个音。拿它作例子，任意想象出不同的音，每一次变式却可以给出另一个可能的个体。[第 420 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=444>)特意把这两件事分开。
 
-1929 年[《形式逻辑与先验逻辑》§§14–15](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=59>) 把纯粹的判断形式、相容性的条件和真理的问题逐步分开。就许多判断合在一处说来，若真能在同一对象领域一起成立，就不该同时包含某判断和与它直接矛盾的判断。[HUS-015](../../catalog/texts/Husserl.md#hus-015) 的前提甚至已有一个使整组成立的场合。把方向倒转，只搜有没有字面列出的成对反命题，远不足以检查复杂推论后会不会冲突，更给不出相应对象。
+由一个音想出种种可能的音，换个音起头，还能得到另一组变式。把两组放在一起，胡塞尔说，它们可以合成同一个变式过程，显出「音一般」这同一个本质。他称这种恒常的结构为不变者。即使现在停下来，已经作出的这些变式还带着可以任意继续下去的意思。只凭[已列过的有限几项都有某一特征](arguments/Husserl.lean#L404)，下一项还能有不同的续法。胡塞尔所依靠的，是各个可能的变式在重合中就已显出的共同结构。
 
-[§31，第 83–85 页](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=95>)把一种数学理想提得更强。一个公理系统有无穷多推论，并不表示它已经把每一个题目都决定了。胡塞尔特指用该系统里的概念形式，依纯逻辑语法可以构成的每个句式，是公理的纯演绎后果，或本身是分析的矛盾。这个理想同他所设想的可由一门演绎科学统一解释的对象域相连。
+[第 423–424 页](<https://freidok.uni-freiburg.de/files/6004/59ZpAmmbsKAW4E-e/Husserl_Erfahrung_und_Urteil.pdf#page=447>)再把变式的范围查了一遍。设想的音可以千变万化，却始终只想到地球上的人能听见的音。哪怕从来没有问过某个音在地球上实际响过没有，变式也还拴在这一个事实世界上。若要在纯粹性中把握音的本质，这一层限制也要解除。
 
-[definite](arguments/Husserl.lean#L385) 把可考察的范围扩大到解释上的任意条件，再把判准换成所有容许的解释同判。给定一项解释甲，取「与甲相同」作条件，若各解释都同判，它们就都得是甲。反过来，若仅余甲且每项条件在甲上非真即假，也就全都同判。这个推论之所以成立，恰在允许直接指定某项解释。胡塞尔所说的句式限在公理系统自己的概念形式内，而且要求从公理出发演绎。
+## 判断的形式、推论的相容和真理
 
-[§90，第 196 页](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=207>) 刻意造出一句「三角形的内角和等于红色」。从句子的构造说，等号两边都填上名词性成分，听者知道字面上要比较什么。但内角和与红色没有共同的经验领域。先前说球的背面并非通红时，预期的红和见到的绿仍有同一块球面可以彼此争持。[HUS-016](../../catalog/texts/Husserl.md#hus-016) 给肯定证实和冲突否证都加上共同经验领域的要求。这两个过程在三角形那句话上都无法进行。这里的否证须有积极的抵触，和 Lean 对「已证实」取逻辑否定有不同的成立条件。胡塞尔由此回查排中律的适用域里，判断具有统一的材料意义这一前提。
+1929 年[《形式逻辑与先验逻辑》§§14–16](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=59>)从读一句话写起。读得顺，知道词句合乎语法，还可以没有把里面的判断一步步亲自作出来。逐步作出来，才会看出接受一个判断还得承认哪些后果，几项规定同时保留又会在哪里发生冲突。再让所说的事态本身显现在眼前，才能把判断同它所说的事情相核。胡塞尔将判断本身的分明（*Deutlichkeit*）与事物亲自呈现的清楚（*Klarheit*）分开。
 
-这样才看得见先验逻辑怎样回来追问形式逻辑使用中的前提。一次亲自看出、后来只凭文字符号操作、再一次重获明见，是不同的经历。定理要能在其中保持是同一定理，既不能归结为最初那次心理事实，又要能说明理想的同一性如何在人的判断活动里取得根据。这使早期反心理主义的立场和晚期对判断发生史的兴趣能够在同一个研究计划里并存。
+就一组判断来说，若[已经有一个场合使它们共同成立](../../catalog/texts/Husserl.md#hus-015)，里面就不能同时有一项判断和它的反面。要查诸判断的推论能否相容，单看纸面上有没有并列这样的两句还不够。
 
-## 先验自我、习性与他人的经验
+[§31，第 83–85 页](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=95>)从欧几里得几何所提示的理想说起。若由有限条空间公理作纯演绎，能把空间的整个先天本质揭示出来，就有了胡塞尔所说的，能由一门演绎科学统一说明的领域。把这项要求形式化，问题就落到什么样的公理系统称得上是确定的（*definit*）。任一形式公理系统都可以有无穷多后果。他要求用这一系统中的概念形式、依纯逻辑语法所能构成的每一种句式，或是公理的纯演绎后果，或是分析的矛盾。这样的完备性怎样证明，正是他在第 84 页提出的问题。
 
-在《逻辑研究》修订本第五研究 §8，读者会在同一页上遇见两个时期的胡塞尔。正文还说反思时找不到那样一个纯粹自我，[1913 年本第 361 页注](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=372>) 却明说后来学会了找到它，并提醒别让对自我形而上学的疑虑干扰对给予者的把握。仅录正文会漏掉改口，只录脚注则看不出争论从何而来。
+[第 85 页](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=96>)追述他最初为什么用到这个概念。胡塞尔用「我的问题是」（*Meine Fragen waren*）领出三问。在怎样的条件下，演算可以自由使用依该系统的定义算作虚的概念？中间借了这些概念，末了得到的命题已不再含有它们，何时才有把握说结论确实能由原来的公理推出？一个定义清楚的演绎系统能在多大程度上扩充为一个包含它为部分的新系统？胡塞尔给出的回答是，若两个系统都是确定的，借虚概念进行计算就不会导致矛盾。
 
-[1929 年巴黎讲演](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_par1.html>) 同笛卡尔一道要求从头审查既有知识，随即分道。先验还原所及的「我思」，打开的是整个能向我显现、被我意指并受我检验的经验领域。若立刻把剩下的我算作世界里一件更确实的心灵实体，再由它推出外部世界，就重用了本来有待说明的世界内存在的意义。后来扩成的[《笛卡尔式沉思》第二沉思](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=44>) 让人反思眼前的立方体。一面正显现，其余几面未定，未定又有样式的约束。若我要看得更清楚，能往哪些方向移动，将会有些什么可进一步核对，都是这个对象的视域分析所要展开的。第一次确认有经验在进行，并没有把经验全部可能性同时揭尽。
+取他关于回到原系统的那一问，可以另写一条[带有明列条件的推论](arguments/Husserl.lean#L391)。设原系统对每个旧命题都能推出它本身或它的否定。再假定扩充保留已有推论，而且不会把一对相反的旧命题都推出。现从扩充系统推出旧命题 p。若原系统推出的是 p 的否定，扩充也就会推出这个否定，同已得的 p 冲突。原系统因而能推出 p。这是把原系统中「为分析的矛盾」改写成可推出其否定以后的推论。胡塞尔说计算不会引出矛盾，上面的演算则把扩充在旧命题上保持无矛盾用作了前提。
 
-[第一沉思 §§6、9](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=29>)考察「我在」这项明见的范围。现在疑惑着的我在，具有特殊的不可怀疑性。只有通过记忆才能接近的过去，却还要分别检验。法文在这里把必然确实和给得充分分别写作 *apodicticité* 和 *adéquation*。前者还须经反思，无法想象所给予者根本不存在。后者问还剩多少只被意指而没有亲自给出的部分。[horizon](arguments/Husserl.lean#L372) 让两种叙述都保住一个核心，关于往事却有出入。这只能挡住对担保范围的一次扩大，尚没有给「我在」的不可怀疑性本身作证。
+[§90，第 195–196 页](<https://freidok.uni-freiburg.de/files/6005/6eR9R6csuD39sjOF/Husserl_Formale_und_transzendentale_Logik.pdf#page=207>)另从一句符合语法的判断查起，「三角形的内角和等于红色」。等号两边都填上了名词性成分，可是要把内角和拿来同红色相比，连两边能在哪个共同的经验领域里相合或冲突都无从说起。先前预期球背面是红的，眼前却出现一片绿，这里红和绿还有同一块球面可供彼此争持。
 
-我可以在一瞬间作判断，此后整天想着别的事，却仍持这个看法。[第二次巴黎讲演](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_par2.html>) 从这些习性的取得写到自我。作为极，我贯穿一系列「我正在……」。作为习性的承载者，我是这样判断过、如此决定而仍然持有见解的人。连同现实和可能的意识生活一并考察，才到他称作具体单子的层次。[stance](arguments/Husserl.lean#L72) 把同一件事记成一条表态记录。任意插入许多次未再表态，原意见仍保存。另有一次相反表态，所持就改变了。用最近表态记账，暴露了程序分不清一时沉默、真正遗忘、暂且存疑，甚至不能保证发言就代表持有信念。原文谈的是活动留下的个人规定。
+胡塞尔说到的否证，须有这种积极抵触。因此在[肯定证实和冲突否证的条件](../../catalog/texts/Husserl.md#hus-016)里，两边都得先有共同的经验领域。内角和那句话，两种途径都行不通。他由此回查排中律适用的前提。判断先须在材料上构成统一的意义，对这类判断，他才主张有相合与不合的二择。
 
-我主动作判断之前，某个相似形状已经唤起原来熟悉的类型，一块突出的色斑吸引了注意力。被动综合要追到这种还没有出手比较、决定时已经发生的联系。胡塞尔在巴黎把联想说成被动发生的本质规律，使新的统觉能够形成。用已成立的对象清单去排两两相似，只能描述它的一项成果。怎样一开始便有一个从背景凸出的东西可以受注意，是更早的层次。
+追到判断的材料怎样能在经验中合在一起，先验逻辑的工作已经开始。前面曾分别写出，我在某时作判断，和一个判断内容为真。如今再从一次亲自看出、后来只凭符号操作、又一次重获明见去看，几次经历各有发生的时刻。在这些经历里把同一定理认出来，得说明指向什么、怎样指向、又依什么认定看出的仍是原来所说的。
 
-说同一张桌子，并不限于我独自绕了一圈。别人也可以走到我的位置上，指给我看我错过的地方。第五沉思先抽去因他人而取得的那些意义层次，以免预先借用共同世界来说明他人的构成。在余下的经验中，我自己的身体有独特地位。它是空间里的一物，也是我在其中有感觉、能直接活动、以其为「这里」去到别处的身体。要看一只手接触另一只手时两边怎样都有定位的触感，可以另查[《观念》第二卷 §§36–37 的传本](https://link.springer.com/book/9789024702183)。这本书由遗稿编出，以下有关他人的直接核对依据是两次巴黎讲演和佩弗、列维纳斯法译本，后者在 1931 年先于德文单行本问世。
+## 先验自我和习性的取得
 
-[第五沉思 §§50–52](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=102>) 让另一个相似的身体进入我的视野。在被动的配对中，这个身体唤起我自己的活身体的意义，动作的连续配合使把它经验为另一位身体主体的把握不断得到验证。胡塞尔称之为类比统觉，这里先起作用的是被动配对唤起的熟悉意义。桌子的背面可以在我移动后成为正面。他人的痛则通过他的举止和诉说向我显明，即使站到他的位置，那一次感受仍由他亲历。
+《逻辑研究》第五研究 §8 的正文说，反思时找不到所说的那个纯粹自我。[1913 年修订本第 361 页的脚注](<https://freidok.uni-freiburg.de/files/6097/fcAUHjjP4Zf5tRle/Husserl_Logische_Untersuchungen_21_1913.pdf#page=372>)却明说，后来学会了找到它。胡塞尔还提醒读者，不能让对自我形而上学的疑虑妨碍把握实际给出的东西。
 
-[other](arguments/Husserl.lean#L94) 明写两项都共同被意指，一项可经我的换位成为亲见，另一项不能。若把所有共同意指者一概解释成「只待换位即可亲见」，它会漏掉他人。若把不可亲见又解释成完全没有确认的可能，便漏掉[§52](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=107>) 所说举止的连续验证。第五沉思随后还要说明，怎样从我这里的「那里」和他那里的「这里」走到一份共同的自然及文化世界。为免循环，配对所据的身体相似还须能在尚未引入共同世界效力的经验层次中说明。下面的触觉分析就从自己身上能直接定位的感觉说起。
+[1929 年巴黎讲演](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_par1.html>)同笛卡尔一道要求从头审查既有知识。还原所及的「我思」打开了整个经验领域。能向我显现的东西，我怎样意指它、怎样证实或改正先前的看法，都在这里成为反思的题材。若把剩下的我当作世界中一件更确实的心灵实体，再由它推出外部世界，便已用上了需要说明的世界内存在的意义。
+
+由讲演扩成的《笛卡尔式沉思》，这里据加布里埃尔·佩弗、埃马纽埃尔·列维纳斯法译本。法译本于 1931 年先于德文单行本问世。
+
+[第一沉思 §§6、9](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=29>)把必然确实（*apodicticité*）和给得充分（*adéquation*）分别考察。我这一次看得很清楚，日后仍可能发现受了骗。要称为必然确实，反思时须连所给的东西根本不存在这一可能也无法设想。对「我在」，胡塞尔主张有这样的明见。
+
+在这份明见里，我的当下活生生地在场。我的过去、平常能做的事和已养成的习性也属于这个我，却随着一个尚待展开的视域一同被意指。[关于某件往事的两种说法](arguments/Husserl.lean#L378)可以有出入，却都没有动摇「我在」。此刻的明见及于哪里、还有什么只被一同意指，关系到给得是否充分。
+
+[第二沉思](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=44>)让人反思眼前的立方体。这一面正在显现，另外几面尚未看见。我能往哪个方向走以便看得更清楚，沿途哪些期待可能得到验证，已经有了一定的样式。胡塞尔把这些尚可开展的知觉也列入对眼前这一知觉的视域分析。
+
+我在一瞬间作出判断，此后整天想着别的事，仍然持这个看法。[第二次巴黎讲演](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_par2.html>)说，贯穿一个个「我正在……」的，是同一个自我极。作过判断以后，我又是持有这个见解的人。一次评价、一次意志上的决定，也能这样给我留下持久的规定。追踪[我在同一件事上持有什么看法](arguments/Husserl.lean#L72)，当中尽可以隔着任意多次别的活动，直到我另作判断。
+
+[第四沉思 §§32–33](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=66>)把记得曾经作过判断同今天还持有这个见解分得尤其清楚。即使我已放弃原先的信念，仍可以记得我当时怎样作出了那个判断。反过来，我睡着了，决定却还对我有效。如果决定做一件事，把事情办成也未必使决定失效。我仍承认这件事是我做的。等我反悔，撤回对自己决定和行动的认可，改变的也有我自己。
+
+有了这些习性的我，连同现实和可能的意识生活、在其中被意指并逐渐构成为对我存在的对象，才是胡塞尔所谓具体的单子。仍以《经验与判断》中的铜碗为例，我细看过碗上的光泽和弧度，后来再遇见它，已认得是那只有一处不大圆的碗。对象有持久的规定，我也成了熟悉它的人。
+
+我着手比较、下判断以前，一块突出的色斑已经吸引了注意，眼前的形状已经唤起熟悉的类型。[第四沉思 §§38–39](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=76>)把联想称为被动发生的原则。眼前的东西怎样从旁边凸显出来，先后出现的东西怎样彼此唤起，都属于联想所要说明的联系。这样才会有一个已经成形、可以引起我注意的东西。
+
+## 另一个身体怎样显现
+
+回到那张桌子，别人可以走到我的位置上，指给我看先前错过的地方。要说明另一个人怎样进入我的经验，第五沉思先抽去由于别人的参与才取得的那些意义层次。在余下的经验中，我自己的身体有特殊地位。它是空间里的一物，也是我在其中有感觉、能够直接活动、以其为「这里」去到别处的身体。手同手相触时，触感怎样在自己的身体上有了所在，下面还会读到[《观念》第二卷 §§36–37](https://link.springer.com/book/9789024702183)的分析。
+
+[第五沉思 §§50–52](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=102>)让另一个同我相似的身体进入视野。眼前这个身体同我的身体在被动的配对中彼此唤起，我由自己的身体所熟悉的那种有感觉、能活动的意义，也移到这个身体上。胡塞尔称之为类比统觉。他在[§51 末尾](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=106>)随即追问，究竟是什么使这个身体成为另一个人的身体，而没有成为我自己的第二个身体？
+
+眼前的桌面同我还没看见的背面一起被把握。绕过去，背面就能亲见。眼前的身体也使另一个人的经历一同向我显现。对方伸手摸桌面，我看见了。即使走到他的位置，那一刻掌心的触感也依旧由他亲历。胡塞尔把这种随着直接所见而一同呈现的方式叫作共现（*apprésentation*）。这两种[随当前所见而共现的内容](arguments/Husserl.lean#L94)，能否由我亲自经历，条件已经有别。
+
+[§52](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=107>)指出，新的举止可以不断印证我对他的把握。[§§53–54](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=109>)再回头说明最初的配对。我的身体总从「这里」给出，眼前那个身体却在「那里」。我能够走到那里，也熟悉自己的身体若在那里会怎样显现。那个身体首先唤起的是这种可能的显现。我此刻仍在这里，那里却同时已有手在摸、有脚在走、有眼睛在看。那里和这里若都是此刻我自己的所在，便无法相容。和我同时在那里的，是另一个也能对自己说「我」的主体。随着他的动作继续，我还能从我熟悉的举止中认出他的恼怒和欢喜。
+
+[§55](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=112>)又回到这同一个身体。在我这里亲见的身体和由它一同显明的、他正借以感受和活动的身体，在一次知觉里合在一起。这同一个身体对我在「那里」，对他便在「这里」。我若在那里，周围的东西也会在另一套方向和远近关系里向我显现。两套显现这样联系起来，胡塞尔才说，我和他所经验的是同一个自然。文中先从我的身体讲起，接着讲另一个人，再讲共同的自然，所列的是后一层意义依靠前一层的次序。
 
 ## 触觉的双重定位与身体的定向中心
 
-以下《观念》第二卷据 Marly Biemel 编 Hua IV（1952）德文转录，按书页定位，链接通往版本介绍。
+《观念》第二卷由遗稿编出。以下按玛尔莉·比梅尔（Marly Biemel）编《胡塞尔全集》第四卷（1952）的德文转录标书页，链接指向版本介绍。
 
-[§§36–38](<https://link.springer.com/book/9789024702183>)把玻璃镇纸放在手边。摸过去，滑面和薄边在手指的运动中给出。转向手指，可以说这里有触感，移开后还有一点余感。手平放在桌上，同一压力可以使人注意桌面，也可以使人注意手掌这里怎样受到压迫。前一项指向物，后一项有一个属于我身体的所在。手掌颜色或粗糙可从各侧显现，掌心这一片受压感要按同一种物面性质去找它的背面，就找错了。
+[§§36–38](<https://link.springer.com/book/9789024702183>)写到一个玻璃镇纸。手指摸过去，滑面和薄边在手指的运动中给出。转向手指，又能说触感正在这里，移开后还留一点余感。手掌平放在桌上，同一压力可以使我注意桌面，也可以使我注意掌心这里怎样受到压迫。手掌的颜色或粗糙能从各侧显现，定位在掌心的一片受压感却没有这样一个留待从另一侧看见的背面。
 
-两手相触时又多了一步。每只手都能感觉，每份感觉又能作刚才两种把握。[touching](arguments/Husserl.lean#L326) 只把可定位的部位列出来。左手摸玻璃，玻璃那一面没有我的第二片手感。左手摸右手，换成右手来摸左手，名单还是这两处。声称两只手的感觉因此相同，或者同时以一样的强度留意两边，都超出了名单。§37 拿视觉作比较。第 148 页脚注连「我在镜中看见自己的眼睛」都要分辨。我看见镜中有个东西，间接认它同我的眼睛是一个。正在看的眼睛，就其正在看而言，未曾这样给出。也没有眼睛彼此沿面滑过时的那种双重感觉。[第五沉思 §44](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=91>)另从我可以直接活动这双手，用它碰、推、借器具再动别物，讲这个身体与其他物体在我的经验里如何有别。
+两手相触时，右手摸着左手的表面，左手也摸着右手的表面。触感在两手上各有一处，每一份感觉又都能按刚才那两种方式来把握。[把感觉所在的部位分别标出](arguments/Husserl.lean#L332)，手摸玻璃时只有手上这一处，两手相触时，无论哪只手去摸另一只，仍有两处。
 
-[§41a，第 158–159 页](<https://link.springer.com/book/9789024702183>)从方向看这一点。手边的桌子可以从我左面移到右面，我也可以走到桌子另一边。无论走多远，作为定向中心的「这里」仍随我。[orientation](arguments/Husserl.lean#L335) 临时借一条共同的直线轴，物和我同移，相对坐标不变。只移我，物相对于我的位置就改了。§52 第 205 页让两人共享一个现在，却要求区别各自的这里。凭已有的一根共同轴算出两个读数，是为了弄清有待解释的差别。两人怎样认定面前是同一张桌子，还不能借共同轴就算说完。
+§37 的视觉比较就落在这里。第 148 页脚注连「我在镜中看见自己的眼睛」也要细分。我看见镜中有个东西，间接认出那是我的眼睛。正在看的眼睛，就其正在看而言，未曾这样给出。两眼之间也没有两手彼此沿面滑过时的双重感觉。[第五沉思 §44](<https://www.renaudiephilosophy.com/wp-content/uploads/2017/12/Me%CC%81ditations-carte%CC%81siennes.pdf#page=91>)另从动作写起。我能直接活动这双手，用它们碰、推，借器具再去动别的东西。
 
-[§18，第 62–67 页](<https://link.springer.com/book/9789024702183>)甚至让整个视野变色。胡塞尔举服用山道年后看出去颜色全变的情形，提醒人们单凭这一片变化，还要追问有什么经验动机足以把它归给物的改变，什么又使这种解释受阻。我看见一只手已烧伤或肿起，用它触摸同一物，感觉又同健手有别。手的变化在此成为解释触感变化的根据。[colour](arguments/Husserl.lean#L312) 给出两个同样读数，一次改物，一次改观察条件。等另一种仍然正常的查验方式加进来，两案才分开。这里的正常要靠诸种经验协调建立。把最初那一次读数直接命名为真色，会使例子根本没有机会发生。
+[§41a，第 158–159 页](<https://link.springer.com/book/9789024702183>)从方向看这一点。桌子可以从我左边挪到右边，我也可以走到桌子另一边。无论走多远，身体作为定向中心的「这里」仍随我。在[一条给定的直线上计算相对位置](arguments/Husserl.lean#L341)，物和我同移，所得不变。只移动我，物相对于我的位置就变了。到 §52 第 205 页，两个人能够共享一个现在，却各有自己的这里。第五沉思说明两个「这里」怎样同属一个空间，正是在交代可以用同一根轴来计算的条件。
 
-## 让我开窗的理由
+[§18，第 62–67 页](<https://link.springer.com/book/9789024702183>)甚至让整个视野变色。胡塞尔举服山道年的例子。眼前一切东西变了颜色。过了这个转折，事物的运动、静止、远近变化又都像先前一样彼此相合。单看变化前后各自内部的协调，两套经验有同等的根据。
 
-同一卷[第三篇 §§51、55–56](<https://link.springer.com/book/9789024702183>)又把人放回日常与他人相处的环境。室内空气坏，叫我想打开窗。要说明这个行动，房间里的气体有何物理性质是一项工作，还要说我怎样觉得闷，窗在我眼里是能打开的，换气是我此时想做的。只看见半个物体而起身走过去，有一样东西让我想起相似的一件并加以比较，一个判断成为另一个判断的理由，都在胡塞尔称作动机联系的种种关系之中。由情绪促成判断和凭推论根据接受判断，在其中也还可以分开。
+再看烧伤或肿起的手。我能看见这只手有了变化，能比较用两只手摸同一物时各自所得。健手的触感仍同先前和其他感官的经验相应，换上受伤的手，触感才变了。这一串联系给了我把变化归到这只手上的理由。若给[物的状态和感知条件分别作记号](arguments/Husserl.lean#L318)，另加一次稳定的查验就能把两种变动分开。在原例里，何以把其中一项当作正常的查验，正要靠这几种经验的相互印证来说明。
 
-沿用开窗的例子，设想我请别人动手。对方听了，明白我所要，却拒绝，或提议换个房间。[第 192–193 页](<https://link.springer.com/book/9789024702183>)特意让对方向发话者转回来，并使愿不愿意得到领会。[response](arguments/Husserl.lean#L349) 为答应、回绝和另提一案各留一个位置。没有照办，同对方根本没有回应，在这几步里后果不同。人们可以有一个共同需要处理的局面，意见还不相同。
+## 行动的动机与「我能」
 
-再看[§59 第 254 页](<https://link.springer.com/book/9789024702183>)的「我会弹琴」。早已学过，久不练会生疏，病后还可能得从走路重新练起。[piano](arguments/Husserl.lean#L362) 让会而不愿、愿而不会、条件不许都给出相同的安静。若要追问这个人现在能做什么，就要把可以反复实现也会改变的能力同当前表现分开。比起第二次巴黎讲演所说判断后仍持有信念，这里又多了一段身体练习和重新取得能力的历史。
+同卷[第三篇 §§51、55–56](<https://link.springer.com/book/9789024702183>)说，室内空气不好，使我想把窗打开。房间里的空气有怎样的物理性质，可以单独研究。要说明我为什么动手开窗，空气怎样令我觉得闷、窗在我眼里是可以打开的、我现在想换换气，都和行动相连。胡塞尔把这类联系称为动机联系。
 
-## 丈量、精确性与几何学的传承
+只看见半个物体而起身走过去，某件东西使我想到另一件相似的东西而动手比较，一个判断成为我接受另一个判断的理由，都能有这样的联系。由情绪促成判断，和凭前提所给的理由接受一项结论，又可以在其中分别说明。
 
-几何定理在最初的证明完成以后，还要能在相隔数百年、相距很远的读者那里被认作同一定理。对理想对象的研究由此牵涉几何图形最初怎样取得精确的意义，以及证明怎样能在原来的研究者离开以后重新实行。
+顺着开窗的例子，设想我请别人动手。[第 192–193 页](<https://link.springer.com/book/9789024702183>)特意写到对方向我转回来。我发出请求要使他明白我的用意，他回答时也要使我领会他的打算。他即使不愿开窗，也可以[回绝或另提一个主意](arguments/Husserl.lean#L355)。他若建议换个房间，我也可能因此改变主意。
 
-《欧洲科学的危机》在 1936 年先发表前两部分，今读[《胡塞尔全集》第六卷](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=10>) 还包括身后编出的续篇和附文。书名中的危机即使在科学技术不断成功时仍可发生。给定一条轨道怎样精算，和当人需要判断如何生活、如何为知识的用途负责时，这一门科学能否使自己的意义明白，两件事可能进展很不相称。
+在[§58 末尾和 §59，第 253–254 页](<https://link.springer.com/book/9789024702183>)，胡塞尔举「我会弹钢琴」。他还说，我想能把一首曲子流畅地弹下来。练习要取得的正是以后能反复运用的本领。[眼下没有琴声](arguments/Husserl.lean#L368)，也许是还不会弹，也许是会弹而没打算弹，或者此刻条件不允许。要知道我会做什么，得看我学过什么，在怎样的条件下能再做出来。
 
-[§9，Hua VI，第 20–60 页，伽利略的数学化](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=45>)把量地、追求愈来愈准确的形状、向理想极限过渡、用数学预期自然进程连成一段意义史。实地的边沿画得再平直，丈量也要靠拿得住的器具、看得出的重合。几何学在这种实践中有根，又能谈任何实际测量都只近似达到的精确性。若把数学化所得当成唯一原先就有的世界，构造这种客观性的活动、量度的原始用处、人的共同生活反会从科学的自我解释中消失。可对读[§§22–25 所写从洛克、休谟到康德的转折](<https://www.marxists.org/reference/subject/philosophy/works/ge/husserl.htm>)及[后编 §§57–68 对内外经验平行说的批评](<https://www.marxists.org/reference/subject/philosophy/works/ge/husserl2.htm>)。若心灵被当作和物体并列的一块现成实在，客观世界如何对认识者取得效力的问题就会在心理学里再出现。
+久不练习会生疏，病后还可能得从走路重新练起。做比较、算一道题、作评价也都有各自的能力。胡塞尔把作为统一体的我称为一个「我能」的系统。练习会改变它，自己给自己定下新的行动目标也会改变它。
 
-[§9a，第 22–26 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=48>)让一件器物今天比昨天磨得更平。每一次都受当时手艺和工具所限，技术在代际间进步，还能再想象更细的改进。沿可不断继续的方向想出极限形状，人可以转来专门规定它们、从已规定的形状造出新的。等几何学转过来指导实测，这些形状已经参加规定什么叫「更平」。[tolerance](arguments/Husserl.lean#L410) 把差别缩到量词上。若第 n 次的误差是 1/(n＋1)，先给任何一个正的倒数界，后面总可以比它还小。先挑定任何一次，又总能找到它未达到的界。这个例子甚至替器物给出了一条理想误差律，实际量地如何取得那样的规律，不能倒用这个例子交代。
+## 科学的危机和自然的数学化
 
-冷热、颜色和声响在[§9c，第 32–35 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=57>)增加了一个困难。能说这个更热，何以还可以用时空量的测定去把握这种变化？纵然一切变化都有相应的原因，仍须另外说明这一面为何能统一地随另一面被规定。[qualities](arguments/Husserl.lean#L423) 暂让每一时刻各有一个形态记号和一个质项记号。形态保持，质项轮换。两条不同起点的记录遵同一条严格规则，形态历程相同，却连起初的质项也不能只由形态复原。要做到原文说的间接数学化，还要取得具体的依存关系。读到[第 52 页的「理念的衣裳」](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=77>)，哪些被习以为常的成功遮住，已经能指明几项了。
+《欧洲科学的危机》前两部分于 1936 年发表，今读[《胡塞尔全集》第六卷](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=10>)，还包括身后编出的续篇和附文。[§§1–2，第 3–4 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=28>)里，胡塞尔承认，熟悉自己方法的科学家有理由对「危机」这个题目感到意外。各门科学仍在取得确切的成果。第一次世界大战以后，人在剧变中迫切地问起整个生活有没有意义，人怎样凭自由和理性安排自己的行动。专以事实为题的科学，却已从自己的研究范围里排除了这些问题。科学对人的生活失去原有的意义，危机先从这里显出来。
 
-通常称为[《几何学的起源》的附文](<https://web.english.upenn.edu/~cavitch/pdf-library/Derrida_Husserl_s_Origin_of_Geometry.pdf#page=86>) 里有一个很小却决定性的过渡。发明者把发现告诉同伴，同伴亲自照着把它做出来，二人认出是同一个成果。假如他们都睡了、都死了，或者两人再也不直接说话，怎样还有随时可以取回的同一成果？文字给交往以一种潜在的形式。即使作者本人不在，熟悉这些记号的人也会被唤起相应意义。这种被动的理解还可以进入重做那项使事态显明的活动。引页为大卫·卡尔英译胡塞尔正文，合刊本前面的德里达导读另有作者。
+[§9，第 20–60 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=45>)从伽利略手里的几何学追溯这门科学的意义。几何学已经能拿来测量、精算，伽利略用它来研究自然。几何形状的精确性本身却有一段形成的历史。
 
-[德文 Hua VI 第 375–376 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=400>)把前提的明见可以重获这一条件延伸到由它明见地推出的后果，随即谈到历经几百年的长链条。几何教材可以把操作方法传下去，取得原初意义的方式却会失传。[recover](arguments/Husserl.lean#L131) 从中取一个有限的特例。若起始项能重获明见，每次由已明见的两项按所传的步骤重做都能对结论重获明见，沿任一有限这样的推导就能走回去。再让两个读者都保存全部字样，都懂第一项，其中一位能做下一步，另一位停在第一项。文本保存完好，同一个结果对两人的可重作性就有不同。前面的进位证明由此又显出一层意义。机器能依规则再次检查，读者还须懂得为何用这种数字串、为什么把它解释成这个数、这些条件同胡塞尔的问题有怎样的联系。
+[§9a，第 22–26 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=48>)让我们看一件器物今天怎样比昨天磨得更平。每次改进都受手艺和工具限制，一代代手艺人积累的经验又使再往前改进成为可以想象的事。沿这个可以不断继续的方向，人想到实际加工永远达不到的极限形状。现在可以转过来专门规定这些形状，还能从已规定的形状造出新的形状。胡塞尔把这种在极限形状的领域中进行的工作叫作理想的实践。几何学再用到丈量和制作上，什么叫「更平」也可以由它来精确规定。
 
-[德文附文三，第 372、375–376 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=400>)还专门阻止人停在这里。被动读懂的各段拆开来或许都能重作，合起来却可能只是表面上能成一义。连在公理处停步也仍有问题，公理已是有过意义形成的成果。若要求在一次活动中把几百年的逻辑链全变成原初明见，便已把个人乃至共同体的能力无限制地理想化。[finitude](arguments/Husserl.lean#L448) 只作最宽厚的试算，每步都一样容易，每条给定的有限链都可以另给足够大的容量。先固定一份容量，哪怕把两份相加，仍不能担保所有链。这也给上面的 [recover](arguments/Husserl.lean#L131) 划出界限。证明里的「任一条」并没有说任何一个人现在能把整部几何学重作一遍。
+若借几何学已有的量写一条[误差渐小的数列](arguments/Husserl.lean#L414)，把第 n 次误差取作 1/(n＋1)，无论先给多小的正倒数界，后面总能低于它。先挑定一次测量，却总有比这次误差更小的界。这条数列预先给了每次改进一个精确的量。胡塞尔追溯手工制作和丈量的历史，正要说明使这种精确规定成为可能的工作。
+
+[§9c，第 32–35 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=57>)转到颜色、冷热和声响。各种形状能放进同一时空形式里计量。冷热有程度，音有高低，胡塞尔却找不到一门能把物的这些感性内容也照样统摄起来的几何学。即使承认一切变化都有原因，也还要说明哪一种感性变化怎样随可测的时空量而变。用[两份各按同一规则延续的记录](arguments/Husserl.lean#L427)来试，形态一栏处处相同，质项一栏仍可处处有别。
+
+[§9d，第 36 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=61>)举了一个早已引起毕达哥拉斯学派注意的例子。音高同振动的弦长有一定的函数关系。弦长本来可以量，借这层关系，音高也就有了间接的数学规定。把这样的可能推广到整个感性自然，便有了一项须在经验中不断检验的假设。
+
+回到[第 52 页的「理念的衣裳」](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=77>)，胡塞尔说，我们把一种方法当成了真实的存在。凭眼前的经验去预期将会经验到的事，本来是日常生活中就在做的事。科学把预见推进得更远，规定得更精确。人可以熟练地照公式算，像操作机器那样不断收到效果，渐渐却只把数学规定下的自然看成真正的世界。公式从哪些可察看、可丈量的东西取得意义，反倒从眼前消失了。
+
+这时若再把人的心灵同物体并列，当作客观世界中另一块实在来研究，说明认识者怎样经验到客观世界的困难就带进了心理学。[§§22–25 从洛克、休谟讲到康德](<https://www.marxists.org/reference/subject/philosophy/works/ge/husserl.htm>)，[后编 §§57–68 追查把内外两种经验并列的做法](<https://www.marxists.org/reference/subject/philosophy/works/ge/husserl2.htm>)，都回到这个在自然的数学化中已出现的困难。
+
+## 几何定理怎样流传下来
+
+在通常称为[《几何学的起源》的附文](<https://web.english.upenn.edu/~cavitch/pdf-library/Derrida_Husserl_s_Origin_of_Geometry.pdf#page=86>)里，最初有了一个几何成果的研究者，过些时候回想，再把当时的发现做一遍。在两次活动的重合中，他认出自己又把握到了原来的成果。发明者把发现告诉同伴，同伴亲自照着做，也能认出是同一个成果。[德文第 370–372 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=395>)再把情形推到他们都睡去、死去或不再直接交谈的时候。文字使交往可以留待日后再实现。看见书写的记号，熟悉这些记号的人还无须主动推想，相应的意义已被唤起，还可以从被动的理解转回使事情本身显明的活动。
+
+上引英译为大卫·卡尔译胡塞尔正文，合刊本前面的导读为德里达所作。
+
+[Hua VI 第 375–376 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=400>)先提出一条法则。若真能把前提一直带回到最原初的明见，由此前提明见地推出的后果也能如此。按[有限推导的每一步](arguments/Husserl.lean#L132)去看，起点能重获明见，每步又能把对前提的明见传到结论，沿整条推导也就能重获明见。可是公理本身早已是意义形成的成果。把推导追到公理，离最初从量地、描形等实践中取得理想形体还有一段路。
+
+[第 376–377 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=401>)把条件落到几何课堂里。学生能学会严格运用教材上已有的概念和命题。教师画出一条线，学生也能借这条线领会拿来讲解的概念。这样对着画好的图来想象，却可能已经替代了从日常的画线和丈量中产生精确的理想直线的那番工作。胡塞尔说，要求这番工作的做法能够一直传下去，并使后来的人始终有能力重新获得它的明见，这个条件实际上从未得到满足。
+
+为什么会失传，他在第 377 页还作了一番推想。最初一起做几何的人就能当面交谈，刚推出的几步随时可以回到起点，用不着把他们手边有些什么、怎样由此取得理想形体都细细记下来。后来能把数学用得很成功，方法也就可以凭着实际的效果沿用下去。这样一来，几何学中还在不断产生新的命题，最初赋予概念以意义的活动却渐渐难以重作了。
+
+取[两个书面前提和同一条推演规则](arguments/Husserl.lean#L132)来说明。依照所写下的两项，读者能够推出结论。若他只能重获其中一项的原初明见，推演规则仍旧会用，从这一项出发却已无法重作整条推导。
+
+[第 375 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=400>)又说，即使每一步都具备了条件，若要求在一次统一的活动中把几百年的推演全变成原初明见的连续进程，就已经把个人乃至共同体的能力无限制地理想化了。只就[有限链的长度](arguments/Husserl.lean#L452)说，每一条给定的链都可以另给足够大的有限容量。先固定一份容量，即使再加上另一份，也总有比它们合起来更长的链。
 
 ## 生活世界的先天结构和世界地平线
 
-[§34b，第 128–129 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=153>)谈到爱因斯坦利用迈克耳孙的实验及其他研究者的复验。实验室、仪器、研究者自身都可成为科学研究的对象。可是用复验结果时，研究者已经把看见的刻线当成实在的刻线，把同事用仿制仪器确认的重合当成可以复核的事情。胡塞尔拿这个例子指出，试图获得对每个人都有效的结论，仍要不断回到这样有位置、有视角的经验中求证。[§35，第 138–140 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=164>)先暂停参与各门客观科学的工作，连同对它们所得结论的采用。此时仍能考察研究者如何实验、彼此如何查验。这些活动本身就发生在生活世界里。
+[§34b，第 128–129 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=153>)谈到爱因斯坦采用迈克耳孙的实验及其他研究者的复验结果。实验室、仪器和研究者自身，都能成为客观科学研究的对象。可是爱因斯坦使用这些结果时，已经把迈克耳孙当作和自己一道研究的活生生的人，把刻线当作可以看见的刻线，把同事在仿制的仪器上认出的重合当作可以复核的事情。要取得对每个人都有效的结论，还得一再回到各有位置和视角的经验里来求证。
 
-[§36，第 141–144 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=167>)写到，在交往圈子变换以后，原来公认为可靠的事情也可能受到怀疑。能共同辨认出所谈的东西，就已涉及形状、运动、感性性质。胡塞尔要考察贯穿种种相对经验的普遍结构。生活世界已有时空性，但几何学的点、纯粹直线和精确性要经过理想化才取得意义。[intervals](arguments/Husserl.lean#L462) 从量尺中单取一件事。留下零点，把其后各条刻线分别向右移同一段正距离。即使逐条记下哪些读数落在同一条线上、哪些排在前面，记录仍可完全一样，原来等长的头两段却已不等长。这项计算已借用了几何学的量，只能标出从可辨的秩序到精确度量还须加进的条件。第 144 页把追溯的要求也加在逻辑本身。证明在规则下成立，仍有待说明这些规则所依的明见从何而来。
+[§35，第 138–140 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=164>)先暂停参与各门客观科学的工作，连同对所得结论的采用。现在仍然能考察研究者怎样实验、彼此怎样查验。他们在其中交往、制作和使用仪器的世界，胡塞尔称为生活世界。
 
-[§§37–38，第 145–149 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=171>)又从事物的普遍结构转到它们的给予方式。看刻线、换仪器、查同事的记录，注意可以一次次转移，每一次都有事物在同一世界中显现。[shifting](arguments/Husserl.lean#L480) 把逐次注意到的东西列成表，任给非负整数 w，从第 t 次到第 t＋w 次，总有一项贯穿这几次。每一项又终会退出。w 为零时取的只是单独一次注意。表上列的是个别对象。世界作为地平线预先向我们敞开，正使每一项都能作为世界中的一物被认出。转向这个平日无须留心的地平线，就要考察在显现方式不断变化、先前的认定得到印证或被修正的过程中，世界怎样持续对我们有效。这里还包括同我们共同生活、共同研究的人。
+[§36，第 141–144 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=167>)写到，换一个交往圈，原来公认为可靠的事情也可能受到怀疑。要能指明谈论的仍是眼前这件东西，就已涉及形状、运动、感性性质。胡塞尔要找出贯穿种种相对经验的普遍结构。生活世界早已有时空性。几何学的点、纯粹直线和精确性却还要经过理想化才能取得意义。
+
+拿[量尺上的刻线](arguments/Husserl.lean#L466)作一个例子。让零点留在原地，把其后的每条刻线向右移同一段距离。逐条核对哪些读数落在同一条线上、哪些排在前面，记录都可以完全一样，原先等长的头两段却已不等长。这次改动已经借用了精确的长度单位。只记下重合与先后，尚未规定两线之间究竟隔了多远。
+
+[第 144 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=169>)把追溯的要求加到了逻辑本身。数学和逻辑所研究的先天结构，胡塞尔认为都奠基在生活世界的一层更早的普遍结构中。要弄清一条规则所凭的明见从何而来，就须把这层结构本身当作一门先天研究的题材。
+
+[§§37–38，第 145–149 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=171>)再从事物的结构转到给予方式。注意可以从刻线移到仪器，再移到同事写下的记录。每次注意到的，都是世界里的一件东西。反过来，若没有任何一件东西被单独意识到，世界意识也无从实际进行。
+
+逐次列出[受注意的东西](arguments/Husserl.lean#L484)，相邻几次所见也许总有重叠，每一项又都可以退出关注。世界却不会在某一项上作为另一件东西出现。它作为地平线总已向我敞开，使我能把每项认作世界里的一物。顺着给予方式去看，就得察看个别认定怎样得到印证、遭到怀疑或修正，世界又怎样在这些变化中持续对我们有效。
+
+[§§39–40，第 151–153 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=176>)由此把悬搁再推进一步。暂停采用科学结论时，桌子、仪器照旧算作眼前存在的东西。如今要看这份有效性怎样形成，逐件暂停个别判断也办不到。每一件旁边总还有一整片照旧算数的环境。胡塞尔要求一次转过态度，把这一整个世界信念怎样起作用纳入考察。
 
 ## 主体既构成世界又处在世界之中
 
-在[《危机》§§53–54](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=208>)，生活世界分析折回到自己。我和其他人一同使这个世界对我们有意义，世界里又处处有我们自己。回到 §34b 的实验。要说同事复验了迈克耳孙的结果，我已经把迈克耳孙、复验者和我认作共同世界中的人。作为世界中可以相互辨认的人，我们又一起使这些仪器、刻线和测量结果具有公共的意义。§54b 更把人称代词的整个排列都放到反思中。此刻实行悬搁的我若径直被认作「我们」中的一员，就已经用了这个共同世界的有效性。其他人怎样对我成为也有世界的主体，我又怎样在他们中间认出自己，得一道说明。
+[《危机》§§53–54](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=208>)把由此出现的悖论落到我们身上。我和别的主体一同使这个世界对我们有意义。这个世界里面又处处有我们自己。回到迈克耳孙的实验，要说同事复验了他的结果，我已把迈克耳孙、复验者和我认作共同世界中的人。
 
-[第 189 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=214>)回借回忆的经验。此时的我在回忆，一同被给出的还有先前那个当时正在经历的我。回忆现在进行，当时的现在却没有重变成今天。他人对我也以一种不能径直成为我眼前原初经历的方式被给予。这两层有可比之处。往事能连成我自己的过去，他人却仍作为另一个对自己说「我」的人出现。借前一层说明间接给予何以可想，同把他人的生活归入我的记忆，在这一步就分开了。
+§54b 追查这里用的「我们」。胡塞尔特意纠正自己跳得过快的一步。此刻实行悬搁的是我。反思时我能认出，平日的我同时又在使这个世界对我有效。若立即把同样的转变推广到周围所有人，就从我所在的人群一下子跳到了共同构成世界的主体之间。别的主体怎样对实行悬搁的我出现，恰是在这一步里被越过了。
+
+[第 189 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=214>)借回忆说明。我此刻回忆，随着回忆一同给出的，还有先前那个当时正在经历的我。回忆现在进行，当时的现在却没有重变成今天。他人的经历也能以一种无法成为我眼下原初经历的方式向我显现。往事连入我自己的过去，他人则和我同时存在，也能对自己说「我」。
+
+再沿着第五沉思对身体和共现的分析看，别的我怎样在我的经验中出现、我们怎样在各自的经验中指向同一个自然，须从这里逐步说明。到了[第 190 页](<https://philotextes.info/spip/IMG/pdf/husserl_krisis.pdf#page=215>)，胡塞尔又把这一层关系用回世界中的人。每一个参与构成的主体同时都在共同世界中以人的身份出现。这一步他叫作自我对象化。要从世界中的我回到实行着这些活动的我，可以由我亲自作这番反思。若到心灵里再找一层实在的部分来充当先验自我，就仍然在谈世界中的人。
 
 ## 自我更新与维也纳讲演中的欧洲观念
 
-在交给日本杂志《改造》的文章中，胡塞尔把个人对自己生活的反省、评价和更新同共同体的更新联系起来。这里的材料须分清已发表的三篇和其余两份稿子，可查[手稿 F II 7 的目录和影像入口](https://hiw.kuleuven.be/digitalhusserl/items/show/3503)与[刊行说明](https://hiw.kuleuven.be/hua/kaizo-global)。判断结束了我仍持有信念，后来又能重新审查它。把这一点移到实践上，可以理解人怎样把已经形成的生活方向再当作评价对象。至于对人该成为什么、整个共同体该如何更新的规范主张，这个关于习性的例子只指出反省的一个条件。
+[弗赖堡手稿目录第 189 页](<https://husserl.phil-fak.uni-koeln.de/sites/husserl/07_Ressourcen__Links_und_Materialien/Freiburger-Indizes-HAK.pdf#page=189>)在 M III 4、F II 7 名下列出胡塞尔为日本杂志《改造》所写的稿子。前三篇依次是《更新的问题及其方法》（1923）、《本质研究的方法》（1924）和《作为个人伦理问题的更新》第一篇（1924）。另两份稿子接续个人伦理问题。[手稿 F II 7 的目录和影像入口](https://hiw.kuleuven.be/digitalhusserl/items/show/3503)和[刊行说明](https://hiw.kuleuven.be/hua/kaizo-global)可用来对照这组文稿的次序。
 
-[1935 年维也纳讲演](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_kris.html>) 用古希腊人的自然举例。若要理解他们怎样建造、祭祀、行动，只由现今物理地理学重画一张希腊地图，便会遗漏他们当时信以为真的山川、神灵和秩序。他由此争取一门能考察人的意义世界的科学。理论态度摆脱眼前实用目的，让本来只属本地习惯的有效性也经得起普遍追问。哲学由此承担一个代代可以重新检验又难以完成的任务。
+把更新放回《观念》第二卷第 254 页，可以看到个人生活中一种具体的改变。胡塞尔写到有意识的自我教育，写到给自己定下伦理目标所带来的变化。前面说我通过练习取得一项能力，也说过我能回头审查自己已经作过的决定。把两处合起来看，连以后要养成什么本领、愿意把哪些决定长久认作自己的，都可以成为有意识选择的对象。
 
-讲演接着以这种理论态度的起源界定欧洲。胡塞尔明说「欧洲」取精神意义，把美国和英属自治领列入，又以贬抑用语排除生活在欧洲的罗姆人等群体。谈印度、中国和巴比伦时，他提醒读者不可用欧洲概念轻率重述别的传统，随即又把它们的思想放回神话和实践的态度中，把真正转入普遍理论态度的突破留给希腊。要使这个独特起源的判断成立，必须也去查这些传统内部有没有人脱离当前用途去追问普遍根据、怎样理解自己的数学和天文活动。在这篇讲演里，胡塞尔对希腊人意义世界的细致说明还没有同样施及这些传统。
+[1935 年维也纳讲演](<https://www.tha.de/~harsch/germanica/Chronologie/20Jh/Husserl/hus_kris.html>)举了古希腊人所处的自然为例。若要理解他们怎样建造、祭祀和行动，只按今天的物理地理学重画一张希腊地图，便会遗漏他们当时信以为真的山川、神灵和秩序。研究人的精神生活，须把人们在其中生活、对他们有效的环境也收进来。胡塞尔接着给「欧洲」取了精神生活的意义。他把美国和英属自治领列入，却又以贬抑用语把生活在欧洲的罗姆人等群体排除在外。
+
+他把欧洲这样一种生活的开端放在希腊，随即自己提出异议。希腊人本来就向埃及人、巴比伦人学了很多。印度、中国也有遍及世界的求知兴趣，也有专门从事这种工作的群体，成果能一代代传授、发展。胡塞尔承认这些共同处，又提醒听众，用欧洲既有的哲学、数学和天文学概念去描述其他传统，容易忽略它们在各自历史中追求的东西。
+
+胡塞尔给希腊人所作的解释从好奇心开始。各地的人各有自己的习俗、诸神和关于世界的说法。面对这些差异，目光可以从本地人一向相信的东西转向世界本身究竟怎样。原先在日常事务告一段落时也会生出的好奇，成为可以终身从事的纯理论研究。后来的人接着研究，既得的见解也始终容许重新审查。胡塞尔认为，把纯理论当作一项没有预定终点的共同事业，开端只在希腊。对印度、中国和巴比伦，他则把遍及世界的认识兴趣归入神话和实践的态度。
+
+讲演还明说有第三种态度。理论一旦能够独立发展，便能转回来批评日常生活中使用的尺度和追求的目的。人依据自己认明的理由来判断和行动，也要为这种生活负起责任。讲到结尾，他把欧洲的出路说成两条，或者在疏离自身理性的过程中陷入敌视精神的野蛮，或者凭克服自然主义的「理性的英雄主义」从哲学精神中再生。他所警告的最大危险是疲倦。
+
+要检验他把这种理论生活的开端专归给希腊的判断，还须沿着他自己已承认的代际传授和专门研究往下看。印度、中国和巴比伦各自的研究者怎样说明求知的目的，怎样在传授过程中批评已有的见解，这些细节会影响我们能否把他们的工作概括为讲演所说的神话和实践态度。这篇讲演对这些传统的考察，还远没有达到它说明希腊人生活世界时要求的细致程度。

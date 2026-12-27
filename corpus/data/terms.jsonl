@@ -6822,27 +6822,27 @@
 {"calls": [], "kind": "theorem", "line": 335, "name": "Read.Carnap.weather", "path": "systems/arguments/Carnap.lean", "terms": []}
 {"kind": "def", "line": 346, "name": "Read.Carnap.window", "path": "systems/arguments/Carnap.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 239, "name": "Read.Carnap.withoutFive", "path": "systems/arguments/Carnap.lean", "terms": ["Read.Carnap.expansion"]}
-{"calls": [], "kind": "theorem", "line": 171, "name": "Read.Descartes.allies", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 162, "name": "Read.Descartes.attention", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 148, "name": "Read.Descartes.bows", "path": "systems/arguments/Descartes.lean", "terms": ["Read.Descartes.onp", "Read.Descartes.sqr"]}
-{"calls": [], "kind": "theorem", "line": 13, "name": "Read.Descartes.differingExperiment", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 127, "name": "Read.Descartes.fifthRule", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 91, "name": "Read.Descartes.fixedOrder", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 82, "name": "Read.Descartes.grouping", "path": "systems/arguments/Descartes.lean", "terms": ["Read.Descartes.pairs"]}
-{"calls": [], "kind": "theorem", "line": 49, "name": "Read.Descartes.illness", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 109, "name": "Read.Descartes.lion", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 178, "name": "Read.Descartes.allies", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 168, "name": "Read.Descartes.attention", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 154, "name": "Read.Descartes.bows", "path": "systems/arguments/Descartes.lean", "terms": ["Read.Descartes.onp", "Read.Descartes.sqr"]}
+{"calls": [], "kind": "theorem", "line": 18, "name": "Read.Descartes.differingExperiment", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 133, "name": "Read.Descartes.fifthRule", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 97, "name": "Read.Descartes.fixedOrder", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 88, "name": "Read.Descartes.grouping", "path": "systems/arguments/Descartes.lean", "terms": ["Read.Descartes.pairs"]}
+{"calls": [], "kind": "theorem", "line": 53, "name": "Read.Descartes.illness", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 115, "name": "Read.Descartes.lion", "path": "systems/arguments/Descartes.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 5, "name": "Read.Descartes.lostTraveller", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"kind": "def", "line": 139, "name": "Read.Descartes.onp", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"kind": "def", "line": 80, "name": "Read.Descartes.pairs", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 41, "name": "Read.Descartes.pupil", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 60, "name": "Read.Descartes.revisedRange", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 72, "name": "Read.Descartes.sadAir", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 132, "name": "Read.Descartes.sixthRule", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 181, "name": "Read.Descartes.spring", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"kind": "def", "line": 143, "name": "Read.Descartes.sqr", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 118, "name": "Read.Descartes.surfaces", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 100, "name": "Read.Descartes.valley", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 27, "name": "Read.Descartes.wordsAndOccasions", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"kind": "def", "line": 145, "name": "Read.Descartes.onp", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"kind": "def", "line": 86, "name": "Read.Descartes.pairs", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 46, "name": "Read.Descartes.pupil", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 63, "name": "Read.Descartes.revisedRange", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 75, "name": "Read.Descartes.sadAir", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 138, "name": "Read.Descartes.sixthRule", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 188, "name": "Read.Descartes.spring", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"kind": "def", "line": 149, "name": "Read.Descartes.sqr", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 124, "name": "Read.Descartes.surfaces", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 106, "name": "Read.Descartes.valley", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 32, "name": "Read.Descartes.wordsAndOccasions", "path": "systems/arguments/Descartes.lean", "terms": []}
 {"kind": "inductive", "line": 237, "name": "Read.Frege.Denotes", "path": "systems/arguments/Frege.lean", "terms": []}
 {"kind": "inductive", "line": 200, "name": "Read.Frege.Item", "path": "systems/arguments/Frege.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 241, "name": "Read.Frege.article", "path": "systems/arguments/Frege.lean", "terms": ["Read.Frege.Denotes"]}
@@ -6962,73 +6962,72 @@
 {"calls": [], "kind": "theorem", "line": 45, "name": "Read.Hume.vessel", "path": "systems/arguments/Hume.lean", "terms": []}
 {"kind": "def", "line": 218, "name": "Read.Hume.votes", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 181, "name": "Read.Hume.water", "path": "systems/arguments/Hume.lean", "terms": []}
-{"kind": "inductive", "line": 126, "name": "Read.Husserl.Build", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "structure", "line": 288, "name": "Read.Husserl.Field", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "inductive", "line": 215, "name": "Read.Husserl.Kind", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "inductive", "line": 238, "name": "Read.Husserl.Level", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "inductive", "line": 321, "name": "Read.Husserl.Locus", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "inductive", "line": 344, "name": "Read.Husserl.Reply", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "structure", "line": 174, "name": "Read.Husserl.Showing", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "inductive", "line": 127, "name": "Read.Husserl.Build", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "structure", "line": 294, "name": "Read.Husserl.Field", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "inductive", "line": 221, "name": "Read.Husserl.Kind", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "inductive", "line": 244, "name": "Read.Husserl.Level", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "inductive", "line": 327, "name": "Read.Husserl.Locus", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "inductive", "line": 350, "name": "Read.Husserl.Reply", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "structure", "line": 180, "name": "Read.Husserl.Showing", "path": "systems/arguments/Husserl.lean", "terms": []}
 {"kind": "def", "line": 14, "name": "Read.Husserl.addOne", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.numeral"]}
-{"kind": "def", "line": 418, "name": "Read.Husserl.advance", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "def", "line": 422, "name": "Read.Husserl.advance", "path": "systems/arguments/Husserl.lean", "terms": []}
 {"kind": "def", "line": 106, "name": "Read.Husserl.amend", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "def", "line": 346, "name": "Read.Husserl.answered", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Reply"]}
-{"kind": "def", "line": 311, "name": "Read.Husserl.appears", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "def", "line": 478, "name": "Read.Husserl.attended", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 400, "name": "Read.Husserl.beyond", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "def", "line": 352, "name": "Read.Husserl.answered", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Reply"]}
+{"kind": "def", "line": 317, "name": "Read.Husserl.appears", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "def", "line": 482, "name": "Read.Husserl.attended", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 404, "name": "Read.Husserl.beyond", "path": "systems/arguments/Husserl.lean", "terms": []}
 {"kind": "def", "line": 91, "name": "Read.Husserl.canPresent", "path": "systems/arguments/Husserl.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 18, "name": "Read.Husserl.carry", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.addOne", "Read.Husserl.digits", "Read.Husserl.numeral"]}
-{"calls": [], "kind": "theorem", "line": 312, "name": "Read.Husserl.colour", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.appears"]}
-{"kind": "def", "line": 193, "name": "Read.Husserl.confirms", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "def", "line": 293, "name": "Read.Husserl.contends", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Field"]}
+{"calls": [], "kind": "theorem", "line": 318, "name": "Read.Husserl.colour", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.appears"]}
+{"kind": "def", "line": 199, "name": "Read.Husserl.confirms", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "def", "line": 299, "name": "Read.Husserl.contends", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Field"]}
 {"calls": [], "kind": "theorem", "line": 109, "name": "Read.Husserl.correction", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.amend"]}
-{"calls": [], "kind": "theorem", "line": 196, "name": "Read.Husserl.cover", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.amend", "Read.Husserl.confirms"]}
-{"calls": [], "kind": "theorem", "line": 385, "name": "Read.Husserl.definite", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.resolves"]}
-{"kind": "def", "line": 244, "name": "Read.Husserl.depth", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Level"]}
+{"calls": [], "kind": "theorem", "line": 202, "name": "Read.Husserl.cover", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.amend", "Read.Husserl.confirms"]}
+{"calls": [], "kind": "theorem", "line": 391, "name": "Read.Husserl.definite", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "def", "line": 250, "name": "Read.Husserl.depth", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Level"]}
 {"kind": "def", "line": 10, "name": "Read.Husserl.digits", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.numeral"]}
-{"calls": [], "kind": "theorem", "line": 182, "name": "Read.Husserl.doll", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Showing", "Read.Husserl.exposed", "Read.Husserl.stairs"]}
-{"calls": [], "kind": "theorem", "line": 295, "name": "Read.Husserl.doubt", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Field", "Read.Husserl.contends"]}
+{"calls": [], "kind": "theorem", "line": 188, "name": "Read.Husserl.doll", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Showing", "Read.Husserl.exposed", "Read.Husserl.stairs"]}
+{"calls": [], "kind": "theorem", "line": 301, "name": "Read.Husserl.doubt", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Field", "Read.Husserl.contends"]}
 {"calls": [], "kind": "theorem", "line": 54, "name": "Read.Husserl.elapsed", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.still"]}
-{"calls": [], "kind": "theorem", "line": 248, "name": "Read.Husserl.engraving", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Level", "Read.Husserl.depth", "Read.Husserl.nest", "Read.Husserl.suspend"]}
-{"kind": "def", "line": 180, "name": "Read.Husserl.exposed", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Showing"]}
-{"kind": "def", "line": 323, "name": "Read.Husserl.felt", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Locus"]}
-{"calls": [], "kind": "theorem", "line": 448, "name": "Read.Husserl.finitude", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.retrace"]}
-{"kind": "def", "line": 219, "name": "Read.Husserl.form", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Kind"]}
-{"kind": "def", "line": 334, "name": "Read.Husserl.fromHere", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 223, "name": "Read.Husserl.genus", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Kind", "Read.Husserl.form", "Read.Husserl.hue"]}
-{"kind": "def", "line": 458, "name": "Read.Husserl.graduation", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.nest"]}
+{"calls": [], "kind": "theorem", "line": 254, "name": "Read.Husserl.engraving", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Level", "Read.Husserl.depth", "Read.Husserl.nest", "Read.Husserl.suspend"]}
+{"kind": "def", "line": 186, "name": "Read.Husserl.exposed", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Showing"]}
+{"kind": "def", "line": 329, "name": "Read.Husserl.felt", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Locus"]}
+{"calls": [], "kind": "theorem", "line": 452, "name": "Read.Husserl.finitude", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.retrace"]}
+{"kind": "def", "line": 225, "name": "Read.Husserl.form", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Kind"]}
+{"kind": "def", "line": 340, "name": "Read.Husserl.fromHere", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 229, "name": "Read.Husserl.genus", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Kind", "Read.Husserl.form", "Read.Husserl.hue"]}
+{"kind": "def", "line": 462, "name": "Read.Husserl.graduation", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.nest"]}
 {"kind": "def", "line": 67, "name": "Read.Husserl.holding", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 372, "name": "Read.Husserl.horizon", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "def", "line": 216, "name": "Read.Husserl.hue", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Kind"]}
-{"calls": [], "kind": "theorem", "line": 462, "name": "Read.Husserl.intervals", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.graduation"]}
-{"calls": [], "kind": "theorem", "line": 164, "name": "Read.Husserl.letterI", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "def", "line": 241, "name": "Read.Husserl.nest", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Level"]}
+{"calls": [], "kind": "theorem", "line": 378, "name": "Read.Husserl.horizon", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "def", "line": 222, "name": "Read.Husserl.hue", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Kind"]}
+{"calls": [], "kind": "theorem", "line": 466, "name": "Read.Husserl.intervals", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.graduation"]}
+{"calls": [], "kind": "theorem", "line": 170, "name": "Read.Husserl.letterI", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "def", "line": 247, "name": "Read.Husserl.nest", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Level"]}
 {"calls": [], "kind": "theorem", "line": 39, "name": "Read.Husserl.norm", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.required"]}
 {"kind": "def", "line": 6, "name": "Read.Husserl.numeral", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 335, "name": "Read.Husserl.orientation", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.fromHere"]}
+{"calls": [], "kind": "theorem", "line": 341, "name": "Read.Husserl.orientation", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.fromHere"]}
 {"calls": [], "kind": "theorem", "line": 94, "name": "Read.Husserl.other", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.canPresent"]}
-{"kind": "def", "line": 361, "name": "Read.Husserl.performs", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 362, "name": "Read.Husserl.piano", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.performs"]}
-{"calls": [], "kind": "theorem", "line": 266, "name": "Read.Husserl.pole", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.side"]}
-{"calls": [], "kind": "theorem", "line": 423, "name": "Read.Husserl.qualities", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.advance", "Read.Husserl.track"]}
-{"kind": "def", "line": 277, "name": "Read.Husserl.recede", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 131, "name": "Read.Husserl.recover", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Build"]}
+{"kind": "def", "line": 367, "name": "Read.Husserl.performs", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 368, "name": "Read.Husserl.piano", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.performs"]}
+{"calls": [], "kind": "theorem", "line": 272, "name": "Read.Husserl.pole", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.side"]}
+{"calls": [], "kind": "theorem", "line": 427, "name": "Read.Husserl.qualities", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.advance", "Read.Husserl.track"]}
+{"kind": "def", "line": 283, "name": "Read.Husserl.recede", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 132, "name": "Read.Husserl.recover", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Build"]}
 {"kind": "def", "line": 37, "name": "Read.Husserl.required", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "def", "line": 382, "name": "Read.Husserl.resolves", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 349, "name": "Read.Husserl.response", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Reply", "Read.Husserl.answered"]}
-{"kind": "def", "line": 447, "name": "Read.Husserl.retrace", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 480, "name": "Read.Husserl.shifting", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.attended"]}
-{"kind": "def", "line": 265, "name": "Read.Husserl.side", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "def", "line": 324, "name": "Read.Husserl.sites", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Locus", "Read.Husserl.felt"]}
-{"calls": [], "kind": "theorem", "line": 154, "name": "Read.Husserl.species", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"kind": "def", "line": 179, "name": "Read.Husserl.stairs", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Showing"]}
+{"calls": [], "kind": "theorem", "line": 355, "name": "Read.Husserl.response", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Reply", "Read.Husserl.answered"]}
+{"kind": "def", "line": 451, "name": "Read.Husserl.retrace", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 484, "name": "Read.Husserl.shifting", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.attended"]}
+{"kind": "def", "line": 271, "name": "Read.Husserl.side", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "def", "line": 330, "name": "Read.Husserl.sites", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Locus", "Read.Husserl.felt"]}
+{"calls": [], "kind": "theorem", "line": 160, "name": "Read.Husserl.species", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"kind": "def", "line": 185, "name": "Read.Husserl.stairs", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Showing"]}
 {"calls": [], "kind": "theorem", "line": 72, "name": "Read.Husserl.stance", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.holding"]}
 {"kind": "def", "line": 52, "name": "Read.Husserl.still", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 279, "name": "Read.Husserl.stream", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.recede"]}
-{"kind": "def", "line": 235, "name": "Read.Husserl.suspend", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 410, "name": "Read.Husserl.tolerance", "path": "systems/arguments/Husserl.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 326, "name": "Read.Husserl.touching", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Locus", "Read.Husserl.sites"]}
-{"kind": "def", "line": 419, "name": "Read.Husserl.track", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.advance", "Read.Husserl.nest"]}
+{"calls": [], "kind": "theorem", "line": 285, "name": "Read.Husserl.stream", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.recede"]}
+{"kind": "def", "line": 241, "name": "Read.Husserl.suspend", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 414, "name": "Read.Husserl.tolerance", "path": "systems/arguments/Husserl.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 332, "name": "Read.Husserl.touching", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.Locus", "Read.Husserl.sites"]}
+{"kind": "def", "line": 423, "name": "Read.Husserl.track", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.advance", "Read.Husserl.nest"]}
 {"kind": "inductive", "line": 6, "name": "Read.Kant.Mark", "path": "systems/arguments/Kant.lean", "terms": []}
 {"kind": "inductive", "line": 280, "name": "Read.Kant.Office", "path": "systems/arguments/Kant.lean", "terms": []}
 {"kind": "abbrev", "line": 8, "name": "Read.Kant.Point", "path": "systems/arguments/Kant.lean", "terms": []}
@@ -7181,48 +7180,48 @@
 {"kind": "inductive", "line": 23, "name": "Read.Marx.Chain", "path": "systems/arguments/Marx.lean", "terms": []}
 {"kind": "inductive", "line": 5, "name": "Read.Marx.Timber", "path": "systems/arguments/Marx.lean", "terms": []}
 {"kind": "def", "line": 57, "name": "Read.Marx.bothMarkets", "path": "systems/arguments/Marx.lean", "terms": []}
-{"kind": "def", "line": 187, "name": "Read.Marx.buys", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.sells"]}
+{"kind": "def", "line": 185, "name": "Read.Marx.buys", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.sells"]}
 {"calls": [], "kind": "theorem", "line": 77, "name": "Read.Marx.capitals", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.cost", "Read.Marx.inputs", "Read.Marx.price", "Read.Marx.total", "Read.Marx.value"]}
 {"calls": [], "kind": "theorem", "line": 95, "name": "Read.Marx.claims", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 203, "name": "Read.Marx.clear", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 248, "name": "Read.Marx.combine", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 201, "name": "Read.Marx.clear", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 246, "name": "Read.Marx.combine", "path": "systems/arguments/Marx.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 105, "name": "Read.Marx.commune", "path": "systems/arguments/Marx.lean", "terms": []}
 {"kind": "def", "line": 72, "name": "Read.Marx.cost", "path": "systems/arguments/Marx.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 88, "name": "Read.Marx.costs", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 197, "name": "Read.Marx.currency", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 195, "name": "Read.Marx.currency", "path": "systems/arguments/Marx.lean", "terms": []}
 {"kind": "def", "line": 7, "name": "Read.Marx.detached", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.Timber"]}
-{"calls": [], "kind": "theorem", "line": 170, "name": "Read.Marx.eight", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 168, "name": "Read.Marx.eight", "path": "systems/arguments/Marx.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 60, "name": "Read.Marx.exchange", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.bothMarkets"]}
-{"calls": [], "kind": "theorem", "line": 243, "name": "Read.Marx.family", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 135, "name": "Read.Marx.growth", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 229, "name": "Read.Marx.hourly", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 162, "name": "Read.Marx.house", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 241, "name": "Read.Marx.family", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 133, "name": "Read.Marx.growth", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 227, "name": "Read.Marx.hourly", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 160, "name": "Read.Marx.house", "path": "systems/arguments/Marx.lean", "terms": []}
 {"kind": "def", "line": 71, "name": "Read.Marx.inputs", "path": "systems/arguments/Marx.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 41, "name": "Read.Marx.machine", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 287, "name": "Read.Marx.offsets", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.cost", "Read.Marx.inputs", "Read.Marx.total", "Read.Marx.value"]}
-{"calls": [], "kind": "theorem", "line": 280, "name": "Read.Marx.paper", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 234, "name": "Read.Marx.partDay", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 189, "name": "Read.Marx.pause", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.buys", "Read.Marx.sells"]}
-{"calls": [], "kind": "theorem", "line": 238, "name": "Read.Marx.piece", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 285, "name": "Read.Marx.offsets", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.cost", "Read.Marx.inputs", "Read.Marx.total", "Read.Marx.value"]}
+{"calls": [], "kind": "theorem", "line": 278, "name": "Read.Marx.paper", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 232, "name": "Read.Marx.partDay", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 187, "name": "Read.Marx.pause", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.buys", "Read.Marx.sells"]}
+{"calls": [], "kind": "theorem", "line": 236, "name": "Read.Marx.piece", "path": "systems/arguments/Marx.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 27, "name": "Read.Marx.plots", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.Chain"]}
 {"kind": "def", "line": 74, "name": "Read.Marx.price", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.cost"]}
-{"calls": [], "kind": "theorem", "line": 143, "name": "Read.Marx.rate", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 218, "name": "Read.Marx.remaining", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 274, "name": "Read.Marx.revolving", "path": "systems/arguments/Marx.lean", "terms": []}
-{"kind": "def", "line": 186, "name": "Read.Marx.sells", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 223, "name": "Read.Marx.senior", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 252, "name": "Read.Marx.seventh", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 179, "name": "Read.Marx.shares", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 141, "name": "Read.Marx.rate", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 216, "name": "Read.Marx.remaining", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 272, "name": "Read.Marx.revolving", "path": "systems/arguments/Marx.lean", "terms": []}
+{"kind": "def", "line": 184, "name": "Read.Marx.sells", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 221, "name": "Read.Marx.senior", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 250, "name": "Read.Marx.seventh", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 177, "name": "Read.Marx.shares", "path": "systems/arguments/Marx.lean", "terms": []}
 {"kind": "def", "line": 11, "name": "Read.Marx.takesProperty", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.Timber"]}
 {"calls": [], "kind": "theorem", "line": 16, "name": "Read.Marx.timber", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.Timber", "Read.Marx.detached", "Read.Marx.takesProperty"]}
 {"kind": "def", "line": 75, "name": "Read.Marx.total", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 259, "name": "Read.Marx.transport", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 126, "name": "Read.Marx.turns", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.yearly"]}
+{"calls": [], "kind": "theorem", "line": 257, "name": "Read.Marx.transport", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 124, "name": "Read.Marx.turns", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.yearly"]}
 {"kind": "def", "line": 73, "name": "Read.Marx.value", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.cost"]}
-{"calls": [], "kind": "theorem", "line": 152, "name": "Read.Marx.waterfall", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 267, "name": "Read.Marx.wear", "path": "systems/arguments/Marx.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 211, "name": "Read.Marx.yarn", "path": "systems/arguments/Marx.lean", "terms": []}
-{"kind": "def", "line": 122, "name": "Read.Marx.yearly", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 150, "name": "Read.Marx.waterfall", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 265, "name": "Read.Marx.wear", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 209, "name": "Read.Marx.yarn", "path": "systems/arguments/Marx.lean", "terms": []}
+{"kind": "def", "line": 120, "name": "Read.Marx.yearly", "path": "systems/arguments/Marx.lean", "terms": []}
 {"kind": "inductive", "line": 20, "name": "Read.Russell.Needs", "path": "systems/arguments/Russell.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 97, "name": "Read.Russell.analogy", "path": "systems/arguments/Russell.lean", "terms": []}
 {"kind": "def", "line": 278, "name": "Read.Russell.atLeast", "path": "systems/arguments/Russell.lean", "terms": []}
@@ -8383,50 +8382,48 @@
 {"kind": "def", "line": 106, "name": "Recheck.Implication.tuesday", "path": "notes/checks/Implication.lean", "terms": ["Recheck.Implication.Day"]}
 {"calls": [], "kind": "theorem", "line": 86, "name": "Recheck.Implication.twoCases", "path": "notes/checks/Implication.lean", "terms": ["Recheck.Implication.Eight"]}
 {"calls": [], "kind": "theorem", "line": 33, "name": "Recheck.Implication.unknownSide", "path": "notes/checks/Implication.lean", "terms": ["Recheck.Implication.Material"]}
-{"kind": "structure", "line": 110, "name": "Recheck.Inquiry.Assurance.Weights", "path": "notes/checks/Inquiry.lean", "terms": []}
-{"calls": ["PhilosophyLean.Velleman.Sociality.all_depths", "Recheck.Inquiry.Assurance.depthFromOdds"], "kind": "theorem", "line": 150, "name": "Recheck.Inquiry.Assurance.atAllOdds", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Doables.common", "Recheck.Inquiry.Assurance.Weights", "Recheck.Inquiry.Assurance.stage"]}
-{"calls": ["Recheck.Inquiry.Assurance.atAllOdds", "Recheck.Inquiry.Assurance.sameLayers"], "kind": "theorem", "line": 202, "name": "Recheck.Inquiry.Assurance.commonAtThreeScenes", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Confidence.layer", "PhilosophyLean.Velleman.Confidence.shared", "PhilosophyLean.Velleman.Doables.Scene", "PhilosophyLean.Velleman.Doables.common", "PhilosophyLean.Velleman.Doables.indistinguishable"]}
-{"calls": [], "kind": "theorem", "line": 125, "name": "Recheck.Inquiry.Assurance.depthFromOdds", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Sociality.depth", "Recheck.Inquiry.Assurance.Weights", "Recheck.Inquiry.Assurance.stage"]}
-{"calls": ["PhilosophyLean.Velleman.Confidence.exactThreshold"], "kind": "theorem", "line": 96, "name": "Recheck.Inquiry.Assurance.fixedWeights", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Confidence.layer", "PhilosophyLean.Velleman.Doables.Scene"]}
-{"calls": [], "kind": "theorem", "line": 193, "name": "Recheck.Inquiry.Assurance.sameLayers", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Confidence.layer", "PhilosophyLean.Velleman.Confidence.shared", "PhilosophyLean.Velleman.Doables.Scene", "PhilosophyLean.Velleman.Doables.indistinguishable", "Recheck.Inquiry.Assurance.stage", "Recheck.Inquiry.Assurance.streetWeights"]}
-{"kind": "def", "line": 118, "name": "Recheck.Inquiry.Assurance.stage", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Assurance.Weights"]}
-{"kind": "def", "line": 172, "name": "Recheck.Inquiry.Assurance.streetWeights", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Confidence.weight", "PhilosophyLean.Velleman.Doables.Scene", "PhilosophyLean.Velleman.Doables.indistinguishable", "Recheck.Inquiry.Assurance.Weights"]}
-{"calls": [], "kind": "theorem", "line": 247, "name": "Recheck.Inquiry.Questions.advantageous", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.WeaklyBeats", "Recheck.Inquiry.Questions.bet"]}
-{"calls": ["PhilosophyLean.Weatherson.anisa_risk", "PhilosophyLean.Weatherson.beaten_not_best", "PhilosophyLean.Weatherson.blue_best_assuming_date", "Recheck.Inquiry.Questions.twoQuestions"], "kind": "theorem", "line": 278, "name": "Recheck.Inquiry.Questions.anisaIntersection", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Best", "PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.blueFixed", "PhilosophyLean.Weatherson.blueTrue", "PhilosophyLean.Weatherson.prize", "PhilosophyLean.Weatherson.redFixed", "Recheck.Inquiry.Questions.paired", "Recheck.Inquiry.Questions.restrictTo"]}
-{"kind": "def", "line": 243, "name": "Recheck.Inquiry.Questions.bet", "path": "notes/checks/Inquiry.lean", "terms": []}
-{"calls": ["Recheck.Inquiry.Questions.coinTest"], "kind": "theorem", "line": 369, "name": "Recheck.Inquiry.Questions.coinCases", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.Rationality.implicationBC", "PhilosophyLean.Weatherson.blueFixed", "Recheck.Inquiry.Questions.coinTables"]}
-{"kind": "def", "line": 353, "name": "Recheck.Inquiry.Questions.coinTables", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.headsBet", "Recheck.Inquiry.Questions.comparisonOf", "Recheck.Inquiry.Questions.laterAndFirst", "Recheck.Inquiry.Questions.paired"]}
-{"calls": ["PhilosophyLean.Weatherson.Rationality.coinAgreement", "PhilosophyLean.Weatherson.weaker_coin_claim_dominates", "Recheck.Inquiry.Questions.twoQuestions"], "kind": "theorem", "line": 356, "name": "Recheck.Inquiry.Questions.coinTest", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.RCQ", "Recheck.Inquiry.Questions.coinTables"]}
-{"kind": "def", "line": 289, "name": "Recheck.Inquiry.Questions.comparisonOf", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Table", "PhilosophyLean.Weatherson.WeaklyBeats"]}
-{"calls": ["Recheck.Inquiry.Questions.whenTied"], "kind": "theorem", "line": 335, "name": "Recheck.Inquiry.Questions.fullWeight", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.ConditionalInquiry.modalPrize", "PhilosophyLean.Weatherson.ConditionalInquiry.zeroWeightScore", "PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "Recheck.Inquiry.Questions.comparisonOf", "Recheck.Inquiry.Questions.paired", "Recheck.Inquiry.Questions.restrictTo"]}
-{"calls": ["PhilosophyLean.Weatherson.probability_one_and_dominance", "Recheck.Inquiry.Questions.coinCases"], "kind": "theorem", "line": 380, "name": "Recheck.Inquiry.Questions.fullWeightCoin", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.Rationality.implicationBC", "PhilosophyLean.Weatherson.blueFixed", "Recheck.Inquiry.Questions.coinTables"]}
-{"calls": [], "kind": "theorem", "line": 229, "name": "Recheck.Inquiry.Questions.keepsTable", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Questions.restrictTo"]}
-{"kind": "def", "line": 352, "name": "Recheck.Inquiry.Questions.laterAndFirst", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Pair"]}
-{"kind": "def", "line": 220, "name": "Recheck.Inquiry.Questions.onColumns", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "Recheck.Inquiry.Questions.restrictTo"]}
-{"kind": "def", "line": 255, "name": "Recheck.Inquiry.Questions.paired", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.WeaklyBeats", "Recheck.Inquiry.Questions.bet", "Recheck.Inquiry.Questions.onColumns"]}
-{"kind": "def", "line": 218, "name": "Recheck.Inquiry.Questions.restrictTo", "path": "notes/checks/Inquiry.lean", "terms": []}
-{"calls": ["Recheck.Inquiry.Questions.keepsTable"], "kind": "theorem", "line": 234, "name": "Recheck.Inquiry.Questions.singleQuestion", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "Recheck.Inquiry.Questions.onColumns"]}
-{"calls": [], "kind": "theorem", "line": 293, "name": "Recheck.Inquiry.Questions.strictColumn", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Table", "PhilosophyLean.Weatherson.WeaklyBeats", "Recheck.Inquiry.Questions.restrictTo"]}
-{"calls": ["Recheck.Inquiry.Questions.strictColumn", "Recheck.Inquiry.Questions.twoQuestions"], "kind": "theorem", "line": 303, "name": "Recheck.Inquiry.Questions.survives", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.Table", "PhilosophyLean.Weatherson.WeaklyBeats", "Recheck.Inquiry.Questions.comparisonOf", "Recheck.Inquiry.Questions.paired"]}
-{"calls": ["Recheck.Inquiry.Questions.advantageous"], "kind": "theorem", "line": 262, "name": "Recheck.Inquiry.Questions.twoQuestions", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "Recheck.Inquiry.Questions.paired", "Recheck.Inquiry.Questions.restrictTo"]}
-{"calls": ["Recheck.Inquiry.Questions.survives"], "kind": "theorem", "line": 315, "name": "Recheck.Inquiry.Questions.whenTied", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.Table", "Recheck.Inquiry.Questions.comparisonOf", "Recheck.Inquiry.Questions.paired", "Recheck.Inquiry.Questions.restrictTo"]}
+{"kind": "structure", "line": 99, "name": "Recheck.Inquiry.Assurance.Weights", "path": "notes/checks/Inquiry.lean", "terms": []}
+{"calls": ["PhilosophyLean.Velleman.Sociality.all_depths", "Recheck.Inquiry.Assurance.depthFromOdds"], "kind": "theorem", "line": 139, "name": "Recheck.Inquiry.Assurance.atAllOdds", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Doables.common", "Recheck.Inquiry.Assurance.Weights", "Recheck.Inquiry.Assurance.stage"]}
+{"calls": ["Recheck.Inquiry.Assurance.atAllOdds", "Recheck.Inquiry.Assurance.sameLayers"], "kind": "theorem", "line": 191, "name": "Recheck.Inquiry.Assurance.commonAtThreeScenes", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Confidence.layer", "PhilosophyLean.Velleman.Confidence.shared", "PhilosophyLean.Velleman.Doables.Scene", "PhilosophyLean.Velleman.Doables.common", "PhilosophyLean.Velleman.Doables.indistinguishable"]}
+{"calls": [], "kind": "theorem", "line": 114, "name": "Recheck.Inquiry.Assurance.depthFromOdds", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Sociality.depth", "Recheck.Inquiry.Assurance.Weights", "Recheck.Inquiry.Assurance.stage"]}
+{"calls": ["PhilosophyLean.Velleman.Confidence.exactThreshold"], "kind": "theorem", "line": 85, "name": "Recheck.Inquiry.Assurance.fixedWeights", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Confidence.layer", "PhilosophyLean.Velleman.Doables.Scene"]}
+{"calls": [], "kind": "theorem", "line": 182, "name": "Recheck.Inquiry.Assurance.sameLayers", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Confidence.layer", "PhilosophyLean.Velleman.Confidence.shared", "PhilosophyLean.Velleman.Doables.Scene", "PhilosophyLean.Velleman.Doables.indistinguishable", "Recheck.Inquiry.Assurance.stage", "Recheck.Inquiry.Assurance.streetWeights"]}
+{"kind": "def", "line": 107, "name": "Recheck.Inquiry.Assurance.stage", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Assurance.Weights"]}
+{"kind": "def", "line": 161, "name": "Recheck.Inquiry.Assurance.streetWeights", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Confidence.weight", "PhilosophyLean.Velleman.Doables.Scene", "PhilosophyLean.Velleman.Doables.indistinguishable", "Recheck.Inquiry.Assurance.Weights"]}
+{"calls": [], "kind": "theorem", "line": 236, "name": "Recheck.Inquiry.Questions.advantageous", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.WeaklyBeats", "Recheck.Inquiry.Questions.bet"]}
+{"calls": ["PhilosophyLean.Weatherson.anisa_risk", "PhilosophyLean.Weatherson.beaten_not_best", "PhilosophyLean.Weatherson.blue_best_assuming_date", "Recheck.Inquiry.Questions.twoQuestions"], "kind": "theorem", "line": 267, "name": "Recheck.Inquiry.Questions.anisaIntersection", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Best", "PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.blueFixed", "PhilosophyLean.Weatherson.blueTrue", "PhilosophyLean.Weatherson.prize", "PhilosophyLean.Weatherson.redFixed", "Recheck.Inquiry.Questions.paired", "Recheck.Inquiry.Questions.restrictTo"]}
+{"kind": "def", "line": 232, "name": "Recheck.Inquiry.Questions.bet", "path": "notes/checks/Inquiry.lean", "terms": []}
+{"calls": ["Recheck.Inquiry.Questions.coinTest"], "kind": "theorem", "line": 358, "name": "Recheck.Inquiry.Questions.coinCases", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.Rationality.implicationBC", "PhilosophyLean.Weatherson.blueFixed", "Recheck.Inquiry.Questions.coinTables"]}
+{"kind": "def", "line": 342, "name": "Recheck.Inquiry.Questions.coinTables", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.headsBet", "Recheck.Inquiry.Questions.comparisonOf", "Recheck.Inquiry.Questions.laterAndFirst", "Recheck.Inquiry.Questions.paired"]}
+{"calls": ["PhilosophyLean.Weatherson.Rationality.coinAgreement", "PhilosophyLean.Weatherson.weaker_coin_claim_dominates", "Recheck.Inquiry.Questions.twoQuestions"], "kind": "theorem", "line": 345, "name": "Recheck.Inquiry.Questions.coinTest", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.RCQ", "Recheck.Inquiry.Questions.coinTables"]}
+{"kind": "def", "line": 278, "name": "Recheck.Inquiry.Questions.comparisonOf", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Table", "PhilosophyLean.Weatherson.WeaklyBeats"]}
+{"calls": ["Recheck.Inquiry.Questions.whenTied"], "kind": "theorem", "line": 324, "name": "Recheck.Inquiry.Questions.fullWeight", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.ConditionalInquiry.modalPrize", "PhilosophyLean.Weatherson.ConditionalInquiry.zeroWeightScore", "PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "Recheck.Inquiry.Questions.comparisonOf", "Recheck.Inquiry.Questions.paired", "Recheck.Inquiry.Questions.restrictTo"]}
+{"calls": ["PhilosophyLean.Weatherson.probability_one_and_dominance", "Recheck.Inquiry.Questions.coinCases"], "kind": "theorem", "line": 369, "name": "Recheck.Inquiry.Questions.fullWeightCoin", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.Pair", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.Rationality.implicationBC", "PhilosophyLean.Weatherson.blueFixed", "Recheck.Inquiry.Questions.coinTables"]}
+{"calls": [], "kind": "theorem", "line": 218, "name": "Recheck.Inquiry.Questions.keepsTable", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Questions.restrictTo"]}
+{"kind": "def", "line": 341, "name": "Recheck.Inquiry.Questions.laterAndFirst", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Pair"]}
+{"kind": "def", "line": 209, "name": "Recheck.Inquiry.Questions.onColumns", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "Recheck.Inquiry.Questions.restrictTo"]}
+{"kind": "def", "line": 244, "name": "Recheck.Inquiry.Questions.paired", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.WeaklyBeats", "Recheck.Inquiry.Questions.bet", "Recheck.Inquiry.Questions.onColumns"]}
+{"kind": "def", "line": 207, "name": "Recheck.Inquiry.Questions.restrictTo", "path": "notes/checks/Inquiry.lean", "terms": []}
+{"calls": ["Recheck.Inquiry.Questions.keepsTable"], "kind": "theorem", "line": 223, "name": "Recheck.Inquiry.Questions.singleQuestion", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "Recheck.Inquiry.Questions.onColumns"]}
+{"calls": [], "kind": "theorem", "line": 282, "name": "Recheck.Inquiry.Questions.strictColumn", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Table", "PhilosophyLean.Weatherson.WeaklyBeats", "Recheck.Inquiry.Questions.restrictTo"]}
+{"calls": ["Recheck.Inquiry.Questions.strictColumn", "Recheck.Inquiry.Questions.twoQuestions"], "kind": "theorem", "line": 292, "name": "Recheck.Inquiry.Questions.survives", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.Table", "PhilosophyLean.Weatherson.WeaklyBeats", "Recheck.Inquiry.Questions.comparisonOf", "Recheck.Inquiry.Questions.paired"]}
+{"calls": ["Recheck.Inquiry.Questions.advantageous"], "kind": "theorem", "line": 251, "name": "Recheck.Inquiry.Questions.twoQuestions", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "Recheck.Inquiry.Questions.paired", "Recheck.Inquiry.Questions.restrictTo"]}
+{"calls": ["Recheck.Inquiry.Questions.survives"], "kind": "theorem", "line": 304, "name": "Recheck.Inquiry.Questions.whenTied", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Weatherson.Dispositions", "PhilosophyLean.Weatherson.Given", "PhilosophyLean.Weatherson.RCQ", "PhilosophyLean.Weatherson.Table", "Recheck.Inquiry.Questions.comparisonOf", "Recheck.Inquiry.Questions.paired", "Recheck.Inquiry.Questions.restrictTo"]}
 {"kind": "def", "line": 20, "name": "Recheck.Inquiry.Scope.here", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.AristotleInBali.Language", "PhilosophyLean.Velleman.AristotleInBali.Place"]}
 {"calls": ["PhilosophyLean.Velleman.AristotleInBali.fact_stable_requirement_local"], "kind": "theorem", "line": 23, "name": "Recheck.Inquiry.Scope.localUse", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.AristotleInBali.Language", "PhilosophyLean.Velleman.AristotleInBali.Place", "PhilosophyLean.Velleman.AristotleInBali.inForceAt", "Recheck.Inquiry.Scope.here", "Recheck.Inquiry.Scope.standing"]}
 {"kind": "def", "line": 17, "name": "Recheck.Inquiry.Scope.standing", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.AristotleInBali.Language", "PhilosophyLean.Velleman.AristotleInBali.Place", "PhilosophyLean.Velleman.AristotleInBali.linguisticFact"]}
-{"calls": [], "kind": "theorem", "line": 427, "name": "Recheck.Inquiry.Speech.after", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Speech.continues"]}
-{"kind": "def", "line": 415, "name": "Recheck.Inquiry.Speech.aware", "path": "notes/checks/Inquiry.lean", "terms": []}
-{"kind": "def", "line": 425, "name": "Recheck.Inquiry.Speech.continues", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Speech.speaking"]}
-{"calls": ["Recheck.Inquiry.Speech.after", "Recheck.Inquiry.Speech.overlap"], "kind": "theorem", "line": 434, "name": "Recheck.Inquiry.Speech.lastWord", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Seriousness.collision", "Recheck.Inquiry.Speech.aware", "Recheck.Inquiry.Speech.continues", "Recheck.Inquiry.Speech.speaking"]}
-{"calls": [], "kind": "theorem", "line": 417, "name": "Recheck.Inquiry.Speech.overlap", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Seriousness.collision", "Recheck.Inquiry.Speech.aware", "Recheck.Inquiry.Speech.speaking"]}
-{"calls": [], "kind": "theorem", "line": 398, "name": "Recheck.Inquiry.Speech.reversed", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Seriousness.collision"]}
-{"calls": ["Recheck.Inquiry.Speech.after", "Recheck.Inquiry.Speech.overlap"], "kind": "theorem", "line": 439, "name": "Recheck.Inquiry.Speech.sameSpeech", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Seriousness.collision", "Recheck.Inquiry.Speech.aware", "Recheck.Inquiry.Speech.continues", "Recheck.Inquiry.Speech.speaking"]}
-{"kind": "def", "line": 414, "name": "Recheck.Inquiry.Speech.speaking", "path": "notes/checks/Inquiry.lean", "terms": []}
-{"kind": "inductive", "line": 61, "name": "Recheck.Inquiry.Translation.Mark", "path": "notes/checks/Inquiry.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 42, "name": "Recheck.Inquiry.Translation.back", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Coordinated", "PhilosophyLean.Velleman.Doables.readsAcross", "PhilosophyLean.Velleman.Schema"]}
-{"calls": ["Recheck.Inquiry.Translation.back"], "kind": "theorem", "line": 52, "name": "Recheck.Inquiry.Translation.both", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Coordinated", "PhilosophyLean.Velleman.Doables.readsAcross", "PhilosophyLean.Velleman.Schema"]}
-{"kind": "def", "line": 71, "name": "Recheck.Inquiry.Translation.code", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Schema", "Recheck.Inquiry.Translation.Mark", "Recheck.Inquiry.Translation.rotate"]}
-{"calls": [], "kind": "theorem", "line": 75, "name": "Recheck.Inquiry.Translation.movesButLoses", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Coordinated", "PhilosophyLean.Velleman.Doables.readsAcross", "Recheck.Inquiry.Translation.Mark", "Recheck.Inquiry.Translation.code", "Recheck.Inquiry.Translation.rotate"]}
-{"kind": "def", "line": 65, "name": "Recheck.Inquiry.Translation.rotate", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Translation.Mark"]}
+{"calls": [], "kind": "theorem", "line": 416, "name": "Recheck.Inquiry.Speech.after", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Speech.continues"]}
+{"kind": "def", "line": 404, "name": "Recheck.Inquiry.Speech.aware", "path": "notes/checks/Inquiry.lean", "terms": []}
+{"kind": "def", "line": 414, "name": "Recheck.Inquiry.Speech.continues", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Speech.speaking"]}
+{"calls": ["Recheck.Inquiry.Speech.after", "Recheck.Inquiry.Speech.overlap"], "kind": "theorem", "line": 423, "name": "Recheck.Inquiry.Speech.lastWord", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Seriousness.collision", "Recheck.Inquiry.Speech.aware", "Recheck.Inquiry.Speech.continues", "Recheck.Inquiry.Speech.speaking"]}
+{"calls": [], "kind": "theorem", "line": 406, "name": "Recheck.Inquiry.Speech.overlap", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Seriousness.collision", "Recheck.Inquiry.Speech.aware", "Recheck.Inquiry.Speech.speaking"]}
+{"calls": [], "kind": "theorem", "line": 387, "name": "Recheck.Inquiry.Speech.reversed", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Seriousness.collision"]}
+{"calls": ["Recheck.Inquiry.Speech.after", "Recheck.Inquiry.Speech.overlap"], "kind": "theorem", "line": 428, "name": "Recheck.Inquiry.Speech.sameSpeech", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Seriousness.collision", "Recheck.Inquiry.Speech.aware", "Recheck.Inquiry.Speech.continues", "Recheck.Inquiry.Speech.speaking"]}
+{"kind": "def", "line": 403, "name": "Recheck.Inquiry.Speech.speaking", "path": "notes/checks/Inquiry.lean", "terms": []}
+{"calls": ["PhilosophyLean.Velleman.AristotleInBali.anticipated_uptake", "PhilosophyLean.Velleman.Doables.gaze_needs_context"], "kind": "theorem", "line": 42, "name": "Recheck.Inquiry.Uptake.direction", "path": "notes/checks/Inquiry.lean", "terms": ["PhilosophyLean.Velleman.Coordinated", "PhilosophyLean.Velleman.Schema"]}
+{"kind": "def", "line": 53, "name": "Recheck.Inquiry.Uptake.firstAt", "path": "notes/checks/Inquiry.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 56, "name": "Recheck.Inquiry.Uptake.firstNotice", "path": "notes/checks/Inquiry.lean", "terms": ["Recheck.Inquiry.Uptake.firstAt"]}
+{"calls": [], "kind": "theorem", "line": 67, "name": "Recheck.Inquiry.Uptake.invited", "path": "notes/checks/Inquiry.lean", "terms": []}
 {"kind": "def", "line": 236, "name": "Recheck.Instants.Across", "path": "notes/checks/Instants.lean", "terms": []}
 {"kind": "def", "line": 418, "name": "Recheck.Instants.At", "path": "notes/checks/Instants.lean", "terms": []}
 {"kind": "def", "line": 42, "name": "Recheck.Instants.Before", "path": "notes/checks/Instants.lean", "terms": ["Recheck.Instants.Fixed", "Recheck.Instants.Instant"]}
@@ -10050,24 +10047,24 @@
 {"calls": [], "kind": "theorem", "line": 642, "name": "Scope.Brandom.altered_twoAssessors", "path": "systems/arguments/Brandom.lean", "terms": ["Read.Brandom.Score", "Read.Brandom.TakesToKnow"]}
 {"calls": [], "kind": "theorem", "line": 399, "name": "Scope.Carnap.altered_project", "path": "systems/arguments/Carnap.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 393, "name": "Scope.Carnap.altered_smallerSide", "path": "systems/arguments/Carnap.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 205, "name": "Scope.Descartes.altered_revisedRange", "path": "systems/arguments/Descartes.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 197, "name": "Scope.Descartes.altered_wordsAndOccasions", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 212, "name": "Scope.Descartes.altered_revisedRange", "path": "systems/arguments/Descartes.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 204, "name": "Scope.Descartes.altered_wordsAndOccasions", "path": "systems/arguments/Descartes.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 400, "name": "Scope.Frege.altered_copernicus", "path": "systems/arguments/Frege.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 392, "name": "Scope.Frege.altered_roots", "path": "systems/arguments/Frege.lean", "terms": []}
 {"calls": ["Read.Hegel.doubled"], "kind": "theorem", "line": 404, "name": "Scope.Hegel.altered_doubled", "path": "systems/arguments/Hegel.lean", "terms": ["Read.Hegel.Demand"]}
 {"calls": [], "kind": "theorem", "line": 410, "name": "Scope.Hegel.altered_relief", "path": "systems/arguments/Hegel.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 297, "name": "Scope.Hume.altered_otherSource", "path": "systems/arguments/Hume.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 303, "name": "Scope.Hume.altered_rowers", "path": "systems/arguments/Hume.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 498, "name": "Scope.Husserl.altered_elapsed", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.still"]}
-{"calls": [], "kind": "theorem", "line": 504, "name": "Scope.Husserl.altered_norm", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.required"]}
+{"calls": [], "kind": "theorem", "line": 502, "name": "Scope.Husserl.altered_elapsed", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.still"]}
+{"calls": [], "kind": "theorem", "line": 508, "name": "Scope.Husserl.altered_norm", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.required"]}
 {"calls": [], "kind": "theorem", "line": 403, "name": "Scope.Kant.altered_franchise", "path": "systems/arguments/Kant.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 396, "name": "Scope.Kant.altered_loan", "path": "systems/arguments/Kant.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 294, "name": "Scope.Leibniz.altered_places", "path": "systems/arguments/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 287, "name": "Scope.Leibniz.altered_wheel", "path": "systems/arguments/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 489, "name": "Scope.MacFarlane.altered_delay", "path": "systems/arguments/MacFarlane.lean", "terms": ["Read.MacFarlane.BeforeNotice", "Read.MacFarlane.Standing"]}
 {"calls": [], "kind": "theorem", "line": 496, "name": "Scope.MacFarlane.altered_richard", "path": "systems/arguments/MacFarlane.lean", "terms": ["Read.MacFarlane.Tall"]}
-{"calls": ["Read.Marx.capitals"], "kind": "theorem", "line": 301, "name": "Scope.Marx.altered_capitals", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.cost", "Read.Marx.inputs", "Read.Marx.price", "Read.Marx.total", "Read.Marx.value"]}
-{"calls": [], "kind": "theorem", "line": 308, "name": "Scope.Marx.altered_claims", "path": "systems/arguments/Marx.lean", "terms": []}
+{"calls": ["Read.Marx.capitals"], "kind": "theorem", "line": 299, "name": "Scope.Marx.altered_capitals", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.cost", "Read.Marx.inputs", "Read.Marx.price", "Read.Marx.total", "Read.Marx.value"]}
+{"calls": [], "kind": "theorem", "line": 306, "name": "Scope.Marx.altered_claims", "path": "systems/arguments/Marx.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 381, "name": "Scope.Russell.altered_scott", "path": "systems/arguments/Russell.lean", "terms": ["Read.Russell.openQuestion", "Read.Russell.theAuthor", "Read.Russell.wroteIn"]}
 {"calls": ["Read.Russell.frown"], "kind": "theorem", "line": 394, "name": "Scope.Russell.altered_stimulus", "path": "systems/arguments/Russell.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 387, "name": "Scope.Russell.altered_twoTimes", "path": "systems/arguments/Russell.lean", "terms": ["Read.Russell.law"]}

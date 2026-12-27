@@ -95,15 +95,16 @@ CREATE TABLE paired_review (
   supplement TEXT REFERENCES supplementary_proof, variant TEXT REFERENCES variant_proof,
   PRIMARY KEY(version,target),
   CHECK ((entry IS NOT NULL) + (reconstruction IS NOT NULL) + (supplement IS NOT NULL) + (variant IS NOT NULL) = 1),
-  CHECK (target = coalesce(entry,reconstruction,supplement,variant) OR (variant IS NOT NULL AND target != variant)),
+  CHECK (target = coalesce(entry,reconstruction,supplement,variant) OR variant IS NOT NULL OR supplement IS NOT NULL),
   CHECK (version='followup' OR (version IN ('reading','control')) = (reconstruction IS NOT NULL)),
   CHECK (version='followup' OR (variant IS NULL AND (version='supplement') = (supplement IS NOT NULL)))
 );
 CREATE TRIGGER check_revised_target BEFORE INSERT ON paired_review
-WHEN NEW.variant IS NOT NULL AND NEW.target != NEW.variant
+WHEN (NEW.variant IS NOT NULL OR NEW.supplement IS NOT NULL)
+  AND NEW.target != coalesce(NEW.variant, NEW.supplement)
   AND NOT EXISTS (SELECT 1 FROM revision x WHERE x.prior_target=NEW.target
-                  AND x.current_target=NEW.variant AND x.prior_formula=NEW.shown_formula)
-BEGIN SELECT RAISE(ABORT,'No checked revision for historical variant'); END;
+                  AND x.current_target=coalesce(NEW.variant, NEW.supplement) AND x.prior_formula=NEW.shown_formula)
+BEGIN SELECT RAISE(ABORT,'No checked revision for historical proof'); END;
 CREATE TABLE paired_verdict (
   version TEXT, target TEXT, pass INTEGER NOT NULL CHECK(pass IN (1,2)),
   number TEXT NOT NULL UNIQUE, verdict TEXT NOT NULL CHECK(verdict IN ('E','D','U')),
@@ -221,7 +222,7 @@ def paired_records(db):
     variants = {k for k, in db.execute("SELECT name FROM variant_proof")}
     for version, items in series.items():
         for k, row in items.items():
-            supplement = k if k.startswith("Recheck.") else None
+            supplement = current_key(k) if k.startswith("Recheck.") else None
             reconstruction = k if k.startswith("Read.") else None
             variant = current_key(k) if current_key(k) in variants else None
             entry = k if not (supplement or reconstruction or variant) else None

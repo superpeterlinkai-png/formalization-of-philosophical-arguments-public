@@ -4452,7 +4452,7 @@ DSC-009,17-Descartes,5,每当我说出或想到我存在,Roundtrip.Descartes.att
 DSC-010,17-Descartes,6,思维停止的假定,Roundtrip.Descartes.noPersistenceFromAct,反,《沉思》二，第 21 页,https://www.gutenberg.org/cache/epub/23306/pg23306-images.html,entries/17-Descartes.md#dsc-010
 DSC-011,17-Descartes,7,蜡的变状与看蜡的判断,Roundtrip.Descartes.waxProfiles,推,《沉思》二，第 26–30 页,https://www.gutenberg.org/cache/epub/23306/pg23306-images.html,entries/17-Descartes.md#dsc-011
 DSC-012,17-Descartes,7,蜡的变状与看蜡的判断,Roundtrip.Descartes.seemingAndBeing,推,《沉思》二，第 26–30 页,https://www.gutenberg.org/cache/epub/23306/pg23306-images.html,entries/17-Descartes.md#dsc-012
-DSC-013,17-Descartes,8,感觉观念不随意志而来,Roundtrip.Descartes.involuntaryWithin,反,《沉思》三，第 39 页,https://www.gutenberg.org/cache/epub/23306/pg23306-images.html,entries/17-Descartes.md#dsc-013
+DSC-013,17-Descartes,8,感觉观念不随意志而来,Roundtrip.Descartes.involuntaryWithin,反,《沉思》三，第 38–39 页,https://www.gutenberg.org/cache/epub/23306/pg23306-images.html,entries/17-Descartes.md#dsc-013
 DSC-014,17-Descartes,9,观念所表象的实在性与它的根源,Roundtrip.Descartes.beyondFinite,推,《沉思》三，第 42–44、48 页，参《哲学原理》一 §§17–18,https://www.gutenberg.org/cache/epub/23306/pg23306-images.html,entries/17-Descartes.md#dsc-014
 DSC-015,17-Descartes,9,观念所表象的实在性与它的根源,Roundtrip.Descartes.onePerfectSource,推,《沉思》三，第 42–44、48 页，参《哲学原理》一 §§17–18,https://www.gutenberg.org/cache/epub/23306/pg23306-images.html,entries/17-Descartes.md#dsc-015
 DSC-016,17-Descartes,10,多个部分原因与统一性的观念,Roundtrip.Descartes.splitPerfections,反,《沉思》三，第 55–56 页,https://www.gutenberg.org/cache/epub/23306/pg23306-images.html,entries/17-Descartes.md#dsc-016
@@ -4494,7 +4494,7 @@ HUM-007,20-Hume,8,复生证言的余力,Roundtrip.Hume.residualForce,推,《人�
 HUM-008,20-Hume,9,正义规则发挥用处的处境,Roundtrip.Hume.conditionsOfJustice,推,《道德原则研究》三第一部分，3.12,https://www.gutenberg.org/cache/epub/4320/pg4320.txt,entries/20-Hume.md#hum-008
 HUM-009,20-Hume,10,有用的手段和切身关心的目的,Roundtrip.Hume.chainOfEnds,推,《道德原则研究》附录一，以 But though reason 起首段及第五项 1.18–20,https://www.gutenberg.org/cache/epub/4320/pg4320.txt,entries/20-Hume.md#hum-009
 HUM-010,20-Hume,11,拱顶的石块,Roundtrip.Hume.vault,例,《道德原则研究》附录三，3.5,https://www.gutenberg.org/cache/epub/4320/pg4320.txt,entries/20-Hume.md#hum-010
-HUM-011,20-Hume,12,从房屋推到宇宙的类比,Roundtrip.Hume.limitsOfTransfer,校,《自然宗教对话录》第二部分，斐罗，2.8,https://www.gutenberg.org/cache/epub/4583/pg4583.txt,entries/20-Hume.md#hum-011
+HUM-011,20-Hume,12,从房屋推到宇宙的类比,Roundtrip.Hume.limitsOfTransfer,推,《自然宗教对话录》第二部分，斐罗和克里安西斯，2.7–9,https://www.gutenberg.org/cache/epub/4583/pg4583.txt,entries/20-Hume.md#hum-011
 HUM-012,20-Hume,13,合造一船,Roundtrip.Hume.onePlan,例,《自然宗教对话录》第五部分，斐罗，5.8,https://www.gutenberg.org/cache/epub/4583/pg4583.txt,entries/20-Hume.md#hum-012
 HUM-013,20-Hume,14,斐罗重提前人所问的恶,Roundtrip.Hume.evilAndPrevention,推,《自然宗教对话录》第十部分，斐罗转述伊壁鸠鲁，10.24–25,https://www.gutenberg.org/cache/epub/4583/pg4583.txt,entries/20-Hume.md#hum-013
 HUM-014,20-Hume,15,受命强制臣民的军队,Roundtrip.Hume.opinionAndForce,例,《论政府的最初原则》首段，FP 1，Mil 32–33,https://davidhume.org/texts/empl1/full,entries/20-Hume.md#hum-014

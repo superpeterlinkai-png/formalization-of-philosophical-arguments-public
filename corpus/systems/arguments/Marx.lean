@@ -99,23 +99,21 @@ theorem claims (gross deductions : Nat) (left : deductions < gross) :
   rintro ⟨p,h,k⟩
   omega
 
-/-- Letter to Zasulich, sent text. Restrict an assertion to the
-    western transition and separate the stated conditions of renewal.
-    Serving as a point of support is not asserted to occur. -/
-theorem commune {R : Type} (west transition : R → Prop)
-    (regional : ∀ r, west r → transition r) (v : R) (other : ¬ west v) :
-    (∃ p q : R → Prop, (∀ r, west r → ((p r ↔ transition r) ∧ (q r ↔ transition r)))
-                      ∧ p v ∧ ¬ q v) ∧
-    (∀ supportsChange shielded conditions : Prop, (supportsChange → shielded ∧ conditions) →
-      (¬ shielded ∨ ¬ conditions) → ¬ supportsChange) := by
-  refine ⟨⟨fun _ => True,west,?_,trivial,other⟩,?_⟩
-  · intro r h
-    exact ⟨⟨fun _ => regional r h,fun _ => trivial⟩,
-           ⟨regional r,fun _ => h⟩⟩
-  · intro v p c h bad ok
-    cases bad with
-    | inl a => exact a (h ok).1
-    | inr b => exact b (h ok).2
+/-- Letter sent to Zasulich, 8 March 1881. The transition discussed in
+    Capital begins from private ownership. Marx identifies the commune
+    as a source of renewal, then states what it needs in order to function. -/
+theorem commune {F T : Type} (priv : F → Prop) (western : F → F → Prop)
+    (starts : ∀ x y, western x y → priv x)
+    (land : F) (shared : ¬ priv land)
+    (before : T → T → Prop) (removed secured : T → Prop) (able : Prop)
+    (requires : able → ∃ i j, removed i ∧ before i j ∧ secured j) :
+    (∀ y, ¬ western land y) ∧
+      (able → ∃ j, secured j ∧ ∃ i, before i j ∧ removed i) := by
+  constructor
+  · exact fun y h => shared (starts land y h)
+  · intro ready
+    obtain ⟨i,j,clear,prior,normal⟩ := requires ready
+    exact ⟨j,normal,i,prior,clear⟩
 
 /-- Capital II. Same amount advanced on successive turns. The number
     of turns affects the annual numerator but not the original advance. -/

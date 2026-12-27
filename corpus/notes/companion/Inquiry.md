@@ -24,67 +24,67 @@ And (@Eq (PhilosophyLean.Velleman.AristotleInBali.Place → PhilosophyLean.Velle
 
 ## S2
 
-`Recheck.Inquiry.Translation.back`　[Lean 声明与证明](../checks/Inquiry.lean#L42)
+`Recheck.Inquiry.Uptake.direction`　[Lean 声明与证明](../checks/Inquiry.lean#L42)
 
-若两套图式都能读回自己的行动，且甲的每种表现乙也能作出，那么只要往返两译各按接收者的读法进行，甲方任一行动经乙再回到甲都还原。
+假定行动者能按自己的读法认出自己做的事，且对所用表现，预想的解读与对方实际的解读相合。另有两种不同的行动，其目光朝向相同。则对方能认出每种行动，且无从单凭朝向把这些读法一一给出。
 
-**范围**　只要求甲方的表现范围包含于乙方的表现范围。
+**范围**　联用第 3982、3994 项。对预期的准确性和辨识范围所作的限定是推演的条件。
 
 ~~~text
-∀ {A B S : Type} (s : PhilosophyLean.Velleman.Schema A S) (t : PhilosophyLean.Velleman.Schema B S), PhilosophyLean.Velleman.Coordinated s → PhilosophyLean.Velleman.Coordinated t → (∀ (a : A), ∃ (b : B), t.perform b = s.perform a) → ∀ (f : A → B) (g : B → A), PhilosophyLean.Velleman.Doables.readsAcross s t f → PhilosophyLean.Velleman.Doables.readsAcross t s g → ∀ (a : A), g (f a) = a
+∀ {A S W : Type} (s t : PhilosophyLean.Velleman.Schema A S) (line : S → W), PhilosophyLean.Velleman.Coordinated s → (∀ (a : A), s.interpret (s.perform a) = t.interpret (s.perform a)) → ∀ (a b : A), a ≠ b → line (s.perform a) = line (s.perform b) → (∀ (x : A), t.interpret (s.perform x) = x) ∧ ¬∃ (read : W → A), ∀ (x : A), read (line (s.perform x)) = t.interpret (s.perform x)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A B S : Type} (s : PhilosophyLean.Velleman.Schema A S) (t : PhilosophyLean.Velleman.Schema B S), @PhilosophyLean.Velleman.Coordinated A S s → @PhilosophyLean.Velleman.Coordinated B S t → (∀ (a : A), @Exists B fun (b : B) => @Eq S (@PhilosophyLean.Velleman.Schema.perform B S t b) (@PhilosophyLean.Velleman.Schema.perform A S s a)) → ∀ (f : A → B) (g : B → A), @PhilosophyLean.Velleman.Doables.readsAcross A B S s t f → @PhilosophyLean.Velleman.Doables.readsAcross B A S t s g → ∀ (a : A), @Eq A (g (f a)) a
+∀ {A S W : Type} (s t : PhilosophyLean.Velleman.Schema A S) (line : S → W), @PhilosophyLean.Velleman.Coordinated A S s → (∀ (a : A), @Eq A (@PhilosophyLean.Velleman.Schema.interpret A S s (@PhilosophyLean.Velleman.Schema.perform A S s a)) (@PhilosophyLean.Velleman.Schema.interpret A S t (@PhilosophyLean.Velleman.Schema.perform A S s a))) → ∀ (a b : A), @Ne A a b → @Eq W (line (@PhilosophyLean.Velleman.Schema.perform A S s a)) (line (@PhilosophyLean.Velleman.Schema.perform A S s b)) → And (∀ (x : A), @Eq A (@PhilosophyLean.Velleman.Schema.interpret A S t (@PhilosophyLean.Velleman.Schema.perform A S s x)) x) (Not (@Exists (W → A) fun (read : W → A) => ∀ (x : A), @Eq A (read (line (@PhilosophyLean.Velleman.Schema.perform A S s x))) (@PhilosophyLean.Velleman.Schema.interpret A S t (@PhilosophyLean.Velleman.Schema.perform A S s x))))
 ~~~
 
 </details>
 
 ## S3
 
-`Recheck.Inquiry.Translation.both`　[Lean 声明与证明](../checks/Inquiry.lean#L52)
+`Recheck.Inquiry.Uptake.firstNotice`　[Lean 声明与证明](../checks/Inquiry.lean#L56)
 
-若双方都能读回自己的行动，各自能作出的表现范围相同，则任取依对方解读而得的两向翻译，双方任一行动往返后都能还原。
+看出对方把我的目光当成盯视，或确在盯着他看，都要求已注意到他。若在 n 才第一次注意到他，当时就看出他的这种理解，那么我在 n 也是第一次看出这一点，此前从未盯着他看。
 
-**范围**　表现范围相同使前一方向的条件也能反过来使用。
+**范围**　自然数只记这次相遇的先后。第 69 页写的是当事人想要传达的经过。目光曾落在这个位置仍可早于 n。
 
 ~~~text
-∀ {A B S : Type} (s : PhilosophyLean.Velleman.Schema A S) (t : PhilosophyLean.Velleman.Schema B S), PhilosophyLean.Velleman.Coordinated s → PhilosophyLean.Velleman.Coordinated t → (∀ (z : S), (∃ (a : A), s.perform a = z) ↔ ∃ (b : B), t.perform b = z) → ∀ (f : A → B) (g : B → A), PhilosophyLean.Velleman.Doables.readsAcross s t f → PhilosophyLean.Velleman.Doables.readsAcross t s g → (∀ (a : A), g (f a) = a) ∧ ∀ (b : B), f (g b) = b
+∀ (notice seesConcern stare : Nat → Prop) (n : Nat), (∀ (i : Nat), seesConcern i → notice i) → (∀ (i : Nat), stare i → notice i) → Recheck.Inquiry.Uptake.firstAt notice n → seesConcern n → Recheck.Inquiry.Uptake.firstAt seesConcern n ∧ ∀ (i : Nat), i < n → ¬stare i
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A B S : Type} (s : PhilosophyLean.Velleman.Schema A S) (t : PhilosophyLean.Velleman.Schema B S), @PhilosophyLean.Velleman.Coordinated A S s → @PhilosophyLean.Velleman.Coordinated B S t → (∀ (z : S), Iff (@Exists A fun (a : A) => @Eq S (@PhilosophyLean.Velleman.Schema.perform A S s a) z) (@Exists B fun (b : B) => @Eq S (@PhilosophyLean.Velleman.Schema.perform B S t b) z)) → ∀ (f : A → B) (g : B → A), @PhilosophyLean.Velleman.Doables.readsAcross A B S s t f → @PhilosophyLean.Velleman.Doables.readsAcross B A S t s g → And (∀ (a : A), @Eq A (g (f a)) a) (∀ (b : B), @Eq B (f (g b)) b)
+∀ (notice seesConcern stare : Nat → Prop) (n : Nat), (∀ (i : Nat), seesConcern i → notice i) → (∀ (i : Nat), stare i → notice i) → Recheck.Inquiry.Uptake.firstAt notice n → seesConcern n → And (Recheck.Inquiry.Uptake.firstAt seesConcern n) (∀ (i : Nat), @LT.lt Nat instLTNat i n → Not (stare i))
 ~~~
 
 </details>
 
 ## S4
 
-`Recheck.Inquiry.Translation.movesButLoses`　[Lean 声明与证明](../checks/Inquiry.lean#L75)
+`Recheck.Inquiry.Uptake.invited`　[Lean 声明与证明](../checks/Inquiry.lean#L67)
 
-两组代码各自协调，双向跨组解读都按三种标记循环移一位。没有标记在一步后不变，也并非每个标记走两步都还原。
+若应邀看去有别于盯视，且尚未排除的解释中有应邀看去的情形，就有一种尚未排除的解释，在其中这一眼应邀而来，因而不算盯视。
 
-**范围**　本组表现带有组别标签，内部按原样解读。
+**范围**　第 69 页先说当事人可能觉得自己仿佛曾主动求得注意。将应邀看去保留为可能是这里明说的条件。
 
 ~~~text
-PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code false) ∧ PhilosophyLean.Velleman.Coordinated (Recheck.Inquiry.Translation.code true) ∧ PhilosophyLean.Velleman.Doables.readsAcross (Recheck.Inquiry.Translation.code false) (Recheck.Inquiry.Translation.code true) Recheck.Inquiry.Translation.rotate ∧ PhilosophyLean.Velleman.Doables.readsAcross (Recheck.Inquiry.Translation.code true) (Recheck.Inquiry.Translation.code false) Recheck.Inquiry.Translation.rotate ∧ (∀ (x : Recheck.Inquiry.Translation.Mark), Recheck.Inquiry.Translation.rotate x ≠ x) ∧ ¬∀ (x : Recheck.Inquiry.Translation.Mark), Recheck.Inquiry.Translation.rotate (Recheck.Inquiry.Translation.rotate x) = x
+∀ {S : Type} (openCase invitedGaze stare : S → Prop), (∀ (s : S), invitedGaze s → ¬stare s) → (∃ (s : S), openCase s ∧ invitedGaze s) → ∃ (s : S), openCase s ∧ invitedGaze s ∧ ¬stare s
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod Bool Recheck.Inquiry.Translation.Mark) (Recheck.Inquiry.Translation.code false)) (And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod Bool Recheck.Inquiry.Translation.Mark) (Recheck.Inquiry.Translation.code true)) (And (@PhilosophyLean.Velleman.Doables.readsAcross Recheck.Inquiry.Translation.Mark Recheck.Inquiry.Translation.Mark (Prod Bool Recheck.Inquiry.Translation.Mark) (Recheck.Inquiry.Translation.code false) (Recheck.Inquiry.Translation.code true) Recheck.Inquiry.Translation.rotate) (And (@PhilosophyLean.Velleman.Doables.readsAcross Recheck.Inquiry.Translation.Mark Recheck.Inquiry.Translation.Mark (Prod Bool Recheck.Inquiry.Translation.Mark) (Recheck.Inquiry.Translation.code true) (Recheck.Inquiry.Translation.code false) Recheck.Inquiry.Translation.rotate) (And (∀ (x : Recheck.Inquiry.Translation.Mark), @Ne Recheck.Inquiry.Translation.Mark (Recheck.Inquiry.Translation.rotate x) x) (Not (∀ (x : Recheck.Inquiry.Translation.Mark), @Eq Recheck.Inquiry.Translation.Mark (Recheck.Inquiry.Translation.rotate (Recheck.Inquiry.Translation.rotate x)) x))))))
+∀ {S : Type} (openCase invitedGaze stare : S → Prop), (∀ (s : S), invitedGaze s → Not (stare s)) → (@Exists S fun (s : S) => And (openCase s) (invitedGaze s)) → @Exists S fun (s : S) => And (openCase s) (And (invitedGaze s) (Not (stare s)))
 ~~~
 
 </details>
 
 ## S5
 
-`Recheck.Inquiry.Assurance.fixedWeights`　[Lean 声明与证明](../checks/Inquiry.lean#L96)
+`Recheck.Inquiry.Assurance.fixedWeights`　[Lean 声明与证明](../checks/Inquiry.lean#L85)
 
 对每个给定的正整数权数 d，都有一个大于 1 的赔率门槛 k 使街上第二层信心失败，因而不能说任一大于 1 的门槛下每一层都成立。
 
@@ -104,7 +104,7 @@ And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod
 
 ## S6
 
-`Recheck.Inquiry.Assurance.depthFromOdds`　[Lean 声明与证明](../checks/Inquiry.lean#L125)
+`Recheck.Inquiry.Assurance.depthFromOdds`　[Lean 声明与证明](../checks/Inquiry.lean#L114)
 
 给定符合要求的权重、命题 p、层数 n 和位置 x，若无论下限多高，都有不低于它的门槛使 x 通过第 n 层信心检验，则 p 在 x 满足按可达关系定义的第 n 层条件。
 
@@ -124,7 +124,7 @@ And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod
 
 ## S7
 
-`Recheck.Inquiry.Assurance.atAllOdds`　[Lean 声明与证明](../checks/Inquiry.lean#L150)
+`Recheck.Inquiry.Assurance.atAllOdds`　[Lean 声明与证明](../checks/Inquiry.lean#L139)
 
 在给定的权重结构中，位置 x 在每个大于 1 的赔率门槛下都通过关于 p 的每一层信心检验，当且仅当从 x 可达的每处都满足 p。
 
@@ -144,7 +144,7 @@ And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod
 
 ## S8
 
-`Recheck.Inquiry.Assurance.sameLayers`　[Lean 声明与证明](../checks/Inquiry.lean#L193)
+`Recheck.Inquiry.Assurance.sameLayers`　[Lean 声明与证明](../checks/Inquiry.lean#L182)
 
 对任意门槛 k、正整数 d 及层数 n，给三场景配上街景权重后，关于 shared 的一般分层检验与原先的 layer k d n 是同一个谓词。
 
@@ -164,7 +164,7 @@ And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod
 
 ## S9
 
-`Recheck.Inquiry.Assurance.commonAtThreeScenes`　[Lean 声明与证明](../checks/Inquiry.lean#L202)
+`Recheck.Inquiry.Assurance.commonAtThreeScenes`　[Lean 声明与证明](../checks/Inquiry.lean#L191)
 
 任定正整数 d 和三个场景中的一处，在每个大于 1 的门槛下每一层信心都成立，当且仅当沿不可分辨关系可达的每个场景都满足 shared。
 
@@ -184,7 +184,7 @@ And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod
 
 ## S10
 
-`Recheck.Inquiry.Questions.keepsTable`　[Lean 声明与证明](../checks/Inquiry.lean#L229)
+`Recheck.Inquiry.Questions.keepsTable`　[Lean 声明与证明](../checks/Inquiry.lean#L218)
 
 若表 d 中每一列都满足 p，把这张表再限于满足 p 的列后，仍得到原表。
 
@@ -204,7 +204,7 @@ And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod
 
 ## S11
 
-`Recheck.Inquiry.Questions.singleQuestion`　[Lean 声明与证明](../checks/Inquiry.lean#L234)
+`Recheck.Inquiry.Questions.singleQuestion`　[Lean 声明与证明](../checks/Inquiry.lean#L223)
 
 只有一道可能的题且按列取交集重算答复时，任意 p 只要满足 Given 就满足 RCQ。
 
@@ -224,7 +224,7 @@ And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod
 
 ## S12
 
-`Recheck.Inquiry.Questions.advantageous`　[Lean 声明与证明](../checks/Inquiry.lean#L247)
+`Recheck.Inquiry.Questions.advantageous`　[Lean 声明与证明](../checks/Inquiry.lean#L236)
 
 若事件有实例，则在只保留该事件成立的各列时，押它发生的选择弱支配押它不发生的选择。
 
@@ -244,7 +244,7 @@ And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod
 
 ## S13
 
-`Recheck.Inquiry.Questions.twoQuestions`　[Lean 声明与证明](../checks/Inquiry.lean#L262)
+`Recheck.Inquiry.Questions.twoQuestions`　[Lean 声明与证明](../checks/Inquiry.lean#L251)
 
 若事件有实例且成立时总有 p，则在这套双题安排里，第一题的原答复成立，p 满足 Given。p 满足 RCQ 恰在当前题原表的答复与将它限于 p 后的答复等价时。
 
@@ -264,7 +264,7 @@ And (@PhilosophyLean.Velleman.Coordinated Recheck.Inquiry.Translation.Mark (Prod
 
 ## S14
 
-`Recheck.Inquiry.Questions.anisaIntersection`　[Lean 声明与证明](../checks/Inquiry.lean#L278)
+`Recheck.Inquiry.Questions.anisaIntersection`　[Lean 声明与证明](../checks/Inquiry.lean#L267)
 
 把蓝真列作为给定题的表，以红真列为当前题的表，询问报蓝真是否逐列最优。蓝真满足 Given，却不满足 RCQ。把当前表限于蓝真列后，报蓝真逐列最优。
 
@@ -284,7 +284,7 @@ let d := @Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.Pair Philos
 
 ## S15
 
-`Recheck.Inquiry.Questions.strictColumn`　[Lean 声明与证明](../checks/Inquiry.lean#L293)
+`Recheck.Inquiry.Questions.strictColumn`　[Lean 声明与证明](../checks/Inquiry.lean#L282)
 
 若甲在当前表上弱支配乙，则把表限于满足 p 的列后甲仍弱支配乙，当且仅当原表中有一列满足 p 且甲的收益严格高于乙。
 
@@ -304,7 +304,7 @@ let d := @Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.Pair Philos
 
 ## S16
 
-`Recheck.Inquiry.Questions.survives`　[Lean 声明与证明](../checks/Inquiry.lean#L303)
+`Recheck.Inquiry.Questions.survives`　[Lean 声明与证明](../checks/Inquiry.lean#L292)
 
 若事件有实例且都使 p 成立，甲又在当前表上弱支配乙，则把两者的弱支配比较作为当前答复时，p 满足 Given。p 满足 RCQ 恰在原表有一列满足 p 且甲严格胜乙时。
 
@@ -324,7 +324,7 @@ let d := @Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.Pair Philos
 
 ## S17
 
-`Recheck.Inquiry.Questions.whenTied`　[Lean 声明与证明](../checks/Inquiry.lean#L315)
+`Recheck.Inquiry.Questions.whenTied`　[Lean 声明与证明](../checks/Inquiry.lean#L304)
 
 若当前表既有 p 列又有非 q 列，表中 p 蕴涵 q，所有 q 列上甲乙同奖，其余列上甲严格胜乙，那么以 p 限定原表作给定题，以原表比较弱支配作当前题，p 满足 Given 却不满足 RCQ。
 
@@ -344,7 +344,7 @@ let d := @Recheck.Inquiry.Questions.paired PhilosophyLean.Weatherson.Pair Philos
 
 ## S18
 
-`Recheck.Inquiry.Questions.fullWeight`　[Lean 声明与证明](../checks/Inquiry.lean#L335)
+`Recheck.Inquiry.Questions.fullWeight`　[Lean 声明与证明](../checks/Inquiry.lean#L324)
 
 令 p 只取真列，给定题取 p，当前题在全表上比较 modalPrize 中真、假两个选项。两者的零权计分相同，而 p 满足 Given 却不满足 RCQ。
 
@@ -364,7 +364,7 @@ let p := fun (w : Bool) => @Eq Bool w true; let d := @Recheck.Inquiry.Questions.
 
 ## S19
 
-`Recheck.Inquiry.Questions.coinTest`　[Lean 声明与证明](../checks/Inquiry.lean#L356)
+`Recheck.Inquiry.Questions.coinTest`　[Lean 声明与证明](../checks/Inquiry.lean#L345)
 
 在掷币双题中，若 p 在首掷正面且以后也有正面时成立，则 p 满足 Given。它满足 RCQ 当且仅当它在首掷正面、以后没有正面时也成立。
 
@@ -384,7 +384,7 @@ let p := fun (w : Bool) => @Eq Bool w true; let d := @Recheck.Inquiry.Questions.
 
 ## S20
 
-`Recheck.Inquiry.Questions.coinCases`　[Lean 声明与证明](../checks/Inquiry.lean#L369)
+`Recheck.Inquiry.Questions.coinCases`　[Lean 声明与证明](../checks/Inquiry.lean#L358)
 
 在给定的掷币表上，B 蕴涵 C 这件事满足 Given 却不满足 RCQ，C 本身也满足 Given 却不满足 RCQ。
 
@@ -404,7 +404,7 @@ And (And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair P
 
 ## S21
 
-`Recheck.Inquiry.Questions.fullWeightCoin`　[Lean 声明与证明](../checks/Inquiry.lean#L380)
+`Recheck.Inquiry.Questions.fullWeightCoin`　[Lean 声明与证明](../checks/Inquiry.lean#L369)
 
 若总重为正，B 和 C 的失败权重相等，B 的失败权重加倍又等于 C 的失败权重，例外权重不超过 C 的失败权重，则总重为正，B 蕴涵 C 和 C 本身都占满总重，两者各自都满足 Given 而不满足 RCQ。
 
@@ -424,7 +424,7 @@ And (And (@PhilosophyLean.Weatherson.Given Bool PhilosophyLean.Weatherson.Pair P
 
 ## S22
 
-`Recheck.Inquiry.Speech.reversed`　[Lean 声明与证明](../checks/Inquiry.lean#L398)
+`Recheck.Inquiry.Speech.reversed`　[Lean 声明与证明](../checks/Inquiry.lean#L387)
 
 规定投入记录 p 和第一种识别记录都只在时刻 1 成立，第二种只在时刻 0 成立。投入和第二种识别各自出现过，二者不重叠，投入和第一种却有重叠。每次第二种识别都早于每次第一种。
 
@@ -444,7 +444,7 @@ let p := fun (t : Nat) => @Eq Nat t 1; let first := fun (t : Nat) => @Eq Nat t 1
 
 ## S23
 
-`Recheck.Inquiry.Speech.overlap`　[Lean 声明与证明](../checks/Inquiry.lean#L417)
+`Recheck.Inquiry.Speech.overlap`　[Lean 声明与证明](../checks/Inquiry.lean#L406)
 
 发言同已知消息的时间有重叠，恰在得知时刻不晚于末句时刻时。
 
@@ -464,7 +464,7 @@ let p := fun (t : Nat) => @Eq Nat t 1; let first := fun (t : Nat) => @Eq Nat t 1
 
 ## S24
 
-`Recheck.Inquiry.Speech.after`　[Lean 声明与证明](../checks/Inquiry.lean#L427)
+`Recheck.Inquiry.Speech.after`　[Lean 声明与证明](../checks/Inquiry.lean#L416)
 
 得知后还有发言，恰在得知的时刻严格早于末句时。
 
@@ -484,7 +484,7 @@ let p := fun (t : Nat) => @Eq Nat t 1; let first := fun (t : Nat) => @Eq Nat t 1
 
 ## S25
 
-`Recheck.Inquiry.Speech.lastWord`　[Lean 声明与证明](../checks/Inquiry.lean#L434)
+`Recheck.Inquiry.Speech.lastWord`　[Lean 声明与证明](../checks/Inquiry.lean#L423)
 
 若得知消息与末句同一时刻，发言和已知消息有重叠，得知后却没有继续发言。
 
@@ -504,7 +504,7 @@ let p := fun (t : Nat) => @Eq Nat t 1; let first := fun (t : Nat) => @Eq Nat t 1
 
 ## S26
 
-`Recheck.Inquiry.Speech.sameSpeech`　[Lean 声明与证明](../checks/Inquiry.lean#L439)
+`Recheck.Inquiry.Speech.sameSpeech`　[Lean 声明与证明](../checks/Inquiry.lean#L428)
 
 任给通过时刻，把发言结束定在两步以后。若当即得知，后来还有发言。另可取两个不早于通过的得知时刻 a、b，使在 a 得知后仍继续，在 b 得知后不继续且发言与已知消息也无重叠。
 

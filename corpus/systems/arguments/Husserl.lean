@@ -120,9 +120,10 @@ theorem correction {I A : Type} [DecidableEq I] (sense : I → A)
   · funext j
     by_cases e : j = i <;> simp [amend,e]
 
-/-- Origin of Geometry. A rule can be transmitted as a piece of
-    writing. Reactivation of a derivation calls for more than the marks.
-    Rules and insights are external parameters of this limited reading. -/
+/-- Origin of Geometry, Hua VI, 375–377. A finite derivation transmits
+    insight when insights into the starting points and steps are available.
+    The second example keeps the same rules for operating on the written
+    premises and for retracing them from the available starting insights. -/
 inductive Build {X : Type} (base : X → Prop) (join : X → X → X → Prop) : X → Prop where
   | initial {x} : base x → Build base join x
   | step {x y z} : Build base join x → Build base join y →
@@ -132,22 +133,27 @@ theorem recover {X : Type} (start insight : X → Prop) (step : X → X → X �
     (first : ∀ x, start x → insight x)
     (renew : ∀ x y z, insight x → insight y → step x y z → insight z) :
     (∀ x, Build start step x → insight x) ∧
-    (∃ kept firstSeen : Bool → Prop, ∃ follow lost : Bool → Bool → Bool → Prop,
-       (∀ x, kept x) ∧ firstSeen true ∧ ¬ firstSeen false ∧
-       Build firstSeen follow false ∧ ¬ Build firstSeen lost false) := by
+    (∃ (written seen : Nat → Prop) (rule : Nat → Nat → Nat → Prop),
+      (∀ i, seen i → written i) ∧ seen 0 ∧ written 1 ∧ ¬ seen 1 ∧
+      Build written rule 2 ∧ ¬ Build seen rule 2) := by
   constructor
   · intro x h
     induction h with
     | initial h => exact first _ h
     | step _ _ r a b => exact renew _ _ _ a b r
-  · refine ⟨fun _ => True,fun x => x = true,
-      fun x y z => x = true ∧ y = true ∧ z = false,
-      fun _ _ _ => False, fun _ => trivial, rfl, by decide, ?_, ?_⟩
-    · exact .step (.initial (x := true) rfl) (.initial (x := true) rfl) ⟨rfl,rfl,rfl⟩
+  · refine ⟨fun i => i = 0 ∨ i = 1, fun i => i = 0,
+      fun x y z => x = 0 ∧ y = 1 ∧ z = 2, fun _ h => Or.inl h,
+      rfl, Or.inr rfl, by decide, ?_, ?_⟩
+    · exact .step (.initial (x := 0) (Or.inl rfl))
+        (.initial (x := 1) (Or.inr rfl)) ⟨rfl, rfl, rfl⟩
     · intro h
       cases h with
       | initial h => cases h
-      | step _ _ r => exact r
+      | step _ b r =>
+        obtain ⟨_, rfl, _⟩ := r
+        cases b with
+        | initial h => cases h
+        | step _ _ s => cases s.2.2
 
 /-- Prolegomena §36. What is the cost of simultaneously erasing
     the species index and keeping different verdicts? -/
@@ -377,23 +383,21 @@ theorem horizon :
    ⟨false,by decide⟩,fun h => (by decide : false ≠ true)
     (h (fun b => b = true) ⟨true,trivial,rfl⟩ false)⟩
 
-/-- A model-side test, not a decision procedure. The admitted sentences
-    here include every predicate on the space of interpretations. -/
-def resolves {W : Type} (admits : W → Prop) :=
-  ∀ p : W → Prop, (∀ w, admits w → p w) ∨ (∀ w, admits w → ¬p w)
-
-theorem definite {W : Type} (admits : W → Prop) (u : W) (hu : admits u)
-    (bivalent : ∀ p : W → Prop, p u ∨ ¬p u) :
-    resolves admits ↔ ∀ w, admits w → w = u := by
-  constructor
-  · intro h x hx
-    rcases h (fun w => w = u) with t|f
-    · exact t x hx
-    · exact (f u hu rfl).elim
-  · intro h p
-    rcases bivalent p with t|f
-    · exact Or.inl (fun w hw => (h w hw).symm ▸ t)
-    · exact Or.inr (fun w hw => (h w hw).symm ▸ f)
+/-- Formale und transzendentale Logik §31, 84–85. A sufficient
+    condition for returning to the old language after a calculation
+    in an extension. The old language has a negation operation. We
+    assume explicitly that the extension preserves old proofs and
+    does not prove both members of any embedded opposite pair. -/
+theorem definite {L M : Type}
+    (old : L → Prop) (expanded : M → Prop) (embed : L → M)
+    (neg : L → L) (complete : ∀ p, old p ∨ old (neg p))
+    (keep : ∀ p, old p → expanded (embed p))
+    (compatible : ∀ p, expanded (embed p) → ¬ expanded (embed (neg p))) :
+    ∀ p, expanded (embed p) → old p := by
+  intro p h
+  rcases complete p with yes | no
+  · exact yes
+  · exact (compatible p h (keep _ no)).elim
 
 /-- A list of the same successful observations can have two
     continuations. Variation and an inductive record do different work. -/

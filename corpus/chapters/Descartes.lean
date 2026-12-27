@@ -533,7 +533,7 @@ theorem alternativesAfterInterruption (kept : Ground → Prop) :
         exact False.elim (missing (e ▸ held))
     exact Bool.false_ne_true ((causalVariation false).2.2.mp bad)
 
--- The test retains irresistible assent and the attribution of error to a
+-- The test retains actual assent and the attribution of error to a
 -- perfect creator. It drops soundness for one attended premise.
 theorem convictionWithoutWarrant :
     ∃ j : Bool → Judgment Ground,

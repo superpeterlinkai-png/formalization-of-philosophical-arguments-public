@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "577e2760a18f9421d38869563aa9b33bb7dd0132e68c94960ac549d0539a3ea2", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "684ea687f8b3ed2c654ba24ce2394b3d4f5e32041689b875924421d66c405ffd", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -38,6 +38,9 @@ def report():
     import argparse
     from commentary import entries, notes
     from variants import readings
+    from system_readings import study
+    from companion_review import present
+    from companion import companion
     from numbered_review import numbered
     from followup_review import earlier, followup
     ap = argparse.ArgumentParser(description=__doc__)
@@ -45,7 +48,10 @@ def report():
     args = ap.parse_args()
     variants = readings()
     original = {r["id"]: r for r in numbered()}
-    later = followup(earlier())
+    records = earlier()
+    later = followup(records)
+    cards = study()[0]
+    extras = dict(present())
     doc = ["# 从原文重读命题与证明", "",
            "[黑格尔篇](systems/Hegel.md) · [《精神现象学》第四章](https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-173) · "
            "[维勒曼篇](systems/Velleman.md) · [2015 年增订第二版](https://doi.org/10.11647/OBP.0086) · "
@@ -63,6 +69,29 @@ def report():
            "旧版把实践分歧定义成对两项行动的相反排序，另用调换标签的算例评判作者。"
            "这给原书增加了条件。本次重写相关命题，另按第 49、69、73、77–80 页重读举止的解读、"
            "行动的发明、指路与搭建住处。本书两条附证改写了论题。下表所列页码按原书，PDF 序号加 13。", "",
+           "[第 69 页的校记](notes/Inquiry.md)另有三处重写。原书接连写了目光停留、看出对方的反应和"
+           "对方可能流露过想引人注意的样子。现据此说明注视的方向、注意的时间和解读的条件。", "",
+           "## 笛卡尔的著作和通信", "",
+           "[《方法谈》第三部分](systems/Descartes.md)的旅人每一步都受原先决定的引导，除非有足够的理由改向。"
+           "《音乐提要》把悲伤和悦人写在同一曲调上。《论灵魂的激情》第 75 条在讨论记忆时说到印象的加强。"
+           "对于仅仅显得罕见的事物，笛卡尔点明起这种作用的激情是惊奇。", "",
+           "1645 年 8 月 16 日伊丽莎白说，有的疾病能使人失去推理的能力，因而也失去享有合理满足的能力。"
+           "原式改论能否照准则行动，漏了“因而”所引出的这层意思。1646 年 9 月笛卡尔谈盟友时特别说到"
+           "守约有损才有赢得声誉的机会。相关的两条[对读](systems/parallel/Descartes.md)都照原信调整了前提。", "",
+           "## 休谟《自然宗教对话录》第二部", "",
+           "[第 7–9 段](https://davidhume.org/texts/d/2#9)从血液循环的几项推断谈到房屋及宇宙，又说到台阶与腿。"
+           "克里安西斯承认两项推断的把握有高下，随即质疑把握较少的一项是否就只配称作猜测。"
+           "旧式把斐罗的话改成可以移用一切性质的条件，漏掉了这个答复。"
+           "[新式](../catalog/texts/Hume.md#hum-011)只把有无中间等级同克里安西斯的让步连起来。", "",
+           "## 马克思致查苏利奇的复信", "",
+           "1881 年 3 月 8 日[发出的信](systems/Marx.md)说明《资本论》所述的运动起于私有制。"
+           "俄国村社的土地起初共有。原式把西欧以外的地方一概另作一组，漏了马克思在信中说明限制的根据。"
+           "对村社的积极判断出于他的专门研究。它要能起到社会新生的支点作用，复信又列了有先后关系的两项条件。", "",
+           "## 胡塞尔的演算和明见", "",
+           "[《形式逻辑与先验逻辑》](systems/Husserl.md)第 85 页列出三问。旧式把确定性归结为只剩一个容许的解释。"
+           "现取胡塞尔列出的第二问，在明列的充分条件下考察借虚概念推出的结论如何回到原系统。"
+           "《几何学的起源》第 375–377 页讨论怎样重新取得明见。有关例证现在保留同样的推导规则，"
+           "让读者看出书面前提虽保存下来，能重新取得明见的起点却可能不齐。", "",
            "## 对照表", "",
            "旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。"
            "附证的原位置用于追溯版本。", "",
@@ -77,7 +106,21 @@ def report():
             link = "notes/" + q["address"]
             title = k
             formula = r["formula"]
-            name, path, line = r["proofs"][0][:3]
+            _, path, line = r["proofs"][0][:3]
+            name = r["name"]
+        elif row["chapter"] == "reading":
+            prior = records["reading"][k]
+            r = cards[n]
+            name, line, formula = n, r["line"], r["formula"]
+            path = "systems/" + r["file"]
+            link = "systems/parallel/" + r["author"] + ".md#" + n.split(".")[-1].lower()
+            title = "逐项对读"
+        elif row["chapter"] == "supplement":
+            prior = records["supplement"][k]
+            formula, _, link, _, path = extras[n]
+            name, line = n, companion()[n]["line"]
+            require(row["explicit"] == companion()[n]["expanded"], name)
+            title = "校记"
         else:
             prior = later[k]
             r = variants[n]

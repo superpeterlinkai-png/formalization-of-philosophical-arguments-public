@@ -44,7 +44,7 @@ openQuestion (fun s => theAuthor (wroteIn s) (fun a => true = a)) ∧ ¬ theAuth
 
 **范围**　模型把真用作实际情形的标签，也用作斯科特的姓名标签。openQuestion 指实际情形中肯定、另一设想中否定。它只为区分辖域而设，未解释「想知道」的各种用法，尤其未处理见过某人却叫不出名字的情形。
 
-**试改**　把各个备选情形的唯一作者都固定成实际作者。
+**编者另设的条件检验**　把各个备选情形的唯一作者都固定成实际作者。
 
 ~~~lean
 openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theAuthor (wroteIn true) (fun a => openQuestion (fun _ => true = a))
@@ -294,7 +294,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 **范围**　只演示给定公式中的信息量。没有为所有微分方程断言解的存在、唯一或时间可逆。
 
-**试改**　先前的位置没有给定，仍要求一个中间位置和一项加速度唯一钉住所指定的末位置。
+**编者另设的条件检验**　先前的位置没有给定，仍要求一个中间位置和一项加速度唯一钉住所指定的末位置。
 
 ~~~lean
 ∀ a u v w : Int, (law a u v w ↔ w = 2*v-u+a) ∧ (law a u v w ↔ u = 2*v-w+a) ∧ ∀ p q, law a p v q → q = w
@@ -380,7 +380,7 @@ let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y →
 
 **范围**　为使两种写法都可成式，暂将两端放入同一类型。互换字母是本次校读，原书没采用这套变量配对。
 
-**试改**　照 1927 年印本第 255 页连接字母，保留下文两对不等式。
+**编者另设的条件检验**　照 1927 年印本第 255 页连接字母，保留下文两对不等式。
 
 ~~~lean
 ∀ {D : Type} (S : D → D → Prop), (∀ a b c, S a b → S a c → b = c) → ∀ x x' y y', S x x' → S y y' → y ≠ y' → x ≠ x'

@@ -24,7 +24,7 @@
 
 **范围**　抽掉了计算期望值的一步。若对子集另加厚度要求，单点见证这一步就得重审。
 
-**试改**　把同一种概率评价支持全部选择，改成各次都可另找一种评价。
+**编者另设的条件检验**　把同一种概率评价支持全部选择，改成各次都可另找一种评价。
 
 ~~~lean
 ∀ {P J : Type} (A : P → Prop) (R : J → P → Prop), Permits A R ↔ ∀ j, ∃ p, A p ∧ R j p
@@ -652,7 +652,7 @@ recalled Route.sati ∧ recalled Route.joe ∧ recalled Route.hugh ∧ retained 
 
 **范围**　两份总量相等，相加与取平均保留同样的比较次序。没有验证连续正态密度，也没有把各人判断的分量定为总应相同。
 
-**试改**　把中点不低于两端读成中点是唯一的峰。
+**编者另设的条件检验**　把中点不低于两端读成中点是唯一的峰。
 
 ~~~lean
 ∀ a m b, b < m → m < a → Peak (symmetric a m b) .low ∧ Peak (symmetric b m a) .high ∧ (Peak (blend (symmetric a m b) (symmetric b m a)) .middle ↔ a+b ≤ m+m)

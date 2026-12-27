@@ -6,11 +6,11 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 309 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 312 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 309 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 312 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 0 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 1 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -59,7 +59,7 @@
 | [布兰顿　知觉的来历、承诺的撤回和序列中的推论](notes/BrandomStudy.md) · [BrandomStudy](notes/companion/BrandomStudy.md) | 13 | 13（100.0%） | 0 | 0 | 0 | 13/13（100.0%） | 0 |
 | [布兰顿的火柴例子与理由的重查](notes/Brandom.md) · [Brandom](notes/companion/Brandom.md) | 8 | 8（100.0%） | 0 | 0 | 0 | 8/8（100.0%） | 0 |
 | [维勒曼　医生的预告、护士的传记与合作的起点](notes/VellemanStudy.md) · [VellemanStudy](notes/companion/VellemanStudy.md) | 10 | 10（100.0%） | 0 | 0 | 0 | 10/10（100.0%） | 0 |
-| [维勒曼的交往条件与韦瑟森的决策表](notes/Inquiry.md) · [Inquiry](notes/companion/Inquiry.md) | 26 | 25（96.2%） | 0 | 0 | 1 | 25/26（96.2%） | 1 |
+| [维勒曼的交往条件与韦瑟森的决策表](notes/Inquiry.md) · [Inquiry](notes/companion/Inquiry.md) | 26 | 25（96.2%） | 0 | 0 | 1 | 25/26（96.2%） | 4 |
 
 ## 逐项判读
 
@@ -1810,6 +1810,12 @@ C10-066　有差异　here 只令发言地等于目标地，所谈语言仍可�
 C19-027　一致　同地时两规则都检验所说语言是否为当地话。异地时，目的地规则认可西班牙语，在场规则不认可。
 
 现行回译　当发言地点和所谈的地点相同时，两条规则在任意地点、任意语言上的判定函数相等。身在 Podunk 谈 Quintopino 的西班牙语时，standing 成立，inForceAt 不成立。
+
+原题 `Recheck.Inquiry.Translation.back` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Inquiry.Translation.both` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.Inquiry.Translation.movesButLoses` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### Instants
 
