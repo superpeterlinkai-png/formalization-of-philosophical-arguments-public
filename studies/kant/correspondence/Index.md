@@ -94,13 +94,13 @@ Section 26 applies §20 to our forms of intuition. Tracing the shape of a house 
 
 ## Q18
 
-**Conditions of possible experience · 經驗條件的先天效力** · A158/B197 · Paper §2
+**Conditions of possible experience · 經驗條件的先天效力** · B19 · A158/B197 · Paper §2
 
-“objective Gültigkeit” · [AA 3:145.21–28](https://www.korpora.org/Kant/aa03/145.html#z21) · [AA 3:145.30–37](https://www.korpora.org/Kant/aa03/145.html#z30) · [AA 3:146.26–33](https://www.korpora.org/Kant/aa03/146.html#z26)
+“objective Gültigkeit” · [AA 3:39.27–29](https://www.korpora.org/Kant/aa03/039.html#z27) · [AA 3:145.21–28](https://www.korpora.org/Kant/aa03/145.html#z21) · [AA 3:145.30–37](https://www.korpora.org/Kant/aa03/145.html#z30) · [AA 3:146.26–33](https://www.korpora.org/Kant/aa03/146.html#z26)
 
-先天綜合判斷怎能關涉對象？康德把直觀的形式、想像力的綜合和統覺的統一聯繫到可能經驗。S1 取經驗之可能性的形式條件也制約經驗對象這一步，S2 將先天效力限定在這些對象上。
+再版導論以「先天綜合判斷如何可能」提出純粹理性的總問題。至 A158/B197，康德把直觀的形式、想像力的綜合和統覺的統一聯繫到可能經驗。經驗之所以可能的條件也就是經驗對象之所以可能的條件，先天綜合判斷由此取得對這些對象的客觀效力。S1 取前一層條件，S2 限定效力所及的對象。
 
-How can a synthetic judgment reach objects a priori? Kant connects the forms of intuition, synthesis by imagination and unity of apperception with possible experience. S1 carries its necessary formal conditions over to objects of experience. S2 states the resulting scope of validity.
+The second edition’s Introduction asks how synthetic judgments a priori are possible. At A158/B197 Kant relates the forms of intuition, the synthesis of imagination and the unity of apperception to possible experience. The conditions of the possibility of experience also condition the objects of experience. Synthetic judgments a priori thus have objective validity for those objects. S1 records the transfer of conditions and S2 the scope of validity.
 
 `∀p [Need(p) → Valid(p)]`
 
@@ -156,11 +156,11 @@ One may inspect the roof first or begin below. The same passage of the ship down
 
 **Simultaneity · 同時性** · A211–213/B256–259 · Paper §2
 
-“am Monde” · [AA 3:180.21–26](https://www.korpora.org/Kant/aa03/180.html#z21) · [AA 3:180.28–30](https://www.korpora.org/Kant/aa03/180.html#z28) · [AA 3:181.01–37](https://www.korpora.org/Kant/aa03/181.html#z01) · [AA 3:182.01–26](https://www.korpora.org/Kant/aa03/182.html#z01)
+“am Monde” · [AA 4:141.10–22](https://www.korpora.org/Kant/aa04/141.html#z10) · [AA 3:180.21–26](https://www.korpora.org/Kant/aa03/180.html#z21) · [AA 3:180.28–30](https://www.korpora.org/Kant/aa03/180.html#z28) · [AA 3:181.01–37](https://www.korpora.org/Kant/aa03/181.html#z01) · [AA 3:182.01–26](https://www.korpora.org/Kant/aa03/182.html#z01)
 
-月球與地球可以先後由任一方被知覺。兩次觀看如何成為同時存在的經驗？康德設想彼此全無影響的實體，說明連續觀看無從給出它們在同一時間中的相互位置。interact 採納這一推論，community 保留直接或間接的交互作用。
+初版從 A 經 B、C、D 到 E，再從 E 回到 A，說明把握共在者時先後次序可以互換。再版原理限定在能於空間中被知覺為共在的實體，證明才舉月球和地球。為使兩次相繼的觀看給出對象在同一時間裡的位置，康德要求彼此能為對方的規定提供根據。interact 採納這一步。community 保留直接或間接的交互作用。
 
-One can look first at the moon or first at the earth. Kant asks how the two perceptions yield experience of coexistence. He considers substances isolated from all influence, for which the perceptions would supply no reciprocal determination in one time. The steps interact and community permit indirect as well as direct interaction.
+In the first edition one can go from A through B, C and D to E and also from E to A. The second edition restricts the principle to substances that can be perceived as simultaneous in space. Its proof introduces the moon and the earth. For successive perceptions to locate the objects in one and the same time, Kant requires each substance to ground determinations of the other. The reconstruction adopts this step in interact. The field community retains both direct and mediated interaction.
 
 `∀x [Together(x) → Reciprocal(x)]`
 
@@ -454,19 +454,19 @@ The wheels of a watch transmit motion without producing each other. J5 draws two
 
 ## Q16
 
-**Transition from nature to freedom · 從自然到自由的過渡** · KU Introduction II, IX · §§84, 87 · Paper §4
+**Transition from nature to freedom · 從自然到自由的過渡** · KU Introduction II, IX · §§83–84, 87 · Paper §4
 
-“eben demselben” · [AA 5:175.36–37](https://www.korpora.org/Kant/aa05/175.html#z36) · [AA 5:176.01–15](https://www.korpora.org/Kant/aa05/176.html#z01) · [AA 5:195.13–30](https://www.korpora.org/Kant/aa05/195.html#z13) · [AA 5:196.01–22](https://www.korpora.org/Kant/aa05/196.html#z01) · [AA 5:197.05–15](https://www.korpora.org/Kant/aa05/197.html#z05) · [AA 5:435.15–35](https://www.korpora.org/Kant/aa05/435.html#z15) · [AA 5:436.01–02](https://www.korpora.org/Kant/aa05/436.html#z01) · [AA 5:450.04–16](https://www.korpora.org/Kant/aa05/450.html#z04)
+“eben demselben” · [AA 5:175.36–37](https://www.korpora.org/Kant/aa05/175.html#z36) · [AA 5:176.01–15](https://www.korpora.org/Kant/aa05/176.html#z01) · [AA 5:195.13–30](https://www.korpora.org/Kant/aa05/195.html#z13) · [AA 5:196.01–22](https://www.korpora.org/Kant/aa05/196.html#z01) · [AA 5:197.05–15](https://www.korpora.org/Kant/aa05/197.html#z05) · [AA 5:431.23–33](https://www.korpora.org/Kant/aa05/431.html#z23) · [AA 5:435.15–35](https://www.korpora.org/Kant/aa05/435.html#z15) · [AA 5:436.01–02](https://www.korpora.org/Kant/aa05/436.html#z01) · [AA 5:450.04–16](https://www.korpora.org/Kant/aa05/450.html#z04)
 
-自由法則要求人努力在感性世界實現終極目的。人因而須能設想自然的合規律性同這個目的的實現相容。知性留下未規定的超感性基底，判斷力使它具有可規定性，理性依實踐法則規定同一基底。判斷力藉自然的合目的性使從理論到實踐的思維方式的過渡成為可能。重構將探究與它所考察的目的逐一相聯，這項條件分別用在 same 和 link。
+導論第九節在「自然」後指明作為感性存在者的人的自然。實現終極目的的條件在此必須能夠設想。反思判斷力原已從考察自然的特殊規律出發，無須顧及實踐便預設了自然的合目的性。知性指向未規定的超感性基底，判斷力使它可被規定，理性通過實踐法則規定「正是這同一個」基底。康德由此說明兩種思維方式之間的過渡。§83 說到文化使人得以設定自己的目的，§84 說作為道德存在者的人是創造的終極目的，§87 說道德法則要求我們在世間努力促成由自由而可能的最高善。
 
-The law of freedom binds us to strive for a final end in the sensible world. We must be able to think of nature’s lawfulness as compatible with realizing it. Judgment gives determinability to the supersensible substratum left undetermined by the understanding. Reason determines that same substratum through its practical law. Through the purposiveness of nature judgment makes a transition from theoretical to practical thinking possible. Our reconstruction relates each inquiry to the end whose realization it concerns. Both same and link use this condition.
+In Introduction IX Kant specifies the nature of the human subject as a sensible being. We must be able to think the conditions for realizing the final end there. Reflective judgment already presupposes the purposiveness of nature in considering particular laws, independently of practical aims. The understanding points to an undetermined supersensible substratum. Judgment makes it determinable and reason determines that same substratum through the practical law. The transition is between ways of thinking. Section 83 treats culture as preparing us to set purposes, §84 identifies the human being as a moral being as the final end of creation, and §87 identifies the highest good possible through freedom as the end we are bound to promote in the world.
 
 `∀l∀e [R(l) ∧ Laws(l) ∧ Final(e) ∧ Concerns(l,e) → Pass(l,e)]`
 
 **命題回譯**　对每项探究和每个目的，若探究反思特殊经验规律，目的由自由法则规定为终极目的，且探究关乎该目的在自然中的实现条件，则就这一探究与目的而言，判断力使从自然概念的领域向自由概念的领域过渡成为可能。
 
-**適用範圍**　M1 的 realize 指有义务努力实现目的。M2 要求能够把自然想成与此相容。same 和 link 都使用探究与目的的关系。按个案引入这层关系，是重构对过渡所作的限制。
+**適用範圍**　M1 的 realize 表示负有努力实现的义务，M2 要求能设想自然的合规律性与实现这一目的相容。Concerns 限定探究所及的目的。same 将实践规定落在知性所指、判断力使之可规定的同一基底上。由此说这一次探究与这一个目的之间的过渡是可能的，另用 link。逐项配对来自论文的重构。
 
 [`Q07`](../lean/KantActivity.lean#L330) + [`Q13`](../lean/KantActivity.lean#L348) + [`M1`](../lean/KantActivity.lean#L276) + [`M2`](../lean/KantActivity.lean#L279) + [`Passage.limit`](../lean/KantTree.lean#L262) + [`Passage.openTo`](../lean/KantTree.lean#L263) + [`Passage.same`](../lean/KantTree.lean#L264) + [`Passage.link`](../lean/KantTree.lean#L265)
 

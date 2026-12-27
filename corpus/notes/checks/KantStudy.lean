@@ -62,36 +62,24 @@ theorem sameTotalAndOrder :
   have f : q * 4 = p * 3 := scale 1
   omega
 
-/- 《实用人类学》AA VII 129.8–17。仅取没有响钟的场合，分列
-    都没误听、只有甲误听、只有乙误听、两人都误听的等可能样本数。
-    有限样本空间非空时，独立性的乘积公式可交叉相乘。 -/
-structure SilentTrials where
-  neither : Nat
-  leftOnly : Nat
-  rightOnly : Nat
-  both : Nat
-  nonempty : 0 < neither + leftOnly + rightOnly + both
+/-- AA VII 128–129。只取写作自由所提供的一种检验。
+    若不给予这种自由，就失去借公开讨论来检查判断的手段。 -/
+theorem publicCheck {C : Type} (refused openCheck exposed : C → Prop)
+    (loss : ∀ c, refused c → ¬ openCheck c)
+    (risk : ∀ c, ¬ openCheck c → exposed c) :
+    ∀ c, refused c → ¬ openCheck c ∧ exposed c :=
+  fun c h => ⟨loss c h, risk c (loss c h)⟩
 
-def independent (s : SilentTrials) :=
-  s.both * (s.neither + s.leftOnly + s.rightOnly + s.both) =
-    (s.leftOnly + s.both) * (s.rightOnly + s.both)
-
-/-- 互斥时还要独立，就须有一方从不误听。 -/
-theorem disjointErrors (s : SilentTrials) (noJoint : s.both = 0) :
-    independent s ↔ s.leftOnly = 0 ∨ s.rightOnly = 0 := by
-  simp only [independent,noJoint,Nat.zero_mul,Nat.add_zero,eq_comm (a := 0),Nat.mul_eq_zero]
-
-/-- 保持两人的误听率都为四分之一。可取独立而不互斥的一表，
-    也可取互斥而不独立的一表。 -/
-theorem sameErrorRates :
-    ∃ a b : SilentTrials,
-      a.neither + a.leftOnly + a.rightOnly + a.both = 16 ∧
-      b.neither + b.leftOnly + b.rightOnly + b.both = 16 ∧
-      a.leftOnly + a.both = 4 ∧ a.rightOnly + a.both = 4 ∧
-      b.leftOnly + b.both = 4 ∧ b.rightOnly + b.both = 4 ∧
-      independent a ∧ 0 < a.both ∧ ¬ independent b ∧ b.both = 0 := by
-  exact ⟨⟨9,3,3,1,by decide⟩,⟨8,4,4,0,by decide⟩,
-    rfl,rfl,rfl,rfl,rfl,rfl,rfl,by decide,by unfold independent; decide,rfl⟩
+/-- AA VII 129.12–17。只论哲学中已经公开的重要意见。
+    怀疑有误不同于有充分证据表明有误。 -/
+theorem readerResponse {J I : Type} (public important suspect : J → Prop)
+    (agrees : I → J → Prop) (confirms : J → Prop)
+    (noAppeal : ∀ j, ¬ confirms j)
+    (doubt : ∀ j, public j → important j → (¬ ∃ i, agrees i j) → suspect j)
+    (j : J) (shared : public j) (weight : important j)
+    (alone : ∀ i, ¬ agrees i j) :
+    ¬ confirms j ∧ suspect j :=
+  ⟨noAppeal j, doubt j shared weight (fun ⟨i,h⟩ => alone i h)⟩
 
 /- 《实践理性批判》AA V 83.7–16。
 possible 表示可以发生，atWill 表示听命即可做到，direct 表示直接受命。

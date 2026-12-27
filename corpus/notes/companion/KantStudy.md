@@ -64,47 +64,47 @@
 
 ## S4
 
-`Recheck.KantStudy.disjointErrors`　[Lean 声明与证明](../checks/KantStudy.lean#L80)
+`Recheck.KantStudy.publicCheck`　[Lean 声明与证明](../checks/KantStudy.lean#L67)
 
-在无钟声的试验表里，若二人从未同时误听，则按频数乘积检验二人的误听相互独立，当且仅当至少一人一次也没误听。
+若失去写作自由就失去借公开讨论检验判断的手段，失去这项手段便有出错的危险，则每逢写作自由被剥夺，就既失去这一检验手段，也面临这种危险。
 
-**范围**　独立用交叉相乘的计数式表示，不须先作除法。
+**范围**　AA VII 128–129。只就这项检验手段而言，受错误摆布还没有说某一判断为假。
 
 ~~~text
-∀ (s : Recheck.KantStudy.SilentTrials), s.both = 0 → (Recheck.KantStudy.independent s ↔ s.leftOnly = 0 ∨ s.rightOnly = 0)
+∀ {C : Type} (refused openCheck exposed : C → Prop), (∀ (c : C), refused c → ¬openCheck c) → (∀ (c : C), ¬openCheck c → exposed c) → ∀ (c : C), refused c → ¬openCheck c ∧ exposed c
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (s : Recheck.KantStudy.SilentTrials), @Eq Nat s.both 0 → Iff (Recheck.KantStudy.independent s) (Or (@Eq Nat s.leftOnly 0) (@Eq Nat s.rightOnly 0))
+∀ {C : Type} (refused openCheck exposed : C → Prop), (∀ (c : C), refused c → Not (openCheck c)) → (∀ (c : C), Not (openCheck c) → exposed c) → ∀ (c : C), refused c → And (Not (openCheck c)) (exposed c)
 ~~~
 
 </details>
 
 ## S5
 
-`Recheck.KantStudy.sameErrorRates`　[Lean 声明与证明](../checks/KantStudy.lean#L86)
+`Recheck.KantStudy.readerResponse`　[Lean 声明与证明](../checks/KantStudy.lean#L75)
 
-可以有两张各十六次的无钟声试验表，两张上每人都各误听四次。第一张二人误听独立且确有同误，第二张不独立且一次也没有同误。
+在哲学判断中，若不能单凭援引别人的判断来证实自己的判断，又若一个重要的公开见解无人响应就会使作者疑心自己有误，那么对一项确已公开、重要而无人响应的见解，既不能靠援引他人来证实，作者也会产生这种怀疑。
 
-**范围**　固定每人的误听次数，变动共同误听的次数即可分开两种情形。
+**范围**　AA VII 129.12–17。疑心有误只记作者对判断的担忧。
 
 ~~~text
-∃ (a : Recheck.KantStudy.SilentTrials), ∃ (b : Recheck.KantStudy.SilentTrials), a.neither + a.leftOnly + a.rightOnly + a.both = 16 ∧ b.neither + b.leftOnly + b.rightOnly + b.both = 16 ∧ a.leftOnly + a.both = 4 ∧ a.rightOnly + a.both = 4 ∧ b.leftOnly + b.both = 4 ∧ b.rightOnly + b.both = 4 ∧ Recheck.KantStudy.independent a ∧ 0 < a.both ∧ ¬Recheck.KantStudy.independent b ∧ b.both = 0
+∀ {J I : Type} (public important suspect : J → Prop) (agrees : I → J → Prop) (confirms : J → Prop), (∀ (j : J), ¬confirms j) → (∀ (j : J), public j → important j → (¬∃ (i : I), agrees i j) → suspect j) → ∀ (j : J), public j → important j → (∀ (i : I), ¬agrees i j) → ¬confirms j ∧ suspect j
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists Recheck.KantStudy.SilentTrials fun (a : Recheck.KantStudy.SilentTrials) => @Exists Recheck.KantStudy.SilentTrials fun (b : Recheck.KantStudy.SilentTrials) => And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a.neither a.leftOnly) a.rightOnly) a.both) 16) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b.neither b.leftOnly) b.rightOnly) b.both) 16) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a.leftOnly a.both) 4) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) a.rightOnly a.both) 4) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b.leftOnly b.both) 4) (And (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b.rightOnly b.both) 4) (And (Recheck.KantStudy.independent a) (And (@LT.lt Nat instLTNat 0 a.both) (And (Not (Recheck.KantStudy.independent b)) (@Eq Nat b.both 0)))))))))
+∀ {J I : Type} (public important suspect : J → Prop) (agrees : I → J → Prop) (confirms : J → Prop), (∀ (j : J), Not (confirms j)) → (∀ (j : J), public j → important j → Not (@Exists I fun (i : I) => agrees i j) → suspect j) → ∀ (j : J), public j → important j → (∀ (i : I), Not (agrees i j)) → And (Not (confirms j)) (suspect j)
 ~~~
 
 </details>
 
 ## S6
 
-`Recheck.KantStudy.threeObjects`　[Lean 声明与证明](../checks/KantStudy.lean#L99)
+`Recheck.KantStudy.threeObjects`　[Lean 声明与证明](../checks/KantStudy.lean#L87)
 
 设凡直接受命之事都能听命做到，倾向之爱可以发生却不能听命做到，乐意践履的心意不直接受命，为此努力则直接受命。那么有可以发生而不直接受命的事，努力能听命做到，且努力既不同于倾向之爱也不同于那种心意。
 
@@ -124,7 +124,7 @@
 
 ## S7
 
-`Recheck.KantStudy.stillOpen`　[Lean 声明与证明](../checks/KantStudy.lean#L111)
+`Recheck.KantStudy.stillOpen`　[Lean 声明与证明](../checks/KantStudy.lean#L99)
 
 可以在自然数上安排可发生、能听命做到、直接受命三种谓词。直接受命都能听命做到，0 可以发生却不能听命做到，2 和 1 都直接受命，且 0 与 1、1 与 2 各不相同。
 
@@ -144,7 +144,7 @@
 
 ## S8
 
-`Recheck.KantStudy.noExtraOrder`　[Lean 声明与证明](../checks/KantStudy.lean#L120)
+`Recheck.KantStudy.noExtraOrder`　[Lean 声明与证明](../checks/KantStudy.lean#L108)
 
 若已乐意践履时无须另命，只因敬重而践履时另命的驱动办法又同所求心意相抵，则在这两种践履中找不到既须另命又无此抵触的情形。
 

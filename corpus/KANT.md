@@ -7,7 +7,7 @@ AA 指学院版卷、页及行。康德有时亲自提出穷尽的分类，有�
 | 底稿中的前提 | 等价关系成立的范围 | 补充证明 |
 | --- | --- | --- |
 | [质料原则](PhilosophyLean/KantCritiques.lean#L793) | 允许自由选择欲求谓词时，`Material valid` 恰好等于存在一处 `valid` 不成立。 | [materialRange](RevisitKant.lean#L67) |
-| [配称的来源](PhilosophyLean/KantCritiques.lean#L6260) | 给定一对资料相同、配得不同的个案，且许可域内都精确配称时，`alternatives` 等价于要求每个许可情形都有理知作者。 | [alternativesOnFittingCases](RevisitKant.lean#L101) |
+| [配称的来源](PhilosophyLean/KantCritiques.lean#L6268) | 给定一对资料相同、配得不同的个案，且许可域内都精确配称时，`alternatives` 等价于要求每个许可情形都有理知作者。 | [alternativesOnFittingCases](RevisitKant.lean#L101) |
 | [鉴赏判断的归摄](PhilosophyLean/KantCritiques.lean#L1116) | 给定 `Pure` 时，`correct` 等价于本人的 `OughtAssent`。后者按定义表示协调，另需说明为何能向他人要求赞同。 | [applicationUnderPurity](RevisitKant.lean#L122) |
 
 ## 《纯粹理性批判》
@@ -16,7 +16,7 @@ AA 指学院版卷、页及行。康德有时亲自提出穷尽的分类，有�
 
 **世界的安排与材料。** A626–627/B654–655，[德文正文](https://www.gutenberg.org/cache/epub/6343/pg6343.txt)，检索 *Weltbaumeister*。从安排推论到成形者之后，仍须说明何以材料本身若非由最高智慧所造便无从适合这种秩序。[architectLimit](PhilosophyLean/KantCritiques.lean#L727) 先给一项未造的材料，当然可排除一切都由它所造。[sameOrder](RevisitKant.lean#L44) 则把成形、适用的记录固定，给同一材料两种来源说明。能自由改变来源是试例的假设。康德在此追问证明力，这个试例也没有断定材料实际未经创造。
 
-**唯批判之路尚开。** A852–856/B880–884，同一德文版末节，检索 *Der kritische Weg*。康德先谈当时的方法，在科学方法中评说独断与怀疑的路，最后请读者判断批判能达到什么。[onlyCritical](PhilosophyLean/KantCritiques.lean#L9878) 已经传入旧路不通、批判有一路可通。`tried` 在 `leftOpen` 的定义体里没有使用。`furtherWay` 中的数字 2 为考察覆盖条件留下一个空位，未提出新的哲学方法。
+**唯批判之路尚开。** A852–856/B880–884，同一德文版末节，检索 *Der kritische Weg*。康德先谈当时的方法，在科学方法中评说独断与怀疑的路，最后请读者判断批判能达到什么。[onlyCritical](PhilosophyLean/KantCritiques.lean#L9884) 已经传入旧路不通、批判有一路可通。`tried` 在 `leftOpen` 的定义体里没有使用。`furtherWay` 中的数字 2 为考察覆盖条件留下一个空位，未提出新的哲学方法。
 
 ## 《实践理性批判》
 
@@ -28,7 +28,7 @@ AA 指学院版卷、页及行。康德有时亲自提出穷尽的分类，有�
 
 **六项根据和四格。** §8 附注二，[AA V 39.5–13](https://www.korpora.org/Kant/aa05/039.html)、[第 40 页原表](https://www.korpora.org/Kant/aa05/040.html)、[41.1–38](https://www.korpora.org/Kant/aa05/041.html)。教育、民政制度、身体感受、道德感受、完善、上帝意志分布在主观或客观、外在或内在形成的四格。康德明说这些原则穷尽可能的质料原则。他逐项追问完善和上帝意志何以须有先给的目的。[eachCellRepresented](PhilosophyLean/KantCritiques.lean#L3173) 只为每格给出一个名称。[populatedCells](RevisitKant.lean#L200) 保持原来六项的位置，在任意一格留一个未列名的成员。这个逻辑可能性没有认定历史上有第七家学说。`namedMaterialGroundsCannotLegislate` 另行输入六项的 `Material`，其论证负担见第一张表。
 
-**理知作者。** 辩证论第二章第五节，[AA V 124.21–35](https://www.korpora.org/Kant/aa05/124.html)、[125.1–37](https://www.korpora.org/Kant/aa05/125.html)、[126.1–13](https://www.korpora.org/Kant/aa05/126.html)。有限行动者不能凭自己的力量使自然处处配合道德意向。康德从促进最高善的任务转到这种配合的可能根据，又从依照法则的表象行动说到知性与意志。他把接受这一悬设说成实践需要，强调义务落在促进最高善上。[postulates](PhilosophyLean/KantCritiques.lean#L989) 直接取 `source` 为前提。[sourceInRange](PhilosophyLean/KantCritiques.lean#L6269) 换成资料与作者的分支。去掉分支后仍能排除只靠给定资料精确配给，尚须说明何以要按依照法则表象行动的作者来理解这种配合。
+**理知作者。** 辩证论第二章第五节，[AA V 124.21–35](https://www.korpora.org/Kant/aa05/124.html)、[125.1–37](https://www.korpora.org/Kant/aa05/125.html)、[126.1–13](https://www.korpora.org/Kant/aa05/126.html)。有限行动者不能凭自己的力量使自然处处配合道德意向。康德从促进最高善的任务转到这种配合的可能根据，又从依照法则的表象行动说到知性与意志。他把接受这一悬设说成实践需要，强调义务落在促进最高善上。[postulates](PhilosophyLean/KantCritiques.lean#L989) 直接取 `source` 为前提。[sourceInRange](PhilosophyLean/KantCritiques.lean#L6277) 换成资料与作者的分支。去掉分支后仍能排除只靠给定资料精确配给，尚须说明何以要按依照法则表象行动的作者来理解这种配合。
 
 ## 《判断力批判》
 
@@ -36,10 +36,10 @@ AA 指学院版卷、页及行。康德有时亲自提出穷尽的分类，有�
 
 **这朵玫瑰与他人的声音。** §8，[AA V 214.15–29](https://www.korpora.org/Kant/aa05/214.html)、[215.14–30](https://www.korpora.org/Kant/aa05/215.html)、[216.9–22](https://www.korpora.org/Kant/aa05/216.html)。评判者称这朵玫瑰美，向每人期待赞同。比较许多朵才另有关于一类对象的逻辑判断。[particular_rose_and_dissent](PhilosophyLean/KantPracticalJudgment.lean#L86) 把期待写进说话者的取值，另设听者反对，第二朵未评。由此只见分歧可以伴随一项要求。
 
-**范例、朋友和批评家。** §§32–34，[AA V 282.21–37](https://www.korpora.org/Kant/aa05/282.html)、[283.6–33](https://www.korpora.org/Kant/aa05/283.html)、[284.5–35](https://www.korpora.org/Kant/aa05/284.html)、[286.3–21](https://www.korpora.org/Kant/aa05/286.html)。青年诗人会为博取赞许而附和，日后练习才可能使他自己改变判断。康德还说前人的做法能引人自己寻找原则，异议可促人反省，批评家可用实例说明认识能力如何配合。[youngPoet 与 hundredVoices](PhilosophyLean/KantCritiques.lean#L7106) 分别比较公私表态和实际快感。[studyAndReconsider](RevisitKant.lean#L131) 固定从范例学来的方法和外界意见。练习前后若亲自判断确有变化，给定方法和听众意见就不能代作判断。变化是这项检验的条件，何种练习有助于改进尚待说明。
+**范例、朋友和批评家。** §§32–34，[AA V 282.21–37](https://www.korpora.org/Kant/aa05/282.html)、[283.6–33](https://www.korpora.org/Kant/aa05/283.html)、[284.5–35](https://www.korpora.org/Kant/aa05/284.html)、[286.3–21](https://www.korpora.org/Kant/aa05/286.html)。青年诗人会为博取赞许而附和，日后练习才可能使他自己改变判断。康德还说前人的做法能引人自己寻找原则，异议可促人反省，批评家可用实例说明认识能力如何配合。[youngPoet 与 hundredVoices](PhilosophyLean/KantCritiques.lean#L7114) 分别比较公私表态和实际快感。[studyAndReconsider](RevisitKant.lean#L131) 固定从范例学来的方法和外界意见。练习前后若亲自判断确有变化，给定方法和听众意见就不能代作判断。变化是这项检验的条件，何种练习有助于改进尚待说明。
 
 **归摄与要求赞同。** §§37–38，[AA V 289.22–34](https://www.korpora.org/Kant/aa05/289.html)、[290 正文及注](https://www.korpora.org/Kant/aa05/290.html)、[291.1–13](https://www.korpora.org/Kant/aa05/291.html)。康德把先天的声称放在快感的普遍有效性上，允许具体归摄出错。底稿的 [Pure](PhilosophyLean/KantCritiques.lean#L1085) 已给出快感并排除刺激、目的和规定概念，故 `Accounted` 的四项只余协调。[deduction](PhilosophyLean/KantCritiques.lean#L1163) 再以共有条件把同一协调推广到他人。这里仍需论证把协调解释成有权要求赞同的根据。
 
 **技法和天赋。** §§46–48，[AA V 307.22–35](https://www.korpora.org/Kant/aa05/307.html)、[309.28–37](https://www.korpora.org/Kant/aa05/309.html)、[310.6–23](https://www.korpora.org/Kant/aa05/310.html)、[311.3–28](https://www.korpora.org/Kant/aa05/311.html)。§46 追问美的艺术如何得到规则。§47 又明确要求按规则学习的工艺。[geniusAndTaste](PhilosophyLean/KantCritiques.lean#L1189) 和 [sourceOfRule](PhilosophyLean/KantCritiques.lean#L2802) 的排除只适用于足以由概念判定美的制作程序。[trainedWork](RevisitKant.lean#L149) 在同一作品保留禀赋和可教步骤。禀赋如何给出规则仍由前提承担。
 
-**文化与终极目的。** §§83–84，[AA V 431.12–37](https://www.korpora.org/Kant/aa05/431.html)、[432.1–12](https://www.korpora.org/Kant/aa05/432.html)、[434.7–23](https://www.korpora.org/Kant/aa05/434.html)、[435.15–35](https://www.korpora.org/Kant/aa05/435.html)、[436 注](https://www.korpora.org/Kant/aa05/436.html)。文化使人能设定目的。问及终极目的时，康德就同一人考察其自然条件和道德立法。[endBeyondNature](PhilosophyLean/KantCritiques.lean#L1320) 与 [prepareOnly](PhilosophyLean/KantCritiques.lean#L10431) 加入了每项须落到自然或道德一边的覆盖前提。[samePerson](RevisitKant.lean#L165) 把人和考察目的分开。[legislatorOfAnEnd](RevisitKant.lean#L182) 只沿已知目的追到立法条件，把从双重否定作肯定判断的步骤明列。何以只在道德主体上辨认无条件立法，仍是康德须支持的主张。
+**文化与终极目的。** §§83–84，[AA V 431.12–37](https://www.korpora.org/Kant/aa05/431.html)、[432.1–12](https://www.korpora.org/Kant/aa05/432.html)、[434.7–23](https://www.korpora.org/Kant/aa05/434.html)、[435.15–35](https://www.korpora.org/Kant/aa05/435.html)、[436 注](https://www.korpora.org/Kant/aa05/436.html)。文化使人能设定目的。问及终极目的时，康德就同一人考察其自然条件和道德立法。[endBeyondNature](PhilosophyLean/KantCritiques.lean#L1320) 与 [prepareOnly](PhilosophyLean/KantCritiques.lean#L10437) 加入了每项须落到自然或道德一边的覆盖前提。[samePerson](RevisitKant.lean#L165) 把人和考察目的分开。[legislatorOfAnEnd](RevisitKant.lean#L182) 只沿已知目的追到立法条件，把从双重否定作肯定判断的步骤明列。何以只在道德主体上辨认无条件立法，仍是康德须支持的主张。

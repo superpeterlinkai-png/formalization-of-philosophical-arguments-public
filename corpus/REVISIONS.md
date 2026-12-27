@@ -72,12 +72,24 @@
 
 [《神义论》第一部 §§8–10](../catalog/texts/Leibniz.md#lbn-008)先从智慧说到若没有最好者便没有世界受造，继而请读者从已受造的世界判断。说明偏取其一的理由还用到《单子论》§§53–55，另列附证。相关命题已撤去给世界评分和给两项善加总的算法。
 
+## 康德的两部批判、德性论与人类学
+
+[A203，B248–249](notes/entries/01-KrV.md#0199)把球放上去，原来平坦的枕面凹下。枕面已有来历不明的凹痕时，康德接着说的是铅球不会因此随后出现。旧判断谈的是认出留下痕迹的原因。水面一例接着说明，状态有先后，直接作用至效果却可以不隔一刻。
+
+[《实践理性批判》AA V 69](notes/entries/02-KpV.md#0397)请读者设想自己也属于这种秩序。从漠然对待他人的急难说到意志的冲突，再读《奠基》AA IV 423。由我自己立下的法则使我丧失获援的一切希望，式中改用可能场合。
+
+[德性论 §13](systems/parallel/Kant.md#tribunal)把控告者每次都将败诉列在推论中。[《实用人类学》第二节](notes/KantStudy.md#判断的外在检验)说明何时须借助旁人的判断。误听的频率和两张统计表来自早先的构造，这一版按原段读数学家、听者和发表见解的作者。
+
 ## 对照表
 
 旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。附证的原位置用于追溯版本。
 
 | 位置 | 原书 | 现行命题和回译 | Lean |
 | --- | --- | --- | --- |
+| 0199 | 《纯粹理性批判》A202–204, B247–249, AA IV 136 and III 176 | [铅球放上枕面和枕面原已有痕的后续](notes/entries/01-KrV.md#0199) | [`cushionSequence`](PhilosophyLean/KantCritiques.lean#L7715) |
+| 0200 | 《纯粹理性批判》A203, B248–249, AA III 176 | [舀水时杯中水面的改变](notes/entries/01-KrV.md#0200) | [`waterInGlass`](PhilosophyLean/KantCritiques.lean#L7731) |
+| 0397 | 《实践理性批判》pp. 122–123, AA V 69 with AA IV 423 | [把拒援准则作为普遍法则时失去的希望](notes/entries/02-KpV.md#0397) | [`universalRefusal`](PhilosophyLean/KantCritiques.lean#L4392) |
+| 0398 | 《实践理性批判》p. 123, AA V 69–70 with AA IV 423 | [意愿普遍拒援和在急难时保留希望](notes/entries/02-KpV.md#0398) | [`willAndHope`](PhilosophyLean/KantCritiques.lean#L4404) |
 | 0810 | 《精神现象学》IV, ¶¶174–175, GW 9, 107–108 | [欲望在满足中对对象的依赖](notes/entries/04-PhG.md#0810) | [`desire_depends_on_its_object`](PhilosophyLean/HegelSpiritRight.lean#L3931) |
 | 0811 | 《精神现象学》IV, ¶175, GW 9, 107–108 | [对象和欲望的再生产](notes/entries/04-PhG.md#0811) | [`independent_object_regenerates`](PhilosophyLean/HegelSpiritRight.lean#L3937) |
 | 0817 | 《精神现象学》IV A, ¶190, GW 9, 112–113 | [主人通过服役者同物发生关系](notes/entries/04-PhG.md#0817) | [`mediated_enjoyment`](PhilosophyLean/HegelSpiritRight.lean#L4031) |
@@ -167,6 +179,12 @@
 | 逐项对读 | 《人性论》III.ii.2，T 3.2.2.10，SBN 490 | [共同利益的表示、预期与动桨](systems/parallel/Hume.md#rowers) | [`rowers`](systems/arguments/Hume.lean#L33) |
 | 逐项对读 | 《形式逻辑与先验逻辑》§31，1929 年，第 83–85 页 | [用虚概念作中间演算的条件](systems/parallel/Husserl.md#definite) | [`definite`](systems/arguments/Husserl.lean#L391) |
 | 逐项对读 | 《危机》附文三《几何学的起源》，Hua VI，第 375–377 页 | [传下的书面前提与重新取得明见](systems/parallel/Husserl.md#recover) | [`recover`](systems/arguments/Husserl.lean#L132) |
+| 逐项对读 | 《实用人类学》§2，AA VII 129 | [耳边的响声与向旁人查问](systems/parallel/Kant.md#bells) | [`bells`](systems/arguments/Kant.lean#L327) |
+| 逐项对读 | 《道德形而上学》法权论私法，AA VI 256–257 | [暂时占有的推定和抵御干扰的条件](systems/parallel/Kant.md#claims) | [`claims`](systems/arguments/Kant.lean#L272) |
+| 逐项对读 | 《实用人类学》序，AA VII 121.1–9 | [情动之中观察自己的困难](systems/parallel/Kant.md#observed) | [`observed`](systems/arguments/Kant.lean#L318) |
+| 逐项对读 | 《遗著》第五卷束第四张，AA XXI 524–526 | [经验法则在物理研究中的先行使用](systems/parallel/Kant.md#physics) | [`physics`](systems/arguments/Kant.lean#L349) |
+| 逐项对读 | 《学部之争》第二篇 §6，AA VII 85–86 | [观众公开同情的普遍性和无私性](systems/parallel/Kant.md#spectators) | [`spectators`](systems/arguments/Kant.lean#L337) |
+| 逐项对读 | 《道德形而上学》德性论 §13，AA VI 438–439 | [良心审判中被告与法官的人格](systems/parallel/Kant.md#tribunal) | [`tribunal`](systems/arguments/Kant.lean#L286) |
 | 逐项对读 | 《论普遍精神的学说》，Janet 第一卷第 688–689 页，异议及其条件 | [所信内容相反时信念所归的主体](systems/parallel/Leibniz.md#bearers) | [`bearers`](systems/arguments/Leibniz.lean#L139) |
 | 逐项对读 | 《神义论》第一部 §§9–10 | [有一项善须经特定的恶才达到](systems/parallel/Leibniz.md#connectedgoods) | [`connectedGoods`](systems/arguments/Leibniz.lean#L54) |
 | 逐项对读 | 同篇第 35 页第 1–7 行，作者转述换位会导致赦免罪犯的质疑 | [法官换位时所顾及的人](systems/parallel/Leibniz.md#judge) | [`judge`](systems/arguments/Leibniz.lean#L211) |
@@ -190,6 +208,8 @@
 | SPN-126 | 《伦理学》Vp42 证明，参 Vp32、Vp3 绎理、Vp38 | [享有理智之爱与心灵对情感的力量](notes/entries/18-Spinoza.md#spn-126) | [`p5comparisons`](chapters/Spinoza.lean#L1372) |
 | SPN-133 | 《伦理学》Vp42 证明后半 | [从程度的比较到节制情欲的能力](notes/entries/18-Spinoza.md#spn-133) | [`p5powerOverAppetites`](chapters/Spinoza.lean#L1477) |
 | SPN-134 | 《伦理学》Vp42 命题及证明末句 | [享有至福与已经作出的节制](notes/entries/18-Spinoza.md#spn-134) | [`p5exerciseAndBlessedness`](chapters/Spinoza.lean#L1490) |
+| 校记 | 《实用人类学》第二节，AA VII 128–129 | [写作自由和检验判断的机会](notes/companion/KantStudy.md#s4) | [`publicCheck`](notes/checks/KantStudy.lean#L67) |
+| 校记 | 《实用人类学》第二节，AA VII 129 | [重要见解公开后无人响应](notes/companion/KantStudy.md#s5) | [`readerResponse`](notes/checks/KantStudy.lean#L75) |
 | 校记 | 答阿尔诺，Janet 第一卷，第 594–596 页 | [经由身体而表达的运动](notes/companion/Leibniz.md#s1) | [`throughBody`](notes/checks/Leibniz.lean#L5) |
 | 校记 | 答阿尔诺，Janet 第一卷，第 596 页 | [第二行的针刺和痛](notes/companion/Leibniz.md#s2) | [`prickAtB`](notes/checks/Leibniz.lean#L18) |
 | 校记 | 答阿尔诺，Janet 第一卷，第 596–597 页 | [先前已表达的针刺诸原因](notes/companion/Leibniz.md#s3) | [`beforeThePrick`](notes/checks/Leibniz.lean#L31) |

@@ -2866,8 +2866,8 @@ import PhilosophyLean
 #print axioms PhilosophyLean.KantCritiques.KpV.PracticalObject.highestAfterLaw
 #print axioms PhilosophyLean.KantCritiques.KpV.PracticalObject.modesOfOneCausality
 #print axioms PhilosophyLean.KantCritiques.KpV.PracticalObject.tableLeavesVerdictOpen
-#print axioms PhilosophyLean.KantCritiques.KpV.TypeOfLaw.indifference
-#print axioms PhilosophyLean.KantCritiques.KpV.TypeOfLaw.indifferenceWithoutNeed
+#print axioms PhilosophyLean.KantCritiques.KpV.TypeOfLaw.universalRefusal
+#print axioms PhilosophyLean.KantCritiques.KpV.TypeOfLaw.willAndHope
 #print axioms PhilosophyLean.KantCritiques.KpV.TypeOfLaw.depositVerdict
 #print axioms PhilosophyLean.KantCritiques.KpV.TypeOfLaw.mereResults
 #print axioms PhilosophyLean.KantCritiques.KpV.Incentive.letterAndSpirit
@@ -3090,8 +3090,8 @@ import PhilosophyLean
 #print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.usedBeforeExplicit
 #print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.furtherRepresentations
 #print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.determinedSeries
-#print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.ballOnCushion
-#print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.zeroDelay
+#print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.cushionSequence
+#print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.waterInGlass
 #print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.ultimateSubject
 #print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.everyAgentDerivative
 #print axioms PhilosophyLean.KantCritiques.KrV.Analogies1781.creationQuestion

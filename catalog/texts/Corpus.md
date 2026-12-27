@@ -81,7 +81,7 @@ Together(recordOfPast) ∧ (∀(K : 𝒰) (order : ℕ → K) . order(0) = order
 
 同一主体可以伴随记录中的各项。只要给零号与一号的标记相同，任何只读标记的判据都会把两者同等对待。经验类比中规定时间关系的各条规则还须分别论证。
 
-[Lean 4 · unitedYetUndetermined](../../corpus/PhilosophyLean/KantCritiques.lean#L7314)
+[Lean 4 · unitedYetUndetermined](../../corpus/PhilosophyLean/KantCritiques.lean#L7322)
 
 ```lean
 PhilosophyLean.KantCritiques.KrV.APath1781.Together PhilosophyLean.KantCritiques.KrV.recordOfPast ∧
@@ -118,7 +118,7 @@ reached(start, edge, y)) ∧ (∀(q : X → Prop) . (∀(x : X) . start(x) ⟶ q
 
 从起点到自身的零步也算。最小性只相对于所给起点与关系成立，不能据此决定哪些经验法则有资格把两项连起来。
 
-[Lean 4 · leastExtension](../../corpus/PhilosophyLean/KantCritiques.lean#L9582)
+[Lean 4 · leastExtension](../../corpus/PhilosophyLean/KantCritiques.lean#L9588)
 
 ```lean
 ∀ {X : Type} (start : X → Prop) (edge : X → X → Prop),
@@ -159,7 +159,7 @@ reached(perceived(p), edge, x))
 
 左边把直接知觉和从所知觉者经许可路径到达的情形合起来。右边用零步保留直接知觉。路径与有限链双向对应是前提，铁屑受吸引与磁性物质的联系须另由经验法则给出。
 
-[Lean 4 · meetActual](../../corpus/PhilosophyLean/KantCritiques.lean#L9597)
+[Lean 4 · meetActual](../../corpus/PhilosophyLean/KantCritiques.lean#L9603)
 
 ```lean
 ∀ {X : Type} {s : PhilosophyLean.KantCritiques.KrV.Sensibility X} (p : PhilosophyLean.KantCritiques.KrV.Perception s)
@@ -195,7 +195,7 @@ Kant first keeps the condition of having a smell in both descriptions. A body wi
 
 式中固定一个物体，D 表示有气味，P 表示好闻。第二种描述把非 P 限在 D 成立时。否定整个第一种描述则连全无气味也包括在内。原段从每个物体说到有些物体，量词变化在此略去。
 
-[Lean 4 · neither](../../corpus/PhilosophyLean/KantCritiques.lean#L10550)
+[Lean 4 · neither](../../corpus/PhilosophyLean/KantCritiques.lean#L10556)
 
 ```lean
 ∀ (D P : Prop), ¬(D ∧ P) ∧ ¬(D ∧ ¬P) ↔ ¬D
@@ -228,7 +228,7 @@ whole ∧ ¬split) ⟶ (¬infinite ∧ ¬finite ↔ ¬whole)
 
 两条释义都把世界当作大小已经确定的全体。否定无限本身尚未肯定有限，后者还肯定了这个全体。世界能否当作如此现成的全体，要回到二律背反的论证。
 
-[Lean 4 · magnitude](../../corpus/PhilosophyLean/KantCritiques.lean#L10571)
+[Lean 4 · magnitude](../../corpus/PhilosophyLean/KantCritiques.lean#L10577)
 
 ```lean
 ∀ (whole infinite finite split : Prop), (infinite ↔ whole ∧ split) → (finite ↔ whole ∧ ¬split) → (¬infinite ∧ ¬finite ↔ ¬whole)
@@ -422,7 +422,7 @@ grounds(g) ⟶ clarifies(g, w) ⟶ concept(t, a, x)) ⟶ (∃(g : G) . grounds(g
 
 这里给澄清加了两个条件。可规定的候选项在某种情形下能得到澄清。再假定一个根据只要在任一情形下得到澄清，就会使当前判断由概念决定。凭这条跨情形的联系，才从此刻未确定推进到原则上不可规定。
 
-[Lean 4 · indeterminable](../../corpus/PhilosophyLean/KantCritiques.lean#L9247)
+[Lean 4 · indeterminable](../../corpus/PhilosophyLean/KantCritiques.lean#L9253)
 
 ```lean
 ∀ {G X A C W : Type} {t : PhilosophyLean.KantCritiques.KU.Taste A X C} {a : A} {x : X},
@@ -465,7 +465,7 @@ g))
 
 两个场合分别用不同的候选项作根据。另有一项可规定，却不在任一场合充当根据。因此各有不可规定的根据尚不足以认出同一个根据。康德在第 57 节对超感性基底的说明须另读。
 
-[Lean 4 · resolutionWithoutIdentification](../../corpus/PhilosophyLean/KantCritiques.lean#L9273)
+[Lean 4 · resolutionWithoutIdentification](../../corpus/PhilosophyLean/KantCritiques.lean#L9279)
 
 ```lean
 ∃ grounds canSpecify,

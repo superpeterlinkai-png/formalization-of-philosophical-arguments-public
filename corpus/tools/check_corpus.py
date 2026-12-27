@@ -24,7 +24,7 @@ EXPECTED = {
     "theorems": 4391,
     "no_axioms": 2645,
     "with_axioms": 1746,
-    "edges": 5376,
+    "edges": 5377,
     "axiom_occurrences": {
         "Classical.choice": 1185,
         "Quot.sound": 1380,

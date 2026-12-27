@@ -22,11 +22,11 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | C01 | [How one apperception can accompany every representation](texts/Corpus.md#c01) | A115–117, section III and the note at A117 | [`commonApperception`](../corpus/PhilosophyLean/KantCritiques.lean#L3961) |
-| C02 | [A common consciousness and the temporal order of objects](texts/Corpus.md#c02) | A177–178/B219–220, the principle of the Analogies | [`unitedYetUndetermined`](../corpus/PhilosophyLean/KantCritiques.lean#L7314) |
-| C03 | [Existence judgments grounded in actual perception](texts/Corpus.md#c03) | A219–226/B266–273, the postulates of empirical thought | [`leastExtension`](../corpus/PhilosophyLean/KantCritiques.lean#L9582) |
-| C04 | [Judging existence before perceiving the object](texts/Corpus.md#c04) | A225–226/B272–273, prior to perception and prior to experience | [`meetActual`](../corpus/PhilosophyLean/KantCritiques.lean#L9597) |
-| C05 | [How an odorless object defeats both judgments](texts/Corpus.md#c05) | A503/B531, the example of smell | [`neither`](../corpus/PhilosophyLean/KantCritiques.lean#L10550) |
-| C06 | [What finitude and infinity both presuppose](texts/Corpus.md#c06) | A504–506/B532–534, the magnitude of the world | [`magnitude`](../corpus/PhilosophyLean/KantCritiques.lean#L10571) |
+| C02 | [A common consciousness and the temporal order of objects](texts/Corpus.md#c02) | A177–178/B219–220, the principle of the Analogies | [`unitedYetUndetermined`](../corpus/PhilosophyLean/KantCritiques.lean#L7322) |
+| C03 | [Existence judgments grounded in actual perception](texts/Corpus.md#c03) | A219–226/B266–273, the postulates of empirical thought | [`leastExtension`](../corpus/PhilosophyLean/KantCritiques.lean#L9588) |
+| C04 | [Judging existence before perceiving the object](texts/Corpus.md#c04) | A225–226/B272–273, prior to perception and prior to experience | [`meetActual`](../corpus/PhilosophyLean/KantCritiques.lean#L9603) |
+| C05 | [How an odorless object defeats both judgments](texts/Corpus.md#c05) | A503/B531, the example of smell | [`neither`](../corpus/PhilosophyLean/KantCritiques.lean#L10556) |
+| C06 | [What finitude and infinity both presuppose](texts/Corpus.md#c06) | A504–506/B532–534, the magnitude of the world | [`magnitude`](../corpus/PhilosophyLean/KantCritiques.lean#L10577) |
 
 ## Kant · Critique of Practical Reason
 
@@ -41,8 +41,8 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
 | C10 | [The demand for assent and the demonstrability of beauty](texts/Corpus.md#c10) | §§55–57, pp. 228–234, especially pp. 231–234 | [`antinomyOfTaste`](../corpus/PhilosophyLean/KantCritiques.lean#L1196) |
-| C11 | [From an undetermined ground to an indeterminable one](texts/Corpus.md#c11) | §57, pp. 232–234, a confused concept of perfection and the possibility of proof | [`indeterminable`](../corpus/PhilosophyLean/KantCritiques.lean#L9247) |
-| C12 | [Resolving the antinomy and identifying its ground](texts/Corpus.md#c12) | §57, pp. 233–236, resolving the conflict and identifying its ground | [`resolutionWithoutIdentification`](../corpus/PhilosophyLean/KantCritiques.lean#L9273) |
+| C11 | [From an undetermined ground to an indeterminable one](texts/Corpus.md#c11) | §57, pp. 232–234, a confused concept of perfection and the possibility of proof | [`indeterminable`](../corpus/PhilosophyLean/KantCritiques.lean#L9253) |
+| C12 | [Resolving the antinomy and identifying its ground](texts/Corpus.md#c12) | §57, pp. 233–236, resolving the conflict and identifying its ground | [`resolutionWithoutIdentification`](../corpus/PhilosophyLean/KantCritiques.lean#L9279) |
 
 ## Hegel · Phenomenology of Spirit
 

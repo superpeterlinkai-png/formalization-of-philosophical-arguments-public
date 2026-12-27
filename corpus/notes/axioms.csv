@@ -721,8 +721,8 @@ checks/KU.lean,Recheck.KU.testimony,
 checks/KantStudy.lean,Recheck.KantStudy.penaltyByAspect,
 checks/KantStudy.lean,Recheck.KantStudy.sameBearer,
 checks/KantStudy.lean,Recheck.KantStudy.sameTotalAndOrder,"propext, Classical.choice, Quot.sound"
-checks/KantStudy.lean,Recheck.KantStudy.disjointErrors,propext
-checks/KantStudy.lean,Recheck.KantStudy.sameErrorRates,
+checks/KantStudy.lean,Recheck.KantStudy.publicCheck,
+checks/KantStudy.lean,Recheck.KantStudy.readerResponse,
 checks/KantStudy.lean,Recheck.KantStudy.threeObjects,
 checks/KantStudy.lean,Recheck.KantStudy.stillOpen,
 checks/KantStudy.lean,Recheck.KantStudy.noExtraOrder,

@@ -6,7 +6,7 @@
 \newcommand{\work}[2]{\Needspace{13\baselineskip}\section*{#1, \emph{#2}}\phantomsection\addcontentsline{toc}{section}{#1, #2}}
 \newcommand{\claim}[3]{\Needspace{10\baselineskip}\subsection*{#1.\enspace #2}\phantomsection\label{case:#1}%
 \pdfbookmark[2]{#1. #2}{bookmark:#1}%
-\noindent{\small\itshape #3\quad \hyperref[type:#1]{\textup{[Lean~\##1]}}}\par\nobreak\smallskip\nobreak\noindent\ignorespaces}
+\noindent{\small\itshape #3\enspace \hyperref[type:#1]{\textup{[Lean~\##1]}}}\par\nobreak\smallskip\nobreak\noindent\ignorespaces}
 \begin{document}
 \pdfbookmark[0]{Philosophical Arguments in Three Forms}{begin}
 \articleheading{Philosophical Arguments in Three Forms}{Fifty-Six Formal Reconstructions in Lean 4}
@@ -1010,35 +1010,35 @@ PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}APath178
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:2]{\textbf{2.}}\quad\textit{A common consciousness and the temporal order of objects}\phantomsection\label{type:2}\par}
-{\footnotesize KantCritiques.lean, line 7314\par}
+{\footnotesize KantCritiques.lean, line 7322\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}Analogies1781.\allowbreak{}unitedYetUndetermined\par\smallskip
 Together recordOfPast ∧ ∀ \{K : Type\} (order : Nat → K), order 0 = order 1 → ¬FormCriterion order fun i => i = 0\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:3]{\textbf{3.}}\quad\textit{Existence judgments grounded in actual perception}\phantomsection\label{type:3}\par}
-{\footnotesize KantCritiques.lean, line 9582\par}
+{\footnotesize KantCritiques.lean, line 9588\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}CriticalUse.\allowbreak{}leastExtension\par\smallskip
 ∀ \{X : Type\} (start : X → Prop) (edge : X → X → Prop), (∀ (x : X), start x → reached start edge x) ∧ (∀ (x y : X), reached start edge x → edge x y → reached start edge y) ∧ ∀ (q : X → Prop), (∀ (x : X), start x → q x) → (∀ (x y : X), q x → edge x y → q y) → ∀ (x : X), reached start edge x → q x\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:4]{\textbf{4.}}\quad\textit{Judging existence before perceiving the object}\phantomsection\label{type:4}\par}
-{\footnotesize KantCritiques.lean, line 9597\par}
+{\footnotesize KantCritiques.lean, line 9603\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}CriticalUse.\allowbreak{}meetActual\par\smallskip
 ∀ \{X : Type\} \{s : Sensibility X\} (p : Perception s) (edge : X → X → Prop), (∀ (y x : X), p.\allowbreak{}path y x ↔ ∃ n, Steps edge y n x) → ∀ (x : X), Actual p x ↔ reached p.\allowbreak{}perceived edge x\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:5]{\textbf{5.}}\quad\textit{How an odorless object defeats both judgments}\phantomsection\label{type:5}\par}
-{\footnotesize KantCritiques.lean, line 10550\par}
+{\footnotesize KantCritiques.lean, line 10556\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}Opposition.\allowbreak{}neither\par\smallskip
 ∀ (D P : Prop), ¬(D ∧ P) ∧ ¬(D ∧ ¬P) ↔ ¬D\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:6]{\textbf{6.}}\quad\textit{What finitude and infinity both presuppose}\phantomsection\label{type:6}\par}
-{\footnotesize KantCritiques.lean, line 10571\par}
+{\footnotesize KantCritiques.lean, line 10577\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KrV.\allowbreak{}Opposition.\allowbreak{}magnitude\par\smallskip
 ∀ (whole infinite finite split : Prop), (infinite ↔ whole ∧ split) → (finite ↔ whole ∧ ¬split) → (¬infinite ∧ ¬finite ↔ ¬whole)\par}
@@ -1073,14 +1073,14 @@ PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KU.\allowbreak{}antinomyO
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:11]{\textbf{11.}}\quad\textit{From an undetermined ground to an indeterminable one}\phantomsection\label{type:11}\par}
-{\footnotesize KantCritiques.lean, line 9247\par}
+{\footnotesize KantCritiques.lean, line 9253\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KU.\allowbreak{}Dispute.\allowbreak{}indeterminable\par\smallskip
 ∀ \{G X A C W : Type\} \{t : Taste A X C\} \{a : A\} \{x : X\}, Common t → Pure t a x → (t.\allowbreak{}actual a x false → Accounted t a x) → ∀ (grounds canSpecify : G → Prop) (clarifies : G → W → Prop), (Exemplary t x → ∃ g, grounds g) → (∀ (g : G), canSpecify g → ∃ w, clarifies g w) → (∀ (g : G) (w : W), grounds g → clarifies g w → t.\allowbreak{}concept a x) → (∃ g, grounds g ∧ ¬canSpecify g) ∧ ¬∃ g w, grounds g ∧ clarifies g w\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:12]{\textbf{12.}}\quad\textit{Resolving the antinomy and identifying its ground}\phantomsection\label{type:12}\par}
-{\footnotesize KantCritiques.lean, line 9273\par}
+{\footnotesize KantCritiques.lean, line 9279\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KU.\allowbreak{}Dispute.\allowbreak{}resolutionWithoutIdentification\par\smallskip
 ∃ grounds canSpecify, (∀ (w : Bool), (∃ g, grounds w g) ∧ ¬∃ g, grounds w g ∧ canSpecify g) ∧ (∃ g, canSpecify g) ∧ ¬∃ g, ∀ (w : Bool), grounds w g\par}

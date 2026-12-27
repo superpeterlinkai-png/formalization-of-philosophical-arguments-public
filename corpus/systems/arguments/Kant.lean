@@ -266,23 +266,29 @@ theorem apple {T : Type} (holding title uses permission wrong : T → Prop)
   exact ⟨fun h => hb (h ▸ ha),w,fun f => hb ((f b).mp (persists mine)),
     fun f => hb (f b w)⟩
 
-/- AA VI 256–257. Fit with at least one possible public decision. -/
-theorem claims :
-    ∃ fit : Bool → Bool → Prop,
-      (∀ p, ∃ s, fit p s) ∧ (∀ s, ∃ p, fit p s) ∧
-      (∀ s p q, fit p s → fit q s → p = q) ∧ ¬ ∃ s, ∀ p, fit p s := by
-  refine ⟨Eq,fun p => ⟨p,rfl⟩,fun s => ⟨s,rfl⟩,
-    fun _ _ _ a b => a.trans b.symm, ?_⟩
-  rintro ⟨_,h⟩
-  cases (h true).trans (h false).symm
+/-- Doctrine of Right §9, AA VI 257. Fix one object, before entry
+    into public legislation. An older conflicting possession and
+    the readiness of each party are specified separately. -/
+theorem claims {A : Type} (holds older ready presumptive : A → Prop)
+    (disturbs resist : A → A → Prop)
+    (presumption : ∀ x, holds x → ¬ older x → ready x → presumptive x)
+    (protection : ∀ x y, presumptive x → ready x → ¬ ready y →
+      disturbs y x → resist x y)
+    (a : A) (has : holds a) (first : ¬ older a) (willing : ready a) :
+    presumptive a ∧ ∀ b, ¬ ready b → disturbs b a → resist a b := by
+  have p := presumption a has first willing
+  exact ⟨p, fun b => protection a b p willing⟩
 
 /- AA VI 438–439. Distinct roles can be represented to a single subject. -/
 inductive Office where | defendant | judge deriving DecidableEq
-theorem tribunal {H : Type} (person : H) :
-    ∃ who : Office → H, who .judge = person ∧ who .defendant = person ∧
-    Office.judge ≠ Office.defendant ∧ ¬ (∀ p q, who p = who q → p = q) := by
-  exact ⟨fun _ => person,rfl,rfl,by decide,
-    fun h => (by decide : Office.judge ≠ Office.defendant) (h _ _ rfl)⟩
+/-- AA VI 438–439. Retain the condition that the proceeding is
+    represented as a trial. The prosecutor cannot invariably lose. -/
+theorem tribunal {H P : Type} (host : Office → H) (role : Office → P)
+    (one : host .judge = host .defendant) (alwaysLoses : Prop)
+    (partiality : role .judge = role .defendant → alwaysLoses)
+    (trial : ¬ alwaysLoses) :
+    host .judge = host .defendant ∧ role .judge ≠ role .defendant :=
+  ⟨one, fun h => trial (partiality h)⟩
 
 /- AA VIII 426–427. The friend has gone out without the speaker noticing. -/
 def sincere (believed uttered : Bool) := believed = uttered
@@ -307,46 +313,44 @@ theorem membership {C : Type} (duty compel compatible : C → Prop)
     ¬ (∀ x, duty x → compel x) ∧ ¬ (∀ x, ¬ compel x → ¬ duty x) := by
   exact ⟨⟨c,d,free c h⟩,fun f => free c h (f c d),fun f => f c (free c h) d⟩
 
-/- AA VII 121. Consider the two observations one cannot make at once. -/
-theorem observed {T : Type} (acts watches : T → Prop)
-    (apart : ∀ i, acts i → ¬ watches i) (t : T) (moves : acts t) :
-    ∃ F G : T → Nat, (∀ i, watches i → F i = G i) ∧ F t ≠ G t ∧
-      (∀ i, acts i → F i < G i) ∧ ¬ (∀ i, acts i → watches i) := by
-  let _d := Classical.propDecidable
-  exact ⟨fun _ => 0,fun i => if acts i then 1 else 0,
-    fun i h => (if_neg (fun a => apart i a h)).symm,
-    by simp [moves], fun i a => by simp [a],fun f => apart t moves (f t moves)⟩
+/-- Anthropology, AA VII 121. In the affect under discussion,
+    the agent does not observe while the incentives are active. -/
+theorem observed {T : Type} (active attends : T → Prop)
+    (apart : ∀ i, active i → ¬ attends i)
+    (occurs : ∃ i, active i) :
+    (∀ i, attends i → ¬ active i) ∧ ∃ i, active i ∧ ¬ attends i := by
+  obtain ⟨i,a⟩ := occurs
+  exact ⟨fun t watch acts => apart t acts watch,i,a,apart i a⟩
 
-/- AA VII 129. One ringer, two hearers. Compare isolated and correlated error. -/
-def reports (ring a b : Bool) : Bool × Bool := (ring || a, ring || b)
-theorem bells :
-    (∀ r a b : Bool, ¬ (a ∧ b) → (reports r a b = (true,true) ↔ r = true)) ∧
-    reports false true true = reports true false false ∧
-    ¬ (∀ r a b : Bool, reports r a b = (true,true) → r = true) := by
-  decide
+/-- Anthropology §2, AA VII 128–129. A doubt in hearing calls
+    for the judgment of a second listener. Their answer is open. -/
+theorem bells {I : Type} (own others : I → Prop) (needs : I → Prop)
+    (compare : ∀ i, own i → others i → needs i)
+    (case : ∃ i, own i ∧ others i) :
+    ∃ i, own i ∧ others i ∧ needs i := by
+  obtain ⟨i,h,k⟩ := case
+  exact ⟨i,h,k,compare i h k⟩
 
-/- AA VII 85. The fortunes of the revolution and its reception can vary separately. -/
-theorem spectators :
-    ∃ won sign : Bool × Bool → Prop,
-      (∀ w s : Bool, won (w,s) ↔ w = true) ∧
-      (∀ w s : Bool, sign (w,s) ↔ s = true) ∧
-      (∀ w : Bool, ∃ i, sign i ∧ (won i ↔ w = true)) ∧
-      ¬ ∃ f : Prop → Prop, ∀ i, (sign i ↔ f (won i)) := by
-  refine ⟨fun i => i.1 = true,fun i => i.2 = true,fun _ _ => Iff.rfl,fun _ _ => Iff.rfl,
-    fun w => ⟨(w,true),rfl,Iff.rfl⟩,?_⟩
-  rintro ⟨_,h⟩
-  exact (by decide : false ≠ true) ((h (true,false)).mpr ((h (true,true)).mp rfl))
+/-- The Conflict of the Faculties II §6, AA VII 85. Kant assigns
+    distinct work to the generality and the disinterested character
+    of the public expression of sympathy. -/
+theorem spectators {E : Type} (general disinterested common moral progress : E → Prop)
+    (breadth : ∀ e, general e → common e)
+    (character : ∀ e, disinterested e → moral e)
+    (already : ∀ e, common e → moral e → progress e)
+    (e : E) (wide : general e) (free : disinterested e) :
+    common e ∧ moral e ∧ progress e := by
+  have shared := breadth e wide
+  have disposition := character e free
+  exact ⟨shared,disposition,already e shared disposition⟩
 
-/- AA XXI 525–526. An empirical rule may be held fixed for one investigation. -/
-theorem physics {L : Type} (basis : Nat → L → Prop) (empirical : L → Prop)
-    (prior : L → Prop) (distinguish : ∀ l, empirical l → ¬ prior l)
-    (n : Nat) (law : L) (tested : empirical law)
-    (use : basis n law) (drop : ¬ basis (n+1) law) :
-    (∃ l, basis n l ∧ ¬ prior l) ∧
-    ¬ (∀ l, basis n l → prior l) ∧
-    ¬ (∃ fixed : L → Prop, ∀ i l, basis i l ↔ fixed l) := by
-  exact ⟨⟨law,use,distinguish law tested⟩,fun h => distinguish law tested (h law use),
-    fun ⟨_,h⟩ => drop ((h _ _).mpr ((h _ _).mp use))⟩
+/-- Opus postumum AA XXI 525. A law learned empirically is used as
+    if given a priori in a further investigation. -/
+theorem physics {L I : Type} (basis : I → L → Prop)
+    (empirical prior : L → Prop) (separate : ∀ p, empirical p → ¬ prior p)
+    (i : I) (p : L) (ep : empirical p) (use : basis i p) :
+    (∃ q, basis i q ∧ empirical q ∧ ¬ prior q) ∧ ¬ (∀ q, basis i q → prior q) :=
+  ⟨⟨p,use,ep,separate p ep⟩, fun h => separate p ep (h p use)⟩
 
 
 /- AA VI 72. Fulfilling each day's whole due leaves no transferable excess.

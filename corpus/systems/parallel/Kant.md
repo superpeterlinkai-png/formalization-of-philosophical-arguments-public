@@ -44,7 +44,7 @@
 
 ### markedReflection
 
-[《导论》§13，AA IV 286，手与镜像](<https://www.korpora.org/Kant/aa04/286.html>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L21) · [Lean 第 375 行](../arguments/Kant.lean#L375)
+[《导论》§13，AA IV 286，手与镜像](<https://www.korpora.org/Kant/aa04/286.html>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L21) · [Lean 第 379 行](../arguments/Kant.lean#L379)
 
 > das Bild des rechten Ohres ist ein linkes
 
@@ -280,7 +280,7 @@
 ∀ {X : Type} (T G : X → Prop), (∀ x, T x → G x) → ((∀ x, ¬ T x) → ¬ ∃ x, G x) ∧ ((∃ x, G x) → ¬ ∀ x, ¬ T x) ∧ (∃ t g : Unit → Prop, (∀ x, g x → t x) ∧ ∃ x, g x)
 ~~~
 
-[反例与反证](../arguments/Kant.lean#L396)　设听者都不信以为诺，仍有人凭这句话借到款项。倒转后的条件因前件为假而满足，首项结论却失败。这个例子只检验倒置后的前提能否保住原结论。
+[反例与反证](../arguments/Kant.lean#L400)　设听者都不信以为诺，仍有人凭这句话借到款项。倒转后的条件因前件为假而满足，首项结论却失败。这个例子只检验倒置后的前提能否保住原结论。
 
 ## 外在占有和公共裁断
 
@@ -304,7 +304,7 @@
 
 ### claims
 
-[《道德形而上学》法权论私法，AA VI 256–257](<https://www.korpora.org/Kant/aa06/257.html>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L317) · [Lean 第 270 行](../arguments/Kant.lean#L270)
+[《道德形而上学》法权论私法，AA VI 256–257](<https://www.korpora.org/Kant/aa06/257.html>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L317) · [Lean 第 272 行](../arguments/Kant.lean#L272)
 
 > ein provisorisch rechtlicher Besitz
 
@@ -313,18 +313,18 @@
 在公共裁断尚待建立时，较早的实占且愿意进入公共状态的一方，能抵御不愿受公共立法拘束者的干扰。康德说这种占有的效力是暂时的。
 
 ~~~lean
-∃ R : Bool → Bool → Prop, (∀ x, ∃ d, R x d) ∧ (∀ d, ∃ x, R x d) ∧ (∀ d x y, R x d → R y d → x = y) ∧ ¬ (∃ d, ∀ x, R x d)
+∀ {A : Type} (H O R P : A → Prop) (D M : A → A → Prop), (∀ x, H x → ¬ O x → R x → P x) → (∀ x y, P x → R x → ¬ R y → D y x → M x y) → ∀ a, H a → ¬ O a → R a → P a ∧ ∀ b, ¬ R b → D b a → M a b
 ~~~
 
-**回译**　给两项竞争的主张各配上一个支持它的可能裁定。每个裁定都有对应的主张，每个裁定又至多支持一项。这样就没有一个裁定能同时支持两项。
+**回译**　固定一件东西。若实占者没有遇到相抵的较早占有，又愿进入公共状态，其占有就有法权上的推定。若有此推定且愿进入公共状态者能抵御拒绝进入者的干扰，那么具备起初三项条件的实占者就既享有推定，也能抵御这些干扰。
 
-**范围**　公式只记哪项主张得到哪项裁定的支持。先占、同意建立公共状态，以及双方能否接受一次只支持其中一方的裁断，都没有写进这个关系。
+**范围**　P 是在期待公共立法时暂时成立的推定。O 记有相抵的较早占有，R 记各方是否愿意进入公共状态。抵御限于暂时占有受到干扰，公共裁断的内容仍待确定。
 
 ## 不得不作的声明与法权上的归责
 
 ### answer
 
-[《论出于人类之爱而说谎的所谓权利》，AA VIII 426–428](<https://www.korpora.org/Kant/aa08/427.html>) · [正文第 331 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L331) · [Lean 第 291 行](../arguments/Kant.lean#L291)
+[《论出于人类之爱而说谎的所谓权利》，AA VIII 426–428](<https://www.korpora.org/Kant/aa08/427.html>) · [正文第 331 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L331) · [Lean 第 297 行](../arguments/Kant.lean#L297)
 
 > die Wahrheit, so gut du sie wußtest
 
@@ -344,7 +344,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### tribunal
 
-[《道德形而上学》德性论 §13，AA VI 438–439](<https://www.korpora.org/Kant/aa06/438.html>) · [正文第 337 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L337) · [Lean 第 281 行](../arguments/Kant.lean#L281)
+[《道德形而上学》德性论 §13，AA VI 438–439](<https://www.korpora.org/Kant/aa06/438.html>) · [正文第 337 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L337) · [Lean 第 286 行](../arguments/Kant.lean#L286)
 
 > der Ankläger jederzeit verlieren
 
@@ -353,12 +353,12 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 康德说，受控告者若把自己与法官想成同一人格，控告者就会每次都败诉。因此，即使良心的审判全在一个人心中进行，也须把审判者表象为另一个人格。
 
 ~~~lean
-∀ {H : Type} (h : H), ∃ a : Office → H, a .judge = h ∧ a .defendant = h ∧ Office.judge ≠ Office.defendant ∧ ¬ (∀ r s, a r = a s → r = s)
+∀ {H P : Type} (h : Office → H) (r : Office → P), h .judge = h .defendant → ∀ L : Prop, (r .judge = r .defendant → L) → ¬ L → h .judge = h .defendant ∧ r .judge ≠ r .defendant
 ~~~
 
-**回译**　给定主持这场内心活动的人，可以让法官和被告两个职位都在他心中得到表象。职位仍有分别，不能从主持者是同一人就推出两个职位相同。
+**回译**　内心的审判都在同一人心中进行。若把法官和被告表象为同一人格，控告者就会每次败诉。若这场审判须排除控告者每次都败诉，就能在保留同一人进行内心活动的同时断定所表象的两个人格有别。
 
-**范围**　函数记谁在表象这两个职位。职位不同已经写在类型的定义里。康德给出的理由还涉及被表象的人格是否相同，以及控告能否成立。
+**范围**　h 记进行内心活动的人，r 记所表象的人格。L 是控告者每次都败诉。把这件事视为与审判本身相抵触，取自康德所说对法庭的不合理表象。
 
 ## 《宗教》中的准则、改过与伦理共同体
 
@@ -382,7 +382,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### arrears
 
-[《单纯理性限度内的宗教》第二篇，AA VI 72.5–22](<https://www.korpora.org/Kant/aa06/072.html>) · [正文第 355 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L355) · [Lean 第 357 行](../arguments/Kant.lean#L357)
+[《单纯理性限度内的宗教》第二篇，AA VI 72.5–22](<https://www.korpora.org/Kant/aa06/072.html>) · [正文第 355 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L355) · [Lean 第 361 行](../arguments/Kant.lean#L361)
 
 > keinen Überschuß
 
@@ -402,7 +402,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### membership
 
-[《单纯理性限度内的宗教》第三篇，AA VI 96–98](<https://www.korpora.org/Kant/aa06/096.html>) · [正文第 375 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L375) · [Lean 第 303 行](../arguments/Kant.lean#L303)
+[《单纯理性限度内的宗教》第三篇，AA VI 96–98](<https://www.korpora.org/Kant/aa06/096.html>) · [正文第 375 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L375) · [Lean 第 309 行](../arguments/Kant.lean#L309)
 
 > was die gesetzgebende Befugniß des letztern betrifft, völlig frei
 
@@ -444,13 +444,13 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 ∀ {S : Type} (R : S → S → Prop) (C P A : S → Prop), (∃ x, C x ∧ P x) → (∀ x, P x → ∃ y, R x y ∧ A y) → ¬ ∀ x, C x → ¬ A x
 ~~~
 
-[反例与反证](../arguments/Kant.lean#L403)　两个位置可由消极资格转到积极资格，第二处已不属原身份。这样的通道和整类原身份者都被排除可以并存。
+[反例与反证](../arguments/Kant.lean#L407)　两个位置可由消极资格转到积极资格，第二处已不属原身份。这样的通道和整类原身份者都被排除可以并存。
 
 ## 人类禀赋的展开与历史中的进步
 
 ### visit
 
-[《论永久和平》第三项正式条款，AA VIII 358.1–10](<https://www.korpora.org/Kant/aa08/358.html>) · [正文第 419 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L419) · [Lean 第 82 行](../arguments/Kant.lean#L82)
+[《论永久和平》第三项正式条款，AA VIII 358.1–10](<https://www.korpora.org/Kant/aa08/358.html>) · [正文第 421 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L421) · [Lean 第 82 行](../arguments/Kant.lean#L82)
 
 > wenn es ohne seinen Untergang geschehen kann
 
@@ -468,7 +468,7 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 
 ### spectators
 
-[《学部之争》第二篇 §6，AA VII 85–86](<https://www.korpora.org/Kant/aa07/085.html>) · [正文第 423 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L423) · [Lean 第 329 行](../arguments/Kant.lean#L329)
+[《学部之争》第二篇 §6，AA VII 85–86](<https://www.korpora.org/Kant/aa07/085.html>) · [正文第 425 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L425) · [Lean 第 337 行](../arguments/Kant.lean#L337)
 
 > mag gelingen oder scheitern
 
@@ -477,18 +477,18 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 观众没有参加革命，却冒着自己受损的危险，公开表示对一方的无私同情。康德由这种反应认出人类有道德禀赋的征兆。
 
 ~~~lean
-∃ W S : Bool × Bool → Prop, (∀ w s : Bool, W (w,s) ↔ w = true) ∧ (∀ w s : Bool, S (w,s) ↔ s = true) ∧ (∀ w : Bool, ∃ i, S i ∧ (W i ↔ w = true)) ∧ ¬ (∃ f : Prop → Prop, ∀ i, S i ↔ f (W i))
+∀ {E : Type} (G D C M P : E → Prop), (∀ e, G e → C e) → (∀ e, D e → M e) → (∀ e, C e → M e → P e) → ∀ e, G e → D e → C e ∧ M e ∧ P e
 ~~~
 
-**回译**　用第一项记录革命成败，第二项记录观众有无这种反应。任取成功或失败，都有出现这种反应的一格。相同的成败还可配上相反的反应，因此没有只凭第一项就能决定第二项的函数。
+**回译**　就观众公开表示同情这类事而言，若同情的普遍性指示人类整体的一种性格，无私性指示道德禀赋，而人类这样的道德表现自身已是进步，那么一次既普遍又无私的同情就同时显示前两项，并已是进步。
 
-**范围**　康德写的是已有这种同情的情形。相同结果下没有这种反应的两格是为检验充分性补入的。反应的普遍性和无私性如何支持历史预期，须看 §§5–7 的论证。
+**范围**　这里的同情是未卷入革命的观众冒风险表露的愿望。M 限于禀赋，P 限于人的能力当下所及。康德从这种表现推论，革命成败不在这串推论的前提之中。
 
 ## 《实用人类学》中的观察与自我观察
 
 ### observed
 
-[《实用人类学》序，AA VII 121.1–9](<https://www.korpora.org/Kant/aa07/121.html>) · [正文第 433 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L433) · [Lean 第 311 行](../arguments/Kant.lean#L311)
+[《实用人类学》序，AA VII 121.1–9](<https://www.korpora.org/Kant/aa07/121.html>) · [正文第 435 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L435) · [Lean 第 318 行](../arguments/Kant.lean#L318)
 
 > wenn er sich beobachtet, die Triebfedern ruhen
 
@@ -497,16 +497,16 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 康德在讨论人类学材料的来源时说到情动中的自我观察。动因正起作用时，人顾不上观察自己。等到观察自己，动因又静了下来。
 
 ~~~lean
-∀ {T : Type} (A O : T → Prop), (∀ i, A i → ¬ O i) → ∀ t, A t → ∃ f g : T → Nat, (∀ i, O i → f i = g i) ∧ f t ≠ g t ∧ (∀ i, A i → f i < g i) ∧ ¬ (∀ i, A i → O i)
+∀ {T : Type} (A O : T → Prop), (∀ t, A t → ¬ O t) → (∃ t, A t) → (∀ t, O t → ¬ A t) ∧ ∃ t, A t ∧ ¬ O t
 ~~~
 
-**回译**　若动因发动时都没有自我观察，且至少有发动的一刻，就能构造两种记录，在所有自观时刻都相同，却在每个发动时刻有严格的高低之别。至少有一个动因起作用的时刻没有被自观覆盖。
+**回译**　在这里所谈的情动中，若动因发动时人并未观察自己，且确有动因发动的时候，那么人观察自己时动因并未发动，也确有动因正在起作用而没有自我观察的时刻。
 
-**范围**　这里让两个时段完全错开，取的是序言里所说困难的一种极端情形。回忆和旁人的观察能补入哪些材料，还要另行考察。
+**范围**　式中只取动因与当时自我观察的关系。康德在序言所列的其他困难还包括被观察者的反应和长久习惯的作用。
 
 ### bells
 
-[《实用人类学》§2，AA VII 129](<https://www.korpora.org/Kant/aa07/129.html>) · [正文第 445 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L445) · [Lean 第 322 行](../arguments/Kant.lean#L322)
+[《实用人类学》§2，AA VII 129](<https://www.korpora.org/Kant/aa07/129.html>) · [正文第 447 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L447) · [Lean 第 327 行](../arguments/Kant.lean#L327)
 
 > das Hören wirklich gezogener Glocken
 
@@ -515,18 +515,18 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 遇到耳边一阵响声，听者可以向别人核对，辨别是自己耳鸣还是外面敲钟。康德以此说明，别人的判断能帮助我们查出自己的错误。
 
 ~~~lean
-(∀ r a b : Bool, ¬ (a ∧ b) → (reports r a b = (true,true) ↔ r = true)) ∧ reports false true true = reports true false false ∧ ¬ (∀ r a b : Bool, reports r a b = (true,true) → r = true)
+∀ {I : Type} (D Q E : I → Prop), (∀ i, D i → Q i → E i) → (∃ i, D i ∧ Q i) → ∃ i, D i ∧ Q i ∧ E i
 ~~~
 
-**回译**　设钟真响时两人都听得见。若排除两人一同误听，两人都报告听见当且仅当钟真响。若容许一同误听，两人听错和钟确实响了都能给出相同的肯定报告。
+**回译**　若在辨不清响声来历而须问旁人时，判断就用到了他人的检验，又确有一回辨不清而须查问的情形，那么这一回感官判断便须借助他人的检验。
 
-**范围**　由两人都听见推到钟响，只须排除同时误听。由钟响推出两人都听见，才用到没有漏听。两个条件都是为检验报告能说明什么而设。
+**范围**　D 是单凭自己的听觉辨不出响声来历，Q 是觉得有必要询问旁人，E 是判断须借助外在检验。这里把询问的必要与已经核定钟声的来历分开。
 
 ## 《遗著》中从自然科学的形而上学初始根据到物理学的过渡
 
 ### physics
 
-[《遗著》第五卷束第四张，AA XXI 524–526](<https://www.korpora.org/Kant/aa21/525.html>) · [正文第 453 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L453) · [Lean 第 341 行](../arguments/Kant.lean#L341)
+[《遗著》第五卷束第四张，AA XXI 524–526](<https://www.korpora.org/Kant/aa21/525.html>) · [正文第 455 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Kant.md?plain=1#L455) · [Lean 第 349 行](../arguments/Kant.lean#L349)
 
 > gleich als a priori gegeben
 
@@ -535,9 +535,9 @@ sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accur
 物理学家凭经验得知运动力的规律，又得预先借用这些规律才能作进一步的经验。康德把它们在研究中的先行性同它们就对象而言的经验来源分别说出。
 
 ~~~lean
-∀ {L : Type} (B : Nat → L → Prop) (E A : L → Prop), (∀ p, E p → ¬ A p) → ∀ n p, E p → B n p → ¬ B (n+1) p → (∃ q, B n q ∧ ¬ A q) ∧ ¬ (∀ q, B n q → A q) ∧ ¬ (∃ D : L → Prop, ∀ i q, B i q ↔ D q)
+∀ {L I : Type} (B : I → L → Prop) (E P : L → Prop), (∀ p, E p → ¬ P p) → ∀ i p, E p → B i p → (∃ q, B i q ∧ E q ∧ ¬ P q) ∧ ¬ (∀ q, B i q → P q)
 ~~~
 
-**回译**　设纯从经验得知的法则不具有先天来源。若其中一条在本轮研究中充作根据，就有在本轮充作根据而并非先天的法则。再设下轮撤去这一条，就没有一张固定清单恰好列尽各轮各自的根据。
+**回译**　若纯由经验得知的法则就其来源而言都非先天，又有一条这样的法则用作某次研究的前提，则该研究的前提中有纯出经验的一条，因而不能说它所依据的法则都出自先天。
 
-**范围**　最后一项结论才用到下轮撤换。手稿所说的先行性同法则的经验来源能够并存，毋须假定有过撤换。
+**范围**　B 记物理学家进一步作经验研究时先用什么法则。E 和 P 说法则就对象而言从哪里得知。这里处理康德所说一项法则的用法和来源。

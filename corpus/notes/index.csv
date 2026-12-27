@@ -197,8 +197,8 @@ id,book,section,title,name,kind,location,source,address
 0196,01-KrV,80,有向的经过和决定后继的条件,PhilosophyLean.KantCritiques.KrV.Analogies1781.refinePrior,推,A194、198–202，AA IV 131、133–136,https://www.korpora.org/Kant/aa04/135.html,entries/01-KrV.md#0196
 0197,01-KrV,80,有向的经过和决定后继的条件,PhilosophyLean.KantCritiques.KrV.Analogies1781.conditionalYetSeveralCauses,例,A194、198–202，AA IV 131、133–136,https://www.korpora.org/Kant/aa04/135.html,entries/01-KrV.md#0197
 0198,01-KrV,80,有向的经过和决定后继的条件,PhilosophyLean.KantCritiques.KrV.Analogies1781.determinedSeries,推,A194、198–202，AA IV 131、133–136,https://www.korpora.org/Kant/aa04/135.html,entries/01-KrV.md#0198
-0199,01-KrV,81,同时起作用的球与凹痕,PhilosophyLean.KantCritiques.KrV.Analogies1781.ballOnCushion,例,A202–204、B247–249，AA IV 136–137,https://www.korpora.org/Kant/aa04/136.html,entries/01-KrV.md#0199
-0200,01-KrV,81,同时起作用的球与凹痕,PhilosophyLean.KantCritiques.KrV.Analogies1781.zeroDelay,例,A202–204、B247–249，AA IV 136–137,https://www.korpora.org/Kant/aa04/136.html,entries/01-KrV.md#0200
+0199,01-KrV,81,同时起作用的球与凹痕,PhilosophyLean.KantCritiques.KrV.Analogies1781.cushionSequence,推,A202–204、B247–249，AA IV 136–137,https://www.korpora.org/Kant/aa04/136.html,entries/01-KrV.md#0199
+0200,01-KrV,81,同时起作用的球与凹痕,PhilosophyLean.KantCritiques.KrV.Analogies1781.waterInGlass,推,A202–204、B247–249，AA IV 136–137,https://www.korpora.org/Kant/aa04/136.html,entries/01-KrV.md#0200
 0201,01-KrV,82,从作用追到实体的判准,PhilosophyLean.KantCritiques.KrV.Analogies1781.ultimateSubject,推,A204–206，AA IV 137–138，回看 A189,https://www.korpora.org/Kant/aa04/137.html,entries/01-KrV.md#0201
 0202,01-KrV,82,从作用追到实体的判准,PhilosophyLean.KantCritiques.KrV.Analogies1781.everyAgentDerivative,反,A204–206，AA IV 137–138，回看 A189,https://www.korpora.org/Kant/aa04/137.html,entries/01-KrV.md#0202
 0203,01-KrV,83,以初态为准从零起算的增加量,PhilosophyLean.KantCritiques.KrV.Analogies1781.uniformMotion,例,A206–208 及 A207 注，AA IV 138–139,https://www.korpora.org/Kant/aa04/139.html,entries/01-KrV.md#0203
@@ -394,9 +394,9 @@ id,book,section,title,name,kind,location,source,address
 0393,02-KpV,26,自由范畴表中的准则、法则和义务,PhilosophyLean.KantCritiques.KpV.Reading.scopeSteps,例,第二章第 114–119 页，初印第 117–118 页表，AA V 65–67,https://www.korpora.org/Kant/aa05/066.html,entries/02-KpV.md#0393
 0394,02-KpV,26,自由范畴表中的准则、法则和义务,PhilosophyLean.KantCritiques.KpV.typic,推,第二章第 114–119 页，初印第 117–118 页表，AA V 65–67,https://www.korpora.org/Kant/aa05/066.html,entries/02-KpV.md#0394
 0395,02-KpV,26,自由范畴表中的准则、法则和义务,PhilosophyLean.KantCritiques.KpV.PracticalObject.tableLeavesVerdictOpen,反,第二章第 114–119 页，初印第 117–118 页表，AA V 65–67,https://www.korpora.org/Kant/aa05/066.html,entries/02-KpV.md#0395
-0396,02-KpV,27,作为典型的自然法则,PhilosophyLean.KantCritiques.KpV.TypeOfLaw.depositVerdict,推,纯粹实践判断力的典型论，第 119–124 页，AA V 67–70,https://www.korpora.org/Kant/aa05/069.html,entries/02-KpV.md#0396
-0397,02-KpV,27,作为典型的自然法则,PhilosophyLean.KantCritiques.KpV.TypeOfLaw.indifference,推,纯粹实践判断力的典型论，第 119–124 页，AA V 67–70,https://www.korpora.org/Kant/aa05/069.html,entries/02-KpV.md#0397
-0398,02-KpV,27,作为典型的自然法则,PhilosophyLean.KantCritiques.KpV.TypeOfLaw.indifferenceWithoutNeed,反,纯粹实践判断力的典型论，第 119–124 页，AA V 67–70,https://www.korpora.org/Kant/aa05/069.html,entries/02-KpV.md#0398
+0396,02-KpV,27,作为典型的自然法则,PhilosophyLean.KantCritiques.KpV.TypeOfLaw.depositVerdict,推,纯粹实践判断力的典型论，第 119–124 页，AA V 67–70，兼读《奠基》AA IV 423,https://www.korpora.org/Kant/aa05/069.html,entries/02-KpV.md#0396
+0397,02-KpV,27,作为典型的自然法则,PhilosophyLean.KantCritiques.KpV.TypeOfLaw.universalRefusal,推,纯粹实践判断力的典型论，第 119–124 页，AA V 67–70，兼读《奠基》AA IV 423,https://www.korpora.org/Kant/aa05/069.html,entries/02-KpV.md#0397
+0398,02-KpV,27,作为典型的自然法则,PhilosophyLean.KantCritiques.KpV.TypeOfLaw.willAndHope,推,纯粹实践判断力的典型论，第 119–124 页，AA V 67–70，兼读《奠基》AA IV 423,https://www.korpora.org/Kant/aa05/069.html,entries/02-KpV.md#0398
 0399,02-KpV,28,行动的合规性和动机,PhilosophyLean.KantCritiques.KpV.TypeOfLaw.mereResults,反,典型论结尾及第三章第 124–134、144 页，AA V 70–75、80,https://www.korpora.org/Kant/aa05/071.html,entries/02-KpV.md#0399
 0400,02-KpV,28,行动的合规性和动机,PhilosophyLean.KantCritiques.KpV.respect,推,典型论结尾及第三章第 124–134、144 页，AA V 70–75、80,https://www.korpora.org/Kant/aa05/071.html,entries/02-KpV.md#0400
 0401,02-KpV,28,行动的合规性和动机,PhilosophyLean.KantCritiques.KpV.Incentive.letterAndSpirit,析,典型论结尾及第三章第 124–134、144 页，AA V 70–75、80,https://www.korpora.org/Kant/aa05/071.html,entries/02-KpV.md#0401

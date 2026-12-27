@@ -150,7 +150,7 @@
     "note": "把凭这句话借得款才可断定有人信以为诺，倒转为听者信以为诺便能借得款。",
     "counter": "设听者都不信以为诺，仍有人凭这句话借到款项。倒转后的条件因前件为假而满足，首项结论却失败。这个例子只检验倒置后的前提能否保住原结论。",
     "test": "Scope.Kant.altered_loan",
-    "line": 396
+    "line": 400
   },
   {
     "theorem": "Read.Kant.franchise",
@@ -159,7 +159,7 @@
     "note": "略去取得资格的路径须保持原有身份。",
     "counter": "两个位置可由消极资格转到积极资格，第二处已不属原身份。这样的通道和整类原身份者都被排除可以并存。",
     "test": "Scope.Kant.altered_franchise",
-    "line": 403
+    "line": 407
   },
   {
     "theorem": "Read.Leibniz.wheel",

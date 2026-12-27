@@ -42,7 +42,7 @@ example
     : Q03 m s :=
   Critiques.category (k := k) ⟨hD1,hD2,hA2⟩ hD3 hD4
 
--- Q18   A158/B197
+-- Q18   B19 · A158/B197
 example
     (hS1 : S1 m s)
     (hS2 : S2 m s)
@@ -244,7 +244,7 @@ example
     : Q15 m s :=
   fun o org => hJ6 o (hJ5 o org).1 (hJ5 o org).2
 
--- Q16   KU Introduction II, IX · §§84, 87
+-- Q16   KU Introduction II, IX · §§83–84, 87
 example
     (hQ07 : Q07 m s)
     (hQ13 : Q13 m s)

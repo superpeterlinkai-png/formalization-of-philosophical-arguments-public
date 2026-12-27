@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "e845a1381ef3c84606b59e4431c252d54c5b0a4e471d0a6121d7182b48663a25", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "a74f5653ecfc86645351cf09e4b826ade0f47ed388395a51214642acfa2ce4f4", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -151,6 +151,16 @@ def report():
            "[《神义论》第一部 §§8–10](../catalog/texts/Leibniz.md#lbn-008)先从智慧说到若没有最好者便没有世界受造，"
            "继而请读者从已受造的世界判断。说明偏取其一的理由还用到《单子论》§§53–55，另列附证。"
            "相关命题已撤去给世界评分和给两项善加总的算法。", "",
+           "## 康德的两部批判、德性论与人类学", "",
+           "[A203，B248–249](notes/entries/01-KrV.md#0199)把球放上去，原来平坦的枕面凹下。"
+           "枕面已有来历不明的凹痕时，康德接着说的是铅球不会因此随后出现。旧判断谈的是认出留下痕迹的原因。"
+           "水面一例接着说明，状态有先后，直接作用至效果却可以不隔一刻。", "",
+           "[《实践理性批判》AA V 69](notes/entries/02-KpV.md#0397)请读者设想自己也属于这种秩序。"
+           "从漠然对待他人的急难说到意志的冲突，再读《奠基》AA IV 423。"
+           "由我自己立下的法则使我丧失获援的一切希望，式中改用可能场合。", "",
+           "[德性论 §13](systems/parallel/Kant.md#tribunal)把控告者每次都将败诉列在推论中。"
+           "[《实用人类学》第二节](notes/KantStudy.md#判断的外在检验)说明何时须借助旁人的判断。"
+           "误听的频率和两张统计表来自早先的构造，这一版按原段读数学家、听者和发表见解的作者。", "",
            "## 对照表", "",
            "旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。"
            "附证的原位置用于追溯版本。", "",

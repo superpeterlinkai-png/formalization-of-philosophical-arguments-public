@@ -4385,24 +4385,32 @@ def Pass (member : A → W → Prop) (follows : A → W → Prop)
     (accept : A → W → Prop) (self : A) :=
   ∃ w, member self w ∧ (∀ a, member a w → follows a w) ∧ accept self w
 
-/- 第 123 页，对他人的急难无动于衷。若本人需要时必须还能求得帮助，
-而每个成员按此准则都不提供帮助，则找不到能同时意愿的秩序。
-必须还能得到帮助是额外的意愿条件，康德在此只向读者发问。 -/
-theorem indifference (member indifferent accept : A → W → Prop)
-    (aids : A → A → W → Prop) (self : A)
-    (need : ∀ w, member self w → accept self w → ∃ a, member a w ∧ aids a self w)
-    (refuse : ∀ a w, indifferent a w → ¬ aids a self w) :
-    ¬ Pass member indifferent accept self := by
-  intro ⟨w,me,all,yes⟩
-  obtain ⟨a,h,gives⟩ := need w me yes
-  exact refuse a w (all a h) gives
+/-- pp. 122–123, AA V 69 with AA IV 423. The Critique asks the agent to consider being a
+member of this order. Groundwork IV 423 speaks of losing all hope of assistance. The possible
+occasions are those on which the agent needs help, and canHelp records availability of
+assistance under the maxim. -/
+theorem universalRefusal :
+    ∀ (A W C : Type) (member indifferent : A → W → Prop) (need : W → C → Prop) (canHelp : A → W →
+      C → Prop) (w : W), (∀ (a : A), (member a w) → (indifferent a w)) → (∀ (a : A) (c : C),
+      (member a w) → (indifferent a w) → (need w c) → ¬canHelp a w c) → ¬(∃ (c : C) (a : A), (need
+      w c) ∧ (member a w) ∧ (canHelp a w c)) := by
+  intro A W C member indifferent need canHelp w all withheld h
+  obtain ⟨c,a,n,m,available⟩ := h
+  exact withheld a c m (all a m) n available
 
-theorem indifferenceWithoutNeed :
-    ∃ (member indifferent accept : Bool → Unit → Prop) (aids : Bool → Bool → Unit → Prop),
-      (∀ a w, indifferent a w → ¬ aids a true w) ∧
-      (∀ a, member a ()) ∧ Pass member indifferent accept true :=
-  ⟨fun _ _ => True,fun _ _ => True,fun _ _ => True,fun _ _ _ => False,
-    fun _ _ _ h => h,fun _ => True.intro,(),True.intro,fun _ _ => True.intro,True.intro⟩
+/-- p. 123, AA V 69–70 with AA IV 423. Read the question in the Typic with the fourth case in
+Groundwork II. The practical requirement to retain some prospect of aid is a premise. The
+contradiction concerns willing the law, leaving the continued existence of humankind open. -/
+theorem willAndHope :
+    ∀ (A W C : Type) (member indifferent accept : A → W → Prop) (need : W → C → Prop) (canHelp : A
+      → W → C → Prop) (self : A), (∀ (w : W), (member self w) → (∃ (c : C), (need w c))) → (∀ (w :
+      W), (member self w) → (accept self w) → (∃ (c : C), (need w c)) → (∃ (c : C) (a : A), (need
+      w c) ∧ (member a w) ∧ (canHelp a w c))) → (∀ (w : W) (a : A) (c : C), (member a w) →
+      (indifferent a w) → (need w c) → ¬canHelp a w c) → ¬Pass member indifferent accept self := by
+  intro A W C member indifferent accept need canHelp self possible hope withheld h
+  obtain ⟨w,me,all,yes⟩ := h
+  exact universalRefusal A W C member indifferent need canHelp w all (withheld w)
+    (hope w me yes (possible w me))
 
 /- 第 122–124 页，回用第 49 页寄存物。和实际会不会跟着欺骗分开，
 先问在同一制度下普遍化是否可行，再经由必要条件作负面判定。 -/
@@ -7700,36 +7708,34 @@ theorem determinedSeries {State : Type} (step : State → State → Prop)
     have edge : step (q i) (p (i+1)) := h ▸ hp i
     exact fixed _ _ _ edge (hq i)
 
-/- A202–204 的炉火、铅球和玻璃杯。用两时刻区分原因的作用与效果
-   同时，在此以前尚无此效果。另一种造成凹陷的可能保留，排除见到
-   凹陷便必有此球。这里只给一种方向检验，不以此充分定义物理因果。 -/
-def pressing (w : Bool × Bool) (t : Bool) := w.1 = true ∧ t = true
-def hollow (w : Bool × Bool) (t : Bool) := pressing w t ∨ (w.2 = true ∧ t = true)
+/-- A202–204, B247–249, AA IV 136 and III 176. Kant starts with a smooth cushion, then sets
+down the ball. In the second sequence a hollow is already there. What fails to follow is the
+arrival of a lead ball. The second premise about a sequence is taken from the text, and
+concerns what follows the earlier state. -/
+theorem cushionSequence :
+    ∀ (H T : Type) (earlier : T → T → Prop) (smooth hollow setDown : H → T → Prop) (ballFollows :
+      H → T → Prop), (∀ (h : H) (t : T), (smooth h t) → ¬hollow h t) → (∀ (h : H) (a b : T),
+      (earlier a b) → (smooth h a) → (setDown h b) → (hollow h b)) → (∃ (h : H) (a b : T),
+      (earlier a b) ∧ (smooth h a) ∧ (setDown h b)) → (∃ (k : H) (s : T), (hollow k s) ∧
+      ¬ballFollows k s) → (∃ (h : H) (a b : T), (earlier a b) ∧ ¬hollow h a ∧ (setDown h b) ∧
+      (hollow h b)) ∧ ¬(∀ (k : H) (s : T), (hollow k s) → (ballFollows k s)) := by
+  intro H T earlier smooth hollow setDown ballFollows flat effect placed other
+  obtain ⟨h,a,b,ab,before,now⟩ := placed
+  obtain ⟨k,t,mark,missing⟩ := other
+  exact ⟨⟨h,a,b,ab,flat h a before,now,effect h a b ab before now⟩,
+    fun all => missing (all k t mark)⟩
 
-theorem ballOnCushion :
-    (∀ w, ¬ pressing w false ∧ ¬ hollow w false) ∧
-    (∀ w t, pressing w t → hollow w t) ∧
-    (∃ w, pressing w true ∧ hollow w true) ∧
-    (∃ w, hollow w true ∧ ¬ pressing w true) ∧
-    ¬ (∀ w, hollow w true → pressing w false) := by
-  have start : ∀ w, ¬ pressing w false ∧ ¬ hollow w false :=
-    fun _ => ⟨fun h => Bool.noConfusion h.2,
-      fun h => h.elim (fun p => Bool.noConfusion p.2) (fun p => Bool.noConfusion p.2)⟩
-  have both : pressing (true,false) true := ⟨rfl,rfl⟩
-  exact ⟨start,fun _ _ => Or.inl,⟨_,both,Or.inl both⟩,
-    ⟨(false,true),Or.inr ⟨rfl,rfl⟩,fun p => Bool.noConfusion p.1⟩,
-    fun h => (start _).1 (h _ (Or.inl both))⟩
-
-/- A203。从“先前平坦，随后有凹陷”取到有向状态次序，并不要求
-   施压和直接效果之间存在正时差。若硬将旧 requiresBefore 同
-   两个实存者的严格在先等同，就丢失了这种用例。 -/
-theorem zeroDelay :
-    ∃ (atTime : Bool → Nat) (direct : Bool → Bool → Prop),
-      direct false true ∧ ¬ direct true false ∧ atTime false = atTime true ∧
-      ¬ (∀ x y, direct x y → atTime x < atTime y) :=
-  ⟨fun _ => 1,fun x y => x = false ∧ y = true,⟨rfl,rfl⟩,
-    fun h => Bool.noConfusion h.1,rfl,
-    fun h => Nat.lt_irrefl 1 (h false true ⟨rfl,rfl⟩)⟩
+/-- A203, B248–249, AA III 176. In the glass example the water is level in the larger vessel.
+When scooped into the glass its surface is concave. The times of the glass acting and its
+immediate effect can coincide while there is a change from the former level surface. -/
+theorem waterInGlass :
+    ∀ (T : Type) (earlier : T → T → Prop) (level scooping concave : T → Prop) (direct : T → T →
+      Prop) (a b : T), (earlier a b) → (level a) → (∀ (t : T), (level t) → ¬concave t) → (scooping
+      b) → (∀ (t : T), (scooping t) → (concave t) ∧ (direct t t)) → (∀ (t : T), ¬earlier t t) →
+      ((earlier a b) ∧ ¬concave a ∧ (concave b)) ∧ ¬(∀ (s t : T), (direct s t) → (earlier s t)) := by
+  intro T earlier level scooping concave direct a b ab start flat take law irreflexive
+  obtain ⟨now,same⟩ := law b take
+  exact ⟨⟨ab,flat a start,now⟩,fun h => irreflexive b (h b b same)⟩
 
 /- A189 的承诺到 A204–206 才兑现。若辨明了一个作用的最后主体，
    且主体若有本身的生灭必另有一项作用作其根据，那么这最后主体
