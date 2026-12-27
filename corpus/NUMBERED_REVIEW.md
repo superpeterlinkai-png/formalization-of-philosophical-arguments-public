@@ -31,7 +31,7 @@
 | [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 15 |
 | [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 43 |
 | [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 33 |
-| [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 19 |
+| [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 31 |
 | [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 66 |
 | [亚里士多德](notes/entries/16-Aristotle.md) | 50 | 50 | 0 | 0 | 0 |
 | [笛卡尔](notes/entries/17-Descartes.md) | 44 | 44 | 0 | 0 | 0 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 533 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 545 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 

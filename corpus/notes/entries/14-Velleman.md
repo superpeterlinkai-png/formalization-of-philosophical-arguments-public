@@ -14,7 +14,7 @@
 
 ### 3951
 
-推论　[`extrinsic_motives_insufficient`](../../PhilosophyLean/RelativityBooks.lean#L866)
+推论　[`extrinsic_motives_insufficient`](../../PhilosophyLean/RelativityBooks.lean#L870)
 
 若要求约束全体成员，而成员中有既不怕制裁也不求合群者，「受约束的成员总有这两种动机之一」便不成立。
 
@@ -38,7 +38,7 @@
 
 ### 3953
 
-推论　[`shared_theme_without_clash`](../../PhilosophyLean/RelativityBooks.lean#L878)
+推论　[`shared_theme_without_clash`](../../PhilosophyLean/RelativityBooks.lean#L882)
 
 设对一项选择已有意见和有根据形成意见，都要求能想到所涉的每种做法。q 与 r 属同一题材，对 r 已有意见，q 却涉及未曾想到的 a。于是同题材中有已有意见的事项，q 与 r 相异，对 q 既没有意见，也没有形成意见的根据。
 
@@ -58,147 +58,147 @@
 
 ### 3954
 
-推论　[`replay_and_stipulation`](../../PhilosophyLean/RelativityBooks.lean#L894)
+推论　[`woundNeedsSettlement`](../../PhilosophyLean/RelativityBooks.lean#L898)
 
-同一动作若依两种约定得到不同结果，就没有只凭动作能还原一切结果的函数。给定确定的操控与环境两函数，则有函数对每项动作都还原这两步的结果。
+若伤势确定须有约定或相应表演，而孩子曾比划了一刀，既未约定伤势也未作相应表演，就有比划了一刀而伤势未定的场合，故不能由每一次比划都推出伤势已定。
 
 ~~~text
-∀(Gesture, Agreement, Effect, Avatar : 𝒰) (pretend : Gesture → Agreement → Effect) (gesture : Gesture) (a, b : Agreement) . pretend(gesture, a) ≠ pretend(gesture, b) ⟶ (∀(controls : Gesture → Avatar) (world : Avatar → Effect) . ¬(∃(replay : Gesture → Effect) . ∀(x : Gesture) (c : Agreement) . replay(x) = pretend(x, c)) ∧ (∃(replay : Gesture → Effect) . ∀(x : Gesture) . replay(x) = world(controls(x))))
+∀(S : 𝒰) (blow, settled, stipulated, enacted : S → Prop) . (∀(s : S) . settled(s) ⟶ stipulated(s) ∨ enacted(s)) ⟶ (∃(s : S) . blow(s) ∧ ¬stipulated(s) ∧ ¬enacted(s)) ⟶ (∃(s : S) . blow(s) ∧ ¬settled(s)) ∧ ¬(∀(s : S) . blow(s) ⟶ settled(s))
 ~~~
 
-**范围**　第二项用函数复合，确定性来自模型给的规则。书中注 3 已限定所谈的游戏经验。
+**范围**　enacted 指接着装死之类足以交代伤势的表演。第 7 页注 3 取儿童自发游戏，容许别的游戏另有规矩。
 
-## 收到回话时显出的理解
+## 交谈中显出的理解
 
-[第二章第 19–21 页、注 17](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=33>)
+[第二章第 17–20 页、注 13–17](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=33>)
 
 > spam-bot
 
-维勒曼从即时通信的例子指出，来信人的回话还显出他把上句话听成了什么。接下来的消息会迁就这个理解，也显出自己怎样听懂了他。下面分别试一次应答、两种场合留下的记录、一次回复所能带出的信息。
+动画师说荧幕上那只狗朝镜头哼了一声，像是活过来了。维勒曼把这声哼读成有意让观众听出的轻蔑。接着转到即时通信，来信显出对方把上句话听成了什么。我作答时既照顾到他的理解，也显出自己怎样读了他的来信。
 
 ### 3955
 
-推论　[`rigid_reply_fails`](../../PhilosophyLean/RelativityBooks.lean#L44)
+推论　[`intelligibleSpam`](../../PhilosophyLean/RelativityBooks.lean#L46)
 
-只要两种解读要求不同答复，依要求作答就能逐项符合，固定一个答复则无一能处处符合。
+若显出参与相互理解的消息也显出发信者自觉在参与，又有一条可懂的消息没有显出这种自觉，就有可懂的消息没有显出参与相互理解。可懂本身不保证显示这种参与。
 
 ~~~text
-∀(Reading, Reply : 𝒰) (required : Reading → Reply) (u, v : Reading) . required(u) ≠ required(v) ⟶ Tracks(required, required) ∧ (∀(m : Reply) . ¬Tracks(required, λ(x : Reading) . m))
+∀(M : 𝒰) (intelligible, showsAwareness, inExchange : M → Prop) . (∀(m : M) . inExchange(m) ⟶ showsAwareness(m)) ⟶ (∃(m : M) . intelligible(m) ∧ ¬showsAwareness(m)) ⟶ (∃(m : M) . intelligible(m) ∧ ¬inExchange(m)) ∧ ¬(∀(m : M) . intelligible(m) ⟶ inExchange(m))
 ~~~
 
-**范围**　测试预给了各项合适答复，单看这点还无从判断谁在答。
+**范围**　维勒曼举垃圾消息。这里考察通讯中显出的迹象，暂不推论发信者实际上怎样想。
 
 ### 3956
 
-反例　[`replies_do_not_identify_minds`](../../PhilosophyLean/RelativityBooks.lean#L907)
+推论　[`deliberationOnScreen`](../../PhilosophyLean/RelativityBooks.lean#L911)
 
-可以让两个场合在同一反馈下要求不同答复，每处都不能恒答。让同一主体兼答或各由一位答，按同一策略都能逐项符合。
+若有一幕显出盘算而还不显得真在想，又有一幕显得真在想且像是觉察到自己的状态，则显出盘算尚不足以使角色显得真在想。可取相异的两幕，一幕显出盘算，另一幕显得真在想且有这份自觉。
 
 ~~~text
-∃(required : 𝔹 → 𝔹 → 𝔹) (policy : 𝔹 → 𝔹 → 𝔹 → 𝔹) (one, two : 𝔹 → 𝔹) . one(false) = one(true) ∧ two(false) ≠ two(true) ∧ required(false, false) ≠ required(true, false) ∧ (∀(c : 𝔹) . Tracks(required(c), policy(one(c), c))) ∧ (∀(c : 𝔹) . Tracks(required(c), policy(two(c), c))) ∧ (∀(c, m : 𝔹) . ¬Tracks(required(c), λ(x : 𝔹) . m))
+∀(S : 𝒰) (showsDeliberation, seemsToThink, seemsAware : S → Prop) . (∃(s : S) . showsDeliberation(s) ∧ ¬seemsToThink(s)) ⟶ (∃(s : S) . seemsToThink(s) ∧ seemsAware(s)) ⟶ ¬(∀(s : S) . showsDeliberation(s) ⟶ seemsToThink(s)) ∧ (∃(x, y : S) . x ≠ y ∧ showsDeliberation(x) ∧ seemsToThink(y) ∧ seemsAware(y))
 ~~~
 
-**范围**　用一个主体标号或两个标号都能得到这套记录。书中另有关于玩家身份的叙述。
+**范围**　两幕都见于维勒曼转引的动画师回忆。「真在想」指观感。把狗朝镜头哼一声解作自觉的表现，是维勒曼的解释。
 
 ### 3957
 
-例证　[`response_and_disclosure`](../../PhilosophyLean/RelativityBooks.lean#L4943)
+推论　[`adaptingWhatIsSaid`](../../PhilosophyLean/RelativityBooks.lean#L4924)
 
-能设计一种二值回答，单改任一项解读都会变，却不能从答复还原两项。直接答出两项便能还原。
+设在相互迁就的交谈中，乙的来信 b 显出他把甲的前信 a 读作 r，甲答 b 的信 c 便照顾到 r，也显出甲怎样读 b。若 b 显出某种读法而甲作了这种回复，则 c 显出甲怎样读 b，也有一种 b 所显出的对 a 的读法为 c 所照顾。
 
 ~~~text
-(∃(say : 𝔹 → 𝔹 → 𝔹) . (∀(i : 𝔹) . say(i, true) ≠ say(i, false)) ∧ (∀(j : 𝔹) . say(true, j) ≠ say(false, j)) ∧ ¬decodable(say)) ∧ decodable(λ(i, j : 𝔹) . ⟨i, j⟩)
+∀(M, R : 𝒰) (indicates : M → M → R → Prop) (answers : M → M → Prop) (adjusts : M → R → Prop) (showsReading : M → M → Prop) . (∀(a, b, c : M) (r : R) . indicates(b,a,r) ⟶ answers(c,b) ⟶ adjusts(c,r) ∧ showsReading(c,b)) ⟶ (∀(a, b, c : M) . (∃(r : R) . indicates(b,a,r)) ⟶ answers(c,b) ⟶ showsReading(c,b) ∧ (∃(r : R) . indicates(b,a,r) ∧ adjusts(c,r)))
 ~~~
 
-**范围**　只报两项是否一致就有这种歧义。要求每次都能完整还原两项，强于书中对相互调整的描述。
+**范围**　取书中所述调整成功的一轮。最后一封信有两处关联，各有所指。读法可有多种，公式未要求对方能由一条回信复原全部经过。
 
-## 化身、身体和意向的归属
+## 玩家说自己在游戏里做了什么
 
-[第二章第 5、12–15、21 页，参第 7 页注 3](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=27>)
+[第二章第 5–15 页，参第 7 页注 3、第 8 页注 5](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=27>)
 
 > one’s entire body
 
-学生下课后操纵化身走近教授的化身，事后说的是自己走上前去。维勒曼注意到，熟手想做的已是走过去，手上如何操作交给习惯。若几次举动确由同一项意向引导，模型便要求归于同一主体。这里认的是那一次具体意向，单凭意图相似、沿用账号还接不上这条线。
+学生下课后操纵化身走近教授的化身，事后说的是自己走上前去。转身去看、打字、用球拍击球几段分别说明动作对界面的依赖、细部动作怎样退出明确的意向、身体的协调范围怎样延伸。维勒曼说化身可代行整个身体的职能。
 
 ### 3959
 
-推论　[`carries_holder`](../../PhilosophyLean/RelativityBooks.lean#L4893)
+推论　[`lookingAroundCorner`](../../PhilosophyLean/RelativityBooks.lean#L4883)
 
-若共用一项意向的片段都归于同一主体，那么沿这样的联系走任意有限步，两头的主体仍相同。
+若看见拐角那边须有化身转身去看的动作，化身这样转又须玩家给出能促成该动作的输入，则凡玩家得以看见的这类场合，都有一次转身和玩家促成它的输入。
 
 ~~~text
-∀(E, T, M : 𝒰) (inPlay : E → T → Prop) (holder : E → M) (x, y : E) . assignable(inPlay, holder) ⟶ linked(inPlay, x, y) ⟶ holder(x) = holder(y)
+∀(S, I, M : 𝒰) (sees : S → Prop) (turns : S → M → Prop) (supplies : S → I → Prop) (moves : I → M → Prop) . (∀(s : S) . sees(s) ⟶ (∃(m : M) . turns(s,m))) ⟶ (∀(s : S) (m : M) . turns(s,m) ⟶ (∃(i : I) . supplies(s,i) ∧ moves(i,m))) ⟶ (∀(s : S) . sees(s) ⟶ (∃(m : M) (i : I) . turns(s,m) ∧ supplies(s,i) ∧ moves(i,m)))
 ~~~
 
-**范围**　允许从一个片段走零步，也可在下一步换用另一项共有意向。
+**范围**　依第 7 页注 3 所限的游戏取例。第 8 页注 5 说视点有时稍在化身的后上方。这里无需把视点固定在化身眼睛的位置。
 
 ### 3960
 
-概念与条件　[`assignment_test`](../../PhilosophyLean/RelativityBooks.lean#L4902)
+推论　[`skilledManipulation`](../../PhilosophyLean/RelativityBooks.lean#L4896)
 
-若能判定从开头片段是否可达各片段，一切符合归属要求的二值标号都给两片段同号，当且仅当二者相连。
+设熟练运用化身时意在游戏中有所作为，仍要用到手上的动作，这些细部动作已不逐项列入明确意向。只要有这种熟练操作，就有一次行动是有意做的，所用的某个手上动作却不曾明确打算。并非凡有意为之的行动都要逐项打算用到的动作。
 
 ~~~text
-∀(E, T : 𝒰) (inPlay : E → T → Prop) (x, y : E) (inst : DecidablePred(linked(inPlay, x))) . (∀(h : E → 𝔹) . assignable(inPlay, h) ⟶ h(x) = h(y)) ↔ linked(inPlay, x, y)
+∀(A, K : 𝒰) (skilled, intendsAct : A → Prop) (uses, explicitlyIntends : A → K → Prop) . (∀(a : A) . skilled(a) ⟶ intendsAct(a) ∧ (∃(k : K) . uses(a,k))) ⟶ (∀(a : A) (k : K) . skilled(a) ⟶ uses(a,k) ⟶ ¬explicitlyIntends(a,k)) ⟶ (∃(a : A) . skilled(a)) ⟶ (∃(a : A) (k : K) . intendsAct(a) ∧ uses(a,k) ∧ ¬explicitlyIntends(a,k)) ∧ ¬(∀(a : A) (k : K) . intendsAct(a) ⟶ uses(a,k) ⟶ explicitlyIntends(a,k))
 ~~~
 
-**范围**　不连通时存在一种可分的标法。实际是否两位主体还待另查。
+**范围**　K 仅取打字时各指的移动这类细部。第 12 页注 8 在这里保留 intention 作为规划和瞄准的两种用法。
 
 ### 3961
 
-推论　[`two_portraits`](../../PhilosophyLean/RelativityBooks.lean#L4923)
+推论　[`firstPersonReference`](../../PhilosophyLean/RelativityBooks.lean#L4911)
 
-两相连片段的归属合规且身体有别时，按主体和身体一起记特征总能配合两次记录。只按主体记则须且只须两次同特征。两组身体与特征的配对始终不同。
+设此类指着说「那就是我」的话，按具身的读法为真，恰当所指是说话者自己的身体。若 b 是 p 的身体，p 以这句话指向 b，这句话依此读法为真。
 
 ~~~text
-∀(E, T, M, C : 𝒰) (inPlay : E → T → Prop) (holder : E → M) (x, y : E) . assignable(inPlay, holder) ⟶ linked(inPlay, x, y) ⟶ (∀(body : E → 𝔹) . body(x) ≠ body(y) ⟶ (∀(trait : E → C) . (∃(profile : M → 𝔹 → C) . profile(holder(x), body(x)) = trait(x) ∧ profile(holder(y), body(y)) = trait(y)) ∧ ((∃(profile : M → C) . profile(holder(x)) = trait(x) ∧ profile(holder(y)) = trait(y)) ↔ trait(x) = trait(y)) ∧ ⟨body(x), trait(x)⟩ ≠ ⟨body(y), trait(y)⟩))
+∀(P, B, U : 𝒰) (speaker : U → P) (pointsTo : U → B) (bodyOf : P → B → Prop) (saysMe, trueOfBody : U → Prop) . (∀(u : U) . saysMe(u) ⟶ (trueOfBody(u) ↔ bodyOf(speaker(u),pointsTo(u)))) ⟶ (∀(p : P) (b : B) (u : U) . bodyOf(p,b) ⟶ speaker(u) = p ⟶ pointsTo(u) = b ⟶ saysMe(u) ⟶ trueOfBody(u))
 ~~~
 
-**范围**　只约束指定两次记录。相同心灵能有不同自我形象，形成性情的过程另论。
+**范围**　第 14 页末地铁里的乘客在说自己的手肘。第 15 页把化身处的说法解释为「那是我的虚构身体」。公式取后一用法，发话者与所指的身体分别记下。
 
-## 玩家说自己已经很害羞
+## 化身的性情和玩家的自我构想
 
-[第二章第 20–21 页，参第 11、15、18–19 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=34>)
+[第二章第 11–15、19–21 页](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=34>)
 
 > nebbish
 
-爵士乐手穿成银行家的样子再说行话，褒贬就可能被听反。维勒曼从迁就外表来交往说到性情的养成，援引玩家对自己的描述。下面假定每次报告都准确反映性情，把「养成」收窄成起初没有、后来至少一次具有。
+玩家带着自己的信念和欲望，通过化身行动，又会为交往而让举止同外表相称。维勒曼从乐手逐渐习惯了西装，连想法和感受也跟着变了，推到玩家也会养成相应的性情。玩家自述在《第二人生》里害羞，维勒曼以此印证他的推断，继而说明同一心灵对自身的不同构想。
 
 ### 4087
 
-概念与条件　[`allSamples`](../../PhilosophyLean/RelativityBooks.lean#L6415) · [C51](../../READINGS.md#c51)
+推论　[`actingWithAvatar`](../../PhilosophyLean/RelativityBooks.lean#L6387) · [C51](../../READINGS.md#c51)
 
-任意两段经历只要在所有采样点报告相同，前者有此变化就能推出后者有，恰当每个时点都被采到。
+若在所取的每次化身行动中，都有一项由玩家自己的信念和欲望促成的意向直接支配它，而这样的支配足以使动作具有身体行动中有关施事的特征，则所取的每次化身行动都具有这一特征。
 
 ~~~text
-∀(obs : ℕ → Prop) . (∀(d, e : ℕ → 𝔹) . sameReport(obs, d, e) ⟶ developed(d) ⟶ developed(e)) ↔ (∀(n : ℕ) . obs(n))
+∀(I, A : 𝒰) (ownMotive : I → Prop) (directs : I → A → Prop) (withAvatar, bodilyAgency : A → Prop) . (∀(a : A) . withAvatar(a) ⟶ (∃(i : I) . ownMotive(i) ∧ directs(i,a))) ⟶ (∀(i : I) (a : A) . ownMotive(i) ⟶ directs(i,a) ⟶ bodilyAgency(a)) ⟶ (∀(a : A) . withAvatar(a) ⟶ bodilyAgency(a))
 ~~~
 
-**范围**　允许性情只出现一次。漏看起点或漏掉孤立的一次出现都可能改判。这是对所有经历的保证。
+**范围**　这里取长时间使用同一化身、已经熟练的玩家。两处都指同一项意向。第二项前提采用第 14 页对身体行动的分析。
 
 ### 3958
 
-反例　[`stableHistories`](../../PhilosophyLean/RelativityBooks.lean#L6444) · [C52](../../READINGS.md#c52)
+推论　[`growingIntoTheSuit`](../../PhilosophyLean/RelativityBooks.lean#L6400) · [C52](../../READINGS.md#c52)
 
-即使性情一有就保持，也存在两段经历在起点以后次次报告相同，一段有从无到有的变化，一段没有。
+若有一种性情与化身的外表相称，且已在举止中表现出来，若据此可以预期玩家会养成相应性情，进而可以预期它会引导后来的行动，就有这样一种性情，与外表相称，见于举止，两项预期也都关乎它。
 
 ~~~text
-∃(d, e : ℕ → 𝔹) . persists(d) ∧ persists(e) ∧ sameReport(λ(n : ℕ) . 0 < n, d, e) ∧ developed(d) ∧ ¬developed(e)
+∀(T : 𝒰) (fits, enacted, expectAcquisition, expectToGuide : T → Prop) . (∃(t : T) . fits(t) ∧ enacted(t)) ⟶ (∀(t : T) . fits(t) ⟶ enacted(t) ⟶ expectAcquisition(t)) ⟶ (∀(t : T) . expectAcquisition(t) ⟶ expectToGuide(t)) ⟶ (∃(t : T) . fits(t) ∧ enacted(t) ∧ expectAcquisition(t) ∧ expectToGuide(t))
 ~~~
 
-**范围**　可让一段起初已有，另一段从第一次报告起才有。缺的是基线。
+**范围**　第 21 页从乐手穿上西装说到玩家，原文用 should。第二项前提写入这个类比所许可的预期。后文玩家说自己害羞，维勒曼用这句话印证推断。这里没有把所有玩家都已养成相应性情写进结论。
 
 ### 4088
 
-推论　[`withinInterval`](../../PhilosophyLean/RelativityBooks.lean#L6453) · [C53](../../READINGS.md#c53)
+推论　[`selvesOfOneMind`](../../PhilosophyLean/RelativityBooks.lean#L6413) · [C53](../../READINGS.md#c53)
 
-若性情一有就保持，起点无且第 1 到第 n＋1 次之间曾有，等价于起点无而第 n＋1 次有。
+若 x 与 y 是不同的生灵，同属一个心灵，这心灵对每一位都有以其为对象的自我构想，而每项构想都指向特定的一位，则有同一心灵持有相异的两项构想，分别关于 x 与 y。
 
 ~~~text
-∀(d : ℕ → 𝔹) . persists(d) ⟶ (∀(n : ℕ) . d(0) = false ∧ (∃(k : ℕ) . k ≤ n ∧ d(k + 1) = true) ↔ d(0) = false ∧ d(n + 1) = true)
+∀(M, C, V : 𝒰) (mind : C → M) (ofCreature : V → C) (holds : M → V → Prop) (x, y : C) . x ≠ y ⟶ mind(x) = mind(y) ⟶ (∀(z : C) . z = x ∨ z = y ⟶ (∃(v : V) . holds(mind(z),v) ∧ ofCreature(v) = z)) ⟶ (∃(m : M) (v, w : V) . holds(m,v) ∧ holds(m,w) ∧ ofCreature(v) = x ∧ ofCreature(w) = y ∧ v ≠ w)
 ~~~
 
-**范围**　看两端能判定这段期间的获得，不能据此归因于扮演，也没有涉及化身以外的行为。
+**范围**　x、y 在第 21 页分别指虚拟身体与真实心灵结合的生灵、生活在现实中的人。ofCreature 把每项构想的对象记为一个。两项构想即使所述性情相同，也能依对象区分。
 
 ## 角色说明留下的余地
 
@@ -262,7 +262,7 @@
 
 ### 3965
 
-概念与条件　[`unique_reason_extension`](../../PhilosophyLean/RelativityBooks.lean#L4968)
+概念与条件　[`unique_reason_extension`](../../PhilosophyLean/RelativityBooks.lean#L4946)
 
 让实际作为根据的考虑必须计入理由，所有理由又都须能在许可情形下成为根据。若每个情形都许可自身，所有合此两限的理由表逐项相同，当且仅当每个可充根据者当前已充根据。
 
@@ -282,7 +282,7 @@
 
 ### 3966
 
-概念与条件　[`sensitive_to_eligibility`](../../PhilosophyLean/RelativityBooks.lean#L5016)
+概念与条件　[`sensitive_to_eligibility`](../../PhilosophyLean/RelativityBooks.lean#L4994)
 
 只改提议是否合格能改变动作，恰须欲望在场，敬重或外部约束至少有一项，且没有反射触发。
 
@@ -294,7 +294,7 @@
 
 ### 3967
 
-例证　[`matching_inhibition`](../../PhilosophyLean/RelativityBooks.lean#L5028)
+例证　[`matching_inhibition`](../../PhilosophyLean/RelativityBooks.lean#L5006)
 
 单有敬重与单有外部约束在各种输入下动作相同。有欲望、提议不合格且无反射时，单有敬重与两者俱无所得不同。有欲望又有反射则总有动作。
 
@@ -306,7 +306,7 @@
 
 ### 3968
 
-概念与条件　[`sensitive_to_respect`](../../PhilosophyLean/RelativityBooks.lean#L5021)
+概念与条件　[`sensitive_to_respect`](../../PhilosophyLean/RelativityBooks.lean#L4999)
 
 只改是否敬重能改变动作，恰须有欲望，提议不合格，无外部约束，也无反射。
 
@@ -326,7 +326,7 @@
 
 ### 3969
 
-概念与条件　[`necessary_means`](../../PhilosophyLean/RelativityBooks.lean#L5044)
+概念与条件　[`necessary_means`](../../PhilosophyLean/RelativityBooks.lean#L5022)
 
 所有允许且以某事为目标的计划都要求某手段，当且仅当这些计划各自纳入的每一条成功路径都经过该手段。
 
@@ -338,7 +338,7 @@
 
 ### 3970
 
-推论　[`one_path_plans`](../../PhilosophyLean/RelativityBooks.lean#L5054)
+推论　[`one_path_plans`](../../PhilosophyLean/RelativityBooks.lean#L5032)
 
 若每条达成目标的路径都可单独成为获准计划，全部目标计划要求这手段，便等价于每次达成目标都须有它。
 
@@ -358,7 +358,7 @@
 
 ### 3971
 
-反例　[`unspecified_end`](../../PhilosophyLean/RelativityBooks.lean#L5068)
+反例　[`unspecified_end`](../../PhilosophyLean/RelativityBooks.lean#L5046)
 
 可有一种表现既尽角色又合自律，也有一个计划只要求二者得一，逐项看却没有哪项是这计划必求的。
 
@@ -370,7 +370,7 @@
 
 ### 4089
 
-辅助引理　[`standard_in_plan`](../../PhilosophyLean/RelativityBooks.lean#L92)
+辅助引理　[`standard_in_plan`](../../PhilosophyLean/RelativityBooks.lean#L96)
 
 把合乎甲的全部表现恰当作一个计划的成功项，该计划要求乙，恰当合甲者全合乙。
 
@@ -382,7 +382,7 @@
 
 ### 3972
 
-例证　[`shared_aim_distinct_specs`](../../PhilosophyLean/RelativityBooks.lean#L102)
+例证　[`shared_aim_distinct_specs`](../../PhilosophyLean/RelativityBooks.lean#L106)
 
 四套理想计划各要求某标准，无一标准为各计划共同要求，却有表现四项全合。角色计划不必求自律，礼仪计划也不必求适度。
 
@@ -414,7 +414,7 @@
 
 ### 3974
 
-推论　[`same_role`](../../PhilosophyLean/RelativityBooks.lean#L5093)
+推论　[`same_role`](../../PhilosophyLean/RelativityBooks.lean#L5071)
 
 若动机所指总回到原角色，那么任意有限层展开都满足，恰好是举动达标且有对这一角色的担当在起作用。
 
@@ -426,7 +426,7 @@
 
 ### 3975
 
-例证　[`waiter_cases`](../../PhilosophyLean/RelativityBooks.lean#L5115)
+例证　[`waiter_cases`](../../PhilosophyLean/RelativityBooks.lean#L5093)
 
 一个自己回指自己的服务员角色可以有两例都尽职，一例此前未在职却满足每层要求，另一例原已在职却未满足全部要求。
 
@@ -438,7 +438,7 @@
 
 ### 3976
 
-概念与条件　[`enacted_by_reference`](../../PhilosophyLean/RelativityBooks.lean#L5107)
+概念与条件　[`enacted_by_reference`](../../PhilosophyLean/RelativityBooks.lean#L5085)
 
 取四项标准各自回指，以给定动机关系解释担当，所有展开层都合格，等价于符合标准且是出于对它的承诺。
 
@@ -570,7 +570,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3992
 
-推论　[`public_distinctions`](../../PhilosophyLean/RelativityBooks.lean#L62)
+推论　[`public_distinctions`](../../PhilosophyLean/RelativityBooks.lean#L66)
 
 若从表现能读回原来的行动，则不同的行动一定有不同的表现。
 
@@ -594,7 +594,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3983
 
-概念与条件　[`only_one_way`](../../PhilosophyLean/RelativityBooks.lean#L5129)
+概念与条件　[`only_one_way`](../../PhilosophyLean/RelativityBooks.lean#L5107)
 
 在能读回且行动可判等时，所有能读回的表现方案逐项相同，恰当任意两种同解的表现原就相同。
 
@@ -606,7 +606,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3984
 
-例证　[`two_styles`](../../PhilosophyLean/RelativityBooks.lean#L5149)
+例证　[`two_styles`](../../PhilosophyLean/RelativityBooks.lean#L5127)
 
 两套图式可对同一表现读得完全一样，彼此都读得懂对方，还能在每项行动的表现上都不同。
 
@@ -626,7 +626,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3985
 
-概念与条件　[`hidden_readings`](../../PhilosophyLean/RelativityBooks.lean#L5165)
+概念与条件　[`hidden_readings`](../../PhilosophyLean/RelativityBooks.lean#L5143)
 
 存在按线索与行动列出的办法，处处有可选表现且凡获准者均引出预期解读，恰当每处每项行动各有一种表现在一切同线索场合都引出该解读。
 
@@ -638,7 +638,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3986
 
-概念与条件　[`deliberate_opacity`](../../PhilosophyLean/RelativityBooks.lean#L5187)
+概念与条件　[`deliberate_opacity`](../../PhilosophyLean/RelativityBooks.lean#L5165)
 
 给定各场合的线索、对各种表现的读法和要隐瞒的意图。有一种按线索准许表现的办法，每个场合都有可用的表现，凡获准的表现都不会让对方认出该意图，恰当每个场合都有某种表现，能在所有线索相同的场合保住这项秘密。
 
@@ -658,7 +658,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4108
 
-辅助引理　[`before_twice`](../../PhilosophyLean/RelativityBooks.lean#L5212)
+辅助引理　[`before_twice`](../../PhilosophyLean/RelativityBooks.lean#L5190)
 
 某时之前已有甲，且每一次甲之前都有乙，则该时之前已有乙。
 
@@ -670,7 +670,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4109
 
-辅助引理　[`no_first`](../../PhilosophyLean/RelativityBooks.lean#L5218)
+辅助引理　[`no_first`](../../PhilosophyLean/RelativityBooks.lean#L5196)
 
 若某事每次发生都须在更早时已发生过，则它在任何时点都不发生。
 
@@ -682,7 +682,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3987
 
-推论　[`explicit_only`](../../PhilosophyLean/RelativityBooks.lean#L5244)
+推论　[`explicit_only`](../../PhilosophyLean/RelativityBooks.lean#L5222)
 
 设先有行动经验才有明确观念，先有观念才有承诺。每次行动若还须先有明确承诺，则从未有行动。
 
@@ -694,7 +694,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3988
 
-推论　[`aiming_too_late`](../../PhilosophyLean/RelativityBooks.lean#L5249)
+推论　[`aiming_too_late`](../../PhilosophyLean/RelativityBooks.lean#L5227)
 
 仍保留这套学习次序。每次行动可由先前承诺或由先有换位与图式后照图式塑造行为来解释。若塑造本身还须已有行动，就仍无任何行动。
 
@@ -706,7 +706,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3989
 
-概念与条件　[`first_action`](../../PhilosophyLean/RelativityBooks.lean#L5261)
+概念与条件　[`first_action`](../../PhilosophyLean/RelativityBooks.lean#L5239)
 
 在上述学习次序与两条途径穷尽的设定下，若可判定此前是否已有行动，且后一途径足以构成行动，则有行动等价于有一次通过该途径而此前无行动。
 
@@ -718,7 +718,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3990
 
-例证　[`preparing_and_becoming`](../../PhilosophyLean/RelativityBooks.lean#L5286)
+例证　[`preparing_and_becoming`](../../PhilosophyLean/RelativityBooks.lean#L5264)
 
 两段历程都满足学习次序和途径限制，都在第 1 步已有后一途径。一段中它足以构成行动，第 1 步即首次行动。另一段始终没有行动。
 
@@ -794,7 +794,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 3996
 
-推论　[`ambiguous_signal`](../../PhilosophyLean/RelativityBooks.lean#L133)
+推论　[`ambiguous_signal`](../../PhilosophyLean/RelativityBooks.lean#L137)
 
 在图式 s 中，若不同行动 a、b 的完整表现相同，则 s 未达成逐项协调，而且这两项不能都按原意被认出。
 
@@ -902,7 +902,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4003
 
-概念与条件　[`signal_criterion`](../../PhilosophyLean/RelativityBooks.lean#L5327)
+概念与条件　[`signal_criterion`](../../PhilosophyLean/RelativityBooks.lean#L5305)
 
 各人以自身线索相同为不可辨时，共同知识等价于各有一组认可线索，当下双方都认出，且任何地方一方认出就保证事实成立和双方都认出。
 
@@ -914,7 +914,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4004
 
-反例　[`tacit_without_assurance`](../../PhilosophyLean/RelativityBooks.lean#L5347)
+反例　[`tacit_without_assurance`](../../PhilosophyLean/RelativityBooks.lean#L5325)
 
 各人用他当下所见单独就能保证分类共用，却不存在上述相互保证的认可办法。
 
@@ -958,7 +958,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4006
 
-概念与条件　[`firstLayer`](../../PhilosophyLean/RelativityBooks.lean#L6554)
+概念与条件　[`firstLayer`](../../PhilosophyLean/RelativityBooks.lean#L6522)
 
 第一层在街上成立，在门口成立恰当 k 不大于 d，在聚会不成立。
 
@@ -970,7 +970,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4007
 
-推论　[`exactThreshold`](../../PhilosophyLean/RelativityBooks.lean#L6582)
+推论　[`exactThreshold`](../../PhilosophyLean/RelativityBooks.lean#L6550)
 
 当 k 大于 1、d 大于零时，街上第二层成立与各层全成立分别等价于 k 不大于 d。
 
@@ -982,7 +982,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4008
 
-推论　[`stableLayers`](../../PhilosophyLean/RelativityBooks.lean#L6565)
+推论　[`stableLayers`](../../PhilosophyLean/RelativityBooks.lean#L6533)
 
 只要 d 至少为 k，每一层认定的情形集都正好是最初的街上和门口。
 
@@ -994,7 +994,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4009
 
-反例　[`confidentAtEveryDepth`](../../PhilosophyLean/RelativityBooks.lean#L6602)
+反例　[`confidentAtEveryDepth`](../../PhilosophyLean/RelativityBooks.lean#L6570)
 
 每给一个大于 1 的 k，都能选正 d 让街上各层信心检验通过，严格共同知识仍失败，逐层的严格认知也有一层失败。
 
@@ -1014,7 +1014,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4010
 
-概念与条件　[`publicCorrection`](../../PhilosophyLean/RelativityBooks.lean#L6616)
+概念与条件　[`publicCorrection`](../../PhilosophyLean/RelativityBooks.lean#L6584)
 
 若公开更新保留街上的情形，共用分类在街上成为共同知识，恰好当门口与聚会没有同时被保留。
 
@@ -1026,7 +1026,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4011
 
-反例　[`sharedTaxonomyAlone`](../../PhilosophyLean/RelativityBooks.lean#L6645)
+反例　[`sharedTaxonomyAlone`](../../PhilosophyLean/RelativityBooks.lean#L6613)
 
 有一例中双方有意向就各自认得行动，双方认得行动是共同知识，双方有意向却非共同知识。
 
@@ -1038,7 +1038,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4012
 
-概念与条件　[`correctedPlans`](../../PhilosophyLean/RelativityBooks.lean#L6659)
+概念与条件　[`correctedPlans`](../../PhilosophyLean/RelativityBooks.lean#L6627)
 
 设公开修正保留了街上这一场景。在三个场景中，双方若都有意向，便都能识别该行动。修正后从街上看，「双方都有意向」与「双方都能识别」同时成为共同知识，当且仅当门口与聚会没有同时保留。
 
@@ -1102,7 +1102,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4015
 
-例证　[`search_without_specifying_result`](../../PhilosophyLean/RelativityBooks.lean#L3542)
+例证　[`search_without_specifying_result`](../../PhilosophyLean/RelativityBooks.lean#L3540)
 
 同一初始图式有两种试验结果，都严格增广理解且超出现有资源。二者没有同一个发现，连共同新学会的一项也没有。
 
@@ -1114,7 +1114,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4016
 
-推论　[`missing_alternative`](../../PhilosophyLean/RelativityBooks.lean#L145)
+推论　[`missing_alternative`](../../PhilosophyLean/RelativityBooks.lean#L149)
 
 若某种做法尚不可选，则无论选择哪一项，都不符合这里给出的「放弃那种做法而做这一项」的条件。
 
@@ -1126,7 +1126,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4017
 
-推论　[`invention_changes_frame`](../../PhilosophyLean/RelativityBooks.lean#L152)
+推论　[`invention_changes_frame`](../../PhilosophyLean/RelativityBooks.lean#L156)
 
 若原来的做法全都保留，另有一项原来不可选的做法变得可选，则从前可以说成「放弃某项而做另一项」的情形现在都还可以这样说。对每个原有选项，还可说成「放弃新增的做法而选这一项」，从前不具备这样说的条件。
 
@@ -1158,7 +1158,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4019
 
-概念与条件　[`opposite_reports_iff`](../../PhilosophyLean/RelativityBooks.lean#L3362)
+概念与条件　[`opposite_reports_iff`](../../PhilosophyLean/RelativityBooks.lean#L3360)
 
 就固定做法，存在一张许可表使甲处许可、乙处不许可恰当甲乙有别。
 
@@ -1170,7 +1170,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4020
 
-推论　[`indexed_contents`](../../PhilosophyLean/RelativityBooks.lean#L3374)
+推论　[`indexed_contents`](../../PhilosophyLean/RelativityBooks.lean#L3372)
 
 给定许可关系。若做法 q 在 a 获准，在 b 不获准，则 (a,q) 和 (b,q) 不同。只对 a 或只对 b，都不存在一个许可关系能使对 q 的肯定和否定同时为真。
 
@@ -1234,7 +1234,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4024
 
-概念与条件　[`local_reason`](../../PhilosophyLean/RelativityBooks.lean#L181)
+概念与条件　[`local_reason`](../../PhilosophyLean/RelativityBooks.lean#L185)
 
 若一地看重学问而另一地不看重，则广受征引在前处支持敬佩，其他人敬佩本身不算同类理由，广受征引在后处也不作此支持。
 
@@ -1290,7 +1290,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4028
 
-概念与条件　[`fit_test`](../../PhilosophyLean/RelativityBooks.lean#L3398)
+概念与条件　[`fit_test`](../../PhilosophyLean/RelativityBooks.lean#L3396)
 
 若至少有一套解释未被胜过，这一要求在所有未被胜过者中都成立，恰当凡省去它的解释各有更好的对手。
 
@@ -1302,7 +1302,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4029
 
-反例　[`no_best_no_requirement`](../../PhilosophyLean/RelativityBooks.lean#L3409)
+反例　[`no_best_no_requirement`](../../PhilosophyLean/RelativityBooks.lean#L3407)
 
 以较大的自然数代表更好的解释，则凡不接受某要求者都能被胜过，可任一要求都通不过整体检验。
 
@@ -1314,7 +1314,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4030
 
-推论　[`single_support`](../../PhilosophyLean/RelativityBooks.lean#L3435)
+推论　[`single_support`](../../PhilosophyLean/RelativityBooks.lean#L3433)
 
 当地看重学问时，设只有一套解释要求敬佩，各项异议各成一套对手。按适用性和分量比较，敬佩在整体检验下不可少，等价于征引有决定力。
 
@@ -1326,7 +1326,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4031
 
-例证　[`public_and_private`](../../PhilosophyLean/RelativityBooks.lean#L3473)
+例证　[`public_and_private`](../../PhilosophyLean/RelativityBooks.lean#L3471)
 
 只算同伴一项检验时，一种做法不可少。把自己也算入后，两种做法各满足一项，均未被胜过，哪一种都非必选。
 
@@ -1346,7 +1346,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4032
 
-推论　[`transfer_kind`](../../PhilosophyLean/RelativityBooks.lean#L4990)
+推论　[`transfer_kind`](../../PhilosophyLean/RelativityBooks.lean#L4968)
 
 若每项行动理由都可能成为据以行动的根据，而各情形中的实际根据都属某类，则每项行动理由也属此类。
 
@@ -1358,7 +1358,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4033
 
-例证　[`one_kind_two_extensions`](../../PhilosophyLean/RelativityBooks.lean#L4999)
+例证　[`one_kind_two_extensions`](../../PhilosophyLean/RelativityBooks.lean#L4977)
 
 在两情形、两项考虑之间，实际每处只用一项。只取实际项和两项全取都合理由的上下限。在首种情形未用的另一项，仍有可能成为根据。
 
@@ -1378,7 +1378,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4034
 
-反例　[`local_grounds`](../../PhilosophyLean/RelativityBooks.lean#L191)
+反例　[`local_grounds`](../../PhilosophyLean/RelativityBooks.lean#L195)
 
 可给每处各一个根据，仍没有哪一个根据在所有地方都成立。
 
@@ -1390,7 +1390,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4035
 
-反例　[`convergence_not_necessity`](../../PhilosophyLean/RelativityBooks.lean#L3756)
+反例　[`convergence_not_necessity`](../../PhilosophyLean/RelativityBooks.lean#L3754)
 
 在每个设想情形中各处都有规范，且每个情形都可找到当地各方一致的那一条，仍无一条在所有情形所有地方都成立。
 
@@ -1402,7 +1402,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4036
 
-例证　[`diverse_yet_recognizable`](../../PhilosophyLean/RelativityBooks.lean#L3766)
+例证　[`diverse_yet_recognizable`](../../PhilosophyLean/RelativityBooks.lean#L3764)
 
 也可以每个情形每处都有规范，而每个情形下都没有各处共持的那一条。
 
@@ -1434,7 +1434,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4038
 
-推论　[`joint_best_unique`](../../PhilosophyLean/RelativityBooks.lean#L3781)
+推论　[`joint_best_unique`](../../PhilosophyLean/RelativityBooks.lean#L3779)
 
 若两人的严格偏好各自非对称，双方都把它排在所有不同选项之前的选项至多一个。
 
@@ -1454,7 +1454,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4090
 
-辅助引理　[`improvement_trans`](../../PhilosophyLean/RelativityBooks.lean#L208)
+辅助引理　[`improvement_trans`](../../PhilosophyLean/RelativityBooks.lean#L212)
 
 若第二种视角保留第一种能懂的全部情形并有所增加，第三种对第二种也如此，第三种就同样严格扩充了第一种。
 
@@ -1466,7 +1466,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4039
 
-推论　[`path_improves`](../../PhilosophyLean/RelativityBooks.lean#L217)
+推论　[`path_improves`](../../PhilosophyLean/RelativityBooks.lean#L221)
 
 在任意准许改变的规则下，循一段每步都是严格改进的非空有限行程，终点严格优于起点。
 
@@ -1478,7 +1478,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4040
 
-推论　[`priority_order`](../../PhilosophyLean/RelativityBooks.lean#L3702)
+推论　[`priority_order`](../../PhilosophyLean/RelativityBooks.lean#L3700)
 
 任选一项优先看能否读懂它，平手再看整体是否严格扩充。得到的次序不自胜、可传递且保留原先所有严格改进。
 
@@ -1490,7 +1490,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4041
 
-概念与条件　[`robust_comparison`](../../PhilosophyLean/RelativityBooks.lean#L3718)
+概念与条件　[`robust_comparison`](../../PhilosophyLean/RelativityBooks.lean#L3716)
 
 轮遍优先项都认作改进，恰当后一视角保留全部旧理解并有所增加。
 
@@ -1502,7 +1502,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4042
 
-推论　[`mixed_reverses`](../../PhilosophyLean/RelativityBooks.lean#L3732)
+推论　[`mixed_reverses`](../../PhilosophyLean/RelativityBooks.lean#L3730)
 
 一处有所得，另一处有所失时，原比较两个方向都不成立。却可给出两套都保留旧次序的传递比较，各把不同的一方排前。
 
@@ -1522,7 +1522,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4091
 
-例证　[`next_stage`](../../PhilosophyLean/RelativityBooks.lean#L229)
+例证　[`next_stage`](../../PhilosophyLean/RelativityBooks.lean#L233)
 
 任取对学问的态度，把能懂的范围从编号小于 n 推到小于 n＋1，就是一次维持该态度的严格改进。
 
@@ -1534,7 +1534,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4092
 
-推论　[`iterated_change`](../../PhilosophyLean/RelativityBooks.lean#L233)
+推论　[`iterated_change`](../../PhilosophyLean/RelativityBooks.lean#L237)
 
 任取上述态度和自然数 n，都有一段维持该态度的行程从空范围走到第 n＋1 阶段。
 
@@ -1546,7 +1546,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4093
 
-推论　[`path_preserves`](../../PhilosophyLean/RelativityBooks.lean#L239)
+推论　[`path_preserves`](../../PhilosophyLean/RelativityBooks.lean#L243)
 
 凡每一步都维持态度的改进行程，首尾对学问的态度相同。
 
@@ -1558,7 +1558,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4043
 
-推论　[`no_shared_destination`](../../PhilosophyLean/RelativityBooks.lean#L245)
+推论　[`no_shared_destination`](../../PhilosophyLean/RelativityBooks.lean#L249)
 
 若某终点从看重学问的空范围能照此到达，便不能从相反态度的空范围也照此到达。
 
@@ -1578,7 +1578,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4103
 
-辅助引理　[`one_new_test`](../../PhilosophyLean/RelativityBooks.lean#L3509)
+辅助引理　[`one_new_test`](../../PhilosophyLean/RelativityBooks.lean#L3507)
 
 保留原有理解并加入指定的一项，恰在原来不懂这一项时构成严格改进。
 
@@ -1590,7 +1590,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4044
 
-概念与条件　[`trial_iff`](../../PhilosophyLean/RelativityBooks.lean#L3517)
+概念与条件　[`trial_iff`](../../PhilosophyLean/RelativityBooks.lean#L3515)
 
 有一次获准尝试能改进，恰当存在一条机会从已懂的项通向未懂的项。
 
@@ -1602,7 +1602,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4045
 
-反例　[`room_without_entry`](../../PhilosophyLean/RelativityBooks.lean#L3527)
+反例　[`room_without_entry`](../../PhilosophyLean/RelativityBooks.lean#L3525)
 
 初始只懂第 0 项，范围尚有余地，也有从 1 到 2 的机会且不懂 2，仍不能成功迈出第一步。
 
@@ -1614,7 +1614,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4104
 
-辅助引理　[`trial_sound`](../../PhilosophyLean/RelativityBooks.lean#L3572)
+辅助引理　[`trial_sound`](../../PhilosophyLean/RelativityBooks.lean#L3570)
 
 沿一连串成功试验走到终点，终点所懂的每一项都能由起初所懂者沿机会逐步学到。
 
@@ -1626,7 +1626,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4046
 
-概念与条件　[`learnable_iff`](../../PhilosophyLean/RelativityBooks.lean#L3588)
+概念与条件　[`learnable_iff`](../../PhilosophyLean/RelativityBooks.lean#L3586)
 
 某一项能沿机会从已有理解逐步学得，恰当有一条容许零步的有限试验路线，到达能理解此项的视角。
 
@@ -1638,7 +1638,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4105
 
-辅助引理　[`retains_practice`](../../PhilosophyLean/RelativityBooks.lean#L3611)
+辅助引理　[`retains_practice`](../../PhilosophyLean/RelativityBooks.lean#L3609)
 
 凡按上述试验作的改进行程，也是保持原有学问评价标准的改进行程。
 
@@ -1650,7 +1650,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4047
 
-例证　[`local_learning_no_consensus`](../../PhilosophyLean/RelativityBooks.lean#L3623)
+例证　[`local_learning_no_consensus`](../../PhilosophyLean/RelativityBooks.lean#L3621)
 
 两种态度下都可从只懂 0 起逐步学到 2，均无法一步做到，却无同一视角可从两处都到达。
 
@@ -1670,7 +1670,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4048
 
-概念与条件　[`dialogue_test`](../../PhilosophyLean/RelativityBooks.lean#L3650)
+概念与条件　[`dialogue_test`](../../PhilosophyLean/RelativityBooks.lean#L3648)
 
 交谈前后最终可学的项目逐项相同，恰当从原先可学的任一项出发，所有新线索指向的仍是原先可学的项目。
 
@@ -1682,7 +1682,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4049
 
-例证　[`same_suggestion_different_reach`](../../PhilosophyLean/RelativityBooks.lean#L3670)
+例证　[`same_suggestion_different_reach`](../../PhilosophyLean/RelativityBooks.lean#L3668)
 
 同从只懂 0 开始。原有 0 到 1 的机会时，听到 1 到 2 的线索会让原先学不到的 2 也能学到。原无机会的一方添上同一线索，所能学到的全不变。
 
@@ -1702,7 +1702,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4050
 
-反例　[`same_thinker`](../../PhilosophyLean/RelativityBooks.lean#L5360)
+反例　[`same_thinker`](../../PhilosophyLean/RelativityBooks.lean#L5338)
 
 两念可归于同一主体。每念指自己与两念彼此指涉，追任意多步所得主体相同，后一法却每步都换念头、两步才回到原念。
 
@@ -1714,7 +1714,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4051
 
-概念与条件　[`function_test`](../../PhilosophyLean/RelativityBooks.lean#L5381)
+概念与条件　[`function_test`](../../PhilosophyLean/RelativityBooks.lean#L5359)
 
 能凭所列功能给出不因多具功能而失格的人格判准，恰当凡拥有某位人格者全部登记功能者也都有人格。
 
@@ -1726,7 +1726,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4052
 
-推论　[`no_display`](../../PhilosophyLean/RelativityBooks.lean#L5399)
+推论　[`no_display`](../../PhilosophyLean/RelativityBooks.lean#L5377)
 
 若两例均未表现任何登记功能，其中一例有能力另一例没有，则靠同表同判的功能测验不能准确认出这种能力。
 
@@ -1746,39 +1746,39 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4099
 
-例证　[`agent_in_plan`](../../PhilosophyLean/RelativityBooks.lean#L2278)
+推论　[`hangingTogether`](../../PhilosophyLean/RelativityBooks.lean#L2270)
 
-由我独自挂得出有人挂，有人挂却未必由我独挂。只留一个不分施事的标记，便无法准确认出由我独挂的情形。
+你我有别，计划 p 是你我一起挂画。若每个一起挂画的计划都把共同挂画的各方列为挂画者，p 就把我列入，也把一位有别于我的人列入，因而也包含有人挂画。
 
 ~~~text
-(∀(h : Hanger) . IHang(h) ⟶ someoneHangs(h)) ∧ (∃(h : Hanger) . someoneHangs(h) ∧ ¬IHang(h)) ∧ ¬(∃(test : 𝟙 → Prop) . ∀(h : Hanger) . IHang(h) ↔ test(⋆))
+∀(P, A : 𝒰) (hangsIn : P → A → Prop) (jointly : P → A → A → Prop) (me, you : A) (p : P) . me ≠ you ⟶ jointly(p,me,you) ⟶ (∀(q : P) (a, b : A) . jointly(q,a,b) ⟶ hangsIn(q,a) ∧ hangsIn(q,b)) ⟶ hangsIn(p,me) ∧ (∃(x : A) . hangsIn(p,x) ∧ x ≠ me) ∧ (∃(x : A) . hangsIn(p,x))
 ~~~
 
-**范围**　例域只含本人、别人、一起挂。没有囊括尚未挂起的结果。
+**范围**　公式取「你我一起挂」向「我参与挂」和「有人挂」的推演。hangsIn 记计划里写进的行动者，未断言后来挂成了，也未把「我挂」限为独自挂。
 
 ### 4053
 
-例证　[`alternatives_under_deterministic_response`](../../PhilosophyLean/RelativityBooks.lean#L2288)
+推论　[`planGuidesFuture`](../../PhilosophyLean/RelativityBooks.lean#L2283)
 
-每项计划都能唯一确定符合它的结果，却没有一个结果适合全部计划。还可给一个照例行事的办法，在第一项上相同，换项便不再处处相合。
+挂画和卖画的计划表象了不同的未来。若各计划都能引导行动而实现所表象的未来，这种可能性又容许该计划的表象为真，则各自都有可能为真，不存在一个未来是一切可能为真的计划都须表象的。
 
 ~~~text
-∃(response : 𝔹 → 𝔹) . Tracks(id, response) ∧ (∀(p : 𝔹) . ∃(result : 𝔹) . response(p) = result ∧ (∀(other : 𝔹) . response(p) = other ⟶ other = result)) ∧ ¬(∃(future : 𝔹) . ∀(p : 𝔹) . response(p) = future) ∧ (∃(routine : 𝔹 → 𝔹) . routine(false) = response(false) ∧ ¬Tracks(id, routine))
+∀(P, F : 𝒰) (represents : P → F) (canGuide : P → F → Prop) (canBeCorrect : P → Prop) (hang, sell : P) . represents(hang) ≠ represents(sell) ⟶ canGuide(hang,represents(hang)) ⟶ canGuide(sell,represents(sell)) ⟶ (∀(p : P) . canGuide(p,represents(p)) ⟶ canBeCorrect(p)) ⟶ canBeCorrect(hang) ∧ canBeCorrect(sell) ∧ ¬(∃(f : F) . ∀(p : P) . canBeCorrect(p) ⟶ represents(p) = f)
 ~~~
 
-**范围**　把挂画与卖画编码为两项。两种打算各有相应结果，计划引起行动的过程仍待说明。
+**范围**　canGuide 指依该计划而促成所想的结果。两个可能分别成立。第 105 页说计划在多数场合奏效，注 8 把这里的开放限定在计划者的认识上。
 
 ### 4054
 
-反例　[`prompt_response_does_not_settle_reflexivity`](../../PhilosophyLean/RelativityBooks.lean#L2303)
+推论　[`tellingRecognised`](../../PhilosophyLean/RelativityBooks.lean#L2299)
 
-取两种提示，可让直接答复逐次等于提示，任何固定答复都不能逐次相等。还可设带中间输入的答复，对任一提示，中间输入等于它时答复与直接答复相同，翻转该输入时则与直接答复相异。
+若告知须有让听者通过认出该意向而相信所告之事的意向，这种意向中既表象自己是说话者，又表象这项意向本身，而前一层须有客观的自我构想，则告知时有这种构想，也有一项包括其自身在内的上述意向。
 
 ~~~text
-∃(respond : 𝔹 → 𝔹 → 𝔹) (direct : 𝔹 → 𝔹) . (∀(cue : 𝔹) . respond(cue, cue) = direct(cue)) ∧ (∀(cue : 𝔹) . respond(cue, notᵦ(cue)) ≠ direct(cue)) ∧ Tracks(id, direct) ∧ (∀(answer : 𝔹) . ¬Tracks(id, λ(x : 𝔹) . answer))
+∀(U, I : 𝒰) (tells, conceivesSelf : U → Prop) (aimsByRecognition, representsSpeaker, representsItself : U → I → Prop) . (∀(u : U) . tells(u) ⟶ (∃(i : I) . aimsByRecognition(u,i))) ⟶ (∀(u : U) (i : I) . aimsByRecognition(u,i) ⟶ representsSpeaker(u,i) ∧ representsItself(u,i)) ⟶ (∀(u : U) (i : I) . representsSpeaker(u,i) ⟶ conceivesSelf(u)) ⟶ (∀(u : U) . tells(u) ⟶ conceivesSelf(u) ∧ (∃(i : I) . aimsByRecognition(u,i) ∧ representsItself(u,i)))
 ~~~
 
-**范围**　把中间输入解释为认出自己受话是额外读法。原书还谈到让听者靠认出说话意图来相信所告之事。
+**范围**　听者相信所告之事是说话者所求，是否实现另论。注 13 说明维勒曼在告知时采用这项分析，有些断言并无要对方相信的意向。
 
 ## 可以一再展开的共同意向
 
@@ -1790,7 +1790,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4055
 
-推论　[`no_decreasing_rank`](../../PhilosophyLean/RelativityBooks.lean#L2403)
+推论　[`no_decreasing_rank`](../../PhilosophyLean/RelativityBooks.lean#L2401)
 
 给两方各派一个自然数层级，无法让每方指到另一方时层级都严格下降。
 
@@ -1802,7 +1802,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4056
 
-概念与条件　[`all_depths`](../../PhilosophyLean/RelativityBooks.lean#L2320)
+概念与条件　[`all_depths`](../../PhilosophyLean/RelativityBooks.lean#L2318)
 
 从当前事实起，每层再要求双方各自可达处具备上一层。每个有限层都成立，等价于沿任何有限换位路径都保持该事实。
 
@@ -1814,7 +1814,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4100
 
-辅助引理　[`pair_information`](../../PhilosophyLean/RelativityBooks.lean#L2347)
+辅助引理　[`pair_information`](../../PhilosophyLean/RelativityBooks.lean#L2345)
 
 两人轮流把相邻编号归在一起时，每个人自己的不可分辨关系都自反、对称且传递。
 
@@ -1826,7 +1826,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4059
 
-反例　[`no_fixed_cutoff`](../../PhilosophyLean/RelativityBooks.lean#L2372)
+反例　[`no_fixed_cutoff`](../../PhilosophyLean/RelativityBooks.lean#L2370)
 
 任给层数 n，从 0 出发，对「位置不超过 n」的检验可通过第 n 层，仍没有共同知识。
 
@@ -1846,7 +1846,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4057
 
-概念与条件　[`joint_criterion`](../../PhilosophyLean/RelativityBooks.lean#L279)
+概念与条件　[`joint_criterion`](../../PhilosophyLean/RelativityBooks.lean#L283)
 
 在这个画廊模型中，各自开始、交替展开任意有限层都满足，恰当双方都看画，且都认出对方也看见自己在看。
 
@@ -1858,7 +1858,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4058
 
-例证　[`side_by_side`](../../PhilosophyLean/RelativityBooks.lean#L289)
+例证　[`side_by_side`](../../PhilosophyLean/RelativityBooks.lean#L293)
 
 双方都看同一幅画，仍可没有共同观看。
 
@@ -1870,7 +1870,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4101
 
-概念与条件　[`both_gazes`](../../PhilosophyLean/RelativityBooks.lean#L2413)
+概念与条件　[`both_gazes`](../../PhilosophyLean/RelativityBooks.lean#L2411)
 
 若各自观看由各自视线确定，对对方观看的识别又完全透明，共同观看恰当两道视线都还在画上。
 
@@ -1882,7 +1882,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4060
 
-例证　[`unchanged_field_changed_relation`](../../PhilosophyLean/RelativityBooks.lean#L2423)
+例证　[`unchanged_field_changed_relation`](../../PhilosophyLean/RelativityBooks.lean#L2421)
 
 能固定第一人的视线与一项视野记录，在两种视线配置中一次共同看画，一次没有。
 
@@ -1902,7 +1902,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4061
 
-例证　[`attention_and_company`](../../PhilosophyLean/RelativityBooks.lean#L2443)
+例证　[`attention_and_company`](../../PhilosophyLean/RelativityBooks.lean#L2441)
 
 可以有三种独自看落日的状态，都有经验而没把注意集中在自己身上。沉浸者不自伴，其余两种都自伴，只有其中一种还想有人相伴。
 
@@ -1914,7 +1914,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4062
 
-反例　[`valuation_needs_a_bridge`](../../PhilosophyLean/RelativityBooks.lean#L2457)
+反例　[`valuation_needs_a_bridge`](../../PhilosophyLean/RelativityBooks.lean#L2455)
 
 相伴必有相伴能力时，可让看重实际相伴和看重能力的评价在所列事例中完全相合。二者俱有者获肯定，俱无者不获肯定，到了有能力而未相伴的一格，两评价可以不同。
 
@@ -1926,7 +1926,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4063
 
-推论　[`capacity_and_use`](../../PhilosophyLean/RelativityBooks.lean#L5428)
+推论　[`capacity_and_use`](../../PhilosophyLean/RelativityBooks.lean#L5406)
 
 若结伴、自伴、保留机会都需要相应能力，以三者得一为目标的计划就都要求保有能力。反向对所有计划成立，恰当有能力总有三者之一。
 
@@ -1938,7 +1938,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4064
 
-概念与条件　[`distinguish_value`](../../PhilosophyLean/RelativityBooks.lean#L5441)
+概念与条件　[`distinguish_value`](../../PhilosophyLean/RelativityBooks.lean#L5419)
 
 若结伴和自伴都可判定，则在观察到的各例中有能力与三种用途之一等价，恰当其中有能力而既未结伴也未自伴者都仍有机会。
 
@@ -1950,7 +1950,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4065
 
-例证　[`solitary_evidence`](../../PhilosophyLean/RelativityBooks.lean#L5469)
+例证　[`solitary_evidence`](../../PhilosophyLean/RelativityBooks.lean#L5447)
 
 独处一例没有同伴却能自伴。除能力仍在而无从运用的一例外，有能力均等价于三项用途得一。但存在只求能力而未要求有用途的计划。
 
@@ -1970,7 +1970,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4066
 
-推论　[`sufficient_link`](../../PhilosophyLean/RelativityBooks.lean#L2481)
+推论　[`sufficient_link`](../../PhilosophyLean/RelativityBooks.lean#L2479)
 
 若适宜珍视人格的例子过半，且其中没有一例缺少可辨的道德区分，则有这种区分的例子也过半。
 
@@ -1982,7 +1982,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4067
 
-反例　[`frequency_not_necessity`](../../PhilosophyLean/RelativityBooks.lean#L2492)
+反例　[`frequency_not_necessity`](../../PhilosophyLean/RelativityBooks.lean#L2490)
 
 两份各四例的表里，都有三例适宜珍视人格，一份有道德区分的过半，另一份不过半。前一份仍有一例两项俱无。
 
@@ -1994,7 +1994,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4068
 
-概念与条件　[`remaining_cases`](../../PhilosophyLean/RelativityBooks.lean#L3789)
+概念与条件　[`remaining_cases`](../../PhilosophyLean/RelativityBooks.lean#L3787)
 
 若自由协调且有共同首选就都照此做，照共同首选做又保证有可辨道德，则一切情形各地都有可辨道德，等价于非自由者与自由却无共同首选者也全都具备。
 
@@ -2006,7 +2006,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4069
 
-反例　[`free_cases_insufficient`](../../PhilosophyLean/RelativityBooks.lean#L3810)
+反例　[`free_cases_insufficient`](../../PhilosophyLean/RelativityBooks.lean#L3808)
 
 在这张二值表中，真是共同首选。凡协调自由之处，若某项是共同首选，人人都照此行动。凡有共同首选且人人照此行动之处，就有可辨的道德。因此凡自由处都有可辨的道德，却并非每种情形各地都具备。
 
@@ -2026,7 +2026,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4070
 
-例证　[`interval_not_remote_state`](../../PhilosophyLean/RelativityBooks.lean#L2514)
+例证　[`interval_not_remote_state`](../../PhilosophyLean/RelativityBooks.lean#L2512)
 
 在只看评价时刻是否是所谈起点或终点的规则下，单说现在与单说远期彼此无涉，起于现在延至远期的事却同现在相关。
 
@@ -2038,7 +2038,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4071
 
-例证　[`simultaneous_not_alternating`](../../PhilosophyLean/RelativityBooks.lean#L2528)
+例证　[`simultaneous_not_alternating`](../../PhilosophyLean/RelativityBooks.lean#L2526)
 
 存在一段有过认真投入的历程，以及两种记录认出问题的方式。一种记录至少有一次认出，却从不与投入同时发生。另一种记录至少有一次认出与投入同时发生。
 
@@ -2058,7 +2058,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4072
 
-例证　[`two_kinds_of_baselessness`](../../PhilosophyLean/RelativityBooks.lean#L2553)
+例证　[`two_kinds_of_baselessness`](../../PhilosophyLean/RelativityBooks.lean#L2551)
 
 同是十个选项一概没有交出根据。一种情形下每项都没有欠下解释，另一种情形下每项都欠解释。
 
@@ -2070,7 +2070,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4073
 
-推论　[`stopping_without_a_gap`](../../PhilosophyLean/RelativityBooks.lean#L2546)
+推论　[`stopping_without_a_gap`](../../PhilosophyLean/RelativityBooks.lean#L2544)
 
 若凡要求给根据处皆已给出，而止点没有给出根据，则止点无此要求，处处都没有未满足的要求，但确有未给根据之项。
 
@@ -2082,7 +2082,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4074
 
-例证　[`particular_and_peculiar`](../../PhilosophyLean/RelativityBooks.lean#L2562)
+例证　[`particular_and_peculiar`](../../PhilosophyLean/RelativityBooks.lean#L2560)
 
 两项本来有别，粗看特征相同，细看可逐项分辨，却没有一个细分特征被判为古怪。
 
@@ -2102,7 +2102,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4075
 
-反例　[`family_need_not_supply_function`](../../PhilosophyLean/RelativityBooks.lean#L2577)
+反例　[`family_need_not_supply_function`](../../PhilosophyLean/RelativityBooks.lean#L2575)
 
 三种生活每两种都能找到共具的一项特征，却没有一项三者共具。
 
@@ -2114,7 +2114,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4076
 
-例证　[`progress_without_consensus`](../../PhilosophyLean/RelativityBooks.lean#L302)
+例证　[`progress_without_consensus`](../../PhilosophyLean/RelativityBooks.lean#L306)
 
 任一正阶段，两条路径都比各自开端多懂一些，两方逐项能懂的相同且都还可改进。征引在一方是敬佩理由，在另一方却不是。
 
@@ -2126,7 +2126,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4077
 
-反例　[`common_function_no_room`](../../PhilosophyLean/RelativityBooks.lean#L254)
+反例　[`common_function_no_room`](../../PhilosophyLean/RelativityBooks.lean#L258)
 
 两种视角可有不同的学问评价而所懂逐项相同，并且任何视角都不能再严格扩充其中任何一方。
 
@@ -2138,7 +2138,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4078
 
-概念与条件　[`progress_iff_room`](../../PhilosophyLean/RelativityBooks.lean#L2604)
+概念与条件　[`progress_iff_room`](../../PhilosophyLean/RelativityBooks.lean#L2602)
 
 若只要求保留学问评价、严格扩充所懂，则还有进步可能当且仅当有至少一项尚不懂。
 
@@ -2150,7 +2150,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4079
 
-反例　[`too_strong_a_starting_constraint`](../../PhilosophyLean/RelativityBooks.lean#L2613)
+反例　[`too_strong_a_starting_constraint`](../../PhilosophyLean/RelativityBooks.lean#L2611)
 
 可有视角尚有空缺，按上一条确能改进。但若要求新视角的一切资源在旧处都已可用，就没有一次合格改进。
 
@@ -2170,7 +2170,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4102
 
-概念与条件　[`belief_test`](../../PhilosophyLean/RelativityBooks.lean#L2627)
+概念与条件　[`belief_test`](../../PhilosophyLean/RelativityBooks.lean#L2625)
 
 相信还可进步，恰当仍视为可能的视角至少一个，并且每个都有尚不懂的事。
 
@@ -2182,7 +2182,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4080
 
-例证　[`room_and_belief_come_apart`](../../PhilosophyLean/RelativityBooks.lean#L2635)
+例证　[`room_and_belief_come_apart`](../../PhilosophyLean/RelativityBooks.lean#L2633)
 
 有一个仍可改进的实际起点和两套都含它的可能范围，第一套支持相信能进步，第二套不支持。另有一个已无改进余地的视角，第一套将它排除。
 
@@ -2194,7 +2194,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4081
 
-推论　[`seriousness_without_a_single_standard`](../../PhilosophyLean/RelativityBooks.lean#L2657)
+推论　[`seriousness_without_a_single_standard`](../../PhilosophyLean/RelativityBooks.lean#L2655)
 
 若相信进步可能就足以认真对待道德，则把两种同一正阶段视角当作尚可能者时，可以有这种认真。两者能懂的逐项相同，对征引的评价仍不同。
 
@@ -2206,7 +2206,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4082
 
-推论　[`stronger_belief`](../../PhilosophyLean/RelativityBooks.lean#L3845)
+推论　[`stronger_belief`](../../PhilosophyLean/RelativityBooks.lean#L3843)
 
 相信每个可能起点都有旧有理解可接上一项尚不懂的事，就相信还可进步。
 
@@ -2226,7 +2226,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4106
 
-辅助引理　[`last_known`](../../PhilosophyLean/RelativityBooks.lean#L3853)
+辅助引理　[`last_known`](../../PhilosophyLean/RelativityBooks.lean#L3851)
 
 恰已懂编号 0 到 n 的各项时，能从它走到新项的旧项恰是 n。
 
@@ -2238,7 +2238,7 @@ Coordinates(λ(x, y : Place) . x = y, localLanguage) ∧ ¬Coordinates(λ(x, x�
 
 ### 4107
 
-例证　[`possible_from_either`](../../PhilosophyLean/RelativityBooks.lean#L3869)
+例证　[`possible_from_either`](../../PhilosophyLean/RelativityBooks.lean#L3867)
 
 若尚可能一处只懂 0，另一处还懂 1，就可以相信总有着手处。
 
@@ -2250,7 +2250,7 @@ believesOpening(successive, twoStarts)
 
 ### 4083
 
-反例　[`belief_without_uniform_plan`](../../PhilosophyLean/RelativityBooks.lean#L3891)
+反例　[`belief_without_uniform_plan`](../../PhilosophyLean/RelativityBooks.lean#L3889)
 
 这两处都支持相信能改进，也都支持相信有着手处。若得到的线索完全一样，便没有能在两处都奏效的选点方案。
 
@@ -2262,7 +2262,7 @@ believesProgress(twoStarts) ∧ believesOpening(successive, twoStarts) ∧ ¬pla
 
 ### 4084
 
-概念与条件　[`plan_iff_distinguish`](../../PhilosophyLean/RelativityBooks.lean#L3878)
+概念与条件　[`plan_iff_distinguish`](../../PhilosophyLean/RelativityBooks.lean#L3876)
 
 线索可判等时，能凭它在这两个起点间选对出发项，恰当两处给出的线索有别。
 
@@ -2274,7 +2274,7 @@ believesProgress(twoStarts) ∧ believesOpening(successive, twoStarts) ∧ ¬pla
 
 ### 4085
 
-例证　[`undertake_or_defer`](../../PhilosophyLean/RelativityBooks.lean#L3915)
+例证　[`undertake_or_defer`](../../PhilosophyLean/RelativityBooks.lean#L3913)
 
 改取两种评价有别、都只懂 0 的视角。无论打算如何都有机会信念。对任一打算，构成这里所说的积极承担，当且仅当已决意从 0 入手。
 
@@ -2286,7 +2286,7 @@ believesProgress(twoStarts) ∧ believesOpening(successive, twoStarts) ∧ ¬pla
 
 ### 4086
 
-推论　[`compatibility_needs_less`](../../PhilosophyLean/RelativityBooks.lean#L3938)
+推论　[`compatibility_needs_less`](../../PhilosophyLean/RelativityBooks.lean#L3936)
 
 凡把上述承担视作足够认真的解释，都能给出一个认真且相信进步可能、仍容纳相反学问评价的事例。另有满足此充分条件的解释，不能从相信进步可能一概推出认真。
 

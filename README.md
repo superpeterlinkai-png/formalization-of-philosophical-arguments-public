@@ -55,7 +55,7 @@ The base edition covers 15 works in 17 Lean modules with 4,391 theorems. [*Philo
 
 [English manuscript](corpus/paper/Recoverability.pdf) · [LaTeX](corpus/paper/Recoverability.tex) · [Lean proofs](corpus/Recoverability.lean) · [Proof inventory](corpus/research.csv)
 
-In *Tractatus* 4.0141 a rule relates musical notation to a gramophone recording. We ask which parts of a transcription the rule fixes, and what evidence would identify the score used on a particular occasion. This paper asks which differences an observation must preserve to settle a given judgment. Two applications concern the direction of recognition in Hegel and the acquisition of a disposition in Velleman. The accompanying Lean module contains 37 declarations.
+In *Tractatus* 4.0141 Wittgenstein describes a rule linking a score, a symphony and a recording. The article develops a mathematical account of the information required to recover a specified judgment. It applies that account to the direction of recognition in Hegel and studies how a restriction on binary histories changes the information needed to detect onset. The accompanying Lean module contains 37 theorems.
 
 ## Research offshoot: Kant’s Three Critiques
 

@@ -136,9 +136,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C51 | [Self-reports and the acquisition of a disposition](texts/Corpus.md#c51) | Chapter 2, printed pp. 18–21, reconstructing a disposition | [`allSamples`](../corpus/PhilosophyLean/RelativityBooks.lean#L6415) |
-| C52 | [Two histories of shyness from the first observation](texts/Corpus.md#c52) | II, printed pp. 20–21, read with pp. 11 and 15 | [`stableHistories`](../corpus/PhilosophyLean/RelativityBooks.lean#L6444) |
-| C53 | [When the first and last observations suffice](texts/Corpus.md#c53) | Chapter 2, printed p. 21, completing the evidence | [`withinInterval`](../corpus/PhilosophyLean/RelativityBooks.lean#L6453) |
+| C51 | [Acting with an avatar](texts/Corpus.md#c51) | II, pp. 11–14 | [`actingWithAvatar`](../corpus/PhilosophyLean/RelativityBooks.lean#L6387) |
+| C52 | [Growing into the part](texts/Corpus.md#c52) | II, pp. 19–21 | [`growingIntoTheSuit`](../corpus/PhilosophyLean/RelativityBooks.lean#L6400) |
+| C53 | [One mind and two conceptions of self](texts/Corpus.md#c53) | II, p. 21 | [`selvesOfOneMind`](../corpus/PhilosophyLean/RelativityBooks.lean#L6413) |
 
 ## Weatherson · Knowledge: A Human Interest Story
 

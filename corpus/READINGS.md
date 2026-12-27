@@ -2,6 +2,8 @@
 
 Each entry starts with the problem in the text. The Chinese rendering states the premises and conclusion of the formula. The following note marks what the reconstruction assumes or leaves open. The source links lead to the edition or its catalogue entry.
 
+For C51–C53 the original assessment concerned an earlier set of sampling exercises. The [current readings](REVISIONS.md) use Velleman’s argument in chapter II.
+
 [How the translations were tested](SEMANTICS.md) · [Search all declarations](REVIEW.md)
 
 ## Kant · Critique of Pure Reason
@@ -834,51 +836,51 @@ Dot quotation is intended to let the illustrating expression travel with the tra
 
 ### C51
 
-[Chapter 2, printed pp. 18–21, reconstructing a disposition](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
+[II, pp. 11–14](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
 
-A jazz musician dressed as a banker risks being misunderstood when he says “bad.” Velleman links the need to be intelligible to a change in behaviour and eventually in the player’s dispositions. His analogy is growing into a suit. We test how much observation would settle whether a trait absent at the outset appeared at least once.
+The skilled player acts with the avatar. Beliefs and desires about the virtual world motivate the very intentions that directly control its movements. Velleman takes this relation to account for the player's first-person attribution of bodily action.
 
 ~~~text
-∀(obs : ℕ → Prop) . (∀(d, e : ℕ → 𝔹) . sameReport(obs, d, e) ⟶ developed(d) ⟶ developed(e)) ↔ (∀(n : ℕ) . obs(n))
+∀(I, A : 𝒰) (ownMotive : I → Prop) (directs : I → A → Prop) (withAvatar, bodilyAgency : A → Prop) . (∀(a : A) . withAvatar(a) ⟶ (∃(i : I) . ownMotive(i) ∧ directs(i,a))) ⟶ (∀(i : I) (a : A) . ownMotive(i) ⟶ directs(i,a) ⟶ bodilyAgency(a)) ⟶ (∀(a : A) . withAvatar(a) ⟶ bodilyAgency(a))
 ~~~
 
-**回译**　对任意观察时点集合，要让所有在观察点报告相同的历程都对性情是否从无到有给出相同答案，恰好需要观察每个时点。
+**回译**　若在所取的每次化身行动中，都有一项由玩家自己的信念和欲望促成的意向直接支配它，而这样的支配足以使动作具有身体行动中有关施事的特征，则所取的每次化身行动都具有这一特征。
 
-**范围**　这里假设报告准确反映该时点的性情，允许性情只在某一时刻出现。漏看起点或漏看后来那一次都可能改判。全称条件保证判明有无这种变化，未要求确定发生的日期。
+**范围**　这里取长时间使用同一化身、已经熟练的玩家。两处都指同一项意向。第二项前提采用第 14 页对身体行动的分析。
 
-[Lean · allSamples](PhilosophyLean/RelativityBooks.lean#L6415) · [indexAvowal](Passages.lean#L145)
+[Lean · actingWithAvatar](PhilosophyLean/RelativityBooks.lean#L6387)
 
 ### C52
 
-[II, printed pp. 20–21, read with pp. 11 and 15](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
+[II, pp. 19–21](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
 
-On p. 21 Velleman cites players who say they are shy in Second Life. He takes this avowal as bearing on the thoughts and feelings of the real mind animating the avatar. The two histories isolate a limit of what later reports can tell us about the acquisition of shyness.
+The musician in the suit gives Velleman his analogy for the acquisition of a trait. He transfers it to the player and takes first-person reports of shyness as confirmation. The inference rests on the analogy. Its conclusion records what he expects to follow.
 
 ~~~text
-∃(d, e : ℕ → 𝔹) . persists(d) ∧ persists(e) ∧ sameReport(λ(n : ℕ) . 0 < n, d, e) ∧ developed(d) ∧ ¬developed(e)
+∀(T : 𝒰) (fits, enacted, expectAcquisition, expectToGuide : T → Prop) . (∃(t : T) . fits(t) ∧ enacted(t)) ⟶ (∀(t : T) . fits(t) ⟶ enacted(t) ⟶ expectAcquisition(t)) ⟶ (∀(t : T) . expectAcquisition(t) ⟶ expectToGuide(t)) ⟶ (∃(t : T) . fits(t) ∧ enacted(t) ∧ expectAcquisition(t) ∧ expectToGuide(t))
 ~~~
 
-**回译**　存在两条性情一旦出现便持续的历程。在零时刻以后的每次观察上两者报告都相同，却只有前一条发生了从无到有的变化。
+**回译**　若有一种性情与化身的外表相称，且已在举止中表现出来，若据此可以预期玩家会养成相应性情，进而可以预期它会引导后来的行动，就有这样一种性情，与外表相称，见于举止，两项预期也都关乎它。
 
-**范围**　本例的两段经历都在第 1 个时点及以后有此性情。其中一段在起点已经有，另一段才获得。即使报告如实且性情一有便保持，漏掉起点仍不能判明性情是否后来才有。附证另把自述所指的身体列明。
+**范围**　第 21 页从乐手穿上西装说到玩家，原文用 should。第二项前提写入这个类比所许可的预期。后文玩家说自己害羞，维勒曼用这句话印证推断。这里没有把所有玩家都已养成相应性情写进结论。
 
-[Lean · stableHistories](PhilosophyLean/RelativityBooks.lean#L6444) · [indexAvowal](Passages.lean#L145)
+[Lean · growingIntoTheSuit](PhilosophyLean/RelativityBooks.lean#L6400)
 
 ### C53
 
-[Chapter 2, printed p. 21, completing the evidence](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
+[II, p. 21](<https://www.openbookpublishers.com/books/10.11647/obp.0086>)
 
-The endpoint test adds a persistence assumption to our account of observation. It can identify a change during an interval under that assumption. Explaining why living through an avatar might bring about the change requires the earlier argument about intelligibility.
+Velleman describes a hybrid of a fictional body and a real mind. This same mind conceives of the wholly real human being as well. Indexing a self-conception to the creature conceived makes the difference between the two conceptions explicit.
 
 ~~~text
-∀(d : ℕ → 𝔹) . persists(d) ⟶ (∀(n : ℕ) . d(0) = false ∧ (∃(k : ℕ) . k ≤ n ∧ d(k + 1) = true) ↔ d(0) = false ∧ d(n + 1) = true)
+∀(M, C, V : 𝒰) (mind : C → M) (ofCreature : V → C) (holds : M → V → Prop) (x, y : C) . x ≠ y ⟶ mind(x) = mind(y) ⟶ (∀(z : C) . z = x ∨ z = y ⟶ (∃(v : V) . holds(mind(z),v) ∧ ofCreature(v) = z)) ⟶ (∃(m : M) (v, w : V) . holds(m,v) ∧ holds(m,w) ∧ ofCreature(v) = x ∧ ofCreature(w) = y ∧ v ≠ w)
 ~~~
 
-**回译**　若性情一经出现便持续，从初始时刻缺少该性情到截止时刻以前或当时出现过它，等价于初始时刻没有而截止时刻有它。截止时刻取任意正整数。
+**回译**　若 x 与 y 是不同的生灵，同属一个心灵，这心灵对每一位都有以其为对象的自我构想，而每项构想都指向特定的一位，则有同一心灵持有相异的两项构想，分别关于 x 与 y。
 
-**范围**　时间起点是 0，截止点是 n＋1。任一较早时刻有此性情就会保持到截止点，反过来截止点本身就是所求见证。两端能判明这段期间有没有获得性情，尚不能据此归因于扮演化身。
+**范围**　x、y 在第 21 页分别指虚拟身体与真实心灵结合的生灵、生活在现实中的人。ofCreature 把每项构想的对象记为一个。两项构想即使所述性情相同，也能依对象区分。
 
-[Lean · withinInterval](PhilosophyLean/RelativityBooks.lean#L6453) · [indexAvowal](Passages.lean#L145)
+[Lean · selvesOfOneMind](PhilosophyLean/RelativityBooks.lean#L6413) · [indexAvowal](Passages.lean#L145)
 
 ## Weatherson · Knowledge: A Human Interest Story
 

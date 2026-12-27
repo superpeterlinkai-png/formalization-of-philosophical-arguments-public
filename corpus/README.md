@@ -16,7 +16,7 @@ Follow the [numbered propositions in the *Tractatus*](notes/Tractatus-lines.md) 
 
 [Read each passage alongside its formal test](READINGS.md) · [Additional Lean proofs](Passages.lean) · [Hegel](HEGEL.md) · [Kant](KANT.md) · [Frege, Russell, Wittgenstein and Carnap](LANGUAGE.md)
 
-Wittgenstein uses a score, a symphony and a groove to explain how a rule can relate signs of quite different kinds. A transcription may let a musician play the work. An editor who needs to identify the original manuscript faces a further question of provenance. The article develops this last question into a test of what information a record retains. Its applications concern the direction of recognition in Hegel and a player's history in Velleman.
+Wittgenstein uses musical notation, a symphony and a groove to illustrate the internal similarity of different forms of representation. The article studies how a specified judgment determines the information required for its recovery. It applies that analysis to the direction of recognition in Hegel. An independent mathematical example studies the effect of restricting a set of binary histories.
 
 The article **What a Record Leaves Open** develops one argument. The companion **Philosophical Arguments in Three Forms** presents 56 reconstructions from 15 works. It records a separate philosophical reading, a logical formula, a derivation, and a link to the Lean type for each case. Both are anonymous English manuscripts. They have not been peer reviewed.
 
@@ -32,7 +32,7 @@ The [ten chapters](chapters/README.md) extend the main corpus. Each comparison p
 
 The 46 supplementary proofs are checked separately, with explanations in the passage notes. The signature check compares all 4,391 archived type displays to the declarations in the imported Lean environment. It cannot establish whether an interpretation fits a passage.
 
-The example of two notations of the same music is [case 37](paper/Philosophical_Arguments_56.pdf). Its theorem is [oneWorkTwoSpellings](PhilosophyLean/LanguageConstruction.lean#L9621). Cases 13–15 and 51–53 provide the earlier models of recognition and virtual selves. The new results in [Recoverability.lean](Recoverability.lean) use the namespace `PhilosophyLean.Repair`.
+The example of two notations of the same music is [case 37](paper/Philosophical_Arguments_56.pdf). Its theorem is [oneWorkTwoSpellings](PhilosophyLean/LanguageConstruction.lean#L9621). Cases 13–15 concern recognition. [Cases 51–53](READINGS.md#c51) trace Velleman’s account of acting with an avatar, acquiring traits and conceiving of oneself. The new results in [Recoverability.lean](Recoverability.lean) use the namespace `PhilosophyLean.Repair`.
 
 | Part of the article | Lean identifiers |
 | --- | --- |
@@ -43,7 +43,7 @@ The example of two notations of the same music is [case 37](paper/Philosophical_
 | Proposition 5 | `Onset.restricted_least_iff`, `Onset.stable_loss`, `Onset.stable_baseline_least` |
 | Observation times | `Onset.unrestricted_iff`, `Onset.endpoints` |
 
-The scope of every result depends on its definitions. For example, the recognition relation is fixed within a decoding problem. The onset target tests initial absence followed by presence under the same virtual identity. The Lean proofs certify the conditional mathematical claims. Textual interpretation and the choice of examples remain open to criticism.
+The scope of every result depends on its definitions. For example, the recognition relation is fixed within a decoding problem. The onset target tests initial absence followed by presence in a binary sequence. The Lean proofs certify the conditional mathematical claims. Textual interpretation and the choice of examples remain open to criticism.
 
 ## Search without installing Lean
 
@@ -82,13 +82,13 @@ The second command builds the base library. The third re-elaborates the separate
 
 | Scope | Named theorems | No reported axioms | Only standard axioms used |
 | --- | ---: | ---: | ---: |
-| Base corpus, 17 modules | 4,391 | 2,645 | 1,746 |
+| Base corpus, 17 modules | 4,391 | 2,646 | 1,745 |
 | Article module, including helper results | 37 | 9 | 28 |
 | [Chapters](chapters/axioms.csv), including four related results | 507 | 374 | 133 |
 | [Companion proofs and readings](notes/COMPANION.md) | 1,219 | 517 | 702 |
 | [Essay proofs](systems/axioms.csv), including both tests for each of 35 alterations | 618 | 376 | 242 |
 
-These rows report individual audits. The 56 cases belong to the base count. Run `make verify` to include the separate passage, back-translation, replay, commentary, essay and link checks. The [Makefile](Makefile) gives each command. The Kant study has its own audit. [proofs.csv](proofs.csv) lists the standard axioms and project dependencies for each base theorem. Its 5,377 directed edges run from a theorem to the next named theorems reached through definitions and proof terms. [research.csv](research.csv) lists the paper module’s axioms separately. The checks reject proof placeholders, added axioms and disagreement with the committed inventories. The allowed standard axioms are `propext`, `Quot.sound` and `Classical.choice`. An absence of reported axioms is relative to the Lean kernel.
+These rows report individual audits. The 56 cases belong to the base count. Run `make verify` to include the separate passage, back-translation, replay, commentary, essay and link checks. The [Makefile](Makefile) gives each command. The Kant study has its own audit. [proofs.csv](proofs.csv) lists the standard axioms and project dependencies for each base theorem. Its 5,372 directed edges run from a theorem to the next named theorems reached through definitions and proof terms. [research.csv](research.csv) lists the paper module’s axioms separately. The checks reject proof placeholders, added axioms and disagreement with the committed inventories. The allowed standard axioms are `propext`, `Quot.sound` and `Classical.choice`. An absence of reported axioms is relative to the Lean kernel.
 
 ## Typeset the papers
 

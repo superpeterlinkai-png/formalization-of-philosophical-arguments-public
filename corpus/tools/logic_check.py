@@ -153,7 +153,7 @@ CONTROLS = {
     19: ("absorbed < extra", "absorbed ≤ extra"),
     35: ("e(s) = e(t) ⟶ m(s) = m(t)", "m(s) = m(t) ⟶ e(s) = e(t)"),
     38: ("ContentPart(p, q)", "ContentPart(q, p)"),
-    51: ("∀(n : ℕ) . obs(n)", "∃(n : ℕ) . obs(n)"),
+    51: ("withAvatar(a) ⟶ bodilyAgency(a)", "bodilyAgency(a) ⟶ withAvatar(a)"),
     55: ("m = 0", "m = 1")
 }
 

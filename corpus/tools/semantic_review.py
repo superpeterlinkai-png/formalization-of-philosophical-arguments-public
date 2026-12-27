@@ -12,6 +12,7 @@ from pathlib import Path
 
 from check_corpus import ROOT, declarations, require, run
 from logic_check import cases
+from revisions import revisions, check_reading
 
 def load(path):
     return json.loads((ROOT / path).read_text(encoding="utf8"))
@@ -23,13 +24,22 @@ def recount(notes, examples):
     require(len(items) == 56 and items.keys() == notes.keys() == examples.keys(), "Case inventory")
     for g in "AB":
         require(sorted(study["order"][g]) == sorted(items), "Presentation order " + g)
+    numbered = {f"C{r['case']:02}": f"{i:04}" for i,(r,_) in enumerate(cases(),1) if r["case"]}
+    require(numbered.keys() == items.keys(), "Case to numbered reading crosswalk")
+    changes = revisions()
     originals, controls, shared = [], [], []
     all_match, changed, counts = [], [], Counter()
     for key, item in items.items():
         initial, edit = item["baseline"], item["edit"]
         live = item.get("revision", {}).get("text", initial)
-        require(notes[key]["back_translation"] == live and live.strip(), "Unrecorded revision " + key)
-        require(item["formula"] == examples[key]["formula"], "Changed review target " + key)
+        number = numbered[key]
+        check_reading(number, item["formula"], examples[key]["formula"], examples[key]["name"])
+        if number in changes:
+            record = changes[number]
+            require((record["case_id"],record["prior_back"],record["case_back"]) ==
+                    (key,live,notes[key]["back_translation"]), "Revised case " + key)
+        else:
+            require(notes[key]["back_translation"] == live and live.strip(), "Unrecorded revision " + key)
         if "revision" in item:
             require(item["revision"]["reason"].strip() and initial != live, key)
             changed.append(key)
@@ -74,6 +84,7 @@ def guide(notes, examples):
             links[name] = f"[{short}]({file}#L{n})"
     text = ["# Reading the 56 cases in context", "",
             "Each entry starts with the problem in the text. The Chinese rendering states the premises and conclusion of the formula. The following note marks what the reconstruction assumes or leaves open. The source links lead to the edition or its catalogue entry.", "",
+            "For C51–C53 the original assessment concerned an earlier set of sampling exercises. The [current readings](REVISIONS.md) use Velleman’s argument in chapter II.", "",
             "[How the translations were tested](SEMANTICS.md) · [Search all declarations](REVIEW.md)", ""]
     works = {}
     with (ROOT / "paper/cases.csv").open(encoding="utf-8-sig", newline="") as f:

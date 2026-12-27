@@ -3976,7 +3976,7 @@ import PhilosophyLean
 
 -- RelativityBooks
 #print axioms PhilosophyLean.Velleman.unimagined_option
-#print axioms PhilosophyLean.Velleman.rigid_reply_fails
+#print axioms PhilosophyLean.Velleman.intelligibleSpam
 #print axioms PhilosophyLean.Velleman.public_distinctions
 #print axioms PhilosophyLean.Velleman.standard_in_plan
 #print axioms PhilosophyLean.Velleman.shared_aim_distinct_specs
@@ -4036,8 +4036,8 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Weatherson.both_at_centre
 #print axioms PhilosophyLean.Velleman.extrinsic_motives_insufficient
 #print axioms PhilosophyLean.Velleman.shared_theme_without_clash
-#print axioms PhilosophyLean.Velleman.replay_and_stipulation
-#print axioms PhilosophyLean.Velleman.replies_do_not_identify_minds
+#print axioms PhilosophyLean.Velleman.woundNeedsSettlement
+#print axioms PhilosophyLean.Velleman.deliberationOnScreen
 #print axioms PhilosophyLean.Velleman.ordinary_attitudes_align
 #print axioms PhilosophyLean.Velleman.opposite_defaults_interpretable
 #print axioms PhilosophyLean.Velleman.rival_orders_agree_observationally
@@ -4116,9 +4116,9 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Velleman.Doables.indifference_test
 #print axioms PhilosophyLean.Velleman.Doables.broome_cycle
 #print axioms PhilosophyLean.Velleman.Doables.understanding_and_local_dispute
-#print axioms PhilosophyLean.Velleman.Sociality.agent_in_plan
-#print axioms PhilosophyLean.Velleman.Sociality.alternatives_under_deterministic_response
-#print axioms PhilosophyLean.Velleman.Sociality.prompt_response_does_not_settle_reflexivity
+#print axioms PhilosophyLean.Velleman.Sociality.hangingTogether
+#print axioms PhilosophyLean.Velleman.Sociality.planGuidesFuture
+#print axioms PhilosophyLean.Velleman.Sociality.tellingRecognised
 #print axioms PhilosophyLean.Velleman.Sociality.all_depths
 #print axioms PhilosophyLean.Velleman.Sociality.pair_information
 #print axioms PhilosophyLean.Velleman.Sociality.no_fixed_cutoff
@@ -4298,10 +4298,10 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Weatherson.Power.ascriberAndActor
 #print axioms PhilosophyLean.Weatherson.Power.iterativeLoss
 #print axioms PhilosophyLean.Weatherson.Power.dutyAndKnowledge
-#print axioms PhilosophyLean.Velleman.Agency.carries_holder
-#print axioms PhilosophyLean.Velleman.Agency.assignment_test
-#print axioms PhilosophyLean.Velleman.Agency.two_portraits
-#print axioms PhilosophyLean.Velleman.Agency.response_and_disclosure
+#print axioms PhilosophyLean.Velleman.Agency.lookingAroundCorner
+#print axioms PhilosophyLean.Velleman.Agency.skilledManipulation
+#print axioms PhilosophyLean.Velleman.Agency.firstPersonReference
+#print axioms PhilosophyLean.Velleman.Agency.adaptingWhatIsSaid
 #print axioms PhilosophyLean.Velleman.Agency.unique_reason_extension
 #print axioms PhilosophyLean.Velleman.Agency.transfer_kind
 #print axioms PhilosophyLean.Velleman.Agency.one_kind_two_extensions
@@ -4392,9 +4392,9 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Weatherson.Restaurant.weakInsteadOfStrict
 #print axioms PhilosophyLean.Weatherson.Restaurant.redDoesNotSettle
 #print axioms PhilosophyLean.Weatherson.Restaurant.licenseNeeded
-#print axioms PhilosophyLean.Velleman.Agency.History.allSamples
-#print axioms PhilosophyLean.Velleman.Agency.History.stableHistories
-#print axioms PhilosophyLean.Velleman.Agency.History.withinInterval
+#print axioms PhilosophyLean.Velleman.Agency.VirtualSelves.actingWithAvatar
+#print axioms PhilosophyLean.Velleman.Agency.VirtualSelves.growingIntoTheSuit
+#print axioms PhilosophyLean.Velleman.Agency.VirtualSelves.selvesOfOneMind
 #print axioms PhilosophyLean.Weatherson.Games.Belief.everyOrder
 #print axioms PhilosophyLean.Weatherson.Games.Belief.swap
 #print axioms PhilosophyLean.Weatherson.Games.Belief.strictness

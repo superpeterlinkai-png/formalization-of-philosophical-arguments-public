@@ -468,7 +468,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V24
 
-`SystemPractice.Perspective.fromNamedFact`　[维勒曼正文第 323 行](Velleman.md#L323) · [Lean 声明与证明](../systems/Practice.lean#L101)
+`SystemPractice.Perspective.fromNamedFact`　[维勒曼正文第 331 行](Velleman.md#L331) · [Lean 声明与证明](../systems/Practice.lean#L101)
 
 给定一个指明的人与时刻，以及听者认为自己可能所在的各个人与时刻。对任意性质，若它在指明处成立就能推出它在每个可能处成立，这一条件等价于每个可能处都等于指明处。
 
@@ -488,7 +488,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V25
 
-`SystemPractice.Perspective.conditionalShelter`　[维勒曼正文第 325 行](Velleman.md#L325) · [Lean 声明与证明](../systems/Practice.lean#L114)
+`SystemPractice.Perspective.conditionalShelter`　[维勒曼正文第 333 行](Velleman.md#L333) · [Lean 声明与证明](../systems/Practice.lean#L114)
 
 设行动者不属于所说的共同体，且至少有一种做法没有搭建所说的住处。每种做法都满足「若属该共同体，就搭建」。有的做法满足这句话而没有搭建。因而不能对每种做法都从这句话推出已经搭建。
 

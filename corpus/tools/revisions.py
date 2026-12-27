@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "a74f5653ecfc86645351cf09e4b826ade0f47ed388395a51214642acfa2ce4f4", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "3df83e844be8fd5f56cdca1cbecffe05c8278b0081a9bc349e63a0926c64f49e", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -87,6 +87,10 @@ def report():
            "旧版把实践分歧定义成对两项行动的相反排序，另用调换标签的算例评判作者。"
            "这给原书增加了条件。本次重写相关命题，另按第 49、69、73、77–80 页重读举止的解读、"
            "行动的发明、指路与搭建住处。本书两条附证改写了论题。下表所列页码按原书，PDF 序号加 13。", "",
+           "[第二章](READINGS.md#c51)从学生说自己走到教授面前谈起。玩家自己的信念和欲望促成意向，"
+           "意向直接支配化身的动作。第 21 页从乐手穿西装的类比推想性情的养成，接着援引玩家的自述。"
+           "C51 至 C53 现依次重建这层行动关系、类比所得的预期和同一心灵的两种自我构想。"
+           "原来的时点取样只在[独立的数学分析](Recoverability.lean)中使用。", "",
            "[第 69 页的校记](notes/Inquiry.md)另有三处重写。原书接连写了目光停留、看出对方的反应和"
            "对方可能流露过想引人注意的样子。现据此说明注视的方向、注意的时间和解读的条件。", "",
            "## 笛卡尔的著作和通信", "",

@@ -16,7 +16,7 @@ A formal reconstruction can preserve the validity of an inference while leaving 
 \section*{The relation between the three forms}
 Kant asks how representations that occur in different episodes of empirical consciousness can belong to one experience. At A117 he relates each episode to one original apperception. For this reason case 1 uses a single subject throughout. The order of the quantifiers marks a decision already taken when interpreting the passage. The inference in the case starts with this decision in place.
 
-In the musical example of case 35, the text gives us a musician reading a score according to a rule. Our later example asks an editor to identify a particular manuscript. The editor needs evidence that a transcription for performance may omit. In the cases that follow, such changes of question are identified where they enter the construction.
+In case 52 Velleman draws an analogy between wearing a suit and acting with an avatar. The formula distinguishes a trait expressed in conduct from one the player may be expected to acquire. A premise identifies where the analogy enters the inference. The deduction then preserves the scope of the expectation.
 
 The register gives the elaborated theorem types with abbreviated namespaces. The displays translate these types into a typed logical notation. Lowercase variables, functions and relations have local domains. Arbitrary parameters may be left implicit. Predicates can themselves be quantified over. A quantifier binds the formula immediately following it, with parentheses or brackets marking any wider scope. Successive hypotheses are often gathered into a conjunction by the equivalence
 \[
@@ -885,58 +885,58 @@ The construction uses $E(v,t)\leftrightarrow v=h_t$ and $A(u,v)\leftrightarrow v
 The finer model labels each role by the word type itself. An independent criterion of function still has to come from linguistic practice.
 
 \work{Velleman}{Foundations for Moral Relativism}
-In “Virtual Selves” a fictional body can be animated by a real mind. A player has reasons to behave intelligibly to others. Velleman considers how living under such a description may shape the person who sustains it.
+The first page of “Virtual Selves” reports how a student describes walking up to the professor after class. The student remained seated at a computer. The encounter took place in Second Life. The first-person report sets Velleman on a path from the means of acting to the character of the agent. His account concerns a player deeply involved in a graphical world with a continuing avatar (p.~7, n.~3).
 
-\claim{51}{Self-reports and the acquisition of a disposition}{Chapter 2, printed pp. 18–21, reconstructing a disposition.}
-Velleman follows a player from a need to be intelligible to others to conduct suited to the avatar and eventually to traits the player avows. His analogy is someone growing into a suit. We ask an additional evidential question about dating the change from reports.
+\claim{51}{Acting with an avatar}{II, pp. 11–14.}
+Curiosity about a place in the virtual world can be the player’s own. To look around a corner the player has to turn the avatar. With practice the motions of the hand cease to occupy the explicit content of the intention. The player still makes these motions, just as a practiced typist still moves individual fingers. The avatar comes to serve as a proxy for the body as a whole.
 
-A player reports feeling shy in a game. Even accurate reports leave room for two uncertainties. The player may have been shy from the beginning. Shyness may also have arisen and subsided during an unreported interval. If dispositions can fluctuate freely, any missing time can hide the difference between two histories.
-
-Time ranges over the natural numbers. Time $0$ is the baseline. It may itself be observed. Histories $d$ and $e$ track shyness under one virtual identity, with $1$ for shy and $0$ otherwise. The predicate $O(n)$ marks a reliable self-report. The condition $G(d)\equiv d(0)=0\land\exists k\,(d(k+1)=1)$ describes an onset.
-
+Let $I$ range over intentions, $A$ over movements. Write $M(i)$ for motivation by the player’s beliefs and desires, $D(i,a)$ for direct control of $a$ by $i$, $V(a)$ for a movement with the avatar in the skilled activity in question and $B(a)$ for possession of the features relevant to bodily agency. The second premise takes up Velleman’s account of these features on p.~14.
 \begin{equation}
 \begin{aligned}
-&\forall O\,\Bigl[\bigl(\forall d\,\forall e\,\bigl(\bigl(\bigl(\forall n\,\bigl(O(n)\longrightarrow d(n)=e(n)\bigr)\bigr)\land G(d)\bigr)\longrightarrow G(e)\bigr)\bigr) \\
-&\hspace{2.52em}{}\leftrightarrow \forall n\,O(n)\Bigr]
+ &\forall a\bigl(V(a)\to\exists i\,(M(i)\land D(i,a))\bigr)\\
+ &\quad\to \bigl[\forall i\,\forall a\,(M(i)\to D(i,a)\to B(a))\bigr]
+ \to \forall a\,(V(a)\to B(a)).
 \end{aligned}
 \end{equation}
 \begin{proof}
-Suppose the left side holds. If $O(0)$ fails, consider a history $d$ beginning at $0$ and staying at $1$ thereafter, and a history $e$ constantly equal to $1$. They agree wherever observed, yet $G(d)$ and $\neg G(e)$ hold. If a positive time $k+1$ is missing, a history $d$ equal to $1$ only at $k+1$ agrees wherever observed with a history $e$ constantly equal to $0$. Again the reports match while the onset judgments differ. Either gap contradicts the left side. Every time must therefore be observed. Conversely, if $\forall n\,O(n)$, agreement on observed times gives pointwise equality. Function extensionality yields $d=e$, so $G(d)$ implies $G(e)$ by substitution.
+Fix a movement satisfying $V$. The first premise supplies an intention $i$ motivated by the player’s own attitudes and directly controlling this movement. Instantiate the second premise with this same intention and movement. The two properties of $i$ give $B(a)$.
 \end{proof}
-The criterion must work for all possible histories. Particular cases may need far less evidence. A known baseline and one later report can suffice for a positive finding.
+Direct control here concerns the player’s intentions. The need for a keyboard or mouse remains. In attributing the bodily act to the player Velleman can therefore describe a real relation to a fictional body.
 
-\claim{52}{Two histories of shyness from the first observation}{II, printed pp. 20–21, read with pp. 11 and 15.}
-On page 21 the first-person avowal bears on whose thoughts and feelings animate a fictional body. The time at which shyness arose is our further question. The model stipulates that later reports track the trait reliably.
+\claim{52}{Growing into the part}{II, pp. 19–21.}
+Velleman places the conduct of players in the context of conversation. A reply indicates how the last message was received. What the interlocutor says next makes allowance for that interpretation. In face-to-face conversation the same words can be understood differently in light of how the speaker looks. Velleman’s example is the use of the jazz idiom “bad” by a musician dressed as a banker. There is a practical reason to bring appearance and conduct into accord.
 
-The same player’s reports support two histories. The player may just have become shy in this role or may have been shy before anyone began listening. Even if shyness persists forever once acquired and every subsequent moment is recorded, the histories remain indistinguishable.
-
-Histories $d$ and $e$ map natural numbers to $\{0,1\}$. The value $1$ means shy under the virtual identity. The condition $P(d)\equiv\forall i\,\forall j\,((i\le j\land d(i)=1)\longrightarrow d(j)=1)$ states persistence. The condition $G(d)\equiv d(0)=0\land\exists k\,(d(k+1)=1)$ states onset.
-
-\begin{equation}
-\exists d\,\exists e\,\Bigl[P(d)\land P(e)\land \bigl(\forall n\,\bigl(n>0\longrightarrow d(n)=e(n)\bigr)\bigr)\land G(d)\land \neg G(e)\Bigr]
-\end{equation}
-\begin{proof}
-In the first history, $d(n)=1$ exactly when $n>0$. In the second, $e(n)=1$ at every time. If $d(i)=1$ and $i\le j$, then $0<i\le j$, so $d(j)=1$. The constant history $e$ also satisfies persistence. At every positive time both histories return $1$. All subsequent reports agree. Since $d(0)=0$ and $d(1)=1$, $G(d)$ holds. Since $e(0)=1$, the first conjunct of $G(e)$ fails.
-\end{proof}
-The comparison concerns one identity. It leaves open the player’s disposition outside the game and whether playing caused a change.
-
-\claim{53}{When the first and last observations suffice}{Chapter 2, printed p. 21, completing the evidence.}
-The endpoint test adds a persistence assumption to our account of observation. It can identify a change during an interval under that assumption. Explaining why living through an avatar might bring about the change requires the earlier argument about intelligibility.
-
-A player who begins without shyness and ends the interval shy must have changed during it. Suppose instead the player is shy at neither endpoint. If shyness persists once acquired, the lack of shyness at the endpoint rules out any earlier episode in the interval.
-
-A history $d$ maps natural numbers to $\{0,1\}$, with $1$ for shyness. Persistence $P(d)$ means $\forall i\,\forall j\,((i\le j\land d(i)=1)\longrightarrow d(j)=1)$. The observation interval runs from $0$ through $n+1$. Both $k$ and $n$ are natural numbers.
-
+Velleman then observes that the musician can grow into the suit. He transfers this observation to the player wearing an avatar. Let $F(t)$ say that a trait suits the avatar’s appearance and $E(t)$ that it is expressed in conduct. Write $A(t)$ and $G(t)$ for the expectations that the player will acquire it and that the trait will guide subsequent action with the avatar.
 \begin{equation}
 \begin{aligned}
-&\forall d\,\Bigl[P(d)\longrightarrow \forall n\,\bigl(\bigl(d(0)=0\land \exists k\,\bigl(k\le n\land d(k+1)=1\bigr)\bigr) \\
-&\hspace{3.78em}{}\leftrightarrow \bigl(d(0)=0\land d(n+1)=1\bigr)\bigr)\Bigr]
+ &\exists t\,(F(t)\land E(t))\\
+ &\quad\to \bigl[\forall t\,(F(t)\to E(t)\to A(t))\bigr]
+ \to \bigl[\forall t\,(A(t)\to G(t))\bigr]\\
+ &\quad\to \exists t\,(F(t)\land E(t)\land A(t)\land G(t)).
 \end{aligned}
 \end{equation}
 \begin{proof}
-Under $P(d)$, the left side gives $d(0)=0$ and a witness $k$ with $k\le n$ and $d(k+1)=1$. From $k\le n$ it follows that $k+1\le n+1$. Persistence at these two times gives $d(n+1)=1$. Conversely, the right side gives $d(0)=0$, and $k=n$ supplies the required witness since $n\le n$ and $d(n+1)=1$.
+Choose the trait of the first premise. Its fit and its expression give $A(t)$ by the second premise. The third gives $G(t)$. The same trait witnesses all four conjuncts.
 \end{proof}
-Persistence carries an intermediate occurrence to the endpoint. A difference between the endpoints already establishes change without persistence. The endpoints alone cannot explain its cause.
+The second premise carries the analogy for the traits considered here. The conclusion retains the force of Velleman’s “should” on p.~21. His next sentence presents the way players speak about their traits as confirmation.
+
+\claim{53}{One mind and two conceptions of self}{II, p. 21.}
+The player who says “In Second Life, I am a nebbish and I am shy” describes a character whose feelings are available to the player by introspection. Velleman calls this creature a hybrid. A real mind animates its fictional body. The same mind also has a conception of the human being living outside the game.
+
+Let $x$ and $y$ be the two creatures, $m$ assign each its mind and $H(k,v)$ say that mind $k$ holds conception $v$. The function $c$ specifies the creature conceived under $v$. Using a function here makes explicit that a conception is individuated at least in part by the creature it concerns.
+\begin{equation}
+\begin{aligned}
+ &x\ne y\to m(x)=m(y)\\
+ &\quad\to \bigl[\forall z\,((z=x\lor z=y)\to
+ \exists v\,(H(m(z),v)\land c(v)=z))\bigr]\\
+ &\quad\to \exists k\,\exists v\,\exists w\,
+ (H(k,v)\land H(k,w)\land c(v)=x\land c(w)=y\land v\ne w).
+\end{aligned}
+\end{equation}
+\begin{proof}
+Take a conception $v$ of $x$ and a conception $w$ of $y$. Both are held by $m(x)$ since $m(x)=m(y)$. Equality of the conceptions would give $x=c(v)=c(w)=y$, contrary to the first premise.
+\end{proof}
+The distinction survives even where the two descriptions attribute matching traits. The argument uses the objects of the self-conceptions. It requires no difference between degrees of shyness inside and outside the game.
 
 \work{Weatherson}{Knowledge: A Human Interest Story}
 An inference over a short distance may yield a claim from which a further inference of the same length would seem available. Iterating the rule reveals the difference between accepting the conclusion and changing the evidential starting point.
@@ -1352,25 +1352,25 @@ PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histori
 ∃ actual A B, (∀ (t : Bool), ¬actual none t) ∧ (∀ (v : Option Bool), A none v → B none v) ∧ (distributed (virtualAt A actual none) (fun x => ()) true fun t => t = true) ∧ (¬distributed (virtualAt B actual none) (fun x => ()) true fun t => t = true) ∧ distributed (virtualAt B actual none) id true fun t => t = true\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:51]{\textbf{51.}}\quad\textit{Self-reports and the acquisition of a disposition}\phantomsection\label{type:51}\par}
-{\footnotesize RelativityBooks.lean, line 6415\par}
+{\small\hyperref[case:51]{\textbf{51.}}\quad\textit{Acting with an avatar}\phantomsection\label{type:51}\par}
+{\footnotesize RelativityBooks.lean, line 6387\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}History.\allowbreak{}allSamples\par\smallskip
-∀ (obs : Nat → Prop), (∀ (d e : Nat → Bool), sameReport obs d e → developed d → developed e) ↔ ∀ (n : Nat), obs n\par}
+PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}VirtualSelves.\allowbreak{}actingWithAvatar\par\smallskip
+∀ (I A : Type) (ownMotive : I → Prop) (directs : I → A → Prop) (withAvatar bodilyAgency : A → Prop), (∀ (a : A), withAvatar a → ∃ i, ownMotive i ∧ directs i a) → (∀ (i : I) (a : A), ownMotive i → directs i a → bodilyAgency a) → ∀ (a : A), withAvatar a → bodilyAgency a\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:52]{\textbf{52.}}\quad\textit{Two histories of shyness from the first observation}\phantomsection\label{type:52}\par}
-{\footnotesize RelativityBooks.lean, line 6444\par}
+{\small\hyperref[case:52]{\textbf{52.}}\quad\textit{Growing into the part}\phantomsection\label{type:52}\par}
+{\footnotesize RelativityBooks.lean, line 6400\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}History.\allowbreak{}stableHistories\par\smallskip
-∃ d e, persists d ∧ persists e ∧ sameReport (fun n => 0 < n) d e ∧ developed d ∧ ¬developed e\par}
+PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}VirtualSelves.\allowbreak{}growingIntoTheSuit\par\smallskip
+∀ (T : Type) (fits enacted expectAcquisition expectToGuide : T → Prop), (∃ t, fits t ∧ enacted t) → (∀ (t : T), fits t → enacted t → expectAcquisition t) → (∀ (t : T), expectAcquisition t → expectToGuide t) → ∃ t, fits t ∧ enacted t ∧ expectAcquisition t ∧ expectToGuide t\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:53]{\textbf{53.}}\quad\textit{When the first and last observations suffice}\phantomsection\label{type:53}\par}
-{\footnotesize RelativityBooks.lean, line 6453\par}
+{\small\hyperref[case:53]{\textbf{53.}}\quad\textit{One mind and two conceptions of self}\phantomsection\label{type:53}\par}
+{\footnotesize RelativityBooks.lean, line 6413\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}History.\allowbreak{}withinInterval\par\smallskip
-∀ (d : Nat → Bool), persists d → ∀ (n : Nat), (d 0 = false ∧ ∃ k, k ≤ n ∧ d (k + 1) = true) ↔ d 0 = false ∧ d (n + 1) = true\par}
+PhilosophyLean.\allowbreak{}Velleman.\allowbreak{}Agency.\allowbreak{}VirtualSelves.\allowbreak{}selvesOfOneMind\par\smallskip
+∀ (M C V : Type) (mind : C → M) (ofCreature : V → C) (holds : M → V → Prop) (x y : C), x ≠ y → mind x = mind y → (∀ (z : C), z = x ∨ z = y → ∃ v, holds (mind z) v ∧ ofCreature v = z) → ∃ m v w, holds m v ∧ holds m w ∧ ofCreature v = x ∧ ofCreature w = y ∧ v ≠ w\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:54]{\textbf{54.}}\quad\textit{From three miles to five in two extrapolations}\phantomsection\label{type:54}\par}

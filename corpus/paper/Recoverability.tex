@@ -11,23 +11,21 @@
 \begin{document}
 \articleheading{What a Record Leaves Open}{Recoverability and the Interpretation of Philosophical Arguments}
 \begin{abstract}
-A musician can identify a symphony from a record while remaining unable to recover a particular score. Starting from Wittgenstein’s discussion of projection, this article asks which differences a philosophical reconstruction must retain to settle a specified judgment. The information order on observations distinguishes a sufficient addition to a record from one that introduces exactly the distinctions the judgment requires. Two applications reveal why that distinction matters for interpretation. In a model of recognition drawn from Hegel, recording which participant is the putative recognizer can be redundant for a fixed relation, yet preserving the order of the participants becomes necessary if the record must support every interpretation of the relation. In a historical test we add to Velleman’s account of virtual selves, even accurate later avowals of shyness can leave open whether a player acquired the disposition after a specified baseline. A report at baseline adds exactly the required distinctions unless the model admits both permanent absence and presence at baseline alone. The proofs in Lean 4 isolate how the choice of judgment, the range of interpretations and assumptions about possible histories separately affect the evidence required.
-\keywords{formalization, information order, recognition, avowal, Lean 4}
+Wittgenstein’s discussion of musical notation describes a rule linking a score, a symphony and a recording. We study formally how the choice of what to recover affects the information required of a record. For a specified judgment, a least sufficient addition preserves exactly the further distinctions required to recover its truth value. In an application to the direction of recognition in Hegel, the order of the participants may be redundant for a particular relation. The result changes if the same record is to support every relation. A separate mathematical example concerns samples of a binary history. Adding the initial value to the remaining samples is least for detecting onset exactly when the domain excludes at least one of two particular histories. The proofs in Lean 4 isolate the roles played by the judgment, the range of interpretations and the domain.
+\keywords{formalization, information order, recognition, sampling, Lean 4}
 \end{abstract}
 
 \section{From a recording to a score}\label{music}
 
-At 4.0141 Wittgenstein explains the internal similarity of apparently dissimilar forms through a general rule. A musician can read a symphony from a score. From a groove one can derive the symphony and, using the rule, a score again. Consider a further task an editor might set.
+In Wittgenstein’s \emph{Tractatus} 4.013, the apparent irregularities of musical notation, including sharps and flats, exemplify a way of depicting. At 4.014 the gramophone record, musical thought, score and sound waves are said to have a logical structure in common. At 4.0141 Wittgenstein moves from a structure shared by these items to a rule for moving between them. The German phrase \emph{wieder die Partitur ableiten} makes the return to notation especially salient. Ogden renders the crucial verb as “construct” (Wittgenstein 1922, 4.0141). The proposition closes with a translation in the direction from musical notation to the record.
 
-A musician hears enough of a recording to write down a score from which the piece can be played again. An editor asks which of two surviving scores the performers used. The musician may have succeeded completely at the first task and have no grounds for choosing between the manuscripts. To describe both tasks as recovering the score is to leave unsettled which differences between scores matter.
+At 4.015 Wittgenstein grounds the possibility of similes and linguistic imagery in the logic of representation. On this reading, a rule for recovering an admissible representation of the music already serves his account. The history of which inscription was used for a given performance plays no part in that argument.
 
-The ambiguity bears on the sequence of claims in Wittgenstein’s \emph{Tractatus}. At 4.013 the apparent irregularities of musical notation, including sharps and flats, exemplify a way of depicting. At 4.014 the gramophone record, musical thought, score and sound waves are said to have a logical structure in common. At 4.0141 Wittgenstein moves from a structure shared by these items to a rule for moving between them. The German phrase \emph{wieder die Partitur ableiten} makes the return to notation especially salient. Ogden renders the crucial verb as “construct” (Wittgenstein 1922, 4.0141). The proposition closes with a translation in the direction from musical notation to the record.
-
-There are at least three possible standards of success. A listener may identify the work. A musician may produce a score licensed by a convention for representing it. An editor may recover the particular notation used on an occasion. The second task requires a way to produce an admissible inscription, the third a way to discriminate among competing admissible inscriptions. The grammatical definiteness of \emph{die Partitur} by itself hardly decides which standard governs projection. At 4.015 Wittgenstein grounds the possibility of similes and linguistic imagery in the logic of representation. This emphasis gives a rule for representing the music a role even where the provenance of an inscription would be irrelevant.
+We use a mathematical model of the projection to specify three possible outputs of a decoder. They are the work, a score licensed by a convention for representing the work and the exact notation used on a given occasion. This last specification introduces a requirement of provenance into the model. The distinction lets us measure the added information it would require.
 
 An elementary model separates these readings. Let $x=(u,v)$, where $u$ identifies a work and $v$ one of two permissible spellings. Write $D(x)=u$ for the recorded information, $M(x)=u$ for the work and $P(x)=(u,v)$ for the exact notation. The function $u\mapsto(u,0)$ always produces a score of the right work. It fails to return the score actually used whenever $v=1$. No function of $D$ alone returns the original notation on \emph{all} instances, since $(u,0)$ and $(u,1)$ agree in $D$ and disagree in $P$. Nothing about the acoustic equivalence of particular notational variants is assumed beyond the construction of this example.
 
-This gives an interpretive test. A proposed reading may require distinctions that a passage gives no reason to preserve. Strengthening its formal representation until a desired conclusion follows can then disguise the very question raised by the text. The issue becomes especially sharp when a natural further observation would be sufficient. Exactly how much of what that observation tells us is doing work in the argument?
+For each target we can compare supplements that make recovery possible. Some of them separate instances that agree on both the original record and the target. The next section describes a way of removing this surplus information.
 
 \section{The information required by a judgment}\label{information}
 
@@ -128,29 +126,25 @@ A pair of names alone cannot tell us whether recognition actually takes place. T
 
 Which reinterpretations ought the record to support? The proof uses a relation true of just one ordered pair. It would be extravagant to ascribe every such relation to Hegel. For a restricted class of readings the exact requirement is local. Preserve a reversal whenever at least one reading in the class answers its two directions differently. This follows by applying the separation condition of Proposition~\ref{exact} to each reading. Taking all relations in Proposition~\ref{uniform} gives the limiting case. Hegel’s transition warrants attention to the direction of an unequal relation without committing him to that unrestricted class.
 
-\section{A disposition and its history}\label{virtual}
+\section{The initial sample of a binary history}\label{samples}
 
-In “Virtual Selves,” Velleman distinguishes attitudes held in virtual play from attitudes attributed to a fictional character (2015, 11). A player’s virtual body can be fictional while the mind animating it belongs to the player (15, 21). On pages 19–20, the practical pressure to present a coherent character arises from the need to be understood by others. Someone whose appearance and conduct convey incompatible expectations risks being misunderstood.
-
-The next step has a temporal structure. A musician dressed like a banker may begin to behave like one and eventually to feel and think the part. On the analogy of growing into a suit, Velleman suggests that a player develops dispositions fitting the avatar. He then adduces the way players speak of themselves as confirmation. The contrast on page 21 is between acting as if one were shy and saying that in the virtual world one \emph{is} shy. The emphasis on being shy addresses a live alternative, the possibility of mere performance. A different alternative remains available even to someone who accepts the avowal literally. The disposition may have been present from the outset.
-
-The player can have distinct self-conceptions under a single mind (p.~21). Reference to a virtual self in the avowal matters even if no question about the date of acquisition is raised. We now introduce that question, holding the virtual identity fixed throughout. Index occasions by $\mathbb N$, starting at a specified baseline within that identity. Write $d(t)=1$ when the disposition obtains and $d(t)=0$ otherwise. To give the reports as much evidential force as possible, grant an accurate report at every positive time. Set
+A restriction on the admissible instances can change which supplements are least. Consider binary histories indexed by $\mathbb N$. Suppose the record contains every sample after the initial one. The missing entry is a single bit, enough to complete the history. To measure the contribution of this bit, fix the target of detecting a transition from initial absence to later presence. Set
 \begin{align}
  E(d)(n)&=d(n+1), & B(d)&=d(0), \label{tail}\\
  G(d)&\ \longleftrightarrow\
  d(0)=0\ \land\ \exists n\in\mathbb N\ (d(n+1)=1).&&\label{developed}
 \end{align}
-Here $G$ asks whether a disposition absent at baseline is later present. It excludes reacquisition after initial presence. Someone already shy at baseline may have acquired the disposition on adopting the avatar. That earlier change falls outside the interval tested here. The baseline is an earlier occasion under the same identity. Comparing the player’s offline personality with a later virtual personality would change the subject of the comparison. Neither comparison by itself establishes what caused a change.
+A history beginning at $1$ fails $G$ even if it later falls to $0$ and returns to $1$. The definition fixes the left endpoint of the interval. The following four histories locate the two distinct ways in which the initial value matters.
 
 \begin{table}[htb]
 \centering
-\caption{Two pairs of histories with matching reports after baseline.}\label{histories}
+\caption{Histories with matching observations after the initial sample.}\label{histories}
 \smallskip
 \begin{tabular}{@{}lcccl@{}}
 \toprule
 History & $d(0)$ & $d(1),d(2),\ldots$ & $G(d)$ & Persistent\\
 \midrule
-Acquired after baseline & 0 & $1,1,\ldots$ & True & Yes\\
+Onset at first step & 0 & $1,1,\ldots$ & True & Yes\\
 Present throughout & 1 & $1,1,\ldots$ & False & Yes\\
 \addlinespace
 Absent throughout & 0 & $0,0,\ldots$ & False & Yes\\
@@ -159,29 +153,27 @@ Present only at baseline & 1 & $0,0,\ldots$ & False & No\\
 \end{tabular}
 \end{table}
 
-Call a history persistent if $d(i)=1$ implies $d(j)=1$ whenever $i\le j$. The first two histories of Table~\ref{histories} are persistent. They agree at every positive time and disagree on $G$. Thus even persistence together with the entire later record fails to decide acquisition. This pair identifies the question that a sincere first-person report leaves open.
+Call a history persistent if $d(i)=1$ implies $d(j)=1$ whenever $i\le j$. The first two histories of Table~\ref{histories} are persistent. They agree at every positive time and disagree on $G$. The initial bit therefore matters even on this restricted domain.
 
 \begin{proposition}\label{baseline}
 On any domain of histories, $\pair{E}{B}$ is sufficient for $G$. It is least if and only if the domain excludes at least one of the bottom two histories of Table~\ref{histories}. In particular, it is least on persistent histories, although $E$ alone is still insufficient there.
 \end{proposition}
 \begin{proof}
-The baseline and the tail recover every entry of $d$, hence also $G$. In the bottom pair of Table~\ref{histories} both histories give a negative answer and share the same tail. The baseline distinguishes them, violating \eqref{least}. Conversely, if a fixed tail contains a $1$, acquisition is equivalent to $B(d)=0$. Answers and baselines therefore make exactly the same distinctions. Only an all-zero tail can yield an unnecessary distinction. Exactly the bottom two histories have this tail. If either is excluded, there is at most one baseline value for it. Proposition~\ref{exact} gives leastness. Persistence excludes the last history, while the top pair still witnesses failure of $E$ alone.
+The baseline and the tail recover every entry of $d$, hence also $G$. In the bottom pair of Table~\ref{histories} both histories give a negative answer and share the same tail. The baseline distinguishes them, violating \eqref{least}. Conversely, if a fixed tail contains a $1$, onset is equivalent to $B(d)=0$. Answers and baselines therefore make exactly the same distinctions. Only an all-zero tail can yield an unnecessary distinction. Exactly the bottom two histories have this tail. If either is excluded, there is at most one baseline value for it. Proposition~\ref{exact} gives leastness. Persistence excludes the last history, while the top pair still witnesses failure of $E$ alone.
 \end{proof}
 
-The bottom pair explains the difference persistence makes. It eliminates a distinction among histories for which the question of acquisition was already settled. It leaves intact precisely the two histories that supply the original objection to the evidential force of a later avowal. Increasing the explanatory force attributed to a continuing disposition does not by itself supply a missing observation of its earlier absence.
+Persistence excludes the last row, so the all-zero tail uniquely identifies the all-zero history. The first two rows both remain admissible. The restriction removes surplus information from the supplement while preserving the need for it.
 
-The infinite record makes this an argument about what the reports determine. For a finite inquiry fix a deadline $N>0$. Under persistence,
+For a finite inquiry fix a deadline $N>0$. Under persistence,
 \[
  d(0)=0\ \land\ \exists t\,(0<t\le N\land d(t)=1)
  \quad\longleftrightarrow\quad d(0)=0\ \land\ d(N)=1.
 \]
-A positive occurrence carries to $N$, and $N$ itself witnesses the converse. Without persistence an episode between two negative reports can go undetected. There is also a difference between the evidence needed in one favorable case and a sampling plan guaranteed to decide every case. For a fixed sampling plan on unrestricted histories, deciding acquisition by $N$ requires all times from $0$ to $N$. For eventual acquisition $G$, every natural time is required. Omitting a relevant positive time hides a single occurrence just there from comparison with the all-zero history. Omitting time zero admits the top pair. A particular observed change from zero at baseline to one later already settles the affirmative case.
-
-Velleman offers an analogy and cites a way of speaking as confirmation. The counterexample does not measure how strongly such a report favors one explanation over another. For that purpose one would need grounds for comparing how likely the report is under acquisition and prior possession. Its logical force is narrower. A player who was shy from the first moment of taking up a character can speak with exactly the same sincerity as a player who grew into the character. The avowal bears directly on genuineness. The temporal work in the argument falls on the account of how self-presentation reshapes a person.
+A positive occurrence carries to $N$, and $N$ itself witnesses the converse. Without persistence an episode between two negative samples can go undetected. There is also a difference between the evidence needed in one favorable case and a sampling plan guaranteed to decide every case. For a fixed sampling plan on unrestricted histories, deciding onset by $N$ requires all times from $0$ to $N$. For eventual onset $G$, every natural time is required. Omitting a relevant positive time hides a single occurrence just there from comparison with the all-zero history. Omitting time zero admits the top pair. A particular observed change from zero at baseline to one later already settles the affirmative case.
 
 \section{What should survive a reconstruction?}\label{discussion}
 
-In the musical case a convention for writing down a piece can settle what to produce without settling what was used. In the recognition case we had a reason to retain something that no answer to a particular reciprocal question needed. In the case of a disposition we could remove some of the surplus carried by an initial report simply by restricting the histories admitted. These are different changes to a reconstruction. The first changes the criterion of success, the second varies the interpretations the record must serve, and the third changes the domain over which a single interpretation is evaluated.
+In the musical case a convention for writing down a piece can settle what to produce without settling what was used. In the recognition case we had a reason to retain something that no answer to a particular reciprocal question needed. In the sampling model we could remove some of the surplus carried by an initial value simply by restricting the histories admitted. These are different changes to a reconstruction. The first changes the criterion of success, the second varies the interpretations the record must serve, and the third changes the domain over which a single interpretation is evaluated.
 
 Their effects can be compared on one pair of instances. Suppose $x$ and $y$ agree in the original record but differ in the proposed supplement. An interpreter can defend this distinction by identifying a judgment on which the two differ. A critic can challenge its relevance by showing that the pertinent judgment takes the same value on both. The defense can be renewed by exhibiting a second reading for which the distinction matters, as in Section~\ref{hegel}. Alternatively, the critic’s example might involve an instance the interpretation excludes, as in the last row of Table~\ref{histories}. Excluding it requires an account of persistence independent of the desire to obtain a least record.
 
@@ -195,7 +187,7 @@ Mechanized reconstructions of philosophical arguments have used failures of infe
 
 \section{Conclusion}
 
-The return from a groove to a score admits a simple test. Choose two instances of the same music and ask which of their differences a proposed translation must recover. Applied to the direction of recognition, that test explains why a record may have to preserve distinctions that do no work for a single reading. Applied to the history of a disposition, it shows why a strong assumption about persistence can remove surplus information while leaving the crucial uncertainty intact. The value of a formal reconstruction lies here in making the missing comparison available for textual argument. For Velleman the relevant comparison is between two sincere speakers, one of whom grew into a disposition and one of whom possessed it all along.
+The return from a groove to a score illustrates how specifying a target changes the task of recovery. A convention can supply an admissible notation where the historical inscription remains undetermined. In the application to recognition, preserving the direction of the relation supports a range of readings that a reciprocal judgment alone does not require. The sampling result concerns a different parameter of the analysis. Restricting the domain to persistent histories makes the initial sample least by eliminating one history from a precisely identified pair.
 
 \backsection{Formalization and availability}
 The accompanying source package uses Lean 4.8.0 (de Moura and Ullrich 2021). The file \rname{Recoverability.lean} contains 37 named theorems, including auxiliary results, under \rname{PhilosophyLean.Repair}. The following identifiers locate the principal claims. The first two rows are in the original \rname{TractatusProjection} namespace of \rname{LanguageConstruction.lean}. The remaining rows use the new module. The family intersection in Section~\ref{discussion} and the observation about unrestricted sampling up to a finite deadline are corollaries given only in the paper.
@@ -220,7 +212,7 @@ Sampling and deadline & \rname{Onset.unrestricted\_iff}, \rname{Onset.endpoints}
 \end{tabular}
 \end{center}
 
-The separate supplement, \emph{Philosophical Arguments in Three Forms}, gives the earlier reconstructions of recognition (13–15), projection (35–37) and reports of change (51–53) among 56 studies. The project distinguishes those selected results from the new proofs and lists the standard axioms on which each theorem depends.
+The separate supplement, \emph{Philosophical Arguments in Three Forms}, includes the reconstructions of recognition (13–15) and projection (35–37) used here. Section~\ref{samples} and namespace \rname{Onset} contain the independent analysis of binary histories. The project lists the standard axioms on which each theorem depends.
 
 \medskip\noindent\textit{Use of generative AI.}\quad
 OpenAI’s ChatGPT assisted in drafting the English text, comparing sources, developing Lean proofs and preparing the accompanying files. The machine checks concern the formal implications. They do not adjudicate the textual interpretations.
@@ -233,7 +225,7 @@ OpenAI’s ChatGPT assisted in drafting the English text, comparing sources, dev
 \item Hegel, G. W. F. (1807) 1980. \emph{Phänomenologie des Geistes}. Edited by Wolfgang Bonsiepen and Reinhard Heede. \emph{Gesammelte Werke}, vol. 9. Hamburg, Felix Meiner. Citations by GW page and line. \href{https://hegel.idealismedition.com/text.html?work=gw-9}{Digital transcription, Digitale Hegel-Edition}.
 \item Hunt, Sebastian, David Sands, and Sandro Stucki. 2023. “Reconciling Shannon and Scott with a Lattice of Computable Information.” \emph{Proceedings of the ACM on Programming Languages} 7 (POPL), article 68, 1987–2016. \href{https://doi.org/10.1145/3571740}{doi:10.1145/3571740}.
 \item Koutsoukou-Argyraki, Angeliki, and Karol Wapniarski. 2026. “A Formalisation of Aristotle’s Assertoric Syllogistic in Isabelle/HOL.” \emph{Topoi} 45, 693–705. \href{https://doi.org/10.1007/s11245-025-10184-6}{doi:10.1007/s11245-025-10184-6}.
-\item Velleman, J. David. 2015. \emph{Foundations for Moral Relativism}. 2nd expanded ed. Cambridge, UK, Open Book Publishers. \href{https://doi.org/10.11647/OBP.0086}{doi:10.11647/OBP.0086}.
+
 \item Wittgenstein, Ludwig. 1922. \emph{Tractatus Logico-Philosophicus}. Translated by C. K. Ogden. Introduction by Bertrand Russell. London, Kegan Paul, Trench, Trubner \& Co. \href{https://www.gutenberg.org/ebooks/5740}{German–English text, Project Gutenberg 5740}. Citations by proposition number.
 \end{references}
 \end{document}

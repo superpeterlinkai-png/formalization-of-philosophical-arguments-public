@@ -18,6 +18,8 @@
 
 旧版把实践分歧定义成对两项行动的相反排序，另用调换标签的算例评判作者。这给原书增加了条件。本次重写相关命题，另按第 49、69、73、77–80 页重读举止的解读、行动的发明、指路与搭建住处。本书两条附证改写了论题。下表所列页码按原书，PDF 序号加 13。
 
+[第二章](READINGS.md#c51)从学生说自己走到教授面前谈起。玩家自己的信念和欲望促成意向，意向直接支配化身的动作。第 21 页从乐手穿西装的类比推想性情的养成，接着援引玩家的自述。C51 至 C53 现依次重建这层行动关系、类比所得的预期和同一心灵的两种自我构想。原来的时点取样只在[独立的数学分析](Recoverability.lean)中使用。
+
 [第 69 页的校记](notes/Inquiry.md)另有三处重写。原书接连写了目光停留、看出对方的反应和对方可能流露过想引人注意的样子。现据此说明注视的方向、注意的时间和解读的条件。
 
 ## 笛卡尔的著作和通信
@@ -154,15 +156,28 @@
 | 3754 | 《评估敏感性》§6.4, p. 125 | [三点所说的一小时前](notes/entries/12-MacFarlane.md#3754) | [`earlier_hour_in_the_second_belief`](PhilosophyLean/Assessment.lean#L1528) |
 | 3755 | 《评估敏感性》§6.4, p. 126 n. 11 | [排除的三个性质对合取的限制](notes/entries/12-MacFarlane.md#3755) | [`common_enlargement_of_precluding_attitudes`](PhilosophyLean/Assessment.lean#L1549) |
 | 3952 | 《道德相对主义的基础》I, p. 2 | [从未想到的做法与形成意见的条件](notes/entries/14-Velleman.md#3952) | [`unimagined_option`](PhilosophyLean/RelativityBooks.lean#L27) |
-| 3953 | 《道德相对主义的基础》I, pp. 2–3 | [同一题材下能否对具体事项形成意见](notes/entries/14-Velleman.md#3953) | [`shared_theme_without_clash`](PhilosophyLean/RelativityBooks.lean#L878) |
+| 3953 | 《道德相对主义的基础》I, pp. 2–3 | [同一题材下能否对具体事项形成意见](notes/entries/14-Velleman.md#3953) | [`shared_theme_without_clash`](PhilosophyLean/RelativityBooks.lean#L882) |
+| 3954 | 《道德相对主义的基础》II, pp. 7–9 and n. 3 | [扮海盗时伤势何时才算确定](notes/entries/14-Velleman.md#3954) | [`woundNeedsSettlement`](PhilosophyLean/RelativityBooks.lean#L898) |
+| 3955 | 《道德相对主义的基础》II, pp. 19–20 | [垃圾消息的可懂性](notes/entries/14-Velleman.md#3955) | [`intelligibleSpam`](PhilosophyLean/RelativityBooks.lean#L46) |
+| 3956 | 《道德相对主义的基础》II, pp. 17–18 | [动画中表现出的盘算与自觉](notes/entries/14-Velleman.md#3956) | [`deliberationOnScreen`](PhilosophyLean/RelativityBooks.lean#L911) |
+| 3957 | 《道德相对主义的基础》II, p. 20 | [回信接续对方的解读](notes/entries/14-Velleman.md#3957) | [`adaptingWhatIsSaid`](PhilosophyLean/RelativityBooks.lean#L4924) |
+| 3958 | 《道德相对主义的基础》II, pp. 19–21 | [从合乎外表的举止推到性情的养成](notes/entries/14-Velleman.md#3958) | [`growingIntoTheSuit`](PhilosophyLean/RelativityBooks.lean#L6400) |
+| 3959 | 《道德相对主义的基础》II, pp. 8–9 and 11, nn. 5, 7 | [转过街角所需的动作](notes/entries/14-Velleman.md#3959) | [`lookingAroundCorner`](PhilosophyLean/RelativityBooks.lean#L4883) |
+| 3960 | 《道德相对主义的基础》II, pp. 12–14 and n. 8 | [熟练操作中的意向和手段](notes/entries/14-Velleman.md#3960) | [`skilledManipulation`](PhilosophyLean/RelativityBooks.lean#L4896) |
+| 3961 | 《道德相对主义的基础》II, pp. 14–15 | [玩家指着化身说「那就是我」](notes/entries/14-Velleman.md#3961) | [`firstPersonReference`](PhilosophyLean/RelativityBooks.lean#L4911) |
 | 3982 | 《道德相对主义的基础》III, pp. 49–50 | [预想解释者读法的条件](notes/entries/14-Velleman.md#3982) | [`anticipated_uptake`](PhilosophyLean/RelativityBooks.lean#L1829) |
-| 3986 | 《道德相对主义的基础》III, p. 49 | [有意让他人看不出自己的意图](notes/entries/14-Velleman.md#3986) | [`deliberate_opacity`](PhilosophyLean/RelativityBooks.lean#L5187) |
+| 3986 | 《道德相对主义的基础》III, p. 49 | [有意让他人看不出自己的意图](notes/entries/14-Velleman.md#3986) | [`deliberate_opacity`](PhilosophyLean/RelativityBooks.lean#L5165) |
 | 3994 | 《道德相对主义的基础》IV, pp. 68–69 | [目光的方向与被注意的先后](notes/entries/14-Velleman.md#3994) | [`gaze_needs_context`](PhilosophyLean/RelativityBooks.lean#L1999) |
-| 3996 | 《道德相对主义的基础》IV, pp. 68–69 | [表现的辨识条件](notes/entries/14-Velleman.md#3996) | [`ambiguous_signal`](PhilosophyLean/RelativityBooks.lean#L133) |
-| 4016 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [一项做法尚不可选时的行动描述](notes/entries/14-Velleman.md#4016) | [`missing_alternative`](PhilosophyLean/RelativityBooks.lean#L145) |
-| 4017 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [发明怎样改变可用的行动描述](notes/entries/14-Velleman.md#4017) | [`invention_changes_frame`](PhilosophyLean/RelativityBooks.lean#L152) |
+| 3996 | 《道德相对主义的基础》IV, pp. 68–69 | [表现的辨识条件](notes/entries/14-Velleman.md#3996) | [`ambiguous_signal`](PhilosophyLean/RelativityBooks.lean#L137) |
+| 4016 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [一项做法尚不可选时的行动描述](notes/entries/14-Velleman.md#4016) | [`missing_alternative`](PhilosophyLean/RelativityBooks.lean#L149) |
+| 4017 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [发明怎样改变可用的行动描述](notes/entries/14-Velleman.md#4017) | [`invention_changes_frame`](PhilosophyLean/RelativityBooks.lean#L156) |
 | 4018 | 《道德相对主义的基础》IV, p. 74 | [理解当地实践与提出异议](notes/entries/14-Velleman.md#4018) | [`understanding_and_local_dispute`](PhilosophyLean/RelativityBooks.lean#L2246) |
-| 4020 | 《道德相对主义的基础》V, pp. 76, 79 | [许可判断中的社群所指](notes/entries/14-Velleman.md#4020) | [`indexed_contents`](PhilosophyLean/RelativityBooks.lean#L3374) |
+| 4020 | 《道德相对主义的基础》V, pp. 76, 79 | [许可判断中的社群所指](notes/entries/14-Velleman.md#4020) | [`indexed_contents`](PhilosophyLean/RelativityBooks.lean#L3372) |
+| 4053 | 《道德相对主义的基础》VI, p. 105 and n. 8 | [因计划而挂画或卖画](notes/entries/14-Velleman.md#4053) | [`planGuidesFuture`](PhilosophyLean/RelativityBooks.lean#L2283) |
+| 4054 | 《道德相对主义的基础》VI, p. 106 and nn. 12–13 | [告知意向中的说话者](notes/entries/14-Velleman.md#4054) | [`tellingRecognised`](PhilosophyLean/RelativityBooks.lean#L2299) |
+| 4087 | 《道德相对主义的基础》II, pp. 11–14 | [玩家通过化身行动](notes/entries/14-Velleman.md#4087) | [`actingWithAvatar`](PhilosophyLean/RelativityBooks.lean#L6387) |
+| 4088 | 《道德相对主义的基础》II, p. 21 | [同一心灵的两种自我构想](notes/entries/14-Velleman.md#4088) | [`selvesOfOneMind`](PhilosophyLean/RelativityBooks.lean#L6413) |
+| 4099 | 《道德相对主义的基础》VI, pp. 104–105 | [挂画计划里的施事者](notes/entries/14-Velleman.md#4099) | [`hangingTogether`](PhilosophyLean/RelativityBooks.lean#L2270) |
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [承认中尚缺的两项行动](systems/VARIANTS.md#v6) | [`missingActs`](systems/Transitions.lean#L99) |
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [各自对自己和对方的行动](systems/VARIANTS.md#v7) | [`requiredActs`](systems/Transitions.lean#L106) |
 | 正文附证 | 《道德相对主义的基础》V, pp. 77–78 | [指明人和时刻的事实如何用于自己](systems/VARIANTS.md#v24) | [`fromNamedFact`](systems/Practice.lean#L101) |

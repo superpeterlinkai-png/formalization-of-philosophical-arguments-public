@@ -33,20 +33,24 @@ theorem unimagined_option {Q : Type} (issue : Q → A → Prop)
   ⟨fun h => unseen (view q h a involved), fun h => unseen (reason q h a involved)⟩
 
 
-/-! ## II. Virtual Selves, pp. 19–21
-表现的连贯性与根据对方的理解调整下一步可以分开。模型只观察一次反馈。
-同一消息在两种读法下要求不同的后续回应，固定输出的程序无法同时合格。
-此项行为检验没有给程序或化身归属人格。 -/
+/-! ## II. Virtual Selves, pp. 18–20
+维勒曼提到垃圾消息也能让人看懂，继而考察回信者怎样显出自己
+正在和对方谋求相互理解。相邻章节也用 Tracks 标明逐项符合。 -/
 
 def Tracks {Reading Reply : Type} (required actual : Reading → Reply) : Prop :=
   ∀ r, actual r = required r
 
-theorem rigid_reply_fails {Reading Reply : Type} (required : Reading → Reply)
-    {u v : Reading} (different : required u ≠ required v) :
-    Tracks required required ∧ ∀ m, ¬ Tracks required (fun _ => m) := by
-  refine ⟨fun _ => rfl, ?_⟩
-  intro m follows
-  exact different ((follows u).symm.trans (follows v))
+/-- II, pp. 19–20. A spam bot can send intelligible discourse. Velleman locates a further sign
+in the sender's apparent awareness of trying to understand and be understood. The predicates
+concern what the message shows about its sender. -/
+theorem intelligibleSpam :
+    ∀ (M : Type) (intelligible showsAwareness inExchange : M → Prop), (∀ (m : M), (inExchange m) →
+      (showsAwareness m)) → (∃ (m : M), (intelligible m) ∧ ¬showsAwareness m) → (∃ (m : M),
+      (intelligible m) ∧ ¬inExchange m) ∧ ¬(∀ (m : M), (intelligible m) → (inExchange m)) := by
+  intro M intelligible showsAwareness inExchange sign mail
+  obtain ⟨m,reads,missing⟩ := mail
+  have outside : ¬inExchange m := fun present => missing (sign m present)
+  exact ⟨⟨m,reads,outside⟩,fun all => outside (all m reads)⟩
 
 /-! ## III. Morality Here and There, pp. 33–36, 42–43, 47–51
 以行动者能按自己的构想把行为组织成可被同伴解读的行动为理想条件。
@@ -888,36 +892,32 @@ theorem shared_theme_without_clash {Q T : Type} (issue : Q → A → Prop)
 
 
 
-/-- II，页 7–9。同一段动作在两种约定下产生不同结果。只看动作回放的
-判定函数无法同时给出两个结果。固定虚拟环境及界面后，两个函数的复合则能
-给出相应结果。此模型只处理结果是否由动作决定，没有规定玩家的意向。 -/
-theorem replay_and_stipulation {Gesture Agreement Effect Avatar : Type}
-    (pretend : Gesture → Agreement → Effect) (gesture : Gesture) (a b : Agreement)
-    (diff : pretend gesture a ≠ pretend gesture b)
-    (controls : Gesture → Avatar) (world : Avatar → Effect) :
-    (¬ ∃ replay : Gesture → Effect, ∀ x c, replay x = pretend x c) ∧
-    (∃ replay : Gesture → Effect, ∀ x, replay x = world (controls x)) := by
-  refine ⟨?_, world ∘ controls, fun _ => rfl⟩
-  rintro ⟨replay,h⟩
-  exact diff ((h gesture a).symm.trans (h gesture b))
+/-- II, pp. 7–9 and n. 3. On the account of spontaneous play in this chapter, how badly the
+pirate is hurt may still be open after the pretended stabbing. An enactment here means a
+further relevant act such as pretending to die. The original blow is already in the story. -/
+theorem woundNeedsSettlement :
+    ∀ (S : Type) (blow settled stipulated enacted : S → Prop), (∀ (s : S), (settled s) →
+      (stipulated s) ∨ (enacted s)) → (∃ (s : S), (blow s) ∧ ¬stipulated s ∧ ¬enacted s) → (∃ (s :
+      S), (blow s) ∧ ¬settled s) ∧ ¬(∀ (s : S), (blow s) → (settled s)) := by
+  intro S blow settled stipulated enacted need scene
+  obtain ⟨s,hit,unsaid,unplayed⟩ := scene
+  have openWound : ¬settled s := fun h => (need s h).elim unsaid unplayed
+  exact ⟨⟨s,hit,openWound⟩,fun all => openWound (all s hit)⟩
 
-/-- II，页 19–21。两个情境中应答不同而各自都能跟随反馈。
-取一个心灵切换回应方式，以及两个心灵分别回应，全部公开应答相同。
-模型中的心灵归属由索引给定，检验从行为反推主体同一性的限度。 -/
-theorem replies_do_not_identify_minds :
-    ∃ (required : Bool → Bool → Bool) (policy : Bool → Bool → Bool → Bool)
-      (one two : Bool → Bool),
-      one false = one true ∧ two false ≠ two true ∧
-      required false false ≠ required true false ∧
-      (∀ c, Tracks (required c) (policy (one c) c)) ∧
-      (∀ c, Tracks (required c) (policy (two c) c)) ∧
-      (∀ c m, ¬ Tracks (required c) (fun _ => m)) := by
-  let r := fun c x : Bool => if c then !x else x
-  refine ⟨r,fun _ => r,fun _ => false,id,rfl,by decide,by decide,
-    fun _ _ => rfl,fun _ _ => rfl,?_⟩
-  intro c
-  have diff : r c false ≠ r c true := by cases c <;> decide
-  exact (rigid_reply_fails (r c) diff).2
+/-- II, pp. 17–18. The animators describe an early character finding a way out of a
+predicament. Velleman observes that this already displays deliberation in pursuit of a desire.
+In the scene they credit with the new impression the dog looks towards the camera. Apparent
+self-awareness is Velleman's reading of that gesture. -/
+theorem deliberationOnScreen :
+    ∀ (S : Type) (showsDeliberation seemsToThink seemsAware : S → Prop), (∃ (s : S),
+      (showsDeliberation s) ∧ ¬seemsToThink s) → (∃ (s : S), (seemsToThink s) ∧ (seemsAware s)) →
+      ¬(∀ (s : S), (showsDeliberation s) → (seemsToThink s)) ∧ (∃ (x y : S), x ≠ y ∧
+      (showsDeliberation x) ∧ (seemsToThink y) ∧ (seemsAware y)) := by
+  intro S showsDeliberation seemsToThink seemsAware early later
+  obtain ⟨x,plans,missing⟩ := early
+  obtain ⟨y,thinks,aware⟩ := later
+  exact ⟨fun all => missing (all x plans),x,y,fun eq => missing (eq.symm ▸ thinks),
+    plans,thinks,aware⟩
 
 /-! V，页 83–87。将初步解读理想化为对一组日常场合的预测。
 两人都能准确解读同一位交往者。若两人分别以自己的态度为默认读法，
@@ -2264,51 +2264,49 @@ open PhilosophyLean.Velleman.Doables
 
 variable {W : Type}
 
-/-! VI，103–106 页。计划的施事位置是语义问题。计划的效力还要
-另给。下列模型把挂画者与是否挂成分开，把依计划而行与本来就会
-发生的事情分开。未把反事实差异当成一切因果性的必要条件。 -/
-inductive Hanger where
-  | self | other | both
-  deriving DecidableEq
+/-- VI, pp. 104–105. The three formulations on p. 104 leave the agent open, mention a partner
+or leave the first person implicit. The joint plan supplies occupants for the agent position.
+The predicates describe the plan's content throughout. -/
+theorem hangingTogether :
+    ∀ (P A : Type) (hangsIn : P → A → Prop) (jointly : P → A → A → Prop) (me you : A) (p : P), me
+      ≠ you → (jointly p me you) → (∀ (q : P) (a b : A), (jointly q a b) → (hangsIn q a) ∧
+      (hangsIn q b)) → (hangsIn p me) ∧ (∃ (x : A), (hangsIn p x) ∧ x ≠ me) ∧ (∃ (x : A), (hangsIn
+      p x)) := by
+  intro P A hangsIn jointly me you p apart together both
+  obtain ⟨byMe,byYou⟩ := both p me you together
+  exact ⟨byMe,⟨you,byYou,Ne.symm apart⟩,me,byMe⟩
 
-def IHang (h : Hanger) : Prop := h = .self
+/-- VI, p. 105 and n. 8. For the planner a representation can come true because it guides what
+he does. Velleman qualifies the claim about success and in note 8 explicitly calls the
+openness epistemic. The two plans here retain his qualification as a premise about what each
+can bring about. -/
+theorem planGuidesFuture :
+    ∀ (P F : Type) (represents : P → F) (canGuide : P → F → Prop) (canBeCorrect : P → Prop) (hang
+      sell : P), (represents hang) ≠ (represents sell) → (canGuide hang ((represents hang))) →
+      (canGuide sell ((represents sell))) → (∀ (p : P), (canGuide p ((represents p))) →
+      (canBeCorrect p)) → (canBeCorrect hang) ∧ (canBeCorrect sell) ∧ ¬(∃ (f : F), ∀ (p : P),
+      (canBeCorrect p) → (represents p) = f) := by
+  intro P F represents canGuide canBeCorrect hang sell different act trade success
+  have h := success hang act
+  have s := success sell trade
+  refine ⟨h,s,?_⟩
+  rintro ⟨f,one⟩
+  exact different ((one hang h).trans (one sell s).symm)
 
-def someoneHangs (_ : Hanger) : Prop := True
-
-theorem agent_in_plan :
-    (∀ h, IHang h → someoneHangs h) ∧
-    (∃ h, someoneHangs h ∧ ¬ IHang h) ∧
-    ¬ (∃ test : Unit → Prop, ∀ h : Hanger, IHang h ↔ test ()) := by
-  refine ⟨fun _ _ => True.intro,⟨.other,True.intro,fun h => Hanger.noConfusion h⟩,?_⟩
-  rintro ⟨test,t⟩
-  exact Hanger.noConfusion ((t .other).mpr ((t .self).mp rfl))
-
-/-- false 为挂画，true 为出售。两项计划都能如愿实现是局部成功条件。
-对计划唯一确定的反应函数与行动者眼前仍有两个可正确表象的未来相容。 -/
-theorem alternatives_under_deterministic_response :
-    ∃ response : Bool → Bool, Tracks id response ∧
-      (∀ p : Bool, ∃ result, response p = result ∧ ∀ other, response p = other → other = result) ∧
-      (¬ ∃ future, ∀ p, response p = future) ∧
-      (∃ routine : Bool → Bool, routine false = response false ∧ ¬ Tracks id routine) := by
-  have impossible := (rigid_reply_fails (id : Bool → Bool) (u := false) (v := true)
-    (by decide)).2
-  refine ⟨id,fun _ => rfl,fun p => ⟨p,rfl,fun _ h => h.symm⟩,?_,
-    fun _ => false,rfl,impossible false⟩
-  rintro ⟨future,constant⟩
-  exact impossible future (fun p => (constant p).symm)
-
-/-- VI，106 页，回接 II，19–21 页。固定回应确实不能满足相反要求。
-但按输入调整输出的两类规则都能通过这个行为测试。第一类根据“请求
-指向我”这一中间表象，第二类直接按输入分支。未判定后者具有告知意向。 -/
-theorem prompt_response_does_not_settle_reflexivity :
-    ∃ (respond : Bool → Bool → Bool) (direct : Bool → Bool),
-      (∀ cue : Bool, respond cue cue = direct cue) ∧
-      (∀ cue : Bool, respond cue (!cue) ≠ direct cue) ∧
-      Tracks id direct ∧ (∀ answer : Bool, ¬ Tracks id (fun _ : Bool => answer)) := by
-  refine ⟨fun _ addressed => addressed,id,fun _ => rfl,?_,fun _ => rfl,
-    (rigid_reply_fails (id : Bool → Bool) (u := false) (v := true) (by decide)).2⟩
-  intro cue
-  cases cue <;> decide
+/-- VI, p. 106 and nn. 12–13. When telling someone that p, I intend the hearer to believe p by
+recognizing this very intention. Velleman finds a conception of the speaker and of the
+recognizable intention within that aim. Note 13 limits this use of Grice to telling. -/
+theorem tellingRecognised :
+    ∀ (U I : Type) (tells conceivesSelf : U → Prop) (aimsByRecognition representsSpeaker
+      representsItself : U → I → Prop), (∀ (u : U), (tells u) → (∃ (i : I), (aimsByRecognition u
+      i))) → (∀ (u : U) (i : I), (aimsByRecognition u i) → (representsSpeaker u i) ∧
+      (representsItself u i)) → (∀ (u : U) (i : I), (representsSpeaker u i) → (conceivesSelf u)) →
+      (∀ (u : U), (tells u) → (conceivesSelf u) ∧ (∃ (i : I), (aimsByRecognition u i) ∧
+      (representsItself u i))) := by
+  intro U I tells conceivesSelf aimsByRecognition representsSpeaker representsItself telling content objective u told
+  obtain ⟨i,aim⟩ := telling u told
+  obtain ⟨speaker,self⟩ := content u i aim
+  exact ⟨objective u i speaker,i,aim,self⟩
 
 /-! VI，108–110 页，对读 IV，69–70 页。前章共同知识用可达路径，
 这里检验任意有限次“双方各自看作如此”的展开。不把态度的自指内容
@@ -4878,80 +4876,60 @@ open PhilosophyLean.Velleman
 
 variable {E T M C X W A S : Type}
 
-/-! II，5–7、11–15、19–21。给定若干施事片段及其中可辨认的意向。
-这里只许把单个主体的同一项意向作联结，不能把相同意向内容算作同一项，
-也不能把共同计划、同一账号或身体动作相似当作这种联结。某个片段
-可由多项意向引导，同一项意向也可既引导身体操作又引导化身的动作。 -/
-def assignable (inPlay : E → T → Prop) (holder : E → M) :=
-  ∀ x y t, inPlay x t → inPlay y t → holder x = holder y
+/-- II, pp. 8–9 and 11, nn. 5, 7. The player has a reason to explore a world with features
+still unknown to him. Seeing round a corner requires moving the avatar. The required input
+depends on the interface. Footnote 5 qualifies the account of where the viewing position is
+located. -/
+theorem lookingAroundCorner :
+    ∀ (S I M : Type) (sees : S → Prop) (turns : S → M → Prop) (supplies : S → I → Prop) (moves : I
+      → M → Prop), (∀ (s : S), (sees s) → (∃ (m : M), (turns s m))) → (∀ (s : S) (m : M), (turns s
+      m) → (∃ (i : I), (supplies s i) ∧ (moves i m))) → (∀ (s : S), (sees s) → (∃ (m : M) (i : I),
+      (turns s m) ∧ (supplies s i) ∧ (moves i m))) := by
+  intro S I M sees turns supplies moves sight input s view
+  obtain ⟨m,turned⟩ := sight s view
+  obtain ⟨i,keys,effect⟩ := input s m turned
+  exact ⟨m,i,turned,keys,effect⟩
 
-inductive linked (inPlay : E → T → Prop) (x : E) : E → Prop where
-  | here : linked inPlay x x
-  | via {y z : E} (t : T) : linked inPlay x y →
-      inPlay y t → inPlay z t → linked inPlay x z
+/-- II, pp. 12–14 and n. 8. The skilled typist may have to type the word to recall which
+fingers move. Velleman appeals to this familiar skill to explain how a player can still
+operate the keyboard while intending an act in the virtual world. -/
+theorem skilledManipulation :
+    ∀ (A K : Type) (skilled intendsAct : A → Prop) (uses explicitlyIntends : A → K → Prop), (∀ (a
+      : A), (skilled a) → (intendsAct a) ∧ (∃ (k : K), (uses a k))) → (∀ (a : A) (k : K), (skilled
+      a) → (uses a k) → ¬explicitlyIntends a k) → (∃ (a : A), (skilled a)) → (∃ (a : A) (k : K),
+      (intendsAct a) ∧ (uses a k) ∧ ¬explicitlyIntends a k) ∧ ¬(∀ (a : A) (k : K), (intendsAct a)
+      → (uses a k) → (explicitlyIntends a k)) := by
+  intro A K skilled intendsAct uses explicitlyIntends practice automatic oneSkilled
+  obtain ⟨a,experienced⟩ := oneSkilled
+  obtain ⟨will,k,actual⟩ := practice a experienced
+  have tacit := automatic a k experienced actual
+  exact ⟨⟨a,k,will,actual,tacit⟩,fun all => tacit (all a k will actual)⟩
 
-theorem carries_holder {inPlay : E → T → Prop} {holder : E → M} {x y : E}
-    (consistent : assignable inPlay holder) (path : linked inPlay x y) :
-    holder x = holder y := by
-  induction path with
-  | here => rfl
-  | via t _ h k ih => exact ih.trans (consistent _ _ t h k)
+/-- II, pp. 14–15. Velleman recalls a rider in a packed subway car identifying his elbow. When
+a player points to an avatar the corresponding reading is that the figure is the speaker's
+fictional body. The reading of the demonstrative is a premise. -/
+theorem firstPersonReference :
+    ∀ (P B U : Type) (speaker : U → P) (pointsTo : U → B) (bodyOf : P → B → Prop) (saysMe
+      trueOfBody : U → Prop), (∀ (u : U), (saysMe u) → ((trueOfBody u) ↔ (bodyOf ((speaker u))
+      ((pointsTo u))))) → (∀ (p : P) (b : B) (u : U), (bodyOf p b) → (speaker u) = p → (pointsTo
+      u) = b → (saysMe u) → (trueOfBody u)) := by
+  intro P B U speaker pointsTo bodyOf saysMe trueOfBody reading p b u own who here said
+  apply (reading u said).mpr
+  rw [who,here]
+  exact own
 
-/-- 若证据仅由上述联结组成，什么情况下它迫使两处归于同一主体？
-假定能判定哪些片段可达。反向只需两个可用标号，可从 x 抵达的一组分得一个标号，其余分得另一个。 -/
-theorem assignment_test (inPlay : E → T → Prop) (x y : E)
-    [DecidablePred (linked inPlay x)] :
-    (∀ h : E → Bool, assignable inPlay h → h x = h y) ↔ linked inPlay x y := by
-  constructor
-  · intro all
-    let h := fun z => if linked inPlay x z then true else false
-    have ok : assignable inPlay h := by
-      intro a b t ha hb
-      by_cases l : linked inPlay x a
-      · exact (if_pos l).trans (if_pos (linked.via t l ha hb)).symm
-      · have r : ¬ linked inPlay x b := fun p => l (.via t p hb ha)
-        exact (if_neg l).trans (if_neg r).symm
-    by_cases p : linked inPlay x y
-    · exact p
-    · have e : true = false :=
-        (if_pos (show linked inPlay x x from .here)).symm.trans ((all h ok).trans (if_neg p))
-      exact Bool.noConfusion e
-  · exact fun p _ ok => carries_holder ok p
-
-/-- 两种具身方式有同一承担者时，不同的第一人称性状报告要不要相抵触？
-假定报告准确。未限定场合的单值性状登记与按具身方式登记有不同条件。 -/
-theorem two_portraits {inPlay : E → T → Prop} {holder : E → M} {x y : E}
-    (consistent : assignable inPlay holder) (path : linked inPlay x y)
-    (body : E → Bool) (different : body x ≠ body y) (trait : E → C) :
-    (∃ profile : M → Bool → C,
-       profile (holder x) (body x) = trait x ∧ profile (holder y) (body y) = trait y) ∧
-    ((∃ profile : M → C, profile (holder x) = trait x ∧ profile (holder y) = trait y)
-      ↔ trait x = trait y) ∧ (body x, trait x) ≠ (body y, trait y) := by
-  refine ⟨⟨fun _ b => if b = body x then trait x else trait y,
-    if_pos rfl,if_neg (Ne.symm different)⟩,?_,fun e => different (congrArg Prod.fst e)⟩
-  constructor
-  · rintro ⟨p,a,b⟩
-    exact a.symm.trans ((congrArg p (carries_holder consistent path)).trans b)
-  · exact fun e => ⟨fun _ => trait x,rfl,e⟩
-
-/-! II，18–20。第一项是自己把对方的话听成什么，第二项是认为对方把
-自己的上句话听成什么。试把两项分别表示为一个二分区别。对两项作出
-反应与把两项都清楚传达给听者有别。后者是这里加重的检验。 -/
-def decodable (say : Bool → Bool → S) :=
-  ∃ recover : S → Bool × Bool, ∀ i j, recover (say i j) = (i,j)
-
-theorem response_and_disclosure :
-    (∃ say : Bool → Bool → Bool,
-      (∀ i, say i true ≠ say i false) ∧ (∀ j, say true j ≠ say false j) ∧
-      ¬ decodable say) ∧ decodable (fun i j => (i,j)) := by
-  let s := fun i j : Bool => if i then !j else j
-  refine ⟨⟨s,?_,?_,?_⟩,⟨id,fun _ _ => rfl⟩⟩
-  · intro i
-    cases i <;> exact fun h => Bool.noConfusion h
-  · intro j
-    cases j <;> exact fun h => Bool.noConfusion h
-  · rintro ⟨read,h⟩
-    exact Bool.noConfusion (congrArg Prod.fst ((h false false).symm.trans (h true true)))
+/-- II, p. 20. The exchange involves three messages. The middle one indicates how its sender
+read the first. The last reveals how the middle one was understood and accommodates the
+reading it disclosed. This describes successful reciprocal adjustment. -/
+theorem adaptingWhatIsSaid :
+    ∀ (M R : Type) (indicates : M → M → R → Prop) (answers : M → M → Prop) (adjusts : M → R →
+      Prop) (showsReading : M → M → Prop), (∀ (a b c : M) (r : R), (indicates b a r) → (answers c
+      b) → (adjusts c r) ∧ (showsReading c b)) → (∀ (a b c : M), (∃ (r : R), (indicates b a r)) →
+      (answers c b) → (showsReading c b) ∧ (∃ (r : R), (indicates b a r) ∧ (adjusts c r))) := by
+  intro M R indicates answers adjusts showsReading practice a b c turn answer
+  obtain ⟨r,read⟩ := turn
+  obtain ⟨change,showing⟩ := practice a b c r read answer
+  exact ⟨showing,r,read,change⟩
 
 /-! III.1，31、33，回读 V，90–91 注 14、15。固定一人、一种行动。
 basis w c 表示 w 中实际据 c 而行。对何者可作理由设两条界限。
@@ -6401,60 +6379,50 @@ theorem licenseNeeded (permitted : Bool → Prop) (included : Prop)
 
 end PhilosophyLean.Weatherson.Restaurant
 
-namespace PhilosophyLean.Velleman.Agency.History
+namespace PhilosophyLean.Velleman.Agency.VirtualSelves
 
-/- 第二章 18–21 页。原文从举止谈到真实感受与化身同属一个人，见 Passages.VirtualSelves。以下另问性情何时养成，假定自述可靠，
-而且自述直接报告性情。时间 0 是共同观察开始以前的基线。 -/
-def developed (d : Nat → Bool) := d 0 = false ∧ ∃ n, d (n+1) = true
+/-- II, pp. 11–14. The skilled player acts with the avatar. Beliefs and desires about the
+virtual world motivate the very intentions that directly control its movements. Velleman takes
+this relation to account for the player's first-person attribution of bodily action. -/
+theorem actingWithAvatar :
+    ∀ (I A : Type) (ownMotive : I → Prop) (directs : I → A → Prop) (withAvatar bodilyAgency : A →
+      Prop), (∀ (a : A), (withAvatar a) → (∃ (i : I), (ownMotive i) ∧ (directs i a))) → (∀ (i : I)
+      (a : A), (ownMotive i) → (directs i a) → (bodilyAgency a)) → (∀ (a : A), (withAvatar a) →
+      (bodilyAgency a)) := by
+  intro I A ownMotive directs withAvatar bodilyAgency skilled account a playing
+  obtain ⟨i,motive,control⟩ := skilled a playing
+  exact account i a motive control
 
-def sameReport (obs : Nat → Prop) (d e : Nat → Bool) :=
-  ∀ n, obs n → d n = e n
+/-- II, pp. 19–21. The musician in the suit gives Velleman his analogy for the acquisition of
+a trait. He transfers it to the player and takes first-person reports of shyness as
+confirmation. The inference rests on the analogy. Its conclusion records what he expects to
+follow. -/
+theorem growingIntoTheSuit :
+    ∀ (T : Type) (fits enacted expectAcquisition expectToGuide : T → Prop), (∃ (t : T), (fits t) ∧
+      (enacted t)) → (∀ (t : T), (fits t) → (enacted t) → (expectAcquisition t)) → (∀ (t : T),
+      (expectAcquisition t) → (expectToGuide t)) → (∃ (t : T), (fits t) ∧ (enacted t) ∧
+      (expectAcquisition t) ∧ (expectToGuide t)) := by
+  intro T fits enacted expectAcquisition expectToGuide part analogy later
+  obtain ⟨t,fit,shown⟩ := part
+  have trait := analogy t fit shown
+  exact ⟨t,fit,shown,trait,later t trait⟩
 
-/-- 在任意轨迹上，若要单凭采样决定有无从无到有，必须看见每个时点。
-这一强结论允许性情短暂消失，下面另测稳定性假设。 -/
-theorem allSamples (obs : Nat → Prop) :
-    (∀ d e, sameReport obs d e → developed d → developed e) ↔ ∀ n, obs n := by
-  constructor
-  · intro ident n
-    cases n with
-    | zero =>
-      let d := fun k : Nat => decide (k ≠ 0)
-      apply Classical.byContradiction
-      intro no
-      have h := ident d (fun _ => true)
-        (fun k hk => decide_eq_true (show k ≠ 0 from fun e => no (e ▸ hk))) ⟨rfl,0,rfl⟩
-      exact Bool.false_ne_true h.1.symm
-    | succ k =>
-      let d := fun j : Nat => decide (j = k+1)
-      apply Classical.byContradiction
-      intro no
-      have h := ident d (fun _ => false)
-        (fun j hj => decide_eq_false (show j ≠ k+1 from fun e => no (e ▸ hj)))
-        ⟨by simp [d],k,by simp [d]⟩
-      obtain ⟨_,hj⟩ := h.2
-      exact Bool.false_ne_true hj
-  · intro h d e r
-    have eq : d = e := funext (fun n => r n (h n))
-    exact eq ▸ id
+/-- II, p. 21. Velleman describes a hybrid of a fictional body and a real mind. This same mind
+conceives of the wholly real human being as well. Indexing a self-conception to the creature
+conceived makes the difference between the two conceptions explicit. -/
+theorem selvesOfOneMind :
+    ∀ (M C V : Type) (mind : C → M) (ofCreature : V → C) (holds : M → V → Prop) (x y : C), x ≠ y →
+      (mind x) = (mind y) → (∀ (z : C), z = x ∨ z = y → (∃ (v : V), (holds ((mind z)) v) ∧
+      (ofCreature v) = z)) → (∃ (m : M) (v w : V), (holds m v) ∧ (holds m w) ∧ (ofCreature v) = x
+      ∧ (ofCreature w) = y ∧ v ≠ w) := by
+  intro M C V mind ofCreature holds x y distinct same selfView
+  obtain ⟨v,hv,vx⟩ := selfView x (Or.inl rfl)
+  obtain ⟨w,hw,wy⟩ := selfView y (Or.inr rfl)
+  rw [← same] at hw
+  exact ⟨mind x,v,w,hv,hw,vx,wy,fun eq => distinct (vx.symm.trans
+    ((congrArg ofCreature eq).trans wy))⟩
 
-def persists (d : Nat → Bool) := ∀ i j, i ≤ j → d i = true → d j = true
-
-/-- 两份真诚自述甚至在全部后续时刻相符，且两人一旦害羞便始终害羞。
-一人在观察前已有这一性情。另一人在观察开始时才养成。 -/
-theorem stableHistories :
-    ∃ d e, persists d ∧ persists e ∧ sameReport (fun n => 0 < n) d e ∧
-      developed d ∧ ¬developed e := by
-  refine ⟨fun n => decide (0 < n),fun _ => true,?_,fun _ _ _ _ => rfl,
-    fun _ h => decide_eq_true h,⟨rfl,0,rfl⟩,fun h => Bool.false_ne_true h.1.symm⟩
-  exact fun _ _ le hi => decide_eq_true (Nat.lt_of_lt_of_le (of_decide_eq_true hi) le)
-
-/-- 有基线和一个较晚观察，且期间性情不消退时，可以判定这个区间的变化。
-性情由什么造成并不在结论中。 -/
-theorem withinInterval (d : Nat → Bool) (p : persists d) (n : Nat) :
-    (d 0 = false ∧ ∃ k, k ≤ n ∧ d (k+1) = true) ↔ d 0 = false ∧ d (n+1) = true :=
-  ⟨fun ⟨a,_,h,b⟩ => ⟨a,p _ _ (Nat.succ_le_succ h) b⟩,fun ⟨a,b⟩ => ⟨a,n,Nat.le_refl _,b⟩⟩
-
-end PhilosophyLean.Velleman.Agency.History
+end PhilosophyLean.Velleman.Agency.VirtualSelves
 
 namespace PhilosophyLean.Weatherson.Games.Belief
 

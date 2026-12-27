@@ -1,6 +1,5 @@
 import PhilosophyLean.LanguageConstruction
 import PhilosophyLean.HegelSpiritRight
-import PhilosophyLean.RelativityBooks
 
 /-!
 # Recoverability and sufficient refinements
@@ -11,8 +10,8 @@ A decoder is specified on realized records only. Existence of a decoder
 does not assert computability. The construction in `usableRule` uses choice.
 
 The general results below use the corpus definition of recoverability.
-The two applications retain the original definitions of the judgments.
-The comparison of possible supplements is an additional analysis.
+The recognition analysis uses the corpus relation. The section on histories
+studies a separate mathematical example concerning incomplete observations.
 -/
 
 namespace PhilosophyLean.Repair
@@ -342,7 +341,12 @@ end Recognition
 
 namespace Onset
 
-open Velleman.Agency.History
+def developed (d : Nat → Bool) := d 0 = false ∧ ∃ n, d (n+1) = true
+
+def sameReport (obs : Nat → Prop) (d e : Nat → Bool) :=
+  ∀ n, obs n → d n = e n
+
+def persists (d : Nat → Bool) := ∀ i j, i ≤ j → d i = true → d j = true
 
 abbrev History := Nat → Bool
 abbrev Stable := {d : History // persists d}
@@ -365,6 +369,30 @@ theorem samples_iff (obs : Nat → Prop) (d e : History) :
 every sample. This is a guarantee about a class of histories. -/
 theorem unrestricted_iff (obs : Nat → Prop) :
     recoverable (samples obs) developed ↔ ∀ n, obs n := by
+  have allSamples :
+      (∀ d e, sameReport obs d e → developed d → developed e) ↔ ∀ n, obs n := by
+    constructor
+    · intro ident n
+      cases n with
+      | zero =>
+        let d := fun k : Nat => decide (k ≠ 0)
+        apply Classical.byContradiction
+        intro no
+        have h := ident d (fun _ => true)
+          (fun k hk => decide_eq_true (show k ≠ 0 from fun e => no (e ▸ hk))) ⟨rfl,0,rfl⟩
+        exact Bool.false_ne_true h.1.symm
+      | succ k =>
+        let d := fun j : Nat => decide (j = k+1)
+        apply Classical.byContradiction
+        intro no
+        have h := ident d (fun _ => false)
+          (fun j hj => decide_eq_false (show j ≠ k+1 from fun e => no (e ▸ hj)))
+          ⟨by simp [d],k,by simp [d]⟩
+        obtain ⟨_,hj⟩ := h.2
+        exact Bool.false_ne_true hj
+    · intro h d e r
+      have eq : d = e := funext (fun n => r n (h n))
+      exact eq ▸ id
   rw [prop_iff_expressible, Spirit.expresses_iff, ← allSamples]
   exact ⟨fun h d e eq => h d e ((samples_iff _ _ _).mpr eq),
          fun h d e eq => h d e ((samples_iff _ _ _).mp eq)⟩
@@ -379,6 +407,12 @@ theorem positive_iff (d e : History) :
   · exact fun h => funext (fun n => h (n+1) (Nat.succ_pos _))
 
 theorem stable_loss : ¬ recoverable stablePositive stableTarget := by
+  have stableHistories :
+      ∃ d e, persists d ∧ persists e ∧ sameReport (fun n => 0 < n) d e ∧
+        developed d ∧ ¬developed e := by
+    refine ⟨fun n => decide (0 < n),fun _ => true,?_,fun _ _ _ _ => rfl,
+      fun _ h => decide_eq_true h,⟨rfl,0,rfl⟩,fun h => Bool.false_ne_true h.1.symm⟩
+    exact fun _ _ le hi => decide_eq_true (Nat.lt_of_lt_of_le (of_decide_eq_true hi) le)
   obtain ⟨d,e,hd,he,same,yes,no⟩ := stableHistories
   intro h
   have agrees := (usableRule _ _).mp h ⟨d,hd⟩ ⟨e,he⟩ ((positive_iff _ _).mpr same)
@@ -443,8 +477,12 @@ on persistent histories. The target now concerns onset by n+1. -/
 theorem endpoints (n : Nat) :
     recoverable (fun d : Stable => (d.val 0, d.val (n+1)))
       (fun d : Stable => d.val 0 = false ∧ ∃ k, k ≤ n ∧ d.val (k+1) = true) :=
-  ⟨fun p => some (p.1 = false ∧ p.2 = true),
-    fun d => congrArg some (propext (withinInterval d.val d.property n).symm)⟩
+  by
+    have withinInterval (d : Nat → Bool) (p : persists d) (n : Nat) :
+        (d 0 = false ∧ ∃ k, k ≤ n ∧ d (k+1) = true) ↔ d 0 = false ∧ d (n+1) = true :=
+      ⟨fun ⟨a,_,h,b⟩ => ⟨a,p _ _ (Nat.succ_le_succ h) b⟩,fun ⟨a,b⟩ => ⟨a,n,Nat.le_refl _,b⟩⟩
+    exact ⟨fun p => some (p.1 = false ∧ p.2 = true),
+      fun d => congrArg some (propext (withinInterval d.val d.property n).symm)⟩
 
 /-- On any domain of histories, the only possible excess distinction
 separates permanent absence from presence at the baseline alone. -/
