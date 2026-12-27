@@ -409,9 +409,9 @@ flowchart TD
 
 | Result | Directly uses | Lean 4 |
 | --- | --- | --- |
-| [LBN-021](texts/Leibniz.md#lbn-021) | [LBN-019](texts/Leibniz.md#lbn-019) · [LBN-020](texts/Leibniz.md#lbn-020) | [createdSimple](../corpus/chapters/Leibniz.lean#L274) |
-| [LBN-022](texts/Leibniz.md#lbn-022) | [LBN-005](texts/Leibniz.md#lbn-005) | [localReasons](../corpus/chapters/Leibniz.lean#L286) |
-| [LBN-023](texts/Leibniz.md#lbn-023) | [LBN-014](texts/Leibniz.md#lbn-014) | [seriesAndNecessity](../corpus/chapters/Leibniz.lean#L300) |
+| [LBN-021](texts/Leibniz.md#lbn-021) | [LBN-019](texts/Leibniz.md#lbn-019) · [LBN-020](texts/Leibniz.md#lbn-020) | [createdSimple](../corpus/chapters/Leibniz.lean#L276) |
+| [LBN-022](texts/Leibniz.md#lbn-022) | [LBN-005](texts/Leibniz.md#lbn-005) | [localReasons](../corpus/chapters/Leibniz.lean#L288) |
+| [LBN-023](texts/Leibniz.md#lbn-023) | [LBN-014](texts/Leibniz.md#lbn-014) | [seriesAndNecessity](../corpus/chapters/Leibniz.lean#L302) |
 | [HUM-019](texts/Hume.md#hum-019) | [HUM-005](texts/Hume.md#hum-005) | [noCertainForecast](../corpus/chapters/Hume.lean#L220) |
 | [HUM-020](texts/Hume.md#hum-020) | [HUM-005](texts/Hume.md#hum-005) | [expectationWithoutSuccess](../corpus/chapters/Hume.lean#L233) |
 | [HUM-021](texts/Hume.md#hum-021) | [HUM-020](texts/Hume.md#hum-020) | [expectationAndEvent](../corpus/chapters/Hume.lean#L247) |

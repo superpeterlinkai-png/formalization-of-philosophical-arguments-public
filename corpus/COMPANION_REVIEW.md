@@ -6,17 +6,17 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 314 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 318 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 314 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 318 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 0 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 1 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
 | [《论语》　师弟之间的问答、礼的实行和从政的条件](notes/AnalectsStudy.md) · [AnalectsStudy](notes/companion/AnalectsStudy.md) | 11 | 10（90.9%） | 0 | 0 | 1 | 10/11（90.9%） | 1 |
 | [马克思　再生产表的前后两年与利润的计算基数](notes/MarxStudy.md) · [MarxStudy](notes/companion/MarxStudy.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
-| [莱布尼茨　睡者的状态与两栏的相应](notes/Leibniz.md) · [Leibniz](notes/companion/Leibniz.md) | 5 | 5（100.0%） | 0 | 0 | 0 | 5/5（100.0%） | 0 |
+| [莱布尼茨　睡者的状态与两栏的相应](notes/Leibniz.md) · [Leibniz](notes/companion/Leibniz.md) | 5 | 5（100.0%） | 0 | 0 | 0 | 5/5（100.0%） | 4 |
 | [休谟　颜色的次序、未具名的死讯与探病时见到的征象](notes/Hume.md) · [Hume](notes/companion/Hume.md) | 13 | 13（100.0%） | 0 | 0 | 0 | 13/13（100.0%） | 0 |
 | [斯宾诺莎　事物的持续、立约与表决、爱神和理解情感](notes/Spinoza.md) · [Spinoza](notes/companion/Spinoza.md) | 15 | 15（100.0%） | 0 | 0 | 0 | 15/15（100.0%） | 2 |
 | [笛卡尔　两道虹弧的细表与内接三角形](notes/Descartes.md) · [Descartes](notes/companion/Descartes.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
@@ -2300,6 +2300,16 @@ C06-053　有差异　中文只交代无记录时重算，公式还覆盖任意�
 C20-117　有差异　公式涵盖任意部分保存且记录正确的情形，有记录即沿用，缺失才重算。中文只说全不保存时可重建，少了混用的保证。
 
 现行回译　给定总步数 n，若每一份保存的计数都和从 (0,0) 起按规则走到相应步数所得的计数相同，则任取不超过 n 的 i，用第 i 步的存档，缺档时从头重算这 i 步，再走 n−i 步，结果都等于从头计数 n 步所得。
+
+### Leibniz
+
+原题 `Recheck.LeibnizStudy.antecedentDifference` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.LeibnizStudy.jointImprovement` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.LeibnizStudy.needleCriterion` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.LeibnizStudy.sleepingCases` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### Limits
 

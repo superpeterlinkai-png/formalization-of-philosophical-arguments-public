@@ -750,11 +750,11 @@ checks/KrV.lean,Recheck.KrV.repeatedMark,
 checks/KrV.lean,Recheck.KrV.distinctDegrees,"propext, Classical.choice, Quot.sound"
 checks/KrV.lean,Recheck.KrV.oneEarlierMatch,
 checks/KrV.lean,Recheck.KrV.emptyPrefix,
-checks/Leibniz.lean,Recheck.LeibnizStudy.needleCriterion,
-checks/Leibniz.lean,Recheck.LeibnizStudy.antecedentDifference,
-checks/Leibniz.lean,Recheck.LeibnizStudy.sleepingCases,
+checks/Leibniz.lean,Recheck.LeibnizStudy.throughBody,
+checks/Leibniz.lean,Recheck.LeibnizStudy.prickAtB,
+checks/Leibniz.lean,Recheck.LeibnizStudy.beforeThePrick,
 checks/Leibniz.lean,Recheck.LeibnizStudy.bestWithRestFixed,
-checks/Leibniz.lean,Recheck.LeibnizStudy.jointImprovement,"propext, Classical.choice, Quot.sound"
+checks/Leibniz.lean,Recheck.LeibnizStudy.fromTheChoice,
 checks/Limits.lean,Recheck.Limits.failure,"propext, Classical.choice, Quot.sound"
 checks/Limits.lean,Recheck.Limits.wide,
 checks/Limits.lean,Recheck.Limits.closedInput,"Classical.choice, propext, Quot.sound"

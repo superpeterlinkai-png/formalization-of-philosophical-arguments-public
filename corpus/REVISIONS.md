@@ -64,6 +64,14 @@
 
 [第四部命题 72 附释和《神学政治论》第十六章](notes/Spinoza.md#立约时的诈意和后来解除承诺的许可)论及立约时有无诈意，前者谈合力、共有权利的约定，后者举许诺不进食的情形。旧式用一个谓词同时表示两项劝告，现取附释的反证逐步回推。《神学政治论》第二十章没有说公民建议废除的法律后来怎样裁决。《政治论》V.4 以心灵的坚毅说明和平，原稿另设的两城已经撤去。
 
+## 莱布尼茨的几处论证
+
+[《论组合术》初印本](../catalog/texts/Leibniz.md#lbn-017)第 17 步说推动者异于整体 C。第 18 步要排除一切物体，涉及回溯的范围和部分能否推动整体。修订后分别列出两个条件。《论普遍精神的学说》说的是所信的内容相反，原来只写了一处相信、另一处没有这一信念。
+
+[答阿尔诺](notes/Leibniz.md#针刺知觉与察觉)谈针刺以前就已有的表象。三项附证依第 594–597 页读。原式另造了一列没有挨针的事件。答贝尔谈的是灵魂中许多当下的思想，旧式所加的两步复原已经撤去。
+
+[《神义论》第一部 §§8–10](../catalog/texts/Leibniz.md#lbn-008)先从智慧说到若没有最好者便没有世界受造，继而请读者从已受造的世界判断。说明偏取其一的理由还用到《单子论》§§53–55，另列附证。相关命题已撤去给世界评分和给两项善加总的算法。
+
 ## 对照表
 
 旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。附证的原位置用于追溯版本。
@@ -147,6 +155,7 @@
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [各自对自己和对方的行动](systems/VARIANTS.md#v7) | [`requiredActs`](systems/Transitions.lean#L106) |
 | 正文附证 | 《道德相对主义的基础》V, pp. 77–78 | [指明人和时刻的事实如何用于自己](systems/VARIANTS.md#v24) | [`fromNamedFact`](systems/Practice.lean#L101) |
 | 正文附证 | 《道德相对主义的基础》V, pp. 79–80 | [把群体身份写进行动描述的后果](systems/VARIANTS.md#v25) | [`conditionalShelter`](systems/Practice.lean#L114) |
+| 正文附证 | 《单子论》§§53–55 | [独取这一个世界所需要的理由](systems/VARIANTS.md#v38) | [`reasonToPrefer`](chapters/Leibniz.lean#L110) |
 | 逐项对读 | 1646 年 9 月致伊丽莎白，AT IV 485–494，论盟友 | [履约的损失和守诺的声名](systems/parallel/Descartes.md#allies) | [`allies`](systems/arguments/Descartes.lean#L178) |
 | 逐项对读 | 《论灵魂的激情》II.75，记住所遇新事物 | [惊奇、专注与记忆](systems/parallel/Descartes.md#attention) | [`attention`](systems/arguments/Descartes.lean#L168) |
 | 逐项对读 | 伊丽莎白致笛卡尔，1645 年 8 月 16 日，AT IV 268–270 | [失去推理能力的病况](systems/parallel/Descartes.md#illness) | [`illness`](systems/arguments/Descartes.lean#L53) |
@@ -158,6 +167,15 @@
 | 逐项对读 | 《人性论》III.ii.2，T 3.2.2.10，SBN 490 | [共同利益的表示、预期与动桨](systems/parallel/Hume.md#rowers) | [`rowers`](systems/arguments/Hume.lean#L33) |
 | 逐项对读 | 《形式逻辑与先验逻辑》§31，1929 年，第 83–85 页 | [用虚概念作中间演算的条件](systems/parallel/Husserl.md#definite) | [`definite`](systems/arguments/Husserl.lean#L391) |
 | 逐项对读 | 《危机》附文三《几何学的起源》，Hua VI，第 375–377 页 | [传下的书面前提与重新取得明见](systems/parallel/Husserl.md#recover) | [`recover`](systems/arguments/Husserl.lean#L132) |
+| 逐项对读 | 《论普遍精神的学说》，Janet 第一卷第 688–689 页，异议及其条件 | [所信内容相反时信念所归的主体](systems/parallel/Leibniz.md#bearers) | [`bearers`](systems/arguments/Leibniz.lean#L139) |
+| 逐项对读 | 《神义论》第一部 §§9–10 | [有一项善须经特定的恶才达到](systems/parallel/Leibniz.md#connectedgoods) | [`connectedGoods`](systems/arguments/Leibniz.lean#L54) |
+| 逐项对读 | 同篇第 35 页第 1–7 行，作者转述换位会导致赦免罪犯的质疑 | [法官换位时所顾及的人](systems/parallel/Leibniz.md#judge) | [`judge`](systems/arguments/Leibniz.lean#L211) |
+| 逐项对读 | 《单子论》§§64–68 | [有机身体中的真部分](systems/parallel/Leibniz.md#organism) | [`organism`](systems/arguments/Leibniz.lean#L35) |
+| 逐项对读 | 致克拉克第五文 §47，1716 年 | [B 后来占了 A 先前的位置](systems/parallel/Leibniz.md#places) | [`places`](systems/arguments/Leibniz.lean#L64) |
+| 逐项对读 | 答贝尔《历史批判辞典》第二版“罗拉里乌斯”条，比较原子和灵魂 | [当下思想的趋向和它所表达的变化](systems/parallel/Leibniz.md#tendency) | [`tendency`](systems/arguments/Leibniz.lean#L123) |
+| 逐项对读 | 《人类理智新论》序，Janet 第一卷，海声 | [海的轰鸣和每一浪的知觉](systems/parallel/Leibniz.md#waves) | [`waves`](systems/arguments/Leibniz.lean#L15) |
+| 逐项对读 | 《论认识、真理和观念的沉思》，1684 年，轮子例 | [轮缘钉子与向外延长的半径](systems/parallel/Leibniz.md#wheel) | [`wheel`](systems/arguments/Leibniz.lean#L5) |
+| 逐项对读 | 为 Gallois 写的稿本，A II 1，第 352 页第 5–13 行，参第 349 页 | [加倍所成的配对与全体正整数的数目](systems/parallel/Leibniz.md#wholenumber) | [`wholeNumber`](systems/arguments/Leibniz.lean#L276) |
 | 逐项对读 | 1881 年 3 月 8 日致维·伊·查苏利奇，法文复信，参见 MEW 19，242–243 | [西欧的转变与俄国村社的土地共有](systems/parallel/Marx.md#commune) | [`commune`](systems/arguments/Marx.lean#L105) |
 | 逐项对读 | 《伦理学》IIIp8，Gebhardt II 147 | [使同一物持续存在的力量与外因](systems/parallel/Spinoza.md#externallimit) | [`externalLimit`](systems/arguments/Spinoza.lean#L6) |
 | 逐项对读 | 《政治论》V.4，拉丁电子本 | [没有战争和出于坚毅的和平](systems/parallel/Spinoza.md#quiet) | [`quiet`](systems/arguments/Spinoza.lean#L84) |
@@ -165,11 +183,17 @@
 | 逐项对读 | 〈伦理学讲演〉英文本，往格兰切斯特的路，电子本 PDF 第 8 页 | [去格兰切斯特的路与赶到那里的用时](systems/parallel/Wittgenstein.md#routes) | [`routes`](systems/arguments/Wittgenstein.lean#L35) |
 | HUM-011 | 《自然宗教对话录》II.7–9 | [克里安西斯对斐罗的答话](notes/entries/20-Hume.md#hum-011) | [`limitsOfTransfer`](chapters/Hume.lean#L131) |
 | HUM-023 | 《道德原则研究》附录一，第 3 段 | [由有用而追溯至人类幸福](notes/entries/20-Hume.md#hum-023) | [`concernForHumanHappiness`](chapters/Hume.lean#L271) |
+| LBN-008 | 《神义论》第一部 §8 | [若无最好者便无世界受造](notes/entries/19-Leibniz.md#lbn-008) | [`choiceAndOptimum`](chapters/Leibniz.lean#L99) |
+| LBN-017 | 《论组合术》附证，A3 背面，第 14–19 步 | [运动着的整体和异于它的推动者](notes/entries/19-Leibniz.md#lbn-017) | [`movingWhole`](chapters/Leibniz.lean#L220) |
 | SPN-071 | 《伦理学》IIp49、IId2、IIa3 | [存在和被理解两方面的依存](notes/entries/18-Spinoza.md#spn-071) | [`p2EssenceOfIdea`](chapters/Spinoza.lean#L798) |
 | SPN-072 | 《伦理学》IIp49 证明末尾及绎理 | [这项肯定与三角形的观念](notes/entries/18-Spinoza.md#spn-072) | [`p2ThisAffirmation`](chapters/Spinoza.lean#L808) |
 | SPN-126 | 《伦理学》Vp42 证明，参 Vp32、Vp3 绎理、Vp38 | [享有理智之爱与心灵对情感的力量](notes/entries/18-Spinoza.md#spn-126) | [`p5comparisons`](chapters/Spinoza.lean#L1372) |
 | SPN-133 | 《伦理学》Vp42 证明后半 | [从程度的比较到节制情欲的能力](notes/entries/18-Spinoza.md#spn-133) | [`p5powerOverAppetites`](chapters/Spinoza.lean#L1477) |
 | SPN-134 | 《伦理学》Vp42 命题及证明末句 | [享有至福与已经作出的节制](notes/entries/18-Spinoza.md#spn-134) | [`p5exerciseAndBlessedness`](chapters/Spinoza.lean#L1490) |
+| 校记 | 答阿尔诺，Janet 第一卷，第 594–596 页 | [经由身体而表达的运动](notes/companion/Leibniz.md#s1) | [`throughBody`](notes/checks/Leibniz.lean#L5) |
+| 校记 | 答阿尔诺，Janet 第一卷，第 596 页 | [第二行的针刺和痛](notes/companion/Leibniz.md#s2) | [`prickAtB`](notes/checks/Leibniz.lean#L18) |
+| 校记 | 答阿尔诺，Janet 第一卷，第 596–597 页 | [先前已表达的针刺诸原因](notes/companion/Leibniz.md#s3) | [`beforeThePrick`](notes/checks/Leibniz.lean#L31) |
+| 校记 | 《神义论》第一部 §§8–10、《单子论》§§53–55 | [从上帝已选取这个世界判断](notes/companion/Leibniz.md#s5) | [`fromTheChoice`](notes/checks/Leibniz.lean#L57) |
 | 校记 | 《伦理学》IVp72 附释 | [从临危失信说到合力立约的条件](notes/companion/Spinoza.md#s2) | [`counselAndPact`](notes/checks/Spinoza.lean#L35) |
 | 校记 | 《神学政治论》第十六章 | [许诺后才察觉的损害](notes/companion/Spinoza.md#s3) | [`promiseWithoutFraud`](notes/checks/Spinoza.lean#L49) |
 | 校记 | 《道德相对主义的基础》III.2，第 49 页，IV，第 69 页 | [行动者预期的读法和目光的朝向](notes/companion/Inquiry.md#s2) | [`direction`](notes/checks/Inquiry.lean#L42) |

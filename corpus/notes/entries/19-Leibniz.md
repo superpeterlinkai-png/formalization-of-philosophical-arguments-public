@@ -130,7 +130,7 @@
 
 > le témoignage des autres
 
-疾病造成的记忆空白，可以由旁人的证言补上。德奥菲勒还谈到失忆期间故意做过的事可能招致惩罚。要凭这类连接认定归属，就得分辨证言是否可靠。
+疾病造成的记忆空白，可以由旁人的证言补上。德奥菲勒还谈到在一段后来因病忘掉的时间里故意做过的事可能招致惩罚。要凭这类连接认定归属，就得分辨证言是否可靠。
 
 ### LBN-007
 
@@ -150,19 +150,19 @@
 
 > s’il n’y avait pas le meilleur
 
-莱布尼茨以智慧所作的选择说明，若可能世界中没有最好的，上帝就一个也不会创造。若用等级模拟这个论证，还得看同一等级能否容下不同方案。
+莱布尼茨以智慧所作的选择说明，若可能世界中没有最好的，上帝就一个也不会创造。他把各处、各个时间的一切存在者合计为一个世界。
 
 ### LBN-008
 
-推论　[`uniquelyBest`](../../chapters/Leibniz.lean#L99) · [`tiedPlans`](../../chapters/Leibniz.lean#L113) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-008)
+推论　[`choiceAndOptimum`](../../chapters/Leibniz.lean#L99) · [`reasonToPrefer`](../../chapters/Leibniz.lean#L110) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-008)
 
-把各可能世界的完善程度用自然数评分。若每个受造世界的得分都不低于任何候选世界，则在没有世界达到最高分的情况下，没有世界受造。对每个受造世界而言，它是唯一的最优者，当且仅当没有别的世界与它同分。
+假定智慧使受造世界至少与任一可能世界同样好。那么若没有最好者，就没有世界受造。若有世界受造，就有一个受造的世界至少与所有可能世界同样好。
 
 ~~~text
-∀ (W : 𝒰) (q : W → ℕ) (made : W → Prop), (∀ w, made(w) ⟶ ∀ v, q(v) ≤ q(w)) ⟶ (¬ (∃ w, ∀ v, q(v) ≤ q(w)) ⟶ ¬ (∃ w, made(w))) ∧ (∀ a, made(a) ⟶ ((∀ w, (∀ v, q(v) ≤ q(w)) ⟶ w = a) ↔ (∀ w, q(w) = q(a) ⟶ w = a)))
+∀ (W : 𝒰) (asGood : W ⟶ W ⟶ Prop) (made : W ⟶ Prop), (∀ w, made(w) ⟶ ∀ v, asGood(w,v)) ⟶ (¬ (∃ w, ∀ v, asGood(w,v)) ⟶ ¬ (∃ w, made(w))) ∧ ((∃ w, made(w)) ⟶ ∃ w, made(w) ∧ ∀ v, asGood(w,v))
 ~~~
 
-**范围**　分数取自然数。给两个不同方案同记零分，它们便都最优。要从最优说到唯一，须说明为何排除并列。
+**范围**　附证另据《单子论》§§53–55。若选取须有胜于其余选择的理由，并且在一切有关方面相等就没有偏取其一的理由，才能进一步说明最好者的唯一性。
 
 ## 军官坚守岗位
 
@@ -174,7 +174,7 @@
 
 ### LBN-009
 
-推论　[`guardOnDuty`](../../chapters/Leibniz.lean#L119) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-009)
+推论　[`guardOnDuty`](../../chapters/Leibniz.lean#L122) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-009)
 
 若有尽职的办法，尽职必留守，进城干预必离岗，则进城干预都会失职，且至少有一种尽职的办法不进城干预。
 
@@ -194,7 +194,7 @@
 
 ### LBN-010
 
-推论　[`freedomAndOrder`](../../chapters/Leibniz.lean#L129) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-010)
+推论　[`freedomAndOrder`](../../chapters/Leibniz.lean#L132) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-010)
 
 设行动者有理解和自发性，决定行动的条件在现实中具备，且凡具备这套条件的情形都发生这一行动。若还有不发生这一行动的可能情形，那么行动在现实中发生，理解、自发性和相反者的可能性同时具备，且有一种情形既缺少这套决定条件，也没有发生这一行动。
 
@@ -210,11 +210,11 @@
 
 > une différence interne
 
-第 8 节从单子须有质说起，第 9 节要求任意两个单子彼此有别，且差别可落实在内在规定上。两种表述都要用同一批可供辨认的规定。
+第 8 节从单子须有质说起，第 9 节要求任意两个单子彼此有别，且差别可落实在内在规定上。下面两向都读第 9 节的内在规定。
 
 ### LBN-011
 
-概念与条件　[`internalDiscernment`](../../chapters/Leibniz.lean#L137) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-011)
+概念与条件　[`internalDiscernment`](../../chapters/Leibniz.lean#L140) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-011)
 
 任意两个不同对象至少有一项内在规定不同，当且仅当在所有所列规定上都相同的对象就是同一个。
 
@@ -234,7 +234,7 @@
 
 ### LBN-012
 
-校读　[`millTest`](../../chapters/Leibniz.lean#L153) · [`millWithoutLocalization`](../../chapters/Leibniz.lean#L163) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-012)
+校读　[`millTest`](../../chapters/Leibniz.lean#L156) · [`millWithoutLocalization`](../../chapters/Leibniz.lean#L166) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-012)
 
 若机械说明一旦成立，就能在所察之物中找到某项解释知觉，而所察各项都解释不了知觉，那么机械说明不成立。若再假定解释知觉的途径只有机械说明或诉诸简单实体，便须转向简单实体。
 
@@ -254,7 +254,7 @@
 
 ### LBN-013
 
-推论　[`perceptionBeforeAwakening`](../../chapters/Leibniz.lean#L170) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-013)
+推论　[`perceptionBeforeAwakening`](../../chapters/Leibniz.lean#L173) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-013)
 
 若觉察必有知觉，且到醒来为止每一步的知觉都要求上一步有知觉，那么由醒时有觉察、起点无觉察，可知起点已有未被觉察的知觉。
 
@@ -270,11 +270,11 @@
 
 > hors de cette suite des choses contingentes
 
-若以先前的运动说明现在的运动，仍可继续追问前一运动的理由。说整个系列的充分理由本身毋须再求理由，和称其为必然存在者，在推论中各有用处。
+若以先前的运动说明现在的运动，仍可继续追问前一运动的理由。第 8 节称必然者自身带有它存在的理由。下式的 R 专指还须向别处另求的理由。
 
 ### LBN-014
 
-推论　[`beyondTheSeries`](../../chapters/Leibniz.lean#L187) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-014)
+推论　[`beyondTheSeries`](../../chapters/Leibniz.lean#L190) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-014)
 
 若有最终根据，每个偶然者都另有理由，而任何最终根据都没有进一步的理由，则有一个不属偶然系列的最终根据。对这同一个根据，若它一旦不是必然存在就另有理由，便可推出它必然存在。
 
@@ -294,7 +294,7 @@
 
 ### LBN-015
 
-推论　[`reversalOfSpace`](../../chapters/Leibniz.lean#L196) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-015)
+推论　[`reversalOfSpace`](../../chapters/Leibniz.lean#L199) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-015)
 
 两种安置有相同的相对构形。若这使每条候选理由对二者同样适用，而二者有别又须有独适用于第一种的理由，则两种安置相同。
 
@@ -314,7 +314,7 @@
 
 ### LBN-016
 
-校读　[`liAndMatter`](../../chapters/Leibniz.lean#L207) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-016)
+校读　[`liAndMatter`](../../chapters/Leibniz.lean#L210) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-016)
 
 若理是完善性的来源而第一质料无此属性，二者就不同。另可让零和一都有该属性、二没有，且零和一仍然有别。
 
@@ -326,7 +326,7 @@
 
 ## 回溯中所有物体合称为 C
 
-[《论组合术》附《上帝存在的证明》，莱比锡，1666，A3 背面，公理一与步骤 14–19，扫描第 17 页](<https://archive.org/details/ita-bnc-mag-00000844-001/page/n16/mode/1up>)
+[《论组合术》附《上帝存在的证明》，莱比锡，1666，A3 背面，第 5–7 项与步骤 14–19，扫描第 17 页](<https://archive.org/details/ita-bnc-mag-00000844-001/page/n16/mode/1up>)
 
 > comprehendimus in C.
 
@@ -334,15 +334,15 @@
 
 ### LBN-017
 
-反例　[`moverOfWhole`](../../chapters/Leibniz.lean#L216) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-017)
+推论　[`movingWhole`](../../chapters/Leibniz.lean#L220) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-017)
 
-设每个物体要么就是整体 C，要么是 C 的真部分，且有异于 C 的事物推动 C。若再规定推动 C 的都不是它的真部分，就有一个非物体的推动者。另可用自然数构造一例，以零代表整体，仍满足最初两项条件，而每一项都是物体，凡推动整体的都是它的真部分。
+若 C 的各部分都运动，各部分运动足以使整体运动，且凡运动者都有异于它的推动者，便可知 C 运动，并有异于它的推动者。再假定凡推动 C 的物体或为 C 自身、或为它的部分，而 C 的推动者都不是它的部分，才可推出有一个非物体的推动者。
 
 ~~~text
-∀ (A : 𝒰) (body part moves : A → Prop) (c : A), (∀ x, body(x) ⟶ x = c ∨ part(x)) ⟶ (∃ x, moves(x) ∧ x ≠ c) ⟶ ((∀ x, moves(x) ⟶ ¬ part(x)) ⟶ ∃ x, moves(x) ∧ ¬ body(x)) ∧ (∃ B P M : ℕ → Prop, (∀ x, B(x) ⟶ x = 0 ∨ P(x)) ∧ (∃ x, M(x) ∧ x ≠ 0) ∧ (∀ x, B(x)) ∧ (∀ x, M(x) ⟶ P(x)))
+∀ (A : 𝒰) (body moving part : A ⟶ Prop) (moves : A ⟶ A ⟶ Prop) (c : A), (∀ x, part(x) ⟶ moving(x)) ⟶ ((∀ x, part(x) ⟶ moving(x)) ⟶ moving(c)) ⟶ (∀ y, moving(y) ⟶ ∃ x, moves(x,y) ∧ x ≠ y) ⟶ moving(c) ∧ (∃ x, moves(x,c) ∧ x ≠ c) ∧ ((∀ x, moves(x,c) ⟶ body(x) ⟶ x = c ∨ part(x)) ⟶ (∀ x, moves(x,c) ⟶ ¬ part(x)) ⟶ ∃ x, moves(x,c) ∧ ¬ body(x))
 ~~~
 
-**范围**　反例取零作整体，非零者作部分，一作发动者。它检验从「异于整体」到「非物体」这一小段。原文接着谈无限力量，须另用它的定义。
+**范围**　第 16 步原印作 per 6。由部分运动推出整体运动见第 7 项公理三。第 18 步所说的回溯范围和“异于”的含义分作两个条件。第 19 步另用无限力量的定义。
 
 ## 辨认红色和说出标志
 
@@ -354,7 +354,7 @@
 
 ### LBN-018
 
-推论　[`discriminatingMarks`](../../chapters/Leibniz.lean#L234) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-018)
+推论　[`discriminatingMarks`](../../chapters/Leibniz.lean#L236) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-018)
 
 给定能认出某物，且对每一别物都能找到一项本物具备、对方缺少的标志。若还有某一别物具备本物所有能说出的标志，则虽已认出本物，它仍有说不出的标志，也无法单凭可说的标志逐个排除全部别物。
 
@@ -374,7 +374,7 @@
 
 ### LBN-019
 
-推论　[`constituent`](../../chapters/Leibniz.lean#L249) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-019)
+推论　[`constituent`](../../chapters/Leibniz.lean#L251) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-019)
 
 若有复合物，各复合物都含简单成分，简单者无真部分，而有广延者都有真部分，则某个复合物含有无广延的简单成分。
 
@@ -394,7 +394,7 @@
 
 ### LBN-020
 
-推论　[`sourceOfChange`](../../chapters/Leibniz.lean#L261) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-020)
+推论　[`sourceOfChange`](../../chapters/Leibniz.lean#L263) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-020)
 
 在受造物中，若每个简单者都经历自然变化，每个经历自然变化的事物都有这种变化的根源，且外在于某个简单者的原则不能成为它的变化根源，那么每个简单者都经历自然变化，并在自身之内有这种变化的根源。
 
@@ -406,7 +406,7 @@
 
 ### LBN-021
 
-推论　[`createdSimple`](../../chapters/Leibniz.lean#L274) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-021)
+推论　[`createdSimple`](../../chapters/Leibniz.lean#L276) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-021)
 
 在受造物中，设有复合物，每个复合物都含简单成分，简单者没有真部分，而有广延者都有真部分。再设每个简单者都经历自然变化，凡经历这种变化的都有变化的根源，外在于一个简单者的原则又不能成为它的变化根源。那么某个复合物中有一个简单成分，它没有广延，却经历自然变化，并且在自身之内有这种变化的根源。
 
@@ -426,7 +426,7 @@
 
 ### LBN-022
 
-例证　[`localReasons`](../../chapters/Leibniz.lean#L286) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-022)
+例证　[`localReasons`](../../chapters/Leibniz.lean#L288) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-022)
 
 可以在自然数上规定一种给出理由的关系，使每项都有一个更早的理由，且凡给出理由者的编号都比它所说明者大。在这个系列中，没有哪一项缺少进一步的理由。
 
@@ -438,7 +438,7 @@
 
 ### LBN-023
 
-推论　[`seriesAndNecessity`](../../chapters/Leibniz.lean#L300) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-023)
+推论　[`seriesAndNecessity`](../../chapters/Leibniz.lean#L302) · [分章原文与回译](../../../catalog/texts/Leibniz.md#lbn-023)
 
 若至少有一个最后根据，每个偶然者都另有理由，而任何最后根据都没有进一步的理由，那么并非一切都属偶然。若再规定凡不必然者都属偶然，就有一个最后根据既不属偶然又是必然的。
 
@@ -446,4 +446,4 @@
 ∀ (A : 𝒰) (G C N : A → Prop) (R : A → A → Prop), (∃ x, G(x)) ⟶ (∀ x, C(x) ⟶ ∃ y, R(y,x)) ⟶ (∀ x, G(x) ⟶ ¬ (∃ y, R(y,x))) ⟶ ¬ (∀ x, C(x)) ∧ ((∀ x, ¬ N(x) ⟶ C(x)) ⟶ ∃ x, G(x) ∧ ¬ C(x) ∧ N(x))
 ~~~
 
-**范围**　附加的分类条件把「不必然」送回须另有理由的情形。此处未论证最后根据的唯一性。
+**范围**　R 只表示还须另求的理由。附加的分类条件把「不必然」送回须另有理由的情形。此处未论证最后根据的唯一性。

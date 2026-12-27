@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "0fc600afc3dba12789155408ecfb1b1c64c0a92628576431b04177f0149a8930", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "e845a1381ef3c84606b59e4431c252d54c5b0a4e471d0a6121d7182b48663a25", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -142,6 +142,15 @@ def report():
            "[第四部命题 72 附释和《神学政治论》第十六章](notes/Spinoza.md#立约时的诈意和后来解除承诺的许可)论及立约时有无诈意，"
            "前者谈合力、共有权利的约定，后者举许诺不进食的情形。旧式用一个谓词同时表示两项劝告，现取附释的反证逐步回推。"
            "《神学政治论》第二十章没有说公民建议废除的法律后来怎样裁决。《政治论》V.4 以心灵的坚毅说明和平，原稿另设的两城已经撤去。", "",
+           "## 莱布尼茨的几处论证", "",
+           "[《论组合术》初印本](../catalog/texts/Leibniz.md#lbn-017)第 17 步说推动者异于整体 C。"
+           "第 18 步要排除一切物体，涉及回溯的范围和部分能否推动整体。修订后分别列出两个条件。"
+           "《论普遍精神的学说》说的是所信的内容相反，原来只写了一处相信、另一处没有这一信念。", "",
+           "[答阿尔诺](notes/Leibniz.md#针刺知觉与察觉)谈针刺以前就已有的表象。三项附证依第 594–597 页读。"
+           "原式另造了一列没有挨针的事件。答贝尔谈的是灵魂中许多当下的思想，旧式所加的两步复原已经撤去。", "",
+           "[《神义论》第一部 §§8–10](../catalog/texts/Leibniz.md#lbn-008)先从智慧说到若没有最好者便没有世界受造，"
+           "继而请读者从已受造的世界判断。说明偏取其一的理由还用到《单子论》§§53–55，另列附证。"
+           "相关命题已撤去给世界评分和给两项善加总的算法。", "",
            "## 对照表", "",
            "旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。"
            "附证的原位置用于追溯版本。", "",
@@ -177,7 +186,7 @@ def report():
             link, formula, name, path, line = (r[x] for x in ("address", "formula", "name", "path", "line"))
             title = "正文附证"
         require(name == row["name"] and formula == row["formula"] and prior["formula"] == row["prior"], k)
-        slug = name.rsplit(".", 1)[-1]
+        slug = name.split(",")[0].rsplit(".", 1)[-1]
         doc.append(f"| {title} | {row['locator']} | [{row['title']}]({link}) | [`{slug}`]({path}#L{line}) |")
     data = ("\n".join(doc) + "\n").encode()
     target = ROOT / "REVISIONS.md"

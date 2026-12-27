@@ -1,21 +1,27 @@
 namespace Read.Leibniz
 
-/-- Meditationes (1684). At fixed angular speed, extending a spoke
-    carries its tip faster. The possibility of extension is explicit. -/
-theorem wheel {M : Type} (faster : M → M → Prop)
-    (extend : ∀ m, ∃ n, faster n m) :
-    ¬ ∃ m, ∀ n, ¬ faster n m := by
-  rintro ⟨m,top⟩
-  obtain ⟨n,f⟩ := extend m
-  exact top n f
+/-- Meditationes (1684). All points turn in the same time.
+    Compare only radii available as extensions of this wheel. -/
+theorem wheel (available : Nat → Prop) (speed : Nat → Nat)
+    (extend : ∀ r, available r → ∃ s, available s ∧ r < s)
+    (faster : ∀ r s, available r → available s → r < s → speed r < speed s) :
+    ¬ ∃ r, available r ∧ ∀ s, available s → speed s ≤ speed r := by
+  rintro ⟨r,hr,top⟩
+  obtain ⟨s,hs,lt⟩ := extend r hr
+  exact Nat.not_lt_of_le (top s hs) (faster r s hr hs lt)
 
-/-- Nouveaux essais, Preface. Hearing a nonzero combination and
-    hearing every element of that combination are different tests. -/
-theorem waves (a b : Nat) (sound : 0 < a + b) :
-    (0 < a ∨ 0 < b) ∧
-    (a + b ≠ b → 0 < a) ∧ (a + b ≠ a → 0 < b) ∧
-    (∃ u v : Nat, 0 < u + v ∧ u = 0) := by
-  refine ⟨?_, ?_, ?_, 0, 1, by decide, rfl⟩ <;> omega
+/-- Nouveaux essais, Preface. Separate the force of 'cent mille
+    riens' from the claim Leibniz makes about each particular wave. -/
+theorem waves {W : Type} (heard : Prop) (affected perceived : W → Prop)
+    (roar : heard)
+    (noSoundFromNothing : (∀ w, ¬ perceived w) → ¬ heard)
+    (eachMotion : ∀ w, heard → affected w)
+    (perception : ∀ w, affected w → perceived w) :
+    ¬ (∀ w, ¬ perceived w) ∧ ∀ w, affected w ∧ perceived w := by
+  refine ⟨fun none => noSoundFromNothing none roar, ?_⟩
+  intro w
+  have hw := eachMotion w roar
+  exact ⟨hw, perception w hw⟩
 
 /-- Monadologie 64–67. Iterating a local premise produces paths of every
     prescribed finite depth. No first or last material atom is posited. -/
@@ -24,43 +30,48 @@ inductive Descent {X : Type} (sub : X → X → Prop) (live : X → Prop) (x : X
   | start : live x → Descent sub live x 0 x
   | step {n y z} : Descent sub live x n y → sub z y → live z → Descent sub live x (n+1) z
 
+/-- Monadologie 64–68. The endpoint after a positive number of
+    steps is a proper part of the starting body. -/
 theorem organism {X : Type} (sub : X → X → Prop) (live : X → Prop)
+    (proper : ∀ y, ¬ sub y y)
+    (inside : ∀ a b c, sub a b → sub b c → sub a c)
     (parts : ∀ y, live y → ∃ z, sub z y ∧ live z)
-    (x : X) (hx : live x) (n : Nat) : ∃ y, live y ∧ Descent sub live x n y := by
+    (x : X) (hx : live x) (n : Nat) :
+    ∃ y, live y ∧ Descent sub live x (n+1) y ∧ sub y x ∧ y ≠ x := by
   induction n with
-  | zero => exact ⟨x, hx, .start hx⟩
+  | zero =>
+    obtain ⟨y,p,hy⟩ := parts x hx
+    exact ⟨y,hy,.step (.start hx) p hy,p,fun e => proper x (e ▸ p)⟩
   | succ n ih =>
-    obtain ⟨y,hy,h⟩ := ih
-    obtain ⟨z,p,hz⟩ := parts y hy
-    exact ⟨z,hz,.step h p hz⟩
+    obtain ⟨y,hy,h,p,_⟩ := ih
+    obtain ⟨z,q,hz⟩ := parts y hy
+    have r := inside z y x q p
+    exact ⟨z,hz,.step h q hz,r,fun e => proper x (e ▸ r)⟩
 
-/-- Theodicy 8–10. A global preference need not maximize every local
-    component. The extra feasibility condition rules out combining
-    the two best components. No cardinal scale is attributed to God. -/
-theorem connectedGoods :
-    ∃ (feasible : Nat → Nat → Prop) (a b : Nat),
-      feasible a b ∧ (∀ x y, feasible x y → x+y ≤ a+b) ∧
-      (∃ x y, feasible x y ∧ a < x) ∧
-      (∀ x y, feasible x y → a < x → y < b) := by
-  refine ⟨fun x y => (x = 2 ∧ y = 5) ∨ (x = 3 ∧ y = 3),
-    2, 5, Or.inl ⟨rfl,rfl⟩, ?_, ⟨3,3,Or.inr ⟨rfl,rfl⟩,by decide⟩, ?_⟩
-  · rintro _ _ (⟨rfl,rfl⟩ | ⟨rfl,rfl⟩) <;> decide
-  · rintro _ _ (⟨rfl,rfl⟩ | ⟨rfl,rfl⟩) <;> decide
+/-- Theodicy 9–10. Fix the particular evil and the particular
+    good that Leibniz says would not have been reached without it.
+    The necessity premise is restricted to the cases compared. -/
+theorem connectedGoods {W : Type} (within evil good : W → Prop)
+    (actual : W) (present : evil actual) (obtained : good actual)
+    (depends : ∀ w, within w → good w → evil w) :
+    ∀ w, within w → ¬ evil w → w ≠ actual ∧ good actual ∧ ¬ good w := by
+  intro w hw absent
+  have missing : ¬ good w := fun h => absent (depends w hw h)
+  exact ⟨fun same => absent (same.symm ▸ present), obtained, missing⟩
 
-/-- Leibniz to Clarke V, 47. One coordinate system is used for the
-    two arrangements. The theorem identifies a common displacement
-    algebraically and does not interpret it as an absolute motion. -/
-theorem places {X : Type} (there here : X → Int) (a : X) :
-    (∀ x y, there x - there y = here x - here y) ↔
-      ∀ x, there x = here x + (there a - here a) := by
+/-- Fifth paper to Clarke §47. A precedes B in a place.
+    Signed separations on a line represent the relations to C, E, F, G. -/
+theorem places {X : Type} (u v : X → Int) (a b : X) (refs : X → Prop)
+    (present : ∃ r, refs r) (still : ∀ r, refs r → v r = u r) :
+    (∀ r, refs r → v b - v r = u a - u r) ↔ v b = u a := by
   constructor
-  · intro h x
-    have := h x a
+  · intro h
+    obtain ⟨r,hr⟩ := present
+    have := h r hr
+    rw [still r hr] at this
     omega
-  · intro h x y
-    have hx := h x
-    have hy := h y
-    omega
+  · intro h r hr
+    rw [still r hr,h]
 
 /-- 1679. The man (6) contains animal (2) and rational (3). Neither of
     the latter is a species of the other. Common *positive* multiples
@@ -106,28 +117,30 @@ theorem pairwise :
     exact ⟨2,by omega,by omega⟩
   · exact fun ⟨x,h⟩ => h x rfl
 
-/-- Reply in the debate with Bayle. A persistent transition
-    law can change the observed state. A single value need not encode a
-    tendency. The pair is an editorial representation, not parts of a soul. -/
-theorem tendency :
-    ∃ (step : Bool × Bool → Bool × Bool) (u v : Bool × Bool),
-      u.1 = v.1 ∧ (step u).1 ≠ (step v).1 ∧
-      step (step u) = u ∧ step (step v) = v ∧
-      ¬ ∃ f : Bool → Bool, ∀ x, f x.1 = (step x).1 := by
-  let turn : Bool × Bool → Bool × Bool := fun p => (if p.2 then !(p.1) else p.1,p.2)
-  refine ⟨turn,(false,true),(false,false),rfl,by decide,rfl,rfl,?_⟩
-  rintro ⟨_,h⟩
-  exact Bool.false_ne_true ((h (false,false)).symm.trans (h (false,true)))
+/-- Reply to Bayle, Rorarius. Each present thought tends towards
+    a change. In the comparison with the universe it expresses,
+    the same ground explains the two corresponding changes. -/
+theorem tendency {T C U R : Type} (present : T → Prop)
+    (tends : T → C → Prop) (express : C → U → Prop)
+    (inner : R → C → Prop) (world : R → U → Prop)
+    (particular : ∀ t, present t → ∃ c, tends t c)
+    (represents : ∀ t c, present t → tends t c → ∃ u, express c u)
+    (same : ∀ c u, express c u → ∃ r, inner r c ∧ world r u) :
+    ∀ t, present t → ∃ c u r, tends t c ∧ express c u ∧ inner r c ∧ world r u := by
+  intro t ht
+  obtain ⟨c,hc⟩ := particular t ht
+  obtain ⟨u,hu⟩ := represents t c ht hc
+  obtain ⟨r,h⟩ := same c u hu
+  exact ⟨c,u,r,hc,hu,h⟩
 
-/-- Opposed beliefs. Replacing 'believes in this subject' by a
-    predicate independent of the finite mode requires another premise. -/
-theorem bearers :
-    ∃ (substance : Bool → Nat) (belief : Bool → Prop),
-      substance false = substance true ∧ belief true ∧ ¬ belief false ∧
-      ¬ ∃ bare : Nat → Prop, ∀ i, belief i ↔ bare (substance i) := by
-  refine ⟨fun _ => 0,fun i => i = true,rfl,rfl,Bool.false_ne_true,?_⟩
-  rintro ⟨_,h⟩
-  exact Bool.false_ne_true ((h false).mpr ((h true).mp rfl))
+/-- Considérations sur la doctrine d’un esprit universel.
+    P and Q record *believing* opposed contents. Exclusion is the
+    premise Leibniz uses for the subject of these acts. -/
+theorem bearers {S : Type} (p q : S → Prop) (a b : S)
+    (first : p a) (other : q b) (opposed : ∀ s, ¬ (p s ∧ q s)) :
+    a ≠ b := by
+  intro e
+  exact opposed b ⟨e ▸ first, other⟩
 
 /-- Second essay on dynamics, 3 at 2 versus 2 at 3. -/
 theorem meeting :
@@ -192,14 +205,18 @@ theorem drum :
   exact ⟨fun a => a = false,false,rfl,(by decide),rfl,Iff.rfl,
     ⟨true,by decide⟩,Bool.false_ne_true⟩
 
-/-- A IV,10 p.35. What a judge would wish in just the accused's
-    place may not be what that judge could grant from every place. -/
-theorem judge :
-    ∃ (welcome : Bool → Bool → Prop) (pardon : Bool),
-      welcome false pardon ∧ ¬ welcome true pardon ∧
-      (∀ i, ∃ a, welcome i a) ∧ ¬ ∃ a, ∀ i, welcome i a := by
-  exact ⟨Eq,false,rfl,Ne.symm Bool.false_ne_true,fun i => ⟨i,rfl⟩,
-    fun ⟨_,h⟩ => Bool.false_ne_true ((h false).trans (h true).symm)⟩
+/-- Méditation sur la notion commune de la justice, A IV 10, p. 35.
+    Distinguish the judgment made from the accused's place from
+    the review of everyone concerned. Leave the balance open. -/
+theorem judge {I D : Type} (concerned : I → Prop) (considered : D → I → Prop)
+    (just : D → Prop) (prevails : D → Prop)
+    (review : ∀ d, just d → ∀ i, concerned i → considered d i)
+    (balance : ∀ d, just d → prevails d)
+    (accused : I) (others : ∃ i, concerned i ∧ i ≠ accused) :
+    ∀ d, just d → prevails d ∧ ∃ i, i ≠ accused ∧ concerned i ∧ considered d i := by
+  intro d h
+  obtain ⟨i,hi,diff⟩ := others
+  exact ⟨balance d h, i, diff, hi, review d h i hi⟩
 
 /-- Preliminary discourse §5. Refuting a particular objection can
     undercut a reason for disbelief without proving the doctrine. -/
@@ -254,11 +271,23 @@ theorem doubles :
   · rintro ⟨i,p,q,e⟩
     exact ⟨⟨i,p,e⟩,by omega⟩
 
-/-- 为 Gallois 写的稿本，A II 1，第 352 页第 5–13 行，参第 349 页。若正数全体能算作一个整体而有一个数，任何真部分都不能与它同数。再加入把倍数配尽可据以同数这一步。 -/
-theorem wholeNumber :
-    ∀ (M : (Nat → Prop) → Nat → Prop) (G : Nat → Prop), (∀ x, G x → 0 < x) → ¬ G 1 → (∀ n, M (fun x => 0 < x) n → M G n) → (∀ F n, (∀ x, F x → 0 < x) → (∃ x, 0 < x ∧ ¬ F x) → M (fun x => 0 < x) n → ¬ M F n) → ¬ ∃ n, M (fun x => 0 < x) n := by
-  rintro M G sub miss same greater ⟨n,h⟩
-  exact greater G n sub ⟨1,Nat.zero_lt_one,miss⟩ h (same n h)
+/-- A II 1, 349 and 352. Use the actual doubling map. The passage
+    from pairing to equality of number remains an explicit premise. -/
+theorem wholeNumber {N : Type} (number : (Nat → Prop) → N → Prop)
+    (byPairing : ∀ (f : Nat → Nat) (n : N),
+      (∀ i j, f i = f j → i = j) →
+      number (fun x => 0 < x) n → number (fun y => ∃ i, 0 < i ∧ y = f i) n)
+    (greater : ∀ F n, (∀ x, F x → 0 < x) → (∃ x, 0 < x ∧ ¬ F x) →
+      number (fun x => 0 < x) n → ¬ number F n) :
+    ¬ ∃ n, number (fun x => 0 < x) n := by
+  rintro ⟨n,h⟩
+  let E := fun y : Nat => ∃ i, 0 < i ∧ y = 2*i
+  have pos : ∀ x, E x → 0 < x := by
+    rintro x ⟨i,hi,rfl⟩
+    omega
+  have miss : ¬ E 1 := fun ⟨i,hi,e⟩ => doubles.2.1 i hi e.symm
+  exact greater E n pos ⟨1, Nat.zero_lt_one, miss⟩ h
+    (byPairing (fun i => 2*i) n doubles.1 h)
 
 /-- 《论最小与最大，论物体与心灵》，A VI 3，第 5 号，第 98 页。此稿借开方把正平方数配回正整数。检验唯一性和确为真部两件事。 -/
 theorem squares :
@@ -283,19 +312,19 @@ end Read.Leibniz
 namespace Scope.Leibniz
 open Read.Leibniz
 
-/-- 把每个候选都有更快的运动，读成存在一个运动比一切运动都快。 -/
+/-- 删去可以把每个可取的半径再向外延长这一项。 -/
 theorem altered_wheel : ¬ (
-    ∀ {M : Type} (R : M → M → Prop), (∀ x, ∃ y, R y x) → ∃ y, ∀ x, R y x) := by
+    ∀ (A : Nat → Prop) (v : Nat → Nat), (∀ r s, A r → A s → r < s → v r < v s) → ¬ ∃ r, A r ∧ ∀ s, A s → v s ≤ v r) := by
   intro h
-  obtain ⟨y,k⟩ := h (fun a b : Nat => b < a) (fun x => ⟨x+1,Nat.lt_succ_self x⟩)
-  exact Nat.lt_irrefl y (k y)
+  exact h (fun r => r ≤ 10) (fun r => r) (fun _ _ _ _ lt => lt)
+    ⟨10, Nat.le_refl _, fun _ hs => hs⟩
 
-/-- 把全部相对位置保存读成每一物的坐标不动。 -/
+/-- 删去参照物仍在原处的条件。 -/
 theorem altered_places : ¬ (
-    ∀ {X : Type} (u v : X → Int) (a : X), (∀ x y, u x - u y = v x - v y) ↔ ∀ x, u x = v x + (u a - u a)) := by
+    ∀ {X : Type} (u v : X → Int) (a b : X) (R : X → Prop), (∃ r, R r) → ((∀ r, R r → v b - v r = u a - u r) ↔ v b = u a)) := by
   intro h
-  let p := fun a : Bool => if a then (1 : Int) else 0
-  have he := (h p (fun i => p i + 1) false).mp (by intros; omega) false
-  exact (by decide : (0 : Int) ≠ 1) he
+  have e := (h (fun x : Int => x) (fun x => if x = 0 then 1 else x)
+    1 2 (fun r => r = 0) ⟨0,rfl⟩).mp (by rintro _ rfl; decide)
+  exact (by decide : (2 : Int) ≠ 1) e
 
 end Scope.Leibniz

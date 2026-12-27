@@ -95,25 +95,28 @@ theorem mistakenTestimony :
       (id false : Bool) ≠ id true := by
   exact ⟨fun _ _ => True, .step (.refl false) trivial, Bool.false_ne_true⟩
 
--- LBN-008. Wisdom rules out a better plan. The ranking may have ties.
-theorem uniquelyBest {W : Type} (q : W → Nat) (made : W → Prop)
-    (wise : ∀ w, made w → ∀ v, q v ≤ q w) :
-    (¬ (∃ w, ∀ v, q v ≤ q w) → ¬ (∃ w, made w)) ∧
-    (∀ a, made a → ((∀ w, (∀ v, q v ≤ q w) → w = a) ↔
-      (∀ w, q w = q a → w = a))) := by
-  refine ⟨fun none ⟨w,h⟩ => none ⟨w,wise w h⟩, ?_⟩
-  intro a ha
-  have optimal := wise a ha
+-- Théodicée I §8. The weak comparison is not assigned a numerical measure.
+theorem choiceAndOptimum {W : Type} (asGood : W → W → Prop) (made : W → Prop)
+    (wise : ∀ w, made w → ∀ v, asGood w v) :
+    (¬ (∃ w, ∀ v, asGood w v) → ¬ (∃ w, made w)) ∧
+    ((∃ w, made w) → ∃ w, made w ∧ ∀ v, asGood w v) := by
   constructor
-  · intro unique w equal
-    exact unique w (fun v => by rw [equal]; exact optimal v)
-  · intro noTie w best
-    exact noTie w (Nat.le_antisymm (optimal w) (best a))
+  · rintro none ⟨w,h⟩
+    exact none ⟨w,wise w h⟩
+  · rintro ⟨w,h⟩
+    exact ⟨w,h,wise w h⟩
 
-theorem tiedPlans :
-    ∃ q : Bool → Nat, (∀ w, q w ≤ q true) ∧
-      (∀ w, q w ≤ q false) ∧ true ≠ false :=
-  ⟨fun _ => 0, fun _ => Nat.le_refl _, fun _ => Nat.le_refl _, (by decide : true ≠ false)⟩
+-- A supplementary reading of Monadologie §§53–55.
+theorem reasonToPrefer {W : Type} (asGood ground : W → W → Prop)
+    (made : W → Prop)
+    (wise : ∀ w, made w → ∀ v, asGood w v)
+    (select : ∀ w, made w → ∀ v, v ≠ w → ground w v)
+    (fit : ∀ w v, asGood w v → asGood v w → ¬ ground w v) :
+    ∀ w, made w → ∀ v, (∀ t, asGood v t) → v = w := by
+  intro w hw v best
+  apply Classical.byContradiction
+  intro ne
+  exact fit w v (wise w hw v) (best w) (select w hw v ne)
 
 -- LBN-009. Guarding the post and intervening in town.
 theorem guardOnDuty {A : Type} (D S I : A → Prop)
@@ -212,23 +215,22 @@ theorem liAndMatter {A : Type} (S : A → Prop) (l m : A) :
     exact hm (eq ▸ hl)
   · exact ⟨fun n => n < 2, by decide, by decide, by decide, by decide⟩
 
--- LBN-017 · Dissertatio de arte combinatoria, Demonstratio, steps 14–19.
-theorem moverOfWhole {A : Type} (body part moves : A → Prop) (c : A)
-    (allBodies : ∀ x, body x → x = c ∨ part x)
-    (cause : ∃ x, moves x ∧ x ≠ c) :
-    ((∀ x, moves x → ¬ part x) → ∃ x, moves x ∧ ¬ body x) ∧
-    (∃ B P M : Nat → Prop, (∀ x, B x → x = 0 ∨ P x) ∧
-      (∃ x, M x ∧ x ≠ 0) ∧ (∀ x, B x) ∧ (∀ x, M x → P x)) := by
-  constructor
-  · intro external
-    obtain ⟨x, h, ne⟩ := cause
-    exact ⟨x, h, fun hb => (allBodies x hb).elim ne (external x h)⟩
-  · refine ⟨fun _ => True, fun n => n ≠ 0, fun n => n = 1, ?_, ⟨1,rfl,by decide⟩,
-      fun _ => trivial, ?_⟩
-    · intro x _
-      exact Classical.em (x = 0)
-    · intro n hn
-      exact hn.symm ▸ (by decide : (1 : Nat) ≠ 0)
+-- A3v, items 5, 7 and steps 14–18. The original print at step
+-- 16 reads per 6. Item 7 states the rule about all moving parts.
+theorem movingWhole {A : Type} (body moving part : A → Prop)
+    (moves : A → A → Prop) (c : A)
+    (members : ∀ x, part x → moving x)
+    (together : (∀ x, part x → moving x) → moving c)
+    (other : ∀ y, moving y → ∃ x, moves x y ∧ x ≠ y) :
+    moving c ∧ (∃ x, moves x c ∧ x ≠ c) ∧
+      ((∀ x, moves x c → body x → x = c ∨ part x) →
+       (∀ x, moves x c → ¬ part x) → ∃ x, moves x c ∧ ¬ body x) := by
+  have whole := together members
+  have cause := other c whole
+  refine ⟨whole, cause, ?_⟩
+  intro coverage outside
+  obtain ⟨x,h,ne⟩ := cause
+  exact ⟨x,h, fun b => (coverage x h b).elim ne (outside x h)⟩
 
 -- LBN-018 · Meditationes, Janet I, pp. 621–622.
 theorem discriminatingMarks {X K : Type} (has : K → X → Prop) (say : K → Prop)

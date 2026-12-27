@@ -104,7 +104,7 @@ Read.Spinoza.propheticSigns,propext
 Scope.Spinoza.altered_fire,
 Scope.Spinoza.altered_externalLimit,
 Read.Leibniz.wheel,
-Read.Leibniz.waves,"propext, Classical.choice, Quot.sound"
+Read.Leibniz.waves,
 Read.Leibniz.organism,
 Read.Leibniz.connectedGoods,
 Read.Leibniz.places,"propext, Classical.choice, Quot.sound"
@@ -126,10 +126,10 @@ Read.Leibniz.reply,"propext, Classical.choice, Quot.sound"
 Read.Leibniz.naturalOrder,
 Read.Leibniz.garden,"propext, Classical.choice, Quot.sound"
 Read.Leibniz.doubles,"propext, Classical.choice, Quot.sound"
-Read.Leibniz.wholeNumber,
+Read.Leibniz.wholeNumber,"propext, Classical.choice, Quot.sound"
 Read.Leibniz.squares,"propext, Classical.choice, Quot.sound"
 Scope.Leibniz.altered_wheel,
-Scope.Leibniz.altered_places,"propext, Classical.choice, Quot.sound"
+Scope.Leibniz.altered_places,
 Read.Hume.otherSource,
 Read.Hume.appendix,
 Read.Hume.rowers,

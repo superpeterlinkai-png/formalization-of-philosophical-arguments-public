@@ -298,47 +298,46 @@ theorem memoryWithTestimony {S A : Type} (R T : S → S → Prop) (owner : S →
 
 ## LBN-008
 
-**Creation in the absence of an optimum and the possibility of ties**
+**An optimum among the possible worlds**
 
-G. W. Leibniz · Essais de Théodicée · [Première partie, § 8, Janet II, p. 88](<https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier#:~:text=s%E2%80%99il%20n%E2%80%99y%20avait%20pas%20le%20meilleur>)
+G. W. Leibniz · Essais de Théodicée · [Première partie, §8, Janet II, p. 88](<https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier#:~:text=s%E2%80%99il%20n%E2%80%99y%20avait%20pas%20le%20meilleur>)
 
 [逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-008) · [本章](../../corpus/systems/Leibniz.md)
 
-Leibniz argues that perfect wisdom would create nothing if there were no best world. The model expresses this through the rule that any world actually produced must be optimal. It then asks a separate question about the uniqueness of an optimum on a numerical ranking. Two candidates can share the highest score.
+Leibniz considers all existing things throughout time and space together as one world. If there were no best among the possible worlds, God would have produced none. In the next step he uses the fact of creation.
 
 > s’il n’y avait pas le meilleur
 
-*Reconstruction*
+*The conditional and its application*
 
-W possible worlds · q degree of perfection on a numerical scale · made world produced · a a world taken to be produced
+W possible worlds · asGood x y means that x is at least as good as y in the relevant respects · made x records that x is produced
 
 **Formal logic**
 
 ```text
-∀ (W : 𝒰) (q : W → ℕ) (made : W → Prop), (∀ w, made(w) ⟶ ∀ v, q(v) ≤ q(w)) ⟶ (¬ (∃
-w, ∀ v, q(v) ≤ q(w)) ⟶ ¬ (∃ w, made(w))) ∧ (∀ a, made(a) ⟶ ((∀ w, (∀ v, q(v) ≤ q(w))
-⟶ w = a) ↔ (∀ w, q(w) = q(a) ⟶ w = a)))
+∀ (W : 𝒰) (asGood : W ⟶ W ⟶ Prop) (made : W ⟶ Prop), (∀ w, made(w) ⟶ ∀ v,
+asGood(w,v)) ⟶ (¬ (∃ w, ∀ v, asGood(w,v)) ⟶ ¬ (∃ w, made(w))) ∧ ((∃ w, made(w)) ⟶ ∃
+w, made(w) ∧ ∀ v, asGood(w,v))
 ```
 
 **Back-translation**
 
-Suppose every created world scores at least as high as any candidate. If no candidate attains a highest score, none is created. For each created world, it is the unique optimum exactly when no distinct world ties its score.
+Assume that any world produced is at least as good as every possible world. In the absence of an optimum no world is produced. Given that a world is produced, some world produced is optimal.
 
 **Scope of the reconstruction**
 
-The ranking by natural numbers and the auxiliary example of tied scores test what the optimization rule alone implies. The creation of a world is left open.
+The comparison concerns whole worlds. It uses no numerical scale. The supplementary proof takes the grounds for preferring one world from Monadologie §§53–55.
 
-[Lean 4 · uniquelyBest](../../corpus/chapters/Leibniz.lean#L99)
+[Lean 4 · choiceAndOptimum](../../corpus/chapters/Leibniz.lean#L99)
 
 ```lean
-theorem uniquelyBest {W : Type} (q : W → Nat) (made : W → Prop)
-    (wise : ∀ w, made w → ∀ v, q v ≤ q w) :
-    (¬ (∃ w, ∀ v, q v ≤ q w) → ¬ (∃ w, made w)) ∧
-    (∀ a, made a → ((∀ w, (∀ v, q v ≤ q w) → w = a) ↔
-      (∀ w, q w = q a → w = a)))
+theorem choiceAndOptimum {W : Type} (asGood : W → W → Prop) (made : W → Prop)
+    (wise : ∀ w, made w → ∀ v, asGood w v) :
+    (¬ (∃ w, ∀ v, asGood w v) → ¬ (∃ w, made w)) ∧
+    ((∃ w, made w) → ∃ w, made w ∧ ∀ v, asGood w v)
 ```
 
-[Related proof · tiedPlans](../../corpus/chapters/Leibniz.lean#L113)
+[Related proof · reasonToPrefer](../../corpus/chapters/Leibniz.lean#L110)
 
 ## LBN-009
 
@@ -371,7 +370,7 @@ Assume duty can be fulfilled, fulfilling it requires remaining at the post and i
 
 The result concerns the officer’s available conduct. What the soldiers will do and whether anyone else intervenes are unspecified.
 
-[Lean 4 · guardOnDuty](../../corpus/chapters/Leibniz.lean#L119)
+[Lean 4 · guardOnDuty](../../corpus/chapters/Leibniz.lean#L122)
 
 ```lean
 theorem guardOnDuty {A : Type} (D S I : A → Prop)
@@ -412,7 +411,7 @@ Grant intelligence and spontaneity. Suppose the determining conditions actually 
 
 The contrary case and the two capacities enter as separate premises. Intelligence and spontaneity play no role in the inference about where the contrary case falls.
 
-[Lean 4 · freedomAndOrder](../../corpus/chapters/Leibniz.lean#L129)
+[Lean 4 · freedomAndOrder](../../corpus/chapters/Leibniz.lean#L132)
 
 ```lean
 theorem freedomAndOrder {W : Type} (I S : Prop) (D A : W → Prop) (w : W)
@@ -429,7 +428,7 @@ G. W. Leibniz · La Monadologie · [§§ 8–9, Janet I, p. 708](<https://fr.wik
 
 [逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-011) · [本章](../../corpus/systems/Leibniz.md)
 
-Sections 8 and 9 require an internal difference between any two distinct monads. Restrict the available predicates to marks counted as intrinsic. Under classical reasoning this requirement amounts to identity whenever all those marks agree. The range of intrinsic marks still needs a substantive account.
+Section 8 argues that monads must have qualities. Section 9 says that any two monads differ and locates a ground of discernibility in an intrinsic determination. Both formulations tested here concern §9.
 
 > une différence interne
 
@@ -452,7 +451,7 @@ Every distinct pair differs on at least one nominated internal mark exactly when
 
 The range of marks must already capture what may count as an intrinsic difference. Both directions use classical reasoning.
 
-[Lean 4 · internalDiscernment](../../corpus/chapters/Leibniz.lean#L137)
+[Lean 4 · internalDiscernment](../../corpus/chapters/Leibniz.lean#L140)
 
 ```lean
 theorem internalDiscernment {A P : Type} (F : P → A → Prop) :
@@ -491,7 +490,7 @@ If a mechanical explanation would be discoverable in some inspected item and non
 
 The auxiliary model grants a mechanical explanation that inspection fails to locate. The further move to simple substance depends on a separate restriction of the alternatives.
 
-[Lean 4 · millTest](../../corpus/chapters/Leibniz.lean#L153)
+[Lean 4 · millTest](../../corpus/chapters/Leibniz.lean#L156)
 
 ```lean
 theorem millTest {P : Type} (M S : Prop) (explains : P → Prop)
@@ -500,7 +499,7 @@ theorem millTest {P : Type} (M S : Prop) (explains : P → Prop)
     ¬ M ∧ ((S ∨ M) → S)
 ```
 
-[Related proof · millWithoutLocalization](../../corpus/chapters/Leibniz.lean#L163)
+[Related proof · millWithoutLocalization](../../corpus/chapters/Leibniz.lean#L166)
 
 ## LBN-013
 
@@ -533,7 +532,7 @@ Suppose awareness entails perception and, up to awakening, every perception at t
 
 A finite succession of indices substitutes for the intervening course of natural change. The starting index can be chosen during the interval of unawareness.
 
-[Lean 4 · perceptionBeforeAwakening](../../corpus/chapters/Leibniz.lean#L170)
+[Lean 4 · perceptionBeforeAwakening](../../corpus/chapters/Leibniz.lean#L173)
 
 ```lean
 theorem perceptionBeforeAwakening (P A : Nat → Prop) (n : Nat)
@@ -573,9 +572,9 @@ Assume a final ground exists, every contingent member has a further reason, and 
 
 **Scope of the reconstruction**
 
-The existence of a final ground enters as a premise. The step to necessity requires the additional conditional only for the ground in question.
+The necessary being carries the reason for its own existence. R records a further reason to be sought elsewhere. The existence of a final ground is assumed. The additional conditional is needed only for that ground.
 
-[Lean 4 · beyondTheSeries](../../corpus/chapters/Leibniz.lean#L187)
+[Lean 4 · beyondTheSeries](../../corpus/chapters/Leibniz.lean#L190)
 
 ```lean
 theorem beyondTheSeries {A : Type} (G C N : A → Prop) (R : A → A → Prop)
@@ -616,7 +615,7 @@ Take two arrangements with the same relative configuration. Suppose each candida
 
 Invariance rules out a reason that distinguishes this pair by absolute location. Whether such a distinction is admissible belongs to the dispute with Clarke.
 
-[Lean 4 · reversalOfSpace](../../corpus/chapters/Leibniz.lean#L196)
+[Lean 4 · reversalOfSpace](../../corpus/chapters/Leibniz.lean#L199)
 
 ```lean
 theorem reversalOfSpace {W C K : Type} (pos : W → C) (reason : K → W → Prop)
@@ -657,7 +656,7 @@ If Li is a source of perfection and prime matter lacks this attribute, they diff
 
 The indices illustrate how Li and God might share one attribute. Whether Leibniz’s reading of the reports warrants their identification requires other premises.
 
-[Lean 4 · liAndMatter](../../corpus/chapters/Leibniz.lean#L207)
+[Lean 4 · liAndMatter](../../corpus/chapters/Leibniz.lean#L210)
 
 ```lean
 theorem liAndMatter {A : Type} (S : A → Prop) (l m : A) :
@@ -667,46 +666,49 @@ theorem liAndMatter {A : Type} (S : A → Prop) (l m : A) :
 
 ## LBN-017
 
-**A mover distinct from the whole and a mover outside it**
+**The motion of C and its mover**
 
-G. W. Leibniz · Dissertatio de arte combinatoria · [Leipzig, 1666, sig. A3v, Demonstratio existentiae Dei, ax. 1 and steps 14–19 (PDF 17)](<https://archive.org/details/ita-bnc-mag-00000844-001/page/n16/mode/1up>)
+G. W. Leibniz · Dissertatio de arte combinatoria · [Leipzig 1666, sig. A3v, items 5–7 and steps 14–19 (PDF 17)](<https://archive.org/details/ita-bnc-mag-00000844-001/page/n16/mode/1up>)
 
 [逐条核读](../../corpus/notes/entries/19-Leibniz.md#lbn-017) · [本章](../../corpus/systems/Leibniz.md)
 
-Leibniz collects the moving bodies into one whole and invokes a mover distinct from it. A part can be distinct from the whole. The model exhibits that possibility and shows why the inference to an incorporeal mover needs a reason for excluding the parts as movers of the whole. It takes the motion of the whole and its distinct mover for granted.
+Leibniz gathers the bodies in the regress under one name C. The parts are in motion, so C is in motion. Axiom 1 supplies a mover other than C. Step 18 calls this mover incorporeal.
 
 > Si quid movetur, datur aliud movens.
 
-*Countermodel*
+*Conditional reconstruction of steps 14–18*
 
-c whole · body ranges over the whole and its parts by hypothesis · part proper part of c · moves mover of c · B, P, M counterparts on ℕ with c = 0
+c whole · moving x means x is in motion · moves x y means x moves y · part x means x is a part of C · body x means x is corporeal
 
 **Formal logic**
 
 ```text
-∀ (A : 𝒰) (body part moves : A → Prop) (c : A), (∀ x, body(x) ⟶ x = c ∨ part(x)) ⟶
-(∃ x, moves(x) ∧ x ≠ c) ⟶ ((∀ x, moves(x) ⟶ ¬ part(x)) ⟶ ∃ x, moves(x) ∧ ¬ body(x))
-∧ (∃ B P M : ℕ → Prop, (∀ x, B(x) ⟶ x = 0 ∨ P(x)) ∧ (∃ x, M(x) ∧ x ≠ 0) ∧ (∀ x,
-B(x)) ∧ (∀ x, M(x) ⟶ P(x)))
+∀ (A : 𝒰) (body moving part : A ⟶ Prop) (moves : A ⟶ A ⟶ Prop) (c : A), (∀ x,
+part(x) ⟶ moving(x)) ⟶ ((∀ x, part(x) ⟶ moving(x)) ⟶ moving(c)) ⟶ (∀ y, moving(y) ⟶
+∃ x, moves(x,y) ∧ x ≠ y) ⟶ moving(c) ∧ (∃ x, moves(x,c) ∧ x ≠ c) ∧ ((∀ x, moves(x,c)
+⟶ body(x) ⟶ x = c ∨ part(x)) ⟶ (∀ x, moves(x,c) ⟶ ¬ part(x)) ⟶ ∃ x, moves(x,c) ∧ ¬
+body(x))
 ```
 
 **Back-translation**
 
-Suppose every body is the whole or part of it and something else moves the whole. Excluding parts as movers yields an incorporeal mover. A separate model with whole zero satisfies the initial conditions while making every individual bodily and every mover a part.
+If every part moves, if motion of all parts suffices for motion of C, and if whatever moves has a distinct mover, C moves and has a distinct mover. A nonbodily mover follows if any bodily mover of C must be C itself or a part of C and no mover of C is such a part.
 
 **Scope of the reconstruction**
 
-The proof assumes motion and a distinct mover. The additional exclusion is what disallows the numerical example. It leaves the later inference to infinite power untouched.
+The print at step 16 reads per 6. Item 7, axiom 3, gives the rule for motion of the whole. The last two conditions distinguish coverage by the regress from excluding a part as mover. Step 19 invokes a further definition.
 
-[Lean 4 · moverOfWhole](../../corpus/chapters/Leibniz.lean#L216)
+[Lean 4 · movingWhole](../../corpus/chapters/Leibniz.lean#L220)
 
 ```lean
-theorem moverOfWhole {A : Type} (body part moves : A → Prop) (c : A)
-    (allBodies : ∀ x, body x → x = c ∨ part x)
-    (cause : ∃ x, moves x ∧ x ≠ c) :
-    ((∀ x, moves x → ¬ part x) → ∃ x, moves x ∧ ¬ body x) ∧
-    (∃ B P M : Nat → Prop, (∀ x, B x → x = 0 ∨ P x) ∧
-      (∃ x, M x ∧ x ≠ 0) ∧ (∀ x, B x) ∧ (∀ x, M x → P x))
+theorem movingWhole {A : Type} (body moving part : A → Prop)
+    (moves : A → A → Prop) (c : A)
+    (members : ∀ x, part x → moving x)
+    (together : (∀ x, part x → moving x) → moving c)
+    (other : ∀ y, moving y → ∃ x, moves x y ∧ x ≠ y) :
+    moving c ∧ (∃ x, moves x c ∧ x ≠ c) ∧
+      ((∀ x, moves x c → body x → x = c ∨ part x) →
+       (∀ x, moves x c → ¬ part x) → ∃ x, moves x c ∧ ¬ body x)
 ```
 
 ## LBN-018
@@ -742,7 +744,7 @@ Suppose an object is recognized. For each rival there is a mark the object has a
 
 The rival sharing all statable marks is a premise. Failure on that comparison leaves open which other comparisons a spoken description could settle.
 
-[Lean 4 · discriminatingMarks](../../corpus/chapters/Leibniz.lean#L234)
+[Lean 4 · discriminatingMarks](../../corpus/chapters/Leibniz.lean#L236)
 
 ```lean
 theorem discriminatingMarks {X K : Type} (has : K → X → Prop) (say : K → Prop)
@@ -786,7 +788,7 @@ Assume a composite exists, each composite has a simple constituent, simples lack
 
 The existence of a simple constituent comes from the account of aggregation. The proof adds the conclusion about extension for that constituent.
 
-[Lean 4 · constituent](../../corpus/chapters/Leibniz.lean#L249)
+[Lean 4 · constituent](../../corpus/chapters/Leibniz.lean#L251)
 
 ```lean
 theorem constituent {A : Type} (composite simple extended : A → Prop)
@@ -829,7 +831,7 @@ Suppose every created simple undergoes natural change and every creature undergo
 
 Being outside is read as failing to be internal to this particular simple. Classical reasoning is needed to infer internality on that reading. The proof supplies no thesis of a unique source.
 
-[Lean 4 · sourceOfChange](../../corpus/chapters/Leibniz.lean#L261)
+[Lean 4 · sourceOfChange](../../corpus/chapters/Leibniz.lean#L263)
 
 ```lean
 theorem sourceOfChange {A K : Type} (S C : A → Prop)
@@ -876,7 +878,7 @@ Assume a composite exists, every composite has a simple constituent, simples lac
 
 The same constituent witnesses simplicity, lack of extension and change. The domain is restricted to creatures so the inference never applies the law of created change to God.
 
-[Lean 4 · createdSimple](../../corpus/chapters/Leibniz.lean#L274)
+[Lean 4 · createdSimple](../../corpus/chapters/Leibniz.lean#L276)
 
 ```lean
 theorem createdSimple {A K : Type} (B S X C : A → Prop) (P : A → A → Prop)
@@ -921,7 +923,7 @@ There is a relation on natural numbers giving every member at least one earlier 
 
 The witness supplies local reasons throughout the series. A sufficient reason for the existence of the entire series would answer a different question.
 
-[Lean 4 · localReasons](../../corpus/chapters/Leibniz.lean#L286)
+[Lean 4 · localReasons](../../corpus/chapters/Leibniz.lean#L288)
 
 ```lean
 theorem localReasons :
@@ -961,9 +963,9 @@ Suppose a final ground exists, every contingent being has a further reason and n
 
 **Scope of the reconstruction**
 
-Only the second conclusion assumes the division of beings. The existence of a final ground is granted at the outset and its uniqueness remains open.
+R concerns a reason still to be sought. Only the second conclusion uses the division of beings. The premises grant the existence of a final ground and leave uniqueness open.
 
-[Lean 4 · seriesAndNecessity](../../corpus/chapters/Leibniz.lean#L300)
+[Lean 4 · seriesAndNecessity](../../corpus/chapters/Leibniz.lean#L302)
 
 ```lean
 theorem seriesAndNecessity {A : Type} (G C N : A → Prop) (R : A → A → Prop)

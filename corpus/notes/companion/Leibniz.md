@@ -4,67 +4,67 @@
 
 ## S1
 
-`Recheck.LeibnizStudy.needleCriterion`　[Lean 声明与证明](../checks/Leibniz.lean#L7)
+`Recheck.LeibnizStudy.throughBody`　[Lean 声明与证明](../checks/Leibniz.lean#L5)
 
-能在后继心灵状态上标出痛，使每一许可的初始身心配对在各自变化后有痛恰在有针刺时，当且仅当任意两组许可配对只要后继心灵状态相同，后继身体有无针刺就相同。
+若每一运动都传到身体，每项身体变化都有相应的知觉，且这样的知觉也表达传来这种影响的运动，那么对每一运动都可指出它所引起的身体变化和相应的知觉，后者表达这一运动。
 
-**范围**　只核某种痛的有无。身体与心灵各以自己的方式从 A 时进到 B 时。
+**范围**　答阿尔诺第 594–596 页。把经身体而表达运动这一步列为条件，未要求这些知觉都清楚分明。
 
 ~~~text
-∀ {BodyA MindA BodyB MindB : Type} (allowed : BodyA → MindA → Prop) (move : BodyA → BodyB) (perceive : MindA → MindB) (prick : BodyB → Prop), (∃ (pain : MindB → Prop), ∀ (b : BodyA) (s : MindA), allowed b s → (pain (perceive s) ↔ prick (move b))) ↔ ∀ (b : BodyA) (s : MindA) (c : BodyA) (t : MindA), allowed b s → allowed c t → perceive s = perceive t → (prick (move b) ↔ prick (move c))
+∀ {U B M : Type} (reaches : U → B → Prop) (corresponds : B → M → Prop) (expresses : M → U → Prop), (∀ (u : U), ∃ (b : B), reaches u b) → (∀ (b : B), ∃ (m : M), corresponds b m) → (∀ (u : U) (b : B) (m : M), reaches u b → corresponds b m → expresses m u) → ∀ (u : U), ∃ (b : B), ∃ (m : M), reaches u b ∧ corresponds b m ∧ expresses m u
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {BodyA MindA BodyB MindB : Type} (allowed : BodyA → MindA → Prop) (move : BodyA → BodyB) (perceive : MindA → MindB) (prick : BodyB → Prop), Iff (@Exists (MindB → Prop) fun (pain : MindB → Prop) => ∀ (b : BodyA) (s : MindA), allowed b s → Iff (pain (perceive s)) (prick (move b))) (∀ (b : BodyA) (s : MindA) (c : BodyA) (t : MindA), allowed b s → allowed c t → @Eq MindB (perceive s) (perceive t) → Iff (prick (move b)) (prick (move c)))
+∀ {U B M : Type} (reaches : U → B → Prop) (corresponds : B → M → Prop) (expresses : M → U → Prop), (∀ (u : U), @Exists B fun (b : B) => reaches u b) → (∀ (b : B), @Exists M fun (m : M) => corresponds b m) → (∀ (u : U) (b : B) (m : M), reaches u b → corresponds b m → expresses m u) → ∀ (u : U), @Exists B fun (b : B) => @Exists M fun (m : M) => And (reaches u b) (And (corresponds b m) (expresses m u))
 ~~~
 
 </details>
 
 ## S2
 
-`Recheck.LeibnizStudy.antecedentDifference`　[Lean 声明与证明](../checks/Leibniz.lean#L26)
+`Recheck.LeibnizStudy.prickAtB`　[Lean 声明与证明](../checks/Leibniz.lean#L18)
 
-若初始的许可配对在变化后痛与针刺逐项相应，两组许可配对起初察觉到的内容相同，后来一组有针刺而另一组没有，则两组的初始心灵状态不同，后继心灵状态也不同。只据起初察觉到的内容，不能判准一切心灵状态后来是否痛。
+若 A 时灵魂表达物体的状态，两列各循本身规律变化时保持相应，B 时身体受针刺，且灵魂对这次针刺的表达便是痛感，则 B 时的灵魂表达同时的物体状态并感到痛。
 
-**范围**　原先没有分明察觉的差别仍可在后来产生影响。
+**范围**　答阿尔诺第 596 页。两个函数各给同一列的后继。表达的保持是前提，痛限于这里的一次针刺。
 
 ~~~text
-∀ {BodyA MindA BodyB MindB Notice : Type} (allowed : BodyA → MindA → Prop) (move : BodyA → BodyB) (perceive : MindA → MindB) (prick : BodyB → Prop) (pain : MindB → Prop) (noticed : MindA → Notice), (∀ (b : BodyA) (s : MindA), allowed b s → (pain (perceive s) ↔ prick (move b))) → ∀ (b c : BodyA) (s t : MindA), allowed b s → allowed c t → noticed s = noticed t → prick (move b) → ¬prick (move c) → s ≠ t ∧ perceive s ≠ perceive t ∧ ¬∃ (forecast : Notice → Prop), ∀ (u : MindA), pain (perceive u) ↔ forecast (noticed u)
+∀ {B S : Type} (b : B) (s : S) (motion : B → B) (succession : S → S) (expr : S → B → Prop) (prick : B → Prop) (pain : S → Prop), expr s b → (∀ (x : B) (y : S), expr y x → expr (succession y) (motion x)) → prick (motion b) → (∀ (y : S), expr y (motion b) → prick (motion b) → pain y) → expr (succession s) (motion b) ∧ pain (succession s)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {BodyA MindA BodyB MindB Notice : Type} (allowed : BodyA → MindA → Prop) (move : BodyA → BodyB) (perceive : MindA → MindB) (prick : BodyB → Prop) (pain : MindB → Prop) (noticed : MindA → Notice), (∀ (b : BodyA) (s : MindA), allowed b s → Iff (pain (perceive s)) (prick (move b))) → ∀ (b c : BodyA) (s t : MindA), allowed b s → allowed c t → @Eq Notice (noticed s) (noticed t) → prick (move b) → Not (prick (move c)) → And (@Ne MindA s t) (And (@Ne MindB (perceive s) (perceive t)) (Not (@Exists (Notice → Prop) fun (forecast : Notice → Prop) => ∀ (u : MindA), Iff (pain (perceive u)) (forecast (noticed u)))))
+∀ {B S : Type} (b : B) (s : S) (motion : B → B) (succession : S → S) (expr : S → B → Prop) (prick : B → Prop) (pain : S → Prop), expr s b → (∀ (x : B) (y : S), expr y x → expr (succession y) (motion x)) → prick (motion b) → (∀ (y : S), expr y (motion b) → prick (motion b) → pain y) → And (expr (succession s) (motion b)) (pain (succession s))
 ~~~
 
 </details>
 
 ## S3
 
-`Recheck.LeibnizStudy.sleepingCases`　[Lean 声明与证明](../checks/Leibniz.lean#L45)
+`Recheck.LeibnizStudy.beforeThePrick`　[Lean 声明与证明](../checks/Leibniz.lean#L31)
 
-可令真配真、假配假都获准，两种初始心灵状态的觉察都为假。身体从真出发有针刺，从假出发没有。对所有许可配对都能使后继的痛与针刺相应，却没有任何痛的标法能在任意搭配下保持这种相应。
+若曾有先受针的运动影响而未分明觉察的状态，这种影响伴有对针刺诸原因的表象，且此表象为后来痛感的一个原因，那么在某先前状态中已有这一表象，仍未分明觉察它，后来痛感的原因却已在其中。
 
-**范围**　为检验针刺例特取两值。把配对全部放开，变化规则照旧。
+**范围**　第 596–597 页。这里的表象和分明觉察都针对针刺诸原因。
 
 ~~~text
-∃ (allowed : Bool → Bool → Prop), ∃ (move : Bool → Bool), ∃ (perceive : Bool → Bool), ∃ (prick : Bool → Prop), ∃ (pain : Bool → Prop), ∃ (noticed : Bool → Bool), allowed true true ∧ allowed false false ∧ noticed true = false ∧ noticed false = false ∧ prick (move true) ∧ ¬prick (move false) ∧ (∀ (b s : Bool), allowed b s → (pain (perceive s) ↔ prick (move b))) ∧ ¬∃ (p : Bool → Prop), ∀ (b s : Bool), p (perceive s) ↔ prick (move b)
+∀ {S : Type} (affected represented distinct ground : S → Prop), (∃ (s : S), affected s ∧ ¬distinct s) → (∀ (s : S), affected s → represented s) → (∀ (s : S), represented s → ground s) → ∃ (s : S), represented s ∧ ¬distinct s ∧ ground s
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Bool → Prop) fun (allowed : Bool → Bool → Prop) => @Exists (Bool → Bool) fun (move : Bool → Bool) => @Exists (Bool → Bool) fun (perceive : Bool → Bool) => @Exists (Bool → Prop) fun (prick : Bool → Prop) => @Exists (Bool → Prop) fun (pain : Bool → Prop) => @Exists (Bool → Bool) fun (noticed : Bool → Bool) => And (allowed true true) (And (allowed false false) (And (@Eq Bool (noticed true) false) (And (@Eq Bool (noticed false) false) (And (prick (move true)) (And (Not (prick (move false))) (And (∀ (b s : Bool), allowed b s → Iff (pain (perceive s)) (prick (move b))) (Not (@Exists (Bool → Prop) fun (p : Bool → Prop) => ∀ (b s : Bool), Iff (p (perceive s)) (prick (move b))))))))))
+∀ {S : Type} (affected represented distinct ground : S → Prop), (@Exists S fun (s : S) => And (affected s) (Not (distinct s))) → (∀ (s : S), affected s → represented s) → (∀ (s : S), represented s → ground s) → @Exists S fun (s : S) => And (represented s) (And (Not (distinct s)) (ground s))
 ~~~
 
 </details>
 
 ## S4
 
-`Recheck.LeibnizStudy.bestWithRestFixed`　[Lean 声明与证明](../checks/Leibniz.lean#L62)
+`Recheck.LeibnizStudy.bestWithRestFixed`　[Lean 声明与证明](../checks/Leibniz.lean#L42)
 
 若安排 (a,b) 获准且没有更优的许可整体，固定 b 后每一获准的局部改进又都会改善整体，那么 (a,b) 获准且在 b 不变时没有更好的许可局部。任何局部优于 a 的许可安排都必须改变 b。
 
@@ -84,20 +84,20 @@
 
 ## S5
 
-`Recheck.LeibnizStudy.jointImprovement`　[Lean 声明与证明](../checks/Leibniz.lean#L77)
+`Recheck.LeibnizStudy.fromTheChoice`　[Lean 声明与证明](../checks/Leibniz.lean#L57)
 
-可令 (3,3) 获准，任意固定其一为 3 的许可安排都使另一项不超过 3。同时准许 (2,5)，它的和大于 3＋3，且没有许可组合的和超过它，(3,5) 却不获准。
+设凡受造的世界都至少与每个候选者同样好。选择它而舍别一世界须有理由，而若两者彼此都不逊于对方就没有这样的理由。给定已受造的世界，那么相对于每个不同的世界，它都不逊于后者，后者却达不到它的程度。
 
-**范围**　比较单改某项与两项一起改动能得到的结果。
+**范围**　读《神义论》第一部第 10 节的从结果判断，理由的限制来自《单子论》§§53–55。没有给出优越的程度。
 
 ~~~text
-∃ (allowed : Nat → Nat → Prop), allowed 3 3 ∧ (∀ (x : Nat), allowed x 3 → x ≤ 3) ∧ (∀ (y : Nat), allowed 3 y → y ≤ 3) ∧ allowed 2 5 ∧ 3 + 3 < 2 + 5 ∧ (∀ (x y : Nat), allowed x y → x + y ≤ 2 + 5) ∧ ¬allowed 3 5
+∀ {W : Type} (made : W → Prop) (asGood ground : W → W → Prop), (∀ (x : W), made x → ∀ (y : W), asGood x y) → (∀ (x : W), made x → ∀ (y : W), y ≠ x → ground x y) → (∀ (x y : W), asGood x y → asGood y x → ¬ground x y) → ∀ (a : W), made a → ∀ (y : W), y ≠ a → asGood a y ∧ ¬asGood y a
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Nat → Nat → Prop) fun (allowed : Nat → Nat → Prop) => And (allowed 3 3) (And (∀ (x : Nat), allowed x 3 → @LE.le Nat instLENat x 3) (And (∀ (y : Nat), allowed 3 y → @LE.le Nat instLENat y 3) (And (allowed 2 5) (And (@LT.lt Nat instLTNat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 3 3) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 2 5)) (And (∀ (x y : Nat), allowed x y → @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) x y) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) 2 5)) (Not (allowed 3 5)))))))
+∀ {W : Type} (made : W → Prop) (asGood ground : W → W → Prop), (∀ (x : W), made x → ∀ (y : W), asGood x y) → (∀ (x : W), made x → ∀ (y : W), @Ne W y x → ground x y) → (∀ (x y : W), asGood x y → asGood y x → Not (ground x y)) → ∀ (a : W), made a → ∀ (y : W), @Ne W y a → And (asGood a y) (Not (asGood y a))
 ~~~
 
 </details>

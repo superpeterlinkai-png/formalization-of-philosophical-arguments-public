@@ -163,21 +163,21 @@
   },
   {
     "theorem": "Read.Leibniz.wheel",
-    "old": "¬ ∃ x, ∀ y, ¬ R y x",
-    "new": "∃ y, ∀ x, R y x",
-    "note": "把每个候选都有更快的运动，读成存在一个运动比一切运动都快。",
-    "counter": "按自然数的严格大小关系记速度。任何值加一都超过原值。若有一个数超过全部候选，它还得超过自己。",
+    "old": "(∀ r, A r → ∃ s, A s ∧ r < s) → ",
+    "new": "",
+    "note": "删去可以把每个可取的半径再向外延长这一项。",
+    "counter": "只取原来轮缘以内直到轮缘的点，令轮缘的半径为十。以半径记速度的次序，越远依旧越快，轮缘已经最快。",
     "test": "Scope.Leibniz.altered_wheel",
-    "line": 287
+    "line": 316
   },
   {
     "theorem": "Read.Leibniz.places",
-    "old": "v x + (u a - v a)",
-    "new": "v x + (u a - u a)",
-    "note": "把全部相对位置保存读成每一物的坐标不动。",
-    "counter": "甲乙两处同时移动一格，全部有向差值都没变，甲的坐标已变。",
+    "old": "(∀ r, R r → v r = u r) → ",
+    "new": "",
+    "note": "删去参照物仍在原处的条件。",
+    "counter": "参照物从零移到一。A 先前在一，B 后来在二，两次都在参照物的右方一格，所占的坐标却不同。",
     "test": "Scope.Leibniz.altered_places",
-    "line": 294
+    "line": 323
   },
   {
     "theorem": "Read.MacFarlane.delay",

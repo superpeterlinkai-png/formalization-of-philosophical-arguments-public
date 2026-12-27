@@ -179,57 +179,57 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-008 | [Creation in the absence of an optimum and the possibility of ties](texts/Leibniz.md#lbn-008) | Première partie, § 8, Janet II, p. 88 | [`uniquelyBest`](../corpus/chapters/Leibniz.lean#L99) · [`tiedPlans`](../corpus/chapters/Leibniz.lean#L113) |
-| LBN-009 | [The officer required to hold his post](texts/Leibniz.md#lbn-009) | Première partie, § 24, Janet II, pp. 98–99 | [`guardOnDuty`](../corpus/chapters/Leibniz.lean#L119) |
-| LBN-010 | [A settled choice whose opposite remains possible](texts/Leibniz.md#lbn-010) | Troisième partie, § 288, Janet II, pp. 273–274 | [`freedomAndOrder`](../corpus/chapters/Leibniz.lean#L129) |
+| LBN-008 | [An optimum among the possible worlds](texts/Leibniz.md#lbn-008) | Première partie, §8, Janet II, p. 88 | [`choiceAndOptimum`](../corpus/chapters/Leibniz.lean#L99) · [`reasonToPrefer`](../corpus/chapters/Leibniz.lean#L110) |
+| LBN-009 | [The officer required to hold his post](texts/Leibniz.md#lbn-009) | Première partie, § 24, Janet II, pp. 98–99 | [`guardOnDuty`](../corpus/chapters/Leibniz.lean#L122) |
+| LBN-010 | [A settled choice whose opposite remains possible](texts/Leibniz.md#lbn-010) | Troisième partie, § 288, Janet II, pp. 273–274 | [`freedomAndOrder`](../corpus/chapters/Leibniz.lean#L132) |
 
 ## G. W. Leibniz · La Monadologie
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-011 | [Internal differences and the identity of indiscernibles](texts/Leibniz.md#lbn-011) | §§ 8–9, Janet I, p. 708 | [`internalDiscernment`](../corpus/chapters/Leibniz.lean#L137) |
-| LBN-012 | [What one can find inside the mill](texts/Leibniz.md#lbn-012) | § 17, Janet I, p. 709 | [`millTest`](../corpus/chapters/Leibniz.lean#L153) · [`millWithoutLocalization`](../corpus/chapters/Leibniz.lean#L163) |
-| LBN-013 | [From awakening to unnoticed perception](texts/Leibniz.md#lbn-013) | §§ 14, 20–23, Janet I, pp. 709–710 | [`perceptionBeforeAwakening`](../corpus/chapters/Leibniz.lean#L170) |
+| LBN-011 | [Internal differences and the identity of indiscernibles](texts/Leibniz.md#lbn-011) | §§ 8–9, Janet I, p. 708 | [`internalDiscernment`](../corpus/chapters/Leibniz.lean#L140) |
+| LBN-012 | [What one can find inside the mill](texts/Leibniz.md#lbn-012) | § 17, Janet I, p. 709 | [`millTest`](../corpus/chapters/Leibniz.lean#L156) · [`millWithoutLocalization`](../corpus/chapters/Leibniz.lean#L166) |
+| LBN-013 | [From awakening to unnoticed perception](texts/Leibniz.md#lbn-013) | §§ 14, 20–23, Janet I, pp. 709–710 | [`perceptionBeforeAwakening`](../corpus/chapters/Leibniz.lean#L173) |
 
 ## G. W. Leibniz · Principes de la nature et de la grâce fondés en raison
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-014 | [An ultimate reason outside the contingent series](texts/Leibniz.md#lbn-014) | §§ 7–8, Janet I, p. 727 | [`beyondTheSeries`](../corpus/chapters/Leibniz.lean#L187) |
+| LBN-014 | [An ultimate reason outside the contingent series](texts/Leibniz.md#lbn-014) | §§ 7–8, Janet I, p. 727 | [`beyondTheSeries`](../corpus/chapters/Leibniz.lean#L190) |
 
 ## G. W. Leibniz · Troisième écrit de Leibniz à Clarke
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-015 | [Reversing east and west](texts/Leibniz.md#lbn-015) | Third reply, §5, Janet I, p. 743. Cf. Clarke, p. 748 | [`reversalOfSpace`](../corpus/chapters/Leibniz.lean#L196) |
+| LBN-015 | [Reversing east and west](texts/Leibniz.md#lbn-015) | Third reply, §5, Janet I, p. 743. Cf. Clarke, p. 748 | [`reversalOfSpace`](../corpus/chapters/Leibniz.lean#L199) |
 
 ## G. W. Leibniz · Lettre de M. Leibniz sur la philosophie chinoise
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-016 | [Li, prime matter and the attribution of perfections](texts/Leibniz.md#lbn-016) | Section I, §§ IX, XII, XV, pp. 174–177 | [`liAndMatter`](../corpus/chapters/Leibniz.lean#L207) |
+| LBN-016 | [Li, prime matter and the attribution of perfections](texts/Leibniz.md#lbn-016) | Section I, §§ IX, XII, XV, pp. 174–177 | [`liAndMatter`](../corpus/chapters/Leibniz.lean#L210) |
 
 ## G. W. Leibniz · Dissertatio de arte combinatoria
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-017 | [A mover distinct from the whole and a mover outside it](texts/Leibniz.md#lbn-017) | Leipzig, 1666, sig. A3v, Demonstratio existentiae Dei, ax. 1 and steps 14–19 (PDF 17) | [`moverOfWhole`](../corpus/chapters/Leibniz.lean#L216) |
+| LBN-017 | [The motion of C and its mover](texts/Leibniz.md#lbn-017) | Leipzig 1666, sig. A3v, items 5–7 and steps 14–19 (PDF 17) | [`movingWhole`](../corpus/chapters/Leibniz.lean#L220) |
 
 ## G. W. Leibniz · Meditationes de cognitione, veritate et ideis
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-018 | [Recognition and articulable marks](texts/Leibniz.md#lbn-018) | 1684, Janet I (1900), pp. 621–622, paragraph beginning Obscura est notio | [`discriminatingMarks`](../corpus/chapters/Leibniz.lean#L234) |
+| LBN-018 | [Recognition and articulable marks](texts/Leibniz.md#lbn-018) | 1684, Janet I (1900), pp. 621–622, paragraph beginning Obscura est notio | [`discriminatingMarks`](../corpus/chapters/Leibniz.lean#L236) |
 
 ## G. W. Leibniz · La Monadologie
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| LBN-019 | [A nonextended constituent](texts/Leibniz.md#lbn-019) | §§1–3, Janet I, p. 707 | [`constituent`](../corpus/chapters/Leibniz.lean#L249) |
-| LBN-020 | [The internal source of natural change](texts/Leibniz.md#lbn-020) | §§7, 10–11, Janet I, pp. 707–708 | [`sourceOfChange`](../corpus/chapters/Leibniz.lean#L261) |
-| LBN-021 | [One and the same created simple](texts/Leibniz.md#lbn-021) | §§1–3, 7, 10–11, Janet I, pp. 707–708 | [`createdSimple`](../corpus/chapters/Leibniz.lean#L274) |
-| LBN-022 | [Local reasons without a terminal member](texts/Leibniz.md#lbn-022) | §§32, 36–37, Janet I, pp. 712–713 | [`localReasons`](../corpus/chapters/Leibniz.lean#L286) |
-| LBN-023 | [A final ground and the division of beings](texts/Leibniz.md#lbn-023) | §§36–38, Janet I, pp. 712–713 | [`seriesAndNecessity`](../corpus/chapters/Leibniz.lean#L300) |
+| LBN-019 | [A nonextended constituent](texts/Leibniz.md#lbn-019) | §§1–3, Janet I, p. 707 | [`constituent`](../corpus/chapters/Leibniz.lean#L251) |
+| LBN-020 | [The internal source of natural change](texts/Leibniz.md#lbn-020) | §§7, 10–11, Janet I, pp. 707–708 | [`sourceOfChange`](../corpus/chapters/Leibniz.lean#L263) |
+| LBN-021 | [One and the same created simple](texts/Leibniz.md#lbn-021) | §§1–3, 7, 10–11, Janet I, pp. 707–708 | [`createdSimple`](../corpus/chapters/Leibniz.lean#L276) |
+| LBN-022 | [Local reasons without a terminal member](texts/Leibniz.md#lbn-022) | §§32, 36–37, Janet I, pp. 712–713 | [`localReasons`](../corpus/chapters/Leibniz.lean#L288) |
+| LBN-023 | [A final ground and the division of beings](texts/Leibniz.md#lbn-023) | §§36–38, Janet I, pp. 712–713 | [`seriesAndNecessity`](../corpus/chapters/Leibniz.lean#L302) |
 
 ## David Hume · A Treatise of Human Nature
 

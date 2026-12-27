@@ -4,25 +4,25 @@
 
 原文一栏只摘便于找到段落的几个字。中文释意随上下文而定。公式明列本次读法所加的条件。回译须连同这些条件阅读。下列改写是编辑为检验范围特意设计的，不能归给原作者。
 
-## 积怨、绝交的动机与行动者的参与
+## 动机怎样起作用，行动者怎样参与
 
 ### reinforcement
 
-[《实践理性的可能性》第二版，〈一个人行动时发生了什么〉页 123](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=130>) · [正文第 17 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L17) · [Lean 第 5 行](../arguments/Velleman.lean#L5)
+[《实践理性的可能性》第二版，〈一个人行动时发生了什么〉页 123](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=130>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L21) · [Lean 第 5 行](../arguments/Velleman.lean#L5)
 
-> the weaker motive
+> the agent makes the weaker motive prevail
 
-较弱的动机
+行动者使较弱的动机获胜
 
-较弱的动机得到行动者的支持后可以获胜。比较力量时，维勒曼把这份支持也算进获胜的动机组合。
+在行动者审查的几项动机中，看来给出最强理由的那一项，原本的推动力可能最弱。依理由行事的愿望会给它增力。
 
 ~~~lean
 ∀ a b : Nat, a < b → ∃ r : Nat, b < a + r ∧ ∀ k : Nat, b < a + k ↔ r ≤ k
 ~~~
 
-**回译**　强度相加且用自然数记，弱的一边所获增援有一个刚好足以反超的最小值。
+**回译**　若把各项力量用自然数相加，原先较弱的一方要严格反超，所获增力至少要比原来的差额多一。达到这个数就够。
 
-**范围**　设了可以相加的量和严格胜出。数字不能衡量一个理由该不该接受，也未辨出什么干预才算行动者参与。
+**范围**　数值相加是这里加的条件。维勒曼从审查、选择和支持的作用来辨认行动者的参与，未给动机的力量定单位。
 
 **编者另设的条件检验**　把刚好达到最小增援量也算成未反超。
 
@@ -32,425 +32,427 @@
 
 [反例与反证](../arguments/Velleman.lean#L593)　按定义最小量本身已足以反超。把它代回严格不等式，就要求一个数严格小于自己。
 
-## 按照对行动的理解把事情做出来
+## 实践知识与行动的理由
 
 ### aim
 
-[《实践理性的可能性》第二版新导言页 4，参页 5](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=11>) · [正文第 23 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L23) · [Lean 第 20 行](../arguments/Velleman.lean#L20)
+[《实践理性的可能性》第二版新导言页 4，参页 5](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=11>) · [正文第 29 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L29) · [Lean 第 20 行](../arguments/Velleman.lean#L20)
 
-> doesn’t represent it
+> doesn’t represent it as an end in view
 
-并没有把它表象出来
+没有把理解设想成眼前要实现的目标
 
-维勒曼把追求理解同解除困惑联系起来。这里考察行动者没有预先表象理解这一目标，动作仍能符合随场合而异的自我描述的情形。
+维勒曼改称求理解的欲望为驱力。困惑解除时，产生于不理解的不安便平息了。
 
 ~~~lean
 ∀ {S : Type} (d : S → Bool) (imagineGoal : S → Prop), (∀ s, ¬imagineGoal s) → (∃ s t, d s ≠ d t) → (∃ act, Directed d act ∧ ¬∃ s, imagineGoal s) ∧ ∀ act, Directed d act → ¬∃ k, ∀ s, act s = k
 ~~~
 
-**回译**　假定每个场合都未另行表象「理解」这一目标，且有两个场合的自我描述不同。就有一种能逐处符合描述的行动安排，仍没有哪个场合表象了该目标。凡逐处相符的安排，动作都不会处处固定不变。
+**回译**　假定从未把理解本身设想为目标，而且至少有两次对动作的描述不同。让举动逐一符合描述，便得到了一个举动随场合而变的例子。凡是逐一符合这些描述的举动，都不会固定不变。
 
-**范围**　相符只作最低限度的试验。它没说明什么引起变化，没从没有明说目标推出行动无目的。
+**范围**　从两栏吻合，分不出是动作照着想法走，还是想法跟着动作走。驱力怎样引导行动还要另作解释。
 
 ### diversion
 
-[同书第十章〈信念的目的〉页 249](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=256>) · [正文第 29 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L29) · [Lean 第 32 行](../arguments/Velleman.lean#L32)
+[同书第十章〈信念的目的〉页 249](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=256>) · [正文第 43 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L43) · [Lean 第 32 行](../arguments/Velleman.lean#L32)
 
-> a biased belief
+> a biased belief is diverted from the truth
 
-一个受偏见影响的信念
+偏见使信念偏离真相
 
-偏见可以妨碍信念随证据调整。移去偏见后，受阻的纠正倾向才有机会显出来。
+信念即使暂时听不进证据，也可能是求真的倾向受阻。幻想自己备受欢迎，原就可以全然不理会证据。
 
 ~~~lean
 ∃ f g : Bool → Bool → Bool, (∀ e, f true e = g true e) ∧ f true true = true ∧ Revises f ∧ ¬Revises g ∧ ¬∃ p : (Bool → Bool) → Prop, ∀ h, Revises h ↔ p (h true)
 ~~~
 
-**回译**　有干扰时两套反应逐项相同，明有反证也照旧坚持。只在去除干扰时才显示其中一套能改。观察受阻一栏不足以分辨。
+**回译**　有干扰时，两种反应处处一样，遇到反证也照旧坚持。去掉干扰，其中一种才显出无反证时维持、有反证时修正的倾向。仅凭受阻时的表现辨不出这种差别。
 
-**范围**　把反证定得足够强，纠正定成两项反应。偶有改口仍不足以定义作者所谓以真为调节方向。
+**范围**　假定所举的反证足以使人改正。维勒曼所说的以真为目标还涉及什么机制调节信念。
 
-## 医生的预告同时给护士下了指示
+## 作决定时感到未来敞开
 
 ### nurse
 
-[〈认识上的自由〉页 50、54–55，安斯康姆的医生和护士](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=57>) · [正文第 35 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L35) · [Lean 第 312 行](../arguments/Velleman.lean#L312)
+[〈认识上的自由〉页 50、54–55，安斯康姆的医生和护士](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=57>) · [正文第 51 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L51) · [Lean 第 312 行](../arguments/Velleman.lean#L312)
 
-> lab
+> the nurse stands ready to do whatever the doctor says
 
-化验室
+医生怎样说，护士就准备照办
 
-医生说出目的地，护士就把话当指示。固定先行原因只会有一种预告，改变预告的内容却会改变护士的去向。
+医生对患者预告护士会送他去手术室。护士听作指示，医生换说另一个合理的地点，她也会照办。
 
 ~~~lean
 ∀ {D : Type} (go : D → D) (say : D → Prop) (s l : D), s ≠ l → (∀ x, go x = x) → (∀ x, say x ↔ x = s) → (go s = s ∧ go l = l) ∧ ¬say l ∧ ¬(∃ x, go x = s ∧ go x = l) ∧ ¬(∃ y, ∀ x, go x = y)
 ~~~
 
-**回译**　设手术室和化验室不同，护士总按预告去相应地点，医生实际只说手术室。说手术室就去手术室，说化验室就去化验室，尽管后者没有说出。同一答话不能让去处既是手术室又是化验室，也没有对所有答话固定不变的去处。
+**回译**　医生实际只说手术室。按护士照办的条件，说手术室便去手术室，若改说化验室就会去化验室。同一预告不能同时说对两个不同的去向，去向又随预告内容而变。
 
-**范围**　把可合理指示的地点当作输入域，按指示行动另作条件。反事实地换输入不表示完整先行原因相同而能有两个实际发言。
+**范围**　换掉预告所说的地点，是在问假若这样说会怎样。维勒曼仍容许固定全部先行原因后，医生实际只会说出其中一句。
 
 ### flight
 
-[〈实践知识札记〉页 346–350](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=353>) · [正文第 49 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L49) · [Lean 第 327 行](../arguments/Velleman.lean#L327)
+[〈实践知识札记〉页 346–350](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=353>) · [正文第 65 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L65) · [Lean 第 327 行](../arguments/Velleman.lean#L327)
 
-> only by believing
+> only by believing you will
 
-只有通过相信
+只有相信自己会飞才行
 
-彼得·潘先说只有相信才能飞。故事接着让孩子们知道，一旦相信就能飞。
+彼得·潘说只有相信会飞才能飞。故事还让孩子们知道，只要相信便能飞。
 
 ~~~lean
 (∃ f, OnlyIf f ∧ ¬IfBelieved f) ∧ ∀ g, OnlyIf g → IfBelieved g → g true = true ∧ g false = false
 ~~~
 
-**回译**　能飞须先相信，仍容许一概飞不起来。再给相信就能飞，才得到在相信和不信两种输入上各自应验。
+**回译**　单有“飞得起就一定信”，总也飞不起来仍合条件。再给“一信就能飞”，才同时得到相信便飞、不信便飞不起来的结果。
 
-**范围**　只试真假依赖。没有把某句话会使自己成真当成已经有证据相信它，也没有证明人能随意相信任何事。
+**范围**　这里只核对两句话各自说了什么。从自我应验到有根据的实践知识，仍须知道自己的相信会怎样促成事实。
 
-## 实践思考对动作的监督与接管
+## 叙述行动与共同作决定
 
 ### leaving
 
-[《从自我到自我》第二版，〈作为叙述者的自我〉页 301](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=318>) · [正文第 55 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L55) · [Lean 第 87 行](../arguments/Velleman.lean#L87)
+[《从自我到自我》第二版，〈作为叙述者的自我〉页 301](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=318>) · [正文第 89 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L89) · [Lean 第 87 行](../arguments/Velleman.lean#L87)
 
-> I’m leaving
+> tip the balance of his antecedent motives
 
-我这就走
+改变原先各项动机的力量对比
 
-「我这就走」可以给行动添一分力量。发话以前已有的动机强弱，也影响这句话能否改变结果。
+坐在办公室里说“我这就走”，有时能把催人动身的力量添到足够，也有说了照旧不动的时候。
 
 ~~~lean
 ∀ strength say cost : Nat, ((Goes strength say cost true ∧ ¬Goes strength say cost false) ↔ strength < cost ∧ cost ≤ strength + say) ∧ ((∀ t, Goes strength say cost t) ↔ cost ≤ strength) ∧ ((∀ t, ¬Goes strength say cost t) ↔ strength + say < cost)
 ~~~
 
-**回译**　发话才走、沉默就不走，恰好是原有动力不足而加上发话的力量便达到门槛。两种情况下都走，恰好是原动力已经足够。两种情况下都不走，恰好是合力仍不足。
+**回译**　只有说了才走，恰在原有动力不足、加上发话的力量便足够时。说不说都走，恰在起初就已足够时。说不说都不走，恰在合力仍不足时。
 
-**范围**　用固定门槛，发言只能增力。原文没有给心理量定单位，模型也不含越说越不愿走的情形。
+**范围**　这里设动身所需的力量固定，发话只可能增力。书中讨论发话怎样改变动机，并未为动机设定数值。
 
 ### awards
 
-[《实践理性的可能性》第八章〈怎样分享一个意向〉页 190](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=197>) · [正文第 57 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L57) · [Lean 第 46 行](../arguments/Velleman.lean#L46)
+[《实践理性的可能性》第八章〈怎样分享一个意向〉页 190](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=197>) · [正文第 93 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L93) · [Lean 第 46 行](../arguments/Velleman.lean#L46)
 
-> research fellowship
+> aim to win a research fellowship
 
-研究奖助职位
+以取得研究奖助职位为目标
 
-修订履历时既可想争取研究奖助，也可想争取访问教职。例中同年无法同时得到两项。
+更新履历时可以同时争取研究奖助职位和访问教职。即使两项各有希望，申请人也知道同年无法兼得。
 
 ~~~lean
 ∀ {U : Type} (grant visit : U → Prop), (∃ u, grant u) → (∃ u, visit u) → (∀ u, grant u → ¬visit u) → (∀ g : Bool, ∃ u, if g then grant u else visit u) ∧ ¬∃ u, ∀ g : Bool, if g then grant u else visit u
 ~~~
 
-**回译**　假定两项各有取得的可能，得到研究奖助的场合都得不到访问教职。于是先挑任一项，都能找到实现的场合，却没有一个场合能使两项同时实现。
+**回译**　假定每一项都有可能得到，得到研究奖助职位就得不到访问教职。任挑一项，都有可能实现。若要一次实现两项，却找不到可行的情形。
 
-**范围**　没有替行动者决定哪些结果受他控制。知道不相容且要制定一致的计划，是从可行性到计划限制另需的条件。
+**范围**　按布拉特曼的狭义用法，把获得两项都列入计划还受计划一致性的约束。是否有能力自己决定获得哪一项，也要另看。
 
 ### walks
 
-[同书第八章页 208](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=215>) · [正文第 59 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L59) · [Lean 第 66 行](../arguments/Velleman.lean#L66)
+[同书第八章页 208](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=215>) · [正文第 101 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L101) · [Lean 第 66 行](../arguments/Velleman.lean#L66)
 
-> both of us
+> we jointly make up both minds simultaneously
 
-我们两个
+两个人同时拿定主意，都是双方一起定的
 
-各自说要散步，或一人提出「你去我就去」、对方应允，都可能使两人出门。后一种说法把自己出门的条件系于对方现在也立下相应意向。撤去一句话，能看出另一句在各自安排中的作用。
+“我也去”和“那我就去”都可能说完便走。后一段对话里，双方各自用对方立下的意向作自己出门的条件。
 
 ~~~lean
 separate true true = conditional true true ∧ Mutual conditional ∧ ¬ Mutual separate ∧ ¬∃ p : Result → Prop, ∀ f, Mutual f ↔ p (f true true)
 ~~~
 
-**回译**　双方的话都有效时全都出门。抽走对方的那句话，自己是否仍出门在两种安排下不同。仅看完整情形的结果不能判定这种相依性。
+**回译**　两句话都说妥时，两种安排下两人都出门。撤去一方的话，另一方是否照走，才看出安排有别。只凭两人都出门，认不出双方的行动是否这样相依。
 
-**范围**　把条件依赖作为试验。还未要求双方各自表述这种共同的因果效力，因而不足以定义共享意向。
+**范围**　维勒曼还要求双方表明正是这两句话合起来促成自己出门。这里只试相依的情形。
 
 ### reception
 
-[同书第八章页 206](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=213>) · [正文第 59 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L59) · [Lean 第 79 行](../arguments/Velleman.lean#L79)
+[同书第八章页 206](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=213>) · [正文第 101 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L101) · [Lean 第 79 行](../arguments/Velleman.lean#L79)
 
-> I must recognize
+> I must recognize that you have issued it
 
-我得认出
+我得认出你已经立下了这个意向
 
-提议者须听懂对方的答复并相信对方当真同意。这里对说话的双方都检查这一条件。
+“你去我就去”所等的答话，得由提议者听懂并信以为真。答话者也把提议当真。
 
 ~~~lean
 ∀ {p q : Prop}, p → q → ∀ heardP heardQ : Prop, triggered p q heardP heardQ ↔ heardP ∧ heardQ
 ~~~
 
-**回译**　在两句都说妥的条件下，按此互认办法，两头都被激活还须且只须各自领会对方。
+**回译**　两句话都已经说出。若各自的话要等到自己认出对方立意照办才生效，双方的话都生效，就恰好要求各自领会对方。
 
-**范围**　把领会并相信合写为一项。没有假定日常谈话必然真诚，也没有保证一定走成。
+**范围**　这里把领会和相信记在一起。把这两项列为条件，尚未说明话语怎样促使人起身。
 
-## 合作的收益和选择推理原则的根据
+## 选择推理原则的根据与跨时的自主
 
 ### interrogate
 
-[〈决定怎样决定〉页 212–213](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=219>) · [正文第 63 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L63) · [Lean 第 365 行](../arguments/Velleman.lean#L365)
+[〈决定怎样决定〉页 212–213](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=219>) · [正文第 107 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L107) · [Lean 第 365 行](../arguments/Velleman.lean#L365)
 
-> one year
+> his sentence (whatever it otherwise would have been) will be shortened by one year
 
-一年
+无论原先会判多久，他的刑期都缩短一年
 
-警察的提议。供出对方给自己减一年，给对方加两年。
+警察告诉每名嫌疑人，供出对方，自己少坐一年牢，对方多坐两年。
 
 ~~~lean
 ∀ k : Int, (∀ y, years k true y + 1 = years k false y) ∧ years k true true = years k false false + 1
 ~~~
 
-**回译**　无论对方供不供，自己供出对方都少一年。双方都供比双方都沉默，自己却多一年。
+**回译**　给定各自原定的刑期，无论对方供不供，自己单独改口供出对方，都少一年。双方都供却比双方都缄口各多一年。
 
-**范围**　把基础年数当带符号的量来平移，没有把实际刑期允许为负的主张归给作者，也未把供述好坏简化为年限的道德判断。
+**范围**　用带符号的整数记录刑期增减，只算警方给出的得失。真实刑期的下限和供述的道德评价都留在算式外。
 
 ### bothSpeak
 
-[〈决定怎样决定〉页 213](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=220>) · [正文第 63 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L63) · [Lean 第 378 行](../arguments/Velleman.lean#L378)
+[〈决定怎样决定〉页 213](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=220>) · [正文第 107 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L107) · [Lean 第 378 行](../arguments/Velleman.lean#L378)
 
-> irrespective
+> irrespective of what the other does
 
-不论对方怎么做
+无论对方怎么做
 
-警方分开审问两名嫌疑人。两人各自只计自己的刑期，能单方面改动的也只有自己的供述。
+两名嫌疑人分开受讯时，各自只算自己的刑期，并把对方的答话固定下来。
 
 ~~~lean
 ∀ a b : Int, ∀ x y : Bool, StablePair a b x y ↔ x = true ∧ y = true
 ~~~
 
-**回译**　固定双方基准刑期，谁都不能单方面改成更短刑期，恰在两人都供述时。
+**回译**　即使两人原定的刑期不同，双方都不能靠自己改口再减刑，也恰好只在两人都供述时成立。
 
-**范围**　两人同时改变仍能改善。协议产生新的理由或改变对方如何应答时，此判准未计入这些改变。
+**范围**　两人一起改口仍能改善处境。若事先作的承诺本身能给出理由，只算刑期就漏掉这项理由。
 
 ### fuse
 
-[〈决定怎样决定〉页 231–232，前后决定与自主](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=238>) · [正文第 69 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L69) · [Lean 第 395 行](../arguments/Velleman.lean#L395)
+[〈决定怎样决定〉页 231–232，前后决定与自主](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=238>) · [正文第 119 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L119) · [Lean 第 395 行](../arguments/Velleman.lean#L395)
 
-> lit fuse
+> a lit fuse leading to action
 
-点着的引线
+一根已经点燃、会引发行动的引线
 
-引线点燃后照常烧下去。维勒曼用这幅图景考察，较早的决定在后来还有重审余地时所起的作用。
+今天的决定要能支配明天的行动，到明天行动时又要仍然由自己作主。维勒曼用点燃的引线来写对后来思量全无反应的情形。
 
 ~~~lean
 let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun (_ : Bool) x => x; D true true = R true true ∧ N true true = R true true ∧ Keeps R ∧ ¬ Keeps N ∧ ¬ Keeps D
 ~~~
 
-**回译**　先有决定，后来也同意，三种办法都做。只有两项相合才做的办法通过三种指定情形的检验。只靠今天决定和只靠明天意愿的办法各有一次失败。
+**回译**　先作决定，后来也认可时，三种办法都会照做。分别撤去原决定或后来认可，只有要求两项兼备的办法才会两次都停下来。
 
-**范围**　只试决定既有效又容许重审的局部要求。后来可以不执行，不等于后来在任何处境下都可以不顾先前承诺。
+**范围**　这里只查三种组合，先前的决定和后来的认可分别给定。原决定怎样给后来选择提供一条理由，正是此处尚待解释的联系。
 
 ### mirror
 
-[〈决定怎样决定〉页 236 注 35](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=243>) · [正文第 71 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L71) · [Lean 第 410 行](../arguments/Velleman.lean#L410)
+[〈决定怎样决定〉页 236 注 35](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=243>) · [正文第 121 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L121) · [Lean 第 410 行](../arguments/Velleman.lean#L410)
 
-> commitments
+> conditional on one another’s commitments
 
-承诺
+各以对方相应的承诺为条件
 
-把自己的行动系于对方行动，或系于对方已作的承诺，会给两人的决定留下不同的余地。
+把自己的行动系于对方的行动，或系于对方已经作出的承诺，难处分别在决定何时行动和辨认承诺的内容。
 
 ~~~lean
 (∃ x y : Bool, (x = y ∧ y = x) ∧ x = true) ∧ (∃ x y : Bool, (x = y ∧ y = x) ∧ x = false) ∧ ∀ a b, ∃ z, Meets a b z ∧ ∀ u, Meets a b u → u = z
 ~~~
 
-**回译**　两人都且仅在对方做时才做，既可都做也可都不做。另把两人是否已作相应承诺给定，若各人行动恰随对方有无该承诺，行动组合就唯一。
+**回译**　若各自都在对方做且仅在对方做时才做，两人都做、都不做都可相合。若预先给定双方是否已作相应承诺，各人行动恰随对方有无该承诺，组合便唯一。
 
-**范围**　双方行动同真同假，还没有谁先做的限制。若要各等对方先做，便遇到第 234 页所说无从开始的困难。后半项另把承诺是否相应设为可预先判别。
+**范围**　前一项没有先后要求。若各等对方先做，便有第 234 页无从开始的困难。后一项假定已能判明什么算相应的承诺。
 
-## 记忆和预期中的第一人称
+## 自我形象、跨时的第一人称和行动中的我
 
 ### fission
 
-[《从自我到自我》第八章〈从自我到自我〉页 251](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=268>) · [正文第 81 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L81) · [Lean 第 110 行](../arguments/Velleman.lean#L110)
+[《从自我到自我》第八章〈从自我到自我〉页 251](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=268>) · [正文第 139 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L139) · [Lean 第 110 行](../arguments/Velleman.lean#L110)
 
-> two different perspectives
+> two different perspectives tomorrow
 
-两个不同的视角
+明日两个不同的视角
 
-分裂后两位继承者都能接续原来的预期。指称随后接续的那一位，在此失去单一的指向。
+分裂之后，两位继承者都能受到今日预期的影响，甚至记起这番预期。困难出在用第一人称指称明日经验的唯一主体。
 
 ~~~lean
 ∀ {P : Type} (follows : P → Prop) (x y : P), follows x → follows y → x ≠ y → (¬∃ z, Alone follows z) ∧ ∃ r, (∀ s, r s → follows s) ∧ Alone r x ∧ ¬r y
 ~~~
 
-**回译**　两名不同继承者都满足原条件，便无唯一人选。可以另加限制只取第一人，却已把第二人排掉。
+**回译**　有两个不同的继承者符合条件，便无唯一人选。可以缩小范围只取第一位，这样就把同样合条件的第二位排除在外。
 
-**范围**　新增限制人为指定。作者追问未经另行指定的第一人称预期，未否认分别想象两种后来的经历。
+**范围**　只取一位的限制是另加的。维勒曼仍容许今日的我预先设想两位日后各自的经历。
 
-## 表扬中的羞耻和爱中的情感防备
+## 羞耻、爱与敬重
 
 ### partnership
 
-[同书第四章〈作为道德情感的爱〉页 135](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=152>) · [正文第 95 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L95) · [Lean 第 130 行](../arguments/Velleman.lean#L130)
+[同书第四章〈作为道德情感的爱〉页 135](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=152>) · [正文第 171 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L171) · [Lean 第 130 行](../arguments/Velleman.lean#L130)
 
 > What about us?
 
 我们之间呢？
 
-威廉斯例中，妻子同陌生人同时遇险。维勒曼认为丈夫应当先救妻子。他借雷尔顿的措辞，让妻子诉诸两人之间的承诺和依赖。
+丈夫犹豫该先救谁，妻子可以诉诸两人间的承诺和依赖。维勒曼借雷尔顿的措辞说出这一点。
 
 ~~~lean
 ∀ {P V : Type} (dignity : P → V) (history : P → Prop) (w s : P), dignity w = dignity s → history w → ¬history s → (¬∃ f : V → Prop, ∀ p, history p ↔ f (dignity p)) ∧ ∃ g : V → Prop → Prop, g (dignity w) (history w) ∧ ¬g (dignity s) (history s)
 ~~~
 
-**回译**　两人在人格价值这一标记上相同。只读它找不出谁与当事人有特定关系。把共同经历也给出便能分开。
+**回译**　给妻子和陌生人相同的人格价值标记，单看标记辨不出谁与丈夫有这段共同经历。把关系一并记下就能辨别。
 
-**范围**　标记相同表示模型不按尊严分级。多了一项分别两人的根据，尚未作出应当先救谁的总裁决。
+**范围**　相同标记表示这里不按尊严分等。优先施救的理由如何来自共同生活，仍要读第 135 页的论证。
+
+## 良心的声音与自我理想
 
 ### exemplar
 
-[同书第六章〈理性的超我〉页 191](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=208>) · [正文第 97 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L97) · [Lean 第 119 行](../arguments/Velleman.lean#L119)
+[同书第六章〈理性的超我〉页 191](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=208>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L177) · [Lean 第 119 行](../arguments/Velleman.lean#L119)
 
-> reevaluating the instances
+> reevaluating the instances from which he first learned them
 
-回过头来评价那些范例
+重新评价当初借以学到这些概念的范例
 
-孩子从父母那里学得判断的尺度，后来还会回头评判父母，发现别人做得更好。
+孩子从理想化的父母那里学会怎样评价人，后来能运用这些概念回头评判父母。
 
 ~~~lean
 ∀ {P : Type} (now : P → Nat) (parent other : P), now parent < now other → ¬(∀ x, now x ≤ now parent) ∧ ∀ old : P → Nat, (∀ x, old x ≤ old parent) → ¬(∀ x y, old x ≤ old y ↔ now x ≤ now y)
 ~~~
 
-**回译**　只要有一人优于父母，就不能仍以父母作无可超过的标尺，也绝不可能把这种旧标尺的全部高下关系原样保留。
+**回译**　一个方面上，只要现在评出有谁超过父母，父母就不再居首。原来把父母排在最前的任何排序，至少有一对高下关系已经改变。
 
-**范围**　只取一个可排序的方面。没给出儿童发展规律，也没有把人作为目的的价值排成高低。
+**范围**　这里只看能排高下的一项特征。孩子怎样获得独立评价的本领，维勒曼另从父母的日常照料追究。
 
 ## 内疚中的失信之忧和幸存者的经验
 
 ### thirdParty
 
-[〈别担心，感到内疚吧〉页 210–212](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=228>) · [正文第 103 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L103) · [Lean 第 578 行](../arguments/Velleman.lean#L578)
+[〈别担心，感到内疚吧〉页 210–212](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=228>) · [正文第 191 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L191) · [Lean 第 578 行](../arguments/Velleman.lean#L578)
 
-> third parties
+> third parties can feel resentment on behalf of the deceased
 
-第三人
+旁人可以替死者抱不平
 
-死者已经无法怨幸存者。幸存者所顾虑的，还有他人替死者感到不平的可能。
+死者已经无法怨幸存者，幸存者却仍可能怕有人替死者抱不平。
 
 ~~~lean
 ∀ {P : Type} (d t s : P) (alive responds : P → Prop), ¬ alive d → (∀ x, responds x → alive x) → t ≠ s → responds t → ¬ responds d ∧ ∃ y, y ≠ d ∧ y ≠ s ∧ alive y ∧ responds y
 ~~~
 
-**回译**　若只有活着的人能表达这种反应，另有一位有此反应且有别于幸存者的人，那么受害人既已死亡便不能作此反应，另有一个与两者都不同的活人能。
+**回译**　假定只有活人能有这种反应，另有一位不同于幸存者的人已经有了这种反应。那么死者不能作此反应，这个有反应的活人也有别于死者和幸存者。
 
-**范围**　给第三人的反应作条件，未把反应必然出现、怨有正当理由或幸存者有过错写进式子。
+**范围**　另有一人的反应已列为前提。他会不会真的抱不平、这份怨有没有根据、幸存者有没有过错，式子都未判定。
 
-## 暂时搁置既有身份和练习一种理想
+## 实践身份与理想怎样影响眼下的选择
 
 ### stepOut
 
-[《从自我到自我》〈意愿法则〉页 413–414](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=430>) · [正文第 109 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L109) · [Lean 第 493 行](../arguments/Velleman.lean#L493)
+[《从自我到自我》〈意愿法则〉页 413–414](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=430>) · [正文第 199 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L199) · [Lean 第 493 行](../arguments/Velleman.lean#L493)
 
-> step out
+> step out of his bind
 
-退出那种处境
+摆脱眼下的困境
 
-退出某种身份的理由，须在本人仍有该身份时衡量。此时那一身份所给的理由仍在起作用。
+黑手党成员突然放下枪离开，舍弃了原有身份带来的一些理由。变更身份这一步，还得在那些理由仍生效时衡量。
 
 ~~~lean
 ∀ {R : Type} (all base : R → Prop) (supports : (R → Prop) → Prop), (∀ r, base r → all r) → supports base → ¬supports all → (∃ r, all r ∧ ¬base r) ∧ ¬ (∀ x y, (∀ r, x r → y r) → supports x → supports y)
 ~~~
 
-**回译**　基本身份给的理由都列在当下理由里。若只看前者支持退出，看全体却不支持，全体里必有前者之外的理由，添理由一概不改变原有支持的规则不成立。
+**回译**　设出自基本身份的理由都属于当下的理由。若只看前者，权衡下来支持退出，看全体却不支持，就必有另外的理由。这个例子也足以推翻“添入理由总能保留原先的支持”这项规则。
 
-**范围**　两种判断是维勒曼所考察情形的前提。没有据此替任何身份保证道德效力，也没有从形式结果推出哪种判断值得采纳。
+**范围**　基本身份和全部理由支持什么都已给定。全部理由不支持退出，分量还弱于所有理由权衡下来更支持留下。
 
 ### pulled
 
-[〈理想的激励〉页 425–427](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=442>) · [正文第 111 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L111) · [Lean 第 510 行](../arguments/Velleman.lean#L510)
+[〈理想的激励〉页 425–427](<https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=442>) · [正文第 205 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L205) · [Lean 第 510 行](../arguments/Velleman.lean#L510)
 
-> pull a punch
+> to strike at half-strength
 
-出拳而收住
+只使一半力气出拳
 
-出拳时仍可以收住。这里用力度上限模拟临场监督，再考察按固定比例减力能否给出同样的反应。
+跆拳道中可以真有攻击性，也仍在顾及对手。维勒曼指出，出拳而收得住，很难解释成两股相反的动机折中。
 
 ~~~lean
 ∀ a b : Nat, 0 < a → a < b → (∀ x, x ≤ a → Limited a x = x) ∧ Limited a b = a ∧ ¬ (∃ n d : Nat, 0 < d ∧ ∀ x, d * Limited a x = n*x)
 ~~~
 
-**回译**　给定正的力度上限和高于上限的一次出力。不超过上限的任一力度都维持原值，这次超限出力则收在界上。无法将所有力度一律乘以同一个非负有理数就得到这些反应。
+**回译**　设一个正的力度上限。界内照原样出力，有一次越界便收在界上。找不到一个固定比例，能让各次力度都乘上它就得到这样的结果。
 
-**范围**　上限法是项目给的一种简化，原文还允许中止游戏。行为向量模型的一切可能形式并未被排除。
+**范围**　上限是这里试的一种办法。维勒曼还说可以中止对练。计算只排除固定比例缩减这一种解释。
 
-## 《我们怎样相处》讨论中关于目的、意志和情感的三处争论
+## 三位评论者与维勒曼的答复
 
 ### search
 
-[菲尔·克拉克〈不可逃避性与行动者的分析〉页 14](<https://abstracta.journals.hhu.de/article/download/219/236#page=12>) · [正文第 121 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L121) · [Lean 第 447 行](../arguments/Velleman.lean#L447)
+[菲尔·克拉克〈不可逃避性与行动者的分析〉页 14](<https://abstracta.journals.hhu.de/article/download/219/236#page=12>) · [正文第 225 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L225) · [Lean 第 447 行](../arguments/Velleman.lean#L447)
 
-> Local Search
+> It does not follow, though, that there is any motive that they share.
 
-寻找某物须有找到该物的动机
+不过，由此并不能推出有一个他们共有的动机。
 
-克拉克以寻找为例。每次寻找都得有找到某物的动机。校读只比较所找的对象，逐次都有，仍可能各异。
+克拉克否认从所有寻找者各有想找到的东西，可以直接推出大家共有一个动机。第 14 页区分了共有的属性和共有的动机。
 
 ~~~lean
 ∃ seek : Bool → Bool → Prop, (∀ x, ∃ y, seek x y) ∧ ¬ ∃ y, ∀ x, seek x y
 ~~~
 
-**回译**　可让两次寻找各有对象，又没有同一个对象两次都寻找。
+**回译**　可以有两次寻找，各有对象，却没有一个对象两次都在找。
 
-**范围**　这是克拉克提出的量词疑问，不能据此断定维勒曼所说的共同动力不存在。两个寻找者即使找不同东西也可能同求理解自己的行为。
+**范围**　这里只让所找的东西各异。对象不同的人仍可能出于共同的动机寻找。克拉克问的是由每次各有所求能否推出共有的动力。
 
 ### considered
 
-[〈答《我们怎样相处》的批评者〉页 33–34，答克拉克](<https://abstracta.journals.hhu.de/article/download/222/239#page=4>) · [正文第 123 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L123) · [Lean 第 457 行](../arguments/Velleman.lean#L457)
+[〈答《我们怎样相处》的批评者〉页 33–34，答克拉克](<https://abstracta.journals.hhu.de/article/download/222/239#page=4>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L231) · [Lean 第 457 行](../arguments/Velleman.lean#L457)
 
-> as soon as
+> as soon as the question arises whether to do a
 
-问题一经提出
+才一考虑要不要做 a
 
-维勒曼把进入考虑的行动也列入检验。这里让判准可以任取，追查只检验已选行动所需的条件。
+维勒曼答克拉克，考虑几种行动时，只有说得通才做的目的已经起作用，放弃一项行动也可能合乎这个目的。
 
 ~~~lean
 ∀ {A : Type} (menu done : A → Prop), (∀ p q, Tests done p q → Tests menu p q) ↔ ∀ a, menu a → done a
 ~~~
 
-**回译**　只检验已经选定的项目就能代替对所有备选作检验，对任意条件和判断都可靠，恰在没有一个备选漏查时。
+**回译**　让检验条件和判断任取。只查已选项足以代替查全部备选项，当且仅当所有备选项都已经列在已选项中。若漏了一项，可以专挑一个在该项失效的判断。
 
-**范围**　没有把不合宜的行动在事实上也绝不发生当成共同目的。反向允许挑专门区别遗漏项的判准。
+**范围**　这只比较两次检查的范围。能否说明同一个目的在选择之前已起作用，还要分清有条件地具有一个目的和具有一个内容带条件的目的。
 
 ### brave
 
-[〈答批评者〉页 36，答沙皮罗](<https://abstracta.journals.hhu.de/article/download/222/239#page=6>) · [正文第 125 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L125) · [Lean 第 468 行](../arguments/Velleman.lean#L468)
+[〈答批评者〉页 36，答沙皮罗](<https://abstracta.journals.hhu.de/article/download/222/239#page=6>) · [正文第 235 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L235) · [Lean 第 468 行](../arguments/Velleman.lean#L468)
 
-> self-fulfilling
+> relying on them to catch up
 
-自己促成应验
+指望事实随后赶上来
 
-尚不勇敢时先设想自己勇敢。这种自我描述日后会不会应验，取决于它怎样影响行动。
+维勒曼重引《我们怎样相处》第 92 页。先相信自己勇敢，或许能鼓起勇气。他说的失败，是照旧指望设想会应验，却没察觉这回已经做不到。
 
 ~~~lean
 ∃ f g : Bool → Bool, f false = g false ∧ CatchesUp f ∧ ¬ CatchesUp g ∧ ¬ ∃ j : Bool → Prop, ∀ k, CatchesUp k ↔ j (k false)
 ~~~
 
-**回译**　可以有两种反应，在没有采用新自我描述时相同。一种会在采用后做到，另一种做不到。原来的一条记录不能担保能否做到。
+**回译**　可以有两种反应，都在未采用这种自我设想时没有做到。一种采用后做到了，一种仍做不到。只看未采用时的表现，分辨不出两种反应。
 
-**范围**　输入表示是否采用这种自我描述。行动一回不等于性情已经稳固，也没有把一切意志软弱都说成错误描述。
+**范围**　一回做到了，还未必养成勇敢的性情。辨不出将来是否应验，同当事人有没有察觉自己这一次失败，也要分开。
 
 ### disgust
 
-[〈答批评者〉页 38，答达姆斯](<https://abstracta.journals.hhu.de/article/download/222/239#page=8>) · [正文第 127 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L127) · [Lean 第 482 行](../arguments/Velleman.lean#L482)
+[〈答批评者〉页 38，答达姆斯](<https://abstracta.journals.hhu.de/article/download/222/239#page=8>) · [正文第 243 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L243) · [Lean 第 482 行](../arguments/Velleman.lean#L482)
 
-> disgusting meal
+> the dampening effect on laughter
 
-令人作呕的一餐
+对发笑的抑制作用
 
-对晚餐的反感会妨碍听者发笑。若笑话本身就令人反感，换一顿晚餐仍留下原有的理由。
+若让人作呕的是那顿饭，撇开饭菜，仍可评断同一个笑话。若反感来自笑话本身，就不能照样扣掉。
 
 ~~~lean
 ∀ s i m : Prop, (LaughFits s i False ∧ ¬ LaughFits s i m ↔ s ∧ ¬i ∧ ¬¬m) ∧ (i → ¬∃ d, LaughFits s i d)
 ~~~
 
-**回译**　在这个阻断模型里，移去晚餐因素后笑才合适，恰在已有可笑处、笑话本身无令人恶心处、且不能否认晚餐干扰时。若令人作呕的正是笑话，换餐也无用。
+**回译**　去掉晚餐的影响以后发笑才合适，恰在已有可笑处、笑话本身没有引起反感而且不能否认晚餐有干扰时。若笑话本身令人作呕，换餐也无用。
 
-**范围**　把两处反感都定作足够强，模型只处理作者给的强例。笑是否说得过去同实际上笑没笑也还可分开。
+**范围**　这里把两种反感都设得足以使笑不合宜。达姆斯还区分值得笑和兼顾其他价值之后该不该笑，一项合宜性判断未能分出这两层。
 
 ## 夏尔巴人的纠纷与行动者怎样说明自己的行为
 
 ### distinction
 
-[《道德相对主义的基础》增订版第三章页 36](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=49>) · [正文第 155 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L155) · [Lean 第 216 行](../arguments/Velleman.lean#L216)
+[《道德相对主义的基础》增订版第三章页 36](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=49>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L271) · [Lean 第 216 行](../arguments/Velleman.lean#L216)
 
 > self-referential role
 
@@ -470,7 +472,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### hearsay
 
-[《道德相对主义的基础》第四章页 62](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=75>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L183) · [Lean 第 228 行](../arguments/Velleman.lean#L228)
+[《道德相对主义的基础》第四章页 62](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=75>) · [正文第 299 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L299) · [Lean 第 228 行](../arguments/Velleman.lean#L228)
 
 > reportative evidential
 
@@ -488,7 +490,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### reported
 
-[交叉复查，Martina Faller〈转述的言语行为承诺〉2019 年作者稿例 2、19 和 §7](<https://pure.manchester.ac.uk/ws/portalfiles/portal/82760228/Faller_Reportatives_and_Commitments_final.pdf#page=12>) · [正文第 185 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L185) · [Lean 第 299 行](../arguments/Velleman.lean#L299)
+[交叉复查，Martina Faller〈转述的言语行为承诺〉2019 年作者稿例 2、19 和 §7](<https://pure.manchester.ac.uk/ws/portalfiles/portal/82760228/Faller_Reportatives_and_Commitments_final.pdf#page=12>) · [正文第 301 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L301) · [Lean 第 299 行](../arguments/Velleman.lean#L299)
 
 > direct denials
 
@@ -508,7 +510,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### exchange
 
-[《道德相对主义的基础》第五章页 97](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=110>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L231) · [Lean 第 243 行](../arguments/Velleman.lean#L243)
+[《道德相对主义的基础》第五章页 97](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=110>) · [正文第 347 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L347) · [Lean 第 243 行](../arguments/Velleman.lean#L243)
 
 > mutual interpretability
 
@@ -526,7 +528,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### meeting
 
-[同书第五章页 98–99](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=112>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L231) · [Lean 第 263 行](../arguments/Velleman.lean#L263)
+[同书第五章页 98–99](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=112>) · [正文第 347 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L347) · [Lean 第 263 行](../arguments/Velleman.lean#L263)
 
 > path-dependent
 
@@ -546,7 +548,7 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 ### alongside
 
-[同书第六章页 111，转述温尼科特](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=124>) · [正文第 237 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L237) · [Lean 第 277 行](../arguments/Velleman.lean#L277)
+[同书第六章页 111，转述温尼科特](<https://archive.org/download/00766beb-0597-48a8-ba70-dd2b8382ec37/00766beb-0597-48a8-ba70-dd2b8382ec37.pdf#page=124>) · [正文第 353 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L353) · [Lean 第 277 行](../arguments/Velleman.lean#L277)
 
 > alone in the presence
 
@@ -562,117 +564,117 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 **范围**　意识关系是给出的可行记录，未从分头专注推出确实互知，更没有验证儿童成长过程。
 
-## 选择之间的联系与够用的界限
+## 偏好的形式合理性与人的需要
 
 ### pump
 
-[〈理性行动的故事〉页 132–135、138](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=139>) · [正文第 253 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L253) · [Lean 第 558 行](../arguments/Velleman.lean#L558)
+[〈理性行动的故事〉页 132–135、138](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=139>) · [正文第 371 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L371) · [Lean 第 558 行](../arguments/Velleman.lean#L558)
 
-> money pump
+> can be turned into a “money pump”
 
-凭循环交易不断收钱的办法
+可以让他在循环交易中一再掏钱
 
-按三个固定对象和每次所放弃的另一项组成的六个描述，各试一次数值表示。
+拿 H 加钱换 G，拿 G 加钱换 F，再拿 F 加钱换回 H。若所得物也按放弃了哪一件来区分，三个名字便分成六种。
 
 ~~~lean
 ∀ w a b c d : Nat, 0 < d → Trade w d a → Trade a d b → Trade b d c → c + 3*d = w ∧ c < w ∧ (¬∃ u : Prize → Nat, ∀ p q, Beats p q → u q < u p) ∧ ∃ r : Prize → Prize → Nat, ∀ p q, Beats p q → r q p < r p q
 ~~~
 
-**回译**　三次交易确实完成、每次收同一正费用，最后钱少三份。循环次序无法给三个对象各配一数来表示。若容许按所放弃者另定数值，三组比较却能一起表示。
+**回译**　三次都成交，每次同收一笔正费用，最后少了三笔钱。循环的偏好给三个对象各配一个数无法表示，容许按所放弃者另配数值，三组比较就都能表示。
 
-**范围**　三次都肯付费是前提。偏好循环本身没推出付过一次钱还愿意再付。六种描述能拟合记录，也可能失去跨场合的约束。
+**范围**　肯一再付钱是另设的条件。细分六种结果，虽能表示眼下的三次比较，却未必能看出这些偏好之间的联系。
 
 ### odds
 
-[〈理性行动的故事〉页 126 注 3，参次页](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=133>) · [正文第 255 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L255) · [Lean 第 338 行](../arguments/Velleman.lean#L338)
+[〈理性行动的故事〉页 126 注 3，参次页](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=133>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L379) · [Lean 第 338 行](../arguments/Velleman.lean#L338)
 
-> proportion
+> his probability for p and that for not-p
 
-比值
+他给 p 和非 p 各自的概率
 
-取确定选项以上的收益 g，以下的损失 d。胜负权重 w、l 不须已归一。
+以确定所得为准，多得的效用记为 g，少得的记为 d。胜负的权重分别记为 w、l。正文说的是两种概率之比。
 
 ~~~lean
 ∀ g d w l : Nat, 0 < d → 0 < l → (w*g = l*d ↔ w*(g+d) = (w+l)*d) ∧ (w*g = l*d → w*g < (w+l)*d)
 ~~~
 
-**回译**　损失和负方权重为正。两面加权损益相等恰在胜方权重乘收益损失之和等于总权重乘损失时。此时胜方权重乘收益却严格小于总权重乘损失。
+**回译**　假定损失和负方权重都大于零。加权收益同加权损失相等，等价于胜方权重乘以损益之和等于总权重乘损失。此时胜方权重若只乘收益，结果严格偏小。
 
-**范围**　第一项给出从赔率到概率的换算，第二项排除把概率直接写作反比。没有从一场赌局恢复整套信度与效用函数。
+**范围**　核对的是赔率 d/g 同胜率 d/(g+d) 的换算。第 126 页注 3 的两项效用差须按正文先各自求差。
 
 ### tickets
 
-[〈理性行动的故事〉页 127，连续性一段](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=134>) · [正文第 255 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L255) · [Lean 第 354 行](../arguments/Velleman.lean#L354)
+[〈理性行动的故事〉页 127，连续性一段](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=134>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L379) · [Lean 第 354 行](../arguments/Velleman.lean#L354)
 
-> continuity
+> whose probability is the inverse of this proportion
 
-连续性
+其概率是这一比值的倒数
 
-项目另配三项效用 7、3、1，检验上一页等式在两种读法下的结果。
+第 127 页由效用差的比值转说概率。取三项效用 7、3、1，复算第 126 页的等式。
 
 ~~~lean
 1*(7-3 : Nat) = 2*(3-1 : Nat) ∧ 1*7 + 2*1 = (1+2 : Nat)*3 ∧ 1*(7-3 : Nat) ≠ (1+2 : Nat)*(3-1) ∧ 1*7 + 1*1 ≠ (1+1 : Nat)*3
 ~~~
 
-**回译**　胜负一比二，收益四和损失二正好抵消，赌局与确定的三同值。胜率却不等于二除四，胜负各半时赌局也不与三同值。
+**回译**　赢比确定所得多四，输少二。一胜两负时均值正好是三。若以二除四所得的二分之一作胜率，一胜一负的均值却是四。
 
-**范围**　数字仅供辨认原文中比例的两个分母，不能代替连续性公理。
+**范围**　数值是为核对分母所配。例子只纠正概率和赔率的混用，连续性公理的内容须另读。
 
 ### sufficient
 
-[〈理性行动的故事〉页 148–149](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=155>) · [正文第 257 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L257) · [Lean 第 422 行](../arguments/Velleman.lean#L422)
+[〈理性行动的故事〉页 148–149](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=155>) · [正文第 381 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L381) · [Lean 第 422 行](../arguments/Velleman.lean#L422)
 
-> two million
+> prefer one million dollars to any gamble
 
-两百万
+宁取一百万美元，也不肯拿它去赌
 
-宁取稳得的一百万，即使赢两百万的胜算任意高也不愿放弃它。有限的效用损失会在足够高的胜算下被抵消。
+给定两百万和一百万，宁取两百万。若改在稳得一百万与可能得两百万也可能一无所得之间选择，却无论胜算多好都选稳当的。
 
 ~~~lean
 ∀ g l : Nat, 0 < g → ∀ n : Nat, ∃ w, n < w ∧ l < w*g ∧ w < w+1
 ~~~
 
-**回译**　只要胜出的额外效用为正，用同一整数刻度记有限损益，给定任一界都能找到比它多的胜签，再放一张负签。期望净收益已正，风险仍未消失。
+**回译**　胜出能多得的效用为正，落空的损失有限。取一张负签，可以让胜签比任意给定数还多，使期望净收益为正，又仍有落空的可能。
 
-**范围**　可放大有理数刻度。须允许这样一系列胜算，且按相同比例的主观权重评定。没有把实际人对小概率的态度写成效用定理。
+**范围**　用同一整数刻度记损益，并按签数配权重。计算说明常规表示遇到的困难，够用之后为何不肯再冒险，须回到需要和偏好的关系。
 
 ### sameToss
 
-[〈理性行动的故事〉页 149 注 33](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=156>) · [正文第 259 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L259) · [Lean 第 435 行](../arguments/Velleman.lean#L435)
+[〈理性行动的故事〉页 149 注 33](<https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=156>) · [正文第 385 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L385) · [Lean 第 435 行](../arguments/Velleman.lean#L435)
 
-> the same toss
+> if the same toss comes up tails
 
-同一次掷币
+若同一次掷币掷出反面
 
-两张赌票押的是同一次掷币的相反两面。合并收益时能实现的结果取决于这项联系。
+两张票各押一面。逐张看都有落空的风险，能同时拿到两张时，还须留意它们押的是不是同一次掷币。
 
 ~~~lean
 (∀ s, (∃ r, coupon s r < 2) ∧ ∃ r, 2 < coupon s r) ∧ (∀ r, coupon true r + coupon false r = 5 ∧ 2+2 < coupon true r + coupon false r) ∧ ¬ (∀ x y, 2+2 < coupon true x + coupon false y)
 ~~~
 
-**回译**　以五十万美元为单位。两张票单独各有低于二和高于二的结果。押同一次掷币的相反两面，合计总是五，超过两份确定的二。结果若能独立指定便无此保证。
+**回译**　以五十万美元为一份。每张票或得五份或一份也没有。押同一次掷币，总能得五份，超过两笔各两份的确定款。若可分别指定两次结果，就可能两张都落空。
 
-**范围**　按两笔可累加、每次都可取确定款处理，正文另同最初单笔一百万比较。只证明收入，不曾把收入等同于人的效用。
+**范围**　这里让两次所得可以相加，书中另同稳得一百万比较。美元收入同个人效用之间的关系尚未给定。
 
-## 晚宴邀请、患者的选择与一生的福祉
+## 《无价》论患者的选择、尊严和福祉
 
 ### invitation
 
-[《无价》第二章〈反对死亡权〉页 10–11](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=17>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L271) · [Lean 第 145 行](../arguments/Velleman.lean#L145)
+[《无价》第二章〈反对死亡权〉页 10–11](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=17>) · [正文第 405 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L405) · [Lean 第 145 行](../arguments/Velleman.lean#L145)
 
-> absent
+> being absent from my table by default
 
-缺席
+无须作决定就不来赴宴
 
-晚宴邀请让人能选择出席或缺席，却使他失去了原来无须作选择就可缺席的处境。
+收到邀请以后，宁可出席也不愿谢绝，同时仍巴不得当初没有收到请柬。
 
 ~~~lean
 ∀ u : Dinner → Nat, u .absent > u .attend → u .attend > u .decline → (∀ b, available (fun a => a = .absent) b → available after b) ∧ available after true ∧ ¬ after .absent ∧ (∀ a, after a → u a < u .absent) ∧ ¬∃ f : Bool → Nat, ∀ d, u d = f (attends d)
 ~~~
 
-**回译**　受邀后能到也能不到，原来未受邀便自然缺席这一项已不在其中。若此人最喜欢未受邀，其次赴宴，最后谢绝，每个新选项都更差。只算到场与否无法复原偏好。
+**回译**　受邀后能去也能不去。假定原来无须推辞就能缺席最好，其次赴宴，最后谢绝，那么收到请柬后，剩下的两种结果都变差了。只看去不去，表示不出这组偏好。
 
-**范围**　本例限定可用的回应。未必所有人都如此排序，没有由此算出临床上应怎样做。
+**范围**　这项偏好说明选择机会怎样改变原有结果。用到病人身上，还得看提供选择怎样影响病人和亲友的关系。
 
 **编者另设的条件检验**　把受邀后可以不到场，读成仍保有未获邀请而缺席这一选项。
 
@@ -682,94 +684,96 @@ let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun 
 
 [反例与反证](../arguments/Velleman.lean#L600)　赴宴与拒绝都要回应邀请。即使偏好依次为原样缺席、赴宴、拒绝，受邀之后第一种行动已经消失。
 
+## 一生过得怎样，各个时刻过得怎样
+
 ### ascent
 
-[同书第七章〈福祉与时间〉页 144](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=151>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L277) · [Lean 第 172 行](../arguments/Velleman.lean#L172)
+[同书第七章〈福祉与时间〉页 144](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=151>) · [正文第 429 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L429) · [Lean 第 172 行](../arguments/Velleman.lean#L172)
 
-> an upward trend
+> begins in the depths but takes an upward trend
 
-向好的势头
+起初处境很糟，后来渐入佳境
 
-让两段历程的各时福祉逐一配上，顺序倒过来。
+维勒曼使两段人生中各期福祉的总和相等，调换好日子和苦日子的先后。
 
 ~~~lean
 ∀ l h : Nat, l < h → ∃ a b : Life, total a = total b ∧ climbs a ∧ ¬climbs b ∧ ¬∃ p : Nat → Prop, ∀ z, climbs z ↔ p (total z)
 ~~~
 
-**回译**　总和相同的两段人生可以一段上升、一段下降。只读总和不能判断是否上升。
+**回译**　取一高一低两期，先低后高和先高后低，总和相同。知道总和，辨别不出人生是否在好转。
 
-**范围**　只有两期。上升本身应否评价得更好，书中另有理由和保留。
+**范围**　只读到两期的顺序。后来过得好对前半生有什么意义，第 150 页另用两种同在好转的人生辨明。
 
 ### careers
 
-[同书第七章页 150](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=157>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L277) · [Lean 第 185 行](../arguments/Velleman.lean#L185)
+[同书第七章页 150](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=157>) · [正文第 433 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L433) · [Lean 第 185 行](../arguments/Velleman.lean#L185)
 
-> electoral victory
+> his years of toil were capped by electoral victory
 
-竞选胜利
+多年的辛劳以竞选胜利告终
 
-竞选的辛劳有所成，或碰巧中彩票，可能有相同的福祉曲线。
+当选和中彩票都使生活好转。即使各期一样好，后来的好处同早先辛劳的关系仍有差别。
 
 ~~~lean
 ∀ {T : Type} (v : Life → T), (∃ f : Nat → Nat → T, ∀ l, v l = f l.early l.later) ↔ ∀ i j, v ⟨i,j,true⟩ = v ⟨i,j,false⟩
 ~~~
 
-**回译**　在只再区分成就是否与前期努力相连的三项记录中，评价仅靠两期福祉就能给出，恰好要求无论两期各值如何都忽略那项联系。
+**回译**　只记两期福祉和成就是否接续早先的努力。要仅凭两期福祉给出总评，必要且充分的条件是，无论两期各取何值，单改这项联系都不影响总评。
 
-**范围**　正反两边都要检查所有配对记录。未断定努力有成一定胜过意外之喜。
+**范围**　这个条件涉及每一对取值。书中判断努力有所成可能比意外得财更好，还要说明后来成就怎样使先前的辛劳值得。
 
 ## 出生、回顾与前人留下的生活条件
 
 ### beforeBirth
 
-[同书第六章第一部页 97，参该章页 79 注 1](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=104>) · [正文第 281 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L281) · [Lean 第 202 行](../arguments/Velleman.lean#L202)
+[同书第六章第一部页 97，参该章页 79 注 1](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=104>) · [正文第 447 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L447) · [Lean 第 202 行](../arguments/Velleman.lean#L202)
 
-> prenatal selves
+> prenatal selves who might have looked forward to alternative futures
 
-出生前的自我
+出生以前就能展望不同前程的自我
 
-维勒曼姑且让两条历史中出生的孩子在数上同一，再追查出生以前能把两个结果都当作自己将来的过去自我。
+维勒曼姑且承认不同历史里出生的是同一个人，追查何时有过一个能把两路前程都看成自己将来的自我。
 
 ~~~lean
 ∀ {S I : Type} (person : S → I) (prior : S → Prop) (link : S → S → Prop) (a b : S), person a = person b → (∀ z, prior z → link z a → ¬link z b) → ¬Lost prior link a b ∧ ¬(∀ x y, person x = person y → Lost prior link x y)
 ~~~
 
-**回译**　两种后来的经历归于同一人。若分歧之前无人同时有通向二者的第一人称联系，便不能仅凭同人判有这类被剥夺者。
+**回译**　假定两路未来属于同一人，又没有较早的自我同时同两者相连。便找不到这样一个被剥夺了其中一路的过去自我。单凭是同一人，不能保证有这种联系。
 
-**范围**　把维勒曼需要的联系列为条件。没有证明一切伤害都须有这种联系，也没有从缺少个人抱怨推出可任意耗费资源。
+**范围**　没有共同的过去自我是前提。把出生时的条件作为个人得失的起点，还要说明损害为什么需要这种第一人称联系。
 
 ### retrospect
 
-[《无价》〈前景中的人〉第三部分页 122–124](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=130>) · [正文第 285 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L285) · [Lean 第 523 行](../arguments/Velleman.lean#L523)
+[《无价》〈前景中的人〉第三部分页 122–124](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=130>) · [正文第 453 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L453) · [Lean 第 523 行](../arguments/Velleman.lean#L523)
 
-> fourteen
+> the child she had when she was fourteen
 
-十四岁
+她十四岁时生下的孩子
 
-「十四岁时生下的孩子」和眼前亲自相识的这个孩子是同一人。两种想到孩子的方式，使母亲可以有不同的回顾态度。
+母亲后悔太早有了孩子，却庆幸有眼前这个从小抱在怀里的孩子。孩子追问的是自己能否确信母亲爱他。
 
 ~~~lean
 ∀ {D P : Type} (child : D → P) (regret : D → Prop) (a b : D), child a = child b → regret a → ¬regret b → a ≠ b ∧ ¬∃ f : P → Prop, ∀ d, regret d ↔ f (child d)
 ~~~
 
-**回译**　若两种呈现方式指向同一个孩子，母亲在前一种方式下后悔，在后一种方式下并不后悔，两种呈现方式必有别。后悔与否不能只由所指的孩子决定。
+**回译**　若想到同一个孩子时，一种呈现下后悔，另一种呈现下不后悔，两种呈现必有差别。只看所指的孩子，恢复不了母亲的两种态度。
 
-**范围**　不后悔还没有说出爱或庆幸。第 124 页的母亲当初须决定要不要生一个孩子，日后因熟识这个孩子而有的爱还不能给当时的决定提供理由。
+**范围**　不后悔还没有说出爱或庆幸。两种态度能在回顾时并存，当初尚未与孩子相识，日后的爱不能预先充作那次决定的理由。
 
 ### extension
 
-[《无价》页 125，比较继续一段人生与开始一段人生](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=132>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L287) · [Lean 第 535 行](../arguments/Velleman.lean#L535)
+[《无价》页 125，比较继续一段人生与开始一段人生](<https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=132>) · [正文第 457 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Velleman.md?plain=1#L457) · [Lean 第 535 行](../arguments/Velleman.lean#L535)
 
-> continuing
+> whether a life is worth continuing
 
-继续
+一生值不值得继续
 
-没有受益或受损者时不配效用数，把这情形同已有两段可比较的生活分开。
+已经开了头的工作值得做完，可以成为继续生活的理由。若从未出生，这项工作连开头也没有。
 
 ~~~lean
 ∀ {L : Type} (v : L → Option Nat) (n s l : L) (a b : Nat), v n = none → v s = some a → v l = some b → (Better v l s ↔ a < b) ∧ ¬ Better v l n ∧ ¬ Better v n l
 ~~~
 
-**回译**　前项未赋值，短、长两段生活各有数值。长的较好恰在第二个数较大。它同未赋值项之间两个方向的更好都不成立。
+**回译**　给较短和较长的两段人生各配一个数，较长的更好恰在对应数较大时。对于从未存在那一项，保留未赋值。它同较长人生之间，朝哪个方向都得不出更好。
 
-**范围**　未赋值并非给零。两段使用数值只为试比较有没有双方，未假设延长必有益，也未把一生的好坏当作时段数值的和。
+**范围**　未赋值不同于零。数字只为核对比较有没有双方，延长生命的价值取决于延长的那一段使整个一生有何不同。

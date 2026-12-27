@@ -8,8 +8,8 @@ Roundtrip.Leibniz.examplesAndCoverage,
 Roundtrip.Leibniz.unobservedNext,
 Roundtrip.Leibniz.memoryWithTestimony,
 Roundtrip.Leibniz.mistakenTestimony,
-Roundtrip.Leibniz.uniquelyBest,
-Roundtrip.Leibniz.tiedPlans,
+Roundtrip.Leibniz.choiceAndOptimum,
+Roundtrip.Leibniz.reasonToPrefer,"Classical.choice, Quot.sound, propext"
 Roundtrip.Leibniz.guardOnDuty,
 Roundtrip.Leibniz.freedomAndOrder,
 Roundtrip.Leibniz.internalDiscernment,"Classical.choice, Quot.sound, propext"
@@ -19,7 +19,7 @@ Roundtrip.Leibniz.perceptionBeforeAwakening,
 Roundtrip.Leibniz.beyondTheSeries,"Classical.choice, Quot.sound, propext"
 Roundtrip.Leibniz.reversalOfSpace,"Classical.choice, Quot.sound, propext"
 Roundtrip.Leibniz.liAndMatter,
-Roundtrip.Leibniz.moverOfWhole,"Classical.choice, Quot.sound, propext"
+Roundtrip.Leibniz.movingWhole,
 Roundtrip.Leibniz.discriminatingMarks,
 Roundtrip.Leibniz.constituent,
 Roundtrip.Leibniz.sourceOfChange,"Classical.choice, Quot.sound, propext"

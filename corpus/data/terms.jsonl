@@ -7071,39 +7071,39 @@
 {"calls": [], "kind": "theorem", "line": 281, "name": "Read.Kant.tribunal", "path": "systems/arguments/Kant.lean", "terms": ["Read.Kant.Office"]}
 {"calls": [], "kind": "theorem", "line": 219, "name": "Read.Kant.typus", "path": "systems/arguments/Kant.lean", "terms": ["Read.Kant.spared"]}
 {"calls": [], "kind": "theorem", "line": 82, "name": "Read.Kant.visit", "path": "systems/arguments/Kant.lean", "terms": []}
-{"kind": "inductive", "line": 22, "name": "Read.Leibniz.Descent", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"kind": "def", "line": 142, "name": "Read.Leibniz.action", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 160, "name": "Read.Leibniz.appraisers", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 151, "name": "Read.Leibniz.assignable", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 124, "name": "Read.Leibniz.bearers", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"kind": "def", "line": 79, "name": "Read.Leibniz.clash", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 40, "name": "Read.Leibniz.connectedGoods", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"kind": "def", "line": 78, "name": "Read.Leibniz.contains", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 181, "name": "Read.Leibniz.copies", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 172, "name": "Read.Leibniz.dice", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.hits", "Read.Leibniz.throws", "Read.Leibniz.unordered"]}
-{"calls": [], "kind": "theorem", "line": 247, "name": "Read.Leibniz.doubles", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 189, "name": "Read.Leibniz.drum", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"kind": "def", "line": 165, "name": "Read.Leibniz.faces", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 235, "name": "Read.Leibniz.garden", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"kind": "def", "line": 167, "name": "Read.Leibniz.hits", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.throws"]}
-{"calls": [], "kind": "theorem", "line": 197, "name": "Read.Leibniz.judge", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 133, "name": "Read.Leibniz.meeting", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 218, "name": "Read.Leibniz.naturalOrder", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 27, "name": "Read.Leibniz.organism", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.Descent"]}
-{"calls": [], "kind": "theorem", "line": 97, "name": "Read.Leibniz.pairwise", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 91, "name": "Read.Leibniz.perfections", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 53, "name": "Read.Leibniz.places", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 68, "name": "Read.Leibniz.rationalAnimal", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 206, "name": "Read.Leibniz.reply", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 81, "name": "Read.Leibniz.signs", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.clash", "Read.Leibniz.contains"]}
-{"calls": [], "kind": "theorem", "line": 264, "name": "Read.Leibniz.squares", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 112, "name": "Read.Leibniz.tendency", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"kind": "def", "line": 166, "name": "Read.Leibniz.throws", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.faces"]}
-{"calls": [], "kind": "theorem", "line": 143, "name": "Read.Leibniz.transport", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.action"]}
-{"kind": "def", "line": 168, "name": "Read.Leibniz.unordered", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.hits"]}
-{"calls": [], "kind": "theorem", "line": 14, "name": "Read.Leibniz.waves", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"kind": "inductive", "line": 28, "name": "Read.Leibniz.Descent", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"kind": "def", "line": 155, "name": "Read.Leibniz.action", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 173, "name": "Read.Leibniz.appraisers", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 164, "name": "Read.Leibniz.assignable", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 139, "name": "Read.Leibniz.bearers", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"kind": "def", "line": 90, "name": "Read.Leibniz.clash", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 54, "name": "Read.Leibniz.connectedGoods", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"kind": "def", "line": 89, "name": "Read.Leibniz.contains", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 194, "name": "Read.Leibniz.copies", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 185, "name": "Read.Leibniz.dice", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.hits", "Read.Leibniz.throws", "Read.Leibniz.unordered"]}
+{"calls": [], "kind": "theorem", "line": 264, "name": "Read.Leibniz.doubles", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 202, "name": "Read.Leibniz.drum", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"kind": "def", "line": 178, "name": "Read.Leibniz.faces", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 252, "name": "Read.Leibniz.garden", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"kind": "def", "line": 180, "name": "Read.Leibniz.hits", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.throws"]}
+{"calls": [], "kind": "theorem", "line": 211, "name": "Read.Leibniz.judge", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 146, "name": "Read.Leibniz.meeting", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 235, "name": "Read.Leibniz.naturalOrder", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 35, "name": "Read.Leibniz.organism", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.Descent"]}
+{"calls": [], "kind": "theorem", "line": 108, "name": "Read.Leibniz.pairwise", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 102, "name": "Read.Leibniz.perfections", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 64, "name": "Read.Leibniz.places", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 79, "name": "Read.Leibniz.rationalAnimal", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 223, "name": "Read.Leibniz.reply", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 92, "name": "Read.Leibniz.signs", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.clash", "Read.Leibniz.contains"]}
+{"calls": [], "kind": "theorem", "line": 293, "name": "Read.Leibniz.squares", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 123, "name": "Read.Leibniz.tendency", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"kind": "def", "line": 179, "name": "Read.Leibniz.throws", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.faces"]}
+{"calls": [], "kind": "theorem", "line": 156, "name": "Read.Leibniz.transport", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.action"]}
+{"kind": "def", "line": 181, "name": "Read.Leibniz.unordered", "path": "systems/arguments/Leibniz.lean", "terms": ["Read.Leibniz.hits"]}
+{"calls": [], "kind": "theorem", "line": 15, "name": "Read.Leibniz.waves", "path": "systems/arguments/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 5, "name": "Read.Leibniz.wheel", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 258, "name": "Read.Leibniz.wholeNumber", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": ["Read.Leibniz.doubles"], "kind": "theorem", "line": 276, "name": "Read.Leibniz.wholeNumber", "path": "systems/arguments/Leibniz.lean", "terms": []}
 {"kind": "def", "line": 13, "name": "Read.MacFarlane.Accept", "path": "systems/arguments/MacFarlane.lean", "terms": []}
 {"kind": "def", "line": 57, "name": "Read.MacFarlane.AtBoth", "path": "systems/arguments/MacFarlane.lean", "terms": []}
 {"kind": "def", "line": 27, "name": "Read.MacFarlane.BeforeNotice", "path": "systems/arguments/MacFarlane.lean", "terms": []}
@@ -8545,11 +8545,11 @@
 {"calls": [], "kind": "theorem", "line": 29, "name": "Recheck.KrV.rootOnly", "path": "notes/checks/KrV.lean", "terms": ["PhilosophyLean.KantCritiques.KrV.Ground", "PhilosophyLean.KantCritiques.KrV.Ground.Direct", "PhilosophyLean.KantCritiques.KrV.Ground.Independent", "Recheck.KrV.avoids"]}
 {"calls": ["PhilosophyLean.KantCritiques.KrV.APath1781.formCriterionIff"], "kind": "theorem", "line": 90, "name": "Recheck.KrV.sunlight", "path": "notes/checks/KrV.lean", "terms": ["PhilosophyLean.KantCritiques.KrV.APath1781.FormCriterion", "Recheck.KrV.Change", "Recheck.KrV.Material"]}
 {"calls": ["Recheck.KrV.regroup"], "kind": "theorem", "line": 153, "name": "Recheck.KrV.twoSizes", "path": "notes/checks/KrV.lean", "terms": ["PhilosophyLean.KantCritiques.KrV.APath1781.countFrom"]}
-{"calls": ["Recheck.LeibnizStudy.needleCriterion"], "kind": "theorem", "line": 26, "name": "Recheck.LeibnizStudy.antecedentDifference", "path": "notes/checks/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 62, "name": "Recheck.LeibnizStudy.bestWithRestFixed", "path": "notes/checks/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 77, "name": "Recheck.LeibnizStudy.jointImprovement", "path": "notes/checks/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 7, "name": "Recheck.LeibnizStudy.needleCriterion", "path": "notes/checks/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 45, "name": "Recheck.LeibnizStudy.sleepingCases", "path": "notes/checks/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 31, "name": "Recheck.LeibnizStudy.beforeThePrick", "path": "notes/checks/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 42, "name": "Recheck.LeibnizStudy.bestWithRestFixed", "path": "notes/checks/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 57, "name": "Recheck.LeibnizStudy.fromTheChoice", "path": "notes/checks/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 18, "name": "Recheck.LeibnizStudy.prickAtB", "path": "notes/checks/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 5, "name": "Recheck.LeibnizStudy.throughBody", "path": "notes/checks/Leibniz.lean", "terms": []}
 {"kind": "def", "line": 104, "name": "Recheck.Limits.Free", "path": "notes/checks/Limits.lean", "terms": ["PhilosophyLean.Russell.Book.Kinds.rev", "PhilosophyLean.Russell.Book.Oscillation.Approached"]}
 {"kind": "abbrev", "line": 244, "name": "Recheck.Limits.Half", "path": "notes/checks/Limits.lean", "terms": ["PhilosophyLean.Russell.Book.Expansion.Point", "PhilosophyLean.Russell.Book.Expansion.lt", "PhilosophyLean.Russell.Book.Infinite.Reals", "PhilosophyLean.Russell.Book.Segment"]}
 {"kind": "def", "line": 330, "name": "Recheck.Limits.ImageAt", "path": "notes/checks/Limits.lean", "terms": ["PhilosophyLean.Russell.Book.Interval", "PhilosophyLean.Russell.Book.Oscillation.Weak"]}
@@ -9749,31 +9749,31 @@
 {"calls": [], "kind": "theorem", "line": 204, "name": "Roundtrip.Husserl.truthAndConsistency", "path": "chapters/Husserl.lean", "terms": []}
 {"kind": "inductive", "line": 79, "name": "Roundtrip.Leibniz.Chain", "path": "chapters/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 10, "name": "Roundtrip.Leibniz.alexanderAndKing", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 187, "name": "Roundtrip.Leibniz.beyondTheSeries", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 190, "name": "Roundtrip.Leibniz.beyondTheSeries", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 99, "name": "Roundtrip.Leibniz.choiceAndOptimum", "path": "chapters/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 37, "name": "Roundtrip.Leibniz.concordantPaths", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 249, "name": "Roundtrip.Leibniz.constituent", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": ["Roundtrip.Leibniz.constituent", "Roundtrip.Leibniz.sourceOfChange"], "kind": "theorem", "line": 274, "name": "Roundtrip.Leibniz.createdSimple", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 234, "name": "Roundtrip.Leibniz.discriminatingMarks", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 251, "name": "Roundtrip.Leibniz.constituent", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": ["Roundtrip.Leibniz.constituent", "Roundtrip.Leibniz.sourceOfChange"], "kind": "theorem", "line": 276, "name": "Roundtrip.Leibniz.createdSimple", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 236, "name": "Roundtrip.Leibniz.discriminatingMarks", "path": "chapters/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 52, "name": "Roundtrip.Leibniz.earlierCopies", "path": "chapters/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 31, "name": "Roundtrip.Leibniz.equalLiftUnequalMotion", "path": "chapters/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 64, "name": "Roundtrip.Leibniz.examplesAndCoverage", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 129, "name": "Roundtrip.Leibniz.freedomAndOrder", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 119, "name": "Roundtrip.Leibniz.guardOnDuty", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 137, "name": "Roundtrip.Leibniz.internalDiscernment", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 207, "name": "Roundtrip.Leibniz.liAndMatter", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": ["Roundtrip.Leibniz.earlierCopies"], "kind": "theorem", "line": 286, "name": "Roundtrip.Leibniz.localReasons", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 132, "name": "Roundtrip.Leibniz.freedomAndOrder", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 122, "name": "Roundtrip.Leibniz.guardOnDuty", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 140, "name": "Roundtrip.Leibniz.internalDiscernment", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 210, "name": "Roundtrip.Leibniz.liAndMatter", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": ["Roundtrip.Leibniz.earlierCopies"], "kind": "theorem", "line": 288, "name": "Roundtrip.Leibniz.localReasons", "path": "chapters/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 83, "name": "Roundtrip.Leibniz.memoryWithTestimony", "path": "chapters/Leibniz.lean", "terms": ["Roundtrip.Leibniz.Chain"]}
-{"calls": [], "kind": "theorem", "line": 153, "name": "Roundtrip.Leibniz.millTest", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 163, "name": "Roundtrip.Leibniz.millWithoutLocalization", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 156, "name": "Roundtrip.Leibniz.millTest", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 166, "name": "Roundtrip.Leibniz.millWithoutLocalization", "path": "chapters/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 93, "name": "Roundtrip.Leibniz.mistakenTestimony", "path": "chapters/Leibniz.lean", "terms": ["Roundtrip.Leibniz.Chain"]}
-{"calls": [], "kind": "theorem", "line": 216, "name": "Roundtrip.Leibniz.moverOfWhole", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 170, "name": "Roundtrip.Leibniz.perceptionBeforeAwakening", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 196, "name": "Roundtrip.Leibniz.reversalOfSpace", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 220, "name": "Roundtrip.Leibniz.movingWhole", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 173, "name": "Roundtrip.Leibniz.perceptionBeforeAwakening", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 110, "name": "Roundtrip.Leibniz.reasonToPrefer", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 199, "name": "Roundtrip.Leibniz.reversalOfSpace", "path": "chapters/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 20, "name": "Roundtrip.Leibniz.rubiconConditional", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": ["Roundtrip.Leibniz.beyondTheSeries"], "kind": "theorem", "line": 300, "name": "Roundtrip.Leibniz.seriesAndNecessity", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 261, "name": "Roundtrip.Leibniz.sourceOfChange", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 113, "name": "Roundtrip.Leibniz.tiedPlans", "path": "chapters/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 99, "name": "Roundtrip.Leibniz.uniquelyBest", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": ["Roundtrip.Leibniz.beyondTheSeries"], "kind": "theorem", "line": 302, "name": "Roundtrip.Leibniz.seriesAndNecessity", "path": "chapters/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 263, "name": "Roundtrip.Leibniz.sourceOfChange", "path": "chapters/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 73, "name": "Roundtrip.Leibniz.unobservedNext", "path": "chapters/Leibniz.lean", "terms": []}
 {"kind": "def", "line": 439, "name": "Roundtrip.Marx.Available", "path": "chapters/Marx.lean", "terms": []}
 {"kind": "def", "line": 602, "name": "Roundtrip.Marx.Basket", "path": "chapters/Marx.lean", "terms": ["Roundtrip.Marx.Day", "Roundtrip.Marx.wage"]}
@@ -10055,8 +10055,8 @@
 {"calls": [], "kind": "theorem", "line": 508, "name": "Scope.Husserl.altered_norm", "path": "systems/arguments/Husserl.lean", "terms": ["Read.Husserl.required"]}
 {"calls": [], "kind": "theorem", "line": 403, "name": "Scope.Kant.altered_franchise", "path": "systems/arguments/Kant.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 396, "name": "Scope.Kant.altered_loan", "path": "systems/arguments/Kant.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 294, "name": "Scope.Leibniz.altered_places", "path": "systems/arguments/Leibniz.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 287, "name": "Scope.Leibniz.altered_wheel", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 323, "name": "Scope.Leibniz.altered_places", "path": "systems/arguments/Leibniz.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 316, "name": "Scope.Leibniz.altered_wheel", "path": "systems/arguments/Leibniz.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 489, "name": "Scope.MacFarlane.altered_delay", "path": "systems/arguments/MacFarlane.lean", "terms": ["Read.MacFarlane.BeforeNotice", "Read.MacFarlane.Standing"]}
 {"calls": [], "kind": "theorem", "line": 496, "name": "Scope.MacFarlane.altered_richard", "path": "systems/arguments/MacFarlane.lean", "terms": ["Read.MacFarlane.Tall"]}
 {"calls": ["Read.Marx.capitals"], "kind": "theorem", "line": 299, "name": "Scope.Marx.altered_capitals", "path": "systems/arguments/Marx.lean", "terms": ["Read.Marx.cost", "Read.Marx.inputs", "Read.Marx.price", "Read.Marx.total", "Read.Marx.value"]}

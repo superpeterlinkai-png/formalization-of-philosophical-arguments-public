@@ -8,7 +8,7 @@
 
 ## V1
 
-`SystemTransitions.Parts.linkedIffOutgoing`　[康德正文第 117 行](Kant.md#L117) · [Lean 声明与证明](../systems/Transitions.lean#L28)
+`SystemTransitions.Parts.linkedIffOutgoing`　[康德正文第 273 行](Kant.md#L273) · [Lean 声明与证明](../systems/Transitions.lean#L28)
 
 对给定产物 d，每一部分都能经至少一步参与形成任何另一部分，当且仅当没有一个非空真子类对 d 的直接形成关系向外封闭。
 
@@ -28,7 +28,7 @@
 
 ## V2
 
-`SystemTransitions.Parts.localPartnersOnly`　[康德正文第 117 行](Kant.md#L117) · [Lean 声明与证明](../systems/Transitions.lean#L46)
+`SystemTransitions.Parts.localPartnersOnly`　[康德正文第 273 行](Kant.md#L273) · [Lean 声明与证明](../systems/Transitions.lean#L46)
 
 给定的两对部分构成的 pairs 满足组织条件，却不满足每个非空真子类都有形成关系通到外面的条件。
 
@@ -48,7 +48,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V3
 
-`SystemTransitions.Parts.fromWhole`　[康德正文第 117 行](Kant.md#L117) · [Lean 声明与证明](../systems/Transitions.lean#L53)
+`SystemTransitions.Parts.fromWhole`　[康德正文第 273 行](Kant.md#L273) · [Lean 声明与证明](../systems/Transitions.lean#L53)
 
 若任意相异部分之间都有形成的通路，每一部分都有其用途，而且每一部分都有另一部分与它相异，则该产物满足组织条件。
 
@@ -188,7 +188,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V10
 
-`SystemTransitions.Witness.localJudgment`　[康德正文第 91 行](Kant.md#L91) · [Lean 声明与证明](../systems/Transitions.lean#L161)
+`SystemTransitions.Witness.localJudgment`　[康德正文第 161 行](Kant.md#L161) · [Lean 声明与证明](../systems/Transitions.lean#L161)
 
 若这名当事人和两个威胁下的行动满足 PairOfThreats，则他能在第二种威胁下拒绝，但并未预言自己会拒绝。并非对他来说凡能做的都有助益，而且第一种威胁下克制与第二种威胁下拒绝是不同的情形与行动组合。
 
@@ -208,7 +208,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V11
 
-`SystemTransitions.Witness.aSecondSpeaker`　[康德正文第 91 行](Kant.md#L91) · [Lean 声明与证明](../systems/Transitions.lean#L174)
+`SystemTransitions.Witness.aSecondSpeaker`　[康德正文第 161 行](Kant.md#L161) · [Lean 声明与证明](../systems/Transitions.lean#L174)
 
 可以让人、情形和行动各取两个值。甲（false）满足从第一情形中克制到第二情形中拒绝的两例条件，而乙（true）有在第二情形中拒绝的义务，却不具备拒绝的能力。
 
@@ -468,7 +468,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V24
 
-`SystemPractice.Perspective.fromNamedFact`　[维勒曼正文第 207 行](Velleman.md#L207) · [Lean 声明与证明](../systems/Practice.lean#L101)
+`SystemPractice.Perspective.fromNamedFact`　[维勒曼正文第 323 行](Velleman.md#L323) · [Lean 声明与证明](../systems/Practice.lean#L101)
 
 给定一个指明的人与时刻，以及听者认为自己可能所在的各个人与时刻。对任意性质，若它在指明处成立就能推出它在每个可能处成立，这一条件等价于每个可能处都等于指明处。
 
@@ -488,7 +488,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V25
 
-`SystemPractice.Perspective.conditionalShelter`　[维勒曼正文第 209 行](Velleman.md#L209) · [Lean 声明与证明](../systems/Practice.lean#L114)
+`SystemPractice.Perspective.conditionalShelter`　[维勒曼正文第 325 行](Velleman.md#L325) · [Lean 声明与证明](../systems/Practice.lean#L114)
 
 设行动者不属于所说的共同体，且至少有一种做法没有搭建所说的住处。每种做法都满足「若属该共同体，就搭建」。有的做法满足这句话而没有搭建。因而不能对每种做法都从这句话推出已经搭建。
 
@@ -648,7 +648,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V33
 
-`SystemChapters.finiteLists`　[莱布尼茨正文第 19 行](Leibniz.md#L19) · [Lean 声明与证明](../systems/ChapterTests.lean#L57)
+`SystemChapters.finiteLists`　[莱布尼茨正文第 83 行](Leibniz.md#L83) · [Lean 声明与证明](../systems/ChapterTests.lean#L57)
 
 给性质和对象各用自然数编号，可以使每个异于零的对象都缺少零所具有的一项性质。对任一有限性质表，仍有异于零的对象具备表上零所有的性质。却没有异于零的对象具备零的一切性质。
 
@@ -708,7 +708,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V36
 
-`Roundtrip.Leibniz.millWithoutLocalization`　[莱布尼茨 LBN-012](../../catalog/texts/Leibniz.md#lbn-012) · [Lean 声明与证明](../chapters/Leibniz.lean#L163)
+`Roundtrip.Leibniz.millWithoutLocalization`　[莱布尼茨 LBN-012](../../catalog/texts/Leibniz.md#lbn-012) · [Lean 声明与证明](../chapters/Leibniz.lean#L166)
 
 可以安排 M、S 和只有一个待查项的解释条件 E，使「在单纯实体中寻求解释或有机械解释」成立，所查各项均不能解释，机械解释 M 仍成立，前一选项 S 却不成立。
 
@@ -748,20 +748,20 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V38
 
-`Roundtrip.Leibniz.tiedPlans`　[莱布尼茨 LBN-008](../../catalog/texts/Leibniz.md#lbn-008) · [Lean 声明与证明](../chapters/Leibniz.lean#L113)
+`Roundtrip.Leibniz.reasonToPrefer`　[莱布尼茨 LBN-008](../../catalog/texts/Leibniz.md#lbn-008) · [Lean 声明与证明](../chapters/Leibniz.lean#L110)
 
-可给两个布尔值表示的世界评定自然数等级，使 true 和 false 都不低于任意世界而彼此不同。
+若受造世界至少与任一可能世界同样好，选此世界须对其他每一个不同的世界都有偏取此者的理由，而两个世界各自在一切有关方面都不逊于对方时又无从偏取其一，那么给定一个受造世界，任一最好的世界都与它相同。
 
-**范围**　以数值不低于任何一项来读最优，检验同分情形。
+**范围**　《单子论》§§53–55。此处把适宜性及完善程度包含在同一比较关系中，要求这项比较尽括一切可据以偏取的方面。
 
 ~~~text
-∃ (q : Bool → Nat), (∀ (w : Bool), q w ≤ q true) ∧ (∀ (w : Bool), q w ≤ q false) ∧ true ≠ false
+∀ {W : Type} (asGood ground : W → W → Prop) (made : W → Prop), (∀ (w : W), made w → ∀ (v : W), asGood w v) → (∀ (w : W), made w → ∀ (v : W), v ≠ w → ground w v) → (∀ (w v : W), asGood w v → asGood v w → ¬ground w v) → ∀ (w : W), made w → ∀ (v : W), (∀ (t : W), asGood v t) → v = w
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Nat) fun (q : Bool → Nat) => And (∀ (w : Bool), @LE.le Nat instLENat (q w) (q true)) (And (∀ (w : Bool), @LE.le Nat instLENat (q w) (q false)) (@Ne Bool true false))
+∀ {W : Type} (asGood ground : W → W → Prop) (made : W → Prop), (∀ (w : W), made w → ∀ (v : W), asGood w v) → (∀ (w : W), made w → ∀ (v : W), @Ne W v w → ground w v) → (∀ (w v : W), asGood w v → asGood v w → Not (ground w v)) → ∀ (w : W), made w → ∀ (v : W), (∀ (t : W), asGood v t) → @Eq W v w
 ~~~
 
 </details>

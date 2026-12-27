@@ -883,353 +883,353 @@
   },
   {
     "author": "Leibniz",
+    "theorem": "Read.Leibniz.waves",
+    "file": "arguments/Leibniz.lean",
+    "line": 15,
+    "source": "https://fr.wikisource.org/wiki/%C5%92uvres_philosophiques_de_Leibniz,_Alcan,_1900/Nouveaux_essais_sur_l%E2%80%99entendement_humain/Pr%C3%A9face",
+    "location": "《人类理智新论》序，Janet 第一卷，海声",
+    "words": "cent mille riens ne sauraient faire quelque chose",
+    "gloss": "十万个无也合不出一个有来。",
+    "context": "独听一小浪，未必注意到它的响声。莱布尼茨认为，听见海的轰鸣时，每一浪都已经使我们多少受了影响，我们对每一声也都有一点知觉。",
+    "formula": "∀ {W : Type} (H : Prop) (A P : W → Prop), H → ((∀ w, ¬ P w) → ¬ H) → (∀ w, H → A w) → (∀ w, A w → P w) → ¬ (∀ w, ¬ P w) ∧ ∀ w, A w ∧ P w",
+    "back": "既听到轰鸣，且一浪都无所知觉便听不到轰鸣，就不能说一浪都无所知觉。又若听到轰鸣须逐浪受到影响，每一浪带来的这种影响又伴有相应的知觉，就能逐浪说两项都具备。",
+    "limit": "W 只取构成这次轰鸣的诸浪。第一项写出“十万个无”的理由所及的范围。后两项前提把原文逐浪说的受影响及有知觉联起来。式中没有把混杂在一起的微知觉算作各自引起注意的声音。"
+  },
+  {
+    "author": "Leibniz",
     "theorem": "Read.Leibniz.wheel",
     "file": "arguments/Leibniz.lean",
     "line": 5,
     "source": "https://la.wikisource.org/wiki/Meditationes_de_cognitione%2C_veritate_et_ideis",
     "location": "《论认识、真理和观念的沉思》，1684 年，轮子例",
-    "words": "rotam aliquam celerrimo motu rotari",
-    "gloss": "假定有一个轮子以最快的运动旋转。",
-    "context": "莱布尼茨假定轮缘的一枚钉子已在作最快运动。把半径向外延长，转过同一圈，伸出的端点比钉子运动得更快。",
-    "formula": "∀ {M : Type} (R : M → M → Prop), (∀ x, ∃ y, R y x) → ¬ ∃ x, ∀ y, ¬ R y x",
-    "back": "若任取候选运动均能指出一个更快的运动，就不存在没有其他运动更快的候选。",
-    "limit": "公式把总能延长而且更快写成前提。没有替轮子建立物理学模型，也没有否认在受限制的比较域中会有最大速度。"
+    "words": "ponamus enim rotam aliquam celerrimo motu rotari",
+    "gloss": "且设有一个轮子以最快的运动旋转。",
+    "context": "《沉思》讨论从定义推出存在时，先要确保各项规定能相容。说到“最快的运动”，莱布尼茨把轮缘的钉子同向外延长的半径末端作比。两者同时转完一圈，末端走得更远。",
+    "formula": "∀ (A : Nat → Prop) (v : Nat → Nat), (∀ r, A r → ∃ s, A s ∧ r < s) → (∀ r s, A r → A s → r < s → v r < v s) → ¬ ∃ r, A r ∧ ∀ s, A s → v s ≤ v r",
+    "back": "若每一可取的半径都能再延长，且在这些半径上越远的端点转得越快，就没有一个可取的半径让端点的速度达到最大。",
+    "limit": "轮子转一圈的时间相同，所以更远的端点速度更大。式中取整数刻度，单列这个次序条件。莱布尼茨在假设已有最快运动的轮上，具体做的是把一条半径向外延长。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.perfections",
     "file": "arguments/Leibniz.lean",
-    "line": 91,
+    "line": 102,
     "source": "https://www.uni-muenster.de/Leibniz/DatenVI3/A_VI_3.pdf#page=610",
     "location": "1676 年《最完满者存在》，A VI.3，N.81，第 578–579 页",
     "words": "non posse demonstrari sine resolutione",
     "gloss": "不经分析便不能证明。",
-    "context": "将两种完善性视作简单、绝对、肯定的性质以后，莱布尼茨分别检验它们的不相容能否自明或经分析而得。",
+    "context": "莱布尼茨假设 A 与 B 是两种简单、绝对、肯定的性质。他说，若证明二者不相容时完全用不到它们各自的本性，同样的证明就能施于任意两物。因此证明至少要分析一项。",
     "formula": "∀ N S P R : Prop, (N → S ∨ P) → ¬ S → (P → R) → ¬ R → ¬ N",
-    "back": "不相容若必然，便自明或可证。若不自明、证明须分析且不能分析，便排除了这种必然性。",
-    "limit": "自明或可证的穷尽性、证明须分析以及不可分析都须辩护。未从排除必然冲突直接得出有一个现实存在者。"
+    "back": "若不相容是必然真理，它就得自明或可证。它并不自明，证明须分析，所取的性质却不可分析。由此可知，不相容并非必然真理。",
+    "limit": "四个命题分别表示必然不相容、自明、可证、可分析。自明与可证能否穷尽必然真理，以及证明为何须分析，均写在前提中。第 579 页进一步论及全体完善性和存在。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.pairwise",
     "file": "arguments/Leibniz.lean",
-    "line": 97,
+    "line": 108,
     "source": "https://www.uni-muenster.de/Leibniz/DatenVI3/A_VI_3.pdf#page=610",
     "location": "同篇第 578 页第 21–22 行，括注",
     "words": "idemque est si plures assumantur simul",
     "gloss": "同时取多项也一样。",
-    "context": "手稿括注要求把同一论证推广到同时选取多项。三种规定可以各与另一种相容，放在一处却没有共同实例。",
+    "context": "取 A、B 时所用的理由，莱布尼茨说也适用于同时选取更多的完善性。下面另造三条性质来看，同时取多项比只考察每一对多要求什么。",
     "formula": "∃ R : Fin 3 → Fin 3 → Prop, (∀ i j, ∃ a, R i a ∧ R j a) ∧ ¬ (∃ a, ∀ i, R i a)",
-    "back": "在三个对象上可有三条性质，每两条都有共同实例，却没有一物满足全部三条。",
-    "limit": "所造性质各排除一个对象，并非作者定义的纯粹肯定的完善性。反例只针对把原论证缩成两两相容的读法。"
+    "back": "在三个对象上可以规定三条性质，每两条都有共同实例，没有一个对象满足全部三条。",
+    "limit": "每条性质各排除一个不同的对象。取两条还剩一个，取全三条便一个也不剩。所造性质带有排除条件，不合手稿对纯粹肯定的完善性的规定。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.rationalAnimal",
     "file": "arguments/Leibniz.lean",
-    "line": 68,
+    "line": 79,
     "source": "https://www.uni-muenster.de/Leibniz/DatenVI4/VI4a1.pdf#page=205",
     "location": "1679 年 4 月，《演算原理》收尾，A VI.4，N.57，第 205 页，数值参 N.56 第 182 页",
-    "words": "Imo est paralogismus",
-    "gloss": "不，原来这里有个误推。",
-    "context": "1679 年草稿以二写动物，三写有理性者，人取六。二和三能共同整除六，二者却不能彼此整除。",
+    "words": "Imo est paralogismus, et simul cadunt multa quae hactenus diximus",
+    "gloss": "不，这是个误推，前面说过的许多话也跟着站不住了。",
+    "context": "莱布尼茨原想从两个属有共同的种推出其中一属包含另一属。人既是动物又有理性，动物和有理性者却没有这种包含关系。照前稿的配数，动物为二，有理性者为三，人为六。",
     "formula": "(2 : Nat) ∣ 6 ∧ (3 : Nat) ∣ 6 ∧ ¬ (2 : Nat) ∣ 3 ∧ ¬ (3 : Nat) ∣ 2 ∧ ¬ (∀ x y z : Nat, 0 < z → x ∣ z → y ∣ z → x ∣ y ∨ y ∣ x)",
-    "back": "二与三都整除六，却互不整除。即使有共同的正倍数，也推不出两数中的一个整除另一个。",
-    "limit": "六所标志的人的概念在此充当共同实例的根据。随意写一个公倍数未必就有可实现的概念。"
+    "back": "二和三都整除六，却互不整除。因此，两个数同有一个正倍数，不能据此推出一个数整除另一个数。",
+    "limit": "第 183 页把一个数整除另一个数写作充分条件。第 205 页撤回的是将它当作必要条件的推论。这里先有人的概念作为两项相容的根据，才用六来表示这个共同的种。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.signs",
     "file": "arguments/Leibniz.lean",
-    "line": 81,
+    "line": 92,
     "source": "https://www.uni-muenster.de/Leibniz/DatenVI4/VI4a1.pdf#page=225",
     "location": "《推论演算》，A VI.4，N.60，第 225–226 页",
-    "words": "scripsissemus absurdum",
-    "gloss": "我们就会写出荒谬的东西。",
-    "context": "同一数对先用于诊断相反标志的冲突，下一页又演示分别整除。必须同时核查两项。",
+    "words": "scripsissemus absurdum. Nam notio quae significatur per +5, contradictoria est ejus quae significatur per −5.",
+    "gloss": "这样写就荒谬了。因为正五所表示的概念，正同负五所表示的概念相矛盾。",
+    "context": "第 225 页试配的有理性者的正数十含因子五，动物的负数五却排除了它。第 226 页又用这组数演示全称肯定句需要的四次整除。",
     "formula": "contains (130,35) (13,5) ∧ contains (130,35) (10,7) ∧ clash (130,35) ∧ ¬ (∀ x y z, contains x y → contains x z → ¬ clash x)",
-    "back": "一百三十与三十五这对数，逐位可由给出的两对数整除，自身两侧却同有因子五。逐位包含不能保证没有冲突。",
-    "limit": "第二坐标保存负标志的绝对值。五表示一个在一边被肯定而在另一边被否定的成分。不能据此把“人”本身判作不可能。"
+    "back": "一百三十能被十三和十整除，三十五能被五和七整除。两侧还同有因子五。所以即使主词数对分别包含两组谓词数，组成主词的规定仍可能冲突。",
+    "limit": "contains 逐侧检验是否整除，第二项只记负数的绝对值。clash 检验同一数对两侧是否有大于一的公因子。已知人能兼有动物和有理性这两项规定，莱布尼茨因此否决了这次配数。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.meeting",
     "file": "arguments/Leibniz.lean",
-    "line": 133,
+    "line": 146,
     "source": "https://fr.wikisource.org/wiki/Essay_de_dynamique_sur_les_lois_du_mouvement",
     "location": "《论动力学》第二篇，质量三、二的相遇例，GM VI 第 219 页",
     "words": "A de masse 3 vistesse 2, et B de masse 2 vistesse 3",
     "gloss": "A 的质量三、速率二，B 的质量二、速率三。",
-    "context": "作者让相向的两体在碰撞过程中彼此停住，再比较它们各能完成的外在效果。",
+    "context": "两物体迎面相遇，虽能同时停住，各自却只能把一磅重物举到十二尺和十八尺。莱布尼茨分开每一瞬相抵的微小运动量和举重效果所量出的活力。",
     "formula": "3*2 = (2*3 : Nat) ∧ 3*2^2 = (12 : Nat) ∧ 2*3^2 = (18 : Nat) ∧ ¬ ∃ f : Nat → Nat, ∀ m v : Nat, f (m*v) = m*v^2",
-    "back": "质量乘速率相等，质量乘速率平方分别为十二与十八。不存在把前一个数单独作为输入就始终还原后一个数的函数。",
-    "limit": "两式都只取大小。完整的弹性、停住的过程、力的转移和守恒需要其他条件。"
+    "back": "两物体质量乘速率的值同为六，质量乘速率平方的值却分别为十二和十八。没有一种算法可以只凭前一个值总是算出后一个值。",
+    "limit": "两个乘积都只取大小。由六不能同时算出十二和十八，便足以得到最后一步。弹性部分受压及复原的过程和活力的守恒则有另行的物理论证。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.transport",
     "file": "arguments/Leibniz.lean",
-    "line": 143,
+    "line": 156,
     "source": "https://fr.wikisource.org/wiki/Essay_de_dynamique_sur_les_lois_du_mouvement",
     "location": "同篇，运送一百磅到一法里外的例子，GM VI 第 221 页",
     "words": "l’action du premier est double de celle du second",
     "gloss": "第一人的作用量是第二人的两倍。",
-    "context": "运送同一负荷经同一段路，以一小时或两小时完成，作者要求计入完成的快慢。",
+    "context": "把一百磅运到一法里外，形式效果相同。一趟用一小时，另一趟用两小时。莱布尼茨以质量、路程和速率的乘积衡量运动的作用量。",
     "formula": "∀ m d : Nat, m > 0 → d > 0 → action m d 2 = 2 * action m d 1 ∧ action m d 1 < action m d 2",
-    "back": "负荷和距离为正，以慢速为一、快速为二，按负荷乘距离再乘速率，快者恰为慢者两倍且严格较大。",
-    "limit": "按匀速算所说的 action motrice。没有把这个译名直接等同于任一现行力学量。"
-  },
-  {
-    "author": "Leibniz",
-    "theorem": "Read.Leibniz.waves",
-    "file": "arguments/Leibniz.lean",
-    "line": 14,
-    "source": "https://fr.wikisource.org/wiki/%C5%92uvres_philosophiques_de_Leibniz,_Alcan,_1900/Nouveaux_essais_sur_l%E2%80%99entendement_humain/Pr%C3%A9face",
-    "location": "《人类理智新论》序，Janet 第一卷，海声",
-    "words": "cent mille riens ne sauraient faire quelque chose",
-    "gloss": "十万个无也合不出一个有来。",
-    "context": "作者要由海的轰鸣回到每一小浪所给的微弱知觉。“全部为零”和“其中一项为零”的推理力量不同。",
-    "formula": "∀ a b : Nat, 0 < a + b → (0 < a ∨ 0 < b) ∧ (a + b ≠ b → 0 < a) ∧ (a + b ≠ a → 0 < b) ∧ (∃ x y : Nat, 0 < x + y ∧ x = 0)",
-    "back": "两个非负整数之和为正，至少一个为正。若逐项撤掉时总和各有变化，就各自为正。仍有总和为正、其中一项为零的例子。",
-    "limit": "只用两个可相加的量检验从总声到各个贡献的推理。人的知觉如何综合、每浪是否都影响了身体以及是否被注意，都不能从加法取得。"
+    "back": "对任意正的质量和路程，以慢者速率为一、快者速率为二，快者作用量等于慢者的两倍，因而严格较大。",
+    "limit": "相等的倍比从乘法就能得出，严格较大还用到质量、路程都为正。作者假定连续匀速运动，后面才用路程等于速率乘时间来说明作用量同活力的联系。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.tendency",
     "file": "arguments/Leibniz.lean",
-    "line": 112,
+    "line": 123,
     "source": "https://fr.wikisource.org/wiki/R%C3%A9plique_aux_r%C3%A9flexions_contenues_dans_la_seconde_%C3%A9dition_du_Dictionnaire_critique_de_M._Bayle,_article_Rorarius_sur_le_syst%C3%A8me_de_l%E2%80%99harmonie_pr%C3%A9%C3%A9tablie",
     "location": "答贝尔《历史批判辞典》第二版“罗拉里乌斯”条，比较原子和灵魂",
-    "words": "une tendance composée",
-    "gloss": "一种含有多重趋向的倾向。",
-    "context": "贝尔以原子的惯性比拟心灵。莱布尼茨把当下的倾向说成复合的，眼前同样感到愉快，心灵的其余状态和趋向仍可不同。",
-    "formula": "∃ (F : Bool × Bool → Bool × Bool) (x y : Bool × Bool), x.1 = y.1 ∧ (F x).1 ≠ (F y).1 ∧ F (F x) = x ∧ F (F y) = y ∧ ¬ ∃ g : Bool → Bool, ∀ s, g s.1 = (F s).1",
-    "back": "两状态的显相相同，按同一规律推进一次后显相相反，再推进一次各自复原。只凭显相不能总预测下一显相。",
-    "limit": "第二坐标代替未明说的趋向，两步复原是示例构造。没有把灵魂拆成部分，也没有证明前定和谐。"
+    "words": "une tendance composée, c’est-à-dire une multitude de pensées présentes, dont chacune tend à un changement particulier",
+    "gloss": "一种复合的趋向，也就是当下的众多思想，每一项都趋向特定的变化。",
+    "context": "贝尔以原子继续匀速直行比拟心灵继续感到快乐。莱布尼茨说，灵魂依其观点表达整个宇宙，当下各项思想的趋向远比原子多样。",
+    "formula": "∀ {T C U R : Type} (P : T → Prop) (D : T → C → Prop) (E : C → U → Prop) (I : R → C → Prop) (W : R → U → Prop), (∀ t, P t → ∃ c, D t c) → (∀ t c, P t → D t c → ∃ u, E c u) → (∀ c u, E c u → ∃ r, I r c ∧ W r u) → ∀ t, P t → ∃ c u r, D t c ∧ E c u ∧ I r c ∧ W r u",
+    "back": "若当下每项思想都趋向某一变化，这样的变化都表达宇宙中的某一变化，而彼此相应的变化有共同的理由，就可以从当下任一思想找出它所趋向的变化、相应的宇宙变化以及同时说明两者的理由。",
+    "limit": "答文先谈每项思想依自身的内容趋向特定的变化，再说灵魂中思想变化的理由与所表象的宇宙中事物变化的理由相同。把这种表达关系逐项用于每一趋向，是这里接读两句所用的条件。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.bearers",
     "file": "arguments/Leibniz.lean",
-    "line": 124,
+    "line": 139,
     "source": "https://fr.wikisource.org/wiki/Consid%C3%A9rations_sur_la_doctrine_d%E2%80%99un_esprit_universel",
     "location": "《论普遍精神的学说》，Janet 第一卷第 688–689 页，异议及其条件",
-    "words": "tout le contraire dans un autre",
-    "gloss": "在另一个人那里想的恰好相反。",
-    "context": "莱布尼茨反问，若思想的实体只有一个，何以两人能持相反的信念。保留信念发生的场合后，便能检查把信念只归于所依实体所需的附加条件。",
-    "formula": "∃ (S : Bool → Nat) (B : Bool → Prop), S false = S true ∧ B true ∧ ¬ B false ∧ ¬ ∃ P : Nat → Prop, ∀ i, B i ↔ P (S i)",
-    "back": "两个位置可同属一个实体，只有一处持某信念。要从一个只看实体的谓词恢复这两处的信念就办不到。",
-    "limit": "否定一处持有该信念弱于肯定其反面。保留个别样式的索引，是检查异议的答法，不能据此判定两位作者已经和解。"
+    "words": "qui pense, croit et veut l’un en moi, mais qui pense, croit et veut tout le contraire dans un autre",
+    "gloss": "在我这里想、信、愿这一件事，在另一个人那里却想、信、愿恰好相反的事。",
+    "context": "这是莱布尼茨对斯宾诺莎等人的转述。他以相反的活动不能同属一个主体为理由，主张有许多个别的活动者。下面把“在我这里”和“在另一个人那里”分别记下。",
+    "formula": "∀ {S : Type} (P Q : S → Prop) (a b : S), P a → Q b → (∀ s, ¬ (P s ∧ Q s)) → a ≠ b",
+    "back": "甲相信这一内容，乙相信相反的内容。若两项信念不能同属一个主体，那么甲乙是不同的主体。",
+    "limit": "P、Q 都记所信的内容。把两项活动视为同一主体不能兼有，是莱布尼茨所用的理由。式中的主体指信念所归的活动者，未规定这些活动者与实体、样式的关系。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.organism",
     "file": "arguments/Leibniz.lean",
-    "line": 27,
+    "line": 35,
     "source": "https://fr.wikisource.org/wiki/Monadologie_(%C3%89dition_Janet,_1900)",
-    "location": "《单子论》§§64–67",
+    "location": "《单子论》§§64–68",
     "words": "sont encore machines dans leurs moindres parties jusqu’à l’infini",
     "gloss": "自然的机器在最细小的部分里仍是机器，如此直到无穷。",
-    "context": "自然机器同人工机器的区别被用来说明有机体的内部构成。单子的无部分说的是另一种对象。",
-    "formula": "∀ {X : Type} (P : X → X → Prop) (L : X → Prop), (∀ u, L u → ∃ v, P v u ∧ L v) → ∀ x, L x → ∀ n : Nat, ∃ z, L z ∧ Descent P L x n z",
-    "back": "若每个有机体都有一个也是有机体的组成者，从一个给定的有机体可沿这关系走任意给定的有限步，终点仍是有机体。",
-    "limit": "把部分中有机器收窄成可逐步选出一个继续下行的环节。Descent 本身容许重复经过同一对象，要排除循环还需真部分关系的条件。有限步归纳没有证明物质实际无穷分割的整套主张。"
+    "context": "黄铜轮齿再分下去，有些小片便看不出还对机器的功用有什么贡献。动物肢体中的每一滴体液却又像一口有鱼的池。第 65 节把物质实际分割至无穷同每份物质能表达整个宇宙联系起来。",
+    "formula": "∀ {X : Type} (P : X → X → Prop) (L : X → Prop), (∀ t, ¬ P t t) → (∀ a b c, P a b → P b c → P a c) → (∀ u, L u → ∃ v, P v u ∧ L v) → ∀ x, L x → ∀ n : Nat, ∃ y, L y ∧ Descent P L x (n+1) y ∧ P y x ∧ y ≠ x",
+    "back": "若部分关系有传递性，没有任何东西是自身的真部分，且每个有机体中都另有有机体为其真部分，那么从任一有机体向内取任意正数步，都可到达仍是有机体、属于起点而又有别于它的部分。",
+    "limit": "Descent 的每一步取一个活的真部分。归纳只涉及任意给定的有限步数。原书还说到各部分自己的运动和每份物质与整个宇宙的关系。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.places",
     "file": "arguments/Leibniz.lean",
-    "line": 53,
+    "line": 64,
     "source": "https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/9",
     "location": "致克拉克第五文 §47，1716 年",
     "words": "un certain ordre de coexistence",
     "gloss": "共存事物的一种秩序。",
-    "context": "莱布尼茨以相对静止的物体作参照来认取同一位置。把整个布置一同平移，物体之间的有向位置差仍旧保持。",
-    "formula": "∀ {X : Type} (u v : X → Int) (a : X), (∀ x y, u x - u y = v x - v y) ↔ ∀ x, u x = v x + (u a - v a)",
-    "back": "在有一个指定物的整数直线上，所有有向位置差保持，恰好当每一物都平移了与指定物相同的量。",
-    "limit": "有向差比普通距离保留更多信息。式中没有消除绝对位置的形而上学论证，也没有把镜面翻转误作同向平移。"
+    "context": "第五文第 47 节从共存的秩序说到固定的物体 C、E、F、G 等。B 后来对它们的关系恰如 A 先前对它们的关系，我们便说 B 占了 A 的位置。",
+    "formula": "∀ {X : Type} (u v : X → Int) (a b : X) (R : X → Prop), (∃ r, R r) → (∀ r, R r → v r = u r) → ((∀ r, R r → v b - v r = u a - u r) ↔ v b = u a)",
+    "back": "直线上有参照物，各参照物都留在原处。B 后来与它们的有向位置差逐一等于 A 先前与它们的有向位置差，当且仅当 B 后来的坐标等于 A 先前的坐标。",
+    "limit": "u 是先前的布置，v 是后来的布置，R 选出参照物。坐标只用来表达两次关系的相合。信中还追究关系各有所属时，何以仍会想到一个同一的位置。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.garden",
     "file": "arguments/Leibniz.lean",
-    "line": 235,
+    "line": 252,
     "source": "https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/7",
     "location": "莱布尼茨致克拉克第四文 §4，海伦豪森花园",
     "words": "il courut longtemps en vain pour en chercher",
     "gloss": "他跑了很久，想找出两片完全相仿的叶子，结果徒劳。",
-    "context": "海伦豪森散步时，没有找到两片完全相同的叶子。已查的每一对都能分辨，未查部分仍可有不同延伸。",
+    "context": "海伦豪森花园里，一位男士应选侯夫人之请，想找出两片完全相似的叶子。第五文第 24 节把找不到实例称为反对不可分辨者的有力推定。",
     "formula": "∀ n : Nat, ∃ (f g : Nat → Nat), (∀ i, i ≤ n → f i = g i) ∧ (∀ i j, i ≤ n → j ≤ n → f i = f j → i = j) ∧ (∀ i j, f i = f j → i = j) ∧ (∃ i j, n < i ∧ n < j ∧ i ≠ j ∧ g i = g j)",
-    "back": "任给已查到的编号，可以有两张表，已查部分逐项相同，在那一段不同个体对应不同值。第一张处处如此，第二张却在已查部分之外给两个不同个体相同的值。",
-    "limit": "此处比较的只是有限观察的力量。莱布尼茨还诉诸充足理由以及物体内部始终有别的运动，这两层要另查。"
+    "back": "无论已查到哪个编号，都可列两张表，在已查部分逐项相合且叶叶有别。第一张表在以后也一直如此，第二张却在未查部分给两片不同的叶子记下了相同的值。",
+    "limit": "表格只表达在已查部分没有发现重样。莱布尼茨还从各份物质内部不同的运动和上帝须有区别对待的理由来论证。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.naturalOrder",
     "file": "arguments/Leibniz.lean",
-    "line": 218,
+    "line": 235,
     "source": "https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/9",
     "location": "莱布尼茨致克拉克第五文 §§21–26，尤其 §25",
     "words": "je ne dis point qu’il soit impossible absolument d’en poser",
     "gloss": "我没有说，设定这样的两个东西是绝对不可能的。",
-    "context": "致克拉克第五文从事物秩序和神的智慧说明为何不取不可分辨者。把这一条件和不加限制的绝对不可能分开。",
+    "context": "莱布尼茨认为，两滴完全相同的水同事物的秩序和神的智慧不相容，所以不会存在。他在第 25 节说清自己否定的范围。",
     "formula": "∃ (fits : Bool → Prop) (mark : Bool → Bool → Bool), fits true ∧ mark true false ≠ mark true true ∧ (∀ w x y, fits w → mark w x = mark w y → x = y) ∧ (∃ w x y, ¬ fits w ∧ x ≠ y ∧ mark w x = mark w y) ∧ ¬ (∀ w x y, mark w x = mark w y → x = y)",
-    "back": "能给出一项准入条件和一种标志，在符合条件的一例中两项有别，且凡符合的场合同标志必同项。另有不合条件的一例，两项虽异却同标志，因而不能无条件推广。",
-    "limit": "两个场合只是控制量词的范围。落选的描述没有被证明为一个形而上学可能世界。单一标志也没有替代原书所说的全体内在规定。"
+    "back": "可给出两个场合。第一个符合所设条件，两个对象的标志有别。凡符合条件，标志相同的就是同一个对象。另一个场合不合条件，两个对象却有相同的标志，所以不能删掉条件。",
+    "limit": "算例只说明限定范围怎样影响全称判断。一个标志只用来示范这一步。第二个场合是形式上构造的描述，它是否在形而上学上可能，公式没有判定。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.doubles",
     "file": "arguments/Leibniz.lean",
-    "line": 247,
+    "line": 264,
     "source": "https://www.uni-muenster.de/Leibniz/DatenII1/ii1c_tl2.pdf#page=13",
     "location": "为 Gallois 写的稿本，约 1672 年末，A II 1，第 109 号，第 349 页第 9–17 行",
     "words": "quia pares sunt dupli numerorum simpliciter",
     "gloss": "因为偶数是各数的二倍。",
-    "context": "给每个正整数配上它的二倍，前十个正整数须配到二十。若两边都截在十，偶数只剩五个。",
+    "context": "每个正整数都能配给它的二倍，每个正偶数都配到，奇数却留在外面。下面也截取有限的一段，看看两端怎样选才能保持这一配法。",
     "formula": "(∀ i j : Nat, 2*i = 2*j → i = j) ∧ (∀ i : Nat, 0 < i → 2*i ≠ 1) ∧ (∀ n y : Nat, ((∃ i, 0 < i ∧ y = 2*i) ∧ y ≤ 2*n) ↔ ∃ i, 0 < i ∧ i ≤ n ∧ y = 2*i) ∧ ∀ n : Nat, 0 < n → n < 2*n",
-    "back": "加倍不会合并不同项，正数的二倍取不到一。到二倍 n 为止的正偶数恰是到 n 为止各正数的二倍，n 为正时这两个上界不同。",
-    "limit": "前两项核对原推理。末两项另用有限截取说明，固定同一上界再计数会改动所比较的两列。"
+    "back": "加倍不会把不同的数变成同一个数，也取不到一。到 2n 为止的正偶数恰是到 n 为止各正整数的二倍。只要 n 为正，2n 就大于 n。",
+    "limit": "到十为止的正整数若都要配上，偶数就得取到二十。若两边都截到十，正偶数只有五个。截断是为说明原来的对应而另加的办法。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.squares",
     "file": "arguments/Leibniz.lean",
-    "line": 264,
+    "line": 293,
     "source": "https://www.uni-muenster.de/Leibniz/DatenVI3/A_VI_3.pdf#page=130",
     "location": "《论最小与最大，论物体与心灵》，A VI 3，第 5 号，第 98 页",
     "words": "tot ergo sunt Numeri, quot Numeri quadrati",
     "gloss": "于是多少个数，就有多少个平方数。",
-    "context": "此稿借开方把正平方数配回正整数。检验唯一性和确为真部两件事。",
+    "context": "莱布尼茨按平方和开方来回配对。一个数不能是两个不同平方数的根，一个平方数也不能有两个不同的正整数根。",
     "formula": "(∀ i j : Nat, i*i = j*j → i = j) ∧ (∀ i : Nat, 0 < i → 0 < i*i) ∧ ¬ ∃ i : Nat, 0 < i ∧ i*i = 2",
-    "back": "平方相等的两个自然数相等。正数的平方是正的，却没有任何正整数的平方等于二。",
-    "limit": "取正平方数为平方映射的像，满射由此给出。把定义域放宽到负数后要重新检查第一句。"
+    "back": "自然数若平方相等，原数就相等。正整数的平方仍是正整数，却没有正整数的平方等于二。",
+    "limit": "把正平方数取作所有正整数平方所得的数，每个平方数便都有相应的正整数。二是落在配对以外的一例。全体同真部分能否同数，另见 wholeNumber。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.wholeNumber",
     "file": "arguments/Leibniz.lean",
-    "line": 258,
+    "line": 276,
     "source": "https://www.uni-muenster.de/Leibniz/DatenII1/ii1c_tl2.pdf#page=16",
     "location": "为 Gallois 写的稿本，A II 1，第 352 页第 5–13 行，参第 349 页",
     "words": "omne totum sua parte majus esse",
     "gloss": "每一整体都大于它的部分。",
-    "context": "若正数全体能算作一个整体而有一个数，任何真部分都不能与它同数。再加入把倍数配尽可据以同数这一步。",
-    "formula": "∀ (M : (Nat → Prop) → Nat → Prop) (G : Nat → Prop), (∀ x, G x → 0 < x) → ¬ G 1 → (∀ n, M (fun x => 0 < x) n → M G n) → (∀ F n, (∀ x, F x → 0 < x) → (∃ x, 0 < x ∧ ¬ F x) → M (fun x => 0 < x) n → ¬ M F n) → ¬ ∃ n, M (fun x => 0 < x) n",
-    "back": "G 只含正数又缺一。设全体正数每有一个数量，G 也有同一个数量，又设任一真部不得同数。这两条合用，排除了全体正数取得数量。",
-    "limit": "M 是可能不给出数值的关系，标签用自然数代号且用法任意。明列了同数的许可和禁令，没从一一关系单独推出无穷之不可能。"
+    "context": "莱布尼茨主张整体大于它的任何真部分。沿用偶数的例子，先把正偶数看成缺少一的正整数子集，再把配尽可据以同数写成一项前提。",
+    "formula": "∀ {N : Type} (M : (Nat → Prop) → N → Prop), (∀ (f : Nat → Nat) (n : N), (∀ i j, f i = f j → i = j) → M (fun x => 0 < x) n → M (fun y => ∃ i, 0 < i ∧ y = f i) n) → (∀ F n, (∀ x, F x → 0 < x) → (∃ x, 0 < x ∧ ¬ F x) → M (fun x => 0 < x) n → ¬ M F n) → ¬ ∃ n, M (fun x => 0 < x) n",
+    "back": "若用单射配得的像与全体正整数同数，而全体正整数的任何真部分都不能与全体同数，就没有一个数能在这两个条件下充当全体正整数的数目。",
+    "limit": "M 表示具有某个数目。证明把每个正整数配给它的二倍。二倍各不相同，且一不在其中，这两项沿用 doubles 的证明。正整数用自然数表示，数目另取任意一类，未在开头就规定为有限数。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.assignable",
     "file": "arguments/Leibniz.lean",
-    "line": 151,
+    "line": 164,
     "source": "https://monadica.org/t/169-observatio-quod-rationes-sive-proportiones-non-habeant",
     "location": "1712 年《论比例及无穷小方法的真义》，GM V 387–389，原文第五段",
     "words": "dato quovis minorem",
     "gloss": "比任意给定的量小。",
-    "context": "原文说误差若小于任给量，实际便是零。这里另取正整数倒数来比较。每给一个倒数界，可以另找更小的一项。若说有一项固定的正倒数能小于所有这些界，取它自己作界便可检验。",
+    "context": "莱布尼茨说，误差若小于任何给定量，实际便为零。他还允许依比较的级次任意改变辅助量的大小。下面另用正整数的倒数来看界与所取的量怎样相依。",
     "formula": "(∀ k : Nat, 0 < k → ∃ n : Nat, 0 < n ∧ 1*k < 1*n) ∧ ¬ (∃ n : Nat, 0 < n ∧ ∀ k : Nat, 0 < k → 1*k < 1*n)",
-    "back": "对每个正整数 k，可另找正整数 n 让 1/n 小于 1/k，却找不到同一个正整数 n 对所有这些界都奏效。",
-    "limit": "乘开两个正分母书写严格比较。前式允许误差随要求改变，不能拿它证明固定量为零，也不裁定无穷小的存在方式。"
+    "back": "每给一个正整数 k，都找得到正整数 n 使 1/n 小于 1/k。却没有同一个正整数 n 能对所有正整数 k 满足这一要求。",
+    "limit": "公式乘去两个正分母后作比较。每次可选 n 等于 k 加一。若先固定 n，取 k 等于 n 就不成立。要断定固定差额为零，还须证明同一差额受所有这些界限制。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.appraisers",
     "file": "arguments/Leibniz.lean",
-    "line": 160,
+    "line": 173,
     "source": "https://www.uni-muenster.de/Leibniz/DatenVI6/A_VI_6.pdf#page=510",
     "location": "《人类理智新论》IV.xvi §9，A VI.6 第 465 页",
     "words": "trois bandes d’estimateurs",
     "gloss": "三组估价人。",
-    "context": "德奥菲勒先设三项估价同样可取，然后求算术平均。附加第一项的抄件作比较。",
+    "context": "德奥菲勒以乡间卖地的惯例说明，同样可取的假定该受同样看待。三组人各估一次，取总和的三分之一，和各取三分之一再相加，结果相同。",
     "formula": "∀ v : Nat, (3*v = 1000+1400+1500 ↔ v = 1300) ∧ (4*v = 1000+1400+1500+1000 → v ≠ 1300) ∧ (4*1225 = (1000+1400+1500+1000 : Nat))",
-    "back": "原三项等权平均恰为一千三百。把第一项再算一次，所得不可能仍是一千三百，一千二百二十五满足新等式。",
-    "limit": "重复计算是编辑所加的试验。没有证明这三组意见事实上同样可靠或平均就等于土地真价。"
+    "back": "三个估价为一千、一千四百和一千五百埃居，等权平均恰为一千三百。把第一项多计一次，新平均不会仍是一千三百，一千二百二十五满足新等式。",
+    "limit": "重复第一项是另加的算例。即使只多得了一张抄件，若把四张纸同等看待，第一组的估价便占了一半。原书同等看待的是三组估价。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.dice",
     "file": "arguments/Leibniz.lean",
-    "line": 172,
+    "line": 185,
     "source": "https://www.uni-muenster.de/Leibniz/DatenVI6/A_VI_6.pdf#page=511",
     "location": "《人类理智新论》IV.xvi §9，A VI.6 第 466 页，参 Janet 版转录第 431 页",
     "words": "par 1 et 6, ou 2 et 5, ou 3 et 4",
     "gloss": "由一与六、二与五、三与四。",
-    "context": "七点与九点各有若干种两骰组合。两数都是奇数，翻转每一对骰子的次序都能得到不同的有序结果。",
+    "context": "两骰掷出七点或九点，双方获胜的机会之比是多少？德奥菲勒说七点有三种掷法，九点有两种。此处据学院版页图读一与六，Janet 版在线转录作四与六。",
     "formula": "throws.length = 36 ∧ unordered 7 = [(1,6),(2,5),(3,4)] ∧ unordered 9 = [(3,6),(4,5)] ∧ (hits 7).length = 6 ∧ (hits 9).length = 4 ∧ 3*(hits 9).length = 2*(hits 7).length ∧ (unordered 6).length = (unordered 7).length ∧ (hits 6).length = 5",
-    "back": "两骰共三十六个有序结果。七点的无序组合为（一，六）、（二，五）、（三，四），九点的为（三，六）、（四，五）。计次序则七点占六个，九点占四个，比例仍是三比二。六点的无序组合与七点同为三组，计次序只有五个。",
-    "limit": "每个有序结果机会相等，计数比才是机会比。六点的比较用来检验换题后还能不能合并，不属原书的赌约。"
+    "back": "两骰共三十六个有序结果。七点的三组为一与六、二与五、三与四，九点的两组为三与六、四与五。计次序则有六次和四次，比例仍是三比二。六点也有三组，计次序却只有五次。",
+    "limit": "每个有序结果机会相等，计数比才是机会比。七和九都是奇数，每一组调换次序会得到新结果。六点是另作的比较，三与三这一组调换次序只算一次。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.copies",
     "file": "arguments/Leibniz.lean",
-    "line": 181,
+    "line": 194,
     "source": "https://www.uni-muenster.de/Leibniz/DatenVI6/A_VI_6.pdf#page=514",
     "location": "《人类理智新论》IV.xvi §11，A VI.6 第 469 页",
     "words": "tous ceux qui l’ont copié n’y adjoutent aucun poids",
     "gloss": "凡抄他的人，都没有给此事再加分量。",
-    "context": "德奥菲勒说，若一事只有一位古作者作保，后来的人都抄他，证言仍回到同一来源。他另举不同民族的史书在不大可能互抄时相合的例子。",
+    "context": "若一件事只靠一位古代作者作保，后来的人都抄他，德奥菲勒便把这些记载按一次证言来算。若不同民族的史书不大可能互抄，它们的相合就有了佐证的分量。",
     "formula": "∀ {W : Type} (O : W → Bool) (C : Nat → W → Bool), (∀ i x, C i x = O x) → ∀ x y, O x = O y ↔ ∀ i, C i x = C i y",
-    "back": "每份抄件逐处同原件相符，则两种情形能否由全体抄件分辨，恰同能否由原件分辨。",
-    "limit": "只比较所载事实。独立目击、抄本异文、鉴别某个原件曾怎样写，均须另给资料。"
+    "back": "设每份抄件在每种情形下对所考事实的记载都同原件相符。原件不能分辨两种情形，当且仅当每一份抄件也都不能分辨它们。",
+    "limit": "由右向左只须取其中一份抄件。这里记下的是同一来源反复传写而没有增加的信息。史书之间是否转抄、所据的古人是否可信，都仍须查考。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.reply",
     "file": "arguments/Leibniz.lean",
-    "line": 206,
+    "line": 223,
     "source": "https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier",
     "location": "《神义论》前置《论信仰与理性相合》§5，Janet 第二卷第 30 页",
     "words": "soutenir contre les objections",
     "gloss": "针对反驳作辩护。",
-    "context": "《神义论》区分抵挡反驳与从理性证明所信之事。反驳失败时，原主张的真假仍可能有待证明。",
+    "context": "莱布尼茨先说已有相信宗教为真的理由，再要求信仰者能答复反驳。他把这种答辩同凭纯粹理性证明所信之事分开。",
     "formula": "∃ D O R : Nat → Prop, (∀ i, O i → ¬ D i) ∧ (∀ i, R i ↔ ¬ O i) ∧ (∃ i, R i ∧ D i) ∧ (∃ j, R j ∧ ¬ D j) ∧ (∃ k, O k)",
-    "back": "一条反驳若成立，所信为假。反驳不成立时，所信在一例中真、另一例中假。另有反驳实际成立的例子。",
-    "limit": "把一次辩护的成功限为那条反驳不成立。没有处理所有可能反驳，也没有从例子断定某一宗教的真伪。"
+    "back": "可以给出三种情形。一条反驳成立时，所反驳的主张为假。这条反驳落空时，所反驳的主张可以在一例中为真，在另一例中为假。",
+    "limit": "O 只记某一条反驳是否成立，R 表示这一条反驳没有成立。原文所说信仰的正面根据和其他可能的反驳，都还要另行考察。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.connectedGoods",
     "file": "arguments/Leibniz.lean",
-    "line": 40,
+    "line": 54,
     "source": "https://fr.wikisource.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e/Texte_entier",
-    "location": "《神义论》第一部 §9",
+    "location": "《神义论》第一部 §§9–10",
     "words": "tout est lié dans chacun des mondes possibles",
     "gloss": "在每一个可能世界内部，万物相联。",
-    "context": "答辩针对“去掉罪恶和苦难，世界就会更好”。换一个局部时，其余情形能否原样保留，需要证明。",
-    "formula": "∃ (C : Nat → Nat → Prop) (u v : Nat), C u v ∧ (∀ x y, C x y → x+y ≤ u+v) ∧ (∃ x y, C x y ∧ u < x) ∧ (∀ x y, C x y → u < x → y < v)",
-    "back": "有一种可行组合的安排，使某对取到总和上界，第一项仍能改善，但凡改善第一项的可行组合，第二项都会变差。",
-    "limit": "两项可相加、只有两个备选都由举例者规定。反例没有说明具体哪一件不幸为何必要，亦未给上帝设定实际使用的计分办法。"
+    "context": "第九节说，抽去一项恶，便换了整个世界。第十节又举将领犯错反而赢得战役的事，说明有些善在少了某项恶时也会随之消失。",
+    "formula": "∀ {W : Type} (C E G : W → Prop) (a : W), E a → G a → (∀ w, C w → G w → E w) → ∀ w, C w → ¬ E w → w ≠ a ∧ G a ∧ ¬ G w",
+    "back": "某项恶和某项善都在现实世界出现。若在所考察的情形中，没有这项恶便得不到这项善，那么其中任何没有这项恶的世界都异于现实世界，也都缺少现实世界里这项善。",
+    "limit": "第九节谈同一世界中哪怕最小的一项恶。第十节说有时一项善须借一项恶才达得到，式中只固定这样的一项关联。莱布尼茨另从上帝已经选取这个世界来论整体的完善。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.drum",
     "file": "arguments/Leibniz.lean",
-    "line": 189,
+    "line": 202,
     "source": "https://leibniz-potsdam.bbaw.de/fileadmin/Webdateien/bilder/biv10text.pdf#page=32",
     "location": "《论正义的一般概念》，A IV.10，N.2，第 32 页第 19–22 行",
     "words": "battit le tambour qui arresta la beste",
     "gloss": "击鼓，使那头象停了下来。",
-    "context": "旅行记中的邻人击鼓救下被象追赶的行人。莱布尼茨另设邻人听到呼救、举手可救却故意拒绝的情形。",
+    "context": "游记里的邻人击鼓救下了被象追赶的行人。莱布尼茨改动故事，设邻人听见了呼救，举手就能援救，纯因冷酷而不肯击鼓。",
     "formula": "∃ (H : Bool → Prop) (d : Bool), H false ∧ ¬ H true ∧ H d ∧ (H d ↔ H false) ∧ (∃ a, ¬ H a) ∧ d ≠ true",
-    "back": "不击鼓便遇害，击鼓则能避免。可安排邻人没有击鼓，遇害如旧，同时有一种做法足以避免。",
-    "limit": "把改变结局设为确定。机会、能力、举手之劳以及怨言是否有理，均不能单凭因果差别证明。"
+    "back": "可以安排一个场合，不击鼓会遇害，击鼓则能避免。邻人实际没有击鼓，祸患照旧发生，另有一种做法足以使人免祸。",
+    "limit": "H 只记两种做法对结局的影响。原文又写施救毫不费力、对方已经求助、拒绝出于冷酷。莱布尼茨把这些细节带进换位时的判断，才说怨言何以有理。"
   },
   {
     "author": "Leibniz",
     "theorem": "Read.Leibniz.judge",
     "file": "arguments/Leibniz.lean",
-    "line": 197,
+    "line": 211,
     "source": "https://leibniz-potsdam.bbaw.de/fileadmin/Webdateien/bilder/biv10text.pdf#page=35",
     "location": "同篇第 35 页第 1–7 行，作者转述换位会导致赦免罪犯的质疑",
     "words": "pas seulement dans la place du criminel",
     "gloss": "不能只把自己放到犯人的位置上。",
-    "context": "犯人希望被赦免，关心罪行受惩者又有相反的愿望。法官换位时要考虑各方愿望的根据。",
-    "formula": "∃ (W : Bool → Bool → Prop) (a : Bool), W false a ∧ ¬ W true a ∧ (∀ i, ∃ x, W i x) ∧ ¬ ∃ x, ∀ i, W i x",
-    "back": "赦免合第一方的心愿却不合另一方。可让双方各有所愿，仍没有一项选择恰好人人都愿意。",
-    "limit": "没有把全体赞同当作莱布尼茨的判准。作者还要求比较何者为重，包括较小的恶。"
+    "context": "异议说，法官若处在犯人的境地也会希望获赦。莱布尼茨请法官再站到关心罪行受惩者的位置。",
+    "formula": "∀ {I D : Type} (C : I → Prop) (T : D → I → Prop) (J B : D → Prop), (∀ d, J d → ∀ i, C i → T d i) → (∀ d, J d → B d) → ∀ a, (∃ i, C i ∧ i ≠ a) → ∀ d, J d → B d ∧ ∃ i, i ≠ a ∧ C i ∧ T d i",
+    "back": "若公正的裁断须顾及每一位利害相关者的处境，并由占优势的善来决定，且被告以外确有利害相关者，那么每个公正裁断都依据占优势的善作出，也都顾及了被告之外的相关者。",
+    "limit": "将法官的换位和善的权衡分别列为裁断须满足的条件。占优势的善包括较小的恶。这一段并未裁断某一被告究竟应否获赦。"
   },
   {
     "author": "Hume",
@@ -1561,11 +1561,11 @@
     "source": "https://www.korpora.org/Kant/aa02/171.html",
     "location": "《试将负量概念引入哲学》第一节，AA II 171.3–25、172.1–6",
     "words": "beide Tendenzen sind wahrhafte Prädicate",
-    "gloss": "两种趋向都是实在具有的谓词。",
-    "context": "康德把方向相反的等大趋力同一物一面在动一面又在同一意义下不动并置。",
+    "gloss": "两种趋力都是这个物体实有的谓词。",
+    "context": "同一物体在同一意义下既动又不动，谓词彼此矛盾。等大反向的两股趋力却能同属一物，各自单独会有的效果正好相消。康德用静止说明这样的结果仍然可以表象。",
     "formula": "∀ m : Int, 0 < m → m ≠ 0 ∧ -m ≠ 0 ∧ m + (-m) = (0:Int)+0 ∧ ¬ (∀ a b : Int, a+b = 0 → a = 0 ∧ b = 0) ∧ ¬ (∃ P : Prop, P ∧ ¬ P)",
-    "back": "正量与它的负值都不为零，和却同两零之和一样。和为零推不出两项都为零。一个命题与它的否定则不能同真。",
-    "limit": "正负记相反方向。只有合力为零也容许匀速运动，把书中的静止读成实际运动结论还要给出初态。"
+    "back": "一个正量和它的负值都不为零，和却等于两个零的和。于是相加得零不能推出每一项都是零。一个命题和它的否定则不能同时为真。",
+    "limit": "正负号在这里表示同一轴上的相反方向。由合力为零要得到持续静止，须给出初始静止的条件。"
   },
   {
     "author": "Kant",
@@ -1574,12 +1574,12 @@
     "line": 26,
     "source": "https://www.korpora.org/Kant/aa04/286.html",
     "location": "《未来形而上学导论》§13，AA IV 286.9–20、25–31",
-    "words": "im Spiegel eine linke",
-    "gloss": "在镜中就是一只左手。",
-    "context": "康德让右手同它的镜像各据同一空间试试看。讨论的对象是相似、相等和不能重合怎样共存，所要说明的是空间直观的地位。",
+    "words": "wenn dieses eine rechte Hand war, so ist jene im Spiegel eine linke",
+    "gloss": "如果原来是一只右手，镜中那一只就是左手。",
+    "context": "右手的各部分同镜中左手的各部分具有同样的相互关系，右手的手套却戴不到左手上。康德从一部分空间同整个空间的关系说明，为什么还须诉诸直观。",
     "formula": "(∀ a b, distances (frame 3) a b = distances (frame (-3)) a b) ∧ oriented (frame 3) = 6 ∧ oriented (frame (-3)) = -6 ∧ ¬ ∃ f : (Mark → Mark → Int) → Int, ∀ s, f (distances s) = oriented s",
-    "back": "两组各有四个标记的点，两两距离的平方全相同，三个向量的行列式分别为六和负六。不存在只据这张表就能对一切配置给出该行列式的函数。",
-    "limit": "此处固定了标记的对应，选用三维整数坐标，以行列式的正负记录取向。要把例子接到重合问题，还要说明容许的刚体运动何以保持取向。它没有裁决空间是否独立存在。"
+    "back": "用四个标记规定一组点。将第四点的高度从三变成负三，两两距离的平方全相同，三个向量的行列式却分别为六和负六。没有一个函数能只凭距离表对每组点都算出这个行列式。",
+    "limit": "行列式的符号有赖于坐标的取向和标记的次序。距离表没有这些资料。若要说明哪些变换能使两组点重合，还要交代容许怎样移动。"
   },
   {
     "author": "Kant",
@@ -1588,12 +1588,12 @@
     "line": 375,
     "source": "https://www.korpora.org/Kant/aa04/286.html",
     "location": "《导论》§13，AA IV 286，手与镜像",
-    "words": "ihr Bild im Spiegel",
-    "gloss": "它在镜中的影像。",
-    "context": "康德说右手的镜像是左手，右耳的镜像是左耳。给四点加上标记，可以逐一核对反射保留的关系。",
+    "words": "das Bild des rechten Ohres ist ein linkes",
+    "gloss": "右耳的镜像是一只左耳。",
+    "context": "康德还说，右耳的镜像是左耳，也不能替代原来的右耳。将各点同各自的镜像对应起来，可以把前一算例推广到任意四个有标记的整点。",
     "formula": "∀ s : Mark → Point, distances (reflected s) = distances s ∧ oriented (reflected s) = -oriented s ∧ (oriented s ≠ 0 → ¬ ∃ motion : Point → Point, (∀ t, oriented (motion ∘ t) = oriented t) ∧ motion ∘ s = reflected s)",
-    "back": "任取四个有标记的整点。将第三坐标取相反数，所有距离的平方都不变，六倍有向体积则换号。若原数非零，不存在保持每组标记有向体积的变换把这一组逐点送到镜像。",
-    "limit": "变换的保向性在这里列为条件。四点共面时本证明用不到反号的冲突。"
+    "back": "把四点的第三坐标都取反，任意两点间的距离平方不变，四面体的六倍有向体积变号。若原数非零，就没有保持每组点的有向体积的变换能把原来四点逐一送到它们的镜像。",
+    "limit": "证明给变换的条件是保持每组点的有向体积，没有另要求等距。四点共面时这个体积为零，变号就不足以排除重合。"
   },
   {
     "author": "Kant",
@@ -1604,10 +1604,10 @@
     "location": "《未来形而上学导论》§20，AA IV 301 脚注",
     "words": "wenn die Sonne den Stein bescheint, so wird er warm",
     "gloss": "阳光照在石头上，石头就热起来。",
-    "context": "康德让观察者多次见到这样的相随，再改说太阳使石头变热。后一说法把联结置于原因概念之下。",
+    "context": "康德称这句话为知觉判断。我和旁人多次看到这两种知觉相随，仍只说出了它们通常怎样联结。改说「太阳使石头变热」，就用到原因概念。",
     "formula": "∀ n : Nat, ∃ L W V : Nat → Prop, (∀ i, i ≤ n → L i ∧ W i ∧ V i) ∧ (∀ i, L i → W i) ∧ ¬ (∀ i, L i → V i)",
-    "back": "任给截止编号 n，都能造出两种续法。两者从第 0 次到第 n 次都有光照、有升温。一种以后也逢光就升温，另一种至少有一次未如此。",
-    "limit": "两种续法都只谈实然序列。即使第一条在一切时刻为真，还没有给康德所说的必然联结，也没有确立日照的物理条件。"
+    "back": "任取截止编号 n，都能排出两种记录。从第 0 次到第 n 次，两种记录都是有光照也有升温。一种以后仍是逢照必暖，另一种至少有一次光照时并未升温。",
+    "limit": "三项谓词都按同一个编号取值，没有给照射和升温另定时间差。即使有一份记录始终没有例外，康德所说的因果必然性仍须另作说明。"
   },
   {
     "author": "Kant",
@@ -1618,10 +1618,10 @@
     "location": "《纯粹理性批判》知觉的预料，AA III 156–157",
     "words": "bei unveränderter extensiven Größe",
     "gloss": "外延量保持不变时。",
-    "context": "康德用同体积的物质在重量、阻力上的差异说明，凭多寡来断定空隙多少，已经假定充实空间的实在处处同度。",
+    "context": "同样体积的材料，重量和阻力却可以不同。从这种差别断定内有空隙，已把各处充实空间的实在假定为同度。康德请读者考虑充实的程度本身也能有差别。",
     "formula": "∀ n : Nat, 0 < n → ∃ u v w : Bool → Nat, (∀ i, u i = n ∧ 0 < u i ∧ u i < v i) ∧ (∃ i, w i = 0) ∧ load w = load u ∧ load u < load v ∧ ¬ (∀ z : Bool → Nat, load z < load v → ∃ i, z i = 0)",
-    "back": "对任一正整数 n，可安排三份两格的读数。第一份每格都为 n。第二份每格都更大，总量也更大。第三份至少有一格为零，总量却等于第一份。因而总量小于第二份的读数中，有的没有空格。",
-    "limit": "用等体积两格和可加的示数来试推理，未给连续场的物理学。"
+    "back": "任取一个正整数 n。把三份材料各分两格，第一份每格读数都是 n，第二份每格都更大，总量也更大。第三份有一格为零，总量却同第一份相等。总量小于第二份时，仍能两格读数都大于零。",
+    "limit": "这里用两格可相加的示数表示总量。一格的读数为正，尚不能确定格内每一点都得到充实。连续的程度变化见原文下一页。"
   },
   {
     "author": "Kant",
@@ -1632,10 +1632,10 @@
     "location": "《纯粹理性批判》经验思维的公设，AA III 189–190",
     "words": "Wahrnehmung des gezogenen Eisenfeiligs",
     "gloss": "知觉到受吸引的铁屑。",
-    "context": "以铁屑运动为迹象，解释尚未直接知觉的对象何以能被认作现实。",
+    "context": "康德举当时所设想的磁性物质为例。从铁屑受吸引这项实际知觉出发，若能依经验法则把这种物质同知觉联在一起，就能在未直接知觉它时判断它存在。",
     "formula": "∀ {W : Type} (S C : W → Prop), (∀ i, C i → S i) → ∀ u, S u → ((∀ i, S i → C i) → C u) ∧ ((∀ i, S i ↔ C i) ↔ ¬ ∃ i, S i ∧ ¬ C i) ∧ (∃ s c : Bool → Prop, (∀ i, c i → s i) ∧ s true ∧ ¬ c true ∧ c false)",
-    "back": "若有该物便有迹象，任一见到迹象的场合，补上反向规则就可断定有该物。在原有规则下，双向成立等价于排除一切有迹象而无该物的情形。另可造两个场合，有该物必有迹象，其中一处有迹象却无该物，另一处确有该物。",
-    "limit": "要在限定场合中排除有这种迹象却没有该物质的可能。康德在说依经验法则如何越出直接知觉，书中假定的磁性物质没有由此得到物理学证明。"
+    "back": "先给出有该物就有迹象。若再有见此迹象就有该物的规则，眼下见到迹象就能判定有该物。双向规则成立恰好要求排除一切有迹象而无该物的场合。只给原来的方向，则可以一处有该物，另一处只有迹象。",
+    "limit": "符号 C 指这里试作解释的那种物质。排除其他来源要用有关这些场合的经验规律。证明没有给这项物理学假说提供证据。"
   },
   {
     "author": "Kant",
@@ -1646,10 +1646,10 @@
     "location": "《纯粹理性批判》现象与本体的区分，AA III 209.32–210.13",
     "words": "von unserer Anschauungsart desselben abstrahiren",
     "gloss": "撇开我们直观它的方式。",
-    "context": "撇开感性直观方式来思及对象，尚待区别于认定有另一种直观给出这种对象。",
+    "context": "消极意义上的本体容许撇开我们的感性直观方式来想一物。积极意义上的本体还要求一种非感性的直观给出它。康德说，人没有这种直观。",
     "formula": "∃ S G T : Bool → Prop, (∀ x, G x → ¬ S x) ∧ (∀ x, G x → T x) ∧ (∃ x, T x ∧ ¬ S x) ∧ (∃ x, S x) ∧ ¬ (∃ x, G x)",
-    "back": "可以安排两个例子，使凡以另一方式给出的都可想且未按感性规定。其中一例可想而未按感性规定，另一例按感性规定，两例都没有以另一方式给出。",
-    "limit": "域是描述。不能将存在量词直接移到超感性对象上。排斥条件限于描述所取的方式，同一物能否从两面考察仍然开放。"
+    "back": "可列出两种描述。一种可想而没有按感性方式规定，另一种按感性方式规定。要求凡经智性直观给出的都可想且未按感性方式规定，这些条件仍容许两种描述都没有经智性直观给出对象。",
+    "limit": "量词所及的是描述。「有一种描述撇开感性」并不计入一个超感性对象，也还没有决定同一物能否从两个方面考察。"
   },
   {
     "author": "Kant",
@@ -1660,10 +1660,10 @@
     "location": "《纯粹理性批判》先验辩证论附录，AA III 434–436",
     "words": "keine Art als die unterste an sich selbst",
     "gloss": "任何一个种都不当作本身已是最低的种。",
-    "context": "分类尚在进行时，已观察的个体在某些方面全相同，理性仍要求在较低的属种中寻求差异。",
+    "context": "理性指引研究者在已知的种以下继续寻求差异。康德举能吸收的土类为例，差异还没有显露给感官时，寻找差异已经成了研究的任务。",
     "formula": "∀ {X : Type} (K S : X → Prop) (a b : X), S a → K a → ¬ S b → K b → ∃ P : X → Prop, (∀ x, P x → K x) ∧ P a ∧ (∀ x, S x → (K x ↔ P x)) ∧ ¬ P b ∧ ¬ (∀ x, K x → P x)",
-    "back": "若一类中有已查的甲和未查的乙，能取一真子类含甲而不含乙，在已查范围内外延却不变。",
-    "limit": "人为地只剔除乙足以造出真子类。是否有自然研究上有意义的种差、是否处处还能再分，不能从集合构造取得。"
+    "back": "若同一类中有已查的甲和未查的乙，就有一个包含甲而不含乙的真子类。对所有查过的对象，按原类和按这个子类归类得到的结果都一样。",
+    "limit": "只从原类剔除乙就能作出这个集合。土类的研究还要找出能说明不同种的性质。这一步也没有证明自然界的每一个种都能再分。"
   },
   {
     "author": "Kant",
@@ -1672,12 +1672,12 @@
     "line": 168,
     "source": "https://www.korpora.org/Kant/aa03/533.html",
     "location": "《纯粹理性批判》纯粹理性的法规第三节，AA III 532–533",
-    "words": "mit Bewußtsein",
-    "gloss": "带着自觉。",
-    "context": "意见与信念的说明都涉及主体怎样看待根据的不足。这里将有关不足被本人意识到这一点另记。",
+    "words": "Meinen ist ein mit Bewußtsein sowohl subjectiv, als objectiv unzureichendes Fürwahrhalten",
+    "gloss": "意见是自己明知主观上和客观上都不充分的一种持真。",
+    "context": "第 532 页先说，人有时会把只在自己这里起作用的根据错当成客观理由。随后康德就持真与确信的关系分出意见、信和知识，提到持真者自己怎样看待根据的不足。",
     "formula": "∀ S O A : Prop, ¬ (opines S O A ∧ believes S O A) ∧ ¬ ((opines S O A ∨ believes S O A) ∧ knows S O) ∧ ((opines S O A ∨ believes S O A ∨ knows S O) ↔ (¬ O ∧ A) ∨ (S ∧ O)) ∧ ¬ (opines True False False ∨ believes True False False ∨ knows True False)",
-    "back": "意见、信念与知识互斥。落在其中一类，恰好是客观不足而意识到相关不足，或主观客观都充足。主观充足、客观不足且未意识到这一点的情形不在这三类里。",
-    "limit": "已在持真的语境中。A 省写意识到本项所说的不足，信念处还要求客观上确实不足。第 533 页对意见用「自觉」，对信念说「被认为客观上不足」。《什么叫在思维中定向？》AA VIII 141.1–4 也明说信念带有对客观不足的自觉。"
+    "back": "意见、信和知识互相排斥。三者能覆盖的情形，恰好是客观不足且本人意识到相应的不足，或主观和客观都充分。让三项条件自由组合，就还有一例主观充分、客观不足而本人未察觉。",
+    "limit": "最后一例将前页已经分出的错认也放回表里。三种描述未覆盖这张表，不能据此判断原来的分等有遗漏。A 表示对相应不足的自觉。说到信，公式还要求客观上确实不足。"
   },
   {
     "author": "Kant",
@@ -1688,10 +1688,10 @@
     "location": "《纯粹理性批判》纯粹理性的建筑术，AA III 539.1–15",
     "words": "ein jeder Theil bei der Kenntniß der übrigen vermißt werden kann",
     "gloss": "知道别的各部分时，可以察觉少了其中任一部分。",
-    "context": "在理念下安排各部分，目的预定它们的范围与位置，缺去其中一项便有了可辨的空处。",
+    "context": "体系的目的使各部分的范围和位置彼此关联，所以能从别的部分认出缺项。康德在下一页还说，人往往先积聚了许多材料，才看清原来在引导自己的理念。",
     "formula": "∀ {X : Type} (Q P : X → Prop) (i : X), Q i → ¬ P i → (∀ j, j ≠ i → (Q j ↔ P j)) → ¬ fitsPlan Q P ∧ (∀ j, Q j ∧ ¬ P j ↔ j = i) ∧ (∀ k, fitsPlan Q (fun j => P j ∨ j = k) ↔ k = i)",
-    "back": "先知全图，规定的位置只有一处空缺，其余逐项正合。现有部分不合全图，缺项恰为该处，添一项能补全也只可能添这一项。",
-    "limit": "这里的全图是给定的。何以由一个目的取得这样的全图、怎样从现有材料发现它，仍是建筑术的困难。"
+    "back": "给定应有各项和已有各项。若应有的 i 缺失，其余各项都相合，则现有部分不合要求，缺项只有 i。只添一项要恰好补全，所添的只能是 i，添上 i 也的确能补全。",
+    "limit": "两个谓词只记录各项是否在内。若要分辨一部分在体系中的位置，须把位置也记进项目的描述。目的如何规定全体还要看建筑术原文。"
   },
   {
     "author": "Kant",
@@ -1702,10 +1702,10 @@
     "location": "《实践理性批判》纯粹实践判断力的范型，AA V 69.20–37、70.1–18",
     "words": "du gehörtest mit zu einer solchen Ordnung",
     "gloss": "你自己也属于这样的秩序。",
-    "context": "把对别人的困境漠然以待的准则按自然法则的形式来想，自己将来求助的情形也在其中。",
+    "context": "康德让判断者把自己也放进依准则普遍立法的自然秩序中。就拒绝帮助而言，《奠基》第二章第四例还说，自己有朝一日也可能需要援助，立这样的法会亲手断绝得到援助的一切希望。",
     "formula": "∀ {A : Type} (i j : A), i ≠ j → ∃ d : A → Prop, d i ∧ ¬ d j ∧ spared j d ∧ ¬ spared j (fun _ => True) ∧ (∀ p : A → Prop, spared j p → (∀ a, p a) → False)",
-    "back": "有别于乙的甲可以遇到拒助，乙却没有。普遍拒助不能使乙幸免，凡使乙幸免的安排均非处处拒助。",
-    "limit": "甲乙是两次求助，乙是我自己的场合。愿意得到援助同能否意愿一项法则有别。实际一次拒助未必引起别人的报复。"
+    "back": "取不同的两次求助，甲次受到拒绝，乙次可以没有。若处处都拒绝，乙次也躲不过去。反过来，凡在乙次没有拒绝的安排，都不能是处处拒绝。",
+    "limit": "乙次取作我求助的场合。spared 只记未被拒绝。要说明意志何以同自己冲突，还须考虑人在可能有需要时希望得到援助。"
   },
   {
     "author": "Kant",
@@ -1716,10 +1716,10 @@
     "location": "《实践理性批判》最高善，AA V 110、125",
     "words": "genauen Übereinstimmung der Glückseligkeit mit der Sittlichkeit",
     "gloss": "幸福与道德性的精确配合。",
-    "context": "把应得与实得按自然数逐项列下去，区分排序相同与各项按同一比例相配。两列数值均由模型给出。",
+    "context": "康德在第 110 页把作为至上条件的德性同完整的最高善分开。到第 125 页，所求的配称关乎人是否把法则立为自己意志的最高规定根据。",
     "formula": "∃ d g : Nat → Nat, (∀ a b, d a < d b ↔ g a < g b) ∧ d 0 = g 0 ∧ d 1 = g 1 ∧ (∀ i, 1 < i → d i ≠ g i) ∧ ¬ (∃ k : Nat, ∀ i, g i = k * d i)",
-    "back": "应得与实得的序完全相同，前两项也对得上。此后可以项项不同，且没有统一的自然数倍数可换算。",
-    "limit": "模型另设了自然数刻度。论证没有预先许诺德性可精确量化，也没有从次序的不足唯一推出配称必须由何者实现。"
+    "back": "可把应得和实得分别列成两列自然数。任取两项，按应得和按实得排出的严格次序都一样。头两项的数值也相等，往后却项项有差，没有一个固定的自然数倍数可以换算两列。",
+    "limit": "自然数刻度和固定倍数是这里另给的配称办法。算例只显示次序的一致还容许哪些差别。康德所说的道德心术没有在这里得到量度。"
   },
   {
     "author": "Kant",
@@ -1730,10 +1730,10 @@
     "location": "《判断力批判》§70，AA V 387.3–388.14",
     "words": "soweit ich kann, nachforschen",
     "gloss": "尽我所能追查下去。",
-    "context": "康德重述有关机械作用的准则时，把判断力在研究中应采用的办法同断定事物怎样产生区别开来。",
+    "context": "§70 起初把两条准则都写成评判物质产物单凭机械法则能否生成。康德随后解释第一条，要在所有场合尽力追查机械作用。即便如此，单靠机械研究仍无从认识自然目的所特有的性质。",
     "formula": "∀ {X : Type} (M S F : X → Prop), (∀ x, M x) → (∃ x, ¬ S x) → (∀ x, ¬ S x → F x) → (∃ x, M x ∧ F x ∧ ¬ S x) ∧ ¬ (∀ x, M x → S x) ∧ ¬ (∃ p : X → Prop, (∀ x, p x) ∧ ∃ x, ¬ p x)",
-    "back": "处处应追查机械作用，有产物单靠这种考察对我们不够，凡有这种不足需借目的反思。则至少一例同需两种考察。若把两句都改成对同一谓词的全称肯定与特称否定，就不能同立。",
-    "limit": "前提里的不足专指对自然目的特性的评判。没有断言某物本身不可能依机械法则产生。"
+    "back": "若一切产物都应从机械作用去研究，其中有些单靠这种研究不足以评判，并且遇到这样的不足便须诉诸目的因，就有同一产物需要两种考察。处处应追查机械作用，不能推出这样做处处足够。若全称肯定与特称否定针对同一个谓词，它们就不能同时成立。",
+    "limit": "这里的不足专指无法据此评判自然目的的特性。证明把每逢这种不足就要求诉诸目的因列为前提，并未判定某物本身绝不可能依机械法则生成。"
   },
   {
     "author": "Kant",
@@ -1744,10 +1744,10 @@
     "location": "《道德形而上学奠基》第二章第二例，AA IV 422.15–36",
     "words": "niemand glauben würde, daß ihm was versprochen sei",
     "gloss": "将没有人相信有人向他许了诺。",
-    "context": "借款人明知不能偿还却打算以还款的承诺取得借款。康德在准则普遍化之后引入听者会怎样理解这类话的判断。",
+    "context": "借款人明知不能按期偿还，仍拟以承诺还款来借钱。康德把这条准则设为普遍的自然法则，预期听者会把这样的话当作空话，许诺及借它所求的目的便一同落空。",
     "formula": "∀ {X : Type} (T G : X → Prop), (∀ x, G x → T x) → ((∀ x, ¬ T x) → ¬ ∃ x, G x) ∧ ((∃ x, G x) → ¬ ∀ x, ¬ T x) ∧ (∃ t g : Unit → Prop, (∀ x, g x → t x) ∧ ∃ x, g x)",
-    "back": "若凭此话取得借款需要对方信以为诺，听者全不信便不能借此取得借款。若已经这样借到，便非无人信。仅靠这一必要条件还容许有人相信而出借。",
-    "limit": "信任的瓦解须另据准则普遍化的情景说明。这里没有断言无人再借款，更没有从失效直接给出义务。"
+    "back": "若用这句话借到钱须有人信以为诺，那么听者一概不信时，就没有人能用这个方法借到钱。若已有这样借成的例子，便不能说无人信以为诺。只给这个必要条件，仍能让一个场合既有信任又有借款。",
+    "limit": "G 只指通过这种承诺取得借款。证明用到听者全都不信这一假设时，尚须由康德关于普遍化的说明来支持这个假设。"
   },
   {
     "author": "Kant",
@@ -1756,12 +1756,12 @@
     "line": 258,
     "source": "https://www.korpora.org/Kant/aa06/248.html",
     "location": "《道德形而上学》法权论私法，AA VI 245–248",
-    "words": "den Apfel aus der Hand",
+    "words": "den Apfel aus der Hand winden",
     "gloss": "把苹果从我手中拧走。",
-    "context": "康德考察外在物归我所有的含义。即使眼下未持有，对它的使用仍可能侵害我的权利。",
+    "context": "从我手中硬夺苹果已经侵害我的自由。要说对方还侵害了外在地归我所有的东西，我须能主张即便苹果没有拿在手里，我仍占有它。",
     "formula": "∀ {T : Type} (H M U P W : T → Prop) (a b : T), H a → ¬ H b → M a → (M a → M b) → U b → ¬ P b → (∀ i, M i → U i → ¬ P i → W i) → a ≠ b ∧ W b ∧ ¬ (∀ i, M i ↔ H i) ∧ ¬ (∀ i, W i → H i)",
-    "back": "甲时在手，乙时不在手。给定原有权利延续、乙时他人未经同意使用，依侵害标准两时有别，乙时已有侵害。权利与持有不同延，受此侵害也不以当下持有为必要。",
-    "limit": "权利延续是明列的条件。这个论证不能用来取得最初的所有权，也没有把从手中硬夺时对自由的侵害抹去。"
+    "back": "甲时拿着，乙时没有拿着，两个时刻有别。若原有权利延续到乙时，且他人在乙时未经许可使用，依所给标准就有侵害。权利和手中持有的范围因而有别，受此侵害也不以当下持有为条件。",
+    "limit": "权利在甲时已经成立并持续到乙时，是写入的两项条件。这里说明放手后仍可受侵害，尚未说明最初怎样取得这项权利。"
   },
   {
     "author": "Kant",
@@ -1772,10 +1772,10 @@
     "location": "《道德形而上学》法权论私法，AA VI 256–257",
     "words": "ein provisorisch rechtlicher Besitz",
     "gloss": "暂时在法权上成立的占有。",
-    "context": "每项主张各有一个支持它的可能裁定，仍须另查能否有一个裁定同时支持两项。",
+    "context": "在公共裁断尚待建立时，较早的实占且愿意进入公共状态的一方，能抵御不愿受公共立法拘束者的干扰。康德说这种占有的效力是暂时的。",
     "formula": "∃ R : Bool → Bool → Prop, (∀ x, ∃ d, R x d) ∧ (∀ d, ∃ x, R x d) ∧ (∀ d x y, R x d → R y d → x = y) ∧ ¬ (∃ d, ∀ x, R x d)",
-    "back": "有两项竞争的主张，每项各有相符的可能裁定，每一裁定只容一项，没有兼容两项的裁定。",
-    "limit": "这是对“可以相合”的一种薄弱读法。康德对暂时占有另有先占及愿进入公共状态等要求，例子未赋给双方同等权利。"
+    "back": "给两项竞争的主张各配上一个支持它的可能裁定。每个裁定都有对应的主张，每个裁定又至多支持一项。这样就没有一个裁定能同时支持两项。",
+    "limit": "公式只记哪项主张得到哪项裁定的支持。先占、同意建立公共状态，以及双方能否接受一次只支持其中一方的裁断，都没有写进这个关系。"
   },
   {
     "author": "Kant",
@@ -1786,10 +1786,10 @@
     "location": "《论出于人类之爱而说谎的所谓权利》，AA VIII 426–428",
     "words": "die Wahrheit, so gut du sie wußtest",
     "gloss": "按你所知的实情。",
-    "context": "朋友悄然出门，答话的人仍信他在家。康德让声明既可与信念比较，也可与朋友此时的所在比较。",
+    "context": "朋友已出门，我却还以为他在家。追杀者问的是朋友此刻是否在家，答复与所信相合时，仍可能与朋友实际所在不符。",
     "formula": "sincere true true ∧ ¬ accurate false true ∧ ¬ sincere true false ∧ accurate false false ∧ (∀ a b : Bool, (∃ u, sincere b u ∧ accurate a u) ↔ b = a) ∧ (∃ R : Bool → Bool → Prop, R false true ∧ ¬ R true true ∧ R true false ∧ ¬ R false false)",
-    "back": "信朋友在家而他实际已离开，答「在」合乎所信却不合实情，答「不在」合乎实情却不合所信。在任一组信念和事实下，有兼合的答复当且仅当信念与事实相符。还可构造两种事态，各只有一种答复有坏结果，两次有坏结果的答复相反。",
-    "limit": "最后一项 R 的两列是另外设想的事态，只示后果可变。没有把说错话都定为有意骗人，未从结果直接判定谁负法律责任。"
+    "back": "信朋友在家而他实际已走，答「在」合乎所信却不合实情，答「不在」合乎实情却不合所信。存在一个兼合两者的答复，当且仅当信念与事实相符。另可构造两种事态，答「在」和答「不在」分别在其中一种事态下有坏结果。",
+    "limit": "有意欺骗是例中给出的用意。公式只比较布尔值是否相等。末项 R 的两种事态另行设定，不能由其中的坏结果直接判定法律责任。"
   },
   {
     "author": "Kant",
@@ -1798,12 +1798,12 @@
     "line": 281,
     "source": "https://www.korpora.org/Kant/aa06/438.html",
     "location": "《道德形而上学》德性论 §13，AA VI 438–439",
-    "words": "vor Gericht",
-    "gloss": "在法庭上。",
-    "context": "良心的审判发生在同一主体之内。康德要求把审判者表象为另一人格，因而要分清承担活动的主体与审判中的位置。",
+    "words": "der Ankläger jederzeit verlieren",
+    "gloss": "控告者就会每次都败诉。",
+    "context": "康德说，受控告者若把自己与法官想成同一人格，控告者就会每次都败诉。因此，即使良心的审判全在一个人心中进行，也须把审判者表象为另一个人格。",
     "formula": "∀ {H : Type} (h : H), ∃ a : Office → H, a .judge = h ∧ a .defendant = h ∧ Office.judge ≠ Office.defendant ∧ ¬ (∀ r s, a r = a s → r = s)",
-    "back": "可由同一人表象法官和被告两个位置，主持这场内在活动的是同一人，推不出所表象的位置相同。",
-    "limit": "函数记谁心中有该位置。法官必须洞察内心且具有何种立法权，康德另有论证。没有按位置数计算人或神的数目。"
+    "back": "给定主持这场内心活动的人，可以让法官和被告两个职位都在他心中得到表象。职位仍有分别，不能从主持者是同一人就推出两个职位相同。",
+    "limit": "函数记谁在表象这两个职位。职位不同已经写在类型的定义里。康德给出的理由还涉及被表象的人格是否相同，以及控告能否成立。"
   },
   {
     "author": "Kant",
@@ -1812,12 +1812,12 @@
     "line": 69,
     "source": "https://www.korpora.org/Kant/aa06/036.html",
     "location": "《单纯理性限度内的宗教》第一篇，AA VI 36.13–37、37.1–7",
-    "words": "der Unterordnung (der Form derselben)",
-    "gloss": "所取决的是从属的次序，也就是准则的形式。",
-    "context": "两种动因都在场。就所取的有利行为，看一个人是否以合乎法则为追求利益的条件。康德随即注意到外在举止也可能合乎法则。",
+    "words": "welche von beiden er zur Bedingung der andern macht",
+    "gloss": "他把两者中的哪一项当成另一项的条件。",
+    "context": "自爱与法则的动因都可被收入准则。判别善恶时，康德看哪一项成了满足另一项的最高条件。即使自爱在先，外在行为仍可能合乎法则。",
     "formula": "∀ {X : Type} (S L G : X → Prop), (∀ x, S x → G x → L x) → (∀ x, S x → (preferred (L x) (G x) true ↔ preferred (L x) (G x) false)) ∧ ((∀ x, preferred (L x) (G x) true ↔ preferred (L x) (G x) false) ↔ ∀ x, G x → L x)",
-    "back": "在逐利选择中，一条规则要求有利可图且合乎道德法则，另一条只要求有利可图。若所见的有利行为都合乎法则，两规则在所见范围内判断相同。两条规则在所有场合都相同，当且仅当凡有利的行为都合乎法则。",
-    "limit": "仅建模追逐利益时的许可门槛，未描述积极义务及无利时的抉择。两条规则由重建者规定。未由此诊断任何人的心术或根本恶。"
+    "back": "只考察追求利益的选择。一条规则要求有利可图且合乎道德法则，另一条只要求有利可图。若所见的有利行为都合乎法则，两规则对见过的行为判断相同。两规则在所有场合都给出相同判断，恰好要求一切有利行为都合乎法则。",
+    "limit": "对不带利益的行动，两条规则一概不选。因此它们不能用来描述无利可图时怎样出于义务行动，也不能单凭已经观察到的举止诊断心术。"
   },
   {
     "author": "Kant",
@@ -1828,10 +1828,10 @@
     "location": "《单纯理性限度内的宗教》第二篇，AA VI 72.5–22",
     "words": "keinen Überschuß",
     "gloss": "没有结余。",
-    "context": "改过以后做足分内的善行，每期履行的仍是当期所欠。康德以偿债说明旧日罪责给更新心术者留下的困难。",
+    "context": "改过后每次尽力行善，履行的仍是当时应做的事。康德由此说明以将来的善行偿付过去罪责所遇的困难。",
     "formula": "∀ f g : Nat → Nat, ∀ q : Nat, 0 < q → (∀ i, f i ≤ g i) → (∀ n, extra f g n = 0) ∧ ¬ (∃ n, q ≤ extra f g n) ∧ (∀ n, extra f g n < q)",
-    "back": "每期所做都不超过当期所当做的，把各期超出部分相加，到任何有限期都为零。给定正数的旧欠，没有哪一期结余够用。",
-    "limit": "沿用文中随即受到限制的债务类比。罪责不能交给无辜者代偿，另有其理由。第 75 页说因恩典而归算的那一份超出行为的功绩，未计入按期累加的 extra。"
+    "back": "每期所做都不超过当期应做的，把各期超出部分相加，到任何有限期总和都为零。只要旧欠为正，无论到哪一期，结余都小于旧欠。",
+    "limit": "自然数减法使每期未尽义务时的超出额也记为零。康德随即限制了钱债的类比。罪责不能交给无辜者代偿，第 75 页由恩典归算的功绩也不在逐期累加的 extra 里。"
   },
   {
     "author": "Kant",
@@ -1840,12 +1840,12 @@
     "line": 303,
     "source": "https://www.korpora.org/Kant/aa06/096.html",
     "location": "《单纯理性限度内的宗教》第三篇，AA VI 96–98",
-    "words": "völlig frei",
-    "gloss": "完全自由。",
-    "context": "相对于国家的立法，是否加入伦理联合留给公民。另有一项向伦理共同体努力的义务。",
+    "words": "was die gesetzgebende Befugniß des letztern betrifft, völlig frei",
+    "gloss": "就后者的立法权限而言，完全自由。",
+    "context": "国家的立法让公民自行决定是否参加伦理联合。自愿联合以后，团体的规章不得抵触公民义务。第 97 页又把向伦理共同体努力称为人类对自己的一项义务。",
     "formula": "∀ {C : Type} (D F K : C → Prop), (∀ x, K x → ¬ F x) → ∀ u, K u → D u → (∃ c, D c ∧ ¬ F c) ∧ ¬ (∀ c, D c → F c) ∧ ¬ (∀ c, ¬ F c → ¬ D c)",
-    "back": "在不抵触公民义务的这些场合中，政治权力无权强制此种伦理参与。若其中有一项确属伦理义务，便不能从义务推出可强制，也不能从不可强制推出没有义务。",
-    "limit": "域限于此种参与。义务针对为共同体而努力，未把加入某个现存教会列为每个人的义务。团体活动仍受外在法权约束。"
+    "back": "在不抵触公民义务的场合，设国家不得强制这种参与。其中若有一项努力确属伦理义务，那么就存在一项国家不得强制履行的伦理义务。不能从有义务就推出可强制，也不能由不可强制推出没有义务。",
+    "limit": "这里取的是为共同目的所作的努力，未把加入某个现有教会列作义务。相容条件限定证明所用的场合。它不给国家强迫加入提供例外。"
   },
   {
     "author": "Kant",
@@ -1856,10 +1856,10 @@
     "location": "《道德形而上学》法权论 §46，AA VI 314–315",
     "words": "passiven Zustande zu dem activen empor arbeiten zu können",
     "gloss": "能从消极状态逐步取得积极的地位。",
-    "context": "康德前页把一些人整体列为消极公民，本页讨论实定法不得抵触什么。这里试读为每个消极公民都有一条受法律允许的上升途径。",
+    "context": "康德把表决资格系于公民的独立地位，列出被排除的各类人。接着他要求实定法不违背所有人的自由和平等，须容许从消极公民的地位上升到积极公民的地位。",
     "formula": "∀ {S : Type} (R : S → S → Prop) (C P A : S → Prop), (∀ x y, R x y → C x → C y) → (∃ x, C x ∧ P x) → (∀ x, P x → ∃ y, R x y ∧ A y) → ¬ ∀ x, C x → ¬ A x",
-    "back": "若取得资格的各条途径都保持某类身份，已有该类消极公民，且每个消极公民都有途径取得积极资格，则不可能一概排除该类人成为积极公民。",
-    "limit": "强读把法律不得阻碍读成人人都具备一条可能的合法途径。对职业变动，保持原身份的假设可能不成立。须逐类核实，也不能把合法可能读成已经实现。"
+    "back": "若某一类中已有消极公民，每个消极公民都有取得积极资格的途径，而这种途径又保留原先的类别身份，就不可能一概排除这类人成为积极公民。",
+    "limit": "这里把实定法不得阻碍读成人人都有可能的合法途径。帮工独立开业便不再是帮工。康德列入的其他身份在取得资格时是否也会改变，须分别查考。"
   },
   {
     "author": "Kant",
@@ -1870,10 +1870,10 @@
     "location": "《论永久和平》第三项正式条款，AA VIII 358.1–10",
     "words": "wenn es ohne seinen Untergang geschehen kann",
     "gloss": "如果可以这样做而不致使他毁灭。",
-    "context": "康德论和平到来的陌生人所受的待遇，分开敌意对待、遣离和暂收为同住者。此处专查把条件译作单向蕴涵会留下的空白。",
+    "context": "和平来访者有权尝试与当地人交往。是否可以遣离，康德提到来访者有无毁灭之险。至于作为同住者受接纳，还须另有特别约定。",
     "formula": "∃ S N B H C G : Bool → Prop, (∀ x, S x → N x ∧ B x) ∧ (∀ x, ¬ H x) ∧ (∀ x, G x → C x) ∧ S true ∧ ¬ G true ∧ ¬ S false ∧ ¬ N false ∧ B false ∧ (∀ x, N x → S x)",
-    "back": "取两个和平来访的场合。两种解释都禁敌意，都在遣离无毁灭之险时许可遣离，都把特别约定列为取得同住请求权的必要条件。安全的一例没有该请求权。在有险的一例，窄解不许可，宽解却许可，窄解还把安全当作必要条件。",
-    "limit": "这是对单向翻译的压力测试。宽解刻意放松原句在语境中的限制，不能作为康德许可使人陷入毁灭的引文。若将安全同时定作必要条件，宽解即被排除。"
+    "back": "取两个和平来访的场合。两种解释都禁止敌意，都在遣离不会使来者毁灭时许可遣离，也都要求有特别约定才能主张成为同住者。安全的一例没有这种请求权。有险的一例，一种解释不许遣离，另一种却仍许可。前一种还要求凡准许遣离就必须没有这种危险。",
+    "limit": "若只写无险时准许遣离，有险时怎样做尚未规定。后一种解释只用来显示这条单向条件留下的余地。把无险同时写成必要条件，便排除了它。"
   },
   {
     "author": "Kant",
@@ -1884,10 +1884,10 @@
     "location": "《学部之争》第二篇 §6，AA VII 85–86",
     "words": "mag gelingen oder scheitern",
     "gloss": "可能成功，也可能失败。",
-    "context": "康德把观众公开表现的、无私而冒险的同情视作征兆。这种反应可以出现在革命成功或失败时。",
+    "context": "观众没有参加革命，却冒着自己受损的危险，公开表示对一方的无私同情。康德由这种反应认出人类有道德禀赋的征兆。",
     "formula": "∃ W S : Bool × Bool → Prop, (∀ w s : Bool, W (w,s) ↔ w = true) ∧ (∀ w s : Bool, S (w,s) ↔ s = true) ∧ (∀ w : Bool, ∃ i, S i ∧ (W i ↔ w = true)) ∧ ¬ (∃ f : Prop → Prop, ∀ i, S i ↔ f (W i))",
-    "back": "存在一个四格模型，第一位为真表示革命成功，第二位为真表示观者表现出无私的同情。革命无论成败都可伴有这种反应，也都可不伴有。给定成败仍不足以决定观者的反应。",
-    "limit": "同一结果下没有这种反应是模型为检验充分性补入的情形。无私和普遍如何从观察得到，及如何由此预言进步，均待另证。"
+    "back": "用第一项记录革命成败，第二项记录观众有无这种反应。任取成功或失败，都有出现这种反应的一格。相同的成败还可配上相反的反应，因此没有只凭第一项就能决定第二项的函数。",
+    "limit": "康德写的是已有这种同情的情形。相同结果下没有这种反应的两格是为检验充分性补入的。反应的普遍性和无私性如何支持历史预期，须看 §§5–7 的论证。"
   },
   {
     "author": "Kant",
@@ -1898,10 +1898,10 @@
     "location": "《实用人类学》序，AA VII 121.1–9",
     "words": "wenn er sich beobachtet, die Triebfedern ruhen",
     "gloss": "他观察自己时，动机又静止了。",
-    "context": "康德特别举情动中的自观。动因正起作用的时候，恰好顾不上观察自己。",
+    "context": "康德在讨论人类学材料的来源时说到情动中的自我观察。动因正起作用时，人顾不上观察自己。等到观察自己，动因又静了下来。",
     "formula": "∀ {T : Type} (A O : T → Prop), (∀ i, A i → ¬ O i) → ∀ t, A t → ∃ f g : T → Nat, (∀ i, O i → f i = g i) ∧ f t ≠ g t ∧ (∀ i, A i → f i < g i) ∧ ¬ (∀ i, A i → O i)",
-    "back": "若动机发动时无自观，且有发动的一刻，便有两种记录在所有自观时刻相同，恰在那一刻能有差别，乃至在全部发动时刻都高低有别。自观未覆盖所有发动时刻。",
-    "limit": "按序言所举困难取无交叠的极端情形。没有否认回忆、旁人的叙述和改进观察条件可以增添知识。"
+    "back": "若动因发动时都没有自我观察，且至少有发动的一刻，就能构造两种记录，在所有自观时刻都相同，却在每个发动时刻有严格的高低之别。至少有一个动因起作用的时刻没有被自观覆盖。",
+    "limit": "这里让两个时段完全错开，取的是序言里所说困难的一种极端情形。回忆和旁人的观察能补入哪些材料，还要另行考察。"
   },
   {
     "author": "Kant",
@@ -1912,10 +1912,10 @@
     "location": "《实用人类学》§2，AA VII 129",
     "words": "das Hören wirklich gezogener Glocken",
     "gloss": "听到确实有人拉响的钟声。",
-    "context": "康德举耳鸣与钟声的例子，说明征询旁人的判断怎样帮助发现自己判断中的错误。",
+    "context": "遇到耳边一阵响声，听者可以向别人核对，辨别是自己耳鸣还是外面敲钟。康德以此说明，别人的判断能帮助我们查出自己的错误。",
     "formula": "(∀ r a b : Bool, ¬ (a ∧ b) → (reports r a b = (true,true) ↔ r = true)) ∧ reports false true true = reports true false false ∧ ¬ (∀ r a b : Bool, reports r a b = (true,true) → r = true)",
-    "back": "设真响两人必闻，无钟声时各有可能误听。若两人不会一同误听，两人都报告听见当且仅当钟真响了。若容许一同误听，两人误听和真响而两人没误听给出相同的肯定报告，凭这份报告便不能断定钟一定响过。",
-    "limit": "这里假定钟未响时两人的误听互斥。若两人各有正的误听概率，统计独立就会给同时误听留下正概率。康德建议多方核对，未主张只要获得附和就取得知识。"
+    "back": "设钟真响时两人都听得见。若排除两人一同误听，两人都报告听见当且仅当钟真响。若容许一同误听，两人听错和钟确实响了都能给出相同的肯定报告。",
+    "limit": "由两人都听见推到钟响，只须排除同时误听。由钟响推出两人都听见，才用到没有漏听。两个条件都是为检验报告能说明什么而设。"
   },
   {
     "author": "Kant",
@@ -1926,10 +1926,10 @@
     "location": "《遗著》第五卷束第四张，AA XXI 524–526",
     "words": "gleich als a priori gegeben",
     "gloss": "仿佛先天地给定一般。",
-    "context": "物理学家从经验中获知法则，又预先借用它来取得进一步的经验。重构分记研究的先后与法则的知识来源。",
+    "context": "物理学家凭经验得知运动力的规律，又得预先借用这些规律才能作进一步的经验。康德把它们在研究中的先行性同它们就对象而言的经验来源分别说出。",
     "formula": "∀ {L : Type} (B : Nat → L → Prop) (E A : L → Prop), (∀ p, E p → ¬ A p) → ∀ n p, E p → B n p → ¬ B (n+1) p → (∃ q, B n q ∧ ¬ A q) ∧ ¬ (∀ q, B n q → A q) ∧ ¬ (∃ D : L → Prop, ∀ i q, B i q ↔ D q)",
-    "back": "设纯靠经验的法则不靠先天来源。一条这样的法则本轮作依据，下轮撤下。本轮作依据的有非先天者，也没有一份固定清单恰是各轮全部依据。",
-    "limit": "撤换特为检验固定清单而设。手稿讨论一种系统上的先行性，未规定研究必须逐轮更换法则。第一项结论不需要真的撤换。"
+    "back": "设纯从经验得知的法则不具有先天来源。若其中一条在本轮研究中充作根据，就有在本轮充作根据而并非先天的法则。再设下轮撤去这一条，就没有一张固定清单恰好列尽各轮各自的根据。",
+    "limit": "最后一项结论才用到下轮撤换。手稿所说的先行性同法则的经验来源能够并存，毋须假定有过撤换。"
   },
   {
     "author": "Hegel",
@@ -6250,12 +6250,12 @@
     "line": 5,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=130",
     "location": "《实践理性的可能性》第二版，〈一个人行动时发生了什么〉页 123",
-    "words": "the weaker motive",
-    "gloss": "较弱的动机",
-    "context": "较弱的动机得到行动者的支持后可以获胜。比较力量时，维勒曼把这份支持也算进获胜的动机组合。",
+    "words": "the agent makes the weaker motive prevail",
+    "gloss": "行动者使较弱的动机获胜",
+    "context": "在行动者审查的几项动机中，看来给出最强理由的那一项，原本的推动力可能最弱。依理由行事的愿望会给它增力。",
     "formula": "∀ a b : Nat, a < b → ∃ r : Nat, b < a + r ∧ ∀ k : Nat, b < a + k ↔ r ≤ k",
-    "back": "强度相加且用自然数记，弱的一边所获增援有一个刚好足以反超的最小值。",
-    "limit": "设了可以相加的量和严格胜出。数字不能衡量一个理由该不该接受，也未辨出什么干预才算行动者参与。"
+    "back": "若把各项力量用自然数相加，原先较弱的一方要严格反超，所获增力至少要比原来的差额多一。达到这个数就够。",
+    "limit": "数值相加是这里加的条件。维勒曼从审查、选择和支持的作用来辨认行动者的参与，未给动机的力量定单位。"
   },
   {
     "author": "Velleman",
@@ -6264,12 +6264,12 @@
     "line": 20,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=11",
     "location": "《实践理性的可能性》第二版新导言页 4，参页 5",
-    "words": "doesn’t represent it",
-    "gloss": "并没有把它表象出来",
-    "context": "维勒曼把追求理解同解除困惑联系起来。这里考察行动者没有预先表象理解这一目标，动作仍能符合随场合而异的自我描述的情形。",
+    "words": "doesn’t represent it as an end in view",
+    "gloss": "没有把理解设想成眼前要实现的目标",
+    "context": "维勒曼改称求理解的欲望为驱力。困惑解除时，产生于不理解的不安便平息了。",
     "formula": "∀ {S : Type} (d : S → Bool) (imagineGoal : S → Prop), (∀ s, ¬imagineGoal s) → (∃ s t, d s ≠ d t) → (∃ act, Directed d act ∧ ¬∃ s, imagineGoal s) ∧ ∀ act, Directed d act → ¬∃ k, ∀ s, act s = k",
-    "back": "假定每个场合都未另行表象「理解」这一目标，且有两个场合的自我描述不同。就有一种能逐处符合描述的行动安排，仍没有哪个场合表象了该目标。凡逐处相符的安排，动作都不会处处固定不变。",
-    "limit": "相符只作最低限度的试验。它没说明什么引起变化，没从没有明说目标推出行动无目的。"
+    "back": "假定从未把理解本身设想为目标，而且至少有两次对动作的描述不同。让举动逐一符合描述，便得到了一个举动随场合而变的例子。凡是逐一符合这些描述的举动，都不会固定不变。",
+    "limit": "从两栏吻合，分不出是动作照着想法走，还是想法跟着动作走。驱力怎样引导行动还要另作解释。"
   },
   {
     "author": "Velleman",
@@ -6278,12 +6278,12 @@
     "line": 32,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=256",
     "location": "同书第十章〈信念的目的〉页 249",
-    "words": "a biased belief",
-    "gloss": "一个受偏见影响的信念",
-    "context": "偏见可以妨碍信念随证据调整。移去偏见后，受阻的纠正倾向才有机会显出来。",
+    "words": "a biased belief is diverted from the truth",
+    "gloss": "偏见使信念偏离真相",
+    "context": "信念即使暂时听不进证据，也可能是求真的倾向受阻。幻想自己备受欢迎，原就可以全然不理会证据。",
     "formula": "∃ f g : Bool → Bool → Bool, (∀ e, f true e = g true e) ∧ f true true = true ∧ Revises f ∧ ¬Revises g ∧ ¬∃ p : (Bool → Bool) → Prop, ∀ h, Revises h ↔ p (h true)",
-    "back": "有干扰时两套反应逐项相同，明有反证也照旧坚持。只在去除干扰时才显示其中一套能改。观察受阻一栏不足以分辨。",
-    "limit": "把反证定得足够强，纠正定成两项反应。偶有改口仍不足以定义作者所谓以真为调节方向。"
+    "back": "有干扰时，两种反应处处一样，遇到反证也照旧坚持。去掉干扰，其中一种才显出无反证时维持、有反证时修正的倾向。仅凭受阻时的表现辨不出这种差别。",
+    "limit": "假定所举的反证足以使人改正。维勒曼所说的以真为目标还涉及什么机制调节信念。"
   },
   {
     "author": "Velleman",
@@ -6292,12 +6292,12 @@
     "line": 312,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=57",
     "location": "〈认识上的自由〉页 50、54–55，安斯康姆的医生和护士",
-    "words": "lab",
-    "gloss": "化验室",
-    "context": "医生说出目的地，护士就把话当指示。固定先行原因只会有一种预告，改变预告的内容却会改变护士的去向。",
+    "words": "the nurse stands ready to do whatever the doctor says",
+    "gloss": "医生怎样说，护士就准备照办",
+    "context": "医生对患者预告护士会送他去手术室。护士听作指示，医生换说另一个合理的地点，她也会照办。",
     "formula": "∀ {D : Type} (go : D → D) (say : D → Prop) (s l : D), s ≠ l → (∀ x, go x = x) → (∀ x, say x ↔ x = s) → (go s = s ∧ go l = l) ∧ ¬say l ∧ ¬(∃ x, go x = s ∧ go x = l) ∧ ¬(∃ y, ∀ x, go x = y)",
-    "back": "设手术室和化验室不同，护士总按预告去相应地点，医生实际只说手术室。说手术室就去手术室，说化验室就去化验室，尽管后者没有说出。同一答话不能让去处既是手术室又是化验室，也没有对所有答话固定不变的去处。",
-    "limit": "把可合理指示的地点当作输入域，按指示行动另作条件。反事实地换输入不表示完整先行原因相同而能有两个实际发言。"
+    "back": "医生实际只说手术室。按护士照办的条件，说手术室便去手术室，若改说化验室就会去化验室。同一预告不能同时说对两个不同的去向，去向又随预告内容而变。",
+    "limit": "换掉预告所说的地点，是在问假若这样说会怎样。维勒曼仍容许固定全部先行原因后，医生实际只会说出其中一句。"
   },
   {
     "author": "Velleman",
@@ -6306,12 +6306,12 @@
     "line": 327,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=353",
     "location": "〈实践知识札记〉页 346–350",
-    "words": "only by believing",
-    "gloss": "只有通过相信",
-    "context": "彼得·潘先说只有相信才能飞。故事接着让孩子们知道，一旦相信就能飞。",
+    "words": "only by believing you will",
+    "gloss": "只有相信自己会飞才行",
+    "context": "彼得·潘说只有相信会飞才能飞。故事还让孩子们知道，只要相信便能飞。",
     "formula": "(∃ f, OnlyIf f ∧ ¬IfBelieved f) ∧ ∀ g, OnlyIf g → IfBelieved g → g true = true ∧ g false = false",
-    "back": "能飞须先相信，仍容许一概飞不起来。再给相信就能飞，才得到在相信和不信两种输入上各自应验。",
-    "limit": "只试真假依赖。没有把某句话会使自己成真当成已经有证据相信它，也没有证明人能随意相信任何事。"
+    "back": "单有“飞得起就一定信”，总也飞不起来仍合条件。再给“一信就能飞”，才同时得到相信便飞、不信便飞不起来的结果。",
+    "limit": "这里只核对两句话各自说了什么。从自我应验到有根据的实践知识，仍须知道自己的相信会怎样促成事实。"
   },
   {
     "author": "Velleman",
@@ -6320,12 +6320,12 @@
     "line": 87,
     "source": "https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=318",
     "location": "《从自我到自我》第二版，〈作为叙述者的自我〉页 301",
-    "words": "I’m leaving",
-    "gloss": "我这就走",
-    "context": "「我这就走」可以给行动添一分力量。发话以前已有的动机强弱，也影响这句话能否改变结果。",
+    "words": "tip the balance of his antecedent motives",
+    "gloss": "改变原先各项动机的力量对比",
+    "context": "坐在办公室里说“我这就走”，有时能把催人动身的力量添到足够，也有说了照旧不动的时候。",
     "formula": "∀ strength say cost : Nat, ((Goes strength say cost true ∧ ¬Goes strength say cost false) ↔ strength < cost ∧ cost ≤ strength + say) ∧ ((∀ t, Goes strength say cost t) ↔ cost ≤ strength) ∧ ((∀ t, ¬Goes strength say cost t) ↔ strength + say < cost)",
-    "back": "发话才走、沉默就不走，恰好是原有动力不足而加上发话的力量便达到门槛。两种情况下都走，恰好是原动力已经足够。两种情况下都不走，恰好是合力仍不足。",
-    "limit": "用固定门槛，发言只能增力。原文没有给心理量定单位，模型也不含越说越不愿走的情形。"
+    "back": "只有说了才走，恰在原有动力不足、加上发话的力量便足够时。说不说都走，恰在起初就已足够时。说不说都不走，恰在合力仍不足时。",
+    "limit": "这里设动身所需的力量固定，发话只可能增力。书中讨论发话怎样改变动机，并未为动机设定数值。"
   },
   {
     "author": "Velleman",
@@ -6334,12 +6334,12 @@
     "line": 46,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=197",
     "location": "《实践理性的可能性》第八章〈怎样分享一个意向〉页 190",
-    "words": "research fellowship",
-    "gloss": "研究奖助职位",
-    "context": "修订履历时既可想争取研究奖助，也可想争取访问教职。例中同年无法同时得到两项。",
+    "words": "aim to win a research fellowship",
+    "gloss": "以取得研究奖助职位为目标",
+    "context": "更新履历时可以同时争取研究奖助职位和访问教职。即使两项各有希望，申请人也知道同年无法兼得。",
     "formula": "∀ {U : Type} (grant visit : U → Prop), (∃ u, grant u) → (∃ u, visit u) → (∀ u, grant u → ¬visit u) → (∀ g : Bool, ∃ u, if g then grant u else visit u) ∧ ¬∃ u, ∀ g : Bool, if g then grant u else visit u",
-    "back": "假定两项各有取得的可能，得到研究奖助的场合都得不到访问教职。于是先挑任一项，都能找到实现的场合，却没有一个场合能使两项同时实现。",
-    "limit": "没有替行动者决定哪些结果受他控制。知道不相容且要制定一致的计划，是从可行性到计划限制另需的条件。"
+    "back": "假定每一项都有可能得到，得到研究奖助职位就得不到访问教职。任挑一项，都有可能实现。若要一次实现两项，却找不到可行的情形。",
+    "limit": "按布拉特曼的狭义用法，把获得两项都列入计划还受计划一致性的约束。是否有能力自己决定获得哪一项，也要另看。"
   },
   {
     "author": "Velleman",
@@ -6348,12 +6348,12 @@
     "line": 66,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=215",
     "location": "同书第八章页 208",
-    "words": "both of us",
-    "gloss": "我们两个",
-    "context": "各自说要散步，或一人提出「你去我就去」、对方应允，都可能使两人出门。后一种说法把自己出门的条件系于对方现在也立下相应意向。撤去一句话，能看出另一句在各自安排中的作用。",
+    "words": "we jointly make up both minds simultaneously",
+    "gloss": "两个人同时拿定主意，都是双方一起定的",
+    "context": "“我也去”和“那我就去”都可能说完便走。后一段对话里，双方各自用对方立下的意向作自己出门的条件。",
     "formula": "separate true true = conditional true true ∧ Mutual conditional ∧ ¬ Mutual separate ∧ ¬∃ p : Result → Prop, ∀ f, Mutual f ↔ p (f true true)",
-    "back": "双方的话都有效时全都出门。抽走对方的那句话，自己是否仍出门在两种安排下不同。仅看完整情形的结果不能判定这种相依性。",
-    "limit": "把条件依赖作为试验。还未要求双方各自表述这种共同的因果效力，因而不足以定义共享意向。"
+    "back": "两句话都说妥时，两种安排下两人都出门。撤去一方的话，另一方是否照走，才看出安排有别。只凭两人都出门，认不出双方的行动是否这样相依。",
+    "limit": "维勒曼还要求双方表明正是这两句话合起来促成自己出门。这里只试相依的情形。"
   },
   {
     "author": "Velleman",
@@ -6362,12 +6362,12 @@
     "line": 79,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=213",
     "location": "同书第八章页 206",
-    "words": "I must recognize",
-    "gloss": "我得认出",
-    "context": "提议者须听懂对方的答复并相信对方当真同意。这里对说话的双方都检查这一条件。",
+    "words": "I must recognize that you have issued it",
+    "gloss": "我得认出你已经立下了这个意向",
+    "context": "“你去我就去”所等的答话，得由提议者听懂并信以为真。答话者也把提议当真。",
     "formula": "∀ {p q : Prop}, p → q → ∀ heardP heardQ : Prop, triggered p q heardP heardQ ↔ heardP ∧ heardQ",
-    "back": "在两句都说妥的条件下，按此互认办法，两头都被激活还须且只须各自领会对方。",
-    "limit": "把领会并相信合写为一项。没有假定日常谈话必然真诚，也没有保证一定走成。"
+    "back": "两句话都已经说出。若各自的话要等到自己认出对方立意照办才生效，双方的话都生效，就恰好要求各自领会对方。",
+    "limit": "这里把领会和相信记在一起。把这两项列为条件，尚未说明话语怎样促使人起身。"
   },
   {
     "author": "Velleman",
@@ -6376,12 +6376,12 @@
     "line": 365,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=219",
     "location": "〈决定怎样决定〉页 212–213",
-    "words": "one year",
-    "gloss": "一年",
-    "context": "警察的提议。供出对方给自己减一年，给对方加两年。",
+    "words": "his sentence (whatever it otherwise would have been) will be shortened by one year",
+    "gloss": "无论原先会判多久，他的刑期都缩短一年",
+    "context": "警察告诉每名嫌疑人，供出对方，自己少坐一年牢，对方多坐两年。",
     "formula": "∀ k : Int, (∀ y, years k true y + 1 = years k false y) ∧ years k true true = years k false false + 1",
-    "back": "无论对方供不供，自己供出对方都少一年。双方都供比双方都沉默，自己却多一年。",
-    "limit": "把基础年数当带符号的量来平移，没有把实际刑期允许为负的主张归给作者，也未把供述好坏简化为年限的道德判断。"
+    "back": "给定各自原定的刑期，无论对方供不供，自己单独改口供出对方，都少一年。双方都供却比双方都缄口各多一年。",
+    "limit": "用带符号的整数记录刑期增减，只算警方给出的得失。真实刑期的下限和供述的道德评价都留在算式外。"
   },
   {
     "author": "Velleman",
@@ -6390,12 +6390,12 @@
     "line": 378,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=220",
     "location": "〈决定怎样决定〉页 213",
-    "words": "irrespective",
-    "gloss": "不论对方怎么做",
-    "context": "警方分开审问两名嫌疑人。两人各自只计自己的刑期，能单方面改动的也只有自己的供述。",
+    "words": "irrespective of what the other does",
+    "gloss": "无论对方怎么做",
+    "context": "两名嫌疑人分开受讯时，各自只算自己的刑期，并把对方的答话固定下来。",
     "formula": "∀ a b : Int, ∀ x y : Bool, StablePair a b x y ↔ x = true ∧ y = true",
-    "back": "固定双方基准刑期，谁都不能单方面改成更短刑期，恰在两人都供述时。",
-    "limit": "两人同时改变仍能改善。协议产生新的理由或改变对方如何应答时，此判准未计入这些改变。"
+    "back": "即使两人原定的刑期不同，双方都不能靠自己改口再减刑，也恰好只在两人都供述时成立。",
+    "limit": "两人一起改口仍能改善处境。若事先作的承诺本身能给出理由，只算刑期就漏掉这项理由。"
   },
   {
     "author": "Velleman",
@@ -6404,12 +6404,12 @@
     "line": 395,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=238",
     "location": "〈决定怎样决定〉页 231–232，前后决定与自主",
-    "words": "lit fuse",
-    "gloss": "点着的引线",
-    "context": "引线点燃后照常烧下去。维勒曼用这幅图景考察，较早的决定在后来还有重审余地时所起的作用。",
+    "words": "a lit fuse leading to action",
+    "gloss": "一根已经点燃、会引发行动的引线",
+    "context": "今天的决定要能支配明天的行动，到明天行动时又要仍然由自己作主。维勒曼用点燃的引线来写对后来思量全无反应的情形。",
     "formula": "let D := fun p (_ : Bool) => p; let R := fun p q : Bool => p && q; let N := fun (_ : Bool) x => x; D true true = R true true ∧ N true true = R true true ∧ Keeps R ∧ ¬ Keeps N ∧ ¬ Keeps D",
-    "back": "先有决定，后来也同意，三种办法都做。只有两项相合才做的办法通过三种指定情形的检验。只靠今天决定和只靠明天意愿的办法各有一次失败。",
-    "limit": "只试决定既有效又容许重审的局部要求。后来可以不执行，不等于后来在任何处境下都可以不顾先前承诺。"
+    "back": "先作决定，后来也认可时，三种办法都会照做。分别撤去原决定或后来认可，只有要求两项兼备的办法才会两次都停下来。",
+    "limit": "这里只查三种组合，先前的决定和后来的认可分别给定。原决定怎样给后来选择提供一条理由，正是此处尚待解释的联系。"
   },
   {
     "author": "Velleman",
@@ -6418,12 +6418,12 @@
     "line": 410,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=243",
     "location": "〈决定怎样决定〉页 236 注 35",
-    "words": "commitments",
-    "gloss": "承诺",
-    "context": "把自己的行动系于对方行动，或系于对方已作的承诺，会给两人的决定留下不同的余地。",
+    "words": "conditional on one another’s commitments",
+    "gloss": "各以对方相应的承诺为条件",
+    "context": "把自己的行动系于对方的行动，或系于对方已经作出的承诺，难处分别在决定何时行动和辨认承诺的内容。",
     "formula": "(∃ x y : Bool, (x = y ∧ y = x) ∧ x = true) ∧ (∃ x y : Bool, (x = y ∧ y = x) ∧ x = false) ∧ ∀ a b, ∃ z, Meets a b z ∧ ∀ u, Meets a b u → u = z",
-    "back": "两人都且仅在对方做时才做，既可都做也可都不做。另把两人是否已作相应承诺给定，若各人行动恰随对方有无该承诺，行动组合就唯一。",
-    "limit": "双方行动同真同假，还没有谁先做的限制。若要各等对方先做，便遇到第 234 页所说无从开始的困难。后半项另把承诺是否相应设为可预先判别。"
+    "back": "若各自都在对方做且仅在对方做时才做，两人都做、都不做都可相合。若预先给定双方是否已作相应承诺，各人行动恰随对方有无该承诺，组合便唯一。",
+    "limit": "前一项没有先后要求。若各等对方先做，便有第 234 页无从开始的困难。后一项假定已能判明什么算相应的承诺。"
   },
   {
     "author": "Velleman",
@@ -6432,12 +6432,12 @@
     "line": 110,
     "source": "https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=268",
     "location": "《从自我到自我》第八章〈从自我到自我〉页 251",
-    "words": "two different perspectives",
-    "gloss": "两个不同的视角",
-    "context": "分裂后两位继承者都能接续原来的预期。指称随后接续的那一位，在此失去单一的指向。",
+    "words": "two different perspectives tomorrow",
+    "gloss": "明日两个不同的视角",
+    "context": "分裂之后，两位继承者都能受到今日预期的影响，甚至记起这番预期。困难出在用第一人称指称明日经验的唯一主体。",
     "formula": "∀ {P : Type} (follows : P → Prop) (x y : P), follows x → follows y → x ≠ y → (¬∃ z, Alone follows z) ∧ ∃ r, (∀ s, r s → follows s) ∧ Alone r x ∧ ¬r y",
-    "back": "两名不同继承者都满足原条件，便无唯一人选。可以另加限制只取第一人，却已把第二人排掉。",
-    "limit": "新增限制人为指定。作者追问未经另行指定的第一人称预期，未否认分别想象两种后来的经历。"
+    "back": "有两个不同的继承者符合条件，便无唯一人选。可以缩小范围只取第一位，这样就把同样合条件的第二位排除在外。",
+    "limit": "只取一位的限制是另加的。维勒曼仍容许今日的我预先设想两位日后各自的经历。"
   },
   {
     "author": "Velleman",
@@ -6448,10 +6448,10 @@
     "location": "同书第四章〈作为道德情感的爱〉页 135",
     "words": "What about us?",
     "gloss": "我们之间呢？",
-    "context": "威廉斯例中，妻子同陌生人同时遇险。维勒曼认为丈夫应当先救妻子。他借雷尔顿的措辞，让妻子诉诸两人之间的承诺和依赖。",
+    "context": "丈夫犹豫该先救谁，妻子可以诉诸两人间的承诺和依赖。维勒曼借雷尔顿的措辞说出这一点。",
     "formula": "∀ {P V : Type} (dignity : P → V) (history : P → Prop) (w s : P), dignity w = dignity s → history w → ¬history s → (¬∃ f : V → Prop, ∀ p, history p ↔ f (dignity p)) ∧ ∃ g : V → Prop → Prop, g (dignity w) (history w) ∧ ¬g (dignity s) (history s)",
-    "back": "两人在人格价值这一标记上相同。只读它找不出谁与当事人有特定关系。把共同经历也给出便能分开。",
-    "limit": "标记相同表示模型不按尊严分级。多了一项分别两人的根据，尚未作出应当先救谁的总裁决。"
+    "back": "给妻子和陌生人相同的人格价值标记，单看标记辨不出谁与丈夫有这段共同经历。把关系一并记下就能辨别。",
+    "limit": "相同标记表示这里不按尊严分等。优先施救的理由如何来自共同生活，仍要读第 135 页的论证。"
   },
   {
     "author": "Velleman",
@@ -6460,12 +6460,12 @@
     "line": 119,
     "source": "https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=208",
     "location": "同书第六章〈理性的超我〉页 191",
-    "words": "reevaluating the instances",
-    "gloss": "回过头来评价那些范例",
-    "context": "孩子从父母那里学得判断的尺度，后来还会回头评判父母，发现别人做得更好。",
+    "words": "reevaluating the instances from which he first learned them",
+    "gloss": "重新评价当初借以学到这些概念的范例",
+    "context": "孩子从理想化的父母那里学会怎样评价人，后来能运用这些概念回头评判父母。",
     "formula": "∀ {P : Type} (now : P → Nat) (parent other : P), now parent < now other → ¬(∀ x, now x ≤ now parent) ∧ ∀ old : P → Nat, (∀ x, old x ≤ old parent) → ¬(∀ x y, old x ≤ old y ↔ now x ≤ now y)",
-    "back": "只要有一人优于父母，就不能仍以父母作无可超过的标尺，也绝不可能把这种旧标尺的全部高下关系原样保留。",
-    "limit": "只取一个可排序的方面。没给出儿童发展规律，也没有把人作为目的的价值排成高低。"
+    "back": "一个方面上，只要现在评出有谁超过父母，父母就不再居首。原来把父母排在最前的任何排序，至少有一对高下关系已经改变。",
+    "limit": "这里只看能排高下的一项特征。孩子怎样获得独立评价的本领，维勒曼另从父母的日常照料追究。"
   },
   {
     "author": "Velleman",
@@ -6474,12 +6474,12 @@
     "line": 578,
     "source": "https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=228",
     "location": "〈别担心，感到内疚吧〉页 210–212",
-    "words": "third parties",
-    "gloss": "第三人",
-    "context": "死者已经无法怨幸存者。幸存者所顾虑的，还有他人替死者感到不平的可能。",
+    "words": "third parties can feel resentment on behalf of the deceased",
+    "gloss": "旁人可以替死者抱不平",
+    "context": "死者已经无法怨幸存者，幸存者却仍可能怕有人替死者抱不平。",
     "formula": "∀ {P : Type} (d t s : P) (alive responds : P → Prop), ¬ alive d → (∀ x, responds x → alive x) → t ≠ s → responds t → ¬ responds d ∧ ∃ y, y ≠ d ∧ y ≠ s ∧ alive y ∧ responds y",
-    "back": "若只有活着的人能表达这种反应，另有一位有此反应且有别于幸存者的人，那么受害人既已死亡便不能作此反应，另有一个与两者都不同的活人能。",
-    "limit": "给第三人的反应作条件，未把反应必然出现、怨有正当理由或幸存者有过错写进式子。"
+    "back": "假定只有活人能有这种反应，另有一位不同于幸存者的人已经有了这种反应。那么死者不能作此反应，这个有反应的活人也有别于死者和幸存者。",
+    "limit": "另有一人的反应已列为前提。他会不会真的抱不平、这份怨有没有根据、幸存者有没有过错，式子都未判定。"
   },
   {
     "author": "Velleman",
@@ -6488,12 +6488,12 @@
     "line": 493,
     "source": "https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=430",
     "location": "《从自我到自我》〈意愿法则〉页 413–414",
-    "words": "step out",
-    "gloss": "退出那种处境",
-    "context": "退出某种身份的理由，须在本人仍有该身份时衡量。此时那一身份所给的理由仍在起作用。",
+    "words": "step out of his bind",
+    "gloss": "摆脱眼下的困境",
+    "context": "黑手党成员突然放下枪离开，舍弃了原有身份带来的一些理由。变更身份这一步，还得在那些理由仍生效时衡量。",
     "formula": "∀ {R : Type} (all base : R → Prop) (supports : (R → Prop) → Prop), (∀ r, base r → all r) → supports base → ¬supports all → (∃ r, all r ∧ ¬base r) ∧ ¬ (∀ x y, (∀ r, x r → y r) → supports x → supports y)",
-    "back": "基本身份给的理由都列在当下理由里。若只看前者支持退出，看全体却不支持，全体里必有前者之外的理由，添理由一概不改变原有支持的规则不成立。",
-    "limit": "两种判断是维勒曼所考察情形的前提。没有据此替任何身份保证道德效力，也没有从形式结果推出哪种判断值得采纳。"
+    "back": "设出自基本身份的理由都属于当下的理由。若只看前者，权衡下来支持退出，看全体却不支持，就必有另外的理由。这个例子也足以推翻“添入理由总能保留原先的支持”这项规则。",
+    "limit": "基本身份和全部理由支持什么都已给定。全部理由不支持退出，分量还弱于所有理由权衡下来更支持留下。"
   },
   {
     "author": "Velleman",
@@ -6502,12 +6502,12 @@
     "line": 510,
     "source": "https://www.fulcrum.org/ebooks/ff365735w/download?locale=en#page=442",
     "location": "〈理想的激励〉页 425–427",
-    "words": "pull a punch",
-    "gloss": "出拳而收住",
-    "context": "出拳时仍可以收住。这里用力度上限模拟临场监督，再考察按固定比例减力能否给出同样的反应。",
+    "words": "to strike at half-strength",
+    "gloss": "只使一半力气出拳",
+    "context": "跆拳道中可以真有攻击性，也仍在顾及对手。维勒曼指出，出拳而收得住，很难解释成两股相反的动机折中。",
     "formula": "∀ a b : Nat, 0 < a → a < b → (∀ x, x ≤ a → Limited a x = x) ∧ Limited a b = a ∧ ¬ (∃ n d : Nat, 0 < d ∧ ∀ x, d * Limited a x = n*x)",
-    "back": "给定正的力度上限和高于上限的一次出力。不超过上限的任一力度都维持原值，这次超限出力则收在界上。无法将所有力度一律乘以同一个非负有理数就得到这些反应。",
-    "limit": "上限法是项目给的一种简化，原文还允许中止游戏。行为向量模型的一切可能形式并未被排除。"
+    "back": "设一个正的力度上限。界内照原样出力，有一次越界便收在界上。找不到一个固定比例，能让各次力度都乘上它就得到这样的结果。",
+    "limit": "上限是这里试的一种办法。维勒曼还说可以中止对练。计算只排除固定比例缩减这一种解释。"
   },
   {
     "author": "Velleman",
@@ -6516,12 +6516,12 @@
     "line": 447,
     "source": "https://abstracta.journals.hhu.de/article/download/219/236#page=12",
     "location": "菲尔·克拉克〈不可逃避性与行动者的分析〉页 14",
-    "words": "Local Search",
-    "gloss": "寻找某物须有找到该物的动机",
-    "context": "克拉克以寻找为例。每次寻找都得有找到某物的动机。校读只比较所找的对象，逐次都有，仍可能各异。",
+    "words": "It does not follow, though, that there is any motive that they share.",
+    "gloss": "不过，由此并不能推出有一个他们共有的动机。",
+    "context": "克拉克否认从所有寻找者各有想找到的东西，可以直接推出大家共有一个动机。第 14 页区分了共有的属性和共有的动机。",
     "formula": "∃ seek : Bool → Bool → Prop, (∀ x, ∃ y, seek x y) ∧ ¬ ∃ y, ∀ x, seek x y",
-    "back": "可让两次寻找各有对象，又没有同一个对象两次都寻找。",
-    "limit": "这是克拉克提出的量词疑问，不能据此断定维勒曼所说的共同动力不存在。两个寻找者即使找不同东西也可能同求理解自己的行为。"
+    "back": "可以有两次寻找，各有对象，却没有一个对象两次都在找。",
+    "limit": "这里只让所找的东西各异。对象不同的人仍可能出于共同的动机寻找。克拉克问的是由每次各有所求能否推出共有的动力。"
   },
   {
     "author": "Velleman",
@@ -6530,12 +6530,12 @@
     "line": 457,
     "source": "https://abstracta.journals.hhu.de/article/download/222/239#page=4",
     "location": "〈答《我们怎样相处》的批评者〉页 33–34，答克拉克",
-    "words": "as soon as",
-    "gloss": "问题一经提出",
-    "context": "维勒曼把进入考虑的行动也列入检验。这里让判准可以任取，追查只检验已选行动所需的条件。",
+    "words": "as soon as the question arises whether to do a",
+    "gloss": "才一考虑要不要做 a",
+    "context": "维勒曼答克拉克，考虑几种行动时，只有说得通才做的目的已经起作用，放弃一项行动也可能合乎这个目的。",
     "formula": "∀ {A : Type} (menu done : A → Prop), (∀ p q, Tests done p q → Tests menu p q) ↔ ∀ a, menu a → done a",
-    "back": "只检验已经选定的项目就能代替对所有备选作检验，对任意条件和判断都可靠，恰在没有一个备选漏查时。",
-    "limit": "没有把不合宜的行动在事实上也绝不发生当成共同目的。反向允许挑专门区别遗漏项的判准。"
+    "back": "让检验条件和判断任取。只查已选项足以代替查全部备选项，当且仅当所有备选项都已经列在已选项中。若漏了一项，可以专挑一个在该项失效的判断。",
+    "limit": "这只比较两次检查的范围。能否说明同一个目的在选择之前已起作用，还要分清有条件地具有一个目的和具有一个内容带条件的目的。"
   },
   {
     "author": "Velleman",
@@ -6544,12 +6544,12 @@
     "line": 468,
     "source": "https://abstracta.journals.hhu.de/article/download/222/239#page=6",
     "location": "〈答批评者〉页 36，答沙皮罗",
-    "words": "self-fulfilling",
-    "gloss": "自己促成应验",
-    "context": "尚不勇敢时先设想自己勇敢。这种自我描述日后会不会应验，取决于它怎样影响行动。",
+    "words": "relying on them to catch up",
+    "gloss": "指望事实随后赶上来",
+    "context": "维勒曼重引《我们怎样相处》第 92 页。先相信自己勇敢，或许能鼓起勇气。他说的失败，是照旧指望设想会应验，却没察觉这回已经做不到。",
     "formula": "∃ f g : Bool → Bool, f false = g false ∧ CatchesUp f ∧ ¬ CatchesUp g ∧ ¬ ∃ j : Bool → Prop, ∀ k, CatchesUp k ↔ j (k false)",
-    "back": "可以有两种反应，在没有采用新自我描述时相同。一种会在采用后做到，另一种做不到。原来的一条记录不能担保能否做到。",
-    "limit": "输入表示是否采用这种自我描述。行动一回不等于性情已经稳固，也没有把一切意志软弱都说成错误描述。"
+    "back": "可以有两种反应，都在未采用这种自我设想时没有做到。一种采用后做到了，一种仍做不到。只看未采用时的表现，分辨不出两种反应。",
+    "limit": "一回做到了，还未必养成勇敢的性情。辨不出将来是否应验，同当事人有没有察觉自己这一次失败，也要分开。"
   },
   {
     "author": "Velleman",
@@ -6558,12 +6558,12 @@
     "line": 482,
     "source": "https://abstracta.journals.hhu.de/article/download/222/239#page=8",
     "location": "〈答批评者〉页 38，答达姆斯",
-    "words": "disgusting meal",
-    "gloss": "令人作呕的一餐",
-    "context": "对晚餐的反感会妨碍听者发笑。若笑话本身就令人反感，换一顿晚餐仍留下原有的理由。",
+    "words": "the dampening effect on laughter",
+    "gloss": "对发笑的抑制作用",
+    "context": "若让人作呕的是那顿饭，撇开饭菜，仍可评断同一个笑话。若反感来自笑话本身，就不能照样扣掉。",
     "formula": "∀ s i m : Prop, (LaughFits s i False ∧ ¬ LaughFits s i m ↔ s ∧ ¬i ∧ ¬¬m) ∧ (i → ¬∃ d, LaughFits s i d)",
-    "back": "在这个阻断模型里，移去晚餐因素后笑才合适，恰在已有可笑处、笑话本身无令人恶心处、且不能否认晚餐干扰时。若令人作呕的正是笑话，换餐也无用。",
-    "limit": "把两处反感都定作足够强，模型只处理作者给的强例。笑是否说得过去同实际上笑没笑也还可分开。"
+    "back": "去掉晚餐的影响以后发笑才合适，恰在已有可笑处、笑话本身没有引起反感而且不能否认晚餐有干扰时。若笑话本身令人作呕，换餐也无用。",
+    "limit": "这里把两种反感都设得足以使笑不合宜。达姆斯还区分值得笑和兼顾其他价值之后该不该笑，一项合宜性判断未能分出这两层。"
   },
   {
     "author": "Velleman",
@@ -6656,12 +6656,12 @@
     "line": 558,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=139",
     "location": "〈理性行动的故事〉页 132–135、138",
-    "words": "money pump",
-    "gloss": "凭循环交易不断收钱的办法",
-    "context": "按三个固定对象和每次所放弃的另一项组成的六个描述，各试一次数值表示。",
+    "words": "can be turned into a “money pump”",
+    "gloss": "可以让他在循环交易中一再掏钱",
+    "context": "拿 H 加钱换 G，拿 G 加钱换 F，再拿 F 加钱换回 H。若所得物也按放弃了哪一件来区分，三个名字便分成六种。",
     "formula": "∀ w a b c d : Nat, 0 < d → Trade w d a → Trade a d b → Trade b d c → c + 3*d = w ∧ c < w ∧ (¬∃ u : Prize → Nat, ∀ p q, Beats p q → u q < u p) ∧ ∃ r : Prize → Prize → Nat, ∀ p q, Beats p q → r q p < r p q",
-    "back": "三次交易确实完成、每次收同一正费用，最后钱少三份。循环次序无法给三个对象各配一数来表示。若容许按所放弃者另定数值，三组比较却能一起表示。",
-    "limit": "三次都肯付费是前提。偏好循环本身没推出付过一次钱还愿意再付。六种描述能拟合记录，也可能失去跨场合的约束。"
+    "back": "三次都成交，每次同收一笔正费用，最后少了三笔钱。循环的偏好给三个对象各配一个数无法表示，容许按所放弃者另配数值，三组比较就都能表示。",
+    "limit": "肯一再付钱是另设的条件。细分六种结果，虽能表示眼下的三次比较，却未必能看出这些偏好之间的联系。"
   },
   {
     "author": "Velleman",
@@ -6670,12 +6670,12 @@
     "line": 338,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=133",
     "location": "〈理性行动的故事〉页 126 注 3，参次页",
-    "words": "proportion",
-    "gloss": "比值",
-    "context": "取确定选项以上的收益 g，以下的损失 d。胜负权重 w、l 不须已归一。",
+    "words": "his probability for p and that for not-p",
+    "gloss": "他给 p 和非 p 各自的概率",
+    "context": "以确定所得为准，多得的效用记为 g，少得的记为 d。胜负的权重分别记为 w、l。正文说的是两种概率之比。",
     "formula": "∀ g d w l : Nat, 0 < d → 0 < l → (w*g = l*d ↔ w*(g+d) = (w+l)*d) ∧ (w*g = l*d → w*g < (w+l)*d)",
-    "back": "损失和负方权重为正。两面加权损益相等恰在胜方权重乘收益损失之和等于总权重乘损失时。此时胜方权重乘收益却严格小于总权重乘损失。",
-    "limit": "第一项给出从赔率到概率的换算，第二项排除把概率直接写作反比。没有从一场赌局恢复整套信度与效用函数。"
+    "back": "假定损失和负方权重都大于零。加权收益同加权损失相等，等价于胜方权重乘以损益之和等于总权重乘损失。此时胜方权重若只乘收益，结果严格偏小。",
+    "limit": "核对的是赔率 d/g 同胜率 d/(g+d) 的换算。第 126 页注 3 的两项效用差须按正文先各自求差。"
   },
   {
     "author": "Velleman",
@@ -6684,12 +6684,12 @@
     "line": 354,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=134",
     "location": "〈理性行动的故事〉页 127，连续性一段",
-    "words": "continuity",
-    "gloss": "连续性",
-    "context": "项目另配三项效用 7、3、1，检验上一页等式在两种读法下的结果。",
+    "words": "whose probability is the inverse of this proportion",
+    "gloss": "其概率是这一比值的倒数",
+    "context": "第 127 页由效用差的比值转说概率。取三项效用 7、3、1，复算第 126 页的等式。",
     "formula": "1*(7-3 : Nat) = 2*(3-1 : Nat) ∧ 1*7 + 2*1 = (1+2 : Nat)*3 ∧ 1*(7-3 : Nat) ≠ (1+2 : Nat)*(3-1) ∧ 1*7 + 1*1 ≠ (1+1 : Nat)*3",
-    "back": "胜负一比二，收益四和损失二正好抵消，赌局与确定的三同值。胜率却不等于二除四，胜负各半时赌局也不与三同值。",
-    "limit": "数字仅供辨认原文中比例的两个分母，不能代替连续性公理。"
+    "back": "赢比确定所得多四，输少二。一胜两负时均值正好是三。若以二除四所得的二分之一作胜率，一胜一负的均值却是四。",
+    "limit": "数值是为核对分母所配。例子只纠正概率和赔率的混用，连续性公理的内容须另读。"
   },
   {
     "author": "Velleman",
@@ -6698,12 +6698,12 @@
     "line": 422,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=155",
     "location": "〈理性行动的故事〉页 148–149",
-    "words": "two million",
-    "gloss": "两百万",
-    "context": "宁取稳得的一百万，即使赢两百万的胜算任意高也不愿放弃它。有限的效用损失会在足够高的胜算下被抵消。",
+    "words": "prefer one million dollars to any gamble",
+    "gloss": "宁取一百万美元，也不肯拿它去赌",
+    "context": "给定两百万和一百万，宁取两百万。若改在稳得一百万与可能得两百万也可能一无所得之间选择，却无论胜算多好都选稳当的。",
     "formula": "∀ g l : Nat, 0 < g → ∀ n : Nat, ∃ w, n < w ∧ l < w*g ∧ w < w+1",
-    "back": "只要胜出的额外效用为正，用同一整数刻度记有限损益，给定任一界都能找到比它多的胜签，再放一张负签。期望净收益已正，风险仍未消失。",
-    "limit": "可放大有理数刻度。须允许这样一系列胜算，且按相同比例的主观权重评定。没有把实际人对小概率的态度写成效用定理。"
+    "back": "胜出能多得的效用为正，落空的损失有限。取一张负签，可以让胜签比任意给定数还多，使期望净收益为正，又仍有落空的可能。",
+    "limit": "用同一整数刻度记损益，并按签数配权重。计算说明常规表示遇到的困难，够用之后为何不肯再冒险，须回到需要和偏好的关系。"
   },
   {
     "author": "Velleman",
@@ -6712,12 +6712,12 @@
     "line": 435,
     "source": "https://www.fulcrum.org/ebooks/12579v49t/download?locale=en#page=156",
     "location": "〈理性行动的故事〉页 149 注 33",
-    "words": "the same toss",
-    "gloss": "同一次掷币",
-    "context": "两张赌票押的是同一次掷币的相反两面。合并收益时能实现的结果取决于这项联系。",
+    "words": "if the same toss comes up tails",
+    "gloss": "若同一次掷币掷出反面",
+    "context": "两张票各押一面。逐张看都有落空的风险，能同时拿到两张时，还须留意它们押的是不是同一次掷币。",
     "formula": "(∀ s, (∃ r, coupon s r < 2) ∧ ∃ r, 2 < coupon s r) ∧ (∀ r, coupon true r + coupon false r = 5 ∧ 2+2 < coupon true r + coupon false r) ∧ ¬ (∀ x y, 2+2 < coupon true x + coupon false y)",
-    "back": "以五十万美元为单位。两张票单独各有低于二和高于二的结果。押同一次掷币的相反两面，合计总是五，超过两份确定的二。结果若能独立指定便无此保证。",
-    "limit": "按两笔可累加、每次都可取确定款处理，正文另同最初单笔一百万比较。只证明收入，不曾把收入等同于人的效用。"
+    "back": "以五十万美元为一份。每张票或得五份或一份也没有。押同一次掷币，总能得五份，超过两笔各两份的确定款。若可分别指定两次结果，就可能两张都落空。",
+    "limit": "这里让两次所得可以相加，书中另同稳得一百万比较。美元收入同个人效用之间的关系尚未给定。"
   },
   {
     "author": "Velleman",
@@ -6726,12 +6726,12 @@
     "line": 145,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=17",
     "location": "《无价》第二章〈反对死亡权〉页 10–11",
-    "words": "absent",
-    "gloss": "缺席",
-    "context": "晚宴邀请让人能选择出席或缺席，却使他失去了原来无须作选择就可缺席的处境。",
+    "words": "being absent from my table by default",
+    "gloss": "无须作决定就不来赴宴",
+    "context": "收到邀请以后，宁可出席也不愿谢绝，同时仍巴不得当初没有收到请柬。",
     "formula": "∀ u : Dinner → Nat, u .absent > u .attend → u .attend > u .decline → (∀ b, available (fun a => a = .absent) b → available after b) ∧ available after true ∧ ¬ after .absent ∧ (∀ a, after a → u a < u .absent) ∧ ¬∃ f : Bool → Nat, ∀ d, u d = f (attends d)",
-    "back": "受邀后能到也能不到，原来未受邀便自然缺席这一项已不在其中。若此人最喜欢未受邀，其次赴宴，最后谢绝，每个新选项都更差。只算到场与否无法复原偏好。",
-    "limit": "本例限定可用的回应。未必所有人都如此排序，没有由此算出临床上应怎样做。"
+    "back": "受邀后能去也能不去。假定原来无须推辞就能缺席最好，其次赴宴，最后谢绝，那么收到请柬后，剩下的两种结果都变差了。只看去不去，表示不出这组偏好。",
+    "limit": "这项偏好说明选择机会怎样改变原有结果。用到病人身上，还得看提供选择怎样影响病人和亲友的关系。"
   },
   {
     "author": "Velleman",
@@ -6740,12 +6740,12 @@
     "line": 172,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=151",
     "location": "同书第七章〈福祉与时间〉页 144",
-    "words": "an upward trend",
-    "gloss": "向好的势头",
-    "context": "让两段历程的各时福祉逐一配上，顺序倒过来。",
+    "words": "begins in the depths but takes an upward trend",
+    "gloss": "起初处境很糟，后来渐入佳境",
+    "context": "维勒曼使两段人生中各期福祉的总和相等，调换好日子和苦日子的先后。",
     "formula": "∀ l h : Nat, l < h → ∃ a b : Life, total a = total b ∧ climbs a ∧ ¬climbs b ∧ ¬∃ p : Nat → Prop, ∀ z, climbs z ↔ p (total z)",
-    "back": "总和相同的两段人生可以一段上升、一段下降。只读总和不能判断是否上升。",
-    "limit": "只有两期。上升本身应否评价得更好，书中另有理由和保留。"
+    "back": "取一高一低两期，先低后高和先高后低，总和相同。知道总和，辨别不出人生是否在好转。",
+    "limit": "只读到两期的顺序。后来过得好对前半生有什么意义，第 150 页另用两种同在好转的人生辨明。"
   },
   {
     "author": "Velleman",
@@ -6754,12 +6754,12 @@
     "line": 185,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=157",
     "location": "同书第七章页 150",
-    "words": "electoral victory",
-    "gloss": "竞选胜利",
-    "context": "竞选的辛劳有所成，或碰巧中彩票，可能有相同的福祉曲线。",
+    "words": "his years of toil were capped by electoral victory",
+    "gloss": "多年的辛劳以竞选胜利告终",
+    "context": "当选和中彩票都使生活好转。即使各期一样好，后来的好处同早先辛劳的关系仍有差别。",
     "formula": "∀ {T : Type} (v : Life → T), (∃ f : Nat → Nat → T, ∀ l, v l = f l.early l.later) ↔ ∀ i j, v ⟨i,j,true⟩ = v ⟨i,j,false⟩",
-    "back": "在只再区分成就是否与前期努力相连的三项记录中，评价仅靠两期福祉就能给出，恰好要求无论两期各值如何都忽略那项联系。",
-    "limit": "正反两边都要检查所有配对记录。未断定努力有成一定胜过意外之喜。"
+    "back": "只记两期福祉和成就是否接续早先的努力。要仅凭两期福祉给出总评，必要且充分的条件是，无论两期各取何值，单改这项联系都不影响总评。",
+    "limit": "这个条件涉及每一对取值。书中判断努力有所成可能比意外得财更好，还要说明后来成就怎样使先前的辛劳值得。"
   },
   {
     "author": "Velleman",
@@ -6768,12 +6768,12 @@
     "line": 202,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=104",
     "location": "同书第六章第一部页 97，参该章页 79 注 1",
-    "words": "prenatal selves",
-    "gloss": "出生前的自我",
-    "context": "维勒曼姑且让两条历史中出生的孩子在数上同一，再追查出生以前能把两个结果都当作自己将来的过去自我。",
+    "words": "prenatal selves who might have looked forward to alternative futures",
+    "gloss": "出生以前就能展望不同前程的自我",
+    "context": "维勒曼姑且承认不同历史里出生的是同一个人，追查何时有过一个能把两路前程都看成自己将来的自我。",
     "formula": "∀ {S I : Type} (person : S → I) (prior : S → Prop) (link : S → S → Prop) (a b : S), person a = person b → (∀ z, prior z → link z a → ¬link z b) → ¬Lost prior link a b ∧ ¬(∀ x y, person x = person y → Lost prior link x y)",
-    "back": "两种后来的经历归于同一人。若分歧之前无人同时有通向二者的第一人称联系，便不能仅凭同人判有这类被剥夺者。",
-    "limit": "把维勒曼需要的联系列为条件。没有证明一切伤害都须有这种联系，也没有从缺少个人抱怨推出可任意耗费资源。"
+    "back": "假定两路未来属于同一人，又没有较早的自我同时同两者相连。便找不到这样一个被剥夺了其中一路的过去自我。单凭是同一人，不能保证有这种联系。",
+    "limit": "没有共同的过去自我是前提。把出生时的条件作为个人得失的起点，还要说明损害为什么需要这种第一人称联系。"
   },
   {
     "author": "Velleman",
@@ -6782,12 +6782,12 @@
     "line": 523,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=130",
     "location": "《无价》〈前景中的人〉第三部分页 122–124",
-    "words": "fourteen",
-    "gloss": "十四岁",
-    "context": "「十四岁时生下的孩子」和眼前亲自相识的这个孩子是同一人。两种想到孩子的方式，使母亲可以有不同的回顾态度。",
+    "words": "the child she had when she was fourteen",
+    "gloss": "她十四岁时生下的孩子",
+    "context": "母亲后悔太早有了孩子，却庆幸有眼前这个从小抱在怀里的孩子。孩子追问的是自己能否确信母亲爱他。",
     "formula": "∀ {D P : Type} (child : D → P) (regret : D → Prop) (a b : D), child a = child b → regret a → ¬regret b → a ≠ b ∧ ¬∃ f : P → Prop, ∀ d, regret d ↔ f (child d)",
-    "back": "若两种呈现方式指向同一个孩子，母亲在前一种方式下后悔，在后一种方式下并不后悔，两种呈现方式必有别。后悔与否不能只由所指的孩子决定。",
-    "limit": "不后悔还没有说出爱或庆幸。第 124 页的母亲当初须决定要不要生一个孩子，日后因熟识这个孩子而有的爱还不能给当时的决定提供理由。"
+    "back": "若想到同一个孩子时，一种呈现下后悔，另一种呈现下不后悔，两种呈现必有差别。只看所指的孩子，恢复不了母亲的两种态度。",
+    "limit": "不后悔还没有说出爱或庆幸。两种态度能在回顾时并存，当初尚未与孩子相识，日后的爱不能预先充作那次决定的理由。"
   },
   {
     "author": "Velleman",
@@ -6796,12 +6796,12 @@
     "line": 535,
     "source": "https://library.oapen.org/bitstream/handle/20.500.12657/30338/646661.pdf?sequence=1&isAllowed=y#page=132",
     "location": "《无价》页 125，比较继续一段人生与开始一段人生",
-    "words": "continuing",
-    "gloss": "继续",
-    "context": "没有受益或受损者时不配效用数，把这情形同已有两段可比较的生活分开。",
+    "words": "whether a life is worth continuing",
+    "gloss": "一生值不值得继续",
+    "context": "已经开了头的工作值得做完，可以成为继续生活的理由。若从未出生，这项工作连开头也没有。",
     "formula": "∀ {L : Type} (v : L → Option Nat) (n s l : L) (a b : Nat), v n = none → v s = some a → v l = some b → (Better v l s ↔ a < b) ∧ ¬ Better v l n ∧ ¬ Better v n l",
-    "back": "前项未赋值，短、长两段生活各有数值。长的较好恰在第二个数较大。它同未赋值项之间两个方向的更好都不成立。",
-    "limit": "未赋值并非给零。两段使用数值只为试比较有没有双方，未假设延长必有益，也未把一生的好坏当作时段数值的和。"
+    "back": "给较短和较长的两段人生各配一个数，较长的更好恰在对应数较大时。对于从未存在那一项，保留未赋值。它同较长人生之间，朝哪个方向都得不出更好。",
+    "limit": "未赋值不同于零。数字只为核对比较有没有双方，延长生命的价值取决于延长的那一段使整个一生有何不同。"
   },
   {
     "author": "Weatherson",
