@@ -677,216 +677,409 @@ theorem returnCannotErase {v : X → F → Prop} {r : X → X → Prop}
 end PhilosophyLean.HegelLogic
 
 namespace PhilosophyLean.HegelEncyclopedia
+
 open PhilosophyLean.HegelLogic
 
 /-! ## 《哲学全书》1830 年第三版（GW 20）
 
-§§1–18 预示的三分法，到 §§574–577 要从结果回看。用三个可以不同的类型
-表示逻辑、自然和精神中所考察的内容。返回要求在选定的内容层次恢复起点。
-这个要求比三张箭头接成图形强。§189 再问哪些环节真正能充任中项。 -/
-variable {A B C X I S : Type}
+按正文及作者附释给出过渡所据的各项规定。论证的范围取决于声明中的前提。
+第 185 节的前提倍增另见 HegelSyllogism。第 189 节逐格说明中介，
+第 575 至 577 节分别写到自然、精神和自知的理性。C16–C18 依次读 §17 和 §574、§189、§§575–577。 -/
 
-def Returns (f : A → B) (g : B → C) (h : C → A) := ∀ a, h (g (f a)) = a
+variable {A B C X S : Type}
 
--- §§1、6、8、12　经验与感性｜凡在意识中者都属于经验时，只要有非感性的意识内容，经验就超出感性范围。
+-- §8. 自由、精神、神属于意识的经验，感性经验不能尽其范围。
 theorem experienceWider {conscious experienced sensible : X → Prop}
     (enters : Requires conscious experienced) (case : ∃ x, conscious x ∧ ¬ sensible x) :
     Difference experienced sensible := by
   obtain ⟨x, aware, notSensed⟩ := case
   exact ⟨x, enters x aware, notSensed⟩
 
--- §§14–18　圆圈与开端｜若经后两种形式确能返回原来的内容，第一步就不能把两个不同起点合并。本条件在书末再用。
-theorem firstLegFaithful {f : A → B} {g : B → C} {h : C → A}
-    (back : Returns f g h) {x y : A} (eq : f x = f y) : x = y :=
-  (back x).symm.trans ((congrArg (fun b => h (g b)) eq).trans (back y))
+/-- §14, GW 20, 56. Hegel connects the systematic character of science with the way concrete
+truth unfolds within itself and holds itself together in unity. Reading the determination of
+its own differences as part of this unfolding supplies the second premise. -/
+theorem determinationsOfTheConcrete :
+    ∀ (T D : Type) (concreteTruth unfolds holdsTogether : T → Prop) (difference determined : T → D
+      → Prop), (∀ (t : T), (concreteTruth t) → (unfolds t) ∧ (holdsTogether t)) → (∀ (t : T),
+      (unfolds t) → (∀ (d : D), (difference t d) → (determined t d))) → ∀ (t : T), (concreteTruth
+      t) → (holdsTogether t) ∧ (∀ (d : D), (difference t d) → (determined t d)) := by
+  intro T D concreteTruth unfolds holdsTogether difference determined whole develops t h
+  exact ⟨(whole t h).2,develops t (whole t h).1⟩
 
--- 待证 §§14–18　系统的分部｜可检验保持内容的条件。为何思想的自我规定恰要求逻辑、自然和精神三部，仍须解释。
+/-- §§28–29, GW 20, 70–71. The omitted determination spells out Hegel's characterization of the
+predicate as limited even in relation to the wealth of the representation. The claim concerns
+the use of each predicate by itself. -/
+theorem theLimitedContentOfAPredicate :
+    ∀ (S P D : Type) (finitePredicate exhausts : P → S → Prop) (inRepresentation : S → D → Prop)
+      (expresses : P → D → Prop), (∀ (p : P) (s : S), (finitePredicate p s) → (∃ (d : D),
+      (inRepresentation s d) ∧ ¬expresses p d)) → (∀ (p : P) (s : S), (exhausts p s) → (∀ (d : D),
+      (inRepresentation s d) → (expresses p d))) → (∀ (p : P) (s : S), (finitePredicate p s) →
+      ¬exhausts p s) := by
+  intro S P D finitePredicate exhausts inRepresentation expresses limited complete p s pred all
+  obtain ⟨d,present,missing⟩ := limited p s pred
+  exact missing (complete p s all d present)
 
-/-! ### 第一部　逻辑学 -/
+/-- §§38–39, GW 20, 75–77. Hegel distinguishes a great multitude of similar perceptions from
+universality and an observed succession from a necessary connection. The conclusion concerns the
+proposed derivation of the form of a law from such perception alone. -/
+theorem repeatedPerceptionsAndNecessity :
+    ∀ (P : Type) (manyAlike observedSequence warrantsUniversality warrantsNecessity warrantsLaw :
+      P → Prop), (∀ (p : P), (manyAlike p) → ¬warrantsUniversality p) → (∀ (p : P),
+      (observedSequence p) → ¬warrantsNecessity p) → (∀ (p : P), (warrantsLaw p) →
+      (warrantsUniversality p) ∧ (warrantsNecessity p)) → (∀ (p : P), (manyAlike p) ∨
+      (observedSequence p) → ¬warrantsLaw p) := by
+  intro P manyAlike observedSequence warrantsUniversality warrantsNecessity warrantsLaw multitude succession needs p basis law
+  obtain ⟨all,necessary⟩ := needs p law
+  rcases basis with alike | order
+  · exact multitude p alike all
+  · exact succession p order necessary
 
--- §§26–36　旧形而上学｜把一个谓词当作全部规定时，另有差异的两对象若共享此谓词，用它无法恢复其分别。
-theorem onePredicateInsufficient (test : X → Bool) {x y : X}
-    (distinct : x ≠ y) (same : test x = test y) :
-    ¬ ∃ decode : Bool → X, ∀ z, decode (test z) = z := by
-  rintro ⟨read, h⟩
-  exact distinct (firstLegFaithful (f := test) (g := id) (h := read) h same)
+/-- §§43–44, GW 20, 80–81. The condition on the use of categories is taken from §43. The
+exclusion of the absolute from what is given in perception is a separate premise stated in §44. -/
+theorem theLimitOfTheUseOfCategories :
+    ∀ (C O : Type) (category : C → Prop) (determines raisesToExperience : C → O → Prop)
+      (givenInPerception : O → Prop) (absolute : O), (∀ (c : C) (x : O), (category c) →
+      (determines c x) → (givenInPerception x)) → (∀ (c : C) (x : O), (category c) →
+      (givenInPerception x) → (determines c x) → (raisesToExperience c x)) → ¬givenInPerception
+      absolute → (∀ (c : C), (category c) → (∀ (x : O), (determines c x) → (raisesToExperience c
+      x)) ∧ ¬determines c absolute) := by
+  intro C O category determines raisesToExperience givenInPerception absolute requires objective absent c cat
+  exact ⟨fun x h => objective c x cat (requires c x cat h) h,fun h => absent (requires c absolute cat h)⟩
 
--- §§37–40　经验论｜在已观察范围内任意多次相符，只要还有未观察的对象，便有一个在已观察范围成立、在全域失败的谓词。
-theorem empiricalLimit {seen domain : X → Prop} {x : X}
-    (inDomain : domain x) (unseen : ¬ seen x) :
-    ¬ ∀ p : X → Prop, (∀ y, domain y → seen y → p y) → Requires domain p :=
-  fun all => unseen ((inductionCriterion seen domain).mp all x inDomain)
+/-- §§65–66, GW 20, 106–108. The central point of §66 is the production of this immediacy by the
+mediated activity. The mediation concerns the knowledge now at hand. Both the activity and the
+dependence on it are required. -/
+theorem immediacyAsTheResultOfMediation :
+    ∀ (K A : Type) (readilyPresent acquiredThroughMediation : K → Prop) (resultsFrom : K → A →
+      Prop) (mediatedActivity : A → Prop), (∀ (k : K) (a : A), (resultsFrom k a) →
+      (mediatedActivity a) → (acquiredThroughMediation k)) → (∀ (k : K), (readilyPresent k) → (∃
+      (a : A), (resultsFrom k a) ∧ (mediatedActivity a)) → (readilyPresent k) ∧
+      (acquiredThroughMediation k) ∧ ¬(∀ (x : K), (readilyPresent x) → ¬acquiredThroughMediation
+      x)) := by
+  intro K A readilyPresent acquiredThroughMediation resultsFrom mediatedActivity production k present history
+  obtain ⟨a,result,activity⟩ := history
+  have mediated := production k a result activity
+  exact ⟨present,mediated,fun excludes => excludes k present mediated⟩
 
--- §§41–44　批判哲学｜抽去一切意识规定得到空内容，所有如此处理的对象在这一描述下相同。
-theorem abstraction {content : X → I → Prop}
-    (strip : ∀ x, EmptyContent (content x)) (x y : X) :
-    SameContent (content x) (content y) := (noCriterion (strip x) (strip y)).1
+/-- §§89–90, GW 20, 128–130. The last condition is attached to the same determination. Hegel
+specifies the moment of reflection in moving from determinate being to a determinate entity. -/
+theorem theQualityOfDeterminateBeing :
+    ∀ (X D : Type) (determinateBeing something : X → Prop) (hasImmediateDetermination quality
+      reflectedIn : X → D → Prop), (∀ (x : X), (determinateBeing x) → (∃ (d : D),
+      (hasImmediateDetermination x d))) → (∀ (x : X) (d : D), (hasImmediateDetermination x d) →
+      (quality x d)) → (∀ (x : X) (d : D), (determinateBeing x) → (quality x d) → (reflectedIn x
+      d) → (something x)) → (∀ (x : X), (determinateBeing x) → (∃ (d : D),
+      (hasImmediateDetermination x d) ∧ (quality x d) ∧ ((reflectedIn x d) → (something x)))) := by
+  intro X D determinateBeing something hasImmediateDetermination quality reflectedIn determined immediate reflected x h
+  obtain ⟨d,present⟩ := determined x h
+  have q := immediate x d present
+  exact ⟨d,present,q,reflected x d h q⟩
 
-/-- 直接把握指当前无须重作推导。曾经由复杂推导获得是另一个谓词。 -/
--- §§61–78　直接知识｜只要有一个经学习而能直接把握的内容，将直接性与一切中介排斥的主张就失败。
-theorem acquiredImmediacy {immediate learned : X → Prop}
-    (familiar : ∃ x, immediate x ∧ learned x) : ¬ Excludes immediate learned := by
-  obtain ⟨x, now, once⟩ := familiar
-  exact fun excludes => excludes x now once
+/-- §100, GW 20, 136. The claim concerns the exclusive treatment of quantity leading to the
+antinomy of divisibility in §100, remark 2. No mathematical theory of divisibility is assumed. -/
+theorem theOneSidedDivisionOfSpaceAndTime :
+    ∀ (Q : Type) (continuous discrete plurality commonUnit takenAsContinuousOnly
+      takenAsDiscreteOnly adequate : Q → Prop), (∀ (q : Q), (continuous q) → (plurality q)) → (∀
+      (q : Q), (plurality q) → (discrete q)) → (∀ (q : Q), (discrete q) → (commonUnit q)) → (∀ (q
+      : Q), (commonUnit q) → (continuous q)) → (∀ (q : Q), (adequate q) → (takenAsContinuousOnly
+      q) → (continuous q) ∧ ¬discrete q) → (∀ (q : Q), (adequate q) → (takenAsDiscreteOnly q) →
+      (discrete q) ∧ ¬continuous q) → (∀ (q : Q), (takenAsContinuousOnly q) ∨ (takenAsDiscreteOnly
+      q) → ¬adequate q) := by
+  intro Q continuous discrete plurality commonUnit takenAsContinuousOnly takenAsDiscreteOnly adequate many separate unit continuity left right q h full
+  have both : continuous q ↔ discrete q := ⟨fun c => separate q (many q c),fun d => continuity q (unit q d)⟩
+  rcases h with c | d
+  · obtain ⟨hc,hd⟩ := left q full c
+    exact hd (both.mp hc)
+  · obtain ⟨hd,hc⟩ := right q full d
+    exact hc (both.mpr hd)
 
--- 待证 §§79–83　逻辑的三个方面｜知性、辩证和思辨是每一逻辑内容的三个方面。下面检验规定的转换，未证明其自我扬弃。
+/-- §§107–109, GW 20, 141. The second premise reads the initial sense of the measureless in
+§109. A change of quality is required in addition to a change of magnitude. The text supplies no
+general numerical boundary. -/
+theorem quantitativeAlterationAsAChangeOfQuality :
+    ∀ (X Q M : Type) (quality : X → Q) (magnitude : X → M) (underRule : X → Prop) (boundQuality :
+      Q) (beyondMeasure : X → X → Prop), (∀ (x : X), (underRule x) → (quality x) = boundQuality) →
+      (∀ (x y : X), (underRule x) → (magnitude x) ≠ (magnitude y) → ¬underRule y → (beyondMeasure
+      x y)) → (∀ (x y : X), (underRule x) → (magnitude x) ≠ (magnitude y) → (quality x) ≠ (quality
+      y) → ¬underRule y ∧ (beyondMeasure x y)) := by
+  intro X Q M quality magnitude underRule boundQuality beyondMeasure attached beyond x y hx quantity different
+  have outside : ¬underRule y := fun hy => different ((attached x hx).trans (attached y hy).symm)
+  exact ⟨outside,beyond x y hx quantity outside⟩
 
--- §§86–90　有、无与变｜若有和无分别不含规定，则借助任何一项内容规定也区分不了它们。
-theorem pureBeginning {being nothing : I → Prop}
-    (b : EmptyContent being) (n : EmptyContent nothing) :
-    ¬ Difference being nothing ∧ ¬ Difference nothing being :=
-  ⟨(noCriterion b n).2, (noCriterion n b).2⟩
+/-- §§119–121, GW 20, 149–152. The existential dependencies concern opposed terms, whereas
+exclusion concerns a determination at one position. In §§120–121 the treatment of the two as
+self-subsistent gives way to ground as the unity of identity and difference. -/
+theorem eachOppositeHasItsOwnOther :
+    ∀ (X : Type) (positive negative : X → Prop) (opposed : X → X → Prop), (∀ (x : X), (positive x)
+      → ¬negative x) → (∀ (x : X), (positive x) → (∃ (y : X), (opposed x y) ∧ (negative y))) → (∀
+      (y : X), (negative y) → (∃ (x : X), (opposed x y) ∧ (positive x))) → ((∃ (x : X), (positive
+      x)) ↔ (∃ (y : X), (negative y))) ∧ (∀ (x : X), (positive x) → (∃ (y : X), (opposed x y) ∧
+      (negative y) ∧ x ≠ y)) := by
+  intro X positive negative opposed excludes needsNegative needsPositive
+  constructor
+  · constructor
+    · rintro ⟨x,h⟩
+      obtain ⟨y,_,n⟩ := needsNegative x h
+      exact ⟨y,n⟩
+    · rintro ⟨y,h⟩
+      obtain ⟨x,_,p⟩ := needsPositive y h
+      exact ⟨x,p⟩
+  · intro x p
+    obtain ⟨y,r,n⟩ := needsNegative x p
+    exact ⟨y,r,n,fun e => excludes x p (e.symm ▸ n)⟩
 
--- §§91–100　某物与他物、诸一｜按相异定义为他者，同一对诸一互为他者。计量中同为一个单位这一点不消除相异。
-theorem relatedOnes (u : I) {n : Nat} {a b : Fin n} (ne : a ≠ b) :
-    Limit (fun i => i ≠ a) b a ∧ Copies u n a = Copies u n b := by
-  have h := manyOnes u ne
-  exact ⟨(otherOfOther h.1).1, h.2⟩
+/-- §§134–136, GW 20, 159–161. The premise takes the plurality of distinct parts in §135
+seriously. The conclusion concerns something as a part, leaving open its subsistence when
+considered separately as a whole. -/
+theorem thePartsInTheirRelationToOneAnother :
+    ∀ (X : Type) (whole : X → Prop) (partOf joins : X → X → Prop), (∀ (p w : X), (partOf p w) →
+      (whole w)) → (∀ (p w : X), (partOf p w) → (∃ (q : X), (partOf q w) ∧ p ≠ q ∧ (joins p q))) →
+      (∀ (p : X), (∃ (w : X), (partOf p w)) → (∃ (q w : X), (whole w) ∧ (partOf p w) ∧ (partOf q
+      w) ∧ p ≠ q ∧ (joins p q))) ∧ (∀ (p : X), (∀ (q : X), ¬joins p q) → ¬(∃ (w : X), (partOf p
+      w))) := by
+  intro X whole partOf joins total related
+  constructor
+  · rintro p ⟨w,h⟩
+    obtain ⟨q,k,d,j⟩ := related p w h
+    exact ⟨q,w,total p w h,h,k,d,j⟩
+  · rintro p alone ⟨w,h⟩
+    obtain ⟨q,_,_,j⟩ := related p w h
+    exact alone q j
 
-/-- 整数阈值只是 §§107–109 的一种实例，前两单位仍在原尺度之内，
-下一单位越界，且越界之后又落在一个有自己上限的尺度之内。 -/
-def Band (lo hi x : Nat) := lo ≤ x ∧ x < hi
+/-- §§136–142, GW 20, 160–164. The equality of content is the step from §§137–138 to §139.
+Manifestation concerns the developed relation. In §140 the corresponding outward existence in
+the human example is action. -/
+theorem theManifestationOfForce :
+    ∀ (F E C : Type) (actualForce returns : F → Prop) (manifestation : E → F → Prop) (inner : F →
+      C → Prop) (outer : E → C → Prop), (∀ (f : F), (actualForce f) → (∃ (e : E), (manifestation e
+      f))) → (∀ (f : F) (e : E), (manifestation e f) → (returns f)) → (∀ (f : F) (e : E),
+      (manifestation e f) → (∀ (c : C), (inner f c) ↔ (outer e c))) → (∀ (f : F), (actualForce f)
+      → (returns f) ∧ (∃ (e : E), (manifestation e f) ∧ (∀ (c : C), (inner f c) ↔ (outer e c)))) ∧
+      (∀ (f : F) (c : C), (actualForce f) → (inner f c) → (∃ (e : E), (manifestation e f) ∧ (outer
+      e c))) := by
+  intro F E C actualForce returns manifestation inner outer expressed mediation content
+  constructor
+  · intro f a
+    obtain ⟨e,m⟩ := expressed f a
+    exact ⟨mediation f e m,e,m,content f e m⟩
+  · intro f c a h
+    obtain ⟨e,m⟩ := expressed f a
+    exact ⟨e,m,(content f e m c).mp h⟩
 
--- §§102–109　量、数与尺度｜对任意起点，构造量增加而质仍保存的一步，再构造使其落入另一尺度的一步。
-theorem twoMeasures (n : Nat) :
-    Band n (n+2) n ∧ Band n (n+2) (n+1) ∧
-    Knot (Band n (n+2)) (n+1) ∧ Band (n+2) (n+4) (n+2) := by
-  unfold Knot Limit Band
-  omega
+/-- §§146–149, GW 20, 166–169. The first premise takes activity to be actual given the complete
+conditions in the necessity described in §§147–148. This is stronger than the availability of
+isolated materials. The thing as initially internal is itself presupposed. -/
+theorem theUseOfTheConditionsGivesTheThingExistence :
+    ∀ (X C A : Type) (condition : C → X → Prop) (available : C → Prop) (atWork : A → X → Prop)
+      (usesUp : A → C → Prop) (realized : X → Prop), (∀ (x : X), (∀ (c : C), (condition c x) →
+      (available c)) → (∃ (a : A), (atWork a x))) → (∀ (x : X) (a : A), (atWork a x) → (∀ (c : C),
+      (condition c x) → (usesUp a c))) → (∀ (x : X) (a : A), (atWork a x) → (∀ (c : C), (condition
+      c x) → (usesUp a c)) → (realized x)) → (∀ (x : X), (∀ (c : C), (condition c x) → (available
+      c)) → (∃ (a : A), (atWork a x) ∧ (∀ (c : C), (condition c x) → (usesUp a c))) ∧ (realized
+      x)) := by
+  intro X C A condition available atWork usesUp realized activity use external x all
+  obtain ⟨a,h⟩ := activity x all
+  have material := use x a h
+  exact ⟨⟨a,h,material⟩,external x a h material⟩
 
--- §§115–122　同一、差异与对立｜把正反两项的互为条件写成同处共现，同时要求二者相斥，就无法保留任何一方的实例。
-theorem clashOfReadings {p q : X → Prop} (pq : Requires p q) (qp : Requires q p)
-    (apart : Excludes p q) : ¬ ∃ x, p x ∨ q x := by
-  obtain ⟨np, nq⟩ := neitherIsolated pq qp apart
-  rintro ⟨x, left | right⟩
-  · exact np x left
-  · exact nq x right
+/-- §§153–156, GW 20, 170–174. The premise connecting activity to reaction concerns the specific
+account in §154. Both determinations apply in different respects in this interaction. -/
+theorem reactingAsSubstance :
+    ∀ (S : Type) (substance active passive : S → Prop) (actsOn reactsTo : S → S → Prop), (∀ (a b :
+      S), (actsOn a b) → (passive b)) → (∀ (b : S), (substance b) → (active b)) → (∀ (a b : S),
+      (actsOn a b) → (active b) → (reactsTo b a)) → (∀ (a b : S), (reactsTo b a) → (actsOn b a)) →
+      (∀ (a b : S), (substance a) → (substance b) → (actsOn a b) → (passive b) ∧ (active b) ∧
+      (reactsTo b a) ∧ (passive a) ∧ (active a)) := by
+  intro S substance active passive actsOn reactsTo suffers acts reaction responds a b sa sb h
+  have ab := acts b sb
+  have back := reaction a b h ab
+  exact ⟨suffers a b h,ab,back,suffers b a (responds a b back),acts a sa⟩
 
--- §§123–135　物、现象与部分｜若部分的条件由其在整体中的作用规定，完全移出这一关联便不再有据此意义成立的部分。
-theorem partNeedsWhole {part : X → Prop} {whole : A → Prop}
-    {inWhole : X → A → Prop} (depends : ∀ x, part x → ∃ a, whole a ∧ inWhole x a)
-    {x : X} (detached : ∀ a, whole a → ¬ inWhole x a) : ¬ part x := by
-  intro h
-  obtain ⟨a, present, member⟩ := depends x h
-  exact detached a present member
-
--- §§136–142　力、内外与现实性｜若内在与外在的内容逐项对应，同一外部表现就排除内部还藏有一项可区分的规定。
-theorem outsideDeterminesInside {inside outside : X → I → Prop}
-    (equiv : ∀ x, SameContent (inside x) (outside x))
-    {x y : X} (same : SameContent (outside x) (outside y)) :
-    SameContent (inside x) (inside y) :=
-  fun i => (equiv x i).trans ((same i).trans (equiv y i).symm)
-
--- §§146–149　条件、事情与活动｜具足条件与活动相联才取得结果。用同一条件规律将行动的可能范围从一个场合移到另一个。
-theorem conditionsAndActivity {n : I → Prop} {p : X → I → Prop}
-    {available result : X → Prop} {act : X → X → Prop}
-    (law : ConditionLaw n p available) (canAct : Enabled act available)
-    (effect : Carries act available result) {x y : X}
-    (ready : Complete n p x) (alike : SameRelevant n p x y) :
-    ∃ z, act y z ∧ result z := by
-  have hy := (realPossibility law x).mp ready y alike
-  obtain ⟨z, a⟩ := canAct y hy
-  exact ⟨z, a, effect y z hy a⟩
-
--- §§150–158　因果与交互作用｜当每次作用都受到原受作用者的反作用时，凡有作用的项也都处于受作用者位置。
-theorem agentAlsoPatient {r : X → X → Prop} (react : ∀ x y, r x y → r y x)
-    {x : X} (active : ∃ y, r x y) : (∃ y, r y x) ∧ Through r r x x := by
-  obtain ⟨y, xy⟩ := active
-  have yx := react x y xy
-  exact ⟨⟨y, yx⟩, (reciprocal xy yx).1⟩
-
--- 待证 §§158–163　概念｜作用位置可以交换。必然性的真理是自由，仍需说明主体如何在区分中保持自身。
-
--- §§163–180　概念与判断｜划分穷尽且互斥时，个体同时属于共同的属与唯一的种。排除其余种所需的是穷尽性。
+-- §§177、191. 属的诸种穷尽时，逐一排除其他各项可以定出所余的一种。
 theorem judgmentByKind {g : X → Prop} {k : S → X → Prop} (d : Division g k)
     {s : S} {x : X} (gx : g x) (other : ∀ t, t ≠ s → ¬ k t x)
     [DecidableEq S] : k s x := by
   exact (disjunctive d gx other (d.within s)).1
 
-/-- 另见本项目 HegelSyllogism 的 §§183–185。此处向后追问三个格中
-前提相互依赖时，一条边是否能成为另外两条边的中介。
-f、g、h 是各项之间的确定对应，不把一般谓词蕴涵擅自倒转。 -/
-def Onto (f : A → B) := ∀ b, ∃ a, f a = b
+namespace ThroughTheSystem
 
--- §§183–189　三格的循环｜若从第一项出发能返回，且每个第二项都来自第一项，从第二项出发也能返回。
-theorem rotateMiddle {f : A → B} {g : B → C} {h : C → A}
-    (back : Returns f g h) (cover : Onto f) : Returns g h f := by
-  intro b
-  obtain ⟨a, rfl⟩ := cover b
-  exact congrArg f (back a)
+/-- §189. Each link is named for the pair of determinations it connects.
+The orientation of a sentence is not recorded in the name of a link. -/
+inductive ConceptLink where
+  | EB
+  | BA
+  | EA
 
--- §§189–190　中介的完整性｜只要有第二项不在第一步的值域内，从这一项出发的循环就不可能返回。
-theorem unmediatedTerm {f : A → B} {g : B → C} {h : C → A}
-    {b : B} (omitted : ∀ a, f a ≠ b) : ¬ Returns g h f :=
-  fun back => omitted (h (g b)) (back b)
+/-- The three forms in §§183, 186 and 187. -/
+inductive MediatingFigure where
+  | EBA
+  | AEB
+  | BAE
 
--- §§190–191　全体性与必然推论｜要按各个种检查全属的性质，分类须覆盖全属。只考察每个种中的一部分还要分别检验覆盖范围。
-theorem evidenceByKind {g : X → Prop} {k : S → X → Prop} (d : Division g k)
-    (seen : X → Prop) :
-    (∀ p : X → Prop, (∀ x, g x → seen x → p x) → Requires g p) ↔
-     ∀ s, Requires (k s) seen := (inductionCriterion seen g).trans (byDivision d seen)
+def firstPremise : MediatingFigure → ConceptLink
+  | .EBA => .EB
+  | .AEB => .EA
+  | .BAE => .BA
 
--- 待证 §§192–194　客体｜格的循环依赖已有的对应，不能从中读出概念向客体的实现。
--- §§195–199　机械性｜各项通过同一中心联结时，若关系可逆，就能经中心从任一项到另一项。
-theorem commonCenter {r : X → X → Prop} {c : X}
-    (center : ∀ x, r x c) (back : ∀ x y, r x y → r y x) (x y : X) :
-    Through r r x y := ⟨c, center x, back y c (center y)⟩
+def secondPremise : MediatingFigure → ConceptLink
+  | .EBA => .BA
+  | .AEB => .EB
+  | .BAE => .EA
 
--- §§200–203　化学性｜对立项经中和失去原差异，再分化到原差异时两段过程各自都无法保持相应输入状态。
-theorem chemicalAlternation {join split : X → X → Prop} {tense : X → Prop}
-    {x y z : X} (first : join x y) (next : split y z)
-    (left : tense x) (middle : ¬ tense y) (right : tense z) :
-    ¬ Carries join tense tense ∧ ¬ Carries split (fun w => ¬ tense w) (fun w => ¬ tense w) :=
-  ⟨neutralization left first middle, neutralization middle next (fun no => no right)⟩
+def mediatedLink : MediatingFigure → ConceptLink
+  | .EBA => .EA
+  | .AEB => .BA
+  | .BAE => .EB
 
--- §§204–212　有限目的性｜前一目的的实现成为后一过程的条件时，合成两次手段活动可达后一目的。
-theorem productBecomesMeans {r s t u : X → X → Prop} {p m q n goal : X → Prop}
-    (one : Means r s p m q) (two : Means t u q n goal) {x : X} (hx : p x) :
-    ∃ y, Through (Through r s) (Through t u) x y ∧ goal y := by
-  obtain ⟨z, a, hz⟩ := realized one hx
-  obtain ⟨y, b, hy⟩ := realized two hz
-  exact ⟨y, ⟨z, a, b⟩, hy⟩
+end ThroughTheSystem
 
--- §§213–222　理念与生命｜使生命自身既为前提又为产品，借两轮中介重建能作起点的个体状态。
-theorem lifeCycle {r s : X → X → Prop} {life organ : X → Prop}
-    (self : Means r s life organ life) {x : X} (alive : life x) :
-    ∃ y, Through (Through r s) (Through r s) x y ∧ life y :=
-  productBecomesMeans self self alive
+open ThroughTheSystem
 
--- §§223–235　认识与意愿｜认识准确时，按目的检验已知规定与检验现实规定，对每个对象给出相同判断。
-theorem thoughtAndAct {known actual : X → I → Prop}
-    (faithful : Accurate known actual) (endSpec : I → Prop) (x : X) :
-    Complete endSpec known x ↔ Complete endSpec actual x :=
-  ⟨fun all i hi => (faithful x i).mp (all i hi),
-   fun all i hi => (faithful x i).mpr (all i hi)⟩
+/-- §§183, 185–189, GW 20, 193–198. In E–B–A the link E–B is mediated in the third figure and
+B–A in the second. The connection between two determinations is recorded without the order of
+predication. The other figures have the corresponding dependencies. -/
+theorem premiseMediationByAnotherFigure :
+    ∀ (f g : MediatingFigure), ((mediatedLink g) = (firstPremise f) ∨ (mediatedLink g) =
+      (secondPremise f)) ↔ g ≠ f := by
+  intro f g
+  cases f <;> cases g <;> simp [mediatedLink,firstPremise,secondPremise]
 
--- 待证 §§236–244　绝对理念与自然｜目的判断的一致还没有解释自思的理念如何决意把自身作为自然自由放出。
+/-- §§183, 186–189, GW 20, 193, 195–198. E–B–A connects E with A, A–E–B connects A with B and
+B–A–E connects B with E. Each of the three pairs occurs as the mediated link of just one
+figure in this enumeration. -/
+theorem identifyingTheMediatingFigure :
+    ∀ (f g : MediatingFigure), (mediatedLink f) = (mediatedLink g) → f = g := by
+  intro f g
+  cases f <;> cases g <;> simp [mediatedLink]
 
-/-! ### 第二部　自然哲学
+/-- §§189–190, GW 20, 197–199. The premise concerns allness as described in §190. An empirical
+warrant is supposed to rest on individual findings. The instances Hegel singles out are the
+mortality of Gaius and the conductivity of copper. -/
+theorem whatAnEmpiricalMajorPremisePresupposes :
+    ∀ (X : Type) (kind ascertained : X → Prop) (warrantedMajor : Prop), (warrantedMajor → (∀ (a :
+      X), (kind a) → (ascertained a))) → (∀ (x : X), (kind x) → (warrantedMajor → (ascertained x))
+      ∧ (¬ascertained x → ¬warrantedMajor)) := by
+  intro X kind ascertained warrantedMajor every x instanceOfKind
+  have already := fun h => every h x instanceOfKind
+  exact ⟨already,fun unknown h => unknown (already h)⟩
 
-§249 区分理念中诸阶段的次序与自然的生成。数值模型只检验原文用到的比例
-关系。时间、长度、重量、体积均取同一单位下的整数读数，排除以零为分母的读法。
-各项物理关系作为文本中给出的前提进入，不由思辨次序推导。 -/
+/-- §§197–198, GW 20, 206–207. The first mediation is stated in §197. In §198 Hegel gives both
+the separating and the unifying aspect of the other two. The variables range over the three
+determinations in absolute mechanism. The first argument is the middle. -/
+theorem theThreeMiddlesOfAbsoluteMechanism :
+    ∀ (O : Type) (central dependent universalGravity : O → Prop) (divides relates mediates : O → O
+      → O → Prop) (absolute relative objects : O), (central absolute) → (universalGravity
+      absolute) → (central relative) → (dependent relative) → (dependent objects) → (∀ (a r o :
+      O), (central a) → (central r) → (dependent r) → (dependent o) → (mediates r a o)) → (∀ (a r
+      o : O), (central a) → (central r) → (dependent o) → (divides o a r) ∧ (relates o a r)) → (∀
+      (a r o : O), (universalGravity a) → (central r) → (dependent o) → (divides a r o) ∧ (relates
+      a r o)) → (∀ (m x y : O), (divides m x y) → (relates m x y) → (mediates m x y)) → (mediates
+      relative absolute objects) ∧ (mediates objects absolute relative) ∧ (mediates absolute
+      relative objects) := by
+  intro O central dependent universalGravity divides relates mediates absolute relative objects center gravity rel depRel depObj first second third middle
+  obtain ⟨d₁,r₁⟩ := second absolute relative objects center rel depObj
+  obtain ⟨d₂,r₂⟩ := third absolute relative objects gravity rel depObj
+  exact ⟨first absolute relative objects center rel depRel depObj,middle objects absolute relative d₁ r₁,middle absolute relative objects d₂ r₂⟩
 
--- §§245–252　自然的阶段｜概念次序可以有相继的阶段，而自然中的生成关系没有相应的一条边。两关系须分别规定。
-theorem logicalOrderWithoutProduction :
-    ∃ order birth : Nat → Nat → Prop, order 0 1 ∧ order 1 2 ∧
-      Through order order 0 2 ∧ ¬ birth 0 1 :=
-  ⟨fun a b => a < b, fun a b => a = b, by decide, by decide,
-    ⟨1, by decide, by decide⟩, by decide⟩
+/-- §§200–203, GW 20, 207–208. The second premise expresses what it takes for a process to
+separate the neutral product. Hegel stresses the externality of the two processes to each other
+in §§202–203. -/
+theorem separationIsExternalToNeutralization :
+    ∀ (P O : Type) (neutralizes separates containsPrincipleOfSeparation : P → O → Prop) (neutral :
+      O → Prop), (∀ (p : P) (x : O), (neutralizes p x) → (neutral x) ∧
+      ¬containsPrincipleOfSeparation p x) → (∀ (q : P) (x : O), (separates q x) →
+      (containsPrincipleOfSeparation q x)) → (∀ (p q : P) (x : O), (neutralizes p x) → (separates
+      q x) → (neutral x) ∧ p ≠ q) := by
+  intro P O neutralizes separates containsPrincipleOfSeparation neutral product division p q x h k
+  obtain ⟨n,absent⟩ := product p x h
+  have present := division q x k
+  exact ⟨n,fun e => absent (e.symm ▸ present)⟩
 
-def Moves (position : A → B) := ∃ t u, t ≠ u ∧ position t ≠ position u
+/-- §§209–212, GW 20, 213–214. In §211 Hegel traces the continuing series of ends. The last
+premise introduces his reading of it in §212. The object counts as merely ideal insofar as it
+figures only as means or material. -/
+theorem aRealizedFiniteEndIsAvailableForOtherEnds :
+    ∀ (P O : Type) (finite : P → Prop) (realizedIn externallyFormed : P → O → Prop) (meansFor
+      materialFor : O → P → Prop) (merelyIdeal : O → Prop), (∀ (p : P) (x : O), (finite p) →
+      (realizedIn p x) → (externallyFormed p x)) → (∀ (p : P) (x : O), (externallyFormed p x) → (∃
+      (q : P), p ≠ q ∧ ((meansFor x q) ∨ (materialFor x q)))) → (∀ (x : O) (q : P), ((meansFor x
+      q) ∨ (materialFor x q)) → (merelyIdeal x)) → (∀ (p : P) (x : O), (finite p) → (realizedIn p
+      x) → (∃ (q : P), p ≠ q ∧ ((meansFor x q) ∨ (materialFor x q)) ∧ (merelyIdeal x))) := by
+  intro P O finite realizedIn externallyFormed meansFor materialFor merelyIdeal external available ideal p x f h
+  obtain ⟨q,distinct,roles⟩ := available p x (external p x f h)
+  exact ⟨q,distinct,roles,ideal x q roles⟩
 
--- §§254–261　空间、时间、地点与运动｜同一轨迹的两次定位若不同，既能分出两个时刻，也能排除一个对所有时刻不变的地点。
-theorem changingPlace {atTime : A → B} {t u : A} (different : atTime t ≠ atTime u) :
-    Moves atTime ∧ ¬ ∃ p, ∀ v, atTime v = p := by
-  refine ⟨⟨t, u, fun eq => different (congrArg atTime eq), different⟩, ?_⟩
-  rintro ⟨p, fixed⟩
-  exact different ((fixed t).trans (fixed u).symm)
+/-- §§216–222, GW 20, 219–221. The last premise follows §218 on the unity of the members'
+activities. Reproduction here means self-maintenance in the first process. The generation of a
+living individual belongs to the process of the genus in §221. -/
+theorem theLivingSubjectReproducesItself :
+    ∀ (L M A : Type) (living : L → Prop) (memberOf : M → L → Prop) (performs : M → A → Prop)
+      (belongsTo : A → L → Prop) (reproduces : L → L → Prop), (∀ (s : L), (living s) → (∃ (m : M)
+      (a : A), (memberOf m s) ∧ (performs m a))) → (∀ (m : M) (a : A) (s : L), (memberOf m s) →
+      (performs m a) → (belongsTo a s)) → (∀ (s : L), (living s) → (∀ (m : M) (a : A), (memberOf m
+      s) → (performs m a) → (belongsTo a s)) → (reproduces s s)) → (∀ (s : L), (living s) → (∃ (m
+      : M) (a : A), (memberOf m s) ∧ (performs m a) ∧ (belongsTo a s)) ∧ (reproduces s s)) := by
+  intro L M A living memberOf performs belongsTo reproduces activity belongs unity s h
+  obtain ⟨m,a,part,does⟩ := activity s h
+  exact ⟨⟨m,a,part,does,belongs m a s part does⟩,unity s h (fun u v hu hv => belongs u v s hu hv)⟩
 
--- §§263–266　有限力学｜在同一速率下，两物体运动量之和等于合并质量的运动量。此处采用质量乘速率的标量式。
-theorem sharedMotion (a b v : Nat) : a*v + b*v = (a+b)*v :=
-  (Nat.add_mul a b v).symm
+/-- §§223–225, 233–235, GW 20, 221–223, 227–228. The transition in §234 concerns the activity
+through which the opposition itself falls away. The endlessly renewed ought describes the finite
+stance from which this account departs. -/
+theorem theGoodAndThePresuppositionOfKnowing :
+    ∀ (A : Type) (realizesGood overcomesSubjectivity recallsObjectiveTruth practical
+      theoreticalMoment unity : A → Prop), (∀ (a : A), (realizesGood a) → (practical a) ∧
+      (overcomesSubjectivity a)) → (∀ (a : A), (overcomesSubjectivity a) → (recallsObjectiveTruth
+      a)) → (∀ (a : A), (recallsObjectiveTruth a) → (theoreticalMoment a)) → (∀ (a : A),
+      (practical a) → (theoreticalMoment a) → (unity a)) → (∀ (a : A), (realizesGood a) →
+      (practical a) ∧ (theoreticalMoment a) ∧ (unity a)) := by
+  intro A realizesGood overcomesSubjectivity recallsObjectiveTruth practical theoreticalMoment unity act returnTo know together a h
+  obtain ⟨p,o⟩ := act a h
+  have t := know a (returnTo a o)
+  exact ⟨p,t,together a p t⟩
+
+/-- §§247–249, GW 20, 237–239. The domain is the bearer of development in nature. The third
+premise spells out the force of merely inward. Section 249 places the necessary sequence of the
+stages in the idea, then limits the scope of existing metamorphosis. -/
+theorem developmentAndExistingMetamorphosis :
+    ∀ (X : Type) (metamorphosis developmentOfConcept merelyInward existingAsSuch livingIndividual
+      : X → Prop), (∀ (x : X), (metamorphosis x) → (developmentOfConcept x)) → (∀ (x : X),
+      (developmentOfConcept x) → (merelyInward x) ∨ (livingIndividual x)) → (∀ (x : X),
+      (merelyInward x) → ¬existingAsSuch x) → (∀ (x : X), (metamorphosis x) → (existingAsSuch x) →
+      (livingIndividual x)) := by
+  intro X metamorphosis developmentOfConcept merelyInward existingAsSuch livingIndividual development forms inward x change existsAsSuch
+  rcases forms x (development x change) with hidden | alive
+  · exact False.elim (inward x hidden existsAsSuch)
+  · exact alive
+
+/-- §§258–261, GW 20, 247, 249, 251–252. The second premise is the passage from one place to
+another in §261. The formula concerns place within Hegel's conceptual development and supplies
+no kinematical law of a moving body. -/
+theorem thePlaceAsASpatialNow :
+    ∀ (P : Type) (place spatialNow vanishes : P → Prop) (renewedAt motion : P → P → Prop), (∀ (p :
+      P), (place p) → (spatialNow p)) → (∀ (p : P), (spatialNow p) → (vanishes p) ∧ (∃ (q : P),
+      (place q) ∧ p ≠ q ∧ (renewedAt p q))) → (∀ (p q : P), (vanishes p) → (renewedAt p q) →
+      (motion p q)) → (∀ (p : P), (place p) → (∃ (q : P), p ≠ q ∧ (spatialNow q) ∧ (motion p q))) := by
+  intro P place spatialNow vanishes renewedAt motion temporal passes movement p h
+  obtain ⟨gone,q,there,diff,new⟩ := passes p (temporal p h)
+  exact ⟨q,diff,temporal q there,movement p q gone new⟩
+
+/-- §§263–265, GW 20, 256–258. The two grounds concern mass and bodily individuality
+respectively. The common motion here is the moment of communication of motion, with no
+assumption about velocities after impact. -/
+theorem communicationOfMotionAndResistance :
+    ∀ (B : Type) (individualBody : B → Prop) (inMovingContact onlyMassDifference momentaryWhole
+      commonMotion resists : B → B → Prop), (∀ (a b : B), (inMovingContact a b) →
+      (onlyMassDifference a b) ∧ (individualBody a) ∧ (individualBody b)) → (∀ (a b : B),
+      (inMovingContact a b) → (onlyMassDifference a b) → (momentaryWhole a b)) → (∀ (a b : B),
+      (momentaryWhole a b) → (commonMotion a b)) → (∀ (a b : B), (inMovingContact a b) →
+      (individualBody a) → (individualBody b) → (resists a b) ∧ (resists b a)) → (∀ (a b : B),
+      (inMovingContact a b) → (momentaryWhole a b) ∧ (commonMotion a b) ∧ (resists a b) ∧ (resists
+      b a)) := by
+  intro B individualBody inMovingContact onlyMassDifference momentaryWhole commonMotion resists bodies join share oppose a b h
+  obtain ⟨quantity,one,other⟩ := bodies a b h
+  have whole := join a b h quantity
+  exact ⟨whole,share a b whole,oppose a b h one other⟩
 
 def FallLaw (distance : Nat → Nat) (c : Nat) := ∀ t, distance t = c * (t*t)
 
@@ -897,7 +1090,7 @@ theorem fallScaling {d : Nat → Nat} {c : Nat} (law : FallLaw d c) (t k : Nat) 
   have square : t*k*(t*k) = t*t*(k*k) := (ratios t 0 k).2
   rw [square, Nat.mul_assoc c (t*t) (k*k)]
 
--- §§269–271　绝对力学｜在距离三次方与周期平方的比值固定时，距离乘 k²、周期乘 k³ 保持该关系。
+-- §270. 距离与周期分别乘 k² 和 k³ 时，两边同乘 k⁶。
 theorem orbitScaling (d t c k : Nat) (law : d*d*d = c*(t*t)) :
     (d*(k*k))*(d*(k*k))*(d*(k*k)) = c*((t*(k*k*k))*(t*(k*k*k))) := by
   calc
@@ -906,8 +1099,6 @@ theorem orbitScaling (d t c k : Nat) (law : d*d*d = c*(t*t)) :
     _ = _ := by
       rw [law]
       simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-
--- 待证 §§271–289　物理学的普遍个体性｜比例关系没有生成质化的物质，光、物理元素与气象过程如何组成同一自然个体仍待重构。
 
 /-- §293 的重量与体积比。用交叉乘积比较两个正体积的样本。 -/
 def EqualDensity (w v u z : Nat) := 0 < v ∧ 0 < z ∧ w*z = u*v
@@ -918,521 +1109,618 @@ theorem densityScaling (w : Nat) {v k : Nat} (hv : 0 < v) (hk : 0 < k) :
   refine ⟨hv, Nat.mul_pos hv hk, ?_⟩
   simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
 
--- §§294–303　凝聚与热｜按原文膨胀的描述，若重量为正且不变、体积增加，则原比重不能保持。
+-- §§293、303. 正重量保持不变而体积增加时，前后的比重不能相等。
 theorem expansionAltersDensity {w v z : Nat} (hw : 0 < w) (expand : v < z) :
     ¬ EqualDensity w v w z :=
   fun same => (Nat.ne_of_lt (Nat.mul_lt_mul_of_pos_left expand hw)) same.2.2.symm
 
--- 待证 §§300–325　声音、热、形态与电｜体积比的变化不能说明物体的振动及其向热的过渡，也没有从晶体形态推出电的差异。
+/-- §§202–203, 329, 335–337, GW 20, 208, 329–330, 342–345. The second premise specializes the
+account of self-renewal to the proposed endpoint. It addresses the finite particular process as
+such. Section 336 then reconsiders the whole process in which the presupposed conditions
+themselves become products. -/
+theorem theChemicalProcessAndSelfRenewal :
+    ∀ (P B : Type) (finiteChemical organic : P → Prop) (neutralProduct resumesIn : P → B → Prop),
+      (∀ (p : P), (finiteChemical p) → (∃ (b : B), (neutralProduct p b) ∧ ¬resumesIn p b)) → (∀ (p
+      : P), (organic p) → (∀ (b : B), (neutralProduct p b) → (resumesIn p b))) → (∀ (p : P),
+      (finiteChemical p) → ¬organic p) := by
+  intro P B finiteChemical organic neutralProduct resumesIn extinguished restores p h living
+  obtain ⟨b,n,cold⟩ := extinguished p h
+  exact cold (restores p living b n)
 
-/-- §328 明指 §200 以下。两次变化可以由不同条件促成。即使经历同类状态，
-也不预设它们返回数值上同一的物体。 -/
--- §§326–336　化合与分解｜中和再分化给出经中介的过程，且第一段无法把输入的差异原样传给中性产物。
-theorem physicalChemistry {join split : X → X → Prop} {tense : X → Prop}
-    {x y z : X} (a : join x y) (b : split y z)
-    (hx : tense x) (hy : ¬ tense y) (hz : tense z) :
-    Through join split x z ∧ ¬ Carries join tense tense :=
-  ⟨⟨y, a, b⟩, (chemicalAlternation a b hx hy hz).1⟩
+/-- §§337–342, GW 20, 344–347. Immediate shape refers to the geological organism in §338.
+Section 342 describes the powers of this nature as condition, stimulus and material of the
+living organism's process. -/
+theorem theEarthAsPresuppositionOfLivingActivity :
+    ∀ (X : Type) (living selfMediating immediateShape : X → Prop) (presupposes drawsMaterialFrom :
+      X → X → Prop) (earth subject : X), (immediateShape earth) → (living subject) → (∀ (x : X),
+      (living x) → (selfMediating x)) → (∀ (x : X), (immediateShape x) → ¬selfMediating x) → (∀ (s
+      : X), (living s) → (presupposes s earth) ∧ (drawsMaterialFrom s earth)) → (presupposes
+      subject earth) ∧ (drawsMaterialFrom subject earth) ∧ ¬living earth ∧ subject ≠ earth := by
+  intro X living selfMediating immediateShape presupposes drawsMaterialFrom earth subject ground alive process direct needs
+  obtain ⟨p,m⟩ := needs subject alive
+  have absent : ¬living earth := fun h => direct earth ground (process earth h)
+  exact ⟨p,m,absent,fun e => absent (e ▸ alive)⟩
 
--- §§337–342　地质自然｜若生命须能主动恢复自身，只有作为前提的地质组织、没有这种活动的场合便不属于活的个体。
-theorem groundIsNotLiving {life organ : X → Prop} {r s : X → X → Prop}
-    (self : Means r s life organ life) {x : X} (inert : ∀ y, ¬ Through r s x y) :
-    ¬ life x := by
-  intro h
-  obtain ⟨y, route, _⟩ := realized self h
-  exact inert y route
+/-- §§343–344, GW 20, 348–349. The double status of the bud comes from §343. Section 344
+connects the formation of the individual with the process of its genus. Survival after physical
+detachment is not a premise. -/
+theorem theBudIsAlsoAWholePlant :
+    ∀ (P : Type) (plant developingBud : P → Prop) (partOf producedByGrowthOf : P → P → Prop)
+      (producesIndividuals : P → Prop), (∀ (b p : P), (developingBud b) → (partOf b p) → (plant p)
+      → (plant b) ∧ (producedByGrowthOf b p)) → (∀ (b p : P), (plant b) → (producedByGrowthOf b p)
+      → (producesIndividuals p)) → (∀ (p : P), (plant p) → (∃ (b : P), (developingBud b) ∧ (partOf
+      b p)) → (∃ (b : P), (partOf b p) ∧ (plant b) ∧ (producedByGrowthOf b p)) ∧
+      (producesIndividuals p)) := by
+  intro P plant developingBud partOf producedByGrowthOf producesIndividuals bud reproduction p h hasBud
+  obtain ⟨b,g,k⟩ := hasBud
+  obtain ⟨whole,grown⟩ := bud b p g k h
+  exact ⟨⟨b,k,whole,grown⟩,reproduction b p whole grown⟩
 
--- §§343–350　植物的部分与动物的肢体｜若芽能独立成为活的整体，便不满足只有依附于原来整体才可生存的条件。
-theorem independentBud {living attached : X → Prop} {bud : X}
-    (grows : living bud) (apart : ¬ attached bud) :
-    ¬ Requires living attached := fun all => apart (all bud grows)
+/-- §§359–362, 366, GW 20, 358–362, 365–366. The inadequacy concerns the scope of this
+particular realization. The link from that inadequacy to recurrent need is taken from §362.
+Section 366 describes the animal's production of itself in this process as self-maintenance. -/
+theorem needReturnsAfterParticularSatisfaction :
+    ∀ (A S : Type) (satisfaction hereAndNow fallsShort : A → S → Prop) (need : A → S → Prop)
+      (after : S → S → Prop), (∀ (a : A) (s : S), (satisfaction a s) → (hereAndNow a s)) → (∀ (a :
+      A) (s : S), (hereAndNow a s) → (fallsShort a s)) → (∀ (a : A) (s : S), (satisfaction a s) →
+      (fallsShort a s) → (∃ (t : S), (after t s) ∧ (need a t))) → (∀ (a : A) (s : S),
+      (satisfaction a s) → (fallsShort a s) ∧ (∃ (t : S), (after t s) ∧ (need a t))) := by
+  intro A S satisfaction hereAndNow fallsShort need after particular limited recurrent a s h
+  have partialFit := limited a s (particular a s h)
+  exact ⟨partialFit,recurrent a s h partialFit⟩
 
--- §§352–366　动物的形态与同化｜把内部活动和外部同化解释为两段自我维持活动。在同化恢复原有活动能力的条件下，每个有限轮次都有可延续的结果。
-theorem renewedActivity {body ready : X → Prop} {form assimilate : X → X → Prop}
-    (self : Means form assimilate body ready body) {x : X} (alive : body x)
-    (n : Nat) : ∃ y, Rounds (Through form assimilate) n x y ∧ (∃ z, form y z) := by
-  obtain ⟨y, path, hy⟩ := reproduction self alive n
-  exact ⟨y, path, self.available y hy⟩
+/-- §§367, 369–370, GW 20, 366, 369–370. The proof tracks one relation of offspring to parent.
+Hegel calls the recurrence of immediate individuality in reproduction a bad infinity and adds
+the qualification concerning individuals with no higher determination. -/
+theorem theGenusInTheOffspring :
+    ∀ (I G : Type) (offspringOf : I → I → Prop) (belongsTo : I → G → Prop) (immediateIndividual
+      perishable : I → Prop), (∀ (p c : I) (g : G), (offspringOf c p) → (belongsTo p g) →
+      (belongsTo c g) ∧ c ≠ p ∧ (immediateIndividual c)) → (∀ (c : I), (immediateIndividual c) →
+      (perishable c)) → (∀ (p c : I) (g : G), (belongsTo p g) → (offspringOf c p) → (∃ (i : I), i
+      ≠ p ∧ (belongsTo i g) ∧ (perishable i))) ∧ (∀ (p c : I) (g : G), (belongsTo p g) →
+      (offspringOf c p) → (belongsTo c g) ∧ (perishable c)) := by
+  intro I G offspringOf belongsTo immediateIndividual perishable generation finite
+  constructor
+  · intro p c g h born
+    obtain ⟨same,diff,one⟩ := generation p c g born h
+    exact ⟨c,diff,same,finite c one⟩
+  · intro p c g h born
+    obtain ⟨same,_,one⟩ := generation p c g born h
+    exact ⟨same,finite c one⟩
 
-/-- 以一代有一个代表的简化模型检验「每一代皆有」与「有一个持续于
-每一代的个体」的量词次序。 -/
--- §§367–376　类的延续和个体之死｜存在每代都有成员而没有任何成员贯穿所有世代的模型。
-theorem successionWithoutImmortality :
-    ∃ lives : Nat → Nat → Prop, (∀ t, ∃ x, lives x t) ∧
-      (∀ x, ∃ t, lives x t ∧ ¬ lives x (t+1)) ∧ ¬ ∃ x, ∀ t, lives x t := by
-  refine ⟨fun x t => x = t, fun t => ⟨t, rfl⟩, ?_, ?_⟩
-  · exact fun x => ⟨x, rfl, Nat.ne_of_lt (Nat.lt_succ_self x)⟩
-  · rintro ⟨x, all⟩
-    exact (Nat.ne_of_lt (Nat.lt_succ_self x)) (all (x+1))
+/-- §§409–410, GW 20, 414–417. Not being absorbed is compatible with still feeling an affection,
+as the example of cold makes clear. Openness is the freedom gained in relation to this
+determination in §410. -/
+theorem habitLeavesRoomForFurtherActivity :
+    ∀ (S D : Type) (habitual possessed absorbs openToFurtherActivity : S → D → Prop), (∀ (s : S)
+      (d : D), (habitual s d) → (possessed s d) ∧ ¬absorbs s d) → (∀ (s : S) (d : D), (possessed s
+      d) → ¬absorbs s d → (openToFurtherActivity s d)) → (∀ (s : S) (d : D), (habitual s d) →
+      (possessed s d) ∧ (openToFurtherActivity s d)) := by
+  intro S D habitual possessed absorbs openToFurtherActivity secondNature available s d h
+  obtain ⟨owns,free⟩ := secondNature s d h
+  exact ⟨owns,available s d owns free⟩
 
--- 待证 §§376–381　自然向精神｜个体消逝而类延续没有说明主体性何以成为自为的理念。
+/-- §§410–412, GW 20, 418–421. The two clauses follow the main text and the qualification in the
+remark. Hegel calls language a more adequate expression of spirit after describing bodily
+expression as its first appearance. -/
+theorem theBodyAsTheSoulsFirstSign :
+    ∀ (B : Type) (appropriatedBody naturalShape signOfSoul indefiniteSign
+      expressesSpiritAsUniversal : B → Prop), (∀ (b : B), (appropriatedBody b) → (signOfSoul b) ∧
+      (naturalShape b)) → (∀ (b : B), (signOfSoul b) → (naturalShape b) → (indefiniteSign b)) → (∀
+      (b : B), (indefiniteSign b) → ¬expressesSpiritAsUniversal b) → (∀ (b : B), (appropriatedBody
+      b) → (signOfSoul b) ∧ ¬expressesSpiritAsUniversal b) := by
+  intro B appropriatedBody naturalShape signOfSoul indefiniteSign expressesSpiritAsUniversal body immediate limited b h
+  obtain ⟨sign,nature⟩ := body b h
+  exact ⟨sign,limited b (immediate b sign nature)⟩
 
-/-! ### 第三部　精神哲学
-
-#### 主观精神。经验如何归属于主体，主体如何为他人存在，知识和意愿
-怎样成为同一主体的活动，分别处理。§436 的承认关系将在 §§490、547 复用。 -/
-
--- §§387–410　灵魂、感觉与习惯｜若一项身体能力已能在没有专注时行使，「主体拥有它」就不能用「正在注意它」定义。
-theorem habitBeyondAttention {has attends : X → Prop}
-    (habit : Difference has attends) : ¬ SameContent has attends := by
-  obtain ⟨x, possessed, free⟩ := habit
-  exact fun eq => free ((eq x).mp possessed)
-
--- §§411–413　现实的灵魂与身体的表现｜若身体作为记号能传达被表达的内容，恢复得出的内容不同时，记号也必不同。
-theorem expressiveBody {body : A → B} {meaning : A → C} {read : B → C}
-    (sign : ∀ a, read (body a) = meaning a) {x y : A}
-    (distinct : meaning x ≠ meaning y) : body x ≠ body y :=
-  manifestDifference sign distinct
-
--- §§418–423　感性意识、知觉与知性｜可感对象发生变化时，只要规律的相关条件相同，知性取出的规定仍保持。
-theorem lawAmidChange {q : I → Prop} {data : X → I → Prop}
-    {p : X → Prop} (law : ConditionLaw q data p)
-    {x y : X} (changed : Difference (data x) (data y))
-    (same : SameRelevant q data x y) : (p x ↔ p y) ∧ ∃ i, ¬ q i := by
-  obtain ⟨i, hx, hy⟩ := changed
-  exact ⟨lawOfAppearance law same, i, fun hi => hy ((same i hi).mp hx)⟩
+/-- §§420–423, GW 20, 425–427. The domain is the appearance grasped by understanding in §422.
+The content retained is its internal difference. Section 423 finds the necessity of the law in
+the presence of one determination within the other. -/
+theorem theInnerDifferenceOfTheLaw :
+    ∀ (A D : Type) (variesInto : A → A → Prop) (contains innerDifference belongsToLaw : A → D →
+      Prop), (∀ (a : A), (∃ (d : D), (innerDifference a d))) → (∀ (a : A) (d : D),
+      (innerDifference a d) → (contains a d) ∧ (belongsToLaw a d)) → (∀ (a b : A) (d : D),
+      (variesInto a b) → (innerDifference a d) → (innerDifference b d)) → (∀ (a b : A),
+      (variesInto a b) → (∃ (d : D), (contains a d) ∧ (contains b d) ∧ (belongsToLaw a d) ∧
+      (belongsToLaw b d))) := by
+  intro A D variesInto contains innerDifference belongsToLaw has law constant a b h
+  obtain ⟨d,i⟩ := has a
+  obtain ⟨x,u⟩ := law a d i
+  obtain ⟨y,v⟩ := law b d (constant a b d h i)
+  exact ⟨d,x,y,u,v⟩
 
 /-- 承认者的活动须以其有生命为条件。把双方各自承认对方记为互认。
 §436 的「知道自己被承认」还需要自知层次，以下不把事实与自知等同。 -/
 def Mutual (recognizes : X → X → Prop) (x y : X) :=
   recognizes x y ∧ recognizes y x
 
--- §§424–433　欲望与承认斗争｜若承认须由有生命的主体实施，一方死亡就排除互认。另一方尚在并不能补上缺失的方向。
+-- §432. 一方死亡使相互承认失去必要条件。
 theorem deathBlocksRecognition {alive : X → Prop} {r : X → X → Prop}
     (livingSubject : ∀ a b, r a b → alive a) {x y : X} (lost : ¬ alive y) :
     ¬ Mutual r x y := fun h => lost (livingSubject y x h.2)
 
--- §§433–436　主奴与互认｜只有单向承认时，交换主客位置也不能构成互认。反向承认一旦具备，双方各有经对方返回的关系。
-theorem asymmetricRecognition {r : X → X → Prop} {x y : X} (xy : r x y) :
-    (¬ r y x → ¬ Mutual r y x) ∧
-    (r y x → Through r r x x ∧ Through r r y y) :=
-  ⟨fun absent both => absent both.1, reciprocal xy⟩
+/-- §§432–434, GW 20, 431–432. One-sided recognition belongs to the account of submission in
+§433. The last two premises follow §434, where preservation of the servant's life bears on
+provision for needs. -/
+theorem theOneSidedOutcomeOfTheStruggle :
+    ∀ (S : Type) (yieldsTo recognizes serves mustPreserve commonCare : S → S → Prop) (remainsAlive
+      : S → Prop), (∀ (a b : S), (yieldsTo a b) → (remainsAlive a) ∧ (recognizes a b) ∧
+      ¬recognizes b a ∧ (serves a b)) → (∀ (a b : S), (serves a b) → (mustPreserve b a)) → (∀ (a b
+      : S), (serves a b) → (mustPreserve b a) → (commonCare a b)) → (∀ (a b : S), (yieldsTo a b) →
+      (remainsAlive a) ∧ (recognizes a b) ∧ ¬recognizes b a ∧ (mustPreserve b a) ∧ (commonCare a
+      b)) := by
+  intro S yieldsTo recognizes serves mustPreserve commonCare remainsAlive submit preserve care a b h
+  obtain ⟨alive,one,unequal,service⟩ := submit a b h
+  have needed := preserve a b service
+  exact ⟨alive,one,unequal,needed,care a b service needed⟩
 
--- 待证 §§435–445　从劳作到精神｜不对称关系的分析没有说明在服役中抑制直接欲望何以形成普遍自我意识。
+/-- §§451–455, GW 20, 445–449. The premises follow the distinction between Eigentum and Besitz
+in §454. Subsumption is a separate premise. The last step anticipates the activity of
+reproductive imagination in §455. -/
+theorem theImageAndTheReturnedIntuition :
+    ∀ (I V C : Type) (image : I → C → Prop) (intuits : V → C → Prop) (retained atDisposal
+      reproducible : I → Prop) (subsumed recognizes confirms : V → I → Prop), (∀ (i : I) (v : V)
+      (c : C), (retained i) → (image i c) → (intuits v c) → (subsumed v i) → (recognizes v i) ∧
+      (confirms v i)) → (∀ (i : I) (v : V), (retained i) → (confirms v i) → (atDisposal i)) → (∀
+      (i : I), (atDisposal i) → (reproducible i)) → (∀ (i : I), (retained i) → (∃ (c : C) (v : V),
+      (image i c) ∧ (intuits v c) ∧ (subsumed v i)) → (∃ (v : V) (c : C), (recognizes v i) ∧
+      (confirms v i) ∧ (image i c) ∧ (intuits v c)) ∧ (atDisposal i) ∧ (reproducible i)) := by
+  intro I V C image intuits retained atDisposal reproducible subsumed recognizes confirms recollect possession reproduce i kept present
+  obtain ⟨c,v,stored,seen,taken⟩ := present
+  obtain ⟨known,verified⟩ := recollect i v c kept stored seen taken
+  have ready := possession i v kept verified
+  exact ⟨⟨v,c,known,verified,stored,seen⟩,ready,reproduce i ready⟩
 
-/-- 直观同时带有地点等情境，表象可以只保留内容。以一对数据的投影
-检验丢失了哪种区分。 -/
-def imageOf (occasion : A × B) := occasion.1
+/-- §§460–464, GW 20, 459–463. The name is taken as understood, as in Hegel's example of the
+lion. The relation refers to a given learned connection and places no uniqueness condition on
+the names in a language. -/
+theorem theNameAsAnImagelessRepresentation :
+    ∀ (N C : Type) (retains lastingConnection knowsContentByName : N → C → Prop) (recallsName : C
+      → N → Prop) (requiresImage : N → C → Prop), (∀ (n : N) (c : C), (retains n c) →
+      (lastingConnection n c)) → (∀ (n : N) (c : C), (lastingConnection n c) → (knowsContentByName
+      n c) ∧ (recallsName c n)) → (∀ (n : N) (c : C), (knowsContentByName n c) → ¬requiresImage n
+      c) → (∀ (n : N) (c : C), (retains n c) → (knowsContentByName n c) ∧ (recallsName c n) ∧
+      ¬requiresImage n c) := by
+  intro N C retains lastingConnection knowsContentByName recallsName requiresImage memory reproduce withoutImage n c h
+  obtain ⟨knows,recalls⟩ := reproduce n c (memory n c h)
+  exact ⟨knows,recalls,withoutImage n c knows⟩
 
--- §§445–455　直观、回忆与形象｜一项内容出现在不同情境时，去情境后的形象不足以反推出原来直观的全部规定。
-theorem noRecoveryOfOccasion (a : A) {b c : B} (ne : b ≠ c) :
-    ¬ ∃ restore : A → A × B, ∀ x : A × B, restore (imageOf x) = x := by
-  rintro ⟨restore, back⟩
-  have eq : (a,b) = (a,c) := (back (a,b)).symm.trans (back (a,c))
-  exact ne (congrArg Prod.snd eq)
-
--- §§458–465　记号、名字与记忆｜在一个用名规则内若能从名字无歧义地再认内容，则不同内容不能被压成同一名字。
-theorem stableName {name : A → B} {recall : B → A}
-    (reads : ∀ a, recall (name a) = a) {x y : A} (ne : x ≠ y) : name x ≠ name y :=
-  expressiveBody (meaning := id) (read := recall) reads ne
-
--- §§468–480　意志、冲动与幸福｜当两项冲动的满足条件互斥，单一行动不能同时完整满足两者，选择须涉及限制。
-theorem incompatibleDrives {first second : X → Prop} (conflict : Excludes first second) :
-    ¬ ∃ x, first x ∧ second x := by
-  rintro ⟨x, a, b⟩
-  exact conflict x a b
-
--- §§481–484　自由意志的对象化｜若意志的目的已由行动在世界中实现，又能逐项认识结果，它就能认出自身所求的规定。
-theorem willRecognizesPurpose {r s : X → X → Prop} {start tool : X → Prop}
-    {known actual : X → I → Prop} {purpose : I → Prop}
-    (means : Means r s start tool (Complete purpose actual))
-    (faithful : Accurate known actual) {x : X} (beginning : start x) :
-    ∃ y, Through r s x y ∧ Complete purpose known y := by
-  obtain ⟨y, path, done⟩ := realized means beginning
-  exact ⟨y, path, (thoughtAndAct faithful purpose y).mpr done⟩
-
-/-! #### 客观精神
-
-§486 先谈同一自由规定的客观与主观两面，随后再论权利和义务分属不同的人。
-§§488–493 把所有权让与中的任意决定与契约成立后的拘束分开。 -/
-
--- §§486–487　权利与义务｜在主体间的对应层次，把甲对乙的权利写作乙对甲的义务。双向权利恰对应双向义务。
-theorem reciprocalDuties {right duty : X → X → Prop}
-    (corr : ∀ a b, right a b ↔ duty b a) (x y : X) :
-    Mutual right x y ↔ Mutual duty x y :=
-  ⟨fun h => ⟨(corr y x).mp h.2, (corr x y).mp h.1⟩,
-   fun h => ⟨(corr x y).mpr h.2, (corr y x).mpr h.1⟩⟩
-
-/-- 单件财物，卖方甲与受让方乙。stipulate 是双方已经表达一致意志的事件。
-履行另由 delivered 表示。 -/
-structure Agreement (X : Type) where
-  recognizes : X → X → Prop
-  cedes : X → X → Prop
-  accepts : X → X → Prop
-  stipulate : X → X → Prop
-  delivered : X → X → Prop
-
-def Binding (a : Agreement X) (x y : X) :=
-  Mutual a.recognizes x y ∧ a.cedes x y ∧ a.accepts y x ∧ a.stipulate x y
-
--- §§488–493　所有、承认和契约｜契约成立需双方意愿。结合承认斗争中对主体的要求，任一方向缺失都可阻断契约。
-theorem bindingRequiresBoth (a : Agreement X) {alive : X → Prop}
-    (recognizersLive : ∀ x y, a.recognizes x y → alive x)
-    {x y : X} (bound : Binding a x y) :
-    alive y ∧ Mutual a.recognizes y x ∧ a.cedes x y ∧ a.accepts y x :=
-  ⟨recognizersLive y x bound.1.2,
-   ⟨bound.1.2, bound.1.1⟩, bound.2.1, bound.2.2.1⟩
-
--- §§493–495　约定和履行｜构造一项双方已经约定、契约有效但尚未交付的转让。
-theorem bindingBeforeDelivery :
-    ∃ a : Agreement Bool, Binding a false true ∧ ¬ a.delivered false true := by
-  let a : Agreement Bool :=
-    ⟨fun x y => x ≠ y, fun x y => x = false ∧ y = true,
-     fun y x => x = false ∧ y = true, fun x y => x ≠ y, fun _ _ => False⟩
-  exact ⟨a, ⟨⟨by decide, by decide⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, by decide⟩, fun h => h⟩
-
--- §§494–498　价值与欺诈｜若明知的允诺要求两物等值而交付物价值不同，保留外在约定也不能满足允诺的内容。
-theorem unequalPerformance (value : X → Nat) {promised actual reference : X}
-    (expected : value promised = value reference)
-    (short : value actual < value reference) : value promised ≠ value actual := by
-  intro eq
-  exact (Nat.ne_of_lt short) (eq.symm.trans expected)
-
-/-- §504 把行为者承认为自己所为的那部分写作行为中所知且所愿的内容。
-这里考察 Vorsatz 的范围，Absicht 还涉及行为的普遍性质与目的。 -/
-def OwnAction (deed known willed : I → Prop) (i : I) := deed i ∧ known i ∧ willed i
-
--- §§503–506　事情、行动与意图｜实际引起而不曾知晓的后果，构成事情与主体按预谋承认为自己的行动之间的差额。
-theorem deedBeyondPurpose {deed known : I → Prop} (willed : I → Prop)
-    (unforeseen : Difference deed known) : Difference deed (OwnAction deed known willed) := by
-  obtain ⟨i, caused, unknown⟩ := unforeseen
-  exact ⟨i, caused, fun h => unknown h.2.1⟩
-
--- §§507–512　抽象善与多项义务｜仅把两项相斥的要求都列作应当，无法给出兼行两者的行动。反例保留每项各自可行。
-theorem individuallyPossibleDuties :
-    ∃ p q : Bool → Prop, (∃ x, p x) ∧ (∃ x, q x) ∧ ¬ ∃ x, p x ∧ q x := by
-  refine ⟨fun x => x = true, fun x => x = false, ⟨true, rfl⟩,
-    ⟨false, rfl⟩, incompatibleDrives ?_⟩
-  intro x a b
-  exact Bool.false_ne_true (b.symm.trans a)
-
--- 待证 §§513–517　伦理｜个别义务的冲突没有生成伦理共同体。主观自由与客观制度的统一需要不同于合取诸义务的解释。
-
--- §§518–523　家庭与教育｜以养育、教育为两个环节，若每个家庭都能完成两步，便有从家庭到独立人格的中介路径。
-theorem educatedChild {families : A → Prop} {child : A → B → Prop}
-    {education : B → C → Prop} {independent : C → Prop}
-    (children : ∀ a, families a → ∃ b, child a b)
-    (schooling : ∀ a b, child a b → ∃ c, education b c ∧ independent c)
-    {a : A} (family : families a) : ∃ c, Through child education a c ∧ independent c := by
-  obtain ⟨b, raised⟩ := children a family
-  obtain ⟨c, educated, free⟩ := schooling a b raised
-  exact ⟨c, ⟨b, raised, educated⟩, free⟩
-
-def Supplies (need : I → Prop) (makes : X → I → Prop) (x : X) :=
-  ∀ i, need i → makes x i
-
--- §§523–528　需要体系与分工｜若社会能提供全部必需品，而个人缺少其中一项，必有另一人提供他缺少的那一项。
-theorem dependentLabor {need : I → Prop} {makes : X → I → Prop}
-    (joint : ∀ i, need i → ∃ y, makes y i) {x : X} (lacks : Difference need (makes x)) :
-    ¬ Supplies need makes x ∧ ∃ y, y ≠ x ∧ ∃ i, need i ∧ makes y i ∧ ¬ makes x i := by
-  obtain ⟨i, hi, absent⟩ := lacks
-  obtain ⟨y, provides⟩ := joint i hi
-  exact ⟨fun all => absent (all i hi), y, fun eq => absent (eq ▸ provides),
-    i, hi, provides, absent⟩
-
--- §§529–532　成文法与司法｜若有一项权利真实成立而在法庭上无法证明，以可证明性为裁判条件就会遗漏它。
-theorem unprovableRight {right proved adjudged : X → Prop}
-    (needsProof : Requires adjudged proved) (gap : Difference right proved) :
-    Difference right adjudged := by
-  obtain ⟨x, valid, missing⟩ := gap
-  exact ⟨x, valid, fun h => missing (needsProof x h)⟩
-
--- §§533–537　公共照管和国家的任务｜同样享有法律保障，仍可在需要的满足上有差异。只看法律保障无法恢复福利的分布。
-theorem formalRightDoesNotSettleWelfare :
-    ∃ rights welfare : Bool → Prop, (∀ x, rights x) ∧
-      ¬ SameContent rights welfare ∧ Difference rights welfare := by
-  have diff : Difference (fun _ : Bool => True) (fun x => x = true) :=
-    ⟨false, True.intro, Bool.false_ne_true⟩
-  exact ⟨fun _ => True, fun x => x = true, fun _ => True.intro, fun h => Bool.false_ne_true ((h false).mp True.intro), diff⟩
-
--- §§539–541　宪制与人民精神｜若宪制与对原则的自觉互为前提，任一项成立而另一项缺席的解释都会失败。
-theorem constitutionInterdependence {constitution insight : X → Prop}
-    (needsInsight : Requires constitution insight)
-    (needsEmbodiment : Requires insight constitution) :
-    ¬ Difference constitution insight ∧ ¬ Difference insight constitution := by
+/-- §§472–473, 475, GW 20, 469–470, 472–473. What is merely found may meet a need. The
+restrictive condition concerns satisfaction of the will as self-determination, the point of
+§473. -/
+theorem willingTheAgreementOfPurposeAndExistence :
+    ∀ (W E : Type) (satisfiedAsWill merelyFound broughtAbout inAgreement : W → E → Prop), (∀ (w :
+      W) (e : E), (satisfiedAsWill w e) → (broughtAbout w e)) → (∀ (w : W) (e : E), (broughtAbout
+      w e) → (inAgreement w e)) → (∀ (w : W) (e : E), (merelyFound w e) → ¬broughtAbout w e) → (∀
+      (w : W) (e : E), (satisfiedAsWill w e) → (inAgreement w e) ∧ ¬merelyFound w e) ∧ (∀ (w : W)
+      (e : E), (merelyFound w e) → ¬satisfiedAsWill w e) := by
+  intro W E satisfiedAsWill merelyFound broughtAbout inAgreement selfDetermined achieves found
   constructor
-  · rintro ⟨x, h, no⟩
-    exact no (needsInsight x h)
-  · rintro ⟨x, h, no⟩
-    exact no (needsEmbodiment x h)
+  · intro w e h
+    have act := selfDetermined w e h
+    exact ⟨achieves w e act,fun f => found w e f act⟩
+  · exact fun w e f h => found w e f (selfDetermined w e h)
 
--- §§545–547　对外国家法｜若条约中的双边权利以相互承认为前提，一方拒绝承认便排除这种双边权利。
-theorem internationalRecognition {right recognize : X → X → Prop}
-    (basis : ∀ a b, right a b → recognize a b)
-    {x y : X} (notReciprocated : ¬ recognize y x) : ¬ Mutual right x y :=
-  fun h => notReciprocated (basis y x h.2)
+/-- §§468, 480–484, GW 20, 465, 475–476, 478–479. The final premise concerns the purpose of the
+will in §§483–484. The conclusion concerns its aim. The actual world of freedom requires the
+determinations of objective spirit. -/
+theorem freedomAsTheWillsOwnKnownEnd :
+    ∀ (W : Type) (freedomAsEnd knowsFreedom theoretical practical aimsAtObjectiveWorld : W →
+      Prop), (∀ (w : W), (freedomAsEnd w) → (knowsFreedom w)) → (∀ (w : W), (knowsFreedom w) →
+      (theoretical w)) → (∀ (w : W), (freedomAsEnd w) → (practical w)) → (∀ (w : W), (practical w)
+      → (freedomAsEnd w) → (aimsAtObjectiveWorld w)) → (∀ (w : W), (freedomAsEnd w) → (theoretical
+      w) ∧ (practical w) ∧ (aimsAtObjectiveWorld w)) := by
+  intro W freedomAsEnd knowsFreedom theoretical practical aimsAtObjectiveWorld concept knows willing objectivity w h
+  have p := willing w h
+  exact ⟨knows w (concept w h),p,objectivity w p h⟩
 
--- §§548–551　世界历史｜若每一民族精神只承担一个阶段，则两个不同阶段的承担者不能是同一个。单一阶段的假设取自 §549。
-theorem historicalBearers {bears : X → S → Prop}
-    (oneStage : ∀ x s t, bears x s → bears x t → s = t)
-    {a b : X} {s t : S} (left : bears a s) (right : bears b t) (ne : s ≠ t) : a ≠ b :=
-  fun eq => ne (oneStage b s t (eq ▸ left) right)
+/-- §486, GW 20, 479–481. The premises identify the substantive content under each description.
+Hegel's examples indicate the mediation by which the exercise of rights returns to those who
+have discharged their duties. -/
+theorem oneContentAsRightAndDuty :
+    ∀ (P C : Type) (right duty freedomIn : P → C → Prop), (∀ (p : P) (c : C), (right p c) ↔
+      (freedomIn p c)) → (∀ (p : P) (c : C), (duty p c) ↔ (freedomIn p c)) → (∀ (p : P), (∀ (c :
+      C), (right p c) ↔ (duty p c)) ∧ (¬(∃ (c : C), (right p c)) ↔ ¬(∃ (c : C), (duty p c)))) := by
+  intro P C right duty freedomIn existsAs toBeRealized p
+  have same (c : C) := (existsAs p c).trans (toBeRealized p c).symm
+  refine ⟨same,?_,?_⟩
+  · rintro none ⟨c,h⟩
+    exact none ⟨c,(same c).mpr h⟩
+  · rintro none ⟨c,h⟩
+    exact none ⟨c,(same c).mp h⟩
 
--- 待证 §§549–553　世界历史与绝对精神｜阶段分配没有证明世界历史实现了自由的终极目的，亦未推出有限民族精神向绝对精神的过渡。
+/-- §§489–492, GW 20, 482–483. The subject is transfer by contract. The premises distinguish
+relinquishing from acquiring, each related to the same object. -/
+theorem twoWillsInTheTransferOfProperty :
+    ∀ (P X : Type) (transfer : P → P → X → Prop) (withdraws takesIn willsRelease willsAcquisition
+      : P → X → Prop), (∀ (p q : P) (x : X), (transfer p q x) → (withdraws p x) ∧ (takesIn q x)) →
+      (∀ (p : P) (x : X), (withdraws p x) → (willsRelease p x)) → (∀ (q : P) (x : X), (takesIn q
+      x) → (willsAcquisition q x)) → (∀ (p q : P) (x : X), (transfer p q x) → (willsRelease p x) ∧
+      (willsAcquisition q x)) := by
+  intro P X transfer withdraws takesIn willsRelease willsAcquisition change out into p q x t
+  obtain ⟨a,b⟩ := change p q x t
+  exact ⟨out p x a,into q x b⟩
 
+/-- §493, GW 20, 483–484. Priority as a ground is taken to be transitive and irreflexive. The
+final premise is the supposition Hegel rejects in §493. The text also mentions infinite division
+of the thing, labour and time. -/
+theorem theRegressOfPerformanceAsGround :
+    ∀ (E : Type) (before : E → E → Prop) (valid performance : E → Prop), (∀ (a : E), ¬before a a)
+      → (∀ (a b c : E), (before a b) → (before b c) → (before a c)) → (∀ (e : E), (performance e)
+      → (∃ (v : E), (before v e) ∧ (valid v))) → (∀ (v : E), (valid v) → (∃ (e : E), (before e v)
+      ∧ (performance e))) → (∀ (e : E), (performance e) → (∃ (x : E), (performance x) ∧ (before x
+      e) ∧ x ≠ e)) ∧ ¬(∃ (e : E), (performance e) ∧ (∀ (x : E), (performance x) → ¬before x e)) := by
+  intro E before valid performance strict trans performanceNeeds validityNeeds
+  have step : ∀ e, performance e → ∃ x, performance x ∧ before x e ∧ x ≠ e := by
+    intro e he
+    obtain ⟨v,vEarlier,hv⟩ := performanceNeeds e he
+    obtain ⟨x,xEarlier,hx⟩ := validityNeeds v hv
+    have prior := trans x v e xEarlier vEarlier
+    refine ⟨x,hx,prior,?_⟩
+    intro eq
+    subst x
+    exact strict e prior
+  refine ⟨step,?_⟩
+  rintro ⟨e,he,first⟩
+  obtain ⟨x,hx,prior,_⟩ := step e he
+  exact first x hx prior
 
-/-! #### 绝对精神
+/-- §§497–499, GW 20, 485–486. Respecting the content means affirming right in itself, even
+where its application is disputed. Crime is used here in the restricted sense of §499. -/
+theorem appearanceAndContentInFraud :
+    ∀ (A : Type) (willsSemblance acknowledgesForm respectsContent innocentWrong crime : A → Prop),
+      (∀ (a : A), (willsSemblance a) → (acknowledgesForm a) ∧ ¬respectsContent a) → (∀ (a : A),
+      (innocentWrong a) → (respectsContent a)) → (∀ (a : A), (crime a) → ¬acknowledgesForm a) → (∀
+      (a : A), (willsSemblance a) → (acknowledgesForm a) ∧ ¬respectsContent a ∧ ¬innocentWrong a ∧
+      ¬crime a) := by
+  intro A willsSemblance acknowledgesForm respectsContent innocentWrong crime fraud unintentional violent a h
+  obtain ⟨form,denial⟩ := fraud a h
+  exact ⟨form,denial,fun i => denial (unintentional a i),fun c => violent a c form⟩
 
-§§554–555 中的信仰与礼拜、§§556–563 中的艺术形象、§§564–571 中的
-表象和哲学的把握有不同的主体与形式。以下只比较同一内容在这些形式中
-能否被辨认。§§567–570 的三组中介与书末三个推论分开。 -/
+/-- §§503–505, GW 20, 488–491. These predicates concern the immediate purpose in §504. The
+essential determination of the act as a whole comes under intention in §505. -/
+theorem theDeedAndWhatTheAgentAcknowledges :
+    ∀ (E : Type) (broughtAbout deed acknowledged known willed : E → Prop), (∀ (e : E),
+      (broughtAbout e) → (deed e)) → (∀ (e : E), (acknowledged e) → (known e) ∧ (willed e)) → (∀
+      (e : E), (broughtAbout e) → (¬known e ∨ ¬willed e) → (deed e) ∧ ¬acknowledged e) := by
+  intro E broughtAbout deed acknowledged known willed effects own e caused lacks
+  refine ⟨effects e caused, fun h => ?_⟩
+  obtain ⟨k,w⟩ := own e h
+  exact lacks.elim (fun no => no k) (fun no => no w)
 
--- §§554–555　信仰、礼拜与和解｜若某确信需要通过礼拜得到确证，能找到实际的礼拜且它确能实现和解，就有从信仰通向和解的中介。
-theorem mediatedFaith {faith : A → Prop} {worship : A → B → Prop}
-    {reconcile : B → C → Prop} {fulfilled : C → Prop}
-    (practice : ∀ a, faith a → ∃ b, worship a b)
-    (result : ∀ a b, worship a b → ∃ c, reconcile b c ∧ fulfilled c)
-    {a : A} (trust : faith a) :
-    ∃ c, Through worship reconcile a c ∧ fulfilled c := by
-  obtain ⟨b, rite⟩ := practice a trust
-  obtain ⟨c, link, achieved⟩ := result a b rite
-  exact ⟨c, ⟨b, rite, link⟩, achieved⟩
+/-- §508, GW 20, 492. The quantifiers over resolutions concern the collision in §508. The
+premise about absolute validity explicates what the exclusion undoes at this stage of morality. -/
+theorem dutyExcludedInAResolution :
+    ∀ (D A : Type) (duty : D → Prop) (resolution : A → Prop) (takesUp : A → D → Prop) (absolute :
+      D → Prop), (∀ (d : D) (a : A), (absolute d) → (resolution a) → (takesUp a d)) → (∀ (a : A),
+      (resolution a) → (∃ (d : D), (duty d) ∧ ¬takesUp a d)) → (∀ (a : A), (resolution a) → (∃ (d
+      : D), (duty d) ∧ ¬takesUp a d ∧ ¬absolute d)) := by
+  intro D A duty resolution takesUp absolute must excludes a r
+  obtain ⟨d,h,out⟩ := excludes a r
+  exact ⟨d,h,out,fun v => out (must d a v r)⟩
 
-/-- 从作品作出判读。只处理所选内容能否在直观中辨认，不以唯一解码
-定义美，更不把象征、古典、浪漫三种艺术排列成解码效率的等级。 -/
-def Expressible (shape : A → B) (meaning : A → C) :=
-  ∃ see : B → C, ∀ a, see (shape a) = meaning a
+/-- §§521–522, GW 20, 497–498. The premise concerns education that has reached its end. The last
+predicate records a vocation in Hegel's account, not the eventual establishment of a household. -/
+theorem educationAndLeavingTheFamily :
+    ∀ (P F : Type) (raisedToIndependence leaves : P → F → Prop) (independent calledToFoundAFamily
+      : P → Prop), (∀ (p : P) (f : F), (raisedToIndependence p f) → (independent p)) → (∀ (p : P)
+      (f : F), (raisedToIndependence p f) → (independent p) → (leaves p f)) → (∀ (p : P) (f : F),
+      (independent p) → (leaves p f) → (calledToFoundAFamily p)) → (∀ (p : P) (f : F),
+      (raisedToIndependence p f) → (leaves p f) ∧ (calledToFoundAFamily p)) := by
+  intro P F raisedToIndependence leaves independent calledToFoundAFamily birth exit vocation p f h
+  have i := birth p f h
+  have l := exit p f h i
+  exact ⟨l,vocation p f i l⟩
 
--- §§556–563　艺术、形象和意义｜若相同外形呈现的两个对象在内在意义上有差异，单凭外形就无法恢复这项区别。这里复用 §411 的身体记号关系。
-theorem moreThanShape {shape : A → B} {meaning : A → C} {x y : A}
-    (identical : shape x = shape y) (diverge : meaning x ≠ meaning y) :
-    ¬ Expressible shape meaning := by
-  rintro ⟨see, reads⟩
-  exact expressiveBody reads diverge identical
+/-- §§525–526, GW 20, 499. The last predicate concerns the possibility of replacing this labour.
+All causal premises belong to Hegel's account of the historical forms of labour he discusses. -/
+theorem theNarrowingOfSkillInDividedLabour :
+    ∀ (A : Type) (abstractLabour uniform singleSkill higherOutput dependence mechanical
+      replaceable : A → Prop), (∀ (a : A), (abstractLabour a) → (uniform a) ∧ (singleSkill a)) →
+      (∀ (a : A), (uniform a) → (higherOutput a)) → (∀ (a : A), (singleSkill a) → (dependence a) ∧
+      (mechanical a)) → (∀ (a : A), (mechanical a) → (replaceable a)) → (∀ (a : A),
+      (abstractLabour a) → (higherOutput a) ∧ (dependence a) ∧ (replaceable a)) := by
+  intro A abstractLabour uniform singleSkill higherOutput dependence mechanical replaceable division ease limit machine a h
+  obtain ⟨u,s⟩ := division a h
+  obtain ⟨d,m⟩ := limit a s
+  exact ⟨ease a u,d,machine a m⟩
 
-/-- §566 列举永恒内容、分化的显现、回返与和解。§§569–570 先在客观
-方面谈这种统一，再谈有限主体将之认作自己的统一。分别写作二重中介。 -/
-def Reconciliation (manifest : A → B → Prop) (reunite : B → C → Prop)
-    (appropriate : C → X → Prop) (a : A) (x : X) :=
-  Through (Through manifest reunite) appropriate a x
+/-- §§530–531, GW 20, 503–505. The divergence is conditional. It is limited to the evidence
+available in the proceeding. Section 531 speaks of a possible difference between right in itself
+and provable right. -/
+theorem rightInItselfAndThePossibilityOfProof :
+    ∀ (C E : Type) (rightInItself establishedInCourt : C → Prop) (available proves : E → C →
+      Prop), (∀ (c : C), (establishedInCourt c) → (∃ (e : E), (available e c) ∧ (proves e c))) →
+      (∀ (c : C), (rightInItself c) → (∀ (e : E), (available e c) → ¬proves e c) → (rightInItself
+      c) ∧ ¬establishedInCourt c) := by
+  intro C E rightInItself establishedInCourt available proves proof c valid none
+  refine ⟨valid,fun h => ?_⟩
+  obtain ⟨e,a,p⟩ := proof c h
+  exact none e a p
 
--- §§564–571　启示宗教｜从客观和解及主体对它的领受能重组为一条完整中介路径，任一完整路径也能析出两层中介。两种括分保存同一见证。
-theorem mediationOfSpirit (manifest : A → B → Prop) (reunite : B → C → Prop)
-    (appropriate : C → X → Prop) (a : A) (x : X) :
-    Reconciliation manifest reunite appropriate a x ↔
-    Through manifest (Through reunite appropriate) a x := by
-  constructor
-  · rintro ⟨c, ⟨b, ab, bc⟩, cx⟩
-    exact ⟨b, ab, c, bc, cx⟩
-  · rintro ⟨b, ab, c, bc, cx⟩
-    exact ⟨c, ⟨b, ab, bc⟩, cx⟩
+/-- §§532–534, GW 20, 505–507. Hegel calls the purpose relatively universal. The premises
+describe the corporation in this function and refer to the specific branch of activity in which
+its members are engaged. -/
+theorem securityThroughTheCorporation :
+    ∀ (P B E : Type) (member securedBy : P → B → Prop) (commonAim : B → E → Prop) (actsFor : P → E
+      → Prop) (beyondPrivate : P → Prop), (∀ (p : P) (b : B), (member p b) → (securedBy p b) ∧ (∃
+      (e : E), (commonAim b e) ∧ (actsFor p e))) → (∀ (p : P) (b : B) (e : E), (member p b) →
+      (commonAim b e) → (actsFor p e) → (beyondPrivate p)) → (∀ (p : P) (b : B), (member p b) →
+      (securedBy p b) ∧ (beyondPrivate p) ∧ (∃ (e : E), (commonAim b e) ∧ (actsFor p e))) := by
+  intro P B E member securedBy commonAim actsFor beyondPrivate role serves p b h
+  obtain ⟨secured,e,goal,act⟩ := role p b h
+  exact ⟨secured,serves p b e h goal act,e,goal,act⟩
 
--- §§569–571　客观与主观的和解｜若有限主体未领受任何客观和解，单有客观环节仍没有完成对这个主体的中介。
-theorem appropriationRequired {manifest : A → B → Prop} {reunite : B → C → Prop}
-    {appropriate : C → X → Prop} {a : A} {x : X} (absent : ∀ c, ¬ appropriate c x) :
-    ¬ Reconciliation manifest reunite appropriate a x := by
-  intro h
-  obtain ⟨_, _, c, _, taken⟩ := (mediationOfSpirit _ _ _ _ _).mp h
-  exact absent c taken
+/-- §§539–540, GW 20, 509, 513–514. The function gives each people its own principles taken
+together. Consciousness is the definite self-consciousness of the spirit of a people in §540.
+Both directions express presupposition. -/
+theorem constitutionalLifeAndConsciousPrinciples :
+    ∀ (P C R : Type) (constitutionOf : C → P → Prop) (principlesOf : P → R) (consciousOf : P → R →
+      Prop) (embodiedIn : R → C → Prop), (∀ (p : P) (c : C), (constitutionOf c p) → (consciousOf p
+      ((principlesOf p)))) → (∀ (p : P), (consciousOf p ((principlesOf p))) → (∃ (c : C),
+      (constitutionOf c p) ∧ (embodiedIn ((principlesOf p)) c))) → (∀ (p : P), ((consciousOf p
+      ((principlesOf p))) ↔ (∃ (c : C), (constitutionOf c p))) ∧ ((∃ (c : C), (constitutionOf c
+      p)) → (∃ (c : C), (constitutionOf c p) ∧ (embodiedIn ((principlesOf p)) c)))) := by
+  intro P C R constitutionOf principlesOf consciousOf embodiedIn requires actual p
+  have spirit : (∃ c, constitutionOf c p) → consciousOf p (principlesOf p) := by
+    rintro ⟨c,h⟩
+    exact requires p c h
+  refine ⟨⟨?_,spirit⟩,fun h => actual p (spirit h)⟩
+  intro known
+  obtain ⟨c,h,_⟩ := actual p known
+  exact ⟨c,h⟩
 
--- 待证 §§564–571　启示的内容｜两层中介只及关系结构。永恒圣子的生成、进入时间、死亡和精神的现实临在为何具有内在必然性，仍待解释。
+/-- §§545–547, GW 20, 522–523. Both restrictions are Hegel's account of the effects of taking
+the recognition of states as a principle. Possibility of peace is a constraint on conduct during
+conflict. -/
+theorem recognitionAndThePossibilityOfPeace :
+    ∀ (A : Type) (withinLawOfNations presupposesRecognition leavesPeacePossible
+      distinguishesPrivatePersons : A → Prop), (∀ (a : A), (withinLawOfNations a) →
+      (presupposesRecognition a)) → (∀ (a : A), (presupposesRecognition a) → (leavesPeacePossible
+      a) ∧ (distinguishesPrivatePersons a)) → (∀ (a : A), (¬leavesPeacePossible a ∨
+      ¬distinguishesPrivatePersons a) → ¬withinLawOfNations a) := by
+  intro A withinLawOfNations presupposesRecognition leavesPeacePossible distinguishesPrivatePersons principle respects a failure lawful
+  obtain ⟨peace,privatePersons⟩ := respects a (principle a lawful)
+  exact failure.elim (fun no => no peace) (fun no => no privatePersons)
 
-/-- §572 将形式有别的艺术和宗教作为同一思维认识的对象。下面在同一论域
-上以作品形象和宗教表象的联合来辨别内容，检验只用其中一个投影所丢失的东西。 -/
--- §§572–573　艺术、宗教与哲学｜若两种形式结合后能把握所考察的内容，而艺术形象相同、内容有异，另一形式就必须保留区别。
-theorem jointComprehension {art : X → A} {religion : X → B} {idea : X → C}
-    (together : Expressible (fun x => (art x, religion x)) idea)
-    {x y : X} (sameArt : art x = art y) (different : idea x ≠ idea y) :
-    religion x ≠ religion y := by
-  intro sameReligion
-  apply moreThanShape (shape := fun z => (art z, religion z)) _ different together
-  exact Prod.ext sameArt sameReligion
+/-- §§548–550, GW 20, 523–524, 529. The restriction to one stage belongs to §549. A bearer is a
+particular national spirit taken in its qualitative determination. It is not a population
+identified across historical changes. -/
+theorem theStageBorneByAParticularPeople :
+    ∀ (P S : Type) (bears : P → S → Prop) (passesBeyond : S → S → Prop), (∀ (p : P) (a b : S),
+      (bears p a) → (bears p b) → a = b) → (∀ (a b : S), (passesBeyond a b) → a ≠ b) → (∀ (p q :
+      P) (a b : S), (bears p a) → (passesBeyond a b) → (bears q b) → ¬bears p b ∧ p ≠ q) := by
+  intro P S bears passesBeyond stage changes p q a b first movement next
+  have passed : ¬bears p b := fun h => changes a b movement (stage p a b first h)
+  exact ⟨passed,fun equal => passed (equal.symm ▸ next)⟩
 
-/- §574 所说的逻辑作为结果已经由具体内容证实。§575 以自然居中，§576 转到
-精神自身的立场，§577 以自知的理性为中项，视前两种表现为自身的显现。
-下列试验将自知的理性与 A 相接，轮换同一组三个函数，并要求逐项复原。
-由此得到的双射要求依赖这些选择。RevisitHegel.lean 另试同一规定有多种呈现。 -/
-structure ThreeInferences (f : A → B) (g : B → C) (h : C → A) : Prop where
-  throughNature : Returns f g h
-  throughSpirit : Returns g h f
-  throughReason : Returns h f g
+/-- §§554–555, GW 20, 542–543. The premises refer to subjective consciousness of absolute
+spirit. They characterize the purpose of worship and leave the realization of that purpose open. -/
+theorem faithAndTheEndOfWorship :
+    ∀ (F C W : Type) (certainty containsOpposition : F → C → Prop) (cultus : W → F → Prop)
+      (aimsToConfirm aimsAtReconciliation : W → C → Prop), (∀ (f : F) (c : C), (certainty f c) →
+      (containsOpposition f c)) → (∀ (w : W) (f : F) (c : C), (cultus w f) → (containsOpposition f
+      c) → (aimsToConfirm w c)) → (∀ (w : W) (c : C), (aimsToConfirm w c) → (aimsAtReconciliation
+      w c)) → (∀ (w : W) (f : F) (c : C), (cultus w f) → (certainty f c) → (aimsToConfirm w c) ∧
+      (aimsAtReconciliation w c)) := by
+  intro F C W certainty containsOpposition cultus aimsToConfirm aimsAtReconciliation relation confirm concrete w f c devotion belief
+  have verifies := confirm w f c devotion (relation f c belief)
+  exact ⟨verifies,concrete w c verifies⟩
 
--- §§574–577。问在上述函数解释中怎样从第一条回路得到另两条，须检验前两步的像分别覆盖哪些规定。
-theorem circleCriterion (f : A → B) (g : B → C) (h : C → A) :
-    ThreeInferences f g h ↔ Returns f g h ∧ Onto f ∧ Onto g := by
-  constructor
-  · intro tri
-    exact ⟨tri.throughNature, fun b => ⟨h (g b), tri.throughSpirit b⟩,
-      fun c => ⟨f (h c), tri.throughReason c⟩⟩
-  · rintro ⟨first, allNature, allSpirit⟩
-    have second := rotateMiddle first allNature
-    exact ⟨first, second, rotateMiddle second allSpirit⟩
+/-- §§556–558, GW 20, 543–544. The restriction to spirit’s own body explains the priority of the
+human figure in §558. The final premise applies to this figure Hegel’s broader account of the
+meaning of natural forms for art. The remark takes up imitation. -/
+theorem theHumanFigureAsTheBodilyExpressionOfSpirit :
+    ∀ (F : Type) (humanFigure spiritsOwnBody intuitiveExpression naturalShape
+      understoodInItsMeaning : F → Prop), (∀ (f : F), (intuitiveExpression f) → (spiritsOwnBody
+      f)) → (∀ (f : F), (spiritsOwnBody f) → (humanFigure f)) → (∀ (f : F), (humanFigure f) →
+      (naturalShape f)) → (∀ (f : F), (naturalShape f) → (intuitiveExpression f) →
+      (understoodInItsMeaning f)) → (∀ (f : F), (intuitiveExpression f) → (humanFigure f) ∧
+      (understoodInItsMeaning f)) := by
+  intro F humanFigure spiritsOwnBody intuitiveExpression naturalShape understoodInItsMeaning requires embodied natural significance f h
+  have figure := embodied f (requires f h)
+  exact ⟨figure,significance f (natural f figure) h⟩
 
--- §§15、189、574–577。§15 说各部分各成圆圈。这里在自然域保留第一步达不到的一个值，检查仅从逻辑出发的回路。
-theorem oneReturnIsInsufficient :
-    ∃ (f : Unit → Bool) (g : Bool → Unit) (h : Unit → Unit),
-      Returns f g h ∧ ¬ ThreeInferences f g h := by
-  refine ⟨fun _ => false, fun _ => (), id, fun _ => rfl, ?_⟩
-  intro tri
-  exact unmediatedTerm (b := true) (fun _ => Bool.false_ne_true) tri.throughSpirit
+/-- §§566–569, GW 20, 551–552. The move from negativity to return is Hegel's account of the
+process. The formula treats both death and self-identity in negativity as conditions in that
+account. -/
+theorem theObjectiveUnityOfUniversalAndIndividual :
+    ∀ (C : Type) (sonInTime immediateUnity death identityInNegativity unityForItself
+      objectiveReconciliation : C → Prop), (∀ (c : C), (sonInTime c) → (immediateUnity c)) → (∀ (c
+      : C), (death c) → (identityInNegativity c) → (immediateUnity c) → (unityForItself c)) → (∀
+      (c : C), (unityForItself c) → (objectiveReconciliation c)) → (∀ (c : C), (sonInTime c) →
+      (death c) → (identityInNegativity c) → (immediateUnity c) ∧ (unityForItself c) ∧
+      (objectiveReconciliation c)) := by
+  intro C sonInTime immediateUnity death identityInNegativity unityForItself objectiveReconciliation first returns whole c incarnate dies remains
+  have i := first c incarnate
+  have u := returns c dies remains i
+  exact ⟨i,u,whole c u⟩
 
--- §§15、574–577。逐点复原会排除不同起点合并的情形。若只复原选定的规定，可对照下文 natureVariation。
-theorem allLegsFaithful {f : A → B} {g : B → C} {h : C → A}
-    (tri : ThreeInferences f g h) :
-    (Onto f ∧ ∀ x y, f x = f y → x = y) ∧
-    (Onto g ∧ ∀ x y, g x = g y → x = y) ∧
-    (Onto h ∧ ∀ x y, h x = h y → x = y) := by
-  obtain ⟨first, coverF, coverG⟩ := (circleCriterion f g h).mp tri
-  exact ⟨⟨coverF, fun _ _ => firstLegFaithful first⟩,
-    ⟨coverG, fun _ _ => firstLegFaithful tri.throughSpirit⟩,
-    ⟨fun a => ⟨g (f a), first a⟩, fun _ _ => firstLegFaithful tri.throughReason⟩⟩
+/-- §§569–570, GW 20, 552–553. The first premise takes faith in its active sense in §570. The
+relinquishment of one's immediate will remains a condition of the conclusion. -/
+theorem theUnityBelievedAndKnownAsOnesOwn :
+    ∀ (P U : Type) (initiallyOther believes followsExample knowsUnion : P → U → Prop)
+      (relinquishesOwnWill : P → Prop) (accomplished : U → Prop), (∀ (p : P) (u : U), (believes p
+      u) → (accomplished u) → (followsExample p u)) → (∀ (p : P) (u : U), (followsExample p u) →
+      (relinquishesOwnWill p) → (knowsUnion p u)) → (∀ (p : P), (∃ (u : U), (initiallyOther p u) ∧
+      (accomplished u) ∧ (believes p u)) → (relinquishesOwnWill p) → (∃ (u : U), (initiallyOther p
+      u) ∧ (accomplished u) ∧ (followsExample p u) ∧ (knowsUnion p u))) := by
+  intro P U initiallyOther believes followsExample knowsUnion relinquishesOwnWill accomplished pattern recognizes p h givesUp
+  obtain ⟨u,other,done,faith⟩ := h
+  have follows := pattern p u faith done
+  exact ⟨u,other,done,follows,recognizes p u follows givesUp⟩
 
--- 待证 §§574–577　自知的理性｜把返回理解为逐项复原会要求每一步双射。原文中的自然外在性和偶然性如何容许这种要求，须先决定以哪些内容而非哪些单个对象作比较。
+/-- §§572–573, GW 20, 554–555. The domain is restricted to the determinations of absolute spirit
+in §572. The passage from necessity to freedom within conceptual knowledge is a substantive
+premise, as it is in Hegel's logic. -/
+theorem theConceptOfArtAndReligion :
+    ∀ (D : Type) (artistic religious unitedInIntuition comprehended knownNecessary knownFree : D →
+      Prop), (∀ (d : D), ((artistic d) ∨ (religious d)) → (unitedInIntuition d)) → (∀ (d : D),
+      (unitedInIntuition d) → (comprehended d)) → (∀ (d : D), (comprehended d) → (knownNecessary
+      d)) → (∀ (d : D), (comprehended d) → (knownNecessary d) → (knownFree d)) → (∀ (d : D),
+      ((artistic d) ∨ (religious d)) → (comprehended d) ∧ (knownNecessary d) ∧ (knownFree d)) := by
+  intro D artistic religious unitedInIntuition comprehended knownNecessary knownFree intuition thought necessary free d h
+  have t := thought d (intuition d h)
+  have n := necessary d t
+  exact ⟨t,n,free d t n⟩
+
+/-- §§17, 574, GW 20, 59, 569. Section 17 requires the standpoint that first appears immediate
+to become the final result within science. Section 574 describes the logical as the
+universality confirmed in concrete content as its actuality. Reading this as the fulfilment of
+§17 gives the second premise. -/
+theorem theStandpointRecoveredInScience :
+    ∀ (P C : Type) (opening immediateAtFirst lastResult : P → Prop) (confirmedIn : P → C → Prop),
+      (∀ (p : P), (opening p) → (immediateAtFirst p) ∧ (lastResult p)) → (∀ (p : P), (opening p) →
+      (lastResult p) → (∃ (c : C), (confirmedIn p c))) → ∀ (p : P), (opening p) → (∃ (c : C),
+      (immediateAtFirst p) ∧ (lastResult p) ∧ (confirmedIn p c)) := by
+  intro P C opening immediateAtFirst lastResult confirmedIn position vindicated p start
+  obtain ⟨initial,result⟩ := position p start
+  obtain ⟨c,h⟩ := vindicated p start result
+  exact ⟨c,initial,result,h⟩
+
+/-- §189, GW 20, 197–198. In §189 each premise of the first figure receives its mediation in
+one of the other two. They in turn presuppose the other figures. Following the mediation of
+both premises, starting with any one figure, brings all three into consideration. -/
+theorem theCircleOfMediations :
+    ∀ (included : MediatingFigure → Prop), (∃ (f : MediatingFigure), (included f)) → (∀ (f :
+      MediatingFigure), (included f) → (∃ (g h : MediatingFigure), (included g) ∧ (included h) ∧
+      (mediatedLink g) = (firstPremise f) ∧ (mediatedLink h) = (secondPremise f))) → ∀ (j :
+      MediatingFigure), (included j) := by
+  intro included start closed j
+  obtain ⟨f,hf⟩ := start
+  obtain ⟨g,h,hg,hh,a,b⟩ := closed f hf
+  have split : j = f ∨ j ≠ f := by
+    cases j <;> cases f <;> simp
+  rcases split with eq | ne
+  · exact eq.symm ▸ hf
+  · rcases (premiseMediationByAnotherFigure f j).mpr ne with e | e
+    · exact (identifyingTheMediatingFigure g j (a.trans e.symm)) ▸ hg
+    · exact (identifyingTheMediatingFigure h j (b.trans e.symm)) ▸ hh
+
+/-- §§575–577, GW 20, 569–571. The first two appearances are the very ones to which §577
+refers back. The third middle is self-knowing reason. The final premise spells out what the
+third syllogism says about spirit, nature and the two appearances. -/
+theorem natureAndSpiritInTheThreeSyllogisms :
+    ∀ (S T : Type) (middle presupposed universalEnd manifestation : S → T → Prop) (one two three :
+      S) (nature spirit reason : T), (middle one nature) → (middle two spirit) → (presupposed two
+      nature) → (middle three reason) → (∀ (r : T), (middle three r) → (presupposed three spirit)
+      ∧ (universalEnd three nature) ∧ (manifestation one r) ∧ (manifestation two r)) → (∃ (n s r :
+      T), (middle one n) ∧ (presupposed two n) ∧ (universalEnd three n) ∧ (middle two s) ∧
+      (presupposed three s) ∧ (middle three r) ∧ (manifestation one r) ∧ (manifestation two r)) := by
+  intro S T middle presupposed universalEnd manifestation one two three nature spirit reason n s pres r roles
+  obtain ⟨sp,na,a,b⟩ := roles reason r
+  exact ⟨nature,spirit,reason,n,pres,na,s,sp,r,a,b⟩
 
 end PhilosophyLean.HegelEncyclopedia
 
 
 namespace PhilosophyLean.HegelEncyclopedia.Introduction
 
-variable {X A B C I J K : Type}
+/-- Preface to the second edition, GW 20, 11–12. Hegel reads Spinoza here. The absence of a
+distinction in God is traced to the exclusion of evil. To represent the charge against Spinoza
+the last premise takes identifying good and evil in God to involve placing evil in God. -/
+theorem evilOnlyInDivision :
+    ∀ (X : Type) (unity goodItself divided evilPresent distinction identityOfGoodAndEvil : X →
+      Prop) (god human : X), (unity god) → (distinction human) → (∀ (x : X), (unity x) →
+      (goodItself x) ∧ ¬divided x) → (∀ (x : X), (evilPresent x) → (divided x)) → (∀ (x : X),
+      (distinction x) → (evilPresent x)) → (∀ (x : X), (identityOfGoodAndEvil x) → (evilPresent
+      x)) → (goodItself god) ∧ ¬evilPresent god ∧ ¬identityOfGoodAndEvil god ∧ ¬distinction god ∧
+      (evilPresent human) ∧ (divided human) := by
+  intro X unity goodItself divided evilPresent distinction identityOfGoodAndEvil god human divine humanDifference undivided evil difference identity
+  obtain ⟨good,together⟩ := undivided god divine
+  have excluded : ¬evilPresent god := fun e => together (evil god e)
+  have present := difference human humanDifference
+  exact ⟨good,excluded,fun h => excluded (identity god h),fun h => excluded (difference god h),present,evil human present⟩
 
-/- GW 20，页 8–12。第二版序把「神中没有善恶之分」解释为恶不在其中。
-把同处一域的对举同两谓词同延区分开。以两处为见证检验能否由前者的
-缺席取消人的区别。这里重建黑格尔所作的归属，不判定斯宾诺莎本义。 -/
-def Opposition (domain good evil : X → Prop) :=
-  (∃ x, domain x ∧ good x) ∧ (∃ y, domain y ∧ evil y)
+/-- §10, GW 20, 50–51. The remark distinguishes this examination from inspection of an ordinary
+instrument. The issue is priority over any exercise of cognition. Hegel allows that the capacity
+of philosophical thinking must be justified within philosophy. -/
+theorem examiningCognitionIsKnowing :
+    ∀ (A : Type) (justifiesCapacity investigatesCognition knows beforeAllKnowing : A → Prop), (∀
+      (a : A), (justifiesCapacity a) → (investigatesCognition a)) → (∀ (a : A),
+      (investigatesCognition a) → (knows a)) → (∀ (a : A), (beforeAllKnowing a) → ¬knows a) → (∀
+      (a : A), (justifiesCapacity a) → (knows a) ∧ ¬beforeAllKnowing a) := by
+  intro A justifiesCapacity investigatesCognition knows beforeAllKnowing requires examining prior a justify
+  have act := examining a (requires a justify)
+  exact ⟨act,fun p => prior a p act⟩
 
-theorem exclusionAndDistinction {divine human good evil : X → Prop}
-    (positive : ∃ x, divine x ∧ good x)
-    (excludes : ∀ x, divine x → ¬ evil x)
-    (inMan : Opposition human good evil) :
-    ¬ Opposition divine good evil ∧
-    ¬ (∀ x, divine x → (good x ↔ evil x)) ∧
-    ∃ y, human y ∧ evil y ∧ ¬ divine y := by
-  obtain ⟨x, hx, gx⟩ := positive
-  obtain ⟨y, hy, ey⟩ := inMan.2
-  exact ⟨fun h => h.2.elim fun z hz => excludes z hz.1 hz.2,
-    fun eq => excludes x hx ((eq x hx).mp gx), y, hy, ey, fun d => excludes y d ey⟩
+/-- §§14–15, GW 20, 56. In §15 the reason for exceeding the limitation of the element is the
+totality of the individual circle. The status of each circle as a necessary moment is another
+explicit claim in the paragraph. -/
+theorem theCircleOfCircles :
+    ∀ (S E : Type) (part whole necessaryMoment : S → Prop) (inElement exceeds : S → E → Prop)
+      (groundsWider : S → S → Prop), (∀ (s : S), (part s) → (whole s) ∧ (∃ (e : E), (inElement s
+      e))) → (∀ (s : S) (e : E), (whole s) → (inElement s e) → (exceeds s e)) → (∀ (s : S) (e :
+      E), (exceeds s e) → (∃ (t : S), (groundsWider s t))) → (∀ (s : S), (part s) →
+      (necessaryMoment s)) → (∀ (s : S), (part s) → (whole s) ∧ (necessaryMoment s) ∧ (∃ (e : E)
+      (t : S), (inElement s e) ∧ (exceeds s e) ∧ (groundsWider s t))) := by
+  intro S E part whole necessaryMoment inElement exceeds groundsWider circle totality further needed s member
+  obtain ⟨full,e,own⟩ := circle s member
+  have beyond := totality s e full own
+  obtain ⟨t,wider⟩ := further s e beyond
+  exact ⟨full,needed s member,e,t,own,beyond,wider⟩
 
-/- GW 20，页 50–51，§10。把「先检验才可认识」的强读法落实到每次认识，
-包括作出检验的那次。补设先后可用自然数编号，可有同一时刻的多项活动。
-若只要求认识特定对象之前作检验，下述全称前提即不适用。 -/
-theorem noPriorExamination {knows examines : Nat → Prop}
-    (cognitive : ∀ t, examines t → knows t)
-    (prior : ∀ t, knows t → ∃ s, s < t ∧ examines s) :
-    ∀ t, ¬ knows t := by
-  intro t
-  induction t using Nat.strongInductionOn with
-  | ind n ih =>
-    intro h
-    obtain ⟨s, lt, test⟩ := prior n h
-    exact ih s lt (cognitive s test)
+/-- §§17–18, GW 20, 59–60. In §17 the starting point must become the final result in science
+itself. The opening of §18 marks the following division as anticipatory. Giving the division
+here means exhibiting its necessity from the idea. -/
+theorem theDivisionAsAnticipated :
+    ∀ (W I : Type) (givesDivision exhibitsIdea : W → I → Prop) (wholeScience preliminary : W →
+      Prop), (∀ (w : W) (i : I), (givesDivision w i) → (exhibitsIdea w i)) → (∀ (w : W) (i : I),
+      (exhibitsIdea w i) → (wholeScience w)) → (∀ (w : W), (preliminary w) → ¬wholeScience w) → (∀
+      (w : W) (i : I), (givesDivision w i) → (wholeScience w)) ∧ (∀ (w : W) (i : I), (preliminary
+      w) → ¬givesDivision w i) := by
+  intro W I givesDivision exhibitsIdea wholeScience preliminary grasp full initial
+  have need : ∀ w i, givesDivision w i → wholeScience w := fun w i h => full w i (grasp w i h)
+  exact ⟨need,fun w i first h => initial w first (need w i h)⟩
 
-/- GW 20，页 56–60，§§14–18。「在他在中」与「已从他在返回」是两种
-说明一个环节处于何种关系的规定。这里检验按关系区别环节的读法。
-把纯粹开端、不脱离其外在性的他在、已经返回分别落实为有见证的三种情形。
-同一理念由共同的内容项表示，见证是呈现位置，并非三个实体。 -/
-def Profile (outside returned : X → Prop) (x y : X) :=
-  (outside x ↔ outside y) ∧ (returned x ↔ returned y)
+/-- §§17, 236, 574, GW 20, 59, 228, 569. The first premise concerns the self-thinking Idea at
+the conclusion of the entire system. The second states how the demand of §17 is met. The
+immediate form of the beginning has changed. -/
+theorem theLogicalAsTheResultOfScience :
+    ∀ (I C : Type) (initialLogical selfThinking resultOfScience : I → Prop) (actualIn confirmedIn
+      : I → C → Prop), (∀ (i : I), (selfThinking i) → (∃ (c : C), (actualIn i c) ∧ (confirmedIn i
+      c))) → (∀ (i : I) (c : C), (initialLogical i) → (actualIn i c) → (confirmedIn i c) →
+      (resultOfScience i)) → (∀ (i : I), (initialLogical i) → (selfThinking i) → (resultOfScience
+      i) ∧ (∃ (c : C), (actualIn i c) ∧ (confirmedIn i c))) := by
+  intro I C initialLogical selfThinking resultOfScience actualIn confirmedIn concrete returns i first thought
+  obtain ⟨c,a,b⟩ := concrete i thought
+  exact ⟨returns i c first a b,c,a,b⟩
 
-theorem threePositions {outside returned : X → Prop} {l n s : X}
-    (atStart : ¬ outside l ∧ ¬ returned l) (alien : outside n)
-    (home : returned s) (apart : ∀ x, outside x → ¬ returned x) :
-    (l ≠ n ∧ n ≠ s ∧ l ≠ s) ∧
-    ∀ x, Profile outside returned x l ∨
-      Profile outside returned x n ∨ Profile outside returned x s := by
-  have ns := apart n alien
-  have so : ¬ outside s := fun h => apart s h home
-  refine ⟨⟨fun e => atStart.1 (e.symm ▸ alien), fun e => ns (e.symm ▸ home),
-    fun e => atStart.2 (e.symm ▸ home)⟩, ?_⟩
-  intro x
-  by_cases a : outside x
-  · exact Or.inr (Or.inl ⟨iff_of_true a alien, iff_of_false (apart x a) ns⟩)
-  by_cases b : returned x
-  · exact Or.inr (Or.inr ⟨iff_of_false a so, iff_of_true b home⟩)
-  exact Or.inl ⟨iff_of_false a atStart.1, iff_of_false b atStart.2⟩
+/-- §§18, 244, 247, 575, GW 20, 59–60, 231, 237, 569–570. The first two premises read §§18, 244
+and 247 together with §575. The last premise follows the concluding clause in 1830. Hegel
+specifies what is posited in one extreme without naming that extreme here. -/
+theorem natureAsTheMiddleOfTheFirstSyllogism :
+    ∀ (L N S : Type) (becomesNature : L → N → Prop) (becomesSpirit : N → S → Prop)
+      (ideaInOtherness independentThird : N → Prop) (joins outwardTransition courseOfNecessity
+      freedomPositedAtOneExtreme : L → N → S → Prop), (∀ (l : L) (n : N), (becomesNature l n) →
+      (ideaInOtherness n)) → (∀ (n : N), (ideaInOtherness n) → ¬independentThird n) → (∀ (l : L)
+      (n : N) (s : S), (becomesNature l n) → (becomesSpirit n s) → (joins l n s) ∧
+      (outwardTransition l n s)) → (∀ (l : L) (n : N) (s : S), (outwardTransition l n s) →
+      (courseOfNecessity l n s) ∧ (freedomPositedAtOneExtreme l n s)) → (∀ (l : L) (s : S), (∃ (n
+      : N), (becomesNature l n) ∧ (becomesSpirit n s)) → (∃ (n : N), (joins l n s) ∧
+      (ideaInOtherness n) ∧ ¬independentThird n ∧ (outwardTransition l n s) ∧ (courseOfNecessity l
+      n s) ∧ (freedomPositedAtOneExtreme l n s))) := by
+  intro L N S becomesNature becomesSpirit ideaInOtherness independentThird joins outwardTransition courseOfNecessity freedomPositedAtOneExtreme nature within first appears l s throughNature
+  obtain ⟨n,ln,ns⟩ := throughNature
+  have idea := nature l n ln
+  obtain ⟨middle,form⟩ := first l n s ln ns
+  exact ⟨n,middle,idea,within n idea,form,appears l n s form⟩
 
-/- 页 57、60。§16 尚未规定多少环节构成一门科学。由上面的穷尽性走到
-恰好三个位置，须再问同一关系说明是否已足以辨认位置。正反两个方向分开。 -/
-theorem exhaustsExactlyWhen {outside returned : X → Prop} {l n s : X}
-    (atStart : ¬ outside l ∧ ¬ returned l) (alien : outside n)
-    (home : returned s) (apart : ∀ x, outside x → ¬ returned x) :
-    (∀ x, x = l ∨ x = n ∨ x = s) ↔
-      (∀ x y, Profile outside returned x y → x = y) := by
-  have ns := apart n alien
-  have so : ¬ outside s := fun h => apart s h home
-  constructor
-  · intro all x y same
-    rcases all x with rfl | rfl | rfl <;> rcases all y with rfl | rfl | rfl
-    · rfl
-    · exact (atStart.1 (same.1.mpr alien)).elim
-    · exact (atStart.2 (same.2.mpr home)).elim
-    · exact (atStart.1 (same.1.mp alien)).elim
-    · rfl
-    · exact (ns (same.2.mpr home)).elim
-    · exact (atStart.2 (same.2.mp home)).elim
-    · exact (so (same.1.mpr alien)).elim
-    · rfl
-  · intro separate x
-    rcases (threePositions atStart alien home apart).2 x with h | h | h
-    · exact Or.inl (separate _ _ h)
-    · exact Or.inr (Or.inl (separate _ _ h))
-    · exact Or.inr (Or.inr (separate _ _ h))
-
-/- GW 20，页 57–60、569–571，§§16–18、574–577。§574 所说的返回涉及
-经具体内容证实的普遍性。a、b、c 从每一部的呈现中取出拟比较的规定；
-F、G、H 是在这些规定之间解释的过渡。三个相容条件均需就材料验证。
-以下检验同一条具体路径能否只在选定规定上返回。 -/
-def Preserves (f : A → B) (g : B → C) (h : C → A) (a : A → I) :=
-  ∀ x, a (h (g (f x))) = a x
-
-theorem selectedCriterion {f : A → B} {g : B → C} {h : C → A}
-    {a : A → I} {b : B → J} {c : C → K} {F : I → J} {G : J → K} {H : K → I}
-    (available : Onto a)
-    (left : ∀ x, b (f x) = F (a x)) (middle : ∀ y, c (g y) = G (b y))
-    (right : ∀ z, a (h z) = H (c z)) :
-    ThreeInferences F G H ↔ Preserves f g h a ∧ Onto F ∧ Onto G := by
-  have link : ∀ x, a (h (g (f x))) = H (G (F (a x))) := by
-    intro x
-    rw [right, middle, left]
-  rw [circleCriterion]
-  constructor
-  · rintro ⟨r, u, v⟩
-    exact ⟨fun x => (link x).trans (r _), u, v⟩
-  · rintro ⟨r, u, v⟩
-    refine ⟨?_, u, v⟩
-    intro i
-    obtain ⟨x, rfl⟩ := available i
-    exact (link x).symm.trans (r x)
-
-/- 页 58、569。若精神的把握已把两项自然呈现并作同一项，任何声称在
-自然一端得以复原的规定必须对这两项取同一值。反过来，若每个精神项
-都由自然项给出，上述不变性正好容许经精神项读出该规定。
-反向构造读法需要选取原像，不保证读法正好就是原定的后两步。 -/
-theorem recoverableCriterion {g : B → C} (covers : Onto g) (b : B → J) :
-    Expressible g b ↔ ∀ y z, g y = g z → b y = b z := by
-  constructor
-  · rintro ⟨read, ok⟩ y z e
-    exact (ok y).symm.trans ((congrArg read e).trans (ok z))
-  · intro stable
-    exact ⟨fun t => b (Classical.choose (covers t)),
-      fun y => stable _ _ (Classical.choose_spec (covers (g y)))⟩
-
-/- 页 58、60、569–570。以第一分量表示可辨别的普遍规定，第二分量表示
-自然个别化的偶然差异。三个规定域均有两个值，排除删光内容的空例。
-在此模型中还能精确刻画自然一端全部能返回的规定。 -/
-theorem natureVariation :
-    let f : Bool → Bool × Bool := fun x => (x, false)
-    let g : Bool × Bool → Bool := Prod.fst
-    ThreeInferences (id : Bool → Bool) id id ∧
-      ¬ ThreeInferences f g id ∧
-      ∀ q : Bool × Bool → J, Preserves g id f q ↔
-        ∀ x, q (x, false) = q (x, true) := by
-  intro f g
-  refine ⟨(selectedCriterion (a := id) (b := g) (c := id) (f := f) (g := g)
-    (h := id) (F := id) (G := id) (H := id) (fun i => ⟨i, rfl⟩)
-    (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)).mpr
-      ⟨fun _ => rfl, fun i => ⟨i, rfl⟩, fun i => ⟨i, rfl⟩⟩, ?_, ?_⟩
-  · intro tri
-    have collapsed := (allLegsFaithful tri).2.1.2 (true, false) (true, true) rfl
-    exact Bool.false_ne_true (congrArg Prod.snd collapsed)
-  · intro q
-    constructor
-    · exact fun r x => r (x, true)
-    · rintro stable ⟨x, d⟩
-      cases d
-      · rfl
-      · exact stable x
+/-- §§381, 576, GW 20, 381–382, 570. Cognition is restricted to science as it appears in the
+second syllogism. The two predicates concerning freedom come from the concluding clause of the
+1830 text. -/
+theorem spiritAsTheMiddleOfTheSecondSyllogism :
+    ∀ (N S L K : Type) (presupposes : S → N → Prop) (joins : S → N → L → Prop) (cognitionOf : K →
+      S → Prop) (aimsAtFreedom pathToFreedom : K → Prop), (∀ (s : S) (n : N) (l : L), (joins s n
+      l) → (presupposes s n)) → (∀ (s : S) (n : N) (l : L), (joins s n l) → (∃ (k : K),
+      (cognitionOf k s))) → (∀ (k : K) (s : S), (cognitionOf k s) → (aimsAtFreedom k) ∧
+      (pathToFreedom k)) → (∀ (n : N) (l : L), (∃ (s : S), (joins s n l)) → (∃ (s : S) (k : K),
+      (presupposes s n) ∧ (joins s n l) ∧ (cognitionOf k s) ∧ (aimsAtFreedom k) ∧ (pathToFreedom
+      k))) := by
+  intro N S L K presupposes joins cognitionOf aimsAtFreedom pathToFreedom nature science freedom n l h
+  obtain ⟨s,m⟩ := h
+  obtain ⟨k,c⟩ := science s n l m
+  exact ⟨s,k,nature s n l m,m,c,freedom k s c⟩
 
 end PhilosophyLean.HegelEncyclopedia.Introduction
 
@@ -1554,461 +1842,459 @@ end PhilosophyLean.HegelLogic.Opening
 
 
 namespace PhilosophyLean.HegelEncyclopedia.Preliminary
-open PhilosophyLean.HegelEncyclopedia.Introduction
 
-variable {X S C V I : Type}
+/-- §20, GW 20, 62–65. Hegel calls the connection in representation a mere also. The absence of
+an internal link concerns how these predicates are presented. The understanding goes on to
+introduce relations of necessity among isolated determinations. -/
+theorem connectedByTheBareAlso :
+    ∀ (P S : Type) (ascribed : S → P → Prop) (merelyAdded shareSubject standApart
+      internallyConnected : P → P → Prop) (god : S) (creator wise powerful : P), (ascribed god
+      creator) → (ascribed god wise) → (ascribed god powerful) → (merelyAdded creator wise) →
+      (merelyAdded wise powerful) → (∀ (s : S) (p q : P), (ascribed s p) → (ascribed s q) →
+      (shareSubject p q)) → (∀ (p q : P), (merelyAdded p q) → (standApart p q)) → (∀ (p q : P),
+      (standApart p q) → ¬internallyConnected p q) → (shareSubject creator wise) ∧ (shareSubject
+      wise powerful) ∧ ¬internallyConnected creator wise ∧ ¬internallyConnected wise powerful := by
+  intro P S ascribed merelyAdded shareSubject standApart internallyConnected god creator wise powerful a b c ab bc common separate external
+  exact ⟨common god creator wise a b,common god wise powerful b c,external creator wise (separate creator wise ab),external wise powerful (separate wise powerful bc)⟩
 
-/-- GW 20, 64、71。逐个核谓词可同属一个主体，尚未核它们之间的必然联系。
-取两个可容许情形，固定当下的共属，仅改变另一个情形中的后件。 -/
-theorem conjunctionGap :
-    ∃ p q r : Bool → Prop, p true ∧ q true ∧ r true ∧
-      (∀ w, p w → q w) ∧ ¬ (∀ w, p w → r w) :=
-  ⟨fun _ => True, fun _ => True, fun x => x = true,
-    trivial,trivial,rfl,fun _ h => h,fun h => Bool.noConfusion (h false trivial)⟩
+/-- §20, GW 20, 62–65. The shared applicability of I is what Hegel calls an external form of
+universality. The later account of I as pure relation to self requires abstraction from all
+particularity as well. -/
+theorem theUniversalityOfSayingI :
+    ∀ (S : Type) (saysI : S → Prop) (means : S → S → Prop) (fallsUnderI : S → Prop), (∀ (s : S),
+      (saysI s) → (means s s) ∧ (∀ (u : S), u ≠ s → ¬means s u)) → (∀ (s : S), (saysI s) →
+      (fallsUnderI s)) → (∀ (a b : S), (saysI a) → (saysI b) → a ≠ b → (means a a) ∧ ¬means a b ∧
+      (means b b) ∧ ¬means b a ∧ (fallsUnderI a) ∧ (fallsUnderI b)) := by
+  intro S saysI means fallsUnderI intended everyone a b sa sb distinct
+  obtain ⟨ownA,excludeA⟩ := intended a sa
+  obtain ⟨ownB,excludeB⟩ := intended b sb
+  exact ⟨ownA,excludeA b (Ne.symm distinct),ownB,excludeB a distinct,everyone a sa,everyone b sb⟩
 
-/-- GW 20, 65。“我”的公共形式和在某次发言中的指称。两个人用同一词形，
-若另给说话位置，则有统一的取值规则。这个补设不将语境直接算入词形。 -/
-theorem speaker (a b : S) (ne : a ≠ b) :
-    ¬ Expressible (fun _ : S => ()) id ∧
-    Expressible (fun x : S => ((),x)) id :=
-  ⟨moreThanShape (x := a) (y := b) rfl ne, Prod.snd, fun _ => rfl⟩
+/-- §§21–22, GW 20, 65–66. The modification in §22 concerns the manner in which the content was
+first felt, intuited or represented. The requirement that its true nature comes to consciousness
+through reflection is a substantive premise. -/
+theorem reflectionChangesTheInitialForm :
+    ∀ (O F : Type) (initial alteredByReflection : O → F → Prop) (natureAppears reflected : O →
+      Prop), (∀ (x : O), (natureAppears x) → (reflected x)) → (∀ (x : O), (reflected x) → (∃ (f :
+      F), (initial x f) ∧ (alteredByReflection x f))) → (∀ (x : O), (natureAppears x) → (∃ (f :
+      F), (initial x f) ∧ (alteredByReflection x f))) ∧ (∀ (x : O), (∀ (f : F), (initial x f) →
+      ¬alteredByReflection x f) → ¬natureAppears x) := by
+  intro O F initial alteredByReflection natureAppears reflected requires change
+  have mediation := fun x h => change x (requires x h)
+  refine ⟨mediation,?_⟩
+  intro x unchanged visible
+  obtain ⟨f,original,altered⟩ := mediation x visible
+  exact unchanged f original altered
 
-/- §§21–25 页 65–68。把经验场合分解为对象与主体的特殊状态。经反思得到的
-判断 tally 与独立给定的对象规定 fact 分列。区分两个检验：更换主体状态是否
-保持判断，保持下来的判断有没有说中规定。pick 选取每个对象的一个校验场合。
-这是判读“舍弃特殊性”的模型，§21 称反思可及真相为旧信念。 -/
-def impartial (tally : X × S → V) :=
-  ∀ x s t, tally (x,s) = tally (x,t)
+/-- §§21–24, GW 20, 65–68. Hegel attributes the product to me in my simple universality. The
+premise about freedom concerns the activity of the thinking I described in §23. The term
+objective thought is introduced in §24. -/
+theorem myThinkingAndTheNatureOfTheThing :
+    ∀ (A O T : Type) (reflectionOn : A → O → Prop) (produces : A → T → Prop) (expressesNature : T
+      → O → Prop) (mine freeActivity : A → Prop) (productOfMyThinking objectiveThought : T →
+      Prop), (∀ (a : A) (x : O), (reflectionOn a x) → (∃ (t : T), (produces a t) ∧
+      (expressesNature t x))) → (∀ (a : A), (mine a) → (freeActivity a)) → (∀ (a : A) (t : T),
+      (freeActivity a) → (produces a t) → (productOfMyThinking t)) → (∀ (t : T) (x : O),
+      (productOfMyThinking t) → (expressesNature t x) → (objectiveThought t)) → (∀ (a : A) (x :
+      O), (reflectionOn a x) → (mine a) → (∃ (t : T), (productOfMyThinking t) ∧ (expressesNature t
+      x) ∧ (objectiveThought t))) := by
+  intro A O T reflectionOn produces expressesNature mine freeActivity productOfMyThinking objectiveThought result free own objective a x act me
+  obtain ⟨t,made,nature⟩ := result a x act
+  have product := own a t (free a me) made
+  exact ⟨t,product,nature,objective t x product nature⟩
 
-theorem objectReading (s : S) (tally : X × S → V) :
-    Expressible Prod.fst tally ↔ impartial tally := by
-  rw [recoverableCriterion (g := Prod.fst) (fun x => ⟨(x,s),rfl⟩)]
-  constructor
-  · exact fun h x u v => h (x,u) (x,v) rfl
-  · rintro h ⟨x,u⟩ ⟨y,v⟩ e
-    change x = y at e
-    subst y
-    exact h x u v
+/-- §25, GW 20, 68–69. The two forms concern a lasting opposition to the objective and a
+limitation of content which holds determinations apart from one another and from the absolute.
+The adequacy requirement spells out the step to Hegel's conclusion. -/
+theorem thoughtConfinedToFiniteDeterminations :
+    ∀ (T D : Type) (uses : T → D → Prop) (subjectiveOnly limitedContent fixedOpposition
+      adequateToTruth : D → Prop) (truthEnters : T → Prop), (∀ (d : D), (subjectiveOnly d) ∨
+      (limitedContent d) → (fixedOpposition d)) → (∀ (d : D), (fixedOpposition d) →
+      ¬adequateToTruth d) → (∀ (t : T), (truthEnters t) → (∃ (d : D), (uses t d) ∧
+      (adequateToTruth d))) → (∀ (t : T), (∀ (d : D), (uses t d) → (subjectiveOnly d) ∨
+      (limitedContent d)) → ¬truthEnters t) := by
+  intro T D uses subjectiveOnly limitedContent fixedOpposition adequateToTruth truthEnters finite fails need t confined enters
+  obtain ⟨d,used,adequate⟩ := need t enters
+  exact fails d (finite d (confined d used)) adequate
 
-/-- 对给定的对象规定，逐一改换主体特殊性与逐一核对对象，两个条件合起来
-才足以从每一对象的一次校验推广到全部场合。 -/
-theorem calibration (pick : X → S) (tally : X × S → V) (fact : X → V) :
-    (∀ x s, tally (x,s) = fact x) ↔
-    impartial tally ∧ ∀ x, tally (x,pick x) = fact x :=
-  ⟨fun h => ⟨fun x u v => (h x u).trans (h x v).symm,fun x => h x _⟩,
-   fun h x s => (h.1 x s (pick x)).trans (h.2 x)⟩
+/-- §§20, 29, GW 20, 62–65, 71. The remedy of many names addresses the limited content of a
+single predicate. The inference instead draws on the further observation about the link among
+these determinations. The remark's attribution of this remedy is Hegel's. -/
+theorem manyNamesOfTheSameSubject :
+    ∀ (S P : Type) (nameOf : P → S → Prop) (differsInContent linkedBySubject takenExternally : P →
+      P → Prop), (∀ (s : S) (p q : P), (nameOf p s) → (nameOf q s) → (linkedBySubject p q)) → (∀
+      (p q : P), (linkedBySubject p q) → (differsInContent p q) → (takenExternally p q)) → (∀ (s :
+      S), (∃ (p q : P), (nameOf p s) ∧ (nameOf q s) ∧ (differsInContent p q)) → (∃ (p q : P),
+      (nameOf p s) ∧ (nameOf q s) ∧ (linkedBySubject p q) ∧ (takenExternally p q))) := by
+  intro S P nameOf differsInContent linkedBySubject takenExternally common external s pair
+  obtain ⟨p,q,a,b,different⟩ := pair
+  have joined := common s p q a b
+  exact ⟨p,q,a,b,joined,external p q joined different⟩
 
-/-- 判断随对象而变且不依主体差异，甚至均能区分所有对象；
-把真值标签颠倒仍会处处出错。 -/
-theorem inversion :
-    ∃ tally : Bool × Bool → Bool, impartial tally ∧
-      (∀ p q, tally p = tally q → p.1 = q.1) ∧
-      ∀ p, tally p ≠ p.1 := by
-  refine ⟨fun p => !p.1, fun _ _ _ => rfl, ?_, ?_⟩
-  · intro p q h
-    simpa using congrArg Bool.not h
-  · rintro ⟨x,y⟩
-    cases x <;> cases y <;> decide
+/-- §§30–31, GW 20, 71–72. Hegel sets the use of ready-made subjects in §30 beside the work done
+by the predicate in §31. The example is the statement that God is eternal. The conclusion
+concerns what the initial representation supplies before this work is done. -/
+theorem theSubjectDeterminedByItsPredicate :
+    ∀ (S P : Type) (measures suppliesDetermination : S → P → Prop) (fixedBefore needsThought : S →
+      Prop), (∀ (s : S) (p : P), (suppliesDetermination s p) → (needsThought s)) → (∀ (s : S),
+      (needsThought s) → ¬fixedBefore s) → (∀ (s : S) (p : P), (measures s p) →
+      (suppliesDetermination s p) → (measures s p) ∧ (needsThought s) ∧ ¬fixedBefore s) := by
+  intro S P measures suppliesDetermination fixedBefore needsThought throughPredicate notYet s p criterion gives
+  have need := throughPredicate s p gives
+  exact ⟨criterion,need,notYet s need⟩
 
-/-- §29 的众名。给每个名称一个可判定谓词。对任意（包括无限）名称族，
-精确检验所要表达的内容能否由全体谓词共同给出。只需在有实例的描述上读出。 -/
-def signatureOf (tests : I → X → Bool) (x : X) := fun i => tests i x
+/-- §36, GW 20, 74. The remark on natural theology describes the quantitative raising of an
+attribute to an eminent sense. That this procedure destroys its determinacy is Hegel's
+assessment. The demand for infinity is distinct from the attribution of a finite relation. -/
+theorem divineAttributesRaisedBeyondDetermination :
+    ∀ (P : Type) (relatesToFinite finiteInKind requiredInfinite raisedWithoutLimit indeterminate
+      keepsItsContent nameRemains : P → Prop), (∀ (p : P), (relatesToFinite p) → (finiteInKind p))
+      → (∀ (p : P), (finiteInKind p) → (requiredInfinite p) → (raisedWithoutLimit p)) → (∀ (p :
+      P), (raisedWithoutLimit p) → (indeterminate p)) → (∀ (p : P), (indeterminate p) →
+      ¬keepsItsContent p ∧ (nameRemains p)) → (∀ (p : P), (relatesToFinite p) → (requiredInfinite
+      p) → (finiteInKind p) ∧ ¬keepsItsContent p ∧ (nameRemains p)) := by
+  intro P relatesToFinite finiteInKind requiredInfinite raisedWithoutLimit indeterminate keepsItsContent nameRemains relation reply raised empty p finite required
+  have limited := relation p finite
+  exact ⟨limited,empty p (raised p (reply p limited required))⟩
 
-def actual (tests : I → X → Bool) (x : X) :
-    {u : I → Bool // ∃ y, signatureOf tests y = u} :=
-  ⟨signatureOf tests x, x, rfl⟩
-
-theorem namesTest (tests : I → X → Bool) (meaning : X → C) :
-    Expressible (actual tests) meaning ↔
-    ∀ x y, meaning x ≠ meaning y → ∃ i, tests i x ≠ tests i y := by
-  have onto : Onto (actual tests) := by
-    rintro ⟨_,x,rfl⟩
-    exact ⟨x,rfl⟩
-  rw [recoverableCriterion onto]
-  constructor
-  · intro h x y diff
-    apply Classical.byContradiction
-    intro no
-    apply diff
-    apply h
-    apply Subtype.eq
-    exact funext (fun i => Classical.byContradiction (fun ne => no ⟨i,ne⟩))
-  · intro h x y same
-    apply Classical.byContradiction
-    intro diff
-    obtain ⟨i,ne⟩ := h x y diff
-    exact ne (congrFun (congrArg Subtype.val same) i)
-
-/-- 无限多个不同的名称，每项在某处适用，却都看不见同一差别。 -/
-theorem manyNames :
-    ∃ t : Nat → Nat × Bool → Bool,
-      (∀ i j, t i = t j → i = j) ∧ (∀ i, ∃ x, t i x = true) ∧
-      ¬ Expressible (actual t) Prod.snd := by
-  let t := fun (i : Nat) (x : Nat × Bool) => decide (i = x.1)
-  refine ⟨t, ?_, fun i => ⟨(i,true), by simp [t]⟩, ?_⟩
-  · intro i j eq
-    have h := congrFun eq (j,true)
-    simpa [t] using h
-  · intro h
-    obtain ⟨i,ne⟩ := (namesTest t Prod.snd).mp h (0,true) (0,false) (by decide)
-    exact ne rfl
-
-/-- §§29、33、36。只保留没有任何反例的谓词，把否定一概排去。
-这一补读以普遍肯定模拟无规定的纯实在性，不把属性自身解释成数量。 -/
-theorem purePositive (tests : I → X → Bool) {meaning : X → C}
-    {x y : X} (diff : meaning x ≠ meaning y) :
-    ¬ Expressible (actual (fun i : {j // ∀ z, tests j z = true} => tests i.val)) meaning := by
-  intro h
-  obtain ⟨i,ne⟩ := (namesTest _ _).mp h x y diff
-  exact ne ((i.property x).trans (i.property y).symm)
-
-/-- §39。给每个自然数一次不同观察。即使序列没有末项，它仍可能在域中
-漏掉一点。调用原有经验限度定理。 -/
-theorem unlimitedObservations :
-    (∀ i j : Nat, some i = some j → i = j) ∧
-    ¬ ∀ p : Option Nat → Prop, (∀ x, True → (∃ i, x = some i) → p x) →
-      PhilosophyLean.HegelLogic.Requires (fun _ => True) p :=
-  ⟨fun _ _ h => Option.some.inj h, empiricalLimit (seen := fun x : Option Nat => ∃ i, x = some i) (domain := fun _ => True) (x := none) trivial
-    (by rintro ⟨i,e⟩; cases e)⟩
+/-- §39, GW 20, 76–77. The last step follows the consequence Hegel draws for laws of right and
+ethical life in the remark. It requires the further account of a merely subjective habit given
+in the body of the paragraph. -/
+theorem lawsReducedToHabit :
+    ∀ (L : Type) (universalLaw justifiedInPerception validOnThisBasis merelyHabitual
+      objectiveOnThisBasis : L → Prop), (∀ (l : L), (universalLaw l) → ¬justifiedInPerception l) →
+      (∀ (l : L), (validOnThisBasis l) → (justifiedInPerception l)) → (∀ (l : L), (universalLaw l)
+      → ¬validOnThisBasis l → (merelyHabitual l)) → (∀ (l : L), (merelyHabitual l) →
+      ¬objectiveOnThisBasis l) → (∀ (l : L), (universalLaw l) → ¬validOnThisBasis l ∧
+      (merelyHabitual l) ∧ ¬objectiveOnThisBasis l) := by
+  intro L universalLaw justifiedInPerception validOnThisBasis merelyHabitual objectiveOnThisBasis limit criterion habit subjective l law
+  have no : ¬validOnThisBasis l := fun h => limit l law (criterion l h)
+  have custom := habit l law no
+  exact ⟨no,custom,subjective l custom⟩
 
 end PhilosophyLean.HegelEncyclopedia.Preliminary
 
 namespace PhilosophyLean.HegelEncyclopedia.Critical
-open PhilosophyLean.HegelEncyclopedia.Introduction
-open PhilosophyLean.HegelEncyclopedia.Preliminary
-open PhilosophyLean.HegelLogic
 
-variable {X S V Y I A B C : Type}
+/-- §42, GW 20, 79–80. Hegel's account of pure apperception here concerns the unity effected by
+the I. How the determinate categories are found is taken up separately in the remark. -/
+theorem formsOfOriginalCombination :
+    ∀ (M C W : Type) (manifold : M → Prop) (unifies : C → M → Prop) (modeOf : W → C → M → Prop)
+      (originalConnection : C → M → Prop) (category : W → Prop), (∀ (c : C) (m : M), (manifold m)
+      → (unifies c m) → (originalConnection c m)) → (∀ (c : C) (m : M), (originalConnection c m) →
+      (∃ (w : W), (modeOf w c m))) → (∀ (w : W) (c : C) (m : M), (modeOf w c m) → (category w)) →
+      (∀ (m : M) (c : C), (manifold m) → (unifies c m) → (originalConnection c m) ∧ (∃ (w : W),
+      (modeOf w c m) ∧ (category w))) := by
+  intro M C W manifold unifies modeOf originalConnection category apperception mode forms m c varied one
+  have connected := apperception c m varied one
+  obtain ⟨w,h⟩ := mode c m connected
+  exact ⟨connected,w,h,forms w c m h⟩
 
-/- GW 20，78–80，§§40–43。黑格尔在经验内把普遍必然的关系称作
-客观，再把经验整体放到相对于物自身的主体一侧。按前文，仅以主体变化
-下不变检验第一层的一个必要条件。把先由材料取值再统一为规定，写作
-一个确定的读法。若材料有同值处，这里精确列出该读法能够满足的条件。 -/
-theorem synthesized (data : X × S → Y) (fact : X → V) (pick : X → S)
-    (full : Onto data) :
-    (∃ rule : Y → V, impartial (fun p => rule (data p)) ∧
-        ∀ x, rule (data (x,pick x)) = fact x) ↔
-      ∀ p q, data p = data q → fact p.1 = fact q.1 := by
-  rw [← recoverableCriterion full (fun p => fact p.1)]
-  constructor
-  · rintro ⟨rule,stable,ok⟩
-    have all := (calibration pick (fun p => rule (data p)) fact).mpr ⟨stable,ok⟩
-    exact ⟨rule,fun p => all p.1 p.2⟩
-  · rintro ⟨rule,ok⟩
-    exact ⟨rule,(calibration pick (fun p => rule (data p)) fact).mp
-      (fun x s => ok (x,s))⟩
+/-- §§39–41, GW 20, 76–79. Hegel reports two scopes of the contrast between subjectivity and
+objectivity in §41. The attribution to spontaneity uses the premise in §40 and concerns the
+universal and necessary relations found in experience. -/
+theorem spontaneityAndTheFormOfExperience :
+    ∀ (D : Type) (formOfExperience fromPerception fromSpontaneity objectiveWithinExperience
+      subjectiveAgainstThingInItself : D → Prop), (∀ (d : D), (formOfExperience d) →
+      ¬fromPerception d) → (∀ (d : D), (formOfExperience d) → ¬fromPerception d → (fromSpontaneity
+      d)) → (∀ (d : D), (formOfExperience d) → (fromSpontaneity d) → (objectiveWithinExperience
+      d)) → (∀ (d : D), (formOfExperience d) → (subjectiveAgainstThingInItself d)) → (∀ (d : D),
+      (formOfExperience d) → (fromSpontaneity d) ∧ (objectiveWithinExperience d) ∧
+      (subjectiveAgainstThingInItself d)) := by
+  intro D formOfExperience fromPerception fromSpontaneity objectiveWithinExperience subjectiveAgainstThingInItself perceptual origin within whole d form
+  have source := origin d form (perceptual d form)
+  exact ⟨source,within d form source,whole d form⟩
 
-/-- §40，页78。以材料不能独立给出某项普遍关系为前提。若另加的
-统一方式仍可由材料完全读出，则合用也不能多给出那项关系。
-因此若合用成功，必有同材料而统一方式不同的场合（经典逆推）。
-把它归于思维自发性还要排除别的来源。 -/
-theorem sourceDifference (data : X → Y) (organize : X → S) (law : X → V)
-    (full : Onto data) (insufficient : ¬ Expressible data law)
-    (together : Expressible (fun x => (data x,organize x)) law) :
-    ∃ x y, data x = data y ∧ law x ≠ law y ∧ organize x ≠ organize y := by
-  obtain ⟨rule,ok⟩ := together
-  apply Classical.byContradiction
-  intro none
-  apply insufficient
-  apply (recoverableCriterion full law).mpr
-  intro x y e
-  apply Classical.byContradiction
-  intro ne
-  apply none
-  refine ⟨x,y,e,ne,?_⟩
-  intro same
-  have ee : (data x,organize x) = (data y,organize y) := by rw [e,same]
-  exact ne ((ok x).symm.trans ((congrArg rule ee).trans (ok y)))
+/-- §42, GW 20, 79–80. This is Hegel's criticism of the manner in which he takes Kant to have
+found the categories. He credits Fichte with the demand to exhibit their necessity. The
+empirical status of the list is an interpretive premise of that criticism. -/
+theorem categoriesAndTheGivenFormsOfJudgment :
+    ∀ (C J : Type) (borrowedFrom : C → J → Prop) (listed : J → Prop) (enumeratedOnly
+      deducedFromThinking shownNecessary : C → Prop), (∀ (c : C) (j : J), (borrowedFrom c j) →
+      (listed j) → (enumeratedOnly c)) → (∀ (c : C), (enumeratedOnly c) → ¬deducedFromThinking c)
+      → (∀ (c : C), (shownNecessary c) → (deducedFromThinking c)) → (∀ (c : C), (∃ (j : J),
+      (borrowedFrom c j) ∧ (listed j)) → (enumeratedOnly c) ∧ ¬shownNecessary c) := by
+  intro C J borrowedFrom listed enumeratedOnly deducedFromThinking shownNecessary basis noDeduction requires c origin
+  obtain ⟨j,fromTable,entry⟩ := origin
+  have list := basis c j fromTable entry
+  exact ⟨list,fun necessary => noDeduction c list (requires c necessary)⟩
 
-/-- §§42–43，页79–80。两个表象均归同一主体，在交换表象时结果相同，
-同值输入也都复现原值。两个组合仍可对异值输入给出不同结果。 -/
-theorem oneSubject :
-    ∃ (owner : Bool → Unit) (f g : Bool → Bool → Bool),
-      (∀ x y, owner x = owner y) ∧
-      (∀ x y, f x y = f y x ∧ g x y = g y x) ∧
-      (∀ x, f x x = x ∧ g x x = x) ∧ f true false ≠ g true false := by
-  refine ⟨fun _ => (), Bool.and, Bool.or, fun _ _ => rfl, ?_, ?_, by decide⟩
-  · intro x y; cases x <;> cases y <;> decide
-  · intro x; cases x <;> decide
+/-- §§44–46, GW 20, 80–82. The negative characterization of the thing in itself is itself
+familiar, according to the remark on §44. The demand in §46 instead concerns the determinate
+connections of the object. The range of determinations here is restricted to what has been
+removed. -/
+theorem theBeyondAsAProductOfAbstraction :
+    ∀ (O D : Type) (retains : O → D → Prop) (abstractedFromAll productOfThought knownAsBeyond
+      knownInContent : O → Prop), (∀ (x : O), (abstractedFromAll x) → (∀ (d : D), ¬retains x d)) →
+      (∀ (x : O), (abstractedFromAll x) → (productOfThought x)) → (∀ (x : O), (productOfThought x)
+      → (∀ (d : D), ¬retains x d) → (knownAsBeyond x)) → (∀ (x : O), (knownInContent x) → (∃ (d :
+      D), (retains x d))) → (∀ (x : O), (abstractedFromAll x) → (productOfThought x) ∧
+      (knownAsBeyond x) ∧ ¬knownInContent x) := by
+  intro O D retains abstractedFromAll productOfThought knownAsBeyond knownInContent remove thought negative cognition x abstracted
+  have empty := remove x abstracted
+  have formed := thought x abstracted
+  refine ⟨formed,negative x formed empty,?_⟩
+  intro known
+  obtain ⟨d,content⟩ := cognition x known
+  exact empty d content
 
-/-- §§44–46，页81–82。抽空后可以共同述说这种抽象的空性，
-却不能凭这一结果辨认两个原先有别的内容。 -/
-theorem emptyBeyond (content : X → I → Prop) (strip : ∀ x, EmptyContent (content x))
-    {x y : X} (distinction : X → Prop) (yes : distinction x) (no : ¬ distinction y) :
-    ByContent content (fun z => EmptyContent (content z)) ∧
-    ¬ ByContent content distinction :=
-  ⟨fun a b _ => iff_of_true (strip a) (strip b),
-    ruleNeedsMore (abstraction strip x y) yes no⟩
+/-- §47, GW 20, 82–84. The remark on §47 compares the third substitution with Hegel’s account of
+Kantian experience. The inference identifies a shared difference between the determinations. It
+leaves the legitimacy of the particular substitution open. -/
+theorem theChangeOfDeterminationsInPsychologyAndExperience :
+    ∀ (D : Type) (empirical thoughtDetermination : D → Prop) (substitutes experience converts : D
+      → D → Prop) (sameI numericalIdentity : D), (empirical sameI) → (thoughtDetermination
+      numericalIdentity) → (substitutes sameI numericalIdentity) → (∀ (p q : D), (empirical p) →
+      (thoughtDetermination q) → p ≠ q) → (∀ (p q : D), (experience p q) → (empirical p) ∧
+      (thoughtDetermination q) ∧ (converts p q)) → (∃ (p q : D), (experience p q)) → ((substitutes
+      sameI numericalIdentity) ∧ sameI ≠ numericalIdentity) ∧ (∃ (p q : D), (experience p q) ∧
+      (converts p q) ∧ p ≠ q) := by
+  intro D empirical thoughtDetermination substitutes experience converts sameI numericalIdentity perceived thought substitution differ formation someExperience
+  obtain ⟨p,q,occurs⟩ := someExperience
+  obtain ⟨source,target,change⟩ := formation p q occurs
+  exact ⟨⟨substitution,differ sameI numericalIdentity perceived thought⟩,p,q,occurs,change,differ p q source target⟩
 
-/-- §47，页82–84。一次意识中的称谓不变。跨两时的同一有两种
-实现，经验呈现逐次完全一样。给出某种从知觉到判断的有效转换，
-也没有给出所有这样的转换。 -/
-theorem subjectPersistence :
-    ∃ (trace : Bool → Bool → Unit) (bearer : Bool → Bool → Bool),
-      (∀ w t, trace w t = ()) ∧
-      Expressible trace (fun w => trace w true) ∧
-      ¬ Expressible trace (fun w => bearer w false = bearer w true) := by
-  let b := fun w t : Bool => w && t
-  refine ⟨fun _ _ => (),b,fun _ _ => rfl,⟨fun f => f true,fun _ => rfl⟩,?_⟩
-  refine moreThanShape (x := false) (y := true) rfl ?_
-  intro e
-  have h : b false false = b false true := rfl
-  exact Bool.false_ne_true (Eq.mp e h)
+/-- §§46, 48, GW 20, 82, 84–85. The opposed judgments are represented as assertions that reason
+is required to make about the same object. In the remark Hegel argues that referring the
+difficulty to the use of the categories leaves its necessity in place. -/
+theorem reasonAndNecessaryAntinomy :
+    ∀ (A J : Type) (thinksWorld usesCategories : A → Prop) (mustAssert : A → J → Prop) (opposed :
+      J → J → Prop), (∀ (a : A), (thinksWorld a) → (usesCategories a)) → (∀ (a : A), (thinksWorld
+      a) → (usesCategories a) → (∃ (p q : J), (opposed p q) ∧ (mustAssert a p) ∧ (mustAssert a
+      q))) → (∀ (a : A), (thinksWorld a) → (∃ (p q : J), (opposed p q) ∧ (mustAssert a p) ∧
+      (mustAssert a q))) ∧ (∀ (a : A), ¬usesCategories a → ¬thinksWorld a) := by
+  intro A J thinksWorld usesCategories mustAssert opposed necessary antinomy
+  exact ⟨fun a h => antinomy a h (necessary a h),fun a omit h => omit (necessary a h)⟩
 
-/-- §48，页84–85。对同一对象有两项相反的断言根据。把根据的一切
-结论同时搬成真判断才有矛盾。若删除一切有冲突的对象便可确保一致，
-保留了哪些内容仍须另查。只检验断言许可，不在对象中引入爆炸律。 -/
-theorem opposedReasons (affirm deny : X → Prop) :
-    (∃ truth : X → Prop, Requires affirm truth ∧ Excludes deny truth) ↔
-      ¬ ∃ x, affirm x ∧ deny x := by
-  constructor
-  · rintro ⟨truth,a,d⟩ ⟨x,h,k⟩
-    exact d x k (a x h)
-  · intro no
-    exact ⟨affirm, fun _ h => h, fun x k h => no ⟨x,h,k⟩⟩
+/-- §§49–50, GW 20, 86–89. In the remark on §50 Hegel contrasts how the proofs present the point
+of departure with what thinking does to the empirical form of that beginning. Cancelling the
+mediation concerns the world as a supposedly abiding ground of God. -/
+theorem theMediationOfTheAscent :
+    ∀ (W : Type) (startingPoint contingent hasBeing trueBeing mediatesAsVanishing
+      mediationCancelled : W → Prop), (∀ (w : W), (contingent w) → ¬trueBeing w) → (∀ (w : W),
+      (startingPoint w) → (hasBeing w) → ¬trueBeing w → (mediatesAsVanishing w)) → (∀ (w : W),
+      (mediatesAsVanishing w) → (mediationCancelled w)) → (∀ (w : W), (startingPoint w) →
+      (hasBeing w) → (contingent w) → (hasBeing w) ∧ ¬trueBeing w ∧ (mediatesAsVanishing w) ∧
+      (mediationCancelled w)) := by
+  intro W startingPoint contingent hasBeing trueBeing mediatesAsVanishing mediationCancelled appearance link cancel world first being chance
+  have untrue := appearance world chance
+  have vanishing := link world first being untrue
+  exact ⟨being,untrue,vanishing,cancel world vanishing⟩
 
-/-- §§49–50，页86–90。抛去偶然形式后仍能判读所要内容的确切条件。
-若原来的区分被抹去，便不可能把原来的经验形式也逐项读回。
-这是对提升之否定环节的检验，不从抽象推演神。 -/
-theorem ascent (form : X → Y) (content : X → V) (full : Onto form)
-    {x y : X} (same : form x = form y) (diff : x ≠ y) :
-    ¬ Expressible form id ∧
-      (Expressible form content ↔ ∀ a b, form a = form b → content a = content b) :=
-  ⟨moreThanShape (meaning := id) same diff,recoverableCriterion full content⟩
+/-- §51, GW 20, 90–92. The remark on §51 calls this a formal determination. The identification
+with being is Hegel's own premise. Being here is distinguished from the sensible existence of
+the sheet of paper he mentions. -/
+theorem theConceptAndThePoorestDetermination :
+    ∀ (C D : Type) (concept : C → Prop) (contains : C → D → Prop) (throughSublatedMediation
+      immediateSelfRelation : D → Prop) (being : D), (∀ (c : C), (concept c) → (∃ (d : D),
+      (contains c d) ∧ (throughSublatedMediation d))) → (∀ (d : D), (throughSublatedMediation d) →
+      (immediateSelfRelation d)) → (∀ (d : D), (immediateSelfRelation d) → d = being) → (∀ (c :
+      C), (concept c) → (contains c being)) := by
+  intro C D concept contains throughSublatedMediation immediateSelfRelation being minimum immediate sense c given
+  obtain ⟨d,within,emerges⟩ := minimum c given
+  exact (sense d (immediate d emerges)) ▸ within
 
-/-- §51，页90–92。概念同样包含直接自我关系，在两个解释中都以此为
-抽象的有；有无一个满足指定内容的对象仍可不同。此处检验抽象规定的推力。 -/
-theorem formalBeing :
-    ∃ (spec : Bool → Bool → Prop) (immediate : Bool → Prop),
-      (∀ w, immediate w) ∧ (∀ w x, spec w x → immediate w) ∧
-      ¬ Expressible immediate (fun w => ∃ x, spec w x) := by
-  refine ⟨fun w x => w = true ∧ x = true,fun _ => True,
-    fun _ => trivial,fun _ _ _ => trivial,?_⟩
-  refine moreThanShape (x := true) (y := false) rfl ?_
-  intro h
-  obtain ⟨_,bad,_⟩ := Eq.mp h (show ∃ x : Bool, true = true ∧ x = true from ⟨true,rfl,rfl⟩)
-  exact Bool.false_ne_true bad
+/-- §§178–180, GW 20, 189–191. The variable for constitution concerns the house as constituted
+in the relevant respect. Hegel puts this specification in the subject in §179, then makes its
+mediating role explicit in §180. This proof takes the affirmative branch. -/
+theorem theConstitutionOfThisHouse :
+    ∀ (H D G : Type) (ofKind : H → G → Prop) (constituted : H → D → Prop) (fits : D → G → Prop)
+      (mediates : D → H → G → Prop) (goodAs : H → G → Prop) (house : H) (kind : G), (ofKind house
+      kind) → (∀ (x : H) (g : G) (d : D), (ofKind x g) → (constituted x d) → (mediates d x g)) →
+      (∀ (d : D) (x : H) (g : G), (mediates d x g) → (fits d g) → (goodAs x g)) → (∃ (d : D),
+      (constituted house d) ∧ (fits d kind)) → (∃ (d : D), (constituted house d) ∧ (mediates d
+      house kind) ∧ (fits d kind) ∧ (goodAs house kind)) := by
+  intro H D G ofKind constituted fits mediates goodAs house kind isHouse link judge constitution
+  obtain ⟨d,specific,agrees⟩ := constitution
+  have m := link house kind d isHouse specific
+  exact ⟨d,specific,m,agrees,judge d house kind m agrees⟩
 
-/-- GW 20，§§24、166、180–181、193，页182、191、200。
-中项说明个体符合一般规定，也需说明它不会把符合与不符合者混在一起。
-此处特意让中项可有多个，只要求每个符合者有适当的中项。 -/
-theorem mediatingQuality (has : X → Y → Prop) (fits : X → Prop)
-    :
-    (∃ good : Y → Prop, ∀ x, fits x ↔ ∃ y, has x y ∧ good y) ↔
-      ∀ x, fits x → ∃ y, has x y ∧ ∀ z, has z y → fits z := by
-  constructor
-  · rintro ⟨good,rule⟩ x h
-    obtain ⟨y,k,g⟩ := (rule x).mp h
-    exact ⟨y,k,fun z hz => (rule z).mpr ⟨y,hz,g⟩⟩
-  · intro cover
-    refine ⟨fun y => ∀ z, has z y → fits z, fun x => ⟨cover x,?_⟩⟩
-    rintro ⟨y,h,k⟩
-    exact k x h
-
-/-- GW 20，§§236、244、247–250、376、381、575–577。
-若精神对所选自然区别加以合并，即使逻辑一端返回，沿原路能保留的自然
-规定也受限制。给定逻辑返回和自然到精神的满射，精神一端的复原仍须
-另行检查。下式以精神复原为前提，将原路的保留条件精确化。 -/
-theorem throughSpiritTest (f : A → B) (g : B → C) (h : C → A)
-    (back : Returns h f g) (q : B → V) :
-    Introduction.Preserves g h f q ↔ Expressible g q := by
-  constructor
-  · exact fun keep => ⟨fun z => q (f (h z)),keep⟩
-  · rintro ⟨read,ok⟩ y
-    exact (ok _).symm.trans ((congrArg read (back (g y))).trans (ok y))
+/-- §§236, 243–244, 247–248, GW 20, 228, 231, 237–238. The resolve is taken from §244. The
+passage to the natural sphere is articulated through §247, where externality is constitutive of
+nature itself and goes beyond a relation to the idea or spirit. -/
+theorem theIdeaReleasesItselfAsNature :
+    ∀ (I N : Type) (selfThinking resolvesOnOtherness : I → Prop) (releasedAs ideaInOtherness : I →
+      N → Prop) (essentiallyExternal : N → Prop), (∀ (i : I), (selfThinking i) →
+      (resolvesOnOtherness i) → (∃ (n : N), (releasedAs i n))) → (∀ (i : I) (n : N), (releasedAs i
+      n) → (ideaInOtherness i n)) → (∀ (i : I) (n : N), (ideaInOtherness i n) →
+      (essentiallyExternal n)) → (∀ (i : I), (selfThinking i) → (resolvesOnOtherness i) → (∃ (n :
+      N), (releasedAs i n) ∧ (ideaInOtherness i n) ∧ (essentiallyExternal n))) := by
+  intro I N selfThinking resolvesOnOtherness releasedAs ideaInOtherness essentiallyExternal freedom form nature i thinks resolves
+  obtain ⟨n,r⟩ := freedom i thinks resolves
+  have o := form i n r
+  exact ⟨n,r,o,nature i n o⟩
 
 end PhilosophyLean.HegelEncyclopedia.Critical
 
 namespace PhilosophyLean.HegelEncyclopedia.Harmony
-open PhilosophyLean.HegelLogic
-open PhilosophyLean.HegelEncyclopedia.Critical
-open PhilosophyLean.HegelEncyclopedia.Introduction
 
-variable {X A I W : Type}
+/-- §§53–54, GW 20, 92–93. Hegel moves from the formal criterion of noncontradiction to what
+makes this reason practical. Objectivity is demanded here. He returns to the postulate and its
+relation to the state of the world in §§59–60. -/
+theorem practicalReasonDemandsTheGoodInTheWorld :
+    ∀ (A : Type) (practical setsGood demandsExternalExistence demandsObjectivity merelyInward : A
+      → Prop), (∀ (a : A), (practical a) → (setsGood a) ∧ (demandsExternalExistence a)) → (∀ (a :
+      A), (demandsExternalExistence a) → (demandsObjectivity a)) → (∀ (a : A), (merelyInward a) →
+      ¬demandsObjectivity a) → (∀ (a : A), (practical a) → (setsGood a) ∧ (demandsObjectivity a) ∧
+      ¬merelyInward a) := by
+  intro A practical setsGood demandsExternalExistence demandsObjectivity merelyInward whatIsPractical external only a reason
+  obtain ⟨good,world⟩ := whatIsPractical a reason
+  have demand := external a world
+  exact ⟨good,demand,fun h => only a h demand⟩
 
-/- GW 20，页92–93，§§53–54。以行为的肯定与禁止为两个约束，考察
-只要求不冲突时，何时唯一规定了行动范围。该二值化没有纳入义务程度、
-动机及规范何以有效的问题。沿用§48的相容性检验。 -/
-def conforms (demand forbid accept : X → Prop) :=
-  Requires demand accept ∧ Excludes forbid accept
+/-- §§55–56, GW 20, 93–95. The example is restricted to the unity described in §55. Hegel
+remarks in §56 that finding such unity in finite appearances still leaves its status as truth
+unrecognized. -/
+theorem theParticularInAnIntuitiveUnderstanding :
+    ∀ (U P : Type) (experiencedInArtOrLife : U → P → Prop) (determinesParticular : U → P → Prop)
+      (abstractIdentity concreteUniversal : U → Prop), (∀ (u : U) (p : P), (experiencedInArtOrLife
+      u p) → (determinesParticular u p)) → (∀ (u : U) (p : P), (abstractIdentity u) →
+      ¬determinesParticular u p) → (∀ (u : U) (p : P), (determinesParticular u p) →
+      (concreteUniversal u)) → (∀ (u : U), (∃ (p : P), (experiencedInArtOrLife u p)) →
+      (concreteUniversal u) ∧ ¬abstractIdentity u) := by
+  intro U P experiencedInArtOrLife determinesParticular abstractIdentity concreteUniversal principle abstract concrete u witnessed
+  obtain ⟨p,seen⟩ := witnessed
+  have determines := principle u p seen
+  exact ⟨concrete u p determines,fun h => abstract u p h determines⟩
 
-theorem determinateLaw (demand forbid : X → Prop)
-    (coherent : ¬ ∃ x, demand x ∧ forbid x) :
-    (∀ p q, conforms demand forbid p → conforms demand forbid q → SameContent p q) ↔
-      ∀ x, demand x ∨ forbid x := by
-  obtain ⟨p,yes,no⟩ := (opposedReasons demand forbid).mpr coherent
-  constructor
-  · intro unique x
-    have least : conforms demand forbid demand :=
-      ⟨fun _ h => h,fun y f d => no y f (yes y d)⟩
-    have most : conforms demand forbid (fun z => ¬ forbid z) :=
-      ⟨fun y d f => no y f (yes y d),fun _ f n => n f⟩
-    by_cases f : forbid x
-    · exact Or.inr f
-    · exact Or.inl ((unique _ _ least most x).mpr f)
-  · intro total p q hp hq x
-    rcases total x with d | f
-    · exact iff_of_true (hp.1 x d) (hq.1 x d)
-    · exact iff_of_false (hp.2 x f) (hq.2 x f)
+/-- §56, GW 20, 94–95. The premise concerns an actual exercise of the capacity for producing
+aesthetic ideas. The qualification about conceptual expression belongs to the account of the
+free imagination in §56. -/
+theorem theGeniusAndTheAestheticIdea :
+    ∀ (G R C : Type) (exercisesGenius : G → Prop) (produces : G → R → Prop) (aestheticIdea
+      servesIdea givesThought : R → Prop) (expressesContent : C → R → Prop), (∀ (g : G),
+      (exercisesGenius g) → (∃ (r : R), (produces g r) ∧ (aestheticIdea r))) → (∀ (r : R),
+      (aestheticIdea r) → (servesIdea r) ∧ (givesThought r) ∧ (∀ (c : C), ¬expressesContent c r))
+      → (∀ (g : G), (exercisesGenius g) → (∃ (r : R), (produces g r) ∧ (servesIdea r) ∧
+      (givesThought r) ∧ ¬(∃ (c : C), (expressesContent c r)))) := by
+  intro G R C exercisesGenius produces aestheticIdea servesIdea givesThought expressesContent create sense g active
+  obtain ⟨r,made,idea⟩ := create g active
+  obtain ⟨serves,thought,inexpressible⟩ := sense r idea
+  exact ⟨r,made,serves,thought,fun ⟨c,says⟩ => inexpressible c says⟩
 
-/-- GW 20，页93–94，§§55–56。艺术和生命提供有限的见证。
-若要从这批见证推广关于统一的每一种判断，可只要求它们覆盖所选形式，
-但先得限制判断只取决于形式。选取哪些形式是必须另证的解释前提。 -/
-theorem finiteExhibits (form : X → I) (seen : X → Prop) :
-    (∀ p : I → Prop, (∀ x, seen x → p (form x)) → ∀ x, p (form x)) ↔
-      ∀ x, ∃ y, seen y ∧ form y = form x := by
-  constructor
-  · intro general
-    exact general (fun i => ∃ y, seen y ∧ form y = i) (fun x h => ⟨x,h,rfl⟩)
-  · intro all p h x
-    obtain ⟨y,k,e⟩ := all x
-    exact e ▸ h y k
+/-- §§57–58, GW 20, 95. The premise about distinct members belongs to Hegel's presentation of
+internal purposiveness. In §58 he points out a tension with treating purpose solely as a
+representation in the judging subject. -/
+theorem theMembersOfALivingWhole :
+    ∀ (L M : Type) (living immanentPurpose externalFormOnly : L → Prop) (memberOf : M → L → Prop)
+      (meansFor endFor : M → M → Prop), (∀ (l : L), (living l) → (immanentPurpose l)) → (∀ (l :
+      L), (externalFormOnly l) → ¬immanentPurpose l) → (∀ (l : L) (x y : M), (immanentPurpose l) →
+      (memberOf x l) → (memberOf y l) → x ≠ y → (meansFor x y)) → (∀ (x y : M), (meansFor x y) →
+      (endFor y x)) → (∀ (l : L) (x y : M), (living l) → (memberOf x l) → (memberOf y l) → x ≠ y →
+      ¬externalFormOnly l ∧ (meansFor x y) ∧ (endFor x y) ∧ (meansFor y x) ∧ (endFor y x)) := by
+  intro L M living immanentPurpose externalFormOnly memberOf meansFor endFor alive outside serves purpose l x y life a b distinct
+  have within := alive l life
+  have xy := serves l x y within a b distinct
+  have yx := serves l y x within b a (Ne.symm distinct)
+  exact ⟨fun h => outside l h within,xy,purpose y x yx,yx,purpose x y xy⟩
 
-/-- GW 20，页94–95，§§55–58。每种形式在展示中都有实例，
-对形式的判断都能推广，但具体内容中仍有展示未及之处。 -/
-theorem limitedContent :
-    ∃ seen unity : Bool × Bool → Prop,
-      (∀ p : Bool → Prop, (∀ x : Bool × Bool, seen x → p x.1) → ∀ x : Bool × Bool, p x.1) ∧
-      Requires seen unity ∧ ¬ (∀ x, unity x) ∧ ¬ Expressible Prod.fst unity := by
-  let seen := fun x : Bool × Bool => x.2 = true
-  refine ⟨seen,seen,(finiteExhibits Prod.fst seen).mpr (fun x => ⟨(x.1,true),rfl,rfl⟩),
-    fun _ h => h,fun all => Bool.false_ne_true (all (true,false)),?_⟩
-  refine moreThanShape (x := (true,true)) (y := (true,false)) rfl ?_
-  intro e
-  exact Bool.false_ne_true (Eq.mp e (show seen (true,true) from rfl))
+/-- §§54, 59, GW 20, 93, 96. The sentence in §59 is conditional. Hegel calls the power God.
+Treating the two acts as acts of the same power is part of the description of the idea and
+supplies no independent proof of its actuality. -/
+theorem thePowerThatSetsAndRealizesTheEnd :
+    ∀ (A E W : Type) (onTheUnrestrictedIdea : E → W → Prop) (sets : A → E → Prop) (realizes : A →
+      E → W → Prop) (objectiveIn : E → W → Prop) (divinePower : A → Prop), (∀ (e : E) (w : W),
+      (onTheUnrestrictedIdea e w) → (∃ (a : A), (divinePower a) ∧ (sets a e) ∧ (realizes a e w)))
+      → (∀ (a : A) (e : E) (w : W), (realizes a e w) → (objectiveIn e w)) → (∀ (e : E) (w : W),
+      (onTheUnrestrictedIdea e w) → (objectiveIn e w) ∧ (∃ (a : A), (divinePower a) ∧ (sets a e) ∧
+      (realizes a e w))) := by
+  intro A E W onTheUnrestrictedIdea sets realizes objectiveIn divinePower idea actual e w whole
+  obtain ⟨a,divine,setsEnd,realizesEnd⟩ := idea e w whole
+  exact ⟨actual a e w realizesEnd,a,divine,setsEnd,realizesEnd⟩
 
-/- GW 20，页95，§§57–58。若器官以彼此为手段，某一器官运作须以
-所赖器官运作为条件。在相互依赖下，任一项都不能单独运作。相互为条件
-仍不足以产生运作，不能从判断的准则擅自得到生产原因。 -/
-def supported (use : I → I → Prop) (active : I → Prop) :=
-  ∀ i j, use i j → active i → active j
+/-- §60, GW 20, 96–99. This is the Kant passage quoted by Hegel in the note to §60. Compare
+Critique of Judgment §88, AA 5, 454.34–455.04. It sets a restriction on the employment of the
+concept. -/
+theorem thePracticalUseOfFinalEnd :
+    ∀ (U E : Type) (useOf : U → E → Prop) (finalEnd : E → Prop) (moralUse
+      theoreticalJudgmentOfNature : U → Prop), (∀ (u : U) (e : E), (finalEnd e) → (useOf u e) →
+      (moralUse u)) → (∀ (u : U), (theoreticalJudgmentOfNature u) → ¬moralUse u) → (∀ (e : E),
+      (finalEnd e) → ¬(∃ (u : U), (useOf u e) ∧ (theoreticalJudgmentOfNature u))) := by
+  intro U E useOf finalEnd moralUse theoreticalJudgmentOfNature restriction distinct e endGiven
+  rintro ⟨u,used,theory⟩
+  exact distinct u theory (restriction u e endGiven used)
 
-theorem mutualUse (use : I → I → Prop) {i j : I} (ij : use i j) (ji : use j i) :
-    (∀ active, supported use active → (active i ↔ active j)) ∧
-    ∃ p q, supported use p ∧ supported use q ∧ p i ∧ ¬ q i :=
-  ⟨fun _ h => ⟨h i j ij,h j i ji⟩,fun _ => True,fun _ => False,
-    fun _ _ _ h => h,fun _ _ _ h => h,trivial,fun h => h⟩
+/-- §§59–60, GW 20, 96–99. The formula explicates the scope of agreement in the opening sentence
+of §60. Quantification over the events of this world is the chosen rendering of the plural.
+Realization of the agreement is not asserted. -/
+theorem conformityToOurMorality :
+    ∀ (E W V : Type) (ourGood : E → Prop) (inHarmonyWith stateConforms : W → E → Prop) (eventIn :
+      V → W → Prop) (eventConforms : V → E → Prop), (∀ (w : W) (e : E), (ourGood e) →
+      ((inHarmonyWith w e) ↔ (stateConforms w e) ∧ (∀ (v : V), (eventIn v w) → (eventConforms v
+      e)))) → (∀ (w : W) (e : E), (ourGood e) → (inHarmonyWith w e) → (stateConforms w e) ∧ ¬(∃ (v
+      : V), (eventIn v w) ∧ ¬eventConforms v e)) := by
+  intro E W V ourGood inHarmonyWith stateConforms eventIn eventConforms sense w e moral harmony
+  obtain ⟨state,events⟩ := (sense w e moral).mp harmony
+  exact ⟨state,fun ⟨v,occurs,without⟩ => without (events v occurs)⟩
 
-/- GW 20，页96，§§59–60 及注。对读康德《判断力批判》1790年版
-§88，页427–428。把实践目的可实行、自然条件相合和诸要求同在一个
-世界中实现分开。A 是拟取的行动域，W 是容许的自然状态域。
-把相合分解为每项均由行动或自然条件满足，是所选模型的补设。 -/
-def realizedAt (aim : I → Prop) (act : A → I → Prop) (nature : W → I → Prop)
-    (a : A) (w : W) :=
-  ∀ i, aim i → act a i ∨ nature w i
+/-- §60, GW 20, 96–99. Hegel calls the infinite progress the contradiction perpetuated. The
+first premise spells out the repeated deferral involved in this reading. The result is
+conditional on deferral at every stage. -/
+theorem postponingTheHarmony :
+    ∀ (S : Type) (stage stillOught fulfilled tension : S → Prop) (later : S → S → Prop), (∀ (s :
+      S), (stage s) → (stillOught s) ∧ ¬fulfilled s ∧ (∃ (t : S), (later s t) ∧ (stage t))) → (∀
+      (s : S), (stillOught s) → ¬fulfilled s → (tension s)) → (∀ (s : S), (stage s) → (tension s)
+      ∧ (∃ (t : S), (later s t) ∧ (tension t))) := by
+  intro S stage stillOught fulfilled tension later progress conflict s here
+  obtain ⟨ought,unreal,t,after,there⟩ := progress s here
+  obtain ⟨again,openEnd,_⟩ := progress t there
+  exact ⟨conflict s ought unreal,t,after,conflict t again openEnd⟩
 
-theorem natureNeeded (aim : I → Prop) (act : A → I → Prop) (nature : W → I → Prop)
-    (a : A) (w : W) :
-    realizedAt aim act nature a w ↔
-      ∀ i, aim i → ¬ act a i → nature w i := by
-  constructor
-  · exact fun h i goal lack => (h i goal).resolve_left lack
-  · intro h i goal
-    by_cases does : act a i
-    · exact Or.inl does
-    · exact Or.inr (h i goal does)
+/-- §60, GW 20, 96–99. The remark distinguishes a limit for us from a limit recognized by the
+subject itself. Hegel understands the latter comparison to involve the idea of the universal,
+the whole and the complete. -/
+theorem knowingALimitationAsSuch :
+    ∀ (C L I : Type) (knowsLimit : C → L → Prop) (comparesWith : C → L → I → Prop) (ideaOfWhole :
+      I → Prop) (present : C → I → Prop) (beyondLimit : C → L → Prop), (∀ (c : C) (l : L),
+      (knowsLimit c l) → (∃ (i : I), (comparesWith c l i) ∧ (ideaOfWhole i))) → (∀ (c : C) (l : L)
+      (i : I), (comparesWith c l i) → (present c i)) → (∀ (c : C) (l : L) (i : I), (comparesWith c
+      l i) → (ideaOfWhole i) → (beyondLimit c l)) → (∀ (c : C) (l : L), (knowsLimit c l) → (∃ (i :
+      I), (ideaOfWhole i) ∧ (present c i) ∧ (comparesWith c l i)) ∧ (beyondLimit c l)) := by
+  intro C L I knowsLimit comparesWith ideaOfWhole present beyondLimit compare available beyond c l recognized
+  obtain ⟨i,relation,whole⟩ := compare c l recognized
+  exact ⟨⟨i,whole,available c l i relation,relation⟩,beyond c l i relation whole⟩
 
-theorem commonWorld (aim : I → Prop) (act : A → I → Prop) (nature : W → I → Prop) :
-    (∃ w, ∀ a, realizedAt aim act nature a w) ↔
-      ∃ w, ∀ i, aim i → (∃ a, ¬ act a i) → nature w i := by
-  constructor
-  · rintro ⟨w,h⟩
-    refine ⟨w,?_⟩
-    rintro i goal ⟨a,lack⟩
-    exact (natureNeeded aim act nature a w).mp (h a) i goal lack
-  · rintro ⟨w,h⟩
-    exact ⟨w,fun a => (natureNeeded aim act nature a w).mpr
-      (fun i goal lack => h i goal ⟨a,lack⟩)⟩
+/-- §60, GW 20, 96–99. The remark on §60 attributes to Kant the awakening of this consciousness
+of inwardness. The conditional combines the limits of abstract inwardness with the refusal of
+what remains external to reason. It leaves the positive source of determinate content open. -/
+theorem theIndependenceOfReason :
+    ∀ (D : Type) (knowledge moralLaw producedByAbstractReason external acceptedByReason : D →
+      Prop), (∀ (d : D), (knowledge d) ∨ (moralLaw d) → ¬producedByAbstractReason d) → (∀ (d : D),
+      (external d) → ¬acceptedByReason d) → (∀ (d : D), (knowledge d) ∨ (moralLaw d) →
+      (acceptedByReason d) → ¬producedByAbstractReason d ∧ ¬external d) := by
+  intro D knowledge moralLaw producedByAbstractReason external acceptedByReason abstract refusal d content accepts
+  exact ⟨abstract d content,fun other => refusal d other accepts⟩
 
-/-- GW 20，页94、96。两种行动各可在适合的自然状态下实现同一总目的。
-不能由此得到一个与两者都相合的状态，更不能指定统一的实现者。 -/
-theorem differentConditions :
-    ∃ act nature : Bool → Bool → Prop,
-      (∀ a, ∃ w, realizedAt (fun _ => True) act nature a w) ∧
-      ¬ ∃ w, ∀ a, realizedAt (fun _ => True) act nature a w := by
-  let f := fun a i : Bool => a = i
-  refine ⟨f,f,?_,?_⟩
-  · intro a
-    refine ⟨!a,fun i _ => ?_⟩
-    cases a <;> cases i <;> simp [f]
-  · intro all
-    obtain ⟨w,h⟩ := (commonWorld _ _ _).mp all
-    have p := h false trivial ⟨true,by decide⟩
-    have q := h true trivial ⟨false,by decide⟩
-    exact Bool.false_ne_true (p.symm.trans q)
+/-- §60, GW 20, 96–99. The remark on §60 uses pain to bring out the presence, in one subject, of
+a universality extending beyond the particular determination felt as negative. The premises
+apply to the self-maintenance of a living being in this context. -/
+theorem painInTheLivingSubject :
+    ∀ (S D : Type) (pain negativeParticular persistsIn : S → D → Prop) (senseOfLife : S → Prop)
+      (tensionWithin : S → D → Prop), (∀ (s : S) (d : D), (pain s d) → (negativeParticular s d) ∧
+      (persistsIn s d)) → (∀ (s : S) (d : D), (persistsIn s d) → (senseOfLife s)) → (∀ (s : S) (d
+      : D), (senseOfLife s) → (negativeParticular s d) → (tensionWithin s d)) → (∀ (s : S), (∃ (d
+      : D), (pain s d)) → (senseOfLife s) ∧ (∃ (d : D), (persistsIn s d) ∧ (negativeParticular s
+      d) ∧ (tensionWithin s d))) := by
+  intro S D pain negativeParticular persistsIn senseOfLife tensionWithin hurt living opposition s experienced
+  obtain ⟨d,h⟩ := experienced
+  obtain ⟨against,stays⟩ := hurt s d h
+  have life := living s d stays
+  exact ⟨life,d,stays,against,opposition s d life against⟩
 
-/-- GW 20，页96–97，§60。若每一要求在给定时刻后都持续满足，
-共同实现恰需要一个统一上界。以每项首次满足的时间作检验，不把
-黑格尔的理念规定成时间序列。 -/
-theorem commonTime (due : I → Nat) (done : Nat → I → Prop)
-    (threshold : ∀ n i, done n i ↔ due i ≤ n) :
-    (∃ n, ∀ m, n ≤ m → ∀ i, done m i) ↔ ∃ n, ∀ i, due i ≤ n := by
-  constructor
-  · rintro ⟨n,h⟩
-    exact ⟨n,fun i => (threshold n i).mp (h n (Nat.le_refl n) i)⟩
-  · rintro ⟨n,h⟩
-    exact ⟨n,fun m le i => (threshold m i).mpr (Nat.le_trans (h i) le)⟩
-
-theorem progressWithoutFulfilment :
-    ∃ done : Nat → Nat → Prop, (∀ i, ∃ n, ∀ m, n ≤ m → done m i) ∧
-      (∀ n, ∃ i, ¬ done n i ∧ done (n+1) i) ∧
-      ¬ ∃ n, ∀ m, n ≤ m → ∀ i, done m i := by
-  let done := fun n i : Nat => i ≤ n
-  refine ⟨done, fun i => ⟨i,fun _ le => le⟩,
-    fun n => ⟨n+1,Nat.not_succ_le_self n,Nat.le_refl _⟩,?_⟩
-  intro yes
-  obtain ⟨n,all⟩ := (commonTime id done (fun _ _ => Iff.rfl)).mp yes
-  exact Nat.not_succ_le_self n (all (n+1))
-
-/-- GW 20，页97–98，§60 附论。意识若能指出特定欠缺，则在现实所具
-之外还使用了尺度。两个不同尺度却能给出相同的不完整判断。只知道
-不完整未必能读出整个尺度。 -/
-theorem missingStandard :
-    ∃ measure : Bool → Bool → Prop,
-      (∀ x, Difference (measure x) (fun _ => False)) ∧
-      ¬ Expressible (fun x => Difference (measure x) (fun _ => False)) measure := by
-  let m := fun x i : Bool => x = i
-  have gap : ∀ x, Difference (m x) (fun _ => False) :=
-    fun x => ⟨x,rfl,fun h => h⟩
-  refine ⟨m,gap,?_⟩
-  refine moreThanShape (x := false) (y := true) (propext (iff_of_true (gap _) (gap _))) ?_
-  intro eq
-  exact Bool.false_ne_true (Eq.mp (congrFun eq true).symm (show m true true from rfl))
-
-
-/-- GW 20，页96–97，§60。若只有有限多项且每项一旦满足就保持，
-可以归纳取共同的时刻。仅仅把实现放到将来和永远不实现不可混同。 -/
-theorem finiteFulfilment (done : Nat → I → Prop)
-    (later : ∀ n m, n ≤ m → ∀ i, done n i → done m i)
-    (each : ∀ i, ∃ n, done n i) (items : List I) :
-    ∃ n, ∀ m, n ≤ m → ∀ i, i ∈ items → done m i := by
-  induction items with
-  | nil => exact ⟨0,fun _ _ _ h => by cases h⟩
-  | cons x xs ih =>
-    obtain ⟨n,h⟩ := ih
-    obtain ⟨k,p⟩ := each x
-    refine ⟨max n k,?_⟩
-    intro m le i mem
-    rcases List.mem_cons.mp mem with eq | rest
-    · subst i
-      exact later k m (Nat.le_trans (Nat.le_max_right n k) le) x p
-    · exact h m (Nat.le_trans (Nat.le_max_left n k) le) i rest
-
-/-- GW 20，页96，§59 及§60 注。即便每个世界都具备实现终极目的所需
-的自然条件，若只准依据这些条件判读，也未必能判定有无既设定该目的
-又实现它的行动者。给出两个世界，同样的自然条件，分别由有意或无意
-的行动实现。此处单独检验从已实现到有意设定的逆推。 -/
-theorem purposeAndAuthor :
-    ∃ (condition : Bool → Unit → Prop) (sets achieves : Bool → Unit → Prop),
-      (∀ w, condition w () ∧ ∃ a, achieves w a) ∧
-      ¬ Expressible condition (fun w => ∃ a, sets w a ∧ achieves w a) := by
-  let sets := fun w : Bool => fun _ : Unit => w = true
-  refine ⟨fun _ _ => True,sets,fun _ _ => True,
-    fun _ => ⟨trivial,(),trivial⟩,?_⟩
-  refine moreThanShape (x := true) (y := false) rfl ?_
-  intro e
-  obtain ⟨_,bad,_⟩ := Eq.mp e (show ∃ a, sets true a ∧ True from ⟨(),rfl,trivial⟩)
-  exact Bool.false_ne_true bad
+/-- §60, GW 20, 96–99. The distinction between the content of the harmony and the status
+assigned to it follows Hegel's formulation. The lack of reality is attached to what merely ought
+to be in this passage. -/
+theorem theHarmonyAsAnOught :
+    ∀ (H : Type) (overcomesOpposition merelyOught merelyBelieved certainty objective
+      oppositionReinstated : H → Prop), (∀ (h : H), (merelyOught h) → ¬objective h) → (∀ (h : H),
+      (merelyBelieved h) → (certainty h)) → (∀ (h : H), (certainty h) → ¬objective h →
+      (oppositionReinstated h)) → (∀ (h : H), (overcomesOpposition h) → (merelyOught h) →
+      (merelyBelieved h) → (overcomesOpposition h) ∧ (certainty h) ∧ ¬objective h ∧
+      (oppositionReinstated h)) := by
+  intro H overcomesOpposition merelyOught merelyBelieved certainty objective oppositionReinstated ought belief divide h content duty faith
+  have sure := belief h faith
+  have unreal := ought h duty
+  exact ⟨content,sure,unreal,divide h sure unreal⟩
 
 end PhilosophyLean.HegelEncyclopedia.Harmony
 
@@ -2667,101 +2953,113 @@ end PhilosophyLean.HegelLogic.OneAndMany
 
 namespace PhilosophyLean.HegelEncyclopedia.DirectKnowledge
 
-open PhilosophyLean.HegelLogic
-open PhilosophyLean.HegelEncyclopedia
+/-- §§61–62, GW 20, 100–102. The remark on §62 reports the polemic Hegel attributes to Jacobi.
+Mediation is restricted there to mediation by something else. The result concerns the content
+supplied by explanation so restricted. -/
+theorem conditionedConditions :
+    ∀ (X : Type) (explained conditioned unconditioned : X → Prop) (conditionOf : X → X → Prop), (∀
+      (x : X), (explained x) → (∃ (y : X), (conditionOf y x) ∧ y ≠ x)) → (∀ (x y : X),
+      (conditionOf y x) → (conditioned y)) → (∀ (y : X), (unconditioned y) → ¬conditioned y) → (∀
+      (x : X), (explained x) → (∃ (y : X), (conditionOf y x) ∧ y ≠ x ∧ (conditioned y)) ∧ ¬(∃ (z :
+      X), (conditionOf z x) ∧ (unconditioned z))) := by
+  intro X explained conditioned unconditioned conditionOf explanation depends excludes x known
+  obtain ⟨y,link,other⟩ := explanation x known
+  exact ⟨⟨y,link,other,depends x y link⟩,fun ⟨z,rel,u⟩ => excludes z u (depends x z rel)⟩
 
-variable {X : Type}
+/-- §§62–63, GW 20, 100–103. The exclusion of mediation belongs to the position Hegel is
+presenting. He later challenges this restriction. Faith here is the designation given to
+immediate knowledge of God in §63. -/
+theorem faithAsImmediateKnowledge :
+    ∀ (K : Type) (knowsGod finiteContent mediated immediate faith knowledge : K → Prop), (∀ (k :
+      K), (mediated k) → (finiteContent k)) → (∀ (k : K), (knowsGod k) → (knowledge k) ∧
+      ¬finiteContent k) → (∀ (k : K), (knowledge k) → ¬mediated k → (immediate k)) → (∀ (k : K),
+      (knowsGod k) → (immediate k) → (faith k)) → (∀ (k : K), (knowsGod k) → ¬mediated k ∧
+      (immediate k) ∧ (faith k) ∧ (knowledge k)) := by
+  intro K knowsGod finiteContent mediated immediate faith knowledge finite divine classify name k knows
+  obtain ⟨cognition,infinite⟩ := divine k knows
+  have no : ¬mediated k := fun h => infinite (finite k h)
+  have direct := classify k cognition no
+  exact ⟨no,direct,name k knows direct,cognition⟩
 
-/-! GW 20，100–115，§§61–75。这里把“直接”分成两项：内容现在是否
-无须重作推导，以及内容是否从未经过中介。黑格尔的批评只需反驳二者的
-排斥关系，不把直接意识本身当作虚假。 -/
+/-- §66, GW 20, 107–108. The example supplies the specific history required for the account of
+acquired immediacy. No claim is made about the history of every possible solution. -/
+theorem theMathematiciansReadySolution :
+    ∀ (K A : Type) (readilyPresent acquiredThroughMediation familiarSolution : K → Prop)
+      (resultsFrom : K → A → Prop) (analysis mediatedActivity : A → Prop), (∀ (k : K) (a : A),
+      (resultsFrom k a) → (mediatedActivity a) → (acquiredThroughMediation k)) → (∀ (k : K),
+      (familiarSolution k) → (readilyPresent k) ∧ (∃ (a : A), (resultsFrom k a) ∧ (analysis a))) →
+      (∀ (a : A), (analysis a) → (mediatedActivity a)) → (∃ (k : K), (familiarSolution k)) → (∃ (k
+      : K), (familiarSolution k) ∧ (readilyPresent k) ∧ (acquiredThroughMediation k)) ∧ ¬(∀ (x :
+      K), (readilyPresent x) → ¬acquiredThroughMediation x) := by
+  intro K A readilyPresent acquiredThroughMediation familiarSolution resultsFrom analysis mediatedActivity product familiar complex existsSolution
+  obtain ⟨k,known⟩ := existsSolution
+  obtain ⟨ready,a,fromAnalysis,process⟩ := familiar k known
+  obtain ⟨direct,acquired,compatible⟩ := immediacyAsTheResultOfMediation K A readilyPresent acquiredThroughMediation resultsFrom mediatedActivity product k ready ⟨a,fromAnalysis,complex a process⟩
+  exact ⟨⟨k,known,direct,acquired⟩,compatible⟩
 
-/-- §§61–62，页100–102。把认识限定为从一个有限条件走向另一个，
-每一项都能再给出条件，但该结构本身没有产生一个无条件项。这个反模型
-支持雅各比对“有限进程”的诊断，却不支持由诊断直接断定真理只能是不经
-思维的直接知识。 -/
-theorem conditionedRegress :
-    ∃ condition : Nat → Nat → Prop,
-      (∀ n, ∃ m, condition n m) ∧ ¬ ∃ n, ∀ m, ¬ condition n m := by
-  refine ⟨fun n m => m = n + 1, fun n => ⟨n + 1, rfl⟩, ?_⟩
-  rintro ⟨n, none⟩
-  exact none (n + 1) rfl
+/-- §§67–68, GW 20, 108–110. Hegel invokes education as a necessary condition and mentions the
+continuing obligation attached to baptism. This premise goes beyond the claim that some
+acquisition once preceded an immediate conviction. -/
+theorem educationAndImmediateConviction :
+    ∀ (K E : Type) (religiousOrEthical conscious immediate : K → Prop) (requiresFormation
+      mediatedBy : K → E → Prop), (∀ (k : K), (religiousOrEthical k) → (conscious k) → (∃ (e : E),
+      (requiresFormation k e))) → (∀ (k : K) (e : E), (requiresFormation k e) → (mediatedBy k e))
+      → (∀ (k : K), (religiousOrEthical k) → (conscious k) → (immediate k) → (immediate k) ∧ (∃ (e
+      : E), (requiresFormation k e) ∧ (mediatedBy k e))) := by
+  intro K E religiousOrEthical conscious immediate requiresFormation mediatedBy education mediation k religious known direct
+  obtain ⟨e,needed⟩ := education k religious known
+  exact ⟨direct,e,needed,mediation k e needed⟩
 
-/-- §63，页102–104。若这里所谓信仰与直接知识逐项同延，仅改换名称
-不能给出二者在内容上的差别。普通心理用法或基督教信仰的制度与教义
-内容并未因此被消去；它们需要另作规定。 -/
-theorem renamedAttitude {faith knowledge : X → Prop}
-    (same : ∀ x, faith x ↔ knowledge x) :
-    ¬ ∃ x, (faith x ∧ ¬ knowledge x) ∨ (knowledge x ∧ ¬ faith x) := by
-  rintro ⟨x, h⟩
-  rcases h with h | h
-  · exact h.2 ((same x).mp h.1)
-  · exact h.2 ((same x).mpr h.1)
+/-- §§64, 69–70, GW 20, 104–106, 110–111. The two premises identifying the other term are
+specific to this unity. The argument in §70 concerns the relation between the determinations
+inside what is described as immediate knowledge. -/
+theorem theIdeaAndBeingThroughOneAnother :
+    ∀ (D : Type) (trueInUnity trueAlone : D → Prop) (needsOther mediatedThrough : D → D → Prop)
+      (idea being : D), (trueInUnity idea) → (trueInUnity being) → ¬trueAlone idea → ¬trueAlone
+      being → ((trueInUnity idea) → ¬trueAlone idea → (needsOther idea being)) → ((trueInUnity
+      being) → ¬trueAlone being → (needsOther being idea)) → (∀ (x y : D), (needsOther x y) →
+      (mediatedThrough x y)) → (mediatedThrough idea being) ∧ (mediatedThrough being idea) := by
+  intro D trueInUnity trueAlone needsOther mediatedThrough idea being thought actual thoughtAlone beingAlone dependsI dependsB mediation
+  exact ⟨mediation idea being (dependsI thought thoughtAlone),mediation being idea (dependsB actual beingAlone)⟩
 
-/-- §§64–65，页104–107。即使内容在意识中直接相连，也不能由此得到
-“直接出现”排斥“一度经由中介”的结论。这个结论复用全书总模型的
-`acquiredImmediacy`，不把直接把握改写成前提中的虚假。 -/
-theorem presentAndAcquired {present acquired : X → Prop}
-    (case : ∃ x, present x ∧ acquired x) :
-    ¬ Excludes present acquired :=
-  acquiredImmediacy case
+/-- §71, GW 20, 111–113. The remark distinguishes agreement as a fact from comprehending why a
+content is necessary. The antecedent grants universal agreement without taking Hegel's
+historical examples as evidence for it. -/
+theorem consensusAndNecessity :
+    ∀ (P C : Type) (finds : P → C → Prop) (agreement presumption separatesContingent
+      knowsNecessary : C → Prop), (∀ (c : C), (∀ (p : P), (finds p c)) → (agreement c)) → (∀ (c :
+      C), (agreement c) → (presumption c)) → (∀ (c : C), (knowsNecessary c) → (separatesContingent
+      c)) → (∀ (c : C), (∀ (p : P), (finds p c)) → ¬separatesContingent c → (presumption c) ∧
+      ¬knowsNecessary c) := by
+  intro P C finds agreement presumption separatesContingent knowsNecessary common weight reflection c all omitted
+  exact ⟨weight c (common c all),fun h => omitted (reflection c h)⟩
 
-/-- §§66–67，页107–109。熟练知识、技能、宗教与伦理教育都是相同
-结构：若至少一项现在直接可用且其形成需要学习，当前直接性便没有抹去
-形成史。定理只反驳排斥关系，不声称一切直接知识都由教育产生。 -/
-theorem educationRemains {immediate educated : X → Prop}
-    (formed : ∃ x, immediate x ∧ educated x) :
-    ∃ x, immediate x ∧ educated x ∧ ¬ Excludes immediate educated := by
-  obtain ⟨x, now, learned⟩ := formed
-  exact ⟨x, now, learned, acquiredImmediacy ⟨x, now, learned⟩⟩
+/-- §§73–74, GW 20, 113–114. The exclusion of mediation is a condition of the restricted
+position described in §73. Section 74 brings mediation into the content of knowledge of God as
+spirit. -/
+theorem knowingGodAsSpirit :
+    ∀ (K : Type) (knowsAsSpirit knowsSelfMediation includesMediation knowsOnlyThatGodIs : K →
+      Prop), (∀ (k : K), (knowsAsSpirit k) → (knowsSelfMediation k)) → (∀ (k : K),
+      (knowsSelfMediation k) → (includesMediation k)) → (∀ (k : K), (knowsOnlyThatGodIs k) →
+      ¬includesMediation k) → (∀ (k : K), (knowsAsSpirit k) → (includesMediation k)) ∧ (∀ (k : K),
+      (knowsOnlyThatGodIs k) → ¬knowsAsSpirit k) := by
+  intro K knowsAsSpirit knowsSelfMediation includesMediation knowsOnlyThatGodIs spirit content bare
+  have needed := fun k h => content k (spirit k h)
+  exact ⟨needed,fun k only h => bare k only (needed k h)⟩
 
-/-- §§68–70，页109–111。若真理被规定为理念与存在的统一，真理实例
-分别要求两项；而有理念无存在、有存在无理念的反例又阻止把统一缩成
-任一单项。这是文本所谓“每一项只通过另一项而为真”的最弱可检验形式。 -/
-def IdeaBeing (idea being : X → Prop) (x : X) := idea x ∧ being x
-
-theorem reciprocalMediation {idea being : X → Prop}
-    (ideaOnly : ∃ x, idea x ∧ ¬ being x)
-    (beingOnly : ∃ x, being x ∧ ¬ idea x) :
-    Requires (IdeaBeing idea being) idea ∧
-    Requires (IdeaBeing idea being) being ∧
-    ¬ SameContent (IdeaBeing idea being) idea ∧
-    ¬ SameContent (IdeaBeing idea being) being := by
-  obtain ⟨a, ia, nba⟩ := ideaOnly
-  obtain ⟨b, bb, nib⟩ := beingOnly
-  refine ⟨fun _ h => h.1, fun _ h => h.2, ?_, ?_⟩
-  · intro same
-    exact nba ((same a).mpr ia).2
-  · intro same
-    exact nib ((same b).mpr bb).1
-
-/-- §§71–72，页111–113。把“我发现自己确信”作为唯一形状时，两个
-主体的相反取值具有同一形状，故不能从这种裸的直接性恢复其内容。
-这正是文本从私人确信推到普遍真理以及同样认可相反内容的反例。 -/
-theorem assuranceCannotChoose :
-    ∃ immediate : Bool → Unit,
-      (∀ x, immediate x = ()) ∧ ¬ Expressible immediate id := by
-  refine ⟨fun _ => (), fun _ => rfl, ?_⟩
-  exact moreThanShape (x := false) (y := true) rfl Bool.false_ne_true
-
-/-- §§73–74，页113–115。“某物存在”的常量信息不能决定它是什么；
-只以抽象直接性为判据同样不能区分内容。定理不否认真值为真的实例，
-只定位从存在断言到内容规定之间缺少的判别条件。 -/
-theorem existenceDoesNotDetermineContent :
-    ∃ existsAt : Bool → Bool,
-      (∀ x, existsAt x = true) ∧ ¬ Expressible existsAt id := by
-  refine ⟨fun _ => true, fun _ => rfl, ?_⟩
-  exact moreThanShape (x := false) (y := true) rfl Bool.false_ne_true
-
-/-- §75，页115。上一组反例合并为文本的有限结论：存在至少一个当前
-直接而有中介史的内容，也存在至少一组仅凭直接形状无法选择的内容。
-这不足以推出黑格尔整个逻辑学，却足以否定两项被排他地分开。 -/
-theorem factualCorrection {immediate mediated : X → Prop}
-    (formed : ∃ x, immediate x ∧ mediated x) :
-    ¬ Excludes immediate mediated ∧
-      ∃ shape : Bool → Unit, ¬ Expressible shape id := by
-  refine ⟨acquiredImmediacy formed, ⟨fun _ => (), ?_⟩⟩
-  exact moreThanShape (x := false) (y := true) rfl Bool.false_ne_true
+/-- §§74–75, GW 20, 114–115. The transition to self-mediation requires the further premise taken
+from the close of §74. This is the sense in which Hegel can speak of mediation cancelling itself
+in §75. -/
+theorem mediationThatSublatesItself :
+    ∀ (C : Type) (trueContent finite mediatedByAnother selfMediating immediateSelfRelation : C →
+      Prop), (∀ (c : C), (trueContent c) → ¬finite c) → (∀ (c : C), (mediatedByAnother c) →
+      (finite c)) → (∀ (c : C), (trueContent c) → ¬mediatedByAnother c → (selfMediating c)) → (∀
+      (c : C), (selfMediating c) → (immediateSelfRelation c)) → (∀ (c : C), (trueContent c) →
+      ¬mediatedByAnother c ∧ (selfMediating c) ∧ (immediateSelfRelation c)) := by
+  intro C trueContent finite mediatedByAnother selfMediating immediateSelfRelation infinite external inner immediate c truth
+  have no : ¬mediatedByAnother c := fun h => infinite c truth (external c h)
+  have self := inner c truth no
+  exact ⟨no,self,immediate c self⟩
 
 end PhilosophyLean.HegelEncyclopedia.DirectKnowledge
 
@@ -3065,96 +3363,126 @@ end PhilosophyLean.HegelLogic.PureQuantity
 
 namespace PhilosophyLean.HegelEncyclopedia.LogicEntry
 
-open PhilosophyLean.HegelEncyclopedia
-open PhilosophyLean.HegelEncyclopedia.DirectKnowledge
-open PhilosophyLean.HegelLogic
+/-- §76, GW 20, 115–116. In §76 Hegel describes external things as transient and the existence
+attributed to them as separable from their essence. The condition on necessary existence draws
+on the preceding point about inseparability. -/
+theorem theContingentExistenceOfExternalThings :
+    ∀ (X : Type) (externalThing contingentExistence separableFromConcept necessaryExistence : X →
+      Prop), (∀ (x : X), (externalThing x) → (contingentExistence x)) → (∀ (x : X),
+      (contingentExistence x) → (separableFromConcept x)) → (∀ (x : X), (necessaryExistence x) →
+      ¬separableFromConcept x) → (∀ (x : X), (externalThing x) → (contingentExistence x) ∧
+      (separableFromConcept x) ∧ ¬necessaryExistence x) := by
+  intro X externalThing contingentExistence separableFromConcept necessaryExistence transient contingent necessary x thing
+  have chance := transient x thing
+  have apart := contingent x chance
+  exact ⟨chance,apart,fun h => necessary x h apart⟩
 
-/-! GW 20，116，§76 末。外物当前被感知，只给出感知发生；它不决定
-对象是否具有文本要求的非偶然真理。两项内容同样出现而真值相反，形成
-最小反例。 -/
-theorem sensory_presence_does_not_determine_truth :
-    ∃ present trueOf : Bool → Prop,
-      (∀ x, present x) ∧ ¬ SameContent present trueOf := by
-  refine ⟨fun _ => True, fun x => x = true, fun _ => trivial, ?_⟩
-  intro same
-  have h : false = true := (same false).mp trivial
-  exact Bool.noConfusion h
+/-- §§76–77, GW 20, 115–117. The last two premises spell out the restriction Hegel reports in
+§77, point 1. The limitation concerns knowledge of God. The second point expressly allows
+ordinary scientific knowledge of finite things to continue. -/
+theorem fromImmediateBeginningToFurtherKnowledge :
+    ∀ (P S : Type) (startsFrom developsBeyond remainsAt : P → S → Prop)
+      (restrictsMediationToFinite : P → Prop) (cartesian modern : P) (start : S), (startsFrom
+      cartesian start) → (startsFrom modern start) → (developsBeyond cartesian start) →
+      (restrictsMediationToFinite modern) → (∀ (p : P), (startsFrom p start) →
+      (restrictsMediationToFinite p) → (remainsAt p start)) → (∀ (p : P), (remainsAt p start) →
+      ¬developsBeyond p start) → (startsFrom cartesian start) ∧ (startsFrom modern start) ∧
+      (developsBeyond cartesian start) ∧ (remainsAt modern start) ∧ ¬developsBeyond modern start := by
+  intro P S startsFrom developsBeyond remainsAt restrictsMediationToFinite cartesian modern start a b further restriction require stay
+  have modernRemains := require modern b restriction
+  exact ⟨a,b,further,modernRemains,stay modern modernRemains⟩
 
-/-! GW 20，116–117，§77。笛卡尔从无证明的开端继续发展认识；现代
-立场却可能把有限方法的限制变成停留于抽象信仰。裸的确信形状不能选择
-两个相反内容，复用上一节的结果。 -/
-theorem abstract_assurance_adds_no_determination :
-    ∃ assurance : Bool → Unit, ¬ Expressible assurance id := by
-  refine ⟨fun _ => (), ?_⟩
-  exact moreThanShape (x := false) (y := true) rfl Bool.false_ne_true
+/-- §77, GW 20, 116–117. The clause that this standpoint knows no other method is explicit in
+§77. It is needed to move from the rejection of a particular method to the rejection of all
+methods in that domain. -/
+theorem theOnlyMethodKnown :
+    ∀ (M : Type) (known usedForFinite admittedForInfinite : M → Prop) (ordinary : M),
+      (usedForFinite ordinary) → ¬admittedForInfinite ordinary → (∀ (m : M), (admittedForInfinite
+      m) → (known m)) → (∀ (m : M), (known m) → m = ordinary) → (∃ (m : M), (usedForFinite m)) ∧
+      ¬(∃ (m : M), (admittedForInfinite m)) := by
+  intro M known usedForFinite admittedForInfinite ordinary finite refuse knownIfAdmitted only
+  refine ⟨⟨ordinary,finite⟩,?_⟩
+  rintro ⟨m,suitable⟩
+  exact refuse ((only m (knownIfAdmitted m suitable)) ▸ suitable)
 
-/-! GW 20，117，§77。拒绝一种有限方法，并不自动给出另一种认识方法。
-这里让两种候选方法具有同一“已拒绝”标记而给出不同结论；从该标记
-无法恢复哪一种方法被采用。 -/
-def RejectedShape (_ : Bool) : Unit := ()
+/-- §§65, 78, GW 20, 106–107, 117–118. Hegel names the specific presupposition first and then
+extends the requirement to presuppositions drawn from representation or thought. Setting it
+aside here concerns its status at the entrance to science. -/
+theorem settingAsideThePresupposedOpposition :
+    ∀ (P : Type) (assumption mustBeExamined settledAtEntry setAside : P → Prop) (incompatibility :
+      P), (assumption incompatibility) → (∀ (p : P), (assumption p) → (mustBeExamined p)) → (∀ (p
+      : P), (mustBeExamined p) → ¬settledAtEntry p) → (∀ (p : P), (assumption p) → ¬settledAtEntry
+      p → (setAside p)) → (mustBeExamined incompatibility) ∧ ¬settledAtEntry incompatibility ∧
+      (setAside incompatibility) := by
+  intro P assumption mustBeExamined settledAtEntry setAside incompatibility given examine openAtStart withhold
+  have need := examine incompatibility given
+  have start := openAtStart incompatibility need
+  exact ⟨need,start,withhold incompatibility given start⟩
 
-theorem rejection_does_not_supply_an_alternative :
-    ¬ Expressible RejectedShape id := by
-  exact moreThanShape (x := false) (y := true) rfl Bool.false_ne_true
+/-- §78, GW 20, 117–118. Hegel locates the freedom to abstract from everything in this resolve.
+His example is the asserted incompatibility of an independent immediacy with an equally
+independent mediation. -/
+theorem settingAsideAssumptionsAtEntry :
+    ∀ (D : Type) (assumed mustExamine setAside heldAsSettled : D → Prop) (resolvesToThinkPurely :
+      Prop), (∀ (d : D), (assumed d) → (mustExamine d)) → (resolvesToThinkPurely → (∀ (d : D),
+      (assumed d) → (setAside d))) → (∀ (d : D), (setAside d) → ¬heldAsSettled d) →
+      resolvesToThinkPurely → (∀ (d : D), (assumed d) → (mustExamine d) ∧ ¬heldAsSettled d) := by
+  intro D assumed mustExamine setAside heldAsSettled resolvesToThinkPurely pending freedom suspend resolve d h
+  exact ⟨pending d h,suspend d (freedom resolve d h)⟩
 
-/-! GW 20，117–118，§78。内容当前直接可用与它经由形成史取得并非
-两个互不相容的来源。只要有一个两者兼具的实例，排斥论便失败；这里
-明确沿用 §§64–67 已经证明的结构。 -/
-theorem immediacy_and_mediation_need_not_be_independent {X : Type}
-    {immediate mediated : X → Prop}
-    (case : ∃ x, immediate x ∧ mediated x) :
-    ¬ Excludes immediate mediated :=
-  presentAndAcquired case
+/-- §§80–81, GW 20, 118–119. The decisive premise is Hegel's account of limitedness as the
+negation belonging to the determination itself. The form of opposition and the particular
+transition have to emerge in each sphere. -/
+theorem theLimitAsTheDeterminationsOwnNegation :
+    ∀ (D : Type) (finite limited selfNegating : D → Prop) (passesInto opposed : D → D → Prop), (∀
+      (d : D), (finite d) → (limited d)) → (∀ (d : D), (limited d) → (selfNegating d)) → (∀ (d :
+      D), (selfNegating d) → (∃ (e : D), (opposed d e) ∧ (passesInto d e))) → (∀ (d : D), (finite
+      d) → (selfNegating d) ∧ (∃ (e : D), (opposed d e) ∧ (passesInto d e))) := by
+  intro D finite limited selfNegating passesInto opposed limits negation transition d f
+  have own := negation d (limits d f)
+  exact ⟨own,transition d own⟩
 
-/-! GW 20，118，§78。把一切预设逐项怀疑可以作为外在导论；文本改以
-自由的纯思决断进入科学。该决断只撤去既有取值，还没有产生后续内容。
-两个相反的后续同样符合“没有预给取值”。 -/
-def PresuppositionFree (_ : Bool) : Unit := ()
+/-- §§79–83, GW 20, 118–120. The division in §83 concerns thought as immediate, reflected and
+mediated, and returned into itself. The claim that every logical reality has all three sides is
+the anticipatory statement in §79. -/
+theorem theMomentsAcrossTheDivisions :
+    ∀ (C : Type) (immediate mediated returned logical understanding dialectical speculative : C →
+      Prop), (∀ (c : C), (immediate c) ∨ (mediated c) ∨ (returned c) → (logical c)) → (∀ (c : C),
+      (logical c) → (understanding c) ∧ (dialectical c) ∧ (speculative c)) → (∀ (sphere : C →
+      Prop), (∀ (c : C), (sphere c) → (immediate c) ∨ (mediated c) ∨ (returned c)) → (∃ (c : C),
+      (sphere c)) → (∃ (c : C), (sphere c) ∧ (understanding c) ∧ (dialectical c) ∧ (speculative
+      c))) := by
+  intro C immediate mediated returned logical understanding dialectical speculative division moments sphere part inhabited
+  obtain ⟨c,inside⟩ := inhabited
+  exact ⟨c,inside,moments c (division c (part c inside))⟩
 
-theorem pure_decision_does_not_fix_later_content :
-    ¬ Expressible PresuppositionFree id := by
-  exact moreThanShape (x := false) (y := true) rfl Bool.false_ne_true
+/-- §§81–82, GW 20, 119–120. The retention premise articulates the force of result in §82. The
+determination is retained in its negation. Its original claim to hold independently is not
+reinstated. -/
+theorem whatRemainsInDeterminateNegation :
+    ∀ (R D : Type) (result emptyNothing hasContent : R → Prop) (negates contains : R → D → Prop),
+      (∀ (r : R), (result r) → (∃ (d : D), (negates r d))) → (∀ (r : R) (d : D), (result r) →
+      (negates r d) → (contains r d)) → (∀ (r : R) (d : D), (contains r d) → (hasContent r)) → (∀
+      (r : R), (emptyNothing r) → ¬hasContent r) → (∀ (r : R), (result r) → (∃ (d : D), (negates r
+      d) ∧ (contains r d)) ∧ (hasContent r) ∧ ¬emptyNothing r) := by
+  intro R D result emptyNothing hasContent negates contains determined retained content empty r h
+  obtain ⟨d,negative⟩ := determined r h
+  have present := retained r d h negative
+  have positive := content r d present
+  exact ⟨⟨d,negative,present⟩,positive,fun e => empty r e positive⟩
 
-/-! GW 20，118–119，§§79–81。知性固定一项规定；辩证环节是这项有限
-规定自身转到反面，而不是从外部任意换值。布尔反转只检验“无固定点且
-二次回返”的形式，不能充当所有有限规定的实质论证。 -/
-def ImmanentNegation (turn : Bool → Bool) : Prop :=
-  (∀ x, turn x ≠ x) ∧ (∀ x, turn (turn x) = x)
-
-theorem bool_dialectic_is_immanent :
-    ImmanentNegation Bool.not := by
-  constructor <;> intro x <;> cases x <;> decide
-
-inductive LogicalSide where | abstract | dialectical | speculative deriving DecidableEq
-def determinateResult (x : Bool) : Bool × Bool := (x,!x)
-def sideIn (f : Bool → Bool × Bool) (x : Bool) : LogicalSide → Prop
-  | .abstract => (f x).1 = x
-  | .dialectical => (f x).2 ≠ x
-  | .speculative => ∀ y, f y = f x → y = x
-def sidePresent := sideIn determinateResult
-
-theorem three_sides_belong_to_each_logical_instance (state : Bool) :
-    sidePresent state .abstract ∧
-    sidePresent state .dialectical ∧
-    sidePresent state .speculative := by
-  refine ⟨rfl, ?_, fun _ e => congrArg Prod.fst e⟩
-  intro h; cases state <;> cases h
-
-/-! GW 20，118–120，§§79–82。三种检验分别看一条记录的原规定、它的
-对向项、合在一起是否保留了足以辨认起点的规定。逐项读回尚未说明
-规定如何扬弃自身，也不把两项并列本身称为思辨统一。 -/
-
-theorem speculative_result_retains_its_determination (x : Bool) :
-    (determinateResult x).1 = x ∧
-    (determinateResult x).2 = !x := by
-  exact ⟨rfl,rfl⟩
-
-/-! §82 附释。普通知性逻辑可由完整记录删去辩证与肯定结果而取得；
-给定此处的反转规则可由首项重建全对。若记录未受限制，首项才不够。 -/
-def understandingOnly (x : Bool) : Bool := (determinateResult x).1
-
-theorem understanding_is_a_projection (x : Bool) :
-    understandingOnly x = x := rfl
+/-- §§79–82, GW 20, 118–120. The predicates concern ways of grasping the result. The skeptical
+treatment abstracts from its content. The result itself remains determinate in the account of
+§82. -/
+theorem isolatingTheDialecticalMoment :
+    ∀ (R : Type) (isolatedDialectic merelyNegativeReading acknowledgesContent positiveResult : R →
+      Prop), (∀ (r : R), (isolatedDialectic r) → (merelyNegativeReading r)) → (∀ (r : R),
+      (merelyNegativeReading r) → ¬acknowledgesContent r) → (∀ (r : R), (positiveResult r) →
+      (acknowledgesContent r)) → (∀ (r : R), (isolatedDialectic r) → ¬positiveResult r) ∧ (∀ (r :
+      R), (positiveResult r) → ¬isolatedDialectic r) := by
+  intro R isolatedDialectic merelyNegativeReading acknowledgesContent positiveResult skeptical abstracted recognizes
+  have excludes := fun r h p => abstracted r (skeptical r h) (recognizes r p)
+  exact ⟨excludes,fun r p h => excludes r h p⟩
 
 end PhilosophyLean.HegelEncyclopedia.LogicEntry
 
@@ -3978,80 +4306,139 @@ end PhilosophyLean.HegelLogic.Quantum
 
 namespace PhilosophyLean.HegelEncyclopedia.BeingEntry
 
-variable {A P : Type}
+/-- §§81, 84, GW 20, 119, 121. This combines the general characterization in §81 with the
+specific form taken by difference in being. Reciprocal otherness does not require the transition
+itself to reverse. -/
+theorem theFormOfFurtherDeterminationInBeing :
+    ∀ (D : Type) (inBeing : D → Prop) (unfoldsInto opposed other passesInto : D → D → Prop), (∀ (d
+      e : D), (unfoldsInto d e) → (opposed d e) ∧ (passesInto d e)) → (∀ (d e : D), (inBeing d) →
+      (inBeing e) → (opposed d e) → (other d e) ∧ (other e d)) → (∀ (d e : D), (inBeing d) →
+      (inBeing e) → (unfoldsInto d e) → (passesInto d e) ∧ (other d e) ∧ (other e d)) := by
+  intro D inBeing unfoldsInto opposed other passesInto dialectic difference d e hd he step
+  obtain ⟨op,moves⟩ := dialectic d e step
+  exact ⟨moves,difference d e hd he op⟩
 
-/-! Hegel, *Enzyklopädie* (1830), GW 20, pp. 121–126, §§84–88.
+/-- §84, GW 20, 121. The same advance is taken in both respects. The conditional on totality
+follows the last sentence of §84, anticipating the transition in §§110–111. -/
+theorem oneAdvanceDevelopsTheConceptAndDeepensBeing :
+    ∀ (S : Type) (advanceInBeing explicitConcept unfoldsConcept deepensBeing totality
+      immediacySublated : S → Prop), (∀ (s : S), (advanceInBeing s) → (explicitConcept s) ∧
+      (deepensBeing s)) → (∀ (s : S), (explicitConcept s) → (unfoldsConcept s)) → (∀ (s : S),
+      (unfoldsConcept s) → (totality s) → (immediacySublated s)) → (∀ (s : S), (advanceInBeing s)
+      → (unfoldsConcept s) ∧ (deepensBeing s) ∧ ((totality s) → (immediacySublated s))) := by
+  intro S advanceInBeing explicitConcept unfoldsConcept deepensBeing totality immediacySublated advance unfold culmination s h
+  obtain ⟨explicit,deep⟩ := advance s h
+  have u := unfold s explicit
+  exact ⟨u,deep,culmination s u⟩
 
-The reconstruction distinguishes Hegel's programmatic descriptions from what follows
-under explicit formal premises.  In particular, transition, return, and concretion are
-not silently inferred from the mere presence of two predicates.
--/
+/-- §85, GW 20, 121–122. This reads Hegel's explanation of the third determination together with
+the initial simplicity of the first. The predicates for positions concern the moments of a
+logical sphere described in §85. -/
+theorem theReturnToSimpleSelfRelation :
+    ∀ (D : Type) (first second third simpleRelation returnsFromDifference sphereInDifference
+      definesAbsolute definesFinite : D → Prop), (∀ (d : D), (first d) → (simpleRelation d)) → (∀
+      (d : D), (third d) → (returnsFromDifference d)) → (∀ (d : D), (returnsFromDifference d) →
+      (simpleRelation d)) → (∀ (d : D), (second d) → (sphereInDifference d)) → (∀ (d : D),
+      (simpleRelation d) → (definesAbsolute d)) → (∀ (d : D), (sphereInDifference d) →
+      (definesFinite d)) → (∀ (d : D), (first d) ∨ (third d) → (definesAbsolute d)) ∧ (∀ (d : D),
+      (second d) → (definesFinite d)) := by
+  intro D first second third simpleRelation returnsFromDifference sphereInDifference definesAbsolute definesFinite begins back simple difference absolute finite
+  refine ⟨?_,fun d h => finite d (difference d h)⟩
+  intro d h
+  exact absolute d (h.elim (begins d) (fun endStep => simple d (back d endStep)))
 
-/-- §84.  A transition to another determination requires an actual distinct target;
-calling a determination immediate does not supply one. -/
-theorem transition_requires_another (step : A → A → Prop) {a b : A}
-    (h : step a b) (different : ∀ {x y}, step x y → x ≠ y) : a ≠ b :=
-  different h
+/-- §§31, 85, GW 20, 71–72, 121–122. The premise on contributions explicates the restricted
+treatment of the metaphysical definition in §85. It would need reconsideration for a judgment
+whose subject is already determined. -/
+theorem thePredicateExpressesTheMetaphysicalDefinition :
+    ∀ (S P D : Type) (subjectContributes : S → D → Prop) (predicateExpresses : P → D → Prop)
+      (judgmentExpresses : S → P → D → Prop) (indeterminate : S → Prop), (∀ (s : S) (p : P) (d :
+      D), (judgmentExpresses s p d) ↔ (subjectContributes s d) ∨ (predicateExpresses p d)) → (∀ (s
+      : S), (indeterminate s) → (∀ (d : D), ¬subjectContributes s d)) → (∀ (s : S), (indeterminate
+      s) → (∀ (p : P) (d : D), (judgmentExpresses s p d) ↔ (predicateExpresses p d))) := by
+  intro S P D subjectContributes predicateExpresses judgmentExpresses indeterminate content bare s h p d
+  apply (content s p d).trans
+  exact ⟨fun alternatives => alternatives.elim (fun first => (bare s h d first).elim) id, Or.inr⟩
 
-/-- §84.  Outward articulation and inward return can be recorded together, but neither
-direction follows from the other without a connecting premise. -/
-theorem articulation_and_return {outward inward : A → A → Prop} {a b : A}
-    (ho : outward a b) (hi : inward b a) :
-    outward a b ∧ inward b a := ⟨ho, hi⟩
+/-- §86, GW 20, 122–123. The alternatives are the readings of I = I and intellectual intuition
+considered in the remark. Treating them solely as immediate reduces them to being by an explicit
+premise from §86. -/
+theorem whyMediatedFormsPresupposeABeginning :
+    ∀ (F : Type) (mediated firstBeginning takenImmediately pureBeing : F → Prop) (presupposes : F
+      → F → Prop), (∀ (f : F), (mediated f) → (∃ (a : F), (presupposes f a))) → (∀ (f : F),
+      (firstBeginning f) → (∀ (a : F), ¬presupposes f a)) → (∀ (f : F), (takenImmediately f) →
+      (pureBeing f)) → (∀ (f : F), (mediated f) → ¬firstBeginning f) ∧ (∀ (f : F), ((mediated f) ∨
+      (takenImmediately f)) → (firstBeginning f) → (pureBeing f)) := by
+  intro F mediated firstBeginning takenImmediately pureBeing presupposes prior first immediate
+  have excludes : ∀ f, mediated f → ¬firstBeginning f := by
+    intro f m start
+    obtain ⟨a,assumed⟩ := prior f m
+    exact first f start a assumed
+  exact ⟨excludes,fun f alternatives start => alternatives.elim (fun m => (excludes f m start).elim) (immediate f)⟩
 
-/-- §85.  If the second determination is the differentiated one and the third is a
-return, the labels alone do not make first and third identical. -/
-theorem position_labels_do_not_force_return (first _second third : A) :
-    ∃ returnRelation : A → A → Prop, ¬ returnRelation third first :=
-  ⟨fun _ _ => False, fun h => h⟩
+/-- §§86–87, GW 20, 122–124. The remark describes both as attempts to find a fixed determination
+of being against nothing. Determinability itself is already more specific than sheer
+indeterminacy. -/
+theorem fixingBeingChangesTheBeginning :
+    ∀ (X D : Type) (constantInChange determinableMatter firstBeing : X → Prop) (further : X → D →
+      Prop), (∀ (x : X), (constantInChange x) → (∃ (d : D), (further x d))) → (∀ (x : X),
+      (determinableMatter x) → (∃ (d : D), (further x d))) → (∀ (x : X), (firstBeing x) → (∀ (d :
+      D), ¬further x d)) → (∀ (x : X), (constantInChange x) ∨ (determinableMatter x) → ¬firstBeing
+      x) := by
+  intro X D constantInChange determinableMatter firstBeing further abiding matter pure x h beginning
+  obtain ⟨d,more⟩ := h.elim (abiding x) (matter x)
+  exact pure x beginning d more
 
-/-- §85.  If all thought-content is placed in the predicate, changing an otherwise
-unconstrained subject leaves that content unchanged. -/
-theorem predicate_content_ignores_bare_subject (content : P → Prop)
-    (_subject₁ _subject₂ : A) (p : P) :
-    content p ↔ content p := Iff.rfl
+/-- §§87–88, GW 20, 123–124. The two applications to a single determination represent the
+analytical move described at the start of §88. The equivalence concerns the respects specified
+here. Difference and becoming remain to be expressed. -/
+theorem pureAbstractionAsImmediateNegativity :
+    ∀ (D : Type) (being abstraction absoluteNegative immediate selfEqual nothing : D → Prop), (∀
+      (d : D), (being d) → (abstraction d) ∧ (immediate d)) → (∀ (d : D), (abstraction d) →
+      (absoluteNegative d)) → (∀ (d : D), (absoluteNegative d) → (immediate d) → (nothing d)) → (∀
+      (d : D), (nothing d) → (immediate d) ∧ (selfEqual d)) → (∀ (d : D), (immediate d) →
+      (selfEqual d) → (being d)) → (∀ (d : D), (being d) ↔ (nothing d)) := by
+  intro D being abstraction absoluteNegative immediate selfEqual nothing pure negative forward equal backward d
+  constructor
+  · intro b
+    obtain ⟨ab,i⟩ := pure d b
+    exact forward d (negative d ab) i
+  · intro n
+    obtain ⟨i,s⟩ := equal d n
+    exact backward d i s
 
-/-- §86.  On Hegel's stated criterion, a first beginning excludes mediation by a
-distinct prior item.  An identity already represented through two distinct positions
-therefore fails that criterion. -/
-theorem mediated_identity_is_not_first {prior current : A} (ne : prior ≠ current) :
-    ¬ (prior = current) := ne
+/-- §§87–88, GW 20, 123–125. Opposition is Hegel's explicit second claim in §88, remark 1. The
+class of determinations is restricted to those available in the immediate beginning. A further
+concrete difference changes the subject. -/
+theorem anUnexpressedDifferenceAtTheBeginning :
+    ∀ (P : Type) (marksBeing marksNothing expressesDifference : P → Prop) (opposed : Prop),
+      opposed → (∀ (p : P), (marksBeing p) ↔ (marksNothing p)) → (∀ (p : P), (expressesDifference
+      p) → ((marksBeing p) ∧ ¬marksNothing p) ∨ ((marksNothing p) ∧ ¬marksBeing p)) → opposed ∧
+      ¬(∃ (p : P), (expressesDifference p)) := by
+  intro P marksBeing marksNothing expressesDifference opposed contrast shared distinguishes
+  refine ⟨contrast,?_⟩
+  rintro ⟨p,h⟩
+  rcases distinguishes p h with ⟨b,n⟩ | ⟨n,b⟩
+  · exact n ((shared p).mp b)
+  · exact b ((shared p).mpr n)
 
-/-- §87.  Adding any concrete discriminator changes the stipulated pure
-indeterminacy: two items separated by a predicate are no longer alike with respect to
-all available determinations. -/
-theorem discriminator_breaks_pure_indeterminacy (p : A → Prop) {a b : A}
-    (ha : p a) (hb : ¬ p b) : ¬ (∀ q : A → Prop, q a ↔ q b) := by
-  intro indistinguishable
-  exact hb ((indistinguishable p).mp ha)
-
-/-- §87.  Equal absence of every selected determination makes two positions
-indistinguishable relative to that selected vocabulary; it does not prove numerical
-identity. -/
-theorem equal_emptiness_gives_relative_indiscernibility
-    (vocabulary : P → A → Prop) {a b : A}
-    (emptyA : ∀ p, ¬ vocabulary p a) (emptyB : ∀ p, ¬ vocabulary p b) :
-    ∀ p, vocabulary p a ↔ vocabulary p b := by
-  intro p
-  constructor <;> intro h
-  · exact False.elim (emptyA p h)
-  · exact False.elim (emptyB p h)
-
-/-- §88.  The thesis that pure being and pure nothing have the same selected
-determinations is compatible with their being distinct positions.  Thus
-indiscernibility and numerical identity must not be conflated. -/
-theorem same_determinations_without_identity :
-    ∃ (A : Type) (being nothing : A) (d : A → Prop),
-      being ≠ nothing ∧ (d being ↔ d nothing) := by
-  refine ⟨Bool, true, false, fun _ => False, ?_, Iff.rfl⟩
-  decide
-
-/-- §88.  A concrete example carrying an additional purpose can distinguish being
-from non-being even when the initial empty vocabulary cannot. -/
-theorem concrete_content_adds_a_distinction {a b : A}
-    (purpose : A → Prop) (ha : purpose a) (hb : ¬ purpose b) :
-    ∃ q : A → Prop, q a ∧ ¬ q b :=
-  ⟨purpose, ha, hb⟩
+/-- §88, GW 20, 125–126. The formula treats the first class of examples in §88, remark 2. The
+second concerns ends and ideas essential in themselves, for which bare being and nonbeing are
+inadequate. -/
+theorem thePresupposedEndsOfAConcreteContent :
+    ∀ (O E : Type) (useMatters purelyAbstract : O → Prop) (dependsOn : O → E → Prop) (presupposed
+      : E → Prop), (∀ (o : O), (useMatters o) → (∃ (e : E), (dependsOn o e) ∧ (presupposed e))) →
+      (∀ (o : O), (purelyAbstract o) → (∀ (e : E), (presupposed e) → ¬dependsOn o e)) → (∀ (o :
+      O), (useMatters o) → ¬purelyAbstract o) ∧ (∀ (o : O), (∀ (e : E), (dependsOn o e) →
+      ¬presupposed e) → ¬useMatters o) := by
+  intro O E useMatters purelyAbstract dependsOn presupposed purpose abstractly
+  constructor
+  · intro o matters pure
+    obtain ⟨e,depends,valid⟩ := purpose o matters
+    exact abstractly o pure e valid depends
+  · intro o none matters
+    obtain ⟨e,depends,valid⟩ := purpose o matters
+    exact none e depends valid
 
 end PhilosophyLean.HegelEncyclopedia.BeingEntry
 
@@ -5174,170 +5561,127 @@ end PhilosophyLean.HegelLogic.InfiniteMath
 
 namespace PhilosophyLean.HegelEncyclopedia.DeterminateBeing
 
-/-! GW 20，§§84、87–111，页121、124–142。以第三版《哲学全书》自身的行文为限。
-§88 的评注共有五项。第 3 项分析表象，第 4 项反省句式，第 5 项对读
-“从无生无”。§89 评注才明说发生和消灭是变的两种方式。下文用 Bool 作
-有、无两个位置的标记。它们的差别是读者据词项作的区分，不能倒用为纯有
-自身已经包含的内容。所有涉及步数的构造只检验推移条件，不把逻辑推演
-解释为事物在时间中的先后。 -/
+/-- §§87–88, GW 20, 123, 125–126. For §88 this concerns the same determination in being and
+nothing. The premise gives Hegel's requirement on a necessary exposition. It supplies no
+converse from mere inclusion to a necessary step. -/
+theorem puttingWhatTheConceptContains :
+    ∀ (C D : Type) (contains makesExplicit : C → D → Prop) (necessaryStep : C → C → Prop), (∀ (c e
+      : C) (d : D), (necessaryStep c e) → (makesExplicit e d) → (contains c d)) → (∀ (a b r : C),
+      (necessaryStep a r) → (necessaryStep b r) → (∀ (d : D), (makesExplicit r d) → (contains a d)
+      ∧ (contains b d))) ∧ (∀ (a r : C), (∃ (d : D), (makesExplicit r d) ∧ ¬contains a d) →
+      ¬necessaryStep a r) := by
+  intro C D contains makesExplicit necessaryStep analysis
+  refine ⟨fun a b r left right d h => ⟨analysis a r d left h,analysis b r d right h⟩,?_⟩
+  rintro a r ⟨d,h,new⟩ step
+  exact new (analysis a r d step h)
 
-variable {X P V Q : Type}
+/-- §88, GW 20, 126–127. The objection is quoted in the third remark on §88. Hegel explains the
+report by a failure to recognize an example in a representation one already possesses. -/
+theorem beingAndNothingInTheRepresentationOfBecoming :
+    ∀ (P : Type) (possessed becoming containsBeing containsNothing undivided presentsUnity : P →
+      Prop), (∃ (p : P), (possessed p) ∧ (becoming p)) → (∀ (p : P), (becoming p) → (containsBeing
+      p) ∧ (containsNothing p) ∧ (undivided p)) → (∀ (p : P), (containsBeing p) → (containsNothing
+      p) → (undivided p) → (presentsUnity p)) → (∃ (p : P), (possessed p) ∧ (presentsUnity p)) ∧
+      ¬(∀ (p : P), (possessed p) → ¬presentsUnity p) := by
+  intro P possessed becoming containsBeing containsNothing undivided presentsUnity familiar analysis unity
+  obtain ⟨p,haveIt,b⟩ := familiar
+  obtain ⟨being,nothing,together⟩ := analysis p b
+  have u := unity p being nothing together
+  exact ⟨⟨p,haveIt,u⟩,fun lacks => lacks p haveIt u⟩
 
-/-- §84、§§87–88，页121、124–125。若过渡的起点可以按内容任意替换，
-两个空位置之间的过渡也能把目标自身当起点。于是排除自返的过渡无法
-只由所列空规定认出。此处只要求在起点替换，并未预设目标由起点唯一决定。 -/
-theorem emptyOrigin (d : P → X → Prop) (step : X → X → Prop) {x y : X}
-    (ex : ∀ p, ¬ d p x) (ey : ∀ p, ¬ d p y)
-    (byContent : ∀ a b c, (∀ p, d p a ↔ d p b) → step a c → step b c) :
-    (step x y → step y y) ∧ (step y x → step x x) := by
-  have same (p : P) : d p x ↔ d p y :=
-    ⟨fun h => (ex p h).elim, fun h => (ey p h).elim⟩
-  exact ⟨byContent x y y same, byContent y x x (fun p => (same p).symm)⟩
+/-- §88, GW 20, 127. The two predicates on being keep the qualifications already and not yet
+apart. The relation to the further course is the extra feature that the word beginning
+expresses. -/
+theorem beginningAlreadyContainsBeing :
+    ∀ (B X : Type) (begins alreadyContainsBeing fullyThere merelyNothingOf pointsBeyond : B → X →
+      Prop), (∀ (b : B) (x : X), (begins b x) → ¬fullyThere b x ∧ (alreadyContainsBeing b x) ∧
+      (pointsBeyond b x)) → (∀ (b : B) (x : X), (merelyNothingOf b x) → ¬alreadyContainsBeing b x)
+      → (∀ (b : B) (x : X), (begins b x) → ¬((fullyThere b x) ∨ (merelyNothingOf b x)) ∧
+      (alreadyContainsBeing b x) ∧ (pointsBeyond b x)) := by
+  intro B X begins alreadyContainsBeing fullyThere merelyNothingOf pointsBeyond opening empty b x h
+  obtain ⟨notYet,already,next⟩ := opening b x h
+  exact ⟨fun either => either.elim notYet (fun none => empty b x none already),already,next⟩
 
-/-- §88 第 3 项，页126–127。要求分析同一个表象。分开找到两个例子还
-得不到共同的例子。若已给出共同例子，人也可能只注意到别的表象，
-因而错过眼前的例证。两项的共现只检验“同一个”，不穷尽“不可分”。 -/
-theorem inOnePresentation :
-    (∃ a b : Bool → Prop, (∃ x, a x) ∧ (∃ y, b y) ∧ ¬ ∃ z, a z ∧ b z) ∧
-    (∃ a b seen : Bool → Prop, (∃ z, a z ∧ b z) ∧ (∃ t, seen t) ∧
-        ¬ ∃ u, seen u ∧ a u ∧ b u) := by
-  refine ⟨⟨(· = true), (· = false), ⟨true,rfl⟩, ⟨false,rfl⟩, ?_⟩,
-    ⟨(· = true), fun _ => True, (· = false), ⟨true,rfl,trivial⟩, ⟨false,rfl⟩, ?_⟩⟩
-  · rintro ⟨_,rfl,h⟩
-    cases h
-  · rintro ⟨_,rfl,h,_⟩
-    cases h
+/-- §88, GW 20, 127–128. The criterion concerns the expression of this speculative result in
+§88, remark 4. Hegel notes that difference is implied even in the sentence of identity. What is
+missing there is its explicit acknowledgment. -/
+theorem theExpressionBecoming :
+    ∀ (E : Type) (expressesUnity expressesDifference unrest adequate : E → Prop) (sameness
+      becoming : E), (expressesUnity sameness) → ¬expressesDifference sameness → (expressesUnity
+      becoming) → (unrest becoming) → (∀ (e : E), (unrest e) → (expressesDifference e)) → (∀ (e :
+      E), (adequate e) ↔ (expressesUnity e) ∧ (expressesDifference e)) → ¬adequate sameness ∧
+      (adequate becoming) ∧ ¬(∀ (e : E), (expressesUnity e) → (adequate e)) := by
+  intro E expressesUnity expressesDifference unrest adequate sameness becoming same missing one motion distinction criterion
+  have lacks := fun h => missing (((criterion sameness).mp h).2)
+  exact ⟨lacks,(criterion becoming).mpr ⟨one,distinction becoming motion⟩,fun enough => lacks (enough sameness same)⟩
 
-/-- §88 第 3 项，页127行12–20。以一件事的有限分项作“开端”的例子。
-把已经具备的和仍待具备的分项分开，则既已开始又未完成，恰要求现有
-分项能作非空的真部分。只从这点看不出余下的分项以后会不会完成。
-这个例子有意预设了具体分项，不能用来充当纯有向无过渡的根据。 -/
-theorem notYet (done : X → Prop) :
-    ((∃ x, done x) ∧ ¬ (∀ y, done y)) ↔
-      ∃ x y, done x ∧ ¬ done y ∧ x ≠ y ∧
-        ∃ finish stay : X → Prop, (∀ a, done a → finish a ∧ stay a) ∧
-          (∀ a, finish a) ∧ ¬ stay y := by
-  constructor
-  · rintro ⟨⟨x,hx⟩,unfinished⟩
-    have missing : ∃ y, ¬ done y := by
-      apply Classical.byContradiction
-      intro none
-      exact unfinished fun y => Classical.byContradiction fun h => none ⟨y,h⟩
-    obtain ⟨y,hy⟩ := missing
-    exact ⟨x,y,hx,hy,fun eq => hy (eq ▸ hx),fun _ => True,done,
-      fun _ h => ⟨trivial,h⟩,fun _ => trivial,hy⟩
-  · rintro ⟨x,y,hx,hy,_⟩
-    exact ⟨⟨x,hx⟩,fun finished => hy (finished y)⟩
+/-- §88, GW 20, 128. Remark 5 varies the placement of only. The formula distinguishes the
+directions of these claims and tests their effect on the two transitions without reducing
+becoming to a truth table. -/
+theorem theTwoDirectionsExcludedByPersistence :
+    ∀ (X : Type) (isSomething isNothing : X → Prop) (becomes : X → X → Prop), (∀ (x : X),
+      (isNothing x) → ¬isSomething x) → ((∀ (x y : X), (becomes x y) → (isNothing x) → (isNothing
+      y)) ∨ (∀ (x y : X), (becomes x y) → (isSomething y) → (isSomething x))) → (∀ (x y : X),
+      (becomes x y) → (isSomething x) → (isSomething y)) → (∀ (x y : X), (becomes x y) →
+      ¬(((isNothing x) ∧ (isSomething y)) ∨ ((isSomething x) ∧ (isNothing y)))) := by
+  intro X isSomething isNothing becomes excludes origin persists x y h
+  rintro (⟨nothing,something⟩ | ⟨something,nothing⟩)
+  · rcases origin with nothingFromNothing | somethingOnlyFromSomething
+    · exact excludes y (nothingFromNothing x y h nothing) something
+    · exact excludes x nothing (somethingOnlyFromSomething x y h something)
+  · exact excludes y nothing (persists x y h something)
 
-/-- §88 第 4 项和 §89，页127–129。将一次有向推移留下的两个环节表为
-无序取值。恰在两端能互换而不改变判读时，判读才可以只取决于这批环节。 -/
-def occurs (a b x : X) : Prop := x = a ∨ x = b
+/-- §§82, 88–89, GW 20, 120, 124, 128–129. Negating refers to the loss of their immediacy.
+Containment refers to their status as moments. The argument applies §82 as §89 directs, leaving
+the form of being taken by the result to the next step. -/
+theorem whatBecomingLeavesInDeterminateBeing :
+    ∀ (R D : Type) (result emptyNothing hasContent : R → Prop) (negates contains : R → D → Prop)
+      (being nothing : D) (determinate : R), (∀ (r : R), (result r) → (∃ (d : D), (negates r d)))
+      → (∀ (r : R) (d : D), (result r) → (negates r d) → (contains r d)) → (∀ (r : R) (d : D),
+      (contains r d) → (hasContent r)) → (∀ (r : R), (emptyNothing r) → ¬hasContent r) → (result
+      determinate) → (negates determinate being) → (negates determinate nothing) → (contains
+      determinate being) ∧ (contains determinate nothing) ∧ ¬emptyNothing determinate := by
+  intro R D result emptyNothing hasContent negates contains being nothing determinate specific retains content empty h b n
+  have conclusion := LogicEntry.whatRemainsInDeterminateNegation R D result emptyNothing hasContent negates contains specific retains content empty determinate h
+  exact ⟨retains determinate being h b,retains determinate nothing h n,conclusion.2.2⟩
 
-theorem orderForgotten (test : X → X → Prop) :
-    (∃ read : (X → Prop) → Prop, ∀ a b, read (occurs a b) ↔ test a b) ↔
-      ∀ a b, test a b → test b a := by
-  constructor
-  · rintro ⟨read,ok⟩ a b h
-    have rev : occurs a b = occurs b a :=
-      funext fun _ => propext ⟨Or.symm,Or.symm⟩
-    exact (ok b a).mp (rev ▸ (ok a b).mpr h)
-  · intro sym
-    refine ⟨fun s => ∃ a b, (∀ x, s x ↔ occurs a b x) ∧ test a b, ?_⟩
-    intro a b
-    constructor
-    · rintro ⟨c,d,same,h⟩
-      have ha := (same a).mp (Or.inl rfl)
-      have hb := (same b).mp (Or.inr rfl)
-      have hc := (same c).mpr (Or.inl rfl)
-      have hd := (same d).mpr (Or.inr rfl)
-      unfold occurs at ha hb hc hd
-      rcases ha with hac | had <;> rcases hb with hbc | hbd
-      · subst a; subst b
-        rcases hd with rfl | rfl <;> exact h
-      · exact hac.symm ▸ hbd.symm ▸ h
-      · exact had.symm ▸ hbc.symm ▸ sym c d h
-      · subst a; subst b
-        rcases hc with rfl | rfl <;> exact h
-    · exact fun h => ⟨a,b,fun _ => Iff.rfl,h⟩
+/-- §§90–92, GW 20, 129–130. The predicates concern the negation as a form of determinate being
+in §91. Being-for-another here is distinct from the moment of being-in-itself. -/
+theorem othernessBelongsToTheQuality :
+    ∀ (X D : Type) (quality negativeMoment otherness ownDetermination : X → D → Prop) (forAnother
+      : X → Prop), (∀ (x : X) (q : D), (quality x q) → (∃ (d : D), (negativeMoment x d) ∧
+      (ownDetermination x d))) → (∀ (x : X) (d : D), (negativeMoment x d) → (otherness x d)) → (∀
+      (x : X) (d : D), (otherness x d) → (ownDetermination x d) → (forAnother x)) → (∀ (x : X) (q
+      : D), (quality x q) → (forAnother x) ∧ (∃ (d : D), (negativeMoment x d) ∧ (otherness x d) ∧
+      (ownDetermination x d))) := by
+  intro X D quality negativeMoment otherness ownDetermination forAnother included determinate relation x q h
+  obtain ⟨d,neg,own⟩ := included x q h
+  have other := determinate x d neg
+  exact ⟨relation x d other own,d,neg,other,own⟩
 
-/-- §88 第 5 项，页128行10–22。约定 false 为无，true 为有。
-“从无只得无”与“有只能由有而来”同向，均未排除消灭。后文重述为
-“从有只得有”时才补齐相反方向。此二值检验不排除两种具体事物的变化。 -/
-theorem fromNothing :
-    (∀ a b : Bool, (a = false → b = false) ↔ (b = true → a = true)) ∧
-    (∃ a b : Bool, (a = false → b = false) ∧ (b = true → a = true) ∧ a ≠ b) ∧
-    (∀ a b : Bool, ((a = false → b = false) ∧ (a = true → b = true)) ↔ a = b) := by
-  refine ⟨?_,⟨true,false,by decide⟩,?_⟩ <;> intro a b <;> cases a <;> cases b <;> decide
+/-- §§92–93, GW 20, 130. The premise relating the limit to quality reads determinacy as negation
+in §92. The transition from having otherness as a moment to being alterable is a substantive
+step in Hegel's text. -/
+theorem finitudeAndChangeBelongToSomething :
+    ∀ (X D : Type) (something finite alterable : X → Prop) (quality ownLimit ownOtherness : X → D
+      → Prop), (∀ (x : X), (something x) → (∃ (d : D), (quality x d))) → (∀ (x : X) (d : D),
+      (quality x d) → (ownLimit x d)) → (∀ (x : X) (d : D), (ownLimit x d) → (finite x) ∧
+      (ownOtherness x d)) → (∀ (x : X) (d : D), (ownOtherness x d) → (alterable x)) → (∀ (x : X),
+      (something x) → (finite x) ∧ (alterable x) ∧ (∃ (d : D), (quality x d) ∧ (ownLimit x d) ∧
+      (ownOtherness x d))) := by
+  intro X D something finite alterable quality ownLimit ownOtherness has bound limited change x h
+  obtain ⟨d,q⟩ := has x h
+  have limit := bound x d q
+  obtain ⟨f,o⟩ := limited x d limit
+  exact ⟨f,change x d o,d,q,limit,o⟩
 
-/-- §§88–89。把向对方过渡写成交换时，没有一端能停在自身。若结果要
-在交换前后不变，则两端在结果中必须同值。两端都出现的记录符合这一要求，
-也与空记录不同。仅凭记录不能以尊重交换的方式特选其中一端。 -/
-theorem restAndSelection :
-    (∀ b : Bool, (!b) ≠ b) ∧
-    (∀ f : Bool → V, (∀ b, f (!b) = f b) ↔ ∀ a b, f a = f b) ∧
-    (∀ b x : Bool, occurs b (!b) x) ∧
-    ¬ ∃ choose : (Bool → Prop) → Bool,
-      ∀ p, choose (fun b => p (!b)) = !(choose p) := by
-  refine ⟨fun b => by cases b <;> decide, ?_, ?_, ?_⟩
-  · intro f
-    constructor
-    · intro stable a b
-      cases a <;> cases b
-      · rfl
-      · exact stable true
-      · exact stable false
-      · rfl
-    · exact fun same b => same _ _
-  · intro b x
-    cases b <;> cases x <;> unfold occurs <;> decide
-  · rintro ⟨choose,equivariant⟩
-    have h : choose (fun _ => True) = !(choose (fun _ => True)) := equivariant (fun _ => True)
-    revert h; cases choose (fun _ => True) <;> decide
-
-/-! 页129行19–26。黑格尔以简单的自身统一说明何以取“有”的形式。
-前两条证明限于略去方向和保留两项的条件。它们既未由矛盾推出静止，
-也未由不变性推出定在以有为形式。后一选择须说明何以打破交换的对称。
-§90 称定在的直接规定性为质，反映到自身的定在为某物。 -/
-
-/-- §§91–92，页130。把质的外部界限与实际变化分开。一个有限过程若从
-具有某质的一端到达不具该质的一端，过程中必能找到一次直接越界。 -/
-inductive Route (r : X → X → Prop) : X → X → Prop
-  | stay (x) : Route r x x
-  | more {x y z} : r x y → Route r y z → Route r x z
-
-theorem aCrossing {r : X → X → Prop} (p : X → Prop) {x z : X}
-    (path : Route r x z) (inside : p x) (outside : ¬ p z) :
-    ∃ a b, Route r x a ∧ r a b ∧ Route r b z ∧ p a ∧ ¬ p b := by
-  induction path with
-  | stay _ => exact (outside inside).elim
-  | @more x y z xy rest ih =>
-    by_cases py : p y
-    · obtain ⟨a,b,xa,ab,bz,pa,nb⟩ := ih py outside
-      exact ⟨a,b,.more xy xa,ab,bz,pa,nb⟩
-    · exact ⟨x,y,.stay x,xy,rest,inside,py⟩
-
-/-- 即使处处都有异项可转向，同一质也可在每条路上一直保留。
-第一分量给出内外，第二分量有真的变化。 -/
-theorem boundedWithoutLoss :
-    ∃ (p : Bool × Bool → Prop) (r : Bool × Bool → Bool × Bool → Prop),
-      (∃ x, p x) ∧ (∃ z, ¬ p z) ∧ (∀ x, ∃ y, x ≠ y ∧ r x y) ∧
-      ∀ x z, Route r x z → p x → p z := by
-  refine ⟨fun x => x.1 = true,fun x y => x.1 = y.1 ∧ x.2 ≠ y.2,
-    ⟨(true,false),rfl⟩,⟨(false,false),by decide⟩,?_,?_⟩
-  · rintro ⟨a,b⟩
-    refine ⟨(a,!b),?_⟩
-    cases a <;> cases b <;> decide
-  · intro x z path px
-    induction path with
-    | stay _ => exact px
-    | more h _ ih => exact ih (h.1.symm.trans px)
+variable {X : Type}
 
 /-- §§93–94，页130–131。只要求每次仍可从某物走向另一个某物。
 由局部的存在条件构造任意给定长度的过程，尚不用选择一条无穷序列。 -/
 def steps (r : X → X → Prop) : Nat → X → X → Prop
   | 0, x, z => x = z
   | n+1, x, z => ∃ y, r x y ∧ x ≠ y ∧ steps r n y z
-
 theorem alwaysAnother (p : X → Prop) (r : X → X → Prop)
     (again : ∀ x, p x → ∃ y, r x y ∧ x ≠ y ∧ p y) (n : Nat) :
     ∀ x, p x → ∃ y, steps r n x y ∧ p y := by
@@ -5349,115 +5693,97 @@ theorem alwaysAnother (p : X → Prop) (r : X → X → Prop)
     obtain ⟨z,go,hz⟩ := ih y hy
     exact ⟨z,⟨y,hxy,d,go⟩,hz⟩
 
-/-- §§94–95。两项轮替已给出任意长度。相对于对方都作他者，不能保证
-再取他者就回到原项。在对称关系上，二步必回原项恰要求每项至多有一个他者。 -/
-theorem otherOfAnOther (r : X → X → Prop) (sym : ∀ a b, r a b → r b a) :
-    ((∀ a b c, r a b → r b c → a = c) ↔ (∀ a b c, r a b → r a c → b = c)) ∧
-    (∀ n, ∃ z, steps (fun x y : Bool => x ≠ y) n false z) ∧
-    (∃ a b c : Nat, a ≠ b ∧ b ≠ c ∧ a ≠ c) := by
-  refine ⟨⟨fun back a b c ab ac => back b a c (sym _ _ ab) ac,
-    fun only a b c ab bc => only b a c (sym _ _ ab) bc⟩,?_,⟨0,1,2,by decide⟩⟩
-  intro n
-  have again (x : Bool) (_ : True) : ∃ y, x ≠ y ∧ x ≠ y ∧ True :=
-    ⟨!x,by cases x <;> decide⟩
-  obtain ⟨z,h,_⟩ := alwaysAnother (fun _ => True) (fun x y : Bool => x ≠ y) again n false trivial
-  exact ⟨z,h⟩
+/-- §§93–95, GW 20, 130–133. Hegel restricts the comparison to this single determination. The
+self-relation he identifies concerns being an other in the transition. The formula does not
+identify the two individuals. -/
+theorem otherToOneAnotherInThePassage :
+    ∀ (X : Type) (passesInto otherTo : X → X → Prop) (other : X → Prop), (∀ (x y : X), (passesInto
+      x y) → (otherTo y x)) → (∀ (x y : X), (otherTo x y) → (otherTo y x)) → (∀ (x : X), (other x)
+      ↔ (∃ (y : X), (otherTo x y))) → (∀ (x y : X), (passesInto x y) → (otherTo x y) ∧ (otherTo y
+      x) ∧ (other x) ∧ (other y)) := by
+  intro X passesInto otherTo other passage reciprocal account x y h
+  have right := passage x y h
+  have left := reciprocal y x right
+  exact ⟨left,right,(account x).mpr ⟨y,left⟩,(account y).mpr ⟨x,right⟩⟩
 
-/-- §95，页131–133。若两边各指互斥而非空的范围，各自就都能在另一边
-找到界外者。这检验黑格尔所说“特殊者”的条件，不把有限解作元素数有限。 -/
-def boundedBy (p q : X → Prop) := ∃ x y, p x ∧ q y ∧ ¬ p y
+/-- §95, GW 20, 131–133. Beside designates the relation of mutually exclusive and independently
+subsisting particulars in the dualism criticized by Hegel. Infinite denotes what would actually
+meet the demand of infinity. -/
+theorem theInfiniteBesideTheFiniteIsLimited :
+    ∀ (X : Type) (finite infinite : X → Prop) (beside bounds : X → X → Prop), (∀ (x y : X),
+      (beside x y) → (bounds y x)) → (∀ (x y : X), (bounds y x) → (finite x)) → (∀ (x : X),
+      (infinite x) → ¬finite x) → (∀ (x y : X), (beside x y) → (finite x) ∧ ¬infinite x) ∧ (∀ (x :
+      X), (infinite x) → ¬(∃ (y : X), (finite y) ∧ (beside x y))) := by
+  intro X finite infinite beside bounds particular limited unlimited
+  have constrained := fun x y h => limited x y (particular x y h)
+  refine ⟨fun x y h => ⟨constrained x y h,fun i => unlimited x i (constrained x y h)⟩,?_⟩
+  rintro x i ⟨y,_,h⟩
+  exact unlimited x i (constrained x y h)
 
-theorem dualLimit (p q : X → Prop) (disjoint : ∀ x, p x → ¬ q x) :
-    ((∃ x, p x) ∧ (∃ y, q y)) ↔ boundedBy p q ∧ boundedBy q p := by
-  constructor
-  · rintro ⟨⟨x,hx⟩,⟨y,hy⟩⟩
-    exact ⟨⟨x,y,hx,hy,fun py => disjoint y py hy⟩,⟨y,x,hy,hx,disjoint x hx⟩⟩
-  · rintro ⟨⟨x,y,hx,hy,_⟩,_⟩
-    exact ⟨⟨x,hx⟩,⟨y,hy⟩⟩
-
-/-- §95，页132–133。若交换两项不改变组合的结果，且交换也保留
-“这一项在结果中维持原状”的判据，则两项同保同失。黑格尔反对用酸碱
-中和说明真无限，要求只有有限被扬弃。要取得这种不对称须有不同的根据。 -/
-theorem noNeutralisation (join : X → X → V) (kept : X → V → Prop)
-    (comm : ∀ x y, join x y = join y x) (swap : X → X) {a b : X}
-    (ab : swap a = b) (ba : swap b = a)
-    (invariant : ∀ x y, kept x (join x y) ↔ kept (swap x) (join (swap x) (swap y))) :
-    kept a (join a b) ↔ kept b (join a b) := by
-  have h := invariant a b
-  rw [ab,ba,comm b a] at h
-  exact h
+/-- §95, GW 20, 131–133. The premise on affirmation takes Hegel's account of the negation of
+negation as the ground for self-maintenance. The chemical example illustrates loss on both
+sides. Its scope is limited accordingly. -/
+theorem whatIsSublatedInTrueInfinity :
+    ∀ (X : Type) (oneSided maintainsItself losesIndependence affirmative : X → Prop) (finite
+      trueInfinite : X), (oneSided finite) → (affirmative trueInfinite) → (∀ (x : X), (oneSided x)
+      → (losesIndependence x)) → (∀ (x : X), (affirmative x) → (maintainsItself x)) → (∀ (x : X),
+      (maintainsItself x) → ¬losesIndependence x) → (losesIndependence finite) ∧ (maintainsItself
+      trueInfinite) ∧ ¬oneSided trueInfinite ∧ ¬((losesIndependence finite) ∧ (losesIndependence
+      trueInfinite)) := by
+  intro X oneSided maintainsItself losesIndependence affirmative finite trueInfinite limited positive sublated self stable
+  have remains := self trueInfinite positive
+  have intact := stable trueInfinite remains
+  exact ⟨sublated finite limited,remains,fun h => intact (sublated trueInfinite h),fun h => intact h.2⟩
 
 end PhilosophyLean.HegelEncyclopedia.DeterminateBeing
 
 namespace PhilosophyLean.HegelEncyclopedia.QualityAndQuantity
 
-/-! GW 20，页133–142。第133页行25（f0123）在本地 XML 中止于 und；
-同源 HTML 也没有 §96 后半句。核 ETH-Bibliothek Zürich, Rar 41679，
-Heidelberg 1830 年第三版原书第113页 §96 文字层（doi:10.3931/e-rara-91779），
-并对照 hegel-system.de/de/werke/08/08-01.htm 的 §96 正文，不取 Zusatz。
-两处均接出否定者的自身关系、一及排斥他者。转录缺文在此注明，未回填，
-也不据 OCR 确定原刊逐字拼写。下文把“一”的规定和诸一所在位置分开。 -/
+/-- §§96–97, GW 20, 133–134. The production of plurality is contained in the second premise.
+Hegel distinguishes this positing from the subsequent mutual exclusion of ones already there. -/
+theorem repulsionPositsManyOnes :
+    ∀ (X : Type) (one selfDifferentiating : X → Prop) (repels excludes : X → X → Prop), (∀ (x :
+      X), (one x) → (selfDifferentiating x)) → (∀ (x : X), (selfDifferentiating x) → (∃ (y : X),
+      (one y) ∧ x ≠ y ∧ (repels x y))) → (∀ (x y : X), (one x) → (one y) → (repels x y) →
+      (excludes x y) ∧ (excludes y x)) → (∀ (x : X), (one x) → (∃ (y : X), (one y) ∧ x ≠ y ∧
+      (excludes x y) ∧ (excludes y x))) := by
+  intro X one selfDifferentiating repels excludes negative posits together x h
+  obtain ⟨y,hy,diff,r⟩ := posits x (negative x h)
+  exact ⟨y,hy,diff,together x y h hy r⟩
 
-variable {X V Q : Type}
+/-- §§97–98, GW 20, 134–135. The move from equal determination to self-relation belongs to the
+argument of §98. Attraction and repulsion here are logical determinations. The remark later
+considers atomistic accounts in physics and politics. -/
+theorem attractionWithinRepulsion :
+    ∀ (X : Type) (one relatedToItself attraction : X → Prop) (repels relates : X → X → Prop), (∀
+      (x y : X), (repels x y) → (relates x y)) → (∀ (x y : X), (one x) → (one y) → (relates x y) →
+      (relatedToItself x)) → (∀ (x : X), (relatedToItself x) → (attraction x)) → (∀ (x : X), (one
+      x) → (∃ (y : X), (one y) ∧ (repels x y)) → (relatedToItself x) ∧ (attraction x)) := by
+  intro X one relatedToItself attraction repels relates negative same attracts x h other
+  obtain ⟨y,hy,r⟩ := other
+  have self := same x y h hy (negative x y r)
+  exact ⟨self,attracts x self⟩
 
-/-- §§96–98，页133–134。位置按相异互斥。若只看每个位置上的规定，
-互斥关系在规定 q 上表现成自我关系，恰在有两个不同位置都具 q 时。 -/
-def viewedExclusion (mark : X → Q) (a b : Q) :=
-  ∃ x y, mark x = a ∧ mark y = b ∧ x ≠ y
-
-theorem selfRelationOfMany (mark : X → Q) (q : Q) (x : X) (hx : mark x = q) :
-    (viewedExclusion mark q q ↔ ∃ y, mark y = q ∧ y ≠ x) ∧
-    ¬ viewedExclusion (fun _ : Unit => q) q q := by
+/-- §§98–99, GW 20, 134–136. The predicate is restricted to increase or decrease indifferent to
+the quality. The house and the color red in §99 illustrate this possibility. Measure in §108
+introduces its qualification. -/
+theorem quantityLeavesTheQualityIntact :
+    ∀ (X Q M : Type) (quality : X → Q) (magnitude : X → M) (quantitativeChange : X → X → Prop), (∀
+      (x y : X), (quantitativeChange x y) → (quality x) = (quality y) ∧ (magnitude x) ≠ (magnitude
+      y)) → (∀ (x y : X), (quantitativeChange x y) → (∃ (q : Q), (quality x) = q ∧ (quality y) = q
+      ∧ (∃ (m n : M), (magnitude x) = m ∧ (magnitude y) = n ∧ m ≠ n))) ∧ (∀ (x y : X), (quality x)
+      ≠ (quality y) → ¬quantitativeChange x y) := by
+  intro X Q M quality magnitude quantitativeChange indifferent
   constructor
-  · constructor
-    · rintro ⟨u,v,hu,hv,ne⟩
-      by_cases h : u = x
-      · exact ⟨v,hv,fun e => ne (h.trans e.symm)⟩
-      · exact ⟨u,hu,h⟩
-    · rintro ⟨y,hy,ne⟩
-      exact ⟨y,x,hy,hx,ne⟩
-  · rintro ⟨⟨⟩,⟨⟩,_,_,ne⟩
-    exact ne rfl
+  · intro x y h
+    obtain ⟨same,diff⟩ := indifferent x y h
+    exact ⟨quality x,rfl,same.symm,magnitude x,magnitude y,rfl,rfl,diff⟩
+  · exact fun x y diff h => diff (indifferent x y h).1
 
-/-- §§98–99，页134–136。若任何两处相排斥的位置在某种判读中相同，
-则无论取多少个位置，都可取同一个单位。反向证明把任意两个位置放到
-同一个有限整体中。这里用自然数给位置编号，未由自为存在导出位置。 -/
-theorem sharedUnit (kind : Nat → Q) :
-    (∀ a b, a ≠ b → kind a = kind b) ↔
-    ∀ n : Nat, ∃ q, ∀ i, i < n → kind i = q := by
-  constructor
-  · intro same n
-    refine ⟨kind 0,fun a _ => ?_⟩
-    by_cases h : a = 0
-    · exact congrArg kind h
-    · exact same _ _ h
-  · intro together a b _
-    obtain ⟨q,h⟩ := together (a+b+1)
-    exact (h a (by omega)).trans (h b (by omega)).symm
-
-/-- §§99–100，页135–136。一次改量不改质只在所取区间内有效。若每个
-相邻量上都保持质，归纳便令这一质处处相同。若质量变化确有两端可比，
-就能定位发生变化的某个相邻处。后者也将用于 §§108–109。 -/
-theorem adjacentChange (quality : Nat → Q) (i k : Nat) :
-    (∀ j, j < k → quality (i+j) = quality (i+j+1)) ↔
-       ∀ j, j ≤ k → quality i = quality (i+j) := by
-  constructor
-  · intro same j
-    induction j with
-    | zero => exact fun _ => rfl
-    | succ j ih =>
-      intro lim
-      exact (ih (Nat.le_of_succ_le lim)).trans (same j lim)
-  · intro fixed j lt
-    exact (fixed j (Nat.le_of_lt lt)).symm.trans (fixed (j+1) lt)
-
-/-- §§100–102，页136–138。用同一单位的若干个数来记录一个整体。
-每一层都能数出有限个单位，任选层数之后还可把每单位二分。这里的单位
-是相对所选分法而言的。此例不主张已经构造了实数连续统或物理原子。 -/
+/-- §102. 以自然数表示共同单位，把同一单位重复相加。 -/
 def count : List Nat → Nat
   | [] => 0
   | x :: xs => x + count xs
-
 theorem equalBlocks (n u : Nat) : count (List.replicate n u) = n*u := by
   induction n with
   | zero => exact (Nat.zero_mul u).symm
@@ -5465,17 +5791,23 @@ theorem equalBlocks (n u : Nat) : count (List.replicate n u) = n*u := by
     change u + count (List.replicate n u) = (n+1)*u
     rw [ih,Nat.succ_mul,Nat.add_comm]
 
-theorem finerWhole (n : Nat) (pn : 0 < n) (d : Nat) :
-    n*2^d < n*2^(d+1) ∧
-    count (List.replicate (n*2^d) 2) =
-      count (List.replicate (n*2^(d+1)) 1) := by
-  have pos : 0 < n*2^d := Nat.mul_pos pn (Nat.pow_pos (by decide))
-  rw [equalBlocks,equalBlocks,Nat.mul_one,Nat.pow_succ,← Nat.mul_assoc]
-  exact ⟨by omega,rfl⟩
+/-- §100, GW 20, 136. The predicates express determinations found in one whole, not competing
+modern definitions of continuous and discrete mathematical spaces. -/
+theorem continuityAndDiscretenessOfTheSameWhole :
+    ∀ (Q : Type) (continuous discrete plurality commonUnit : Q → Prop), (∀ (q : Q), (continuous q)
+      → (plurality q)) → (∀ (q : Q), (plurality q) → (discrete q)) → (∀ (q : Q), (discrete q) →
+      (commonUnit q)) → (∀ (q : Q), (commonUnit q) → (continuous q)) → (∀ (q : Q), (continuous q)
+      ↔ (discrete q)) ∧ (∀ (q : Q), (continuous q) ∨ (discrete q) → (plurality q) ∧ (commonUnit
+      q)) := by
+  intro Q continuous discrete plurality commonUnit many separated unit continuity
+  have both : ∀ q, continuous q ↔ discrete q :=
+    fun q => ⟨fun c => separated q (many q c),fun d => continuity q (unit q d)⟩
+  refine ⟨both,?_⟩
+  intro q h
+  have c := h.elim id (both q).mpr
+  exact ⟨many q c,unit q ((both q).mp c)⟩
 
-/-- §102，页137行11至页138行24。对有限的非空数列按原次序检查，
-先问各项是否相等，再问相等的项值是否等于项数。给出的三种形状
-只穷尽这样的分类问题，尚未穷尽一切可能的算术运算。 -/
+-- §102. 先分加数相同或不同，再分相同加数与项数是否相等。
 theorem rowsOfNumbers (row : List Nat) (nonempty : row ≠ []) :
     (∃ x y, x ∈ row ∧ y ∈ row ∧ x ≠ y) ∨
     (∃ u, row = List.replicate row.length u ∧ row.length ≠ u) ∨
@@ -5501,97 +5833,83 @@ theorem rowsOfNumbers (row : List Nat) (nonempty : row ≠ []) :
     · exact Or.inr (Or.inr (e.trans (congrArg (List.replicate (a::xs).length) square.symm)))
     · exact Or.inr (Or.inl ⟨a,e,square⟩)
 
-/-- §102。数一、交换单位和份数、二者相等而成平方均可在同一加法
-定义下计算。反过来，即使总数是平方，原来的数列也不必具有平方形式。 -/
-theorem arithmeticReadings (n u : Nat) :
-    count (List.replicate n 1) = n ∧
-    count (List.replicate n u) = count (List.replicate u n) ∧
-    count (List.replicate n n) = n^2 ∧
-    count [1,3] = count (List.replicate 2 2) ∧
-    (∀ m a, [1,3] ≠ List.replicate m a) := by
-  refine ⟨(equalBlocks n 1).trans (Nat.mul_one n),
-    (equalBlocks n u).trans ((Nat.mul_comm n u).trans (equalBlocks u n).symm),
-    (equalBlocks n n).trans (Nat.pow_two n).symm,rfl,?_⟩
-  intro m a eq
-  have len := congrArg List.length eq
-  rw [List.length_replicate] at len
-  change 2 = m at len
-  subst m
-  change [1,3] = [a,a] at eq
-  have ha := List.cons.inj eq
-  have impossible := ha.1.trans (List.cons.inj ha.2).1.symm
-  cases impossible
+/-- §102, GW 20, 137–138. The final calculation expresses further raising to a power as repeated
+multiplication. The representation of counting uses finite lists of natural numbers. -/
+theorem countingTheUnitAndTheNumberOfUnits :
+    ∀ (n u k : Nat), (count ((List.replicate n 1))) = n ∧ (count ((List.replicate n u))) = (count
+      ((List.replicate u n))) ∧ (count ((List.replicate n n))) = n ^ 2 ∧ (count ((List.replicate n
+      (n ^ k)))) = n ^ (k + 1) := by
+  intro n u k
+  refine ⟨(equalBlocks n 1).trans (Nat.mul_one n),(equalBlocks n u).trans ((Nat.mul_comm n u).trans (equalBlocks u n).symm),(equalBlocks n n).trans (Nat.pow_two n).symm,?_⟩
+  exact (equalBlocks n (n^k)).trans ((Nat.mul_comm _ _).trans (Nat.pow_succ n k).symm)
 
-/-- §102 末。按相同规定作逆运算有定义域条件。正单位的份数可唯一读回，
-零单位丧失唯一性，而自然数二没有平方根。三种“负运算”不能一概当作
-全域函数。作者此处只说有相应的分解，没有列举这些限制。 -/
-theorem resolution (u : Nat) :
-    ((∀ i j, count (List.replicate i u) = count (List.replicate j u) → i = j)
-      ↔ 0 < u) ∧ ¬ ∃ n : Nat, n^2 = 2 := by
-  constructor
-  · constructor
-    · intro cancel
-      cases u with
-      | zero => exact (Nat.zero_ne_one (cancel 0 1 rfl)).elim
-      | succ u => exact Nat.succ_pos _
-    · intro pos i j eq
-      rw [equalBlocks,equalBlocks] at eq
-      exact Nat.mul_right_cancel pos eq
-  · rintro ⟨n,h⟩
-    rw [Nat.pow_two] at h
-    by_cases large : 2 ≤ n
-    · have := Nat.mul_le_mul large large
-      omega
-    · have bound : n ≤ 1 := by omega
-      have := Nat.mul_le_mul bound bound
-      omega
+/-- §102, GW 20, 137–138. Hegel indicates corresponding inverse operations. The three uniqueness
+statements make the cases precise for natural numbers and include the positivity needed to
+cancel a multiplicative unit. -/
+theorem resolvingByTheSameDeterminations :
+    ∀ (a b u : Nat), (∀ (i j : Nat), a + i = b → a + j = b → i = j) ∧ (0 < u → (∀ (i j : Nat),
+      (count ((List.replicate i u))) = b → (count ((List.replicate j u))) = b → i = j)) ∧ (∀ (i j
+      : Nat), (count ((List.replicate i i))) = b → (count ((List.replicate j j))) = b → i = j) := by
+  intro a b u
+  refine ⟨fun i j hi hj => Nat.add_left_cancel (hi.trans hj.symm),?_,?_⟩
+  · intro positive i j hi hj
+    have same := (equalBlocks i u).symm.trans ((hi.trans hj.symm).trans (equalBlocks j u))
+    exact Nat.mul_right_cancel positive same
+  · intro i j hi hj
+    have same := (equalBlocks i i).symm.trans ((hi.trans hj.symm).trans (equalBlocks j j))
+    have larger : ∀ x y : Nat, x < y → x*x < y*y := by
+      intro x y h
+      exact Nat.mul_lt_mul_of_lt_of_le h (Nat.le_of_lt h) (Nat.lt_of_le_of_lt (Nat.zero_le _) h)
+    rcases Nat.lt_trichotomy i j with h | h | h
+    · exact ((Nat.ne_of_lt (larger i j h)) same).elim
+    · exact h
+    · exact ((Nat.ne_of_lt (larger j i h)) same.symm).elim
 
 end PhilosophyLean.HegelEncyclopedia.QualityAndQuantity
 
 namespace PhilosophyLean.HegelEncyclopedia.QualityAndQuantity
 
-variable {X Q : Type}
+/-- §§100, 103, GW 20, 136, 139. The premise takes the two aspects of the limit together as §103
+and its remark do. The multiplicity of the limit is not a choice of units on a measuring scale. -/
+theorem theWholeQuantumAndItsLimit :
+    ∀ (Q B : Type) (limitOf : B → Q → Prop) (asMany asSimple : B → Prop) (extensive intensive : Q
+      → Prop), (∀ (q : Q), (∃ (b : B), (limitOf b q) ∧ (asMany b) ∧ (asSimple b))) → (∀ (q : Q) (b
+      : B), (limitOf b q) → (asMany b) → (extensive q)) → (∀ (q : Q) (b : B), (limitOf b q) →
+      (asSimple b) → (intensive q)) → (∀ (q : Q), (extensive q) ∧ (intensive q)) ∧ ¬(∃ (q : Q),
+      ((extensive q) ∧ ¬intensive q) ∨ ((intensive q) ∧ ¬extensive q)) := by
+  intro Q B limitOf asMany asSimple extensive intensive aspects extension degree
+  have both : ∀ q, extensive q ∧ intensive q := by
+    intro q
+    obtain ⟨b,l,m,s⟩ := aspects q
+    exact ⟨extension q b l m,degree q b l s⟩
+  refine ⟨both,?_⟩
+  rintro ⟨q,⟨_,noDegree⟩ | ⟨_,noExtent⟩⟩
+  · exact noDegree (both q).2
+  · exact noExtent (both q).1
 
-/-- §§103–104，页139。每一个广延的单位合计可读作一个度数。
-若换了单位，每点的度数可以相同而广延合计不同。第二项只要一个正度，
-不把“度”本身定义成各单位的集合。 -/
-theorem degreesInUnits (u v : Nat) (pu : 0 < u) :
-    (∀ i j, count (List.replicate i u) = count (List.replicate j u) ↔ i = j) ∧
-    ((∀ i, count (List.replicate i u) = count (List.replicate i v)) ↔ u = v) := by
+/-- §104, GW 20, 139–140. The second application exhibits the recurrence of the same
+determination described in §104. The claim concerns dependence on another magnitude. Hegel
+mentions both increase and decrease. -/
+theorem degreeAndItsDeterminationInOtherMagnitudes :
+    ∀ (Q : Type) (quantum simpleLimit : Q → Prop) (determinedIn : Q → Q → Prop), (∀ (q : Q),
+      (quantum q) → (simpleLimit q) ∧ (∃ (r : Q), q ≠ r ∧ (quantum r) ∧ (determinedIn q r))) → (∀
+      (q : Q), (quantum q) → (∃ (r s : Q), (simpleLimit q) ∧ (determinedIn q r) ∧ q ≠ r ∧
+      (simpleLimit r) ∧ (determinedIn r s) ∧ r ≠ s ∧ (quantum s))) ∧ ¬(∃ (q : Q), (quantum q) ∧ (∀
+      (r : Q), (determinedIn q r) → q = r)) := by
+  intro Q quantum simpleLimit determinedIn outside
   constructor
-  · intro i j
-    exact ⟨(resolution u).1.mpr pu i j,fun e => congrArg (fun n => count (List.replicate n u)) e⟩
-  · constructor
-    · intro same
-      have one := same 1
-      rw [equalBlocks,equalBlocks,Nat.one_mul,Nat.one_mul] at one
-      exact one
-    · rintro rfl _
-      rfl
+  · intro q h
+    obtain ⟨l,r,d,hr,a⟩ := outside q h
+    obtain ⟨m,s,e,hs,b⟩ := outside r hr
+    exact ⟨r,s,l,a,d,m,b,e,hs⟩
+  · rintro ⟨q,h,alone⟩
+    obtain ⟨_,r,d,_,a⟩ := outside q h
+    exact d (alone r a)
 
-/-- §104。外在参照与可以无穷超过并非同一条件。若每个读数都能被
-另一个读数超过，归纳可超过任意自然数界。只要求能和另一个不同的读数
-相比较时，上下两个相邻刻度已经够用。 -/
-theorem moreThanComparison (read : X → Nat) (start : X)
-    (larger : ∀ x, ∃ y, read x < read y) :
-    (∀ n, ∃ y, n < read y) ∧
-    (∃ f : Bool → Nat, (∀ a, ∃ b, f a ≠ f b) ∧ ∃ t, ∀ a, f a ≤ f t) := by
-  constructor
-  · intro n
-    induction n with
-    | zero =>
-      obtain ⟨y,h⟩ := larger start
-      exact ⟨y,Nat.lt_of_le_of_lt (Nat.zero_le _) h⟩
-    | succ n ih =>
-      obtain ⟨y,h⟩ := ih
-      obtain ⟨z,k⟩ := larger y
-      exact ⟨z,Nat.lt_of_le_of_lt h k⟩
-  · exact ⟨fun a => if a then 1 else 0,fun a => ⟨!a,by cases a <;> decide⟩,
-      true,fun a => by cases a <;> decide⟩
+variable {Q : Type}
 
-/-- §§105–106，页140。只比较分母为正的自然数对。若一个判读在两项
-同比例放大时不变，则在任何等比的两对数上都相同。证明将两对放到共同
-分母。反之只需证明放大前后等比。这个不变量还未指定哪一个比对应某质。 -/
+/-- §105. 以正分母的自然数对计算比。共同比例放大不改变取值，
+便足以借通分证明等比取值相同。 -/
 theorem readByRatio (read : Nat → Nat → Q) :
     (∀ a b k, 0 < b → 0 < k → read (a*k) (b*k) = read a b) ↔
     (∀ a b c d, 0 < b → 0 < d → a*d = c*b → read a b = read c d) := by
@@ -5604,98 +5922,64 @@ theorem readByRatio (read : Nat → Nat → Q) :
   · intro ratio a b k hb hk
     exact ratio _ _ _ _ (Nat.mul_pos hb hk) hb (by rw [Nat.mul_assoc,Nat.mul_comm k b])
 
-/-- §§107–109，页141。若一段按单位增加的过程最后已经改变了质，可取
-第一次失去原质的位置。此前每一步都在旧尺度内。质在每个位置都有判定
-是此处用全函数作模型时所加的条件。 -/
-theorem firstLoss (quality : Nat → Q) (i k : Nat)
-    (lost : quality (i+k) ≠ quality i) :
-    ∃ j, j < k ∧ (∀ h, h ≤ j → quality (i+h) = quality i) ∧
-      quality (i+j+1) ≠ quality i := by
-  have sub : ∃ n, n ≤ k ∧ quality (i+n) ≠ quality i := ⟨k,Nat.le_refl _,lost⟩
-  clear lost
-  induction k with
-  | zero =>
-    obtain ⟨n,h,ne⟩ := sub
-    have e : n = 0 := by omega
-    subst n
-    exact (ne rfl).elim
-  | succ k ih =>
-    by_cases old : ∀ j, j < k → quality (i+j) = quality (i+j+1)
-    · have same := (adjacentChange quality i k).mp old
-      refine ⟨k,Nat.lt_succ_self _,fun h le => (same h le).symm,?_⟩
-      obtain ⟨n,le,ne⟩ := sub
-      by_cases early : n ≤ k
-      · exact (ne (same n early).symm).elim
-      · have e : n = k+1 := by omega
-        subst n
-        exact ne
-    · have earlier : ∃ n, n ≤ k ∧ quality (i+n) ≠ quality i := by
-        apply Classical.byContradiction
-        intro no
-        exact old ((adjacentChange quality i k).mpr
-          (fun j hj => Classical.byContradiction (fun ne => no ⟨j,hj,Ne.symm ne⟩)))
-      obtain ⟨j,jk,h,b⟩ := ih earlier
-      exact ⟨j,Nat.lt.step jk,h,b⟩
+/-- §§107–108, GW 20, 141. The existential premise takes up the capacity for increase or
+decrease in §108. The measure in its function as a rule is distinct from any one magnitude at
+which it holds. -/
+theorem increaseWithinAMeasure :
+    ∀ (X Q M : Type) (quality : X → Q) (magnitude : X → M) (merelyQuantitative sameMeasure : X → X
+      → Prop), (∀ (x y : X), (merelyQuantitative x y) → (quality x) = (quality y) ∧ (magnitude x)
+      ≠ (magnitude y)) → (∀ (x y : X), (merelyQuantitative x y) → (sameMeasure x y)) → (∃ (x y :
+      X), (merelyQuantitative x y)) → (∃ (x y : X), (sameMeasure x y) ∧ (quality x) = (quality y)
+      ∧ (magnitude x) ≠ (magnitude y)) := by
+  intro X Q M quality magnitude merelyQuantitative sameMeasure indifferent survives varies
+  obtain ⟨x,y,h⟩ := varies
+  obtain ⟨same,diff⟩ := indifferent x y h
+  have unchanged := survives x y h
+  exact ⟨x,y,unchanged,same,diff⟩
 
-/-- §§109–110，页141–142。以范围而非全函数表示各个尺度。在这些范围中，
-“任一旧尺度之外总另有尺度”恰要求这些范围无遗漏。
-只需先有一个已知尺度。反例中原尺度内仍容许增加，却留下了无尺度的量。 -/
-theorem everyExcess (covers : Q → Nat → Prop) (start : Q) :
-    ((∀ n, ∃ a, covers a n) ↔
-      ∀ a n, ¬ covers a n → ∃ b, b ≠ a ∧ covers b n) ∧
-    (∃ m : Unit → Nat → Prop, m () 0 ∧ m () 1 ∧ ¬ ∃ b, m b 2) := by
-  refine ⟨⟨?_,?_⟩,⟨fun _ n => n < 2,by decide,by decide,?_⟩⟩
-  · intro total a n out
-    obtain ⟨b,h⟩ := total n
-    exact ⟨b,fun e => out (e ▸ h),h⟩
-  · intro beyond n
-    by_cases h : covers start n
-    · exact ⟨start,h⟩
-    · obtain ⟨b,_,hb⟩ := beyond start n h
-      exact ⟨b,hb⟩
-  · rintro ⟨_,h⟩
-    exact (Nat.lt_irrefl 2) h
+/-- §109, GW 20, 141. The decisive premise in §109 attributes quality to the other quantitative
+relation itself. The relative phrase of the first is retained in the two-place predicate. -/
+theorem theMeasurelessIsAgainAMeasure :
+    ∀ (R : Type) (measure quantitativeRatio qualitative : R → Prop) (measurelessFor : R → R →
+      Prop), (∀ (a b : R), (measure a) → (measurelessFor b a) → (quantitativeRatio b) ∧
+      (qualitative b)) → (∀ (r : R), (quantitativeRatio r) → (qualitative r) → (measure r)) → (∀
+      (a b : R), (measure a) → (measurelessFor b a) → (measure b)) ∧ (∀ (a : R), (measure a) → ¬(∃
+      (b : R), (measurelessFor b a) ∧ ¬measure b)) := by
+  intro R measure quantitativeRatio qualitative measurelessFor other definition
+  have again : ∀ a b, measure a → measurelessFor b a → measure b := by
+    intro a b h beyond
+    obtain ⟨ratio,quality⟩ := other a b h beyond
+    exact definition b ratio quality
+  refine ⟨again,?_⟩
+  rintro a h ⟨b,beyond,none⟩
+  exact none (again a b h beyond)
 
-/-- §111，页142。按“量受质规定、质在量上显现”检验一条中介路径。
-把质经过一个量引回质。若每项质都能返回自身，并且没有通到别的质的
-路径，恰好每项质都有实例且不同质的量域互不相交。这里检验一种解释，
-原文称此前的直接性已扬弃，尚须说明为什么结果具有本质的反思形式。 -/
-theorem throughQuantity (covers : Q → Nat → Prop) :
-    (∀ a b, (∃ n, covers a n ∧ covers b n) ↔ a = b) ↔
-      ((∀ a, ∃ n, covers a n) ∧ ∀ a b n, covers a n → covers b n → a = b) := by
-  constructor
-  · intro back
-    constructor
-    · intro a
-      obtain ⟨n,h,_⟩ := (back a a).mpr rfl
-      exact ⟨n,h⟩
-    · exact fun a b n ha hb => (back a b).mp ⟨n,ha,hb⟩
-  · rintro ⟨realized,disjoint⟩ a b
-    constructor
-    · rintro ⟨n,ha,hb⟩
-      exact disjoint a b n ha hb
-    · rintro rfl
-      obtain ⟨n,h⟩ := realized a
-      exact ⟨n,h,h⟩
+/-- §§109–110, GW 20, 141–142. Section 110 takes this preservation in the negation to be the
+sublation of the immediacy of the unity. What persists is the unity, not a particular magnitude
+or quality. -/
+theorem theImmediacySublatedInMeasure :
+    ∀ (R : Type) (measure quantitativeRatio qualitative unity : R → Prop) (measurelessFor negates
+      : R → R → Prop), (∀ (a b : R), (measure a) → (measurelessFor b a) → (quantitativeRatio b) ∧
+      (qualitative b)) → (∀ (r : R), (quantitativeRatio r) → (qualitative r) → (measure r)) → (∀
+      (r : R), (measure r) → (unity r)) → (∀ (a b : R), (measurelessFor b a) → (negates b a)) → (∀
+      (a b : R), (measure a) → (measurelessFor b a) → (negates b a) ∧ (unity a) ∧ (unity b)) := by
+  intro R measure quantitativeRatio qualitative unity measurelessFor negates other definition together negative a b h beyond
+  have later := (theMeasurelessIsAgainAMeasure R measure quantitativeRatio qualitative measurelessFor other definition).1 a b h beyond
+  exact ⟨negative a b beyond,together a h,together b later⟩
 
-/-- §§108–111。两种返回不能相混。任一质若容许两个不同量，依质便
-无法回取原量。这与量域无遗漏、互不交叠、每个质均可经量返回相容。
-实例用零、正数两个范围。所失的是量值的唯一性，不是质的规定。 -/
-theorem unequalReturns :
-    ∃ covers : Bool → Nat → Prop,
-      (∀ n, ∃ q, covers q n) ∧
-      (∀ a b, (∃ n, covers a n ∧ covers b n) ↔ a = b) ∧
-      ¬ (∀ i j, (∃ q, covers q i ∧ covers q j) → i = j) := by
-  let covers : Bool → Nat → Prop := fun q n => decide (0 < n) = q
-  refine ⟨covers,fun n => ⟨_,rfl⟩,(throughQuantity covers).mpr ⟨?_,?_⟩,?_⟩
-  · intro a
-    cases a
-    · exact ⟨0,rfl⟩
-    · exact ⟨1,rfl⟩
-  · intro a b n ha hb
-    exact ha.symm.trans hb
-  · intro back
-    exact (by decide : (1:Nat) ≠ 2) (back 1 2 ⟨true,rfl,rfl⟩)
+/-- §§110–111, GW 20, 141–142. The transitions from the restoration of measure to self-mediation
+and from self-mediation to essence are interpretive premises drawn from the end of the doctrine
+of being. The subject here is the unity of quality and quantity. -/
+theorem immediacyMediatedWithItself :
+    ∀ (U : Type) (immediateUnity restoredInNegation immediacySublated selfMediated essence : U →
+      Prop), (∀ (u : U), (immediateUnity u) → (restoredInNegation u) → (immediacySublated u)) → (∀
+      (u : U), (restoredInNegation u) → (immediacySublated u) → (selfMediated u)) → (∀ (u : U),
+      (selfMediated u) → (essence u)) → (∀ (u : U), (immediateUnity u) → (restoredInNegation u) →
+      (immediacySublated u) ∧ (selfMediated u) ∧ (essence u)) := by
+  intro U immediateUnity restoredInNegation immediacySublated selfMediated essence loses mediates definition u first again
+  have gone := loses u first again
+  have self := mediates u again gone
+  exact ⟨gone,self,definition u self⟩
 
 end PhilosophyLean.HegelEncyclopedia.QualityAndQuantity
 
@@ -6341,83 +6625,78 @@ end PhilosophyLean.HegelLogic.RealMeasure
 
 namespace PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
 
-/-! GW 20。以可反驳的较弱读法辨出原文过渡需要的条件。
-原文说的环节、设定和扬弃不能一律代换成集合的包含、命题的否定。
-后面用“还能否区分”作为反复出现的局部问题。 -/
+/-- §§183, 185–189, GW 20, 193–198. The links record the pair of determinations joined. Their
+names leave the order of predication aside, as in the description of mediation in §189. The
+result identifies dependencies among the figures. -/
+theorem theFiguresMediateOneAnothersPremises :
+    ∀ (f : MediatingFigure), ∃ (g h : MediatingFigure), f ≠ g ∧ f ≠ h ∧ g ≠ h ∧ (firstPremise f) =
+      (mediatedLink g) ∧ (secondPremise f) = (mediatedLink h) ∧ ((firstPremise g) = (mediatedLink
+      f) ∨ (secondPremise g) = (mediatedLink f)) ∧ ((firstPremise h) = (mediatedLink f) ∨
+      (secondPremise h) = (mediatedLink f)) := by
+  intro f
+  cases f with
+  | EBA => exact ⟨.BAE,.AEB,(fun h => nomatch h),(fun h => nomatch h),(fun h => nomatch h),rfl,rfl,Or.inr rfl,Or.inl rfl⟩
+  | AEB => exact ⟨.EBA,.BAE,(fun h => nomatch h),(fun h => nomatch h),(fun h => nomatch h),rfl,rfl,Or.inr rfl,Or.inl rfl⟩
+  | BAE => exact ⟨.AEB,.EBA,(fun h => nomatch h),(fun h => nomatch h),(fun h => nomatch h),rfl,rfl,Or.inr rfl,Or.inl rfl⟩
 
-variable {X Y Z : Type}
+/-- §§113, 115, GW 20, 144, 146–147. The comparison is between what is explicitly expressed in
+the two positions of the sentence. The mark of difference is a further expressed determination.
+Hegel illustrates this point with planets, magnetism and spirit. -/
+theorem theSubjectAndPredicateOfAbstractIdentity :
+    ∀ (S D : Type) (subject predicate : S → D → Prop) (mereRepetition givesDifference : S → Prop),
+      (∀ (s : S), (mereRepetition s) → (∀ (d : D), (predicate s d) → (subject s d))) → (∀ (s : S),
+      (givesDifference s) → (∃ (d : D), (predicate s d) ∧ ¬subject s d)) → (∀ (s : S),
+      (mereRepetition s) → ¬givesDifference s) := by
+  intro S D subject predicate mereRepetition givesDifference repeats difference s h distinct
+  obtain ⟨d,p,n⟩ := difference s distinct
+  exact n (repeats s h d p)
 
-/-- 区分是否保存。一项规定能从留下的迹象读出，所需条件恰为
-作用的结果在同一组迹象上相同。读法只对实际出现的迹象有义。 -/
-def Determined (mark : X → Y) (p : X → Prop) : Prop :=
-  ∃ read : Y → Prop, ∀ x, read (mark x) ↔ p x
+/-- §119, GW 20, 149–151. The example uses Hegel's sense of opposition between these
+determinations. The formal argument does not replace either determination with the logical
+negation of the other. -/
+theorem centerAndCircumferenceInTheConceptOfACircle :
+    ∀ (C D : Type) (essential belongs : C → D → Prop) (opposed : D → D → Prop) (circle : C)
+      (center circumference : D), (essential circle center) → (essential circle circumference) →
+      (opposed center circumference) → (∀ (c : C) (d : D), (essential c d) → (belongs c d)) → ¬(∀
+      (c : C) (x y : D), (opposed x y) → (belongs c x) → ¬belongs c y) := by
+  intro C D essential belongs opposed circle center circumference first second against has excludes
+  exact excludes circle center circumference against (has circle center first) (has circle circumference second)
 
-theorem test (mark : X → Y) (p : X → Prop) :
-    Determined mark p ↔ ∀ x y, mark x = mark y → (p x ↔ p y) := by
-  constructor
-  · rintro ⟨r,h⟩ x y e
-    exact (h x).symm.trans (e ▸ h y : r (mark x) ↔ p y)
-  · intro h
-    exact ⟨fun v => ∃ x, mark x = v ∧ p x, fun y =>
-      ⟨fun ⟨x,e,hp⟩ => (h x y e).mp hp, fun hp => ⟨y,rfl,hp⟩⟩⟩
+/-- §§147–149, GW 20, 167–169. The thing is presupposed as internal and possible. Its actuality
+is the result. The same name in the formula marks the identity of the content across these
+moments. -/
+theorem theThingItselfAmongItsConditions :
+    ∀ (X : Type) (condition : X → X → Prop) (presupposed actual : X → Prop) (thing : X),
+      (condition thing thing) → ((∀ (c : X), (condition c thing) → (presupposed c)) → (actual
+      thing)) → ((∀ (c : X), (condition c thing) → (presupposed c)) ↔ (presupposed thing) ∧ (∀ (c
+      : X), (condition c thing) → c ≠ thing → (presupposed c))) ∧ ((presupposed thing) → (∀ (c :
+      X), (condition c thing) → c ≠ thing → (presupposed c)) → (actual thing)) := by
+  intro X condition presupposed actual thing included necessity
+  have full : presupposed thing → (∀ c, condition c thing → c ≠ thing → presupposed c) → ∀ c, condition c thing → presupposed c := by
+    intro inside rest c h
+    by_cases eq : c = thing
+    · exact eq.symm ▸ inside
+    · exact rest c h eq
+  exact ⟨⟨fun all => ⟨all thing included,fun c h _ => all c h⟩,fun h => full h.1 h.2⟩,fun inside rest => necessity (full inside rest)⟩
 
-/-- §§111–115。“抽掉一切规定”只留下一个值；这时恰好只有处处同值的
-规定可以读回。若有中介和无中介都容许，结果不足以再判定有无中介。 -/
-theorem abstraction (p : X → Prop) :
-    Determined (fun _ : X => ()) p ↔ (∀ x, p x) ∨ (∀ x, ¬ p x) := by
-  rw [test]
-  constructor
-  · intro h
-    by_cases e : ∃ x, p x
-    · obtain ⟨x,hx⟩ := e
-      exact .inl (fun y => (h x y rfl).mp hx)
-    · exact .inr (fun y hy => e ⟨y,hy⟩)
-  · rintro (h|h) x y _
-    · exact ⟨fun _ => h y, fun _ => h x⟩
-    · exact ⟨fun a => (h x a).elim, fun a => (h y a).elim⟩
+/-- §§155–159, GW 20, 173–176. Reciprocal action is taken in the developed sense of §§156–157.
+The move to freedom is the stated identification of this independence with freedom. It is not a
+property inferred from the symmetry of a relation. -/
+theorem independenceInReciprocalAction :
+    ∀ (R : Type) (reciprocalAction setsItsDifference remainsWithItself necessityRevealed
+      freeSelfRelation : R → Prop), (∀ (r : R), (reciprocalAction r) → (setsItsDifference r)) → (∀
+      (r : R), (reciprocalAction r) → (remainsWithItself r)) → (∀ (r : R), (setsItsDifference r) →
+      (remainsWithItself r) → (necessityRevealed r)) → (∀ (r : R), (necessityRevealed r) →
+      (remainsWithItself r) → (freeSelfRelation r)) → (∀ (r : R), (reciprocalAction r) →
+      (necessityRevealed r) ∧ (freeSelfRelation r)) := by
+  intro R reciprocalAction setsItsDifference remainsWithItself necessityRevealed freeSelfRelation posits remains reveals freedom r h
+  have own := remains r h
+  have clear := reveals r (posits r h) own
+  exact ⟨clear,freedom r clear own⟩
 
-/-- §119。方向的互斥穷尽与抽去方向后留有同一个里数相容。
-里数不是有向六里中的第三向，保留它也不能复原方向。 -/
-theorem sixMiles :
-    (∀ x : Bool × Nat, x.1 = true ∨ x.1 = false) ∧
-    ¬ Determined (fun x : Bool × Nat => x.2) (fun x => x.1 = true) := by
-  refine ⟨fun x => by cases x.1 <;> simp,fun h => ?_⟩
-  have f := ((test _ _).mp h (true,6) (false,6) rfl).mp rfl
-  cases f
+variable {X Y : Type}
 
-/-- §§122、147–149。逐一有条件可用并不保证所有条件同时聚齐。
-把活动所需的两种材料列为条件。
-两个时机各有一种材料，任一时机都欠缺一种。 -/
-theorem differentOccasions :
-    ∃ ready : Bool → Bool → Prop, (∀ c, ∃ t, ready t c) ∧
-    (∀ t, ∃ c, ready t c) ∧ ¬ ∃ t, ∀ c, ready t c := by
-  refine ⟨Eq,fun c => ⟨c,rfl⟩,fun t => ⟨t,rfl⟩,?_⟩
-  rintro ⟨t,h⟩
-  cases (h false).symm.trans (h true)
-
-/-- §§154–159。角色反转两次还原，只保证两次作用的结果。允许某规定
-区别行动两端，它就不能读成整个交互过程的一项无方向规定。 -/
-def orbit (r : X → X) (x z : X) := z = x ∨ z = r x
-
-theorem reciprocity (r : X → X) (twice : ∀ x, r (r x) = x) (p : X → Prop) :
-    Determined (orbit r) p ↔ ∀ x, p x → p (r x) := by
-  rw [test]
-  constructor
-  · intro h x
-    apply (h x (r x) ?_).mp
-    funext z
-    apply propext
-    unfold orbit
-    rw [twice, or_comm]
-  · intro h x y e
-    have mem : orbit r x y := by rw [e]; exact Or.inl rfl
-    rcases mem with f|f
-    · rw [f]
-    · rw [f]
-      exact ⟨h x,fun a => by rw [← twice x]; exact h _ a⟩
-
-/-- §§167、172–173。限制在有确定颜色的项上，非红蕴涵有另一颜色。
-取消这一适用条件，无色项就与异色项给出同一个否定。 -/
+/-- §173. 「玫瑰不红」仍以颜色为范围。用可空的颜色值把这项条件列出来。 -/
 theorem rose (color : X → Option Y) (red : Y) (x : X) (neg : color x ≠ some red) :
     (∃ c, color x = some c ∧ c ≠ red) ↔ color x ≠ none := by
   constructor
@@ -6428,577 +6707,733 @@ theorem rose (color : X → Option Y) (red : Y) (x : X) (neg : color x ≠ some 
     | none => exact (h e).elim
     | some c => exact ⟨c,rfl,fun t => neg (t ▸ e)⟩
 
-/-- §§184–185。若声称两个中项真能在同一解释下证明相反结论，
-则两个归摄的有效范围没有共同实例。选取方面不同仍可导向不同判断。 -/
-theorem rivalMiddles (a b c : X → Prop) (h : ∀ x, a x → c x)
-    (k : ∀ x, b x → ¬ c x) : ¬ ∃ x, a x ∧ b x :=
-  fun ⟨x,ha,hb⟩ => k x hb (h x ha)
+/-- §184, GW 20, 194. The second condition repeats the demand at the supporting aspect. The
+claim concerns the dependence of such justifications on particular determinations. Hegel does
+not require an infinite stock of distinct aspects. -/
+theorem groundingTheSelectionOfAMiddleTerm :
+    ∀ (D : Type) (belongsToSubject claimedEssential : D → Prop) (supports : D → D → Prop), (∀ (d :
+      D), (claimedEssential d) → (∃ (e : D), (belongsToSubject e) ∧ (supports e d))) → (∀ (d : D),
+      (claimedEssential d) → (∀ (e : D), (belongsToSubject e) → (supports e d) → (claimedEssential
+      e)) → (∃ (e f : D), (belongsToSubject e) ∧ (supports e d) ∧ (belongsToSubject f) ∧ (supports
+      f e))) := by
+  intro D belongsToSubject claimedEssential supports needs d h repeats
+  obtain ⟨e,b,s⟩ := needs d h
+  obtain ⟨f,c,t⟩ := needs e (repeats e b s)
+  exact ⟨e,f,b,s,c,t⟩
 
-/-- §193 引安瑟伦。以可想者为域。更大原则只推出“并非仅在理智中”。
-若将“仅在理智中”定义成不实在，先得到的是双重否定。 -/
-theorem anselm (greater : X → X → Prop) (real : X → Prop) (x : X)
-    (top : ∀ y, ¬ greater y x) (rise : ¬ real x → ∃ y, greater y x) : ¬¬ real x :=
-  fun h => let ⟨y,e⟩ := rise h; top y e
+/-- §193, GW 20, 201–203. The two conditional premises explicate the quoted argument, including
+quod maius est. The proof records its reductio. Hegel's criticism concerns the unity of thought
+and objectivity presupposed in the conception of perfection. -/
+theorem anselmOnWhatCannotBeInThoughtAlone :
+    ∀ (X : Type) (inThought inReality conceivableAsReal : X → Prop) (greaterConceivable : X → X →
+      Prop) (greatest : X), (inThought greatest) → (∀ (y : X), ¬greaterConceivable y greatest) →
+      (∀ (x : X), (inThought x) → ¬inReality x → (conceivableAsReal x)) → (∀ (x : X), (inThought
+      x) → ¬inReality x → (conceivableAsReal x) → (∃ (y : X), (greaterConceivable y x))) →
+      ¬((inThought greatest) ∧ ¬inReality greatest) ∧ ¬¬inReality greatest := by
+  intro X inThought inReality conceivableAsReal greaterConceivable greatest thought highest possible greater
+  have excluded : ¬(inThought greatest ∧ ¬inReality greatest) := by
+    rintro ⟨h,n⟩
+    obtain ⟨y,above⟩ := greater greatest h n (possible greatest h n)
+    exact highest y above
+  exact ⟨excluded,fun h => excluded ⟨thought,h⟩⟩
 
-/-- §§193、215、238–244。仅给从一端到另一端的对应，还不能决定
-怎样反向恢复起点。这里刻画每一项谓词规定都能保存的充要条件。 -/
-theorem allMarks (m : X → Y) :
-    (∀ p, Determined m p) ↔ ∀ x y, m x = m y → x = y := by
-  constructor
-  · intro h x y e
-    exact ((test _ _).mp (h (fun z => x = z)) x y e).mp rfl
-  · intro h p
-    exact (test _ _).mpr fun x y e => by rw [h x y e]
+/-- §§237–243, GW 20, 228–231. The second premise follows the explicit gloss on aufgehoben in
+§242. The force of the first depends on the double movement of §241, in which each side
+overcomes its own one-sidedness. -/
+theorem bothMomentsPreservedInTheEnd :
+    ∀ (M U : Type) (opposed : M → M → Prop) (completes : U → M → M → Prop) (sublates preserves
+      asMoment : U → M → Prop), (∀ (u : U) (a b : M), (completes u a b) → (opposed b a) →
+      (sublates u a) ∧ (sublates u b)) → (∀ (u : U) (m : M), (sublates u m) → (preserves u m) ∧
+      (asMoment u m)) → (∀ (u : U) (a b : M), (completes u a b) → (opposed b a) → (preserves u a)
+      ∧ (preserves u b) ∧ (asMoment u a) ∧ (asMoment u b)) := by
+  intro M U opposed completes sublates preserves asMoment result sense u a b h n
+  obtain ⟨first,second⟩ := result u a b h n
+  obtain ⟨ka,ma⟩ := sense u a first
+  obtain ⟨kb,mb⟩ := sense u b second
+  exact ⟨ka,kb,ma,mb⟩
 
 end PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
 
 namespace PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
-variable {X Y Z : Type}
 
-/-- §§246、250、275–276。由承担者可回取规定不蕴涵由规定选定承担者。
-若两个候选者交换后保持同一组形式描述，任何只据该描述的判准都不能唯选一个。 -/
-theorem empiricalMatch (m : X → Y) (a b : X) (same : m a = m b)
-    (different : a ≠ b) :
-    ¬ Determined m (fun q => q = a) ∧
-    (∀ p, Determined m p → p a → ∃ q, p q ∧ q ≠ a) := by
-  constructor
-  · intro h
-    exact different (((test _ _).mp h a b same).mp rfl).symm
-  · intro p h hp
-    exact ⟨b, ((test _ _).mp h a b same).mp hp, Ne.symm different⟩
+/-- §246, GW 20, 236. The last premise follows the distinction in the remark to §246. Hegel
+treats empirical physics as a condition of the formation of natural philosophy and assigns the
+ground of necessity to the concept. -/
+theorem empiricalPhysicsAndTheExpositionOfNature :
+    ∀ (D E : Type) (expounded articulatedByConcept : D → Prop) (named shownToCorrespond
+      groundOfNecessity : E → D → Prop), (∀ (d : D), (expounded d) → (articulatedByConcept d)) →
+      (∀ (d : D), (expounded d) → (∃ (e : E), (named e d) ∧ (shownToCorrespond e d))) → (∀ (e : E)
+      (d : D), (articulatedByConcept d) → (shownToCorrespond e d) → ¬groundOfNecessity e d) → (∀
+      (d : D), (expounded d) → (∃ (e : E), (named e d) ∧ (shownToCorrespond e d) ∧
+      ¬groundOfNecessity e d)) := by
+  intro D E expounded articulatedByConcept named shownToCorrespond groundOfNecessity concept empirical ground d h
+  obtain ⟨e,pointed,shown⟩ := empirical d h
+  exact ⟨e,pointed,shown,ground e d (concept d h) shown⟩
 
-/-- §§261、265。量值乘积相同不使两个因子就此同一，
-也不能在乘积之外的任意比较中代换。 -/
-theorem interchange :
-    ∃ a b : Nat × Nat, a.1 * a.2 = b.1 * b.2 ∧
-      a.1 ≠ b.1 ∧ a.2 ≠ b.2 ∧ a.1 * a.2 * a.2 ≠ b.1 * b.2 * b.2 :=
-  ⟨(2,3),(3,2),by decide⟩
+/-- §§261, 265, GW 20, 252–253, 257–258. This gives the proportional substitution described in
+§261 for positive integral data. The product represents the scalar magnitude of motion in §265. -/
+theorem massAndSpeedInTheQuantityOfMotion :
+    ∀ (m v w k : Nat), 0 < m → ((m * v = (m * k) * w) ↔ v = k * w) ∧ (0 < w → 1 < k → v = k * w →
+      m < m * k ∧ w < v ∧ m * v = (m * k) * w) := by
+  intro m v w k hm
+  have same : m * v = m * k * w ↔ v = k * w := by
+    constructor
+    · exact fun e => Nat.mul_left_cancel hm (e.trans (Nat.mul_assoc m k w))
+    · exact fun e => (congrArg (m * ·) e).trans (Nat.mul_assoc m k w).symm
+  refine ⟨same,?_⟩
+  intro hw hk e
+  have mass := Nat.mul_lt_mul_of_pos_left hk hm
+  have speed := Nat.mul_lt_mul_of_pos_right hk hw
+  rw [Nat.mul_one] at mass
+  rw [Nat.one_mul,← e] at speed
+  exact ⟨mass,speed,same.mpr e⟩
 
-/-- §267（GW 20 页262–265）。用一步走过的距离记区间速度。
-若 s(t)=t²，各步距离为奇数，和 t 本身成比例的是整段的平均量 s(t)/t。
-这里只检验有限步的两个读法，不以一步距离代替瞬时速度。 -/
-theorem equalSteps (t : Nat) :
-    (t+1)*(t+1) - t*t = 2*t+1 ∧
-    (t+1)*(t+1) - t*t ≠ t := by
-  rw [Nat.mul_add, Nat.add_mul, Nat.one_mul, Nat.mul_one]
+/-- §267, GW 20, 261–264. The expansion illustrates the footnote on Lagrange in §267. The square
+law is given before the calculation. The proof uses natural numbers and finite increments. -/
+theorem theTwoTermsOfTheFallIncrement :
+    ∀ (s : Nat → Nat) (b : Nat), (∀ (t : Nat), (s t) = b * (t * t)) → (∀ (t h : Nat), (s (t + h))
+      = (s t) + (2 * b * t) * h + b * (h * h)) := by
+  intro s b law t h
+  rw [law,law,Nat.add_mul,Nat.mul_add,Nat.mul_add,Nat.mul_add,Nat.mul_add,Nat.mul_add]
+  have a : b * (h*t) = b * (t*h) := congrArg (b * ·) (Nat.mul_comm h t)
+  have c : 2*b*t*h = b*(t*h) + b*(t*h) := by
+    rw [Nat.mul_assoc 2 b t,Nat.mul_assoc 2 (b*t) h,Nat.mul_assoc b t h,Nat.two_mul]
+  rw [a,c]
   omega
 
-/-- §§277–278。固定第一面以后，同向与垂直所给的两个端值仍不能决定
-所有中间位置。这里的三级位置只检验可决定性，不是新的光学定律。 -/
-theorem twoMirrors :
-    ∃ f g : Nat → Nat, f 0 = 2 ∧ g 0 = 2 ∧ f 2 = 0 ∧ g 2 = 0 ∧
-      (∀ i, f (i+1) ≤ f i ∧ g (i+1) ≤ g i) ∧ f 1 ≠ g 1 := by
-  refine ⟨fun i => 2 - i,fun i => if i = 0 then 2 else 0,rfl,rfl,rfl,rfl,?_,by decide⟩
-  intro i
-  simp
-  omega
+/-- §§277–278, GW 20, 280–282. The premises on brightness and darkness reproduce the historical
+account in the remark. The calculation transmits plane relations through the two reflections. It
+does not infer a general optical law from geometry. -/
+theorem planesOfTwoReflections :
+    ∀ (P : Type) (perpendicular : P → P → Prop) (fullBrightness darkness : Prop) (firstIn firstOut
+      secondIn secondOut : P), firstIn = firstOut → secondIn = secondOut → (fullBrightness →
+      firstOut = secondIn) → ((perpendicular firstOut secondIn) → darkness) → (∀ (p : P),
+      ¬perpendicular p p) → (fullBrightness → firstIn = secondOut) ∧ ((perpendicular firstIn
+      secondOut) → darkness ∧ ¬fullBrightness) := by
+  intro P perpendicular fullBrightness darkness firstIn firstOut secondIn secondOut one two bright dark irreflexive
+  subst firstIn
+  subst secondOut
+  exact ⟨bright,fun h => ⟨dark h,fun f => irreflexive secondIn (bright f ▸ h)⟩⟩
 
-/-- §§281–289。一个环节能在整体中反复生成，不要求它在每一时机
-都以独立的东西存在。反例取三个位置依次转入下一位置。 -/
-theorem cycleOfElements :
-    ∃ f : Fin 3 → Fin 3, (∀ x, f (f (f x)) = x) ∧
-      (∀ x, f x ≠ x) ∧ (∀ y, ∃ x, f x = y) :=
-  by
-    let f : Fin 3 → Fin 3 := fun i => i + 1
-    have h (x : Fin 3) : f (f (f x)) = x ∧ f x ≠ x := by
-      have e : x = 0 ∨ x = 1 ∨ x = 2 := by omega
-      rcases e with rfl|rfl|rfl <;> dsimp only [f] <;> decide
-    exact ⟨f,fun x => (h x).1,fun x => (h x).2,fun y => ⟨f (f y),(h y).1⟩⟩
+/-- §§281–286, GW 20, 285–288. The rule for moments concerns the elements treated in §286. The
+account moves from their development as moments of the concept to their existence in the process
+of the earth. -/
+theorem theElementsWithinTheMeteorologicalProcess :
+    ∀ (E P : Type) (element : E → Prop) (momentOf subsistsIn producedIn : E → P → Prop)
+      (earthProcess : P), (∀ (e : E), (element e) → (momentOf e earthProcess)) → (∀ (e : E) (p :
+      P), (momentOf e p) → (subsistsIn e p) ∧ (producedIn e p)) → (∀ (e f : E), (element e) →
+      (element f) → (∃ (p : P), (momentOf e p) ∧ (momentOf f p) ∧ (subsistsIn e p) ∧ (producedIn e
+      p) ∧ (subsistsIn f p) ∧ (producedIn f p))) := by
+  intro E P element momentOf subsistsIn producedIn earthProcess moments existence e f he hf
+  have a := moments e he
+  have b := moments f hf
+  obtain ⟨s,t⟩ := existence e earthProcess a
+  exact ⟨earthProcess,a,b,s,t,existence f earthProcess b⟩
 
-/-- §§297–305。回到初态的交替不能独自保证还留下另一种变化。
-两个系统可逐步同样地振动，只有其中一个保留另一个量的增量。 -/
-def pulsing (gain : Nat) : Nat → Bool × Nat
-  | 0 => (false,0)
-  | n+1 => let s := pulsing gain n; (!s.1, s.2 + gain)
+/-- §§293, 301, GW 20, 292–293, 299–300. Holding area and weight fixed is an added condition for
+comparison. The 1830 printing on pages 298–299 reads von jener ... vermindert, von dieser
+vermehrt. The linked modern transcription reverses the pronouns. The calculation concerns
+specific gravity alone. -/
+theorem densityOnTheTwoSidesOfABendingRod :
+    ∀ (w a inner rest outer : Nat), 0 < w → 0 < a → 0 < inner → inner < rest → rest < outer → 0 <
+      a * inner ∧ a * inner < a * rest ∧ a * rest < a * outer ∧ w * (a * inner) < w * (a * rest) ∧
+      w * (a * rest) < w * (a * outer) := by
+  intro w a inner rest outer weight area length shorter longer
+  have small := Nat.mul_lt_mul_of_pos_left shorter area
+  have large := Nat.mul_lt_mul_of_pos_left longer area
+  exact ⟨Nat.mul_pos area length,small,large,Nat.mul_lt_mul_of_pos_left small weight,Nat.mul_lt_mul_of_pos_left large weight⟩
 
-theorem samePulse (g h n : Nat) :
-    (pulsing g n).1 = (pulsing h n).1 ∧ (pulsing g n).2 = n * g := by
-  induction n with
-  | zero => simp [pulsing]
-  | succ n ih => simp [pulsing,ih.1,ih.2,Nat.succ_mul]
+/-- §§298–302, GW 20, 295, 297–300. The second step states the decisive interpretation in §302.
+The warming of sounding, struck or rubbed bodies is offered as its appearance. The text gives no
+quantitative heat law here. -/
+theorem theNegationInTheAlternationOfSound :
+    ∀ (B : Type) (sounding alternation negatesSpecificSubsistence realIdealityOfDensityAndCohesion
+      heat : B → Prop), (∀ (b : B), (sounding b) → (alternation b)) → (∀ (b : B), (alternation b)
+      → (negatesSpecificSubsistence b)) → (∀ (b : B), (negatesSpecificSubsistence b) →
+      (realIdealityOfDensityAndCohesion b)) → (∀ (b : B), (realIdealityOfDensityAndCohesion b) →
+      (heat b)) → (∀ (b : B), (sounding b) → (negatesSpecificSubsistence b) ∧ (heat b)) := by
+  intro B sounding alternation negatesSpecificSubsistence realIdealityOfDensityAndCohesion heat sound negation real warmth b h
+  have change := negation b (sound b h)
+  exact ⟨change,warmth b (real b change)⟩
 
-theorem pulseAlone :
-    (∀ n, (pulsing 0 n).1 = (pulsing 1 n).1) ∧
-    (pulsing 0 2).1 = (pulsing 0 0).1 ∧
-    (pulsing 0 2).2 = 0 ∧ (pulsing 1 2).2 ≠ 0 :=
-  ⟨fun n => (samePulse 0 1 n).1,rfl,rfl,by decide⟩
+/-- §§312–314, GW 20, 307–310. Section 314 presents this relation as the determination of
+likeness and extends the same account to the pole used for comparison. The proof uses one common
+pole as witness, as the text does. -/
+theorem likePolesByTheirRelationToAThird :
+    ∀ (P : Type) (attracts repels like : P → P → Prop) (determinedByInteraction : P → Prop), (∀ (x
+      y : P), (like x y) → (∃ (z : P), ((attracts z x) ∧ (attracts z y)) ∨ ((repels z x) ∧ (repels
+      z y)))) → (∀ (z p : P), ((attracts z p) ∨ (repels z p)) → (determinedByInteraction z)) → (∀
+      (x y : P), (like x y) → (∃ (z : P), (((attracts z x) ∧ (attracts z y)) ∨ ((repels z x) ∧
+      (repels z y))) ∧ (determinedByInteraction z))) := by
+  intro P attracts repels like determinedByInteraction criterion relative x y h
+  obtain ⟨z,common⟩ := criterion x y h
+  have relation : attracts z x ∨ repels z x := common.elim (fun a => Or.inl a.1) (fun r => Or.inr r.1)
+  exact ⟨z,common,relative z x relation⟩
 
-/-- §§312–314。就同一第三端判定同名，先验地不等于同名相斥。
-若用两个名称编码，且与一给定端作用相同恰指同名，换了参考端是否还保名？ -/
-theorem samePoles (act : X → X → Bool) (name : X → Bool)
-    (uniform : ∀ x y z, act x z = act y z ↔ name x = name y)
-    (x y a b : X) : act x a = act y a ↔ act x b = act y b :=
-  (uniform x y a).trans (uniform x y b).symm
-
-theorem contactRuleMissing :
-    ∃ act : Bool → Bool → Bool,
-      (∀ x y z, act x z = act y z ↔ x = y) ∧
-      (∀ x y, act x y = act y x) ∧
-      ¬ (∀ x y, x = y → act x y = true) := by
-  refine ⟨fun x y => xor x y,by decide⟩
-
-/-- §§323–330 及 §334 附论。若压到正负两种读数，同号内仍有一对能被
-另一测试区分，读数就不能给出具体物体的全部关系。反过来，若任一对同号
-物在任一项测试下结果相同，便能给每项测试一个按符号判读的方法。 -/
-theorem electricSigns (sign : X → Bool) (trials : Y → X → Prop) :
-    (∀ t, Determined sign (trials t)) ↔
-    ∀ a b, sign a = sign b → ∀ t, trials t a ↔ trials t b := by
-  constructor
-  · exact fun h a b e t => (test _ _).mp (h t) a b e
-  · exact fun h t => (test _ _).mpr fun a b e => h a b e t
-
-/-- §§329、335–337。每个产物都可以作后续条件，同时每次继续仍要
-外部启动。用“可参与”和“足以启动”两种关系，不把第二种偷放进第一种。 -/
-theorem reignition :
-    ∃ possible active : Bool → Bool → Prop,
-      (∀ x y, active x y → possible x y) ∧
-      (∀ x, ∃ y, possible x y ∧ possible y x) ∧
-      (∃ x y, active x y ∧ ¬ ∃ z, active y z) := by
-  refine ⟨Ne,fun x y => x = true ∧ y = false,?_⟩
-  decide
-
-/-- §§350–359。由单独观察到偏离，只能比较值，尚不知是否有内在尺度。
-同一外界可对于两种不同的自我维持条件产生相反判读。 -/
-theorem want (actual : X → Y) (standard : X → Y) :
-    Determined actual (fun x => actual x ≠ standard x) ↔
-    ∀ x y, actual x = actual y →
-      (actual x = standard x ↔ actual y = standard y) := by
-  rw [test]
-  constructor
-  · intro h x y e
-    exact ⟨fun a => Classical.byContradiction fun b => ((h x y e).mpr b) a,
-      fun b => Classical.byContradiction fun a => ((h x y e).mp a) b⟩
-  · intro h x y e
-    exact not_congr (h x y e)
-
-/-- §§367–376。从没有一个体永存，到某个时刻再无个体，量词不交换。
-自然数只标世代；此模型保留类的延续，却没有恢复同一个个体。 -/
-theorem succession :
-    ∃ here : Nat → Nat → Prop, (∀ i, ∃ t, here i t) ∧
-    (∀ i, ∃ t, ∀ u, t ≤ u → ¬ here i u) ∧ (∀ t, ∃ i, here i t) ∧
-    ¬ (∃ i, ∀ t, here i t) := by
-  refine ⟨Eq,fun i => ⟨i,rfl⟩,fun i => ⟨i+1,fun u le => ?_⟩,fun t => ⟨t,rfl⟩,?_⟩
-  · omega
-  · rintro ⟨i,h⟩
-    exact Nat.zero_ne_one ((h 0).symm.trans (h 1))
-
-end PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
-
-namespace PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
-variable {X Y Z : Type}
-
-/-- §§380、400、447、471。只要善恶两种内容都能以心感到，
-即使它们都在后来才得到概念辨明，先出现于同一形式也不足以鉴别。
-反过来，任一项内容在受教育后都可以再以感情出现，不损其真。 -/
-theorem priorityOfFeeling (form : X → Y) (sound : X → Prop)
-    (a b : X) (ha : sound a) (hb : ¬ sound b) (e : form a = form b) :
-    ¬ Determined form sound ∧
-    (∀ mark : X → Z, Determined mark sound → mark a ≠ mark b) := by
-  refine ⟨fun h => hb (((test _ _).mp h a b e).mp ha), ?_⟩
-  exact fun _ h k => hb (((test _ _).mp h a b k).mp ha)
-
-/-- §§403、410、453。即使每个内容都可以在一种场合重现，
-仍可能从来不能由主体随意唤起。若无需专注也能在任意指定场合唤起，
-就不能只用一度复现来解释习惯所成的能力。 -/
-theorem stored :
-    ∃ (recall : Bool → Bool → Bool → Prop),
-      (∀ c, ∃ cue, ∀ attention, recall c cue attention) ∧
-      (∀ c cue, recall c cue true ↔ recall c cue false) ∧
-      ¬ (∃ c, ∀ cue, recall c cue true) :=
-  ⟨fun c cue _ => c = cue,by decide⟩
-
-/-- §§418、448、452。从外在对象本身能否恢复“此时此地”？
-同一对象若可以在两个位置被直观，位置就不是对象身份的函数。 -/
-theorem hereNow (external : X → Y) (placeTime : X → Z) (a b : X)
-    (e : external a = external b) (k : placeTime a ≠ placeTime b) :
-    ¬ (∃ read : Y → Z, ∀ x, read (external x) = placeTime x) ∧
-    (∃ read : Y × Z → Z, ∀ x, read (external x, placeTime x) = placeTime x) := by
-  refine ⟨?_, Prod.snd,fun _ => rfl⟩
-  rintro ⟨r,h⟩
-  exact k ((h a).symm.trans ((congrArg r e).trans (h b)))
-
-/-- §§434–436。共用工具每次都被修复可让双方不断满足需要。
-另以可能情势表示某人凭已有经验仍不能排除的情况。
-即便在当前状态双向承认已成立，若另有情势无反向承认，便不能
-将“确已获得承认”与“知道自己获得承认”混为一谈。 -/
-def certain (accessible : X → X → Prop) (x : X) (p : X → Prop) :=
-  ∀ y, accessible x y → p y
-
-theorem serviceAndKnowledge :
-    ∃ (available : Bool → Nat → Prop) (sees : Bool → Bool → Prop)
-      (recog : Bool → Bool → Bool → Prop),
-       (∀ i, available i 0) ∧
-       (∀ i j t, available i t → available j (t+1)) ∧
-       (∀ i t, available i t) ∧
-       (∀ w, sees w w) ∧
-       (∀ i j, i ≠ j → recog true i j) ∧
-       (recog false false true ∧ ¬ recog false true false) ∧
-       ¬ certain sees true (fun w => recog w true false) := by
-  refine ⟨fun _ _ => True, fun _ _ => True, fun w i j => i ≠ j ∧ (i = false ∨ w = true),
-    fun _ => trivial,fun _ _ _ _ => trivial,fun _ _ => trivial,fun _ => trivial,
-    fun _ _ h => ⟨h,Or.inr rfl⟩,by decide,?_⟩
-  intro h
-  have a := (h false trivial).2
-  cases a with
-  | inl k => cases k
-  | inr k => cases k
-
-/-- §§436、515。若当事人的判断只由所见标记决定，
-能够在每一件确有承认的场合知道它，恰要求承认不因这些标记相同而有异。
-这多出来的条件在劳作持久性上无从取得。 -/
-theorem recognitionTest (visible : X → Y) (acknowledged : X → Prop) :
-    (∀ x, acknowledged x → certain (fun a b => visible a = visible b) x acknowledged) ↔
-    Determined visible acknowledged := by
-  rw [test]
-  exact ⟨fun h x y e => ⟨fun a => h x a y e,fun a => h y a x e.symm⟩,
-    fun h x a y e => (h x y e).mp a⟩
-
-/-- §§458–459。仅记录基本音节与一并记录区分声调，得出的可辨性不同。
-这个二元例只检验省略信息的后果，不能判定任何语言或文字的优劣。 -/
-theorem accent :
-    ¬ Determined (fun w : Bool × Bool => w.1) (fun w => w.2 = true) ∧
-    (∀ p, Determined (fun w : Bool × Bool => (w.1,w.2)) p) := by
-  constructor
-  · intro h
-    cases ((test _ _).mp h (true,true) (true,false) rfl).mp rfl
-  · exact (allMarks _).mpr fun _ _ e => e
-
-/-- §§459–464。若先据字读音，再据音知义，两步可合为一步。
-直接按字知义只在同音的字所给判断总相同时才必然能分解为上述两步。 -/
-theorem soundAndSense (letter : X → Y) (voice : Y → Z) (meaning : X → Prop) :
-    Determined (fun x => voice (letter x)) meaning ↔
-    Determined letter meaning ∧
-      ∀ x y, voice (letter x) = voice (letter y) → (meaning x ↔ meaning y) := by
-  constructor
-  · intro h
-    have k := (test _ _).mp h
-    exact ⟨(test _ _).mpr fun x y e => k x y (congrArg voice e),k⟩
-  · exact fun h => (test _ _).mpr h.2
-
-/-- §§462、493。“说出即作出”还须有共同承认的制度条件。
-相同言辞在两种场合表达同一意思，授权不同，转移效力不同。
-反之，若意思和授权共同足以判断效力，记号和授权也足够。 -/
-theorem stipulation (words : X → Y) (meaning : Y → Z)
-    (valid : X → Prop) (authorized : X → Bool)
-    (rule : Determined (fun x => (meaning (words x), authorized x)) valid)
-    (a b : X) (same : words a = words b) (ha : valid a) (hb : ¬ valid b) :
-    ¬ Determined words valid ∧ authorized a ≠ authorized b ∧
-    Determined (fun x => (words x,authorized x)) valid := by
-  obtain ⟨read,h⟩ := rule
-  refine ⟨(priorityOfFeeling (Z := Z) words valid a b ha hb same).1,?_,
-    fun p => read (meaning p.1,p.2),h⟩
-  intro e
-  apply hb
-  apply (h b).mp
-  change read (meaning (words b),authorized b)
-  rw [← same, ← e]
-  exact (h a).mpr ha
-
-/-- §§468、474、479–482。满足排序可以各有唯一最优，
-随偏好翻转，最优项没有固定者，不足以给出以自由自身为目的。 -/
-theorem happiness :
-    ∃ rank : Bool → Bool → Nat,
-      (∀ p, ∃ x, ∀ y, (rank p y ≤ rank p x) ∧ (rank p y = rank p x → y = x)) ∧
-      ¬ ∃ x, ∀ p y, rank p y ≤ rank p x :=
-  ⟨fun p x => if x = p then 1 else 0,by decide⟩
-
-end PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
-
-namespace PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
-variable {X Y Z : Type}
-
-/-- §§486、514–517。权利与义务在关系内容上可以一致，
-仍不保证同一个人占同一个位置。亲子角色尤其不宜抹去。 -/
-theorem differentiatedPersons (duty : X → X → Prop) (a b : X)
-    (h : duty a b) (k : ¬ duty b a) :
-    ∃ right : X → X → Prop, (∀ i j, right i j ↔ duty j i) ∧
-      right b a ∧ ¬ right a b ∧ a ≠ b :=
-  ⟨fun i j => duty j i,fun _ _ => Iff.rfl,h,k,fun e => k (by rw [e] at h ⊢; exact h)⟩
-
-/-- §§500–501、531。报复要求每一次回应再成为另一方的根据。
-若允许同一对人轮流回应，双方一再更换角色而没有最后一方。
-引入第三者并未在数学上自动取消这条生成规则。 -/
-def avenger : Nat → Bool
-  | 0 => false
-  | n+1 => !(avenger n)
-
-theorem repercussion (n : Nat) :
-    avenger n ≠ avenger (n+1) ∧ avenger n = avenger (n+2) ∧
-    ¬ (∀ k, n ≤ k → avenger k = avenger n) := by
-  have h : avenger n ≠ avenger (n+1) := by
-    rw [avenger]; cases avenger n <;> decide
-  exact ⟨h,by rw [avenger, avenger, Bool.not_not],fun e => h (e (n+1) (by omega)).symm⟩
-
-/-- §§508–517。某一行动不可兼行两职，各职却可以由不同的人完成。
-若每一人各有且仅有一个许可行动，分工能否落实到相应主体，
-取决于所需职务是否都在这些行动的范围内。 -/
-theorem roleCoverage (role : X → Y) (owns : X → Y → Prop)
-    (actual : ∀ i, owns i (role i)) (only : ∀ i j, owns i j → role i = j) :
-    (∀ j, ∃ i, owns i j) ↔ ∀ j, ∃ i, role i = j := by
-  constructor
-  · intro h j
-    obtain ⟨i,e⟩ := h j
-    exact ⟨i,only i j e⟩
-  · intro h j
-    obtain ⟨i,e⟩ := h j
-    exact ⟨i,e ▸ actual i⟩
-
-/-- 主体各自承认某项职责仍可能遗漏一职；另一分配覆盖两职，
-却始终没有任何一个人能兼行两者。 -/
-theorem differentDuties :
-    ∃ p q : Bool → Bool → Prop,
-      (∀ i, ∃ j, p i j) ∧ ¬ (∀ j, ∃ i, p i j) ∧
-      (∀ j, ∃ i, q i j) ∧ ¬ (∃ i, ∀ j, q i j) :=
-  ⟨fun _ j => j = true,Eq,by decide⟩
-
-/-- §§523–527、533–534。甲乙各专一项，交换时能满足双方。
-中断互通，生产并未减少、项目仍齐全，个人却可能缺失。 -/
-theorem dependence :
-    ∃ (make : Bool → Bool → Prop) (reach : Bool → Bool → Bool → Prop),
-      (∀ x, ∃ i, make i x) ∧
-      (∀ w i, reach w i i) ∧
-      (∀ i x, ∃ j, reach true i j ∧ make j x) ∧
-      (∀ i, ∃ x, ¬ ∃ j, reach false i j ∧ make j x) :=
-  ⟨Eq,fun w i j => w = true ∨ i = j,by decide⟩
-
-/-- §529。两年半到三年的例子。只规定此区间及严重性次序，
-依十分之一年为单位，仍不足以选出唯一的实定方案。 -/
-theorem determinationOfSentence :
-    ∃ f g : Bool → Nat,
-      (∀ i, 25 ≤ f i ∧ f i ≤ 30 ∧ 25 ≤ g i ∧ g i ≤ 30) ∧
-      f false < f true ∧ g false < g true ∧ f true = g true ∧ f false ≠ g false :=
-  ⟨fun i => if i then 30 else 25,fun i => if i then 30 else 28,by decide⟩
-
-/-- §§529–532。事实认定与适用法律分职。如证据不能辨出事实的全部差别，
-但这些差别不改变法律结论，结论仍可由同一证据决定。与原文要求证明事实有别。 -/
-theorem trial :
-    ∃ (evidence : Bool × Bool → Bool) (law : Bool × Bool → Prop),
-      (¬ ∀ p, Determined evidence p) ∧ Determined evidence law ∧
-      (∃ x, law x) ∧ (∃ x, ¬ law x) := by
-  refine ⟨Prod.fst,fun x => x.1 = true,?_,⟨fun b => b = true,fun _ => Iff.rfl⟩,?_⟩
-  · intro h
-    have e := (allMarks _).mp h (false,false) (false,true) rfl
-    cases e
-  · exact ⟨⟨(true,false),rfl⟩,⟨(false,false),by decide⟩⟩
-
-/-- §§539–544。多数决对每个输入给出一个决定，不必存在一个固定的人
-支配每一次决定。此处只对“一个结果”与“一个实际决断者”作区分。
-黑格尔在 §542 要求后者，才拒绝把多数决算作现实的个体性。 -/
-def tally (x : Fin 3 → Bool) := (x 0 && x 1) || (x 0 && x 2) || (x 1 && x 2)
-
-theorem oneDecision :
-    (∀ x, ∃ b, tally x = b ∧ ∀ c, tally x = c → c = b) ∧
-    (∀ b, tally (fun _ => b) = b) ∧
-    ¬ ∃ i, ∀ x, tally x = x i := by
-  refine ⟨fun x => ⟨_,rfl,fun _ e => e.symm⟩,by decide,?_⟩
-  rintro ⟨i,h⟩
-  have e := h (fun j => decide (i = j))
-  have k : i = 0 ∨ i = 1 ∨ i = 2 := by omega
-  rcases k with rfl|rfl|rfl <;> simp [tally] at e
-
-/-- §§545–547。条约保障“可能和平”，尚不决定和平持续。
-在任意长的和平时期之后，仍可构造与前史相符却不延续和平的叙述。 -/
-theorem treaty (duration : Nat) :
-    ∃ p q : Nat → Bool,
-      (∀ n, n ≤ duration → p n = q n) ∧ (∀ n, p n = true) ∧
-      (q (duration+1) = false) ∧ (∀ n, ∃ m, n < m ∧ q m = true) := by
-  refine ⟨fun _ => true,fun n => decide (n ≠ duration+1), ?_,fun _ => rfl, ?_, ?_⟩
-  · intro n e
-    simp; omega
-  · simp
-  · intro n
-    exact ⟨n+duration+2,by omega, by simp; omega⟩
-
-/-- §549。同一批事件可依两种对象取舍。各史都选择有关系的事，
-乃至二者还有重叠、都保持事实无误，也不保证唯一的目的。 -/
-theorem historyAsSelection :
-    ∃ (trueEvent : Fin 4 → Prop) (relevant : Bool → Fin 4 → Prop),
-      (∀ goal event, relevant goal event → trueEvent event) ∧
-      (∃ event, relevant true event ∧ relevant false event) ∧
-      (∀ goal, ∃ event, relevant goal event ∧ ¬ relevant (!goal) event) ∧
-      (∃ e, ¬ trueEvent e) := by
-  refine ⟨fun e => e.val < 3, fun g e => e = 0 ∨ if g then e = 1 else e = 2, ?_,
-    ⟨0,?_⟩,?_⟩
-  · intro g e h
-    cases g <;> simp at h <;> rcases h with rfl|rfl <;> decide
-  · exact ⟨Or.inl rfl,Or.inl rfl⟩
-  · constructor
-    · intro g
-      cases g
-      · exact ⟨2,by decide⟩
-      · exact ⟨1,by decide⟩
-    · exact ⟨3,by decide⟩
-
-/-- §552。真宗教由伦理产生，又作为根据在先。若“在先”取为同一严格序，
-便相互排斥；把呈现次序和证成根据分开后，不再有同一个序的环。 -/
-theorem doublePriority :
-    (¬ ∃ r : Bool → Bool → Prop, (∀ a b, r a b → ¬ r b a) ∧
-          r false true ∧ r true false) ∧
-    ∃ order ground : Bool → Bool → Prop,
-      (∀ a b, order a b → ¬ order b a) ∧ (∀ a b, ground a b → ¬ ground b a) ∧
-       order false true ∧ ground true false := by
-  exact ⟨fun ⟨_,h,p,q⟩ => h _ _ p q,
-    fun a b => a = false ∧ b = true,fun a b => a = true ∧ b = false,by decide⟩
-
-/-- §552 的行政论证。纵使有人拒绝某法，若可由他人代行，整体还可继续。
-若每种执行方案都须经一个拒绝此法的人，才由拒绝推出没有可行方案。 -/
-theorem conscience (needs : X → Y → Prop) (will : Y → Prop) :
-    (¬ ∃ plan, ∀ a, needs plan a → will a) ↔
-      ∀ plan, ∃ a, needs plan a ∧ ¬ will a := by
-  constructor
-  · intro h p
-    apply Classical.byContradiction
-    intro k
-    exact h ⟨p, fun a e => Classical.byContradiction fun n => k ⟨a,e,n⟩⟩
-  · rintro h ⟨p,f⟩
-    obtain ⟨a,e,n⟩ := h p
-    exact n (f a e)
-
-end PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
-
-namespace PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
-variable {X Y Z : Type}
-
-/-- §§556、559–562。形义不相称有两种方向。仍向外寻找形象，
-与内在内容已知而不再以外形为充分表现，不应由同一“未配合”谓词判定。
-三个标记只表示本文相互比较的三个位置，不冒充艺术史分类的穷尽证明。 -/
-inductive Presentation where
-  | seeks
-  | fitting
-  | inward
-  deriving DecidableEq
-
-theorem artForms :
-    ¬ Determined (fun x : Presentation => x = .fitting) (fun x => x = .inward) ∧
-    (∀ p, Determined (fun x : Presentation => (decide (x = .fitting), decide (x = .inward))) p) := by
-  constructor
-  · intro h
-    have e : (Presentation.inward = .fitting) = (Presentation.seeks = .fitting) := by simp
-    cases ((test _ _).mp h .inward .seeks e).mp rfl
-  · apply (allMarks _).mpr
-    intro x y
-    cases x <;> cases y <;> decide
-
-/-- §§554–555、564。若自显须有接受者，宗教共同体里可以有人领受。
-在这个意义下，“无人能知”与自显相斥；并不推出每个人已尽知。 -/
-theorem manifest :
-    (∀ (received : X → Prop), (∃ x, received x) → ¬ ∀ x, ¬ received x) ∧
-    (∃ q : Bool → Prop, (∃ x, q x) ∧ ¬ ∀ x, q x) :=
-  ⟨fun _ ⟨x,h⟩ deny => deny x h,fun x => x = true,by decide⟩
-
-/-- §§565–571。同一中介的三个环节按时间排作先后，不能再把闭合
-也当作严格时间的下一步。这个限制对叙述和对思维所知的关系意义有别。 -/
-theorem timeOfReconciliation (before : X → X → Prop)
-    (irrefl : ∀ x, ¬ before x x)
-    (trans : ∀ x y z, before x y → before y z → before x z)
-    (a b c : X) (ab : before a b) (bc : before b c) :
-    ¬ before c a :=
-  fun ca => irrefl a (trans _ _ _ (trans _ _ _ ab bc) ca)
-
-/-- §§569–571。令 remember 表示共同体最终所认的和解，
-route 表示一次经过具体中介的经历。由各人各有一条路径，
-不能推出能回认同一个客观环节。反之，若任意两次见证同指，
-给定一个人便足以固定其余人可以回认的共同内容。 -/
-theorem sharedWitness (route : X → Y → Prop) (remember : Y → Z) (first : X)
-    (each : ∀ i, ∃ w, route i w) :
-    (∀ i j u v, route i u → route j v → remember u = remember v) ↔
-    ∃ content, (∀ i, ∃ w, route i w ∧ remember w = content) ∧
-      (∀ i w, route i w → remember w = content) := by
+/-- §§312–314, GW 20, 307–310. The main text describes the activity of the two ends on a third,
+the remark the reverse direction. Reciprocity and the exclusion of simultaneous attraction and
+repulsion in the same comparison are stated explicitly. -/
+theorem theOppositeActionsOfTheTwoEnds :
+    ∀ (P : Type) (attracts repels like : P → P → Prop) (x y z : P), ((like x y) → ((attracts z x)
+      ∧ (attracts z y)) ∨ ((repels z x) ∧ (repels z y))) → (∀ (a b : P), (attracts a b) →
+      (attracts b a)) → (∀ (a b : P), (repels a b) → (repels b a)) → (∀ (a b : P), (attracts a b)
+      → ¬repels a b) → (attracts x z) → (repels y z) → ¬like x y ∧ x ≠ y := by
+  intro P attracts repels like x y z similar mutualAttraction mutualRepulsion apart a r
+  have ax := mutualAttraction x z a
+  have ry := mutualRepulsion y z r
   constructor
   · intro same
-    obtain ⟨w,h⟩ := each first
-    refine ⟨remember w,?_,fun i u k => same i first u w k h⟩
-    intro i
-    obtain ⟨u,k⟩ := each i
-    exact ⟨u,k,same i first u w k h⟩
-  · rintro ⟨_,_,unique⟩ i j u v hu hv
-    exact (unique i u hu).trans (unique j v hv).symm
+    rcases similar same with ⟨_,ay⟩ | ⟨rx,_⟩
+    · exact apart z y ay ry
+    · exact apart z x ax rx
+  · exact fun eq => apart x z a (eq.symm ▸ r)
 
-theorem severalWitnesses :
-    ∃ route : Bool → Bool → Prop,
-      (∀ i, ∃ w, route i w) ∧ ¬ ∃ w, ∀ i, route i w :=
-  ⟨Eq,by decide⟩
+/-- §§323–325, GW 20, 324–327. The restriction to the electrical relation is important in
+§§323–325. Hegel cites the condition of the surfaces among the factors affecting the signs of
+electricity. -/
+theorem theSurfaceInElectricalTension :
+    ∀ (B : Type) (electricalContact communicatesDifference remainsSeparate tension
+      involvesWholeNature : B → B → Prop), (∀ (x y : B), (electricalContact x y) →
+      (communicatesDifference x y) ∧ (remainsSeparate x y)) → (∀ (x y : B),
+      (communicatesDifference x y) → (remainsSeparate x y) → (tension x y)) → (∀ (x y : B),
+      (electricalContact x y) → (remainsSeparate x y) → ¬involvesWholeNature x y) → (∀ (x y : B),
+      (electricalContact x y) → (tension x y) ∧ ¬involvesWholeNature x y) := by
+  intro B electricalContact communicatesDifference remainsSeparate tension involvesWholeNature contact strained surface x y h
+  obtain ⟨difference,separate⟩ := contact x y h
+  exact ⟨strained x y difference separate,surface x y h separate⟩
 
-/-- §§572–573。说宗教和哲学的内容相同，须扣除哲学另论的外在自然和
-有限精神。若共同问题域上彼此都不漏项，仍不推出全域相同。 -/
-theorem commonRange (within faith speculative : X → Prop)
-    (shared : ∀ x, within x → (faith x ↔ speculative x))
-    (religious : ∀ x, faith x → within x)
-    (extra : ∃ x, speculative x ∧ ¬ within x) :
-    (∀ x, faith x → speculative x) ∧ ¬ (∀ x, speculative x → faith x) := by
-  obtain ⟨x,h,n⟩ := extra
-  exact ⟨fun y a => (shared y (religious y a)).mp a,fun back => n (religious x (back x h))⟩
+/-- §§328–329, 335, GW 20, 328–330, 342–343. The two roles belong to the same body in distinct
+processes. Section 329 describes each process as beginning from outside and expiring in its
+product. -/
+theorem productsAsConditionsOfAnotherProcess :
+    ∀ (P B : Type) (conditionIn productOf : B → P → Prop) (takesBeginningFrom : P → B → Prop)
+      (endsIn : P → B → Prop), (∀ (b : B) (p : P), (conditionIn b p) → (∃ (q : P), q ≠ p ∧
+      (productOf b q))) → (∀ (b : B) (p : P), (conditionIn b p) → (takesBeginningFrom p b)) → (∀
+      (b : B) (q : P), (productOf b q) → (endsIn q b)) → (∀ (b : B) (p : P), (conditionIn b p) →
+      (∃ (q : P), q ≠ p ∧ (productOf b q) ∧ (endsIn q b) ∧ (takesBeginningFrom p b))) := by
+  intro P B conditionIn productOf takesBeginningFrom endsIn complementary starts ends b p h
+  obtain ⟨q,d,made⟩ := complementary b p h
+  exact ⟨q,d,made,ends b q made,starts b p h⟩
 
-/-- §573 附论，GW 20 页559–561。每一类都取其最卓越者，
-只有在各类没有第二项时，才能由“唯最卓越者”得到“每一物”。
-这里把各类视为互不混淆；原文的譬喻和实际的分类未必都服从此设定。 -/
-theorem eminent (kind : X → Y) (best : Y → X) (inKind : ∀ y, kind (best y) = y) :
-    (∀ x, ∃ y, best y = x) ↔ (∀ x z, kind x = kind z → x = z) := by
+/-- §§359–360, GW 20, 358–361. Going beyond is immanent in the subject in §359, whereas a mere
+limit can be registered by an external comparison. Section 360 specifies the drive through the
+content of the need. -/
+theorem theFeelingOfLack :
+    ∀ (X D : Type) (feelsLack limitedBy goesBeyond drivenToRemove : X → D → Prop) (living : X →
+      Prop), (∀ (x : X) (d : D), (feelsLack x d) → (limitedBy x d) ∧ (goesBeyond x d)) → (∀ (x :
+      X) (d : D), (limitedBy x d) → (goesBeyond x d) → (living x)) → (∀ (x : X) (d : D),
+      (feelsLack x d) → (drivenToRemove x d)) → (∀ (x : X) (d : D), (feelsLack x d) → (living x) ∧
+      (goesBeyond x d) ∧ (drivenToRemove x d)) ∧ (∀ (x : X), ¬living x → ¬(∃ (d : D), (feelsLack x
+      d))) := by
+  intro X D feelsLack limitedBy goesBeyond drivenToRemove living both subject drive
+  have alive : ∀ x d, feelsLack x d → living x := by
+    intro x d h
+    exact subject x d (both x d h).1 (both x d h).2
+  refine ⟨fun x d h => ⟨alive x d h,(both x d h).2,drive x d h⟩,?_⟩
+  rintro x none ⟨d,h⟩
+  exact none (alive x d h)
+
+/-- §§375–376, 381, GW 20, 374–375, 381–382. The subject of the argument is subjectivity as
+concept in the idea of life. Section 376 explicitly distinguishes this development from the
+abstract side it calls the death of the natural. -/
+theorem theConceptForItselfAtTheEndOfNature :
+    ∀ (S : Type) (subjectivityOfLife immediacySublated unityWithItself conceptForItself spirit : S
+      → Prop), (∀ (s : S), (subjectivityOfLife s) → (immediacySublated s) → (unityWithItself s)) →
+      (∀ (s : S), (subjectivityOfLife s) → (unityWithItself s) → (conceptForItself s)) → (∀ (s :
+      S), (conceptForItself s) → (unityWithItself s) → (spirit s)) → (∀ (s : S),
+      (subjectivityOfLife s) → (immediacySublated s) → (unityWithItself s) ∧ (conceptForItself s)
+      ∧ (spirit s)) := by
+  intro S subjectivityOfLife immediacySublated unityWithItself conceptForItself spirit returnTo freeConcept truth s h gone
+  have own := returnTo s h gone
+  have free := freeConcept s h own
+  exact ⟨own,free,truth s free own⟩
+
+end PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
+
+namespace PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
+
+/-- §§380, 400, 447, GW 20, 381, 396–398, 443–444. First appearance is the sense Hegel gives to
+source and origin in the remark. The example is his own appeal to the existence of bad feelings.
+It does not deny the importance he attaches to the content being one's own. -/
+theorem theFirstAppearanceOfAContentInFeeling :
+    ∀ (C : Type) (appearsInFeeling firstAppearance evil good : C → Prop), (∀ (c : C),
+      (appearsInFeeling c) → (firstAppearance c)) → (∃ (c : C), (appearsInFeeling c) ∧ (evil c)) →
+      (∀ (c : C), (evil c) → ¬good c) → (∃ (c : C), (firstAppearance c) ∧ ¬good c) ∧ ¬(∀ (c : C),
+      (appearsInFeeling c) → (good c)) := by
+  intro C appearsInFeeling firstAppearance evil good first bad excludes
+  obtain ⟨c,f,e⟩ := bad
+  have n := excludes c e
+  exact ⟨⟨c,first c f,n⟩,fun sufficient => n (sufficient c f)⟩
+
+/-- §§403, 453–454, GW 20, 401–402, 446–448. The inference from recurrence to prior retention
+follows Hegel's account in §403. He leaves open whether possession continues after this
+recurrence. Section 454 returns to the distinction between property and possession in
+recollection. -/
+theorem forgottenRepresentationsCanReappear :
+    ∀ (R : Type) (longForgotten recursInIllness retained presentBefore atDisposalBefore : R →
+      Prop), (∃ (r : R), (longForgotten r) ∧ (recursInIllness r)) → (∀ (r : R), (longForgotten r)
+      → ¬presentBefore r ∧ ¬atDisposalBefore r) → (∀ (r : R), (recursInIllness r) → (retained r))
+      → (∃ (r : R), (retained r) ∧ ¬presentBefore r ∧ ¬atDisposalBefore r ∧ (recursInIllness r)) ∧
+      ¬(∀ (r : R), (retained r) → (atDisposalBefore r)) := by
+  intro R longForgotten recursInIllness retained presentBefore atDisposalBefore caseFound absent preserves
+  obtain ⟨r,f,h⟩ := caseFound
+  obtain ⟨unseen,unavailable⟩ := absent r f
+  have kept := preserves r h
+  exact ⟨⟨r,kept,unseen,unavailable,h⟩,fun accessible => unavailable (accessible r kept)⟩
+
+/-- §§418, 448–449, GW 20, 424–425, 444–445. In §418 the first relation is relative externality.
+Sections 448–449 treat space and time as forms in which intelligence intuits. The formula keeps
+both determinations of the same content in view. -/
+theorem hereAndNowBelongToIntuition :
+    ∀ (C : Type) (asObjectForConsciousness externalToConsciousness inSpaceAndTime hereAndNow
+      intuited : C → Prop), (∀ (c : C), (asObjectForConsciousness c) → (externalToConsciousness
+      c)) → (∀ (c : C), (hereAndNow c) → (inSpaceAndTime c)) → (∀ (c : C), (inSpaceAndTime c) →
+      (intuited c)) → (∀ (c : C), (asObjectForConsciousness c) → (hereAndNow c) →
+      (externalToConsciousness c) ∧ (intuited c)) := by
+  intro C asObjectForConsciousness externalToConsciousness inSpaceAndTime hereAndNow intuited relative particular forms c object location
+  exact ⟨relative c object,forms c (particular c location)⟩
+
+/-- §§434–435, GW 20, 431–432. The first line of argument concerns the provision for the future
+in §434. The second takes the account of service in §435 as an additional premise. Hegel links
+it with fear of the master in his discussion of the beginning of wisdom. -/
+theorem durableMeansAndWorkInService :
+    ∀ (S O : Type) (serves commonCare : S → S → Prop) (worksOn preserves lastingMeansFor : S → O →
+      Prop) (overcomesImmediateDesire : S → Prop), (∀ (s m : S), (serves s m) → (commonCare s m))
+      → (∀ (s m : S), (commonCare s m) → (∃ (o : O), (worksOn s o) ∧ (preserves s o))) → (∀ (s :
+      S) (o : O), (worksOn s o) → (preserves s o) → (lastingMeansFor s o)) → (∀ (s m : S) (o : O),
+      (serves s m) → (worksOn s o) → (overcomesImmediateDesire s)) → (∀ (s m : S), (serves s m) →
+      (∃ (o : O), (worksOn s o) ∧ (preserves s o) ∧ (lastingMeansFor s o)) ∧
+      (overcomesImmediateDesire s)) := by
+  intro S O serves commonCare worksOn preserves lastingMeansFor overcomesImmediateDesire care provision endures works s m h
+  obtain ⟨o,formed,saved⟩ := provision s m (care s m h)
+  exact ⟨⟨o,formed,saved,endures s o formed saved⟩,works s m o h formed⟩
+
+/-- §§436, 515, GW 20, 432–433, 495. The first premise uses knowledge in the factive sense. The
+second is the qualification in the text. Knowing oneself recognized is stronger than the mere
+occurrence of recognition. -/
+theorem knowingOneselfRecognizedInAFreeOther :
+    ∀ (S : Type) (knowsRecognition recognizes knowsFree : S → S → Prop), (∀ (x y : S),
+      (knowsRecognition x y) → (recognizes y x)) → (∀ (x y : S), (knowsRecognition x y) →
+      (recognizes x y) ∧ (knowsFree x y)) → (∀ (x y : S), (knowsRecognition x y) → (recognizes x
+      y) ∧ (recognizes y x) ∧ (knowsFree x y)) ∧ (∀ (x y : S), ¬recognizes x y → ¬knowsRecognition
+      x y) := by
+  intro S knowsRecognition recognizes knowsFree factive condition
   constructor
-  · intro all x z e
-    obtain ⟨i,rfl⟩ := all x
-    obtain ⟨j,rfl⟩ := all z
-    rw [inKind,inKind] at e
-    exact congrArg best e
-  · intro single x
-    exact ⟨kind x,single _ _ (inKind _)⟩
+  · intro x y h
+    obtain ⟨own,free⟩ := condition x y h
+    exact ⟨own,factive x y h,free⟩
+  · exact fun x y absent h => absent (condition x y h).1
 
-/-- §§573–574。以每一物依存于一者代替每一物与一者同一，
-仍容许多个相异者和单一根据，不承诺独立自存。 -/
-theorem dependenceOnOne :
-    ∃ (rests : Bool → Bool → Prop) (one : Bool),
-      (∀ x, rests x one) ∧ (∀ x y, rests x y → y = one) ∧
-      (∃ x, x ≠ one ∧ ¬ rests x x) :=
-  ⟨fun _ y => y = true,true,by decide⟩
+/-- §§458–459, GW 20, 451–452, 455–457. The condition on defining content applies to names
+intended to function as definitions. Hegel uses changing chemical and mineralogical names when
+discussing the demand for a complete written system of concepts. -/
+theorem changingClassificationsAndChemicalNames :
+    ∀ (O D N : Type) (accordingTo : O → D → N → Prop) (expresses : N → D → Prop), (∀ (x : O) (d :
+      D) (n : N), (accordingTo x d n) → (expresses n d)) → (∀ (n : N) (d e : D), (expresses n d) →
+      (expresses n e) → d = e) → (∀ (x : O) (d e : D) (n m : N), (accordingTo x d n) →
+      (accordingTo x e m) → d ≠ e → n ≠ m) := by
+  intro O D N accordingTo expresses names fixed x d e n m old new changed same
+  subst m
+  exact changed (fixed n d e (names x d n old) (names x e n new))
 
-/-- §§574–577。上文只问能否认回静止的规定。若还要求“事物的运动
-就是认识活动”，至少要能按所认的规定逐步推进。
-具体呈现合并后，这恰要求合并的两者在下一步仍能合并。
-使用 Option 表示不对从未出现的规定凭空许诺后继。 -/
-theorem stepByStep (know : X → Y) (step : X → X) :
-    (∃ move : Y → Option Y, ∀ x, move (know x) = some (know (step x))) ↔
-    ∀ x y, know x = know y → know (step x) = know (step y) := by
+/-- §459, GW 20, 455–458. The premises come from two places in the remark on §459. The first
+describes the organization of alphabetic writing. The second concerns the acquired habit of
+reading. -/
+theorem signsOfSignsAndFluentReading :
+    ∀ (W S M : Type) (writtenWord : W → Prop) (marksSound : W → S → Prop) (soundSignifies : S → M
+      → Prop) (fluent needsConsciousSound : W → Prop), (∀ (w : W), (writtenWord w) → (∃ (s : S),
+      (marksSound w s) ∧ (∃ (m : M), (soundSignifies s m)))) → (∀ (w : W), (fluent w) →
+      ¬needsConsciousSound w) → (∀ (w : W), (writtenWord w) → (fluent w) → (∃ (s : S) (m : M),
+      (marksSound w s) ∧ (soundSignifies s m)) ∧ ¬needsConsciousSound w) := by
+  intro W S M writtenWord marksSound soundSignifies fluent needsConsciousSound script habit w text reads
+  obtain ⟨s,makes,m,refers⟩ := script w text
+  exact ⟨⟨s,m,makes,refers⟩,habit w reads⟩
+
+/-- §§462, 492–494, GW 20, 459–461, 483–484. Section 493 refers to §462 on the word in
+representation. This example concerns the will directed to an external thing. Section 494
+distinguishes performance as a consequence from the substantial act of stipulation. -/
+theorem theWordAsDeedInStipulation :
+    ∀ (C W : Type) (stipulated givesUp receives binding performanceOwed : C → Prop) (expressionOf
+      complete countsAsDeed : W → C → Prop), (∀ (c : C), (stipulated c) → (givesUp c) ∧ (receives
+      c) ∧ (∃ (w : W), (expressionOf w c))) → (∀ (w : W) (c : C), (expressionOf w c) → (givesUp c)
+      → (receives c) → (complete w c)) → (∀ (w : W) (c : C), (complete w c) → (countsAsDeed w c))
+      → (∀ (w : W) (c : C), (countsAsDeed w c) → (binding c)) → (∀ (c : C), (binding c) →
+      (performanceOwed c)) → (∀ (c : C), (stipulated c) → (∃ (w : W), (expressionOf w c) ∧
+      (complete w c) ∧ (countsAsDeed w c)) ∧ (binding c) ∧ (performanceOwed c)) := by
+  intro C W stipulated givesUp receives binding performanceOwed expressionOf complete countsAsDeed agreement exhaustive word effective owed c h
+  obtain ⟨outgoing,incoming,w,speech⟩ := agreement c h
+  have stated := exhaustive w c speech outgoing incoming
+  have act := word w c stated
+  have valid := effective w c act
+  exact ⟨⟨w,speech,stated,act⟩,valid,owed c valid⟩
+
+/-- §§476–480, GW 20, 473–475. The second premise draws on the final clause of §479. Section 480
+calls this universality of content abstract and represented as an ought. -/
+theorem theContentOfHappinessInTheDrives :
+    ∀ (W D C : Type) (countsAsHappiness : W → C → Prop) (driveOf : D → W → Prop) (supplies : D → C
+      → Prop) (selectedByFeeling : W → D → Prop), (∀ (w : W) (c : C), (countsAsHappiness w c) → (∃
+      (d : D), (driveOf d w) ∧ (supplies d c))) → (∀ (w : W) (c : C) (d : D), (countsAsHappiness w
+      c) → (driveOf d w) → (supplies d c) → (selectedByFeeling w d)) → (∀ (w : W) (c : C),
+      (countsAsHappiness w c) → (∃ (d : D), (driveOf d w) ∧ (selectedByFeeling w d) ∧ (supplies d
+      c))) := by
+  intro W D C countsAsHappiness driveOf supplies selectedByFeeling contents chooses w c h
+  obtain ⟨d,p,s⟩ := contents w c h
+  exact ⟨d,p,chooses w c d h p s,s⟩
+
+end PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
+
+namespace PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
+
+/-- §§486, 489, GW 20, 479–482. The obligation of the owner is to possess as a person. The
+particular thing in which to place one's will remains contingent. -/
+theorem theOwnersDutyAndRespectByOthers :
+    ∀ (P X : Type) (owns dutyAsPerson : P → X → Prop) (other : P → P → Prop) (mustRespect : P → P
+      → X → Prop), (∀ (p : P) (x : X), (owns p x) → (dutyAsPerson p x)) → (∀ (p q : P) (x : X),
+      (dutyAsPerson p x) → (other q p) → (mustRespect q p x)) → (∀ (p : P) (x : X), (owns p x) →
+      (dutyAsPerson p x) ∧ (∀ (q : P), (other q p) → (mustRespect q p x))) := by
+  intro P X owns dutyAsPerson other mustRespect own respect p x h
+  have d := own p x h
+  exact ⟨d,fun q o => respect p q x d o⟩
+
+/-- §§500–501, 531, GW 20, 486–487, 504–505. Judicial response is restricted to the
+disinterested third judgment in the passage. The premises describe what makes repetition
+possible without predicting an actual sequence of reprisals. -/
+theorem revengeAsARenewedInjury :
+    ∀ (E : Type) (replyTo : E → E → Prop) (privateInterest injury revenge judicial punishment : E
+      → Prop), (∀ (e : E), (revenge e) → (privateInterest e)) → (∀ (e x : E), (injury x) →
+      (replyTo e x) → (privateInterest e) → (injury e)) → (∀ (e : E), (judicial e) →
+      ¬privateInterest e ∧ (punishment e)) → (∀ (e x : E), (injury x) → (replyTo e x) → ((revenge
+      e) → (injury e)) ∧ ((judicial e) → (punishment e) ∧ ¬revenge e)) := by
+  intro E replyTo privateInterest injury revenge judicial punishment personal again court e x hurt response
   constructor
-  · rintro ⟨f,h⟩ x y e
-    exact Option.some.inj ((h x).symm.trans ((congrArg f e).trans (h y)))
-  · intro stable
-    letI := Classical.propDecidable
-    let f := fun y => if h : ∃ x, know x = y then
-      some (know (step (Classical.choose h))) else none
-    refine ⟨f,fun x => ?_⟩
-    have h : ∃ z, know z = know x := ⟨x,rfl⟩
-    dsimp only [f]
-    rw [dif_pos h, stable _ x (Classical.choose_spec h)]
+  · exact fun h => again e x hurt response (personal e h)
+  · intro h
+    obtain ⟨without,p⟩ := court e h
+    exact ⟨p,fun r => without (personal e r)⟩
 
-/-- §§250、267、574–577。一项具体检验。取平方位移序列的位置、
-当前步差和个别标记。由位置与步差推出下一状态，不用个别标记。
-位置本身若不附加单一轨道的限制，则同一位置仍可有两种后继。 -/
-def advance (x : Nat × Nat × Bool) : Nat × Nat × Bool :=
-  (x.1 + x.2.1,x.2.1 + 2,!x.2.2)
+/-- §§514–517, GW 20, 495–496. Each person may stand in several relations. Duty concerns the
+substantive requirements of these relations as described in §516. -/
+theorem dutiesWithinEthicalRelations :
+    ∀ (P R D : Type) (standsIn : P → R → Prop) (callsFor : R → D → Prop) (duty doesAsOwn : P → D →
+      Prop) (ethicalDisposition : P → Prop), (∀ (p : P) (d : D), (duty p d) ↔ (∃ (r : R),
+      (standsIn p r) ∧ (callsFor r d))) → (∀ (p : P) (d : D), (ethicalDisposition p) → (duty p d)
+      → (doesAsOwn p d)) → (∀ (p : P) (r : R) (d : D), (ethicalDisposition p) → (standsIn p r) →
+      (callsFor r d) → (duty p d) ∧ (doesAsOwn p d)) := by
+  intro P R D standsIn callsFor duty doesAsOwn ethicalDisposition relation conduct p r d disposition part task
+  have h := (relation p d).mpr ⟨r,part,task⟩
+  exact ⟨h,conduct p d disposition h⟩
 
-theorem movingContent :
-    (∀ t flag, advance (t*t,2*t+1,flag) = ((t+1)*(t+1),2*(t+1)+1,!flag)) ∧
-    (∃ move : Nat × Nat → Option (Nat × Nat), ∀ x : Nat × Nat × Bool,
-      move (x.1,x.2.1) = some ((advance x).1,(advance x).2.1)) ∧
-    (¬ ∃ move : Nat → Option Nat, ∀ x : Nat × Nat × Bool, move x.1 = some (advance x).1) := by
-  refine ⟨?_,⟨fun p => some (p.1+p.2,p.2+2),fun _ => rfl⟩,?_⟩
-  · intro t flag
-    simp only [advance, Prod.mk.injEq, Nat.mul_add, Nat.add_mul, Nat.one_mul, Nat.mul_one]
-    exact ⟨by omega, trivial⟩
-  · rintro ⟨f,h⟩
-    have e := (h (0,1,false)).symm.trans (h (0,3,false))
-    cases e
+/-- §§514–515, GW 20, 495. The second premise carries Hegel's claim about the product. The
+conclusion identifies the whole in the two relations to the same activity. -/
+theorem provisionForOneselfAndTheCommonProduct :
+    ∀ (P W A : Type) (activityForSelf : P → A → Prop) (presupposes contributesTo : A → W → Prop)
+      (member : P → W → Prop), (∀ (p : P) (a : A), (activityForSelf p a) → (∃ (w : W), (member p
+      w) ∧ (presupposes a w))) → (∀ (p : P) (a : A) (w : W), (activityForSelf p a) → (member p w)
+      → (presupposes a w) → (contributesTo a w)) → (∀ (p : P) (a : A), (activityForSelf p a) → (∃
+      (w : W), (member p w) ∧ (presupposes a w) ∧ (contributesTo a w))) := by
+  intro P W A activityForSelf presupposes contributesTo member depends common p a h
+  obtain ⟨w,m,b⟩ := depends p a h
+  exact ⟨w,m,b,common p a w h m b⟩
 
-/-- 若把论域缩到同一平方轨道，步差由位置确定。核查前段反例的适用范围。 -/
-theorem sameOrbit (a b : Nat) (e : a*a = b*b) : 2*a+1 = 2*b+1 := by
-  have strict (m n : Nat) (lt : m < n) : m*m < n*n := by
-    have h₁ := Nat.mul_le_mul_right m (Nat.le_of_lt lt)
-    have h₂ := Nat.mul_lt_mul_of_pos_left lt (Nat.lt_of_le_of_lt (Nat.zero_le _) lt)
-    exact Nat.lt_of_le_of_lt h₁ h₂
-  rcases Nat.lt_trichotomy a b with lt|eq|gt
-  · exact (Nat.ne_of_lt (strict a b lt) e).elim
-  · rw [eq]
-  · exact (Nat.ne_of_lt (strict b a gt) e.symm).elim
+/-- §§524, 533, GW 20, 498–499, 506. The scope is the exchange described in §524. The production
+of a particular item of exchange stands for the recurrent supply of exchangeable means by
+labour. -/
+theorem acquiringTheMeansOfSatisfaction :
+    ∀ (P G : Type) (acquires owns consentsToTransfer produces exchangeableFor : P → G → Prop)
+      (offeredFor : G → G → Prop), (∀ (p : P) (x : G), (acquires p x) → (∃ (q : P), (owns q x) ∧
+      (consentsToTransfer q x))) → (∀ (p : P) (x : G), (acquires p x) → (exchangeableFor p x)) →
+      (∀ (p : P) (x : G), (exchangeableFor p x) → (∃ (y : G), (produces p y) ∧ (offeredFor y x)))
+      → (∀ (p : P) (x : G), (acquires p x) → (∃ (q : P) (y : G), (owns q x) ∧ (consentsToTransfer
+      q x) ∧ (produces p y) ∧ (offeredFor y x))) := by
+  intro P G acquires owns consentsToTransfer produces exchangeableFor offeredFor consent means labour p x h
+  obtain ⟨q,o,c⟩ := consent p x h
+  obtain ⟨y,m,f⟩ := labour p x (means p x h)
+  exact ⟨q,y,o,c,m,f⟩
+
+/-- §529, GW 20, 501–503. Taking the midpoint makes the repeated subdivision in §529 explicit.
+The legal thesis that the concept alone cannot settle the precise term, and that a decision is
+essential, belongs to the text. Arithmetic concerns only the supply of finer distinctions. -/
+theorem furtherSubdivisionOfTheTerm :
+    ∀ (a b : Nat), 0 < b → a < 3 * b → (∃ (c d : Nat), 0 < d ∧ a * d < c * b ∧ c < 3 * d) := by
+  intro a b pos lt
+  refine ⟨a + 3*b,b + b,Nat.add_pos_left pos b,?_,?_⟩
+  · rw [Nat.mul_add,Nat.add_mul]
+    exact Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_right lt pos) _
+  · rw [Nat.mul_add]
+    exact Nat.add_lt_add_right lt _
+
+/-- §531, GW 20, 504–505. The conclusion concerns a properly constituted judicial decision.
+Section 531 gives the separation of the two functions greater importance than the further
+institutional step of assigning them to separate panels. -/
+theorem findingFactsAndApplyingLaw :
+    ∀ (C F L J : Type) (verdict : C → L → Prop) (factFinding : J → C → F → Prop) (applies : J → L
+      → F → Prop) (differentFunctions exercisedSeparately : J → J → Prop), (∀ (c : C) (l : L),
+      (verdict c l) → (∃ (f : F) (a b : J), (factFinding a c f) ∧ (applies b l f))) → (∀ (f : F)
+      (c : C) (l : L) (a b : J), (factFinding a c f) → (applies b l f) → (differentFunctions a b))
+      → (∀ (a b : J), (differentFunctions a b) → (exercisedSeparately a b)) → (∀ (c : C) (l : L),
+      (verdict c l) → (∃ (f : F) (a b : J), (factFinding a c f) ∧ (applies b l f) ∧
+      (exercisedSeparately a b))) := by
+  intro C F L J verdict factFinding applies differentFunctions exercisedSeparately components separateKinds duty c l v
+  obtain ⟨f,a,b,found,applied⟩ := components c l v
+  have kinds := separateKinds f c l a b found applied
+  exact ⟨f,a,b,found,applied,duty a b kinds⟩
+
+/-- §§541–542, GW 20, 514–516. The decisive premise about actual individuality is stated
+independently of the unity of the state's will. The subsequent argument for hereditary
+succession lies outside the conclusion. -/
+theorem actualIndividualityOfTheDecidingWill :
+    ∀ (S P : Type) (developed unifiedWill actualSubjectivity monarchy : S → Prop)
+      (bearsFinalDecision : P → S → Prop), (∀ (s : S), (developed s) → (unifiedWill s)) → (∀ (s :
+      S), (developed s) → (unifiedWill s) → (actualSubjectivity s)) → (∀ (s : S),
+      (actualSubjectivity s) → (∃ (p : P), (bearsFinalDecision p s) ∧ (∀ (q : P),
+      (bearsFinalDecision q s) → q = p))) → (∀ (s : S) (p : P), (bearsFinalDecision p s) → (∀ (q :
+      P), (bearsFinalDecision q s) → q = p) → (monarchy s)) → (∀ (s : S), (developed s) →
+      (monarchy s) ∧ (∃ (p : P), (bearsFinalDecision p s) ∧ (∀ (q : P), (bearsFinalDecision q s) →
+      q = p))) := by
+  intro S P developed unifiedWill actualSubjectivity monarchy bearsFinalDecision unity real individual monarchical s h
+  obtain ⟨p,d,one⟩ := individual s (real s h (unity s h))
+  exact ⟨monarchical s p d one,p,d,one⟩
+
+/-- §§545, 547, GW 20, 522–523. The distinction concerns the normative duration of an agreement
+and the ground of its efficacy. It predicts no breach. -/
+theorem thePermanenceRequiredOfPeaceTreaties :
+    ∀ (T R : Type) (peaceTreaty oughtToLast : T → Prop) (stipulates : T → R → Prop)
+      (basedOnTreaties hasFullActuality : R → Prop), (∀ (t : T), (peaceTreaty t) → (oughtToLast
+      t)) → (∀ (t : T) (r : R), (peaceTreaty t) → (stipulates t r) → (basedOnTreaties r)) → (∀ (r
+      : R), (basedOnTreaties r) → ¬hasFullActuality r) → (∀ (t : T) (r : R), (peaceTreaty t) →
+      (stipulates t r) → (oughtToLast t) ∧ ¬hasFullActuality r) := by
+  intro T R peaceTreaty oughtToLast stipulates basedOnTreaties hasFullActuality durable positive limited t r accord specifies
+  exact ⟨durable t accord,limited r (positive t r accord specifies)⟩
+
+/-- §549, GW 20, 525–527. The object may be Rome or the decline of the empire. In this part of
+the remark Hegel argues from the admitted subject of a history. The end of world history itself
+calls for a philosophical argument. -/
+theorem theObjectOfAHistoryAndItsSelectionOfEvents :
+    ∀ (H O E : Type) (subjectOf guidingEnd : H → O → Prop) (importantIn : E → H → Prop) (bearsOn :
+      E → O → Prop), (∀ (h : H), (∃ (o : O), (subjectOf h o))) → (∀ (h : H) (o : O), (subjectOf h
+      o) → (guidingEnd h o)) → (∀ (h : H) (o : O) (e : E), (guidingEnd h o) → (importantIn e h) →
+      (bearsOn e o)) → (∀ (h : H), (∃ (o : O), (subjectOf h o) ∧ (guidingEnd h o) ∧ (∀ (e : E),
+      (importantIn e h) → (bearsOn e o)))) := by
+  intro H O E subjectOf guidingEnd importantIn bearsOn object purpose relevant h
+  obtain ⟨o,s⟩ := object h
+  have g := purpose h o s
+  exact ⟨o,s,g,fun e i => relevant h o e g i⟩
+
+/-- §552, GW 20, 530–533. The second premise states the speculative sense of priority in §552.
+The third draws on the state's relation to ethical life. True religion carries the condition
+that its Idea of God is true. -/
+theorem religionAsTheTruthOfEthicalLife :
+    ∀ (R E S : Type) (trueReligion : R → Prop) (arisesFrom truthOf : R → E → Prop) (realizes : S →
+      E → Prop) (substantialGround : R → S → Prop), (∀ (r : R), (trueReligion r) → (∃ (e : E),
+      (arisesFrom r e))) → (∀ (r : R) (e : E), (trueReligion r) → (arisesFrom r e) → (truthOf r
+      e)) → (∀ (r : R) (e : E) (s : S), (truthOf r e) → (realizes s e) → (substantialGround r s))
+      → (∀ (r : R), (trueReligion r) → (∃ (e : E), (arisesFrom r e) ∧ (truthOf r e) ∧ (∀ (s : S),
+      (realizes s e) → (substantialGround r s)))) := by
+  intro R E S trueReligion arisesFrom truthOf realizes substantialGround source priority ground r h
+  obtain ⟨e,out⟩ := source r h
+  have content := priority r e h out
+  exact ⟨e,out,content,fun s actual => ground r e s content actual⟩
+
+/-- §552, GW 20, 535–537. The second and third premises state Hegel's strong assumptions in the
+case he describes. The conclusion is about lasting application under those conditions. -/
+theorem conscienceAndTheEnactmentOfLaws :
+    ∀ (L P : Type) (endures conflictsWithReligion : L → Prop) (chargedWith canSustain
+      conscienceOpposed : P → L → Prop), (∀ (l : L), (endures l) → (∃ (p : P), (chargedWith p l) ∧
+      (canSustain p l))) → (∀ (p : P) (l : L), (chargedWith p l) → (conflictsWithReligion l) →
+      (conscienceOpposed p l)) → (∀ (p : P) (l : L), (conscienceOpposed p l) → ¬canSustain p l) →
+      (∀ (l : L), (conflictsWithReligion l) → ¬endures l) := by
+  intro L P endures conflictsWithReligion chargedWith canSustain conscienceOpposed execution conflict constraint l h lasts
+  obtain ⟨p,job,can⟩ := execution l lasts
+  exact constraint p l (conflict p l job h) can
+
+end PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
+
+namespace PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
+
+/-- §§561–562, GW 20, 546–548. Section 561 discusses classical reconciliation and symbolic
+striving. Section 562 introduces another kind of inadequacy. The same limitation of external
+shape has a different ground in the two cases. -/
+theorem classicalBeautyAndTheTwoKindsOfInadequacy :
+    ∀ (W : Type) (classical symbolic romantic immediateReconciliation beautyComplete stillSeeking
+      adequateOnlyWithin outwardlyAdequate : W → Prop), (∀ (w : W), (classical w) →
+      (immediateReconciliation w)) → (∀ (w : W), (classical w) → (immediateReconciliation w) →
+      (beautyComplete w)) → (∀ (w : W), (symbolic w) → (stillSeeking w)) → (∀ (w : W),
+      (stillSeeking w) → ¬outwardlyAdequate w) → (∀ (w : W), (romantic w) → (adequateOnlyWithin
+      w)) → (∀ (w : W), (adequateOnlyWithin w) → ¬stillSeeking w ∧ ¬outwardlyAdequate w) → (∀ (c s
+      r : W), (classical c) → (symbolic s) → (romantic r) → (beautyComplete c) ∧ ((stillSeeking s)
+      ∧ ¬outwardlyAdequate s) ∧ ((adequateOnlyWithin r) ∧ ¬stillSeeking r ∧ ¬outwardlyAdequate r)) := by
+  intro W classical symbolic romantic immediateReconciliation beautyComplete stillSeeking adequateOnlyWithin outwardlyAdequate peace complete search lacks inner inward c s r hc hs hr
+  have seeks := search s hs
+  have within := inner r hr
+  exact ⟨complete c hc (peace c hc),⟨seeks,lacks s seeks⟩,within,inward r within⟩
+
+/-- §§563–564, GW 20, 549–550. Self-manifestation is written with the same term as agent and
+content. The first premise is the crucial step in Hegel's account of spirit as knowledge. -/
+theorem spiritManifestsItselfToSpirit :
+    ∀ (R S : Type) (hasAbsoluteContent revealedBy : R → S → Prop) (manifests : S → S → R → Prop),
+      (∀ (r : R) (s : S), (hasAbsoluteContent r s) → (manifests s s r)) → (∀ (r : R) (s : S),
+      (manifests s s r) → (revealedBy r s)) → (∀ (r : R), (∃ (s : S), (hasAbsoluteContent r s)) →
+      (∃ (s : S), (hasAbsoluteContent r s) ∧ (manifests s s r) ∧ (revealedBy r s))) := by
+  intro R S hasAbsoluteContent revealedBy manifests itself revelation r h
+  obtain ⟨s,c⟩ := h
+  have m := itself r s c
+  exact ⟨s,c,m,revelation r s m⟩
+
+/-- §§565–566, 571, GW 20, 551, 553–554. The domain consists of moments in the same mediation of
+spirit with itself. The second and third premises distinguish retaining an articulation from
+grasping its inner connection. -/
+theorem successionInRepresentationAndConnectionInThought :
+    ∀ (M W : Type) (inRepresentation inThought : M → W → Prop) (successive : M → M → W → Prop)
+      (knownConnected : M → M → W → Prop), (∀ (a b : M) (w : W), (successive a b w) →
+      (inRepresentation a w) ∧ (inRepresentation b w)) → (∀ (a : M) (w : W), (inRepresentation a
+      w) → (inThought a w)) → (∀ (a b : M) (w : W), (inThought a w) → (inThought b w) →
+      (knownConnected a b w)) → (∀ (a b : M) (w : W), (successive a b w) → (inThought a w) ∧
+      (inThought b w) ∧ (knownConnected a b w)) := by
+  intro M W inRepresentation inThought successive knownConnected appears retained connection a b w h
+  obtain ⟨x,y⟩ := appears a b w h
+  have first := retained a w x
+  have second := retained b w y
+  exact ⟨first,second,connection a b w first second⟩
+
+/-- §§554–555, 573, GW 20, 542–543, 556–557. The finitude concerns the form of expression. The
+remark goes on to describe how spirit holds fast to its speculative content even at the cost of
+inconsistency with those categories. -/
+theorem theWitnessOfSpiritInHumanUnderstanding :
+    ∀ (C F : Type) (witnessed articulated : C → Prop) (uses : C → F → Prop) (ordinaryUnderstanding
+      finite : F → Prop), (∀ (c : C), (witnessed c) → (articulated c) → (∃ (f : F), (uses c f) ∧
+      (ordinaryUnderstanding f))) → (∀ (f : F), (ordinaryUnderstanding f) → (finite f)) → (∀ (c :
+      C), (witnessed c) → (articulated c) → (∃ (f : F), (uses c f) ∧ (finite f))) := by
+  intro C F witnessed articulated uses ordinaryUnderstanding finite first limit c h a
+  obtain ⟨f,u,o⟩ := first c h a
+  exact ⟨f,u,limit f o⟩
+
+/-- §§570–571, GW 20, 553–554. The predicates concern interpretations of the result in the
+remark on irony. The decisive premise identifies mastery over an arbitrarily chosen content with
+arbitrariness of thinking. -/
+theorem objectivityInTheResultOfMediation :
+    ∀ (K : Type) (result knowsUnfolding merelyFormal disposableContent arbitrary freeThinking : K
+      → Prop), (∀ (k : K), (result k) → ¬knowsUnfolding k → (merelyFormal k)) → (∀ (k : K),
+      (merelyFormal k) → (disposableContent k)) → (∀ (k : K), (disposableContent k) → (arbitrary
+      k)) → (∀ (k : K), (freeThinking k) → ¬arbitrary k) → (∀ (k : K), (result k) →
+      ¬knowsUnfolding k → (arbitrary k) ∧ ¬freeThinking k) := by
+  intro K result knowsUnfolding merelyFormal disposableContent arbitrary freeThinking vacuous controls caprice free k h lacks
+  have a := caprice k (controls k (vacuous k h lacks))
+  exact ⟨a,fun f => free k f a⟩
+
+/-- §§572–573, GW 20, 554–557. This is a reading of the scope of the qualification in §573.
+Further content refers only to what lies beyond religion in these fields. The distinct forms of
+knowing the shared content remain to be explained. -/
+theorem philosophicalContentBeyondTheReligiousSphere :
+    ∀ (C : Type) (philosophical religious furtherNature furtherFiniteSpirit : C → Prop), (∀ (c :
+      C), (religious c) → (philosophical c)) → (∀ (c : C), (philosophical c) → (religious c) ∨
+      (furtherNature c) ∨ (furtherFiniteSpirit c)) → (∀ (c : C), ((furtherNature c) ∨
+      (furtherFiniteSpirit c)) → (philosophical c) ∧ ¬religious c) → (∀ (c : C), ((philosophical
+      c) ∧ ¬religious c ↔ (furtherNature c) ∨ (furtherFiniteSpirit c)) ∧ ((religious c) ↔
+      (philosophical c) ∧ ¬furtherNature c ∧ ¬furtherFiniteSpirit c)) := by
+  intro C philosophical religious furtherNature furtherFiniteSpirit shared range extra c
+  constructor
+  · constructor
+    · rintro ⟨h,no⟩
+      exact (range c h).elim (fun r => False.elim (no r)) id
+    · exact extra c
+  · constructor
+    · exact fun r => ⟨shared c r,fun n => (extra c (.inl n)).2 r,fun s => (extra c (.inr s)).2 r⟩
+    · rintro ⟨h,n,s⟩
+      rcases range c h with r | m | f
+      · exact r
+      · exact False.elim (n m)
+      · exact False.elim (s f)
+
+/-- §573, GW 20, 559–560. The fourth and fifth premises spell out Hegel's construal of the
+comparison with the sun in his quotation from the tenth lesson of the Bhagavad Gita. The next
+clause separately names the moon. -/
+theorem theSunAmongTheHeavenlyBodies :
+    ∀ (X : Type) (heavenlyBody singledOut namedInThisComparison : X → Prop) (sun : X),
+      (heavenlyBody sun) → (singledOut sun) → (∃ (x : X), (heavenlyBody x) ∧ x ≠ sun) → (∀ (x :
+      X), (heavenlyBody x) → (singledOut x) → x = sun) → (∀ (x : X), (heavenlyBody x) →
+      ((namedInThisComparison x) ↔ (singledOut x))) → (namedInThisComparison sun) ∧ (∃ (x : X),
+      (heavenlyBody x) ∧ ¬namedInThisComparison x) ∧ ¬(∀ (x : X), (heavenlyBody x) →
+      (namedInThisComparison x)) := by
+  intro X heavenlyBody singledOut namedInThisComparison sun body selected another sole name
+  obtain ⟨x,other,diff⟩ := another
+  have notNamed : ¬namedInThisComparison x := fun h => diff (sole x other ((name x other).mp h))
+  exact ⟨(name sun body).mpr selected,⟨x,other,notNamed⟩,fun all => notNamed (all x other)⟩
+
+/-- §573, GW 20, 560–562. The distinction between the whole and the empirical multiplicity is
+Hegel's interpretation of the passage he quotes from the seventh chapter of the Bhagavad Gita.
+Dependence alone would leave out his premise about accidents. -/
+theorem theOneAndTheManyInTheImageOfPearls :
+    ∀ (X : Type) (finite accidental substantial divine : X → Prop) (dependsOn : X → X → Prop) (one
+      : X), (divine one) → (∀ (x : X), (divine x) → (substantial x)) → (∀ (x : X), (finite x) →
+      (accidental x) ∧ (dependsOn x one)) → (∀ (x : X), (accidental x) → ¬substantial x) → (∀ (x :
+      X), (finite x) → (dependsOn x one) ∧ x ≠ one ∧ ¬divine x) := by
+  intro X finite accidental substantial divine dependsOn one god substance many accident x h
+  obtain ⟨a,d⟩ := many x h
+  have no : ¬divine x := fun own => accident x a (substance x own)
+  exact ⟨d,fun e => no (e.symm ▸ god),no⟩
+
+/-- §§575–577, GW 20, 569–571. In §577 the two appearances are identified by the explicit
+reference to §§575 and 576. The same spirit and nature that stand at the two extremes here serve
+as middle terms in the two preceding syllogisms. The last premise states how Hegel reads the
+Idea’s self-division. -/
+theorem theTwoManifestationsOfSelfKnowingReason :
+    ∀ (R S N F : Type) (selfKnowing : R → Prop) (middleOfThird : R → S → N → Prop)
+      (spiritPresupposed subjectiveActivity : R → S → Prop) (natureAsExtreme objectiveProcess : R
+      → N → Prop) (natureMediates : F → N → Prop) (spiritMediates : F → S → Prop) (dividesInto : R
+      → F → F → Prop) (manifestationOf : F → R → Prop), (∀ (r : R), (selfKnowing r) → (∃ (s : S)
+      (n : N), (middleOfThird r s n))) → (∀ (r : R) (s : S) (n : N), (middleOfThird r s n) →
+      (spiritPresupposed r s) ∧ (natureAsExtreme r n)) → (∀ (r : R) (s : S) (n : N),
+      (spiritPresupposed r s) → (natureAsExtreme r n) → (subjectiveActivity r s) ∧
+      (objectiveProcess r n) ∧ (∃ (f g : F), (natureMediates f n) ∧ (spiritMediates g s) ∧
+      (dividesInto r f g))) → (∀ (r : R) (f g : F), (dividesInto r f g) → (manifestationOf f r) ∧
+      (manifestationOf g r)) → (∀ (r : R), (selfKnowing r) → (∃ (s : S) (n : N) (f g : F),
+      (middleOfThird r s n) ∧ (spiritPresupposed r s) ∧ (subjectiveActivity r s) ∧
+      (natureAsExtreme r n) ∧ (objectiveProcess r n) ∧ (natureMediates f n) ∧ (spiritMediates g s)
+      ∧ (dividesInto r f g) ∧ (manifestationOf f r) ∧ (manifestationOf g r))) := by
+  intro R S N F selfKnowing middleOfThird spiritPresupposed subjectiveActivity natureAsExtreme objectiveProcess natureMediates spiritMediates dividesInto manifestationOf middle roles division manifests r h
+  obtain ⟨s,n,m⟩ := middle r h
+  obtain ⟨p,e⟩ := roles r s n m
+  obtain ⟨subjective,objective,f,g,first,second,d⟩ := division r s n p e
+  obtain ⟨one,two⟩ := manifests r f g d
+  exact ⟨s,n,f,g,m,p,subjective,e,objective,first,second,d,one,two⟩
+
+/-- §§236–237, 243, 574, 577, GW 20, 228–229, 231, 569–571. The appeal to method is a reading of
+§577 in light of §§237 and 243. The two premises that support the identity of the movement are
+stated explicitly. The result concerns the self-thinking Idea of §§236 and 574. -/
+theorem theMovementOfTheConceptAsKnowing :
+    ∀ (I M : Type) (selfKnowingIdea : I → Prop) (movementOfContent immanentMethod
+      activityOfKnowing : M → I → Prop), (∀ (i : I), (selfKnowingIdea i) → (∃ (m : M),
+      (movementOfContent m i))) → (∀ (m : M) (i : I), (selfKnowingIdea i) → (movementOfContent m
+      i) → (immanentMethod m i)) → (∀ (m : M) (i : I), (selfKnowingIdea i) → (immanentMethod m i)
+      → (activityOfKnowing m i)) → (∀ (i : I), (selfKnowingIdea i) → (∃ (m : M),
+      (movementOfContent m i) ∧ (immanentMethod m i) ∧ (activityOfKnowing m i))) := by
+  intro I M selfKnowingIdea movementOfContent immanentMethod activityOfKnowing develops method knows i h
+  obtain ⟨m,d⟩ := develops i h
+  have f := method m i h d
+  exact ⟨m,d,f,knows m i h f⟩
+
+/-- §§267, 270, GW 20, 264, 268, 274–275. All ratios are compared by cross products. The
+identification of A over T squared as a measure of gravity follows the argument in §270. This
+rearrangement concerns orbital parameters and does not establish a law for the instantaneous
+radius along an ellipse. -/
+theorem keplersRatioAndTheInverseSquare :
+    ∀ (a b t u : Nat), 0 < a → 0 < b → 0 < t → 0 < u → a * a * a * (u * u) = b * b * b * (t * t) →
+      (a * (u * u)) * (a * a) = (b * (t * t)) * (b * b) ∧ (a < b → b * (t * t) < a * (u * u)) ∧ (b
+      < a → a * (u * u) < b * (t * t)) := by
+  intro a b t u ha hb ht hu law
+  have comparison : a * (u*u) * (a*a) = b * (t*t) * (b*b) := by
+    calc
+      _ = a*a*a*(u*u) := by ac_rfl
+      _ = b*b*b*(t*t) := law
+      _ = _ := by ac_rfl
+  have reverse : ∀ x y v w : Nat, 0 < y → 0 < v → x * (w*w) * (x*x) = y * (v*v) * (y*y) → x < y → y*(v*v) < x*(w*w) := by
+    intro x y v w py pv cmp lt
+    have squares : x*x < y*y := Nat.mul_lt_mul_of_lt_of_le lt (Nat.le_of_lt lt) py
+    have pos := Nat.mul_pos py (Nat.mul_pos pv pv)
+    have grows := Nat.mul_lt_mul_of_pos_left squares pos
+    rw [← cmp] at grows
+    exact Nat.lt_of_mul_lt_mul_right grows
+  exact ⟨comparison,reverse a b t u hb ht comparison,reverse b a u t ha hu comparison.symm⟩
 
 end PhilosophyLean.HegelEncyclopedia.ThroughTheSystem
 
@@ -7601,83 +8036,120 @@ end PhilosophyLean.HegelLogic.Mediation
 
 namespace PhilosophyLean.HegelEncyclopedia.Essence
 
-open HegelLogic.RealMeasure
-variable {X Y Z : Type}
+/-- §§112–114, GW 20, 143–145. The other is taken as posited and mediated within reflection. The
+scope of the third premise is the determinations in this sphere. The remark contrasts their
+immanent negativity with the result of external abstraction. -/
+theorem relationToSelfThroughAMediatedOther :
+    ∀ (X : Type) (essence selfRelated posited mediated : X → Prop) (relatedTo : X → X → Prop), (∀
+      (x : X), (essence x) → (selfRelated x)) → (∀ (x : X), (essence x) → (selfRelated x) → (∃ (y
+      : X), (relatedTo x y) ∧ (posited y))) → (∀ (y : X), (posited y) → (mediated y)) → (∀ (x :
+      X), (essence x) → (selfRelated x) ∧ (∃ (y : X), (relatedTo x y) ∧ (mediated y))) ∧ (∀ (x :
+      X), (∀ (y : X), (relatedTo x y) → ¬mediated y) → ¬essence x) := by
+  intro X essence selfRelated posited mediated relatedTo self through other
+  have reflected : ∀ x, essence x → selfRelated x ∧ ∃ y, relatedTo x y ∧ mediated y := by
+    intro x e
+    have s := self x e
+    obtain ⟨y,r,p⟩ := through x e s
+    exact ⟨s,y,r,other y p⟩
+  refine ⟨reflected,?_⟩
+  intro x removed e
+  obtain ⟨y,r,m⟩ := (reflected x e).2
+  exact removed y r m
 
-/- §§112–115. Re-use the 1812/13 exclusion test only as a model.
-Removing every predicate cannot preserve a nonempty original content. -/
-theorem residual (r : X → Y → Prop) (p : X → Prop) {a : X} (h : p a) :
-    back r p ≠ (fun _ => False) ∧
-    (∀ x, back r (back r p) x ↔ back r p x) := by
-  obtain ⟨keep,_,stable⟩ := mediatedResult r p
-  exact ⟨fun e => show False from (congrFun e a).mp (keep a h), stable⟩
+/-- §§116–118, GW 20, 147–149. The universal attribution is the claim whose meaning Hegel
+examines. The second premise follows his move from the thing's own determinacy to determinate
+difference in his reading of Leibniz. -/
+theorem comparisonAndDeterminateDifference :
+    ∀ (X : Type) (merelyCompared belongsToThing determinateDifference : X → Prop), (∀ (x : X),
+      (merelyCompared x) → ¬belongsToThing x) → (∀ (x : X), (belongsToThing x) →
+      (determinateDifference x)) → (∀ (x : X), (belongsToThing x)) → (∀ (x : X),
+      (determinateDifference x) ∧ ¬merelyCompared x) := by
+  intro X merelyCompared belongsToThing determinateDifference external own universal x
+  exact ⟨own x (universal x),fun c => external x c (universal x)⟩
 
-/- §§115–118. A restricted family can lose a distinction. The converse
-needs a separating predicate for each distinct pair. -/
-theorem comparing (p : Y → X → Prop) :
-    (∀ a b, (∀ y, p y a ↔ p y b) → a = b) ↔
-    ∀ a b, a ≠ b → ∃ y, ¬ (p y a ↔ p y b) := by
+/-- §119, GW 20, 149–151. Signed addition and taking the magnitude give different operations.
+The common six miles in the text is the distance retained in either direction, not the distance
+obtained by adding the two routes. -/
+theorem sixMilesWithEitherDirection :
+    ∀ (west east : Int), west = 6 → east = - 6 → west ≠ east ∧ west + east = 0 ∧ (Int.natAbs west)
+      = 6 ∧ (Int.natAbs east) = 6 := by
+  rintro _ _ rfl rfl
+  decide
+
+/-- §§121–122, GW 20, 152–153. The first premise takes good in Hegel’s expressly abstract sense.
+His example with the will specifies a way a reason can become effective. The uptake of the
+reason has to be given separately. -/
+theorem aGroundBecomingAnActiveMotive :
+    ∀ (R W : Type) (affirmative goodReason activeMotive cause effective : R → Prop) (takesUp : W →
+      R → Prop), (∀ (r : R), (affirmative r) → (goodReason r)) → (∀ (w : W) (r : R), (goodReason
+      r) → (takesUp w r) → (activeMotive r)) → (∀ (r : R), (activeMotive r) → (cause r)) → (∀ (r :
+      R), (cause r) → (effective r)) → (∀ (r : R), (affirmative r) → (goodReason r) ∧ (∀ (w : W),
+      (takesUp w r) → (activeMotive r) ∧ (cause r) ∧ (effective r))) := by
+  intro R W affirmative goodReason activeMotive cause effective takesUp good adopted acts result r a
+  have reason := good r a
+  refine ⟨reason,?_⟩
+  intro w uptake
+  have motive := adopted w r reason uptake
+  have productive := acts r motive
+  exact ⟨motive,productive,result r productive⟩
+
+/-- §§123–130, GW 20, 153–157. The transition to appearance is an explicit premise from §130.
+The two descriptions of the matter mark the shift of the ground of subsistence between §§125 and
+127, brought together in §130. -/
+theorem theThingAndTheIndependenceOfItsMatters :
+    ∀ (T M : Type) (thing appearance : T → Prop) (constitutes independentMatter reducedToProperty
+      : M → T → Prop), (∀ (t : T), (thing t) → (∃ (m : M), (constitutes m t))) → (∀ (m : M) (t :
+      T), (constitutes m t) → (independentMatter m t)) → (∀ (m : M) (t : T), (thing t) →
+      (constitutes m t) → (reducedToProperty m t)) → (∀ (t : T) (m : M), (independentMatter m t) →
+      (reducedToProperty m t) → (appearance t)) → (∀ (t : T), (thing t) → (∃ (m : M),
+      (independentMatter m t) ∧ (reducedToProperty m t)) ∧ (appearance t)) := by
+  intro T M thing appearance constitutes independentMatter reducedToProperty constituted independent unity transition t h
+  obtain ⟨m,part⟩ := constituted t h
+  have a := independent m t part
+  have b := unity m t h part
+  exact ⟨⟨m,a,b⟩,transition t m a b⟩
+
+/-- §§131–132, GW 20, 157–158. The two applications expose the reason for the continuation of
+mediation. Section 132 also collects this mediation into the unity of a world of appearance. -/
+theorem appearanceHasItsGroundInAnotherAppearance :
+    ∀ (X : Type) (appearance determinationOfForm : X → Prop) (groundOf : X → X → Prop), (∀ (x :
+      X), (appearance x) → (∃ (y : X), (groundOf y x) ∧ (determinationOfForm y))) → (∀ (x y : X),
+      (appearance x) → (groundOf y x) → (determinationOfForm y) → (appearance y)) → (∀ (x : X),
+      (appearance x) → (∃ (y z : X), (groundOf y x) ∧ (appearance y) ∧ (groundOf z y) ∧
+      (appearance z))) ∧ ¬(∃ (x : X), (appearance x) ∧ (∀ (y : X), (groundOf y x) → ¬appearance
+      y)) := by
+  intro X appearance determinationOfForm groundOf ground appears
+  have again : ∀ x, appearance x → ∃ y, groundOf y x ∧ appearance y := by
+    intro x h
+    obtain ⟨y,g,f⟩ := ground x h
+    exact ⟨y,g,appears x y h g f⟩
   constructor
-  · intro h a b ne
-    apply Classical.byContradiction
-    intro missing
-    exact ne (h a b (fun y => Classical.byContradiction (fun bad => missing ⟨y,bad⟩)))
-  · intro h a b same
-    apply Classical.byContradiction
-    intro ne
-    obtain ⟨y,bad⟩ := h a b ne
-    exact bad (same y)
+  · intro x h
+    obtain ⟨y,g,a⟩ := again x h
+    obtain ⟨z,f,b⟩ := again y a
+    exact ⟨y,z,g,a,f,b⟩
+  · rintro ⟨x,h,apart⟩
+    obtain ⟨y,g,a⟩ := again x h
+    exact apart y g a
 
-/- §§119–120. Exclusive at each place, mutually dependent across places. -/
-def reverse (x : Nat × Bool) := (x.1, !x.2)
-
-theorem sixMiles (x : Nat × Bool) :
-    reverse x ≠ x ∧ reverse (reverse x) = x ∧
-    (reverse x).1 = x.1 ∧
-    ¬ ∃ assign : Nat → Bool, ∀ y : Nat × Bool, assign y.1 = y.2 := by
-  obtain ⟨n,b⟩ := x
-  refine ⟨?_,?_,rfl,?_⟩
-  · simp [reverse]
-  · simp [reverse]
-  · rintro ⟨f,h⟩
-    have e : true = false := (h (6,true)).symm.trans (h (6,false))
-    cases e
-
-/- §§121–123. Endorsement of a reason is a separate operation. -/
-theorem groundsAndWill (good : X → Prop) {x : X} (hx : good x) :
-    ∃ take leave : X → Prop, (∀ y, take y → good y) ∧
-      (∀ y, leave y → good y) ∧ take x ∧ ¬ leave x :=
-  ⟨(· = x),fun _ => False, fun _ e => e.symm ▸ hx, fun _ h => False.elim h,rfl,id⟩
-
-/- §§124–130. Rows (things) and columns (properties) of the same relation.
-A list of which columns are nonempty does not recover their incidence. -/
-theorem carriers :
-    ∃ r s : Bool → Bool → Prop,
-      (∀ p, (∃ x, r x p) ∧ (∃ x, s x p)) ∧
-      (∀ x, (∃ p, r x p) ∧ (∃ p, s x p)) ∧
-      (∀ x p, r x p ↔ ¬ s x p) :=
-  ⟨(· = ·),(· ≠ ·),by decide⟩
-
-/- §§131–133. Arbitrarily long mediation need not multiply bearers. -/
-def iterateOther (f : X → X) (x : X) : Nat → X
-  | 0 => x
-  | n+1 => f (iterateOther f x n)
-
-theorem noLast (x : Nat × Bool) (n : Nat) :
-    iterateOther reverse x (n+1) ≠ iterateOther reverse x n ∧
-    iterateOther reverse x (n+2) = iterateOther reverse x n := by
-  have h := sixMiles (iterateOther reverse x n)
-  exact ⟨h.1,h.2.1⟩
-
-/- §§133–135. Holding the internal arrangement fixed, ignore variation
-in the external presentation exactly for readings invariant under it. -/
-theorem doubleForm (style : Y) (v : X × Y → Z) :
-    (∃ read : X → Z, ∀ x y, v (x,y) = read x) ↔
-      ∀ x y z, v (x,y) = v (x,z) := by
-  constructor
-  · rintro ⟨_,h⟩ x y z
-    exact (h x y).trans (h x z).symm
-  · exact fun h => ⟨fun x => v (x,style),fun x y => h x y style⟩
+/-- §§133–134, GW 20, 158–159. The two quantifiers represent the two determinations of form in
+§133. They impose no requirement that two independently existing forms be attached to the
+content. -/
+theorem theFormThatConstitutesContent :
+    ∀ (C F : Type) (content : C → Prop) (reflectedForm internalTo externalTo : F → C → Prop), (∀
+      (c : C), (content c) → (∃ (f : F), (reflectedForm f c))) → (∀ (f : F) (c : C),
+      (reflectedForm f c) → (internalTo f c)) → (∀ (c : C), (content c) → (∃ (f : F), (externalTo
+      f c))) → (∀ (c : C), (content c) → (∃ (f : F), (internalTo f c) ∧ (reflectedForm f c)) ∧ (∃
+      (g : F), (externalTo g c))) ∧ ¬(∃ (c : C), (content c) ∧ (∀ (f : F), ¬internalTo f c)) := by
+  intro C F content reflectedForm internalTo externalTo reflected inside outside
+  have inner : ∀ c, content c → ∃ f, internalTo f c ∧ reflectedForm f c := by
+    intro c h
+    obtain ⟨f,r⟩ := reflected c h
+    exact ⟨f,inside f c r,r⟩
+  refine ⟨fun c h => ⟨inner c h,outside c h⟩,?_⟩
+  rintro ⟨c,h,none⟩
+  obtain ⟨f,i,_⟩ := inner c h
+  exact none f i
 
 end PhilosophyLean.HegelEncyclopedia.Essence
 

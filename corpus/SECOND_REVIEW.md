@@ -771,6 +771,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B34　原样　一致**　两项均为目的，每一项可由行动或世界满足。各行动可分别找到世界，且不存在一个世界适配所有行动。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(E, W, V : 𝒰) (ourGood : E → Prop) (inHarmonyWith, stateConforms : W → E → Prop) (eventIn : V → W → Prop) (eventConforms : V → E → Prop) . (∀(w : W) (e : E) . ourGood(e) ⟶ (inHarmonyWith(w,e) ↔ stateConforms(w,e) ∧ (∀(v : V) . eventIn(v,w) ⟶ eventConforms(v,e)))) ⟶ (∀(w : W) (e : E) . ourGood(e) ⟶ inHarmonyWith(w,e) ⟶ stateConforms(w,e) ∧ ¬(∃(v : V) . eventIn(v,w) ∧ ¬eventConforms(v,e)))
+~~~
+
+**现行回译**　若善限于我们的道德上的善，这里的和谐意指世界状况和其中发生的事都同这善相符，那么在这样的和谐中，世界状况符合这善，也没有一件发生在其中的事同这善不符。
+
 ### Read.Hegel.divided
 
 [对读与证明](systems/parallel/Hegel.md#divided)
@@ -1301,6 +1309,14 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B82　原样　一致**　指定信息容许 p 而当前信息排除 p，FAK 在给定世界只查指定信息，故任意外层信息下均真，当前直接判可能却不真。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(W : 𝒰) (blofeld : W → W → Prop) (leiter, london, zurich : W → Prop) (w : W) . might(blofeld(w), zurich) ⟶ allAt(leiter, london) ⟶ (∀(v : W) . london(v) ⟶ ¬zurich(v)) ⟶ (∀(i : W → Prop) . fak(blofeld, possibleAt(fact(zurich)), i, w)) ∧ ¬possibleAt(fact(zurich), leiter, w) ∧ (∃(v : W) . blofeld(w, v) ∧ ¬leiter(v))
+~~~
+
+**现行回译**　据布洛菲尔德所知，邦德可能在苏黎世。莱特知道邦德在伦敦，两地又不可能同在。于是明说「据布洛菲尔德所知，邦德可能在苏黎世」，无论外层取谁的信息都真。直接用莱特的信息说可能在苏黎世却不真。至少有一种布洛菲尔德没排除的可能已被莱特排除。
+
 ### 3574
 
 [对读与证明](notes/entries/12-MacFarlane.md#3574)
@@ -1314,6 +1330,8 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 **A78　原样　一致**　now 只看发言时刻，noy 只看评估时刻。同一句在两次评估中一真一假，已直接给出 varies 的见证。
 
 **B81　原样　一致**　now 固定发话时刻，noy 随评价时刻。在同一次发话上前真后假，已经给出 varies 所需的两个评价。
+
+**现行回译**　吉姆在前一刻饿，后一刻不饿。前一刻说的 now 句何时评都真，noy 句在前一刻评为真，后一刻评便不真。
 
 ### Read.MacFarlane.richard
 

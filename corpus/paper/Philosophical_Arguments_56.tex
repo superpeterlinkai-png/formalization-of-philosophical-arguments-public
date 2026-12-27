@@ -243,7 +243,7 @@ The construction sets $G(0,g)\leftrightarrow g=u_0$, $G(1,g)\leftrightarrow g=u_
 The counterexample tests whether compatibility alone identifies a ground. It leaves the proposed supersensible substrate an open possibility.
 
 \work{Hegel}{Phenomenology of Spirit}
-Each self-consciousness sees the other doing what it does itself. Each also does what it demands of the other (GW 9, 110). This double action matters for the word \emph{als} in Hegel’s description of the two recognizing one another as mutually recognizing. How much of that description survives if a record lists only who acts toward whom?
+Each self-consciousness sees the other doing what it does itself. Each also does what it demands of the other (GW 9, 110). This double action matters for the word \emph{als} in Hegel’s description of the two recognizing one another as mutually recognizing. The directed relation in cases 13–14 records each party's action toward the other. The further clause about seeing has a separate representation in the supplement.
 
 \claim{13}{Where mutual recognition lies within recognition}{IV.A, GW 9, 109–114.}
 Write down the directed acts and select some of them. Require the selection to include the reverse of each selected act. Every selected pair then belongs to the symmetric part of the record. This calculation keeps track of the two directions of action.
@@ -260,7 +260,7 @@ $A$ is the domain of agents. $R(x,y)$ means that $x$ recognizes $y$. The relatio
 \begin{proof}
 For arbitrary $a$ and $b$ satisfying $D(a,b)$, inclusion of $D$ in $R$ gives $R(a,b)$. Symmetry gives $D(b,a)$. A second application of inclusion, with $x=b$ and $y=a$, yields $R(b,a)$. The conjunction of the two directions gives $M(a,b)$. Discharging $D(a,b)$ and generalizing over $a$ and $b$ establishes the claim.
 \end{proof}
-The symmetric part itself meets both conditions by projection and exchange of the conjuncts. The formula displayed here proves the inclusion of every other such selection. What can each party see? If I can tell what I have done, the cases I still need to distinguish from this exchange are the ones in which I do it and receive no response. The test in \texttt{responseAtIssue} in \texttt{RevisitHegel.lean} gives this criterion relative to what I can observe. How my act depends on the other’s act remains open.
+The symmetric part itself meets both conditions by projection and exchange of the conjuncts. The formula displayed here proves the inclusion of every other such selection. Paragraph 182 also specifies what each party sees the other doing. Given that a participant can distinguish the actions they perform, identifying a response requires distinguishing the exchange from occasions of acting without a response. The test in \texttt{responseAtIssue} in \texttt{RevisitHegel.lean} expresses this condition in terms of the participant's observations. Hegel also requires each to act only insofar as the other does the same (GW 9, 110).
 
 \claim{14}{The roles in one-sided recognition}{IV.A, GW 9, 110–114.}
 On introducing the unequal appearance of recognition, Hegel assigns recognizing to one extreme and being recognized to the other. He returns to the division in the account of lordship. The lord fails to do to himself what he does to the servant, and the servant fails to do to the lord what he does to himself (GW 9, 110, 113). We retain one consequence of this account as a premise and test what happens to it when a record keeps just the names.
@@ -280,7 +280,7 @@ Given $R(a,b)$ and $\neg R(b,a)$, mutual recognition would give $R(b,a)$ by conj
 The unordered record gives the same answer on reversal. To understand why the roles become unequal we would have to follow the servant’s work on the thing and the lord’s enjoyment of it. The order of the names alone supplies none of that history.
 
 \claim{15}{How a struggle to the death defeats recognition}{IV.A, GW 9, 112.}
-Both risk their lives to demonstrate independence from life. Hegel asks for whom the certainty reached by death could hold. The exchange in which each would receive itself back through the other has broken down (GW 9, 111–112). One condition of that exchange can be tested at a particular time. The other must still be able to act.
+Both risk their lives to demonstrate their independence from life. Hegel says that death has established the certainty that both risked their lives, but those who underwent the struggle have lost that very certainty. The exchange in which each would receive itself back through the other has broken down (GW 9, 111–112). One condition of that exchange can be tested at a particular time. The other must still be able to act.
 
 Agents form the domain $A$. $L(x)$ says that $x$ is alive. $R(x,y)$ says that $x$ is recognizing $y$. Both predicates are evaluated at the same time.
 
@@ -296,56 +296,67 @@ By hypothesis, the agent performing an act of recognition must be alive. For arb
 The time restriction matters. An earlier act can still be reported after the agent has died (\texttt{pastAndPresent} in \texttt{RevisitHegel.lean}). The premise leaves open both the outcome of taking the risk and what the two would accomplish by surviving.
 
 \work{Hegel}{Encyclopedia of the Philosophical Sciences}
-What has changed when the science returns to its beginning? In §574 logical universality has been vindicated in concrete content. Nature mediates the first syllogism in §575. The second takes the standpoint of Spirit, which presupposes Nature (§576). In §577 self-knowing reason is the middle and has the two appearances as its manifestations. To measure the cost of a particular interpretation we place self-knowing reason in the logical position and use the same three maps throughout.
+In §17 Hegel describes the act of taking thought itself as the object of thought. For someone resolving to philosophize, this is a beginning. Within the science itself the standpoint first taken up has to become its last result. In §574 Hegel returns to the logical, now as the universality which has shown itself in concrete content. The form in which the beginning is apprehended has changed.
 
-\claim{16}{When one return entails all three}{§§574–577, the three middle terms.}
-Suppose the return in §574 requires recovery of each selected determination. A circuit beginning in Logic tests that requirement on the logical domain. A circuit beginning in Nature can recover a determination of Nature only if the map from Logic reaches it. The same issue arises for the map from Nature to Spirit. Given the first return, those two coverage conditions suffice.
-
-$A$, $B$ and $C$ contain selected determinations of Logic, Nature and Spirit. The maps are $f\colon A\to B$, $g\colon B\to C$ and $h\colon C\to A$. The expression $hgf$ stands for $h\circ g\circ f$, read from right to left, and $\mathrm{id}(X)$ denotes the identity on $X$.
+\claim{16}{The standpoint first adopted and finally attained}{§§17, 574, GW 20, 59, 569.}
+The word \emph{Standpunkt} in §17 ties the two occurrences together. We take the account of the logical in §574 to specify how the requirement in §17 has been fulfilled. Let $O(p)$ say that $p$ is the standpoint taken at the opening of philosophy, $I(p)$ that it initially appears immediate, $L(p)$ that it becomes the final result of science, and $V(p,c)$ that its universality has been confirmed in concrete content $c$. The first premise records the course required in §17, the second our reading of §574.
 
 \begin{equation}
 \begin{aligned}
-&\forall f\,\forall g\,\forall h\,\Bigl[\bigl(hgf=\mathrm{id}(A)\land fhg=\mathrm{id}(B)\land gfh=\mathrm{id}(C)\bigr) \\
-&\hspace{3.15em}{}\leftrightarrow \bigl(hgf=\mathrm{id}(A)\land \bigl(\forall b\in B\,\exists a\in A\,f(a)=b\bigr) \\
-&\hspace{5.67em}{}\land \bigl(\forall c\in C\,\exists b\in B\,g(b)=c\bigr)\bigr)\Bigr]
+& \bigl(\forall p\, [O(p)\to (I(p)\land L(p))]\bigr)\\
+& {}\land\bigl(\forall p\,[(O(p)\land L(p))\to \exists c\,V(p,c)]\bigr)\\
+& \quad\to\forall p\,[O(p)\to\exists c\,(I(p)\land L(p)\land V(p,c))].
 \end{aligned}
 \end{equation}
 \begin{proof}
-Given all three returns, for every $b$ the equation $f(h(g(b)))=b$ gives a preimage $a=h(g(b))$ under $f$. For every $c$, the equation $g(f(h(c)))=c$ gives a preimage $b=f(h(c))$ under $g$. The first identity, $hgf=\mathrm{id}(A)$, completes the forward implication. Conversely, for each $b$ there is an $a$ with $f(a)=b$. Applying $f$ to $h(g(f(a)))=a$ gives $f(h(g(b)))=b$. For each $c$ there is a $b$ with $g(b)=c$. Applying $g$ to the identity just proved at $b$ yields $g(f(h(c)))=c$.
+Fix an opening standpoint $p$. The first premise gives $I(p)$ and $L(p)$. Apply the second premise to this same $p$ with $O(p)$ and $L(p)$, obtaining a witness $c$. Retain that witness together with the first two judgments.
 \end{proof}
-The change of standpoint in §576 could change how the mediation itself works. The use of the same maps each time deliberately holds that question open.
+The reference to one standpoint permits the initial immediacy and the achieved universality to be stated of it at the two stages. The connection drawn between the passages is what supplies the witness for the latter judgment.
 
-\claim{17}{A complete circuit can miss a determination of Nature}{§§15, 189, 574–577, testing the circle.}
-In §15 each part forms a circle in its own element and also opens a further sphere. §189 asks how each term comes to mediate the others. Here is a limitation of testing a circuit only at its logical starting points. Let two presentations in Nature correspond to a single determination in Logic and a single determination in Spirit. An initial choice of one presentation is invisible to a test confined to Logic.
+\claim{17}{The circle of mutually presupposing mediations}{§§183, 185–189, GW 20, 193–198.}
+In the first figure, the singular ($E$) is connected with the universal ($A$) through the particular ($B$). The two connections used as premises are still immediate within that figure. In §185 a fresh syllogism for each premise leaves four further premises awaiting mediation. In §189 Hegel locates the mediation of each premise in another figure. Let $P(f)$ and $Q(f)$ denote the two premise links of $f$, and $M(f)$ the link between its extremes. Each link names the pair of determinations joined, leaving the direction of predication aside.
+\[
+\begin{array}{c|ccc}
+ f&P(f)&Q(f)&M(f)\\ \hline
+ EBA&EB&BA&EA\\
+ AEB&EA&EB&BA\\
+ BAE&BA&EA&EB
+\end{array}
+\]
+Let $D$ collect figures used to supply these mediations. The second premise asks that both links of every figure in $D$ receive their mediation within the collection.
+\begin{equation}
+\begin{aligned}
+& (\exists f\,D(f))\ \land\ \forall f\,\bigl[D(f)\to
+   \exists g\,\exists h\,\bigl(D(g)\land D(h)\\
+& \qquad {}\land M(g)=P(f)\land M(h)=Q(f)\bigr)\bigr]\\
+& \quad\to\forall j\,D(j).
+\end{aligned}
+\end{equation}
+\begin{proof}
+Choose $f$ in $D$ and witnesses $g,h$ supplying both mediations. Take any $j$. If $j=f$, it already belongs to $D$. Otherwise the table gives $M(j)=P(f)$ or $M(j)=Q(f)$. Each entry in the last column occurs once. In the first case $j=g$ and in the second $j=h$. Hence $D(j)$ in either case.
+\end{proof}
+For $EBA$, in particular, the link $EB$ requires the third figure, and $BA$ requires the second. In turn each of those figures needs both others. Hegel qualifies the resulting completeness of mediation as \emph{an sich}. What has been exhibited so far is the dependence among the forms.
 
-$A=C=\{\star\}$ and $B=\{0,1\}$. The maps are $f\colon A\to B$, $g\colon B\to C$ and $h\colon C\to A$. Composition is read from right to left, and $\mathrm{id}(X)$ denotes the identity on $X$.
+\claim{18}{Nature and spirit across the three syllogisms}{§§575–577, GW 20, 569–571.}
+In §575 nature mediates between the logical and spirit. Mediation appears as a transition and science as a course of necessity. The next paragraph takes spirit's own standpoint. Spirit presupposes nature and joins it to the logical. Science appears as subjective knowing whose end is freedom and which is itself the way of attaining freedom. In §577 self-knowing reason is the middle. Spirit is now the presupposition, the process of the subjective activity of the Idea. Nature is the universal extreme, the process of the Idea as objectively existent in itself.
+
+Write $1,2,3$ for these syllogisms, $n,s,r$ for nature, spirit and self-knowing reason. In syllogism $i$, $M(i,x)$ places $x$ in the middle, $P(i,x)$ makes $x$ the presupposition, and $U(i,x)$ puts $x$ in the position of universal extreme. $A(i,x)$ says that the appearance presented by $i$ is a manifestation of $x$. The reference in §577 to the two appearances in §§575–576 supplies the indices in the last premise.
 
 \begin{equation}
 \begin{aligned}
-&\exists f\,\exists g\,\exists h\,\Bigl[hgf=\mathrm{id}(A) \\
-&\hspace{3.15em}{}\land \neg \bigl(hgf=\mathrm{id}(A)\land fhg=\mathrm{id}(B)\land gfh=\mathrm{id}(C)\bigr)\Bigr]
+& M(1,n)\land M(2,s)\land P(2,n)\land M(3,r)\\
+& {}\land\bigl(\forall z\,[M(3,z)\to
+ (P(3,s)\land U(3,n)\land A(1,z)\land A(2,z))]\bigr)\\
+& \quad\to \exists x\,\exists y\,\exists z\,\bigl(M(1,x)\land P(2,x)\land U(3,x)\\
+& \qquad {}\land M(2,y)\land P(3,y)\land M(3,z)\land A(1,z)\land A(2,z)\bigr).
 \end{aligned}
 \end{equation}
 \begin{proof}
-The maps are defined by $f(\star)=0$, $g(0)=g(1)=\star$ and $h(\star)=\star$. Successive substitution gives $h(g(f(\star)))=\star$. Since $A$ has only one element, this verifies the first return everywhere on $A$. The three identities together would give $f(h(g(1)))=1$. But $f$ takes only the value $0$, which would force $0=1$.
+Apply the final premise to $r$ and $M(3,r)$. Use $n$ for $x$ in the three positions occupied by nature and $s$ for $y$ in the two occupied by spirit. The same witness $r$ supplies both manifestations.
 \end{proof}
-The lost distinction is between the two presentations in Nature. Whether that distinction belongs to the content whose return matters in §574 requires an account of what the concrete development has established.
+Hegel follows this account of the two manifestations with the claim that the movement in which the concept develops itself is also the activity of knowing. The proof records the references back to the two appearances on which that final identification draws. The readings of §§237, 243 and 577 in entry 1104 address the identification itself.
 
-\claim{18}{What pointwise return requires of each transition}{§§15, 574–577, conditions on the content of the system.}
-If Spirit treats two presentations in Nature alike, can the circuit recover both presentations? Requiring it to recover every starting point forces each of the three steps to preserve distinctions and reach the entire next domain.
-
-The maps $f$, $g$ and $h$ run from Logic $A$ to Nature $B$, from $B$ to Spirit $C$, and from $C$ to $A$. Composition is read from right to left. For $u\colon X\to Y$, $J(u)$ means that $u$ is bijective. Every $y$ has a preimage, and $u(x)=u(x')$ entails $x=x'$.
-
-\begin{equation}
-\begin{aligned}
-&\forall f\,\forall g\,\forall h\,\Bigl[\bigl(hgf=\mathrm{id}(A)\land fhg=\mathrm{id}(B)\land gfh=\mathrm{id}(C)\bigr) \\
-&\hspace{3.15em}{}\longrightarrow \bigl(J(f)\land J(g)\land J(h)\bigr)\Bigr]
-\end{aligned}
-\end{equation}
-\begin{proof}
-The criterion for three returns makes $f$ and $g$ surjective. For any $a$, the equation $h(g(f(a)))=a$ gives $g(f(a))$ as a preimage under $h$. If $f(x)=f(y)$, applying $g$ and then $h$ gives $x=h(g(f(x)))=h(g(f(y)))=y$. Thus $f$ is injective. If $g(x)=g(y)$, applying $h$ and then $f$ gives $x=y$ since $fhg$ is the identity. If $h(x)=h(y)$, applying $f$ and then $g$ gives $x=y$ by the identity $gfh=\mathrm{id}(C)$. Each map is both surjective and injective.
-\end{proof}
-For comparison, take a determination $u$ and let $(u,k)$ range over its presentations in Nature. The triples $(u,(u,k),u)$ include every position and preserve $u$. As soon as two presentations differ, no function of $u$ alone can give both of them. This is the weaker condition tested by \texttt{severalPresentations} in \texttt{RevisitHegel.lean}. The choice of what counts as the same content does real work here.
+The first edition, §477 (1817, pp. 287–288), already assigns the roles of presupposition and universal extreme to spirit and nature. In the next sentence Hegel describes spirit in itself as the totality that has returned into itself. The lemma \texttt{spiritAsPresupposition} in \texttt{RevisitHegel.lean} records the difference between the position assigned to spirit and the characterization of spirit in itself in that edition.
 
 \work{Hegel}{Elements of the Philosophy of Right}
 In §243 the spread of industry goes with a narrowing of each person's work. The class tied to this work becomes more dependent and more exposed to want. In §244 a mass of people falls below the standard of subsistence that the society itself has come to require of a member. Hegel connects this fall with a loss of the sense of right and of honour in supporting oneself by one's own work. In §245 both the source of support and the conditions of production therefore matter.
@@ -398,7 +409,7 @@ Keep the witness $p$ to the search. For the first description take the same $g$ 
 Both descriptions can apply to one people. Hegel's final verb, \emph{suchen}, applies to consumers and, through them, to the necessary means of subsistence. A search can be under way before it yields either.
 
 \work{Hegel}{Science of Logic}
-When Hegel asks how to begin, he considers analyzing what we already understand by a beginning. We can say that something is still absent and is to come to be. What has entered the account through our prior understanding of this expression?
+In the section on the beginning of science Hegel considers analyzing what we already understand by a beginning. Something is still absent and is to come to be. This explanation already relies on a familiar representation of a beginning.
 
 \claim{22}{Why an absolute beginning cannot already be determinate}{GW 11, 33, 36–38, the argument from the absolute beginning.}
 The analysis of the familiar expression gives us a relation between terms already taken together. Hegel asks how this unity came about. A concrete unity would require the mediation of the terms whose unity it is. To take it as given at the outset would anticipate that movement (GW 11, 36–38). The following reconstruction tests this objection on a determination that introduces a distinction within the beginning or relates it to something else.
@@ -435,7 +446,7 @@ By the argument from the absolute beginning applied to $B$, the first three cond
 No determination on the list distinguishes the terms. The reasoning about empty thinking that motivates the premise about pure nothing has yet to be reconstructed.
 
 \claim{24}{Why sameness of content leaves transition open}{GW 11, 44–45, sameness of content and transition.}
-Hegel writes that each has already passed over into the other. He goes on to describe a distinction that vanishes as immediately as it is drawn (GW 11, 44). What becomes of that movement if we keep the two names as fixed positions and compare their contents? The first test allows an independent relation on the positions.
+Hegel writes that each has already passed over into the other. He goes on to describe a distinction that vanishes as immediately as it is drawn (GW 11, 44). We distinguish two parts of the formalization here. The names occupy fixed positions with corresponding contents. The transition is recorded as a relation on these positions.
 
 Distinct positions $b$ and $n$ name being and nothing. $V(x,i)$ says position $x$ bears mark $i$, where $i$ ranges over $0$ and $1$. The symbols $R$ and $S$ denote binary relations on the positions. $T(R)$ abbreviates $R(n,b)\land R(b,n)$.
 
@@ -445,7 +456,7 @@ Distinct positions $b$ and $n$ name being and nothing. $V(x,i)$ says position $x
 \begin{proof}
 Set $V(x,i)$ to false for every $x$ and $i$. Write $E(x,y)$ for agreement on all the marks. Take $R(x,y)$ to mean $E(x,y)\land x\ne y$ and $S(x,y)$ to mean $E(x,y)\land x=y$. Every pair agrees on all the marks. The distinctness of $b$ and $n$ gives $R(n,b)$ and $R(b,n)$. The first conjunct of $T(S)$ would give $n=b$, a contradiction.
 \end{proof}
-The displayed statement leaves the relation free. Its two witnesses here even preserve the listed content. Now require a destination different from the starting position. With only two positions, that requirement already forces both arrows, whatever the contents. With an open set of positions and preservation of content, a specified different destination of equal content is forced exactly when it is the only such destination (\texttt{twoPositions} and \texttt{forcedDestination} in \texttt{RevisitHegel.lean}). What in the account of being itself makes its distinction from nothing vanish? Choosing where to draw arrows leaves that question unanswered.
+The displayed statement leaves the relation free. Its two witnesses here even preserve the listed content. Now require a destination different from the starting position. With only two positions, that requirement already forces both arrows, whatever the contents. With an open set of positions and preservation of content, a specified different destination of equal content is forced exactly when it is the only such destination (\texttt{twoPositions} and \texttt{forcedDestination} in \texttt{RevisitHegel.lean}). These conditions concern the choice of destination. The disappearing of the distinction, which Hegel expressly predicated of the movement, lies outside that representation.
 
 \work{Frege}{The Foundations of Arithmetic}
 Frege describes how a definition may draw new conceptual boundaries. The following reconstructions use his passing reference to continuity to illustrate this point. The proofs about neighbourhoods are supplied here.
@@ -1112,25 +1123,25 @@ PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}death\_breaks\_recognition\par\s
 ∀ \{A : Type\} \{alive : A → Prop\} \{r : A → A → Prop\}, (∀ (a b : A), r a b → alive a) → ∀ \{a b : A\}, ¬alive b → ¬Mutual r a b\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:16]{\textbf{16.}}\quad\textit{When one return entails all three}\phantomsection\label{type:16}\par}
-{\footnotesize HegelLogicSystem.lean, line 1251\par}
+{\small\hyperref[case:16]{\textbf{16.}}\quad\textit{The standpoint first adopted and finally attained}\phantomsection\label{type:16}\par}
+{\footnotesize HegelLogicSystem.lean, line 1571\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}circleCriterion\par\smallskip
-∀ \{A B C : Type\} (f : A → B) (g : B → C) (h : C → A), ThreeInferences f g h ↔ Returns f g h ∧ Onto f ∧ Onto g\par}
+PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}theStandpointRecoveredInScience\par\smallskip
+∀ (P C : Type) (opening immediateAtFirst lastResult : P → Prop) (confirmedIn : P → C → Prop), (∀ (p : P), opening p → immediateAtFirst p ∧ lastResult p) → (∀ (p : P), opening p → lastResult p → ∃ c, confirmedIn p c) → ∀ (p : P), opening p → ∃ c, immediateAtFirst p ∧ lastResult p ∧ confirmedIn p c\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:17]{\textbf{17.}}\quad\textit{A complete circuit can miss a determination of Nature}\phantomsection\label{type:17}\par}
-{\footnotesize HegelLogicSystem.lean, line 1262\par}
+{\small\hyperref[case:17]{\textbf{17.}}\quad\textit{The circle of mutually presupposing mediations}\phantomsection\label{type:17}\par}
+{\footnotesize HegelLogicSystem.lean, line 1584\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}oneReturnIsInsufficient\par\smallskip
-∃ f g h, Returns f g h ∧ ¬ThreeInferences f g h\par}
+PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}theCircleOfMediations\par\smallskip
+∀ (included : PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.MediatingFigure → Prop), (∃ f, included f) → (∀ (f : PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.MediatingFigure), included f → ∃ g h, included g ∧ included h ∧ PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.mediatedLink g = PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.firstPremise f ∧ PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.mediatedLink h = PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.secondPremise f) → ∀ (j : PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.MediatingFigure), included j\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:18]{\textbf{18.}}\quad\textit{What pointwise return requires of each transition}\phantomsection\label{type:18}\par}
-{\footnotesize HegelLogicSystem.lean, line 1270\par}
+{\small\hyperref[case:18]{\textbf{18.}}\quad\textit{Nature and spirit across the three syllogisms}\phantomsection\label{type:18}\par}
+{\footnotesize HegelLogicSystem.lean, line 1603\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}allLegsFaithful\par\smallskip
-∀ \{A B C : Type\} \{f : A → B\} \{g : B → C\} \{h : C → A\}, ThreeInferences f g h → (Onto f ∧ ∀ (x y : A), f x = f y → x = y) ∧ (Onto g ∧ ∀ (x y : B), g x = g y → x = y) ∧ Onto h ∧ ∀ (x y : C), h x = h y → x = y\par}
+PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}natureAndSpiritInTheThreeSyllogisms\par\smallskip
+∀ (S T : Type) (middle presupposed universalEnd manifestation : S → T → Prop) (one two three : S) (nature spirit reason : T), middle one nature → middle two spirit → presupposed two nature → middle three reason → (∀ (r : T), middle three r → presupposed three spirit ∧ universalEnd three nature ∧ manifestation one r ∧ manifestation two r) → ∃ n s r, middle one n ∧ presupposed two n ∧ universalEnd three n ∧ middle two s ∧ presupposed three s ∧ middle three r ∧ manifestation one r ∧ manifestation two r\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:19]{\textbf{19.}}\quad\textit{When additional work increases the surplus}\phantomsection\label{type:19}\par}
@@ -1316,21 +1327,21 @@ PhilosophyLean.\allowbreak{}Aufbau.\allowbreak{}Boundary.\allowbreak{}island\par
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:45]{\textbf{45.}}\quad\textit{A change of taste and the truth of an earlier assertion}\phantomsection\label{type:45}\par}
-{\footnotesize Assessment.lean, line 29\par}
+{\footnotesize Assessment.lean, line 31\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Assessment.\allowbreak{}extension\_obstruction\par\smallskip
 ∀ \{C : Type\} (likes : C → Prop) \{y n : C\}, likes y → ¬likes n → ∀ (p : Claim C), tracksAssertion p likes → tracksRetraction p likes → ¬fixedExtension p\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:46]{\textbf{46.}}\quad\textit{Three accounts of truth and retraction}\phantomsection\label{type:46}\par}
-{\footnotesize Assessment.lean, line 39\par}
+{\footnotesize Assessment.lean, line 43\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Assessment.\allowbreak{}taste\_comparison\par\smallskip
 ∀ \{C : Type\} (likes : C → Prop) \{y n : C\}, likes y → ¬likes n → (∀ (constant : Prop), ¬tracksAssertion (fun x x => constant) likes) ∧ (tracksAssertion (personal likes) likes ∧ ¬tracksRetraction (personal likes) likes) ∧ tracksAssertion (assessed likes) likes ∧ tracksRetraction (assessed likes) likes ∧ (∀ (u : C), assessed likes u u → likes u) ∧ ∀ (u v a : C), ¬(assessed likes u a ∧ ¬assessed likes v a)\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:47]{\textbf{47.}}\quad\textit{Two accounts agree whenever use and assessment coincide}\phantomsection\label{type:47}\par}
-{\footnotesize Assessment.lean, line 66\par}
+{\footnotesize Assessment.lean, line 72\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Assessment.\allowbreak{}diagonal\_fragment\par\smallskip
 ∀ \{C : Type\} (likes : C → Prop) (rest : Nat → Claim C) (q : TasteForm) (u : C), interpret (personal likes) rest q u u ↔ interpret (assessed likes) rest q u u\par}
@@ -1406,7 +1417,7 @@ The English titles identify the works across the paper and the source index. The
 \item Kant, Immanuel. \href{https://www.deutschestextarchiv.de/kant_pvernunft_1788}{\emph{Critique of Practical Reason}}. 1788, read alongside Akademie edition, vol. 5.
 \item Kant, Immanuel. \href{https://www.deutschestextarchiv.de/kant_urtheilskraft_1790}{\emph{Critique of the Power of Judgment}}. 1790, read alongside Akademie edition, vol. 5.
 \item Hegel, G. W. F.. \href{https://hegel.idealismedition.com/text.html?work=gw-9}{\emph{Phenomenology of Spirit}}. 1807, GW 9.
-\item Hegel, G. W. F.. \href{https://hegel.idealismedition.com/text.html?work=gw-20}{\emph{Encyclopedia of the Philosophical Sciences}}. Third edition, 1830, GW 20.
+\item Hegel, G. W. F.. \href{https://hegel.idealismedition.com/text.html?work=gw-20}{\emph{Encyclopedia of the Philosophical Sciences}}. Third edition, 1830, GW 20. For the wording of §477 see the \href{https://archive.org/download/10045975/10045975_text.pdf\#page=313}{first edition}, Heidelberg, 1817, pp. 287–288.
 \item Hegel, G. W. F.. \href{https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf}{\emph{Elements of the Philosophy of Right}}. First printing dated 1821, main text and original remarks.
 \item Hegel, G. W. F.. \href{https://hegel.idealismedition.com/text.html?work=gw-11}{\emph{Science of Logic}}. 1812, 1813 and 1816, GW 11–12.
 \item Frege, Gottlob. \href{https://www.gutenberg.org/ebooks/48312}{\emph{The Foundations of Arithmetic}}. First German edition, 1884.

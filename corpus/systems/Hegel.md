@@ -226,7 +226,7 @@
 
 [开头三段](<https://www.hegel-system.de/de/werke/05/05-01.htm#A113>) 要求想纯有，先不许说它是哪一种东西、有何性质。思想想在这个毫无规定的直接性中抓到什么，抓到的同纯无一样空。[noCriterion](../PhilosophyLean/HegelLogicSystem.lean#L115) 在二者都没有标志时得出按标志不能区分，[namedDifference](../PhilosophyLean/HegelLogicSystem.lean#L164) 则提醒，给两端各取一个名字不等于在内容里找到了区别。第 [A115 段](<https://www.hegel-system.de/de/werke/05/05-01.htm#A115>) 既说二者相同又坚持差别，甚至把「过渡」改说为已经过渡。要把握的是刚坚持一端它就在另一端中消逝的变易。用同一个空集代替纯有和纯无可以模拟第一句话，在这个解释里却没有东西自己发生过渡。
 
-生成和消灭是变易的两个方向。变易本身消逝，所得是规定了的存在。一个东西靠自己的界限区别于他物，离了他物又说不出它的限度。把无限另放在有限之外，每次越界只设下新界，这才有[坏无限的直线和真无限的圆](<https://www.hegel-system.de/de/werke/05/05-01.htm#A298>)之别。到量，可以加减而暂不改变东西是什么。到度，量变保持质的范围也有了界限。[水的例子](<https://www.hegel-system.de/de/werke/05/05-01.htm#A792>) 说升降温度不仅有冷热多少，还会出现固、液、气的改变。[twoMeasures](../PhilosophyLean/HegelLogicSystem.lean#L751) 给两段相接的整数区间，所取分界和等宽都在例中先定。确定水在什么条件下结冰，仍是另一个问题。
+生成和消灭是变易的两个方向。变易本身消逝，所得是规定了的存在。一个东西靠自己的界限区别于他物，离了他物又说不出它的限度。把无限另放在有限之外，每次越界只设下新界，这才有[坏无限的直线和真无限的圆](<https://www.hegel-system.de/de/werke/05/05-01.htm#A298>)之别。到量，可以加减而暂不改变东西是什么。到度，量变保持质的范围也有了界限。[水的例子](<https://www.hegel-system.de/de/werke/05/05-01.htm#A792>) 说升降温度不仅有冷热多少，还会出现固、液、气的改变。《全书》[§§107–109](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-107>) 把这里的过渡分成两步。水还保持液态时，温度增减，[作为规则的度仍然有效](../PhilosophyLean/HegelLogicSystem.lean#L5928)。水凝结成冰时，原来同一定的量结合的质已有改变。越出了原来的度，[新的量的关系本身又有质](../PhilosophyLean/HegelLogicSystem.lean#L5942)，因而又是一种度。
 
 《全书》[§§79–82](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-79>) 说知性固定区别，辩证的一面是有限规定自身的扬弃，思辨的一面把握对立中的统一，附释明说这是每一逻辑实项的几个方面。因而否定落在何种规定上很重要。[pureNothingNotEveryNegation](../PhilosophyLean/HegelLogicSystem.lean#L133) 假定能从否定结果中辨回所否定的来处，于是有内容之物的否定不能一概又是纯无。能辨回来处这件事还要靠每一次过渡本身给出理由。
 
@@ -234,7 +234,7 @@
 
 在[存在论的定量一章](<https://www.hegel-system.de/de/werke/05/05-01.htm#A573>)，二和七各是一个数，换成四和十四便不是原来的数。取二与七的比，既可以换成四与十四，也可以换成六与二十一。变动的项现在要按它们在关系里算作什么来读。到了[讨论欧拉的地方](<https://www.hegel-system.de/de/werke/05/05-01.htm#A605>)，黑格尔转述欧拉的意思。由二比一等于零比零，第三项就得是第四项的两倍。按黑格尔的反驳，后一对若各作定量看，两个都是零，已无从辨认这个两倍。[ratio](arguments/Hegel.lean#L168) 暂把成比例只记成交叉乘积相等，二比一和三比一同零比零都相配，彼此却不相配。中间那一对的后项为正时，传递性可以恢复。将消失的量各自写成零，已经失去了原来要表达的特定关系。
 
-另有一道看似只须乘开的算式。[初版第 237 页](<https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=277>)末尾说「但这样说是不正确的」，[下一页](<https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=278>)开头才印出等式。先让长方形两边从 x−a/2、y−b/2 变为 x+a/2、y+b/2，乘积增了 ya+xb。若改从 x、y 直接增至 x+a、y+b，便多出 ab。黑格尔在质疑对牛顿的那种读法时抓住了这个差别。[牛顿《原理》第二卷引理二](<https://newtonproject.ox.ac.uk/view/texts/normalized/NATP00088#hd13>)却先要求看初生时的比，[例一](<https://newtonproject.ox.ac.uk/view/texts/normalized/NATP00088#par50>)所用两边又在中点。如果仍从同一对端点算，两种有限差也会一致。即使固定字母、让端点不同，再把两增量同乘 h，那多出的一项为 h²ab，一阶项仍然一致。[centeredProduct](../PhilosophyLean/HegelLogicSystem.lean#L4568) 和 [sameLinearPart](../PhilosophyLean/HegelLogicSystem.lean#L4582) 分别回答这两个问题。
+另有一道看似只须乘开的算式。[初版第 237 页](<https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=277>)末尾说「但这样说是不正确的」，[下一页](<https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=278>)开头才印出等式。先让长方形两边从 x−a/2、y−b/2 变为 x+a/2、y+b/2，乘积增了 ya+xb。若改从 x、y 直接增至 x+a、y+b，便多出 ab。黑格尔在质疑对牛顿的那种读法时抓住了这个差别。[牛顿《原理》第二卷引理二](<https://newtonproject.ox.ac.uk/view/texts/normalized/NATP00088#hd13>)却先要求看初生时的比，[例一](<https://newtonproject.ox.ac.uk/view/texts/normalized/NATP00088#par50>)所用两边又在中点。如果仍从同一对端点算，两种有限差也会一致。即使固定字母、让端点不同，再把两增量同乘 h，那多出的一项为 h²ab，一阶项仍然一致。[centeredProduct](../PhilosophyLean/HegelLogicSystem.lean#L4955) 和 [sameLinearPart](../PhilosophyLean/HegelLogicSystem.lean#L4969) 分别回答这两个问题。
 
 [TWA 5 295–296](<https://www.hegel-system.de/de/werke/05/05-01.htm#A592>) 写出 dx、dy，随即说这两个记号已经不再表示定量，只有在相互关系中才有意义。把它们说成两段可以各自量过、只差特别小的量，就把刚被抽掉的规定带了回来。黑格尔把微分中所得到的比同这个比的几何解释分别考察。
 
@@ -244,15 +244,15 @@
 
 [附注三，TWA 5 361](<https://www.hegel-system.de/de/werke/05/05-01.htm#A665>) 谈求积时提醒读者，逐项相加中已经含有乘法。「三乘四得十二」可以读两遍。三次四尺，得十二尺。三尺和四尺作矩形两边，得十二平方尺。[feet](arguments/Hegel.lean#L225) 改拿十分之一尺作单位，前一项报一百二十，后一项报一千二百。数字原来相同，换算规则却早已不同。
 
-在量转入尺度以前，黑格尔考察比中的两项怎样彼此规定。[1812 年的「反比」](<https://hegel.idealismedition.com/text?work=gw-11#page-196>)先说一边增加多少，另一边就减少多少，又明说[两边的和](<https://hegel.idealismedition.com/text?work=gw-11#page-198>)。若有六份，甲从三份变到四份，乙就由三份减为两份。[conservedSum](../PhilosophyLean/HegelLogicSystem.lean#L4785) 给出沿任一方向等量转移的条件。乙只要还留一部分，甲就达不到六。[wholeAndApproach](../PhilosophyLean/HegelLogicSystem.lean#L4813) 允许分得越来越细，甲才可以无限趋近六。
+在量转入尺度以前，黑格尔考察比中的两项怎样彼此规定。[1812 年的「反比」](<https://hegel.idealismedition.com/text?work=gw-11#page-196>)先说一边增加多少，另一边就减少多少，又明说[两边的和](<https://hegel.idealismedition.com/text?work=gw-11#page-198>)。若有六份，甲从三份变到四份，乙就由三份减为两份。[conservedSum](../PhilosophyLean/HegelLogicSystem.lean#L5172) 给出沿任一方向等量转移的条件。乙只要还留一部分，甲就达不到六。[wholeAndApproach](../PhilosophyLean/HegelLogicSystem.lean#L5200) 允许分得越来越细，甲才可以无限趋近六。
 
 [第二版](<https://hegel.idealismedition.com/text?work=gw-21#page-321>)改说积。积为六时，甲从三变到四，乙从二变到一又二分之一。接下来[以共同规定为最大值](<https://hegel.idealismedition.com/text?work=gw-21#page-323>)、[另一方变成零](<https://hegel.idealismedition.com/text?work=gw-21#page-324>)等措辞却仍在。若甲恰是六，乙恰是一。若任取正分数，甲还可超过六。这里既有算式的疑难，也有原文给出的解释线索。一个量仅作为关系的一项才是它所是的，若取消互相限制的作用，即使留下某个数，它作为这一项也已消逝。[逐版读数和验算](../notes/Hegel-editions.md)保留这个解释和它还有待说明的地方。
 
-到[幂比](<https://hegel.idealismedition.com/text?work=gw-11#page-199>)，单位和数目由同一个数承担，拿三作单位，也拿三作数目，就有三的平方。这里比刚才的相互限制多了一点。回到初版总数为六的例子，取四仍可配二。要求同一个数兼作单位和数目则排除了这一配法。[diagonalChoice](../PhilosophyLean/HegelLogicSystem.lean#L4847) 把要求两者相同所添的条件标了出来。黑格尔随后又[批评把幂的名称借给概念各阶段](<https://hegel.idealismedition.com/text?work=gw-11#page-201>)。给各项编上一次、二次、三次的号，它们相互间应有的规定仍须在概念自身的发展中说明。
+到[幂比](<https://hegel.idealismedition.com/text?work=gw-11#page-199>)，单位和数目由同一个数承担，拿三作单位，也拿三作数目，就有三的平方。这里比刚才的相互限制多了一点。回到初版总数为六的例子，取四仍可配二。要求同一个数兼作单位和数目则排除了这一配法。[diagonalChoice](../PhilosophyLean/HegelLogicSystem.lean#L5234) 把要求两者相同所添的条件标了出来。黑格尔随后又[批评把幂的名称借给概念各阶段](<https://hegel.idealismedition.com/text?work=gw-11#page-201>)。给各项编上一次、二次、三次的号，它们相互间应有的规定仍须在概念自身的发展中说明。
 
 [尺度一章](<https://www.hegel-system.de/de/werke/05/05-01.htm#A729>)提到谷堆的旧难题。让听者承认取走一粒仍算一堆，每次只取一粒，照应允的一直做下去，面前却空了。黑格尔还拿钱袋说这件事。每一笔开销单看都小，加在一起却能把钱袋花空。说少这一粒无关紧要，已把谷堆的存续也有量的条件漏掉了。[grains](arguments/Hegel.lean#L234) 要求同一个判准适用于每一个粒数，起初判成堆，零粒判不成堆，便有相邻的两次判断翻了过来。证明只确定这样的相邻变化至少有一处。
 
-一件东西的比重起先似乎只须就它自身考察。到两物混合，合重可以相加，体积却未必照这个办法算得。[1812 年本的注](<https://hegel.idealismedition.com/text?work=gw-11#page-229>)说到即使混合，体积也会有出入。[combinedWeight](../PhilosophyLean/HegelLogicSystem.lean#L5720) 用合重相同、总体积可变的式子指出这对比重有什么影响。等到一物要经由同许多别的东西相结合的关系显出自己，得看的是一整系列的数，还有它会同谁结合、排除谁。
+一件东西的比重起先似乎只须就它自身考察。到两物混合，合重可以相加，体积却未必照这个办法算得。[1812 年本的注](<https://hegel.idealismedition.com/text?work=gw-11#page-229>)说到即使混合，体积也会有出入。[combinedWeight](../PhilosophyLean/HegelLogicSystem.lean#L6004) 用合重相同、总体积可变的式子指出这对比重有什么影响。等到一物要经由同许多别的东西相结合的关系显出自己，得看的是一整系列的数，还有它会同谁结合、排除谁。
 
 [说到中和的地方](<https://hegel.idealismedition.com/text?work=gw-11#page-227>)，黑格尔引了两张看似不同的书页。顺着[德本第 232 页](<https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=248>)和[法本第 134 页](<https://www.e-rara.ch/download/pdf/6473012.pdf#page=147>)读下去，都读到费舍尔的同一论证。两份中性的溶液若分离并交换，产物也中性。于是各取两种酸和碱，只要已知四个配合比中的三个，就可求余下一个。在原有两溶液不发生分离的场合，费舍尔另用[反向必能交换的说法](<https://digisam.ub.uni-giessen.de/download/pdf/4723507.pdf#page=247>)。要使整张表有共同的比，须说出哪些地方能彼此接续。[逐版核表及推导](../notes/Hegel-editions.md)也保留两本中柠檬酸一格的差异。两套读数都给出同一组列比，各格的数却没有因此相合。
 
@@ -264,11 +264,11 @@
 
 本质论开头让存在回到自身。直接给出的东西被追问其根据，先像有一个本质藏在它的背后。可若从本质里排掉一切显现，它也只剩一个空的彼岸。反思中的同一、区别、对立、矛盾检验这种自立要求。说某项是正的须说对着什么负项，同时又把负项排斥在外。若把每一项的独立性理解为可以全然离开对方，便连使它成为这一项的规定也丢掉了。[opposedTerms](../PhilosophyLean/HegelLogicSystem.lean#L358) 就相依和相斥给出一种一致的关系式，每一端都需另一个不同的关系项。它特意没有把独立性写成全无依赖，因此也没有推出矛盾。黑格尔在[对立的反思规定](<https://www.hegel-system.de/de/werke/06/06-01.htm#A946>)中同时保留的自立要求，正是从这一读法里漏掉的部分。
 
-在[同一的附注](<https://hegel.idealismedition.com/text?work=gw-11#page-281>)，一个人问植物是什么，得答「植物就是植物」。在场者可以承认这句话真，又会说这算不得回答。[plantAnswer](../PhilosophyLean/HegelLogicSystem.lean#L7741) 留下两种与已有说法都相合的情况，另一个待问的性质在两种情况下恰好相反。重复旧的限定没有删去任何一种可能。他紧跟着换了一个例子。有人开口要说上帝是什么，最后却说「上帝是上帝」。黑格尔明说听者的期待落了空，所期待的是另一个规定。同一句子被当作孤立等式和正在作出的回答，所发生的事不同。
+在[同一的附注](<https://hegel.idealismedition.com/text?work=gw-11#page-281>)，一个人问植物是什么，得答「植物就是植物」。在场者可以承认这句话真，又会说这算不得回答。[plantAnswer](../PhilosophyLean/HegelLogicSystem.lean#L8213) 留下两种与已有说法都相合的情况，另一个待问的性质在两种情况下恰好相反。重复旧的限定没有删去任何一种可能。他紧跟着换了一个例子。有人开口要说上帝是什么，最后却说「上帝是上帝」。黑格尔明说听者的期待落了空，所期待的是另一个规定。同一句子被当作孤立等式和正在作出的回答，所发生的事不同。
 
-接着读[差别一节的树叶](<https://hegel.idealismedition.com/text?work=gw-11#page-288>)。轶事说宫廷的女士们受莱布尼茨之请去找同样的树叶。[第四文 §4](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/7>)中莱布尼茨自己说选侯夫人向一位男士提出挑战。[第五文 §§21–26](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/9>)所加的理由和限制见[莱布尼茨章](Leibniz.md)。对黑格尔，问题在说已有两个东西时，是否就已经说出了某种规定的不同。[twoLeaves](../PhilosophyLean/HegelLogicSystem.lean#L7774) 选首位比较就相同，再用末位才不同。只要各在不同方面，两项陈述可以相安无事。黑格尔还要追问，比较时用以分开两面的这个「就某方面而言」，何以又把它们置于同一比较中。
+接着读[差别一节的树叶](<https://hegel.idealismedition.com/text?work=gw-11#page-288>)。轶事说宫廷的女士们受莱布尼茨之请去找同样的树叶。[第四文 §4](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/7>)中莱布尼茨自己说选侯夫人向一位男士提出挑战。[第五文 §§21–26](<https://fr.wikisource.org/wiki/Recueil_des_lettres_entre_Lebniz_et_Clarke_(F%C3%A9lix_Alcan)/9>)所加的理由和限制见[莱布尼茨章](Leibniz.md)。对黑格尔，问题在说已有两个东西时，是否就已经说出了某种规定的不同。[twoLeaves](../PhilosophyLean/HegelLogicSystem.lean#L8246) 选首位比较就相同，再用末位才不同。只要各在不同方面，两项陈述可以相安无事。黑格尔还要追问，比较时用以分开两面的这个「就某方面而言」，何以又把它们置于同一比较中。
 
-[本质论「矛盾」附注三](<https://www.hegel-system.de/de/werke/06/06-01.htm#A990>)不用远处的例子。这个人在父子关系以外也能存在，可那时说他是一个男子，尚没有说他是这一个儿子的父亲。上与下、左与右也各自要由对面才得到规定。某一方若把独立理解成能完全排除对方，就会连使自己成为这一方的规定一并排除。[relation](arguments/Hegel.lean#L255) 可以把一个人安在两代相接的两段关系里，在此为父，在彼为子。若只记父亲有甲、乙，儿子有丙、丁，就算知道各有一个儿子，[differentFamilies](../PhilosophyLean/HegelLogicSystem.lean#L7053) 仍能给出两组没有一对相同的配法。这里还要反过来读公式。[selectedLinks](../notes/checks/WdL.lean#L536) 说明，仅要求两组成员各由对端给定，还允许从现有的几对父子中挑出一部分，父亲和儿子两边一起只收进这些人。要恢复所有人就须把取全这一步写出来。光是兼任两个角色和取全名单都还没碰到他在意的地方。问题在一项规定声称自己能够独立时，本身已把对另一项的关系包含在内。
+[本质论「矛盾」附注三](<https://www.hegel-system.de/de/werke/06/06-01.htm#A990>)不用远处的例子。这个人在父子关系以外也能存在，可那时说他是一个男子，尚没有说他是这一个儿子的父亲。上与下、左与右也各自要由对面才得到规定。某一方若把独立理解成能完全排除对方，就会连使自己成为这一方的规定一并排除。[relation](arguments/Hegel.lean#L255) 可以把一个人安在两代相接的两段关系里，在此为父，在彼为子。若只记父亲有甲、乙，儿子有丙、丁，就算知道各有一个儿子，[differentFamilies](../PhilosophyLean/HegelLogicSystem.lean#L7488) 仍能给出两组没有一对相同的配法。这里还要反过来读公式。[selectedLinks](../notes/checks/WdL.lean#L536) 说明，仅要求两组成员各由对端给定，还允许从现有的几对父子中挑出一部分，父亲和儿子两边一起只收进这些人。要恢复所有人就须把取全这一步写出来。光是兼任两个角色和取全名单都还没碰到他在意的地方。问题在一项规定声称自己能够独立时，本身已把对另一项的关系包含在内。
 
 [论形式根据](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1031>)时，黑格尔写到行星的运动和吸引力。用吸引力说明运动，又只凭同样的运动说出这种力的内容，说明就兜了一个圈。[reversibleExplanation](../PhilosophyLean/HegelLogicSystem.lean#L370) 取两项适用范围相同这一点，调换两项仍然成立。
 
@@ -288,45 +288,111 @@
 
 玫瑰不红。[否定判断](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1437>)仍把玫瑰放在有色的范围内，所以我们还会问它究竟是什么颜色。[rose](arguments/Hegel.lean#L289) 保持「不红」不动，有色和有别的颜色这时同值。若忘了有色这项规定，选一件完全无色的东西也可以使这个否定成立。再说[「玫瑰不是象」](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1443>)，黑格尔先说人们会把这样的句子算作正确甚至真实，随后改口说，严格讲它们算不上判断。判断应当把主词和谓词联系起来，这句话却连共同范围也取消了。他把这里的否定称为否定的无限判断，在同一段就举出法权上的情形。争讼的人可以不同意对方拥有这件东西，仍以对方若有合法根据就应归对方为前提。犯罪行为在他看来连法权本身也否定了。这一步要靠他对行动的理解，从两个语句碰巧都带「不」字还看不出来。
 
-[1816 年本第 104 页](<https://hegel.net/hegelwerke/Hegel1816-Wissenschaft_der_Logik-Bd3.pdf#page=114>)说，从有些人幸福，立即就有有些人不幸福。在现代量词逻辑里，「有些」若只取「至少一个」，便容许非空的论域中人人都幸福。[someAndOnlySome](../PhilosophyLean/HegelLogicSystem.lean#L7204) 用单元素论域检验了这种读法。同页说，特称判断在肯定时又有否定的一面，「一些」涉及普遍性，作为特殊性又没有充分达到它。若将这个限制译作「有人幸福，并非人人都幸福」，[properSome](../notes/checks/WdL.lean#L633) 才能保留作者的直接推论。这样翻译明写了对「一些」的理解，原文还在解释判断自身的形式如何使它取得这个规定。
+[1816 年本第 104 页](<https://hegel.net/hegelwerke/Hegel1816-Wissenschaft_der_Logik-Bd3.pdf#page=114>)说，从有些人幸福，立即就有有些人不幸福。在现代量词逻辑里，「有些」若只取「至少一个」，便容许非空的论域中人人都幸福。[someAndOnlySome](../PhilosophyLean/HegelLogicSystem.lean#L7639) 用单元素论域检验了这种读法。同页说，特称判断在肯定时又有否定的一面，「一些」涉及普遍性，作为特殊性又没有充分达到它。若将这个限制译作「有人幸福，并非人人都幸福」，[properSome](../notes/checks/WdL.lean#L633) 才能保留作者的直接推论。这样翻译明写了对「一些」的理解，原文还在解释判断自身的形式如何使它取得这个规定。
 
 从「不全如此」到「有一例不如此」要留意所用的推理规则。在有穷、可逐人查明的场合，[firstMissing](../notes/checks/WdL.lean#L660) 按次序找出第一位。一般证明用了经典反证。若对任意两个命题位置都准许从不全成立举出一处不成立，把 p 和非 p 分列两处，便已可得[非 p 或非非 p](../notes/checks/WdL.lean#L681)。这几种证明所需的条件属于今天的逻辑分析。
 
-判断将个别和普遍分列为主词、谓词，以「是」把它们相连。推论把使二者得以相联的中项摆出来。第一格 [firstFigure](../PhilosophyLean/HegelSyllogism.lean#L25) 有效，同一对象若取两个中项，[twoMiddles](../PhilosophyLean/HegelSyllogism.lean#L29) 也可以各自推出一个谓词。若两个大前提干脆是无例外地得出某谓词和它的否定，[opposedMajorsExcludeJointMinors](../PhilosophyLean/HegelSyllogism.lean#L39) 表明，二者合起来事先就不容一个对象有这两项性质。黑格尔的墙偏偏具备两种可用作中项的规定。
+判断将个别和普遍分列为主词、谓词，以「是」把它们相连。推论把使二者得以相联的中项摆出来。《全书》[§§183–184](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-183>) 从[第一格](../PhilosophyLean/HegelSyllogism.lean#L21)的个别、特殊、普遍说起。经验上具体的主词有许多规定，可以选其中的[不同规定作中项](../PhilosophyLean/HegelSyllogism.lean#L25)。即使还用[同一个中项](../PhilosophyLean/HegelSyllogism.lean#L30)，中项本身也有几方面的规定，各可引出一个大前提。黑格尔接着说，换个中项甚至可以[为相反的结论作推论](../PhilosophyLean/HegelSyllogism.lean#L37)。说其中某一方面较为本质，还得再挑出一种规定来[给这项选择提供理由](../PhilosophyLean/HegelLogicSystem.lean#L6713)。
 
 [《逻辑学》主观逻辑「第一格」](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1513>) 让人据刷过蓝漆断言墙蓝，据涂了黄漆断言它黄，墙却可能是绿的。[paint](arguments/Hegel.lean#L37) 选用书中容许的这一例。只蓝、只黄、二者俱有给三种结果。只查涂没涂蓝漆，总有一种情形会判错。只查涂没涂黄漆也一样。在这张表里，从蓝漆推出墙蓝，还得排除涂黄的情形。黑格尔却明说，分开看时，前提和推断都可算正确。他把困难追溯到这里的推论形式。个别项是有许多规定的具体对象，中项却只让其中一项直接规定出场。表里补上另一种漆的条件，正好显示把中项充实了一步会改变什么。
 
-[第 165 页](<https://hegel.net/hegelwerke/Hegel1816-Wissenschaft_der_Logik-Bd3.pdf#page=175>)谈普卢凯的演算，文字的范围又变得要紧。按黑格尔的转述，「所有基督徒都是人」中，谓词缩成「是基督徒的那些人」。于是他所举的宗教群体例中，不属于基督徒，至多得出不属于「是基督徒的那些人」。书页上那个荒谬的结论后面紧跟一个括号，特地把被略掉的限制说了出来。[restrictedPredicate](../PhilosophyLean/HegelLogicSystem.lean#L7250) 取同为人的两位，各在所说群体内外。[qualification](../notes/checks/WdL.lean#L651) 再证明，若要删除这个修饰语，就须另给同原结论一样强的前提。这里检验这段文字的推法，不借转述替被评论者定论。
+[第 165 页](<https://hegel.net/hegelwerke/Hegel1816-Wissenschaft_der_Logik-Bd3.pdf#page=175>)谈普卢凯的演算，文字的范围又变得要紧。按黑格尔的转述，「所有基督徒都是人」中，谓词缩成「是基督徒的那些人」。于是他所举的宗教群体例中，不属于基督徒，至多得出不属于「是基督徒的那些人」。书页上那个荒谬的结论后面紧跟一个括号，特地把被略掉的限制说了出来。[restrictedPredicate](../PhilosophyLean/HegelLogicSystem.lean#L7685) 取同为人的两位，各在所说群体内外。[qualification](../notes/checks/WdL.lean#L651) 再证明，若要删除这个修饰语，就须另给同原结论一样强的前提。这里检验这段文字的推法，不借转述替被评论者定论。
 
-还有形式上的困难。[§185 附释](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-185>) 把两个前提各自拿来要求证明。若把证明写成有限树，[finiteGroundingHasImmediatePremise](../PhilosophyLean/HegelSyllogism.lean#L52) 说明总留有直接前提。[doubled](arguments/Hegel.lean#L54) 进一步说明，每个位置每轮都用两个前提展开，做 k 轮恰有二的 k 次方个待证位置。同一根据可能被反复列入。[§189](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-189>)把这些前提放回推论的各格。第一格里的个别与特殊（E–B）、特殊与普遍（B–A），分别在第三格和第二格得到中介。这两格各自又要用到另外两格。反思推论和必然推论追究中项如何包含诸个别者的整体、如何以事物的本性相联，最后在选言推论中使普遍及其区分穷尽中项的内容。到客观性，机械性中相互外在的对象、化学性中靠对方才能满足的规定、目的为自己寻找手段，依次使这种联结取得客观形态。
+[《全书》§185 正文和附释](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-185>) 转到推论的形式。个别者与普遍者的关系已经过中介，个别者与中项、中项与普遍者的关系却都还是直接的。把这两个前提各自拿来再作一次推论，就有四个前提等待中介。[从任一棵有限推论树起算](../PhilosophyLean/HegelSyllogism.lean#L67)，把末端的每处直接前提都这样展开，待证前提数就翻一倍。从一处开始，[展开 k 轮](arguments/Hegel.lean#L54)便有二的 k 次方处。这里数前提出现在推论中的位置，同一个判断可以出现几次。
+
+[§189](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-189>) 把那两个仍待中介的前提逐一放到另两格中。[第一格的两个前提](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=241>)分别联系个别与特殊（E–B）、特殊与普遍（B–A）。要中介 E 与 B，须让 A 居中，这正是第三格。要中介 B 与 A，就让 E 居中，用第二格。[依次看三格的前提](../PhilosophyLean/HegelLogicSystem.lean#L6631)，每格都以其他两格为条件。[C17](../READINGS.md#c17) 逐格核对了所联的两端。每一对都只在一格中作为两端出现，因此要把任何一格的两个前提都中介起来，就已经用上了三格。黑格尔称这种互相预设的圆圈为「只自在地」完成了中介。
+
+到反思推论，个体以全体的形式进入中项。[§190 的盖约和铜](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-190>)随即显出这种全体的限制。若「所有人都会死」是逐一查明每个人所得的经验命题，[盖约这一例](../PhilosophyLean/HegelLogicSystem.lean#L958)就在大前提已查明之列。同样，从所有金属都导电推出铜导电，若要按逐个查明立大前提，铜的情形早已用过。必然推论进而要求中项表达事物的本性。到[选言推论](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-191>)，属连同它的一切特殊化才充实了中项，因而在排除其余各项以后[足以确定其中一项](../PhilosophyLean/HegelLogicSystem.lean#L899)。
 
 ## 目的的实现、生命与认识
 
 《逻辑学》1816 年概念论的[目的论，GW 12，160–172](https://www.hegel-system.de/de/werke/06/06-01.htm#A1692) 说到理性的机巧（List der Vernunft）。目的把手段置于自己与外物之间，让手段去同外物相磨。黑格尔随即说，犁比它带来的直接享用更可敬。一时的需要得到了满足，工具还在，人由此取得了继续作用于自然的能力。房屋和钟表原是制作的目的，一经用来住人、计时，本身又成了手段。住在房里，石块、屋梁替人承受压力和风化。钟表的轮和轴在运行中相互摩擦。它们恰在损耗中实现用途。
 
-[adequateMeans](../PhilosophyLean/HegelLogicSystem.lean#L7362) 把「备作手段」理解为已经为某项目的选用。每个合格起点都有手段，选用的手段都能起作用，所有结果都合目的。[selection](Transitions.lean#L122) 说明，若把准备关系限定在库存中选出的适用品上，这几项合起来就是每个起点至少能选到一件合用的工具。[库存的例子](Transitions.lean#L138)保留这种选择的可能，同时保留未选用的工具。
+[adequateMeans](../PhilosophyLean/HegelLogicSystem.lean#L7797) 把「备作手段」理解为已经为某项目的选用。每个合格起点都有手段，选用的手段都能起作用，所有结果都合目的。[selection](Transitions.lean#L122) 说明，若把准备关系限定在库存中选出的适用品上，这几项合起来就是每个起点至少能选到一件合用的工具。[库存的例子](Transitions.lean#L138)保留这种选择的可能，同时保留未选用的工具。
 
 回看[犁](<https://hegel.idealismedition.com/text?work=gw-12#page-171>)和[钟表](<https://hegel.idealismedition.com/text?work=gw-12#page-174>)，工具在一次使用后留下、每次使用都成功、用完仍能继续，这三句话各需不同的条件。譬如给钟表尚可正常运转的周期计数，每走一轮少一个。[countedWear](../notes/checks/WdL.lean#L609) 表明，起初能走 a 轮的表，走完 n 轮还可再走 b 轮，恰须 a = b + n。它头一轮过后可以仍在走，最后一轮也可以准时，下一轮却根本开不了。用等速磨损来复算，是为了分别列出本次合用和下次仍能再用的条件。
 
 另一件事是能否成功。[noFailure](../notes/checks/WdL.lean#L571) 从手段的四个条件推出每条两步路径都成功。[fallibleUse](../notes/checks/WdL.lean#L578) 保留每个起点都能成功，甚至两次都用同一中项，却让另一次作用失败。
 
-[endAsBeginning](../PhilosophyLean/HegelLogicSystem.lean#L7375) 另设每个产物都能重新满足开工条件，[reproduction](../PhilosophyLean/HegelLogicSystem.lean#L596) 才能逐轮延伸到任意给定的有限次数。
+[endAsBeginning](../PhilosophyLean/HegelLogicSystem.lean#L7810) 另设每个产物都能重新满足开工条件，[reproduction](../PhilosophyLean/HegelLogicSystem.lean#L596) 才能逐轮延伸到任意给定的有限次数。
 
-论生命时，问题转到活动着的整体怎样维持自己的肢体。[organ](../PhilosophyLean/HegelLogicSystem.lean#L7385) 把肢体职能依赖整体列为前提，整体解体时材料可以留下，肢体的职能却已消失。由此回看犁，工具可以留待下次使用，这与生命自身不断维持活动条件有了分别。
+论生命时，问题转到活动着的整体怎样维持自己的肢体。[organ](../PhilosophyLean/HegelLogicSystem.lean#L7820) 把肢体职能依赖整体列为前提，整体解体时材料可以留下，肢体的职能却已消失。由此回看犁，工具可以留待下次使用，这与生命自身不断维持活动条件有了分别。
 
 从生命到认识还可补看一个分类的细节。[认识的理念](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1768>)说，分析把对象中所有的东西提到抽象的逻辑形式。若说只是把手伸进去取出现成的规定，漏了提取本身要做的事。若说一切全由认识者随意放进去，又无法解释对象给分析的约束。综合的认识进到定义、划分和定理。规定一件为某目的制作的东西，制作者自己决定的用途已经提供了一个根据。[A1783–1785](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1783>) 转到自然物和精神对象。给它们下定义时，辨认得出的许多特征还要放回对象的活动中，才看得出哪些具有本质意义。[动物的齿和爪](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1797>)容易认，黑格尔还要求看到它们在取食、在这个生命同外在自然区别开来时做了什么。
 
 [善的理念](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1817>)让决心改变世界的意志反过来需要理论认识。意志一面以为现实原无自身的价值，要等善的目的来赋予，一面却又把它当作不可逾越的障碍。[下一段](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1818>)把行动的两个前提接起来看。意志能把一件东西拿来作手段，已经使目的在现实里有了规定的形态。再以它作用于别的东西，现实也就有了目的所要求的改变。到[下一段](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1819>)，认识所面对的现实里已经有实行出来的目的。若仍认定现实只能等着意志把善赋给它，意志自己刚做成的事就漏掉了。[practical](arguments/Hegel.lean#L302) 造出两个处境，目的相同，各有一种相宜的做法，彼此不能通用。若只能根据所见行事，能在两处都达到目的，恰好要求能从所见分辨这两处。模型把成功标准先定好了。黑格尔进到绝对理念时，还要把善起初只作为主观目的的限制放回整个运动中考察。
 
-[绝对理念，GW 12，242–253](https://www.hegel-system.de/de/werke/06/06-01.htm#A1842) 回顾整个方法。一个规定的否定带着它究竟否定了什么，取得的结果因而可以成为有了更丰富规定的新开端。[involutionStalls](../PhilosophyLean/HegelLogicSystem.lean#L7526) 尝试把两次否定写成严格复原，每步又保留先前所有规定，两步之间便连一项规定都加不进去。[foundedAndEnriched](../PhilosophyLean/HegelLogicSystem.lean#L7545) 把能由此导出的内容与此处明说的内容分开。两个位置可以互相导出，后一个仍多说出一项规定。这才容得下黑格尔在结尾并提的向后奠基和向前规定。
+[绝对理念，GW 12，242–253](https://www.hegel-system.de/de/werke/06/06-01.htm#A1842) 回顾整个方法。一个规定的否定带着它究竟否定了什么，取得的结果因而可以成为有了更丰富规定的新开端。[involutionStalls](../PhilosophyLean/HegelLogicSystem.lean#L7961) 尝试把两次否定写成严格复原，每步又保留先前所有规定，两步之间便连一项规定都加不进去。[foundedAndEnriched](../PhilosophyLean/HegelLogicSystem.lean#L7980) 把能由此导出的内容与此处明说的内容分开。两个位置可以互相导出，后一个仍多说出一项规定。这才容得下黑格尔在结尾并提的向后奠基和向前规定。
+
+## 《哲学全书》里从熟知的对象进入思维
+
+1830 年第三版从[第一节](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-1>)就把哲学的对象同宗教的对象联系起来。两者都以真理为对象，首先是神，又都论及自然和人的精神及其相互关系。意识早就以感觉、直观、表象等形式熟悉这些内容。说到自由、精神、神，[§8](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-8>) 甚至也用「经验过」这个词。只要内容曾出现在意识中，按这里的广义就[已属经验](../PhilosophyLean/HegelLogicSystem.lean#L692)。这几项对于经验科学的特殊之处，黑格尔归到它们一开始就显为无限的内容上。
+
+哲学要把这些内容作为思想来把握。思维有这种能力，本身也在需要论证之列。[§10](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-10>) 提到下水前先学会游泳的笑话，紧要处在考察认识能力这件事本身。检查另一件工具时，检查者可以另用工具。要检验认识，[检验本身已是认识](../PhilosophyLean/HegelLogicSystem.lean#L1638)。开头把思维本身当作思维的对象，看来还预设了一个对象。[§17](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-17>) 却说，思维正是在这项自由活动中给自己产生出对象。开头立刻采取的这个立场还得在科学终结时作为结果重新得到。这样才看得出[§18 分部的预示性](../PhilosophyLean/HegelLogicSystem.lean#L1666)。开头先说逻辑、自然、精神各考察理念的哪一面，须到一个领域从自身的内容越出自己的范围，才知道在何处划分。
+
+### 表象中并列的规定
+
+[§20 附释](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-20>) 把表象上帝时用的几个规定并排写出来。上帝创造世界，也全智，也全能。几个谓词有同一主词，彼此却[只用「也」相连](../PhilosophyLean/HegelLogicSystem.lean#L1849)。知性若把一项规定为因，另一项规定为果，才在两个规定之间设下必然的联系。
+
+同一篇附释随后从「这个」「这里」「现在」讲到「我」。说「我」时各自指自己，恰好排除其余所有人。这种排除本身却也是[人人说「我」时所作的事](../PhilosophyLean/HegelLogicSystem.lean#L1863)。黑格尔从语言中人人能说的「我」，讲到抽去我的种种特殊规定而只同自身发生关系。于是接下来的[§§21–24](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-21>) 可以接连说，反思改变了内容在表象中原有的形式，事物的真实本性才显出来，这真实本性又是[我的精神作为思维者的产物](../PhilosophyLean/HegelLogicSystem.lean#L1892)。就形式看，我放下自己的特殊意见。就内容看，我才深入事情本身。黑格尔在这层意义上称思想为客观思想。
+
+前面那个「也」字还在[旧形而上学的神名](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-29>)上起作用。一个谓词装不下上帝这个表象的丰富内容。添上许许多多神名，各自说出了不同内容，[它们相互的联系](../PhilosophyLean/HegelLogicSystem.lean#L1923)仍然要靠共用一个主词。拿上帝这个现成表象作尺度来决定哪些谓词适合它，还有一步在先。[§31](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-31>) 说，给出上帝这个主词，开头给出的只是名称，谓词才说出这个主词是什么。拿来作尺度的内容恰好有待这些思想规定来说明。
+
+[§§38–42](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-38>) 从经验主义转入批判哲学，用了同一个分析。许多次相同知觉还不能给出普遍性，看出一事接在另一事之后也还不能给出必然性。若只许知觉提供真理的根据，规律中的普遍和必然就只好[归到主体的习惯](../PhilosophyLean/HegelLogicSystem.lean#L1963)。若坚持普遍与必然正是经验本身不可少的规定，就须考虑[思维的自发性](../PhilosophyLean/HegelLogicSystem.lean#L1996)。黑格尔在叙述康德时先把联结杂多的工作归于同一个我，随后[在 §42 附释里](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-42>)追究由这个我取得范畴的办法。他认为借助一张已经列好的判断表，范畴本身的必然性仍有待说明。这是黑格尔对康德取得范畴的途径所作的判断。
+
+### 目的与直接的知
+
+到了[判断力](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-55>)，黑格尔看重的是普遍者能由自己规定特殊者这一思想。在有机自然中，目的就在材料自身中活动。[一个肢体对于另一个肢体](../PhilosophyLean/HegelLogicSystem.lean#L2178)既是手段又是目的。把这样的统一推到世界的终极目的，[§59](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-59>) 用条件式说，若照这个原则来理解理念的完整意义，设定目的的力量也就在世界上实现目的。紧接着的[§60](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-60>) 却把这里所说的善限定为我们的实践理性的道德法则。世界状态和事件同这善的和谐，在内容上已经克服主观和客观的对立。从和谐本身的地位看，若它只应当如此，只属于主观的确信，[原来的对立又恢复了](../PhilosophyLean/HegelLogicSystem.lean#L2287)。黑格尔的[脚注](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=130>)引康德限定终极目的概念用处的一段，所标的是《判断力批判》第 427 页。对读康德[§88，学院版第五卷第 454 页末](<https://www.korpora.org/Kant/aa05/454.html>)和[455 页初](<https://www.korpora.org/Kant/aa05/455.html>)，受限定的是[这一概念的运用](../PhilosophyLean/HegelLogicSystem.lean#L2208)。从和谐的地位读出对立的恢复，已是黑格尔的论证。
+
+[§§61–78](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-61>) 讨论直接知识。既然把当下直接有这种知当作一项事实，黑格尔就按经验来查。数学家立刻看到的[解答](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-66>)，可以恰是从前作过一番复杂分析的结果。基督教的[洗礼](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-67>)虽已是圣礼，仍带着继续接受基督教教育的义务。要说明宗教内容怎样成为自觉的知，须把这段教养放回它的形成。再看「神存在」的内容，单独放着的主观表象和什么都未规定的有，各自还说不出这里所肯定的真理。[§70](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-70>) 就从两者的统一中读出[彼此的中介](../PhilosophyLean/HegelLogicSystem.lean#L3016)。进入逻辑本身时，[§78](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-78>) 所以要求把直接性与中介各自独立、彼此相斥这个预设也放下。
+
+### 从「有」到规定了的有
+
+[§79 所列的三面](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-79>)和[§83 所列的三部](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-83>)分法不同。有、本质、概念依次就思想的直接性、反思与中介、返回自身而说。知性固定区别，辩证的一面见有限规定自己扬弃自己，思辨的一面把握其中的肯定内容。这三面都要[在每个逻辑内容上看](../PhilosophyLean/HegelLogicSystem.lean#L3448)。先看这三部中开头的一项。要用一个命题说出它的内容，可以说「绝对者是有」。[§85](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-85>) 在这里回指 §31。主词「绝对者」仍只是心里意指的东西，[规定全在谓词里](../PhilosophyLean/HegelLogicSystem.lean#L4353)。要考察的就是「有」。
+
+[§86 附释](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-86>) 提到从「我等于我」或理智直观开始的主张。这些形式若含中介，就已经走过从第一项到第二项的路，[预设了出发点](../PhilosophyLean/HegelLogicSystem.lean#L4366)。若只取其中纯粹直接的东西，依黑格尔看，所得也只是有。若把有认作一切变化中的持存者，或者可无限规定的质料，就已经为它[添上一种规定](../PhilosophyLean/HegelLogicSystem.lean#L4382)。开端所取的纯有是纯抽象。[§§87–88](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-87>) 称这抽象为绝对否定的东西，直接取来就是无。反过来，[无也是直接的、与自身相等的](../PhilosophyLean/HegelLogicSystem.lean#L4395)，在这一点上又是有。
+
+[§88 附释](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=164>) 接连改换例子来说明这里的抽象。「我的房子」有或没有，自然对我有分别。要说出分别，已经得说到我用房子做什么，房子同别的东西有什么关系。这些目的和联系正是开端处[还没取进来的规定](../PhilosophyLean/HegelLogicSystem.lean#L4428)。换到事情刚开头的情形，事情还没有形成，可是它既已开头，开端中已有这件事情的有。把开端说成事情的纯无，连「已经开头」也就落空了。黑格尔请读者从自己已有的[变易表象](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-88>)中找出这两个环节。说「同一个」明说了统一，说[「变易」](../PhilosophyLean/HegelLogicSystem.lean#L5608)才把统一中有与无互相过渡的不安也表达出来。
+
+还有一句格言的字序值得留意。[第三版第 107 页](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=168>)先写「某物只从某物生成」，后写「从某物只生成某物」。前一句追溯所从来，便排除了从无生某物。后一句限定生成的结果，连某物归于无也排除了。[两次限制的方向](../PhilosophyLean/HegelLogicSystem.lean#L5621)分别落在发生和消灭上。[§89](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-89>) 写变易本身的结果时，消逝的是有和无各自的直接性。结果采取有的形式，否定已经在这个有的里面，这就是定在。
+
+### 量、度和本质的关系
+
+定在有它的质，同一项质使某物有限，也使它能够改变。[他物自己又是某物](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-93>)，于是任取一段有限的进展，末端还留下一个某物。这种无穷进行一再恢复原要扬弃的有限者。若又把无限作为另一个东西摆在有限者旁边，有限者反倒给它[划了界限](../PhilosophyLean/HegelLogicSystem.lean#L5712)。[§95](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-95>) 说，某物对它的他物也已经是他物，走入他物的进展因而也是同自身的关系。附释还用碱和酸来说明这里所说的真无限。两者化合，各自都丧失一些性质。若把有限者和无限者的统一也想成中和，原先那个置于有限者旁边的无限者确实会这样为对方所限制。真无限则在过渡中[保持了自身](../PhilosophyLean/HegelLogicSystem.lean#L5726)。到[§§96–98](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=174>)，一以排斥同自身区别开，设定多一。诸一相斥也就已经彼此相关。量里的分立和连续都从这层关系取得规定。
+
+[§102 附释](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-102>) 把「一」放回最熟悉的计算里。数一些一，得一个数。把已是数的东西合计起来，所加的数原可任取。等到所加的各数相等，任何一个都可作单位，其余就看有几个这样的单位。[数 n 个 u](../PhilosophyLean/HegelLogicSystem.lean#L5787) 得到乘积。把单位同个数互换，或把它们取成同一个数，[前者仍是原数，后者得平方](../PhilosophyLean/HegelLogicSystem.lean#L5838)。这里用自然数重作运算可以验出这几条等式。黑格尔更要从单位与个数所能取得的相等关系，说明他所列运算的先后和种类。
+
+在度中，量又同质结合。越出一度，所得的量的关系自己也是度。[§§109–111](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-109>) 先说度不断取消又恢复，随即把握度在自己的否定中仍然是度。至此，[有经自己的否定同自身发生关系](../PhilosophyLean/HegelLogicSystem.lean#L5973)，它原来的直接性已降为环节。本质一部讲区别时，这层中介落在区别的两项自身上。[§119](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-119>) 举路程为例，向西走和向东走，路程都取六个 *Meilen*。正、负方向抵消，抽去相反方向，每一项仍有同样的路程。双方作为正与负各由对方规定，同时有[共同的量](../PhilosophyLean/HegelLogicSystem.lean#L8073)。
+
+说到整体，[各部分](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-135>)既各自独立，又只在合成这同一整体的关系中才是部分。说到力，[表现](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-137>)像是力离开自身的活动，力却正是在表现中才回到自身，才成为力。到[相互作用](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-155>)，受作用者本身也是实体，便也活动而反作用于原来的原因。两项各在规定另一项时规定自己。[§§157–159](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-157>) 把起初还隐藏的必然性在这里显明出来，当作从实体转入概念的根据。在区分开来的规定中仍同自身相处，是这里[把必然性的真理称作自由](../PhilosophyLean/HegelLogicSystem.lean#L6685)所据的那层意思。
+
+### 各格中的中项和目的的实现
+
+判断中的主词本身逐渐说出了联系主谓两端的根据。[§179](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-179>) 把「这所房屋好」说成「如此这般构成的这所房屋好」。给出[这所房屋的具体构造](../PhilosophyLean/HegelLogicSystem.lean#L2100)，就可以说明它怎样合乎房屋的规定。前面读第一格时从个别经特殊联到普遍，正是把这个中介明说出来。
+
+到[§§197–198](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-197>)，黑格尔又把三格用在客观性本身。相对中心既有中心性，又有依存性，先在绝对中心和依存的客体之间居中。依存的客体本身又使两个中心区分开来并彼此联系。最后，绝对中心也把相对中心和依存的客体区分开来，以普遍重力把它们联成一体。[三个中项](../PhilosophyLean/HegelLogicSystem.lean#L969)各凭不同的规定发生中介作用。附释紧接着用国家来解释这层组织关系。个人凭自己的需要同社会、法和政府相联，个人的活动又使需要得到满足，使普遍者有了现实，国家和法本身还维持着个人及其满足需要的条件。
+
+化学过程中，彼此有别的规定在中性产物中消失。要让它们重新分开，还得[另起一个过程](../PhilosophyLean/HegelLogicSystem.lean#L987)。到目的关系，目的借手段使材料具有它要求的形式。有限目的实现出来的产品又只是另一目的的[手段或材料](../PhilosophyLean/HegelLogicSystem.lean#L1001)。[§212](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-212>) 指出，正因为产品在这里随即又只算手段或材料，原来仿佛同目的对峙的客体也已失去那种独立性。生命把这一统一实行在肢体的活动里。肢体各以别的肢体为手段，各自的活动又回到[同一个生命主体](../PhilosophyLean/HegelLogicSystem.lean#L1015)。
+
+[§234](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-234>) 写到善的实现，行动消除了目的只属主观这一限制，又把理论认识中客观世界本身有真实内容的前提提了出来。两者的统一引向绝对理念。[§237](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-237>) 把逻辑的整个体系说成理念的内容。在形式这一面，理念只留下这个内容的方法，即对各环节效力的确定的知。[§§242–243](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-242>) 回看整个进程，开端和对它的否定都以环节的地位保存在统一中。这样，直接性虽又出现，已含有取得它的中介。黑格尔又称方法为内容的灵魂和概念。到第三部末尾，同一说法要用来说明认识本身在全书中的位置。
 
 ## 《哲学科学全书》的自然哲学
 
-[1830 年《哲学全书》§244](https://www.hegel-system.de/de/werke/08/08-01.htm#enz-244) 写到自然时，说的是理念的绝对自由。它把直接的理念作为自己的映现，自由地从自身放出为自然。[§249](https://www.hegel-system.de/de/werke/09/09-01.htm#enz-249) 又限定，依概念次第展开自然的诸阶段，并不要求后一种自然形态由前一种自然地产生。
+[1830 年《哲学全书》§244](https://www.hegel-system.de/de/werke/08/08-01.htm#enz-244) 写到自然时，说的是理念的绝对自由。理念在逻辑中以自己为对象。这里取理念自身的特殊性、他在这一环节，它把直接的理念作为自己的映现，[自由地从自身放出为自然](../PhilosophyLean/HegelLogicSystem.lean#L2115)。到[§247](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-247>)，外在性成了自然自己的规定。各阶的差别会表现为彼此外在、各自独立的存在。由此也就容易把一个领域过渡到另一个领域，想成在一个遥远的过去一种东西实际生出了另一种东西。
 
-[§246 及附释](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-246>) 给经验物理学及其对规律、属类的整理以先行工作，要求哲学重新认识规定之间的内在必要。力学从空间、时间、位置、运动到有重性的物质，走到太阳系。[§270 附释](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-270>) 赞扬开普勒，也质疑牛顿将那些规律改写为力的规定到底说明了什么。在逻辑学所说的形式根据里，说明曾把待说明的内容原样重复。这里可以按黑格尔给出的号次和公式，查一查证明中还用了哪些东西。
+[§249](https://www.hegel-system.de/de/werke/09/09-01.htm#enz-249) 特别提到动植物从水中产生和较高的动物组织由较低的发生这两种设想。在他的划分中，自然各阶的相继有其概念上的必然性，所据的是构成自然根据的理念。概念在自然中或只是内在的，或作为活的个体存在。因此说到实际发生的形态变化（*Metamorphose*），他[把它限于活的个体](../PhilosophyLean/HegelLogicSystem.lean#L1044)。整个阶段的进展与个体的变形在这里各有特定的承担者。
 
-[§270 附释第一点](<https://www.hegel-system.de/de/werke/09/09-01.htm#A620>) 从开普勒第三定律写起。同一中心下，A³/T² 为常数。把它写成 (A/T²)A²，称 A/T² 为重力，这个量便同 A 的平方成反比。取周期作 T，以半长轴来量轨道大小 A，[ellipse](arguments/Hegel.lean#L322) 核实这一步代数变换。下面的数字用来验算。取 A＝1、T＝1，再取 A＝4、T＝8，前后比例相合。试只看后一条轨道。若焦点离中心二，近、远两端离焦点便是二与六。整条轨道的 A 和 T 不变。另取三十六作反平方关系的比例常数，便于两端都用整数验算。单凭 A 和 T 得出的同一个量不能在两端分别等于 36/2² 和 36/6²。圆的半径既量轨道大小，也量物体到力心的距离。沿椭圆运动，这两个量不能互换。要从跨轨道的比例说到沿同一椭圆的力，还要用到焦点和沿弧运动的条件。
+[§246 及附释](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-246>) 说，物理学已在寻求力、规律和种属，组织它们的关系。经验物理学是自然哲学形成的条件。即使哲学已经从概念说明某一规定，陈述时仍须指明[同这项规定相应的经验现象](../PhilosophyLean/HegelLogicSystem.lean#L6762)，还须说明现象相应在哪里。黑格尔把这项工作同为内容的必然性提供根据分开。后者在他看来要出于概念本身。
+
+### 地点、落体与行星运动
+
+力学先在[地点](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-261>)中把空间同时间联在一起。地点这个空间中的个别点同时又是现在。[现在消逝](../PhilosophyLean/HegelLogicSystem.lean#L1058)，地点的空间规定又在另一地点出现，黑格尔把这重变化叫作运动。说到[运动的传递](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-265>)，两个物体按质量只有量的差别，因而可以暂时成为一体，有共同的运动。两者又各是一个一，因而有抵抗。运动量用质量和速度的乘积表示，[加大质量而按比例减小速度](../PhilosophyLean/HegelLogicSystem.lean#L6775)，乘积仍可相同。
+
+[§267](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-267>) 把下落称为相对自由的运动。下落是物体自身重性的表现，离开中心多远这个条件还由外部给定。说到落体定律，他在[第三版第 257–258 页脚注](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=318>)称许拉格朗日先从自然中接受路程 s = bt² 这一关系，再应用函数的展开。只取这个平方关系，把 t 延长一段 h，[新增的路程](../PhilosophyLean/HegelLogicSystem.lean#L6793)就是 2bth + bh²。这里按自然数验算两项。黑格尔在脚注后半讨论一般函数展开时，还要追究其中哪些项有确定的力学意义。
+
+到了[§270 附释](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-270>)，黑格尔称赞开普勒的发现，接着逐一列出牛顿的卷、节和命题号。在逻辑学所说的形式根据里，说明曾把待说明的内容原样重复。读这里的公式，需要分清从给定的比例已经能算出什么，哪些结论还用到了运动的几何条件。
+
+[§270 附释第一点](<https://www.hegel-system.de/de/werke/09/09-01.htm#A620>) 从开普勒第三定律写起。同一中心下，A³/T² 为常数。把它写成 (A/T²)A²，称 A/T² 为重力，这个量便同 A 的平方成反比。[比较两个运动的 A/T²](../PhilosophyLean/HegelLogicSystem.lean#L7419)，只须利用等式两端同乘分母，就能验明这一步和比值的大小次序。取周期作 T，以半长轴来量轨道大小 A，[ellipse](arguments/Hegel.lean#L322) 核实这一步代数变换。下面的数字用来验算。取 A＝1、T＝1，再取 A＝4、T＝8，前后比例相合。试只看后一条轨道。若焦点离中心二，近、远两端离焦点便是二与六。整条轨道的 A 和 T 不变。另取三十六作反平方关系的比例常数，便于两端都用整数验算。单凭 A 和 T 得出的同一个量不能在两端分别等于 36/2² 和 36/6²。圆的半径既量轨道大小，也量物体到力心的距离。沿椭圆运动，这两个量不能互换。要从跨轨道的比例说到沿同一椭圆的力，还要用到焦点和沿弧运动的条件。
 
 黑格尔在第二点写出了牛顿的书名、卷、节和命题号。[初版第一卷第二节命题一](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=51>)讲向心力作用下向径扫过的面积同时间成比例。[命题四推论二](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=55>)给出匀速圆周运动中向心力按半径除以周期平方相比。[推论六](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=56>)再加周期平方与半径立方成正比，推出反平方关系。第三节[命题十三的两条推论](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=69>)回看椭圆、双曲线、抛物线三题，把圆收在椭圆之内，并撇开直向中心的情形。[命题十五](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=70>)又用两条椭圆的通径、面积和轴长之比，从力律推出周期平方同长轴立方成正比。[命题十七（问题九）](<https://archive.org/download/philosophiaenat00newt/philosophiaenat00newt.pdf#page=72>)给定反平方律、力的绝对量、出发点、速度和方向，求经过这一点的轨道。黑格尔自己也说，为了给常量定值，还得用某时刻的位置和最初冲击的强度。在他看来，正是这些经验条件使轨道成为椭圆，因而椭圆这一规定的必然性还在公式以外。
 
@@ -334,33 +400,59 @@
 
 他在[附释末段](<https://www.hegel-system.de/de/werke/09/09-01.htm#seite-twa9-92>)试作自己的推演。圆只用一个半径就已确定。自由运动中空间与时间有质的差别，这差别还须呈现在空间自身之中，轨道便需要两项规定。他由此说，返回自身的轨道本质上是椭圆。但两项规定怎样使返回自身的曲线具有椭圆特有的性质，这里还缺一步。再将到中心的距离与一定时间内经过的弧合起来，所量的便是扇形，因而可以比较等时扫过的面积。到[第三定律](<https://www.hegel-system.de/de/werke/09/09-01.htm#seite-twa9-93>)，时间从比较各扇形的共同单位变为整个周期，空间也改按轨道大小来量。这使我们能回头读懂开头的 A，也使他随即将轨道大小与到中心的距离等同起来的那一步值得细查。
 
-物理学讲具有自身特殊规定的物体，[§299](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-299>) 以声音举例，物质部分的外在排列受扰又恢复，振动属于这个凝聚起来的物体本身。到有机物理学，地质的有机体、植物、动物又以不同方式使各部分从属于个体的形成。[§350](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-350>) 从动物的肢体说起。外形上各有区别的部分成为肢体，动物在同外物打交道时仍把自身维系为一体。到[§351](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-351>)，黑格尔把自行移动、发声、体温和时断时续的摄取列在一起，尤其强调感觉（Gefühl）。在感觉里，个体有了某个特定的感受，还能在这份规定性中保持自己。[§352](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-352>) 随即把维持自身说成一项活动。活物要不断地再生产自身，才能是它所是。这里的「有机体」跨得很宽，不能一律按今天生物个体的分类来换词。
+### 一条弦的两侧与发声的物体
 
-自然哲学末尾 §§367–376 写动物的类与个体的死亡。[succession](../PhilosophyLean/HegelLogicSystem.lean#L6576) 令每一代都有人，每一个体又都终将消失。这只说明可以怎样接替。到[§381](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-381)，黑格尔把自然称为精神「对我们而言」的前提，又把精神称为自然的真理。
+物理学考察物体自身的特殊规定。先说光、物体同光的关系和一般的物理元素。空气、火、水和土性各有规定，到[气象过程](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-286>)，它们又在同一个地球过程里产生并取得存立。转到个别物体，[§293](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-293>) 把比重规定为重量和体积的比。重量和体积同倍增加，[这个比保持不变](../PhilosophyLean/HegelLogicSystem.lean#L1107)。若重量不变而体积增加，[比重便改变](../PhilosophyLean/HegelLogicSystem.lean#L1113)。
+
+[§299](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-299>) 讲声音。一个有凝聚力的物体受到扰动，它的各部分原有的外在排列一再受破坏又恢复。弦或杆弯曲时，朝向振动弧圆心的一侧缩短，外侧伸长。说到由此而来的比重和凝聚的变化，有两种文字。[第三版第 298–299 页](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=359>)和 [GW 20 第 299 页](https://hegel.idealismedition.com/text?work=gw-20#page-306)作 *von jener … vermindert, von dieser vermehrt*。照上句两侧的先后次序读，减少的是前者，即内侧，增加的是后者，即外侧。[§301 通行网页](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-301>)把 *dieser*、*jener* 换了次序。若另加各段重量相同、截面积相等的条件，较短的一段体积也较小，按 §293 [算出的比重反而较大](../PhilosophyLean/HegelLogicSystem.lean#L6837)，合于网页的次序。这项计算只及比重，所加的两个条件在原句里都没有写出。
+
+到[§302](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-302>)，黑格尔从这种交替本身说到热。物质的各部分每次恢复外在排列，下一次震颤又把这一排列破坏。黑格尔把交替本身看作对这种特殊存立的否定，进而把比重和凝聚的这种「实在的观念性」称为热。发声、受击和摩擦的物体发热，是他在附释所举的现象。
+
+考察已形成的物体时，[§314](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-314>) 用第三极说明磁体的两端。正文说一端吸引第三者，另一端排斥它。附释要说明两极「同名」，却说它们同受第三者吸引，或同受它排斥。从「吸引第三者」读到「受第三者吸引」，[还用到作用的相互性](../PhilosophyLean/HegelLogicSystem.lean#L6876)。到[电的接触](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-324>)，物体把物理差别传给另一物体，各自还保持机械上的独立。进入化学过程，物体整个的具体本性才卷入变化。
+
+### 有机体在终点重建开端
+
+一种物质在这一次化学过程中作条件，在另一次里又作[产物](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-329>)。单看一次过程，[§335](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-335>) 说火在中性物中熄灭。把各过程合起来看，起初直接给定的条件本身也成了产物。以此为线索，[§§336–337](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-336>) 说到能自己点燃、自己维持的过程。[有机体的规定](../PhilosophyLean/HegelLogicSystem.lean#L1121)就在于它能在终点重建开端。
+
+地质的有机体把不同物体联成地球这一普遍系统，给活物提供条件和材料。植物维持自身时分出芽和枝，[每一部分又可是一株植物](../PhilosophyLean/HegelLogicSystem.lean#L1147)。黑格尔因而说个体的形成同再生产同类在这里重合。[§350](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-350>) 转到动物的肢体。外形上各有区别的部分成为肢体，动物在同外物打交道时仍把自身维系为一体。到[§351](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-351>)，黑格尔把自行移动、发声、体温和时断时续的摄取列在一起，尤其强调感觉（*Gefühl*）。在感觉里，个体有了某个特定的感受，还能在这份规定性中保持自己。[§352](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-352>) 随即把维持自身说成一项活动。活物要不断地再生产自身，才能是它所是。
+
+动物的取食改变所摄取之物原有的质，可每次也只就此时此地的个别对象得到满足。[§362](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-362>) 由这种个别性说明需要的再起。在生殖中，[同一个类又取得实存](../PhilosophyLean/HegelLogicSystem.lean#L1175)。生出的个体有别于亲本，自己也还会消逝。就此而言，[§370](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-370>) 又用了逻辑学中「坏无限」的说法。
+
+[§376](<https://www.hegel-system.de/de/werke/09/09-01.htm#enz-376>) 称自然者的死为这一结果的抽象一面，直接的个别性同普遍性之间的形式对立消失了。下一句把主词换成生命理念中的主体性。主体性的现实摆脱直接性，它本来所是的概念才[成为自为的](../PhilosophyLean/HegelLogicSystem.lean#L6939)。§376 最后一个词就是「精神」。到[§381](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-381)，自然是精神「对我们而言」的前提，精神作为自然的真理又是自然的绝对在先者。所谓返回自身，恰须经过概念在自然中所取得的外在客观性。
 
 ## 主观精神中的身体、自我意识和意志
 
-主观精神先从灵魂的自然规定、身体感觉写起。在[§410](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-410>)，学会的动作变成习惯，不必每做一步都把注意力拉回这一步，才腾得出身来做别的事。习惯的两面都得保留。动作仿佛成了第二自然，也正因此可给自由活动使用。人类学之后是较短的现象学，止于理性。早书中那些宗教和历史的形态并未照旧收入。
+主观精神从灵魂的自然规定和身体感觉写起。[§400](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-400>) 说到原则和宗教须在心里。「起源于感觉」只说感觉是内容[最初出现的方式](../PhilosophyLean/HegelLogicSystem.lean#L6958)。恶的内容也会这样出现，所感的究竟是善是恶还得从内容来判断。到了[§403](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-403>)，一项久已遗忘的知识在病中重新出现，病后也未必能再取用。黑格尔从再现回推原有的保存，由此分出灵魂中已有的规定和主体当下能够支配的规定。
 
-回到[§§434–436](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-434)，主奴关系如今写在主观精神之内。维持仆人的生活使需要的满足成为共同操心的事。欲求的对象逐渐变成要留待日后使用的手段，须取得、保存和加工。仆人也在服事中逐渐磨去自己一己的任性。到普遍自我意识，双方都要在自由的对方那里知道自己获得承认。
+[§410](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-410>) 从另一面讲这种支配。耐寒的人仍会感到冷，却可以不让反思和当前所做的事都被冷缠住。习惯把一种感觉或动作化为灵魂自己的所有，使它有余地[从事别的活动](../PhilosophyLean/HegelLogicSystem.lean#L1194)。身体也在这种活动中形成。[§411](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-411>) 从直立的姿势说到手、口、笑和哭，身体已成了灵魂的记号。这种表现还带有自然形态的直接性，末尾所以把语言称作更完善的表现。
 
-心理学考察精神怎样取得并支配表象。[§458](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-458>)举过帽徽的颜色。颜色用作记号时，让正在眼前的颜色退居次位，指向另一层意思。附释接着把记号比作移入了异己灵魂的金字塔。直观按自己的性质对所表达的内容有一定提示，才接近他在这里说的象征。声音用作记号，可以负担全然不同的内容。[sign](arguments/Hegel.lean#L70) 取两个声音，两套指派都能从所指回到原音，对哪些声音同指也完全相合，却给每个声音不同所指。
+人类学之后是止于理性的现象学。黑格尔在[§418](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-418>) 特意回指《精神现象学》旧书第 25 页以下论感性意识的地方，又把「这里」和「现在」[归给直观](../PhilosophyLean/HegelLogicSystem.lean#L6987)。在感性意识这一步，先说对象对于意识是外在的。再说它自身有空间、时间的规定，就已用到后面论直观的内容。经过知觉，知性在变动的现象中把握[保持同一的内在区别](../PhilosophyLean/HegelLogicSystem.lean#L1219)。[§423](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-423>) 说，在规律里，一项规定就在另一项之内。意识据以把主体同对象分开的独立性也就消失，所面对的是同自己没有区别的对象，即自身。
+
+[§430](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-430>) 讲承认时，自我意识在另一个我身上看见自身，又面对一个完全独立于自己的对象。要让对方看见自己是自由的，得扬弃各自直接的实存。可这直接性又是身体，是我同别人发生关系的中介。到了[§432](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-432>)，承认就采取生死斗争的形式。双方都在冒生命危险，也都要保存生命，因为生命是自由的实存。一方死亡，[承认本身也就失去了实存](../PhilosophyLean/HegelLogicSystem.lean#L1238)。一方为保存生命而放弃受承认时，承认先以不平等的形式留下。到[§§434–436](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-434)，维持仆人的生活又使需要的满足成为共同操心的事。欲求的对象逐渐变成要留待日后使用的[持久手段](../PhilosophyLean/HegelLogicSystem.lean#L6999)，须取得、保存和加工。仆人也在服事中逐渐磨去自己一己的任性。普遍自我意识里，我知道自己在自由的对方那里得到承认，又须我自己[承认对方并知道他是自由的](../PhilosophyLean/HegelLogicSystem.lean#L7014)。
+
+心理学考察精神怎样取得并支配表象。原有的形象已经脱离最初直观的时地。眼前又见到相同内容，把现前直观归到保存的形象之下，便能[认出这是原来已有的](../PhilosophyLean/HegelLogicSystem.lean#L1260)。在[§458](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-458>) 所说帽徽的颜色上，眼前的颜色却能使人想到另一层意思。附释把记号比作移入了异己灵魂的金字塔。直观按自己的性质对所表达的内容有一定提示，才接近他在这里说的象征。声音用作记号，可以负担全然不同的内容。[sign](arguments/Hegel.lean#L70) 给两个声音排了两套指派。即使每一套都能从所指读回原音，也都把同样的声音归在一起，单看这些联系仍定不下某一声音指什么。这一步另用了可读回原音的条件。
 
 ### 名字、背诵与思维
 
-[§459](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-459>)说，声音一发出就消逝。黑格尔恰在这点上看出声音适于作记号的理由。声音一经发出，其存在本身就有这个消逝的过程。智能还可以从自己身体发出声音，分节说出不同的表象，使内在的东西有一个能听得见的存在。说出一声，声音过去了，声音同表象的联系也可能只发生这一次。[§§460–461](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-460>)把这层联系本身交给记忆。记住一个名字，就把一次的结合变成持久的结合。
+[§459](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-459>) 说，声音一发出就消逝。黑格尔恰在这点上看出声音适于作记号的理由。智能可以从自己身体发出声音，分节说出不同的表象，使内在的东西有一个能听得见的存在，这存在本身随即消逝。声音同表象的联系也可能只发生这一次。[§§460–461](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-460>) 把这层联系本身交给记忆。记住一个名字，就把一次的结合变成持久的结合。
 
-[§462 正文及附释](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-462>)说到再现的记忆，凭名字认得事物，也随事物唤得出名字。懂得 *Löwe* 这个词，听见它时无须眼前有狮子，心里也不必先浮出一幅狮子的形象。紧接着那句「我们是在名称中思维的」，出现在他批评古代记忆术之前。若记一篇文章，先在想象里固定一排图像，再把文章里的表象逐个系到图上，背时便好像照着那幅图念。图像同所记的内容相去太远，联系难免牵强。再用这排图像去记另一篇，按黑格尔的说法，先前系上的东西又会被抹去。
+[§459 附释](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-459>) 还以化学和矿物学中的名称为例。若要求名称本身像定义，写出事物的种属规定，关于事物内在关系的见解改变，[名称也就得改](../PhilosophyLean/HegelLogicSystem.lean#L7030)。黑格尔举出盐酸的名称屡次改变，借此说明依某一种分析写定表象的困难。他说字母文字是[记号的记号](../PhilosophyLean/HegelLogicSystem.lean#L7042)，因为它标出语音的成分，语音又是记号。这个中介在熟练阅读时可以不再进入意识。
 
-[把两篇材料排在同一张图上](../notes/HegelStudy.md#用同一幅图记两篇文章)，可以看清复用时遇到的困难。同一位置若须念出两个不同的词，至少还要有一项能区别这两次使用的提示。反过来，只要所有用词相异的位置都有这样的提示，就可以按位置和提示写出一张两篇都读得回来的表。用篇名也行。这里检验的是复用时能否分辨两次所系的内容。旧的联系是否真会从记忆中消失，还得另找证据。
+[§462 正文及附释](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-462>)说到再现的记忆，凭名字认得事物，也随事物唤得出名字。懂得 [*Löwe* 这个词](../PhilosophyLean/HegelLogicSystem.lean#L1277)，听见它时无须眼前有狮子，心里也不必先浮出一幅狮子的形象。紧接着那句「我们是在名称中思维的」，出现在他批评古代记忆术之前。若记一篇文章，先在想象里固定一排图像，再把文章里的表象逐个系到图上，背时便好像照着那幅图念。图像同所记的内容相去太远，联系难免牵强。再用这排图像去记另一篇，按黑格尔的说法，先前系上的东西又会被抹去。
 
-到[§463 及附释](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-463>)，黑格尔却特别看重把一串彼此没有意义关联的专名照次序背出来的能力。他举的另一个细节是，文章背得滚瓜烂熟，脱口而出时往往没了轻重。按意思把重音读对，唤起词义，反而容易扰乱背诵。若词与词之间靠意义相通，自然可以循着意思往下说。即使暂时撇开意义，先后次序竟也能保存下来。此时把这一列名称联结起来的，黑格尔称为「空的纽带」，也就是我自己。
+[把两篇材料排在同一张图上](../notes/HegelStudy.md#用同一幅图记两篇文章)，同一位置有时要读出两个不同的词。若还记着篇名，靠位置和篇名就能分别读出它们。这里另许读图时有提示。黑格尔说先系上的表象会被抹去，涉及实际记忆的保持。紧接着他又借 *auswendig* 这个词说到背诵的两种情形。照着想象中的图读，仍须有一列图像摆在眼前。真正熟记以后，所背的内容从「我」的深井里取出，从内里说出来。
 
-[关于次序的一项检验](../notes/HegelStudy.md#一段话怎样背到末尾)单取背诵时的接续。若每一步只从当前名称决定下一步，一串有结尾的名称只要有重名，两次到达这个名字时就会得到完全相同的下文，连到停止还差的步数也须一样。记得念到哪个位置，就可以让重名各得其位。这里另设的接续规则使我们看清，保存一个固定次序比认出正在念的那个名字多做了一步。
+到[§463 及附释](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-463>)，黑格尔却特别看重把一串彼此没有意义关联的专名照次序背出来的能力。他举的另一个细节是，文章背得滚瓜烂熟，脱口而出时往往没了轻重。按意思把重音读对，唤起词义，反而容易扰乱背诵。意义暂且撇开了，先后次序还保存着。
 
-[§464](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-464>)由此转到思维。尽管词序像现成的东西那样摆在我面前，把它保持在这里的却是我自己的活动。原来分别落在外在名字和内在意义上的两面，至此都落到智能自身。这使黑格尔能说，思维的客观性已有一个环节在记忆中出现。接下来他说思想「不再有意义」，随即补明，主观的东西已不再同思想的客观性分立。[§§465–468](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-465>)还须由认出事物走到把握它自身的联系。知性把表象加工成属、种、规律，作出判断，经过推论见到其中的必然性。智能知道自己规定了内容，又知道这个内容有其存在，黑格尔这才称之为意志。
+这种记忆叫作机械记忆。§463 明指逻辑学的[§195](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-195>)，而在那里，黑格尔说明形式的机械关系时，恰把背诵同压力和冲击并举。一个词接着另一个词，词与词之间的关系完全外在。到了精神哲学，联结这列名称的「空的纽带」、把它们牢牢系在一定次序上的力量，就是我自己。
 
-实践精神从感受、冲动和选择走到给种种满足求一个整体的幸福。到 §§481–482，自由意志要的内容包括自由本身。这就转到客观精神。意志还要给自己的自由一种外在的、可以共同承认的存在。把意志放进一件物并让他人也能辨认这一点，是下面占有和所有权的题材。
+[背诵的附证](../notes/HegelStudy.md#一段话怎样背到末尾)取「甲、乙、甲、乙」这四个字来解释次序。第一个乙后面是甲，第二个乙念完就该停。若只让刚念过的字决定下一步，两次念到乙便得有同样的下文。记得念到哪个位置，就能分别接下去或停住。用位置分开两次的乙，是这项附证补给的办法。
+
+[§464](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-464>)把机械记忆当作通往思维的过渡。上节附释回顾了取得这一能力的三个环节。直观里，智能起初发现了外在的规定。表象把所发现的收回自身，变成自己的。到机械记忆，智能把自己的东西变成外在的存在，恰好又能当作现成的东西来发现。原来分别落在外在名字和内在意义上的两面，至此都属于智能自身。黑格尔由此说，思维的一个环节即客观性已在记忆中出现。接下来他说思想「不再有意义」，随即补明，主观的东西已不再同思想的客观性分立。[§§465–468](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-465>)还须由认出事物走到把握它自身的联系。知性把表象加工成属、种、规律，作出判断，经过推论见到其中的必然性。智能知道自己规定了内容，又知道这个内容有其存在，黑格尔这才称之为意志。
+
+实践精神中，[§473](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-473>) 把恰好遇到合意的东西同意志的满足分开。意志自己作出规定，内在规定与实存的相合也要[由它自己造成](../PhilosophyLean/HegelLogicSystem.lean#L1291)。选择让一种冲动得到满足，仍会遇到其他冲动的要求。把诸满足的整体当目的，就说到幸福。可一旦说出[幸福具体在于什么](../PhilosophyLean/HegelLogicSystem.lean#L7072)，肯定的内容仍来自种种冲动，取舍又有赖于个人的感受和喜好。
+
+[§§481–482](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-481>) 称现实的自由意志为理论精神和实践精神的统一。它要[知道自由是自己的概念](../PhilosophyLean/HegelLogicSystem.lean#L1307)，才能以自由本身为对象和目的。目的活动还要给这种自由以客观的存在。把自己的意志置于一件物中，使他人也能辨认这一点，便是接下去讲占有和所有权的起点。
 
 ## 《法哲学原理》中的自由意志
 
@@ -590,24 +682,88 @@
 
 上述历史划分属于黑格尔自己的叙述。他怎样选取史事，在传下来的讲演中看得很清楚。[《全书》§393](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-393>)已经把地理上的世界各部分同人的所谓种族差异相接。[《历史哲学讲演录》传本](<https://www.hegel-system.de/de/werke/12/12-01.htm#A144>)把迦太基按腓尼基殖民地归给亚洲，把埃及放在人类精神由东向西的过渡中考察，宣称埃及不属于非洲精神。由此划定的范围已经排除了这两段历史。再用剩下的记录断言非洲没有历史发展，就把裁取材料的结果当作这个断言的证据。常见传本由不同年份的讲课材料经身后整理而成。要把这段话逐字归到某一年的课堂，仍须核对相应的讲稿和听课笔记。
 
+## 《全书》从客观精神过渡到绝对精神
+
+回到《全书》，[§486](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-486>) 把法的范围一直推到自由意志各方面的实存。就同一内容取得实存而言是权利，就主观意志应当实现它而言是[义务](../PhilosophyLean/HegelLogicSystem.lean#L1320)。财产关系里，我须把物作为人格的财产来占有，涉及别人时便有[他人尊重这项权利的义务](../PhilosophyLean/HegelLogicSystem.lean#L7089)。家庭里，黑格尔把子女服从教养的义务说成他们受教养而成为自由人的权利。义务和权利都得就在这种关系中要实现的内容来理解。
+
+[§492](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-492>) 把契约追溯到所有权。既然我的意志在物中，就只有我自己才能把它撤回。物要归别人所有，也须有对方的意愿。[§493](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-493>) 明引 §462，订约所说的「词」在表象的领域里[已经是行为和事情本身](../PhilosophyLean/HegelLogicSystem.lean#L7055)。约定完整地表达一方放弃财产、另一方接收财产的意志。黑格尔说，若要等到一方履行契约才生效，就会有无穷倒退。把这句话展开来看，称这一次行为为履约，已经以契约有效为前提。若要使它有效，依刚才的假定便得先有另一次履行，[这样就找不到第一次履行](../PhilosophyLean/HegelLogicSystem.lean#L1347)。
+
+这里论的是关于外物的意志，约定的表达还没有把内心是否诚实算进来。[§498](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-498>) 说[欺诈保留了承认权利的形式，却拿掉它的内容](../PhilosophyLean/HegelLogicSystem.lean#L1370)。他在这里回指[§173](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-173>) 中的「个别者是个别者」。在这项同一判断里，主词和谓词之间只留下一种空的联系。
+
+进入道德，[§504](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-504>) 把外界发生的改变同主体认作自己行动的内容分开。事情一经做出，外部条件就有自己的作用。主体以[原先知道并且愿意的部分](../PhilosophyLean/HegelLogicSystem.lean#L1382)为自己的行动。再有多项义务互相冲突，[§508](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-508>) 让决断直接显出每项特殊义务都声称绝对有效的困难。决断总有排除在外的一项。到了[§516](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-516>)，个人所处的现实关系才给出他该做什么。前面所说的教养使子女有精神上的「第二次出生」，[成了独立的人格](../PhilosophyLean/HegelLogicSystem.lean#L1404)，也就使他们离开原来的家庭。
+
+市民社会里的劳动越来越单一，因而容易操作并可增产，也使劳动者更依赖社会联系。同一技能变得机械化，机器代劳就有了可能。这是黑格尔在[§526](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-526>) 从劳动的抽象化同时取得的[几项后果](../PhilosophyLean/HegelLogicSystem.lean#L1417)。社会的财富中已有所需之物，个人取得它还须经由所有者的意志，也得[有可供交换的手段](../PhilosophyLean/HegelLogicSystem.lean#L7141)。
+
+要使权利有客观的实存，法律还须作出明确的规定。[§529 附释](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-529>) 举了三年、十塔勒，又列出二年半、二又四分之三年、二又五分之四年。[第三版第 522–523 页](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=583>) 把金额与年数并举。只取年数，[在任何少于三年的刑期和三年之间都还可以细分](../PhilosophyLean/HegelLogicSystem.lean#L7156)。黑格尔说，凭概念无法决定这些数目中究竟哪一个公正，在这个领域作出决断却更为重要。进入法庭，[§531](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-531>) 又说到本来就有的权利还要能在法庭上得到证明。认定事实和把法律适用于已认定的事实各是[一种职能](../PhilosophyLean/HegelLogicSystem.lean#L7168)，他还把分开行使这两种职能同一定要分设两个合议庭区别开来。
+
+司法关涉市民社会中人格自由的抽象一面。个人怎样才有生活保障，仍随需要的变动、地区、各民族的交往等而转移。[§§533–534](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-533>) 因而说到以保障需要得到满足为目的的公共管理，也说到[行会](../PhilosophyLean/HegelLogicSystem.lean#L1444)。行会在本行业内既保障成员的资财，又让成员为同行的共同目的自觉出力。到[§535](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-535>)，国家把家庭里表现为爱的统一，同市民社会里各人出于自己的意志、有所认识地活动的原则结合起来。
+
+[§540](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-540>) 把民族对自身原则的确定意识同相应的宪制说成[彼此预设](../PhilosophyLean/HegelLogicSystem.lean#L1457)。人民要在现实组织里看见这些原则，才有对它们的确定意识。这样的宪制也有赖于民族精神已经有这种自觉。附释把宪制和民族精神写成经历同一个发展过程。到[§542](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-542>)，黑格尔还须说明国家统一的决断意志以何种方式存在。他排除了法人和多数决定，把这种意志的现实存在限于[一个作最后决断的个人](../PhilosophyLean/HegelLogicSystem.lean#L7184)。正是这个条件让他从统一的决断意志推到君主制。[第三版第 538 页](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=599>) 的 *Eines* 特意用了大写。
+
+[§547](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-547>) 论国家关系时直接回指了 §430 的承认过程。战争使国家的独立性受到威胁，又在一方面促成自由民族间的相互承认。和约要把这种承认和各国的特定权利固定下来。和约应当永续，而仅靠条约规定的权利，在他看来仍缺少法的真正现实性。万国法以各国已获承认为原则，因而交战时还得[留下和平的可能](../PhilosophyLean/HegelLogicSystem.lean#L1476)，把私人同国家区别开来。
+
+[§549 附释](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-549>) 从写史的取舍说起。写罗马的命运，或写罗马帝国盛大局面的衰落，题目本身已给出判断事件轻重的[目的](../PhilosophyLean/HegelLogicSystem.lean#L7211)。一句话有时就会显出一个时代的情形。内容和篇幅的大小要据此来定。至于世界史自身有一个绝对终极目的，黑格尔说还须由哲学来论证。正文把各民族精神的特定原则放进这层世界史的进程，让一个民族精神担任[其中一个阶段](../PhilosophyLean/HegelLogicSystem.lean#L1489)。思维着的精神在本民族的伦理生活中超出一时的利益和习俗来认识自己的本质，起初还带着本民族的限制。这是[§552 正文](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-552>)临近绝对精神时的出发点。
+
 ## 伦理生活和宗教的关系
 
-[《全书》§552 附释](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-552) 从伦理生活里意志如何摆脱欲望的自私讲到真正的宗教，又从宗教说明伦理的根基。[doublePriority](../PhilosophyLean/HegelLogicSystem.lean#L6834) 若把两次在先都记成同一严格次序，便会冲突。顺着形成的次序看，人在伦理生活中克服一己任性。回到根据看，宗教使人把握自己在这种生活中原已实行的自由的普遍性。两次所讲的「在先」各有所指。
+[《全书》§552 附释](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-552) 把从有限者上升到神放回现实的伦理自我意识。这里的否定已经在伦理生活中做过了。知识摆脱一己意见，意志摆脱欲望的自私。真正的宗教由此产生，伦理生活在其中意识到自己具体本质的自由普遍性。紧接着的[一句话](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=617>)称这个看来后起的结果为 *das absolute Prius*。黑格尔要在宗教中认出的，正是前此伦理生活的真理。这样，从伦理生活中产生的宗教又给[实行这种生活的国家以根据](../PhilosophyLean/HegelLogicSystem.lean#L7225)。为此他还要求在宗教中把神知道为自由的精神，把神的理念本身知为真。
+
+他接下来选的例子很能说明这项要求带有什么具体内容。按他的描述，天主教在圣体中把神当作外在的东西呈给信徒。路德宗则把领受圣体时这种外在性的消失和领受者的信仰放在一起说。他又把贞洁、贫穷、服从的誓愿同婚姻、劳动、遵守国家法律逐项相对，主张宗教良心和伦理良心的原则在新教良心中合一。这些宗派判断属于黑格尔在这篇附释中为宗教改革所作的论述。
+
+沿着这一立场，[GW 20 第 536 页](https://hegel.idealismedition.com/text?work=gw-20#page-542) 又谈到法律虽经颁行而内容却同本国宗教奉为神圣的东西冲突。执行法律要靠政府和各级行政中的人，外在的制度保障也须由这些人运用。他认为这些人不能长久违背自己的宗教良心行事，由此断言与之冲突的法律难以持久。[这一推断](../PhilosophyLean/HegelLogicSystem.lean#L7239)有赖于他对执行者所持良心以及冲突强度的估计。原段末尾对只作革命却未作宗教改革的批评，正承接这一估计。
+
+[§553](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-553>) 回顾主观精神和客观精神两部。要有对绝对理念的知，智能自在所具的自由还须在现实中形成。精神借以取得这种实存的道路，正是前面两部写过的内容。
+
+[§554](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-554>) 说，最高的领域通称为宗教也可以。宗教从主体出发，又从在共同体中的绝对精神出发。附释回指[§63](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-63>)，在那里黑格尔考察直接知识说时已指出，把信仰解释为直接的知，正是[把信仰列作知的一种形式](../PhilosophyLean/HegelLogicSystem.lean#L2972)。[§555](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-555>) 接着从绝对精神在主观意识中的形态说起。信仰是精神凭自身的见证对客观真理已有的确信。虔敬和礼拜使这种直接统一进入一个过程，要以和解[证实最初的确信](../PhilosophyLean/HegelLogicSystem.lean#L1499)。接下去的艺术、宗教和哲学分别展开这同一精神怎样被直观、表象和认识。
 
 ## 艺术在过去和当下的使命
 
 [《美学讲演录》导论传本](<https://www.hegel-system.de/de/werke/13/13-01.htm#A21>) 说艺术就它的最高使命对我们已是过去的事。用来限制这句话的有「最高使命」，还有「对我们」。人仍会创作，仍会被作品打动。到[同一导论谈到崇敬](<https://www.hegel-system.de/de/werke/13/13-01.htm#A199>)，传本把这种历史上的变化写得很具体。希腊诸神的形象可以极美，圣父、基督、圣母的形象也可以极庄严完满，「我们终究不再向它们屈膝了」。
 
-象征型艺术还在为内容摸索相称的外形，古典型以人的形体表现神的个性，浪漫型让内在精神的分量超过外在形体所能呈现的东西。建筑、雕塑、绘画、音乐、诗各用自己的材料和感官条件来解决表现的问题。艺术型与单门艺术有亲近关系，同一门艺术里也能看见几种历史形态。章节可交叉读[古典型](<https://www.hegel-system.de/de/werke/14/14-01.htm>)和[浪漫诸艺术](<https://www.hegel-system.de/de/werke/15/15-01.htm>)。现行常读的霍托编本把不同授课材料编成一部贯通的论述，这也是它同一篇署名出版的论文在证据上有别的地方。
+在[《全书》§§556–558](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-556>)，作品、创作它的主体和观赏或崇敬它的主体分列出来。作品的自然材料还要成为理念的记号。黑格尔在[§558](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-558>) 特意回指人类学的 §411。精神在人的形体中有它自己的身体，因而可以[在其中直观地表达自己](../PhilosophyLean/HegelLogicSystem.lean#L1513)。[§§561–562](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-561>) 再分说形象同内容不相称的两种情形。象征型艺术还在向外寻求相称的形象，浪漫型艺术里，神已在精神内部找到相称的形式。后一种艺术因而[放下了前一种艺术还在从事的寻求](../PhilosophyLean/HegelLogicSystem.lean#L7256)。古典艺术把神的个性表现为人的形体。在上面两种不相称之间，美在这里达到完成。正因为这样的和解是直接的，主体还没有意识到自己同绝对本质之间对立的深度。到[§563](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-563>)，从艺术到宗教的过渡也就牵涉知的形式。直观还系于感性，现在要求精神本身以知为实存，自己显示自己。
 
-在[《宗教哲学讲演录》导论](<https://www.hegel-system.de/de/werke/16/16-01.htm#A130>)里，神先作为绝对对象同有限主体相对。主体又把绝对者认作自己的本质，力求实际参与其中。黑格尔把以恢复这种统一为目的的内心活动和外在活动都叫作崇拜。[《全书》§565](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-565>)说表象把各环节摆成相继发生的事，又说对同一精神的信仰和崇拜中的虔敬已经扬弃了这种有限形式。[§§568–571](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-568>)写到创造、圣子进入时间和死亡，再写信仰者自己怎样放下直接的自然规定与一己意志。作为一件已经完成的事而呈现在信仰者面前的和解，由此也成为他自己的活动。到思维里，前后相继的各环节须显出其不可分的联系。
+建筑、雕塑、绘画、音乐、诗各用自己的材料和感官条件来解决表现的问题。艺术型与单门艺术有亲近关系，同一门艺术里也能见到几种历史形态。章节可交叉读[古典型](<https://www.hegel-system.de/de/werke/14/14-01.htm>)和[浪漫诸艺术](<https://www.hegel-system.de/de/werke/15/15-01.htm>)。常读的霍托编本把不同授课材料编成一部贯通的论述，须同黑格尔亲自刊行的《全书》各按其成书经过来读。
+
+在[《宗教哲学讲演录》导论](<https://www.hegel-system.de/de/werke/16/16-01.htm#A130>)里，神先作为绝对对象同有限主体相对。主体又把绝对者认作自己的本质，力求实际参与其中。黑格尔把以恢复这种统一为目的的内心活动和外在活动都叫作崇拜。
+
+《全书》[§564](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-564>) 从「精神只有对精神才是精神」说到启示。宗教以绝对精神为内容，这精神又把自己显示出来。这样，内容、显现者和[启示者](../PhilosophyLean/HegelLogicSystem.lean#L7272)便是同一精神。[§565](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-565>) 说表象把各环节摆成相继发生的事，又说对同一精神的信仰和崇拜中的虔敬已经扬弃了这种有限形式。[§§566–567](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-566>) 先从普遍性的环节说起。把神说成天地的创造者，用的是因果关系。在纯思想这个永恒领域里，精神产生的是作为子的自身，原来同自己有别的子又与自己同一。
+
+到[§§568–571](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-568>)，创造的内容才在特殊性的环节中展开。天地、自然和与自然发生关系的有限精神各自取得独立性。转到个别性，永恒领域中的子进入时间。作为个别的自我意识，他最初直接同本质合一。这个感性的实存在否定性的痛苦中死去。在死亡的否定性中保持同自己的同一，原来直接的统一才成为[自为的统一](../PhilosophyLean/HegelLogicSystem.lean#L1527)。
+
+对有限的信仰者，这一统一最初是作为另一个呈现在他面前的。信仰者相信和解在其中已经完成，又以它为榜样，放下自己直接的自然规定和一己的意志，由此[认识到自己同本质合一](../PhilosophyLean/HegelLogicSystem.lean#L1541)。§570 末了说，本质经过这一中介成为住在自我意识中的本质，精神作为普遍者才现实地在场。
+
+[§571](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-571>) 开头就把「这三个推论」合说成一个推论，精神借它同自己中介。在表象中，各环节按时间先后彼此分开。这一展开到了思想里还有它的广度，各环节却被[认识为不可分的联系](../PhilosophyLean/HegelLogicSystem.lean#L7285)。若只留下精神自知的形式，抽去这种客观展开，形式就可以任意更换内容。附释由此把那种[任意支配内容的反讽](../PhilosophyLean/HegelLogicSystem.lean#L7313)同自由思想区别开来。
 
 ## 哲学把握自己的历史和体系
 
-在艺术中，作品、创作者、观赏或崇敬它的人各自出现。宗教在表象中展开和联结内容。[§§572–573](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-572) 要求哲学认识这些形式何以必要，附释随即把外在自然和有限精神的更多内容划在宗教范围之外。[commonRange](../PhilosophyLean/HegelLogicSystem.lean#L6924) 保留这个限定，共同范围内内容相同，哲学仍可包含宗教范围以外的项目。
+在[§§572–573](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-572)，艺术的形象、宗教的表象和信仰者走向和解的活动都进入哲学的考察。哲学须在这些内容上认识它们各以这样的形式出现的[必要性](../PhilosophyLean/HegelLogicSystem.lean#L1556)。到这里，开头 §1 说哲学同宗教共有对象的那句话可以读得更准了。黑格尔在[§573 附释](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-573>)说两者内容相同，随即把外在自然和有限精神另有的、[超出宗教范围的那些内容](../PhilosophyLean/HegelLogicSystem.lean#L7326)扣除在外。他又说，在人之内作见证的精神起初借世俗意识已有的教养来说明自己的内容，便会用上[有限的知性规定](../PhilosophyLean/HegelLogicSystem.lean#L7301)。附释回指整部逻辑学，正因为对这种有限性的判断要靠考察思想形式本身。
+
+[第三版所收的第二版序](<https://www.hegel-system.de/de/werke/08/08-01.htm#A14>)已有一例。有人说斯宾诺莎的哲学主张善恶之别「其实」不成立，黑格尔先追问「其实」指什么。若指神的本性，他把这种实体性统一理解为善本身，恶只在分裂中才有。善恶在神中没有区别，恰因[神中排除了恶](../PhilosophyLean/HegelLogicSystem.lean#L1622)。若指人，就该看《伦理学》论情感、人的奴役和人的自由的部分。这里善恶之别才有位置。这样的回答取决于黑格尔怎样理解斯宾诺莎的实体。
+
+在 §573 附释里，他又列出好几段转引，说明把神的实体性理解为一切经验事物各自都是神，会错读哪些语句。[GW 20 第 559–560 页](https://hegel.idealismedition.com/text?work=gw-20#page-565)转引《薄伽梵歌》第十章，注明施莱格尔本第 162 页。奎师那说，在星辰中我是灿烂的太阳，在动物中我是狮子，在字母中我是 A。黑格尔注意到「在……之中」这几个字。[太阳这一句](../PhilosophyLean/HegelLogicSystem.lean#L7350)从星辰中举出一个。照他的解释，奎师那挑出每一类里最卓越的那一个来指自己。随后所引[第七章的贯珠之绳](https://hegel.idealismedition.com/text?work=gw-20#page-566)又说，宇宙系于我，如一串串珍珠系于绳。
+
+前一组句子说明「在其中」所举的范围，后一处则使黑格尔谈到[依存者同它所依的一者](../PhilosophyLean/HegelLogicSystem.lean#L7365)。他说 *das All* 有别于 *das Alles*。后一种说法指向无限众多的有限事物。他把这些事物理解为偶性，它们的真理在实体、在一者，只有这个同偶性有别的一者才是神。把有限者规定为偶性，是黑格尔读出这种差别时加入的实体论说明。这里能据以讨论的是他所转引的句子和他自己的解释。
 
 [哲学史讲演录](<https://www.hegel-system.de/de/werke/18/18-01.htm#A77>) 更提出诸体系历史次序同理念逻辑次序之间的对应。他要求先把每个体系的外在形态和特殊应用抽去，并在段末明说，历史的时间次序还有一方面有别于概念次序，却把说明这个差别留在了本段之外。
 
 早在 1812 年给尼特哈默的[中学哲学教学意见，第二部分](<https://www.hegel-system.de/de/werke/04/04-01.htm#A1425>)，黑格尔就对把学习哲学内容和自己做哲学分得过开表示过怀疑。他把撇开内容来学做哲学比作一直在旅行，却始终不去认识城市、河流、国家和人。可走到一座城，再到一条河，他恰好就在旅行。学生真正弄明白什么是实体、什么是原因，已经在自己思想。[下一段教学安排](<https://www.hegel-system.de/de/werke/04/04-01.htm#A1430>)又把学会固定一个规定、同另一规定区别开，放在学习辩证法和思辨以前。
 
-到 [§§574–577](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-574)，开头曾直接给出的逻辑现在成了全程的结果。自然作中项时显出逻辑经自然到精神的行程，精神作中项时显出认识者为自己取得自由的活动，最后自知的理性把这两种显现放回同一理念的自我区分中。[C16–C18](../READINGS.md#c16) 试着让三个位置轮换同一组映射。再读原段，就能看出这种对称写法抹平了什么。到第二次推论，认识活动本身已经成为所要说明的过程。哲学在结尾所认识的，还包括自己何以能走完先前那条路。
+### 逻辑的东西成为结果，三次推论先后展开
+
+[§§574–577](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-574) 又说到三次推论。这回相互中介的是逻辑的东西、自然和精神。§17 留给全程的任务到这里才有了回答。开头直接取来作思维对象的那个逻辑的东西，如今以自思的理念出现。它的普遍性已经在具体内容中得到证实，具体内容就是它的现实性。所以回到开端时，[开端已成了科学的结果](../PhilosophyLean/HegelLogicSystem.lean#L1679)。
+
+[§575](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-575>) 先从逻辑的东西出发。逻辑的东西成为自然，自然成为精神，[自然居中](../PhilosophyLean/HegelLogicSystem.lean#L1692)，使精神同它的本质连起来。黑格尔用很长的一句来限制这里的「在……之间」。两端若各自抽象地固定下来，又让自然独立在两端之外，自然就只成了把别的东西联起来的第三者。可是这一次推论在理念之内，自然自在地就是理念。它在这里是通过点，是一个否定的环节。中介呈现出来的外在形式仍是从一项过渡到另一项，科学便显为必然性的行程。概念的自由在于它同自身结合，此时还只在一个端项上被设定出来。
+
+[§576](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-576>) 改从精神本身的立场说这一进程。第一种显现也就在改取这个立场的限度内被扬弃。[精神居中](../PhilosophyLean/HegelLogicSystem.lean#L1712)，以自然为前提，把自然同逻辑的东西联结起来。§381 说「对我们而言」自然是精神的前提，这里则由精神自己把这个前提同逻辑相接。科学表现为主观的认识。黑格尔在末句连续给这认识两层规定。自由是认识的目的，这认识本身也正是它为自己取得自由的道路。
+
+[§577](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-577>) 的中项是自知的理性，即绝对普遍者。它把自己区分成精神和自然。[精神作为理念的主观活动过程成为前提，自然作为理念自在地、客观地存在的过程成为普遍的端项](../PhilosophyLean/HegelLogicSystem.lean#L7379)。黑格尔说，前面两种显现是这同一理性的显现。前面从逻辑到自然到精神，着眼于事情本身的概念自行推进。转到精神本身的立场，这一进程又表现为认识活动。第三次推论所要统一的正是这两点。[事物的概念自己发展，这运动也就是认识的活动](../PhilosophyLean/HegelLogicSystem.lean#L7403)。把第一部 §237 所说对各环节的知和 §243 所说内容的灵魂放在一起看，就可以借同一个「方法」来理解这句话。
+
+[C16](../READINGS.md#c16) 所说的返回，起点取自[第 17 节](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-17>)。对决定从事哲学的主体来说，把思维本身作为思维对象是一项自由的行动。第 17 节把采取这个立场同掌握这门科学的概念分开。开头自己就能采取的立场，须在科学内部才成为它的最后结果。第 574 节说普遍性已经在具体内容中得到证实，交代的就是这一层改变。
+
+[C18](../READINGS.md#c18) 把三次推论中同一项的各处位置联起来看。自然先居中，继为前提，终为普遍的端项。精神先是第一次推论的一端，又成了第二次的中项、第三次的前提。第三个中项的措辞，还可以对读[第 187 节的增补（Zusatz，TWA 8，第 340 页）](<https://www.hegel-system.de/de/werke/08/08-01.htm#enz-187>)。这段身后编入的增补说「逻辑理念本身」居中。黑格尔生前刊行的第 577 节写的是「自知的理性」，随即用括注指回第 575、576 节，称两种显现都是它的表现。这里的自知把前面科学表现出来的两种进程都包括了进去。
+
+[1817 年初版 §§475–477，印本第 287–288 页](<https://archive.org/download/10045975/10045975_text.pdf#page=313>)已有这三个中项。§475 末尾说科学显为一种「有」，§476 止于科学显为主观的认识。§477 也把精神列作前提，自然列作普遍的端项。随即在[第 288 页](<https://archive.org/download/10045975/10045975_text.pdf#page=314>)补上一层限定。自然在这个位置上直接地只是一种被设定的东西，就精神自身说，精神已经是返回自身的总体。这里[在推论中作为前提与就自身而言的规定](../READINGS.md#c18)分属相接的两句。中项即有知的概念，在自己的规定性中仍是同自身相处的知。
+
+[1830 年第三版第 597–599 页](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=658>)在前两次推论的末尾分别写出必然性的行程、认识以自由为目的而自身又是取得自由的道路。到 §577，就在初版安放那个限定的地方，黑格尔说起前两种显现同自知理性的关系，接着把概念的运动和认识活动写在同一句里。
+
+[第三版第 600 页](<https://www.e-rara.ch/download/pdf/26175933.pdf#page=661>)另起一页，用希腊文引亚里士多德《形而上学》。自思的理智在思想时也成为可思想者。引文接着说，理智的现实活动是生命，神就是这活动，这活动本身是最好的、永恒的生命。这样，§577 末尾说理念作为绝对精神永远活动着、产生自己、享受自己，在引文中又落到了思想的活动和生命的关系上。原印本与 [GW 20 第 572 页](https://hegel.idealismedition.com/text?work=gw-20#page-578)题作 XI. 7，按通行卷次是 Λ 7，即 XII. 7。

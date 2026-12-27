@@ -6,11 +6,11 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 404 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 415 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 404 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 415 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 30 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 18 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -28,7 +28,7 @@
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KU](notes/companion/KU.md) | 13 | 7（53.8%） | 4 | 0 | 2 | 11/13（84.6%） | 6 |
 | [黑格尔　次切线的作图与按序背诵](notes/HegelStudy.md) · [HegelStudy](notes/companion/HegelStudy.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 15 |
-| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [Enz](notes/companion/Enz.md) | 23 | 16（69.6%） | 5 | 0 | 2 | 21/23（91.3%） | 7 |
+| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [Enz](notes/companion/Enz.md) | 23 | 16（69.6%） | 5 | 0 | 2 | 21/23（91.3%） | 18 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [GPR](notes/companion/GPR.md) | 17 | 14（82.4%） | 3 | 0 | 0 | 17/17（100.0%） | 17 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [WdL](notes/companion/WdL.md) | 47 | 31（66.0%） | 14 | 0 | 2 | 45/47（95.7%） | 16 |
 | [弗雷格　概念的外延、证明的转写与反射构图](notes/FregeStudy.md) · [FregeStudy](notes/companion/FregeStudy.md) | 14 | 14（100.0%） | 0 | 0 | 0 | 14/14（100.0%） | 0 |
@@ -863,47 +863,33 @@ C20-025　有差异　公式还断定临界参数为八时不存在正整数解�
 
 现行回译　任给自然数 v，有 v²×2²=2×2×v²。另对方程 au+qw=bu，取 (q,a,b) 为 (2,1,8)、(8,4,8)、(18,8,9) 时各有正整数解 (u,w)，取 (16,8,8) 时无正整数解。
 
-**[Recheck.Enz.deficientRecords](notes/companion/Enz.md#s4)**
+原题 `Recheck.Enz.alongSquares` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∀ (x : Bool), PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => (i, i)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.abstract ∧ ¬PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => (i, i)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.dialectical ∧ PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => (i, i)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.speculative ∧ ¬PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (x : Bool) => (false, true)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.speculative ∧ ¬PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => (!i, !i)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.abstract
-~~~
+原题 `Recheck.Enz.deficientRecords` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　同值重复能留住首项并辨认输入，却不出现相反项。固定给出同一对则在相应输入上不能辨认起点。
+原题 `Recheck.Enz.emptyHasNoArrow` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C07-008　有差异　中文漏了末一合取，输入取反后重复成对时，第一分量也不能保留原输入。
+原题 `Recheck.Enz.fourthPlace` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C20-095　有差异　公式最后还对每个输入断言，把反转值重复两次不能保留首项。中文只讲同值重复和固定配对，漏掉第三种编码。
+原题 `Recheck.Enz.mediatedHasAPrior` 的命题已更换。见[对照表](REVISIONS.md)。
 
-现行回译　对每个布尔输入 x，重复写 x 的记录首位保留输入，第二位不与它相反，整对能辨认输入。固定写成 (假,真) 的记录不能据此认出 x，重复写 x 的反值则首位不保留 x。
+原题 `Recheck.Enz.middleUnderdetermined` 的命题已更换。见[对照表](REVISIONS.md)。
 
-**[Recheck.Enz.mediatedHasAPrior](notes/companion/Enz.md#s8)**
+原题 `Recheck.Enz.oneTrueOneFalse` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∀ {X : Type} (precedes : X → X → Prop) (x : X), ((∃ (a : X), ∃ (b : X), precedes a b ∧ precedes b x) → ¬∀ (t : X), ¬precedes t x) ∧ (((¬∀ (t : X), ¬precedes t x) → ∃ (a : X), ∃ (b : X), precedes a b ∧ precedes b x) ↔ (∃ (t : X), precedes t x) → ∃ (a : X), ∃ (b : X), precedes a b ∧ precedes b x)
-~~~
+原题 `Recheck.Enz.recoverPair` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　若“第一”指没有先行项，则一段中介关系的终点不可能是第一项。反向的推断还需要每个有先行项者都有两步来路。
+原题 `Recheck.Enz.selfDependency` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C07-117　有差异　公式对同一终点 x 给出反推成立的充要条件，中文只说需要一条适用于所有终点的条件。
+原题 `Recheck.Enz.separateDirections` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C16-036　有差异　公式在固定终点 x 处给出逆推成立的充要条件。中文只说还需要一个遍及所有有先行项者的条件。
+原题 `Recheck.Enz.threeOnARoute` 的命题已更换。见[对照表](REVISIONS.md)。
 
-现行回译　任给先后关系和 x，若有两步通到 x，就不能说没有任何项先于 x。「若不能说没有任何项先于 x，就有两步通到 x」成立，当且仅当「若确有一项先于 x，就有两步通到 x」成立。
+原题 `Recheck.Enz.unevenWelfare` 的命题已更换。见[对照表](REVISIONS.md)。
 
-**[Recheck.Enz.whoIsBound](notes/companion/Enz.md#s11)**
+原题 `Recheck.Enz.whenSubjectCanBeOmitted` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (right : Bool → Bool → Unit → Prop), ∃ (duty : Bool → Bool → Unit → Prop), (∀ (a b : Bool) (i : Unit), right a b i ↔ duty b a i) ∧ right false true () ∧ (∀ (b : Bool), ¬duty false b ()) ∧ duty true false ()
-~~~
-
-所读回译　即使我的每一项权利和别人的义务按同一事项相应，我仍可能只有这项权利而没有对任何人的同项义务。
-
-C02-067　一致　交换双方而保留同一事项后权利与义务等价，假方对真方有权利，却对任何一方都无此项义务。
-
-C17-074　有差异　公式要求任意两人之间权利与反向义务逐项等价，中文只说我的权利与别人的义务相应，缩小了对应范围。
-
-现行回译　就两个人和一件事可以安排权利与义务，使任意一方对另一方有权利当且仅当对方对他负有同项义务。甲（false）对乙（true）有此权利，乙对甲负有此义务，甲却不对任何人负同项义务。
+原题 `Recheck.Enz.whoIsBound` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### Exponents
 

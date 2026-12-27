@@ -278,7 +278,7 @@
 
 ### 1459
 
-推论　[`exactContrast`](../../PhilosophyLean/HegelLogicSystem.lean#L1457)
+推论　[`exactContrast`](../../PhilosophyLean/HegelLogicSystem.lean#L1745)
 
 对任一内容，通过全部这类对照恰能判明为空，等价于每个对照都非空，且每条规定都能单独构成一个对照。
 
@@ -290,7 +290,7 @@
 
 ### 1460
 
-推论　[`contrastFromBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L1495)
+推论　[`contrastFromBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L1783)
 
 开端无中介时，若取全部非空内容作对照，则每一对照都有而该内容缺少某一条规定，恰在该内容与开端逐项相同时。
 
@@ -310,7 +310,7 @@
 
 ### 1461
 
-推论　[`reportDeterminesContent`](../../PhilosophyLean/HegelLogicSystem.lean#L1511)
+推论　[`reportDeterminesContent`](../../PhilosophyLean/HegelLogicSystem.lean#L1799)
 
 读出的位置确切报告原位缺少的每一条规定，便与原位的内容逐项相同。
 
@@ -322,7 +322,7 @@
 
 ### 1462
 
-例证　[`twoFaithfulReadings`](../../PhilosophyLean/HegelLogicSystem.lean#L1529)
+例证　[`twoFaithfulReadings`](../../PhilosophyLean/HegelLogicSystem.lean#L1817)
 
 当纯有未经中介且纯无为空，照原位读能准确报告缺失。另可取一种每处都换位、做两次回原位的读法，也同样准确。
 
@@ -342,7 +342,7 @@
 
 ### 1463
 
-推论　[`presupposedByReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L2026)
+推论　[`presupposedByReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L2312)
 
 能从实际达到的每个结果唯一地读回所对应的开端，恰在两段运动结果相同时它们要求的开端也相同。
 
@@ -354,7 +354,7 @@
 
 ### 1464
 
-推论　[`producedAndStable`](../../PhilosophyLean/HegelLogicSystem.lean#L2041)
+推论　[`producedAndStable`](../../PhilosophyLean/HegelLogicSystem.lean#L2327)
 
 若初项恰为所有返回值、再返回一次不变，等价于初项恰为返回时不动的项且每次返回都落在初项中。
 
@@ -366,7 +366,7 @@
 
 ### 1465
 
-反例　[`exchangeFails`](../../PhilosophyLean/HegelLogicSystem.lean#L2058)
+反例　[`exchangeFails`](../../PhilosophyLean/HegelLogicSystem.lean#L2344)
 
 任何作两次复原又作两次等于作一次的操作都逐点不动。有与无的互换作两次复原且能到每一处，却不满足作两次等于作一次。
 
@@ -410,7 +410,7 @@
 
 ### 1468
 
-推论　[`onlyWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L2075)
+推论　[`onlyWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L2361)
 
 若两向都通，一组有向项非空、只含合格方向且随每项包含反向，恰在它逐项等于全部方向时。
 
@@ -422,7 +422,7 @@
 
 ### 1469
 
-推论　[`neitherOnePole`](../../PhilosophyLean/HegelLogicSystem.lean#L2098)
+推论　[`neitherOnePole`](../../PhilosophyLean/HegelLogicSystem.lean#L2384)
 
 满足这样的封闭条件，则有和无都能在其中找到，却没有一项是其中所有方向共同的起点。
 
@@ -456,7 +456,7 @@
 
 ### 1471
 
-推论　[`boundaryRecovers`](../../PhilosophyLean/HegelLogicSystem.lean#L2116)
+推论　[`boundaryRecovers`](../../PhilosophyLean/HegelLogicSystem.lean#L2402)
 
 已有一对分居界限两侧的实例时，两项规定给出完全相同的有向界限对，等价于它们在每个对象上同真同假。
 
@@ -468,7 +468,7 @@
 
 ### 1472
 
-反例　[`noBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L2128)
+反例　[`noBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L2414)
 
 处处成立和处处不成立的两种规定，都没有跨界的有向对，二者的内容却不同。
 
@@ -488,7 +488,7 @@
 
 ### 1473
 
-推论　[`changeOfResponse`](../../PhilosophyLean/HegelLogicSystem.lean#L2136)
+推论　[`changeOfResponse`](../../PhilosophyLean/HegelLogicSystem.lean#L2422)
 
 两次表现不同，则内在条件、外来影响至少一项不同。若外来影响相同，内部条件必有别。
 
@@ -500,7 +500,7 @@
 
 ### 1474
 
-例证　[`variableExposure`](../../PhilosophyLean/HegelLogicSystem.lean#L2144)
+例证　[`variableExposure`](../../PhilosophyLean/HegelLogicSystem.lean#L2430)
 
 可以固定一项改变另一项就必改变表现，但两项同时改变却保持表现。
 
@@ -520,7 +520,7 @@
 
 ### 1475
 
-推论　[`recoveryOfNorm`](../../PhilosophyLean/HegelLogicSystem.lean#L2158)
+推论　[`recoveryOfNorm`](../../PhilosophyLean/HegelLogicSystem.lean#L2444)
 
 若凡已实现的都属于规定，就可用已实现的加上按规定尚缺的逐项还原规定，反过来也成立。
 
@@ -532,7 +532,7 @@
 
 ### 1476
 
-反例　[`twoAbilities`](../../PhilosophyLean/HegelLogicSystem.lean#L2171)
+反例　[`twoAbilities`](../../PhilosophyLean/HegelLogicSystem.lean#L2457)
 
 起点缺同一项所要求的实现，两种可达关系都准许停留。一种能通到实现了的情形，另一种不能。
 
@@ -552,7 +552,7 @@
 
 ### 1477
 
-反例　[`boundedPlurality`](../../PhilosophyLean/HegelLogicSystem.lean#L2193)
+反例　[`boundedPlurality`](../../PhilosophyLean/HegelLogicSystem.lean#L2479)
 
 可给两个不同对象设两项标记。每项标记都能适用于某一对象而不适用于另一对象。任取有别的两项 x、y，都有标记适用于 x 而不适用于 y。
 
@@ -564,7 +564,7 @@
 
 ### 1478
 
-推论　[`separateSubstances`](../../PhilosophyLean/HegelLogicSystem.lean#L2184)
+推论　[`separateSubstances`](../../PhilosophyLean/HegelLogicSystem.lean#L2470)
 
 若不同实体必能由有向界限分开，任意两实体间又不得有这样的界限，则任意两实体相同。
 
@@ -584,7 +584,7 @@
 
 ### 1479
 
-推论　[`endlessNewBounds`](../../PhilosophyLean/HegelLogicSystem.lean#L2213)
+推论　[`endlessNewBounds`](../../PhilosophyLean/HegelLogicSystem.lean#L2499)
 
 每跨两步界限编号加一、所在的一边不变。自任意编号出发走两倍给定次数，编号恰增加该次数，再多一步按同一规则前进。
 
@@ -596,7 +596,7 @@
 
 ### 1480
 
-推论　[`whatReturns`](../../PhilosophyLean/HegelLogicSystem.lean#L2227)
+推论　[`whatReturns`](../../PhilosophyLean/HegelLogicSystem.lean#L2513)
 
 每两步读数不变等价于只看所在的一边而无关编号。每一步读数不变则等价于所有读数同一。
 
@@ -616,7 +616,7 @@
 
 ### 1481
 
-推论　[`forOneReading`](../../PhilosophyLean/HegelLogicSystem.lean#L2262)
+推论　[`forOneReading`](../../PhilosophyLean/HegelLogicSystem.lean#L2548)
 
 若一体正是各项的归处，且归入一次后再归不变，则同归一体的各项读值相同，恰在每项与其归处读值相同时。
 
@@ -628,7 +628,7 @@
 
 ### 1482
 
-推论　[`separatePositions`](../../PhilosophyLean/HegelLogicSystem.lean#L2277)
+推论　[`separatePositions`](../../PhilosophyLean/HegelLogicSystem.lean#L2563)
 
 若再归一次不变，要能从实际归处准确找回每一原位置，恰要求每个位置已经归于自己。
 
@@ -640,7 +640,7 @@
 
 ### 1483
 
-反例　[`sameMarksDifferentWholes`](../../PhilosophyLean/HegelLogicSystem.lean#L2290)
+反例　[`sameMarksDifferentWholes`](../../PhilosophyLean/HegelLogicSystem.lean#L2576)
 
 可使两处所有标记都相同，给出两种再作不变的归法，一种合并两处，另一种分开。后一种归属不能凭原标记判定。
 
@@ -660,7 +660,7 @@
 
 ### 1484
 
-反例　[`simultaneous`](../../PhilosophyLean/HegelLogicSystem.lean#L2652)
+反例　[`simultaneous`](../../PhilosophyLean/HegelLogicSystem.lean#L2938)
 
 可有两套规则在每次同步翻转上都相合。固定第一项改动第二项时，一套的第一项结果从不变，另一套却必变。
 
@@ -680,7 +680,7 @@
 
 ### 1485
 
-例证　[`roomIsNotMotion`](../../PhilosophyLean/HegelLogicSystem.lean#L2304)
+例证　[`roomIsNotMotion`](../../PhilosophyLean/HegelLogicSystem.lean#L2590)
 
 可以移动必需有空位，确有移动，也确有无空位的情形，而是否移动仍不能凭有空位与否决定。
 
@@ -700,7 +700,7 @@
 
 ### 1486
 
-概念与条件　[`outwardWhen`](../../PhilosophyLean/HegelLogicSystem.lean#L2321)
+概念与条件　[`outwardWhen`](../../PhilosophyLean/HegelLogicSystem.lean#L2607)
 
 每一处都有与它等内容而位置不同的另一处，等价于不存在凭内容可唯一定位的位置。
 
@@ -712,7 +712,7 @@
 
 ### 1487
 
-推论　[`returnWithoutName`](../../PhilosophyLean/HegelLogicSystem.lean#L2336)
+推论　[`returnWithoutName`](../../PhilosophyLean/HegelLogicSystem.lean#L2622)
 
 若两处异位而规定相同，则每处都能沿此关系经某个中间项两步回到自身。单凭这些规定却不能只选出第一处。
 
@@ -724,7 +724,7 @@
 
 ### 1488
 
-例证　[`extentOfPlurality`](../../PhilosophyLean/HegelLogicSystem.lean#L2344)
+例证　[`extentOfPlurality`](../../PhilosophyLean/HegelLogicSystem.lean#L2630)
 
 单一位置上可以全无排斥对。两个位置上可以人人有两步回路，却找不到三个两两排斥的位置。
 
@@ -744,7 +744,7 @@
 
 ### 1489
 
-概念与条件　[`reciprocalCancellation`](../../PhilosophyLean/HegelLogicSystem.lean#L2364)
+概念与条件　[`reciprocalCancellation`](../../PhilosophyLean/HegelLogicSystem.lean#L2650)
 
 没有任何一对只从后者通向前者却无反向，等价于每一条关系都有反向。
 
@@ -756,7 +756,7 @@
 
 ### 1490
 
-推论　[`twoRespects`](../../PhilosophyLean/HegelLogicSystem.lean#L2374)
+推论　[`twoRespects`](../../PhilosophyLean/HegelLogicSystem.lean#L2660)
 
 关系每条都有反向且至少有一条时，确有对方的作用存在而无单向剩余的情形。说凡有这种作用就绝无反向也就不成立。
 
@@ -776,7 +776,7 @@
 
 ### 1491
 
-辅助引理　[`switchBack`](../../PhilosophyLean/HegelLogicSystem.lean#L2388)
+辅助引理　[`switchBack`](../../PhilosophyLean/HegelLogicSystem.lean#L2674)
 
 在任一位置上连续交换同一对名称两次，结果是原来位置。
 
@@ -788,7 +788,7 @@
 
 ### 1492
 
-辅助引理　[`switchDistinct`](../../PhilosophyLean/HegelLogicSystem.lean#L2398)
+辅助引理　[`switchDistinct`](../../PhilosophyLean/HegelLogicSystem.lean#L2684)
 
 原来不同的两个位置经同一次互换后仍不同。
 
@@ -800,7 +800,7 @@
 
 ### 1493
 
-推论　[`allCenters`](../../PhilosophyLean/HegelLogicSystem.lean#L2411)
+推论　[`allCenters`](../../PhilosophyLean/HegelLogicSystem.lean#L2697)
 
 若成为吸引中心的条件在任意两位置互换后都不变，有一个中心就处处都是中心。
 
@@ -812,7 +812,7 @@
 
 ### 1494
 
-反例　[`noPrivilegedCenter`](../../PhilosophyLean/HegelLogicSystem.lean#L2420)
+反例　[`noPrivilegedCenter`](../../PhilosophyLean/HegelLogicSystem.lean#L2706)
 
 至少两位置且恰有一处为中心，则中心资格不可能对一切换名都不变。
 
@@ -832,7 +832,7 @@
 
 ### 1495
 
-推论　[`allPairs`](../../PhilosophyLean/HegelLogicSystem.lean#L2430)
+推论　[`allPairs`](../../PhilosophyLean/HegelLogicSystem.lean#L2716)
 
 两端同时任意换名都保留关系时，一对异位之间有关系，就每一对异位之间都有关系。
 
@@ -844,7 +844,7 @@
 
 ### 1496
 
-推论　[`exclusionCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L2445)
+推论　[`exclusionCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L2731)
 
 若关系确有实例并排除自返，对换名不变就等价于它恰把所有不同位置相连。
 
@@ -856,7 +856,7 @@
 
 ### 1497
 
-推论　[`grouping`](../../PhilosophyLean/HegelLogicSystem.lean#L2460)
+推论　[`grouping`](../../PhilosophyLean/HegelLogicSystem.lean#L2746)
 
 若同组与否不随换名而变，就只有完全不合并位置或所有位置同组两种可能。
 
@@ -868,7 +868,7 @@
 
 ### 1498
 
-推论　[`identityCost`](../../PhilosophyLean/HegelLogicSystem.lean#L2475)
+推论　[`identityCost`](../../PhilosophyLean/HegelLogicSystem.lean#L2761)
 
 两种关系都对换名不变、都排除自返且都有实例，就逐对相同。但全体相连也对换名不变，却不同于前者。
 
@@ -888,7 +888,7 @@
 
 ### 1499
 
-推论　[`analysisAndConstruction`](../../PhilosophyLean/HegelLogicSystem.lean#L2492)
+推论　[`analysisAndConstruction`](../../PhilosophyLean/HegelLogicSystem.lean#L2778)
 
 有物质必有斥力，若有斥力却无引力便无物质，则有物质必兼有二力。两者范围不等，恰在有二力齐备却无物质的例子时。
 
@@ -900,7 +900,7 @@
 
 ### 1500
 
-反例　[`jointNecessity`](../../PhilosophyLean/HegelLogicSystem.lean#L2512)
+反例　[`jointNecessity`](../../PhilosophyLean/HegelLogicSystem.lean#L2798)
 
 可在四种情形中作如下安排。有物质必有斥力。有斥力而无引力便没有物质。确有物质存在，也有只具斥力的情形，兼有斥力与引力的范围却不等于有物质的范围。
 
@@ -920,7 +920,7 @@
 
 ### 1501
 
-推论　[`distinctParts`](../../PhilosophyLean/HegelLogicSystem.lean#L2528)
+推论　[`distinctParts`](../../PhilosophyLean/HegelLogicSystem.lean#L2814)
 
 区内未被排斥者必与中心重合，被排斥者必不重合，则区内有受排斥的部分，等价于区内有部分还离开中心。
 
@@ -932,7 +932,7 @@
 
 ### 1502
 
-反例　[`distanceDoesNotNameForce`](../../PhilosophyLean/HegelLogicSystem.lean#L2541)
+反例　[`distanceDoesNotNameForce`](../../PhilosophyLean/HegelLogicSystem.lean#L2827)
 
 固定两个相异位置及受吸引者，两种解释都让排斥蕴含离开中心，一种承认受吸引者也受排斥，另一种不承认。
 
@@ -944,7 +944,7 @@
 
 ### 1503
 
-推论　[`opposingTrends`](../../PhilosophyLean/HegelLogicSystem.lean#L2554)
+推论　[`opposingTrends`](../../PhilosophyLean/HegelLogicSystem.lean#L2840)
 
 若对调两个分量不改观测值，一项增加另一项减少的两次观测也有第一项减少、第二项增加的解释。
 
@@ -964,7 +964,7 @@
 
 ### 1504
 
-推论　[`preservedKind`](../../PhilosophyLean/HegelLogicSystem.lean#L2571)
+推论　[`preservedKind`](../../PhilosophyLean/HegelLogicSystem.lean#L2857)
 
 类别在每次给定变化中保持，等价于在沿这些变化正反向接成的任意有限链上保持。
 
@@ -976,7 +976,7 @@
 
 ### 1505
 
-推论　[`indifferentBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L2586)
+推论　[`indifferentBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L2872)
 
 两个对象由这样的链连接，当且仅当每一种在单步下不变的判断在两处都一致。
 
@@ -988,7 +988,7 @@
 
 ### 1506
 
-例证　[`labelOrNumber`](../../PhilosophyLean/HegelLogicSystem.lean#L2602)
+例证　[`labelOrNumber`](../../PhilosophyLean/HegelLogicSystem.lean#L2888)
 
 同一批中的两个不同编号可按编号分开，单位却一样。可取批内换号不变的读数，增添一份以后单位仍同而读数总变。
 
@@ -1008,7 +1008,7 @@
 
 ### 1507
 
-推论　[`commonReading`](../../PhilosophyLean/HegelLogicSystem.lean#L2796)
+推论　[`commonReading`](../../PhilosophyLean/HegelLogicSystem.lean#L3094)
 
 有一对异位相连且关系在交换名称下不变时，每处都有相连的另一个位置，任何沿关系不变的判断都不能划界分开这两处。
 
@@ -1020,7 +1020,7 @@
 
 ### 1508
 
-反例　[`twoPositionsStop`](../../PhilosophyLean/HegelLogicSystem.lean#L2812)
+反例　[`twoPositionsStop`](../../PhilosophyLean/HegelLogicSystem.lean#L3110)
 
 可使每处都有异位而同规定的另一处，又有一个判断把两处隔开，使同侧的任何两位置都已相同。
 
@@ -1032,7 +1032,7 @@
 
 ### 1509
 
-推论　[`uniqueNext`](../../PhilosophyLean/HegelLogicSystem.lean#L2784)
+推论　[`uniqueNext`](../../PhilosophyLean/HegelLogicSystem.lean#L3082)
 
 关系对换名不变，每个起点至多有一个后继，且有一条通往异位的关系，则任何位置都是这两端之一。
 
@@ -1052,7 +1052,7 @@
 
 ### 1510
 
-推论　[`cutSurvives`](../../PhilosophyLean/HegelLogicSystem.lean#L2825)
+推论　[`cutSurvives`](../../PhilosophyLean/HegelLogicSystem.lean#L3123)
 
 能从实际保留下来的资料逐一重建原划分，恰当且仅当没有两个资料相同的对象处在划分的两边。
 
@@ -1072,7 +1072,7 @@
 
 ### 1511
 
-例证　[`oneFormTwoModes`](../../PhilosophyLean/HegelLogicSystem.lean#L2841)
+例证　[`oneFormTwoModes`](../../PhilosophyLean/HegelLogicSystem.lean#L3139)
 
 任取规定，在两种方式中都可令这同一规定出现而方式不同。于是只凭规定不能读回是哪一种方式。
 
@@ -1092,7 +1092,7 @@
 
 ### 1512
 
-反例　[`differentYetComposite`](../../PhilosophyLean/HegelLogicSystem.lean#L2861)
+反例　[`differentYetComposite`](../../PhilosophyLean/HegelLogicSystem.lean#L3159)
 
 给每条有限记录前添任一种标记，每个分支都严格加长，每处有两条有别的直接分支，始终没有无分支者。
 
@@ -1112,7 +1112,7 @@
 
 ### 1513
 
-推论　[`afterRemoval`](../../PhilosophyLean/HegelLogicSystem.lean#L2874)
+推论　[`afterRemoval`](../../PhilosophyLean/HegelLogicSystem.lean#L3172)
 
 若有一个情形所有联结都已撤去，实体在一切情形仍在，而在场的复合者总须有某种联结，则每个实体都没有部分。
 
@@ -1124,7 +1124,7 @@
 
 ### 1514
 
-反例　[`jointRemovalMatters`](../../PhilosophyLean/HegelLogicSystem.lean#L2888)
+反例　[`jointRemovalMatters`](../../PhilosophyLean/HegelLogicSystem.lean#L3186)
 
 可以各条联结分别都可撤却不能一并撤去，各物始终在场，有部分时总还有一条联结，且有物并不单纯。
 
@@ -1144,7 +1144,7 @@
 
 ### 1515
 
-推论　[`transferredDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L2904)
+推论　[`transferredDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L3202)
 
 若每区下有子区，又凡所占区域的每一个子区都有物的一部分恰好占据，则每一物都有部分。
 
@@ -1156,7 +1156,7 @@
 
 ### 1516
 
-反例　[`occupationAlone`](../../PhilosophyLean/HegelLogicSystem.lean#L2916)
+反例　[`occupationAlone`](../../PhilosophyLean/HegelLogicSystem.lean#L3214)
 
 可让各区都有占据者且各区可再分，给两种部分关系，起点的直接部分相同且确有其物。按第一种无物单纯，按第二种每个直接部分都单纯。
 
@@ -1176,7 +1176,7 @@
 
 ### 1517
 
-反例　[`silentInspection`](../../PhilosophyLean/HegelLogicSystem.lean#L2976)
+反例　[`silentInspection`](../../PhilosophyLean/HegelLogicSystem.lean#L3274)
 
 不论预定检查多少次，均可有两份前此记录相同的历程，一份从无标记，另一份某处有标记。
 
@@ -1198,7 +1198,7 @@
 
 ### 1518
 
-推论　[`conflictOnOneSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L2931)
+推论　[`conflictOnOneSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L3229)
 
 至少有一个实体，每个实体在每种情形下都在场。当时在场的物若有部分，该情形就有某项联结。每个区域都有子区，凡属一物所占区域的子区都有该物的某个部分恰好占据它。则不存在一切联结都撤去的情形。
 
@@ -1218,7 +1218,7 @@
 
 ### 1519
 
-例证　[`noLastDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L2985)
+例证　[`noLastDivision`](../../PhilosophyLean/HegelLogicSystem.lean#L3283)
 
 每一历程的任意有限段都有不同历程与它记录相同。但若另一历程在所有有限层都相同，它就是原历程。
 
@@ -1238,7 +1238,7 @@
 
 ### 1520
 
-例证　[`twoAspects`](../../PhilosophyLean/HegelLogicSystem.lean#L3017)
+例证　[`twoAspects`](../../PhilosophyLean/HegelLogicSystem.lean#L3315)
 
 任取一条历程与层数，其同记录范围可恰分成下层两个记录不同的范围，同时每条历程在下层仍有不同历程同记录。
 
@@ -1250,7 +1250,7 @@
 
 ### 1521
 
-推论　[`divisionWithin`](../../PhilosophyLean/HegelLogicSystem.lean#L3000)
+推论　[`divisionWithin`](../../PhilosophyLean/HegelLogicSystem.lean#L3298)
 
 在当前记录上添一个标记所得的每个直接分支，恰好可由一个仍属原范围的历程在下一层实现。
 
@@ -1270,7 +1270,7 @@
 
 ### 1522
 
-推论　[`boundaryExactly`](../../PhilosophyLean/HegelLogicSystem.lean#L3039)
+推论　[`boundaryExactly`](../../PhilosophyLean/HegelLogicSystem.lean#L3337)
 
 用第 m 层的实际记录能辨认是否与指定历程同属第 n 层，恰当且仅当 m 不小于 n。
 
@@ -1282,7 +1282,7 @@
 
 ### 1523
 
-例证　[`enclosingOne`](../../PhilosophyLean/HegelLogicSystem.lean#L3056)
+例证　[`enclosingOne`](../../PhilosophyLean/HegelLogicSystem.lean#L3354)
 
 任到下一层，界内仍有异于原历程的同记录者，界外也有一条历程，且这一内一外在上一层同记录。
 
@@ -1314,7 +1314,7 @@
 
 ### 1525
 
-推论　[`determinedCut`](../../PhilosophyLean/HegelLogicSystem.lean#L3181)
+推论　[`determinedCut`](../../PhilosophyLean/HegelLogicSystem.lean#L3509)
 
 下一层指定的支内有别的历程，内外有上一层同记录者。任一划分与它有完全相同的有向界限对，恰在成员逐一相同之时。上一层记录却无法辨认此支。
 
@@ -1326,7 +1326,7 @@
 
 ### 1526
 
-推论　[`noPrivilegedCut`](../../PhilosophyLean/HegelLogicSystem.lean#L3195)
+推论　[`noPrivilegedCut`](../../PhilosophyLean/HegelLogicSystem.lean#L3523)
 
 每条历程在下一层仍有同记录的他者，指定的当前范围可分为包含原历程的一支和同出本层的另一支，两支不交且穷尽。
 
@@ -1348,7 +1348,7 @@
 
 ### 1527
 
-推论　[`splitMark`](../../PhilosophyLean/HegelLogicSystem.lean#L3224)
+推论　[`splitMark`](../../PhilosophyLean/HegelLogicSystem.lean#L3552)
 
 每个范围都能选另一支，使下层两支对每个延续的零一标记相加恰等于本层标记。
 
@@ -1360,7 +1360,7 @@
 
 ### 1528
 
-推论　[`countCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L3312)
+推论　[`countCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L3640)
 
 用第 m 层的份组成这样一张有限清单以恰好覆盖第 n 层的指定范围，恰当且仅当 m 不小于 n。
 
@@ -1372,7 +1372,7 @@
 
 ### 1529
 
-推论　[`divisionCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3240)
+推论　[`divisionCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3568)
 
 比原来细 k 层时，存在恰好覆盖的清单，长度是二的 k 次方。
 
@@ -1384,7 +1384,7 @@
 
 ### 1530
 
-辅助引理　[`exchangeCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3259)
+辅助引理　[`exchangeCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3587)
 
 两份有限清单按同层记录相合统计配对数，先查任一张结果相同。
 
@@ -1396,7 +1396,7 @@
 
 ### 1531
 
-推论　[`countUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L3285)
+推论　[`countUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L3613)
 
 同一范围、同一层的两张合格清单长度相等。
 
@@ -1416,7 +1416,7 @@
 
 ### 1532
 
-例证　[`differentUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L3335)
+例证　[`differentUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L3663)
 
 任给基准 x、范围 n、层差 k 和单位值 u，可在 n 加 k 这一层和再细一层，各列一张恰好覆盖同一指定范围的清单。细层的份数严格更多，粗层单位值取两倍 u、细层取 u 时，总值相等。
 
@@ -1448,7 +1448,7 @@
 
 ### 1534
 
-推论　[`sameComparisons`](../../PhilosophyLean/HegelLogicSystem.lean#L3350)
+推论　[`sameComparisons`](../../PhilosophyLean/HegelLogicSystem.lean#L3678)
 
 两套读数作相等比较逐对一致，恰在各能从另一套实际出现的数值通过函数恢复时。
 
@@ -1460,7 +1460,7 @@
 
 ### 1535
 
-例证　[`comparisonsWithoutMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L3366)
+例证　[`comparisonsWithoutMeasure`](../../PhilosophyLean/HegelLogicSystem.lean#L3694)
 
 任给一套读数，可另取一套，保留所有相等比较、严格大小和三项相加关系，原来为正的每一个数却都改变。
 
@@ -1482,7 +1482,7 @@
 
 ### 1536
 
-反例　[`operationNotFixed`](../../PhilosophyLean/HegelLogicSystem.lean#L3387)
+反例　[`operationNotFixed`](../../PhilosophyLean/HegelLogicSystem.lean#L3715)
 
 有两种自然数二元运算都可交换，固定第一项时都随第二项严格增加，却在每一对输入上都给出不同结果。
 
@@ -1502,7 +1502,7 @@
 
 ### 1537
 
-推论　[`preserveRelations`](../../PhilosophyLean/HegelLogicSystem.lean#L3406)
+推论　[`preserveRelations`](../../PhilosophyLean/HegelLogicSystem.lean#L3734)
 
 任何给定二元关系都能改写成对应编号之间的关系，恰当且仅当不同对象编号不同。
 
@@ -1514,7 +1514,7 @@
 
 ### 1538
 
-例证　[`threeAsOne`](../../PhilosophyLean/HegelLogicSystem.lean#L3423)
+例证　[`threeAsOne`](../../PhilosophyLean/HegelLogicSystem.lean#L3751)
 
 自然数一不等于三。若让三个不同位置呈现同一单位，则逐对相同，无法只由该单位复原原来所选位置。
 
@@ -1534,7 +1534,7 @@
 
 ### 1539
 
-推论　[`repeatedCounting`](../../PhilosophyLean/HegelLogicSystem.lean#L3437)
+推论　[`repeatedCounting`](../../PhilosophyLean/HegelLogicSystem.lean#L3765)
 
 若清单接合时数值相加，且每个单项同值，则任一清单的读数就是反复加入这个值，亦等于单位值乘长度。
 
@@ -1546,7 +1546,7 @@
 
 ### 1540
 
-推论　[`extensiveReading`](../../PhilosophyLean/HegelLogicSystem.lean#L3452)
+推论　[`extensiveReading`](../../PhilosophyLean/HegelLogicSystem.lean#L3780)
 
 同一支用细 k 层的单位恰好覆盖，每份同值、接合可加，则任一合格清单读得单位值乘二的 k 次方。
 
@@ -1558,7 +1558,7 @@
 
 ### 1541
 
-反例　[`presenceLosesCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3462)
+反例　[`presenceLosesCount`](../../PhilosophyLean/HegelLogicSystem.lean#L3790)
 
 单位值为正时，任给一个项目都可作两张清单，出现过的项目完全相同，逐次累计的数值却不同。
 
@@ -1578,7 +1578,7 @@
 
 ### 1542
 
-推论　[`rankUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L3477)
+推论　[`rankUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L3805)
 
 两套自然数编号都精确表示同一严格比较，且每个编号都能取到，则它们在每一处都相同。
 
@@ -1592,7 +1592,7 @@
 
 ### 1543
 
-例证　[`displacedScale`](../../PhilosophyLean/HegelLogicSystem.lean#L3509)
+例证　[`displacedScale`](../../PhilosophyLean/HegelLogicSystem.lean#L3837)
 
 任给一套自然数编号和一个正整数 k，总有另一套编号，逐对保留原来的严格小于关系，每处新读数都不同于原读数，且没有一处新读数为零。
 
@@ -1604,7 +1604,7 @@
 
 ### 1544
 
-推论　[`noDiscreteScale`](../../PhilosophyLean/HegelLogicSystem.lean#L3522)
+推论　[`noDiscreteScale`](../../PhilosophyLean/HegelLogicSystem.lean#L3850)
 
 若已有一对前后可比，且任意前后可比者之间总还有一级，则不存在让每次严格比较都变成严格增加的自然数编号。
 
@@ -1616,7 +1616,7 @@
 
 ### 1545
 
-推论　[`degreeNotSum`](../../PhilosophyLean/HegelLogicSystem.lean#L3498)
+推论　[`degreeNotSum`](../../PhilosophyLean/HegelLogicSystem.lean#L3826)
 
 两套逐级无缺的同序标尺在第一级以上给出同一度数，而从第一级到本级的各个度数相加严格超过它。
 
@@ -1636,7 +1636,7 @@
 
 ### 1546
 
-推论　[`twoForms`](../../PhilosophyLean/HegelLogicSystem.lean#L3541)
+推论　[`twoForms`](../../PhilosophyLean/HegelLogicSystem.lean#L3869)
 
 若外延份数全为正且每个正整数都出现，大小恰合度的顺序，又有逐级无缺的标尺，则份数恰为标尺编号加一。
 
@@ -1648,7 +1648,7 @@
 
 ### 1547
 
-反例　[`missingExplanation`](../../PhilosophyLean/HegelLogicSystem.lean#L3563)
+反例　[`missingExplanation`](../../PhilosophyLean/HegelLogicSystem.lean#L3891)
 
 在非空论域上，任给一套自然数读数，给各对象另配真假标记而让原读数忽略这个标记，总能选出第二套读数。两套读数对任意两个带标记的对象作出相同的等值比较，但把两套读数同时给出，仍无法对所有对象复原标记。
 
@@ -1668,7 +1668,7 @@
 
 ### 1548
 
-例证　[`offsetAndAddition`](../../PhilosophyLean/HegelLogicSystem.lean#L3575)
+例证　[`offsetAndAddition`](../../PhilosophyLean/HegelLogicSystem.lean#L3903)
 
 任给自然数单位值和正的偏移量，都可另取一种读数。对任意两份数，新读数和原测量给出的严格大小比较相同。原测量在两份数相加时可加，新读数对每一对份数都不满足加法等式。
 
@@ -1680,7 +1680,7 @@
 
 ### 1549
 
-推论　[`readIndicator`](../../PhilosophyLean/HegelLogicSystem.lean#L3591)
+推论　[`readIndicator`](../../PhilosophyLean/HegelLogicSystem.lean#L3919)
 
 能从实际出现的每个外延值读回度数，恰在任意较低和较高度数对应的外延值有别时。
 
@@ -1702,7 +1702,7 @@
 
 ### 1550
 
-反例　[`dependenceAndChange`](../../PhilosophyLean/HegelLogicSystem.lean#L3607)
+反例　[`dependenceAndChange`](../../PhilosophyLean/HegelLogicSystem.lean#L3935)
 
 可以每一级都由哪些级低于它来唯一确定，每级都许可升高，却从每级也都有一条合法历程一直不变。
 
@@ -1714,7 +1714,7 @@
 
 ### 1551
 
-反例　[`alternatingLimits`](../../PhilosophyLean/HegelLogicSystem.lean#L3626)
+反例　[`alternatingLimits`](../../PhilosophyLean/HegelLogicSystem.lean#L3954)
 
 有一个序列每一步都变，每两步复原，且每一项都不超过二。
 
@@ -1734,7 +1734,7 @@
 
 ### 1552
 
-推论　[`furtherAndFinal`](../../PhilosophyLean/HegelLogicSystem.lean#L3634)
+推论　[`furtherAndFinal`](../../PhilosophyLean/HegelLogicSystem.lean#L3962)
 
 从任一编号开始，每个给定上界都可经若干轮返回本侧而超过它。但没有一次返回会超过所有上界。
 
@@ -1746,7 +1746,7 @@
 
 ### 1553
 
-推论　[`twoRoles`](../../PhilosophyLean/HegelLogicSystem.lean#L3649)
+推论　[`twoRoles`](../../PhilosophyLean/HegelLogicSystem.lean#L3977)
 
 若读值两步不变，则从任一初始编号的本侧出发，走奇数步全读作初号彼侧，走正偶数步全读作初号本侧。一步也不变恰在这两个读值相等时。
 
@@ -1766,7 +1766,7 @@
 
 ### 1554
 
-推论　[`neitherExtreme`](../../PhilosophyLean/HegelLogicSystem.lean#L3674)
+推论　[`neitherExtreme`](../../PhilosophyLean/HegelLogicSystem.lean#L4002)
 
 每个分子分母均为正的比值，都有严格更小和更大的正比值。
 
@@ -1778,7 +1778,7 @@
 
 ### 1555
 
-推论　[`everSmaller`](../../PhilosophyLean/HegelLogicSystem.lean#L3683)
+推论　[`everSmaller`](../../PhilosophyLean/HegelLogicSystem.lean#L4011)
 
 分母依次从一增加的单位分数，每项都有更小正比值。给定任一正比值，序列到某项以后就一直小于它。
 
@@ -1798,7 +1798,7 @@
 
 ### 1556
 
-例证　[`growthWithoutLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L3703)
+例证　[`growthWithoutLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L4031)
 
 有三个逐步严格增长的序列，第二与第一之比跨所有项相同，第三与第一之比每步都变。
 
@@ -1818,7 +1818,7 @@
 
 ### 1557
 
-例证　[`wholeAndMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L3721)
+例证　[`wholeAndMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L4049)
 
 每项要求都能从某时起一直满足，每一步仍有新满足的一项，且没有一个时刻全部同时满足。
 
@@ -1838,7 +1838,7 @@
 
 ### 1558
 
-反例　[`oppositeDominance`](../../PhilosophyLean/HegelLogicSystem.lean#L3732)
+反例　[`oppositeDominance`](../../PhilosophyLean/HegelLogicSystem.lean#L4060)
 
 任给下界，可取两组正数对，总和相同且超出下界，第一组前项占优，第二组前项不占优。所以无法仅看总和普遍判定前项占优。
 
@@ -1858,7 +1858,7 @@
 
 ### 1559
 
-例证　[`relativeNow`](../../PhilosophyLean/HegelLogicSystem.lean#L3753)
+例证　[`relativeNow`](../../PhilosophyLean/HegelLogicSystem.lean#L4081)
 
 在整数时间线上，当下恰是两侧的共同点，两侧合起来无遗漏。任一点之前还有更早点且可取在当下以前或当下，整条线没有最早点。
 
@@ -1870,7 +1870,7 @@
 
 ### 1560
 
-推论　[`earlierOutside`](../../PhilosophyLean/HegelLogicSystem.lean#L3769)
+推论　[`earlierOutside`](../../PhilosophyLean/HegelLogicSystem.lean#L4097)
 
 在传递、无自返、任意两项可比较且每项都有更早者的次序中，任一非空有限表外都有早于表内全部各项的一项。
 
@@ -1882,7 +1882,7 @@
 
 ### 1561
 
-推论　[`synthesisNeedsFirst`](../../PhilosophyLean/HegelLogicSystem.lean#L3802)
+推论　[`synthesisNeedsFirst`](../../PhilosophyLean/HegelLogicSystem.lean#L4130)
 
 传递、无自返且可比较时，若某项以前的所有项都能放进一张有限表，整个次序中便有一个再无更早者的首项。
 
@@ -1894,7 +1894,7 @@
 
 ### 1562
 
-反例　[`coexistWithoutList`](../../PhilosophyLean/HegelLogicSystem.lean#L3817)
+反例　[`coexistWithoutList`](../../PhilosophyLean/HegelLogicSystem.lean#L4145)
 
 可以全部自然数所标的项同时在场，却没有一张有限表能列尽在场者。
 
@@ -1914,7 +1914,7 @@
 
 ### 1563
 
-推论　[`noSelection`](../../PhilosophyLean/HegelLogicSystem.lean#L3831)
+推论　[`noSelection`](../../PhilosophyLean/HegelLogicSystem.lean#L4159)
 
 若任意两处条件逐项相同，发生与否又只依据这些条件，且至少有两处，则不可能恰有一处发生。
 
@@ -1934,7 +1934,7 @@
 
 ### 1564
 
-例证　[`emptyNeighbour`](../../PhilosophyLean/HegelLogicSystem.lean#L3843)
+例证　[`emptyNeighbour`](../../PhilosophyLean/HegelLogicSystem.lean#L4171)
 
 可以一处有物、一处空，两处相邻，相邻对称且没有自身相邻。由有物处沿相邻走便不保证仍有物。
 
@@ -1954,7 +1954,7 @@
 
 ### 1565
 
-反例　[`regressRule`](../../PhilosophyLean/HegelLogicSystem.lean#L3855)
+反例　[`regressRule`](../../PhilosophyLean/HegelLogicSystem.lean#L4183)
 
 任给有限长度，可有两串记录在此前全部相合，一串处处通行且无末项，另一串从这一长度起处处停止。
 
@@ -1974,7 +1974,7 @@
 
 ### 1566
 
-推论　[`proportionalReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L3872)
+推论　[`proportionalReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L4200)
 
 任取正整数对，两项同乘大于一的自然数，仍都为正且各自变大，原比不变。
 
@@ -1986,7 +1986,7 @@
 
 ### 1567
 
-推论　[`commonExpansion`](../../PhilosophyLean/HegelLogicSystem.lean#L3887)
+推论　[`commonExpansion`](../../PhilosophyLean/HegelLogicSystem.lean#L4215)
 
 两个正整数对比值相同，等价于各有一个正整数倍，使放大后的两对逐项相同。
 
@@ -1998,7 +1998,7 @@
 
 ### 1568
 
-推论　[`invariantReading`](../../PhilosophyLean/HegelLogicSystem.lean#L3907)
+推论　[`invariantReading`](../../PhilosophyLean/HegelLogicSystem.lean#L4235)
 
 一个读值在任意正整数倍的同时放大下保持，恰在任意两个同值的正比上都读得相同时。
 
@@ -2010,7 +2010,7 @@
 
 ### 1569
 
-推论　[`ratioDiscerned`](../../PhilosophyLean/HegelLogicSystem.lean#L3921)
+推论　[`ratioDiscerned`](../../PhilosophyLean/HegelLogicSystem.lean#L4249)
 
 两个正整数对同值，恰在所有对正整数倍同时放大不变的判断都不能区分它们时。
 
@@ -2030,7 +2030,7 @@
 
 ### 1570
 
-推论　[`otherTermMatters`](../../PhilosophyLean/HegelLogicSystem.lean#L3940)
+推论　[`otherTermMatters`](../../PhilosophyLean/HegelLogicSystem.lean#L4268)
 
 原两项均为正，固定前项而换后项，同值恰要求后项未变。固定后项换前项也如此。
 
@@ -2042,7 +2042,7 @@
 
 ### 1571
 
-反例　[`relationNotYetProportion`](../../PhilosophyLean/HegelLogicSystem.lean#L3953)
+反例　[`relationNotYetProportion`](../../PhilosophyLean/HegelLogicSystem.lean#L4281)
 
 可有一个函数总使数增大且从值能唯一找回原数，输入和输出可一起超过任意界限，但在一、二两处的比不同。
 
@@ -2054,7 +2054,7 @@
 
 ### 1572
 
-推论　[`additiveRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L3961)
+推论　[`additiveRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L4289)
 
 自然数函数保持加法，恰在每个输出都等于输入 1 时的函数值乘当前输入时。
 
@@ -2074,7 +2074,7 @@
 
 ### 1573
 
-推论　[`testsAndReach`](../../PhilosophyLean/HegelLogicSystem.lean#L4071)
+推论　[`testsAndReach`](../../PhilosophyLean/HegelLogicSystem.lean#L4458)
 
 就任意一个自然数函数，若考查集合可判定，则所有在考查处同值的函数都处处同值，当且仅当每个输入都考查了。
 
@@ -2086,7 +2086,7 @@
 
 ### 1574
 
-反例　[`compensated`](../../PhilosophyLean/HegelLogicSystem.lean#L4087)
+反例　[`compensated`](../../PhilosophyLean/HegelLogicSystem.lean#L4474)
 
 任给函数和正数，可另取一个处处不同的中间结果，使每处再减去这个数就都等于原值。
 
@@ -2106,7 +2106,7 @@
 
 ### 1575
 
-推论　[`exchangeUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L4095)
+推论　[`exchangeUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L4482)
 
 每一正比值既非最大也非最小。任给两种正单位，一方的任一有限总值都可被另一方若干份超过，反向也如此，且第一方全体总值没有统一上界。
 
@@ -2118,7 +2118,7 @@
 
 ### 1576
 
-推论　[`scopeOfCounting`](../../PhilosophyLean/HegelLogicSystem.lean#L4114)
+推论　[`scopeOfCounting`](../../PhilosophyLean/HegelLogicSystem.lean#L4501)
 
 单位为正时，每个给定份数的总值都有更大的数，但没有一个数大于所有份数的总值。
 
@@ -2138,7 +2138,7 @@
 
 ### 1577
 
-推论　[`seventhRepresentatives`](../../PhilosophyLean/HegelLogicSystem.lean#L4123)
+推论　[`seventhRepresentatives`](../../PhilosophyLean/HegelLogicSystem.lean#L4510)
 
 分母为正时，分数与七分之二同值，恰在分子、分母分别为二和七的同一正整数倍时。
 
@@ -2150,7 +2150,7 @@
 
 ### 1578
 
-推论　[`lettersAndValue`](../../PhilosophyLean/HegelLogicSystem.lean#L4134)
+推论　[`lettersAndValue`](../../PhilosophyLean/HegelLogicSystem.lean#L4521)
 
 表示七分之二的两项可以同时超过任给界限。只看分子或只看分母，都无法在全部正整数对中判定是否此值。
 
@@ -2170,7 +2170,7 @@
 
 ### 1579
 
-推论　[`decimalCycle`](../../PhilosophyLean/HegelLogicSystem.lean#L4157)
+推论　[`decimalCycle`](../../PhilosophyLean/HegelLogicSystem.lean#L4544)
 
 前六位为 285714，任一位置再移六位余数复原，新的数字串值等于原串乘一百万再加原余数乘一百万除以七的整数商。
 
@@ -2184,7 +2184,7 @@
 
 ### 1580
 
-推论　[`decimalShortfall`](../../PhilosophyLean/HegelLogicSystem.lean#L4172)
+推论　[`decimalShortfall`](../../PhilosophyLean/HegelLogicSystem.lean#L4559)
 
 七倍前 n 位整数加余数恰为二乘十的 n 次方，余数严格在零与七之间，每一有限截断都小于七分之二。
 
@@ -2196,7 +2196,7 @@
 
 ### 1581
 
-推论　[`decimalPrecision`](../../PhilosophyLean/HegelLogicSystem.lean#L4193)
+推论　[`decimalPrecision`](../../PhilosophyLean/HegelLogicSystem.lean#L4580)
 
 任给正有理容差，从某位起所有截断的精确差额都小于该容差，且各截断仍不同于七分之二。
 
@@ -2208,7 +2208,7 @@
 
 ### 1582
 
-推论　[`allDigits`](../../PhilosophyLean/HegelLogicSystem.lean#L4213)
+推论　[`allDigits`](../../PhilosophyLean/HegelLogicSystem.lean#L4600)
 
 自然数分子、正分母给出的数，同时落在每一串前缀规定的左闭右开区间中，恰当且仅当与七分之二同值。
 
@@ -2228,7 +2228,7 @@
 
 ### 1583
 
-推论　[`finitePowers`](../../PhilosophyLean/HegelLogicSystem.lean#L4262)
+推论　[`finitePowers`](../../PhilosophyLean/HegelLogicSystem.lean#L4649)
 
 从零次幂起取 n 项之和，再加 n 次幂，等于一加原和乘公比。
 
@@ -2240,7 +2240,7 @@
 
 ### 1584
 
-例证　[`summationLimit`](../../PhilosophyLean/HegelLogicSystem.lean#L4269)
+例证　[`summationLimit`](../../PhilosophyLean/HegelLogicSystem.lean#L4656)
 
 公比二时，前 n 项和加一等于二的 n 次方，部分和无上界。另有二分之一可在某次十进制截断中精确写出。
 
@@ -2260,7 +2260,7 @@
 
 ### 1585
 
-例证　[`twoCircles`](../../PhilosophyLean/HegelLogicSystem.lean#L4294)
+例证　[`twoCircles`](../../PhilosophyLean/HegelLogicSystem.lean#L4681)
 
 外圆心取原点、半径四，内圆心取 (2,0)、半径一。指定的有理点在内圆上，它到原点的距离平方等于 (n²+9)/(n²+1)，严格在一和十六之间。
 
@@ -2274,7 +2274,7 @@
 
 ### 1586
 
-推论　[`unequalRadii`](../../PhilosophyLean/HegelLogicSystem.lean#L4315)
+推论　[`unequalRadii`](../../PhilosophyLean/HegelLogicSystem.lean#L4702)
 
 任取自然数 m \< n，从指定的内圆点到外圆心，序号 n 的距离平方 (n²+9)/(n²+1) 严格小于序号 m 的距离平方 (m²+9)/(m²+1)。
 
@@ -2296,7 +2296,7 @@
 
 ### 1587
 
-推论　[`changingRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L4328)
+推论　[`changingRatio`](../../PhilosophyLean/HegelLogicSystem.lean#L4715)
 
 同一参数下满足 y² = px 的两组正整数解，横纵坐标的直接比相等，恰当且仅当两组坐标相同。
 
@@ -2308,7 +2308,7 @@
 
 ### 1588
 
-例证　[`branchCondition`](../../PhilosophyLean/HegelLogicSystem.lean#L4347)
+例证　[`branchCondition`](../../PhilosophyLean/HegelLogicSystem.lean#L4734)
 
 p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至多有一个 y，p 为一、x 为二时没有。在整数域却有两个不同的数平方都是四。
 
@@ -2320,7 +2320,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1589
 
-例证　[`lineAndOffset`](../../PhilosophyLean/HegelLogicSystem.lean#L4374)
+例证　[`lineAndOffset`](../../PhilosophyLean/HegelLogicSystem.lean#L4761)
 
 任给自然数 a，在直线 y = ax 上任取两个自然数输入，直接比的交叉乘积相等。另有一个从自然数到自然数的函数 f，输出相同恰好当输入相同。f(1) 与一的比不同于 f(2) 与二的比，也找不到固定自然数 p 让每个正整数 n 都满足 f(n)² = pn。
 
@@ -2340,7 +2340,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1590
 
-推论　[`squareSecant`](../../PhilosophyLean/HegelLogicSystem.lean#L4399)
+推论　[`squareSecant`](../../PhilosophyLean/HegelLogicSystem.lean#L4786)
 
 令 d 为序号加一。平方差展开后分子为 2yd+1，约去共同因子得到差商 (2yd+1)/d。它严格大于 2y 且随序号逐次减小。
 
@@ -2352,7 +2352,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1591
 
-推论　[`disappearingPair`](../../PhilosophyLean/HegelLogicSystem.lean#L4416)
+推论　[`disappearingPair`](../../PhilosophyLean/HegelLogicSystem.lean#L4803)
 
 该差商从上侧逼近 2y。任给一个正有理界，两个增量从同一步以后都小于它。
 
@@ -2364,7 +2364,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1592
 
-推论　[`uniqueApproach`](../../PhilosophyLean/HegelLogicSystem.lean#L4436)
+推论　[`uniqueApproach`](../../PhilosophyLean/HegelLogicSystem.lean#L4823)
 
 同一列自然数对若依从上方逼近的条件趋向两个自然数对，则这两个目标的交叉乘积相等。
 
@@ -2384,7 +2384,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1593
 
-例证　[`grainAtBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L4483)
+例证　[`grainAtBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L4870)
 
 分组宽度 k 大于一，任给下界 n，可取更大的高度 k(n+1)。添一确有改变而整数分组不变，减一却改了组。
 
@@ -2404,7 +2404,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1594
 
-反例　[`zeroAndMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L4465)
+反例　[`zeroAndMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L4852)
 
 零对 (0,0) 与任意自然数对都符合交叉乘积等式。平方关系在 1 和 2 处的差商却没有共同的从上方逼近的终比。也没有一种给数对取自然数值的办法，使对所有自然数 a 和正整数 b，(a·0,b·0) 的读值乘 b 都等于 a。
 
@@ -2426,7 +2426,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1595
 
-推论　[`firstUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L4501)
+推论　[`firstUnique`](../../PhilosophyLean/HegelLogicSystem.lean#L4888)
 
 同一函数同一点若有两个满足此判准的系数，二者相等。
 
@@ -2438,7 +2438,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1596
 
-反例　[`coincidingValues`](../../PhilosophyLean/HegelLogicSystem.lean#L4556)
+反例　[`coincidingValues`](../../PhilosophyLean/HegelLogicSystem.lean#L4943)
 
 平方差的交叉相乘恒等式处处成立。可取另一规则在两数不同时给两者之和，在每个正数与自身重合时却不给两倍。
 
@@ -2450,7 +2450,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1597
 
-推论　[`firstSum`](../../PhilosophyLean/HegelLogicSystem.lean#L4516)
+推论　[`firstSum`](../../PhilosophyLean/HegelLogicSystem.lean#L4903)
 
 两函数在同一点各有一阶系数，则两函数之和的一阶系数为原系数之和。
 
@@ -2462,7 +2462,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1598
 
-推论　[`firstProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L4528)
+推论　[`firstProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L4915)
 
 两函数在同一点各有一阶系数 d、e，则积的一阶系数为第二个函数在该点的值乘 d 加第一个函数的值乘 e。
 
@@ -2474,7 +2474,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1599
 
-推论　[`firstComposition`](../../PhilosophyLean/HegelLogicSystem.lean#L4541)
+推论　[`firstComposition`](../../PhilosophyLean/HegelLogicSystem.lean#L4928)
 
 内函数在 x 的一阶系数为 d，外函数在内函数取值处的一阶系数为 e，则复合函数在 x 的一阶系数为 de。
 
@@ -2494,7 +2494,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1600
 
-推论　[`centeredProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L4568)
+推论　[`centeredProduct`](../../PhilosophyLean/HegelLogicSystem.lean#L4955)
 
 以 x、y 为中点各加减半个增量，乘积之差同乘四得 4(ya+xb)。若从 x、y 向前各增 a、b 再作差，同乘四会多出 4ab。两值相等恰要求至少一增量为零。
 
@@ -2508,7 +2508,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1601
 
-推论　[`sameLinearPart`](../../PhilosophyLean/HegelLogicSystem.lean#L4582)
+推论　[`sameLinearPart`](../../PhilosophyLean/HegelLogicSystem.lean#L4969)
 
 若两增量是 ha、hb，前向乘积等于原积加 h(ya+xb) 再加 h²ab。整个乘积与只保留线性增量的函数在零处一阶系数相同。
 
@@ -2520,7 +2520,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1602
 
-例证　[`anotherOrder`](../../PhilosophyLean/HegelLogicSystem.lean#L4596)
+例证　[`anotherOrder`](../../PhilosophyLean/HegelLogicSystem.lean#L4983)
 
 任给起值和一阶系数，可作两个函数同时满足，后一函数恒比前者多 h²，故每个正步长处都严格更大。
 
@@ -2540,7 +2540,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1603
 
-推论　[`powerCoefficient`](../../PhilosophyLean/HegelLogicSystem.lean#L4606)
+推论　[`powerCoefficient`](../../PhilosophyLean/HegelLogicSystem.lean#L4993)
 
 对每一正整数次幂，x 处满足代数判准的系数恰为指数乘 x 的前一次幂。
 
@@ -2552,7 +2552,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1604
 
-例证　[`dominantTerm`](../../PhilosophyLean/HegelLogicSystem.lean#L4624)
+例证　[`dominantTerm`](../../PhilosophyLean/HegelLogicSystem.lean#L5011)
 
 取 k 大于一，1/k² 严格在零与 2/k 之间。平方在一处的一阶系数为二，在零处为零。
 
@@ -2572,7 +2572,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1605
 
-例证　[`tangentAndChord`](../../PhilosophyLean/HegelLogicSystem.lean#L4640)
+例证　[`tangentAndChord`](../../PhilosophyLean/HegelLogicSystem.lean#L5027)
 
 曲线 (3t,4t+t²) 和直线 (3t,4t) 在零处的一阶分量同为三、四。任何正自然数参数所得的弦都没有恰好三比四的方向。一阶分量平方和为二十五，交换分量会改变比。
 
@@ -2584,7 +2584,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1606
 
-反例　[`indiscriminate`](../../PhilosophyLean/HegelLogicSystem.lean#L4663)
+反例　[`indiscriminate`](../../PhilosophyLean/HegelLogicSystem.lean#L5050)
 
 若一个传递关系容纳所有交叉乘积相等的数对关系，连零对也不排除，则任意两对都被它联系。
 
@@ -2604,7 +2604,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1607
 
-例证　[`lawAndData`](../../PhilosophyLean/HegelLogicSystem.lean#L4673)
+例证　[`lawAndData`](../../PhilosophyLean/HegelLogicSystem.lean#L5060)
 
 若已取时间的平方乘常数为规律，在一时的读数足以定常数。给定任意有限时限和这样的常数，都有一张延长的表在时限加一以内符合它，却不通篇符合任何这样的平方律。
 
@@ -2624,7 +2624,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1608
 
-例证　[`twoCommonRules`](../../PhilosophyLean/HegelLogicSystem.lean#L4696)
+例证　[`twoCommonRules`](../../PhilosophyLean/HegelLogicSystem.lean#L5083)
 
 给定一项，同和能相消，给定正的一项，同积也能相消。有两对正数同和不同积，也有两对正数同积不同和。
 
@@ -2636,7 +2636,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1609
 
-推论　[`directLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L4708)
+推论　[`directLaw`](../../PhilosophyLean/HegelLogicSystem.lean#L5095)
 
 自然数函数满足加法律，恰在零给零且各正自变量处函数值与自变量的比相同。
 
@@ -2648,7 +2648,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1610
 
-例证　[`numericalOne`](../../PhilosophyLean/HegelLogicSystem.lean#L4726)
+例证　[`numericalOne`](../../PhilosophyLean/HegelLogicSystem.lean#L5113)
 
 以一为分母，同 m 比一的分子只能是 m。正分母下要用自然数分子表示七分之二，分母恰须为七的正倍数，取一不行。
 
@@ -2660,7 +2660,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1611
 
-推论　[`proportionalChange`](../../PhilosophyLean/HegelLogicSystem.lean#L4744)
+推论　[`proportionalChange`](../../PhilosophyLean/HegelLogicSystem.lean#L5131)
 
 保持乘数 m，单位量由 u 增加正量 k，乘得的量就增加 km，恰在 m 为一时也增加 k。正单位量同乘正倍数时比不变。
 
@@ -2680,7 +2680,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1612
 
-反例　[`reverseOrder`](../../PhilosophyLean/HegelLogicSystem.lean#L4763)
+反例　[`reverseOrder`](../../PhilosophyLean/HegelLogicSystem.lean#L5150)
 
 积为六对换两项仍成立。给定第一项至多配一个第二项，第一项增加时第二项严格减少，仍能找到这样两对数而总和不同。
 
@@ -2694,7 +2694,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1613
 
-推论　[`conservedSum`](../../PhilosophyLean/HegelLogicSystem.lean#L4785)
+推论　[`conservedSum`](../../PhilosophyLean/HegelLogicSystem.lean#L5172)
 
 两对自然数之和相等，恰在从其中一对向另一对，可以把第二项的一定数量移给第一项。
 
@@ -2706,7 +2706,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1614
 
-推论　[`readsWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L4797)
+推论　[`readsWhole`](../../PhilosophyLean/HegelLogicSystem.lean#L5184)
 
 一个取值在所有正数对间等量转移时保持不变，恰在这些数对的取值都可由总和给出。
 
@@ -2726,7 +2726,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1615
 
-例证　[`wholeAndApproach`](../../PhilosophyLean/HegelLogicSystem.lean#L4813)
+例证　[`wholeAndApproach`](../../PhilosophyLean/HegelLogicSystem.lean#L5200)
 
 总和为正整数 q 时，若第二项是正整数，第一项至少差一。改取分数 q(n+1)/(n+2)，补 q/(n+2) 得 q，第一项严格递增且小于 q，所缺终于小于任给正分数。容许零便可取到 q。
 
@@ -2748,7 +2748,7 @@ p 为正整数时，(pn²,pn) 对正 n 都给正解。自然数域给定 x 至�
 
 ### 1616
 
-推论　[`twoDeficits`](../../PhilosophyLean/HegelLogicSystem.lean#L4837)
+推论　[`twoDeficits`](../../PhilosophyLean/HegelLogicSystem.lean#L5224)
 
 a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其所缺便回到 a。若改选全体，所缺可超过任给数。
 
@@ -2760,7 +2760,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1617
 
-反例　[`diagonalChoice`](../../PhilosophyLean/HegelLogicSystem.lean#L4847)
+反例　[`diagonalChoice`](../../PhilosophyLean/HegelLogicSystem.lean#L5234)
 
 对每个正数 a，总和取两倍 a 可得另一项仍为 a，总和再加一则另一项为 a 加一。两例再补一次都回到 a，乘积却不同，后一总和也无法等分成两个自然数。
 
@@ -2792,7 +2792,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1619
 
-推论　[`squareScaling`](../../PhilosophyLean/HegelLogicSystem.lean#L4860)
+推论　[`squareScaling`](../../PhilosophyLean/HegelLogicSystem.lean#L5247)
 
 以 u 作单位，取 g(u) 个。所量随单位放大 k 倍而变为原来的 k² 倍，对所有自然数 u、k 成立，恰在每个正 u 都有 g(u) 等于 u 乘 g(1)。
 
@@ -2804,7 +2804,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1620
 
-例证　[`squareOrDouble`](../../PhilosophyLean/HegelLogicSystem.lean#L4882)
+例证　[`squareOrDouble`](../../PhilosophyLean/HegelLogicSystem.lean#L5269)
 
 满足平方缩放且 g(1) 为一，就处处量得 u²。有另一种计数同样满足平方缩放，在所有正 u 处都不给 u²。
 
@@ -2824,7 +2824,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1621
 
-校读　[`symbolicPowers`](../../PhilosophyLean/HegelLogicSystem.lean#L4903)
+校读　[`symbolicPowers`](../../PhilosophyLean/HegelLogicSystem.lean#L5290)
 
 取正自然数为底，对指数的任意二元关系都能找到一个幂值间的关系逐对原样读出，恰在底大于一时。
 
@@ -2844,7 +2844,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1622
 
-概念与条件　[`twoDescriptions`](../../PhilosophyLean/HegelLogicSystem.lean#L4928)
+概念与条件　[`twoDescriptions`](../../PhilosophyLean/HegelLogicSystem.lean#L5315)
 
 任意关于量的判断都能通过关于质的判断逐物读出，当且仅当同质必同量。另用真假和自然数作两栏，可以取出甲、乙、丙，使甲乙同质异量，甲丙同量异质。
 
@@ -2864,7 +2864,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1623
 
-推论　[`initialRange`](../../PhilosophyLean/HegelLogicSystem.lean#L4944)
+推论　[`initialRange`](../../PhilosophyLean/HegelLogicSystem.lean#L5331)
 
 从零起成立的可判定性状，若有不成立处，且成立总蕴涵在较小数上成立，就有 k 使其恰在不大于 k 时成立，失去这一性状的相邻过渡也恰从 k 开始。
 
@@ -2876,7 +2876,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1624
 
-推论　[`measuringStick`](../../PhilosophyLean/HegelLogicSystem.lean#L4961)
+推论　[`measuringStick`](../../PhilosophyLean/HegelLogicSystem.lean#L5348)
 
 用同一把正单位的尺比较正量 a 与量 b，改用另一把正单位的尺，小于和相等的判断都不变。a 的两个读数相等恰在两尺的单位相等时。
 
@@ -2896,7 +2896,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1625
 
-推论　[`equalSteps`](../../PhilosophyLean/HegelLogicSystem.lean#L4974)
+推论　[`equalSteps`](../../PhilosophyLean/HegelLogicSystem.lean#L5361)
 
 每走一步函数值加 v，恰在任意 n 步后为初值加 n 个 v 时。
 
@@ -2908,7 +2908,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1626
 
-例证　[`specifiedSteps`](../../PhilosophyLean/HegelLogicSystem.lean#L4987)
+例证　[`specifiedSteps`](../../PhilosophyLean/HegelLogicSystem.lean#L5374)
 
 平方数相邻之差为两倍序号加一，相邻两差又相差二。没有固定步长，也没有把序号乘以某个定数就总能得到平方的办法。
 
@@ -2928,7 +2928,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1627
 
-概念与条件　[`knownByRule`](../../PhilosophyLean/HegelLogicSystem.lean#L5010)
+概念与条件　[`knownByRule`](../../PhilosophyLean/HegelLogicSystem.lean#L5397)
 
 关于各质的每一个判断都能从对应的整个反应函数读出，恰在任意两项逐个输入有相同反应就为同一项时。
 
@@ -2940,7 +2940,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1628
 
-例证　[`unequalResponses`](../../PhilosophyLean/HegelLogicSystem.lean#L5027)
+例证　[`unequalResponses`](../../PhilosophyLean/HegelLogicSystem.lean#L5414)
 
 在一处平方和立方相等。正整数 n 处立方与平方之比为 n 比一，下一处这个比就不同。
 
@@ -2952,7 +2952,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1629
 
-概念与条件　[`twoResponses`](../../PhilosophyLean/HegelLogicSystem.lean#L5046)
+概念与条件　[`twoResponses`](../../PhilosophyLean/HegelLogicSystem.lean#L5433)
 
 把同一对象的两个读数并记，给定第一读数至多配一个第二读数，恰在任何两对象的第一读数相等都保证第二读数相等时。
 
@@ -2972,7 +2972,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1630
 
-例证　[`rootOrSquare`](../../PhilosophyLean/HegelLogicSystem.lean#L5057)
+例证　[`rootOrSquare`](../../PhilosophyLean/HegelLogicSystem.lean#L5444)
 
 把自然数和其平方配对，两个方向都至多有一个相应值。但以二作平方读数找不到相应的自然数。
 
@@ -2984,7 +2984,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1631
 
-例证　[`orderAndPower`](../../PhilosophyLean/HegelLogicSystem.lean#L5077)
+例证　[`orderAndPower`](../../PhilosophyLean/HegelLogicSystem.lean#L5464)
 
 平方和立方在一处相等，都严格随自变量增大，到二处却已不同。
 
@@ -2996,7 +2996,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1632
 
-推论　[`twoLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L5092)
+推论　[`twoLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L5479)
 
 设路程为常数乘时间平方，距离立方为 b 倍周期平方。时间乘 k，路程乘 k²。周期乘 k³、距离乘 k² 仍合后一式。正周期、正距离时 b 为正，立方与平方之比等于 b 比一，也等于其倒比恰在 b 为一时。
 
@@ -3016,7 +3016,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1633
 
-例证　[`countAndUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L5122)
+例证　[`countAndUnits`](../../PhilosophyLean/HegelLogicSystem.lean#L5509)
 
 用正单位 u、v 记两量 un² 和 vn。正 n 时第一量对第二量平方的比为 u 比 v²。普通比在两次计数相等恰须计数相同。从一次到两次，第一量没有仅仅加倍。
 
@@ -3028,7 +3028,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1634
 
-推论　[`oneTimeUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L5146)
+推论　[`oneTimeUnit`](../../PhilosophyLean/HegelLogicSystem.lean#L5533)
 
 两单位值都取自然数，第一单位值为正。计数为一时，二量恰为各一单位。计数超过一，第一量便严格大于按第一单位匀速累加的量。
 
@@ -3040,7 +3040,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1635
 
-推论　[`separateMeasures`](../../PhilosophyLean/HegelLogicSystem.lean#L5157)
+推论　[`separateMeasures`](../../PhilosophyLean/HegelLogicSystem.lean#L5544)
 
 两种计数在一处都取一，第一单位为正。若处处量得相同，恰须单位相同且两种计数处处相同。另换单位可以用原计数得到原单位配双倍计数所得的量。
 
@@ -3060,7 +3060,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1636
 
-推论　[`combinedWeight`](../../PhilosophyLean/HegelLogicSystem.lean#L5720)
+推论　[`combinedWeight`](../../PhilosophyLean/HegelLogicSystem.lean#L6004)
 
 两比重一小一大，各取正体积，重量、体积分别相加时新比重严格居中。合重不变，换正的总体积仍得同一比重，恰在总体积等于原来两体积之和时。
 
@@ -3072,7 +3072,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1637
 
-例证　[`contribution`](../../PhilosophyLean/HegelLogicSystem.lean#L5737)
+例证　[`contribution`](../../PhilosophyLean/HegelLogicSystem.lean#L6021)
 
 给定两份正体积，保持后一个比重时，比重合值相同恰须前一个相同。若允许两者同时变，可以两组都按从小到大排列、对应各项都不同而合值仍同。
 
@@ -3092,7 +3092,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1638
 
-反例　[`partners`](../../PhilosophyLean/HegelLogicSystem.lean#L5755)
+反例　[`partners`](../../PhilosophyLean/HegelLogicSystem.lean#L6039)
 
 两序号各加一再相乘记结果。只许同号配搭时，每项都有唯一搭档，且都是放开限制后的合法配搭。去掉同号限制，每项都有两个不同搭档，结果也各异。
 
@@ -3112,7 +3112,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1639
 
-推论　[`referenceSeries`](../../PhilosophyLean/HegelLogicSystem.lean#L5816)
+推论　[`referenceSeries`](../../PhilosophyLean/HegelLogicSystem.lean#L6100)
 
 各格为正，选定一行一列。以此行为第二行、此列为第二列的所有交叉检验通过，恰在列间的比处处与行无关，也恰在每个格乘基准格等于另两角的积时。行列互换仍有共同比。
 
@@ -3126,7 +3126,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1640
 
-推论　[`compareRows`](../../PhilosophyLean/HegelLogicSystem.lean#L5840)
+推论　[`compareRows`](../../PhilosophyLean/HegelLogicSystem.lean#L6124)
 
 正数表满足上述比例，在指定列上两行相等或严格有序，各自等价于在所有列上皆如此。两行数值的比也不随列改变。
 
@@ -3146,7 +3146,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1641
 
-例证　[`priority`](../../PhilosophyLean/HegelLogicSystem.lean#L5859)
+例证　[`priority`](../../PhilosophyLean/HegelLogicSystem.lean#L6143)
 
 每份贡献 a 大于 b，二者皆正，要达到 2ab 可单取其中一种，也可各取一些。够数的搭配总份数至少 2b，恰在只用前一种时取到下界，此时用量为 2b。
 
@@ -3166,7 +3166,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1642
 
-概念与条件　[`exchangeTest`](../../PhilosophyLean/HegelLogicSystem.lean#L5779)
+概念与条件　[`exchangeTest`](../../PhilosophyLean/HegelLogicSystem.lean#L6063)
 
 正数表中，每两行两列任取正的两份碱，若第一行原有的酸恰能配另一份碱，则第二行原有的酸也恰能配第一份。这个全称条件等价于各列的比与行无关。
 
@@ -3180,7 +3180,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1643
 
-反例　[`missingExchange`](../../PhilosophyLean/HegelLogicSystem.lean#L5797)
+反例　[`missingExchange`](../../PhilosophyLean/HegelLogicSystem.lean#L6081)
 
 两行正数表可以在所有正编号列之间都通过交叉检验，却不具有整表的共同比。
 
@@ -3202,7 +3202,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1644
 
-例证　[`availableMass`](../../PhilosophyLean/HegelLogicSystem.lean#L5882)
+例证　[`availableMass`](../../PhilosophyLean/HegelLogicSystem.lean#L6166)
 
 规定贡献等于每份能力乘可用量。两种能力都为正，且前者较强。固定较强者的任一正可用量，总能给较弱者选一个正可用量，使前者份额严格处于零与一半之间。此时若排除较弱者的作用，前者便占全部。
 
@@ -3214,7 +3214,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1645
 
-反例　[`orderedSamples`](../../PhilosophyLean/HegelLogicSystem.lean#L5894)
+反例　[`orderedSamples`](../../PhilosophyLean/HegelLogicSystem.lean#L6178)
 
 给定任意有限编号 n，两条严格递增的数列可直到 n 都相同，以后每一步第二条都大于第一条。
 
@@ -3246,7 +3246,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1647
 
-推论　[`exactRange`](../../PhilosophyLean/HegelLogicSystem.lean#L5904)
+推论　[`exactRange`](../../PhilosophyLean/HegelLogicSystem.lean#L6188)
 
 性状 q 逐项可判定，在 0 处成立而到 n 已不成立。q 的成立向较小编号传递，当且仅当有 k 小于 n，q 恰在不超过 k 的各项成立，并且从有到无的相邻过渡恰发生在 k 与下一项之间。
 
@@ -3258,7 +3258,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1648
 
-例证　[`closeToBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L5923)
+例证　[`closeToBoundary`](../../PhilosophyLean/HegelLogicSystem.lean#L6207)
 
 给任意正分数界，可以在一两侧取 n/(n+1)、(n+2)/(n+1)，使二者间距小于此界。任一小于 1 的正分数与 1 之间还可插入一个正分数。
 
@@ -3278,7 +3278,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1649
 
-例证　[`squareGaps`](../../PhilosophyLean/HegelLogicSystem.lean#L5944)
+例证　[`squareGaps`](../../PhilosophyLean/HegelLogicSystem.lean#L6228)
 
 从 n² 到下一平方增加 2n+1，严格在这两数之间的自然数都不是平方。还有偶数无法写成平方。
 
@@ -3290,7 +3290,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1650
 
-例证　[`betweenProducts`](../../PhilosophyLean/HegelLogicSystem.lean#L5958)
+例证　[`betweenProducts`](../../PhilosophyLean/HegelLogicSystem.lean#L6242)
 
 先后两种产物只在编号 a、b 处各自出现，且 b 大于 a 加一。第一种在 a 后一步消失，第二种尚未出现，中间各处都无这两种，到 b 才有第二种而无第一种。
 
@@ -3310,7 +3310,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1651
 
-反例　[`sameTemperature`](../../PhilosophyLean/HegelLogicSystem.lean#L5969)
+反例　[`sameTemperature`](../../PhilosophyLean/HegelLogicSystem.lean#L6253)
 
 任定分界温度。仅在温度低于分界，或恰等于分界且标记为真时，才算硬，满足任一条件也就算硬。单凭温度不能逐项判准，温度和标记都相同则硬与否也相同。
 
@@ -3322,7 +3322,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1652
 
-反例　[`hiddenOrNew`](../../PhilosophyLean/HegelLogicSystem.lean#L5983)
+反例　[`hiddenOrNew`](../../PhilosophyLean/HegelLogicSystem.lean#L6267)
 
 有两列量超过给定正门槛的时刻完全相同，都恰在编号大于门槛时超过，门槛的下一项两数相等。但一列起初已有正量，另一列直到门槛都为零。
 
@@ -3354,7 +3354,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1654
 
-例证　[`interruption`](../../PhilosophyLean/HegelLogicSystem.lean#L5997)
+例证　[`interruption`](../../PhilosophyLean/HegelLogicSystem.lean#L6281)
 
 以命中平方数为准，过任给编号还能见到命中、落空、再命中依次出现。另有判准在中间的落空以前连同该处都和它相合，此后却永远不命中。
 
@@ -3374,7 +3374,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1655
 
-概念与条件　[`commonSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L6026)
+概念与条件　[`commonSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L6310)
 
 固定一个后继函数。凡前进一次都保持真假的判断，在两点上都相同，恰在这两点各走有限多步能够相遇时。
 
@@ -3386,7 +3386,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1656
 
-反例　[`twoCourses`](../../PhilosophyLean/HegelLogicSystem.lean#L6056)
+反例　[`twoCourses`](../../PhilosophyLean/HegelLogicSystem.lean#L6340)
 
 有一个在四点间的后继函数，处处改变，两步回到原处，仍有指定两点怎样往前都不会相遇。
 
@@ -3398,7 +3398,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1657
 
-反例　[`directionLost`](../../PhilosophyLean/HegelLogicSystem.lean#L6070)
+反例　[`directionLost`](../../PhilosophyLean/HegelLogicSystem.lean#L6354)
 
 在三点上有两种后继，处处给出不同的下一步，所保持的判断却完全相同。两种走法下任意两点都能相遇。
 
@@ -3418,7 +3418,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1658
 
-校读　[`sharedExtent`](../../PhilosophyLean/HegelLogicSystem.lean#L6099)
+校读　[`sharedExtent`](../../PhilosophyLean/HegelLogicSystem.lean#L6383)
 
 两量超过的自然数完全相同，恰在它们相等时。两对数若各具这种共同范围且总和相同，就对应相等。只要求同为正或同非正，则能有不等的两项，可由转移把位置互换。
 
@@ -3430,7 +3430,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1659
 
-推论　[`sumAndProportion`](../../PhilosophyLean/HegelLogicSystem.lean#L6116)
+推论　[`sumAndProportion`](../../PhilosophyLean/HegelLogicSystem.lean#L6400)
 
 一对数第二项为正，另给同和的一对。两对的交叉乘积相等恰在对应项都相等时。
 
@@ -3442,7 +3442,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1660
 
-推论　[`exhaustion`](../../PhilosophyLean/HegelLogicSystem.lean#L6133)
+推论　[`exhaustion`](../../PhilosophyLean/HegelLogicSystem.lean#L6417)
 
 两列自然数在各步的和保持不变，第二列当步为正时下一步严格减小。至迟经过第二列初值那么多步，第二列会取零，第一列取得全和。另有一列与第二列初值相同，且只要当前值为正，下一步就恰减一。
 
@@ -3462,7 +3462,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1661
 
-反例　[`possibleTurn`](../../PhilosophyLean/HegelLogicSystem.lean#L6155)
+反例　[`possibleTurn`](../../PhilosophyLean/HegelLogicSystem.lean#L6439)
 
 任给正 k，两列正数对可直到 k 完全相同，第一项一路升，第二项一路降，到 k 第一项较大，两列始终同和为 k 加六。下一步第一列的第一项转小，第二列却继续变大。
 
@@ -3482,7 +3482,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1662
 
-推论　[`mediatedResult`](../../PhilosophyLean/HegelLogicSystem.lean#L6186)
+推论　[`mediatedResult`](../../PhilosophyLean/HegelLogicSystem.lean#L6470)
 
 原来每一项都在返回所得中。由返回所得再求共同排斥的对象，和起初一样。再作一次完整返回，所得也一样。
 
@@ -3494,7 +3494,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1663
 
-概念与条件　[`leastResult`](../../PhilosophyLean/HegelLogicSystem.lean#L6200)
+概念与条件　[`leastResult`](../../PhilosophyLean/HegelLogicSystem.lean#L6484)
 
 某项在返回所得中，恰在任何包含原有各项且经返回不再改变的范围内都有它时。
 
@@ -3506,7 +3506,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1664
 
-校读　[`negationScope`](../../PhilosophyLean/HegelLogicSystem.lean#L6241)
+校读　[`negationScope`](../../PhilosophyLean/HegelLogicSystem.lean#L6525)
 
 一个可判定命题不会等价于自己的否定，双重否定与它等价。若记录有两个位置，只凭第一位置决定所排斥者，另一条与起点不等的记录也可落在返回之中。
 
@@ -3526,7 +3526,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1665
 
-例证　[`externalRemoval`](../../PhilosophyLean/HegelLogicSystem.lean#L6254)
+例证　[`externalRemoval`](../../PhilosophyLean/HegelLogicSystem.lean#L6538)
 
 把一个判断在第一处全部清掉、在第二处原样保存。由两处总可恢复它，单由第一处则没有对任意原判断都有效的读法。
 
@@ -3538,7 +3538,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1666
 
-例证　[`retainedMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L6215)
+例证　[`retainedMoment`](../../PhilosophyLean/HegelLogicSystem.lean#L6499)
 
 在两处真假记录里，若只用首位不同判排斥，则从一条记录返回正得同首位的全体，其中有不同于原条的记录。没有从所得统一恢复任意原记录的方法。
 
@@ -3550,7 +3550,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1667
 
-概念与条件　[`internalDistinction`](../../PhilosophyLean/HegelLogicSystem.lean#L6267)
+概念与条件　[`internalDistinction`](../../PhilosophyLean/HegelLogicSystem.lean#L6551)
 
 一项不在返回中，恰在有原来共同排斥的对象而此项不排斥它时。若根本没有共同排斥的对象，任一项都在返回中。
 
@@ -3570,7 +3570,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1668
 
-例证　[`thirdStandpoint`](../../PhilosophyLean/HegelLogicSystem.lean#L6281)
+例证　[`thirdStandpoint`](../../PhilosophyLean/HegelLogicSystem.lean#L6565)
 
 两标记的相异在同时翻转下不变。单项判断若也不变，便不能只肯定真标记而否定假标记。加入一个随之翻转的参照，则有不变关系每次只选与参照相同的一边。
 
@@ -3590,7 +3590,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1669
 
-例证　[`residualContent`](../../PhilosophyLean/HegelLogicSystem.lean#L6294)
+例证　[`residualContent`](../../PhilosophyLean/HegelLogicSystem.lean#L6578)
 
 若有两种不同内容，把内容与物的标志各记一栏。每一内容都容许相反标志。只定标志不能定内容，反过来也不行。
 
@@ -3602,7 +3602,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1670
 
-推论　[`appearanceAndBasis`](../../PhilosophyLean/HegelLogicSystem.lean#L6307)
+推论　[`appearanceAndBasis`](../../PhilosophyLean/HegelLogicSystem.lean#L6591)
 
 在固定关系下，两组项共同排斥的对象完全相同，恰在两组返回所得内容相同时。
 
@@ -3614,7 +3614,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1671
 
-反例　[`twoMediations`](../../PhilosophyLean/HegelLogicSystem.lean#L6320)
+反例　[`twoMediations`](../../PhilosophyLean/HegelLogicSystem.lean#L6604)
 
 把真假两值上的不等和相等分别作中介，任何原范围的返回结果都一样。可是从单项出发两种中介第一步所得恰好相反。
 
@@ -3634,7 +3634,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1672
 
-概念与条件　[`reflectedRule`](../../PhilosophyLean/HegelLogicSystem.lean#L2616)
+概念与条件　[`reflectedRule`](../../PhilosophyLean/HegelLogicSystem.lean#L2902)
 
 有一种读法能从每个实际给出的值取回相应规则，恰在没有两个情形给出的值一样而规则不同的反例时。
 
@@ -3646,7 +3646,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1673
 
-推论　[`internalRelation`](../../PhilosophyLean/HegelLogicSystem.lean#L2630)
+推论　[`internalRelation`](../../PhilosophyLean/HegelLogicSystem.lean#L2916)
 
 在可判同一的域上，若关系排除自己且联系一切异项，单从每个实际标记恢复该项的整行关系，恰须同标记者同一。
 
@@ -3666,7 +3666,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1674
 
-概念与条件　[`determined`](../../PhilosophyLean/HegelLogicSystem.lean#L7693)
+概念与条件　[`determined`](../../PhilosophyLean/HegelLogicSystem.lean#L8165)
 
 任意项依所有给定比较都与自己相合。处处相合必为同一项，恰须每两异项都能找出一处给定比较将它们区别。
 
@@ -3678,7 +3678,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1675
 
-反例　[`asymmetricReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L7727)
+反例　[`asymmetricReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L8199)
 
 存在两值关系，每项至少关联一项，从假标记返回时包含真标记，从真标记返回却不包含假标记。
 
@@ -3690,7 +3690,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1676
 
-概念与条件　[`twoDirections`](../../PhilosophyLean/HegelLogicSystem.lean#L7715)
+概念与条件　[`twoDirections`](../../PhilosophyLean/HegelLogicSystem.lean#L8187)
 
 相互都落在对方单项的返回内，恰在两行关系所及相同时。这又等价于两项各自的整个返回范围相同。
 
@@ -3710,7 +3710,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1677
 
-例证　[`plantAnswer`](../../PhilosophyLean/HegelLogicSystem.lean#L7741)
+例证　[`plantAnswer`](../../PhilosophyLean/HegelLogicSystem.lean#L8213)
 
 有两个都满足 D 的可能对象，其中一个有某性质，另一个没有。给 D 再加上「若 D 则 D」仍是原范围，不能定下该性质。若加入性质本身，剩下者便在这一点上相同。
 
@@ -3722,7 +3722,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1678
 
-概念与条件　[`sameGround`](../../PhilosophyLean/HegelLogicSystem.lean#L7752)
+概念与条件　[`sameGround`](../../PhilosophyLean/HegelLogicSystem.lean#L8224)
 
 各项都不同时满足 p 和非 q，恰在每一满足 p 的项都要求 q 时。
 
@@ -3742,7 +3742,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1679
 
-推论　[`completeComparison`](../../PhilosophyLean/HegelLogicSystem.lean#L7763)
+推论　[`completeComparison`](../../PhilosophyLean/HegelLogicSystem.lean#L8235)
 
 固定两项和一组方面。两套读法给出的相等范围相同，恰在它们给出的不等范围相同时。同一读法在同一方面上相等就排除不等。
 
@@ -3754,7 +3754,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1680
 
-例证　[`twoLeaves`](../../PhilosophyLean/HegelLogicSystem.lean#L7774)
+例证　[`twoLeaves`](../../PhilosophyLean/HegelLogicSystem.lean#L8246)
 
 两张二位记录首位相同而末位不同。只查首位便相合，查两位便能分开任何两张异记录。对这两张，一方面相同，一方面不同，前一方面相同也不要求在它上面不同。
 
@@ -3774,7 +3774,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1681
 
-推论　[`comparedTogether`](../../PhilosophyLean/HegelLogicSystem.lean#L7788)
+推论　[`comparedTogether`](../../PhilosophyLean/HegelLogicSystem.lean#L8260)
 
 假定既有相同的方面又有不同的方面。把每个相同方面与每个不同方面配成有向的一对，二者必异。可以由这种配合分别刻画两端，却不能要求在同一方面相同与不同互为必要条件。
 
@@ -3828,7 +3828,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1684
 
-反例　[`differentFamilies`](../../PhilosophyLean/HegelLogicSystem.lean#L7053)
+反例　[`differentFamilies`](../../PhilosophyLean/HegelLogicSystem.lean#L7488)
 
 分别拿两值为两端编号。一种配合同号相连，另一种异号相连。两种配合在每一端都包括全部编号，却没有一对相同。
 
@@ -3950,7 +3950,7 @@ a 小于全体 q，则 q 减 a 为正，恰是唯一补足 a 的量。再取其�
 
 ### 1690
 
-反例　[`twoMovements`](../../PhilosophyLean/HegelLogicSystem.lean#L7131)
+反例　[`twoMovements`](../../PhilosophyLean/HegelLogicSystem.lean#L7566)
 
 在两值上保持原样地表露。内在、外在过程都保持不变可使两路一致，都逐步翻转也可使两路一致。保持与翻转确为不同的过程。
 
@@ -4026,7 +4026,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1695
 
-推论　[`uniqueReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L7150)
+推论　[`uniqueReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L7585)
 
 若先从表现返回、再表现能还原每个表现，又有一种读法能由表现还原每个起点，则两种返回对每个表现给出同一项。
 
@@ -4222,7 +4222,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1706
 
-反例　[`noSensoryInstance`](../../PhilosophyLean/HegelLogicSystem.lean#L7299)
+反例　[`noSensoryInstance`](../../PhilosophyLean/HegelLogicSystem.lean#L7734)
 
 可以在单元素域中用函数为每项恰好指定一个真假标号，确实都有标号，却没有任何一项被记作已感知。
 
@@ -4330,7 +4330,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1712
 
-概念与条件　[`genusReflexivity`](../../PhilosophyLean/HegelLogicSystem.lean#L7412)
+概念与条件　[`genusReflexivity`](../../PhilosophyLean/HegelLogicSystem.lean#L7847)
 
 若每一类都有实例，并且在类上操作同在个体上操作后取类一致，则类上操作逐项不变，恰在个体经操作后所属类不变时。
 
@@ -4434,7 +4434,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1718
 
-反例　[`releaseUnderdetermined`](../../PhilosophyLean/HegelLogicSystem.lean#L7557)
+反例　[`releaseUnderdetermined`](../../PhilosophyLean/HegelLogicSystem.lean#L7992)
 
 若两点经有限承接能互达，从二者可得的范围相同。把每项配一个真假位，就有可读回的放出和两种不同外部关系，二者经回读取像都恰给原来的可达关系。
 
@@ -4454,7 +4454,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1719
 
-例证　[`twoLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L7013)
+例证　[`twoLaws`](../../PhilosophyLean/HegelLogicSystem.lean#L7448)
 
 有一种真假值函数，每项的值都与它自己相等，异项的值又相异。
 
@@ -4466,7 +4466,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1720
 
-例证　[`twoLeaves`](../../PhilosophyLean/HegelLogicSystem.lean#L7018)
+例证　[`twoLeaves`](../../PhilosophyLean/HegelLogicSystem.lean#L7453)
 
 给任意所列方面上的性质表，都能以不同的两个编号各配同样内容的表，第一张正是所给表。
 
@@ -4486,7 +4486,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1721
 
-例证　[`oneRoad`](../../PhilosophyLean/HegelLogicSystem.lean#L7024)
+例证　[`oneRoad`](../../PhilosophyLean/HegelLogicSystem.lean#L7459)
 
 正长 d 减去自身得零，加到自身得两倍。零小于 d，d 又小于两倍。
 
@@ -4498,7 +4498,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1722
 
-例证　[`signAction`](../../PhilosophyLean/HegelLogicSystem.lean#L7028)
+例证　[`signAction`](../../PhilosophyLean/HegelLogicSystem.lean#L7463)
 
 取正号的作用为保持、负号的作用为翻转。所得二元运算可交换，两个负号得正。把正号自己翻转则得不到正。
 
@@ -4518,7 +4518,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1723
 
-概念与条件　[`restorePairs`](../../PhilosophyLean/HegelLogicSystem.lean#L7039)
+概念与条件　[`restorePairs`](../../PhilosophyLean/HegelLogicSystem.lean#L7474)
 
 先取起点有 p、终点有 q 且由 r 相连的各对。分别取出能配上的起点和终点，仍用 r 配合，逐对恰好复得原来的那些对。
 
@@ -4538,7 +4538,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1724
 
-推论　[`lackIsNotVice`](../../PhilosophyLean/HegelLogicSystem.lean#L7048)
+推论　[`lackIsNotVice`](../../PhilosophyLean/HegelLogicSystem.lean#L7483)
 
 若有一例既无德性也无恶习，则由无德性不能普遍推出有恶习。
 
@@ -4558,7 +4558,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1725
 
-推论　[`matterNeedsForm`](../../PhilosophyLean/HegelLogicSystem.lean#L7064)
+推论　[`matterNeedsForm`](../../PhilosophyLean/HegelLogicSystem.lean#L7499)
 
 若每次把质料与形式合成的结果都能读回所用形式，则固定质料，取不同形式必得不同结果。
 
@@ -4570,7 +4570,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1726
 
-概念与条件　[`realLink`](../../PhilosophyLean/HegelLogicSystem.lean#L7070)
+概念与条件　[`realLink`](../../PhilosophyLean/HegelLogicSystem.lean#L7505)
 
 若已有一个 p、q 兼具的实例，那么允许从任何一个这样的实例把 q 推给任何有 p 的项，恰等于预设凡 p 都有 q。
 
@@ -4582,7 +4582,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1727
 
-反例　[`coPresence`](../../PhilosophyLean/HegelLogicSystem.lean#L7076)
+反例　[`coPresence`](../../PhilosophyLean/HegelLogicSystem.lean#L7511)
 
 可有一处兼具 p、q，另一处仍有 p 却无 q。
 
@@ -4602,7 +4602,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1728
 
-概念与条件　[`testsRecover`](../../PhilosophyLean/HegelLogicSystem.lean#L7081)
+概念与条件　[`testsRecover`](../../PhilosophyLean/HegelLogicSystem.lean#L7516)
 
 在每种试验下，「p 且合条件」与「q 且合条件」同真假，恰等价于只要存在一次合条件的试验，p、q 就同真假。
 
@@ -4622,7 +4622,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1729
 
-推论　[`noOccupiedPoint`](../../PhilosophyLean/HegelLogicSystem.lean#L7090)
+推论　[`noOccupiedPoint`](../../PhilosophyLean/HegelLogicSystem.lean#L7525)
 
 若两项占有完全相同的点，却在每一点上又彼此排斥，则没有一点被其中任何一项占有。
 
@@ -4642,7 +4642,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1730
 
-例证　[`fallData`](../../PhilosophyLean/HegelLogicSystem.lean#L7095)
+例证　[`fallData`](../../PhilosophyLean/HegelLogicSystem.lean#L7530)
 
 自然数时间零和一处，时间与时间的平方相等。到二处二者就不等。
 
@@ -4654,7 +4654,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1731
 
-例证　[`invertedPoles`](../../PhilosophyLean/HegelLogicSystem.lean#L7102)
+例证　[`invertedPoles`](../../PhilosophyLean/HegelLogicSystem.lean#L7537)
 
 把两个极用真假表示。翻转两次总回原极，翻转一次总不同。
 
@@ -4674,7 +4674,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1732
 
-例证　[`divisionDepth`](../../PhilosophyLean/HegelLogicSystem.lean#L7105)
+例证　[`divisionDepth`](../../PhilosophyLean/HegelLogicSystem.lean#L7540)
 
 自然数上有一项关系，没有一项是自身的部分，而每一项各有一部分，这个部分又有部分。
 
@@ -4686,7 +4686,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1733
 
-概念与条件　[`manifestation`](../../PhilosophyLean/HegelLogicSystem.lean#L7116)
+概念与条件　[`manifestation`](../../PhilosophyLean/HegelLogicSystem.lean#L7551)
 
 给出表现函数和内在的下一步。能在表现上定义统一的下一步，同先行内在一步再表现处处吻合，恰在当前同表现必保证下一步也同表现时。
 
@@ -4706,7 +4706,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1734
 
-概念与条件　[`allConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L7137)
+概念与条件　[`allConditions`](../../PhilosophyLean/HegelLogicSystem.lean#L7572)
 
 在双向条件律下，结果处处发生，恰在每一所需项处处出现时。
 
@@ -4718,7 +4718,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1735
 
-推论　[`transmitted`](../../PhilosophyLean/HegelLogicSystem.lean#L7144)
+推论　[`transmitted`](../../PhilosophyLean/HegelLogicSystem.lean#L7579)
 
 若两种联系都把起点的每个规定保留到终点，则先后经过它们且共用中项的复合联系也保留各项规定。
 
@@ -4738,7 +4738,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1736
 
-概念与条件　[`preserveAndExceed`](../../PhilosophyLean/HegelLogicSystem.lean#L7161)
+概念与条件　[`preserveAndExceed`](../../PhilosophyLean/HegelLogicSystem.lean#L7596)
 
 假定旧范围整个保留于新范围，反向不普遍成立，恰在可指出一个只在新范围的项，并且旧范围仍整个保留时。
 
@@ -4750,7 +4750,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1737
 
-反例　[`contentFreeCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L7171)
+反例　[`contentFreeCriterion`](../../PhilosophyLean/HegelLogicSystem.lean#L7606)
 
 只有两个可能值时，若任由对象取值，没有一种只检判断值的标准能对每一对值恰好检出二者相合。
 
@@ -4770,7 +4770,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1738
 
-推论　[`genusAsMember`](../../PhilosophyLean/HegelLogicSystem.lean#L7178)
+推论　[`genusAsMember`](../../PhilosophyLean/HegelLogicSystem.lean#L7613)
 
 若种内各项都在属内，同时又要属内无一在该种，就没有这个种的实例。
 
@@ -4790,7 +4790,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1739
 
-反例　[`noStaticCalculus`](../../PhilosophyLean/HegelLogicSystem.lean#L7184)
+反例　[`noStaticCalculus`](../../PhilosophyLean/HegelLogicSystem.lean#L7619)
 
 任给真假值的编码，都没有一种只读当前编码的解法，能给出任意真假变换作用于该值后的结果。
 
@@ -4810,7 +4810,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1740
 
-推论　[`predicationNotIdentity`](../../PhilosophyLean/HegelLogicSystem.lean#L7190)
+推论　[`predicationNotIdentity`](../../PhilosophyLean/HegelLogicSystem.lean#L7625)
 
 若两个不同对象都有某性质，则第一个对象有这性质，但具有此性质并不恰等于就是第一个对象。
 
@@ -4822,7 +4822,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1741
 
-概念与条件　[`otherColour`](../../PhilosophyLean/HegelLogicSystem.lean#L7195)
+概念与条件　[`otherColour`](../../PhilosophyLean/HegelLogicSystem.lean#L7630)
 
 若红色不在被取到的颜色之中，则有一种颜色被取到，恰在有一种异于红的颜色被取到时。
 
@@ -4842,7 +4842,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1742
 
-反例　[`someAndOnlySome`](../../PhilosophyLean/HegelLogicSystem.lean#L7204)
+反例　[`someAndOnlySome`](../../PhilosophyLean/HegelLogicSystem.lean#L7639)
 
 在单元素域上，并非任意性质只要有一个实例就有一个反例。
 
@@ -4856,7 +4856,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1743
 
-反例　[`unseen`](../../PhilosophyLean/HegelLogicSystem.lean#L7211)
+反例　[`unseen`](../../PhilosophyLean/HegelLogicSystem.lean#L7646)
 
 若在该种中还有未见的某项，就有一个判断对所有已见者成立，却不对整个种成立。
 
@@ -4876,7 +4876,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1744
 
-反例　[`conditionalWithoutAlternatives`](../../PhilosophyLean/HegelLogicSystem.lean#L7216)
+反例　[`conditionalWithoutAlternatives`](../../PhilosophyLean/HegelLogicSystem.lean#L7651)
 
 存在两个命题，从第一个可推出第二个，却并无一个成立。
 
@@ -4888,7 +4888,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1745
 
-概念与条件　[`groundOfAssessment`](../../PhilosophyLean/HegelLogicSystem.lean#L7220)
+概念与条件　[`groundOfAssessment`](../../PhilosophyLean/HegelLogicSystem.lean#L7655)
 
 能按实有构造与标准这一对值判断每个对象好不好，恰在同构造同标准时，这一项若评为好，那一项也评为好。
 
@@ -4908,7 +4908,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1746
 
-推论　[`rivalMiddles`](../../PhilosophyLean/HegelLogicSystem.lean#L7233)
+推论　[`rivalMiddles`](../../PhilosophyLean/HegelLogicSystem.lean#L7668)
 
 若这堵墙真兼具两项条件，就不能第一项普遍保证某个结果，第二项又普遍保证它的否定。
 
@@ -4920,7 +4920,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1747
 
-反例　[`sharedSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L7238)
+反例　[`sharedSubject`](../../PhilosophyLean/HegelLogicSystem.lean#L7673)
 
 有两个谓词在同一个个体上相合，却存在有第一项而无第二项的个体。
 
@@ -4932,7 +4932,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1748
 
-概念与条件　[`quantitativeMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7244)
+概念与条件　[`quantitativeMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7679)
 
 若两项各与第三项同量就必为同一项，这恰等于量值本身足以区别原域的一切异项。
 
@@ -4952,7 +4952,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1749
 
-例证　[`restrictedPredicate`](../../PhilosophyLean/HegelLogicSystem.lean#L7250)
+例证　[`restrictedPredicate`](../../PhilosophyLean/HegelLogicSystem.lean#L7685)
 
 有一个非空群体，其中成员都是人。另有一人不满足「是人且在该群体中」，仍然是人。
 
@@ -4974,7 +4974,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1750
 
-概念与条件　[`caseInMajor`](../../PhilosophyLean/HegelLogicSystem.lean#L7257)
+概念与条件　[`caseInMajor`](../../PhilosophyLean/HegelLogicSystem.lean#L7692)
 
 给定盖乌斯是人，凡人皆有死恰等于他有死并且其余每一个人也都有死。
 
@@ -4986,7 +4986,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1751
 
-概念与条件　[`analogy`](../../PhilosophyLean/HegelLogicSystem.lean#L7265)
+概念与条件　[`analogy`](../../PhilosophyLean/HegelLogicSystem.lean#L7700)
 
 同类之间某性质能从任何一项传到另一项，恰在可直接对类别作一判断，使每个体具备该性质与其类别通过该判断完全相合时。
 
@@ -5006,7 +5006,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1752
 
-概念与条件　[`hypotheticalMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7275)
+概念与条件　[`hypotheticalMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7710)
 
 给定发生与条件相互规定的法则，某处具有每项所需条件恰在该处发生时。
 
@@ -5018,7 +5018,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1753
 
-概念与条件　[`disjunctiveMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7280)
+概念与条件　[`disjunctiveMiddle`](../../PhilosophyLean/HegelLogicSystem.lean#L7715)
 
 有一项成立且至多一项成立，则任取一项，它成立恰在其他每项都不成立时。
 
@@ -5030,7 +5030,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1754
 
-推论　[`immediateResult`](../../PhilosophyLean/HegelLogicSystem.lean#L7291)
+推论　[`immediateResult`](../../PhilosophyLean/HegelLogicSystem.lean#L7726)
 
 若每个对象都有且至多有一个相配的项，就有直接配给的函数，原关系逐对恰是这个函数的取值关系。
 
@@ -5050,7 +5050,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1755
 
-推论　[`exchange`](../../PhilosophyLean/HegelLogicSystem.lean#L7312)
+推论　[`exchange`](../../PhilosophyLean/HegelLogicSystem.lean#L7747)
 
 若沿某种联系都能保持给定规定，而两项之间两个方向的联系都有，则它们在这项规定上同真同假。
 
@@ -5062,7 +5062,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1756
 
-推论　[`resistance`](../../PhilosophyLean/HegelLogicSystem.lean#L7317)
+推论　[`resistance`](../../PhilosophyLean/HegelLogicSystem.lean#L7752)
 
 设传递要求同一领域，抵抗又以传递为条件。那么领域不同的两者，按所取次序既无抵抗也无传递。
 
@@ -5074,7 +5074,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1757
 
-推论　[`centerInvariant`](../../PhilosophyLean/HegelLogicSystem.lean#L7324)
+推论　[`centerInvariant`](../../PhilosophyLean/HegelLogicSystem.lean#L7759)
 
 若每次直接相联都保持中心相同，则沿任何有限步的联系，首尾也有同一中心。
 
@@ -5094,7 +5094,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1758
 
-反例　[`noPartner`](../../PhilosophyLean/HegelLogicSystem.lean#L7332)
+反例　[`noPartner`](../../PhilosophyLean/HegelLogicSystem.lean#L7767)
 
 可让每项都指向自己的中心，并使全部中心相同，却找不到两个不同的项彼此相指。
 
@@ -5106,7 +5106,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1759
 
-例证　[`restart`](../../PhilosophyLean/HegelLogicSystem.lean#L7341)
+例证　[`restart`](../../PhilosophyLean/HegelLogicSystem.lean#L7776)
 
 有一种两值过程，未触发时活跃态进入静止，静止态仍静止。触发时静止态转为活跃。
 
@@ -5118,7 +5118,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1760
 
-推论　[`renewedCondition`](../../PhilosophyLean/HegelLogicSystem.lean#L7347)
+推论　[`renewedCondition`](../../PhilosophyLean/HegelLogicSystem.lean#L7782)
 
 若手段两段都能继续，所准备者合用而且成果再有原规定，则任给起点和轮数，从有原规定处可到达仍有原规定的一项，且可再准备出一件合用手段。
 
@@ -5138,7 +5138,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1761
 
-例证　[`maxims`](../../PhilosophyLean/HegelLogicSystem.lean#L7355)
+例证　[`maxims`](../../PhilosophyLean/HegelLogicSystem.lean#L7790)
 
 可以有两个场合，两处都寻求机械解释，至少一处也寻求目的解释。因此不能说凡寻求机械解释之处都没有寻求目的解释。
 
@@ -5158,7 +5158,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1762
 
-概念与条件　[`adequateMeans`](../../PhilosophyLean/HegelLogicSystem.lean#L7362)
+概念与条件　[`adequateMeans`](../../PhilosophyLean/HegelLogicSystem.lean#L7797)
 
 存在一类手段满足准备与作用的四条要求，恰在每个合格起点都能准备东西，且从那里凡准备出的东西都有结果并且结果一律合目的时。
 
@@ -5170,7 +5170,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1763
 
-推论　[`endAsBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L7375)
+推论　[`endAsBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L7810)
 
 既有从 p 经手段到 g 的保证，若所有达成 g 的也满足 p，就能由同一手段保证再达到 p。
 
@@ -5190,7 +5190,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1764
 
-例证　[`leastAdequacy`](../../PhilosophyLean/HegelLogicSystem.lean#L7380)
+例证　[`leastAdequacy`](../../PhilosophyLean/HegelLogicSystem.lean#L7815)
 
 对两项要求可以满足指定一项，却没有满足全部。
 
@@ -5202,7 +5202,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1765
 
-推论　[`organ`](../../PhilosophyLean/HegelLogicSystem.lean#L7385)
+推论　[`organ`](../../PhilosophyLean/HegelLogicSystem.lean#L7820)
 
 若具有某种肢体职能要求整体存在，那么材料还在而整体已不在处，材料存在却无此职能。
 
@@ -5214,7 +5214,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1766
 
-推论　[`lackAndReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L7390)
+推论　[`lackAndReturn`](../../PhilosophyLean/HegelLogicSystem.lean#L7825)
 
 若两种情形按自我标志相同，所需的一项在前者没有、后者有，则两情形有别，任何只看自我标志的判断都不能处处复得这项规定。
 
@@ -5226,7 +5226,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1767
 
-反例　[`repetitionWithoutSelfKnowledge`](../../PhilosophyLean/HegelLogicSystem.lean#L7402)
+反例　[`repetitionWithoutSelfKnowledge`](../../PhilosophyLean/HegelLogicSystem.lean#L7837)
 
 可让各个个体都有一个不同而同类的另一项，且各类都有实例，仍没有哪一类把自己作为对象。
 
@@ -5246,7 +5246,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1768
 
-反例　[`analysisLosesLink`](../../PhilosophyLean/HegelLogicSystem.lean#L7429)
+反例　[`analysisLosesLink`](../../PhilosophyLean/HegelLogicSystem.lean#L7864)
 
 两种两值关系可使每个起点有没有去向的答案都相同，却只有一种把真标记同自身联系起来。
 
@@ -5258,7 +5258,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1769
 
-推论　[`countContinuously`](../../PhilosophyLean/HegelLogicSystem.lean#L7440)
+推论　[`countContinuously`](../../PhilosophyLean/HegelLogicSystem.lean#L7875)
 
 从任意自然数 x 依次取后继 n 次，得到 x 加 n。特别从五继续七次得十二。
 
@@ -5278,7 +5278,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1770
 
-反例　[`badExemplar`](../../PhilosophyLean/HegelLogicSystem.lean#L7449)
+反例　[`badExemplar`](../../PhilosophyLean/HegelLogicSystem.lean#L7884)
 
 若已有一项属于该种却没受检查，可找一个标记，对受检各项恰同归种判断相合，凡有标记的也确属此种，却漏掉了这个实例。
 
@@ -5290,7 +5290,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1771
 
-反例　[`rivalDivisions`](../../PhilosophyLean/HegelLogicSystem.lean#L7456)
+反例　[`rivalDivisions`](../../PhilosophyLean/HegelLogicSystem.lean#L7891)
 
 在四项上有两套都完整、排他的两分法。某两项在第一套同属一个种，在第二套没有共同的种。
 
@@ -5310,7 +5310,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1772
 
-概念与条件　[`recovery`](../../PhilosophyLean/HegelLogicSystem.lean#L7468)
+概念与条件　[`recovery`](../../PhilosophyLean/HegelLogicSystem.lean#L7903)
 
 给一项默认的其余值。两对象的给定部分一样就必有相同的其余部分，恰在存在一个函数能由给定部分恢复每个对象的其余部分时。
 
@@ -5322,7 +5322,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1773
 
-反例　[`selectedEvidence`](../../PhilosophyLean/HegelLogicSystem.lean#L7484)
+反例　[`selectedEvidence`](../../PhilosophyLean/HegelLogicSystem.lean#L7919)
 
 若记录中有一例不合理论，则虽可断言凡已记录又合理论者都合理论，全体记录却并非如此。
 
@@ -5342,7 +5342,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1774
 
-反例　[`conflictOfEnds`](../../PhilosophyLean/HegelLogicSystem.lean#L7489)
+反例　[`conflictOfEnds`](../../PhilosophyLean/HegelLogicSystem.lean#L7924)
 
 可以每个目的各有能满足它的结果，却没有一个结果能满足所有目的。
 
@@ -5354,7 +5354,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1775
 
-推论　[`unacknowledged`](../../PhilosophyLean/HegelLogicSystem.lean#L7497)
+推论　[`unacknowledged`](../../PhilosophyLean/HegelLogicSystem.lean#L7932)
 
 若事情所需的项目在某处全都实际具备，所知却不齐，便有一项所需者实际有而未被认识。
 
@@ -5374,7 +5374,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1776
 
-概念与条件　[`internalContent`](../../PhilosophyLean/HegelLogicSystem.lean#L7510)
+概念与条件　[`internalContent`](../../PhilosophyLean/HegelLogicSystem.lean#L7945)
 
 给定开头与规则。一项能由开头经有限承接产生，恰在任何包含开头且依规则封闭的范围里都能找到它时。
 
@@ -5386,7 +5386,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1777
 
-概念与条件　[`determinateOther`](../../PhilosophyLean/HegelLogicSystem.lean#L7521)
+概念与条件　[`determinateOther`](../../PhilosophyLean/HegelLogicSystem.lean#L7956)
 
 有一个可用的起点作默认值时，凡否定结果相同就须来源相同，恰等于存在从每一已得结果恢复其起点的函数。
 
@@ -5398,7 +5398,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1778
 
-推论　[`involutionStalls`](../../PhilosophyLean/HegelLogicSystem.lean#L7526)
+推论　[`involutionStalls`](../../PhilosophyLean/HegelLogicSystem.lean#L7961)
 
 若否定两次总复原，每次否定又保留原来一切规定，则每项同它的第一次否定已具有完全相同的所列规定。
 
@@ -5418,7 +5418,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1779
 
-推论　[`newBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L7536)
+推论　[`newBeginning`](../../PhilosophyLean/HegelLogicSystem.lean#L7971)
 
 若由 x 能到 y，则由 y 能到的各项也都可从 x 到。两处可达范围相同恰在还能从 y 回到 x 时。
 
@@ -5430,7 +5430,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1780
 
-例证　[`foundedAndEnriched`](../../PhilosophyLean/HegelLogicSystem.lean#L7545)
+例证　[`foundedAndEnriched`](../../PhilosophyLean/HegelLogicSystem.lean#L7980)
 
 可以安排两个位置，分别标为假和真。两处互相可达，可达范围也相同。假位有的规定，真位都有，真位还至少多出一项。
 
@@ -5450,7 +5450,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1781
 
-推论　[`restAndRenewal`](../../PhilosophyLean/HegelLogicSystem.lean#L7583)
+推论　[`restAndRenewal`](../../PhilosophyLean/HegelLogicSystem.lean#L8018)
 
 从 x 起，只要每一可达项都有后继，则任给自然数 n，总能找到一个可达项，可由 x 恰走 n 步到达它。
 
@@ -5472,7 +5472,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1782
 
-推论　[`limitedConversion`](../../PhilosophyLean/HegelLogicSystem.lean#L7594)
+推论　[`limitedConversion`](../../PhilosophyLean/HegelLogicSystem.lean#L8029)
 
 若主词实例都满足谓词，又有谓词实例不属这一主词，则主词恰与「满足谓词且在主词范围内」相合，无限制的反向蕴涵不成立。
 
@@ -5492,7 +5492,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1783
 
-辅助引理　[`beforeChange`](../../PhilosophyLean/HegelLogicSystem.lean#L2956)
+辅助引理　[`beforeChange`](../../PhilosophyLean/HegelLogicSystem.lean#L3254)
 
 将第 n 个编号的回答翻转，长 k 的记录在 k 不大于 n 时保持不变。
 
@@ -5504,7 +5504,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1784
 
-辅助引理　[`differentNext`](../../PhilosophyLean/HegelLogicSystem.lean#L2965)
+辅助引理　[`differentNext`](../../PhilosophyLean/HegelLogicSystem.lean#L3263)
 
 翻转第 n 号回答，长度 n 加一的新旧记录必定不同。
 
@@ -5516,7 +5516,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1785
 
-辅助引理　[`earlierRecord`](../../PhilosophyLean/HegelLogicSystem.lean#L3030)
+辅助引理　[`earlierRecord`](../../PhilosophyLean/HegelLogicSystem.lean#L3328)
 
 两条回答规则长度 m 的记录相同，则长度 n 不超过 m 时，长度 n 的记录也相同。
 
@@ -5528,7 +5528,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1786
 
-辅助引理　[`joinHits`](../../PhilosophyLean/HegelLogicSystem.lean#L3216)
+辅助引理　[`joinHits`](../../PhilosophyLean/HegelLogicSystem.lean#L3544)
 
 把两串代表接起来，在指定记录长度上和给定规则同记录的命中数就是两串各自命中数之和。
 
@@ -5548,7 +5548,7 @@ continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ 
 
 ### 1787
 
-概念与条件　[`oneDirection`](../../PhilosophyLean/HegelLogicSystem.lean#L7707)
+概念与条件　[`oneDirection`](../../PhilosophyLean/HegelLogicSystem.lean#L8179)
 
 从 x 返回时含有 y，恰在 x 所排斥的每一项 y 也都排斥时。
 

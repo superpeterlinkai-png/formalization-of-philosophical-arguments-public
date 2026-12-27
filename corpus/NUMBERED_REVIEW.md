@@ -22,14 +22,14 @@
 | [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 12 |
 | [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 8 |
 | [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 188 |
-| [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 10 |
+| [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 216 |
 | [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 281 |
 | [黑格尔《逻辑学》](notes/entries/07-WdL.md) | 344 | 334 | 10 | 0 | 22 |
 | [弗雷格](notes/entries/08-Frege.md) | 571 | 557 | 11 | 3 | 148 |
 | [罗素](notes/entries/09-Russell.md) | 528 | 507 | 19 | 2 | 50 |
 | [维特根斯坦《逻辑哲学论》](notes/entries/10-Wittgenstein.md) | 309 | 305 | 2 | 2 | 6 |
 | [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 15 |
-| [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 43 |
+| [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 214 |
 | [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 191 |
 | [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 150 |
 | [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 66 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 1,226 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 1,603 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 
@@ -419,7 +419,13 @@
 
 **G06-140　有差异**　公式断言存在一种完成历程，同时逐项最终恒成、逐步有新完成者、无统一永久全成时点。“每一步还可”只说各步，宜把整句限定为可构造的历程。
 
-**现行回译**　可安排这样的历程。每一项从某个时刻起始终完成。从每一步到下一步都有此前一步尚未完成的项取得完成。却没有一个时刻，自此所有项都始终完成。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(C, L, I : 𝒰) (knowsLimit : C → L → Prop) (comparesWith : C → L → I → Prop) (ideaOfWhole : I → Prop) (present : C → I → Prop) (beyondLimit : C → L → Prop) . (∀(c : C) (l : L) . knowsLimit(c,l) ⟶ (∃(i : I) . comparesWith(c,l,i) ∧ ideaOfWhole(i))) ⟶ (∀(c : C) (l : L) (i : I) . comparesWith(c,l,i) ⟶ present(c,i)) ⟶ (∀(c : C) (l : L) (i : I) . comparesWith(c,l,i) ⟶ ideaOfWhole(i) ⟶ beyondLimit(c,l)) ⟶ (∀(c : C) (l : L) . knowsLimit(c,l) ⟶ (∃(i : I) . ideaOfWhole(i) ∧ present(c,i) ∧ comparesWith(c,l,i)) ∧ beyondLimit(c,l))
+~~~
+
+**现行回译**　认识的限度要被知道为限度，若须同完整者的理念比较，参加比较的东西又须在意识中，而同完整者相比就已超出这个限度，那么认识限度的当下，意识中已有一个完整者的理念用来比较，意识也已在这一层意义上超出限度。
 
 ### 1005
 
@@ -433,7 +439,13 @@
 
 **G06-029　有差异**　“至多通向一个他项”若只数异于自身的对象，便容许一个自环加一条外连，仍可能两步不归。公式要求每项的全部后继至多一个，包括自身。
 
-**现行回译**　对称关系中，任走两步都回到原项，恰好当每一项至多有一个后继。以不相等为关系，在二值域上从假出发可以走任意有限步。取三个自然数，还可让相邻者都相异且两端也相异。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X : 𝒰) (passesInto, otherTo : X → X → Prop) (other : X → Prop) . (∀(x, y : X) . passesInto(x,y) ⟶ otherTo(y,x)) ⟶ (∀(x, y : X) . otherTo(x,y) ⟶ otherTo(y,x)) ⟶ (∀(x : X) . other(x) ↔ (∃(y : X) . otherTo(x,y))) ⟶ (∀(x, y : X) . passesInto(x,y) ⟶ otherTo(x,y) ∧ otherTo(y,x) ∧ other(x) ∧ other(y))
+~~~
+
+**现行回译**　若某物所变成的是它的他者，而一方对另一方为他者时反过来也如此，凡相对于一项是他者的就有「是一个他者」这一规定，那么在同一次过渡中两端彼此为他者，两端也都有这同一个规定。
 
 ### 1071
 
@@ -447,7 +459,13 @@
 
 **G06-169　有差异**　双方手段、互认和另一可及情形都对应，但公式还要求每个情形都可及自身。仅有当前可及另一单向情形，尚不能保证这项自反条件。
 
-**现行回译**　可让双方的手段起初都可用，任一方本次可用便足以使任一方下次可用，因而一直可用。每个情形都可及自身。当前甲乙互认，但还容许另一情形，乙承认甲而甲不承认乙。所以从当前看，不能确信甲承认乙。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(S, O : 𝒰) (serves, commonCare : S → S → Prop) (worksOn, preserves, lastingMeansFor : S → O → Prop) (overcomesImmediateDesire : S → Prop) . (∀(s, m : S) . serves(s,m) ⟶ commonCare(s,m)) ⟶ (∀(s, m : S) . commonCare(s,m) ⟶ (∃(o : O) . worksOn(s,o) ∧ preserves(s,o))) ⟶ (∀(s : S) (o : O) . worksOn(s,o) ⟶ preserves(s,o) ⟶ lastingMeansFor(s,o)) ⟶ (∀(s, m : S) (o : O) . serves(s,m) ⟶ worksOn(s,o) ⟶ overcomesImmediateDesire(s)) ⟶ (∀(s, m : S) . serves(s,m) ⟶ (∃(o : O) . worksOn(s,o) ∧ preserves(s,o) ∧ lastingMeansFor(s,o)) ∧ overcomesImmediateDesire(s))
+~~~
+
+**现行回译**　若服役关系带来满足需要的共同关切，从而使仆人加工并保存对象，而这样的对象可作持久的手段，那么就能在同一个对象上看到加工、保存和持久使用。若服役中的劳动还使劳动者克服欲望的直接性，仆人自己也经历这种改变。
 
 ### 1083
 
@@ -461,7 +479,13 @@
 
 **G06-049　有差异**　“每名这样的孩子”把教育前提限于所论家庭的孩子，公式对所有满足 child(a,b) 的配对提出该条件，并未在第二前提要求 families(a)。
 
-**现行回译**　假定所论每个家庭都有孩子。另对全部亲子配对一概要求，孩子都能经教育取得某个独立结果。于是所论每个家庭都可经孩子和教育达到某个独立结果。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(P, F : 𝒰) (raisedToIndependence, leaves : P → F → Prop) (independent, calledToFoundAFamily : P → Prop) . (∀(p : P) (f : F) . raisedToIndependence(p,f) ⟶ independent(p)) ⟶ (∀(p : P) (f : F) . raisedToIndependence(p,f) ⟶ independent(p) ⟶ leaves(p,f)) ⟶ (∀(p : P) (f : F) . independent(p) ⟶ leaves(p,f) ⟶ calledToFoundAFamily(p)) ⟶ (∀(p : P) (f : F) . raisedToIndependence(p,f) ⟶ leaves(p,f) ∧ calledToFoundAFamily(p))
+~~~
+
+**现行回译**　若在原家庭中达到教养的目的使子女成为独立人格，独立便使他们脱离原家庭中作为子女的生活，并由此有了自己建立家庭的规定，那么这种教养完成时，既有脱离旧家庭的一面，也有指向新家庭的一面。
 
 ### 1091
 
@@ -475,7 +499,13 @@
 
 **G06-082　有差异**　第二前提覆盖一切礼拜配对，回译的“这样的礼拜”限于信仰实例。结论还须明说能经礼拜达到满足要求的和解。
 
-**现行回译**　假定每个信仰实例都有礼拜，并对全部礼拜关系一概要求，凡参与其中的礼拜都通向至少一次达到要求的和解。由此，每个信仰实例都能经礼拜达到一次满足要求的和解。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(F, C, W : 𝒰) (certainty, containsOpposition : F → C → Prop) (cultus : W → F → Prop) (aimsToConfirm, aimsAtReconciliation : W → C → Prop) . (∀(f : F) (c : C) . certainty(f,c) ⟶ containsOpposition(f,c)) ⟶ (∀(w : W) (f : F) (c : C) . cultus(w,f) ⟶ containsOpposition(f,c) ⟶ aimsToConfirm(w,c)) ⟶ (∀(w : W) (c : C) . aimsToConfirm(w,c) ⟶ aimsAtReconciliation(w,c)) ⟶ (∀(w : W) (f : F) (c : C) . cultus(w,f) ⟶ certainty(f,c) ⟶ aimsToConfirm(w,c) ∧ aimsAtReconciliation(w,c))
+~~~
+
+**现行回译**　若信仰在直接确信中也包含主体和所信真理的对立，由此展开的礼拜旨在通过克服对立来证实这确信，而它的具体规定就是和解，那么礼拜所要证实的正是信仰已有的确信，要在同一内容上达到和解。
 
 ### 1107
 
@@ -489,7 +519,13 @@
 
 **G06-157　有差异**　公式仅断言可安排两条件、两时点使逐条件有时具备、逐时有条件而无全具时点。回译直接陈述这些性质，遗漏存在某种安排的限定。
 
-**现行回译**　把两项条件放到两个时刻，可以让每项条件都能在某时具备，每时也总有一项具备，却没有一次全部具足。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X : 𝒰) (condition : X → X → Prop) (presupposed, actual : X → Prop) (thing : X) . condition(thing,thing) ⟶ ((∀(c : X) . condition(c,thing) ⟶ presupposed(c)) ⟶ actual(thing)) ⟶ ((∀(c : X) . condition(c,thing) ⟶ presupposed(c)) ↔ presupposed(thing) ∧ (∀(c : X) . condition(c,thing) ⟶ c ≠ thing ⟶ presupposed(c))) ∧ (presupposed(thing) ⟶ (∀(c : X) . condition(c,thing) ⟶ c ≠ thing ⟶ presupposed(c)) ⟶ actual(thing))
+~~~
+
+**现行回译**　若事情本身也是它的一个条件，条件全部具足就意味着事情作为内在内容已被预设，其余各项条件也都已具备，反过来这两者合起来就给出全体条件。按第 147 节，事情于是成为现实。
 
 ### 1121
 
@@ -503,7 +539,13 @@
 
 **G06-044　有差异**　公式只构造一种满足三条性质的二值唤起关系。回译径称每项都有线索、注意总无差别，遗漏了存在例的限定，宜加“可以有这样一种唤起安排”。
 
-**现行回译**　在二值域上可以这样安排唤起关系。每项内容都有一线索可使它无论注意与否都被唤起。固定内容和线索时，注意与否总无差别。却没有一项只要注意了、遇到任何线索都能想起。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(R : 𝒰) (longForgotten, recursInIllness, retained, presentBefore, atDisposalBefore : R → Prop) . (∃(r : R) . longForgotten(r) ∧ recursInIllness(r)) ⟶ (∀(r : R) . longForgotten(r) ⟶ ¬presentBefore(r) ∧ ¬atDisposalBefore(r)) ⟶ (∀(r : R) . recursInIllness(r) ⟶ retained(r)) ⟶ (∃(r : R) . retained(r) ∧ ¬presentBefore(r) ∧ ¬atDisposalBefore(r) ∧ recursInIllness(r)) ∧ ¬(∀(r : R) . retained(r) ⟶ atDisposalBefore(r))
+~~~
+
+**现行回译**　设有久已遗忘的表象在病中再现。在这以前，表象既未呈现于意识，也不能由主体取用。若再现表明它原已保存，就有虽已保存而先前既未意识到又不能取用的表象，保存因而并不足以保证当时能取用。
 
 ### 1131
 
@@ -517,7 +559,13 @@
 
 **G06-128　有差异**　公式说可构造一套两人两物的生产及接触安排，同时满足自达、互通可得和隔断各有所缺。回译把这些写为直接断言，缺少存在例的限定。
 
-**现行回译**　有一种两人两物的安排。每件物品都有人生产。每个人总能接触自己。互通时，每人对每件物品都能接触到至少一名生产者。隔断时，每个人都有一件物品，接触不到它的任何生产者。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(P, G : 𝒰) (acquires, owns, consentsToTransfer, produces, exchangeableFor : P → G → Prop) (offeredFor : G → G → Prop) . (∀(p : P) (x : G) . acquires(p,x) ⟶ (∃(q : P) . owns(q,x) ∧ consentsToTransfer(q,x))) ⟶ (∀(p : P) (x : G) . acquires(p,x) ⟶ exchangeableFor(p,x)) ⟶ (∀(p : P) (x : G) . exchangeableFor(p,x) ⟶ (∃(y : G) . produces(p,y) ∧ offeredFor(y,x))) ⟶ (∀(p : P) (x : G) . acquires(p,x) ⟶ (∃(q : P) (y : G) . owns(q,x) ∧ consentsToTransfer(q,x) ∧ produces(p,y) ∧ offeredFor(y,x)))
+~~~
+
+**现行回译**　若靠交换取得所需物品须有所有者同意，又须自己有可换取此物的手段，这手段来自本人的劳动，那么在同一次取得中可以同时指出同意让与的所有者和由取得者生产、用作交换的物品。
 
 ## 黑格尔《法哲学原理》
 
@@ -1441,7 +1489,7 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G20-152　有差异**　漏了后来不喜欢的条件。若现在仍喜欢，即使按现时口味重评也不会触发撤回。
 
-**现行回译**　假定起初喜欢、后来不喜欢，旧断言仍有效。两种读法在原处都给真。重评时，按评估时的口味读就满足撤回条件，按发言时的口味读就不满足。
+**现行回译**　十岁时喜欢鱼条，二十岁时不喜欢了。当年的肯定在原处自评，按两种读法都真。若还没收回，按评估时的口味重评便须收回，按发言时的口味重评就没有触发这条规则。
 
 ### 3648
 
@@ -1455,7 +1503,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G20-148　有差异**　漏了琼喜欢而狗不喜欢的条件。若二者都不喜欢且各处均不喜欢，两项内容相同，任何关系都不能一信一不信。
 
-**现行回译**　若琼喜欢这种食物而狗不喜欢，就能给出一种信念关系，使琼相信食物对狗可口，却不相信裸谓词「可口」所表达的内容。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(A, P : 𝒰) (believes : A → P → Prop) (joan : A) (tasty, tastyForDog : P) . believes(joan, tastyForDog) ⟶ ¬believes(joan, tasty) ⟶ tastyForDog ≠ tasty ∧ ¬(∃(p : P) . (believes(joan, p) ↔ believes(joan, tastyForDog)) ∧ (believes(joan, p) ↔ believes(joan, tasty)))
+~~~
+
+**现行回译**　若琼相信这种狗粮对狗可口，却不相信这种狗粮可口，那么这两项内容有别。用人与内容之间的二元相信关系，若人和内容全都固定，就无法分别给这两句信念报告配上所需的真值。
 
 ### 3690
 
@@ -1469,7 +1523,7 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G20-190　有差异**　公式把相信 q 也设为真，回译未交代。仅凭已知 p 与逐点蕴涵不能保证相信 q，因而不足以推出原处知道 q。
 
-**现行回译**　设两项信念都已具备。按原标准知道 p，p 逐点蕴涵 q，另一个标准收入了尚未排除的非 q 情形。则按原标准也知道 q，改用后一标准，两项都不知道。
+**现行回译**　若按原标准知道 p，且 p 逐点蕴涵 q，另一个标准又纳入了尚未排除的非 q 情形，那么原标准下知道 q，改用后一标准，两项都不知道。
 
 ### 3713
 
@@ -1483,7 +1537,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G20-023　存疑**　公式的两前提是若有雨则不可能干及可能干，回译仅指例 20，所给定义未列该例的前提。
 
-**现行回译**　一处无雨且街面干，一处有雨且街面不干。这个信息集接受例 20 的两项前提「若下雨，街面就不可能干」和「街面可能干」，却不接受「没有下雨」。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(W : 𝒰) (i, rain, dry : W → Prop) . might(i, rain) ⟶ might(i, dry) ⟶ (∀(w : W) . i(w) ⟶ rain(w) ⟶ ¬dry(w)) ⟶ accept(indicative(fact(rain), impossibleAt(dry)), i) ∧ accept(possibleAt(fact(dry)), i) ∧ might(i, λ(w : W) . ¬rain(w)) ∧ ¬allAt(i, λ(w : W) . ¬rain(w))
+~~~
+
+**现行回译**　雨还可能，街面干也还可能，未排除的情形中两者不同时出现。于是原信息接受「若下雨，街面就不可能干」和「街面可能干」。原信息容许没有下雨，却不接受「没有下雨」。
 
 ### 3719
 
@@ -1497,7 +1557,7 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G20-179　有差异**　给定两最优项互不要求，各自都有确定的反例，公式断定甲、乙各自都不构成单独义务，未必一词弱化了这一结论。
 
-**现行回译**　若救甲、救乙各为最优行动，彼此互不要求，且每一种最优行动都要求救人，则救人是义务，指定救甲和指定救乙这两项都不构成义务。
+**现行回译**　救甲和救乙都是最优行动，救了其中一个仍可不救另一个。若每项最优行动都要求救人，就应当救人，却没有一定要救甲或一定要救乙的义务。
 
 ## 布兰顿
 

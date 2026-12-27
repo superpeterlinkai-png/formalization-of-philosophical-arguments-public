@@ -4,131 +4,178 @@ import PhilosophyLean.HegelSyllogism
 namespace Recheck.Enz
 open PhilosophyLean.HegelEncyclopedia Introduction LogicEntry
 
--- @939 可以有全部三位且两项规定互斥，仍有第四项与起始位同类却不等于三位中任何一项。|取二值的有序对。只按两项规定分类确实没有区分同类中多个成员的力量。
-theorem fourthPlace :
-    ∃ (outside returned : Bool × Bool → Prop) (l n s z : Bool × Bool),
-      (¬outside l ∧ ¬returned l) ∧ outside n ∧ returned s ∧
-      (∀ x, outside x → ¬returned x) ∧ Profile outside returned z l ∧
-      z ≠ l ∧ z ≠ n ∧ z ≠ s := by
-  refine ⟨(· = (true,false)), (· = (true,true)), (false,false),
-    (true,false), (true,true), (false,true), ?_, rfl, rfl, ?_, ?_, ?_, ?_, ?_⟩
-  · decide
-  · rintro _ rfl
-    decide
-  · unfold Profile
-    decide
-  all_goals decide
+-- @939 若每一门特殊科学的内容都是同一理念在本领域的一个规定，认识该规定也要在它自身中认识越出这一领域的过渡，那么有关该内容的认识同时指向本门的对象和它向更高领域的过渡。|第 18 节附释所说「流动的环节」是两步的联系。higher 指原文的更高领域。
+theorem aScienceAndTheTransitionInItsOwnContent {I F : Type}
+    (content flowing : I → F → Prop) (higher transition : F → F → Prop)
+    (inContent : I → F → F → Prop)
+    (moment : ∀ i f, content i f → flowing i f)
+    (out : ∀ i f, flowing i f → ∃ g, higher f g ∧ inContent i f g)
+    (into : ∀ i f g, inContent i f g → transition f g)
+    (i : I) (f : F) (h : content i f) :
+    ∃ g, content i f ∧ higher f g ∧ transition f g ∧ inContent i f g := by
+  obtain ⟨g,r,t⟩ := out i f (moment i f h)
+  exact ⟨g,h,r,into i f g t,t⟩
 
--- @972 只说每一项都有条件，仍可每一项都只以自己为条件。|“后退”若要求新项，就得约束关系。原证明所选后继例满足更强条件。
-theorem selfDependency :
-    ∃ r : Bool → Bool → Prop, (∀ i, ∃ j, r i j) ∧
-      (∀ i j, r i j → i = j) ∧ ¬ ∃ i, ∀ j, ¬ r i j := by
-  exact ⟨Eq, fun i => ⟨i,rfl⟩, fun _ _ h => h, fun ⟨i,h⟩ => h i rfl⟩
+-- @972 若对每个有条件者都继续用同一种解释，那么所举的条件本身又须由另一项来说明。在相接的两次说明中，两项条件都还是有条件者。|按第 62 节说明所述雅可比的立场。「继续解释」另列为前提。相邻两项各有别，未要求前后所有项互异。
+theorem explainingTheCondition {X : Type}
+    (explained conditioned unconditioned : X → Prop) (conditionOf : X → X → Prop)
+    (other : ∀ x, explained x → ∃ y, conditionOf y x ∧ y ≠ x)
+    (itself : ∀ x y, conditionOf y x → conditioned y)
+    (independent : ∀ y, unconditioned y → ¬conditioned y)
+    (further : ∀ y, conditioned y → explained y)
+    (x : X) (h : explained x) :
+    ∃ y z, conditionOf y x ∧ y ≠ x ∧ conditioned y ∧
+      conditionOf z y ∧ z ≠ y ∧ conditioned z ∧ ¬unconditioned z := by
+  have each := DirectKnowledge.conditionedConditions X explained conditioned unconditioned
+    conditionOf other itself independent
+  obtain ⟨y,dep,ne,cond⟩ := (each x h).1
+  obtain ⟨next,none⟩ := each y (further y cond)
+  obtain ⟨z,dep',ne',cond'⟩ := next
+  exact ⟨y,z,dep,ne,cond,dep',ne',cond',fun u => none ⟨z,dep',u⟩⟩
 
--- @980 可让在场的两项一真一假。从在场读数不能恢复其真假。|增加的真例排除了一律为假的常值解释。
-theorem oneTrueOneFalse :
-    ∃ p t : Bool → Prop, (∀ i, p i) ∧ t true ∧ ¬t false ∧
-      ¬∃ read : Prop → Prop, ∀ i, read (p i) ↔ t i := by
-  refine ⟨fun _ => True, (· = true), fun _ => trivial, rfl, by decide, ?_⟩
-  rintro ⟨r, h⟩
-  exact Bool.false_ne_true ((h false).mp ((h true).mpr rfl))
+-- @980 在第 76 节所述的两种立场中，神的表象同存在不可分，外在感性事物的存在却可同其本质分开。在此前提下，同一项不能同时按这两种规定来取。|这里对读黑格尔概括的第 2、3 点。关于神的条件取自他对直接知识和笛卡尔哲学的转述。
+theorem inseparabilityAndContingentExistence {X : Type}
+    (divine externalThing contingent separable necessary : X → Prop)
+    (god : ∀ x, divine x → necessary x)
+    (external : ∀ x, externalThing x → contingent x)
+    (mayBeSeparated : ∀ x, contingent x → separable x)
+    (inseparable : ∀ x, necessary x → ¬separable x) :
+    ∀ x, divine x → ¬externalThing x := by
+  have distinction := LogicEntry.theContingentExistenceOfExternalThings X
+    externalThing contingent separable necessary external mayBeSeparated inseparable
+  exact fun x h e => (distinction x e).2.2 (god x h)
 
--- @985 对每个布尔输入 x，重复写 x 的记录首位保留输入，第二位不与它相反，整对能辨认输入。固定写成 (假,真) 的记录不能据此认出 x，重复写 x 的反值则首位不保留 x。|三项检验分别施于同一记录。有些失败联合发生，未断言三者相互独立。
-theorem deficientRecords (x : Bool) :
-    sideIn (fun i => (i,i)) x .abstract ∧
-    ¬sideIn (fun i => (i,i)) x .dialectical ∧
-    sideIn (fun i => (i,i)) x .speculative ∧
-    ¬sideIn (fun _ => (false,true)) x .speculative ∧
-    ¬sideIn (fun i => (!i,!i)) x .abstract := by
-  refine ⟨rfl, fun h => h rfl, fun _ h => congrArg Prod.fst h, fun h => ?_, ?_⟩
-  · have he := h (!x) rfl
-    cases x <;> cases he
-  · intro h
-    cases x <;> cases h
+-- @985 若知性逻辑是从思辨逻辑中略去辩证和积极理性的方面所得，那么在每一个逻辑内容上，略去的都有原来属于它的规定，保留下来的也仍是它的一面。|第 79 节规定三面同属各个逻辑实项。第 82 节说明第三点写出省略的内容。
+theorem retainingOnlyTheUnderstanding {C D : Type}
+    (logical : C → Prop) (contains retained : C → D → Prop)
+    (understanding dialectic speculative : D)
+    (sides : ∀ c, logical c →
+      contains c understanding ∧ contains c dialectic ∧ contains c speculative)
+    (keeps : ∀ c, logical c → retained c understanding)
+    (omits : ∀ c, logical c → ¬retained c dialectic ∧ ¬retained c speculative) :
+    ∀ c, logical c → (∃ d, contains c d ∧ retained c d) ∧
+      (contains c dialectic ∧ ¬retained c dialectic) ∧
+      (contains c speculative ∧ ¬retained c speculative) := by
+  intro c h
+  obtain ⟨u,d,s⟩ := sides c h
+  obtain ⟨nd,ns⟩ := omits c h
+  exact ⟨⟨understanding,u,keeps c h⟩,⟨d,nd⟩,s,ns⟩
 
--- @987 若完全遵照原项和其反转成对的编码，仅给出第一项就能复原整对。任意配对上办不到。|“由知性记录读不出结果”需留下不同的后续可能。当前二值例把后续固定了。
-theorem recoverPair :
-    (∃ read : Bool → Bool × Bool, ∀ x, read (understandingOnly x) = determinateResult x) ∧
-    ¬∃ read : Bool → Bool × Bool, ∀ p : Bool × Bool, read p.1 = p := by
-  refine ⟨⟨determinateResult,fun _ => rfl⟩,?_⟩
-  rintro ⟨r,h⟩
-  have e := (h (false,false)).symm.trans (h (false,true))
-  exact Bool.false_ne_true (congrArg Prod.snd e)
+-- @987 若否定彼此对立规定的结果包含它们，而不同规定在同一个统一中使它成为具体的，这一结果的统一就是具体的。|把第 82 节说明第一点所说结果中的保留，用在第二点所说的具体思想上。对立规定有别是明确条件。
+theorem concreteUnityOfDistinctDeterminations {R D : Type}
+    (negates contains : R → D → Prop) (opposed : D → D → Prop)
+    (concrete : R → Prop)
+    (keeps : ∀ r d, negates r d → contains r d)
+    (distinct : ∀ d e, opposed d e → d ≠ e)
+    (unity : ∀ r, (∃ d e, contains r d ∧ contains r e ∧ d ≠ e) → concrete r)
+    (r : R) (a b : D) (oa : opposed a b) (ha : negates r a) (hb : negates r b) :
+    contains r a ∧ contains r b ∧ concrete r := by
+  have one := keeps r a ha
+  have two := keeps r b hb
+  exact ⟨one,two,unity r ⟨a,b,one,two,distinct a b oa⟩⟩
 
--- @989 可有一次外展而无相应内入，也可有一次内入而无相应外展，两方向还可同在。|关系分别给定时三种组合都可构造，若从同一运动定义二者，需另查相互约束。
-theorem separateDirections :
-    ∃ out back : Nat → Nat → Prop,
-      (out 0 1 ∧ ¬back 1 0) ∧ (back 2 1 ∧ ¬out 1 2) ∧
-      (out 2 3 ∧ back 3 2) := by
-  refine ⟨fun i j => j = i+1 ∧ i ≠ 1, fun j i => j = i+1 ∧ i ≠ 0, ?_⟩
-  decide
+-- @989 当有的展开达到总体时，直接性被扬弃。若质和量的统一在自己的否定中恢复，以这样的恢复和直接性的扬弃为自我中介的条件，则这一统一既表现了有的深入，也有了本质的规定。|合读第 84 节的预告和第 110、111 节的过渡。恢复、达到总体两项分别列明。
+theorem theDeepeningOfBeingAtTheEndOfMeasure {S : Type}
+    (advance unfolds deepens totality sublated restored mediated essence : S → Prop)
+    (twoSides : ∀ s, advance s → unfolds s ∧ deepens s)
+    (whole : ∀ s, unfolds s → totality s → sublated s)
+    (middle : ∀ s, restored s → sublated s → mediated s)
+    (passes : ∀ s, mediated s → essence s)
+    (s : S) (a : advance s) (all : totality s) (back : restored s) :
+    deepens s ∧ sublated s ∧ mediated s ∧ essence s := by
+  obtain ⟨out,into⟩ := twoSides s a
+  have lost := whole s out all
+  have self := middle s back lost
+  exact ⟨into,lost,self,passes s self⟩
 
--- @990 有三个不同位置且沿一步关系可从第一到第二再到第三，仍可没有从第三到第一的一步。|原先的空关系见证可以替换为严格递增的实路。
-theorem threeOnARoute :
-    ∃ (r : Nat → Nat → Prop) (a b c : Nat),
-      a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ r a b ∧ r b c ∧ ¬r c a := by
-  refine ⟨(· < ·), 0, 1, 2, ?_⟩
-  decide
+-- @990 若首项本身是单纯的自身关系，第三项从差别返回这种关系，两者便都适合充当绝对者的定义。还能指出第三项从哪一差别返回。|第 85 节的「返回」在这里另以差别为其出发点。第 87 节说明另有「第二个定义」的说法。
+theorem theDifferenceFromWhichTheThirdReturns {D : Type}
+    (simple definesAbsolute : D → Prop) (returnsFrom : D → D → Prop)
+    (inDifference : D → Prop)
+    (returns : ∀ d m, returnsFrom d m → simple d ∧ inDifference m)
+    (definition : ∀ d, simple d → definesAbsolute d)
+    (first third : D) (start : simple first) (back : ∃ m, returnsFrom third m) :
+    definesAbsolute first ∧ definesAbsolute third ∧
+      ∃ m, inDifference m ∧ returnsFrom third m := by
+  obtain ⟨m,h⟩ := back
+  obtain ⟨s,d⟩ := returns third m h
+  exact ⟨definition first start,definition third s,m,d,h⟩
 
--- @991 任给先后关系和 x，若有两步通到 x，就不能说没有任何项先于 x。「若不能说没有任何项先于 x，就有两步通到 x」成立，当且仅当「若确有一项先于 x，就有两步通到 x」成立。|先后只取一个给定关系。这里把是否有前驱和是否不同明确分开。
-theorem mediatedHasAPrior {X : Type} (precedes : X → X → Prop) (x : X) :
-    ((∃ a b, precedes a b ∧ precedes b x) → ¬ (∀ t, ¬precedes t x)) ∧
-    ((¬ (∀ t, ¬precedes t x) → ∃ a b, precedes a b ∧ precedes b x) ↔
-      ((∃ t, precedes t x) → ∃ a b, precedes a b ∧ precedes b x)) := by
-  constructor
-  · rintro ⟨_,b,_,h⟩ hp
-    exact hp b h
-  · constructor
-    · rintro h ⟨t,ht⟩
-      exact h (fun hp => hp t ht)
-    · intro h hn
-      apply h
-      exact Classical.byContradiction (fun n => hn (fun t ht => n ⟨t,ht⟩))
+-- @991 对「我等于我」和「理智直观」分别施用第 86 节的条件。若它们各按含有中介或纯粹直接来取，而且各要作为第一开端，那么两者都得按直接的有来取。|结论说纯粹直接的读法。把这两种形式当作第一开端是文中讨论的提议。
+theorem twoExpressionsTakenImmediately {F : Type}
+    (mediated beginning immediate pureBeing : F → Prop) (presupposes : F → F → Prop)
+    (prior : ∀ f, mediated f → ∃ a, presupposes f a)
+    (first : ∀ f, beginning f → ∀ a, ¬presupposes f a)
+    (pure : ∀ f, immediate f → pureBeing f)
+    (identity intellectualIntuition : F)
+    (self : mediated identity ∨ immediate identity)
+    (intuition : mediated intellectualIntuition ∨ immediate intellectualIntuition)
+    (a : beginning identity) (b : beginning intellectualIntuition) :
+    (immediate identity ∧ pureBeing identity) ∧
+    (immediate intellectualIntuition ∧ pureBeing intellectualIntuition) := by
+  obtain ⟨excluded,being⟩ := BeingEntry.whyMediatedFormsPresupposeABeginning
+    F mediated beginning immediate pureBeing presupposes prior first pure
+  have each (x : F) (h : mediated x ∨ immediate x) (k : beginning x) :
+      immediate x ∧ pureBeing x :=
+    ⟨h.elim (fun m => False.elim (excluded x m k)) id,being x h k⟩
+  exact ⟨each _ self a,each _ intuition b⟩
 
--- @995 若过渡仅依起点所具有的规定且没有到自己的过渡，则两个同样空的起点之间无论哪个方向都走不通。|这标明了试图单凭空规定表给出有向过渡的代价。没有排除通过别的规定发生的运动。
-theorem emptyHasNoArrow {P X : Type} {d : P → X → Prop} {r : X → X → Prop} {x y : X}
-    (ex : ∀ p, ¬d p x) (ey : ∀ p, ¬d p y)
-    (stable : ∀ a b c, (∀ p, d p a ↔ d p b) → r a c → r b c)
-    (irreflexive : ∀ a, ¬r a a) :
-    ¬r x y ∧ ¬r y x := by
-  have h := DeterminateBeing.emptyOrigin d r ex ey stable
-  exact ⟨fun e => irreflexive y (h.1 e), fun e => irreflexive x (h.2 e)⟩
+-- @995 若同一结果分别从有和无中分析出来，而某项规定在它的明示内容之内，那么该规定为两端共有，不能充任一端独具的区别。|第 88 节说明第一点把「包含」同「已设定」区分开。结论只论这一项明示的规定。
+theorem anExplicatedDeterminationBelongsToBoth {C D : Type}
+    (contains explicit : C → D → Prop) (step : C → C → Prop)
+    (analytic : ∀ c r d, step c r → explicit r d → contains c d)
+    (being nothing result : C) (a : step being result) (b : step nothing result)
+    (d : D) (h : explicit result d) :
+    (contains being d ∧ contains nothing d) ∧
+      ¬((contains being d ∧ ¬contains nothing d) ∨ (contains nothing d ∧ ¬contains being d)) := by
+  have common := (DeterminateBeing.puttingWhatTheConceptContains C D contains explicit step
+    analytic).1 being nothing result a b d h
+  refine ⟨common,?_⟩
+  rintro (⟨_,no⟩ | ⟨_,no⟩)
+  · exact no common.2
+  · exact no common.1
 
 -- @1058 正重量不变且初始体积为正时，严格扩张使新体积也为正，并使新比重严格较小。|正分母时用交叉积比较新旧两个比值。这个推断没有假设加热必然使体积增大。
 theorem lowerAfterExpansion {w v z : Nat} (hw : 0 < w) (hv : 0 < v) (h : v < z) :
     0 < z ∧ w * v < w * z ∧ ¬ EqualDensity w v w z := by
   exact ⟨Nat.lt_trans hv h,Nat.mul_lt_mul_of_pos_left h hw,expansionAltersDensity hw h⟩
 
--- @1076 就两个人和一件事可以安排权利与义务，使任意一方对另一方有权利当且仅当对方对他负有同项义务。甲（false）对乙（true）有此权利，乙对甲负有此义务，甲却不对任何人负同项义务。|同一主体如何既享有这项权利又负有义务，需要另写主体与自由意志内容的关系。
-theorem whoIsBound :
-    ∃ (right duty : Bool → Bool → Unit → Prop),
-      (∀ a b i, right a b i ↔ duty b a i) ∧ right false true () ∧
-      (∀ b, ¬duty false b ()) ∧ duty true false () := by
-  refine ⟨fun a b _ => a = false ∧ b = true, fun b a _ => a = false ∧ b = true,
-    fun _ _ _ => Iff.rfl, ⟨rfl,rfl⟩, fun _ h => Bool.false_ne_true h.2, rfl, rfl⟩
+-- @1076 若子女的服从以成为自由的人所需的教养为内容，这内容既是其义务也是其权利。父母一方与此相应的教养义务随之有了具体对象。|第 486 节附释以子女的服从和受教养的权利为例。父母须提供教养，是把这里的权利放回家庭关系时补出的条件。
+theorem theRightToAnEducation {P C : Type}
+    (right duty freedomIn : P → C → Prop) (parentOf : P → P → Prop)
+    (mustEducate : P → P → Prop)
+    (asExisting : ∀ p c, right p c ↔ freedomIn p c)
+    (asWilled : ∀ p c, duty p c ↔ freedomIn p c)
+    (education : C) (child : P) (obedience : duty child education)
+    (correlate : ∀ p c, parentOf p c → right c education → mustEducate p c) :
+    right child education ∧ ∀ p, parentOf p child → mustEducate p child := by
+  have childRight := ((oneContentAsRightAndDuty P C right duty freedomIn
+    asExisting asWilled child).1 education).mpr obedience
+  exact ⟨childRight,fun p rel => correlate p child rel childRight⟩
 
--- @1086 可以两项权利同样有保障，福利却一项有一项缺。|这个反例保留了有福利的正例，仍未给出福利怎样由制度提供。
-theorem unevenWelfare :
-    ∃ right welfare : Bool → Prop, (∀ x, right x) ∧ welfare true ∧ ¬ welfare false ∧
-      ¬ ThroughTheSystem.Determined right welfare := by
-  refine ⟨fun _ => True, (· = true), fun _ => trivial, rfl, by decide, ?_⟩
-  rintro ⟨r,h⟩
-  exact Bool.false_ne_true ((h false).mp ((h true).mpr rfl))
+-- @1086 若有个人所需的一项物品在社会上可得，个人却没有取得它的能力，而满足这项需要必须取得此物，那么这个人没有得到所需之物，需要也未获满足。|第 533 节所列的偶然因素包括需要的变化、地理环境和与其他民族的联系。这里单取它最后一项，个人从普遍财富中为自己取得财物的能力有条件。
+theorem theAbilityToAcquireFromCommonWealth {P G : Type}
+    (available : G → Prop) (needs canAcquire obtains : P → G → Prop)
+    (satisfaction : P → Prop)
+    (throughAcquisition : ∀ p g, needs p g → satisfaction p → obtains p g)
+    (ability : ∀ p g, obtains p g → canAcquire p g)
+    (gap : ∃ p g, available g ∧ needs p g ∧ ¬canAcquire p g) :
+    ∃ p g, available g ∧ needs p g ∧ ¬obtains p g ∧ ¬satisfaction p := by
+  obtain ⟨p,g,wealth,need,lacks⟩ := gap
+  have missing : ¬obtains p g := fun h => lacks (ability p g h)
+  exact ⟨p,g,wealth,need,missing,fun h => missing (throughAcquisition p g need h)⟩
 
--- @1104 限定在非负整数时刻的同一条平方轨迹上，只给当前位置就可唯一确定下一位置。|此时位置已足以恢复时刻。原反例允许同一位置配上不同步差，不在这条轨迹之内。
-theorem alongSquares :
-    ∃ move : Nat → Option Nat, ∀ t : Nat,
-      move (t*t) = some ((t+1)*(t+1)) := by
-  refine (ThroughTheSystem.stepByStep (fun t : Nat => t*t) Nat.succ).mpr ?_
-  intro s t eq
-  have inc : ∀ a b : Nat, a < b → a*a < b*b :=
-    fun _ _ h => Nat.mul_lt_mul_of_lt_of_le h (Nat.le_of_lt h)
-      (Nat.lt_of_le_of_lt (Nat.zero_le _) h)
-  rcases Nat.lt_trichotomy s t with h | h | h
-  · exact False.elim ((Nat.ne_of_lt (inc s t h)) eq)
-  · cases h
-    rfl
-  · exact False.elim ((Nat.ne_of_lt (inc t s h)) eq.symm)
+-- @1104 若理智的现实活动是生命，而神就是这种活动，且这种活动自身就是永恒的生命，那么神具有生命，且这生命永恒。|此处读第 577 节之后另页所引亚里士多德希腊文末段。1830 年本第 600 页与 GW 20 第 572 页题 XI. 7，通行本卷次为《形而上学》Λ 7，即 XII. 7。
+theorem lifeInTheActivityOfIntellect {X : Type}
+    (activityOfIntellect life eternalLife : X → Prop)
+    (actuality : ∀ x, activityOfIntellect x → life x)
+    (eternal : ∀ x, activityOfIntellect x → life x → eternalLife x)
+    (god activity : X) (thisActivity : activityOfIntellect activity)
+    (identity : god = activity) :
+    life god ∧ eternalLife god := by
+  have lives := actuality activity thisActivity
+  exact identity.symm ▸ (show life activity ∧ eternalLife activity from
+    ⟨lives,eternal activity thisActivity lives⟩)
 
 -- @1132 同以一年若干等份计，能精确写出半、四分之三和五分之四时，份数必为二十的倍数，反之也成立。原例的四个年数在二十分格上依次为五十、五十五、五十六、六十。|分格是为逐项复核原例所选的度量。把金额从年数中分开，未作罚金与刑期的换算。
 theorem originalFractions (n : Nat) :
@@ -142,46 +189,43 @@ theorem originalFractions (n : Nat) :
       exact ⟨10*k,15*k,16*k,by omega⟩
   · decide
 
--- @1132 同在原书给出的四个备选年数中取值，刑期随等级严格增加、最低最高两端又固定，中等刑期仍有两种不同选法。|两种选法只差二十分之一年。轻、中、重三级为强于原例的附加约束。
-theorem middleUnderdetermined :
-    ∃ f g : Fin 3 → Nat,
-      (∀ i, (f i = 50 ∨ f i = 55 ∨ f i = 56 ∨ f i = 60) ∧
-            (g i = 50 ∨ g i = 55 ∨ g i = 56 ∨ g i = 60)) ∧
-      (∀ i j, i < j → f i < f j ∧ g i < g j) ∧
-      f 0 = g 0 ∧ f 2 = g 2 ∧ f 1 + 1 = g 1 := by
-  refine ⟨fun i => if i = 0 then 50 else if i = 1 then 55 else 60,
-    fun i => if i = 0 then 50 else if i = 1 then 56 else 60, ?_⟩
-  decide
+-- @1132 第 529 节所列二年半、二年又四分之三、二年又五分之四都可在其上与三年之间再细分。任给一个低于三年的年数，还能在它和三年之间按递增次序接连取出两个年数。|以有理数为可细分的年数。这里引入分母不同的两个分数，以交叉积严格比较。立法结束细分，仍须决定究竟取哪个数。
+theorem theThreeTermsAndFurtherDistinctions :
+    (0 < (2:Nat) ∧ 5 < 3*2) ∧ (0 < (4:Nat) ∧ 11 < 3*4) ∧
+    (0 < (5:Nat) ∧ 14 < 3*5) ∧
+    (∀ a b : Nat, 0 < b → a < 3*b →
+      ∃ c d e f : Nat, 0 < d ∧ 0 < f ∧ a*d < c*b ∧ c*f < e*d ∧ e < 3*f) := by
+  refine ⟨by decide,by decide,by decide,?_⟩
+  intro a b hb lt
+  obtain ⟨c,d,p,first,s⟩ := ThroughTheSystem.furtherSubdivisionOfTheTerm a b hb lt
+  obtain ⟨e,f,q,second,t⟩ := ThroughTheSystem.furtherSubdivisionOfTheTerm c d p s
+  exact ⟨c,d,e,f,p,q,first,second,t⟩
 
--- @1148 先让所说的内容可以随主项和谓项而定。恰当固定谓项、换主项总不改内容时，才可只凭谓项表达它。|可取拥有这种内容的某个主项作存在判准，主项域为空也相容。是否可略去主项成了待验的条件。
-theorem whenSubjectCanBeOmitted {A P : Type} (c : A → P → Prop) :
-    (∃ f : P → Prop, ∀ a p, c a p ↔ f p) ↔
-      (∀ p a b, c a p ↔ c b p) := by
-  constructor
-  · rintro ⟨f,h⟩ p a b
-    exact (h a p).trans (h b p).symm
-  · intro h
-    refine ⟨fun p => ∃ a, c a p, fun a p => ⟨fun ha => ⟨a,ha⟩, ?_⟩⟩
-    rintro ⟨b,hb⟩
-    exact (h p b a).mp hb
+-- @1148 若「绝对者」和神作为定义中的主词都还只是未规定的基底，同一谓词加到这两个主词上，说出的思想规定相同。|依第 85 节把绝对者取作思想形式中的神。限定在这种形而上学定义，不把这一结论推广到主词已有规定的全部判断。
+theorem theSubstrateOfAMetaphysicalDefinition {S P D : Type}
+    (subject : S → D → Prop) (predicate : P → D → Prop)
+    (statement : S → P → D → Prop) (indeterminate : S → Prop)
+    (parts : ∀ s p d, statement s p d ↔ subject s d ∨ predicate p d)
+    (none : ∀ s, indeterminate s → ∀ d, ¬subject s d)
+    (absolute god : S) (a : indeterminate absolute) (b : indeterminate god) :
+    ∀ p d, statement absolute p d ↔ statement god p d := by
+  have same := BeingEntry.thePredicateExpressesTheMetaphysicalDefinition
+    S P D subject predicate statement indeterminate parts none
+  exact fun p d => (same absolute a p d).trans (same god b p d).symm
 
 open PhilosophyLean.HegelSyllogism
-
-def unproved : Grounding → Nat
-  | .immediate => 1
-  | .inference l r => unproved l + unproved r
 
 def inferences : Grounding → Nat
   | .immediate => 0
   | .inference l r => 1 + inferences l + inferences r
 
 -- @1155 在这种双前提的有限根据树中，未再推证的直接前提出现次数总比推论次数多一。|相同前提若在两支出现要数两次。若允许共享子证的图，应另行计算。
-theorem immediateLeaves (t : Grounding) :
-    unproved t = inferences t + 1 := by
+theorem immediatePremisesAndInferences (t : Grounding) :
+    outstanding t = inferences t + 1 := by
   induction t with
   | immediate => rfl
   | inference _ _ ih jh =>
-    simp only [unproved,inferences,ih,jh]
+    simp only [outstanding,inferences,ih,jh]
     omega
 
 end Recheck.Enz

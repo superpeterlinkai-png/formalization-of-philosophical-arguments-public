@@ -355,23 +355,23 @@ checks/Descartes.lean,Recheck.DescartesStudy.gapCriterion,"propext, Classical.ch
 checks/Descartes.lean,Recheck.DescartesStudy.sharpGap,"propext, Classical.choice, Quot.sound"
 checks/Descartes.lean,Recheck.DescartesStudy.inscribedTriangle,"propext, Classical.choice, Quot.sound"
 checks/Descartes.lean,Recheck.DescartesStudy.cornerTriangle,propext
-checks/Enz.lean,Recheck.Enz.fourthPlace,
-checks/Enz.lean,Recheck.Enz.selfDependency,
-checks/Enz.lean,Recheck.Enz.oneTrueOneFalse,
-checks/Enz.lean,Recheck.Enz.deficientRecords,
-checks/Enz.lean,Recheck.Enz.recoverPair,
-checks/Enz.lean,Recheck.Enz.separateDirections,
-checks/Enz.lean,Recheck.Enz.threeOnARoute,
-checks/Enz.lean,Recheck.Enz.mediatedHasAPrior,"Classical.choice, propext, Quot.sound"
-checks/Enz.lean,Recheck.Enz.emptyHasNoArrow,
+checks/Enz.lean,Recheck.Enz.aScienceAndTheTransitionInItsOwnContent,
+checks/Enz.lean,Recheck.Enz.explainingTheCondition,
+checks/Enz.lean,Recheck.Enz.inseparabilityAndContingentExistence,
+checks/Enz.lean,Recheck.Enz.retainingOnlyTheUnderstanding,
+checks/Enz.lean,Recheck.Enz.concreteUnityOfDistinctDeterminations,
+checks/Enz.lean,Recheck.Enz.theDeepeningOfBeingAtTheEndOfMeasure,
+checks/Enz.lean,Recheck.Enz.theDifferenceFromWhichTheThirdReturns,
+checks/Enz.lean,Recheck.Enz.twoExpressionsTakenImmediately,
+checks/Enz.lean,Recheck.Enz.anExplicatedDeterminationBelongsToBoth,
 checks/Enz.lean,Recheck.Enz.lowerAfterExpansion,
-checks/Enz.lean,Recheck.Enz.whoIsBound,
-checks/Enz.lean,Recheck.Enz.unevenWelfare,
-checks/Enz.lean,Recheck.Enz.alongSquares,"Classical.choice, propext, Quot.sound"
+checks/Enz.lean,Recheck.Enz.theRightToAnEducation,
+checks/Enz.lean,Recheck.Enz.theAbilityToAcquireFromCommonWealth,
+checks/Enz.lean,Recheck.Enz.lifeInTheActivityOfIntellect,
 checks/Enz.lean,Recheck.Enz.originalFractions,"propext, Classical.choice, Quot.sound"
-checks/Enz.lean,Recheck.Enz.middleUnderdetermined,
-checks/Enz.lean,Recheck.Enz.whenSubjectCanBeOmitted,
-checks/Enz.lean,Recheck.Enz.immediateLeaves,"propext, Classical.choice, Quot.sound"
+checks/Enz.lean,Recheck.Enz.theThreeTermsAndFurtherDistinctions,propext
+checks/Enz.lean,Recheck.Enz.theSubstrateOfAMetaphysicalDefinition,
+checks/Enz.lean,Recheck.Enz.immediatePremisesAndInferences,"propext, Classical.choice, Quot.sound"
 checks/Enz.lean,Recheck.Enz.Orbit.periodLaw,"propext, Quot.sound, Classical.choice"
 checks/Enz.lean,Recheck.Enz.Orbit.scale,"propext, Classical.choice, Quot.sound"
 checks/Enz.lean,Recheck.Enz.Orbit.conics,"propext, Classical.choice, Quot.sound"

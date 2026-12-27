@@ -2,6 +2,8 @@
 
 Each entry starts with the problem in the text. The Chinese rendering states the premises and conclusion of the formula. The following note marks what the reconstruction assumes or leaves open. The source links lead to the edition or its catalogue entry.
 
+C16–C18 were first assessed as statements about functions. The [new reconstructions](HEGEL.md#哲学全书) follow the opening standpoint, the mediation of the premises in the three figures and the appearances in §§575–577.
+
 For C20–C21 the archived assessments concerned a transfer ceiling and assumed the same units for earnings and output. The [current readings](HEGEL.md#法哲学原理) follow §§245–246 on the consequences of each expedient and the search for consumers.
 
 For C48–C50 the archived assessments concerned changes in the range of accessible histories. The [revised readings](REVISIONS.md) take up translation of an illustration, expression types in possible languages, and the status of triangularity in the absence of speakers.
@@ -262,51 +264,51 @@ Each risks life to demonstrate independence from it. Death would leave the negat
 
 ### C16
 
-[§§574–577, the three middle terms](<https://hegel.idealismedition.com/text.html?work=gw-20>)
+[§§17, 574, GW 20, 59, 569](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
-In §575 nature mediates between the logical and spirit. In §576 spirit presupposes nature and joins it with the logical. In §577 the idea of philosophy has self-knowing reason as its middle term. Identifying this third middle with the first starting position makes a cyclic model possible.
+Section 17 requires the standpoint that first appears immediate to become the final result within science. Section 574 describes the logical as the universality confirmed in concrete content as its actuality. Reading this as the fulfilment of §17 gives the second premise.
 
 ~~~text
-∀(A, B, C : 𝒰) (f : A → B) (g : B → C) (h : C → A) . ThreeInferences(f, g, h) ↔ Returns(f, g, h) ∧ Onto(f) ∧ Onto(g)
+∀(P, C : 𝒰) (opening, immediateAtFirst, lastResult : P → Prop) (confirmedIn : P → C → Prop) . (∀(p : P) . opening(p) ⟶ immediateAtFirst(p) ∧ lastResult(p)) ⟶ (∀(p : P) . opening(p) ⟶ lastResult(p) ⟶ (∃(c : C) . confirmedIn(p, c))) ⟶ ∀(p : P) . opening(p) ⟶ (∃(c : C) . immediateAtFirst(p) ∧ lastResult(p) ∧ confirmedIn(p, c))
 ~~~
 
-**回译**　在三个依次相接的映射里，从任一处出发都逐项回到起点，等价于从第一处出发能逐项返回且前两个映射各自覆盖其目标域。
+**回译**　若哲学开头所取的立场起初显为直接的，且在科学中成为最后的结果，又若作为结果的这一立场的普遍性已在具体内容中得到证实，那么就开头的同一立场，便能指出它起初显出的直接性、它作为结果的地位和证实其普遍性的内容。
 
-**范围**　§189 说各环节都取得中项的位置。式中还把三次中介处理成同一组单值映射的轮换，要求从每处出发都能逐项复原。§79 所列的知性、辩证和思辨则是每个逻辑实在者自身的环节。
+**范围**　第 17 节所说的立场是思维以自身为对象。这里把第 574 节所说逻辑的东西读成这一要求的实现。起初直接和终点得到证实各有其时。
 
-[Lean · circleCriterion](PhilosophyLean/HegelLogicSystem.lean#L1251) · [severalPresentations](RevisitHegel.lean#L59)
+[Lean · theStandpointRecoveredInScience](PhilosophyLean/HegelLogicSystem.lean#L1571)
 
 ### C17
 
-[§§15, 189, 574–577, testing the circle](<https://hegel.idealismedition.com/text.html?work=gw-20>)
+[§§183, 185–189, GW 20, 193–198](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
-In §15 each part forms a whole and breaks through the limits of its own element. Section 189 gives each moment the position of the middle. The finite example tests how little a return to the first position alone guarantees about the others.
+In §189 each premise of the first figure receives its mediation in one of the other two. They in turn presuppose the other figures. Following the mediation of both premises, starting with any one figure, brings all three into consideration.
 
 ~~~text
-∃(f : 𝟙 → 𝔹) (g : 𝔹 → 𝟙) (h : 𝟙 → 𝟙) . Returns(f, g, h) ∧ ¬ThreeInferences(f, g, h)
+∀(included : MediatingFigure → Prop) . (∃(f : MediatingFigure) . included(f)) ⟶ (∀(f : MediatingFigure) . included(f) ⟶ (∃(g, h : MediatingFigure) . included(g) ∧ included(h) ∧ mediatedLink(g) = firstPremise(f) ∧ mediatedLink(h) = secondPremise(f))) ⟶ ∀(j : MediatingFigure) . included(j)
 ~~~
 
-**回译**　有从单元素域到二元域再经两个单元素域返回的映射。从第一处出发能逐项返回，却不能从三处都这样返回。
+**回译**　在原书列出的三格中，若已取入至少一格，且每取入一格，也取入中介其两个前提的格，那么三格都在其中。
 
-**范围**　只有三个位置，第一处和第三处各一个元素，第二处有两个。证明让第一步总取假，从第二处的真出发就无法回到真。从第一位置都能逐项返回，因此还不足以推出从另外两处也能逐项返回。
+**范围**　各前提按所联的两项来记。第 189 节说中介的完成还只是在自身中，表现为相互预设的中介所成的圆圈。这里追踪各格的依存关系。
 
-[Lean · oneReturnIsInsufficient](PhilosophyLean/HegelLogicSystem.lean#L1262) · [severalPresentations](RevisitHegel.lean#L59)
+[Lean · theCircleOfMediations](PhilosophyLean/HegelLogicSystem.lean#L1584)
 
 ### C18
 
-[§§15, 574–577, conditions on the content of the system](<https://hegel.idealismedition.com/text.html?work=gw-20>)
+[§§575–577, GW 20, 569–571](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
-In §577 self-knowing reason divides itself into spirit and nature. Hegel describes the two preceding presentations as its manifestations. Our test examines the cost of requiring a return that preserves every individual starting point in every presentation.
+The first two appearances are the very ones to which §577 refers back. The third middle is self-knowing reason. The final premise spells out what the third syllogism says about spirit, nature and the two appearances.
 
 ~~~text
-∀(A, B, C : 𝒰) (f : A → B) (g : B → C) (h : C → A) . ThreeInferences(f, g, h) ⟶ (Onto(f) ∧ (∀(x, y : A) . f(x) = f(y) ⟶ x = y)) ∧ (Onto(g) ∧ (∀(x, y : B) . g(x) = g(y) ⟶ x = y)) ∧ Onto(h) ∧ (∀(x, y : C) . h(x) = h(y) ⟶ x = y)
+∀(S, T : 𝒰) (middle, presupposed, universalEnd, manifestation : S → T → Prop) (one, two, three : S) (nature, spirit, reason : T) . middle(one, nature) ⟶ middle(two, spirit) ⟶ presupposed(two, nature) ⟶ middle(three, reason) ⟶ (∀(r : T) . middle(three, r) ⟶ presupposed(three, spirit) ∧ universalEnd(three, nature) ∧ manifestation(one, r) ∧ manifestation(two, r)) ⟶ (∃(n, s, r : T) . middle(one, n) ∧ presupposed(two, n) ∧ universalEnd(three, n) ∧ middle(two, s) ∧ presupposed(three, s) ∧ middle(three, r) ∧ manifestation(one, r) ∧ manifestation(two, r))
 ~~~
 
-**回译**　三个位置各自都能沿同一回路逐项返回时，每一步都覆盖目标域，而且不会合并两个不同的起点。
+**回译**　自然在第一次推论中居中。精神在第二次居中并以自然为前提。若第三次以自知的理性为中项，并按第 577 节规定精神、自然与前两种显现的位置，就能沿三次推论指认出同一自然先居中、继为前提、终为普遍端项，同一精神先居中而后为前提。前两种显现又都是这同一理性的显现。
 
-**范围**　三步都得是双射，才能满足式中逐项返回的前提。附证改用三项关系，允许同一规定有多种自然呈现，便有单值函数无法涵盖的中介。原文未为三个域规定这样的基数关系。
+**范围**　one、two、three 指原文的三次推论。前两次也就是末节回指的两种显现。每个称谓的所指沿用到下一次推论。末项所用的是第 577 节的自知理性。
 
-[Lean · allLegsFaithful](PhilosophyLean/HegelLogicSystem.lean#L1270) · [severalPresentations](RevisitHegel.lean#L59)
+[Lean · natureAndSpiritInTheThreeSyllogisms](PhilosophyLean/HegelLogicSystem.lean#L1603) · [spiritAsPresupposition](RevisitHegel.lean#L57)
 
 ## Hegel · Elements of the Philosophy of Right
 
@@ -324,7 +326,7 @@ In §245 Hegel says that providing work would increase the volume of goods. He a
 
 **范围**　减法最低取零。在原有产出不低于需求时，若增加就业也增加消费，便须比较两个增量。相等时余量不变。原文没有给出一个就业安排能多吸收多少产品。
 
-[Lean · excess_grows](PhilosophyLean/HegelSpiritRight.lean#L5074) · [workAndConsumption](RevisitHegel.lean#L86)
+[Lean · excess_grows](PhilosophyLean/HegelSpiritRight.lean#L5074) · [workAndConsumption](RevisitHegel.lean#L77)
 
 ### C20
 
@@ -340,7 +342,7 @@ Hegel considers direct maintenance at the usual standard of living and subsisten
 
 **范围**　每一项后果都跟同一种办法相连。由增产到困难加重，用到黑格尔对既有产品过剩而自己也生产的消费者相对不足的判断。量词只及这里所谈的办法。
 
-[Lean · provisionAndItsConsequences](PhilosophyLean/HegelSpiritRight.lean#L5083) · [consequencesForTheExpedients](RevisitHegel.lean#L102)
+[Lean · provisionAndItsConsequences](PhilosophyLean/HegelSpiritRight.lean#L5083) · [consequencesForTheExpedients](RevisitHegel.lean#L93)
 
 ### C21
 
@@ -374,7 +376,7 @@ An analysis of the representation of a beginning can turn up a relation between 
 
 **范围**　分析把规定所作的区分分为对外的区别与内部差别，要求每项规定至少占一种，每种区分都须有相应中介。附证放开分类的数目，仍要求对每项规定都能找出一项需要中介的区分。
 
-[Lean · unmediatedBeginning](PhilosophyLean/HegelLogicSystem.lean#L92) · [beginningWithOpenModes](RevisitHegel.lean#L126)
+[Lean · unmediatedBeginning](PhilosophyLean/HegelLogicSystem.lean#L92) · [beginningWithOpenModes](RevisitHegel.lean#L117)
 
 ### C23
 
@@ -390,7 +392,7 @@ The descriptions of pure being and pure nothing each withhold determinate conten
 
 **范围**　纯有的内容为空是从开端分析和无中介推出的。纯无的内容为空另列作前提，依据是纯无段对空的直观与思维的说明。逐一比对规定还未涉及过渡。
 
-[Lean · fromOpeningToSameness](PhilosophyLean/HegelLogicSystem.lean#L124) · [forcedDestination](RevisitHegel.lean#L142)
+[Lean · fromOpeningToSameness](PhilosophyLean/HegelLogicSystem.lean#L124) · [forcedDestination](RevisitHegel.lean#L133)
 
 ### C24
 
@@ -406,7 +408,7 @@ At GW 11, 44–45 Hegel says that being and nothing have each already passed int
 
 **范围**　公式中第二种关系只须并非两向同时成立。证明选的是两个方向都不通的见证，还把两处内容取空。范围检验改用相同的非空内容。若只剩两个位置，另要求处处有去处且不得停在原位，附证已能推出双向通达，无须比较内容。
 
-[Lean · transitionUnderdetermined](PhilosophyLean/HegelLogicSystem.lean#L153) · [forcedDestination](RevisitHegel.lean#L142) · [twoPositions](RevisitHegel.lean#L161) · [Scope test](TranslationTests.lean#L49)
+[Lean · transitionUnderdetermined](PhilosophyLean/HegelLogicSystem.lean#L153) · [forcedDestination](RevisitHegel.lean#L133) · [twoPositions](RevisitHegel.lean#L152) · [Scope test](TranslationTests.lean#L49)
 
 ## Frege · The Foundations of Arithmetic
 
@@ -752,7 +754,7 @@ At pp. 13–14 MacFarlane recalls telling his mother that fish sticks are tasty.
 
 **范围**　当场为真当且仅当喜欢。若当场真而重评时不喜欢，模型要求原句在该次重评中为假。只消一次使用在两处得到不同结果，就能否定所有使用都不随评估而变。式中没有为语境指定时间次序。§5.4 第 108 页另谈尚未撤回的断言及撤回解除的承诺，这些规范后果不在真值函数里。
 
-[Lean · extension_obstruction](PhilosophyLean/Assessment.lean#L29) · [withdrawEarlier](Passages.lean#L163)
+[Lean · extension_obstruction](PhilosophyLean/Assessment.lean#L31) · [withdrawEarlier](Passages.lean#L163)
 
 ### C46
 
@@ -768,7 +770,7 @@ MacFarlane first considers speakers who know the flavour first-hand. He asks whe
 
 **范围**　亲尝与否未单独列入公式，解释时须选定合适的语境。常值、依使用处的喜好赋值、依评估处的喜好赋值是三种具体方案。末两项只检验当场为真能否推出喜欢，以及一次评估能否给两次使用相反的真值。实际发言怎样表达态度或双方怎样发生分歧，仍须另作说明。
 
-[Lean · taste_comparison](PhilosophyLean/Assessment.lean#L39)
+[Lean · taste_comparison](PhilosophyLean/Assessment.lean#L43)
 
 ### C47
 
@@ -784,7 +786,7 @@ The demand for generality in §1.4 includes occurrences of “tasty” inside lo
 
 **范围**　其余原子在两套解释中共用同一赋值。归纳只走过否定和合取，原文还关心量词、条件句和态度报告。重评早先一次断言时，使用与评估也可以分处两个语境。
 
-[Lean · diagonal_fragment](PhilosophyLean/Assessment.lean#L66)
+[Lean · diagonal_fragment](PhilosophyLean/Assessment.lean#L72)
 
 ## Brandom · From Empiricism to Expressivism: Brandom Reads Sellars
 

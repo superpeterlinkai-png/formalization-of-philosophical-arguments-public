@@ -56,9 +56,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C16 | [When one return entails all three](texts/Corpus.md#c16) | §§574–577, the three middle terms | [`circleCriterion`](../corpus/PhilosophyLean/HegelLogicSystem.lean#L1251) |
-| C17 | [A complete circuit can miss a determination of Nature](texts/Corpus.md#c17) | §§15, 189, 574–577, testing the circle | [`oneReturnIsInsufficient`](../corpus/PhilosophyLean/HegelLogicSystem.lean#L1262) |
-| C18 | [What pointwise return requires of each transition](texts/Corpus.md#c18) | §§15, 574–577, conditions on the content of the system | [`allLegsFaithful`](../corpus/PhilosophyLean/HegelLogicSystem.lean#L1270) |
+| C16 | [The standpoint first adopted and finally attained](texts/Corpus.md#c16) | §§17, 574, GW 20, 59, 569 | [`theStandpointRecoveredInScience`](../corpus/PhilosophyLean/HegelLogicSystem.lean#L1571) |
+| C17 | [The circle of mutually presupposing mediations](texts/Corpus.md#c17) | §§183, 185–189, GW 20, 193–198 | [`theCircleOfMediations`](../corpus/PhilosophyLean/HegelLogicSystem.lean#L1584) |
+| C18 | [Nature and spirit across the three syllogisms](texts/Corpus.md#c18) | §§575–577, GW 20, 569–571 | [`natureAndSpiritInTheThreeSyllogisms`](../corpus/PhilosophyLean/HegelLogicSystem.lean#L1603) |
 
 ## Hegel · Elements of the Philosophy of Right
 
@@ -120,9 +120,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C45 | [A change of taste and the truth of an earlier assertion](texts/Corpus.md#c45) | §1.4, pp. 21–23. Compare the fish sticks on pp. 13–14 and §5.4, p. 108 | [`extension_obstruction`](../corpus/PhilosophyLean/Assessment.lean#L29) |
-| C46 | [Three accounts of truth and retraction](texts/Corpus.md#c46) | §1.4, pp. 21–23 | [`taste_comparison`](../corpus/PhilosophyLean/Assessment.lean#L39) |
-| C47 | [Two accounts agree whenever use and assessment coincide](texts/Corpus.md#c47) | §1.4, pp. 21–23 | [`diagonal_fragment`](../corpus/PhilosophyLean/Assessment.lean#L66) |
+| C45 | [A change of taste and the truth of an earlier assertion](texts/Corpus.md#c45) | §1.4, pp. 21–23. Compare the fish sticks on pp. 13–14 and §5.4, p. 108 | [`extension_obstruction`](../corpus/PhilosophyLean/Assessment.lean#L31) |
+| C46 | [Three accounts of truth and retraction](texts/Corpus.md#c46) | §1.4, pp. 21–23 | [`taste_comparison`](../corpus/PhilosophyLean/Assessment.lean#L43) |
+| C47 | [Two accounts agree whenever use and assessment coincide](texts/Corpus.md#c47) | §1.4, pp. 21–23 | [`diagonal_fragment`](../corpus/PhilosophyLean/Assessment.lean#L72) |
 
 ## Brandom · From Empiricism to Expressivism: Brandom Reads Sellars
 

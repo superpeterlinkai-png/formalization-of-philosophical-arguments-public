@@ -7,10 +7,6 @@
     "original": "∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence, freedom) ∧ ¬Settled(SameEvidence, necessaryGround)",
     "formula": "∀(E : 𝒰) (e : E) (law : E → Prop) . law(e) ⟶ (∃(w : Standpoint(E)) . law(appearance(w)) ∧ freedom(w) ∧ necessaryGround(w)) ∧ ¬Settled(SameEvidence[E:=E], freedom) ∧ ¬Settled(SameEvidence[E:=E], necessaryGround)"
   },
-  "PhilosophyLean.HegelEncyclopedia.Introduction.natureVariation": {
-    "original": "∀(J : 𝒰) . [f : 𝔹 → 𝔹 × 𝔹 ≔ λ(x : 𝔹) . ⟨x, false⟩] [g : 𝔹 × 𝔹 → 𝔹 ≔ π₁] ThreeInferences(id, id, id) ∧ ¬ThreeInferences(f, g, id) ∧ (∀(q : 𝔹 × 𝔹 → J) . Preserves(g, id, f, q) ↔ (∀(x : 𝔹) . q(⟨x, false⟩) = q(⟨x, true⟩)))",
-    "formula": "∀(J : 𝒰) . [f : 𝔹 → 𝔹 × 𝔹 ≔ λ(x : 𝔹) . ⟨x, false⟩] [g : 𝔹 × 𝔹 → 𝔹 ≔ π₁] ThreeInferences((id : 𝔹 → 𝔹), id, id) ∧ ¬ThreeInferences(f, g, id) ∧ (∀(q : 𝔹 × 𝔹 → J) . Preserves(g, id, f, q) ↔ (∀(x : 𝔹) . q(⟨x, false⟩) = q(⟨x, true⟩)))"
-  },
   "PhilosophyLean.HegelLogic.Mediation.twoMovements": {
     "original": "continueBy(id, id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ id ≠ notᵦ",
     "formula": "continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ id ≠ notᵦ"
@@ -78,10 +74,6 @@
   "PhilosophyLean.Assessment.display_report_verdict": {
     "original": "∀(C : 𝒰) (likes : C → Prop) (u, a : C) . likes(u) ⟶ ¬likes(a) ⟶ passes(likes, u, u, display(true)) ∧ passes(likes, u, u, state(personal(likes))) ∧ passes(likes, u, u, state(assessed(likes))) ∧ asserted(display(true)) = none ∧ ¬retractAct(display(true), u, a) ∧ ¬retractAct(state(personal(likes)), u, a) ∧ retractAct(state(assessed(likes)), u, a)",
     "formula": "∀(C : 𝒰) (likes : C → Prop) (u, a : C) . likes(u) ⟶ ¬likes(a) ⟶ passes(likes, u, u, display(true)) ∧ passes(likes, u, u, state(personal(likes))) ∧ passes(likes, u, u, state(assessed(likes))) ∧ asserted(display[C:=C](true)) = none ∧ ¬retractAct(display(true), u, a) ∧ ¬retractAct(state(personal(likes)), u, a) ∧ retractAct(state(assessed(likes)), u, a)"
-  },
-  "PhilosophyLean.Assessment.Applications.distributed_cookies": {
-    "original": "cookies(Eq, Eq, id) ∧ ¬(∃(j : 𝔹) . cookies(Eq, Eq, λ(x : 𝔹) . j))",
-    "formula": "cookies(Eq[α:=𝔹], Eq[α:=𝔹], id) ∧ ¬(∃(j : 𝔹) . cookies(Eq[α:=𝔹], Eq[α:=𝔹], λ(x : 𝔹) . j))"
   },
   "PhilosophyLean.Weatherson.NoisySignals.tenRounds": {
     "original": "4 · 22500000 = 9 · 10000000 ∧ certifiedRows(22500000, 22500000, ⟨3750000, ⟨3750000, ⟨18750000, ⟨18750000, 3875⟩⟩⟩⟩ ∷ ⟨2760889, ⟨2760891, ⟨15989105, ⟨15989113, 3599⟩⟩⟩⟩ ∷ ⟨2211168, ⟨2211171, ⟨13777932, ⟨13777947, 3378⟩⟩⟩⟩ ∷ ⟨1827868, ⟨1827871, ⟨11950062, ⟨11950079, 3195⟩⟩⟩⟩ ∷ ⟨1538063, ⟨1538067, ⟨10411993, ⟨10412016, 3041⟩⟩⟩⟩ ∷ ⟨1309257, ⟨1309261, ⟨9102732, ⟨9102757, 2910⟩⟩⟩⟩ ∷ ⟨1123643, ⟨1123648, ⟨7979085, ⟨7979117, 2798⟩⟩⟩⟩ ∷ ⟨970242, ⟨970247, ⟨7008840, ⟨7008873, 2701⟩⟩⟩⟩ ∷ ⟨841740, ⟨841745, ⟨6167099, ⟨6167133, 2617⟩⟩⟩⟩ ∷ []) = true",

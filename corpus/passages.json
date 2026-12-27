@@ -149,36 +149,32 @@
     "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-9"
   },
   "C16": {
-    "theorem": "PhilosophyLean.HegelEncyclopedia.circleCriterion",
-    "reading": "In §575 nature mediates between the logical and spirit. In §576 spirit presupposes nature and joins it with the logical. In §577 the idea of philosophy has self-knowing reason as its middle term. Identifying this third middle with the first starting position makes a cyclic model possible.",
-    "additional": [
-      "PhilosophyLean.RevisitHegel.severalPresentations"
-    ],
-    "back_translation": "在三个依次相接的映射里，从任一处出发都逐项回到起点，等价于从第一处出发能逐项返回且前两个映射各自覆盖其目标域。",
-    "scope_note": "§189 说各环节都取得中项的位置。式中还把三次中介处理成同一组单值映射的轮换，要求从每处出发都能逐项复原。§79 所列的知性、辩证和思辨则是每个逻辑实在者自身的环节。",
-    "locator": "§§574–577, the three middle terms",
+    "theorem": "PhilosophyLean.HegelEncyclopedia.theStandpointRecoveredInScience",
+    "reading": "Section 17 requires the standpoint that first appears immediate to become the final result within science. Section 574 describes the logical as the universality confirmed in concrete content as its actuality. Reading this as the fulfilment of §17 gives the second premise.",
+    "additional": [],
+    "back_translation": "若哲学开头所取的立场起初显为直接的，且在科学中成为最后的结果，又若作为结果的这一立场的普遍性已在具体内容中得到证实，那么就开头的同一立场，便能指出它起初显出的直接性、它作为结果的地位和证实其普遍性的内容。",
+    "scope_note": "第 17 节所说的立场是思维以自身为对象。这里把第 574 节所说逻辑的东西读成这一要求的实现。起初直接和终点得到证实各有其时。",
+    "locator": "§§17, 574, GW 20, 59, 569",
     "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-20"
   },
   "C17": {
-    "theorem": "PhilosophyLean.HegelEncyclopedia.oneReturnIsInsufficient",
-    "reading": "In §15 each part forms a whole and breaks through the limits of its own element. Section 189 gives each moment the position of the middle. The finite example tests how little a return to the first position alone guarantees about the others.",
-    "additional": [
-      "PhilosophyLean.RevisitHegel.severalPresentations"
-    ],
-    "back_translation": "有从单元素域到二元域再经两个单元素域返回的映射。从第一处出发能逐项返回，却不能从三处都这样返回。",
-    "scope_note": "只有三个位置，第一处和第三处各一个元素，第二处有两个。证明让第一步总取假，从第二处的真出发就无法回到真。从第一位置都能逐项返回，因此还不足以推出从另外两处也能逐项返回。",
-    "locator": "§§15, 189, 574–577, testing the circle",
+    "theorem": "PhilosophyLean.HegelEncyclopedia.theCircleOfMediations",
+    "reading": "In §189 each premise of the first figure receives its mediation in one of the other two. They in turn presuppose the other figures. Following the mediation of both premises, starting with any one figure, brings all three into consideration.",
+    "additional": [],
+    "back_translation": "在原书列出的三格中，若已取入至少一格，且每取入一格，也取入中介其两个前提的格，那么三格都在其中。",
+    "scope_note": "各前提按所联的两项来记。第 189 节说中介的完成还只是在自身中，表现为相互预设的中介所成的圆圈。这里追踪各格的依存关系。",
+    "locator": "§§183, 185–189, GW 20, 193–198",
     "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-20"
   },
   "C18": {
-    "theorem": "PhilosophyLean.HegelEncyclopedia.allLegsFaithful",
-    "reading": "In §577 self-knowing reason divides itself into spirit and nature. Hegel describes the two preceding presentations as its manifestations. Our test examines the cost of requiring a return that preserves every individual starting point in every presentation.",
+    "theorem": "PhilosophyLean.HegelEncyclopedia.natureAndSpiritInTheThreeSyllogisms",
+    "reading": "The first two appearances are the very ones to which §577 refers back. The third middle is self-knowing reason. The final premise spells out what the third syllogism says about spirit, nature and the two appearances.",
     "additional": [
-      "PhilosophyLean.RevisitHegel.severalPresentations"
+      "PhilosophyLean.RevisitHegel.spiritAsPresupposition"
     ],
-    "back_translation": "三个位置各自都能沿同一回路逐项返回时，每一步都覆盖目标域，而且不会合并两个不同的起点。",
-    "scope_note": "三步都得是双射，才能满足式中逐项返回的前提。附证改用三项关系，允许同一规定有多种自然呈现，便有单值函数无法涵盖的中介。原文未为三个域规定这样的基数关系。",
-    "locator": "§§15, 574–577, conditions on the content of the system",
+    "back_translation": "自然在第一次推论中居中。精神在第二次居中并以自然为前提。若第三次以自知的理性为中项，并按第 577 节规定精神、自然与前两种显现的位置，就能沿三次推论指认出同一自然先居中、继为前提、终为普遍端项，同一精神先居中而后为前提。前两种显现又都是这同一理性的显现。",
+    "scope_note": "one、two、three 指原文的三次推论。前两次也就是末节回指的两种显现。每个称谓的所指沿用到下一次推论。末项所用的是第 577 节的自知理性。",
+    "locator": "§§575–577, GW 20, 569–571",
     "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-20"
   },
   "C19": {

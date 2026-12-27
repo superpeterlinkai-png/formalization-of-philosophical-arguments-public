@@ -302,7 +302,7 @@ wall true false = Hue.blue ∧ wall false true = Hue.yellow ∧ wall true true =
 
 ### practical
 
-[《逻辑学》概念论，善的理念，TWA 6 545–548](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1817>) · [正文第 319 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L319) · [Lean 第 302 行](../arguments/Hegel.lean#L302)
+[《逻辑学》概念论，善的理念，TWA 6 545–548](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1817>) · [正文第 323 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L323) · [Lean 第 302 行](../arguments/Hegel.lean#L302)
 
 > daß er sich von dem Erkennen trennt
 
@@ -318,11 +318,11 @@ wall true false = Hue.blue ∧ wall false true = Hue.yellow ∧ wall true true =
 
 **范围**　用能分辨的资料来表现认识的一种作用。善的内容、意志怎样改造给定世界和两种理念的统一仍在式外。
 
-## 《哲学科学全书》的自然哲学
+## 地点、落体与行星运动
 
 ### ellipse
 
-[《哲学全书》自然哲学 §270 附释，GW 20 268 起，关于开普勒第三定律的第一点](<https://www.hegel-system.de/de/werke/09/09-01.htm#A620>) · [正文第 329 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L329) · [Lean 第 322 行](../arguments/Hegel.lean#L322)
+[《哲学全书》自然哲学 §270 附释，GW 20 268 起，关于开普勒第三定律的第一点](<https://www.hegel-system.de/de/werke/09/09-01.htm#A620>) · [正文第 395 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L395) · [Lean 第 322 行](../arguments/Hegel.lean#L322)
 
 > A³/T² das Konstante
 
@@ -342,7 +342,7 @@ A³/T² 是那个不变量。
 
 ### sign
 
-[《哲学全书》1830，§458 附释、§462](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-458>) · [正文第 347 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L347) · [Lean 第 70 行](../arguments/Hegel.lean#L70)
+[《哲学全书》1830，§458 附释、§462](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-458>) · [正文第 433 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L433) · [Lean 第 70 行](../arguments/Hegel.lean#L70)
 
 > die Pyramide, in welche eine fremde Seele versetzt und aufbewahrt ist
 
@@ -362,7 +362,7 @@ A³/T² 是那个不变量。
 
 ### hours
 
-[《法哲学原理》§§66–67，初印本 68–70 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P67>) · [正文第 395 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L395) · [Lean 第 338 行](../arguments/Hegel.lean#L338)
+[《法哲学原理》§§66–67，初印本 68–70 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P67>) · [正文第 487 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L487) · [Lean 第 338 行](../arguments/Hegel.lean#L338)
 
 > ganzen durch die Arbeit konkreten Zeit
 
@@ -382,7 +382,7 @@ A³/T² 是那个不变量。
 
 ### reprisal
 
-[《法哲学原理》§§102–103、220](<https://www.hegel-system.de/de/werke/07/07-01.htm#P102>) · [正文第 411 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L411) · [Lean 第 80 行](../arguments/Hegel.lean#L80)
+[《法哲学原理》§§102–103、220](<https://www.hegel-system.de/de/werke/07/07-01.htm#P102>) · [正文第 503 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L503) · [Lean 第 80 行](../arguments/Hegel.lean#L80)
 
 > eine neue Verletzung
 
@@ -402,7 +402,7 @@ A³/T² 是那个不变量。
 
 ### tools
 
-[《法哲学原理》§127 附释，初印本 123–124 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#A447>) · [正文第 429 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L429) · [Lean 第 352 行](../arguments/Hegel.lean#L352)
+[《法哲学原理》§127 附释，初印本 123–124 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#A447>) · [正文第 521 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L521) · [Lean 第 352 行](../arguments/Hegel.lean#L352)
 
 > daß einem Schuldner Handwerkszeuge
 
@@ -422,7 +422,7 @@ A³/T² 是那个不变量。
 
 ### divided
 
-[《法哲学原理》§§196–199，初印本 198–200 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P198>) · [正文第 469 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L469) · [Lean 第 361 行](../arguments/Hegel.lean#L361)
+[《法哲学原理》§§196–199，初印本 198–200 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P198>) · [正文第 561 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L561) · [Lean 第 361 行](../arguments/Hegel.lean#L361)
 
 > die Abhängigkeit und die Wechselbeziehung
 
@@ -442,7 +442,7 @@ A³/T² 是那个不变量。
 
 ### sentence
 
-[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 479 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L479) · [Lean 第 375 行](../arguments/Hegel.lean#L375)
+[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 571 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L571) · [Lean 第 375 行](../arguments/Hegel.lean#L375)
 
 > ein Tag Gefängnis zuviel oder zuwenig
 
@@ -462,7 +462,7 @@ A³/T² 是那个不变量。
 
 ### relief
 
-[《法哲学原理》§245，TWA 7，390–391](<https://www.hegel-system.de/de/werke/07/07-01.htm#P245>) · [正文第 499 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L499) · [Lean 第 94 行](../arguments/Hegel.lean#L94)
+[《法哲学原理》§245，TWA 7，390–391](<https://www.hegel-system.de/de/werke/07/07-01.htm#P245>) · [正文第 591 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L591) · [Lean 第 94 行](../arguments/Hegel.lean#L94)
 
 > die Menge der Produktionen vermehrt
 
@@ -490,7 +490,7 @@ A³/T² 是那个不变量。
 
 ### boroughs
 
-[《论英国改革法案》1831，TWA 11，84–85 页](<https://www.hegel-system.de/de/werke/11/11-01.htm#A110>) · [正文第 559 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L559) · [Lean 第 387 行](../arguments/Hegel.lean#L387)
+[《论英国改革法案》1831，TWA 11，84–85 页](<https://www.hegel-system.de/de/werke/11/11-01.htm#A110>) · [正文第 651 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L651) · [Lean 第 387 行](../arguments/Hegel.lean#L387)
 
 > auf zwei bis drei Einwohner (und zwar Pächter) herabgekommene Flecken
 

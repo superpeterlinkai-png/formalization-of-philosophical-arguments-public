@@ -122,11 +122,11 @@
 
 **范围**　原例只直接询问原子句。这里另取两题由同一个人答是的情形，同原例具有相同的逐题汇总值，合取的回答却不同。论证限于两人总会作答的情形。
 
-## 句子、一次使用和所说的内容
+## 命题、内涵与求值情形
 
 ### chiara
 
-[〈语义极简主义与非指示语境主义〉页 1、10](<https://johnmacfarlane.net/semantic-minimalism.pdf#page=10>) · [正文第 107 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L107) · [Lean 第 259 行](../arguments/MacFarlane.lean#L259)
+[〈语义极简主义与非指示语境主义〉页 1、10](<https://johnmacfarlane.net/semantic-minimalism.pdf#page=10>) · [正文第 157 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L157) · [Lean 第 259 行](../arguments/MacFarlane.lean#L259)
 
 > even if the same proposition is expressed by both
 
@@ -146,7 +146,7 @@
 
 ### silence
 
-[〈什么是断言？〉作者稿页 12，两条候选撤回规则](<https://johnmacfarlane.net/assertion.pdf#page=12>) · [正文第 119 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L119) · [Lean 第 253 行](../arguments/MacFarlane.lean#L253)
+[〈什么是断言？〉作者稿页 12，两条候选撤回规则](<https://johnmacfarlane.net/assertion.pdf#page=12>) · [正文第 169 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L169) · [Lean 第 253 行](../arguments/MacFarlane.lean#L253)
 
 > retract a previous assertion A only when one knows
 
@@ -166,7 +166,7 @@
 
 ### delay
 
-[《评估敏感性》§5.4，页 108 括注](<https://www.johnmacfarlane.net/reltruth.pdf#page=122>) · [正文第 153 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L153) · [Lean 第 29 行](../arguments/MacFarlane.lean#L29)
+[《评估敏感性》§5.4，页 108 括注](<https://www.johnmacfarlane.net/reltruth.pdf#page=122>) · [正文第 207 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L207) · [Lean 第 29 行](../arguments/MacFarlane.lean#L29)
 
 > before they knew that it was retracted
 
@@ -194,7 +194,7 @@
 
 ### standards
 
-[《评估敏感性》§8.3，页 188–189](<https://www.johnmacfarlane.net/reltruth.pdf#page=202>) · [正文第 195 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L195) · [Lean 第 48 行](../arguments/MacFarlane.lean#L48)
+[《评估敏感性》§8.3，页 188–189](<https://www.johnmacfarlane.net/reltruth.pdf#page=202>) · [正文第 299 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L299) · [Lean 第 48 行](../arguments/MacFarlane.lean#L48)
 
 > the relevant alternatives to be determined by the context of assessment
 
@@ -214,7 +214,7 @@
 
 ### openBranch
 
-[《评估敏感性》§§9.8–9.9，页 226–232](<https://www.johnmacfarlane.net/reltruth.pdf#page=240>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L211) · [Lean 第 69 行](../arguments/MacFarlane.lean#L69)
+[《评估敏感性》§§9.8–9.9，页 226–232](<https://www.johnmacfarlane.net/reltruth.pdf#page=240>) · [正文第 333 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L333) · [Lean 第 69 行](../arguments/MacFarlane.lean#L69)
 
 > worlds that overlap at the context of use and the context of assessment
 
@@ -232,7 +232,7 @@
 
 ### settled
 
-[《评估敏感性》§9.8.3，页 229](<https://www.johnmacfarlane.net/reltruth.pdf#page=243>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L211) · [Lean 第 60 行](../arguments/MacFarlane.lean#L60)
+[《评估敏感性》§9.8.3，页 229](<https://www.johnmacfarlane.net/reltruth.pdf#page=243>) · [正文第 333 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L333) · [Lean 第 60 行](../arguments/MacFarlane.lean#L60)
 
 > a diagonal consequence, but not an absolute consequence
 
@@ -250,7 +250,7 @@
 
 ### anticipation
 
-[〈未来偶然句为何并非全假〉2025，作者稿页 11–13](<https://johnmacfarlane.net/todd.pdf#page=12>) · [正文第 221 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L221) · [Lean 第 81 行](../arguments/MacFarlane.lean#L81)
+[〈未来偶然句为何并非全假〉2025，作者稿页 11–13](<https://johnmacfarlane.net/todd.pdf#page=12>) · [正文第 345 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L345) · [Lean 第 81 行](../arguments/MacFarlane.lean#L81)
 
 > Open Future and Retro-closure
 
@@ -266,11 +266,11 @@
 
 **范围**　用 b 与 p 在每条历史上一致，概括原论证中有关这一件事的预信与应验。文章还要考察全知是否要求这样强的准确性。
 
-## 「也许」所依据的消息
+## 信息状态和直陈条件句
 
 ### japan
 
-[〈答拉夫曼、斯坦利与赖特〉页 2，例 5–6](<https://johnmacfarlane.net/ppr_replies.pdf#page=2>) · [正文第 233 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L233) · [Lean 第 266 行](../arguments/MacFarlane.lean#L266)
+[〈答拉夫曼、斯坦利与赖特〉页 2，例 5–6](<https://johnmacfarlane.net/ppr_replies.pdf#page=2>) · [正文第 389 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L389) · [Lean 第 266 行](../arguments/MacFarlane.lean#L266)
 
 > No, he is just as likely to be in Japan.
 
@@ -290,7 +290,7 @@
 
 ### restrict
 
-[〈如果与应当〉页 29–30，定理 3 证明第二项](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=30>) · [正文第 253 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L253) · [Lean 第 329 行](../arguments/MacFarlane.lean#L329)
+[〈如果与应当〉页 29–30，定理 3 证明第二项](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=30>) · [正文第 409 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L409) · [Lean 第 329 行](../arguments/MacFarlane.lean#L329)
 
 > the antecedent is either world-invariant or information-invariant
 
@@ -308,7 +308,7 @@
 
 ### incomparable
 
-[〈如果与应当〉§4.3 例 31–32](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=24>) · [正文第 253 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L253) · [Lean 第 369 行](../arguments/MacFarlane.lean#L369)
+[〈如果与应当〉§4.3 例 31–32](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=24>) · [正文第 409 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L409) · [Lean 第 369 行](../arguments/MacFarlane.lean#L369)
 
 > all of the maximal contracted information states
 
@@ -326,7 +326,7 @@
 
 ### boston
 
-[《评估敏感性》页 271，例 45](<https://www.johnmacfarlane.net/reltruth.pdf#page=285>) · [正文第 255 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L255) · [Lean 第 397 行](../arguments/MacFarlane.lean#L397)
+[《评估敏感性》页 271，例 45](<https://www.johnmacfarlane.net/reltruth.pdf#page=285>) · [正文第 411 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L411) · [Lean 第 397 行](../arguments/MacFarlane.lean#L397)
 
 > Joe is in Boston but might not be in Boston
 
@@ -344,7 +344,7 @@
 
 ### ceiling
 
-[《评估敏感性》页 270，[if φ]，对照合著稿页 24](<https://www.johnmacfarlane.net/reltruth.pdf#page=284>) · [正文第 257 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L257) · [Lean 第 314 行](../arguments/MacFarlane.lean#L314)
+[《评估敏感性》页 270，[if φ]，对照合著稿页 24](<https://www.johnmacfarlane.net/reltruth.pdf#page=284>) · [正文第 413 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L413) · [Lean 第 314 行](../arguments/MacFarlane.lean#L314)
 
 > a unique maximal subset of i
 
@@ -362,7 +362,7 @@ i 的唯一一个极大子集
 
 ### unchangedWorld
 
-[《评估敏感性》页 270 注 25](<https://www.johnmacfarlane.net/reltruth.pdf#page=284>) · [正文第 259 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L259) · [Lean 第 407 行](../arguments/MacFarlane.lean#L407)
+[《评估敏感性》页 270 注 25](<https://www.johnmacfarlane.net/reltruth.pdf#page=284>) · [正文第 415 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L415) · [Lean 第 407 行](../arguments/MacFarlane.lean#L407)
 
 > accepted, rather than just true, at the shifted information state
 
@@ -380,7 +380,7 @@ i 的唯一一个极大子集
 
 ### boxed
 
-[《评估敏感性》页 270 注 25，比较合著稿页 24](<https://www.johnmacfarlane.net/reltruth.pdf#page=284>) · [正文第 259 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L259) · [Lean 第 301 行](../arguments/MacFarlane.lean#L301)
+[《评估敏感性》页 270 注 25，比较合著稿页 24](<https://www.johnmacfarlane.net/reltruth.pdf#page=284>) · [正文第 415 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L415) · [Lean 第 301 行](../arguments/MacFarlane.lean#L301)
 
 > we no longer need to require that ψ be modalized
 
@@ -398,7 +398,7 @@ i 的唯一一个极大子集
 
 ### shaft
 
-[〈如果与应当〉§4.4 例 33](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=26>) · [正文第 261 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L261) · [Lean 第 356 行](../arguments/MacFarlane.lean#L356)
+[〈如果与应当〉§4.4 例 33](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=26>) · [正文第 417 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L417) · [Lean 第 356 行](../arguments/MacFarlane.lean#L356)
 
 > We ought to block shaft A.
 
@@ -416,7 +416,7 @@ i 的唯一一个极大子集
 
 ### quasi
 
-[科洛德尼、麦克法兰〈如果与应当〉作者稿 §4.5 定理 1](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=27>) · [正文第 263 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L263) · [Lean 第 304 行](../arguments/MacFarlane.lean#L304)
+[科洛德尼、麦克法兰〈如果与应当〉作者稿 §4.5 定理 1](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=27>) · [正文第 419 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L419) · [Lean 第 304 行](../arguments/MacFarlane.lean#L304)
 
 > Theorem 1 MP2 is quasi-valid.
 
@@ -434,7 +434,7 @@ i 的唯一一个极大子集
 
 ### restrictedMP
 
-[〈如果与应当〉§4.5 定理 3](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=29>) · [正文第 263 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L263) · [Lean 第 341 行](../arguments/MacFarlane.lean#L341)
+[〈如果与应当〉§4.5 定理 3](<https://johnmacfarlane.net/ifs-and-oughts.pdf#page=29>) · [正文第 419 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L419) · [Lean 第 341 行](../arguments/MacFarlane.lean#L341)
 
 > Theorem 3 (Restricted modus ponens)
 
@@ -454,7 +454,7 @@ i 的唯一一个极大子集
 
 ### liftPossible
 
-[《评估敏感性》§11.7，页 302–303，E 与 F](<https://www.johnmacfarlane.net/reltruth.pdf#page=317>) · [正文第 279 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L279) · [Lean 第 95 行](../arguments/MacFarlane.lean#L95)
+[《评估敏感性》§11.7，页 302–303，E 与 F](<https://www.johnmacfarlane.net/reltruth.pdf#page=317>) · [正文第 461 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L461) · [Lean 第 95 行](../arguments/MacFarlane.lean#L95)
 
 > the consequents of the conditionals are not informationally sensitive
 
@@ -474,7 +474,7 @@ i 的唯一一个极大子集
 
 ### irreversible
 
-[《评估敏感性》§12.2，页 313–314](<https://www.johnmacfarlane.net/reltruth.pdf#page=327>) · [正文第 291 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L291) · [Lean 第 106 行](../arguments/MacFarlane.lean#L106)
+[《评估敏感性》§12.2，页 313–314](<https://www.johnmacfarlane.net/reltruth.pdf#page=327>) · [正文第 483 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L483) · [Lean 第 106 行](../arguments/MacFarlane.lean#L106)
 
 > The computer would simply delete records
 
@@ -494,7 +494,7 @@ i 的唯一一个极大子集
 
 ### familyBet
 
-[〈信念有什么用？〉§2，Family shame](<https://johnmacfarlane.net/belief.pdf#page=7>) · [正文第 299 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L299) · [Lean 第 180 行](../arguments/MacFarlane.lean#L180)
+[〈信念有什么用？〉§2，Family shame](<https://johnmacfarlane.net/belief.pdf#page=7>) · [正文第 493 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L493) · [Lean 第 180 行](../arguments/MacFarlane.lean#L180)
 
 > your credence, while high, is not above 0.99
 
@@ -512,7 +512,7 @@ i 的唯一一个极大子集
 
 ### startingPoints
 
-[〈博戈西安、贝拉明与贝叶斯〉页 9–10](<https://johnmacfarlane.net/boghossian.pdf#page=9>) · [正文第 307 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L307) · [Lean 第 274 行](../arguments/MacFarlane.lean#L274)
+[〈博戈西安、贝拉明与贝叶斯〉页 9–10](<https://johnmacfarlane.net/boghossian.pdf#page=9>) · [正文第 501 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L501) · [Lean 第 274 行](../arguments/MacFarlane.lean#L274)
 
 > Bellarmine is no less justified, given his starting points
 
@@ -532,7 +532,7 @@ i 的唯一一个极大子集
 
 ### richard
 
-[《词与计划》§3.2 页 66，式 (16) 下两条，参页 193](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=78>) · [正文第 331 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L331) · [Lean 第 119 行](../arguments/MacFarlane.lean#L119)
+[《词与计划》§3.2 页 66，式 (16) 下两条，参页 193](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=78>) · [正文第 525 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L525) · [Lean 第 119 行](../arguments/MacFarlane.lean#L119)
 
 > set the threshold for tall at exactly 189 cm
 
@@ -558,7 +558,7 @@ i 的唯一一个极大子集
 
 ### mixed
 
-[《词与计划》§3.2 页 67，第三种共同背景](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=79>) · [正文第 333 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L333) · [Lean 第 128 行](../arguments/MacFarlane.lean#L128)
+[《词与计划》§3.2 页 67，第三种共同背景](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=79>) · [正文第 527 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L527) · [Lean 第 128 行](../arguments/MacFarlane.lean#L128)
 
 > a conditional commitment that ties together plans and factual beliefs
 
@@ -578,7 +578,7 @@ i 的唯一一个极大子集
 
 ### sorites
 
-[《词与计划》§3.4 页 72–73，式 (23)–(26)](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=84>) · [正文第 347 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L347) · [Lean 第 142 行](../arguments/MacFarlane.lean#L142)
+[《词与计划》§3.4 页 72–73，式 (23)–(26)](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=84>) · [正文第 541 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L541) · [Lean 第 142 行](../arguments/MacFarlane.lean#L142)
 
 > There is an 𝑛 such that people whose net worth is 𝑛 dollars are rich
 
@@ -598,7 +598,7 @@ i 的唯一一个极大子集
 
 ### pay
 
-[《词与计划》页 157–158，含 rich and happy 的例 24](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=170>) · [正文第 365 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L365) · [Lean 第 431 行](../arguments/MacFarlane.lean#L431)
+[《词与计划》页 157–158，含 rich and happy 的例 24](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=170>) · [正文第 559 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L559) · [Lean 第 431 行](../arguments/MacFarlane.lean#L431)
 
 > Fred is happy and makes $400,000 a year
 
@@ -616,7 +616,7 @@ i 的唯一一个极大子集
 
 ### linked
 
-[《词与计划》页 157，含 rich and happy 的例 24 前后](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=169>) · [正文第 365 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L365) · [Lean 第 438 行](../arguments/MacFarlane.lean#L438)
+[《词与计划》页 157，含 rich and happy 的例 24 前后](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=169>) · [正文第 559 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L559) · [Lean 第 438 行](../arguments/MacFarlane.lean#L438)
 
 > Fred certainly isn’t one of the rich and happy people.
 
@@ -636,7 +636,7 @@ i 的唯一一个极大子集
 
 ### menu
 
-[《词与计划》页 178–180，三种菜，参页 176–177 式 6.1 至 6.3](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=191>) · [正文第 371 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L371) · [Lean 第 463 行](../arguments/MacFarlane.lean#L463)
+[《词与计划》页 178–180，三种菜，参页 176–177 式 6.1 至 6.3](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=191>) · [正文第 565 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L565) · [Lean 第 463 行](../arguments/MacFarlane.lean#L463)
 
 > Pr(“meat”) = (0.06/3) + (0.84/3) + (0/3)
 
@@ -654,7 +654,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### normalize
 
-[《词与计划》页 177，式 6.2 下方，参页 179 三个分母](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=189>) · [正文第 373 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L373) · [Lean 第 452 行](../arguments/MacFarlane.lean#L452)
+[《词与计划》页 177，式 6.2 下方，参页 179 三个分母](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=189>) · [正文第 567 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L567) · [Lean 第 452 行](../arguments/MacFarlane.lean#L452)
 
 > derive new probabilities for states of affairs by exploiting Bayes’ theorem
 
@@ -672,7 +672,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### marginals
 
-[《词与计划》页 189 注 12](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=201>) · [正文第 377 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L377) · [Lean 第 476 行](../arguments/MacFarlane.lean#L476)
+[《词与计划》页 189 注 12](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=201>) · [正文第 571 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L571) · [Lean 第 476 行](../arguments/MacFarlane.lean#L476)
 
 > they will not be independent after an assertion has been made
 
@@ -690,7 +690,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### repeatAssertion
 
-[《词与计划》§6.7 页 193](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=205>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L379) · [Lean 第 153 行](../arguments/MacFarlane.lean#L153)
+[《词与计划》§6.7 页 193](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=205>) · [正文第 573 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L573) · [Lean 第 153 行](../arguments/MacFarlane.lean#L153)
 
 > Asserting “Bill is tall” twice in a row
 
@@ -708,7 +708,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### bill
 
-[《词与计划》§6.7 页 195–196，(10)、(11) 及图 6.6 后](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=207>) · [正文第 381 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L381) · [Lean 第 159 行](../arguments/MacFarlane.lean#L159)
+[《词与计划》§6.7 页 195–196，(10)、(11) 及图 6.6 后](<https://johnmacfarlane.net/MacFarlane_Word_and_Plan.pdf#page=207>) · [正文第 575 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L575) · [Lean 第 159 行](../arguments/MacFarlane.lean#L159)
 
 > Bill is at least 185 cm tall.
 
@@ -728,7 +728,7 @@ let b : Nat := 3^4+6^4+2^4; let c : Nat := 3^4+0^4+2^4; let u := 3^4*c; let v :=
 
 ### turning
 
-[〈亚里士多德论辨认的定义〉页 376，参页 378 和 381](<https://johnmacfarlane.net/anagnorisis-offprint.pdf#page=10>) · [正文第 393 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L393) · [Lean 第 419 行](../arguments/MacFarlane.lean#L419)
+[〈亚里士多德论辨认的定义〉页 376，参页 378 和 381](<https://johnmacfarlane.net/anagnorisis-offprint.pdf#page=10>) · [正文第 587 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/MacFarlane.md?plain=1#L587) · [Lean 第 419 行](../arguments/MacFarlane.lean#L419)
 
 > the change of fortune will be both a reversal and a recognition
 

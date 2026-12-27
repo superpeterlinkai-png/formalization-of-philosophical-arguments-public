@@ -12,8 +12,8 @@ namespace PhilosophyLean.RevisitHegel
 section Recognition
 
 /- 《精神现象学》GW 9, 109–110、113。每一方都看见另一方做同样的事。
-C13 的 Mutual 记两项行动，C14 记谁在行动。若再问行动者能看出什么，
-需要给出各自所见。这里以能否排除对方并未回应的场合作为最低检验。
+C13 的 Mutual 记两项行动，C14 记谁在行动。第 182 段还说每方都看见对方的行动。
+这里以能否排除对方并未回应的场合表示「看见回应」的一个条件。
 尚须解释各方的行动如何彼此制约，特别是主人对自己与对他人的不同做法。 -/
 variable {A W O : Type}
 
@@ -48,28 +48,19 @@ end Recognition
 
 section Syllogisms
 
-/- 《哲学全书》§574 的逻辑已在具体内容中得到证实。§§575–577 三处中项各有作用。
-C16–C18 把每一项带回原位，因而须有双射。这里另试一项较弱的解释。
-让同一规定通过多种自然形态得到表现。每项都有位置，沿着一组三项可从任一处
-回到自身。仅有这项要求时，能否用单值函数列出所有这样的中介？ -/
-variable {U K : Type}
+/- 1817 年初版 §477（第 287–288 页）。页末的 jenen 指精神。
+接下文「使之为前提」，先说精神在推论中的位置。下一句改就精神自身来
+说，称之为已经回到自身的总体。1830 年版 §577 对这一位置另有展开。 -/
 
-/-- u 表示所考察的规定，k 表示在自然中的呈现差别。
-任意两种不同的呈现已经足以使单值函数遗漏一种。 -/
-theorem severalPresentations (u : U) {k j : K} (two : k ≠ j) :
-    ∃ mediates : U → U × K → U → Prop,
-      (∀ l, ∃ n s, mediates l n s) ∧
-      (∀ n, ∃ s l, mediates l n s) ∧
-      (∀ s, ∃ l n, mediates l n s) ∧
-      (∀ l n s, mediates l n s → l = n.1 ∧ n.1 = s) ∧
-      ¬ ∃ f : U → U × K, ∀ l n s, mediates l n s → f l = n := by
-  refine ⟨fun l n s => l = n.1 ∧ n.1 = s,
-    fun l => ⟨(l,k), l, rfl, rfl⟩, fun n => ⟨n.1, n.1, rfl, rfl⟩,
-    fun s => ⟨s, (s,k), rfl, rfl⟩, fun _ _ _ h => h, ?_⟩
-  rintro ⟨f, covers⟩
-  have first := covers u (u,k) u ⟨rfl,rfl⟩
-  have other := covers u (u,j) u ⟨rfl,rfl⟩
-  exact two (congrArg Prod.snd (first.symm.trans other))
+/-- premise 指精神在此推论中的位置。merelyPresupposed 指就精神本身
+仍只是一项预设。两处限定分别取自第 287 页末到第 288 页的两句。 -/
+theorem spiritAsPresupposition {T : Type} (premise returnedTotality
+    merelyPresupposed : T → Prop) (spirit : T)
+    (place : premise spirit) (status : returnedTotality spirit)
+    (returned : ∀ t, returnedTotality t → ¬merelyPresupposed t) :
+    ∃ s, premise s ∧ returnedTotality s ∧ ¬merelyPresupposed s :=
+  ⟨spirit,place,status,returned spirit status⟩
+
 end Syllogisms
 
 section Subsistence

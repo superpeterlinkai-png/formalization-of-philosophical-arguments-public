@@ -18,6 +18,12 @@
 
 第 452 段先说亲属使死者免受毁坏，随即改说由亲属接手形体不可免的毁坏。第 468–471 段写行动履行一项法，又唤起受侵犯的另一项法，行动者有时在事后才认出自己做了什么。宗教章重读悲剧，证明回用精神章关于两项法的推演。第 793 段从宽恕中读出对象的几项规定。要在这种自我活动中认出宗教所表象的内容，另须第 797 段的说明。
 
+## 黑格尔《哲学科学全书》
+
+[第 14–18 节](notes/entries/05-Enz.md#0937)从真理的具体性说到各门科学的关系和思维在开头所取的立场。这个起初显为直接的立场在科学内成为最后的结果。C16 把第 574 节接回到第 17 节。C17 [第 1098 条](notes/entries/05-Enz.md#1098)在第 189 节列出每格用到的两个前提各由哪一格中介。C18 则从第 577 节明指的两种显现回读前两次推论。原来为三条证明设定的逐点复原条件和函数已经撤去。
+
+[自然哲学](notes/entries/05-Enz.md#1056)用第 246 节附释分辨哲学以经验物理学为条件、在论述中指明现象和给出概念联系的几种意思。[第 552 节附释](notes/entries/05-Enz.md#1136)先说宗教从伦理生活中出现，继而又说宗教是实体性伦理生活的根据。第 1137 条接着说明，执行者的良心和法律发生冲突，怎样影响法律的施行。
+
 ## 黑格尔《法哲学原理》
 
 [第 57 节附释](notes/Hegel-editions.md#57-附释所引的两处承认论述)把承认的斗争指回《精神现象学》和《哲学全书》。校记并列初印本所见的节号和按内容校读的节号，又查了第 71 节契约段的回指，以及第 135 节末「应当」的两处出处。
@@ -114,7 +120,11 @@
 
 [《形式逻辑与先验逻辑》](systems/Husserl.md)第 85 页列出三问。旧式把确定性归结为只剩一个容许的解释。现取胡塞尔列出的第二问，在明列的充分条件下考察借虚概念推出的结论如何回到原系统。《几何学的起源》第 375–377 页讨论怎样重新取得明见。有关例证现在保留同样的推导规则，让读者看出书面前提虽保存下来，能重新取得明见的起点却可能不齐。
 
-## 麦克法兰《评估敏感性》第五、六章
+## 麦克法兰《评估敏感性》
+
+[第一章](notes/entries/12-MacFarlane.md#3544)从亲尝所得的味觉知识说起。例 15 里萨尔和萨姆都说葡萄干可口，这与他们各自认定对方喜欢葡萄干有别。第 3552 条把例 31 两个下标同前一页所引吉奇的文字对读。原书关于撤回的系统说明到第五章才出现。
+
+[第十章的雨例](notes/entries/12-MacFarlane.md#3708)用 every 解释同页公式中的 some。第 266 页注 20 的推导和例 34、35 的判断支持存在量词。[第十一章](notes/entries/12-MacFarlane.md#3716)的三只橡皮鸭各自有百分之一的渗漏风险。算出至少百分之九十七的下界是这里补做的一步，书中只说概率极高。
 
 [第 109 页](https://www.johnmacfarlane.net/reltruth.pdf#page=123)说的是发言人仍认为先前所说的是真的。原式把内容为真与撤回各记一项。现在写出原信念仍在时，撤回怎样解除了由那次发言而来的答辩义务。第 110 页先谈来吃午饭的消息，继而试论拒斥他人的言语行为。本书采用的撤回规则见第 108 页。
 
@@ -343,6 +353,213 @@
 | 0931 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少服役的约束](notes/entries/04-PhG.md#0931) | [`fear_alone_is_formal`](PhilosophyLean/HegelSpiritRight.lean#L3786) |
 | 0932 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少赋形时的恐惧](notes/entries/04-PhG.md#0932) | [`fear_without_formation`](PhilosophyLean/HegelSpiritRight.lean#L3790) |
 | 0933 | 《精神现象学》IV B, ¶¶212–213, GW 9, 123–124 | [同一个别形象既寄托希望又阻隔实现](notes/entries/04-PhG.md#0933) | [`hopeAndDistanceInOneShape`](PhilosophyLean/HegelSpiritRight.lean#L4880) |
+| 0934 | 《哲学全书》Preface to the second edition, GW 20, 11–12 | [神的实体性统一中恶已被排除](notes/entries/05-Enz.md#0934) | [`evilOnlyInDivision`](PhilosophyLean/HegelLogicSystem.lean#L1622) |
+| 0936 | 《哲学全书》§10, GW 20, 50–51 | [认识力的考察本身已经是认识](notes/entries/05-Enz.md#0936) | [`examiningCognitionIsKnowing`](PhilosophyLean/HegelLogicSystem.lean#L1638) |
+| 0937 | 《哲学全书》§14, GW 20, 56 | [具体的真理展开并统摄自身的差别](notes/entries/05-Enz.md#0937) | [`determinationsOfTheConcrete`](PhilosophyLean/HegelLogicSystem.lean#L701) |
+| 0938 | 《哲学全书》§§14–15, GW 20, 56 | [哲学的每一部分自成整体，又奠定更广的领域](notes/entries/05-Enz.md#0938) | [`theCircleOfCircles`](PhilosophyLean/HegelLogicSystem.lean#L1650) |
+| 0939 | 《哲学全书》§§17–18, GW 20, 59–60 | [开头列出的三分须从理念的完整展示来理解](notes/entries/05-Enz.md#0939) | [`theDivisionAsAnticipated`](PhilosophyLean/HegelLogicSystem.lean#L1666) |
+| 0940 | 《哲学全书》§20, GW 20, 62–65 | [表象把上帝的诸规定用一个「也」字连起来](notes/entries/05-Enz.md#0940) | [`connectedByTheBareAlso`](PhilosophyLean/HegelLogicSystem.lean#L1849) |
+| 0941 | 《哲学全书》§20, GW 20, 62–65 | [说「我」时意指的这个我和每个人都说的我](notes/entries/05-Enz.md#0941) | [`theUniversalityOfSayingI`](PhilosophyLean/HegelLogicSystem.lean#L1863) |
+| 0942 | 《哲学全书》§§21–22, GW 20, 65–66 | [反思改变内容在感觉、直观和表象中原有的方式](notes/entries/05-Enz.md#0942) | [`reflectionChangesTheInitialForm`](PhilosophyLean/HegelLogicSystem.lean#L1876) |
+| 0943 | 《哲学全书》§§21–24, GW 20, 65–68 | [反思所显的真实本性也是我的思维活动的产物](notes/entries/05-Enz.md#0943) | [`myThinkingAndTheNatureOfTheThing`](PhilosophyLean/HegelLogicSystem.lean#L1892) |
+| 0944 | 《哲学全书》§25, GW 20, 68–69 | [思想囿于有限规定时真理不能进入思维](notes/entries/05-Enz.md#0944) | [`thoughtConfinedToFiniteDeterminations`](PhilosophyLean/HegelLogicSystem.lean#L1909) |
+| 0945 | 《哲学全书》§§28–29, GW 20, 70–71 | [有限谓词已经说不尽表象的丰富内容](notes/entries/05-Enz.md#0945) | [`theLimitedContentOfAPredicate`](PhilosophyLean/HegelLogicSystem.lean#L712) |
+| 0946 | 《哲学全书》§§20, 29, GW 20, 62–65, 71 | [列举许多神名仍沿用同一个主词来连结诸规定](notes/entries/05-Enz.md#0946) | [`manyNamesOfTheSameSubject`](PhilosophyLean/HegelLogicSystem.lean#L1923) |
+| 0947 | 《哲学全书》§§30–31, GW 20, 71–72 | [拿表象作尺度时主词的内容尚待谓词规定](notes/entries/05-Enz.md#0947) | [`theSubjectDeterminedByItsPredicate`](PhilosophyLean/HegelLogicSystem.lean#L1937) |
+| 0948 | 《哲学全书》§36, GW 20, 74 | [把有限属性无限提高到只剩下一个名字](notes/entries/05-Enz.md#0948) | [`divineAttributesRaisedBeyondDetermination`](PhilosophyLean/HegelLogicSystem.lean#L1949) |
+| 0949 | 《哲学全书》§§38–39, GW 20, 75–77 | [许多相同知觉与经验的普遍性和必然性](notes/entries/05-Enz.md#0949) | [`repeatedPerceptionsAndNecessity`](PhilosophyLean/HegelLogicSystem.lean#L725) |
+| 0950 | 《哲学全书》§39, GW 20, 76–77 | [以知觉为真理根据时，规律的普遍性成为习惯](notes/entries/05-Enz.md#0950) | [`lawsReducedToHabit`](PhilosophyLean/HegelLogicSystem.lean#L1963) |
+| 0951 | 《哲学全书》§§39–41, GW 20, 76–79 | [经验中的普遍和必然关系归于思维的自发性](notes/entries/05-Enz.md#0951) | [`spontaneityAndTheFormOfExperience`](PhilosophyLean/HegelLogicSystem.lean#L1996) |
+| 0952 | 《哲学全书》§42, GW 20, 79–80 | [自我把感性杂多联结在一个意识之内](notes/entries/05-Enz.md#0952) | [`formsOfOriginalCombination`](PhilosophyLean/HegelLogicSystem.lean#L1981) |
+| 0953 | 《哲学全书》§42, GW 20, 79–80 | [从现成判断形式取得的范畴与思维规定的必然性](notes/entries/05-Enz.md#0953) | [`categoriesAndTheGivenFormsOfJudgment`](PhilosophyLean/HegelLogicSystem.lean#L2011) |
+| 0954 | 《哲学全书》§§43–44, GW 20, 80–81 | [知觉经范畴成为经验，范畴的运用又有赖于所给材料](notes/entries/05-Enz.md#0954) | [`theLimitOfTheUseOfCategories`](PhilosophyLean/HegelLogicSystem.lean#L739) |
+| 0955 | 《哲学全书》§§44–46, GW 20, 80–82 | [空的彼岸本身是思维抽象的产物](notes/entries/05-Enz.md#0955) | [`theBeyondAsAProductOfAbstraction`](PhilosophyLean/HegelLogicSystem.lean#L2026) |
+| 0956 | 《哲学全书》§47, GW 20, 82–84 | [从自我的同一到灵魂的同一，经验规定与思维规定的差别](notes/entries/05-Enz.md#0956) | [`theChangeOfDeterminationsInPsychologyAndExperience`](PhilosophyLean/HegelLogicSystem.lean#L2044) |
+| 0957 | 《哲学全书》§§46, 48, GW 20, 82, 84–85 | [把二律背反归到范畴的运用上](notes/entries/05-Enz.md#0957) | [`reasonAndNecessaryAntinomy`](PhilosophyLean/HegelLogicSystem.lean#L2060) |
+| 0958 | 《哲学全书》§§49–50, GW 20, 86–89 | [从世界上升到神时中介本身的扬弃](notes/entries/05-Enz.md#0958) | [`theMediationOfTheAscent`](PhilosophyLean/HegelLogicSystem.lean#L2072) |
+| 0959 | 《哲学全书》§51, GW 20, 90–92 | [概念中的直接自我关系与最贫乏的规定「有」](notes/entries/05-Enz.md#0959) | [`theConceptAndThePoorestDetermination`](PhilosophyLean/HegelLogicSystem.lean#L2087) |
+| 0960 | 《哲学全书》§§53–54, GW 20, 92–93 | [实践理性要求善在世界中有实存](notes/entries/05-Enz.md#0960) | [`practicalReasonDemandsTheGoodInTheWorld`](PhilosophyLean/HegelLogicSystem.lean#L2134) |
+| 0961 | 《哲学全书》§§55–56, GW 20, 93–95 | [直观的知性中普遍者自己规定特殊者](notes/entries/05-Enz.md#0961) | [`theParticularInAnIntuitiveUnderstanding`](PhilosophyLean/HegelLogicSystem.lean#L2148) |
+| 0962 | 《哲学全书》§56, GW 20, 94–95 | [天才所产生的表象使人思想](notes/entries/05-Enz.md#0962) | [`theGeniusAndTheAestheticIdea`](PhilosophyLean/HegelLogicSystem.lean#L2163) |
+| 0963 | 《哲学全书》§§57–58, GW 20, 95 | [生命体的各个肢体相互作为手段和目的](notes/entries/05-Enz.md#0963) | [`theMembersOfALivingWhole`](PhilosophyLean/HegelLogicSystem.lean#L2178) |
+| 0964 | 《哲学全书》§§54, 59, GW 20, 93, 96 | [设定终极目的的力量也在世界中实现这个目的](notes/entries/05-Enz.md#0964) | [`thePowerThatSetsAndRealizesTheEnd`](PhilosophyLean/HegelLogicSystem.lean#L2194) |
+| 0965 | 《哲学全书》§60, GW 20, 96–99 | [黑格尔所引康德对终极目的之用途的限定](notes/entries/05-Enz.md#0965) | [`thePracticalUseOfFinalEnd`](PhilosophyLean/HegelLogicSystem.lean#L2208) |
+| 0966 | 《哲学全书》§§59–60, GW 20, 96–99 | [终极目的限为我们的善时，和谐的内容也随之受限](notes/entries/05-Enz.md#0966) | [`conformityToOurMorality`](PhilosophyLean/HegelLogicSystem.lean#L2220) |
+| 0967 | 《哲学全书》§60, GW 20, 96–99 | [只当作应然和信念的和谐](notes/entries/05-Enz.md#0967) | [`theHarmonyAsAnOught`](PhilosophyLean/HegelLogicSystem.lean#L2287) |
+| 0968 | 《哲学全书》§60, GW 20, 96–99 | [把理念的实现移到将来](notes/entries/05-Enz.md#0968) | [`postponingTheHarmony`](PhilosophyLean/HegelLogicSystem.lean#L2233) |
+| 0969 | 《哲学全书》§60, GW 20, 96–99 | [痛感中同一主体的生命感与否定它的个别规定](notes/entries/05-Enz.md#0969) | [`painInTheLivingSubject`](PhilosophyLean/HegelLogicSystem.lean#L2271) |
+| 0970 | 《哲学全书》§60, GW 20, 96–99 | [认识到界限时完整者的理念已经在意识中](notes/entries/05-Enz.md#0970) | [`knowingALimitationAsSuch`](PhilosophyLean/HegelLogicSystem.lean#L2246) |
+| 0971 | 《哲学全书》§60, GW 20, 96–99 | [理性的独立性与抽象的内在性](notes/entries/05-Enz.md#0971) | [`theIndependenceOfReason`](PhilosophyLean/HegelLogicSystem.lean#L2260) |
+| 0972 | 《哲学全书》§§61–62, GW 20, 100–102 | [每一个条件本身又是有条件者](notes/entries/05-Enz.md#0972) | [`conditionedConditions`](PhilosophyLean/HegelLogicSystem.lean#L2959) |
+| 0973 | 《哲学全书》§§62–63, GW 20, 100–103 | [把理性称为信仰时已经称它为一种知](notes/entries/05-Enz.md#0973) | [`faithAsImmediateKnowledge`](PhilosophyLean/HegelLogicSystem.lean#L2972) |
+| 0974 | 《哲学全书》§66, GW 20, 107–108 | [数学家眼前已有的解答从复杂分析而来](notes/entries/05-Enz.md#0974) | [`theMathematiciansReadySolution`](PhilosophyLean/HegelLogicSystem.lean#L2986) |
+| 0975 | 《哲学全书》§§67–68, GW 20, 108–110 | [宗教和伦理内容成为自觉的知须有教育](notes/entries/05-Enz.md#0975) | [`educationAndImmediateConviction`](PhilosophyLean/HegelLogicSystem.lean#L3003) |
+| 0976 | 《哲学全书》§§64, 69–70, GW 20, 104–106, 110–111 | [理念由存在而为真，存在由理念而为真](notes/entries/05-Enz.md#0976) | [`theIdeaAndBeingThroughOneAnother`](PhilosophyLean/HegelLogicSystem.lean#L3016) |
+| 0977 | 《哲学全书》§71, GW 20, 111–113 | [众人同意与内容的必然性](notes/entries/05-Enz.md#0977) | [`consensusAndNecessity`](PhilosophyLean/HegelLogicSystem.lean#L3028) |
+| 0978 | 《哲学全书》§§73–74, GW 20, 113–114 | [从只知神存在到把神知道为精神](notes/entries/05-Enz.md#0978) | [`knowingGodAsSpirit`](PhilosophyLean/HegelLogicSystem.lean#L3040) |
+| 0979 | 《哲学全书》§§74–75, GW 20, 114–115 | [自身中介也是对自身的直接关系](notes/entries/05-Enz.md#0979) | [`mediationThatSublatesItself`](PhilosophyLean/HegelLogicSystem.lean#L3053) |
+| 0980 | 《哲学全书》§76, GW 20, 115–116 | [外在事物的实存可以同它的概念分开](notes/entries/05-Enz.md#0980) | [`theContingentExistenceOfExternalThings`](PhilosophyLean/HegelLogicSystem.lean#L3369) |
+| 0981 | 《哲学全书》§§76–77, GW 20, 115–117 | [笛卡尔的开端与直接知识所定的界限](notes/entries/05-Enz.md#0981) | [`fromImmediateBeginningToFurtherKnowledge`](PhilosophyLean/HegelLogicSystem.lean#L3383) |
+| 0982 | 《哲学全书》§77, GW 20, 116–117 | [只承认一种认识方法时，排除这种方法的后果](notes/entries/05-Enz.md#0982) | [`theOnlyMethodKnown`](PhilosophyLean/HegelLogicSystem.lean#L3398) |
+| 0983 | 《哲学全书》§§65, 78, GW 20, 106–107, 117–118 | [进入科学时搁下直接性同中介相斥这一预设](notes/entries/05-Enz.md#0983) | [`settingAsideThePresupposedOpposition`](PhilosophyLean/HegelLogicSystem.lean#L3411) |
+| 0984 | 《哲学全书》§§65–66, GW 20, 106–108 | [直接的知本身是有中介的知的结果](notes/entries/05-Enz.md#0984) | [`immediacyAsTheResultOfMediation`](PhilosophyLean/HegelLogicSystem.lean#L752) |
+| 0985 | 《哲学全书》§§79–83, GW 20, 118–120 | [逻辑的三面见于每个概念，分部则依思想自身的规定](notes/entries/05-Enz.md#0985) | [`theMomentsAcrossTheDivisions`](PhilosophyLean/HegelLogicSystem.lean#L3448) |
+| 0986 | 《哲学全书》§§80–81, GW 20, 118–119 | [有限规定自身的片面性显为它的否定](notes/entries/05-Enz.md#0986) | [`theLimitAsTheDeterminationsOwnNegation`](PhilosophyLean/HegelLogicSystem.lean#L3436) |
+| 0987 | 《哲学全书》§§81–82, GW 20, 119–120 | [辩证的结果含有被它否定的规定](notes/entries/05-Enz.md#0987) | [`whatRemainsInDeterminateNegation`](PhilosophyLean/HegelLogicSystem.lean#L3462) |
+| 0988 | 《哲学全书》§§81, 84, GW 20, 119, 121 | [在有的领域，进一步规定采取过渡到他者的形式](notes/entries/05-Enz.md#0988) | [`theFormOfFurtherDeterminationInBeing`](PhilosophyLean/HegelLogicSystem.lean#L4312) |
+| 0989 | 《哲学全书》§84, GW 20, 121 | [概念的展开也就是有的深入](notes/entries/05-Enz.md#0989) | [`oneAdvanceDevelopsTheConceptAndDeepensBeing`](PhilosophyLean/HegelLogicSystem.lean#L4323) |
+| 0990 | 《哲学全书》§85, GW 20, 121–122 | [一个领域中首项的单纯性与第三项的返回](notes/entries/05-Enz.md#0990) | [`theReturnToSimpleSelfRelation`](PhilosophyLean/HegelLogicSystem.lean#L4337) |
+| 0991 | 《哲学全书》§86, GW 20, 122–123 | [「我等于我」作为有中介的形式已含一个在先者](notes/entries/05-Enz.md#0991) | [`whyMediatedFormsPresupposeABeginning`](PhilosophyLean/HegelLogicSystem.lean#L4366) |
+| 0992 | 《哲学全书》§§86–87, GW 20, 122–124 | [借持存者或质料来固定有便已添入规定](notes/entries/05-Enz.md#0992) | [`fixingBeingChangesTheBeginning`](PhilosophyLean/HegelLogicSystem.lean#L4382) |
+| 0993 | 《哲学全书》§§87–88, GW 20, 123–125 | [有和无的差别还没有获得规定](notes/entries/05-Enz.md#0993) | [`anUnexpressedDifferenceAtTheBeginning`](PhilosophyLean/HegelLogicSystem.lean#L4413) |
+| 0994 | 《哲学全书》§88, GW 20, 125–126 | [说到房屋的有无，已带入同别的存在和目的的联系](notes/entries/05-Enz.md#0994) | [`thePresupposedEndsOfAConcreteContent`](PhilosophyLean/HegelLogicSystem.lean#L4428) |
+| 0995 | 《哲学全书》§§87–88, GW 20, 123, 125–126 | [有无统一的分析从已含的规定说起](notes/entries/05-Enz.md#0995) | [`puttingWhatTheConceptContains`](PhilosophyLean/HegelLogicSystem.lean#L5567) |
+| 0996 | 《哲学全书》§88, GW 20, 126–127 | [变易的表象已经把有和无放在一起](notes/entries/05-Enz.md#0996) | [`beingAndNothingInTheRepresentationOfBecoming`](PhilosophyLean/HegelLogicSystem.lean#L5580) |
+| 0997 | 《哲学全书》§88, GW 20, 127 | [事情在开端中尚未是它自己，已有它的有在其中](notes/entries/05-Enz.md#0997) | [`beginningAlreadyContainsBeing`](PhilosophyLean/HegelLogicSystem.lean#L5595) |
+| 0998 | 《哲学全书》§88, GW 20, 127–128 | [「变易」把统一中的差别也说了出来](notes/entries/05-Enz.md#0998) | [`theExpressionBecoming`](PhilosophyLean/HegelLogicSystem.lean#L5608) |
+| 0999 | 《哲学全书》§88, GW 20, 128 | [「仅从某物生成」与「从某物只生成某物」的方向](notes/entries/05-Enz.md#0999) | [`theTwoDirectionsExcludedByPersistence`](PhilosophyLean/HegelLogicSystem.lean#L5621) |
+| 1000 | 《哲学全书》§§82, 88–89, GW 20, 120, 124, 128–129 | [有与无的直接对立消逝，两者在定在中成为环节](notes/entries/05-Enz.md#1000) | [`whatBecomingLeavesInDeterminateBeing`](PhilosophyLean/HegelLogicSystem.lean#L5637) |
+| 1001 | 《哲学全书》§§89–90, GW 20, 128–130 | [定在中的直接规定性就是质](notes/entries/05-Enz.md#1001) | [`theQualityOfDeterminateBeing`](PhilosophyLean/HegelLogicSystem.lean#L766) |
+| 1002 | 《哲学全书》§§90–92, GW 20, 129–130 | [质中所含的否定在定在中成为他在](notes/entries/05-Enz.md#1002) | [`othernessBelongsToTheQuality`](PhilosophyLean/HegelLogicSystem.lean#L5650) |
+| 1003 | 《哲学全书》§§92–93, GW 20, 130 | [某物由自己的质而有限，也由自己的质而可变](notes/entries/05-Enz.md#1003) | [`finitudeAndChangeBelongToSomething`](PhilosophyLean/HegelLogicSystem.lean#L5665) |
+| 1005 | 《哲学全书》§§93–95, GW 20, 130–133 | [某物对自己的他者也已是他者](notes/entries/05-Enz.md#1005) | [`otherToOneAnotherInThePassage`](PhilosophyLean/HegelLogicSystem.lean#L5699) |
+| 1006 | 《哲学全书》§95, GW 20, 131–133 | [同有限者并列的无限者以有限者为界](notes/entries/05-Enz.md#1006) | [`theInfiniteBesideTheFiniteIsLimited`](PhilosophyLean/HegelLogicSystem.lean#L5712) |
+| 1007 | 《哲学全书》§95, GW 20, 131–133 | [真无限保存自身，被扬弃的是有限者](notes/entries/05-Enz.md#1007) | [`whatIsSublatedInTrueInfinity`](PhilosophyLean/HegelLogicSystem.lean#L5726) |
+| 1008 | 《哲学全书》§§96–97, GW 20, 133–134 | [一从自身区别出来，排斥便设定多一](notes/entries/05-Enz.md#1008) | [`repulsionPositsManyOnes`](PhilosophyLean/HegelLogicSystem.lean#L5744) |
+| 1009 | 《哲学全书》§§97–98, GW 20, 134–135 | [排斥已经使一同别的一相关](notes/entries/05-Enz.md#1009) | [`attractionWithinRepulsion`](PhilosophyLean/HegelLogicSystem.lean#L5757) |
+| 1010 | 《哲学全书》§§98–99, GW 20, 134–136 | [房屋的广狭和红色的强度可以改变](notes/entries/05-Enz.md#1010) | [`quantityLeavesTheQualityIntact`](PhilosophyLean/HegelLogicSystem.lean#L5770) |
+| 1011 | 《哲学全书》§100, GW 20, 136 | [连续是多的连续，分立的诸一又有共同的单位](notes/entries/05-Enz.md#1011) | [`continuityAndDiscretenessOfTheSameWhole`](PhilosophyLean/HegelLogicSystem.lean#L5796) |
+| 1012 | 《哲学全书》§100, GW 20, 136 | [把空间和时间只按连续或只按分立来取](notes/entries/05-Enz.md#1012) | [`theOneSidedDivisionOfSpaceAndTime`](PhilosophyLean/HegelLogicSystem.lean#L780) |
+| 1015 | 《哲学全书》§102, GW 20, 137–138 | [计数、交换乘数与因数、数目和单位相等时的平方](notes/entries/05-Enz.md#1015) | [`countingTheUnitAndTheNumberOfUnits`](PhilosophyLean/HegelLogicSystem.lean#L5838) |
+| 1016 | 《哲学全书》§102, GW 20, 137–138 | [按相同的规定分解数](notes/entries/05-Enz.md#1016) | [`resolvingByTheSameDeterminations`](PhilosophyLean/HegelLogicSystem.lean#L5849) |
+| 1017 | 《哲学全书》§§100, 103, GW 20, 136, 139 | [广延和强度都说到定量的界限](notes/entries/05-Enz.md#1017) | [`theWholeQuantumAndItsLimit`](PhilosophyLean/HegelLogicSystem.lean#L5874) |
+| 1018 | 《哲学全书》§104, GW 20, 139–140 | [程度有单纯的界限，却在别的量中才有规定](notes/entries/05-Enz.md#1018) | [`degreeAndItsDeterminationInOtherMagnitudes`](PhilosophyLean/HegelLogicSystem.lean#L5893) |
+| 1020 | 《哲学全书》§§107–108, GW 20, 141 | [量的增减可以让度作为规则继续有效](notes/entries/05-Enz.md#1020) | [`increaseWithinAMeasure`](PhilosophyLean/HegelLogicSystem.lean#L5928) |
+| 1021 | 《哲学全书》§§107–109, GW 20, 141 | [量的改变也会成为质的改变](notes/entries/05-Enz.md#1021) | [`quantitativeAlterationAsAChangeOfQuality`](PhilosophyLean/HegelLogicSystem.lean#L799) |
+| 1022 | 《哲学全书》§109, GW 20, 141 | [越出原有的度，另一量的关系本身又是度](notes/entries/05-Enz.md#1022) | [`theMeasurelessIsAgainAMeasure`](PhilosophyLean/HegelLogicSystem.lean#L5942) |
+| 1023 | 《哲学全书》§§109–110, GW 20, 141–142 | [度在自己的否定中仍同自身相合](notes/entries/05-Enz.md#1023) | [`theImmediacySublatedInMeasure`](PhilosophyLean/HegelLogicSystem.lean#L5960) |
+| 1024 | 《哲学全书》§§110–111, GW 20, 141–142 | [有通过自己的否定同自身中介而成为本质](notes/entries/05-Enz.md#1024) | [`immediacyMediatedWithItself`](PhilosophyLean/HegelLogicSystem.lean#L5973) |
+| 1025 | 《哲学全书》§§112–114, GW 20, 143–145 | [本质只在对他者的关系中同自身相关](notes/entries/05-Enz.md#1025) | [`relationToSelfThroughAMediatedOther`](PhilosophyLean/HegelLogicSystem.lean#L8042) |
+| 1026 | 《哲学全书》§§116–118, GW 20, 147–149 | [由外在的比较说到事物自己的规定](notes/entries/05-Enz.md#1026) | [`comparisonAndDeterminateDifference`](PhilosophyLean/HegelLogicSystem.lean#L8062) |
+| 1027 | 《哲学全书》§119, GW 20, 149–151 | [向西六里与向东六里所共有的路程](notes/entries/05-Enz.md#1027) | [`sixMilesWithEitherDirection`](PhilosophyLean/HegelLogicSystem.lean#L8073) |
+| 1028 | 《哲学全书》§§119–121, GW 20, 149–152 | [正项与负项各以对方为自己的他者](notes/entries/05-Enz.md#1028) | [`eachOppositeHasItsOwnOther`](PhilosophyLean/HegelLogicSystem.lean#L812) |
+| 1029 | 《哲学全书》§§121–122, GW 20, 152–153 | [理由为意志所接受才作为动机起作用](notes/entries/05-Enz.md#1029) | [`aGroundBecomingAnActiveMotive`](PhilosophyLean/HegelLogicSystem.lean#L8082) |
+| 1030 | 《哲学全书》§§123–130, GW 20, 153–157 | [物的属性与构成这个物的诸质料](notes/entries/05-Enz.md#1030) | [`theThingAndTheIndependenceOfItsMatters`](PhilosophyLean/HegelLogicSystem.lean#L8099) |
+| 1031 | 《哲学全书》§§131–132, GW 20, 157–158 | [现象的根据本身也是现象](notes/entries/05-Enz.md#1031) | [`appearanceHasItsGroundInAnotherAppearance`](PhilosophyLean/HegelLogicSystem.lean#L8114) |
+| 1032 | 《哲学全书》§§133–134, GW 20, 158–159 | [形式反映到自身时就是内容](notes/entries/05-Enz.md#1032) | [`theFormThatConstitutesContent`](PhilosophyLean/HegelLogicSystem.lean#L8138) |
+| 1033 | 《哲学全书》§§134–136, GW 20, 159–161 | [诸部分合成整体才是部分](notes/entries/05-Enz.md#1033) | [`thePartsInTheirRelationToOneAnother`](PhilosophyLean/HegelLogicSystem.lean#L834) |
+| 1034 | 《哲学全书》§§136–142, GW 20, 160–164 | [力借表现才回到自身而成为力](notes/entries/05-Enz.md#1034) | [`theManifestationOfForce`](PhilosophyLean/HegelLogicSystem.lean#L852) |
+| 1035 | 《哲学全书》§§146–149, GW 20, 166–169 | [活动把条件用作材料，使事情获得实存](notes/entries/05-Enz.md#1035) | [`theUseOfTheConditionsGivesTheThingExistence`](PhilosophyLean/HegelLogicSystem.lean#L872) |
+| 1036 | 《哲学全书》§§153–156, GW 20, 170–174 | [受作用者作为实体也活动，因而发生反作用](notes/entries/05-Enz.md#1036) | [`reactingAsSubstance`](PhilosophyLean/HegelLogicSystem.lean#L887) |
+| 1037 | 《哲学全书》§§155–159, GW 20, 173–176 | [相互作用中显露的必然性和自由](notes/entries/05-Enz.md#1037) | [`independenceInReciprocalAction`](PhilosophyLean/HegelLogicSystem.lean#L6685) |
+| 1039 | 《哲学全书》§§183, 185–189, GW 20, 193–198 | [一格所用的前提由哪一格中介](notes/entries/05-Enz.md#1039) | [`premiseMediationByAnotherFigure`](PhilosophyLean/HegelLogicSystem.lean#L941) |
+| 1040 | 《哲学全书》§§183, 186–189, GW 20, 193, 195–198 | [从两端的联系认出中项所在的格](notes/entries/05-Enz.md#1040) | [`identifyingTheMediatingFigure`](PhilosophyLean/HegelLogicSystem.lean#L950) |
+| 1041 | 《哲学全书》§§189–190, GW 20, 197–199 | [经验地说「所有人都会死」已经预设盖约一例](notes/entries/05-Enz.md#1041) | [`whatAnEmpiricalMajorPremisePresupposes`](PhilosophyLean/HegelLogicSystem.lean#L958) |
+| 1042 | 《哲学全书》§§178–180, GW 20, 189–191 | [这所房屋的具体构造成为判断的根据](notes/entries/05-Enz.md#1042) | [`theConstitutionOfThisHouse`](PhilosophyLean/HegelLogicSystem.lean#L2100) |
+| 1043 | 《哲学全书》§193, GW 20, 201–203 | [安瑟尔谟所排除的是仅在理智之中](notes/entries/05-Enz.md#1043) | [`anselmOnWhatCannotBeInThoughtAlone`](PhilosophyLean/HegelLogicSystem.lean#L6727) |
+| 1044 | 《哲学全书》§§197–198, GW 20, 206–207 | [相对中心、依存的客体与绝对中心轮流居中](notes/entries/05-Enz.md#1044) | [`theThreeMiddlesOfAbsoluteMechanism`](PhilosophyLean/HegelLogicSystem.lean#L969) |
+| 1045 | 《哲学全书》§§200–203, GW 20, 207–208 | [中性产物中的差别消失，分离还须另一过程](notes/entries/05-Enz.md#1045) | [`separationIsExternalToNeutralization`](PhilosophyLean/HegelLogicSystem.lean#L987) |
+| 1046 | 《哲学全书》§§209–212, GW 20, 213–214 | [有限目的的产品又可作别的目的的手段或材料](notes/entries/05-Enz.md#1046) | [`aRealizedFiniteEndIsAvailableForOtherEnds`](PhilosophyLean/HegelLogicSystem.lean#L1001) |
+| 1047 | 《哲学全书》§§216–222, GW 20, 219–221 | [肢体的活动回到同一主体，生命由此再生产自身](notes/entries/05-Enz.md#1047) | [`theLivingSubjectReproducesItself`](PhilosophyLean/HegelLogicSystem.lean#L1015) |
+| 1048 | 《哲学全书》§§223–225, 233–235, GW 20, 221–223, 227–228 | [善的实现重新唤起理论认识的前提](notes/entries/05-Enz.md#1048) | [`theGoodAndThePresuppositionOfKnowing`](PhilosophyLean/HegelLogicSystem.lean#L1029) |
+| 1049 | 《哲学全书》§§237–243, GW 20, 228–231 | [终点把开端和它的否定都作为环节保存](notes/entries/05-Enz.md#1049) | [`bothMomentsPreservedInTheEnd`](PhilosophyLean/HegelLogicSystem.lean#L6743) |
+| 1050 | 《哲学全书》§§236, 243–244, 247–248, GW 20, 228, 231, 237–238 | [理念把自己作为自然自由地释放出来](notes/entries/05-Enz.md#1050) | [`theIdeaReleasesItselfAsNature`](PhilosophyLean/HegelLogicSystem.lean#L2115) |
+| 1051 | 《哲学全书》§§247–249, GW 20, 237–239 | [自然各阶的进展与活的个体的形态变化](notes/entries/05-Enz.md#1051) | [`developmentAndExistingMetamorphosis`](PhilosophyLean/HegelLogicSystem.lean#L1044) |
+| 1052 | 《哲学全书》§§258–261, GW 20, 247, 249, 251–252 | [地点作为空间中的现在通向另一地点](notes/entries/05-Enz.md#1052) | [`thePlaceAsASpatialNow`](PhilosophyLean/HegelLogicSystem.lean#L1058) |
+| 1053 | 《哲学全书》§§263–265, GW 20, 256–258 | [运动传递时两个物体暂成一体又彼此抵抗](notes/entries/05-Enz.md#1053) | [`communicationOfMotionAndResistance`](PhilosophyLean/HegelLogicSystem.lean#L1070) |
+| 1056 | 《哲学全书》§246, GW 20, 236 | [经验物理学准备材料，自然哲学还要指出相应的现象](notes/entries/05-Enz.md#1056) | [`empiricalPhysicsAndTheExpositionOfNature`](PhilosophyLean/HegelLogicSystem.lean#L6762) |
+| 1059 | 《哲学全书》§§298–302, GW 20, 295, 297–300 | [从振动中交替的变化说到热](notes/entries/05-Enz.md#1059) | [`theNegationInTheAlternationOfSound`](PhilosophyLean/HegelLogicSystem.lean#L6849) |
+| 1060 | 《哲学全书》§§202–203, 329, 335–337, GW 20, 208, 329–330, 342–345 | [化学过程在中性物中熄灭，有机体在终点重建开端](notes/entries/05-Enz.md#1060) | [`theChemicalProcessAndSelfRenewal`](PhilosophyLean/HegelLogicSystem.lean#L1121) |
+| 1061 | 《哲学全书》§§337–342, GW 20, 344–347 | [地球作为有机体的形态和生命活动的前提](notes/entries/05-Enz.md#1061) | [`theEarthAsPresuppositionOfLivingActivity`](PhilosophyLean/HegelLogicSystem.lean#L1133) |
+| 1062 | 《哲学全书》§§343–344, GW 20, 348–349 | [芽和枝作为部分也各是一株植物](notes/entries/05-Enz.md#1062) | [`theBudIsAlsoAWholePlant`](PhilosophyLean/HegelLogicSystem.lean#L1147) |
+| 1063 | 《哲学全书》§§359–362, 366, GW 20, 358–362, 365–366 | [动物的满足限于此时此地，需要重新出现](notes/entries/05-Enz.md#1063) | [`needReturnsAfterParticularSatisfaction`](PhilosophyLean/HegelLogicSystem.lean#L1162) |
+| 1064 | 《哲学全书》§§367, 369–370, GW 20, 366, 369–370 | [类在后代中又以一个有限的个体出现](notes/entries/05-Enz.md#1064) | [`theGenusInTheOffspring`](PhilosophyLean/HegelLogicSystem.lean#L1175) |
+| 1065 | 《哲学全书》§§375–376, 381, GW 20, 374–375, 381–382 | [自然的终点，概念在自己的现实中同自身相合](notes/entries/05-Enz.md#1065) | [`theConceptForItselfAtTheEndOfNature`](PhilosophyLean/HegelLogicSystem.lean#L6939) |
+| 1066 | 《哲学全书》§§409–410, GW 20, 414–417 | [习惯使灵魂在已有的规定中还能从事别的活动](notes/entries/05-Enz.md#1066) | [`habitLeavesRoomForFurtherActivity`](PhilosophyLean/HegelLogicSystem.lean#L1194) |
+| 1067 | 《哲学全书》§§410–412, GW 20, 418–421 | [灵魂在自己塑成的身体中得到表现](notes/entries/05-Enz.md#1067) | [`theBodyAsTheSoulsFirstSign`](PhilosophyLean/HegelLogicSystem.lean#L1206) |
+| 1068 | 《哲学全书》§§420–423, GW 20, 425–427 | [现象的多样性以单纯的内在区别保存在规律中](notes/entries/05-Enz.md#1068) | [`theInnerDifferenceOfTheLaw`](PhilosophyLean/HegelLogicSystem.lean#L1219) |
+| 1070 | 《哲学全书》§§432–434, GW 20, 431–432 | [单向的承认与对满足需要的共同关切](notes/entries/05-Enz.md#1070) | [`theOneSidedOutcomeOfTheStruggle`](PhilosophyLean/HegelLogicSystem.lean#L1245) |
+| 1071 | 《哲学全书》§§434–435, GW 20, 431–432 | [从保存和加工对象到持久的手段与将来的照料](notes/entries/05-Enz.md#1071) | [`durableMeansAndWorkInService`](PhilosophyLean/HegelLogicSystem.lean#L6999) |
+| 1072 | 《哲学全书》§§451–455, GW 20, 445–449 | [再认把眼前的直观接回保存在内的形象](notes/entries/05-Enz.md#1072) | [`theImageAndTheReturnedIntuition`](PhilosophyLean/HegelLogicSystem.lean#L1260) |
+| 1073 | 《哲学全书》§§460–464, GW 20, 459–463 | [懂得「狮子」这个名称时无须眼前有狮子或它的图像](notes/entries/05-Enz.md#1073) | [`theNameAsAnImagelessRepresentation`](PhilosophyLean/HegelLogicSystem.lean#L1277) |
+| 1074 | 《哲学全书》§§472–473, 475, GW 20, 469–470, 472–473 | [意志自己造成内在规定和定在的相合](notes/entries/05-Enz.md#1074) | [`willingTheAgreementOfPurposeAndExistence`](PhilosophyLean/HegelLogicSystem.lean#L1291) |
+| 1075 | 《哲学全书》§§468, 480–484, GW 20, 465, 475–476, 478–479 | [意志知道自己的概念，才以自由本身为目的](notes/entries/05-Enz.md#1075) | [`freedomAsTheWillsOwnKnownEnd`](PhilosophyLean/HegelLogicSystem.lean#L1307) |
+| 1076 | 《哲学全书》§486, GW 20, 479–481 | [自由意志的同一内容成为主体的义务](notes/entries/05-Enz.md#1076) | [`oneContentAsRightAndDuty`](PhilosophyLean/HegelLogicSystem.lean#L1320) |
+| 1077 | 《哲学全书》§§489–492, GW 20, 482–483 | [让与者撤回意志，受让者把自己的意志置于物中](notes/entries/05-Enz.md#1077) | [`twoWillsInTheTransferOfProperty`](PhilosophyLean/HegelLogicSystem.lean#L1334) |
+| 1078 | 《哲学全书》§493, GW 20, 483–484 | [把履行当作契约生效的根据会不断前推](notes/entries/05-Enz.md#1078) | [`theRegressOfPerformanceAsGround`](PhilosophyLean/HegelLogicSystem.lean#L1347) |
+| 1079 | 《哲学全书》§§497–499, GW 20, 485–486 | [欺诈所保留的形式承认](notes/entries/05-Enz.md#1079) | [`appearanceAndContentInFraud`](PhilosophyLean/HegelLogicSystem.lean#L1370) |
+| 1080 | 《哲学全书》§§503–505, GW 20, 488–491 | [行为的后果与行动者承作己有的内容](notes/entries/05-Enz.md#1080) | [`theDeedAndWhatTheAgentAcknowledges`](PhilosophyLean/HegelLogicSystem.lean#L1382) |
+| 1081 | 《哲学全书》§508, GW 20, 492 | [冲突中的决断排除了另一些义务的绝对效力](notes/entries/05-Enz.md#1081) | [`dutyExcludedInAResolution`](PhilosophyLean/HegelLogicSystem.lean#L1393) |
+| 1082 | 《哲学全书》§§514–515, GW 20, 495 | [个人为自己的活动进入普遍的产品](notes/entries/05-Enz.md#1082) | [`provisionForOneselfAndTheCommonProduct`](PhilosophyLean/HegelLogicSystem.lean#L7128) |
+| 1083 | 《哲学全书》§§521–522, GW 20, 497–498 | [子女的第二次出生及其脱离原家庭](notes/entries/05-Enz.md#1083) | [`educationAndLeavingTheFamily`](PhilosophyLean/HegelLogicSystem.lean#L1404) |
+| 1084 | 《哲学全书》§§525–526, GW 20, 499 | [劳动的单一化同时生产熟练和依赖](notes/entries/05-Enz.md#1084) | [`theNarrowingOfSkillInDividedLabour`](PhilosophyLean/HegelLogicSystem.lean#L1417) |
+| 1085 | 《哲学全书》§§530–531, GW 20, 503–505 | [法本身须在法庭上表现为得到证明的法](notes/entries/05-Enz.md#1085) | [`rightInItselfAndThePossibilityOfProof`](PhilosophyLean/HegelLogicSystem.lean#L1431) |
+| 1086 | 《哲学全书》§§532–534, GW 20, 505–507 | [行会保障成员的生计，成员也为同行的共同目的活动](notes/entries/05-Enz.md#1086) | [`securityThroughTheCorporation`](PhilosophyLean/HegelLogicSystem.lean#L1444) |
+| 1087 | 《哲学全书》§§539–540, GW 20, 509, 513–514 | [民族精神要在现实组织中认识自己的原则](notes/entries/05-Enz.md#1087) | [`constitutionalLifeAndConsciousPrinciples`](PhilosophyLean/HegelLogicSystem.lean#L1457) |
+| 1088 | 《哲学全书》§§545–547, GW 20, 522–523 | [交战中的相互承认与保留和平的可能](notes/entries/05-Enz.md#1088) | [`recognitionAndThePossibilityOfPeace`](PhilosophyLean/HegelLogicSystem.lean#L1476) |
+| 1089 | 《哲学全书》§§548–550, GW 20, 523–524, 529 | [世界精神越过当时承载它的民族的特定阶段](notes/entries/05-Enz.md#1089) | [`theStageBorneByAParticularPeople`](PhilosophyLean/HegelLogicSystem.lean#L1489) |
+| 1090 | 《哲学全书》§549, GW 20, 525–527 | [罗马史的对象给判断事件轻重提供目的](notes/entries/05-Enz.md#1090) | [`theObjectOfAHistoryAndItsSelectionOfEvents`](PhilosophyLean/HegelLogicSystem.lean#L7211) |
+| 1091 | 《哲学全书》§§554–555, GW 20, 542–543 | [礼拜中有待证实的是信仰已有的那份确信](notes/entries/05-Enz.md#1091) | [`faithAndTheEndOfWorship`](PhilosophyLean/HegelLogicSystem.lean#L1499) |
+| 1092 | 《哲学全书》§§556–558, GW 20, 543–544 | [精神以人的形体取得可以直观的身体](notes/entries/05-Enz.md#1092) | [`theHumanFigureAsTheBodilyExpressionOfSpirit`](PhilosophyLean/HegelLogicSystem.lean#L1513) |
+| 1093 | 《哲学全书》§§566–569, GW 20, 551–552 | [永恒领域中的子进入时间，作为个体经历死亡](notes/entries/05-Enz.md#1093) | [`theObjectiveUnityOfUniversalAndIndividual`](PhilosophyLean/HegelLogicSystem.lean#L1527) |
+| 1094 | 《哲学全书》§§569–570, GW 20, 552–553 | [有限主体把信仰中已完成的统一认作自己的统一](notes/entries/05-Enz.md#1094) | [`theUnityBelievedAndKnownAsOnesOwn`](PhilosophyLean/HegelLogicSystem.lean#L1541) |
+| 1095 | 《哲学全书》§§565–566, 571, GW 20, 551, 553–554 | [表象中相继展开的环节在思想中成为不可分的联系](notes/entries/05-Enz.md#1095) | [`successionInRepresentationAndConnectionInThought`](PhilosophyLean/HegelLogicSystem.lean#L7285) |
+| 1096 | 《哲学全书》§§572–573, GW 20, 554–555 | [艺术和宗教的规定在自觉的思想中被认识为必要的](notes/entries/05-Enz.md#1096) | [`theConceptOfArtAndReligion`](PhilosophyLean/HegelLogicSystem.lean#L1556) |
+| 1097 | 《哲学全书》§§17, 574, GW 20, 59, 569 | [开端的立场在科学自身中成为结果](notes/entries/05-Enz.md#1097) | [`theStandpointRecoveredInScience`](PhilosophyLean/HegelLogicSystem.lean#L1571) |
+| 1098 | 《哲学全书》§189, GW 20, 197–198 | [每一格中介另两格的前提](notes/entries/05-Enz.md#1098) | [`theCircleOfMediations`](PhilosophyLean/HegelLogicSystem.lean#L1584) |
+| 1099 | 《哲学全书》§§575–577, GW 20, 569–571 | [自然和精神在三次推论中的位置](notes/entries/05-Enz.md#1099) | [`natureAndSpiritInTheThreeSyllogisms`](PhilosophyLean/HegelLogicSystem.lean#L1603) |
+| 1100 | 《哲学全书》§§17, 236, 574, GW 20, 59, 228, 569 | [逻辑的东西作为科学取得的结果](notes/entries/05-Enz.md#1100) | [`theLogicalAsTheResultOfScience`](PhilosophyLean/HegelLogicSystem.lean#L1679) |
+| 1101 | 《哲学全书》§§18, 244, 247, 575, GW 20, 59–60, 231, 237, 569–570 | [自然在第一次推论中是理念自身的过渡环节](notes/entries/05-Enz.md#1101) | [`natureAsTheMiddleOfTheFirstSyllogism`](PhilosophyLean/HegelLogicSystem.lean#L1692) |
+| 1102 | 《哲学全书》§§381, 576, GW 20, 381–382, 570 | [精神以自然为前提，把自然同逻辑的东西联结起来](notes/entries/05-Enz.md#1102) | [`spiritAsTheMiddleOfTheSecondSyllogism`](PhilosophyLean/HegelLogicSystem.lean#L1712) |
+| 1103 | 《哲学全书》§§575–577, GW 20, 569–571 | [第三次推论中的自知理性和它的两种显现](notes/entries/05-Enz.md#1103) | [`theTwoManifestationsOfSelfKnowingReason`](PhilosophyLean/HegelLogicSystem.lean#L7379) |
+| 1104 | 《哲学全书》§§236–237, 243, 574, 577, GW 20, 228–229, 231, 569–571 | [事物的概念自身发展，这一运动也就是认识的活动](notes/entries/05-Enz.md#1104) | [`theMovementOfTheConceptAsKnowing`](PhilosophyLean/HegelLogicSystem.lean#L7403) |
+| 1105 | 《哲学全书》§§113, 115, GW 20, 144, 146–147 | [「行星是行星」许诺的区别与重复的谓词](notes/entries/05-Enz.md#1105) | [`theSubjectAndPredicateOfAbstractIdentity`](PhilosophyLean/HegelLogicSystem.lean#L6645) |
+| 1106 | 《哲学全书》§119, GW 20, 149–151 | [圆心和圆周同属圆的概念](notes/entries/05-Enz.md#1106) | [`centerAndCircumferenceInTheConceptOfACircle`](PhilosophyLean/HegelLogicSystem.lean#L6657) |
+| 1107 | 《哲学全书》§§147–149, GW 20, 167–169 | [事情本身也是它的条件之一](notes/entries/05-Enz.md#1107) | [`theThingItselfAmongItsConditions`](PhilosophyLean/HegelLogicSystem.lean#L6668) |
+| 1109 | 《哲学全书》§184, GW 20, 194 | [说某一方面较为本质，也要再借一个规定来说明](notes/entries/05-Enz.md#1109) | [`groundingTheSelectionOfAMiddleTerm`](PhilosophyLean/HegelLogicSystem.lean#L6713) |
+| 1110 | 《哲学全书》§§261, 265, GW 20, 252–253, 257–258 | [质量增加而速度按比例减少，运动量相同](notes/entries/05-Enz.md#1110) | [`massAndSpeedInTheQuantityOfMotion`](PhilosophyLean/HegelLogicSystem.lean#L6775) |
+| 1111 | 《哲学全书》§267, GW 20, 261–264 | [把落体的时间由 t 增加到 t 加一个时段](notes/entries/05-Enz.md#1111) | [`theTwoTermsOfTheFallIncrement`](PhilosophyLean/HegelLogicSystem.lean#L6793) |
+| 1112 | 《哲学全书》§§277–278, GW 20, 280–282 | [两次反射中的入射面和反射面](notes/entries/05-Enz.md#1112) | [`planesOfTwoReflections`](PhilosophyLean/HegelLogicSystem.lean#L6807) |
+| 1113 | 《哲学全书》§§281–286, GW 20, 285–288 | [诸元素在地球的气象过程中取得存立](notes/entries/05-Enz.md#1113) | [`theElementsWithinTheMeteorologicalProcess`](PhilosophyLean/HegelLogicSystem.lean#L6821) |
+| 1114 | 《哲学全书》§§293, 301, GW 20, 292–293, 299–300 | [振动弯曲时内侧缩短、外侧伸长](notes/entries/05-Enz.md#1114) | [`densityOnTheTwoSidesOfABendingRod`](PhilosophyLean/HegelLogicSystem.lean#L6837) |
+| 1115 | 《哲学全书》§§312–314, GW 20, 307–310 | [说明磁极同名的第三极本身也在吸引和排斥中受规定](notes/entries/05-Enz.md#1115) | [`likePolesByTheirRelationToAThird`](PhilosophyLean/HegelLogicSystem.lean#L6862) |
+| 1116 | 《哲学全书》§§312–314, GW 20, 307–310 | [磁体的一端吸引另一端所排斥的那个第三者](notes/entries/05-Enz.md#1116) | [`theOppositeActionsOfTheTwoEnds`](PhilosophyLean/HegelLogicSystem.lean#L6876) |
+| 1117 | 《哲学全书》§§323–325, GW 20, 324–327 | [接触中的电张力与物体的机械独立](notes/entries/05-Enz.md#1117) | [`theSurfaceInElectricalTension`](PhilosophyLean/HegelLogicSystem.lean#L6894) |
+| 1118 | 《哲学全书》§§328–329, 335, GW 20, 328–330, 342–343 | [这一过程的产品在另一过程中作条件](notes/entries/05-Enz.md#1118) | [`productsAsConditionsOfAnotherProcess`](PhilosophyLean/HegelLogicSystem.lean#L6908) |
+| 1119 | 《哲学全书》§§359–360, GW 20, 358–361 | [感到缺乏时，界限和越出界限同在活物自身](notes/entries/05-Enz.md#1119) | [`theFeelingOfLack`](PhilosophyLean/HegelLogicSystem.lean#L6921) |
+| 1120 | 《哲学全书》§§380, 400, 447, GW 20, 381, 396–398, 443–444 | [感觉中最先出现的内容还要就内容本身判断](notes/entries/05-Enz.md#1120) | [`theFirstAppearanceOfAContentInFeeling`](PhilosophyLean/HegelLogicSystem.lean#L6958) |
+| 1121 | 《哲学全书》§§403, 453–454, GW 20, 401–402, 446–448 | [久已遗忘的表象在病中重新出现](notes/entries/05-Enz.md#1121) | [`forgottenRepresentationsCanReappear`](PhilosophyLean/HegelLogicSystem.lean#L6972) |
+| 1122 | 《哲学全书》§§418, 448–449, GW 20, 424–425, 444–445 | [「这里」和「现在」在《全书》中归到直观](notes/entries/05-Enz.md#1122) | [`hereAndNowBelongToIntuition`](PhilosophyLean/HegelLogicSystem.lean#L6987) |
+| 1123 | 《哲学全书》§§436, 515, GW 20, 432–433, 495 | [在自由的另一个自我中知道自己受到承认](notes/entries/05-Enz.md#1123) | [`knowingOneselfRecognizedInAFreeOther`](PhilosophyLean/HegelLogicSystem.lean#L7014) |
+| 1124 | 《哲学全书》§§458–459, GW 20, 451–452, 455–457 | [用种属规定为名称，种属看法的改变也会改动名称](notes/entries/05-Enz.md#1124) | [`changingClassificationsAndChemicalNames`](PhilosophyLean/HegelLogicSystem.lean#L7030) |
+| 1125 | 《哲学全书》§459, GW 20, 455–458 | [字母文字以声音为记号，熟读时可以不再想着声音](notes/entries/05-Enz.md#1125) | [`signsOfSignsAndFluentReading`](PhilosophyLean/HegelLogicSystem.lean#L7042) |
+| 1126 | 《哲学全书》§§462, 492–494, GW 20, 459–461, 483–484 | [在订约中，说出的话已经是行动](notes/entries/05-Enz.md#1126) | [`theWordAsDeedInStipulation`](PhilosophyLean/HegelLogicSystem.lean#L7055) |
+| 1127 | 《哲学全书》§§476–480, GW 20, 473–475 | [幸福的普遍满足仍从特定冲动中取得内容](notes/entries/05-Enz.md#1127) | [`theContentOfHappinessInTheDrives`](PhilosophyLean/HegelLogicSystem.lean#L7072) |
+| 1128 | 《哲学全书》§§486, 489, GW 20, 479–482 | [财产中的人格和他人尊重财产的义务](notes/entries/05-Enz.md#1128) | [`theOwnersDutyAndRespectByOthers`](PhilosophyLean/HegelLogicSystem.lean#L7089) |
+| 1129 | 《哲学全书》§§500–501, 531, GW 20, 486–487, 504–505 | [报复成为新的侵害，法庭把报复转成刑罚](notes/entries/05-Enz.md#1129) | [`revengeAsARenewedInjury`](PhilosophyLean/HegelLogicSystem.lean#L7101) |
+| 1130 | 《哲学全书》§§514–517, GW 20, 495–496 | [伦理实体的特殊关系给个人的义务以内容](notes/entries/05-Enz.md#1130) | [`dutiesWithinEthicalRelations`](PhilosophyLean/HegelLogicSystem.lean#L7116) |
+| 1131 | 《哲学全书》§§524, 533, GW 20, 498–499, 506 | [从普遍财富中取得满足需要的手段](notes/entries/05-Enz.md#1131) | [`acquiringTheMeansOfSatisfaction`](PhilosophyLean/HegelLogicSystem.lean#L7141) |
+| 1132 | 《哲学全书》§529, GW 20, 501–503 | [刑期可以一再细分，立法仍须决断](notes/entries/05-Enz.md#1132) | [`furtherSubdivisionOfTheTerm`](PhilosophyLean/HegelLogicSystem.lean#L7156) |
+| 1133 | 《哲学全书》§531, GW 20, 504–505 | [裁判中的事实判断和适用法律](notes/entries/05-Enz.md#1133) | [`findingFactsAndApplyingLaw`](PhilosophyLean/HegelLogicSystem.lean#L7168) |
+| 1134 | 《哲学全书》§§541–542, GW 20, 514–516 | [国家意志的最后决断以个别人格取得现实性](notes/entries/05-Enz.md#1134) | [`actualIndividualityOfTheDecidingWill`](PhilosophyLean/HegelLogicSystem.lean#L7184) |
+| 1135 | 《哲学全书》§§545, 547, GW 20, 522–523 | [和约规定了应当永续的权利](notes/entries/05-Enz.md#1135) | [`thePermanenceRequiredOfPeaceTreaties`](PhilosophyLean/HegelLogicSystem.lean#L7199) |
+| 1136 | 《哲学全书》§552, GW 20, 530–533 | [从伦理生活生出的宗教又是伦理生活的真理](notes/entries/05-Enz.md#1136) | [`religionAsTheTruthOfEthicalLife`](PhilosophyLean/HegelLogicSystem.lean#L7225) |
+| 1137 | 《哲学全书》§552, GW 20, 535–537 | [执行法律的人同样受其宗教良心约束](notes/entries/05-Enz.md#1137) | [`conscienceAndTheEnactmentOfLaws`](PhilosophyLean/HegelLogicSystem.lean#L7239) |
+| 1138 | 《哲学全书》§§561–562, GW 20, 546–548 | [古典美的完成和形象与理念的两种不相称](notes/entries/05-Enz.md#1138) | [`classicalBeautyAndTheTwoKindsOfInadequacy`](PhilosophyLean/HegelLogicSystem.lean#L7256) |
+| 1139 | 《哲学全书》§§563–564, GW 20, 549–550 | [以绝对精神为内容的宗教须由神自己启示](notes/entries/05-Enz.md#1139) | [`spiritManifestsItselfToSpirit`](PhilosophyLean/HegelLogicSystem.lean#L7272) |
+| 1140 | 《哲学全书》§§554–555, 573, GW 20, 542–543, 556–557 | [信仰的见证最初借世俗知性的形式来表达](notes/entries/05-Enz.md#1140) | [`theWitnessOfSpiritInHumanUnderstanding`](PhilosophyLean/HegelLogicSystem.lean#L7301) |
+| 1141 | 《哲学全书》§§570–571, GW 20, 553–554 | [中介的结果还须包含精神的客观展开](notes/entries/05-Enz.md#1141) | [`objectivityInTheResultOfMediation`](PhilosophyLean/HegelLogicSystem.lean#L7313) |
+| 1142 | 《哲学全书》§§572–573, GW 20, 554–557 | [哲学与宗教的共同内容及黑格尔所作的限定](notes/entries/05-Enz.md#1142) | [`philosophicalContentBeyondTheReligiousSphere`](PhilosophyLean/HegelLogicSystem.lean#L7326) |
+| 1143 | 《哲学全书》§573, GW 20, 559–560 | [「在星辰之中是太阳」所指的范围](notes/entries/05-Enz.md#1143) | [`theSunAmongTheHeavenlyBodies`](PhilosophyLean/HegelLogicSystem.lean#L7350) |
+| 1144 | 《哲学全书》§573, GW 20, 560–562 | [贯珠的绳与一切有限者所依的统一](notes/entries/05-Enz.md#1144) | [`theOneAndTheManyInTheImageOfPearls`](PhilosophyLean/HegelLogicSystem.lean#L7365) |
+| 1145 | 《哲学全书》§§267, 270, GW 20, 264, 268, 274–275 | [开普勒第三定律中的距离平方和 A 除以 T²](notes/entries/05-Enz.md#1145) | [`keplersRatioAndTheInverseSquare`](PhilosophyLean/HegelLogicSystem.lean#L7419) |
+| 1146 | 《哲学全书》§78, GW 20, 117–118 | [投身纯思的决心实现对前提的抽离](notes/entries/05-Enz.md#1146) | [`settingAsideAssumptionsAtEntry`](PhilosophyLean/HegelLogicSystem.lean#L3425) |
+| 1147 | 《哲学全书》§§79–82, GW 20, 118–120 | [辩证环节被知性孤立时只剩下否定](notes/entries/05-Enz.md#1147) | [`isolatingTheDialecticalMoment`](PhilosophyLean/HegelLogicSystem.lean#L3477) |
+| 1148 | 《哲学全书》§§31, 85, GW 20, 71–72, 121–122 | [绝对者的定义中，思想的规定落在谓词上](notes/entries/05-Enz.md#1148) | [`thePredicateExpressesTheMetaphysicalDefinition`](PhilosophyLean/HegelLogicSystem.lean#L4353) |
+| 1149 | 《哲学全书》§§87–88, GW 20, 123–124 | [纯有作为纯抽象是绝对否定的东西](notes/entries/05-Enz.md#1149) | [`pureAbstractionAsImmediateNegativity`](PhilosophyLean/HegelLogicSystem.lean#L4395) |
+| 1150 | 《哲学全书》§§183, 185–189, GW 20, 193–198 | [每一格的两个前提由另外两格分别中介](notes/entries/05-Enz.md#1150) | [`theFiguresMediateOneAnothersPremises`](PhilosophyLean/HegelLogicSystem.lean#L6631) |
+| 1154 | 《哲学全书》§184, GW 20, 194 | [换一个中项便能为相反的规定作推论](notes/entries/05-Enz.md#1154) | [`opposedConclusionsThroughDifferentAspects`](PhilosophyLean/HegelSyllogism.lean#L37) |
+| 1155 | 《哲学全书》§185, GW 20, 194–195 | [把每个直接前提再作推论，要求每次加倍](notes/entries/05-Enz.md#1155) | [`theDoublingDemandForFurtherProofs`](PhilosophyLean/HegelSyllogism.lean#L67) |
 | 1156 | 《法哲学原理》Preface, XXIII–XXIV | [哲学在一种生活形态成熟时把握这个世界](notes/entries/06-GPR.md#1156) | [`thoughtOfTheMatureWorld`](PhilosophyLean/HegelSpiritRight.lean#L706) |
 | 1157 | 《法哲学原理》§3 remark, first printing, pp. 8–9 | [修院昔日的功绩及其在变迁后的效用](notes/entries/06-GPR.md#1157) | [`serviceInChangedConditions`](PhilosophyLean/HegelSpiritRight.lean#L1437) |
 | 1158 | 《法哲学原理》§§1–2 and §1 remark, first printing, pp. 3–4 | [法概念实现时给自己的形态也为认识概念所必需](notes/entries/06-GPR.md#1158) | [`shapeOfTheRealizedConcept`](PhilosophyLean/HegelSpiritRight.lean#L719) |
@@ -623,35 +840,137 @@
 | 1439 | 《法哲学原理》§360, first printing, pp. 354–355 | [科学中的同一真理及其相互补充的表现](notes/entries/06-GPR.md#1439) | [`complementaryManifestationsInScience`](PhilosophyLean/HegelSpiritRight.lean#L1182) |
 | 1440 | 《法哲学原理》§§359–360, pp. 354–355 | [和解取得客观形态](notes/entries/06-GPR.md#1440) | [`reconciliation`](PhilosophyLean/HegelSpiritRight.lean#L1195) |
 | 1443 | 《法哲学原理》§§273, 287, first printing, pp. 276–277, 298 | [政府执行、应用和维持已经决定的事项](notes/entries/06-GPR.md#1443) | [`carryingOutWhatHasBeenDecided`](PhilosophyLean/HegelSpiritRight.lean#L1129) |
-| 3611 | 《评估敏感性》§5.4, pp. 108–109 | [仍信所言而撤回承诺](notes/entries/12-MacFarlane.md#3611) | [`withdrawal_while_still_believing`](PhilosophyLean/Assessment.lean#L1265) |
-| 3614 | 《评估敏感性》§5.4, p. 110 | [杰克叔叔来吃午饭的消息](notes/entries/12-MacFarlane.md#3614) | [`lunch_evidence_and_reasonable_assertion`](PhilosophyLean/Assessment.lean#L1244) |
-| 3615 | 《评估敏感性》§5.5, pp. 110–111 | [拒斥的许可与撤回的义务](notes/entries/12-MacFarlane.md#3615) | [`permission_does_not_require_withdrawal`](PhilosophyLean/Assessment.lean#L1286) |
-| 3616 | 《评估敏感性》§5.5, pp. 110–111 | [萨曼莎昨天作出的断言](notes/entries/12-MacFarlane.md#3616) | [`same_act_in_rejection_and_retraction`](PhilosophyLean/Assessment.lean#L1297) |
-| 3617 | 《评估敏感性》§5.6, pp. 112–113, (7) | [「我不知道」对前半句的影响](notes/entries/12-MacFarlane.md#3617) | [`second_conjunct_and_entitlement`](PhilosophyLean/Assessment.lean#L1319) |
-| 3618 | 《评估敏感性》§5.6, p. 113 | [事实性和知识归属的评估处](notes/entries/12-MacFarlane.md#3618) | [`factivity_across_assessments`](PhilosophyLean/Assessment.lean#L1328) |
-| 3619 | 《评估敏感性》§5.6, pp. 113–114 | [反身知识规则所要求的真](notes/entries/12-MacFarlane.md#3619) | [`reflexive_knowledge_requires_reflexive_truth`](PhilosophyLean/Assessment.lean#L1338) |
-| 3620 | 《评估敏感性》§5.7, pp. 115–116 | [旧旗须逐一取回](notes/entries/12-MacFarlane.md#3620) | [`flags_after_the_change`](PhilosophyLean/Assessment.lean#L1358) |
-| 3621 | 《评估敏感性》§5.8, p. 117, with §5.4 | [评估不变时的撤回要求](notes/entries/12-MacFarlane.md#3621) | [`retraction_for_invariant_contents`](PhilosophyLean/Assessment.lean#L1380) |
-| 3623 | 《评估敏感性》§6.1, pp. 119–120 | [意见相左而双方尚未相识](notes/entries/12-MacFarlane.md#3623) | [`disagreement_before_contact`](PhilosophyLean/Assessment.lean#L1397) |
-| 3624 | 《评估敏感性》§6.1, p. 120, (3)–(4) | [语境给出所谈态度的持有者](notes/entries/12-MacFarlane.md#3624) | [`context_supplies_the_agent`](PhilosophyLean/Assessment.lean#L1407) |
-| 3625 | 《评估敏感性》§6.2, p. 121 n. 5 | [律师的陈词和私下信念](notes/entries/12-MacFarlane.md#3625) | [`counsel_and_their_beliefs`](PhilosophyLean/Assessment.lean#L1431) |
-| 3626 | 《评估敏感性》§6.2, p. 122 | [对鲍勃的喜恶与关于他的信念](notes/entries/12-MacFarlane.md#3626) | [`attitudes_toward_bob`](PhilosophyLean/Assessment.lean#L1457) |
-| 3627 | 《评估敏感性》§6.3, p. 124 | [整只蛋糕在谁那里](notes/entries/12-MacFarlane.md#3627) | [`whole_cupcake`](PhilosophyLean/Assessment.lean#L1474) |
-| 3628 | 《评估敏感性》§6.3, pp. 124–125 | [各自在场与把两项欲望放在同一主体上](notes/entries/12-MacFarlane.md#3628) | [`shifting_the_eaters`](PhilosophyLean/Assessment.lean#L1503) |
-| 3629 | 《评估敏感性》§6.4, p. 125 | [安迪在吃，大卫没吃](notes/entries/12-MacFarlane.md#3629) | [`sandwiches_at_two_centers`](PhilosophyLean/Assessment.lean#L1516) |
-| 3630 | 《评估敏感性》§6.4, p. 126 | [本来就不可能准确的后一项](notes/entries/12-MacFarlane.md#3630) | [`impossible_accuracy_in_every_circumstance`](PhilosophyLean/Assessment.lean#L1539) |
-| 3631 | 《评估敏感性》§6.4, pp. 126–127 | [大卫昨天相信的内容和信念的准确性](notes/entries/12-MacFarlane.md#3631) | [`davids_belief_yesterday`](PhilosophyLean/Assessment.lean#L1562) |
-| 3632 | 《评估敏感性》§6.4, p. 128 | [简和琼谈火星卫星数](notes/entries/12-MacFarlane.md#3632) | [`mars_in_two_circumstances`](PhilosophyLean/Assessment.lean#L1575) |
-| 3634 | 《评估敏感性》§6.6, pp. 130–131, (6)–(7) | [各自说出对甘草糖的喜恶](notes/entries/12-MacFarlane.md#3634) | [`avowals_about_licorice`](PhilosophyLean/Assessment.lean#L1600) |
-| 3747 | 《评估敏感性》§5.4, p. 108 | [听者得知撤回以前所做的事](notes/entries/12-MacFarlane.md#3747) | [`reliance_before_notice`](PhilosophyLean/Assessment.lean#L1255) |
-| 3748 | 《评估敏感性》§5.6, p. 112, (6) | [彩票例中对断言许可的信念](notes/entries/12-MacFarlane.md#3748) | [`lottery_and_belief_about_permission`](PhilosophyLean/Assessment.lean#L1308) |
-| 3749 | 《评估敏感性》§5.7, p. 115 | [吉姆再次被问到番茄](notes/entries/12-MacFarlane.md#3749) | [`jim_refuses_a_fresh_assertion`](PhilosophyLean/Assessment.lean#L1347) |
-| 3750 | 《评估敏感性》§5.7, p. 116 | [反身相信规范给出的判断](notes/entries/12-MacFarlane.md#3750) | [`belief_rule_on_the_projection`](PhilosophyLean/Assessment.lean#L1371) |
-| 3751 | 《评估敏感性》§6.2, p. 121 n. 4 | [把原有冲突算到了新态度上](notes/entries/12-MacFarlane.md#3751) | [`incoherence_already_present`](PhilosophyLean/Assessment.lean#L1419) |
-| 3752 | 《评估敏感性》§6.2, p. 122 | [保留原信度时能否接受新的信度](notes/entries/12-MacFarlane.md#3752) | [`adopting_a_precise_credence`](PhilosophyLean/Assessment.lean#L1444) |
-| 3753 | 《评估敏感性》§6.3, p. 124 | [「只吃」对另一份的限制](notes/entries/12-MacFarlane.md#3753) | [`frosting_only_and_cake_only`](PhilosophyLean/Assessment.lean#L1488) |
-| 3754 | 《评估敏感性》§6.4, p. 125 | [三点所说的一小时前](notes/entries/12-MacFarlane.md#3754) | [`earlier_hour_in_the_second_belief`](PhilosophyLean/Assessment.lean#L1528) |
-| 3755 | 《评估敏感性》§6.4, p. 126 n. 11 | [排除的三个性质对合取的限制](notes/entries/12-MacFarlane.md#3755) | [`common_enlargement_of_precluding_attitudes`](PhilosophyLean/Assessment.lean#L1549) |
+| 3546 | 《评估敏感性》§1.2.1, p. 13, (14)–(15c) | [萨姆和萨尔同意葡萄干可口](notes/entries/12-MacFarlane.md#3546) | [`agreement_on_raisins`](PhilosophyLean/Assessment.lean#L363) |
+| 3547 | 《评估敏感性》§§1.1, 1.2.2, pp. 6–7, 14 | [品苹果课第一天的回答](notes/entries/12-MacFarlane.md#3547) | [`sam_at_the_apple_course`](PhilosophyLean/Assessment.lean#L377) |
+| 3550 | 《评估敏感性》§1.3.2, p. 20, (27)–(30) | [嵌入的述谓和独立的断言](notes/entries/12-MacFarlane.md#3550) | [`predication_in_embedded_occurrences`](PhilosophyLean/Assessment.lean#L448) |
+| 3551 | 《评估敏感性》§1.3.2, pp. 20–21, (27), (31) | [吉奇推论里的两次「这可口」](notes/entries/12-MacFarlane.md#3551) | [`content_in_geachs_inference`](PhilosophyLean/Assessment.lean#L461) |
+| 3552 | 《评估敏感性》§1.3.2, pp. 20–21, (31) | [前件换义与推论失效](notes/entries/12-MacFarlane.md#3552) | [`equivocation_at_the_antecedent`](PhilosophyLean/Assessment.lean#L472) |
+| 3553 | 《评估敏感性》§7.3.1, pp. 168–169, (33)–(35), n. 27 | [布莱克本对赌博例中条件句的解释](notes/entries/12-MacFarlane.md#3553) | [`blackburn_on_gambling`](PhilosophyLean/Assessment.lean#L1909) |
+| 3558 | 《评估敏感性》§2.1, p. 30, (1), nn. 2–3 | [从相对主义者的框架所能通达之处](notes/entries/12-MacFarlane.md#3558) | [`accessibility_from_the_relativists_framework`](PhilosophyLean/Assessment.lean#L504) |
+| 3559 | 《评估敏感性》§2.1.2, p. 32, (2)–(3) | [伯恩耶特论相对主义者的下一次回答](notes/entries/12-MacFarlane.md#3559) | [`burnyeat_on_the_next_reply`](PhilosophyLean/Assessment.lean#L517) |
+| 3560 | 《评估敏感性》§2.5, p. 40, cf. §2.1.3, p. 34 | [对相信者本人不为真的命题](notes/entries/12-MacFarlane.md#3560) | [`error_for_the_believer`](PhilosophyLean/Assessment.lean#L529) |
+| 3569 | 《评估敏感性》§3.1.2, pp. 47–49, on (8) | [一次发言所属的世界和语境](notes/entries/12-MacFarlane.md#3569) | [`one_event_in_several_worlds`](PhilosophyLean/Assessment.lean#L644) |
+| 3571 | 《评估敏感性》§3.2.2, pp. 55–57, (15)–(17) | [星期一和三月十六日的「昨天」](notes/entries/12-MacFarlane.md#3571) | [`monday_and_march_sixteenth`](PhilosophyLean/Assessment.lean#L667) |
+| 3572 | 《评估敏感性》§3.2.2, pp. 56–57, (16)–(17) | [发言人出生以前的时间](notes/entries/12-MacFarlane.md#3572) | [`times_before_the_speaker_was_born`](PhilosophyLean/Assessment.lean#L682) |
+| 3576 | 《评估敏感性》§3.2.3, pp. 63–64, (23), n. 27 | [从评估处取出重合的世界](notes/entries/12-MacFarlane.md#3576) | [`overlapping_worlds_at_the_assessment`](PhilosophyLean/Assessment.lean#L720) |
+| 3577 | 《评估敏感性》§3.2.3, pp. 63–64, (23), n. 27, cf. §9.8.1, p. 226 | [语义条款不提评估处仍可发生重评](notes/entries/12-MacFarlane.md#3577) | [`overlap_and_a_new_verdict`](PhilosophyLean/Assessment.lean#L740) |
+| 3578 | 《评估敏感性》§3.2.3, p. 64, n. 29 | [二〇〇八年十月二十二日美国股市大跌](notes/entries/12-MacFarlane.md#3578) | [`the_market_on_october_twenty_second`](PhilosophyLean/Assessment.lean#L754) |
+| 3580 | 《评估敏感性》§3.3, p. 66, (27)–(28) | [明年还坐着](notes/entries/12-MacFarlane.md#3580) | [`sitting_next_year`](PhilosophyLean/Assessment.lean#L788) |
+| 3584 | 《评估敏感性》§3.4, p. 69, (30)–(31), cf. p. 62, (19) | [从 P 到 Actually Now P](notes/entries/12-MacFarlane.md#3584) | [`actually_now_in_kaplans_logic`](PhilosophyLean/Assessment.lean#L877) |
+| 3586 | 《评估敏感性》§3.4, p. 70, (33)–(35), cf. §7.2.5, pp. 153–154 | [「可口」和「对我可口」的对角等值](notes/entries/12-MacFarlane.md#3586) | [`tasty_and_tasty_to_me`](PhilosophyLean/Assessment.lean#L906) |
+| 3589 | 《评估敏感性》§4.2, pp. 72–74, (1)–(2) | [Yum 指明自己当时断言了什么](notes/entries/12-MacFarlane.md#3589) | [`yums_report_of_her_assertion`](PhilosophyLean/Assessment.lean#L960) |
+| 3590 | 《评估敏感性》§4.2, pp. 73–74, (2) | [转述中「我的口味」的指称](notes/entries/12-MacFarlane.md#3590) | [`my_tastes_in_the_report`](PhilosophyLean/Assessment.lean#L972) |
+| 3592 | 《评估敏感性》§4.2, pp. 74–75, (4)–(6) | [安德鲁的白衬衫和去芝加哥的航班](notes/entries/12-MacFarlane.md#3592) | [`andrews_white_shirt_and_his_flight`](PhilosophyLean/Assessment.lean#L996) |
+| 3593 | 《评估敏感性》§4.2, p. 75, (4), (7)–(8) | [布鲁诺·马利的鞋和转述者的评语](notes/entries/12-MacFarlane.md#3593) | [`the_brand_and_the_reporters_description`](PhilosophyLean/Assessment.lean#L1011) |
+| 3595 | 《评估敏感性》§4.3, p. 76 | [侏罗纪之初与今天「人」的外延](notes/entries/12-MacFarlane.md#3595) | [`humans_in_the_jurassic`](PhilosophyLean/Assessment.lean#L1040) |
+| 3596 | 《评估敏感性》§4.3, pp. 77–78, (9)–(14) | [由表达式在语境中所表达的内容求外延](notes/entries/12-MacFarlane.md#3596) | [`extension_through_expressed_content`](PhilosophyLean/Assessment.lean#L1053) |
+| 3597 | 《评估敏感性》§4.4, p. 79, (15) | [「如果现在下雨，就在下雨」](notes/entries/12-MacFarlane.md#3597) | [`rain_now_and_rain_at_a_time`](PhilosophyLean/Assessment.lean#L1081) |
+| 3598 | 《评估敏感性》§4.5.1, pp. 82–84, K1–K4 | [「乔将烤蛋糕」的时间算子](notes/entries/12-MacFarlane.md#3598) | [`will_joe_bake_a_cake`](PhilosophyLean/Assessment.lean#L1110) |
+| 3599 | 《评估敏感性》§4.5.2, pp. 86–87 | [埃菲尔铁塔下正午的气温](notes/entries/12-MacFarlane.md#3599) | [`sam_at_the_eiffel_tower`](PhilosophyLean/Assessment.lean#L1125) |
+| 3600 | 《评估敏感性》§4.6, pp. 88–89 | [在使用处按审美标准看《蒙娜丽莎》](notes/entries/12-MacFarlane.md#3600) | [`the_mona_lisa_by_the_users_standard`](PhilosophyLean/Assessment.lean#L1155) |
+| 3601 | 《评估敏感性》§4.7, pp. 90–91, (18)–(21) | [从今天评泰德昨天对《蒙娜丽莎》的断言](notes/entries/12-MacFarlane.md#3601) | [`ted_and_the_assessor_of_his_assertion`](PhilosophyLean/Assessment.lean#L1175) |
+| 3603 | 《评估敏感性》§4.8, p. 93, nn. 27–28 | [相容情形中的一元真谓词和等值式](notes/entries/12-MacFarlane.md#3603) | [`equivalence_at_compatible_circumstances`](PhilosophyLean/Assessment.lean#L1236) |
+| 3604 | 《评估敏感性》§4.9, p. 96, N4‡ | [牛顿－史密斯论证中的两次自评](notes/entries/12-MacFarlane.md#3604) | [`the_two_self_assessments_in_N4`](PhilosophyLean/Assessment.lean#L1289) |
+| 3605 | 《评估敏感性》§5.1, pp. 98–100, (1) | [达米特的火星人怎样看白方获胜](notes/entries/12-MacFarlane.md#3605) | [`dummetts_martian_and_checkmate`](PhilosophyLean/Assessment.lean#L1301) |
+| 3607 | 《评估敏感性》§5.3, pp. 103–104 | [量化的真规则](notes/entries/12-MacFarlane.md#3607) | [`truth_at_some_and_at_every_assessment`](PhilosophyLean/Assessment.lean#L1338) |
+| 3608 | 《评估敏感性》§5.3, pp. 104–106, T and T* | [T 与 T* 对作出断言的约束](notes/entries/12-MacFarlane.md#3608) | [`same_constraints_on_assertion_in_the_projection`](PhilosophyLean/Assessment.lean#L1366) |
+| 3609 | 《评估敏感性》§5.3, pp. 106–107, Tables 5.1–2, (5) | [「杰克当时说的是真的」](notes/entries/12-MacFarlane.md#3609) | [`what_jake_said_is_true`](PhilosophyLean/Assessment.lean#L1378) |
+| 3610 | 《评估敏感性》§5.4, pp. 108–109 | [作出断言与遗漏撤回](notes/entries/12-MacFarlane.md#3610) | [`making_and_failing_to_withdraw`](PhilosophyLean/Assessment.lean#L1425) |
+| 3611 | 《评估敏感性》§5.4, pp. 108–109 | [仍信所言而撤回承诺](notes/entries/12-MacFarlane.md#3611) | [`withdrawal_while_still_believing`](PhilosophyLean/Assessment.lean#L1467) |
+| 3612 | 《评估敏感性》§5.4, pp. 108–110, n. 17 | [撤回所针对的那次发言](notes/entries/12-MacFarlane.md#3612) | [`a_retraction_targets_an_earlier_act`](PhilosophyLean/Assessment.lean#L1479) |
+| 3614 | 《评估敏感性》§5.4, p. 110 | [杰克叔叔来吃午饭的消息](notes/entries/12-MacFarlane.md#3614) | [`lunch_evidence_and_reasonable_assertion`](PhilosophyLean/Assessment.lean#L1446) |
+| 3615 | 《评估敏感性》§5.5, pp. 110–111 | [拒斥的许可与撤回的义务](notes/entries/12-MacFarlane.md#3615) | [`permission_does_not_require_withdrawal`](PhilosophyLean/Assessment.lean#L1491) |
+| 3616 | 《评估敏感性》§5.5, pp. 110–111 | [萨曼莎昨天作出的断言](notes/entries/12-MacFarlane.md#3616) | [`same_act_in_rejection_and_retraction`](PhilosophyLean/Assessment.lean#L1502) |
+| 3617 | 《评估敏感性》§5.6, pp. 112–113, (7) | [「我不知道」对前半句的影响](notes/entries/12-MacFarlane.md#3617) | [`second_conjunct_and_entitlement`](PhilosophyLean/Assessment.lean#L1524) |
+| 3618 | 《评估敏感性》§5.6, p. 113 | [事实性和知识归属的评估处](notes/entries/12-MacFarlane.md#3618) | [`factivity_across_assessments`](PhilosophyLean/Assessment.lean#L1533) |
+| 3619 | 《评估敏感性》§5.6, pp. 113–114 | [反身知识规则所要求的真](notes/entries/12-MacFarlane.md#3619) | [`reflexive_knowledge_requires_reflexive_truth`](PhilosophyLean/Assessment.lean#L1543) |
+| 3620 | 《评估敏感性》§5.7, pp. 115–116 | [旧旗须逐一取回](notes/entries/12-MacFarlane.md#3620) | [`flags_after_the_change`](PhilosophyLean/Assessment.lean#L1563) |
+| 3621 | 《评估敏感性》§5.8, p. 117, with §5.4 | [评估不变时的撤回要求](notes/entries/12-MacFarlane.md#3621) | [`retraction_for_invariant_contents`](PhilosophyLean/Assessment.lean#L1585) |
+| 3623 | 《评估敏感性》§6.1, pp. 119–120 | [意见相左而双方尚未相识](notes/entries/12-MacFarlane.md#3623) | [`disagreement_before_contact`](PhilosophyLean/Assessment.lean#L1602) |
+| 3624 | 《评估敏感性》§6.1, p. 120, (3)–(4) | [语境给出所谈态度的持有者](notes/entries/12-MacFarlane.md#3624) | [`context_supplies_the_agent`](PhilosophyLean/Assessment.lean#L1612) |
+| 3625 | 《评估敏感性》§6.2, p. 121 n. 5 | [律师的陈词和私下信念](notes/entries/12-MacFarlane.md#3625) | [`counsel_and_their_beliefs`](PhilosophyLean/Assessment.lean#L1636) |
+| 3626 | 《评估敏感性》§6.2, p. 122 | [对鲍勃的喜恶与关于他的信念](notes/entries/12-MacFarlane.md#3626) | [`attitudes_toward_bob`](PhilosophyLean/Assessment.lean#L1662) |
+| 3627 | 《评估敏感性》§6.3, p. 124 | [整只蛋糕在谁那里](notes/entries/12-MacFarlane.md#3627) | [`whole_cupcake`](PhilosophyLean/Assessment.lean#L1679) |
+| 3628 | 《评估敏感性》§6.3, pp. 124–125 | [各自在场与把两项欲望放在同一主体上](notes/entries/12-MacFarlane.md#3628) | [`shifting_the_eaters`](PhilosophyLean/Assessment.lean#L1708) |
+| 3629 | 《评估敏感性》§6.4, p. 125 | [安迪在吃，大卫没吃](notes/entries/12-MacFarlane.md#3629) | [`sandwiches_at_two_centers`](PhilosophyLean/Assessment.lean#L1721) |
+| 3630 | 《评估敏感性》§6.4, p. 126 | [本来就不可能准确的后一项](notes/entries/12-MacFarlane.md#3630) | [`impossible_accuracy_in_every_circumstance`](PhilosophyLean/Assessment.lean#L1744) |
+| 3631 | 《评估敏感性》§6.4, pp. 126–127 | [大卫昨天相信的内容和信念的准确性](notes/entries/12-MacFarlane.md#3631) | [`davids_belief_yesterday`](PhilosophyLean/Assessment.lean#L1767) |
+| 3632 | 《评估敏感性》§6.4, p. 128 | [简和琼谈火星卫星数](notes/entries/12-MacFarlane.md#3632) | [`mars_in_two_circumstances`](PhilosophyLean/Assessment.lean#L1780) |
+| 3633 | 《评估敏感性》§6.5, pp. 129–130 | [三种解释中的世界与口味](notes/entries/12-MacFarlane.md#3633) | [`three_accounts_of_licorice`](PhilosophyLean/Assessment.lean#L1796) |
+| 3634 | 《评估敏感性》§6.6, pp. 130–131, (6)–(7) | [各自说出对甘草糖的喜恶](notes/entries/12-MacFarlane.md#3634) | [`avowals_about_licorice`](PhilosophyLean/Assessment.lean#L1811) |
+| 3637 | 《评估敏感性》§6.6, pp. 131–132, de Sa | [Yuk 接受 Yum 对自己口味的报告](notes/entries/12-MacFarlane.md#3637) | [`accepting_yums_personal_report`](PhilosophyLean/Assessment.lean#L2753) |
+| 3638 | 《评估敏感性》§6.6, p. 132 and n. 16, §4.8, p. 93 | [承认判断准确与认可它的内容](notes/entries/12-MacFarlane.md#3638) | [`acknowledging_accuracy_without_accepting_the_content`](PhilosophyLean/Assessment.lean#L2766) |
+| 3639 | 《评估敏感性》§6.7, pp. 133–136, Table 6.1 | [两项判断不能同时准确，双方都能恪守断言规范](notes/entries/12-MacFarlane.md#3639) | [`faultless_under_the_two_rules`](PhilosophyLean/Assessment.lean#L2779) |
+| 3643 | 《评估敏感性》§7.1.2, pp. 145–146, (1)–(2) | [Yuk 后来喜欢上原来否定的风味](notes/entries/12-MacFarlane.md#3643) | [`yuk_changes_his_taste`](PhilosophyLean/Assessment.lean#L2827) |
+| 3644 | 《评估敏感性》§§7.2.1–3, pp. 149–152, Postsemantics | [甘草糖可口的求值索引](notes/entries/12-MacFarlane.md#3644) | [`licorice_at_the_selected_index`](PhilosophyLean/Assessment.lean#L159) |
+| 3646 | 《评估敏感性》§§7.2.1–4, pp. 150–152 | [在同一索引下求合取的真值](notes/entries/12-MacFarlane.md#3646) | [`conjunction_at_one_index`](PhilosophyLean/Assessment.lean#L2863) |
+| 3647 | 《评估敏感性》§§7.2.5–6, pp. 153–156, (9)–(11) | [比尔坐的旋转木马和水滑梯](notes/entries/12-MacFarlane.md#3647) | [`fun_for_bill`](PhilosophyLean/Assessment.lean#L2876) |
+| 3648 | 《评估敏感性》§§7.2.6–7, pp. 155–158, (10), (12) | [琼对狗粮的两个信念归属](notes/entries/12-MacFarlane.md#3648) | [`joans_beliefs_about_dog_food`](PhilosophyLean/Assessment.lean#L2888) |
+| 3649 | 《评估敏感性》§7.2.8, pp. 158–159 and n. 18 | [约翰以为那一群人只有自己](notes/entries/12-MacFarlane.md#3649) | [`the_group_john_takes_to_be_his_alone`](PhilosophyLean/Assessment.lean#L2914) |
+| 3650 | 《评估敏感性》§7.2.9, pp. 160–162, (17)–(18) | [「对 x 可口」里受约束的 x](notes/entries/12-MacFarlane.md#3650) | [`binding_the_recipient_in_tasty_to_x`](PhilosophyLean/Assessment.lean#L2933) |
+| 3651 | 《评估敏感性》§7.2.11, pp. 165–166, (30)–(31), n. 24 | [没喝过那些好酒时的 Two Buck Chuck](notes/entries/12-MacFarlane.md#3651) | [`two_buck_chuck_without_training`](PhilosophyLean/Assessment.lean#L2960) |
+| 3653 | 《评估敏感性》§7.3.2, pp. 170–171, n. 29 | [火车还没来就收拾行李](notes/entries/12-MacFarlane.md#3653) | [`packing_unless_the_train_has_come`](PhilosophyLean/Assessment.lean#L2990) |
+| 3654 | 《评估敏感性》§7.3.1, p. 168 | [没有一瓶酒既便宜又好喝](notes/entries/12-MacFarlane.md#3654) | [`a_bottle_both_cheap_and_tasty`](PhilosophyLean/Assessment.lean#L3008) |
+| 3655 | 《评估敏感性》§7.3.4, p. 175 and n. 35 | [苏格拉底坐着和苏格拉底站着](notes/entries/12-MacFarlane.md#3655) | [`socrates_sitting_and_standing`](PhilosophyLean/Assessment.lean#L3023) |
+| 3657 | 《评估敏感性》Ch. 8, pp. 176–178, (1)–(2), cf. p. 188 | [早餐找零、失窃和假钞](notes/entries/12-MacFarlane.md#3657) | [`memory_theft_and_counterfeits`](PhilosophyLean/Assessment.lean#L3056) |
+| 3658 | 《评估敏感性》§8.1, p. 179 | [怕人误以为自己能辨别假钞](notes/entries/12-MacFarlane.md#3658) | [`misleading_an_audience_about_counterfeits`](PhilosophyLean/Assessment.lean#L3091) |
+| 3659 | 《评估敏感性》§8.1, pp. 179–181 and n. 4 | [说话人把自己所说的意思讲明](notes/entries/12-MacFarlane.md#3659) | [`explaining_ones_own_knowledge_claim`](PhilosophyLean/Assessment.lean#L3337) |
+| 3660 | 《评估敏感性》§8.1, p. 181 | [乔和萨拉说基亚拉高不高](notes/entries/12-MacFarlane.md#3660) | [`chiara_and_the_two_comparison_classes`](PhilosophyLean/Assessment.lean#L3348) |
+| 3661 | 《评估敏感性》§8.1, pp. 181–182, n. 5 | [对这场谈话该用哪种标准尚未说拢](notes/entries/12-MacFarlane.md#3661) | [`split_standards_in_one_conversation`](PhilosophyLean/Assessment.lean#L3107) |
+| 3662 | 《评估敏感性》§§8.2–3, pp. 183, 188–189 | [第一人称现在时的归属](notes/entries/12-MacFarlane.md#3662) | [`first_person_present_attributions`](PhilosophyLean/Assessment.lean#L3126) |
+| 3663 | 《评估敏感性》§8.2, p. 183 | [弗雷德排除得了失窃，排除不了假钞](notes/entries/12-MacFarlane.md#3663) | [`what_fred_can_rule_out`](PhilosophyLean/Assessment.lean#L3141) |
+| 3664 | 《评估敏感性》§8.2, pp. 183–184 | [谈起弗雷德向税局缴款](notes/entries/12-MacFarlane.md#3664) | [`discussing_freds_tax_payment`](PhilosophyLean/Assessment.lean#L3162) |
+| 3666 | 《评估敏感性》§8.2, pp. 184–186, (3), (8) | [把被谈论者放到自己的处境中](notes/entries/12-MacFarlane.md#3666) | [`in_the_attributors_situation`](PhilosophyLean/Assessment.lean#L3178) |
+| 3667 | 《评估敏感性》§8.3, p. 188, n. 10 | [同一世界的一点钟与两点钟](notes/entries/12-MacFarlane.md#3667) | [`one_and_two_in_the_same_world`](PhilosophyLean/Assessment.lean#L3198) |
+| 3671 | 《评估敏感性》Ch. 8, pp. 177–178, context B, cf. §8.3, p. 189 | [在 B 中查看口袋](notes/entries/12-MacFarlane.md#3671) | [`looking_in_ones_pocket`](PhilosophyLean/Assessment.lean#L3255) |
+| 3672 | 《评估敏感性》§8.4.1, pp. 190–192, (10)–(12), n. 12 | [萨姆昨天的断言与今天说「他所说的不真」](notes/entries/12-MacFarlane.md#3672) | [`sams_assertion_and_its_present_content`](PhilosophyLean/Assessment.lean#L3312) |
+| 3674 | 《评估敏感性》Ch. 8, pp. 177–178, contexts A and B, §8.3, pp. 188–189 | [已经排除的那项新可能](notes/entries/12-MacFarlane.md#3674) | [`ruling_out_the_newly_relevant_possibility`](PhilosophyLean/Assessment.lean#L3288) |
+| 3676 | 《评估敏感性》§§8.3, 8.5, pp. 188–189, 194–196 | [两项高阶知识里的同一标准](notes/entries/12-MacFarlane.md#3676) | [`factivity_of_nested_knowledge`](PhilosophyLean/Assessment.lean#L3298) |
+| 3681 | 《评估敏感性》§11.5.1, pp. 291–293, (8)–(9) and the gloss on (9) | [堵井的两项否定和两口都不堵的积极要求](notes/entries/12-MacFarlane.md#3681) | [`blocking_neither_and_the_two_negations`](PhilosophyLean/Assessment.lean#L260) |
+| 3682 | 《评估敏感性》§12.2, pp. 313–314, Score per round, Running total | [逐局存分和随局累加](notes/entries/12-MacFarlane.md#3682) | [`running_total_and_score_per_round`](PhilosophyLean/Assessment.lean#L299) |
+| 3683 | 《评估敏感性》§12.2, pp. 313–314, BILL and SARA | [比尔的二十三分和萨拉的五十三分](notes/entries/12-MacFarlane.md#3683) | [`bills_and_saras_scores`](PhilosophyLean/Assessment.lean#L2676) |
+| 3685 | 《评估敏感性》§7.2.8, p. 158, (13), (a)–(b) | [「约翰认识到」带出的两项承诺](notes/entries/12-MacFarlane.md#3685) | [`two_commitments_of_recognition`](PhilosophyLean/Assessment.lean#L1865) |
+| 3686 | 《评估敏感性》§7.2.9, pp. 160–162, (14)–(18) | [儿童分绿饼干，成人分红饼干](notes/entries/12-MacFarlane.md#3686) | [`green_and_red_cookies`](PhilosophyLean/Assessment.lean#L1875) |
+| 3688 | 《评估敏感性》§7.3.3, pp. 173–174 | [亚历克斯有充分理由却没有形成信念](notes/entries/12-MacFarlane.md#3688) | [`alex_has_reason_to_believe`](PhilosophyLean/Assessment.lean#L1924) |
+| 3689 | 《评估敏感性》Ch. 8, pp. 176–178, Closure, cf. pp. 188–189 | [不再作经验调查便可获知](notes/entries/12-MacFarlane.md#3689) | [`knowledge_without_further_investigation`](PhilosophyLean/Assessment.lean#L1936) |
+| 3692 | 《评估敏感性》§8.4.2, pp. 192–194, A1–C2 | [亚历克斯、贝丝和坎迪丝的知识判断](notes/entries/12-MacFarlane.md#3692) | [`alex_beth_and_candace`](PhilosophyLean/Assessment.lean#L1982) |
+| 3695 | 《评估敏感性》§8.6, pp. 196–200, (15)–(20) | [鲍勃的「这是真的」与汉娜后来收回的否定](notes/entries/12-MacFarlane.md#3695) | [`bob_hannah_and_the_moon_landing`](PhilosophyLean/Assessment.lean#L2027) |
+| 3702 | 《评估敏感性》§9.10, pp. 233–236, Monadic Truth and Credence, Negative Belief and Credence | [相信不会出正面与给正面多大的信度](notes/entries/12-MacFarlane.md#3702) | [`outright_belief_and_credence_in_heads`](PhilosophyLean/Assessment.lean#L2138) |
+| 3703 | 《评估敏感性》§10.2.1, pp. 243–245, Eavesdropping, n. 5 | [咖啡馆的旁听者知道签证还没拿到](notes/entries/12-MacFarlane.md#3703) | [`joe_and_the_eavesdropper`](PhilosophyLean/Assessment.lean#L2159) |
+| 3704 | 《评估敏感性》§10.4.3, pp. 258–260, (27)–(28), nn. 14–16 | [亚历克斯解释当时说「可能」的根据](notes/entries/12-MacFarlane.md#3704) | [`alex_and_the_keys`](PhilosophyLean/Assessment.lean#L2175) |
+| 3708 | 《评估敏感性》§10.5.4, pp. 265–266, FAK, (34)–(35), n. 20 | [雨例中 some 和 every 的差异](notes/entries/12-MacFarlane.md#3708) | [`rain_and_the_quantifier_in_fak`](PhilosophyLean/Assessment.lean#L2228) |
+| 3713 | 《评估敏感性》§§10.3.3, 10.5.5, pp. 252–253, 271, (20) | [街面可能干还不能排除下雨](notes/entries/12-MacFarlane.md#3713) | [`rain_and_possibly_dry_streets`](PhilosophyLean/Assessment.lean#L2301) |
+| 3714 | 《评估敏感性》§10.5.7, pp. 276–277, (59)–(62) | [布洛菲尔德所知的邦德行踪](notes/entries/12-MacFarlane.md#3714) | [`blofelds_information_about_bond`](PhilosophyLean/Assessment.lean#L2319) |
+| 3716 | 《评估敏感性》§§11.1.2–3, pp. 282–284, Objective Ought | [三只橡皮鸭和客观上最可能该做的事](notes/entries/12-MacFarlane.md#3716) | [`the_three_rubber_duckies`](PhilosophyLean/Assessment.lean#L2343) |
+| 3717 | 《评估敏感性》§§11.1.1, 11.1.3, 11.2–3, pp. 281–286 | [押注人和建议人说到同一场赛马](notes/entries/12-MacFarlane.md#3717) | [`advice_about_blue_blazer`](PhilosophyLean/Assessment.lean#L2387) |
+| 3720 | 《评估敏感性》§11.4, pp. 290–291, Deliberative Ought, n. 10 | [两名落水儿童恰好是双胞胎](notes/entries/12-MacFarlane.md#3720) | [`saving_a_twin`](PhilosophyLean/Assessment.lean#L2422) |
+| 3721 | 《评估敏感性》§§10.5.5, 11.5.1, pp. 269–270, 292–293, (5)–(7), (10)–(11) | [两条堵井条件句与矿工位置的析取](notes/entries/12-MacFarlane.md#3721) | [`what_the_miner_premises_require`](PhilosophyLean/Assessment.lean#L2445) |
+| 3722 | 《评估敏感性》§§11.4–5, pp. 289–294, (5)–(11) | [回到位置未明的信息时的堵井义务](notes/entries/12-MacFarlane.md#3722) | [`miners_with_the_original_information`](PhilosophyLean/Assessment.lean#L2473) |
+| 3724 | 《评估敏感性》§§3.4, 11.5.2, pp. 68–70, 294–296, (12), (13), (17), nn. 14–16 | [正在下雨而当事人还不知道时的三种后承](notes/entries/12-MacFarlane.md#3724) | [`rain_at_an_ignorant_context`](PhilosophyLean/Assessment.lean#L2509) |
+| 3725 | 《评估敏感性》§§10.5.5, 11.7, pp. 271, 299–302, (25)–(30), J1–J5 | [简由化验单上可能写着阴性所作的推理](notes/entries/12-MacFarlane.md#3725) | [`janes_negative_test_result`](PhilosophyLean/Assessment.lean#L2532) |
+| 3726 | 《评估敏感性》§§11.5.1, 11.7, pp. 291–294, 302–303, E1–E4 | [两口井都还有可能时的论证 E](notes/entries/12-MacFarlane.md#3726) | [`the_two_possibilities_in_E`](PhilosophyLean/Assessment.lean#L2558) |
+| 3728 | 《评估敏感性》§§11.4, 11.7, pp. 289–291, 303–304 | [一小时后可能有把握救出全体](notes/entries/12-MacFarlane.md#3728) | [`an_hour_before_the_flood`](PhilosophyLean/Assessment.lean#L2627) |
+| 3729 | 《评估敏感性》§12.1, pp. 306–310, Reflection-Assertion I, Reflection-Belief II(a)–(b), III | [怀孕之初能预见的撤回](notes/entries/12-MacFarlane.md#3729) | [`the_prediction_of_later_retraction`](PhilosophyLean/Assessment.lean#L2645) |
+| 3732 | 《评估敏感性》§12.2, p. 314, Low, Medium, High | [约翰的车停在自家车道上和他出生在得克萨斯](notes/entries/12-MacFarlane.md#3732) | [`johns_driveway_and_texas`](PhilosophyLean/Assessment.lean#L2703) |
+| 3733 | 《评估敏感性》§§12.3.1–2, pp. 317–319, The upward path, The downward path | [约翰星期三收回旧话和建大桥时提高标准](notes/entries/12-MacFarlane.md#3733) | [`johns_denial_and_the_new_building_projects`](PhilosophyLean/Assessment.lean#L2717) |
+| 3736 | 《评估敏感性》§§11.4, 11.7, pp. 289–291, 304, Optimal, Deliberative Ought | [一项可选行动优于其余各项时的义务](notes/entries/12-MacFarlane.md#3736) | [`requirements_of_the_best_available_action`](PhilosophyLean/Assessment.lean#L243) |
+| 3737 | 《评估敏感性》§§8.3, 12.2, pp. 188–189, 312–314, CURRENT_STANDARD | [约翰知道雪是白的，斯坦知道自己有十美元](notes/entries/12-MacFarlane.md#3737) | [`john_and_stan_under_the_current_standard`](PhilosophyLean/Assessment.lean#L273) |
+| 3738 | 《评估敏感性》§4.4, p. 80, (16) | [奥巴马就职这句话的内容和使用世界](notes/entries/12-MacFarlane.md#3738) | [`the_world_of_obamas_inauguration`](PhilosophyLean/Assessment.lean#L1098) |
+| 3739 | 《评估敏感性》§4.5.2, pp. 86–87, cf. p. 92 | [信念关乎哪个世界和内容谈到哪个世界](notes/entries/12-MacFarlane.md#3739) | [`fixing_the_world_in_the_content`](PhilosophyLean/Assessment.lean#L1139) |
+| 3740 | 《评估敏感性》§4.7, pp. 91–92, (22) | [甘草糖可口这同一个命题](notes/entries/12-MacFarlane.md#3740) | [`one_proposition_about_licorice`](PhilosophyLean/Assessment.lean#L1187) |
+| 3741 | 《评估敏感性》§4.7, p. 92, cf. §4.5.2, p. 87 | [一次口味断言与多个评估标准](notes/entries/12-MacFarlane.md#3741) | [`no_particular_taste_of_the_assertion`](PhilosophyLean/Assessment.lean#L1205) |
+| 3742 | 《评估敏感性》§4.8, p. 93, cf. §2.4, p. 38, (9)–(10) | [说同一命题为真时的评估差异](notes/entries/12-MacFarlane.md#3742) | [`truth_ascription_follows_the_proposition`](PhilosophyLean/Assessment.lean#L1253) |
+| 3743 | 《评估敏感性》§4.9, pp. 95–96, N2† and N4† | [苏格拉底坐着这同一内涵在两个使用时刻的真值](notes/entries/12-MacFarlane.md#3743) | [`socrates_sitting_in_two_uses`](PhilosophyLean/Assessment.lean#L1274) |
+| 3747 | 《评估敏感性》§5.4, p. 108 | [听者得知撤回以前所做的事](notes/entries/12-MacFarlane.md#3747) | [`reliance_before_notice`](PhilosophyLean/Assessment.lean#L1457) |
+| 3748 | 《评估敏感性》§5.6, p. 112, (6) | [彩票例中对断言许可的信念](notes/entries/12-MacFarlane.md#3748) | [`lottery_and_belief_about_permission`](PhilosophyLean/Assessment.lean#L1513) |
+| 3749 | 《评估敏感性》§5.7, p. 115 | [吉姆再次被问到番茄](notes/entries/12-MacFarlane.md#3749) | [`jim_refuses_a_fresh_assertion`](PhilosophyLean/Assessment.lean#L1552) |
+| 3750 | 《评估敏感性》§5.7, p. 116 | [反身相信规范给出的判断](notes/entries/12-MacFarlane.md#3750) | [`belief_rule_on_the_projection`](PhilosophyLean/Assessment.lean#L1576) |
+| 3751 | 《评估敏感性》§6.2, p. 121 n. 4 | [把原有冲突算到了新态度上](notes/entries/12-MacFarlane.md#3751) | [`incoherence_already_present`](PhilosophyLean/Assessment.lean#L1624) |
+| 3752 | 《评估敏感性》§6.2, p. 122 | [保留原信度时能否接受新的信度](notes/entries/12-MacFarlane.md#3752) | [`adopting_a_precise_credence`](PhilosophyLean/Assessment.lean#L1649) |
+| 3753 | 《评估敏感性》§6.3, p. 124 | [「只吃」对另一份的限制](notes/entries/12-MacFarlane.md#3753) | [`frosting_only_and_cake_only`](PhilosophyLean/Assessment.lean#L1693) |
+| 3754 | 《评估敏感性》§6.4, p. 125 | [三点所说的一小时前](notes/entries/12-MacFarlane.md#3754) | [`earlier_hour_in_the_second_belief`](PhilosophyLean/Assessment.lean#L1733) |
+| 3755 | 《评估敏感性》§6.4, p. 126 n. 11 | [排除的三个性质对合取的限制](notes/entries/12-MacFarlane.md#3755) | [`common_enlargement_of_precluding_attitudes`](PhilosophyLean/Assessment.lean#L1754) |
+| 3756 | 《评估敏感性》§7.2.8, pp. 158–160, (13), (a)–(b) | [约翰的口味跟得上说话人的口味](notes/entries/12-MacFarlane.md#3756) | [`recognition_on_the_tracking_assumption`](PhilosophyLean/Assessment.lean#L2901) |
 | 3760 | 《从经验主义到表达主义》Introduction, pp. 2–4, cf. Ch. 4, pp. 171–172 | [作出断言就得容许在适当场合索取理由](notes/entries/13-Brandom.md#3760) | [`liabilityInAssertion`](PhilosophyLean/Brandom.lean#L241) |
 | 3761 | 《从经验主义到表达主义》Introduction, pp. 6–7 | [非推论取得的报告依赖推论所得的信念](notes/entries/13-Brandom.md#3761) | [`reportDependsOnConclusion`](PhilosophyLean/Brandom.lean#L253) |
 | 3762 | 《从经验主义到表达主义》Introduction, pp. 6, 22–23 | [经验作证所需的概念内容](notes/entries/13-Brandom.md#3762) | [`roleOfEvidence`](PhilosophyLean/Brandom.lean#L264) |
@@ -1491,3 +1810,18 @@
 | 校记 | 《法哲学原理》§338，初印本 342 页 | [使节、内部制度和私人生活](notes/companion/GPR.md#s19) | [`protectionsInWar`](notes/checks/GPR.lean#L239) |
 | 校记 | 《法哲学原理》§338，初印本 342 页 | [履行要求所保留的和平可能](notes/companion/GPR.md#s20) | [`aProspectWhenTheRequirementIsMet`](notes/checks/GPR.lean#L250) |
 | 校记 | 《法哲学原理》§339，初印本 342 页 | [民族习俗在战时与平时所维系的交往](notes/companion/GPR.md#s21) | [`customsOfTheNations`](notes/checks/GPR.lean#L260) |
+| 校记 | 《哲学全书》§§17–18, GW 20, 59–60 | [各门科学向更高领域的过渡](notes/companion/Enz.md#s1) | [`aScienceAndTheTransitionInItsOwnContent`](notes/checks/Enz.lean#L8) |
+| 校记 | 《哲学全书》§§61–62, GW 20, 100–102 | [雅可比谈继续解释条件](notes/companion/Enz.md#s2) | [`explainingTheCondition`](notes/checks/Enz.lean#L20) |
+| 校记 | 《哲学全书》§76, GW 20, 115–116 | [神的表象和外在事物的存在](notes/companion/Enz.md#s3) | [`inseparabilityAndContingentExistence`](notes/checks/Enz.lean#L37) |
+| 校记 | 《哲学全书》§§79–83, GW 20, 118–120 | [知性逻辑留下的方面](notes/companion/Enz.md#s4) | [`retainingOnlyTheUnderstanding`](notes/checks/Enz.lean#L49) |
+| 校记 | 《哲学全书》§§81–82, GW 20, 119–120 | [不同规定的具体统一](notes/companion/Enz.md#s5) | [`concreteUnityOfDistinctDeterminations`](notes/checks/Enz.lean#L65) |
+| 校记 | 《哲学全书》§84, GW 20, 121 | [度的终点和有的深化](notes/companion/Enz.md#s6) | [`theDeepeningOfBeingAtTheEndOfMeasure`](notes/checks/Enz.lean#L78) |
+| 校记 | 《哲学全书》§85, GW 20, 121–122 | [第三项由何种差别返回](notes/companion/Enz.md#s7) | [`theDifferenceFromWhichTheThirdReturns`](notes/checks/Enz.lean#L92) |
+| 校记 | 《哲学全书》§86, GW 20, 122–123 | [两个开端各自所含的中介](notes/companion/Enz.md#s8) | [`twoExpressionsTakenImmediately`](notes/checks/Enz.lean#L105) |
+| 校记 | 《哲学全书》§§87–88, GW 20, 123, 125–126 | [明示的规定怎样为有与无共有](notes/companion/Enz.md#s9) | [`anExplicatedDeterminationBelongsToBoth`](notes/checks/Enz.lean#L124) |
+| 校记 | 《哲学全书》§486, GW 20, 479–481 | [子女受教育的权利](notes/companion/Enz.md#s11) | [`theRightToAnEducation`](notes/checks/Enz.lean#L144) |
+| 校记 | 《哲学全书》§§532–534, GW 20, 505–507 | [从社会财富中取得物品的能力](notes/companion/Enz.md#s12) | [`theAbilityToAcquireFromCommonWealth`](notes/checks/Enz.lean#L157) |
+| 校记 | 《全书》§577 后引亚里士多德《形而上学》Λ 7，1072b | [亚里士多德论神的生命](notes/companion/Enz.md#s13) | [`lifeInTheActivityOfIntellect`](notes/checks/Enz.lean#L169) |
+| 校记 | 《哲学全书》§529, GW 20, 501–503 | [三种年限之间仍可细分](notes/companion/Enz.md#s15) | [`theThreeTermsAndFurtherDistinctions`](notes/checks/Enz.lean#L193) |
+| 校记 | 《哲学全书》§§31, 85, GW 20, 71–72, 121–122 | [形而上学定义所据的主词](notes/companion/Enz.md#s16) | [`theSubstrateOfAMetaphysicalDefinition`](notes/checks/Enz.lean#L205) |
+| 校记 | 《哲学全书》§185, GW 20, 194–195 | [前提和推论的数目](notes/companion/Enz.md#s17) | [`immediatePremisesAndInferences`](notes/checks/Enz.lean#L223) |

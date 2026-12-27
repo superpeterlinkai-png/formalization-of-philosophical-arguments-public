@@ -20,9 +20,11 @@ The edition keeps the numbered crosswalk. [Statement revisions](REVISIONS.md) li
 ## Substantive editorial changes
 
 - Cases 5 and 7 clarify the scope of negation and the assumed link between material legislation and a variable desire. Case 8 confines the epistemic claim to what the derivation establishes.
-- Cases 10–11 spell out a conditional premise about disinterested pleasure. Case 21 makes the demand bound explicit.
+- Cases 10–11 spell out a conditional premise about disinterested pleasure.
+- [Cases 16–18](READINGS.md#c16) follow the standpoint taken in §17 through to §574, the premise links in §189 and the references to the first two appearances in §577. The earlier assumption of three maps giving pointwise returns has been removed.
+- [Cases 20–21](READINGS.md#c20) follow the consequences of the two expedients in §245 and the search described in §246.
 - Case 25 avoids assuming strict decrease in the count of an arbitrary concept when an instance is removed.
-- Cases 51 and 53 distinguish an observable baseline from the first later report and a sufficient persistence assumption from a necessary condition.
+- [Cases 48–50](READINGS.md#c48) examine possible languages and expression types in Brandom’s reading of Sellars. [Cases 51–53](READINGS.md#c51) follow Velleman’s account of agency with an avatar, the expectation he introduces by analogy and his description of the two selves.
 - The references for Kant’s first critique use A/B pagination where the working edition previously relied on a transcription. References for Frege, Russell and Carnap identify printed locations and relevant digital editions.
 
 ## Status of the manuscripts

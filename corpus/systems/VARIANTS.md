@@ -148,7 +148,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V8
 
-`SystemTransitions.Tools.selection`　[黑格尔正文第 307 行](Hegel.md#L307) · [Lean 声明与证明](../systems/Transitions.lean#L122)
+`SystemTransitions.Tools.selection`　[黑格尔正文第 311 行](Hegel.md#L311) · [Lean 声明与证明](../systems/Transitions.lean#L122)
 
 给定备选关系、使用关系、起点和目标。每个起点都能选到一个可用且凡使用都达到目标的备选项，当且仅当备选关系中有一个子关系与某一工具条件一起满足手段的各项要求。
 
@@ -168,7 +168,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V9
 
-`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 307 行](Hegel.md#L307) · [Lean 声明与证明](../systems/Transitions.lean#L138)
+`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 311 行](Hegel.md#L311) · [Lean 声明与证明](../systems/Transitions.lean#L138)
 
 在两项的域中，可让每个起点都有合用的备选项，且每项都至少有一种使用结果，却找不到一个工具条件，能以整个备选关系作为准备关系而满足手段的全部要求。
 
@@ -348,7 +348,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V18
 
-`SystemPractice.Speech.oldRuleImpossible`　[麦克法兰正文第 139 行](MacFarlane.md#L139) · [Lean 声明与证明](../systems/Practice.lean#L14)
+`SystemPractice.Speech.oldRuleImpossible`　[麦克法兰正文第 193 行](MacFarlane.md#L193) · [Lean 声明与证明](../systems/Practice.lean#L14)
 
 「对任意两个命题 a、r，都同时有 a 不成立且 r 不成立」不能成立。
 
@@ -368,7 +368,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V19
 
-`SystemPractice.Speech.oneAct`　[麦克法兰正文第 3 行](MacFarlane.md#L3) · [麦克法兰正文第 139 行](MacFarlane.md#L139) · [Lean 声明与证明](../systems/Practice.lean#L38)
+`SystemPractice.Speech.oneAct`　[麦克法兰正文第 3 行](MacFarlane.md#L3) · [麦克法兰正文第 193 行](MacFarlane.md#L193) · [Lean 声明与证明](../systems/Practice.lean#L38)
 
 从任意记录撤回行动 i 后，与 i 相连的答辩责任和凭它行事的资格均告解除。先前是否已被人依据的记录保持原样，对每项不同于 i 的行动，承诺、答辩责任和依赖资格各自保持。
 
@@ -388,7 +388,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V20
 
-`SystemPractice.Speech.stillStanding`　[麦克法兰正文第 139 行](MacFarlane.md#L139) · [Lean 声明与证明](../systems/Practice.lean#L53)
+`SystemPractice.Speech.stillStanding`　[麦克法兰正文第 193 行](MacFarlane.md#L193) · [Lean 声明与证明](../systems/Practice.lean#L53)
 
 若第 i 项承诺还在，p 在使用处 u 据 u 评为真、据 a 评为假，则按 u 评不要求撤回，按 a 评要求撤回。撤去第 i 项后，按 a 评也不再要求撤回这一项。
 
@@ -408,7 +408,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V21
 
-`SystemPractice.Speech.twoLiveActs`　[麦克法兰正文第 139 行](MacFarlane.md#L139) · [Lean 声明与证明](../systems/Practice.lean#L59)
+`SystemPractice.Speech.twoLiveActs`　[麦克法兰正文第 193 行](MacFarlane.md#L193) · [Lean 声明与证明](../systems/Practice.lean#L59)
 
 以自然数编号，可以有记录和一项主张，使第零项承诺在撤回前有效，该主张在使用处零据零评为真、据一评为假。撤回第零项后仍有它先前被人依据的记录，第一项仍有答辩责任和依赖资格。
 

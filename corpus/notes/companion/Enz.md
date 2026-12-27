@@ -4,187 +4,187 @@
 
 ## S1
 
-`Recheck.Enz.fourthPlace`　[Lean 声明与证明](../checks/Enz.lean#L8) · [原条 0939](../entries/05-Enz.md#0939)
+`Recheck.Enz.aScienceAndTheTransitionInItsOwnContent`　[Lean 声明与证明](../checks/Enz.lean#L8) · [原条 0939](../entries/05-Enz.md#0939)
 
-可以有全部三位且两项规定互斥，仍有第四项与起始位同类却不等于三位中任何一项。
+若每一门特殊科学的内容都是同一理念在本领域的一个规定，认识该规定也要在它自身中认识越出这一领域的过渡，那么有关该内容的认识同时指向本门的对象和它向更高领域的过渡。
 
-**范围**　取二值的有序对。只按两项规定分类确实没有区分同类中多个成员的力量。
+**范围**　第 18 节附释所说「流动的环节」是两步的联系。higher 指原文的更高领域。
 
 ~~~text
-∃ (outside : Bool × Bool → Prop), ∃ (returned : Bool × Bool → Prop), ∃ (l : Bool × Bool), ∃ (n : Bool × Bool), ∃ (s : Bool × Bool), ∃ (z : Bool × Bool), (¬outside l ∧ ¬returned l) ∧ outside n ∧ returned s ∧ (∀ (x : Bool × Bool), outside x → ¬returned x) ∧ PhilosophyLean.HegelEncyclopedia.Introduction.Profile outside returned z l ∧ z ≠ l ∧ z ≠ n ∧ z ≠ s
+∀ {I F : Type} (content flowing : I → F → Prop) (higher transition : F → F → Prop) (inContent : I → F → F → Prop), (∀ (i : I) (f : F), content i f → flowing i f) → (∀ (i : I) (f : F), flowing i f → ∃ (g : F), higher f g ∧ inContent i f g) → (∀ (i : I) (f g : F), inContent i f g → transition f g) → ∀ (i : I) (f : F), content i f → ∃ (g : F), content i f ∧ higher f g ∧ transition f g ∧ inContent i f g
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Prod Bool Bool → Prop) fun (outside : Prod Bool Bool → Prop) => @Exists (Prod Bool Bool → Prop) fun (returned : Prod Bool Bool → Prop) => @Exists (Prod Bool Bool) fun (l : Prod Bool Bool) => @Exists (Prod Bool Bool) fun (n : Prod Bool Bool) => @Exists (Prod Bool Bool) fun (s : Prod Bool Bool) => @Exists (Prod Bool Bool) fun (z : Prod Bool Bool) => And (And (Not (outside l)) (Not (returned l))) (And (outside n) (And (returned s) (And (∀ (x : Prod Bool Bool), outside x → Not (returned x)) (And (@PhilosophyLean.HegelEncyclopedia.Introduction.Profile (Prod Bool Bool) outside returned z l) (And (@Ne (Prod Bool Bool) z l) (And (@Ne (Prod Bool Bool) z n) (@Ne (Prod Bool Bool) z s)))))))
+∀ {I F : Type} (content flowing : I → F → Prop) (higher transition : F → F → Prop) (inContent : I → F → F → Prop), (∀ (i : I) (f : F), content i f → flowing i f) → (∀ (i : I) (f : F), flowing i f → @Exists F fun (g : F) => And (higher f g) (inContent i f g)) → (∀ (i : I) (f g : F), inContent i f g → transition f g) → ∀ (i : I) (f : F), content i f → @Exists F fun (g : F) => And (content i f) (And (higher f g) (And (transition f g) (inContent i f g)))
 ~~~
 
 </details>
 
 ## S2
 
-`Recheck.Enz.selfDependency`　[Lean 声明与证明](../checks/Enz.lean#L23) · [原条 0972](../entries/05-Enz.md#0972)
+`Recheck.Enz.explainingTheCondition`　[Lean 声明与证明](../checks/Enz.lean#L20) · [原条 0972](../entries/05-Enz.md#0972)
 
-只说每一项都有条件，仍可每一项都只以自己为条件。
+若对每个有条件者都继续用同一种解释，那么所举的条件本身又须由另一项来说明。在相接的两次说明中，两项条件都还是有条件者。
 
-**范围**　“后退”若要求新项，就得约束关系。原证明所选后继例满足更强条件。
+**范围**　按第 62 节说明所述雅可比的立场。「继续解释」另列为前提。相邻两项各有别，未要求前后所有项互异。
 
 ~~~text
-∃ (r : Bool → Bool → Prop), (∀ (i : Bool), ∃ (j : Bool), r i j) ∧ (∀ (i j : Bool), r i j → i = j) ∧ ¬∃ (i : Bool), ∀ (j : Bool), ¬r i j
+∀ {X : Type} (explained conditioned unconditioned : X → Prop) (conditionOf : X → X → Prop), (∀ (x : X), explained x → ∃ (y : X), conditionOf y x ∧ y ≠ x) → (∀ (x y : X), conditionOf y x → conditioned y) → (∀ (y : X), unconditioned y → ¬conditioned y) → (∀ (y : X), conditioned y → explained y) → ∀ (x : X), explained x → ∃ (y : X), ∃ (z : X), conditionOf y x ∧ y ≠ x ∧ conditioned y ∧ conditionOf z y ∧ z ≠ y ∧ conditioned z ∧ ¬unconditioned z
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Bool → Prop) fun (r : Bool → Bool → Prop) => And (∀ (i : Bool), @Exists Bool fun (j : Bool) => r i j) (And (∀ (i j : Bool), r i j → @Eq Bool i j) (Not (@Exists Bool fun (i : Bool) => ∀ (j : Bool), Not (r i j))))
+∀ {X : Type} (explained conditioned unconditioned : X → Prop) (conditionOf : X → X → Prop), (∀ (x : X), explained x → @Exists X fun (y : X) => And (conditionOf y x) (@Ne X y x)) → (∀ (x y : X), conditionOf y x → conditioned y) → (∀ (y : X), unconditioned y → Not (conditioned y)) → (∀ (y : X), conditioned y → explained y) → ∀ (x : X), explained x → @Exists X fun (y : X) => @Exists X fun (z : X) => And (conditionOf y x) (And (@Ne X y x) (And (conditioned y) (And (conditionOf z y) (And (@Ne X z y) (And (conditioned z) (Not (unconditioned z)))))))
 ~~~
 
 </details>
 
 ## S3
 
-`Recheck.Enz.oneTrueOneFalse`　[Lean 声明与证明](../checks/Enz.lean#L29) · [原条 0980](../entries/05-Enz.md#0980)
+`Recheck.Enz.inseparabilityAndContingentExistence`　[Lean 声明与证明](../checks/Enz.lean#L37) · [原条 0980](../entries/05-Enz.md#0980)
 
-可让在场的两项一真一假。从在场读数不能恢复其真假。
+在第 76 节所述的两种立场中，神的表象同存在不可分，外在感性事物的存在却可同其本质分开。在此前提下，同一项不能同时按这两种规定来取。
 
-**范围**　增加的真例排除了一律为假的常值解释。
+**范围**　这里对读黑格尔概括的第 2、3 点。关于神的条件取自他对直接知识和笛卡尔哲学的转述。
 
 ~~~text
-∃ (p : Bool → Prop), ∃ (t : Bool → Prop), (∀ (i : Bool), p i) ∧ t true ∧ ¬t false ∧ ¬∃ (read : Prop → Prop), ∀ (i : Bool), read (p i) ↔ t i
+∀ {X : Type} (divine externalThing contingent separable necessary : X → Prop), (∀ (x : X), divine x → necessary x) → (∀ (x : X), externalThing x → contingent x) → (∀ (x : X), contingent x → separable x) → (∀ (x : X), necessary x → ¬separable x) → ∀ (x : X), divine x → ¬externalThing x
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Prop) fun (p : Bool → Prop) => @Exists (Bool → Prop) fun (t : Bool → Prop) => And (∀ (i : Bool), p i) (And (t true) (And (Not (t false)) (Not (@Exists (Prop → Prop) fun (read : Prop → Prop) => ∀ (i : Bool), Iff (read (p i)) (t i)))))
+∀ {X : Type} (divine externalThing contingent separable necessary : X → Prop), (∀ (x : X), divine x → necessary x) → (∀ (x : X), externalThing x → contingent x) → (∀ (x : X), contingent x → separable x) → (∀ (x : X), necessary x → Not (separable x)) → ∀ (x : X), divine x → Not (externalThing x)
 ~~~
 
 </details>
 
 ## S4
 
-`Recheck.Enz.deficientRecords`　[Lean 声明与证明](../checks/Enz.lean#L37) · [原条 0985](../entries/05-Enz.md#0985)
+`Recheck.Enz.retainingOnlyTheUnderstanding`　[Lean 声明与证明](../checks/Enz.lean#L49) · [原条 0985](../entries/05-Enz.md#0985)
 
-对每个布尔输入 x，重复写 x 的记录首位保留输入，第二位不与它相反，整对能辨认输入。固定写成 (假,真) 的记录不能据此认出 x，重复写 x 的反值则首位不保留 x。
+若知性逻辑是从思辨逻辑中略去辩证和积极理性的方面所得，那么在每一个逻辑内容上，略去的都有原来属于它的规定，保留下来的也仍是它的一面。
 
-**范围**　三项检验分别施于同一记录。有些失败联合发生，未断言三者相互独立。
+**范围**　第 79 节规定三面同属各个逻辑实项。第 82 节说明第三点写出省略的内容。
 
 ~~~text
-∀ (x : Bool), PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => (i, i)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.abstract ∧ ¬PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => (i, i)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.dialectical ∧ PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => (i, i)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.speculative ∧ ¬PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (x : Bool) => (false, true)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.speculative ∧ ¬PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => (!i, !i)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.abstract
+∀ {C D : Type} (logical : C → Prop) (contains retained : C → D → Prop) (understanding dialectic speculative : D), (∀ (c : C), logical c → contains c understanding ∧ contains c dialectic ∧ contains c speculative) → (∀ (c : C), logical c → retained c understanding) → (∀ (c : C), logical c → ¬retained c dialectic ∧ ¬retained c speculative) → ∀ (c : C), logical c → (∃ (d : D), contains c d ∧ retained c d) ∧ (contains c dialectic ∧ ¬retained c dialectic) ∧ contains c speculative ∧ ¬retained c speculative
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (x : Bool), And (PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => @Prod.mk Bool Bool i i) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.abstract) (And (Not (PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => @Prod.mk Bool Bool i i) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.dialectical)) (And (PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => @Prod.mk Bool Bool i i) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.speculative) (And (Not (PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (x : Bool) => @Prod.mk Bool Bool false true) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.speculative)) (Not (PhilosophyLean.HegelEncyclopedia.LogicEntry.sideIn (fun (i : Bool) => @Prod.mk Bool Bool (not i) (not i)) x PhilosophyLean.HegelEncyclopedia.LogicEntry.LogicalSide.abstract)))))
+∀ {C D : Type} (logical : C → Prop) (contains retained : C → D → Prop) (understanding dialectic speculative : D), (∀ (c : C), logical c → And (contains c understanding) (And (contains c dialectic) (contains c speculative))) → (∀ (c : C), logical c → retained c understanding) → (∀ (c : C), logical c → And (Not (retained c dialectic)) (Not (retained c speculative))) → ∀ (c : C), logical c → And (@Exists D fun (d : D) => And (contains c d) (retained c d)) (And (And (contains c dialectic) (Not (retained c dialectic))) (And (contains c speculative) (Not (retained c speculative))))
 ~~~
 
 </details>
 
 ## S5
 
-`Recheck.Enz.recoverPair`　[Lean 声明与证明](../checks/Enz.lean#L50) · [原条 0987](../entries/05-Enz.md#0987)
+`Recheck.Enz.concreteUnityOfDistinctDeterminations`　[Lean 声明与证明](../checks/Enz.lean#L65) · [原条 0987](../entries/05-Enz.md#0987)
 
-若完全遵照原项和其反转成对的编码，仅给出第一项就能复原整对。任意配对上办不到。
+若否定彼此对立规定的结果包含它们，而不同规定在同一个统一中使它成为具体的，这一结果的统一就是具体的。
 
-**范围**　“由知性记录读不出结果”需留下不同的后续可能。当前二值例把后续固定了。
+**范围**　把第 82 节说明第一点所说结果中的保留，用在第二点所说的具体思想上。对立规定有别是明确条件。
 
 ~~~text
-(∃ (read : Bool → Bool × Bool), ∀ (x : Bool), read (PhilosophyLean.HegelEncyclopedia.LogicEntry.understandingOnly x) = PhilosophyLean.HegelEncyclopedia.LogicEntry.determinateResult x) ∧ ¬∃ (read : Bool → Bool × Bool), ∀ (p : Bool × Bool), read p.fst = p
+∀ {R D : Type} (negates contains : R → D → Prop) (opposed : D → D → Prop) (concrete : R → Prop), (∀ (r : R) (d : D), negates r d → contains r d) → (∀ (d e : D), opposed d e → d ≠ e) → (∀ (r : R), (∃ (d : D), ∃ (e : D), contains r d ∧ contains r e ∧ d ≠ e) → concrete r) → ∀ (r : R) (a b : D), opposed a b → negates r a → negates r b → contains r a ∧ contains r b ∧ concrete r
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-And (@Exists (Bool → Prod Bool Bool) fun (read : Bool → Prod Bool Bool) => ∀ (x : Bool), @Eq (Prod Bool Bool) (read (PhilosophyLean.HegelEncyclopedia.LogicEntry.understandingOnly x)) (PhilosophyLean.HegelEncyclopedia.LogicEntry.determinateResult x)) (Not (@Exists (Bool → Prod Bool Bool) fun (read : Bool → Prod Bool Bool) => ∀ (p : Prod Bool Bool), @Eq (Prod Bool Bool) (read (@Prod.fst Bool Bool p)) p))
+∀ {R D : Type} (negates contains : R → D → Prop) (opposed : D → D → Prop) (concrete : R → Prop), (∀ (r : R) (d : D), negates r d → contains r d) → (∀ (d e : D), opposed d e → @Ne D d e) → (∀ (r : R), (@Exists D fun (d : D) => @Exists D fun (e : D) => And (contains r d) (And (contains r e) (@Ne D d e))) → concrete r) → ∀ (r : R) (a b : D), opposed a b → negates r a → negates r b → And (contains r a) (And (contains r b) (concrete r))
 ~~~
 
 </details>
 
 ## S6
 
-`Recheck.Enz.separateDirections`　[Lean 声明与证明](../checks/Enz.lean#L59) · [原条 0989](../entries/05-Enz.md#0989)
+`Recheck.Enz.theDeepeningOfBeingAtTheEndOfMeasure`　[Lean 声明与证明](../checks/Enz.lean#L78) · [原条 0989](../entries/05-Enz.md#0989)
 
-可有一次外展而无相应内入，也可有一次内入而无相应外展，两方向还可同在。
+当有的展开达到总体时，直接性被扬弃。若质和量的统一在自己的否定中恢复，以这样的恢复和直接性的扬弃为自我中介的条件，则这一统一既表现了有的深入，也有了本质的规定。
 
-**范围**　关系分别给定时三种组合都可构造，若从同一运动定义二者，需另查相互约束。
+**范围**　合读第 84 节的预告和第 110、111 节的过渡。恢复、达到总体两项分别列明。
 
 ~~~text
-∃ (out : Nat → Nat → Prop), ∃ (back : Nat → Nat → Prop), (out 0 1 ∧ ¬back 1 0) ∧ (back 2 1 ∧ ¬out 1 2) ∧ out 2 3 ∧ back 3 2
+∀ {S : Type} (advance unfolds deepens totality sublated restored mediated essence : S → Prop), (∀ (s : S), advance s → unfolds s ∧ deepens s) → (∀ (s : S), unfolds s → totality s → sublated s) → (∀ (s : S), restored s → sublated s → mediated s) → (∀ (s : S), mediated s → essence s) → ∀ (s : S), advance s → totality s → restored s → deepens s ∧ sublated s ∧ mediated s ∧ essence s
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Nat → Nat → Prop) fun (out : Nat → Nat → Prop) => @Exists (Nat → Nat → Prop) fun (back : Nat → Nat → Prop) => And (And (out 0 1) (Not (back 1 0))) (And (And (back 2 1) (Not (out 1 2))) (And (out 2 3) (back 3 2)))
+∀ {S : Type} (advance unfolds deepens totality sublated restored mediated essence : S → Prop), (∀ (s : S), advance s → And (unfolds s) (deepens s)) → (∀ (s : S), unfolds s → totality s → sublated s) → (∀ (s : S), restored s → sublated s → mediated s) → (∀ (s : S), mediated s → essence s) → ∀ (s : S), advance s → totality s → restored s → And (deepens s) (And (sublated s) (And (mediated s) (essence s)))
 ~~~
 
 </details>
 
 ## S7
 
-`Recheck.Enz.threeOnARoute`　[Lean 声明与证明](../checks/Enz.lean#L67) · [原条 0990](../entries/05-Enz.md#0990)
+`Recheck.Enz.theDifferenceFromWhichTheThirdReturns`　[Lean 声明与证明](../checks/Enz.lean#L92) · [原条 0990](../entries/05-Enz.md#0990)
 
-有三个不同位置且沿一步关系可从第一到第二再到第三，仍可没有从第三到第一的一步。
+若首项本身是单纯的自身关系，第三项从差别返回这种关系，两者便都适合充当绝对者的定义。还能指出第三项从哪一差别返回。
 
-**范围**　原先的空关系见证可以替换为严格递增的实路。
+**范围**　第 85 节的「返回」在这里另以差别为其出发点。第 87 节说明另有「第二个定义」的说法。
 
 ~~~text
-∃ (r : Nat → Nat → Prop), ∃ (a : Nat), ∃ (b : Nat), ∃ (c : Nat), a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ r a b ∧ r b c ∧ ¬r c a
+∀ {D : Type} (simple definesAbsolute : D → Prop) (returnsFrom : D → D → Prop) (inDifference : D → Prop), (∀ (d m : D), returnsFrom d m → simple d ∧ inDifference m) → (∀ (d : D), simple d → definesAbsolute d) → ∀ (first third : D), simple first → (∃ (m : D), returnsFrom third m) → definesAbsolute first ∧ definesAbsolute third ∧ ∃ (m : D), inDifference m ∧ returnsFrom third m
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Nat → Nat → Prop) fun (r : Nat → Nat → Prop) => @Exists Nat fun (a : Nat) => @Exists Nat fun (b : Nat) => @Exists Nat fun (c : Nat) => And (@Ne Nat a b) (And (@Ne Nat b c) (And (@Ne Nat a c) (And (r a b) (And (r b c) (Not (r c a))))))
+∀ {D : Type} (simple definesAbsolute : D → Prop) (returnsFrom : D → D → Prop) (inDifference : D → Prop), (∀ (d m : D), returnsFrom d m → And (simple d) (inDifference m)) → (∀ (d : D), simple d → definesAbsolute d) → ∀ (first third : D), simple first → (@Exists D fun (m : D) => returnsFrom third m) → And (definesAbsolute first) (And (definesAbsolute third) (@Exists D fun (m : D) => And (inDifference m) (returnsFrom third m)))
 ~~~
 
 </details>
 
 ## S8
 
-`Recheck.Enz.mediatedHasAPrior`　[Lean 声明与证明](../checks/Enz.lean#L74) · [原条 0991](../entries/05-Enz.md#0991)
+`Recheck.Enz.twoExpressionsTakenImmediately`　[Lean 声明与证明](../checks/Enz.lean#L105) · [原条 0991](../entries/05-Enz.md#0991)
 
-任给先后关系和 x，若有两步通到 x，就不能说没有任何项先于 x。「若不能说没有任何项先于 x，就有两步通到 x」成立，当且仅当「若确有一项先于 x，就有两步通到 x」成立。
+对「我等于我」和「理智直观」分别施用第 86 节的条件。若它们各按含有中介或纯粹直接来取，而且各要作为第一开端，那么两者都得按直接的有来取。
 
-**范围**　先后只取一个给定关系。这里把是否有前驱和是否不同明确分开。
+**范围**　结论说纯粹直接的读法。把这两种形式当作第一开端是文中讨论的提议。
 
 ~~~text
-∀ {X : Type} (precedes : X → X → Prop) (x : X), ((∃ (a : X), ∃ (b : X), precedes a b ∧ precedes b x) → ¬∀ (t : X), ¬precedes t x) ∧ (((¬∀ (t : X), ¬precedes t x) → ∃ (a : X), ∃ (b : X), precedes a b ∧ precedes b x) ↔ (∃ (t : X), precedes t x) → ∃ (a : X), ∃ (b : X), precedes a b ∧ precedes b x)
+∀ {F : Type} (mediated beginning immediate pureBeing : F → Prop) (presupposes : F → F → Prop), (∀ (f : F), mediated f → ∃ (a : F), presupposes f a) → (∀ (f : F), beginning f → ∀ (a : F), ¬presupposes f a) → (∀ (f : F), immediate f → pureBeing f) → ∀ (identity intellectualIntuition : F), mediated identity ∨ immediate identity → mediated intellectualIntuition ∨ immediate intellectualIntuition → beginning identity → beginning intellectualIntuition → (immediate identity ∧ pureBeing identity) ∧ immediate intellectualIntuition ∧ pureBeing intellectualIntuition
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (precedes : X → X → Prop) (x : X), And ((@Exists X fun (a : X) => @Exists X fun (b : X) => And (precedes a b) (precedes b x)) → Not (∀ (t : X), Not (precedes t x))) (Iff (Not (∀ (t : X), Not (precedes t x)) → @Exists X fun (a : X) => @Exists X fun (b : X) => And (precedes a b) (precedes b x)) ((@Exists X fun (t : X) => precedes t x) → @Exists X fun (a : X) => @Exists X fun (b : X) => And (precedes a b) (precedes b x)))
+∀ {F : Type} (mediated beginning immediate pureBeing : F → Prop) (presupposes : F → F → Prop), (∀ (f : F), mediated f → @Exists F fun (a : F) => presupposes f a) → (∀ (f : F), beginning f → ∀ (a : F), Not (presupposes f a)) → (∀ (f : F), immediate f → pureBeing f) → ∀ (identity intellectualIntuition : F), Or (mediated identity) (immediate identity) → Or (mediated intellectualIntuition) (immediate intellectualIntuition) → beginning identity → beginning intellectualIntuition → And (And (immediate identity) (pureBeing identity)) (And (immediate intellectualIntuition) (pureBeing intellectualIntuition))
 ~~~
 
 </details>
 
 ## S9
 
-`Recheck.Enz.emptyHasNoArrow`　[Lean 声明与证明](../checks/Enz.lean#L89) · [原条 0995](../entries/05-Enz.md#0995)
+`Recheck.Enz.anExplicatedDeterminationBelongsToBoth`　[Lean 声明与证明](../checks/Enz.lean#L124) · [原条 0995](../entries/05-Enz.md#0995)
 
-若过渡仅依起点所具有的规定且没有到自己的过渡，则两个同样空的起点之间无论哪个方向都走不通。
+若同一结果分别从有和无中分析出来，而某项规定在它的明示内容之内，那么该规定为两端共有，不能充任一端独具的区别。
 
-**范围**　这标明了试图单凭空规定表给出有向过渡的代价。没有排除通过别的规定发生的运动。
+**范围**　第 88 节说明第一点把「包含」同「已设定」区分开。结论只论这一项明示的规定。
 
 ~~~text
-∀ {P X : Type} {d : P → X → Prop} {r : X → X → Prop} {x y : X}, (∀ (p : P), ¬d p x) → (∀ (p : P), ¬d p y) → (∀ (a b c : X), (∀ (p : P), d p a ↔ d p b) → r a c → r b c) → (∀ (a : X), ¬r a a) → ¬r x y ∧ ¬r y x
+∀ {C D : Type} (contains explicit : C → D → Prop) (step : C → C → Prop), (∀ (c r : C) (d : D), step c r → explicit r d → contains c d) → ∀ (being nothing result : C), step being result → step nothing result → ∀ (d : D), explicit result d → (contains being d ∧ contains nothing d) ∧ ¬(contains being d ∧ ¬contains nothing d ∨ contains nothing d ∧ ¬contains being d)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {P X : Type} {d : P → X → Prop} {r : X → X → Prop} {x y : X}, (∀ (p : P), Not (d p x)) → (∀ (p : P), Not (d p y)) → (∀ (a b c : X), (∀ (p : P), Iff (d p a) (d p b)) → r a c → r b c) → (∀ (a : X), Not (r a a)) → And (Not (r x y)) (Not (r y x))
+∀ {C D : Type} (contains explicit : C → D → Prop) (step : C → C → Prop), (∀ (c r : C) (d : D), step c r → explicit r d → contains c d) → ∀ (being nothing result : C), step being result → step nothing result → ∀ (d : D), explicit result d → And (And (contains being d) (contains nothing d)) (Not (Or (And (contains being d) (Not (contains nothing d))) (And (contains nothing d) (Not (contains being d)))))
 ~~~
 
 </details>
 
 ## S10
 
-`Recheck.Enz.lowerAfterExpansion`　[Lean 声明与证明](../checks/Enz.lean#L98) · [原条 1058](../entries/05-Enz.md#1058)
+`Recheck.Enz.lowerAfterExpansion`　[Lean 声明与证明](../checks/Enz.lean#L139) · [原条 1058](../entries/05-Enz.md#1058)
 
 正重量不变且初始体积为正时，严格扩张使新体积也为正，并使新比重严格较小。
 
@@ -204,67 +204,67 @@ And (@Exists (Bool → Prod Bool Bool) fun (read : Bool → Prod Bool Bool) => �
 
 ## S11
 
-`Recheck.Enz.whoIsBound`　[Lean 声明与证明](../checks/Enz.lean#L103) · [原条 1076](../entries/05-Enz.md#1076)
+`Recheck.Enz.theRightToAnEducation`　[Lean 声明与证明](../checks/Enz.lean#L144) · [原条 1076](../entries/05-Enz.md#1076)
 
-就两个人和一件事可以安排权利与义务，使任意一方对另一方有权利当且仅当对方对他负有同项义务。甲（false）对乙（true）有此权利，乙对甲负有此义务，甲却不对任何人负同项义务。
+若子女的服从以成为自由的人所需的教养为内容，这内容既是其义务也是其权利。父母一方与此相应的教养义务随之有了具体对象。
 
-**范围**　同一主体如何既享有这项权利又负有义务，需要另写主体与自由意志内容的关系。
+**范围**　第 486 节附释以子女的服从和受教养的权利为例。父母须提供教养，是把这里的权利放回家庭关系时补出的条件。
 
 ~~~text
-∃ (right : Bool → Bool → Unit → Prop), ∃ (duty : Bool → Bool → Unit → Prop), (∀ (a b : Bool) (i : Unit), right a b i ↔ duty b a i) ∧ right false true () ∧ (∀ (b : Bool), ¬duty false b ()) ∧ duty true false ()
+∀ {P C : Type} (right duty freedomIn : P → C → Prop) (parentOf mustEducate : P → P → Prop), (∀ (p : P) (c : C), right p c ↔ freedomIn p c) → (∀ (p : P) (c : C), duty p c ↔ freedomIn p c) → ∀ (education : C) (child : P), duty child education → (∀ (p c : P), parentOf p c → right c education → mustEducate p c) → right child education ∧ ∀ (p : P), parentOf p child → mustEducate p child
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Bool → Unit → Prop) fun (right : Bool → Bool → Unit → Prop) => @Exists (Bool → Bool → Unit → Prop) fun (duty : Bool → Bool → Unit → Prop) => And (∀ (a b : Bool) (i : Unit), Iff (right a b i) (duty b a i)) (And (right false true Unit.unit) (And (∀ (b : Bool), Not (duty false b Unit.unit)) (duty true false Unit.unit)))
+∀ {P C : Type} (right duty freedomIn : P → C → Prop) (parentOf mustEducate : P → P → Prop), (∀ (p : P) (c : C), Iff (right p c) (freedomIn p c)) → (∀ (p : P) (c : C), Iff (duty p c) (freedomIn p c)) → ∀ (education : C) (child : P), duty child education → (∀ (p c : P), parentOf p c → right c education → mustEducate p c) → And (right child education) (∀ (p : P), parentOf p child → mustEducate p child)
 ~~~
 
 </details>
 
 ## S12
 
-`Recheck.Enz.unevenWelfare`　[Lean 声明与证明](../checks/Enz.lean#L111) · [原条 1086](../entries/05-Enz.md#1086)
+`Recheck.Enz.theAbilityToAcquireFromCommonWealth`　[Lean 声明与证明](../checks/Enz.lean#L157) · [原条 1086](../entries/05-Enz.md#1086)
 
-可以两项权利同样有保障，福利却一项有一项缺。
+若有个人所需的一项物品在社会上可得，个人却没有取得它的能力，而满足这项需要必须取得此物，那么这个人没有得到所需之物，需要也未获满足。
 
-**范围**　这个反例保留了有福利的正例，仍未给出福利怎样由制度提供。
+**范围**　第 533 节所列的偶然因素包括需要的变化、地理环境和与其他民族的联系。这里单取它最后一项，个人从普遍财富中为自己取得财物的能力有条件。
 
 ~~~text
-∃ (right : Bool → Prop), ∃ (welfare : Bool → Prop), (∀ (x : Bool), right x) ∧ welfare true ∧ ¬welfare false ∧ ¬PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.Determined right welfare
+∀ {P G : Type} (available : G → Prop) (needs canAcquire obtains : P → G → Prop) (satisfaction : P → Prop), (∀ (p : P) (g : G), needs p g → satisfaction p → obtains p g) → (∀ (p : P) (g : G), obtains p g → canAcquire p g) → (∃ (p : P), ∃ (g : G), available g ∧ needs p g ∧ ¬canAcquire p g) → ∃ (p : P), ∃ (g : G), available g ∧ needs p g ∧ ¬obtains p g ∧ ¬satisfaction p
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Prop) fun (right : Bool → Prop) => @Exists (Bool → Prop) fun (welfare : Bool → Prop) => And (∀ (x : Bool), right x) (And (welfare true) (And (Not (welfare false)) (Not (@PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.Determined Bool Prop right welfare))))
+∀ {P G : Type} (available : G → Prop) (needs canAcquire obtains : P → G → Prop) (satisfaction : P → Prop), (∀ (p : P) (g : G), needs p g → satisfaction p → obtains p g) → (∀ (p : P) (g : G), obtains p g → canAcquire p g) → (@Exists P fun (p : P) => @Exists G fun (g : G) => And (available g) (And (needs p g) (Not (canAcquire p g)))) → @Exists P fun (p : P) => @Exists G fun (g : G) => And (available g) (And (needs p g) (And (Not (obtains p g)) (Not (satisfaction p))))
 ~~~
 
 </details>
 
 ## S13
 
-`Recheck.Enz.alongSquares`　[Lean 声明与证明](../checks/Enz.lean#L119) · [原条 1104](../entries/05-Enz.md#1104)
+`Recheck.Enz.lifeInTheActivityOfIntellect`　[Lean 声明与证明](../checks/Enz.lean#L169) · [原条 1104](../entries/05-Enz.md#1104)
 
-限定在非负整数时刻的同一条平方轨迹上，只给当前位置就可唯一确定下一位置。
+若理智的现实活动是生命，而神就是这种活动，且这种活动自身就是永恒的生命，那么神具有生命，且这生命永恒。
 
-**范围**　此时位置已足以恢复时刻。原反例允许同一位置配上不同步差，不在这条轨迹之内。
+**范围**　此处读第 577 节之后另页所引亚里士多德希腊文末段。1830 年本第 600 页与 GW 20 第 572 页题 XI. 7，通行本卷次为《形而上学》Λ 7，即 XII. 7。
 
 ~~~text
-∃ (move : Nat → Option Nat), ∀ (t : Nat), move (t * t) = some ((t + 1) * (t + 1))
+∀ {X : Type} (activityOfIntellect life eternalLife : X → Prop), (∀ (x : X), activityOfIntellect x → life x) → (∀ (x : X), activityOfIntellect x → life x → eternalLife x) → ∀ (god activity : X), activityOfIntellect activity → god = activity → life god ∧ eternalLife god
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Nat → Option Nat) fun (move : Nat → Option Nat) => ∀ (t : Nat), @Eq (Option Nat) (move (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) t t)) (@some Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) t 1) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) t 1)))
+∀ {X : Type} (activityOfIntellect life eternalLife : X → Prop), (∀ (x : X), activityOfIntellect x → life x) → (∀ (x : X), activityOfIntellect x → life x → eternalLife x) → ∀ (god activity : X), activityOfIntellect activity → @Eq X god activity → And (life god) (eternalLife god)
 ~~~
 
 </details>
 
 ## S14
 
-`Recheck.Enz.originalFractions`　[Lean 声明与证明](../checks/Enz.lean#L134) · [原条 1132](../entries/05-Enz.md#1132)
+`Recheck.Enz.originalFractions`　[Lean 声明与证明](../checks/Enz.lean#L181) · [原条 1132](../entries/05-Enz.md#1132)
 
 同以一年若干等份计，能精确写出半、四分之三和五分之四时，份数必为二十的倍数，反之也成立。原例的四个年数在二十分格上依次为五十、五十五、五十六、六十。
 
@@ -284,67 +284,67 @@ And (@Exists (Bool → Prod Bool Bool) fun (read : Bool → Prod Bool Bool) => �
 
 ## S15
 
-`Recheck.Enz.middleUnderdetermined`　[Lean 声明与证明](../checks/Enz.lean#L146) · [原条 1132](../entries/05-Enz.md#1132)
+`Recheck.Enz.theThreeTermsAndFurtherDistinctions`　[Lean 声明与证明](../checks/Enz.lean#L193) · [原条 1132](../entries/05-Enz.md#1132)
 
-同在原书给出的四个备选年数中取值，刑期随等级严格增加、最低最高两端又固定，中等刑期仍有两种不同选法。
+第 529 节所列二年半、二年又四分之三、二年又五分之四都可在其上与三年之间再细分。任给一个低于三年的年数，还能在它和三年之间按递增次序接连取出两个年数。
 
-**范围**　两种选法只差二十分之一年。轻、中、重三级为强于原例的附加约束。
+**范围**　以有理数为可细分的年数。这里引入分母不同的两个分数，以交叉积严格比较。立法结束细分，仍须决定究竟取哪个数。
 
 ~~~text
-∃ (f : Fin 3 → Nat), ∃ (g : Fin 3 → Nat), (∀ (i : Fin 3), (f i = 50 ∨ f i = 55 ∨ f i = 56 ∨ f i = 60) ∧ (g i = 50 ∨ g i = 55 ∨ g i = 56 ∨ g i = 60)) ∧ (∀ (i j : Fin 3), i < j → f i < f j ∧ g i < g j) ∧ f 0 = g 0 ∧ f 2 = g 2 ∧ f 1 + 1 = g 1
+(0 < 2 ∧ 5 < 3 * 2) ∧ (0 < 4 ∧ 11 < 3 * 4) ∧ (0 < 5 ∧ 14 < 3 * 5) ∧ ∀ (a b : Nat), 0 < b → a < 3 * b → ∃ (c : Nat), ∃ (d : Nat), ∃ (e : Nat), ∃ (f : Nat), 0 < d ∧ 0 < f ∧ a * d < c * b ∧ c * f < e * d ∧ e < 3 * f
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Fin 3 → Nat) fun (f : Fin 3 → Nat) => @Exists (Fin 3 → Nat) fun (g : Fin 3 → Nat) => And (∀ (i : Fin 3), And (Or (@Eq Nat (f i) 50) (Or (@Eq Nat (f i) 55) (Or (@Eq Nat (f i) 56) (@Eq Nat (f i) 60)))) (Or (@Eq Nat (g i) 50) (Or (@Eq Nat (g i) 55) (Or (@Eq Nat (g i) 56) (@Eq Nat (g i) 60))))) (And (∀ (i j : Fin 3), @LT.lt (Fin 3) (@instLTFin 3) i j → And (@LT.lt Nat instLTNat (f i) (f j)) (@LT.lt Nat instLTNat (g i) (g j))) (And (@Eq Nat (f 0) (g 0)) (And (@Eq Nat (f 2) (g 2)) (@Eq Nat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (f 1) 1) (g 1)))))
+And (And (@LT.lt Nat instLTNat 0 2) (@LT.lt Nat instLTNat 5 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 3 2))) (And (And (@LT.lt Nat instLTNat 0 4) (@LT.lt Nat instLTNat 11 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 3 4))) (And (And (@LT.lt Nat instLTNat 0 5) (@LT.lt Nat instLTNat 14 (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 3 5))) (∀ (a b : Nat), @LT.lt Nat instLTNat 0 b → @LT.lt Nat instLTNat a (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 3 b) → @Exists Nat fun (c : Nat) => @Exists Nat fun (d : Nat) => @Exists Nat fun (e : Nat) => @Exists Nat fun (f : Nat) => And (@LT.lt Nat instLTNat 0 d) (And (@LT.lt Nat instLTNat 0 f) (And (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a d) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) c b)) (And (@LT.lt Nat instLTNat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) c f) (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) e d)) (@LT.lt Nat instLTNat e (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) 3 f))))))))
 ~~~
 
 </details>
 
 ## S16
 
-`Recheck.Enz.whenSubjectCanBeOmitted`　[Lean 声明与证明](../checks/Enz.lean#L157) · [原条 1148](../entries/05-Enz.md#1148)
+`Recheck.Enz.theSubstrateOfAMetaphysicalDefinition`　[Lean 声明与证明](../checks/Enz.lean#L205) · [原条 1148](../entries/05-Enz.md#1148)
 
-先让所说的内容可以随主项和谓项而定。恰当固定谓项、换主项总不改内容时，才可只凭谓项表达它。
+若「绝对者」和神作为定义中的主词都还只是未规定的基底，同一谓词加到这两个主词上，说出的思想规定相同。
 
-**范围**　可取拥有这种内容的某个主项作存在判准，主项域为空也相容。是否可略去主项成了待验的条件。
+**范围**　依第 85 节把绝对者取作思想形式中的神。限定在这种形而上学定义，不把这一结论推广到主词已有规定的全部判断。
 
 ~~~text
-∀ {A P : Type} (c : A → P → Prop), (∃ (f : P → Prop), ∀ (a : A) (p : P), c a p ↔ f p) ↔ ∀ (p : P) (a b : A), c a p ↔ c b p
+∀ {S P D : Type} (subject : S → D → Prop) (predicate : P → D → Prop) (statement : S → P → D → Prop) (indeterminate : S → Prop), (∀ (s : S) (p : P) (d : D), statement s p d ↔ subject s d ∨ predicate p d) → (∀ (s : S), indeterminate s → ∀ (d : D), ¬subject s d) → ∀ (absolute god : S), indeterminate absolute → indeterminate god → ∀ (p : P) (d : D), statement absolute p d ↔ statement god p d
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A P : Type} (c : A → P → Prop), Iff (@Exists (P → Prop) fun (f : P → Prop) => ∀ (a : A) (p : P), Iff (c a p) (f p)) (∀ (p : P) (a b : A), Iff (c a p) (c b p))
+∀ {S P D : Type} (subject : S → D → Prop) (predicate : P → D → Prop) (statement : S → P → D → Prop) (indeterminate : S → Prop), (∀ (s : S) (p : P) (d : D), Iff (statement s p d) (Or (subject s d) (predicate p d))) → (∀ (s : S), indeterminate s → ∀ (d : D), Not (subject s d)) → ∀ (absolute god : S), indeterminate absolute → indeterminate god → ∀ (p : P) (d : D), Iff (statement absolute p d) (statement god p d)
 ~~~
 
 </details>
 
 ## S17
 
-`Recheck.Enz.immediateLeaves`　[Lean 声明与证明](../checks/Enz.lean#L179) · [原条 1155](../entries/05-Enz.md#1155)
+`Recheck.Enz.immediatePremisesAndInferences`　[Lean 声明与证明](../checks/Enz.lean#L223) · [原条 1155](../entries/05-Enz.md#1155)
 
 在这种双前提的有限根据树中，未再推证的直接前提出现次数总比推论次数多一。
 
 **范围**　相同前提若在两支出现要数两次。若允许共享子证的图，应另行计算。
 
 ~~~text
-∀ (t : PhilosophyLean.HegelSyllogism.Grounding), Recheck.Enz.unproved t = Recheck.Enz.inferences t + 1
+∀ (t : PhilosophyLean.HegelSyllogism.Grounding), PhilosophyLean.HegelSyllogism.outstanding t = Recheck.Enz.inferences t + 1
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (t : PhilosophyLean.HegelSyllogism.Grounding), @Eq Nat (Recheck.Enz.unproved t) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (Recheck.Enz.inferences t) 1)
+∀ (t : PhilosophyLean.HegelSyllogism.Grounding), @Eq Nat (PhilosophyLean.HegelSyllogism.outstanding t) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (Recheck.Enz.inferences t) 1)
 ~~~
 
 </details>
 
 ## S18
 
-`Recheck.Enz.Orbit.periodLaw`　[Lean 声明与证明](../checks/Enz.lean#L197) · [原条 1055](../entries/05-Enz.md#1055)
+`Recheck.Enz.Orbit.periodLaw`　[Lean 声明与证明](../checks/Enz.lean#L241) · [原条 1055](../entries/05-Enz.md#1055)
 
 两椭圆的长轴、短轴、通径、周期分别以自然数 x、b、l、t 和 y、d、m、u 表示。若 l、m 为正且 b²=xl、d²=ym，则面积比例式 (xb)²mu²=(yd)²lt² 等价于 x³u²=y³t²。
 
@@ -364,7 +364,7 @@ And (@Exists (Bool → Prod Bool Bool) fun (read : Bool → Prod Bool Bool) => �
 
 ## S19
 
-`Recheck.Enz.Orbit.scale`　[Lean 声明与证明](../checks/Enz.lean#L213)
+`Recheck.Enz.Orbit.scale`　[Lean 声明与证明](../checks/Enz.lean#L257)
 
 任给自然数 q、a、b，若 q 为正，则方程 au＋qv＝bu 有正整数解 u、v，当且仅当 a 小于 b。
 
@@ -384,7 +384,7 @@ And (@Exists (Bool → Prod Bool Bool) fun (read : Bool → Prod Bool Bool) => �
 
 ## S20
 
-`Recheck.Enz.Orbit.conics`　[Lean 声明与证明](../checks/Enz.lean#L225) · [原条 1055](../entries/05-Enz.md#1055)
+`Recheck.Enz.Orbit.conics`　[Lean 声明与证明](../checks/Enz.lean#L269) · [原条 1055](../entries/05-Enz.md#1055)
 
 设自然数 p、l 均为正，令通径为 l，临界值为 c。方程 lu+lpv=cu 有正整数解当且仅当 l\<c，方程 cu+lpv=lu 有正整数解当且仅当 c\<l。两式都无正整数解当且仅当 l=c。
 
@@ -404,7 +404,7 @@ And (@Exists (Bool → Prod Bool Bool) fun (read : Bool → Prod Bool Bool) => �
 
 ## S21
 
-`Recheck.Enz.Orbit.speed`　[Lean 声明与证明](../checks/Enz.lean#L234) · [原条 1055](../entries/05-Enz.md#1055)
+`Recheck.Enz.Orbit.speed`　[Lean 声明与证明](../checks/Enz.lean#L278) · [原条 1055](../entries/05-Enz.md#1055)
 
 设自然数 p、w 为正，通径 l 满足 lw²=2pv²。则 l 小于 4p 当且仅当 v² 小于 2w²，l 大于 4p 当且仅当 v² 大于 2w²。
 
@@ -424,7 +424,7 @@ And (@Exists (Bool → Prod Bool Bool) fun (read : Bool → Prod Bool Bool) => �
 
 ## S22
 
-`Recheck.Enz.Orbit.vertex`　[Lean 声明与证明](../checks/Enz.lean#L246) · [原条 1055](../entries/05-Enz.md#1055)
+`Recheck.Enz.Orbit.vertex`　[Lean 声明与证明](../checks/Enz.lean#L290) · [原条 1055](../entries/05-Enz.md#1055)
 
 在圆周速度给出通径二倍于距离的情形，取正确的四倍，解的距离正等于原距离。若只取二倍就没有正的有限解。
 
@@ -444,7 +444,7 @@ And (@Exists (Bool → Prod Bool Bool) fun (read : Bool → Prod Bool Bool) => �
 
 ## S23
 
-`Recheck.Enz.Orbit.threeSpeeds`　[Lean 声明与证明](../checks/Enz.lean#L261) · [原条 1055](../entries/05-Enz.md#1055)
+`Recheck.Enz.Orbit.threeSpeeds`　[Lean 声明与证明](../checks/Enz.lean#L305) · [原条 1055](../entries/05-Enz.md#1055)
 
 任给自然数 v，有 v²×2²=2×2×v²。另对方程 au+qw=bu，取 (q,a,b) 为 (2,1,8)、(8,4,8)、(18,8,9) 时各有正整数解 (u,w)，取 (16,8,8) 时无正整数解。
 

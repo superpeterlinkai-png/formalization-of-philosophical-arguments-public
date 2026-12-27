@@ -1,7 +1,7 @@
 /-!
 # John MacFarlane, Assessment Sensitivity (Oxford 2014)
 
-鱼条例见书页 13–14，另见 Passages.Taste。以下固定一个语言解释，以 U 表使用语境，A 表评估语境。前四章建立的
+鱼条例见书页 13–14，另见 Passages.Taste。以下固定一个语言解释，以 u 表使用语境，a 表评估语境。前四章建立的
 语义区别贯穿第 5–7 章的规范和分歧问题。后半书依次替换影响判断的参数。
 第 3 章 now/noy 的时间索引另见 Contemporary.lean。书页加 14 得 PDF 页。
 原书 https://www.johnmacfarlane.net/reltruth.pdf
@@ -15,17 +15,19 @@ abbrev Claim (C : Type) := C → C → Prop
 def personal (likes : C → Prop) : Claim C := fun u _ => likes u
 def assessed (likes : C → Prop) : Claim C := fun _ a => likes a
 
-/-- §1.4, pp. 21–23。固定一种食物，所有相关语境都满足亲尝条件。
-用断言当下的真值拟合断言资格，以后来重评时的假拟合撤回要求。
-第二个桥梁只在有旧断言且口味转负的情形检验。 -/
+/-- §1.4，第 21–23 页。食物和原有风味固定，各语境均满足第一手味觉知识的条件。
+这里把依 TP 可以肯定的场合同原处自评为真的场合等同。原处为真、现时不喜欢时，
+又要求这一肯定从现在评不真，用来解释尚未撤回的旧断言何以应当撤回。 -/
 def tracksAssertion (p : Claim C) (likes : C → Prop) :=
   ∀ u, p u u ↔ likes u
 def tracksRetraction (p : Claim C) (likes : C → Prop) :=
   ∀ u a, p u u → ¬likes a → ¬p u a
 def fixedExtension (p : Claim C) := ∀ u a, p u u ↔ p u a
 
-/-- 语境论可以让使用者影响外延。这里恰好固定的是同一次使用。
-所以本结论不需要给不同说话人分配同一外延。 -/
+/-- §1.4, pp. 21–23, desiderata 2–3. Hold the flavor at the time of use fixed. The first
+condition links the initial verdict to present liking. The second takes a subsequent loss of
+liking for that flavor to make the earlier positive verdict untrue on reassessment. These are
+the two links needed for the incompatibility on p. 22. -/
 theorem extension_obstruction (likes : C → Prop) {y n : C}
     (yes : likes y) (no : ¬ likes n) (p : Claim C)
     (tp : tracksAssertion p likes) (ret : tracksRetraction p likes) :
@@ -34,8 +36,10 @@ theorem extension_obstruction (likes : C → Prop) {y n : C}
   have ok := (tp y).mpr yes
   exact ret y n ok no ((fixed y n).mp ok)
 
-/-- 同时分离客观常值、个人使用语境、评估语境三个模型。
-表达态度只取“合宜断言允许听者推出喜欢”，不把实际发言视作真诚保证。 -/
+/-- §1.4, pp. 21–23, desiderata 2–5. The comparison holds the food and its original flavor
+fixed. A constant value represents one way of fixing the extension absolutely. The final
+conjunct concerns conflicting verdicts viewed from one perspective, a feature developed
+further in ch. 6. -/
 theorem taste_comparison (likes : C → Prop) {y n : C}
     (yes : likes y) (no : ¬likes n) :
     (∀ constant : Prop, ¬ tracksAssertion (fun _ _ => constant) likes) ∧
@@ -49,8 +53,7 @@ theorem taste_comparison (likes : C → Prop) {y n : C}
   intro ret
   exact extension_obstruction likes yes no _ tp ret (fun _ _ => Iff.rfl)
 
-/-- §1.4 的一般性要求。仅检验一个递归生成的布尔联结词片段，
-不涉及量化、态度报告或原书所批评的各类表达主义语言。 -/
+/-- §1.4，第 21 页。为考察「可口」嵌入复合句后的解释，取由原子句、否定和合取构成的片段。 -/
 inductive TasteForm where
   | tasty
   | other : Nat → TasteForm
@@ -63,6 +66,9 @@ def interpret (p : Claim C) (rest : Nat → Claim C) : TasteForm → Claim C
   | .neg q => fun u a => ¬interpret p rest q u a
   | .conj q r => fun u a => interpret p rest q u a ∧ interpret p rest r u a
 
+/-- §1.4, pp. 21–23, desideratum 1. Generality requires an account of embedded occurrences as
+well as free-standing ones. This consequence for a fragment follows by induction from
+agreement on the atoms when use and assessment coincide. -/
 theorem diagonal_fragment (likes : C → Prop) (rest : Nat → Claim C)
     (q : TasteForm) (u : C) :
     interpret (personal likes) rest q u u ↔ interpret (assessed likes) rest q u u := by
@@ -72,25 +78,33 @@ theorem diagonal_fragment (likes : C → Prop) (rest : Nat → Claim C)
   | neg _ ih => exact not_congr ih
   | conj _ _ ih jh => exact and_congr ih jh
 
-/-- 第 2 章 §§2.4–2.6：逐语境的同值条件。没有在对象语言中加入自指。 -/
+/-- §2.4，第 37–39 页。在任一对使用与评估语境中，命题与对它的一元真归属同值。 -/
 def locallyTransparent (truth : Claim C → Claim C) : Prop :=
   ∀ p u a, truth p u a ↔ p u a
 
 def varies (p : Claim C) : Prop := ∃ u a b, p u a ∧ ¬p u b
 
+/-- §2.4, pp. 38–39, (9)–(11). MacFarlane lets (9) and (10) vary together. Returning the
+original truth conditions supplies a witness at the level of the model. Section 4.8 explains
+how a monadic truth predicate can have that effect. -/
 theorem transparency_permits_variation (likes : C → Prop) {y n : C}
     (yes : likes y) (no : ¬likes n) :
     ∃ truth : Claim C → Claim C, locallyTransparent truth ∧
       varies (truth (assessed likes)) :=
   ⟨id, fun _ _ _ => Iff.rfl, y, y, n, yes, no⟩
 
-/-- §3.4, pp. 68–70。单前提，固定解释；逻辑有效性还需遍历解释。 -/
+/-- §3.4, pp. 68–70。这里固定解释，只取一个前提。书中谈逻辑有效性时还要遍历解释。 -/
 def absolute (p q : Claim C) := ∀ u a, p u a → q u a
 def diagonal (p q : Claim C) := ∀ u, p u u → q u u
 
+/-- §3.4, p. 69. In the definition of absolute consequence, take the assessment context to be
+the context of use. The proof treats one premise at a time and fixes the interpretation. -/
 theorem absolute_to_diagonal {p q : Claim C} (h : absolute p q) :
     diagonal p q := fun u => h u u
 
+/-- §3.4, p. 70, (33)–(35). The antecedent of (33) uses the speaker's taste and the consequent
+the assessor's. These two contexts witness failure of absolute preservation within the given
+interpretation. -/
 theorem tasty_to_me (likes : C → Prop) {y n : C}
     (yes : likes y) (no : ¬likes n) :
     diagonal (personal likes) (assessed likes) ∧
@@ -101,6 +115,9 @@ theorem tasty_to_me (likes : C → Prop) {y n : C}
 def post (compatible : C → C → W → Prop) (content : W → Prop) : Claim C :=
   fun u a => ∀ w, compatible u a w → content w
 
+/-- §4.7, p. 90, (18)–(21). In (21) both the world and aesthetic standard are taken from the
+context of use. Reassessing the same use leaves the compatible circumstances in (18)
+unchanged. -/
 theorem unused_assessor (range : C → W → Prop) (p : W → Prop) :
     ¬varies (post (fun u _ => range u) p) := by
   rintro ⟨_, _, _, h, k⟩
@@ -110,6 +127,9 @@ theorem unused_assessor (range : C → W → Prop) (p : W → Prop) :
 def triggersRetraction (p : Claim C) (u a : C) (standing : Prop) :=
   standing ∧ ¬p u a
 
+/-- §5.4, pp. 108–109. This version of Joey's case uses the elementary definition of a
+trigger. It supplies the comparison needed for the display, report and verdict in §1.3. The
+condition concerns an obligation to withdraw the standing assertion. -/
 theorem assertion_and_retraction (likes : C → Prop) {early late : C}
     (yes : likes early) (no : ¬likes late) :
     personal likes early early ∧ assessed likes early early ∧
@@ -118,21 +138,31 @@ theorem assertion_and_retraction (likes : C → Prop) {early late : C}
   have joint := (tasty_to_me likes yes no).1 early yes
   exact ⟨yes, joint, ⟨trivial, no⟩, fun h => h.2 yes⟩
 
-/-- §§6.4–6.6，pp. 125–132。甲断言，乙否认。共同评估与各自评估的差异。 -/
+/-- §§6.4–6, pp. 126, 129–130, 132–133. From Yum's perspective her belief is accurate and
+Yuk's is inaccurate. The pattern reverses from his perspective. This proves failure of
+simultaneous accuracy at one point, leaving open the full account of preclusion discussed on
+p. 126. -/
 theorem divergent_accuracy (likes : C → Prop) {y n : C}
     (yes : likes y) (no : ¬likes n) :
     (∀ a, ¬(assessed likes y a ∧ ¬assessed likes n a)) ∧
     (assessed likes y y ∧ ¬assessed likes n n) :=
   ⟨fun _ h => h.2 h.1, yes, no⟩
 
-/-- §7.2.2，p. 151。给定世界、时间和对象，只让味觉标准由评估语境选出。 -/
-theorem realize_taste (likes : C → Prop) (u a : C) :
-    post (fun _ a' w => w = a') likes u a ↔ assessed likes u a := by
-  constructor
-  · exact fun h => h a rfl
-  · intro h w eq
-    cases eq
-    exact h
+def indexedSentence {T G X : Type} (world : C → W) (time : C → T) (taste : C → G)
+    (sentence : W → T → G → (Nat → X) → Prop) : Claim C :=
+  fun useAt assessAt => ∀ assign, sentence (world useAt) (time useAt) (taste assessAt) assign
+
+/-- §§7.2.1–3, pp. 149–152, Postsemantics. At an index the extension of the name is fixed and
+membership gives the value of the atomic formula. The postsemantic clause quantifies over
+assignments. A constant assignment to the named object witnesses that the range of assignments
+is inhabited. -/
+theorem licorice_at_the_selected_index :
+    ∀ (C W T G X : Type) (world : C → W) (time : C → T) (taste : C → G) (tasty : W → T → G → X →
+      Prop) (licorice : X) (u a : C), ((indexedSentence world time taste (fun (w : W) (t : T) (g :
+      G) (_assign : Nat → X) => (tasty w t g licorice)) u a) ↔ (tasty ((world u)) ((time u))
+      ((taste a)) licorice)) := by
+  intro C W T G X world time taste tasty licorice u a
+  exact ⟨fun h => h (fun _ => licorice),fun h _ => h⟩
 
 /-- §§8.3、8.5，pp. 188–195。可能情形可含时间。固定主体及使用语境，
 将相信、命题真值和能排除哪些可能情形作为参数。 -/
@@ -140,11 +170,16 @@ def knows (p : W → Prop) (actual : W) (belief : Prop)
     (rulesOut relevant : W → Prop) :=
   p actual ∧ belief ∧ ∀ w, relevant w → ¬p w → rulesOut w
 
+/-- §8.3, pp. 188–189, cf. §12.2, p. 314. Keep the proposition's truth conditions, belief and
+exclusion powers fixed. The inference uses inclusion in the direction illustrated by John's
+birthplace on p. 314. -/
 theorem stricter_standard {p : W → Prop} {w : W} {b : Prop}
     {ruled low high : W → Prop} (sub : ∀ x, low x → high x)
     (h : knows p w b ruled high) : p w ∧ knows p w b ruled low :=
   ⟨h.1, h.1, h.2.1, fun x hx => h.2.2 x (sub x hx)⟩
 
+/-- §8.3, pp. 188–189, cf. §8.4.1, p. 191. The counterexample must have been irrelevant under
+the original standard. No inclusion relation between the two ranges as wholes is needed. -/
 theorem new_alternative {p : W → Prop} {w : W} {b : Prop}
     {ruled low high : W → Prop} (h : knows p w b ruled low)
     (fresh : ∃ x, high x ∧ ¬p x ∧ ¬ruled x) :
@@ -160,6 +195,9 @@ def narrows (base later : W → Prop) :=
 def horizons (base later : W → Prop) (w : W) :=
   (narrows base later ∧ later w) ∨ (¬narrows base later ∧ base w)
 
+/-- §9.8.1, pp. 226–227, fig. 9.2. The first clause on p. 226 applies. To describe the
+original forecast as unsettled one also needs a supporting history. Nonemptiness of the later
+set supplies one. -/
 theorem future_settled {base later p : W → Prop} (n : narrows base later)
     (settles : ∀ w, later w → p w) (other : ∃ w, base w ∧ ¬p w) :
     (∀ w, horizons base later w → p w) ∧ ¬ (∀ w, base w → p w) := by
@@ -173,124 +211,101 @@ theorem future_settled {base later p : W → Prop} (n : narrows base later)
 def might (information p : W → Prop) := ∃ w, information w ∧ p w
 def update (information condition : W → Prop) := fun w => information w ∧ condition w
 
+/-- §§10.4.3, 10.5.2, pp. 258–260, 264, (27)–(28). The information concerns the keys' location
+at the relevant time. As a factual condition this location stays fixed within each world while
+the range of worlds changes. -/
 theorem eliminate_possibility {i p : W → Prop} (h : might i p) :
     might i p ∧ ¬might (update i (fun w => ¬p w)) p := by
   refine ⟨h, ?_⟩
   rintro ⟨_, h', hp⟩
   exact h'.2 hp
 
-/-- §§11.4–11.5，pp. 289–293。原书允许不完全排序；这里为三个互斥选择给出
-一种数值实现。每个可选项只要求其自身。以两种位置中能救的人数的最低值排序，
-属于项目的明确选取。 -/
-inductive Move where | a | b | neither
-  deriving DecidableEq
+namespace Applications
+structure Deliberation (A : Type) where
+  choice : A → Prop
+  ranks : A → A → Prop
+  needs : A → A → Prop
+variable {A : Type}
+/-- §11.4, pp. 289–291. With the agent, world, time and information fixed, rank choices.
+A requirement concerns what the agent cannot then do without also doing something else. -/
+def topChoice (d : Deliberation A) (x : A) :=
+  d.choice x ∧ ∀ y, d.choice y → d.ranks y x → d.ranks x y
+def duty (d : Deliberation A) (a : A) :=
+  ∀ x, topChoice d x → d.needs x a
+def outranksOthers (d : Deliberation A) (x : A) :=
+  d.choice x ∧ ∀ y, d.choice y → d.ranks x y ∧ (d.ranks y x → y = x)
+end Applications
+open Applications
 
-def saves (choice : Move) (inA : Bool) : Nat :=
-  match choice with
-  | .a => if inA then 10 else 0
-  | .b => if inA then 0 else 10
-  | .neither => 9
+/-- §§11.4, 11.7, pp. 289–291, 304, Optimal, Deliberative Ought. The ranking can be partial.
+The special hypothesis comes from the case on p. 304 in which saving all ten becomes available
+and outranks the other options. Required acts need not themselves be available choices. -/
+theorem requirements_of_the_best_available_action :
+    ∀ (A : Type) (d : (Deliberation A)) (x : A), (outranksOthers d x) → (topChoice d x) ∧ (∀ (z :
+      A), (topChoice d z) → z = x) ∧ (∀ (y : A), (duty d y) ↔ (Deliberation.needs d x y)) := by
+  intro A d x first
+  have best : topChoice d x := ⟨first.1,fun y hy _ => (first.2 y hy).1⟩
+  have unique : ∀ z, topChoice d z → z = x := by
+    intro z hz
+    have pair := first.2 z hz.1
+    exact pair.2 (hz.2 x first.1 pair.1)
+  refine ⟨best,unique,fun y => ⟨fun h => h x best,?_⟩⟩
+  intro need z hz
+  exact (unique z hz).symm ▸ need
 
-def guarantee (i : Bool → Prop) (x : Move) (n : Nat) :=
-  ∀ w, i w → n ≤ saves x w
+/-- §11.5.1, pp. 291–293, (8)–(9) and the gloss on (9). On p. 292 the negations in (9) stand
+outside the two oughts. On p. 293 MacFarlane speaks of an obligation to block neither. The
+inference from that obligation uses the availability of an optimal choice and incompatibility
+of what the choices require. -/
+theorem blocking_neither_and_the_two_negations :
+    ∀ (A : Type) (d : (Deliberation A)) (blockA blockB neither : A), (∃ (x : A), (topChoice d x))
+      → (∀ (x : A), (Deliberation.needs d x neither) → ¬(Deliberation.needs d x blockA) ∧
+      ¬(Deliberation.needs d x blockB)) → (duty d neither) → ¬duty d blockA ∧ ¬duty d blockB := by
+  intro A d a b neither best incompatible bothOpen
+  obtain ⟨x,hx⟩ := best
+  have h := incompatible x (bothOpen x hx)
+  exact ⟨fun ha => h.1 (ha x hx),fun hb => h.2 (hb x hx)⟩
 
-def betterEq (i : Bool → Prop) (x y : Move) :=
-  ∀ n, guarantee i y n → guarantee i x n
+/-- §§8.3, 12.2, pp. 188–189, 312–314, CURRENT_STANDARD. The points include the times in the
+two records. The low and high standards are nested as in the proposal on p. 314. When testing
+Stan’s record at High, we keep the proposition, belief and powers of exclusion at the recorded
+time fixed. -/
+theorem john_and_stan_under_the_current_standard :
+    ∀ (W : Type) (snow ten johnExcludes stanExcludes low high : W → Prop) (johnTime stanTime : W)
+      (johnBelieves stanBelieves : Prop), (∀ (v : W), (low v) → (high v)) → (knows snow johnTime
+      johnBelieves johnExcludes high) → (knows ten stanTime stanBelieves stanExcludes low) →
+      (knows snow johnTime johnBelieves johnExcludes low) ∧ (knows ten stanTime stanBelieves
+      stanExcludes low) ∧ ((knows ten stanTime stanBelieves stanExcludes high) ↔ (∀ (v : W), (high
+      v) → ¬low v → ¬ten v → (stanExcludes v))) := by
+  intro W snow ten john stan low high jt st jb sb levels j k
+  refine ⟨(stricter_standard levels j).2,k,fun h v hv _ no => h.2.2 v hv no,?_⟩
+  intro extra
+  refine ⟨k.1,k.2.1,?_⟩
+  intro v hv no
+  by_cases old : low v
+  · exact k.2.2 v old no
+  · exact extra v hv old no
 
-def optimal (i : Bool → Prop) (x : Move) :=
-  ∀ y, betterEq i y x → betterEq i x y
+def roundSum : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + roundSum xs
+def runningTotal (start : Nat) : List Nat → Nat
+  | [] => start
+  | x :: xs => runningTotal (start + x) xs
 
-def ought (i : Bool → Prop) (x : Move) := ∀ y, optimal i y → y = x
-
-theorem unique_best {i : Bool → Prop} {x : Move} {n : Nat}
-    (wins : guarantee i x n) (strict : ∀ y, y ≠ x → ∃ w, i w ∧ saves y w < n) :
-    optimal i x ∧ ought i x := by
-  have dominates : ∀ y, y ≠ x → betterEq i x y ∧ ¬betterEq i y x := by
-    intro y ne
-    obtain ⟨w, hw, lt⟩ := strict y ne
-    constructor
-    · intro k hy v hv
-      exact Nat.le_trans (Nat.le_trans (hy w hw) (Nat.le_of_lt lt)) (wins v hv)
-    · exact fun h => Nat.not_le_of_lt lt (h n wins w hw)
-  constructor
-  · intro y hy
-    by_cases e : y = x
-    · cases e
-      exact hy
-    · exact ((dominates y e).2 hy).elim
-  · intro y hy
-    by_cases e : y = x
-    · exact e
-    · exact ((dominates y e).2 (hy x (dominates y e).1)).elim
-
-def unknown : Bool → Prop := fun _ => True
-def inA := update unknown (fun w => w = true)
-def inB := update unknown (fun w => w = false)
-
-theorem miners :
-    ought inA .a ∧ ought inB .b ∧ ought unknown .neither ∧
-    ¬ (ought unknown .a ∨ ought unknown .b) := by
-  have a : optimal inA .a ∧ ought inA .a := by
-    apply unique_best (n := 10)
-    · intro w hw
-      rw [hw.2]
-      exact Nat.le_refl _
-    · intro y ne
-      refine ⟨true, ⟨trivial,rfl⟩, ?_⟩
-      cases y <;> first | exact (ne rfl).elim | decide
-  have b : optimal inB .b ∧ ought inB .b := by
-    apply unique_best (n := 10)
-    · intro w hw
-      rw [hw.2]
-      exact Nat.le_refl _
-    · intro y ne
-      refine ⟨false, ⟨trivial,rfl⟩, ?_⟩
-      cases y <;> first | exact (ne rfl).elim | decide
-  have both : optimal unknown .neither ∧ ought unknown .neither := by
-    apply unique_best (n := 9)
-    · exact fun _ _ => Nat.le_refl _
-    · intro y ne
-      cases y with
-      | a => exact ⟨false, trivial, by decide⟩
-      | b => exact ⟨true, trivial, by decide⟩
-      | neither => exact (ne rfl).elim
-  refine ⟨a.2, b.2, both.2, ?_⟩
-  intro disj
-  cases disj with
-  | inl h => cases h .neither both.1
-  | inr h => cases h .neither both.1
-
-/-- §12.2, pp. 311–316。保存原判断的肯定值，未保存是否满足新标准的额外事实。
-两个观察者在旧标准下给出同一答案。任何只看这个答案的二值重评函数都会错一次。 -/
-theorem old_verdict_loses_information :
-    ∃ low high : Bool → Prop, ∃ r s : Bool → Prop,
-    (∀ x, low x → high x) ∧
-    knows (fun w => w = true) true True r low ∧
-    knows (fun w => w = true) true True s low ∧
-    knows (fun w => w = true) true True r high ∧
-    ¬knows (fun w => w = true) true True s high := by
-  let p := fun w : Bool => w = true
-  let rules := fun _ : Bool => True
-  let none := fun _ : Bool => False
-  have k : knows p true True none p :=
-    ⟨rfl, trivial, fun _ h nh => (nh h).elim⟩
-  exact ⟨p, rules, rules, none, fun _ _ => trivial,
-    ⟨rfl, trivial, fun _ _ _ => trivial⟩, k,
-    ⟨rfl, trivial, fun _ _ _ => trivial⟩,
-    (new_alternative k ⟨false, trivial, by decide, id⟩).2⟩
-
-/-- §12.2 的限制。即使重评者已知两套标准和命题，
-若输入只记录旧判断的一个比特，重评结果无法对所有排除关系都准确。 -/
-theorem no_binary_reassessment :
-    ∃ low high : Bool → Prop, (∀ x, low x → high x) ∧
-      ¬∃ f : Bool → Bool, ∀ (r : Bool → Prop) (input : Bool),
-        (input = true ↔ knows (fun w => w = true) true True r low) →
-        (f input = true ↔ knows (fun w => w = true) true True r high) := by
-  obtain ⟨low, high, r, s, h, lr, ls, hr, hs⟩ := old_verdict_loses_information
-  refine ⟨low, high, h, ?_⟩
-  rintro ⟨f, exactF⟩
-  have yes := (exactF r true ⟨fun _ => lr, fun _ => rfl⟩).mpr hr
-  exact hs ((exactF s true ⟨fun _ => ls, fun _ => rfl⟩).mp yes)
+/-- §12.2, pp. 313–314, Score per round, Running total. Apply the result after any round to
+the list of scores so far. The game asks whether someone has reached a hundred points. The
+calculation concerns that use of the scores. -/
+theorem running_total_and_score_per_round :
+    ∀ (rounds : (List Nat)) (start : Nat), (runningTotal start rounds) = start + (roundSum rounds)
+      ∧ (100 ≤ (runningTotal start rounds) ↔ 100 ≤ start + (roundSum rounds)) := by
+  intro rounds start
+  have same : runningTotal start rounds = start + roundSum rounds := by
+    induction rounds generalizing start with
+    | nil => rfl
+    | cons x xs ih =>
+      exact (ih (start + x)).trans (Nat.add_assoc start x (roundSum xs))
+  exact ⟨same,fun h => same ▸ h,fun h => same.symm ▸ h⟩
 
 end PhilosophyLean.Assessment
 
@@ -304,9 +319,10 @@ variable {C : Type}
 def firstHandTP (known likes : C → Prop) (p : Claim C) :=
   ∀ u, known u → ((p u u ↔ likes u) ∧ (¬p u u ↔ ¬likes u))
 
-/-- §1.1，pp. 2–7。按物种、阈值等客观条件分类，不假定所有使用都同值。
-同类的两个合资格者反应相反时，按类别判真不能逐例符合 TP。
-本推论没有估计客观判断失误的频率。 -/
+/-- §1.1, pp. 2–4, TP, (1)–(3). Even siblings brought up alike may differ about the same food.
+MacFarlane concludes that objective tastiness would make TP very unreliable. The proof treats
+TP as matching warranted judgments to truth at use and derives failure of an exact match from
+one pair. -/
 theorem matched_tasters {K : Type} (kind : C → K) (known likes : C → Prop)
     {u v : C} (same : kind u = kind v) (ku : known u) (kv : known v)
     (yes : likes u) (no : ¬likes v) :
@@ -322,6 +338,10 @@ theorem matched_tasters {K : Type} (kind : C → K) (known likes : C → Prop)
 def collectively (group likes : C → Prop) : Claim C :=
   fun _ _ => ∀ x, group x → likes x
 
+/-- §§1.2–1.2.1, pp. 9, 12, (8)–(9). B can dispute what A said in (8). Reading A as claiming
+that everyone likes licorice lets B refute the claim simply by saying that he does not like
+it. The affirmative reading follows (8) and the end of p. 12 despite the intervening “does
+not.” -/
 theorem individual_or_group (known likes group : C → Prop) {u v : C}
     (ku : known u) (gv : group v) (yes : likes u) (no : ¬likes v) :
     firstHandTP known likes (personal likes) ∧
@@ -333,31 +353,37 @@ theorem individual_or_group (known likes group : C → Prop) {u v : C}
     fun tp => bad u ((tp u ku).1.mpr yes)⟩
 
 /-- §1.2.1，p. 13，例 (14)–(15c)。两人均喜欢葡萄干。用 Bool 指两人，
-每人接受的情形都保留自己喜欢，对方喜不喜欢均开放。相信取这些情形中皆真。 -/
+附证 Recheck.Assess.Raisins.bothObservers 用此定义举例。每人都认定自己喜欢，对方喜不喜欢均开放。 -/
 def eachBelieves (p : (Bool → Prop) → Prop) :=
   ∀ who : Bool, ∀ view : Bool → Prop, view who → p view
 
-theorem raisins_agreement :
-    (∃ actual : Bool → Prop, actual true ∧ actual false) ∧
-    ¬eachBelieves (fun v => v true) ∧ ¬eachBelieves (fun v => v false) ∧
-    ¬eachBelieves (fun v => v true ∧ v false) := by
-  have noSam : ¬eachBelieves (fun v => v true) :=
-    fun h => Bool.noConfusion (h false (fun b => b = false) rfl)
-  have noSal : ¬eachBelieves (fun v => v false) :=
-    fun h => Bool.noConfusion (h true (fun b => b = true) rfl)
-  exact ⟨⟨fun _ => True, trivial, trivial⟩, noSam, noSal,
-    fun h => noSam (fun who view y => (h who view y).1)⟩
+/-- §1.2.1, p. 13, (14)–(15c). MacFarlane takes (15) to sound true. Sam and Sal both like
+raisins but neither thinks the other does. The proof uses the acceptance implicit in their
+agreement and just one inference from the conjunctive reading. -/
+theorem agreement_on_raisins :
+    ∀ (P : Type) (sam sal : P → Prop) (tasty toSam toSal toBoth : P), (sam tasty) → (sal tasty) →
+      ¬sam toSal → ¬sal toSam → ((sam toBoth) → (sam toSal)) → ¬(tasty = toSal ∨ tasty = toSam ∨
+      tasty = toBoth) := by
+  intro P sam sal tasty toSam toSal toBoth s t notSal notSam part h
+  rcases h with e | e | e
+  · exact notSal (e ▸ s)
+  · exact notSam (e ▸ t)
+  · exact notSal (part (e ▸ s))
 
-/-- §1.2.2，pp. 13–15。把现在的断言理解为对受训后喜好的预测。
-若当前证据没有排除将来不喜欢的情形，喜欢并有亲尝知识就不足以
-使预测在每个未排除的情形成立。对预测采用此证据条件是补设。 -/
-theorem ideal_prediction (known likes : C → Prop) (possible : C → C → Prop)
-    {u v : C} (ku : known u) (yes : likes u) (openCase : possible u v)
-    (no : ¬likes v) :
-    ¬firstHandTP known likes (fun x _ => ∀ y, possible x y → likes y) :=
-  fun tp => no (((tp u ku).1.mpr yes) v openCase)
+/-- §§1.1, 1.2.2, pp. 6–7, 14. On the first day Sam confidently chooses among four apples even
+though he anticipates a change in his taste. Settled prediction here requires the same choice
+throughout the possibilities he considers. A change of favorite is one way the anticipated
+difference might matter. -/
+theorem sam_at_the_apple_course :
+    ∀ (A T : Type) (best : T → A) (openToSam : T → Prop) (now : T), (∃ (later : T), (openToSam
+      later) ∧ (best later) ≠ (best now)) → ¬(∃ (apple : A), apple = (best now) ∧ (∀ (later : T),
+      (openToSam later) → apple = (best later))) := by
+  intro A T best possible now later answer
+  obtain ⟨t, live, change⟩ := later
+  obtain ⟨a, today, settled⟩ := answer
+  exact change ((settled t live).symm.trans today)
 
-/-- §§1.3–1.3.2，pp. 15–19。固定一种食物。直接表示喜恶是一个独立动作，
+/-- §§1.3–1.3.2，第 15–19 页，例 17–23。固定一种食物。直接表示喜恶是一个独立动作，
 没有传入待断言的真值条件。另列陈述、提问、命令、祈愿的内容载体。
 非陈述句只保留基础内容，未给出问句答案集或指令的履行条件。 -/
 inductive TasteAct (C : Type) where
@@ -371,8 +397,8 @@ def asserted : TasteAct C → Option (Claim C)
   | .state p => some p
   | _ => none
 
-/-- 直接表态时只检验发言当时的态度。断言时检验内容在给定评估点的真。
-这两项分别是诚实表态和准确断言的理想化条件。 -/
+/-- 取诚实的表态和准确的断言。表态看发言人的喜恶，断言看内容从给定处评是否为真。
+问句、命令和祈愿不属于这两类。 -/
 def passes (likes : C → Prop) (u a : C) : TasteAct C → Prop
   | .display true => likes u
   | .display false => ¬likes u
@@ -380,11 +406,15 @@ def passes (likes : C → Prop) (u a : C) : TasteAct C → Prop
   | _ => False
 
 /-- §§1.3.1、1.4，pp. 16–17、23。只追踪仍有效的断言的撤回。
-单独表示喜欢、报告自己喜欢、称其可口可以在当下通过同一检验。
-后来变味时只有第三种在评估者模型中触发此项撤回。 -/
+说话人原来喜欢某一风味，现在不再喜欢。若肯定可口用评估处的口味，
+说当时喜欢用原来的口味，只有肯定可口那句话触发这项撤回。 -/
 def retractAct (act : TasteAct C) (u a : C) :=
   ∃ p, asserted act = some p ∧ triggersRetraction p u a True
 
+/-- §§1.3–1.3.2, 1.4, pp. 15–19, 23, (17)–(23). A satisfied smack of the lips expresses
+pleasure. An assertion about the speaker's pleasure can stay accurate after her tastes change.
+The model applies the rule for standing assertions to that report and to an assertion that the
+food was tasty. -/
 theorem display_report_verdict (likes : C → Prop) {u a : C}
     (yes : likes u) (no : ¬likes a) :
     passes likes u u (.display true) ∧ passes likes u u (.state (personal likes)) ∧
@@ -400,9 +430,9 @@ theorem display_report_verdict (likes : C → Prop) {u a : C}
     cases Option.some.inj h
     exact stay r
 
-/-- §1.3.2，pp. 19–20，例 (24)–(26)。若回指以断言内容为先行项，
-两个信念报告共用同一见证。纯粹的表态没有给这条规则提供先行项。
-belief 的对象保持抽象，不把两个真值相同的句子当成同一信念对象。 -/
+/-- §1.3.2, pp. 19–20, (24)–(26). MacFarlane takes “that” in “Sally believes that too” in (26)
+to refer to the proposition denoted by the that-clause in the first premise. The proof takes
+the anaphoric target to be single-valued and identifies the two contents it selects. -/
 theorem anaphora_witness {P : Type} (sam sally : P → Prop)
     (target : Option P) (one : ∃ p, target = some p ∧ sam p)
     (two : ∃ q, target = some q ∧ sally q) :
@@ -412,41 +442,42 @@ theorem anaphora_witness {P : Type} (sam sally : P → Prop)
   cases Option.some.inj (hp.symm.trans hq)
   exact ⟨p, hs, hl⟩
 
-/-- §1.3.2，pp. 20–21，例 (27)、(31)。以逐点评估的蕴涵试验肯定前件，
-不把它归给原书作为自然语言条件句的完整语义。复合句整体接受断言力。 -/
-def ifAct (p q : Claim C) : TasteAct C := .state (fun u a => p u a → q u a)
+/-- §1.3.2, p. 20, (27)–(30). The occurrences are those of a predication of tastiness. In (27)
+the whole conditional can be asserted while the antecedent is only predicated. The
+disjunction, modal and quantified examples give further occurrences of this sort. -/
+theorem predication_in_embedded_occurrences :
+    ∀ (O : Type) (predicates asserted : O → Prop) (embedded : O → Prop), (∀ (o : O), (embedded o)
+      → (predicates o) ∧ ¬asserted o) → (∀ (o : O), (asserted o) → (predicates o)) → (∃ (o : O),
+      (embedded o)) → (∀ (o : O), (asserted o) → (predicates o)) ∧ ¬(∀ (o : O), (predicates o) →
+      (asserted o)) := by
+  intro O pred said inside scope uses occurrence
+  obtain ⟨o, h⟩ := occurrence
+  have atO := scope o h
+  exact ⟨uses, fun all => atO.2 (all o atO.1)⟩
 
-/-- 嵌入位置只给出内容。即使说话人不喜欢且后件为假，条件句仍有通过检验的实例。 -/
-theorem embedded_without_liking (likes : C → Prop) {u : C} (no : ¬likes u) :
-    passes likes u u (ifAct (assessed likes) (fun _ _ => False)) ∧
-    ¬passes likes u u (.display true) ∧
-    ¬passes likes u u (.state (assessed likes)) :=
-  ⟨no, no, no⟩
+/-- §1.3.2, pp. 20–21, (27), (31). Geach’s solution appeals to common content. The inference
+from the conditional and the standalone assertion to “he will eat it” uses their shared truth
+conditions. Ordinary detachment is a premise here. -/
+theorem content_in_geachs_inference :
+    ∀ (P I : Type) (holds : P → I → Prop) (conditional : P → P → P) (inside alone eats : P), (∀ (i
+      : I), (holds ((conditional inside eats)) i) → (holds inside i) → (holds eats i)) → (∀ (i :
+      I), (holds alone i) ↔ (holds inside i)) → (∀ (i : I), (holds ((conditional inside eats)) i)
+      → (holds alone i) → (holds eats i)) := by
+  intro P I holds cond inside alone eats mp same i h yes
+  exact mp i h ((same i).mp yes)
 
-/-- 不限后件的推理检验。对给定使用、评估点，检验独立使用的行为
-和条件句均合格时，断言后件会不会失准。 -/
-def detaches (likes : C → Prop) (act : TasteAct C) (p : Claim C) (u a : C) :=
-  ∀ q : Claim C, passes likes u a (ifAct p q) → passes likes u a act →
-    passes likes u a (.state q)
-
-/-- 取后件为前件本身可导出必要条件。相同内容足以保全推理，
-对这一条规则，独立使用通过检验蕴含嵌入前件成立就已足够。 -/
-theorem detachment_test (likes : C → Prop) (act : TasteAct C) (p : Claim C) (u a : C) :
-    detaches likes act p u a ↔ (passes likes u a act → p u a) :=
-  ⟨fun h => h p (fun x => x), fun link _ h x => h (link x)⟩
-
-/-- 例 (31) 的对照。纯表态规则相同，补入两种前件解释。两种解释
-在当下均准许推断。若日后仍按当时态度检验表态，却按新口味重评
-前件，就有反例。把小前提也作为同内容的断言时，各点都能推断。 -/
-theorem geach_contrast (likes : C → Prop) {u a : C} (yes : likes u) (no : ¬likes a) :
-    (∀ x, detaches likes (.display true) (assessed likes) x x) ∧
-    (∀ x y, detaches likes (.display true) (personal likes) x y) ∧
-    ¬detaches likes (.display true) (assessed likes) u a ∧
-    (∀ (p : Claim C) x y, detaches likes (.state p) p x y) := by
-  refine ⟨fun x => (detachment_test ..).mpr id, fun x y => (detachment_test ..).mpr id,
-    ?_, fun p x y => (detachment_test ..).mpr id⟩
-  intro h
-  exact no ((detachment_test ..).mp h yes)
+/-- §1.3.2, pp. 20–21, (31). This isolates the direction in which a change of meaning could
+spoil the inference. MacFarlane presents (31) as valid. Its labels put assertoric force on the
+second occurrence despite “the first” in the following sentence. -/
+theorem equivocation_at_the_antecedent :
+    ∀ (P I : Type) (holds : P → I → Prop) (conditional : P → P → P) (inside alone eats : P) (i :
+      I), (∀ (j : I), (holds ((conditional inside eats)) j) → (holds inside j) → (holds eats j)) →
+      (holds ((conditional inside eats)) i) → (holds alone i) → ¬holds eats i → (holds alone i) ∧
+      ¬holds inside i ∧ alone ≠ inside := by
+  intro P I holds cond inside alone eats i mp h yes no
+  have denied : ¬holds inside i := fun p => no (mp i h p)
+  refine ⟨yes, denied, ?_⟩
+  exact fun same => denied (same ▸ yes)
 
 
 /-- §2.1，p. 30，式 (1) 与注 2–3。按注 3 的框架读法，“相对”
@@ -455,8 +486,10 @@ theorem geach_contrast (likes : C → Prop) {u a : C} (yes : likes u) (no : ¬li
 def halesStep (R : C → C → Prop) :=
   ∀ (p : C → Prop) x, (∃ y, R x y ∧ ∀ z, R y z → p z) → ∀ z, R x z → p z
 
-/-- 从同一起点可及的两点须彼此可及。反向证明代入的命题是
-“从 y 可及”。这里量化所有点集，故可把该条件确切地刻画出来。 -/
+/-- §2.1, p. 30, (1), nn. 2–3. Note 3 reads relative and absolute truth in terms of some and
+all accessible frameworks. Note 3 mentions transitivity. For (1) on an arbitrary frame,
+quantifying over all extensions yields the Euclidean condition. Necessity follows by taking
+the frameworks accessible from y as the extension. -/
 theorem hales_frame_criterion (R : C → C → Prop) :
     halesStep R ↔ ∀ x y z, R x y → R x z → R y z := by
   constructor
@@ -465,59 +498,52 @@ theorem hales_frame_criterion (R : C → C → Prop) :
   · rintro h p x ⟨y, xy, all⟩ z xz
     exact all z (h x y z xy xz)
 
-/-- 补设自反边。false 可达 true，反向不可达。此关系传递，
-但式 (1) 仍失败，故注 3 所提传递性本身不足以说明失败所在。 -/
-def oneWay (x y : Bool) := x = false ∨ y = true
+/-- §2.1, p. 30, (1), nn. 2–3. Bennigson’s asymmetry, as reported by MacFarlane, defeats (1)
+provided the relativist’s own framework is accessible to it. The proof makes that additional
+reflexive link explicit. -/
+theorem accessibility_from_the_relativists_framework :
+    ∀ (F : Type) (R : F → F → Prop) (relativist absolutist : F), (R relativist relativist) → (R
+      relativist absolutist) → ¬R absolutist relativist → ¬halesStep R := by
+  intro F R r a rr ra nr h
+  exact nr ((hales_frame_criterion R).mp h r a r ra rr)
 
-theorem asymmetric_frames :
-    (∀ x, oneWay x x) ∧ (∀ x y z, oneWay x y → oneWay y z → oneWay x z) ∧
-    ¬halesStep oneWay := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro x
-    cases x
-    · exact Or.inl rfl
-    · exact Or.inr rfl
-  · rintro x y z (hx | hy) (hy' | hz)
-    · exact Or.inl hx
-    · exact Or.inl hx
-    · cases hy.symm.trans hy'
-    · exact Or.inr hz
-  · intro h
-    have bad := (hales_frame_criterion _).mp h false true false (Or.inl rfl) (Or.inl rfl)
-    exact bad.elim (by decide) (by decide)
-
-/-- §§2.1.1–2.1.2，pp. 31–33。把“对当下的我为真”写入内容，
-会在日后仍按原语境取值。仅在断言时以自己为评估者，不这样改写内容。 -/
+/-- §8.6，第 196–197 页例 15、17，§10.4.3，第 258–260 页。
+将原处自评的结果写进报告里，后来重评这份报告时仍取原先的标准。 -/
 def fixedReport (p : Claim C) : Claim C := fun u _ => p u u
 
-theorem force_versus_report (p : Claim C) (changes : varies p) :
-    (∀ u, passes (fun _ => True) u u (.state p) ↔
-      passes (fun _ => True) u u (.state (fixedReport p))) ∧
-    (¬absolute p (fixedReport p) ∨ ¬absolute (fixedReport p) p) := by
-  refine ⟨fun _ => Iff.rfl, ?_⟩
-  obtain ⟨u, a, b, ha, hb⟩ := changes
-  by_cases now : p u u
-  · exact Or.inr (fun h => hb (h u b now))
-  · exact Or.inl (fun h => now (h u a ha))
+/-- §2.1.2, p. 32, (2)–(3). Burnyeat appeals to a limit on the complexity of propositions one
+can understand. MacFarlane puts question and possible answers at the same level of complexity.
+The proof uses only the direction from intelligible question to intelligible reply. -/
+theorem burnyeat_on_the_next_reply :
+    ∀ (asked intelligibleQuestion intelligibleReply mustReply : Nat → Prop), (∀ (k : Nat),
+      (mustReply (k + 1)) → (asked k) ∧ (intelligibleQuestion k)) → (∀ (k : Nat),
+      (intelligibleQuestion k) → (intelligibleReply (k + 1))) → (∀ (k : Nat), ¬(intelligibleReply
+      (k + 1)) → ¬intelligibleQuestion k ∧ ¬(mustReply (k + 1))) := by
+  intro asked question answer owes requires sameLevel k tooComplex
+  have stop : ¬question k := fun q => tooComplex (sameLevel k q)
+  exact ⟨stop, fun due => stop (requires k due).2⟩
 
-/-- §§2.1.3、2.5，pp. 34、40。用“主体所信在其认可的情形中都成立”
-给出一个可以犯错的模型。两种取值恰好来自同一个 p 的不同评估点。 -/
-theorem fallible_taker (p : Claim C) (changes : varies p) :
-    ∃ (u a : C) (accepted : C → Prop), (∃ b, accepted b) ∧
-      (∀ b, accepted b → p u b) ∧ ¬p u a := by
-  obtain ⟨u, a, b, ha, hb⟩ := changes
-  exact ⟨u, b, fun x => x = a, ⟨a, rfl⟩, fun _ h => h.symm ▸ ha, hb⟩
+/-- §2.5, p. 40, cf. §2.1.3, p. 34. The premise is the requirement quoted from Meiland and
+Krausz on p. 40. In answering Putnam on p. 34, MacFarlane also considers the further claim
+that it can be false for X that p is true for X. -/
+theorem error_for_the_believer :
+    ∀ (A P W : Type) (possible : W → Prop) (believes trueFor : A → P → W → Prop), (∃ (a : A) (p :
+      P) (w : W), (possible w) ∧ (believes a p w) ∧ ¬trueFor a p w) → ¬(∀ (a : A) (p : P) (w : W),
+      (possible w) → ((trueFor a p w) ↔ (believes a p w))) := by
+  intro A P W possible believes rel h rule
+  obtain ⟨a,p,w,ok,belief,wrong⟩ := h
+  exact wrong ((rule a p w ok).mpr belief)
 
-/-- §2.4，pp. 37–38，例 (4)–(10)。固定当前评估点，遍历 Billy 的
-断言，逐项脱去一元真谓词，也可反向加回。 -/
+/-- §2.4, pp. 37–38, (4)–(8). The move from (5) and (6) to “Snow is white” uses (8).
+Quantification over the contents Billy asserted lets the same reasoning apply to each of them. -/
 theorem billy_endorsement {truth : Claim C → Claim C} (t : locallyTransparent truth)
     (said : Claim C → Prop) (u a : C) :
     (∀ p, said p → truth p u a) ↔ (∀ p, said p → p u a) :=
   ⟨fun h p hp => (t p u a).mp (h p hp), fun h p hp => (t p u a).mpr (h p hp)⟩
 
-/-- §2.4，p. 39，例 (11)。若右边固定为使用语境处的值，
-左边无论改用哪个评估者均与它等值，则不能出现真值变动。
-逐点等值没有这个后果，见 transparency_permits_variation。 -/
+/-- §2.4, p. 39, (11). Fox quantifies over x in “True for x” while leaving the right side of
+(11) fixed. Here that side takes its value at the context of use. Every assessment must then
+deliver that same value. -/
 theorem fox_uniformity {p : Claim C} (h : ∀ u a, p u a ↔ p u u) : ¬varies p := by
   rintro ⟨u, a, b, ha, hb⟩
   exact hb ((h u b).mpr ((h u a).mp ha))
@@ -549,7 +575,9 @@ def holdsOn : ScopeTree → Assignment → Prop
   | .neg φ, a => ¬ holdsOn φ a
   | .all x φ, a => ∀ v, holdsOn φ (assignAt a x v)
 
-/-- 式 (4) 的“至多在 α 的值上不同”与代入所有整数一致。 -/
+/-- §3.1.1, p. 45, (2)–(5). Tarski's clause (4) lets only the value of x vary. Here all
+variables range over integers, as in (2). Updating x with every integer includes its old
+value. -/
 theorem assignment_clause (x : Nat) (φ : ScopeTree) (a : Assignment) :
     holdsOn (.all x φ) a ↔
     ∀ b : Assignment, (∀ z, z ≠ x → b z = a z) → holdsOn φ b := by
@@ -566,6 +594,9 @@ theorem assignment_clause (x : Nat) (φ : ScopeTree) (a : Assignment) :
   · intro h v
     exact h _ (fun z hz => if_neg hz)
 
+/-- §3.1.1, pp. 45–46, (4)–(7), n. 2. An induction through the clauses for negation and
+quantification justifies the assignment independence of a sentence mentioned in note 2. Under
+a quantifier the two assignments receive the same new value for the bound variable. -/
 theorem only_free_positions (φ : ScopeTree) (a b : Assignment)
     (same : ∀ z, exposed z φ → a z = b z) :
     holdsOn φ a ↔ holdsOn φ b := by
@@ -583,7 +614,9 @@ theorem only_free_positions (φ : ScopeTree) (a b : Assignment)
     · simp [assignAt,e]
     · simp [assignAt,e,same z ⟨e,free⟩]
 
-/-- p. 46 注 2。论域里有实际赋值 a，避免“所有”因空域而平凡成立。 -/
+/-- §3.1.1, p. 46, (7), n. 2. A sentence has no free variables. The given assignment supplies
+a witness for the existential version, and agreement on the empty set of free positions
+transfers the value to any other assignment. -/
 theorem sentence_assignments (φ : ScopeTree) (closed : ∀ z, ¬exposed z φ)
     (a : Assignment) :
     ((∀ b, holdsOn φ b) ↔ holdsOn φ a) ∧
@@ -592,8 +625,9 @@ theorem sentence_assignments (φ : ScopeTree) (closed : ∀ z, ¬exposed z φ)
   exact ⟨⟨fun h => h a, fun h b => (eq a b).mp h⟩,
     ⟨fun ⟨b,h⟩ => (eq b a).mp h, fun h => ⟨a,h⟩⟩⟩
 
-/-- pp. 47–48，(8)。以发言发生关系代替单值函数。给定发言实际发生，
-对所有可归属的语境都能取同一个值，恰在各语境的句真值彼此一致时。 -/
+/-- §§3.1.1–2, pp. 47–48, (8). Clause (8) speaks of the context in which the utterance occurs.
+The proof derives a weaker condition for assigning a uniform value in the case of multiple
+contexts considered on p. 48. -/
 theorem occurrence_value {C : Type} (occurs truthAt : C → Prop)
     (actual : ∃ c, occurs c) :
     (∃ value : Prop, ∀ c, occurs c → (value ↔ truthAt c)) ↔
@@ -604,19 +638,22 @@ theorem occurrence_value {C : Type} (occurs truthAt : C → Prop)
   · obtain ⟨u,hu⟩ := actual
     exact fun h => ⟨truthAt u, fun d hd => h u d hu hd⟩
 
-/-- 同一事件跨世界。使用点可变时已会有两个真值，固定使用点以后
-却没有评估变动。第二项调用第 2 章针对 Fox 的结果。 -/
-theorem multiple_worlds_without_reassessment :
-    (¬ ∃ v : Prop, ∀ w : Bool, True → (v ↔ w = true)) ∧
-    ¬varies (personal (fun w : Bool => w = true)) := by
-  refine ⟨?_, fox_uniformity (fun _ _ => Iff.rfl)⟩
-  intro h
-  have agreement := (occurrence_value (fun _ : Bool => True) (fun w => w = true)
-    ⟨true,trivial⟩).mp h
-  exact Bool.false_ne_true ((agreement true false trivial trivial).mp rfl)
+/-- §3.1.2, pp. 47–49, on (8). The metaphysical assumptions on p. 48 challenge the definite
+description in (8). Agreement of the verdicts is a separate condition, obtained here by
+applying the preceding result. -/
+theorem one_event_in_several_worlds :
+    ∀ (C W : Type) (world : C → W) (occurs sentenceTrue : C → Prop) (c d : C), (occurs c) →
+      (occurs d) → (world c) ≠ (world d) → ¬(∃ (u : C), ∀ (v : C), (occurs v) → v = u) ∧ ((∃ (p :
+      Prop), ∀ (v : C), (occurs v) → (p ↔ (sentenceTrue v))) ↔ (∀ (u v : C), (occurs u) → (occurs
+      v) → ((sentenceTrue u) ↔ (sentenceTrue v)))) := by
+  intro C W world occurs truth c d hc hd diff
+  refine ⟨?_, occurrence_value occurs truth ⟨c,hc⟩⟩
+  rintro ⟨u,h⟩
+  exact diff (congrArg world ((h c hc).trans (h d hd).symm))
 
-/-- pp. 49–52。固定世界，两个理论都只用时间评价同一内容。
-将“坐着”的时间取自不同语境。时间差本身不够，谓词须在两时刻取异值。 -/
+/-- §3.1.3, pp. 50–52. Socrates sits at two and stands at three. MacFarlane uses the
+deliberately implausible policy of consulting his posture at reassessment to distinguish two
+ways of evaluating the same temporal proposition. -/
 theorem sitting_criterion {T : Type} (sits : T → Prop) :
     (∀ u, personal sits u u ↔ assessed sits u u) ∧
     ¬varies (personal sits) ∧
@@ -624,35 +661,38 @@ theorem sitting_criterion {T : Type} (sits : T → Prop) :
   refine ⟨fun _ => Iff.rfl, fox_uniformity (fun _ _ => Iff.rfl), ?_⟩
   exact ⟨fun ⟨_,t,s,h,n⟩ => ⟨t,s,h,n⟩, fun ⟨t,s,h,n⟩ => ⟨t,t,s,h,n⟩⟩
 
-/- pp. 53–58。固定世界、说话人，以自然数编号日期。P 的第一位是
-使用日期，第二位是索引时间。原式 (17) 包括现在，故采用 ≤。 -/
-def soFar (P : Nat → Nat → Prop) (u i : Nat) := ∀ j, j ≤ i → P u j
-def shiftUse (available : Nat → Prop) (P : Nat → Nat → Prop) (u : Nat) :=
-  ∀ j, j ≤ u → available j → P j j
+/-- §3.2.2, pp. 55–57, (15)–(17). Clause (15) leaves the entire evaluation fixed. Clause (16)
+shifts even the context supplying the reference of “yesterday.” In (17) only the time
+coordinate of the index moves. The two examples need no choice of a starting date. -/
+theorem monday_and_march_sixteenth :
+    ∀ (T : Type) (noLater : T → T → Prop) (monday available : T → Prop) (yesterday : T → T) (m
+      march15 march16 : T), (monday m) → (∃ (d : T), (noLater d m) ∧ ¬monday d) → (yesterday
+      march16) = march15 → (∃ (d : T), (noLater d march16) ∧ (available d) ∧ (yesterday d) ≠
+      march15) → (∀ (d : T), (noLater d m) → (monday m)) ∧ ¬(∀ (d : T), (noLater d m) → (monday
+      d)) ∧ (∀ (d : T), (noLater d march16) → (yesterday march16) = march15) ∧ ¬(∀ (d : T),
+      (noLater d march16) → (available d) → (yesterday d) = march15) := by
+  intro T le mon available yesterday m fifteen sixteen today notAll onDate earlier
+  obtain ⟨d, before, different⟩ := notAll
+  obtain ⟨e, beforeMarch, usable, another⟩ := earlier
+  exact ⟨fun _ _ => today, fun h => different (h d before), fun _ _ => onDate, fun h => another (h e beforeMarch usable)⟩
 
-/-- pp. 55–56，(15)–(16)。16 日说“昨天是 15 日”，移动整个语境会错移
-“昨天”。若把周一当下的真值固定到过去，又会误判“始终是周一”。 -/
-theorem two_bad_shifts :
-    let yesterday := fun (u _ : Nat) => u = 15 + 1
-    let monday := fun (_ i : Nat) => i % 7 = 1
-    (soFar yesterday 16 16 ∧ ¬shiftUse (fun _ => True) yesterday 16) ∧
-    ((∀ j : Nat, j ≤ 8 → monday 8 8) ∧ ¬soFar monday 8 8) := by
-  exact ⟨⟨fun _ _ => rfl, fun h => (by decide : 15 ≠ 16) (h 15 (by decide) trivial)⟩,
-    ⟨fun _ _ => rfl, fun h => (by decide : 7 % 7 ≠ 1) (h 7 (by decide))⟩⟩
+/-- §3.2.2, pp. 56–57, (16)–(17). The second objection to (16) does not turn on the behavior
+of an indexical. Even all the eligible contexts together miss the times before this speaker
+was born. Clause (17) quantifies over times instead. -/
+theorem times_before_the_speaker_was_born :
+    ∀ (C T : Type) (time : C → T) (noLater : T → T → Prop) (sameSpeakerAndWorld : C → Prop) (alive
+      : T → Prop) (u : C), (∀ (c : C), (sameSpeakerAndWorld c) → (alive ((time c)))) → (∃ (t : T),
+      (noLater t ((time u))) ∧ ¬alive t) → (∃ (t : T), (noLater t ((time u))) ∧ ¬(∃ (c : C),
+      (sameSpeakerAndWorld c) ∧ (time c) = t)) := by
+  intro C T time le same alive u existsAt before
+  obtain ⟨t, early, absent⟩ := before
+  refine ⟨t,early,?_⟩
+  rintro ⟨c, matchesSpeaker, eq⟩
+  exact absent (eq ▸ existsAt c matchesSpeaker)
 
-/-- p. 56 第二项异议。即使 P 没有指示词，也须让每个过去时刻可达。
-逆向以“在可用日期中”为测试谓词。这里补设片段可测试任意日期性质。 -/
-theorem shift_domain_exact (available : Nat → Prop) (u : Nat) :
-    (∀ p : Nat → Prop, shiftUse available (fun _ => p) u ↔
-      soFar (fun _ => p) u u) ↔ ∀ j, j ≤ u → available j := by
-  constructor
-  · intro h
-    exact (h available).mp (fun _ _ a => a)
-  · intro full p
-    exact ⟨fun h j le => h j le (full j le), fun h j le _ => h j le⟩
-
-/-- p. 59 式 (18)。在每个重叠世界内消去赋值，不能一并消去世界。
-世界的选择由允许的重叠关系限制。各世界可有不同原子解释。 -/
+/-- §3.2.2, pp. 58–59, fig. 3.2, (18). In (18) use supplies the time while worlds and
+assignments are quantified over. The closed-sentence lemma removes the assignment quantifier
+separately at each world. No agreement across worlds is assumed. -/
 theorem overlapping_worlds {W : Type} (overlap : W → Prop)
     (body : W → ScopeTree) (closed : ∀ w z, ¬exposed z (body w)) (a : Assignment) :
     (∀ w, overlap w → ∀ b, holdsOn (body w) b) ↔
@@ -664,8 +704,9 @@ end PhilosophyLean.Assessment
 
 namespace PhilosophyLean.Assessment
 
-/- §3.2.3 (19)–(22)。固定世界。Jim 挨饿的时刻已经给出。
-这里把第 3.1 节的时点选择用于同一次使用的两个评估。 -/
+/-- §3.2.3, p. 63, (21)–(22). For a fixed world, “now” shifts the index to the time of use.
+MacFarlane's invented “noy” shifts it to the time of assessment. The difference enters the
+recursive semantic clauses themselves. -/
 theorem now_noy_hunger {T : Type} (hungry : T → Prop) (t₁ t₂ : T)
     (before : hungry t₁) (after : ¬ hungry t₂) :
     (∀ a, personal hungry t₁ a) ∧
@@ -673,17 +714,19 @@ theorem now_noy_hunger {T : Type} (hungry : T → Prop) (t₁ t₂ : T)
   ⟨fun _ => before, before, after,
     (sitting_criterion hungry).2.2.mpr ⟨t₁,t₂,before,after⟩⟩
 
-/-- (23) 固定一个使用点和两个许可的较晚评估点。假定可用任意世界性质做测试。
-若从 a 的真总能推出从 b 的真，b 没有多出任何须查的世界。 -/
-theorem post_range_test {C W : Type} (r : C → C → W → Prop) (u a b : C) :
-    (∀ p : W → Prop, post r p u a → post r p u b) ↔
-      ∀ w, r u b w → r u a w := by
-  constructor
-  · exact fun h => h (r u a) (fun _ hw => hw)
-  · exact fun h _ ha w hw => ha w (h w hw)
+/-- §3.2.3, pp. 63–64, (23), n. 27. In (23) the assessment context supplies only the range of
+worlds. The usage context still supplies the time. Range inclusion is a condition here, as in
+a comparison along one continuing history. -/
+theorem overlapping_worlds_at_the_assessment :
+    ∀ (C W : Type) (overlap : C → W → Prop) (content : C → W → Prop) (u a b : C), (∀ (w : W),
+      (overlap b w) → (overlap a w)) → (post (fun (_v c : C) => (overlap c)) ((content u)) u a) →
+      (post (fun (_v c : C) => (overlap c)) ((content u)) u b) := by
+  intro C W overlap content u a b inclusion h w hw
+  exact h w (inclusion w hw)
 
-/-- 回用 (18) 的赋值消去。时间固定在 u，取到的世界受评估点影响。
-闭句可分别在两组世界上用同一赋值。 -/
+/-- §3.2.3, p. 63, (23), n. 27. In (23) the assessment determines which worlds overlap. The
+time comes from the use. The proof works for any selection of worlds while the formula within
+each world depends only on the use and that world. -/
 theorem assessed_sentence {C W : Type} (r : C → C → W → Prop)
     (body : C → W → ScopeTree) (closed : ∀ u w z, ¬exposed z (body u w))
     (u a : C) (f : Assignment) :
@@ -691,42 +734,47 @@ theorem assessed_sentence {C W : Type} (r : C → C → W → Prop)
       post r (fun w => holdsOn (body u w) f) u a :=
   overlapping_worlds (r u a) (body u) (closed u) f
 
-/-- 两个延续世界到评估时刻 1 还重叠，到 2 只剩一个。
-采用世界真值为布尔值的模型，词项求值不见评估点，两次检验域均非空。 -/
-theorem later_overlap :
-    let r := fun (_ a : Nat) (w : Bool) => a ≤ 1 ∨ w = true
-    let p := fun w : Bool => w = true
-    (∀ a, ∃ w, r 0 a w) ∧
-    (∀ q, post r q 0 1 → post r q 0 2) ∧
-      ¬post r p 0 1 ∧ post r p 0 2 := by
-  intro r p
-  refine ⟨fun _ => ⟨true, Or.inr rfl⟩, (post_range_test r 0 1 2).mpr
-    (fun _ _ => Or.inl (by decide)), ?_, ?_⟩
-  · exact fun h => Bool.false_ne_true (h false (Or.inl (by decide)))
-  · intro w hw
-    exact hw.resolve_left (by decide)
+/-- §3.2.3, pp. 63–64, (23), n. 27, cf. §9.8.1, p. 226. A change in the range of worlds alone
+can affect the verdict. At the first assessment one world supports the sentence and another
+does not. The proof records the failure of universal truth there. -/
+theorem overlap_and_a_new_verdict :
+    ∀ (C W : Type) (overlap : C → W → Prop) (content : C → W → Prop) (u a b : C), (∀ (w : W),
+      (overlap b w) → (overlap a w)) → (∃ (w : W), (overlap b w)) → (∀ (w : W), (overlap b w) →
+      (content u w)) → (∃ (w : W), (overlap a w) ∧ ¬content u w) → (∃ (w : W), (overlap a w) ∧
+      (content u w)) ∧ ¬(post (fun (_v c : C) => (overlap c)) ((content u)) u a) ∧ (post (fun (_v
+      c : C) => (overlap c)) ((content u)) u b) := by
+  intro C W overlap content u a b sub existsLater settles alternative
+  obtain ⟨w, hw⟩ := existsLater
+  obtain ⟨v, hv, no⟩ := alternative
+  exact ⟨⟨w, sub w hw, settles w hw⟩, fun h => no (h v hv), settles⟩
 
-/-- 注 29。只观察两项特征同变的语境，取时间坐标和取世界坐标
-给出相同记录。控制世界后改变时间才区分它们。仅检验可识别性。 -/
-theorem covarying_features :
-    let atTime := fun a : Bool × Bool => a.1 = true
-    let atWorld := fun a : Bool × Bool => a.2 = true
-    (∀ b, atTime (b,b) ↔ atWorld (b,b)) ∧
-    (∀ t s w, atWorld (t,w) ↔ atWorld (s,w)) ∧
-    ¬(∀ t s w, atTime (t,w) ↔ atTime (s,w)) :=
-  ⟨fun _ => Iff.rfl, fun _ _ _ => Iff.rfl,
-    fun h => Bool.false_ne_true ((h true false true).mp rfl)⟩
+/-- §3.2.3, p. 64, n. 29. The date is in the sentence. Its interpretation selects the world of
+use and refers to that date independently of when it is used. The dependence comes from the
+stated clause, as required by note 29. -/
+theorem the_market_on_october_twenty_second :
+    ∀ (C W : Type) (world : C → W) (plungedOnThatDate : W → Prop) (claim : (Claim C)) (u v : C),
+      (∀ (c a : C), (claim c a) ↔ (plungedOnThatDate ((world c)))) → (plungedOnThatDate ((world
+      u))) → ¬(plungedOnThatDate ((world v))) → (∀ (a b : C), (claim u a) ∧ ¬claim v b) ∧ (∀ (c d
+      a b : C), (world c) = (world d) → ((claim c a) ↔ (claim d b))) := by
+  intro C W world plunged claim u v clause yes no
+  constructor
+  · exact fun a b => ⟨(clause u a).mpr yes, fun h => no ((clause v b).mp h)⟩
+  · intro c d a b same
+    exact (clause c a).trans ((iff_of_eq (congrArg plunged same)).trans (clause d b).symm)
 
 end PhilosophyLean.Assessment
 
 namespace PhilosophyLean.Assessment.Consequence
 variable {C M S P A : Type}
 
-/- pp. 66–67。三个时间坐标 u、a、i 分别为使用、评估和索引。
+/- §3.3，第 65–66 页。三个时间坐标 u、a、i 分别为使用、评估和索引。
 在无嵌入的简单时态模型中以 i = u 取句真。 -/
 def stillSeated (sits : A → C → Prop) (u _a i : C) : Prop :=
   ∀ x, sits x u → sits x i
 
+/-- §3.3, pp. 65–66, (27)–(28). The shift in (28) changes the time of evaluation of the second
+occurrence of “sitting.” “Now” keeps the first occurrence tied to the time of use. Assessment
+time plays no role here. -/
 theorem seated_under_shift (sits : A → C → Prop) (next : C → C) :
     (∀ u a, stillSeated sits u a u) ∧
     ((∀ u a, stillSeated sits u a (next u)) ↔
@@ -734,15 +782,24 @@ theorem seated_under_shift (sits : A → C → Prop) (next : C → C) :
   refine ⟨fun _ _ _ h => h, ?_⟩
   exact ⟨fun h x u => h u u x, fun h u _ x => h x u⟩
 
-theorem seated_counterexample :
-    let sits := fun (_ : Unit) (i : Bool) => i = false
-    (∀ u a, stillSeated sits u a u) ∧ ¬stillSeated sits false true true :=
-  ⟨(seated_under_shift _ id).1, fun h => Bool.false_ne_true (h () rfl).symm⟩
+/-- §3.3, p. 66, (27)–(28). In (28) “now” still picks the time of use. Only the unmodified
+occurrence of “sitting” moves with the time coordinate of the index. The witness need only be
+absent from the later extension. -/
+theorem sitting_next_year :
+    ∀ (A T : Type) (sits : A → T → Prop) (nextYear : T → T) (today : T), (∃ (x : A), (sits x
+      today) ∧ ¬(sits x ((nextYear today)))) → (∀ (u a : T), (stillSeated sits u a u)) ∧ (∀ (a :
+      T), ¬(stillSeated sits today a ((nextYear today)))) := by
+  intro A T sits nextYear today later
+  obtain ⟨x,now,absent⟩ := later
+  exact ⟨(seated_under_shift sits nextYear).1, fun a h => absent (h x now)⟩
 
 /-- 同一幅画、同一世界。先作普遍量化，再取三个不同来源的标准。
 使用者与评估者可分别有不同标准。 -/
 def everyStandard (beautiful : S → Prop) : S → Prop := fun _ => ∀ s, beautiful s
 
+/-- §3.3, pp. 66–68, (29). Holding the painting and world fixed isolates the standard
+coordinate. The operator “By any aesthetic standard” in (29) ranges over standards afresh. How
+the postsemantics initializes that coordinate matters for the unembedded sentence. -/
 theorem aesthetic_parameter (beautiful : S → Prop) (god : S) (standard : C → S) :
     (¬ varies (fun _ _ : C => beautiful god)) ∧
     (¬ varies (personal (fun c => beautiful (standard c)))) ∧
@@ -773,12 +830,17 @@ def allPairs (f : M → Frame S) (Γ : S → Prop) (p : S) :=
 def sameContext (f : M → Frame S) (Γ : S → Prop) (p : S) :=
   consequence f Γ p (fun m u a i => u = a ∧ i = (f m).start u a)
 
+/-- §3.4, pp. 68–70, nn. 30–31. Note 30 makes the role of structures explicit. The proof takes
+each pair of contexts to supply one initial index. Note 31 restricts the contextual notions to
+sentences. -/
 theorem implication_chain (f : M → Frame S) (Γ : S → Prop) (p : S) :
     (consequence f Γ p (fun _ _ _ _ => True) → allPairs f Γ p) ∧
     (allPairs f Γ p → sameContext f Γ p) :=
   ⟨fun h m u a i _ => h m u a i trivial, fun h m u a i e => h m u a i e.2⟩
 
-/-- 取空前提得真，取单前提的双向后承得等值。对任意测试域成立。 -/
+/-- §3.4, pp. 68–70. The same argument applies separately to Kaplan's points of evaluation, to
+all pairs of contexts and to the diagonal. In the last two applications the expressions are
+sentences. -/
 theorem empty_and_singleton (f : M → Frame S) (p q : S)
     (t : (m : M) → (f m).Ctx → (f m).Ctx → (f m).Idx → Prop) :
     (consequence f (fun _ => False) p t ↔ ∀ m u a i, t m u a i → (f m).eval p u a i) ∧
@@ -795,54 +857,78 @@ theorem empty_and_singleton (f : M → Frame S) (p q : S)
       fun m u a i j h => (e m u a i j).mpr (h q rfl)⟩
 
 inductive Phrase where
-  | atom | actualNow | tasty | toMe
+  | atom | actualNow
 
 open Phrase
 
-/-- 模型族用任意布尔坐标性质作 P 的外延和口味分布。前两句把世界与
-时间合为一个坐标，后两句分别读取评估者与使用者的口味。 -/
-def fragment (m : (Bool → Prop) × (Bool → Prop)) : Frame Phrase where
-  Ctx := Bool
-  Idx := Bool
-  start := fun u _ => u
+/-- The atom reads the index. Actually Now resets both coordinates to the context of use. -/
+def kaplanFrame {U W T : Type} (world : U → W) (time : U → T) (p : W → T → Prop) : Frame Phrase where
+  Ctx := U
+  Idx := W × T
+  start := fun u _ => (world u, time u)
   eval
-    | atom, _, _, i => m.1 i
-    | actualNow, u, _, _ => m.1 u
-    | tasty, _, a, _ => m.2 a
-    | toMe, u, _, _ => m.2 u
+    | atom, _, _, i => p i.1 i.2
+    | actualNow, u, _, _ => p (world u) (time u)
 
-theorem actually_now :
-    allPairs fragment (· = atom) actualNow ∧
-    ¬consequence fragment (· = atom) actualNow (fun _ _ _ _ => True) := by
+/-- §3.4, p. 69, (30)–(31), cf. p. 62, (19). Actually restores the world of use and Now the
+time of use. The structure fixes the context and index domains while allowing the
+interpretation of P to vary. The premise supplies a point separating the two consequence
+relations. -/
+theorem actually_now_in_kaplans_logic :
+    ∀ (C W T : Type) (world : C → W) (time : C → T), (∃ (u : C) (w : W) (t : T) (p : W → T →
+      Prop), (p w t) ∧ ¬(p ((world u)) ((time u)))) → (allPairs ((kaplanFrame world time)) (fun (q
+      : Phrase) => q = Phrase.atom) Phrase.actualNow) ∧ ¬(consequence ((kaplanFrame world time))
+      (fun (q : Phrase) => q = Phrase.atom) Phrase.actualNow (fun (_p : W → T → Prop) (_u _a : C)
+      (_i : W × T) => True)) := by
+  intro U W T world time h
+  obtain ⟨u,w,t,p,trueThere,falseHere⟩ := h
   constructor
-  · intro m u a i h e
-    subst i
-    exact e atom rfl
-  · intro h
-    have v := h ((· = true), fun _ => True) false false true trivial
-      (by rintro _ rfl; exact rfl)
-    exact Bool.false_ne_true v
+  · intro q c a i start premise
+    cases start
+    exact premise atom rfl
+  · intro all
+    exact falseHere (all p u u (w,t) trivial (by rintro _ rfl; exact trueThere))
 
-theorem taste_two_tests :
-    sameContext fragment (· = toMe) tasty ∧
-    sameContext fragment (· = tasty) toMe ∧ ¬ allPairs fragment (· = toMe) tasty := by
-  refine ⟨?_,?_,?_⟩
-  · rintro m u _ i ⟨rfl,_⟩ e
-    exact e toMe rfl
-  · rintro m u _ i ⟨rfl,_⟩ e
-    exact e tasty rfl
-  · intro h
-    have v := h (fun _ => True, (· = true)) true false true rfl
-      (by rintro _ rfl; exact rfl)
-    exact Bool.false_ne_true v
+inductive TastePhrase where
+  | tasty | toMe
+open TastePhrase
+def tasteFrame (U : Type) (likes : U → Prop) : Frame TastePhrase where
+  Ctx := U
+  Idx := U
+  start := fun _ a => a
+  eval
+    | tasty, _, _, i => likes i
+    | toMe, u, _, _ => likes u
+
+/-- §3.4, p. 70, (33)–(35), cf. §7.2.5, pp. 153–154. For a fixed flavor, the unmodified
+predicate takes the assessor’s taste, while “to me” invokes the speaker’s. At a diagonal point
+these coincide. The proof covers all taste distributions on the given contexts. -/
+theorem tasty_and_tasty_to_me :
+    ∀ (C : Type), (∃ (likes : C → Prop) (u a : C), (likes u) ∧ ¬likes a) → (sameContext
+      ((tasteFrame C)) (fun (q : TastePhrase) => q = TastePhrase.toMe) TastePhrase.tasty) ∧
+      (sameContext ((tasteFrame C)) (fun (q : TastePhrase) => q = TastePhrase.tasty)
+      TastePhrase.toMe) ∧ ¬(allPairs ((tasteFrame C)) (fun (q : TastePhrase) => q =
+      TastePhrase.toMe) TastePhrase.tasty) := by
+  intro U h
+  obtain ⟨likes,u,a,yes,no⟩ := h
+  refine ⟨?_, ?_, ?_⟩
+  · rintro l c _ i ⟨rfl, hi⟩ premise
+    cases hi
+    exact premise toMe rfl
+  · rintro l c _ i ⟨rfl, hi⟩ premise
+    cases hi
+    exact premise tasty rfl
+  · intro all
+    exact no (all likes u a a rfl (by rintro _ rfl; exact yes))
 
 end PhilosophyLean.Assessment.Consequence
 
 namespace PhilosophyLean.Assessment.Content
 variable {C P A : Type}
 
-/-- p. 69 (32)，据 p. 62 (19) 的 Now 固定使用时刻，地点同样固定，C 在此取世界。
-每个可用语境的说话者在使用世界在场。在任意索引求值时只变世界，仍取原时原地。 -/
+/-- §3.4, p. 69, (32), cf. §3.2.3, p. 62, (19). Fix the place and time of use. “I,” “here” and
+“now” fix the speaker, place and time across indices. A world where this speaker is absent
+then separates logical truth from logical necessity in (32). -/
 theorem present_here (present : A → C → Prop) :
     (∀ u : { z : A × C // present z.1 z.2 }, present u.val.1 u.val.2) ∧
     ((∀ u : { z : A × C // present z.1 z.2 }, ∀ i, present u.val.1 i) ↔
@@ -856,6 +942,9 @@ theorem present_here (present : A → C → Prop) :
 def coordinates (v : C → Prop) (said : C → P) (judge : P → C → Prop) :=
   ∀ a, v a ↔ judge (said a) a
 
+/-- §4.2, pp. 72–73, (1). Yum and Yuk assess (1) differently. Holding propositional truth
+absolute leads to the proposal MacFarlane calls content relativism. The proof assigns one
+proposition to the utterance at each assessment. -/
 theorem first_report (v : C → Prop) (said : C → P) (judge : P → C → Prop)
     (ok : coordinates v said judge) (y n : C) (yes : v y) (no : ¬v n)
     (invariant : ∀ p a b, judge p a ↔ judge p b) :
@@ -865,33 +954,34 @@ theorem first_report (v : C → Prop) (said : C → P) (judge : P → C → Prop
   rw [e] at z
   exact no ((ok n).mpr z)
 
-/-- 每次都报告“我刚才断言的内容是 p”，其中 p 固定为说话者所认的内容，
-并要求每次报告仍有唯一内容。若各命题真值不随评估变化，前一次的
-内容分歧便传到下一次。迭代是重建者对式 (2) 的扩展。 -/
-theorem report_iteration (v : C → Prop) (said : Nat → C → P) (judge : P → C → Prop)
-    (y n : C) (yes : v y) (no : ¬v n) (base : coordinates v (said 0) judge)
-    (reports : ∀ k, coordinates (fun a => said k a = said k y) (said (k+1)) judge)
-    (inv : ∀ p a b, judge p a ↔ judge p b) :
-    ∀ k, said k y ≠ said k n := by
-  intro k
-  induction k with
-  | zero => exact first_report v _ _ base y n yes no inv
-  | succ k ih => exact first_report _ _ _ (reports k) y n rfl (Ne.symm ih) inv
+/-- §4.2, pp. 72–74, (1)–(2). Yum purports to say what she asserted in (1). If one relies on
+variation of content alone, the difference in the attribution for (1) makes (2) true from
+Yum’s perspective and false from Yuk’s. The same pressure on content now recurs for (2). -/
+theorem yums_report_of_her_assertion :
+    ∀ (C P : Type) (verdict : C → Prop) (original report : C → P) (judge : P → C → Prop) (yum yuk
+      : C), (verdict yum) → ¬verdict yuk → (coordinates verdict original judge) → (coordinates
+      (fun (a : C) => (original a) = (original yum)) report judge) → (∀ (p : P) (a b : C), (judge
+      p a) ↔ (judge p b)) → (original yum) ≠ (original yuk) ∧ (report yum) ≠ (report yuk) := by
+  intro C P v original report judge y n yes no one two stable
+  have diff := first_report v original judge one y n yes no stable
+  exact ⟨diff,first_report _ report judge two y n rfl (Ne.symm diff) stable⟩
 
-/-- 不限定报告内容的组成时，这种迭代并不矛盾。命题各有固定真值。
-例子没有给出英语中 my 的恰当分析，更不处理说话人澄清的权威。 -/
-theorem free_report_model :
-    let said := fun (_ : Nat) (a : Bool) => a
-    let judge := fun (p : Bool) (_ : Bool) => p = true
-    (∀ p a b, judge p a ↔ judge p b) ∧
-    coordinates (· = true) (said 0) judge ∧
-    (∀ k, coordinates (fun a => said k a = said k true) (said (k+1)) judge) ∧
-    (∀ k, said k true ≠ said k false) :=
-  ⟨fun _ _ _ => Iff.rfl, fun _ => Iff.rfl, fun _ _ => Iff.rfl,
-    fun _ h => Bool.false_ne_true h.symm⟩
+/-- §4.2, pp. 73–74, (2). English “my,” when used by Yum, still refers to Yum as assessed by
+Yuk. The proof tests the proposal to account for the second variation by shifting that
+reference while holding the rest of the report fixed. -/
+theorem my_tastes_in_the_report :
+    ∀ (C P A : Type) (verdict : C → Prop) (original : C → P) (refers : C → A) (reportAbout : A →
+      P) (judge : P → C → Prop) (yum yuk : C), (verdict yum) → ¬verdict yuk → (coordinates verdict
+      original judge) → (coordinates (fun (a : C) => (original a) = (original yum)) (fun (a : C)
+      => (reportAbout ((refers a)))) judge) → (refers yum) = (refers yuk) → ¬(∀ (p : P) (a b : C),
+      (judge p a) ↔ (judge p b)) := by
+  intro C P A v original refers reportAbout judge y n yes no one two same stable
+  have diff := yums_report_of_her_assertion C P v original (fun a => reportAbout (refers a)) judge y n yes no one two stable
+  exact diff.2 (congrArg reportAbout same)
 
-/-- p. 74。每位受话者各有一句指向自己的内容。若分别指向两人的内容
-不同，定向关系可以随受话者而变，同时断言的整个集合不变。 -/
+/-- §4.2, p. 74, (3). The sergeant speaks once to a hundred recruits with different mothers.
+Represent the asserted contents by the range of the map from recruits to directed contents.
+The argument only needs two recruits with different directed contents. -/
 theorem plural_address (point : A → P) (x y : A) (d : point x ≠ point y) :
     let allSaid := fun (_ : A) p => ∃ t, point t = p
     let directed := fun (a : A) p => point a = p
@@ -900,35 +990,41 @@ theorem plural_address (point : A → P) (x y : A) (d : point x ≠ point y) :
     (∃ p, directed x p ∧ ¬directed y p) :=
   ⟨fun _ _ _ => Iff.rfl, fun a _ h => ⟨a,h⟩, point x, rfl, Ne.symm d⟩
 
-/-- p. 75 (4)–(8)。精确报告检验所有内容的归属。
-只问部分内容时，所有报告一致能否保证两次归属一致，取决于有无盲区。
-取已测集合和全集作比较；借用 §3.2.2 中的测试域思路。 -/
-theorem partial_reports (tested : P → Prop) :
-    (∀ u v : P → Prop, (∀ p, tested p → (u p ↔ v p)) → ∀ p, u p ↔ v p) ↔
-      ∀ p, tested p := by
-  constructor
-  · intro h p
-    exact (h tested (fun _ => True) (fun _ hp => ⟨fun _ => trivial, fun _ => hp⟩) p).mpr trivial
-  · exact fun h _ _ e p => e p (h p)
+/-- §4.2, pp. 74–75, (4)–(6). Andrew’s account in (4) contains the details selected in (5) and
+(6). MacFarlane calls the reports non-equivalent. The possibility premise makes explicit one
+way their embedded descriptions can differ in truth. -/
+theorem andrews_white_shirt_and_his_flight :
+    ∀ (W : Type) (whiteShirt dressedAtEleven wentToAirport caughtFlight furtherDetails : W →
+      Prop), (∃ (w : W), (whiteShirt w) ∧ ¬caughtFlight w) → (∀ (w : W), (whiteShirt w) ∧
+      (dressedAtEleven w) ∧ (wentToAirport w) ∧ (caughtFlight w) ∧ (furtherDetails w) →
+      (whiteShirt w) ∧ ((dressedAtEleven w) ∧ (wentToAirport w) ∧ (caughtFlight w))) ∧ ¬(∀ (w :
+      W), (whiteShirt w) ↔ (dressedAtEleven w) ∧ (wentToAirport w) ∧ (caughtFlight w)) := by
+  intro W shirt dressed went flew details exampleCase
+  obtain ⟨w, yes, missed⟩ := exampleCase
+  refine ⟨?_,fun h => missed (((h w).mp yes).2.2)⟩
+  rintro v ⟨s,d,a,f,_⟩
+  exact ⟨s,d,a,f⟩
 
-/-- §4.2，第 74–76 页，例 3–8。原话只提品牌。两种场合都能转述品牌，只有允许宽说的一处能
-改报成鞋很讲究，而原话没有明说讲究。fancy 在这里是转述者加上的评语。许可的来源没有另作分析。 -/
-theorem fancy_shoes :
-    let stated := fun fancy : Bool => fancy = false
-    let loose := fun (permit fancy : Bool) => stated fancy ∨
-      (stated false ∧ permit = true ∧ fancy = true)
-    (∀ a, loose a false) ∧ loose true true ∧ ¬loose false true ∧ ¬stated true := by
-  intro stated loose
-  refine ⟨fun _ => Or.inl rfl, Or.inr ⟨rfl,rfl,rfl⟩, ?_, fun h => Bool.false_ne_true h.symm⟩
-  rintro (h | ⟨_,h,_⟩)
-  · exact Bool.false_ne_true h.symm
-  · exact Bool.false_ne_true h
+/-- §4.2, p. 75, (4), (7)–(8). Andrew’s objection (8) identifies what the reporter supplied in
+(7). The tighter attribution on p. 75 leaves the speaker’s original words intact. Only the
+description of the shoes is represented here. -/
+theorem the_brand_and_the_reporters_description :
+    ∀ (D : Type) (stated loose : D → Prop) (brand fancy : D), (stated brand) → (loose fancy) →
+      ¬stated fancy → ¬(∀ (d : D), (loose d) → (stated d)) ∧ (∃ (precise : D → Prop), (precise
+      brand) ∧ ¬precise fancy ∧ (∀ (d : D), (precise d) → (stated d))) := by
+  intro D stated loose brand fancy gave added denied
+  refine ⟨fun h => denied (h fancy added), fun d => d = brand, rfl, ?_, ?_⟩
+  · exact fun eq => denied (eq.symm ▸ gave)
+  · exact fun d eq => eq.symm ▸ gave
 
 /-- §4.3 (9)–(14)。外延值类型不限。给出一个相容情形后，
 选得统一外延恰在各相容情形间外延一致时成立。 -/
 def common {W X : Type} (r : W → Prop) (ext : W → X) (x : X) :=
   ∀ w, r w → ext w = x
 
+/-- §4.3, pp. 76–78, (9)–(14). Clause (12) requires x to be the extension in every compatible
+circumstance. One compatible circumstance supplies a candidate and guarantees uniqueness. The
+argument covers extensions of any type. -/
 theorem common_iff {W X : Type} (r : W → Prop) (ext : W → X) (has : ∃ w, r w) :
     (∃ x, common r ext x ∧ ∀ y, common r ext y → y = x) ↔
     ∀ w v, r w → r v → ext w = ext v := by
@@ -939,26 +1035,30 @@ theorem common_iff {W X : Type} (r : W → Prop) (ext : W → X) (has : ∃ w, r
   · intro h
     exact ⟨ext t, fun w hw => h w t hw ht, fun y hy => (hy t ht).symm⟩
 
-theorem incompatible_extremes :
-    (common (fun _ : Bool => False) id false ∧ common (fun _ : Bool => False) id true) ∧
-    ¬∃ x, common (fun _ : Bool => True) id x := by
-  refine ⟨⟨fun _ h => h.elim, fun _ h => h.elim⟩, ?_⟩
-  rintro ⟨x,h⟩
-  exact Bool.false_ne_true ((h false trivial).trans (h true trivial).symm)
+/-- §4.3, p. 76. The same property, being human, is evaluated at two world–time pairs. The
+existential sentence illustrates the move from a predicate’s extension to a truth value. -/
+theorem humans_in_the_jurassic :
+    ∀ (I A : Type) (human : I → A → Prop) (jurassic today : I), (∀ (x : A), ¬human jurassic x) →
+      (∃ (x : A), (human today x)) → (human jurassic) ≠ (human today) ∧ ¬(∃ (x : A), (human
+      jurassic x)) ∧ (∃ (x : A), (human today x)) := by
+  intro I A human thenI now noneThen someNow
+  obtain ⟨a, ha⟩ := someNow
+  refine ⟨?_, fun ⟨x,h⟩ => noneThen x h, a, ha⟩
+  intro same
+  exact noneThen a (same.symm ▸ ha)
 
-/-- 让表达式在一个语境表达一个固定命题。由第三章的后语义检验，
-若增加或移除相容世界无论如何都不改变句真，也许只是内容域不够丰富。
-下式给出足够分离两个相容域所需的局部可表达性。 -/
-theorem testing_content {W : Type} (r : C → C → W → Prop)
-    (truth : P → W → Prop) (u a b : C)
-    (express : ∃ p, ∀ w, truth p w ↔ r u a w) :
-    (∀ p, post r (truth p) u a → post r (truth p) u b) ↔
-      ∀ w, r u b w → r u a w := by
+/-- §4.3, pp. 77–78, (9)–(14). The passage from (10) and (12) to (14) uses the content
+selected at the original context throughout. For sentences the extension in question is a
+truth value, as in (9), (11) and (13). -/
+theorem extension_through_expressed_content :
+    ∀ (C E P I X : Type) (compatible : C → I → Prop) (content : E → C → P) (extension : P → I → X)
+      (ofUse : E → C → I → X), (∀ (e : E) (u : C) (i : I), (compatible u i) → (ofUse e u i) =
+      (extension ((content e u)) i)) → (∀ (e : E) (u : C) (x : X), (common ((compatible u))
+      ((ofUse e u)) x) ↔ (common ((compatible u)) ((extension ((content e u)))) x)) := by
+  intro C E P I X compatible content extension ofUse atPoint e u x
   constructor
-  · obtain ⟨p,hp⟩ := express
-    exact fun h w hw => (hp w).mp
-      (h p (fun v hv => (hp v).mpr hv) w hw)
-  · exact fun cut p => (post_range_test r u a b).mpr cut (truth p)
+  · exact fun h i hi => (atPoint e u i hi).symm.trans (h i hi)
+  · exact fun h i hi => (atPoint e u i hi).trans (h i hi)
 
 end PhilosophyLean.Assessment.Content
 
@@ -966,110 +1066,149 @@ namespace PhilosophyLean.Assessment.ContextRoles
 
 /-! MacFarlane, *Assessment Sensitivity*, ch. 4, pp. 79–92.
 
-The small models below keep three maps distinct: the content selected by a context,
+The examples below distinguish the content selected by a context,
 the circumstance selected for evaluating that content, and the resulting extension.
 They therefore do not define indexicality by truth-value variation or relativism by
 the mere presence of an extra coordinate. -/
 
-def UseIndexical (content : Bool → Bool) := content false ≠ content true
-def UseSensitive (value : Bool → Bool) := value false ≠ value true
+/-- The time in the antecedent comes from the context of use. -/
+def rainConditional {W T : Type} (rain : W → T → Prop) (now : T) (w : W) (t : T) :=
+  rain w now → rain w t
 
-/-- §4.4, pp. 79–80.  The analogue of (15): content may vary with the
-context of use while every use has the same extension.  This is a countermodel
-to identifying broad use-indexicality with use-sensitivity. -/
-theorem indexicalWithoutUseSensitivity :
-    ∃ content value : Bool → Bool,
-      UseIndexical content ∧ ¬ UseSensitive value := by
-  refine ⟨id, fun _ => true, Bool.false_ne_true, ?_⟩
-  intro h
-  exact h rfl
+/-- §4.4, p. 79, (15). “Now” fixes the antecedent’s time to the time of use. At a different
+time of evaluation the consequent can come apart from it. The proof represents the conditional
+by pointwise implication for the purpose of this example. -/
+theorem rain_now_and_rain_at_a_time :
+    ∀ (C W T : Type) (world : C → W) (time : C → T) (rains : W → T → Prop) (u v : C), (∃ (w : W),
+      (rains w ((time u))) ∧ ¬(rains w ((time v)))) → (∀ (c : C), (rainConditional rains ((time
+      c)) ((world c)) ((time c)))) ∧ (rainConditional rains ((time u))) ≠ (rainConditional rains
+      ((time v))) := by
+  intro C W T world time rain u v change
+  obtain ⟨w, yes, no⟩ := change
+  refine ⟨fun _ h => h, ?_⟩
+  intro same
+  have q : rainConditional rain (time u) w (time v) := by
+    rw [same]
+    exact fun h => h
+  exact no (q yes)
 
-/-- §4.4, pp. 80–81.  The analogue of (16), and of temporalist (17): one
-content can be retained while the circumstance selected by the context changes
-its extension.  The model gives the converse independence result. -/
-theorem useSensitivityWithoutIndexicality :
-    ∃ content value : Bool → Bool,
-      ¬ UseIndexical content ∧ UseSensitive value := by
-  refine ⟨fun _ => false, id, ?_, Bool.false_ne_true⟩
-  intro h
-  exact h rfl
+/-- §4.4, p. 80, (16). The sentence specifies 20 January 2009. At a context in a world where
+Barack Obama lost the election the same proposition would be false. The example concerns the
+world supplied by the use. -/
+theorem the_world_of_obamas_inauguration :
+    ∀ (C W P : Type) (world : C → W) (content : C → P) (truth : P → W → Prop) (inaugurated : W →
+      Prop) (actual lost : C), (∀ (u v : C), (content u) = (content v)) → (∀ (c : C) (w : W),
+      (truth ((content c)) w) ↔ (inaugurated w)) → (inaugurated ((world actual))) → ¬(inaugurated
+      ((world lost))) → (world actual) ≠ (world lost) ∧ (content actual) = (content lost) ∧ (truth
+      ((content actual)) ((world actual))) ∧ ¬(truth ((content lost)) ((world lost))) := by
+  intro C W P world content truth tookOffice actual lost stable clause yes no
+  exact ⟨fun e => no (e ▸ yes), stable actual lost, (clause actual _).mpr yes, fun h => no ((clause lost _).mp h)⟩
 
-/-- §4.5.1, pp. 82–84.  If an operator shifts a coordinate, that coordinate
-must be available.  The implication supplies only a sufficient test: a coordinate
-may be motivated by memory, self-location, or attitude theory when no operator
-in the language shifts it. -/
-theorem operatorArgumentIsNotConverse :
-    ∃ (hasOperator hasCoordinate : Bool → Prop),
-      (∀ i, hasOperator i → hasCoordinate i) ∧
-      ∃ i, hasCoordinate i ∧ ¬ hasOperator i := by
-  refine ⟨(· = true), fun _ => True, fun _ _ => trivial, false, trivial, ?_⟩
-  exact Bool.false_ne_true
+/-- §4.5.1, pp. 82–84, K1–K4. Kaplan treats “will” as an operator on contents taking us to
+some later time. The proof gives the K3 step for this operator. MacFarlane emphasizes that
+operator arguments give at most sufficient grounds for admitting a time coordinate. -/
+theorem will_joe_bake_a_cake :
+    ∀ (T : Type) (later : T → T → Prop) (bakes : T → Prop) (t : T), (∃ (s : T), (later t s)) →
+      ¬((∃ (s : T), (later t s) ∧ (bakes s)) ↔ (bakes t)) → ¬(∀ (r s : T), (bakes r) ↔ (bakes s)) := by
+  intro T later bakes t future changes fixed
+  apply changes
+  constructor
+  · rintro ⟨s,_,there⟩
+    exact (fixed s t).mp there
+  · intro here
+    obtain ⟨s,l⟩ := future
+    exact ⟨s,l,(fixed t s).mp here⟩
 
-/-- §4.5.2, pp. 84–87.  The same neutral content can receive different
-accuracy values in different contexts.  Hence content alone does not recover
-accuracy; this is the same sort of contextual completion already accepted for
-possible worlds. -/
-theorem contextCompletesAccuracy :
-    ∃ (content : Bool → Unit) (accurate : Unit → Bool → Bool),
-      (∀ c d, content c = content d) ∧
-      accurate () false ≠ accurate () true ∧
-      ¬ ∃ read : Unit → Bool, ∀ c, read (content c) = accurate (content c) c := by
-  refine ⟨fun _ => (), fun _ c => c, fun _ _ => rfl, Bool.false_ne_true, ?_⟩
-  rintro ⟨read, h⟩
-  have a := h false
-  have b := h true
-  exact Bool.false_ne_true (a.symm.trans b)
+/-- §4.5.2, pp. 86–87. Sam’s belief is that it is 0°C at the base of the Eiffel Tower at noon
+local time on 22 February 2005. Even with the time and place built in, assessing the belief
+requires the world where he has it. The contrasting temperatures make this role explicit. -/
+theorem sam_at_the_eiffel_tower :
+    ∀ (C W : Type) (world : C → W) (freezing : W → Prop) (belief : C → W → Prop) (u v : C), (∀ (c
+      : C) (w : W), (belief c w) ↔ (freezing w)) → (freezing ((world u))) → ¬(freezing ((world
+      v))) → (∀ (w : W), (belief u w) ↔ (belief v w)) ∧ (belief u ((world u))) ∧ ¬(belief v
+      ((world v))) := by
+  intro C W world freezing belief u v atPoint yes no
+  exact ⟨fun w => (atPoint u w).trans (atPoint v w).symm, (atPoint u _).mpr yes, fun h => no ((atPoint v _).mp h)⟩
 
-/-- A constant content label can coexist with two different values
-for correctness. This does not yet model the separate test
-for being about something at arbitrary circumstances on p. 87. -/
-theorem concernsWithoutBeingAbout :
-    ∃ (content : Bool → Unit) (correct : Bool → Bool),
-      (∀ c d, content c = content d) ∧ correct false ≠ correct true :=
-  ⟨fun _ => (), id, fun _ _ => rfl, Bool.false_ne_true⟩
+def inThisWorld {U W : Type} (world : U → W) (p : W → Prop) (u : U) (_i : W) := p (world u)
 
-/-- §4.6, pp. 88–90.  Nonindexical contextualism keeps content fixed and
-lets the context of use select the relevant standard.  Assessment does no work:
-changing it never changes the value, while changing use can. -/
-theorem nonindexicalContextualism :
-    ∃ (content : Bool → Unit) (value : Bool → Bool → Bool),
-      (∀ u v, content u = content v) ∧
-      (∀ u a b, value u a = value u b) ∧
-      value false false ≠ value true false := by
-  exact ⟨fun _ => (), fun u _ => u, fun _ _ => rfl,
-    fun _ _ _ => rfl, Bool.false_ne_true⟩
+/-- §4.5.2, pp. 86–87, cf. p. 92. Perry’s distinction turns on what determines accuracy and
+what determines the truth of the content at an arbitrary circumstance. On the alternative
+considered on p. 86, “in this world” singles out the world where the belief occurs, even at a
+different circumstance of evaluation. -/
+theorem fixing_the_world_in_the_content :
+    ∀ (C W : Type) (world : C → W) (freezing : W → Prop) (belief : C → W → Prop) (u v : C), (∀ (c
+      : C) (w : W), (belief c w) ↔ (freezing w)) → (freezing ((world u))) → ¬(freezing ((world
+      v))) → (∀ (w : W), (belief u w) ↔ (belief v w)) ∧ ¬(belief v ((world v))) ∧ ¬(∀ (w : W),
+      (belief u w)) ∧ (∀ (w : W), (inThisWorld world freezing u w)) ∧ ¬(∀ (w : W), (inThisWorld
+      world freezing u w) ↔ (inThisWorld world freezing v w)) := by
+  intro C W world freezing belief u v clause yes no
+  obtain ⟨same, _, atV⟩ := sam_at_the_eiffel_tower C W world freezing belief u v clause yes no
+  exact ⟨same, atV, fun all => atV ((same _).mp (all _)), fun _ => yes, fun h => no ((h (world v)).mp yes)⟩
 
-/-- §§4.6–4.7, pp. 89–91.  Adding both a use and an assessment argument does
-not itself yield assessment-sensitivity.  The first value function ignores
-assessment; the second ignores use.  Thus the compatibility rule, not the mere
-arity of the semantics, determines on which side of MacFarlane's line a view lies. -/
-theorem doubleRelativizationDoesNotDecide :
-    ∃ contextual relativist : Bool → Bool → Bool,
-      (∀ u a b, contextual u a = contextual u b) ∧
-      contextual false false ≠ contextual true false ∧
-      (∀ a u v, relativist u a = relativist v a) ∧
-      relativist false false ≠ relativist false true := by
-  exact ⟨fun u _ => u, fun _ a => a, fun _ _ _ => rfl,
-    Bool.false_ne_true, fun _ _ _ => rfl, Bool.false_ne_true⟩
+def artAtUse {C W S : Type} (world : C → W) (standard : C → S) (beautiful : W → S → Prop) : Claim C :=
+  fun u _ => beautiful (world u) (standard u)
 
-/-- §4.7, pp. 90–92.  A truth-value relativist can keep the proposition fixed
-through every use and assessment while letting the assessor's standard change
-its truth value.  This isolates assessment-sensitivity from content relativism. -/
-theorem assessmentSensitiveWithoutAssessmentIndexicality :
-    ∃ (content : Bool → Bool → Unit) (value : Bool → Bool → Bool),
-      (∀ u a b, content u a = content u b) ∧
-      value false false ≠ value false true :=
-  ⟨fun _ _ => (), fun _ a => a, fun _ _ _ => rfl, Bool.false_ne_true⟩
+/-- §4.6, pp. 88–89. The content of “The Mona Lisa is beautiful” is held fixed as a function
+of world and aesthetic standard. Nonindexical contextualism lets the context of use select the
+circumstance. The differing standards explain the differing verdicts. -/
+theorem the_mona_lisa_by_the_users_standard :
+    ∀ (C W S : Type) (world : C → W) (standard : C → S) (beautiful : W → S → Prop) (u v : C),
+      (world u) = (world v) → (beautiful ((world u)) ((standard u))) → ¬(beautiful ((world u))
+      ((standard v))) → ¬(varies ((artAtUse world standard beautiful))) ∧ (∀ (a : C), (artAtUse
+      world standard beautiful u a) ∧ ¬artAtUse world standard beautiful v a) := by
+  intro C W S world standard beautiful u v same yes no
+  constructor
+  · exact fun ⟨_,_,_,h,n⟩ => n h
+  · intro a
+    refine ⟨yes, ?_⟩
+    show ¬beautiful (world v) (standard v)
+    rw [← same]
+    exact no
 
-/-- §4.7, pp. 91–92.  Conversely, assessment can select different contents
-while all of them receive the same truth value.  Assessment-indexicality alone
-therefore does not entail assessment-sensitivity. -/
-theorem assessmentIndexicalWithoutAssessmentSensitivity :
-    ∃ (content value : Bool → Bool → Bool),
-      content false false ≠ content false true ∧
-      (∀ u a b, value u a = value u b) := by
-  exact ⟨fun _ a => a, fun _ _ => true, Bool.false_ne_true,
-    fun _ _ _ => rfl⟩
+def artAtAssessment {C W S : Type} (world : C → W) (standard : C → S) (beautiful : W → S → Prop) : Claim C :=
+  fun u a => beautiful (world u) (standard a)
+
+/-- §4.7, pp. 90–91, (18)–(21). Both (20) and (21) keep the world of Ted’s use. Their
+difference lies in the standard selected. Opposite reactions are a condition illustrating the
+application to Ted’s assertion, without attributing a particular reaction to MacFarlane. -/
+theorem ted_and_the_assessor_of_his_assertion :
+    ∀ (C W S : Type) (world : C → W) (standard : C → S) (beautiful : W → S → Prop) (ted today :
+      C), (beautiful ((world ted)) ((standard ted))) → ¬(beautiful ((world ted)) ((standard
+      today))) → (∀ (u : C), (artAtUse world standard beautiful u u) ↔ (artAtAssessment world
+      standard beautiful u u)) ∧ (artAtUse world standard beautiful ted today) ∧ ¬artAtAssessment
+      world standard beautiful ted today ∧ (varies ((artAtAssessment world standard beautiful))) := by
+  intro C W S world standard beautiful ted today yes no
+  exact ⟨fun _ => Iff.rfl, yes, no, ted, ted, today, yes, no⟩
+
+/-- §4.7, pp. 91–92, (22). Equation (22) gives the sentence its truth through its content. In
+the account on p. 92 the proposition itself depends for its truth on the assessor’s taste. No
+change of the proposition attributed to Yum is needed. -/
+theorem one_proposition_about_licorice :
+    ∀ (C P : Type) (expresses : C → C → P) (truth : P → (Claim C)) (licorice : P) (likes : C →
+      Prop) (u yum yuk : C), (∀ (v a : C), (expresses v a) = licorice) → (∀ (v a : C), (truth
+      licorice v a) ↔ (likes a)) → (likes yum) → ¬likes yuk → (expresses u yum) = (expresses u
+      yuk) ∧ (truth ((expresses u yum)) u yum) ∧ ¬(truth ((expresses u yuk)) u yuk) ∧ (varies
+      ((truth licorice))) := by
+  intro C P expresses truth p likes u y n constant clause yes no
+  have atY := (clause u y).mpr yes
+  have atN : ¬truth p u n := fun h => no ((clause u n).mp h)
+  refine ⟨(constant u y).trans (constant u n).symm, ?_, ?_, u, y, n, atY, atN⟩
+  · rw [constant]
+    exact atY
+  · rw [constant]
+    exact atN
+
+/-- §4.7, p. 92, cf. §4.5.2, p. 87. MacFarlane returns to Perry’s distinction. On the
+relativist view “That’s tasty” can be appropriately assessed in light of different tastes. The
+proof isolates the consequence for correctness when two such assessments diverge. -/
+theorem no_particular_taste_of_the_assertion :
+    ∀ (C S : Type) (taste : C → S) (pleases : S → Prop) (accurate : (Claim C)) (u a b : C), (∀ (v
+      c : C), (accurate v c) ↔ (pleases ((taste c)))) → (pleases ((taste a))) → ¬(pleases ((taste
+      b))) → ¬(∃ (s : S), ∀ (c : C), (accurate u c) ↔ (pleases s)) := by
+  intro C S taste pleases accurate u a b clause yes no fixed
+  obtain ⟨s, atS⟩ := fixed
+  exact no ((clause u b).mp ((atS b).mpr ((atS a).mp ((clause u a).mpr yes))))
 
 end PhilosophyLean.Assessment.ContextRoles
 
@@ -1083,7 +1222,7 @@ This reconstruction keeps three claims apart: the object-language monadic truth
 predicate is transparent at each circumstance; a context may select a circumstance
 without changing the proposition/intension; and a rule governing assertions only
 on the use/assessment diagonal cannot expose off-diagonal assessment sensitivity.
-The normative bridge is represented as a definition, not derived from the semantics.
+The norm governing assertions is a premise of this reconstruction.
 -/
 
 /-- §4.8.  The naive object-language predicate “true” has, at each circumstance,
@@ -1091,14 +1230,35 @@ exactly the extension of the proposition to which it is applied.  This deliberat
 does not offer a treatment of semantic paradoxes. -/
 def monadicTrue (p : Claim C) : Claim C := p
 
-theorem equivalenceSchema (p : Claim C) (u a : C) :
-    monadicTrue p u a ↔ p u a := Iff.rfl
+/-- §4.8, p. 93, nn. 27–28. The extension of the monadic predicate is given at a circumstance
+of evaluation. The move to contexts uses the whole range of compatible circumstances. Note 28
+assumes rigid designation and note 27 puts the semantic paradoxes aside. -/
+theorem equivalence_at_compatible_circumstances :
+    ∀ (C W P : Type) (compatible : C → C → W → Prop) (truth : P → W → Prop) (inExtension : W → P →
+      Prop) (denotes : W → P) (p : P), (∀ (w : W) (q : P), (inExtension w q) ↔ (truth q w)) → (∀
+      (w : W), (denotes w) = p) → (∀ (u a : C), (post compatible (fun (w : W) => (inExtension w
+      ((denotes w))) ↔ (truth p w)) u a) ∧ ((post compatible (fun (w : W) => (inExtension w
+      ((denotes w)))) u a) ↔ (post compatible ((truth p)) u a))) := by
+  intro C W P compatible truth ext denotes p clause rigid
+  have same : ∀ w, ext w (denotes w) ↔ truth p w := by
+    intro w
+    rw [rigid]
+    exact clause w p
+  intro u a
+  exact ⟨fun w _ => same w, fun h w hw => (same w).mp (h w hw), fun h w hw => (same w).mpr (h w hw)⟩
 
-/-- Transparency at every point does not make truth assessment-insensitive. -/
-theorem transparentTruthCanVary (likes : C → Prop) {yes no : C}
-    (hy : likes yes) (hn : ¬ likes no) :
-    varies (monadicTrue (assessed likes)) :=
-  ⟨yes, yes, no, hy, hn⟩
+/-- §4.8, p. 93, cf. §2.4, p. 38, (9)–(10). If the licorice claim is assessment-sensitive,
+“The proposition that licorice is tasty is true” is too. The two sentences are compared at the
+same assessments, without freezing either side of the Equivalence Schema. -/
+theorem truth_ascription_follows_the_proposition :
+    ∀ (C W P : Type) (compatible : C → C → W → Prop) (truth : P → W → Prop) (inExtension : W → P →
+      Prop) (denotes : W → P) (p : P), (∀ (w : W) (q : P), (inExtension w q) ↔ (truth q w)) → (∀
+      (w : W), (denotes w) = p) → (varies ((post compatible ((truth p))))) → (varies ((post
+      compatible (fun (w : W) => (inExtension w ((denotes w))))))) := by
+  intro C W P compatible truth ext denotes p clause rigid change
+  have same := equivalence_at_compatible_circumstances C W P compatible truth ext denotes p clause rigid
+  obtain ⟨u,a,b,yes,no⟩ := change
+  exact ⟨u, a, b, (same u a).2.mpr yes, fun h => no ((same u b).2.mp h)⟩
 
 /-- §4.9.  An occurrence's intension is a function from circumstances to values;
 the context can separately select the circumstance at which it is evaluated. -/
@@ -1108,45 +1268,61 @@ def sameIntension (p q : Intension W) := ∀ w, p w ↔ q w
 
 def trueAsUsed (select : C → W) (p : Intension W) (c : C) := p (select c)
 
-/-- N4† fails even when N2† is granted.  The two occurrences have the same
-intension, while their use contexts select different circumstances. -/
-theorem newtonSmith_N4_countermodel :
-    ∃ (select : Bool → Bool) (p q : Intension Bool),
-      sameIntension p q ∧ trueAsUsed select p false ∧
-        ¬ trueAsUsed select q true := by
-  refine ⟨id, (· = false), (· = false), fun _ => Iff.rfl, rfl, ?_⟩
-  intro h
-  cases h
+/-- §4.9, pp. 95–96, N2† and N4†. For N4† MacFarlane fixes the tensed proposition and
+evaluates it at the respective circumstances supplied by the contexts of use. The world is
+held fixed in the temporal example. -/
+theorem socrates_sitting_in_two_uses :
+    ∀ (C T : Type) (time : C → T) (sitting : (Intension T)) (psi theta : C), (sitting ((time
+      psi))) → ¬(sitting ((time theta))) → (∃ (p q : (Intension T)), (sameIntension p q) ∧
+      (trueAsUsed time p psi) ∧ ¬trueAsUsed time q theta) ∧ (time psi) ≠ (time theta) := by
+  intro C T time sits psi theta yes no
+  exact ⟨⟨sits, sits, fun _ => Iff.rfl, yes, no⟩, fun eq => no (eq ▸ yes)⟩
 
 /-- N4‡ (p. 96) compares (Ψ, Ψ) with (Θ, Θ). Both context arguments change.
-In the witness, only the assessment coordinate affects the circumstance selected. -/
+Each pair may select a different circumstance of evaluation. -/
 def trueAsUsedAndAssessed (select : C → C → W)
     (p : Intension W) (u a : C) := p (select u a)
 
-theorem newtonSmith_N4_double_countermodel :
-    ∃ (select : Bool → Bool → Bool) (p q : Intension Bool),
-      sameIntension p q ∧ trueAsUsedAndAssessed select p false false ∧
-        ¬ trueAsUsedAndAssessed select q true true := by
-  refine ⟨fun _ a => a, (· = false), (· = false), fun _ => Iff.rfl, rfl, ?_⟩
-  intro h
-  cases h
+/-- §4.9, p. 96, N4‡. N4‡ compares a use and assessment at Ψ with a use and assessment at Θ.
+Both coordinates change. As in the discussion of N4†, the same intension is evaluated at
+different arguments. Each pair here picks one circumstance. -/
+theorem the_two_self_assessments_in_N4 :
+    ∀ (C I : Type) (select : C → C → I) (p : (Intension I)) (psi theta : C), (p ((select psi
+      psi))) → ¬(p ((select theta theta))) → (∃ (q r : (Intension I)), (sameIntension q r) ∧
+      (trueAsUsedAndAssessed select q psi psi) ∧ ¬trueAsUsedAndAssessed select r theta theta) ∧
+      (select psi psi) ≠ (select theta theta) := by
+  intro C I select p psi theta yes no
+  have h := socrates_sitting_in_two_uses C I (fun c => select c c) p psi theta yes no
+  exact h
 
-/-- §5.1.  A bare extension for “true” does not by itself select a practice.
-The two practice maps disagree although they are paired with the very same truth map.
-This is the formal underdetermination illustrated by Dummett's Martian. -/
-theorem truthConditionsDoNotFixPractice :
-    ∃ (truth permitted₁ permitted₂ : Bool → Prop),
-      (∀ c, truth c) ∧ permitted₁ false ∧ ¬ permitted₂ false := by
-  exact ⟨fun _ => True, fun _ => True, fun _ => False,
-    fun _ => trivial, trivial, fun h => h⟩
+/-- §5.1, pp. 98–100, (1). Checkmate is represented by check with no legal escape. The two aim
+predicates concern the conventional aim of White’s play and the Martian’s understanding of it.
+They need not describe any particular player’s intentions. -/
+theorem dummetts_martian_and_checkmate :
+    ∀ (B : Type) (legallyReached check escape martianWin conventionalAim martianAim : B → Prop),
+      (∀ (b : B), (martianWin b) ↔ (legallyReached b) ∧ (check b) ∧ ¬escape b) → (∀ (b : B),
+      (legallyReached b) ∧ (check b) ∧ ¬escape b → (conventionalAim b)) → (∀ (b : B), (martianWin
+      b) → ¬martianAim b) → (∃ (b : B), (legallyReached b) ∧ (check b) ∧ ¬escape b) → (∃ (b : B),
+      (martianWin b) ∧ (conventionalAim b) ∧ ¬martianAim b) ∧ conventionalAim ≠ martianAim := by
+  intro B legal check escape win aim thinks definition customary avoids hasWin
+  obtain ⟨b, h⟩ := hasWin
+  have w := (definition b).mpr h
+  have goal := customary b h
+  have error := avoids b w
+  exact ⟨⟨b,w,goal,error⟩, fun same => error (same ▸ goal)⟩
 
-/-- §5.2.  The Truth Rule is the bridge supplied by the reconstruction:
+/-- §§5.2–3. The Reflexive Truth Rule states a necessary condition:
 permission entails truth at the context where use and assessment coincide. -/
 def satisfiesTruthRule (p : Claim C) (permitted : C → Prop) :=
   ∀ c, permitted c → p c c
 
+/-- The largest range of assertions satisfying this necessary condition, abstracting from other norms. -/
 def reflexivePermission (p : Claim C) : C → Prop := fun c => p c c
 
+/-- §§5.2–3, pp. 101–103, Reflexive Truth Rule. The rule on p. 103 gives a necessary
+condition. The definition here permits every assertion meeting that condition, the largest
+range consistent with this rule alone. Politeness, evidence, prudence and relevance are
+discussed on p. 102. -/
 theorem reflexivePermissionSatisfies (p : Claim C) :
     satisfiesTruthRule p (reflexivePermission p) :=
   fun _ h => h
@@ -1156,39 +1332,58 @@ in opposite directions for an assessment-sensitive taste claim. -/
 def someAssessment (p : Claim C) (u : C) := ∃ a, p u a
 def everyAssessment (p : Claim C) (u : C) := ∀ a, p u a
 
-theorem quantifiedRulesDiverge (likes : C → Prop) {yes no : C}
-    (hy : likes yes) (hn : ¬ likes no) :
-    someAssessment (assessed likes) yes ∧
-      ¬ everyAssessment (assessed likes) yes ∧
-      reflexivePermission (assessed likes) yes := by
-  exact ⟨⟨yes, hy⟩, fun h => hn (h no), hy⟩
+/-- §5.3, pp. 103–104. MacFarlane considers quantifying over some, all or most assessment
+contexts. The universal version bars assertion whenever the very use in question has divergent
+verdicts. The existential version has a satisfied necessary condition in this case. -/
+theorem truth_at_some_and_at_every_assessment :
+    ∀ (C : Type) (p : (Claim C)) (permit : C → Prop) (u a b : C), (p u a) → ¬p u b → (∀ (c : C),
+      (permit c) → (everyAssessment p c)) → (someAssessment p u) ∧ ¬everyAssessment p u ∧ ¬permit
+      u := by
+  intro C p permit u a b yes no rule
+  have fails : ¬everyAssessment p u := fun h => no (h b)
+  exact ⟨⟨a,yes⟩,fails,fun h => fails (rule u h)⟩
 
 /-- MacFarlane's construction of T*: erase the assessment coordinate by always
 reusing the use context in its place. -/
 def reflexiveProjection (p : Claim C) : Claim C := fun u _ => p u u
 
+/-- §5.3, pp. 104–105, T and T*. MacFarlane defines T* using the result T gives at the context
+of use assessed from itself. With a single context occupying both positions, the substitution
+leaves the result unchanged. -/
 theorem projectionAgreesOnDiagonal (p : Claim C) (c : C) :
     reflexiveProjection p c c ↔ p c c := Iff.rfl
 
+/-- §5.3, pp. 104–105, T and T*. T* takes its value from the original self-assessment under T.
+This accounts for the assessment invariance of the projected theory even where T allows
+variation. -/
 theorem projectionIgnoresAssessment (p : Claim C) (u a b : C) :
     reflexiveProjection p u a ↔ reflexiveProjection p u b := Iff.rfl
 
-/-- Hence the Reflexive Truth Rule assigns exactly the same permissions to T and
-T*, although T* is assessment-insensitive. -/
-theorem reflexiveRuleCannotDistinguish (p : Claim C) :
-    (∀ c, reflexivePermission (reflexiveProjection p) c ↔
-      reflexivePermission p c) ∧
-    (∀ u a b, reflexiveProjection p u a ↔ reflexiveProjection p u b) :=
-  ⟨fun _ => Iff.rfl, fun _ _ _ => Iff.rfl⟩
+/-- §5.3, pp. 104–106, T and T*. The rule on p. 103 supplies a necessary condition on
+permission. Agreement on all diagonal entries preserves that constraint even when the original
+has assessment-sensitive uses. The proof compares admissible policies without specifying
+further rules. -/
+theorem same_constraints_on_assertion_in_the_projection :
+    ∀ (C : Type) (p : (Claim C)) (permit : C → Prop), ((satisfiesTruthRule p permit) ↔
+      (satisfiesTruthRule ((reflexiveProjection p)) permit)) ∧ ¬(varies ((reflexiveProjection p))) := by
+  intro C p permit
+  constructor
+  · exact ⟨fun ok u permitted => (projectionAgreesOnDiagonal p u).mpr (ok u permitted), fun ok u permitted => (projectionAgreesOnDiagonal p u).mp (ok u permitted)⟩
+  · rintro ⟨u,a,b,yes,no⟩
+    exact no ((projectionIgnoresAssessment p u a b).mp yes)
 
-/-- The off-diagonal cell hidden by that rule can nonetheless differ.  Here p is
-the relativist taste table and its projection is the contextualist table. -/
-theorem offDiagonalDifference (likes : C → Prop) {early late : C}
-    (hy : likes early) (hn : ¬ likes late) :
-    assessed likes early early ∧
-      ¬ assessed likes early late ∧
-      reflexiveProjection (assessed likes) early late :=
-  ⟨hy, hn, hy⟩
+/-- §5.3, pp. 106–107, Tables 5.1–2, (5). Tables 5.1 and 5.2 hold the flavor of licorice
+fixed. In (5) the monadic truth predicate applies to the proposition that Jake asserted. The
+truth ascription is itself a new use, made at the third context. -/
+theorem what_jake_said_is_true :
+    ∀ (C : Type) (likes : C → Prop) (first second third : C), (likes first) → (likes second) →
+      ¬likes third → (∀ (u : C), (assessed likes u first) ∧ (assessed likes u second) ∧ ¬assessed
+      likes u third) ∧ (∀ (a : C), (personal likes first a) ∧ (personal likes second a) ∧
+      ¬personal likes third a) ∧ ¬assessed likes first third ∧ (personal likes first third) ∧
+      ¬(monadicTrue ((assessed likes)) third third) ∧ ¬(monadicTrue ((personal likes)) third
+      third) := by
+  intro C likes first second third yes again no
+  exact ⟨fun _ => ⟨yes, again, no⟩, fun _ => ⟨yes, again, no⟩, no, yes, no, no⟩
 
 end PhilosophyLean.Assessment.TruthNorms
 
@@ -1211,25 +1406,32 @@ def Required (p : Claim C) (standing : Prop) (use assess : C) : Prop :=
   standing ∧ ¬ p use assess
 
 /-- Retraction removes the two forward-looking normative effects mentioned in
-the text: the duty to answer challenges and the audience's authority to rely. -/
+the text: the duty to answer challenges and the audience's entitlement to rely on the assertion. -/
 def EffectsUndone (answerable reliance : Prop) : Prop :=
   ¬ answerable ∧ ¬ reliance
 
+/-- §5.4, pp. 108–109, nn. 15–16. Retracting an assertion disavows the commitment undertaken
+in that act. The argument concerns the responsibilities and permissions deriving from it. On
+p. 108 MacFarlane allows moral accountability for reliance before the audience learned of the
+retraction. -/
 theorem retracting_disavows_commitment (standing answerable reliance : Prop)
     (withdrawn : ¬ standing) (answer : answerable → standing) (rely : reliance → standing) :
     EffectsUndone answerable reliance :=
   ⟨fun h => withdrawn (answer h), fun h => withdrawn (rely h)⟩
 
-/-- The assessor-based taste verdict holds initially. Given later dislike and an unretracted assertion,
-the modeled retraction condition then holds. Changes in answerability and reliance are treated separately. -/
-theorem permitted_then_required (likes : C → Prop) {early late : C}
-    (yes : likes early) (no : ¬ likes late) :
-    assessed likes early early ∧
-      Required (assessed likes) True early late :=
-  ⟨yes, trivial, no⟩
+/-- §5.4, pp. 108–109. MacFarlane contrasts commission in asserting an untruth with omission
+in failing to retract. The two rules apply to the same act at different stages. The conclusion
+records an outstanding requirement and leaves open whether it will be met. -/
+theorem making_and_failing_to_withdraw :
+    ∀ (C : Type) (p : (Claim C)) (made withdrawn : Prop) (u a : C), made → (p u u) → ¬p u a →
+      ¬withdrawn → ¬(made ∧ ¬p u u) ∧ (Required p (made ∧ ¬withdrawn) u a) ∧ ¬withdrawn := by
+  intro C p made withdrawn u a act yes no still
+  exact ⟨fun h => h.2 yes, ⟨⟨act,still⟩,no⟩,still⟩
 
-/-- The contextualist projection and relativist table agree when the assertion
-is made, but can assign different later retraction obligations. -/
+/-- §5.4, pp. 109–110, n. 17. Joey liked fish sticks at ten. At twenty, the relevant standard
+under R is his current taste. Under C the assessment of the old assertion still uses his
+earlier taste. Note 17 distinguishes this last judgment from Joey's present view of the
+proposition. -/
 theorem diagonal_agreement_off_diagonal_retraction
     (likes : C → Prop) {early late : C}
     (yes : likes early) (no : ¬ likes late) :
@@ -1271,14 +1473,17 @@ theorem withdrawal_while_still_believing :
   have gone := release i act
   exact ⟨i, belief, gone, fun reply => gone (defense i reply)⟩
 
-/-- The original use and the later assessment have independent roles.  If the
-table really changes across assessments, no rule using the use context twice
-can recover both values. -/
-theorem two_contexts_are_needed {p : Claim C} {u a : C}
-    (onDiagonal : p u u) (offDiagonal : ¬ p u a) :
-    ¬ (∀ x, p u x ↔ p u u) := by
-  intro fixed
-  exact offDiagonal ((fixed a).mpr onDiagonal)
+/-- §5.4, pp. 108–110, n. 17. Retraction is directed at a particular past act. That act fixes
+the use context. The occasion for considering withdrawal contributes the assessment context,
+giving the latter a role beyond self-assessment. -/
+theorem a_retraction_targets_an_earlier_act :
+    ∀ (I C : Type) (claim : I → (Claim C)) (atUse : I → C) (standing : I → Prop) (i : I) (a : C),
+      (standing i) → (claim i ((atUse i)) ((atUse i))) → ¬(claim i ((atUse i)) a) → (Required
+      ((claim i)) ((standing i)) ((atUse i)) a) ∧ ¬(Required
+      ((PhilosophyLean.Assessment.TruthNorms.reflexiveProjection ((claim i)))) ((standing i))
+      ((atUse i)) a) ∧ (atUse i) ≠ a := by
+  intro I C claim atUse standing i a live yes no
+  exact ⟨⟨live,no⟩,fun h => h.2 yes,fun same => no (congrArg (claim i (atUse i)) same ▸ yes)⟩
 
 /-- §5.5, pp. 110–111. Take the proposed rule of rejection even for a speaker dealing with a
 previous assertion of her own. Permission can satisfy this rule without imposing the
@@ -1584,15 +1789,21 @@ theorem mars_in_two_circumstances :
   · rintro ⟨w, a, b⟩
     exact diff (a.symm.trans b)
 
-/-- Under a relativist taste table, two opposed verdicts cannot both be
-accurate at one common assessment, while each can be reflexively accurate at
-its own context. -/
-theorem joint_and_reflexive_accuracy_come_apart
-    (likes : C → Prop) {yum yuk : C}
-    (hy : likes yum) (hk : ¬ likes yuk) :
-    (∀ a, ¬ (assessed likes yum a ∧ ¬ assessed likes yuk a)) ∧
-      assessed likes yum yum ∧ ¬ assessed likes yuk yuk :=
-  ⟨fun _ h => h.2 h.1, hy, hk⟩
+/-- §6.5, pp. 129–130. Objectivism gives the proposition that licorice is tasty a world
+intension. Nonindexical contextualism and relativism both add taste. Each uses the world of
+the utterance. Their different accounts of accuracy select the speaker’s and the assessor’s
+taste respectively. -/
+theorem three_accounts_of_licorice :
+    ∀ (C W G : Type) (world : C → W) (taste : C → G) (plain : W → Prop) (tasty : W → G → Prop)
+      (yum yuk : C), (world yum) = (world yuk) → (tasty ((world yum)) ((taste yum))) → ¬(tasty
+      ((world yuk)) ((taste yuk))) → ¬((plain ((world yum))) ∧ ¬(plain ((world yuk)))) ∧ (∀ (a :
+      C), ¬((tasty ((world yum)) ((taste a))) ∧ ¬(tasty ((world yuk)) ((taste a))))) ∧ (tasty
+      ((world yuk)) ((taste yum))) ∧ ¬(tasty ((world yum)) ((taste yuk))) ∧ (taste yum) ≠ (taste
+      yuk) := by
+  intro C W G world taste plain tasty yum yuk same yes no
+  have atYuk : tasty (world yuk) (taste yum) := same ▸ yes
+  have atYum : ¬ tasty (world yum) (taste yuk) := same.symm ▸ no
+  exact ⟨fun h => h.2 (same ▸ h.1),fun _ h => h.2 (same ▸ h.1),atYuk,atYum,fun e => no (e ▸ atYuk)⟩
 
 /-- §6.6, pp. 130–131, (6)–(7). MacFarlane considers avowals of liking and hating licorice.
 Even the contextualist can invoke practical noncotenability. A reply beginning with “No” and
@@ -1612,7 +1823,12 @@ end PhilosophyLean.Assessment.Retraction
 namespace PhilosophyLean.Assessment.Applications
 variable {C W X F : Type}
 
-/-- §6.6，书页131–133，Yum 与 Yuk ︱ 在同一口味反应表中，非索引语境主义和相对主义可有同一对立内容。前者按各自使用语境给出两项准确，后者在任一共同评估中排除同时准确。原 divergent_accuracy 的第二合取只指各自反身准确。 -/
+/-- §6.6, p. 132. Nonindexical contextualism can assign incompatible contents to Yum's and
+Yuk's beliefs. Their accuracy still turns on their respective tastes. The proof records this
+last feature with one value for each use.
+§§6.6–7, pp. 132–134. Under the relativist account a common assessment supplies one taste for
+both parties. Evaluating each party reflexively instead permits both to comply with the rule
+governing their original assertions. -/
 theorem disagreement_quantifiers (likes : C → Prop) {y n : C}
     (yes : likes y) (no : ¬ likes n) :
     (∀ a, personal likes y a ∧ ¬personal likes n a) ∧
@@ -1620,7 +1836,11 @@ theorem disagreement_quantifiers (likes : C → Prop) {y n : C}
     (assessed likes y y ∧ ¬assessed likes n n) :=
   ⟨fun _ => ⟨yes,no⟩, divergent_accuracy likes yes no⟩
 
-/-- §§6.6–6.8，书页132–137，撤回与表6.1 ︱ 在原断言仍有效的条件下，Yuk 的否定与 Yum 的肯定都可依反身规范作出。Yuk 判它不准确不会使 Yum 从原立场负有撤回义务。只有在她现时评估也改变时，旧断言才触发撤回。证成与对话回指另需语用证据。 -/
+/-- §6.6, pp. 132–133. Yuk finds Yum's assertion inaccurate and tries to change her mind. The
+argument does not assume that she will come to share his response to the flavor.
+§§5.4, 6.6, pp. 108, 133. Yum considers her own standing assertion in light of her present
+taste. If Yuk succeeds and the original flavor no longer pleases her, the retraction condition
+is met. -/
 theorem change_not_challenge (likes : C → Prop) {y n : C}
     (yes : likes y) (no : ¬likes n) :
     ¬assessed likes y n ∧ ¬Retraction.Required (assessed likes) True y y ∧
@@ -1630,31 +1850,51 @@ theorem change_not_challenge (likes : C → Prop) {y n : C}
 def flavorVerdict (flavor : C → F) (favors : C → F → Prop) : Claim C :=
   fun u a => favors a (flavor u)
 
-/-- §§7.1–7.2.3，书页142–152，意面 ︱ 使用语境选出当时那份食物的风味，评估语境选出衡量它的口味。评估者可以继续认可中午那盘意面而拒绝下午的同一盘。把风味也移到下午会误报撤回。 -/
+/-- §7.1.2, p. 145. One need only retain a liking for the original flavor to stand by the noon
+assertion. Other aspects of the assessor's taste can change over the three hours. -/
 theorem pasta (flavor : C → F) (favors : C → F → Prop) (u a : C)
     (old : favors a (flavor u)) (newer : ¬favors a (flavor a)) :
     ¬Retraction.Required (flavorVerdict flavor favors) True u a ∧
     ¬flavorVerdict flavor favors a a ∧ flavor u ≠ flavor a :=
   ⟨fun h => h.2 old, newer, fun e => newer (e ▸ old)⟩
 
-/-- §§7.2.5–7.2.8，书页153–160，认识与相信 ︱ 把可靠性弱化为在相关可能情形中约翰相信时评估者都赞同。二人实际同意不能推出这种联系。故只靠事实性及实际同意无法解释认识动词的双重承诺。此处检验一种充分跟踪要求。 -/
-theorem same_verdict_not_tracking :
-    ∃ john me : Bool → Prop, john true ∧ me true ∧ ¬(∀ w, john w → me w) :=
-  ⟨fun _ => True, fun w => w = true, trivial, rfl, fun h => by cases h false trivial⟩
+/-- §7.2.8, p. 158, (13), (a)–(b). The inference from John’s judgment to his liking
+presupposes the absence of an unexpected cognitive error. The speaker’s own commitment instead
+follows from factivity and the evaluation of the bare predicate. This is the initial argument
+MacFarlane attributes to Lasersohn before considering the epistemic force of “recognizes.” -/
+theorem two_commitments_of_recognition :
+    ∀ (C : Type) (likes : C → Prop) (john speaker : C) (recognizes takesTrue : Prop), (recognizes
+      → takesTrue) → (takesTrue → (likes john)) → (recognizes → (assessed likes speaker speaker))
+      → recognizes → (personal likes john speaker) ∧ (personal likes speaker speaker) := by
+  intro C likes john speaker recognizes takes accept preference factive h
+  exact ⟨preference (accept h),factive h⟩
 
-def cookies (gets enjoys : X → X → Prop) (judge : X → X) :=
-  ∀ x, ∃ y, gets x y ∧ enjoys (judge x) y
+/-- §7.2.9, pp. 160–162, (14)–(18). Each receives two cookies in MacFarlane’s example. This
+derivation uses only the existence of a cookie for each person and the restriction on colors.
+The adult’s counterexample is a child, every one of whose cookies is green. -/
+theorem green_and_red_cookies :
+    ∀ (P K : Type) (child adult : P → Prop) (green red : K → Prop) (gets likes : P → K → Prop), (∃
+      (c : P), (child c)) → (∀ (x : P), (child x) ∨ (adult x)) → (∀ (x : P), ∃ (k : K), (gets x
+      k)) → (∀ (x : P) (k : K), (gets x k) → ((child x) → (green k)) ∧ ((adult x) → (red k))) → (∀
+      (x : P) (k : K), (child x) → (green k) → (likes x k)) → (∀ (x : P) (k : K), (adult x) →
+      ((red k) → (likes x k)) ∧ ((green k) → ¬likes x k)) → (∀ (x : P), ∃ (k : K), (gets x k) ∧
+      (likes x k)) ∧ (∀ (a : P), (adult a) → ¬(∀ (x : P), ∃ (k : K), (gets x k) ∧ (likes a k))) := by
+  intro P K child adult green red gets likes hasChild groups received colors young grown
+  constructor
+  · intro x
+    obtain ⟨k,h⟩ := received x
+    refine ⟨k,h,?_⟩
+    rcases groups x with c|a
+    · exact young x k c ((colors x k h).1 c)
+    · exact (grown x k a).1 ((colors x k h).2 a)
+  · intro a older all
+    obtain ⟨c,kid⟩ := hasChild
+    obtain ⟨k,h,yes⟩ := all c
+    exact (grown a k older).2 ((colors c k h).1 kid) yes
 
-/-- §7.2.9，书页160–162，例14–18 ︱ 两类收受者各拿自己喜欢的一色饼干。把评判者绑定到收受者时全称为真，固定到任一类时全称为假。绑定读法可由明说的 to x 提供，此结果并不能判定英语有无隐代词。 -/
-theorem distributed_cookies :
-    cookies (@Eq Bool) (@Eq Bool) id ∧ ¬∃ j, cookies (@Eq Bool) (@Eq Bool) (fun _ => j) := by
-  refine ⟨fun x => ⟨x,rfl,rfl⟩, ?_⟩
-  rintro ⟨j,h⟩
-  obtain ⟨a,ha,ja⟩ := h true
-  obtain ⟨b,hb,jb⟩ := h false
-  cases (ha.trans ja.symm).trans (jb.trans hb.symm)
-
-/-- §§7.2.10–11，第 162–166 页，例 19–32。风味不变，原先喜欢，现时不喜欢，则原处肯定真，按现时标准重评旧肯定不真，原话仍有效就满足撤回条件。这里实际更换了评估标准。明说「对我」的局部口味和反事实接近关系没有写入此式。 -/
+/-- §7.2.10, pp. 163–165, (19)–(22), (25)–(28). The one-year shift selects the earlier flavor
+and leaves today's taste fixed. Judging (21) untrue on this basis agrees with finding the old
+assertion of (27) inaccurate, the point illustrated by (28). -/
 theorem constant_flavor (flavor : C → F) (favors : C → F → Prop) (u a : C)
     (same : flavor u = flavor a) (thenOk : favors u (flavor u))
     (nowNo : ¬favors a (flavor a)) :
@@ -1663,51 +1903,65 @@ theorem constant_flavor (flavor : C → F) (favors : C → F → Prop) (u a : C)
   have neg : ¬flavorVerdict flavor favors u a := fun h => nowNo (same ▸ (show favors a (flavor u) from h))
   exact ⟨thenOk,neg,trivial,neg⟩
 
-def compatibleWith (p q : W → Prop) := ∃ w, p w ∧ q w
+/-- §7.3.1, pp. 168–169, (33)–(35), n. 27. Footnote 27 distinguishes Blackburn’s approval
+clause from MacFarlane’s suggested alternative. The two implications have separate hypotheses.
+Refusal of (35) is represented as absence of the corresponding disapproval. -/
+theorem blackburn_on_gambling :
+    ∀ (S : Type) (againstGambling againstHelping approved disapproved : S → Prop) (own : S),
+      (againstGambling own) → ¬againstHelping own → ((∀ (s : S), ((againstGambling s) →
+      (againstHelping s)) → (approved s)) → (∀ (s : S), ((againstGambling s) → (againstHelping s))
+      → (approved s) ∧ s ≠ own)) ∧ ((∀ (s : S), (againstGambling s) ∧ ¬againstHelping s →
+      (disapproved s)) → (disapproved own)) := by
+  intro S against help approve reject own first refuses
+  refine ⟨fun endorsement s link => ⟨endorsement s link, ?_⟩, fun exclusion => exclusion own ⟨first, refuses⟩⟩
+  intro same
+  cases same
+  exact refuses (link first)
 
-/-- §§7.3.1–2，书页167–171，混合态度 ︱ 在事实与计划的配对空间上，若所有单点都算可供测试的完备状态，和每个测试的相容关系就完全决定内容的外延。增加可测试性是本重建的条件。 -/
-theorem hyperstate_tests (p q : W → Prop) :
-    (∀ s, compatibleWith p s ↔ compatibleWith q s) ↔ ∀ w, p w ↔ q w := by
-  constructor
-  · intro h w
-    constructor
-    · intro hp
-      obtain ⟨v,hv,rfl⟩ := (h (fun v => w = v)).mp ⟨w,hp,rfl⟩
-      exact hv
-    · intro hq
-      obtain ⟨v,hv,rfl⟩ := (h (fun v => w = v)).mpr ⟨w,hq,rfl⟩
-      exact hv
-  · intro h s
-    constructor
-    · rintro ⟨w,hp,hs⟩
-      exact ⟨w,(h w).mp hp,hs⟩
-    · rintro ⟨w,hq,hs⟩
-      exact ⟨w,(h w).mpr hq,hs⟩
+/-- §7.3.3, pp. 173–174. The same considerations settle two questions in first-person
+deliberation. The first premise is the relativist normative link. The possibility of Alex’s
+response is MacFarlane’s psychological judgment, not a consequence of that link. -/
+theorem alex_has_reason_to_believe :
+    ∀ (A : Type) (likes oughtBelieve believes : A → Prop) (alex : A), (∀ (a : A), (oughtBelieve a)
+      ↔ (likes a)) → (likes alex) → ¬believes alex → (oughtBelieve alex) ∧ ¬(∀ (a : A), (believes
+      a) ↔ (likes a)) ∧ ¬(∀ (a : A), (oughtBelieve a) → (believes a)) := by
+  intro A likes ought believes alex norm yes no
+  have reason := (norm alex).mpr yes
+  exact ⟨reason,fun identity => no ((identity alex).mpr yes),fun compliant => no (compliant alex reason)⟩
 
-/-- §§7.3.3–4，第 173–175 页。可让一切理性点上相信都与喜欢等值，确有理性点，另有一点喜欢却不相信。最后一点必不理性。给出理性条件下的配合，不自动得到两种心理状态等同。 -/
-theorem alex :
-    ∃ rational likes believes : Bool → Prop,
-      (∀ a, rational a → (believes a ↔ likes a)) ∧ rational true ∧
-      likes false ∧ ¬believes false :=
-  ⟨fun a => a = true, fun _ => True, fun a => a = true,
-   fun _ h => ⟨fun _ => trivial,fun _ => h⟩,rfl,trivial,by decide⟩
+/-- Ch. 8, pp. 176–178, Closure, cf. pp. 188–189. Closure on p. 177 is about what one could
+come to know. The assumption about an available route represents the deductive force of an
+obvious implication. The alternatives and the evidence for ruling them out remain fixed
+throughout the inference. -/
+theorem knowledge_without_further_investigation :
+    ∀ (W D : Type) (p q : W → Prop) (actual : W) (believesP : Prop) (ruled relevant : W → Prop)
+      (available believesQ : D → Prop), (∀ (w : W), (p w) → (q w)) → ((knows p actual believesP
+      ruled relevant) → (∃ (d : D), (available d) ∧ (believesQ d))) → ((knows p actual believesP
+      ruled relevant) → (∃ (d : D), (available d) ∧ (knows q actual ((believesQ d)) ruled
+      relevant))) ∧ (¬(∃ (d : D), (available d) ∧ (knows q actual ((believesQ d)) ruled relevant))
+      → ¬knows p actual believesP ruled relevant) := by
+  intro W D p q actual belief ruled relevant available believesQ implication deduction
+  have transfer (hp : knows p actual belief ruled relevant) : ∃ d, available d ∧ knows q actual (believesQ d) ruled relevant := by
+    obtain ⟨d,route,b⟩ := deduction hp
+    exact ⟨d,route,implication actual hp.1,b,fun w live no => hp.2.2 w live (fun pw => no (implication w pw))⟩
+  exact ⟨transfer,fun impossible hp => impossible (transfer hp)⟩
 
-/-- 第八章开头，第 176–178 页，例 1–2 与 Closure。在同一限制下，给定任何针对 q 的信念条件，只要它满足，就可从已知 p 与逐点蕴涵得到知道 q。把相信 q 明列为前提。能否无需调查便形成这项信念还需说明。 -/
-theorem closure_capacity (p q : W → Prop) (actual : W) (b : Prop)
-    (r s : W → Prop) (h : knows p actual b r s) (pq : ∀ w, p w → q w) :
-    ∀ bq : Prop, bq → knows q actual bq r s :=
-  fun _ hb => ⟨pq actual h.1,hb,fun w hw nq => h.2.2 w hw (fun hp => nq (pq w hp))⟩
-
-/-- 第8章，书页176–178、183–189，失窃反例 ︱ 若引入一个未排除且不满足q的新情形，在新标准下p与q均不能算知道，旧标准却仍允许两者。推理前后换标准才有表面反例。 -/
+/-- Ch. 8, pp. 176–178, (1)–(2), cf. §8.3, pp. 188–189. Having the money entails that the
+relevant theft did not occur. Taking (1) in context A and (2) in B gives the appearance of a
+violation of Closure. Under B the possibility of theft bears on both attributions. -/
 theorem standards_shift (p q : W → Prop) (w : W) (r s t : W → Prop)
     (pKnow : knows p w True r s) (pq : ∀ x, p x → q x)
     (fresh : ∃ x, t x ∧ ¬q x ∧ ¬r x) :
     knows q w True r s ∧ ¬knows p w True r t ∧ ¬knows q w True r t := by
-  have hq := closure_capacity p q w True r s pKnow pq True trivial
+  have transfer (u : W → Prop) (hp : knows p w True r u) : knows q w True r u :=
+    ⟨pq w hp.1,trivial,fun x hx nq => hp.2.2 x hx (fun yes => nq (pq x yes))⟩
+  have hq := transfer s pKnow
   have nq := (new_alternative hq fresh).2
-  exact ⟨hq,fun hp => nq (closure_capacity p q w True r t hp pq True trivial),nq⟩
+  exact ⟨hq,fun hp => nq (transfer t hp),nq⟩
 
-/-- §§8.3–8.4.1，书页188–192，Sam ︱ 旧标准下准确，新标准下不成立。两个方案今天对同一内容的一元真假判断一致，但把旧使用投回原标准会阻止撤回。证明重用第5章的反身投影和第8章的新增备选。 -/
+/-- §8.4.1, pp. 190–192, (10)–(12), n. 12. Sam's evidence is the evidence he had yesterday.
+Evaluating a fresh claim today and assessing the accuracy of his original assertion select
+different uses. Under nonindexical contextualism those uses determine different standards. -/
 theorem sam (p : W → Prop) (w : W) (r : W → Prop) (std : C → W → Prop) (u a : C)
     (k : knows p w True r (std u)) (fresh : ∃ x, std a x ∧ ¬p x ∧ ¬r x) :
     let verdict : Claim C := fun _ j => knows p w True r (std j)
@@ -1717,45 +1971,85 @@ theorem sam (p : W → Prop) (w : W) (r : W → Prop) (std : C → W → Prop) (
   have neg := (new_alternative k fresh).2
   exact ⟨neg,⟨trivial,neg⟩,fun h => h.2 k⟩
 
-/-- §8.4.2，书页192–194，Alex、Beth与Candace ︱ 固定Alex的严格标准。Beth和Candace共用宽松标准却一肯定一否定。只输入两人的标准，不可能预测这两组实际判断是否相冲。 -/
-theorem three_attributors :
-    let strict := fun person : Nat => person = 0
-    let affirms := fun person : Nat => person = 1
-    ¬∃ clash : Prop → Prop → Prop, ∀ i j : Nat,
-      clash (strict i) (strict j) ↔ ¬(affirms i ↔ affirms j) := by
-  intro strict affirms
-  rintro ⟨clash,h⟩
-  have eq : strict 1 = strict 2 := propext (by change 1 = (0 : Nat) ↔ 2 = 0; decide)
-  have yes : clash (strict 0) (strict 1) := (h 0 1).mpr (by change ¬((0 : Nat) = 1 ↔ (1 : Nat) = 1); decide)
-  rw [eq] at yes
-  exact (h 0 2).mp yes (by change (0 : Nat) = 1 ↔ (2 : Nat) = 1; decide)
+/-- One speaker ascribes knowledge to Sam and the other explicitly denies it. -/
+def oppositeAnswers {P : Type} (grants denies : P → Prop) (x y : P) :=
+  (grants x ∧ denies y) ∨ (denies x ∧ grants y)
+
+/-- §8.4.2, pp. 192–194, A1–C2. A2, B2 and C2 concern endorsement of standards. A1, B1 and C1
+concern whether Sam’s true belief meets those standards. The relation derived here compares
+explicit affirmative and negative answers about Sam’s knowledge in this exchange. Endorsement
+of conflicting standards remains a separate respect in which Alex and Candace disagree. -/
+theorem alex_beth_and_candace :
+    ∀ (P S : Type) (standard : P → S) (clash : S → S → Prop) (grants denies : P → Prop) (alex beth
+      candace : P), (standard beth) = (standard candace) → (clash ((standard alex)) ((standard
+      beth))) → (denies alex) → (grants beth) → (denies candace) → (∀ (x : P), (denies x) →
+      ¬grants x) → (clash ((standard alex)) ((standard candace))) ∧ (oppositeAnswers grants denies
+      alex beth) ∧ ¬oppositeAnswers grants denies alex candace ∧ ¬(∃ (d : S → S → Prop), ∀ (x y :
+      P), (d ((standard x)) ((standard y))) ↔ (oppositeAnswers grants denies x y)) := by
+  intro P S standard clash grants denies alex beth candace same conflict a b c consistent
+  have ab : oppositeAnswers grants denies alex beth := Or.inr ⟨a,b⟩
+  have ac : ¬oppositeAnswers grants denies alex candace := by
+    rintro (⟨yes,_⟩|⟨_,yes⟩)
+    · exact consistent alex a yes
+    · exact consistent candace c yes
+  refine ⟨same ▸ conflict,ab,ac,?_⟩
+  rintro ⟨d,model⟩
+  have h := (model alex beth).mpr ab
+  rw [same] at h
+  exact ac ((model alex candace).mp h)
 
 def knowledgeAt (p : (W → Prop) → W → Prop) (spot : C → W) (bel : C → C → Prop)
     (ruled : C → W → Prop) (std : C → W → Prop) : Claim C :=
   fun u a => knows (p (std a)) (spot u) (bel u a) (ruled u) (std a)
 
-/-- §§8.3、8.5，书页188–189、194–196，事实性 ︱ 让补语本身也依赖相关备选，故可覆盖嵌套知识。对每个使用与评估配对分别推出补语。结论保持同一对坐标，不可拿约翰处的真与汉娜处的真拼成中立者处的真。 -/
+/-- §§8.3, 8.5, pp. 188–189, 194–195. Factivity follows by retaining the actual point and the
+set of relevant alternatives fixed by this pair. A complement containing another knowledge
+attribution uses those same alternatives. -/
 theorem factivity_all_pairs (p : (W → Prop) → W → Prop) (spot : C → W) (bel : C → C → Prop)
     (ruled : C → W → Prop) (std : C → W → Prop) :
     absolute (knowledgeAt p spot bel ruled std) (fun u a => p (std a) (spot u)) :=
   fun _ _ h => h.1
 
-/-- §§8.5–6，书页195–200，旁观者 ︱ 假设两项高阶知识各自在同一评估中保证相反的低阶内容，两项高阶知识便不能共真。即使各人在自己的位置都满足，仍没有共同见证。 -/
+/-- §8.5, pp. 195–196. Here p stands for John's knowing the proposition at issue. Factivity
+applied to John's knowledge that he knows and Hannah's knowledge that he does not know yields
+the opposed consequences. Their respective compliance with the reflexive norm is assessed
+separately. -/
 theorem no_neutral_observer (p j h : C → Prop)
     (jf : ∀ a, j a → p a) (hf : ∀ a, h a → ¬p a) :
     ¬∃ a, j a ∧ h a := by
   rintro ⟨a,hj,hh⟩
   exact hf a hh (jf a hj)
 
-/-- §8.6，书页196–198，登月与Bob ︱ 一元真把当前评估传给所说内容。显式报告原评估则把坐标固定。对角上成立而从严评估失败的同一断言可区分这两种话语。 -/
-theorem bob_report (p : Claim C) (u a : C) (lo : p u u) (hi : ¬p u a) :
-    ¬TruthNorms.monadicTrue p u a ∧ fixedReport p u a :=
-  ⟨hi,lo⟩
+/-- §8.6, pp. 196–200, (15)–(20). John says “We both know.” Monadic truth in (16) tracks this
+joint attribution. The technical report (17) fixes Low. For (18) the proof changes worlds
+while retaining High and assumes the same relevant counterpossibility remains unexcluded
+there. In (19)–(20) Hannah speaks about John alone. -/
+theorem bob_hannah_and_the_moon_landing :
+    ∀ (W : Type) (landing johnBelieves bobBelieves : W → Prop) (johnRules bobRules : W → W → Prop)
+      (actual supposition staged : W) (low high lower : W → Prop), (knows landing actual
+      ((johnBelieves actual)) ((johnRules actual)) low) → (knows landing actual ((bobBelieves
+      actual)) ((bobRules actual)) low) → (high staged) → ¬landing staged → ¬johnRules actual
+      staged → ¬johnRules supposition staged → (knows landing actual ((johnBelieves actual))
+      ((johnRules actual)) lower) → (let john : W → (W → Prop) → Prop := fun (w : W) (s : W →
+      Prop) => (knows landing w ((johnBelieves w)) ((johnRules w)) s); let both : W → (W → Prop) →
+      Prop := fun (w : W) (s : W → Prop) => (john w s) ∧ (knows landing w ((bobBelieves w))
+      ((bobRules w)) s); let denial : (Claim (W → Prop)) := fun (_u s : W → Prop) => (¬john actual
+      s); ¬(TruthNorms.monadicTrue ((assessed ((both actual)))) low high) ∧ (fixedReport
+      ((assessed ((both actual)))) low high) ∧ ¬both supposition high ∧ ¬(Retraction.Required
+      denial True high high) ∧ (Retraction.Required denial True high lower)) := by
+  intro W landing jb bb je be w supposition staged low high lower j b live fake no still again
+  have miss := (new_alternative j (high:=high) ⟨staged,live,fake,no⟩).2
+  have missedThere : ¬knows landing supposition (jb supposition) (je supposition) high :=
+    fun h => still (h.2.2 staged live fake)
+  exact ⟨fun h => miss h.1,⟨j,b⟩,fun h => missedThere h.1,
+    fun h => h.2 miss,⟨trivial,fun denied => denied again⟩⟩
 
 def access (trace : W → Nat → X) (t : Nat) (w v : W) :=
   ∀ d, d ≤ t → trace w d = trace v d
 
-/-- §§9.1.1–4，书页202–204，历史可及性 ︱ 把对象域和所有原子外延合为逐时记录。以自然数时间实现，等到当时为止给出等价关系，较晚可及蕴涵较早可及。这里没有假定以后必然继续重合。 -/
+/-- §§9.1.1–4, pp. 202–204. A record at each time stands for the domain and all atomic
+extensions then. The formalization restricts the book's linearly ordered times to a sequence
+indexed by natural numbers. -/
 theorem history_equivalence (trace : W → Nat → X) (s t : Nat) (h : s ≤ t) :
     Equivalence (access trace t) ∧
     ∀ w v, access trace t w v → access trace s w v :=
@@ -1765,14 +2059,18 @@ theorem history_equivalence (trace : W → Nat → X) (s t : Nat) (h : s ≤ t) 
 
 def allAt (s p : W → Prop) := ∀ v, s v → p v
 
-/-- §§9.2–9.5，书页205–217，图9.1 ︱ 在两种天气尚均可及的节点，否定“所有分支明日晴”与“所有分支明日不晴”真值不同。逐支先析取天气及其否定则处处为真，不能交换全称和析取。 -/
+/-- §9.5, pp. 215–217, (12)–(19). For the Peircean “Tomorrow,” the outer negation in (15) is
+true and the inner negation in (16) leaves the whole sentence false. Evaluating the
+disjunction within each history preserves excluded middle. -/
 theorem peirce_scope (s p : W → Prop) (yes : ∃ w, s w ∧ p w) (no : ∃ w, s w ∧ ¬p w) :
     ¬allAt s p ∧ ¬allAt s (fun w => ¬p w) ∧ allAt s (fun w => p w ∨ ¬p w) := by
   obtain ⟨a,sa,pa⟩ := yes
   obtain ⟨b,sb,np⟩ := no
   exact ⟨fun h => np (h b sb),fun h => h a sa pa,fun v _ => Classical.em (p v)⟩
 
-/-- §§9.5–6，书页218–221，式25、26 ︱ 对所有偶然句只记录同一个未定值时，风或不晴与晴或不晴的两个输入逐项相同。要求一个输出未定、另一个输出真会矛盾，与具体三值表无关。 -/
+/-- §9.6, pp. 220–221, (25)–(26). When wind and sunshine are independent future contingents,
+(25) can fail on a sunny, windless day while (26) is exhaustive. The same pair of input values
+cannot distinguish them. -/
 theorem truth_table_limit (i t : X) (d : i ≠ t) (combine : X → X → X)
     (wind sun noSun : X) (a : wind = i) (b : sun = i) (c : noSun = i) :
     ¬(combine wind noSun = i ∧ combine sun noSun = t) := by
@@ -1787,7 +2085,9 @@ def monday (_ : Branch) := True
 def sunnyCase (w : Branch) := w ≠ .rain
 def rainyCase (w : Branch) := w = .rain
 
-/-- §§9.4、9.7–8，书页209–211、222–228，图9.1–2 ︱ 周一三条历史重合。周二晴支尚有两条历史，雨支只有一条。按两地各自剩余历史可以给同一句旧断言相反的准确性评价，任何仅由周一使用选取的单一世界都无法同时复制。 -/
+/-- §§9.4.2, 9.7.1, 9.8.1–2, pp. 210, 223, 226–228, fig. 9.1. Figure 9.1 depicts one rainy
+continuation and two sunny ones, the latter identified together on p. 223. The proof applies
+the rule on p. 226 to these same branches. -/
 theorem jake_branches :
     allAt (horizons monday sunnyCase) sunnyCase ∧
     allAt (horizons monday rainyCase) (fun w => ¬sunnyCase w) ∧
@@ -1805,7 +2105,9 @@ theorem jake_branches :
   · rintro ⟨_,yes,no⟩
     exact no.mp (yes.mpr (fun _ h => h)) .rain rfl rfl
 
-/-- §9.8.1，书页226–227，非嵌套评估 ︱ 若评估语境与原语境的历史集合不成严格收窄关系，则按原文条件回到使用集合。对不相交分支，取交集会使所有断言空真，不能用来替代该条款。 -/
+/-- §9.8.1, pp. 226–227. With histories on separated branches, the assessment set does not
+strictly narrow the set of use. The second clause therefore retains the original histories.
+This consequence clarifies the role of “otherwise.” -/
 theorem disjoint_not_intersection (s t : W → Prop) (ss : ∃ w, s w) (tt : ∃ w, t w)
     (disj : ∀ w, s w → ¬t w) :
     allAt (update s t) (fun _ => False) ∧ ¬allAt (horizons s t) (fun _ => False) := by
@@ -1816,7 +2118,9 @@ theorem disjoint_not_intersection (s t : W → Prop) (ss : ∃ w, s w) (tt : ∃
 
 def settledAt (s p : W → Prop) : W → Prop := fun _ => allAt s p
 
-/-- §9.8.3，书页229–230，式40–43 ︱ 在每个非空、内部全可及的节点，p在整节点成立等价于必然p在整节点成立。若各分支意见不同，排中仍在整节点成立，两个必然项的析取却不成立。不能把节点后承直接放进逐世界的分情况子证明。 -/
+/-- §9.8.3, pp. 229–230, (40)–(43). Each history at the node shares the same alternatives
+there. A consequence preserving truth over all those histories cannot simply be applied within
+a single branch of the proposed proof by cases. -/
 theorem cases_rule_limit (s p : W → Prop) (yes : ∃ w, s w ∧ p w)
     (no : ∃ w, s w ∧ ¬p w) :
     (∀ q, allAt s q ↔ allAt s (settledAt s q)) ∧
@@ -1826,32 +2130,60 @@ theorem cases_rule_limit (s p : W → Prop) (yes : ∃ w, s w ∧ p w)
   obtain ⟨w,hw,_⟩ := yes
   exact ⟨fun _ => ⟨fun h _ _ => h,fun h => h w hw⟩,hem,fun h => (h w hw).elim hp hn⟩
 
-/-- §§9.9–11，书页230–237，投币 ︱ 用两条等权历史及以二为分母的自然数计算。两边都非超级真时，仍能以每边一半计算。花一元赌一面中则得百元，期望收益严格为正。等权及线性效用为另加的示例条件。 -/
-theorem fair_coin :
-    ¬allAt (fun _ : Bool => True) (fun b => b = true) ∧
-    ¬allAt (fun _ : Bool => True) (fun b => b ≠ true) ∧
-    1 * 100 + 1 * 0 > 2 * 1 :=
-  ⟨(fun h => by cases h false trivial),fun h => h true trivial rfl,by decide⟩
+/-- §9.10, pp. 233–236, Monadic Truth and Credence, Negative Belief and Credence. Page 235
+gives two principles governing credence. Recognizing failure of truth at the present context
+is an attitude supplied separately from that failure. Transparency connects monadic untruth
+with the negation. The last variable stands for the obligation to have very low credence in
+heads. -/
+theorem outright_belief_and_credence_in_heads :
+    ∀ (W : Type) (s heads : W → Prop) (believes takesUntrue : (W → Prop) → Prop) (takesUntrueHere
+      : (W → Prop) → (W → Prop) → Prop), (∃ (w : W), (s w) ∧ (heads w)) → (∃ (w : W), (s w) ∧
+      ¬heads w) → (∀ (p : W → Prop), (believes p) → (allAt s p)) → ((takesUntrue heads) ↔
+      (believes (fun (w : W) => ¬heads w))) → (takesUntrueHere s heads) → ¬allAt s heads ∧ ¬(allAt
+      s (fun (w : W) => ¬heads w)) ∧ ¬believes heads ∧ ¬(believes (fun (w : W) => ¬heads w)) ∧
+      ¬takesUntrue heads ∧ (∀ (oughtLow : Prop), ((takesUntrue heads) → oughtLow) ∧
+      (((takesUntrueHere s heads) → oughtLow) ↔ oughtLow)) := by
+  intro W s heads believes takesUntrue relative yes no norm transparent sees
+  obtain ⟨a,sa,head⟩ := yes
+  obtain ⟨b,sb,tail⟩ := no
+  have h : ¬allAt s heads := fun all => tail (all b sb)
+  have n : ¬allAt s (fun w => ¬heads w) := fun all => all a sa head
+  have stop : ¬believes (fun w => ¬heads w) := fun e => n (norm _ e)
+  have monadic : ¬takesUntrue heads := fun e => stop (transparent.mp e)
+  exact ⟨h,n,fun e => h (norm _ e),stop,monadic,
+    fun _ => ⟨fun e => (monadic e).elim,fun k => k sees,fun l _ => l⟩⟩
 
-/-- §§10.1–2，书页238–248，咖啡店与旁听者 ︱ 固定说者的可能世界，再加入一位知情者的限制。对所有普通命题，原来开放的可能都在合并后保存，当且仅当这位知情者完全不排除原有可能。必要性用单点命题，假定命题域足够丰富。 -/
-theorem eavesdropper (s g : W → Prop) :
-    (∀ p, might s p → might (update s g) p) ↔ ∀ w, s w → g w := by
-  constructor
-  · intro all w hw
-    obtain ⟨v,hv,e⟩ := all (fun x => x = w) ⟨w,hw,rfl⟩
-    exact e ▸ hv.2
-  · rintro sub p ⟨w,sw,pw⟩
-    exact ⟨w,⟨sw,sub w sw⟩,pw⟩
+/-- §10.2.1, pp. 243–245, Eavesdropping, n. 5. For any such group, a world open to it must be
+open to each listener. Apply this to the person overhearing the conversation. The argument
+does not need the converse, or a full theory of group knowledge. -/
+theorem joe_and_the_eavesdropper :
+    ∀ (A W : Type) (hears : A → Prop) (openTo : A → W → Prop) (sally china visa : W → Prop)
+      (listener : A), (might sally china) → (hears listener) → (∀ (w : W), (openTo listener w) →
+      ¬visa w) → (∀ (w : W), (china w) → (visa w)) → (might sally china) ∧ ¬(∀ (a : A), (hears a)
+      → (might ((openTo a)) china)) ∧ (∀ (group : W → Prop), (∀ (a : A), (hears a) → (∀ (w : W),
+      (group w) → (openTo a w))) → ¬might group china) := by
+  intro A W hears info sally china visa listener openS heard noVisa needVisa
+  have rulesOut : ¬might (info listener) china :=
+    fun ⟨w,hw,hc⟩ => noVisa w hw (needVisa w hc)
+  exact ⟨openS,fun h => rulesOut (h listener heard),
+    fun _ sub ⟨w,hw,hc⟩ => rulesOut ⟨w,sub listener heard w hw,hc⟩⟩
 
-/-- §§10.3–4，书页249–259，嵌入与责任 ︱ 可能不在抽屉与不可能在抽屉不同。若新信息完全排除所说情形，旧判断在原信息下仍为真，但须撤回评估敏感的旧断言；把断言明确限制到原信息则不同。 -/
-theorem keys (s p : W → Prop) (yes : might s p) (no : might s (fun w => ¬p w)) :
-    ¬(¬might s p) ∧ might s (fun w => ¬p w) ∧
-    let possible : Claim (W → Prop) := fun _ i => might i p
-    Retraction.Required possible True s (update s (fun w => ¬p w)) ∧
-    ¬Retraction.Required (fixedReport possible) True s (update s (fun w => ¬p w)) :=
-  ⟨fun n => n yes,no,⟨trivial,(eliminate_possibility yes).2⟩,fun h => h.2 yes⟩
+/-- §10.4.3, pp. 258–260, (27)–(28), nn. 14–16. In (28) the report about her former
+information can explain why she made the original claim. If it was itself all she asserted,
+she can stand by it. These are interpretations of her words, not a decision about what Alex
+intended. -/
+theorem alex_and_the_keys :
+    ∀ (W : Type) (before inDrawer : W → Prop), (might before inDrawer) → (let possible : (Claim (W
+      → Prop)) := (assessed (fun (i : W → Prop) => (might i inDrawer))); let after : W → Prop :=
+      (update before (fun (w : W) => ¬inDrawer w)); (possible before before) ∧
+      (Retraction.Required possible True before after) ∧ (fixedReport possible before after) ∧
+      ¬(Retraction.Required ((fixedReport possible)) True before after)) := by
+  intro W before keys h
+  exact ⟨h,⟨trivial,(eliminate_possibility h).2⟩,h,fun r => r.2 h⟩
 
-/-- §§10.4.4、10.5.1–2，书页260–264，记忆衰退 ︱ 昨天掌握证明、今天忘了证明时，依旧证据作批评和依现证据作探究会给出不同的must。让评估任务决定取哪一组信息可以表示这个差别；语用选择本身尚须说明。 -/
+/-- §§10.4.4, 10.5.1–2, pp. 260–264, (29). The speaker forgets whether X was proved or
+refuted. Assessing yesterday's assertion and pursuing the present inquiry can make different
+bodies of information relevant. The result describes what each supports. -/
 theorem forgotten (before now p : W → Prop) (old : allAt before p)
     (doubt : might now (fun w => ¬p w)) :
     allAt before p ∧ ¬allAt now p ∧ ∃ w, now w ∧ ¬before w := by
@@ -1865,7 +2197,8 @@ def possibleAt (φ : Sentence W) : Sentence W := fun i _ => might i (φ i)
 def fak (info : W → W → Prop) (φ : Sentence W) : Sentence W :=
   fun _ w => might (info w) (φ (info w))
 
-/-- §10.5.3，书页264–265，式30、31 ︱ 可能的否定等于必然不，必然的否定等于可能不。第二个方向由否定全称抽取反例，证明明确调用经典反证。 -/
+/-- §§10.5.2–3, pp. 264–265, (30)–(31). The information state stays fixed throughout. The
+second equivalence uses classical reasoning to extract a counterexample to a universal claim. -/
 theorem modal_duals (i p : W → Prop) :
     (¬might i p ↔ allAt i (fun w => ¬p w)) ∧
     (¬allAt i p ↔ might i (fun w => ¬p w)) := by
@@ -1878,7 +2211,9 @@ theorem modal_duals (i p : W → Prop) :
       exact n (fun w h => Classical.byContradiction (fun np => no ⟨w,h,np⟩))
     · exact fun ⟨w,hw,np⟩ h => np (h w hw)
 
-/-- §10.5.4，书页265–267，FAK ︱ 依第265页公式的存在量词，切到指定人的信息后，内嵌一次might不改变FAK的结果。此证明允许信息敏感的补语，也不要求信息集非空。 -/
+/-- §10.5.4, pp. 265–266, FAK, (34)–(35), n. 20. Once the designated individual's information
+is selected at the evaluation world, both quantifiers range over it. The same witness can be
+used twice, even for an information-sensitive φ. With no worlds left both sides fail. -/
 theorem fak_absorbs_might (info : W → W → Prop) (φ : Sentence W) (i : W → Prop) (w : W) :
     fak info (possibleAt φ) i w ↔ fak info φ i w := by
   constructor
@@ -1887,12 +2222,18 @@ theorem fak_absorbs_might (info : W → W → Prop) (φ : Sentence W) (i : W →
   · rintro ⟨v,hv,hp⟩
     exact ⟨v,hv,v,hv,hp⟩
 
-/-- §10.5.4，书页265末段、266注20 ︱ 正文雨例写every，公式及注20用some。两世界仅一处有雨，按公式FAK为真，按末段全称读法为假，且全称版不再吸收内部might。此为底本异读的后果。 -/
-theorem fak_readings :
-    let rain := fun w : Bool => w = true
-    fak (fun _ => unknown) (fact rain) unknown true ∧
-    ¬allAt unknown rain ∧ accept (possibleAt (fact rain)) unknown :=
-  ⟨⟨true,trivial,rfl⟩,(fun h => by cases h false trivial),fun _ _ => ⟨true,trivial,rfl⟩⟩
+/-- §10.5.4, pp. 265–266, FAK, (34)–(35), n. 20. The last two terms use acceptance to
+implement “every possible world” in the prose on p. 265. The displayed clause and n. 20 use
+“some”. The equivalence on p. 266 supports the displayed clause. -/
+theorem rain_and_the_quantifier_in_fak :
+    ∀ (W : Type) (info : W → W → Prop) (rain i : W → Prop) (w : W), (might ((info w)) rain) →
+      (might ((info w)) (fun (v : W) => ¬rain v)) → (fak info ((fact rain)) i w) ∧ (fak info
+      ((possibleAt ((fact rain)))) i w) ∧ ¬(accept ((fact rain)) ((info w))) ∧ (accept
+      ((possibleAt ((fact rain)))) ((info w))) := by
+  intro W info rain i w wet dry
+  obtain ⟨v,hv,no⟩ := dry
+  exact ⟨wet,(fak_absorbs_might info (fact rain) i w).mpr wet,
+    fun h => no (h v hv),fun _ _ => wet⟩
 
 def within (i j : W → Prop) := ∀ w, i w → j w
 def largestAllowed (i : W → Prop) (φ : Sentence W) (j : W → Prop) :=
@@ -1900,7 +2241,10 @@ def largestAllowed (i : W → Prop) (φ : Sentence W) (j : W → Prop) :=
 def indicative (φ ψ : Sentence W) : Sentence W :=
   fun i _ => ∀ j, largestAllowed i φ j → accept ψ j
 
-/-- §10.5.5，书页267–270，式36–41 ︱ 采用原信息集之内的极大子集。对不随信息而变的前件，交集恰是唯一极大子集，所以一般条件句可约化成在交集上接受后件。证明不预设任意前件都有唯一极大子集。 -/
+/-- §10.5.5, pp. 269–270, figs. 10.1–2, n. 25. Take maximality within the original
+information, as in the figures and note 25. Every admissible subset is contained in this
+intersection, which itself accepts the antecedent. The general rule allows multiple maximal
+subsets. -/
 theorem factual_update (i p : W → Prop) (ψ : Sentence W) (w : W) :
     indicative (fact p) ψ i w ↔ accept ψ (update i p) := by
   constructor
@@ -1915,7 +2259,9 @@ theorem factual_update (i p : W → Prop) (ψ : Sentence W) (w : W) :
 
 def impossibleAt (p : W → Prop) : Sentence W := fun i _ => ¬might i p
 
-/-- §10.5.5，书页267–270，图10.1、10.2 ︱ 中国和波士顿各自开放且地理互斥。在原集合“不可能在波士顿”为假。以中国作前件会收窄信息，因而整个条件句可被接受。 -/
+/-- §10.5.5, pp. 267–270, (36)–(38), figs. 10.1–2. The supposition that Joe is in China leaves
+Shanghai and Beijing in the illustration. The consequent uses that narrowed range. The proof
+needs only the stated facts about the two locations. -/
 theorem boston_china (i china boston : W → Prop) (c : might i china)
     (b : might i boston) (apart : ∀ w, china w → ¬boston w) :
     might i china ∧ might i boston ∧ ¬accept (impossibleAt boston) i ∧
@@ -1927,7 +2273,10 @@ theorem boston_china (i china boston : W → Prop) (c : might i china)
   rintro _ _ ⟨x,hx,hb⟩
   exact apart x hx.2 hb
 
-/-- §§10.3.3、10.5.5，书页253、269–271，Yalcin ︱ p且可能非p只有空信息集能接受。条件句遇到此类前件的不自然还用到直陈式的预设，单从真值定义只会得到空真。 -/
+/-- §§10.3.3, 10.5.5, pp. 253, 269–271, (43)–(45). If a nonempty state accepted (45), some
+world in it would put Joe outside Boston though he was in Boston throughout. MacFarlane
+invokes the presupposition carried by the indicative to explain the infelicity of (43) and
+(44). -/
 theorem yalcin (p i : W → Prop) :
     accept (fun j w => p w ∧ might j (fun v => ¬p v)) i ↔ ∀ w, ¬i w := by
   constructor
@@ -1936,66 +2285,129 @@ theorem yalcin (p i : W → Prop) :
     exact nv (h v hv).1
   · exact fun h w hw => (h w hw).elim
 
-/-- §10.5.5，书页252、271，式19 ︱ 保接受性版本的否后式。若每个世界街道都干，而加入下雨后每个世界街道都不干，则原信息排除了下雨。 -/
+/-- §§10.3.3, 10.5.5, pp. 252, 271, (19), n. 26. Any rainy world in the initial state would
+survive the supposition of rain. In that world the streets would have to be dry by the second
+premise and not dry by the first. This is preservation of acceptance in (19). -/
 theorem dry_streets (i rain dry : W → Prop)
     (h : accept (indicative (fact rain) (fact (fun w => ¬dry w))) i)
     (d : allAt i dry) : allAt i (fun w => ¬rain w) := by
   intro w hw rw
   exact (factual_update i rain _ w).mp (h w hw) w ⟨hw,rw⟩ (d w hw)
 
-/-- §10.5.5，书页252、271，式20 ︱ 改作“可能干”，保留一个干而无雨和一个湿而有雨的世界，即得前提均被接受而结论未被接受的具体反例。仅由“存在无雨世界”本身不能推出该结论未被接受。 -/
-theorem modal_tollens_fails :
-    let rain := fun b : Bool => b = true
-    let dry := fun b : Bool => b = false
-    accept (indicative (fact rain) (impossibleAt dry)) unknown ∧
-    accept (possibleAt (fact dry)) unknown ∧
-    ¬allAt unknown (fun w => ¬rain w) := by
-  have h := boston_china unknown (fun b => b = true) (fun b => b = false)
-    ⟨true,trivial,rfl⟩ ⟨false,trivial,rfl⟩ (by intro w e; cases e; decide)
-  exact ⟨h.2.2.2,fun _ _ => h.2.1,fun n => n true trivial rfl⟩
+/-- §§10.3.3, 10.5.5, pp. 252–253, 271, (20). The dry world supplies the rainless possibility
+mentioned on p. 271. To establish failure of acceptance of the conclusion, we also keep a
+rainy world open. Restriction to rain eliminates every dry world without eliminating dry
+streets from the original information. -/
+theorem rain_and_possibly_dry_streets :
+    ∀ (W : Type) (i rain dry : W → Prop), (might i rain) → (might i dry) → (∀ (w : W), (i w) →
+      (rain w) → ¬dry w) → (accept ((indicative ((fact rain)) ((impossibleAt dry)))) i) ∧ (accept
+      ((possibleAt ((fact dry)))) i) ∧ (might i (fun (w : W) => ¬rain w)) ∧ ¬(allAt i (fun (w : W)
+      => ¬rain w)) := by
+  intro W i rain dry wet streets separate
+  obtain ⟨v,hv,hvDry⟩ := streets
+  obtain ⟨r,hr,hrRain⟩ := wet
+  refine ⟨?_,fun _ _ => ⟨v,hv,hvDry⟩,⟨v,hv,fun h => separate v hv h hvDry⟩,fun h => h r hr hrRain⟩
+  intro w _
+  apply (factual_update i rain (impossibleAt dry) w).mpr
+  rintro _ _ ⟨x,hx,hd⟩
+  exact separate x hx.1 hx.2 hd
 
-/-- §§10.5.6–7，书页271–277，时态与他人的信息 ︱ 即使评估者已经排除某地点，显式改用当事人原有信息仍可得到可能。能以补语解释realize的事实性与原句确实省略此算子是两个判断。 -/
-theorem shifted_informant (info : W → W → Prop) (now p : W → Prop) (w : W)
-    (their : might (info w) p) (mine : ¬might now p) :
-    (∀ j, fak info (fact p) j w) ∧ ¬possibleAt (fact p) now w :=
-  ⟨fun _ => their,mine⟩
+/-- §10.5.7, pp. 276–277, (59)–(62). In (61)–(62) the complement of “realizes” includes an
+embedded possibility under FAK. The preceding absorption result evaluates it. MacFarlane
+proposes this content for (59)–(60) as well, taking the conversation to make the qualification
+recoverable. -/
+theorem blofelds_information_about_bond :
+    ∀ (W : Type) (blofeld : W → W → Prop) (leiter london zurich : W → Prop) (w : W), (might
+      ((blofeld w)) zurich) → (allAt leiter london) → (∀ (v : W), (london v) → ¬zurich v) → (∀ (i
+      : W → Prop), (fak blofeld ((possibleAt ((fact zurich)))) i w)) ∧ ¬(possibleAt ((fact
+      zurich)) leiter w) ∧ (∃ (v : W), (blofeld w v) ∧ ¬leiter v) := by
+  intro W blofeld leiter london zurich w there here separate
+  have out : ∀ v, leiter v → ¬zurich v := fun v h => separate v (here v h)
+  refine ⟨fun i => (fak_absorbs_might blofeld (fact zurich) i w).mpr there,?_,?_⟩
+  · rintro ⟨v,inView,swiss⟩
+    exact out v inView swiss
+  · obtain ⟨v,live,swiss⟩ := there
+    exact ⟨v,live,fun l => out v l swiss⟩
 
-/-- §10.6，书页277–279，式63 ︱ 让that从句指向内容，Joe相信可能下雨且这一内容为真就给出一个他相信的真内容。这个见证不要求相信可能等于留有余地，后者另加心理同一判断。 -/
+/-- §10.6, pp. 277–279, (63), nn. 32–33. The content of the that-clause supplies the
+existential witness. The inference in (63) uses this role for the complement. The
+psychological account of believing a possibility is a further issue on pp. 278–279. -/
 theorem something_true (believes : Sentence W → Prop) (rain : W → Prop)
     (i : W → Prop) (w : W) (wet : might i rain) (b : believes (possibleAt (fact rain))) :
     ∃ φ, believes φ ∧ φ i w := ⟨_,b,wet⟩
 
-/-- 第十一章开头、§§11.1–3，第 280–286 页。若同一策略在两处对估计值一取一舍，按评估处估计的判断随之改变，两估计值也必不同。策略已经对两值给出不同结果。仅有概率差异仍可能留下相同选择。 -/
-theorem decisive_change (estimate : C → X) (policy : X → Prop) (a b : C)
-    (yes : policy (estimate a)) (no : ¬policy (estimate b)) :
-    varies (assessed (fun c => policy (estimate c))) ∧ estimate a ≠ estimate b :=
-  ⟨⟨a,a,b,yes,no⟩,fun e => no (e ▸ yes)⟩
+/-- §§11.1.2–3, pp. 282–284, Objective Ought. MacFarlane takes the risk to the child to
+warrant throwing all three away. The proof compares this judgment with the proposed response
+to uncertainty on p. 283. The bound quantifies “highly probable” using a common denominator,
+monotonicity and the union bound, without assuming independence. -/
+theorem the_three_rubber_duckies :
+    ∀ (W A : Type) (mass : (W → Prop) → Nat) (u : Nat) (first second third : W → Prop) (objective
+      : A → W → Prop) (deliberative : A → Prop) (keepAll throwAll : A), 0 < u → (mass (fun (_w :
+      W) => True)) = 100 * u → (mass first) = u → (mass second) = u → (mass third) = u → (∀ (p q :
+      W → Prop), (∀ (w : W), (p w) → (q w)) → (mass p) ≤ (mass q)) → (∀ (p q : W → Prop), (mass
+      (fun (w : W) => (p w) ∨ (q w))) ≤ (mass p) + (mass q)) → (∀ (w : W), (first w) ∨ (second w)
+      ∨ (third w) ∨ (objective keepAll w)) → (∀ (w : W), (objective throwAll w) → (first w) ∧
+      (second w) ∧ (third w)) → (deliberative throwAll) → 97 * u ≤ (mass ((objective keepAll))) ∧
+      (mass ((objective throwAll))) < (mass ((objective keepAll))) ∧ ¬(∀ (a : A), (deliberative a)
+      → (∀ (b : A), (mass ((objective b))) ≤ (mass ((objective a))))) := by
+  intro W A mass u a b c objective deliberate keep discard positive total first second third mono union cover toxic throw
+  let leak := fun w => a w ∨ b w ∨ c w
+  have risk : mass leak ≤ 3 * u := by
+    have upper := Nat.le_trans (union a (fun w => b w ∨ c w)) (Nat.add_le_add_left (union b c) (mass a))
+    rw [first,second,third,← Nat.add_assoc] at upper
+    rw [Nat.succ_mul,Nat.succ_mul,Nat.one_mul]
+    exact upper
+  have whole : 100 * u ≤ 3 * u + mass (objective keep) := by
+    rw [← total]
+    have h : ∀ w, True → leak w ∨ objective keep w := by
+      intro w _
+      rcases cover w with ha | hb | hc | hk
+      · exact .inl (Or.inl ha)
+      · exact .inl (Or.inr (.inl hb))
+      · exact .inl (Or.inr (.inr hc))
+      · exact .inr hk
+    exact Nat.le_trans (mono _ _ h) (Nat.le_trans (union leak _) (Nat.add_le_add_right risk _))
+  have lower : 97 * u ≤ mass (objective keep) := by
+    have e : 100 * u = 3 * u + 97 * u := Nat.add_mul 3 97 u
+    rw [e] at whole
+    exact Nat.le_of_add_le_add_left whole
+  have upper : mass (objective discard) ≤ u :=
+    Nat.le_trans (mono _ a (fun w h => (toxic w h).1)) (Nat.le_of_eq first)
+  have gap : u < 97 * u := by
+    have step := Nat.mul_lt_mul_of_pos_right (show 1 < 97 by decide) positive
+    rw [Nat.one_mul] at step
+    exact step
+  have less := Nat.lt_of_le_of_lt upper (Nat.lt_of_lt_of_le gap lower)
+  exact ⟨lower,less,fun h => (Nat.not_le_of_lt less) (h discard throw keep)⟩
 
-/-- 第十一章开头、§§11.1–3，第 280–286 页。两处对押这匹马给出相反判断，统一评估时没法一同准确。按知情处评估，押注人未撤的旧话满足撤回条件。用支持该选择来代表判断，未模拟跑马结果。各自在原处满足断言的真值条件可从两前提读出。 -/
-theorem advice (backs : C → Prop) (bettor adviser : C)
-    (first : backs bettor) (later : ¬backs adviser) :
-    (∀ a, ¬(assessed backs bettor a ∧ ¬assessed backs adviser a)) ∧
-    Retraction.Required (assessed backs) True bettor adviser :=
-  ⟨(divergent_accuracy backs first later).1,trivial,later⟩
-
-structure Deliberation (A : Type) where
-  choice : A → Prop
-  ranks : A → A → Prop
-  needs : A → A → Prop
+/-- §§11.1.1, 11.1.3, 11.2–3, pp. 281–286. The adviser knows the horse will be drugged. The
+advice and the subsequent disclosure are distinct. Reassessment at the bettor’s later context
+uses the newly acquired information. The two prescriptions are taken to be incompatible at any
+one assessment. -/
+theorem advice_about_blue_blazer :
+    ∀ (C : Type) (backBlue avoidBlue : C → Prop) (bettor adviser informed : C), (∀ (c : C),
+      (avoidBlue c) → ¬backBlue c) → (backBlue bettor) → (avoidBlue adviser) → (avoidBlue
+      informed) → (∀ (a : C), (personal backBlue bettor a) ∧ (personal avoidBlue adviser a)) ∧ (∀
+      (a : C), ¬((assessed backBlue bettor a) ∧ (assessed avoidBlue adviser a))) ∧ (assessed
+      backBlue bettor bettor) ∧ (assessed avoidBlue adviser adviser) ∧ (assessed avoidBlue adviser
+      informed) ∧ (Retraction.Required ((assessed backBlue)) True bettor informed) := by
+  intro C bet avoid early adviser later opposed yes warning learned
+  exact ⟨fun _ => ⟨yes,warning⟩,fun c h => opposed c h.2 h.1,
+    yes,warning,learned,trivial,opposed later learned⟩
 
 variable {A : Type}
-def topChoice (d : Deliberation A) (x : A) :=
-  d.choice x ∧ ∀ y, d.choice y → d.ranks y x → d.ranks x y
-def duty (d : Deliberation A) (a : A) :=
-  ∀ x, topChoice d x → d.needs x a
 
-/-- §11.4，书页288–291，要求关系 ︱ 分离可选、排序和客观要求。只要行动要求传递，所有最优选择共同要求的行动会把义务传给其必要条件，后者未必可直接选择。注10说明Kolodny拒绝此原则。 -/
+/-- §11.4, pp. 289–291, n. 10. Every optimal choice requires x, so each also requires y. The
+agent need not be able to choose y directly. Note 10 identifies this principle as a point of
+disagreement with Kolodny. -/
 theorem inherited_duty (d : Deliberation A)
     (tr : ∀ x y z, d.needs x y → d.needs y z → d.needs x z)
     (x y : A) (h : duty d x) (r : d.needs x y) : duty d y :=
   fun z hz => tr z x y (h z hz) r
 
-/-- §11.4，书页290–291，救人 ︱ 每项最优行动都要求救其中一人。若救甲和救乙各为最优且互不要求，便须救人却不必具体救甲或具体救乙。这里不把最优简化成全序上的单一首位。 -/
+/-- §11.4, pp. 290–291, Deliberative Ought. Saving the first child provides an optimal action
+that does not require saving the second, and conversely. The other optimal choice mentioned on
+p. 291, saving one of them, also requires saving someone. -/
 theorem rescue (d : Deliberation A) (x y one : A)
     (bestX : topChoice d x) (bestY : topChoice d y)
     (xy : ¬d.needs x y) (yx : ¬d.needs y x)
@@ -2003,39 +2415,86 @@ theorem rescue (d : Deliberation A) (x y one : A)
     duty d one ∧ ¬duty d x ∧ ¬duty d y :=
   ⟨common,fun h => yx (h y bestY),fun h => xy (h x bestX)⟩
 
-/-- §11.4，书页290–291，边界检验 ︱ 若可选行动按自然数严格上升，无一极大，即使要求只是同一，原全称条款也会给出任意行动的义务。排除此结果要另有最优选择存在的条件，例如非空有限可选集配偏序。 -/
-theorem empty_optima :
-    let d : Deliberation Nat := ⟨fun _ => True, fun x y => y ≤ x, Eq⟩
-    (∀ x, ¬topChoice d x) ∧ ∀ x, duty d x := by
-  intro d
-  have n : ∀ x, ¬topChoice d x :=
-    fun x h => Nat.not_succ_le_self x (h.2 (x+1) trivial (Nat.le_succ x))
-  exact ⟨n,fun _ x hx => (n x hx).elim⟩
+/-- §11.4, pp. 290–291, Deliberative Ought, n. 10. Saving either child requires saving one of
+them. In this situation saving one requires entering the water and saving a twin, whether or
+not the rescuer knows of the relationship. The proof uses transitivity of the situational
+requirement. -/
+theorem saving_a_twin :
+    ∀ (A : Type) (d : (Deliberation A)) (a b one enter twin : A), (∀ (x : A), (topChoice d x) ↔ x
+      = a ∨ x = b ∨ x = one) → (∀ (x y z : A), (Deliberation.needs d x y) → (Deliberation.needs d
+      y z) → (Deliberation.needs d x z)) → (Deliberation.needs d a one) → (Deliberation.needs d b
+      one) → (Deliberation.needs d one one) → ¬(Deliberation.needs d a b) → ¬(Deliberation.needs d
+      b a) → (Deliberation.needs d one enter) → (Deliberation.needs d one twin) → ¬duty d a ∧
+      ¬duty d b ∧ (duty d one) ∧ (duty d enter) ∧ (duty d twin) := by
+  intro A d a b one enter twin best tr a1 b1 self ab ba water twins
+  have common : ∀ z, topChoice d z → d.needs z one := by
+    intro z hz
+    rcases (best z).mp hz with h | h | h
+    · exact h.symm ▸ a1
+    · exact h.symm ▸ b1
+    · cases h
+      exact self
+  obtain ⟨save,na,nb⟩ := rescue d a b one ((best a).mpr (.inl rfl))
+    ((best b).mpr (.inr (.inl rfl))) ab ba common
+  exact ⟨na,nb,save,inherited_duty d tr one enter save water,inherited_duty d tr one twin save twins⟩
 
-def moveDuty (m : Move) : Sentence Bool := fun i _ => ought i m
+/-- §§10.5.5, 11.5.1, pp. 269–270, 292–293, (5)–(7), (10)–(11). The positions of the miners
+depend on the world. The two oughts are evaluated using the new information states. To go from
+acceptance of a conditional to acceptance of its consequent after restriction, use each world
+remaining in the restriction. -/
+theorem what_the_miner_premises_require :
+    ∀ (W : Type) (s inA inB : W → Prop) (oughtA oughtB : (Sentence W)), ((accept ((indicative
+      ((fact inA)) oughtA)) s) ∧ (accept ((indicative ((fact inB)) oughtB)) s) ∧ (accept ((fact
+      (fun (w : W) => (inA w) ∨ (inB w)))) s)) ↔ ((∀ (w : W), (s w) → (inA w) ∨ (inB w)) ∧ (accept
+      oughtA ((update s inA))) ∧ (accept oughtB ((update s inB)))) := by
+  intro W s a b oa ob
+  constructor
+  · rintro ⟨ca,cb,loc⟩
+    exact ⟨loc,fun w hw => (factual_update s a oa w).mp (ca w hw.1) w hw,
+      fun w hw => (factual_update s b ob w).mp (cb w hw.1) w hw⟩
+  · rintro ⟨loc,ha,hb⟩
+    exact ⟨fun w _ => (factual_update s a oa w).mpr ha,
+      fun w _ => (factual_update s b ob w).mpr hb,loc⟩
 
-/-- §§11.4–5，书页290–293，矿井模型 ︱ 把旧数值模型嵌入一般定义。三项都可选、要求关系为同一，排序只用保证人数。其极大项允许分数相同的不同选择并列，故数值比较按预序读，未要求反对称。 -/
-theorem old_ranking_exact (i : Bool → Prop) (x : Move) :
-    duty (⟨fun _ => True, betterEq i, Eq⟩ : Deliberation Move) x ↔ ought i x :=
-  ⟨fun h y hy => h y ⟨trivial,fun z _ => hy z⟩,fun h y hy => h y (fun z => hy.2 z trivial)⟩
+/-- At a fixed time and for a fixed agent, choice and requirement depend on the world.
+Only the ranking also takes an information state. See pp. 289–291, 304. -/
+structure Situation (W A : Type) where
+  available : W → A → Prop
+  order : W → (W → Prop) → A → A → Prop
+  requires : W → A → A → Prop
+def choicesAt (d : Situation W A) (i : W → Prop) (w : W) : Deliberation A :=
+  ⟨d.available w,d.order w i,d.requires w⟩
+def obligation (d : Situation W A) (x : A) : Sentence W :=
+  fun i w => duty (choicesAt d i w) x
 
-/-- §§10.5.5、11.5.1，书页270、291–294，式5–9 ︱ 调用第10章的极大子集条件句和旧miners定理。两条件句及地点析取都可接受，在原信息下两项具体义务的析取却不成立。“不必堵甲”按式9作外层否定，另有都不堵的积极义务。 -/
-theorem miners_whole :
-    accept (indicative (fact (fun b => b = true)) (moveDuty .a)) unknown ∧
-    accept (indicative (fact (fun b => b = false)) (moveDuty .b)) unknown ∧
-    accept (fact (fun b => b = true ∨ b = false)) unknown ∧
-    accept (moveDuty .neither) unknown ∧
-    ¬accept (fun i w => moveDuty .a i w ∨ moveDuty .b i w) unknown := by
-  obtain ⟨ha,hb,hn,n⟩ := miners
-  refine ⟨fun w _ => ?_,fun w _ => ?_,?_,fun _ _ => hn,fun h => n (h true trivial)⟩
-  · exact (factual_update unknown (fun b => b = true) (moveDuty .a) w).mpr (fun _ _ => ha)
-  · exact (factual_update unknown (fun b => b = false) (moveDuty .b) w).mpr (fun _ _ => hb)
-  · intro w _
-    cases w
-    · exact Or.inr rfl
-    · exact Or.inl rfl
+/-- §§11.4–5, pp. 289–294, (5)–(11). Choice and requirements can depend on the world. The
+ranking also depends on information. The three prescriptions are the substantive judgments
+used on p. 293. A nonempty state is needed for failure of acceptance of (8). -/
+theorem miners_with_the_original_information :
+    ∀ (W A : Type) (s inA inB : W → Prop) (situation : (Situation W A)) (blockA blockB neither :
+      A), (∃ (w : W), (s w)) → (∀ (w : W), (s w) → (inA w) ∨ (inB w)) → (accept ((obligation
+      situation blockA)) ((update s inA))) → (accept ((obligation situation blockB)) ((update s
+      inB))) → (accept ((obligation situation neither)) s) → (∀ (w : W), (s w) → (∃ (x : A),
+      (topChoice ((choicesAt situation s w)) x))) → (∀ (w : W), (s w) → (∀ (x : A),
+      (Situation.requires situation w x neither) → ¬(Situation.requires situation w x blockA) ∧
+      ¬(Situation.requires situation w x blockB))) → (accept ((indicative ((fact inA))
+      ((obligation situation blockA)))) s) ∧ (accept ((indicative ((fact inB)) ((obligation
+      situation blockB)))) s) ∧ (accept ((fact (fun (w : W) => (inA w) ∨ (inB w)))) s) ∧ (accept
+      (fun (i : W → Prop) (w : W) => ¬obligation situation blockA i w ∧ ¬obligation situation
+      blockB i w) s) ∧ ¬(accept (fun (i : W → Prop) (w : W) => (obligation situation blockA i w) ∨
+      (obligation situation blockB i w)) s) := by
+  intro W A s a b d x y n nonempty loc ha hb hn best separate
+  obtain ⟨ca,cb,whereAt⟩ := (what_the_miner_premises_require W s a b
+    (obligation d x) (obligation d y)).mpr ⟨loc,ha,hb⟩
+  have neg : ∀ w, s w → ¬obligation d x s w ∧ ¬obligation d y s w :=
+    fun w h => blocking_neither_and_the_two_negations A (choicesAt d s w)
+      x y n (best w h) (separate w h) (hn w h)
+  obtain ⟨v,hv⟩ := nonempty
+  exact ⟨ca,cb,whereAt,neg,fun disj => (disj v hv).elim (neg v hv).1 (neg v hv).2⟩
 
-/-- §§11.5.2、10.5.5，书页294–296，事实与应信 ︱ 把完全支持p作为应信p的充分条件，则“若p就应信p”在每个索引都成立，接受p也保存至应信p。这个桥梁来自对适当排序的规范约束，单靠最优项的定义不能推出。 -/
+/-- §§10.5.5, 11.5.2, pp. 269–270, 294–296, (12)–(13), (17). After supposing rain, the
+remaining worlds all have rain. The normative premise links this information to an obligation
+to believe. It also applies directly to any original state already accepting rain. -/
 theorem ought_conditional (p : W → Prop) (oughtBelieve : Sentence W)
     (bridge : ∀ j, allAt j p → accept oughtBelieve j) (i : W → Prop) :
     (∀ w, indicative (fact p) oughtBelieve i w) ∧
@@ -2043,72 +2502,166 @@ theorem ought_conditional (p : W → Prop) (oughtBelieve : Sentence W)
   ⟨fun w => (factual_update i p oughtBelieve w).mpr
       (bridge _ (fun _ h => h.2)), bridge i⟩
 
-/-- §11.5.2，书页296，式12–13、17 ︱ 取有雨和无雨两种情形尚开放，实际有雨。把完全支持具体化为应信条件。前件和条件句都真而后件假，故分离不保证逐点真值，尽管条件句仍保持接受。 -/
-theorem rain_not_duty :
-    let p := fun b : Bool => b = true
-    let oughtBelieve : Sentence Bool := fun i _ => allAt i p
-    p true ∧ indicative (fact p) oughtBelieve unknown true ∧ ¬oughtBelieve unknown true := by
-  intro p ob
-  exact ⟨rfl,(ought_conditional p ob (fun _ h _ _ => h) unknown).1 true,
-    fun h => by cases h false trivial⟩
+/-- §§3.4, 11.5.2, pp. 68–70, 294–296, (12), (13), (17), nn. 14–16. MacFarlane takes an
+ignorant context in which one lacks the obligation to believe it is raining. That judgment and
+the sufficiency of full information are premises. World is taken from use and information from
+assessment. The same context witnesses all three failures. -/
+theorem rain_at_an_ignorant_context :
+    ∀ (C W : Type) (world : C → W) (info : C → W → Prop) (rain : W → Prop) (shouldBelieve :
+      (Sentence W)) (c : C), (info c ((world c))) → (rain ((world c))) → (might ((info c)) (fun (w
+      : W) => ¬rain w)) → (∀ (i : W → Prop), (allAt i rain) → (accept shouldBelieve i)) → ((might
+      ((info c)) (fun (w : W) => ¬rain w)) → ¬(shouldBelieve ((info c)) ((world c)))) → (let r :
+      (Claim C) := (personal (fun (u : C) => (rain ((world u))))); let o : (Claim C) := fun (u a :
+      C) => (shouldBelieve ((info a)) ((world u))); (∀ (i : W → Prop) (w : W), (indicative ((fact
+      rain)) shouldBelieve i w)) ∧ ¬(accept ((fact rain)) ((info c))) ∧ ¬(∀ (i : W → Prop) (w :
+      W), (rain w) → (shouldBelieve i w)) ∧ ¬absolute r o ∧ ¬diagonal r o) := by
+  intro C W world info rain shouldBelieve c actual wet openDry sufficient ignorant
+  obtain ⟨v,hv,hvDry⟩ := openDry
+  have no := ignorant ⟨v,hv,hvDry⟩
+  have fail : ¬(∀ i w, rain w → shouldBelieve i w) :=
+    fun h => no (h (info c) (world c) wet)
+  have notAccepted : ¬accept (fact rain) (info c) :=
+    fun h => no ((ought_conditional rain shouldBelieve sufficient (info c)).2 h (world c) actual)
+  exact ⟨fun i => (ought_conditional rain shouldBelieve sufficient i).1,
+    notAccepted,fail,fun h => no (h c c wet),fun h => no (h c wet)⟩
 
-/-- §11.7，第 300–302 页，例 25–30、J2。阴性和患病各自可能，接受「若为阴性就不可能患病」，仍不接受报告非阴性。给定两个点，恰好一阴性一患病。这个最小表省去了阳性而健康等其他情形。 -/
-theorem jane :
-    let neg := fun b : Bool => b = true
-    let sick := fun b : Bool => b = false
-    might unknown neg ∧ might unknown sick ∧
-    accept (indicative (fact neg) (impossibleAt sick)) unknown ∧
-    ¬accept (fact (fun w => ¬neg w)) unknown :=
-  ⟨⟨true,trivial,rfl⟩,⟨false,trivial,rfl⟩,modal_tollens_fails.1,modal_tollens_fails.2.2⟩
+/-- §§10.5.5, 11.7, pp. 271, 299–302, (25)–(30), J1–J5. The pattern is the one in (20) on p.
+252. A positive result calls for more tests, so no converse is assumed. This examines the
+inference Jane uses in J2, without attributing to her any knowledge of what the printout
+actually says. -/
+theorem janes_negative_test_result :
+    ∀ (W : Type) (i negative cancer : W → Prop), (might i negative) → (might i cancer) → (∀ (w :
+      W), (i w) → (negative w) → ¬cancer w) → (accept ((indicative ((fact negative))
+      ((impossibleAt cancer)))) i) ∧ (accept ((possibleAt ((fact cancer)))) i) ∧ ¬(accept ((fact
+      (fun (w : W) => ¬negative w))) i) ∧ (∃ (w : W), (i w) ∧ (indicative ((fact negative))
+      ((impossibleAt cancer)) i w) ∧ (possibleAt ((fact cancer)) i w) ∧ (negative w)) := by
+  intro W i neg sick hn hs exclude
+  obtain ⟨cond,pos,_,bad⟩ := rain_and_possibly_dry_streets W i neg sick hn hs exclude
+  obtain ⟨w,hw,result⟩ := hn
+  exact ⟨cond,pos,bad,w,hw,cond w hw,pos w hw,result⟩
 
-/-- §11.7，书页302–303，E与F ︱ 在原集合仍可能位于甲，不保证原集合上可能有堵甲的义务。前件所用的地点筛选与外层可能所用的信息集有别。 -/
-theorem E_fails :
-    might unknown (fun w => w = true) ∧
-    accept (indicative (fact (fun w => w = true)) (moveDuty .a)) unknown ∧
-    ¬might unknown (moveDuty .a unknown) := by
-  refine ⟨⟨true,trivial,rfl⟩,miners_whole.1,?_⟩
-  rintro ⟨_,_,h⟩
-  exact miners.2.2.2 (.inl h)
+inductive ShaftAction where
+  | blockA | blockB | neither
+  deriving DecidableEq
+/-- These comparisons witness the three prescriptions on p. 293 only.
+Actions and requirements are restricted to the three mutually exclusive decisions. -/
+def firstInShaftCase (s a b j : W → Prop) (x : ShaftAction) :=
+  (j = update s a ∧ x = .blockA) ∨ (j = update s b ∧ x = .blockB) ∨ (j = s ∧ x = .neither)
+def shaftSituation (s a b : W → Prop) : Situation W ShaftAction :=
+  ⟨fun _ _ => True,fun _ j x y => x = y ∨ (firstInShaftCase s a b j x ∧ ¬firstInShaftCase s a b j y),
+    fun _ => Eq⟩
 
-/-- §11.7，书页303，F1–4 ︱ 对信息不敏感的地点前件与工具后件，原来的可能见证仍在交集中，故可以将工具判断带回。每处各应用一次就得到F4。 -/
+/-- §§11.5.1, 11.7, pp. 291–294, 302–303, E1–E4. The witness restricts attention to the three
+incompatible blocking decisions. Only the comparisons needed to put the option specified on p.
+293 above its rivals in each of the three information states are included. This shows
+consistency of the judgments without deriving their ranking from the death tolls. -/
+theorem the_two_possibilities_in_E :
+    ∀ (W : Type) (s inA inB : W → Prop), (might s inA) → (might s inB) → (∀ (w : W), (s w) → (inA
+      w) ∨ (inB w)) → (∀ (w : W), (s w) → (inA w) → ¬inB w) → (∃ (d : (Situation W ShaftAction)),
+      (accept ((indicative ((fact inA)) ((obligation d ShaftAction.blockA)))) s) ∧ (accept
+      ((indicative ((fact inB)) ((obligation d ShaftAction.blockB)))) s) ∧ (might s inA) ∧ (might
+      s inB) ∧ (accept ((obligation d ShaftAction.neither)) s) ∧ ¬(might s ((obligation d
+      ShaftAction.blockA s))) ∧ ¬(might s ((obligation d ShaftAction.blockB s)))) := by
+  intro W s a b openA openB cover separate
+  let d := shaftSituation s a b
+  let fav := firstInShaftCase s a b
+  obtain ⟨u,su,au⟩ := openA
+  obtain ⟨v,sv,bv⟩ := openB
+  have sa : s ≠ update s a := fun e =>
+    separate v sv ((show update s a v from congrFun e v ▸ sv).2) bv
+  have sb : s ≠ update s b := fun e =>
+    separate u su au (show update s b u from congrFun e u ▸ su).2
+  have ab : update s a ≠ update s b := by
+    intro e
+    have h : update s a u := ⟨su,au⟩
+    exact separate u su au (show update s b u from congrFun e u ▸ h).2
+  have strongest (j : W → Prop) (z : ShaftAction) (f : fav j z)
+      (only : ∀ y, fav j y → y = z) (w : W) : outranksOthers (choicesAt d j w) z := by
+    refine ⟨trivial,?_⟩
+    intro y _
+    by_cases same : y = z
+    · exact ⟨.inl same.symm,fun _ => same⟩
+    · exact ⟨.inr ⟨f,fun k => same (only y k)⟩,fun r => r.elim id (fun h => (h.2 f).elim)⟩
+  have bestA := strongest (update s a) .blockA (Or.inl ⟨rfl,rfl⟩) (by
+    rintro y (⟨_,h⟩ | ⟨e,_⟩ | ⟨e,_⟩)
+    · exact h
+    · exact (ab e).elim
+    · exact (sa e.symm).elim)
+  have bestB := strongest (update s b) .blockB (Or.inr (.inl ⟨rfl,rfl⟩)) (by
+    rintro y (⟨e,_⟩ | ⟨_,h⟩ | ⟨e,_⟩)
+    · exact (ab e.symm).elim
+    · exact h
+    · exact (sb e.symm).elim)
+  have bestN := strongest s .neither (Or.inr (.inr ⟨rfl,rfl⟩)) (by
+    rintro y (⟨e,_⟩ | ⟨e,_⟩ | ⟨_,h⟩)
+    · exact (sa e).elim
+    · exact (sb e).elim
+    · exact h)
+  have obligatory (j : W → Prop) (z : ShaftAction)
+      (h : ∀ w, outranksOthers (choicesAt d j w) z) : accept (obligation d z) j :=
+    fun w _ => (requirements_of_the_best_available_action _ _ _ (h w)).2.2 z |>.mpr rfl
+  have n := obligatory s .neither bestN
+  obtain ⟨ca,cb,_,neg,_⟩ := miners_with_the_original_information W ShaftAction s a b d
+    .blockA .blockB .neither ⟨u,su⟩ cover (obligatory _ _ bestA) (obligatory _ _ bestB) n
+    (fun w _ => ⟨_,(requirements_of_the_best_available_action _ _ _ (bestN w)).1⟩)
+    (by
+      intro w _ z hz
+      change z = ShaftAction.neither at hz
+      cases hz
+      constructor <;> intro h <;> cases h)
+  exact ⟨d,ca,cb,⟨u,su,au⟩,⟨v,sv,bv⟩,n,
+    fun ⟨w,hw,o⟩ => (neg w hw).1 o,fun ⟨w,hw,o⟩ => (neg w hw).2 o⟩
+
+/-- §11.7, p. 303, F1–F4. A possible location in shaft A witnesses possession of a jackhammer
+within the restriction to A. Possession stays true at that world in the original state.
+Repeating the argument for B and the blowtorch yields F4. -/
 theorem F_valid (i p q : W → Prop) (hp : might i p)
     (h : accept (indicative (fact p) (fact q)) i) : might i q := by
   obtain ⟨w,hw,pw⟩ := hp
   exact ⟨w,hw,(factual_update i p (fact q) w).mp (h w hw) w ⟨hw,pw⟩⟩
 
-/-- §11.7，书页304，未来的可选行动 ︱ 以真表示救全体、假表示保住九人。固定真优于假的排序，仅改变是否可选择救全体。当前还不能选择时不承担救全体的义务，后来具备条件时会承担。这里用同一要求关系隔离可选集的贡献。 -/
-theorem changing_capacity :
-    let d := fun informed : Prop => (⟨fun b => b = false ∨ informed,
-      fun x y => y = true → x = true, Eq⟩ : Deliberation Bool)
-    ¬duty (d False) true ∧ duty (d True) true := by
-  intro d
-  constructor
-  · intro h
-    have hf : topChoice (d False) false := by
-      refine ⟨.inl rfl,?_⟩
-      intro y hy _ e
-      cases hy with
-      | inl v => exact v.symm.trans e
-      | inr f => exact f.elim
-    cases h false hf
-  · exact fun _ h => h.2 true (.inr trivial) (fun _ => rfl) rfl
+/-- §§11.4, 11.7, pp. 289–291, 303–304. The world and information parameter stay fixed as the
+time changes. The later ranking is evaluated in light of present information. The argument
+concerns a possible future in which one has found the miners in A. It does not predict success
+in finding them. -/
+theorem an_hour_before_the_flood :
+    ∀ (W A : Type) (now later : (Situation W A)) (i : W → Prop) (w : W) (saveAll neither blockA :
+      A), ¬(Situation.available now w saveAll) → (topChoice ((choicesAt now i w)) neither) →
+      ¬(Situation.requires now w neither blockA) → (outranksOthers ((choicesAt later i w))
+      saveAll) → (Situation.requires later w saveAll saveAll) → (Situation.requires later w
+      saveAll blockA) → ¬obligation now blockA i w ∧ ¬(Situation.available now w saveAll) ∧
+      (Situation.available later w saveAll) ∧ (obligation later saveAll i w) ∧ (obligation later
+      blockA i w) := by
+  intro W A now later i w saveAll neither a cannot best no first self requiresA
+  have h := (requirements_of_the_best_available_action A (choicesAt later i w) saveAll first).2.2
+  exact ⟨fun obligationNow => no (obligationNow neither best),cannot,first.1,
+    (h saveAll).mpr self,(h a).mpr requiresA⟩
 
-/-- §12.1，第 306–310 页，尤见第 307 页和 II(a)、II(b)。「两种结果都可能」在原处自评成立，后来无论得知哪一种结果，仍在案的断言都满足撤回条件。模拟了两种求值位置。第 309 页两条原则还含对日后将有何理由的预期，模型没给出心理或理性判断。 -/
-theorem foreseen_retraction :
-    let both : Claim (Bool → Prop) := fun _ i =>
-      might i (fun b => b = true) ∧ might i (fun b => b = false)
-    both unknown unknown ∧
-    (∀ outcome : Bool, Retraction.Required both True unknown (fun w => w = outcome)) := by
-  intro both
-  refine ⟨⟨⟨true,trivial,rfl⟩,⟨false,trivial,rfl⟩⟩,?_⟩
-  intro outcome
-  refine ⟨trivial,?_⟩
-  rintro ⟨⟨x,xe,xt⟩,⟨y,ye,yf⟩⟩
-  cases ((xt.symm.trans xe).trans ye.symm).trans yf
+/-- §12.1, pp. 306–310, Reflection-Assertion I, Reflection-Belief II(a)–(b), III. The
+anticipated states stand for what the speaker foresees concerning information after delivery.
+They need not determine everything else. The calculation distinguishes the truth conditions
+relevant to II(a) and II(b). Good grounds, expectations and the rationality of belief enter
+separately in the argument on p. 309. -/
+theorem the_prediction_of_later_retraction :
+    ∀ (W : Type) (initial boy girl : W → Prop) (anticipated : (W → Prop) → Prop), (might initial
+      boy) → (might initial girl) → (∃ (i : W → Prop), (anticipated i)) → (∀ (i : W → Prop),
+      (anticipated i) → ¬might i boy ∨ ¬might i girl) → (let both : (Claim (W → Prop)) :=
+      (assessed (fun (i : W → Prop) => (might i boy) ∧ (might i girl))); (both initial initial) ∧
+      ¬(Retraction.Required both True initial initial) ∧ (∀ (i : W → Prop), (anticipated i) →
+      (Retraction.Required both True initial i)) ∧ ¬fixedExtension both) := by
+  intro W initial boy girl anticipated b g someLater settles
+  have withdraw (i : W → Prop) (hi : anticipated i) :
+      Retraction.Required (assessed (fun j => might j boy ∧ might j girl)) True initial i :=
+    ⟨trivial,fun h => (settles i hi).elim (fun n => n h.1) (fun n => n h.2)⟩
+  obtain ⟨later,hl⟩ := someLater
+  exact ⟨⟨b,g⟩,fun h => h.2 ⟨b,g⟩,withdraw,
+    fun h => (withdraw later hl).2 ((h initial later).mp ⟨b,g⟩)⟩
 
 def gaps (p r : W → Prop) := fun x => ¬p x ∧ ¬r x
 
-/-- §§8.3、12.2，书页188–189、311–314，重新评估的充分信息 ︱ 固定事实与信念，对每一反情形记录是否尚未排除。现行标准给出知识恰当且仅当真且相信，且当前相关集避开所有未排除的反情形。只存旧的是非值缺少这一信息。 -/
+/-- §§8.3, 12.2, pp. 188–189, 311–314. For reassessment, the power to exclude each relevant
+counterexample matters at the time recorded. Recovering the universal exclusion condition from
+the absence of such gaps uses classical reasoning. -/
 theorem gaps_suffice (p : W → Prop) (w : W) (b : Prop) (r s : W → Prop) :
     knows p w b r s ↔ p w ∧ b ∧ ¬might s (gaps p r) := by
   constructor
@@ -2117,63 +2670,74 @@ theorem gaps_suffice (p : W → Prop) (w : W) (b : Prop) (r s : W → Prop) :
     exact ⟨hp,hb,fun x sx np => Classical.byContradiction
       (fun nr => no ⟨x,sx,np,nr⟩)⟩
 
-/-- §12.2，书页312–316，何种记录足以无损重评 ︱ 若待评记录原为真信念，且每个备选可被单独检验，两份记录能在所有标准下互换，恰当且仅当未排除的反情形逐一相同。故省去当时标准不等于只需记一个结论，另须保留区分能力或可重查证据。 -/
-theorem exact_summary (p : W → Prop) (w : W) (hp : p w) (r r' : W → Prop) :
-    (∀ s, knows p w True r s ↔ knows p w True r' s) ↔
-    ∀ x, gaps p r x ↔ gaps p r' x := by
-  constructor
-  · intro same x
-    have sing (ruled : W → Prop) :
-        knows p w True ruled (fun v => v = x) ↔ ¬gaps p ruled x := by
-      rw [gaps_suffice]
-      exact ⟨fun h bad => h.2.2 ⟨x,rfl,bad⟩,
-        fun good => ⟨hp,trivial,fun ⟨_,e,hv⟩ => good (e ▸ hv)⟩⟩
-    have eqv := (sing r).symm.trans ((same _).trans (sing r'))
-    exact ⟨fun h => Classical.byContradiction (fun n => eqv.mpr n h),
-      fun h => Classical.byContradiction (fun n => eqv.mp n h)⟩
-  · intro h s
-    rw [gaps_suffice,gaps_suffice,show gaps p r = gaps p r' from funext (fun x => propext (h x))]
+/-- §12.2, pp. 313–314, BILL and SARA. Bill’s sequence ends in zero. Sara scores twelve on the
+last round. Each player can continue from the resulting total. The shared list variable is
+bound universally and can be instantiated separately for the two players. -/
+theorem bills_and_saras_scores :
+    let bill : (List Nat) := [0 , 4 , 17 , 2 , 0]; let sara : (List Nat) := [15 , 13 , 3 , 10 ,
+      12]; (roundSum bill) = 23 ∧ (roundSum sara) = 53 ∧ (runningTotal 0 bill) < 100 ∧
+      (runningTotal 0 sara) < 100 ∧ (∀ (more : (List Nat)), (runningTotal 0 (bill ++ more)) = 23 +
+      (roundSum more) ∧ (runningTotal 0 (sara ++ more)) = 53 + (roundSum more)) := by
+  intro bill sara
+  refine ⟨rfl,rfl,by decide,by decide,?_⟩
+  intro more
+  exact ⟨(running_total_and_score_per_round more 23).1,(running_total_and_score_per_round more 53).1⟩
 
-/-- §12.2，书页314，标准之间的推断 ︱ 对固定真命题p及任意排除能力，按第一标准知道总能推出按第二标准知道，恰当且仅当第二标准涉及的反情形都在第一标准中。若集合含有满足p的无关情形，对整个集合要求包含就过强。 -/
+/-- §§8.3, 12.2, pp. 188–189, 314. MacFarlane discusses inclusion of the alternatives to be
+ruled out. With the proposition fixed, one can restrict the comparison to counterexamples.
+Necessity follows by supposing the subject excludes exactly those counterexamples listed by
+the first standard. -/
 theorem transfer_exact (p : W → Prop) (w : W) (hp : p w) (s t : W → Prop) :
     (∀ r, knows p w True r s → knows p w True r t) ↔ ∀ v, t v → ¬p v → s v := by
   constructor
   · intro h
-    exact (h s ⟨hp,trivial,fun _ hs _ => hs⟩).2.2
+    let excludes := fun v => s v ∧ ¬p v
+    have enough : knows p w True excludes s := ⟨hp,trivial,fun _ hs no => ⟨hs,no⟩⟩
+    exact fun v hv no => ((h excludes enough).2.2 v hv no).1
   · intro h _ k
     exact ⟨hp,trivial,fun v hv nv => k.2.2 v (h v hv nv) nv⟩
 
-/-- §12.2，书页313–315，删除与恢复 ︱ 当前高标准下删去所有未过关者，会将一位仅在宽标准下过关者和一位从未过关者都记成空白。标准回落时只看保留名单无法恢复差别。可以重查原证据时，反例不排除节省存储。 -/
-theorem lost_on_deletion :
-    let p := fun b : Bool => b = true
-    let weak := fun b : Bool => b = true
-    let strong := fun _ : Bool => True
-    let kept := fun b : Prop => knows p true b (fun _ => False) strong
-    let recovered := fun b : Prop => knows p true b (fun _ => False) weak
-    ¬∃ f : Prop → Prop, ∀ b, f (kept b) ↔ recovered b := by
-  intro p weak strong kept recovered
-  have no (b : Prop) : ¬kept b := fun h => h.2.2 false trivial (by decide)
-  have e : kept True = kept False := propext ⟨fun h => (no _ h).elim,fun h => (no _ h).elim⟩
-  rintro ⟨f,h⟩
-  have yes := (h True).mpr ⟨rfl,trivial,fun _ x n => n x⟩
-  rw [e] at yes
-  exact ((h False).mp yes).2.1
+/-- §12.2, p. 314, Low, Medium, High. In the hierarchy on p. 314, High requires ruling out at
+least the alternatives required by Medium. Transfer the positive judgment down the hierarchy
+and apply the same implication contrapositively to the negative judgment. -/
+theorem johns_driveway_and_texas :
+    ∀ (W : Type) (car texas medium high carEvidence texasEvidence : W → Prop) (carTime
+      birthReportTime : W) (believesCar believesTexas : Prop), (∀ (v : W), (medium v) → (high v))
+      → ¬knows car carTime believesCar carEvidence medium → (knows texas birthReportTime
+      believesTexas texasEvidence high) → ¬knows car carTime believesCar carEvidence high ∧ (knows
+      texas birthReportTime believesTexas texasEvidence medium) := by
+  intro W car texas medium high carEvidence texasEvidence carTime birthTime bc bt levels no yes
+  exact ⟨fun h => no (stricter_standard levels h).2,(stricter_standard levels yes).2⟩
 
-/-- §12.3，书页317–319，两条路径 ︱ 上行路径保留当前使用的断言判断，改用现时标准复查过去。下行路径把固定标准改成当前标准，同时保留旧话新话一体评说。两种不同起点允许同一终点，故仅凭终点不能恢复起源。原书两则故事均为可能解释。 -/
-theorem origin_not_determined :
-    let likes := fun b : Bool => b = true
-    let contextual := personal likes
-    let fixed : Claim Bool := fun _ _ => True
-    let target := assessed likes
-    contextual ≠ fixed ∧
-    (∀ u, contextual u u ↔ target u u) ∧
-    (∀ u v a, (fixed u a ↔ fixed v a) ∧ (target u a ↔ target v a)) := by
-  intro likes contextual fixed target
-  refine ⟨?_,fun _ => Iff.rfl,fun _ _ _ => ⟨Iff.rfl,Iff.rfl⟩⟩
-  intro h
-  have n : ¬ contextual false false := by change ¬ false = true; decide
-  rw [h] at n
-  exact n trivial
+/-- §§12.3.1–2, pp. 317–319, The upward path, The downward path. Both stories are conjectural.
+The first fixes Sue’s epistemic position on Monday. John’s voluntary withdrawal is part of the
+narrative. In the second, take a particular answer about the required thickness of a support,
+with the builder’s belief and grounds held fixed. A rule demanding withdrawal now arises if
+the new standard governs past attributions too. -/
+theorem johns_denial_and_the_new_building_projects :
+    ∀ (W C : Type) (getsHome sueRules support builderRules : W → Prop) (suePoint tiger
+      builderPoint : W) (sueBelief builderBelief : Prop) (alternatives : C → W → Prop) (monday
+      tuesday wednesday ordinary project : C), (alternatives monday tiger) → ¬getsHome tiger →
+      ¬sueRules tiger → (knows getsHome suePoint sueBelief sueRules ((alternatives tuesday))) →
+      (knows getsHome suePoint sueBelief sueRules ((alternatives wednesday))) → (knows support
+      builderPoint builderBelief builderRules ((alternatives ordinary))) → ¬(knows support
+      builderPoint builderBelief builderRules ((alternatives project))) → (let sueKnows : C → Prop
+      := fun (c : C) => (knows getsHome suePoint sueBelief sueRules ((alternatives c))); let
+      denial : C → Prop := fun (c : C) => (¬sueKnows c); let builderKnows : C → Prop := fun (c :
+      C) => (knows support builderPoint builderBelief builderRules ((alternatives c))); let
+      invariantClaim : (Claim C) := fun (_u _a : C) => (builderKnows ordinary); ¬alternatives
+      tuesday tiger ∧ ¬alternatives wednesday tiger ∧ (personal denial monday tuesday) ∧ (personal
+      sueKnows tuesday tuesday) ∧ ¬(Retraction.Required ((personal denial)) True monday wednesday)
+      ∧ (Retraction.Required ((assessed denial)) True monday wednesday) ∧ ¬(∀ (v : W),
+      (alternatives project v) → (alternatives ordinary v)) ∧ ¬(Retraction.Required invariantClaim
+      True ordinary project) ∧ (Retraction.Required ((assessed builderKnows)) True ordinary
+      project) ∧ (∀ (u v a : C), (assessed builderKnows u a) ↔ (assessed builderKnows v a))) := by
+  intro W C home ruled support evidence actual tiger site belief builder alts m t w o p live lost openCase now later old insufficient
+  have before := (new_alternative now (high:=alts m) ⟨tiger,live,lost,openCase⟩).2
+  exact ⟨fun h => openCase (now.2.2 tiger h lost),fun h => openCase (later.2.2 tiger h lost),
+    before,now,fun h => h.2 before,⟨trivial,fun h => h later⟩,
+    fun contained => insufficient (stricter_standard contained old).2,
+    fun h => h.2 old,⟨trivial,insufficient⟩,fun _ _ _ => Iff.rfl⟩
 
 end PhilosophyLean.Assessment.Applications
 
@@ -2181,45 +2745,50 @@ namespace PhilosophyLean.Assessment.TasteCases
 
 variable {C W T F G X : Type}
 
-/-! §§6.6–6.8. We test simultaneous satisfiability of the two claims.
-This does not define the stronger primitive relation on p. 126. -/
+/-! §§6.5–7. Joint accuracy, acknowledgment of accuracy and the two norms. -/
 
-/-- A local supposition of agreement rules out adopting Yum's report while
-keeping Yuk's. The full range of personal reports supplies a countermodel
-once that supposition is dropped. -/
-theorem sharedSupposition {u v : C} (d : u ≠ v) :
-    (¬ ∃ L : C → Prop, (L u ↔ L v) ∧ L u ∧ ¬L v) ∧
-    (∃ L : C → Prop, L u ∧ ¬L v) := by
-  refine ⟨?_, fun c => c = u, rfl, Ne.symm d⟩
-  rintro ⟨_, h, a, b⟩
-  exact b (h.mp a)
+/-- §6.6, pp. 131–132, de Sa. De Sa’s proposal explains a conflict with Yuk’s background
+beliefs on the standard contextualist reading. MacFarlane observes that the dispute still
+sounds natural when the two know that their tastes in food tend to differ. -/
+theorem accepting_yums_personal_report :
+    ∀ (W : Type) (before after yumLikes yukLikes : W → Prop), (∀ (w : W), (before w) → ((yumLikes
+      w) ↔ (yukLikes w))) → (∀ (w : W), (after w) → (yumLikes w) ∧ ¬yukLikes w) → (∃ (w : W),
+      (after w)) → (∀ (w : W), (after w) → ¬before w) ∧ ¬(∀ (w : W), (after w) → ((yumLikes w) ↔
+      (yukLikes w))) := by
+  intro W before after yumLikes yukLikes shared replies consistent
+  have differ : ∀ w, after w → ¬ (yumLikes w ↔ yukLikes w) := fun w h agrees => (replies w h).2 (agrees.mp (replies w h).1)
+  obtain ⟨w,hw⟩ := consistent
+  exact ⟨fun x hx live => differ x hx (shared x live),fun still => differ w hw (still w hw)⟩
 
-/-- One intension, two rules for selecting the circumstances that matter.
-The second conjunct is the projection to the use standard, the third
-uses a common assessor. The final conjunct gives two diagonal tests. -/
-theorem sharedContent (L : C → Prop) {u v : C} (y : L u) (n : ¬L v) :
-    (¬ ∃ g, L g ∧ ¬L g) ∧
-    (∀ a, personal L u a ∧ ¬personal L v a) ∧
-    (¬ ∃ a, assessed L u a ∧ ¬assessed L v a) ∧
-    (assessed L u u ∧ ¬assessed L v v) := by
-  have h := divergent_accuracy L y n
-  exact ⟨fun ⟨_, p, q⟩ => q p, fun _ => ⟨y,n⟩,
-    fun ⟨a,k⟩ => h.1 a k,h.2⟩
+/-- §6.6, p. 132 and n. 16, §4.8, p. 93. The original belief and a new ascription of truth to
+what Yum believes are different uses. The use-based rule looks to Yum’s taste for the former
+and to Yuk’s for his own ascription. Both rules keep the original world fixed. -/
+theorem acknowledging_accuracy_without_accepting_the_content :
+    ∀ (C : Type) (likes : C → Prop) (yum yuk : C), (likes yum) → ¬likes yuk → (personal likes yum
+      yuk) ∧ ¬(TruthNorms.monadicTrue ((personal likes)) yuk yuk) ∧ ¬assessed likes yum yuk ∧ (∀
+      (x : C), (TruthNorms.monadicTrue ((personal likes)) x x) → ¬¬likes x) := by
+  intro C likes yum yuk yes no
+  exact ⟨yes,no,no,fun _ endorsement denial => denial endorsement⟩
 
-/-- pp. 132–135. With unchanged subject matter, changing sides in
-the dispute triggers a withdrawal under the relativist table alone.
-An adverse assessment by somebody else leaves the speaker's rule intact. -/
-theorem standing (L : C → Prop) {u v : C} (y : L u) (n : ¬L v) :
-    (∀ a, Retraction.Required (assessed L) True u a ↔ ¬L a) ∧
-    ¬Retraction.Required (assessed L) True u u ∧
-    Retraction.Required (assessed L) True u v ∧
-    ¬Retraction.Required (personal L) True u v := by
-  have h := Retraction.diagonal_agreement_off_diagonal_retraction L y n
-  exact ⟨fun _ => ⟨fun k => k.2,fun k => ⟨trivial,k⟩⟩,
-    fun k => k.2 y,h.2.2⟩
+def tasteDenial (likes : C → Prop) : Claim C := fun u a => ¬ assessed likes u a
 
-/-- §6.8. For invariant tables moving each assessment back to its own
-use loses no joint-accuracy witness and creates none. -/
+/-- §6.7, pp. 133–136, Table 6.1. This is the third reading distinguished on pp. 134–135. A
+speaker’s present assessment bears on retraction, the original self-assessment on making the
+assertion. The two checks concern compliance with these norms. Epistemic warrant is a separate
+sense of faultlessness. -/
+theorem faultless_under_the_two_rules :
+    ∀ (C : Type) (likes : C → Prop) (yum yuk nowYum nowYuk : C), (likes yum) → ¬likes yuk → (likes
+      nowYum) → ¬likes nowYuk → (∀ (a : C), ¬((assessed likes yum a) ∧ ¬assessed likes yuk a)) ∧
+      (assessed likes yum yum) ∧ ¬assessed likes yuk yuk ∧ ¬(Retraction.Required ((assessed
+      likes)) True yum nowYum) ∧ ¬(Retraction.Required ((tasteDenial likes)) True yuk nowYuk) := by
+  intro C likes yum yuk nowYum nowYuk yes no stillYes stillNo
+  obtain ⟨conflict,asserted,denied⟩ := divergent_accuracy likes yes no
+  exact ⟨conflict,asserted,denied,fun h => h.2 stillYes,fun h => h.2 stillNo⟩
+
+/-- §§6.5–7, pp. 129–130, 132–135, Table 6.1. A common assessment can be replaced by the two
+original assessments under the invariance assumptions. Conversely, both judgments can be
+evaluated from the first context. The distinction matters when a change of perspective affects
+accuracy. -/
 theorem invarianceTest (p q : Claim C) (u v : C)
     (hp : fixedExtension p) (hq : fixedExtension q) :
     (∃ a, p u a ∧ q v a) ↔ p u u ∧ q v v := by
@@ -2228,21 +2797,22 @@ theorem invarianceTest (p q : Claim C) (u v : C)
     exact ⟨(hp u a).mpr x,(hq v a).mpr y⟩
   · exact fun h => ⟨u,h.1,(hq v u).mp h.2⟩
 
-/-! §§7.1–7.2. Restrict the object language to one named food,
-one bound recipient and one cookie. No claim about first-hand access. -/
+/-! §§7.1–7.2. Tastes, explicit relativizations, attitudes and binding. -/
 
 def verdict (flavor : C → F) (taste : C → G) (likes : G → F → Prop) :
     Claim C := fun u a => likes (taste a) (flavor u)
 
-/-- Failure of a single taste to settle both pairings requires distinguishing
-the foods in context, or the flavors used as arguments. -/
+/-- §7.1, pp. 142–143, n. 1. Ali drinks the wine with dessert and Ben with steak. With the
+standard held fixed, a difference in verdict requires a difference in what is evaluated.
+MacFarlane leaves open whether to count pairings as the objects of evaluation or to allow the
+accompanying food to affect the wine's flavor. -/
 theorem pairing (likes : G → F → Prop) {g : G} {dessert steak : F}
     (d : likes g dessert) (s : ¬likes g steak) :
     dessert ≠ steak := fun h => s (h ▸ d)
 
-/-- The old plate and the later plate can now be evaluated differently
-without withdrawing the noon assertion. Equality of standards is sufficient,
-but agreement on that one flavor is all the positive case needs. -/
+/-- §7.1.2, pp. 144–145, (1). The plate has stood in the sun since noon. Unchanged tastes
+preserve the verdict about the original flavor. The failure of the new assertion about the
+present dish uses the extra premise about its flavor now. -/
 theorem pasta (f : C → F) (g : C → G) (L : G → F → Prop)
     {u a : C} (old : L (g u) (f u)) (same : g u = g a)
     (stale : ¬L (g a) (f a)) :
@@ -2251,17 +2821,23 @@ theorem pasta (f : C → F) (g : C → G) (L : G → F → Prop)
   have ok : L (g a) (f u) := same ▸ old
   exact ⟨ok, stale, fun h => h.2 ok⟩
 
-/-- For a common flavor judged positively at u and negatively at v, the two verdicts cannot both be accurate under one standard.
-Reassessing the standing denial from v by the favorable standard at u triggers retraction, as when Yuk comes to like that flavor. -/
-theorem sameFlavor (f : C → F) (g : C → G) (L : G → F → Prop)
-    {u v : C} (eq : f u = f v) (y : L (g u) (f u)) (n : ¬L (g v) (f v)) :
-    (∀ a, ¬(verdict f g L u a ∧ ¬verdict f g L v a)) ∧
-    Retraction.Required (fun b a => ¬verdict f g L b a) True v u := by
-  have k : L (g u) (f v) := eq ▸ y
-  have h := divergent_accuracy (fun a => L (g a) (f v)) k n
-  refine ⟨?_,trivial,fun neg => neg k⟩
+/-- §7.1.2, pp. 145–146, (1)–(2). The later evaluator of Yuk’s assertion is Yuk himself. His
+new taste need only agree with Yum’s about the original flavor. It need not be identical to
+her taste, and a new taste of the food at the later time is immaterial. -/
+theorem yuk_changes_his_taste :
+    ∀ (C F G : Type) (f : C → F) (g : C → G) (likes : G → F → Prop) (yum yuk later : C), (f yum) =
+      (f yuk) → (likes ((g yum)) ((f yum))) → ¬(likes ((g yuk)) ((f yuk))) → (likes ((g later))
+      ((f yuk))) → (∀ (a : C), ¬((verdict f g likes yum a) ∧ ¬verdict f g likes yuk a)) ∧
+      ¬(PhilosophyLean.Assessment.Retraction.Required (fun (u a : C) => ¬verdict f g likes u a)
+      True yuk yuk) ∧ (PhilosophyLean.Assessment.Retraction.Required (fun (u a : C) => ¬verdict f
+      g likes u a) True yuk later) ∧ (g yuk) ≠ (g later) := by
+  intro C F G f g likes yum yuk later same yes no changed
+  have k : likes (g yum) (f yuk) := same ▸ yes
+  have conflict := (divergent_accuracy (fun a => likes (g a) (f yuk)) k no).1
+  refine ⟨?_,fun h => h.2 no,⟨trivial,fun h => h changed⟩,fun e => no (e.symm ▸ changed)⟩
   intro a pair
-  exact h.1 a ⟨show L (g a) (f v) from eq ▸ (show L (g a) (f u) from pair.1),pair.2⟩
+  have old : likes (g a) (f yum) := pair.1
+  exact conflict a ⟨show likes (g a) (f yuk) from same ▸ old,pair.2⟩
 
 /-- §§7.2.1–7.2.4. Assignments are universal in the postsemantic clause.
 If a fixed assignment represents all assignments the clause commutes
@@ -2271,6 +2847,9 @@ def close (world : C → W) (time : C → T) (taste : C → G)
     (p : W → T → G → X → Prop) : Claim C :=
   fun u a => ∀ x, p (world u) (time u) (taste a) x
 
+/-- §§7.2.1–4, pp. 149–152, Postsemantics. The clauses for a sentence use the world and time
+of use with the taste of the assessor. A fixed assignment witnesses nonemptiness. Independence
+of assignment then permits negation to pass through the quantifier in this case. -/
 theorem closedNegation (w : C → W) (t : C → T) (g : C → G)
     (p : W → T → G → X → Prop) (x₀ : X)
     (closed : ∀ i j r x, p i j r x ↔ p i j r x₀) (u a : C) :
@@ -2278,71 +2857,120 @@ theorem closedNegation (w : C → W) (t : C → T) (g : C → G)
   exact ⟨fun h k => h x₀ (k x₀),
     fun h x b => h (fun y => (closed _ _ _ y).mpr ((closed _ _ _ x).mp b))⟩
 
-theorem openFailure :
-    (¬∀ x : Bool, x = true) ∧ ¬(∀ x : Bool, ¬ x = true) :=
-  ⟨fun k => Bool.false_ne_true (k false),fun h => h true rfl⟩
+/-- §§7.2.1–4, pp. 150–152. The clauses for connective and sentence truth give this result
+directly. Each direction distributes universal quantification over assignments across
+conjunction. No choice of a distinguished assignment is required. -/
+theorem conjunction_at_one_index :
+    ∀ (C W T G X : Type) (w : C → W) (t : C → T) (g : C → G) (p q : W → T → G → X → Prop) (u a :
+      C), (close w t g (fun (i : W) (j : T) (r : G) (x : X) => (p i j r x) ∧ (q i j r x)) u a) ↔
+      (close w t g p u a) ∧ (close w t g q u a) := by
+  intro C W T G X w t g p q u a
+  exact ⟨fun h => ⟨fun x => (h x).1,fun x => (h x).2⟩,fun h x => ⟨h.1 x,h.2 x⟩⟩
 
-/-- Explicit 'to me' and the bare predicate agree on the diagonal.
-Implicitly fixing a dog as judge can change the proposition even there. -/
-theorem judge (L : C → Prop) {me dog : C} (y : L me) (n : ¬L dog) :
-    (∀ c, assessed L c c ↔ personal L c c) ∧
-    ¬absolute (personal L) (assessed L) ∧
-    (assessed L me me ∧ ¬personal L dog me) ∧
-    (fun a => assessed L me a) ≠ (fun a => personal L dog a) := by
-  refine ⟨fun _ => Iff.rfl,(tasty_to_me L y n).2,⟨y,n⟩,?_⟩
-  intro e
-  exact n ((congrFun e me).mp y)
+def forRider {A : Type} (standard : W → T → A → G) (predicate : W → T → G → Prop)
+    (rider : A) (w : W) (t : T) (_g : G) := predicate w t (standard w t rider)
 
-/-- §§7.2.7–8. A binary belief relation can distinguish the two readings
-of the complement, even without a third argument for a standpoint. -/
-theorem twoContents (L : C → Prop) {me dog : C} (y : L me) (n : ¬L dog) :
-    ∃ B : C → (C → Prop) → Prop, B me (personal L dog) ∧ ¬ B me (assessed L me) :=
-  ⟨fun _ p => p = personal L dog,rfl,(judge L y n).2.2.2⟩
+/-- §§7.2.5–6, pp. 153–156, (9)–(11). MacFarlane takes John’s utterance in (9) to convey the
+proposition explicitly expressed by (11). Each modifier selects Bill’s standard at the index.
+Which proposition the conversation conveys is an interpretive premise. -/
+theorem fun_for_bill :
+    ∀ (W T A G : Type) (standard : W → T → A → G) (funRide tooScary : W → T → G → Prop) (bill : A)
+      (w : W) (t : T) (g h : G), ((forRider standard funRide bill w t g) ∧ (forRider standard
+      tooScary bill w t g) ↔ (funRide w t ((standard w t bill))) ∧ (tooScary w t ((standard w t
+      bill)))) ∧ ((forRider standard funRide bill w t g) ∧ (forRider standard tooScary bill w t g)
+      ↔ (forRider standard funRide bill w t h) ∧ (forRider standard tooScary bill w t h)) := by
+  intro W T A G standard funRide tooScary bill w t g h
+  exact ⟨Iff.rfl,Iff.rfl⟩
 
-/-- The author's sensitivity condition is deliberately vague. Here we test
-positive tracking across a designated range of cases. -/
-theorem tracking (john speaker : X → Prop) :
-    (∀ x, john x → speaker x) ↔ ¬∃ x, john x ∧ ¬speaker x := by
+/-- §§7.2.6–7, pp. 155–158, (10), (12). Lasersohn contemplates a third argument of the belief
+relation to mark the perspective. MacFarlane locates the reference to the dog inside the
+complement. No assumption about the actual taste of the food to either individual is needed. -/
+theorem joans_beliefs_about_dog_food :
+    ∀ (A P : Type) (believes : A → P → Prop) (joan : A) (tasty tastyForDog : P), (believes joan
+      tastyForDog) → ¬believes joan tasty → tastyForDog ≠ tasty ∧ ¬(∃ (p : P), ((believes joan p)
+      ↔ (believes joan tastyForDog)) ∧ ((believes joan p) ↔ (believes joan tasty))) := by
+  intro A P believes joan tasty dog yes no
+  refine ⟨fun e => no (e ▸ yes),?_⟩
+  rintro ⟨p,exocentric,autocentric⟩
+  exact no (autocentric.mp (exocentric.mpr yes))
+
+/-- §7.2.8, pp. 158–160, (13), (a)–(b). The last paragraph of §7.2.8 on p. 160 makes (a)
+entail (b) under a tracking assumption. Here only that direction is used. His tentative
+account of the sensitivity needed for knowledge is not a definition of knowledge by inclusion
+of tastes. -/
+theorem recognition_on_the_tracking_assumption :
+    ∀ (F : Type) (johnLikes speakerLikes relevant canAscribe : F → Prop) (licorice : F), (relevant
+      licorice) → (∀ (f : F), (canAscribe f) → (johnLikes f)) → (∀ (f : F), (relevant f) →
+      (johnLikes f) → (speakerLikes f)) → ((canAscribe licorice) → (johnLikes licorice) ∧
+      (speakerLikes licorice)) ∧ (¬speakerLikes licorice → ¬canAscribe licorice) := by
+  intro F john speaker relevant ascribe licorice here first follows
+  have second : ascribe licorice → speaker licorice := fun h => follows licorice here (first licorice h)
+  exact ⟨fun h => ⟨first licorice h,second h⟩,fun n h => n (second h)⟩
+
+/-- §7.2.8, pp. 158–159 and n. 18. John can identify the group as those relevantly like him in
+taste without listing its members. The step from false grounds to failure of recognition is
+MacFarlane’s epistemic premise for this case. Truth of the group verdict is separately
+supplied. -/
+theorem the_group_john_takes_to_be_his_alone :
+    ∀ (A : Type) (member : A → Prop) (john speaker : A) (believesGroup groupVerdict
+      recognizesGroup : Prop), (member john) → (member speaker) → speaker ≠ john → believesGroup →
+      groupVerdict → (recognizesGroup → (∀ (x : A), (member x) → x = john)) → ¬(∃ (y : A), ∀ (x :
+      A), (member x) → x = y) ∧ believesGroup ∧ groupVerdict ∧ ¬recognizesGroup ∧ ¬((believesGroup
+      ∧ groupVerdict) → recognizesGroup) := by
+  intro A member john speaker believes correct recognizes hj hs distinct belief truth grounds
+  have wrong : ¬∃ y, ∀ x, member x → x = y := by
+    rintro ⟨_,h⟩
+    exact distinct ((h speaker hs).trans (h john hj).symm)
+  have lacks : ¬recognizes := fun h => wrong ⟨john,grounds h⟩
+  exact ⟨wrong,belief,truth,lacks,fun h => lacks (h ⟨belief,truth⟩)⟩
+
+def bindValue (a : Nat → X) (variableName : Nat) (value : X) : Nat → X :=
+  fun z => if z = variableName then value else a z
+
+/-- §7.2.9, pp. 160–162, (17)–(18). Quantification shifts the assignment. In (18) the modifier
+“to x” then supplies the taste of the value of x. The derivation concerns the explicitly
+modified formula, which MacFarlane thinks (14) can be used to convey. -/
+theorem binding_the_recipient_in_tasty_to_x :
+    ∀ (X G : Type) (person cookie : X → Prop) (gets : X → X → Prop) (taste : X → G) (tasty : G → X
+      → Prop) (a : Nat → X) (x y : Nat), x ≠ y → ((∀ (p : X), (person p) → (∃ (k : X), (cookie k)
+      ∧ (tasty ((taste ((bindValue ((bindValue a x p)) y k x)))) ((bindValue ((bindValue a x p)) y
+      k y))) ∧ (gets ((bindValue ((bindValue a x p)) y k x)) ((bindValue ((bindValue a x p)) y k
+      y))))) ↔ (∀ (p : X), (person p) → (∃ (k : X), (cookie k) ∧ (tasty ((taste p)) k) ∧ (gets p
+      k)))) := by
+  intro X G person cookie gets taste tasty a x y diff
+  have hx (p k : X) : bindValue (bindValue a x p) y k x = p := by
+    unfold bindValue
+    rw [if_neg diff, if_pos rfl]
+  have hy (p k : X) : bindValue (bindValue a x p) y k y = k := if_pos rfl
   constructor
-  · exact fun h ⟨x,a,b⟩ => b (h x a)
-  · intro h x j
-    exact Classical.byContradiction (fun n => h ⟨x,j,n⟩)
+  · intro all p hp
+    obtain ⟨k,hk,h⟩ := all p hp
+    rw [hx p k,hy p k] at h
+    exact ⟨k,hk,h⟩
+  · intro all p hp
+    obtain ⟨k,hk,h⟩ := all p hp
+    refine ⟨k,hk,?_⟩
+    rw [hx p k,hy p k]
+    exact h
 
-theorem trueButUntracked :
-    ∃ john speaker : Bool → Prop, john true ∧ speaker true ∧
-      ¬(∀ x, john x → speaker x) :=
-  ⟨fun _ => True,fun x => x = true,trivial,rfl,fun h => Bool.false_ne_true (h false trivial)⟩
+/-- §7.2.11, pp. 165–166, (30)–(31), n. 24. The antecedent shifts the world in both
+counterfactuals. Only the explicit modifier in (30) looks up the speaker’s taste in that
+world. In (31) the taste coordinate stays fixed at the actual assessment standard. The
+selection of the world and the sameness of flavor are presupposed. -/
+theorem two_buck_chuck_without_training :
+    ∀ (W F G : Type) (wine : W → F) (taste : W → G) (likes : G → F → Prop) (actual
+      closestUntrained : W), (wine closestUntrained) = (wine actual) → ¬(likes ((taste actual))
+      ((wine actual))) → (likes ((taste closestUntrained)) ((wine closestUntrained))) → (verdict
+      wine taste likes closestUntrained closestUntrained) ∧ ¬verdict wine taste likes
+      closestUntrained actual ∧ (taste closestUntrained) ≠ (taste actual) := by
+  intro W F G wine taste likes actual untrained same no yes
+  have n : ¬likes (taste actual) (wine untrained) := fun h => no (same ▸ h)
+  exact ⟨yes,n,fun e => n (e ▸ yes)⟩
 
-/-- pp. 160–162. A person and a cookie are represented by cohort and
-color respectively. More than one token of one color is immaterial. -/
-def ration (gets : Bool → Bool → Prop) (standard : Bool → Bool) :=
-  ∀ x, ∃ y, gets x y ∧ y = standard x
-
-theorem cookies :
-    ration (fun x y => x = y) id ∧
-    (∀ g, ¬ration (fun x y => x = y) (fun _ => g)) ∧
-    ration (fun _ _ => True) (fun _ => true) ∧
-    ¬(∀ x y : Bool, (fun _ _ : Bool => True) x y → y = true) := by
-  refine ⟨fun x => ⟨x,rfl,rfl⟩,?_,fun _ => ⟨true,trivial,rfl⟩,
-    fun h => Bool.false_ne_true (h true false trivial)⟩
-  intro g k
-  obtain ⟨y,h,e⟩ := k false
-  obtain ⟨z,l,f⟩ := k true
-  exact Bool.false_ne_true ((h.trans e).trans (l.trans f).symm)
-
-/-- §§7.2.10–11. A shifted time (or the selected closest world) can
-replace the food's coordinate independently of the standard. -/
-theorem shifted (f : C → F) (g : C → G) (L : G → F → Prop)
-    {there here : C} (same : f there = f here)
-    (thenYes : L (g there) (f there)) (nowNo : ¬L (g here) (f here)) :
-    (∀ a, verdict f g L there a ↔ verdict f g L here a) ∧
-    verdict f g L there there ∧ ¬verdict f g L there here ∧
-    Retraction.Required (verdict f g L) True there here := by
-  have n : ¬ L (g here) (f there) := fun h => nowNo (same ▸ h)
-  exact ⟨fun a => iff_of_eq (congrArg (L (g a)) same),thenYes,n,trivial,n⟩
-
-/-- A live judge is forced only when the shifted circumstance itself must
-supply a liking. The assessor can instead bring a standard to that case. -/
+/-- §§7.2.10–11, pp. 164, 166, (23)–(24), (32). Read the subjects as sentient beings. The no-
+liker premise uses the assumption on p. 164. For the counterfactual in (32) the proof takes
+the relevant world as given and supplies a particular flavor that would meet our present
+standard there. -/
 theorem uninhabited (live likes : C → X → Prop)
     (needsLife : ∀ i x, likes i x → live i x) (f : C → F) (g : C → G)
     (L : G → F → Prop) {there here : C}
@@ -2352,83 +2980,95 @@ theorem uninhabited (live likes : C → X → Prop)
   ⟨fun ⟨x,h⟩ => none ⟨x,needsLife there x h⟩,
     show L (g here) (f there) from unchanged.symm ▸ nowYes⟩
 
-/-- §7.3.2. A set of hyperstates is recoverable from its compatibility
-profile *if* singleton probes are allowed. -/
-def compatible (p q : X → Prop) := ∃ x, p x ∧ q x
+def packUnless {H : Type} (arrived : W → Prop) (pack : H → Prop) (w : W) (h : H) :=
+  pack h ↔ ¬arrived w
 
-theorem recover (p q : X → Prop) :
-    (∀ r, compatible p r ↔ compatible q r) ↔ (∀ x, p x ↔ q x) := by
+/-- §7.3.2, pp. 170–171, n. 29. Gibbard represents complete states by pairs of a factual
+possibility and a hyperplan. The rule on p. 171 links the coordinates by “just in case.”
+Compatibility requires a common completion, constructed from the two witnesses in the reverse
+direction. -/
+theorem packing_unless_the_train_has_come :
+    ∀ (W H : Type) (arrived : W → Prop) (pack : H → Prop), (∀ (w : W) (h : H), (packUnless arrived
+      pack w h) → (¬arrived w → (pack h)) ∧ ((arrived w) → ¬pack h)) ∧ ¬(∃ (w : W) (h : H),
+      (packUnless arrived pack w h) ∧ ¬arrived w ∧ ¬pack h) ∧ ((∃ (w : W) (h : H), (packUnless
+      arrived pack w h) ∧ (pack h)) ↔ (∃ (w : W), ¬arrived w) ∧ (∃ (h : H), (pack h))) := by
+  intro W H arrived pack
+  refine ⟨fun w h link => ⟨link.mpr,fun here plan => link.mp plan here⟩,?_,?_⟩
+  · rintro ⟨w,h,link,notYet,notPacking⟩
+    exact notPacking (link.mpr notYet)
+  · constructor
+    · rintro ⟨w,h,link,packing⟩
+      exact ⟨⟨w,link.mp packing⟩,h,packing⟩
+    · rintro ⟨⟨w,notYet⟩,⟨h,packing⟩⟩
+      exact ⟨w,h,⟨fun _ => notYet,fun _ => packing⟩,packing⟩
+
+/-- §7.3.1, p. 168. The judgment about wine has a factual and a gustatory component. Holding
+taste fixed, a disagreement about the price of a bottle can matter only if the bottle is among
+the ones whose taste appeals to them. -/
+theorem a_bottle_both_cheap_and_tasty :
+    ∀ (B : Type) (tasty cheapFirst cheapSecond : B → Prop), (∀ (b : B), ¬((cheapFirst b) ∧ (tasty
+      b))) → ((∃ (b : B), (cheapSecond b) ∧ (tasty b)) ↔ (∃ (b : B), (tasty b) ∧ ¬cheapFirst b ∧
+      (cheapSecond b))) := by
+  intro B tasty cheapFirst cheapSecond none
   constructor
-  · intro h x
-    constructor
-    · intro a
-      obtain ⟨y,b,e⟩ := (h (fun z => z = x)).mp ⟨x,a,rfl⟩
-      exact e ▸ b
-    · intro b
-      obtain ⟨y,a,e⟩ := (h (fun z => z = x)).mpr ⟨x,b,rfl⟩
-      exact e ▸ a
-  · intro h r
-    exact ⟨fun ⟨x,a,b⟩ => ⟨x,(h x).mp a,b⟩,fun ⟨x,a,b⟩ => ⟨x,(h x).mpr a,b⟩⟩
+  · rintro ⟨b,cheap,yes⟩
+    exact ⟨b,yes,fun c => none b ⟨c,yes⟩,cheap⟩
+  · rintro ⟨b,yes,_,cheap⟩
+    exact ⟨b,cheap,yes⟩
 
-/-- Limiting probes to pure factual or pure taste claims loses correlations.
-The diagonals agree on compatibility with every such probe but are disjoint. -/
-def equalPair (z : Bool × Bool) := z.1 = z.2
-def unequalPair (z : Bool × Bool) := z.1 ≠ z.2
+/-- §7.3.4, p. 175 and n. 35. MacFarlane uses the two beliefs at different times to
+distinguish noncotenability from the conflict relevant to retraction. Here personal selects
+the original time as it selected the original standard in the taste case. The final conjunct
+applies the Retraction Rule to the corresponding assertion. -/
+theorem socrates_sitting_and_standing :
+    ∀ (T : Type) (sits stands : T → Prop) (first second : T), (∀ (t : T), (sits t) → ¬stands t) →
+      (sits first) → (stands second) → first ≠ second ∧ ¬(∃ (t : T), (sits t) ∧ (stands t)) ∧ (∀
+      (a : T), (personal sits first a) ∧ (personal stands second a)) ∧ ¬(Retraction.Required
+      ((personal sits)) True first second) := by
+  intro T sits stands first second incompatible sitting standing
+  exact ⟨fun e => incompatible second (e ▸ sitting) standing,fun ⟨t,s,h⟩ => incompatible t s h,fun _ => ⟨sitting,standing⟩,fun h => h.2 sitting⟩
 
-theorem pureTests :
-    ¬compatible equalPair unequalPair ∧
-    (∀ r : Bool → Prop, compatible equalPair (fun z => r z.1) ↔
-      compatible unequalPair (fun z => r z.1)) ∧
-    (∀ r : Bool → Prop, compatible equalPair (fun z => r z.2) ↔
-      compatible unequalPair (fun z => r z.2)) := by
-  have ne : ∀ b : Bool, b ≠ !b := by decide
-  exact ⟨fun ⟨_,h,k⟩ => k h,
-    fun _ => ⟨fun ⟨z,_,h⟩ => ⟨(z.1,!z.1),ne _,h⟩,
-      fun ⟨z,_,h⟩ => ⟨(z.1,z.1),rfl,h⟩⟩,
-    fun _ => ⟨fun ⟨z,_,h⟩ => ⟨(!z.2,z.2),Ne.symm (ne _),h⟩,
-      fun ⟨z,_,h⟩ => ⟨(z.2,z.2),rfl,h⟩⟩⟩
-
-/-- §7.3.4. Liking and not liking are incompatible at a point. Two opposite use-based verdicts can both succeed, while the
-later unfavorable standard triggers withdrawal of a standing affirmative verdict only under assessment-based evaluation. Alex’s case is treated separately. -/
-theorem disagreementGap (L : C → Prop) {u v : C} (y : L u) (n : ¬L v) :
-    ¬compatible L (fun a => ¬L a) ∧
-    (∀ a, personal L u a ∧ ¬personal L v a) ∧
-    Retraction.Required (assessed L) True u v ∧
-    ¬Retraction.Required (personal L) True u v := by
-  have h := sharedContent L y n
-  exact ⟨h.1,h.2.1,(standing L y n).2.2⟩
-
-/-- Chapter 8 introduction. Deduction preserves the alternatives condition
-if the relevant cases and the means of ruling them out stay fixed. Believing
-the consequence is supplied by taking the deductive step. -/
+/-- Ch. 8, pp. 176–178, Closure, cf. §8.3, pp. 188–189. Any relevant counterexample to q is
+also a counterexample to p. The argument uses the belief condition for q as given. The
+original Closure principle concerns being in a position to know without further empirical
+investigation. -/
 theorem closure {p q : W → Prop} {w : W} {b : Prop}
     {ruled relevant : W → Prop}
     (h : knows p w b ruled relevant) (imp : ∀ x, p x → q x) :
     knows q w True ruled relevant :=
   ⟨imp _ h.1,trivial,fun x r nq => h.2.2 x r (fun px => nq (imp x px))⟩
 
-/-- Four cases: genuine bills, spent, stolen, counterfeit. A, B and C add
-alternatives, while checking pockets changes the evidence, not the facts. -/
-inductive Pocket where | genuine | spent | stolen | counterfeit
+/-- A, B and C all include the actual possibility. Only the move from memory to
+    inspection changes the ability to rule out possibilities. -/
+inductive Pocket where | genuine | spent | oneLeft | noMoney | stolen | counterfeit
 open Pocket
-
 def money (w : Pocket) := w = genuine
-def beforeCheck (w : Pocket) := w = spent
-def afterCheck (w : Pocket) := beforeCheck w ∨ w = stolen
+def remembered (w : Pocket) := w = spent ∨ w = oneLeft ∨ w = noMoney
+def inspected (w : Pocket) := remembered w ∨ w = stolen
+def breakfastRange (w : Pocket) := w = genuine ∨ remembered w
+def theftRange (w : Pocket) := breakfastRange w ∨ w = stolen
+def billRange (w : Pocket) := theftRange w ∨ w = counterfeit
 
-theorem pockets :
-    knows money genuine True beforeCheck beforeCheck ∧
-    ¬knows (fun w => w ≠ stolen) genuine True beforeCheck afterCheck ∧
-    knows money genuine True afterCheck afterCheck ∧
-    ¬knows money genuine True afterCheck (fun _ => True) := by
-  have k : knows money genuine True afterCheck afterCheck :=
-    ⟨rfl,trivial,fun _ r _ => r⟩
-  have h := new_alternative (high := fun _ => True) k
-    ⟨counterfeit,trivial,(by intro e; cases e),(by rintro (e|e) <;> cases e)⟩
-  refine ⟨⟨rfl,trivial,fun _ r _ => r⟩,?_,k,h.2⟩
-  intro other
-  have e := other.2.2 stolen (.inr rfl) (fun n => n rfl)
-  cases e
+/-- Ch. 8, pp. 176–178, (1)–(2), cf. p. 188. The three original alternatives are spending it
+all, spending all but one dollar and having no money in the morning. Theft then counterfeiting
+enter the relevant range. The actual case is included throughout. The example grants the
+beliefs and distinguishes checking the pocket from raising a new possibility. -/
+theorem memory_theft_and_counterfeits :
+    (knows money genuine True remembered breakfastRange) ∧ ¬(knows (fun (w : Pocket) => w ≠
+      stolen) genuine True remembered theftRange) ∧ (knows money genuine True inspected
+      theftRange) ∧ ¬knows money genuine True inspected billRange := by
+  have a : knows money genuine True remembered breakfastRange :=
+    ⟨rfl,trivial,fun _ live no => live.resolve_left no⟩
+  have b : knows money genuine True inspected theftRange := by
+    refine ⟨rfl,trivial,?_⟩
+    rintro w (early|lost) no
+    · exact .inl (early.resolve_left no)
+    · exact .inr lost
+  have c := new_alternative (high := billRange) b
+    ⟨counterfeit,.inr rfl,(by intro e; cases e),(by rintro ((e|e|e)|e) <;> cases e)⟩
+  refine ⟨a,?_,b,c.2⟩
+  intro h
+  rcases h.2.2 stolen (.inr rfl) (fun n => n rfl) with e|e|e <;> cases e
 
 end PhilosophyLean.Assessment.TasteCases
 
@@ -2444,13 +3084,16 @@ variable {W C D : Type}
 /-! §§8.1–8.3. The report concerns a fixed subject. An alternative in W
 can be a world/time pair. A standard is a predicate on alternatives. -/
 
-/-- p. 179. A misleading suggestion can block an otherwise truthful
-assertion. Under the reflexive rule this gives no license for denial. -/
-theorem restraint (p : Claim C) (risk : C → Prop) (c : C)
-    (yes : p c c) (misleading : risk c) :
-    ¬(reflexivePermission p c ∧ ¬risk c) ∧
-    ¬reflexivePermission (fun u a => ¬p u a) c :=
-  ⟨fun k => k.2 misleading, fun k => k yes⟩
+/-- §8.1, p. 179. MacFarlane grants the dogmatist a possible reason to withhold an
+affirmation. The extra condition on affirmation models that concession for this occasion. A
+sincere denial still needs a separate account because the denial must meet its own truth
+condition. -/
+theorem misleading_an_audience_about_counterfeits :
+    ∀ (W : Type) (p : W → Prop) (actual fake : W) (r s : W → Prop) (belief mayAffirm mayDeny :
+      Prop), (knows p actual belief r s) → ¬p fake → ¬r fake → (mayAffirm → (r fake)) → (mayDeny →
+      ¬knows p actual belief r s) → ¬s fake ∧ ¬mayAffirm ∧ ¬mayDeny := by
+  intro W p actual fake exclude relevant belief affirm deny knowledge wrong openCase restraint truthful
+  exact ⟨fun live => openCase (knowledge.2.2 fake live wrong),fun h => openCase (restraint h),fun h => truthful h knowledge⟩
 
 /-- pp. 181–182 n. 5. Positive and negative verdicts under the proposed
 two-setting rule. Both can fail even in a completely bivalent model
@@ -2458,12 +3101,17 @@ at each setting. -/
 def positive (k : C → Prop) (lo hi : C) := k lo ∧ k hi
 def negative (k : C → Prop) (lo hi : C) := ¬k lo ∧ ¬k hi
 
-theorem splitDecision (k : C → Prop) {lo hi : C} (y : k lo) (n : ¬k hi) :
-    ¬positive k lo hi ∧ ¬negative k lo hi ∧
-    (∀ a, personal k lo a ∧ ¬personal k hi a) ∧
-    (¬∃ a, assessed k lo a ∧ ¬assessed k hi a) := by
-  have h := sharedContent k y n
-  exact ⟨fun p => n p.2,fun q => q.1 y,h.2.1,h.2.2.1⟩
+/-- §8.1, pp. 181–182, n. 5. The proposal concerns a single conversation whose participants
+cannot agree on its epistemic standard. MacFarlane asks why the speakers continue making their
+claims. Private judgments and responses to a recording months later pose a further problem. -/
+theorem split_standards_in_one_conversation :
+    ∀ (C : Type) (k : C → Prop) (first second : C) (mayAffirm mayDeny : Prop), (k first) → ¬k
+      second → (mayAffirm → (positive k first second)) → (mayDeny → (negative k first second)) →
+      ¬positive k first second ∧ ¬negative k first second ∧ ¬mayAffirm ∧ ¬mayDeny := by
+  intro C k first second affirm deny yes no pos neg
+  have a : ¬positive k first second := fun h => no h.2
+  have b : ¬negative k first second := fun h => h.1 yes
+  exact ⟨a,b,fun h => a (pos h),fun h => b (neg h)⟩
 
 /-- p. 183. Treat standard selection as the only difference for an
 ordinary complement, holding fixed the evidence of the person described.
@@ -2472,71 +3120,89 @@ def subjectRule (k : C → Prop) (subject : C) : Claim C := fun _ _ => k subject
 def useRule (k : C → Prop) (_subject : C) : Claim C := personal k
 def assessorRule (k : C → Prop) (_subject : C) : Claim C := assessed k
 
-theorem firstPerson (k : C → Prop) :
-    (∀ c, (subjectRule k c c c ↔ useRule k c c c) ∧
-          (useRule k c c c ↔ assessorRule k c c c)) ∧
-    ((∀ s u, subjectRule k s u u ↔ useRule k s u u) ↔
-      ∀ x y, k x ↔ k y) := by
-  exact ⟨fun _ => ⟨Iff.rfl,Iff.rfl⟩,Iff.rfl⟩
+/-- §§8.2–3, pp. 183, 188–189. The present-tense first-person case on p. 183 makes the
+subject’s situation coincide with the context of use. Self-assessment adds the coincidence on
+p. 188. The proof needs only agreement on the relevant alternatives for a fixed complement. -/
+theorem first_person_present_attributions :
+    ∀ (W C : Type) (p : W → Prop) (actual : W) (belief : Prop) (ruled : W → Prop) (rangeAt : C → W
+      → Prop) (subject useAt assessment : C), (∀ (v : W), (rangeAt subject v) ↔ (rangeAt useAt v))
+      → (∀ (v : W), (rangeAt useAt v) ↔ (rangeAt assessment v)) → ((knows p actual belief ruled
+      ((rangeAt subject))) ↔ (knows p actual belief ruled ((rangeAt useAt)))) ∧ ((knows p actual
+      belief ruled ((rangeAt useAt))) ↔ (knows p actual belief ruled ((rangeAt assessment)))) := by
+  intro W C p w b ruled ranges subject u a su ua
+  have transfer (x y : C) (eq : ∀ v, ranges x v ↔ ranges y v) :
+      knows p w b ruled (ranges x) ↔ knows p w b ruled (ranges y) :=
+    ⟨fun h => (stricter_standard (fun v => (eq v).mpr) h).2,fun h => (stricter_standard (fun v => (eq v).mp) h).2⟩
+  exact ⟨transfer subject u su,transfer u a ua⟩
 
-/-- The low range includes the actual possibility. The earlier pocket
-model represented only the counterpossibilities explicitly. -/
-def stakes (high : Bool) (x : Pocket) := x ≠ counterfeit ∨ high = true
-
-def fred (high : Bool) := knows money genuine True afterCheck (stakes high)
-
-theorem fredTable : fred false ∧ ¬fred true := by
-  have old := pockets.2.2
+/-- §8.2, p. 183. This uses the alternatives from the opening example, including the actual
+possibility. Fred has already ruled out pickpocketing. Counterfeiting is the one remaining
+false alternative his evidence does not exclude. -/
+theorem what_fred_can_rule_out :
+    ∀ (s : Pocket → Prop), ((knows money genuine True inspected s) ↔ ¬s counterfeit) := by
+  intro s
   constructor
-  · refine ⟨old.1.1,old.1.2.1,?_⟩
-    intro x relevant falseAt
+  · intro k fake
+    rcases k.2.2 counterfeit fake (by intro e; cases e) with (e|e|e)|e <;> cases e
+  · intro no
+    refine ⟨rfl,trivial,?_⟩
+    intro x relevant wrong
     cases x with
-    | genuine => exact (falseAt rfl).elim
-    | spent => exact old.1.2.2 _ (.inl rfl) falseAt
-    | stolen => exact old.1.2.2 _ (.inr rfl) falseAt
-    | counterfeit => exact (relevant.elim (fun n => n rfl) Bool.false_ne_true).elim
-  · intro k
-    exact old.2 (stricter_standard (low := fun _ => True) (fun _ _ => .inr rfl) k).2
+    | counterfeit => exact (no relevant).elim
+    | genuine => exact (wrong rfl).elim
+    | spent => exact .inl (.inl rfl)
+    | oneLeft => exact .inl (.inr (.inl rfl))
+    | noMoney => exact .inl (.inr (.inr rfl))
+    | stolen => exact .inr rfl
 
-/-- pp. 183–184. Swap the stakes but not the evidence.
-DeRose's accommodation is a third, independently chosen setting. -/
-theorem fredCrossings :
-    (subjectRule fred false true true ∧ ¬useRule fred false true true) ∧
-    (¬subjectRule fred true false false ∧ useRule fred true false false) ∧
-    (¬subjectRule fred true true true ∧ ¬useRule fred true true true) :=
-  ⟨⟨fredTable.1,fredTable.2⟩,⟨fredTable.2,fredTable.1⟩,⟨fredTable.2,fredTable.2⟩⟩
+/-- §8.2, pp. 183–184. Page 183 concerns the two dollars. Page 184 asks about having enough
+for an important payment to the IRS. DeRose observes that considering Fred’s predicament can
+make the same possibility relevant to the attributors. The proof makes this last condition
+explicit. -/
+theorem discussing_freds_tax_payment :
+    ∀ (W : Type) (ordinary concerned : Pocket → Prop) (enough ruled tax discussion : W → Prop)
+      (actual fake : W) (belief : Prop), ¬ordinary counterfeit → (concerned counterfeit) → ¬enough
+      fake → ¬ruled fake → (tax fake) → (discussion fake) → (knows money genuine True inspected
+      ordinary) ∧ ¬knows money genuine True inspected concerned ∧ ¬knows enough actual belief
+      ruled tax ∧ ¬knows enough actual belief ruled discussion := by
+  intro W ordinary concerned enough ruled tax discussion actual fake belief low high short no payment raises
+  have fails (r : W → Prop) (relevant : r fake) : ¬knows enough actual belief ruled r :=
+    fun k => no (k.2.2 fake relevant short)
+  exact ⟨(what_fred_can_rule_out ordinary).mpr low,fun h => (what_fred_can_rule_out concerned).mp h high,
+    fails tax payment,fails discussion raises⟩
 
-/-- pp. 184–186. The observer's test can replace the subject's test to
-handle the coffee shop case, but this replacement also reverses the
-judgment in the tax-payment case. -/
-theorem substitutionCost :
-    ¬∃ response : Bool → Bool → Prop,
-      (∀ s u, response s u ↔ subjectRule fred u u u) ∧
-      ¬response false true ∧ ¬response true false := by
-  rintro ⟨_,h,_,k⟩
-  exact k ((h true false).mpr fredTable.1)
+/-- §8.2, pp. 184–186, (3), (8). Stanley suggests taking the coffee-shop question (3) as if it
+concerned the subject in the attributor’s situation, as in (8). Schaffer applies this strategy
+to the payment case. Transferring Fred’s grounds to our practical circumstances would reverse
+the verdict used to support subject-sensitive invariantism. -/
+theorem in_the_attributors_situation :
+    ∀ (W : Type) (enough ruled speaker payer : W → Prop) (actual fake : W) (belief : Prop),
+      (enough actual) → belief → (∀ (v : W), (speaker v) → ¬enough v → (ruled v)) → (payer fake) →
+      ¬enough fake → ¬ruled fake → ¬speaker fake ∧ (knows enough actual belief ruled speaker) ∧
+      ¬knows enough actual belief ruled payer := by
+  intro W enough ruled speaker payer actual fake belief trueAt convinced meets relevant short no
+  exact ⟨fun h => no (meets fake h short),⟨trueAt,convinced,meets⟩,fun h => no (h.2.2 fake relevant short)⟩
 
-/-- p. 185, (4)–(7). Unlike changing whose evidence we inspect, a shift
-of practical situation alone suffices for SSI. This does not assert that
-a shift of time must leave all epistemic facts unchanged. -/
+/-- §8.2, pp. 184–185, (4)–(5). MacFarlane holds the belief and its grounds fixed while
+shifting the time in (4) and the subject's circumstances in (5). The reported awkwardness of
+these sentences supplies the linguistic evidence. -/
 theorem embedding (k : C → Prop) {lo hi : C} (y : k lo) (n : ¬k hi) :
     (∀ u a, subjectRule k lo u a ∧ ¬subjectRule k hi u a) ∧
     (∀ u a, useRule k lo u a ↔ useRule k hi u a) ∧
     (∀ u a, assessorRule k lo u a ↔ assessorRule k hi u a) :=
   ⟨fun _ _ => ⟨y,n⟩,fun _ _ => Iff.rfl,fun _ _ => Iff.rfl⟩
 
-/-- p. 188 n. 10. A point at one and a point at two may belong to
-the very same world. Ruling out the first need not rule out the world. -/
-theorem locationInTime :
-    ∃ excluded : Unit × Bool → Prop,
-      knows (fun x => x.2 = true) ((),true) True excluded (fun _ => True) ∧
-      ¬(∀ t, excluded ((),t)) ∧
-      ¬knows (fun x : Unit × Bool => x.2 = true) ((),true) True
-        (fun _ => False) (fun _ => True) := by
-  refine ⟨fun x => x.2 ≠ true,⟨rfl,trivial,fun _ _ h => h⟩,
-    fun h => h true rfl,?_⟩
-  intro k
-  exact k.2.2 ((),false) trivial Bool.false_ne_true
+/-- §8.3, p. 188, n. 10. An alternative is a world and time together. The witness rules out
+points at times other than two and keeps the two o’clock point of each world. The belief about
+the time is given. -/
+theorem one_and_two_in_the_same_world :
+    ∀ (W T : Type) (actual : W) (one two : T) (s : W × T → Prop), one ≠ two → (s ((actual , one)))
+      → (∀ (r : W × T → Prop), (knows (fun (x : W × T) => (Prod.snd x) = two) ((actual , two))
+      True r s) → (r ((actual , one)))) ∧ (∃ (r : W × T → Prop), (knows (fun (x : W × T) =>
+      (Prod.snd x) = two) ((actual , two)) True r s) ∧ (∀ (w : W), ¬(∀ (t : T), (r ((w , t)))))) := by
+  intro W T actual one two s different relevant
+  refine ⟨fun r k => k.2.2 (actual,one) relevant different,?_⟩
+  exact ⟨fun x => x.2 ≠ two,⟨rfl,trivial,fun _ _ h => h⟩,fun _ all => all two rfl⟩
 
 /-- pp. 188–189. The same standard is used to evaluate the complement
 at the actual point and at each candidate alternative. The ability to
@@ -2549,8 +3215,9 @@ def report (p : (W → Prop) → W → Prop) (bel : W → (W → Prop) → Prop)
     (exclude : W → W → Prop) (whereAt : C → W) (rangeAt : C → W → Prop) : Claim C :=
   fun u a => atIndex p bel exclude (whereAt u) (rangeAt a)
 
-/-- Reuse the all-assignment clause of ch. 7 for a closed knowledge
-attribution. The time is now packed into W and the separate slot is Unit. -/
+/-- §8.3, pp. 188–189, Relativist postsemantics. A point combines a world and a time. The same
+set of relevant alternatives enters the belief condition, the evaluation of the complement at
+the actual point and its evaluation at the alternatives. -/
 theorem closedReport (p : (W → Prop) → W → Prop) (bel : W → (W → Prop) → Prop)
     (exclude : W → W → Prop) (point : C → W) (rangeAt : C → W → Prop)
     (d : D) (u a : C) :
@@ -2559,18 +3226,18 @@ theorem closedReport (p : (W → Prop) → W → Prop) (bel : W → (W → Prop)
     report p bel exclude point rangeAt u a :=
   ⟨fun h => h d, fun h _ => h⟩
 
-/-- With p fixed under a chosen standard, deduction preserves the
-alternatives clause. This result permits standard-dependent complements,
-provided entailment holds at that standard. -/
+/-- §8.3, pp. 188–189, cf. Ch. 8, pp. 176–178, Closure. An alternative where q fails at s is
+one where p fails at s. The complement may evaluate differently at other standards, as when it
+contains another knowledge attribution. -/
 theorem indexedClosure (p q : (W → Prop) → W → Prop)
     (bel : W → (W → Prop) → Prop) (ex : W → W → Prop) (x : W) (s : W → Prop)
     (h : atIndex p bel ex x s) (step : ∀ y, p s y → q s y) :
     atIndex q (fun _ _ => True) ex x s :=
   closure h step
 
-/-- Keeping s fixed over a shift of time or world still leaves three
-potential sources of change: the fact, the belief, and the exclusions
-needed on false alternatives. Agreement elsewhere is unnecessary. -/
+/-- §8.3, pp. 188–189, Semantics for “knows”. The clause for knowledge depends on the facts,
+belief and ability to exclude alternatives at the world and time in question. Only exclusion
+of counterexamples within the selected range matters to this comparison. -/
 theorem fixedStandard (p : (W → Prop) → W → Prop)
     (bel : W → (W → Prop) → Prop) (ex : W → W → Prop) (x y : W) (s : W → Prop)
     (fact : p s x ↔ p s y) (belief : bel x s ↔ bel y s)
@@ -2581,21 +3248,24 @@ theorem fixedStandard (p : (W → Prop) → W → Prop)
     fun h => ⟨fact.mpr h.1,belief.mpr h.2.1,
        fun z r n => (ev z r n).mpr (h.2.2 z r n)⟩⟩
 
-/-- Counterexample to reading rigidity of s as rigidity of knowledge.
-The pocket check changes evidence while holding s constant. -/
-theorem evidenceShift :
-    ¬knows money genuine True beforeCheck afterCheck ∧
-      knows money genuine True afterCheck afterCheck := by
-  refine ⟨?_,pockets.2.2.1⟩
-  intro h
-  apply pockets.2.1
-  apply closure h
-  rintro _ rfl e
-  cases e
+/-- Ch. 8, pp. 177–178, context B, cf. §8.3, p. 189. In context B the speaker answers a
+challenge by looking in the pocket. The range stays fixed while the grounds change. For the
+negative result the proof uses the implication from having the two dollars to the money’s not
+having been stolen. -/
+theorem looking_in_ones_pocket :
+    ¬knows money genuine True remembered theftRange ∧ (knows money genuine True inspected
+      theftRange) ∧ (theftRange stolen) ∧ ¬remembered stolen ∧ (inspected stolen) := by
+  refine ⟨?_,memory_theft_and_counterfeits.2.2.1,.inr rfl,?_,.inr rfl⟩
+  · intro h
+    apply memory_theft_and_counterfeits.2.1
+    apply closure h
+    rintro _ rfl e
+    cases e
+  · rintro (e|e|e) <;> cases e
 
-/-- Exact converse to the earlier sufficient test new_alternative.
-For a fixed complement, belief and evidence, even incomparable standards
-admit this characterization. -/
+/-- §8.3, pp. 188–189, Semantics for “knows”. The actual point, truth conditions, belief and
+powers of exclusion stay fixed. For necessity, failure of the universal exclusion condition
+gives a counterexample by classical reasoning. -/
 theorem exactLoss {p : W → Prop} {actual : W} {b : Prop}
     {ruled old later : W → Prop} (k : knows p actual b ruled old) :
     ¬knows p actual b ruled later ↔
@@ -2612,53 +3282,47 @@ theorem exactLoss {p : W → Prop} {actual : W} {b : Prop}
   · rintro ⟨z,r,_,n,e⟩
     exact (new_alternative (high := later) k ⟨z,r,n,e⟩).2
 
-/-- An extra relevant possibility can leave the result unchanged when
-already ruled out. A strict enlargement alone is not the test. -/
-theorem harmlessAddition :
-    (∃ z, afterCheck z ∧ ¬beforeCheck z) ∧
-    knows money genuine True afterCheck beforeCheck ∧
-    knows money genuine True afterCheck afterCheck := by
-  have k := pockets.2.2.1
-  exact ⟨⟨stolen,.inr rfl,by intro e; cases e⟩,
-    (stricter_standard (low := beforeCheck) (fun _ z => .inl z) k).2,k⟩
+/-- Ch. 8, pp. 177–178, contexts A and B, §8.3, pp. 188–189. This comparison holds the post-
+inspection evidence fixed. Moving from A to B adds an alternative, but the speaker already has
+the means to rule it out. -/
+theorem ruling_out_the_newly_relevant_possibility :
+    (theftRange stolen) ∧ ¬breakfastRange stolen ∧ (knows money genuine True inspected
+      breakfastRange) ∧ (knows money genuine True inspected theftRange) := by
+  have k := memory_theft_and_counterfeits.2.2.1
+  refine ⟨.inr rfl,?_,(stricter_standard (low := breakfastRange) (fun _ h => .inl h) k).2,k⟩
+  rintro (e|e|e|e) <;> cases e
 
-/-- p. 189. With an embedded denial of knowledge the old monotonicity
-argument no longer applies. A second person is stipulated to believe that
-Fred does not know. The high standard makes Fred's ignorance true at
-every relevant point. This is not a principle of introspection. -/
-def ignorant (s : Pocket → Prop) (x : Pocket) :=
-  ¬atIndex (fun _ => money) (fun _ _ => True) (fun _ => afterCheck) x s
+/-- §§8.3, 8.5, pp. 188–189, 194–196. The complement of each higher-order attribution
+evaluates John’s knowledge at the same standard that the outer clause uses. John’s two belief
+predicates are separate. Only factivity is used in the inference. -/
+theorem factivity_of_nested_knowledge :
+    ∀ (W : Type) (p : (W → Prop) → W → Prop) (johnBelieves johnBelievesHeKnows hannahBelieves : W
+      → (W → Prop) → Prop) (johnExcludes hannahExcludes : W → W → Prop) (actual : W) (s : W →
+      Prop), ((atIndex (fun (t : W → Prop) (v : W) => (atIndex p johnBelieves johnExcludes v t))
+      johnBelievesHeKnows johnExcludes actual s) → (p s actual)) ∧ ¬((atIndex (fun (t : W → Prop)
+      (v : W) => (atIndex p johnBelieves johnExcludes v t)) johnBelievesHeKnows johnExcludes
+      actual s) ∧ (atIndex (fun (t : W → Prop) (v : W) => ¬atIndex p johnBelieves johnExcludes v
+      t) hannahBelieves hannahExcludes actual s)) := by
+  intro W p johnBelieves johnBelievesHeKnows hannahBelieves johnExcludes hannahExcludes actual s
+  exact ⟨fun h => h.1.1,fun h => h.2.1 h.1.1⟩
 
-theorem nestedReversal :
-    (∀ z, stakes false z → stakes true z) ∧
-    (∃ z, stakes true z ∧ ¬stakes false z) ∧
-    ¬atIndex ignorant (fun _ _ => True) (fun _ _ => False) genuine (stakes false) ∧
-    atIndex ignorant (fun _ _ => True) (fun _ _ => False) genuine (stakes true) := by
-  have all : ∀ x, ignorant (stakes true) x := by
-    intro x h
-    have eq : x = genuine := h.1
-    cases eq
-    exact fredTable.2 h
-  exact ⟨fun _ _ => .inr rfl,
-    ⟨counterfeit,.inr rfl,fun h => h.elim (fun e => e rfl) Bool.false_ne_true⟩,
-    fun k => k.1 fredTable.1,all _,trivial,fun z _ n => (n (all z)).elim⟩
+/-- §8.4.1, pp. 190–192, (10)–(12), n. 12. In (10)–(12) the content concerns Sam’s position
+yesterday. The two rules select relevant alternatives differently for that original act. A
+fresh monadic truth ascription uses today’s circumstances on both accounts. -/
+theorem sams_assertion_and_its_present_content :
+    ∀ (C : Type) (k : C → Prop) (yesterday today : C), (k yesterday) → ¬k today → ¬(monadicTrue
+      ((personal k)) today today) ∧ ¬(monadicTrue ((assessed k)) today today) ∧ (∀ (a : C),
+      (personal k yesterday a) ∧ ¬personal k today a) ∧ ¬(∃ (a : C), (assessed k yesterday a) ∧
+      ¬assessed k today a) ∧ ¬(Retraction.Required ((personal k)) True yesterday today) ∧
+      (Retraction.Required ((assessed k)) True yesterday today) := by
+  intro C k yesterday today yes no
+  have opposite := (divergent_accuracy k yes no).1
+  have rules := Retraction.diagonal_agreement_off_diagonal_retraction k yes no
+  exact ⟨no,no,fun _ => ⟨yes,no⟩,fun ⟨a,h⟩ => opposite a h,rules.2.2.2,rules.2.2.1⟩
 
-/-- §§8.1–8.3. A low-standard assertion and a later high-standard denial
-may both meet the reflexive norm. The new standard forces withdrawal
-of a still standing original, unlike its use-based projection. -/
-theorem fredRetraction :
-    (∀ c, reflexivePermission (reflexiveProjection (assessed fred)) c ↔
-          reflexivePermission (assessed fred) c) ∧
-    (¬positive fred false true ∧ ¬negative fred false true) ∧
-    (¬∃ a, assessed fred false a ∧ ¬assessed fred true a) ∧
-    Retraction.Required (assessed fred) True false true ∧
-    ¬Retraction.Required (reflexiveProjection (assessed fred)) True false true := by
-  have split := splitDecision fred fredTable.1 fredTable.2
-  have k := standing fred fredTable.1 fredTable.2
-  exact ⟨(reflexiveRuleCannotDistinguish _).1,⟨split.1,split.2.1⟩,split.2.2.2,k.2.2⟩
-
-/-- p. 190. Replacing assessment with use in the initialization of s
-produces the projection, for arbitrary fixed contents. -/
+/-- §§8.3, 8.4.1, pp. 189–190, cf. §5.3, p. 104. A single knowledge relation can have an
+extension varying with relevant alternatives. The nonindexical contextualist takes the
+alternatives from use, as in the projection T* of ch. 5. -/
 theorem useProjection (p : (W → Prop) → W → Prop) (bel : W → (W → Prop) → Prop)
     (ex : W → W → Prop) (point : C → W) (rangeAt : C → W → Prop) :
     (∀ u a, reflexiveProjection (report p bel ex point rangeAt) u a ↔
@@ -2666,49 +3330,33 @@ theorem useProjection (p : (W → Prop) → W → Prop) (bel : W → (W → Prop
     fixedExtension (reflexiveProjection (report p bel ex point rangeAt)) :=
   ⟨fun _ _ => Iff.rfl,fun _ _ => Iff.rfl⟩
 
-/-- A supplementary identification test. We vary the proposition in
-separate trials with its belief requirement supplied. An alternative
-that is already excluded, or is the actual point, is invisible to
-this entire family of knowledge-ascription tests. -/
-def residual (actual : W) (excluded s : W → Prop) (z : W) :=
-  s z ∧ ¬excluded z ∧ z ≠ actual
+/-- §8.1, pp. 179–181 and n. 4. The contract and banknote exchanges are presented as
+unnatural, in contrast to the clarification of “tall.” Inability to clarify is a conditional
+premise in this reconstruction. MacFarlane considers semantic blindness and the explanatory
+burden it would bring. -/
+theorem explaining_ones_own_knowledge_claim :
+    ∀ (U : Type) (depends aware canClarify : U → Prop) (claim : U), (∀ (u : U), (aware u) →
+      (depends u) → (canClarify u)) → ¬canClarify claim → ((depends claim) → ¬aware claim) ∧
+      ((aware claim) → ¬depends claim) ∧ ¬((depends claim) ∧ (aware claim)) := by
+  intro U depends aware canClarify claim expected fails
+  have clash : depends claim → aware claim → False := fun d a => fails (expected claim a d)
+  exact ⟨clash,fun a d => clash d a,fun h => clash h.1 h.2⟩
 
-theorem probe (actual z : W) (excluded s : W → Prop) (different : z ≠ actual) :
-    ¬knows (fun x => x ≠ z) actual True excluded s ↔ residual actual excluded s z := by
-  have base : knows (fun x => x ≠ z) actual True excluded (fun _ => False) :=
-    ⟨Ne.symm different,trivial,fun _ h => h.elim⟩
-  rw [exactLoss base]
-  constructor
-  · rintro ⟨x,r,_,n,e⟩
-    have eq : x = z := Classical.byContradiction n
-    cases eq
-    exact ⟨r,e,different⟩
-  · exact fun h => ⟨z,h.1,fun k => k,fun k => k rfl,h.2.1⟩
+/-- §8.1, p. 181. The restricted predicate records the comparison class fixed in each original
+use. MacFarlane contrasts the natural response to these height judgments with the challenge to
+the earlier claim to know one has two dollars. -/
+theorem chiara_and_the_two_comparison_classes :
+    ∀ (C K : Type) (comparison : C → K) (tall : K → Prop) (joe sarah : C), (tall ((comparison
+      joe))) → ¬(tall ((comparison sarah))) → (comparison joe) ≠ (comparison sarah) ∧ (∀ (a : C),
+      (personal (fun (c : C) => (tall ((comparison c)))) joe a) ∧ ¬(personal (fun (c : C) => (tall
+      ((comparison c)))) sarah a)) ∧ ¬(Retraction.Required ((personal (fun (c : C) => (tall
+      ((comparison c)))))) True joe sarah) := by
+  intro C K comparison tall joe sarah yes no
+  exact ⟨fun e => no (e ▸ yes),fun _ => ⟨yes,no⟩,fun h => h.2 yes⟩
 
-theorem recoverRange (actual : W) (excluded s t : W → Prop) :
-    (∀ p, knows p actual True excluded s ↔ knows p actual True excluded t) ↔
-    ∀ z, residual actual excluded s z ↔ residual actual excluded t z := by
-  constructor
-  · intro h z
-    by_cases e : z = actual
-    · exact ⟨fun k => (k.2.2 e).elim,fun k => (k.2.2 e).elim⟩
-    · exact (probe actual z excluded s e).symm.trans
-        ((not_congr (h (fun x => x ≠ z))).trans (probe actual z excluded t e))
-  · intro h p
-    constructor
-    · intro k
-      apply Classical.byContradiction
-      intro loss
-      obtain ⟨z,r,n,f,u⟩ := (exactLoss k).mp loss
-      exact n ((h z).mpr ⟨r,u,fun e => f (e.symm ▸ k.1)⟩).1
-    · intro k
-      apply Classical.byContradiction
-      intro loss
-      obtain ⟨z,r,n,f,u⟩ := (exactLoss k).mp loss
-      exact n ((h z).mp ⟨r,u,fun e => f (e.symm ▸ k.1)⟩).1
-
-/-- General form of loss. If the complement itself shifts, some
-previously relevant unexcluded point can newly falsify it. -/
+/-- §§8.3, 8.5, pp. 188–189, 194–196. Here the complement and belief can depend on the
+standard. Even a point previously included can become a counterexample. The point of
+attribution and the subject's exclusion powers remain fixed. -/
 theorem indexedLoss (p : (W → Prop) → W → Prop) (bel : W → (W → Prop) → Prop)
     (ex : W → W → Prop) (x : W) (s t : W → Prop)
     (k : atIndex p bel ex x s) :

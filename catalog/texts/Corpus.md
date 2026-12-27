@@ -579,108 +579,137 @@ Each risks life to demonstrate independence from it. Death would leave the negat
 
 ## C16
 
-**When one return entails all three**
+**The standpoint first adopted and finally attained**
 
-Hegel · Encyclopedia of the Philosophical Sciences · [§§574–577, the three middle terms](<https://hegel.idealismedition.com/text.html?work=gw-20>)
+Hegel · Encyclopedia of the Philosophical Sciences · [§§17, 574, GW 20, 59, 569](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
 [逐条核读](../../corpus/notes/entries/05-Enz.md#1097) · [本章](../../corpus/systems/Hegel.md)
 
-In §575 nature mediates between the logical and spirit. In §576 spirit presupposes nature and joins it with the logical. In §577 the idea of philosophy has self-knowing reason as its middle term. Identifying this third middle with the first starting position makes a cyclic model possible.
+Section 17 requires the standpoint that first appears immediate to become the final result within science. Section 574 describes the logical as the universality confirmed in concrete content as its actuality. Reading this as the fulfilment of §17 gives the second premise.
 
 [Further reading and proofs](../../corpus/READINGS.md#c16)
 
 **Formal logic**
 
 ```text
-∀(A, B, C : 𝒰) (f : A → B) (g : B → C) (h : C → A) . ThreeInferences(f, g, h) ↔
-Returns(f, g, h) ∧ Onto(f) ∧ Onto(g)
+∀(P, C : 𝒰) (opening, immediateAtFirst, lastResult : P → Prop) (confirmedIn : P → C
+→ Prop) . (∀(p : P) . opening(p) ⟶ immediateAtFirst(p) ∧ lastResult(p)) ⟶ (∀(p : P)
+. opening(p) ⟶ lastResult(p) ⟶ (∃(c : C) . confirmedIn(p, c))) ⟶ ∀(p : P) .
+opening(p) ⟶ (∃(c : C) . immediateAtFirst(p) ∧ lastResult(p) ∧ confirmedIn(p, c))
 ```
 
 **Back-translation**
 
-在三个依次相接的映射里，从任一处出发都逐项回到起点，等价于从第一处出发能逐项返回且前两个映射各自覆盖其目标域。
+若哲学开头所取的立场起初显为直接的，且在科学中成为最后的结果，又若作为结果的这一立场的普遍性已在具体内容中得到证实，那么就开头的同一立场，便能指出它起初显出的直接性、它作为结果的地位和证实其普遍性的内容。
 
 **Scope of the reconstruction**
 
-§189 说各环节都取得中项的位置。式中还把三次中介处理成同一组单值映射的轮换，要求从每处出发都能逐项复原。§79 所列的知性、辩证和思辨则是每个逻辑实在者自身的环节。
+第 17 节所说的立场是思维以自身为对象。这里把第 574 节所说逻辑的东西读成这一要求的实现。起初直接和终点得到证实各有其时。
 
-[Lean 4 · circleCriterion](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1251)
+[Lean 4 · theStandpointRecoveredInScience](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1571)
 
 ```lean
-∀ {A B C : Type} (f : A → B) (g : B → C) (h : C → A),
-  PhilosophyLean.HegelEncyclopedia.ThreeInferences f g h ↔
-    PhilosophyLean.HegelEncyclopedia.Returns f g h ∧
-      PhilosophyLean.HegelEncyclopedia.Onto f ∧ PhilosophyLean.HegelEncyclopedia.Onto g
+∀ (P C : Type) (opening immediateAtFirst lastResult : P → Prop) (confirmedIn : P → C → Prop),
+  (∀ (p : P), opening p → immediateAtFirst p ∧ lastResult p) →
+    (∀ (p : P), opening p → lastResult p → ∃ c, confirmedIn p c) →
+      ∀ (p : P), opening p → ∃ c, immediateAtFirst p ∧ lastResult p ∧ confirmedIn p c
 ```
 
 ## C17
 
-**A complete circuit can miss a determination of Nature**
+**The circle of mutually presupposing mediations**
 
-Hegel · Encyclopedia of the Philosophical Sciences · [§§15, 189, 574–577, testing the circle](<https://hegel.idealismedition.com/text.html?work=gw-20>)
+Hegel · Encyclopedia of the Philosophical Sciences · [§§183, 185–189, GW 20, 193–198](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
 [逐条核读](../../corpus/notes/entries/05-Enz.md#1098) · [本章](../../corpus/systems/Hegel.md)
 
-In §15 each part forms a whole and breaks through the limits of its own element. Section 189 gives each moment the position of the middle. The finite example tests how little a return to the first position alone guarantees about the others.
+In §189 each premise of the first figure receives its mediation in one of the other two. They in turn presuppose the other figures. Following the mediation of both premises, starting with any one figure, brings all three into consideration.
 
 [Further reading and proofs](../../corpus/READINGS.md#c17)
 
 **Formal logic**
 
 ```text
-∃(f : 𝟙 → 𝔹) (g : 𝔹 → 𝟙) (h : 𝟙 → 𝟙) . Returns(f, g, h) ∧ ¬ThreeInferences(f, g, h)
+∀(included : MediatingFigure → Prop) . (∃(f : MediatingFigure) . included(f)) ⟶ (∀(f
+: MediatingFigure) . included(f) ⟶ (∃(g, h : MediatingFigure) . included(g) ∧
+included(h) ∧ mediatedLink(g) = firstPremise(f) ∧ mediatedLink(h) =
+secondPremise(f))) ⟶ ∀(j : MediatingFigure) . included(j)
 ```
 
 **Back-translation**
 
-有从单元素域到二元域再经两个单元素域返回的映射。从第一处出发能逐项返回，却不能从三处都这样返回。
+在原书列出的三格中，若已取入至少一格，且每取入一格，也取入中介其两个前提的格，那么三格都在其中。
 
 **Scope of the reconstruction**
 
-只有三个位置，第一处和第三处各一个元素，第二处有两个。证明让第一步总取假，从第二处的真出发就无法回到真。从第一位置都能逐项返回，因此还不足以推出从另外两处也能逐项返回。
+各前提按所联的两项来记。第 189 节说中介的完成还只是在自身中，表现为相互预设的中介所成的圆圈。这里追踪各格的依存关系。
 
-[Lean 4 · oneReturnIsInsufficient](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1262)
+[Lean 4 · theCircleOfMediations](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1584)
 
 ```lean
-∃ f g h, PhilosophyLean.HegelEncyclopedia.Returns f g h ∧ ¬PhilosophyLean.HegelEncyclopedia.ThreeInferences f g h
+∀ (included : PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.MediatingFigure → Prop),
+  (∃ f, included f) →
+    (∀ (f : PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.MediatingFigure),
+        included f →
+          ∃ g h,
+            included g ∧
+              included h ∧
+                PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.mediatedLink g =
+                    PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.firstPremise f ∧
+                  PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.mediatedLink h =
+                    PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.secondPremise f) →
+      ∀ (j : PhilosophyLean.HegelEncyclopedia.ThroughTheSystem.MediatingFigure), included j
 ```
 
 ## C18
 
-**What pointwise return requires of each transition**
+**Nature and spirit across the three syllogisms**
 
-Hegel · Encyclopedia of the Philosophical Sciences · [§§15, 574–577, conditions on the content of the system](<https://hegel.idealismedition.com/text.html?work=gw-20>)
+Hegel · Encyclopedia of the Philosophical Sciences · [§§575–577, GW 20, 569–571](<https://hegel.idealismedition.com/text.html?work=gw-20>)
 
 [逐条核读](../../corpus/notes/entries/05-Enz.md#1099) · [本章](../../corpus/systems/Hegel.md)
 
-In §577 self-knowing reason divides itself into spirit and nature. Hegel describes the two preceding presentations as its manifestations. Our test examines the cost of requiring a return that preserves every individual starting point in every presentation.
+The first two appearances are the very ones to which §577 refers back. The third middle is self-knowing reason. The final premise spells out what the third syllogism says about spirit, nature and the two appearances.
 
 [Further reading and proofs](../../corpus/READINGS.md#c18)
 
 **Formal logic**
 
 ```text
-∀(A, B, C : 𝒰) (f : A → B) (g : B → C) (h : C → A) . ThreeInferences(f, g, h) ⟶
-(Onto(f) ∧ (∀(x, y : A) . f(x) = f(y) ⟶ x = y)) ∧ (Onto(g) ∧ (∀(x, y : B) . g(x) =
-g(y) ⟶ x = y)) ∧ Onto(h) ∧ (∀(x, y : C) . h(x) = h(y) ⟶ x = y)
+∀(S, T : 𝒰) (middle, presupposed, universalEnd, manifestation : S → T → Prop) (one,
+two, three : S) (nature, spirit, reason : T) . middle(one, nature) ⟶ middle(two,
+spirit) ⟶ presupposed(two, nature) ⟶ middle(three, reason) ⟶ (∀(r : T) .
+middle(three, r) ⟶ presupposed(three, spirit) ∧ universalEnd(three, nature) ∧
+manifestation(one, r) ∧ manifestation(two, r)) ⟶ (∃(n, s, r : T) . middle(one, n) ∧
+presupposed(two, n) ∧ universalEnd(three, n) ∧ middle(two, s) ∧ presupposed(three,
+s) ∧ middle(three, r) ∧ manifestation(one, r) ∧ manifestation(two, r))
 ```
 
 **Back-translation**
 
-三个位置各自都能沿同一回路逐项返回时，每一步都覆盖目标域，而且不会合并两个不同的起点。
+自然在第一次推论中居中。精神在第二次居中并以自然为前提。若第三次以自知的理性为中项，并按第 577 节规定精神、自然与前两种显现的位置，就能沿三次推论指认出同一自然先居中、继为前提、终为普遍端项，同一精神先居中而后为前提。前两种显现又都是这同一理性的显现。
 
 **Scope of the reconstruction**
 
-三步都得是双射，才能满足式中逐项返回的前提。附证改用三项关系，允许同一规定有多种自然呈现，便有单值函数无法涵盖的中介。原文未为三个域规定这样的基数关系。
+one、two、three 指原文的三次推论。前两次也就是末节回指的两种显现。每个称谓的所指沿用到下一次推论。末项所用的是第 577 节的自知理性。
 
-[Lean 4 · allLegsFaithful](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1270)
+[Lean 4 · natureAndSpiritInTheThreeSyllogisms](../../corpus/PhilosophyLean/HegelLogicSystem.lean#L1603)
 
 ```lean
-∀ {A B C : Type} {f : A → B} {g : B → C} {h : C → A},
-  PhilosophyLean.HegelEncyclopedia.ThreeInferences f g h →
-    (PhilosophyLean.HegelEncyclopedia.Onto f ∧ ∀ (x y : A), f x = f y → x = y) ∧
-      (PhilosophyLean.HegelEncyclopedia.Onto g ∧ ∀ (x y : B), g x = g y → x = y) ∧
-        PhilosophyLean.HegelEncyclopedia.Onto h ∧ ∀ (x y : C), h x = h y → x = y
+∀ (S T : Type) (middle presupposed universalEnd manifestation : S → T → Prop) (one two three : S)
+  (nature spirit reason : T),
+  middle one nature →
+    middle two spirit →
+      presupposed two nature →
+        middle three reason →
+          (∀ (r : T),
+              middle three r →
+                presupposed three spirit ∧ universalEnd three nature ∧ manifestation one r ∧ manifestation two r) →
+            ∃ n s r,
+              middle one n ∧
+                presupposed two n ∧
+                  universalEnd three n ∧
+                    middle two s ∧ presupposed three s ∧ middle three r ∧ manifestation one r ∧ manifestation two r
 ```
 
 ## C19
@@ -1636,7 +1665,7 @@ tracksAssertion(p, likes) ⟶ tracksRetraction(p, likes) ⟶ ¬fixedExtension(p)
 
 当场为真当且仅当喜欢。若当场真而重评时不喜欢，模型要求原句在该次重评中为假。只消一次使用在两处得到不同结果，就能否定所有使用都不随评估而变。式中没有为语境指定时间次序。§5.4 第 108 页另谈尚未撤回的断言及撤回解除的承诺，这些规范后果不在真值函数里。
 
-[Lean 4 · extension_obstruction](../../corpus/PhilosophyLean/Assessment.lean#L29)
+[Lean 4 · extension_obstruction](../../corpus/PhilosophyLean/Assessment.lean#L31)
 
 ```lean
 ∀ {C : Type} (likes : C → Prop) {y n : C},
@@ -1678,7 +1707,7 @@ likes(u)) ∧ (∀(u, v, a : C) . ¬(assessed(likes, u, a) ∧ ¬assessed(likes,
 
 亲尝与否未单独列入公式，解释时须选定合适的语境。常值、依使用处的喜好赋值、依评估处的喜好赋值是三种具体方案。末两项只检验当场为真能否推出喜欢，以及一次评估能否给两次使用相反的真值。实际发言怎样表达态度或双方怎样发生分歧，仍须另作说明。
 
-[Lean 4 · taste_comparison](../../corpus/PhilosophyLean/Assessment.lean#L39)
+[Lean 4 · taste_comparison](../../corpus/PhilosophyLean/Assessment.lean#L43)
 
 ```lean
 ∀ {C : Type} (likes : C → Prop) {y n : C},
@@ -1721,7 +1750,7 @@ u)
 
 其余原子在两套解释中共用同一赋值。归纳只走过否定和合取，原文还关心量词、条件句和态度报告。重评早先一次断言时，使用与评估也可以分处两个语境。
 
-[Lean 4 · diagonal_fragment](../../corpus/PhilosophyLean/Assessment.lean#L66)
+[Lean 4 · diagonal_fragment](../../corpus/PhilosophyLean/Assessment.lean#L72)
 
 ```lean
 ∀ {C : Type} (likes : C → Prop) (rest : Nat → PhilosophyLean.Assessment.Claim C) (q : PhilosophyLean.Assessment.TasteForm)

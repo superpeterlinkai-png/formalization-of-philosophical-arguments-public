@@ -10,9 +10,13 @@
 
 在[第 452 段](notes/entries/04-PhG.md#0882)里，黑格尔先说亲属从毁坏中夺回死者，随即用 *oder besser* 改说，因毁坏不可免，亲属自己接手毁坏这件事。若只把开头半句译成阻止毁坏，公式和回译可以完全吻合，仍会错过这次改口。第 0882 项取改说后的句子，保留安葬使有意识的活动参与自然终结这一步。
 
+[《哲学科学全书》](notes/entries/05-Enz.md)的 [C16–C18](READINGS.md#c16) 旧式要求三个单值函数轮流作用，从任一处出发都逐项复原。这样的条件确实推出三者为双射。第 17 节说的是思维起初所取的立场应当成为科学的最后结果，第 574 节则说逻辑的普遍性已经在具体内容中得到证实。第 189 节中，第一格的两个前提分别在第三格和第二格中得到中介。第 577 节回指前两次推论，称它们为自知理性的两种显现。新证明分别追踪同一立场、同一对规定和这两次回指。旧题本所判的相符仍指原来的函数式。
+
 [《法哲学原理》](notes/entries/06-GPR.md)依原书次序列 249 组，含 288 条编号命题。第 [1362 条](notes/entries/06-GPR.md#1362)的旧题把一单位劳动报酬当作一单位增产，又预设一个直接给付的上限。核读初印本第 232–233 页时撤去这两个条件，重写了第 245 节所列的两种办法和各自后果。第 [1363 条](notes/entries/06-GPR.md#1363)把第 246 节的「寻找」保留为行动，结论不含找到消费者的断言。论文 C20 和 C21 与这两项共用证明。评阅表按当时展示的旧式计分。
 
 [布兰顿的第 3771 条](notes/entries/13-Brandom.md#3771)把第 61 页的两段推论分开。原文明确排除塞拉斯持有其中一个前提。Lean 所验证的仍然包括给定该前提能推出什么。要辨明谁主张这一点，还须看引文前后的转述和评议。[第 3944 条](notes/entries/13-Brandom.md#3944)保留布兰顿自己的解释所限的单称用法。两条都在[修订表](REVISIONS.md)中。
+
+[麦克法兰第 3708 条](notes/entries/12-MacFarlane.md#3708)所据的印本第 265 页在 FAK 的真值条件中写 *some*，紧接的雨例用 *every*。若现有信息既容许下雨又容许天晴，前一种读法真，后一种假。第 266 页注 20 的推导再用 *some*，同页例 34、35 的等值说明也支持存在读法。两种量化各自导致的结果可在证明中核对，选择的根据在书页上。
 
 [609 条的后续判读](FOLLOWUP_REVIEW.md)包括 547 条改过的题面和 62 条首次参加成对评阅的题面。600 条两次均判回译与公式相符，9 条出现差异或疑点。下文各项比例的分母是相应版本的题目。它们只计中文与公式的合读结果，不能据此给原典解释计算正确率。
 
@@ -89,7 +93,7 @@ From `corpus/`, run `python3 -B tools/repeated_review.py --packets /tmp/paired` 
 
 Run `make check` at the repository root with Lean 4.8.0. From `corpus/`, use `python3 -B tools/numbered_review.py --packets /tmp/numbered` to reconstruct the 25 numbered packets. Use [reader_review.py](tools/reader_review.py) for the 548 readings in the essays and [review_rounds.py](tools/review_rounds.py) for the 85-item sample with the same flag. These scripts verify the original packet digests. The [review script](tools/semantic_review.py) recounts the fixed judgments and checks the current wording against the logged revisions. It never assigns semantic scores to new prose. To reconstruct a presentation, follow the reviewer's order in the JSON file. Use the baseline text and apply the specified replacement only for the named group.
 
-The [notation reader](tools/logic_check.py) translates the 4,391 base formulas with the [23 editorial corrections](../catalog/annotations.json). For each translated proposition Lean checks the current theorem as a proof of that type. The inventory supplies namespace information. The archived signature is checked separately. Eight well-typed alterations test sensitivity to changed conditions, direction and scope. Type agreement cannot tell whether a premise captures an author's argument.
+The [notation reader](tools/logic_check.py) translates the 4,391 base formulas with the [21 editorial corrections](../catalog/annotations.json). For each translated proposition Lean checks the current theorem as a proof of that type. The inventory supplies namespace information. The archived signature is checked separately. Eight well-typed alterations test sensitivity to changed conditions, direction and scope. Type agreement cannot tell whether a premise captures an author's argument.
 
 The [Kant reader](../studies/kant/correspondence/check_formulas.py) decodes the symbolic column of the 21 targets. Nineteen comparisons use definitional equality. Q14 and Q16 require both implications because the printed antecedent joins conditions which Lean takes as successive arguments. The [proof routes](../studies/kant/correspondence/Index.md) show where the premises enter. Q07 has two routes. The Third Analogy has a separate entry outside the 21.
 
