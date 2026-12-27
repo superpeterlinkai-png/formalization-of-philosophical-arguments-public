@@ -2116,10 +2116,10 @@ import PhilosophyLean
 #print axioms PhilosophyLean.Spirit.theAlsoAndTheExcludingOne
 #print axioms PhilosophyLean.Spirit.theUniversalDifferenceAsLaw
 #print axioms PhilosophyLean.Spirit.survives_exchange
-#print axioms PhilosophyLean.Spirit.mutual_maximal
+#print axioms PhilosophyLean.Spirit.actingAndSeeing
 #print axioms PhilosophyLean.Spirit.mutual_exchange
-#print axioms PhilosophyLean.Spirit.one_sided
-#print axioms PhilosophyLean.Spirit.death_breaks_recognition
+#print axioms PhilosophyLean.Spirit.acknowledgementInService
+#print axioms PhilosophyLean.Spirit.certaintyInTheTrial
 #print axioms PhilosophyLean.Spirit.labour_preserves_form
 #print axioms PhilosophyLean.Spirit.stoic_freedom
 #print axioms PhilosophyLean.Spirit.whatMovesTheSceptic

@@ -48,9 +48,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C13 | [Where mutual recognition lies within recognition](texts/Corpus.md#c13) | IV.A, GW 9, 109–114 | [`mutual_maximal`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L343) |
-| C14 | [The roles in one-sided recognition](texts/Corpus.md#c14) | IV.A, GW 9, 110–114 | [`one_sided`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L351) |
-| C15 | [How a struggle to the death defeats recognition](texts/Corpus.md#c15) | IV.A, GW 9, 112 | [`death_breaks_recognition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L358) |
+| C13 | [Each sees the other doing the same](texts/Corpus.md#c13) | IV A, ¶¶182–184, GW 9, 110 | [`actingAndSeeing`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L342) |
+| C14 | [The acknowledgement the lord receives](texts/Corpus.md#c14) | IV A, ¶191, GW 9, 113 | [`acknowledgementInService`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L359) |
+| C15 | [Certainty in the trial by death](texts/Corpus.md#c15) | IV A, ¶188, GW 9, 112 | [`certaintyInTheTrial`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L376) |
 
 ## Hegel · Encyclopedia of the Philosophical Sciences
 
@@ -64,9 +64,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C19 | [When additional work increases the surplus](texts/Corpus.md#c19) | §245, first printing, p. 233 | [`excess_grows`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5074) |
-| C20 | [Subsistence and the consequences of each expedient](texts/Corpus.md#c20) | §245, first printing, pp. 232–233 | [`provisionAndItsConsequences`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5083) |
-| C21 | [The destinations of the search for consumers](texts/Corpus.md#c21) | §246, first printing, pp. 233–234 | [`thePeoplesAmongWhomConsumersAreSought`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5100) |
+| C19 | [When additional work increases the surplus](texts/Corpus.md#c19) | §245, first printing, p. 233 | [`excess_grows`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5096) |
+| C20 | [Subsistence and the consequences of each expedient](texts/Corpus.md#c20) | §245, first printing, pp. 232–233 | [`provisionAndItsConsequences`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5105) |
+| C21 | [The destinations of the search for consumers](texts/Corpus.md#c21) | §246, first printing, pp. 233–234 | [`thePeoplesAmongWhomConsumersAreSought`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5122) |
 
 ## Hegel · Science of Logic
 

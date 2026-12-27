@@ -116,36 +116,34 @@
     "edition_url": "https://www.deutschestextarchiv.de/kant_urtheilskraft_1790"
   },
   "C13": {
-    "theorem": "PhilosophyLean.Spirit.mutual_maximal",
-    "reading": "Each consciousness sees the other do what it does itself and acts only in so far as the other does the same. At ¶184 Hegel recalls the play of forces, now a process of which the parties themselves are conscious. The calculation retains only the directions of their acts.",
+    "theorem": "PhilosophyLean.Spirit.actingAndSeeing",
+    "reading": "Paragraph 182 says that each does what it does only insofar as the other does the same. Each also sees the other doing it. We take the content of the deed to be shared, keeping the two acts and the two perspectives distinct.",
     "additional": [
-      "PhilosophyLean.RevisitHegel.responseAtIssue"
+      "PhilosophyLean.RevisitHegel.eachIsTheOthersMiddle"
     ],
-    "back_translation": "任取一种只包含实际发生的承认行动且具有对称性的关系，它的每一对成员都在原来的行动关系中相互承认。",
-    "scope_note": "候选关系中的每个行动都须是实际行动。凭对称性把方向换一次，便得到反向行动。若要说这是最大的对称子关系，还须看到双向关系本身符合这两个条件。附证再考察一方能否辨别对方没有回应的场合。",
-    "locator": "IV.A, GW 9, 109–114",
+    "back_translation": "在承认的运动中，若每一方都只在对方也做同一件事时才做成这件事，且各自在做时都看见对方也这样做，那么只要有一方做成了，双方就都做成了，各自也都看见了对方这样做。",
+    "scope_note": "第 182 段说所要发生的事只有通过双方才得以实现。acts 限于这里实现了的活动。d 记同一内容，两方各自的活动和所见分别记下。第 184 段还要说明各自怎样通过对方回到自己。",
+    "locator": "IV A, ¶¶182–184, GW 9, 110",
     "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-9"
   },
   "C14": {
-    "theorem": "PhilosophyLean.Spirit.one_sided",
-    "reading": "In ¶191 Hegel specifies what is missing. The lord would have to do to himself what he does to the other, and the bondsman to the other what he does to himself. Recognition is one-sided and unequal. Our model takes a directed act in just one direction as its starting point.",
-    "additional": [
-      "PhilosophyLean.RevisitHegel.responseAtIssue"
-    ],
-    "back_translation": "若甲承认乙且乙不承认甲，则二人没有相互承认。只保留无序人对的记录也无法表达原来有方向的承认关系。",
-    "scope_note": "换位以后两人仍是同一对，承认的方向却变了。只记录成员便分辨不出谁承认谁。由二人各自对待自己和对方的方式形成的不平等，在这里已经简化成单向关系。",
-    "locator": "IV.A, GW 9, 110–114",
+    "theorem": "PhilosophyLean.Spirit.acknowledgementInService",
+    "reading": "In both moments the servant posits himself as inessential and does to himself what the lord does to him. Hegel identifies the further moment required for recognition proper by specifying what the lord would do to himself and what the servant would do to the lord.",
+    "additional": [],
+    "back_translation": "服役者加工物，又依附于一定的定在。若他在这两方面扬弃了自己的自为存在，主人由此得到承认，而主人也对他这样做，那么在主人对自己、服役者对主人这两项做法没有一同具备时，只要真正的承认要求前者把对服役者的做法用于自己、后者把对自己的做法用于主人，主人就得到了承认，服役者也扬弃了自己的自为存在，真正的承认却尚未实现。",
+    "scope_note": "setsAside 的第一项是行动者，第二项指明谁的自为存在被扬弃。acknowledged 专指第 191 段开头对主人而言的被承认。段末说一个环节欠缺，式中把该环节的两个分句合起来否定。",
+    "locator": "IV A, ¶191, GW 9, 113",
     "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-9"
   },
   "C15": {
-    "theorem": "PhilosophyLean.Spirit.death_breaks_recognition",
-    "reading": "Each risks life to demonstrate independence from it. Death would leave the negation of life without the independence that was to be demonstrated. At ¶188 Hegel says that the certainty of having risked life is lost to those who fought.",
+    "theorem": "PhilosophyLean.Spirit.certaintyInTheTrial",
+    "reading": "Hegel first specifies what becomes certain through death and then for whom it fails to become certain. He describes the interruption of the reciprocal return through consciousness. We read this return as a condition for the certainty in question to be achieved by the participants themselves.",
     "additional": [
-      "PhilosophyLean.RevisitHegel.pastAndPresent"
+      "PhilosophyLean.RevisitHegel.survivalThroughNegation"
     ],
-    "back_translation": "假定每个承认行动的发出者活着。乙若已经死亡，任何甲都不能在此时与乙相互承认。",
-    "scope_note": "前提只要求实施承认的一方活着。乙已死就排除乙对甲的行动，这已足以排除当下的互认。甲对乙的态度与过去发生过的行动仍可另作说明。",
-    "locator": "IV.A, GW 9, 112",
+    "back_translation": "争斗以死亡告终。若死亡使双方曾冒生命之险、轻视自己和对方的生命成为确定的事，也使参战的各方都不能再通过意识从对方收回自己，而各方要在这次考验中获得上述确定性又都须有这样的返回，那么这件事虽已确定，参战的各方却都未能由此取得这份确定性。",
+    "scope_note": "第 188 段先说确定了什么，紧接着说这份确定性没有为参与争斗者而成立。把后文所说的相互交还和收回读成取得这份确定性的必要条件，是这里补出的推理。",
+    "locator": "IV A, ¶188, GW 9, 112",
     "edition_url": "https://hegel.idealismedition.com/text.html?work=gw-9"
   },
   "C16": {

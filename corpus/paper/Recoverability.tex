@@ -11,7 +11,7 @@
 \begin{document}
 \articleheading{What a Record Leaves Open}{Recoverability and the Interpretation of Philosophical Arguments}
 \begin{abstract}
-Wittgenstein’s discussion of musical notation describes a rule linking a score, a symphony and a recording. We study formally how the choice of what to recover affects the information required of a record. For a specified judgment, a least sufficient addition preserves exactly the further distinctions required to recover its truth value. In an application to the direction of recognition in Hegel, the order of the participants may be redundant for a particular relation. The result changes if the same record is to support every relation. A separate mathematical example concerns samples of a binary history. Adding the initial value to the remaining samples is least for detecting onset exactly when the domain excludes at least one of two particular histories. The proofs in Lean 4 isolate the roles played by the judgment, the range of interpretations and the domain.
+Wittgenstein’s discussion of musical notation describes a rule linking a score, a symphony and a recording. We study formally how the choice of what to recover affects the information required of a record. For a specified judgment, a least sufficient addition preserves exactly the further distinctions required to recover its truth value. Hegel’s description of the roles in recognition motivates an ordered-pair model in which a particular relation may make the order of the participants redundant. The result changes if the same record is to support every relation. A separate mathematical example concerns samples of a binary history. Adding the initial value to the remaining samples is least for detecting onset exactly when the domain excludes at least one of two particular histories. The proofs in Lean 4 isolate the roles played by the judgment, the range of interpretations and the domain.
 \keywords{formalization, information order, recognition, sampling, Lean 4}
 \end{abstract}
 
@@ -78,18 +78,18 @@ Necessity follows from \eqref{least}. In a fibre where $m$ varies, choose $x,y$ 
 
 Redundancy in a sufficient binary observation can therefore occur only where the original record already answers the question. This locates a potential objection to an interpretation. A new observation may resolve every contested case yet separate cases that the argument treats alike. The next two applications show why that surplus may be desirable for one purpose and dispensable for another.
 
-\section{The direction of recognition}\label{hegel}
+\section{From recognition to a model of ordered pairs}\label{hegel}
 
 Hegel says that self-consciousness is in and for itself insofar as, and because, it is so for another (\emph{Phenomenology of Spirit}, IV.A, GW 9, 109.7–8). At the point where the movement has been given its reciprocal form, he writes, “Sie anerkennen sich, als gegenseitig sich anerkennend” (GW 9, 110.28). The two acknowledge one another \emph{as} mutually acknowledging one another. The next sentences introduce the inequality that appears when the middle divides into extremes, assigning recognition to one and the status of being recognized to the other (110.29–33). The discussion of lordship returns to the inequality of this recognition (113.35–38).
 
-The transition poses a problem for a formalization. Suppose a diagram records the two people concerned without distinguishing their roles. For the limited question whether recognition obtains in both directions, the diagram can be adequate under a fixed interpretation of recognition. The following sentences require the reader to be able to assign the roles separately. A representation suited to the reciprocal formula may have discarded precisely this possibility.
+In ¶191 the servant sets himself aside as inessential in working on the thing and in his dependence on determinate existence. In this respect he does to himself what the lord does to him. Hegel then names the missing moment of recognition proper with two clauses, one about the lord’s action on himself, the other about the servant’s action on the lord. A reconstruction of this paragraph needs both the actor and the one acted upon. Cases 13–15 in the supplement follow the text at that level of detail.
 
-To isolate the loss, let $A$ be a set of agents and $S=A\times A$. An ordered pair $(a,c)$ specifies the direction in which to ask whether recognition obtains. For a fixed relation $R$ define
+For the mathematical analysis we take from ¶185 the assignment of recognizing and being recognized to different terms. We now introduce a recording convention of our own. Let $A$ be a set and $S=A\times A$. The first position of $(a,c)$ specifies the source of a directed relation and the second its recipient. For a fixed relation $R$ define
 \[
  U(a,c)=\{a,c\},\qquad T_R(a,c)=R(a,c),\qquad
  Q_R(a,c)=R(a,c)\land R(c,a).
 \]
-The ordered pair is a query. Its first position designates a putative recognizer, even when the answer is negative. The predicate $Q_R$ captures only the conjunction of the two directions. The \emph{as} in Hegel’s formulation gives a further reason to hesitate before equating this conjunction with the entire achievement he describes. Two attitudes could both obtain without either agent understanding their reciprocity.
+Here $T_R$ evaluates an ordered pair and $Q_R$ combines the evaluations in both directions. In Hegel’s formulation in ¶184 each recognizes the other \emph{as} reciprocating. This further content lies outside the conjunction $Q_R$. The operation $U$ discards the order of the arguments. Its effect depends on which function we want to recover.
 
 Equality of two unordered pairs entails that the underlying ordered pairs are identical or reversed. Thus $U\rec Q_R$ for every fixed $R$, whereas $U\rec T_R$ holds exactly when $R$ is symmetric. Where $R(a,c)$ holds and $R(c,a)$ fails, the same two people give the two opposed answers. Adding the first position $F(a,c)=a$ recovers the entire ordered pair, including the case $a=c$. Its value need not be a bit globally, but there are at most two values within each fibre.
 
@@ -104,11 +104,11 @@ There is no condition on the diagonal.
 In each two-element fibre the first position always distinguishes the two queries. By Proposition~\ref{exact} this gives a least record precisely when the answers differ in every such fibre. Singleton fibres introduce no new distinction.
 \end{proof}
 
-In particular, the appearance of one case of unequal recognition can establish that $U$ alone fails. It cannot establish that recording the first position is least. Add to that example two distinct agents who recognize each other. The first position now separates two queries that have the same affirmative answer. The same excess occurs for two agents neither of whom recognizes the other.
+A single pair with $R(a,c)$ and $\neg R(c,a)$ is enough to rule out recovery of $T_R$ from $U$. For the first position to be least, this separation of truth values must occur in every two-element fibre. Whenever the two values agree, the first position retains an extra distinction.
 
 \subsection{A record that survives reinterpretation}
 
-A reader following the transition to lordship has a reason to keep the roles even when both answers happen to agree. The record may have to serve again when the interpretation of $R$ changes. Fix a single supplement $b$ before choosing the relation. Allow a separate decoder for each $R$. This order of quantifiers makes the objection precise.
+We can also fix a single supplement $b$ before choosing the relation and allow a separate decoder for each $R$. The resulting statement quantifies over all binary relations on $A$.
 
 \begin{proposition}\label{uniform}
 For any $b\colon A\times A\to C$, the following are equivalent.
@@ -122,9 +122,9 @@ For any $b\colon A\times A\to C$, the following are equivalent.
 Suppose the supplemented records of two ordered pairs $x,y$ agree. Take the relation true of exactly the ordered pair $x$. By \eqref{every}, its answer at $y$ must be the same as at $x$, so $y=x$. This gives \eqref{id}. Distinct reversals have the same $U$-value and must then differ in $b$, giving \eqref{reverse}. Finally, by the description of the fibres, \eqref{reverse} leaves only identical pairs with equal records. Every $T_R$ is constant on such fibres.
 \end{proof}
 
-A pair of names alone cannot tell us whether recognition actually takes place. The decoder has access to the fixed relation. If instances instead include different possible relations and the decoder must discover which obtains, take one instance with both arrows present and another with both absent for the same pair. Even the ordered names then fail to determine $Q_R$. The result concerns preservation of the question under a given interpretation.
+The quantifier order matters. The decoder has access to $R$. If the relation itself varies among instances and is hidden from the decoder, the same ordered pair may have both arrows in one instance and neither in another. In this setting the ordered pair alone fails to determine even $Q_R$.
 
-Which reinterpretations ought the record to support? The proof uses a relation true of just one ordered pair. It would be extravagant to ascribe every such relation to Hegel. For a restricted class of readings the exact requirement is local. Preserve a reversal whenever at least one reading in the class answers its two directions differently. This follows by applying the separation condition of Proposition~\ref{exact} to each reading. Taking all relations in Proposition~\ref{uniform} gives the limiting case. Hegel’s transition warrants attention to the direction of an unequal relation without committing him to that unrestricted class.
+For a restricted family of relations, a supplement need only preserve a reversal when at least one relation in that family gives different values in the two directions. Apply the separation condition of Proposition~\ref{exact} to each relation. The family in Proposition~\ref{uniform} includes every singleton relation, making it possible to separate every pair of distinct inputs in the proof.
 
 \section{The initial sample of a binary history}\label{samples}
 
@@ -171,11 +171,11 @@ For a finite inquiry fix a deadline $N>0$. Under persistence,
 \]
 A positive occurrence carries to $N$, and $N$ itself witnesses the converse. Without persistence an episode between two negative samples can go undetected. There is also a difference between the evidence needed in one favorable case and a sampling plan guaranteed to decide every case. For a fixed sampling plan on unrestricted histories, deciding onset by $N$ requires all times from $0$ to $N$. For eventual onset $G$, every natural time is required. Omitting a relevant positive time hides a single occurrence just there from comparison with the all-zero history. Omitting time zero admits the top pair. A particular observed change from zero at baseline to one later already settles the affirmative case.
 
-\section{What should survive a reconstruction?}\label{discussion}
+\section{The target, the family of interpretations and the domain}\label{discussion}
 
-In the musical case a convention for writing down a piece can settle what to produce without settling what was used. In the recognition case we had a reason to retain something that no answer to a particular reciprocal question needed. In the sampling model we could remove some of the surplus carried by an initial value simply by restricting the histories admitted. These are different changes to a reconstruction. The first changes the criterion of success, the second varies the interpretations the record must serve, and the third changes the domain over which a single interpretation is evaluated.
+A convention for writing down a piece can settle what to produce while leaving the inscription used in a performance undetermined. In the ordered-pair model, varying the relation can make a distinction between positions relevant even when the original relation was symmetric. In the sampling model, restricting the histories admitted can remove some of the surplus carried by an initial value. These operations change the criterion of success, the family of interpretations and the domain respectively.
 
-Their effects can be compared on one pair of instances. Suppose $x$ and $y$ agree in the original record but differ in the proposed supplement. An interpreter can defend this distinction by identifying a judgment on which the two differ. A critic can challenge its relevance by showing that the pertinent judgment takes the same value on both. The defense can be renewed by exhibiting a second reading for which the distinction matters, as in Section~\ref{hegel}. Alternatively, the critic’s example might involve an instance the interpretation excludes, as in the last row of Table~\ref{histories}. Excluding it requires an account of persistence independent of the desire to obtain a least record.
+Consider two instances $x,y$ that agree in the original record but differ in the proposed supplement. That distinction is needed for a given target exactly when the target has different values at $x$ and $y$. A second target can require a distinction that the first left unused, as in Section~\ref{hegel}. A domain restriction can remove one of the instances, as in the last row of Table~\ref{histories}. The persistence assumption there concerns the process being sampled.
 
 There is an important asymmetry between these strategies. For a family of targets $\mathcal M$ on fixed $S$, the equivalence relation of a least combined record is
 \[
@@ -187,7 +187,7 @@ Mechanized reconstructions of philosophical arguments have used failures of infe
 
 \section{Conclusion}
 
-The return from a groove to a score illustrates how specifying a target changes the task of recovery. A convention can supply an admissible notation where the historical inscription remains undetermined. In the application to recognition, preserving the direction of the relation supports a range of readings that a reciprocal judgment alone does not require. The sampling result concerns a different parameter of the analysis. Restricting the domain to persistent histories makes the initial sample least by eliminating one history from a precisely identified pair.
+The return from a groove to a score illustrates how specifying a target changes the task of recovery. A convention can supply an admissible notation where the historical inscription remains undetermined. In the ordered-pair model, preserving the direction of the relation supports a family of evaluations that a reciprocal judgment alone does not require. The sampling result concerns a different parameter of the analysis. Restricting the domain to persistent histories makes the initial sample least by eliminating one history from a precisely identified pair.
 
 \backsection{Formalization and availability}
 The accompanying source package uses Lean 4.8.0 (de Moura and Ullrich 2021). The file \rname{Recoverability.lean} contains 37 named theorems, including auxiliary results, under \rname{PhilosophyLean.Repair}. The following identifiers locate the principal claims. The first two rows are in the original \rname{TractatusProjection} namespace of \rname{LanguageConstruction.lean}. The remaining rows use the new module. The family intersection in Section~\ref{discussion} and the observation about unrestricted sampling up to a finite deadline are corollaries given only in the paper.
@@ -212,7 +212,7 @@ Sampling and deadline & \rname{Onset.unrestricted\_iff}, \rname{Onset.endpoints}
 \end{tabular}
 \end{center}
 
-The separate supplement, \emph{Philosophical Arguments in Three Forms}, includes the reconstructions of recognition (13–15) and projection (35–37) used here. Section~\ref{samples} and namespace \rname{Onset} contain the independent analysis of binary histories. The project lists the standard axioms on which each theorem depends.
+The separate supplement, \emph{Philosophical Arguments in Three Forms}, gives readings of Hegel’s descriptions of recognition and the struggle (13–15) and Wittgenstein’s account of projection (35–37). Section~\ref{hegel} develops our ordered-pair model independently of the proofs in cases 13–15. Section~\ref{samples} and namespace \rname{Onset} contain the analysis of binary histories. The project lists the standard axioms on which each theorem depends.
 
 \medskip\noindent\textit{Use of generative AI.}\quad
 OpenAI’s ChatGPT assisted in drafting the English text, comparing sources, developing Lean proofs and preparing the accompanying files. The machine checks concern the formal implications. They do not adjudicate the textual interpretations.

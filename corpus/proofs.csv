@@ -2076,7 +2076,7 @@ HegelLogicSystem,PhilosophyLean.HegelLogic.Comparison.comparedTogether,"Classica
 HegelRight,PhilosophyLean.HegelRight.optional_exercise,,,PhilosophyLean.HegelRight.exercise_optional_and_violation_excluded,PhilosophyLean.HegelRight.Permitted | PhilosophyLean.HegelRight.Required,PhilosophyLean.HegelRight.Permitted | PhilosophyLean.HegelRight.Required
 HegelRight,PhilosophyLean.HegelRight.exercise_optional_and_violation_excluded,,PhilosophyLean.HegelRight.optional_exercise,,PhilosophyLean.HegelRight.Course | PhilosophyLean.HegelRight.Course.violateAnothersRight | PhilosophyLean.HegelRight.Permitted | PhilosophyLean.HegelRight.Required | PhilosophyLean.HegelRight.exerciseHere | PhilosophyLean.HegelRight.lawfulHere,PhilosophyLean.HegelRight.Course | PhilosophyLean.HegelRight.Course.exerciseOwnRight | PhilosophyLean.HegelRight.Course.forgoThisExercise | PhilosophyLean.HegelRight.Course.violateAnothersRight | PhilosophyLean.HegelRight.Permitted | PhilosophyLean.HegelRight.Required | PhilosophyLean.HegelRight.exerciseHere | PhilosophyLean.HegelRight.instDecidableEqCourse | PhilosophyLean.HegelRight.lawfulHere | PhilosophyLean.HegelRight.optional_exercise
 HegelSpiritRight,PhilosophyLean.Spirit.expresses_iff,,,PhilosophyLean.Spirit.lost_distinction,PhilosophyLean.Spirit.Expresses,PhilosophyLean.Spirit.Expresses
-HegelSpiritRight,PhilosophyLean.Spirit.lost_distinction,,PhilosophyLean.Spirit.expresses_iff,PhilosophyLean.Spirit.one_sided,PhilosophyLean.Spirit.Expresses,PhilosophyLean.Spirit.Expresses | PhilosophyLean.Spirit.expresses_iff
+HegelSpiritRight,PhilosophyLean.Spirit.lost_distinction,,PhilosophyLean.Spirit.expresses_iff,,PhilosophyLean.Spirit.Expresses,PhilosophyLean.Spirit.Expresses | PhilosophyLean.Spirit.expresses_iff
 HegelSpiritRight,PhilosophyLean.Spirit.theResultTogetherWithItsBecoming,,,,,
 HegelSpiritRight,PhilosophyLean.Spirit.execution_and_purpose,,,PhilosophyLean.Spirit.follow_path,PhilosophyLean.Spirit.Develops | PhilosophyLean.Spirit.ImpliedByPurpose,PhilosophyLean.Spirit.ClosedUnder | PhilosophyLean.Spirit.Develops | PhilosophyLean.Spirit.Develops.advance | PhilosophyLean.Spirit.Develops.rec | PhilosophyLean.Spirit.Develops.start | PhilosophyLean.Spirit.ImpliedByPurpose
 HegelSpiritRight,PhilosophyLean.Spirit.follow_path,,PhilosophyLean.Spirit.execution_and_purpose,PhilosophyLean.Spirit.reflection_iff,PhilosophyLean.Spirit.Develops,PhilosophyLean.Spirit.Develops | PhilosophyLean.Spirit.Develops.advance | PhilosophyLean.Spirit.ImpliedByPurpose | PhilosophyLean.Spirit.execution_and_purpose
@@ -2096,10 +2096,10 @@ HegelSpiritRight,PhilosophyLean.Spirit.theHereOfTreeAndHouse,,,,,
 HegelSpiritRight,PhilosophyLean.Spirit.theAlsoAndTheExcludingOne,,,PhilosophyLean.Spirit.Perception.whitenessSharpnessAndTheExclusionOfBlack,,
 HegelSpiritRight,PhilosophyLean.Spirit.theUniversalDifferenceAsLaw,,,,,
 HegelSpiritRight,PhilosophyLean.Spirit.survives_exchange,,,PhilosophyLean.Spirit.mutual_exchange,PhilosophyLean.Spirit.flip,
-HegelSpiritRight,PhilosophyLean.Spirit.mutual_maximal,,,,PhilosophyLean.Spirit.Mutual,
+HegelSpiritRight,PhilosophyLean.Spirit.actingAndSeeing,,,,,
 HegelSpiritRight,PhilosophyLean.Spirit.mutual_exchange,,PhilosophyLean.Spirit.survives_exchange,,PhilosophyLean.Spirit.Mutual,PhilosophyLean.Spirit.survives_exchange
-HegelSpiritRight,PhilosophyLean.Spirit.one_sided,"Quot.sound, propext",PhilosophyLean.Spirit.lost_distinction,,PhilosophyLean.Spirit.Expresses | PhilosophyLean.Spirit.Mutual | PhilosophyLean.Spirit.UnorderedView,PhilosophyLean.Spirit.Expresses | PhilosophyLean.Spirit.Mutual | PhilosophyLean.Spirit.UnorderedView | PhilosophyLean.Spirit.lost_distinction
-HegelSpiritRight,PhilosophyLean.Spirit.death_breaks_recognition,,,,PhilosophyLean.Spirit.Mutual,PhilosophyLean.Spirit.Mutual
+HegelSpiritRight,PhilosophyLean.Spirit.acknowledgementInService,,,,,
+HegelSpiritRight,PhilosophyLean.Spirit.certaintyInTheTrial,,,,,
 HegelSpiritRight,PhilosophyLean.Spirit.labour_preserves_form,,,,,
 HegelSpiritRight,PhilosophyLean.Spirit.stoic_freedom,,,,,
 HegelSpiritRight,PhilosophyLean.Spirit.whatMovesTheSceptic,,,,,

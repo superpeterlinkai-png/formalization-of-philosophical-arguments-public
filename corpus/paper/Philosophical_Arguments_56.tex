@@ -243,57 +243,53 @@ The construction sets $G(0,g)\leftrightarrow g=u_0$, $G(1,g)\leftrightarrow g=u_
 The counterexample tests whether compatibility alone identifies a ground. It leaves the proposed supersensible substrate an open possibility.
 
 \work{Hegel}{Phenomenology of Spirit}
-Each self-consciousness sees the other doing what it does itself. Each also does what it demands of the other (GW 9, 110). This double action matters for the word \emph{als} in Hegel’s description of the two recognizing one another as mutually recognizing. The directed relation in cases 13–14 records each party's action toward the other. The further clause about seeing has a separate representation in the supplement.
+Paragraph 182 returns to the account just given of the movement of one self-consciousness. The other self-consciousness is independent too. What the first does to it has effect only insofar as the other does the same to itself. Hegel now describes the deed as inseparably the deed of both. The three readings below follow his descriptions of what each sees, the acknowledgement the lord receives and the certainty that fails to accrue to those who risked their lives. Case 15 returns to the struggle that precedes the emergence of lordship.
 
-\claim{13}{Where mutual recognition lies within recognition}{IV.A, GW 9, 109–114.}
-Write down the directed acts and select some of them. Require the selection to include the reverse of each selected act. Every selected pair then belongs to the symmetric part of the record. This calculation keeps track of the two directions of action.
-
-$A$ is the domain of agents. $R(x,y)$ means that $x$ recognizes $y$. The relations $R$ and $D$ range over binary relations on $A$. $D$ selects instances of $R$. Mutual recognition $M(x,y)$ abbreviates $R(x,y)\land R(y,x)$.
+\claim{13}{Each sees the other doing the same}{IV A, ¶¶182–184, GW 9, 110.}
+Let $D_x$ say that $x$ carries out the deed under discussion and $V_{xy}$ that $x$ sees $y$ do it. The same content is understood throughout. We take the verb in the clause with \emph{nur insofern} to concern what is accomplished through the two. Hegel says that acting on one side alone would be futile.
 
 \begin{equation}
 \begin{aligned}
-&\forall R\,\forall D\,\Bigl[\bigl(\bigl(\forall x\,\forall y\,\bigl(D(x,y)\longrightarrow R(x,y)\bigr)\bigr) \\
-&\hspace{4.41em}{}\land \bigl(\forall x\,\forall y\,\bigl(D(x,y)\longrightarrow D(y,x)\bigr)\bigr)\bigr) \\
-&\hspace{3.15em}{}\longrightarrow \forall a\,\forall b\,\bigl(D(a,b)\longrightarrow \bigl(R(a,b)\land R(b,a)\bigr)\bigr)\Bigr]
+& (D_a\to D_b)\land (D_b\to D_a)\land(D_a\to V_{ab})\\
+& \qquad{}\land(D_b\to V_{ba})\land(D_a\lor D_b)\\
+& \quad\to D_a\land D_b\land V_{ab}\land V_{ba}.
 \end{aligned}
 \end{equation}
 \begin{proof}
-For arbitrary $a$ and $b$ satisfying $D(a,b)$, inclusion of $D$ in $R$ gives $R(a,b)$. Symmetry gives $D(b,a)$. A second application of inclusion, with $x=b$ and $y=a$, yields $R(b,a)$. The conjunction of the two directions gives $M(a,b)$. Discharging $D(a,b)$ and generalizing over $a$ and $b$ establishes the claim.
+Starting with $D_a$, use the first implication to obtain $D_b$. Starting with $D_b$, use the second for $D_a$. With both deeds established in either case, the next two implications give the two reports of seeing.
 \end{proof}
-The symmetric part itself meets both conditions by projection and exchange of the conjuncts. The formula displayed here proves the inclusion of every other such selection. Paragraph 182 also specifies what each party sees the other doing. Given that a participant can distinguish the actions they perform, identifying a response requires distinguishing the exchange from occasions of acting without a response. The test in \texttt{responseAtIssue} in \texttt{RevisitHegel.lean} expresses this condition in terms of the participant's observations. Hegel also requires each to act only insofar as the other does the same (GW 9, 110).
+Hegel goes on to recall the play of forces. What had been apparent to us there is now present to the two extremes themselves. Each is the middle through which the other joins itself to itself (\texttt{eachIsTheOthersMiddle} in \texttt{RevisitHegel.lean}). The paragraph ends with their recognizing each other as mutually recognizing each other.
 
-\claim{14}{The roles in one-sided recognition}{IV.A, GW 9, 110–114.}
-On introducing the unequal appearance of recognition, Hegel assigns recognizing to one extreme and being recognized to the other. He returns to the division in the account of lordship. The lord fails to do to himself what he does to the servant, and the servant fails to do to the lord what he does to himself (GW 9, 110, 113). We retain one consequence of this account as a premise and test what happens to it when a record keeps just the names.
-
-$R$ is directed recognition on agents in $A$. The set $U(x,y)=\{x,y\}$ records only the participants. $Q$ ranges over predicates on subsets of $A$.
+\claim{14}{The acknowledgement the lord receives}{IV A, ¶191, GW 9, 113.}
+At the beginning of the paragraph the lord has obtained acknowledgement through another consciousness. In working on the thing ($W$) and depending on a determinate existence ($B$), the servant posits himself as inessential. Let $N_{xy}$ mean that $x$ sets aside the being-for-self of $y$. The servant ($s$) does to himself what the lord ($l$) does to him. Write $A$ for the lord's being acknowledged here and $F$ for recognition proper. The step from $N_{ss}$ to $A$ concerns the two moments just described.
 
 \begin{equation}
 \begin{aligned}
-&\forall R\,\forall a\,\forall b\,\Bigl[\bigl(R(a,b)\land \neg R(b,a)\bigr) \\
-&\hspace{2.52em}{}\longrightarrow \bigl(\neg \bigl(R(a,b)\land R(b,a)\bigr) \\
-&\hspace{5.04em}{}\land \neg \exists Q\,\forall x\,\forall y\,\bigl(Q(U(x,y))\leftrightarrow R(x,y)\bigr)\bigr)\Bigr]
+& W\land B\land((W\land B)\to N_{ss})\land(N_{ss}\to A)\\
+& {}\land N_{ls}\land\neg(N_{ll}\land N_{sl})\\
+& {}\land\bigl(F\to((N_{ls}\to N_{ll})\land(N_{ss}\to N_{sl}))\bigr)\\
+& \quad\to A\land N_{ss}\land\neg F .
 \end{aligned}
 \end{equation}
 \begin{proof}
-Given $R(a,b)$ and $\neg R(b,a)$, mutual recognition would give $R(b,a)$ by conjunction elimination, contradicting the second assumption. For arbitrary $z$, the conditions $z=a\lor z=b$ and $z=b\lor z=a$ are equivalent. Extensionality gives $U(a,b)=U(b,a)$. If $Q$ satisfied the stated equivalence, $R(a,b)$ would give $Q(U(a,b))$. Substitution would yield $Q(U(b,a))$. The equivalence would then give $R(b,a)$, contradicting $\neg R(b,a)$. No such $Q$ exists.
+Apply the first conditional to the two circumstances of service to obtain $N_{ss}$, and then $A$. Given $F$, the last premise would give $N_{ll}$ from $N_{ls}$ and $N_{sl}$ from $N_{ss}$. Their conjunction is excluded.
 \end{proof}
-The unordered record gives the same answer on reversal. To understand why the roles become unequal we would have to follow the servant’s work on the thing and the lord’s enjoyment of it. The order of the names alone supplies none of that history.
+Hegel also explains the sense in which the servant's doing is the lord's own doing. The last two lines of our premises concern the further moment that he says is missing. The two clauses specifying that moment fall within a single negation. Separate denials would supply stronger premises.
 
-\claim{15}{How a struggle to the death defeats recognition}{IV.A, GW 9, 112.}
-Both risk their lives to demonstrate their independence from life. Hegel says that death has established the certainty that both risked their lives, but those who underwent the struggle have lost that very certainty. The exchange in which each would receive itself back through the other has broken down (GW 9, 111–112). One condition of that exchange can be tested at a particular time. The other must still be able to act.
-
-Agents form the domain $A$. $L(x)$ says that $x$ is alive. $R(x,y)$ says that $x$ is recognizing $y$. Both predicates are evaluated at the same time.
+\claim{15}{Certainty in the trial by death}{IV A, ¶188, GW 9, 112.}
+Let $D$ stand for the trial ending in death and $E$ for its becoming certain that both risked their lives and held life cheap in themselves and in the other. Write $P_x$ for participation in the struggle, $C_x$ for this very certainty being achieved by $x$ through the trial, and $R_x$ for $x$ receiving himself back through the other in consciousness. Hegel describes the end of the reciprocal giving and receiving. We take this return to be necessary for the certainty to accrue to the fighters.
 
 \begin{equation}
 \begin{aligned}
-&\forall L\,\forall R\,\Bigl[\bigl(\forall x\,\forall y\,\bigl(R(x,y)\longrightarrow L(x)\bigr)\bigr) \\
-&\hspace{2.52em}{}\longrightarrow \forall a\,\forall b\,\bigl(\neg L(b)\longrightarrow \neg \bigl(R(a,b)\land R(b,a)\bigr)\bigr)\Bigr]
+& D\land(D\to E)\land \forall x\,[P_x\to(D\to\neg R_x)]\\
+& {}\land \forall x\,[P_x\to(C_x\to R_x)]\\
+& \quad\to E\land\forall x\,[P_x\to\neg C_x].
 \end{aligned}
 \end{equation}
 \begin{proof}
-By hypothesis, the agent performing an act of recognition must be alive. For arbitrary $a$ and $b$ with $\neg L(b)$, mutual recognition would entail $R(b,a)$, the conjunct in which $b$ acts. Substituting $b$ and $a$ for $x$ and $y$ in the premise gives $L(b)$, contradicting $\neg L(b)$. Hence mutual recognition fails.
+Death gives $E$. For each participant $x$ the same event excludes $R_x$. Since $C_x$ would require $R_x$, that participant cannot attain the certainty in this trial.
 \end{proof}
-The time restriction matters. An earlier act can still be reported after the agent has died (\texttt{pastAndPresent} in \texttt{RevisitHegel.lean}). The premise leaves open both the outcome of taking the risk and what the two would accomplish by surviving.
+At the end of the paragraph Hegel specifies a negation through which consciousness survives what is sublated. The lemma \texttt{survivalThroughNegation} in \texttt{RevisitHegel.lean} takes up this condition. In the following paragraph life itself proves as essential to self-consciousness as pure self-consciousness.
 
 \work{Hegel}{Encyclopedia of the Philosophical Sciences}
 In §17 Hegel describes the act of taking thought itself as the object of thought. For someone resolving to philosophize, this is a beginning. Within the science itself the standpoint first taken up has to become its last result. In §574 Hegel returns to the logical, now as the universality which has shown itself in concrete content. The form in which the beginning is apprehended has changed.
@@ -1102,25 +1098,25 @@ PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KU.\allowbreak{}Dispute.\
 ∃ grounds canSpecify, (∀ (w : Bool), (∃ g, grounds w g) ∧ ¬∃ g, grounds w g ∧ canSpecify g) ∧ (∃ g, canSpecify g) ∧ ¬∃ g, ∀ (w : Bool), grounds w g\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:13]{\textbf{13.}}\quad\textit{Where mutual recognition lies within recognition}\phantomsection\label{type:13}\par}
-{\footnotesize HegelSpiritRight.lean, line 343\par}
+{\small\hyperref[case:13]{\textbf{13.}}\quad\textit{Each sees the other doing the same}\phantomsection\label{type:13}\par}
+{\footnotesize HegelSpiritRight.lean, line 342\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}mutual\_maximal\par\smallskip
-∀ \{A : Type\} \{r d : A → A → Prop\}, (∀ (a b : A), d a b → r a b) → (∀ (a b : A), d a b → d b a) → ∀ (a b : A), d a b → Mutual r a b\par}
+PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}actingAndSeeing\par\smallskip
+∀ (A D : Type) (acts : A → D → Prop) (sees : A → A → D → Prop) (a b : A) (d : D), (acts a d → acts b d) → (acts b d → acts a d) → (acts a d → sees a b d) → (acts b d → sees b a d) → acts a d ∨ acts b d → acts a d ∧ acts b d ∧ sees a b d ∧ sees b a d\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:14]{\textbf{14.}}\quad\textit{The roles in one-sided recognition}\phantomsection\label{type:14}\par}
-{\footnotesize HegelSpiritRight.lean, line 351\par}
+{\small\hyperref[case:14]{\textbf{14.}}\quad\textit{The acknowledgement the lord receives}\phantomsection\label{type:14}\par}
+{\footnotesize HegelSpiritRight.lean, line 359\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}one\_sided\par\smallskip
-∀ \{A : Type\} \{r : A → A → Prop\} \{a b : A\}, r a b → ¬r b a → ¬Mutual r a b ∧ ¬Expresses UnorderedView fun q => r q.\allowbreak{}fst q.\allowbreak{}snd\par}
+PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}acknowledgementInService\par\smallskip
+∀ (A : Type) (setsAside : A → A → Prop) (lord servant : A) (works bound acknowledged full : Prop), works → bound → (works → bound → setsAside servant servant) → (setsAside servant servant → acknowledged) → setsAside lord servant → ¬(setsAside lord lord ∧ setsAside servant lord) → (full → (setsAside lord servant → setsAside lord lord) ∧ (setsAside servant servant → setsAside servant lord)) → acknowledged ∧ setsAside servant servant ∧ ¬full\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:15]{\textbf{15.}}\quad\textit{How a struggle to the death defeats recognition}\phantomsection\label{type:15}\par}
-{\footnotesize HegelSpiritRight.lean, line 358\par}
+{\small\hyperref[case:15]{\textbf{15.}}\quad\textit{Certainty in the trial by death}\phantomsection\label{type:15}\par}
+{\footnotesize HegelSpiritRight.lean, line 376\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}death\_breaks\_recognition\par\smallskip
-∀ \{A : Type\} \{alive : A → Prop\} \{r : A → A → Prop\}, (∀ (a b : A), r a b → alive a) → ∀ \{a b : A\}, ¬alive b → ¬Mutual r a b\par}
+PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}certaintyInTheTrial\par\smallskip
+∀ (P : Type) (fought receivesBack certainFor : P → Prop) (death riskEvident : Prop), death → (death → riskEvident) → (∀ (x : P), fought x → death → ¬receivesBack x) → (∀ (x : P), fought x → certainFor x → receivesBack x) → riskEvident ∧ ∀ (x : P), fought x → ¬certainFor x\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:16]{\textbf{16.}}\quad\textit{The standpoint first adopted and finally attained}\phantomsection\label{type:16}\par}
@@ -1145,21 +1141,21 @@ PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}natureAndSpiritInTheT
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:19]{\textbf{19.}}\quad\textit{When additional work increases the surplus}\phantomsection\label{type:19}\par}
-{\footnotesize HegelSpiritRight.lean, line 5074\par}
+{\footnotesize HegelSpiritRight.lean, line 5096\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}excess\_grows\par\smallskip
 ∀ \{output demand : Nat\}, demand ≤ output → ∀ (extra absorbed : Nat), output - demand < output + extra - (demand + absorbed) ↔ absorbed < extra\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:20]{\textbf{20.}}\quad\textit{Subsistence and the consequences of each expedient}\phantomsection\label{type:20}\par}
-{\footnotesize HegelSpiritRight.lean, line 5083\par}
+{\footnotesize HegelSpiritRight.lean, line 5105\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}provisionAndItsConsequences\par\smallskip
 ∀ (M : Type) (direct byWork secured withoutWork conflicts moreGoods worsens : M → Prop), (∀ (m : M), direct m → secured m ∧ withoutWork m) → (∀ (m : M), secured m → withoutWork m → conflicts m) → (∀ (m : M), byWork m → moreGoods m) → (∀ (m : M), byWork m → moreGoods m → worsens m) → ∀ (m : M), direct m ∨ byWork m → direct m ∧ secured m ∧ conflicts m ∨ byWork m ∧ moreGoods m ∧ worsens m\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:21]{\textbf{21.}}\quad\textit{The destinations of the search for consumers}\phantomsection\label{type:21}\par}
-{\footnotesize HegelSpiritRight.lean, line 5100\par}
+{\footnotesize HegelSpiritRight.lean, line 5122\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}thePeoplesAmongWhomConsumersAreSought\par\smallskip
 ∀ (P G : Type) (seeksAmong lessIndustry : P → Prop) (inSurplus : G → Prop) (lessOf : P → G → Prop), (∃ p, seeksAmong p ∧ ((∃ g, inSurplus g ∧ lessOf p g) ∨ lessIndustry p)) ↔ (∃ p g, seeksAmong p ∧ inSurplus g ∧ lessOf p g) ∨ ∃ p, seeksAmong p ∧ lessIndustry p\par}

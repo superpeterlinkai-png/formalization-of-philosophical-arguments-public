@@ -211,7 +211,7 @@ open Spirit
 /-- The relation is fixed. Input pairs are ordered by actor and recipient. -/
 def directed (R : A → A → Prop) (q : A × A) : Prop := R q.1 q.2
 
-def people : A × A → A → Prop := UnorderedView
+def people (q : A × A) : A → Prop := fun x => x = q.1 ∨ x = q.2
 
 def actor : A × A → A := Prod.fst
 
@@ -240,7 +240,9 @@ theorem pair_or_reverse {a b c d : A} (h : people (a,b) = people (c,d)) :
 theorem one_sided_loss {R : A → A → Prop} {a b : A}
     (ab : R a b) (ba : ¬ R b a) :
     ¬ recoverable people (directed R) :=
-  fun h => (one_sided ab ba).2 ((prop_iff_expressible _ _).mp h)
+  by
+    rw [prop_iff_expressible, expresses_iff]
+    exact fun h => ba (h (a,b) (b,a) (reverse_same a b) ab)
 
 /-- A supplement need separate a reversal only where it changes the truth
 of directed recognition. It need not reconstitute the whole ordered pair. -/

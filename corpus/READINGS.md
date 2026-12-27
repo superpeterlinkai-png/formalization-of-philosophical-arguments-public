@@ -214,51 +214,51 @@ At AA 5:340 Kant says that dissolving the apparent contradiction requires showin
 
 ### C13
 
-[IV.A, GW 9, 109–114](<https://hegel.idealismedition.com/text.html?work=gw-9>)
+[IV A, ¶¶182–184, GW 9, 110](<https://hegel.idealismedition.com/text.html?work=gw-9>)
 
-Each consciousness sees the other do what it does itself and acts only in so far as the other does the same. At ¶184 Hegel recalls the play of forces, now a process of which the parties themselves are conscious. The calculation retains only the directions of their acts.
+Paragraph 182 says that each does what it does only insofar as the other does the same. Each also sees the other doing it. We take the content of the deed to be shared, keeping the two acts and the two perspectives distinct.
 
 ~~~text
-∀(A : 𝒰) (r, d : A → A → Prop) . (∀(a, b : A) . d(a, b) ⟶ r(a, b)) ⟶ (∀(a, b : A) . d(a, b) ⟶ d(b, a)) ⟶ (∀(a, b : A) . d(a, b) ⟶ Mutual(r, a, b))
+∀(A, D : 𝒰) (acts : A → D → Prop) (sees : A → A → D → Prop) (a, b : A) (d : D) . (acts(a, d) ⟶ acts(b, d)) ⟶ (acts(b, d) ⟶ acts(a, d)) ⟶ (acts(a, d) ⟶ sees(a, b, d)) ⟶ (acts(b, d) ⟶ sees(b, a, d)) ⟶ acts(a, d) ∨ acts(b, d) ⟶ acts(a, d) ∧ acts(b, d) ∧ sees(a, b, d) ∧ sees(b, a, d)
 ~~~
 
-**回译**　任取一种只包含实际发生的承认行动且具有对称性的关系，它的每一对成员都在原来的行动关系中相互承认。
+**回译**　在承认的运动中，若每一方都只在对方也做同一件事时才做成这件事，且各自在做时都看见对方也这样做，那么只要有一方做成了，双方就都做成了，各自也都看见了对方这样做。
 
-**范围**　候选关系中的每个行动都须是实际行动。凭对称性把方向换一次，便得到反向行动。若要说这是最大的对称子关系，还须看到双向关系本身符合这两个条件。附证再考察一方能否辨别对方没有回应的场合。
+**范围**　第 182 段说所要发生的事只有通过双方才得以实现。acts 限于这里实现了的活动。d 记同一内容，两方各自的活动和所见分别记下。第 184 段还要说明各自怎样通过对方回到自己。
 
-[Lean · mutual_maximal](PhilosophyLean/HegelSpiritRight.lean#L343) · [responseAtIssue](RevisitHegel.lean#L26)
+[Lean · actingAndSeeing](PhilosophyLean/HegelSpiritRight.lean#L342) · [eachIsTheOthersMiddle](RevisitHegel.lean#L20)
 
 ### C14
 
-[IV.A, GW 9, 110–114](<https://hegel.idealismedition.com/text.html?work=gw-9>)
+[IV A, ¶191, GW 9, 113](<https://hegel.idealismedition.com/text.html?work=gw-9>)
 
-In ¶191 Hegel specifies what is missing. The lord would have to do to himself what he does to the other, and the bondsman to the other what he does to himself. Recognition is one-sided and unequal. Our model takes a directed act in just one direction as its starting point.
+In both moments the servant posits himself as inessential and does to himself what the lord does to him. Hegel identifies the further moment required for recognition proper by specifying what the lord would do to himself and what the servant would do to the lord.
 
 ~~~text
-∀(A : 𝒰) (r : A → A → Prop) (a, b : A) . r(a, b) ⟶ ¬r(b, a) ⟶ ¬Mutual(r, a, b) ∧ ¬Expresses(UnorderedView, λ(q : A × A) . r(π₁(q), π₂(q)))
+∀(A : 𝒰) (setsAside : A → A → Prop) (lord, servant : A) (works, bound, acknowledged, full : Prop) . works ⟶ bound ⟶ (works ⟶ bound ⟶ setsAside(servant, servant)) ⟶ (setsAside(servant, servant) ⟶ acknowledged) ⟶ setsAside(lord, servant) ⟶ ¬(setsAside(lord, lord) ∧ setsAside(servant, lord)) ⟶ (full ⟶ (setsAside(lord, servant) ⟶ setsAside(lord, lord)) ∧ (setsAside(servant, servant) ⟶ setsAside(servant, lord))) ⟶ acknowledged ∧ setsAside(servant, servant) ∧ ¬full
 ~~~
 
-**回译**　若甲承认乙且乙不承认甲，则二人没有相互承认。只保留无序人对的记录也无法表达原来有方向的承认关系。
+**回译**　服役者加工物，又依附于一定的定在。若他在这两方面扬弃了自己的自为存在，主人由此得到承认，而主人也对他这样做，那么在主人对自己、服役者对主人这两项做法没有一同具备时，只要真正的承认要求前者把对服役者的做法用于自己、后者把对自己的做法用于主人，主人就得到了承认，服役者也扬弃了自己的自为存在，真正的承认却尚未实现。
 
-**范围**　换位以后两人仍是同一对，承认的方向却变了。只记录成员便分辨不出谁承认谁。由二人各自对待自己和对方的方式形成的不平等，在这里已经简化成单向关系。
+**范围**　setsAside 的第一项是行动者，第二项指明谁的自为存在被扬弃。acknowledged 专指第 191 段开头对主人而言的被承认。段末说一个环节欠缺，式中把该环节的两个分句合起来否定。
 
-[Lean · one_sided](PhilosophyLean/HegelSpiritRight.lean#L351) · [responseAtIssue](RevisitHegel.lean#L26)
+[Lean · acknowledgementInService](PhilosophyLean/HegelSpiritRight.lean#L359)
 
 ### C15
 
-[IV.A, GW 9, 112](<https://hegel.idealismedition.com/text.html?work=gw-9>)
+[IV A, ¶188, GW 9, 112](<https://hegel.idealismedition.com/text.html?work=gw-9>)
 
-Each risks life to demonstrate independence from it. Death would leave the negation of life without the independence that was to be demonstrated. At ¶188 Hegel says that the certainty of having risked life is lost to those who fought.
+Hegel first specifies what becomes certain through death and then for whom it fails to become certain. He describes the interruption of the reciprocal return through consciousness. We read this return as a condition for the certainty in question to be achieved by the participants themselves.
 
 ~~~text
-∀(A : 𝒰) (alive : A → Prop) (r : A → A → Prop) . (∀(a, b : A) . r(a, b) ⟶ alive(a)) ⟶ (∀(a, b : A) . ¬alive(b) ⟶ ¬Mutual(r, a, b))
+∀(P : 𝒰) (fought, receivesBack, certainFor : P → Prop) (death, riskEvident : Prop) . death ⟶ (death ⟶ riskEvident) ⟶ (∀(x : P) . fought(x) ⟶ death ⟶ ¬receivesBack(x)) ⟶ (∀(x : P) . fought(x) ⟶ certainFor(x) ⟶ receivesBack(x)) ⟶ riskEvident ∧ (∀(x : P) . fought(x) ⟶ ¬certainFor(x))
 ~~~
 
-**回译**　假定每个承认行动的发出者活着。乙若已经死亡，任何甲都不能在此时与乙相互承认。
+**回译**　争斗以死亡告终。若死亡使双方曾冒生命之险、轻视自己和对方的生命成为确定的事，也使参战的各方都不能再通过意识从对方收回自己，而各方要在这次考验中获得上述确定性又都须有这样的返回，那么这件事虽已确定，参战的各方却都未能由此取得这份确定性。
 
-**范围**　前提只要求实施承认的一方活着。乙已死就排除乙对甲的行动，这已足以排除当下的互认。甲对乙的态度与过去发生过的行动仍可另作说明。
+**范围**　第 188 段先说确定了什么，紧接着说这份确定性没有为参与争斗者而成立。把后文所说的相互交还和收回读成取得这份确定性的必要条件，是这里补出的推理。
 
-[Lean · death_breaks_recognition](PhilosophyLean/HegelSpiritRight.lean#L358) · [pastAndPresent](RevisitHegel.lean#L39)
+[Lean · certaintyInTheTrial](PhilosophyLean/HegelSpiritRight.lean#L376) · [survivalThroughNegation](RevisitHegel.lean#L29)
 
 ## Hegel · Encyclopedia of the Philosophical Sciences
 
@@ -308,7 +308,7 @@ The first two appearances are the very ones to which §577 refers back. The thir
 
 **范围**　one、two、three 指原文的三次推论。前两次也就是末节回指的两种显现。每个称谓的所指沿用到下一次推论。末项所用的是第 577 节的自知理性。
 
-[Lean · natureAndSpiritInTheThreeSyllogisms](PhilosophyLean/HegelLogicSystem.lean#L1603) · [spiritAsPresupposition](RevisitHegel.lean#L57)
+[Lean · natureAndSpiritInTheThreeSyllogisms](PhilosophyLean/HegelLogicSystem.lean#L1603) · [spiritAsPresupposition](RevisitHegel.lean#L48)
 
 ## Hegel · Elements of the Philosophy of Right
 
@@ -326,7 +326,7 @@ In §245 Hegel says that providing work would increase the volume of goods. He a
 
 **范围**　减法最低取零。在原有产出不低于需求时，若增加就业也增加消费，便须比较两个增量。相等时余量不变。原文没有给出一个就业安排能多吸收多少产品。
 
-[Lean · excess_grows](PhilosophyLean/HegelSpiritRight.lean#L5074) · [workAndConsumption](RevisitHegel.lean#L77)
+[Lean · excess_grows](PhilosophyLean/HegelSpiritRight.lean#L5096) · [workAndConsumption](RevisitHegel.lean#L68)
 
 ### C20
 
@@ -342,7 +342,7 @@ Hegel considers direct maintenance at the usual standard of living and subsisten
 
 **范围**　每一项后果都跟同一种办法相连。由增产到困难加重，用到黑格尔对既有产品过剩而自己也生产的消费者相对不足的判断。量词只及这里所谈的办法。
 
-[Lean · provisionAndItsConsequences](PhilosophyLean/HegelSpiritRight.lean#L5083) · [consequencesForTheExpedients](RevisitHegel.lean#L93)
+[Lean · provisionAndItsConsequences](PhilosophyLean/HegelSpiritRight.lean#L5105) · [consequencesForTheExpedients](RevisitHegel.lean#L84)
 
 ### C21
 
@@ -358,7 +358,7 @@ Section 246 describes the peoples among whom this particular civil society seeks
 
 **范围**　黑格尔在这里所作的比较限定了寻找的去向。两地说的是同一种资料。后一个分句改说一般的工艺，未指明一件特定产品。两种描述可以同时适用。句末用的是 suchen。
 
-[Lean · thePeoplesAmongWhomConsumersAreSought](PhilosophyLean/HegelSpiritRight.lean#L5100)
+[Lean · thePeoplesAmongWhomConsumersAreSought](PhilosophyLean/HegelSpiritRight.lean#L5122)
 
 ## Hegel · Science of Logic
 
@@ -376,7 +376,7 @@ An analysis of the representation of a beginning can turn up a relation between 
 
 **范围**　分析把规定所作的区分分为对外的区别与内部差别，要求每项规定至少占一种，每种区分都须有相应中介。附证放开分类的数目，仍要求对每项规定都能找出一项需要中介的区分。
 
-[Lean · unmediatedBeginning](PhilosophyLean/HegelLogicSystem.lean#L92) · [beginningWithOpenModes](RevisitHegel.lean#L117)
+[Lean · unmediatedBeginning](PhilosophyLean/HegelLogicSystem.lean#L92) · [beginningWithOpenModes](RevisitHegel.lean#L108)
 
 ### C23
 
@@ -392,7 +392,7 @@ The descriptions of pure being and pure nothing each withhold determinate conten
 
 **范围**　纯有的内容为空是从开端分析和无中介推出的。纯无的内容为空另列作前提，依据是纯无段对空的直观与思维的说明。逐一比对规定还未涉及过渡。
 
-[Lean · fromOpeningToSameness](PhilosophyLean/HegelLogicSystem.lean#L124) · [forcedDestination](RevisitHegel.lean#L133)
+[Lean · fromOpeningToSameness](PhilosophyLean/HegelLogicSystem.lean#L124) · [forcedDestination](RevisitHegel.lean#L124)
 
 ### C24
 
@@ -408,7 +408,7 @@ At GW 11, 44–45 Hegel says that being and nothing have each already passed int
 
 **范围**　公式中第二种关系只须并非两向同时成立。证明选的是两个方向都不通的见证，还把两处内容取空。范围检验改用相同的非空内容。若只剩两个位置，另要求处处有去处且不得停在原位，附证已能推出双向通达，无须比较内容。
 
-[Lean · transitionUnderdetermined](PhilosophyLean/HegelLogicSystem.lean#L153) · [forcedDestination](RevisitHegel.lean#L133) · [twoPositions](RevisitHegel.lean#L152) · [Scope test](TranslationTests.lean#L49)
+[Lean · transitionUnderdetermined](PhilosophyLean/HegelLogicSystem.lean#L153) · [forcedDestination](RevisitHegel.lean#L124) · [twoPositions](RevisitHegel.lean#L143) · [Scope test](TranslationTests.lean#L49)
 
 ## Frege · The Foundations of Arithmetic
 

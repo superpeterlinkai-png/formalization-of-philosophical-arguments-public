@@ -2996,9 +2996,9 @@ end PhilosophyLean.Weatherson.Changes
 
 /-!
 J. David Velleman, Foundations for Moral Relativism (2015), II–VII.
-页码据第二增订版印刷书页。三项检验贯穿以下重读。
-一对备选能否相认、相反断言能否同真、交谈后有无可行的改革，所需的条件各异。
-在后两项检验中指明比较规则、可能情况及行动者能看见的线索。
+页码据第二增订版印刷书页。第 76–77 页说到许可判断里「我们」的所指。
+第 91–92 页从日常解释行为写到就一种做法交谈，第 98 页说明每次改变须有怎样的理由。
+最后几项读第七篇末尾，分别保留维勒曼关于进步和道德之名的措辞。
 -/
 namespace PhilosophyLean.Velleman.CrossReadings
 

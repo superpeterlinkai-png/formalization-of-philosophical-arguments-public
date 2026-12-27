@@ -173,164 +173,167 @@
 | 0397 | 《实践理性批判》pp. 122–123, AA V 69 with AA IV 423 | [把拒援准则作为普遍法则时失去的希望](notes/entries/02-KpV.md#0397) | [`universalRefusal`](PhilosophyLean/KantCritiques.lean#L4392) |
 | 0398 | 《实践理性批判》p. 123, AA V 69–70 with AA IV 423 | [意愿普遍拒援和在急难时保留希望](notes/entries/02-KpV.md#0398) | [`willAndHope`](PhilosophyLean/KantCritiques.lean#L4404) |
 | 0741 | 《精神现象学》Preface, ¶¶1–3, GW 9, 9–11 | [结果连同它的生成才是现实的整体](notes/entries/04-PhG.md#0741) | [`theResultTogetherWithItsBecoming`](PhilosophyLean/HegelSpiritRight.lean#L40) |
-| 0742 | 《精神现象学》Preface, ¶2, GW 9, 10 | [花蕾、花、果实在有机统一中的同等必要性](notes/entries/04-PhG.md#0742) | [`budBlossomAndFruit`](PhilosophyLean/HegelSpiritRight.lean#L1330) |
-| 0743 | 《精神现象学》Preface, ¶¶12–14, GW 9, 15–16 | [新科学初次出现时已经得到整体的概念](notes/entries/04-PhG.md#0743) | [`aNewScienceAtItsFirstAppearance`](PhilosophyLean/HegelSpiritRight.lean#L1214) |
-| 0744 | 《精神现象学》Preface, ¶¶15–16, GW 9, 16–18 | [同一公式在现成材料上的重复](notes/entries/04-PhG.md#0744) | [`repetitionOfTheOneFormula`](PhilosophyLean/HegelSpiritRight.lean#L1314) |
+| 0742 | 《精神现象学》Preface, ¶2, GW 9, 10 | [花蕾、花、果实在有机统一中的同等必要性](notes/entries/04-PhG.md#0742) | [`budBlossomAndFruit`](PhilosophyLean/HegelSpiritRight.lean#L1352) |
+| 0743 | 《精神现象学》Preface, ¶¶12–14, GW 9, 15–16 | [新科学初次出现时已经得到整体的概念](notes/entries/04-PhG.md#0743) | [`aNewScienceAtItsFirstAppearance`](PhilosophyLean/HegelSpiritRight.lean#L1236) |
+| 0744 | 《精神现象学》Preface, ¶¶15–16, GW 9, 16–18 | [同一公式在现成材料上的重复](notes/entries/04-PhG.md#0744) | [`repetitionOfTheOneFormula`](PhilosophyLean/HegelSpiritRight.lean#L1336) |
 | 0747 | 《精神现象学》Preface, ¶¶17–18, GW 9, 18 | [活的实体作为主体在成为他者中同自己中介](notes/entries/04-PhG.md#0747) | [`livingSubstanceAsSubject`](PhilosophyLean/HegelSpiritRight.lean#L97) |
 | 0748 | 《精神现象学》Preface, ¶19, GW 9, 18–19 | [本质要按其充分展开的形式来表述](notes/entries/04-PhG.md#0748) | [`formBelongsToTheEssence`](PhilosophyLean/HegelSpiritRight.lean#L115) |
-| 0749 | 《精神现象学》Preface, ¶¶12–13, 20, GW 9, 15–16, 19 | [作为开端的概念与经发展完成的整体](notes/entries/04-PhG.md#0749) | [`theWholeThroughItsDevelopment`](PhilosophyLean/HegelSpiritRight.lean#L1298) |
-| 0750 | 《精神现象学》Preface, ¶20, GW 9, 19 | [从一个词过渡到一句话已经有了中介](notes/entries/04-PhG.md#0750) | [`fromAWordToAProposition`](PhilosophyLean/HegelSpiritRight.lean#L1246) |
-| 0751 | 《精神现象学》Preface, ¶24, GW 9, 21–22 | [从原则自身引出的反驳也推进原则的展开](notes/entries/04-PhG.md#0751) | [`refutationFromThePrincipleItself`](PhilosophyLean/HegelSpiritRight.lean#L1260) |
-| 0752 | 《精神现象学》Preface, ¶25, GW 9, 22 | [精神的自我产生成为它自己实存于其中的要素](notes/entries/04-PhG.md#0752) | [`spiritKnowsItsOwnProduction`](PhilosophyLean/HegelSpiritRight.lean#L1277) |
+| 0749 | 《精神现象学》Preface, ¶¶12–13, 20, GW 9, 15–16, 19 | [作为开端的概念与经发展完成的整体](notes/entries/04-PhG.md#0749) | [`theWholeThroughItsDevelopment`](PhilosophyLean/HegelSpiritRight.lean#L1320) |
+| 0750 | 《精神现象学》Preface, ¶20, GW 9, 19 | [从一个词过渡到一句话已经有了中介](notes/entries/04-PhG.md#0750) | [`fromAWordToAProposition`](PhilosophyLean/HegelSpiritRight.lean#L1268) |
+| 0751 | 《精神现象学》Preface, ¶24, GW 9, 21–22 | [从原则自身引出的反驳也推进原则的展开](notes/entries/04-PhG.md#0751) | [`refutationFromThePrincipleItself`](PhilosophyLean/HegelSpiritRight.lean#L1282) |
+| 0752 | 《精神现象学》Preface, ¶25, GW 9, 22 | [精神的自我产生成为它自己实存于其中的要素](notes/entries/04-PhG.md#0752) | [`spiritKnowsItsOwnProduction`](PhilosophyLean/HegelSpiritRight.lean#L1299) |
 | 0753 | 《精神现象学》Preface, ¶¶18, 21, GW 9, 18–20 | [在他在中返回自身的同一](notes/entries/04-PhG.md#0753) | [`equalityRestoredInOtherness`](PhilosophyLean/HegelSpiritRight.lean#L130) |
 | 0754 | 《精神现象学》Preface, ¶21, GW 9, 19–20 | [胚胎自在地是人，理性经教养才自为地是人](notes/entries/04-PhG.md#0754) | [`theEmbryoAndEducatedReason`](PhilosophyLean/HegelSpiritRight.lean#L177) |
 | 0755 | 《精神现象学》Preface, ¶¶18, 22, GW 9, 18, 20 | [开端本身是目的，实行了的目的才是结果](notes/entries/04-PhG.md#0755) | [`theBeginningAsTheEnd`](PhilosophyLean/HegelSpiritRight.lean#L195) |
 | 0756 | 《精神现象学》Preface, ¶23, GW 9, 20–21 | [「上帝是永恒者」的主词先被安放在一个固定点上](notes/entries/04-PhG.md#0756) | [`theFixedSubjectOfAPredication`](PhilosophyLean/HegelSpiritRight.lean#L215) |
-| 0757 | 《精神现象学》Preface, ¶24, GW 9, 21–22 | [原则得到积极发挥时，开端的片面形式随之被否定](notes/entries/04-PhG.md#0757) | [`carryingOutTheBeginning`](PhilosophyLean/HegelSpiritRight.lean#L1416) |
-| 0758 | 《精神现象学》Preface, ¶37, GW 9, 29–30 | [我同对象的不相等也是实体同自身的不相等](notes/entries/04-PhG.md#0758) | [`inequalityAsTheMovementOfSubstance`](PhilosophyLean/HegelSpiritRight.lean#L1349) |
-| 0759 | 《精神现象学》Preface, ¶¶38–39, GW 9, 30–31 | [知同实体的相等从区别活动中生成](notes/entries/04-PhG.md#0759) | [`equalityThatHasComeToBe`](PhilosophyLean/HegelSpiritRight.lean#L1366) |
-| 0760 | 《精神现象学》Preface, ¶39, GW 9, 30–31 | [不相等作为否定者留在真理中，虚假之为虚假已经扬弃](notes/entries/04-PhG.md#0760) | [`theFalseAsFalse`](PhilosophyLean/HegelSpiritRight.lean#L1385) |
-| 0761 | 《精神现象学》Preface, ¶42, GW 9, 31–32 | [几何学家须懂得证明，证明的运动在定理里已经过去](notes/entries/04-PhG.md#0761) | [`theProofAndTheGeometer`](PhilosophyLean/HegelSpiritRight.lean#L1521) |
-| 0762 | 《精神现象学》Preface, ¶¶42–44, GW 9, 31–33 | [作图把直角三角形拆开，证明终了才恢复原形](notes/entries/04-PhG.md#0762) | [`theTriangleInTheConstruction`](PhilosophyLean/HegelSpiritRight.lean#L1541) |
+| 0757 | 《精神现象学》Preface, ¶24, GW 9, 21–22 | [原则得到积极发挥时，开端的片面形式随之被否定](notes/entries/04-PhG.md#0757) | [`carryingOutTheBeginning`](PhilosophyLean/HegelSpiritRight.lean#L1438) |
+| 0758 | 《精神现象学》Preface, ¶37, GW 9, 29–30 | [我同对象的不相等也是实体同自身的不相等](notes/entries/04-PhG.md#0758) | [`inequalityAsTheMovementOfSubstance`](PhilosophyLean/HegelSpiritRight.lean#L1371) |
+| 0759 | 《精神现象学》Preface, ¶¶38–39, GW 9, 30–31 | [知同实体的相等从区别活动中生成](notes/entries/04-PhG.md#0759) | [`equalityThatHasComeToBe`](PhilosophyLean/HegelSpiritRight.lean#L1388) |
+| 0760 | 《精神现象学》Preface, ¶39, GW 9, 30–31 | [不相等作为否定者留在真理中，虚假之为虚假已经扬弃](notes/entries/04-PhG.md#0760) | [`theFalseAsFalse`](PhilosophyLean/HegelSpiritRight.lean#L1407) |
+| 0761 | 《精神现象学》Preface, ¶42, GW 9, 31–32 | [几何学家须懂得证明，证明的运动在定理里已经过去](notes/entries/04-PhG.md#0761) | [`theProofAndTheGeometer`](PhilosophyLean/HegelSpiritRight.lean#L1543) |
+| 0762 | 《精神现象学》Preface, ¶¶42–44, GW 9, 31–33 | [作图把直角三角形拆开，证明终了才恢复原形](notes/entries/04-PhG.md#0762) | [`theTriangleInTheConstruction`](PhilosophyLean/HegelSpiritRight.lean#L1563) |
 | 0763 | 《精神现象学》Introduction, ¶¶81–85, GW 9, 58–60 | [知和尺度都在意识自身之中](notes/entries/04-PhG.md#0763) | [`consciousnessSuppliesTheMeasure`](PhilosophyLean/HegelSpiritRight.lean#L235) |
 | 0764 | 《精神现象学》Introduction, ¶¶85–86, GW 9, 59–60 | [知的改变也使原先的尺度成为受检验者](notes/entries/04-PhG.md#0764) | [`theMeasureChangesInTheExamination`](PhilosophyLean/HegelSpiritRight.lean#L250) |
-| 0765 | 《精神现象学》Introduction, ¶¶78–79, 87, GW 9, 56–57, 60–61 | [结果是这一种知的无，从规定的否定中生出新形态](notes/entries/04-PhG.md#0765) | [`theNothingOfThisKnowing`](PhilosophyLean/HegelSpiritRight.lean#L1558) |
-| 0766 | 《精神现象学》Introduction, ¶¶86–88, GW 9, 60–61 | [新对象的内容显给意识，它的生成也显给我们](notes/entries/04-PhG.md#0766) | [`theNewObjectAndItsComingToBe`](PhilosophyLean/HegelSpiritRight.lean#L1574) |
+| 0765 | 《精神现象学》Introduction, ¶¶78–79, 87, GW 9, 56–57, 60–61 | [结果是这一种知的无，从规定的否定中生出新形态](notes/entries/04-PhG.md#0765) | [`theNothingOfThisKnowing`](PhilosophyLean/HegelSpiritRight.lean#L1580) |
+| 0766 | 《精神现象学》Introduction, ¶¶86–88, GW 9, 60–61 | [新对象的内容显给意识，它的生成也显给我们](notes/entries/04-PhG.md#0766) | [`theNewObjectAndItsComingToBe`](PhilosophyLean/HegelSpiritRight.lean#L1596) |
 | 0767 | 《精神现象学》I, ¶¶90–94, GW 9, 63–64 | [感性确定性中的这个我和这个对象](notes/entries/04-PhG.md#0767) | [`theTwoThisesOfSenseCertainty`](PhilosophyLean/HegelSpiritRight.lean#L270) |
 | 0768 | 《精神现象学》I, ¶¶98–100, GW 9, 65–66 | [转身以后树换成房屋，「这里」依旧](notes/entries/04-PhG.md#0768) | [`theHereOfTreeAndHouse`](PhilosophyLean/HegelSpiritRight.lean#L286) |
-| 0769 | 《精神现象学》I, ¶¶100–103, GW 9, 66–67 | [两个「我」都以亲眼所见担保「这里」的真理](notes/entries/04-PhG.md#0769) | [`theSameAssuranceOfSeeing`](PhilosophyLean/HegelSpiritRight.lean#L1591) |
-| 0770 | 《精神现象学》I, ¶¶103–107, GW 9, 66–68 | [指出现在、说它曾是、再否定这个曾是](notes/entries/04-PhG.md#0770) | [`theNowAsShownAndAsHavingBeen`](PhilosophyLean/HegelSpiritRight.lean#L1607) |
-| 0771 | 《精神现象学》I, ¶107, GW 9, 68 | [一天包含许多小时，一小时又包含许多分钟](notes/entries/04-PhG.md#0771) | [`theManyNowsWithinTheDay`](PhilosophyLean/HegelSpiritRight.lean#L1640) |
-| 0772 | 《精神现象学》I, ¶¶108–110, GW 9, 68–70 | [说「这张纸」和指给人看这张纸](notes/entries/04-PhG.md#0772) | [`sayingAndShowingThisSheetOfPaper`](PhilosophyLean/HegelSpiritRight.lean#L1655) |
-| 0773 | 《精神现象学》II, ¶111, GW 9, 71 | [指示的运动展开的环节聚合为知觉对象](notes/entries/04-PhG.md#0773) | [`theMomentsOfPerceivingAndItsObject`](PhilosophyLean/HegelSpiritRight.lean#L1681) |
-| 0774 | 《精神现象学》II, ¶¶112–113, GW 9, 71–72 | [「这个」的扬弃把感性直接性保存为普遍的直接性](notes/entries/04-PhG.md#0774) | [`theSensibleInTheSublatedThis`](PhilosophyLean/HegelSpiritRight.lean#L1693) |
-| 0775 | 《精神现象学》II, ¶113, GW 9, 72 | [白、辛、立方形和一定的重量都遍在这块盐的同一个这里](notes/entries/04-PhG.md#0775) | [`thePropertiesThroughoutThisSalt`](PhilosophyLean/HegelSpiritRight.lean#L1708) |
-| 0776 | 《精神现象学》II, ¶¶113–115, 120, GW 9, 72–73, 76 | [盐的白同辛共在而同黑相斥](notes/entries/04-PhG.md#0776) | [`whitenessSharpnessAndTheExclusionOfBlack`](PhilosophyLean/HegelSpiritRight.lean#L1721) |
+| 0769 | 《精神现象学》I, ¶¶100–103, GW 9, 66–67 | [两个「我」都以亲眼所见担保「这里」的真理](notes/entries/04-PhG.md#0769) | [`theSameAssuranceOfSeeing`](PhilosophyLean/HegelSpiritRight.lean#L1613) |
+| 0770 | 《精神现象学》I, ¶¶103–107, GW 9, 66–68 | [指出现在、说它曾是、再否定这个曾是](notes/entries/04-PhG.md#0770) | [`theNowAsShownAndAsHavingBeen`](PhilosophyLean/HegelSpiritRight.lean#L1629) |
+| 0771 | 《精神现象学》I, ¶107, GW 9, 68 | [一天包含许多小时，一小时又包含许多分钟](notes/entries/04-PhG.md#0771) | [`theManyNowsWithinTheDay`](PhilosophyLean/HegelSpiritRight.lean#L1662) |
+| 0772 | 《精神现象学》I, ¶¶108–110, GW 9, 68–70 | [说「这张纸」和指给人看这张纸](notes/entries/04-PhG.md#0772) | [`sayingAndShowingThisSheetOfPaper`](PhilosophyLean/HegelSpiritRight.lean#L1677) |
+| 0773 | 《精神现象学》II, ¶111, GW 9, 71 | [指示的运动展开的环节聚合为知觉对象](notes/entries/04-PhG.md#0773) | [`theMomentsOfPerceivingAndItsObject`](PhilosophyLean/HegelSpiritRight.lean#L1703) |
+| 0774 | 《精神现象学》II, ¶¶112–113, GW 9, 71–72 | [「这个」的扬弃把感性直接性保存为普遍的直接性](notes/entries/04-PhG.md#0774) | [`theSensibleInTheSublatedThis`](PhilosophyLean/HegelSpiritRight.lean#L1715) |
+| 0775 | 《精神现象学》II, ¶113, GW 9, 72 | [白、辛、立方形和一定的重量都遍在这块盐的同一个这里](notes/entries/04-PhG.md#0775) | [`thePropertiesThroughoutThisSalt`](PhilosophyLean/HegelSpiritRight.lean#L1730) |
+| 0776 | 《精神现象学》II, ¶¶113–115, 120, GW 9, 72–73, 76 | [盐的白同辛共在而同黑相斥](notes/entries/04-PhG.md#0776) | [`whitenessSharpnessAndTheExclusionOfBlack`](PhilosophyLean/HegelSpiritRight.lean#L1743) |
 | 0777 | 《精神现象学》II, ¶¶114–115, GW 9, 72–73 | [「也」中同在的性质与「一」所排斥的对立性质](notes/entries/04-PhG.md#0777) | [`theAlsoAndTheExcludingOne`](PhilosophyLean/HegelSpiritRight.lean#L302) |
-| 0778 | 《精神现象学》II, ¶¶118–119, GW 9, 75–76 | [知觉者先把白、辛和立方形的差别归到自己的感官](notes/entries/04-PhG.md#0778) | [`eyeTongueAndTouch`](PhilosophyLean/HegelSpiritRight.lean#L1737) |
-| 0779 | 《精神现象学》II, ¶¶120–122, GW 9, 76–77 | [各物同样是「一」，这一物借自己的规定性排斥别物](notes/entries/04-PhG.md#0779) | [`theThingExcludesThroughItsDeterminacy`](PhilosophyLean/HegelSpiritRight.lean#L1757) |
-| 0780 | 《精神现象学》II, ¶¶123–126, GW 9, 77–78 | [使一物有别于他物的特性也使它同他物发生关系](notes/entries/04-PhG.md#0780) | [`thePropertyOnWhichIndependenceFounders`](PhilosophyLean/HegelSpiritRight.lean#L1772) |
-| 0781 | 《精神现象学》II, ¶¶124, 127–128, GW 9, 77–79 | [必要的多样性被称为非本质的，区分只留在言辞里](notes/entries/04-PhG.md#0781) | [`theNecessaryButInessentialManifold`](PhilosophyLean/HegelSpiritRight.lean#L1787) |
-| 0782 | 《精神现象学》II, ¶¶128–130, GW 9, 79–80 | [「就……而言」的最后一道区分消失](notes/entries/04-PhG.md#0782) | [`forItselfInBeingForAnother`](PhilosophyLean/HegelSpiritRight.lean#L1805) |
-| 0783 | 《精神现象学》III, ¶¶132–134, GW 9, 82–83 | [自为和为他的统一也是内容本身的规定](notes/entries/04-PhG.md#0783) | [`theUnconditionedUniversalAsContent`](PhilosophyLean/HegelSpiritRight.lean#L1829) |
-| 0784 | 《精神现象学》III, ¶¶135–136, GW 9, 83–85 | [诸质的独立存在和它们回到一的运动](notes/entries/04-PhG.md#0784) | [`theMediumAndTheReflectedOne`](PhilosophyLean/HegelSpiritRight.lean#L1848) |
-| 0785 | 《精神现象学》III, ¶136, GW 9, 83–85 | [退回自身的力必须表现自己](notes/entries/04-PhG.md#0785) | [`forceInItsExpression`](PhilosophyLean/HegelSpiritRight.lean#L1869) |
-| 0786 | 《精神现象学》III, ¶137, GW 9, 85 | [力被激发表现自己，又被激发返回自身](notes/entries/04-PhG.md#0786) | [`theTwoSolicitations`](PhilosophyLean/HegelSpiritRight.lean#L1887) |
-| 0787 | 《精神现象学》III, ¶¶137–138, GW 9, 85–86 | [以媒介和一的形态出现的他者本身也是力](notes/entries/04-PhG.md#0787) | [`theOtherIsItselfForce`](PhilosophyLean/HegelSpiritRight.lean#L1906) |
-| 0788 | 《精神现象学》III, ¶¶138–139, GW 9, 85–86 | [充当激发者的力由另一力激发才有这一职分](notes/entries/04-PhG.md#0788) | [`solicitedToSolicit`](PhilosophyLean/HegelSpiritRight.lean#L1920) |
-| 0789 | 《精神现象学》III, ¶¶139–140, 148, GW 9, 86–87, 90–91 | [主动和被动在力的内容上显为退回自身和普遍媒介](notes/entries/04-PhG.md#0789) | [`formAndContentInThePlayOfForces`](PhilosophyLean/HegelSpiritRight.lean#L1933) |
-| 0790 | 《精神现象学》III, ¶¶139–141, GW 9, 86–87 | [两力只有在接触和中介中才是其所是](notes/entries/04-PhG.md#0790) | [`theForcesAreWhatTheyAreInContact`](PhilosophyLean/HegelSpiritRight.lean#L1949) |
-| 0791 | 《精神现象学》III, ¶¶144–146, GW 9, 89–90 | [内在被当作现象纯粹的无时，其中无物可知](notes/entries/04-PhG.md#0791) | [`theEmptyBeyond`](PhilosophyLean/HegelSpiritRight.lean#L1966) |
-| 0792 | 《精神现象学》III, ¶¶143–148, GW 9, 88–91 | [内在从现象产生，也由现象充实](notes/entries/04-PhG.md#0792) | [`appearanceFillsTheInner`](PhilosophyLean/HegelSpiritRight.lean#L1979) |
+| 0778 | 《精神现象学》II, ¶¶118–119, GW 9, 75–76 | [知觉者先把白、辛和立方形的差别归到自己的感官](notes/entries/04-PhG.md#0778) | [`eyeTongueAndTouch`](PhilosophyLean/HegelSpiritRight.lean#L1759) |
+| 0779 | 《精神现象学》II, ¶¶120–122, GW 9, 76–77 | [各物同样是「一」，这一物借自己的规定性排斥别物](notes/entries/04-PhG.md#0779) | [`theThingExcludesThroughItsDeterminacy`](PhilosophyLean/HegelSpiritRight.lean#L1779) |
+| 0780 | 《精神现象学》II, ¶¶123–126, GW 9, 77–78 | [使一物有别于他物的特性也使它同他物发生关系](notes/entries/04-PhG.md#0780) | [`thePropertyOnWhichIndependenceFounders`](PhilosophyLean/HegelSpiritRight.lean#L1794) |
+| 0781 | 《精神现象学》II, ¶¶124, 127–128, GW 9, 77–79 | [必要的多样性被称为非本质的，区分只留在言辞里](notes/entries/04-PhG.md#0781) | [`theNecessaryButInessentialManifold`](PhilosophyLean/HegelSpiritRight.lean#L1809) |
+| 0782 | 《精神现象学》II, ¶¶128–130, GW 9, 79–80 | [「就……而言」的最后一道区分消失](notes/entries/04-PhG.md#0782) | [`forItselfInBeingForAnother`](PhilosophyLean/HegelSpiritRight.lean#L1827) |
+| 0783 | 《精神现象学》III, ¶¶132–134, GW 9, 82–83 | [自为和为他的统一也是内容本身的规定](notes/entries/04-PhG.md#0783) | [`theUnconditionedUniversalAsContent`](PhilosophyLean/HegelSpiritRight.lean#L1851) |
+| 0784 | 《精神现象学》III, ¶¶135–136, GW 9, 83–85 | [诸质的独立存在和它们回到一的运动](notes/entries/04-PhG.md#0784) | [`theMediumAndTheReflectedOne`](PhilosophyLean/HegelSpiritRight.lean#L1870) |
+| 0785 | 《精神现象学》III, ¶136, GW 9, 83–85 | [退回自身的力必须表现自己](notes/entries/04-PhG.md#0785) | [`forceInItsExpression`](PhilosophyLean/HegelSpiritRight.lean#L1891) |
+| 0786 | 《精神现象学》III, ¶137, GW 9, 85 | [力被激发表现自己，又被激发返回自身](notes/entries/04-PhG.md#0786) | [`theTwoSolicitations`](PhilosophyLean/HegelSpiritRight.lean#L1909) |
+| 0787 | 《精神现象学》III, ¶¶137–138, GW 9, 85–86 | [以媒介和一的形态出现的他者本身也是力](notes/entries/04-PhG.md#0787) | [`theOtherIsItselfForce`](PhilosophyLean/HegelSpiritRight.lean#L1928) |
+| 0788 | 《精神现象学》III, ¶¶138–139, GW 9, 85–86 | [充当激发者的力由另一力激发才有这一职分](notes/entries/04-PhG.md#0788) | [`solicitedToSolicit`](PhilosophyLean/HegelSpiritRight.lean#L1942) |
+| 0789 | 《精神现象学》III, ¶¶139–140, 148, GW 9, 86–87, 90–91 | [主动和被动在力的内容上显为退回自身和普遍媒介](notes/entries/04-PhG.md#0789) | [`formAndContentInThePlayOfForces`](PhilosophyLean/HegelSpiritRight.lean#L1955) |
+| 0790 | 《精神现象学》III, ¶¶139–141, GW 9, 86–87 | [两力只有在接触和中介中才是其所是](notes/entries/04-PhG.md#0790) | [`theForcesAreWhatTheyAreInContact`](PhilosophyLean/HegelSpiritRight.lean#L1971) |
+| 0791 | 《精神现象学》III, ¶¶144–146, GW 9, 89–90 | [内在被当作现象纯粹的无时，其中无物可知](notes/entries/04-PhG.md#0791) | [`theEmptyBeyond`](PhilosophyLean/HegelSpiritRight.lean#L1988) |
+| 0792 | 《精神现象学》III, ¶¶143–148, GW 9, 88–91 | [内在从现象产生，也由现象充实](notes/entries/04-PhG.md#0792) | [`appearanceFillsTheInner`](PhilosophyLean/HegelSpiritRight.lean#L2001) |
 | 0793 | 《精神现象学》III, ¶¶148–149, GW 9, 90–91 | [力的诸种对立归到一个普遍差别，表现为规律](notes/entries/04-PhG.md#0793) | [`theUniversalDifferenceAsLaw`](PhilosophyLean/HegelSpiritRight.lean#L313) |
-| 0794 | 《精神现象学》III, ¶150, GW 9, 91–92 | [规律在现象中出现，现象的具体情形仍有变化](notes/entries/04-PhG.md#0794) | [`aLawAmidChangingCircumstances`](PhilosophyLean/HegelSpiritRight.lean#L2497) |
-| 0795 | 《精神现象学》III, ¶¶150–151, GW 9, 91–93 | [普遍吸引说出普遍的合规律性，略去了落体与天体运动各自的规定](notes/entries/04-PhG.md#0795) | [`fallingBodiesAndCelestialMotion`](PhilosophyLean/HegelSpiritRight.lean#L2513) |
-| 0796 | 《精神现象学》III, ¶152, GW 9, 93–94 | [正电之为正已包含对负电的关系](notes/entries/04-PhG.md#0796) | [`positiveElectricityInRelationToNegative`](PhilosophyLean/HegelSpiritRight.lean#L2535) |
-| 0797 | 《精神现象学》III, ¶152, GW 9, 93–94 | [把正负写进电的定义，存在的根据仍有待说明](notes/entries/04-PhG.md#0797) | [`theExistenceOfElectricityAndItsDefinition`](PhilosophyLean/HegelSpiritRight.lean#L2557) |
-| 0798 | 《精神现象学》III, ¶153, GW 9, 94 | [运动分为时间和空间，这些部分本身仍可分开设想](notes/entries/04-PhG.md#0798) | [`timeSpaceAndThePartsOfMotion`](PhilosophyLean/HegelSpiritRight.lean#L2578) |
-| 0799 | 《精神现象学》III, ¶¶154–155, GW 9, 94–95 | [说明闪电时，知性把规律同力分开又收回这一区别](notes/entries/04-PhG.md#0799) | [`lightningInTheExplanation`](PhilosophyLean/HegelSpiritRight.lean#L2593) |
-| 0800 | 《精神现象学》III, ¶¶156–157, GW 9, 96–97 | [第二条规律把变动本身的持久性带进规律王国](notes/entries/04-PhG.md#0800) | [`theConstancyOfInconstancy`](PhilosophyLean/HegelSpiritRight.lean#L2931) |
-| 0801 | 《精神现象学》III, ¶¶158–159, GW 9, 97–98 | [南极的对极就在同一磁体上](notes/entries/04-PhG.md#0801) | [`oppositePolesOnTheSameMagnet`](PhilosophyLean/HegelSpiritRight.lean#L2947) |
-| 0802 | 《精神现象学》III, ¶¶158–159, GW 9, 97–98 | [现实的刑罚使法律恢复效力，惩罚活动也随之终止](notes/entries/04-PhG.md#0802) | [`actualPunishmentAndTheRestoredLaw`](PhilosophyLean/HegelSpiritRight.lean#L2962) |
-| 0803 | 《精神现象学》III, ¶¶160–161, GW 9, 98–99 | [在内在差别中，对立者自身包含它的他者](notes/entries/04-PhG.md#0803) | [`theOppositeHasItsOtherInIt`](PhilosophyLean/HegelSpiritRight.lean#L2982) |
-| 0804 | 《精神现象学》III, ¶162, GW 9, 99–100 | [把差别排在统一之外，已经造成分裂](notes/entries/04-PhG.md#0804) | [`unitySetBesideDifference`](PhilosophyLean/HegelSpiritRight.lean#L2997) |
-| 0805 | 《精神现象学》III, ¶¶154–155, 163–164, GW 9, 94–95, 100–102 | [说明的运动已写出自我意识的活动，知性眼前却仍是电、距离和速度](notes/entries/04-PhG.md#0805) | [`theMovementOfExplanationAndItsObject`](PhilosophyLean/HegelSpiritRight.lean#L3032) |
-| 0806 | 《精神现象学》III, ¶¶163–165, GW 9, 100–102 | [我区别我自己，同时知道所区别的仍是我](notes/entries/04-PhG.md#0806) | [`distinguishingMyselfFromMyself`](PhilosophyLean/HegelSpiritRight.lean#L3050) |
-| 0807 | 《精神现象学》IV, ¶167, GW 9, 104 | [“我就是我”中当即消失的差别](notes/entries/04-PhG.md#0807) | [`returnFromOtherness`](PhilosophyLean/HegelSpiritRight.lean#L3546) |
-| 0808 | 《精神现象学》IV, ¶¶167–168, GW 9, 104–105 | [带着否定标记的对象自在地是有生命的](notes/entries/04-PhG.md#0808) | [`objectOfDesireIsLiving`](PhilosophyLean/HegelSpiritRight.lean#L3572) |
-| 0809 | 《精神现象学》IV, ¶¶169–172, GW 9, 105–107 | [生命过程在消解个体形态中重新分化](notes/entries/04-PhG.md#0809) | [`lifeArticulatesItself`](PhilosophyLean/HegelSpiritRight.lean#L3588) |
-| 0810 | 《精神现象学》IV, ¶¶174–175, GW 9, 107–108 | [欲望在满足中对对象的依赖](notes/entries/04-PhG.md#0810) | [`desire_depends_on_its_object`](PhilosophyLean/HegelSpiritRight.lean#L3604) |
-| 0811 | 《精神现象学》IV, ¶175, GW 9, 107–108 | [对象和欲望的再生产](notes/entries/04-PhG.md#0811) | [`independent_object_regenerates`](PhilosophyLean/HegelSpiritRight.lean#L3610) |
-| 0812 | 《精神现象学》IV, ¶¶175–177, GW 9, 108–109 | [另一个自我意识作为满足的对象](notes/entries/04-PhG.md#0812) | [`satisfactionInAnotherSelf`](PhilosophyLean/HegelSpiritRight.lean#L3636) |
-| 0813 | 《精神现象学》IV, ¶176, GW 9, 108 | [仅仅有生命的形态随其差别而消失](notes/entries/04-PhG.md#0813) | [`disappearanceOfTheLivingShape`](PhilosophyLean/HegelSpiritRight.lean#L3621) |
-| 0814 | 《精神现象学》IV A, ¶¶182–184, GW 9, 110 | [各自履行向对方提出的要求，并看见对方也这样做](notes/entries/04-PhG.md#0814) | [`actionAskedOfTheOther`](PhilosophyLean/HegelSpiritRight.lean#L3649) |
-| 0815 | 《精神现象学》IV A, ¶¶185–186, GW 9, 110–111 | [最初相遇时各自对自己的确定性](notes/entries/04-PhG.md#0815) | [`certaintyBeforeTheTest`](PhilosophyLean/HegelSpiritRight.lean#L3689) |
-| 0816 | 《精神现象学》IV A, ¶¶187–189, GW 9, 111–112 | [死亡使双方无法经由对方回到自身](notes/entries/04-PhG.md#0816) | [`deathEndsTheExchange`](PhilosophyLean/HegelSpiritRight.lean#L3701) |
-| 0817 | 《精神现象学》IV A, ¶190, GW 9, 112–113 | [主人通过服役者同物发生关系](notes/entries/04-PhG.md#0817) | [`mediated_enjoyment`](PhilosophyLean/HegelSpiritRight.lean#L3744) |
-| 0818 | 《精神现象学》IV A, ¶192, GW 9, 114 | [主人获得确证的来源](notes/entries/04-PhG.md#0818) | [`dependent_confirmation`](PhilosophyLean/HegelSpiritRight.lean#L3754) |
-| 0819 | 《精神现象学》IV A, ¶¶190, 195, GW 9, 113–115 | [物对劳动者的独立性使否定成为持久的形式](notes/entries/04-PhG.md#0819) | [`labourHoldsBackDisappearance`](PhilosophyLean/HegelSpiritRight.lean#L3763) |
-| 0820 | 《精神现象学》IV A, ¶196, GW 9, 115–116 | [反思中的恐惧、服役和赋形](notes/entries/04-PhG.md#0820) | [`fear_service_formation_are_jointly_required`](PhilosophyLean/HegelSpiritRight.lean#L3778) |
-| 0824 | 《精神现象学》IV A, ¶¶195–196, GW 9, 114–116 | [在物的形式中认出自己的活动](notes/entries/04-PhG.md#0824) | [`labour_preserves_form`](PhilosophyLean/HegelSpiritRight.lean#L364) |
-| 0825 | 《精神现象学》IV A, ¶196, GW 9, 116 | [技能的作用范围](notes/entries/04-PhG.md#0825) | [`skill_over_some_is_not_universal`](PhilosophyLean/HegelSpiritRight.lean#L4697) |
-| 0826 | 《精神现象学》IV A, ¶¶194, 196, GW 9, 114–116 | [意识中尚未动摇的规定](notes/entries/04-PhG.md#0826) | [`partial_fear`](PhilosophyLean/HegelSpiritRight.lean#L4706) |
-| 0827 | 《精神现象学》IV B, ¶197, GW 9, 116–117 | [形式和自为存在对我们显为同一](notes/entries/04-PhG.md#0827) | [`form_for_us`](PhilosophyLean/HegelSpiritRight.lean#L4717) |
-| 0828 | 《精神现象学》IV B, ¶197, GW 9, 116–117 | [把握确定的内容时仍同自身在一起](notes/entries/04-PhG.md#0828) | [`atHomeInTheConcept`](PhilosophyLean/HegelSpiritRight.lean#L4728) |
-| 0829 | 《精神现象学》IV B, ¶199, GW 9, 117–118 | [思维中的自由与依附处境](notes/entries/04-PhG.md#0829) | [`stoic_freedom`](PhilosophyLean/HegelSpiritRight.lean#L372) |
-| 0830 | 《精神现象学》IV B, ¶200, GW 9, 118 | [行动所需的善与把握世界所需的真](notes/entries/04-PhG.md#0830) | [`contentForActionAndThought`](PhilosophyLean/HegelSpiritRight.lean#L4744) |
-| 0831 | 《精神现象学》IV B, ¶¶200–201, GW 9, 118–119 | [思想消除异己的存在，概念的规定性仍从外而来](notes/entries/04-PhG.md#0831) | [`determinacyOfTheGivenConcept`](PhilosophyLean/HegelSpiritRight.lean#L4763) |
-| 0832 | 《精神现象学》IV B, ¶¶202–204, GW 9, 119–120 | [怀疑的活动也及于自己使对象有效的方式](notes/entries/04-PhG.md#0832) | [`negatingHowTheObjectCounts`](PhilosophyLean/HegelSpiritRight.lean#L4788) |
-| 0833 | 《精神现象学》IV B, ¶205, GW 9, 121 | [宣告绝对消逝时，宣告这件事存在](notes/entries/04-PhG.md#0833) | [`speakingAndSeeing`](PhilosophyLean/HegelSpiritRight.lean#L4800) |
-| 0834 | 《精神现象学》IV B, ¶¶204–205, GW 9, 120–121 | [怀疑者在否定个别规定中保持自己的安静](notes/entries/04-PhG.md#0834) | [`tranquillityInNegation`](PhilosophyLean/HegelSpiritRight.lean#L4820) |
-| 0835 | 《精神现象学》IV B, ¶205, GW 9, 121 | [把怀疑者刚说出的不相等再摆到他面前](notes/entries/04-PhG.md#0835) | [`answeringWhatWasJustSaid`](PhilosophyLean/HegelSpiritRight.lean#L4832) |
-| 0836 | 《精神现象学》IV B, ¶205, GW 9, 121 | [口头宣布虚妄的伦理规定仍在支配行动](notes/entries/04-PhG.md#0836) | [`whatMovesTheSceptic`](PhilosophyLean/HegelSpiritRight.lean#L382) |
-| 0837 | 《精神现象学》IV B, ¶¶207–209, GW 9, 122–123 | [上升到不变者的仍是这个个别意识](notes/entries/04-PhG.md#0837) | [`individualityInTheAscent`](PhilosophyLean/HegelSpiritRight.lean#L4849) |
-| 0838 | 《精神现象学》IV B, ¶¶210–211, GW 9, 123 | [从不变者具有个别形态到在其中找到自己](notes/entries/04-PhG.md#0838) | [`thisIndividualInTheUnchangeable`](PhilosophyLean/HegelSpiritRight.lean#L4865) |
-| 0839 | 《精神现象学》IV B, ¶212, GW 9, 124 | [感性个别者在时间中消逝，在空间中始终遥远](notes/entries/04-PhG.md#0839) | [`distanceOfTheSensibleIndividual`](PhilosophyLean/HegelSpiritRight.lean#L4893) |
-| 0840 | 《精神现象学》IV B, ¶¶216–218, GW 9, 125–126 | [坟墓也不能成为长久的占有](notes/entries/04-PhG.md#0840) | [`relinquishingTheGrave`](PhilosophyLean/HegelSpiritRight.lean#L6369) |
-| 0841 | 《精神现象学》IV B, ¶¶219–221, GW 9, 127–128 | [劳动所改变的世界和所用的力量都被看作赐予](notes/entries/04-PhG.md#0841) | [`powersAndWorldAsGifts`](PhilosophyLean/HegelSpiritRight.lean#L6383) |
-| 0842 | 《精神现象学》IV B, ¶¶224–226, GW 9, 129 | [在对付个别性的努力中仍同不变者相关](notes/entries/04-PhG.md#0842) | [`absorbedInCombatingItself`](PhilosophyLean/HegelSpiritRight.lean#L6397) |
-| 0843 | 《精神现象学》IV B, ¶¶228–229, GW 9, 130 | [交出决定，舍弃财物与享用，从事自己不懂的事](notes/entries/04-PhG.md#0843) | [`renouncingMoreThanDecision`](PhilosophyLean/HegelSpiritRight.lean#L6413) |
-| 0844 | 《精神现象学》IV B–V, ¶¶227, 230–231, GW 9, 129–132 | [中项向两端分别说出的内容](notes/entries/04-PhG.md#0844) | [`whatTheMiddleSaysToEach`](PhilosophyLean/HegelSpiritRight.lean#L6428) |
-| 0845 | 《精神现象学》V, ¶¶233–234, GW 9, 133–134 | [理性援引直接的自我意识，也承认另一份确定性](notes/entries/04-PhG.md#0845) | [`immediacyOfTheTwoAssurances`](PhilosophyLean/HegelSpiritRight.lean#L6444) |
-| 0846 | 《精神现象学》V, ¶¶238–239, GW 9, 136–137 | [「一切都是我的」还须借助异己的刺激来取得内容](notes/entries/04-PhG.md#0846) | [`contentOfTheEmptyMine`](PhilosophyLean/HegelSpiritRight.lean#L6456) |
-| 0847 | 《精神现象学》V A a, ¶¶246–248, GW 9, 140–142 | [事物本身的过渡打乱依标志作出的区分](notes/entries/04-PhG.md#0847) | [`transitionsAmongMarks`](PhilosophyLean/HegelSpiritRight.lean#L6472) |
-| 0848 | 《精神现象学》V A a, ¶¶249–250, GW 9, 142–143 | [承认石头下落的规律并未要求试遍每一块石头](notes/entries/04-PhG.md#0848) | [`validityOfTheLawOfFalling`](PhilosophyLean/HegelSpiritRight.lean#L395) |
-| 0849 | 《精神现象学》V A a, ¶251, GW 9, 143–144 | [实验解除正负电同玻璃、树脂的固定联系](notes/entries/04-PhG.md#0849) | [`electricityReleasedFromItsMaterial`](PhilosophyLean/HegelSpiritRight.lean#L6490) |
-| 0850 | 《精神现象学》V A a, ¶¶254–257, GW 9, 145–147 | [有机体的活动以自身为开端和结果](notes/entries/04-PhG.md#0850) | [`organismAsItsOwnEnd`](PhilosophyLean/HegelSpiritRight.lean#L6508) |
-| 0851 | 《精神现象学》V A a, ¶¶258–260, GW 9, 147–149 | [观察看见有机体维持自身，却把目的放在另一个知性里](notes/entries/04-PhG.md#0851) | [`purposeInWhatIsObserved`](PhilosophyLean/HegelSpiritRight.lean#L6522) |
-| 0852 | 《精神现象学》V A c, ¶322, GW 9, 178–179 | [完成的行动使个体的现实性成为可以说出的事](notes/entries/04-PhG.md#0852) | [`actualityInTheDeed`](PhilosophyLean/HegelSpiritRight.lean#L409) |
-| 0853 | 《精神现象学》V B b, ¶¶373–374, GW 9, 204–205 | [心的法则给了别的心反对它的理由](notes/entries/04-PhG.md#0853) | [`oppositionOfTheOtherHearts`](PhilosophyLean/HegelSpiritRight.lean#L424) |
-| 0855 | 《精神现象学》V C b, ¶424, GW 9, 229–230 | [说出无条件命令时隐下了自己原已想到的条件](notes/entries/04-PhG.md#0855) | [`truthfulnessOfTheCommand`](PhilosophyLean/HegelSpiritRight.lean#L445) |
-| 0857 | 《精神现象学》VI A b, ¶¶468–469, GW 9, 253–255 | [实行一项法则唤起同它相连而被侵犯的另一项法则](notes/entries/04-PhG.md#0857) | [`theOtherLawRousedByTheDeed`](PhilosophyLean/HegelSpiritRight.lean#L474) |
-| 0858 | 《精神现象学》VI A c, ¶¶477–480, GW 9, 260–262 | [人格的普遍效力与占有的内容](notes/entries/04-PhG.md#0858) | [`possessionInTheWorldOfPersons`](PhilosophyLean/HegelSpiritRight.lean#L488) |
-| 0859 | 《精神现象学》VI B II a, ¶¶552–553, GW 9, 299–300 | [木石的材料与敬拜中的对象](notes/entries/04-PhG.md#0859) | [`theMaterialOutsideWorship`](PhilosophyLean/HegelSpiritRight.lean#L508) |
-| 0860 | 《精神现象学》VI B III, ¶¶584–589, GW 9, 317–319 | [普遍意志实行一项行动时须集中于一个自我](notes/entries/04-PhG.md#0860) | [`theUniversalWillInAParticularDeed`](PhilosophyLean/HegelSpiritRight.lean#L523) |
-| 0861 | 《精神现象学》VI C a, ¶603, GW 9, 326–328 | [道德意识把自身的完善推向无限](notes/entries/04-PhG.md#0861) | [`harmonyAndMoralConsciousness`](PhilosophyLean/HegelSpiritRight.lean#L539) |
-| 0862 | 《精神现象学》VI C c, ¶¶669–671, GW 9, 360–362 | [行动者放下所做的事，评判者放下所作的判断](notes/entries/04-PhG.md#0862) | [`theWordOfReconciliation`](PhilosophyLean/HegelSpiritRight.lean#L553) |
-| 0863 | 《精神现象学》VII, ¶¶678–679, GW 9, 364–366 | [精神在宗教中表象自身，现实还是它的衣裳](notes/entries/04-PhG.md#0863) | [`actualityAsTheGarmentOfRepresentation`](PhilosophyLean/HegelSpiritRight.lean#L568) |
-| 0864 | 《精神现象学》VII A c, ¶¶695–697, GW 9, 374–375 | [晨光使人形雕像发出声响](notes/entries/04-PhG.md#0864) | [`theSoundOfTheStatue`](PhilosophyLean/HegelSpiritRight.lean#L583) |
-| 0865 | 《精神现象学》VII B c, ¶¶742–743, GW 9, 397 | [悲剧中的观看与出演](notes/entries/04-PhG.md#0865) | [`theTragicHeroOnStage`](PhilosophyLean/HegelSpiritRight.lean#L597) |
-| 0866 | 《精神现象学》VII C, ¶¶784–785, GW 9, 418–419 | [中介者之死在共同体中的精神意义](notes/entries/04-PhG.md#0866) | [`theDeathOfTheMediator`](PhilosophyLean/HegelSpiritRight.lean#L629) |
-| 0867 | 《精神现象学》VIII, ¶¶794–798, GW 9, 425–428 | [宗教中表象为他者的内容取得自我的形式](notes/entries/04-PhG.md#0867) | [`theContentInTheFormOfTheSelf`](PhilosophyLean/HegelSpiritRight.lean#L646) |
-| 0868 | 《精神现象学》VIII, ¶808, GW 9, 433 | [精神返回自身时把形态交给回忆](notes/entries/04-PhG.md#0868) | [`theVanishedExistencePreserved`](PhilosophyLean/HegelSpiritRight.lean#L668) |
-| 0869 | 《精神现象学》VIII, ¶808, GW 9, 433–434 | [历史与显现着的知识的科学共同构成被把握了的历史](notes/entries/04-PhG.md#0869) | [`historyAndTheScienceOfAppearingKnowledge`](PhilosophyLean/HegelSpiritRight.lean#L682) |
-| 0870 | 《精神现象学》IV B, ¶¶222–223, GW 9, 128–129 | [把行动归功于彼岸的感谢本身仍是自己的行动](notes/entries/04-PhG.md#0870) | [`givingThanksIsAnAct`](PhilosophyLean/HegelSpiritRight.lean#L5666) |
-| 0871 | 《精神现象学》IV B, ¶¶227–229, GW 9, 129–130 | [听从中介者的指示而交出决定和行动的罪责](notes/entries/04-PhG.md#0871) | [`decisionAndResponsibility`](PhilosophyLean/HegelSpiritRight.lean#L5680) |
-| 0872 | 《精神现象学》IV B–V, ¶¶230–231, GW 9, 131–132 | [通过劝告领受普遍意志](notes/entries/04-PhG.md#0872) | [`universalWillAsCounsel`](PhilosophyLean/HegelSpiritRight.lean#L5695) |
-| 0873 | 《精神现象学》V A a, ¶¶251–252, GW 9, 143–144 | [酸与碱的规定在相互作用中呈现](notes/entries/04-PhG.md#0873) | [`acidAndBaseInTheProcess`](PhilosophyLean/HegelSpiritRight.lean#L5708) |
-| 0874 | 《精神现象学》V A a, ¶¶267–271, GW 9, 151–153 | [同一有机活动的感受性与激惹性](notes/entries/04-PhG.md#0874) | [`reflectionAndReaction`](PhilosophyLean/HegelSpiritRight.lean#L5723) |
-| 0875 | 《精神现象学》V A c, ¶335, GW 9, 185–186 | [同一被观察者身上的多种性情和多处骨相](notes/entries/04-PhG.md#0875) | [`freedomOfPairingSitesAndTraits`](PhilosophyLean/HegelSpiritRight.lean#L5747) |
-| 0876 | 《精神现象学》V A c, ¶¶337–338, GW 9, 186–187 | [颅相观察者以禀赋为规律辩解](notes/entries/04-PhG.md#0876) | [`unfulfilledDispositionAndTheLaw`](PhilosophyLean/HegelSpiritRight.lean#L5761) |
-| 0877 | 《精神现象学》V B a, ¶¶362–363, GW 9, 199–200 | [在享乐中实现自己时，作为孤立个别者的目的也被扬弃](notes/entries/04-PhG.md#0877) | [`theEndAttainedInEnjoyment`](PhilosophyLean/HegelSpiritRight.lean#L5777) |
-| 0878 | 《精神现象学》V C a, ¶¶413–414, GW 9, 224–225 | [作品消失也能成为自己的作为](notes/entries/04-PhG.md#0878) | [`satisfactionInTheVanishingWork`](PhilosophyLean/HegelSpiritRight.lean#L5790) |
-| 0879 | 《精神现象学》V C c, ¶430, GW 9, 233 | [财物公有之后按需分取与均分所遇的困难](notes/entries/04-PhG.md#0879) | [`divisionInTheCommunityOfGoods`](PhilosophyLean/HegelSpiritRight.lean#L5805) |
-| 0880 | 《精神现象学》V C c, ¶431, GW 9, 233–234 | [一种所有关系中的承认、平等和排除](notes/entries/04-PhG.md#0880) | [`recognitionAndExclusionInProperty`](PhilosophyLean/HegelSpiritRight.lean#L5820) |
-| 0881 | 《精神现象学》V C c, ¶437, GW 9, 236–237 | [改换对寄存物的看法以后](notes/entries/04-PhG.md#0881) | [`changeOfViewAboutADeposit`](PhilosophyLean/HegelSpiritRight.lean#L5835) |
-| 0882 | 《精神现象学》VI A a, ¶¶452–453, GW 9, 244–245 | [亲属承担死者必经的毁坏，使终局成为有意识的行动](notes/entries/04-PhG.md#0882) | [`theFamilyTakesOverTheDeed`](PhilosophyLean/HegelSpiritRight.lean#L5853) |
-| 0883 | 《精神现象学》VI A b, ¶¶469–471, GW 9, 255–256 | [安提戈涅先已知道禁令，事后才承认自己的过错](notes/entries/04-PhG.md#0883) | [`acknowledgingTheInjuredLaw`](PhilosophyLean/HegelSpiritRight.lean#L5870) |
-| 0884 | 《精神现象学》VI A b, ¶473, GW 9, 256–257 | [两兄弟出生有先后，在伦理上却有同等的要求](notes/entries/04-PhG.md#0884) | [`equalRightOfTheBrothers`](PhilosophyLean/HegelSpiritRight.lean#L5886) |
-| 0885 | 《精神现象学》VI A b, ¶¶473–474, GW 9, 257–258 | [拒绝安葬使共同体损伤自身的力量](notes/entries/04-PhG.md#0885) | [`denialOfTheLastHonour`](PhilosophyLean/HegelSpiritRight.lean#L5901) |
-| 0886 | 《精神现象学》VI B I a, ¶¶496–498, GW 9, 271–272 | [国家权力与财富的善恶判断怎样翻转](notes/entries/04-PhG.md#0886) | [`twoJudgmentsOfStateAndWealth`](PhilosophyLean/HegelSpiritRight.lean#L5917) |
-| 0887 | 《精神现象学》VI B I a, ¶¶499–501, GW 9, 272–273 | [从判断两种力量到判断意识自身的关系](notes/entries/04-PhG.md#0887) | [`judgingTheRelationItself`](PhilosophyLean/HegelSpiritRight.lean#L5932) |
-| 0888 | 《精神现象学》VI B II a, ¶549, GW 9, 297–298 | [共同体的活动参与形成信仰所说的精神](notes/entries/04-PhG.md#0888) | [`activityOfTheCommunity`](PhilosophyLean/HegelSpiritRight.lean#L5953) |
-| 0889 | 《精神现象学》VI B II a, ¶¶569–571, GW 9, 308–310 | [禁食与启蒙所看重的内在意向](notes/entries/04-PhG.md#0889) | [`theScopeOfRenunciation`](PhilosophyLean/HegelSpiritRight.lean#L5968) |
-| 0890 | 《精神现象学》VI B III, ¶591, GW 9, 320 | [政府成为一派，怀疑取得判罪的效力](notes/entries/04-PhG.md#0890) | [`governmentAsTheVictoriousFaction`](PhilosophyLean/HegelSpiritRight.lean#L5990) |
-| 0891 | 《精神现象学》VI C a, ¶¶612–615, GW 9, 331–332 | [从没有完善的现实道德意识到没有现实的道德意识](notes/entries/04-PhG.md#0891) | [`actualityAndTheDemandForPerfection`](PhilosophyLean/HegelSpiritRight.lean#L6014) |
-| 0892 | 《精神现象学》VI C b, ¶¶618–621, GW 9, 333–335 | [行动在当下实现和谐，至善实现又使行动成为多余](notes/entries/04-PhG.md#0892) | [`actionAndTheHighestGood`](PhilosophyLean/HegelSpiritRight.lean#L6029) |
-| 0893 | 《精神现象学》VI C c, ¶¶665–666, GW 9, 358–359 | [道德侍从从行动的个别方面判说动机](notes/entries/04-PhG.md#0893) | [`theValetOfMorality`](PhilosophyLean/HegelSpiritRight.lean#L6043) |
-| 0894 | 《精神现象学》VI C c, ¶¶666–667, GW 9, 359–360 | [评判者凭言辞表明自己，却不承认坦白已成就的放弃](notes/entries/04-PhG.md#0894) | [`refusalOfTheConfession`](PhilosophyLean/HegelSpiritRight.lean#L6058) |
-| 0895 | 《精神现象学》VI C c, ¶¶669–670, GW 9, 360–361 | [评判者在已作出放弃的行动者身上认出自己](notes/entries/04-PhG.md#0895) | [`theJudgeRecognizesItself`](PhilosophyLean/HegelSpiritRight.lean#L6073) |
-| 0896 | 《精神现象学》VII–VII A, ¶¶681–684, GW 9, 366–370 | [宗教的表象和现实精神据以认识自己的形态](notes/entries/04-PhG.md#0896) | [`religionAndItsDeterminingShape`](PhilosophyLean/HegelSpiritRight.lean#L6090) |
-| 0897 | 《精神现象学》VII A c–VII B, ¶¶696–699, GW 9, 375–376 | [工匠的作品开始自己说出内在意义](notes/entries/04-PhG.md#0897) | [`theArtificerMeetsAnExpressiveInterior`](PhilosophyLean/HegelSpiritRight.lean#L6105) |
-| 0898 | 《精神现象学》VII B a, ¶¶717–718, GW 9, 383–384 | [祭品的献出和宴饮中同本质的统一](notes/entries/04-PhG.md#0898) | [`offeringAndTheSacrificialMeal`](PhilosophyLean/HegelSpiritRight.lean#L6121) |
-| 0899 | 《精神现象学》VII B c, ¶¶729–731, GW 9, 389–391 | [史诗中人神都作了同一件事](notes/entries/04-PhG.md#0899) | [`oneDeedOfGodsAndMortals`](PhilosophyLean/HegelSpiritRight.lean#L6137) |
-| 0900 | 《精神现象学》VII B c, ¶¶736–738, GW 9, 393–395 | [悲剧行动使藏在角色知识之外的另一种力量显现](notes/entries/04-PhG.md#0900) | [`disclosureInTragicAction`](PhilosophyLean/HegelSpiritRight.lean#L6155) |
-| 0901 | 《精神现象学》VII C, ¶¶763–766, GW 9, 407–409 | [追溯最初显现时被抽去的共同体生活](notes/entries/04-PhG.md#0901) | [`theFirstAppearanceAndTheLifeOfSpirit`](PhilosophyLean/HegelSpiritRight.lean#L6170) |
-| 0902 | 《精神现象学》VII C, ¶¶777, 782–783, GW 9, 413–418 | [认识自然实存之恶成为和解的第一个环节](notes/entries/04-PhG.md#0902) | [`knowingEvilAsTheFirstMoment`](PhilosophyLean/HegelSpiritRight.lean#L6183) |
-| 0903 | 《精神现象学》VII C, ¶787, GW 9, 420–421 | [共同体把自身和解看成未来，把另一自我的和解看成过去](notes/entries/04-PhG.md#0903) | [`reconciliationAsDistant`](PhilosophyLean/HegelSpiritRight.lean#L6197) |
-| 0904 | 《精神现象学》VIII, ¶¶789–793, GW 9, 422–425 | [宽恕中的直接实存、彼此关系与普遍本质](notes/entries/04-PhG.md#0904) | [`forgivenessAndTheUnityOfTheMoments`](PhilosophyLean/HegelSpiritRight.lean#L6212) |
-| 0905 | 《精神现象学》VIII, ¶¶805–806, GW 9, 431–433 | [科学的每一抽象环节都有显现着的精神的形态与它相应](notes/entries/04-PhG.md#0905) | [`aShapeForEachMomentOfScience`](PhilosophyLean/HegelSpiritRight.lean#L6231) |
-| 0906 | 《精神现象学》VIII, ¶808, GW 9, 433–434 | [从头开始的精神承接了前一精神的世界](notes/entries/04-PhG.md#0906) | [`beginningAnewInRecollection`](PhilosophyLean/HegelSpiritRight.lean#L6245) |
+| 0794 | 《精神现象学》III, ¶150, GW 9, 91–92 | [规律在现象中出现，现象的具体情形仍有变化](notes/entries/04-PhG.md#0794) | [`aLawAmidChangingCircumstances`](PhilosophyLean/HegelSpiritRight.lean#L2519) |
+| 0795 | 《精神现象学》III, ¶¶150–151, GW 9, 91–93 | [普遍吸引说出普遍的合规律性，略去了落体与天体运动各自的规定](notes/entries/04-PhG.md#0795) | [`fallingBodiesAndCelestialMotion`](PhilosophyLean/HegelSpiritRight.lean#L2535) |
+| 0796 | 《精神现象学》III, ¶152, GW 9, 93–94 | [正电之为正已包含对负电的关系](notes/entries/04-PhG.md#0796) | [`positiveElectricityInRelationToNegative`](PhilosophyLean/HegelSpiritRight.lean#L2557) |
+| 0797 | 《精神现象学》III, ¶152, GW 9, 93–94 | [把正负写进电的定义，存在的根据仍有待说明](notes/entries/04-PhG.md#0797) | [`theExistenceOfElectricityAndItsDefinition`](PhilosophyLean/HegelSpiritRight.lean#L2579) |
+| 0798 | 《精神现象学》III, ¶153, GW 9, 94 | [运动分为时间和空间，这些部分本身仍可分开设想](notes/entries/04-PhG.md#0798) | [`timeSpaceAndThePartsOfMotion`](PhilosophyLean/HegelSpiritRight.lean#L2600) |
+| 0799 | 《精神现象学》III, ¶¶154–155, GW 9, 94–95 | [说明闪电时，知性把规律同力分开又收回这一区别](notes/entries/04-PhG.md#0799) | [`lightningInTheExplanation`](PhilosophyLean/HegelSpiritRight.lean#L2615) |
+| 0800 | 《精神现象学》III, ¶¶156–157, GW 9, 96–97 | [第二条规律把变动本身的持久性带进规律王国](notes/entries/04-PhG.md#0800) | [`theConstancyOfInconstancy`](PhilosophyLean/HegelSpiritRight.lean#L2953) |
+| 0801 | 《精神现象学》III, ¶¶158–159, GW 9, 97–98 | [南极的对极就在同一磁体上](notes/entries/04-PhG.md#0801) | [`oppositePolesOnTheSameMagnet`](PhilosophyLean/HegelSpiritRight.lean#L2969) |
+| 0802 | 《精神现象学》III, ¶¶158–159, GW 9, 97–98 | [现实的刑罚使法律恢复效力，惩罚活动也随之终止](notes/entries/04-PhG.md#0802) | [`actualPunishmentAndTheRestoredLaw`](PhilosophyLean/HegelSpiritRight.lean#L2984) |
+| 0803 | 《精神现象学》III, ¶¶160–161, GW 9, 98–99 | [在内在差别中，对立者自身包含它的他者](notes/entries/04-PhG.md#0803) | [`theOppositeHasItsOtherInIt`](PhilosophyLean/HegelSpiritRight.lean#L3004) |
+| 0804 | 《精神现象学》III, ¶162, GW 9, 99–100 | [把差别排在统一之外，已经造成分裂](notes/entries/04-PhG.md#0804) | [`unitySetBesideDifference`](PhilosophyLean/HegelSpiritRight.lean#L3019) |
+| 0805 | 《精神现象学》III, ¶¶154–155, 163–164, GW 9, 94–95, 100–102 | [说明的运动已写出自我意识的活动，知性眼前却仍是电、距离和速度](notes/entries/04-PhG.md#0805) | [`theMovementOfExplanationAndItsObject`](PhilosophyLean/HegelSpiritRight.lean#L3054) |
+| 0806 | 《精神现象学》III, ¶¶163–165, GW 9, 100–102 | [我区别我自己，同时知道所区别的仍是我](notes/entries/04-PhG.md#0806) | [`distinguishingMyselfFromMyself`](PhilosophyLean/HegelSpiritRight.lean#L3072) |
+| 0807 | 《精神现象学》IV, ¶167, GW 9, 104 | [“我就是我”中当即消失的差别](notes/entries/04-PhG.md#0807) | [`returnFromOtherness`](PhilosophyLean/HegelSpiritRight.lean#L3568) |
+| 0808 | 《精神现象学》IV, ¶¶167–168, GW 9, 104–105 | [带着否定标记的对象自在地是有生命的](notes/entries/04-PhG.md#0808) | [`objectOfDesireIsLiving`](PhilosophyLean/HegelSpiritRight.lean#L3594) |
+| 0809 | 《精神现象学》IV, ¶¶169–172, GW 9, 105–107 | [生命过程在消解个体形态中重新分化](notes/entries/04-PhG.md#0809) | [`lifeArticulatesItself`](PhilosophyLean/HegelSpiritRight.lean#L3610) |
+| 0810 | 《精神现象学》IV, ¶¶174–175, GW 9, 107–108 | [欲望在满足中对对象的依赖](notes/entries/04-PhG.md#0810) | [`desire_depends_on_its_object`](PhilosophyLean/HegelSpiritRight.lean#L3626) |
+| 0811 | 《精神现象学》IV, ¶175, GW 9, 107–108 | [对象和欲望的再生产](notes/entries/04-PhG.md#0811) | [`independent_object_regenerates`](PhilosophyLean/HegelSpiritRight.lean#L3632) |
+| 0812 | 《精神现象学》IV, ¶¶175–177, GW 9, 108–109 | [另一个自我意识作为满足的对象](notes/entries/04-PhG.md#0812) | [`satisfactionInAnotherSelf`](PhilosophyLean/HegelSpiritRight.lean#L3658) |
+| 0813 | 《精神现象学》IV, ¶176, GW 9, 108 | [仅仅有生命的形态随其差别而消失](notes/entries/04-PhG.md#0813) | [`disappearanceOfTheLivingShape`](PhilosophyLean/HegelSpiritRight.lean#L3643) |
+| 0814 | 《精神现象学》IV A, ¶¶182–184, GW 9, 110 | [各自履行向对方提出的要求，并看见对方也这样做](notes/entries/04-PhG.md#0814) | [`actionAskedOfTheOther`](PhilosophyLean/HegelSpiritRight.lean#L3671) |
+| 0815 | 《精神现象学》IV A, ¶¶185–186, GW 9, 110–111 | [最初相遇时各自对自己的确定性](notes/entries/04-PhG.md#0815) | [`certaintyBeforeTheTest`](PhilosophyLean/HegelSpiritRight.lean#L3711) |
+| 0816 | 《精神现象学》IV A, ¶¶187–189, GW 9, 111–112 | [死亡使双方无法经由对方回到自身](notes/entries/04-PhG.md#0816) | [`deathEndsTheExchange`](PhilosophyLean/HegelSpiritRight.lean#L3723) |
+| 0817 | 《精神现象学》IV A, ¶190, GW 9, 112–113 | [主人通过服役者同物发生关系](notes/entries/04-PhG.md#0817) | [`mediated_enjoyment`](PhilosophyLean/HegelSpiritRight.lean#L3766) |
+| 0818 | 《精神现象学》IV A, ¶192, GW 9, 114 | [主人获得确证的来源](notes/entries/04-PhG.md#0818) | [`dependent_confirmation`](PhilosophyLean/HegelSpiritRight.lean#L3776) |
+| 0819 | 《精神现象学》IV A, ¶¶190, 195, GW 9, 113–115 | [物对劳动者的独立性使否定成为持久的形式](notes/entries/04-PhG.md#0819) | [`labourHoldsBackDisappearance`](PhilosophyLean/HegelSpiritRight.lean#L3785) |
+| 0820 | 《精神现象学》IV A, ¶196, GW 9, 115–116 | [反思中的恐惧、服役和赋形](notes/entries/04-PhG.md#0820) | [`fear_service_formation_are_jointly_required`](PhilosophyLean/HegelSpiritRight.lean#L3800) |
+| 0821 | 《精神现象学》IV A, ¶¶182–184, GW 9, 110 | [双方各自做出并看见对方做出同一件事](notes/entries/04-PhG.md#0821) | [`actingAndSeeing`](PhilosophyLean/HegelSpiritRight.lean#L342) |
+| 0822 | 《精神现象学》IV A, ¶191, GW 9, 113 | [主人得到的承认与尚缺的环节](notes/entries/04-PhG.md#0822) | [`acknowledgementInService`](PhilosophyLean/HegelSpiritRight.lean#L359) |
+| 0823 | 《精神现象学》IV A, ¶188, GW 9, 112 | [争斗中冒生命之险的确定性](notes/entries/04-PhG.md#0823) | [`certaintyInTheTrial`](PhilosophyLean/HegelSpiritRight.lean#L376) |
+| 0824 | 《精神现象学》IV A, ¶¶195–196, GW 9, 114–116 | [在物的形式中认出自己的活动](notes/entries/04-PhG.md#0824) | [`labour_preserves_form`](PhilosophyLean/HegelSpiritRight.lean#L386) |
+| 0825 | 《精神现象学》IV A, ¶196, GW 9, 116 | [技能的作用范围](notes/entries/04-PhG.md#0825) | [`skill_over_some_is_not_universal`](PhilosophyLean/HegelSpiritRight.lean#L4719) |
+| 0826 | 《精神现象学》IV A, ¶¶194, 196, GW 9, 114–116 | [意识中尚未动摇的规定](notes/entries/04-PhG.md#0826) | [`partial_fear`](PhilosophyLean/HegelSpiritRight.lean#L4728) |
+| 0827 | 《精神现象学》IV B, ¶197, GW 9, 116–117 | [形式和自为存在对我们显为同一](notes/entries/04-PhG.md#0827) | [`form_for_us`](PhilosophyLean/HegelSpiritRight.lean#L4739) |
+| 0828 | 《精神现象学》IV B, ¶197, GW 9, 116–117 | [把握确定的内容时仍同自身在一起](notes/entries/04-PhG.md#0828) | [`atHomeInTheConcept`](PhilosophyLean/HegelSpiritRight.lean#L4750) |
+| 0829 | 《精神现象学》IV B, ¶199, GW 9, 117–118 | [思维中的自由与依附处境](notes/entries/04-PhG.md#0829) | [`stoic_freedom`](PhilosophyLean/HegelSpiritRight.lean#L394) |
+| 0830 | 《精神现象学》IV B, ¶200, GW 9, 118 | [行动所需的善与把握世界所需的真](notes/entries/04-PhG.md#0830) | [`contentForActionAndThought`](PhilosophyLean/HegelSpiritRight.lean#L4766) |
+| 0831 | 《精神现象学》IV B, ¶¶200–201, GW 9, 118–119 | [思想消除异己的存在，概念的规定性仍从外而来](notes/entries/04-PhG.md#0831) | [`determinacyOfTheGivenConcept`](PhilosophyLean/HegelSpiritRight.lean#L4785) |
+| 0832 | 《精神现象学》IV B, ¶¶202–204, GW 9, 119–120 | [怀疑的活动也及于自己使对象有效的方式](notes/entries/04-PhG.md#0832) | [`negatingHowTheObjectCounts`](PhilosophyLean/HegelSpiritRight.lean#L4810) |
+| 0833 | 《精神现象学》IV B, ¶205, GW 9, 121 | [宣告绝对消逝时，宣告这件事存在](notes/entries/04-PhG.md#0833) | [`speakingAndSeeing`](PhilosophyLean/HegelSpiritRight.lean#L4822) |
+| 0834 | 《精神现象学》IV B, ¶¶204–205, GW 9, 120–121 | [怀疑者在否定个别规定中保持自己的安静](notes/entries/04-PhG.md#0834) | [`tranquillityInNegation`](PhilosophyLean/HegelSpiritRight.lean#L4842) |
+| 0835 | 《精神现象学》IV B, ¶205, GW 9, 121 | [把怀疑者刚说出的不相等再摆到他面前](notes/entries/04-PhG.md#0835) | [`answeringWhatWasJustSaid`](PhilosophyLean/HegelSpiritRight.lean#L4854) |
+| 0836 | 《精神现象学》IV B, ¶205, GW 9, 121 | [口头宣布虚妄的伦理规定仍在支配行动](notes/entries/04-PhG.md#0836) | [`whatMovesTheSceptic`](PhilosophyLean/HegelSpiritRight.lean#L404) |
+| 0837 | 《精神现象学》IV B, ¶¶207–209, GW 9, 122–123 | [上升到不变者的仍是这个个别意识](notes/entries/04-PhG.md#0837) | [`individualityInTheAscent`](PhilosophyLean/HegelSpiritRight.lean#L4871) |
+| 0838 | 《精神现象学》IV B, ¶¶210–211, GW 9, 123 | [从不变者具有个别形态到在其中找到自己](notes/entries/04-PhG.md#0838) | [`thisIndividualInTheUnchangeable`](PhilosophyLean/HegelSpiritRight.lean#L4887) |
+| 0839 | 《精神现象学》IV B, ¶212, GW 9, 124 | [感性个别者在时间中消逝，在空间中始终遥远](notes/entries/04-PhG.md#0839) | [`distanceOfTheSensibleIndividual`](PhilosophyLean/HegelSpiritRight.lean#L4915) |
+| 0840 | 《精神现象学》IV B, ¶¶216–218, GW 9, 125–126 | [坟墓也不能成为长久的占有](notes/entries/04-PhG.md#0840) | [`relinquishingTheGrave`](PhilosophyLean/HegelSpiritRight.lean#L6391) |
+| 0841 | 《精神现象学》IV B, ¶¶219–221, GW 9, 127–128 | [劳动所改变的世界和所用的力量都被看作赐予](notes/entries/04-PhG.md#0841) | [`powersAndWorldAsGifts`](PhilosophyLean/HegelSpiritRight.lean#L6405) |
+| 0842 | 《精神现象学》IV B, ¶¶224–226, GW 9, 129 | [在对付个别性的努力中仍同不变者相关](notes/entries/04-PhG.md#0842) | [`absorbedInCombatingItself`](PhilosophyLean/HegelSpiritRight.lean#L6419) |
+| 0843 | 《精神现象学》IV B, ¶¶228–229, GW 9, 130 | [交出决定，舍弃财物与享用，从事自己不懂的事](notes/entries/04-PhG.md#0843) | [`renouncingMoreThanDecision`](PhilosophyLean/HegelSpiritRight.lean#L6435) |
+| 0844 | 《精神现象学》IV B–V, ¶¶227, 230–231, GW 9, 129–132 | [中项向两端分别说出的内容](notes/entries/04-PhG.md#0844) | [`whatTheMiddleSaysToEach`](PhilosophyLean/HegelSpiritRight.lean#L6450) |
+| 0845 | 《精神现象学》V, ¶¶233–234, GW 9, 133–134 | [理性援引直接的自我意识，也承认另一份确定性](notes/entries/04-PhG.md#0845) | [`immediacyOfTheTwoAssurances`](PhilosophyLean/HegelSpiritRight.lean#L6466) |
+| 0846 | 《精神现象学》V, ¶¶238–239, GW 9, 136–137 | [「一切都是我的」还须借助异己的刺激来取得内容](notes/entries/04-PhG.md#0846) | [`contentOfTheEmptyMine`](PhilosophyLean/HegelSpiritRight.lean#L6478) |
+| 0847 | 《精神现象学》V A a, ¶¶246–248, GW 9, 140–142 | [事物本身的过渡打乱依标志作出的区分](notes/entries/04-PhG.md#0847) | [`transitionsAmongMarks`](PhilosophyLean/HegelSpiritRight.lean#L6494) |
+| 0848 | 《精神现象学》V A a, ¶¶249–250, GW 9, 142–143 | [承认石头下落的规律并未要求试遍每一块石头](notes/entries/04-PhG.md#0848) | [`validityOfTheLawOfFalling`](PhilosophyLean/HegelSpiritRight.lean#L417) |
+| 0849 | 《精神现象学》V A a, ¶251, GW 9, 143–144 | [实验解除正负电同玻璃、树脂的固定联系](notes/entries/04-PhG.md#0849) | [`electricityReleasedFromItsMaterial`](PhilosophyLean/HegelSpiritRight.lean#L6512) |
+| 0850 | 《精神现象学》V A a, ¶¶254–257, GW 9, 145–147 | [有机体的活动以自身为开端和结果](notes/entries/04-PhG.md#0850) | [`organismAsItsOwnEnd`](PhilosophyLean/HegelSpiritRight.lean#L6530) |
+| 0851 | 《精神现象学》V A a, ¶¶258–260, GW 9, 147–149 | [观察看见有机体维持自身，却把目的放在另一个知性里](notes/entries/04-PhG.md#0851) | [`purposeInWhatIsObserved`](PhilosophyLean/HegelSpiritRight.lean#L6544) |
+| 0852 | 《精神现象学》V A c, ¶322, GW 9, 178–179 | [完成的行动使个体的现实性成为可以说出的事](notes/entries/04-PhG.md#0852) | [`actualityInTheDeed`](PhilosophyLean/HegelSpiritRight.lean#L431) |
+| 0853 | 《精神现象学》V B b, ¶¶373–374, GW 9, 204–205 | [心的法则给了别的心反对它的理由](notes/entries/04-PhG.md#0853) | [`oppositionOfTheOtherHearts`](PhilosophyLean/HegelSpiritRight.lean#L446) |
+| 0855 | 《精神现象学》V C b, ¶424, GW 9, 229–230 | [说出无条件命令时隐下了自己原已想到的条件](notes/entries/04-PhG.md#0855) | [`truthfulnessOfTheCommand`](PhilosophyLean/HegelSpiritRight.lean#L467) |
+| 0857 | 《精神现象学》VI A b, ¶¶468–469, GW 9, 253–255 | [实行一项法则唤起同它相连而被侵犯的另一项法则](notes/entries/04-PhG.md#0857) | [`theOtherLawRousedByTheDeed`](PhilosophyLean/HegelSpiritRight.lean#L496) |
+| 0858 | 《精神现象学》VI A c, ¶¶477–480, GW 9, 260–262 | [人格的普遍效力与占有的内容](notes/entries/04-PhG.md#0858) | [`possessionInTheWorldOfPersons`](PhilosophyLean/HegelSpiritRight.lean#L510) |
+| 0859 | 《精神现象学》VI B II a, ¶¶552–553, GW 9, 299–300 | [木石的材料与敬拜中的对象](notes/entries/04-PhG.md#0859) | [`theMaterialOutsideWorship`](PhilosophyLean/HegelSpiritRight.lean#L530) |
+| 0860 | 《精神现象学》VI B III, ¶¶584–589, GW 9, 317–319 | [普遍意志实行一项行动时须集中于一个自我](notes/entries/04-PhG.md#0860) | [`theUniversalWillInAParticularDeed`](PhilosophyLean/HegelSpiritRight.lean#L545) |
+| 0861 | 《精神现象学》VI C a, ¶603, GW 9, 326–328 | [道德意识把自身的完善推向无限](notes/entries/04-PhG.md#0861) | [`harmonyAndMoralConsciousness`](PhilosophyLean/HegelSpiritRight.lean#L561) |
+| 0862 | 《精神现象学》VI C c, ¶¶669–671, GW 9, 360–362 | [行动者放下所做的事，评判者放下所作的判断](notes/entries/04-PhG.md#0862) | [`theWordOfReconciliation`](PhilosophyLean/HegelSpiritRight.lean#L575) |
+| 0863 | 《精神现象学》VII, ¶¶678–679, GW 9, 364–366 | [精神在宗教中表象自身，现实还是它的衣裳](notes/entries/04-PhG.md#0863) | [`actualityAsTheGarmentOfRepresentation`](PhilosophyLean/HegelSpiritRight.lean#L590) |
+| 0864 | 《精神现象学》VII A c, ¶¶695–697, GW 9, 374–375 | [晨光使人形雕像发出声响](notes/entries/04-PhG.md#0864) | [`theSoundOfTheStatue`](PhilosophyLean/HegelSpiritRight.lean#L605) |
+| 0865 | 《精神现象学》VII B c, ¶¶742–743, GW 9, 397 | [悲剧中的观看与出演](notes/entries/04-PhG.md#0865) | [`theTragicHeroOnStage`](PhilosophyLean/HegelSpiritRight.lean#L619) |
+| 0866 | 《精神现象学》VII C, ¶¶784–785, GW 9, 418–419 | [中介者之死在共同体中的精神意义](notes/entries/04-PhG.md#0866) | [`theDeathOfTheMediator`](PhilosophyLean/HegelSpiritRight.lean#L651) |
+| 0867 | 《精神现象学》VIII, ¶¶794–798, GW 9, 425–428 | [宗教中表象为他者的内容取得自我的形式](notes/entries/04-PhG.md#0867) | [`theContentInTheFormOfTheSelf`](PhilosophyLean/HegelSpiritRight.lean#L668) |
+| 0868 | 《精神现象学》VIII, ¶808, GW 9, 433 | [精神返回自身时把形态交给回忆](notes/entries/04-PhG.md#0868) | [`theVanishedExistencePreserved`](PhilosophyLean/HegelSpiritRight.lean#L690) |
+| 0869 | 《精神现象学》VIII, ¶808, GW 9, 433–434 | [历史与显现着的知识的科学共同构成被把握了的历史](notes/entries/04-PhG.md#0869) | [`historyAndTheScienceOfAppearingKnowledge`](PhilosophyLean/HegelSpiritRight.lean#L704) |
+| 0870 | 《精神现象学》IV B, ¶¶222–223, GW 9, 128–129 | [把行动归功于彼岸的感谢本身仍是自己的行动](notes/entries/04-PhG.md#0870) | [`givingThanksIsAnAct`](PhilosophyLean/HegelSpiritRight.lean#L5688) |
+| 0871 | 《精神现象学》IV B, ¶¶227–229, GW 9, 129–130 | [听从中介者的指示而交出决定和行动的罪责](notes/entries/04-PhG.md#0871) | [`decisionAndResponsibility`](PhilosophyLean/HegelSpiritRight.lean#L5702) |
+| 0872 | 《精神现象学》IV B–V, ¶¶230–231, GW 9, 131–132 | [通过劝告领受普遍意志](notes/entries/04-PhG.md#0872) | [`universalWillAsCounsel`](PhilosophyLean/HegelSpiritRight.lean#L5717) |
+| 0873 | 《精神现象学》V A a, ¶¶251–252, GW 9, 143–144 | [酸与碱的规定在相互作用中呈现](notes/entries/04-PhG.md#0873) | [`acidAndBaseInTheProcess`](PhilosophyLean/HegelSpiritRight.lean#L5730) |
+| 0874 | 《精神现象学》V A a, ¶¶267–271, GW 9, 151–153 | [同一有机活动的感受性与激惹性](notes/entries/04-PhG.md#0874) | [`reflectionAndReaction`](PhilosophyLean/HegelSpiritRight.lean#L5745) |
+| 0875 | 《精神现象学》V A c, ¶335, GW 9, 185–186 | [同一被观察者身上的多种性情和多处骨相](notes/entries/04-PhG.md#0875) | [`freedomOfPairingSitesAndTraits`](PhilosophyLean/HegelSpiritRight.lean#L5769) |
+| 0876 | 《精神现象学》V A c, ¶¶337–338, GW 9, 186–187 | [颅相观察者以禀赋为规律辩解](notes/entries/04-PhG.md#0876) | [`unfulfilledDispositionAndTheLaw`](PhilosophyLean/HegelSpiritRight.lean#L5783) |
+| 0877 | 《精神现象学》V B a, ¶¶362–363, GW 9, 199–200 | [在享乐中实现自己时，作为孤立个别者的目的也被扬弃](notes/entries/04-PhG.md#0877) | [`theEndAttainedInEnjoyment`](PhilosophyLean/HegelSpiritRight.lean#L5799) |
+| 0878 | 《精神现象学》V C a, ¶¶413–414, GW 9, 224–225 | [作品消失也能成为自己的作为](notes/entries/04-PhG.md#0878) | [`satisfactionInTheVanishingWork`](PhilosophyLean/HegelSpiritRight.lean#L5812) |
+| 0879 | 《精神现象学》V C c, ¶430, GW 9, 233 | [财物公有之后按需分取与均分所遇的困难](notes/entries/04-PhG.md#0879) | [`divisionInTheCommunityOfGoods`](PhilosophyLean/HegelSpiritRight.lean#L5827) |
+| 0880 | 《精神现象学》V C c, ¶431, GW 9, 233–234 | [一种所有关系中的承认、平等和排除](notes/entries/04-PhG.md#0880) | [`recognitionAndExclusionInProperty`](PhilosophyLean/HegelSpiritRight.lean#L5842) |
+| 0881 | 《精神现象学》V C c, ¶437, GW 9, 236–237 | [改换对寄存物的看法以后](notes/entries/04-PhG.md#0881) | [`changeOfViewAboutADeposit`](PhilosophyLean/HegelSpiritRight.lean#L5857) |
+| 0882 | 《精神现象学》VI A a, ¶¶452–453, GW 9, 244–245 | [亲属承担死者必经的毁坏，使终局成为有意识的行动](notes/entries/04-PhG.md#0882) | [`theFamilyTakesOverTheDeed`](PhilosophyLean/HegelSpiritRight.lean#L5875) |
+| 0883 | 《精神现象学》VI A b, ¶¶469–471, GW 9, 255–256 | [安提戈涅先已知道禁令，事后才承认自己的过错](notes/entries/04-PhG.md#0883) | [`acknowledgingTheInjuredLaw`](PhilosophyLean/HegelSpiritRight.lean#L5892) |
+| 0884 | 《精神现象学》VI A b, ¶473, GW 9, 256–257 | [两兄弟出生有先后，在伦理上却有同等的要求](notes/entries/04-PhG.md#0884) | [`equalRightOfTheBrothers`](PhilosophyLean/HegelSpiritRight.lean#L5908) |
+| 0885 | 《精神现象学》VI A b, ¶¶473–474, GW 9, 257–258 | [拒绝安葬使共同体损伤自身的力量](notes/entries/04-PhG.md#0885) | [`denialOfTheLastHonour`](PhilosophyLean/HegelSpiritRight.lean#L5923) |
+| 0886 | 《精神现象学》VI B I a, ¶¶496–498, GW 9, 271–272 | [国家权力与财富的善恶判断怎样翻转](notes/entries/04-PhG.md#0886) | [`twoJudgmentsOfStateAndWealth`](PhilosophyLean/HegelSpiritRight.lean#L5939) |
+| 0887 | 《精神现象学》VI B I a, ¶¶499–501, GW 9, 272–273 | [从判断两种力量到判断意识自身的关系](notes/entries/04-PhG.md#0887) | [`judgingTheRelationItself`](PhilosophyLean/HegelSpiritRight.lean#L5954) |
+| 0888 | 《精神现象学》VI B II a, ¶549, GW 9, 297–298 | [共同体的活动参与形成信仰所说的精神](notes/entries/04-PhG.md#0888) | [`activityOfTheCommunity`](PhilosophyLean/HegelSpiritRight.lean#L5975) |
+| 0889 | 《精神现象学》VI B II a, ¶¶569–571, GW 9, 308–310 | [禁食与启蒙所看重的内在意向](notes/entries/04-PhG.md#0889) | [`theScopeOfRenunciation`](PhilosophyLean/HegelSpiritRight.lean#L5990) |
+| 0890 | 《精神现象学》VI B III, ¶591, GW 9, 320 | [政府成为一派，怀疑取得判罪的效力](notes/entries/04-PhG.md#0890) | [`governmentAsTheVictoriousFaction`](PhilosophyLean/HegelSpiritRight.lean#L6012) |
+| 0891 | 《精神现象学》VI C a, ¶¶612–615, GW 9, 331–332 | [从没有完善的现实道德意识到没有现实的道德意识](notes/entries/04-PhG.md#0891) | [`actualityAndTheDemandForPerfection`](PhilosophyLean/HegelSpiritRight.lean#L6036) |
+| 0892 | 《精神现象学》VI C b, ¶¶618–621, GW 9, 333–335 | [行动在当下实现和谐，至善实现又使行动成为多余](notes/entries/04-PhG.md#0892) | [`actionAndTheHighestGood`](PhilosophyLean/HegelSpiritRight.lean#L6051) |
+| 0893 | 《精神现象学》VI C c, ¶¶665–666, GW 9, 358–359 | [道德侍从从行动的个别方面判说动机](notes/entries/04-PhG.md#0893) | [`theValetOfMorality`](PhilosophyLean/HegelSpiritRight.lean#L6065) |
+| 0894 | 《精神现象学》VI C c, ¶¶666–667, GW 9, 359–360 | [评判者凭言辞表明自己，却不承认坦白已成就的放弃](notes/entries/04-PhG.md#0894) | [`refusalOfTheConfession`](PhilosophyLean/HegelSpiritRight.lean#L6080) |
+| 0895 | 《精神现象学》VI C c, ¶¶669–670, GW 9, 360–361 | [评判者在已作出放弃的行动者身上认出自己](notes/entries/04-PhG.md#0895) | [`theJudgeRecognizesItself`](PhilosophyLean/HegelSpiritRight.lean#L6095) |
+| 0896 | 《精神现象学》VII–VII A, ¶¶681–684, GW 9, 366–370 | [宗教的表象和现实精神据以认识自己的形态](notes/entries/04-PhG.md#0896) | [`religionAndItsDeterminingShape`](PhilosophyLean/HegelSpiritRight.lean#L6112) |
+| 0897 | 《精神现象学》VII A c–VII B, ¶¶696–699, GW 9, 375–376 | [工匠的作品开始自己说出内在意义](notes/entries/04-PhG.md#0897) | [`theArtificerMeetsAnExpressiveInterior`](PhilosophyLean/HegelSpiritRight.lean#L6127) |
+| 0898 | 《精神现象学》VII B a, ¶¶717–718, GW 9, 383–384 | [祭品的献出和宴饮中同本质的统一](notes/entries/04-PhG.md#0898) | [`offeringAndTheSacrificialMeal`](PhilosophyLean/HegelSpiritRight.lean#L6143) |
+| 0899 | 《精神现象学》VII B c, ¶¶729–731, GW 9, 389–391 | [史诗中人神都作了同一件事](notes/entries/04-PhG.md#0899) | [`oneDeedOfGodsAndMortals`](PhilosophyLean/HegelSpiritRight.lean#L6159) |
+| 0900 | 《精神现象学》VII B c, ¶¶736–738, GW 9, 393–395 | [悲剧行动使藏在角色知识之外的另一种力量显现](notes/entries/04-PhG.md#0900) | [`disclosureInTragicAction`](PhilosophyLean/HegelSpiritRight.lean#L6177) |
+| 0901 | 《精神现象学》VII C, ¶¶763–766, GW 9, 407–409 | [追溯最初显现时被抽去的共同体生活](notes/entries/04-PhG.md#0901) | [`theFirstAppearanceAndTheLifeOfSpirit`](PhilosophyLean/HegelSpiritRight.lean#L6192) |
+| 0902 | 《精神现象学》VII C, ¶¶777, 782–783, GW 9, 413–418 | [认识自然实存之恶成为和解的第一个环节](notes/entries/04-PhG.md#0902) | [`knowingEvilAsTheFirstMoment`](PhilosophyLean/HegelSpiritRight.lean#L6205) |
+| 0903 | 《精神现象学》VII C, ¶787, GW 9, 420–421 | [共同体把自身和解看成未来，把另一自我的和解看成过去](notes/entries/04-PhG.md#0903) | [`reconciliationAsDistant`](PhilosophyLean/HegelSpiritRight.lean#L6219) |
+| 0904 | 《精神现象学》VIII, ¶¶789–793, GW 9, 422–425 | [宽恕中的直接实存、彼此关系与普遍本质](notes/entries/04-PhG.md#0904) | [`forgivenessAndTheUnityOfTheMoments`](PhilosophyLean/HegelSpiritRight.lean#L6234) |
+| 0905 | 《精神现象学》VIII, ¶¶805–806, GW 9, 431–433 | [科学的每一抽象环节都有显现着的精神的形态与它相应](notes/entries/04-PhG.md#0905) | [`aShapeForEachMomentOfScience`](PhilosophyLean/HegelSpiritRight.lean#L6253) |
+| 0906 | 《精神现象学》VIII, ¶808, GW 9, 433–434 | [从头开始的精神承接了前一精神的世界](notes/entries/04-PhG.md#0906) | [`beginningAnewInRecollection`](PhilosophyLean/HegelSpiritRight.lean#L6267) |
 | 0907 | 《精神现象学》I, ¶95, GW 9, 64 | [感性确定性当作真理的东西经得起书写和保存](notes/entries/04-PhG.md#0907) | [`keepingTheWrittenTruth`](PhilosophyLean/Hegel.lean#L18) |
 | 0908 | 《精神现象学》I, ¶95, GW 9, 64 | [正午再读「现在是夜」，保存的回答已变味](notes/entries/04-PhG.md#0908) | [`theAnswerHasGoneStaleAtMidday`](PhilosophyLean/Hegel.lean#L30) |
 | 0909 | 《精神现象学》I, ¶96, GW 9, 65 | [「现在」作为非夜而保留，对眼前的日同样是非日](notes/entries/04-PhG.md#0909) | [`theNowPersistsAgainstNightAndDay`](PhilosophyLean/Hegel.lean#L44) |
@@ -338,21 +341,21 @@
 | 0911 | 《精神现象学》I, ¶97, GW 9, 65 | [说出的「这个」和所意指的感性个别者](notes/entries/04-PhG.md#0911) | [`sayingThisAndMeaningTheSingular`](PhilosophyLean/Hegel.lean#L75) |
 | 0915 | 《精神现象学》Preface, ¶21, GW 9, 19–20 | [反思使真理成为结果，也扬弃它同生成的对立](notes/entries/04-PhG.md#0915) | [`reflectionMakesTheTrueAResult`](PhilosophyLean/HegelSpiritRight.lean#L148) |
 | 0916 | 《精神现象学》Preface, ¶22, GW 9, 20 | [目的静止而能推动，实行了的目的是展开的生成](notes/entries/04-PhG.md#0916) | [`purposeItselfMoves`](PhilosophyLean/HegelSpiritRight.lean#L161) |
-| 0919 | 《精神现象学》VII B c, ¶¶744–747, GW 9, 397–400 | [喜剧中的自我摆弄面具，在神圣力量的消解中保持自己](notes/entries/04-PhG.md#0919) | [`theSelfPlaysWithTheMask`](PhilosophyLean/HegelSpiritRight.lean#L614) |
-| 0920 | 《精神现象学》Preface, ¶¶27–29, GW 9, 24–26 | [个人重历教养的内容时，所经形态已经缩成思想规定](notes/entries/04-PhG.md#0920) | [`theIndividualTravelsAnAlreadyWorkedPath`](PhilosophyLean/HegelSpiritRight.lean#L1230) |
-| 0921 | 《精神现象学》Preface, ¶¶31–32, GW 9, 26–28 | [知性的分析把表象分解为环节](notes/entries/04-PhG.md#0921) | [`analysisOfTheFamiliar`](PhilosophyLean/HegelSpiritRight.lean#L1399) |
-| 0922 | 《精神现象学》I, ¶108, GW 9, 68 | [所指的「上面」本身又有上面和下面](notes/entries/04-PhG.md#0922) | [`theHereContainsOtherHeres`](PhilosophyLean/HegelSpiritRight.lean#L1625) |
-| 0923 | 《精神现象学》III, ¶¶155–156, GW 9, 95–96 | [知性在说明中作出的变换成为内在的规律](notes/entries/04-PhG.md#0923) | [`theChangeInExplanationBecomesALaw`](PhilosophyLean/HegelSpiritRight.lean#L2900) |
-| 0924 | 《精神现象学》III, ¶156, GW 9, 96 | [同名者排斥自身，所排斥者又相吸引](notes/entries/04-PhG.md#0924) | [`theLikeRepelsItself`](PhilosophyLean/HegelSpiritRight.lean#L2916) |
-| 0925 | 《精神现象学》III, ¶162, GW 9, 99–100 | [自同一者的分裂扬弃已有的分裂，恢复同一也使自己成为一端](notes/entries/04-PhG.md#0925) | [`divisionAndTheReturnToEquality`](PhilosophyLean/HegelSpiritRight.lean#L3011) |
-| 0926 | 《精神现象学》IV, ¶167, GW 9, 103–104 | [感性、知觉与知性的规定留在自我意识中](notes/entries/04-PhG.md#0926) | [`preservedAsMoments`](PhilosophyLean/HegelSpiritRight.lean#L3561) |
-| 0927 | 《精神现象学》IV A, ¶¶182–183, GW 9, 110 | [对方须亲自做出所要求的事](notes/entries/04-PhG.md#0927) | [`onePartyCannotPerformForBoth`](PhilosophyLean/HegelSpiritRight.lean#L3663) |
-| 0928 | 《精神现象学》IV A, ¶¶179–181, 184, GW 9, 109–110 | [取消自己在他者中的存在也使他者重获自由](notes/entries/04-PhG.md#0928) | [`returnAlsoReleasesTheOther`](PhilosophyLean/HegelSpiritRight.lean#L3676) |
-| 0929 | 《精神现象学》IV A, ¶¶186–188, GW 9, 111–112 | [作为人格得到承认与以生命担保独立](notes/entries/04-PhG.md#0929) | [`riskingLifeAndBeingRecognizedAsAPerson`](PhilosophyLean/HegelSpiritRight.lean#L3717) |
-| 0930 | 《精神现象学》IV A, ¶¶190–192, GW 9, 113–114 | [主奴关系中已发生和仍缺少的行动](notes/entries/04-PhG.md#0930) | [`unequalActionInLordship`](PhilosophyLean/HegelSpiritRight.lean#L3731) |
-| 0931 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少服役的约束](notes/entries/04-PhG.md#0931) | [`fear_alone_is_formal`](PhilosophyLean/HegelSpiritRight.lean#L3786) |
-| 0932 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少赋形时的恐惧](notes/entries/04-PhG.md#0932) | [`fear_without_formation`](PhilosophyLean/HegelSpiritRight.lean#L3790) |
-| 0933 | 《精神现象学》IV B, ¶¶212–213, GW 9, 123–124 | [同一个别形象既寄托希望又阻隔实现](notes/entries/04-PhG.md#0933) | [`hopeAndDistanceInOneShape`](PhilosophyLean/HegelSpiritRight.lean#L4880) |
+| 0919 | 《精神现象学》VII B c, ¶¶744–747, GW 9, 397–400 | [喜剧中的自我摆弄面具，在神圣力量的消解中保持自己](notes/entries/04-PhG.md#0919) | [`theSelfPlaysWithTheMask`](PhilosophyLean/HegelSpiritRight.lean#L636) |
+| 0920 | 《精神现象学》Preface, ¶¶27–29, GW 9, 24–26 | [个人重历教养的内容时，所经形态已经缩成思想规定](notes/entries/04-PhG.md#0920) | [`theIndividualTravelsAnAlreadyWorkedPath`](PhilosophyLean/HegelSpiritRight.lean#L1252) |
+| 0921 | 《精神现象学》Preface, ¶¶31–32, GW 9, 26–28 | [知性的分析把表象分解为环节](notes/entries/04-PhG.md#0921) | [`analysisOfTheFamiliar`](PhilosophyLean/HegelSpiritRight.lean#L1421) |
+| 0922 | 《精神现象学》I, ¶108, GW 9, 68 | [所指的「上面」本身又有上面和下面](notes/entries/04-PhG.md#0922) | [`theHereContainsOtherHeres`](PhilosophyLean/HegelSpiritRight.lean#L1647) |
+| 0923 | 《精神现象学》III, ¶¶155–156, GW 9, 95–96 | [知性在说明中作出的变换成为内在的规律](notes/entries/04-PhG.md#0923) | [`theChangeInExplanationBecomesALaw`](PhilosophyLean/HegelSpiritRight.lean#L2922) |
+| 0924 | 《精神现象学》III, ¶156, GW 9, 96 | [同名者排斥自身，所排斥者又相吸引](notes/entries/04-PhG.md#0924) | [`theLikeRepelsItself`](PhilosophyLean/HegelSpiritRight.lean#L2938) |
+| 0925 | 《精神现象学》III, ¶162, GW 9, 99–100 | [自同一者的分裂扬弃已有的分裂，恢复同一也使自己成为一端](notes/entries/04-PhG.md#0925) | [`divisionAndTheReturnToEquality`](PhilosophyLean/HegelSpiritRight.lean#L3033) |
+| 0926 | 《精神现象学》IV, ¶167, GW 9, 103–104 | [感性、知觉与知性的规定留在自我意识中](notes/entries/04-PhG.md#0926) | [`preservedAsMoments`](PhilosophyLean/HegelSpiritRight.lean#L3583) |
+| 0927 | 《精神现象学》IV A, ¶¶182–183, GW 9, 110 | [对方须亲自做出所要求的事](notes/entries/04-PhG.md#0927) | [`onePartyCannotPerformForBoth`](PhilosophyLean/HegelSpiritRight.lean#L3685) |
+| 0928 | 《精神现象学》IV A, ¶¶179–181, 184, GW 9, 109–110 | [取消自己在他者中的存在也使他者重获自由](notes/entries/04-PhG.md#0928) | [`returnAlsoReleasesTheOther`](PhilosophyLean/HegelSpiritRight.lean#L3698) |
+| 0929 | 《精神现象学》IV A, ¶¶186–188, GW 9, 111–112 | [作为人格得到承认与以生命担保独立](notes/entries/04-PhG.md#0929) | [`riskingLifeAndBeingRecognizedAsAPerson`](PhilosophyLean/HegelSpiritRight.lean#L3739) |
+| 0930 | 《精神现象学》IV A, ¶¶190–192, GW 9, 113–114 | [主奴关系中已发生和仍缺少的行动](notes/entries/04-PhG.md#0930) | [`unequalActionInLordship`](PhilosophyLean/HegelSpiritRight.lean#L3753) |
+| 0931 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少服役的约束](notes/entries/04-PhG.md#0931) | [`fear_alone_is_formal`](PhilosophyLean/HegelSpiritRight.lean#L3808) |
+| 0932 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少赋形时的恐惧](notes/entries/04-PhG.md#0932) | [`fear_without_formation`](PhilosophyLean/HegelSpiritRight.lean#L3812) |
+| 0933 | 《精神现象学》IV B, ¶¶212–213, GW 9, 123–124 | [同一个别形象既寄托希望又阻隔实现](notes/entries/04-PhG.md#0933) | [`hopeAndDistanceInOneShape`](PhilosophyLean/HegelSpiritRight.lean#L4902) |
 | 0934 | 《哲学全书》Preface to the second edition, GW 20, 11–12 | [神的实体性统一中恶已被排除](notes/entries/05-Enz.md#0934) | [`evilOnlyInDivision`](PhilosophyLean/HegelLogicSystem.lean#L1622) |
 | 0936 | 《哲学全书》§10, GW 20, 50–51 | [认识力的考察本身已经是认识](notes/entries/05-Enz.md#0936) | [`examiningCognitionIsKnowing`](PhilosophyLean/HegelLogicSystem.lean#L1638) |
 | 0937 | 《哲学全书》§14, GW 20, 56 | [具体的真理展开并统摄自身的差别](notes/entries/05-Enz.md#0937) | [`determinationsOfTheConcrete`](PhilosophyLean/HegelLogicSystem.lean#L701) |
@@ -560,286 +563,286 @@
 | 1150 | 《哲学全书》§§183, 185–189, GW 20, 193–198 | [每一格的两个前提由另外两格分别中介](notes/entries/05-Enz.md#1150) | [`theFiguresMediateOneAnothersPremises`](PhilosophyLean/HegelLogicSystem.lean#L6631) |
 | 1154 | 《哲学全书》§184, GW 20, 194 | [换一个中项便能为相反的规定作推论](notes/entries/05-Enz.md#1154) | [`opposedConclusionsThroughDifferentAspects`](PhilosophyLean/HegelSyllogism.lean#L37) |
 | 1155 | 《哲学全书》§185, GW 20, 194–195 | [把每个直接前提再作推论，要求每次加倍](notes/entries/05-Enz.md#1155) | [`theDoublingDemandForFurtherProofs`](PhilosophyLean/HegelSyllogism.lean#L67) |
-| 1156 | 《法哲学原理》Preface, XXIII–XXIV | [哲学在一种生活形态成熟时把握这个世界](notes/entries/06-GPR.md#1156) | [`thoughtOfTheMatureWorld`](PhilosophyLean/HegelSpiritRight.lean#L706) |
-| 1157 | 《法哲学原理》§3 remark, first printing, pp. 8–9 | [修院昔日的功绩及其在变迁后的效用](notes/entries/06-GPR.md#1157) | [`serviceInChangedConditions`](PhilosophyLean/HegelSpiritRight.lean#L1437) |
-| 1158 | 《法哲学原理》§§1–2 and §1 remark, first printing, pp. 3–4 | [法概念实现时给自己的形态也为认识概念所必需](notes/entries/06-GPR.md#1158) | [`shapeOfTheRealizedConcept`](PhilosophyLean/HegelSpiritRight.lean#L719) |
-| 1159 | 《法哲学原理》§5 and remark, first printing, pp. 16–17 | [连自己立下的目的也能抽去](notes/entries/06-GPR.md#1159) | [`abstractingFromAPositedEnd`](PhilosophyLean/HegelSpiritRight.lean#L733) |
-| 1160 | 《法哲学原理》§5 remark, first printing, p. 17 | [一般平等的现实形态包含特定的制度和个人](notes/entries/06-GPR.md#1160) | [`negativeFreedomAndInstitutions`](PhilosophyLean/HegelSpiritRight.lean#L1452) |
-| 1161 | 《法哲学原理》§6 remark, first printing, pp. 17–18 | [单独提出抽象这一面时已有了规定](notes/entries/06-GPR.md#1161) | [`abstractionTakenByItself`](PhilosophyLean/HegelSpiritRight.lean#L744) |
-| 1162 | 《法哲学原理》§§6–7, first printing, pp. 17–19 | [在自己设下的规定中知道它是自己的](notes/entries/06-GPR.md#1162) | [`stayingWithOneselfInThisDetermination`](PhilosophyLean/HegelSpiritRight.lean#L758) |
-| 1163 | 《法哲学原理》§7 remark, first printing, pp. 19–20 | [意志的规定、扬弃和返回自身](notes/entries/06-GPR.md#1163) | [`willAsMediatingActivity`](PhilosophyLean/HegelSpiritRight.lean#L772) |
-| 1164 | 《法哲学原理》§8, first printing, pp. 20–21 | [意志在外部世界中实现主观目的](notes/entries/06-GPR.md#1164) | [`mediationOfASubjectiveEnd`](PhilosophyLean/HegelSpiritRight.lean#L1465) |
-| 1165 | 《法哲学原理》§10 remark, first printing, pp. 21–22 | [自在的规定已有自己的存在形态](notes/entries/06-GPR.md#1165) | [`existenceOfTheFirstShape`](PhilosophyLean/HegelSpiritRight.lean#L1477) |
-| 1166 | 《法哲学原理》§§8–9, first printing, pp. 20–21 | [目的已执行时用来实现这个目的的手段](notes/entries/06-GPR.md#1166) | [`meansUsedToExecuteThisEnd`](PhilosophyLean/HegelSpiritRight.lean#L1489) |
-| 1167 | 《法哲学原理》§§10–11, first printing, pp. 21–22 | [自然意志的内容及其尚未取得的形式](notes/entries/06-GPR.md#1167) | [`immediacyOfNaturalWill`](PhilosophyLean/HegelSpiritRight.lean#L1501) |
-| 1168 | 《法哲学原理》§§12–13, first printing, pp. 23–24 | [作出决断时规定了冲动以及满足它的对象和方式](notes/entries/06-GPR.md#1168) | [`resolvingTheDoubleIndeterminacy`](PhilosophyLean/HegelSpiritRight.lean#L1998) |
-| 1169 | 《法哲学原理》§16, first printing, p. 26 | [一再更换所选内容时的有限性](notes/entries/06-GPR.md#1169) | [`replacingAnyChosenContent`](PhilosophyLean/HegelSpiritRight.lean#L2012) |
-| 1170 | 《法哲学原理》§§14–15, first printing, pp. 24–25 | [可舍弃某一内容而选择仍有赖于给定内容](notes/entries/06-GPR.md#1170) | [`dependenceInChoosing`](PhilosophyLean/HegelSpiritRight.lean#L2028) |
-| 1171 | 《法哲学原理》§15 remark, first printing, pp. 25–26 | [自知能选择与自由成为意志的目的](notes/entries/06-GPR.md#1171) | [`abstractCertaintyOfFreedom`](PhilosophyLean/HegelSpiritRight.lean#L784) |
-| 1172 | 《法哲学原理》§17, first printing, pp. 26–27 | [一种冲动的满足要求另一种让步](notes/entries/06-GPR.md#1172) | [`interferenceOfDrives`](PhilosophyLean/HegelSpiritRight.lean#L2040) |
-| 1173 | 《法哲学原理》§§19–20, first printing, pp. 27–28 | [反思怎样把形式的普遍性带到冲动中](notes/entries/06-GPR.md#1173) | [`reflectionAndPurification`](PhilosophyLean/HegelSpiritRight.lean#L2051) |
-| 1174 | 《法哲学原理》§§21, 27–29, first printing, pp. 28–29, 33–34 | [自由意志要求自由的体系具有现实](notes/entries/06-GPR.md#1174) | [`rightAsExistenceOfFreeWill`](PhilosophyLean/HegelSpiritRight.lean#L2065) |
-| 1175 | 《法哲学原理》§32 and remark, first printing, pp. 37–38 | [家庭的概念前提与它们各自取得独立形态的时间](notes/entries/06-GPR.md#1175) | [`familyAndItsPresuppositions`](PhilosophyLean/HegelSpiritRight.lean#L2077) |
-| 1176 | 《法哲学原理》§§34–35, 37, first printing, pp. 41–43 | [个人的特殊目的在意志中所占的位置](notes/entries/06-GPR.md#1176) | [`particularityOfTheIndividual`](PhilosophyLean/HegelSpiritRight.lean#L2096) |
-| 1177 | 《法哲学原理》§§35–36, first printing, pp. 41–42 | [有限的个人自知为自由及其权利能力](notes/entries/06-GPR.md#1177) | [`personInFinitude`](PhilosophyLean/HegelSpiritRight.lean#L2111) |
-| 1178 | 《法哲学原理》§36, first printing, p. 42 | [法的命令及于每位他人](notes/entries/06-GPR.md#1178) | [`respectForOtherPersons`](PhilosophyLean/HegelSpiritRight.lean#L2123) |
-| 1179 | 《法哲学原理》§38, first printing, p. 43 | [肯定表述的法的命令所根据的禁令](notes/entries/06-GPR.md#1179) | [`prohibitionUnderlyingACommand`](PhilosophyLean/HegelSpiritRight.lean#L2136) |
-| 1180 | 《法哲学原理》§§37–38, first printing, p. 43 | [抽象法对具体行动所给的许可](notes/entries/06-GPR.md#1180) | [`permissionInRelationToConcreteAction`](PhilosophyLean/HegelSpiritRight.lean#L2150) |
-| 1181 | 《法哲学原理》§§39, 41–42, first printing, pp. 43–44, 47 | [人格给自己以现实所需的外在领域](notes/entries/06-GPR.md#1181) | [`externalRealityOfPersonality`](PhilosophyLean/HegelSpiritRight.lean#L2161) |
-| 1182 | 《法哲学原理》§§40, 71, 74, first printing, pp. 44, 75–76, 78 | [双方同意让与和接受同一项财产](notes/entries/06-GPR.md#1182) | [`theCommonWillInTransfer`](PhilosophyLean/HegelSpiritRight.lean#L2173) |
-| 1183 | 《法哲学原理》§§40, 75, 81, first printing, pp. 44, 78, 86–87 | [契约中共同设立的意志仍有其特殊性](notes/entries/06-GPR.md#1183) | [`commonWillAndParticularWill`](PhilosophyLean/HegelSpiritRight.lean#L2186) |
-| 1184 | 《法哲学原理》§40 remark, first printing, pp. 45–46 | [契约权利所及的给付](notes/entries/06-GPR.md#1184) | [`performanceDueUnderAContract`](PhilosophyLean/HegelSpiritRight.lean#L2201) |
-| 1185 | 《法哲学原理》§§41–43, first printing, pp. 47–48 | [可以与人格分离的物](notes/entries/06-GPR.md#1185) | [`thingsAsExternalToThePerson`](PhilosophyLean/HegelSpiritRight.lean#L2220) |
-| 1186 | 《法哲学原理》§43 remark, first printing, pp. 48–49 | [精神能力经表现取得可以让与的外在定在](notes/entries/06-GPR.md#1186) | [`externalExpressionOfAnAbility`](PhilosophyLean/HegelSpiritRight.lean#L2231) |
-| 1187 | 《法哲学原理》§§40, 43, 67, first printing, pp. 46, 48–49, 69–70 | [技能的个别产物与人格不在同一让与范围](notes/entries/06-GPR.md#1187) | [`particularProductOfSkill`](PhilosophyLean/HegelSpiritRight.lean#L2246) |
-| 1188 | 《法哲学原理》§§43 remark, 175, first printing, pp. 49, 179 | [黑格尔对罗马法把子女当作父亲所有物的批评](notes/entries/06-GPR.md#1188) | [`childrenAndTheFathersPossession`](PhilosophyLean/HegelSpiritRight.lean#L2260) |
-| 1189 | 《法哲学原理》§§45, 49, first printing, pp. 50–51, 54–55 | [占有什么和占有多少的偶然性](notes/entries/06-GPR.md#1189) | [`whatAndHowMuchIsPossessed`](PhilosophyLean/HegelSpiritRight.lean#L2272) |
-| 1190 | 《法哲学原理》§46 and remark, first printing, pp. 51–52 | [可以各自占有的共有物与保留自己的份额](notes/entries/06-GPR.md#1190) | [`dissolubleCommunityOfProperty`](PhilosophyLean/HegelSpiritRight.lean#L2283) |
-| 1191 | 《法哲学原理》§§47–48 and §48 remark, first printing, pp. 52–53 | [在锁链中仍能退回自己，暴力却已伤及我](notes/entries/06-GPR.md#1191) | [`violenceDoneToTheBody`](PhilosophyLean/HegelSpiritRight.lean#L2296) |
-| 1192 | 《法哲学原理》§§50–51, first printing, p. 55 | [无主、取得占有和意志表现的可辨认性](notes/entries/06-GPR.md#1192) | [`outwardActOfTakingPossession`](PhilosophyLean/HegelSpiritRight.lean#L2308) |
-| 1193 | 《法哲学原理》§§54–56, first printing, pp. 57–59 | [加工使这是我的规定取得独立的外在性](notes/entries/06-GPR.md#1193) | [`givingFormToAnObject`](PhilosophyLean/HegelSpiritRight.lean#L2320) |
-| 1194 | 《法哲学原理》§§48, 57, first printing, pp. 53, 59–60 | [身体与精神的养成和取得对自己的占有](notes/entries/06-GPR.md#1194) | [`takingPossessionOfOneself`](PhilosophyLean/HegelSpiritRight.lean#L2331) |
-| 1195 | 《法哲学原理》§57 remark, first printing, pp. 60–61 | [用人的自然实存为奴隶制辩护时的立足点](notes/entries/06-GPR.md#1195) | [`theStandpointOfClaimsForSlavery`](PhilosophyLean/HegelSpiritRight.lean#L2344) |
-| 1196 | 《法哲学原理》§§58–60, first printing, pp. 61–63 | [反复取用再生产物与占有其基础的表示](notes/entries/06-GPR.md#1196) | [`aSignOfTakingTheUnderlyingSource`](PhilosophyLean/HegelSpiritRight.lean#L2356) |
-| 1198 | 《法哲学原理》§§61–62, first printing, pp. 63–64 | [全部用途已属我时另立一项空名所有权所生的冲突](notes/entries/06-GPR.md#1198) | [`theEmptyWillOfAnother`](PhilosophyLean/HegelSpiritRight.lean#L2384) |
-| 1199 | 《法哲学原理》§63, first printing, p. 66 | [从特定用途到不同需要之间的可比性](notes/entries/06-GPR.md#1199) | [`comparingThingsThroughNeeds`](PhilosophyLean/HegelSpiritRight.lean#L2396) |
-| 1200 | 《法哲学原理》§64 and remark, first printing, pp. 66–67 | [占有形式和标记的意义有赖于意志继续表现](notes/entries/06-GPR.md#1200) | [`continuedExpressionOfTheWill`](PhilosophyLean/HegelSpiritRight.lean#L2409) |
-| 1201 | 《法哲学原理》§§65–66, first printing, pp. 67–69 | [让与以自然可外在于我的东西为限](notes/entries/06-GPR.md#1201) | [`whatCanBeAlienated`](PhilosophyLean/HegelSpiritRight.lean#L2419) |
-| 1202 | 《法哲学原理》§§66–67, first printing, pp. 68–70 | [把整个劳动时间和全部生产交给他人的后果](notes/entries/06-GPR.md#1202) | [`allOfOnesWorkingTime`](PhilosophyLean/HegelSpiritRight.lean#L2429) |
-| 1203 | 《法哲学原理》§67 and remark, first printing, pp. 69–70 | [能力的使用在数量有限时才与能力本身有别](notes/entries/06-GPR.md#1203) | [`aLimitedUseOfMyPowers`](PhilosophyLean/HegelSpiritRight.lean#L2441) |
-| 1204 | 《法哲学原理》§§68–69, first printing, pp. 70–72 | [购得一册书与作者保留复制方式](notes/entries/06-GPR.md#1204) | [`copyAndModeOfReproduction`](PhilosophyLean/HegelSpiritRight.lean#L2452) |
-| 1205 | 《法哲学原理》§69 remark, first printing, pp. 72–74 | [再思他人的思想也是学习](notes/entries/06-GPR.md#1205) | [`thinkingThroughWhatOneLearns`](PhilosophyLean/HegelSpiritRight.lean#L2465) |
-| 1206 | 《法哲学原理》§71 remark, first printing, pp. 75–76 | [契约预设双方已经承认对方是人格和所有人](notes/entries/06-GPR.md#1206) | [`recognitionPriorToTheContract`](PhilosophyLean/HegelSpiritRight.lean#L2477) |
-| 1207 | 《法哲学原理》§§71–72, first printing, pp. 75–77 | [契约中我的所有权也以他人的意志为中介](notes/entries/06-GPR.md#1207) | [`mediationThroughTheWillOfAnother`](PhilosophyLean/HegelSpiritRight.lean#L2615) |
-| 1208 | 《法哲学原理》§§72–75, first printing, pp. 77–78 | [共同意愿中的双方仍各有其意志](notes/entries/06-GPR.md#1208) | [`theTwoWillsInTheAgreement`](PhilosophyLean/HegelSpiritRight.lean#L2628) |
-| 1209 | 《法哲学原理》§§65–67, 75, first printing, pp. 67–70, 78 | [契约所及限于当事人可让出的外物](notes/entries/06-GPR.md#1209) | [`alienabilityOfTheContractualObject`](PhilosophyLean/HegelSpiritRight.lean#L2639) |
-| 1210 | 《法哲学原理》§§76–77, first printing, pp. 79–80 | [交换中双方保留的价值](notes/entries/06-GPR.md#1210) | [`theValueRetainedInExchange`](PhilosophyLean/HegelSpiritRight.lean#L2651) |
-| 1212 | 《法哲学原理》§§78–79 and §79 remark, first printing, pp. 81–83 | [约定成立时即有的给付义务](notes/entries/06-GPR.md#1212) | [`obligationUponStipulation`](PhilosophyLean/HegelSpiritRight.lean#L2674) |
-| 1213 | 《法哲学原理》§79 remark, first printing, pp. 82–83 | [黑格尔评费希特把约束的开端放在对方开始给付时](notes/entries/06-GPR.md#1213) | [`theBeginningOfPerformance`](PhilosophyLean/HegelSpiritRight.lean#L2687) |
-| 1214 | 《法哲学原理》§80 C, first printing, p. 86 | [质物中担保所及的价值与出质人保有的部分](notes/entries/06-GPR.md#1214) | [`valueSecuredByAPledge`](PhilosophyLean/HegelSpiritRight.lean#L2698) |
-| 1215 | 《法哲学原理》§§81–82, first printing, pp. 86–88 | [契约中已有共同意志，特殊意志仍可能与法相抵触](notes/entries/06-GPR.md#1215) | [`aParticularWillInConflictWithRight`](PhilosophyLean/HegelSpiritRight.lean#L2714) |
-| 1216 | 《法哲学原理》§§84–85, first printing, p. 89 | [对同一件物各有法权根据的主张](notes/entries/06-GPR.md#1216) | [`differentGroundsForOneThing`](PhilosophyLean/HegelSpiritRight.lean#L2727) |
-| 1217 | 《法哲学原理》§§85–86, first printing, pp. 89–90 | [民事争执中共同承认的法与各自主张的归属](notes/entries/06-GPR.md#1217) | [`whatIsContestedInACivilDispute`](PhilosophyLean/HegelSpiritRight.lean#L2739) |
-| 1218 | 《法哲学原理》§§87–89, first printing, pp. 90–91 | [交换这一物的同意与关于价值或权属的假象](notes/entries/06-GPR.md#1218) | [`theFalseAppearanceInExchange`](PhilosophyLean/HegelSpiritRight.lean#L2750) |
-| 1219 | 《法哲学原理》§§90–91, first printing, pp. 91–92 | [可以控制人的身体时意志仍能退回自身](notes/entries/06-GPR.md#1219) | [`coercionAndWithdrawal`](PhilosophyLean/HegelSpiritRight.lean#L2765) |
-| 1220 | 《法哲学原理》§§92–94, first printing, pp. 92–93 | [维护自由的外在定在是消除最初强制的第二次强制](notes/entries/06-GPR.md#1220) | [`theSecondCoercion`](PhilosophyLean/HegelSpiritRight.lean#L2776) |
-| 1221 | 《法哲学原理》§§85, 95–96, first printing, pp. 89, 93–95 | [犯罪侵犯权利能力和个别物的归属](notes/entries/06-GPR.md#1221) | [`denialOfCapacityInCrime`](PhilosophyLean/HegelSpiritRight.lean#L2803) |
-| 1222 | 《法哲学原理》§97, first printing, p. 95 | [已经发生的侵害和它的消除](notes/entries/06-GPR.md#1222) | [`manifestationOfTheNullityOfAnInjury`](PhilosophyLean/HegelSpiritRight.lean#L2789) |
-| 1223 | 《法哲学原理》§98 and remark, first printing, pp. 95–96 | [不能恢复原物时按价值补偿](notes/entries/06-GPR.md#1223) | [`replacementByValue`](PhilosophyLean/HegelSpiritRight.lean#L2815) |
-| 1224 | 《法哲学原理》§99, first printing, p. 96 | [侵犯的肯定存在与犯罪者的特殊意志](notes/entries/06-GPR.md#1224) | [`existenceOfTheWrongInTheOffendersWill`](PhilosophyLean/HegelSpiritRight.lean#L2828) |
-| 1225 | 《法哲学原理》§100, first printing, p. 98 | [犯罪者在自己的行动中设立并为自己承认的法则](notes/entries/06-GPR.md#1225) | [`lawAcknowledgedInTheDeed`](PhilosophyLean/HegelSpiritRight.lean#L2843) |
-| 1226 | 《法哲学原理》§101 and remark, first printing, pp. 99–101 | [盗窃和罚金在具体形态上不同而在价值上可比](notes/entries/06-GPR.md#1226) | [`comparabilityInRespectOfInjury`](PhilosophyLean/HegelSpiritRight.lean#L2856) |
-| 1227 | 《法哲学原理》§102, first printing, pp. 101–102 | [报复的报偿内容与作为私人行动的新侵害](notes/entries/06-GPR.md#1227) | [`revengeAsANewInjury`](PhilosophyLean/HegelSpiritRight.lean#L2867) |
-| 1228 | 《法哲学原理》§§103–105, first printing, pp. 102–105 | [意志以在抽象法中它所是的人格为自己的对象](notes/entries/06-GPR.md#1228) | [`thePersonalityOfTheWillAsItsObject`](PhilosophyLean/HegelSpiritRight.lean#L2880) |
-| 1229 | 《法哲学原理》§§50–51, first printing, p. 55 | [已有所有权时第二次初占的条件不再具备](notes/entries/06-GPR.md#1229) | [`priorOwnershipExcludesATaking`](PhilosophyLean/HegelSpiritRight.lean#L797) |
-| 1232 | 《法哲学原理》§§75–76, first printing, pp. 78–79 | [交换中的每一方都让出自己的物并接收对方的物](notes/entries/06-GPR.md#1232) | [`alienatingAndReceivingInExchange`](PhilosophyLean/HegelSpiritRight.lean#L824) |
-| 1233 | 《法哲学原理》§§78–79, first printing, pp. 81–83 | [给付以前仍在让与人手里的物已经属于对方](notes/entries/06-GPR.md#1233) | [`ownershipWhilePossessionRemainsWithTheOther`](PhilosophyLean/HegelSpiritRight.lean#L839) |
-| 1234 | 《法哲学原理》§86, first printing, pp. 89–90 | [尚待实现的法与把普遍意志作为目的的意志](notes/entries/06-GPR.md#1234) | [`rightAsAnOughtForTheParties`](PhilosophyLean/HegelSpiritRight.lean#L851) |
-| 1235 | 《法哲学原理》§§88–89, first printing, pp. 90–91 | [权属与价值的假象引出的要求](notes/entries/06-GPR.md#1235) | [`recognizableValueAndEffectiveRight`](PhilosophyLean/HegelSpiritRight.lean#L866) |
-| 1236 | 《法哲学原理》§96, first printing, pp. 93–95 | [侵犯意志的定在所及的范围和性质](notes/entries/06-GPR.md#1236) | [`extentAndKindOfInjury`](PhilosophyLean/HegelSpiritRight.lean#L881) |
-| 1237 | 《法哲学原理》§102, first printing, pp. 101–102 | [复仇在延续的每一步又成为新的侵害](notes/entries/06-GPR.md#1237) | [`continuationOfRevenge`](PhilosophyLean/HegelSpiritRight.lean#L893) |
-| 1238 | 《法哲学原理》§§105–106, first printing, pp. 105–106 | [自由以主观意志为现实的所在](notes/entries/06-GPR.md#1238) | [`actualityInSubjectiveWill`](PhilosophyLean/HegelSpiritRight.lean#L3071) |
-| 1239 | 《法哲学原理》§§107–108, first printing, pp. 106–107 | [主观意志在它承认的内容中认出自身](notes/entries/06-GPR.md#1239) | [`whatTheWillAcknowledgesAsItsOwn`](PhilosophyLean/HegelSpiritRight.lean#L3084) |
-| 1240 | 《法哲学原理》§§109–110, first printing, pp. 107–108 | [目的在主观的规定和外在实现中保持其内容](notes/entries/06-GPR.md#1240) | [`theSameContentAsInnerAndExecutedPurpose`](PhilosophyLean/HegelSpiritRight.lean#L3095) |
-| 1241 | 《法哲学原理》§§108, 111, first printing, pp. 107, 108–109 | [应当符合意志的概念时仍可能不相符合](notes/entries/06-GPR.md#1241) | [`adequacyAsADemand`](PhilosophyLean/HegelSpiritRight.lean#L3108) |
-| 1242 | 《法哲学原理》§§110–113, first printing, pp. 108–110 | [行动在外在表现中为我所知且关联他人的意志](notes/entries/06-GPR.md#1242) | [`actionKnownAsMineAndRelatedToOtherWills`](PhilosophyLean/HegelSpiritRight.lean#L3121) |
-| 1243 | 《法哲学原理》§115 and remark, first printing, pp. 112–113 | [事件的许多条件都在事件的形成中有份](notes/entries/06-GPR.md#1243) | [`circumstancesOfAnEvent`](PhilosophyLean/HegelSpiritRight.lean#L3133) |
-| 1244 | 《法哲学原理》§116, first printing, p. 113 | [所有物造成的损害怎样落到所有人身上](notes/entries/06-GPR.md#1244) | [`harmCausedByMyThings`](PhilosophyLean/HegelSpiritRight.lean#L3147) |
-| 1245 | 《法哲学原理》§117, first printing, p. 113 | [行动者对所为的前提所知限定归责范围](notes/entries/06-GPR.md#1245) | [`knowledgeOfThePresuppositions`](PhilosophyLean/HegelSpiritRight.lean#L3161) |
-| 1246 | 《法哲学原理》§§117–118 and §118 remark, first printing, pp. 113–115 | [俄狄浦斯承担全部所为](notes/entries/06-GPR.md#1246) | [`theWholeDeedInHeroicSelfConsciousness`](PhilosophyLean/HegelSpiritRight.lean#L3174) |
-| 1247 | 《法哲学原理》§118 and remark, first printing, pp. 113–114 | [外力附加的遥远后果](notes/entries/06-GPR.md#1247) | [`consequencesAndExternalForces`](PhilosophyLean/HegelSpiritRight.lean#L3189) |
-| 1248 | 《法哲学原理》§118 remark, first printing, p. 114 | [表现行动本性的后果不得略去](notes/entries/06-GPR.md#1248) | [`consequencesManifestingTheAction`](PhilosophyLean/HegelSpiritRight.lean#L3202) |
-| 1249 | 《法哲学原理》§118 remark, first printing, pp. 114–115 | [犯罪的后果实际发展到哪里也影响负担](notes/entries/06-GPR.md#1249) | [`theEffectOfWhatActuallyFollows`](PhilosophyLean/HegelSpiritRight.lean#L910) |
-| 1250 | 《法哲学原理》§119 remark, first printing, pp. 116–117 | [纵火最初触及的那一点木头](notes/entries/06-GPR.md#1250) | [`thePointOfWoodOnFire`](PhilosophyLean/HegelSpiritRight.lean#L3218) |
-| 1251 | 《法哲学原理》§119 remark, first printing, p. 117 | [生命就在受伤的器官中](notes/entries/06-GPR.md#1251) | [`injuryToLifeInTheOrgan`](PhilosophyLean/HegelSpiritRight.lean#L3231) |
-| 1252 | 《法哲学原理》§§119–120 and §120 remark, first printing, pp. 116–118 | [意图所含的一般性质与行为人的思维能力](notes/entries/06-GPR.md#1252) | [`theGeneralQualityInTheAgentsWill`](PhilosophyLean/HegelSpiritRight.lean#L923) |
-| 1253 | 《法哲学原理》§§121–123, first printing, pp. 118–119 | [有限目的还可成为进一步意图的手段](notes/entries/06-GPR.md#1253) | [`finitePurposesAsMeans`](PhilosophyLean/HegelSpiritRight.lean#L3245) |
-| 1254 | 《法哲学原理》§124 and remark, first printing, pp. 119–121 | [实行本身有效的目的时行动者也得到满足](notes/entries/06-GPR.md#1254) | [`satisfactionInAValidPurpose`](PhilosophyLean/HegelSpiritRight.lean#L3274) |
-| 1255 | 《法哲学原理》§§125–126, first printing, pp. 121–123 | [他人的福利也成为目的以及这种意图的法权限度](notes/entries/06-GPR.md#1255) | [`welfareAsAnIntention`](PhilosophyLean/HegelSpiritRight.lean#L3285) |
-| 1256 | 《法哲学原理》§127, first printing, p. 123 | [生命在极端危险中与一项所有权相冲突](notes/entries/06-GPR.md#1256) | [`theClaimOfLifeInExtremeDanger`](PhilosophyLean/HegelSpiritRight.lean#L3299) |
-| 1257 | 《法哲学原理》§§95, 127, first printing, pp. 93–94, 123 | [受损的是这一项财产，物主的权利能力仍受承认](notes/entries/06-GPR.md#1257) | [`recognitionOfTheInjuredOwner`](PhilosophyLean/HegelSpiritRight.lean#L3313) |
-| 1258 | 《法哲学原理》§127 remark, first printing, pp. 123–124 | [给债务人留下维持生计所需的用具和衣物](notes/entries/06-GPR.md#1258) | [`retainingTheMeansOfLivelihood`](PhilosophyLean/HegelSpiritRight.lean#L3327) |
-| 1259 | 《法哲学原理》§§106, 127–128, first printing, pp. 105–106, 123–124 | [个人的生命是自由的定在](notes/entries/06-GPR.md#1259) | [`theExistenceOfFreedomInThePerson`](PhilosophyLean/HegelSpiritRight.lean#L937) |
-| 1260 | 《法哲学原理》§§128–130, first printing, pp. 124–126 | [法与福利在善中保留的内容](notes/entries/06-GPR.md#1260) | [`whatIsPreservedInTheGood`](PhilosophyLean/HegelSpiritRight.lean#L3344) |
-| 1261 | 《法哲学原理》§§129–131, first printing, pp. 125–126 | [善经由主观意志取得现实](notes/entries/06-GPR.md#1261) | [`theWillThroughWhichTheGoodIsActual`](PhilosophyLean/HegelSpiritRight.lean#L3357) |
-| 1262 | 《法哲学原理》§132 and remark, first printing, pp. 126–129 | [司法归责中所说的知法](notes/entries/06-GPR.md#1262) | [`knowledgeOfLawInJudicialImputation`](PhilosophyLean/HegelSpiritRight.lean#L3371) |
-| 1263 | 《法哲学原理》§§133–135, first printing, pp. 129–131 | [行动所需的特殊内容与义务的抽象规定](notes/entries/06-GPR.md#1263) | [`theDeterminatePurposeOfAnAct`](PhilosophyLean/HegelSpiritRight.lean#L3385) |
-| 1264 | 《法哲学原理》§§136–139, first printing, pp. 132–135 | [真实良心所具有的确定原则](notes/entries/06-GPR.md#1264) | [`conscienceAndDeterminatePrinciples`](PhilosophyLean/HegelSpiritRight.lean#L3397) |
-| 1265 | 《法哲学原理》§135 remark, first printing, pp. 130–132 | [盗窃同应当尊重财产这一规定相矛盾](notes/entries/06-GPR.md#1265) | [`contradictionWithAPresupposedContent`](PhilosophyLean/HegelSpiritRight.lean#L952) |
-| 1266 | 《法哲学原理》§140 and remark a–b, first printing, pp. 137–140 | [把明知为恶的行动说成善给别人听](notes/entries/06-GPR.md#1266) | [`badConscienceAndTheAppearanceOfGoodness`](PhilosophyLean/HegelSpiritRight.lean#L3410) |
-| 1267 | 《法哲学原理》§140 remark c, first printing, pp. 140–141 | [或然论准许凭找得到的一个理由安心行事](notes/entries/06-GPR.md#1267) | [`aGroundInTheAccountOfProbabilism`](PhilosophyLean/HegelSpiritRight.lean#L3424) |
-| 1268 | 《法哲学原理》§140 remark d, first printing, pp. 141–143 | [为济贫而偷盗如何在这种说法下被说成善行](notes/entries/06-GPR.md#1268) | [`stealingToGiveToThePoor`](PhilosophyLean/HegelSpiritRight.lean#L3438) |
-| 1269 | 《法哲学原理》§140 remark d, first printing, pp. 143–145 | [目的赋予手段以价值这句话的适用条件](notes/entries/06-GPR.md#1269) | [`aCrimeAsAMeans`](PhilosophyLean/HegelSpiritRight.lean#L3451) |
-| 1270 | 《法哲学原理》§140 remark e, first printing, pp. 145–148 | [承认确信可能出错时所预设的法则](notes/entries/06-GPR.md#1270) | [`lawAndThePossibilityOfError`](PhilosophyLean/HegelSpiritRight.lean#L3463) |
-| 1271 | 《法哲学原理》§140 remark e, first printing, p. 149 | [旁人按确信评说我的行动时也适用同一原则](notes/entries/06-GPR.md#1271) | [`applyingTheAppealToConvictionToOthers`](PhilosophyLean/HegelSpiritRight.lean#L3476) |
-| 1272 | 《法哲学原理》§140 remark f, first printing, pp. 149–153 | [反讽中知道法律又自知能另作决定](notes/entries/06-GPR.md#1272) | [`knowingTheLawAndHoldingItAtADistance`](PhilosophyLean/HegelSpiritRight.lean#L3490) |
-| 1273 | 《法哲学原理》§141 and remark, first printing, pp. 153–155 | [善和良心各自还要求的规定](notes/entries/06-GPR.md#1273) | [`determinationsOfTheGoodAndOfConscience`](PhilosophyLean/HegelSpiritRight.lean#L3506) |
-| 1274 | 《法哲学原理》§142, first printing, p. 156 | [活的善在自我意识中得到知、意欲和行动](notes/entries/06-GPR.md#1274) | [`theLivingGoodInSelfConsciousness`](PhilosophyLean/HegelSpiritRight.lean#L3519) |
-| 1275 | 《法哲学原理》§§142–143, first printing, p. 156 | [自我意识据以行动的根据和推动它的目的](notes/entries/06-GPR.md#1275) | [`ethicalBeingAsGroundAndEnd`](PhilosophyLean/HegelSpiritRight.lean#L964) |
-| 1276 | 《法哲学原理》§§144–145, first printing, pp. 156–157 | [伦理性的确定内容表现为法律和制度](notes/entries/06-GPR.md#1276) | [`theDeterminateContentOfEthicalLife`](PhilosophyLean/HegelSpiritRight.lean#L3801) |
-| 1277 | 《法哲学原理》§145, first printing, p. 157 | [伦理力量在它支配的个人生活中取得现实](notes/entries/06-GPR.md#1277) | [`ethicalPowersInTheLivesOfIndividuals`](PhilosophyLean/HegelSpiritRight.lean#L3814) |
-| 1278 | 《法哲学原理》§§146–147, first printing, pp. 157–158 | [主体在自立的伦理规定中感到自己的本质](notes/entries/06-GPR.md#1278) | [`theSubjectsOwnEthicalBeing`](PhilosophyLean/HegelSpiritRight.lean#L3826) |
-| 1279 | 《法哲学原理》§148 and remark, first printing, pp. 158–159 | [从必要的伦理关系展开义务](notes/entries/06-GPR.md#1279) | [`dutiesOfEthicalRelations`](PhilosophyLean/HegelSpiritRight.lean#L3839) |
-| 1280 | 《法哲学原理》§149, first printing, pp. 159–160 | [义务使个人摆脱对单纯自然冲动的依赖](notes/entries/06-GPR.md#1280) | [`freedomInDuty`](PhilosophyLean/HegelSpiritRight.lean#L3852) |
-| 1281 | 《法哲学原理》§150 and remark, first printing, pp. 160–162 | [正直与个人在所属关系中的义务](notes/entries/06-GPR.md#1281) | [`rectitudeInOnesRelations`](PhilosophyLean/HegelSpiritRight.lean#L3866) |
-| 1282 | 《法哲学原理》§151, first printing, p. 162 | [成为共同做法的习俗与习惯中的第二天性](notes/entries/06-GPR.md#1282) | [`customAndSecondNature`](PhilosophyLean/HegelSpiritRight.lean#L3883) |
-| 1283 | 《法哲学原理》§152, first printing, pp. 162–163 | [特殊目的在普遍者中获得持续存在的根据](notes/entries/06-GPR.md#1283) | [`theEndsOfEthicalCharacter`](PhilosophyLean/HegelSpiritRight.lean#L3897) |
-| 1284 | 《法哲学原理》§153 and remark, first printing, p. 163 | [使儿子成为法律良好的国家的公民](notes/entries/06-GPR.md#1284) | [`citizenshipAndEthicalEducation`](PhilosophyLean/HegelSpiritRight.lean#L3910) |
-| 1285 | 《法哲学原理》§§153–154, first printing, p. 163 | [个人的特殊性是伦理性显现的方式](notes/entries/06-GPR.md#1285) | [`individualityInEthicalSubstance`](PhilosophyLean/HegelSpiritRight.lean#L976) |
-| 1286 | 《法哲学原理》§155, first printing, p. 164 | [在伦理生活中有权利与负义务的同一主体](notes/entries/06-GPR.md#1286) | [`rightsAndDutiesInEthicalLife`](PhilosophyLean/HegelSpiritRight.lean#L3923) |
-| 1287 | 《法哲学原理》§155, first printing, p. 164 | [本节回顾抽象法中他人对我的权利所负的义务](notes/entries/06-GPR.md#1287) | [`theOtherPersonsDutyInAbstractRight`](PhilosophyLean/HegelSpiritRight.lean#L3940) |
-| 1288 | 《法哲学原理》§§156–157, first printing, pp. 164–165 | [市民社会中独立个人经由需要和法制而结合](notes/entries/06-GPR.md#1288) | [`needsAndLegalRelationsInCivilSociety`](PhilosophyLean/HegelSpiritRight.lean#L3954) |
-| 1289 | 《法哲学原理》§§158–160, first printing, pp. 166–167 | [家庭成员的权利取得单独请求的形态](notes/entries/06-GPR.md#1289) | [`theOutwardClaimOfASeparatingMember`](PhilosophyLean/HegelSpiritRight.lean#L3972) |
-| 1290 | 《法哲学原理》§§161–163, first printing, pp. 168–170 | [同意结为一体与以这种统一为目的](notes/entries/06-GPR.md#1290) | [`theContentOfConsentInMarriage`](PhilosophyLean/HegelSpiritRight.lean#L3988) |
-| 1291 | 《法哲学原理》§164, first printing, pp. 170–171 | [以语言庄严表示同意和家庭、共同体的确认](notes/entries/06-GPR.md#1291) | [`theDeclarationInTheMarriageCeremony`](PhilosophyLean/HegelSpiritRight.lean#L4003) |
-| 1292 | 《法哲学原理》§§165–166 and §166 remark, first printing, pp. 172–174 | [黑格尔分派给妇女的家庭位置与他所说的敬爱](notes/entries/06-GPR.md#1292) | [`theWomanAndPietyInHegelsAccount`](PhilosophyLean/HegelSpiritRight.lean#L4017) |
-| 1293 | 《法哲学原理》§167, first printing, p. 174 | [从人格的不分割的相互委身说明一夫一妻](notes/entries/06-GPR.md#1293) | [`undividedDevotionOfThePerson`](PhilosophyLean/HegelSpiritRight.lean#L4029) |
-| 1294 | 《法哲学原理》§168, first printing, pp. 174–175 | [双方各具独立人格这一条件在近亲圈内的应用](notes/entries/06-GPR.md#1294) | [`theFamiliarCircleAndFreeDevotion`](PhilosophyLean/HegelSpiritRight.lean#L4041) |
-| 1295 | 《法哲学原理》§§169–170, first printing, pp. 175–176 | [家庭作为持续存在的人格而需要稳定家产](notes/entries/06-GPR.md#1295) | [`theContinuingPersonAndItsMeans`](PhilosophyLean/HegelSpiritRight.lean#L4053) |
-| 1296 | 《法哲学原理》§172, first printing, p. 177 | [新家庭独立于原来的家族，血亲联系仍有其根据](notes/entries/06-GPR.md#1296) | [`theNewFamilyAndTheHousesOfOrigin`](PhilosophyLean/HegelSpiritRight.lean#L4066) |
-| 1297 | 《法哲学原理》§171, first printing, p. 176 | [家长的处分权与各成员在共同财产上的权利](notes/entries/06-GPR.md#1297) | [`administrationOfTheCommonEstate`](PhilosophyLean/HegelSpiritRight.lean#L990) |
-| 1298 | 《法哲学原理》§173, first printing, p. 178 | [夫妇在孩子身上以自己的统一为爱的对象](notes/entries/06-GPR.md#1298) | [`theUnityOfMarriageAsAnObjectOfLove`](PhilosophyLean/HegelSpiritRight.lean#L4079) |
-| 1299 | 《法哲学原理》§§171, 174, first printing, pp. 176, 178 | [从同一家产受抚养和教育的权利](notes/entries/06-GPR.md#1299) | [`aChildsClaimOnTheCommonEstate`](PhilosophyLean/HegelSpiritRight.lean#L4093) |
-| 1300 | 《法哲学原理》§174, first printing, p. 178 | [父母可要求的劳务以共同的家庭照料为限](notes/entries/06-GPR.md#1300) | [`theLimitOnChildrensServices`](PhilosophyLean/HegelSpiritRight.lean#L4109) |
-| 1301 | 《法哲学原理》§175 and remark, first printing, pp. 179–180 | [儿童自在地自由，教育使他们能独立离家](notes/entries/06-GPR.md#1301) | [`childhoodAndTheEndOfEducation`](PhilosophyLean/HegelSpiritRight.lean#L4121) |
-| 1302 | 《法哲学原理》§176, first printing, p. 180 | [准予离婚所需的完全疏离](notes/entries/06-GPR.md#1302) | [`findingOfCompleteEstrangement`](PhilosophyLean/HegelSpiritRight.lean#L4133) |
-| 1303 | 《法哲学原理》§§175, 177, first printing, pp. 179–181 | [教育的目的和子女成年时得到的承认](notes/entries/06-GPR.md#1303) | [`majorityAndTheCapacityToFoundAFamily`](PhilosophyLean/HegelSpiritRight.lean#L4147) |
-| 1304 | 《法哲学原理》§§172, 177, first printing, pp. 177, 180–181 | [自立家庭后最初的家庭退居出发点](notes/entries/06-GPR.md#1304) | [`theFirstFamilyAsPointOfDeparture`](PhilosophyLean/HegelSpiritRight.lean#L1004) |
-| 1305 | 《法哲学原理》§178 and remark, first printing, p. 181 | [继承是进入原已共同的财产](notes/entries/06-GPR.md#1305) | [`inheritanceOfAnEstateAlreadyCommon`](PhilosophyLean/HegelSpiritRight.lean#L4161) |
-| 1306 | 《法哲学原理》§§178–179 and §179 remark, first printing, pp. 181–182 | [把亲友圈当作家庭并以遗嘱赋予继承后果](notes/entries/06-GPR.md#1306) | [`friendsNamedInAWill`](PhilosophyLean/HegelSpiritRight.lean#L4176) |
-| 1307 | 《法哲学原理》§180 and remark, first printing, p. 182 | [自然继承人之间的分别以不伤及家庭关系为限](notes/entries/06-GPR.md#1307) | [`discretionWithinTheFamily`](PhilosophyLean/HegelSpiritRight.lean#L4191) |
-| 1308 | 《法哲学原理》§180 remark, first printing, pp. 184–185 | [为维持门第而把女儿或其他子女排除在继承之外](notes/entries/06-GPR.md#1308) | [`theHouseAndTheExistingFamily`](PhilosophyLean/HegelSpiritRight.lean#L4203) |
-| 1309 | 《法哲学原理》§180 remark and §§305–306, first printing, pp. 185, 314–315 | [列入政治等级者的世袭财产与处分限制](notes/entries/06-GPR.md#1309) | [`thePoliticalQualificationOfPrimogeniture`](PhilosophyLean/HegelSpiritRight.lean#L4217) |
-| 1310 | 《法哲学原理》§§172, 181, first printing, pp. 177, 185–186 | [各家成为相互外在的具体人格](notes/entries/06-GPR.md#1310) | [`theMultiplicityOfIndependentFamilies`](PhilosophyLean/HegelSpiritRight.lean#L4233) |
-| 1311 | 《法哲学原理》§§182–183, first printing, pp. 187–188 | [个人的生计、福利和法权存在所依的联系](notes/entries/06-GPR.md#1311) | [`subsistenceWithinTheSystemOfDependence`](PhilosophyLean/HegelSpiritRight.lean#L4249) |
-| 1312 | 《法哲学原理》§§184–185, first printing, p. 188 | [必需的需要也只偶然得到满足](notes/entries/06-GPR.md#1312) | [`contingencyEvenOfNecessaryNeeds`](PhilosophyLean/HegelSpiritRight.lean#L4261) |
-| 1313 | 《法哲学原理》§§186–187, first printing, pp. 190–191 | [私人谋求自己的利益时知识、意愿与行动的教养](notes/entries/06-GPR.md#1313) | [`theEducationOfPrivatePersons`](PhilosophyLean/HegelSpiritRight.lean#L4274) |
-| 1314 | 《法哲学原理》§§192–193, first printing, p. 196 | [效仿别人和显出自己的特点都会使需要增多、传开](notes/entries/06-GPR.md#1314) | [`socialNeedsAndTheirDiffusion`](PhilosophyLean/HegelSpiritRight.lean#L4288) |
-| 1315 | 《法哲学原理》§§190–191, first printing, pp. 195–196 | [满足特殊需要的手段又成了相对目的](notes/entries/06-GPR.md#1315) | [`meansThatBecomeFurtherNeeds`](PhilosophyLean/HegelSpiritRight.lean#L4300) |
-| 1316 | 《法哲学原理》§§189, 196–197, first printing, pp. 194, 198 | [劳动按需要加工自然材料](notes/entries/06-GPR.md#1316) | [`theMeansFashionedByLabour`](PhilosophyLean/HegelSpiritRight.lean#L4313) |
-| 1317 | 《法哲学原理》§198, first printing, p. 199 | [生产日益机械化使机器代劳成为可能](notes/entries/06-GPR.md#1317) | [`thePossibilityOfMachineWork`](PhilosophyLean/HegelSpiritRight.lean#L4327) |
-| 1319 | 《法哲学原理》§199, first printing, pp. 199–200 | [为自己生产和取得怎样维持共同财富](notes/entries/06-GPR.md#1319) | [`privateAcquisitionAndCommonResources`](PhilosophyLean/HegelSpiritRight.lean#L4340) |
-| 1320 | 《法哲学原理》§§199–200, first printing, pp. 199–200 | [资本既影响分享普遍财富的机会，也影响技能的形成](notes/entries/06-GPR.md#1320) | [`theConditionsOfParticipation`](PhilosophyLean/HegelSpiritRight.lean#L4354) |
-| 1321 | 《法哲学原理》§§201–204, first printing, pp. 201–203 | [手工业、制造业和商业所参与的劳动联系](notes/entries/06-GPR.md#1321) | [`theSubsistenceOfTheCommercialEstate`](PhilosophyLean/HegelSpiritRight.lean#L4370) |
-| 1322 | 《法哲学原理》§205, first printing, p. 203 | [从直接谋生的劳动中脱身所需的供养](notes/entries/06-GPR.md#1322) | [`provisionForTheUniversalEstate`](PhilosophyLean/HegelSpiritRight.lean#L4383) |
-| 1323 | 《法哲学原理》§§201–202, 206, first printing, pp. 201, 204–205 | [等级的划分与个人归入某一等级的方式](notes/entries/06-GPR.md#1323) | [`anIndividualsMembershipOfAnEstate`](PhilosophyLean/HegelSpiritRight.lean#L4395) |
-| 1324 | 《法哲学原理》§207, first printing, p. 205 | [以勤勉和技能维持自己的成员资格](notes/entries/06-GPR.md#1324) | [`standingThroughOnesOccupation`](PhilosophyLean/HegelSpiritRight.lean#L4408) |
-| 1325 | 《法哲学原理》§§188, 208–210, first printing, pp. 192–193, 206–207 | [财产权在司法保护中取得现实性](notes/entries/06-GPR.md#1325) | [`theProtectionOfProperty`](PhilosophyLean/HegelSpiritRight.lean#L4422) |
-| 1326 | 《法哲学原理》§209 and remark, first printing, p. 207 | [人因其为人而作为普遍的人格受到看待](notes/entries/06-GPR.md#1326) | [`regardedAsAPersonInVirtueOfBeingHuman`](PhilosophyLean/HegelSpiritRight.lean#L4439) |
-| 1327 | 《法哲学原理》§211 remark, first printing, pp. 208–209 | [编成文字的现行法仍是这个民族的习惯](notes/entries/06-GPR.md#1327) | [`customaryRightAndItsWrittenCollection`](PhilosophyLean/HegelSpiritRight.lean#L4450) |
-| 1328 | 《法哲学原理》§212, first printing, p. 210 | [成为法律的规定在内容上可能有别于法本身](notes/entries/06-GPR.md#1328) | [`anEnactedRuleCanDifferInContent`](PhilosophyLean/HegelSpiritRight.lean#L1032) |
-| 1329 | 《法哲学原理》§§212, 215 and §215 remark, first printing, pp. 210, 213–214 | [法律的约束力与使公众知悉法律的要求](notes/entries/06-GPR.md#1329) | [`thePublicKnowledgeRequiredByObligation`](PhilosophyLean/HegelSpiritRight.lean#L1058) |
-| 1330 | 《法哲学原理》§§159, 213, first printing, pp. 166–167, 211 | [基于爱和信任的关系可入法的方面](notes/entries/06-GPR.md#1330) | [`theLegalSideOfFamilyRelations`](PhilosophyLean/HegelSpiritRight.lean#L4463) |
-| 1331 | 《法哲学原理》§214 and remark, first printing, pp. 211–213 | [定下一项具体数量时还需要决定](notes/entries/06-GPR.md#1331) | [`theLastQuantitativeDecision`](PhilosophyLean/HegelSpiritRight.lean#L4478) |
-| 1332 | 《法哲学原理》§216 and remark, first printing, pp. 214–215 | [法典既能成编，原则的具体规定仍可继续](notes/entries/06-GPR.md#1332) | [`generalPrinciplesAndFurtherSpecification`](PhilosophyLean/HegelSpiritRight.lean#L4494) |
-| 1333 | 《法哲学原理》§217 and remark, first printing, pp. 215–216 | [取得财产时使权利有据可证、发生法律效力的手续](notes/entries/06-GPR.md#1333) | [`proofAndLegalEfficacyOfAcquisition`](PhilosophyLean/HegelSpiritRight.lean#L4508) |
-| 1334 | 《法哲学原理》§218 and remark, first printing, pp. 216–217 | [犯罪伤及公共事务，刑罚的轻重又随社会状况而变](notes/entries/06-GPR.md#1334) | [`thePublicAspectOfAnOffence`](PhilosophyLean/HegelSpiritRight.lean#L4522) |
-| 1335 | 《法哲学原理》§§102, 219–220, first printing, pp. 101–102, 217–219 | [从受害一方复仇到由法院追诉和处罚](notes/entries/06-GPR.md#1335) | [`prosecutionByTheInjuredUniversal`](PhilosophyLean/HegelSpiritRight.lean#L4536) |
-| 1336 | 《法哲学原理》§220, first printing, pp. 218–219 | [施于犯罪者的法律也在保护他](notes/entries/06-GPR.md#1336) | [`theLawOfTheOffender`](PhilosophyLean/HegelSpiritRight.lean#L1044) |
-| 1337 | 《法哲学原理》§221, first printing, p. 219 | [成员在法院主张争议权利时的权利和义务](notes/entries/06-GPR.md#1337) | [`rightAndDutyToAppear`](PhilosophyLean/HegelSpiritRight.lean#L4547) |
-| 1338 | 《法哲学原理》§§222, 226, first printing, pp. 219, 221 | [当事人提出证据和理由的程序步骤本身是权利](notes/entries/06-GPR.md#1338) | [`proceduralActsAsRights`](PhilosophyLean/HegelSpiritRight.lean#L4560) |
-| 1339 | 《法哲学原理》§§222–223, first printing, pp. 219–220 | [程序继续细分时，作为手段的程序会外在于其目的](notes/entries/06-GPR.md#1339) | [`theFragmentationOfProcedure`](PhilosophyLean/HegelSpiritRight.lean#L4574) |
-| 1340 | 《法哲学原理》§223, first printing, pp. 219–220 | [在进入繁复程序之前先试行和解](notes/entries/06-GPR.md#1340) | [`theAttemptAtSettlement`](PhilosophyLean/HegelSpiritRight.lean#L4586) |
-| 1341 | 《法哲学原理》§§215, 224, first printing, pp. 213, 220 | [从法律公布到具体案件的司法公开](notes/entries/06-GPR.md#1341) | [`publicityOfTheParticularProceeding`](PhilosophyLean/HegelSpiritRight.lean#L4599) |
-| 1342 | 《法哲学原理》§225, first printing, pp. 220–221 | [审判中的案情、定性和法律适用](notes/entries/06-GPR.md#1342) | [`factsAndSubsumptionInTheJudgment`](PhilosophyLean/HegelSpiritRight.lean#L4610) |
-| 1343 | 《法哲学原理》§§225–226, first printing, p. 221 | [交给法律专业法官归摄的案件须已取得事实和定性](notes/entries/06-GPR.md#1343) | [`preparingTheCaseForSubsumption`](PhilosophyLean/HegelSpiritRight.lean#L4623) |
-| 1344 | 《法哲学原理》§225 remark, first printing, p. 221 | [罗马裁判官以案情如此为条件给出的决定](notes/entries/06-GPR.md#1344) | [`aConditionalDecisionByThePraetor`](PhilosophyLean/HegelSpiritRight.lean#L4636) |
-| 1345 | 《法哲学原理》§227 and remark, first printing, pp. 222–223 | [从个别情形和证言形成确信](notes/entries/06-GPR.md#1345) | [`empiricalEvidenceAndConviction`](PhilosophyLean/HegelSpiritRight.lean#L4651) |
-| 1346 | 《法哲学原理》§228 and remark, first printing, pp. 223–224 | [法律为人所知、审理公开和当事人对裁断者的信任](notes/entries/06-GPR.md#1346) | [`thePartysRightInTheJudgment`](PhilosophyLean/HegelSpiritRight.lean#L4664) |
-| 1347 | 《法哲学原理》§§229–230, first printing, pp. 225–226 | [权利在特殊生活中的实现也及于生计和福利](notes/entries/06-GPR.md#1347) | [`securityOfPersonAndOfSubsistence`](PhilosophyLean/HegelSpiritRight.lean#L4677) |
-| 1348 | 《法哲学原理》§§231–232, first printing, pp. 226–227 | [本可允许的财产使用及其超出行为人控制的影响](notes/entries/06-GPR.md#1348) | [`theExternalRelationsOfPrivateActs`](PhilosophyLean/HegelSpiritRight.lean#L4915) |
-| 1349 | 《法哲学原理》§§232–233, first printing, pp. 226–227 | [未造成损害也属偶然](notes/entries/06-GPR.md#1349) | [`theContingencyOfAbsenceOfHarm`](PhilosophyLean/HegelSpiritRight.lean#L4929) |
-| 1350 | 《法哲学原理》§234, first printing, p. 227 | [监督和禁止的具体界线随习俗与当时危险而定](notes/entries/06-GPR.md#1350) | [`theCircumstancesOfSupervision`](PhilosophyLean/HegelSpiritRight.lean#L4941) |
-| 1351 | 《法哲学原理》§235, first printing, pp. 227–228 | [日常供给和交换中的共同事务](notes/entries/06-GPR.md#1351) | [`sharedProvisionForDailyNeeds`](PhilosophyLean/HegelSpiritRight.lean#L4954) |
-| 1352 | 《法哲学原理》§236, first printing, p. 228 | [向公众出售日用品与商品查验](notes/entries/06-GPR.md#1352) | [`publiclyOfferedGoodsOfDailyUse`](PhilosophyLean/HegelSpiritRight.lean#L4966) |
-| 1353 | 《法哲学原理》§§200, 237, first printing, pp. 200, 229 | [公共保障之下仍有技能、健康、资本等条件](notes/entries/06-GPR.md#1353) | [`generalSecurityAndTheConditionsOfParticipation`](PhilosophyLean/HegelSpiritRight.lean#L4979) |
-| 1354 | 《法哲学原理》§238, first printing, pp. 229–230 | [家庭依赖市民社会后个人对社会的权利](notes/entries/06-GPR.md#1354) | [`theIndividualAsAChildOfCivilSociety`](PhilosophyLean/HegelSpiritRight.lean#L4991) |
-| 1355 | 《法哲学原理》§239, first printing, p. 230 | [教育关涉成为社会成员的能力](notes/entries/06-GPR.md#1355) | [`theEducationalTaskOfCivilSociety`](PhilosophyLean/HegelSpiritRight.lean#L5004) |
-| 1356 | 《法哲学原理》§240, first printing, p. 230 | [挥霍危及本人和家庭生计时的监护](notes/entries/06-GPR.md#1356) | [`dissipationAndGuardianship`](PhilosophyLean/HegelSpiritRight.lean#L5016) |
-| 1357 | 《法哲学原理》§241, first printing, pp. 230–231 | [陷于贫困时原有需要仍在，取得社会利益的条件受损](notes/entries/06-GPR.md#1357) | [`needsThatPersistInPoverty`](PhilosophyLean/HegelSpiritRight.lean#L5033) |
-| 1358 | 《法哲学原理》§242 and remark, first printing, p. 231 | [从个别困境中找出可以共同办理的救济](notes/entries/06-GPR.md#1358) | [`generalProvisionAndPersonalAssistance`](PhilosophyLean/HegelSpiritRight.lean#L5048) |
-| 1359 | 《法哲学原理》§§243–244, first printing, p. 232 | [大批人生活下坠、权利感和靠劳动自立的荣誉感丧失](notes/entries/06-GPR.md#1359) | [`theFormationHegelCallsPoebel`](PhilosophyLean/HegelSpiritRight.lean#L5062) |
-| 1360 | 《法哲学原理》§245, first printing, pp. 232–233 | [直接供养维持生活却没有劳动的中介](notes/entries/06-GPR.md#1360) | [`provisionWithoutWork`](PhilosophyLean/HegelSpiritRight.lean#L1072) |
-| 1362 | 《法哲学原理》§245, first printing, pp. 232–233 | [直接供养和提供工作各自遇到的困难](notes/entries/06-GPR.md#1362) | [`provisionAndItsConsequences`](PhilosophyLean/HegelSpiritRight.lean#L5083) |
-| 1363 | 《法哲学原理》§246, first printing, pp. 233–234 | [向哪些地方寻找消费者](notes/entries/06-GPR.md#1363) | [`thePeoplesAmongWhomConsumersAreSought`](PhilosophyLean/HegelSpiritRight.lean#L5100) |
-| 1364 | 《法哲学原理》§§246–247, first printing, pp. 233–234 | [向外寻求消费者，贸易把相距遥远的地方联结起来](notes/entries/06-GPR.md#1364) | [`theSearchForConsumersAbroad`](PhilosophyLean/HegelSpiritRight.lean#L5118) |
-| 1365 | 《法哲学原理》§248, first printing, p. 235 | [黑格尔论殖民时给迁出人口和原社会分列的后果](notes/entries/06-GPR.md#1365) | [`colonizationAsDescribedInTheText`](PhilosophyLean/HegelSpiritRight.lean#L5135) |
-| 1366 | 《法哲学原理》§§249–251, first printing, pp. 235–236 | [行业成员把同行共有的事情作为自己的目的](notes/entries/06-GPR.md#1366) | [`theCommonEndWithinABranch`](PhilosophyLean/HegelSpiritRight.lean#L5150) |
-| 1367 | 《法哲学原理》§252, first printing, pp. 236–237 | [接收会员的条件与人数](notes/entries/06-GPR.md#1367) | [`theConditionsOfAdmission`](PhilosophyLean/HegelSpiritRight.lean#L5164) |
-| 1368 | 《法哲学原理》§§252–253 and §253 remark, first printing, pp. 236–238 | [同业团体照顾成员，也使本领和生计有了公认的地位](notes/entries/06-GPR.md#1368) | [`aSecondFamilyAndRecognition`](PhilosophyLean/HegelSpiritRight.lean#L1087) |
-| 1369 | 《法哲学原理》§§254–255, first printing, pp. 238–239 | [技能得到保障又成为有意识的共同活动](notes/entries/06-GPR.md#1369) | [`exercisingSkillForACommonEnd`](PhilosophyLean/HegelSpiritRight.lean#L5177) |
-| 1370 | 《法哲学原理》§256 and remark, first printing, pp. 239–240 | [国家在概念展开中作为结果，又显为家庭和市民社会的根据](notes/entries/06-GPR.md#1370) | [`theStateAsResultAndGround`](PhilosophyLean/HegelSpiritRight.lean#L5192) |
-| 1371 | 《法哲学原理》§257, first printing, p. 241 | [国家在习俗和个人自觉活动中的存在](notes/entries/06-GPR.md#1371) | [`customAndTheActivityOfIndividuals`](PhilosophyLean/HegelSpiritRight.lean#L5241) |
-| 1372 | 《法哲学原理》§258 and remark, first printing, pp. 241–242 | [把保护财产和个人自由定为国家目的时所出的推论](notes/entries/06-GPR.md#1372) | [`theInferenceAboutOptionalMembership`](PhilosophyLean/HegelSpiritRight.lean#L5255) |
-| 1373 | 《法哲学原理》§258 remark, first printing, p. 243 | [黑格尔论卢梭以意志为国家原则](notes/entries/06-GPR.md#1373) | [`hegelOnTheGeneralWillInRousseau`](PhilosophyLean/HegelSpiritRight.lean#L5267) |
-| 1374 | 《法哲学原理》§260, first printing, p. 251 | [具体自由包含个人利益的发展和权利得到承认](notes/entries/06-GPR.md#1374) | [`theDevelopmentOfParticularInterests`](PhilosophyLean/HegelSpiritRight.lean#L5212) |
-| 1375 | 《法哲学原理》§260, first printing, p. 251 | [普遍者的实行包含特殊的利益、知识与意愿](notes/entries/06-GPR.md#1375) | [`theParticularInTheActualityOfTheUniversal`](PhilosophyLean/HegelSpiritRight.lean#L5228) |
-| 1376 | 《法哲学原理》§§155, 261 and §261 remark, first printing, pp. 164, 251–253 | [同一关系中对国家有义务也有权利](notes/entries/06-GPR.md#1376) | [`theSameRelationOfDutyAndRight`](PhilosophyLean/HegelSpiritRight.lean#L1100) |
-| 1377 | 《法哲学原理》§261 remark, first printing, p. 253 | [黑格尔说奴隶没有义务时明列的范围](notes/entries/06-GPR.md#1377) | [`theRestrictionOnTheSentenceAboutSlaves`](PhilosophyLean/HegelSpiritRight.lean#L5281) |
-| 1378 | 《法哲学原理》§261 remark, first printing, pp. 252–253 | [儿子和公民的权利与义务各有什么内容](notes/entries/06-GPR.md#1378) | [`differentContentsWithinOneRelation`](PhilosophyLean/HegelSpiritRight.lean#L5293) |
-| 1379 | 《法哲学原理》§261 remark, first printing, pp. 253–254 | [个人履行义务时也在作为公民受保障](notes/entries/06-GPR.md#1379) | [`theCitizenInTheFulfilmentOfDuty`](PhilosophyLean/HegelSpiritRight.lean#L5305) |
-| 1380 | 《法哲学原理》§§262–265, first printing, pp. 254–255 | [家庭和市民社会中的制度给政治信任以基础](notes/entries/06-GPR.md#1380) | [`institutionsAndPoliticalConfidence`](PhilosophyLean/HegelSpiritRight.lean#L5319) |
-| 1381 | 《法哲学原理》§§267–269 and §268 remark, first printing, pp. 255–257 | [爱国心在日常生活关系中成为习惯](notes/entries/06-GPR.md#1381) | [`patriotismInOrdinaryLife`](PhilosophyLean/HegelSpiritRight.lean#L5334) |
-| 1382 | 《法哲学原理》§§269–270, first printing, pp. 257–258 | [国家按已知目的行动还须了解所涉情形](notes/entries/06-GPR.md#1382) | [`theStatesKnowledgeOfCircumstances`](PhilosophyLean/HegelSpiritRight.lean#L5352) |
-| 1383 | 《法哲学原理》§270 remark, first printing, pp. 259–261 | [法律和义务在宗教意识中得到确证](notes/entries/06-GPR.md#1383) | [`lawsAndDutiesInReligiousConsciousness`](PhilosophyLean/HegelSpiritRight.lean#L5365) |
-| 1384 | 《法哲学原理》§270 remark and footnote, first printing, pp. 263–264 | [贵格会和再洗礼派的直接义务与替代给付](notes/entries/06-GPR.md#1384) | [`substitutionForDirectService`](PhilosophyLean/HegelSpiritRight.lean#L5376) |
-| 1385 | 《法哲学原理》§§209, 270 footnote, first printing, pp. 207, 264–265 | [给予犹太人市民权利与作为法权人格的自觉](notes/entries/06-GPR.md#1385) | [`civilRightsAndTheSenseOfBeingALegalPerson`](PhilosophyLean/HegelSpiritRight.lean#L5389) |
-| 1386 | 《法哲学原理》§270 remark, first printing, pp. 263–265 | [教会团体的财产、礼拜活动和雇用进入世俗关系](notes/entries/06-GPR.md#1386) | [`theCommunitysPropertyAndItsOutwardActs`](PhilosophyLean/HegelSpiritRight.lean#L5402) |
-| 1387 | 《法哲学原理》§270 remark, first printing, pp. 265–266, 268–269 | [教会教义作为教导已是表达](notes/entries/06-GPR.md#1387) | [`teachingAsAnExpression`](PhilosophyLean/HegelSpiritRight.lean#L5415) |
-| 1388 | 《法哲学原理》§270 remark, first printing, p. 263 | [加入某个教会团体的要求与内在信仰](notes/entries/06-GPR.md#1388) | [`belongingToACommunityAndInnerBelief`](PhilosophyLean/HegelSpiritRight.lean#L5428) |
-| 1389 | 《法哲学原理》§270 remark, first printing, pp. 272–273 | [教会方面的分立与国家的形式](notes/entries/06-GPR.md#1389) | [`theDivisionWithinTheEcclesiasticalSphere`](PhilosophyLean/HegelSpiritRight.lean#L5441) |
-| 1390 | 《法哲学原理》§§271–272, 275, first printing, pp. 273–274, 282 | [每一项权力内部也有其余环节的作用](notes/entries/06-GPR.md#1390) | [`theOtherMomentsWithinAPower`](PhilosophyLean/HegelSpiritRight.lean#L5459) |
-| 1391 | 《法哲学原理》§272 remark, first printing, pp. 275–276 | [黑格尔对各项权力绝对独立时国家命运的判断](notes/entries/06-GPR.md#1391) | [`absoluteIndependenceOfThePowers`](PhilosophyLean/HegelSpiritRight.lean#L5496) |
-| 1392 | 《法哲学原理》§273 remark and §274, first printing, pp. 280–281 | [已有宪制下制定宪制所指的变更](notes/entries/06-GPR.md#1392) | [`constitutionalChangeInAnExistingState`](PhilosophyLean/HegelSpiritRight.lean#L5509) |
-| 1393 | 《法哲学原理》§§273, 275, first printing, pp. 276–277, 282 | [法律的普遍性、商议和最后决定同在君权之中](notes/entries/06-GPR.md#1393) | [`theThreeMomentsOfPrincelyPower`](PhilosophyLean/HegelSpiritRight.lean#L1113) |
-| 1394 | 《法哲学原理》§§276–278, first printing, pp. 282–283 | [国家职务同办理职务的个人的联系](notes/entries/06-GPR.md#1394) | [`publicBusinessAndTheOfficeHolder`](PhilosophyLean/HegelSpiritRight.lean#L5523) |
-| 1395 | 《法哲学原理》§278, pp. 283–285 | [各项国家职能与对内主权](notes/entries/06-GPR.md#1395) | [`public_functions`](PhilosophyLean/HegelSpiritRight.lean#L5541) |
-| 1396 | 《法哲学原理》§279, p. 285 | [最后决定的主体和它的个人形态](notes/entries/06-GPR.md#1396) | [`decisive_subject`](PhilosophyLean/HegelSpiritRight.lean#L5557) |
-| 1397 | 《法哲学原理》§280, pp. 290–291 | [从直接的个别性到出生](notes/entries/06-GPR.md#1397) | [`birth`](PhilosophyLean/HegelSpiritRight.lean#L5571) |
-| 1398 | 《法哲学原理》§281 and remark, pp. 291–292 | [王位空缺时预定继承次序的作用](notes/entries/06-GPR.md#1398) | [`vacancy`](PhilosophyLean/HegelSpiritRight.lean#L5585) |
-| 1399 | 《法哲学原理》§281 remark, p. 292 | [从人民福祉作推论时所用的中项](notes/entries/06-GPR.md#1399) | [`different_consequences`](PhilosophyLean/HegelSpiritRight.lean#L5600) |
-| 1400 | 《法哲学原理》§282, pp. 293–294 | [主权与赦免权](notes/entries/06-GPR.md#1400) | [`right_of_pardon`](PhilosophyLean/HegelSpiritRight.lean#L5615) |
-| 1401 | 《法哲学原理》§§283–284, pp. 294–295 | [提出客观根据的商议者](notes/entries/06-GPR.md#1401) | [`advice`](PhilosophyLean/HegelSpiritRight.lean#L5631) |
-| 1402 | 《法哲学原理》§284, p. 295 | [最后决断这一职分的责任范围](notes/entries/06-GPR.md#1402) | [`final_capacity`](PhilosophyLean/HegelSpiritRight.lean#L5646) |
-| 1403 | 《法哲学原理》§286 and remark, first printing, pp. 295–297 | [各环节尽自己的职分也维持其他环节](notes/entries/06-GPR.md#1403) | [`preservationByFulfillingOnesOwnFunction`](PhilosophyLean/HegelSpiritRight.lean#L5472) |
-| 1404 | 《法哲学原理》§§198, 289–290, first printing, pp. 199, 299–300 | [政府分工后各部门的工作重新汇入具体总览](notes/entries/06-GPR.md#1404) | [`divisionOfAdministrativeWork`](PhilosophyLean/HegelSpiritRight.lean#L5483) |
-| 1405 | 《法哲学原理》§§291–292, first printing, pp. 300–301 | [证明胜任与任命到某个职位](notes/entries/06-GPR.md#1405) | [`theProofOfCapacityForOffice`](PhilosophyLean/HegelSpiritRight.lean#L6266) |
-| 1406 | 《法哲学原理》§§293–294, first printing, pp. 301–302 | [被托付的公务既是义务也是权利](notes/entries/06-GPR.md#1406) | [`theDutiesAndRightsOfOffice`](PhilosophyLean/HegelSpiritRight.lean#L6280) |
-| 1407 | 《法哲学原理》§294 remark, first printing, pp. 302–303 | [不履行公务所侵害的普遍内容](notes/entries/06-GPR.md#1407) | [`failureToPerformAPublicDuty`](PhilosophyLean/HegelSpiritRight.lean#L6294) |
-| 1408 | 《法哲学原理》§§309–311, pp. 318–320 | [代表对本业的了解和商议公共事务的职责](notes/entries/06-GPR.md#1408) | [`deputy`](PhilosophyLean/HegelSpiritRight.lean#L6304) |
-| 1409 | 《法哲学原理》§319 remark, p. 328 | [言论的危险与火星落下的地方](notes/entries/06-GPR.md#1409) | [`spark`](PhilosophyLean/HegelSpiritRight.lean#L6314) |
-| 1410 | 《法哲学原理》§324 remark, p. 332 | [以保全生命财产为唯一目的的计算](notes/entries/06-GPR.md#1410) | [`sacrifice`](PhilosophyLean/HegelSpiritRight.lean#L6320) |
-| 1411 | 《法哲学原理》§§333–334, p. 339 | [仲裁所需的同意与争执的可能结局](notes/entries/06-GPR.md#1411) | [`means_of_decision`](PhilosophyLean/HegelSpiritRight.lean#L6328) |
-| 1412 | 《法哲学原理》§§346–347, pp. 346–347 | [一个民族在世界历史中开创时代的次数](notes/entries/06-GPR.md#1412) | [`once_in_history`](PhilosophyLean/HegelSpiritRight.lean#L6338) |
-| 1413 | 《法哲学原理》§§352–354, pp. 349–350 | [第四项原则中的返回](notes/entries/06-GPR.md#1413) | [`fourth_principle`](PhilosophyLean/HegelSpiritRight.lean#L6345) |
-| 1414 | 《法哲学原理》§360, pp. 354–355 | [国家、宗教和科学中同一真理的表现](notes/entries/06-GPR.md#1414) | [`forms_of_truth`](PhilosophyLean/HegelSpiritRight.lean#L6354) |
-| 1415 | 《法哲学原理》§§288–289, first printing, pp. 298–299 | [地方和行业职务的选举与上级确认](notes/entries/06-GPR.md#1415) | [`fillingOfficesOfLocalBodies`](PhilosophyLean/HegelSpiritRight.lean#L6543) |
-| 1416 | 《法哲学原理》§§291–292, first printing, pp. 300–301 | [有多人证明胜任时，决定使这一人同职位联系起来](notes/entries/06-GPR.md#1416) | [`appointmentAmongSeveralCapablePeople`](PhilosophyLean/HegelSpiritRight.lean#L6581) |
-| 1417 | 《法哲学原理》§295, first printing, pp. 303–304 | [市镇和同业团体的权利补充上级监督](notes/entries/06-GPR.md#1417) | [`supplementingSupervisionFromAbove`](PhilosophyLean/HegelSpiritRight.lean#L6556) |
-| 1418 | 《法哲学原理》§§296–297, first printing, pp. 304–305 | [公务中的教养、习惯和中间等级的地位](notes/entries/06-GPR.md#1418) | [`theFormationOfOfficialConduct`](PhilosophyLean/HegelSpiritRight.lean#L6568) |
-| 1419 | 《法哲学原理》§298, first printing, p. 306 | [宪制为立法权所预设，仍随法律的发展而发展](notes/entries/06-GPR.md#1419) | [`theConstitutionPresupposedByLegislation`](PhilosophyLean/HegelSpiritRight.lean#L1141) |
-| 1420 | 《法哲学原理》§299 and remark, first printing, pp. 306–308 | [以货币为给付的一般价值形式](notes/entries/06-GPR.md#1420) | [`reducingPublicContributionsToMoney`](PhilosophyLean/HegelSpiritRight.lean#L6595) |
-| 1421 | 《法哲学原理》§§300–302 and §302 remark, first printing, pp. 308–312 | [等级在立法中的中介职能](notes/entries/06-GPR.md#1421) | [`theEstatesAsAMediatingOrgan`](PhilosophyLean/HegelSpiritRight.lean#L6606) |
-| 1422 | 《法哲学原理》§§304–307, first printing, pp. 314–316 | [地产的不可出让与土地等级承担的政治职分](notes/entries/06-GPR.md#1422) | [`theLandedEstateAndItsPoliticalFunction`](PhilosophyLean/HegelSpiritRight.lean#L6626) |
-| 1423 | 《法哲学原理》§§303, 308, first printing, pp. 312–313, 316–317 | [通过已有的团体派出代表](notes/entries/06-GPR.md#1423) | [`deputationThroughExistingAssociations`](PhilosophyLean/HegelSpiritRight.lean#L6639) |
-| 1424 | 《法哲学原理》§311 and remark, first printing, pp. 319–320 | [行业利益如何在代表身上现实地在场](notes/entries/06-GPR.md#1424) | [`representationOfABranch`](PhilosophyLean/HegelSpiritRight.lean#L6652) |
-| 1425 | 《法哲学原理》§309, first printing, p. 318 | [代表在会上彼此告知、说服和共同商议](notes/entries/06-GPR.md#1425) | [`deliberationAndInstructions`](PhilosophyLean/HegelSpiritRight.lean#L6665) |
-| 1426 | 《法哲学原理》§§309, 311, first printing, pp. 318–320 | [从行业来的代表所议的公共事务](notes/entries/06-GPR.md#1426) | [`theInterestRepresentedInDeliberation`](PhilosophyLean/HegelSpiritRight.lean#L6679) |
-| 1427 | 《法哲学原理》§310 and remark, first printing, pp. 318–319 | [办理实务时养成并显出的代表素质](notes/entries/06-GPR.md#1427) | [`experienceOfActualAdministration`](PhilosophyLean/HegelSpiritRight.lean#L6691) |
-| 1428 | 《法哲学原理》§311 remark, first printing, p. 320 | [黑格尔从一票影响的微小说到弃投](notes/entries/06-GPR.md#1428) | [`abstentionInALargeElectorate`](PhilosophyLean/HegelSpiritRight.lean#L6704) |
-| 1429 | 《法哲学原理》§§312–313, first printing, p. 321 | [等级内部的中介职能和两院分别存在](notes/entries/06-GPR.md#1429) | [`theMediatingMomentAndTheTwoChambers`](PhilosophyLean/HegelSpiritRight.lean#L6717) |
-| 1430 | 《法哲学原理》§§301, 314, first printing, pp. 308–309, 321–322 | [等级会议的公开扩大了一同知悉政务的范围](notes/entries/06-GPR.md#1430) | [`publicKnowledgeOfTheProceedings`](PhilosophyLean/HegelSpiritRight.lean#L6730) |
-| 1431 | 《法哲学原理》§§314–315, first printing, pp. 321–322 | [公众了解政务而逐渐能作判断](notes/entries/06-GPR.md#1431) | [`learningToJudgePublicAffairs`](PhilosophyLean/HegelSpiritRight.lean#L6742) |
-| 1432 | 《法哲学原理》§§302, 313, first printing, pp. 311–312, 321 | [中介环节赞同另一部分时对意见分量的影响](notes/entries/06-GPR.md#1432) | [`theConditionsOfTheMediatingFunction`](PhilosophyLean/HegelSpiritRight.lean#L6756) |
-| 1433 | 《法哲学原理》§§316–318, first printing, pp. 322–325 | [舆论的实体性根据与具体表达](notes/entries/06-GPR.md#1433) | [`publicOpinionAndItsModesOfExpression`](PhilosophyLean/HegelSpiritRight.lean#L6770) |
-| 1434 | 《法哲学原理》§319, first printing, p. 325 | [言论的实际影响与公开表达的间接保障](notes/entries/06-GPR.md#1434) | [`indirectSecurityOfPublicCommunication`](PhilosophyLean/HegelSpiritRight.lean#L6783) |
-| 1435 | 《法哲学原理》§320, p. 329, read with §279, p. 285 | [同实体性意志合一的主体性](notes/entries/06-GPR.md#1435) | [`princely_power`](PhilosophyLean/HegelSpiritRight.lean#L6794) |
-| 1436 | 《法哲学原理》§333, pp. 338–339 | [履约原则与国家间关系的变化](notes/entries/06-GPR.md#1436) | [`treaty`](PhilosophyLean/HegelSpiritRight.lean#L1152) |
-| 1437 | 《法哲学原理》§347, pp. 346–347 | [特定阶段的承担者和黑格尔所称的权利](notes/entries/06-GPR.md#1437) | [`stage_bearer`](PhilosophyLean/HegelSpiritRight.lean#L1160) |
-| 1438 | 《法哲学原理》§§342–343, pp. 344–345 | [精神再把握先前的把握](notes/entries/06-GPR.md#1438) | [`grasping_anew`](PhilosophyLean/HegelSpiritRight.lean#L1170) |
-| 1439 | 《法哲学原理》§360, first printing, pp. 354–355 | [科学中的同一真理及其相互补充的表现](notes/entries/06-GPR.md#1439) | [`complementaryManifestationsInScience`](PhilosophyLean/HegelSpiritRight.lean#L1182) |
-| 1440 | 《法哲学原理》§§359–360, pp. 354–355 | [和解取得客观形态](notes/entries/06-GPR.md#1440) | [`reconciliation`](PhilosophyLean/HegelSpiritRight.lean#L1195) |
-| 1443 | 《法哲学原理》§§273, 287, first printing, pp. 276–277, 298 | [政府执行、应用和维持已经决定的事项](notes/entries/06-GPR.md#1443) | [`carryingOutWhatHasBeenDecided`](PhilosophyLean/HegelSpiritRight.lean#L1129) |
+| 1156 | 《法哲学原理》Preface, XXIII–XXIV | [哲学在一种生活形态成熟时把握这个世界](notes/entries/06-GPR.md#1156) | [`thoughtOfTheMatureWorld`](PhilosophyLean/HegelSpiritRight.lean#L728) |
+| 1157 | 《法哲学原理》§3 remark, first printing, pp. 8–9 | [修院昔日的功绩及其在变迁后的效用](notes/entries/06-GPR.md#1157) | [`serviceInChangedConditions`](PhilosophyLean/HegelSpiritRight.lean#L1459) |
+| 1158 | 《法哲学原理》§§1–2 and §1 remark, first printing, pp. 3–4 | [法概念实现时给自己的形态也为认识概念所必需](notes/entries/06-GPR.md#1158) | [`shapeOfTheRealizedConcept`](PhilosophyLean/HegelSpiritRight.lean#L741) |
+| 1159 | 《法哲学原理》§5 and remark, first printing, pp. 16–17 | [连自己立下的目的也能抽去](notes/entries/06-GPR.md#1159) | [`abstractingFromAPositedEnd`](PhilosophyLean/HegelSpiritRight.lean#L755) |
+| 1160 | 《法哲学原理》§5 remark, first printing, p. 17 | [一般平等的现实形态包含特定的制度和个人](notes/entries/06-GPR.md#1160) | [`negativeFreedomAndInstitutions`](PhilosophyLean/HegelSpiritRight.lean#L1474) |
+| 1161 | 《法哲学原理》§6 remark, first printing, pp. 17–18 | [单独提出抽象这一面时已有了规定](notes/entries/06-GPR.md#1161) | [`abstractionTakenByItself`](PhilosophyLean/HegelSpiritRight.lean#L766) |
+| 1162 | 《法哲学原理》§§6–7, first printing, pp. 17–19 | [在自己设下的规定中知道它是自己的](notes/entries/06-GPR.md#1162) | [`stayingWithOneselfInThisDetermination`](PhilosophyLean/HegelSpiritRight.lean#L780) |
+| 1163 | 《法哲学原理》§7 remark, first printing, pp. 19–20 | [意志的规定、扬弃和返回自身](notes/entries/06-GPR.md#1163) | [`willAsMediatingActivity`](PhilosophyLean/HegelSpiritRight.lean#L794) |
+| 1164 | 《法哲学原理》§8, first printing, pp. 20–21 | [意志在外部世界中实现主观目的](notes/entries/06-GPR.md#1164) | [`mediationOfASubjectiveEnd`](PhilosophyLean/HegelSpiritRight.lean#L1487) |
+| 1165 | 《法哲学原理》§10 remark, first printing, pp. 21–22 | [自在的规定已有自己的存在形态](notes/entries/06-GPR.md#1165) | [`existenceOfTheFirstShape`](PhilosophyLean/HegelSpiritRight.lean#L1499) |
+| 1166 | 《法哲学原理》§§8–9, first printing, pp. 20–21 | [目的已执行时用来实现这个目的的手段](notes/entries/06-GPR.md#1166) | [`meansUsedToExecuteThisEnd`](PhilosophyLean/HegelSpiritRight.lean#L1511) |
+| 1167 | 《法哲学原理》§§10–11, first printing, pp. 21–22 | [自然意志的内容及其尚未取得的形式](notes/entries/06-GPR.md#1167) | [`immediacyOfNaturalWill`](PhilosophyLean/HegelSpiritRight.lean#L1523) |
+| 1168 | 《法哲学原理》§§12–13, first printing, pp. 23–24 | [作出决断时规定了冲动以及满足它的对象和方式](notes/entries/06-GPR.md#1168) | [`resolvingTheDoubleIndeterminacy`](PhilosophyLean/HegelSpiritRight.lean#L2020) |
+| 1169 | 《法哲学原理》§16, first printing, p. 26 | [一再更换所选内容时的有限性](notes/entries/06-GPR.md#1169) | [`replacingAnyChosenContent`](PhilosophyLean/HegelSpiritRight.lean#L2034) |
+| 1170 | 《法哲学原理》§§14–15, first printing, pp. 24–25 | [可舍弃某一内容而选择仍有赖于给定内容](notes/entries/06-GPR.md#1170) | [`dependenceInChoosing`](PhilosophyLean/HegelSpiritRight.lean#L2050) |
+| 1171 | 《法哲学原理》§15 remark, first printing, pp. 25–26 | [自知能选择与自由成为意志的目的](notes/entries/06-GPR.md#1171) | [`abstractCertaintyOfFreedom`](PhilosophyLean/HegelSpiritRight.lean#L806) |
+| 1172 | 《法哲学原理》§17, first printing, pp. 26–27 | [一种冲动的满足要求另一种让步](notes/entries/06-GPR.md#1172) | [`interferenceOfDrives`](PhilosophyLean/HegelSpiritRight.lean#L2062) |
+| 1173 | 《法哲学原理》§§19–20, first printing, pp. 27–28 | [反思怎样把形式的普遍性带到冲动中](notes/entries/06-GPR.md#1173) | [`reflectionAndPurification`](PhilosophyLean/HegelSpiritRight.lean#L2073) |
+| 1174 | 《法哲学原理》§§21, 27–29, first printing, pp. 28–29, 33–34 | [自由意志要求自由的体系具有现实](notes/entries/06-GPR.md#1174) | [`rightAsExistenceOfFreeWill`](PhilosophyLean/HegelSpiritRight.lean#L2087) |
+| 1175 | 《法哲学原理》§32 and remark, first printing, pp. 37–38 | [家庭的概念前提与它们各自取得独立形态的时间](notes/entries/06-GPR.md#1175) | [`familyAndItsPresuppositions`](PhilosophyLean/HegelSpiritRight.lean#L2099) |
+| 1176 | 《法哲学原理》§§34–35, 37, first printing, pp. 41–43 | [个人的特殊目的在意志中所占的位置](notes/entries/06-GPR.md#1176) | [`particularityOfTheIndividual`](PhilosophyLean/HegelSpiritRight.lean#L2118) |
+| 1177 | 《法哲学原理》§§35–36, first printing, pp. 41–42 | [有限的个人自知为自由及其权利能力](notes/entries/06-GPR.md#1177) | [`personInFinitude`](PhilosophyLean/HegelSpiritRight.lean#L2133) |
+| 1178 | 《法哲学原理》§36, first printing, p. 42 | [法的命令及于每位他人](notes/entries/06-GPR.md#1178) | [`respectForOtherPersons`](PhilosophyLean/HegelSpiritRight.lean#L2145) |
+| 1179 | 《法哲学原理》§38, first printing, p. 43 | [肯定表述的法的命令所根据的禁令](notes/entries/06-GPR.md#1179) | [`prohibitionUnderlyingACommand`](PhilosophyLean/HegelSpiritRight.lean#L2158) |
+| 1180 | 《法哲学原理》§§37–38, first printing, p. 43 | [抽象法对具体行动所给的许可](notes/entries/06-GPR.md#1180) | [`permissionInRelationToConcreteAction`](PhilosophyLean/HegelSpiritRight.lean#L2172) |
+| 1181 | 《法哲学原理》§§39, 41–42, first printing, pp. 43–44, 47 | [人格给自己以现实所需的外在领域](notes/entries/06-GPR.md#1181) | [`externalRealityOfPersonality`](PhilosophyLean/HegelSpiritRight.lean#L2183) |
+| 1182 | 《法哲学原理》§§40, 71, 74, first printing, pp. 44, 75–76, 78 | [双方同意让与和接受同一项财产](notes/entries/06-GPR.md#1182) | [`theCommonWillInTransfer`](PhilosophyLean/HegelSpiritRight.lean#L2195) |
+| 1183 | 《法哲学原理》§§40, 75, 81, first printing, pp. 44, 78, 86–87 | [契约中共同设立的意志仍有其特殊性](notes/entries/06-GPR.md#1183) | [`commonWillAndParticularWill`](PhilosophyLean/HegelSpiritRight.lean#L2208) |
+| 1184 | 《法哲学原理》§40 remark, first printing, pp. 45–46 | [契约权利所及的给付](notes/entries/06-GPR.md#1184) | [`performanceDueUnderAContract`](PhilosophyLean/HegelSpiritRight.lean#L2223) |
+| 1185 | 《法哲学原理》§§41–43, first printing, pp. 47–48 | [可以与人格分离的物](notes/entries/06-GPR.md#1185) | [`thingsAsExternalToThePerson`](PhilosophyLean/HegelSpiritRight.lean#L2242) |
+| 1186 | 《法哲学原理》§43 remark, first printing, pp. 48–49 | [精神能力经表现取得可以让与的外在定在](notes/entries/06-GPR.md#1186) | [`externalExpressionOfAnAbility`](PhilosophyLean/HegelSpiritRight.lean#L2253) |
+| 1187 | 《法哲学原理》§§40, 43, 67, first printing, pp. 46, 48–49, 69–70 | [技能的个别产物与人格不在同一让与范围](notes/entries/06-GPR.md#1187) | [`particularProductOfSkill`](PhilosophyLean/HegelSpiritRight.lean#L2268) |
+| 1188 | 《法哲学原理》§§43 remark, 175, first printing, pp. 49, 179 | [黑格尔对罗马法把子女当作父亲所有物的批评](notes/entries/06-GPR.md#1188) | [`childrenAndTheFathersPossession`](PhilosophyLean/HegelSpiritRight.lean#L2282) |
+| 1189 | 《法哲学原理》§§45, 49, first printing, pp. 50–51, 54–55 | [占有什么和占有多少的偶然性](notes/entries/06-GPR.md#1189) | [`whatAndHowMuchIsPossessed`](PhilosophyLean/HegelSpiritRight.lean#L2294) |
+| 1190 | 《法哲学原理》§46 and remark, first printing, pp. 51–52 | [可以各自占有的共有物与保留自己的份额](notes/entries/06-GPR.md#1190) | [`dissolubleCommunityOfProperty`](PhilosophyLean/HegelSpiritRight.lean#L2305) |
+| 1191 | 《法哲学原理》§§47–48 and §48 remark, first printing, pp. 52–53 | [在锁链中仍能退回自己，暴力却已伤及我](notes/entries/06-GPR.md#1191) | [`violenceDoneToTheBody`](PhilosophyLean/HegelSpiritRight.lean#L2318) |
+| 1192 | 《法哲学原理》§§50–51, first printing, p. 55 | [无主、取得占有和意志表现的可辨认性](notes/entries/06-GPR.md#1192) | [`outwardActOfTakingPossession`](PhilosophyLean/HegelSpiritRight.lean#L2330) |
+| 1193 | 《法哲学原理》§§54–56, first printing, pp. 57–59 | [加工使这是我的规定取得独立的外在性](notes/entries/06-GPR.md#1193) | [`givingFormToAnObject`](PhilosophyLean/HegelSpiritRight.lean#L2342) |
+| 1194 | 《法哲学原理》§§48, 57, first printing, pp. 53, 59–60 | [身体与精神的养成和取得对自己的占有](notes/entries/06-GPR.md#1194) | [`takingPossessionOfOneself`](PhilosophyLean/HegelSpiritRight.lean#L2353) |
+| 1195 | 《法哲学原理》§57 remark, first printing, pp. 60–61 | [用人的自然实存为奴隶制辩护时的立足点](notes/entries/06-GPR.md#1195) | [`theStandpointOfClaimsForSlavery`](PhilosophyLean/HegelSpiritRight.lean#L2366) |
+| 1196 | 《法哲学原理》§§58–60, first printing, pp. 61–63 | [反复取用再生产物与占有其基础的表示](notes/entries/06-GPR.md#1196) | [`aSignOfTakingTheUnderlyingSource`](PhilosophyLean/HegelSpiritRight.lean#L2378) |
+| 1198 | 《法哲学原理》§§61–62, first printing, pp. 63–64 | [全部用途已属我时另立一项空名所有权所生的冲突](notes/entries/06-GPR.md#1198) | [`theEmptyWillOfAnother`](PhilosophyLean/HegelSpiritRight.lean#L2406) |
+| 1199 | 《法哲学原理》§63, first printing, p. 66 | [从特定用途到不同需要之间的可比性](notes/entries/06-GPR.md#1199) | [`comparingThingsThroughNeeds`](PhilosophyLean/HegelSpiritRight.lean#L2418) |
+| 1200 | 《法哲学原理》§64 and remark, first printing, pp. 66–67 | [占有形式和标记的意义有赖于意志继续表现](notes/entries/06-GPR.md#1200) | [`continuedExpressionOfTheWill`](PhilosophyLean/HegelSpiritRight.lean#L2431) |
+| 1201 | 《法哲学原理》§§65–66, first printing, pp. 67–69 | [让与以自然可外在于我的东西为限](notes/entries/06-GPR.md#1201) | [`whatCanBeAlienated`](PhilosophyLean/HegelSpiritRight.lean#L2441) |
+| 1202 | 《法哲学原理》§§66–67, first printing, pp. 68–70 | [把整个劳动时间和全部生产交给他人的后果](notes/entries/06-GPR.md#1202) | [`allOfOnesWorkingTime`](PhilosophyLean/HegelSpiritRight.lean#L2451) |
+| 1203 | 《法哲学原理》§67 and remark, first printing, pp. 69–70 | [能力的使用在数量有限时才与能力本身有别](notes/entries/06-GPR.md#1203) | [`aLimitedUseOfMyPowers`](PhilosophyLean/HegelSpiritRight.lean#L2463) |
+| 1204 | 《法哲学原理》§§68–69, first printing, pp. 70–72 | [购得一册书与作者保留复制方式](notes/entries/06-GPR.md#1204) | [`copyAndModeOfReproduction`](PhilosophyLean/HegelSpiritRight.lean#L2474) |
+| 1205 | 《法哲学原理》§69 remark, first printing, pp. 72–74 | [再思他人的思想也是学习](notes/entries/06-GPR.md#1205) | [`thinkingThroughWhatOneLearns`](PhilosophyLean/HegelSpiritRight.lean#L2487) |
+| 1206 | 《法哲学原理》§71 remark, first printing, pp. 75–76 | [契约预设双方已经承认对方是人格和所有人](notes/entries/06-GPR.md#1206) | [`recognitionPriorToTheContract`](PhilosophyLean/HegelSpiritRight.lean#L2499) |
+| 1207 | 《法哲学原理》§§71–72, first printing, pp. 75–77 | [契约中我的所有权也以他人的意志为中介](notes/entries/06-GPR.md#1207) | [`mediationThroughTheWillOfAnother`](PhilosophyLean/HegelSpiritRight.lean#L2637) |
+| 1208 | 《法哲学原理》§§72–75, first printing, pp. 77–78 | [共同意愿中的双方仍各有其意志](notes/entries/06-GPR.md#1208) | [`theTwoWillsInTheAgreement`](PhilosophyLean/HegelSpiritRight.lean#L2650) |
+| 1209 | 《法哲学原理》§§65–67, 75, first printing, pp. 67–70, 78 | [契约所及限于当事人可让出的外物](notes/entries/06-GPR.md#1209) | [`alienabilityOfTheContractualObject`](PhilosophyLean/HegelSpiritRight.lean#L2661) |
+| 1210 | 《法哲学原理》§§76–77, first printing, pp. 79–80 | [交换中双方保留的价值](notes/entries/06-GPR.md#1210) | [`theValueRetainedInExchange`](PhilosophyLean/HegelSpiritRight.lean#L2673) |
+| 1212 | 《法哲学原理》§§78–79 and §79 remark, first printing, pp. 81–83 | [约定成立时即有的给付义务](notes/entries/06-GPR.md#1212) | [`obligationUponStipulation`](PhilosophyLean/HegelSpiritRight.lean#L2696) |
+| 1213 | 《法哲学原理》§79 remark, first printing, pp. 82–83 | [黑格尔评费希特把约束的开端放在对方开始给付时](notes/entries/06-GPR.md#1213) | [`theBeginningOfPerformance`](PhilosophyLean/HegelSpiritRight.lean#L2709) |
+| 1214 | 《法哲学原理》§80 C, first printing, p. 86 | [质物中担保所及的价值与出质人保有的部分](notes/entries/06-GPR.md#1214) | [`valueSecuredByAPledge`](PhilosophyLean/HegelSpiritRight.lean#L2720) |
+| 1215 | 《法哲学原理》§§81–82, first printing, pp. 86–88 | [契约中已有共同意志，特殊意志仍可能与法相抵触](notes/entries/06-GPR.md#1215) | [`aParticularWillInConflictWithRight`](PhilosophyLean/HegelSpiritRight.lean#L2736) |
+| 1216 | 《法哲学原理》§§84–85, first printing, p. 89 | [对同一件物各有法权根据的主张](notes/entries/06-GPR.md#1216) | [`differentGroundsForOneThing`](PhilosophyLean/HegelSpiritRight.lean#L2749) |
+| 1217 | 《法哲学原理》§§85–86, first printing, pp. 89–90 | [民事争执中共同承认的法与各自主张的归属](notes/entries/06-GPR.md#1217) | [`whatIsContestedInACivilDispute`](PhilosophyLean/HegelSpiritRight.lean#L2761) |
+| 1218 | 《法哲学原理》§§87–89, first printing, pp. 90–91 | [交换这一物的同意与关于价值或权属的假象](notes/entries/06-GPR.md#1218) | [`theFalseAppearanceInExchange`](PhilosophyLean/HegelSpiritRight.lean#L2772) |
+| 1219 | 《法哲学原理》§§90–91, first printing, pp. 91–92 | [可以控制人的身体时意志仍能退回自身](notes/entries/06-GPR.md#1219) | [`coercionAndWithdrawal`](PhilosophyLean/HegelSpiritRight.lean#L2787) |
+| 1220 | 《法哲学原理》§§92–94, first printing, pp. 92–93 | [维护自由的外在定在是消除最初强制的第二次强制](notes/entries/06-GPR.md#1220) | [`theSecondCoercion`](PhilosophyLean/HegelSpiritRight.lean#L2798) |
+| 1221 | 《法哲学原理》§§85, 95–96, first printing, pp. 89, 93–95 | [犯罪侵犯权利能力和个别物的归属](notes/entries/06-GPR.md#1221) | [`denialOfCapacityInCrime`](PhilosophyLean/HegelSpiritRight.lean#L2825) |
+| 1222 | 《法哲学原理》§97, first printing, p. 95 | [已经发生的侵害和它的消除](notes/entries/06-GPR.md#1222) | [`manifestationOfTheNullityOfAnInjury`](PhilosophyLean/HegelSpiritRight.lean#L2811) |
+| 1223 | 《法哲学原理》§98 and remark, first printing, pp. 95–96 | [不能恢复原物时按价值补偿](notes/entries/06-GPR.md#1223) | [`replacementByValue`](PhilosophyLean/HegelSpiritRight.lean#L2837) |
+| 1224 | 《法哲学原理》§99, first printing, p. 96 | [侵犯的肯定存在与犯罪者的特殊意志](notes/entries/06-GPR.md#1224) | [`existenceOfTheWrongInTheOffendersWill`](PhilosophyLean/HegelSpiritRight.lean#L2850) |
+| 1225 | 《法哲学原理》§100, first printing, p. 98 | [犯罪者在自己的行动中设立并为自己承认的法则](notes/entries/06-GPR.md#1225) | [`lawAcknowledgedInTheDeed`](PhilosophyLean/HegelSpiritRight.lean#L2865) |
+| 1226 | 《法哲学原理》§101 and remark, first printing, pp. 99–101 | [盗窃和罚金在具体形态上不同而在价值上可比](notes/entries/06-GPR.md#1226) | [`comparabilityInRespectOfInjury`](PhilosophyLean/HegelSpiritRight.lean#L2878) |
+| 1227 | 《法哲学原理》§102, first printing, pp. 101–102 | [报复的报偿内容与作为私人行动的新侵害](notes/entries/06-GPR.md#1227) | [`revengeAsANewInjury`](PhilosophyLean/HegelSpiritRight.lean#L2889) |
+| 1228 | 《法哲学原理》§§103–105, first printing, pp. 102–105 | [意志以在抽象法中它所是的人格为自己的对象](notes/entries/06-GPR.md#1228) | [`thePersonalityOfTheWillAsItsObject`](PhilosophyLean/HegelSpiritRight.lean#L2902) |
+| 1229 | 《法哲学原理》§§50–51, first printing, p. 55 | [已有所有权时第二次初占的条件不再具备](notes/entries/06-GPR.md#1229) | [`priorOwnershipExcludesATaking`](PhilosophyLean/HegelSpiritRight.lean#L819) |
+| 1232 | 《法哲学原理》§§75–76, first printing, pp. 78–79 | [交换中的每一方都让出自己的物并接收对方的物](notes/entries/06-GPR.md#1232) | [`alienatingAndReceivingInExchange`](PhilosophyLean/HegelSpiritRight.lean#L846) |
+| 1233 | 《法哲学原理》§§78–79, first printing, pp. 81–83 | [给付以前仍在让与人手里的物已经属于对方](notes/entries/06-GPR.md#1233) | [`ownershipWhilePossessionRemainsWithTheOther`](PhilosophyLean/HegelSpiritRight.lean#L861) |
+| 1234 | 《法哲学原理》§86, first printing, pp. 89–90 | [尚待实现的法与把普遍意志作为目的的意志](notes/entries/06-GPR.md#1234) | [`rightAsAnOughtForTheParties`](PhilosophyLean/HegelSpiritRight.lean#L873) |
+| 1235 | 《法哲学原理》§§88–89, first printing, pp. 90–91 | [权属与价值的假象引出的要求](notes/entries/06-GPR.md#1235) | [`recognizableValueAndEffectiveRight`](PhilosophyLean/HegelSpiritRight.lean#L888) |
+| 1236 | 《法哲学原理》§96, first printing, pp. 93–95 | [侵犯意志的定在所及的范围和性质](notes/entries/06-GPR.md#1236) | [`extentAndKindOfInjury`](PhilosophyLean/HegelSpiritRight.lean#L903) |
+| 1237 | 《法哲学原理》§102, first printing, pp. 101–102 | [复仇在延续的每一步又成为新的侵害](notes/entries/06-GPR.md#1237) | [`continuationOfRevenge`](PhilosophyLean/HegelSpiritRight.lean#L915) |
+| 1238 | 《法哲学原理》§§105–106, first printing, pp. 105–106 | [自由以主观意志为现实的所在](notes/entries/06-GPR.md#1238) | [`actualityInSubjectiveWill`](PhilosophyLean/HegelSpiritRight.lean#L3093) |
+| 1239 | 《法哲学原理》§§107–108, first printing, pp. 106–107 | [主观意志在它承认的内容中认出自身](notes/entries/06-GPR.md#1239) | [`whatTheWillAcknowledgesAsItsOwn`](PhilosophyLean/HegelSpiritRight.lean#L3106) |
+| 1240 | 《法哲学原理》§§109–110, first printing, pp. 107–108 | [目的在主观的规定和外在实现中保持其内容](notes/entries/06-GPR.md#1240) | [`theSameContentAsInnerAndExecutedPurpose`](PhilosophyLean/HegelSpiritRight.lean#L3117) |
+| 1241 | 《法哲学原理》§§108, 111, first printing, pp. 107, 108–109 | [应当符合意志的概念时仍可能不相符合](notes/entries/06-GPR.md#1241) | [`adequacyAsADemand`](PhilosophyLean/HegelSpiritRight.lean#L3130) |
+| 1242 | 《法哲学原理》§§110–113, first printing, pp. 108–110 | [行动在外在表现中为我所知且关联他人的意志](notes/entries/06-GPR.md#1242) | [`actionKnownAsMineAndRelatedToOtherWills`](PhilosophyLean/HegelSpiritRight.lean#L3143) |
+| 1243 | 《法哲学原理》§115 and remark, first printing, pp. 112–113 | [事件的许多条件都在事件的形成中有份](notes/entries/06-GPR.md#1243) | [`circumstancesOfAnEvent`](PhilosophyLean/HegelSpiritRight.lean#L3155) |
+| 1244 | 《法哲学原理》§116, first printing, p. 113 | [所有物造成的损害怎样落到所有人身上](notes/entries/06-GPR.md#1244) | [`harmCausedByMyThings`](PhilosophyLean/HegelSpiritRight.lean#L3169) |
+| 1245 | 《法哲学原理》§117, first printing, p. 113 | [行动者对所为的前提所知限定归责范围](notes/entries/06-GPR.md#1245) | [`knowledgeOfThePresuppositions`](PhilosophyLean/HegelSpiritRight.lean#L3183) |
+| 1246 | 《法哲学原理》§§117–118 and §118 remark, first printing, pp. 113–115 | [俄狄浦斯承担全部所为](notes/entries/06-GPR.md#1246) | [`theWholeDeedInHeroicSelfConsciousness`](PhilosophyLean/HegelSpiritRight.lean#L3196) |
+| 1247 | 《法哲学原理》§118 and remark, first printing, pp. 113–114 | [外力附加的遥远后果](notes/entries/06-GPR.md#1247) | [`consequencesAndExternalForces`](PhilosophyLean/HegelSpiritRight.lean#L3211) |
+| 1248 | 《法哲学原理》§118 remark, first printing, p. 114 | [表现行动本性的后果不得略去](notes/entries/06-GPR.md#1248) | [`consequencesManifestingTheAction`](PhilosophyLean/HegelSpiritRight.lean#L3224) |
+| 1249 | 《法哲学原理》§118 remark, first printing, pp. 114–115 | [犯罪的后果实际发展到哪里也影响负担](notes/entries/06-GPR.md#1249) | [`theEffectOfWhatActuallyFollows`](PhilosophyLean/HegelSpiritRight.lean#L932) |
+| 1250 | 《法哲学原理》§119 remark, first printing, pp. 116–117 | [纵火最初触及的那一点木头](notes/entries/06-GPR.md#1250) | [`thePointOfWoodOnFire`](PhilosophyLean/HegelSpiritRight.lean#L3240) |
+| 1251 | 《法哲学原理》§119 remark, first printing, p. 117 | [生命就在受伤的器官中](notes/entries/06-GPR.md#1251) | [`injuryToLifeInTheOrgan`](PhilosophyLean/HegelSpiritRight.lean#L3253) |
+| 1252 | 《法哲学原理》§§119–120 and §120 remark, first printing, pp. 116–118 | [意图所含的一般性质与行为人的思维能力](notes/entries/06-GPR.md#1252) | [`theGeneralQualityInTheAgentsWill`](PhilosophyLean/HegelSpiritRight.lean#L945) |
+| 1253 | 《法哲学原理》§§121–123, first printing, pp. 118–119 | [有限目的还可成为进一步意图的手段](notes/entries/06-GPR.md#1253) | [`finitePurposesAsMeans`](PhilosophyLean/HegelSpiritRight.lean#L3267) |
+| 1254 | 《法哲学原理》§124 and remark, first printing, pp. 119–121 | [实行本身有效的目的时行动者也得到满足](notes/entries/06-GPR.md#1254) | [`satisfactionInAValidPurpose`](PhilosophyLean/HegelSpiritRight.lean#L3296) |
+| 1255 | 《法哲学原理》§§125–126, first printing, pp. 121–123 | [他人的福利也成为目的以及这种意图的法权限度](notes/entries/06-GPR.md#1255) | [`welfareAsAnIntention`](PhilosophyLean/HegelSpiritRight.lean#L3307) |
+| 1256 | 《法哲学原理》§127, first printing, p. 123 | [生命在极端危险中与一项所有权相冲突](notes/entries/06-GPR.md#1256) | [`theClaimOfLifeInExtremeDanger`](PhilosophyLean/HegelSpiritRight.lean#L3321) |
+| 1257 | 《法哲学原理》§§95, 127, first printing, pp. 93–94, 123 | [受损的是这一项财产，物主的权利能力仍受承认](notes/entries/06-GPR.md#1257) | [`recognitionOfTheInjuredOwner`](PhilosophyLean/HegelSpiritRight.lean#L3335) |
+| 1258 | 《法哲学原理》§127 remark, first printing, pp. 123–124 | [给债务人留下维持生计所需的用具和衣物](notes/entries/06-GPR.md#1258) | [`retainingTheMeansOfLivelihood`](PhilosophyLean/HegelSpiritRight.lean#L3349) |
+| 1259 | 《法哲学原理》§§106, 127–128, first printing, pp. 105–106, 123–124 | [个人的生命是自由的定在](notes/entries/06-GPR.md#1259) | [`theExistenceOfFreedomInThePerson`](PhilosophyLean/HegelSpiritRight.lean#L959) |
+| 1260 | 《法哲学原理》§§128–130, first printing, pp. 124–126 | [法与福利在善中保留的内容](notes/entries/06-GPR.md#1260) | [`whatIsPreservedInTheGood`](PhilosophyLean/HegelSpiritRight.lean#L3366) |
+| 1261 | 《法哲学原理》§§129–131, first printing, pp. 125–126 | [善经由主观意志取得现实](notes/entries/06-GPR.md#1261) | [`theWillThroughWhichTheGoodIsActual`](PhilosophyLean/HegelSpiritRight.lean#L3379) |
+| 1262 | 《法哲学原理》§132 and remark, first printing, pp. 126–129 | [司法归责中所说的知法](notes/entries/06-GPR.md#1262) | [`knowledgeOfLawInJudicialImputation`](PhilosophyLean/HegelSpiritRight.lean#L3393) |
+| 1263 | 《法哲学原理》§§133–135, first printing, pp. 129–131 | [行动所需的特殊内容与义务的抽象规定](notes/entries/06-GPR.md#1263) | [`theDeterminatePurposeOfAnAct`](PhilosophyLean/HegelSpiritRight.lean#L3407) |
+| 1264 | 《法哲学原理》§§136–139, first printing, pp. 132–135 | [真实良心所具有的确定原则](notes/entries/06-GPR.md#1264) | [`conscienceAndDeterminatePrinciples`](PhilosophyLean/HegelSpiritRight.lean#L3419) |
+| 1265 | 《法哲学原理》§135 remark, first printing, pp. 130–132 | [盗窃同应当尊重财产这一规定相矛盾](notes/entries/06-GPR.md#1265) | [`contradictionWithAPresupposedContent`](PhilosophyLean/HegelSpiritRight.lean#L974) |
+| 1266 | 《法哲学原理》§140 and remark a–b, first printing, pp. 137–140 | [把明知为恶的行动说成善给别人听](notes/entries/06-GPR.md#1266) | [`badConscienceAndTheAppearanceOfGoodness`](PhilosophyLean/HegelSpiritRight.lean#L3432) |
+| 1267 | 《法哲学原理》§140 remark c, first printing, pp. 140–141 | [或然论准许凭找得到的一个理由安心行事](notes/entries/06-GPR.md#1267) | [`aGroundInTheAccountOfProbabilism`](PhilosophyLean/HegelSpiritRight.lean#L3446) |
+| 1268 | 《法哲学原理》§140 remark d, first printing, pp. 141–143 | [为济贫而偷盗如何在这种说法下被说成善行](notes/entries/06-GPR.md#1268) | [`stealingToGiveToThePoor`](PhilosophyLean/HegelSpiritRight.lean#L3460) |
+| 1269 | 《法哲学原理》§140 remark d, first printing, pp. 143–145 | [目的赋予手段以价值这句话的适用条件](notes/entries/06-GPR.md#1269) | [`aCrimeAsAMeans`](PhilosophyLean/HegelSpiritRight.lean#L3473) |
+| 1270 | 《法哲学原理》§140 remark e, first printing, pp. 145–148 | [承认确信可能出错时所预设的法则](notes/entries/06-GPR.md#1270) | [`lawAndThePossibilityOfError`](PhilosophyLean/HegelSpiritRight.lean#L3485) |
+| 1271 | 《法哲学原理》§140 remark e, first printing, p. 149 | [旁人按确信评说我的行动时也适用同一原则](notes/entries/06-GPR.md#1271) | [`applyingTheAppealToConvictionToOthers`](PhilosophyLean/HegelSpiritRight.lean#L3498) |
+| 1272 | 《法哲学原理》§140 remark f, first printing, pp. 149–153 | [反讽中知道法律又自知能另作决定](notes/entries/06-GPR.md#1272) | [`knowingTheLawAndHoldingItAtADistance`](PhilosophyLean/HegelSpiritRight.lean#L3512) |
+| 1273 | 《法哲学原理》§141 and remark, first printing, pp. 153–155 | [善和良心各自还要求的规定](notes/entries/06-GPR.md#1273) | [`determinationsOfTheGoodAndOfConscience`](PhilosophyLean/HegelSpiritRight.lean#L3528) |
+| 1274 | 《法哲学原理》§142, first printing, p. 156 | [活的善在自我意识中得到知、意欲和行动](notes/entries/06-GPR.md#1274) | [`theLivingGoodInSelfConsciousness`](PhilosophyLean/HegelSpiritRight.lean#L3541) |
+| 1275 | 《法哲学原理》§§142–143, first printing, p. 156 | [自我意识据以行动的根据和推动它的目的](notes/entries/06-GPR.md#1275) | [`ethicalBeingAsGroundAndEnd`](PhilosophyLean/HegelSpiritRight.lean#L986) |
+| 1276 | 《法哲学原理》§§144–145, first printing, pp. 156–157 | [伦理性的确定内容表现为法律和制度](notes/entries/06-GPR.md#1276) | [`theDeterminateContentOfEthicalLife`](PhilosophyLean/HegelSpiritRight.lean#L3823) |
+| 1277 | 《法哲学原理》§145, first printing, p. 157 | [伦理力量在它支配的个人生活中取得现实](notes/entries/06-GPR.md#1277) | [`ethicalPowersInTheLivesOfIndividuals`](PhilosophyLean/HegelSpiritRight.lean#L3836) |
+| 1278 | 《法哲学原理》§§146–147, first printing, pp. 157–158 | [主体在自立的伦理规定中感到自己的本质](notes/entries/06-GPR.md#1278) | [`theSubjectsOwnEthicalBeing`](PhilosophyLean/HegelSpiritRight.lean#L3848) |
+| 1279 | 《法哲学原理》§148 and remark, first printing, pp. 158–159 | [从必要的伦理关系展开义务](notes/entries/06-GPR.md#1279) | [`dutiesOfEthicalRelations`](PhilosophyLean/HegelSpiritRight.lean#L3861) |
+| 1280 | 《法哲学原理》§149, first printing, pp. 159–160 | [义务使个人摆脱对单纯自然冲动的依赖](notes/entries/06-GPR.md#1280) | [`freedomInDuty`](PhilosophyLean/HegelSpiritRight.lean#L3874) |
+| 1281 | 《法哲学原理》§150 and remark, first printing, pp. 160–162 | [正直与个人在所属关系中的义务](notes/entries/06-GPR.md#1281) | [`rectitudeInOnesRelations`](PhilosophyLean/HegelSpiritRight.lean#L3888) |
+| 1282 | 《法哲学原理》§151, first printing, p. 162 | [成为共同做法的习俗与习惯中的第二天性](notes/entries/06-GPR.md#1282) | [`customAndSecondNature`](PhilosophyLean/HegelSpiritRight.lean#L3905) |
+| 1283 | 《法哲学原理》§152, first printing, pp. 162–163 | [特殊目的在普遍者中获得持续存在的根据](notes/entries/06-GPR.md#1283) | [`theEndsOfEthicalCharacter`](PhilosophyLean/HegelSpiritRight.lean#L3919) |
+| 1284 | 《法哲学原理》§153 and remark, first printing, p. 163 | [使儿子成为法律良好的国家的公民](notes/entries/06-GPR.md#1284) | [`citizenshipAndEthicalEducation`](PhilosophyLean/HegelSpiritRight.lean#L3932) |
+| 1285 | 《法哲学原理》§§153–154, first printing, p. 163 | [个人的特殊性是伦理性显现的方式](notes/entries/06-GPR.md#1285) | [`individualityInEthicalSubstance`](PhilosophyLean/HegelSpiritRight.lean#L998) |
+| 1286 | 《法哲学原理》§155, first printing, p. 164 | [在伦理生活中有权利与负义务的同一主体](notes/entries/06-GPR.md#1286) | [`rightsAndDutiesInEthicalLife`](PhilosophyLean/HegelSpiritRight.lean#L3945) |
+| 1287 | 《法哲学原理》§155, first printing, p. 164 | [本节回顾抽象法中他人对我的权利所负的义务](notes/entries/06-GPR.md#1287) | [`theOtherPersonsDutyInAbstractRight`](PhilosophyLean/HegelSpiritRight.lean#L3962) |
+| 1288 | 《法哲学原理》§§156–157, first printing, pp. 164–165 | [市民社会中独立个人经由需要和法制而结合](notes/entries/06-GPR.md#1288) | [`needsAndLegalRelationsInCivilSociety`](PhilosophyLean/HegelSpiritRight.lean#L3976) |
+| 1289 | 《法哲学原理》§§158–160, first printing, pp. 166–167 | [家庭成员的权利取得单独请求的形态](notes/entries/06-GPR.md#1289) | [`theOutwardClaimOfASeparatingMember`](PhilosophyLean/HegelSpiritRight.lean#L3994) |
+| 1290 | 《法哲学原理》§§161–163, first printing, pp. 168–170 | [同意结为一体与以这种统一为目的](notes/entries/06-GPR.md#1290) | [`theContentOfConsentInMarriage`](PhilosophyLean/HegelSpiritRight.lean#L4010) |
+| 1291 | 《法哲学原理》§164, first printing, pp. 170–171 | [以语言庄严表示同意和家庭、共同体的确认](notes/entries/06-GPR.md#1291) | [`theDeclarationInTheMarriageCeremony`](PhilosophyLean/HegelSpiritRight.lean#L4025) |
+| 1292 | 《法哲学原理》§§165–166 and §166 remark, first printing, pp. 172–174 | [黑格尔分派给妇女的家庭位置与他所说的敬爱](notes/entries/06-GPR.md#1292) | [`theWomanAndPietyInHegelsAccount`](PhilosophyLean/HegelSpiritRight.lean#L4039) |
+| 1293 | 《法哲学原理》§167, first printing, p. 174 | [从人格的不分割的相互委身说明一夫一妻](notes/entries/06-GPR.md#1293) | [`undividedDevotionOfThePerson`](PhilosophyLean/HegelSpiritRight.lean#L4051) |
+| 1294 | 《法哲学原理》§168, first printing, pp. 174–175 | [双方各具独立人格这一条件在近亲圈内的应用](notes/entries/06-GPR.md#1294) | [`theFamiliarCircleAndFreeDevotion`](PhilosophyLean/HegelSpiritRight.lean#L4063) |
+| 1295 | 《法哲学原理》§§169–170, first printing, pp. 175–176 | [家庭作为持续存在的人格而需要稳定家产](notes/entries/06-GPR.md#1295) | [`theContinuingPersonAndItsMeans`](PhilosophyLean/HegelSpiritRight.lean#L4075) |
+| 1296 | 《法哲学原理》§172, first printing, p. 177 | [新家庭独立于原来的家族，血亲联系仍有其根据](notes/entries/06-GPR.md#1296) | [`theNewFamilyAndTheHousesOfOrigin`](PhilosophyLean/HegelSpiritRight.lean#L4088) |
+| 1297 | 《法哲学原理》§171, first printing, p. 176 | [家长的处分权与各成员在共同财产上的权利](notes/entries/06-GPR.md#1297) | [`administrationOfTheCommonEstate`](PhilosophyLean/HegelSpiritRight.lean#L1012) |
+| 1298 | 《法哲学原理》§173, first printing, p. 178 | [夫妇在孩子身上以自己的统一为爱的对象](notes/entries/06-GPR.md#1298) | [`theUnityOfMarriageAsAnObjectOfLove`](PhilosophyLean/HegelSpiritRight.lean#L4101) |
+| 1299 | 《法哲学原理》§§171, 174, first printing, pp. 176, 178 | [从同一家产受抚养和教育的权利](notes/entries/06-GPR.md#1299) | [`aChildsClaimOnTheCommonEstate`](PhilosophyLean/HegelSpiritRight.lean#L4115) |
+| 1300 | 《法哲学原理》§174, first printing, p. 178 | [父母可要求的劳务以共同的家庭照料为限](notes/entries/06-GPR.md#1300) | [`theLimitOnChildrensServices`](PhilosophyLean/HegelSpiritRight.lean#L4131) |
+| 1301 | 《法哲学原理》§175 and remark, first printing, pp. 179–180 | [儿童自在地自由，教育使他们能独立离家](notes/entries/06-GPR.md#1301) | [`childhoodAndTheEndOfEducation`](PhilosophyLean/HegelSpiritRight.lean#L4143) |
+| 1302 | 《法哲学原理》§176, first printing, p. 180 | [准予离婚所需的完全疏离](notes/entries/06-GPR.md#1302) | [`findingOfCompleteEstrangement`](PhilosophyLean/HegelSpiritRight.lean#L4155) |
+| 1303 | 《法哲学原理》§§175, 177, first printing, pp. 179–181 | [教育的目的和子女成年时得到的承认](notes/entries/06-GPR.md#1303) | [`majorityAndTheCapacityToFoundAFamily`](PhilosophyLean/HegelSpiritRight.lean#L4169) |
+| 1304 | 《法哲学原理》§§172, 177, first printing, pp. 177, 180–181 | [自立家庭后最初的家庭退居出发点](notes/entries/06-GPR.md#1304) | [`theFirstFamilyAsPointOfDeparture`](PhilosophyLean/HegelSpiritRight.lean#L1026) |
+| 1305 | 《法哲学原理》§178 and remark, first printing, p. 181 | [继承是进入原已共同的财产](notes/entries/06-GPR.md#1305) | [`inheritanceOfAnEstateAlreadyCommon`](PhilosophyLean/HegelSpiritRight.lean#L4183) |
+| 1306 | 《法哲学原理》§§178–179 and §179 remark, first printing, pp. 181–182 | [把亲友圈当作家庭并以遗嘱赋予继承后果](notes/entries/06-GPR.md#1306) | [`friendsNamedInAWill`](PhilosophyLean/HegelSpiritRight.lean#L4198) |
+| 1307 | 《法哲学原理》§180 and remark, first printing, p. 182 | [自然继承人之间的分别以不伤及家庭关系为限](notes/entries/06-GPR.md#1307) | [`discretionWithinTheFamily`](PhilosophyLean/HegelSpiritRight.lean#L4213) |
+| 1308 | 《法哲学原理》§180 remark, first printing, pp. 184–185 | [为维持门第而把女儿或其他子女排除在继承之外](notes/entries/06-GPR.md#1308) | [`theHouseAndTheExistingFamily`](PhilosophyLean/HegelSpiritRight.lean#L4225) |
+| 1309 | 《法哲学原理》§180 remark and §§305–306, first printing, pp. 185, 314–315 | [列入政治等级者的世袭财产与处分限制](notes/entries/06-GPR.md#1309) | [`thePoliticalQualificationOfPrimogeniture`](PhilosophyLean/HegelSpiritRight.lean#L4239) |
+| 1310 | 《法哲学原理》§§172, 181, first printing, pp. 177, 185–186 | [各家成为相互外在的具体人格](notes/entries/06-GPR.md#1310) | [`theMultiplicityOfIndependentFamilies`](PhilosophyLean/HegelSpiritRight.lean#L4255) |
+| 1311 | 《法哲学原理》§§182–183, first printing, pp. 187–188 | [个人的生计、福利和法权存在所依的联系](notes/entries/06-GPR.md#1311) | [`subsistenceWithinTheSystemOfDependence`](PhilosophyLean/HegelSpiritRight.lean#L4271) |
+| 1312 | 《法哲学原理》§§184–185, first printing, p. 188 | [必需的需要也只偶然得到满足](notes/entries/06-GPR.md#1312) | [`contingencyEvenOfNecessaryNeeds`](PhilosophyLean/HegelSpiritRight.lean#L4283) |
+| 1313 | 《法哲学原理》§§186–187, first printing, pp. 190–191 | [私人谋求自己的利益时知识、意愿与行动的教养](notes/entries/06-GPR.md#1313) | [`theEducationOfPrivatePersons`](PhilosophyLean/HegelSpiritRight.lean#L4296) |
+| 1314 | 《法哲学原理》§§192–193, first printing, p. 196 | [效仿别人和显出自己的特点都会使需要增多、传开](notes/entries/06-GPR.md#1314) | [`socialNeedsAndTheirDiffusion`](PhilosophyLean/HegelSpiritRight.lean#L4310) |
+| 1315 | 《法哲学原理》§§190–191, first printing, pp. 195–196 | [满足特殊需要的手段又成了相对目的](notes/entries/06-GPR.md#1315) | [`meansThatBecomeFurtherNeeds`](PhilosophyLean/HegelSpiritRight.lean#L4322) |
+| 1316 | 《法哲学原理》§§189, 196–197, first printing, pp. 194, 198 | [劳动按需要加工自然材料](notes/entries/06-GPR.md#1316) | [`theMeansFashionedByLabour`](PhilosophyLean/HegelSpiritRight.lean#L4335) |
+| 1317 | 《法哲学原理》§198, first printing, p. 199 | [生产日益机械化使机器代劳成为可能](notes/entries/06-GPR.md#1317) | [`thePossibilityOfMachineWork`](PhilosophyLean/HegelSpiritRight.lean#L4349) |
+| 1319 | 《法哲学原理》§199, first printing, pp. 199–200 | [为自己生产和取得怎样维持共同财富](notes/entries/06-GPR.md#1319) | [`privateAcquisitionAndCommonResources`](PhilosophyLean/HegelSpiritRight.lean#L4362) |
+| 1320 | 《法哲学原理》§§199–200, first printing, pp. 199–200 | [资本既影响分享普遍财富的机会，也影响技能的形成](notes/entries/06-GPR.md#1320) | [`theConditionsOfParticipation`](PhilosophyLean/HegelSpiritRight.lean#L4376) |
+| 1321 | 《法哲学原理》§§201–204, first printing, pp. 201–203 | [手工业、制造业和商业所参与的劳动联系](notes/entries/06-GPR.md#1321) | [`theSubsistenceOfTheCommercialEstate`](PhilosophyLean/HegelSpiritRight.lean#L4392) |
+| 1322 | 《法哲学原理》§205, first printing, p. 203 | [从直接谋生的劳动中脱身所需的供养](notes/entries/06-GPR.md#1322) | [`provisionForTheUniversalEstate`](PhilosophyLean/HegelSpiritRight.lean#L4405) |
+| 1323 | 《法哲学原理》§§201–202, 206, first printing, pp. 201, 204–205 | [等级的划分与个人归入某一等级的方式](notes/entries/06-GPR.md#1323) | [`anIndividualsMembershipOfAnEstate`](PhilosophyLean/HegelSpiritRight.lean#L4417) |
+| 1324 | 《法哲学原理》§207, first printing, p. 205 | [以勤勉和技能维持自己的成员资格](notes/entries/06-GPR.md#1324) | [`standingThroughOnesOccupation`](PhilosophyLean/HegelSpiritRight.lean#L4430) |
+| 1325 | 《法哲学原理》§§188, 208–210, first printing, pp. 192–193, 206–207 | [财产权在司法保护中取得现实性](notes/entries/06-GPR.md#1325) | [`theProtectionOfProperty`](PhilosophyLean/HegelSpiritRight.lean#L4444) |
+| 1326 | 《法哲学原理》§209 and remark, first printing, p. 207 | [人因其为人而作为普遍的人格受到看待](notes/entries/06-GPR.md#1326) | [`regardedAsAPersonInVirtueOfBeingHuman`](PhilosophyLean/HegelSpiritRight.lean#L4461) |
+| 1327 | 《法哲学原理》§211 remark, first printing, pp. 208–209 | [编成文字的现行法仍是这个民族的习惯](notes/entries/06-GPR.md#1327) | [`customaryRightAndItsWrittenCollection`](PhilosophyLean/HegelSpiritRight.lean#L4472) |
+| 1328 | 《法哲学原理》§212, first printing, p. 210 | [成为法律的规定在内容上可能有别于法本身](notes/entries/06-GPR.md#1328) | [`anEnactedRuleCanDifferInContent`](PhilosophyLean/HegelSpiritRight.lean#L1054) |
+| 1329 | 《法哲学原理》§§212, 215 and §215 remark, first printing, pp. 210, 213–214 | [法律的约束力与使公众知悉法律的要求](notes/entries/06-GPR.md#1329) | [`thePublicKnowledgeRequiredByObligation`](PhilosophyLean/HegelSpiritRight.lean#L1080) |
+| 1330 | 《法哲学原理》§§159, 213, first printing, pp. 166–167, 211 | [基于爱和信任的关系可入法的方面](notes/entries/06-GPR.md#1330) | [`theLegalSideOfFamilyRelations`](PhilosophyLean/HegelSpiritRight.lean#L4485) |
+| 1331 | 《法哲学原理》§214 and remark, first printing, pp. 211–213 | [定下一项具体数量时还需要决定](notes/entries/06-GPR.md#1331) | [`theLastQuantitativeDecision`](PhilosophyLean/HegelSpiritRight.lean#L4500) |
+| 1332 | 《法哲学原理》§216 and remark, first printing, pp. 214–215 | [法典既能成编，原则的具体规定仍可继续](notes/entries/06-GPR.md#1332) | [`generalPrinciplesAndFurtherSpecification`](PhilosophyLean/HegelSpiritRight.lean#L4516) |
+| 1333 | 《法哲学原理》§217 and remark, first printing, pp. 215–216 | [取得财产时使权利有据可证、发生法律效力的手续](notes/entries/06-GPR.md#1333) | [`proofAndLegalEfficacyOfAcquisition`](PhilosophyLean/HegelSpiritRight.lean#L4530) |
+| 1334 | 《法哲学原理》§218 and remark, first printing, pp. 216–217 | [犯罪伤及公共事务，刑罚的轻重又随社会状况而变](notes/entries/06-GPR.md#1334) | [`thePublicAspectOfAnOffence`](PhilosophyLean/HegelSpiritRight.lean#L4544) |
+| 1335 | 《法哲学原理》§§102, 219–220, first printing, pp. 101–102, 217–219 | [从受害一方复仇到由法院追诉和处罚](notes/entries/06-GPR.md#1335) | [`prosecutionByTheInjuredUniversal`](PhilosophyLean/HegelSpiritRight.lean#L4558) |
+| 1336 | 《法哲学原理》§220, first printing, pp. 218–219 | [施于犯罪者的法律也在保护他](notes/entries/06-GPR.md#1336) | [`theLawOfTheOffender`](PhilosophyLean/HegelSpiritRight.lean#L1066) |
+| 1337 | 《法哲学原理》§221, first printing, p. 219 | [成员在法院主张争议权利时的权利和义务](notes/entries/06-GPR.md#1337) | [`rightAndDutyToAppear`](PhilosophyLean/HegelSpiritRight.lean#L4569) |
+| 1338 | 《法哲学原理》§§222, 226, first printing, pp. 219, 221 | [当事人提出证据和理由的程序步骤本身是权利](notes/entries/06-GPR.md#1338) | [`proceduralActsAsRights`](PhilosophyLean/HegelSpiritRight.lean#L4582) |
+| 1339 | 《法哲学原理》§§222–223, first printing, pp. 219–220 | [程序继续细分时，作为手段的程序会外在于其目的](notes/entries/06-GPR.md#1339) | [`theFragmentationOfProcedure`](PhilosophyLean/HegelSpiritRight.lean#L4596) |
+| 1340 | 《法哲学原理》§223, first printing, pp. 219–220 | [在进入繁复程序之前先试行和解](notes/entries/06-GPR.md#1340) | [`theAttemptAtSettlement`](PhilosophyLean/HegelSpiritRight.lean#L4608) |
+| 1341 | 《法哲学原理》§§215, 224, first printing, pp. 213, 220 | [从法律公布到具体案件的司法公开](notes/entries/06-GPR.md#1341) | [`publicityOfTheParticularProceeding`](PhilosophyLean/HegelSpiritRight.lean#L4621) |
+| 1342 | 《法哲学原理》§225, first printing, pp. 220–221 | [审判中的案情、定性和法律适用](notes/entries/06-GPR.md#1342) | [`factsAndSubsumptionInTheJudgment`](PhilosophyLean/HegelSpiritRight.lean#L4632) |
+| 1343 | 《法哲学原理》§§225–226, first printing, p. 221 | [交给法律专业法官归摄的案件须已取得事实和定性](notes/entries/06-GPR.md#1343) | [`preparingTheCaseForSubsumption`](PhilosophyLean/HegelSpiritRight.lean#L4645) |
+| 1344 | 《法哲学原理》§225 remark, first printing, p. 221 | [罗马裁判官以案情如此为条件给出的决定](notes/entries/06-GPR.md#1344) | [`aConditionalDecisionByThePraetor`](PhilosophyLean/HegelSpiritRight.lean#L4658) |
+| 1345 | 《法哲学原理》§227 and remark, first printing, pp. 222–223 | [从个别情形和证言形成确信](notes/entries/06-GPR.md#1345) | [`empiricalEvidenceAndConviction`](PhilosophyLean/HegelSpiritRight.lean#L4673) |
+| 1346 | 《法哲学原理》§228 and remark, first printing, pp. 223–224 | [法律为人所知、审理公开和当事人对裁断者的信任](notes/entries/06-GPR.md#1346) | [`thePartysRightInTheJudgment`](PhilosophyLean/HegelSpiritRight.lean#L4686) |
+| 1347 | 《法哲学原理》§§229–230, first printing, pp. 225–226 | [权利在特殊生活中的实现也及于生计和福利](notes/entries/06-GPR.md#1347) | [`securityOfPersonAndOfSubsistence`](PhilosophyLean/HegelSpiritRight.lean#L4699) |
+| 1348 | 《法哲学原理》§§231–232, first printing, pp. 226–227 | [本可允许的财产使用及其超出行为人控制的影响](notes/entries/06-GPR.md#1348) | [`theExternalRelationsOfPrivateActs`](PhilosophyLean/HegelSpiritRight.lean#L4937) |
+| 1349 | 《法哲学原理》§§232–233, first printing, pp. 226–227 | [未造成损害也属偶然](notes/entries/06-GPR.md#1349) | [`theContingencyOfAbsenceOfHarm`](PhilosophyLean/HegelSpiritRight.lean#L4951) |
+| 1350 | 《法哲学原理》§234, first printing, p. 227 | [监督和禁止的具体界线随习俗与当时危险而定](notes/entries/06-GPR.md#1350) | [`theCircumstancesOfSupervision`](PhilosophyLean/HegelSpiritRight.lean#L4963) |
+| 1351 | 《法哲学原理》§235, first printing, pp. 227–228 | [日常供给和交换中的共同事务](notes/entries/06-GPR.md#1351) | [`sharedProvisionForDailyNeeds`](PhilosophyLean/HegelSpiritRight.lean#L4976) |
+| 1352 | 《法哲学原理》§236, first printing, p. 228 | [向公众出售日用品与商品查验](notes/entries/06-GPR.md#1352) | [`publiclyOfferedGoodsOfDailyUse`](PhilosophyLean/HegelSpiritRight.lean#L4988) |
+| 1353 | 《法哲学原理》§§200, 237, first printing, pp. 200, 229 | [公共保障之下仍有技能、健康、资本等条件](notes/entries/06-GPR.md#1353) | [`generalSecurityAndTheConditionsOfParticipation`](PhilosophyLean/HegelSpiritRight.lean#L5001) |
+| 1354 | 《法哲学原理》§238, first printing, pp. 229–230 | [家庭依赖市民社会后个人对社会的权利](notes/entries/06-GPR.md#1354) | [`theIndividualAsAChildOfCivilSociety`](PhilosophyLean/HegelSpiritRight.lean#L5013) |
+| 1355 | 《法哲学原理》§239, first printing, p. 230 | [教育关涉成为社会成员的能力](notes/entries/06-GPR.md#1355) | [`theEducationalTaskOfCivilSociety`](PhilosophyLean/HegelSpiritRight.lean#L5026) |
+| 1356 | 《法哲学原理》§240, first printing, p. 230 | [挥霍危及本人和家庭生计时的监护](notes/entries/06-GPR.md#1356) | [`dissipationAndGuardianship`](PhilosophyLean/HegelSpiritRight.lean#L5038) |
+| 1357 | 《法哲学原理》§241, first printing, pp. 230–231 | [陷于贫困时原有需要仍在，取得社会利益的条件受损](notes/entries/06-GPR.md#1357) | [`needsThatPersistInPoverty`](PhilosophyLean/HegelSpiritRight.lean#L5055) |
+| 1358 | 《法哲学原理》§242 and remark, first printing, p. 231 | [从个别困境中找出可以共同办理的救济](notes/entries/06-GPR.md#1358) | [`generalProvisionAndPersonalAssistance`](PhilosophyLean/HegelSpiritRight.lean#L5070) |
+| 1359 | 《法哲学原理》§§243–244, first printing, p. 232 | [大批人生活下坠、权利感和靠劳动自立的荣誉感丧失](notes/entries/06-GPR.md#1359) | [`theFormationHegelCallsPoebel`](PhilosophyLean/HegelSpiritRight.lean#L5084) |
+| 1360 | 《法哲学原理》§245, first printing, pp. 232–233 | [直接供养维持生活却没有劳动的中介](notes/entries/06-GPR.md#1360) | [`provisionWithoutWork`](PhilosophyLean/HegelSpiritRight.lean#L1094) |
+| 1362 | 《法哲学原理》§245, first printing, pp. 232–233 | [直接供养和提供工作各自遇到的困难](notes/entries/06-GPR.md#1362) | [`provisionAndItsConsequences`](PhilosophyLean/HegelSpiritRight.lean#L5105) |
+| 1363 | 《法哲学原理》§246, first printing, pp. 233–234 | [向哪些地方寻找消费者](notes/entries/06-GPR.md#1363) | [`thePeoplesAmongWhomConsumersAreSought`](PhilosophyLean/HegelSpiritRight.lean#L5122) |
+| 1364 | 《法哲学原理》§§246–247, first printing, pp. 233–234 | [向外寻求消费者，贸易把相距遥远的地方联结起来](notes/entries/06-GPR.md#1364) | [`theSearchForConsumersAbroad`](PhilosophyLean/HegelSpiritRight.lean#L5140) |
+| 1365 | 《法哲学原理》§248, first printing, p. 235 | [黑格尔论殖民时给迁出人口和原社会分列的后果](notes/entries/06-GPR.md#1365) | [`colonizationAsDescribedInTheText`](PhilosophyLean/HegelSpiritRight.lean#L5157) |
+| 1366 | 《法哲学原理》§§249–251, first printing, pp. 235–236 | [行业成员把同行共有的事情作为自己的目的](notes/entries/06-GPR.md#1366) | [`theCommonEndWithinABranch`](PhilosophyLean/HegelSpiritRight.lean#L5172) |
+| 1367 | 《法哲学原理》§252, first printing, pp. 236–237 | [接收会员的条件与人数](notes/entries/06-GPR.md#1367) | [`theConditionsOfAdmission`](PhilosophyLean/HegelSpiritRight.lean#L5186) |
+| 1368 | 《法哲学原理》§§252–253 and §253 remark, first printing, pp. 236–238 | [同业团体照顾成员，也使本领和生计有了公认的地位](notes/entries/06-GPR.md#1368) | [`aSecondFamilyAndRecognition`](PhilosophyLean/HegelSpiritRight.lean#L1109) |
+| 1369 | 《法哲学原理》§§254–255, first printing, pp. 238–239 | [技能得到保障又成为有意识的共同活动](notes/entries/06-GPR.md#1369) | [`exercisingSkillForACommonEnd`](PhilosophyLean/HegelSpiritRight.lean#L5199) |
+| 1370 | 《法哲学原理》§256 and remark, first printing, pp. 239–240 | [国家在概念展开中作为结果，又显为家庭和市民社会的根据](notes/entries/06-GPR.md#1370) | [`theStateAsResultAndGround`](PhilosophyLean/HegelSpiritRight.lean#L5214) |
+| 1371 | 《法哲学原理》§257, first printing, p. 241 | [国家在习俗和个人自觉活动中的存在](notes/entries/06-GPR.md#1371) | [`customAndTheActivityOfIndividuals`](PhilosophyLean/HegelSpiritRight.lean#L5263) |
+| 1372 | 《法哲学原理》§258 and remark, first printing, pp. 241–242 | [把保护财产和个人自由定为国家目的时所出的推论](notes/entries/06-GPR.md#1372) | [`theInferenceAboutOptionalMembership`](PhilosophyLean/HegelSpiritRight.lean#L5277) |
+| 1373 | 《法哲学原理》§258 remark, first printing, p. 243 | [黑格尔论卢梭以意志为国家原则](notes/entries/06-GPR.md#1373) | [`hegelOnTheGeneralWillInRousseau`](PhilosophyLean/HegelSpiritRight.lean#L5289) |
+| 1374 | 《法哲学原理》§260, first printing, p. 251 | [具体自由包含个人利益的发展和权利得到承认](notes/entries/06-GPR.md#1374) | [`theDevelopmentOfParticularInterests`](PhilosophyLean/HegelSpiritRight.lean#L5234) |
+| 1375 | 《法哲学原理》§260, first printing, p. 251 | [普遍者的实行包含特殊的利益、知识与意愿](notes/entries/06-GPR.md#1375) | [`theParticularInTheActualityOfTheUniversal`](PhilosophyLean/HegelSpiritRight.lean#L5250) |
+| 1376 | 《法哲学原理》§§155, 261 and §261 remark, first printing, pp. 164, 251–253 | [同一关系中对国家有义务也有权利](notes/entries/06-GPR.md#1376) | [`theSameRelationOfDutyAndRight`](PhilosophyLean/HegelSpiritRight.lean#L1122) |
+| 1377 | 《法哲学原理》§261 remark, first printing, p. 253 | [黑格尔说奴隶没有义务时明列的范围](notes/entries/06-GPR.md#1377) | [`theRestrictionOnTheSentenceAboutSlaves`](PhilosophyLean/HegelSpiritRight.lean#L5303) |
+| 1378 | 《法哲学原理》§261 remark, first printing, pp. 252–253 | [儿子和公民的权利与义务各有什么内容](notes/entries/06-GPR.md#1378) | [`differentContentsWithinOneRelation`](PhilosophyLean/HegelSpiritRight.lean#L5315) |
+| 1379 | 《法哲学原理》§261 remark, first printing, pp. 253–254 | [个人履行义务时也在作为公民受保障](notes/entries/06-GPR.md#1379) | [`theCitizenInTheFulfilmentOfDuty`](PhilosophyLean/HegelSpiritRight.lean#L5327) |
+| 1380 | 《法哲学原理》§§262–265, first printing, pp. 254–255 | [家庭和市民社会中的制度给政治信任以基础](notes/entries/06-GPR.md#1380) | [`institutionsAndPoliticalConfidence`](PhilosophyLean/HegelSpiritRight.lean#L5341) |
+| 1381 | 《法哲学原理》§§267–269 and §268 remark, first printing, pp. 255–257 | [爱国心在日常生活关系中成为习惯](notes/entries/06-GPR.md#1381) | [`patriotismInOrdinaryLife`](PhilosophyLean/HegelSpiritRight.lean#L5356) |
+| 1382 | 《法哲学原理》§§269–270, first printing, pp. 257–258 | [国家按已知目的行动还须了解所涉情形](notes/entries/06-GPR.md#1382) | [`theStatesKnowledgeOfCircumstances`](PhilosophyLean/HegelSpiritRight.lean#L5374) |
+| 1383 | 《法哲学原理》§270 remark, first printing, pp. 259–261 | [法律和义务在宗教意识中得到确证](notes/entries/06-GPR.md#1383) | [`lawsAndDutiesInReligiousConsciousness`](PhilosophyLean/HegelSpiritRight.lean#L5387) |
+| 1384 | 《法哲学原理》§270 remark and footnote, first printing, pp. 263–264 | [贵格会和再洗礼派的直接义务与替代给付](notes/entries/06-GPR.md#1384) | [`substitutionForDirectService`](PhilosophyLean/HegelSpiritRight.lean#L5398) |
+| 1385 | 《法哲学原理》§§209, 270 footnote, first printing, pp. 207, 264–265 | [给予犹太人市民权利与作为法权人格的自觉](notes/entries/06-GPR.md#1385) | [`civilRightsAndTheSenseOfBeingALegalPerson`](PhilosophyLean/HegelSpiritRight.lean#L5411) |
+| 1386 | 《法哲学原理》§270 remark, first printing, pp. 263–265 | [教会团体的财产、礼拜活动和雇用进入世俗关系](notes/entries/06-GPR.md#1386) | [`theCommunitysPropertyAndItsOutwardActs`](PhilosophyLean/HegelSpiritRight.lean#L5424) |
+| 1387 | 《法哲学原理》§270 remark, first printing, pp. 265–266, 268–269 | [教会教义作为教导已是表达](notes/entries/06-GPR.md#1387) | [`teachingAsAnExpression`](PhilosophyLean/HegelSpiritRight.lean#L5437) |
+| 1388 | 《法哲学原理》§270 remark, first printing, p. 263 | [加入某个教会团体的要求与内在信仰](notes/entries/06-GPR.md#1388) | [`belongingToACommunityAndInnerBelief`](PhilosophyLean/HegelSpiritRight.lean#L5450) |
+| 1389 | 《法哲学原理》§270 remark, first printing, pp. 272–273 | [教会方面的分立与国家的形式](notes/entries/06-GPR.md#1389) | [`theDivisionWithinTheEcclesiasticalSphere`](PhilosophyLean/HegelSpiritRight.lean#L5463) |
+| 1390 | 《法哲学原理》§§271–272, 275, first printing, pp. 273–274, 282 | [每一项权力内部也有其余环节的作用](notes/entries/06-GPR.md#1390) | [`theOtherMomentsWithinAPower`](PhilosophyLean/HegelSpiritRight.lean#L5481) |
+| 1391 | 《法哲学原理》§272 remark, first printing, pp. 275–276 | [黑格尔对各项权力绝对独立时国家命运的判断](notes/entries/06-GPR.md#1391) | [`absoluteIndependenceOfThePowers`](PhilosophyLean/HegelSpiritRight.lean#L5518) |
+| 1392 | 《法哲学原理》§273 remark and §274, first printing, pp. 280–281 | [已有宪制下制定宪制所指的变更](notes/entries/06-GPR.md#1392) | [`constitutionalChangeInAnExistingState`](PhilosophyLean/HegelSpiritRight.lean#L5531) |
+| 1393 | 《法哲学原理》§§273, 275, first printing, pp. 276–277, 282 | [法律的普遍性、商议和最后决定同在君权之中](notes/entries/06-GPR.md#1393) | [`theThreeMomentsOfPrincelyPower`](PhilosophyLean/HegelSpiritRight.lean#L1135) |
+| 1394 | 《法哲学原理》§§276–278, first printing, pp. 282–283 | [国家职务同办理职务的个人的联系](notes/entries/06-GPR.md#1394) | [`publicBusinessAndTheOfficeHolder`](PhilosophyLean/HegelSpiritRight.lean#L5545) |
+| 1395 | 《法哲学原理》§278, pp. 283–285 | [各项国家职能与对内主权](notes/entries/06-GPR.md#1395) | [`public_functions`](PhilosophyLean/HegelSpiritRight.lean#L5563) |
+| 1396 | 《法哲学原理》§279, p. 285 | [最后决定的主体和它的个人形态](notes/entries/06-GPR.md#1396) | [`decisive_subject`](PhilosophyLean/HegelSpiritRight.lean#L5579) |
+| 1397 | 《法哲学原理》§280, pp. 290–291 | [从直接的个别性到出生](notes/entries/06-GPR.md#1397) | [`birth`](PhilosophyLean/HegelSpiritRight.lean#L5593) |
+| 1398 | 《法哲学原理》§281 and remark, pp. 291–292 | [王位空缺时预定继承次序的作用](notes/entries/06-GPR.md#1398) | [`vacancy`](PhilosophyLean/HegelSpiritRight.lean#L5607) |
+| 1399 | 《法哲学原理》§281 remark, p. 292 | [从人民福祉作推论时所用的中项](notes/entries/06-GPR.md#1399) | [`different_consequences`](PhilosophyLean/HegelSpiritRight.lean#L5622) |
+| 1400 | 《法哲学原理》§282, pp. 293–294 | [主权与赦免权](notes/entries/06-GPR.md#1400) | [`right_of_pardon`](PhilosophyLean/HegelSpiritRight.lean#L5637) |
+| 1401 | 《法哲学原理》§§283–284, pp. 294–295 | [提出客观根据的商议者](notes/entries/06-GPR.md#1401) | [`advice`](PhilosophyLean/HegelSpiritRight.lean#L5653) |
+| 1402 | 《法哲学原理》§284, p. 295 | [最后决断这一职分的责任范围](notes/entries/06-GPR.md#1402) | [`final_capacity`](PhilosophyLean/HegelSpiritRight.lean#L5668) |
+| 1403 | 《法哲学原理》§286 and remark, first printing, pp. 295–297 | [各环节尽自己的职分也维持其他环节](notes/entries/06-GPR.md#1403) | [`preservationByFulfillingOnesOwnFunction`](PhilosophyLean/HegelSpiritRight.lean#L5494) |
+| 1404 | 《法哲学原理》§§198, 289–290, first printing, pp. 199, 299–300 | [政府分工后各部门的工作重新汇入具体总览](notes/entries/06-GPR.md#1404) | [`divisionOfAdministrativeWork`](PhilosophyLean/HegelSpiritRight.lean#L5505) |
+| 1405 | 《法哲学原理》§§291–292, first printing, pp. 300–301 | [证明胜任与任命到某个职位](notes/entries/06-GPR.md#1405) | [`theProofOfCapacityForOffice`](PhilosophyLean/HegelSpiritRight.lean#L6288) |
+| 1406 | 《法哲学原理》§§293–294, first printing, pp. 301–302 | [被托付的公务既是义务也是权利](notes/entries/06-GPR.md#1406) | [`theDutiesAndRightsOfOffice`](PhilosophyLean/HegelSpiritRight.lean#L6302) |
+| 1407 | 《法哲学原理》§294 remark, first printing, pp. 302–303 | [不履行公务所侵害的普遍内容](notes/entries/06-GPR.md#1407) | [`failureToPerformAPublicDuty`](PhilosophyLean/HegelSpiritRight.lean#L6316) |
+| 1408 | 《法哲学原理》§§309–311, pp. 318–320 | [代表对本业的了解和商议公共事务的职责](notes/entries/06-GPR.md#1408) | [`deputy`](PhilosophyLean/HegelSpiritRight.lean#L6326) |
+| 1409 | 《法哲学原理》§319 remark, p. 328 | [言论的危险与火星落下的地方](notes/entries/06-GPR.md#1409) | [`spark`](PhilosophyLean/HegelSpiritRight.lean#L6336) |
+| 1410 | 《法哲学原理》§324 remark, p. 332 | [以保全生命财产为唯一目的的计算](notes/entries/06-GPR.md#1410) | [`sacrifice`](PhilosophyLean/HegelSpiritRight.lean#L6342) |
+| 1411 | 《法哲学原理》§§333–334, p. 339 | [仲裁所需的同意与争执的可能结局](notes/entries/06-GPR.md#1411) | [`means_of_decision`](PhilosophyLean/HegelSpiritRight.lean#L6350) |
+| 1412 | 《法哲学原理》§§346–347, pp. 346–347 | [一个民族在世界历史中开创时代的次数](notes/entries/06-GPR.md#1412) | [`once_in_history`](PhilosophyLean/HegelSpiritRight.lean#L6360) |
+| 1413 | 《法哲学原理》§§352–354, pp. 349–350 | [第四项原则中的返回](notes/entries/06-GPR.md#1413) | [`fourth_principle`](PhilosophyLean/HegelSpiritRight.lean#L6367) |
+| 1414 | 《法哲学原理》§360, pp. 354–355 | [国家、宗教和科学中同一真理的表现](notes/entries/06-GPR.md#1414) | [`forms_of_truth`](PhilosophyLean/HegelSpiritRight.lean#L6376) |
+| 1415 | 《法哲学原理》§§288–289, first printing, pp. 298–299 | [地方和行业职务的选举与上级确认](notes/entries/06-GPR.md#1415) | [`fillingOfficesOfLocalBodies`](PhilosophyLean/HegelSpiritRight.lean#L6565) |
+| 1416 | 《法哲学原理》§§291–292, first printing, pp. 300–301 | [有多人证明胜任时，决定使这一人同职位联系起来](notes/entries/06-GPR.md#1416) | [`appointmentAmongSeveralCapablePeople`](PhilosophyLean/HegelSpiritRight.lean#L6603) |
+| 1417 | 《法哲学原理》§295, first printing, pp. 303–304 | [市镇和同业团体的权利补充上级监督](notes/entries/06-GPR.md#1417) | [`supplementingSupervisionFromAbove`](PhilosophyLean/HegelSpiritRight.lean#L6578) |
+| 1418 | 《法哲学原理》§§296–297, first printing, pp. 304–305 | [公务中的教养、习惯和中间等级的地位](notes/entries/06-GPR.md#1418) | [`theFormationOfOfficialConduct`](PhilosophyLean/HegelSpiritRight.lean#L6590) |
+| 1419 | 《法哲学原理》§298, first printing, p. 306 | [宪制为立法权所预设，仍随法律的发展而发展](notes/entries/06-GPR.md#1419) | [`theConstitutionPresupposedByLegislation`](PhilosophyLean/HegelSpiritRight.lean#L1163) |
+| 1420 | 《法哲学原理》§299 and remark, first printing, pp. 306–308 | [以货币为给付的一般价值形式](notes/entries/06-GPR.md#1420) | [`reducingPublicContributionsToMoney`](PhilosophyLean/HegelSpiritRight.lean#L6617) |
+| 1421 | 《法哲学原理》§§300–302 and §302 remark, first printing, pp. 308–312 | [等级在立法中的中介职能](notes/entries/06-GPR.md#1421) | [`theEstatesAsAMediatingOrgan`](PhilosophyLean/HegelSpiritRight.lean#L6628) |
+| 1422 | 《法哲学原理》§§304–307, first printing, pp. 314–316 | [地产的不可出让与土地等级承担的政治职分](notes/entries/06-GPR.md#1422) | [`theLandedEstateAndItsPoliticalFunction`](PhilosophyLean/HegelSpiritRight.lean#L6648) |
+| 1423 | 《法哲学原理》§§303, 308, first printing, pp. 312–313, 316–317 | [通过已有的团体派出代表](notes/entries/06-GPR.md#1423) | [`deputationThroughExistingAssociations`](PhilosophyLean/HegelSpiritRight.lean#L6661) |
+| 1424 | 《法哲学原理》§311 and remark, first printing, pp. 319–320 | [行业利益如何在代表身上现实地在场](notes/entries/06-GPR.md#1424) | [`representationOfABranch`](PhilosophyLean/HegelSpiritRight.lean#L6674) |
+| 1425 | 《法哲学原理》§309, first printing, p. 318 | [代表在会上彼此告知、说服和共同商议](notes/entries/06-GPR.md#1425) | [`deliberationAndInstructions`](PhilosophyLean/HegelSpiritRight.lean#L6687) |
+| 1426 | 《法哲学原理》§§309, 311, first printing, pp. 318–320 | [从行业来的代表所议的公共事务](notes/entries/06-GPR.md#1426) | [`theInterestRepresentedInDeliberation`](PhilosophyLean/HegelSpiritRight.lean#L6701) |
+| 1427 | 《法哲学原理》§310 and remark, first printing, pp. 318–319 | [办理实务时养成并显出的代表素质](notes/entries/06-GPR.md#1427) | [`experienceOfActualAdministration`](PhilosophyLean/HegelSpiritRight.lean#L6713) |
+| 1428 | 《法哲学原理》§311 remark, first printing, p. 320 | [黑格尔从一票影响的微小说到弃投](notes/entries/06-GPR.md#1428) | [`abstentionInALargeElectorate`](PhilosophyLean/HegelSpiritRight.lean#L6726) |
+| 1429 | 《法哲学原理》§§312–313, first printing, p. 321 | [等级内部的中介职能和两院分别存在](notes/entries/06-GPR.md#1429) | [`theMediatingMomentAndTheTwoChambers`](PhilosophyLean/HegelSpiritRight.lean#L6739) |
+| 1430 | 《法哲学原理》§§301, 314, first printing, pp. 308–309, 321–322 | [等级会议的公开扩大了一同知悉政务的范围](notes/entries/06-GPR.md#1430) | [`publicKnowledgeOfTheProceedings`](PhilosophyLean/HegelSpiritRight.lean#L6752) |
+| 1431 | 《法哲学原理》§§314–315, first printing, pp. 321–322 | [公众了解政务而逐渐能作判断](notes/entries/06-GPR.md#1431) | [`learningToJudgePublicAffairs`](PhilosophyLean/HegelSpiritRight.lean#L6764) |
+| 1432 | 《法哲学原理》§§302, 313, first printing, pp. 311–312, 321 | [中介环节赞同另一部分时对意见分量的影响](notes/entries/06-GPR.md#1432) | [`theConditionsOfTheMediatingFunction`](PhilosophyLean/HegelSpiritRight.lean#L6778) |
+| 1433 | 《法哲学原理》§§316–318, first printing, pp. 322–325 | [舆论的实体性根据与具体表达](notes/entries/06-GPR.md#1433) | [`publicOpinionAndItsModesOfExpression`](PhilosophyLean/HegelSpiritRight.lean#L6792) |
+| 1434 | 《法哲学原理》§319, first printing, p. 325 | [言论的实际影响与公开表达的间接保障](notes/entries/06-GPR.md#1434) | [`indirectSecurityOfPublicCommunication`](PhilosophyLean/HegelSpiritRight.lean#L6805) |
+| 1435 | 《法哲学原理》§320, p. 329, read with §279, p. 285 | [同实体性意志合一的主体性](notes/entries/06-GPR.md#1435) | [`princely_power`](PhilosophyLean/HegelSpiritRight.lean#L6816) |
+| 1436 | 《法哲学原理》§333, pp. 338–339 | [履约原则与国家间关系的变化](notes/entries/06-GPR.md#1436) | [`treaty`](PhilosophyLean/HegelSpiritRight.lean#L1174) |
+| 1437 | 《法哲学原理》§347, pp. 346–347 | [特定阶段的承担者和黑格尔所称的权利](notes/entries/06-GPR.md#1437) | [`stage_bearer`](PhilosophyLean/HegelSpiritRight.lean#L1182) |
+| 1438 | 《法哲学原理》§§342–343, pp. 344–345 | [精神再把握先前的把握](notes/entries/06-GPR.md#1438) | [`grasping_anew`](PhilosophyLean/HegelSpiritRight.lean#L1192) |
+| 1439 | 《法哲学原理》§360, first printing, pp. 354–355 | [科学中的同一真理及其相互补充的表现](notes/entries/06-GPR.md#1439) | [`complementaryManifestationsInScience`](PhilosophyLean/HegelSpiritRight.lean#L1204) |
+| 1440 | 《法哲学原理》§§359–360, pp. 354–355 | [和解取得客观形态](notes/entries/06-GPR.md#1440) | [`reconciliation`](PhilosophyLean/HegelSpiritRight.lean#L1217) |
+| 1443 | 《法哲学原理》§§273, 287, first printing, pp. 276–277, 298 | [政府执行、应用和维持已经决定的事项](notes/entries/06-GPR.md#1443) | [`carryingOutWhatHasBeenDecided`](PhilosophyLean/HegelSpiritRight.lean#L1151) |
 | 3546 | 《评估敏感性》§1.2.1, p. 13, (14)–(15c) | [萨姆和萨尔同意葡萄干可口](notes/entries/12-MacFarlane.md#3546) | [`agreement_on_raisins`](PhilosophyLean/Assessment.lean#L363) |
 | 3547 | 《评估敏感性》§§1.1, 1.2.2, pp. 6–7, 14 | [品苹果课第一天的回答](notes/entries/12-MacFarlane.md#3547) | [`sam_at_the_apple_course`](PhilosophyLean/Assessment.lean#L377) |
 | 3550 | 《评估敏感性》§1.3.2, p. 20, (27)–(30) | [嵌入的述谓和独立的断言](notes/entries/12-MacFarlane.md#3550) | [`predication_in_embedded_occurrences`](PhilosophyLean/Assessment.lean#L448) |

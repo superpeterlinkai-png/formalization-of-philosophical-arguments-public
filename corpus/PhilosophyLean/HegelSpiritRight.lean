@@ -4,7 +4,7 @@
 《精神现象学》用 GW 9 印刷页，《法哲学原理》用题名页署 1821 年的初印本节号。
 《法哲学原理》以正文和作者附释为据。第 57、135、140、166、241、270 节的引文、
 节号与版本参看 notes/Hegel-editions.md。第 245 节的算式另列收入、产量和消费的假设。
-RevisitHegel.lean 对照了行动者各自所见、当下承认的时点与就业改变消费的情形。
+RevisitHegel.lean 补写了各自怎样通过对方回到自身、意识经受否定而存续以及就业改变消费的条件。
 -/
 
 namespace PhilosophyLean.Spirit
@@ -325,39 +325,61 @@ theorem theUniversalDifferenceAsLaw :
   have image := still d one
   exact ⟨d,a,b,c,image,expressed d one image⟩
 
-/-! 项目辅助引理。flip 交换有序对的分量，UnorderedView 只给出这两个成员。
-第四章关于承认的若干证明用到这两个运算。 -/
+/-! Recoverability.lean 所用的辅助引理。flip 交换有序对的分量。 -/
 
 def flip (q : A × A) := (q.2, q.1)
-
-def UnorderedView (q : A × A) : A → Prop := fun x => x = q.1 ∨ x = q.2
 
 theorem survives_exchange (r : A → A → Prop) (q : A × A) :
     (r q.1 q.2 ∧ r q.2 q.1) ↔
     (r (flip q).1 (flip q).2 ∧ r (flip q).2 (flip q).1) := and_comm
 
-/-! IV A. GW 9, 109–110。双方各自看见对方做同样的事。Mutual 只记两项行动。
-若每一方要把对方看作也在承认自己，还须知道各方在当时能辨认什么。 -/
+/-- 双向关系的定义，供下文的换序引理使用。 -/
 def Mutual (r : A → A → Prop) (a b : A) := r a b ∧ r b a
 
-theorem mutual_maximal {r d : A → A → Prop}
-    (inside : ∀ a b, d a b → r a b) (sym : ∀ a b, d a b → d b a) :
-    ∀ a b, d a b → Mutual r a b :=
-  fun a b h => ⟨inside a b h, inside b a (sym a b h)⟩
+/-- IV A, ¶¶182–184, GW 9, 110. Paragraph 182 says that each does what it does only insofar as
+the other does the same. Each also sees the other doing it. We take the content of the deed to
+be shared, keeping the two acts and the two perspectives distinct. -/
+theorem actingAndSeeing :
+    ∀ (A D : Type) (acts : A → D → Prop) (sees : A → A → D → Prop) (a b : A) (d : D), ((acts a d)
+      → (acts b d)) → ((acts b d) → (acts a d)) → ((acts a d) → (sees a b d)) → ((acts b d) →
+      (sees b a d)) → (acts a d) ∨ (acts b d) → (acts a d) ∧ (acts b d) ∧ (sees a b d) ∧ (sees b a
+      d) := by
+  intro A D acts sees a b d fromA fromB seenByA seenByB occurs
+  have pair : acts a d ∧ acts b d := occurs.elim (fun h => ⟨h, fromA h⟩) (fun h => ⟨fromB h, h⟩)
+  exact ⟨pair.1, pair.2, seenByA pair.1, seenByB pair.2⟩
 
+/-- Recoverability.lean 中所用的换序引理。 -/
 theorem mutual_exchange (r : A → A → Prop) (a b : A) :
     Mutual r a b ↔ Mutual r b a := survives_exchange r (a,b)
--- GW 9, 110、113。主奴关系中分开的角色在这里由 ab 和 ba 给出。证明追问删去顺序会丢掉什么。
-theorem one_sided {r : A → A → Prop} {a b : A} (ab : r a b) (ba : ¬ r b a) :
-    ¬ Mutual r a b ∧ ¬ Expresses UnorderedView (fun q : A × A => r q.1 q.2) := by
-  refine ⟨fun h => ba h.2, ?_⟩
-  apply lost_distinction (a := (a,b)) (b := (b,a)) _ ab ba
-  funext x
-  exact propext or_comm
--- GW 9, 111–112。acts 限定承认发生的时刻。冒生命之险与实际死亡之间的关系需另作说明。
-theorem death_breaks_recognition {alive : A → Prop} {r : A → A → Prop}
-    (acts : ∀ a b, r a b → alive a) {a b : A} (dead : ¬ alive b) :
-    ¬ Mutual r a b := fun m => dead (acts b a m.2)
+
+/-- IV A, ¶191, GW 9, 113. In both moments the servant posits himself as inessential and does
+to himself what the lord does to him. Hegel identifies the further moment required for
+recognition proper by specifying what the lord would do to himself and what the servant would
+do to the lord. -/
+theorem acknowledgementInService :
+    ∀ (A : Type) (setsAside : A → A → Prop) (lord servant : A) (works bound acknowledged full :
+      Prop), works → bound → (works → bound → (setsAside servant servant)) → ((setsAside servant
+      servant) → acknowledged) → (setsAside lord servant) → ¬((setsAside lord lord) ∧ (setsAside
+      servant lord)) → (full → ((setsAside lord servant) → (setsAside lord lord)) ∧ ((setsAside
+      servant servant) → (setsAside servant lord))) → acknowledged ∧ (setsAside servant servant) ∧
+      ¬full := by
+  intro A setsAside lord servant works bound acknowledged full work dependence inessential forLord lordActs missing required
+  have selfAct := inessential work dependence
+  refine ⟨forLord selfAct, selfAct, ?_⟩
+  intro complete
+  exact missing ⟨(required complete).1 lordActs, (required complete).2 selfAct⟩
+
+/-- IV A, ¶188, GW 9, 112. Hegel first specifies what becomes certain through death and then
+for whom it fails to become certain. He describes the interruption of the reciprocal return
+through consciousness. We read this return as a condition for the certainty in question to be
+achieved by the participants themselves. -/
+theorem certaintyInTheTrial :
+    ∀ (P : Type) (fought receivesBack certainFor : P → Prop) (death riskEvident : Prop), death →
+      (death → riskEvident) → (∀ (x : P), (fought x) → death → ¬receivesBack x) → (∀ (x : P),
+      (fought x) → (certainFor x) → (receivesBack x)) → riskEvident ∧ (∀ (x : P), (fought x) →
+      ¬certainFor x) := by
+  intro P fought receivesBack certainFor death riskEvident died evident interrupted requiresReturn
+  exact ⟨evident died, fun x fighter certain => interrupted x fighter died (requiresReturn x fighter certain)⟩
 
 -- ¶¶195–196。活动赋予对象的形式，在活动过去后仍能显现。
 -- 只跟踪该形式及其被劳动者认作自己所为的条件。

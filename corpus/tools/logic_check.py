@@ -149,7 +149,7 @@ infixl:60 " ⊻ " => Bool.xor
 CONTROLS = {
     1: ("∃(s : S) . ∀(r : R) . canOwn(s, r)", "∀(r : R) . ∃(s : S) . canOwn(s, r)"),
     5: ("¬(D ∧ P) ∧ ¬(D ∧ ¬P)", "¬(D ∧ P) ∨ ¬(D ∧ ¬P)"),
-    13: ("d(a, b) ⟶ d(b, a)", "d(a, b) ⟶ d(a, b)"),
+    13: ("acts(a, d) ⟶ sees(a, b, d)", "acts(a, d) ⟶ sees(b, a, d)"),
     19: ("absorbed < extra", "absorbed ≤ extra"),
     35: ("e(s) = e(t) ⟶ m(s) = m(t)", "m(s) = m(t) ⟶ e(s) = e(t)"),
     38: ("ContentPart(p, q)", "ContentPart(q, p)"),

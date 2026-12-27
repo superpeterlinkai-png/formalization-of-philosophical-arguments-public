@@ -14,7 +14,7 @@
 
 ### 1156
 
-推论　[`thoughtOfTheMatureWorld`](../../PhilosophyLean/HegelSpiritRight.lean#L706)
+推论　[`thoughtOfTheMatureWorld`](../../PhilosophyLean/HegelSpiritRight.lean#L728)
 
 哲学在 t 把握这个世界。设这种把握总在它所把握的世界形成完毕之后，且以思想把握这样成熟了的生活形态不能使它返老还童。于是这个世界先已形成，眼下的把握不能使它重获青春。
 
@@ -34,7 +34,7 @@
 
 ### 1158
 
-推论　[`shapeOfTheRealizedConcept`](../../PhilosophyLean/HegelSpiritRight.lean#L719)
+推论　[`shapeOfTheRealizedConcept`](../../PhilosophyLean/HegelSpiritRight.lean#L741)
 
 设概念在实现中给自己的形态有别于仅仅作为概念的形式，认识概念又须顾及它在实现中给自己的形态。于是每当认识了概念，所顾及的就有这样一种有别的形态，不会只及于前一种形式。
 
@@ -54,7 +54,7 @@
 
 ### 1157
 
-推论　[`serviceInChangedConditions`](../../PhilosophyLean/HegelSpiritRight.lean#L1437)
+推论　[`serviceInChangedConditions`](../../PhilosophyLean/HegelSpiritRight.lean#L1459)
 
 设修院做过的事中有当时需要修院做的，情势改变后这些事都已无须修院来做，而凭某项功绩主张维持修院还须眼下有这项需要。于是确有一项以往所需的功用如今已无此需要，旧日功绩中也没有一项能据此说明该保留修院。
 
@@ -74,7 +74,7 @@
 
 ### 1159
 
-推论　[`abstractingFromAPositedEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L733)
+推论　[`abstractingFromAPositedEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L755)
 
 凡我在自己这里遇到的规定，或我自己设下的规定，我都能抽去。若已有一项自己设下的规定，则一切已遇的规定都能抽去，自己设下的也确有一项能抽去。
 
@@ -86,7 +86,7 @@
 
 ### 1160
 
-推论　[`negativeFreedomAndInstitutions`](../../PhilosophyLean/HegelSpiritRight.lean#L1452)
+推论　[`negativeFreedomAndInstitutions`](../../PhilosophyLean/HegelSpiritRight.lean#L1474)
 
 一般平等要成为现实，设它所需的秩序中有一项包含具体分殊。若要这种现实就也要它所需的秩序，而消极意志排斥一切这样的分殊，那么它排斥了所需的秩序中的一项，也就没有意愿这种平等成为现实。
 
@@ -106,7 +106,7 @@
 
 ### 1161
 
-推论　[`abstractionTakenByItself`](../../PhilosophyLean/HegelSpiritRight.lean#L744)
+推论　[`abstractionTakenByItself`](../../PhilosophyLean/HegelSpiritRight.lean#L766)
 
 把抽去一切规定这个环节单独提出。设这样就有了片面性，单取这一面的抽象性本身就算它的一个规定，片面的环节又是有限的。于是这个环节是有限的，能举出属于它的规定，不能说它全无规定。
 
@@ -118,7 +118,7 @@
 
 ### 1162
 
-推论　[`stayingWithOneselfInThisDetermination`](../../PhilosophyLean/HegelSpiritRight.lean#L758)
+推论　[`stayingWithOneselfInThisDetermination`](../../PhilosophyLean/HegelSpiritRight.lean#L780)
 
 自我规定包含设下一项规定，也包含知道自己所设的规定是自己的，并能抽去它。若能抽去它就没有被它束缚，那么在这次自我规定中，有一项规定是自己设下的，自己知道它属于自己，也没有被它束缚。
 
@@ -138,7 +138,7 @@
 
 ### 1163
 
-推论　[`willAsMediatingActivity`](../../PhilosophyLean/HegelSpiritRight.lean#L772)
+推论　[`willAsMediatingActivity`](../../PhilosophyLean/HegelSpiritRight.lean#L794)
 
 若意志必有设下规定又扬弃这项规定的活动，并通过这种活动返回自身，那么对任何意志，都不能说它没有通过任何一项所设的规定返回自身。
 
@@ -160,7 +160,7 @@
 
 ### 1164
 
-概念与条件　[`mediationOfASubjectiveEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L1465)
+概念与条件　[`mediationOfASubjectiveEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L1487)
 
 在第 8 节所说的形式意志这里，设每一项转入客观性的主观目的，都经由以它为目的的活动和该活动所用的手段。于是对每一项这样实现的目的，都有服务于它的手段，且能指出为这一目的使用它的活动。
 
@@ -180,7 +180,7 @@
 
 ### 1166
 
-推论　[`meansUsedToExecuteThisEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L1489)
+推论　[`meansUsedToExecuteThisEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L1511)
 
 已有一项内在目的，而且它已执行。若每项已执行的目的都经由为此目的的活动和该活动使用的手段，就有服务于这项内在目的的手段，也有为此目的使用它的活动。
 
@@ -200,7 +200,7 @@
 
 ### 1165
 
-概念与条件　[`existenceOfTheFirstShape`](../../PhilosophyLean/HegelSpiritRight.lean#L1477)
+概念与条件　[`existenceOfTheFirstShape`](../../PhilosophyLean/HegelSpiritRight.lean#L1499)
 
 若一次认识只到达对象自在地是什么，而这自在的规定也有它自己的存在形态，只到达此处又还没有把握对象的真理，那么这次认识停留的确是一种已有的形态，却还没有把握对象的真理。
 
@@ -220,7 +220,7 @@
 
 ### 1167
 
-推论　[`immediacyOfNaturalWill`](../../PhilosophyLean/HegelSpiritRight.lean#L1501)
+推论　[`immediacyOfNaturalWill`](../../PhilosophyLean/HegelSpiritRight.lean#L1523)
 
 设有自然冲动，且这时自然冲动的内容自在地合乎理性，尚未取得合乎理性的形式。于是确有这样的内容，单从内容自在地合理还推不出形式也已合理。
 
@@ -240,7 +240,7 @@
 
 ### 1168
 
-推论　[`resolvingTheDoubleIndeterminacy`](../../PhilosophyLean/HegelSpiritRight.lean#L1998)
+推论　[`resolvingTheDoubleIndeterminacy`](../../PhilosophyLean/HegelSpiritRight.lean#L2020)
 
 设现实的意志必有决断，决断从诸冲动中确定一项，并就它选定对象和方式，选定的又是可能满足这项冲动的对象和方式。于是对每次这样的现实意愿，都能给出所取的冲动和就它选定的可能满足。
 
@@ -260,7 +260,7 @@
 
 ### 1170
 
-推论　[`dependenceInChoosing`](../../PhilosophyLean/HegelSpiritRight.lean#L2028)
+推论　[`dependenceInChoosing`](../../PhilosophyLean/HegelSpiritRight.lean#L2050)
 
 设每次这样的决断都选择了给定的内容，而每一给定的内容都可舍弃。于是就每次决断而言，能指出一项所选的给定内容是可舍弃的，同时不能说所选的全都无须给定。
 
@@ -272,7 +272,7 @@
 
 ### 1171
 
-推论　[`abstractCertaintyOfFreedom`](../../PhilosophyLean/HegelSpiritRight.lean#L784)
+推论　[`abstractCertaintyOfFreedom`](../../PhilosophyLean/HegelSpiritRight.lean#L806)
 
 设处在任意选择阶段的意志确信自己自由，尚未以自由自身为目的，而自由的真理须有这项目的。于是这时的意志已有这种确信，还未达到这样的自由。光有这种确信并不够。
 
@@ -292,7 +292,7 @@
 
 ### 1169
 
-推论　[`replacingAnyChosenContent`](../../PhilosophyLean/HegelSpiritRight.lean#L2012)
+推论　[`replacingAnyChosenContent`](../../PhilosophyLean/HegelSpiritRight.lean#L2034)
 
 设初次选择的内容是给定的，以后各次都换上一项内容。若由这种更换所得的内容仍是与选择形式有别的给定内容，而这样的内容是有限的，则任取第几次，内容仍然这样给定，仍是有限的。
 
@@ -312,7 +312,7 @@
 
 ### 1172
 
-推论　[`interferenceOfDrives`](../../PhilosophyLean/HegelSpiritRight.lean#L2040)
+推论　[`interferenceOfDrives`](../../PhilosophyLean/HegelSpiritRight.lean#L2062)
 
 若在所论情形中，满足这一冲动就得牺牲另一冲动的满足，而作此牺牲就不能满足后者，便没有同时满足这两项的情形。
 
@@ -332,7 +332,7 @@
 
 ### 1173
 
-推论　[`reflectionAndPurification`](../../PhilosophyLean/HegelSpiritRight.lean#L2051)
+推论　[`reflectionAndPurification`](../../PhilosophyLean/HegelSpiritRight.lean#L2073)
 
 若这里的反思把冲动与整个满足即幸福相比较，在这种比较中把形式的普遍性带给冲动，又以此使它脱去粗野，那么进入这种反思的冲动就同幸福整体相联系，具有了形式的普遍性，也经过了这种陶冶。
 
@@ -352,7 +352,7 @@
 
 ### 1174
 
-推论　[`rightAsExistenceOfFreeWill`](../../PhilosophyLean/HegelSpiritRight.lean#L2065)
+推论　[`rightAsExistenceOfFreeWill`](../../PhilosophyLean/HegelSpiritRight.lean#L2087)
 
 给定自由意志与它的合理体系。若自由意志要求这样的体系成为现实，又凡自由意志的定在就是法，则这项意志要求这个体系成为现实。若这个体系给了它定在，便是它所实现的法。
 
@@ -372,7 +372,7 @@
 
 ### 1175
 
-推论　[`familyAndItsPresuppositions`](../../PhilosophyLean/HegelSpiritRight.lean#L2077)
+推论　[`familyAndItsPresuppositions`](../../PhilosophyLean/HegelSpiritRight.lean#L2099)
 
 若家庭的一项概念前提作为独立形态没有在时间上先于家庭，而这些前提在概念展开中都先于家庭，则有一项在概念上先行而作为独立形态没有在时间上先行。从前一种先行不能一概推到后一种。
 
@@ -392,7 +392,7 @@
 
 ### 1177
 
-推论　[`personInFinitude`](../../PhilosophyLean/HegelSpiritRight.lean#L2111)
+推论　[`personInFinitude`](../../PhilosophyLean/HegelSpiritRight.lean#L2133)
 
 设一个有限的个人把自己知道为抽象而自由的我，以这样的自我关系成为人格，且人格包含权利能力。那么正是这个有限的个人，在其有限性中是人格，具有权利能力。
 
@@ -404,7 +404,7 @@
 
 ### 1178
 
-推论　[`respectForOtherPersons`](../../PhilosophyLean/HegelSpiritRight.lean#L2123)
+推论　[`respectForOtherPersons`](../../PhilosophyLean/HegelSpiritRight.lean#L2145)
 
 若遵行法的命令就是自己成为人格并尊重每一位他人为人格，那么任取两位相异而都遵行这项命令的人，就有双方各自对另一位的尊重。
 
@@ -424,7 +424,7 @@
 
 ### 1176
 
-推论　[`particularityOfTheIndividual`](../../PhilosophyLean/HegelSpiritRight.lean#L2096)
+推论　[`particularityOfTheIndividual`](../../PhilosophyLean/HegelSpiritRight.lean#L2118)
 
 个人有特殊目的。设这样的目的在整个意志意识中占有位置，尚未包含在抽象人格本身里面。于是能指出一项在意志意识中而不在抽象人格这一规定中的内容，后者没有包尽前者。
 
@@ -444,7 +444,7 @@
 
 ### 1179
 
-推论　[`prohibitionUnderlyingACommand`](../../PhilosophyLean/HegelSpiritRight.lean#L2136)
+推论　[`prohibitionUnderlyingACommand`](../../PhilosophyLean/HegelSpiritRight.lean#L2158)
 
 设每项以肯定形式说出的法的命令都根据一项禁令，凡遵行这项命令的行动都满足该禁令的要求。满足禁令的要求就不触犯它。于是对每项这样的命令，都有一项在其下的禁令，凡触犯它的行动都没有遵行这项命令。
 
@@ -456,7 +456,7 @@
 
 ### 1180
 
-推论　[`permissionInRelationToConcreteAction`](../../PhilosophyLean/HegelSpiritRight.lean#L2150)
+推论　[`permissionInRelationToConcreteAction`](../../PhilosophyLean/HegelSpiritRight.lean#L2172)
 
 把抽象法所强制的限在消极的不侵犯，把许可的限在不侵犯人格者。就具体行动多出来的肯定内容而言，若准许这样做，那么抽象法没有要求非得作出这项具体行动，作出它也不侵犯人格。
 
@@ -508,7 +508,7 @@
 
 ### 1182
 
-推论　[`theCommonWillInTransfer`](../../PhilosophyLean/HegelSpiritRight.lean#L2173)
+推论　[`theCommonWillInTransfer`](../../PhilosophyLean/HegelSpiritRight.lean#L2195)
 
 在契约关系内，若转让必有让与方定下让出的意愿，而且这份意愿只有在另一方也愿意接受时才定下来，那么只要两人之间确有转让，就有同一项财产，一方决意让出而另一方愿意接受。
 
@@ -520,7 +520,7 @@
 
 ### 1183
 
-推论　[`commonWillAndParticularWill`](../../PhilosophyLean/HegelSpiritRight.lean#L2186)
+推论　[`commonWillAndParticularWill`](../../PhilosophyLean/HegelSpiritRight.lean#L2208)
 
 设有契约中的意志，它由双方共同设立，仍有其特殊性，尚未因此就是自在自为的普遍意志。于是确有共同设立而仍特殊、并非自在自为地普遍的意志，单凭共同设立还得不到这种普遍性。
 
@@ -540,7 +540,7 @@
 
 ### 1184
 
-推论　[`performanceDueUnderAContract`](../../PhilosophyLean/HegelSpiritRight.lean#L2201)
+推论　[`performanceDueUnderAContract`](../../PhilosophyLean/HegelSpiritRight.lean#L2223)
 
 若甲依契约应给乙的正是乙的权利所及、甲所能让出的东西，而甲能让出的东西不会是甲这个人格本身，那么只要甲确有应给乙的东西，就能指出一项属于该权利对象的给付，它有别于甲本身。
 
@@ -560,7 +560,7 @@
 
 ### 1181
 
-推论　[`externalRealityOfPersonality`](../../PhilosophyLean/HegelSpiritRight.lean#L2161)
+推论　[`externalRealityOfPersonality`](../../PhilosophyLean/HegelSpiritRight.lean#L2183)
 
 人格要作为理念须有自由的领域。若在眼下这个直接的规定中，构成这领域的是与人格可分离的外在者，那么每个取得这种现实的人格都有这样的领域，它是外在的，又能与这个人格分离。
 
@@ -580,7 +580,7 @@
 
 ### 1185
 
-推论　[`thingsAsExternalToThePerson`](../../PhilosophyLean/HegelSpiritRight.lean#L2220)
+推论　[`thingsAsExternalToThePerson`](../../PhilosophyLean/HegelSpiritRight.lean#L2242)
 
 若这里直接外在于自由精神的就是物，物没有人格也不是权利主体，那么凡有人格或是权利主体的，就不属这种直接外在者。
 
@@ -600,7 +600,7 @@
 
 ### 1186
 
-推论　[`externalExpressionOfAnAbility`](../../PhilosophyLean/HegelSpiritRight.lean#L2231)
+推论　[`externalExpressionOfAnAbility`](../../PhilosophyLean/HegelSpiritRight.lean#L2253)
 
 设有一项内在能力，已有可让与的表现。若这种表现给内在能力以外在定在，而获得外在定在又可让与者可按物来对待，则这项能力有一种表现，它既外在又可让与，因而可按物来对待。
 
@@ -612,7 +612,7 @@
 
 ### 1187
 
-推论　[`particularProductOfSkill`](../../PhilosophyLean/HegelSpiritRight.lean#L2246)
+推论　[`particularProductOfSkill`](../../PhilosophyLean/HegelSpiritRight.lean#L2268)
 
 若甲有一项劳动产物是依约应给乙的，应给的东西归乙请求、可由甲让出，而甲本人不可让与，则乙有权请求的一项劳动产物有别于甲本人。
 
@@ -632,7 +632,7 @@
 
 ### 1188
 
-推论　[`childrenAndTheFathersPossession`](../../PhilosophyLean/HegelSpiritRight.lean#L2260)
+推论　[`childrenAndTheFathersPossession`](../../PhilosophyLean/HegelSpiritRight.lean#L2282)
 
 设在黑格尔所述的制度中，子女被当作父亲的所有物。若子女自在地自由，因而父亲无权把子女当作自己的财产，那么这里被当作父亲所有物的子女自在地自由，父亲对他并无这种所有权。
 
@@ -652,7 +652,7 @@
 
 ### 1190
 
-推论　[`dissolubleCommunityOfProperty`](../../PhilosophyLean/HegelSpiritRight.lean#L2283)
+推论　[`dissolubleCommunityOfProperty`](../../PhilosophyLean/HegelSpiritRight.lean#L2305)
 
 若共有物按本性可各自占有，这种共有关系原则上就可以解散。若在这种可解散的共有关系中，留下自己的份额可以由自己决定，则凡属上述情形的共有关系原则上可解散，每个有份者也都能决定是否把自己的份额留在里面。
 
@@ -672,7 +672,7 @@
 
 ### 1191
 
-推论　[`violenceDoneToTheBody`](../../PhilosophyLean/HegelSpiritRight.lean#L2296)
+推论　[`violenceDoneToTheBody`](../../PhilosophyLean/HegelSpiritRight.lean#L2318)
 
 我活在这个身体里，即使身陷锁链还能退回自己，旁人对这个身体施暴。若别人对我这个活的身体施暴就是对我施暴，那么我仍有这种退回自己的能力，他的暴力也已伤及我。
 
@@ -692,7 +692,7 @@
 
 ### 1189
 
-推论　[`whatAndHowMuchIsPossessed`](../../PhilosophyLean/HegelSpiritRight.lean#L2272)
+推论　[`whatAndHowMuchIsPossessed`](../../PhilosophyLean/HegelSpiritRight.lean#L2294)
 
 设占有什么和多少所依赖的因素中，至少一项没有包含在抽象人格里。若抽象人格要独自定下这些占有，就须包含这些决定因素，便不能只由抽象人格定下我占有什么和多少。
 
@@ -712,7 +712,7 @@
 
 ### 1229
 
-推论　[`priorOwnershipExcludesATaking`](../../PhilosophyLean/HegelSpiritRight.lean#L797)
+推论　[`priorOwnershipExcludesATaking`](../../PhilosophyLean/HegelSpiritRight.lean#L819)
 
 若可初占的物须无主，无主意味着无人有其所有权，那么只要已有物主，初占这件物的条件就不再具备。
 
@@ -732,7 +732,7 @@
 
 ### 1192
 
-推论　[`outwardActOfTakingPossession`](../../PhilosophyLean/HegelSpiritRight.lean#L2308)
+推论　[`outwardActOfTakingPossession`](../../PhilosophyLean/HegelSpiritRight.lean#L2330)
 
 原始取得须有取得占有的行动。若这样的取占须有可辨认的意志表现，物又须无主，那么这次取得使他人可以辨认取占者的意志，先前也没有谁已是这件物的所有人。
 
@@ -752,7 +752,7 @@
 
 ### 1193
 
-例证　[`givingFormToAnObject`](../../PhilosophyLean/HegelSpiritRight.lean#L2320)
+例证　[`givingFormToAnObject`](../../PhilosophyLean/HegelSpiritRight.lean#L2342)
 
 设一物经我加工，且凡这样加工的物，都有我不在场而「这是我的」这一规定仍持续的情形。那么就这件物而言，这一规定持续的时刻不限于我在场的时候。
 
@@ -772,7 +772,7 @@
 
 ### 1194
 
-推论　[`takingPossessionOfOneself`](../../PhilosophyLean/HegelSpiritRight.lean#L2331)
+推论　[`takingPossessionOfOneself`](../../PhilosophyLean/HegelSpiritRight.lean#L2353)
 
 设身体与精神已经养成，且自知为自由。若由此取得对自己的占有，而这种占有又使原来作为潜能的规定得到实现，那么本人已取得对自己的占有，也能指出一项原来作为潜能、如今已实现的规定。
 
@@ -792,7 +792,7 @@
 
 ### 1195
 
-推论　[`theStandpointOfClaimsForSlavery`](../../PhilosophyLean/HegelSpiritRight.lean#L2344)
+推论　[`theStandpointOfClaimsForSlavery`](../../PhilosophyLean/HegelSpiritRight.lean#L2366)
 
 黑格尔把本人同意也列入这里所说的为奴隶制申辩的理由。若这些理由都只按人的自然实存看人，而这一立足点给不出法的根据，那么本人同意给不出这个根据，所举的这一类申辩中也没有一项能给出它。
 
@@ -812,7 +812,7 @@
 
 ### 1196
 
-推论　[`aSignOfTakingTheUnderlyingSource`](../../PhilosophyLean/HegelSpiritRight.lean#L2356)
+推论　[`aSignOfTakingTheUnderlyingSource`](../../PhilosophyLean/HegelSpiritRight.lean#L2378)
 
 为持续的需要反复取用能再生的产物。若连同其他有关情形，个别取用由此成了一般取占的标志，且这种表示及于产物的基础，那么在确有这项基础时，这次取用表示一般的取占，也表示占有它的基础。
 
@@ -832,7 +832,7 @@
 
 ### 1230
 
-推论　[`all_use`](../../PhilosophyLean/HegelSpiritRight.lean#L807)
+推论　[`all_use`](../../PhilosophyLean/HegelSpiritRight.lean#L829)
 
 若使用逐项排他，一人拥有全部使用而另一被指称者至少有一项使用，则两称呼必指同一人。
 
@@ -852,7 +852,7 @@
 
 ### 1197
 
-推论　[`entire_use`](../../PhilosophyLean/HegelSpiritRight.lean#L2371)
+推论　[`entire_use`](../../PhilosophyLean/HegelSpiritRight.lean#L2393)
 
 若使用逐项排他且全归甲，所有人必有至少一项使用，且确有所有人，那么恰好甲是所有人。
 
@@ -864,7 +864,7 @@
 
 ### 1198
 
-推论　[`theEmptyWillOfAnother`](../../PhilosophyLean/HegelSpiritRight.lean#L2384)
+推论　[`theEmptyWillOfAnother`](../../PhilosophyLean/HegelSpiritRight.lean#L2406)
 
 设这件物的全部用途归甲，甲乙有别。若全部用途使甲的意志在物中得到客观存在，而此时还给乙保留一项空名所有权便要否定甲的意志在物中的客观存在，那么甲的意志在物中得到客观存在，乙不能保有这项空名权属。
 
@@ -884,7 +884,7 @@
 
 ### 1199
 
-推论　[`comparingThingsThroughNeeds`](../../PhilosophyLean/HegelSpiritRight.lean#L2396)
+推论　[`comparingThingsThroughNeeds`](../../PhilosophyLean/HegelSpiritRight.lean#L2418)
 
 甲乙两物各有所用，所服务的需要不同，而这两种需要可以比较。若从需要可比能推到供这些需要的物也可比，那么这两种不同而可比的需要就能说明这两物为什么也可以比较。
 
@@ -904,7 +904,7 @@
 
 ### 1200
 
-推论　[`continuedExpressionOfTheWill`](../../PhilosophyLean/HegelSpiritRight.lean#L2409)
+推论　[`continuedExpressionOfTheWill`](../../PhilosophyLean/HegelSpiritRight.lean#L2431)
 
 标记还在，意志在所论期间却已全无表现。若这表示意志和占有实际上已离开了物，而这样被遗弃的东西成为无主物，那么这件物还留有标记，却已无主。
 
@@ -924,7 +924,7 @@
 
 ### 1201
 
-推论　[`whatCanBeAlienated`](../../PhilosophyLean/HegelSpiritRight.lean#L2419)
+推论　[`whatCanBeAlienated`](../../PhilosophyLean/HegelSpiritRight.lean#L2441)
 
 凡能让出的东西，依本性必须是外在的。若构成我本人之为本人的各项规定都不具有这种外在性，这些规定就都不能让出。
 
@@ -944,7 +944,7 @@
 
 ### 1202
 
-推论　[`allOfOnesWorkingTime`](../../PhilosophyLean/HegelSpiritRight.lean#L2429)
+推论　[`allOfOnesWorkingTime`](../../PhilosophyLean/HegelSpiritRight.lean#L2451)
 
 若交出全部由劳动具体化的时间和全部生产就会把人格本身也交给他人，而合乎法的让与不能把人格交给他人，那么一项交出这两者的安排会让出人格，也就不能是合乎法的让与。
 
@@ -958,7 +958,7 @@
 
 ### 1203
 
-推论　[`aLimitedUseOfMyPowers`](../../PhilosophyLean/HegelSpiritRight.lean#L2441)
+推论　[`aLimitedUseOfMyPowers`](../../PhilosophyLean/HegelSpiritRight.lean#L2463)
 
 若能让出的使用须有别于能力本身，而只有量上受限的使用才与能力本身有别，那么量上全无限制的使用便不能让出。
 
@@ -978,7 +978,7 @@
 
 ### 1231
 
-推论　[`limited_service`](../../PhilosophyLean/HegelSpiritRight.lean#L815)
+推论　[`limited_service`](../../PhilosophyLean/HegelSpiritRight.lean#L837)
 
 若有一项属人的活动而没有让出，就不能说该范围的一切都已让出。
 
@@ -998,7 +998,7 @@
 
 ### 1204
 
-推论　[`copyAndModeOfReproduction`](../../PhilosophyLean/HegelSpiritRight.lean#L2452)
+推论　[`copyAndModeOfReproduction`](../../PhilosophyLean/HegelSpiritRight.lean#L2474)
 
 就获得这种产品的情形，设读者有了这册书的完整使用和价值，作者保留了复制方式。若前者使读者拥有这册书，并随之掌握它的复制方式，而保留复制方式使作者仍是该方式的所有人，那么这册书归读者所有，读者所掌握的复制方式仍归作者所有。
 
@@ -1018,7 +1018,7 @@
 
 ### 1205
 
-推论　[`thinkingThroughWhatOneLearns`](../../PhilosophyLean/HegelSpiritRight.lean#L2465)
+推论　[`thinkingThroughWhatOneLearns`](../../PhilosophyLean/HegelSpiritRight.lean#L2487)
 
 领会别人的思想须自己思考，而这样的再思也属于学习。于是凡领会了别人思想的，都自己思考了这项思想，也学习了它。
 
@@ -1038,7 +1038,7 @@
 
 ### 1206
 
-概念与条件　[`recognitionPriorToTheContract`](../../PhilosophyLean/HegelSpiritRight.lean#L2477)
+概念与条件　[`recognitionPriorToTheContract`](../../PhilosophyLean/HegelSpiritRight.lean#L2499)
 
 若契约以双方彼此承认为人格、又彼此承认为所有人为前提，那么对每份契约，任何一方都已把对方既看作人格又看作所有人。
 
@@ -1050,7 +1050,7 @@
 
 ### 1207
 
-推论　[`mediationThroughTheWillOfAnother`](../../PhilosophyLean/HegelSpiritRight.lean#L2615)
+推论　[`mediationThroughTheWillOfAnother`](../../PhilosophyLean/HegelSpiritRight.lean#L2637)
 
 若经由契约取得的所有权以另一人的意志为中介，借这种中介而在共同意志中取得，那么就有另一人，他的意志既是这次取得的中介，又参与关于这件物的共同意志。
 
@@ -1070,7 +1070,7 @@
 
 ### 1208
 
-概念与条件　[`theTwoWillsInTheAgreement`](../../PhilosophyLean/HegelSpiritRight.lean#L2628)
+概念与条件　[`theTwoWillsInTheAgreement`](../../PhilosophyLean/HegelSpiritRight.lean#L2650)
 
 双方就这次转让订约。若订约双方共同意愿这一转让，又各自仍是有别的意志，就能指出双方所共同意愿的内容，同时两意志有别。
 
@@ -1082,7 +1082,7 @@
 
 ### 1209
 
-推论　[`alienabilityOfTheContractualObject`](../../PhilosophyLean/HegelSpiritRight.lean#L2639)
+推论　[`alienabilityOfTheContractualObject`](../../PhilosophyLean/HegelSpiritRight.lean#L2661)
 
 契约的对象须是当事人可以让出的东西。若能让出的限于依本性外在的东西，而构成人格的规定不属于这样的外在者，那么构成人格的规定不能是契约的对象。
 
@@ -1102,7 +1102,7 @@
 
 ### 1232
 
-概念与条件　[`alienatingAndReceivingInExchange`](../../PhilosophyLean/HegelSpiritRight.lean#L824)
+概念与条件　[`alienatingAndReceivingInExchange`](../../PhilosophyLean/HegelSpiritRight.lean#L846)
 
 若一项转让含有一方的让与和另一方的接受，而且双方各有一物转让给对方，则可指明这两件物，使每方都让出其中一件、接受对方让出的那件。
 
@@ -1122,7 +1122,7 @@
 
 ### 1210
 
-概念与条件　[`theValueRetainedInExchange`](../../PhilosophyLean/HegelSpiritRight.lean#L2651)
+概念与条件　[`theValueRetainedInExchange`](../../PhilosophyLean/HegelSpiritRight.lean#L2673)
 
 若以整单位计值并相加，双方其余财产的价值各自不变，那么交换两物后双方财产总值都保持不变，恰好当这两物等值。
 
@@ -1134,7 +1134,7 @@
 
 ### 1211
 
-概念与条件　[`loss_boundary`](../../PhilosophyLean/HegelSpiritRight.lean#L2664)
+概念与条件　[`loss_boundary`](../../PhilosophyLean/HegelSpiritRight.lean#L2686)
 
 让出和所得都以自然数计，损失超过让出价值一半，恰好当所得的两倍还小于让出值。若所得为正，恰好让出所得的两倍时双方已不等值，损失却未越界。这时再多让出一单位就越界。
 
@@ -1154,7 +1154,7 @@
 
 ### 1212
 
-推论　[`obligationUponStipulation`](../../PhilosophyLean/HegelSpiritRight.lean#L2674)
+推论　[`obligationUponStipulation`](../../PhilosophyLean/HegelSpiritRight.lean#L2696)
 
 设这份契约已作出约定，给付尚未履行完毕。若约定当即使让与者负有给付义务，且他已放弃对这件物的任意处分，就有在此时已受约束且不能任意处分的情形，负有给付义务也就不以完成给付为必要条件。
 
@@ -1166,7 +1166,7 @@
 
 ### 1213
 
-推论　[`theBeginningOfPerformance`](../../PhilosophyLean/HegelSpiritRight.lean#L2687)
+推论　[`theBeginningOfPerformance`](../../PhilosophyLean/HegelSpiritRight.lean#L2709)
 
 若说定即有法律上的约束，且有一份已经说定而对方还没有开始给付的契约，那么对方已经开始给付就不是这里一切法律约束的必要条件。
 
@@ -1186,7 +1186,7 @@
 
 ### 1233
 
-推论　[`ownershipWhilePossessionRemainsWithTheOther`](../../PhilosophyLean/HegelSpiritRight.lean#L839)
+推论　[`ownershipWhilePossessionRemainsWithTheOther`](../../PhilosophyLean/HegelSpiritRight.lean#L861)
 
 若一项让与的约定使这件物不再属于让与人而已经属于受让人，那么物还在让与人手中时，受让人已有所有权，两人有别，且有占有此物而无其所有权的人。
 
@@ -1206,7 +1206,7 @@
 
 ### 1214
 
-推论　[`valueSecuredByAPledge`](../../PhilosophyLean/HegelSpiritRight.lean#L2698)
+推论　[`valueSecuredByAPledge`](../../PhilosophyLean/HegelSpiritRight.lean#L2720)
 
 就质物的价值逐份说。若质权人所及恰限于应给的价值，超过的部分由出质人保有，且确有超过之处，那么质物中有一份价值归出质人保有，不在这项担保给质权人的权利范围内。
 
@@ -1226,7 +1226,7 @@
 
 ### 1215
 
-推论　[`aParticularWillInConflictWithRight`](../../PhilosophyLean/HegelSpiritRight.lean#L2714)
+推论　[`aParticularWillInConflictWithRight`](../../PhilosophyLean/HegelSpiritRight.lean#L2736)
 
 给定进入契约关系的意志。若它作为特殊意志仍可能同法相抵触，而这种抵触就是不法，那么对这个意志来说不法仍有可能，并没有在一切可能情形下排除抵触。
 
@@ -1246,7 +1246,7 @@
 
 ### 1216
 
-推论　[`differentGroundsForOneThing`](../../PhilosophyLean/HegelSpiritRight.lean#L2727)
+推论　[`differentGroundsForOneThing`](../../PhilosophyLean/HegelSpiritRight.lean#L2749)
 
 不同的人对同一件物各有不同的法权根据，若他们各依自己的根据主张物为己有，就有两位相异的当事人依不同的根据主张这同一件物。
 
@@ -1258,7 +1258,7 @@
 
 ### 1217
 
-推论　[`whatIsContestedInACivilDispute`](../../PhilosophyLean/HegelSpiritRight.lean#L2739)
+推论　[`whatIsContestedInACivilDispute`](../../PhilosophyLean/HegelSpiritRight.lean#L2761)
 
 甲乙是两位不同的主张人，都说这一物归自己，又都承认应归有权者。若这里所争的是只能归一人的所有权，则双方仍承认这个准则，却不能凡有主张者就都有该权利。
 
@@ -1278,7 +1278,7 @@
 
 ### 1234
 
-概念与条件　[`rightAsAnOughtForTheParties`](../../PhilosophyLean/HegelSpiritRight.lean#L851)
+概念与条件　[`rightAsAnOughtForTheParties`](../../PhilosophyLean/HegelSpiritRight.lean#L873)
 
 设在此要使法超出应当，须有摆脱利益的直接性而以普遍意志为目的的特殊意志。在已经提出法的要求、尚无这样的意志时，法虽受要求，仍停在应当。
 
@@ -1298,7 +1298,7 @@
 
 ### 1218
 
-推论　[`theFalseAppearanceInExchange`](../../PhilosophyLean/HegelSpiritRight.lean#L2750)
+推论　[`theFalseAppearanceInExchange`](../../PhilosophyLean/HegelSpiritRight.lean#L2772)
 
 设双方都自愿同意交换眼前这件物，但所呈现的价值或权属有一项是虚假的。若普遍方面的要求包括价值和权属都与所呈现的一致，那么对个别物的交换确有双方同意，普遍方面的要求仍未满足。
 
@@ -1318,7 +1318,7 @@
 
 ### 1235
 
-概念与条件　[`recognizableValueAndEffectiveRight`](../../PhilosophyLean/HegelSpiritRight.lean#L866)
+概念与条件　[`recognizableValueAndEffectiveRight`](../../PhilosophyLean/HegelSpiritRight.lean#L888)
 
 若欺诈性的交换引出价值应能辨认、法应得到贯彻以及违反法的任意应当消除这几项要求，那么给定一次这样的交换，三项要求都关乎这同一次交换。
 
@@ -1338,7 +1338,7 @@
 
 ### 1219
 
-推论　[`coercionAndWithdrawal`](../../PhilosophyLean/HegelSpiritRight.lean#L2765)
+推论　[`coercionAndWithdrawal`](../../PhilosophyLean/HegelSpiritRight.lean#L2787)
 
 设身体已处在他人暴力之下，意志却从它受到牵制的那个外在定在或其表象退回。若意志受到强制须以没有这样退回为条件，则此时身体受制，意志却没有在这一意义上被强制。
 
@@ -1358,7 +1358,7 @@
 
 ### 1220
 
-推论　[`theSecondCoercion`](../../PhilosophyLean/HegelSpiritRight.lean#L2776)
+推论　[`theSecondCoercion`](../../PhilosophyLean/HegelSpiritRight.lean#L2798)
 
 若针对最初强制而维护自由在外物中的定在，本身就是消除这次强制的外在强制，又若消除最初强制的第二次强制就此而言是必要的，那么这项维护就是外在行动，消除这次强制，并在这个意义上有必要。
 
@@ -1378,7 +1378,7 @@
 
 ### 1221
 
-推论　[`denialOfCapacityInCrime`](../../PhilosophyLean/HegelSpiritRight.lean#L2803)
+推论　[`denialOfCapacityInCrime`](../../PhilosophyLean/HegelSpiritRight.lean#L2825)
 
 设第 95 节的犯罪既侵犯具体的权利又否定权利能力，而第 85 节所述仅争某物归属的民事争执不否定权利能力。那么这种犯罪涉及具体权利和权利能力，不属于只争该物归属的情形。
 
@@ -1398,7 +1398,7 @@
 
 ### 1236
 
-概念与条件　[`extentAndKindOfInjury`](../../PhilosophyLean/HegelSpiritRight.lean#L881)
+概念与条件　[`extentAndKindOfInjury`](../../PhilosophyLean/HegelSpiritRight.lean#L903)
 
 若犯罪在这里所说的客观规定上相同，须有受侵害的定在所涉范围相同、所涉的质的规定也相同，那么其中任何一项有别，犯罪在这一面就有别。
 
@@ -1418,7 +1418,7 @@
 
 ### 1222
 
-推论　[`manifestationOfTheNullityOfAnInjury`](../../PhilosophyLean/HegelSpiritRight.lean#L2789)
+推论　[`manifestationOfTheNullityOfAnInjury`](../../PhilosophyLean/HegelSpiritRight.lean#L2811)
 
 一项侵害已实际发生而自在地无效，并已有行动消除它。若消除这种侵害就是显出它的无效，这样又恢复了法，那么有同一项行动消除这次侵害，显出它的无效并恢复法。
 
@@ -1438,7 +1438,7 @@
 
 ### 1223
 
-推论　[`replacementByValue`](../../PhilosophyLean/HegelSpiritRight.lean#L2815)
+推论　[`replacementByValue`](../../PhilosophyLean/HegelSpiritRight.lean#L2837)
 
 就外在财物的损害说，若民事补救采取赔偿的形式，不能恢复原状时又须以价值补偿，那么对无法复原而仍有这种民事补救的损害，便有按价值作出的补偿。
 
@@ -1458,7 +1458,7 @@
 
 ### 1224
 
-推论　[`existenceOfTheWrongInTheOffendersWill`](../../PhilosophyLean/HegelSpiritRight.lean#L2828)
+推论　[`existenceOfTheWrongInTheOffendersWill`](../../PhilosophyLean/HegelSpiritRight.lean#L2850)
 
 若侵害有肯定的存在，且只在犯罪者的特殊意志中有这种存在，便有犯罪者的特殊意志，侵害在其中取得肯定的存在。若就这有定在的意志消除犯罪是法的恢复，那么按此意义消除它就恢复了法。
 
@@ -1470,7 +1470,7 @@
 
 ### 1225
 
-推论　[`lawAcknowledgedInTheDeed`](../../PhilosophyLean/HegelSpiritRight.lean#L2843)
+推论　[`lawAcknowledgedInTheDeed`](../../PhilosophyLean/HegelSpiritRight.lean#L2865)
 
 就犯罪者作为有理性者的行动说，若他在这次行动中立下一条为自己所承认的法则，而他为自己承认的法则可以适用于他，那么就有同一条法则，在他的行动中立下、为自己承认，并可用来把他归入其下。
 
@@ -1490,7 +1490,7 @@
 
 ### 1226
 
-例证　[`comparabilityInRespectOfInjury`](../../PhilosophyLean/HegelSpiritRight.lean#L2856)
+例证　[`comparabilityInRespectOfInjury`](../../PhilosophyLean/HegelSpiritRight.lean#L2878)
 
 把盗窃和罚金都就侵害这一点来看。两者的具体形态不同。若作为侵害就可以在价值上比较，那么盗窃与罚金在价值上可比，形态上仍不同。
 
@@ -1510,7 +1510,7 @@
 
 ### 1227
 
-推论　[`revengeAsANewInjury`](../../PhilosophyLean/HegelSpiritRight.lean#L2867)
+推论　[`revengeAsANewInjury`](../../PhilosophyLean/HegelSpiritRight.lean#L2889)
 
 若报偿就内容而言正当，而复仇作为特殊意志的肯定行动会成为一次新的侵害，那么这次具有报偿内容的复仇，既在内容上正当，又造成一次新的侵害。
 
@@ -1530,7 +1530,7 @@
 
 ### 1237
 
-推论　[`continuationOfRevenge`](../../PhilosophyLean/HegelSpiritRight.lean#L893)
+推论　[`continuationOfRevenge`](../../PhilosophyLean/HegelSpiritRight.lean#L915)
 
 从一项侵害开始。若每次复仇都是私人行动，作为私人行动的复仇又构成侵害，并且序列中每一侵害都在下一步受到报复，那么在任意一步都有一项侵害，下一步的行动正是为此复仇。
 
@@ -1550,7 +1550,7 @@
 
 ### 1228
 
-推论　[`thePersonalityOfTheWillAsItsObject`](../../PhilosophyLean/HegelSpiritRight.lean#L2880)
+推论　[`thePersonalityOfTheWillAsItsObject`](../../PhilosophyLean/HegelSpiritRight.lean#L2902)
 
 设反思回自身的意志有人格，以自己的人格为对象，并在这样的反思中成为主体。那么这个意志是主体，又有它自己的人格是它的对象。
 
@@ -1570,7 +1570,7 @@
 
 ### 1238
 
-推论　[`actualityInSubjectiveWill`](../../PhilosophyLean/HegelSpiritRight.lean#L3071)
+推论　[`actualityInSubjectiveWill`](../../PhilosophyLean/HegelSpiritRight.lean#L3093)
 
 若自由只有在主观意志中才能是现实的，且意志的这种主观性包含意志与它自身的关系，那么每当自由是现实的，就有一个与自身相关的意志，自由在其中具有现实。
 
@@ -1590,7 +1590,7 @@
 
 ### 1239
 
-概念与条件　[`whatTheWillAcknowledgesAsItsOwn`](../../PhilosophyLean/HegelSpiritRight.lean#L3084)
+概念与条件　[`whatTheWillAcknowledgesAsItsOwn`](../../PhilosophyLean/HegelSpiritRight.lean#L3106)
 
 若按主观意志的权利，意志只就一项内容是自己的而承认它，又若意志在属于它的这一内容中认出自身，那么在一项内容中认不出自身时，它就不能按这项权利承认该内容。
 
@@ -1610,7 +1610,7 @@
 
 ### 1240
 
-推论　[`theSameContentAsInnerAndExecutedPurpose`](../../PhilosophyLean/HegelSpiritRight.lean#L3095)
+推论　[`theSameContentAsInnerAndExecutedPurpose`](../../PhilosophyLean/HegelSpiritRight.lean#L3117)
 
 若实行目的时内容保留下来，我在实行了的目的中仍认出这是我的目的，则就每一已经实行的我的目的，都有一次实行，在其中我仍认出目的为我所有，且内在目的与这一实现的内容相同。
 
@@ -1632,7 +1632,7 @@
 
 ### 1241
 
-概念与条件　[`adequacyAsADemand`](../../PhilosophyLean/HegelSpiritRight.lean#L3108)
+概念与条件　[`adequacyAsADemand`](../../PhilosophyLean/HegelSpiritRight.lean#L3130)
 
 若还停留在形式规定的主观意志，其内容应当符合意志的概念，同时仍可能不相符合，那么对同一内容有这一要求，却不能说在一切可能情形中都符合。
 
@@ -1652,7 +1652,7 @@
 
 ### 1242
 
-概念与条件　[`actionKnownAsMineAndRelatedToOtherWills`](../../PhilosophyLean/HegelSpiritRight.lean#L3121)
+概念与条件　[`actionKnownAsMineAndRelatedToOtherWills`](../../PhilosophyLean/HegelSpiritRight.lean#L3143)
 
 若主体的行动在外在表现中为他所知为自己的，带有与概念的应当关系，并且与他人的意志相关，那么给出这个主体的一项行动，就能指出由这同一行动同时具有的三项规定。
 
@@ -1672,7 +1672,7 @@
 
 ### 1243
 
-推论　[`circumstancesOfAnEvent`](../../PhilosophyLean/HegelSpiritRight.lean#L3133)
+推论　[`circumstancesOfAnEvent`](../../PhilosophyLean/HegelSpiritRight.lean#L3155)
 
 若对同一事件的情状有所贡献便算在事件中有份，且有两个不同的因素各有所贡献，那么说到在这件事中有份的因素，就不能只归给唯一一项。
 
@@ -1692,7 +1692,7 @@
 
 ### 1244
 
-概念与条件　[`harmCausedByMyThings`](../../PhilosophyLean/HegelSpiritRight.lean#L3147)
+概念与条件　[`harmCausedByMyThings`](../../PhilosophyLean/HegelSpiritRight.lean#L3169)
 
 考察物在自身外部关联中造成的损害。若这类损害并非所有人自己的所为，又若负担随所有人对物的支配范围而定，那么给出这样的损害，就能指出造成损害的这件所有物，并按对此物的支配范围说明这笔负担，尽管损害并非物主自己的所为。
 
@@ -1712,7 +1712,7 @@
 
 ### 1245
 
-推论　[`knowledgeOfThePresuppositions`](../../PhilosophyLean/HegelSpiritRight.lean#L3161)
+推论　[`knowledgeOfThePresuppositions`](../../PhilosophyLean/HegelSpiritRight.lean#L3183)
 
 若归给意志的只限于预定所为中包含的部分，其中涉及的前提又须是行动者在目的中所知的，那么某一部分只要以行动者在目的中不知的事情为前提，就不能照这一规定归给他的意志。
 
@@ -1732,7 +1732,7 @@
 
 ### 1246
 
-推论　[`theWholeDeedInHeroicSelfConsciousness`](../../PhilosophyLean/HegelSpiritRight.lean#L3174)
+推论　[`theWholeDeedInHeroicSelfConsciousness`](../../PhilosophyLean/HegelSpiritRight.lean#L3196)
 
 若英雄的自我意识承担全部所为，依知的权利来归责则只及预定所为的范围，那么只要所做的事有一项超出这一范围，便有一项是他自己承担而依知的权利不可归责于他的。
 
@@ -1752,7 +1752,7 @@
 
 ### 1247
 
-推论　[`consequencesAndExternalForces`](../../PhilosophyLean/HegelSpiritRight.lean#L3189)
+推论　[`consequencesAndExternalForces`](../../PhilosophyLean/HegelSpiritRight.lean#L3211)
 
 若外力附加的异己后果是事后发生而不属于行动自身展开的后果，且意志只须承担属于行动本身的后果，那么只要有这种外力所附加的后果，全部后果里就有一项超出所负范围。
 
@@ -1764,7 +1764,7 @@
 
 ### 1248
 
-推论　[`consequencesManifestingTheAction`](../../PhilosophyLean/HegelSpiritRight.lean#L3202)
+推论　[`consequencesManifestingTheAction`](../../PhilosophyLean/HegelSpiritRight.lean#L3224)
 
 若由行动自身展开的后果表现它的本性，而表现这种本性的后果不可略去，那么只要行动有这种后果，就不能把这类后果全部略去。
 
@@ -1784,7 +1784,7 @@
 
 ### 1249
 
-推论　[`theEffectOfWhatActuallyFollows`](../../PhilosophyLean/HegelSpiritRight.lean#L910)
+推论　[`theEffectOfWhatActuallyFollows`](../../PhilosophyLean/HegelSpiritRight.lean#L932)
 
 若犯罪自身实际展开的后果都归给这次犯罪，能归给它的又只及它自己的后果，而纯粹外加的后果不属它本身，那么这里所说的展开的后果都归给这次犯罪，且均不属于纯粹外加的后果。
 
@@ -1804,7 +1804,7 @@
 
 ### 1250
 
-推论　[`thePointOfWoodOnFire`](../../PhilosophyLean/HegelSpiritRight.lean#L3218)
+推论　[`thePointOfWoodOnFire`](../../PhilosophyLean/HegelSpiritRight.lean#L3240)
 
 在本节的纵火情形中，若最初点着一处木头，该处有火势可蔓延的性质，而这一性质进入对行动的说明，那么就有一处，既是最初点着的地方，又是说明这一行动时要计及火势可从那里蔓延的地方。
 
@@ -1816,7 +1816,7 @@
 
 ### 1251
 
-推论　[`injuryToLifeInTheOrgan`](../../PhilosophyLean/HegelSpiritRight.lean#L3231)
+推论　[`injuryToLifeInTheOrgan`](../../PhilosophyLean/HegelSpiritRight.lean#L3253)
 
 就杀人这一行动，若有所伤的器官，生命就在其器官中，且在这种行动中通过伤及器官而伤及在其中的生命，那么就能同指所伤的器官和所属的生命，二者所受的伤出自这同一行动。
 
@@ -1836,7 +1836,7 @@
 
 ### 1252
 
-概念与条件　[`theGeneralQualityInTheAgentsWill`](../../PhilosophyLean/HegelSpiritRight.lean#L923)
+概念与条件　[`theGeneralQualityInTheAgentsWill`](../../PhilosophyLean/HegelSpiritRight.lean#L945)
 
 若按行动的客观性的权利，行动的一般性质应算作作为思维主体行动的人所知所欲的，又若这样的性质已经在主观意志中，那么就这一主体的行动而言，同一一般性质既算作他所知所欲的，又已在他的意志中。
 
@@ -1856,7 +1856,7 @@
 
 ### 1253
 
-推论　[`finitePurposesAsMeans`](../../PhilosophyLean/HegelSpiritRight.lean#L3245)
+推论　[`finitePurposesAsMeans`](../../PhilosophyLean/HegelSpiritRight.lean#L3267)
 
 若每个有限目的都能再成为一个有限目的的手段，则从给定的有限目的出发，任取一个有限步数，都可逐步把目的用作下一目的的手段，末项仍是有限目的。
 
@@ -1876,7 +1876,7 @@
 
 ### 1254
 
-推论　[`satisfactionInAValidPurpose`](../../PhilosophyLean/HegelSpiritRight.lean#L3274)
+推论　[`satisfactionInAValidPurpose`](../../PhilosophyLean/HegelSpiritRight.lean#L3296)
 
 若在实行自在自为有效的目的时，行动者也有自己的满足，那么只要他实行过这种目的，就不能说他实行的目的凡有自己的满足在内便都失去这种效力。
 
@@ -1896,7 +1896,7 @@
 
 ### 1255
 
-推论　[`welfareAsAnIntention`](../../PhilosophyLean/HegelSpiritRight.lean#L3285)
+推论　[`welfareAsAnIntention`](../../PhilosophyLean/HegelSpiritRight.lean#L3307)
 
 若为自己或他人谋福利都算谋福利的意图，且这种意图不能使不法行为成为正当，那么对已经属于不法的行为，找不到一种为自己或他人谋福利的意图可据以证明它正当。
 
@@ -1916,7 +1916,7 @@
 
 ### 1256
 
-推论　[`theClaimOfLifeInExtremeDanger`](../../PhilosophyLean/HegelSpiritRight.lean#L3299)
+推论　[`theClaimOfLifeInExtremeDanger`](../../PhilosophyLean/HegelSpiritRight.lean#L3321)
 
 若生命在极端危险中面临的是全部权利的丧失，且在这种危险中，全部丧失与对他人一项财产的有限侵害相冲突时有紧急权，那么给出这样一项冲突，就有正是在这一冲突中可主张的紧急权。
 
@@ -1928,7 +1928,7 @@
 
 ### 1257
 
-概念与条件　[`recognitionOfTheInjuredOwner`](../../PhilosophyLean/HegelSpiritRight.lean#L3313)
+概念与条件　[`recognitionOfTheInjuredOwner`](../../PhilosophyLean/HegelSpiritRight.lean#L3335)
 
 若在紧急权所说的情形中，受损物主的权利能力仍受承认，承认又排除在同一关系上否认这一能力，那么一有受损的物主，就有同一人财产受损而权利能力受到承认、没有遭到否认。
 
@@ -1948,7 +1948,7 @@
 
 ### 1258
 
-推论　[`retainingTheMeansOfLivelihood`](../../PhilosophyLean/HegelSpiritRight.lean#L3327)
+推论　[`retainingTheMeansOfLivelihood`](../../PhilosophyLean/HegelSpiritRight.lean#L3349)
 
 若债务人财产中被认为维持生计所需的东西要留给他，留下的东西便不收走，那么只要财产里有这一类东西，就不能把财产全部收走。
 
@@ -1968,7 +1968,7 @@
 
 ### 1259
 
-推论　[`theExistenceOfFreedomInThePerson`](../../PhilosophyLean/HegelSpiritRight.lean#L937)
+推论　[`theExistenceOfFreedomInThePerson`](../../PhilosophyLean/HegelSpiritRight.lean#L959)
 
 若个人生命总括自然意志的特殊利益，主观性在这一总括的特殊性中又是自由的定在，那么就一个具有这样生命的特殊意志而言，这一生命既总括其利益，又是自由的定在。
 
@@ -1988,7 +1988,7 @@
 
 ### 1260
 
-概念与条件　[`whatIsPreservedInTheGood`](../../PhilosophyLean/HegelSpiritRight.lean#L3344)
+概念与条件　[`whatIsPreservedInTheGood`](../../PhilosophyLean/HegelSpiritRight.lean#L3366)
 
 若善中包含法，也包含福利，那么只有福利而欠缺法，或者只有法而欠缺福利，都不成其为善。
 
@@ -2008,7 +2008,7 @@
 
 ### 1261
 
-推论　[`theWillThroughWhichTheGoodIsActual`](../../PhilosophyLean/HegelSpiritRight.lean#L3357)
+推论　[`theWillThroughWhichTheGoodIsActual`](../../PhilosophyLean/HegelSpiritRight.lean#L3379)
 
 若善只经由主观意志才成为现实，而这样的意志应把善作为目的并使它完成，那么就现实的善而言，便有一个意志，善经它而实现，把善作为目的并完成它的要求也向它提出。
 
@@ -2028,7 +2028,7 @@
 
 ### 1262
 
-概念与条件　[`knowledgeOfLawInJudicialImputation`](../../PhilosophyLean/HegelSpiritRight.lean#L3371)
+概念与条件　[`knowledgeOfLawInJudicialImputation`](../../PhilosophyLean/HegelSpiritRight.lean#L3393)
 
 若在司法归责时，知的权利涉及对适用于此事的现行法的了解，这里的了解取熟悉之义，那么只要有一项这样的法，所涉及的就有行为人对这项法的熟悉。
 
@@ -2048,7 +2048,7 @@
 
 ### 1263
 
-推论　[`theDeterminatePurposeOfAnAct`](../../PhilosophyLean/HegelSpiritRight.lean#L3385)
+推论　[`theDeterminatePurposeOfAnAct`](../../PhilosophyLean/HegelSpiritRight.lean#L3407)
 
 若行动须有特殊内容，而抽象的义务本身还没有给出这种内容，那么对每一行动，其特殊内容都不能尽由义务这项抽象规定给出。
 
@@ -2068,7 +2068,7 @@
 
 ### 1265
 
-推论　[`contradictionWithAPresupposedContent`](../../PhilosophyLean/HegelSpiritRight.lean#L952)
+推论　[`contradictionWithAPresupposedContent`](../../PhilosophyLean/HegelSpiritRight.lean#L974)
 
 若盗窃违反应当尊重财产的规定，而违反一项已经作为前提的原则就同它相矛盾，那么在应当尊重财产这一规定已作前提时，每一盗窃行为都有与之相矛盾的确定原则。
 
@@ -2088,7 +2088,7 @@
 
 ### 1264
 
-推论　[`conscienceAndDeterminatePrinciples`](../../PhilosophyLean/HegelSpiritRight.lean#L3397)
+推论　[`conscienceAndDeterminatePrinciples`](../../PhilosophyLean/HegelSpiritRight.lean#L3419)
 
 若真实的良心具有确定的原则，其确定原则又是客观规定，那么没有任何这样的客观原则时，就不具备真实良心的条件。
 
@@ -2108,7 +2108,7 @@
 
 ### 1266
 
-概念与条件　[`badConscienceAndTheAppearanceOfGoodness`](../../PhilosophyLean/HegelSpiritRight.lean#L3410)
+概念与条件　[`badConscienceAndTheAppearanceOfGoodness`](../../PhilosophyLean/HegelSpiritRight.lean#L3432)
 
 若知道普遍规定、意欲与之相违的特殊内容并比较二者合起来刻画坏良心，怀着坏良心又向别人把这件事说成善合起来刻画伪善，那么伪善恰好包含这三项及向别人作此伪饰。
 
@@ -2128,7 +2128,7 @@
 
 ### 1267
 
-推论　[`aGroundInTheAccountOfProbabilism`](../../PhilosophyLean/HegelSpiritRight.lean#L3424)
+推论　[`aGroundInTheAccountOfProbabilism`](../../PhilosophyLean/HegelSpiritRight.lean#L3446)
 
 按黑格尔转述的或然论，能找到一个支持行动的好理由就可说行动获准、良心得安。那么，即使同时知道一项与之相左的理由，按此说仍可获准、安心，那些相左的理由也仍为主体所知。
 
@@ -2150,7 +2150,7 @@
 
 ### 1268
 
-推论　[`stealingToGiveToThePoor`](../../PhilosophyLean/HegelSpiritRight.lean#L3438)
+推论　[`stealingToGiveToThePoor`](../../PhilosophyLean/HegelSpiritRight.lean#L3460)
 
 若济贫之意算作肯定的意图，有这样的意图就能把行动说成善，那么有为济贫而偷盗之事，就有一件偷盗被说成了善行。
 
@@ -2162,7 +2162,7 @@
 
 ### 1269
 
-推论　[`aCrimeAsAMeans`](../../PhilosophyLean/HegelSpiritRight.lean#L3451)
+推论　[`aCrimeAsAMeans`](../../PhilosophyLean/HegelSpiritRight.lean#L3473)
 
 若纯为手段者只从目的取得价值，犯罪则已有自身确定的性质、不会只从使用它的目的取得价值，那么一旦有犯罪被用来达到某一目的，就不能把用来达到该目的的一切都归入纯为手段的范围。
 
@@ -2182,7 +2182,7 @@
 
 ### 1270
 
-推论　[`lawAndThePossibilityOfError`](../../PhilosophyLean/HegelSpiritRight.lean#L3463)
+推论　[`lawAndThePossibilityOfError`](../../PhilosophyLean/HegelSpiritRight.lean#L3485)
 
 若承认一项确信可能有误就预设一项本身有效、可据以衡量这项确信的法则，那么只要承认有出错的可能，就不能对一切用作尺度的法则都否认这种效力。
 
@@ -2194,7 +2194,7 @@
 
 ### 1271
 
-推论　[`applyingTheAppealToConvictionToOthers`](../../PhilosophyLean/HegelSpiritRight.lean#L3476)
+推论　[`applyingTheAppealToConvictionToOthers`](../../PhilosophyLean/HegelSpiritRight.lean#L3498)
 
 若凭自己的确信把一项行为当作犯罪来对待就有正当根据，那么旁人也这样凭确信把我的行动当作犯罪来对待时，照这条原则，旁人的这种做法也有正当根据。
 
@@ -2214,7 +2214,7 @@
 
 ### 1272
 
-概念与条件　[`knowingTheLawAndHoldingItAtADistance`](../../PhilosophyLean/HegelSpiritRight.lean#L3490)
+概念与条件　[`knowingTheLawAndHoldingItAtADistance`](../../PhilosophyLean/HegelSpiritRight.lean#L3512)
 
 若这里说的反讽主体知道法律，又自以为就已作的决定仍可另作决定，那么给出他已经作出的决定，就有他所知的这项法律、对此作出的决定以及他自以为还能作出的另一决定。
 
@@ -2234,7 +2234,7 @@
 
 ### 1273
 
-概念与条件　[`determinationsOfTheGoodAndOfConscience`](../../PhilosophyLean/HegelSpiritRight.lean#L3506)
+概念与条件　[`determinationsOfTheGoodAndOfConscience`](../../PhilosophyLean/HegelSpiritRight.lean#L3528)
 
 若善所要求的规定须出自善本身，良心的规定要满足普遍性和客观性的要求，那么给出同时满足两方面要求的规定，就有一项出自善本身又普遍有效且客观的规定。
 
@@ -2254,7 +2254,7 @@
 
 ### 1274
 
-概念与条件　[`theLivingGoodInSelfConsciousness`](../../PhilosophyLean/HegelSpiritRight.lean#L3519)
+概念与条件　[`theLivingGoodInSelfConsciousness`](../../PhilosophyLean/HegelSpiritRight.lean#L3541)
 
 若活的善在活动着的自我意识中得到知和意欲，又经由这一自我意识的行动取得现实，那么就有同一个自我意识知它、意欲它并实行它。
 
@@ -2266,7 +2266,7 @@
 
 ### 1275
 
-概念与条件　[`ethicalBeingAsGroundAndEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L964)
+概念与条件　[`ethicalBeingAsGroundAndEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L986)
 
 若自我意识在其身处的伦理存在中有自己的根据，这一伦理存在又是推动它的目的，那么就有同一伦理存在既是它的根据又是推动它的目的。
 
@@ -2286,7 +2286,7 @@
 
 ### 1276
 
-推论　[`theDeterminateContentOfEthicalLife`](../../PhilosophyLean/HegelSpiritRight.lean#L3801)
+推论　[`theDeterminateContentOfEthicalLife`](../../PhilosophyLean/HegelSpiritRight.lean#L3823)
 
 若具体的伦理实体在自身中设定由概念规定的差别，这些差别使它有以法律和制度呈现的确定内容，那么就有一项由概念规定的确定内容在其中表现为法律或制度。
 
@@ -2298,7 +2298,7 @@
 
 ### 1277
 
-概念与条件　[`ethicalPowersInTheLivesOfIndividuals`](../../PhilosophyLean/HegelSpiritRight.lean#L3814)
+概念与条件　[`ethicalPowersInTheLivesOfIndividuals`](../../PhilosophyLean/HegelSpiritRight.lean#L3836)
 
 若伦理力量在其所支配的个人生活中有自己的表现和现实，那么一有它所支配的生活，就有一个人，生活受它支配，它又在这个人那里表现出来并取得现实。
 
@@ -2318,7 +2318,7 @@
 
 ### 1278
 
-概念与条件　[`theSubjectsOwnEthicalBeing`](../../PhilosophyLean/HegelSpiritRight.lean#L3826)
+概念与条件　[`theSubjectsOwnEthicalBeing`](../../PhilosophyLean/HegelSpiritRight.lean#L3848)
 
 若主体所知的伦理规定对它有自立的地位，主体又以之为自己的本质，并因而在其中像在自身的要素中一样生活，那么这些向它自立的规定也正是它置身其中的要素。
 
@@ -2338,7 +2338,7 @@
 
 ### 1279
 
-推论　[`dutiesOfEthicalRelations`](../../PhilosophyLean/HegelSpiritRight.lean#L3839)
+推论　[`dutiesOfEthicalRelations`](../../PhilosophyLean/HegelSpiritRight.lean#L3861)
 
 若个人所处的必要伦理关系给出对他具有实体性的规定，这样的规定又作为义务约束他的意志，那么从他所处的这种关系中得出的规定就对他有约束力。
 
@@ -2358,7 +2358,7 @@
 
 ### 1280
 
-推论　[`freedomInDuty`](../../PhilosophyLean/HegelSpiritRight.lean#L3852)
+推论　[`freedomInDuty`](../../PhilosophyLean/HegelSpiritRight.lean#L3874)
 
 若履行义务使个人摆脱对单纯自然冲动的依赖和停留在无规定状态的主观性，并且个人在这项解放中实现实体性的自由，那么就有他所履行的这项义务，他在其中取得这种自由。
 
@@ -2378,7 +2378,7 @@
 
 ### 1281
 
-概念与条件　[`rectitudeInOnesRelations`](../../PhilosophyLean/HegelSpiritRight.lean#L3866)
+概念与条件　[`rectitudeInOnesRelations`](../../PhilosophyLean/HegelSpiritRight.lean#L3888)
 
 若把正直理解为个人符合自己所属的各项关系中的义务，那么逐一就这些关系看他是否符合其中的义务，等于逐一就凡在他所属的某项关系中出现的义务看他是否符合。
 
@@ -2398,7 +2398,7 @@
 
 ### 1282
 
-推论　[`customAndSecondNature`](../../PhilosophyLean/HegelSpiritRight.lean#L3883)
+推论　[`customAndSecondNature`](../../PhilosophyLean/HegelSpiritRight.lean#L3905)
 
 若伦理性作为共同的行动方式表现为习俗，而对这种习俗养成的习惯成为第二天性，那么个人一旦习惯于这样的行动方式，就有同一做法既是习俗又已成为他的第二天性。
 
@@ -2418,7 +2418,7 @@
 
 ### 1283
 
-推论　[`theEndsOfEthicalCharacter`](../../PhilosophyLean/HegelSpiritRight.lean#L3897)
+推论　[`theEndsOfEthicalCharacter`](../../PhilosophyLean/HegelSpiritRight.lean#L3919)
 
 若有伦理品格的主体知道推动它的目的是普遍者，自己的特殊目的都以它为持存的根据，那么任取这个主体的两项特殊目的，都可指出它知道为推动自己的目的的同一普遍者，二者的持存都以它为据。
 
@@ -2438,7 +2438,7 @@
 
 ### 1284
 
-推论　[`citizenshipAndEthicalEducation`](../../PhilosophyLean/HegelSpiritRight.lean#L3910)
+推论　[`citizenshipAndEthicalEducation`](../../PhilosophyLean/HegelSpiritRight.lean#L3932)
 
 若成为法律良好之国家的公民使个人属于伦理的现实，属于这种现实又使个人就主观方面所享的自由权得到实现，那么照答语所说取得这种公民身份，个人的这项权利就得到实现。
 
@@ -2458,7 +2458,7 @@
 
 ### 1285
 
-推论　[`individualityInEthicalSubstance`](../../PhilosophyLean/HegelSpiritRight.lean#L976)
+推论　[`individualityInEthicalSubstance`](../../PhilosophyLean/HegelSpiritRight.lean#L998)
 
 若伦理性在其成员的特殊性中显现，因而包含成员对自身特殊性的权利，那么凡属于这种伦理现实的个人，就在他所属的伦理现实中有这项权利。
 
@@ -2478,7 +2478,7 @@
 
 ### 1286
 
-概念与条件　[`rightsAndDutiesInEthicalLife`](../../PhilosophyLean/HegelSpiritRight.lean#L3923)
+概念与条件　[`rightsAndDutiesInEthicalLife`](../../PhilosophyLean/HegelSpiritRight.lean#L3945)
 
 若在伦理生活中个人有义务就有权利，有权利也就负义务，那么对同一成员而言，有某项权利与负某项义务互相蕴含。
 
@@ -2490,7 +2490,7 @@
 
 ### 1287
 
-概念与条件　[`theOtherPersonsDutyInAbstractRight`](../../PhilosophyLean/HegelSpiritRight.lean#L3940)
+概念与条件　[`theOtherPersonsDutyInAbstractRight`](../../PhilosophyLean/HegelSpiritRight.lean#L3962)
 
 若在本节所回顾的抽象法中，对我享有的权利另有人负有相应义务，那么只要我享有一项这样的权利，就有另一人和我的一项权利，他正是对这一项负有义务。
 
@@ -2510,7 +2510,7 @@
 
 ### 1288
 
-概念与条件　[`needsAndLegalRelationsInCivilSociety`](../../PhilosophyLean/HegelSpiritRight.lean#L3954)
+概念与条件　[`needsAndLegalRelationsInCivilSociety`](../../PhilosophyLean/HegelSpiritRight.lean#L3976)
 
 若市民社会的成员是独立的个人，又经由需要和法制彼此结合，那么只要有一名成员，就有同一人既有这种独立性又在这两种关系中同他人结合。
 
@@ -2530,7 +2530,7 @@
 
 ### 1289
 
-概念与条件　[`theOutwardClaimOfASeparatingMember`](../../PhilosophyLean/HegelSpiritRight.lean#L3972)
+概念与条件　[`theOutwardClaimOfASeparatingMember`](../../PhilosophyLean/HegelSpiritRight.lean#L3994)
 
 若成员因家庭统一而有的权利，须在家庭走向解体、成员成为独立人格且所涉为外在方面时才取得单独请求的形式，那么一有这样的请求，家庭便已走向解体，该成员已独立，并有一项及于外在方面的家庭权利。
 
@@ -2550,7 +2550,7 @@
 
 ### 1290
 
-概念与条件　[`theContentOfConsentInMarriage`](../../PhilosophyLean/HegelSpiritRight.lean#L3988)
+概念与条件　[`theContentOfConsentInMarriage`](../../PhilosophyLean/HegelSpiritRight.lean#L4010)
 
 就此处所说的伦理婚姻而言，设配偶自由同意共同构成一个人格，以这一统一为实体性的目的，而以此为目的又包含生活的共同性。那么在这种婚姻中，有配偶就有既同意这一统一又共同生活的配偶。
 
@@ -2570,7 +2570,7 @@
 
 ### 1291
 
-推论　[`theDeclarationInTheMarriageCeremony`](../../PhilosophyLean/HegelSpiritRight.lean#L4003)
+推论　[`theDeclarationInTheMarriageCeremony`](../../PhilosophyLean/HegelSpiritRight.lean#L4025)
 
 若婚姻在伦理上的成立须以这场仪式为先，而仪式包括庄严声明同意及家庭和共同体的确认，那么成立的这桩婚姻有同一场仪式，其中具备声明和这两方面的确认。
 
@@ -2590,7 +2590,7 @@
 
 ### 1292
 
-概念与条件　[`theWomanAndPietyInHegelsAccount`](../../PhilosophyLean/HegelSpiritRight.lean#L4017)
+概念与条件　[`theWomanAndPietyInHegelsAccount`](../../PhilosophyLean/HegelSpiritRight.lean#L4039)
 
 依黑格尔在此给妇女的规定，她在家庭中有其实体性的使命，随之有敬爱之心。若这里的敬爱是在该家庭中感受到伦理统一的心境，便是就同一家庭而说这种使命和这种心境。
 
@@ -2610,7 +2610,7 @@
 
 ### 1293
 
-推论　[`undividedDevotionOfThePerson`](../../PhilosophyLean/HegelSpiritRight.lean#L4029)
+推论　[`undividedDevotionOfThePerson`](../../PhilosophyLean/HegelSpiritRight.lean#L4051)
 
 依第 167 节，婚姻要求双方将自己的人格不分割地交给对方。若这样的委身就作出委身者而言有排他性，便可推出，同一时刻与某人有这种关系的配偶是唯一的，无论在关系的哪一端提到此人。
 
@@ -2630,7 +2630,7 @@
 
 ### 1294
 
-推论　[`theFamiliarCircleAndFreeDevotion`](../../PhilosophyLean/HegelSpiritRight.lean#L4041)
+推论　[`theFamiliarCircleAndFreeDevotion`](../../PhilosophyLean/HegelSpiritRight.lean#L4063)
 
 按黑格尔对彼此早已熟悉的近亲圈的描述，若其中一方在另一方面前还没有自己独立的人格，而婚姻作为自由行动要求双方各具这样的人格，那么在这一圈内，无论先说哪一方，婚姻都不能按这个意义成立。
 
@@ -2650,7 +2650,7 @@
 
 ### 1295
 
-推论　[`theContinuingPersonAndItsMeans`](../../PhilosophyLean/HegelSpiritRight.lean#L4053)
+推论　[`theContinuingPersonAndItsMeans`](../../PhilosophyLean/HegelSpiritRight.lean#L4075)
 
 若家庭是持续存在的人格，其实体性人格只有在家产中取得外在现实，而这里所说的家产指为共同生活保有的稳定财产，那么家庭一旦有了这样的外在现实，就有稳定供其共同生活之用的财产。
 
@@ -2670,7 +2670,7 @@
 
 ### 1297
 
-推论　[`administrationOfTheCommonEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L990)
+推论　[`administrationOfTheCommonEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L1012)
 
 若家长是家庭成员，负责管理家产，且每名成员对共同财产都有权利而无个人所有权，那么家长管理这份财产，也作为成员对它有权利，却没有把这份家产据为个人所有的权利。
 
@@ -2690,7 +2690,7 @@
 
 ### 1296
 
-概念与条件　[`theNewFamilyAndTheHousesOfOrigin`](../../PhilosophyLean/HegelSpiritRight.lean#L4066)
+概念与条件　[`theNewFamilyAndTheHousesOfOrigin`](../../PhilosophyLean/HegelSpiritRight.lean#L4088)
 
 若新成立的家庭独立于其所自出的各家，又与原来的家有血亲联系，那么只要有这样的原家，就有同一家，新家庭既独立于它又同它有血亲联系。
 
@@ -2710,7 +2710,7 @@
 
 ### 1298
 
-概念与条件　[`theUnityOfMarriageAsAnObjectOfLove`](../../PhilosophyLean/HegelSpiritRight.lean#L4079)
+概念与条件　[`theUnityOfMarriageAsAnObjectOfLove`](../../PhilosophyLean/HegelSpiritRight.lean#L4101)
 
 按黑格尔的说法，婚姻的统一在孩子身上取得存在，夫妇也就把孩子当作自己的统一来爱。依此，有孩子的夫妇便有一个孩子，婚姻的统一在他身上存在，他们也在他身上爱这一统一。
 
@@ -2730,7 +2730,7 @@
 
 ### 1299
 
-推论　[`aChildsClaimOnTheCommonEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L4093)
+推论　[`aChildsClaimOnTheCommonEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L4115)
 
 若孩子是家庭成员，成员没有对共同家产的个人所有权，而孩子有从中得到抚养和教育的权利，那么家庭有共同财产时，这两项权利都及于同一家产，孩子也没有对它的个人所有权。
 
@@ -2742,7 +2742,7 @@
 
 ### 1300
 
-推论　[`theLimitOnChildrensServices`](../../PhilosophyLean/HegelSpiritRight.lean#L4109)
+推论　[`theLimitOnChildrensServices`](../../PhilosophyLean/HegelSpiritRight.lean#L4131)
 
 若父母就子女劳务所享的权利限于共同的家庭照料，那么对不属这种照料的劳务，家中没有哪名子女仅凭这一亲子关系就负有提供它的义务。
 
@@ -2762,7 +2762,7 @@
 
 ### 1301
 
-推论　[`childhoodAndTheEndOfEducation`](../../PhilosophyLean/HegelSpiritRight.lean#L4121)
+推论　[`childhoodAndTheEndOfEducation`](../../PhilosophyLean/HegelSpiritRight.lean#L4143)
 
 若儿童自在地自由，因而不能被当作物来占有，而教育达到自由人格之目的就带来独立，并使孩子能够离家，那么孩子在童年已不能被当作物占有，教育达到所说的目的时也就能够离开家庭。
 
@@ -2782,7 +2782,7 @@
 
 ### 1302
 
-推论　[`findingOfCompleteEstrangement`](../../PhilosophyLean/HegelSpiritRight.lean#L4133)
+推论　[`findingOfCompleteEstrangement`](../../PhilosophyLean/HegelSpiritRight.lean#L4155)
 
 若准予离婚须由第三方伦理权威查明完全疏离，查明的是完全疏离就排除了仅有一时情绪的情形，那么仅有一时情绪时不能据此准予离婚。
 
@@ -2802,7 +2802,7 @@
 
 ### 1303
 
-概念与条件　[`majorityAndTheCapacityToFoundAFamily`](../../PhilosophyLean/HegelSpiritRight.lean#L4147)
+概念与条件　[`majorityAndTheCapacityToFoundAFamily`](../../PhilosophyLean/HegelSpiritRight.lean#L4169)
 
 设教育达到了自由人格的目的便能离家，这样长成的子女又在成年时被承认为法律人格，能够拥有自由财产和自立家庭。那么子女受教育达此目的时便有离家的能力，在被承认为成年时也取得上述法律地位和两项能力。
 
@@ -2814,7 +2814,7 @@
 
 ### 1304
 
-推论　[`theFirstFamilyAsPointOfDeparture`](../../PhilosophyLean/HegelSpiritRight.lean#L1004)
+推论　[`theFirstFamilyAsPointOfDeparture`](../../PhilosophyLean/HegelSpiritRight.lean#L1026)
 
 若成年子女新立的家庭独立于其原来的家庭，子女在新家有了自己的实体性规定，最初的家庭则退居出发点，那么实际自立家庭后，原家是其出发点，另有一独立于原家的家庭是其实体性规定所在。
 
@@ -2834,7 +2834,7 @@
 
 ### 1305
 
-推论　[`inheritanceOfAnEstateAlreadyCommon`](../../PhilosophyLean/HegelSpiritRight.lean#L4161)
+推论　[`inheritanceOfAnEstateAlreadyCommon`](../../PhilosophyLean/HegelSpiritRight.lean#L4183)
 
 按第 178 节，继承人进入的是本已共同的家产。若这种共同性排除了继承时财产无主，而按无主物取得又须该物确实无主，那么在这种继承中，谁也不能在该时刻按无主物先占来取得这份家产。
 
@@ -2854,7 +2854,7 @@
 
 ### 1306
 
-概念与条件　[`friendsNamedInAWill`](../../PhilosophyLean/HegelSpiritRight.lean#L4176)
+概念与条件　[`friendsNamedInAWill`](../../PhilosophyLean/HegelSpiritRight.lean#L4198)
 
 若此处所说的遗嘱声明把某个亲友圈视同家庭并指定它继承，而这样的指定在遗嘱中作出了继承安排，那么被视同家庭的正是遗嘱为其安排继承的那个圈子。
 
@@ -2874,7 +2874,7 @@
 
 ### 1307
 
-推论　[`discretionWithinTheFamily`](../../PhilosophyLean/HegelSpiritRight.lean#L4191)
+推论　[`discretionWithinTheFamily`](../../PhilosophyLean/HegelSpiritRight.lean#L4213)
 
 若自然继承人之间作分别只许可到不损害家庭基本关系的地步，那么有损于这一关系的分别一经出现，便有在此原则下不能允许的分别。
 
@@ -2894,7 +2894,7 @@
 
 ### 1308
 
-概念与条件　[`theHouseAndTheExistingFamily`](../../PhilosophyLean/HegelSpiritRight.lean#L4203)
+概念与条件　[`theHouseAndTheExistingFamily`](../../PhilosophyLean/HegelSpiritRight.lean#L4225)
 
 依附释列举的两项判断，为维持门第而让儿子继承、排除女儿，或让长子继承、排除其余子女，凡属这两种安排中任一种，均损害财产自由。
 
@@ -2914,7 +2914,7 @@
 
 ### 1310
 
-推论　[`theMultiplicityOfIndependentFamilies`](../../PhilosophyLean/HegelSpiritRight.lean#L4233)
+推论　[`theMultiplicityOfIndependentFamilies`](../../PhilosophyLean/HegelSpiritRight.lean#L4255)
 
 在第 181 节所说由家庭分出的许多家庭中，若各家都作为独立的具体人格而存在，不同的这种人格相互外在，那么只要有不同的家庭，便有相互外在的两家。
 
@@ -2934,7 +2934,7 @@
 
 ### 1311
 
-概念与条件　[`subsistenceWithinTheSystemOfDependence`](../../PhilosophyLean/HegelSpiritRight.lean#L4249)
+概念与条件　[`subsistenceWithinTheSystemOfDependence`](../../PhilosophyLean/HegelSpiritRight.lean#L4271)
 
 若个人生计、福利和法权存在的保障有赖于它们同所有人的生计、福利和权利相联系，而这种联系包含他人的中介，那么有这种保障的个人既处在全体的联系中，又须经过他人的中介。
 
@@ -2954,7 +2954,7 @@
 
 ### 1312
 
-概念与条件　[`contingencyEvenOfNecessaryNeeds`](../../PhilosophyLean/HegelSpiritRight.lean#L4261)
+概念与条件　[`contingencyEvenOfNecessaryNeeds`](../../PhilosophyLean/HegelSpiritRight.lean#L4283)
 
 若必需的需要能否得到满足也依赖外在偶然性，而这意味着有可能遇到它得不到满足的情形，那么一种需要即使是必需的，也没有在所有可能情形中都能得到满足的保证。
 
@@ -2974,7 +2974,7 @@
 
 ### 1313
 
-推论　[`theEducationOfPrivatePersons`](../../PhilosophyLean/HegelSpiritRight.lean#L4274)
+推论　[`theEducationOfPrivatePersons`](../../PhilosophyLean/HegelSpiritRight.lean#L4296)
 
 若私人须把自己的知识、意愿和行动规定成普遍的方式，成为这一联系中的一环，才能达到自己的目的，且知识和意愿的这种形式普遍性就是这里所取的教养，那么目的实现时，便有这样的教养、成员关系和相应的行动。
 
@@ -2994,7 +2994,7 @@
 
 ### 1315
 
-概念与条件　[`meansThatBecomeFurtherNeeds`](../../PhilosophyLean/HegelSpiritRight.lean#L4300)
+概念与条件　[`meansThatBecomeFurtherNeeds`](../../PhilosophyLean/HegelSpiritRight.lean#L4322)
 
 若满足已分化的需要的手段又成为相对目的和抽象需要，那么有这种手段时，就有一项东西，既是满足该需要的手段，自身也成了目的和需要。
 
@@ -3014,7 +3014,7 @@
 
 ### 1314
 
-概念与条件　[`socialNeedsAndTheirDiffusion`](../../PhilosophyLean/HegelSpiritRight.lean#L4288)
+概念与条件　[`socialNeedsAndTheirDiffusion`](../../PhilosophyLean/HegelSpiritRight.lean#L4310)
 
 依第 193 节两项说法，凡效仿别人或想使自己的特点显出来的要求，都可以成为需要增多和传播的来源。
 
@@ -3034,7 +3034,7 @@
 
 ### 1316
 
-概念与条件　[`theMeansFashionedByLabour`](../../PhilosophyLean/HegelSpiritRight.lean#L4313)
+概念与条件　[`theMeansFashionedByLabour`](../../PhilosophyLean/HegelSpiritRight.lean#L4335)
 
 若将材料加工成满足某项需要的手段的劳动，赋予这手段价值和合目的性，那么有了这样的手段和加工，便有适合这一需要的手段，其价值由加工它的这项劳动赋予。
 
@@ -3054,7 +3054,7 @@
 
 ### 1317
 
-推论　[`thePossibilityOfMachineWork`](../../PhilosophyLean/HegelSpiritRight.lean#L4327)
+推论　[`thePossibilityOfMachineWork`](../../PhilosophyLean/HegelSpiritRight.lean#L4349)
 
 若生产的抽象化使劳动愈来愈机械，这一发展到头来又使机器能够接手，那么这样抽象化的劳动就既趋于机械，又终于可以交给机器。
 
@@ -3074,7 +3074,7 @@
 
 ### 1318
 
-推论　[`division_of_labour`](../../PhilosophyLean/HegelSpiritRight.lean#L1020)
+推论　[`division_of_labour`](../../PhilosophyLean/HegelSpiritRight.lean#L1042)
 
 某人有所需而不能自己生产，若所需各项都有生产者，就有一个别人生产他所需的至少一项。
 
@@ -3094,7 +3094,7 @@
 
 ### 1319
 
-概念与条件　[`privateAcquisitionAndCommonResources`](../../PhilosophyLean/HegelSpiritRight.lean#L4340)
+概念与条件　[`privateAcquisitionAndCommonResources`](../../PhilosophyLean/HegelSpiritRight.lean#L4362)
 
 在第 199 节所说的相互依赖中，若个人靠劳动为自己取得时就对他人的需要有所贡献，且以劳动为中介的取得又维持并增加普遍财富，那么只要有这样的劳动，同一项劳动便有这两方面的作用。
 
@@ -3114,7 +3114,7 @@
 
 ### 1320
 
-概念与条件　[`theConditionsOfParticipation`](../../PhilosophyLean/HegelSpiritRight.lean#L4354)
+概念与条件　[`theConditionsOfParticipation`](../../PhilosophyLean/HegelSpiritRight.lean#L4376)
 
 对体系中的个人，若他分享普遍财富的可能性受资本与技能制约，技能又受资本和偶然情形制约，那么资本同时制约参与的可能和技能，技能制约参与的可能而自己也受情形制约。
 
@@ -3134,7 +3134,7 @@
 
 ### 1321
 
-推论　[`theSubsistenceOfTheCommercialEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L4370)
+推论　[`theSubsistenceOfTheCommercialEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L4392)
 
 若手工业者、制造业者和商人都属于工商等级，这一等级的生计又须经过他人的需要和劳动的中介，那么这三种职业中任一种的生计都须经过这种中介。
 
@@ -3154,7 +3154,7 @@
 
 ### 1322
 
-推论　[`provisionForTheUniversalEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L4383)
+推论　[`provisionForTheUniversalEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L4405)
 
 若办理社会普遍事务的人应当免于直接为需要而劳动，所凭借的是私人财产或国家应给的补偿，那么普遍等级中没有这种私人财产的成员应由国家补偿。
 
@@ -3174,7 +3174,7 @@
 
 ### 1323
 
-概念与条件　[`anIndividualsMembershipOfAnEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L4395)
+概念与条件　[`anIndividualsMembershipOfAnEstate`](../../PhilosophyLean/HegelSpiritRight.lean#L4417)
 
 按第 206 节，若归入特定等级经过个人选择的中介，又因此在个人意识中显为自己意志的作品，那么一个有所归属的人便有同一等级，他属于这一等级，归属经其选择，也被他看作出于自己意志。
 
@@ -3194,7 +3194,7 @@
 
 ### 1324
 
-概念与条件　[`standingThroughOnesOccupation`](../../PhilosophyLean/HegelSpiritRight.lean#L4408)
+概念与条件　[`standingThroughOnesOccupation`](../../PhilosophyLean/HegelSpiritRight.lean#L4430)
 
 按第 207 节对正直和等级荣誉的完整描述，具备这种荣誉便意味着在某一等级中以劳动、勤勉和技能维持成员资格，在自己和他人眼里都作为这个等级中从事这种活动的成员得到承认。
 
@@ -3214,7 +3214,7 @@
 
 ### 1325
 
-推论　[`theProtectionOfProperty`](../../PhilosophyLean/HegelSpiritRight.lean#L4422)
+推论　[`theProtectionOfProperty`](../../PhilosophyLean/HegelSpiritRight.lean#L4444)
 
 若这里所说的财产权在司法对财产的保护中有其现实性，而法的客观现实性又包含作为普遍有效者为人所知，那么这种财产权既受到司法保护，又作为有效者为人所知。
 
@@ -3234,7 +3234,7 @@
 
 ### 1326
 
-概念与条件　[`regardedAsAPersonInVirtueOfBeingHuman`](../../PhilosophyLean/HegelSpiritRight.lean#L4439)
+概念与条件　[`regardedAsAPersonInVirtueOfBeingHuman`](../../PhilosophyLean/HegelSpiritRight.lean#L4461)
 
 依黑格尔在此所说，人因其为人而作为普遍人格受到看待。那么原文所列犹太人、天主教徒、新教徒、德国人、意大利人中的任何一项描述适用于某人时，单凭他是人就可作上述推断。
 
@@ -3254,7 +3254,7 @@
 
 ### 1327
 
-推论　[`customaryRightAndItsWrittenCollection`](../../PhilosophyLean/HegelSpiritRight.lean#L4450)
+推论　[`customaryRightAndItsWrittenCollection`](../../PhilosophyLean/HegelSpiritRight.lean#L4472)
 
 若一个民族通行的法律写下来并汇集后仍是这个民族的习惯，那么只要已有这样的法律写下并汇集，就有既写成文字又是该民族习惯的法律。
 
@@ -3274,7 +3274,7 @@
 
 ### 1328
 
-推论　[`anEnactedRuleCanDifferInContent`](../../PhilosophyLean/HegelSpiritRight.lean#L1032)
+推论　[`anEnactedRuleCanDifferInContent`](../../PhilosophyLean/HegelSpiritRight.lean#L1054)
 
 若在某种可能情形中，有规定成为法律而其内容并非自在的法，那么「凡是法律就在内容上合于自在的法」不在所有可能情形中成立。
 
@@ -3294,7 +3294,7 @@
 
 ### 1330
 
-推论　[`theLegalSideOfFamilyRelations`](../../PhilosophyLean/HegelSpiritRight.lean#L4463)
+推论　[`theLegalSideOfFamilyRelations`](../../PhilosophyLean/HegelSpiritRight.lean#L4485)
 
 若以爱为根据的关系只有在含有抽象法的方面才进入立法，纯属意志内在道德性的方面又不属实定立法，那么这样的关系一有进入立法的方面，就有既属抽象法又非纯属道德性的方面。
 
@@ -3314,7 +3314,7 @@
 
 ### 1331
 
-推论　[`theLastQuantitativeDecision`](../../PhilosophyLean/HegelSpiritRight.lean#L4478)
+推论　[`theLastQuantitativeDecision`](../../PhilosophyLean/HegelSpiritRight.lean#L4500)
 
 若一般界限之内尚有不同数量可选，实际决定又只能定下一项，那么对每个已定下的量，界内都还有同它不同而未被选定的量。
 
@@ -3334,7 +3334,7 @@
 
 ### 1329
 
-推论　[`thePublicKnowledgeRequiredByObligation`](../../PhilosophyLean/HegelSpiritRight.lean#L1058)
+推论　[`thePublicKnowledgeRequiredByObligation`](../../PhilosophyLean/HegelSpiritRight.lean#L1080)
 
 若有法的约束力的规定须已成为法律，并且须普遍公布，履行这一要求须使公民能接触法律，那么有约束力而公民无法读到的规定虽已成法，仍应公布，公布的要求尚未满足。
 
@@ -3354,7 +3354,7 @@
 
 ### 1332
 
-概念与条件　[`generalPrinciplesAndFurtherSpecification`](../../PhilosophyLean/HegelSpiritRight.lean#L4494)
+概念与条件　[`generalPrinciplesAndFurtherSpecification`](../../PhilosophyLean/HegelSpiritRight.lean#L4516)
 
 若成编的法典仍可进一步规定，而进一步规定可以在保留某项一般原则时把它具体化，那么已有的法典中就有可以保持并进一步规定的原则。
 
@@ -3374,7 +3374,7 @@
 
 ### 1333
 
-概念与条件　[`proofAndLegalEfficacyOfAcquisition`](../../PhilosophyLean/HegelSpiritRight.lean#L4508)
+概念与条件　[`proofAndLegalEfficacyOfAcquisition`](../../PhilosophyLean/HegelSpiritRight.lean#L4530)
 
 若依法定形式取得财产须具备相应的一套手续，而这些手续使权利有据可证、发生法律效力，那么这种取得有同一套手续兼具这两种作用。
 
@@ -3394,7 +3394,7 @@
 
 ### 1334
 
-推论　[`thePublicAspectOfAnOffence`](../../PhilosophyLean/HegelSpiritRight.lean#L4522)
+推论　[`thePublicAspectOfAnOffence`](../../PhilosophyLean/HegelSpiritRight.lean#L4544)
 
 依第 218 节，犯罪也侵害公共事务。若社会力量对自身已有把握会降低这项侵害在外部的重要性，进而使处罚趋于宽缓，那么在这样的社会状况下，犯罪既伤及公共事务，又会得到较宽的处罚。
 
@@ -3414,7 +3414,7 @@
 
 ### 1335
 
-推论　[`prosecutionByTheInjuredUniversal`](../../PhilosophyLean/HegelSpiritRight.lean#L4536)
+推论　[`prosecutionByTheInjuredUniversal`](../../PhilosophyLean/HegelSpiritRight.lean#L4558)
 
 若在法院中接过追诉与惩处的是受到侵犯的普遍者，而在这种形式下报偿便成为刑罚并摆脱私人复仇的形式，那么这种司法上的追究就是刑罚，已不再是私人复仇。
 
@@ -3426,7 +3426,7 @@
 
 ### 1336
 
-概念与条件　[`theLawOfTheOffender`](../../PhilosophyLean/HegelSpiritRight.lean#L1044)
+概念与条件　[`theLawOfTheOffender`](../../PhilosophyLean/HegelSpiritRight.lean#L1066)
 
 在第 220 节所说的刑罚中，若法律施用于犯罪者便使法律得到恢复，施于他的法律又为他所知、对他有效并保护他，那么有法律这样施用于他时，得到恢复的正是他所知、对他有效并保护他的法律。
 
@@ -3446,7 +3446,7 @@
 
 ### 1337
 
-概念与条件　[`rightAndDutyToAppear`](../../PhilosophyLean/HegelSpiritRight.lean#L4547)
+概念与条件　[`rightAndDutyToAppear`](../../PhilosophyLean/HegelSpiritRight.lean#L4569)
 
 依第 221 节，市民社会的成员有权在法院出庭也有义务出庭，且其有争议的权利只能从法院取得。合起来，对同一成员，出庭的权利和义务与每一项有争议的权利应从何处取得都有了规定。
 
@@ -3466,7 +3466,7 @@
 
 ### 1338
 
-推论　[`proceduralActsAsRights`](../../PhilosophyLean/HegelSpiritRight.lean#L4560)
+推论　[`proceduralActsAsRights`](../../PhilosophyLean/HegelSpiritRight.lean#L4582)
 
 若当事人提出证据和陈述法权根据的程序步骤本身都是权利，而这类步骤的进行须由法律规定，那么提出证据或陈述根据，任一步骤都是权利，其进行都须依法规定。
 
@@ -3486,7 +3486,7 @@
 
 ### 1339
 
-概念与条件　[`theFragmentationOfProcedure`](../../PhilosophyLean/HegelSpiritRight.lean#L4574)
+概念与条件　[`theFragmentationOfProcedure`](../../PhilosophyLean/HegelSpiritRight.lean#L4596)
 
 若程序中的行为及其相应权利细分到第 223 节所说的地步，程序作为手段便外在于目的，这种形式主义也可能被用作不法的工具。因而一有这种细分，就有既外在于目的又有受滥用之虞的程序。
 
@@ -3498,7 +3498,7 @@
 
 ### 1340
 
-推论　[`theAttemptAtSettlement`](../../PhilosophyLean/HegelSpiritRight.lean#L4586)
+推论　[`theAttemptAtSettlement`](../../PhilosophyLean/HegelSpiritRight.lean#L4608)
 
 若进入繁复程序以前须先经过简易法庭并试行和解，那么此前尚未尝试和解的当事人还不能径入该程序。
 
@@ -3518,7 +3518,7 @@
 
 ### 1341
 
-推论　[`publicityOfTheParticularProceeding`](../../PhilosophyLean/HegelSpiritRight.lean#L4599)
+推论　[`publicityOfTheParticularProceeding`](../../PhilosophyLean/HegelSpiritRight.lean#L4621)
 
 若个案中的法及其判定关系到所有人的利益，这一点又使人有权了解该案法律实施中的行为过程和法权根据，那么法律在个案中实现时，这两项都属应能知悉的范围。
 
@@ -3538,7 +3538,7 @@
 
 ### 1342
 
-概念与条件　[`factsAndSubsumptionInTheJudgment`](../../PhilosophyLean/HegelSpiritRight.lean#L4610)
+概念与条件　[`factsAndSubsumptionInTheJudgment`](../../PhilosophyLean/HegelSpiritRight.lean#L4632)
 
 按第 225 节，判案包括查明事实、给案件定性和把案件归摄到法律之下。若前后两方面的决定分属不同职能，那么一案判定之时已有定性，也有查明事实与归摄于法律这两项不同职能作用于同一案。
 
@@ -3550,7 +3550,7 @@
 
 ### 1343
 
-推论　[`preparingTheCaseForSubsumption`](../../PhilosophyLean/HegelSpiritRight.lean#L4623)
+推论　[`preparingTheCaseForSubsumption`](../../PhilosophyLean/HegelSpiritRight.lean#L4645)
 
 若法律专业法官的归摄以案件已可适用法律为前提，而作好这种准备要求事实已被确认、案件已有一般定性，那么已有这种归摄之处，事实和定性两项都须具备。
 
@@ -3570,7 +3570,7 @@
 
 ### 1344
 
-推论　[`aConditionalDecisionByThePraetor`](../../PhilosophyLean/HegelSpiritRight.lean#L4636)
+推论　[`aConditionalDecisionByThePraetor`](../../PhilosophyLean/HegelSpiritRight.lean#L4658)
 
 按黑格尔所举的罗马情形，裁判官给出案情如此时当如何的决定。若受派审查的审判员查明条件成立，案情就符合所列条件，该决定也就适用。
 
@@ -3590,7 +3590,7 @@
 
 ### 1345
 
-概念与条件　[`empiricalEvidenceAndConviction`](../../PhilosophyLean/HegelSpiritRight.lean#L4651)
+概念与条件　[`empiricalEvidenceAndConviction`](../../PhilosophyLean/HegelSpiritRight.lean#L4673)
 
 若事实判断根据具体的经验材料作出，而依黑格尔的说法，从这些材料判定事实到最后还涉及主观确信，那么这样的判断既有所据，又有确信参与。
 
@@ -3610,7 +3610,7 @@
 
 ### 1346
 
-概念与条件　[`thePartysRightInTheJudgment`](../../PhilosophyLean/HegelSpiritRight.lean#L4664)
+概念与条件　[`thePartysRightInTheJudgment`](../../PhilosophyLean/HegelSpiritRight.lean#L4686)
 
 依第 228 节的三项说明，当事人知悉法律、诉讼程序公开、当事人信任裁断事实者时，他的自我意识的权利便在法律、归摄、具体案情三方面分别得到保障。
 
@@ -3630,7 +3630,7 @@
 
 ### 1347
 
-推论　[`securityOfPersonAndOfSubsistence`](../../PhilosophyLean/HegelSpiritRight.lean#L4677)
+推论　[`securityOfPersonAndOfSubsistence`](../../PhilosophyLean/HegelSpiritRight.lean#L4699)
 
 若法在特殊生活中的现实性包含人身和财产安全、生计有保障、把特殊福利当作权利，那么生计没有保障时，法还没有达到这里说的现实性。
 
@@ -3650,7 +3650,7 @@
 
 ### 1348
 
-概念与条件　[`theExternalRelationsOfPrivateActs`](../../PhilosophyLean/HegelSpiritRight.lean#L4915)
+概念与条件　[`theExternalRelationsOfPrivateActs`](../../PhilosophyLean/HegelSpiritRight.lean#L4937)
 
 依第 232 节，私人使用财产本可允许。若这种使用同别人发生文中所说的外部联系，影响便可能超出自己的控制，给同它有这种联系的人带来损害。
 
@@ -3662,7 +3662,7 @@
 
 ### 1349
 
-概念与条件　[`theContingencyOfAbsenceOfHarm`](../../PhilosophyLean/HegelSpiritRight.lean#L4929)
+概念与条件　[`theContingencyOfAbsenceOfHarm`](../../PhilosophyLean/HegelSpiritRight.lean#L4951)
 
 就同一行为，若既可能有损害也可能无损害，就既没有在一切可能情形中都无损害的保证，也没有在一切可能情形中都发生损害的必然性。
 
@@ -3682,7 +3682,7 @@
 
 ### 1350
 
-推论　[`theCircumstancesOfSupervision`](../../PhilosophyLean/HegelSpiritRight.lean#L4941)
+推论　[`theCircumstancesOfSupervision`](../../PhilosophyLean/HegelSpiritRight.lean#L4963)
 
 若同一种行动在一种相关情境中应受监督，在另一情境中应免于监督，那么只用行动种类作依据的规则就不能在全部相关情境中都给出相应规定。
 
@@ -3702,7 +3702,7 @@
 
 ### 1351
 
-推论　[`sharedProvisionForDailyNeeds`](../../PhilosophyLean/HegelSpiritRight.lean#L4954)
+推论　[`sharedProvisionForDailyNeeds`](../../PhilosophyLean/HegelSpiritRight.lean#L4976)
 
 若日常供给中由一人替众人经办的事属于共同事务，这里的共同事务又要求公共力量监督和照料，那么一件事虽由一人为众人经办，也有公共监督和照料的要求。
 
@@ -3722,7 +3722,7 @@
 
 ### 1352
 
-推论　[`publiclyOfferedGoodsOfDailyUse`](../../PhilosophyLean/HegelSpiritRight.lean#L4966)
+推论　[`publiclyOfferedGoodsOfDailyUse`](../../PhilosophyLean/HegelSpiritRight.lean#L4988)
 
 若把普遍日用的货物公开陈售就是向公众供货，而这样向公众供货可以由公共力量代为查验，那么公开陈售的日用品就既是向公众供货，又可为公众查验。
 
@@ -3742,7 +3742,7 @@
 
 ### 1353
 
-推论　[`generalSecurityAndTheConditionsOfParticipation`](../../PhilosophyLean/HegelSpiritRight.lean#L4979)
+推论　[`generalSecurityAndTheConditionsOfParticipation`](../../PhilosophyLean/HegelSpiritRight.lean#L5001)
 
 若公共力量所保障的参与机会仍受个人方面偶然情形的制约，这些情形又足以影响实际参与，那么机会有这种保障时，实际参与仍不能免于这些条件的影响。
 
@@ -3762,7 +3762,7 @@
 
 ### 1354
 
-推论　[`theIndividualAsAChildOfCivilSociety`](../../PhilosophyLean/HegelSpiritRight.lean#L4991)
+推论　[`theIndividualAsAChildOfCivilSociety`](../../PhilosophyLean/HegelSpiritRight.lean#L5013)
 
 若在第 238 节所说的变动中，家庭的依赖使成员成为黑格尔所说的市民社会之子，而处于这种地位的个人对社会有权利，社会对他有要求，那么在这种依赖中的家庭成员便同时处于这两种关系中。
 
@@ -3782,7 +3782,7 @@
 
 ### 1355
 
-概念与条件　[`theEducationalTaskOfCivilSociety`](../../PhilosophyLean/HegelSpiritRight.lean#L5004)
+概念与条件　[`theEducationalTaskOfCivilSociety`](../../PhilosophyLean/HegelSpiritRight.lean#L5026)
 
 若教育关涉成为社会成员的能力便要求公共监督，且在能作共同安排时社会有义务安排，那么在这一教育范围中有监督的要求，作出共同安排的义务还带有可行的条件。
 
@@ -3802,7 +3802,7 @@
 
 ### 1356
 
-概念与条件　[`dissipationAndGuardianship`](../../PhilosophyLean/HegelSpiritRight.lean#L5016)
+概念与条件　[`dissipationAndGuardianship`](../../PhilosophyLean/HegelSpiritRight.lean#L5038)
 
 按第 240 节，因挥霍毁掉本人及家人生活保障时，市民社会有权也有义务将此人置于监护之下。若这项义务还要求代他行事，就同时有这项权利、义务和代为行事的职责。
 
@@ -3822,7 +3822,7 @@
 
 ### 1357
 
-推论　[`needsThatPersistInPoverty`](../../PhilosophyLean/HegelSpiritRight.lean#L5033)
+推论　[`needsThatPersistInPoverty`](../../PhilosophyLean/HegelSpiritRight.lean#L5055)
 
 若第 241 节所说的贫困使个人仍有市民社会的需要，却在不同程度上失去社会给的好处，那么出现这样的贫困时，便有人仍有这些需要，而取得至少一项社会利益受到妨碍。
 
@@ -3842,7 +3842,7 @@
 
 ### 1358
 
-概念与条件　[`generalProvisionAndPersonalAssistance`](../../PhilosophyLean/HegelSpiritRight.lean#L5048)
+概念与条件　[`generalProvisionAndPersonalAssistance`](../../PhilosophyLean/HegelSpiritRight.lean#L5070)
 
 若困境的个别方面要求个人相助，在一般安排之下这种需要仍给个别帮助留下用处，那么有这种困境已被纳入一般安排时，便有一般安排和个人相助都能起作用的场合。
 
@@ -3862,7 +3862,7 @@
 
 ### 1359
 
-概念与条件　[`theFormationHegelCallsPoebel`](../../PhilosophyLean/HegelSpiritRight.lean#L5062)
+概念与条件　[`theFormationHegelCallsPoebel`](../../PhilosophyLean/HegelSpiritRight.lean#L5084)
 
 依第 244 节，大批人跌到社会中形成的必要生活水准以下，并随之失去权利感、正直感和靠自己劳动维生的荣誉感，这样就产生了黑格尔所谓的 Pöbel。若这一形成又使财富更容易聚集在少数人手里，便有原文相连的两项后果。
 
@@ -3882,7 +3882,7 @@
 
 ### 1360
 
-推论　[`provisionWithoutWork`](../../PhilosophyLean/HegelSpiritRight.lean#L1072)
+推论　[`provisionWithoutWork`](../../PhilosophyLean/HegelSpiritRight.lean#L1094)
 
 依黑格尔在第 245 节的判断，由较富阶层直接负担或以公共财产直接供养，若足以维持原有生活，生计便有保障却未经劳动中介。这就同时有了生计保障和同这里所说的自立原则、感受的冲突。
 
@@ -3902,7 +3902,7 @@
 
 ### 1361
 
-推论　[`excess_grows`](../../PhilosophyLean/HegelSpiritRight.lean#L5074) · [C19](../../READINGS.md#c19)
+推论　[`excess_grows`](../../PhilosophyLean/HegelSpiritRight.lean#L5096) · [C19](../../READINGS.md#c19)
 
 若起初产出不少于需求，则加入新产出和新吸收量后，余量增大恰好当吸收增量小于产出增量。
 
@@ -3922,7 +3922,7 @@
 
 ### 1362
 
-推论　[`provisionAndItsConsequences`](../../PhilosophyLean/HegelSpiritRight.lean#L5083) · [C20](../../READINGS.md#c20)
+推论　[`provisionAndItsConsequences`](../../PhilosophyLean/HegelSpiritRight.lean#L5105) · [C20](../../READINGS.md#c20)
 
 按第 245 节的两种设想，足额直接供养能保障生计，生计未经劳动中介就同自立与荣誉的感受相冲突。靠提供工作来维持生计会使产量增加，在这里所说的情形下增产又会加重困难。于是，凡属这两种办法的，就有直接供养保住生计而有上述冲突，或由工作增产而加重困难。
 
@@ -3942,7 +3942,7 @@
 
 ### 1363
 
-概念与条件　[`thePeoplesAmongWhomConsumersAreSought`](../../PhilosophyLean/HegelSpiritRight.lean#L5100) · [C21](../../READINGS.md#c21)
+概念与条件　[`thePeoplesAmongWhomConsumersAreSought`](../../PhilosophyLean/HegelSpiritRight.lean#L5122) · [C21](../../READINGS.md#c21)
 
 就这一市民社会而言，它到别的民族中去寻找消费者，所往之处或在本地过剩的某种资料上较为缺乏，或在工艺上总体较为落后。等价地说，或有一个所往的民族和一种这里过剩而那里较少的资料，或有所往的民族在工艺上较为落后。
 
@@ -3962,7 +3962,7 @@
 
 ### 1364
 
-概念与条件　[`theSearchForConsumersAbroad`](../../PhilosophyLean/HegelSpiritRight.lean#L5118)
+概念与条件　[`theSearchForConsumersAbroad`](../../PhilosophyLean/HegelSpiritRight.lean#L5140)
 
 若向外给过剩产品找消费者也就是借贸易寻找生活资料，那么确实在别的民族那里为这类产品寻找消费者时，两项目的都指向所联系的民族。
 
@@ -3982,7 +3982,7 @@
 
 ### 1365
 
-概念与条件　[`colonizationAsDescribedInTheText`](../../PhilosophyLean/HegelSpiritRight.lean#L5135)
+概念与条件　[`colonizationAsDescribedInTheText`](../../PhilosophyLean/HegelSpiritRight.lean#L5157)
 
 依第 248 节的描述，发生殖民时便有一处土地，本社会的一部分人口在那里回到家庭原则，本社会也由此有了新的需求和活动场所。
 
@@ -4002,7 +4002,7 @@
 
 ### 1366
 
-推论　[`theCommonEndWithinABranch`](../../PhilosophyLean/HegelSpiritRight.lean#L5150)
+推论　[`theCommonEndWithinABranch`](../../PhilosophyLean/HegelSpiritRight.lean#L5172)
 
 若同业团体的成员把团体的共同目的作为自己的目的，而这个目的的范围就在本行业，那么团体一有这样的目的，其成员就有一项在本行业中追求的共同目的。
 
@@ -4022,7 +4022,7 @@
 
 ### 1367
 
-概念与条件　[`theConditionsOfAdmission`](../../PhilosophyLean/HegelSpiritRight.lean#L5164)
+概念与条件　[`theConditionsOfAdmission`](../../PhilosophyLean/HegelSpiritRight.lean#L5186)
 
 若团体依第 252 节所说的权利接收会员须按技能和正直这两项客观条件，并须遵守由整体联系决定的人数，那么有这样的接收时，团体遵守人数规定，且有被接收者同时具备这两项条件。
 
@@ -4042,7 +4042,7 @@
 
 ### 1368
 
-推论　[`aSecondFamilyAndRecognition`](../../PhilosophyLean/HegelSpiritRight.lean#L1087)
+推论　[`aSecondFamilyAndRecognition`](../../PhilosophyLean/HegelSpiritRight.lean#L1109)
 
 若同业团体的成员在遭遇偶然情形时有照顾，本领和正常谋生也得到承认，而这种承认使另行显示成就成为多余，那么成员既有照顾，也无须另拿外在标志来显示身份。
 
@@ -4062,7 +4062,7 @@
 
 ### 1369
 
-概念与条件　[`exercisingSkillForACommonEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L5177)
+概念与条件　[`exercisingSkillForACommonEnd`](../../PhilosophyLean/HegelSpiritRight.lean#L5199)
 
 按第 254、255 节的论述，成员在团体中运用技能时，就在这同一团体中得到承认和保障，有意识地为共同目的工作，其特殊福利也作为权利得到实现。
 
@@ -4082,7 +4082,7 @@
 
 ### 1370
 
-概念与条件　[`theStateAsResultAndGround`](../../PhilosophyLean/HegelSpiritRight.lean#L5192)
+概念与条件　[`theStateAsResultAndGround`](../../PhilosophyLean/HegelSpiritRight.lean#L5214)
 
 若在这里的概念展开中作为结果出现的国家显示为根据，而家庭在这个国家中发展成市民社会就以这一根据为前提，那么有这种发展时，前面作为结果出现的国家就是作为根据显明并在发展中被预设的国家。
 
@@ -4102,7 +4102,7 @@
 
 ### 1371
 
-概念与条件　[`customAndTheActivityOfIndividuals`](../../PhilosophyLean/HegelSpiritRight.lean#L5241)
+概念与条件　[`customAndTheActivityOfIndividuals`](../../PhilosophyLean/HegelSpiritRight.lean#L5263)
 
 按第 257 节对国家的规定，国家在习俗中有直接存在，在成员自觉的知识和活动中有中介的存在，成员又以其心志在国家中有实体性的自由。若有这样的成员，这些规定所说的就是同一国家。
 
@@ -4122,7 +4122,7 @@
 
 ### 1372
 
-推论　[`theInferenceAboutOptionalMembership`](../../PhilosophyLean/HegelSpiritRight.lean#L5255)
+推论　[`theInferenceAboutOptionalMembership`](../../PhilosophyLean/HegelSpiritRight.lean#L5277)
 
 按黑格尔在附释中批评的国家观，若把国家的规定归结为对财产和个人自由的保护，个人本身的利益便成了最后目的。若以这种利益为最后目的又使加入国家成为随意之事，前面的规定就带来这一后果。
 
@@ -4142,7 +4142,7 @@
 
 ### 1373
 
-推论　[`hegelOnTheGeneralWillInRousseau`](../../PhilosophyLean/HegelSpiritRight.lean#L5267)
+推论　[`hegelOnTheGeneralWillInRousseau`](../../PhilosophyLean/HegelSpiritRight.lean#L5289)
 
 按黑格尔在这里对卢梭的解读，若以意志为原则又把普遍意志理解成个别意志中的共同之处便使联合成为契约，而契约以同意为根据，那么这样理解的联合便具有契约形式且有赖于同意。
 
@@ -4162,7 +4162,7 @@
 
 ### 1374
 
-概念与条件　[`theDevelopmentOfParticularInterests`](../../PhilosophyLean/HegelSpiritRight.lean#L5212)
+概念与条件　[`theDevelopmentOfParticularInterests`](../../PhilosophyLean/HegelSpiritRight.lean#L5234)
 
 按第 260 节，在具体自由实现的国家中，有成员便有同一个人，特殊利益得到发展、权利得到承认，也自觉地为普遍目的行动。
 
@@ -4174,7 +4174,7 @@
 
 ### 1375
 
-概念与条件　[`theParticularInTheActualityOfTheUniversal`](../../PhilosophyLean/HegelSpiritRight.lean#L5228)
+概念与条件　[`theParticularInTheActualityOfTheUniversal`](../../PhilosophyLean/HegelSpiritRight.lean#L5250)
 
 若普遍者得以实行至少须有人带着特殊利益、知识和意愿参与，而在参与者中有前两项的都没有相应意愿，那么这里所说的实行便没有发生。
 
@@ -4194,7 +4194,7 @@
 
 ### 1376
 
-概念与条件　[`theSameRelationOfDutyAndRight`](../../PhilosophyLean/HegelSpiritRight.lean#L1100)
+概念与条件　[`theSameRelationOfDutyAndRight`](../../PhilosophyLean/HegelSpiritRight.lean#L1122)
 
 若个人对国家负有义务时在这一关系中同时有权利，那么只要在某项关系中负有义务，就有义务的内容和权利的内容，都属于这一关系中的这个人。
 
@@ -4214,7 +4214,7 @@
 
 ### 1377
 
-推论　[`theRestrictionOnTheSentenceAboutSlaves`](../../PhilosophyLean/HegelSpiritRight.lean#L5281)
+推论　[`theRestrictionOnTheSentenceAboutSlaves`](../../PhilosophyLean/HegelSpiritRight.lean#L5303)
 
 依这段论证，若照黑格尔这里的说法，奴隶没有权利，而有本段所说的义务就须有权利，那么就没有一项本段范围内的义务可归给奴隶。
 
@@ -4234,7 +4234,7 @@
 
 ### 1378
 
-概念与条件　[`differentContentsWithinOneRelation`](../../PhilosophyLean/HegelSpiritRight.lean#L5293)
+概念与条件　[`differentContentsWithinOneRelation`](../../PhilosophyLean/HegelSpiritRight.lean#L5315)
 
 在同一关系中，若有一项义务的内容并非这名当事人的权利内容，而他在此关系中又确有权利，那么便有内容相异的义务和权利。
 
@@ -4246,7 +4246,7 @@
 
 ### 1379
 
-概念与条件　[`theCitizenInTheFulfilmentOfDuty`](../../PhilosophyLean/HegelSpiritRight.lean#L5305)
+概念与条件　[`theCitizenInTheFulfilmentOfDuty`](../../PhilosophyLean/HegelSpiritRight.lean#L5327)
 
 若依第 261 节附释，个人在履行对国家的义务时也作为公民得到保护、意识到自己的成员资格，而国家又靠这样的活动维持，那么有这样的履行时，得到保护并有这种自觉的个人也参与维持这个国家。
 
@@ -4266,7 +4266,7 @@
 
 ### 1380
 
-推论　[`institutionsAndPoliticalConfidence`](../../PhilosophyLean/HegelSpiritRight.lean#L5319)
+推论　[`institutionsAndPoliticalConfidence`](../../PhilosophyLean/HegelSpiritRight.lean#L5341)
 
 依第 265 节，若前文所述制度使特殊自由合理地实现，由此成为个人信任国家的基础和公共自由的支柱，那么有这样的制度时，特殊自由的实现、信任的基础和公共自由的支柱就在同一些制度中。
 
@@ -4286,7 +4286,7 @@
 
 ### 1381
 
-推论　[`patriotismInOrdinaryLife`](../../PhilosophyLean/HegelSpiritRight.lean#L5334)
+推论　[`patriotismInOrdinaryLife`](../../PhilosophyLean/HegelSpiritRight.lean#L5356)
 
 若政治心志以制度为根据，表现为日常关系中习以为常的信任，这种日常心志又使人愿意在非常时刻尽力，那么具备这种政治心志就有上述制度根据和非常时刻尽力的意愿。
 
@@ -4306,7 +4306,7 @@
 
 ### 1382
 
-概念与条件　[`theStatesKnowledgeOfCircumstances`](../../PhilosophyLean/HegelSpiritRight.lean#L5352)
+概念与条件　[`theStatesKnowledgeOfCircumstances`](../../PhilosophyLean/HegelSpiritRight.lean#L5374)
 
 依第 270 节，国家按照知晓的目的、原则和法律行动。又因涉及现实情形时要有对这些情形的确定认识，所以对同一行动，既有前述目的和法律的根据，也有对它所涉及的每项情形的了解。
 
@@ -4328,7 +4328,7 @@
 
 ### 1383
 
-概念与条件　[`lawsAndDutiesInReligiousConsciousness`](../../PhilosophyLean/HegelSpiritRight.lean#L5365)
+概念与条件　[`lawsAndDutiesInReligiousConsciousness`](../../PhilosophyLean/HegelSpiritRight.lean#L5387)
 
 就黑格尔此处描述的宗教关系说，法律和义务都联系到绝对根据，在这样的关系中对意识才有最高的确证和约束力。依此，法律或义务在这种意识中便有这两项规定。
 
@@ -4348,7 +4348,7 @@
 
 ### 1388
 
-概念与条件　[`belongingToACommunityAndInnerBelief`](../../PhilosophyLean/HegelSpiritRight.lean#L5428)
+概念与条件　[`belongingToACommunityAndInnerBelief`](../../PhilosophyLean/HegelSpiritRight.lean#L5450)
 
 若履行黑格尔这里所说的要求意味着归属某个教会团体，国家又不能过问所信内容中属于内在表象的方面，那么满足这一要求的国家成员有所属的团体，国家对他所信的内在内容仍受上述限制。
 
@@ -4368,7 +4368,7 @@
 
 ### 1386
 
-推论　[`theCommunitysPropertyAndItsOutwardActs`](../../PhilosophyLean/HegelSpiritRight.lean#L5402)
+推论　[`theCommunitysPropertyAndItsOutwardActs`](../../PhilosophyLean/HegelSpiritRight.lean#L5424)
 
 若教会团体因占有财产、从事礼拜活动、有人为团体服务而进入世俗关系，这些关系又属国家法律所及，那么具备这些情形的团体就在这些方面进入世俗关系、受国家法律管辖。
 
@@ -4388,7 +4388,7 @@
 
 ### 1384
 
-概念与条件　[`substitutionForDirectService`](../../PhilosophyLean/HegelSpiritRight.lean#L5376)
+概念与条件　[`substitutionForDirectService`](../../PhilosophyLean/HegelSpiritRight.lean#L5398)
 
 若为某项直接义务而作的一项认可的替代给付算作间接履行，那么确有为这项义务而作的替代给付时，就有该义务的间接履行。
 
@@ -4408,7 +4408,7 @@
 
 ### 1385
 
-概念与条件　[`civilRightsAndTheSenseOfBeingALegalPerson`](../../PhilosophyLean/HegelSpiritRight.lean#L5389)
+概念与条件　[`civilRightsAndTheSenseOfBeingALegalPerson`](../../PhilosophyLean/HegelSpiritRight.lean#L5411)
 
 按黑格尔在论犹太人市民权利的脚注中所作的推论，若已给予的权利使人自觉作为法权人格在市民社会中有效，而这种自觉又带来思想方式和心志上的调和，那么给予权利就经由这种自觉而达到他所期待的调和。
 
@@ -4430,7 +4430,7 @@
 
 ### 1387
 
-推论　[`teachingAsAnExpression`](../../PhilosophyLean/HegelSpiritRight.lean#L5415)
+推论　[`teachingAsAnExpression`](../../PhilosophyLean/HegelSpiritRight.lean#L5437)
 
 若教义作为教导就是一种表达，且教会在表达涉及伦理和理性的客观原则时便进入国家的领域，那么涉及这些原则的教导就是既有表达又进入这一领域。
 
@@ -4450,7 +4450,7 @@
 
 ### 1389
 
-推论　[`theDivisionWithinTheEcclesiasticalSphere`](../../PhilosophyLean/HegelSpiritRight.lean#L5441)
+推论　[`theDivisionWithinTheEcclesiasticalSphere`](../../PhilosophyLean/HegelSpiritRight.lean#L5463)
 
 若国家要成为自知的伦理现实，须区别于权威和信仰的形式，而这种区别又只有教会方面自身发生分立才显出，那么依黑格尔这两项判断，成为这里所说的国家就以这种分立为必要条件。
 
@@ -4470,7 +4470,7 @@
 
 ### 1390
 
-概念与条件　[`theOtherMomentsWithinAPower`](../../PhilosophyLean/HegelSpiritRight.lean#L5459)
+概念与条件　[`theOtherMomentsWithinAPower`](../../PhilosophyLean/HegelSpiritRight.lean#L5481)
 
 就第 272 节所说的合理宪制中的权力而言，若每项权力都含有其余环节在其中活动，那么只要有别于这项权力所特有的环节，就有这样的环节在该权力内部起作用。
 
@@ -4490,7 +4490,7 @@
 
 ### 1391
 
-推论　[`absoluteIndependenceOfThePowers`](../../PhilosophyLean/HegelSpiritRight.lean#L5496)
+推论　[`absoluteIndependenceOfThePowers`](../../PhilosophyLean/HegelSpiritRight.lean#L5518)
 
 依第 272 节附释所列后果，各项权力彼此绝对独立便会有国家破碎或一种权力使另一种从属于自己的斗争。在国家仍维持存在的条件下，就剩下后一个后果。
 
@@ -4510,7 +4510,7 @@
 
 ### 1392
 
-推论　[`constitutionalChangeInAnExistingState`](../../PhilosophyLean/HegelSpiritRight.lean#L5509)
+推论　[`constitutionalChangeInAnExistingState`](../../PhilosophyLean/HegelSpiritRight.lean#L5531)
 
 若对已有宪制的民族说制定宪制指的是变更现有宪制，而这种变更须循合宪途径，那么在此前提下所谓制定就是变更，也须合于宪制。
 
@@ -4530,7 +4530,7 @@
 
 ### 1393
 
-概念与条件　[`theThreeMomentsOfPrincelyPower`](../../PhilosophyLean/HegelSpiritRight.lean#L1113)
+概念与条件　[`theThreeMomentsOfPrincelyPower`](../../PhilosophyLean/HegelSpiritRight.lean#L1135)
 
 依第 273、275 节，若有此处所说的君权，那么同一君权中有宪制和法律的普遍性，有把特殊关联于普遍的商议，也有最后决定。
 
@@ -4550,7 +4550,7 @@
 
 ### 1394
 
-概念与条件　[`publicBusinessAndTheOfficeHolder`](../../PhilosophyLean/HegelSpiritRight.lean#L5523)
+概念与条件　[`publicBusinessAndTheOfficeHolder`](../../PhilosophyLean/HegelSpiritRight.lean#L5545)
 
 若办理国家职务的个人凭其普遍、客观的素质与职务相联系，国家职务又不能成为私有财产，那么确有人办这项公务时，就有以这种素质同职务相联而不私人占有职务的承办者。
 
@@ -4570,7 +4570,7 @@
 
 ### 1395
 
-概念与条件　[`public_functions`](../../PhilosophyLean/HegelSpiritRight.lean#L5541)
+概念与条件　[`public_functions`](../../PhilosophyLean/HegelSpiritRight.lean#L5563)
 
 按 §278 的两项限定，国家职能逐项都不独立自存，也都不以个人的特殊意志为最后根据，等价于对全部职能分别作出这两项限定。
 
@@ -4582,7 +4582,7 @@
 
 ### 1396
 
-推论　[`decisive_subject`](../../PhilosophyLean/HegelSpiritRight.lean#L5557)
+推论　[`decisive_subject`](../../PhilosophyLean/HegelSpiritRight.lean#L5579)
 
 若有最后决定这一环节，凡起最后决定作用的环节都具有人格形式，而具有人格形式的环节都体现于一个人，那么便有一个人体现了具有人格形式的最后决定环节。
 
@@ -4594,7 +4594,7 @@
 
 ### 1397
 
-推论　[`birth`](../../PhilosophyLean/HegelSpiritRight.lean#L5571)
+推论　[`birth`](../../PhilosophyLean/HegelSpiritRight.lean#L5593)
 
 就国家意志最后的自我而言，若君主是直接的个体，这一直接性带有自然的规定，这里的自然规定又落实为出生，那么君主因出生而被指定。
 
@@ -4606,7 +4606,7 @@
 
 ### 1398
 
-推论　[`vacancy`](../../PhilosophyLean/HegelSpiritRight.lean#L5585)
+推论　[`vacancy`](../../PhilosophyLean/HegelSpiritRight.lean#L5607)
 
 若每逢王位空缺，继承次序都已确定，且这种确定能使各派免于争夺空缺的王位，则没有一次空缺伴有派系争位。
 
@@ -4618,7 +4618,7 @@
 
 ### 1399
 
-推论　[`different_consequences`](../../PhilosophyLean/HegelSpiritRight.lean#L5600)
+推论　[`different_consequences`](../../PhilosophyLean/HegelSpiritRight.lean#L5622)
 
 把可从人民福祉经某个可用中项引出的判断称为这里的结论。若世袭可以这样推出，又有可用的中项引出不同的判断，世袭便是可得的结论之一，结论并不唯一。
 
@@ -4638,7 +4638,7 @@
 
 ### 1400
 
-推论　[`right_of_pardon`](../../PhilosophyLean/HegelSpiritRight.lean#L5615)
+推论　[`right_of_pardon`](../../PhilosophyLean/HegelSpiritRight.lean#L5637)
 
 设主权者能实现黑格尔所说使已发生之事归于未发生的精神力量，由此有赦免权，而且这种实现能力专属于主权者。于是主权者有赦免权，非主权者没有上述实现能力。
 
@@ -4658,7 +4658,7 @@
 
 ### 1401
 
-推论　[`advice`](../../PhilosophyLean/HegelSpiritRight.lean#L5631)
+推论　[`advice`](../../PhilosophyLean/HegelSpiritRight.lean#L5653)
 
 设呈请裁断某一事务的商议者都要提出该事的客观根据，提出根据者须就此负责。凡经呈请的事务，都有一位商议者既呈请此事，又提出根据并为此负责。
 
@@ -4670,7 +4670,7 @@
 
 ### 1402
 
-推论　[`final_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L5646)
+推论　[`final_capacity`](../../PhilosophyLean/HegelSpiritRight.lean#L5668)
 
 若就政府行为负此责任的只有商议职分，而作最后决断这一职分有别于商议职分，那么最后决断这一职分不负此责，凡负此责的职分都与之有别。
 
@@ -4690,7 +4690,7 @@
 
 ### 1403
 
-推论　[`preservationByFulfillingOnesOwnFunction`](../../PhilosophyLean/HegelSpiritRight.lean#L5472)
+推论　[`preservationByFulfillingOnesOwnFunction`](../../PhilosophyLean/HegelSpiritRight.lean#L5494)
 
 依第 286 节，在有机关系中每一成员尽自己的职分就维持其他成员。于是其中不同的两项各尽其职时便彼此维持。
 
@@ -4710,7 +4710,7 @@
 
 ### 1443
 
-推论　[`carryingOutWhatHasBeenDecided`](../../PhilosophyLean/HegelSpiritRight.lean#L1129)
+推论　[`carryingOutWhatHasBeenDecided`](../../PhilosophyLean/HegelSpiritRight.lean#L1151)
 
 若执行决定和维持现有法律、制度都属于第 287 节所说的归摄工作，而这类工作属于行政权，那么这两种活动中任一种都在行政权的职分内。
 
@@ -4730,7 +4730,7 @@
 
 ### 1415
 
-概念与条件　[`fillingOfficesOfLocalBodies`](../../PhilosophyLean/HegelSpiritRight.lean#L6543)
+概念与条件　[`fillingOfficesOfLocalBodies`](../../PhilosophyLean/HegelSpiritRight.lean#L6565)
 
 依第 288 节所说的一般安排，照管某一团体切身利益这一面有当事人的选举，从属于国家较高利益这一面有上级确认。兼具这两项的职务在配备时便有选举和上级确认共同参与。
 
@@ -4750,7 +4750,7 @@
 
 ### 1404
 
-概念与条件　[`divisionOfAdministrativeWork`](../../PhilosophyLean/HegelSpiritRight.lean#L5483)
+概念与条件　[`divisionOfAdministrativeWork`](../../PhilosophyLean/HegelSpiritRight.lean#L5505)
 
 若政府分工后的各部门分别有机关办理其事，各机关的活动又须在基层和最高行政权两处汇入具体的总览，那么每一部门都有办理机关，其活动同时进入两处总览。
 
@@ -4770,7 +4770,7 @@
 
 ### 1405
 
-概念与条件　[`theProofOfCapacityForOffice`](../../PhilosophyLean/HegelSpiritRight.lean#L6266)
+概念与条件　[`theProofOfCapacityForOffice`](../../PhilosophyLean/HegelSpiritRight.lean#L6288)
 
 若证明能胜任某项公务便有担任的可能，任命又要求有这一证明，那么这一职位有人获任时，便有同一个人得到任命、已证明能胜任并具备担任的资格。
 
@@ -4790,7 +4790,7 @@
 
 ### 1416
 
-推论　[`appointmentAmongSeveralCapablePeople`](../../PhilosophyLean/HegelSpiritRight.lean#L6581)
+推论　[`appointmentAmongSeveralCapablePeople`](../../PhilosophyLean/HegelSpiritRight.lean#L6603)
 
 就同一时间只任命一人的这一个职位说，若有几个人能够胜任，且已经作出任命，便有能胜任而没有被任到这一职位上的人。
 
@@ -4810,7 +4810,7 @@
 
 ### 1406
 
-概念与条件　[`theDutiesAndRightsOfOffice`](../../PhilosophyLean/HegelSpiritRight.lean#L6280)
+概念与条件　[`theDutiesAndRightsOfOffice`](../../PhilosophyLean/HegelSpiritRight.lean#L6302)
 
 依第 293、294 节，对处在有效任职关系中的人，有一项公务，其办理是义务，所任之事也是权利，并且在这种关系中有生活的保障。
 
@@ -4830,7 +4830,7 @@
 
 ### 1407
 
-推论　[`failureToPerformAPublicDuty`](../../PhilosophyLean/HegelSpiritRight.lean#L6294)
+推论　[`failureToPerformAPublicDuty`](../../PhilosophyLean/HegelSpiritRight.lean#L6316)
 
 若不履行公务和积极违反公务都属违背职务的行为，这种行为又侵害公务的普遍内容本身，那么这两种情况中任一种都涉及这一侵害。
 
@@ -4850,7 +4850,7 @@
 
 ### 1417
 
-推论　[`supplementingSupervisionFromAbove`](../../PhilosophyLean/HegelSpiritRight.lean#L6556)
+推论　[`supplementingSupervisionFromAbove`](../../PhilosophyLean/HegelSpiritRight.lean#L6578)
 
 对地方权利能补充监督的那部分个别行为，若上级监督所不及的行为在市镇和同业团体权利所及的范围内，而这些权利可以牵制任意用权，那么上级监督所不及的这些行为仍有这种牵制。
 
@@ -4870,7 +4870,7 @@
 
 ### 1418
 
-概念与条件　[`theFormationOfOfficialConduct`](../../PhilosophyLean/HegelSpiritRight.lean#L6568)
+概念与条件　[`theFormationOfOfficialConduct`](../../PhilosophyLean/HegelSpiritRight.lean#L6590)
 
 依第 296 节，官员在大国从事广泛的公共事务会养成办理公共事务的习惯。若他又属于第 297 节所说的中间等级，所列制度也起作用，那么对他而言，既有这种习惯，其所属等级的孤立化也受到限制。
 
@@ -4890,7 +4890,7 @@
 
 ### 1419
 
-推论　[`theConstitutionPresupposedByLegislation`](../../PhilosophyLean/HegelSpiritRight.lean#L1141)
+推论　[`theConstitutionPresupposedByLegislation`](../../PhilosophyLean/HegelSpiritRight.lean#L1163)
 
 若立法权所从属的宪制为立法权所预设，且随法律的发展而发展，预设的宪制就此而言又在直接规定之外，那么在这一点上立法权不能直接规定宪制，宪制仍随法律发展。
 
@@ -4910,7 +4910,7 @@
 
 ### 1420
 
-概念与条件　[`reducingPublicContributionsToMoney`](../../PhilosophyLean/HegelSpiritRight.lean#L6595)
+概念与条件　[`reducingPublicContributionsToMoney`](../../PhilosophyLean/HegelSpiritRight.lean#L6617)
 
 若要同时做到公正地规定给付、让具体劳动经由个人选择的中介，就须以货币表示给付，那么不取这种价值形式时，依这段论述便不能兼得这两项要求。
 
@@ -4930,7 +4930,7 @@
 
 ### 1421
 
-推论　[`theEstatesAsAMediatingOrgan`](../../PhilosophyLean/HegelSpiritRight.lean#L6606)
+推论　[`theEstatesAsAMediatingOrgan`](../../PhilosophyLean/HegelSpiritRight.lean#L6628)
 
 若等级这一环节经由中介职能而成为立法的有机组成，而执行这项职能既须关切国家和政府事务，又须关切各特殊领域和个人的利益，那么等级作为立法机关中的这一环节便有两方面的要求。
 
@@ -4950,7 +4950,7 @@
 
 ### 1309
 
-推论　[`thePoliticalQualificationOfPrimogeniture`](../../PhilosophyLean/HegelSpiritRight.lean#L4217)
+推论　[`thePoliticalQualificationOfPrimogeniture`](../../PhilosophyLean/HegelSpiritRight.lean#L4239)
 
 若土地等级中负有第 306 节所说政治职分的成员，其世袭地产受长子继承制约束，因而不能全部自由处分，那么有这种地产的成员便有同一地产既受长子继承制约束，又不能全部自由处分。
 
@@ -4970,7 +4970,7 @@
 
 ### 1422
 
-概念与条件　[`theLandedEstateAndItsPoliticalFunction`](../../PhilosophyLean/HegelSpiritRight.lean#L6626)
+概念与条件　[`theLandedEstateAndItsPoliticalFunction`](../../PhilosophyLean/HegelSpiritRight.lean#L6648)
 
 依此处所说，土地等级中担负这一职分的成员，其世袭地产不可出让，又因出生而承担这一职分，居于中介的位置。这几项落实在等级中的同一部分人。
 
@@ -4990,7 +4990,7 @@
 
 ### 1423
 
-概念与条件　[`deputationThroughExistingAssociations`](../../PhilosophyLean/HegelSpiritRight.lean#L6639)
+概念与条件　[`deputationThroughExistingAssociations`](../../PhilosophyLean/HegelSpiritRight.lean#L6661)
 
 若市民社会中已有的团体因派出代表而获得政治联系，那么从这些团体派出代表时，便有同一个已有团体既派出自己的代表也取得这种政治联系。
 
@@ -5010,7 +5010,7 @@
 
 ### 1425
 
-推论　[`deliberationAndInstructions`](../../PhilosophyLean/HegelSpiritRight.lean#L6665)
+推论　[`deliberationAndInstructions`](../../PhilosophyLean/HegelSpiritRight.lean#L6687)
 
 若代表受派参与共同商议，这一职分又排除了只替人转达指令，那么有代表参加的会议就有应当商议而不能只照传指令行事的成员。
 
@@ -5022,7 +5022,7 @@
 
 ### 1426
 
-推论　[`theInterestRepresentedInDeliberation`](../../PhilosophyLean/HegelSpiritRight.lean#L6679)
+推论　[`theInterestRepresentedInDeliberation`](../../PhilosophyLean/HegelSpiritRight.lean#L6701)
 
 若从行业派出的代表使本行业的利益在场，又受托商议公共事务，那么行业派出代表时，该行业的利益就体现在一名负有这种公共职责的人身上。
 
@@ -5042,7 +5042,7 @@
 
 ### 1408
 
-推论　[`deputy`](../../PhilosophyLean/HegelSpiritRight.lean#L6304)
+推论　[`deputy`](../../PhilosophyLean/HegelSpiritRight.lean#L6326)
 
 若每个部门都派出代表，凡获派者都熟悉本部门的需要，也都负有商议公共利益的职责，那么各部门都派出了兼具这份见识和职责的代表。
 
@@ -5062,7 +5062,7 @@
 
 ### 1427
 
-概念与条件　[`experienceOfActualAdministration`](../../PhilosophyLean/HegelSpiritRight.lean#L6691)
+概念与条件　[`experienceOfActualAdministration`](../../PhilosophyLean/HegelSpiritRight.lean#L6713)
 
 若在实际办理事务中获得的素质，包括对制度的了解，在任职中也经受了检验，而这正可作为适任的保证，那么有这种履历和表现者既了解制度，也有适任的根据。
 
@@ -5082,7 +5082,7 @@
 
 ### 1424
 
-概念与条件　[`representationOfABranch`](../../PhilosophyLean/HegelSpiritRight.lean#L6652)
+概念与条件　[`representationOfABranch`](../../PhilosophyLean/HegelSpiritRight.lean#L6674)
 
 依第 311 节附释所谓有机的代表关系，一个行业有这样的代表，就有属于这个行业、知道其需要而使其利益在自己身上现实在场的代表。
 
@@ -5102,7 +5102,7 @@
 
 ### 1428
 
-概念与条件　[`abstentionInALargeElectorate`](../../PhilosophyLean/HegelSpiritRight.lean#L6704)
+概念与条件　[`abstentionInALargeElectorate`](../../PhilosophyLean/HegelSpiritRight.lean#L6726)
 
 按第 311 节附释末句的推论，若一票影响微小使人漠视投票，这又造成大批选民不到场，以致选举落到少数人手里，那么由一票影响微小就会经弃投而有这一结果。
 
@@ -5122,7 +5122,7 @@
 
 ### 1429
 
-概念与条件　[`theMediatingMomentAndTheTwoChambers`](../../PhilosophyLean/HegelSpiritRight.lean#L6717)
+概念与条件　[`theMediatingMomentAndTheTwoChambers`](../../PhilosophyLean/HegelSpiritRight.lean#L6739)
 
 就第 312 节已有两个方面的等级会议说，若特有的中介职能要求有关环节单独存在，由此分为两院，经过多层商议又给决定的成熟以更大保障，那么这一职能便经由两院的分立带来这种保障。
 
@@ -5144,7 +5144,7 @@
 
 ### 1432
 
-推论　[`theConditionsOfTheMediatingFunction`](../../PhilosophyLean/HegelSpiritRight.lean#L6756)
+推论　[`theConditionsOfTheMediatingFunction`](../../PhilosophyLean/HegelSpiritRight.lean#L6778)
 
 依第 313 节所限的情形，若分为两院后中介环节也站到第二部分一边，使这一方的意见显得较少偏私，而这种观感又增加意见的分量，那么在这种情形下这项意见就显得更公允也更有分量。
 
@@ -5164,7 +5164,7 @@
 
 ### 1430
 
-概念与条件　[`publicKnowledgeOfTheProceedings`](../../PhilosophyLean/HegelSpiritRight.lean#L6730)
+概念与条件　[`publicKnowledgeOfTheProceedings`](../../PhilosophyLean/HegelSpiritRight.lean#L6752)
 
 按黑格尔的说法，在议事公开、等级参与知悉、商议和决定公共事务时，公开扩大了人们知悉政务的范围，这样的参与则使形式自由的环节取得应有地位。
 
@@ -5176,7 +5176,7 @@
 
 ### 1431
 
-推论　[`learningToJudgePublicAffairs`](../../PhilosophyLean/HegelSpiritRight.lean#L6742)
+推论　[`learningToJudgePublicAffairs`](../../PhilosophyLean/HegelSpiritRight.lean#L6764)
 
 若会议公开给公众的了解机会使舆论得以认识国家和政务，也使公众知道官员在做的事，而这种对政务的认识又带来作合理判断的能力，那么便有这项能力和对官员工作的了解。
 
@@ -5196,7 +5196,7 @@
 
 ### 1433
 
-概念与条件　[`publicOpinionAndItsModesOfExpression`](../../PhilosophyLean/HegelSpiritRight.lean#L6770)
+概念与条件　[`publicOpinionAndItsModesOfExpression`](../../PhilosophyLean/HegelSpiritRight.lean#L6792)
 
 若舆论在自身中有实体性根据，也有偶然的表达，而就其根据值得尊重、就其表达值得蔑视，那么第 318 节的两种评价便分别落在同一舆论的这两个方面。
 
@@ -5218,7 +5218,7 @@
 
 ### 1409
 
-推论　[`spark`](../../PhilosophyLean/HegelSpiritRight.lean#L6314)
+推论　[`spark`](../../PhilosophyLean/HegelSpiritRight.lean#L6336)
 
 就同一火星说，若落在火药堆上和落在坚实地上所生的危险有别，就没有一种危险程度适用于所有落处。
 
@@ -5238,7 +5238,7 @@
 
 ### 1434
 
-推论　[`indirectSecurityOfPublicCommunication`](../../PhilosophyLean/HegelSpiritRight.lean#L6783)
+推论　[`indirectSecurityOfPublicCommunication`](../../PhilosophyLean/HegelSpiritRight.lean#L6805)
 
 若按第 319 节的论述，宪制合理、政府稳固且有见识的议论能在公开会议上表达，这些条件能使公开言说无害，而无害性是公开交流自由的间接保障，那么就有这样一种保障。
 
@@ -5258,7 +5258,7 @@
 
 ### 1435
 
-推论　[`princely_power`](../../PhilosophyLean/HegelSpiritRight.lean#L6794)
+推论　[`princely_power`](../../PhilosophyLean/HegelSpiritRight.lean#L6816)
 
 若有与实体性意志同一的主体性环节，这种主体性具有人格形式，而人格形式又体现于具体的人，则有人体现这种同实体性意志合一的主体性。
 
@@ -5278,7 +5278,7 @@
 
 ### 1410
 
-推论　[`sacrifice`](../../PhilosophyLean/HegelSpiritRight.lean#L6320)
+推论　[`sacrifice`](../../PhilosophyLean/HegelSpiritRight.lean#L6342)
 
 若实际牺牲掉的东西就没有保住，而本要保全的生命或财产中确有一项被牺牲，便没有把原要保全的每一项都保住。
 
@@ -5298,7 +5298,7 @@
 
 ### 1436
 
-概念与条件　[`treaty`](../../PhilosophyLean/HegelSpiritRight.lean#L1152)
+概念与条件　[`treaty`](../../PhilosophyLean/HegelSpiritRight.lean#L1174)
 
 设「条约应当遵守」在一切场合都成立，国家之间先前的关系符合条约，后来不再符合。那么这项原则先前有效，后来关系不再符合条约时也仍有效。
 
@@ -5318,7 +5318,7 @@
 
 ### 1411
 
-推论　[`means_of_decision`](../../PhilosophyLean/HegelSpiritRight.lean#L6328)
+推论　[`means_of_decision`](../../PhilosophyLean/HegelSpiritRight.lean#L6350)
 
 设仲裁须得同意，而有关国家没有同意仲裁。再设在各可能结局中，若未达协议而争执得以裁决，就只能诉诸战争。若确有未达协议而得以裁决的可能结局，那么仲裁行不通，并且有一种可能结局是在未达协议时经战争裁决。
 
@@ -5340,7 +5340,7 @@
 
 ### 1438
 
-推论　[`grasping_anew`](../../PhilosophyLean/HegelSpiritRight.lean#L1170)
+推论　[`grasping_anew`](../../PhilosophyLean/HegelSpiritRight.lean#L1192)
 
 若每次完成的自我把握又成为下一次把握的对象，而且这次再把握相对于它所把握的那一次处在更高阶段，则每次完成的自我把握，都有一次以它为对象且处在更高阶段的把握。
 
@@ -5360,7 +5360,7 @@
 
 ### 1412
 
-推论　[`once_in_history`](../../PhilosophyLean/HegelSpiritRight.lean#L6338)
+推论　[`once_in_history`](../../PhilosophyLean/HegelSpiritRight.lean#L6360)
 
 若同一民族所担负的时代使命总属同一原则，又以原则相同为同一时代的充分条件，则一个民族至多能担负一个时代的使命。
 
@@ -5380,7 +5380,7 @@
 
 ### 1437
 
-推论　[`stage_bearer`](../../PhilosophyLean/HegelSpiritRight.lean#L1160)
+推论　[`stage_bearer`](../../PhilosophyLean/HegelSpiritRight.lean#L1182)
 
 固定当下的发展阶段。若其承担者享有黑格尔所称的这项权利，又若某民族一旦承担此阶段，其他民族就都无此权利，那么本阶段至多有一个承担民族。
 
@@ -5400,7 +5400,7 @@
 
 ### 1413
 
-概念与条件　[`fourth_principle`](../../PhilosophyLean/HegelSpiritRight.lean#L6345)
+概念与条件　[`fourth_principle`](../../PhilosophyLean/HegelSpiritRight.lean#L6367)
 
 把第四种形态写成包含一次返回，把这里的返回限定为从无限对立中返回。若 x 属第四种形态，便有一种以无限对立为特征的形态，x 是从它返回的。
 
@@ -5420,7 +5420,7 @@
 
 ### 1440
 
-推论　[`reconciliation`](../../PhilosophyLean/HegelSpiritRight.lean#L1195)
+推论　[`reconciliation`](../../PhilosophyLean/HegelSpiritRight.lean#L1217)
 
 设宗教领域进入世俗生活、世俗领域发展到法和法律的合理性，二者合在一起使和解成为客观的。再设这种和解使国家成为理性的现实。若上述两种变化发生，便有客观的和解，国家也成为理性的现实。
 
@@ -5440,7 +5440,7 @@
 
 ### 1414
 
-概念与条件　[`forms_of_truth`](../../PhilosophyLean/HegelSpiritRight.lean#L6354)
+概念与条件　[`forms_of_truth`](../../PhilosophyLean/HegelSpiritRight.lean#L6376)
 
 给定同一真理 t，自我意识在国家中见到它的现实，在宗教中有对它的感受和表象，在科学中有对它的概念认识。由此可以说，有一项真理在这三种形式中呈现。
 
@@ -5460,7 +5460,7 @@
 
 ### 1439
 
-概念与条件　[`complementaryManifestationsInScience`](../../PhilosophyLean/HegelSpiritRight.lean#L1182)
+概念与条件　[`complementaryManifestationsInScience`](../../PhilosophyLean/HegelSpiritRight.lean#L1204)
 
 若第 360 节末所说科学中自由地凭概念认识的真理以国家、自然和观念世界为其表现，那么有这样的认识时，便有同一真理在这三者中表现。
 

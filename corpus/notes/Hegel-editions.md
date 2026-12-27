@@ -6,7 +6,7 @@
 
 翻到 [1812 年本第 25 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=67)「C. Werden」。在说纯有与纯无相同之后，黑格尔立即收回一句容易误解的话中的动词时态。读「nicht übergeht, – sondern übergegangen ist」时，要把两个方向都带入这个完成式。他接着还说，两者绝对有别，每一个都立即在其对方中消逝。[GW 11，44 页](https://hegel.idealismedition.com/text?work=gw-11#page-58)和[第二版 GW 21，69 页](https://hegel.idealismedition.com/text?work=gw-21#page-77)都能核到这一处。不能据这处相同，把早本往下的段落号和例证全套移到后本。
 
-[noCriterion](../PhilosophyLean/HegelLogicSystem.lean#L115)只比较两处的内容。为使问题具体，假定每处恰有一个去向且全部所列规定都保留，[twoCompletions](checks/WdL.lean#L31)仍给出两种图，一种两处互换，一种各留原处。若把只能有两个位置、一定有去处、不能留原处都写入条件，[twoPositions](../RevisitHegel.lean#L152)连内容也不用就给出两向。[survives](checks/WdL.lean#L54)又核对了忘掉方向还能说什么。这几步把由图自身设定的结果标出，纯有和纯无各自消逝的根据仍须从黑格尔对两者的规定读出。
+[noCriterion](../PhilosophyLean/HegelLogicSystem.lean#L115)只比较两处的内容。为使问题具体，假定每处恰有一个去向且全部所列规定都保留，[twoCompletions](checks/WdL.lean#L31)仍给出两种图，一种两处互换，一种各留原处。若把只能有两个位置、一定有去处、不能留原处都写入条件，[twoPositions](../RevisitHegel.lean#L143)连内容也不用就给出两向。[survives](checks/WdL.lean#L54)又核对了忘掉方向还能说什么。这几步把由图自身设定的结果标出，纯有和纯无各自消逝的根据仍须从黑格尔对两者的规定读出。
 
 ## 七分之二的循环小数与有限截断的余数
 
@@ -162,7 +162,7 @@
 
 在民事争执里，我否认这件物是对方的财产，仍承认对方若有这项权利，东西便应当归他。我也以法权为根据要求这件物。这里保留着一般的领域，即法。黑格尔随即说犯罪否定了特殊的权利，也否定了这个一般领域，否定法之为法。这时「否定」说的是实际行动。
 
-第 95 节在同一句中回指[第 85 节](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=114)，把前一种争执说成关于物归在我的意志之下的判断，又把犯罪所否定的普遍者明确称作 *Rechtsfähigkeit*，即权利能力。[第 1217 条](../PhilosophyLean/HegelSpiritRight.lean#L2739)保留了双方对有权者应得此物的承认。[第 1221 条](../PhilosophyLean/HegelSpiritRight.lean#L2803)将犯罪否定权利能力列作第 95 节自己的规定。只从当事人否认某件财物的归属还推不到这一步。
+第 95 节在同一句中回指[第 85 节](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=114)，把前一种争执说成关于物归在我的意志之下的判断，又把犯罪所否定的普遍者明确称作 *Rechtsfähigkeit*，即权利能力。[第 1217 条](../PhilosophyLean/HegelSpiritRight.lean#L2761)保留了双方对有权者应得此物的承认。[第 1221 条](../PhilosophyLean/HegelSpiritRight.lean#L2825)将犯罪否定权利能力列作第 95 节自己的规定。只从当事人否认某件财物的归属还推不到这一步。
 
 ### §135 附释所引的道德世界观和《哲学全书》初版
 
@@ -212,21 +212,21 @@
 
 ### §245 以增加工作来救济贫困时的产品过剩
 
-[初印本第 232 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=257)的第 243 节写到，劳动随着财富积累愈来愈局限于片面的一种活动，许多人的依赖和困苦也随之加深。第 244 节说，社会中自行形成了成员维持生活所必需的一定水准。大批人跌到这一水准以下，随之失去权利感、正直感和靠自己劳动维持生计的荣誉感。黑格尔在此处用 *Pöbel* 一词。[第 1359 条](../PhilosophyLean/HegelSpiritRight.lean#L5062)把这些规定留在同一个社会状况中，又保留黑格尔接下去说的后果，财富更加容易积聚到少数人手里。
+[初印本第 232 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=257)的第 243 节写到，劳动随着财富积累愈来愈局限于片面的一种活动，许多人的依赖和困苦也随之加深。第 244 节说，社会中自行形成了成员维持生活所必需的一定水准。大批人跌到这一水准以下，随之失去权利感、正直感和靠自己劳动维持生计的荣誉感。黑格尔在此处用 *Pöbel* 一词。[第 1359 条](../PhilosophyLean/HegelSpiritRight.lean#L5084)把这些规定留在同一个社会状况中，又保留黑格尔接下去说的后果，财富更加容易积聚到少数人手里。
 
 第 245 节在本页起头，[第 233 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=258)才展开两种救济。直接供养能维持生活，却使生计失去劳动的中介。给工作又会增加产量，原来已有产品过剩和相应的、自己也生产的消费者不足。这里黑格尔把生产的增加作为加重过剩的理由。
 
-[关于劳动和消费的证明](../RevisitHegel.lean#L77)把同一项工作供给和吸收的产品计入同一笔计算。起初产出不低于需求时，无论提供哪一种能让人维生的工作都会加重过剩，恰好等于说，对每一种这样的工作，新吸收的产品都比新产的少。有无这种工作、两项数量多少，均须另外查明。
+[关于劳动和消费的证明](../RevisitHegel.lean#L68)把同一项工作供给和吸收的产品计入同一笔计算。起初产出不低于需求时，无论提供哪一种能让人维生的工作都会加重过剩，恰好等于说，对每一种这样的工作，新吸收的产品都比新产的少。有无这种工作、两项数量多少，均须另外查明。
 
-[第 1362 条](entries/06-GPR.md#1362)依次写出两种救济和各自所遇的困难。接受黑格尔关于增产后果的判断，就能说明在所列的两种办法中，[没有一种能同时免于两项困难](../RevisitHegel.lean#L93)。接下来 *nicht reich genug* 一句说到的则是市民社会特有的全部财力和能力。黑格尔以他刚才的论述说明这一点。证明的量词只及本节分述的办法。
+[第 1362 条](entries/06-GPR.md#1362)依次写出两种救济和各自所遇的困难。接受黑格尔关于增产后果的判断，就能说明在所列的两种办法中，[没有一种能同时免于两项困难](../RevisitHegel.lean#L84)。接下来 *nicht reich genug* 一句说到的则是市民社会特有的全部财力和能力。黑格尔以他刚才的论述说明这一点。证明的量词只及本节分述的办法。
 
 [第 246 节](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=258)由第 233 页跨入[第 234 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=259)。第 233 页最末一行的 *ihr* 回指这一特定的市民社会。下一页首行插入 *woran sie Ueberfluß hat*，把比较限定在同一种资料上。[第 1363 条](entries/06-GPR.md#1363)保留同一个变量。句尾的 *zu suchen* 统摄消费者和必要的生活资料。
 
 ### §270 同一条长注中的两件事
 
-从[第 263 页末](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=288)的星号读到[第 264 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=289)。黑格尔先说贵格会、再洗礼派等在市民社会里活动，私人交往中的宣誓已给他们免除。接着才说到保卫国家这项他们直接拒绝的义务。此处的 *etwa zugegeben* 说的是有时容许他们以另一种给付来履行。[第 1384 条](../PhilosophyLean/HegelSpiritRight.lean#L5376)取的正是这项容许之下替代给付同原有义务的关系。下文将国家对这些团体的态度称为严格意义上的宽容。
+从[第 263 页末](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=288)的星号读到[第 264 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=289)。黑格尔先说贵格会、再洗礼派等在市民社会里活动，私人交往中的宣誓已给他们免除。接着才说到保卫国家这项他们直接拒绝的义务。此处的 *etwa zugegeben* 说的是有时容许他们以另一种给付来履行。[第 1384 条](../PhilosophyLean/HegelSpiritRight.lean#L5398)取的正是这项容许之下替代给付同原有义务的关系。下文将国家对这些团体的态度称为严格意义上的宽容。
 
-再从第 264 页下半页读至[第 265 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=290)。这里换到了给予犹太人市民权利的争论。黑格尔从他们首先是人说起，明引[第 209 节附释](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=232)。第 209 节说的是人因其为人而受到看待。第 270 节的脚注接着写 *durch die zugestandenen bürgerlichen Rechte*。他所说的在市民社会中自觉地作为法权人格而有效，恰可由已经给予的市民权利促成。他又期待从这种自觉中生长出思想方式和心志的调和。[第 1385 条](../PhilosophyLean/HegelSpiritRight.lean#L5389)只取后两步。[与第 209 节合读](checks/GPR.lean#L92)，可以同时看到人作为普遍人格受到看待的根据、给予权利在心志上所起的作用。
+再从第 264 页下半页读至[第 265 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=290)。这里换到了给予犹太人市民权利的争论。黑格尔从他们首先是人说起，明引[第 209 节附释](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=232)。第 209 节说的是人因其为人而受到看待。第 270 节的脚注接着写 *durch die zugestandenen bürgerlichen Rechte*。他所说的在市民社会中自觉地作为法权人格而有效，恰可由已经给予的市民权利促成。他又期待从这种自觉中生长出思想方式和心志的调和。[第 1385 条](../PhilosophyLean/HegelSpiritRight.lean#L5411)只取后两步。[与第 209 节合读](checks/GPR.lean#L92)，可以同时看到人作为普遍人格受到看待的根据、给予权利在心志上所起的作用。
 
 脚注接下去改用虚拟式。照主张排斥者的办法去做，犹太人所受指责的分离状态反倒会延续。黑格尔说，是这个国家误解了自己的原则，误解了客观制度及其力量，因而它自己应受责备。[这条反事实判断](checks/GPR.lean#L105)的主词正是实行排斥的国家。见[本节转写](https://grundlinien.de/270/)。
 

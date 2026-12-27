@@ -11,38 +11,29 @@ namespace PhilosophyLean.RevisitHegel
 
 section Recognition
 
-/- 《精神现象学》GW 9, 109–110、113。每一方都看见另一方做同样的事。
-C13 的 Mutual 记两项行动，C14 记谁在行动。第 182 段还说每方都看见对方的行动。
-这里以能否排除对方并未回应的场合表示「看见回应」的一个条件。
-尚须解释各方的行动如何彼此制约，特别是主人对自己与对他人的不同做法。 -/
-variable {A W O : Type}
+/- 《精神现象学》第 184 段，GW 9, 110。每一方都是另一方的中项。
+   middle x y 读作 x 是 y 的中项。joins x y z 的次序为经 y 把 x 与 z 连接起来。 -/
+variable {A : Type}
 
-def SeesResponse (act : W → A → A → Prop) (view : A → W → O)
-    (w : W) (a b : A) : Prop :=
-  ∀ v, view a v = view a w → act v b a
+/-- 每一方所中介的两端都是另一方本身。取同一对自我意识，
+    还可以记下各方以中项的身份出现于对方的返回中。 -/
+theorem eachIsTheOthersMiddle (a b : A) (middle : A → A → Prop)
+    (joins : A → A → A → Prop)
+    (first : middle a b) (second : middle b a)
+    (returns : ∀ x y, middle x y → joins y x y) :
+    (middle a b ∧ joins a b a) ∧ (middle b a ∧ joins b a b) :=
+  ⟨⟨first, returns b a second⟩, second, returns a b first⟩
 
-/-- 沿用原有行动和同一对参与者。若关于自己的行动没有疑问，
-新增的辨别要求恰好落在对方没有回应的单向场合。 -/
-theorem responseAtIssue {act : W → A → A → Prop} {view : A → W → O}
-    {w : W} {a b : A} (actual : Spirit.Mutual (act w) a b)
-    (own : ∀ v, view a v = view a w → (act v a b ↔ act w a b)) :
-    SeesResponse act view w a b ↔
-      ∀ v, act v a b → ¬ act v b a → view a v ≠ view a w := by
-  constructor
-  · exact fun sees v _ missing same => missing (sees v same)
-  · intro distinguishes v same
-    apply Classical.byContradiction
-    exact fun missing => distinguishes v ((own v same).mpr actual.1) missing same
-
-/-- GW 9, 111–112。C15 限定在同一时刻。早先的相互承认仍可由过去的行动见证，
-死亡阻断的是在所考察时刻由双方继续给出承认。先前有过承认是本例的附加条件。 -/
-theorem pastAndPresent {Time : Type} {act : Time → A → A → Prop}
-    {alive : Time → A → Prop} {a b : A} {earlier now : Time}
-    (acts : ∀ t x y, act t x y → alive t x)
-    (past : Spirit.Mutual (act earlier) a b) (dead : ¬ alive now b) :
-    earlier ≠ now ∧ (∃ t, Spirit.Mutual (act t) a b) ∧ ¬ Spirit.Mutual (act now) a b := by
-  have lost := Spirit.death_breaks_recognition (a := a) (acts now) dead
-  exact ⟨fun eq => lost (eq ▸ past), ⟨earlier, past⟩, lost⟩
+/-- 第 188 段，GW 9, 112。黑格尔说意识的否定将所扬弃的保持下来，
+    意识经受这次扬弃仍能存续。把这一存续要求用于因争斗而死的意识。 -/
+theorem survivalThroughNegation {N : Type} (trial : N)
+    (naturalDeath preserves : N → A → Prop) (persists : A → N → Prop)
+    (fallen : ∃ x, naturalDeath trial x)
+    (lost : ∀ n x, naturalDeath n x → ¬ persists x n)
+    (kept : ∀ n x, preserves n x → persists x n) :
+    ∃ x, naturalDeath trial x ∧ ¬ preserves trial x := by
+  obtain ⟨x, death⟩ := fallen
+  exact ⟨x, death, fun h => lost trial x death (kept trial x h)⟩
 
 end Recognition
 
