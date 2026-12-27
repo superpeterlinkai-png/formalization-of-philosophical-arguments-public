@@ -7281,86 +7281,66 @@
 {"kind": "def", "line": 266, "name": "Read.Spinoza.turnsTo", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 95, "name": "Read.Spinoza.union", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"kind": "def", "line": 294, "name": "Read.Spinoza.votes", "path": "systems/arguments/Spinoza.lean", "terms": []}
-{"kind": "def", "line": 108, "name": "Read.Velleman.Alone", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 554, "name": "Read.Velleman.Beats", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Prize"]}
-{"kind": "def", "line": 532, "name": "Read.Velleman.Better", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 241, "name": "Read.Velleman.Both", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 466, "name": "Read.Velleman.CatchesUp", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 227, "name": "Read.Velleman.Denies", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "inductive", "line": 140, "name": "Read.Velleman.Dinner", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 17, "name": "Read.Velleman.Directed", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Fits"]}
-{"kind": "def", "line": 15, "name": "Read.Velleman.Fits", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "inductive", "line": 291, "name": "Read.Velleman.Force", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 85, "name": "Read.Velleman.Goes", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 326, "name": "Read.Velleman.IfBelieved", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 392, "name": "Read.Velleman.Keeps", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 479, "name": "Read.Velleman.LaughFits", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 262, "name": "Read.Velleman.Learn", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "structure", "line": 165, "name": "Read.Velleman.Life", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 509, "name": "Read.Velleman.Limited", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 212, "name": "Read.Velleman.LivesRole", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 200, "name": "Read.Velleman.Lost", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 408, "name": "Read.Velleman.Meets", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Result"]}
-{"kind": "def", "line": 63, "name": "Read.Velleman.Mutual", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Result"]}
-{"kind": "def", "line": 325, "name": "Read.Velleman.OnlyIf", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "inductive", "line": 292, "name": "Read.Velleman.Party", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "inductive", "line": 552, "name": "Read.Velleman.Prize", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "abbrev", "line": 60, "name": "Read.Velleman.Result", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 31, "name": "Read.Velleman.Revises", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 375, "name": "Read.Velleman.StablePair", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.years"]}
-{"kind": "def", "line": 454, "name": "Read.Velleman.Tests", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 557, "name": "Read.Velleman.Trade", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 143, "name": "Read.Velleman.after", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Dinner"]}
-{"calls": [], "kind": "theorem", "line": 20, "name": "Read.Velleman.aim", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Directed"]}
-{"calls": [], "kind": "theorem", "line": 277, "name": "Read.Velleman.alongside", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 172, "name": "Read.Velleman.ascent", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Life", "Read.Velleman.climbs", "Read.Velleman.total"]}
-{"kind": "def", "line": 142, "name": "Read.Velleman.attends", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Dinner"]}
-{"kind": "def", "line": 144, "name": "Read.Velleman.available", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Dinner", "Read.Velleman.attends"]}
-{"calls": [], "kind": "theorem", "line": 46, "name": "Read.Velleman.awards", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 202, "name": "Read.Velleman.beforeBirth", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Lost"]}
-{"calls": ["Read.Velleman.interrogate"], "kind": "theorem", "line": 378, "name": "Read.Velleman.bothSpeak", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.StablePair"]}
-{"calls": [], "kind": "theorem", "line": 468, "name": "Read.Velleman.brave", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.CatchesUp"]}
-{"calls": [], "kind": "theorem", "line": 185, "name": "Read.Velleman.careers", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Life"]}
-{"kind": "def", "line": 170, "name": "Read.Velleman.climbs", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Life"]}
-{"kind": "def", "line": 62, "name": "Read.Velleman.conditional", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Result"]}
-{"calls": [], "kind": "theorem", "line": 457, "name": "Read.Velleman.considered", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Tests"]}
-{"kind": "def", "line": 433, "name": "Read.Velleman.coupon", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 482, "name": "Read.Velleman.disgust", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.LaughFits"]}
-{"calls": [], "kind": "theorem", "line": 216, "name": "Read.Velleman.distinction", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.LivesRole"]}
-{"calls": [], "kind": "theorem", "line": 32, "name": "Read.Velleman.diversion", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Revises"]}
-{"calls": [], "kind": "theorem", "line": 243, "name": "Read.Velleman.exchange", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Both"]}
-{"calls": [], "kind": "theorem", "line": 119, "name": "Read.Velleman.exemplar", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 535, "name": "Read.Velleman.extension", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Better"]}
-{"calls": [], "kind": "theorem", "line": 110, "name": "Read.Velleman.fission", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Alone"]}
-{"calls": [], "kind": "theorem", "line": 327, "name": "Read.Velleman.flight", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.IfBelieved", "Read.Velleman.OnlyIf"]}
-{"calls": [], "kind": "theorem", "line": 395, "name": "Read.Velleman.fuse", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Keeps"]}
-{"calls": [], "kind": "theorem", "line": 228, "name": "Read.Velleman.hearsay", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Denies"]}
-{"calls": [], "kind": "theorem", "line": 365, "name": "Read.Velleman.interrogate", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.years"]}
-{"calls": [], "kind": "theorem", "line": 145, "name": "Read.Velleman.invitation", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Dinner", "Read.Velleman.after", "Read.Velleman.attends", "Read.Velleman.available"]}
-{"calls": [], "kind": "theorem", "line": 87, "name": "Read.Velleman.leaving", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Goes"]}
-{"calls": [], "kind": "theorem", "line": 263, "name": "Read.Velleman.meeting", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Learn"]}
-{"calls": [], "kind": "theorem", "line": 410, "name": "Read.Velleman.mirror", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Meets", "Read.Velleman.Result"]}
-{"calls": [], "kind": "theorem", "line": 312, "name": "Read.Velleman.nurse", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 338, "name": "Read.Velleman.odds", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 130, "name": "Read.Velleman.partnership", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 510, "name": "Read.Velleman.pulled", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Limited"]}
-{"calls": [], "kind": "theorem", "line": 558, "name": "Read.Velleman.pump", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Beats", "Read.Velleman.Prize", "Read.Velleman.Trade"]}
-{"calls": [], "kind": "theorem", "line": 79, "name": "Read.Velleman.reception", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.triggered"]}
-{"kind": "def", "line": 293, "name": "Read.Velleman.record", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Force", "Read.Velleman.Party"]}
-{"calls": [], "kind": "theorem", "line": 5, "name": "Read.Velleman.reinforcement", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 299, "name": "Read.Velleman.reported", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Force", "Read.Velleman.Party", "Read.Velleman.record"]}
-{"calls": [], "kind": "theorem", "line": 523, "name": "Read.Velleman.retrospect", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 435, "name": "Read.Velleman.sameToss", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.coupon"]}
-{"calls": [], "kind": "theorem", "line": 447, "name": "Read.Velleman.search", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 61, "name": "Read.Velleman.separate", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Result"]}
-{"calls": [], "kind": "theorem", "line": 493, "name": "Read.Velleman.stepOut", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 422, "name": "Read.Velleman.sufficient", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 578, "name": "Read.Velleman.thirdParty", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 354, "name": "Read.Velleman.tickets", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"kind": "def", "line": 169, "name": "Read.Velleman.total", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Life"]}
-{"kind": "def", "line": 76, "name": "Read.Velleman.triggered", "path": "systems/arguments/Velleman.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 66, "name": "Read.Velleman.walks", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Mutual", "Read.Velleman.Result", "Read.Velleman.conditional", "Read.Velleman.separate"]}
-{"kind": "def", "line": 362, "name": "Read.Velleman.years", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 101, "name": "Read.Velleman.Alone", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 5, "name": "Read.Velleman.Backed", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 222, "name": "Read.Velleman.Denies", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "inductive", "line": 138, "name": "Read.Velleman.Dinner", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 249, "name": "Read.Velleman.LocalGround", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 442, "name": "Read.Velleman.LocalSearch", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 186, "name": "Read.Velleman.LostFuture", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 479, "name": "Read.Velleman.MadeGood", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 203, "name": "Read.Velleman.OutOf", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 56, "name": "Read.Velleman.PairSays", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "inductive", "line": 571, "name": "Read.Velleman.Prize", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 494, "name": "Read.Velleman.Retained", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 445, "name": "Read.Velleman.SharedMotive", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 370, "name": "Read.Velleman.StablePair", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.years"]}
+{"kind": "def", "line": 574, "name": "Read.Velleman.Trade", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Prize", "Read.Velleman.forgoing"]}
+{"kind": "def", "line": 140, "name": "Read.Velleman.after", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Dinner"]}
+{"calls": [], "kind": "theorem", "line": 25, "name": "Read.Velleman.aim", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 270, "name": "Read.Velleman.alongside", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 161, "name": "Read.Velleman.ascent", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 43, "name": "Read.Velleman.awards", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 189, "name": "Read.Velleman.beforeBirth", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.LostFuture"]}
+{"calls": ["Read.Velleman.interrogate"], "kind": "theorem", "line": 373, "name": "Read.Velleman.bothSpeak", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.StablePair"]}
+{"calls": [], "kind": "theorem", "line": 482, "name": "Read.Velleman.brave", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.MadeGood"]}
+{"calls": [], "kind": "theorem", "line": 174, "name": "Read.Velleman.careers", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 465, "name": "Read.Velleman.considered", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 429, "name": "Read.Velleman.coupon", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 497, "name": "Read.Velleman.disgust", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Retained"]}
+{"calls": [], "kind": "theorem", "line": 206, "name": "Read.Velleman.distinction", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.OutOf"]}
+{"calls": [], "kind": "theorem", "line": 34, "name": "Read.Velleman.diversion", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 236, "name": "Read.Velleman.exchange", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 117, "name": "Read.Velleman.exemplar", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 560, "name": "Read.Velleman.extension", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 104, "name": "Read.Velleman.fission", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Alone"]}
+{"calls": [], "kind": "theorem", "line": 311, "name": "Read.Velleman.flight", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"kind": "def", "line": 573, "name": "Read.Velleman.forgoing", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Prize"]}
+{"calls": [], "kind": "theorem", "line": 387, "name": "Read.Velleman.fuse", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 224, "name": "Read.Velleman.hearsay", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Denies"]}
+{"kind": "def", "line": 510, "name": "Read.Velleman.heldBack", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 360, "name": "Read.Velleman.interrogate", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.years"]}
+{"calls": [], "kind": "theorem", "line": 142, "name": "Read.Velleman.invitation", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Dinner", "Read.Velleman.after"]}
+{"calls": [], "kind": "theorem", "line": 91, "name": "Read.Velleman.leaving", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 253, "name": "Read.Velleman.meeting", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.LocalGround"]}
+{"calls": [], "kind": "theorem", "line": 404, "name": "Read.Velleman.mirror", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 295, "name": "Read.Velleman.nurse", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 324, "name": "Read.Velleman.odds", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 127, "name": "Read.Velleman.partnership", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 535, "name": "Read.Velleman.pulled", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 577, "name": "Read.Velleman.pump", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Prize", "Read.Velleman.Trade", "Read.Velleman.forgoing"]}
+{"calls": [], "kind": "theorem", "line": 74, "name": "Read.Velleman.reception", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 7, "name": "Read.Velleman.reinforcement", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Backed"]}
+{"calls": [], "kind": "theorem", "line": 282, "name": "Read.Velleman.reported", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 549, "name": "Read.Velleman.retrospect", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 431, "name": "Read.Velleman.sameToss", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.coupon"]}
+{"calls": [], "kind": "theorem", "line": 448, "name": "Read.Velleman.search", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.LocalSearch", "Read.Velleman.SharedMotive"]}
+{"calls": [], "kind": "theorem", "line": 513, "name": "Read.Velleman.stepOut", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.heldBack"]}
+{"calls": [], "kind": "theorem", "line": 416, "name": "Read.Velleman.sufficient", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 591, "name": "Read.Velleman.thirdParty", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": ["Read.Velleman.odds"], "kind": "theorem", "line": 342, "name": "Read.Velleman.tickets", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 59, "name": "Read.Velleman.walks", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.PairSays"]}
+{"kind": "def", "line": 357, "name": "Read.Velleman.years", "path": "systems/arguments/Velleman.lean", "terms": []}
 {"kind": "inductive", "line": 368, "name": "Read.Weatherson.Aim", "path": "systems/arguments/Weatherson.lean", "terms": []}
 {"kind": "def", "line": 113, "name": "Read.Weatherson.AllowedPair", "path": "systems/arguments/Weatherson.lean", "terms": []}
 {"kind": "def", "line": 155, "name": "Read.Weatherson.Band", "path": "systems/arguments/Weatherson.lean", "terms": []}
@@ -7548,31 +7528,23 @@
 {"calls": [], "kind": "theorem", "line": 292, "name": "Read.Wittgenstein.visible", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
 {"kind": "def", "line": 332, "name": "Read.Wittgenstein.wash", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.Paint"]}
 {"calls": [], "kind": "theorem", "line": 138, "name": "Read.Wittgenstein.wood", "path": "systems/arguments/Wittgenstein.lean", "terms": []}
-{"kind": "structure", "line": 82, "name": "Recheck.AnalectsStudy.Left", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
-{"kind": "def", "line": 87, "name": "Recheck.AnalectsStudy.Left.has", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Left", "Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.stage"]}
-{"kind": "inductive", "line": 41, "name": "Recheck.AnalectsStudy.Provision", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
-{"kind": "def", "line": 99, "name": "Recheck.AnalectsStudy.afterLossOfFood", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Left", "Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.ordinary"]}
-{"calls": [], "kind": "theorem", "line": 170, "name": "Recheck.AnalectsStudy.alternateSpeech", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.bothSteps", "Recheck.AnalectsStudy.throughSpeech"]}
-{"kind": "def", "line": 159, "name": "Recheck.AnalectsStudy.bothSteps", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 225, "name": "Recheck.AnalectsStudy.canCoincide", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.explained"]}
-{"kind": "def", "line": 198, "name": "Recheck.AnalectsStudy.explained", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 13, "name": "Recheck.AnalectsStudy.forEachTime", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.observe"]}
-{"calls": [], "kind": "theorem", "line": 58, "name": "Recheck.AnalectsStudy.forcedOrder", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.ranked", "Recheck.AnalectsStudy.stage"]}
-{"calls": [], "kind": "theorem", "line": 22, "name": "Recheck.AnalectsStudy.forgettingTime", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.joinTimes", "Recheck.AnalectsStudy.observe"]}
-{"kind": "def", "line": 10, "name": "Recheck.AnalectsStudy.joinTimes", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
+{"kind": "inductive", "line": 29, "name": "Recheck.AnalectsStudy.Provision", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 40, "name": "Recheck.AnalectsStudy.afterArms", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.retain", "Recheck.AnalectsStudy.three"]}
+{"calls": ["Recheck.AnalectsStudy.afterArms"], "kind": "theorem", "line": 45, "name": "Recheck.AnalectsStudy.afterFood", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.retain", "Recheck.AnalectsStudy.three"]}
+{"kind": "def", "line": 77, "name": "Recheck.AnalectsStudy.bothSteps", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 10, "name": "Recheck.AnalectsStudy.forEachTime", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.observe"]}
+{"calls": [], "kind": "theorem", "line": 107, "name": "Recheck.AnalectsStudy.judgingResentment", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
 {"kind": "def", "line": 7, "name": "Recheck.AnalectsStudy.observe", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
-{"kind": "def", "line": 96, "name": "Recheck.AnalectsStudy.ordinary", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Left", "Recheck.AnalectsStudy.Provision"]}
-{"calls": [], "kind": "theorem", "line": 119, "name": "Recheck.AnalectsStudy.preservingTrust", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Left", "Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.ordinary", "Recheck.AnalectsStudy.responses", "Recheck.AnalectsStudy.savesTrust"]}
-{"kind": "def", "line": 48, "name": "Recheck.AnalectsStudy.ranked", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Provision"]}
-{"kind": "def", "line": 92, "name": "Recheck.AnalectsStudy.responses", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Left", "Recheck.AnalectsStudy.Left.has", "Recheck.AnalectsStudy.Provision"]}
-{"calls": [], "kind": "theorem", "line": 204, "name": "Recheck.AnalectsStudy.sameRecord", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.explained"]}
-{"kind": "def", "line": 116, "name": "Recheck.AnalectsStudy.savesTrust", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Left", "Recheck.AnalectsStudy.Provision"]}
-{"kind": "def", "line": 53, "name": "Recheck.AnalectsStudy.stage", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Provision"]}
-{"kind": "def", "line": 156, "name": "Recheck.AnalectsStudy.throughSpeech", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 186, "name": "Recheck.AnalectsStudy.twoWaysToSpeak", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.bothSteps", "Recheck.AnalectsStudy.throughSpeech"]}
-{"calls": [], "kind": "theorem", "line": 102, "name": "Recheck.AnalectsStudy.unaskedPair", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Left", "Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.responses"]}
-{"calls": [], "kind": "theorem", "line": 162, "name": "Recheck.AnalectsStudy.useSameSpeech", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.bothSteps", "Recheck.AnalectsStudy.throughSpeech"]}
-{"calls": ["Recheck.AnalectsStudy.preservingTrust"], "kind": "theorem", "line": 140, "name": "Recheck.AnalectsStudy.withoutTrust", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Left", "Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.responses", "Recheck.AnalectsStudy.savesTrust"]}
+{"calls": ["Recheck.AnalectsStudy.forEachTime"], "kind": "theorem", "line": 20, "name": "Recheck.AnalectsStudy.practisingShu", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 98, "name": "Recheck.AnalectsStudy.ranYouAtCourt", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 116, "name": "Recheck.AnalectsStudy.repayingKindness", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
+{"kind": "def", "line": 34, "name": "Recheck.AnalectsStudy.retain", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Provision"]}
+{"kind": "def", "line": 37, "name": "Recheck.AnalectsStudy.three", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Provision"]}
+{"kind": "def", "line": 74, "name": "Recheck.AnalectsStudy.throughSpeech", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
+{"calls": ["Recheck.AnalectsStudy.afterFood"], "kind": "theorem", "line": 53, "name": "Recheck.AnalectsStudy.twoNecessities", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.retain", "Recheck.AnalectsStudy.three"]}
+{"calls": [], "kind": "theorem", "line": 80, "name": "Recheck.AnalectsStudy.useSameSpeech", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.bothSteps", "Recheck.AnalectsStudy.throughSpeech"]}
+{"calls": ["Recheck.AnalectsStudy.afterFood"], "kind": "theorem", "line": 64, "name": "Recheck.AnalectsStudy.whatRemains", "path": "notes/checks/AnalectsStudy.lean", "terms": ["Recheck.AnalectsStudy.Provision", "Recheck.AnalectsStudy.retain", "Recheck.AnalectsStudy.three"]}
+{"calls": [], "kind": "theorem", "line": 89, "name": "Recheck.AnalectsStudy.whereKnowledgeEnds", "path": "notes/checks/AnalectsStudy.lean", "terms": []}
 {"kind": "def", "line": 91, "name": "Recheck.AristotleStudy.Drama.Comparisons", "path": "notes/checks/Aristotle.lean", "terms": ["Recheck.AristotleStudy.Drama.Plot"]}
 {"kind": "inductive", "line": 74, "name": "Recheck.AristotleStudy.Drama.Plot", "path": "notes/checks/Aristotle.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 103, "name": "Recheck.AristotleStudy.Drama.consistent", "path": "notes/checks/Aristotle.lean", "terms": ["Recheck.AristotleStudy.Drama.Comparisons", "Recheck.AristotleStudy.Drama.Plot", "Recheck.AristotleStudy.Drama.order"]}
@@ -7775,51 +7747,41 @@
 {"calls": [], "kind": "theorem", "line": 9, "name": "Recheck.CarnapStudy.sensoryDetermination", "path": "notes/checks/CarnapExamples.lean", "terms": ["Recheck.CarnapStudy.sensoryLink"]}
 {"kind": "def", "line": 5, "name": "Recheck.CarnapStudy.sensoryLink", "path": "notes/checks/CarnapExamples.lean", "terms": []}
 {"kind": "def", "line": 43, "name": "Recheck.CarnapStudy.weightComparison", "path": "notes/checks/CarnapExamples.lean", "terms": []}
-{"kind": "inductive", "line": 167, "name": "Recheck.DaodejingStudy.Answers", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"kind": "inductive", "line": 66, "name": "Recheck.DaodejingStudy.ByWay", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.Work"]}
-{"calls": ["Recheck.DaodejingStudy.ObjectsOfKnowing.gap"], "kind": "theorem", "line": 355, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.firstReading", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows", "Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap"]}
-{"calls": [], "kind": "theorem", "line": 338, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.gap", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows", "Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap"]}
-{"kind": "def", "line": 330, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.knows", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"kind": "def", "line": 333, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows"]}
-{"calls": [], "kind": "theorem", "line": 345, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.twoCircumstances", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows", "Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap"]}
-{"calls": [], "kind": "theorem", "line": 373, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.twoObjects", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows", "Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap"]}
-{"calls": [], "kind": "theorem", "line": 365, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.wangNote", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows"]}
-{"kind": "inductive", "line": 29, "name": "Recheck.DaodejingStudy.Office", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"kind": "inductive", "line": 62, "name": "Recheck.DaodejingStudy.Work", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"kind": "def", "line": 186, "name": "Recheck.DaodejingStudy.accepts", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"kind": "def", "line": 117, "name": "Recheck.DaodejingStudy.allows", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.givenWork"]}
-{"kind": "def", "line": 264, "name": "Recheck.DaodejingStudy.answer", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 302, "name": "Recheck.DaodejingStudy.attention", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.throughout", "Recheck.DaodejingStudy.watch"]}
-{"calls": [], "kind": "theorem", "line": 191, "name": "Recheck.DaodejingStudy.bothDirections", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.accepts"]}
-{"calls": [], "kind": "theorem", "line": 35, "name": "Recheck.DaodejingStudy.differentApplications", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.Office"]}
-{"calls": [], "kind": "theorem", "line": 218, "name": "Recheck.DaodejingStudy.differentHosts", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 159, "name": "Recheck.DaodejingStudy.eachDevice", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.evadable"]}
-{"calls": [], "kind": "theorem", "line": 109, "name": "Recheck.DaodejingStudy.employEach", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.givenWork"]}
-{"kind": "def", "line": 156, "name": "Recheck.DaodejingStudy.evadable", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"kind": "def", "line": 104, "name": "Recheck.DaodejingStudy.givenWork", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 252, "name": "Recheck.DaodejingStudy.keepTally", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 226, "name": "Recheck.DaodejingStudy.manyNeighbors", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 44, "name": "Recheck.DaodejingStudy.nameAtWork", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.Office"]}
-{"calls": [], "kind": "theorem", "line": 312, "name": "Recheck.DaodejingStudy.nearTheEnd", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.throughout", "Recheck.DaodejingStudy.watch"]}
-{"calls": [], "kind": "theorem", "line": 204, "name": "Recheck.DaodejingStudy.noLowerRank", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 172, "name": "Recheck.DaodejingStudy.oneByOne", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.Answers", "Recheck.DaodejingStudy.evadable"]}
-{"kind": "def", "line": 76, "name": "Recheck.DaodejingStudy.orderOf", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.Work"]}
-{"calls": [], "kind": "theorem", "line": 21, "name": "Recheck.DaodejingStudy.otherOpening", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.roomFor"]}
-{"calls": ["Recheck.DaodejingStudy.singleWork"], "kind": "theorem", "line": 137, "name": "Recheck.DaodejingStudy.ownAbility", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.allows", "Recheck.DaodejingStudy.givenWork"]}
-{"calls": [], "kind": "theorem", "line": 79, "name": "Recheck.DaodejingStudy.precedenceAlone", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ByWay", "Recheck.DaodejingStudy.Work", "Recheck.DaodejingStudy.orderOf"]}
-{"calls": [], "kind": "theorem", "line": 209, "name": "Recheck.DaodejingStudy.recordedResults", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.accepts"]}
-{"calls": [], "kind": "theorem", "line": 238, "name": "Recheck.DaodejingStudy.remainingHurt", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": ["Recheck.DaodejingStudy.employEach"], "kind": "theorem", "line": 121, "name": "Recheck.DaodejingStudy.restrictingWork", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.allows"]}
-{"kind": "def", "line": 7, "name": "Recheck.DaodejingStudy.roomFor", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 91, "name": "Recheck.DaodejingStudy.separateRhythms", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.Work", "Recheck.DaodejingStudy.orderOf"]}
-{"calls": ["Recheck.DaodejingStudy.restrictingWork"], "kind": "theorem", "line": 131, "name": "Recheck.DaodejingStudy.singleWork", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.allows"]}
-{"calls": [], "kind": "theorem", "line": 271, "name": "Recheck.DaodejingStudy.sizeAndResponse", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.answer"]}
-{"kind": "def", "line": 299, "name": "Recheck.DaodejingStudy.throughout", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 50, "name": "Recheck.DaodejingStudy.titleAndForm", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 70, "name": "Recheck.DaodejingStudy.traceBack", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ByWay", "Recheck.DaodejingStudy.Work"]}
-{"calls": [], "kind": "theorem", "line": 12, "name": "Recheck.DaodejingStudy.twoUses", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.roomFor"]}
-{"kind": "def", "line": 296, "name": "Recheck.DaodejingStudy.watch", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 148, "name": "Recheck.DaodejingStudy.withoutFame", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"kind": "inductive", "line": 4, "name": "Recheck.DaodejingStudy.Artifact", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": ["Recheck.DaodejingStudy.ObjectsOfKnowing.gap"], "kind": "theorem", "line": 331, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.firstReading", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows", "Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap"]}
+{"calls": [], "kind": "theorem", "line": 311, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.gap", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows", "Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap"]}
+{"calls": [], "kind": "theorem", "line": 318, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.knowingIgnorance", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap"]}
+{"calls": [], "kind": "theorem", "line": 341, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.knowledgeOfLimits", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows"]}
+{"kind": "def", "line": 303, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.knows", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"kind": "def", "line": 306, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows"]}
+{"calls": ["Recheck.DaodejingStudy.ObjectsOfKnowing.gap"], "kind": "theorem", "line": 349, "name": "Recheck.DaodejingStudy.ObjectsOfKnowing.untrustworthyClaim", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.ObjectsOfKnowing.knows", "Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap"]}
+{"calls": [], "kind": "theorem", "line": 111, "name": "Recheck.DaodejingStudy.actingFromOneself", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 119, "name": "Recheck.DaodejingStudy.afraidToDiffer", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": ["Recheck.DaodejingStudy.joiningAndReceiving"], "kind": "theorem", "line": 192, "name": "Recheck.DaodejingStudy.aimsOfBoth", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 275, "name": "Recheck.DaodejingStudy.attention", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.throughout", "Recheck.DaodejingStudy.watch"]}
+{"calls": [], "kind": "theorem", "line": 49, "name": "Recheck.DaodejingStudy.calledDao", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 285, "name": "Recheck.DaodejingStudy.careAtTheEnd", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.throughout", "Recheck.DaodejingStudy.watch"]}
+{"calls": [], "kind": "theorem", "line": 19, "name": "Recheck.DaodejingStudy.commonHub", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": ["Recheck.DaodejingStudy.stirringAndGuarding"], "kind": "theorem", "line": 157, "name": "Recheck.DaodejingStudy.evasionAndGuile", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 97, "name": "Recheck.DaodejingStudy.goodPreserved", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 140, "name": "Recheck.DaodejingStudy.honorBeyondOffice", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 85, "name": "Recheck.DaodejingStudy.honoringDaoAndDe", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 233, "name": "Recheck.DaodejingStudy.injuryAfterSettlement", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 174, "name": "Recheck.DaodejingStudy.joiningAndReceiving", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 248, "name": "Recheck.DaodejingStudy.mindingTheTally", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 41, "name": "Recheck.DaodejingStudy.observingStartAndEnd", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 71, "name": "Recheck.DaodejingStudy.orderOfGrowth", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 32, "name": "Recheck.DaodejingStudy.originAndNames", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 206, "name": "Recheck.DaodejingStudy.preservingAndGathering", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 184, "name": "Recheck.DaodejingStudy.quietAndLow", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 257, "name": "Recheck.DaodejingStudy.sharedJudgment", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": ["Recheck.DaodejingStudy.joiningAndReceiving"], "kind": "theorem", "line": 216, "name": "Recheck.DaodejingStudy.smallerStates", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 8, "name": "Recheck.DaodejingStudy.spaceForEach", "path": "notes/checks/DaodejingStudy.lean", "terms": ["Recheck.DaodejingStudy.Artifact"]}
+{"calls": ["Recheck.DaodejingStudy.actingFromOneself"], "kind": "theorem", "line": 127, "name": "Recheck.DaodejingStudy.speechAndAction", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 149, "name": "Recheck.DaodejingStudy.stirringAndGuarding", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"kind": "def", "line": 272, "name": "Recheck.DaodejingStudy.throughout", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 61, "name": "Recheck.DaodejingStudy.traceToDao", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
+{"kind": "def", "line": 269, "name": "Recheck.DaodejingStudy.watch", "path": "notes/checks/DaodejingStudy.lean", "terms": []}
 {"kind": "structure", "line": 10, "name": "Recheck.Decimals.Decimal", "path": "notes/checks/Decimals.lean", "terms": []}
 {"kind": "abbrev", "line": 91, "name": "Recheck.Decimals.Positive", "path": "notes/checks/Decimals.lean", "terms": []}
 {"kind": "def", "line": 228, "name": "Recheck.Decimals.arrangement", "path": "notes/checks/Decimals.lean", "terms": ["PhilosophyLean.Russell.Book.Correlator", "Recheck.Decimals.Decimal", "Recheck.Decimals.Positive", "Recheck.Decimals.place", "Recheck.Decimals.precedes", "Recheck.Decimals.sooner"]}
@@ -9156,37 +9118,36 @@
 {"calls": [], "kind": "theorem", "line": 604, "name": "Recheck.Selections.uniqueCode", "path": "notes/checks/Selections.lean", "terms": ["Recheck.Selections.code"]}
 {"calls": ["PhilosophyLean.Frege.equalNumberExtensions", "PhilosophyLean.Frege.equinumerousOfEqualNumberExtensions"], "kind": "theorem", "line": 25, "name": "Recheck.Selections.witness", "path": "notes/checks/Selections.lean", "terms": ["PhilosophyLean.Russell.Book.Bundle", "PhilosophyLean.Russell.Book.InductiveNumber", "PhilosophyLean.Russell.Book.Infinite.Practical", "Recheck.Selections.EM"]}
 {"calls": ["PhilosophyLean.Frege.equalNumberExtensions", "PhilosophyLean.Frege.equinumerousOfEqualNumberExtensions", "Recheck.Selections.allSizes", "Recheck.Selections.bounded", "Recheck.Selections.finitePart", "Recheck.Selections.numbered"], "kind": "theorem", "line": 776, "name": "Recheck.Selections.world", "path": "notes/checks/Selections.lean", "terms": ["PhilosophyLean.Frege.numberExtension", "PhilosophyLean.Russell.Book.InductiveNumber", "Recheck.Selections.EM", "Recheck.Selections.Infinity"]}
-{"kind": "inductive", "line": 247, "name": "Recheck.SongMingStudy.Aim", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"kind": "structure", "line": 28, "name": "Recheck.SongMingStudy.Change", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"kind": "inductive", "line": 33, "name": "Recheck.SongMingStudy.Rounds", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"kind": "inductive", "line": 182, "name": "Recheck.SongMingStudy.Side", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"kind": "def", "line": 185, "name": "Recheck.SongMingStudy.across", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side"]}
-{"calls": [], "kind": "theorem", "line": 150, "name": "Recheck.SongMingStudy.addRecord", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.fits"]}
-{"calls": [], "kind": "theorem", "line": 39, "name": "Recheck.SongMingStudy.arbitrarilyMany", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Change", "Recheck.SongMingStudy.Rounds"]}
-{"calls": [], "kind": "theorem", "line": 160, "name": "Recheck.SongMingStudy.commonStage", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"kind": "def", "line": 94, "name": "Recheck.SongMingStudy.compatible", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"kind": "def", "line": 97, "name": "Recheck.SongMingStudy.covered", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 229, "name": "Recheck.SongMingStudy.coveredObjects", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.doneOn", "Recheck.SongMingStudy.inView"]}
-{"kind": "def", "line": 225, "name": "Recheck.SongMingStudy.doneOn", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"calls": ["Recheck.SongMingStudy.twoWordings"], "kind": "theorem", "line": 12, "name": "Recheck.SongMingStudy.doubleNegation", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"kind": "def", "line": 251, "name": "Recheck.SongMingStudy.enacted", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Aim"]}
-{"calls": [], "kind": "theorem", "line": 256, "name": "Recheck.SongMingStudy.everyMatter", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Aim", "Recheck.SongMingStudy.enacted"]}
-{"kind": "def", "line": 91, "name": "Recheck.SongMingStudy.fits", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"kind": "def", "line": 222, "name": "Recheck.SongMingStudy.inView", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 50, "name": "Recheck.SongMingStudy.laterStage", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Rounds"]}
-{"kind": "def", "line": 195, "name": "Recheck.SongMingStudy.measure", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side", "Recheck.SongMingStudy.across"]}
-{"calls": [], "kind": "theorem", "line": 266, "name": "Recheck.SongMingStudy.moreThanOneMatter", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"calls": ["Recheck.SongMingStudy.arbitrarilyMany", "Recheck.SongMingStudy.laterStage"], "kind": "theorem", "line": 60, "name": "Recheck.SongMingStudy.noLastFormless", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Change"]}
-{"calls": [], "kind": "theorem", "line": 239, "name": "Recheck.SongMingStudy.oneIntention", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.doneOn"]}
-{"calls": ["Recheck.SongMingStudy.possiblePlan", "Recheck.SongMingStudy.settledHere"], "kind": "theorem", "line": 138, "name": "Recheck.SongMingStudy.onePlan", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.compatible", "Recheck.SongMingStudy.covered", "Recheck.SongMingStudy.fits"]}
-{"calls": [], "kind": "theorem", "line": 207, "name": "Recheck.SongMingStudy.particularDirection", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side", "Recheck.SongMingStudy.measure"]}
-{"calls": [], "kind": "theorem", "line": 100, "name": "Recheck.SongMingStudy.possiblePlan", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.compatible", "Recheck.SongMingStudy.fits"]}
-{"calls": ["Recheck.SongMingStudy.arbitrarilyMany"], "kind": "theorem", "line": 72, "name": "Recheck.SongMingStudy.repeatedIndex", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Change", "Recheck.SongMingStudy.Rounds"]}
-{"calls": ["Recheck.SongMingStudy.twice"], "kind": "theorem", "line": 198, "name": "Recheck.SongMingStudy.requiredBans", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side", "Recheck.SongMingStudy.across", "Recheck.SongMingStudy.measure"]}
-{"calls": [], "kind": "theorem", "line": 120, "name": "Recheck.SongMingStudy.settledHere", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.fits"]}
-{"calls": [], "kind": "theorem", "line": 193, "name": "Recheck.SongMingStudy.twice", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side", "Recheck.SongMingStudy.across"]}
-{"calls": [], "kind": "theorem", "line": 5, "name": "Recheck.SongMingStudy.twoWordings", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 21, "name": "Recheck.SongMingStudy.withoutBridge", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"kind": "inductive", "line": 220, "name": "Recheck.SongMingStudy.Aim", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"kind": "structure", "line": 29, "name": "Recheck.SongMingStudy.Change", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"kind": "inductive", "line": 34, "name": "Recheck.SongMingStudy.Rounds", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"kind": "inductive", "line": 160, "name": "Recheck.SongMingStudy.Side", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"kind": "def", "line": 163, "name": "Recheck.SongMingStudy.across", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side"]}
+{"calls": [], "kind": "theorem", "line": 101, "name": "Recheck.SongMingStudy.agreedRecords", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.compatible", "Recheck.SongMingStudy.fits"]}
+{"calls": [], "kind": "theorem", "line": 40, "name": "Recheck.SongMingStudy.arbitrarilyMany", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Change", "Recheck.SongMingStudy.Rounds"]}
+{"kind": "def", "line": 97, "name": "Recheck.SongMingStudy.compatible", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 125, "name": "Recheck.SongMingStudy.conflictingClaim", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.fits"]}
+{"kind": "def", "line": 198, "name": "Recheck.SongMingStudy.doneOn", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 11, "name": "Recheck.SongMingStudy.doubtAndClarity", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"kind": "def", "line": 224, "name": "Recheck.SongMingStudy.enacted", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Aim"]}
+{"calls": [], "kind": "theorem", "line": 230, "name": "Recheck.SongMingStudy.everyMatter", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Aim", "Recheck.SongMingStudy.enacted"]}
+{"calls": [], "kind": "theorem", "line": 5, "name": "Recheck.SongMingStudy.fairnessInAction", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 133, "name": "Recheck.SongMingStudy.finiteComparison", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"kind": "def", "line": 94, "name": "Recheck.SongMingStudy.fits", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 111, "name": "Recheck.SongMingStudy.fixedByDeed", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.fits"]}
+{"calls": ["Recheck.SongMingStudy.laterWithQi"], "kind": "theorem", "line": 78, "name": "Recheck.SongMingStudy.formAppearsAgain", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Change"]}
+{"calls": ["Recheck.SongMingStudy.scopeOfRectification"], "kind": "theorem", "line": 241, "name": "Recheck.SongMingStudy.fromActsToSincerity", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Aim", "Recheck.SongMingStudy.doneOn", "Recheck.SongMingStudy.enacted", "Recheck.SongMingStudy.inView"]}
+{"kind": "def", "line": 195, "name": "Recheck.SongMingStudy.inView", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 51, "name": "Recheck.SongMingStudy.laterStage", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Rounds"]}
+{"calls": ["Recheck.SongMingStudy.arbitrarilyMany", "Recheck.SongMingStudy.laterStage"], "kind": "theorem", "line": 62, "name": "Recheck.SongMingStudy.laterWithQi", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Change"]}
+{"calls": ["Recheck.SongMingStudy.oppositeDirection"], "kind": "theorem", "line": 185, "name": "Recheck.SongMingStudy.mannersAndLoyalty", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side", "Recheck.SongMingStudy.measure"]}
+{"kind": "def", "line": 173, "name": "Recheck.SongMingStudy.measure", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side", "Recheck.SongMingStudy.across"]}
+{"calls": ["Recheck.SongMingStudy.doubtAndClarity"], "kind": "theorem", "line": 17, "name": "Recheck.SongMingStudy.naturalDiscernment", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"calls": ["Recheck.SongMingStudy.twice"], "kind": "theorem", "line": 177, "name": "Recheck.SongMingStudy.oppositeDirection", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side", "Recheck.SongMingStudy.across", "Recheck.SongMingStudy.measure"]}
+{"calls": [], "kind": "theorem", "line": 201, "name": "Recheck.SongMingStudy.scopeOfRectification", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.doneOn", "Recheck.SongMingStudy.inView"]}
+{"calls": [], "kind": "theorem", "line": 211, "name": "Recheck.SongMingStudy.seasonalCare", "path": "notes/checks/SongMingStudy.lean", "terms": []}
+{"calls": ["Recheck.SongMingStudy.agreedRecords", "Recheck.SongMingStudy.fixedByDeed"], "kind": "theorem", "line": 118, "name": "Recheck.SongMingStudy.settlementOfBoundaries", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.compatible", "Recheck.SongMingStudy.fits"]}
+{"calls": [], "kind": "theorem", "line": 171, "name": "Recheck.SongMingStudy.twice", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side", "Recheck.SongMingStudy.across"]}
 {"calls": [], "kind": "theorem", "line": 178, "name": "Recheck.SpinozaStudy.activeDesire", "path": "notes/checks/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 207, "name": "Recheck.SpinozaStudy.consequencesInView", "path": "notes/checks/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 35, "name": "Recheck.SpinozaStudy.counselAndPact", "path": "notes/checks/Spinoza.lean", "terms": []}
@@ -9422,46 +9383,46 @@
 {"calls": [], "kind": "theorem", "line": 516, "name": "Recheck.Zermelo.twoDistricts", "path": "notes/checks/Zermelo.lean", "terms": ["PhilosophyLean.Russell.Book.Selector", "Recheck.Zermelo.EM", "Recheck.Zermelo.SameList"]}
 {"calls": ["Recheck.Zermelo.agrees", "Recheck.Zermelo.compareChains", "Recheck.Zermelo.exhausts"], "kind": "theorem", "line": 204, "name": "Recheck.Zermelo.wellOrder", "path": "notes/checks/Zermelo.lean", "terms": ["Recheck.Zermelo.Choice", "Recheck.Zermelo.EM", "Recheck.Zermelo.Earlier", "Recheck.Zermelo.Follows", "Recheck.Zermelo.Mark"]}
 {"calls": ["Recheck.Zermelo.fromOrder", "Recheck.Zermelo.wellOrder"], "kind": "theorem", "line": 243, "name": "Recheck.Zermelo.zermelo", "path": "notes/checks/Zermelo.lean", "terms": ["PhilosophyLean.Russell.Book.WellOrdered", "Recheck.Zermelo.Choice", "Recheck.Zermelo.EM", "Recheck.Zermelo.Mark"]}
-{"calls": [], "kind": "theorem", "line": 51, "name": "Roundtrip.Analects.absentFromSacrifice", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 165, "name": "Roundtrip.Analects.acceptingTheMedicine", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 33, "name": "Roundtrip.Analects.acknowledgingKnowledge", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 83, "name": "Roundtrip.Analects.afterYanHui", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 141, "name": "Roundtrip.Analects.basketAndProgress", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 73, "name": "Roundtrip.Analects.capacityAndKnowledge", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 92, "name": "Roundtrip.Analects.correspondingAims", "path": "chapters/Analects.lean", "terms": []}
-{"calls": ["Roundtrip.Analects.priorConditions"], "kind": "theorem", "line": 284, "name": "Roundtrip.Analects.courtInstruction", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 324, "name": "Roundtrip.Analects.dailyAndMonthly", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 181, "name": "Roundtrip.Analects.disciplesAndAdvice", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 194, "name": "Roundtrip.Analects.fourInjunctions", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 255, "name": "Roundtrip.Analects.gatekeepersDescription", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 339, "name": "Roundtrip.Analects.instructionAndPunishment", "path": "chapters/Analects.lean", "terms": []}
-{"calls": ["Roundtrip.Analects.priorConditions"], "kind": "theorem", "line": 347, "name": "Roundtrip.Analects.learningAndKnowingRites", "path": "chapters/Analects.lean", "terms": []}
-{"calls": ["Roundtrip.Analects.twoOccasions"], "kind": "theorem", "line": 110, "name": "Roundtrip.Analects.learningFromCompanions", "path": "chapters/Analects.lean", "terms": []}
-{"calls": ["Roundtrip.Analects.namesToConduct"], "kind": "theorem", "line": 228, "name": "Roundtrip.Analects.limitsOfRectification", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 213, "name": "Roundtrip.Analects.namesToConduct", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 292, "name": "Roundtrip.Analects.nearnessWithoutIdentity", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 173, "name": "Roundtrip.Analects.priorConditions", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 17, "name": "Roundtrip.Analects.rareSubclass", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 261, "name": "Roundtrip.Analects.reasonsForJudgment", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 205, "name": "Roundtrip.Analects.refrainFromImposition", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 102, "name": "Roundtrip.Analects.returningWithThree", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 120, "name": "Roundtrip.Analects.ritualConstraint", "path": "chapters/Analects.lean", "terms": []}
-{"calls": ["Roundtrip.Analects.gatekeepersDescription"], "kind": "theorem", "line": 316, "name": "Roundtrip.Analects.serviceForJustice", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 276, "name": "Roundtrip.Analects.severalKindsOfFriends", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 298, "name": "Roundtrip.Analects.sixObscurations", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 158, "name": "Roundtrip.Analects.speechInContext", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 24, "name": "Roundtrip.Analects.studyAndReflection", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 6, "name": "Roundtrip.Analects.theObjectOfPractice", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 130, "name": "Roundtrip.Analects.theScholarsBurden", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 306, "name": "Roundtrip.Analects.threeOfYin", "path": "chapters/Analects.lean", "terms": []}
-{"calls": ["Roundtrip.Analects.refrainFromImposition"], "kind": "theorem", "line": 268, "name": "Roundtrip.Analects.throughoutLife", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 334, "name": "Roundtrip.Analects.trustHasAnAddressee", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 64, "name": "Roundtrip.Analects.twoOccasions", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 43, "name": "Roundtrip.Analects.useOfRitesAndMusic", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 245, "name": "Roundtrip.Analects.variantResponses", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 56, "name": "Roundtrip.Analects.wealthAndItsAcquisition", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 151, "name": "Roundtrip.Analects.winterDistinguishes", "path": "chapters/Analects.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 78, "name": "Roundtrip.Analects.wishAndPerformance", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 142, "name": "Roundtrip.Analects.aTeacherOnTheWay", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 39, "name": "Roundtrip.Analects.acknowledgingKnowledge", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 66, "name": "Roundtrip.Analects.choosingToStay", "path": "chapters/Analects.lean", "terms": []}
+{"calls": ["Roundtrip.Analects.namesToConduct"], "kind": "theorem", "line": 259, "name": "Roundtrip.Analects.conditionsForThePeople", "path": "chapters/Analects.lean", "terms": []}
+{"calls": ["Roundtrip.Analects.priorConditions"], "kind": "theorem", "line": 329, "name": "Roundtrip.Analects.courtInstruction", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 375, "name": "Roundtrip.Analects.dailyAndMonthly", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 286, "name": "Roundtrip.Analects.descriptionAtTheGate", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 365, "name": "Roundtrip.Analects.dutiesAndService", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 15, "name": "Roundtrip.Analects.fewWhoFavourDisorder", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 314, "name": "Roundtrip.Analects.friendships", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 133, "name": "Roundtrip.Analects.furtherInstruction", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 297, "name": "Roundtrip.Analects.groundsForEach", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 120, "name": "Roundtrip.Analects.helpingOthersInTheSameAim", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 108, "name": "Roundtrip.Analects.huiAndTheLiving", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 394, "name": "Roundtrip.Analects.instructionAndPunishment", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 186, "name": "Roundtrip.Analects.lateWithering", "path": "chapters/Analects.lean", "terms": []}
+{"calls": ["Roundtrip.Analects.priorConditions"], "kind": "theorem", "line": 402, "name": "Roundtrip.Analects.learningAndKnowingRites", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 195, "name": "Roundtrip.Analects.mannerOfSpeaking", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 84, "name": "Roundtrip.Analects.namesAndTasks", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 244, "name": "Roundtrip.Analects.namesToConduct", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 337, "name": "Roundtrip.Analects.natureAndPractice", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 210, "name": "Roundtrip.Analects.priorConditions", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 385, "name": "Roundtrip.Analects.priorTrust", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 202, "name": "Roundtrip.Analects.receivingKangzisMedicine", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 236, "name": "Roundtrip.Analects.refrainFromImposition", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 276, "name": "Roundtrip.Analects.respondingToResentment", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 74, "name": "Roundtrip.Analects.responsesToThoseSeen", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 49, "name": "Roundtrip.Analects.ritesAndMusicWithoutRen", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 156, "name": "Roundtrip.Analects.ritualConstraint", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 58, "name": "Roundtrip.Analects.sacrificeForMe", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 226, "name": "Roundtrip.Analects.scopeOfFour", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 348, "name": "Roundtrip.Analects.sixObscurations", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 166, "name": "Roundtrip.Analects.theScholarsBurden", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 356, "name": "Roundtrip.Analects.threeRenOfYin", "path": "chapters/Analects.lean", "terms": []}
+{"calls": ["Roundtrip.Analects.refrainFromImposition"], "kind": "theorem", "line": 306, "name": "Roundtrip.Analects.throughoutLife", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 177, "name": "Roundtrip.Analects.twoBaskets", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 27, "name": "Roundtrip.Analects.twoWarningsAboutLearning", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 218, "name": "Roundtrip.Analects.urgeAndCheck", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 6, "name": "Roundtrip.Analects.whatWasLearnedAndPractised", "path": "chapters/Analects.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 98, "name": "Roundtrip.Analects.zigongsWishes", "path": "chapters/Analects.lean", "terms": []}
 {"kind": "def", "line": 75, "name": "Roundtrip.Aristotle.Apart", "path": "chapters/Aristotle.lean", "terms": []}
 {"kind": "def", "line": 441, "name": "Roundtrip.Aristotle.BySpecies", "path": "chapters/Aristotle.lean", "terms": ["Roundtrip.Aristotle.Each"]}
 {"kind": "def", "line": 192, "name": "Roundtrip.Aristotle.Converts", "path": "chapters/Aristotle.lean", "terms": ["Roundtrip.Aristotle.Scene", "Roundtrip.Aristotle.SkyTerm"]}
@@ -9538,87 +9499,87 @@
 {"calls": ["Roundtrip.Aristotle.barbara"], "kind": "theorem", "line": 199, "name": "Roundtrip.Aristotle.syllogism", "path": "chapters/Aristotle.lean", "terms": ["Roundtrip.Aristotle.Each", "Roundtrip.Aristotle.Scene", "Roundtrip.Aristotle.SkyTerm", "Roundtrip.Aristotle.Via"]}
 {"calls": [], "kind": "theorem", "line": 406, "name": "Roundtrip.Aristotle.ultimateEnd", "path": "chapters/Aristotle.lean", "terms": ["Roundtrip.Aristotle.Reaches", "Roundtrip.Aristotle.Terminal"]}
 {"calls": [], "kind": "theorem", "line": 370, "name": "Roundtrip.Aristotle.uniformSource", "path": "chapters/Aristotle.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 391, "name": "Roundtrip.Daodejing.apparentLackDoesNotDisable", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 38, "name": "Roundtrip.Daodejing.bellowsBeyondEachStroke", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 101, "name": "Roundtrip.Daodejing.bellyAndEyes", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 92, "name": "Roundtrip.Daodejing.blockedOpening", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.apparentLackDoesNotDisable"], "kind": "theorem", "line": 684, "name": "Roundtrip.Daodejing.boatsWithoutTravel", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.constantEscapesFixing"], "kind": "theorem", "line": 212, "name": "Roundtrip.Daodejing.callingItDao", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.apparentLackDoesNotDisable"], "kind": "theorem", "line": 617, "name": "Roundtrip.Daodejing.careWithoutSelfExaltation", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 419, "name": "Roundtrip.Daodejing.accomplishedAccordingToThings", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 518, "name": "Roundtrip.Daodejing.aimsAndPoverty", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 560, "name": "Roundtrip.Daodejing.attachmentAndWelcome", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 110, "name": "Roundtrip.Daodejing.bellyAndEyes", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 587, "name": "Roundtrip.Daodejing.careAtTheEnd", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 139, "name": "Roundtrip.Daodejing.carefulStillnessAndMotion", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 471, "name": "Roundtrip.Daodejing.causesAndOrderOfGrowth", "path": "chapters/Daodejing.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 12, "name": "Roundtrip.Daodejing.comparativePair", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 577, "name": "Roundtrip.Daodejing.compassionAndCourage", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 505, "name": "Roundtrip.Daodejing.concealedTurn", "path": "chapters/Daodejing.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 6, "name": "Roundtrip.Daodejing.constantEscapesFixing", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 384, "name": "Roundtrip.Daodejing.costOfHoarding", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 466, "name": "Roundtrip.Daodejing.courtAndGranary", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 473, "name": "Roundtrip.Daodejing.cultivationAtItsOwnScale", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.noFootholdForHarm"], "kind": "theorem", "line": 636, "name": "Roundtrip.Daodejing.deathAsDeterrent", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 320, "name": "Roundtrip.Daodejing.desireAfterTransformation", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 418, "name": "Roundtrip.Daodejing.diminishToRest", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.noDisplayNoBoasting"], "kind": "theorem", "line": 201, "name": "Roundtrip.Daodejing.displayAndMeritAcrossChapters", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 600, "name": "Roundtrip.Daodejing.easeAndObstruction", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 375, "name": "Roundtrip.Daodejing.entryWithoutGap", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 560, "name": "Roundtrip.Daodejing.evasionOfSchemes", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 308, "name": "Roundtrip.Daodejing.expansionMustPrecede", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 407, "name": "Roundtrip.Daodejing.fartherAndLess", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 111, "name": "Roundtrip.Daodejing.favourAcrossChanges", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.stormAndHumanLimit"], "kind": "theorem", "line": 257, "name": "Roundtrip.Daodejing.forceAsStorm", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 247, "name": "Roundtrip.Daodejing.forcingAndHolding", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 46, "name": "Roundtrip.Daodejing.gateOfTheMysterious", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 353, "name": "Roundtrip.Daodejing.generationThroughBeing", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 266, "name": "Roundtrip.Daodejing.gloryAfterVictory", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 132, "name": "Roundtrip.Daodejing.gradualClearing", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 397, "name": "Roundtrip.Daodejing.horsesAtHomeAndFront", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 179, "name": "Roundtrip.Daodejing.imageAndThingWithin", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.apparentLackDoesNotDisable"], "kind": "theorem", "line": 480, "name": "Roundtrip.Daodejing.infantGrip", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 435, "name": "Roundtrip.Daodejing.kindAcrossBothCases", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 486, "name": "Roundtrip.Daodejing.knowingAndSpeaking", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 140, "name": "Roundtrip.Daodejing.knowingConstancy", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 281, "name": "Roundtrip.Daodejing.knowingOthersAndOneself", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 274, "name": "Roundtrip.Daodejing.knowingWhereToStop", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 362, "name": "Roundtrip.Daodejing.laughterIsNoCriterion", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 591, "name": "Roundtrip.Daodejing.nearlyLosingTheTreasures", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 186, "name": "Roundtrip.Daodejing.noDisplayNoBoasting", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 441, "name": "Roundtrip.Daodejing.noFootholdForHarm", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.removeTwoOccasions"], "kind": "theorem", "line": 228, "name": "Roundtrip.Daodejing.noOneCastAside", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 552, "name": "Roundtrip.Daodejing.nonInterferenceAndFailure", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 76, "name": "Roundtrip.Daodejing.noneCanKeepAFullHall", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 85, "name": "Roundtrip.Daodejing.nurtureWithoutRule", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 650, "name": "Roundtrip.Daodejing.oneBodyAcrossLifeAndDeath", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 120, "name": "Roundtrip.Daodejing.oneObjectThreeApproaches", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 498, "name": "Roundtrip.Daodejing.prohibitionsAndPoverty", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 609, "name": "Roundtrip.Daodejing.recognitionOfIgnorance", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 661, "name": "Roundtrip.Daodejing.reduceExcessFillLack", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 412, "name": "Roundtrip.Daodejing.costOfHoarding", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 678, "name": "Roundtrip.Daodejing.courageAndItsApplication", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 616, "name": "Roundtrip.Daodejing.courageFromCare", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 219, "name": "Roundtrip.Daodejing.creditBeforeBoasting", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 495, "name": "Roundtrip.Daodejing.cultivationReachesTheHousehold", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": ["Roundtrip.Daodejing.noFootholdForHarm"], "kind": "theorem", "line": 690, "name": "Roundtrip.Daodejing.deathAsDeterrent", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 346, "name": "Roundtrip.Daodejing.desireAfterTransformation", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 537, "name": "Roundtrip.Daodejing.earlyReturnAndLastingRule", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 335, "name": "Roundtrip.Daodejing.enoughAndStillSeeking", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 403, "name": "Roundtrip.Daodejing.entryWithoutGap", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 637, "name": "Roundtrip.Daodejing.facingTheLossOfTheTreasures", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 168, "name": "Roundtrip.Daodejing.filialCareAndLoyalty", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": ["Roundtrip.Daodejing.stormAndHumanLimit"], "kind": "theorem", "line": 273, "name": "Roundtrip.Daodejing.forceAsStorm", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 263, "name": "Roundtrip.Daodejing.forcingAndHolding", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 227, "name": "Roundtrip.Daodejing.formAndStyle", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 527, "name": "Roundtrip.Daodejing.fortuneAndMisfortune", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 598, "name": "Roundtrip.Daodejing.fromDevicesToEvasion", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 50, "name": "Roundtrip.Daodejing.gateOfTheMysterious", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 282, "name": "Roundtrip.Daodejing.gloryAfterVictory", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 440, "name": "Roundtrip.Daodejing.goingFarWithoutTheRoot", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 316, "name": "Roundtrip.Daodejing.greatAndSmallWithoutMastery", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": ["Roundtrip.Daodejing.removeTwoOccasions"], "kind": "theorem", "line": 244, "name": "Roundtrip.Daodejing.heartsAndConduct", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 429, "name": "Roundtrip.Daodejing.horsesAndOutwardSeeking", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 733, "name": "Roundtrip.Daodejing.hurtAfterSettlement", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 458, "name": "Roundtrip.Daodejing.kindAcrossBothCases", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 649, "name": "Roundtrip.Daodejing.knowingAndDoingUnderObstacles", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 481, "name": "Roundtrip.Daodejing.knowingAndKeepingTheMother", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 300, "name": "Roundtrip.Daodejing.knowingAndMeasuringOneself", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 147, "name": "Roundtrip.Daodejing.knowingConstancy", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 160, "name": "Roundtrip.Daodejing.knowingOfTheRuler", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 670, "name": "Roundtrip.Daodejing.knowingWithoutDisplaying", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 513, "name": "Roundtrip.Daodejing.knowledgeAndSpeech", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 387, "name": "Roundtrip.Daodejing.laughterWhenHearingDao", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 449, "name": "Roundtrip.Daodejing.lesseningToNonaction", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 742, "name": "Roundtrip.Daodejing.needForBoatsAndCarriages", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 204, "name": "Roundtrip.Daodejing.noDisplayNoBoasting", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 464, "name": "Roundtrip.Daodejing.noFootholdForHarm", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 80, "name": "Roundtrip.Daodejing.noneCanKeepAFullHall", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 89, "name": "Roundtrip.Daodejing.nurtureWithoutAppropriation", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 716, "name": "Roundtrip.Daodejing.objectsOfGiving", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 290, "name": "Roundtrip.Daodejing.officeAndStopping", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 705, "name": "Roundtrip.Daodejing.oneBodyAcrossLifeAndDeath", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 127, "name": "Roundtrip.Daodejing.oneObjectThreeApproaches", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 488, "name": "Roundtrip.Daodejing.palaceFieldsAndStores", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 176, "name": "Roundtrip.Daodejing.readingTheThreeTogether", "path": "chapters/Daodejing.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 23, "name": "Roundtrip.Daodejing.removeTwoOccasions", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 642, "name": "Roundtrip.Daodejing.removingOneCause", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 153, "name": "Roundtrip.Daodejing.reportsOfThePeople", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 458, "name": "Roundtrip.Daodejing.returnToTheRoot", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 346, "name": "Roundtrip.Daodejing.riskOfRupture", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 512, "name": "Roundtrip.Daodejing.rootOfLastingRule", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 221, "name": "Roundtrip.Daodejing.rulerAndFoundation", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 55, "name": "Roundtrip.Daodejing.selfAsBeneficiary", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 368, "name": "Roundtrip.Daodejing.sharedGenerativeStages", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.kindAcrossBothCases"], "kind": "theorem", "line": 536, "name": "Roundtrip.Daodejing.shelterForBoth", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 569, "name": "Roundtrip.Daodejing.speechAndConduct", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 520, "name": "Roundtrip.Daodejing.spiritsAndSage", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 448, "name": "Roundtrip.Daodejing.stagesOfFormation", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 193, "name": "Roundtrip.Daodejing.stormAndHumanLimit", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 238, "name": "Roundtrip.Daodejing.streamAndValley", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": ["Roundtrip.Daodejing.knowingAndSpeaking"], "kind": "theorem", "line": 691, "name": "Roundtrip.Daodejing.threeExclusions", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 625, "name": "Roundtrip.Daodejing.twoDirectionsOfCourage", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 529, "name": "Roundtrip.Daodejing.twoRolesOfTaking", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 289, "name": "Roundtrip.Daodejing.twoWarrantsForNaming", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 300, "name": "Roundtrip.Daodejing.unexhaustedInUse", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 31, "name": "Roundtrip.Daodejing.unknownParent", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 584, "name": "Roundtrip.Daodejing.usingOthersStrength", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 335, "name": "Roundtrip.Daodejing.virtueNotClaimed", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 172, "name": "Roundtrip.Daodejing.voiceApartFromTheCrowd", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 668, "name": "Roundtrip.Daodejing.waterAndBreakingHardness", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 66, "name": "Roundtrip.Daodejing.waterWithoutRivalry", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 676, "name": "Roundtrip.Daodejing.whatSurvivesSettlement", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 159, "name": "Roundtrip.Daodejing.whenFilialCareStandsOut", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 165, "name": "Roundtrip.Daodejing.whereTheThreeBelong", "path": "chapters/Daodejing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 544, "name": "Roundtrip.Daodejing.workAtTheBeginning", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 42, "name": "Roundtrip.Daodejing.respondingToThePlayer", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 372, "name": "Roundtrip.Daodejing.retainingTheGroundOfClarity", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 380, "name": "Roundtrip.Daodejing.returnThroughBeing", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 237, "name": "Roundtrip.Daodejing.rulerAndFoundation", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 696, "name": "Roundtrip.Daodejing.rulersAndPeople", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 659, "name": "Roundtrip.Daodejing.seeingIllnessAsIllness", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 59, "name": "Roundtrip.Daodejing.selfAsBeneficiary", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 396, "name": "Roundtrip.Daodejing.sharedGenerativeStages", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 550, "name": "Roundtrip.Daodejing.spiritAndSageLeavePeopleUnhurt", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 120, "name": "Roundtrip.Daodejing.startledAtGainAndLoss", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 211, "name": "Roundtrip.Daodejing.stormAndHumanLimit", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 504, "name": "Roundtrip.Daodejing.suppleAndFirmGrip", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 327, "name": "Roundtrip.Daodejing.tasteAndLastingUse", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": ["Roundtrip.Daodejing.knowledgeAndSpeech"], "kind": "theorem", "line": 752, "name": "Roundtrip.Daodejing.threeExclusions", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 254, "name": "Roundtrip.Daodejing.threeReturns", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 567, "name": "Roundtrip.Daodejing.treasuringAndHoldingToDao", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 31, "name": "Roundtrip.Daodejing.uncertainOriginAndPriorHeaven", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 361, "name": "Roundtrip.Daodejing.upperVirtueWithoutAName", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 630, "name": "Roundtrip.Daodejing.usingOthersStrength", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 102, "name": "Roundtrip.Daodejing.vesselReceives", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 725, "name": "Roundtrip.Daodejing.waterInBothComparisons", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 70, "name": "Roundtrip.Daodejing.waterWithoutRivalry", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 194, "name": "Roundtrip.Daodejing.whatTheCompletedReveal", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 185, "name": "Roundtrip.Daodejing.whatTheCrowdHolds", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 607, "name": "Roundtrip.Daodejing.wordsAndPlace", "path": "chapters/Daodejing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 579, "name": "Roundtrip.Daodejing.workAtTheBeginning", "path": "chapters/Daodejing.lean", "terms": []}
 {"kind": "def", "line": 141, "name": "Roundtrip.Descartes.Adequate", "path": "chapters/Descartes.lean", "terms": ["Roundtrip.Descartes.Origin"]}
 {"kind": "inductive", "line": 387, "name": "Roundtrip.Descartes.Ground", "path": "chapters/Descartes.lean", "terms": []}
 {"kind": "def", "line": 200, "name": "Roundtrip.Descartes.Guarantee", "path": "chapters/Descartes.lean", "terms": ["Roundtrip.Descartes.Illuminated", "Roundtrip.Descartes.Judgment"]}
@@ -9836,42 +9797,42 @@
 {"calls": ["Roundtrip.Marx.valorization"], "kind": "theorem", "line": 377, "name": "Roundtrip.Marx.wage_appearance", "path": "chapters/Marx.lean", "terms": ["Roundtrip.Marx.Day", "Roundtrip.Marx.Increment", "Roundtrip.Marx.advance", "Roundtrip.Marx.hours", "Roundtrip.Marx.product", "Roundtrip.Marx.wage"]}
 {"calls": ["Roundtrip.Marx.common_is_general"], "kind": "theorem", "line": 226, "name": "Roundtrip.Marx.wheat_prices", "path": "chapters/Marx.lean", "terms": ["Roundtrip.Marx.General", "Roundtrip.Marx.Good", "Roundtrip.Marx.Quote", "Roundtrip.Marx.Table"]}
 {"calls": ["Roundtrip.Marx.gain_and_loss", "Roundtrip.Marx.valorization"], "kind": "theorem", "line": 292, "name": "Roundtrip.Marx.yarn_case", "path": "chapters/Marx.lean", "terms": ["Roundtrip.Marx.Day", "Roundtrip.Marx.Increment", "Roundtrip.Marx.Transfers", "Roundtrip.Marx.advance", "Roundtrip.Marx.hours", "Roundtrip.Marx.product", "Roundtrip.Marx.wage"]}
-{"calls": [], "kind": "theorem", "line": 134, "name": "Roundtrip.SongMing.acknowledgedLimit", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 143, "name": "Roundtrip.SongMing.acknowledgeIgnorance", "path": "chapters/SongMing.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 32, "name": "Roundtrip.SongMing.action", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 16, "name": "Roundtrip.SongMing.alternation", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 44, "name": "Roundtrip.SongMing.approach", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 123, "name": "Roundtrip.SongMing.appropriation", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 205, "name": "Roundtrip.SongMing.blockedNose", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": ["Roundtrip.SongMing.kinInDistress"], "kind": "theorem", "line": 107, "name": "Roundtrip.SongMing.careAsFilial", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 186, "name": "Roundtrip.SongMing.claimToKnowledge", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 141, "name": "Roundtrip.SongMing.eachAndAll", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": ["Roundtrip.SongMing.xuAiObjection"], "kind": "theorem", "line": 192, "name": "Roundtrip.SongMing.failedSubstitution", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 48, "name": "Roundtrip.SongMing.fairBothWays", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 220, "name": "Roundtrip.SongMing.aversionOnSmelling", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": ["Roundtrip.SongMing.kinInDistress"], "kind": "theorem", "line": 115, "name": "Roundtrip.SongMing.careAsFilial", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 266, "name": "Roundtrip.SongMing.careWithoutObstruction", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 68, "name": "Roundtrip.SongMing.courseOfQi", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 51, "name": "Roundtrip.SongMing.fairnessAndAbility", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 154, "name": "Roundtrip.SongMing.firstInstruction", "path": "chapters/SongMing.lean", "terms": []}
 {"calls": ["Roundtrip.SongMing.action", "Roundtrip.SongMing.stillness"], "kind": "theorem", "line": 37, "name": "Roundtrip.SongMing.fourAttainments", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 226, "name": "Roundtrip.SongMing.fourCases", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 63, "name": "Roundtrip.SongMing.gatherDisperse", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 175, "name": "Roundtrip.SongMing.hiddenIntention", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 84, "name": "Roundtrip.SongMing.iceAndWater", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 238, "name": "Roundtrip.SongMing.intentionalObject", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": ["Roundtrip.SongMing.gatherDisperse"], "kind": "theorem", "line": 73, "name": "Roundtrip.SongMing.invisibleQi", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 102, "name": "Roundtrip.SongMing.kinInDistress", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 231, "name": "Roundtrip.SongMing.manifestCare", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 148, "name": "Roundtrip.SongMing.noGap", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 127, "name": "Roundtrip.SongMing.noNeglect", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 247, "name": "Roundtrip.SongMing.oneUnfinishedAct", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 97, "name": "Roundtrip.SongMing.originWithoutBound", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 212, "name": "Roundtrip.SongMing.painSubject", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 115, "name": "Roundtrip.SongMing.practiceToJoy", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": ["Roundtrip.SongMing.noGap", "Roundtrip.SongMing.progressWithoutBreakthrough"], "kind": "theorem", "line": 159, "name": "Roundtrip.SongMing.progressStillPartial", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 153, "name": "Roundtrip.SongMing.progressWithoutBreakthrough", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 6, "name": "Roundtrip.SongMing.returnToMotion", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 91, "name": "Roundtrip.SongMing.severance", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 169, "name": "Roundtrip.SongMing.sincerityPossible", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 198, "name": "Roundtrip.SongMing.smellAtOnce", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 282, "name": "Roundtrip.SongMing.goodUndoneOrEvilUnremoved", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 90, "name": "Roundtrip.SongMing.hiddenInDispersal", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": ["Roundtrip.SongMing.insightAfterInquiry"], "kind": "theorem", "line": 174, "name": "Roundtrip.SongMing.inquiryAndKnowledge", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 165, "name": "Roundtrip.SongMing.insightAfterInquiry", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 110, "name": "Roundtrip.SongMing.kinInDistress", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 131, "name": "Roundtrip.SongMing.learnedAsOnesOwn", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 274, "name": "Roundtrip.SongMing.matterOfIntention", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 6, "name": "Roundtrip.SongMing.movementResumes", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": ["Roundtrip.SongMing.fourAttainments"], "kind": "theorem", "line": 44, "name": "Roundtrip.SongMing.nearingSagehood", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 160, "name": "Roundtrip.SongMing.noGap", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 193, "name": "Roundtrip.SongMing.noUnrealIntention", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 226, "name": "Roundtrip.SongMing.noseObstructed", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 234, "name": "Roundtrip.SongMing.personallyFelt", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 205, "name": "Roundtrip.SongMing.priorPracticeRequired", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": ["Roundtrip.SongMing.courseOfQi"], "kind": "theorem", "line": 78, "name": "Roundtrip.SongMing.qiAfterDispersal", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 18, "name": "Roundtrip.SongMing.reciprocalRoots", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 97, "name": "Roundtrip.SongMing.rejectSeparateSource", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 123, "name": "Roundtrip.SongMing.repeatedPractice", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 245, "name": "Roundtrip.SongMing.responsesToFourEncounters", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 256, "name": "Roundtrip.SongMing.sharedHumaneness", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 183, "name": "Roundtrip.SongMing.sincerityAndRectification", "path": "chapters/SongMing.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 27, "name": "Roundtrip.SongMing.stillness", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 219, "name": "Roundtrip.SongMing.wideningConcern", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 180, "name": "Roundtrip.SongMing.xuAiObjection", "path": "chapters/SongMing.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 56, "name": "Roundtrip.SongMing.yanHui", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 136, "name": "Roundtrip.SongMing.studyAndReflection", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": ["Roundtrip.SongMing.priorPracticeRequired"], "kind": "theorem", "line": 212, "name": "Roundtrip.SongMing.talkWithoutPractice", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 103, "name": "Roundtrip.SongMing.twoUsesOfBeing", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 198, "name": "Roundtrip.SongMing.xuAiOnFilialConduct", "path": "chapters/SongMing.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 58, "name": "Roundtrip.SongMing.yanHuiAtEase", "path": "chapters/SongMing.lean", "terms": []}
 {"kind": "structure", "line": 440, "name": "Roundtrip.Spinoza.P1Action", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang"]}
 {"kind": "structure", "line": 38, "name": "Roundtrip.Spinoza.P1Base", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang"]}
 {"kind": "structure", "line": 315, "name": "Roundtrip.Spinoza.P1Flow", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang"]}
@@ -10052,8 +10013,8 @@
 {"calls": [], "kind": "theorem", "line": 387, "name": "Scope.Russell.altered_twoTimes", "path": "systems/arguments/Russell.lean", "terms": ["Read.Russell.law"]}
 {"calls": [], "kind": "theorem", "line": 365, "name": "Scope.Spinoza.altered_externalLimit", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 358, "name": "Scope.Spinoza.altered_fire", "path": "systems/arguments/Spinoza.lean", "terms": ["Read.Spinoza.Decision", "Read.Spinoza.compareTexts"]}
-{"calls": [], "kind": "theorem", "line": 600, "name": "Scope.Velleman.altered_invitation", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Dinner", "Read.Velleman.after", "Read.Velleman.attends", "Read.Velleman.available"]}
-{"calls": [], "kind": "theorem", "line": 593, "name": "Scope.Velleman.altered_reinforcement", "path": "systems/arguments/Velleman.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 621, "name": "Scope.Velleman.altered_invitation", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Dinner", "Read.Velleman.after"]}
+{"calls": [], "kind": "theorem", "line": 610, "name": "Scope.Velleman.altered_reinforcement", "path": "systems/arguments/Velleman.lean", "terms": ["Read.Velleman.Backed"]}
 {"calls": ["Read.Weatherson.exchangeLoss"], "kind": "theorem", "line": 832, "name": "Scope.Weatherson.altered_caprice", "path": "systems/arguments/Weatherson.lean", "terms": ["Read.Weatherson.Permits"]}
 {"calls": [], "kind": "theorem", "line": 838, "name": "Scope.Weatherson.altered_jelly", "path": "systems/arguments/Weatherson.lean", "terms": ["Read.Weatherson.Count", "Read.Weatherson.Peak", "Read.Weatherson.blend", "Read.Weatherson.symmetric"]}
 {"calls": [], "kind": "theorem", "line": 392, "name": "Scope.Wittgenstein.altered_diary", "path": "systems/arguments/Wittgenstein.lean", "terms": ["Read.Wittgenstein.reliable"]}

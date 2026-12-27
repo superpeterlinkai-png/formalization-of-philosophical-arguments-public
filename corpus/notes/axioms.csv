@@ -135,16 +135,16 @@ Points.lean,Recheck.Points.Pair.together,"Classical.choice, propext, Quot.sound"
 Points.lean,Recheck.Points.Pair.tooSmall,"Classical.choice, propext, Quot.sound"
 Points.lean,Recheck.Points.separated,"Classical.choice, propext, Quot.sound"
 checks/AnalectsStudy.lean,Recheck.AnalectsStudy.forEachTime,
-checks/AnalectsStudy.lean,Recheck.AnalectsStudy.forgettingTime,"Classical.choice, propext, Quot.sound"
-checks/AnalectsStudy.lean,Recheck.AnalectsStudy.forcedOrder,propext
-checks/AnalectsStudy.lean,Recheck.AnalectsStudy.unaskedPair,
-checks/AnalectsStudy.lean,Recheck.AnalectsStudy.preservingTrust,propext
-checks/AnalectsStudy.lean,Recheck.AnalectsStudy.withoutTrust,propext
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.practisingShu,
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.afterArms,propext
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.afterFood,propext
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.twoNecessities,propext
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.whatRemains,"propext, Classical.choice, Quot.sound"
 checks/AnalectsStudy.lean,Recheck.AnalectsStudy.useSameSpeech,
-checks/AnalectsStudy.lean,Recheck.AnalectsStudy.alternateSpeech,
-checks/AnalectsStudy.lean,Recheck.AnalectsStudy.twoWaysToSpeak,
-checks/AnalectsStudy.lean,Recheck.AnalectsStudy.sameRecord,propext
-checks/AnalectsStudy.lean,Recheck.AnalectsStudy.canCoincide,Classical.choice
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.whereKnowledgeEnds,
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.ranYouAtCourt,
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.judgingResentment,
+checks/AnalectsStudy.lean,Recheck.AnalectsStudy.repayingKindness,
 checks/Aristotle.lean,Recheck.AristotleStudy.wallAndBreath,propext
 checks/Aristotle.lean,Recheck.AristotleStudy.horizon,"Classical.choice, propext, Quot.sound"
 checks/Aristotle.lean,Recheck.AristotleStudy.saw,
@@ -261,36 +261,36 @@ checks/CarnapExamples.lean,Recheck.CarnapStudy.sensoryDetermination,
 checks/CarnapExamples.lean,Recheck.CarnapStudy.sameAssignment,
 checks/CarnapExamples.lean,Recheck.CarnapStudy.massAndWeight,
 checks/CarnapExamples.lean,Recheck.CarnapStudy.chicagoEstimate,"Classical.choice, propext, Quot.sound"
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.twoUses,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.otherOpening,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.differentApplications,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.nameAtWork,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.titleAndForm,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.traceBack,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.precedenceAlone,propext
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.separateRhythms,propext
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.employEach,Classical.choice
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.restrictingWork,Classical.choice
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.singleWork,"propext, Classical.choice, Quot.sound"
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ownAbility,"propext, Classical.choice, Quot.sound"
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.withoutFame,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.eachDevice,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.oneByOne,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.bothDirections,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.noLowerRank,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.recordedResults,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.differentHosts,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.manyNeighbors,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.remainingHurt,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.keepTally,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.sizeAndResponse,"Classical.choice, propext, Quot.sound"
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.spaceForEach,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.commonHub,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.originAndNames,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.observingStartAndEnd,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.calledDao,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.traceToDao,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.orderOfGrowth,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.honoringDaoAndDe,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.goodPreserved,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.actingFromOneself,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.afraidToDiffer,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.speechAndAction,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.honorBeyondOffice,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.stirringAndGuarding,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.evasionAndGuile,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.joiningAndReceiving,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.quietAndLow,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.aimsOfBoth,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.preservingAndGathering,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.smallerStates,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.injuryAfterSettlement,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.mindingTheTally,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.sharedJudgment,
 checks/DaodejingStudy.lean,Recheck.DaodejingStudy.attention,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.nearTheEnd,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.careAtTheEnd,
 checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.gap,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.twoCircumstances,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.knowingIgnorance,"Classical.choice, propext, Quot.sound"
 checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.firstReading,
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.wangNote,"Classical.choice, propext, Quot.sound"
-checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.twoObjects,
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.knowledgeOfLimits,"Classical.choice, propext, Quot.sound"
+checks/DaodejingStudy.lean,Recheck.DaodejingStudy.ObjectsOfKnowing.untrustworthyClaim,
 checks/Decimals.lean,Recheck.Decimals.splitCode,propext
 checks/Decimals.lean,Recheck.Decimals.strip,"propext, Classical.choice, Quot.sound"
 checks/Decimals.lean,Recheck.Decimals.rangeExists,"propext, Classical.choice, Quot.sound"
@@ -1046,25 +1046,25 @@ checks/Selections.lean,Recheck.Selections.hierarchy,"Quot.sound, propext"
 checks/Selections.lean,Recheck.Selections.betweenMany,"Quot.sound, propext"
 checks/Selections.lean,Recheck.Selections.denseInfinity,"Quot.sound, propext"
 checks/Selections.lean,Recheck.Selections.neighbors,"Quot.sound, propext"
-checks/SongMingStudy.lean,Recheck.SongMingStudy.twoWordings,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.doubleNegation,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.withoutBridge,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.fairnessInAction,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.doubtAndClarity,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.naturalDiscernment,
 checks/SongMingStudy.lean,Recheck.SongMingStudy.arbitrarilyMany,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.laterStage,"propext, Classical.choice, Quot.sound"
-checks/SongMingStudy.lean,Recheck.SongMingStudy.noLastFormless,"propext, Classical.choice, Quot.sound"
-checks/SongMingStudy.lean,Recheck.SongMingStudy.repeatedIndex,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.possiblePlan,"Classical.choice, propext, Quot.sound"
-checks/SongMingStudy.lean,Recheck.SongMingStudy.settledHere,"Classical.choice, propext, Quot.sound"
-checks/SongMingStudy.lean,Recheck.SongMingStudy.onePlan,"Classical.choice, propext, Quot.sound"
-checks/SongMingStudy.lean,Recheck.SongMingStudy.addRecord,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.commonStage,"propext, Classical.choice, Quot.sound"
+checks/SongMingStudy.lean,Recheck.SongMingStudy.laterStage,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.laterWithQi,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.formAppearsAgain,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.agreedRecords,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.fixedByDeed,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.settlementOfBoundaries,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.conflictingClaim,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.finiteComparison,
 checks/SongMingStudy.lean,Recheck.SongMingStudy.twice,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.requiredBans,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.particularDirection,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.coveredObjects,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.oneIntention,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.oppositeDirection,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.mannersAndLoyalty,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.scopeOfRectification,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.seasonalCare,
 checks/SongMingStudy.lean,Recheck.SongMingStudy.everyMatter,
-checks/SongMingStudy.lean,Recheck.SongMingStudy.moreThanOneMatter,
+checks/SongMingStudy.lean,Recheck.SongMingStudy.fromActsToSincerity,
 checks/Spinoza.lean,Recheck.SpinozaStudy.firstInterruption,"propext, Classical.choice, Quot.sound"
 checks/Spinoza.lean,Recheck.SpinozaStudy.counselAndPact,
 checks/Spinoza.lean,Recheck.SpinozaStudy.promiseWithoutFraud,

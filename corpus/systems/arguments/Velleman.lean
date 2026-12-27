@@ -1,337 +1,323 @@
 namespace Read.Velleman
 
-/- A decision that reinforces a weaker motive. The numbers measure
-   assumed relative strengths, not amounts of rational justification. -/
-theorem reinforcement (first second : Nat) (weaker : first < second) :
-    ∃ boost : Nat, second < first + boost ∧
-      ∀ d : Nat, second < first + d ↔ boost ≤ d := by
-  refine ⟨second - first + 1, by omega, ?_⟩
-  intro d
-  omega
+/- Pp. 122–3. Compare a motive on its own with the combination
+   formed by that motive and the desire to act for reasons. -/
+def Backed {M : Type} (m d : M) (x : M) := x = m ∨ x = d
 
-/- Regulation can be present even in the absence of any attributed
-   representation of understanding as a goal. Only current self-
-   descriptions figure in this minimal model. -/
-def Fits {A : Type} (description conduct : A → Bool) :=
-  ∀ a, conduct a = description a
-def Directed {A : Type} (description conduct : A → Bool) :=
-  Fits description conduct ∧ ∃ a b, description a ≠ description b
+theorem reinforcement :
+    ∀ {M : Type} (best : M → Prop) (backs : M → M → Prop)
+      (wins : (M → Prop) → Prop) (m d : M),
+    best m → (∀ x, best x → backs d x) →
+    ¬ wins (fun x => x = m) → (backs d m → wins (Backed m d)) →
+    d ≠ m ∧ backs d m ∧ ∃ g, wins g ∧ g m ∧ g d := by
+  intro M best backs wins m d reason supports weak enough
+  have support := supports m reason
+  have success := enough support
+  refine ⟨?_, support, Backed m d, success, Or.inl rfl, Or.inr rfl⟩
+  rintro rfl
+  apply weak
+  have eq : Backed d d = (fun x => x = d) := by
+    funext x
+    exact propext ⟨fun h => h.elim id id, Or.inl⟩
+  exact eq ▸ success
 
-theorem aim {A : Type} (d : A → Bool) (goal : A → Prop)
-    (none : ∀ a, ¬goal a) (variation : ∃ x y, d x ≠ d y) :
-    (∃ c, Directed d c ∧ ¬∃ z, goal z) ∧
-    ∀ c, Directed d c → ¬∃ k, ∀ z, c z = k := by
-  obtain ⟨x,y,h⟩ := variation
-  refine ⟨⟨d,⟨fun _ => rfl,x,y,h⟩,fun ⟨z,e⟩ => none z e⟩,?_⟩
-  rintro c good ⟨k,const⟩
-  exact h ((good.1 x).symm.trans ((const x).trans ((const y).symm.trans (good.1 y))))
+/- Second edition, p. 4. Understanding discharges a standing drive. -/
+theorem aim :
+    ∀ {D X : Type} (release directs represents : D → X → Prop) (d : D) (u : X),
+    (∀ x, release d x → directs d x) → release d u → ¬ represents d u →
+    directs d u ∧ ∃ x, directs d x ∧ ¬ represents d x := by
+  intro D X release directs represents d u byRelease calm unseen
+  have directed := byRelease u calm
+  exact ⟨directed, u, directed, unseen⟩
 
-/- The two inputs are the presence of an interfering factor and
-   whether there is conclusive counterevidence. -/
-def Revises (f : Bool → Bool → Bool) := f false false = true ∧ f false true = false
+/- On the Aim of Belief, p. 249. Diversion presupposes a tendency. -/
 theorem diversion :
-    ∃ f g : Bool → Bool → Bool, (∀ e, f true e = g true e) ∧
-      f true true = true ∧ Revises f ∧ ¬ Revises g ∧
-      ¬∃ criterion : (Bool → Bool) → Prop, ∀ h, Revises h ↔ criterion (h true) := by
-  let f : Bool → Bool → Bool := fun blocked evidence => blocked || !evidence
-  let g : Bool → Bool → Bool := fun _ _ => true
-  have d : Revises f := ⟨rfl,rfl⟩
-  have n : ¬Revises g := fun h => Bool.false_ne_true h.2.symm
-  refine ⟨f,g,fun _ => rfl,rfl,d,n,?_⟩
-  rintro ⟨p,t⟩
-  exact n ((t g).mpr ((t f).mp d))
+    ∀ {A : Type} (tracks diverted : A → Prop) (belief fantasy : A),
+    (∀ x, diverted x → tracks x) → diverted belief → ¬ tracks fantasy →
+    (diverted belief ∧ tracks belief) ∧ ¬ diverted fantasy := by
+  intro A tracks diverted belief fantasy needs bias none
+  exact ⟨⟨bias, needs belief bias⟩, fun h => none (needs fantasy h)⟩
 
-/- Plans and goals at the same time. This test concerns compossibility
-   of getting both awards, not whether both applications can be made. -/
-theorem awards {W : Type} (f v : W → Prop) (one : ∃ w, f w) (two : ∃ w, v w)
-    (ban : ∀ w, f w → ¬v w) :
-    (∀ goal : Bool, ∃ w, if goal then f w else v w) ∧
-      ¬∃ w, ∀ goal : Bool, if goal then f w else v w := by
-  constructor
-  · intro goal
-    cases goal
-    · exact two
-    · exact one
-  · rintro ⟨w,h⟩
-    exact ban w (h true) (h false)
+/- Pp. 190–1. Rational plans jointly settle only outcomes the
+   applicant takes to be attainable together. -/
+theorem awards :
+    ∀ {A W : Type} (goal plan : A → Prop) (gets : W → A → Prop) (f v : A),
+    goal f → goal v → (∀ w, gets w f → ¬ gets w v) →
+    (∀ x y, plan x → plan y → ∃ w, gets w x ∧ gets w y) →
+    (goal f ∧ goal v) ∧ ¬ (plan f ∧ plan v) := by
+  intro A W goal plan gets f v gf gv incompatible consistent
+  refine ⟨⟨gf, gv⟩, ?_⟩
+  rintro ⟨pf, pv⟩
+  obtain ⟨w, a, b⟩ := consistent f v pf pv
+  exact incompatible w a b
 
-/- Read only the walk-decisions. In the second case, an offer and
-   an assenting reply have to be mutually recognized. -/
-abbrev Result := Bool × Bool
-def separate (p q : Bool) : Result := (p,q)
-def conditional (p q : Bool) : Result := (p && q, p && q)
-def Mutual (a : Bool → Bool → Result) :=
-  a true true = (true,true) ∧ (a false true).2 = false ∧ (a true false).1 = false
+/- Pp. 207–8. One utterance avows what the other stipulates.
+   The predication of efficacy mentions these very two utterances. -/
+def PairSays {U : Type} (says : U → Prop → Prop) (u v : U) (p : Prop) :=
+  ∃ q, says u (q → p) ∧ says v q
 
 theorem walks :
-    separate true true = conditional true true ∧
-    Mutual conditional ∧ ¬ Mutual separate ∧
-    ¬∃ classify : Result → Prop, ∀ f, Mutual f ↔ classify (f true true) := by
-  have yes : Mutual conditional := ⟨rfl,rfl,rfl⟩
-  have no : ¬ Mutual separate := fun h => Bool.false_ne_true h.2.1.symm
-  refine ⟨rfl,yes,no,?_⟩
-  rintro ⟨p,c⟩
-  exact no ((c separate).mpr ((c conditional).mp yes))
+    ∀ {U A : Type} (says : U → Prop → Prop) (prompt : U → U → A → Prop)
+      (u v : U) (a b : A) (p q : Prop),
+    says u p → says v q → says u (q → prompt u v a) → says v (p → prompt u v b) →
+    (PairSays says u v (prompt u v a) → prompt u v a) →
+    (PairSays says v u (prompt u v b) → prompt u v b) →
+    (PairSays says u v (prompt u v a) ∧ PairSays says v u (prompt u v b)) ∧
+      (prompt u v a ∧ prompt u v b) := by
+  intro U A says prompt u v a b p q hp hq first second actA actB
+  have left : PairSays says u v (prompt u v a) := ⟨q, first, hq⟩
+  have right : PairSays says v u (prompt u v b) := ⟨p, second, hp⟩
+  exact ⟨⟨left, right⟩, actA left, actB right⟩
 
-def triggered (offer reply seesOffer seesReply : Prop) :=
-  (offer ∧ reply ∧ seesReply) ∧ (reply ∧ offer ∧ seesOffer)
-
-theorem reception {a b : Prop} (ha : a) (hb : b) (u v : Prop) :
-    triggered a b u v ↔ u ∧ v :=
-  ⟨fun h => ⟨h.2.2.2,h.1.2.2⟩,fun h => ⟨⟨ha,hb,h.2⟩,⟨hb,ha,h.1⟩⟩⟩
-
-/- Self as narrator, p. 301: distinguish the cases in which saying
-   that one is leaving tips the balance, falls short or is redundant. -/
-def Goes (prior force threshold : Nat) (say : Bool) :=
-  threshold ≤ prior + if say then force else 0
-theorem leaving (p s k : Nat) :
-    ((Goes p s k true ∧ ¬Goes p s k false) ↔ p < k ∧ k ≤ p + s) ∧
-    ((∀ x, Goes p s k x) ↔ k ≤ p) ∧
-    ((∀ x, ¬Goes p s k x) ↔ p + s < k) := by
-  unfold Goes
+/- P. 206. The declarations identify themselves as intentions.
+   Understanding and crediting them are tacit conversational assumptions. -/
+theorem reception :
+    ∀ {U : Type} (issued understood credited recognized : U → Prop) (u v : U),
+    (∀ x, issued x → understood x ∧ credited x) →
+    (∀ x, issued x → understood x → credited x → recognized x) →
+    ((issued u ∧ issued v) ↔
+      (issued u ∧ issued v ∧ recognized v ∧ recognized u)) := by
+  intro U issued understood credited recognized u v uptake avowal
+  have recognize : ∀ x, issued x → recognized x := by
+    intro x h
+    exact avowal x h (uptake x h).1 (uptake x h).2
   constructor
-  · simp only [Bool.false_eq_true, if_false, if_true, Nat.add_zero]
-    omega
-  constructor
-  · constructor
-    · intro h
-      simpa using h false
-    · intro h x
-      exact Nat.le_trans h (Nat.le_add_right _ _)
-  · constructor
-    · intro h
-      exact Nat.lt_of_not_ge (h true)
-    · intro h x
-      cases x <;> simp <;> omega
+  · rintro ⟨a, b⟩
+    exact ⟨a, b, recognize v b, recognize u a⟩
+  · exact fun h => ⟨h.1, h.2.1⟩
 
-/- A perspective selected solely as the one to follow. -/
+/- The Self as Narrator, p. 301. Departure may be fixed while
+   a choice of destinations remains open to the self-narrator. -/
+theorem leaving :
+    ∀ {S D : Type} (leaves : S → Prop) (narrated actual : S → D) (s t : S),
+    (∀ u, leaves u) → narrated s ≠ narrated t →
+    actual s = narrated s → actual t = narrated t →
+    (leaves s ∧ leaves t ∧ actual s ≠ actual t) ∧ ¬ ∃ d, ∀ u, actual u = d := by
+  intro S D leaves narrated actual s t fixed different hs ht
+  have ne : actual s ≠ actual t := fun e => different (hs.symm.trans (e.trans ht))
+  exact ⟨⟨fixed s, fixed t, ne⟩, fun ⟨_, all⟩ => ne ((all s).trans (all t).symm)⟩
+
+/- Self to Self, p. 251. Both perspectives may remember. -/
 def Alone {A : Type} (next : A → Prop) (x : A) :=
   next x ∧ ∀ y, next y → y = x
-theorem fission {A : Type} (next : A → Prop) (a b : A)
-    (x : next a) (y : next b) (two : a ≠ b) :
-    (¬∃ z, Alone next z) ∧
-      ∃ refined, (∀ z, refined z → next z) ∧ Alone refined a ∧ ¬ refined b := by
-  refine ⟨?_,fun z => z = a,by rintro _ rfl; exact x,⟨rfl,fun _ h => h⟩,Ne.symm two⟩
-  rintro ⟨z,_,u⟩
-  exact two ((u a x).trans (u b y).symm)
 
-/- Parent as exemplar in "A Rational Superego". -/
-theorem exemplar {A : Type} (standard : A → Nat) (parent other : A)
-    (overtakes : standard parent < standard other) :
-    ¬ (∀ x, standard x ≤ standard parent) ∧
-    ∀ old : A → Nat, (∀ x, old x ≤ old parent) →
-      ¬ (∀ a b, old a ≤ old b ↔ standard a ≤ standard b) := by
-  refine ⟨fun h => Nat.not_le.mpr overtakes (h other),?_⟩
-  intro old top agree
-  exact Nat.not_le.mpr overtakes ((agree _ _).mp (top other))
+theorem fission :
+    ∀ {P : Type} (follows remembers : P → Prop) (a b : P),
+    a ≠ b → follows a → follows b → remembers a → remembers b →
+    ¬ (∃ z, Alone follows z) ∧ ¬ (∃ z, Alone remembers z) ∧
+    ¬ (∃ z, Alone (fun x => follows x ∧ remembers x) z) := by
+  intro P follows remembers a b ne fa fb ma mb
+  have two : ∀ f : P → Prop, f a → f b → ¬ ∃ z, Alone f z := by
+    rintro f x y ⟨z, _, only⟩
+    exact ne ((only a x).trans (only b y).symm)
+  exact ⟨two follows fa fb, two remembers ma mb,
+    two (fun x => follows x ∧ remembers x) ⟨fa, ma⟩ ⟨fb, mb⟩⟩
 
-/- Special ties and universal dignity: the preference for rescue
-   in the example depends on the relationship. -/
-theorem partnership {P R : Type} (aspect : P → R) (tie : P → Prop) (w z : P)
-    (equal : aspect w = aspect z) (shared : tie w) (apart : ¬tie z) :
-    (¬∃ f : R → Prop, ∀ x, tie x ↔ f (aspect x)) ∧
-    ∃ g : R → Prop → Prop, g (aspect w) (tie w) ∧ ¬ g (aspect z) (tie z) := by
-  refine ⟨?_,fun a t => a = aspect w ∧ t,⟨rfl,shared⟩,fun h => apart h.2⟩
-  rintro ⟨f,h⟩
-  exact apart ((h z).mpr (equal ▸ (h w).mp shared))
+/- A Rational Superego, p. 191. Reappraisal of an exemplar. -/
+theorem exemplar :
+    ∀ {P : Type} (surpasses : P → P → Prop) (parent other : P)
+      (imageIsStandard independent : Prop),
+    (imageIsStandard → ∀ x, ¬ surpasses x parent) →
+    (∀ x, surpasses x parent → independent) →
+    surpasses other parent → ¬ imageIsStandard ∧ independent := by
+  intro P surpasses parent other imageIsStandard independent model reassess better
+  exact ⟨fun image => model image other better, reassess other better⟩
 
-/- Beyond Price, ch. 2. A dinner invitation changes the significance
-   of absence even if the physical outcome set grows. -/
+/- Love as a Moral Emotion, p. 135. A ground specific to the partnership. -/
+theorem partnership :
+    ∀ {P : Type} (commit rely : P → P → Prop) (worthier : P → P → Prop)
+      (ground : P → P → P → Prop) (h w s : P),
+    ¬ worthier w s → (commit h w ∧ commit w h) → (rely h w ∧ rely w h) →
+    (∀ x, commit h x → commit x h → rely h x → rely x h → ground h x s) →
+    ¬ worthier w s ∧ ground h w s := by
+  rintro P commit rely worthier ground h w s no ⟨cw, ch⟩ ⟨rw, rh⟩ reasons
+  exact ⟨no, reasons w cw ch rw rh⟩
+
+/- Beyond Price, pp. 10–11. Declining an invitation differs from
+   being absent by default. The example needs only a preference order. -/
 inductive Dinner where | absent | decline | attend
   deriving DecidableEq
-def attends : Dinner → Bool | .attend => true | _ => false
-def after (x : Dinner) := x ≠ .absent
-def available (s : Dinner → Prop) (b : Bool) := ∃ d, s d ∧ attends d = b
-theorem invitation (v : Dinner → Nat)
-    (first : v .absent > v .attend) (second : v .attend > v .decline) :
-    (∀ b, available (fun d => d = .absent) b → available after b) ∧
-    available after true ∧ ¬ after .absent ∧
-    (∀ d, after d → v d < v .absent) ∧
-    ¬ ∃ f : Bool → Nat, ∀ d, v d = f (attends d) := by
-  refine ⟨?_,⟨.attend,by unfold after; decide,rfl⟩,fun h => h rfl,?_,?_⟩
-  · rintro _ ⟨d,rfl,rfl⟩
-    exact ⟨.decline,by unfold after; decide,rfl⟩
-  · intro d h
-    cases d
-    · exact (h rfl).elim
-    · exact Nat.lt_trans second first
+def after (d : Dinner) := d = .attend ∨ d = .decline
+
+theorem invitation :
+    ∀ (pref : Dinner → Dinner → Prop),
+    (∀ x y z, pref x y → pref y z → pref x z) →
+    pref .absent .attend → pref .attend .decline →
+    after .attend ∧ after .decline ∧ ¬ after .absent ∧
+    (∀ d, after d → d ≠ .attend → pref .attend d) ∧
+    (∀ d, after d → pref .absent d) := by
+  intro pref trans first second
+  refine ⟨Or.inl rfl, Or.inr rfl, ?_, ?_, ?_⟩
+  · rintro (h | h) <;> cases h
+  · rintro d (rfl | rfl) ne
+    · exact False.elim (ne rfl)
+    · exact second
+  · rintro d (rfl | rfl)
     · exact first
-  · rintro ⟨f,h⟩
-    have e : v .absent = v .decline := (h .absent).trans (h .decline).symm
-    exact (Nat.ne_of_gt (Nat.lt_trans second first)) e
+    · exact trans _ _ _ first second
 
-/- Two stages are enough to see why summing cannot encode an
-   evaluation that depends on direction. -/
-structure Life where
-  early : Nat
-  later : Nat
-  earned : Bool
-def total (x : Life) := x.early + x.later
-def climbs (x : Life) := x.early < x.later
+/- Beyond Price, p. 144. Conditional on the judgment entertained
+   in the text, adding the values of two periods loses something. -/
+theorem ascent :
+    ∀ {V : Type} (assess : Nat → Nat → V) (low high : Nat),
+    low < high → assess low high ≠ assess high low →
+    (low,high) ≠ (high,low) ∧ low + high = high + low ∧
+    ¬ ∃ rate : Nat → V, ∀ x y, assess x y = rate (x + y) := by
+  intro V assess low high lt differs
+  refine ⟨fun eq => Nat.ne_of_lt lt (congrArg Prod.fst eq), Nat.add_comm _ _, ?_⟩
+  rintro ⟨rate, rule⟩
+  exact differs ((rule low high).trans
+    ((congrArg rate (Nat.add_comm _ _)).trans (rule high low).symm))
 
-theorem ascent (low high : Nat) (less : low < high) :
-    ∃ a b : Life, total a = total b ∧ climbs a ∧ ¬climbs b ∧
-    ¬∃ f : Nat → Prop, ∀ l, climbs l ↔ f (total l) := by
-  let a : Life := ⟨low,high,true⟩
-  let b : Life := ⟨high,low,true⟩
-  have eq : total a = total b := Nat.add_comm _ _
-  have down : ¬climbs b := Nat.not_lt.mpr (Nat.le_of_lt less)
-  refine ⟨a,b,eq,less,down,?_⟩
-  rintro ⟨f,h⟩
-  exact down ((h b).mpr (eq ▸ (h a).mp less))
+/- P. 150 and note 19. Keep the entire ordered profile, not only
+   its sum, when comparing the two careers. -/
+theorem careers :
+    ∀ {L T W V : Type} (profile : L → T → W) (worth : L → V)
+      (election lottery : L),
+    (∀ t, profile election t = profile lottery t) →
+    worth election ≠ worth lottery →
+    ¬ ∃ rate : (T → W) → V, ∀ l, worth l = rate (profile l) := by
+  rintro L T W V profile worth election lottery same differs ⟨rate, rule⟩
+  exact differs ((rule election).trans
+    ((congrArg rate (funext same)).trans (rule lottery).symm))
 
-/- Election victory versus lottery. No premise that every hard-
-   earned outcome is better than every windfall. -/
-theorem careers {V : Type} (val : Life → V) :
-    (∃ rate : Nat → Nat → V, ∀ l, val l = rate l.early l.later) ↔
-      ∀ e l, val ⟨e,l,true⟩ = val ⟨e,l,false⟩ := by
-  constructor
-  · rintro ⟨rate,h⟩ e l
-    exact (h ⟨e,l,true⟩).trans (h ⟨e,l,false⟩).symm
-  · intro h
-    refine ⟨fun e l => val ⟨e,l,false⟩,?_⟩
-    rintro ⟨e,l,b⟩
-    cases b
-    · rfl
-    · exact h e l
+/- Persons in Prospect, pp. 96–8. The ground of resentment is a
+   deprivation suffered by a past self at the time of the act. -/
+def LostFuture {S : Type} (thenSelf : S → Prop) (foresees deprived : S → S → Prop)
+    (a b : S) := ∃ z, thenSelf z ∧ foresees z a ∧ foresees z b ∧ deprived z b
 
-/- Compare two histories, not two actual persons. A complaint of
-   this sort needs a subject who could anticipate either continuation. -/
-def Lost {P : Type} (past : P → Prop) (channel : P → P → Prop) (a b : P) :=
-  ∃ x, past x ∧ channel x a ∧ channel x b
-theorem beforeBirth {P Name : Type} (idOf : P → Name)
-    (past : P → Prop) (channel : P → P → Prop) (a b : P)
-    (same : idOf a = idOf b) (split : ∀ z, past z → channel z a → ¬ channel z b) :
-    ¬ Lost past channel a b ∧
-      ¬ (∀ x y, idOf x = idOf y → Lost past channel x y) :=
-  have no : ¬ Lost past channel a b := fun ⟨z,h,m,n⟩ => split z h m n
-  ⟨no,fun all => no (all a b same)⟩
+theorem beforeBirth :
+    ∀ {S P : Type} (person : S → P) (thenSelf : S → Prop)
+      (foresees deprived : S → S → Prop) (a b : S) (resentmentGrounded : Prop),
+    person a = person b → (∀ z, ¬ thenSelf z) →
+    (resentmentGrounded → LostFuture thenSelf foresees deprived a b) →
+    person a = person b ∧ ¬ LostFuture thenSelf foresees deprived a b ∧
+      ¬ resentmentGrounded := by
+  intro S P person thenSelf foresees deprived a b resentmentGrounded same unborn needs
+  have none : ¬ LostFuture thenSelf foresees deprived a b :=
+    fun ⟨z, was, _⟩ => unborn z was
+  exact ⟨same, none, fun h => none (needs h)⟩
 
-/- A role requires a deed, plus a commitment mentioning that role.
-   Not every role index is fixed by its target map. -/
-def LivesRole {A R : Type} (acts adopts : A → R → Prop)
-    (refers : R → R) (a : A) (r : R) :=
-  acts a r ∧ adopts a (refers r)
+/- Foundations, p. 36. The commitment to this very role helps to
+   explain the conduct required by it. -/
+def OutOf {A R : Type} (perform : A → R → Prop) (cause : A → R → R → Prop)
+    (a : A) (r : R) := perform a r ∧ cause a r r
 
-theorem distinction {A R : Type} (acts : A → R → Prop)
-    (refers : R → R) (a : A) (r : R) (performs : acts a r) :
-    (∀ adopts, LivesRole acts adopts refers a r ↔ adopts a r) ↔ refers r = r := by
+theorem distinction :
+    ∀ {A R : Type} (perform commit genuine : A → R → Prop)
+      (movedBy : A → R → R → Prop) (a : A) (r : R),
+    (∀ x s, genuine x s → OutOf perform movedBy x s) →
+    (∀ x s t, movedBy x s t → commit x t) →
+    (genuine a r → commit a r ∧ movedBy a r r) ∧
+    (perform a r ∧ ¬ movedBy a r r → ¬ genuine a r) := by
+  intro A R perform commit genuine movedBy a r role source
   constructor
   · intro h
-    exact (h (fun _ t => refers r = t)).mp ⟨performs,rfl⟩
-  · intro e adopts
-    exact ⟨fun h => e ▸ h.2,fun k => ⟨performs,e.symm ▸ k⟩⟩
+    have why := (role a r h).2
+    exact ⟨source a r r why, why⟩
+  · exact fun h g => h.2 (role a r g).2
 
-/- Two forces whose at-issue content may not include the same report
-   claim. A truth-conditional conjunction is only a proposed rendering. -/
+/- Foundations, pp. 61–63. A reportative can be followed by
+   “I know he isn't hunting.” This bears on both proposed contents. -/
 def Denies {W : Type} (p q : W → Prop) := ∀ w, p w → ¬q w
-theorem hearsay {W : Type} (core report : W → Prop) :
-    Denies (fun w => core w ∧ report w) (fun w => ¬report w) ∧
-    ((¬ Denies core (fun w => ¬report w)) ↔ ∃ w, core w ∧ ¬report w) := by
-  constructor
-  · exact fun _ h n => n h.2
-  · constructor
-    · intro bad
-      apply Classical.byContradiction
-      exact fun miss => bad (fun w a b => miss ⟨w,a,b⟩)
-    · exact fun ⟨w,c,n⟩ h => h w c n
 
-/- Understanding a joint performance. Preserving success for each
-   role alone does not determine who can read whose contribution. -/
-def Both {A : Type} (reads : A → A → Prop) (p q : A) :=
-  reads p q ∧ reads q p
+theorem hearsay :
+    ∀ {W : Type} (hunt report mayHunt knowsNot present : W → Prop),
+    (∀ w, knowsNot w → ¬hunt w) → (∀ w, knowsNot w → ¬mayHunt w) →
+    (∃ w, present w ∧ knowsNot w) →
+    Denies (fun w => hunt w ∧ report w) (fun w => ¬report w) ∧
+    ¬ (∀ w, present w → hunt w) ∧ ¬ (∀ w, present w → mayHunt w) := by
+  rintro W hunt report mayHunt knowsNot present fact excludes ⟨w, said, knew⟩
+  exact ⟨fun _ h absent => absent h.2, fun h => fact w knew (h w said),
+    fun h => excludes w knew (h w said)⟩
+
+/- Foundations, pp. 97–8. Interpretability is a prerequisite of
+   social life and a common respect of comparison. -/
 theorem exchange :
-    ∃ f g : Bool → Bool → Prop,
-      (∀ p, f p p ∧ g p p) ∧ (∀ p q, f p q → g p q) ∧
-      ¬Both f true false ∧ Both g true false ∧
-      ¬∃ judge : (Bool → Prop) → Prop, ∀ h,
-        Both h true false ↔ judge (fun p => h p p) := by
-  let f : Bool → Bool → Prop := Eq
-  let g : Bool → Bool → Prop := fun _ _ => True
-  have n : ¬Both f true false := fun h => Bool.false_ne_true h.2
-  have y : Both g true false := ⟨trivial,trivial⟩
-  refine ⟨f,g,fun _ => ⟨rfl,trivial⟩,fun _ _ _ => trivial,n,y,?_⟩
-  rintro ⟨j,h⟩
-  have e : (fun p => f p p) = (fun p => g p p) :=
-    funext fun _ => propext ⟨fun _ => trivial,fun _ => rfl⟩
-  exact n ((h f).mpr (e.symm ▸ (h g).mp y))
+    ∀ {C G : Type} (aims : C → G → Prop) (needs : G → G → Prop)
+      (better ahead : C → C → G → Prop) (social shared : G) (a b : C),
+    (∀ c, aims c social) → needs social shared →
+    (∀ c x y, aims c x → needs x y → aims c y) →
+    (∀ x, (∀ c, aims c x) → better a b x → ahead a b x) →
+    (∀ c, aims c shared) ∧ (better a b shared → ahead a b shared) := by
+  intro C G aims needs better ahead social shared a b common precondition means standard
+  have sharedAim := fun c => means c social shared (common c) precondition
+  exact ⟨sharedAim, standard shared sharedAim⟩
 
-/- An alternative model of progress. Only the gain in mutually
-   intelligible pairs is tested; reasons for admitting each remain
-   local. The rule below adds the pairs admitted by conversations. -/
-def Learn {A : Type} (old add : A → A → Prop) (p q : A) := old p q ∨ add p q
-theorem meeting {A : Type} (x y add : A → A → Prop) :
-    (∀ p q, Learn x add p q ↔ Learn y add p q) ↔
-      ∀ p q, ¬ add p q → (x p q ↔ y p q) := by
-  constructor
-  · intro h p q no
-    exact ⟨fun hx => ((h p q).mp (.inl hx)).resolve_right no,
-      fun hy => ((h p q).mpr (.inl hy)).resolve_right no⟩
-  · intro h p q
-    by_cases changed : add p q
-    · exact ⟨fun _ => .inr changed,fun _ => .inr changed⟩
-    · exact or_congr (h p q changed) Iff.rfl
+/- Foundations, pp. 98–9. A reason to change must be intelligible
+   from the community's own starting point. -/
+def LocalGround {C W R : Type} (localTo : C → R → Prop)
+    (explains : R → C → W → Prop) (c : C) (w : W) :=
+  ∃ r, localTo c r ∧ explains r c w
 
-/- A child and companion can attend to different things while each
-   remains aware of the other's presence. -/
-theorem alongside {A T : Type} (watch : A → T → Prop) (p q : A) (x y : T)
-    (different : x ≠ y) (first : ∀ t, watch p t ↔ t = x)
-    (second : ∀ t, watch q t ↔ t = y) :
-    p ≠ q ∧ ¬(∃ t, watch p t ∧ watch q t) ∧
-      ∃ aware : A → A → Prop, aware p q ∧ aware q p := by
-  have disjoint : ¬(∃ t, watch p t ∧ watch q t) :=
-    fun ⟨t,a,b⟩ => different (((first t).mp a).symm.trans ((second t).mp b))
-  exact ⟨fun e => disjoint ⟨x,(first x).mpr rfl,e ▸ (first x).mpr rfl⟩,
-    disjoint,fun a b => a = p ∧ b = q ∨ a = q ∧ b = p,
-    Or.inl ⟨rfl,rfl⟩,Or.inr ⟨rfl,rfl⟩⟩
+theorem meeting :
+    ∀ {C W R : Type} (localTo : C → R → Prop) (explains : R → C → W → Prop)
+      (reason : C → W → Prop) (a b : C),
+    (∀ c w, reason c w → LocalGround localTo explains c w) →
+    ((∃ w, reason a w ∧ reason b w) →
+      ∃ w, LocalGround localTo explains a w ∧ LocalGround localTo explains b w) ∧
+    ((¬ ∃ w, LocalGround localTo explains a w ∧ LocalGround localTo explains b w) →
+      ¬ ∃ w, reason a w ∧ reason b w) := by
+  intro C W R localTo explains reason a b needs
+  have joint : (∃ w, reason a w ∧ reason b w) →
+      ∃ w, LocalGround localTo explains a w ∧ LocalGround localTo explains b w := by
+    rintro ⟨w, x, y⟩
+    exact ⟨w, needs a w x, needs b w y⟩
+  exact ⟨joint, fun n h => n (joint h)⟩
 
-/- Faller (2019), examples 2 and 19, section 7. A source can be
-   accountable for a report whose animator immediately rejects it.
-   A later, dependent commitment is conditional on non-dissent. -/
-inductive Force where | primary | dependent | evidential
-inductive Party where | source | teller
-def record (dissent : Prop) : Party → Force → Prop
-  | .source, .primary => True
-  | .teller, .dependent => ¬dissent
-  | .teller, .evidential => True
-  | _, _ => False
+/- Foundations, p. 111. Awareness of the parents' awareness is the
+   link to noticing oneself as a possible companion. -/
+theorem alongside :
+    ∀ {P : Type} (aware : P → Prop → Prop) (present : P → Prop)
+      (canKeepCompany : P → P → Prop) (child parents : P),
+    aware child (aware parents (present child)) →
+    (aware child (aware parents (present child)) → aware child (present child)) →
+    (aware child (present child) → canKeepCompany child child) →
+    aware child (present child) ∧ canKeepCompany child child := by
+  intro P aware present canKeepCompany child parents noticed sees alone
+  exact ⟨sees noticed, alone (sees noticed)⟩
 
+/- Faller (2019), section 7. The animator introduces a distinct
+   principal's commitment. Absence of immediate dissent matters. -/
 theorem reported :
-    (∀ d, record d .source .primary ∧ record d .teller .evidential ∧
-      ¬record d .teller .primary) ∧
-    record False .teller .dependent ∧ ¬record True .teller .dependent ∧
-    ¬∃ f : Prop → Prop, ∀ d, record d .teller .dependent ↔ f (record d .source .primary) := by
-  have yes : record False .teller .dependent := id
-  have no : ¬record True .teller .dependent := fun h => h trivial
-  refine ⟨fun _ => ⟨trivial,trivial,id⟩,yes,no,?_⟩
-  rintro ⟨f,h⟩
-  exact no ((h True).mpr ((h False).mp yes))
+    ∀ {P : Type} (principal animator : P) (committed : P → Prop)
+      (introduces : P → P → Prop) (dissent dependent : P → Prop),
+    principal ≠ animator → committed principal → introduces animator principal →
+    (∀ p a, p ≠ a → committed p → introduces a p → ¬ dissent a → dependent a) →
+    committed principal ∧ (¬ dissent animator → dependent animator) ∧
+      (¬ dependent animator → dissent animator) := by
+  intro P principal animator committed introduces dissent dependent different owns told rule
+  have silence := rule principal animator different owns told
+  exact ⟨owns, silence, fun no => Classical.byContradiction fun quiet => no (silence quiet)⟩
 
-/- Epistemic Freedom, pp.49–55: an order as prediction. A state
-   fixes the utterance; the response is tested on different inputs. -/
-theorem nurse {D : Type} (f : D → D) (announced : D → Prop)
-    (surgery lab : D) (distinct : surgery ≠ lab)
-    (obey : ∀ d, f d = d) (fixed : ∀ d, announced d ↔ d = surgery) :
-    (f surgery = surgery ∧ f lab = lab) ∧
-      ¬ announced lab ∧ ¬ (∃ d, f d = surgery ∧ f d = lab) ∧
-      ¬ (∃ k, ∀ d, f d = k) := by
-  exact ⟨⟨obey _,obey _⟩,fun h => distinct ((fixed _).mp h).symm,
-    fun ⟨_,s,l⟩ => distinct (s.symm.trans l),
-    fun ⟨k,h⟩ => distinct (((obey surgery).symm.trans (h surgery)).trans
-      ((h lab).symm.trans (obey lab)))⟩
+/- Epistemic Freedom, pp. 50, 54–55. The antecedents fix the
+   utterance. What would make a prediction true varies with it. -/
+theorem nurse :
+    ∀ {D : Type} (go : D → D) (reasonable say : D → Prop) (s l : D),
+    s ≠ l → reasonable s → reasonable l →
+    (∀ d, reasonable d → go d = d) → (∀ d, say d ↔ d = s) →
+    (∀ d, say d → go d = d) ∧ say s ∧ ¬say l ∧ go l = l ∧ go s ≠ go l := by
+  intro D go reasonable say s l distinct surgery lab comply fixed
+  have a := comply s surgery
+  have b := comply l lab
+  refine ⟨?_, (fixed s).mpr rfl, fun h => distinct ((fixed l).mp h).symm, b, ?_⟩
+  · intro d hd
+    rw [(fixed d).mp hd, a]
+  · rw [a,b]
+    exact distinct
 
-/- A Note on Practical Knowledge, pp.346–9. Necessity alone would
-   allow a response that never leaves the ground. -/
-def OnlyIf (f : Bool → Bool) := ∀ x, f x = true → x = true
-def IfBelieved (f : Bool → Bool) := ∀ x, x = true → f x = true
+/- A Note on Practical Knowledge, pp. 346–47. Each belief
+   would be true and reliably justified in the case of its adoption. -/
 theorem flight :
-    (∃ f, OnlyIf f ∧ ¬IfBelieved f) ∧
-    ∀ g, OnlyIf g → IfBelieved g → g true = true ∧ g false = false := by
-  refine ⟨⟨fun _ => false,fun _ h => Bool.noConfusion h,fun h => Bool.noConfusion (h true rfl)⟩,
-    fun g n s => ⟨s true rfl,?_⟩⟩
-  cases e : g false with
-  | false => rfl
-  | true => exact Bool.noConfusion (n false e)
+    ∀ {S : Type} (yes no fly groundsYes groundsNo : S → Prop),
+    (∀ s, yes s → fly s) → (∀ s, fly s → yes s) →
+    (∀ s, no s → ¬yes s) → (∀ s, yes s → groundsYes s) →
+    (∀ s, no s → groundsNo s) →
+    (∀ s, yes s → fly s ∧ groundsYes s) ∧
+    (∀ s, no s → ¬fly s ∧ groundsNo s) := by
+  intro S yes no fly groundsYes groundsNo power need opposed warrantY warrantN
+  exact ⟨fun s h => ⟨power s h, warrantY s h⟩,
+    fun s h => ⟨fun f => opposed s h (need s f), warrantN s h⟩⟩
 
 /- p.126 odds versus probability. w,l carry the two masses; g,d
    are the two positive distances from the sure utility. -/
@@ -351,11 +337,20 @@ theorem odds (g d w l : Nat) (loss : 0 < d) (other : 0 < l) :
     have positive := Nat.mul_pos wp loss
     omega
 
+/- The Story of Rational Action, pp. 126–27. Pass from the
+   weighted mean to the ratio of the two utility differences. -/
 theorem tickets :
-    1 * (7 - 3 : Nat) = 2 * (3 - 1 : Nat) ∧
-    1 * 7 + 2 * 1 = (1 + 2 : Nat) * 3 ∧
-    1 * (7 - 3 : Nat) ≠ (1 + 2 : Nat) * (3 - 1) ∧
-    1 * 7 + 1 * 1 ≠ (1 + 1 : Nat) * 3 := by decide
+    ∀ a b c w l : Nat, c < b → b < a → 0 < l →
+    (w*a + l*c = (w+l)*b ↔ w*(a-b) = l*(b-c)) ∧
+    (w*a + l*c = (w+l)*b → w*(a-b) < (w+l)*(b-c)) := by
+  intro a b c w l cb ba pos
+  have bal : w*a + l*c = (w+l)*b ↔ w*(a-b) = l*(b-c) := by
+    rw [Nat.add_mul]
+    have u := congrArg (fun z => w*z) (Nat.sub_add_cancel (Nat.le_of_lt ba))
+    have t := congrArg (fun z => l*z) (Nat.sub_add_cancel (Nat.le_of_lt cb))
+    simp only [Nat.mul_add] at u t
+    omega
+  exact ⟨bal, fun h => (odds (a-b) (b-c) w l (by omega) pos).2 (bal.mp h)⟩
 
 /- "Deciding How to Decide": the payoffs are shifts in years of
    imprisonment. true means giving evidence. -/
@@ -387,221 +382,254 @@ theorem bothSpeak (a b : Int) (x y : Bool) :
   · rintro ⟨rfl,rfl⟩
     constructor <;> intro z <;> cases z <;> omega
 
-/- Long-range intention. On the case where a promise is in force,
-   distinguish responsive reaffirmation from a delayed trigger. -/
-def Keeps (act : Bool → Bool → Bool) :=
-  act true true = true ∧ act false true = false ∧ act true false = false
-
+/- Pp. 230–2. The earlier decision provides a reason on which the
+   later agent can act voluntarily. Its sufficiency is left open. -/
 theorem fuse :
-    let delayed := fun x (_ : Bool) => x
-    let responsive := fun x y : Bool => x && y
-    let fresh := fun (_ : Bool) y => y
-    delayed true true = responsive true true ∧
-    fresh true true = responsive true true ∧
-    Keeps responsive ∧ ¬ Keeps fresh ∧ ¬ Keeps delayed := by
-  intro delayed responsive fresh
-  exact ⟨rfl,rfl,⟨rfl,rfl,rfl⟩,fun h => Bool.noConfusion h.2.1,
-    fun h => Bool.noConfusion h.2.2⟩
+    ∀ {D R : Type} (controls free voluntary : D → Prop)
+      (provides actsFor : D → R → Prop) (d : D),
+    (∀ x, controls x → free x → voluntary x) →
+    (∀ x, voluntary x → ∃ r, provides x r ∧ actsFor x r) →
+    ((controls d ∧ free d → ∃ r, provides d r ∧ actsFor d r) ∧
+     ((¬ ∃ r, provides d r) → ¬ (controls d ∧ free d))) := by
+  intro D R controls free voluntary provides actsFor d own reason
+  have path : controls d ∧ free d → ∃ r, provides d r ∧ actsFor d r :=
+    fun h => reason d (own d h.1 h.2)
+  refine ⟨path, ?_⟩
+  intro none both
+  obtain ⟨r, made, _⟩ := path both
+  exact none ⟨r, made⟩
 
-/- p.236 note 35: a commitment about actions is not a commitment
-   about commitments. Do not read the two biconditionals as a procedure. -/
-def Meets (a b : Bool) (acts : Result) := acts.1 = b ∧ acts.2 = a
-
+/- Appendix, pp. 234–6. Each insists that the other act first.
+   Times matter only under an assumption that an act occurs. -/
 theorem mirror :
-    (∃ a b : Bool, (a = b ∧ b = a) ∧ a = true) ∧
-    (∃ a b : Bool, (a = b ∧ b = a) ∧ a = false) ∧
-    ∀ a b, ∃ acts, Meets a b acts ∧ ∀ other, Meets a b other → other = acts := by
-  refine ⟨⟨true,true,⟨rfl,rfl⟩,rfl⟩,⟨false,false,⟨rfl,rfl⟩,rfl⟩,
-    fun a b => ⟨(b,a),⟨rfl,rfl⟩,?_⟩⟩
-  rintro ⟨x,y⟩ h
-  exact Prod.ext h.1 h.2
+    ∀ (a g : Prop) (t u : Nat),
+    (a → g ∧ u < t) → (g → a ∧ t < u) → ¬ a ∧ ¬ g := by
+  intro a g t u waitsA waitsG
+  have idleA : ¬ a := by
+    intro actA
+    obtain ⟨actG, prior⟩ := waitsA actA
+    exact Nat.lt_asymm prior (waitsG actG).2
+  exact ⟨idleA, fun actG => idleA (waitsG actG).1⟩
 
-/- The Story of Rational Action pp.148-149. For any finite gain
-   and loss on a common integer scale try w winning tickets and one
-   losing ticket. This need not be a large probability gap. -/
-theorem sufficient (gain loss : Nat) (step : 0 < gain) :
-    ∀ n : Nat, ∃ w, n < w ∧ loss < w*gain ∧ w < w+1 := by
-  intro n
-  let w := n + loss + 1
-  have lower := Nat.mul_le_mul_left w step
-  refine ⟨w,by dsimp [w]; omega,?_,by omega⟩
-  have m : w ≤ w*gain := by simpa using lower
-  have bound : loss < w := by dsimp [w]; omega
-  exact Nat.lt_of_lt_of_le bound m
+/- The Story of Rational Action, pp. 148–49. Restrict the
+   gambles to w winning tickets and one losing ticket. -/
+theorem sufficient :
+    ∀ (preferSure : Nat → Prop), (∀ w, 0 < w → preferSure w) →
+    ¬ ∃ gain loss : Nat, 0 < gain ∧
+      ∀ w, 0 < w → (preferSure w ↔ w*gain < loss) := by
+  rintro preferSure always ⟨gain, loss, pos, represents⟩
+  let w := loss + 1
+  have wp : 0 < w := Nat.succ_pos _
+  have lb : w ≤ w*gain := by simpa using Nat.mul_le_mul_left w pos
+  have ub := (represents w wp).mp (always w wp)
+  exact Nat.not_le_of_lt (Nat.lt_of_le_of_lt lb ub) (Nat.le_succ _)
 
-/- p.149 n.33. Unit $500,000. The two bets are on the same toss. -/
+/- p. 149 n. 33. Both choices concern one and the same toss.
+   Each unit is $500,000. -/
 def coupon (side result : Bool) : Nat := if result = side then 5 else 0
 
 theorem sameToss :
-    (∀ s, (∃ r, coupon s r < 2) ∧ (∃ r, 2 < coupon s r)) ∧
-    (∀ r, coupon true r + coupon false r = 5 ∧ 2 + 2 < coupon true r + coupon false r) ∧
-    ¬ (∀ x y, 2 + 2 < coupon true x + coupon false y) := by
-  refine ⟨fun s => ⟨⟨!s,?_⟩,⟨s,?_⟩⟩,fun r => ?_,fun h => ?_⟩
+    (∀ s, (∃ r, coupon s r = 0) ∧ (∃ r, coupon s r = 5)) ∧
+    (∀ r, coupon true r + coupon false r = 5 ∧
+      2 < coupon true r + coupon false r) := by
+  refine ⟨fun s => ⟨⟨!s,?_⟩,⟨s,?_⟩⟩,fun r => ?_⟩
   · cases s <;> decide
   · cases s <;> decide
   · cases r <;> decide
-  · exact (by decide : ¬ (2 + 2 < coupon true false + coupon false true)) (h _ _)
 
-/- Clark's Local Search. Velleman's separate proposal checks all
-   candidates when there is still something to choose. -/
+/- Clark, pp. 8–10, 14. The object sought and the motive for locating
+   it belong to different types. Vary what other motives are held. -/
+def LocalSearch {P X M : Type} (seek : P → X → Prop) (locate : X → M)
+    (has : P → M → Prop) := ∀ p x, seek p x → has p (locate x)
+
+def SharedMotive {P X M : Type} (seek : P → X → Prop) (has : P → M → Prop) :=
+  ∃ m, ∀ p x, seek p x → has p m
+
 theorem search :
-    ∃ aimAt : Bool → Bool → Prop,
-      (∀ s, ∃ target, aimAt s target) ∧ ¬ ∃ target, ∀ s, aimAt s target := by
-  refine ⟨fun s x => s = x,fun s => ⟨s,rfl⟩,?_⟩
-  rintro ⟨_,h⟩
-  exact Bool.noConfusion ((h true).trans (h false).symm)
-
-def Tests {A : Type} (domain possible sensible : A → Prop) :=
-  ∀ a, domain a → possible a → sensible a
-
-theorem considered {A : Type} (options chosen : A → Prop) :
-    (∀ p q, Tests chosen p q → Tests options p q) ↔ ∀ x, options x → chosen x := by
+    ∀ {P X M : Type} (seek : P → X → Prop) (locate : X → M),
+    (∀ has, LocalSearch seek locate has → SharedMotive seek has) ↔
+    ∃ m, ∀ p x, seek p x → ∃ y, seek p y ∧ locate y = m := by
+  intro P X M seek locate
   constructor
-  · intro rule
-    exact fun x offered => rule (fun _ => True) chosen (fun _ c _ => c) x offered trivial
-  · exact fun sub _ _ tst x h => tst x (sub x h)
+  · intro all
+    exact all (fun p m => ∃ y, seek p y ∧ locate y = m)
+      (fun _ x s => ⟨x, s, rfl⟩)
+  · rintro ⟨m, common⟩ has localRule
+    refine ⟨m, ?_⟩
+    intro p x s
+    obtain ⟨y, t, rfl⟩ := common p x s
+    exact localRule p y t
 
-/- Response to Schapiro. Two different dispositions to act after
-   identifying oneself with an as yet unrealized character. -/
-def CatchesUp (act : Bool → Bool) := act false = false ∧ act true = true
+/- Reply to Clark, pp. 33–34. Having the aim already and conforming
+   to its conditional content are separate assumptions. -/
+theorem considered :
+    ∀ {A : Type} (weigh aimAt act sense : A → Prop),
+    (∀ a, weigh a → aimAt a) → (∀ a, aimAt a → act a → sense a) →
+    (∃ a, weigh a ∧ ¬ sense a) → (∃ b, weigh b ∧ act b) →
+    ∃ a b, a ≠ b ∧ (weigh a ∧ aimAt a ∧ ¬ sense a ∧ ¬ act a) ∧
+      (weigh b ∧ aimAt b ∧ act b ∧ sense b) := by
+  rintro A weigh aimAt act sense early guided ⟨a, wa, na⟩ ⟨b, wb, db⟩
+  have sb := guided b (early b wb) db
+  exact ⟨a, b, fun e => na (e.symm ▸ sb),
+    ⟨wa, early a wa, na, fun d => na (guided a (early a wa) d)⟩,
+    wb, early b wb, db, sb⟩
+
+/- Reply to Schapiro, p. 36. A disposition can be acquired by
+   enacting it. A lapse and a failure to notice it are distinct. -/
+def MadeGood {T : Type} (enact acquireThrough : T → Prop) (t : T) :=
+  enact t ∧ acquireThrough t
 
 theorem brave :
-    ∃ f g : Bool → Bool, f false = g false ∧ CatchesUp f ∧ ¬CatchesUp g ∧
-      ¬ ∃ judge : Bool → Prop, ∀ h, CatchesUp h ↔ judge (h false) := by
-  let f := fun b : Bool => b
-  let g := fun _ : Bool => false
-  have changed : CatchesUp f := ⟨rfl,rfl⟩
-  have stuck : ¬ CatchesUp g := fun h => Bool.noConfusion h.2
-  exact ⟨f,g,rfl,changed,stuck,fun ⟨_,r⟩ => stuck ((r g).mpr ((r f).mp changed))⟩
+    ∀ {T : Type} (rely enact acquireThrough notice : T → Prop) (past now : T),
+    rely past → MadeGood enact acquireThrough past →
+    rely now → ¬ enact now → ¬ notice now →
+    past ≠ now ∧ (∃ t, rely t ∧ MadeGood enact acquireThrough t) ∧
+    (rely now ∧ ¬ MadeGood enact acquireThrough now ∧ ¬ notice now) := by
+  intro T rely enact acquireThrough notice past now was good trusts fails unaware
+  exact ⟨fun e => fails (e ▸ good.1), ⟨past, was, good⟩,
+    trusts, fun h => fails h.1, unaware⟩
 
-/- Response to D'Arms. Keep the joke fixed while varying the meal.
-   Within this test the two sources of disgust each suffice to inhibit. -/
-def LaughFits (funnySetup intrinsic meal : Prop) :=
-  funnySetup ∧ ¬intrinsic ∧ ¬meal
+/- Reply to D'Arms, p. 38. The residual influences are those left
+   when regular external interventions are factored out. -/
+def Retained {F : Type} (regular intrinsic : F → Prop) (f : F) :=
+  ¬ (regular f ∧ ¬ intrinsic f)
 
-theorem disgust (s i m : Prop) :
-    (LaughFits s i False ∧ ¬ LaughFits s i m ↔ s ∧ ¬i ∧ ¬¬m) ∧
-    (i → ¬∃ dinner, LaughFits s i dinner) := by
-  refine ⟨⟨?_,?_⟩,fun h ⟨_,fit⟩ => fit.2.1 h⟩
-  · rintro ⟨⟨hs,n,_⟩,bad⟩
-    exact ⟨hs,n,fun nm => bad ⟨hs,n,nm⟩⟩
-  · rintro ⟨hs,n,yes⟩
-    exact ⟨⟨hs,n,id⟩,fun h => yes h.2.2⟩
+theorem disgust :
+    ∀ {F : Type} (regular intrinsic : F → Prop) (meal joke : F)
+      (makesSense : (F → Prop) → Prop) (funny : Prop),
+    regular meal → ¬ intrinsic meal → intrinsic joke →
+    (funny → makesSense (Retained regular intrinsic)) →
+    (Retained regular intrinsic joke → ¬ makesSense (Retained regular intrinsic)) →
+    ¬ Retained regular intrinsic meal ∧ Retained regular intrinsic joke ∧ ¬ funny := by
+  intro F regular intrinsic meal joke makesSense funny r m j need fails
+  have kept : Retained regular intrinsic joke := fun off => off.2 j
+  exact ⟨fun keep => keep ⟨r, m⟩, kept, fun f => fails kept (need f)⟩
 
-/- A moral identity and the cost of giving it up. The reasons
-   available for revising a set may come from a strict subset. -/
-theorem stepOut {R : Type} (available basic : R → Prop)
-    (favors : (R → Prop) → Prop) (part : ∀ r, basic r → available r)
-    (human : favors basic) (bound : ¬ favors available) :
-    (∃ r, available r ∧ ¬basic r) ∧
-    ¬ (∀ x y, (∀ r, x r → y r) → favors x → favors y) := by
-  refine ⟨?_,fun mono => bound (mono basic available part human)⟩
-  apply Classical.byContradiction
-  intro notStrict
-  have eq : basic = available := by
-    funext r
-    exact propext ⟨part r,fun yes =>
-      Classical.byContradiction (fun no => notStrict ⟨r,yes,no⟩)⟩
-  exact bound (eq ▸ human)
+/- Willing the Law, pp. 413–14. Bracketing reasons of more
+   specific identities leaves the reasons of the underlying identity. -/
+def heldBack {R : Type} (current base : R → Prop) (r : R) :=
+  current r ∧ ¬base r
 
-/- 'Motivation by Ideal'. Below the point where tacit restraints
-   matter both full and supervised cases may coincide. -/
-def Limited (limit effort : Nat) := min effort limit
-theorem pulled (a b : Nat) (threshold : 0 < a) (tooMuch : a < b) :
-    (∀ x, x ≤ a → Limited a x = x) ∧
-    Limited a b = a ∧ ¬ (∃ n d : Nat, 0 < d ∧ ∀ x, d * Limited a x = n*x) := by
-  unfold Limited
-  refine ⟨fun x h => Nat.min_eq_left h,Nat.min_eq_right (Nat.le_of_lt tooMuch),?_⟩
-  rintro ⟨n,d,positive,h⟩
-  have k := h 1
-  rw [Nat.min_eq_left threshold,Nat.mul_one,Nat.mul_one] at k
-  have z := h b
-  rw [← k,Nat.min_eq_right (Nat.le_of_lt tooMuch)] at z
-  exact Nat.ne_of_lt (Nat.mul_lt_mul_of_pos_left tooMuch positive) z
+theorem stepOut :
+    ∀ {R : Type} (current base : R → Prop) (supports : (R → Prop) → Prop),
+    (∀ r, base r → current r) → supports base → ¬supports current →
+    (∃ r, heldBack current base r) ∧
+    supports (fun r => current r ∧ ¬heldBack current base r) := by
+  intro R current base supports sub yes no
+  constructor
+  · apply Classical.byContradiction
+    intro none
+    have eq : current = base := by
+      funext r
+      exact propext ⟨fun h => Classical.byContradiction fun n => none ⟨r,h,n⟩, sub r⟩
+    exact no (eq.symm ▸ yes)
+  · have eq : (fun r => current r ∧ ¬heldBack current base r) = base := by
+      funext r
+      exact propext ⟨fun h => Classical.byContradiction fun n => h.2 ⟨h.1,n⟩,
+        fun b => ⟨sub r b,fun held => held.2 b⟩⟩
+    rw [eq]
+    exact yes
 
-/- Beyond Price ch.6 III. Two descriptions, one child. -/
-theorem retrospect {D X : Type} (who : D → X) (regrets : D → Prop) (a b : D)
-    (same : who a = who b) (young : regrets a) (dear : ¬regrets b) :
-    a ≠ b ∧ ¬ ∃ g : X → Prop, ∀ d, regrets d ↔ g (who d) := by
-  refine ⟨fun e => dear (e ▸ young),?_⟩
-  rintro ⟨_,h⟩
-  exact dear ((h b).mpr (same ▸ (h a).mp young))
+/- Motivation by Ideal, pp. 425–7. A background motive either
+   restrains the game or comes into view and breaks it up. -/
+theorem pulled :
+    ∀ (supervises restrains noticed interrupts : Prop),
+    (supervises → restrains ∨ (noticed ∧ interrupts)) →
+    (supervises → ¬ interrupts → restrains) ∧
+    (supervises → ¬ restrains → noticed ∧ interrupts) ∧
+    (¬ restrains → ¬ interrupts → ¬ supervises) := by
+  intro supervises restrains noticed interrupts ways
+  have stop : supervises → ¬ restrains → noticed ∧ interrupts :=
+    fun s no => (ways s).resolve_left no
+  exact ⟨fun s go => (ways s).resolve_right (fun h => go h.2), stop,
+    fun no go s => go (stop s no).2⟩
 
-/- pp.124–5. Partial evaluation: no utility of not existing has
-   been supplied. Events make one segment longer, not a new person. -/
-def Better {L : Type} (assess : L → Option Nat) (x y : L) :=
-  ∃ a b, assess x = some a ∧ assess y = some b ∧ b < a
+/- Persons in Prospect, pp. 122–4. Retrospection draws on an
+   acquaintance unavailable at the time of the decision. -/
+theorem retrospect :
+    ∀ {D P : Type} (child : D → P) (regret glad : D → Prop) (a b : D)
+      (metThen reasonFromMeeting : Prop),
+    child a = child b → regret a → glad b → ¬ regret b →
+    (reasonFromMeeting → metThen) → ¬ metThen →
+    (child a = child b ∧ a ≠ b ∧ regret a ∧ glad b) ∧ ¬ reasonFromMeeting := by
+  intro D P child regret glad a b metThen reasonFromMeeting same earlier happy no need never
+  exact ⟨⟨same, fun e => no (e ▸ earlier), earlier, happy⟩, fun r => never (need r)⟩
 
-theorem extension {L : Type} (v : L → Option Nat) (noneYet short long : L)
-    (a b : Nat) (blank : v noneYet = none) (before : v short = some a)
-    (afterwards : v long = some b) :
-    (Better v long short ↔ a < b) ∧ ¬ Better v long noneYet ∧ ¬ Better v noneYet long := by
-  refine ⟨⟨?_,fun h => ⟨b,a,afterwards,before,h⟩⟩,?_,?_⟩
-  · rintro ⟨u,w,hu,hw,h⟩
-    rw [Option.some.inj (before.symm.trans hw),Option.some.inj (afterwards.symm.trans hu)]
-    exact h
-  · rintro ⟨_,_,_,h,_⟩
-    rw [blank] at h
-    contradiction
-  · rintro ⟨_,_,h,_⟩
-    rw [blank] at h
-    contradiction
+/- Beyond Price, p. 125. The reason to finish a project may be
+   contingent on its having been started. -/
+theorem extension :
+    ∀ {H : Type} (started improves reason : H → Prop) (life unborn : H),
+    started life → improves life → ¬ started unborn →
+    (∀ h, started h → improves h → reason h) →
+    (∀ h, reason h → started h) →
+    reason life ∧ ¬ reason unborn := by
+  intro H started improves reason life unborn began better never gives needs
+  exact ⟨gives life began better, fun h => never (needs unborn h)⟩
 
-/- pp.132–135. Each fee makes the account poorer; the unspoken
-   condition is willingness to trade in the new context as well. -/
+/- The Story of Rational Action, p. 134 n. 15. An offer records
+   the prize one keeps and the alternative one forgoes. -/
 inductive Prize where | f | g | h
   deriving DecidableEq
-def Beats : Prize → Prize → Prop
-  | .f,.g | .g,.h | .h,.f => True
-  | _,_ => False
-def Trade (bag price next : Nat) := next + price = bag
-theorem pump (wallet a b c fee : Nat) (charge : 0 < fee)
-    (first : Trade wallet fee a) (second : Trade a fee b) (last : Trade b fee c) :
-    c + 3*fee = wallet ∧ c < wallet ∧
-      (¬∃ u : Prize → Nat, ∀ p q, Beats p q → u q < u p) ∧
-      ∃ r : Prize → Prize → Nat, ∀ p q, Beats p q → r q p < r p q := by
-  unfold Trade at *
-  refine ⟨by omega,by omega,?_,?_⟩
-  · rintro ⟨u,h⟩
-    have p := h .f .g trivial
-    have q := h .g .h trivial
-    have z := h .h .f trivial
-    omega
-  · refine ⟨fun x y => match x,y with
-      | .f,.g | .g,.h | .h,.f => 1
-      | _,_ => 0,?_⟩
-    intro p q
-    cases p <;> cases q <;> simp [Beats]
+def forgoing (held givenUp : Prize) := (held, givenUp)
+def Trade (bag price next : Nat) (get give : Prize) (result : Prize × Prize) :=
+  next + price = bag ∧ result = forgoing get give
 
-/- Survivor guilt. A witness other than either party may react.
-   Only the scope of the quantifiers is tested. -/
-theorem thirdParty {P : Type} (lost observer me : P) (alive reacts : P → Prop)
-    (victim : ¬alive lost) (onlyLiving : ∀ p, reacts p → alive p)
-    (other : observer ≠ me) (onBehalf : reacts observer) :
-    ¬ reacts lost ∧ ∃ x, x ≠ lost ∧ x ≠ me ∧ alive x ∧ reacts x := by
-  refine ⟨fun h => victim (onlyLiving _ h),
-    ⟨observer,?_,other,onlyLiving _ onBehalf,onBehalf⟩⟩
-  rintro rfl
-  exact victim (onlyLiving _ onBehalf)
+theorem pump :
+    ∀ (w a b c x y z : Nat) (first second third : Prize × Prize),
+    0 < x → 0 < y → 0 < z →
+    Trade w x a .g .h first → Trade a y b .f .g second → Trade b z c .h .f third →
+    c + x + y + z = w ∧ c < w ∧ third ≠ forgoing .h .g ∧
+    (∀ d t fourth, 0 < t → Trade c t d .g .h fourth →
+      fourth = first ∧ d + y + z + t = a ∧ d < a) := by
+  rintro w a b c x y z first second third xp yp zp ⟨one, rfl⟩ ⟨two, rfl⟩ ⟨three, rfl⟩
+  refine ⟨by omega,by omega,by decide,?_⟩
+  rintro d t fourth tp ⟨four, rfl⟩
+  exact ⟨rfl,by omega,by omega⟩
+
+/- Survivor guilt, pp. 210–11. Possible vicarious resentment and
+   warranted resentment enter at different steps. -/
+theorem thirdParty :
+    ∀ {P : Type} (alive canResent grounds : P → Prop) (dead survivor : P)
+      (anxietyRational : Prop),
+    ¬ alive dead → (∀ x, canResent x → alive x) →
+    (∃ x, x ≠ survivor ∧ canResent x) →
+    (∀ x, canResent x → grounds x → anxietyRational) →
+    ¬ canResent dead ∧ ∃ x, x ≠ dead ∧ x ≠ survivor ∧ canResent x ∧
+      (grounds x → anxietyRational) := by
+  rintro P alive canResent grounds dead survivor anxietyRational died living
+    ⟨w, other, may⟩ warrant
+  have no : ¬ canResent dead := fun h => died (living dead h)
+  exact ⟨no, w, fun same => no (same ▸ may), other, may, warrant w may⟩
 
 end Read.Velleman
 
 namespace Scope.Velleman
 open Read.Velleman
 
-/-- 把刚好达到最小增援量也算成未反超。 -/
+/-- 把支持它的动机从获胜组合中去掉。 -/
 theorem altered_reinforcement : ¬ (
-    ∀ a b : Nat, a < b → ∃ r : Nat, b < a + r ∧ ∀ k : Nat, b < a + k ↔ r < k) := by
+    ∀ {M : Type} (best : M → Prop) (backs : M → M → Prop) (wins : (M → Prop) → Prop) (m d : M), best m → (∀ x, best x → backs d x) → ¬ wins (fun x => x = m) → (backs d m → wins (Backed m d)) → d ≠ m ∧ backs d m ∧ ∃ g, wins g ∧ g m ∧ ¬ g d) := by
   intro h
-  obtain ⟨r,works,k⟩ := h 0 1 (by decide)
-  exact Nat.lt_irrefl _ ((k r).mp works)
+  have claim := h (fun x : Nat => x = 0) (fun d x => d = 1 ∧ x = 0)
+    (fun g => g 0 ∧ g 1) 0 1 rfl (fun _ e => ⟨rfl, e⟩)
+    (fun v => Nat.noConfusion v.2)
+    (fun _ => ⟨Or.inl rfl, Or.inr rfl⟩)
+  obtain ⟨g, won, _, missed⟩ := claim.2.2
+  exact missed won.2
 
 /-- 把受邀后可以不到场，读成仍保有未获邀请而缺席这一选项。 -/
 theorem altered_invitation : ¬ (
-    ∀ u : Dinner → Nat, u .absent > u .attend → u .attend > u .decline → (∀ b, available (fun a => a = .absent) b → available after b) ∧ available after true ∧ after .absent ∧ (∀ a, after a → u a < u .absent) ∧ ¬∃ f : Bool → Nat, ∀ d, u d = f (attends d)) := by
+    ∀ (pref : Dinner → Dinner → Prop), (∀ x y z, pref x y → pref y z → pref x z) → pref .absent .attend → pref .attend .decline → after .attend ∧ after .decline ∧ after .absent ∧ (∀ d, after d → d ≠ .attend → pref .attend d) ∧ (∀ d, after d → pref .absent d)) := by
   intro h
-  let u : Dinner → Nat | .absent => 2 | .attend => 1 | .decline => 0
-  have t := h u (by decide) (by decide)
-  exact t.2.2.1 rfl
+  let p : Dinner → Dinner → Prop := fun a b =>
+    (a = .absent ∧ b ≠ .absent) ∨ (a = .attend ∧ b = .decline)
+  have tr : ∀ a b c, p a b → p b c → p a c := by
+    rintro a b c (⟨rfl, ne⟩ | ⟨rfl, rfl⟩) (⟨eq, _⟩ | ⟨_, rfl⟩)
+    · exact False.elim (ne eq)
+    · exact Or.inl ⟨rfl, by decide⟩
+    · cases eq
+    · contradiction
+  have bad := (h p tr (Or.inl ⟨rfl, by decide⟩) (Or.inr ⟨rfl, rfl⟩)).2.2.1
+  rcases bad with eq | eq <;> cases eq
 
 end Scope.Velleman

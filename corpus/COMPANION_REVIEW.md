@@ -6,15 +6,15 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 320 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 375 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 320 |
-| [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 0 |
-| [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 1 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 375 |
+| [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 30 |
+| [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 18 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
-| [《论语》　师弟之间的问答、礼的实行和从政的条件](notes/AnalectsStudy.md) · [AnalectsStudy](notes/companion/AnalectsStudy.md) | 11 | 10（90.9%） | 0 | 0 | 1 | 10/11（90.9%） | 1 |
+| [《论语》　师弟之间的问答、礼的实行和从政的条件](notes/AnalectsStudy.md) · [AnalectsStudy](notes/companion/AnalectsStudy.md) | 11 | 10（90.9%） | 0 | 0 | 1 | 10/11（90.9%） | 9 |
 | [马克思　再生产表的前后两年与利润的计算基数](notes/MarxStudy.md) · [MarxStudy](notes/companion/MarxStudy.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
 | [莱布尼茨　睡者的状态与两栏的相应](notes/Leibniz.md) · [Leibniz](notes/companion/Leibniz.md) | 5 | 5（100.0%） | 0 | 0 | 0 | 5/5（100.0%） | 4 |
 | [休谟　颜色的次序、未具名的死讯与探病时见到的征象](notes/Hume.md) · [Hume](notes/companion/Hume.md) | 13 | 13（100.0%） | 0 | 0 | 0 | 13/13（100.0%） | 0 |
@@ -67,19 +67,23 @@
 
 ### AnalectsStudy
 
-**[Recheck.AnalectsStudy.twoWaysToSpeak](notes/companion/AnalectsStudy.md#s9)**
+原题 `Recheck.AnalectsStudy.alternateSpeech` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (s : Unit → Bool → Prop), ∃ (d : Bool → Unit → Prop), Recheck.AnalectsStudy.throughSpeech s d ∧ ¬Recheck.AnalectsStudy.bothSteps s d
-~~~
+原题 `Recheck.AnalectsStudy.canCoincide` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　可以只设一个名、两种说法和一件事。安排名、言、事的关系，使每个名都能经一种说法通到可行之事，却不能保证每名有言且每种说法都可行。
+原题 `Recheck.AnalectsStudy.forcedOrder` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C04-073　有差异　公式只在名下实际有的说法中检验可行性。中文说「每种说法」，单靠一种未被任何名采用的说法不可行也能构成反例。
+原题 `Recheck.AnalectsStudy.forgettingTime` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C20-106　一致　名和事各只有一项，说法有两种。经某一说法通达可行之事成立，所否定的是有言且所说皆可行的合取。
+原题 `Recheck.AnalectsStudy.preservingTrust` 的命题已更换。见[对照表](REVISIONS.md)。
 
-现行回译　可以只设一个名、两种说法和一件事，安排名、言、事的关系，使每个名都能经某种说法通到可行之事，但「每名有言，且每个名下实际有的每种说法都通到可行之事」不成立。
+原题 `Recheck.AnalectsStudy.sameRecord` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.AnalectsStudy.twoWaysToSpeak` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.AnalectsStudy.unaskedPair` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.AnalectsStudy.withoutTrust` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### Cantor
 
@@ -502,6 +506,104 @@ C01-082　有差异　非空见证等价于原判准加有前项，须先设 R �
 C12-014　有差异　原式要求严格全序且每一项都在关系域内。中文省去这些条件，若非空见证全在域外，极限点就未必有前项。
 
 现行回译　设 R 是严格全序，每项都在它的关系场内。给定子类 D 和点 x，有非空见证的上极限点判准成立，当且仅当 x 通过 D 的原上极限点判准且确有前项。
+
+### DaodejingStudy
+
+**[Recheck.DaodejingStudy.ObjectsOfKnowing.firstReading](notes/companion/DaodejingStudy.md#s28)**
+
+~~~text
+∀ {W : Type} (can : W → W → Prop) (p claims : W → Prop), (∀ (w : W), can w w) → ((∀ (w : W), Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap can p w → ¬(¬Recheck.DaodejingStudy.ObjectsOfKnowing.knows can p w ∧ claims w)) ↔ ∀ (w : W), Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap can p w → ¬claims w)
+~~~
+
+所读回译　若每处都容许自身，则在每处知自己不知 p 时，排除「不知 p 又自称知」与直接排除自称知两条通则等价。
+
+C04-013　一致　自反性使知自己不知 p 蕴涵当下不知 p，故在此前提下禁止不知而自称知，恰等于禁止自称知。
+
+C12-050　一致　自反使「知自己不知」蕴含当下确实不知。两条通则都以此为前提，分别排除不知而自称知和自称知。
+
+现行回译　若每一处所考虑的情形都包括该处自身，那么在所有自知不知某事的情形中，排除不知而自认知，与直接排除自认知道此事等价。
+
+**[Recheck.DaodejingStudy.ObjectsOfKnowing.gap](notes/companion/DaodejingStudy.md#s26)**
+
+~~~text
+∀ {W : Type} (can : W → W → Prop) (p : W → Prop) (w : W), can w w → Recheck.DaodejingStudy.ObjectsOfKnowing.knowsGap can p w → ¬Recheck.DaodejingStudy.ObjectsOfKnowing.knows can p w
+~~~
+
+所读回译　若当前情形本身仍在所容许者中，且知道自己不知道 p，那么在当前情形下确实不知道 p。
+
+C03-017　一致　知道不知使每个容许情形都不知 p，借 can w w 可把这一断定用于当前情形。
+
+C15-072　一致　knowsGap 让每个可达情形都不知 p，只需当前 w 可达自身便能在同一个 w 得到不知 p。
+
+现行回译　若实况就在当前所考虑的可能情形之中，知道自己不知某事，就确实不知此事。
+
+原题 `Recheck.DaodejingStudy.ObjectsOfKnowing.twoCircumstances` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.ObjectsOfKnowing.twoObjects` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.ObjectsOfKnowing.wangNote` 的命题已更换。见[对照表](REVISIONS.md)。
+
+**[Recheck.DaodejingStudy.attention](notes/companion/DaodejingStudy.md#s24)**
+
+~~~text
+∀ (calm slight hold disperse : Nat → Prop) (n : Nat), Recheck.DaodejingStudy.throughout (Recheck.DaodejingStudy.watch calm slight hold disperse) n ↔ (∀ (j : Nat), j ≤ n → calm j → hold j) ∧ ∀ (j : Nat), j ≤ n → slight j → disperse j
+~~~
+
+所读回译　从起初到第 n 时刻都尽到照料，等价于在这期间凡安时都持守，凡微时都消散。
+
+C09-011　一致　throughout 逐一覆盖从零到 n 的时刻，watch 的两条蕴涵各在同一时刻成立，恰可拆成所述两个全称条件。
+
+C11-068　一致　两项照料均按同一时刻取值，时间从零到 n 且包括 n，合取的两侧分别遍及整个期间。
+
+现行回译　从时点 0 到时点 n 都尽到这两项照料，恰好就是在此期间，凡安时皆持守，凡微时皆消散。
+
+原题 `Recheck.DaodejingStudy.bothDirections` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.differentApplications` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.differentHosts` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.eachDevice` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.employEach` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.keepTally` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.manyNeighbors` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.nameAtWork` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.nearTheEnd` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.noLowerRank` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.oneByOne` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.otherOpening` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.ownAbility` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.precedenceAlone` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.recordedResults` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.remainingHurt` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.restrictingWork` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.separateRhythms` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.singleWork` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.sizeAndResponse` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.titleAndForm` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.traceBack` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.twoUses` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.DaodejingStudy.withoutFame` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### Decimals
 
@@ -4025,19 +4127,77 @@ C16-073　有差异　无穷公理和全域之数非归纳数之间的双条件�
 
 ### SongMingStudy
 
-**[Recheck.SongMingStudy.withoutBridge](notes/companion/SongMingStudy.md#s3)**
+原题 `Recheck.SongMingStudy.addRecord` 的命题已更换。见[对照表](REVISIONS.md)。
+
+**[Recheck.SongMingStudy.arbitrarilyMany](notes/companion/SongMingStudy.md#s4)**
 
 ~~~text
-∃ (A : Prop), ∃ (B : Prop), ∃ (C : Prop), (A → B) ∧ ¬(¬A ∧ C) ∧ B ∧ ¬A
+∀ {T : Type} (R : T → T → Prop) (Q F V : T → Prop), Recheck.SongMingStudy.Change R Q F V → ∀ (start : T), Q start → ∀ (n : Nat), ∃ (t : T), Recheck.SongMingStudy.Rounds R F V start n t ∧ Q t
 ~~~
 
-所读回译　能给三项判断赋值，使公于己推出公于人，且不会不公于己却能公于人，而公于人仍真、公于己却假。
+所读回译　设每一有气处沿 R 可以聚为物，每一聚处沿 R 可以散入太虚，散入太虚仍有气。由任一有气的起点，给定任意自然数 n，都有做完 n 轮聚散仍有气的终点。
 
-C09-099　有差异　公式排除的是非 A 与 C 并存，还明确要求 B 真、A 假。中文把 C 也译成公于人，便同时排除又断言非 A 与 B 并存。
+C07-039　一致　聚、散各沿一次 R，太虚处仍有气，从任意有气处起每个轮数均有仍带气的终点。
 
-C20-039　一致　三项分别是公于己、公于人、能公于人。第二项为真而第一项为假时，否定合取又排除了第三项。
+C14-037　一致　Change 给出聚、散和散后有气三条，Rounds 每轮依次经历物与太虚，终点可随起点和轮数选取。
 
-现行回译　可分别给 A「公于己」、B「公于人」、C「能公于人」赋值，使 A 蕴涵 B，也排除了 A 假而 C 真的情形，同时 B 真而 A 假。
+现行回译　设从有气处可循所取的关系聚为物，成物处又可循此关系散为太虚，复散时仍有气。从任一有气的起点，任给自然数 n，都能取到走完 n 轮聚散而仍有气的终点。
+
+原题 `Recheck.SongMingStudy.commonStage` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.coveredObjects` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.doubleNegation` 的命题已更换。见[对照表](REVISIONS.md)。
+
+**[Recheck.SongMingStudy.everyMatter](notes/companion/SongMingStudy.md#s18)**
+
+~~~text
+∀ {I X : Type} (r : I → X → Prop) (w honest : I → Prop) (aim : I → Recheck.SongMingStudy.Aim) (carry remove : I → X → Prop), (∀ (i : I) (x : X), w i → r i x → ¬Recheck.SongMingStudy.enacted aim carry remove i x → ¬honest i) → (∀ (i : I), w i → honest i) → (∀ (i : I) (x : X), ¬¬Recheck.SongMingStudy.enacted aim carry remove i x → Recheck.SongMingStudy.enacted aim carry remove i x) → ∀ (i : I) (x : X), w i → r i x → Recheck.SongMingStudy.enacted aim carry remove i x
+~~~
+
+所读回译　若选定的念在所指某事上未照所向去做便不诚，而每个选定的念都诚，又可对每项践履消去双重否定，那么每个选定的念都在它所指的每件事上照所向实行。
+
+C04-078　一致　每个选定的念若有一项未践履便与其诚相冲突。逐项消去双重否定，即得对所指每件事按该念之所向践履。
+
+C13-101　一致　对选定的念及所指的事，未践履会与诚相冲突，再按每项可消双重否定，得到逐念逐事的践履。
+
+现行回译　若所论各念在所指某事上未按其所向实行便不诚，而这些念都诚，又可对各项践履消去双重否定，那么对所论每一念，凡其所及之事，都已照所向实行。
+
+**[Recheck.SongMingStudy.laterStage](notes/companion/SongMingStudy.md#s5)**
+
+~~~text
+∀ {T : Type} (R : T → T → Prop) (F V : T → Prop) (start t : T) (n : Nat) (rank : T → Nat), (∀ (u v : T), R u v → rank u < rank v) → Recheck.SongMingStudy.Rounds R F V start n t → rank start + 2 * n ≤ rank t
+~~~
+
+所读回译　若循 R 每一步的自然数序号都严格增加，则从起点经历 n 轮聚散，终点序号至少等于起点序号加 2n。
+
+C06-057　一致　每轮由一次到聚、一次到散的两段 R 步组成，严格递增使 n 轮后的序号至少增加 2n。
+
+C16-118　一致　Rounds 每增加一轮都要沿 R 走到聚与散两个状态，序号每步至少加一，故 n 轮的下界是起点加 2n。
+
+现行回译　若每过一步，阶段的自然数序号都严格增加，那么走完 n 轮聚散，终点的序号至少等于起点序号加上 2n。
+
+原题 `Recheck.SongMingStudy.moreThanOneMatter` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.noLastFormless` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.oneIntention` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.onePlan` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.particularDirection` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.possiblePlan` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.repeatedIndex` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.requiredBans` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.settledHere` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.twoWordings` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.SongMingStudy.withoutBridge` 的命题已更换。见[对照表](REVISIONS.md)。
 
 ### Spinoza
 

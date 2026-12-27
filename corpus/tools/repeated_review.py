@@ -124,6 +124,9 @@ def paired(dest=None):
         require(old.get("symbols") == new.get("symbols") and old["definitions"] == new["definitions"], k)
     symbols = {r["id"]:r.get("symbols") for p in (ROOT.parent / "catalog" / "chapters").glob("*.jsonl")
                for r in read_lines(p)}
+    chapter_names = {r["id"]: r["proofs"][0]["name"]
+                     for name in ("Analects", "Daodejing", "SongMing")
+                     for r in read_lines(ROOT.parent / "catalog/chapters" / (name + ".jsonl"))}
     for r in rows:
         k = r["id"]
         f, b, url, _, path = chinese[k] if k in chinese else current(k)
@@ -135,7 +138,7 @@ def paired(dest=None):
         if r["version"] == "control":
             check_control(k, r["formula"], f)
         elif r["version"] == "chapter":
-            require(r["formula"] == f, k)
+            check_reading(k, r["formula"], f, chapter_names[k])
         else:
             check_reading(k, r["formula"], f, k if k.startswith("Read.") else entries()[k]["name"])
         r["link"] = url

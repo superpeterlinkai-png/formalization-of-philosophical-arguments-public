@@ -1,38 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="454" viewBox="0 0 840 454" role="img" aria-label="四处二选一界记的假设例，三处有据时留下两解，补查西界后只余一解。">
-  <rect width="840" height="454" fill="#faf8f2" rx="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="454" viewBox="0 0 840 454" role="img" aria-labelledby="title desc">
+  <title id="title">朱熹借一宗田讼说明穷理</title>
+  <desc id="desc">《朱子语类》卷十八淳记。田讼久未决，正契和公案不可考。朱熹索四畔众契比验，辨出前后所断情伪。原文以此说明穷理。</desc>
   <defs>
-    <pattern id="furrow" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-      <rect width="16" height="16" fill="#e8eee4"/><path d="M1 0V16" stroke="#d3dfd3" stroke-width="3"/>
-    </pattern>
-    <g id="lot">
-      <path d="M26 84H374V322H26Z" fill="url(#furrow)" stroke="#77938c" stroke-width="1"/>
-      <path d="M116 84V322M281 84V322M26 154H374M26 253H374" stroke="#77938c" stroke-width="1.5"/>
-      <path d="M116 154H281V253H116Z" fill="#fffefa"/>
-      <path d="M116 154H281V253H116" stroke="#166762" fill="none" stroke-width="5"/>
-      <text x="199" y="126">北契　乙</text><text x="199" y="298">南契　甲</text>
-      <text x="327" y="196">东契</text><text x="327" y="227">甲</text>
-      <text x="199" y="200" font-size="22">待勘田地</text>
-      <text x="199" y="228" font-size="17" fill="#435d58">未见正契</text>
-    </g>
+    <marker id="head" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#226c62"/></marker>
   </defs>
-  <g font-family="Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#213e42">
-    <text x="420" y="33" font-size="18" fill="#6b6147">每一界的记载暂分甲、乙两种　·　下方依北、东、南、西排列</text>
-    <g transform="translate(10 16)">
-      <text x="200" y="61" font-size="23">邻契只定了三界</text>
-      <use href="#lot"/>
-      <text x="70" y="196" fill="#a24a2b">西契</text>
-      <text x="70" y="226" fill="#a24a2b">缺</text>
-      <path d="M116 154V253" stroke="#a24a2b" stroke-width="5" stroke-dasharray="9 6"/>
-      <text x="200" y="365" font-size="23">乙　甲　甲　<tspan fill="#a24a2b">甲</tspan></text>
-      <text x="200" y="402" font-size="23">乙　甲　甲　<tspan fill="#a24a2b">乙</tspan></text>
+  <rect width="840" height="454" rx="10" fill="#faf8f2"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" fill="#163e3d">
+    <text x="38" y="48" font-size="25" font-weight="700">朱熹所述的田讼</text>
+    <text x="804" y="47" font-size="17" text-anchor="end">《朱子语类》卷十八　淳记</text>
+    <path d="M38 70 H802" stroke="#78978f"/>
+    <path d="M168 118 V165 M168 185 V233 M168 254 V302" stroke="#226c62" stroke-width="2" marker-end="url(#head)"/>
+    <g font-size="19" text-anchor="end" fill="#39675e">
+      <text x="135" y="117">田讼未决</text><text x="135" y="185">卷证被藏</text>
+      <text x="135" y="253">取契比验</text><text x="135" y="321">辨明情伪</text>
     </g>
-    <path d="M420 66V416" stroke="#d1c6ae" stroke-width="1.5"/>
-    <g transform="translate(430 16)">
-      <text x="200" y="61" font-size="23">再查到西契</text>
-      <use href="#lot"/>
-      <text x="70" y="196">西契</text><text x="70" y="226">乙</text>
-      <path d="M116 154V253" stroke="#166762" stroke-width="5"/>
-      <text x="200" y="385" font-size="23">乙　甲　甲　<tspan fill="#166762">乙</tspan></text>
+    <g fill="#226c62"><circle cx="168" cy="110" r="5"/><circle cx="168" cy="178" r="5"/>
+      <circle cx="168" cy="246" r="5"/><circle cx="168" cy="314" r="5"/></g>
+    <g font-size="22">
+      <text x="201" y="117">「契數十本，中間一段作偽。」</text>
+      <text x="201" y="185">「將正契及公案藏匿，皆不可考。」</text>
+      <text x="201" y="253">「某只索四畔眾契比驗」</text>
+      <text x="201" y="321">「前後所斷情偽更不能逃者。」</text>
     </g>
+    <rect x="36" y="359" width="768" height="71" rx="4" fill="#e2eee6"/>
+    <text x="420" y="402" font-size="24" font-weight="600" text-anchor="middle">「窮理亦只是如此。」</text>
   </g>
 </svg>

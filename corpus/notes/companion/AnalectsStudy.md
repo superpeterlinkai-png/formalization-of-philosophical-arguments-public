@@ -4,7 +4,7 @@
 
 ## S1
 
-`Recheck.AnalectsStudy.forEachTime`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L13)
+`Recheck.AnalectsStudy.forEachTime`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L10)
 
 在每个时点都不以当时自己所不欲者施于人，等价于找不到一个时点、一位受者和一件事，使自己当时不欲这件事又在当时把它施于这位受者。
 
@@ -24,111 +24,111 @@
 
 ## S2
 
-`Recheck.AnalectsStudy.forgettingTime`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L22)
+`Recheck.AnalectsStudy.practisingShu`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L20)
 
-把受者限为一个，任意行动记录按时点检查和合并各时点检查都等价，当且仅当任一时点所不欲者在其他任一时点也都不欲。
+设每逢自己不愿受某事，就不该施给他人，每次又都依此而行，则找不到一时一事是当时自己不愿受而又曾在那时施于他人的。
 
-**范围**　合并后，曾经不欲的一件事只要在任意时点施过，就被计为违背。对任意记录的量化使时点间的差异可以显出。
+**范围**　两处答语都有「勿施」。公式中说应当怎样做是一层，确实照做又是一项前提。
 
 ~~~text
-∀ {T X : Type} (u : T → X → Prop), (∀ (d : T → Unit → X → Prop), Recheck.AnalectsStudy.observe u d ↔ Recheck.AnalectsStudy.joinTimes u d) ↔ ∀ (t s : T) (x : X), u t x → u s x
+∀ {T X Y : Type} (averse : T → X → Prop) (forbidden act : T → Y → X → Prop), (∀ (t : T) (b : Y) (x : X), averse t x → forbidden t b x) → (∀ (t : T) (b : Y) (x : X), forbidden t b x → ¬act t b x) → ¬∃ (t : T), ∃ (b : Y), ∃ (x : X), averse t x ∧ act t b x
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {T X : Type} (u : T → X → Prop), Iff (∀ (d : T → Unit → X → Prop), Iff (@Recheck.AnalectsStudy.observe T X Unit u d) (@Recheck.AnalectsStudy.joinTimes T X Unit u d)) (∀ (t s : T) (x : X), u t x → u s x)
+∀ {T X Y : Type} (averse : T → X → Prop) (forbidden act : T → Y → X → Prop), (∀ (t : T) (b : Y) (x : X), averse t x → forbidden t b x) → (∀ (t : T) (b : Y) (x : X), forbidden t b x → Not (act t b x)) → Not (@Exists T fun (t : T) => @Exists Y fun (b : Y) => @Exists X fun (x : X) => And (averse t x) (act t b x))
 ~~~
 
 </details>
 
 ## S3
 
-`Recheck.AnalectsStudy.forcedOrder`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L58)
+`Recheck.AnalectsStudy.afterArms`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L40)
 
-若把先去的次序记为 r，则满足以下要求恰等于按兵 0、食 1、信 2 的严格小于关系排列。任何先后都不能倒转，兵先于另两项，食先于余下的信。
+原有兵、食、信三项，撤去兵后，留下的恰是食与信。
 
-**范围**　模型限定三项，并把问答读作固定的先后关系。反向也从这三个序数复得各项要求。
+**范围**　retain 取原有的项目而除去答语所指的一项。三者在此是不同的项目。
 
 ~~~text
-∀ (r : Recheck.AnalectsStudy.Provision → Recheck.AnalectsStudy.Provision → Prop), Recheck.AnalectsStudy.ranked r ↔ ∀ (x y : Recheck.AnalectsStudy.Provision), r x y ↔ Recheck.AnalectsStudy.stage x < Recheck.AnalectsStudy.stage y
+∀ (x : Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms x ↔ x = Recheck.AnalectsStudy.Provision.food ∨ x = Recheck.AnalectsStudy.Provision.trust
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (r : Recheck.AnalectsStudy.Provision → Recheck.AnalectsStudy.Provision → Prop), Iff (Recheck.AnalectsStudy.ranked r) (∀ (x y : Recheck.AnalectsStudy.Provision), Iff (r x y) (@LT.lt Nat instLTNat (Recheck.AnalectsStudy.stage x) (Recheck.AnalectsStudy.stage y)))
+∀ (x : Recheck.AnalectsStudy.Provision), Iff (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms x) (Or (@Eq Recheck.AnalectsStudy.Provision x Recheck.AnalectsStudy.Provision.food) (@Eq Recheck.AnalectsStudy.Provision x Recheck.AnalectsStudy.Provision.trust))
 ~~~
 
 </details>
 
 ## S4
 
-`Recheck.AnalectsStudy.unaskedPair`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L102)
+`Recheck.AnalectsStudy.afterFood`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L45)
 
-可以有两种去取法，都在三项俱存时去兵、剩食与信时去食，而且有可选项就只取现存项。在只剩兵与信时，前一种去兵，后一种去信。
+把去兵所余的两项再去掉食，留下的恰是信。
 
-**范围**　子贡的两次追问没有出现这一组余项。此例保留这两次回答，查明它们对别种余项的约束。
+**范围**　「二者」承接第一答，此式用到 afterArms。
 
 ~~~text
-∃ (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), ∃ (g : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.responses f ∧ Recheck.AnalectsStudy.responses g ∧ f { hasArms := true, hasFood := false, hasTrust := true } = Recheck.AnalectsStudy.Provision.arms ∧ g { hasArms := true, hasFood := false, hasTrust := true } = Recheck.AnalectsStudy.Provision.trust
+∀ (x : Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.retain (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) Recheck.AnalectsStudy.Provision.food x ↔ x = Recheck.AnalectsStudy.Provision.trust
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) fun (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) => @Exists (Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) fun (g : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) => And (Recheck.AnalectsStudy.responses f) (And (Recheck.AnalectsStudy.responses g) (And (@Eq Recheck.AnalectsStudy.Provision (f (Recheck.AnalectsStudy.Left.mk true false true)) Recheck.AnalectsStudy.Provision.arms) (@Eq Recheck.AnalectsStudy.Provision (g (Recheck.AnalectsStudy.Left.mk true false true)) Recheck.AnalectsStudy.Provision.trust)))
+∀ (x : Recheck.AnalectsStudy.Provision), Iff (Recheck.AnalectsStudy.retain (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) Recheck.AnalectsStudy.Provision.food x) (@Eq Recheck.AnalectsStudy.Provision x Recheck.AnalectsStudy.Provision.trust)
 ~~~
 
 </details>
 
 ## S5
 
-`Recheck.AnalectsStudy.preservingTrust`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L119)
+`Recheck.AnalectsStudy.twoNecessities`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L53)
 
-对符合两次回答且有余项便从中选取的去取法，「有信且还有兵或食时不去信」当且仅当凡有信时都按有兵先去兵、余下有食去食、只剩信才去信的次序选。
+设三项中非去一项不可时答去兵，去兵后所余各项中非再去一项不可时答去食。若两次情势各如所问，就有前后两答，后一答针对前一答所余的项目，两次之后只留下信。
 
-**范围**　两次回答已约束其中两种余项，保信要求再决定兵与信并存而无食的一种。
+**范围**　第一个不得已与第二个不得已分别给出。这里只沿子贡问过的两步走。
 
 ~~~text
-∀ (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.responses f → (Recheck.AnalectsStudy.savesTrust f ↔ ∀ (m : Recheck.AnalectsStudy.Left), m.hasTrust = true → f m = Recheck.AnalectsStudy.ordinary m)
+∀ (forced : (Recheck.AnalectsStudy.Provision → Prop) → Prop) (r : (Recheck.AnalectsStudy.Provision → Prop) → Recheck.AnalectsStudy.Provision → Prop), (forced Recheck.AnalectsStudy.three → r Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) → (forced (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) → r (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) Recheck.AnalectsStudy.Provision.food) → forced Recheck.AnalectsStudy.three → forced (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) → ∃ (a : Recheck.AnalectsStudy.Provision), ∃ (b : Recheck.AnalectsStudy.Provision), r Recheck.AnalectsStudy.three a ∧ r (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three a) b ∧ ∀ (x : Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.retain (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three a) b x ↔ x = Recheck.AnalectsStudy.Provision.trust
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.responses f → Iff (Recheck.AnalectsStudy.savesTrust f) (∀ (m : Recheck.AnalectsStudy.Left), @Eq Bool m.hasTrust true → @Eq Recheck.AnalectsStudy.Provision (f m) (Recheck.AnalectsStudy.ordinary m))
+∀ (forced : (Recheck.AnalectsStudy.Provision → Prop) → Prop) (r : (Recheck.AnalectsStudy.Provision → Prop) → Recheck.AnalectsStudy.Provision → Prop), (forced Recheck.AnalectsStudy.three → r Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) → (forced (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) → r (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) Recheck.AnalectsStudy.Provision.food) → forced Recheck.AnalectsStudy.three → forced (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) → @Exists Recheck.AnalectsStudy.Provision fun (a : Recheck.AnalectsStudy.Provision) => @Exists Recheck.AnalectsStudy.Provision fun (b : Recheck.AnalectsStudy.Provision) => And (r Recheck.AnalectsStudy.three a) (And (r (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three a) b) (∀ (x : Recheck.AnalectsStudy.Provision), Iff (Recheck.AnalectsStudy.retain (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three a) b x) (@Eq Recheck.AnalectsStudy.Provision x Recheck.AnalectsStudy.Provision.trust)))
 ~~~
 
 </details>
 
 ## S6
 
-`Recheck.AnalectsStudy.withoutTrust`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L140)
+`Recheck.AnalectsStudy.whatRemains`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L64)
 
-有一种去取法遵守两次回答，有余项便从中选取，有信且有别项时保信，却在只有兵和食时去食。
+若没有信便不能立，又有能立这一条件，则先去兵再去食所余的各项条件都具备。
 
-**范围**　没有信时，保信条件不再限制兵食的去取。
+**范围**　留下的只有信。取「不立」为不能立，立须有信一层用经典反证。
 
 ~~~text
-∃ (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.responses f ∧ Recheck.AnalectsStudy.savesTrust f ∧ f { hasArms := true, hasFood := true, hasTrust := false } = Recheck.AnalectsStudy.Provision.food
+∀ (inPlace : Recheck.AnalectsStudy.Provision → Prop) (stand : Prop), (¬inPlace Recheck.AnalectsStudy.Provision.trust → ¬stand) → stand → ∀ (x : Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.retain (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) Recheck.AnalectsStudy.Provision.food x → inPlace x
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) fun (f : Recheck.AnalectsStudy.Left → Recheck.AnalectsStudy.Provision) => And (Recheck.AnalectsStudy.responses f) (And (Recheck.AnalectsStudy.savesTrust f) (@Eq Recheck.AnalectsStudy.Provision (f (Recheck.AnalectsStudy.Left.mk true true false)) Recheck.AnalectsStudy.Provision.food))
+∀ (inPlace : Recheck.AnalectsStudy.Provision → Prop) (stand : Prop), (Not (inPlace Recheck.AnalectsStudy.Provision.trust) → Not stand) → stand → ∀ (x : Recheck.AnalectsStudy.Provision), Recheck.AnalectsStudy.retain (Recheck.AnalectsStudy.retain Recheck.AnalectsStudy.three Recheck.AnalectsStudy.Provision.arms) Recheck.AnalectsStudy.Provision.food x → inPlace x
 ~~~
 
 </details>
 
 ## S7
 
-`Recheck.AnalectsStudy.useSameSpeech`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L162)
+`Recheck.AnalectsStudy.useSameSpeech`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L80)
 
 若每个名都有说法，每个名下的每种说法又都有可行之事，则每个名都能找到一种说法和一件据此可行的事。
 
-**范围**　由名到言、由言到事，两步共用刚才取到的那一说法。
+**范围**　取君子实际采用的说法，下句「言之」仍指这一说法。可行指有办法落实。
 
 ~~~text
 ∀ {N W A : Type} (say : N → W → Prop) (doable : W → A → Prop), Recheck.AnalectsStudy.bothSteps say doable → Recheck.AnalectsStudy.throughSpeech say doable
@@ -144,80 +144,80 @@
 
 ## S8
 
-`Recheck.AnalectsStudy.alternateSpeech`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L170)
+`Recheck.AnalectsStudy.whereKnowledgeEnds`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L89)
 
-设每个名已有一条由言及事的通路。每名有言且其每种说法均可行，当且仅当同一名下任取两种说法，只要第一种可行，第二种也有可行之事。
+若凡自己不知的事都应存而不论，又确实对这些事不加断言，就没有一件事是自己所不知而竟作了断言的。
 
-**范围**　由第一种换到第二种时可以另取一件事。保留的是可行性。
+**范围**　存而不论是对「闕如」的取义。孔子这句话是在回答子路。
 
 ~~~text
-∀ {N W A : Type} (say : N → W → Prop) (doable : W → A → Prop), Recheck.AnalectsStudy.throughSpeech say doable → (Recheck.AnalectsStudy.bothSteps say doable ↔ ∀ (n : N) (w v : W), say n w → say n v → (∃ (a : A), doable w a) → ∃ (b : A), doable v b)
+∀ {X : Type} (knows leaveOpen asserts : X → Prop), (∀ (x : X), ¬knows x → leaveOpen x) → (∀ (x : X), leaveOpen x → ¬asserts x) → ¬∃ (x : X), ¬knows x ∧ asserts x
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {N W A : Type} (say : N → W → Prop) (doable : W → A → Prop), @Recheck.AnalectsStudy.throughSpeech N W A say doable → Iff (@Recheck.AnalectsStudy.bothSteps N W A say doable) (∀ (n : N) (w v : W), say n w → say n v → (@Exists A fun (a : A) => doable w a) → @Exists A fun (b : A) => doable v b)
+∀ {X : Type} (knows leaveOpen asserts : X → Prop), (∀ (x : X), Not (knows x) → leaveOpen x) → (∀ (x : X), leaveOpen x → Not (asserts x)) → Not (@Exists X fun (x : X) => And (Not (knows x)) (asserts x))
 ~~~
 
 </details>
 
 ## S9
 
-`Recheck.AnalectsStudy.twoWaysToSpeak`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L186)
+`Recheck.AnalectsStudy.ranYouAtCourt`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L98)
 
-可以只设一个名、两种说法和一件事，安排名、言、事的关系，使每个名都能经某种说法通到可行之事，但「每名有言，且每个名下实际有的每种说法都通到可行之事」不成立。
+若属国政的，孔子都该与闻，而他未与闻冉有所说的那件事，则此事不属国政。
 
-**范围**　同一名的两种说法中只有一种通到那件事，就足以使两个条件分开。
+**范围**　「其與聞之」有推测语气，公式取作条件句。未与闻是从对答中补出的前提。
 
 ~~~text
-∃ (s : Unit → Bool → Prop), ∃ (d : Bool → Unit → Prop), Recheck.AnalectsStudy.throughSpeech s d ∧ ¬Recheck.AnalectsStudy.bothSteps s d
+∀ {E : Type} (government informed : E → Prop), (∀ (e : E), government e → informed e) → ∀ (e : E), ¬informed e → ¬government e
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Unit → Bool → Prop) fun (s : Unit → Bool → Prop) => @Exists (Bool → Unit → Prop) fun (d : Bool → Unit → Prop) => And (@Recheck.AnalectsStudy.throughSpeech Unit Bool Unit s d) (Not (@Recheck.AnalectsStudy.bothSteps Unit Bool Unit s d))
+∀ {E : Type} (government informed : E → Prop), (∀ (e : E), government e → informed e) → ∀ (e : E), Not (informed e) → Not (government e)
 ~~~
 
 </details>
 
 ## S10
 
-`Recheck.AnalectsStudy.sameRecord`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L204)
+`Recheck.AnalectsStudy.judgingResentment`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L107)
 
-一份处置记录同时符合一概以德相报与以德报德、以直报怨两种办法，当且仅当每次报德的处置都合乎德，每次报怨的同一处置都兼合德与直。
+若凡遇怨时采用的处置都合乎直，而合乎直的处置都出于公心且不循私意，那么每次遇怨所取的处置都出于公心且不循私意。
 
-**范围**　逐次检验准则容许哪种行为。准则在这次处置上相容，仍可各自容许别的做法。
+**范围**　依朱熹的解释，爱憎取舍都在直的要求之下。首项前提限定为依答语而行。
 
 ~~~text
-∀ {I R B : Type} (d z : R) (k : I → Bool) (p : I → R → B → Prop) (f : I → B), Recheck.AnalectsStudy.explained (fun (x : Bool) => d) p k f ∧ Recheck.AnalectsStudy.explained (fun (b : Bool) => if b = true then d else z) p k f ↔ (∀ (i : I), k i = true → p i d (f i)) ∧ ∀ (i : I), k i = false → p i d (f i) ∧ p i z (f i)
+∀ {E A : Type} (resent : E → Prop) (adopt straight impartial privateAim : E → A → Prop), (∀ (e : E) (a : A), resent e → adopt e a → straight e a) → (∀ (e : E) (a : A), straight e a → impartial e a ∧ ¬privateAim e a) → ∀ (e : E) (a : A), resent e → adopt e a → impartial e a ∧ ¬privateAim e a
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {I R B : Type} (d z : R) (k : I → Bool) (p : I → R → B → Prop) (f : I → B), Iff (And (@Recheck.AnalectsStudy.explained I R B (fun (x : Bool) => d) p k f) (@Recheck.AnalectsStudy.explained I R B (fun (b : Bool) => @ite R (@Eq Bool b true) (instDecidableEqBool b true) d z) p k f)) (And (∀ (i : I), @Eq Bool (k i) true → p i d (f i)) (∀ (i : I), @Eq Bool (k i) false → And (p i d (f i)) (p i z (f i))))
+∀ {E A : Type} (resent : E → Prop) (adopt straight impartial privateAim : E → A → Prop), (∀ (e : E) (a : A), resent e → adopt e a → straight e a) → (∀ (e : E) (a : A), straight e a → And (impartial e a) (Not (privateAim e a))) → ∀ (e : E) (a : A), resent e → adopt e a → And (impartial e a) (Not (privateAim e a))
 ~~~
 
 </details>
 
 ## S11
 
-`Recheck.AnalectsStudy.canCoincide`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L225)
+`Recheck.AnalectsStudy.repayingKindness`　[Lean 声明与证明](../checks/AnalectsStudy.lean#L116)
 
-有一份完整处置记录同时合于两种办法，当且仅当每次遭遇都有至少一种处置既合乎德，又合乎此次按所遇之德或怨分别采用的德或直。
+若有一件怨可以不报，所有恩惠又都不许不报，就有一件可以不报的怨不属于这里说的受恩。
 
-**范围**　反向须为每次遭遇各选一种相容处置。同一记录逐次选取，可以随所遇而变。
+**范围**　把朱熹的结语按许可和要求读，所指的是同一件事。
 
 ~~~text
-∀ {I R B : Type} (d z : R) (k : I → Bool) (p : I → R → B → Prop), (∃ (f : I → B), Recheck.AnalectsStudy.explained (fun (x : Bool) => d) p k f ∧ Recheck.AnalectsStudy.explained (fun (b : Bool) => if b = true then d else z) p k f) ↔ ∀ (i : I), ∃ (b : B), p i d b ∧ p i (if k i = true then d else z) b
+∀ {E : Type} (resent favour mayOmit : E → Prop), (∃ (e : E), resent e ∧ mayOmit e) → (∀ (e : E), favour e → ¬mayOmit e) → ∃ (e : E), resent e ∧ mayOmit e ∧ ¬favour e
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {I R B : Type} (d z : R) (k : I → Bool) (p : I → R → B → Prop), Iff (@Exists (I → B) fun (f : I → B) => And (@Recheck.AnalectsStudy.explained I R B (fun (x : Bool) => d) p k f) (@Recheck.AnalectsStudy.explained I R B (fun (b : Bool) => @ite R (@Eq Bool b true) (instDecidableEqBool b true) d z) p k f)) (∀ (i : I), @Exists B fun (b : B) => And (p i d b) (p i (@ite R (@Eq Bool (k i) true) (instDecidableEqBool (k i) true) d z) b))
+∀ {E : Type} (resent favour mayOmit : E → Prop), (@Exists E fun (e : E) => And (resent e) (mayOmit e)) → (∀ (e : E), favour e → Not (mayOmit e)) → @Exists E fun (e : E) => And (resent e) (And (mayOmit e) (Not (favour e)))
 ~~~
 
 </details>

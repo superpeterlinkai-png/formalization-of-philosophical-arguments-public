@@ -1,304 +1,277 @@
 namespace Recheck.DaodejingStudy
 
-/- 第十一章的毂、器、室。选定一项用途 k 后，可以要求这项用途所需的
-空处逐一开放。要求因用途而异，实例特意另给两个位置。 -/
-variable {K S : Type}
+/- 第十一章。三个「當其無」各就所成之物而言。 -/
+inductive Artifact where
+  | cart | vessel | room
 
-def roomFor (need : K → S → Prop) (free : S → Prop) (k : K) :=
-    ∀ s, need k s → free s
+/-- 把三句「有……之用」合读。各物所需留空的部位依物而定。 -/
+theorem spaceForEach {S : Type} (need free : Artifact → S → Prop)
+    (usable : Artifact → Prop) (depends : ∀ a, usable a → ∀ s, need a s → free a s)
+    (cart : usable .cart) (vessel : usable .vessel) (room : usable .room) :
+    ∀ a s, need a s → free a s := by
+  intro a
+  cases a with
+  | cart => exact depends _ cart
+  | vessel => exact depends _ vessel
+  | room => exact depends _ room
 
-/-- 在所有填法中，只要甲所需各处空着就一定留足乙所需的空处，
-当且仅当乙所需的每一处也是甲所需的。 -/
-theorem twoUses (need : K → S → Prop) (a b : K) :
-    (∀ free, roomFor need free a → roomFor need free b) ↔
-    (∀ s, need b s → need a s) := by
-  constructor
-  · intro h
-    exact h (need a) (fun _ t => t)
-  · intro h _ opens s t
-    exact opens s (h s t)
+/-- 「以其無能受物之故，故能以實統眾也」。三十辐共此一毂。 -/
+theorem commonHub {H : Type} (solid hollow receives : H → Prop)
+    (joined : Fin 30 → H → Prop) (openTo : ∀ h, hollow h → receives h)
+    (unites : ∀ h, solid h → receives h → ∀ i, joined i h)
+    (hub : ∃ h, solid h ∧ hollow h) :
+    ∃ h, solid h ∧ receives h ∧ ∀ i, joined i h := by
+  obtain ⟨h,body,space⟩ := hub
+  have capacity := openTo h space
+  exact ⟨h,body,capacity,unites h body capacity⟩
 
-theorem otherOpening :
-    ∃ (need : Unit → Bool → Prop) (free : Bool → Prop),
-        (∃ s, free s) ∧ (∃ s, need () s) ∧ ¬ roomFor need free () := by
-  exact ⟨fun _ s => s = true,fun s => s = false,⟨false,rfl⟩,⟨true,rfl⟩,
-    fun h => Bool.noConfusion (h true rfl)⟩
-
-/- 第一章注的「始與母」「所施不可同也」与二十五章的名、字。
-「初」与「养」 仅指两处不同的施用。追溯所出与在某处如何称谓各有一项。 -/
-inductive Office where
-  | outset | nurture
-open Office
+/- 第一章注以始、母为「兩者」，以玄为所出。 -/
 variable {X N : Type}
 
-/-- 同一所出，异其所施。若两称有别，就不能只按所出者决定称谓。 -/
-theorem differentApplications (fromWhat : Office → X) (called : Office → N)
-    (oneSource : fromWhat outset = fromWhat nurture)
-    (twoNames : called outset ≠ called nurture) :
-    ¬ ∃ which : X → N, ∀ j, called j = which (fromWhat j) := by
-  rintro ⟨which,h⟩
-  exact twoNames ((h outset).trans ((congrArg which oneSource).trans (h nurture).symm))
+/-- 「在首則謂之始，在終則謂之母」。两称随所施而异，共同所出仍可指明。 -/
+theorem originAndNames {Y : Type} (origin : X → Y → Prop) (called : X → N)
+    (first last : X) (dark : Y) (beginning mother : N)
+    (fromFirst : origin first dark) (fromLast : origin last dark)
+    (atFirst : called first = beginning) (atLast : called last = mother)
+    (different : beginning ≠ mother) :
+    (∃ x, origin first x ∧ origin last x) ∧ called first ≠ called last := by
+  exact ⟨⟨dark,fromFirst,fromLast⟩,fun e => different (atFirst.symm.trans (e.trans atLast))⟩
 
-/-- 以用处和所出合看，能留下两称。
-称谓在这个构造中只用了两种施用的区别。 -/
-theorem nameAtWork (fromWhat : Office → X) (called : Office → N) :
-    ∃ f : X → Office → N, ∀ j, called j = f (fromWhat j) j :=
-  ⟨fun _ j => called j,fun _ => rfl⟩
+/-- 据「始物之妙」「終物之徼」读「觀」。两句各留其所说的观物条件。 -/
+theorem observingStartAndEnd (empty desiring subtle limit start finish : X → Prop)
+    (seeSubtle : ∀ x, empty x → subtle x) (seeLimit : ∀ x, desiring x → limit x)
+    (first : ∀ x, subtle x → start x) (last : ∀ x, limit x → finish x) :
+    (∀ x, empty x → start x) ∧ (∀ x, desiring x → finish x) :=
+  ⟨fun x h => first x (seeSubtle x h),fun x h => last x (seeLimit x h)⟩
 
-/-- 名若能定形，须有形可定。「字之曰道」只据有可称之处。
-在混成者无形而仍可字的前提下，两种用法不能逐项通用。 -/
-theorem titleAndForm (shaped : X → Prop) (names styles : X → N → Prop)
-    (d : X) (tao : N) (name : ∀ x n, names x n → shaped x)
-    (unfigured : ¬ shaped d) (spoken : styles d tao) :
-    (¬ ∃ n, names d n) ∧ (∃ n, styles d n) ∧
-    ¬ (∀ x, (∃ n, styles x n) → ∃ n, names x n) := by
-  have hn : ¬ ∃ n, names d n := by
-    rintro ⟨n,h⟩
-    exact unfigured (name d n h)
-  exact ⟨hn,⟨tao,spoken⟩,fun all => hn (all d ⟨tao,spoken⟩)⟩
+/-- 第二十五章注。「名以定形」与「字以稱可言」。
+    从混成无形及「無物而不由」分别说明不可定名与字之曰道。 -/
+theorem calledDao {Thing : Type} (shaped : X → Prop) (names styles : X → N → Prop)
+    (via : Thing → X → Prop) (d : X) (tao : N)
+    (name : ∀ x n, names x n → shaped x) (unfigured : ¬ shaped d)
+    (designation : (∀ t, via t d) → styles d tao) (allVia : ∀ t, via t d) :
+    (¬ ∃ n, names d n) ∧ styles d tao := by
+  refine ⟨?_,designation allVia⟩
+  rintro ⟨n,h⟩
+  exact unfigured (name d n h)
 
-/- 第五十一章。「生、畜、形、成」按同一物的先后来写。
-「推而极之」另以同一物、循其所由而追溯的关系来记。 -/
-inductive Work where
-  | begin | nourish | shape | finish
-open Work
+/- 第五十一章，生、畜、形、成。 -/
 
-inductive ByWay (via : X → Work → Work → Prop) (x : X) (a : Work) : Work → Prop where
-  | stay : ByWay via x a a
-  | extend {b c} : ByWay via x a b → via x b c → ByWay via x a c
+/-- 「凡物之所以生，功之所以成，皆有所由」。「推而極之」才合说由道。 -/
+theorem traceToDao {Y : Type} (birth achievement : X → Prop)
+    (via ultimate : X → Y → Prop) (dao : Y)
+    (begins : ∀ x, birth x → ∃ y, via x y) (ends : ∀ x, achievement x → ∃ y, via x y)
+    (trace : ∀ x, (∃ y, via x y) → ultimate x dao) :
+    ∀ x, birth x ∨ achievement x → (∃ y, via x y) ∧ ultimate x dao := by
+  intro x h
+  have source := h.elim (begins x) (ends x)
+  exact ⟨source,trace x source⟩
 
-theorem traceBack (via : X → Work → Work → Prop) (x : X)
-    (endForm : via x finish shape) (formed : via x shape nourish)
-    (raised : via x nourish begin) :
-    ByWay via x finish begin :=
-  .extend (.extend (.extend .stay endForm) formed) raised
-
-def orderOf (t : X → Work → Nat) :=
-  ∀ x, t x begin < t x nourish ∧ t x nourish < t x shape ∧ t x shape < t x finish
-
-theorem precedenceAlone :
-    ∃ (t : Unit → Work → Nat) (via : Unit → Work → Work → Prop),
-      orderOf t ∧ ¬ ByWay via () finish begin := by
-  let times : Unit → Work → Nat := fun _ a =>
-    match a with
-    | begin => 0 | nourish => 1 | shape => 2 | finish => 3
-  refine ⟨times,fun _ _ _ => False,fun _ => by simp [times],?_⟩
-  intro h
-  cases h with
-  | extend _ impossible => exact impossible
-
-/-- 同一物的次序对齐，并不强求所有物都出生后才有某物长成。 -/
-theorem separateRhythms :
-    ∃ t : Bool → Work → Nat, orderOf t ∧ t false finish < t true begin := by
-  let t : Bool → Work → Nat := fun x a =>
-    (if x then 4 else 0) + match a with
-    | begin => 0 | nourish => 1 | shape => 2 | finish => 3
-  refine ⟨t,?_,by simp [t]⟩
+/-- 同一物的三处「而後」。先后的传递性用来衔接三处。 -/
+theorem orderOfGrowth {T : Type} (before : T → T → Prop)
+    (born nourished formed complete : X → T)
+    (trans : ∀ i j k, before i j → before j k → before i k)
+    (steps : ∀ x, before (born x) (nourished x) ∧ before (nourished x) (formed x) ∧
+      before (formed x) (complete x)) :
+    ∀ x, before (born x) (formed x) ∧ before (nourished x) (complete x) ∧
+      before (born x) (complete x) := by
   intro x
-  cases x <;> simp [t]
+  obtain ⟨a,b,c⟩ := steps x
+  have later := trans _ _ _ b c
+  exact ⟨trans _ _ _ a b,later,trans _ _ _ a later⟩
 
-/- 三、二十七、四十九章王注。按各人所能分给相应的事。
-「能」与「任」在此分列，嘉显声名是第三项。 -/
+/-- 「尊道而貴德」注据文求堂本原页七二。
+    「由之乃得」给出所得的条件，「失之則害」给出失德的后果。 -/
+theorem honoringDaoAndDe (gain viaDao loseDe harm honorDao valueDe : X → Prop)
+    (way : ∀ x, gain x → viaDao x) (loss : ∀ x, loseDe x → harm x)
+    (honor : ∀ x, (gain x → viaDao x) → honorDao x)
+    (value : ∀ x, (loseDe x → harm x) → valueDe x) :
+    ∀ x, honorDao x ∧ valueDe x :=
+  fun x => ⟨honor x (way x),value x (loss x)⟩
+
+/- 第四十九章。随句注释「德善」，长注解释「百姓皆注其耳目」。 -/
 variable {P A : Type}
 
-def givenWork (doable : P → A → Prop) (assignment : P → A) :=
-  ∀ p, doable p (assignment p)
+/-- 依「各因其用則善不失也」把「各」落在所遇之人。
+    「德善」下注「無棄人也」，这里试以善待各人而无所失来解。 -/
+theorem goodPreserved {Use : Type} (suited followed : P → Use → Prop)
+    (treatedWell discarded : P → Prop)
+    (each : ∀ p, ∃ u, suited p u ∧ followed p u)
+    (preserve : ∀ p u, suited p u → followed p u → treatedWell p)
+    (retain : (∀ p, treatedWell p) → ¬ ∃ p, discarded p) :
+    (∀ p, treatedWell p) ∧ ¬ ∃ p, discarded p := by
+  have all : ∀ p, treatedWell p := by
+    intro p
+    obtain ⟨u,h,f⟩ := each p
+    exact preserve p u h f
+  exact ⟨all,retain all⟩
 
-/-- 若能按人分别取事，「每人各有所能」恰是可逐人任其所能的条件。
-反向用到选择。未规定一件事只能交一人，亦未规定每种役事须有人做。 -/
-theorem employEach (doable : P → A → Prop) :
-    (∃ assignment, givenWork doable assignment) ↔ (∀ p, ∃ a, doable p a) := by
-  constructor
-  · rintro ⟨g,h⟩ p
-    exact ⟨g p,h p⟩
-  · intro h
-    exact ⟨fun p => Classical.choose (h p),fun p => Classical.choose_spec (h p)⟩
+/-- 「無所察焉，百姓何避，無所求焉，百姓何應」以下。
+    察与避、求与应分列，合到「莫不用其情」。 -/
+theorem actingFromOneself (inspect demand : Prop) (avoid comply express : P → Prop)
+    (noAvoid : ¬ inspect → ∀ p, ¬ avoid p) (noReply : ¬ demand → ∀ p, ¬ comply p)
+    (free : ∀ p, ¬ avoid p → ¬ comply p → express p)
+    (unexamined : ¬ inspect) (unsought : ¬ demand) :
+    ∀ p, express p :=
+  fun p => free p (noAvoid unexamined p) (noReply unsought p)
 
-def allows (doable : P → A → Prop) (permitted : A → Prop) :=
-  ∃ g, givenWork doable g ∧ ∀ p, permitted (g p)
+/-- 「不敢異則莫肯用其情矣」。将「莫肯」读作无一人肯。 -/
+theorem afraidToDiffer (afraid : Prop) (willing : P → Prop)
+    (silence : afraid → ∀ p, ¬ willing p) (fear : afraid) :
+    ¬ ∃ p, willing p := by
+  rintro ⟨p,w⟩
+  exact silence fear p w
 
-/-- 若再限可任之事，逐人须在所能与所许相交的范围内有事可任。 -/
-theorem restrictingWork (doable : P → A → Prop) (permitted : A → Prop) :
-    allows doable permitted ↔ (∀ p, ∃ a, doable p a ∧ permitted a) := by
-  constructor
-  · rintro ⟨g,h,t⟩ p
-    exact ⟨g p,h p,t p⟩
-  · intro h
-    obtain ⟨g,t⟩ := (employEach (fun p a => doable p a ∧ permitted a)).mpr h
-    exact ⟨g,fun p => (t p).1,fun p => (t p).2⟩
+/-- 「言者言其所知，行者行其所能」。承接「無避無應」一段。
+    以各用其情而不舍所长解释末两句，分别保留言、行的对象。 -/
+theorem speechAndAction {S : Type} (inspect demand : Prop) (avoid comply express : P → Prop)
+    (say know : P → S → Prop) (doAct able : P → A → Prop)
+    (noAvoid : ¬ inspect → ∀ p, ¬ avoid p) (noReply : ¬ demand → ∀ p, ¬ comply p)
+    (free : ∀ p, ¬ avoid p → ¬ comply p → express p)
+    (speak : ∀ p, express p → ∀ s, say p s → know p s)
+    (act : ∀ p, express p → ∀ a, doAct p a → able p a)
+    (unexamined : ¬ inspect) (unsought : ¬ demand) :
+    (∀ p s, say p s → know p s) ∧ (∀ p a, doAct p a → able p a) := by
+  have each := actingFromOneself inspect demand avoid comply express noAvoid noReply free
+    unexamined unsought
+  exact ⟨fun p => speak p (each p),fun p => act p (each p)⟩
 
-/-- 使所有人只能做同一种事，恰好要求那件事人人都能做。 -/
-theorem singleWork (doable : P → A → Prop) (a : A) :
-    allows doable (fun b => b = a) ↔ ∀ p, doable p a := by
-  rw [restrictingWork]
-  simp
+/-- 第三章注。依「尚賢顯名，榮過其任，為而常校」读争竞的由来。 -/
+theorem honorBeyondOffice (acclaimed excess rivalry : X → Prop)
+    (glory : ∀ x, acclaimed x → excess x) (compare : ∀ x, excess x → rivalry x) :
+    ∀ x, acclaimed x → excess x ∧ rivalry x :=
+  fun x h => ⟨glory x h,compare x (glory x h)⟩
 
-/-- 二人各有所长，可分任，若强求同一则不能尽用。 -/
-theorem ownAbility :
-    ∃ doable : Bool → Bool → Prop, (∃ g, givenWork doable g) ∧
-      ¬ ∃ a, allows doable (fun b => b = a) := by
-  let d : Bool → Bool → Prop := fun p a => a = p
-  refine ⟨d,⟨fun p => p,fun _ => rfl⟩,?_⟩
-  rintro ⟨a,h⟩
-  have f := (singleWork d a).mp h false
-  have t := (singleWork d a).mp h true
-  exact Bool.false_ne_true (f.symm.trans t)
+/- 第六十五章。按长注所述的一次治民经过，先动民，随后防民。 -/
 
-/-- 所任与荣誉各有记号。可以任用所能，给任者谓词取真，给显名谓词留空。 -/
-theorem withoutFame :
-    ∃ (able hired : Bool → Bool → Prop) (honored : Bool → Prop),
-      (∀ p a, hired p a → able p a) ∧ (∀ p, ∃ a, hired p a) ∧ (∀ p, ¬ honored p) :=
-  ⟨Eq,Eq,fun _ => False,fun _ _ h => h,fun p => ⟨p,rfl⟩,fun _ h => h⟩
+/-- 「以智術動民。邪心既動，復以巧術防民之偽」。
+    对注中这次施政，记下继动民而用的那一防法。 -/
+theorem stirringAndGuarding {D : Type} (stir intention : X → Prop)
+    (device : X → D) (guard : X → D → Prop)
+    (moved : ∀ x, stir x → intention x) (resort : ∀ x, intention x → guard x (device x)) :
+    ∀ x, stir x → intention x ∧ guard x (device x) :=
+  fun x h => ⟨moved x h,resort x (moved x h)⟩
 
-/- 六十五章，防法与应对。只就每次已知的一术找相应的避法。
-这里只记已知其术之后的关系。 -/
-variable {D R : Type}
-def evadable (recognized : D → Prop) (escapes : D → R → Prop) :=
-  ∀ d, recognized d → ∃ r, escapes d r
+/-- 「民知其術」以后依文求堂本原页九四「隨防而避之」。
+    将识破该次防法列作条件，再推至「奸偽益滋」。 -/
+theorem evasionAndGuile {D : Type} (stir intention : X → Prop)
+    (device : X → D) (guard known avoid : X → D → Prop) (subtle guile : X → Prop)
+    (moved : ∀ x, stir x → intention x) (resort : ∀ x, intention x → guard x (device x))
+    (evade : ∀ x d, guard x d → known x d → avoid x d)
+    (scheme : ∀ x d, avoid x d → subtle x) (grow : ∀ x, subtle x → guile x) :
+    ∀ x, stir x → known x (device x) → avoid x (device x) ∧ subtle x ∧ guile x := by
+  intro x h k
+  have g := (stirringAndGuarding stir intention device guard moved resort x h).2
+  have a := evade x (device x) g k
+  have s := scheme x (device x) a
+  exact ⟨a,s,grow x s⟩
 
-theorem eachDevice :
-    ∃ (known : Bool → Prop) (escapes : Bool → Bool → Prop),
-        (∀ d, known d) ∧ evadable known escapes ∧
-        ¬ ∃ r, ∀ d, known d → escapes d r := by
-  refine ⟨fun _ => True,Eq,fun _ => trivial,fun d _ => ⟨d,rfl⟩,?_⟩
-  rintro ⟨r,h⟩
-  exact Bool.false_ne_true ((h false trivial).trans (h true trivial).symm)
+/- 第六十一章。「下」与「取」。两句注文让对方作附、纳的主语。 -/
+variable {B S : Type}
 
-inductive Answers (escapes : D → R → Prop) : List D → List R → Prop where
-  | nil : Answers escapes [] []
-  | cons {d r ds rs} : escapes d r → Answers escapes ds rs → Answers escapes (d::ds) (r::rs)
+/-- 「大國以下小國」下接「小國則附之」。
+    「小國以下大國」下接「大國納之也」。逐句留下各自的条件。 -/
+theorem joiningAndReceiving (down : B → S → Prop) (defer : S → B → Prop)
+    (join : S → B → Prop) (takeIn : B → S → Prop)
+    (takeSmall : B → S → Prop) (takeLarge : S → B → Prop)
+    (first : ∀ b s, down b s → takeSmall b s) (last : ∀ b s, defer s b → takeLarge s b)
+    (attach : ∀ b s, takeSmall b s → join s b) (accept : ∀ b s, takeLarge s b → takeIn b s) :
+    ∀ b s, (down b s → join s b) ∧ (defer s b → takeIn b s) :=
+  fun b s => ⟨fun d => attach b s (first b s d),fun d => accept b s (last b s d)⟩
 
-/-- 在任意一张已知防法清单内，依每次给定的防法逐项取相应的避法。 -/
-theorem oneByOne (known : D → Prop) (escapes : D → R → Prop) (step : evadable known escapes)
-    (ds : List D) (hs : ∀ d, d ∈ ds → known d) :
-    ∃ rs : List R, Answers escapes ds rs := by
-  induction ds with
-  | nil => exact ⟨[],.nil⟩
-  | cons d rest ih =>
-    obtain ⟨r,h⟩ := step d (hs d (.head _))
-    obtain ⟨others,ok⟩ := ih fun a e => hs a (.tail _ e)
-    exact ⟨r::others,.cons h ok⟩
+/-- 「以其靜故能為下也」「靜而不求，物自歸之也」。
+    前处取其能，后处兼有不求的条件。 -/
+theorem quietAndLow (quiet seek canLower returnTo : X → Prop)
+    (capacity : ∀ x, quiet x → canLower x)
+    (gather : ∀ x, quiet x → ¬ seek x → returnTo x) :
+    ∀ x, quiet x → ¬ seek x → canLower x ∧ returnTo x :=
+  fun x h n => ⟨capacity x h,gather x h n⟩
 
-/- 第六十一章。大国 b、小国 s。「下」是有方向的行事，
-「取」一处释为小国附之，另一处释为大国纳之。 -/
-variable {Country : Type}
+/-- 据「兼畜人」「入事人」解释「各得其所欲」。
+    由小国来附通向大国可以兼畜，由大国相纳通向小国可以入事，是这里所取的解释。 -/
+theorem aimsOfBoth (down : B → S → Prop) (defer : S → B → Prop)
+    (join : S → B → Prop) (takeIn support : B → S → Prop) (serve : S → B → Prop)
+    (takeSmall : B → S → Prop) (takeLarge : S → B → Prop)
+    (first : ∀ b s, down b s → takeSmall b s) (last : ∀ b s, defer s b → takeLarge s b)
+    (attach : ∀ b s, takeSmall b s → join s b) (accept : ∀ b s, takeLarge s b → takeIn b s)
+    (care : ∀ b s, join s b → support b s) (enter : ∀ b s, takeIn b s → serve s b) :
+    ∀ b s, down b s → defer s b → support b s ∧ serve s b := by
+  intro b s lowB lowS
+  obtain ⟨j,t⟩ := joiningAndReceiving down defer join takeIn takeSmall takeLarge
+    first last attach accept b s
+  exact ⟨care b s (j lowB),enter b s (t lowS)⟩
 
-def accepts (join takeIn : Country → Country → Prop) (b s : Country) :=
-  join s b ∧ takeIn b s
+/-- 「小國修下自全而已，不能令天下歸之，大國修下則天下歸之」。
+    「不能令天下歸之」所说是小国能使之然的范围。 -/
+theorem preservingAndGathering (lowSmall intact canDrawAll : S → Prop)
+    (lowGreat allReturn : B → Prop)
+    (preserve : ∀ s, lowSmall s → intact s)
+    (extent : ∀ s, lowSmall s → ¬ canDrawAll s)
+    (gather : ∀ b, lowGreat b → allReturn b) :
+    ∀ b s, lowGreat b → lowSmall s → intact s ∧ ¬ canDrawAll s ∧ allReturn b :=
+  fun b s h k => ⟨preserve s k,extent s k,gather b h⟩
 
-/-- 在所有只受两条条件约束的归附、接纳记录中，两个结果必兼得，
-恰好要求双方在相应方向都处下。选择最少的归附和接纳记录可以反推。 -/
-theorem bothDirections (low : Country → Country → Prop) (b s : Country) :
-    (∀ join takeIn : Country → Country → Prop,
-      (low b s → join s b) →
-      (low s b → takeIn b s) → accepts join takeIn b s) ↔
-      low b s ∧ low s b := by
-  constructor
-  · intro h
-    exact h (fun y x => low x y) (fun x y => low y x)
-      (fun p => p) (fun p => p)
-  · intro h _ _ left right
-    exact ⟨left h.1,right h.2⟩
+/-- 以「百川流之」参看「天下流之」。把大国处下读作向所论各小国处下。
+    说到接纳时，仍逐国保留小国处下的条件。 -/
+theorem smallerStates (down : B → S → Prop) (defer : S → B → Prop)
+    (join : S → B → Prop) (takeIn : B → S → Prop)
+    (takeSmall : B → S → Prop) (takeLarge : S → B → Prop)
+    (first : ∀ b s, down b s → takeSmall b s) (last : ∀ b s, defer s b → takeLarge s b)
+    (attach : ∀ b s, takeSmall b s → join s b) (accept : ∀ b s, takeLarge s b → takeIn b s)
+    (b : B) (low : ∀ s, down b s) :
+    ∀ s, join s b ∧ (defer s b → takeIn b s) := by
+  intro s
+  obtain ⟨j,t⟩ := joiningAndReceiving down defer join takeIn takeSmall takeLarge
+    first last attach accept b s
+  exact ⟨j (low s),t⟩
 
-/-- 已在双方均下的读法里，若把下理解为名次严格较小，会使前提无从同真。 -/
-theorem noLowerRank (b s : Country) (rank : Country → Nat) :
-    ¬ (rank b < rank s ∧ rank s < rank b) :=
-  fun h => Nat.lt_asymm h.1 h.2
+/- 第七十九章。从「不明理其契」说到和解之后仍有余怨。 -/
+variable {Case : Type}
 
-/-- 即使两项结果都已出现，也不能只从结果倒推当时所行。 -/
-theorem recordedResults :
-    ∃ low join takeIn : Bool → Bool → Prop,
-      (low true false → join false true) ∧
-      (low false true → takeIn true false) ∧
-      accepts join takeIn true false ∧ ¬ low true false ∧ ¬ low false true :=
-  ⟨fun _ _ => False,fun _ _ => True,fun _ _ => True,fun _ => trivial,fun _ => trivial,
-    ⟨trivial,trivial⟩,id,id⟩
+/-- 「不明理其契，以致大怨已至。而德和之，其傷不復，故有餘怨也」。
+    同一事件里，伤未复者和留怨者取作同一人。 -/
+theorem injuryAfterSettlement (neglected large reconciled : Case → Prop)
+    (injured healed resentment : Case → P → Prop)
+    (arise : ∀ c, neglected c → large c)
+    (wound : ∀ c, large c → reconciled c → ∃ p, injured c p ∧ ¬ healed c p)
+    (remain : ∀ c p, injured c p → ¬ healed c p → resentment c p) :
+    ∀ c, neglected c → reconciled c →
+      large c ∧ ∃ p, injured c p ∧ ¬ healed c p ∧ resentment c p := by
+  intro c n r
+  have g := arise c n
+  obtain ⟨p,w,u⟩ := wound c g r
+  exact ⟨g,p,w,u,remain c p w u⟩
 
-/-- 王注说小国修下自全。即使每个小国各有一处获纳，仍可能分属不同大国。 -/
-theorem differentHosts :
-    ∃ a : Bool → Bool → Prop, (∀ s, ∃ b, a b s) ∧ ¬ ∃ b, ∀ s, a b s := by
-  refine ⟨Eq,fun s => ⟨s,rfl⟩,?_⟩
-  rintro ⟨b,h⟩
-  exact Bool.false_ne_true ((h false).symm.trans (h true))
+/-- 「有德司契」注。念思其契意在「防怨之所由生」。
+    录文作「不念怨生而後責於人」，本式据「念」字说其所用心。
+    文求堂本原页一〇七作「不令怨生」。 -/
+theorem mindingTheTally (virtuous mindful attendOrigin intendBlame : P → Prop)
+    (care : ∀ p, virtuous p → mindful p)
+    (purpose : ∀ p, mindful p → attendOrigin p)
+    (restraint : ∀ p, virtuous p → ¬ intendBlame p) :
+    ∀ p, virtuous p → mindful p ∧ attendOrigin p ∧ ¬ intendBlame p :=
+  fun p h => ⟨care p h,purpose p (care p h),restraint p h⟩
 
-/-- 分开大国和小国的论域。某大国向所有这些小国处下，
-每个小国也都向它处下，则这一国与各小国都得到所列两项结果。 -/
-theorem manyNeighbors {B Small : Type} (down : B → Small → Prop) (defer : Small → B → Prop)
-    (join : Small → B → Prop) (takeIn : B → Small → Prop)
-    (flows : ∀ b s, down b s → join s b) (openDoor : ∀ b s, defer s b → takeIn b s)
-    (b : B) (h : ∀ s, down b s) (g : ∀ s, defer s b) :
-    ∀ s, join s b ∧ takeIn b s :=
-  fun s => ⟨flows b s (h s),openDoor b s (g s)⟩
+/-- 第六十三章注。小怨「不足以報」，大怨「天下之所欲誅」。
+    若大怨上所顺的正是天下同有的诛责之意，依末句可称德。 -/
+theorem sharedJudgment (small great insufficient wantPunishment : Case → Prop)
+    (followWish followCommon virtue : Case → Prop)
+    (minor : ∀ c, small c → insufficient c)
+    (publicWish : ∀ c, great c → wantPunishment c)
+    (accord : ∀ c, wantPunishment c → followWish c → followCommon c)
+    (de : ∀ c, followCommon c → virtue c) :
+    (∀ c, small c → insufficient c) ∧
+    (∀ c, great c → wantPunishment c ∧ (followWish c → virtue c)) :=
+  ⟨minor,fun c h => ⟨publicWish c h,fun f => de c (accord c (publicWish c h) f)⟩⟩
 
-/- 六十三、七十九章。一处说如何报怨，一处说大怨既成、和之而仍有余怨。
-按一次事情记人和时机。对怨之大小所作的处置，和事后伤处能否恢复，需分项记录。 -/
-variable {Case Person : Type}
-
-/-- 即使某一处置合乎所列的德，同时仍可有人怀有余怨。以这一个事件为见证。 -/
-theorem remainingHurt (large settled proper : Case → Prop) (hurt repair : Case → Person → Prop)
-    (left : Case → Person → Prop)
-    (harm : ∀ c, large c → settled c → ∃ p, hurt c p ∧ ¬ repair c p)
-    (still : ∀ c p, hurt c p → ¬ repair c p → left c p)
-    (occasion : ∃ c, large c ∧ settled c ∧ proper c) :
-    (∃ c p, proper c ∧ settled c ∧ left c p) ∧
-    ¬ (∀ c, proper c → settled c → ∀ p, ¬ left c p) := by
-  obtain ⟨c,h,s,g⟩ := occasion
-  obtain ⟨p,w,r⟩ := harm c h s
-  have l := still c p w r
-  exact ⟨⟨c,p,g,s,l⟩,fun no => no c g s p l⟩
-
-/-- 「左契，防怨之所由生也」。逐件记下会激起这类怨的缘由。
-按此读法，持契的作用要在每一缘由遇到时都能防得住。 -/
-theorem keepTally {Origin : Type} (care : Case → Prop) (source checked : Case → Origin → Prop)
-    (large : Case → Prop)
-    (arose : ∀ c, large c → ∃ o, source c o ∧ ¬ checked c o)
-    (forethought : ∀ c, care c → ∀ o, source c o → checked c o) :
-    ∀ c, care c → ¬ large c := by
-  intro c h e
-  obtain ⟨o,f,g⟩ := arose c e
-  exact g (forethought c h o f)
-
-/- 六十三章注文。小怨「不足以報」取作不报，大怨处分依「天下之所欲誅」。
-逐案给出合众同欲的处分。未列入大小的，规则不作要求。 -/
-variable {Measure : Type}
-def answer (small great : Case → Prop) (common : Case → Measure → Prop)
-    (reply : Case → Option Measure) (c : Case) :=
-  (small c → reply c = none) ∧
-  (great c → ∃ m, reply c = some m ∧ common c m)
-
-/-- 逐事可取这样的答复，当且仅当两类不重合且每件大怨有相应的处分可取。
-选择只用于把各件大怨上的处分收进一份答复。 -/
-theorem sizeAndResponse (small great : Case → Prop) (common : Case → Measure → Prop) :
-    (∃ reply, ∀ c, answer small great common reply c) ↔
-    (∀ c, ¬ (small c ∧ great c)) ∧ (∀ c, great c → ∃ m, common c m) := by
-  let _ : DecidablePred great := fun _ => Classical.propDecidable _
-  constructor
-  · rintro ⟨r,h⟩
-    constructor
-    · rintro c ⟨s,g⟩
-      obtain ⟨m,u,_⟩ := (h c).2 g
-      exact Option.noConfusion (((h c).1 s).symm.trans u)
-    · intro c g
-      obtain ⟨m,_,t⟩ := (h c).2 g
-      exact ⟨m,t⟩
-  · rintro ⟨h,t⟩
-    refine ⟨fun c => if g : great c then some (Classical.choose (t c g)) else none,?_⟩
-    intro c
-    constructor
-    · intro s
-      exact dif_neg (fun g => h c ⟨s,g⟩)
-    · intro g
-      exact ⟨_,dif_pos g,Classical.choose_spec (t c g)⟩
-
-/- 六十四章注「不可以無之故而不持，不可以微之故而弗散也」。
-以一场事情的时段为下标，安时须持，微时须散。
-以下是对这种贯穿始终的照料作条件化的检验。 -/
+/- 第六十四章注「此四者，皆說慎終也」。
+    取安时持、微时散两项。用自然数依次记录所遇时机。 -/
 def watch (calm slight hold disperse : Nat → Prop) (n : Nat) :=
   (calm n → hold n) ∧ (slight n → disperse n)
 
 def throughout (care : Nat → Prop) (n : Nat) := ∀ j, j ≤ n → care j
 
-/-- 整段都尽到照料，恰是各项都在其相应时机做到。 -/
+/-- 整段都尽到照料，恰是两项都在相应时机做到。 -/
 theorem attention (calm slight hold disperse : Nat → Prop) (n : Nat) :
     throughout (watch calm slight hold disperse) n ↔
       (∀ j, j ≤ n → calm j → hold j) ∧ (∀ j, j ≤ n → slight j → disperse j) := by
@@ -308,21 +281,21 @@ theorem attention (calm slight hold disperse : Nat → Prop) (n : Nat) :
   · intro h j hj
     exact ⟨h.1 j hj,h.2 j hj⟩
 
-/-- 始时做到了，且一直做到将成之前，末段仍可能有微而未散。 -/
-theorem nearTheEnd (n : Nat) :
-    ∃ calm slight hold disperse : Nat → Prop,
+/-- 把「幾成」时仍要照料的两项单独列出。 -/
+theorem careAtTheEnd (calm slight hold disperse : Nat → Prop) (n : Nat) :
+    throughout (watch calm slight hold disperse) (n+1) ↔
       throughout (watch calm slight hold disperse) n ∧
-      calm 0 ∧ slight (n+1) ∧ ¬ disperse (n+1) ∧
-      ¬ throughout (watch calm slight hold disperse) (n+1) := by
-  let d := fun j => j ≤ n
-  have miss : ¬ d (n+1) := Nat.not_succ_le_self _
-  exact ⟨fun _ => True,fun _ => True,fun _ => True,d,
-    fun _ e => ⟨id,fun _ => e⟩,trivial,trivial,miss,
-    fun h => miss ((h _ (Nat.le_refl _)).2 trivial)⟩
+      (calm (n+1) → hold (n+1)) ∧ (slight (n+1) → disperse (n+1)) := by
+  constructor
+  · intro h
+    exact ⟨fun j e => h j (Nat.le_trans e (Nat.le_succ _)),h _ (Nat.le_refl _)⟩
+  · rintro ⟨earlier,last⟩ j h
+    rcases Nat.eq_or_lt_of_le h with e|e
+    · exact e.symm ▸ last
+    · exact earlier j (Nat.le_of_lt_succ e)
 
-/- 七十一章。按所知的宾语分别展开「知不知」和「不知知之不足任」。
-对于某一判断，设 can 记就当前所见仍容许的情形。以下用逐一成立解释知。
-此为解释工具。经、注各自的短语见正文。 -/
+/- 第七十一章。用各情形中的所知分别解释经文和注文的几种句读。
+    can w v 表示在 w 看来，v 仍属可能。 -/
 namespace ObjectsOfKnowing
 
 variable {W : Type}
@@ -333,25 +306,28 @@ def knows (can : W → W → Prop) (p : W → Prop) (w : W) :=
 def knowsGap (can : W → W → Prop) (p : W → Prop) :=
   knows can (fun v => ¬ knows can p v)
 
-/-- 经句的一个读法。若当前情形本身也在所容许的情形中，
-自知不知的项目在此处确未得知。 -/
+/-- 「知不知」试读为自知不知此事。若所考虑的情形包括实况，
+    在实况下确实不知此事。 -/
 theorem gap (can : W → W → Prop) (p : W → Prop) (w : W)
     (present : can w w) (aware : knowsGap can p w) :
     ¬ knows can p w :=
   aware w present
 
-/-- 自知不知一事，容许该事本身成真，亦容许不成真。
-同一个例子中，两处对自己知情程度的判断都准确。 -/
-theorem twoCircumstances :
-    ∃ (can : Bool → Bool → Prop) (p : Bool → Prop),
-      (∀ w, can w w) ∧ (∀ w, knowsGap can p w) ∧
-      p true ∧ ¬ p false ∧ ¬ knows can (fun v => ¬ p v) false := by
-  refine ⟨fun _ _ => True,fun w => w = true,fun _ => trivial,
-    fun _ _ _ h => Bool.false_ne_true (h false trivial),rfl,Bool.false_ne_true,?_⟩
-  exact fun h => h true trivial rfl
+/-- 将两层「知」依次展开。每到一种仍属可能的情形，
+    从那里看都还有使 p 不成立的情形。 -/
+theorem knowingIgnorance (can : W → W → Prop) (p : W → Prop) (w : W) :
+    knowsGap can p w ↔ ∀ v, can w v → ∃ u, can v u ∧ ¬ p u := by
+  constructor
+  · intro h v e
+    apply Classical.byContradiction
+    intro none
+    exact h v e (fun u t => Classical.byContradiction (fun f => none ⟨u,t,f⟩))
+  · intro h v e knowsP
+    obtain ⟨u,t,f⟩ := h v e
+    exact f (knowsP u t)
 
-/-- 给定把自己算作知道的条件。要从识得所缺推出无此病，
-还须这些地方的自许与识得所缺不相重合。 -/
+/-- 「不知知」试读为不知而自认知道。只在自知不知处，
+    排除此举与排除自认知道同义。 -/
 theorem firstReading (can : W → W → Prop) (p claims : W → Prop)
     (present : ∀ w, can w w) :
     (∀ w, knowsGap can p w → ¬ (¬ knows can p w ∧ claims w)) ↔
@@ -360,23 +336,24 @@ theorem firstReading (can : W → W → Prop) (p claims : W → Prop)
   · exact fun h w a c => h w a ⟨gap can p w (present w) a,c⟩
   · exact fun h w a m => h w a m.2
 
-/-- 记 q 为「知不足任」。王注中「不知知之不足任則病也」
-给出一向条件。若无病，就不能说不知 q。 -/
-theorem wangNote (can : W → W → Prop) (q ill : W → Prop)
+/-- 王注录文试将「知之不足任」作所知的内容 q。
+    取后半经文「夫唯病病，是以不病」，再依此句读推到知 q。 -/
+theorem knowledgeOfLimits (can : W → W → Prop) (q ill recognize : W → Prop)
     (risk : ∀ w, ¬ knows can q w → ill w)
-    (w : W) (free : ¬ ill w) :
-    knows can q w :=
-  Classical.byContradiction (fun h => free (risk w h))
+    (relief : ∀ w, recognize w → ¬ ill w) :
+    ∀ w, recognize w → ¬ ill w ∧ knows can q w :=
+  fun w r => ⟨relief w r,Classical.byContradiction (fun h => relief w r (risk w h))⟩
 
-/-- 固定一事 p，固定自知不知 p。再问能否知 q，要看容许的各情形
-对 q 如何。实际的 q 在这里也固定为真。 -/
-theorem twoObjects :
-    ∃ (can : Bool → Bool → Prop) (p q₁ q₂ : Bool → Prop),
-      (∀ w, can w w) ∧ knowsGap can p true ∧ q₁ true ∧ q₂ true ∧
-      knows can q₁ true ∧ ¬ knows can q₂ true :=
-  ⟨fun _ _ => True, fun _ => False, fun _ => True, fun v => v = true,
-    fun _ => trivial, fun v _ h => h v trivial, trivial, rfl,
-    fun _ _ => trivial, fun h => Bool.false_ne_true (h false trivial)⟩
+/-- 文求堂本原页一〇〇断「不知知之。不足任。則病也」。
+    若「不足任」承接不知而自认知道之举，再把经文「病病」一句用到此处。 -/
+theorem untrustworthyClaim (can : W → W → Prop) (p claims unfit ill recognize : W → Prop)
+    (present : ∀ w, can w w)
+    (fault : ∀ w, ¬ knows can p w ∧ claims w → unfit w)
+    (danger : ∀ w, unfit w → ill w)
+    (relief : ∀ w, recognize w → ¬ ill w) :
+    ∀ w, recognize w → knowsGap can p w → ¬ claims w := by
+  intro w r a c
+  exact relief w r (danger w (fault w ⟨gap can p w (present w) a,c⟩))
 
 end ObjectsOfKnowing
 end Recheck.DaodejingStudy

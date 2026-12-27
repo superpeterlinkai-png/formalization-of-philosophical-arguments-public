@@ -262,21 +262,21 @@
   },
   {
     "theorem": "Read.Velleman.reinforcement",
-    "old": "r ≤ k",
-    "new": "r < k",
-    "note": "把刚好达到最小增援量也算成未反超。",
-    "counter": "按定义最小量本身已足以反超。把它代回严格不等式，就要求一个数严格小于自己。",
+    "old": "wins g ∧ g m ∧ g d",
+    "new": "wins g ∧ g m ∧ ¬ g d",
+    "note": "把支持它的动机从获胜组合中去掉。",
+    "counter": "只取原来的弱动机和推动评判的愿望两项，分别标为 0 和 1。规定须两者都在才能获胜。原条件全部满足，去掉后者便没有获胜的组合。",
     "test": "Scope.Velleman.altered_reinforcement",
-    "line": 593
+    "line": 610
   },
   {
     "theorem": "Read.Velleman.invitation",
     "old": "¬ after .absent",
     "new": "after .absent",
     "note": "把受邀后可以不到场，读成仍保有未获邀请而缺席这一选项。",
-    "counter": "赴宴与拒绝都要回应邀请。即使偏好依次为原样缺席、赴宴、拒绝，受邀之后第一种行动已经消失。",
+    "counter": "若未获邀请而缺席优于赴宴，赴宴优于谢绝，这两项偏好可以相容。但受邀后只能赴宴或谢绝，二者都已经收到了邀请。",
     "test": "Scope.Velleman.altered_invitation",
-    "line": 600
+    "line": 621
   },
   {
     "theorem": "Read.Weatherson.caprice",

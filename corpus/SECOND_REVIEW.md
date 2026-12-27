@@ -1399,7 +1399,13 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B62　原样　一致**　无额外目标表象而描述确有变化时，存在逐处符合的动作方案，任何符合的方案都不可能是常量。
 
-**现行回译**　假定从未把理解本身设想为目标，而且至少有两次对动作的描述不同。让举动逐一符合描述，便得到了一个举动随场合而变的例子。凡是逐一符合这些描述的举动，都不会固定不变。
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {D X : Type} (release directs represents : D → X → Prop) (d : D) (u : X), (∀ x, release d x → directs d x) → release d u → ¬ represents d u → directs d u ∧ ∃ x, directs d x ∧ ¬ represents d x
+~~~
+
+**现行回译**　若驱力因某种结果而得到满足，这结果便是该驱力所指的目的。若理解解除求知驱力带来的不安，而驱力没有把理解表象为要实现的目标，就有一种目的由驱力给出，驱力本身却未表象这个目标。
 
 ### Read.Velleman.invitation
 
@@ -1421,7 +1427,13 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B14　原样　一致**　受邀后拒绝仍可不到，赴宴可以到，未受邀状态消失。给定排序使新项都较差，也把两种不到区分开来。
 
-**现行回译**　受邀后能去也能不去。假定原来无须推辞就能缺席最好，其次赴宴，最后谢绝，那么收到请柬后，剩下的两种结果都变差了。只看去不去，表示不出这组偏好。
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ (pref : Dinner → Dinner → Prop), (∀ x y z, pref x y → pref y z → pref x z) → pref .absent .attend → pref .attend .decline → after .attend ∧ after .decline ∧ ¬ after .absent ∧ (∀ d, after d → d ≠ .attend → pref .attend d) ∧ (∀ d, after d → pref .absent d)
+~~~
+
+**现行回译**　若原本不受邀而缺席优于出席，出席又优于谢绝，且这几项偏好可以传递，那么受邀后可以选出席或谢绝，原本的缺席已经选不到。出席优于余下的另一项，原本的缺席却优于现在每一个可选的结果。
 
 ### Read.Velleman.reinforcement
 
@@ -1443,7 +1455,13 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B84　改式　有差异**　最小值允许 k = r 时反超，式中却写 r < k。按式应说“r 本身已足以反超，而增援恰在严格大于 r 时才反超”，两项在 k = r 时冲突。
 
-**现行回译**　若把各项力量用自然数相加，原先较弱的一方要严格反超，所获增力至少要比原来的差额多一。达到这个数就够。
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {M : Type} (best : M → Prop) (backs : M → M → Prop) (wins : (M → Prop) → Prop) (m d : M), best m → (∀ x, best x → backs d x) → ¬ wins (fun x => x = m) → (backs d m → wins (Backed m d)) → d ≠ m ∧ backs d m ∧ ∃ g, wins g ∧ g m ∧ g d
+~~~
+
+**现行回译**　若在所举场合，依理由行事的愿望支持了给出最好理由的动机，这项动机单独不能取胜，得到该愿望的支持后两者合力便能取胜，那么提供支持的是另一个动机，获胜的组合中既有原来的弱动机，又有支持它的动机。
 
 ### 4312
 

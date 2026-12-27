@@ -511,42 +511,42 @@ Read.Brandom.carried,
 Read.Brandom.repeated,
 Scope.Brandom.altered_twoAssessors,
 Scope.Brandom.altered_superposition,
-Read.Velleman.reinforcement,"propext, Classical.choice, Quot.sound"
+Read.Velleman.reinforcement,"Quot.sound, propext"
 Read.Velleman.aim,
 Read.Velleman.diversion,
 Read.Velleman.awards,
 Read.Velleman.walks,
 Read.Velleman.reception,
-Read.Velleman.leaving,"propext, Classical.choice, Quot.sound"
+Read.Velleman.leaving,
 Read.Velleman.fission,
 Read.Velleman.exemplar,
 Read.Velleman.partnership,
 Read.Velleman.invitation,
 Read.Velleman.ascent,
-Read.Velleman.careers,
+Read.Velleman.careers,Quot.sound
 Read.Velleman.beforeBirth,
 Read.Velleman.distinction,
-Read.Velleman.hearsay,"Classical.choice, propext, Quot.sound"
-Read.Velleman.exchange,"Quot.sound, propext"
-Read.Velleman.meeting,"Classical.choice, propext, Quot.sound"
+Read.Velleman.hearsay,
+Read.Velleman.exchange,
+Read.Velleman.meeting,
 Read.Velleman.alongside,
-Read.Velleman.reported,
+Read.Velleman.reported,"Classical.choice, propext, Quot.sound"
 Read.Velleman.nurse,
 Read.Velleman.flight,
 Read.Velleman.odds,"propext, Classical.choice, Quot.sound"
-Read.Velleman.tickets,
+Read.Velleman.tickets,"propext, Classical.choice, Quot.sound"
 Read.Velleman.interrogate,"propext, Classical.choice, Quot.sound"
 Read.Velleman.bothSpeak,"propext, Classical.choice, Quot.sound"
 Read.Velleman.fuse,
 Read.Velleman.mirror,
-Read.Velleman.sufficient,"propext, Classical.choice, Quot.sound"
+Read.Velleman.sufficient,
 Read.Velleman.sameToss,
 Read.Velleman.search,
 Read.Velleman.considered,
 Read.Velleman.brave,
 Read.Velleman.disgust,
 Read.Velleman.stepOut,"Classical.choice, propext, Quot.sound"
-Read.Velleman.pulled,propext
+Read.Velleman.pulled,
 Read.Velleman.retrospect,
 Read.Velleman.extension,
 Read.Velleman.pump,"propext, Classical.choice, Quot.sound"

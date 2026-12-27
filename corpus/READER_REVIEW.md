@@ -113,7 +113,13 @@
 
 **P150　有差异**　中文保留从属承诺无法由第三方责任决定，却漏了两种情形的方向。式中无异议时有从属承诺，有异议时没有。
 
-**现行回译**　转述者无论是否当即表示异议，第三方对消息内容负原始责任，转述者对证据负责，不负原始责任。转述者未表示异议就有从属承诺，表示异议就没有。只看第三方是否负原始责任，决定不了转述者的从属承诺。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀ {P : Type} (principal animator : P) (committed : P → Prop) (introduces : P → P → Prop) (dissent dependent : P → Prop), principal ≠ animator → committed principal → introduces animator principal → (∀ p a, p ≠ a → committed p → introduces a p → ¬ dissent a → dependent a) → committed principal ∧ (¬ dissent animator → dependent animator) ∧ (¬ dependent animator → dissent animator)
+~~~
+
+**现行回译**　第三方为消息担保，转述者把这份承诺带进谈话。依照法勒所说的协作原则，若转述者没有立即表示异议，就负有从属承诺。反过来，若他没有这项从属承诺，便须已立即表示异议。
 
 ### Read.Weatherson.cutoff
 

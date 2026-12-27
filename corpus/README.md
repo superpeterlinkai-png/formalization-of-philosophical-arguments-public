@@ -84,9 +84,9 @@ The second command builds the base library. The third re-elaborates the separate
 | --- | ---: | ---: | ---: |
 | Base corpus, 17 modules | 4,391 | 2,646 | 1,745 |
 | Article module, including helper results | 37 | 9 | 28 |
-| [Chapters](chapters/axioms.csv), including four related results | 507 | 374 | 133 |
-| [Companion proofs and readings](notes/COMPANION.md) | 1,219 | 517 | 702 |
-| [Essay proofs](systems/axioms.csv), including both tests for each of 35 alterations | 618 | 376 | 242 |
+| [Chapters](chapters/axioms.csv), including four related results | 507 | 377 | 130 |
+| [Companion proofs and readings](notes/COMPANION.md) | 1,219 | 531 | 688 |
+| [Essay proofs](systems/axioms.csv), including both tests for each of 35 alterations | 618 | 379 | 239 |
 
 These rows report individual audits. The 56 cases belong to the base count. Run `make verify` to include the separate passage, back-translation, replay, commentary, essay and link checks. The [Makefile](Makefile) gives each command. The Kant study has its own audit. [proofs.csv](proofs.csv) lists the standard axioms and project dependencies for each base theorem. Its 5,372 directed edges run from a theorem to the next named theorems reached through definitions and proof terms. [research.csv](research.csv) lists the paper module’s axioms separately. The checks reject proof placeholders, added axioms and disagreement with the committed inventories. The allowed standard axioms are `propext`, `Quot.sound` and `Classical.choice`. An absence of reported axioms is relative to the Lean kernel.
 

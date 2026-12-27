@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "3df83e844be8fd5f56cdca1cbecffe05c8278b0081a9bc349e63a0926c64f49e", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "d2927d13d90b3a7ce9b650f697b6c517e3ec453b6d9850cdc13ac7de7777d152", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -62,6 +62,10 @@ def report():
     later = followup(records)
     cards = study()[0]
     extras = dict(present())
+    han = {q["id"]: (q,f.stem) for f in (ROOT.parent / "catalog/chapters").glob("*.jsonl")
+           if f.stem in {"Analects","Daodejing","SongMing"}
+           for q in map(json.loads, f.read_text(encoding="utf8").splitlines())}
+    require(set(han) == set(records["chapter"]), "Chinese references")
     doc = ["# 从原文重读命题与证明", "",
            "[黑格尔篇](systems/Hegel.md) · [《精神现象学》第四章](https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-173) · "
            "[维勒曼篇](systems/Velleman.md) · [2015 年增订第二版](https://doi.org/10.11647/OBP.0086) · "
@@ -93,6 +97,13 @@ def report():
            "原来的时点取样只在[独立的数学分析](Recoverability.lean)中使用。", "",
            "[第 69 页的校记](notes/Inquiry.md)另有三处重写。原书接连写了目光停留、看出对方的反应和"
            "对方可能流露过想引人注意的样子。现据此说明注视的方向、注意的时间和解读的条件。", "",
+           "## 维勒曼的行动论、道德心理学与福祉", "",
+           "[正文所附的四十条证明](systems/parallel/Velleman.md)逐条复看后改写了三十七条。"
+           "〈怎样分享一个意向〉第 206–208 页，听懂并相信对方的话，才认出对方已经有意向。"
+           "双方共同定下散步，则还要用到彼此的话怎样一同促成行动。两步在证明中分别写出。"
+           "〈答批评者〉的部分按发言人列出克拉克的论证和维勒曼的答复。"
+           "〈理性行动的故事〉第 126 页注 3 的赔率和〈决定怎样决定〉第 212–213 页的刑期见原文，"
+           "相关三条沿用原式。", "",
            "## 笛卡尔的著作和通信", "",
            "[《方法谈》第三部分](systems/Descartes.md)的旅人每一步都受原先决定的引导，除非有足够的理由改向。"
            "《音乐提要》把悲伤和悦人写在同一曲调上。《论灵魂的激情》第 75 条在讨论记忆时说到印象的加强。"
@@ -165,6 +176,17 @@ def report():
            "[德性论 §13](systems/parallel/Kant.md#tribunal)把控告者每次都将败诉列在推论中。"
            "[《实用人类学》第二节](notes/KantStudy.md#判断的外在检验)说明何时须借助旁人的判断。"
            "误听的频率和两张统计表来自早先的构造，这一版按原段读数学家、听者和发表见解的作者。", "",
+           "## 《道德经》《论语》与宋明著述", "",
+           "[王弼本第四十八章](../catalog/texts/Daodejing.md#ddj-048)说「損之又損，以至於無為」。"
+           "现把「以至於」读作达到，列为前提。原先为造作量编的自然数等级已经撤去。"
+           "[第七十七章](../catalog/texts/Daodejing.md#ddj-077)根据「損」「補」「奉」各自所及读上下文。", "",
+           "[《论语》〈子路〉](../catalog/texts/Analects.md#lyu-026)从民能有所措手足逐一追溯诸条件，"
+           "用的是本章前后相承的五个「則」。[朱熹的格物补传](../catalog/texts/SongMing.md#smr-022)"
+           "说久用其力，一旦贯通，下文才说表里精粗无不到、全体大用无不明。这次依此写出同一处贯通的两层意思。", "",
+           "三篇校读另附六十条证明，五十一条改写了公式。"
+           "[子贡问政](notes/AnalectsStudy.md)依原章两次「必不得已」说明每次所余。"
+           "[《道德经》第七十九章](notes/DaodejingStudy.md)分别列出「不令怨生」和「不念怨生」两种文本。"
+           "[《朱子语类》卷十八](notes/SongMingStudy.md)借邻契比验说格物，证明只展开契上各处记载怎样相互比对。", "",
            "## 对照表", "",
            "旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。"
            "附证的原位置用于追溯版本。", "",
@@ -181,6 +203,13 @@ def report():
             formula = r["formula"]
             _, path, line = r["proofs"][0][:3]
             name = r["name"]
+        elif row["chapter"] == "chinese":
+            prior = records["chapter"][k]
+            r, book = han[k]
+            proof, = r["proofs"]
+            formula, name, line = r["formula"], proof["name"], proof["line"]
+            path = proof["source"].removeprefix("corpus/")
+            title, link = k, "../catalog/texts/" + book + ".md#" + k.lower()
         elif row["chapter"] == "reading":
             prior = records["reading"][k]
             r = cards[n]

@@ -1,28 +1,29 @@
 namespace Recheck.SongMingStudy
 
-/- 《通书》〈公明〉前句的「公于人」与后句的「能公于人」暂分开记。
-A 公于己，B 公于人，C 能公于人。b 是由实际做到推到能做到的附加前提。 -/
-theorem twoWordings (A B C : Prop) (first : A → B) (b : B → C)
-    (next : ¬ (¬ A ∧ C)) (stable : ¬ ¬ A → A) :
-    (A ↔ B) ∧ (B ↔ C) ∧ (C ↔ A) := by
-  have back (c : C) : A := stable (fun a => next ⟨a,c⟩)
-  exact ⟨⟨first,fun hb => back (b hb)⟩,⟨b,fun hc => first (back hc)⟩,⟨back,fun ha => b (first ha)⟩⟩
+/- 《通书》〈公明第二十一〉。同一人公于己为 A，公于人为 B，能公于人为 C。
+   able 另用实际做到可见其能做。 -/
+theorem fairnessInAction (A B C : Prop) (first : A → B)
+    (none : ¬ (¬ A ∧ C)) (able : B → C) :
+    (A → C) ∧ (B → ¬ ¬ A) :=
+  ⟨fun a => able (first a), fun b na => none ⟨na, able b⟩⟩
 
-/-- 若要求不论另两句如何取值都能由 C 回到 A，所需的恰好是 A 的稳定性。 -/
-theorem doubleNegation (A : Prop) :
-    (∀ B C : Prop, (A → B) → (B → C) → ¬ (¬ A ∧ C) → C → A) ↔ (¬ ¬ A → A) := by
-  constructor
-  · intro all h
-    exact all True True (fun _ => trivial) id (fun pair => h pair.1) trivial
-  · intro h B C first b next
-    exact (twoWordings A B C first b next h).2.2.mp
+/-- 「明不至则疑生。明，无疑也。」M 明至，D 在这件事上生疑。 -/
+theorem doubtAndClarity (M D : Prop) (doubt : ¬ M → D) (clear : M → ¬ D) :
+    D ↔ ¬ M :=
+  ⟨fun d m => clear m d, doubt⟩
 
-/-- 若「公于人」与「能公于人」分记，却不使用由前到后的步骤。 -/
-theorem withoutBridge : ∃ A B C : Prop, (A → B) ∧ ¬ (¬ A ∧ C) ∧ B ∧ ¬ A :=
-  ⟨False,True,False,fun _ => trivial, fun h => h.2,trivial,id⟩
+/-- 并读朱熹解〈公明〉和《论语集注》卷七。R 逆诈，E 亿不信。
+    以二者为此处的疑，另有自然先觉 A，才照集注许其为贤 G。 -/
+theorem naturalDiscernment (M D R E A G : Prop) (doubt : ¬ M → D)
+    (clear : M → ¬ D) (expectDeceit : R → D) (expectDistrust : E → D)
+    (worthy : ¬ R → ¬ E → A → G) :
+    ((R ∨ E) → ¬ M) ∧ (M → A → G) := by
+  have cloud : R ∨ E → ¬ M :=
+    fun h => (doubtAndClarity M D doubt clear).mp (h.elim expectDeceit expectDistrust)
+  exact ⟨cloud, fun m => worthy (fun r => cloud (.inl r) m) (fun e => cloud (.inr e) m)⟩
 
-/- 《正蒙》〈太和〉。在一条给定的历程中，Q 有气，F 聚为物，V 散入太虚。
-只有另外给出严格先后，反复才保证越过任一指定步数。 -/
+/- 《正蒙》〈太和〉。给定合乎所述之理的历程，以 R 记所取的聚散之步。
+   Q 有气，F 聚为物，V 散为太虚。严格的先后另以递增的序号表示。 -/
 variable {T : Type}
 
 structure Change (R : T → T → Prop) (Q F V : T → Prop) : Prop where
@@ -51,134 +52,111 @@ theorem laterStage (R : T → T → Prop) (F V : T → Prop) (start t : T) (n : 
     (rank : T → Nat) (later : ∀ u v, R u v → rank u < rank v) (p : Rounds R F V start n t) :
     rank start + 2 * n ≤ rank t := by
   induction p with
-  | nil => simp
+  | nil => exact Nat.le_refl _
   | add _ r _ s _ ih =>
-    have hr := later _ _ r
-    have hs := later _ _ s
-    omega
+    rw [Nat.mul_succ, ← Nat.add_assoc]
+    have first := Nat.le_trans (Nat.succ_le_succ ih) (later _ _ r)
+    exact Nat.le_trans (Nat.succ_le_succ first) (later _ _ s)
 
-theorem noLastFormless (R : T → T → Prop) (Q F V H : T → Prop)
+/-- 走过所定轮数，再走一轮，可指明越过给定序号的一次复散。 -/
+theorem laterWithQi (R : T → T → Prop) (Q F V H : T → Prop)
     (c : Change R Q F V) (start : T) (q : Q start) (noShape : ∀ v, V v → ¬ H v)
     (rank : T → Nat) (later : ∀ u v, R u v → rank u < rank v) (n : Nat) :
-    ∃ v, n < rank v ∧ Q v ∧ ¬ H v := by
+    ∃ v, n < rank v ∧ V v ∧ Q v ∧ ¬ H v := by
   obtain ⟨t,p,h⟩ := arbitrarilyMany R Q F V c start q n
-  have h1 := laterStage R F V start t n rank later p
+  have length := laterStage R F V start t n rank later p
+  have two : n ≤ 2 * n := by
+    rw [Nat.two_mul]
+    exact Nat.le_add_right _ _
+  have atLeast : n ≤ rank t := Nat.le_trans two (Nat.le_trans (Nat.le_add_left _ _) length)
   obtain ⟨u,r,f⟩ := c.gather t h
   obtain ⟨v,s,g⟩ := c.scatter u f
-  have hr := later _ _ r
-  have hs := later _ _ s
-  exact ⟨v,by omega,c.there v g,noShape v g⟩
+  have beyond := Nat.lt_of_le_of_lt atLeast (Nat.lt_trans (later _ _ r) (later _ _ s))
+  exact ⟨v,beyond,g,c.there v g,noShape v g⟩
 
-theorem repeatedIndex :
-    ∃ R : Unit → Unit → Prop, ∃ Q F V : Unit → Prop,
-      Change R Q F V ∧ Q () ∧ (∀ n, Rounds R F V () n ()) ∧
-      ¬ ∃ rank : Unit → Nat, ∀ u v, R u v → rank u < rank v := by
-  let U : Unit → Prop := fun _ => True
-  let R : Unit → Unit → Prop := fun _ _ => True
-  have c : Change R U U U :=
-    ⟨fun _ _ => ⟨(),trivial,trivial⟩,fun _ _ => ⟨(),trivial,trivial⟩,fun _ h => h⟩
-  refine ⟨R,U,U,U,c,trivial,?_,?_⟩
-  · intro n
-    obtain ⟨⟨⟩,p,_⟩ := arbitrarilyMany R U U U c () trivial n
-    exact p
-  · rintro ⟨rank,h⟩
-    exact Nat.lt_irrefl _ (h () () trivial)
+/-- 「气聚则离明得施而有形」。L 离明得施，H 有形。 -/
+theorem formAppearsAgain (R : T → T → Prop) (Q F V H L : T → Prop)
+    (c : Change R Q F V) (start : T) (q : Q start)
+    (dispersed : ∀ v, V v → ¬ L v ∧ ¬ H v) (gathered : ∀ u, F u → L u ∧ H u)
+    (rank : T → Nat) (later : ∀ u v, R u v → rank u < rank v) (n : Nat) :
+    ∃ v u, n < rank v ∧ V v ∧ Q v ∧ ¬ L v ∧ ¬ H v ∧
+      R v u ∧ rank v < rank u ∧ F u ∧ L u ∧ H u := by
+  obtain ⟨v,after,hv,qi,hidden⟩ :=
+    laterWithQi R Q F V H c start q (fun t vt => (dispersed t vt).2) rank later n
+  obtain ⟨u,step,hu⟩ := c.gather v qi
+  exact ⟨v,u,after,hv,qi,(dispersed v hv).1,hidden,step,later v u step,hu,gathered u hu⟩
 
-/- 《朱子语类》卷十八，淳记诉田事。D 是可用的邻契，S 是所查各处。
-一处的两种候选记载用 Bool 示意。所见记录可以稀疏，也可以相互抵触。 -/
-variable {D S : Type}
+/- 《朱子语类》卷十八传五章，淳记「索四畔众契比验」。
+   以下是比验的一种形式解释。D 邻契，S 所核各界，B 界址的记法。
+   m d s b 说契 d 在 s 处记 b。只比对时期、所指已经核实的记载。 -/
+variable {D S B : Type}
 
-def fits (mark : D → S → Bool → Prop) (plan : S → Bool) :=
-  ∀ d s b, mark d s b → plan s = b
+def fits (m : D → S → B → Prop) (f : S → B) :=
+  ∀ d s b, m d s b → f s = b
 
-def compatible (mark : D → S → Bool → Prop) :=
-  ∀ d e s b c, mark d s b → mark e s c → b = c
+def compatible (m : D → S → B → Prop) :=
+  ∀ d e s b c, m d s b → m e s c → b = c
 
-def covered (mark : D → S → Bool → Prop) :=
-  ∀ s, ∃ d b, mark d s b
-
-theorem possiblePlan (m : D → S → Bool → Prop) :
-    (∃ f, fits m f) ↔ compatible m := by
+/-- 在要核对的各处各取到一项记载，查它们能否与众契相合。 -/
+theorem agreedRecords (m : D → S → B → Prop) (deed : S → D) (entry : S → B)
+    (found : ∀ s, m (deed s) s (entry s)) :
+    fits m entry ↔ compatible m := by
   constructor
-  · rintro ⟨f,h⟩ d e s b c hb hc
+  · intro h d e s b c hb hc
     exact (h d s b hb).symm.trans (h e s c hc)
-  · intro agree
-    let choose (s : S) := @ite Bool (∃ d, m d s true) (Classical.propDecidable _) true false
-    refine ⟨choose,?_⟩
-    intro d s b h
-    dsimp [choose]
-    split
-    · rename_i yes
-      obtain ⟨e,he⟩ := yes
-      exact agree e d s true b he h
-    · rename_i no
-      cases b
-      · rfl
-      · exact False.elim (no ⟨d,h⟩)
+  · intro agree d s b h
+    exact agree (deed s) d s (entry s) b (found s) h
 
-/-- 指定的一处能由契据唯一断定，恰须有契据涉及它。先须有一份相容方案。 -/
-theorem settledHere (m : D → S → Bool → Prop) (f : S → Bool) (ok : fits m f) (s : S) :
-    (∀ g, fits m g → g s = f s) ↔ (∃ d b, m d s b) := by
-  constructor
-  · intro h
-    apply Classical.byContradiction
-    intro missing
-    let g (x : S) := @ite Bool (x = s) (Classical.propDecidable _) (!f x) (f x)
-    have hg : fits m g := by
-      intro d x b p
-      have ne : x ≠ s := by
-        intro e
-        exact missing ⟨d,b,e ▸ p⟩
-      simpa [g,ne] using ok d x b p
-    have eq := h g hg
-    simp [g] at eq
-  · rintro ⟨d,b,p⟩ g hg
-    exact (hg d s b p).trans (ok d s b p).symm
+/-- 有契涉及某一界，两份合于所查众契的图便须在这一界上相合。 -/
+theorem fixedByDeed (m : D → S → B → Prop) (f g : S → B)
+    (hf : fits m f) (hg : fits m g) (s : S) (recorded : ∃ d b, m d s b) :
+    f s = g s := by
+  obtain ⟨d,b,h⟩ := recorded
+  exact (hf d s b h).trans (hg d s b h).symm
 
-theorem onePlan (m : D → S → Bool → Prop) :
-    (∃ f, fits m f ∧ ∀ g, fits m g → g = f) ↔ compatible m ∧ covered m := by
-  constructor
-  · rintro ⟨f,h,only⟩
-    refine ⟨(possiblePlan m).mp ⟨f,h⟩,?_⟩
-    intro s
-    exact (settledHere m f h s).mp fun g hg => congrFun (only g hg) s
-  · rintro ⟨a,b⟩
-    obtain ⟨f,h⟩ := (possiblePlan m).mpr a
-    exact ⟨f,h,fun g hg => funext fun s => (settledHere m f h s).mpr (b s) g hg⟩
+/-- 所取各界都有现成的记载可核对，且同界记载相合。 -/
+theorem settlementOfBoundaries (m : D → S → B → Prop) (deed : S → D) (entry : S → B)
+    (found : ∀ s, m (deed s) s (entry s)) (agree : compatible m) :
+    fits m entry ∧ ∀ g, fits m g → ∀ s, g s = entry s := by
+  have h := (agreedRecords m deed entry found).mpr agree
+  exact ⟨h,fun g hg s => fixedByDeed m g entry hg h s ⟨deed s,entry s,found s⟩⟩
 
-/-- 拿到新契时，只能在原来的方案中筛选。原已查明的部分不必再猜。 -/
-theorem addRecord (m n : D → S → Bool → Prop) (g : S → Bool) :
-    fits (fun d s b => m d s b ∨ n d s b) g ↔ fits m g ∧ fits n g := by
-  constructor
-  · intro h
-    exact ⟨fun d s b p => h d s b (Or.inl p),fun d s b p => h d s b (Or.inr p)⟩
-  · rintro ⟨hm,hn⟩ d s b h
-    exact h.elim (hm d s b) (hn d s b)
+/-- 比验时若一项说法与一契同指一界而所记不同，便不能两者兼从。 -/
+theorem conflictingClaim (m : D → S → B → Prop) (d : D) (s : S) (b c : B)
+    (record : m d s b) (different : b ≠ c) :
+    ¬ ∃ f, fits m f ∧ f s = c := by
+  rintro ⟨f,h,claim⟩
+  exact different ((h d s b record).symm.trans claim)
 
-/- 若据同一物的有限项逐一理会，而且已明者不失，就可取得共同的阶段。
-这里刻意只选一张有限表，不把「天下之物」限为有限。 -/
-theorem commonStage {X : Type} (know : Nat → X → Prop)
-    (grows : ∀ i x, know i x → know (i+1) x)
-    (seen : ∀ x, ∃ i, know i x) (items : List X) :
-    ∃ n, ∀ i, n ≤ i → ∀ x, x ∈ items → know i x := by
+/-- 同卷夔孙记四旁与中央。一组相关事项有限，已明白的能保留。
+    所知会合后能推及待明处，另由 infer 给出。 -/
+theorem finiteComparison {X : Type} (know : Nat → X → Prop) (resolved : Nat → Prop)
+    (items : List X) (grows : ∀ i x, know i x → know (i+1) x)
+    (seen : ∀ x, x ∈ items → ∃ i, know i x)
+    (infer : ∀ n, (∀ x, x ∈ items → know n x) → ∃ k, n ≤ k ∧ resolved k) :
+    ∃ k, (∀ x, x ∈ items → know k x) ∧ resolved k := by
   have later (x : X) (n i : Nat) (hn : know n x) (le : n ≤ i) : know i x := by
     induction le with
     | refl => exact hn
     | step _ ih => exact grows _ _ ih
-  induction items with
-  | nil => exact ⟨0,fun _ _ x hx => by cases hx⟩
-  | cons x xs ih =>
-    obtain ⟨n,hn⟩ := ih
-    obtain ⟨j,hj⟩ := seen x
-    refine ⟨n+j,?_⟩
-    intro i hi y hy
-    cases hy with
-    | head => exact later _ _ _ hj (by omega)
-    | tail _ h => exact hn i (by omega) y h
+  have gathered (xs : List X) (each : ∀ x, x ∈ xs → ∃ i, know i x) :
+      ∃ n, ∀ i, n ≤ i → ∀ x, x ∈ xs → know i x := by
+    induction xs with
+    | nil => exact ⟨0,fun _ _ x hx => by cases hx⟩
+    | cons x xs ih =>
+      obtain ⟨n,hn⟩ := ih (fun y h => each y (.tail _ h))
+      obtain ⟨j,hj⟩ := each x (.head _)
+      refine ⟨n+j,?_⟩
+      intro i hi y hy
+      cases hy with
+      | head => exact later _ _ _ hj (Nat.le_trans (Nat.le_add_left _ _) hi)
+      | tail _ h => exact hn i (Nat.le_trans (Nat.le_add_right _ _) hi) y h
+  obtain ⟨n,ready⟩ := gathered items seen
+  obtain ⟨k,hk,answer⟩ := infer n (ready n (Nat.le_refl n))
+  exact ⟨k,ready k hk,answer⟩
 
 /- 《大学章句》传十章「所恶于上，毋以使下」等六句。
-bad p a 指我不愿从 p 这面受到 a，ban q a 指我不可向 q 这面施行 a。
-此处只考这六句要求列入的禁条。 -/
+   bad p a 指我不愿从 p 这面受到 a，ban q a 指我不可向 q 这面施行 a。 -/
 inductive Side where
   | above | below | ahead | behind | left | right
 
@@ -195,55 +173,50 @@ theorem twice (p : Side) : across (across p) = p := by cases p <;> rfl
 def measure {A : Type} (bad ban : Side → A → Prop) :=
   ∀ p a, bad p a → ban (across p) a
 
-theorem requiredBans {A : Type} (bad : Side → A → Prop) (q : Side) (a : A) :
-    (∀ ban, measure bad ban → ban q a) ↔ bad (across q) a := by
-  constructor
-  · intro h
-    exact h (fun p b => bad (across p) b) (fun p b v => by simpa [twice] using v)
-  · intro h ban rule
-    simpa [twice] using rule (across q) a h
+/-- 以将要相待的一方 q 为准，从相对一方加于我的情形来推度。 -/
+theorem oppositeDirection {A : Type} (bad ban : Side → A → Prop)
+    (rule : measure bad ban) (q : Side) (a : A) (dislike : bad (across q) a) :
+    ban q a := by
+  have h := rule (across q) a dislike
+  rw [twice] at h
+  exact h
 
-/-- 上有所恶而下未有所恶时，同一件事未必被要求向上、向下都禁。 -/
-theorem particularDirection :
-    ∃ bad ban : Side → Unit → Prop, measure bad ban ∧ bad .above () ∧
-      ban .below () ∧ ¬ ban .above () := by
-  refine ⟨fun p _ => p = .above,fun p _ => p = .below,?_,rfl,rfl,?_⟩
-  · intro p _ e
-    cases e
-    rfl
-  · intro h
-    cases h
+/-- 取朱注所举无礼、不忠两事。 -/
+theorem mannersAndLoyalty {A : Type} (bad ban : Side → A → Prop) (rule : measure bad ban)
+    (rude disloyal : A) (above : bad .above rude) (below : bad .below disloyal) :
+    ban .below rude ∧ ban .above disloyal :=
+  ⟨oppositeDirection bad ban rule .below rude above,
+   oppositeDirection bad ban rule .above disloyal below⟩
 
-
-/- 《大学问》「意所在之事谓之物」。
-每念有所指，与所有应考察的事都有一念指向，是不同方向。 -/
+/- 《王文成全书》卷二十六〈大学问〉。w 指所论各念，r i x 指念 i 在事 x。
+   单就一事有无格而言，可从各念所指转到这些事的合称。 -/
 variable {I X : Type}
 
-def inView (toObject : I → X → Prop) (wanted : I → Prop) (x : X) :=
-  ∃ i, wanted i ∧ toObject i x
+def inView (r : I → X → Prop) (w : I → Prop) (x : X) :=
+  ∃ i, w i ∧ r i x
 
 def doneOn (r : I → X → Prop) (w : I → Prop) (a : X → Prop) :=
   ∀ i x, w i → r i x → a x
 
-/-- 对任意完成记录都可由逐念所行推到一组事全做了，等价于这组事都落在这些念所指之内。 -/
-theorem coveredObjects (r : I → X → Prop) (w : I → Prop) (domain : X → Prop) :
-    (∀ a, doneOn r w a → ∀ x, domain x → a x) ↔
-    (∀ x, domain x → inView r w x) := by
+theorem scopeOfRectification (r : I → X → Prop) (w : I → Prop) (right : X → Prop) :
+    doneOn r w right ↔ ∀ x, inView r w x → right x := by
   constructor
-  · intro h
-    exact h (inView r w) fun i x hi hx => ⟨i,hi,hx⟩
-  · intro h a step x hx
-    obtain ⟨i,hi,hr⟩ := h x hx
-    exact step i x hi hr
+  · rintro byThought x ⟨i,hi,hr⟩
+    exact byThought i x hi hr
+  · intro byMatter i x hi hr
+    exact byMatter x ⟨i,hi,hr⟩
 
-theorem oneIntention :
-    ∃ r : Unit → Bool → Prop, ∃ w : Unit → Prop, ∃ a : Bool → Prop,
-      (∀ i, ∃ x, r i x) ∧ w () ∧ doneOn r w a ∧ ¬ (∀ x, a x) := by
-  exact ⟨fun _ x => x = true,fun _ => True,fun x => x = true,
-    fun _ => ⟨true,rfl⟩,trivial,fun _ _ _ h => h,fun all => Bool.false_ne_true (all false)⟩
+/-- 卷一徐爱录，问温凊定省。F 有诚孝之心。
+    W、S 冬时、夏时，C、H 念亲寒、念亲热，P、Q 求温之道、求凊之道。 -/
+theorem seasonalCare (F W S C H P Q : Prop)
+    (cold : F → W → C) (warm : F → W → C → P)
+    (heat : F → S → H) (cool : F → S → H → Q) :
+    F → (W → C ∧ P) ∧ (S → H ∧ Q) := by
+  intro f
+  exact ⟨fun w => ⟨cold f w,warm f w (cold f w)⟩,
+    fun s => ⟨heat f s,cool f s (heat f s)⟩⟩
 
-/-- 依每一意向区分应当做或应当去的事。
-   下面每一个判断的对象包括那次意向所指的具体事情。 -/
+/- 回到〈大学问〉。按每念为善或去恶的所向，核对在该事上的实为或实去。 -/
 inductive Aim where
   | doing | removing
 open Aim
@@ -253,6 +226,7 @@ def enacted (aim : I → Aim) (carry remove : I → X → Prop) (i : I) :=
   | doing => carry i
   | removing => remove i
 
+/-- 取未实为、未实去两句中的「意犹为未诚」。反推另需 stable。 -/
 theorem everyMatter (r : I → X → Prop) (w honest : I → Prop)
     (aim : I → Aim) (carry remove : I → X → Prop)
     (fail : ∀ i x, w i → r i x → ¬ enacted aim carry remove i x → ¬ honest i)
@@ -262,11 +236,19 @@ theorem everyMatter (r : I → X → Prop) (w honest : I → Prop)
   intro i x hi hx
   exact stable i x fun bad => fail i x hi hx bad (secure i hi)
 
-/-- 每念至少在一事上做到了，仍容许一念涉及的另一事尚未做。 -/
-theorem moreThanOneMatter :
-    ∃ r a : Unit → Bool → Prop, (∀ i, ∃ x, r i x ∧ a i x) ∧
-    ¬ (∀ i x, r i x → a i x) := by
-  exact ⟨fun _ _ => True,fun _ x => x = true, fun _ => ⟨true,trivial,rfl⟩,
-    fun h => Bool.false_ne_true (h () false trivial)⟩
+/-- 「实为之」「实去之」皆无不尽。w 在这里取尽良知所知善恶的相关各念。
+    Z 知至，C 自慊，deceive 自欺，honest 意可谓诚。 -/
+theorem fromActsToSincerity (r : I → X → Prop) (w : I → Prop) (right : X → Prop)
+    (aim : I → Aim) (carry remove : I → X → Prop) (Z C : Prop) (deceive honest : I → Prop)
+    (rectify : (∀ i x, w i → r i x → enacted aim carry remove i x) → doneOn r w right)
+    (reach : (∀ x, inView r w x → right x) → Z)
+    (content : (∀ x, inView r w x → right x) → Z → C)
+    (sincere : Z → C → ∀ i, w i → ¬ deceive i ∧ honest i)
+    (all : ∀ i x, w i → r i x → enacted aim carry remove i x) :
+    (∀ x, inView r w x → right x) ∧ Z ∧ C ∧ ∀ i, w i → ¬ deceive i ∧ honest i := by
+  have matters := (scopeOfRectification r w right).mp (rectify all)
+  have known := reach matters
+  have fulfilled := content matters known
+  exact ⟨matters, known, fulfilled, sincere known fulfilled⟩
 
 end Recheck.SongMingStudy
