@@ -21,7 +21,7 @@
 | [康德《纯粹理性批判》](notes/entries/01-KrV.md) | 326 | 316 | 9 | 1 | 20 |
 | [康德《实践理性批判》](notes/entries/02-KpV.md) | 190 | 182 | 8 | 0 | 12 |
 | [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 8 |
-| [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 107 |
+| [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 188 |
 | [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 10 |
 | [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 50 |
 | [黑格尔《逻辑学》](notes/entries/07-WdL.md) | 344 | 334 | 10 | 0 | 22 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 756 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 837 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 
@@ -397,7 +397,13 @@
 
 **G05-180　有差异**　公式是每给一张有限表可相应找一份扩充清单，回译先选某清单再要求它覆盖任给有限表。应改为“任给一张有限表，原清单都可扩充到含该表中全部目的所要求之项的清单”。
 
-**现行回译**　给定由开端展开所得的一份清单，任给一张有限表，都可以把原清单再展开，使表中凡为目的所要求的项全在所得的新清单内。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(R, M : 𝒰) (analysed : R → Prop) (separatedOut, sameForm, fixedThought, dependentInWhole, standsOnItsOwn, workOfUnderstanding : R → M → Prop) . (∀(r : R) . analysed(r) ⟶ (∃(m : M) . separatedOut(r,m) ∧ dependentInWhole(r,m) ∧ ¬sameForm(r,m))) ⟶ (∀(r : R) (m : M) . separatedOut(r,m) ⟶ fixedThought(r,m) ∧ workOfUnderstanding(r,m)) ⟶ (∀(r : R) (m : M) . dependentInWhole(r,m) ⟶ workOfUnderstanding(r,m) ⟶ standsOnItsOwn(r,m)) ⟶ (∀(r : R) . analysed(r) ⟶ (∃(m : M) . dependentInWhole(r,m) ∧ ¬sameForm(r,m) ∧ fixedThought(r,m) ∧ standsOnItsOwn(r,m)))
+~~~
+
+**现行回译**　设通常的分析从表象中分离出一个原先依存于整体联系、现在已不具原来表象形式的环节。由这种分析分出的思想规定本身仍旧固定。若知性的分离工作能使原先依存于联系的环节独立存在，那么这个形式已经改变而本身仍旧固定的环节，也就在思维中取得了独立性。
 
 ## 黑格尔《哲学科学全书》
 

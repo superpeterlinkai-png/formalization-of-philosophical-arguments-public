@@ -29,7 +29,13 @@
 
 **M043　有差异**　中文漏掉 N 大于二。N 为二时无灾与火灾等可能，不能说无灾始终更可能。保费范围也应限定非负整数。
 
-**现行回译**　N 大于二，N 个等权情形中只有一个着火，无火比着火更可能。任给非负整数保费 p，都可取一个非负整数损失额，使平均损失严格落在 p 与 p 加一之间。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀ (w v : Nat) (a b c d : Int), (w:Int)*a + (v:Int)*b > (w:Int)*c + (v:Int)*d ↔ (w:Int)*(a-c) > (v:Int)*(d-b)
+~~~
+
+**现行回译**　火灾、未失火的概率权重为 w、v，投保时两项效用为 a、b，不投保时为 c、d。投保的期望效用较高，当且仅当火灾时投保所增的效用乘 w，大于未失火时投保所减的效用乘 v。
 
 ### Read.MacFarlane.sorites
 
@@ -71,7 +77,13 @@
 
 **P062　有差异**　公式要求最坏后果发生在有世界大战且动用核武器的场景。中文只说有一场景发生，未要求它兼具战争与核武使用。
 
-**现行回译**　可以这样安排场景。凡发生世界大战就动用核武器。其中有一场世界大战动用了核武器且出现最坏后果，另有世界大战没有出现最坏后果。还有场景既没有世界大战，也没有出现最坏后果。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀ {E : Type} (worldWar hydrogenWar used extinction : E → Prop), (∀ (e : E), worldWar e → used e) → (∀ (e : E), hydrogenWar e → used e) → (∃ (e : E), hydrogenWar e ∧ extinction e) → ¬rulesOut hydrogenWar extinction ∧ (∃ (e : E), used e ∧ extinction e) ∧ (∀ (admissible : E → Prop), rulesOut admissible used → rulesOut admissible worldWar ∧ rulesOut admissible hydrogenWar) ∧ ∀ (admissible : E → Prop), (∃ (e : E), admissible e ∧ worldWar e) → ¬rulesOut admissible used
+~~~
+
+**现行回译**　动用氢弹的战争可能使人类灭绝，因而不能担保动用核武器没有这种后果。要确实排除使用核武器，既须排除动用氢弹的战争，又须依决议的判断排除世界大战。只要还容许世界大战，就不能保证不用核武器。
 
 ### Read.Spinoza.exclusion
 

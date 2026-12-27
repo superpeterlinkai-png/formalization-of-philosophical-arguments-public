@@ -313,19 +313,19 @@ Read.Husserl.shifting,"Classical.choice, propext, Quot.sound"
 Scope.Husserl.altered_elapsed,
 Scope.Husserl.altered_norm,
 Read.Russell.scott,
-Read.Russell.orders,
-Read.Russell.directed,"Quot.sound, propext"
-Read.Russell.fed,
-Read.Russell.unobserved,"Classical.choice, propext, Quot.sound"
-Read.Russell.twoTimes,"Classical.choice, propext, Quot.sound"
+Read.Russell.orders,"propext, Quot.sound"
+Read.Russell.directed,propext
+Read.Russell.fed,"Quot.sound, propext, Classical.choice"
+Read.Russell.unobserved,"Quot.sound, propext"
+Read.Russell.twoTimes,
 Read.Russell.inventory,
 Read.Russell.history,
 Read.Russell.analogy,
-Read.Russell.floorPay,"propext, Classical.choice, Quot.sound"
+Read.Russell.floorPay,
 Read.Russell.competition,
 Read.Russell.threat,
 Read.Russell.microscope,
-Read.Russell.regress,
+Read.Russell.regress,"Classical.choice, propext, Quot.sound"
 Read.Russell.orderLoss,
 Read.Russell.generals,propext
 Read.Russell.coextension,
@@ -336,19 +336,19 @@ Read.Russell.shades,
 Read.Russell.empiricism,
 Read.Russell.stillTrue,
 Read.Russell.drift,
-Read.Russell.gaps,
-Read.Russell.broadcast,
-Read.Russell.joint,"Classical.choice, propext, Quot.sound"
-Read.Russell.painters,"Classical.choice, propext, Quot.sound"
+Read.Russell.gaps,"Classical.choice, propext, Quot.sound"
+Read.Russell.broadcast,propext
+Read.Russell.joint,"Quot.sound, propext, Classical.choice"
+Read.Russell.painters,
 Read.Russell.scale,
-Read.Russell.interference,
-Read.Russell.givenTwo,"propext, Classical.choice, Quot.sound"
+Read.Russell.interference,"Classical.choice, propext, Quot.sound"
+Read.Russell.givenTwo,"propext, Quot.sound"
 Read.Russell.failedUse,
-Read.Russell.recoveredUse,
+Read.Russell.recoveredUse,"Classical.choice, propext, Quot.sound"
 Read.Russell.stimulus,
 Read.Russell.frown,
-Read.Russell.pastAll,"propext, Classical.choice, Quot.sound"
-Read.Russell.wholeReturn,"Classical.choice, propext, Quot.sound"
+Read.Russell.pastAll,
+Read.Russell.wholeReturn,"Quot.sound, propext, Classical.choice"
 Scope.Russell.altered_scott,
 Scope.Russell.altered_twoTimes,
 Scope.Russell.altered_stimulus,
@@ -388,46 +388,46 @@ Read.Wittgenstein.sleeping,
 Read.Wittgenstein.glove,"propext, Classical.choice, Quot.sound"
 Scope.Wittgenstein.altered_pupil,"propext, Classical.choice, Quot.sound"
 Scope.Wittgenstein.altered_diary,
-Read.Carnap.smallerSide,
+Read.Carnap.smallerSide,"Classical.choice, propext, Quot.sound"
 Read.Carnap.outsideTest,"Classical.choice, propext, Quot.sound"
 Read.Carnap.allSamples,
 Read.Carnap.pendulum,"Classical.choice, propext, Quot.sound"
-Read.Carnap.burnt,
-Read.Carnap.linked,
-Read.Carnap.jack,
-Read.Carnap.responses,
+Read.Carnap.burnt,"Classical.choice, propext, Quot.sound"
+Read.Carnap.linked,"Classical.choice, propext, Quot.sound"
+Read.Carnap.jack,"Classical.choice, propext, Quot.sound"
+Read.Carnap.responses,"Classical.choice, propext, Quot.sound"
 Read.Carnap.addsEvidence,"Classical.choice, propext, Quot.sound"
 Read.Carnap.project,
 Read.Carnap.rebuild,
 Read.Carnap.conservative,"Classical.choice, propext, Quot.sound"
-Read.Carnap.pull,"Classical.choice, propext, Quot.sound"
-Read.Carnap.analogy,propext
-Read.Carnap.firmness,
+Read.Carnap.pull,"propext, Quot.sound, Classical.choice"
+Read.Carnap.analogy,"Classical.choice, propext, Quot.sound"
+Read.Carnap.firmness,"Classical.choice, propext, Quot.sound"
 Read.Carnap.dimensions,"Classical.choice, propext, Quot.sound"
-Read.Carnap.moreSpace,
+Read.Carnap.moreSpace,"Classical.choice, propext, Quot.sound"
 Read.Carnap.conflict,"Classical.choice, propext, Quot.sound"
-Read.Carnap.closure,
-Read.Carnap.switchLaw,propext
+Read.Carnap.closure,"Quot.sound, propext"
+Read.Carnap.switchLaw,"propext, Quot.sound"
 Read.Carnap.rod,"propext, Classical.choice, Quot.sound"
-Read.Carnap.withoutFive,
-Read.Carnap.horse,
-Read.Carnap.drawings,
+Read.Carnap.withoutFive,"propext, Classical.choice, Quot.sound"
+Read.Carnap.horse,propext
+Read.Carnap.drawings,propext
 Read.Carnap.vague,"Classical.choice, propext, Quot.sound"
 Read.Carnap.selected,
 Read.Carnap.admissible,"Classical.choice, propext, Quot.sound"
 Read.Carnap.room,"Classical.choice, propext, Quot.sound"
-Read.Carnap.crossed,
+Read.Carnap.crossed,Quot.sound
 Read.Carnap.stronger,"Classical.choice, propext, Quot.sound"
-Read.Carnap.added,"Classical.choice, propext, Quot.sound"
-Read.Carnap.tableFive,"Classical.choice, propext, Quot.sound"
-Read.Carnap.lastUnit,"Quot.sound, propext"
+Read.Carnap.added,"Quot.sound, propext, Classical.choice"
+Read.Carnap.tableFive,"propext, Classical.choice, Quot.sound"
+Read.Carnap.lastUnit,"propext, Classical.choice, Quot.sound"
 Read.Carnap.weather,
 Read.Carnap.rounding,"Classical.choice, propext, Quot.sound"
 Read.Carnap.nested,"Classical.choice, propext, Quot.sound"
 Read.Carnap.pairOfChoices,"Classical.choice, propext, Quot.sound"
-Read.Carnap.fireCover,"Classical.choice, propext, Quot.sound"
-Read.Carnap.conditionalAct,
-Read.Carnap.differentClaims,
+Read.Carnap.fireCover,"propext, Classical.choice, Quot.sound"
+Read.Carnap.conditionalAct,"Quot.sound, propext, Classical.choice"
+Read.Carnap.differentClaims,"Classical.choice, propext, Quot.sound"
 Scope.Carnap.altered_smallerSide,
 Scope.Carnap.altered_project,
 Read.MacFarlane.cows,"Classical.choice, propext, Quot.sound"

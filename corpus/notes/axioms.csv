@@ -834,11 +834,11 @@ checks/Nicod.lean,Recheck.Nicod.definingC,
 checks/Nicod.lean,Recheck.Nicod.justOne,
 checks/Nicod.lean,Recheck.Nicod.explicitIff,
 checks/Nicod.lean,Recheck.Nicod.separates,
-checks/PhG.lean,Recheck.PhG.differentRoutes,
-checks/PhG.lean,Recheck.PhG.throughStage,"Classical.choice, propext, Quot.sound"
-checks/PhG.lean,Recheck.PhG.unreachable,
-checks/PhG.lean,Recheck.PhG.jointOmission,propext
-checks/PhG.lean,Recheck.PhG.oppositeSides,Quot.sound
+checks/PhG.lean,Recheck.PhG.announcingPurposeAndResult,
+checks/PhG.lean,Recheck.PhG.theLifeOfTheWhole,
+checks/PhG.lean,Recheck.PhG.theAdvanceInAnObjection,
+checks/PhG.lean,Recheck.PhG.theFitnessSeenAfterwards,
+checks/PhG.lean,Recheck.PhG.theSecondWorldAsRepresented,
 checks/PhG.lean,Recheck.PhG.reflectedUnity,
 checks/PhG.lean,Recheck.PhG.eachSeesTheOther,
 checks/PhG.lean,Recheck.PhG.whatEachDoesOnItself,

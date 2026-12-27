@@ -37,21 +37,21 @@
   },
   {
     "theorem": "Read.Carnap.smallerSide",
-    "old": "2*n > b",
-    "new": "2*n > a",
-    "note": "在刻意避开恰好一半的试验中，把交集超过小圈一半改成超过大圈一半，仍保留它不到大圈一半的条件。",
-    "counter": "原例交集三项，小圈五项，大圈八项。若要求同时超过大圈一半又不到其一半，无论换哪组数都无法做到。",
+    "old": "2*c ≥ min a b",
+    "new": "2*c > min a b",
+    "note": "把虚拟构造「至少占其中一圈的一半」在以较小圈计算时收紧为「超过一半」。",
+    "counter": "反查取两圈各两项，共一项。交集正好占各圈的一半，落在虚拟构造要求分割的范围内。改用严格大于，结果会漏掉这一对。",
     "test": "Scope.Carnap.altered_smallerSide",
-    "line": 393
+    "line": 896
   },
   {
     "theorem": "Read.Carnap.project",
     "old": "Ramsey theory b",
     "new": "(∀ f, theory b f)",
-    "note": "把观察解释可以扩充成某个理论模型，读成它的每个扩充都得是理论模型。",
-    "counter": "固定观察解释，两个扩充恰有一个满足理论。用恒假作观察结论，全称化后的右边空真，左边却有反例。",
+    "note": "把对理论词的存在量化改成全称量化，要求每一种理论解释都满足公设。",
+    "counter": "只取 1956 年文第 56 页的 C₁。若 M₁ 在指定处为五，观察句就真。每种赋值都满足这条公设便可代入五，推出观察句。若只须有一种赋值满足，反查中另取 M₁ 为四，观察句就可以为假。",
     "test": "Scope.Carnap.altered_project",
-    "line": 399
+    "line": 903
   },
   {
     "theorem": "Read.Descartes.wordsAndOccasions",
@@ -217,30 +217,30 @@
   },
   {
     "theorem": "Read.Russell.scott",
-    "old": "fun s => theAuthor (wroteIn s)",
-    "new": "fun _ => theAuthor (wroteIn true)",
-    "note": "把各个备选情形的唯一作者都固定成实际作者。",
-    "counter": "两种情形的判语随即相同，尚有疑问所需的两种不同答案就不可能并存。",
+    "old": "asks (Topic.same s a)",
+    "new": "asks (authorship s)",
+    "note": "先指定甲是唯一作者。把国王所问的「斯科特是不是甲」换成「斯科特是否独自写了这本书」。",
+    "counter": "依原刊第 485、489 页，设斯科特确为唯一作者，国王想知道斯科特是否独自写了此书。此时替换会把他要查明的事说成斯科特是否就是斯科特。",
     "test": "Scope.Russell.altered_scott",
-    "line": 381
+    "line": 950
   },
   {
     "theorem": "Read.Russell.twoTimes",
-    "old": "∃ p q, law a p v q ∧ q ≠ w",
-    "new": "∀ p q, law a p v q → q = w",
-    "note": "先前的位置没有给定，仍要求一个中间位置和一项加速度唯一钉住所指定的末位置。",
-    "counter": "加速度取零，中间在零，开头在负一、末尾在一就服从规律。末位置无须等于零。",
+    "old": "mind x = mind y → x = y",
+    "new": "x = y → mind x = mind y",
+    "note": "保留从脑状态到心态的推断，撤去反向对应，仍由给定时刻的心态回推物质历程。",
+    "counter": "罗素也考虑了多种脑状态对应一种心态的假设。让两种状态各自延续，两时刻的心态相同，物质状态仍不同。",
     "test": "Scope.Russell.altered_twoTimes",
-    "line": 387
+    "line": 961
   },
   {
     "theorem": "Read.Russell.stimulus",
     "old": "S x y → S x' y'",
     "new": "S x x' → S y y'",
-    "note": "照 1927 年印本第 255 页连接字母，保留下文两对不等式。",
-    "counter": "S 把两种状态都送到假。取 x、x′ 同为假，y 为真，y′ 为假。印出的两条关系成立，y 与 y′ 相异，x 和 x′ 却相同。",
+    "note": "照《物的分析》第 255 页印本写作 xSx′、ySy′，仍由 y 和 y′ 相异推 x 和 x′ 相异。",
+    "counter": "只看这套字母配法，令每一项都对应同一外观。取 x、x′、y′ 同为这一外观，y 为近处皱眉。印本所列前提都成立，x 和 x′ 却相同。",
     "test": "Scope.Russell.altered_stimulus",
-    "line": 394
+    "line": 973
   },
   {
     "theorem": "Read.Spinoza.fire",

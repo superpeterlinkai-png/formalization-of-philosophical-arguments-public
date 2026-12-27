@@ -1087,21 +1087,21 @@ PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KU.\allowbreak{}Dispute.\
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:13]{\textbf{13.}}\quad\textit{Where mutual recognition lies within recognition}\phantomsection\label{type:13}\par}
-{\footnotesize HegelSpiritRight.lean, line 260\par}
+{\footnotesize HegelSpiritRight.lean, line 351\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}mutual\_maximal\par\smallskip
 ∀ \{A : Type\} \{r d : A → A → Prop\}, (∀ (a b : A), d a b → r a b) → (∀ (a b : A), d a b → d b a) → ∀ (a b : A), d a b → Mutual r a b\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:14]{\textbf{14.}}\quad\textit{The roles in one-sided recognition}\phantomsection\label{type:14}\par}
-{\footnotesize HegelSpiritRight.lean, line 268\par}
+{\footnotesize HegelSpiritRight.lean, line 359\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}one\_sided\par\smallskip
 ∀ \{A : Type\} \{r : A → A → Prop\} \{a b : A\}, r a b → ¬r b a → ¬Mutual r a b ∧ ¬Expresses UnorderedView fun q => r q.\allowbreak{}fst q.\allowbreak{}snd\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:15]{\textbf{15.}}\quad\textit{How a struggle to the death defeats recognition}\phantomsection\label{type:15}\par}
-{\footnotesize HegelSpiritRight.lean, line 275\par}
+{\footnotesize HegelSpiritRight.lean, line 366\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}death\_breaks\_recognition\par\smallskip
 ∀ \{A : Type\} \{alive : A → Prop\} \{r : A → A → Prop\}, (∀ (a b : A), r a b → alive a) → ∀ \{a b : A\}, ¬alive b → ¬Mutual r a b\par}
@@ -1129,21 +1129,21 @@ PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}allLegsFaithful\par\s
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:19]{\textbf{19.}}\quad\textit{When additional work increases the surplus}\phantomsection\label{type:19}\par}
-{\footnotesize HegelSpiritRight.lean, line 5732\par}
+{\footnotesize HegelSpiritRight.lean, line 5930\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}excess\_grows\par\smallskip
 ∀ \{output demand : Nat\}, demand ≤ output → ∀ (extra absorbed : Nat), output - demand < output + extra - (demand + absorbed) ↔ absorbed < extra\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:20]{\textbf{20.}}\quad\textit{How far transfers and work can cover a shortfall}\phantomsection\label{type:20}\par}
-{\footnotesize HegelSpiritRight.lean, line 5743\par}
+{\footnotesize HegelSpiritRight.lean, line 5941\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}relief\_condition\par\smallskip
 ∀ \{output demand : Nat\}, demand ≤ output → ∀ (gap absorbed cap : Nat), (∃ gift earned, Plan gap output demand absorbed cap gift earned) ↔ gap - absorbed ≤ cap\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:21]{\textbf{21.}}\quad\textit{Two outcomes when work is the only remedy}\phantomsection\label{type:21}\par}
-{\footnotesize HegelSpiritRight.lean, line 5756\par}
+{\footnotesize HegelSpiritRight.lean, line 5954\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}work\_alone\par\smallskip
 ∀ \{output demand gap : Nat\}, demand ≤ output → 0 < gap → (¬∃ gift earned, Plan gap output demand 0 0 gift earned) ∧ ∃ earned, Plan gap output demand gap 0 0 earned\par}

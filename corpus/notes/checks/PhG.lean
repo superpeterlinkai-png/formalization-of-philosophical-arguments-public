@@ -5,88 +5,82 @@ open PhilosophyLean.Spirit Immanent Exposition
 
 variable {X : Type}
 
-/-- 所有历史按同一个发展关系逐次连接，起点固定。 -/
-inductive Route (n : X → X → Prop) (start : X) : History X → Prop where
-  | beginHere : Route n start ⟨[],start⟩
-  | append {past : List X} {last z : X} : Route n start ⟨past,last⟩ → n last z →
-      Route n start ⟨past ++ [last],z⟩
+-- @741 若只宣布目的还没有展开事情本身，而要呈现整体就得在它的生成中说出结果，那么既宣布目的又只报出结果，仍只是认识的开头。|序言第 3 段容许用目的和结果交代开头。这里把「只报出」具体落实为没有展示这个结果的生成。
+theorem announcingPurposeAndResult {P R G : Type}
+    (states : P → R → Prop) (presents : P → G → Prop) (becomes : G → R → Prop)
+    (whole : P → R → Prop) (announces begins : P → Prop)
+    (sense : ∀ p r, whole p r ↔ states p r ∧ ∃ g, becomes g r ∧ presents p g)
+    (start : ∀ p r, announces p → states p r → begins p)
+    {p : P} {r : R} (purpose : announces p) (outcome : states p r)
+    (missing : ∀ g, becomes g r → ¬ presents p g) :
+    begins p ∧ ¬whole p r := by
+  have result := theResultTogetherWithItsBecoming P R G states presents becomes whole sense
+  exact ⟨start p r purpose outcome,result.1 p r outcome missing⟩
 
--- @741 只许沿同一发展关系由同一开端出发，若有两条合法历程末项相同，所保留的内容仍可有别。这里以经过或跳过一个中间项为例。|四个阶段沿用作图的名称，边另设为能直达或经中间项。没有把任意列表当作合格的生成记录。
-theorem differentRoutes :
-    ∃ (n : Phase → Phase → Prop) (u v : History Phase),
-      Route n .problem u ∧ Route n .problem v ∧ u.result = v.result ∧
-      Retains (fun z => z = .foot) u ∧ ¬Retains (fun z => z = .foot) v := by
-  let n := fun a b : Phase => (a = .problem ∧ b = .foot) ∨
-    ((a = .problem ∨ a = .foot) ∧ b = .result)
-  refine ⟨n,⟨[.problem,.foot],.result⟩,⟨[.problem],.result⟩,
-    Route.append (n := n) (start := .problem) (z := .result) (last := .foot) (past := [.problem])
-      (Route.append (n := n) (start := .problem) (z := .foot) (last := .problem) (past := []) .beginHere (Or.inl ⟨rfl,rfl⟩))
-      (Or.inr ⟨Or.inr rfl,rfl⟩),
-    Route.append (n := n) (start := .problem) (z := .result) (last := .problem) (past := []) .beginHere (Or.inr ⟨Or.inl rfl,rfl⟩),
-    rfl,Or.inr ⟨.foot, .tail _ (.head []),rfl⟩,?_⟩
-  rintro (eq | ⟨x,h,rfl⟩)
-  · exact Phase.noConfusion eq
-  · cases h with
-    | tail _ bad => cases bad
+-- @742 若花蕾、花和果实因过渡而成为有机统一的必要环节，而这三者的同等必要性构成这株植物的生命，那么在花排挤花蕾、果实排挤花的地方，也正有这种生命的统一。|序言第 2 段末由同等必要性说到整体的生命。末项前提限于原段列举的三种形态。
+theorem theLifeOfTheWhole {F : Type}
+    (displaces incompatible passesInto : F → F → Prop) (moment necessary : F → Prop)
+    (bud blossom fruit : F) (life : F → F → F → Prop)
+    (flower : displaces blossom bud) (harvest : displaces fruit blossom)
+    (opens : passesInto bud blossom) (ripens : passesInto blossom fruit)
+    (excludes : ∀ x y, displaces y x → incompatible x y)
+    (fluid : ∀ x y, passesInto x y → moment x ∧ moment y)
+    (within : ∀ x, moment x → necessary x)
+    (living : necessary bud → necessary blossom → necessary fruit → life bud blossom fruit) :
+    incompatible bud blossom ∧ incompatible blossom fruit ∧ life bud blossom fruit := by
+  obtain ⟨a,b,c,d,e⟩ := budBlossomAndFruit F displaces incompatible passesInto moment necessary
+    bud blossom fruit flower harvest opens ripens excludes fluid within
+  exact ⟨a,b,living c d e⟩
 
--- @742 若终点确实能达到，且凡避开指定环节的路都到不了终点，就能到这个环节，也能从它继续到终点。|增加可达前提以排除根本未成的历程。若指定环节恰为终点，后半允许零步。
-theorem throughStage {n : X → X → Prop} {a b c : X}
-    (arrived : Develops n a c) (no : ¬Develops (Avoid n b) a c) :
-    Develops n a b ∧ Develops n b c := by
-  induction arrived with
-  | start => exact False.elim (no .start)
-  | @advance i j soFar last ih =>
-    by_cases eq : j = b
-    · subst j
-      exact ⟨.advance soFar last,.start⟩
-    obtain ⟨there,on⟩ := ih (fun p => no (.advance p ⟨last,eq⟩))
-    exact ⟨there,.advance on last⟩
+-- @742 对一种体系的反驳，若确从它的原则本身指出缺陷，又从这一步看到原则怎样得到补充，那么这同一次反驳中能认出否定活动和积极进展。|把序言第 2 段末「反对一个哲学体系」接到第 24 段关于彻底反驳的论述来读。这里考察反驳自身的进展，没有预先把每一套体系定为必要环节。
+theorem theAdvanceInAnObjection {P M : Type}
+    (principleOnly deficient : P → Prop)
+    (thoroughRefutation showsDefect fromWithin develops suppliesWhatLacks : M → P → Prop)
+    (negative positive : M → P → Prop)
+    (first : ∀ p, principleOnly p → deficient p)
+    (refute : ∀ m p, thoroughRefutation m p → showsDefect m p ∧ fromWithin m p)
+    (internal : ∀ m p, showsDefect m p → fromWithin m p → develops m p)
+    (advance : ∀ m p, develops m p → deficient p → suppliesWhatLacks m p)
+    (against : ∀ m p, showsDefect m p → negative m p)
+    (further : ∀ m p, develops m p → suppliesWhatLacks m p → positive m p)
+    {m : M} {p : P} (beginning : principleOnly p) (challenge : thoroughRefutation m p) :
+    negative m p ∧ positive m p := by
+  obtain ⟨shown,progress,added⟩ := refutationFromThePrincipleItself P M principleOnly deficient
+    thoroughRefutation showsDefect fromWithin develops suppliesWhatLacks first refute internal
+    advance m p beginning challenge
+  exact ⟨against m p shown,further m p progress added⟩
 
--- @742 在四个阶段上可给出一种关系，起点 problem 直接通到 foot，却无法到达 result。任取阶段 b，删去所有进入 b 的步子后，仍无法从 problem 到达 result。|反例的起点有一步可走，走完却仍到不了指定终点。这里不靠整个关系为空。
-theorem unreachable :
-    ∃ n : Phase → Phase → Prop, n .problem .foot ∧ ¬Develops n .problem .result ∧
-      ∀ b, ¬Develops (Avoid n b) .problem .result := by
-  let n := fun x y : Phase => x = .problem ∧ y = .foot
-  refine ⟨n,⟨rfl,rfl⟩,?_,?_⟩
-  · intro h
-    cases h with
-    | advance _ last => exact Phase.noConfusion last.2
-  · intro b h
-    cases h with
-    | advance _ last => exact Phase.noConfusion last.1.2
+-- @762 若作图的用处要在证明中回头才看得出，定理的概念又没有给出须这样作图的理由，那么作图虽能达到证明目的，所见的合目的性仍是外在的。|序言第 44 段特意说「事后」。末项前提按这一段把只在事后显出的合目的性叫作外在的合目的性。
+theorem theFitnessSeenAfterwards {T C F : Type}
+    (usedFor splits restoredAtEnd followsFromConcept aptInProof : C → T → Prop)
+    (otherFigure : F → T → Prop) (assignsPiecesTo : C → F → Prop)
+    (seenAfterwards externallyPurposive : C → T → Prop)
+    (divides : ∀ c t, usedFor c t → splits c t ∧ restoredAtEnd c t)
+    (transfers : ∀ c t, splits c t → ∃ f, otherFigure f t ∧ assignsPiecesTo c f)
+    (prescribed : ∀ c t, usedFor c t → ¬followsFromConcept c t ∧ aptInProof c t)
+    (late : ∀ c t, usedFor c t → aptInProof c t → seenAfterwards c t)
+    (external : ∀ c t, ¬followsFromConcept c t → seenAfterwards c t → externallyPurposive c t)
+    {c : C} {t : T} (used : usedFor c t) :
+    (∃ f, otherFigure f t ∧ assignsPiecesTo c f) ∧ restoredAtEnd c t ∧
+      aptInProof c t ∧ externallyPurposive c t := by
+  obtain ⟨others,restored,outside,apt⟩ := theTriangleInTheConstruction T C F usedFor splits
+    restoredAtEnd followsFromConcept aptInProof otherFigure assignsPiecesTo divides transfers
+    prescribed c t used
+  exact ⟨others,restored,apt,external c t outside (late c t used apt)⟩
 
--- @762 在这份作图模型中，可以单独绕开垂足，也可以单独绕开拼方，却不能把两者都绕开。|只对 Pass 所列边量化。任意第三种几何证法若加入，末句便需重验。
-theorem jointOmission :
-    Develops (Avoid (Pass 15 20 25) .foot) .problem .result ∧
-    Develops (Avoid (Pass 15 20 25) .square) .problem .result ∧
-    ¬ Develops (Avoid (Avoid (Pass 15 20 25) .foot) .square) .problem .result := by
-  refine ⟨dispensable_choice.1,dispensable_choice.2,?_⟩
-  intro path
-  have stays : ClosedUnder (Avoid (Avoid (Pass 15 20 25) .foot) .square)
-      (fun x => x = .problem) := by
-    rintro _ y rfl edge
-    cases y with
-    | problem => rfl
-    | foot => exact False.elim (edge.1.2 rfl)
-    | square => exact False.elim (edge.2 rfl)
-    | result => exact False.elim edge.1.1
-  exact Phase.noConfusion (execution_and_purpose.mp path (fun x => x = .problem) rfl stays)
-
-open InvertedWorld
-
--- @801 即使要求反转后必换世界标记，每处都有相反项，仍能有两种不相同的标记法。再固定一处的标记就只剩一种。|这回世界参数真正限制了计算。它只显示一个标签怎样传到另一端，两个实体世界的存在仍没有从中推出。
-theorem oppositeSides :
-    (∃ p q : Bool → Bool, (∀ i, p (opposite i) = !(p i)) ∧
-      (∀ i, q (opposite i) = !(q i)) ∧ ∀ i, p i ≠ q i) ∧
-    (∀ p q : Bool → Bool, (∀ i, p (opposite i) = !(p i)) →
-      (∀ i, q (opposite i) = !(q i)) → p false = q false → p = q) := by
-  refine ⟨⟨id,opposite,fun _ => rfl,fun _ => rfl,
-    fun i e => same_becomes_unequal i e.symm⟩,?_⟩
-  intro p q hp hq agree
-  funext i
-  cases i with
-  | false => exact agree
-  | true => exact (hp false).trans ((congrArg Bool.not agree).trans (hq false).symm)
+-- @801 若把相反的规定重新分给各自独立的两个世界，其中一边又成为知觉的世界，另一边也依感性世界的样子被表象出来，知性便退回到先前的位置。|第 159 段先陈述这种表面读法的后果，才在同一磁体上指出它的两极。这里的感性表象只说设想内在世界的方式。
+theorem theSecondWorldAsRepresented {W : Type}
+    (separate : W → W → Prop)
+    (perceived imaginedAsSensible shownToSense : W → Prop)
+    (returnsToPerception : W → W → Prop)
+    (first : ∀ a b, separate a b → perceived a)
+    (second : ∀ a b, separate a b → imaginedAsSensible b ∧ ¬shownToSense b)
+    (regression : ∀ a b, perceived a → imaginedAsSensible b → returnsToPerception a b)
+    {a b : W} (split : separate a b) :
+    perceived a ∧ imaginedAsSensible b ∧ ¬shownToSense b ∧ returnsToPerception a b := by
+  obtain ⟨imagined,unseen⟩ := second a b split
+  have original := first a b split
+  exact ⟨original,imagined,unseen,regression a b original imagined⟩
 
 open SelfConsciousness
 

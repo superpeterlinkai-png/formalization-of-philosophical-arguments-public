@@ -133,6 +133,37 @@
 
 ## 《法哲学原理》里的理由、劳动和权利
 
+### §57 附释所引的两处承认论述
+
+[《法哲学原理》初印本第 60–61 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=85)先列举为奴隶制辩护的人诉诸的武力、战俘身份、救命、抚养以至本人的同意。黑格尔把这些说法放在一起，因为它们都按人眼下的自然实存谈人。在这一层上他连任意选择也算在内。说奴隶制绝对不法，则坚持人作为精神自在地自由。黑格尔批评从这个概念直接说人天然已自由，同时明说这一方的长处，只有它含有真理的绝对出发点。上一方在他看来连合理性与法的立足点都没有。
+
+[第 61 页的回指](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=86)接在这段辨析之后。法学从自由意志开始。人在先前那个立足点上如何可能受奴役，黑格尔放回精神还只处在意识阶段时考察。这里的两处书目接在承认的斗争和主奴关系之后。
+
+| 第 61 页所见 | 对照的书页 |
+| --- | --- |
+| 《精神现象学》S. 115. f. f. | 1807 年本的[第 114 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=217)已开始论自我意识的独立与不独立。[第 115 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=218)写在另一个自我意识中既失去自己又看见自己，接着说每一方的所为也须是另一方的所为。[第 121 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=224)才分说主人与服役者。 |
+| 《哲学全书》§. 382. f. f. | 此本中间数字上有一道墨痕。另核下列四部藏本，印字都是 8。1817 年本[第 248 页第 382 节](https://hegel.net/hegelwerke/Hegel1817-Encyklopaedie-1Aufl.pdf#page=394)从成列的记号说起。[第 231 页第 352 节](https://hegel.net/hegelwerke/Hegel1817-Encyklopaedie-1Aufl.pdf#page=359)末句明说承认的过程，[第 232 页第 353–355 节](https://hegel.net/hegelwerke/Hegel1817-Encyklopaedie-1Aufl.pdf#page=360)写斗争、生命以及主奴关系。按所指内容应读第 352 节以下。 |
+
+对读四部初印本的第 61 页，分别见 [bsb11273164](https://archive.org/download/11273164/11273164_text.pdf#page=93)、[bsb11706824](https://archive.org/download/11706824/11706824_text.pdf#page=93)、[bsb11706823](https://archive.org/download/11706823/11706823_text.pdf#page=95)、[bsb10926984](https://archive.org/download/10926984/10926984_text.pdf#page=93)。[书末第 355 页的勘误](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=380)没有列这一处。因而保留印本的 382，把 352 列作据内容的校读。
+
+[hegel-system.de 的第 57 节](https://www.hegel-system.de/de/werke/07/07-01.htm#P57)写作第 325 节以下。1817 年本[第 221 页第 325 节](https://hegel.net/hegelwerke/Hegel1817-Encyklopaedie-1Aufl.pdf#page=339)谈灵魂通过身体的活动养成习惯。[grundlinien.de 的第 57 节](https://grundlinien.de/57/)作第 352 节，并注出第三版第 430 节以下。1817 年本与[第三版所对应的节文](https://www.hegel-system.de/de/werke/10/10-01.htm#enz-430)各按自己的节号读。
+
+[1817 年本第 233 页](https://hegel.net/hegelwerke/Hegel1817-Encyklopaedie-1Aufl.pdf#page=361)紧接第 355 节说，承认的斗争和对主人的臣服，是黑格尔在这里追述人们共同生活、国家发端时所说的显现。暴力在这种显现中是根据，并不因此就成了法的根据。第 356 节才说到需要及满足需要的操持成为双方共有的事情。要维持这种关系，对象就要取得、保存和加工。第 357 节再写服役者如何在服务中磨去自己的执拗。第 57 节附释引这几节时，落脚处是自由怎样取得现实。它的末句把这件事交给关于国家的认识。
+
+[第 71 节附释末句](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=101)回指第 35 节和第 57 节附释。这里论契约。需要、善意、利益都能使人愿意缔约。至于他们能够通过共同意志处分外物，这已以彼此承认为人格和所有权人为前提。第 35 节给出人格的规定，第 57 节附释又把这一出发点在精神中的来历交代出来。
+
+### §135 附释所引的道德世界观和《哲学全书》初版
+
+[第 131 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=156)从单说没有矛盾，转到一项行动与什么相矛盾。以盗窃为例，先得有一条确定的原则，财产应当存在且应受尊重。换到杀人，作同样用途的规定就是人的生命应当存在且应受尊重。行末又说到持续不断的应当，[第 132 页页首](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=157)写明《精神现象学》第 550 页以下、《哲学全书》第 420 节以下。
+
+在《精神现象学》[第 550 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=653)中部，标题是 *Die moralische Weltanschauung*。自我意识知道义务是绝对本质，它也只受义务约束，义务对于它不能有外来者的形式。[第 551 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=654)随即写到，自我意识愈是自由地回到自身，意识所面对的对象也就愈显出有自己的规律和进程。道德世界观里的自然作为一个独立整体，同道德目的的关系由此展开。[第 552 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=655)说到行动。即使偶尔能实现目标，履行义务者仍未必有完成这事的幸福和享受。
+
+《哲学全书》据[海德堡 1817 年本](https://archive.org/download/10045975/10045975_text.pdf#page=7)。[第 266 页第 420 节](https://archive.org/download/10045975/10045975_text.pdf#page=292)把自在自为的善称为主体的义务和世界的最终目的。[第 267 页第 421–423 节](https://archive.org/download/10045975/10045975_text.pdf#page=293)要求主体洞见善、以善为意图并把它做出来。善有许多特殊规定。一个具体场合也有许多方面，因而有多项义务同时与这一次行动有关。每一项凭普遍意志作它的本质，都要绝对有效。这时，分出从属次序和以某种方式结合它们的工作，落在主体身上。
+
+[第 424–426 节](https://archive.org/download/10045975/10045975_text.pdf#page=294)写出接连几层应当。主体自己的福利应当是目的，善与它应当协调。外部世界自有其进程，合乎善的行动要在其中实行，好的主体也应当在其中获得幸福。这些要求的实现仍然有偶然性。到第 426 节，主体退回自身，知道是自己在选择和决定。第 135 节末的引文所指正包括这些具体的应当。
+
+此处改用上面的扫描本，因 hegel.net 的 1817 年本在[印刷页 265 后](https://hegel.net/hegelwerke/Hegel1817-Encyklopaedie-1Aufl.pdf#page=419)重出 258–261 页，随后[径接 270 页](https://hegel.net/hegelwerke/Hegel1817-Encyklopaedie-1Aufl.pdf#page=424)。
+
 ### §140 c 的或然论与主体的决断
 
 在[初印本第 140 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=165)，黑格尔从对别人佯装虔敬写到主体能为自己把恶说成善。或然论是他在这里列出的第一种转法。找到一个好理由，哪怕只是一位神学家的意见，良心就可安稳。即使知道另有神学家的判断同它相去很远，这个理由仍然够用。黑格尔紧接着说，这种看法还承认所举的理由只有 *Probabilität*，旁边容得下至少同样好的别的理由。他在要求拿出理由这件事上还看见一丝客观性，原书写 *Spur von Objectivität*。
@@ -143,19 +174,31 @@
 
 [oneAnswerWrong](checks/GPR.lean#L49) 和 [defensibleAndSound](checks/GPR.lean#L71) 是编者另作的检验。用书中较早讨论的契约，卖者还拿着东西，权属已归买者。若记录只有在手一项，照它裁断会有唯一答复，仍会误断权属。要保证凡有支持的答复都合于所定判准，恰须每一项实际支持都符合该判准。这个例子说明唯一性检验的限度。
 
+### §140 附释末尾的悲剧、良心与美的灵魂
+
+[第 151 页脚注](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=176)说到古代悲剧，两种伦理力量有同等的根据，卷入冲突，人物各自维护其中一种，也因这一行动而有负于另一种。到[下一页脚注](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=177)才见到黑格尔标出的两个页数。《精神现象学》[第 404 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=507)说，伦理意识依循它的义务，直接而不犹疑。前文刚说过，神的法和人的法连同它们在其中取得定在的自我意识，都被命运卷入毁灭的运动。回到这里看，冲突已经在这些行动中实现，在行动者自己看来却仍是一个确定的方向。[第 683 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=786)写这一内容在悲剧中的表现。英雄亲自说话，向兼为观众的听者说出他的法和目的。演员借面具把人物表现出来。
+
+再看脚注上方的正文。第 152 页写黑格尔此处所说的反讽。主体熟知法律的内容，同时自恃也可以另作决定。他在这样对待法律时欣赏自己的优越。接着[第 153 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=178)提到这种自我欣赏还可以形成团体。彼此保证各人怎样凭良心、怀好意，大家又以相互的纯洁为乐。紧接着说到美的灵魂。这里的 *verwandte Wendungen* 指同这一阶段相近的形态，黑格尔还特意请读者注意《精神现象学》那一节的行文属于另有规定的较高阶段。
+
+照他的指引翻到[第 605 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=708)，可以读到几乎相同的措辞。这里先说良心把自己知道和意欲的东西作为普遍的东西说出来，别人因这番话承认了说话者，也让他的行动有效。彼此保证自己有良心、怀着好意，在这段文字里有使自我确信取得共同存在的作用。[第 608 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=711)再写到自我意识所造成的世界只成了自己的言语，响声又回到自身。它害怕行动会玷污内心的纯洁，避开现实。[第 609 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=712)把这样的意识称为不幸的美的灵魂。紧接的一段转回行动中的良心，从原来相互承认的语言中展开行动者与旁人之间的差异。
+
 ### §245 以增加工作来救济贫困时的产品过剩
 
 [初印本第 232 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=257)的 §244 把生计下坠同权利感和靠劳动维生的荣誉联系起来。§245 在本页起头，[第 233 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=258)才展开两种救济。直接供养关系到自立。给工作又增加产量，原来已经有了产品过剩和相应的、自己也生产的消费者不足。若就业又使同一批人有收入，就还得问他们能吸收多少新增产品。
 
-[workAndConsumption](../RevisitHegel.lean#L88)让同一安排同时决定工资、产量、吸收量。若起初供给量不低于需求量，没有一种可行工作既足以补收入缺口又不加重过剩，恰在每一种足以补缺的可行工作都使吸收量增得比产量少。若连一种足以补缺的工作都没有，全称条件照样满足。要说问题确由生产过剩造成，还须给出满足收入要求的安排。[honour_and_income](../PhilosophyLean/HegelSpiritRight.lean#L5722)则另外检查收入记载并未给出荣誉感的事实。
+[workAndConsumption](../RevisitHegel.lean#L88)让同一安排同时决定工资、产量、吸收量。若起初供给量不低于需求量，没有一种可行工作既足以补收入缺口又不加重过剩，恰在每一种足以补缺的可行工作都使吸收量增得比产量少。若连一种足以补缺的工作都没有，全称条件照样满足。要说问题确由生产过剩造成，还须给出满足收入要求的安排。[honour_and_income](../PhilosophyLean/HegelSpiritRight.lean#L5920)则另外检查收入记载并未给出荣誉感的事实。
 
 ### §270 同一条长注中的两件事
 
-从[第 263 页末](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=288)的星号读到[第 264 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=289)。贵格会、再洗礼派等与国家直接义务的关系牵涉宣誓、服役及以别的给付相抵。[substitutions](../PhilosophyLean/HegelSpiritRight.lean#L6063)按人手等量替补作了一个额外假设，得到的数目界限没有规定国家应当宽容谁。
+从[第 263 页末](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=288)的星号读到[第 264 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=289)。贵格会、再洗礼派等与国家直接义务的关系牵涉宣誓、服役及以别的给付相抵。[substitutions](../PhilosophyLean/HegelSpiritRight.lean#L6261)按人手等量替补作了一个额外假设，得到的数目界限没有规定国家应当宽容谁。
 
 再从第 264 页下半页读至[第 265 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=290)。黑格尔反对以犹太人的分离状态为由拒绝给予市民权利。先说他们首先是人，再说在市民社会中自觉地作为法权人格，这种自觉可以由已经给予的权利促成。他又期待从这种自觉中生长出思想方式和意向的调和。若以排斥延续这种分离，国家自身就须为此受责。[转写参看](https://grundlinien.de/270/)。
 
-[conditions_of_inclusion](../PhilosophyLean/HegelSpiritRight.lean#L6082)只给先获权再形成自觉这一条发展路，另可等待。若再让自觉成为授予的先决条件，两个都没有的人会停在原地。[otherWay](checks/GPR.lean#L95)添上先形成自觉的独立途径，原必要条件随即失效。[delayed](checks/GPR.lean#L101)保留原规则，表明获权之后允许形成自觉与必定形成自觉仍有区别。这些公式都不能把形成某种态度变成一个人有资格取得权利的理由。
+[conditions_of_inclusion](../PhilosophyLean/HegelSpiritRight.lean#L6280)只给先获权再形成自觉这一条发展路，另可等待。若再让自觉成为授予的先决条件，两个都没有的人会停在原地。[otherWay](checks/GPR.lean#L95)添上先形成自觉的独立途径，原必要条件随即失效。[delayed](checks/GPR.lean#L101)保留原规则，表明获权之后允许形成自觉与必定形成自觉仍有区别。这些公式都不能把形成某种态度变成一个人有资格取得权利的理由。
+
+### §270 附释第 267 页的一字勘误
+
+[初印本第 267 页倒数第五行](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=292)印 *reflectiren*，依[书末勘误](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=380)读 *respectiren*。这里黑格尔在复述一种对国家的理解。只把保护生命、财产和个人任意当作国家的任务，就把较高的精神内容作为主观的宗教情怀或理论科学放到国家之外。照这种理解，国家成了外行，只须对这些内容表示尊重，伦理性的东西也就全从国家的规定里落掉了。下一段承认这样的历史局面确实有过。黑格尔反对把它当作符合国家理念的关系，[第 268 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=293)接着写国家如何知道自己的目的，依原则认识并实行它们。
 
 ### 国家之间的争执与和平的可能
 

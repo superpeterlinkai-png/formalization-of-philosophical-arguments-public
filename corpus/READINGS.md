@@ -220,7 +220,7 @@ Each consciousness sees the other do what it does itself and acts only in so far
 
 **范围**　候选关系中的每个行动都须是实际行动。凭对称性把方向换一次，便得到反向行动。若要说这是最大的对称子关系，还须看到双向关系本身符合这两个条件。附证再考察一方能否辨别对方没有回应的场合。
 
-[Lean · mutual_maximal](PhilosophyLean/HegelSpiritRight.lean#L260) · [responseAtIssue](RevisitHegel.lean#L26)
+[Lean · mutual_maximal](PhilosophyLean/HegelSpiritRight.lean#L351) · [responseAtIssue](RevisitHegel.lean#L26)
 
 ### C14
 
@@ -236,7 +236,7 @@ In ¶191 Hegel specifies what is missing. The lord would have to do to himself w
 
 **范围**　换位以后两人仍是同一对，承认的方向却变了。只记录成员便分辨不出谁承认谁。由二人各自对待自己和对方的方式形成的不平等，在这里已经简化成单向关系。
 
-[Lean · one_sided](PhilosophyLean/HegelSpiritRight.lean#L268) · [responseAtIssue](RevisitHegel.lean#L26)
+[Lean · one_sided](PhilosophyLean/HegelSpiritRight.lean#L359) · [responseAtIssue](RevisitHegel.lean#L26)
 
 ### C15
 
@@ -252,7 +252,7 @@ Each risks life to demonstrate independence from it. Death would leave the negat
 
 **范围**　前提只要求实施承认的一方活着。乙已死就排除乙对甲的行动，这已足以排除当下的互认。甲对乙的态度与过去发生过的行动仍可另作说明。
 
-[Lean · death_breaks_recognition](PhilosophyLean/HegelSpiritRight.lean#L275) · [pastAndPresent](RevisitHegel.lean#L39)
+[Lean · death_breaks_recognition](PhilosophyLean/HegelSpiritRight.lean#L366) · [pastAndPresent](RevisitHegel.lean#L39)
 
 ## Hegel · Encyclopedia of the Philosophical Sciences
 
@@ -320,7 +320,7 @@ In §245 Hegel says that providing work would increase the volume of goods. He a
 
 **范围**　减法最低取零。在原有产出不低于需求时，若增加就业也增加消费，便须比较两个增量。相等时余量不变。原文没有给出一个就业安排能多吸收多少产品。
 
-[Lean · excess_grows](PhilosophyLean/HegelSpiritRight.lean#L5732) · [workAndConsumption](RevisitHegel.lean#L88)
+[Lean · excess_grows](PhilosophyLean/HegelSpiritRight.lean#L5930) · [workAndConsumption](RevisitHegel.lean#L88)
 
 ### C20
 
@@ -336,7 +336,7 @@ Direct provision from the wealthier class or public resources could secure subsi
 
 **范围**　把两种办法合用是另设的检验。每单位劳动所得恰好增加一单位产品，直接给付受上限约束，两项之和至少补足缺口。满足这些数量条件还没有衡量以劳动维生所关涉的独立感和荣誉。
 
-[Lean · relief_condition](PhilosophyLean/HegelSpiritRight.lean#L5743) · [workAtAnyDemand](RevisitHegel.lean#L103)
+[Lean · relief_condition](PhilosophyLean/HegelSpiritRight.lean#L5941) · [workAtAnyDemand](RevisitHegel.lean#L103)
 
 ### C21
 
@@ -352,7 +352,7 @@ The two expedients in §245 respond to the difficulty within civil society. The 
 
 **范围**　后半只给出可行的一种情形。按相同单位计酬和计产，并把直接给付限定为零，附证得到一般条件，即新增吸收量至少达到生计缺口。新增吸收能有多少仍待经济上的说明。
 
-[Lean · work_alone](PhilosophyLean/HegelSpiritRight.lean#L5756) · [workAtAnyDemand](RevisitHegel.lean#L103)
+[Lean · work_alone](PhilosophyLean/HegelSpiritRight.lean#L5954) · [workAtAnyDemand](RevisitHegel.lean#L103)
 
 ## Hegel · Science of Logic
 

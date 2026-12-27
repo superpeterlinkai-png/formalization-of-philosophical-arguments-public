@@ -22,13 +22,13 @@ BASE = ("lean-toolchain", "lakefile.lean", "lake-manifest.json", "PhilosophyLean
 EXPECTED = {
     "modules": 17,
     "theorems": 4391,
-    "no_axioms": 2669,
-    "with_axioms": 1722,
-    "edges": 5297,
+    "no_axioms": 2690,
+    "with_axioms": 1701,
+    "edges": 5211,
     "axiom_occurrences": {
-        "Classical.choice": 1166,
-        "Quot.sound": 1360,
-        "propext": 1689
+        "Classical.choice": 1155,
+        "Quot.sound": 1346,
+        "propext": 1668
     }
 }
 NAME = r"PhilosophyLean\.[\w'.]+"

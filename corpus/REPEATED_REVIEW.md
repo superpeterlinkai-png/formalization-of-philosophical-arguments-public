@@ -48,7 +48,7 @@
 
 ### 同一批命题的修订稿
 
-列出 4 项。在本组全部题目中，回译有 4 项调整，符号释义有 0 项调整。
+列出 5 项。在本组全部题目中，回译有 5 项调整，符号释义有 0 项调整。
 
 **[0397](notes/entries/02-KpV.md#0397)**
 
@@ -69,6 +69,26 @@ R09-074　一致　成员身份与接受都落在自身，同一秩序中的援�
 ~~~
 
 现行回译　对给定秩序，若所有成员都采取漠然对待他人急难的准则，而持此准则的成员在我有需要的每一场合都不会相助，就没有一个我有需要的场合还能指望某位成员相助。
+
+**[0921](notes/entries/04-PhG.md#0921)**
+
+~~~text
+∀(X : 𝒰) (n : X → X → Prop) (a : X) (s : X → Prop) (xs : List(X)) . Develops(OpenOne(n), Begun(a), s) ⟶ (∃(u : X → Prop) . Develops(OpenOne(n), s, u) ∧ (∀(x : X) . x ∈ xs ⟶ ImpliedByPurpose(n, a, x) ⟶ u(x)))
+~~~
+
+所读回译　给定由开端展开所得的一份清单，任给一张有限表，都可以把原清单再展开，使表中凡为目的所要求的项全在所得的新清单内。
+
+R05-033　一致　任给有限表，只要求同一个后续清单收齐其中为目的所要求的项，回译保留了原清单这一出发点。
+
+R10-027　一致　每给一份已展开的清单和一张有限表，便有一份后续清单同时收进表中所有为目的所要求的项。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀(R, M : 𝒰) (analysed : R → Prop) (separatedOut, sameForm, fixedThought, dependentInWhole, standsOnItsOwn, workOfUnderstanding : R → M → Prop) . (∀(r : R) . analysed(r) ⟶ (∃(m : M) . separatedOut(r,m) ∧ dependentInWhole(r,m) ∧ ¬sameForm(r,m))) ⟶ (∀(r : R) (m : M) . separatedOut(r,m) ⟶ fixedThought(r,m) ∧ workOfUnderstanding(r,m)) ⟶ (∀(r : R) (m : M) . dependentInWhole(r,m) ⟶ workOfUnderstanding(r,m) ⟶ standsOnItsOwn(r,m)) ⟶ (∀(r : R) . analysed(r) ⟶ (∃(m : M) . dependentInWhole(r,m) ∧ ¬sameForm(r,m) ∧ fixedThought(r,m) ∧ standsOnItsOwn(r,m)))
+~~~
+
+现行回译　设通常的分析从表象中分离出一个原先依存于整体联系、现在已不具原来表象形式的环节。由这种分析分出的思想规定本身仍旧固定。若知性的分离工作能使原先依存于联系的环节独立存在，那么这个形式已经改变而本身仍旧固定的环节，也就在思维中取得了独立性。
 
 **[2179](notes/entries/08-Frege.md#2179)**
 
@@ -3154,7 +3174,7 @@ R09-100　一致　给定善愿，未做会同时否定物格和意诚，任一�
 
 ### 十七章的逐项对读
 
-列出 318 项。在本组全部题目中，回译有 318 项调整，符号释义有 0 项调整。
+列出 391 项。在本组全部题目中，回译有 391 项调整，符号释义有 0 项调整。
 
 **[Read.Brandom.asymmetry](systems/parallel/Brandom.md#asymmetry)**
 
@@ -3888,6 +3908,126 @@ T07-001　一致　原集中的小而不融贯的子集在扩充后仍是子集�
 
 现行回译　这样延伸，在有限集上恰好保留原判，对一切扩充都保持不融贯。一切保留有限集原有不融贯判断且在扩充下保持的判准，都得承认这个延伸所判的不融贯。
 
+**[Read.Carnap.added](systems/parallel/Carnap.md#added)**
+
+~~~text
+∀ {W : Type} (i j : W → Prop) (w : W), (excludes (fun x => i x ∧ j x) w ∧ ¬ excludes i w) ↔ i w ∧ ¬ j w
+~~~
+
+所读回译　合起来才排除、原先没有排除的，恰是满足 i 却不满足 j 的那些状态。
+
+T05-015　一致　合取被排除且 i 未被排除，逐个状态展开即 i 成立、j 不成立，双向均保留。
+
+T11-036　一致　合起来排除就是不同时满足 i 和 j，原先未排除意味着满足 i，两项合起来恰得 i 成立且 j 不成立。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {W A : Type} (i j : W → Prop) (measure : (W → Prop) → A) (plus : A → A → A), (∀ p q : W → Prop, (∀ w, p w → ¬ q w) → measure (fun w => p w ∨ q w) = plus (measure p) (measure q)) → ((∀ w, (excludes (fun x => i x ∧ j x) w ∧ ¬ excludes i w) ↔ excludes (fun x => i x → j x) w) ∧ measure (excludes (fun x => i x ∧ j x)) = plus (measure (excludes i)) (measure (excludes (fun x => i x → j x))))
+~~~
+
+现行回译　新增的恰是条件句「若 i 则 j」排除的状态。它们与 i 原来排除的状态没有重合。若度量对不相交的内容可加，合取的量就等于 i 的量加上这句条件句的量。
+
+**[Read.Carnap.addsEvidence](systems/parallel/Carnap.md#addsevidence)**
+
+~~~text
+∀ {M : Type} (b s q : M → Prop), ((∃ m, b m ∧ s m) ∧ (∀ m, b m → s m → q m) ∧ ¬ (∀ m, b m → q m)) ↔ ((∀ m, b m → s m → q m) ∧ ∃ i j, (b i ∧ s i ∧ q i) ∧ (b j ∧ ¬ s j ∧ ¬ q j))
+~~~
+
+所读回译　在背景加新假设推出观察句的条件下，合起来相容且背景不独自推出，等价于背景容许新假设和观察都真的情形，也容许两者都假的情形。
+
+T03-037　一致　两侧都要求背景和新假设合推观察。相容给出同真例，背景单独推不出观察则给出新假设和观察同假例。
+
+T07-007　一致　两边共用背景加新假设推出观察的条件。背景下观察为假的反例必也使新假设为假。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {W : Type} (bg m o : W → Prop), (Contributes bg m o ↔ (∀ w, bg w → m w → o w) ∧ ∃ u v, (bg u ∧ m u ∧ o u) ∧ (bg v ∧ ¬ m v ∧ ¬ o v)) ∧ (∀ a b : W → Prop, (∀ w, bg w ↔ a w ∧ b w) → Separate (fun w => m w ∧ b w) (fun w => a w → o w) → ¬ Contributes bg m o) ∧ (∀ m₁ m₂ m₂' : Int, ∀ s : Prop, m₂' = m₂+1 → (m₁ = 5 → s) → m₁ = m₂' → m₂ = 4 → s)
+~~~
+
+现行回译　D1(c)–(e) 要求添入 Sₘ 后能推出 Sₒ，且背景有两个模型，分别使这两句同真和同假。若背景能分作 a 和 b，且 Sₘ 与 b 的合取只有在自身逻辑假或「若 a 则 Sₒ」逻辑真时才蕴涵该条件句，便不可能满足这三条。若准将 M₁＝M′₂ 写入 Sₖ，则依 A₂、C₁，由 M₂＝4 即可推出 Sₒ。
+
+**[Read.Carnap.admissible](systems/parallel/Carnap.md#admissible)**
+
+~~~text
+∀ b : Bool, Selects (prefer b)
+~~~
+
+所读回译　给定优先对象，它满足条件就选它，否则选另一个。非空时必取到成员，同外延时总取同一个。
+
+T05-014　一致　优先项按是否满足条件决定去留，选择规则的两项正是非空时取成员和同外延同取值。
+
+T10-032　一致　优先项符合就选它，否则转取另一个布尔值。两个条件若逐点同判，对优先项的检验也相同。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {T : Type} (a : T), Selects (pick a) ∧ ∀ p : T → Prop, p a → pick a p = a
+~~~
+
+现行回译　先任指域中一项 a。凡含 a 的外延就选 a。其余非空外延按经典选择各取一项，空外延返回 a。由此得到的函数满足两条公理，而且在所有含 a 的外延上都取 a。
+
+**[Read.Carnap.allSamples](systems/parallel/Carnap.md#allsamples)**
+
+~~~text
+∀ {S X : Type} (allowed : S → Prop) (P Q : S → X → Prop), (∀ s, allowed s → ∀ x, P s x ↔ Q s x) ↔ ∀ sample : S → X → Prop, (∀ s x, sample s x → allowed s) → ((∃ s x, sample s x ∧ P s x) ↔ ∃ s x, sample s x ∧ Q s x)
+~~~
+
+所读回译　每种许可情形中逐物同外延，等价于每份只取许可情形的样本对有没有符合项给出相同结果。
+
+T06-045　一致　样本只含许可情形和其中的对象。任取此类样本，符合项的有无总一致，恰等于逐情形逐物同外延。
+
+T11-012　一致　样本内的情形都须许可。任意这种样本对有无实例同判，取单个情形与对象即可还原逐点同判。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {P H S : Type} (good : P → H → Prop) (vision : P → S) (dim : P → H → S → Nat), (∀ p h, good p h → ∀ s, dim p h s = 5 ↔ s = vision p) ↔ (∀ p h, good p h → dim p h (vision p) = 5) ∧ (∀ p h k, good p h → good p k → ∀ s t, dim p h s = 5 → dim p k t = 5 → s = t)
+~~~
+
+现行回译　让感官正常且无色盲的观察者走过世界，撇开特别不利的观察条件。每条路线上恰好只有视觉的质序是五维的，这等价于下面两项要求。每条路线上视觉的质序都是五维。任取两条路线，凭五维的质序认出的总是同一种感觉。
+
+**[Read.Carnap.analogy](systems/parallel/Carnap.md#analogy)**
+
+~~~text
+∀ k : Nat, misses true true false < misses true false false ∧ misses true false false < misses false false false ∧ ∀ x y z, 0 < misses x y z → nextQ 1 (if misses x y z = 0 then 1 else 0) k = (k,8*(1+k))
+~~~
+
+所读回译　相对三个特征全有的目标，依次看只具前两项、只具第一项和一项都不具备的样本，所缺特征的数目严格增加。对每个自然数参数 k，若唯一的样本至少缺一项，原式给目标的预测一律记作分子 k、分母 8(1＋k)。
+
+T03-039　一致　三例所缺数为 1、2、3。单个样本只要有缺项，命中数即为零，代入 nextQ 得到 (k,8(1+k))。
+
+T11-060　一致　三个样本依次缺一、二、三项。单一样本只要有所缺，命中数就取零，代入所得分子分母正合中文。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (a b : Nat), 0 < b → ((∀ s t n d : Nat, 0 < d → (n * (factorial s * factorial t) = d * (factorial (s+1) * factorial (t+1)) ↔ n = d * ratio s t)) ∧ ratio 50 50 = 2601 ∧ ratio 100 0 = 101 ∧ ratio 100 0 < ratio 50 50 ∧ (∀ u r m, 0 < r → 0 < m → ratio (u+r+m) u < ratio (u+r) (u+m)) ∧ fewer q₈ q₄ ∧ fewer q₄ q₂ ∧ fewer q₂ q₁ ∧ 0 < 8*(b+a) ∧ ∀ q, (q = q₂ ∨ q = q₄ ∨ q = q₈) → predictQ₁ a b q = (a,8*(b+a)))
+~~~
+
+现行回译　取两类的 s!/(s＋1)! 的乘积再取倒数，约去阶乘，得到 (4)。P₂、P₃ 将原有确证度分别乘 2601、101。两类样本量从 u＋r＋m、u 改为 u＋r、u＋m，r 和 m 为正时乘数增大。再按旧 λ 公式，只看一个样本，属 Q₂、Q₄ 或 Q₈ 时，预测下一项属 Q₁ 的值同为 a/\[8(b＋a)\]，其中 λ＝a/b。
+
+**[Read.Carnap.burnt](systems/parallel/Carnap.md#burnt)**
+
+~~~text
+∀ {I : Type} (wet sol : I → Prop), (∀ i, ¬ wet i) → (∀ i, wet i → sol i) ∧ Trial wet sol True ∧ Trial wet sol False
+~~~
+
+所读回译　从来没有入水，每次入水都溶解的条件句就成立。把可溶判真或判假都符合此物的带条件双向式。
+
+T02-069　一致　任何试次都不入水，入水推出溶解便处处成立。双向式也受入水条件限制，可溶取真假都符合。
+
+T08-042　一致　没有入水时，每一处的前件都假。无论是否判为可溶，受入水条件限制的双向式都成立。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {X T S : Type} (dip dissolves : X → T → Prop) (mat : X → S) (stick : X), (∀ t, ¬ dip stick t) → ((∀ t, dip stick t → dissolves stick t) ∧ (∀ d : Prop, Trial (dip stick) (dissolves stick) d) ∧ (∀ soluble, Trials dip dissolves mat soluble → (∃ y t, mat y = mat stick ∧ dip y t ∧ ¬ dissolves y t) → ¬ soluble (mat stick)) ∧ ((∃ p, Trials dip dissolves mat p) → ∀ x, (∀ y, mat y = mat x → ∀ t, ¬ dip y t) ↔ ∀ d : Prop, ∃ p, Trials dip dissolves mat p ∧ (p (mat x) ↔ d)))
+~~~
+
+现行回译　火柴从未入水，定义 D 的右边便真，R 则容许可溶和不可溶两种解释。若同种材料的可溶性相同，且有同种木料入水而未溶，便能据 R 判火柴不可溶。只要这一套还原句和定律相容，一种材料仍容许两种解释，恰在它制成的物件从未有一件入过水时。
+
 **[Read.Carnap.closure](systems/parallel/Carnap.md#closure)**
 
 ~~~text
@@ -3900,7 +4040,389 @@ T03-004　一致　q 可导恰指每个含原句和前提且对二前件规则�
 
 T09-078　一致　每个候选类都须包含两类起点并对二前提规则封闭。属于所有这样的类等价于可推导，前提为空时相应要求自动满足。
 
-现行回译　能从初始句和前提出发按规则得到 q，恰好等于每个含初始句和前提、对一步规则封闭的类都收 q。前提为空就只从初始句出发。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {S : Type} (ax prem : S → Prop) (rule : List S → S → Prop) (q : S), Derivable ax prem rule q ↔ ∀ v : S → Prop, (∀ s, ax s → v s) → (∀ s, prem s → v s) → (∀ xs s, rule xs s → (∀ t, t ∈ xs → v t) → v s) → v q
+~~~
+
+现行回译　q 是某个有限推导的末句，当且仅当每个含初始句、含前提且对直接推理封闭的类都含 q。正向逐行推。反向把各输入句的有限推导前后接起来，补上新的一行，所有可导句就成了一个封闭类。
+
+**[Read.Carnap.conditionalAct](systems/parallel/Carnap.md#conditionalact)**
+
+~~~text
+utilitySum 10 10 4 0 < utilitySum 10 10 5 0 ∧ utilitySum 9 1 4 0 > utilitySum 1 9 5 0
+~~~
+
+所读回译　先一律按二十次十次有利，成功收益五优于四。再按各自十次中甲九次有利、乙一次有利，收益四的甲反而领先。
+
+T03-031　一致　按十次成功、十次失利计算得 40\<50，改用各自十次中的九次与一次成功，比较变为 36\>5。
+
+T07-061　一致　不利时收益均为零。各有十次有利时总收益四十低于五十，改为九次对一次时三十六高于五。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {W A S : Type} (states : List S) (utility : A → S → Int) (cred : S → (W → Prop) → Int) (knowledge : W → Prop) (act : A → W → Prop), (∀ p q r d f (e g : W → Prop), update p q d e → update q r f g → update p r f (fun w => e w ∧ g w)) ∧ (∀ a, actValue states utility cred (assumingAct knowledge act a) a - actValue states utility cred knowledge a = expectation (utility a) (fun s => cred s (assumingAct knowledge act a) - cred s knowledge) states) ∧ ((∀ a s, s ∈ states → cred s (assumingAct knowledge act a) = cred s knowledge) → ∀ a, (∀ b, actValue states utility cred (assumingAct knowledge act b) b ≤ actValue states utility cred (assumingAct knowledge act a) a) ↔ ∀ b, actValue states utility cred knowledge b ≤ actValue states utility cred knowledge a) ∧ (∀ u v : Nat, 0 < v → 0 < u+v ∧ (0 ≤ expectation (bet u v) forecastWeight [.rain,.dry] ↔ u ≤ 4*v) ∧ (u ≤ 4*v ↔ 5*u ≤ 4*(u+v)))
+~~~
+
+现行回译　用两份观察逐次更新，等于用两者的交一次更新。再假定实行某行动，这项行动的期望效用便按各状态概率的变化乘相应效用的和而改变。各项信度不变时，最优行动也不变。明早下雨的信度取五分之四，双方各出 u、v，v 为正，则押下雨的净得期望非负恰在 u 不超过 4v 时，亦即 u 占总赌注的比例不超过五分之四。
+
+**[Read.Carnap.conflict](systems/parallel/Carnap.md#conflict)**
+
+~~~text
+∀ {S W : Type} (V : S → W → Prop) (before after : S → Prop) (n : S), (¬ ∃ w, V n w ∧ ∀ s, before s → V s w) → (∃ w, ∀ s, after s → V s w) → ¬ after n ∨ ∃ s, before s ∧ ¬ after s
+~~~
+
+所读回译　新句连同旧句全体没有共同成立情形，留下的句子却有，就必少了新句或至少一条旧句。
+
+T04-053　一致　新句与所有旧句无共同见证，保留下来的句子却有共同见证，故要么未留新句，要么至少漏掉一条旧句。
+
+T09-026　一致　若新句和每条旧句都还在，留下各句的共同见证也会同时满足新旧全体，与首个条件矛盾。
+
+现行回译　若新句与全部旧句没有共同成立的情形，而复查后保留的句子有，就必有新句未获保留，或至少一条旧句已被撤回。
+
+**[Read.Carnap.conservative](systems/parallel/Carnap.md#conservative)**
+
+~~~text
+∀ {B F : Type} [Nonempty F] (S : B → F → Prop) (q : B → Prop), (∀ b f, Bridge S b f → q b) ↔ ∀ b, q b
+~~~
+
+所读回译　在理论解释类型非空时，每个满足桥接条件的解释都使纯观察句真，当且仅当所有观察解释都使它真。
+
+T02-049　一致　理论解释非空时，每个观察解释都能配到满足桥接的解释。结论只看观察端，故两种全称判断等价。
+
+T12-025　一致　理论解释类型有元素时，能扩充的观察解释可选其扩充，不能扩充的也满足桥接蕴涵，故两边覆盖同样的观察解释。
+
+现行回译　候选解释的范围非空时，每种观察解释都能扩成满足 A\_T 的解释。所以，只从 A\_T 能推出的不含理论词的句子，恰是对所有观察解释都真的那些句子。
+
+**[Read.Carnap.crossed](systems/parallel/Carnap.md#crossed)**
+
+~~~text
+∃ C : Bool → Bool → Prop, (∃ y, C true y) ∧ (∃ x, C x false) ∧ ¬ C true false
+~~~
+
+所读回译　第一项取真能配成合格一对，第二项取假也能配成合格一对。但两项拼在一起不合格。
+
+T05-026　一致　真作首项和假作次项可各自找到搭档，但指定的真假组合恰被关系排除。
+
+T07-086　一致　首位为真和次位为假各自有配对见证，合为真、假这一对却被排除，所以两次配对的见证必然不同。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {O : Type} {n : Nat} {V : Fin n → Type} (tc : O → (∀ i, V i) → Prop) (o : O) (eps : ((∀ i, V i) → Prop) → (∀ i, V i)), Selects eps → ∀ (get : ∀ i, (V i → Prop) → V i), (∀ i, Selects (get i)) → (components get (eps (tc o)) = eps (tc o) ∧ (Ramsey tc o ↔ tc o (components get (eps (tc o)))))
+~~~
+
+现行回译　按式 (16) 定义各项，再把各项合回去，所得仍是式 (15) 选取的那一组。有满足 TC 的整组对象，当且仅当这些分项合在一起满足 TC。
+
+**[Read.Carnap.differentClaims](systems/parallel/Carnap.md#differentclaims)**
+
+~~~text
+∃ p q : Bool → Prop, (∀ w, p w ↔ q (!w)) ∧ (∃ w, excludes p w ∧ ¬ excludes q w) ∧ ∃ w, excludes q w ∧ ¬ excludes p w
+~~~
+
+所读回译　对调两种状态后两句相合，各有被自己排除而他句不排除的状态。
+
+T04-061　一致　第一项把一边的状态翻转后逐一比较。后两项各找一个状态，让两句中恰有一句排除它，且方向互换。
+
+T12-030　一致　状态取反后两句等值。排除是该句在该状态为假，两个存在项分别给出只有其一为假的两种方向。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {W S V : Type} (holds : S → W → Prop) (amount : S → V) (le : V → V → Prop), (∀ x y, le x y → le y x → x = y) → (∀ i j, (∀ w, excludes (holds j) w → excludes (holds i) w) → le (amount j) (amount i)) → ((∀ i j, (∀ w, excludes (holds i) w ↔ excludes (holds j) w) → amount i = amount j) ∧ (∀ i, (∀ w, ¬ holds i w) → ∀ j, le (amount j) (amount i)))
+~~~
+
+现行回译　若两个句子排除的状态逐一相同，各自的信息量就都不小于对方，故二者等量。逻辑假的句子排除所有状态，它的量也就不小于任何一句的量。
+
+**[Read.Carnap.dimensions](systems/parallel/Carnap.md#dimensions)**
+
+~~~text
+∀ D p : Nat, 3 ≤ p → D = p + 1 → 4 ≤ D ∧ (D = 4 ↔ p = 3)
+~~~
+
+所读回译　最大值 p 至少为三，决定度为一，因而总维数至少为四。恰为四还要求 p 恰为三。
+
+T03-035　一致　总维数固定为 p 加一，p 至少为三给出下界四。取到此界与 p 取三可互相推出。
+
+T07-013　一致　总维数比 p 多一且 p 至少为三，故下界为四。在此等式下 p 为三既必要又足以取到四。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (free : Nat → Prop) (g p D k : Nat), free g → 3 ≤ g → LargestFree free p → D = p+k → (3 ≤ p ∧ k+3 ≤ D ∧ (k = 1 → 4 ≤ D ∧ (D = 4 ↔ p = 3)))
+~~~
+
+现行回译　由 g 这一项就得 p 至少为三。若决定度为 k，则 D 至少为 k＋3。选定齐次一阶的决定关系，D 就至少为四，恰为四当且仅当 p 为三。
+
+**[Read.Carnap.drawings](systems/parallel/Carnap.md#drawings)**
+
+~~~text
+∃ A H U : Bool → Prop, (∃ x, A x ∧ H x) ∧ (∀ x, A x → ¬ U x) ∧ (∀ x, A x → (H x ↔ H x ∨ U x)) ∧ ∃ y, ¬ A y ∧ (H y ∨ U y) ∧ ¬ H y
+~~~
+
+所读回译　有真马而没有真实独角兽时，两读可在全部实物上一致，在一个非现实样例上分开。
+
+T06-070　一致　存在现实的马且现实中无独角兽，故两读在实物上相合。另一个非现实对象满足析取而不满足马这一项。
+
+T10-033　一致　实物中有马而无独角兽，故“马”与“马或独角兽”在实物上同判。另有一个非实物满足后者却不满足前者。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D : Type} (actual horseP unicorn : D → Prop), (∀ x, actual x → ¬ unicorn x) → ∀ (pictured : D), unicorn pictured → ¬ horseP pictured → (¬ actual pictured ∧ ∀ yes no : Prop, (supportsEntry yes no (horseP pictured ∨ unicorn pictured) ↔ yes) ∧ (supportsEntry yes no (horseP pictured) ↔ no))
+~~~
+
+现行回译　以图中所设想的独角兽为例，按两项译义把它归在独角兽中而排除在马外。它不在上述实物范围里。肯定应答给「马或独角兽」添一例支持，否定应答给「马」添一例支持。
+
+**[Read.Carnap.fireCover](systems/parallel/Carnap.md#firecover)**
+
+~~~text
+∀ N p : Nat, 2 < N → ∃ L : Nat, N - 1 > 1 ∧ N*p < 1*L ∧ 1*L < N*(p+1)
+~~~
+
+所读回译　N 大于二，N 个等权情形中只有一个着火，无火比着火更可能。任给非负整数保费 p，都可取一个非负整数损失额，使平均损失严格落在 p 与 p 加一之间。
+
+T06-077　一致　无火有 N−1 种情形，多于着火的一种。先定情形数和保费，再取损失额，使它除以 N 后严格落在 p 和 p+1 之间。
+
+T12-001　一致　一项着火留下 N−1 项无火，N 大于二使后者占多。两个严格不等式同除以 N，得到平均损失处在 p 与 p+1 之间。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (w v : Nat) (a b c d : Int), (w:Int)*a + (v:Int)*b > (w:Int)*c + (v:Int)*d ↔ (w:Int)*(a-c) > (v:Int)*(d-b)
+~~~
+
+现行回译　火灾、未失火的概率权重为 w、v，投保时两项效用为 a、b，不投保时为 c、d。投保的期望效用较高，当且仅当火灾时投保所增的效用乘 w，大于未失火时投保所减的效用乘 v。
+
+**[Read.Carnap.firmness](systems/parallel/Carnap.md#firmness)**
+
+~~~text
+∃ x y : Nat, x ≤ 20 ∧ y ≤ 7 ∧ y ≤ x ∧ x-y ≤ 13 ∧ Gained x 20 y 7 ∧ ¬ AboveHalf y 7 ∧ AboveHalf (7-y) 7 ∧ ¬ Gained (20-x) 20 (7-y) 7
+~~~
+
+所读回译　二十个等权情形中保留七个。一假设所占比例提高却不过半，其否定过半却没有提高。两种计数可在同一次筛选实现。
+
+T04-089　一致　保留的正例不多于原数且剔除的正例至多十三，保证筛选可实现。正例占比提高却不过半，余下反例过半却未提高。
+
+T10-018　一致　保留的 y 个正例来自原有 x 个，剔除的正例最多十三个。正反两种比例的变化与过半判断共用这次筛选。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (p x y p' : Int), (0 < x - p ↔ p < x) ∧ (x - p > y - p ↔ x > y) ∧ (x - p > y - p' ↔ x - y > p - p') ∧ (0 < p → (x*p > y*p ↔ x > y))
+~~~
+
+现行回译　先前概率为 p，后来为 x，增量为正恰在 x 大于 p 时。比较 x 与 y，若同减 p，次序不变。若各减 p 和 p′，前者增加得更多恰在 x－y 大于 p－p′ 时。以相同的正数 p 为分母比较两项比值，次序也不变。
+
+**[Read.Carnap.horse](systems/parallel/Carnap.md#horse)**
+
+~~~text
+∀ {D : Type} (A H U : D → Prop), (∀ x, A x → (H x ↔ H x ∨ U x)) ↔ ∀ x, A x → U x → H x
+~~~
+
+所读回译　实有范围内两种译法同用，当且仅当实有事例中凡独角兽也都算马。
+
+T06-026　一致　在实有对象上，“马”与“马或独角兽”逐项等值，正好排除了实有独角兽落在马之外的情形。
+
+T07-026　一致　在 A 的范围内，马与马或独角兽外延相同的唯一额外要求，就是其中每只独角兽也属马。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D : Type} (actual horseP unicorn goblin : D → Prop), (∀ x, actual x → ¬ unicorn x) → (∀ x, actual x → ¬ goblin x) → (∀ x, actual x → ∀ yes no : Prop, (supportsEntry yes no (horseP x) ↔ supportsEntry yes no (horseP x ∨ unicorn x)) ∧ (supportsEntry yes no (unicorn x) ↔ supportsEntry yes no (goblin x)))
+~~~
+
+现行回译　若实际没有独角兽和小妖精，对于每件实物，无论肯定还是否定，用「马」所得的应答依据同用「马或独角兽」一样。把「独角兽」与「小妖精」对调也不会改变任何这样的依据。
+
+**[Read.Carnap.jack](systems/parallel/Carnap.md#jack)**
+
+~~~text
+∀ {A : Type} (x : A), (∀ B M : A → Prop, (∀ y, B y → ¬ M y) → B x → ¬ M x) ∧ ¬ (∀ B M : A → Prop, B x → ¬ M x)
+~~~
+
+所读回译　遵守排斥公设的每个解释都排除杰克既 B 又 M，放开对解释的限制就做不到。
+
+T01-092　一致　满足排斥公设时可对杰克直接应用，撤掉公设则可选两谓词都适用于杰克的解释，故不再普遍有效。
+
+T12-033　一致　全域排斥公设可直接用于杰克。去掉公设后存在两个谓词都适用于他，否掉了对所有解释的断言。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {X : Type} (fido jack : X), (∀ black : X → Prop, black fido ∨ ¬ black fido) ∧ ¬ (∀ b m : X → Prop, b jack → ¬ m jack) ∧ (∀ b m : X → Prop, (∀ x, b x → ¬ m x) → b jack → ¬ m jack) ∧ (∀ raven black : X → Prop, (∀ x, raven x → black x) → (raven fido → black fido) ∧ (raven fido ∧ black fido ↔ raven fido)) ∧ (∀ warmer : X → X → Prop, (∀ x y z, warmer x y → warmer y z → warmer x z) → (∀ x, ¬ warmer x x) → ∀ x y, warmer x y → ¬ warmer y x)
+~~~
+
+现行回译　任取「黑」的外延，菲多那句排中式都成立。任取 B、M 则可把杰克同时列入两者。采用 P₁ 就有杰克若 B 便非 M。采用 P₂，R a 蕴涵 Bl a，二者的合取同 R a 等价。若「比……暖」可传递且反自反，则甲比乙暖就排除乙比甲暖。
+
+**[Read.Carnap.lastUnit](systems/parallel/Carnap.md#lastunit)**
+
+~~~text
+(64 : Nat) = 2^6 * (64-63) ∧ (64 : Nat) = 2^5 * (64-62) ∧ ¬ ∃ n : Nat, 64 = 2^n * (64 - 64)
+~~~
+
+所读回译　剩一项时比为二的六次方，剩两项时为二的五次方，剩零项时再没有自然数指数能以这个乘法等式表达该比。
+
+T02-062　一致　以六十四为总数，余一、余二时乘数分别为二的六次方与五次方。余零时任意次幂乘零都得不到六十四。
+
+T10-049　一致　剩一和剩二分别与二的六次方和五次方相乘得六十四。余数为零时，任何自然数次幂乘零都得不到六十四。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+(∀ m, m+2 < 64 → 0 < units (m+2) 64 64 ∧ units m 64 64 * units (m+2) 64 64 + 1 = units (m+1) 64 64 * units (m+1) 64 64) ∧ units 60 64 64 = 4 ∧ units 61 64 64 = 3 ∧ 64 = 2^5 * units 62 64 64 ∧ 64 = 2^6 * units 63 64 64 ∧ units 64 64 64 = 0 ∧ ¬ ∃ n : Nat, 64 = 2^n * units 64 64 64
+~~~
+
+现行回译　连续两步后仍余 r 种时，(r＋1)² 比 (r＋2)r 多一，故第二步前后所余数目的比大于第一步的比。第六十到六十三步依次剩四种、三种、两种、一种。末两步所余份额的倒数恰为二的五次方、六次方。第六十四步剩零，乘二的任何自然数次幂也得不到六十四。
+
+**[Read.Carnap.linked](systems/parallel/Carnap.md#linked)**
+
+~~~text
+∀ {I : Type} (on yes : I → Prop), (∃ d : Prop, Trial on yes d) ↔ ∀ i j, on i → on j → (yes i ↔ yes j)
+~~~
+
+所读回译　给每种满足条件的试验找同一个二值判定，恰好需要这些试验的结果两两等值。
+
+T03-051　一致　判定 d 在试验变量之外一次选定，要求对所有合条件试验都等值于其结果，故恰对应这些结果两两同值。
+
+T12-092　一致　先选同一个判定，要求它与每次合格试验的结果等值。能够如此选取的充要条件正是所有合格结果两两等值。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {I V : Type}, Nonempty V → ∀ (run : I → Prop) (reading : I → V), ((∃ a, Gauges run reading a) ↔ ∀ i j, run i → run j → reading i = reading j) ∧ ((∃ i, run i) → ∀ a b, Gauges run reading a → Gauges run reading b → a = b)
+~~~
+
+现行回译　给定非空的量值范围。所有实际满足试验条件的方法都能用同一个电流值来解释，当且仅当这些方法换算出的读数两两相等。只要已有一项适用，这个值就至多有一个。
+
+**[Read.Carnap.moreSpace](systems/parallel/Carnap.md#morespace)**
+
+~~~text
+∃ s p : Nat, 3 ≤ p ∧ s + 1 = p + 1 ∧ 3 < s
+~~~
+
+所读回译　固定一个时间维，存在大于三的空间维数 s 和至少为三的最大自由类维数 p，满足 s＋1＝p＋1。
+
+T01-064　一致　两个维数取自然数，空间维严格大于三，另一维数至少为三，两边各加一后相等。
+
+T09-030　一致　两个维数都由存在量词引入，空间维数严格大于三，另一维数至少为三，等式两边各添同一个时间维。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (free : Nat → Prop) (g p space k : Nat), free g → 3 ≤ g → LargestFree free p → space+1 = p+k → (k = 1 → 3 ≤ space) ∧ (space ≤ 3 → k ≤ 1)
+~~~
+
+现行回译　在同一自由类和最大维数条件下，总维数为 s＋1，s 是空间维数。若决定度为一，s 至少为三。若 s 至多为三，决定度至多为一。
+
+**[Read.Carnap.nested](systems/parallel/Carnap.md#nested)**
+
+~~~text
+∀ a b : Nat, a ≤ b → (window b).1 ≤ (window a).1 ∧ (window a).2 ≤ (window b).2 ∧ (window a).2 - (window a).1 = (a : Int)
+~~~
+
+所读回译　按书中围绕七十度的择一规则，较窄区间落在较宽区间之内，端点差等于给定宽度。
+
+T04-076　一致　宽度增大时左端点不会右移，右端点不会左移。七十度两侧分配的整数偏移量加起来恰为给定宽度。
+
+T10-065　一致　围绕七十扩大宽度，左端只会向左或不变，右端只会向右或不变。两端采用互补的取整方式，差恰为给定宽度。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (u v : Nat), u ≤ v → ((window u).2 - (window u).1 = (u : Int) ∧ (window v).1 ≤ (window u).1 ∧ (window u).2 ≤ (window v).2 ∧ ((0 ≤ (window v).1 ∧ (window v).2 ≤ 100) ↔ v ≤ 60))
+~~~
+
+现行回译　若 u 不大于 v，由约定算出的第一个区间端点差为 u，左端不低于第二个，右端不越过第二个。第二个区间两端都在零到一百度内，恰在 v 不超过六十度时。
+
+**[Read.Carnap.outsideTest](systems/parallel/Carnap.md#outsidetest)**
+
+~~~text
+∀ {A : Type} (C : (A → Prop) → Prop) (K : A → Prop), (∀ u, ¬ K u → ∃ d, C d ∧ (∀ z, K z → d z) ∧ ¬ d u) ↔ ∀ u, K u ↔ Envelope C K u
+~~~
+
+所读回译　逐个排除类外项，恰好要求 K 等于所有包住 K 的圈的交。
+
+T01-068　一致　每个类外项都可被某个包住 K 的圈排除，所用的圈可各异，这正好使所有这些圈的交不多出任何项。
+
+T09-065　一致　每个类外项可各选一个包住 K 而排除它的圈，故所有这类圈的交不多含任何项，反向也由交的定义得到。
+
+现行回译　按这条规定，每个类外项都落在某一个包住 k 的圈以外。反过来，若包住 k 的圈的交就是 k，也能给每个类外项找到这样的圈。
+
+**[Read.Carnap.pairOfChoices](systems/parallel/Carnap.md#pairofchoices)**
+
+~~~text
+∀ k : Nat, (70+(k:Int)+1)-(70-k) = (70+k)-(70-k-1) ∧ (70-k-1 : Int) < 70-k ∧ (70+k : Int) < 70+k+1
+~~~
+
+所读回译　右边多一度与左边多一度，宽度相同，两端却都错开了，彼此都未包住对方。
+
+T06-047　一致　把一度分别加在右端或左端，两段同宽。一个左端更靠左，另一个右端更靠右，故互不包含。
+
+T07-046　一致　两区间宽度都是 2k 加一。向左扩的一段下端更低，向右扩的一段上端更高，故两边均有对方未含的点。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {V : Type} (t : Temperature V) (w : Nat), 0 < w → ((∀ l, best t (w:Int) l ↔ l = (window w).1 ∨ (w%2 = 1 ∧ l = (window w).1-1)) ∧ (w%2 = 1 → t.mass (window w).1 (window w).2 = t.mass ((window w).1-1) ((window w).2-1)))
+~~~
+
+现行回译　固定正整数宽度。端点取整度数，能取得最大概率的，恰是表二约定取的区间，另在宽度为奇数时还可以把两端都减一度。后一种情形下两区间概率相等。
+
+**[Read.Carnap.pendulum](systems/parallel/Carnap.md#pendulum)**
+
+~~~text
+∀ b e : Nat, 20*b = 6300 → b = 315 ∧ ((b ≤ 314 + e ∧ 314 ≤ b + e) ↔ 1 ≤ e)
+~~~
+
+所读回译　以百分之一秒计时，记录给出 315。若容差含端点，相对于 314 的比较通过恰在容差至少为 1 时。
+
+T04-074　一致　记录中的二十倍等式确定读数为三百一十五。与三百一十四相差一，两向含等号的容差比较恰在容差至少为一时通过。
+
+T09-048　一致　记录等式除以20得315。容差同时约束两个方向，315与314相差一，取等号也通过，故最小容差为一。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (elapsed observed predicted : Nat), atClock 5 38 7 = atClock 5 37 4 + elapsed → 20*observed = 100*elapsed → predicted = 314 → elapsed = 63 ∧ observed = 315 ∧ observed = predicted + 1 ∧ 100*elapsed = 20*predicted + 20
+~~~
+
+现行回译　两次读数相隔六十三秒。每周期按百分之一秒计为 315，比文中算得的 314 多一个单位，二十个周期合计多五分之一秒。
+
+**[Read.Carnap.project](systems/parallel/Carnap.md#project)**
+
+~~~text
+∀ {B F : Type} (theory : B → F → Prop) (q : B → Prop), (∀ b f, theory b f → q b) ↔ ∀ b, Ramsey theory b → q b
+~~~
+
+所读回译　仅依赖观察解释的结论在每个理论模型中成立，等价于它在每个能扩充成理论模型的观察解释中成立。
+
+T06-038　一致　结论仅以观察解释为参数。把理论解释改作存在量化，就得到只对可扩充的观察解释要求该结论。
+
+T12-043　一致　Ramsey 条件只要求观察解释有一种理论扩充。结论不含扩充参数，故可把遍历理论模型改写成遍历可扩充的观察解释。
+
+现行回译　一句话的真假若只取决于观察解释，则从 TC 推出这句话，恰好等于从拉姆齐句 R 推出它。由 R 出发可取一组满足 TC 的解释。反向则用当前满足 TC 的整组解释来见证 R。
+
+**[Read.Carnap.pull](systems/parallel/Carnap.md#pull)**
+
+~~~text
+∀ k : Nat, let r := binaryForecast 10 2 k; 0 < r.2 ∧ (5*r.1 > r.2 ↔ 0 < k) ∧ 2*r.1 < r.2
+~~~
+
+所读回译　样本十取二，两个基本格中占一个的性质，预测值分母为正。值严格大于五分之一恰在权重大于零时，始终小于二分之一。
+
+T06-063　一致　预测值为 (4+k)/(2(10+k))，分母恒正。超过五分之一等价于 k 为正，严格低于一半则不要求 k 为正。
+
+T10-100　一致　分子为 4＋k，分母为 2×（10＋k），恒正。五倍分子超过分母恰须 k 为正，两倍分子则始终小于分母。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (K w s m a b n d : Nat), 0 < K → 0 < s → 0 < b → weighted K w s m a b = (n,d) → (0 < d ∧ (m*d < s*n ↔ m*K < s*w ∧ 0 < a) ∧ (s*n < m*d ↔ s*w < m*K ∧ 0 < a) ∧ (K*n < w*d ↔ m*K < s*w) ∧ (w*d < K*n ↔ s*w < m*K))
+~~~
+
+现行回译　样本非空，取有限非负有理权重 λ＝a/b，式 (9–8) 所得 n/d 有正分母。若 m/s 与 w/K 不等，取正权重，结果严格居于两者之间。权重为零就回到样本比例。两项原已相等，结果也等于这个数。
 
 **[Read.Carnap.rebuild](systems/parallel/Carnap.md#rebuild)**
 
@@ -3914,7 +4436,135 @@ T01-069　一致　第一项只要求存在一个合适扩充，第二项据此�
 
 T08-082　一致　Ramsey 要求存在合适扩充，Bridge 从该存在推出当前满足。反向用当前解释本身就能见证存在。
 
-现行回译　在同一份观察解释和理论解释下，R 与 A\_T 合取恰与 TC 同真同假。
+现行回译　在每一份观察解释和理论解释下，R 与条件句 R → TC 合取，恰与 TC 同真同假。正向用条件句，反向由当前解释给出合格的一组。
+
+**[Read.Carnap.responses](systems/parallel/Carnap.md#responses)**
+
+~~~text
+∀ u v good₁ good₂ : Prop, (u ↔ v) → (good₁ → u) → (good₂ → ¬ v) → ¬ (good₁ ∧ good₂)
+~~~
+
+所读回译　若两项所信同进退，第一次应答若可靠便信前者，第二次若可靠便不信后者，两次不能都可靠。
+
+T05-093　一致　两次都可靠将得到前项为真、后项为假，这与两项等价冲突，故两次可靠不可兼得。
+
+T09-088　一致　若两次都可靠，就同时得到前项为真和后项为假，与两项等价矛盾。末项只排除两次同时可靠。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {X S : Type} (syn : S → S → Prop) (believes yes no indicates : X → S → Prop), (∀ s t, syn s t → ∀ x, believes x s ↔ believes x t) → (∀ x s, yes x s → indicates x s → believes x s) → (∀ x s, no x s → indicates x s → ¬ believes x s) → ∀ (d e : S), syn d e → (∀ x, believes x d → believes x e) ∧ (∀ x, yes x d → no x e → ¬ indicates x d ∨ ¬ indicates x e)
+~~~
+
+现行回译　若按同义替换规则，凡相信 D 的也都相信 D′，这就给出 (iv)。若肯定答复足以判明相信 D，否定答复又足以判明不信 D′，会相互抵触。故这两次应答至少有一次不能这样表明所信。
+
+**[Read.Carnap.rod](systems/parallel/Carnap.md#rod)**
+
+~~~text
+∀ (S F : Prop) (a b l r k : Int), expansion S a b l r k → (S → F → k = 12) → S → F → a = 300 → b = 350 → l = 10000 → r-l = 6
+~~~
+
+所读回译　在这次测量上代入线性热胀律和铁的系数，初长一万毫米、温标从三百到三百五十，增长六毫米。
+
+T01-049　一致　在固体与铁的前提下，系数取百万分之十二。温差五十乘初长一万再乘该系数，增长恰为六。
+
+T11-063　一致　固体铁条件给出系数十二，温差五十、初长一万，热胀等式化为末长比初长多六。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {X : Type} (solid iron : X → Prop) (temp len : X → Nat → Int) (k : X → Int), expansion solid temp len k 0 600 → (∀ x, solid x → iron x → k x = 12) → ∀ (c : X), solid c → iron c → temp c 0 = 300 → temp c 600 = 350 → len c 0 = 10000 → k c = 12 ∧ len c 600 - len c 0 = 6
+~~~
+
+现行回译　以毫米计，初长一万，时刻零到六百秒，绝对温度由三百升到三百五十。铁棒的膨胀系数是百万分之十二，六百秒时比原长多六毫米，即零点六厘米。
+
+**[Read.Carnap.room](systems/parallel/Carnap.md#room)**
+
+~~~text
+∃ f g : (Bool → Prop) → Bool, Selects f ∧ Selects g ∧ f (fun _ => True) ≠ g (fun _ => True) ∧ ∀ b, f (fun x => x = b) = g (fun x => x = b)
+~~~
+
+所读回译　两函数各在同一外延上选同一代表。它们在各单项集上一致，对两个全合格的情形却选得不同。
+
+T06-025　一致　每个选择函数都须从非空外延中取代表且只依外延选取，二者在单项集上相同，在全集上选取不同。
+
+T09-074　一致　两选择函数各自尊重外延且有合格者时选合格者，所以单项集取值相同。两个对象都合格时两者所取却相异。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (n : Nat), (∃ eps : (Nat → Prop) → Nat, Selects eps ∧ eps oneTwoThree = n) ↔ n = 1 ∨ n = 2 ∨ n = 3
+~~~
+
+现行回译　一个自然数能在某种满足两项公理的解释中成为该外延的代表，当且仅当它等于一、二、三中的一个。正向用第一公理，反向把待取的数放在上条构造中优先的位置。
+
+**[Read.Carnap.rounding](systems/parallel/Carnap.md#rounding)**
+
+~~~text
+∀ u a b c d : Nat, 0 < u → 39827*u ≤ a ∧ a ≤ 39828*u → 119087*u ≤ b ∧ b ≤ 119088*u → 10233*u ≤ c ∧ c ≤ 10234*u → 52040*u ≤ d ∧ d ≤ 52041*u → c < a ∧ a < d ∧ d < b ∧ 5*b > 3*d
+~~~
+
+所读回译　在共同单位下把四项质量分别夹在指定的两个整数倍之间，则第三小于第一、第一小于第四、第四小于第二，第二的每度平均也超过第四。
+
+T03-047　一致　共同正单位下，四个区间给出 c\<a\<d\<b。末式 5b\>3d 等价于按各自度数比较均值 b/3\>d/5。
+
+T12-089　一致　按同一正单位比较四组上下界，次序为第三、第一、第四、第二。第二除以三大于第四除以五，交叉相乘就是末项。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (u a b c d e : Nat), 0 < u → (39827*u ≤ a ∧ a ≤ 39828*u) → (119087*u ≤ b ∧ b ≤ 119088*u) → (10233*u ≤ c ∧ c ≤ 10234*u) → (52040*u ≤ d ∧ d ≤ 52041*u) → (483783*u ≤ e ∧ e ≤ 483784*u) → c < a ∧ a < d ∧ d < b ∧ 3*c < b ∧ d < 5*a ∧ 3*d < 5*b ∧ 2*e < 1000000*u
+~~~
+
+现行回译　令 a 到 d 依次对应表一四项，e 对应表二的 64–77。取共同分母为一百万乘 u 的有理近似。在列出的范围内恒有 c＜a＜d＜b，第三项的每度平均低于第二项，第四项的每度平均低于第一、第二项，表二第一行所取整度区间的概率低于一半。
+
+**[Read.Carnap.selected](systems/parallel/Carnap.md#selected)**
+
+~~~text
+∀ {O T : Type} (C : O → T → Prop) (e : (T → Prop) → T), Selects e → ∀ o, Ramsey C o ↔ C o (e (C o))
+~~~
+
+所读回译　设选择规则在有合格项时必选合格项，且对外延相同的条件选同一项。对任一观察解释，有满足理论和对应规则的整组量，当且仅当按这条规则选出的代表满足整套条件。
+
+T05-095　一致　选择规则兼有非空取成员及同外延同取值，整组量存在恰对应选出的代表满足同一观察下的条件。
+
+T10-006　一致　选择规则同时要求非空时选中成员、同外延时选择相同。每个观察解释下，存在见证与选出的代表合格等价。
+
+现行回译　给定观察解释，拉姆齐句说有整组对象满足 TC。这等价于按 ε 定义的那一组满足 TC。正向用第一公理，反向取该代表作见证。
+
+**[Read.Carnap.smallerSide](systems/parallel/Carnap.md#smallerside)**
+
+~~~text
+∃ n a b : Nat, 0 < n ∧ n < b ∧ b < a ∧ 2*n > b ∧ ¬ (2*n ≥ a)
+~~~
+
+所读回译　有正的交集数，小于两圈各自的大小，超过小圈一半，又不到大圈一半。
+
+T03-077　一致　交集数 n 为正且小于小圈 b，另有 b\<a。二倍交集数严格大于 b 又严格小于 a，两个半数界都不取等号。
+
+T08-079　一致　交集数 n 为正且小于 b 与 a，二倍 n 严格介于较小圈 b 和较大圈 a 的大小之间。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (c a b : Nat), (0 < c ∧ c < a ∧ c < b) → (((2*c ≥ a ∨ 2*c ≥ b) ↔ 2*c ≥ min a b) ∧ (((2*c ≥ a ∨ 2*c ≥ b) ∧ (2*c ≥ a → c = a)) ↔ b ≤ 2*c ∧ 2*c < a) ∧ (((2*c > a → c = a) ∧ ¬ (2*c ≥ a → c = a)) ↔ 2*c = a))
+~~~
+
+现行回译　两圈各有 a、b 项，共 c 项。若共有项和两块余部都非空，达到分割比例就等于 c 至少有较小圈的一半。以 a 圈为候选，既要分割又符合释文第一条在 b 圈上的要求，恰在 c 达到 b 的一半而不到 a 的一半时。构造式允许而释文不允许的临界情形正是 c 等于 a 的一半。
+
+**[Read.Carnap.stronger](systems/parallel/Carnap.md#stronger)**
+
+~~~text
+∀ {W : Type} (p q : W → Prop), (∀ w, p w → q w) ↔ ∀ w, excludes q w → excludes p w
+~~~
+
+所读回译　甲蕴涵乙，当且仅当乙所排除的状态甲也都排除。
+
+T05-025　一致　展开排除即否定，从甲到乙的蕴涵恰对应从排除乙到排除甲，状态保持相同。
+
+T10-084　一致　排除即命题在该处不成立。甲蕴涵乙与乙不成立就推出甲不成立互为逆否，中文保留了两者的等价关系。
+
+现行回译　i 蕴涵 j，当且仅当 j 所排除的每种状态也都被 i 排除。因此 i 的内容包含 j 的内容。
 
 **[Read.Carnap.switchLaw](systems/parallel/Carnap.md#switchlaw)**
 
@@ -3928,7 +4578,87 @@ T05-043　一致　两边只把定律从记录一侧移到原句一侧，规则�
 
 T09-021　一致　左侧把定律并入记录作前提，右侧并入原句。两类起点都可直接用，推导规则与待推句保持相同。
 
-现行回译　固定数学初始句、物理定律、测量记录和规则，物理定律作前提或作初始句，能推出同样的句子。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {S : Type} (math law data : S → Prop) (r : List S → S → Prop) (q : S), Derivable math (fun s => data s ∨ law s) r q ↔ Derivable (fun s => math s ∨ law s) data r q
+~~~
+
+现行回译　保持数学初始句、定律、报告和直接推理规则不变。无论把定律放在前提中还是初始句中，求闭包时都从同一批句子起步，所以能推出同样的结论。
+
+**[Read.Carnap.tableFive](systems/parallel/Carnap.md#tablefive)**
+
+~~~text
+∀ m : Nat, 2 ≤ m ∧ m ≤ 64 → m - (m-1) = 1 ∧ m ≠ 1 ∧ 64 - m < 64 - (m-1)
+~~~
+
+所读回译　从第二步到第六十四步，以六十四为共同分母，新增分子一，累计分子 m 已不同于一，还剩的状态越来越少。
+
+T06-088　一致　步数含二和六十四两端。相邻累计量之差恒为一，当前累计量不等于一，六十四扣去累计量后严格减少。
+
+T07-014　一致　从二至六十四的每个 m 都比前一分子多一，自身不等于一，而六十四扣去累计数所得严格减少。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (m : Nat), (1 ≤ m ∧ m ≤ 64) → (units 0 m 64 = m ∧ units (m-1) m 64 = 1 ∧ units m 64 64 = 64-m ∧ (units 0 m 64 = units (m-1) m 64 ↔ m = 1))
+~~~
+
+现行回译　第一步到第六十四步，把状态按排除顺序逐项计数。第 m 步累计排除 m 个，本步排除一个，仍有 64－m 个。两项排除数只有在第一步相等。
+
+**[Read.Carnap.vague](systems/parallel/Carnap.md#vague)**
+
+~~~text
+∀ {X : Type} (Y N : X → Prop), (∀ x, Y x → ¬ N x) → ((∀ x, N x ↔ ¬ Y x) ↔ ¬ ∃ x, ¬ Y x ∧ ¬ N x)
+~~~
+
+所读回译　两种反应互斥时，否定区等于肯定区的补集，当且仅当不存在两种反应都没有的样例。
+
+T01-008　一致　互斥已排除同有，再排除同无，就恰好使否定反应逐点等于没有肯定反应。
+
+T09-093　一致　互斥已保证否定反应落在肯定区之外。不存在两种反应都缺的情形，恰好补足肯定区之外都是否定反应这一方向。
+
+现行回译　若两种反应倾向互斥，愿意否定的范围恰是不愿肯定的范围，当且仅当没有一种事例会同时落在两种倾向之外。
+
+**[Read.Carnap.weather](systems/parallel/Carnap.md#weather)**
+
+~~~text
+72-69 < 89-84 ∧ (5 : Nat) < 12 ∧ 71-70 = 87-86 ∧ (1 : Nat) < 4 ∧ (4 : Nat) < 5
+~~~
+
+所读回译　第二个区间比第四个窄而当前概率更高。第一、第三同宽，第一概率较高，却略低于第四。
+
+T06-062　一致　第二、四区间宽三和五，权重十二高于五。第一、三均宽一，权重四高于一，又低于第四的五。
+
+T08-096　一致　第二与第四的宽度为三和五，概率数为十二和五。第一、第三宽度都是一，概率数四高于一又低于五。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+(width h₂ < width h₄ ∧ h₂.percent > h₄.percent) ∧ (width h₁ = width h₃ ∧ h₁.percent > h₃.percent) ∧ (width h₃ < width h₂ ∧ h₃.percent * width h₂ < h₂.percent * width h₃) ∧ (h₁.percent < h₄.percent ∧ h₄.percent * width h₁ < h₁.percent * width h₄)
+~~~
+
+现行回译　h₂ 比 h₄ 窄且概率较高。h₁ 与 h₃ 同宽，前者概率更高。按内容度量会在 h₂、h₃ 中取 h₃，按概率会在 h₁、h₄ 中取 h₄，这两次所取区间内的平均概率密度都较低。
+
+**[Read.Carnap.withoutFive](systems/parallel/Carnap.md#withoutfive)**
+
+~~~text
+∃ l r : Int, 0 < l ∧ expansion True 300 350 l r 12 ∧ r-l ≠ 6
+~~~
+
+所读回译　初长可改为二万毫米，末长二万零十二毫米，同温差、同系数，满足该律而增量不同。
+
+T02-066　一致　取二万和二万零十二作存在见证，温差五十、系数十二时恰合膨胀式，初长为正且增量十二不等于六。
+
+T12-011　一致　初长二万乘以温差五十和系数十二，再除以一百万，增量为十二，确是正初长而增量异于六的实例。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {X : Type} (solid iron : X → Prop) (temp len : X → Nat → Int) (k : X → Int), expansion solid temp len k 0 600 → (∀ x, solid x → iron x → k x = 12) → ∀ (c : X), solid c → iron c → temp c 0 = 300 → temp c 600 = 350 → (len c 600 - len c 0 = 6 ↔ len c 0 = 10000)
+~~~
+
+现行回译　照第九、十一行保留固态、铁和两次温度读数，伸长六毫米恰好等于要求初长一万毫米。由初长求增量用上一条推导，反向从同一个热胀式解回初长。
 
 **[Read.Descartes.allies](systems/parallel/Descartes.md#allies)**
 
@@ -6358,6 +7088,320 @@ T10-095　一致　收入扣除两类支出，差额为批数减一后再乘三�
 
 现行回译　每批十五先令，扣去每批的十二和整日只付一次的三，余额等于批数减一再乘三。超过一批才有正余额。一批恰好补回预付，两批多出三先令。
 
+**[Read.Russell.analogy](systems/parallel/Russell.md#analogy)**
+
+~~~text
+∀ {D : Type} (O B : D → Prop), (∀ A : D → Prop, (∀ i, O i → (A i ↔ B i)) → ∀ i, B i → A i) ↔ ∀ i, B i → O i
+~~~
+
+所读回译　即使已查范围内原因候选与迹象同现同缺，要对任意这种候选都能从迹象必然推回，必须且只须凡有迹象都已查过。
+
+T03-070　一致　若迹象全落在已查范围，范围内同现同缺便足以反推。反之把候选限为已查且有迹象者，即得范围要求。
+
+T11-085　一致　在已查范围与迹象同判的候选全都可由迹象推出，恰要求所有显迹象的个案都在已查范围内。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {E : Type} (feeling act mine canObserve : E → Prop) (causes : E → E → Prop) (b : E), act b → (∀ (y : E), act y → ∃ (x : E), causes x y) → (∀ (x y : E), causes x y → act y → feeling x) → (∀ (x : E), feeling x → ¬mine x) → (∀ (x : E), feeling x → canObserve x → mine x) → ∃ (x : E), feeling x ∧ causes x b ∧ ¬mine x ∧ ¬canObserve x
+~~~
+
+现行回译　若这类举动都有前因，且只有某类思想或感受才能作它们的前因，眼前这项举动的前因就属这一类。此时我自己没有这类感受或思想。若我只能直接观察自己的内心活动，这个前因就超出我的直接观察。
+
+**[Read.Russell.broadcast](systems/parallel/Russell.md#broadcast)**
+
+~~~text
+∃ s : Bool → Bool, ∃ form : Bool → Nat, (∀ i j, form (s i) = form (s j)) ∧ ¬ ∃ o, ∀ i, s i = o
+~~~
+
+所读回译　两个听者的直接来源可在所取的结构记号上完全一样，却是两个来源。
+
+T05-018　一致　两听者所得的结构记号相同，无单一来源能涵盖二者，因而两个来源确实相异。
+
+T09-076　一致　两位听者所接来源经结构函数所得的值相同，却找不到两人所接的同一来源。两人域中这正说明来源有别。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A W I : Type} {S : I → Type} (source : A → A → Prop) (wave : W → W → Prop) (heard : (i : I) → S i → S i → Prop), samePattern source wave → (∀ (i : I), samePattern wave (heard i)) → (∀ (i : I), samePattern source (heard i)) ∧ ∀ (i j : I), samePattern (heard i) (heard j)
+~~~
+
+现行回译　取公设所说的共同来源。若从中心事件到电磁波、从波到各听者的感觉都能把所考察的时空关系一一配上，中心事件就与各人的感觉有这种对应，任意两个听者的感觉也有。
+
+**[Read.Russell.coextension](systems/parallel/Russell.md#coextension)**
+
+~~~text
+∀ {F A : Type} (v : F → A → Prop) (L C : F → Prop) (p q : F), (∀ a, v p a ↔ v q a) → (derived v L C p ↔ derived v L C q)
+~~~
+
+所读回译　两个表达式在所有对象上相合，寻找满足条件的低阶同外延代表就给出同一答案，原条件本身可以检查写法。
+
+T03-062　一致　低阶代表须与原式逐点同值并满足 C。两原式同值便可共用代表，C 本身无须对同值表达式一视同仁。
+
+T11-084　一致　同外延使合格低阶代表对两式可通用。检查条件 C 直接作用于写法，并未被要求逐外延同判。
+
+现行回译　两个输入对同一批对象成立，凡能代表其中一个并满足原条件的谓词性函数，也都能代表另一个。于是衍生函数对二者同真同假。
+
+**[Read.Russell.competition](systems/parallel/Russell.md#competition)**
+
+~~~text
+∀ {X : Type} (A L E : X → Prop), (∀ x, L x) → (freeOn A L E ↔ (∀ x, A x) ∧ (∀ x, E x))
+~~~
+
+所读回译　若各意见所受法律待遇均合要求，在三项并取的判准下，还要每一方都能陈述理由并免于经济上的区别待遇。
+
+T06-042　一致　三项并取且法律条件已普遍满足，各方能陈述理由且免受经济区别待遇这两项合起来就既必要又充分。
+
+T09-001　一致　三项须对每一方同时成立。法律待遇一项已满足，余下两项对各方都成立就恰好达标。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {B J : Type} (access civil financial : B → Prop) (consider : J → B → Prop), (∀ (b : B), financial b → ∀ (c : B) (j : J), consider j c → consider j b) → (freeOn access civil financial → ∀ (b c : B), (∃ (j : J), consider j b) ↔ ∃ (j : J), consider j c) ∧ (∀ (b c : B), (∀ (j : J), ¬consider j b) → (∃ (j : J), consider j c) → ¬freeOn access civil financial) ∧ ∀ (fit : J → Prop), (∀ (j : J) (b : B), consider j b ↔ fit j) → ∀ (b c : B) (j : J), consider j b ↔ consider j c
+~~~
+
+现行回译　固定求职者的工作能力。若有自由竞争，换一种信念不能使原有的求职机会全数消失。若持一种信念有岗位可求，持另一种却处处被拒，这项要求便落空。若各处只按胜任与否考虑人选，换信念就不会改变任何一处的机会。
+
+**[Read.Russell.directed](systems/parallel/Russell.md#directed)**
+
+~~~text
+∀ {A : Type} (R : A → A → Prop) (x y : A), R x y → ¬ R y x → ¬ ∃ V : (A → Prop) → Prop, ∀ i j, V (fun z => z = i ∨ z = j) ↔ R i j
+~~~
+
+所读回译　只要有一对人正向关系成立、倒过来不成立，便不能只凭这两人的无序集合在所有场合判关系是否成立。
+
+T03-052　一致　交换两人不改变无序集合，却能把给定关系从成立变为不成立，同一集合判据无法覆盖这两个次序。
+
+T08-006　一致　交换两人不会改变集合的成员条件，故同一集合上的判定无法给正反两向不同的值。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D R : Type} (unites : R → D → D → Prop) (othello desdemona cassio : D) (love : R), desdemona ≠ cassio → othello ≠ cassio → let j := Judgment.mk othello desdemona love cassio; let k := Judgment.mk othello cassio love desdemona; let l := Judgment.mk cassio desdemona love othello; j ≠ k ∧ j ≠ l ∧ k ≠ l ∧ sameIngredients j k ∧ sameIngredients j l ∧ (corresponds unites j ↔ unites love desdemona cassio) ∧ (corresponds unites k ↔ unites love cassio desdemona) ∧ (corresponds unites l ↔ unites love desdemona othello)
+~~~
+
+现行回译　三次判断所涉的人和关系相同，换位后却是三个不同的判断。它们若真，爱就须依次把苔丝狄蒙娜与凯西奥、凯西奥与苔丝狄蒙娜、苔丝狄蒙娜与奥瑟罗联结起来，每次都是前者爱后者。
+
+**[Read.Russell.drift](systems/parallel/Russell.md#drift)**
+
+~~~text
+∀ n : Nat, 1 < n → ∃ v : Nat → Nat, (∀ t, v t ≤ v (t+1) ∧ v (t+1) ≤ v t + 1) ∧ v 0 + 1 < v n
+~~~
+
+所读回译　不论给出哪一个大于一的时刻，都有每步非降且最多增一的序列，到那里已超出初值的一单位范围。
+
+T06-004　一致　先任给大于一的时刻，再选序列。每步增量在零与一之间，指定时刻的值严格大于初值加一。
+
+T10-072　一致　先给出大于一的 n，再取序列。每一步只可维持或增加一，到第 n 步的值则必须严格大于初值加一。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {E T S : Type} (time : E → T) (place : E → S) (nearTime : T → T → Prop) (nearPlace : S → S → Prop) (similar : E → E → Prop) (record : E → Prop) (a : E), record a → (∀ (t : T), nearTime (time a) t → ∃ (b : E), time b = t ∧ nearPlace (place a) (place b) ∧ similar a b) → (∀ (x y : E), continuation time place nearTime nearPlace similar x y → record x → record y) → let step := continuation time place nearTime nearPlace similar; (∀ (t : T), nearTime (time a) t → ∃ (b : E), time b = t ∧ step a b ∧ record b) ∧ ∀ (b : E), Chain step a b → record b
+~~~
+
+现行回译　取公设所说的常见情形。按常识的认法，在每个邻近时刻都能找到属于这段经历的相似事件。这些事件若按邻近和相似逐件接成一串，依次认下去，末一件也属于这段经历。
+
+**[Read.Russell.empiricism](systems/parallel/Russell.md#empiricism)**
+
+~~~text
+∀ {P : Type} (T K E : P → Prop) (e : P), (T e → ∀ p, K p → E p) → ¬ E e → (K e → T e) → ¬ K e
+~~~
+
+所读回译　若原则真则所知皆具相应经验根据，原则本身欠缺它，又若知道这个原则就要求它真，那么不能知道它。
+
+T03-056　一致　假设知道原则会使它为真，继而要求它自己也有经验根据，与已给的缺失冲突，故推出不知该原则。
+
+T10-076　一致　若知道原则便要求它真，原则真又使所知皆有经验根据。将这条要求用于原则本身，就与它欠缺根据相冲突。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {P : Type} (actual know experiential : P → Prop) (e : P), (actual e → ∀ (p : P), know p → experiential p) → actual e → (know e → experiential e) ∧ (¬experiential e → ¬know e)
+~~~
+
+现行回译　在原则为真的条件下，若知道这条原则，它也得有原则所要求的经验根据。由此，若它自己没有这样的根据，就不能知道它。
+
+**[Read.Russell.failedUse](systems/parallel/Russell.md#faileduse)**
+
+~~~text
+∀ {A : Type} (K W : A → Prop), (∀ x, ¬ K x) → ¬ theAuthor K W ∧ ¬ theAuthor K (fun a => ¬ W a)
+~~~
+
+所读回译　无王时，恰有一王且他明智不成立，恰有一王且他不明智也不成立。
+
+T01-076　一致　两个摹状句都要求恰有一王，无王即同时排除了二者的存在条件，明智的否定仍在第二个摹状句内。
+
+T12-036　一致　两个摹状句都先要求存在唯一的王，再分别给他明智与不明智的谓词。无王使两句一并落空。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D : Type} (king wise refers : D → Prop), (∀ (x : D), refers x → king x) → (∀ (x : D), ¬king x) → (¬∃ (x : D), refers x) ∧ ¬ofReferent refers wise ∧ (¬ofReferent refers fun (x : D) => ¬wise x) ∧ ¬theOne king wise ∧ ¬theOne king fun (x : D) => ¬wise x
+~~~
+
+现行回译　当时无王，就没有成功指到的国王，谈不上指到他并肯定或否定他的明智。按罗素的分析，恰有一王且他明智不成立，恰有一王且他不明智也不成立。
+
+**[Read.Russell.fed](systems/parallel/Russell.md#fed)**
+
+~~~text
+∀ k : Nat, ∃ P Q : Nat → Prop, (∀ i, i < k → P i ∧ Q i) ∧ (∀ i, P i) ∧ ¬ Q k
+~~~
+
+所读回译　任给一段有限时间，有两份历程在此期间天天都喂。一份一直喂，另一份到下一日不喂。
+
+T05-021　一致　先任取期限 k，再给两历程，前 k 日均喂，首份始终喂，另一份在紧接着的那一天不喂。
+
+T09-050　一致　对任意 k，两历程在所有小于 k 的日期都喂食。第一份延续到全部日期，第二份只规定第 k 日不喂。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {H T P : Type} [LT P] (paired : H → T → Prop) (seen : T → Prop) (next : T) (chicken : H), (∀ (h : H) (t : T), seen t → paired h t) → ¬paired chicken next → ∀ (chance : (H → Prop) → P) (add : P → P → P) (zero : P), (∀ (f g : H → Prop), (∀ (h : H), f h → ¬g h) → (chance fun (h : H) => f h ∨ g h) = add (chance f) (chance g)) → (∀ (x : P), add x zero = x) → (∀ (x y z : P), add x y < add x z ↔ y < z) → let fresh := fun (h : H) => paired h next; let general := fun (h : H) => ∀ (t : T), paired h t; let exception := fun (h : H) => paired h next ∧ ∃ (t : T), ¬paired h t; (¬∀ (h : H), (∀ (t : T), seen t → paired h t) → fresh h) ∧ (∀ (h : H), general h → fresh h) ∧ chance fresh = add (chance general) (chance exception) ∧ (chance general < chance fresh ↔ zero < chance exception) ∧ (chance exception = zero → chance general = chance fresh)
+~~~
+
+现行回译　此前各例都相伴，仍不能保证下一例。普遍律若真则下一例也真。下一例相伴的概率，等于普遍相伴的概率加上下一例相伴而别处有例外的概率。后一项为正恰是普遍律的概率严格较小的条件。若它是零，两种概率就相等。
+
+**[Read.Russell.floorPay](systems/parallel/Russell.md#floorpay)**
+
+~~~text
+∀ n k : Nat, 0 < k → ∃ pay : Bool → Nat, (∀ b, n ≤ pay b) ∧ pay true = pay false + k ∧ pay false < pay true
+~~~
+
+所读回译　给定基数与正的增给额，可以安排两种领取额，二者都达下限，具增给资格的那份多给这笔金额。
+
+T01-070　一致　两笔领取额均不低于给定基数，有资格者恰好多领给定正数，故其领取额也严格更高。
+
+T07-087　一致　两种领取额都至少为 n，具资格者所得等于另一份加 k。由于 k 为正，差额恰为 k 且严格多于另一份。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D W P : Type} [LT P] (useful : W → Prop) (willing doing : D → W → Prop) (base : P) (income : D → P), (∀ (x : D), income x = base ∨ base < income x) → (∀ (x : D), base < income x ↔ qualified useful willing x) → ∀ (idle : D), qualified useful willing idle → (∀ (w : W), ¬doing idle w) → base < income idle ∧ (∀ (x : D), (∀ (w : W), useful w → ¬willing x w) → income x = base) ∧ (¬∀ (x : D), base < income x → ∃ (w : W), doing x w) ∧ ∀ (x : D), ¬qualified useful willing x → income x < income idle
+~~~
+
+现行回译　仍愿意做有用工作而眼下无工可做的人，照这个办法仍有增给。不愿做任何获认可工作的人只得维生的一份，低于前一人。若只向实际在工作的人发增给，便漏掉了前一种人。
+
+**[Read.Russell.frown](systems/parallel/Russell.md#frown)**
+
+~~~text
+∃ S : Bool → Bool → Prop, (∀ a b c, S a b → S a c → b = c) ∧ S true false ∧ S false false ∧ (true : Bool) ≠ false
+~~~
+
+所读回译　有一种对应，每个左项至多有一个右项，但两个不同的左项都配到同一右项。
+
+T04-075　一致　对同一左项给出的两个右项必须相等，但真、假这两个不同左项都配到假，说明右项可以重合。
+
+T08-001　一致　右项唯一只约束同一左项，真、假这两个不同左项仍可同配到假。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {E N F : Type} (near : E → N) (far : E → F) (plain frowning : E), near plain ≠ near frowning → far plain = far frowning → ∀ (project : N → F), (∀ (x : E), project (near x) = far x) → (∃ (n : N), ∃ (m : N), n ≠ m ∧ project n = project m) ∧ (¬∃ (restore : F → N), ∀ (x : E), restore (far x) = near x) ∧ ∀ (x y : E), far x ≠ far y → near x ≠ near y
+~~~
+
+现行回译　若每种近景给出一定的远景，皱眉与未皱眉这两种近景就对应同一远景。凭远景不能逐一认回近景。远景若已有差别，相应的近景必有差别。
+
+**[Read.Russell.gaps](systems/parallel/Russell.md#gaps)**
+
+~~~text
+∀ R : Nat → Nat → Prop, (∀ s t, R s t → ∃ u, s < u ∧ u < t ∧ R s u) → ∀ s t, ¬ R s t
+~~~
+
+所读回译　若每段联系都须能取严格居中的时刻且首段还是联系，就连一段联系也留不下。右端时刻不能无限下降。
+
+T05-098　一致　同一左端下每段联系都要再找严格居中的右端，自然数右端不能无限递减，故所有联系都被排除。
+
+T10-027　一致　每次保留起点并取严格较小的终点，所得仍须满足原关系。自然数终点不能无限下降，故该关系处处不成立。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {E : Type} (cause touches : E → E → Prop) (between : E → E → E → Prop), (∀ (x z : E), cause x z → ¬touches x z → ∃ (y : E), between x y z ∧ cause x y ∧ cause y z) → ∀ (n : Nat) (x z : E), cause x z → refined cause touches between n x z
+~~~
+
+现行回译　按这一条件，任给有限的层数，都能对一条因果联系逐层细分。遇到邻接的一段就停，其余各段都能找到中介，前后两段再分别处理。
+
+**[Read.Russell.generals](systems/parallel/Russell.md#generals)**
+
+~~~text
+∀ {A Q : Type} (V : Q → A → Prop), (∃ q, ∀ a, ¬ V q a) → (∀ a, ∃ q, ∀ x, V q x ↔ x = a) → (∀ p q, ∃ r, ∀ x, V r x ↔ V p x ∨ V q x) → ∀ xs : List A, ∃ f, ∀ a, V f a ↔ a ∈ xs
+~~~
+
+所读回译　能表示空项、每个单项且能作二项析取，便能对任何有限列出的名单造出一个恰好圈中名单上那些人的谓词。
+
+T02-045　一致　空项和每个单项均可表示，又能合成二项析取，所得谓词逐人等价于在给定有限名单内。
+
+T09-010　一致　空谓词处理空名单，单项谓词借二项析取逐个添入。末尾的双向条件保证恰好选中名单中的人。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D P : Type} (holds : P → D → Prop) (needed : P → Prop) (a : D) (rest : List D), (∀ (x : D), x ∈ a :: rest ↔ ∀ (p : P), needed p → holds p x) → (∀ (x : D), x ∈ a :: rest → ∃ (p : P), ∀ (y : D), holds p y ↔ y = x) → ∃ (test : Enumeration P), ∀ (y : D), satisfies holds test y ↔ ∀ (p : P), needed p → holds p y
+~~~
+
+现行回译　假定名单上至少有一人，恰好列尽兼有各项所需品性的人，每位列名者又有一个只有他才满足的谓词。可以写出一个有限析取式，对每个人都与「具有全部所需品性」等价。
+
+**[Read.Russell.givenTwo](systems/parallel/Russell.md#giventwo)**
+
+~~~text
+∀ a b c d : Nat, (a+b)*(a+c) < a*(a+b+c+d) ↔ b*c < a*d
+~~~
+
+所读回译　按第一项与新证据同有、仅前者、仅后者、同无依次计数。得到证据后第一项的频率严格升高，交叉相乘恰等于异侧两格之积小于对角两格之积。
+
+T01-038　一致　按四格次序交叉相乘，左积是两项边际数相乘，右积是同有数乘总数，约去共有项便得 bc 小于 ad。
+
+T09-064　一致　原频率分子为 a＋b，证据内频率分子为 a。交叉乘后消去公共项，恰剩仅有一项的两格之积小于同有与同无之积。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {H P : Type} [LT P] [Mul P] (zero : P) (chance : (H → Prop) → P) (given : (H → Prop) → (H → Prop) → P), (∀ (f g : H → Prop), zero < chance g → given f g * chance g = chance (both f g)) → (∀ (x y z : P), zero < z → (x < y ↔ x * z < y * z)) → ∀ (a b rule : H → Prop), zero < chance (both b rule) → zero < chance (both a rule) → zero < chance (both a b) → (chance a < given a (both b rule) ∧ chance b < given b (both a rule) ∧ chance rule < given rule (both a b) ↔ chance a * chance (both b rule) < chance (allThree a b rule) ∧ chance b * chance (both a rule) < chance (allThree a b rule) ∧ chance rule * chance (both a b) < chance (allThree a b rule))
+~~~
+
+现行回译　以另外两项合取为证据，三份证据的概率都须为正。每一项在得到证据后概率都提高，当且仅当三项合取的概率分别大于每一项原有的概率与相应证据的概率之积。
+
+**[Read.Russell.history](systems/parallel/Russell.md#history)**
+
+~~~text
+∀ {A B C : Type} (r : A → B → C) (_a : A), (∃ g : B → C, ∀ h s, r h s = g s) ↔ ∀ h k s, r h s = r k s
+~~~
+
+所读回译　给定一个可用的经历，反应函数可去掉经历项，恰在同一刺激下换经历从不改变反应时。
+
+T06-052　一致　给定一个可用经历就能固定经历输入。只依刺激的函数存在，等价于任意更换经历都不改变同一刺激的反应。
+
+T08-073　一致　同一刺激下反应若与经历无关，可固定给定的经历定义 g。反过来，共用 g 保证换经历不改反应。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {H S Y B : Type} (response : H → S → Y) (first second : H) (smoke : S), response first smoke ≠ response second smoke → (¬∃ (f : S → Y), ∀ (h : H), response h smoke = f smoke) ∧ ∀ (trace : H → B) (react : B → S → Y), (∀ (h : H) (s : S), response h s = react (trace h) s) → trace first ≠ trace second
+~~~
+
+现行回译　闻到同一股烟味，两个人的回忆若有不同，就不能单凭烟味确定他们的回忆。若把过往经历留在脑中的痕迹和当前刺激合起来定出反应，两人脑中的痕迹必有不同。
+
+**[Read.Russell.interference](systems/parallel/Russell.md#interference)**
+
+~~~text
+∀ {D : Type} (T O L : D → Prop), (∀ x, ¬ T x → L x → O x) → ∀ x, ¬ T x → ¬ O x → ¬ L x
+~~~
+
+所读回译　若无技术需要时每次可正当限制自由都须有重要公共秩序理由，那么两项理由俱缺时没有这种许可。
+
+T03-020　一致　在没有技术需要的前提下，许可限制蕴涵有秩序理由。再给定秩序理由缺失，就能否定许可。
+
+T11-004　一致　在无技术需要时，许可限制蕴涵有秩序理由。再排除该理由就能排除许可。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D : Type} (technical order limit propaganda incite : D → Prop), (∀ (x : D), ¬technical x → limit x → order x) → (∀ (x : D), propaganda x → ¬incite x → ¬limit x) → (∀ (x : D), ¬technical x → ¬order x → ¬limit x) ∧ ∀ (x : D), propaganda x → ¬technical x → limit x → order x ∧ incite x
+~~~
+
+现行回译　技术需要和重大秩序理由俱缺时，干预便无根据。对一项技术上不必集体决定的宣传活动，若要正当干预，得既有重大秩序理由，又确有煽动违法的情形。
+
 **[Read.Russell.inventory](systems/parallel/Russell.md#inventory)**
 
 ~~~text
@@ -6370,7 +7414,401 @@ T02-003　一致　左侧把清单上成立的任意谓词推广到全域，取�
 
 T09-059　一致　推广规则遍及所有谓词，故可用入选清单这一条件本身推出全域入选。若本无遗漏，逐项成立就已覆盖全域。
 
-现行回译　清单里逐项成立的每个条件都能推广到全域，当且仅当清单已列尽。
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D I : Type} (fact : D → Prop) (entry : I → D), (∀ (i : I), fact (entry i)) → ((∀ (x : D), fact x ↔ ∃ (i : I), entry i = x) ↔ ∀ (p : D → Prop), (∀ (i : I), p (entry i)) → ∀ (x : D), fact x → p x)
+~~~
+
+现行回译　设每条记述都属实。清单恰好列尽个别事实，当且仅当凡在每一条所记的事实中都成立的性质，也在全部个别事实中成立。
+
+**[Read.Russell.joint](systems/parallel/Russell.md#joint)**
+
+~~~text
+∀ a b c : Nat, a ≤ a + b ∧ a + b ≤ a + b + c
+~~~
+
+所读回译　三项都成立的次数不多于第一项成立的次数，后者不多于总数。b 包括第一项成立却未三项齐全的所有情况。
+
+T05-047　一致　三项齐全计作 a，首项成立而未齐全计作 b，首项未成立计作 c，依次累加即得两重不等式。
+
+T09-023　一致　把三项齐全计为 a，第一项成立的其余情形计为 b，再加第一项不成立的 c，两道不等式依次给出所述界限。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {H P : Type} [LE P] [Add P] (chance : (H → Prop) → P), (∀ (f g : H → Prop), (∀ (h : H), f h → ¬g h) → (chance fun (h : H) => f h ∨ g h) = chance f + chance g) → (∀ (f g : H → Prop), chance f ≤ chance f + chance g) → ∀ (a b rule : H → Prop), chance (allThree a b rule) ≤ chance a ∧ chance (allThree a b rule) ≤ chance b ∧ chance (allThree a b rule) ≤ chance rule
+~~~
+
+现行回译　三者合取的概率既不超过第一项事实的概率，也不超过第二项的概率，还不超过那条原则的概率。每一项都能分成三者齐备和该项成立却未齐备两部分，后者的概率非负。
+
+**[Read.Russell.microscope](systems/parallel/Russell.md#microscope)**
+
+~~~text
+∀ {D E F : Type} (p : D → E) (q : D → F), (∀ a b, q a = q b → p a = p b) ↔ ∀ C : E → Prop, ∃ K : F → Prop, ∀ a, C (p a) ↔ K (q a)
+~~~
+
+所读回译　精细记录相同总能保证粗看相同，恰好每个对粗看分类的条件都能在精细记录中找出等效条件。
+
+T06-058　一致　粗看由精细记录决定，恰在每个粗分类都能用精细记录上的某个条件逐项重现时成立。条件可随分类而变。
+
+T11-045　一致　细记录 q 同值须保证粗记录 p 同值。右侧允许每个粗分类另选一个细分类，对所有个案同判。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {O S V L : Type} (stim : O → S) (eye : O → V) (lens : O → L) (discern : V → V → Prop) (resolve : L → L → Prop), (∀ (x y : O), stim x = stim y → eye x = eye y) → ∀ (red green a b : O), eye red ≠ eye green → ¬discern (eye a) (eye b) → resolve (lens a) (lens b) → (stim a = stim b → ¬resolve (lens a) (lens b)) → stim red ≠ stim green ∧ stim a ≠ stim b ∧ ¬∀ (x y : O), ¬discern (eye x) (eye y) → stim x = stim y
+~~~
+
+现行回译　红、绿的知觉相异，刺激必异。若两物给肉眼的刺激完全相同便不会有镜下可辨的差别，由镜下可辨就知这两个刺激也不同。于是肉眼分辨不出仍可能有刺激上的差别。
+
+**[Read.Russell.moor](systems/parallel/Russell.md#moor)**
+
+~~~text
+∀ {A : Type} (a b : A), a ≠ b → ∃ met : Bool → A → Prop, (∀ w, ∃ x, met w x ∧ ∀ y, met w y → y = x) ∧ ¬ ∃ x, ∀ w, met w x
+~~~
+
+所读回译　只要有两个不同候选人，就能给出两种情况，各自都恰好遇见一人，却没有哪一人两种情况都遇见。
+
+T04-024　一致　两名候选不同便能安排两个场合。每个场合中所遇者存在且唯一，跨两个场合却不存在共同的所遇者。
+
+T11-031　一致　两种情况各有唯一被遇见者，外层否定再排除一个人两种情况都被遇见，正合中文。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D C : Type} (person met : D → Prop) (state : D → C → Prop) (jones : D), person jones → met jones → (∃ (x : D), person x ∧ met x) ∧ partOf (inCommon person state) (state jones) ∧ (∀ (content : C → Prop), partOf content (inCommon person state) ↔ ∀ (x : D), person x → partOf content (state x)) ∧ ∀ (knowsSome : (D → Prop) → Prop) (everHeard canCite : D → Prop), (∀ (x : D), canCite x → everHeard x) → (knowsSome fun (x : D) => person x ∧ ¬everHeard x) → ¬∀ (p : D → Prop), knowsSome p → ∃ (x : D), canCite x ∧ p x
+~~~
+
+现行回译　琼斯是人，遇到他就遇到了人。各次具体判断所共有的内容包含在知道遇到琼斯这件事里。若知道有些人自己从未也永不会听说，而自己举得出的都是听说过的，就不能把举得出某一位当作知道有这类人的必要条件。
+
+**[Read.Russell.orderLoss](systems/parallel/Russell.md#orderloss)**
+
+~~~text
+∀ {X Y : Type} (u : X → X → Y) (R : X → X → Prop) (s t : X), u s t = u t s → R s t → ¬ R t s → ¬ ∃ Q : Y → Prop, ∀ x y, R x y ↔ Q (u x y)
+~~~
+
+所读回译　只要有一对调换后所成整体相同、关系真假却不同，就不存在一个整体的性质在所有对象对上都给出这个关系。
+
+T04-013　一致　调换两项后整体不变，关系却一真一假。若只查整体的一个性质，两次必同判，故这样的性质不存在。
+
+T09-071　一致　交换顺序后整体未变，整体上的谓词只能给同一真值，因而无法还原这两个次序上一真一假的关系。
+
+现行回译　若两项换位后仍组成原来的整体，且甲大于乙、乙不大于甲，就找不到一种整体的性质，在每一对项上都恰好表示前者大于后者。
+
+**[Read.Russell.orders](systems/parallel/Russell.md#orders)**
+
+~~~text
+∀ {X : Type} (U : X → X → Prop) (r : X → Nat), (∀ p q, U p q → r q < r p) → ∀ x, ¬ Needs U x x
+~~~
+
+所读回译　每次定义依赖若严格降阶，经一步或更多有限步就不可能又依赖自身。
+
+T02-034　一致　Needs 从一步依赖起算且可有限接续，各步严格降阶，任何非空路径都不能回到自身。
+
+T12-064　一致　依赖链由直接依赖起步，再逐步延长。每条边都严格降阶，任何正长度的有限链都无法回到原来的等级。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ (first : Nat) (others apparent : List Nat), let args := first :: others; (∀ (n : Nat), n ∈ args ++ apparent → n < fnOrder args apparent) ∧ (fnOrder args apparent = highest args + 1 ↔ ∀ (n : Nat), n ∈ apparent → n ≤ highest args) ∧ (fnOrder args apparent = highest args + 1 ↔ ∃ (n : Nat), n ∈ args ∧ fnOrder args apparent = n + 1) ∧ fnOrder args apparent = fnOrder (args ++ apparent) []
+~~~
+
+现行回译　各变项的阶都低于函数的阶。函数取得单凭自变量就要求的最低阶，当且仅当没有表观变项高过最高阶的自变量。这也等价于有一个自变量的阶恰比函数低一级。把所有表观变项改列为自变量，函数本身的阶不变。
+
+**[Read.Russell.painters](systems/parallel/Russell.md#painters)**
+
+~~~text
+∀ {G : Type} (a b : G → Prop), (¬ atLeast a b ∧ ¬ atLeast b a) ↔ (∃ g, b g ∧ ¬ a g) ∧ (∃ g, a g ∧ ¬ b g)
+~~~
+
+所读回译　在共同愿望清单上，双方都不能涵盖另一方的成就，恰当双方各有一项对方未实现的愿望。
+
+T06-086　一致　双方互不涵盖等价于各自都能举出一项自己实现、对方未实现的愿望，两个方向的见证分别量化。
+
+T12-065　一致　甲未涵盖乙，便有乙实现而甲未实现的一项。对调双方再取一项，正好给出两个方向都不涵盖的充要条件。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {G : Type} (intended a b : G → Prop) (picture wealth : G), intended picture → intended wealth → a picture → ¬a wealth → b wealth → ¬b picture → ¬includes (achieved intended a) (achieved intended b) ∧ ¬includes (achieved intended b) (achieved intended a)
+~~~
+
+现行回译　只取本来就想实现的效果。前一位实现的愿望没有包含后一位的全部，因为少了致富。后一位也没有包含前一位的全部，因为少了画出好画。
+
+**[Read.Russell.pastAll](systems/parallel/Russell.md#pastall)**
+
+~~~text
+let now := fun x : Nat => x = 2 ∨ x = 3; let past := fun x => ∀ y, now y → x < y; let recalled := fun x : Nat => x = 0; (∀ x, recalled x → past x) ∧ (∃ x, past x ∧ ¬recalled x) ∧ ∃ x y, now x ∧ now y ∧ x < y ∧ ¬past x
+~~~
+
+所读回译　把二、三划入现在，只有零被记起。记起的都过去，一也过去却没被记起。二早于三，仍在现在。
+
+T05-066　一致　过去须早于二和三，恰有零、一两项。仅零被记起，二虽早于三仍因在现在而不算过去。
+
+T10-074　一致　过去须早于所有现在时刻，故只有零和一过去，其中仅零被记起。二虽比三早，却不早于它自己，故不算过去。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {T E : Type} (earlier : E → E → Prop) (present remembered : T → E → Prop), (∀ (x : E), ¬earlier x x) → (∀ (t : T) (x : E), remembered t x → past earlier (present t) x) → ∀ (s t : T) (a b c : E), earlier a b → present s a → present s b → present t b → present t c → remembered t a → ¬together present a c → ((∃ (y : E), present s y ∧ earlier a y) ∧ ¬past earlier (present s) a) ∧ (past earlier (present t) a ∧ ¬present t a) ∧ (present s b ∧ present t b ∧ present s ≠ present t) ∧ ¬∀ (x y z : E), together present x y → together present y z → together present x z
+~~~
+
+现行回译　头一段中 A 虽早于 B，仍未过去。按记起的已经过去这一条，第二段中 A 已在整段之前。两段共享 B 而不重合。「同属一个现在」也不传递。
+
+**[Read.Russell.recoveredUse](systems/parallel/Russell.md#recovereduse)**
+
+~~~text
+∀ {A : Type} (K W : A → Prop) (a : A), (∀ x, K x ↔ x = a) → (¬ theAuthor K W ↔ theAuthor K (fun x => ¬ W x))
+~~~
+
+所读回译　给定恰好一位符合描述者，整句的外否与这唯一的人不明智等价。
+
+T04-017　一致　唯一符合描述者固定为a，原句归结为a明智。整句取否因而等价于仍用该描述断言a不明智。
+
+T10-025　一致　描述恰由 a 满足，内外两种否定都归到 a 不明智。唯一性前提正排除了描述落空或多人符合的情形。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D : Type} (king wise refers : D → Prop), (¬theOne king wise ↔ (¬∃ (a : D), ∀ (y : D), king y ↔ y = a) ∨ theOne king fun (x : D) => ¬wise x) ∧ ∀ (a : D), (∀ (y : D), king y ↔ y = a) → (∀ (y : D), refers y ↔ y = a) → (theOne king wise ↔ ofReferent refers wise) ∧ (¬theOne king wise ↔ ofReferent refers fun (x : D) => ¬wise x)
+~~~
+
+现行回译　「恰有一王且他明智」不真，当且仅当没有恰好一王，或恰有一王而他不明智。若当时恰有一王，这次又恰好指到他，原句和对整句的否定就分别等价于说这位国王明智、不明智。
+
+**[Read.Russell.regain](systems/parallel/Russell.md#regain)**
+
+~~~text
+∀ {F A : Type} (v : F → A → Prop) (L : F → Prop), (∀ f, ∃ p, L p ∧ ∀ x, v p x ↔ v f x) ↔ (∀ C : F → Prop, (∀ p q, (∀ x, v p x ↔ v q x) → (C p ↔ C q)) → ∀ f, derived v L C f ↔ C f)
+~~~
+
+所读回译　每式有低阶同外延代表，恰好当每一个只看外延的条件改经代表判定都能恢复原值。反向把条件取成恒真即够。
+
+T02-046　一致　右侧只量化同外延时取值一致的条件。取恒真条件，代表判定能恢复真值恰要求每式都有低阶同外延代表。
+
+T08-075　一致　同外延保证条件能在低阶代表间转移。反向取恒真条件，derived 的存在项就直接给出所需代表。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {F D : Type} (holds : F → D → Prop) (low ctx : F → Prop), (∀ (f : F), low f → ctx f → derived holds low ctx f) ∧ (∀ (f : F), low f → (∀ (p : F), low p → (∀ (x : D), holds p x ↔ holds f x) → (ctx p ↔ ctx f)) → (derived holds low ctx f ↔ ctx f)) ∧ ∀ (f : F) (q : Prop), (∃ (p : F), low p ∧ ∀ (x : D), holds p x ↔ holds f x) → (∀ (p : F), low p → (∀ (x : D), holds p x ↔ holds f x) → (ctx p ↔ q)) → (derived holds low ctx f ↔ q)
+~~~
+
+现行回译　对于谓词性输入，原条件真就能推出衍生条件真。原条件若只依外延而定，二者等价。换阶后若有合格代表，且每个代表满足原条件都与换阶读出的命题 q 等价，衍生条件就与 q 等价。
+
+**[Read.Russell.regress](systems/parallel/Russell.md#regress)**
+
+~~~text
+∃ R : Nat → Nat → Prop, (∀ x y z, R x y → R y z → R x z) ∧ (∀ x, ¬ R x x) ∧ (∀ x, ∃ y, R y x) ∧ ¬ ∃ x, ∀ y, ¬ R y x
+~~~
+
+所读回译　有传递且无自环的先行关系，每一项都另有先行者，找不到一个完全没有先行者的起点。
+
+T03-011　一致　传递和无自环分别列明。每个 x 都有 y 先于它，因而不存在没有先行者的 x。
+
+T07-059　一致　传递性与无自环分别列出。每项 x 都有 y 在它之前，方向是 R y x，因而不存在无先行者的项。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D : Type} (cause : D → D → Prop) (seen : D → Prop) (god : D), (∀ (x : D), seen x → ∃ (y : D), cause y x) → ((∀ (x : D), ∃ (y : D), cause y x) → (∃ (y : D), cause y god) ∧ ¬∃ (x : D), uncaused cause x) ∧ (uncaused cause god → ¬seen god) ∧ ((¬∀ (x : D), ∃ (y : D), cause y x) ↔ ∃ (x : D), ¬seen x ∧ uncaused cause x)
+~~~
+
+现行回译　若一切都有原因，上帝也有原因，便没有无因的第一项。若只保留「所见之物都有原因」，上帝倘无因便在所见范围之外。此时否定「一切都有原因」，恰与承认所见范围外有无因者等价。
+
+**[Read.Russell.scale](systems/parallel/Russell.md#scale)**
+
+~~~text
+∀ p q : Nat, p < q → ∃ V : Bool → Bool → Nat, V true false < V true true ∧ V false true < V false false ∧ (∀ w, V w true + V w false = p + q)
+~~~
+
+所读回译　给定一低一高两档，总权重相同的两种分法可使两项目的各在一种分法中占先。
+
+T03-048　一致　两种分配都以 p+q 为总重，第一种中真项较重，第二种中假项较重，两个严格不等式方向对应。
+
+T12-010　一致　两种分法各自总额都等于 p+q。两项目在第一种分法中的大小次序到第二种恰好颠倒。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {G : Type} (picture wealth : G) (a b : G → Prop), a picture → ¬a wealth → b wealth → ¬b picture → let wants := fun (g : G) => g = picture ∨ g = wealth; (∀ (g : G), achieved wants a g ↔ g = picture) ∧ (∀ (g : G), achieved wants b g ↔ g = wealth) ∧ achieved wants a ≠ achieved wants b ∧ ∃ (f : { g : G // achieved wants a g } → { g : G // achieved wants b g }), (∀ (x y : { g : G // achieved wants a g }), f x = f y → x = y) ∧ ∀ (y : { g : G // achieved wants b g }), ∃ (x : { g : G // achieved wants a g }), f x = y
+~~~
+
+现行回译　只计这两个愿望，前者实现的恰是画好画，后者实现的恰是致富。各人实现的愿望不同，却能一项对一项地配尽。
+
+**[Read.Russell.scott](systems/parallel/Russell.md#scott)**
+
+~~~text
+openQuestion (fun s => theAuthor (wroteIn s) (fun a => true = a)) ∧ ¬ theAuthor (wroteIn true) (fun a => openQuestion (fun _ => true = a))
+~~~
+
+所读回译　把「《威弗利》的唯一作者」放在所问内容中，实际情形下斯科特是唯一作者，另一设想下他不是。若先固定实际的唯一作者，再问斯科特和这位作者是不是同一人，就得不到这一真一假的两个答案。
+
+T06-083　一致　作者随设想改变时同一判断在两处一真一假，先固定实际作者后，内层判断不随设想改变，因而不再开放。
+
+T07-022　一致　描述在问题内时，作者随情形而变，斯科特只在实际情形是唯一作者。先固定作者后，同一判断不再变值。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {D : Type} (wrote : D → Prop) (s : D), (holdsTopic wrote (authorship s) ↔ theOne wrote fun (x : D) => s = x) ∧ (holdsTopic wrote (authorship s) ↔ ∀ (y : D), wrote y ↔ y = s) ∧ authorship s ≠ Topic.same s s ∧ ∀ (asks : Topic D → Prop) (a : D), (∀ (y : D), wrote y ↔ y = a) → ((theOne wrote fun (x : D) => asks (Topic.same s x)) ↔ asks (Topic.same s a))
+~~~
+
+现行回译　展开式说有人写了此书，凡写了此书的人都是他，斯科特也是他。这恰好说斯科特是唯一作者。整个展开式有别于「斯科特就是斯科特」。若把描述放在所问内容以外，先认定唯一作者为甲，国王所问的就归到斯科特是否是甲。
+
+**[Read.Russell.shades](systems/parallel/Russell.md#shades)**
+
+~~~text
+∀ {A C : Type} (S : A → A → Prop) (x y z : A), S x y → S y z → ¬ S x z → ¬ ∃ f : A → C, ∀ a b, S a b ↔ f a = f b
+~~~
+
+所读回译　若第一块颜色和第二块不能分辨、第二块和第三块不能分辨，第一块和第三块却能分辨，就没有任何一套色号能做到两块颜色号码相同当且仅当它们不能分辨。
+
+T01-002　一致　前两对不可辨会迫使三个色号相等，与首尾可辨冲突，排除了任何这样的编码。
+
+T08-004　一致　不可分辨若等同于色号相等，前两次相等会使首尾色号相等，同首尾可分辨冲突。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A : Type} (S : A → A → Prop), (∀ (a : A), S a a) → ∀ (x y z : A), S x y → S y z → ¬S x z → (¬∀ (a b c : A), S a b → S b c → S a c) ∧ x ≠ z ∧ ¬(y = x ∧ y = z) ∧ (¬∀ (a b : A), S a b → a = b) ∧ ∀ (a b : A), a = b → ∀ (c : A), S a c ↔ S b c
+~~~
+
+现行回译　不可分辨在这里不传递。两端的色调有别，中间那一色不能同时与两端同一。因而不可分辨不能推出同一。若两色确实同一，拿任何第三色来比，同前者不可分辨就同后者不可分辨，反过来也一样。
+
+**[Read.Russell.stillTrue](systems/parallel/Russell.md#stilltrue)**
+
+~~~text
+∃ T K E : Bool → Prop, T true ∧ K false ∧ ¬ E true ∧ (∀ p, K p → T p) ∧ (T true ↔ ∀ p, K p → E p)
+~~~
+
+所读回译　两句话都真，第二句已知也有根据。第一句没有这样的根据，且它真当且仅当凡所知都有根据。
+
+T04-044　一致　第二句已知，由所知皆真得其真，再由首句真及末项等价式得其有根据。两句都真也已涵盖所知皆真。
+
+T07-002　一致　首句真，故凡所知都有根据，已知的次句也有根据。两句都真已保证所知皆真，首句无根据另有明文。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {P F : Type} (rel : P → F → Prop) (fact experienced : F → Prop), (∀ (f : F), experienced f → fact f) → let verifiable := correspondsTo rel experienced; let trueOf := correspondsTo rel fact; (∀ (p : P), verifiable p → trueOf p) ∧ ∀ (p : P), trueOf p ∧ ¬verifiable p ↔ (∃ (f : F), fact f ∧ rel p f) ∧ ∀ (f : F), fact f → rel p f → ¬experienced f
+~~~
+
+现行回译　命题可验证就真。一个命题真而不可验证，当且仅当确有与它相应的事实，而与它相应的事实中没有一项是经验。
+
+**[Read.Russell.stimulus](systems/parallel/Russell.md#stimulus)**
+
+~~~text
+∀ {D : Type} (S : D → D → Prop), (∀ a b c, S a b → S a c → b = c) → ∀ x x' y y', S x y → S x' y' → y ≠ y' → x ≠ x'
+~~~
+
+所读回译　若每一个左项至多对应一个右项，x 配到 y，x′ 配到 y′，而右边两项相异，那么左边两项也相异。
+
+T02-011　一致　同一左项所配右项必须相同，故两次配得不同的右项时，原来的左项也必有别。
+
+T08-048　一致　若两左项相同，给定的右项唯一性就强制 y 与 y′ 相同，与两右项相异冲突。
+
+现行回译　若每个刺激至多给出一种知觉，x 产生 y，x′ 产生 y′，而 y 与 y′ 不同，x 与 x′ 就一定不同。
+
+**[Read.Russell.threat](systems/parallel/Russell.md#threat)**
+
+~~~text
+∃ W U E : Nat → Prop, (∀ i, W i → U i) ∧ (∃ i, W i ∧ U i ∧ E i) ∧ ¬ (∀ i, W i → E i) ∧ ∃ i, ¬ W i ∧ ¬ E i
+~~~
+
+所读回译　可以这样安排场景。凡发生世界大战就动用核武器。其中有一场世界大战动用了核武器且出现最坏后果，另有世界大战没有出现最坏后果。还有场景既没有世界大战，也没有出现最坏后果。
+
+T06-049　一致　大战总伴随核武器使用，最坏后果在大战中有一例出现、一例未出现。另有既无大战也无最坏后果的场景。
+
+T10-024　一致　所有大战都使用核武器，但最坏后果在大战中有出现和未出现两例。最后另要求一例无大战也无最坏后果。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {E : Type} (worldWar hydrogenWar used extinction : E → Prop), (∀ (e : E), worldWar e → used e) → (∀ (e : E), hydrogenWar e → used e) → (∃ (e : E), hydrogenWar e ∧ extinction e) → ¬rulesOut hydrogenWar extinction ∧ (∃ (e : E), used e ∧ extinction e) ∧ (∀ (admissible : E → Prop), rulesOut admissible used → rulesOut admissible worldWar ∧ rulesOut admissible hydrogenWar) ∧ ∀ (admissible : E → Prop), (∃ (e : E), admissible e ∧ worldWar e) → ¬rulesOut admissible used
+~~~
+
+现行回译　动用氢弹的战争可能使人类灭绝，因而不能担保动用核武器没有这种后果。要确实排除使用核武器，既须排除动用氢弹的战争，又须依决议的判断排除世界大战。只要还容许世界大战，就不能保证不用核武器。
+
+**[Read.Russell.twoTimes](systems/parallel/Russell.md#twotimes)**
+
+~~~text
+∀ a u v w : Int, (law a u v w ↔ w = 2*v-u+a) ∧ (law a u v w ↔ u = 2*v-w+a) ∧ ∃ p q, law a p v q ∧ q ≠ w
+~~~
+
+所读回译　在所取规律中，知道相邻两次位置，可以向前或向后算出第三次。只给中间一次，即便固定加速度项，仍能找到不同于指定末项的解。
+
+T03-003　一致　固定加速度和相邻两项可分别解出首项或末项。只固定中项时，另有解的末项能避开任给的 w。
+
+T08-017　一致　规律分别解出末项和首项。只固定中项与加速度时，可另取首项使末项不同于指定的 w。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {H T X B M : Type} (config : H → T → X) (i j : T) (solve : X → X → T → X), (∀ (h : H) (t : T), config h t = solve (config h i) (config h j) t) → (determines config fun (t : T) => t = i ∨ t = j) ∧ ∀ (brain : X → B) (mind : B → M), (∀ (x y : X), brain x = brain y → x = y) → (∀ (x y : B), mind x = mind y → x = y) → ∀ (dates : T → Prop), determines config dates → ∀ (h k : H), (∀ (t : T), dates t → mind (brain (config h t)) = mind (brain (config k t))) → ∀ (t : T), (config h t, mind (brain (config h t))) = (config k t, mind (brain (config k t)))
+~~~
+
+现行回译　依同一规律，两时刻的位形相同，任一时刻的位形就相同。再取足以决定物质世界历程的一组时刻。若某人在两段历程中的心态在这些时刻分别相同，便可逐次认回相同的脑状态，再认回相同的物质状态。两段历程在任一时刻的物质状态与此人的心态便都相同。
+
+**[Read.Russell.unobserved](systems/parallel/Russell.md#unobserved)**
+
+~~~text
+∀ {X : Type} (O : X → Prop) (v : X → Bool), (∀ w, fits O v w → ∀ i, v i = w i) ↔ ∀ i, O i
+~~~
+
+所读回译　允许所有二值分配时，只凭已观察各处的值就能唯一确定整份分配，恰在处处都已观察时。
+
+T04-085　一致　候选分配只需在已观察处相合。若漏掉一处就能翻转该处二值，故所有相合分配逐点相同恰需观察全部位置。
+
+T10-003　一致　fits 只在观察点要求一致，结论把一致推广到全域。漏看一处就可单独翻转该处的布尔值。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {A V P : Type} (view : A → V) (perceives : P → V → Prop) (correlates : A → A → Prop), (∀ (x y : A), correlates x y → correlates y x) → (∀ (x y z : A), correlates x y → correlates y z → correlates x z) → ∀ (a b c : A) (p q : P), perceives p (view a) → perceives q (view b) → correlates a b → correlates a c → (∀ (r : P), ¬perceives r (view c)) → correlates a = correlates b ∧ seesAspect view perceives p (correlates a) ∧ seesAspect view perceives q (correlates a) ∧ correlates a c ∧ (¬∃ (r : P), perceives r (view c)) ∧ (fun (x : A) => correlates a x ∧ ∃ (r : P), perceives r (view x)) ≠ correlates a
+~~~
+
+现行回译　若相配关系可倒转且能接续，两位观察者各见相配的一面，从哪一面出发都得到同一系统。若另有相配的一面，而无人从那个位置看，这一面仍属于系统，只收实际见到的面貌就会漏掉它。
+
+**[Read.Russell.wholeReturn](systems/parallel/Russell.md#wholereturn)**
+
+~~~text
+∀ (T E : Type) (atTime : T → E → Prop) (earlier : T → T → Prop), (∃ R : (E → Prop) → (E → Prop) → Prop, (∀ I, ¬R I I) ∧ ∀ s t, earlier s t → R (atTime s) (atTime t)) ↔ ∀ s t, earlier s t → ∃ x, ¬(atTime s x ↔ atTime t x)
+~~~
+
+所读回译　可以只据两次的成员类给出一条无自环而保留每次在先的关系，当且仅当凡有先后的两次至少有一个成员不同。
+
+T02-007　一致　关系只以两次的成员类为参数。先后两次若成员完全一致便成自环，右侧逐对排除此情形。
+
+T11-099　一致　无自环关系若保留每次先后，先后的成员类必有差异。反取成员类不等为关系即可满足这两项要求。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {E : Type} (overlap before : E → E → Prop), (∀ (x : E), overlap x x) → (∀ (x y : E), overlap x y → overlap y x) → (∀ (x y : E), before x y → ¬overlap x y) → (∀ (x y z : E), before x y → before y z → before x z) → (∀ (x y : E), ¬overlap x y → before x y ∨ before y x) → (∀ (c b d : E), overlap c b → before c d → ∃ (e : E), earlyPart overlap before e b ∧ before e d) → (∀ (i j : E → Prop), (∀ (x : E), i x ↔ j x) → ¬∃ (r : (E → Prop) → (E → Prop) → Prop), (∀ (k : E → Prop), ¬r k k) ∧ r i j) ∧ orderedInstants overlap before ∧ ∀ (b : E), instant overlap (beginning overlap before b) ∧ beginning overlap before b b
+~~~
+
+现行回译　逐件相同的两组，无法由不许一组早于自身的关系区分先后。用事件的完全在先来比较瞬间，便没有瞬间早于自身，不同瞬间能比较，先后能够传递。每件事都在某一瞬间，取这件事的开始即可。
+
+**[Read.Russell.wording](systems/parallel/Russell.md#wording)**
+
+~~~text
+∃ v : Bool → Unit → Prop, ∃ C : Bool → Prop, (∀ a, v true a ↔ v false a) ∧ derived v (fun _ => True) C false ∧ ¬ C false
+~~~
+
+所读回译　有两种写法，对唯一对象是否适用，两者判断相同。两种写法都可充当代表。第二种有同外延的代表能通过检查，自己却通不过。
+
+T02-001　一致　两个布尔值都能作代表，对唯一对象同真同假。第二式自身不合 C，却有合 C 的同外延代表。
+
+T11-018　一致　两写法对唯一对象同判，代表资格对二者开放。第二式有合格代表，自己却不满足检查条件。
+
+以上评语仅对原题。参看[改订所据的原文](REVISIONS.md)。现行命题为
+
+~~~text
+∀ {F D : Type} (holds : F → D → Prop) (low strange : F → Prop) (claim named : F) (cook peary : D), cook ≠ peary → (∀ (x : D), holds named x ↔ x = cook ∨ x = peary) → (∀ (x : D), holds claim x ↔ holds named x) → exactlyTwo (holds claim) ∧ exactlyTwo (holds named) ∧ (derived holds low strange claim ↔ derived holds low strange named) ∧ (low claim → strange claim → ¬strange named → derived holds low strange named ∧ ¬strange named)
+~~~
+
+现行回译　若库克和皮里是两个人，且自称到过北极的白人恰是这两人，两种说法便都恰有两人满足。衍生的巧合判断对两式相同。若第一式可作代表，且直接说巧合时前真后假，第二式的衍生判断就真，直接判断却假。
 
 **[Read.Spinoza.boundedVariation](systems/parallel/Spinoza.md#boundedvariation)**
 

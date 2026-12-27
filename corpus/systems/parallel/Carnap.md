@@ -8,756 +8,756 @@
 
 ### dimensions
 
-[〈空间的三维性与因果性〉1924，印本第 129 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=25>) · [正文第 43 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L43) · [Lean 第 174 行](../arguments/Carnap.lean#L174)
+[〈空间的三维性与因果性〉第四部分，原刊页 128–129，转写本 PDF 第 35–36 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=25>) · [正文第 47 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L47) · [Lean 第 335 行](../arguments/Carnap.lean#L335)
 
 > mindestens gleich 4
 
-至少为四
+至少等于四
 
-原刊与转写本页图同为 p ≥ 3。p 是通过 E 的各自由类在 E 处的最大维数。给定齐次一阶的决定关系，据此重算总维数下界。
+取 g 上一点 E。g 是自由类，作者把它在 E 处的维数取作至少三。经过 E 的各自由类在该点的维数以 p 为最大，总维数 D 减 p 就是该点的决定度。
 
 ~~~lean
-∀ D p : Nat, 3 ≤ p → D = p + 1 → 4 ≤ D ∧ (D = 4 ↔ p = 3)
+∀ (free : Nat → Prop) (g p D k : Nat), free g → 3 ≤ g → LargestFree free p → D = p+k → (3 ≤ p ∧ k+3 ≤ D ∧ (k = 1 → 4 ≤ D ∧ (D = 4 ↔ p = 3)))
 ~~~
 
-**回译**　最大值 p 至少为三，决定度为一，因而总维数至少为四。恰为四还要求 p 恰为三。
+**回译**　由 g 这一项就得 p 至少为三。若决定度为 k，则 D 至少为 k＋3。选定齐次一阶的决定关系，D 就至少为四，恰为四当且仅当 p 为三。
 
-**范围**　以 p 至少为三和总维数比 p 大一为前提。从感觉到物理项的配属，以及保留邻近关系的区域是否足够大，仍须分别论证。
+**范围**　原刊和转写本页图都作 p ≥ 3。这里从 g 为自由类及其维数下界推起。配属能否传递限制、邻近关系在什么区域内保留，都要靠前文另作论证。
 
 ### moreSpace
 
-[同文第 129 页末至第 130 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=25>) · [正文第 43 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L43) · [Lean 第 177 行](../arguments/Carnap.lean#L177)
+[〈空间的三维性与因果性〉第四部分末，原刊页 129–130，转写本 PDF 第 36 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=25>) · [正文第 49 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L49) · [Lean 第 342 行](../arguments/Carnap.lean#L342)
 
 > nicht weniger als drei Dimensionen
 
-不少于三维
+不少于三个维度
 
-原文末段先说空间至少三维，又以空间不超过三维推出决定度至多为一。本例只检验前一个推断容许的取值。
+论文末段把时间取为一维。一方面从所选的物理因果性推出空间维数的下界，另一方面从给空间的上界推出决定度的上界。
 
 ~~~lean
-∃ s p : Nat, 3 ≤ p ∧ s + 1 = p + 1 ∧ 3 < s
+∀ (free : Nat → Prop) (g p space k : Nat), free g → 3 ≤ g → LargestFree free p → space+1 = p+k → (k = 1 → 3 ≤ space) ∧ (space ≤ 3 → k ≤ 1)
 ~~~
 
-**回译**　固定一个时间维，存在大于三的空间维数 s 和至少为三的最大自由类维数 p，满足 s＋1＝p＋1。
+**回译**　在同一自由类和最大维数条件下，总维数为 s＋1，s 是空间维数。若决定度为一，s 至少为三。若 s 至多为三，决定度至多为一。
 
-**范围**　取四个空间维、一个时间维，令 p 等于四。这里只给数字，尚未给出满足物理和感觉配属条件的实例。
+**范围**　第一句用一阶性，第二句用空间至多三维。保留一个时间维是原文另行说明的假定。
 
-## 恰好一半的交叠
+## 从相似圈到共同的质
 
 ### smallerSide
 
-[《世界的逻辑构造》德文转写本 §112 页 153，虚拟构造](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=44>) · [正文第 89 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L89) · [Lean 第 5 行](../arguments/Carnap.lean#L5)
+[《世界的逻辑构造》§112，德文页 153，构造式、释文与虚拟构造](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=44>) · [正文第 95 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L95) · [Lean 第 5 行](../arguments/Carnap.lean#L5)
 
-> mindestens die Hälfte des einen
+> einen beträchtlichen Teil (mindestens die Hälfte des einen)
 
-至少占其中一圈的一半
+共有相当一部分，至少占其中一圈的一半
 
-虚拟构造据交集占任一圈的比例决定是否分割。按定义检验其中一个圈能否作质类，要以这个候选类本身为分母。
-
-~~~lean
-∃ n a b : Nat, 0 < n ∧ n < b ∧ b < a ∧ 2*n > b ∧ ¬ (2*n ≥ a)
-~~~
-
-**回译**　有正的交集数，小于两圈各自的大小，超过小圈一半，又不到大圈一半。
-
-**范围**　八项和五项的两圈共三项。这里只比较两种算法用的分母，三既超过五的一半又不到八的一半，恰等于一半时怎样办不影响此例。
-
-**编者另设的条件检验**　在刻意避开恰好一半的试验中，把交集超过小圈一半改成超过大圈一半，仍保留它不到大圈一半的条件。
+虚拟构造把有相当部分重合的两圈分成交集和两块余部。定义中的第一条则先指定一个候选类 k，再看一个圈收进了 k 的几分之几。
 
 ~~~lean
-∃ n a b : Nat, 0 < n ∧ n < b ∧ b < a ∧ 2*n > a ∧ ¬ (2*n ≥ a)
+∀ (c a b : Nat), (0 < c ∧ c < a ∧ c < b) → (((2*c ≥ a ∨ 2*c ≥ b) ↔ 2*c ≥ min a b) ∧ (((2*c ≥ a ∨ 2*c ≥ b) ∧ (2*c ≥ a → c = a)) ↔ b ≤ 2*c ∧ 2*c < a) ∧ (((2*c > a → c = a) ∧ ¬ (2*c ≥ a → c = a)) ↔ 2*c = a))
 ~~~
 
-[反例与反证](../arguments/Carnap.lean#L393)　原例交集三项，小圈五项，大圈八项。若要求同时超过大圈一半又不到其一半，无论换哪组数都无法做到。
+**回译**　两圈各有 a、b 项，共 c 项。若共有项和两块余部都非空，达到分割比例就等于 c 至少有较小圈的一半。以 a 圈为候选，既要分割又符合释文第一条在 b 圈上的要求，恰在 c 达到 b 的一半而不到 a 的一半时。构造式允许而释文不允许的临界情形正是 c 等于 a 的一半。
+
+**范围**　只算这两个圈之间的关系。判断 k 是否为质类，还要逐圈核对第一条，另按第二条逐项排除类外的体验。
+
+**编者另设的条件检验**　把虚拟构造「至少占其中一圈的一半」在以较小圈计算时收紧为「超过一半」。
+
+~~~lean
+∀ (c a b : Nat), (0 < c ∧ c < a ∧ c < b) → (((2*c ≥ a ∨ 2*c ≥ b) ↔ 2*c > min a b) ∧ (((2*c ≥ a ∨ 2*c ≥ b) ∧ (2*c ≥ a → c = a)) ↔ b ≤ 2*c ∧ 2*c < a) ∧ (((2*c > a → c = a) ∧ ¬ (2*c ≥ a → c = a)) ↔ 2*c = a))
+~~~
+
+[反例与反证](../arguments/Carnap.lean#L896)　反查取两圈各两项，共一项。交集正好占各圈的一半，落在虚拟构造要求分割的范围内。改用严格大于，结果会漏掉这一对。
 
 ### outsideTest
 
-[《构造》§81 页 115，参 §112](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=6>) · [正文第 91 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L91) · [Lean 第 16 行](../arguments/Carnap.lean#L16)
+[《世界的逻辑构造》§81，德文页 115，参 §112 页 153](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1928-1%20pp.%20110-290.pdf#page=6>) · [正文第 97 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L97) · [Lean 第 16 行](../arguments/Carnap.lean#L16)
 
-> zu dem x aber nicht gehört
+> in dem k enthalten ist, zu dem x aber nicht gehört
 
-那个圈又不含类外的 x
+该圈包含 k，x 却不属于它
 
-§81 想用逐项排除保证选到尽可能大的类。先把这条要求写成取交，再看一个交集本身也能满足它。
+§81 想从重叠中取得尽可能大的类。第二条规定，凡不在 k 内的体验，都要找得到一圈收进整个 k，却不收这一项。
 
 ~~~lean
 ∀ {A : Type} (C : (A → Prop) → Prop) (K : A → Prop), (∀ u, ¬ K u → ∃ d, C d ∧ (∀ z, K z → d z) ∧ ¬ d u) ↔ ∀ u, K u ↔ Envelope C K u
 ~~~
 
-**回译**　逐个排除类外项，恰好要求 K 等于所有包住 K 的圈的交。
+**回译**　按这条规定，每个类外项都落在某一个包住 k 的圈以外。反过来，若包住 k 的圈的交就是 k，也能给每个类外项找到这样的圈。
 
-**范围**　用经典逻辑。若没有圈包住 K，空族的交是全域。给定类外项才能由此条件取得一个包围圈。第一条所用的比例还要另查。
+**范围**　用经典逻辑，交集相对于全部基本体验来取。若没有类外项，第二条本身不给出任何包围圈。极大性还须连同第一条和所给的体验结构来考察。
 
 ## 记录句、观察和检验的终点
 
 ### pendulum
 
-[〈论记录句〉摆的例子，P4，转写本第 10–11 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1932-7.pdf#page=11>) · [正文第 183 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L183) · [Lean 第 56 行](../arguments/Carnap.lean#L56)
+[〈论记录句〉，方法 B 下的摆例，转写本 PDF 第 10–11 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1932-7.pdf#page=11>) · [正文第 207 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L207) · [Lean 第 53 行](../arguments/Carnap.lean#L53)
 
 > 20 Tb = 63
 
-二十个周期共六十三秒
+观测所得二十个周期共六十三秒
 
-卡尔纳普把约数相差的百分之一秒同装置的观测精度相比，又让 P4 的钟表读数接受进一步检验。
+P₄ 记下五时三十七分四秒和五时三十八分七秒。两次读数之间摆动二十个周期。卡尔纳普把由此算出的数同按摆长和重力加速度所得的约数比较。
 
 ~~~lean
-∀ b e : Nat, 20*b = 6300 → b = 315 ∧ ((b ≤ 314 + e ∧ 314 ≤ b + e) ↔ 1 ≤ e)
+∀ (elapsed observed predicted : Nat), atClock 5 38 7 = atClock 5 37 4 + elapsed → 20*observed = 100*elapsed → predicted = 314 → elapsed = 63 ∧ observed = 315 ∧ observed = predicted + 1 ∧ 100*elapsed = 20*predicted + 20
 ~~~
 
-**回译**　以百分之一秒计时，记录给出 315。若容差含端点，相对于 314 的比较通过恰在容差至少为 1 时。
+**回译**　两次读数相隔六十三秒。每周期按百分之一秒计为 315，比文中算得的 314 多一个单位，二十个周期合计多五分之一秒。
 
-**范围**　转写本正文写重力加速度 980，式中写 981，按摆长 245.3 厘米均可近取 3.14 秒。证明从这个约数和另设的含端点容差起算。
+**范围**　所链转写本叙述中写 980，根式中写 981。两值配上摆长 245.3 厘米，均可约取 3.14 秒。证明沿用这个约数，原文看装置的观测精度来评价差额。
 
 ### conflict
 
-[〈真与经受检验〉1936，第 21 页，第二步](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-5.pdf#page=4>) · [正文第 189 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L189) · [Lean 第 182 行](../arguments/Carnap.lean#L182)
+[〈真与经受检验〉页 20–21，第二步](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-5.pdf#page=4>) · [正文第 217 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L217) · [Lean 第 350 行](../arguments/Carnap.lean#L350)
 
-> mindestens einer
+> entweder der neue Satz oder mindestens einer der früheren schon anerkannten Sätze
 
-至少一条
+新句或先前已接受的句子中的至少一句
 
-由观察提出一句话以后，查它能否同已经接受的句子共同成立。证明计算的是这第二步的后果。
+第一步由所见提出「书桌上有一把钥匙」。第二步拿已经接受的句子同它核对。卡尔纳普把这一步称为辅助性的、通常起调节作用的工作。
 
 ~~~lean
 ∀ {S W : Type} (V : S → W → Prop) (before after : S → Prop) (n : S), (¬ ∃ w, V n w ∧ ∀ s, before s → V s w) → (∃ w, ∀ s, after s → V s w) → ¬ after n ∨ ∃ s, before s ∧ ¬ after s
 ~~~
 
-**回译**　新句连同旧句全体没有共同成立情形，留下的句子却有，就必少了新句或至少一条旧句。
+**回译**　若新句与全部旧句没有共同成立的情形，而复查后保留的句子有，就必有新句未获保留，或至少一条旧句已被撤回。
 
-**范围**　要求复查后的句子有共同成立的情形，容许增添新句。保留哪一次观察，要靠查看观察和记录的条件决定。
+**范围**　按有无共同模型理解相容。即使复查时补入别的句子，推论也成立。应当撤回哪一句，作者留给方法论规则处理。
 
-## 铁棒热膨胀的两份推导
+## 物理定律在数学演算与物理演算中的位置
 
 ### closure
 
-[《语义学笔记》，1972 年刊本，V（5）至（8）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1972-1.pdf#page=5>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L203) · [Lean 第 202 行](../arguments/Carnap.lean#L202)
+[《语义学笔记》1972 年刊本，页 6–7，V (1)–(8)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1972-1.pdf#page=5>) · [正文第 237 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L237) · [Lean 第 376 行](../arguments/Carnap.lean#L376)
 
-> direct derivability
+> the closure of the union of Ki with the class of primitive sentences
 
-直接可导关系
+前提类与初始句类之并的闭包
 
-从初始句和前提出发，对直接可导关系封闭。这里把每次使用两条输入的规则写成有限推导树。
+《语义学笔记》先逐行规定有限推导，再用封闭类的交说明可导句的全体。一步推理可以引用前面若干行。取前提为空便得到证明。
 
 ~~~lean
-∀ {S : Type} (A B : S → Prop) (R : S → S → S → Prop) (q : S), Derivable A B R q ↔ ∀ K : S → Prop, (∀ x, A x → K x) → (∀ x, B x → K x) → (∀ x y z, R x y z → K x → K y → K z) → K q
+∀ {S : Type} (ax prem : S → Prop) (rule : List S → S → Prop) (q : S), Derivable ax prem rule q ↔ ∀ v : S → Prop, (∀ s, ax s → v s) → (∀ s, prem s → v s) → (∀ xs s, rule xs s → (∀ t, t ∈ xs → v t) → v s) → v q
 ~~~
 
-**回译**　能从初始句和前提出发按规则得到 q，恰好等于每个含初始句和前提、对一步规则封闭的类都收 q。前提为空就只从初始句出发。
+**回译**　q 是某个有限推导的末句，当且仅当每个含初始句、含前提且对直接推理封闭的类都含 q。正向逐行推。反向把各输入句的有限推导前后接起来，补上新的一行，所有可导句就成了一个封闭类。
 
-**范围**　反向取所有有推导树的句子作封闭类。所取的是句子组成的类，求交时用到每一个符合条件的类。
+**范围**　为使添行方便，推导倒序存放，表头为最新一行。每步所据的前行用有限表列出，条数随规则而变。
 
 ### switchLaw
 
-[《逻辑和数学的基础》1939，§§19、23，D1 与 D2](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=61>) · [正文第 203 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L203) · [Lean 第 217 行](../arguments/Carnap.lean#L217)
+[《逻辑和数学的基础》§19 页 188，§23 页 201–202](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=61>) · [正文第 239 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L239) · [Lean 第 429 行](../arguments/Carnap.lean#L429)
 
-> the axioms of the calculus
+> But here in D2 they belong to the axioms of the calculus
 
-演算的公理
+在 D₂，这些定律列入演算的公理
 
-D1 把物理定律同单称测量报告一起列为前提。D2 把定律列为公理，同样的观察报告便足以在这套演算中推出预测。
+D₁ 把热胀定律和铁的膨胀系数定律同观测报告一起列作前提。D₂ 采用物理演算，把两条定律列作公理，前提只余单称报告。
 
 ~~~lean
-∀ {S : Type} (A L E : S → Prop) (R : S → S → S → Prop) (p : S), Derivable A (fun s => E s ∨ L s) R p ↔ Derivable (fun s => A s ∨ L s) E R p
+∀ {S : Type} (math law data : S → Prop) (r : List S → S → Prop) (q : S), Derivable math (fun s => data s ∨ law s) r q ↔ Derivable (fun s => math s ∨ law s) data r q
 ~~~
 
-**回译**　固定数学初始句、物理定律、测量记录和规则，物理定律作前提或作初始句，能推出同样的句子。
+**回译**　保持数学初始句、定律、报告和直接推理规则不变。无论把定律放在前提中还是初始句中，求闭包时都从同一批句子起步，所以能推出同样的结论。
 
-**范围**　两次可用的句子合起来相同，规则也相同。D2 的公理中已包括需要用经验检验的物理定律。
+**范围**　只比较演算内的可导性。按通常解释应用这个物理演算，物理公理本身仍然要经受经验检验。
 
 ### rod
 
-[同书第 201–202 页 D2（1）至（14）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=62>) · [正文第 205 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L205) · [Lean 第 230 行](../arguments/Carnap.lean#L230)
+[《逻辑和数学的基础》§23 页 201–202，D₂ (1)–(14)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=62>) · [正文第 243 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L243) · [Lean 第 445 行](../arguments/Carnap.lean#L445)
 
-> 0.6 cm
+> the increase in the length of c from 10:00 to 10:10 A.M. is 0.6 cm
 
-零点六厘米
+c 从上午十时到十时十分增长零点六厘米
 
-转写本 D2 第 12 行回引自身，照式中所用的初长改取第 5 行。代入两次温度和膨胀系数复算预言的伸长。
+D₂ 的五条前提给出固体、铁、初温、末温和初长。由 A₂ 得膨胀系数，把它和测量结果代入 A₁ 给出的初末长度关系。
 
 ~~~lean
-∀ (S F : Prop) (a b l r k : Int), expansion S a b l r k → (S → F → k = 12) → S → F → a = 300 → b = 350 → l = 10000 → r-l = 6
+∀ {X : Type} (solid iron : X → Prop) (temp len : X → Nat → Int) (k : X → Int), expansion solid temp len k 0 600 → (∀ x, solid x → iron x → k x = 12) → ∀ (c : X), solid c → iron c → temp c 0 = 300 → temp c 600 = 350 → len c 0 = 10000 → k c = 12 ∧ len c 600 - len c 0 = 6
 ~~~
 
-**回译**　在这次测量上代入线性热胀律和铁的系数，初长一万毫米、温标从三百到三百五十，增长六毫米。
+**回译**　以毫米计，初长一万，时刻零到六百秒，绝对温度由三百升到三百五十。铁棒的膨胀系数是百万分之十二，六百秒时比原长多六毫米，即零点六厘米。
 
-**范围**　只实例化两时点。固态和铁是材料前提，系数以百万分之一为单位。检验预测还须另量末长。
+**范围**　只用 A₁ 对这两个时刻从初长推末长的实例。系数乘一百万后按整数计算。作者提出另量末长，以便检验这个预测。
 
 ### withoutFive
 
-[同书 D2（5）（9）（11）（12）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=61>) · [正文第 205 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L205) · [Lean 第 239 行](../arguments/Carnap.lean#L239)
+[《逻辑和数学的基础》§23 页 201，D₂ (5)(9)(11)(12)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1939-1.pdf#page=61>) · [正文第 243 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L243) · [Lean 第 455 行](../arguments/Carnap.lean#L455)
 
 > lg (c, 0) = 1,000
 
-初长为一千厘米
+时刻零，c 的长度是一千厘米
 
-第 9 行留下原长变量，第 11 行只给铁的系数。去掉第 5 行，另给相同材料、相同温差而初长不同的铁棒。
+所链转写本第十二行旁印 (9)(11)(12)。第九行仍保留初长为变项，第十一行给出系数。第十二行右边的一千厘米见第五行。
 
 ~~~lean
-∃ l r : Int, 0 < l ∧ expansion True 300 350 l r 12 ∧ r-l ≠ 6
+∀ {X : Type} (solid iron : X → Prop) (temp len : X → Nat → Int) (k : X → Int), expansion solid temp len k 0 600 → (∀ x, solid x → iron x → k x = 12) → ∀ (c : X), solid c → iron c → temp c 0 = 300 → temp c 600 = 350 → (len c 600 - len c 0 = 6 ↔ len c 0 = 10000)
 ~~~
 
-**回译**　初长可改为二万毫米，末长二万零十二毫米，同温差、同系数，满足该律而增量不同。
+**回译**　照第九、十一行保留固态、铁和两次温度读数，伸长六毫米恰好等于要求初长一万毫米。由初长求增量用上一条推导，反向从同一个热胀式解回初长。
 
-**范围**　这根铁棒只检验漏去初长的推导。自引见所链转写本，未据此推定初版的印字。
+**范围**　这里按文中的线性公式和例中数值作精确演算。第十二行所需的引文据式意补读为 (5)(9)(11)，未据转写本推定初刊的印字。
 
-## 昨天烧掉的火柴
+## 用还原句引入倾向概念
 
 ### burnt
 
-[〈可检验性与意义〉上，§7 页 440](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=22>) · [正文第 209 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L209) · [Lean 第 64 行](../arguments/Carnap.lean#L64)
+[〈可检验性与意义〉上，§7 页 440–441，§§8–9 页 442–445](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=22>) · [正文第 249 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L249) · [Lean 第 71 行](../arguments/Carnap.lean#L71)
 
-> a certain match
+> a certain match which I completely burnt yesterday
 
-一根火柴
+我昨天已烧尽的一根火柴
 
-昨天烧掉的火柴从未入水。按定义 D 它竟是可溶的。改成仅在实际试验时要求符合，留出两种赋值。
+一根木火柴昨天已烧完。用「凡浸水便溶解」定义可溶，就会把它列为可溶。R 把浸水移到双条件之外。§9 又从别的木块接回这根火柴。
 
 ~~~lean
-∀ {I : Type} (wet sol : I → Prop), (∀ i, ¬ wet i) → (∀ i, wet i → sol i) ∧ Trial wet sol True ∧ Trial wet sol False
+∀ {X T S : Type} (dip dissolves : X → T → Prop) (mat : X → S) (stick : X), (∀ t, ¬ dip stick t) → ((∀ t, dip stick t → dissolves stick t) ∧ (∀ d : Prop, Trial (dip stick) (dissolves stick) d) ∧ (∀ soluble, Trials dip dissolves mat soluble → (∃ y t, mat y = mat stick ∧ dip y t ∧ ¬ dissolves y t) → ¬ soluble (mat stick)) ∧ ((∃ p, Trials dip dissolves mat p) → ∀ x, (∀ y, mat y = mat x → ∀ t, ¬ dip y t) ↔ ∀ d : Prop, ∃ p, Trials dip dissolves mat p ∧ (p (mat x) ↔ d)))
 ~~~
 
-**回译**　从来没有入水，每次入水都溶解的条件句就成立。把可溶判真或判假都符合此物的带条件双向式。
+**回译**　火柴从未入水，定义 D 的右边便真，R 则容许可溶和不可溶两种解释。若同种材料的可溶性相同，且有同种木料入水而未溶，便能据 R 判火柴不可溶。只要这一套还原句和定律相容，一种材料仍容许两种解释，恰在它制成的物件从未有一件入过水时。
 
-**范围**　§8 定义 10(c) 要求试验条件在逻辑上和物理上可能。§9 由同种木材的试验作判断，还要借经验规律。
+**范围**　§8 定义 10(c) 要求入水这种试验本身在逻辑上和物理上可能。§9 另加的经验定律，在这里写成给每种材料规定一种可溶性，只在试验过的材料上受到试验结果约束。
 
 ### linked
 
-[〈可检验性与意义〉上，页 444–445，电流强度](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=26>) · [正文第 211 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L211) · [Lean 第 70 行](../arguments/Carnap.lean#L70)
+[〈可检验性与意义〉上，§9 页 444–445](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1936-10a.pdf#page=27>) · [正文第 257 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L257) · [Lean 第 102 行](../arguments/Carnap.lean#L102)
 
-> several bilateral reduction sentences
+> the quantity of silver separated in one minute
 
-几条双向还原句
+一分钟内析出的银量
 
-以不同方法测电流强度，磁针偏转与单位时间的析银量须彼此配合。同一判定对多条还原句都适用，就能约束已有观察词所说的结果。
+同一电流强度可由不同方法测得。各方法各有一条双向还原句。把磁针偏转和一分钟的析银量各自换算后，两条还原句就把这两项观察联系起来。
 
 ~~~lean
-∀ {I : Type} (on yes : I → Prop), (∃ d : Prop, Trial on yes d) ↔ ∀ i j, on i → on j → (yes i ↔ yes j)
+∀ {I V : Type}, Nonempty V → ∀ (run : I → Prop) (reading : I → V), ((∃ a, Gauges run reading a) ↔ ∀ i j, run i → run j → reading i = reading j) ∧ ((∃ i, run i) → ∀ a b, Gauges run reading a → Gauges run reading b → a = b)
 ~~~
 
-**回译**　给每种满足条件的试验找同一个二值判定，恰好需要这些试验的结果两两等值。
+**回译**　给定非空的量值范围。所有实际满足试验条件的方法都能用同一个电流值来解释，当且仅当这些方法换算出的读数两两相等。只要已有一项适用，这个值就至多有一个。
 
-**范围**　把原来的定量函数简化为同一对象在同一状态下是否达到同一档。没有一次符合试验条件时，结果两两相符也会空真。
+**范围**　按同一电流状态和准确换算来推。无一方法适用时，任何量值都符合这些条件句。换算关系要由具体的测量方法给出。
 
 ## 状态描述、内涵与意义公设
 
 ### jack
 
-[〈意义公设〉第 65 页例 (2)，第 67 页 P₁，第 69 页定义 (6)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1952-5.pdf#page=1>) · [正文第 225 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L225) · [Lean 第 82 行](../arguments/Carnap.lean#L82)
+[〈意义公设〉页 65–70，例 (1)–(4)、(5c)、P₁、P₂、(6)、(10) 后的例子及 (11)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1952-5.pdf#page=1>) · [正文第 281 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L281) · [Lean 第 120 行](../arguments/Carnap.lean#L120)
 
-> If Jack is a bachelor
+> If Jack is a bachelor, then he is not married
 
-如果杰克是单身汉
+如果杰克是单身汉，他就没有结婚
 
-杰克这一句能否同排中式一起算分析真，取决于是否把 B 与 M 的不相容写进语言的规定。
+菲多是黑的或不是黑的，杰克若是单身汉就没有结婚。卡尔纳普用开篇这两句说明，语义系统中怎样把描述词间的意义联系也计入分析真。
 
 ~~~lean
-∀ {A : Type} (x : A), (∀ B M : A → Prop, (∀ y, B y → ¬ M y) → B x → ¬ M x) ∧ ¬ (∀ B M : A → Prop, B x → ¬ M x)
+∀ {X : Type} (fido jack : X), (∀ black : X → Prop, black fido ∨ ¬ black fido) ∧ ¬ (∀ b m : X → Prop, b jack → ¬ m jack) ∧ (∀ b m : X → Prop, (∀ x, b x → ¬ m x) → b jack → ¬ m jack) ∧ (∀ raven black : X → Prop, (∀ x, raven x → black x) → (raven fido → black fido) ∧ (raven fido ∧ black fido ↔ raven fido)) ∧ (∀ warmer : X → X → Prop, (∀ x y z, warmer x y → warmer y z → warmer x z) → (∀ x, ¬ warmer x x) → ∀ x y, warmer x y → ¬ warmer y x)
 ~~~
 
-**回译**　遵守排斥公设的每个解释都排除杰克既 B 又 M，放开对解释的限制就做不到。
+**回译**　任取「黑」的外延，菲多那句排中式都成立。任取 B、M 则可把杰克同时列入两者。采用 P₁ 就有杰克若 B 便非 M。采用 P₂，R a 蕴涵 Bl a，二者的合取同 R a 等价。若「比……暖」可传递且反自反，则甲比乙暖就排除乙比甲暖。
 
-**范围**　P₁ 只排除同时单身且已婚。第 68 页以“乌鸦”是否蕴涵“黑”说明如何选定一条意义公设。
+**范围**　按 (5c) 让描述词的解释变动。P₂ 是否列入，取决于构造系统时拟给「乌鸦」怎样的用法。式 (11) 的两项关系公设也会限制可取的状态描述。
 
 ## 编词典时的例证和反应倾向
 
 ### horse
 
-[〈自然语言中的意义与同义〉1955，第 38 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=6>) · [正文第 229 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L229) · [Lean 第 244 行](../arguments/Carnap.lean#L244)
+[〈自然语言中的意义与同义〉页 38–39，词条 (1)–(4)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=6>) · [正文第 285 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L285) · [Lean 第 471 行](../arguments/Carnap.lean#L471)
 
-> horse or unicorn
+> no response by Karl, affirmative or negative, with respect to any actual thing can make a difference
 
-马或独角兽
+卡尔对任何实物作肯定或否定的回答，都不能区分两者
 
-两份词典把 Pferd 分别译作“马”和“马或独角兽”。把两种译法对实有对象的预期写出，确定何时单靠这些对象分不开译法。
+两位语言学家研究卡尔的德语。一部词典把 Pferd 译为「马」，另一部译为「马或独角兽」。后文又把 Einhorn 与 Kobold 的通常译名对换。
 
 ~~~lean
-∀ {D : Type} (A H U : D → Prop), (∀ x, A x → (H x ↔ H x ∨ U x)) ↔ ∀ x, A x → U x → H x
+∀ {D : Type} (actual horseP unicorn goblin : D → Prop), (∀ x, actual x → ¬ unicorn x) → (∀ x, actual x → ¬ goblin x) → (∀ x, actual x → ∀ yes no : Prop, (supportsEntry yes no (horseP x) ↔ supportsEntry yes no (horseP x ∨ unicorn x)) ∧ (supportsEntry yes no (unicorn x) ↔ supportsEntry yes no (goblin x)))
 ~~~
 
-**回译**　实有范围内两种译法同用，当且仅当实有事例中凡独角兽也都算马。
+**回译**　若实际没有独角兽和小妖精，对于每件实物，无论肯定还是否定，用「马」所得的应答依据同用「马或独角兽」一样。把「独角兽」与「小妖精」对调也不会改变任何这样的依据。
 
-**范围**　卡尔纳普给的充分条件是现实中没有独角兽。本式容许实际考查的独角兽也都算马。词典是否合乎卡尔的用法还需另查。
+**范围**　按第 38 页的说法，预期适用而答肯定，或预期不适用而答否定，都给词典释义添一例支持。这里比的是对实物的逐次应答。
 
 ### drawings
 
-[同文第 38 页，给卡尔看图](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=6>) · [正文第 231 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L231) · [Lean 第 250 行](../arguments/Carnap.lean#L250)
+[〈自然语言中的意义与同义〉页 38，(1)(2) 之后](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=6>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L287) · [Lean 第 479 行](../arguments/Carnap.lean#L479)
 
-> a picture
+> a picture representing a unicorn
 
-一幅图
+一幅画着独角兽的图
 
-语言学家给卡尔看图，请他把 Pferd 用到图中设想的动物上。两种译法在实物上无从辨别时，图中动物仍可使预期分开。
+给卡尔看图，或用他熟悉的德语描述一种像马、额头正中长一只角的动物。语言学家请他说明，愿不愿意把 Pferd 用在这一类东西上。
 
 ~~~lean
-∃ A H U : Bool → Prop, (∃ x, A x ∧ H x) ∧ (∀ x, A x → ¬ U x) ∧ (∀ x, A x → (H x ↔ H x ∨ U x)) ∧ ∃ y, ¬ A y ∧ (H y ∨ U y) ∧ ¬ H y
+∀ {D : Type} (actual horseP unicorn : D → Prop), (∀ x, actual x → ¬ unicorn x) → ∀ (pictured : D), unicorn pictured → ¬ horseP pictured → (¬ actual pictured ∧ ∀ yes no : Prop, (supportsEntry yes no (horseP pictured ∨ unicorn pictured) ↔ yes) ∧ (supportsEntry yes no (horseP pictured) ↔ no))
 ~~~
 
-**回译**　有真马而没有真实独角兽时，两读可在全部实物上一致，在一个非现实样例上分开。
+**回译**　以图中所设想的独角兽为例，按两项译义把它归在独角兽中而排除在马外。它不在上述实物范围里。肯定应答给「马或独角兽」添一例支持，否定应答给「马」添一例支持。
 
-**范围**　把设想的独角兽放在马的范围外。实际应答将支持哪一种译法，取决于卡尔怎样回答。
+**范围**　答复符合词典的预期，就为这条释义添了一例支持。卡尔实际怎样答，原文没有指定。不作明确应答的情形还涉及词义的模糊性。
 
 ### vague
 
-[同文第 42 页，关于模糊性的补充](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=10>) · [正文第 233 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L233) · [Lean 第 258 行](../arguments/Carnap.lean#L258)
+[〈自然语言中的意义与同义〉页 39、42，对内涵表述的补充](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-3.pdf#page=10>) · [正文第 291 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L291) · [Lean 第 490 行](../arguments/Carnap.lean#L490)
 
-> zone of vagueness
+> the property of having neither F1 nor F2
 
-未定地带
+既不具有 F₁ 也不具有 F₂ 的性质
 
-原文为同一说者在一定时间分别规定可引起肯定和否定的两种性质，二者之外还可能有未定地带。
+当代人和动物的现成例子容易辨认，考察人类祖先和各种可能的中间形态，Mensch 的适用就可能犹疑。卡尔纳普分别说明什么引出肯定，什么引出否定。
 
 ~~~lean
 ∀ {X : Type} (Y N : X → Prop), (∀ x, Y x → ¬ N x) → ((∀ x, N x ↔ ¬ Y x) ↔ ¬ ∃ x, ¬ Y x ∧ ¬ N x)
 ~~~
 
-**回译**　两种反应互斥时，否定区等于肯定区的补集，当且仅当不存在两种反应都没有的样例。
+**回译**　若两种反应倾向互斥，愿意否定的范围恰是不愿肯定的范围，当且仅当没有一种事例会同时落在两种倾向之外。
 
-**范围**　取经典逻辑，假定肯定和否定倾向互斥。原式限于表示可观察性质的物谓词。一次没有应答仍不足以证明缺少相应倾向。
+**范围**　取经典逻辑，另明列倾向互斥。原文限于一位说者在一定时间使用的、表示可观察性质的物谓词。一次未作答不能直接表明他没有相应的倾向。
 
 ### responses
 
-[〈论信念句〉页 129–130，(iii) 与 (iv)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-1.pdf#page=3>) · [正文第 237 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L237) · [Lean 第 89 行](../arguments/Carnap.lean#L89)
+[〈论信念句，答丘奇〉页 129–130，(iii)–(vi)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1955-1.pdf#page=3>) · [正文第 297 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L297) · [Lean 第 135 行](../arguments/Carnap.lean#L135)
 
 > one of his responses is non-indicative
 
 他有一次应答未能表明所信
 
-梅茨指出，即便 D 与 D′ 同义，也可能得到相反应答。据卡尔纳普转述，丘奇建议放弃把肯定应答当作信念的决定性证据。
+按梅茨的论证，(iii) 中后一个 D 换成同义的 D′ 便得 (iv)。两句也该同义，(iii) 却无可置疑，(iv) 则可能受到怀疑。丘奇提醒卡尔纳普重新考虑应答究竟能证明多少。
 
 ~~~lean
-∀ u v good₁ good₂ : Prop, (u ↔ v) → (good₁ → u) → (good₂ → ¬ v) → ¬ (good₁ ∧ good₂)
+∀ {X S : Type} (syn : S → S → Prop) (believes yes no indicates : X → S → Prop), (∀ s t, syn s t → ∀ x, believes x s ↔ believes x t) → (∀ x s, yes x s → indicates x s → believes x s) → (∀ x s, no x s → indicates x s → ¬ believes x s) → ∀ (d e : S), syn d e → (∀ x, believes x d → believes x e) ∧ (∀ x, yes x d → no x e → ¬ indicates x d ∨ ¬ indicates x e)
 ~~~
 
-**回译**　若两项所信同进退，第一次应答若可靠便信前者，第二次若可靠便不信后者，两次不能都可靠。
+**回译**　若按同义替换规则，凡相信 D 的也都相信 D′，这就给出 (iv)。若肯定答复足以判明相信 D，否定答复又足以判明不信 D′，会相互抵触。故这两次应答至少有一次不能这样表明所信。
 
-**范围**　两项所信同进退是前提。这里的可靠指足以断定相信或不信。原文还容许应答给相信某句的假设以不同程度的支持。
+**范围**　判明相信和不信是这里对两种应答足以表明所信的解释。卡尔纳普仍容许观察到的应答为信念假说提供一定程度的支持。
 
 ### allSamples
 
-[《构造》第二版序，署 1961 年 3 月，XXI–XXII 页](<https://assets.meiner.de/Medien-Dateien/9783787314645.pdf#page=18>) · [正文第 243 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L243) · [Lean 第 36 行](../arguments/Carnap.lean#L36)
+[《世界的逻辑构造》第二版序，署 1961 年 3 月，XXI–XXII 页](<https://assets.meiner.de/Medien-Dateien/9783787314645.pdf#page=18>) · [正文第 305 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L305) · [Lean 第 36 行](../arguments/Carnap.lean#L36)
 
-> mit Notwendigkeit
+> entweder auf Grund von logischen Regeln oder auf Grund von Naturgesetzen
 
-外延相等须有必然性
+根据逻辑规则或自然规律
 
-再版序要求替换所据的外延相等由逻辑规则或自然规律保证。把这两种根据容许的情形先规定下来。
+再版序回顾用 B 重构 A 的要求。两概念同外延要有逻辑规则或自然规律作根据。举视觉为例，卡尔纳普诉诸生物学和心理学规律，要求结果不随观察者偶然走过的路线而变。
 
 ~~~lean
-∀ {S X : Type} (allowed : S → Prop) (P Q : S → X → Prop), (∀ s, allowed s → ∀ x, P s x ↔ Q s x) ↔ ∀ sample : S → X → Prop, (∀ s x, sample s x → allowed s) → ((∃ s x, sample s x ∧ P s x) ↔ ∃ s x, sample s x ∧ Q s x)
+∀ {P H S : Type} (good : P → H → Prop) (vision : P → S) (dim : P → H → S → Nat), (∀ p h, good p h → ∀ s, dim p h s = 5 ↔ s = vision p) ↔ (∀ p h, good p h → dim p h (vision p) = 5) ∧ (∀ p h k, good p h → good p k → ∀ s t, dim p h s = 5 → dim p k t = 5 → s = t)
 ~~~
 
-**回译**　每种许可情形中逐物同外延，等价于每份只取许可情形的样本对有没有符合项给出相同结果。
+**回译**　让感官正常且无色盲的观察者走过世界，撇开特别不利的观察条件。每条路线上恰好只有视觉的质序是五维的，这等价于下面两项要求。每条路线上视觉的质序都是五维。任取两条路线，凭五维的质序认出的总是同一种感觉。
 
-**范围**　反向证明能单取一物在一种情形下作样本，连实际从未遇见的情形也包括在内。关于正常视觉的规律得另凭经验查明。
+**范围**　分解的是例中规律的内容。第二项允许取同一条路线两次，因而也排除视觉以外另有一种感觉的质序同为五维。五维这个生物学和心理学判断仍待经验支持。
 
-## 观察语言和理论词的相互规定
+## 理论词的经验意义和理论的观察内容
 
 ### addsEvidence
 
-[〈理论概念的方法论性质〉D1(c)–(e)，页 51](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1956-4.pdf#page=14>) · [正文第 257 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L257) · [Lean 第 95 行](../arguments/Carnap.lean#L95)
+[〈理论概念的方法论性质〉页 51，D1(c)–(e)，页 54–57，(1)–(6) 与 (i)–(iii)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1956-4.pdf#page=14>) · [正文第 323 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L323) · [Lean 第 161 行](../arguments/Carnap.lean#L161)
 
-> is not logically implied
+> SO is not logically implied by SK • T • C
 
-原先还不蕴涵
+只凭辅助句、理论公设和对应规则尚不能推出观察句
 
-把理论公设、对应规则及辅助假设合为背景，看加上关于 M 的假设后是否多出一个可推出的观察句。
+D1 在辅助句 Sₖ、理论公设 T、对应规则 C 的基础上添入只用 M 的假设 Sₘ，看能否新推出观察句 Sₒ。D2 再要求 Sₖ 只借用已经排在 M 前面的理论词。
 
 ~~~lean
-∀ {M : Type} (b s q : M → Prop), ((∃ m, b m ∧ s m) ∧ (∀ m, b m → s m → q m) ∧ ¬ (∀ m, b m → q m)) ↔ ((∀ m, b m → s m → q m) ∧ ∃ i j, (b i ∧ s i ∧ q i) ∧ (b j ∧ ¬ s j ∧ ¬ q j))
+∀ {W : Type} (bg m o : W → Prop), (Contributes bg m o ↔ (∀ w, bg w → m w → o w) ∧ ∃ u v, (bg u ∧ m u ∧ o u) ∧ (bg v ∧ ¬ m v ∧ ¬ o v)) ∧ (∀ a b : W → Prop, (∀ w, bg w ↔ a w ∧ b w) → Separate (fun w => m w ∧ b w) (fun w => a w → o w) → ¬ Contributes bg m o) ∧ (∀ m₁ m₂ m₂' : Int, ∀ s : Prop, m₂' = m₂+1 → (m₁ = 5 → s) → m₁ = m₂' → m₂ = 4 → s)
 ~~~
 
-**回译**　在背景加新假设推出观察句的条件下，合起来相容且背景不独自推出，等价于背景容许新假设和观察都真的情形，也容许两者都假的情形。
+**回译**　D1(c)–(e) 要求添入 Sₘ 后能推出 Sₒ，且背景有两个模型，分别使这两句同真和同假。若背景能分作 a 和 b，且 Sₘ 与 b 的合取只有在自身逻辑假或「若 a 则 Sₒ」逻辑真时才蕴涵该条件句，便不可能满足这三条。若准将 M₁＝M′₂ 写入 Sₖ，则依 A₂、C₁，由 M₂＝4 即可推出 Sₒ。
 
-**范围**　用经典逻辑把相容读作有模型。两模型只须同满足背景。D1(a)(b) 限定两个假设各能用什么词，D2 又限制辅助假设中各词进入的次序。
+**范围**　a 合写 Sₖ、T′₁、C，b 为 T′₂。Separate 是页 54 条件 (1) 在此处的一次应用，取决于词汇分属。末项按页 57 的三步推导，只证 D1(d)。
 
 ### project
 
-[〈观察语言和理论语言〉页 245，(2)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=10>) · [正文第 265 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L265) · [Lean 第 117 行](../arguments/Carnap.lean#L117)
+[〈观察语言和理论语言〉页 245，式 (2)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=10>) · [正文第 343 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L343) · [Lean 第 194 行](../arguments/Carnap.lean#L194)
 
-> Jeder Satz ohne T-Terme
+> Jeder Satz ohne T-Terme, der aus TC folgt, folgt auch aus R
 
-每个不含理论术语的句子
+不含理论词的句子，凡从 TC 推出的也都从 R 推出
 
-用适当类型的变项统一替换理论词并加存在量词。比较原理论和拉姆齐句所蕴涵的不含理论词的句子。
+把 TC 各处出现的每个理论词统一换成合适类型的变项，在整句前加存在量词。保留观察词的解释，便可比较两种写法各能推出什么。
 
 ~~~lean
 ∀ {B F : Type} (theory : B → F → Prop) (q : B → Prop), (∀ b f, theory b f → q b) ↔ ∀ b, Ramsey theory b → q b
 ~~~
 
-**回译**　仅依赖观察解释的结论在每个理论模型中成立，等价于它在每个能扩充成理论模型的观察解释中成立。
+**回译**　一句话的真假若只取决于观察解释，则从 TC 推出这句话，恰好等于从拉姆齐句 R 推出它。由 R 出发可取一组满足 TC 的解释。反向则用当前满足 TC 的整组解释来见证 R。
 
-**范围**　理论解释的类型须收尽允许的扩充。量化这些解释仍可用到数、类等数学对象，见卡尔纳普 1963 年答亨佩尔第 963 页。
+**范围**　理论解释的取值范围须收尽所许的扩充。量化这些解释仍可用到数、数的类等数学对象，参卡尔纳普答亨佩尔第 963 页。
 
-**编者另设的条件检验**　把观察解释可以扩充成某个理论模型，读成它的每个扩充都得是理论模型。
+**编者另设的条件检验**　把对理论词的存在量化改成全称量化，要求每一种理论解释都满足公设。
 
 ~~~lean
 ∀ {B F : Type} (theory : B → F → Prop) (q : B → Prop), (∀ b f, theory b f → q b) ↔ ∀ b, (∀ f, theory b f) → q b
 ~~~
 
-[反例与反证](../arguments/Carnap.lean#L399)　固定观察解释，两个扩充恰有一个满足理论。用恒假作观察结论，全称化后的右边空真，左边却有反例。
+[反例与反证](../arguments/Carnap.lean#L903)　只取 1956 年文第 56 页的 C₁。若 M₁ 在指定处为五，观察句就真。每种赋值都满足这条公设便可代入五，推出观察句。若只须有一种赋值满足，反查中另取 M₁ 为四，观察句就可以为假。
 
 ### rebuild
 
-[〈观察语言和理论语言〉页 246，(3a)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=11>) · [正文第 267 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L267) · [Lean 第 121 行](../arguments/Carnap.lean#L121)
+[〈观察语言和理论语言〉页 246，式 (3a)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=11>) · [正文第 345 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L345) · [Lean 第 198 行](../arguments/Carnap.lean#L198)
 
-> Die Konjunktion
+> Die Konjunktion R • AT ist L-äquivalent mit TC
 
-两句合取
+R 与 A_T 的合取同 TC 逻辑等价
 
-综合公设 R 说存在某种合适扩充。分析公设 A_T 要求一旦有合适扩充，当前理论词的解释就满足 TC。
+R 说至少有一组对象合乎 TC。卡尔纳普保留理论词，规定只要存在合乎要求的一组，这些词所指的整组对象就须合乎要求。这是分析公设 A_T。
 
 ~~~lean
 ∀ {B F : Type} (S : B → F → Prop) (b : B) (f : F), (Ramsey S b ∧ Bridge S b f) ↔ S b f
 ~~~
 
-**回译**　在同一份观察解释和理论解释下，R 与 A_T 合取恰与 TC 同真同假。
+**回译**　在每一份观察解释和理论解释下，R 与条件句 R → TC 合取，恰与 TC 同真同假。正向用条件句，反向由当前解释给出合格的一组。
 
-**范围**　考察每个给定的理论解释。符合 TC 的解释可以有多个，下一篇用 ε 说明代表怎样选取。
+**范围**　这里只看给定的解释是否满足 TC。解释可以多于一组，ε 算子一文再谈怎样取到其中一组。
 
 ### conservative
 
-[〈观察语言和理论语言〉页 246，(3b)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=11>) · [正文第 267 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L267) · [Lean 第 125 行](../arguments/Carnap.lean#L125)
+[〈观察语言和理论语言〉页 246，式 (3b) 及 D3](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1959-2.pdf#page=11>) · [正文第 347 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L347) · [Lean 第 202 行](../arguments/Carnap.lean#L202)
 
-> der aus AT folgt
+> Jeder Satz ohne T-Terme, der aus AT folgt, ist L-wahr
 
-单由分析公设 AT 推出
+不含理论词的句子，凡从 A_T 推出的都是逻辑真的
 
-单独取条件句 A_T 来查它能否推出新的纯观察句。证明对每种观察解释都找出一种能使 A_T 为真的理论解释。
+暂时搁下 R，只取 A_T。若观察解释已有满足 TC 的扩充，拿这组扩充就能满足 A_T。若没有，A_T 的前件为假。
 
 ~~~lean
 ∀ {B F : Type} [Nonempty F] (S : B → F → Prop) (q : B → Prop), (∀ b f, Bridge S b f → q b) ↔ ∀ b, q b
 ~~~
 
-**回译**　在理论解释类型非空时，每个满足桥接条件的解释都使纯观察句真，当且仅当所有观察解释都使它真。
+**回译**　候选解释的范围非空时，每种观察解释都能扩成满足 A_T 的解释。所以，只从 A_T 能推出的不含理论词的句子，恰是对所有观察解释都真的那些句子。
 
-**范围**　即使没有满足理论的扩充，候选解释仍须非空。这里单用 A_T。第 246 页 D3 定义整个语言中的分析真，还计入观察词的 A_B。
+**范围**　在所用解释范围内读逻辑蕴涵。第 246 页 D3 定义整个语言中的分析真，还要计入观察词的分析公设 A_B。
 
 ### crossed
 
-[同文式（15）至（16）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=6>) · [正文第 269 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L269) · [Lean 第 305 行](../arguments/Carnap.lean#L305)
+[同文页 161–162，(15)–(19)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=6>) · [正文第 349 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L349) · [Lean 第 544 行](../arguments/Carnap.lean#L544)
 
-> an n-tuple
+> by (15) t is an n-tuple
 
-一个 n 元组
+按式 (15)，t 是一个 n 元组
 
-定义（15）先选使整套公设成立的 n 元组，定义（16）再从这同一组取出各分量。用二元关系说明分头选取会丢掉什么。
+式 (15) 先选取整组 t。式 (16) 对每个 i 再取 ε，条件规定所取的 x 等于 t 的第 i 个分量。这里各项恰有唯一的取法。
 
 ~~~lean
-∃ C : Bool → Bool → Prop, (∃ y, C true y) ∧ (∃ x, C x false) ∧ ¬ C true false
+∀ {O : Type} {n : Nat} {V : Fin n → Type} (tc : O → (∀ i, V i) → Prop) (o : O) (eps : ((∀ i, V i) → Prop) → (∀ i, V i)), Selects eps → ∀ (get : ∀ i, (V i → Prop) → V i), (∀ i, Selects (get i)) → (components get (eps (tc o)) = eps (tc o) ∧ (Ramsey tc o ↔ tc o (components get (eps (tc o)))))
 ~~~
 
-**回译**　第一项取真能配成合格一对，第二项取假也能配成合格一对。但两项拼在一起不合格。
+**回译**　按式 (16) 定义各项，再把各项合回去，所得仍是式 (15) 选取的那一组。有满足 TC 的整组对象，当且仅当这些分项合在一起满足 TC。
 
-**范围**　假定有合格解。真假只作两个对象的名称，另设的配合条件是两坐标相同。
+**范围**　直接把整组解释写作一个按位置取值的函数。不同位置可用不同类型。重组等式用第一条公理和分量的唯一性，恢复 TC 还要有拉姆齐句。
 
 ### selected
 
-[〈希尔伯特 ε 算子在科学理论中的用法〉，式（15）（18）（19）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=7>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L271) · [Lean 第 272 行](../arguments/Carnap.lean#L272)
+[〈希尔伯特 ε 算子在科学理论中的用法〉页 161–162，(15)(18)(19)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=7>) · [正文第 351 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L351) · [Lean 第 504 行](../arguments/Carnap.lean#L504)
 
-> representative
+> we have derived AT, which is R ⊃ TC
 
-代表
+我们推出了 A_T，即若 R 则 TC
 
-用第一条 ε 公理和代表的定义推出 A_T。再取综合公设 R，原理论的各条公设便都能恢复。
+式 (15) 以 ε 代表定义 t。式 (18) 随即把第一公理用于整组理论项须满足的关系，得到式 (19) 的条件句 A_T。
 
 ~~~lean
 ∀ {O T : Type} (C : O → T → Prop) (e : (T → Prop) → T), Selects e → ∀ o, Ramsey C o ↔ C o (e (C o))
 ~~~
 
-**回译**　设选择规则在有合格项时必选合格项，且对外延相同的条件选同一项。对任一观察解释，有满足理论和对应规则的整组量，当且仅当按这条规则选出的代表满足整套条件。
+**回译**　给定观察解释，拉姆齐句说有整组对象满足 TC。这等价于按 ε 定义的那一组满足 TC。正向用第一公理，反向取该代表作见证。
 
-**范围**　Selects 列出两项公理，这一证明只要有合格项就必取到合格项。若无解，选出某个对象也不能使理论成立。
+**范围**　Selects 列了两项公理，这一步只用第一项。若没有满足条件的对象，代表本身也不能使 TC 成立。
 
 ### admissible
 
-[同文第 156 页，式（1）（2）](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=1>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L271) · [Lean 第 281 行](../arguments/Carnap.lean#L281)
+[同文页 156，公理 (1)(2)，参页 162–163](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=1>) · [正文第 353 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L353) · [Lean 第 515 行](../arguments/Carnap.lean#L515)
 
-> coextensive formulas
+> coextensive formulas have the same representative
 
-同外延的公式
+同外延的公式具有同一代表
 
-在两个对象上分别指定优先取哪一个。两种选择都满足 ε 的两项公理。
+第一公理要求有满足条件的项时取得其中一项，第二公理要求同外延的条件取得同一代表。为说明第 163 页例中公理所留下的自由，这里给出一族选择函数。
 
 ~~~lean
-∀ b : Bool, Selects (prefer b)
+∀ {T : Type} (a : T), Selects (pick a) ∧ ∀ p : T → Prop, p a → pick a p = a
 ~~~
 
-**回译**　给定优先对象，它满足条件就选它，否则选另一个。非空时必取到成员，同外延时总取同一个。
+**回译**　先任指域中一项 a。凡含 a 的外延就选 a。其余非空外延按经典选择各取一项，空外延返回 a。由此得到的函数满足两条公理，而且在所有含 a 的外延上都取 a。
 
-**范围**　两者都不合格时仍返回另一个。非空要求在这时不适用，同外延仍要选同一个。优先次序是本章演示所用的规定。
+**范围**　这个构造用来给出允许的解释。两条公理只要求空外延的代表一致，未指明是哪一个。
 
 ### room
 
-[同文第 163 页，多个候选](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=8>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L271) · [Lean 第 294 行](../arguments/Carnap.lean#L294)
+[同文页 163 首段，三个自然数的例子](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1961-5.pdf#page=8>) · [正文第 353 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L353) · [Lean 第 529 行](../arguments/Carnap.lean#L529)
 
-> which of the elements
+> must be either 1, or 2, or 3
 
-究竟哪一个
+必为一、二、三中的一个
 
-卡尔纳普用 1、2、3 中的选取说明，ε 的解释只规定到有合格项就要取得其一，同一集合的代表固定。
+原文用 εx(x＝1 或 x＝2 或 x＝3) 说明，给定一种解释，代表是确定的，公理却给不同的解释留出余地。
 
 ~~~lean
-∃ f g : (Bool → Prop) → Bool, Selects f ∧ Selects g ∧ f (fun _ => True) ≠ g (fun _ => True) ∧ ∀ b, f (fun x => x = b) = g (fun x => x = b)
+∀ (n : Nat), (∃ eps : (Nat → Prop) → Nat, Selects eps ∧ eps oneTwoThree = n) ↔ n = 1 ∨ n = 2 ∨ n = 3
 ~~~
 
-**回译**　两函数各在同一外延上选同一代表。它们在各单项集上一致，对两个全合格的情形却选得不同。
+**回译**　一个自然数能在某种满足两项公理的解释中成为该外延的代表，当且仅当它等于一、二、三中的一个。正向用第一公理，反向把待取的数放在上条构造中优先的位置。
 
-**范围**　这里用两个对象。分歧发生在不同的许可解释之间。给定一种解释，同一集合每次取到的代表都相同。
+**范围**　这里变动 ε 的解释。在同一解释中，即使用不同的公式指明这三个数，所取的代表也相同。
 
 ## 样本比例、确证度与归纳方法
 
 ### pull
 
-[《归纳方法的连续统》§8 十取二的例子，§9 式 (9–8)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1952-1.pdf#page=33>) · [正文第 281 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L281) · [Lean 第 141 行](../arguments/Carnap.lean#L141)
+[《归纳方法的连续统》§8，式 (8–1)，§9，式 (9–8)](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1952-1.pdf#page=33>) · [正文第 371 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L371) · [Lean 第 217 行](../arguments/Carnap.lean#L217)
 
-> a weighted mean
+> a weighted mean of the empirical factor
 
-加权平均
+以经验因素为一项的加权平均
 
-十项中有两项具备 M，M 占最细分类的一半。§9 采用 C11 后固定格数 K，样本改变时同一方法的 λ 保持不变。
+§8 的例子里，十项中有两项符合 M，而 M 占全部最细分类的一半。§9 给出式 (9–8)，样本比例 m/s 的权重为样本数 s，逻辑宽度所占的比例 w/K 的权重为 λ。
 
 ~~~lean
-∀ k : Nat, let r := binaryForecast 10 2 k; 0 < r.2 ∧ (5*r.1 > r.2 ↔ 0 < k) ∧ 2*r.1 < r.2
+∀ (K w s m a b n d : Nat), 0 < K → 0 < s → 0 < b → weighted K w s m a b = (n,d) → (0 < d ∧ (m*d < s*n ↔ m*K < s*w ∧ 0 < a) ∧ (s*n < m*d ↔ s*w < m*K ∧ 0 < a) ∧ (K*n < w*d ↔ m*K < s*w) ∧ (w*d < K*n ↔ s*w < m*K))
 ~~~
 
-**回译**　样本十取二，两个基本格中占一个的性质，预测值分母为正。值严格大于五分之一恰在权重大于零时，始终小于二分之一。
+**回译**　样本非空，取有限非负有理权重 λ＝a/b，式 (9–8) 所得 n/d 有正分母。若 m/s 与 w/K 不等，取正权重，结果严格居于两者之间。权重为零就回到样本比例。两项原已相等，结果也等于这个数。
 
-**范围**　分子分母交叉相乘，只查有限的自然数权重。书中还容许非负实数权重，另论无穷权重的端点。
+**范围**　把分子分母同时乘 Kb 再交叉相乘。m 和 w 依书中用法分别是样本中符合者的数目和所占格数。书中还讨论实数权重和无穷的端点。
 
 ### analogy
 
-[〈归纳逻辑中的多样性、类比与周期性〉§4](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1963-2.pdf#page=4>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L287) · [Lean 第 154 行](../arguments/Carnap.lean#L154)
+[〈归纳逻辑中的多样性、类比与周期性〉§§2–3 式 (1)–(4) 及表，§4](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1963-2.pdf#page=4>) · [正文第 381 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L381) · [Lean 第 271 行](../arguments/Carnap.lean#L271)
 
-> different degrees of similarity
+> one with Q4 is somewhat more similar, and one with Q2 still more
 
-相似的程度不同
+具有 Q₄ 的较为相似，具有 Q₂ 的相似得更多
 
-相对 Q₁，Q₂、Q₄、Q₈ 缺的特征逐项增加。按旧方法，见过其中任一类的一项，下次是 Q₁ 的预测值都相同。
+§3 在内格尔的金属例中固定先前资料，比较不同选样所得的确证度。§4 接着说明旧法遇到类比时的困难。Q₂、Q₄、Q₈ 和 Q₁ 共有的肯定特征逐次减少。
 
 ~~~lean
-∀ k : Nat, misses true true false < misses true false false ∧ misses true false false < misses false false false ∧ ∀ x y z, 0 < misses x y z → nextQ 1 (if misses x y z = 0 then 1 else 0) k = (k,8*(1+k))
+∀ (a b : Nat), 0 < b → ((∀ s t n d : Nat, 0 < d → (n * (factorial s * factorial t) = d * (factorial (s+1) * factorial (t+1)) ↔ n = d * ratio s t)) ∧ ratio 50 50 = 2601 ∧ ratio 100 0 = 101 ∧ ratio 100 0 < ratio 50 50 ∧ (∀ u r m, 0 < r → 0 < m → ratio (u+r+m) u < ratio (u+r) (u+m)) ∧ fewer q₈ q₄ ∧ fewer q₄ q₂ ∧ fewer q₂ q₁ ∧ 0 < 8*(b+a) ∧ ∀ q, (q = q₂ ∨ q = q₄ ∨ q = q₈) → predictQ₁ a b q = (a,8*(b+a)))
 ~~~
 
-**回译**　相对三个特征全有的目标，依次看只具前两项、只具第一项和一项都不具备的样本，所缺特征的数目严格增加。对每个自然数参数 k，若唯一的样本至少缺一项，原式给目标的预测一律记作分子 k、分母 8(1＋k)。
+**回译**　取两类的 s!/(s＋1)! 的乘积再取倒数，约去阶乘，得到 (4)。P₂、P₃ 将原有确证度分别乘 2601、101。两类样本量从 u＋r＋m、u 改为 u＋r、u＋m，r 和 m 为正时乘数增大。再按旧 λ 公式，只看一个样本，属 Q₂、Q₄ 或 Q₈ 时，预测下一项属 Q₁ 的值同为 a/[8(b＋a)]，其中 λ＝a/b。
 
-**范围**　这里只取一项样本，按所缺的特征数比较相似程度。卡尔纳普在 §§1–3 对样例多样性所作的辩护，另用相同的事前材料比较不同选样。
+**范围**　由 (1)、(3) 起算。采用有限总体，无先前导电试验，各种金属与两种检验结果组合成的四项各占一格，依 §3 所说金属总宽度四及 (4) 读。后一式是据 §4 的分类代入《连续统》重算，限于有限非负有理权重。卡尔纳普把旧公式精确适用的范围限在同一族谓词内。
 
 ### firmness
 
-[〈概率札记〉1963，B 节两组三分表，I 1 与 II 1](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1963-1.pdf#page=5>) · [正文第 291 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L291) · [Lean 第 166 行](../arguments/Carnap.lean#L166)
+[〈概率札记〉B 节，页 68–70，I 2b、II 1、II 2b–c](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1963-1.pdf#page=5>) · [正文第 391 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L391) · [Lean 第 321 行](../arguments/Carnap.lean#L321)
 
-> increase in firmness
+> the concept II 2b coincides with I 2b
 
-支持程度的增加
+II 2b 与 I 2b 相合
 
-按 §B 对旧书公式的回看，原来分类看支持是否提高，比较和计量却看已有证据下的支持程度。
+卡尔纳普暂以差值 D 表示新增的支持，指出只比较同一假设在两份新证据下的情形，I 2b 与 II 2b 恰好相合。
 
 ~~~lean
-∃ x y : Nat, x ≤ 20 ∧ y ≤ 7 ∧ y ≤ x ∧ x-y ≤ 13 ∧ Gained x 20 y 7 ∧ ¬ AboveHalf y 7 ∧ AboveHalf (7-y) 7 ∧ ¬ Gained (20-x) 20 (7-y) 7
+∀ (p x y p' : Int), (0 < x - p ↔ p < x) ∧ (x - p > y - p ↔ x > y) ∧ (x - p > y - p' ↔ x - y > p - p') ∧ (0 < p → (x*p > y*p ↔ x > y))
 ~~~
 
-**回译**　二十个等权情形中保留七个。一假设所占比例提高却不过半，其否定过半却没有提高。两种计数可在同一次筛选实现。
+**回译**　先前概率为 p，后来为 x，增量为正恰在 x 大于 p 时。比较 x 与 y，若同减 p，次序不变。若各减 p 和 p′，前者增加得更多恰在 x－y 大于 p－p′ 时。以相同的正数 p 为分母比较两项比值，次序也不变。
 
-**范围**　八和三是本章另配的数，一半是演示用的界值。原文暂以概率差量增加的幅度，此例只检验升降方向。
+**范围**　各概率按同一分母记整数分子。书中说，此项相合还取决于增量的量法。比较两个假设时，即便证据相同，先前概率也可能有别。
 
 ## 语义信息的内容与度量
 
 ### stronger
 
-[卡尔纳普、巴尔希勒尔《语义信息理论纲要》1952，§4](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=12>) · [正文第 297 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L297) · [Lean 第 312 行](../arguments/Carnap.lean#L312)
+[卡尔纳普、巴尔希勒尔《语义信息理论纲要》1952 年报告，页 10，T4-2d](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=12>) · [正文第 399 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L399) · [Lean 第 562 行](../arguments/Carnap.lean#L562)
 
-> content-elements
+> Cont(i) includes Cont(j) iff i L-implies j
 
-内容元
+i 的内容包含 j 的内容，当且仅当 i 逻辑蕴涵 j
 
-一份完整状态描述的否定构成一个内容元。查甲乙间的蕴涵怎样决定内容元集合的包含方向。
+一份完整状态描述的否定是一个内容元。每句所含的内容元，逐一对应于这句话所排除的状态。
 
 ~~~lean
 ∀ {W : Type} (p q : W → Prop), (∀ w, p w → q w) ↔ ∀ w, excludes q w → excludes p w
 ~~~
 
-**回译**　甲蕴涵乙，当且仅当乙所排除的状态甲也都排除。
+**回译**　i 蕴涵 j，当且仅当 j 所排除的每种状态也都被 i 排除。因此 i 的内容包含 j 的内容。
 
-**范围**　采用经典语义。给定状态空间和两句的真值条件，只需逐个状态对照是否排除。
+**范围**　按经典语义在给定语言的状态空间内逐项比较。状态的划分取决于语言中能作的区分。
 
 ### added
 
-[同报告第 11 页 D4-1](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=13>) · [正文第 297 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L297) · [Lean 第 316 行](../arguments/Carnap.lean#L316)
+[同报告页 11，D4-1，参页 16，T6-6](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=13>) · [正文第 401 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L401) · [Lean 第 567 行](../arguments/Carnap.lean#L567)
 
-> relative content of j with respect to i
+> Cont(j/i) =Df Cont(i . j) - Cont(i)
 
-j 相对于 i 的内容
+j 相对于 i 的内容，定义为合取的内容扣去 i 的内容
 
-用 D4-1 对内容元取差，找出已经接受 i 时再得知 j 所增加的内容。
+D4-1 从 i 与 j 的共同断言所排除的状态中，扣掉 i 单独已排除的。T6-6 把所增的内容量同实质条件句的内容量相联系。
 
 ~~~lean
-∀ {W : Type} (i j : W → Prop) (w : W), (excludes (fun x => i x ∧ j x) w ∧ ¬ excludes i w) ↔ i w ∧ ¬ j w
+∀ {W A : Type} (i j : W → Prop) (measure : (W → Prop) → A) (plus : A → A → A), (∀ p q : W → Prop, (∀ w, p w → ¬ q w) → measure (fun w => p w ∨ q w) = plus (measure p) (measure q)) → ((∀ w, (excludes (fun x => i x ∧ j x) w ∧ ¬ excludes i w) ↔ excludes (fun x => i x → j x) w) ∧ measure (excludes (fun x => i x ∧ j x)) = plus (measure (excludes i)) (measure (excludes (fun x => i x → j x))))
 ~~~
 
-**回译**　合起来才排除、原先没有排除的，恰是满足 i 却不满足 j 的那些状态。
+**回译**　新增的恰是条件句「若 i 则 j」排除的状态。它们与 i 原来排除的状态没有重合。若度量对不相交的内容可加，合取的量就等于 i 的量加上这句条件句的量。
 
-**范围**　这组状态也恰是实质条件句“若 i 则 j”排除的状态。引入数值尺度 cont 后相应的计量见 T6-6。
+**范围**　这里写成和式，免去另定减法。取报告的 cont 就得到相应的差式。§7 的 inf 另有自己的可加条件。
 
 ### differentClaims
 
-[同报告 §5，T5-1](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=14>) · [正文第 297 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L297) · [Lean 第 377 行](../arguments/Carnap.lean#L377)
+[同报告页 12，§5，R5-1、T5-1、T5-2](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1953-3.pdf#page=14>) · [正文第 403 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L403) · [Lean 第 876 行](../arguments/Carnap.lean#L876)
 
-> amount
+> If Cont(i) = Cont(j), then in(i) = in(j)
 
-量
+内容相同，则信息量相同
 
-T5-1 从内容相同推出度量相同。交换两个等权状态，检验相同的数能否反过来识别原有的内容。
+报告先提出计量要求 R5-1。i 所含的内容元若包括 j 的全部内容元，i 的量就不能较小。T5-1 和 T5-2 都可由此推出。
 
 ~~~lean
-∃ p q : Bool → Prop, (∀ w, p w ↔ q (!w)) ∧ (∃ w, excludes p w ∧ ¬ excludes q w) ∧ ∃ w, excludes q w ∧ ¬ excludes p w
+∀ {W S V : Type} (holds : S → W → Prop) (amount : S → V) (le : V → V → Prop), (∀ x y, le x y → le y x → x = y) → (∀ i j, (∀ w, excludes (holds j) w → excludes (holds i) w) → le (amount j) (amount i)) → ((∀ i j, (∀ w, excludes (holds i) w ↔ excludes (holds j) w) → amount i = amount j) ∧ (∀ i, (∀ w, ¬ holds i w) → ∀ j, le (amount j) (amount i)))
 ~~~
 
-**回译**　对调两种状态后两句相合，各有被自己排除而他句不排除的状态。
+**回译**　若两个句子排除的状态逐一相同，各自的信息量就都不小于对方，故二者等量。逻辑假的句子排除所有状态，它的量也就不小于任何一句的量。
 
-**范围**　证明给出对换和两侧各缺的一项。由此读成等量还用到两项等权，度量只计排去的权重。
+**范围**　只用 R5-1 和大小关系的反对称性。逻辑假取最大值这个结论以排除哪些状态来计量，和真消息的实际用途分属不同判断。
 
 ### tableFive
 
-[1952 年 MIT 第 247 号报告 §9 第 30–31 页，表五及所附补充勘误第 4 条（PDF 第 53 页）](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=34>) · [正文第 299 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L299) · [Lean 第 325 行](../arguments/Carnap.lean#L325)
+[1952 年 MIT 第 247 号报告 §9，页 30–31，表五及补充勘误第 4 条（PDF 第 53 页）](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=34>) · [正文第 407 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L407) · [Lean 第 599 行](../arguments/Carnap.lean#L599)
 
-> m/64
+> by the same amount, namely, by 1/64
 
-累计排除 m 个等权状态
+每次增加的量相同，即六十四分之一
 
-用表前公式核对累计量和增加量。所附补充勘误要求对调第二、三栏的数值。
+六十四个状态等权。把内容元按发送顺序列出，每项排除一个新的状态。表五以前 m 项的合取 Cₘ 记已经收到的整份消息。
 
 ~~~lean
-∀ m : Nat, 2 ≤ m ∧ m ≤ 64 → m - (m-1) = 1 ∧ m ≠ 1 ∧ 64 - m < 64 - (m-1)
+∀ (m : Nat), (1 ≤ m ∧ m ≤ 64) → (units 0 m 64 = m ∧ units (m-1) m 64 = 1 ∧ units m 64 64 = 64-m ∧ (units 0 m 64 = units (m-1) m 64 ↔ m = 1))
 ~~~
 
-**回译**　从第二步到第六十四步，以六十四为共同分母，新增分子一，累计分子 m 已不同于一，还剩的状态越来越少。
+**回译**　第一步到第六十四步，把状态按排除顺序逐项计数。第 m 步累计排除 m 个，本步排除一个，仍有 64－m 个。两项排除数只有在第一步相等。
 
-**范围**　每次排除一个此前未排除的状态。第一步两栏相同。表中列出开头、结尾各六步，证明也覆盖略去的各步。
+**范围**　两项排除数各除以六十四，得到 cont 的累计量和增加量。所附补充勘误第 4 条要求对调第二、三栏的数值。1964 年版同表两栏已与公式相合。
 
 ### lastUnit
 
-[1952 年第 247 号报告，表五与紧接的讨论](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=35>) · [正文第 301 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L301) · [Lean 第 328 行](../arguments/Carnap.lean#L328)
+[1952 年报告页 31，表五末行及紧接的讨论](<https://courses.cs.tau.ac.il/0368-4341/shared/Papers/CARNAP-HILLEL.pdf#page=35>) · [正文第 411 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L411) · [Lean 第 614 行](../arguments/Carnap.lean#L614)
 
-> 6 units
+> a state-description, a conjunction of 6 basic sentences, carries 6 units of information
 
-六个单位
+一份由六个基本句合取而成的状态描述带有六个单位的信息
 
-信息量 inf 取剩余份额倒数的以二为底的对数。从第 62 步再排一个还剩一种可能，再排最后一个就发生矛盾。
+inf 以二为底，取所剩份额的倒数的对数。表五末几行显示，越往后，每次再排去一种所增加的信息量越多。
 
 ~~~lean
-(64 : Nat) = 2^6 * (64-63) ∧ (64 : Nat) = 2^5 * (64-62) ∧ ¬ ∃ n : Nat, 64 = 2^n * (64 - 64)
+(∀ m, m+2 < 64 → 0 < units (m+2) 64 64 ∧ units m 64 64 * units (m+2) 64 64 + 1 = units (m+1) 64 64 * units (m+1) 64 64) ∧ units 60 64 64 = 4 ∧ units 61 64 64 = 3 ∧ 64 = 2^5 * units 62 64 64 ∧ 64 = 2^6 * units 63 64 64 ∧ units 64 64 64 = 0 ∧ ¬ ∃ n : Nat, 64 = 2^n * units 64 64 64
 ~~~
 
-**回译**　剩一项时比为二的六次方，剩两项时为二的五次方，剩零项时再没有自然数指数能以这个乘法等式表达该比。
+**回译**　连续两步后仍余 r 种时，(r＋1)² 比 (r＋2)r 多一，故第二步前后所余数目的比大于第一步的比。第六十到六十三步依次剩四种、三种、两种、一种。末两步所余份额的倒数恰为二的五次方、六次方。第六十四步剩零，乘二的任何自然数次幂也得不到六十四。
 
-**范围**　最后一栏把尺度延伸到无穷。这里只证任一自然数次幂乘零都得不到六十四，未处理极限。
+**范围**　证明比较两次缩小的比值。inf 增量的次序还用对数的单调性。两个整幂给出五和六个单位，表末的无穷大则没有用幂等式定义。
 
 ## 行动的效用与预测的精度
 
 ### conditionalAct
 
-[〈归纳逻辑的目的〉1962，式（1）注与式（15）注](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1962-1.pdf#page=9>) · [正文第 307 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L307) · [Lean 第 372 行](../arguments/Carnap.lean#L372)
+[〈归纳逻辑的目的〉式 (1)、(15) 附注，R3(b)，式 (18)，参 PDF 第 2、4、7、9、15–16 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1962-1.pdf#page=9>) · [正文第 435 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L435) · [Lean 第 824 行](../arguments/Carnap.lean#L824)
 
-> assumption of Am
+> the assumption of Am could possibly change the credence of Sn
 
-以实行该行动为假定
+假定实行 Aₘ 可能改变对于 Sₙ 的相信程度
 
-原文规定，若假定采取该行动会改变对状态的估计，就把行动也列入条件。本章配数说明行动排序可随之改变。
+按 R3(b)，以取得的观察为条件更新信度。式 (15) 用全部观察知识 K 下的信度给行动后果的效用加权。若假定实行 A 可能改变信度，就改用 K 与 A 的交。式 (18) 后回到押明早下雨的赌注。
 
 ~~~lean
-utilitySum 10 10 4 0 < utilitySum 10 10 5 0 ∧ utilitySum 9 1 4 0 > utilitySum 1 9 5 0
+∀ {W A S : Type} (states : List S) (utility : A → S → Int) (cred : S → (W → Prop) → Int) (knowledge : W → Prop) (act : A → W → Prop), (∀ p q r d f (e g : W → Prop), update p q d e → update q r f g → update p r f (fun w => e w ∧ g w)) ∧ (∀ a, actValue states utility cred (assumingAct knowledge act a) a - actValue states utility cred knowledge a = expectation (utility a) (fun s => cred s (assumingAct knowledge act a) - cred s knowledge) states) ∧ ((∀ a s, s ∈ states → cred s (assumingAct knowledge act a) = cred s knowledge) → ∀ a, (∀ b, actValue states utility cred (assumingAct knowledge act b) b ≤ actValue states utility cred (assumingAct knowledge act a) a) ↔ ∀ b, actValue states utility cred knowledge b ≤ actValue states utility cred knowledge a) ∧ (∀ u v : Nat, 0 < v → 0 < u+v ∧ (0 ≤ expectation (bet u v) forecastWeight [.rain,.dry] ↔ u ≤ 4*v) ∧ (u ≤ 4*v ↔ 5*u ≤ 4*(u+v)))
 ~~~
 
-**回译**　先一律按二十次十次有利，成功收益五优于四。再按各自十次中甲九次有利、乙一次有利，收益四的甲反而领先。
+**回译**　用两份观察逐次更新，等于用两者的交一次更新。再假定实行某行动，这项行动的期望效用便按各状态概率的变化乘相应效用的和而改变。各项信度不变时，最优行动也不变。明早下雨的信度取五分之四，双方各出 u、v，v 为正，则押下雨的净得期望非负恰在 u 不超过 4v 时，亦即 u 占总赌注的比例不超过五分之四。
 
-**范围**　每次比较的两个分母相同，第一次是二十，第二次是十。两组的频率有别只能直接用于这项条件估计。
+**范围**　更新时所据的证据须有正概率。状态有限、互斥、穷尽，各列一次。概率和效用分别用共同单位表示。赌注用净得失计效用，0.8 照式 (18) 取值。
 
 ### weather
 
-[〈概率与内容度量〉1966，表一，第 253 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=6>) · [正文第 311 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L311) · [Lean 第 335 行](../arguments/Carnap.lean#L335)
+[〈概率与内容度量〉页 253–254，表一及其后的几项比较](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=6>) · [正文第 447 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L447) · [Lean 第 653 行](../arguments/Carnap.lean#L653)
 
 > Values for Four Hypotheses
 
-四个假设的值
+四项假设的数值
 
-表一用四个预测说明，内容量由初始概率决定，当前概率还受气象材料影响。第二、四项可同时比较精度和当前概率。
+表一把四个区间依次记作 h₁ 到 h₄。长度 l 以华氏度计，按初始等权得到内容度量 100/l。换用当前材料以后，同宽的区间可以有不同概率。
 
 ~~~lean
-72-69 < 89-84 ∧ (5 : Nat) < 12 ∧ 71-70 = 87-86 ∧ (1 : Nat) < 4 ∧ (4 : Nat) < 5
+(width h₂ < width h₄ ∧ h₂.percent > h₄.percent) ∧ (width h₁ = width h₃ ∧ h₁.percent > h₃.percent) ∧ (width h₃ < width h₂ ∧ h₃.percent * width h₂ < h₂.percent * width h₃) ∧ (h₁.percent < h₄.percent ∧ h₄.percent * width h₁ < h₁.percent * width h₄)
 ~~~
 
-**回译**　第二个区间比第四个窄而当前概率更高。第一、第三同宽，第一概率较高，却略低于第四。
+**回译**　h₂ 比 h₄ 窄且概率较高。h₁ 与 h₃ 同宽，前者概率更高。按内容度量会在 h₂、h₃ 中取 h₃，按概率会在 h₁、h₄ 中取 h₄，这两次所取区间内的平均概率密度都较低。
 
-**范围**　区间宽度越小内容量越大。按表上所给的整数百分比验算，后面另以积分复核次序。
+**范围**　表中的概率是用中心附近的密度乘宽度得到的近似百分数。平均密度用区间概率除以宽度，以交叉乘积比较。
 
 ### rounding
 
-[同文，表一下对正态曲线的说明](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=6>) · [正文第 315 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L315) · [Lean 第 340 行](../arguments/Carnap.lean#L340)
+[〈概率与内容度量〉页 253，表一后的说明，参页 255 表二首行](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=6>) · [正文第 451 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L451) · [Lean 第 662 行](../arguments/Carnap.lean#L662)
 
-> standard deviation 10
+> a normal function with the mean 70 and the standard deviation 10
 
-标准差十
+均值为七十、标准差为十的正态函数
 
-按均值七十、标准差十的正态曲线给四项积分各留百万分之一宽的范围，看比较结果是否随取整而变。
+原文假定均值七十、标准差十。表一在中心附近近似，表二则从给定概率查连续宽度，再取邻近的整度宽度。
 
 ~~~lean
-∀ u a b c d : Nat, 0 < u → 39827*u ≤ a ∧ a ≤ 39828*u → 119087*u ≤ b ∧ b ≤ 119088*u → 10233*u ≤ c ∧ c ≤ 10234*u → 52040*u ≤ d ∧ d ≤ 52041*u → c < a ∧ a < d ∧ d < b ∧ 5*b > 3*d
+∀ (u a b c d e : Nat), 0 < u → (39827*u ≤ a ∧ a ≤ 39828*u) → (119087*u ≤ b ∧ b ≤ 119088*u) → (10233*u ≤ c ∧ c ≤ 10234*u) → (52040*u ≤ d ∧ d ≤ 52041*u) → (483783*u ≤ e ∧ e ≤ 483784*u) → c < a ∧ a < d ∧ d < b ∧ 3*c < b ∧ d < 5*a ∧ 3*d < 5*b ∧ 2*e < 1000000*u
 ~~~
 
-**回译**　在共同单位下把四项质量分别夹在指定的两个整数倍之间，则第三小于第一、第一小于第四、第四小于第二，第二的每度平均也超过第四。
+**回译**　令 a 到 d 依次对应表一四项，e 对应表二的 64–77。取共同分母为一百万乘 u 的有理近似。在列出的范围内恒有 c＜a＜d＜b，第三项的每度平均低于第二项，第四项的每度平均低于第一、第二项，表二第一行所取整度区间的概率低于一半。
 
-**范围**　上下界由 tools/carnap_tables.py 校验。证明只使用给定范围，按共同正比例单位比较整数倍。曲线在两端没有截断。
+**范围**　上下界来自 tools/carnap_tables.py 对未截断正态曲线的积分。这里由给定的有理范围推大小关系，未在 Lean 内演算积分。
 
 ### pairOfChoices
 
-[同文，表二之后](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=8>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L317) · [Lean 第 356 行](../arguments/Carnap.lean#L356)
+[同文页 254–255，同宽区间的选择、表二之后的说明](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=8>) · [正文第 457 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L457) · [Lean 第 701 行](../arguments/Carnap.lean#L701)
 
-> two optimum intervals
+> both interval hypotheses have the same content measure
 
-两个最优区间
+两个区间假设的内容度量相同
 
-表二后举 69–72 与 68–71 为例。对任一奇数长度，都可以把多出的一度放在七十度左边或右边。
+表二后以 69–72 和 68–71 比较。它们宽度相同，中点分居七十度两侧，各差半度。卡尔纳普用曲线的对称性说明两者有相同的当前概率。
 
 ~~~lean
-∀ k : Nat, (70+(k:Int)+1)-(70-k) = (70+k)-(70-k-1) ∧ (70-k-1 : Int) < 70-k ∧ (70+k : Int) < 70+k+1
+∀ {V : Type} (t : Temperature V) (w : Nat), 0 < w → ((∀ l, best t (w:Int) l ↔ l = (window w).1 ∨ (w%2 = 1 ∧ l = (window w).1-1)) ∧ (w%2 = 1 → t.mass (window w).1 (window w).2 = t.mass ((window w).1-1) ((window w).2-1)))
 ~~~
 
-**回译**　右边多一度与左边多一度，宽度相同，两端却都错开了，彼此都未包住对方。
+**回译**　固定正整数宽度。端点取整度数，能取得最大概率的，恰是表二约定取的区间，另在宽度为奇数时还可以把两端都减一度。后一种情形下两区间概率相等。
 
-**范围**　同宽给出同样的初始概率。要推出当前概率相等，另用曲线关于七十度对称。这里只算端点，未限制量程。
+**范围**　沿整条曲线计算，取概率可加、关于七十度对称、单位区间离中心越近概率越高等条件。证明使用同宽时的择取规则 (7b)。限定量程后，所说的取法还须落在量程内。
 
 ### nested
 
-[同文，表二及下文的择一约定，第 255 页](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=8>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L317) · [Lean 第 349 行](../arguments/Carnap.lean#L349)
+[〈概率与内容度量〉页 255–256，表二及其后的约定](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=8>) · [正文第 459 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L459) · [Lean 第 673 行](../arguments/Carnap.lean#L673)
 
-> arbitrary convention
+> we make the arbitrary convention
 
-任取的一条约定
+我们任取这样一条约定
 
-卡尔纳普把比较限在尽量居中的区间，奇数长度时约定右边多一度。于是较窄的预测蕴涵较宽的预测。
+对奇数宽度，卡尔纳普约定把多出的一度放在七十度右边。这样，每个宽度只取一个区间。下一页据区间包含说明预测的蕴涵关系。
 
 ~~~lean
-∀ a b : Nat, a ≤ b → (window b).1 ≤ (window a).1 ∧ (window a).2 ≤ (window b).2 ∧ (window a).2 - (window a).1 = (a : Int)
+∀ (u v : Nat), u ≤ v → ((window u).2 - (window u).1 = (u : Int) ∧ (window v).1 ≤ (window u).1 ∧ (window u).2 ≤ (window v).2 ∧ ((0 ≤ (window v).1 ∧ (window v).2 ≤ 100) ↔ v ≤ 60))
 ~~~
 
-**回译**　按书中围绕七十度的择一规则，较窄区间落在较宽区间之内，端点差等于给定宽度。
+**回译**　若 u 不大于 v，由约定算出的第一个区间端点差为 u，左端不低于第二个，右端不越过第二个。第二个区间两端都在零到一百度内，恰在 v 不超过六十度时。
 
-**范围**　只检验端点算术。靠近中心最优还要用到对称单峰的分布，规定量程以外的端点在计算中仍允许出现。
+**范围**　六十度的界限是由原先的总量程和择一公式合算出来的。表列的最大宽度是五十二度。端点包含给出蕴涵，概率随宽度改变还要用分布。
 
 ### fireCover
 
-[〈概率与内容度量〉§5，房屋与火险](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=11>) · [正文第 321 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L321) · [Lean 第 360 行](../arguments/Carnap.lean#L360)
+[〈概率与内容度量〉页 258，§5，火险例及 R4、R5](<https://www.phil.cmu.edu/projects/carnap/editorial/latex_pdf/1966-2.pdf#page=11>) · [正文第 463 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Carnap.md?plain=1#L463) · [Lean 第 787 行](../arguments/Carnap.lean#L787)
 
-> fire insurance
+> the decision not to take out fire insurance
 
-火灾保险
+不投保火险的决定
 
-卡尔纳普用房屋失火说明行动选择要计入损益。本章另设两份保费相差一个单位的全额保险，固定风险和损失。
+卡尔纳普说，撇开效用考虑，接受来年房屋安然无恙的假设似乎更自然。若据此决定不投保，便漏掉了火灾损失在决定中应有的分量。
 
 ~~~lean
-∀ N p : Nat, 2 < N → ∃ L : Nat, N - 1 > 1 ∧ N*p < 1*L ∧ 1*L < N*(p+1)
+∀ (w v : Nat) (a b c d : Int), (w:Int)*a + (v:Int)*b > (w:Int)*c + (v:Int)*d ↔ (w:Int)*(a-c) > (v:Int)*(d-b)
 ~~~
 
-**回译**　N 大于二，N 个等权情形中只有一个着火，无火比着火更可能。任给非负整数保费 p，都可取一个非负整数损失额，使平均损失严格落在 p 与 p 加一之间。
+**回译**　火灾、未失火的概率权重为 w、v，投保时两项效用为 a、b，不投保时为 c、d。投保的期望效用较高，当且仅当火灾时投保所增的效用乘 w，大于未失火时投保所减的效用乘 v。
 
-**范围**　取损失额 Np 加一，只按金钱期望计，假设保险全赔。当事人对大笔损失的评价还可另用效用表示。
+**范围**　两行动共用火险概率，权重按同一正分母取分子，效用用同一单位计算。这里据同页的期望原则列式，原文没有给出个人损失、保费或赔偿额。

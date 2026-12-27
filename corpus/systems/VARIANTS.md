@@ -68,7 +68,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V4
 
-`SystemTransitions.Desire.renewedKind`　[黑格尔正文第 49 行](Hegel.md#L49) · [Lean 声明与证明](../systems/Transitions.lean#L72)
+`SystemTransitions.Desire.renewedKind`　[黑格尔正文第 81 行](Hegel.md#L81) · [Lean 声明与证明](../systems/Transitions.lean#L72)
 
 若有一个在场的对象被消去，每个被消去者都有同类对象随后在场，且被消去者自身都不再在场，则存在原先在场而被消去的 x 和后来在场的 y，二者同类且相异。
 
@@ -88,7 +88,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V5
 
-`SystemTransitions.Desire.renewalWithoutSurvival`　[黑格尔正文第 49 行](Hegel.md#L49) · [Lean 声明与证明](../systems/Transitions.lean#L81)
+`SystemTransitions.Desire.renewalWithoutSurvival`　[黑格尔正文第 81 行](Hegel.md#L81) · [Lean 声明与证明](../systems/Transitions.lean#L81)
 
 在两个对象、一个种类的安排中，可有在场对象被消去，每个被消去者都有同类后来在场，自己则后来不在场，而且没有任何原先在场者后来还在场。
 
@@ -108,7 +108,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V6
 
-`SystemTransitions.Desire.missingActs`　[黑格尔正文第 61 行](Hegel.md#L61) · [Lean 声明与证明](../systems/Transitions.lean#L99)
+`SystemTransitions.Desire.missingActs`　[黑格尔正文第 93 行](Hegel.md#L93) · [Lean 声明与证明](../systems/Transitions.lean#L99)
 
 设主人对仆人、仆人对自己都作了所说的行动，主人对自己、仆人对主人却都没有做。则两项回应要求合在一起不成立，分开来看也各不成立。
 
@@ -128,7 +128,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V7
 
-`SystemTransitions.Desire.requiredActs`　[黑格尔正文第 61 行](Hegel.md#L61) · [Lean 声明与证明](../systems/Transitions.lean#L106)
+`SystemTransitions.Desire.requiredActs`　[黑格尔正文第 93 行](Hegel.md#L93) · [Lean 声明与证明](../systems/Transitions.lean#L106)
 
 若主人对仆人、仆人对自己已经作了这种行动，两项回应要求同时满足，恰当主人也向自己、仆人也向主人作了这种行动。
 
@@ -148,7 +148,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V8
 
-`SystemTransitions.Tools.selection`　[黑格尔正文第 275 行](Hegel.md#L275) · [Lean 声明与证明](../systems/Transitions.lean#L122)
+`SystemTransitions.Tools.selection`　[黑格尔正文第 307 行](Hegel.md#L307) · [Lean 声明与证明](../systems/Transitions.lean#L122)
 
 给定备选关系、使用关系、起点和目标。每个起点都能选到一个可用且凡使用都达到目标的备选项，当且仅当备选关系中有一个子关系与某一工具条件一起满足手段的各项要求。
 
@@ -168,7 +168,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V9
 
-`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 275 行](Hegel.md#L275) · [Lean 声明与证明](../systems/Transitions.lean#L138)
+`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 307 行](Hegel.md#L307) · [Lean 声明与证明](../systems/Transitions.lean#L138)
 
 在两项的域中，可让每个起点都有合用的备选项，且每项都至少有一种使用结果，却找不到一个工具条件，能以整个备选关系作为准备关系而满足手段的全部要求。
 
@@ -248,7 +248,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V13
 
-`SystemConstruction.numberAtOneClass`　[罗素正文第 303 行](Russell.md#L303) · [Lean 声明与证明](../systems/Construction.lean#L25)
+`SystemConstruction.numberAtOneClass`　[罗素正文第 307 行](Russell.md#L307) · [Lean 声明与证明](../systems/Construction.lean#L25)
 
 给定表示关系 sat 和类 G。对每个 F，「有表示 G 的 d 且 d 所表的类同 F 等势」与「G 和 F 的数外延相等」等价，这项全称判断当且仅当 G 有表示者才成立。
 
@@ -268,7 +268,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V14
 
-`SystemConstruction.allClassComparisons`　[罗素正文第 303 行](Russell.md#L303) · [Lean 声明与证明](../systems/Construction.lean#L45)
+`SystemConstruction.allClassComparisons`　[罗素正文第 307 行](Russell.md#L307) · [Lean 声明与证明](../systems/Construction.lean#L45)
 
 给定表示关系 sat。任意 G、F 都满足「有表示 G 的 d 且所表的类同 F 等势，当且仅当 G、F 的数外延相同」，这恰好要求每个类都有表示者。
 
@@ -328,7 +328,7 @@ And (@Exists (Nat → Nat → Nat) fun (op : Nat → Nat → Nat) => And (@Eq Na
 
 ## V17
 
-`SystemConstruction.bodyRole`　[卡尔纳普正文第 131 行](Carnap.md#L131) · [Lean 声明与证明](../systems/Construction.lean#L104)
+`SystemConstruction.bodyRole`　[卡尔纳普正文第 149 行](Carnap.md#L149) · [Lean 声明与证明](../systems/Construction.lean#L104)
 
 给定各套图与同一底图的关系同构，每套图各指定一具身体。存在对配准类的判准能从每一项的配准类恰好认出该项是不是本图指定的身体，当且仅当任意两图所指定的身体彼此配准。
 

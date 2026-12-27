@@ -6,11 +6,11 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 387 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 391 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 387 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 391 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 30 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 18 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -27,7 +27,7 @@
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KpV](notes/companion/KpV.md) | 8 | 4（50.0%） | 2 | 0 | 2 | 6/8（75.0%） | 4 |
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KU](notes/companion/KU.md) | 13 | 7（53.8%） | 4 | 0 | 2 | 11/13（84.6%） | 6 |
 | [黑格尔　次切线的作图与按序背诵](notes/HegelStudy.md) · [HegelStudy](notes/companion/HegelStudy.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
-| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 11 |
+| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 15 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [Enz](notes/companion/Enz.md) | 23 | 16（69.6%） | 5 | 0 | 2 | 21/23（91.3%） | 7 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [GPR](notes/companion/GPR.md) | 17 | 14（82.4%） | 3 | 0 | 0 | 17/17（100.0%） | 4 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [WdL](notes/companion/WdL.md) | 47 | 31（66.0%） | 14 | 0 | 2 | 45/47（95.7%） | 16 |
@@ -2921,11 +2921,15 @@ C20-074　存疑　公式断言可推导的是 A(p,q,r) 蕴涵 B(p,q,s)。释义
 
 原题 `Recheck.PhG.cyclesWithoutReversal` 的命题已更换。见[对照表](REVISIONS.md)。
 
+原题 `Recheck.PhG.differentRoutes` 的命题已更换。见[对照表](REVISIONS.md)。
+
 原题 `Recheck.PhG.enduringAndRecognized` 的命题已更换。见[对照表](REVISIONS.md)。
 
 原题 `Recheck.PhG.enoughForEach` 的命题已更换。见[对照表](REVISIONS.md)。
 
 原题 `Recheck.PhG.errorsKeptBack` 的命题已更换。见[对照表](REVISIONS.md)。
+
+原题 `Recheck.PhG.jointOmission` 的命题已更换。见[对照表](REVISIONS.md)。
 
 原题 `Recheck.PhG.mutualUnseen` 的命题已更换。见[对照表](REVISIONS.md)。
 
@@ -2933,21 +2937,13 @@ C20-074　存疑　公式断言可推导的是 A(p,q,r) 蕴涵 B(p,q,s)。释义
 
 原题 `Recheck.PhG.opposedAndIdentified` 的命题已更换。见[对照表](REVISIONS.md)。
 
+原题 `Recheck.PhG.oppositeSides` 的命题已更换。见[对照表](REVISIONS.md)。
+
 原题 `Recheck.PhG.shapeAndOwner` 的命题已更换。见[对照表](REVISIONS.md)。
 
-**[Recheck.PhG.unreachable](notes/companion/PhG.md#s3)**
+原题 `Recheck.PhG.throughStage` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (n : PhilosophyLean.Spirit.Exposition.Phase → PhilosophyLean.Spirit.Exposition.Phase → Prop), n PhilosophyLean.Spirit.Exposition.Phase.problem PhilosophyLean.Spirit.Exposition.Phase.foot ∧ ¬PhilosophyLean.Spirit.Develops n PhilosophyLean.Spirit.Exposition.Phase.problem PhilosophyLean.Spirit.Exposition.Phase.result ∧ ∀ (b : PhilosophyLean.Spirit.Exposition.Phase), ¬PhilosophyLean.Spirit.Develops (PhilosophyLean.Spirit.Immanent.Avoid n b) PhilosophyLean.Spirit.Exposition.Phase.problem PhilosophyLean.Spirit.Exposition.Phase.result
-~~~
-
-所读回译　缺少可达前提时，甚至所有环节都可以被判成绕不开，尽管没有一条路通向终点。
-
-C04-106　有差异　中文遗漏从 problem 到 foot 的实际一步。公式要求已有这一步仍无法到终点，中文所述也容许完全没有边。
-
-C12-027　有差异　反例还要求从问题到 foot 确有一步，中文只说终点不通且任一环节都绕不开，连完全无边也符合。
-
-现行回译　在四个阶段上可给出一种关系，起点 problem 直接通到 foot，却无法到达 result。任取阶段 b，删去所有进入 b 的步子后，仍无法从 problem 到达 result。
+原题 `Recheck.PhG.unreachable` 的命题已更换。见[对照表](REVISIONS.md)。
 
 原题 `Recheck.PhG.withholdingAnError` 的命题已更换。见[对照表](REVISIONS.md)。
 

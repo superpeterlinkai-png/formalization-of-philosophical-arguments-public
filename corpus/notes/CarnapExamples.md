@@ -6,7 +6,7 @@
 
 从条件到起始感觉记作 z，条件到结果记作 p，结果到感觉记作 r。感觉 a 能接上感觉 b，意即有物理条件 i，使 z(i) = a 且 r(p(i)) = b。这个存在式只限于有配属的物理项。[sensoryDetermination](checks/CarnapExamples.lean#L9)说明，每种 a 至多接上一种 b，恰好当 z(i) = z(j) 总能保证 r(p(i)) = r(p(j))。即使满足这一点，某些 a 也可能无项可配。
 
-[第 128 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=24>)的反证只需代入后还有一种组合被排除。[sameAssignment](checks/CarnapExamples.lean#L20)用[正文的四种条件](../systems/Carnap.md#三维空间与一阶决定关系)分开这两步。交换两位的物理运算一一可逆，代回感觉后却容许所有组合。只翻转首位的运算同样可逆，代回去却连结果感觉也能唯一决定。要用反证，还须从物理规律和配属的实际内容说明哪些组合会被排除。
+[第 128 页](<https://www.phil.cmu.edu/projects/carnap/editorial/scan_galleries/1924-1%20Dredimensionalitat%20des%20Raumes%20und%20Kausalitat.pdf#page=24>)的反证只需代入后还有一种组合被排除。为说明[正文所述的配属关系](../systems/Carnap.md#三维空间与一阶决定关系)在这一步的作用，本篇另作了一个算例。[sameAssignment](checks/CarnapExamples.lean#L20)把物理条件和结果各记成两位数码，每位取零或一。配属时只读第一位，于是每种起始感觉各有两项物理条件。交换两位的物理运算一一可逆，代回感觉后却容许所有组合。只翻转首位的运算同样可逆，代回去却连结果感觉也能唯一决定。要用反证，还须从物理规律和配属的实际内容说明哪些组合会被排除。
 
 ## 质量与轻重
 

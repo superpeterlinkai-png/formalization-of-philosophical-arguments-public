@@ -48,9 +48,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C13 | [Where mutual recognition lies within recognition](texts/Corpus.md#c13) | IV.A, GW 9, 109–114 | [`mutual_maximal`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L260) |
-| C14 | [The roles in one-sided recognition](texts/Corpus.md#c14) | IV.A, GW 9, 110–114 | [`one_sided`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L268) |
-| C15 | [How a struggle to the death defeats recognition](texts/Corpus.md#c15) | IV.A, GW 9, 112 | [`death_breaks_recognition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L275) |
+| C13 | [Where mutual recognition lies within recognition](texts/Corpus.md#c13) | IV.A, GW 9, 109–114 | [`mutual_maximal`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L351) |
+| C14 | [The roles in one-sided recognition](texts/Corpus.md#c14) | IV.A, GW 9, 110–114 | [`one_sided`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L359) |
+| C15 | [How a struggle to the death defeats recognition](texts/Corpus.md#c15) | IV.A, GW 9, 112 | [`death_breaks_recognition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L366) |
 
 ## Hegel · Encyclopedia of the Philosophical Sciences
 
@@ -64,9 +64,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C19 | [When additional work increases the surplus](texts/Corpus.md#c19) | §245, first printing, p. 233 | [`excess_grows`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5732) |
-| C20 | [How far transfers and work can cover a shortfall](texts/Corpus.md#c20) | §245, first printing, pp. 232–233 | [`relief_condition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5743) |
-| C21 | [Two outcomes when work is the only remedy](texts/Corpus.md#c21) | §245 and remark, first printing, p. 233 | [`work_alone`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5756) |
+| C19 | [When additional work increases the surplus](texts/Corpus.md#c19) | §245, first printing, p. 233 | [`excess_grows`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5930) |
+| C20 | [How far transfers and work can cover a shortfall](texts/Corpus.md#c20) | §245, first printing, pp. 232–233 | [`relief_condition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5941) |
+| C21 | [Two outcomes when work is the only remedy](texts/Corpus.md#c21) | §245 and remark, first printing, p. 233 | [`work_alone`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5954) |
 
 ## Hegel · Science of Logic
 

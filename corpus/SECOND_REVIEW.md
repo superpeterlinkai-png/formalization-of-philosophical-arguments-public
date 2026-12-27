@@ -173,7 +173,13 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B32　改式　有差异**　第一项把 wroteIn true 固定在两种设想中，未令作者随设想变化。应改为“两种设想都按实际作者判断，却要求一真一假”。
 
-**现行回译**　把「《威弗利》的唯一作者」放在所问内容中，实际情形下斯科特是唯一作者，另一设想下他不是。若先固定实际的唯一作者，再问斯科特和这位作者是不是同一人，就得不到这一真一假的两个答案。
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {D : Type} (wrote : D → Prop) (s : D), (holdsTopic wrote (authorship s) ↔ theOne wrote fun (x : D) => s = x) ∧ (holdsTopic wrote (authorship s) ↔ ∀ (y : D), wrote y ↔ y = s) ∧ authorship s ≠ Topic.same s s ∧ ∀ (asks : Topic D → Prop) (a : D), (∀ (y : D), wrote y ↔ y = a) → ((theOne wrote fun (x : D) => asks (Topic.same s x)) ↔ asks (Topic.same s a))
+~~~
+
+**现行回译**　展开式说有人写了此书，凡写了此书的人都是他，斯科特也是他。这恰好说斯科特是唯一作者。整个展开式有别于「斯科特就是斯科特」。若把描述放在所问内容以外，先认定唯一作者为甲，国王所问的就归到斯科特是否是甲。
 
 ### Read.Wittgenstein.phrase
 
@@ -211,7 +217,7 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B79　原样　有差异**　漏掉 Selects e。应加“选择规则在有合格项时必取合格项，且对外延相同的条件取同一项”，否则任取代表未必满足条件。
 
-**现行回译**　设选择规则在有合格项时必选合格项，且对外延相同的条件选同一项。对任一观察解释，有满足理论和对应规则的整组量，当且仅当按这条规则选出的代表满足整套条件。
+**现行回译**　给定观察解释，拉姆齐句说有整组对象满足 TC。这等价于按 ε 定义的那一组满足 TC。正向用第一公理，反向取该代表作见证。
 
 ### Read.MacFarlane.tonk
 
@@ -1073,6 +1079,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B39　原样　一致**　给定一个经历作取值点后，能用只依赖刺激的同一函数表示反应，恰好等于固定刺激下任意经历给出同一结果。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {H S Y B : Type} (response : H → S → Y) (first second : H) (smoke : S), response first smoke ≠ response second smoke → (¬∃ (f : S → Y), ∀ (h : H), response h smoke = f smoke) ∧ ∀ (trace : H → B) (react : B → S → Y), (∀ (h : H) (s : S), response h s = react (trace h) s) → trace first ≠ trace second
+~~~
+
+**现行回译**　闻到同一股烟味，两个人的回忆若有不同，就不能单凭烟味确定他们的回忆。若把过往经历留在脑中的痕迹和当前刺激合起来定出反应，两人脑中的痕迹必有不同。
+
 ### Read.Russell.stimulus
 
 [对读与证明](systems/parallel/Russell.md#stimulus)
@@ -1092,6 +1106,8 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 **A85　改式　有差异**　公式比较第二对内部的 y 与 y′，再推第一对内部的 x 与 x′。按回译应把两次配对改为 S x y 与 S x′ y′，比较两右项再推出两左项不同。
 
 **B72　原样　一致**　前提只要求每个左项至多配一个右项，在已有的两组配对中由右项不同推出左项不同。
+
+**现行回译**　若每个刺激至多给出一种知觉，x 产生 y，x′ 产生 y′，而 y 与 y′ 不同，x 与 x′ 就一定不同。
 
 ### 3039
 
@@ -1225,6 +1241,14 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B09　原样　一致**　0 < n < b < a 且 b < 2n < a，正是交集小于两圈而只过小圈一半。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ (c a b : Nat), (0 < c ∧ c < a ∧ c < b) → (((2*c ≥ a ∨ 2*c ≥ b) ↔ 2*c ≥ min a b) ∧ (((2*c ≥ a ∨ 2*c ≥ b) ∧ (2*c ≥ a → c = a)) ↔ b ≤ 2*c ∧ 2*c < a) ∧ (((2*c > a → c = a) ∧ ¬ (2*c ≥ a → c = a)) ↔ 2*c = a))
+~~~
+
+**现行回译**　两圈各有 a、b 项，共 c 项。若共有项和两块余部都非空，达到分割比例就等于 c 至少有较小圈的一半。以 a 圈为候选，既要分割又符合释文第一条在 b 圈上的要求，恰在 c 达到 b 的一半而不到 a 的一半时。构造式允许而释文不允许的临界情形正是 c 等于 a 的一半。
+
 ### Read.Carnap.project
 
 [对读与证明](systems/parallel/Carnap.md#project)
@@ -1244,6 +1268,8 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 **A34　原样　一致**　q 只取观察解释作参数。Ramsey 断言存在一个理论扩充，符合两侧的范围和等价方向。
 
 **B05　改式　有差异**　右端要求所有扩充 f 都满足理论，能扩充只要存在一个。应改为“在每一种扩充都满足理论的观察解释中成立”。
+
+**现行回译**　一句话的真假若只取决于观察解释，则从 TC 推出这句话，恰好等于从拉姆齐句 R 推出它。由 R 出发可取一组满足 TC 的解释。反向则用当前满足 TC 的整组解释来见证 R。
 
 ### 3714
 
