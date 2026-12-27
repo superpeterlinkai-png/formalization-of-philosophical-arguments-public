@@ -8,521 +8,521 @@
 
 ### foresee
 
-[〈真与可断言性〉第 141–144 页，F4、F5 与例 5–8](<https://sites.pitt.edu/~rbrandom/Texts/Truth_and_Assertibility.pdf#page=7>) · [正文第 17 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L17) · [Lean 第 532 行](../arguments/Brandom.lean#L532)
+[〈真与可断言性〉第 141–145 页，F4、F5 与例 5–8](<https://sites.pitt.edu/~rbrandom/Texts/Truth_and_Assertibility.pdf#page=7>) · [正文第 19 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L19) · [Lean 第 638 行](../arguments/Brandom.lean#L638)
 
 > I foresee that I will marry Jane.
 
 我预见我将同简结婚。
 
-作者约定把凡是能支持「我将同简结婚」的根据都算作支持预见句的根据，使两句的可断言条件相同。再把它们分别放到同一条件句的前件上。
+作者约定「我将和简结婚」与「我预见自己将和简结婚」单说时所需根据相同。放在「如果……我将不再是单身汉」的前件位置，用到的根据便有不同。
 
 ~~~lean
-∀ {S A B : Type} (a : S → A) (b : S → B) (f : S → S) (x y : S), a x = a y → a (f x) ≠ a (f y) → (¬∃ g : A → A, ∀ z, a (f z) = g (a z)) ∧ ((∃ h : A → B → A, ∀ z, a (f z) = h (a z) (b z)) → b x ≠ b y)
+∀ {S I A B : Type} (license : S → A) (aux : S → B) (form : I → S → S) (i : I) (x y : S), license x = license y → license (form i x) ≠ license (form i y) → (¬ ∃ g : A → A, ∀ s, license (form i s) = g (license s)) ∧ ((∀ j, ∃ g : A → B → A, ∀ s, license (form j s) = g (license s) (aux s)) → aux x ≠ aux y ∧ ((∀ j, ∃ f : B → A → B, ∀ s, aux (form j s) = f (aux s) (license s)) → ∀ frames u v, license u = license v → aux u = aux v → license (Nest form frames u) = license (Nest form frames v) ∧ aux (Nest form frames u) = aux (Nest form frames v)))
 ~~~
 
-**回译**　若两句可断言条件相同，嵌入同一构造后却有别，单靠原条件便算不出新条件。多给一项若够用，那一项就得能区分两句。
+**回译**　若两句的可断言条件相同，嵌入后却不同，单靠原条件便算不出新条件。若能依 F4 用原条件和一项辅助条件来算，这两句的辅助条件便须有别。若再有 F5，凡两项条件都相同的句子，经相同的有限次嵌入，两项仍都相同。
 
-**范围**　F4 和 F5 还有怎样递归计算复合句两种条件的要求。即使某项差别能解释这一个条件句，能否把它当作真值条件还要看它能解释哪些构造。
+**范围**　把每次嵌入看作只留一个空位的句框。F5 用原来两项计算复句的辅助条件。真值条件何以能担当这个角色，还要看文章随后讨论的表达与陈述。
 
 ## 《不一致的逻辑》中的世界叠加与合取
 
 ### superposition
 
-[雷舍尔与布兰顿《不一致的逻辑》§4 页 10，参 §5 页 18–19](<https://sites.pitt.edu/~rbrandom/Texts/The%20Logic%20of%20Inconsistency.%20A%20Study%20in%20Non-Standard%20Possible-World%20Semantics%20and%20Ontology%20by%20Nicholas%20Rescher,%20Robert%20Brandom.pdf#page=20>) · [正文第 33 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L33) · [Lean 第 7 行](../arguments/Brandom.lean#L7)
+[雷舍尔、布兰顿《不一致的逻辑》§4 第 10 页，§5 第 18–19 页，肯定前件的两种写法](<https://sites.pitt.edu/~rbrandom/Texts/The%20Logic%20of%20Inconsistency.%20A%20Study%20in%20Non-Standard%20Possible-World%20Semantics%20and%20Ontology%20by%20Nicholas%20Rescher,%20Robert%20Brandom.pdf#page=20>) · [正文第 39 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L39) · [Lean 第 10 行](../arguments/Brandom.lean#L10)
 
 > World-disjunction (superposition)
 
 世界的析取，亦称叠加
 
-雷舍尔和布兰顿把两个世界叠加。一个命题只要在其中一个世界里成立，在叠加世界里就成立。这个条件也逐一适用于合取句和否定句。
+雷舍尔与布兰顿先在每个成分世界里判定整句话成立与否。只要有一个成分支持这句话，它就在叠加世界成立。第 19 页用两个都没有 q 的世界考察肯定前件。
 
 ~~~lean
-∀ {W : Type} (a : W → Prop), (∃ w, a w) → (∃ w, ¬a w) → Plus a ∧ Plus (fun w => ¬a w) ∧ ¬Plus (fun w => a w ∧ ¬a w) ∧ ¬Plus (fun _ : W => False)
+∀ (p q : World → Prop), (p .first ∧ ¬ q .first) → (¬ p .second ∧ ¬ q .second) → Plus p ∧ Plus (fun w => ¬ p w) ∧ ¬ Plus (fun w => p w ∧ ¬ p w) ∧ Plus (fun w => p w → q w) ∧ ¬ Plus q ∧ (∀ a b : World → Prop, Plus (fun w => a w ∧ (a w → b w)) → Plus b)
 ~~~
 
-**回译**　取两个通常的一致世界，正句在一个世界成立，否定句在另一个世界成立。合取句在两处都不成立，叠加以后正句、负句各自成立，合取句和恒假句仍不成立。
+**回译**　第一世界有 p 而没有 q，第二世界既没有 p 也没有 q。叠加中 p 和非 p 各自成立，合取不成立。p → q 也成立，q 却不成立。若 a 与 a → b 的合取成立，b 一定成立。
 
-**范围**　在这个构造中，要让合取句也成立，两项得有同一个成分世界作根据。结论限于这种叠加及所取的成分。
+**范围**　两个成分里各用通常的实质条件句。最后一步能用，是因同一成分已经给齐了两项前提。第 18 页区分的是世界中的成立、演绎规则和由定理得到定理的规则。
 
-**编者另设的条件检验**　保留肯定与否定各有一个成分世界支持，把第三项改成还存在同一成分世界同时支持二者。
+**编者另设的条件检验**　把前件和条件句在同一个成分世界成立，改为它们分别在叠加世界里成立。
 
 ~~~lean
-∀ {W : Type} (a : W → Prop), (∃ w, a w) → (∃ w, ¬a w) → Plus a ∧ Plus (fun w => ¬a w) ∧ Plus (fun w => a w ∧ ¬a w) ∧ ¬Plus (fun _ : W => False)
+∀ (p q : World → Prop), (p .first ∧ ¬ q .first) → (¬ p .second ∧ ¬ q .second) → Plus p ∧ Plus (fun w => ¬ p w) ∧ ¬ Plus (fun w => p w ∧ ¬ p w) ∧ Plus (fun w => p w → q w) ∧ ¬ Plus q ∧ (∀ a b : World → Prop, Plus a → Plus (fun w => a w → b w) → Plus b)
 ~~~
 
-[反例与反证](../arguments/Brandom.lean#L650)　两个不同的布尔位置分别使原项和否定成立。没有一个位置可同时支持它们。
+[反例与反证](../arguments/Brandom.lean#L816)　照第 19 页的例子，第一世界有 p 而没有 q。第二世界既没有 p 也没有 q，实质条件句 p → q 在那里成立。叠加得到 p 与条件句，仍得不到 q。
 
 ## 斯宾诺莎的个体化与莱布尼茨的知觉程度
 
 ### repeated
 
-[〈莱布尼茨与知觉的程度〉页 468、470，知觉的来源与内容](<https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=100>) · [正文第 43 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L43) · [Lean 第 629 行](../arguments/Brandom.lean#L629)
+[〈莱布尼茨与知觉的程度〉原刊第 468–470 页，桌子与事后记起](<https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=100>) · [正文第 49 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L49) · [Lean 第 788 行](../arguments/Brandom.lean#L788)
 
 > Mere repetition of representative content
 
 仅仅重复表象内容
 
-我今天见到桌子，与你昨天所见可以内容相同，却没有因此在回忆你的经验。另有些后来知觉虽由先前知觉产生，却漏掉了原有内容。
+我今天看桌子的知觉即便重现你昨天所见，也不是我记起了你的经验。反过来，我自己一度未曾留意的事却能在事后想起。布兰顿分两处说明这两项判断。
 
 ~~~lean
-∀ {P C : Type} (G : P → P → Prop) (c : P → Batch C) (x y z : P), (∃ a, c x a ∧ ¬c y a) → (∀ p, c x p ↔ c z p) → G x y → ¬G x z → G x y ∧ ¬ Develops G c x y ∧ Sub (c x) (c z) ∧ ¬ Develops G c x z
+∀ {P C : Type} (gen : P → P → Prop) (c : P → Batch C), (∀ x y z, gen x y → gen y z → gen x z) → ∀ (x y z other : P), gen x y → gen y z → (∃ p, c x p ∧ ¬ c y p) → Sub (c x) (c z) → (∀ p, c x p ↔ c other p) → ¬ gen x other → ¬ Develops gen c x y ∧ Develops gen c x z ∧ Sub (c x) (c other) ∧ ¬ Develops gen c x other
 ~~~
 
-**回译**　设乙由甲产生却漏掉甲的某项内容，丙与甲的内容逐项相同，丙又非由甲产生。则乙虽由甲产生仍未承接甲，丙虽包含甲的全部内容也未承接甲。
+**回译**　若甲产生乙、乙产生丙，乙漏去甲的一项内容，丙却包有甲的全部内容，那么乙没有承接甲，丙却承接了甲。另一知觉若同甲内容全同却非甲所生，就虽包含甲的范围，仍没有承接甲。
 
-**范围**　这里只检验对某一先前知觉的察觉是否成立。后来知觉还可能发展了别的知觉。
+**范围**　第一处用产生的传递性。第二处用的是两人的来历不同。两种情形都只问后来的知觉与指定的先前知觉有什么关系。
 
 ### carried
 
-[布兰顿〈莱布尼茨与知觉的程度〉页 468–470](<https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=100>) · [正文第 43 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L43) · [Lean 第 623 行](../arguments/Brandom.lean#L623)
+[布兰顿〈莱布尼茨与知觉的程度〉原刊第 468–469 页，产生与发展](<https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=100>) · [正文第 51 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L51) · [Lean 第 779 行](../arguments/Brandom.lean#L779)
 
 > metaphysical production
 
 形而上学意义的产生
 
-在布兰顿对莱布尼茨的解读中，后来的知觉既要由先前的知觉产生，又要重现或进一步规定先前的内容。
+布兰顿重构莱布尼茨所说的察觉。后一知觉由前一知觉产生，还须重现或详述其内容。第 469 页明说这种产生可以传递。
 
 ~~~lean
-∀ {P C : Type} (G : P → P → Prop) (c : P → Batch C) (x y z : P), Develops G c x y → Develops G c y z → Sub (c x) (c z) ∧ (Develops G c x z ↔ G x z)
+∀ {P C : Type} (gen : P → P → Prop) (c : P → Batch C), (∀ x y z, gen x y → gen y z → gen x z) → ∀ (x y z : P), gen x y → gen y z → ((Develops gen c x z ↔ Sub (c x) (c z)) ∧ (Develops gen c x y → Develops gen c y z → Develops gen c x z))
 ~~~
 
-**回译**　若乙承接甲、丙承接乙，丙已包含甲的内容。此时丙承接甲，当且仅当所给的产生关系也从甲连到丙。
+**回译**　若甲产生乙、乙产生丙，依产生的传递性，丙承接甲恰在丙的表达范围包含甲的范围时。若乙已经承接甲，丙又承接乙，首尾也就必有这样的承接。
 
-**范围**　公式把产生关系留作参数。布兰顿在第 469 页明说产生可传递，依这个条件，两次承接就能保证首尾承接。
+**范围**　包含容许两者范围相同。这里说的产生是依同一单子的法则而有的产生。承接指在此读法下后一知觉使前一知觉本身得到察觉。
 
 ## 规范的应用与实质推论
 
 ### novel
 
-[〈推论、表达与归纳〉页 275–277，温度概念](<https://sites.pitt.edu/~rbrandom/Texts/Inference%20Expression%20and%20Induction.pdf#page=22>) · [正文第 53 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L53) · [Lean 第 548 行](../arguments/Brandom.lean#L548)
+[〈推论、表达与归纳〉页 275–277，温度概念](<https://sites.pitt.edu/~rbrandom/Texts/Inference%20Expression%20and%20Induction.pdf#page=22>) · [正文第 63 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L63) · [Lean 第 672 行](../arguments/Brandom.lean#L672)
 
 > As new ways of measuring temperature are introduced
 
 随着测量温度的新方法出现
 
-测量温度的方法和由读数可推出的后果都会变化。作者由此说明，采用经验概念所认可的某些推论可能是原来没有的。
+引入一个词，同时认可使用它的根据和由它引出的后果，就可能让两句原来都能说的话有了新的推论联系。布兰顿以贬称和新测温方法说明新联系还须受评价。
 
 ~~~lean
-∀ {S : Type} (R : S → S → Prop) (G C : S → Prop), Conserves R (fun a b => R a b ∨ G a ∧ C b) ↔ ∀ a b, G a → C b → R a b
+∀ {S : Type} (old : S → Prop) (before after : S → S → Prop) (ground use result : S), old ground → old result → after ground use → after use result → (after ground use → after use result → after ground result) → ¬ before ground result → after ground result ∧ ¬ Conserves old before after
 ~~~
 
-**回译**　若新关系只给旧关系增添每个根据到每个后果的直接过渡，没有新增旧句间的过渡恰在这些配对原已全数认可时。
+**回译**　设根据与后果都是旧语句。现在允许从根据用上这个概念，又从用上这个概念得到后果。若这两步在此处可合用，所得过渡原来又未被认可，现有用法就许可了这一过渡，因而不保守。
 
-**范围**　只比较直接的过渡，每一项根据视为已经给足。要评价新推论是否应当认可，还得考察测量方法和据此所作的判断。
+**范围**　只把两步在这一处能接通列为条件。新颖与否相对于给定的旧推论实践。温度的例子说明，应否接受还须另看理由。
 
 ## 断言的援用与资格的传递
 
 ### window
 
-[《使之明晰》第三章页 192，布料的颜色](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216>) · [正文第 67 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L67) · [Lean 第 68 行](../arguments/Brandom.lean#L68)
+[《使之明晰》第三章第 192 页，布料颜色与玻璃窗](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216>) · [正文第 77 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L77) · [Lean 第 64 行](../arguments/Brandom.lean#L64)
 
 > looking through a tinted window
 
 隔着有色玻璃窗看
 
-甲认为玻璃无色，也认为丙把它当成有色的。依甲的评定，丙的这项承诺会妨碍他援引隔窗看布料的乙来为颜色判断作保。
+甲自己认为玻璃无色，却认为丙把它当成有色的。依甲看，乙能凭观察报告布料的颜色，正用到了无色这一条件。
 
 ~~~lean
-glass.entitled .judge .source .colour ∧ glass.endorse .judge .plain ∧ Clears glass conflicts .judge .listener .colour ∧ ¬ Route glass conflicts (fun x => x = .plain) .judge .source .listener .colour ∧ Route glass conflicts (fun _ => False) .judge .source .listener .colour
+∀ {P C : Type} (s : Score P C) (clash : C → C → Prop) (needs : C → Prop) (judge source listener : P) (colour plain tinted : C), s.entitled judge source colour → Clears s clash judge listener colour → needs plain → clash tinted plain → s.endorse judge plain → Clears s clash judge judge plain → s.commit judge listener tinted → s.endorse judge plain ∧ ¬ s.commit judge judge tinted ∧ s.entitled judge source colour ∧ Clears s clash judge listener colour ∧ ¬ Route s clash needs judge source listener colour
 ~~~
 
-**回译**　甲承认乙报色有资格，自己承认玻璃无色，归给丙的说法同颜色本身相容。列入无色这一必要条件时援引受阻，漏列时放行。
+**回译**　设甲认为乙有资格报色，丙的承诺也与颜色本身相容。甲认玻璃无色，对自己也没有记入与无色冲突的承诺。甲没有把有色记在自己名下，却把它记在丙名下，丙就不能凭乙这次观察为报色作保。
 
-**范围**　去掉观察条件以后，模型漏报了甲所看到的冲突。甲自己怎样看玻璃，和甲认为丙怎样看玻璃，记在两处。
+**范围**　有色与无色互不相容。只需凭有色排斥无色这个方向。甲的判断涉及丙对观察条件的看法，玻璃实际怎样仍待查考。
 
 ### obstruction
 
-[《使之明晰》第三章页 192，丙援引乙](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216>) · [正文第 67 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L67) · [Lean 第 42 行](../arguments/Brandom.lean#L42)
+[《使之明晰》第三章页 192，丙援引乙](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216>) · [正文第 79 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L79) · [Lean 第 57 行](../arguments/Brandom.lean#L57)
 
 > some claim incompatible with q
 
 某项同 q 不相容的主张
 
-乙的报告要靠理由 q 才有根据。依甲看来，若丙已经承诺了同 q 冲突的内容，丙援引乙来为同一句话作保就遇到了阻碍。
+甲评定丙能否援引乙对 p 的断言。依甲看，乙的资格要靠 q 来辩护，而丙承担了与 q 冲突的 u。直接比对丙的承诺与 p，还看不出这一层冲突。
 
 ~~~lean
-∀ {A S : Type} (book : Score A S) (opp : S → S → Prop) (presupp : S → Prop) (i j k : A) (x : S), book.entitled i j x → Clears book opp i k x → (¬ Route book opp presupp i j k x ↔ ∃ q u, presupp q ∧ book.commit i k u ∧ opp u q)
+∀ {P C : Type} (s : Score P C) (clash : C → C → Prop) (needs : C → Prop) (a b c : P) (p q u : C), s.entitled a b p → Clears s clash a c p → needs q → s.commit a c u → clash u q → s.entitled a b p ∧ Clears s clash a c p ∧ ¬ Route s clash needs a b c p
 ~~~
 
-**回译**　在原报告有资格、听者同报告内容无直接冲突时，这条转授路径失败恰好能找出一个依赖条件和一个被归给听者的承诺相冲突。
+**回译**　即使甲认为乙有资格说 p，也没把任何同 p 冲突的承诺归给丙，只要 q 是这条辩护必需的根据、丙的承诺 u 同 q 冲突，丙便无法经此承接乙的资格。
 
-**范围**　证明按经典逻辑，从一条指定路径上的检验失败找出冲突。其他根据仍须逐一另查。
+**范围**　只说依赖 q 的这一条辩护。若尚有其他理由，须分别考察。甲对乙的资格评定与丙能否凭乙的话辩护同时保留。
 
 ### provenance
 
-[《使之明晰》第三章页 175–177](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=199>) · [正文第 69 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L69) · [Lean 第 86 行](../arguments/Brandom.lean#L86)
+[《使之明晰》第三章第 175–177 页，转请、辩护与默认资格](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=199>) · [正文第 85 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L85) · [Lean 第 89 行](../arguments/Brandom.lean#L89)
 
 > inheritance of entitlement by communication
 
 通过交流承接资格
 
-交流可把为同一内容作保的责任转请原发言人承担。追问下去，答辩还可能转而援引别的内容为理由。布兰顿以默认资格和有根据的质疑说明实际的追问怎样开始、怎样停下来。
+转请原发言人作保，变了说话人，内容仍是原来的一项。自己援引另一项理由，内容变了，说话人还是自己。两种做法都能接续已有的资格。
 
 ~~~lean
-∀ {A : Type} {base : A → Prop} {step : A → A → Prop} {x : A} {n : Nat}, Credit base step x n → ∃ y, base y
+∀ {P C : Type} (initial challenged : P → C → Prop) (defer : P → P → C → Prop) (infer : P → C → C → Prop) (a : P) (p : C) (n m : Nat), Credit initial challenged defer infer a p n m → ∃ b q, initial b q ∧ ¬ challenged b q ∧ (n = 0 → a = b) ∧ (m = 0 → p = q)
 ~~~
 
-**回译**　只准从起点获得资格或沿链接传递，任一有限的转授证明都能找回至少一处起点。
+**回译**　若一份有限记录起于尚未遭有效质疑的默认资格，此后有 n 次转请、m 次另举理由，就能指出这样的起点。没有转请，起点仍属同一人。没有另举理由，起点仍是同一内容。
 
-**范围**　证明只检查给定的有限转授记录。起点可以是尚未受到有效质疑、因而默认有资格的发言。
+**范围**　记录把一次另举理由写作由一项到另一项的推论。默认资格按发言人和具体主张分别记载。两种承接能交替使用，循环援引本身提供不了起点。
 
 ### twoAssessors
 
-[《使之明晰》第四章第 202 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=226>) · [正文第 73 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L73) · [Lean 第 22 行](../arguments/Brandom.lean#L22)
+[《使之明晰》第四章第 202–204 页，知识归属的三项与混合态度](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=226>) · [正文第 87 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L87) · [Lean 第 34 行](../arguments/Brandom.lean#L34)
 
-> taking someone to be a knower
+> acknowledges commitment to the same content oneself
 
-把某人看作知者
+自己承认对同一内容的承诺
 
-说你知道 p，我把相信 p 及其资格归给你，还亲自认可 p。两位记分人可以对前两项作同样的归属。
-
-~~~lean
-∀ {A S : Type} (book : Score A S) (i j k : A) (x : S), (book.commit i k x ↔ book.commit j k x) → (book.entitled i k x ↔ book.entitled j k x) → TakesToKnow book i k x → (TakesToKnow book j k x ↔ book.endorse j x) ∧ (¬book.endorse j x → i ≠ j)
-~~~
-
-**回译**　两位记分人对某人的承诺及资格看法相同，第一位作了知识归属。第二位是否也这样归属取决于其本人是否承接同一内容。若不承接，两人有别。
-
-**范围**　“知道”在这里按记分人作知识归属所承担的三项责任来分析。其中亲自认可 p 仍与亲自取得说 p 的资格有别。
-
-**编者另设的条件检验**　两位记分人都把相同的承诺和资格归给报告者，据此把第二位自己的认同换成第一位的认同。
+称报告者知道 p，须将对 p 的承诺和相应资格归给他，还须自己承认 p。布兰顿把这一态度称为混合的态度，因它既有归给别人的部分，也有自己承担的部分。
 
 ~~~lean
-∀ {A S : Type} (book : Score A S) (i j k : A) (x : S), (book.commit i k x ↔ book.commit j k x) → (book.entitled i k x ↔ book.entitled j k x) → TakesToKnow book i k x → (TakesToKnow book j k x ↔ book.endorse i x) ∧ (¬book.endorse j x → i ≠ j)
+∀ {P C : Type} (s : Score P C) (a d b : P) (p : C), (s.commit a b p ∧ s.entitled a b p) → (s.commit d b p ∧ s.entitled d b p) → ((TakesToKnow s a b p ↔ TakesToKnow s d b p) ↔ (s.endorse a p ↔ s.endorse d p))
 ~~~
 
-[反例与反证](../arguments/Brandom.lean#L642)　两人都承认报告者有承诺、有资格，只有第一位认同报告内容。第二位的知识归属就与第一位不同。
+**回译**　若两位记分人都把对 p 的承诺和相应资格归给报告者，他们在是否称报告者知道 p 上一致，当且仅当他们在自己是否承认 p 上一致。
+
+**范围**　承认 p 是自己承担这项承诺。自己有资格说 p，仍须另外评定。证明把两位记分人代入同一归属条件。
+
+**编者另设的条件检验**　在归属承诺和资格已经一致时，把两位记分人本人是否赞同，换成他们是否同意报告者有资格。
+
+~~~lean
+∀ {P C : Type} (s : Score P C) (a d b : P) (p : C), (s.commit a b p ∧ s.entitled a b p) → (s.commit d b p ∧ s.entitled d b p) → ((TakesToKnow s a b p ↔ TakesToKnow s d b p) ↔ (s.entitled a b p ↔ s.entitled d b p))
+~~~
+
+[反例与反证](../arguments/Brandom.lean#L805)　两人都承认报告者已承担 p，也有资格这样做。甲自己认可 p，乙没有认可 p。两人对报告者资格的判断相同，所作的知识归属却有别。
 
 ## 可靠的辨认与事后的辩护
 
 ### barns
 
-[〈可靠论的洞见和盲点〉作者存本页 9–11、13](<https://sites.pitt.edu/~rbrandom/Texts/Insights%20and%20Blindspots%20of%20Reliabilism.pdf#page=11>) · [正文第 99 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L99) · [Lean 第 560 行](../arguments/Brandom.lean#L560)
+[〈可靠论的洞见和盲点〉作者存本第 9–13 页，第 11 页的参照类问题与第 13 页答复](<https://sites.pitt.edu/~rbrandom/Texts/Insights%20and%20Blindspots%20of%20Reliabilism.pdf#page=11>) · [正文第 121 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L121) · [Lean 第 686 行](../arguments/Brandom.lean#L686)
 
 > Which is the correct reference class?
 
 哪一个才是正确的参照类？
 
-眼前这座谷仓始终是真的。把其他真假谷仓算进来，按此处、全县、全州、全国考察，辨认的可靠性会怎样变化，取决于各地布景的分布。
+眼前同一次观察，所在地既是布景县，又在该州、该国。布兰顿最后把这三项真实的地点描述分别当作从报告推断真有红谷仓时所用的附加前提。
 
 ~~~lean
-∀ k : Nat, 0 < k → Enough k 1 0 ∧ ¬ Enough k 1 2 ∧ Enough k (k*2) 2 ∧ ¬ Enough k (k*2) 3 ∧ 1 < k*2
+∀ {X : Type} (licensed : (X → Prop) → Prop) (county state country : X → Prop) (here : X), county here → Stronger county state → Stronger state country → ¬ licensed county → licensed state → ¬ licensed country → (county here ∧ state here ∧ country here) ∧ ¬ (∀ u v, u here → Stronger u v → licensed v → licensed u) ∧ ¬ (∀ u v, u here → Stronger u v → licensed u → licensed v)
 ~~~
 
-**回译**　取正整数 k，让真例数至少为假例的 k 倍才算通过。从一真零假，到一真两假，再到2k 真两假、2k 真三假，判定依次通过、不过、通过、不过，并且第三次确有真例增添。
+**回译**　所在地在县内，县属该州，州在该国，三项判断都真。若报告配州的条件能支持结论，配县或配国家的条件都不能，那么把已用的真实附加前提收窄或放宽，都没有一般的保留保证。
 
-**范围**　模型另配数目和门槛，记录四批总数，未给每座谷仓编号。原文还把参照类扩到全世界。
+**范围**　licensed 只记从这一报告连同一项地点描述到同一结论的推论是否获认可。县、州、国三项的评定取自第 13 页。
 
 ## 从物与从言的归属、替代和回指
 
 ### counsel
 
-[《使之明晰》第八章页 505–506](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=241>) · [正文第 105 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L105) · [Lean 第 96 行](../arguments/Brandom.lean#L96)
+[《使之明晰》第八章第 505–507 页，检方的从物归属与同一式](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=241>) · [正文第 127 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L127) · [Lean 第 108 行](../arguments/Brandom.lean#L108)
 
 > a trustworthy witness
 
 一位可信的证人
 
-作证者被检察官称为惯于说谎的人。辩护人愿意承认自己信任刚才作证的那个人。检察官作从物归属时要自己为前一种称呼负责。
+辩护律师认刚才作证的那位可信。检察官自己认定这位证人说谎成性。第 507 页用归属者承认的同一式说明从物指述里何以能换一个说法。
 
 ~~~lean
-∀ {A : Type} (prosecutor defence trust : A → Prop), (∃ x, prosecutor x ∧ trust x) → (∀ x, defence x → ¬trust x) → About prosecutor trust ∧ ¬ About defence trust ∧ ∃ x, prosecutor x ∧ ¬defence x
+∀ {T : Type} (trust : T → Prop) (own attributed : T → T → Prop) (witness liar : T), trust witness → own witness liar → (About trust own liar ∧ (attributed witness liar → About trust attributed liar) ∧ (¬ About trust attributed liar ↔ ∀ t, trust t → ¬ attributed t liar))
 ~~~
 
-**回译**　检方列作惯于说谎者的一人正被辩方当作可信证人。再设辩方不信任任何自己列作惯于说谎的人。依检方的描述可以作出的这项归属，换成辩方自己的分类便得不到。
+**回译**　依检察官的同一认定，可以说辩方就这个说谎成性的人主张他是可信的证人。若检方也把这个同一式归给辩方，便能照此作从言的转述。要说没有一条这样的从言转述可用，须逐一查看辩方称为可信的各人，确认没有一位能依辩方自己的认定换称为这个说谎成性的人。
 
-**范围**　第二项条件是本例为分开两种读法而加的。记录中只涉及证人和双方对人的分类。
+**范围**　每一条换称只用一个同一式。归给辩方的前提，指依检察官看辩方自己也肯承认的那些。末项说明如何排查这类换称，原书只就刚才作证的那人说明认定的来历。
 
 ### walking
 
-[《使之明晰》第六章页 371–372](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=107>) · [正文第 107 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L107) · [Lean 第 219 行](../arguments/Brandom.lean#L219)
+[《使之明晰》第六章第 371–372 页，单称词项与谓词的替代推论](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=107>) · [正文第 131 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L131) · [Lean 第 288 行](../arguments/Brandom.lean#L288)
 
 > Benjamin Franklin walked
 
 富兰克林走了路
 
-原文先把富兰克林换成美国首任邮政总长，再以双焦眼镜发明者说明单称词项的双向互换。从走路推到移动，替换谓词的推论却有方向。
+在同样的附带条件下，富兰克林、美国首任邮政总长和双焦眼镜发明者能互相替换。走路与移动的适用情形则有包含的方向。
 
 ~~~lean
-∀ {X : Type} (a b : X), a = b → ∀ walk move : X → Prop, (∀ x, walk x → move x) → (∃ x, move x ∧ ¬walk x) → (∀ f : X → Prop, f a ↔ f b) ∧ (∀ x, walk x → move x) ∧ ¬ (∀ x, move x → walk x)
+∀ {T F : Type} (allowed : F → T → Prop) (postmaster franklin inventor : T) (walk move : F), Interchange allowed postmaster franklin → Interchange allowed franklin inventor → (∀ t, allowed walk t → allowed move t) → (∃ t, allowed move t ∧ ¬ allowed walk t) → Interchange allowed postmaster inventor ∧ (allowed walk inventor → allowed move postmaster) ∧ ¬ (∀ t, allowed move t → allowed walk t)
 ~~~
 
-**回译**　若两名已经给定同一对象，在外延框架里可正反替换。若走路必移动且有不靠走路移动者，谓词推论没有普遍逆向。
+**回译**　若首任邮政总长同富兰克林、富兰克林同双焦眼镜发明者各自在所论句框中可以互换，首尾也可互换。若走路都算移动，却有移动而未走路的情形，就能从发明者走了路推出邮政总长移动了，不能普遍从移动反推走路。
 
-**范围**　这里把名称同指和确有动而未走者作为条件。布兰顿借替换方式来刻画两类表达式，证明从给定的同指出发。
+**范围**　句框限于承认这些替代推论的范围。走路的适用情形真包含于移动的适用情形，依第 372 页的明文。
 
 ## 众人的一致、自我归属与客观性
 
 ### outside
 
-[《使之明晰》第八章页 605，条件 iii](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=341>) · [正文第 123 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L123) · [Lean 第 568 行](../arguments/Brandom.lean#L568)
+[《使之明晰》第八章第 604–605 页，条件 iii 与摩尔悖论](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=341>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L149) · [Lean 第 707 行](../arguments/Brandom.lean#L707)
 
 > Moore's paradox
 
 摩尔悖论
 
-我没有资格一并说 p 和「我没这样主张」。布兰顿提醒读者，别人可以对事情如此和我没有这样主张这两项同时有资格。
+布兰顿用「我没有主张 p」考察条件 iii。这句否认排斥「我主张 p」。旁人却可以自己主张 p，又说我没有主张 p。
 
 ~~~lean
-∀ {P C : Type} (s : Score P C) (m x : P) (p n : C), (∀ j, s.entitled j m p → ¬s.entitled j m n) → (s.entitled m x p ∧ s.entitled m x n) → x ≠ m ∧ ¬ (∀ j z, s.entitled j z p → ¬s.entitled j z n)
+∀ {P C : Type} (s : Score P C) (me witness : P) (p avow silent : C), Excludes s silent avow → (s.entitled me me p → ¬ s.entitled me me silent) → (s.commit me witness silent ∧ s.entitled me witness silent ∧ s.entitled me witness p) → witness ≠ me ∧ ¬ Excludes s silent p ∧ ¬ Inherits s p avow
 ~~~
 
-**回译**　若各评判人都不把这两资格同时归给我，而我能同时归给某人，则此人有别于我，并且普遍排斥两项同归任何人的规则不成立。
+**回译**　设我不能同时对 p 和这句否认有资格，却可将这句否认的承诺和资格连同对 p 的资格归给另一位发言人。他便有别于我。这句否认没有普遍排斥对 p 的资格，因而 p 没有继承「我主张 p」的全部不相容项。
 
-**范围**　模型把我能将两项资格一同归给某人列作前提。无论谁在作判断，第二句话中的「我」都指同一人。
+**范围**　「我」的所指一直不变。这里按承担一项就排除另一项资格来写不相容。要排除这种不相容，找出一次承担前项而仍能对后项有资格的归属就够了。
 
 ### selfReport
 
-[《使之明晰》第八章页 606，条件 iv](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=342>) · [正文第 125 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L125) · [Lean 第 577 行](../arguments/Brandom.lean#L577)
+[《使之明晰》第八章页 606，条件 iv](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=342>) · [正文第 153 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L153) · [Lean 第 717 行](../arguments/Brandom.lean#L717)
 
 > the same does not go for entitlements
 
 资格却并不随之这样传递
 
-第 606 页区分由 p 到「我主张 p」的承诺联系和相应的资格联系。一个人兼负两项不相容的承诺，仍可以如实报告其中一项。
+条件 iv 从「我主张 p」推到 p。当事人兼负不相容的承诺 p、q，仍可能有资格据实报告他承担了 p。
 
 ~~~lean
-∀ {P C : Type} (s : Score P C) (a b : P) (p q u : C), (s.commit a b p ↔ s.commit a b u) → (s.commit a b p ∧ s.commit a b q) → (s.commit a b q → ¬s.entitled a b p) → (s.commit a b p → ¬s.entitled a b q) → s.entitled a b u → s.commit a b u ∧ ¬s.entitled a b p ∧ ¬s.entitled a b q ∧ ¬(s.entitled a b u → s.entitled a b p)
+∀ {P C : Type} (s : Score P C) (a b : P) (p q avow : C), (s.commit a b p ↔ s.commit a b avow) → (s.commit a b p ∧ s.commit a b q) → Excludes s q p → Excludes s p q → s.entitled a b avow → s.commit a b avow ∧ ¬ s.entitled a b p ∧ ¬ s.entitled a b q ∧ ¬ Excludes s q avow ∧ ¬ Inherits s avow p
 ~~~
 
-**回译**　按甲的记分，乙承担 p 当且仅当乙承担自述 u。若乙兼负 p、q 两项承诺，任一承诺都使乙失去另一项的资格，且乙有资格作此自述，那么乙承担 u，却既无 p 的资格也无 q 的资格。有资格自述不足以保证有资格承担 p。
+**回译**　设承担 p 同承担自述相随，p、q 又各排除对另一项的资格。当事人既承担 p 也承担 q，且有资格自述。于是他承担自述，对 p 和 q 都无资格。q 不普遍排斥对自述的资格，自述就未继承 p 的全部不相容项。
 
-**范围**　甲和乙可以是同一人。能够有资格作出自述是这个例子的条件。
+**范围**　归给他自述的资格是本例的条件。自述中「我」指承担 p 的人。公式区分了作出这项归属的记分人和被归属者。
 
 ## 实践推理、意图与偏好
 
 ### lecture
 
-[《在说与做之间》第二讲附论页 61–63，开讲](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=89>) · [正文第 135 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L135) · [Lean 第 109 行](../arguments/Brandom.lean#L109)
+[《在说与做之间》第二讲附论页 61–63，开讲](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=89>) · [正文第 167 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L167) · [Lean 第 119 行](../arguments/Brandom.lean#L119)
 
 > The clock reads 5:05 now
 
 钟现在指着五点零五分
 
-讲课时间早已订好，认出钟现在指着五点零五分，才把原先的打算接到「我现在就讲」的意图上。
+讲者打算五点零五分开讲。他认出现在是五点零五分，原有打算便在此时成为立即开讲的意图。两处「现在」同属讲者眼下的处境。
 
 ~~~lean
-∀ read : Nat → Nat, (∀ t, Activated (fun n => n = 305) read t ↔ t = 305) ↔ read 305 = 305 ∧ ∀ t, read t = 305 → t = 305
+∀ {Context : Type} (observed intended : Context → Context), (∀ c, observed c = c) → (∀ c, intended c = c) → ∀ (plan notice intend act : Context → Prop), (∀ c, plan c → notice c → intend c) → ∀ (here : Context), plan here → observed here = intended here ∧ (notice (observed here) → intend (intended here)) ∧ ((intend here → act here) → ¬ act here → ¬ notice (observed here)) ∧ (notice (observed here) → ¬ act here → intend (intended here) ∧ ¬ (intend here → act here))
 ~~~
 
-**回译**　把五点零五记为第 305 分。若只靠这个读数激活打算，恰在规定时刻激活，等价于那时读对且别时不误报这个读数。
+**回译**　所见和所要做的都指向说话时的本人、此刻和此地，因而两处所指相同。若依原定计划，认出时刻就有了当下开讲的意图，那么意图能立即带出行动而仍错过开讲，可见时刻没有认出。若认出了仍未行动，意图便没能带出行动。
 
-**范围**　这里把日期、地点和说话人固定下来。证明检验凭一次读数辨认时刻的办法，后续行动能否成功另有条件。
+**范围**　Context 兼记人、时、地。没认出时刻，在理性行动者身上也会发生。认出了时刻却仍未行动，是布兰顿所说指示词使用中的意志薄弱，限于讲者已承认当下的要求却仍不为所动的情形。
 
 ### cycle
 
-[〈偏好的表达表达什么？〉2011 年稿页 10–11](<https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=10>) · [正文第 137 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L137) · [Lean 第 591 行](../arguments/Brandom.lean#L591)
+[〈偏好的表达表达什么？〉2011 年稿第 10–11、35–37、41–43 页](<https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=10>) · [正文第 173 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L173) · [Lean 第 731 行](../arguments/Brandom.lean#L731)
 
 > cyclical, intransitive choices
 
 循环而不传递的选择
 
-若三次选择形成严格循环，给各选项都配一个固定的效用数就得满足三个首尾相接的严格不等式。布兰顿由此转向选择行为同认可一种偏好的关系。
+若用效用最大化来定义偏好，见到甲胜乙、乙胜丙、丙胜甲，就只好说这里没有一套偏好。布兰顿要说明，仍可承认这几项选择倾向，考察哪些能一同作为行动的理由。
 
 ~~~lean
-∀ {X : Type} (a b c : X), ¬∃ u : X → Nat, u b < u a ∧ u c < u b ∧ u a < u c
+∀ {X : Type} (raw considered : X → X → Prop) (a b c : X), raw a b → raw b c → raw c a → (∀ x y z, considered x y → considered y z → considered x z) → (∀ x y, considered x y → ¬ considered y x) → (considered a b → considered b c → ¬ considered c a) ∧ ¬ (∀ x y, raw x y → considered x y)
 ~~~
 
-**回译**　固定同一背景，不能用一份自然数效用表同时严格排列甲胜乙、乙胜丙、丙胜甲。
+**回译**　设甲胜乙、乙胜丙、丙胜甲都在初步偏好中。若经审思保留的严格偏好可传递且不对称，保留前两项便不能再保留第三项，于是不能原样保留每一项初步偏好。
 
-**范围**　反例限制的是以同一组数值表示三次严格偏好的办法。要看说出偏好有什么后果，还得追踪当事人就后来的选择承担了什么。
+**范围**　以可传递而不对称的严格次序表达此例所需的相容要求。证明没有指定应改哪一项。第 42–43 页还区分了经审思的偏好和在约束下最大化所得的最终理由。
 
 ### ten
 
-[〈偏好的表达表达什么？〉页 36–37](<https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=36>) · [正文第 139 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L139) · [Lean 第 598 行](../arguments/Brandom.lean#L598)
+[〈偏好的表达表达什么？〉2011 年稿第 36–37 页，机场与河边](<https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=36>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L177) · [Lean 第 743 行](../arguments/Brandom.lean#L743)
 
 > the airport tomorrow morning at ten
 
 明天上午十点到机场
 
-我许诺明早十点送你去机场，仍能再许诺同一时刻送儿子去河边练赛艇。两处相距很远，两项各能履行却不能同履。许下第一项就没有资格再许第二项。
+明早十点既要送朋友去机场，又要送儿子去河边练赛艇。两处相距太远。已经许下的一个诺言会影响再许另一个诺言的资格。
 
 ~~~lean
-∀ {S : Type} (p q : S → Prop) (x y : S), p x → q y → (∀ z, p z → ¬q z) → x ≠ y ∧ (∃ s, p s) ∧ (∃ s, q s) ∧ ¬ Performable p q
+∀ {X Plan : Type} (undertaken entitled : X → Prop) (fulfil : Plan → X → Prop) (airport river : X), undertaken airport → undertaken river → (∀ p, fulfil p airport → ¬ fulfil p river) → (∀ x y, undertaken x → entitled y → Together fulfil x y) → undertaken airport ∧ undertaken river ∧ ¬ Together fulfil airport river ∧ ¬ entitled river ∧ ¬ entitled airport
 ~~~
 
-**回译**　若有去机场的安排和去河边的安排而任何安排都不能同做两事，这两份安排不同，两事各可做到却不可同做。
+**回译**　设两项诺言都已许下，没有一种安排能同时履行。若有资格作出的许诺须能同已许的诺言一并履行，就得出两诺仍都在身，却各自受另一诺所阻，不能对其中任何一个有资格。
 
-**范围**　时间和距离在证明中合成不能同时履行的条件。原文借这个例子区分能许下两个诺言与对两个诺言同时有资格。
+**范围**　限于同一人、同一时刻和所述距离。用能否一并履行作此例中资格的必要条件。作者由此转向有资格的实践承诺怎样提供行动理由。
 
 ## 三角性、点引号和表达式的功能
 
 ### german
 
-[〈塞拉斯、康德与独立于心灵的世界的结构〉2026 年 5 月 14 日稿，页 27](<https://sites.pitt.edu/~rbrandom/Texts/SKSMIW%2026-5-14%20d.pdf#page=27>) · [正文第 245 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L245) · [Lean 第 120 行](../arguments/Brandom.lean#L120)
+[〈塞拉斯、康德与独立于心灵的世界的结构〉2026 年 5 月 14 日稿，页 27](<https://sites.pitt.edu/~rbrandom/Texts/SKSMIW%2026-5-14%20d.pdf#page=27>) · [正文第 283 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L283) · [Lean 第 136 行](../arguments/Brandom.lean#L136)
 
 > obligate monoglot German speakers
 
 只能说德语的人
 
-布兰顿解释塞拉斯的分配式单称词时，区分我们用来示范的英语词，和所谈世界中起相应作用的一次次德语用例。
+说英语的描述者可以把自己的表达式放进点引号，指明一个只有德语使用者的世界里担当相同推论作用的用例。
 
 ~~~lean
-∀ {T R : Type} (role : T → R) (there en : T → Prop) (e g : T), en e → (∀ x, there x → ¬en x) → there g → role g = role e → ¬there e ∧ (∃ x, there x ∧ role x = role e) ∧ ¬∃ x, there x ∧ en x
+∀ {Token Role : Type} (job : Token → Role) (inside english : Token → Prop) (sample word : Token), english sample → (∀ t, inside t → ¬ english t) → inside word → job word = job sample → (¬ inside sample ∧ (∃ x, inside x ∧ job x = job sample) ∧ (∀ x, inside x → (job x = job sample ↔ job x = job word)))
 ~~~
 
-**回译**　被谈的世界没有英语标记，那里却有和我们用的英语样本担当同一作用的标记。示范样本本身不在那个世界中。
+**回译**　设所说的世界没有英语用例，那里有一个德语用例同我们展示的英语样本作用相同。英语样本本身在该世界之外。在那里依它找得到相应的用例，改以这个德语用例为样本，依作用挑出的仍是同一批。
 
-**范围**　证明把角色当作归类的依据。若所谈世界中从未有过说话者，就需另行说明能否算入仅仅可能的语言。
+**范围**　作用相同是解释中给出的归类条件。布兰顿这里说的是已有言语活动的世界。完全没有这种活动的世界留到下文另论。
 
 ## 同一指示对象上的相容与排斥
 
 ### triangle
 
-[《对象和属性的形而上学三论》第一篇第 IV–V 节，页 17–21](<https://sites.pitt.edu/~rbrandom/Texts/Three_Essays_on_the_Metaphysics_of_Objec%20(1).pdf#page=18>) · [正文第 255 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L255) · [Lean 第 610 行](../arguments/Brandom.lean#L610)
+[《对象和属性的形而上学三论》第一篇第 IV 节，第 17–18 页](<https://sites.pitt.edu/~rbrandom/Texts/Three_Essays_on_the_Metaphysics_of_Objec%20(1).pdf#page=18>) · [正文第 295 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L295) · [Lean 第 761 行](../arguments/Brandom.lean#L761)
 
-> unit of account
+> an anaphoric dependent recollecting the original tokening
 
-判定不相容时所用的同一单位
+回指最初那次使用的后续表达
 
-「那」若回指第一次说的「这」，最初的指示便能在另一次判断中继续起作用。三角与圆的排斥要落实到这同一项上。
+「那是圆的」里的「那」如果回指先前说「这是三角的」时所指的那一项，前后所说的形状就落在同一处。布兰顿把整条回指链称为计算不相容的单位。
 
 ~~~lean
-∀ {T U : Type} (k : T → U) (a b : T), TwoFeatures (k a) (k b) ↔ k a ≠ k b
+∀ {T U : Type} (anchor : T → U) (refersBack : T → T → Prop) (triangular circular : U → Prop), (∀ u t, refersBack u t → anchor u = anchor t) → (∀ x, triangular x → ¬ circular x) → ∀ (here that : T), Recollect refersBack here that → triangular (anchor here) → anchor that = anchor here ∧ ¬ circular (anchor that)
 ~~~
 
-**回译**　两个单位有别，当且仅当能选出一对处处互斥的谓词，分别适用于这两次指示所依的单位。
+**回译**　若每一回指都保留前项所指，三角和圆又不能同属一个单位，那么最初所指是三角的，沿这条链回指所得的仍是原来那一项，也就不是圆的。
 
-**范围**　反向取单点谓词。若已有指定的三角和圆两个性质，分属不同单位只让这项排斥不生效，并不保证形状属实。
+**范围**　只涉及相连的各次指示。另起一次指示时，是否仍指同一项要另行辨明。
 
 ## 相互承认、先例的重述与宽恕
 
 ### precedent
 
-[〈法律概念确定的黑格尔式模型〉页 33–36](<https://sites.pitt.edu/~rbrandom/Texts/A_Hegelian_Model_of_Legal_Concept_Determ.pdf#page=17>) · [正文第 261 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L261) · [Lean 第 232 行](../arguments/Brandom.lean#L232)
+[〈法律概念确定的黑格尔式模型〉第 32–36 页，先例的选取与回顾性的重述](<https://sites.pitt.edu/~rbrandom/Texts/A_Hegelian_Model_of_Legal_Concept_Determ.pdf#page=17>) · [正文第 305 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L305) · [Lean 第 309 行](../arguments/Brandom.lean#L309)
 
-> Prior uses do not determine
+> a retrospective notion of rationally reconstructing
 
-先前的用法并不决定……
+回顾既往而加以理性重构的观念
 
-没有预先规定的成文法或定义时，法官须选出哪些判决是先例，说明新旧案件的哪些相似之处足以支持沿用先例。
+法官挑出旧案中可以援引的先例和要紧的事实，在判决理由中说明新判如何同这些先例相合。后任也要决定哪些判决及理由仍应沿用。
 
 ~~~lean
-∀ {X : Type} (record decide : X → Prop) (n : X), ¬record n → ∃ f g : X → Prop, Answerable record decide f ∧ Answerable record decide g ∧ f n ∧ ¬g n
+∀ {Case Reason : Type} (fits : Reason → Case → Prop) (cited : Case → Prop) (present : Case) (later : Case → Prop), later present → ((∀ r, Account fits (Add cited present) r ↔ Account fits cited r ∧ fits r present) ∧ (∀ r, Account fits later r → fits r present ∧ Account fits (fun c => cited c ∧ later c) r))
 ~~~
 
-**回译**　一个案子从未收在记录中，就有两种分类在旧案上都照原判，在此案却相反。
+**回译**　一种理由能说明本案与选作先例的各案，恰在它既说得通所选的旧判，又说得通本案。后任若将本案列为先例，能说明其所选各案的理由就须也说明本案，以及前后两次都选中的旧案。
 
-**范围**　模型只保留旧案判决的结果。要评价判决的理由，还得考察法官如何重述旧案、后人怎样援引这次判决。
+**范围**　这里逐案检查同一种理由所能说明的判决。哪些事实相关、说明是否令人信服仍待判断。后任所举理由可以有别于本案所用的理由。
 
 ## 不相容语义学中的持续性与切规则
 
 ### spread
 
-[《在说与做之间》第五讲，附录一 2.1，页 143](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=170>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L271) · [Lean 第 254 行](../arguments/Brandom.lean#L254)
+[《在说与做之间》第五讲，附录一 2.1，页 143](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=170>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L317) · [Lean 第 337 行](../arguments/Brandom.lean#L337)
 
 > Weakening
 
 弱化
 
-一批句子若能同结论列中的每句话分别冲突，就拿来同前提合并，考察合并后是否总不融贯。这种读法把右侧多项当作析取。
+给结论列添项后，能同每个候选结论分别冲突的检验集也一定同旧的各项分别冲突。由原后承，它与旧前提合在一起就不融贯。
 
 ~~~lean
 ∀ {F : Type} (I : Batch F → Prop), Persists I → ∀ X Y U V, Consequence I X Y → Consequence I (Join X U) (Join Y V)
 ~~~
 
-**回译**　若不融贯在所有有关扩充下都保留，那么一条成立的后承，任给前提或结论添项仍成立。
+**回译**　若不融贯在所有扩充下都保持，一条已经成立的后承任给前提或结论添项仍成立。
 
-**范围**　书中右侧限于有限集，这里证明推广到任意右集的同一条款。左侧添项用到持续性，右侧添项只减少检验对象。
+**范围**　第 142 页把右侧限为有限集。这里同一条款也可用于任意右集。左侧添项要用到持续性，右侧添项只会缩小须检查的范围。
 
 ### mixing
 
-[《在说与做之间》第五讲，附录一 2.2，页 143](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=170>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L271) · [Lean 第 261 行](../arguments/Brandom.lean#L261)
+[《在说与做之间》第五讲，附录一 2.2，页 143](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=170>) · [正文第 319 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L319) · [Lean 第 344 行](../arguments/Brandom.lean#L344)
 
 > Cut
 
 切
 
-第一条后承把 p 列为候选结论之一，第二条用 p 作前提。检验时把第二条的其余前提并到原来的检验集中。
+第一条后承把 p 列为候选结论之一，第二条用 p 作前提。先就第二条把它的其余前提 U 并入检验集，得到同 p 的冲突。
 
 ~~~lean
 ∀ {F : Type} (I : Batch F → Prop), Persists I → ∀ X Y U V p, Consequence I X (Add Y p) → Consequence I (Add U p) V → Consequence I (Join X U) (Join Y V)
 ~~~
 
-**回译**　若不融贯向上保持，由 X 得 Y 或 p，且由 U 和 p 得 V，就能合用 X 和 U，得到 Y 或 V。
+**回译**　若不融贯向上保持，由 X 得 Y 中某项或 p，又由 U 和 p 得 V 中某项，就能合用 X 和 U，得到 Y 或 V 中某项。
 
-**范围**　两处背景可以不同。合并前提后，还要保留检验集与第一条其余候选结论的每一项冲突，这里用到了持续性。
+**范围**　两处背景可以不同。添入 U 后，检验集与 Y 中每一项的冲突还须保留，这里用到了持续性。
 
 ### finiteCaveat
 
-[《在说与做之间》页 141–143，持续性公式与 2.1](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=168>) · [正文第 275 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L275) · [Lean 第 293 行](../arguments/Brandom.lean#L293)
+[《在说与做之间》第五讲技术附录一，第 141–143 页，持续性、后承与弱化](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=168>) · [正文第 323 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L323) · [Lean 第 378 行](../arguments/Brandom.lean#L378)
 
 > For ﬁnite X, Y
 
 对有限的 X、Y
 
-第 141 页把持续性的量词写在有限集上，第 142 页用整个幂集来定义后承。此处用一个只含原子句的例子检验两条合用的结果。
+附录第 141 页在持续性公理里明写有限，第 142 页后承定义所用的检验集则取自整个幂集。从 p 得 p 只须原样用回同一个冲突。
 
 ~~~lean
-FiniteUp Unusual ∧ Unusual (One 0) ∧ Consequence Unusual (One 2) (One 2) ∧ ¬ Consequence Unusual (Add (One 2) 1) (One 2)
+∀ {F : Type} (bad : Batch F → Prop), FiniteUp bad → ∀ (p q : F), Consequence bad (One p) (One p) ∧ (¬ Consequence bad (Add (One p) q) (One p) ↔ ∃ z, ¬ FiniteBatch z ∧ bad (Add z p) ∧ ¬ bad (Join z (Add (One p) q)))
 ~~~
 
-**回译**　给定的不融贯判准满足任意两有限集间的持续性，单含零已不融贯。从二得二成立，添一为前提却不成立。
+**回译**　若不融贯在有限集间向上保持，则从 p 得 p 成立。添 q 为前提后这条后承失效，恰在能找到一个无限检验集，添 p 时不融贯，添 p 和 q 时却融贯。
 
-**范围**　前提和结论都有限，区分它们的是一个无限检验集。若检验也限于有限，或持续性遍及任意扩充，此反例就被挡住。
+**范围**　有限集以空集、单集和有限次并集生成。由后承失效取得见证时用经典逻辑。这条等价只说明失效需要怎样的见证。
 
 ### witnessExtension
 
-[《在说与做之间》页 142，后承定义前后](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169>) · [正文第 275 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L275) · [Lean 第 314 行](../arguments/Brandom.lean#L314)
+[《在说与做之间》第 142 页后承定义，参第 141 页持续性公理。有限见证为本项目所加](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169>) · [正文第 325 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L325) · [Lean 第 408 行](../arguments/Brandom.lean#L408)
 
 > X can be an inﬁnite set
 
 X 可以是无限集
 
-第 142 页允许无限前提。为把有限部分上的检验延伸到全体，这里另约定，一组句子不融贯当且仅当其中一组有限的句子已不融贯。
+第 142 页允许无限前提。本项目从第 141 页给出的有限持续性出发，考察把一组句子中已有有限部分不融贯作为全组不融贯的判准。
 
 ~~~lean
-∀ {F : Type} (small I : Batch F → Prop), (∀ X, I X ↔ ∃ Y, small Y ∧ Sub Y X ∧ I Y) → Persists I
+∀ {F : Type} (bad : Batch F → Prop), FiniteUp bad → ((∀ x, FiniteBatch x → (ByWitness bad x ↔ bad x)) ∧ Persists (ByWitness bad) ∧ (∀ other, Persists other → (∀ x, FiniteBatch x → bad x → other x) → ∀ x, ByWitness bad x → other x))
 ~~~
 
-**回译**　若任一集不融贯恰在它含某个小而不融贯的子集，那么所有扩充都保持不融贯。
+**回译**　这样延伸，在有限集上恰好保留原判，对一切扩充都保持不融贯。一切保留有限集原有不融贯判断且在扩充下保持的判准，都得承认这个延伸所判的不融贯。
 
-**范围**　小可以取作有限。双向条件说的是同一框架中哪些集合不融贯。附录三的紧致性还涉及选取框架。
+**范围**　这是使原先有限不融贯判断都保持下去的最小延伸。只说同一个框架内的扩充。附录三谈紧致性，还涉及可否找到框架。
 
 ### collapseBox
 
-[《在说与做之间》页 142–144，LI 与 3.1–3.3](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L277) · [Lean 第 328 行](../arguments/Brandom.lean#L328)
+[《在说与做之间》页 142–144，LI 与 3.1–3.3](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169>) · [正文第 329 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L329) · [Lean 第 431 行](../arguments/Brandom.lean#L431)
 
 > L Introduction
 
 必然算子的引入
 
-第 142 页关于必然的子句中，第二项要求有一份相容的材料推不出 p。后承符号上的斜划影响这项要求的方向。
+依第 142 页 LI，若 X 本来融贯，添入「必然 p」后不融贯，就有一组与 X 相容的材料推不出 p。后承符号上有一斜划。
 
 ~~~lean
 ∀ {F : Type} (I : Batch F → Prop) (L : F → F), Persists I → LI I L → ∀ X p, I (Add X (L p)) ↔ I X ∨ ¬ Forces I NoItems p
 ~~~
 
-**回译**　依 LI 和一般持续性，给 X 添入「必然 p」后不融贯，恰在 X 本已不融贯，或者空前提推不出 p 时。空前提若能推出 p，任一候选材料都能推出 p。若推不出，在 X 融贯时空集自己就是所需的相容材料。
+**回译**　依 LI 和一般持续性，给 X 添入「必然 p」后不融贯，恰在 X 本已不融贯，或者空前提推不出 p 时。
 
-**范围**　分情况时用了经典逻辑。有效性始终相对于给定的不相容框架。
+**范围**　空前提若能推出 p，任何材料都能推出 p。若推不出，在 X 融贯时空集自己就是所需的相容材料。分情况时用了经典逻辑。
 
 ### modalT
 
-[《在说与做之间》第五讲，附录一 3.5，页 144](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=171>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L277) · [Lean 第 353 行](../arguments/Brandom.lean#L353)
+[《在说与做之间》第五讲，附录一 3.5，页 144](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=171>) · [正文第 331 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L331) · [Lean 第 456 行](../arguments/Brandom.lean#L456)
 
 > T axiom
 
 模态公理 T
 
-若 X 本来融贯，添 p 却会冲突，空前提就推不出 p。用空集作与 X 相容的材料，LI 也使 X 与「必然 p」冲突。
+若 X 本来融贯，添 p 却冲突，空前提就推不出 p。取空集作与 X 相容的材料，LI 也使 X 与「必然 p」冲突。
 
 ~~~lean
 ∀ {F : Type} (I : Batch F → Prop) (L : F → F), Persists I → LI I L → ∀ p, Forces I (One (L p)) p
 ~~~
 
-**回译**　以 LI 和一般持续性为条件，凡添入 p 就不融贯的检验集，添入「必然 p」也不融贯，故由「必然 p」可得 p。
+**回译**　以 LI 和一般持续性为条件，凡添入 p 就不融贯的检验集，添入「必然 p」也不融贯。因而由「必然 p」能得 p。
 
-**范围**　这是单一结论后承。用到的检验项是同一框架中的句子集。
+**范围**　这是单一结论的后承。检验集取同一框架中的句子集。
 
 ### necessitate
 
-[《在说与做之间》第五讲，附录一 3.4，页 144](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=171>) · [正文第 277 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L277) · [Lean 第 366 行](../arguments/Brandom.lean#L366)
+[《在说与做之间》第五讲，附录一 3.4，页 144](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=171>) · [正文第 331 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L331) · [Lean 第 469 行](../arguments/Brandom.lean#L469)
 
 > Necessitation
 
 必然化
 
-若空前提可推出 p，扩大前提以后也能推出 p。于是 LI 中找得到相容材料却推不出 p 的条件不可能满足。
+若空前提可推出 p，扩大前提以后也能推出 p。于是 LI 中有相容材料却推不出 p 的条件不能满足。
 
 ~~~lean
 ∀ {F : Type} (I : Batch F → Prop) (L : F → F), Persists I → LI I L → ∀ p, Forces I NoItems p → Forces I NoItems (L p)
@@ -530,224 +530,224 @@ X 可以是无限集
 
 **回译**　给定一般持续性和 LI，凡由空前提可推出的 p，空前提也可推出「必然 p」。
 
-**范围**　前一项的前提必须为空。若给定某些特定前提才能推出 p，就不能据此排除别的材料推不出 p。
+**范围**　第一步的前提须为空。若给定某些特定前提才能推出 p，就不能据此排除别的材料推不出 p。
 
 ## 可撤销的理由、不相容的对称性与弱化
 
 ### asymmetry
 
-[赫洛比尔、布兰顿《逻辑的理由，理由的逻辑》第一章布兰顿执笔，页 50](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=22>) · [正文第 285 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L285) · [Lean 第 132 行](../arguments/Brandom.lean#L132)
+[赫洛比尔、布兰顿《逻辑的理由，理由的逻辑》第一章，布兰顿执笔，第 50 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=22>) · [正文第 339 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L339) · [Lean 第 150 行](../arguments/Brandom.lean#L150)
 
-> This argument is not decisive
+> mere commitment to B precludes entitlement to A
 
-到这里论证还没有决定性
+仅仅承担 B 就排除对 A 的资格
 
-第 50 页指出，从承诺 A 排除对 B 的资格，可以得出两项资格不能并存。若要从承诺 B 排除对 A 的资格，还得另给理由。
+布兰顿区分了不能同时有两项资格和承担一项就排除另一项资格。后者在当事人没有资格承担头一项时仍然起作用。
 
 ~~~lean
-∃ a b ea eb : Bool → Prop, (∀ k, ea k → a k) ∧ (∀ k, eb k → b k) ∧ (∃ k, ea k) ∧ (∃ k, eb k) ∧ Bars a eb ∧ (∀ k, ¬ (ea k ∧ eb k)) ∧ ¬ Bars b ea
+∀ {S : Type} (a b ea eb : S → Prop), Bars a eb → (((∀ s, ea s → a s) → ∀ s, ¬ (ea s ∧ eb s)) ∧ ((∀ s, ¬ (ea s ∧ eb s)) → (Bars b ea ↔ ∀ s, b s → ¬ eb s → ¬ ea s)))
 ~~~
 
-**回译**　有两种记分状态，各项资格都连着相应承诺且各有实例。承担 A 时无 B 的资格，两资格从未并存，承担 B 却仍可有 A 的资格。
+**回译**　若承担 A 排除对 B 的资格，且只计已承担的 A 的资格，两项资格便不能并存。既知不能并存，要得到承担 B 也排除对 A 的资格，余下恰须说明，已承担 B 却无 B 的资格时，也不能对 A 有资格。
 
-**范围**　这个例子检验由资格不能并存到承诺反向排斥资格的一步。作者在第 51–52 页转而考察对话中怎样提出反对。
+**范围**　a、b 表承担承诺，ea、eb 表有相应的资格。由 ea 得 a 是这里第一步明加的读法。第二步只用到两项资格不能并存，分出反向排斥还须涵盖的情形。
 
 ### reassertion
 
-[同书第一章页 51，撤回后重说的论证](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=23>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L287) · [Lean 第 146 行](../arguments/Brandom.lean#L146)
+[同书第一章页 51，撤回后重说的论证](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=23>) · [正文第 341 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L341) · [Lean 第 161 行](../arguments/Brandom.lean#L161)
 
 > immediately reassert A
 
 随即重新断言 A
 
-先收回 A，保留 B，再重说 A。若只准用留下的 B 挑战刚说的 A，重现原先的反对就需要从 B 到 A 的排斥。
+西蒙内利的论证从先说 A 后说 B 讲起。A 排除对 B 的资格，发言人因而受到质疑。他收回 A，留下 B，随即再说 A。
 
 ~~~lean
-∀ {X : Type} (f : X → X → Prop), (∀ x y, f x y → Blocks f (fun u => u = y) x) ↔ ∀ x y, f x y → f y x
+∀ {A : Type} (conflict : A → A → Prop) (x y : A), conflict x y → (Blocks conflict (fun z => z = x) y ∧ (Blocks conflict (fun z => z = y) x ↔ conflict y x) ∧ ((∀ u v, Blocks conflict (fun z => z = u) v → Blocks conflict (fun z => z = v) u) ↔ ∀ u v, conflict u v → conflict v u))
 ~~~
 
-**回译**　若曾可凭 x 反对 y，留下 y 单独反对重提的 x 总能奏效，恰当且仅当排斥关系对称。
+**回译**　原先凭 A 可反对 B。只凭留下的 B 反对刚重说的 A，恰以 B 排除对 A 的资格为条件。要求对每一对这样的承诺都能在重说时反过来提出异议，就等于要求排斥关系对称。
 
-**范围**　这里每次只许从留下的一项出发，质疑刚重提的一项。这一限制决定了为何需要反向排斥。
+**范围**　每次只用一项已经承担的承诺反对刚说的那一句。按整套承诺重新指出问题，见下一条。
 
 ### reconsider
 
-[同书第一章页 52，检查全部承诺](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=24>) · [正文第 287 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L287) · [Lean 第 199 行](../arguments/Brandom.lean#L199)
+[同书第一章页 52，检查全部承诺](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=24>) · [正文第 345 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L345) · [Lean 第 236 行](../arguments/Brandom.lean#L236)
 
 > whole set of commitments
 
 整套承诺
 
-依作者提出的整套检查，若 A 排斥 B，先说谁都能查出 B 无资格。这个结果还没有判定重说的 A 自己无资格。
+布兰顿要求就整套承诺评定资格，两人所承担的完全相同，不能只因承诺的取得次序不同便作出不同评定。
 
 ~~~lean
-∀ {A : Type} (f : A → A → Prop) (x y : A), f x y → Objection f (fun z => z = x ∨ z = y) ∧ Objection f (fun z => z = y ∨ z = x)
+∀ {X : Type} (bar : X → X → Prop) (g d : X → Prop), (∀ a, g a ↔ d a) → ((∀ a, Blocks bar g a ↔ Blocks bar d a) ∧ (Objection bar g ↔ Objection bar d) ∧ (∀ x y, g x → g y → bar x y → Objection bar g ∧ Objection bar d ∧ (¬ bar y x → ¬ Blocks bar (fun z => z = y) x)))
 ~~~
 
-**回译**　只要有 x 指向 y 的一项排斥，每次在全部承诺中重新寻找有向冲突，先后两种次序都能报告有问题。
+**回译**　给定同一排斥关系，两份记录若逐项包含同样的承诺，那么任取一项，两份记录中都有或都没有能排斥其资格的承诺。整套记录有没有内部冲突，结果也相同。若两项都在，A 排斥 B，两次都有冲突。若 B 不排斥 A，就仍不能单凭 B 反对 A。
 
-**范围**　重查整套承诺能发现同一项 B 失去资格。若反对的对象限定为刚重说的 A，就还需要排斥关系指向 A。
+**范围**　逐项比较用不到排斥关系对称。最后一步调用上一条，回到西蒙内利所说的异议。两次都能指出 B 的问题，与第二次可以指出 A 本身的问题，条件各有不同。
 
 ### weakening
 
-[同书第二章布兰顿执笔，页 79，转引 Hlobil 2016 的推演](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=25>) · [正文第 293 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L293) · [Lean 第 166 行](../arguments/Brandom.lean#L166)
+[同书第二章布兰顿执笔，页 79，转引 Hlobil 2016 的推演](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=25>) · [正文第 351 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L351) · [Lean 第 186 行](../arguments/Brandom.lean#L186)
 
 > forces MO (Hlobil, 2016)
 
 使单调性成为推论结果（赫洛比尔，2016）
 
-条件句若能把加前提后的推论双向明说，再许直接取用已列前提和累积传递，便能把任意新增的一项送入原有前提。
+从 Γ、A、B 取出 A，再把 B 写进条件句前件。用 Γ 能推出 A 和累积传递，便可删去用作前提的 A，随后把 B 放回前提。
 
 ~~~lean
 ∀ {S : Type} (R : (S → Prop) → S → Prop) (imp : S → S → S), Containment R → DD R imp → CT R → ∀ g a b, R g a → R (Add g b) a
 ~~~
 
-**回译**　包含、双向条件式规则和共用背景的单项切同时成立，那么任意添加一条前提不会丢掉原结论。
+**回译**　若前提中的每句都能推出，添前提与引入条件句可双向换写，又可在相同背景下切去已得的一项结论，则由 Γ 得 A 后，任添一句 B 仍得 A。
 
-**范围**　条件句是所研究语言中的表达式。证明每次增加一条前提，重复有限次即可增加有限项。对任意无限扩充还须另给理由。
+**范围**　只需单项累积传递和一次一项的包含。可以重复有限次。对任意无限扩充还须另给理由。
 
 ### definiteCost
 
-[同书第二章页 80，保守扩充的代价](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=26>) · [正文第 293 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L293) · [Lean 第 174 行](../arguments/Brandom.lean#L174)
+[同书第二章页 80，保守扩充的代价](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=26>) · [正文第 353 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L353) · [Lean 第 194 行](../arguments/Brandom.lean#L194)
 
 > forego CT as a global principle
 
 放弃把累积传递当作全局原则
 
-以企鹅使通常的飞行推断失效为例。保留反例、前提包含规则及能明说推论的条件式，便须限制累积传递的适用。
+从崔弟是鸟通常可推出它会飞。若再添它是企鹅，原来的推论就不成立。用条件句说出原有推论的工作还须保留这种差别。
 
 ~~~lean
 ∀ {S : Type} (R : (S → Prop) → S → Prop) (imp : S → S → S), Containment R → DD R imp → ∀ (g : S → Prop) (a b : S), R g a → ¬R (Add g b) a → ¬ CT R
 ~~~
 
-**回译**　原推论在添加某项后失效，在包含与条件式双向规则下，就不能再对这套关系无条件使用累积传递。
+**回译**　若原来能推出 A，添 B 后却推不出 A，同时保留包含和条件句的双向规则，累积传递就不能通用于这套推论。
 
-**范围**　这里以扩充后仍保留旧推论的成败为条件。第三章第 114 页的事实 3 另就 NMMS 给出保守扩充的结果。
+**范围**　由上一条，若累积传递通用，添 B 后仍可推出 A。第三章第 114 页的事实 3 另就 NMMS 给出保守扩充的结果。
 
 ### downward
 
-[同书第四章 Hlobil 执笔，页 201，命题 53](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%204.pdf#page=44>) · [正文第 297 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L297) · [Lean 第 207 行](../arguments/Brandom.lean#L207)
+[同书第四章，赫洛比尔执笔，第 201 页命题 53，参第 177 页假设 39 和第 178–179 页的后承定义](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%204.pdf#page=44>) · [正文第 359 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L359) · [Lean 第 265 行](../arguments/Brandom.lean#L265)
 
 > Downward-Closure
 
 可能状态向下封闭
 
-原先使前提真、使结论假的事态合在一起已不可能。若可能性向所有部分传递，再添别的事态也无法使这个整体变得可能。
+赫洛比尔用前提的使真者同结论的使假者融合成事态。所得全部事态都不可能，便有相应的后承。第 201 页用假设 39 给所取的事态各配一句话。
 
 ~~~lean
-∀ {X : Type} (p : X → Prop) (join : X → X → X), (∀ a b, p (join a b) → p a) ↔ ∀ s : X → Prop, (∀ a, s a → ¬p a) → ∀ a b, s a → ¬p (join a b)
+∀ {S C : Type} (possible : S → Prop) (fuse : S → S → S) (states : C → S → Prop) (append : C → C → C), (∀ c d v, states (append c d) v → ∃ s t, states c s ∧ v = fuse s t) → (∀ s t, ∃ c d, (∀ v, states c v ↔ v = s) ∧ (∀ v, states d v ↔ v = t) ∧ states (append c d) (fuse s t)) → ((∀ s t, possible (fuse s t) → possible s) ↔ (∀ c d, TMValid possible states c → TMValid possible states (append c d)))
 ~~~
 
-**回译**　合并后可能就要求原状态可能，等价于任取一批不可能的状态，它们各自再合并任何状态都仍不可能。
+**回译**　若加上材料后每个所得事态都含有原来的某个事态作部分，任意两个事态又都能分别单独表示，合用时得到二者的融合，那么，融合为可能就要求部分也可能，恰好等价于后承在添加材料后仍成立。
 
-**范围**　反向证明要用单个事态作检验。第 177 页假设 39 保证可以给这样的事态配一句话，使它成为该句话唯一的使真者。
+**范围**　states 给出每组前提、结论所对应的事态。正向只用到增添材料后仍能找出原来的部分。反向要能表示所取的两个事态。第 201 页以假设 39 和使真者的融合来保证后者。
 
 ### transport
 
-[同书第五章 Hlobil 执笔，页 213–215，定义 63–65](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=6>) · [正文第 299 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L299) · [Lean 第 184 行](../arguments/Brandom.lean#L184)
+[同书第五章，赫洛比尔执笔，第 213–215 页，定义 63–65](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=6>) · [正文第 363 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L363) · [Lean 第 213 行](../arguments/Brandom.lean#L213)
 
 > parallel additions of premises or conclusions
 
 平行地添加前提或结论
 
-第五章以可使候选推论成立的附加背景的范围来规定角色。在各对背景下同成同败的候选推论，算起同一种作用。
+一组候选推论的范围由各自的范围取交集而成。只有给组中每项平行添入同样的前提和结论都能得到好推论，这一对添项才算在内。
 
 ~~~lean
-∀ {F : Type} (good : (F → Prop) → (F → Prop) → Prop) (p q u v : F → Prop), (∀ a b, Robust good p q a b ↔ Robust good u v a b) → ∀ i j a b, Robust good (Join p i) (Join q j) a b ↔ Robust good (Join u i) (Join v j) a b
+∀ {F : Type} (ok h k : (F → Prop) → (F → Prop) → Prop), (∀ x y, Range ok h x y ↔ Range ok k x y) → ∀ (a b x y : F → Prop), Range ok (Extend h a b) x y ↔ Range ok (Extend k a b) x y
 ~~~
 
-**回译**　两项在每种前提和结论的添加下同成同败，先给它们添上同一对材料，以后仍同成同败。
+**回译**　两组候选推论若有相同的反事实稳定范围，给两组里的每一项先添入同样的前提和结论，再检验任意一对添项，仍会同时通过或同时不通过。
 
-**范围**　集合并的结合律让两次添加可以合成一次。每项推论自身的成败仍能改变。这里先取单个候选，书中还处理候选推论的集合。
+**范围**　把两次添项按前提、结论分别合并，便可使用原有的范围相等。成组比较允许每组内部有多项，单项代换是其中的特例。
 
 ## 佩德罗例中的前提替换和结论替换
 
 ### roles
 
-[赫洛比尔、布兰顿合著《逻辑的理由，理由的逻辑》第五章，赫洛比尔主笔，页 278 注 16，参布兰顿 2025 年讲稿注 50](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=69>) · [正文第 303 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L303) · [Lean 第 388 行](../arguments/Brandom.lean#L388)
+[《逻辑的理由，理由的逻辑》第五章，赫洛比尔主笔，第 278 页注 16，参布兰顿 2025 年讲稿第 97 页注 50](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=69>) · [正文第 369 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L369) · [Lean 第 491 行](../arguments/Brandom.lean#L491)
 
 > context-mixing Cut
 
 允许合并背景的切规则
 
-合著书注 16 从前提替换推到反向的结论替换。把中间用到的单句后承也列出来，就可以核对三种检验。
+赫洛比尔从前提位置的替换推出结论位置的反向替换，布兰顿在讲稿注 50 又把这两项同原来的单句推论并列。
 
 ~~~lean
 ∀ {F : Type} (R : Seq F), (∀ x, Internal R x x) → MixCut R → ∀ a b, (PreRole R a b ↔ Internal R a b) ∧ (EndRole R a b ↔ Internal R a b)
 ~~~
 
-**回译**　若每句支持自身又允许合并背景来切，从甲到乙，恰在任何用乙作前提的好推论都能换上甲，也恰在任何得甲为结论的好推论都能换成得乙。
+**回译**　若每句都推出自身，又允许合并两段背景来切，从甲能推出乙，恰在凡用乙作前提的好推论都能换上甲，也恰在凡得甲为结论的好推论都能换成得乙。
 
-**范围**　单句自反已够，不必要求一般包含。合并背景的切强于只在同一背景内转接的规则。
+**范围**　证明只用单句自反。合并背景的切允许两段各有其余前提和结论，强于只在同一背景下转接。
 
 ### pedro
 
-[布兰顿 2025 年普芬道夫讲座第三讲，页 97 注 50，对照页 73](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97>) · [正文第 305 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L305) · [Lean 第 419 行](../arguments/Brandom.lean#L419)
+[2025 年普芬道夫讲座第三讲第 97 页及注 50，对读第 73 页和合著书第一章第 50 页](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97>) · [正文第 373 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L373) · [Lean 第 520 行](../arguments/Brandom.lean#L520)
 
 > ‘Pedro is a donkey’ implies ‘Pedro is a mammal,’
 
 「佩德罗是驴」推出「佩德罗是哺乳动物」
 
-把佩德罗可能是驴或是另一种哺乳动物作为两种情况，核对讲义第 73 页、第 97 页首段和注 50 所列的替换方向。
+讲稿第 97 页说前提处以驴替哺乳动物，结论处以哺乳动物替驴。合著书第一章举水豚说明，承认佩德罗是哺乳动物仍可否认它是驴。
 
 ~~~lean
-let D := fun x : Bool => x = true; let M := fun _ : Bool => True; PreRole Animals D M ∧ EndRole Animals D M ∧ ¬PreRole Animals M D ∧ ¬EndRole Animals M D
+∀ {F : Type} (r : Seq F), (∀ p, Internal r p p) → MixCut r → ∀ (donkey mammal capybara : F), Internal r donkey mammal → Internal r capybara mammal → ¬ Internal r capybara donkey → PreRole r donkey mammal ∧ EndRole r donkey mammal ∧ ¬ PreRole r mammal donkey ∧ ¬ EndRole r mammal donkey
 ~~~
 
-**回译**　在只有驴和另一只非驴哺乳动物的保真解释里，哺乳动物前提可换作驴，驴结论可放宽为哺乳动物。两个反方向都有反例。
+**回译**　若每句都推出自身又可合并背景来切，从驴得哺乳动物，从水豚也得哺乳动物却不能得驴，那么以前提驴替哺乳动物、以结论哺乳动物替驴都保留原推论。两个反方向都不通。
 
-**范围**　讲义注 50 所用的方向与此一致。第 73 页两处范围包含及第 97 页首段的真子集说法方向相反。
+**范围**　以「佩德罗是水豚」来试反向替换。这里说的是一种可能。依附加背景范围的定义和第 97 页注 50 取替换方向。第 73 页两处包含式和第 97 页首段所述的方向另见正文。
 
 ### three
 
-[第五章命题 95 页 243，参 2025 年讲稿页 97–98](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=34>) · [正文第 309 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L309) · [Lean 第 461 行](../arguments/Brandom.lean#L461)
+[《逻辑的理由，理由的逻辑》第五章第 243 页命题 95，参普芬道夫讲座第 97–98 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=34>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L379) · [Lean 第 545 行](../arguments/Brandom.lean#L545)
 
 > all conic implication-space models
 
 所有锥形推论空间模型
 
-在一份三值赋值下，分别把待换句放在前提位置和结论位置，检验替换后哪些后承得以保存。
+严格至宽容后承要求，前提全取高值时至少有一个结论不取低值。考察单句之间的推论，也可以把它们放进任意前提或结论背景考察替换。
 
 ~~~lean
-∀ {a b : Val}, (Internal ST a b ↔ (Strict a → Tolerant b)) ∧ (PreRole ST a b ↔ (Strict a → Strict b)) ∧ (EndRole ST a b ↔ (Tolerant a → Tolerant b))
+∀ {F : Type} (v : F → Val) (a b : F), (Internal (ST v) a b ↔ (Strict (v a) → Tolerant (v b))) ∧ (PreRole (ST v) a b ↔ (Strict (v a) → Strict (v b))) ∧ (EndRole (ST v) a b ↔ (Tolerant (v a) → Tolerant (v b)))
 ~~~
 
-**回译**　把前提全取高值时有一项结论不取低值记为好。单句后承从高保到非低。前提替换要求从高保到高，结论替换要求从非低保到非低。
+**回译**　任给一个赋值。甲推出乙当且仅当甲高则乙不低。以前提甲替乙保留好推论，当且仅当甲高则乙高。以结论乙替甲保留好推论，当且仅当甲不低则乙不低。
 
-**范围**　这里在一份赋值下遍取附加的前提和结论。命题 95 还要在所有锥形模型上解释成组公式的角色怎样合成。
+**范围**　每次替换都在同一赋值下遍取其余前提和结论。合著书命题 95 还涉及所有锥形模型和多句所成的角色，这里取单句的真值条件。
 
 ### gap
 
-[普芬道夫讲座第三讲，页 97，注 50 前](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97>) · [正文第 309 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L309) · [Lean 第 496 行](../arguments/Brandom.lean#L496)
+[普芬道夫讲座第三讲第 97–98 页，内部后承、前提与结论角色](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L379) · [Lean 第 580 行](../arguments/Brandom.lean#L580)
 
 > where transitivity fails, these notions can come apart
 
 传递性失效时，这些概念可以分离
 
-在严格至宽容后承中，高到中、中到低两段都能通过，高到低却失效。前提替换和结论替换各在其中一段受阻。
+在同一赋值下，依次看取高、中、低的三句话。中值可以满足结论一边的要求，却不满足前提一边的要求。
 
 ~~~lean
-(∀ a, Internal ST a a) ∧ ¬ MixCut ST ∧ Internal ST .high .mid ∧ ¬ PreRole ST .high .mid ∧ EndRole ST .high .mid ∧ Internal ST .mid .low ∧ PreRole ST .mid .low ∧ ¬ EndRole ST .mid .low
+∀ {F : Type} (v : F → Val) (a b c : F), v a = .high → v b = .mid → v c = .low → (∀ x, Internal (ST v) x x) ∧ ¬ MixCut (ST v) ∧ Internal (ST v) a b ∧ ¬ PreRole (ST v) a b ∧ EndRole (ST v) a b ∧ Internal (ST v) b c ∧ PreRole (ST v) b c ∧ ¬ EndRole (ST v) b c ∧ ¬ Internal (ST v) a c
 ~~~
 
-**回译**　每值自反，合并背景切失败。高到中是内部后承，只过结论替换。中到低也是内部后承，只过前提替换。
+**回译**　若甲高、乙中、丙低，每句仍推出自身，合并背景的切却失败。甲到乙是内部后承，可在结论处替换，前提处却不行。乙到丙也是内部后承，可在前提处替换，结论处却不行。甲推不出丙。
 
-**范围**　这里直接用三个值作可添加的项。在特定语言中使用这个例子，还要有能取相应值的语句。
+**范围**　取有这三种值的同一赋值，沿用上一条的替换方向。全称的切若成立，自反就会迫使两种替换与内部后承一致。
 
 ### noncontradiction
 
-[普芬道夫讲座页 73、98，对照合著书页 244](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=73>) · [正文第 313 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L313) · [Lean 第 522 行](../arguments/Brandom.lean#L522)
+[普芬道夫讲座页 73、98，对照合著书页 244](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=73>) · [正文第 383 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L383) · [Lean 第 610 行](../arguments/Brandom.lean#L610)
 
 > LP invalidates Noncontradiction
 
 LP 中不矛盾失效
 
-讲义用「不矛盾」概括 LP 的特点。有必要分清公式 ¬(A ∧ ¬A) 能否恒取指定值，A 与非 A 能否同获指定值，以及从这两项能否推出任意结论。
+讲座说 LP 不守不矛盾。合著书第 244 页又从结论列删去矛盾式、从前提列删去排中式，分别说明爆炸和排中的推论意义。
 
 ~~~lean
-(∀ x, Tolerant (inverse (both x (inverse x)))) ∧ (∃ x, Tolerant x ∧ Tolerant (inverse x) ∧ ¬ Tolerant .low) ∧ ¬ Strict (eitherV .mid (inverse .mid))
+(∀ x, Tolerant (inverse (both x (inverse x)))) ∧ ¬ (∀ x y, Tolerant x → Tolerant (inverse x) → Tolerant y) ∧ ¬ (∀ x, Strict (eitherV x (inverse x))) ∧ ¬ (∀ x g d, ST id g (Add d (both x (inverse x))) → ST id g d) ∧ ¬ (∀ x g d, ST id (Add g (eitherV x (inverse x))) d → ST id g d)
 ~~~
 
-**回译**　用强克莱尼三值表，公式 ¬(A ∧ ¬A) 在 LP 下总有指定值。却有一项与其否定同获指定值而低值结论未获指定值。在 K3 下中值的排中式未获指定值。
+**回译**　在强克莱尼三值表上，¬(甲 ∧ ¬甲) 总取非低值。由甲和非甲同取非低值推不出任意乙也不低。排中式不总取高值。在严格至宽容的局部检验中，不能普遍从结论列删去甲 ∧ ¬甲，也不能普遍从前提列删去甲 ∨ ¬甲。
 
-**范围**　合著书第 244 页另外把爆炸原则的一个版本写成从结论列中删去「A 且非 A」的规则。
+**范围**　前两项按 LP 的非低值判准，第三项按 K3 的高值判准。末两项取甲为中、其余前提和结论皆空。矛盾式作结论不低，排中式作前提不高，删去以后都成了两边皆空的序列。

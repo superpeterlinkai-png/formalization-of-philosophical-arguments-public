@@ -636,7 +636,7 @@ checks/Implication.lean,Recheck.Implication.s8Test,
 checks/Implication.lean,Recheck.Implication.twoCases,
 checks/Implication.lean,Recheck.Implication.joint,
 checks/Implication.lean,Recheck.Implication.calendar,
-checks/Inquiry.lean,Recheck.Inquiry.Scope.localUse,"Quot.sound, propext"
+checks/Inquiry.lean,Recheck.Inquiry.Scope.speakingThere,
 checks/Inquiry.lean,Recheck.Inquiry.Uptake.direction,
 checks/Inquiry.lean,Recheck.Inquiry.Uptake.firstNotice,
 checks/Inquiry.lean,Recheck.Inquiry.Uptake.invited,
@@ -839,19 +839,19 @@ checks/PhG.lean,Recheck.PhG.throughStage,"Classical.choice, propext, Quot.sound"
 checks/PhG.lean,Recheck.PhG.unreachable,
 checks/PhG.lean,Recheck.PhG.jointOmission,propext
 checks/PhG.lean,Recheck.PhG.oppositeSides,Quot.sound
-checks/PhG.lean,Recheck.PhG.cyclesWithoutReversal,
-checks/PhG.lean,Recheck.PhG.mutualUnseen,
-checks/PhG.lean,Recheck.PhG.noticeEach,
+checks/PhG.lean,Recheck.PhG.reflectedUnity,
+checks/PhG.lean,Recheck.PhG.eachSeesTheOther,
+checks/PhG.lean,Recheck.PhG.whatEachDoesOnItself,
 checks/PhG.lean,Recheck.PhG.workAsMiddle,
 checks/PhG.lean,Recheck.PhG.workedObject,
-checks/PhG.lean,Recheck.PhG.opposedAndIdentified,
+checks/PhG.lean,Recheck.PhG.feelingOnReturn,
 checks/PhG.lean,Recheck.PhG.withholdingAnError,
 checks/PhG.lean,Recheck.PhG.errorsKeptBack,"Classical.choice, propext, Quot.sound"
 checks/PhG.lean,Recheck.PhG.conflictInOneAct,
 checks/PhG.lean,Recheck.PhG.enoughForEach,
-checks/PhG.lean,Recheck.PhG.shapeAndOwner,
+checks/PhG.lean,Recheck.PhG.individualAndGrave,
 checks/PhG.lean,Recheck.PhG.discipline,
-checks/PhG.lean,Recheck.PhG.enduringAndRecognized,
+checks/PhG.lean,Recheck.PhG.formAndRemoval,
 checks/Ratios.lean,Recheck.Ratios.fixedOnce,"Quot.sound, propext, Classical.choice"
 checks/Ratios.lean,Recheck.Ratios.fixedAll,"Quot.sound, propext, Classical.choice"
 checks/Ratios.lean,Recheck.Ratios.common,propext

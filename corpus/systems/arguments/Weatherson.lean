@@ -14,23 +14,31 @@ theorem caprice {P I : Type} (allowed : P → Prop) (ok : I → P → Prop) :
   · rintro ⟨p,h,a⟩
     exact ⟨fun t => t = p,⟨p,rfl⟩,by rintro _ rfl; exact h,by rintro i _ rfl; exact a i⟩
 
-def trade (step : Bool) (value : Int) :=
-  if step then 5 ≤ value else value ≤ 0
+inductive Swap where | acquire | returnBet
 
-theorem exchangeLoss :
-    let p : Int → Prop := fun x => -1 ≤ x ∧ x ≤ 6
-    (∀ i, ∃ v, p v ∧ trade i v) ∧ ¬ Permits p trade := by
-  dsimp
+/-- The trader gives ψ plus five dollars for φ, then gives φ for ψ.
+    The same probability evaluation is used on both sides of each trade. -/
+def trade {P V : Type} (le : V → V → Prop) (phi psi plusFive : P → V) :
+    Swap → P → Prop
+  | .acquire => fun p => le (plusFive p) (phi p)
+  | .returnBet => fun p => le (phi p) (psi p)
+
+theorem exchangeLoss {P V : Type} (allowed : P → Prop)
+    (le : V → V → Prop) (phi psi plusFive : P → V)
+    (trans : ∀ a b c, le a b → le b c → le a c)
+    (cost : ∀ p, allowed p → ¬ le (plusFive p) (psi p))
+    (first : ∃ p, allowed p ∧ le (plusFive p) (phi p))
+    (second : ∃ p, allowed p ∧ le (phi p) (psi p)) :
+    (∀ i, ∃ p, allowed p ∧ trade le phi psi plusFive i p) ∧
+      ¬ Permits allowed (trade le phi psi plusFive) := by
   constructor
   · intro i
-    cases i
-    · exact ⟨-1,by decide,by unfold trade; decide⟩
-    · exact ⟨6,by decide,by unfold trade; decide⟩
+    cases i with
+    | acquire => exact first
+    | returnBet => exact second
   · rw [caprice]
-    rintro ⟨v,_,h⟩
-    have a : 5 ≤ v := h true
-    have b : v ≤ 0 := h false
-    omega
+    rintro ⟨p,h,t⟩
+    exact cost p h (trans _ (phi p) _ (t .acquire) (t .returnBet))
 
 /- Logic-relative probabilities. Unit point mass at a node.
    P and Q below are interpreted propositions. Object-level disjunction
@@ -92,30 +100,38 @@ theorem linearCost {T : Type} (le : T → T → Prop) (neg : T → T)
 def Varies {X Y : Type} (f g : X → Option Y) :=
   ∃ x y z, f x = some y ∧ g x = some z ∧ y ≠ z
 
-theorem domain :
-    ∃ f g : Bool → Option Bool, f ≠ g ∧ (∃ x, f x = some true ∧ g x = some true) ∧
-      ¬ Varies f g ∧ Varies f (fun _ => some false) := by
-  let f := fun _ : Bool => some true
-  let g := fun x : Bool => if x then some true else none
-  refine ⟨f,g,fun e => ?_,⟨true,rfl,rfl⟩,?_,false,true,false,rfl,rfl,by decide⟩
-  · have h : some true = none := congrFun e false
-    contradiction
+/-- A predicate true throughout its vague domain. Outside the domain
+    a candidate may be undefined. The two outputs must both exist. -/
+theorem domain {X Y : Type} (f g : X → Option Y) (truth : Y)
+    (onF : ∀ x y, f x = some y → y = truth)
+    (onG : ∀ x y, g x = some y → y = truth)
+    (boundary : ∃ x, f x = some truth ∧ g x = none) :
+    f ≠ g ∧ ¬ Varies f g := by
+  constructor
+  · intro eq
+    obtain ⟨x,k,h⟩ := boundary
+    rw [eq,h] at k
+    cases k
   · rintro ⟨x,y,z,h,k,n⟩
-    have l : true = y := Option.some.inj h
-    cases x
-    · have bad : none = some z := k
-      cases bad
-    · exact n (l.symm.trans (Option.some.inj k))
+    exact n ((onF x y h).trans (onG x z k).symm)
 
-/- A fragment of combinatorial independence (T). Recombining two
-   kinds in a world with exactly two things is a stronger demand than
-   permitting each kind to occur both alone and with company. -/
-def AllowedPair (a b : Bool) := a = b
+/-- Intrinsic Properties and Combinatorial Principles, §§3–4.
+    A world with a cube gives E to all its occupants. Combining E
+    with its complement uses only the n = 1 instance of T. -/
+def occurs {W X : Type} (atWorld : W → X → Prop) (F : W → X → Prop) :=
+  ∃ w x, atWorld w x ∧ F w x
 
-theorem mixedWorld :
-    (∀ a : Bool, (∃ x, x = a) ∧ ∃ y, AllowedPair a y) ∧
-      (∃ x y, AllowedPair x y) ∧ ¬ AllowedPair true false :=
-  ⟨fun a => ⟨⟨a,rfl⟩,a,rfl⟩,⟨true,true,rfl⟩,Bool.noConfusion⟩
+theorem mixedWorld {W X : Type} (atWorld : W → X → Prop)
+    (member : (W → X → Prop) → Prop) (cube : W → Prop)
+    (complement : ∀ F, member F → member (fun w x => ¬ F w x))
+    (combine : ∀ F G, member F → member G → occurs atWorld F → occurs atWorld G →
+      ∃ w x y, atWorld w x ∧ atWorld w y ∧ F w x ∧ G w y)
+    (yes : occurs atWorld (fun w _ => cube w))
+    (no : occurs atWorld (fun w _ => ¬ cube w)) :
+    ¬ member (fun w _ => cube w) := by
+  intro h
+  obtain ⟨_,_,_,_,_,c,n⟩ := combine _ _ h (complement _ h) yes no
+  exact n c
 
 /- Salient information is represented by still-open cases, reversing
    inclusion of sets of premises in the simplified epistemic account. -/
@@ -138,16 +154,18 @@ theorem conditional {W : Type} (i j p q : W → Prop)
   · rintro ⟨w,hi,_,hp,hq⟩ h
     exact hq (h w hi hp)
 
-/- A fiction can explicitly settle a derivative description which
-   the allowed grounds in the description do not sustain. -/
-def Supports {X : Type} (story ground : X → Prop) :=
-  ∃ x, story x ∧ ground x
-theorem fiction {X : Type} (details ground verdict : X → Prop)
-    (basis : ∀ x, verdict x → ground x) (bar : ∀ x, details x → ¬ground x)
-    (consistent : ∃ x, details x) :
-    (∃ x, details x ∧ ¬verdict x) ∧ ¬ Supports details verdict :=
-  ⟨by obtain ⟨x,h⟩ := consistent; exact ⟨x,h,fun g => bar x h (basis x g)⟩,
-   fun ⟨x,d,f⟩ => bar x d (basis x f)⟩
+/-- Virtue in "Fixing a Hole". A completion below specifies only
+    the appearance before the journey, not an entire consistent world. -/
+theorem fiction {W R : Type} (openDetail : W → Prop) (looks : W → R)
+    (grounds : W → R → Prop)
+    (inStory : ∀ w, openDetail w → grounds w (looks w))
+    (unspecified : ∃ u v, openDetail u ∧ openDetail v ∧ looks u ≠ looks v) :
+    (∀ w, openDetail w → ∃ r, looks w = r ∧ grounds w r) ∧
+    ¬ ∃ r, ∀ w, openDetail w → looks w = r ∧ grounds w r := by
+  refine ⟨fun w h => ⟨looks w,rfl,inStory w h⟩,?_⟩
+  rintro ⟨r,fixed⟩
+  obtain ⟨u,v,x,y,apart⟩ := unspecified
+  exact apart ((fixed u x).1.trans (fixed v y).1.symm)
 
 /- Margins and Errors. Band is the set of masses left open by
    an interval of fixed width. Avoid treating 'justified' as
@@ -174,28 +192,30 @@ theorem balance (knows justified : (Int → Prop) → Prop)
   have live : Band 830 10 821 := by unfold Band; decide
   exact ⟨reading,by unfold Band; decide,fun k => gap (limit _ k _ live),live,gap⟩
 
-/- A reading of the letter of 16 August 1645 discussed in NE §1.8.
-   There need be no single joint way of avoiding each particular fault. -/
-theorem particular :
-    ∃ avoids : Bool → Bool → Prop, (∀ fault, ∃ way, avoids way fault) ∧
-      ¬ ∃ way, ∀ fault, avoids way fault := by
-  refine ⟨Eq,fun f => ⟨f,rfl⟩,?_⟩
-  rintro ⟨w,h⟩
-  exact Bool.false_ne_true ((h false).symm.trans (h true))
+/-- Elisabeth to Descartes, 16 August 1645. The application to
+    particular goods is Weatherson's in Normative Externalism §1.8. -/
+theorem particular {A E : Type} (ought : A → Prop) (effort learns : A → E → Prop) :
+    (∀ a, ought a → ∃ e, effort a e ∧ learns a e) ↔
+    ¬ ∃ a, ought a ∧ ∀ e, effort a e → ¬ learns a e := by
+  constructor
+  · rintro each ⟨a,h,never⟩
+    obtain ⟨e,tried,k⟩ := each a h
+    exact never e tried k
+  · intro none a h
+    apply Classical.byContradiction
+    intro no
+    exact none ⟨a,h,fun e tried k => no ⟨e,tried,k⟩⟩
 
-/- Ignorant wrongdoing, NE §5.6. The input records whether she
-   recognizes the prohibition. Two responses on learning it. -/
-def Sensitive (eat : Bool → Bool) := eat false ≠ eat true
-theorem hamburger :
-    ∃ x y : Bool → Bool, x false = true ∧ x false = y false ∧
-      Sensitive x ∧ ¬Sensitive y ∧ ¬∃ r : Bool → Prop, ∀ f, Sensitive f ↔ r (f false) := by
-  let x : Bool → Bool := Bool.not
-  let y : Bool → Bool := fun _ => true
-  have yes : Sensitive x := by unfold Sensitive; decide
-  have no : ¬Sensitive y := fun h => h rfl
-  refine ⟨x,y,rfl,rfl,yes,no,?_⟩
-  rintro ⟨r,h⟩
-  exact no ((h y).mpr ((h x).mp yes))
+/-- NE §5.6. Ignorance accompanies the eating but neither supplies
+    her motive nor changes the order she would place. -/
+theorem hamburger (wrong unaware eats wouldEat motive makesDifference excuses : Prop)
+    (meal : wrong ∧ unaware ∧ eats)
+    (choice : wouldEat) (reason : ¬ motive) (incidental : ¬ makesDifference)
+    (required : wrong → unaware → eats → excuses → makesDifference) :
+    (unaware ∧ eats) ∧ ¬ (¬ wouldEat ∨ motive) ∧ ¬ excuses := by
+  obtain ⟨w,u,e⟩ := meal
+  exact ⟨⟨u,e⟩,fun h => h.elim (fun n => n choice) reason,
+    fun h => incidental (required w u e h)⟩
 
 /- Evidence and obligation to revise. Here the support profile is
    the collection of relevant considerations, not every belief. -/
@@ -205,13 +225,13 @@ def Change {T E : Type} (rational : T → Prop) (revise : T → T → Prop)
 
 theorem newEvidence {T E : Type} (good : T → Prop)
     (mustChange : T → T → Prop) (s : T → E → Prop)
-    (law : Change good mustChange s) (a b : T) (ha : good a) (h : mustChange a b)
-    (noGain : ∀ x, s b x → s a x) :
-    ∃ x, s a x ∧ ¬ s b x := by
+    (law : Change good mustChange s) (a b : T) (ha : good a) (h : mustChange a b) :
+    (∃ x, s b x ∧ ¬ s a x) ∨ (∃ x, s a x ∧ ¬ s b x) := by
   apply Classical.byContradiction
   intro no
   exact law a b ha h (fun d => ⟨fun had =>
-    Classical.byContradiction fun lost => no ⟨d,had,lost⟩, noGain d⟩)
+    Classical.byContradiction fun lost => no (.inr ⟨d,had,lost⟩), fun now =>
+    Classical.byContradiction fun missing => no (.inl ⟨d,now,missing⟩)⟩)
 
 /- A correction applied to every settled forecast, not just
    to the first one. -/
@@ -228,87 +248,95 @@ theorem tigers (n : Nat) :
   rw [v n,v (n+1)]
   omega
 
-/- Three hypotheses about a jar. Equal weights and equal total
-   masses. These finite profiles replace normal densities. -/
-inductive Count where | low | middle | high
-  deriving DecidableEq
-def Peak (f : Count → Nat) (atKey : Count) := ∀ x, x ≠ atKey → f x < f atKey
-def blend (f g : Count → Nat) (x : Count) := f x + g x
-def symmetric (x k y : Nat) : Count → Nat
-  | .low => x
-  | .middle => k
-  | .high => y
-theorem jelly (a m b : Nat) (high : b < m) (low : m < a) :
-    Peak (symmetric a m b) .low ∧ Peak (symmetric b m a) .high ∧
-    (Peak (blend (symmetric a m b) (symmetric b m a)) .middle ↔ a + b < m + m) := by
-  refine ⟨?_,?_,?_⟩
-  · intro x h
-    cases x <;> simp_all [symmetric] <;> omega
-  · intro x h
-    cases x <;> simp_all [symmetric] <;> omega
-  constructor
+/-- NE §12.7. Write d = x−391. Factoring the density sum leaves
+    exp(−d²/200) times cosh(d/20), apart from a constant.
+    The last comparison below uses units of 1/800 in the exponents. -/
+def centered (c : Int) :=
+  ∀ x : Int, (x - 396)*(x - 396) + (x - 386)*(x - 386) =
+    2*((x - c)*(x - c) + 25)
+
+def factorial : Nat → Nat
+  | 0 => 1
+  | n+1 => factorial n * (n+1)
+
+theorem jelly (c : Int) :
+    (centered c ↔ c = 391) ∧
+    (∀ d : Int, (d - 5)*(d - 5) = d*d + 25 - 10*d ∧
+      (d + 5)*(d + 5) = d*d + 25 + 10*d) ∧
+    (∀ d : Int, d ≠ 0 → d*d < 4*(d*d)) ∧
+    (∀ n : Nat, 2^n * factorial n ≤ factorial (2*n)) := by
+  have square (d : Int) (nz : d ≠ 0) : 0 < d*d := by
+    by_cases pos : 0 < d
+    · exact Int.mul_pos pos pos
+    · have h : 0 < -d := by omega
+      simpa [Int.neg_mul,Int.mul_neg] using Int.mul_pos h h
+  have iden : centered 391 := by
+    intro x
+    simp only [Int.sub_mul,Int.mul_sub,Int.mul_comm]
+    omega
+  refine ⟨⟨?_,fun h => h.symm ▸ iden⟩,?_,(fun d nz => ?_),?_⟩
   · intro h
-    exact h .low (by decide)
-  · intro bnd x n
-    cases x <;> simp_all [blend,symmetric] <;> omega
-
-/- Word-frequency topic model. A pair of documents reconstructed
-   by mixing topic profiles. Same data may have different explanations. -/
-def weighted (p q : Bool → Nat) (a b : Nat) (word : Bool) :=
-  a*p word + b*q word
-theorem vocabulary :
-    ∃ p q r s : Bool → Nat,
-      p ≠ q ∧ r ≠ s ∧ p ≠ r ∧ p ≠ s ∧
-      (∀ w, weighted p q 3 1 w = weighted r s 4 0 w) ∧
-      (∀ w, weighted p q 1 3 w = weighted r s 0 4 w) ∧
-      (∀ f, f = p ∨ f = q ∨ f = r ∨ f = s → f true + f false = 4) := by
-  let p := fun w : Bool => if w then 4 else 0
-  let q := fun w : Bool => if w then 0 else 4
-  let r := fun w : Bool => if w then 3 else 1
-  let s := fun w : Bool => if w then 1 else 3
-  refine ⟨p,q,r,s,fun e => ?_,fun e => ?_,fun e => ?_,fun e => ?_,?_,?_,?_⟩
-  · exact (by decide : ¬ (4 : Nat) = 0) (congrFun e true)
-  · exact (by decide : ¬ (3 : Nat) = 1) (congrFun e true)
-  · exact (by decide : ¬ (4 : Nat) = 3) (congrFun e true)
-  · exact (by decide : ¬ (4 : Nat) = 1) (congrFun e true)
-  · intro w; cases w <;> rfl
-  · intro w; cases w <;> rfl
-  · rintro f (rfl | rfl | rfl | rfl) <;> rfl
-
-/- The exceptional event in §8.5.1. Count all length-n prefixes of
-   a latent stream which have NOT yet reached the stopping goal.
-   A prefix that has stopped allows no later actual toss. -/
-def stillOpen : Nat → Nat → Nat
-  | _, 0 => 0
-  | 0, _+1 => 1
-  | n+1, h+1 => stillOpen n (h+1) + stillOpen n h
-
-theorem runs (n : Nat) :
-    stillOpen n 1 = 1 ∧ stillOpen n 2 = n+1 := by
-  induction n with
-  | zero => exact ⟨rfl,rfl⟩
-  | succ k ih =>
-    constructor
-    · rw [stillOpen,ih.1,stillOpen]
-    · rw [stillOpen,ih.1,ih.2]
-
-theorem actualToss (t : Nat) :
-    (∀ k, stillOpen 2 2 = 3 ∧ stillOpen (k+2) 2 < 2^(k+2)) ∧
-    (stillOpen t 2 = 2^t ↔ t ≤ 1) := by
-  have narrow (k : Nat) : stillOpen (k+2) 2 < 2^(k+2) := by
-    rw [(runs _).2]
-    induction k with
+    have eq : (50 : Int) = 2*((391-c)*(391-c)+25) := h 391
+    by_cases e : 391 - c = 0
+    · omega
+    · have pos := square (391-c) e
+      omega
+  · intro d
+    simp only [Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub,Int.mul_comm]
+    omega
+  · have pos := square d nz
+    omega
+  · intro n
+    induction n with
     | zero => decide
     | succ n ih =>
-      rw [Nat.pow_succ]
-      omega
-  refine ⟨fun k => ⟨rfl,narrow k⟩,?_⟩
-  match t with
-  | 0 => decide
-  | 1 => decide
-  | n+2 =>
-    have bad := narrow n
-    omega
+      rw [Nat.pow_succ, factorial, show 2*(n+1) = 2*n+1+1 by omega,
+        factorial,factorial]
+      have odd := Nat.le_mul_of_pos_right (factorial (2*n)) (show 0 < 2*n+1 by omega)
+      have h := Nat.mul_le_mul_right (2*(n+1)) (Nat.le_trans ih odd)
+      rw [Nat.mul_assoc, Nat.mul_left_comm 2, ←Nat.mul_assoc]
+      rw [show 2*n+1+1 = 2*(n+1) by omega]
+      exact h
+
+/-- The seven displayed columns of Tables 1.4–1.5, in their order
+    in Table 1.5. Units are 10⁻⁴ for weights and 10⁻³⁵ for frequencies. -/
+def listedWeight : Nat := 2668 + 1311 + 385 + 318 + 1109 + 2681 + 1266
+def rationalMass : Nat :=
+  2668*(83*10^22) + 1311*(96*10^14) + 385*(3*10^24) + 318*27 +
+  1109*(91*10^2) + 2681*(29*10^31) + 1266*(44*10^32)
+
+theorem vocabulary :
+    listedWeight = 9738 ∧
+    129*(listedWeight*10^35) < 20000*rationalMass ∧
+    20000*rationalMass < 131*(listedWeight*10^35) ∧
+    20000*rationalMass < 129*(10000*10^35) ∧
+    2413*116 < 20000*14 ∧ 20000*14 < 2415*116 := by decide
+
+/-- §8.2. The two probabilities of failure agree and one is half
+    the other. A probability of one is represented by a common unit.
+    D is the proposition that B is false or C is true. -/
+theorem runs {W : Type} (unit a b c d : Int) (full : 0 < unit)
+    (same : b = c) (half : 2*(unit-b) = unit-c)
+    (aboveB : b ≤ a) (aboveC : c ≤ d) (maxA : a ≤ unit) (maxD : d ≤ unit)
+    (live B C : W → Prop) (believes : (W → Prop) → Prop)
+    (exception : ∃ w, live w ∧ B w ∧ ¬ C w)
+    (exclude : ∀ p, (∃ w, live w ∧ ¬ p w) → ¬ believes p) :
+    0 < a ∧ a = unit ∧ b = unit ∧ c = unit ∧ d = unit ∧
+    ¬ believes (fun w => ¬ B w ∨ C w) := by
+  refine ⟨by omega,by omega,by omega,by omega,by omega,exclude _ ?_⟩
+  obtain ⟨w,h,y,n⟩ := exception
+  exact ⟨w,h,fun alt => alt.elim (fun z => z y) n⟩
+
+/-- The stopping rule on p. 201 distinguishes "after the first"
+    from the phrase "after the second" on p. 215. Tosses start at 1. -/
+theorem actualToss (toss head : Nat → Prop)
+    (stop : ∀ i j, i < j → toss i → head i → toss j → head j →
+      ∀ k, j < k → ¬ toss k)
+    (first : toss 1 ∧ head 1) (second : toss 2 ∧ head 2) :
+    (∃ j, 1 < j ∧ toss j ∧ head j) ∧ ¬ ∃ j, 2 < j ∧ toss j ∧ head j := by
+  refine ⟨⟨2,by decide,second⟩,?_⟩
+  rintro ⟨k,h,t,_⟩
+  exact stop 1 2 (by decide) first.1 first.2 second.1 second.2 k h t
 
 /- Upper-envelope calculation, single noisy signal in §9.4.2.
    Unit 1/(4*k). At z=y-x the favorable length on [-k,k]
@@ -329,88 +357,65 @@ theorem moveTowardTwo (k x y : Int) (unit : 0 < k) (above : 8*k < y)
   have h := (cutoff k x y unit (Int.le_of_lt above) high).2.1.mp eq
   omega
 
-/- Use mass on two cases; compare unnormalised expected payoffs
-   without dividing by G or by a zero probability. -/
-def Prefers (yes no gain loss : Nat) := no * loss < yes * gain
+/-- Reply §2.1 (⋆). Relative utility in each state is computed
+    from the same two acts. Strict comparison needs no division. -/
+def weightedPayoff (yes no onP onNotP : Int) := yes*onP + no*onNotP
 
-theorem units (yes no gain loss scale : Nat) (pos : 0 < scale) :
-    Prefers yes no (gain*scale) (loss*scale) ↔ Prefers yes no gain loss := by
-  unfold Prefers
-  rw [←Nat.mul_assoc,←Nat.mul_assoc]
-  exact Nat.mul_lt_mul_right pos
+theorem units (yes no actP actNotP otherP otherNotP : Int) :
+    weightedPayoff yes no otherP otherNotP < weightedPayoff yes no actP actNotP ↔
+      no*(otherNotP-actNotP) < yes*(actP-otherP) := by
+  unfold weightedPayoff
+  rw [Int.mul_sub,Int.mul_sub]
+  omega
 
-theorem exposure (yes no gain : Nat) (risk : 0 < no) (worth : 0 < yes*gain) :
-    Prefers yes no gain 0 ∧
-    ∃ loss, (∀ l, loss ≤ l → ¬Prefers yes no gain l) ∧
-            ∀ l, l < loss → Prefers yes no gain l := by
-  let hits := fun n : Nat => yes*gain ≤ no*n
-  have h : ∃ n, hits n :=
-    ⟨yes*gain,by
-      change yes*gain ≤ no*(yes*gain)
-      simpa using Nat.mul_le_mul_right (yes*gain) risk⟩
-  -- Least crossing, using a finite descent from a known upper bound.
-  have least (n : Nat) (ok : hits n) : ∃ k, hits k ∧ ∀ j, j < k → ¬hits j := by
-    induction n using Nat.strongInductionOn with
-    | ind n ih =>
-      by_cases prev : ∃ j, j < n ∧ hits j
-      · obtain ⟨j,b,t⟩ := prev
-        exact ih j b t
-      exact ⟨n,ok,fun j b s => prev ⟨j,b,s⟩⟩
-  obtain ⟨n,hn⟩ := h
-  obtain ⟨k,hk,minimal⟩ := least n hn
-  exact ⟨by simpa [Prefers] using worth,k,
-    fun l b => Nat.not_lt.mpr (Nat.le_trans hk (Nat.mul_le_mul_left no b)),
-    fun l b => Nat.lt_of_not_ge (minimal l b)⟩
+/-- If assuming p would license an act that loses by the governing
+    expected utility comparison, p is not an admissible premise here. -/
+theorem exposure (yes no actP actNotP otherP otherNotP : Int)
+    (start permitted : Prop) (gain : otherP < actP)
+    (cost : yes*(actP-otherP) < no*(otherNotP-actNotP))
+    (onAssumption : start → otherP < actP → permitted)
+    (maximize : permitted →
+      weightedPayoff yes no otherP otherNotP ≤ weightedPayoff yes no actP actNotP) :
+    weightedPayoff yes no actP actNotP < weightedPayoff yes no otherP otherNotP ∧ ¬ start := by
+  have worse : weightedPayoff yes no actP actNotP < weightedPayoff yes no otherP otherNotP := by
+    apply (units yes no otherP otherNotP actP actNotP).mpr
+    simp only [Int.mul_sub] at cost ⊢
+    omega
+  exact ⟨worse,fun h => (Int.not_le_of_gt worse) (maximize (onAssumption h gain))⟩
 
-/- Four principles in Reply to commentators. A finding out or
-   checking activity may have more than one role. Data: the flashlight,
-   open-ended archive search, and reassuring a sceptical colleague. -/
-inductive Aim where | light | archive | colleague
-  deriving DecidableEq
-def findOut : Aim → Prop := fun a => a ≠ .colleague
-def checkAgain : Aim → Prop := fun a => a ≠ .archive
-inductive Fact where | target | background | unrelated
-  deriving DecidableEq
-def known (a : Aim) (f : Fact) := f ≠ .target ∨ a = .colleague
-def relevant (_ : Aim) (f : Fact) := f ≠ .unrelated
-def mayStart (_ : Aim) (f : Fact) := f = .background
+/-- Reply §1.1. Checking the flashlight, searching the archives,
+    and reassuring the colleague supply the three witnesses. -/
+theorem roles {I : Type} (findOut checkAgain : I → Prop) (light archive colleague : I)
+    (both : findOut light ∧ checkAgain light)
+    (search : findOut archive ∧ ¬ checkAgain archive)
+    (reassure : checkAgain colleague ∧ ¬ findOut colleague) :
+    (∃ i, findOut i ∧ checkAgain i) ∧
+    (¬∀ i, findOut i → checkAgain i) ∧ (¬∀ i, checkAgain i → findOut i) :=
+  ⟨⟨light,both⟩,fun h => search.2 (h archive search.1),
+    fun h => reassure.2 (h colleague reassure.1)⟩
 
--- Domain: those undertakings which the norms of inquiry permit.
-def KS (kind : Aim → Prop) (start : Aim → Fact → Prop) :=
-  ∀ a, kind a → ∀ f, known a f → relevant a f → start a f
-def KP (kind : Aim → Prop) := ∀ a, kind a → ¬known a .target
+def KS {I F : Type} (kind permitted : I → Prop)
+    (known relevant start : I → F → Prop) :=
+  ∀ i, kind i → permitted i → ∀ f, known i f → relevant i f → start i f
 
-theorem roles :
-    KS findOut mayStart ∧ ¬ KS checkAgain mayStart ∧ KP findOut ∧ ¬ KP checkAgain ∧
-    (∃ a, findOut a ∧ checkAgain a) ∧ (∃ a, findOut a ∧ ¬checkAgain a) ∧
-    (∃ a, checkAgain a ∧ ¬findOut a) ∧
-    (∀ a, ∃ f, known a f ∧ relevant a f ∧ mayStart a f) := by
-  have c : checkAgain .colleague := by unfold checkAgain; decide
-  have kn : known .colleague .target := Or.inr rfl
-  refine ⟨?_,fun h => ?_,?_,fun h => h _ c kn,
-    ⟨.light,by unfold findOut; decide,by unfold checkAgain; decide⟩,
-    ⟨.archive,by unfold findOut; decide,fun h => h rfl⟩,
-    ⟨.colleague,c,fun h => h rfl⟩,?_⟩
-  · intro a h f knows used
-    cases f
-    · exact (h (knows.resolve_left (fun g => g rfl))).elim
-    · rfl
-    · exact (used rfl).elim
-  · have bad := h _ c _ kn (by unfold relevant; decide)
-    cases bad
-  · intro a h knows
-    exact h (knows.resolve_left (fun g => g rfl))
-  · exact fun a => ⟨.background,Or.inl (by decide),by unfold relevant; decide,rfl⟩
+def KP {I F : Type} (kind permitted : I → Prop) (known : I → F → Prop)
+    (target : I → F) :=
+  ∀ i, kind i → permitted i → ¬ known i (target i)
 
--- Keep the undertakings and the known facts fixed. Vary the rule
--- for using premises. Neither reading of KP by itself settles KS.
-theorem separate :
-    (KP findOut ∧ ¬KS findOut (fun _ _ => False)) ∧
-    (¬KP checkAgain ∧ KS checkAgain (fun _ _ => True)) :=
-  ⟨⟨roles.2.2.1,fun h =>
-    h .archive (by unfold findOut; decide) .background (Or.inl (by decide))
-      (by unfold relevant; decide)⟩,
-   ⟨roles.2.2.2.1,fun _ _ _ _ _ => trivial⟩⟩
+/-- §§1.1, 2.2. Work with undertakings with a specific target.
+    The incompatibility of starting from one's very target is explicit. -/
+theorem separate {I F : Type} (findOut checkAgain permitted : I → Prop)
+    (known relevant start : I → F → Prop) (target : I → F)
+    (findKS : KS findOut permitted known relevant start)
+    (topic : ∀ i, relevant i (target i))
+    (openQuestion : ∀ i, findOut i → permitted i → ¬ start i (target i))
+    (review : I) (check : checkAgain review) (allowed : permitted review)
+    (already : known review (target review)) (cannot : ¬ start review (target review)) :
+    KP findOut permitted known target ∧ ¬ KS checkAgain permitted known relevant start ∧
+      ¬ KP checkAgain permitted known target :=
+  ⟨fun i h a k => openQuestion i h a (findKS i h a _ k (topic i)),
+   fun ks => cannot (ks review check allowed _ already (topic review)),
+   fun kp => kp review check allowed already⟩
 
 /- General two-way choice criterion in the "Nice Demon" discussion.
    Menu contains a guaranteed payoff of 1, and optionally Up and Down.
@@ -438,19 +443,26 @@ theorem unionMenu {X : Type} (r : X → X → Prop) (a b : X → Prop) (x : X)
     Binary r (fun t => a t ∨ b t) x :=
   ⟨Or.inl left.1,fun y h => h.elim (left.2 y) (right.2 y)⟩
 
-/- Guessing the Less Probable, Table 3. Integer thousandths,
-   weights on perfect prediction, pairs and exact placements. -/
-def abdc (all pairs places : Nat) := 128*all + 3969*pairs + 1486*places
-def abcd (all pairs places : Nat) := 120*all + 4132*pairs + 1526*places
+/-- Guessing the Less Probable, §1, Table 3. All three columns
+    are kept separate and printed to thousandths. -/
+inductive Finish where | abdc | abcd | acbd | badc | bacd | cabd
 
-theorem score (all pairs places : Nat) :
-    (abdc all pairs places < abcd all pairs places ↔
-      8*all < 163*pairs + 40*places) ∧
-    (abdc all pairs places = abcd all pairs places ↔
-      8*all = 163*pairs + 40*places) := by
-  unfold abdc abcd
-  omega
+def tableThree : Finish → Nat × Nat × Nat
+  | .abdc => (128,3969,1486)
+  | .abcd => (120,4132,1526)
+  | .acbd => (91,3898,1402)
+  | .badc => (81,3685,1219)
+  | .bacd => (78,3848,1260)
+  | .cabd => (69,3447,1199)
 
+theorem score (g : Finish) :
+    (tableThree g).1 ≤ (tableThree .abdc).1 ∧
+    (tableThree g).2.1 ≤ (tableThree .abcd).2.1 ∧
+    (tableThree g).2.2 ≤ (tableThree .abcd).2.2 ∧
+    (tableThree .abcd).1 < (tableThree .abdc).1 ∧
+    (tableThree .abdc).2.1 < (tableThree .abcd).2.1 ∧
+    (tableThree .abdc).2.2 < (tableThree .abcd).2.2 := by
+  cases g <;> decide
 
 /- In (A4) the 'iff' matters. From neg v at the bottom we recover
    that v is a top without assuming (A5), neg (neg v) = v. -/
@@ -529,41 +541,46 @@ theorem nonUnique :
     exact Or.inl (fun w t => (one v w a t) ▸ b)
   · exact Or.inr (fun v a w b c => hp ⟨w,dn v w a b,c⟩)
 
-def SquareLoss (n a b : Int) (i : Option Bool) :=
-  let dx := a - if i = some true then n else 0
-  let dy := b - if i = some false then n else 0
-  dx * dx + dy * dy
-
-theorem twoScores :
-    (∀ i, SquareLoss 6 3 3 (some i) = 18 ∧ SquareLoss 6 2 2 (some i) = 20) ∧
-    SquareLoss 6 3 3 none = 18 ∧ SquareLoss 6 2 2 none = 8 :=
-  ⟨by intro i; cases i <;> decide,by decide,by decide⟩
-
-theorem threeScores (u a b : Int) :
-    let loss := fun x y => SquareLoss (3*u) x y none +
-      SquareLoss (3*u) x y (some true) + SquareLoss (3*u) x y (some false)
-    loss a b = loss u u + 3*((a-u)*(a-u)+(b-u)*(b-u)) := by
-  simp [SquareLoss, Int.sub_mul, Int.mul_sub, Int.mul_left_comm,
-    Int.mul_comm, Int.mul_assoc]
-  simp only [← Int.mul_assoc, Int.add_mul, Int.mul_add]
+/- §2 and §4. T is the space of reports. 'yes' and 'no' are losses
+   incurred when the reported sentence is true and when it fails to be
+   true. We use the defining inequalities of strict propriety only at
+   1/2 and 1/3. Integer losses suffice after a common positive scaling. -/
+theorem twoScores {T : Type} (yes no : T → Int) (half third : T)
+    (properHalf : yes half + no half < yes third + no third)
+    (properThird : yes third + 2 * no third < yes half + 2 * no half) :
+    (yes half + no half < yes third + no third ∧
+     no half + yes half < no third + yes third) ∧
+    no third + no third < no half + no half := by
   omega
 
-theorem avoidDominance (u a b : Int)
-    (le : ∀ i, SquareLoss (3*u) a b i ≤ SquareLoss (3*u) u u i) :
-    ¬∃ i, SquareLoss (3*u) a b i < SquareLoss (3*u) u u i := by
-  have eq := threeScores u a b
-  dsimp only at eq
-  have sq (x : Int) : 0 ≤ x*x := by
-    by_cases h : 0 ≤ x
-    · exact Int.mul_nonneg h h
-    · have g : 0 ≤ -x := by omega
-      simpa [Int.neg_mul, Int.mul_neg] using Int.mul_nonneg g g
-  have ha := sq (a-u)
-  have hb := sq (b-u)
-  have h := le none
-  have h₁ := le (some true)
-  have h₂ := le (some false)
-  rintro ⟨_|⟨_|_⟩,hi⟩ <;> omega
+/- In x₁ neither sentence is true. In x₂ the first is true, in x₃ the
+   second. Each sentence may be assessed by its own proper rule. -/
+def threeLosses {T : Type} (yes₁ no₁ yes₂ no₂ : T → Int) (a b : T) :=
+  (no₁ a + no₂ b) + (yes₁ a + no₂ b) + (no₁ a + yes₂ b)
+
+theorem threeScores {T : Type} (yes₁ no₁ yes₂ no₂ : T → Int) (third : T)
+    (first : ∀ t, yes₁ third + 2 * no₁ third ≤ yes₁ t + 2 * no₁ t)
+    (second : ∀ t, yes₂ third + 2 * no₂ third ≤ yes₂ t + 2 * no₂ t)
+    (a b : T) :
+    threeLosses yes₁ no₁ yes₂ no₂ third third ≤ threeLosses yes₁ no₁ yes₂ no₂ a b := by
+  have h := first a
+  have k := second b
+  unfold threeLosses
+  omega
+
+theorem avoidDominance {T : Type} (yes₁ no₁ yes₂ no₂ : T → Int) (third : T)
+    (first : ∀ t, yes₁ third + 2 * no₁ third ≤ yes₁ t + 2 * no₁ t)
+    (second : ∀ t, yes₂ third + 2 * no₂ third ≤ yes₂ t + 2 * no₂ t)
+    (a b : T)
+    (x₁ : no₁ a + no₂ b ≤ no₁ third + no₂ third)
+    (x₂ : yes₁ a + no₂ b ≤ yes₁ third + no₂ third)
+    (x₃ : no₁ a + yes₂ b ≤ no₁ third + yes₂ third) :
+    ¬(no₁ a + no₂ b < no₁ third + no₂ third ∨
+      yes₁ a + no₂ b < yes₁ third + no₂ third ∨
+      no₁ a + yes₂ b < no₁ third + yes₂ third) := by
+  have h := threeScores yes₁ no₁ yes₂ no₂ third first second a b
+  unfold threeLosses at h
+  omega
 
 def Through {X : Type} (r : X → X → Prop) (p q : X → Prop) (x : X) :=
   ∀ y, r x y → ∃ z, r y z ∧ (p z ∨ q z)
@@ -582,35 +599,60 @@ theorem casesAt {X : Type} (r : X → X → Prop) (g d f p q c : X → Prop)
   have xz := trans x y z xy yz
   exact ⟨z,yz,h.elim (one z (pg x z gx xz)) (two z (pd x z dx xz))⟩
 
-theorem morePeople {W X : Type} (domain : W → X → Prop) (s t : W) (a b c : X)
-    (only : ∀ y, domain s y → y = a ∨ y = b)
-    (added : domain t c) (third : c ≠ a ∧ c ≠ b) :
-    (¬ ∀ y, domain t y → y = a ∨ y = b) ∧
-    (∀ y, domain t y → domain s y → y = a ∨ y = b) :=
-  ⟨fun h => (h c added).elim third.1 third.2,fun y _ => only y⟩
+/- In §3 of Humberstone on Possibility Frames, the unqualified universal
+   reaches all refinements. I(x,@) keeps its second argument fixed. -/
+theorem morePeople {W X : Type} (refines : W → W → Prop) (domain : W → X → Prop)
+    (s t : W) (romeo juliet mercutio : X)
+    (only : ∀ y, domain s y → y = romeo ∨ y = juliet)
+    (later : refines s t) (added : domain t mercutio)
+    (third : mercutio ≠ romeo ∧ mercutio ≠ juliet) :
+    (¬ ∀ u, refines s u → ∀ y, domain u y → y = romeo ∨ y = juliet) ∧
+    (∀ u, refines s u → ∀ y, domain u y → domain s y → y = romeo ∨ y = juliet) := by
+  constructor
+  · intro h
+    exact (h t later mercutio added).elim third.1 third.2
+  · intro _ _ y _
+    exact only y
 
-/- Two ends on one axis. Simultaneous reversal of the field and
-   the direction from the flat part to the point counts as rotation. -/
-def cosineSign (field sharp : Bool) : Int := if field = sharp then 1 else -1
+/- §6. Compare the field with the ray joining the geometric centres.
+   The sign of the field and the order of the two centres suffice on
+   the line in the diagram. Only nonzero fields and distinct centres
+   represent the author's magnets. -/
+def axialCosine (field flat tip : Int) : Int :=
+  if field > 0 ∧ flat < tip ∨ field < 0 ∧ tip < flat then 1 else -1
 
-theorem magnets (f p g q : Bool) :
-    cosineSign f p = cosineSign g q ↔
-      (f = g ∧ p = q) ∨ (f = !g ∧ p = !q) := by
-  cases f <;> cases p <;> cases g <;> cases q <;> decide
+theorem magnets (field flat tip shift : Int) :
+    axialCosine field (flat + shift) (tip + shift) = axialCosine field flat tip ∧
+    axialCosine (-field) (shift - flat) (shift - tip) = axialCosine field flat tip := by
+  unfold axialCosine
+  constructor <;> split <;> split <;> omega
 
-theorem threeMagnets :
-    cosineSign true true = 1 ∧ cosineSign false false = 1 ∧
-    cosineSign false true = -1 := by decide
+theorem threeMagnets (left right north : Int) (axis : left < right)
+    (pointsRight : 0 < north) :
+    axialCosine north left right = 1 ∧
+    axialCosine (-north) right left = 1 ∧
+    axialCosine (-north) left right = -1 ∧
+    axialCosine north left right ≠ axialCosine (-north) left right := by
+  have a : axialCosine north left right = 1 := if_pos (Or.inl ⟨pointsRight,axis⟩)
+  have b := (magnets north left right (left + right)).2
+  rw [show left + right - left = right by omega, show left + right - right = left by omega] at b
+  have c : axialCosine (-north) left right = -1 := by unfold axialCosine; split <;> omega
+  exact ⟨a,b.trans a,c,by omega⟩
 
-/- Use and naturalness. Which comparisons a reduced description keeps. -/
+/- §6 on language L4. Apply the charity requirement to an actual
+   non-linguistic response to testimony. -/
+theorem tooThin {L A : Type} (spoken : L → Prop) (response : A → Prop)
+    (rationalises : L → A → Prop) (ordinary mathematical : L)
+    (charity : ∀ l, spoken l → ∀ a, response a → rationalises l a)
+    (evidence : ∃ a, response a ∧ rationalises ordinary a ∧ ¬rationalises mathematical a) :
+    ¬spoken mathematical ∧ ordinary ≠ mathematical := by
+  obtain ⟨a,r,o,m⟩ := evidence
+  exact ⟨fun s => m (charity mathematical s a r),fun eq => m (eq ▸ o)⟩
+
+/- §7. The mental states and changes in them already belong to use.
+   Naturalness enters the attribution of these states via charity. -/
 def Factors {I X Y : Type} (use : I → X) (meaning : I → Y) :=
   ∀ i j, use i = use j → meaning i = meaning j
-
-theorem tooThin {I X Y Z : Type} (use : I → X) (quality : I → Y)
-    (guides : I → Z) (a b : I)
-    (same : use a = use b) (tied : quality a = quality b) (diff : guides a ≠ guides b) :
-    ¬ Factors (fun i => (use i, quality i)) guides :=
-  fun h => diff (h a b (Prod.ext same tied))
 
 theorem throughUse {I X Y Z : Type} (mind : I → X) (use : I → Y)
     (meaning : I → Z) (includes : Factors use mind)
@@ -618,58 +660,57 @@ theorem throughUse {I X Y Z : Type} (mind : I → X) (use : I → Y)
     Factors use meaning :=
   fun i j h => enough i j (Prod.ext h (includes i j h))
 
-/- Two paths, three histories. Here a second possible reason for defeat
-   is not identified with actual defeat. -/
-inductive Route where | sati | joe | hugh deriving DecidableEq
-abbrev mountain (r : Route) := r ≠ .joe
-abbrev implant (r : Route) := r = .joe
-abbrev currentDefeater (r : Route) := r = .hugh
-abbrev recalled (r : Route) := mountain r ∨ implant r
-abbrev retained (r : Route) := mountain r ∧ ¬implant r ∧ ¬currentDefeater r
+/- §4, Iterated Shangri La. The localist's equality of evidence and the
+   two assessments of rational confidence are precisely the points at issue. -/
+theorem twoTravellers {A E : Type} (evidence : A → E)
+    (mayBeConfident : A → Prop) (sati joe : A)
+    (evidentialism : ∀ a b, evidence a = evidence b → (mayBeConfident a ↔ mayBeConfident b))
+    (knowsPath : mayBeConfident sati) (unwarranted : ¬ mayBeConfident joe)
+    (localism : Prop) (same : localism → evidence sati = evidence joe) :
+    evidence sati ≠ evidence joe ∧ ¬ localism := by
+  have differ : evidence sati ≠ evidence joe :=
+    fun h => unwarranted ((evidentialism sati joe h).mp knowsPath)
+  exact ⟨differ,fun h => differ (same h)⟩
 
-theorem twoTravellers :
-    recalled .sati ∧ recalled .joe ∧ recalled .hugh ∧
-    retained .sati ∧ ¬retained .joe ∧ ¬retained .hugh ∧
-    ¬Factors recalled retained := by
-  have e : recalled .sati = recalled .joe := propext (by decide)
-  have s : retained .sati := by decide
-  have j : ¬retained .joe := by decide
-  exact ⟨by decide,by decide,by decide,s,j,by decide,
-    fun h => j ((h _ _ e) ▸ s)⟩
+/- In §7 a judgment is screened off by its original evidence when
+   that evidence is still available. p and q are assessed separately. -/
+theorem screening {E : Type} (warranted afterJudgment : E → Prop)
+    (retained : E → Prop)
+    (screens : ∀ e, retained e → (afterJudgment e ↔ warranted e))
+    (monday tuesday : E) (noForgetting : retained monday ∧ retained tuesday)
+    (first : warranted monday) (second : ¬warranted tuesday) :
+    afterJudgment monday ∧ ¬afterJudgment tuesday :=
+  ⟨(screens monday noForgetting.1).mpr first,
+   fun h => second ((screens tuesday noForgetting.2).mp h)⟩
 
-theorem screening {X J Y : Type} (warrant : X → J → Y)
-    (fixed : ∀ e j k, warrant e j = warrant e k)
-    (a b : X) (j k : J) (gap : warrant a j ≠ warrant b k) :
-    a ≠ b ∧ ∀ i, warrant a i ≠ warrant b i := by
-  constructor
-  · rintro rfl
-    exact gap (fixed a j k)
-  · intro i eq
-    exact gap ((fixed a j i).trans (eq.trans (fixed b i k)))
+/- The volitional regress. n counts how many demands for a prior
+   volition have been made, without dating or ranking actions. -/
+def priorVolitions {A : Type} (vol : A → A → Prop) (a : A) : Nat → Prop
+  | 0 => True
+  | n+1 => ∃ b, vol b a ∧ priorVolitions vol b n
 
-/- Regress for a specified ordering, not every infinite chain. -/
 theorem regress {A : Type} (assess : A → Prop) (vol : A → A → Prop)
-    (depth : A → Nat) (earlier : ∀ a b, vol b a → depth b < depth a)
-    (included : ∀ a b, vol b a → assess b)
-    (action : ∃ a, assess a) :
-    ¬∀ a, assess a → ∃ b, vol b a := by
-  intro all
-  have no (n : Nat) : ∀ a, depth a < n → ¬ assess a := by
+    (required : ∀ a, assess a → ∃ b, vol b a)
+    (formation : ∀ a b, vol b a → assess b) (action : ∃ a, assess a) :
+    ∃ a, assess a ∧ ∀ n, priorVolitions vol a n := by
+  have chain (n : Nat) : ∀ a, assess a → priorVolitions vol a n := by
     induction n with
-    | zero => intro a h; omega
+    | zero => intro _ _; exact True.intro
     | succ n ih =>
-      intro a h ok
-      obtain ⟨b,v⟩ := all a ok
-      have k := earlier a b v
-      exact ih b (by omega) (included a b v)
+      intro a h
+      obtain ⟨b,v⟩ := required a h
+      exact ⟨b,v,ih b (formation a b v)⟩
   obtain ⟨a,h⟩ := action
-  exact no (depth a + 1) a (by omega) h
+  exact ⟨a,h,fun n => chain n a h⟩
 
-theorem modelling {A : Type} (skill relevance : A → Prop) (r s : A)
-    (both : skill r ∧ skill s) (split : relevance r ∧ ¬relevance s) :
-    ¬(∀ x, skill x → relevance x) ∧
-    ∃ i j, skill i ∧ skill j ∧ relevance i ∧ ¬relevance j :=
-  ⟨fun h => split.2 (h s both.2),r,s,both.1,both.2,split.1,split.2⟩
+/- §§2–3. 'skill' and 'knows' concern the relevant consideration in
+   each agent's own task. The second inference depends on Ross's case. -/
+theorem modelling {A : Type} (skill knows : A → Prop) (bob ross : A)
+    (mathematics : knows bob ∧ ¬skill bob) :
+    (¬∀ x, knows x → skill x) ∧
+    ((skill ross ∧ ¬knows ross) → ¬∀ x, skill x → knows x) :=
+  ⟨fun h => mathematics.2 (h bob mathematics.1), fun economics h =>
+    economics.2 (h ross economics.1)⟩
 
 /- Peter's two aunts; cell counts out of 100 and cross multiplication. -/
 theorem peter :
@@ -677,8 +718,13 @@ theorem peter :
     56*10 = 8*70 ∧ 27*10 = 9*30 ∧ 56*30 < 27*70 ∧
     56 + 3 = 59 ∧ 14 + 27 = 41 ∧ 59 > 41 := by decide
 
-theorem secondGame (u d : Nat) (chance : 0 < u+d) :
-    3*u < 5*u + d ∧ (3:Nat) > 1 := by omega
+/- Table 2. Hold the column distribution fixed to compare acts.
+   For news, u/n and d/n are Pr(Left | Up) and Pr(Left | Down). -/
+theorem secondGame (left right n u d : Nat) (chance : 0 < left + right)
+    (admissible : u ≤ n ∧ d ≤ n) :
+    3*left < 5*left + right ∧
+    (5*d + (n-d) < 3*u ↔ n + 4*d < 3*u) := by
+  omega
 
 /- Chicken: support of a symmetric best reply, for one-shot play. -/
 def Stay (s t : Int) := s - 100*t
@@ -691,9 +737,17 @@ theorem chicken (s t : Int) (hs : 0 ≤ s) (ht : 0 ≤ t) (p : 0 < s+t) :
   unfold Mutual Stay Swerve
   omega
 
-theorem oneShot (x : Int) :
-    (Mutual x (100-x) ∧ 0 ≤ x ∧ x ≤ 100) ↔ x = 99 := by
-  unfold Mutual Stay Swerve
+/- The epistemic premises in §2 are used for two things here: equality
+   of the forecasts, and no positive probability for a strictly inferior
+   reply. We do not posit indifference. -/
+theorem oneShot (row column n : Int) (total : 0 < n)
+    (range : 0 ≤ row ∧ row ≤ n) (shared : row = column)
+    (ifSwerve : 0 < row → Stay column (n-column) ≤ Swerve column (n-column))
+    (ifStay : row < n → Swerve column (n-column) ≤ Stay column (n-column)) :
+    100*row = 99*n ∧ 100*column = 99*n := by
+  subst column
+  have br : Mutual row (n-row) := ⟨ifSwerve,fun h => ifStay (by omega)⟩
+  have ratio := (chicken row (n-row) range.1 (by omega) (by omega)).mp br
   omega
 
 /- Densities conditional on the two assignments share a Jacobian.
@@ -705,10 +759,12 @@ theorem sameFactor (m a b : Nat) (h : 0 < m) :
   · exact Nat.mul_lt_mul_left h
 
 theorem mix (a b x y : Nat) (less : a < b) (p : 0 < x) (q : 0 < y) :
-    (x+y)*a < x*a+y*b ∧ x*a+y*b < (x+y)*b := by
-  rw [Nat.add_mul,Nat.add_mul]
+    x*a + y*a = (x+y)*a ∧ x*b + y*b = (x+y)*b ∧
+    (x+y)*a < x*a + y*b ∧ x*a + y*b < (x+y)*b := by
   have i := Nat.mul_lt_mul_of_pos_left less p
   have j := Nat.mul_lt_mul_of_pos_left less q
+  refine ⟨(Nat.add_mul _ _ _).symm,(Nat.add_mul _ _ _).symm,?_⟩
+  rw [Nat.add_mul,Nat.add_mul]
   omega
 
 /- Three states, equal prior. v ∈ E(w) means that v is still possible at w. -/
@@ -726,13 +782,23 @@ def takeBet (e : State → State → Prop) [∀ w v, Decidable (e w v)] (w : Sta
   let v := fun i => if e w i then outcome i else 0
   if 0 < v one + v two + v three then outcome w else 0
 
+/- The three cells of each experiment can be compared directly. -/
+instance (P : State → Prop) [∀ s, Decidable (P s)] : Decidable (∀ s, P s) :=
+  decidable_of_iff (P one ∧ P two ∧ P three)
+    ⟨fun ⟨a,b,c⟩ s => by cases s <;> assumption,fun h => ⟨h _,h _,h _⟩⟩
+
+abbrev NestedCells (e : State → State → Prop) :=
+  ∀ w v, (∀ z, e w z → ¬ e v z) ∨ (∀ z, e w z → e v z) ∨ (∀ z, e v z → e w z)
+
+set_option synthInstance.maxSize 4096 in
 theorem threeStates :
     (∀ w v, fine w v → coarse w v) ∧
+    (∀ w, fine w w ∧ coarse w w) ∧ NestedCells fine ∧ NestedCells coarse ∧
     (∀ w v z, fine w v → fine v z → fine w z) ∧
     (∀ w v z, coarse w v → coarse v z → coarse w z) ∧
     ¬(∀ w v z, fine w v → fine w z → fine v z) ∧
     ¬(∀ w v z, coarse w v → coarse w z → coarse v z) := by
-  refine ⟨?_,?_,?_,fun h => ?_,fun h => ?_⟩
+  refine ⟨?_,by decide,by decide,by decide,?_,?_,fun h => ?_,fun h => ?_⟩
   · intro w v; cases w <;> cases v <;> decide
   · intro w v z; cases w <;> cases v <;> cases z <;> decide
   · intro w v z; cases w <;> cases v <;> cases z <;> decide
@@ -774,71 +840,130 @@ theorem bestThreshold (n x a : Int) (lo : 0 ≤ x) (hi : x < n) :
   simp only [Int.sub_mul, Int.mul_sub, Int.mul_add, Int.mul_comm] at pos ⊢
   omega
 
-/- F is the index of the first tail. Stopping after i heads, as
-   opposed to after i-1, matters to the denominator. -/
-def tailReturn (k i : Nat) := min (2^k) (2^i : Nat)
-def paid (i j : Nat) := if i < j then (2^i : Nat) else 0
-theorem coinBet (i : Nat) :
-    tailReturn 0 i = 1 ∧ 2 * paid i (i+1) ≠ 2^i := by
-  have pos : 0 < (2:Nat)^i := Nat.pow_pos (by decide)
-  simp [tailReturn,paid,Nat.min_eq_left pos]
-  omega
+/- Coin, p. 11. F is the index of the first tail. The information
+   F ≥ k+1 has mass 1 / 2^k, and its intersection with the winning
+   event F > j has mass 1 / 2^max(k,j). Clear both denominators. -/
+def paid (j f : Nat) := if j < f then (2^j : Nat) else 0
+def expectedBet (k j r : Nat) := r * 2^(max k j) = 2^k * 2^j
+
+theorem coinBet (j : Nat) :
+    (∀ f, paid j f = 2^j ↔ j < f) ∧
+    expectedBet 0 j 1 ∧ 2 * paid j (j+1) ≠ 2^j := by
+  have pos : 0 < (2:Nat)^j := Nat.pow_pos (by decide)
+  refine ⟨?_,?_,?_⟩
+  · intro f
+    unfold paid
+    split
+    · simp_all
+    · omega
+  · simp [expectedBet]
+  · simp [paid]
+    omega
 
 theorem coinRule (k : Nat) :
-    (∀ j, tailReturn k j ≤ tailReturn k (k+1)) ∧ paid (k+1) (k+1) = 0 := by
-  have h : (2:Nat)^k ≤ 2^(k+1) := by rw [Nat.pow_succ]; exact Nat.le_mul_of_pos_right _ (by decide)
-  unfold tailReturn
-  rw [Nat.min_eq_left h]
-  exact ⟨fun j => Nat.min_le_left _ _,by simp [paid]⟩
+    expectedBet k (k+1) (2^k) ∧
+    (∀ j r, expectedBet k j r → r ≤ 2^k) ∧ paid (k+1) (k+1) = 0 := by
+  refine ⟨?_,?_,by simp [paid]⟩
+  · unfold expectedBet
+    rw [Nat.max_eq_right (show k ≤ k+1 by omega)]
+  · intro j r h
+    have denom : 0 < (2:Nat)^(max k j) := Nat.pow_pos (by decide)
+    apply Nat.le_of_mul_le_mul_left _ denom
+    rw [Nat.mul_comm _ r,h,Nat.mul_comm _ (2^k)]
+    exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_of_le (by decide) (Nat.le_max_right k j))
+
+/- Bentham, p. 12. At a finite upper bound n the sum of probability
+   times payoff is partialBentham n divided by 4^n. -/
 
 def partialBentham : Nat → Nat
   | 0 => 0
   | n+1 => 4*partialBentham n + (2^(n+1)-1)
+def partialMass : Nat → Nat
+  | 0 => 0
+  | n+1 => 4*partialMass n + 2^(n+1)
+
 theorem prefixSum (n : Nat) :
+    partialMass n + 2^n = 4^n ∧
     3*partialBentham n + 3*2^n = 2*4^n+1 := by
   induction n with
   | zero => decide
   | succ n ih =>
     have pos : 0 < (2:Nat)^n := Nat.pow_pos (by decide)
-    rw [partialBentham, Nat.pow_succ, Nat.pow_succ]
+    rw [partialMass,partialBentham,Nat.pow_succ,Nat.pow_succ]
     omega
 
 theorem bentham (n : Nat) :
-    3*partialBentham (n+1) < 2*(4^(n+1)-2^(n+1)) := by
+    0 < partialMass (n+1) ∧ 3*partialBentham (n+1) < 2*partialMass (n+1) := by
   have h := prefixSum (n+1)
   have pos : 0 < (2:Nat)^n := Nat.pow_pos (by decide)
-  rw [Nat.pow_succ 2] at h ⊢
+  rw [Nat.pow_succ 2] at h
   omega
 
 theorem conditionalBet (k j : Nat) :
-    tailReturn k j * (2^(max k j)) = (2^k)*(2^j) := by
-  unfold tailReturn
-  by_cases h : k ≤ j
-  · rw [Nat.max_eq_right h,Nat.min_eq_left (Nat.pow_le_pow_of_le (by decide) h)]
-  · have p : j ≤ k := by omega
-    rw [Nat.max_eq_left p,Nat.min_eq_right (Nat.pow_le_pow_of_le (by decide) p),
-      Nat.mul_comm]
+    (∀ f, (k+1 ≤ f ∧ j < f) ↔ max k j < f) ∧
+    (∀ r, expectedBet k j r ↔ r = min (2^k) (2^j)) := by
+  refine ⟨fun f => Nat.max_lt.symm,?_⟩
+  have h : expectedBet k j (min (2^k) (2^j)) := by
+    unfold expectedBet
+    by_cases le : k ≤ j
+    · rw [Nat.max_eq_right le,Nat.min_eq_left (Nat.pow_le_pow_of_le (by decide) le)]
+    · have p : j ≤ k := by omega
+      rw [Nat.max_eq_left p,Nat.min_eq_right (Nat.pow_le_pow_of_le (by decide) p),
+        Nat.mul_comm]
+  intro r
+  exact ⟨fun e => Nat.eq_of_mul_eq_mul_right
+    (show 0 < (2:Nat)^max k j from Nat.pow_pos (by decide)) (Eq.trans e (Eq.symm h)),
+    fun eq => eq.symm ▸ h⟩
 
-theorem zeroEvent (d : Nat) (pos : 0 < d) :
-    ∃ a b : Nat, a ≤ d ∧ b ≤ d ∧ (0:Nat)*a = 0 ∧ 0*b = 0 ∧ a ≠ b :=
-  ⟨0,d,Nat.zero_le _,Nat.le_refl _,by simp,by simp,by omega⟩
+/- In Bentham, unlike Coin, never seeing tails is a separate outcome.
+   The unconditional mean at that outcome is 2/3 (the limit in the
+   text). Every event of positive probability contains a finite toss. -/
+inductive EndOfTosses where
+  | atToss (n : Nat) -- first tail at n+1
+  | never
+
+def hitsThreshold (unconditionalNumerator unconditionalDenominator : Nat) :
+    EndOfTosses → Prop
+  | .atToss n => 2*partialMass (n+1) ≤ 3*partialBentham (n+1)
+  | .never => 2*unconditionalDenominator ≤ 3*unconditionalNumerator
+
+def positiveCoinEvent (event : EndOfTosses → Prop) :=
+  ∃ n, event (.atToss n)
+
+theorem zeroEvent (num den : Nat) (mean : 3*num = 2*den) :
+    (∀ s, hitsThreshold num den s ↔ s = .never) ∧
+    ¬positiveCoinEvent (hitsThreshold num den) := by
+  have finite (n : Nat) : ¬ hitsThreshold num den (.atToss n) :=
+    Nat.not_le_of_gt (bentham n).2
+  constructor
+  · intro s
+    cases s with
+    | atToss n => exact ⟨fun h => (finite n h).elim,fun h => by cases h⟩
+    | never => exact ⟨fun _ => rfl,fun _ => show 2*den ≤ 3*num by omega⟩
+  · rintro ⟨n,h⟩
+    exact finite n h
 
 end Read.Weatherson
 
 namespace Scope.Weatherson
 open Read.Weatherson
 
-/-- 把同一种概率评价支持全部选择，改成各次都可另找一种评价。 -/
+/-- 将整批选择共用一项概率评价改成逐笔各找一项。 -/
 theorem altered_caprice : ¬ (
     ∀ {P J : Type} (A : P → Prop) (R : J → P → Prop), Permits A R ↔ ∀ j, ∃ p, A p ∧ R j p) := by
   intro h
-  exact exchangeLoss.2 ((h (fun x : Int => -1 ≤ x ∧ x ≤ 6) trade).mpr exchangeLoss.1)
+  let allowed := fun v : Int => 30 ≤ v ∧ v ≤ 40
+  have pair := exchangeLoss allowed (fun a b : Int => a ≤ b) (fun v => v)
+    (fun _ => 32) (fun _ => 38) (fun _ _ _ => Int.le_trans)
+    (fun _ _ => (by decide : ¬ (38 : Int) ≤ 32)) ⟨38,by decide,by decide⟩ ⟨32,by decide,by decide⟩
+  exact pair.2 ((h allowed _).mpr pair.1)
 
-/-- 把中点不低于两端读成中点是唯一的峰。 -/
+/-- 把两条曲线合算时的中心换成安基塔自己报出的粒数。 -/
 theorem altered_jelly : ¬ (
-    ∀ a m b, b < m → m < a → Peak (symmetric a m b) .low ∧ Peak (symmetric b m a) .high ∧ (Peak (blend (symmetric a m b) (symmetric b m a)) .middle ↔ a+b ≤ m+m)) := by
+    ∀ (c : Int), (centered c ↔ c = 396) ∧ (∀ (d : Int), (d - 5) * (d - 5) = d * d + 25 - 10 * d ∧ (d + 5) * (d + 5) = d * d + 25 + 10 * d) ∧ (∀ (d : Int), d ≠ 0 → d * d < 4 * (d * d)) ∧ ∀ (n : Nat), 2 ^ n * factorial n ≤ factorial (2 * n)) := by
   intro h
-  have z := (h 3 2 1 (by decide) (by decide)).2.2.mpr (by decide)
-  exact Nat.lt_irrefl 4 (z .low (by decide))
+  have iden := (h 396).1.mpr rfl
+  exact (by decide : ¬ ((396 : Int) - 396)*(396-396) + (396-386)*(396-386) =
+    2*((396-396)*(396-396)+25)) (iden 396)
 
 end Scope.Weatherson

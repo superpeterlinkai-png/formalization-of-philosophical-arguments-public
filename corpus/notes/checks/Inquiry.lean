@@ -12,21 +12,20 @@ namespace Scope
 
 open PhilosophyLean.Velleman.AristotleInBali
 
-/-- 第三章第二节，书页 37–40。第一处为说话处，第二处为命令内容所及之处。
-普遍有效的是一条关于到达目的地之后如何说话的条件命令。 -/
-def standing (_ : Place) (there : Place) (l : Language) :=
-  linguisticFact there l
-
-def here (rule : Place → Place → Language → Prop) (atPlace : Place) (l : Language) :=
-  rule atPlace atPlace l
-
-theorem localUse :
-    here standing = here inForceAt ∧
-    standing .podunk .quintopino .spanish ∧
-    ¬ inForceAt .podunk .quintopino .spanish := by
-  refine ⟨?_, rfl, fact_stable_requirement_local.2.2⟩
-  funext place lang
-  exact propext ⟨fun h => ⟨rfl, h⟩, fun h => h.2⟩
+/-- III.2, pp. 37–40. The local force of an imperative is independent of
+the place from which one reports the language spoken in Quintopino. -/
+theorem speakingThere {P L : Type} (speech : P → L → Prop) (podunk quintopino : P)
+    (spanish : L) (away : podunk ≠ quintopino) (speaks : speech quintopino spanish)
+    (fact : P → P → L → Prop)
+    (report : ∀ x y l, fact x y l ↔ speech y l)
+    (force : P → P → L → Prop)
+    (onlyThere : ∀ x, force x quintopino spanish → x = quintopino)
+    (goal : Prop) (need : ∀ l, goal → speech quintopino l → force quintopino quintopino l) :
+    fact podunk quintopino spanish ∧ ¬ force podunk quintopino spanish ∧
+      (goal → force quintopino quintopino spanish) := by
+  refine ⟨(report _ _ _).mpr speaks, fun h => away (onlyThere _ h), ?_⟩
+  exact languageOfInterlocutors P L speech quintopino quintopino spanish goal
+    (force quintopino quintopino) speaks rfl need
 
 end Scope
 

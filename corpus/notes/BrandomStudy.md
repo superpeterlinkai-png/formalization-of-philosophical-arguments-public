@@ -4,7 +4,7 @@
 
 布兰顿在[〈莱布尼茨与知觉的程度〉原刊第 468–470 页](<https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=100>)给先后两次知觉安排了两项关系。后者由前者产生，前者能表出的内容在后者那里仍能表出。把前一项记为 G，后一项记为 C(x) ⊆ C(y)。包含允许相等。
 
-[developmentLaw](checks/BrandomStudy.lean#L10) 说明，给定 G，无论怎样配给表达范围，这两项关系合起来都能传递，当且仅当 G 能传递。沿一个方向，分别把产生和包含接两步。反向取一项所有知觉都能表出的内容，让每项知觉只表出这一项，包含就处处满足，只剩下来历需要检查。原有的 [carried](../systems/arguments/Brandom.lean#L623) 把 G 读作直接产生，故意留下了能否跨过中间一代的条件。布兰顿在[第 469 页](<https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=101>)明确把产生读成可传递的关系。
+[developmentLaw](checks/BrandomStudy.lean#L10) 说明，给定 G，无论怎样配给表达范围，这两项关系合起来都能传递，当且仅当 G 能传递。沿一个方向，分别把产生和包含接两步。反向取一项所有知觉都能表出的内容，让每项知觉只表出这一项，包含就处处满足，只剩下来历需要检查。[carried](../systems/arguments/Brandom.lean#L779) 把传递性用在前后两次产生上。甲产生乙、乙产生丙以后，丙要承接甲，余下的条件是丙的表达范围包含甲的。乙自己在中间可以漏去一项。布兰顿在[第 469 页](<https://sites.pitt.edu/~rbrandom/Texts/Stirrings%20of%20Analytic%20Pragmatism%2021-11-18%20a.pdf#page=101>)明确把产生读成可传递的关系。
 
 [lateNotice](checks/BrandomStudy.lean#L22) 用自然数给各代知觉编号，约定后代都由先辈产生。第零代能表出两项，往后 n + 1 代只表出其中一项，第 n + 2 代又能表出两项。中间没有一代足以使我们觉察起初那项知觉，末一代却能。这个证明没有要求中间各代依次发展前一代的知觉。该页另提到一切知觉终将得到发展。[noReturn](checks/BrandomStudy.lean#L34) 让每一代只表出专属于本代的那一项，产生仍可传递。可见「终将」还需要关于知觉内容怎样演进的根据。
 
@@ -22,13 +22,13 @@
 
 [《在说与做之间》第五讲附录一第 141–142 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=168>)把空交集读作幂集。因此 A 推出空结论，意思是任取 Z，Z ∪ A 都不融贯。取 Z 为空，得到 A 本身不融贯。第 142 页括号中还给出逆向。[emptyRightLaw](checks/BrandomStudy.lean#L128) 证明，若这项等价对任意 A 成立，任一不融贯集 A 的超集 B 也必不融贯。令 Z 为 B 即可。普遍持续性又足以证明上述逆向。
 
-[finiteWitnessAlone](checks/BrandomStudy.lean#L147) 在自然数上只把有界且含零的集判为不融贯。有限集之间满足持续性，每个不融贯集也有有限见证。单元素集 {0} 不融贯，但同全体自然数合并就有了无界的集合，因而它推不出空结论。原有的 [witnessExtension](../systems/arguments/Brandom.lean#L314) 要求有小见证就足以判大集不融贯，那里多用的正是这个方向。
+[finiteWitnessAlone](checks/BrandomStudy.lean#L147) 在自然数上只把有界且含零的集判为不融贯。有限集之间满足持续性，每个不融贯集也有有限见证。单元素集 {0} 不融贯，但同全体自然数合并就有了无界的集合，因而它推不出空结论。[witnessExtension](../systems/arguments/Brandom.lean#L408) 反过来，只要含有一个有限的不融贯子集，就判全组不融贯。依有限持续性，这样延伸保留了所有有限集上的原判，又使不融贯对任意扩充都保持下去。
 
 ## 从序列里删去哪一项
 
 [赫洛比尔执笔的合著书第五章第 244 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=35>)用序列写出两种删除。给一次赋值，L 表示前提须达到的标准，R 表示结论须达到的标准。前提全达到 L 时，至少有一项结论达到 R，才算通过。[deletion](checks/BrandomStudy.lean#L164) 证明，可以从所有已通过的序列的右侧删去指定的一项，当且仅当它没有达到 R。总可以从左侧删去指定的一项，当且仅当它达到 L。必要性只须让其余两边都空着。
 
-按严格至宽容后承取 L 为高值，R 为非低值。令 A 为中值，则 A ∧ ¬A 与 A ∨ ¬A 都为中值。从空前提列到唯一结论 A ∧ ¬A 能通过，删去结论便失败。只以前提 A ∨ ¬A 对空结论也能通过，因为前提不高，删去它便失败。这里检验的是一份赋值上的删除条件。[noncontradiction](../systems/arguments/Brandom.lean#L522) 另查 LP 下公式 ¬(A ∧ ¬A) 本身是否取得指定值。两项检验可以有不同答案。
+按严格至宽容后承取 L 为高值，R 为非低值。令 A 为中值，则 A ∧ ¬A 与 A ∨ ¬A 都为中值。从空前提列到唯一结论 A ∧ ¬A 能通过，删去结论便失败。只以前提 A ∨ ¬A 对空结论也能通过，因为前提不高，删去它便失败。这里检验的是一份赋值上的删除条件。[noncontradiction](../systems/arguments/Brandom.lean#L610) 在同一个中值例中，既检验从结论列中删去矛盾式，也检验从前提列中删去排中式。至于公式 ¬(A ∧ ¬A) 本身，按 LP 的判准在三种赋值上都取指定值。
 
 赫洛比尔接着将两条删除规则分别同切联系起来。按[第 239 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=30>)的说明，在一条候选推论的前提位置加 A 能通过，改在它的结论位置加 A 也能通过，就要原推论自己也能通过。两次用的是同一个背景。[第 278 页注 16](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=69>)讨论角色间的关系时，还用到允许两步各有前后背景的切。[sameBackground](checks/BrandomStudy.lean#L237) 证明，限在这里的赋值检验，两种切有相同的适用条件。[cutCriterion](checks/BrandomStudy.lean#L194) 把它写作 R(A) → L(A)。如果 A 能充当合格结论，却不能充当合格前提，取空背景，刚才两步各自通过，切掉 A 便失败。
 

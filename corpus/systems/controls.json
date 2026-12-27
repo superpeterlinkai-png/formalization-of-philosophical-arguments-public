@@ -19,21 +19,21 @@
   },
   {
     "theorem": "Read.Brandom.twoAssessors",
-    "old": "↔ book.endorse j x",
-    "new": "↔ book.endorse i x",
-    "note": "两位记分人都把相同的承诺和资格归给报告者，据此把第二位自己的认同换成第一位的认同。",
-    "counter": "两人都承认报告者有承诺、有资格，只有第一位认同报告内容。第二位的知识归属就与第一位不同。",
+    "old": "(s.endorse a p ↔ s.endorse d p)",
+    "new": "(s.entitled a b p ↔ s.entitled d b p)",
+    "note": "在归属承诺和资格已经一致时，把两位记分人本人是否赞同，换成他们是否同意报告者有资格。",
+    "counter": "两人都承认报告者已承担 p，也有资格这样做。甲自己认可 p，乙没有认可 p。两人对报告者资格的判断相同，所作的知识归属却有别。",
     "test": "Scope.Brandom.altered_twoAssessors",
-    "line": 642
+    "line": 805
   },
   {
     "theorem": "Read.Brandom.superposition",
-    "old": "¬Plus (fun w => a w ∧ ¬a w)",
-    "new": "Plus (fun w => a w ∧ ¬a w)",
-    "note": "保留肯定与否定各有一个成分世界支持，把第三项改成还存在同一成分世界同时支持二者。",
-    "counter": "两个不同的布尔位置分别使原项和否定成立。没有一个位置可同时支持它们。",
+    "old": "Plus (fun w => a w ∧ (a w → b w)) → Plus b",
+    "new": "Plus a → Plus (fun w => a w → b w) → Plus b",
+    "note": "把前件和条件句在同一个成分世界成立，改为它们分别在叠加世界里成立。",
+    "counter": "照第 19 页的例子，第一世界有 p 而没有 q。第二世界既没有 p 也没有 q，实质条件句 p → q 在那里成立。叠加得到 p 与条件句，仍得不到 q。",
     "test": "Scope.Brandom.altered_superposition",
-    "line": 650
+    "line": 816
   },
   {
     "theorem": "Read.Carnap.smallerSide",
@@ -282,19 +282,19 @@
     "theorem": "Read.Weatherson.caprice",
     "old": "∃ p, A p ∧ ∀ j, R j p",
     "new": "∀ j, ∃ p, A p ∧ R j p",
-    "note": "把同一种概率评价支持全部选择，改成各次都可另找一种评价。",
-    "counter": "期望差为六时可支持补五元换入，为负一时可支持换回。要用同一评价，两笔交易会同时要求该差至少为五且至多为零。",
+    "note": "将整批选择共用一项概率评价改成逐笔各找一项。",
+    "counter": "§6 的赌注昨天卖三十二元，今天买回要三十八元。三十至四十元的估计中，两笔各有支持，却没有同时至多三十二又至少三十八的值。",
     "test": "Scope.Weatherson.altered_caprice",
-    "line": 832
+    "line": 952
   },
   {
     "theorem": "Read.Weatherson.jelly",
-    "old": "a+b < m+m",
-    "new": "a+b ≤ m+m",
-    "note": "把中点不低于两端读成中点是唯一的峰。",
-    "counter": "两表取三、二、一与一、二、三，相加后每项都是四。",
+    "old": "c = 391",
+    "new": "c = 396",
+    "note": "把两条曲线合算时的中心换成安基塔自己报出的粒数。",
+    "counter": "两人报出 396 和 386。在 391 处，两项离均差平方各为二十五。若改在 396 处，一项为零，另一项是一百。",
     "test": "Scope.Weatherson.altered_jelly",
-    "line": 838
+    "line": 962
   },
   {
     "theorem": "Read.Wittgenstein.pupil",

@@ -34,37 +34,63 @@
 
 [¶¶106–107](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-106>) 把指示本身展开，被指出的现在已经过去，用「已过去」断定它，又不能把这个已过去者当作眼前的存在。我仍指向现在，指出的却是含有许多个现在的现在。一天有许多小时，一小时又有许多分钟。这里把能在更换内容中保持的规定叫作普遍者。仅仅从一句话可有不同使用场合，推不出黑格尔对直接性的全部批评。
 
-到[知觉 ¶113](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-113>)，盐是一个这里，同时白、辛、成方晶，有一定重量。用一个「也」并列许多性质，白在哪里，辛也在哪里，原文说每一项都遍在这个「这里」（jede ist allenthalben）。要使白有规定性，又须把它同别的颜色区分开。[one_and_also](../PhilosophyLean/HegelSpiritRight.lean#L233) 记一物多性。[salt](../PhilosophyLean/HegelSpiritRight.lean#L1622) 只取其中较弱的条件，遍处白，至少一处辛，同一处白便排斥黑。要同时交代物怎样是排他的一个、又怎样作许多独立性质的共同场所，知觉来回把统一和多样归给对象或知觉者自己。所得既是对自身的存在又是对他者的存在。
+到[知觉 ¶113](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-113>)，盐是一个这里，同时白、辛、成方晶，有一定重量。用一个「也」并列许多性质，白在哪里，辛也在哪里，原文说每一项都遍在这个「这里」（jede ist allenthalben）。要使白有规定性，又须把它同别的颜色区分开。[one_and_also](../PhilosophyLean/HegelSpiritRight.lean#L233) 记一物多性。[salt](../PhilosophyLean/HegelSpiritRight.lean#L1626) 只取其中较弱的条件，遍处白，至少一处辛，同一处白便排斥黑。要同时交代物怎样是排他的一个、又怎样作许多独立性质的共同场所，知觉来回把统一和多样归给对象或知觉者自己。所得既是对自身的存在又是对他者的存在。
 
-知性在运动背后寻找力。若把一种力看作使另一种力表现出来的诱发者，又要说诱发者怎样才有这项活动。[两种力的游戏](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-139>)就在这样的交换中展开。诱发者自己也是受对方诱发才起诱发作用。第 141 段干脆说，双方只有在接触和中介里才是其所是。规律给现象以持久的一面。把许多规律合成一个普遍吸引，又容易丢掉原来想解释的具体差异。[general_attraction_does_not_fix_determinate_law](../PhilosophyLean/HegelSpiritRight.lean#L2581) 给出两套不同而都符合所定一般条件的数表。知性作解释时自己区分力和规律，又说出二者内容的同一。到[颠倒的世界](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-159>)，极性和处罚的例子迫使它把反转放进同一个关系里理解。与自身相区别、又在差别里关涉自身的运动，使读者可以认出下一章自我意识的结构。
+知性在运动背后寻找力。若把一种力看作使另一种力表现出来的诱发者，又要说诱发者怎样才有这项活动。[两种力的游戏](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-139>)就在这样的交换中展开。诱发者自己也是受对方诱发才起诱发作用。第 141 段干脆说，双方只有在接触和中介里才是其所是。规律给现象以持久的一面。把许多规律合成一个普遍吸引，又容易丢掉原来想解释的具体差异。[general_attraction_does_not_fix_determinate_law](../PhilosophyLean/HegelSpiritRight.lean#L2585) 给出两套不同而都符合所定一般条件的数表。知性作解释时自己区分力和规律，又说出二者内容的同一。到[颠倒的世界](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-159>)，极性和处罚的例子迫使它把反转放进同一个关系里理解。与自身相区别、又在差别里关涉自身的运动，使读者可以认出下一章自我意识的结构。
 
 ## 生命、欲望和自我意识的承认
 
-在[第 168–173 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-168>)，欲望的对象有了生命。生命在分化中让各种形态各自维持，又在这些形态的消长中维持自己。如此反复的整体对另一个生命才成为类，这另一个生命就是自我意识。自我意识起初只有一个同自身相等的「我」作对象。到[第 174–175 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-174>)，它想凭消灭独立的对象来使自己的确定性成为眼见的事实。恰在得到满足时，它经验到了对象的独立性。要取消这个他物，先得有这个他物。自我意识于是又产生对象，也重新产生欲望。
+[第 167 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-167>)逐项点过先前意识所知道的东西。意谓中的存在、知觉的个别性和普遍性、知性所想的内在，都还保留着，如今成为自我意识的环节。黑格尔紧接着说，自我意识是从他在返回自身的运动。说「我就是我」，刚把我同我自己区分开，差别就消失了。要有[返回的运动](../PhilosophyLean/HegelSpiritRight.lean#L3899)，差别对我还得有存在的形态。眼前整个感性世界因而保留下来。自我意识有双重对象，眼前的对象对它带着否定的标记，它自己则是要通过取消这个对立而得到确证的真本质。
 
-[desire_depends_on_its_object](../PhilosophyLean/HegelSpiritRight.lean#L3931) 和 [independent_object_regenerates](../PhilosophyLean/HegelSpiritRight.lean#L3937) 分别写出满足所依赖的对象和欲望的复起。后一式让先后出现的对象各有一个量词。若另按种类读「重新产生」，[同类的接续](Transitions.lean#L72)和[消失与接替的算例](Transitions.lean#L81)给出一种实现。种类是这项解释添的规定。
+在[第 168–173 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-168>)，黑格尔从那个带着否定标记的对象写起。对我们说来，对象也已经返回自身，它是有生命的。[个体形态](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-170>)从普遍的生命中分出，靠耗用与自己相对的东西来维持自己。第 171 段说，这样一来，个体自己也消解了使它得以自立的对立。生命在消解中又分出形态。[返回的统一](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-172>)把形态的成立和消解都保存在自身中。这个统一作为类，是对另一个生命即自我意识而言的。
 
-第 175 段后半将满足的条件移到了对象自己身上。对象自己实行否定，又在这个否定中保持独立。黑格尔据此说，自我意识只在另一个自我意识中才得到满足。[第 177 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-177>)已经说出「我即我们，我们即我」。这一段特意写了「对我们」。在这里我们已经看到精神的概念。自我意识本身还要在同另一个自我意识的交往中经历这种统一。
+至于自我意识自己，它起初把自己当作单纯的「我」。到[第 174–175 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-174>)，它想凭消灭独立的对象来使自己的确定性成为眼见的事实。恰在得到满足时，它经验到了对象的独立性。要取消这个他物，先得有这个他物。自我意识于是又产生对象，也重新产生欲望。
 
-[第 182–184 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-182>)把承认的条件再说得具体些。每一方要求对方做的事，也须自己做。对方若不亲自在自己身上做这件事，我单方面做什么都没有用。黑格尔在这里明说，力的游戏又出现了。先前只对我们显出的角色交换，现在双方自己也看到了。到[生死斗争](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-187>)，拿生命作赌注是要让对方看见自己能摆脱对生命的依赖。真的死了，双方却再也不能各通过对方回到自己。第 189 段由此把生命也认作同样要紧的环节，随后才把独立与依附分派给主人和服役者。
+[desire_depends_on_its_object](../PhilosophyLean/HegelSpiritRight.lean#L3957) 和 [independent_object_regenerates](../PhilosophyLean/HegelSpiritRight.lean#L3963) 分别写出满足所依赖的对象和欲望的复起。后一式让先后出现的对象各有一个量词。若另按种类读「重新产生」，[同类的接续](Transitions.lean#L72)和[消失与接替的算例](Transitions.lean#L81)给出一种实现。种类是这项解释添的规定。
 
-[第 190 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-190>)把主人、服役者和物写进两重中介。服役者在斗争中没能摆脱的那个独立的存在，如今成了他的锁链。主人凭对它的支配也支配服役者。再沿另一个方向看，主人通过服役者同物发生关系。物对服役者仍有独立性，他只能加工它。主人把物的这一面留给服役者，自己就能在享用中把它消耗掉。[mediated_enjoyment](../PhilosophyLean/HegelSpiritRight.lean#L4031) 标出享用所经过的加工。
+第 175 段后半将满足的条件移到了对象自己身上。对象须自己实行否定，又在这个否定中保持独立。黑格尔据此说，自我意识只在另一个自我意识中才得到满足。[第 176 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-176>)回过头来说明这一点。生命形态在生命过程中也会自己取消自己的独立性。随着差别的消失，它就不再是原来的那个形态。欲望得到满足所要求的，却是在这次否定中[仍然独立的对象](../PhilosophyLean/HegelSpiritRight.lean#L3989)。[第 177 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-177>)已经说出「我即我们，我们即我」。这一段特意写了「对我们」。在这里我们已经看到精神的概念。自我意识本身还要在同另一个自我意识的交往中经历这种统一。
 
-这也给出了[第 191 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-191>)所说主人得到承认的方式。服役者在依附这个特定存在、又为主人加工东西时，把自己当作非本质的。他对自己做了主人对他做的事。黑格尔接着逐项列出缺少的行动。主人并没有把他对服役者所做的也用到自己身上，服役者并没有把他对自己所做的也用到主人身上。[两处缺失](Transitions.lean#L99)和[补足这两处的条件](Transitions.lean#L106)分别保留了行动的方向。[第 192 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-192>)由此回看主人关于自己的确定性。使这份确定性取得客观形态的，恰是他看作不独立的那个意识和它的活动。[dependent_confirmation](../PhilosophyLean/HegelSpiritRight.lean#L4041) 把确证的来源限定在这段关系中。
+[第 179–181 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-179>)先从一方写起。它到自己以外去了，在另一个自我意识身上看到的是自己。于是，扬弃这个他在，也就是扬弃它自己在他者中的存在。这样返回自身，它便把自己收回，也[把他者放还给他者自己](../PhilosophyLean/HegelSpiritRight.lean#L4029)。
+
+[第 182–184 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-182>)接着说，另一个自我意识也同样独立。对方若不亲自在自己身上做这件事，我单方面做什么都没有用。每一方都做自己向对方要求的事，也[看见对方在做同一件事](../PhilosophyLean/HegelSpiritRight.lean#L4002)。黑格尔在这里明说，力的游戏又出现了。先前只对我们显出的角色交换，现在双方自己也看到了。
+
+等到写[最初相遇](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-186>)，双方各自确信自己，看见对方却还只见到一个沉浸于生命之中的形体。到了[生死斗争](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-187>)，双方拿生命作赌注，要向自己和对方表明自己能摆脱对生命的依赖。黑格尔在这里分得很细。没有冒过生命的危险，也可以[作为人格受到承认](../PhilosophyLean/HegelSpiritRight.lean#L4070)。要证实自己是独立的自我意识，就得敢于冒险。真的死了，双方却再也不能各通过对方回到自己。第 189 段由此把生命也认作同样要紧的环节，随后才把独立与依附分派给主人和服役者。
+
+[第 190 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-190>)把主人、服役者和物写进两重中介。服役者在斗争中没能摆脱的那个独立的存在，如今成了他的锁链。主人凭对它的支配也支配服役者。再沿另一个方向看，主人通过服役者同物发生关系。物对服役者仍有独立性，他只能加工它。主人把物的这一面留给服役者，自己就能在享用中把它消耗掉。[mediated_enjoyment](../PhilosophyLean/HegelSpiritRight.lean#L4097) 标出享用所经过的加工。
+
+这也给出了[第 191 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-191>)所说主人得到承认的方式。服役者在依附这个特定存在、又为主人加工东西时，把自己当作非本质的。他对自己做了主人对他做的事。黑格尔接着逐项列出缺少的行动。主人并没有把他对服役者所做的也用到自己身上，服役者并没有把他对自己所做的也用到主人身上。[两处缺失](Transitions.lean#L99)和[补足这两处的条件](Transitions.lean#L106)分别保留了行动的方向。[第 192 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-192>)由此回看主人关于自己的确定性。使这份确定性取得客观形态的，恰是他看作不独立的那个意识和它的活动。[dependent_confirmation](../PhilosophyLean/HegelSpiritRight.lean#L4107) 把确证的来源限定在这段关系中。
 
 到[第 194 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-194>)，黑格尔开始就服役意识自身考察它。这个意识曾经历对死亡这位绝对主人的恐惧，为自己的整个存在而战栗，原来固定的一切都在其中动摇了。在服役中，它实际地一点一点解除对自然存在的依恋。[第 195 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-195>)又回到物的独立性。劳动让欲望受到抑制，让消逝延缓下来。劳动者对物的否定成了物的形式，留在他面前。[labour_preserves_form](../PhilosophyLean/HegelSpiritRight.lean#L281) 跟着这个形式写到劳动者从中认出自己的活动。
 
 [第 196 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-196>)又说，给物赋形还取消了原先立在自己对面的那个形状。先前使自己战栗的异己力量在自己的活动中出现了。自为存在起初在主人身上作为另一个意识出现，在恐惧中就在服役者自己身上，到赋形时才作为他自己的自为存在而为他所见。
 
-这里的必要条件（[fear_service_formation_are_jointly_required](../PhilosophyLean/HegelSpiritRight.lean#L4061)）各有确定的作用。缺了服役和服从的约束，恐惧停在形式上（[fear_alone_is_formal](../PhilosophyLean/HegelSpiritRight.lean#L4069)），没有贯彻到现实生活。缺了赋形，恐惧留在内心，缄默无声（[fear_without_formation](../PhilosophyLean/HegelSpiritRight.lean#L4073)）。若原先只有一些焦虑，自然意识中还有未动摇的规定（[partial_fear](../PhilosophyLean/HegelSpiritRight.lean#L5199)），它就仍依附于特定存在。黑格尔把这时的「自己的意思」（eigener Sinn）写成「固执己见」（Eigensinn），把这种赋形叫作只能支配某些东西的技能（[skill_over_some_is_not_universal](../PhilosophyLean/HegelSpiritRight.lean#L5190)）。
+这里的必要条件（[fear_service_formation_are_jointly_required](../PhilosophyLean/HegelSpiritRight.lean#L4131)）各有确定的作用。缺了服役和服从的约束，恐惧停在形式上（[fear_alone_is_formal](../PhilosophyLean/HegelSpiritRight.lean#L4139)），没有贯彻到现实生活。缺了赋形，恐惧留在内心，缄默无声（[fear_without_formation](../PhilosophyLean/HegelSpiritRight.lean#L4143)）。若原先只有一些焦虑，自然意识中还有未动摇的规定（[partial_fear](../PhilosophyLean/HegelSpiritRight.lean#L5269)），它就仍依附于特定存在。黑格尔把这时的「自己的意思」（eigener Sinn）写成「固执己见」（Eigensinn），把这种赋形叫作只能支配某些东西的技能（[skill_over_some_is_not_universal](../PhilosophyLean/HegelSpiritRight.lean#L5260)）。
 
 ## 思维的自由和理性在行动中的经验
 
-[第 197 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-197>)保留着服役意识自身经验里的分别。它在成形的物上看到自己的形式，在主人身上看到自为存在是一个意识。说形式与自为存在是同一个东西，黑格尔又用到了「对我们或自在地」这一限定。[form_for_us](../PhilosophyLean/HegelSpiritRight.lean#L5210) 在这个位置上取两者的同一作前提。原先赋予形式的物性，由此也有了意识自身的意义。对面那个有规定的对象是我的概念，在它的规定中我仍然与自己同在，黑格尔把这叫作思维。
+[第 197 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-197>)保留着服役意识自身经验里的分别。它在成形的物上看到自己的形式，在主人身上看到自为存在是一个意识。说形式与自为存在是同一个东西，黑格尔又用到了「对我们或自在地」这一限定。[form_for_us](../PhilosophyLean/HegelSpiritRight.lean#L5280) 在这个位置上取两者的同一作前提。原先赋予形式的物性，由此也有了意识自身的意义。对面那个有规定的对象是我的概念，在它的规定中我仍然与自己同在，黑格尔把这叫作思维。
 
-[斯多亚主义](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-198>)在思维中自知自由。说「在王座上如同在锁链中」，[第 199 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-199>)还写到从行动和受苦中不断退回思想的单纯本质。[stoic_freedom](../PhilosophyLean/HegelSpiritRight.lean#L289) 同时保留思维的活动与锁链中的依附。可一旦要说明生活中何者为真、何者为善，退回思维同自身一致，给出的内容很少。怀疑主义把独立性做成实际消解一切确定规定的活动。偏又是这个仍在知觉、说话、行动的意识宣布确定东西无效。[苦恼意识](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-206>) 把这种分裂收回到一个意识里，自己易变，把本质安置于不变者。虔敬、劳动、感恩以及把自己的决定托付中介，逐步改变两边相互外在的关系。
+[斯多亚主义](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-198>)在思维中自知自由。说「在王座上如同在锁链中」，[第 199 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-199>)还写到从行动和受苦中不断退回思想的单纯本质。[stoic_freedom](../PhilosophyLean/HegelSpiritRight.lean#L289) 同时保留思维的活动与锁链中的依附。到[第 200 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-200>)，行动需要知道什么是善，要把活的世界把握为思想的体系，又须知道什么是真。把内容纳入思维，内容便不再作为异己的存在同我相对。可概念总是确定的概念。这份[规定性](../PhilosophyLean/HegelSpiritRight.lean#L5326)仍得从外面拿来。黑格尔说，有人向斯多亚派追问真理的标准，问什么是善、什么是真，斯多亚派回答说在于合乎理性。思维同自身一致，这个形式本身还给不出所问的内容。
 
-理性确信在对象中能找到自己，先去观察。它在有机体中寻找内外相应的规律，转向人的行为、面貌，最后竟要从[头骨](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-331>)上找精神的存在。[第 343 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-343>)把这种观察所说出的话推到极处，「精神的存在是一块骨头」。观察理性要在现成事物中找到能动的自我，结果把它说成死物。实践的理性则要让世界符合自己。[心的法则](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-373>)要求每一颗心都能在法律中认出自己。正因为有这项要求，其他人看见实现的只是别人的心愿，也就同样有理由反对这条法。到第 374 段，原先仿佛僵死的秩序倒显出依靠众人的意识活着。德性一心要为善牺牲个别性，却会连实现善所需的活动也一并取消。[virtue_and_world](../PhilosophyLean/HegelSpiritRight.lean#L334) 把善需要有人活动这一点明列出来。
+[怀疑主义](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-202>)把这种自由实行出来。原来当真的东西在怀疑中失去效力，怀疑者知道这是自己做的。它连自己原先据以认定这个东西的知觉、为了保住所信的真理而作的诡辩，也一并否定。[第 205 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-205>)说，意识正在否定一切固定的规定，因而确信自己自由，安静地同自己在一起。它所否定的又总是一件件偶然的事，它正忙着同这些事打交道。
+
+怀疑者说出绝对的消逝，[这句话说出口的活动本身却存在](../PhilosophyLean/HegelSpiritRight.lean#L5363)。它说看和听虚妄，自己还在看、在听。它把伦理规定说成虚妄，自己又让这些规定支配行动。别人指出相等，它便指出不相等。把它刚才说的不相等再摆到它面前，它又指出相等。
+
+黑格尔说，怀疑意识把自己这两种样子分开，来回往复。到了[苦恼意识](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-206>)，它意识到这就是自己内部的矛盾。原先分在主人和服役者两个人身上的两重性，现在回到一个意识内部。它把本质安置在不变者一边，把自己算在变易的、无关本质的一边。它想摆脱这样的自己，向不变者上升。可是[作这番上升的仍是它自己](../PhilosophyLean/HegelSpiritRight.lean#L5412)。当不变者呈现时，这个个别意识也一道出现。
+
+[第 210 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-210>)写出三种关系。起初，个别者面对着谴责个别性的不变者。随后，不变者本身也有了个别形象。最后，意识在不变者中找到了自己这个个别者，意识到自己的个别性已同普遍者和解。第 211 段随即限定，这些是分裂的意识在不变者身上所经验到的规定。对于不变者自身怎样活动，我们还言之过早。
+
+黑格尔回到[不变者的个别形象](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-212>)。这个形象使个别意识有希望同不变者合一。可要亲自接近这个感性的个别者，他已经在时间中消逝，在空间中始终遥远。[第 217 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-217>)把虔敬中的思想比作钟声无形的回荡。意识确信自己的渴望得到对方的认识和承认，伸手去把握他时，感到的却是自己同他的分离。要寻找这个曾经活着的个别者，眼前所能有的只是他生命的坟墓。连[这座坟墓](../PhilosophyLean/HegelSpiritRight.lean#L6774)也不能为它长久保有。经历这一番丧失，它才放弃把已经消逝的个别者当作感性现实来寻求和执守，有可能找到作为普遍者的个别性。
+
+这种感受自在地已经是自我感受。[第 218 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-218>)提醒读者，意识自己只发现自己在欲求、在劳动。如今眼前的现实也有神圣的一面。它能改动物、享用劳动所得，在它看来是因为不变者把自己的形象让给了它。动手改变的是它自己，所用的[能力和力量](../PhilosophyLean/HegelSpiritRight.lean#L6788)也都是不变者的赐予。它以感谢把功劳归给不变者。可是自己已经意愿过、劳动过、享用过，连[致谢](../PhilosophyLean/HegelSpiritRight.lean#L6268)也是自己做的事。它在放弃中又感到自己这个个别者。
+
+[第 225 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-225>)把这种经验写到身体活动上。意识在这里认出自己一心想摆脱的那个现实的个别者。为了对付这个敌人，它反复留意这些活动，倒使这些事成了自己最要紧的事。第 226 段接着指出，它正因为想到了不变者，才费这番力气要直接消灭自己的现实存在。这个看似直接的否定，已经以[对不变者的思想](../PhilosophyLean/HegelSpiritRight.lean#L6802)为中介。
+
+[第 227–229 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-227>)写到中介者。他自己也是有意识的，在各方那里替另一方服务，向个别意识指点何者为正当。个别意识把决定的自由连同行动的罪责交给他。照他的意思办事，改变了行动中属于意愿的这一面。所得和享用还在自己手里。于是又有让出一部分财物、禁食苦行，还有积极从事自己不懂的事务。黑格尔在这里回看感谢。先前归功于上面的赐予，自己还保有财物，也还保有自己拿主意的自由。如今，放弃有了[实际的牺牲](../PhilosophyLean/HegelSpiritRight.lean#L6818)来证实。
+
+[第 230 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-230>)说，放弃自己的个别意志，按概念说就已设定了普遍意志。意识自己还把这个意志当作另一方的意志，只通过中介者的劝告领受它。到[理性开头](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-231>)，黑格尔又回到那个中项。它向不变者说出个别意识已经放弃自己，向个别意识说出不变者已经同它和解。两端原本相隔，那个[直接知道两端的中项](../PhilosophyLean/HegelSpiritRight.lean#L6833)已经把两端联在一起。意识在这里把握到一个思想，个别意识自在地就是绝对本质。
+
+理性确信在对象中能找到自己，先去观察。它在有机体中寻找内外相应的规律，转向人的行为、面貌，最后竟要从[头骨](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-331>)上找精神的存在。[第 343 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-343>)把这种观察所说出的话推到极处，「精神的存在是一块骨头」。观察理性要在现成事物中找到能动的自我，结果把它说成死物。实践的理性则要让世界符合自己。[心的法则](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-373>)要求每一颗心都能在法律中认出自己。正因为有这项要求，其他人看见实现的只是别人的心愿，也就同样有理由反对这条法。到第 374 段，原先仿佛僵死的秩序倒显出依靠众人的意识活着。德性一心要为善牺牲个别性，却会连实现善所需的活动也一并取消。[virtue_and_world](../PhilosophyLean/HegelSpiritRight.lean#L338) 把善需要有人活动这一点明列出来。
 
 [第 402–418 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-402>)把个体的目的、行动和做成的作品逐渐分开。我说自己一心要做成某件事，别人赶来帮我，甚至给我看他们已经做成的成果。这才显出，我所关心的还包括我自己在其中做了些什么。第 413 段写，目的没实现，还可以拿自己毕竟想做这件事来安慰。就连作品被毁，也能因自己惹得旁人动手而得意。黑格尔把这比作淘气孩子挨了一巴掌，还得意于这一巴掌是自己招来的。到[第 417 段](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-417>)，连赶来帮忙的人也想让人看见自己出了力，又怪最早提出的人骗了他们。
 
@@ -72,11 +98,11 @@
 
 在这几次往返中，「事情本身」这个名目一时落到目的，一时落到活动，一时落到已成的作品上。作品一经做出来供人看，就已经是别人也能参与的事。[¶418](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-418>) 用「众人和每个人的行动」说出这层共同性。[completed](arguments/Hegel.lean#L133) 只核对别人替我做完这件事的那一步。两人都只在自己独力完成时才满意，即使二人都有做成的本领，任何一方单独做完，仍会有一方不满意。
 
-章末理性尝试单凭法则不自相矛盾来审查法则。[寄存物的例子](<https://www.hegel-system.de/de/werke/03/03-01.htm#A439>) 特别尖锐。若一直把东西看作别人的，扣下来就和承认他所有相冲突。我若改口，说自己已经不把它看作别人的，留下它也可以说得前后一致。改变的是看法（Änderung der Ansicht）。黑格尔说，东西属于别人，恰好就是寄存这件事的根据。改口没有改变寄存关系。[law_test_underdetermines](../PhilosophyLean/HegelSpiritRight.lean#L353) 给出两套各可成立而不能并立的安排。若只检验前后一致，连这一项给定的归属也会被当作可以随看法改换的东西。
+章末理性尝试单凭法则不自相矛盾来审查法则。[寄存物的例子](<https://www.hegel-system.de/de/werke/03/03-01.htm#A439>) 特别尖锐。若一直把东西看作别人的，扣下来就和承认他所有相冲突。我若改口，说自己已经不把它看作别人的，留下它也可以说得前后一致。改变的是看法（Änderung der Ansicht）。黑格尔说，东西属于别人，恰好就是寄存这件事的根据。改口没有改变寄存关系。[law_test_underdetermines](../PhilosophyLean/HegelSpiritRight.lean#L357) 给出两套各可成立而不能并立的安排。若只检验前后一致，连这一项给定的归属也会被当作可以随看法改换的东西。
 
 ## 伦理世界、教化与和解
 
-精神一章把个人已生活于其中的秩序推到前面。城邦的公开法律同家庭为死者承担的神圣义务，在安葬兄弟这一次行动中冲突。葬礼使自然的死亡成为亲属有意为死者做的一件事。[burial_requires_history](../PhilosophyLean/HegelSpiritRight.lean#L6215) 留下相同的自然结局，改变有没有这项活动。[ethical_collision](../PhilosophyLean/HegelSpiritRight.lean#L368) 则先给了两项要求不能在同一行动上实现的条件。要解释冲突还得读[兄妹关系](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-457>)和两个法各自对共同体的必要。悲剧中的人物恰因实行自己所认的正当而侵犯另一方。他把性别连到这些义务上，限制了人物可能代表的立场。
+精神一章把个人已生活于其中的秩序推到前面。城邦的公开法律同家庭为死者承担的神圣义务，在安葬兄弟这一次行动中冲突。葬礼使自然的死亡成为亲属有意为死者做的一件事。[burial_requires_history](../PhilosophyLean/HegelSpiritRight.lean#L6382) 留下相同的自然结局，改变有没有这项活动。[ethical_collision](../PhilosophyLean/HegelSpiritRight.lean#L372) 则先给了两项要求不能在同一行动上实现的条件。要解释冲突还得读[兄妹关系](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-457>)和两个法各自对共同体的必要。悲剧中的人物恰因实行自己所认的正当而侵犯另一方。他把性别连到这些义务上，限制了人物可能代表的立场。
 
 实体性的统一解体，法权世界承认抽象人格。受教化的个人得经由语言、侍奉、财富和他人的评价，才能取得现实的地位。启蒙向信仰发难，自己又以有用性看待事物。
 
@@ -260,7 +286,7 @@
 
 ## 行为、归责和良心
 
-[§117](https://www.hegel-system.de/de/werke/07/07-01.htm#P117) 转向行动者认作自己行动的范围。客观情形可能超过他所知。[what_was_known](../PhilosophyLean/HegelSpiritRight.lean#L3386) 在改变确已发生并属于行为本身的前提下，把知情解释为相关事实在主体仍认为可能的所有情形中成立。只要其中一项事实有反例，这种归责就失败。[§§118–120](<https://www.hegel-system.de/de/werke/07/07-01.htm#P118>) 接着谈到纵火。纵火最初点着的只是木头上一点，火势蔓延却属于点燃这种东西这件事本身。要算行动者做了什么，不能只数他最先碰到的那一点。另一方面，外来的力量也会把行动带向意外的后果。哪些后果是这项行动自身的展开，到了个案里很难划清。
+[§117](https://www.hegel-system.de/de/werke/07/07-01.htm#P117) 转向行动者认作自己行动的范围。客观情形可能超过他所知。[what_was_known](../PhilosophyLean/HegelSpiritRight.lean#L3390) 在改变确已发生并属于行为本身的前提下，把知情解释为相关事实在主体仍认为可能的所有情形中成立。只要其中一项事实有反例，这种归责就失败。[§§118–120](<https://www.hegel-system.de/de/werke/07/07-01.htm#P118>) 接着谈到纵火。纵火最初点着的只是木头上一点，火势蔓延却属于点燃这种东西这件事本身。要算行动者做了什么，不能只数他最先碰到的那一点。另一方面，外来的力量也会把行动带向意外的后果。哪些后果是这项行动自身的展开，到了个案里很难划清。
 
 [§§126–128](<https://www.hegel-system.de/de/werke/07/07-01.htm#P127>) 又把一个人的生命放到另一人的财产面前。生命处在最后的危险，失去生命便失去一切行使权利的可能。对方失去一件财产，作为人的权利能力仍然被承认。黑格尔把这里的紧急权利明确列作法权。附释再说到债务人。即使是已经算在债权人名下的财物，也要给债务人留下赖以谋生的那一份。衣物、农具和手艺人的工具都在此列。[tools](arguments/Hegel.lean#L353) 暂先把财物折成可分的单位数。若有十份、欠八份、须留三份，最多交七份。工具却可能缺一件便不能谋生。黑格尔说须维持与身份相应的生计，所说的保留额还牵涉这种具体的生活方式。
 
@@ -278,7 +304,7 @@
 
 在家庭部分，黑格尔本人用[§166](<https://www.hegel-system.de/de/werke/07/07-01.htm#P166>) 把男人的实体性生活安在国家、科学和外部劳动，把女子的实体性规定安在家庭，又引安提戈涅说明后者的虔敬。到 §301 的附释，妇女也在他举出的未列入等级会议所代表的「所有人」中的人之列。
 
-家庭中的教育则以成员逐渐能够离开家庭为其成果之一。[§175](https://www.hegel-system.de/de/werke/07/07-01.htm#P175) 与 [formation_and_departure](../PhilosophyLean/HegelSpiritRight.lean#L4459) 可以合读。后者保留已经养成的稳定行为，另给一项后来才获得的自主选择能力，证明两者可以共存。[§177](<https://www.hegel-system.de/de/werke/07/07-01.htm#P177>)把成年写成一个法律上的变化。子女获得承认，能够有自己的财产，另立家庭。黑格尔仍把儿子将来的位置写作家长，把女儿的位置写作妻子。
+家庭中的教育则以成员逐渐能够离开家庭为其成果之一。[§175](https://www.hegel-system.de/de/werke/07/07-01.htm#P175) 与 [formation_and_departure](../PhilosophyLean/HegelSpiritRight.lean#L4529) 可以合读。后者保留已经养成的稳定行为，另给一项后来才获得的自主选择能力，证明两者可以共存。[§177](<https://www.hegel-system.de/de/werke/07/07-01.htm#P177>)把成年写成一个法律上的变化。子女获得承认，能够有自己的财产，另立家庭。黑格尔仍把儿子将来的位置写作家长，把女儿的位置写作妻子。
 
 ## 市民社会的相互依赖
 
@@ -300,37 +326,37 @@
 
 国家是伦理理念的现实性。要说明这个判断，黑格尔先要交代公共事务怎样分职又怎样构成一个意志。[§§273–275](<https://www.hegel-system.de/de/werke/07/07-01.htm#P275>)区分规定普遍事项的立法权、把特殊领域和个案归入普遍规定的行政权、作最后决定的君权。君权本身又包含三个环节。宪法和法律给出普遍规定，商议把特殊事务同这些规定联系起来，最后的决定使一件事开始取得现实。
 
-[§§277–278](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=307>)说，任职靠客观资格，职位随谁来担任有偶然性。各项职能的最终根据在国家的统一中。黑格尔据此说国家职能不能作为私人财产，并以这些职能各自如何依存于整体来说明对内主权。[第 278 节的两项限定](../PhilosophyLean/HegelSpiritRight.lean#L5993)还见于他对封建君主制的讨论。
+[§§277–278](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=307>)说，任职靠客观资格，职位随谁来担任有偶然性。各项职能的最终根据在国家的统一中。黑格尔据此说国家职能不能作为私人财产，并以这些职能各自如何依存于整体来说明对内主权。[第 278 节的两项限定](../PhilosophyLean/HegelSpiritRight.lean#L6141)还见于他对封建君主制的讨论。
 
-[§279](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=310>)由主权说到最后作决断的主体。他说，主体性须以主体的形态存在，人格须以人的形态存在。合理的宪制又使各环节各有独立形态。他据此把最后决断的环节落实到一个个体身上，称之为君主。[这一步的证明](../PhilosophyLean/HegelSpiritRight.lean#L6009)把由人格到具体的人的过渡写成前提。到[§280](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=315>)，国家意志这个最后的自我又被说成单纯的，因而是直接的个别性。由直接性说到自然性，再说到这个人由出生而被指定为君主，这正是黑格尔自己称作思辨的[过渡](../PhilosophyLean/HegelSpiritRight.lean#L6023)。
+[§279](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=310>)由主权说到最后作决断的主体。他说，主体性须以主体的形态存在，人格须以人的形态存在。合理的宪制又使各环节各有独立形态。他据此把最后决断的环节落实到一个个体身上，称之为君主。[这一步的证明](../PhilosophyLean/HegelSpiritRight.lean#L6157)把由人格到具体的人的过渡写成前提。到[§280](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=315>)，国家意志这个最后的自我又被说成单纯的，因而是直接的个别性。由直接性说到自然性，再说到这个人由出生而被指定为君主，这正是黑格尔自己称作思辨的[过渡](../PhilosophyLean/HegelSpiritRight.lean#L6171)。
 
-[§281 附释](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=317>)同意，继承人已经确定，可以在王位空缺时防止派系争夺。黑格尔把这一点称作世袭的后果。若拿人民福祉做世袭的根据，固然可以找到中项推出世袭，同一目的也[容许别的中项和别的结论](../PhilosophyLean/HegelSpiritRight.lean#L6052)。他还有另一层考虑。若让王位取决于特殊意志彼此竞争，最后决断在他看来所应有的直接性就会失去。[§282](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=318>)随即从主权引出赦免权，以宽恕和遗忘来讲精神使已发生的事归于未发生的能力。
+[§281 附释](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=317>)同意，继承人已经确定，可以在王位空缺时防止派系争夺。黑格尔把这一点称作世袭的后果。若拿人民福祉做世袭的根据，固然可以找到中项推出世袭，同一目的也[容许别的中项和别的结论](../PhilosophyLean/HegelSpiritRight.lean#L6200)。他还有另一层考虑。若让王位取决于特殊意志彼此竞争，最后决断在他看来所应有的直接性就会失去。[§282](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=318>)随即从主权引出赦免权，以宽恕和遗忘来讲精神使已发生的事归于未发生的能力。
 
-要交给君主决定的事务，还得把案情、有关法律和决定的根据一同呈上。[§§283–284](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=319>)说，这些客观方面可以要求提出证明。黑格尔把责任系于就此提出意见的机关和人员，又把作最后决定的君主置于这种责任之外。[提出根据](../PhilosophyLean/HegelSpiritRight.lean#L6083)和[担负责任的范围](../PhilosophyLean/HegelSpiritRight.lean#L6098)分属这两步。谈到办理事务的人，[§§291–292](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=326>)分开能力的证明与任命。即使查明了任职能力，仍可能有好几位合格者。至于[§295](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=328>)说的监督，上级未必能深入每一项具体行为，地方共同体和行业团体凭自己的权利从下面加以补足。
+要交给君主决定的事务，还得把案情、有关法律和决定的根据一同呈上。[§§283–284](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=319>)说，这些客观方面可以要求提出证明。黑格尔把责任系于就此提出意见的机关和人员，又把作最后决定的君主置于这种责任之外。[提出根据](../PhilosophyLean/HegelSpiritRight.lean#L6231)和[担负责任的范围](../PhilosophyLean/HegelSpiritRight.lean#L6246)分属这两步。谈到办理事务的人，[§§291–292](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=326>)分开能力的证明与任命。即使查明了任职能力，仍可能有好几位合格者。至于[§295](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=328>)说的监督，上级未必能深入每一项具体行为，地方共同体和行业团体凭自己的权利从下面加以补足。
 
 [§301](<https://www.hegel-system.de/de/werke/07/07-01.htm#P301>)让等级会议给许多人的意见一个公共意识的形式。「许多人」（die Vielen）是他的用词。附释说，既然说「所有人」时已默认排除儿童、妇女等，用这个确定的词指一个仍不确定的范围就更不合适了。
 
 [§309](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=343>) 写等级会议中的代表。被选派的人靠信任进入议场，选派者相信他们更懂得所议的公共事务。会议的成员还要相互告知、说服，商议中有新见，便可能改变判断。若只能照着带来的指令投票，共同商议便难以影响议决。§310 接着讲这份信任有什么根据。出自市民社会的那一部分代表，往往先在地方或国家公职中办过事，对制度、切身的利益和行政的做法有实际的知识。家产多寡和选民对他的好感，若各取一项单看，黑格尔都嫌它片面。
 
-[§311 及附释](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=344>) 又要求代表本人就属于贸易、工场等各大部门，熟知那里的需要和障碍。这样，部门的利益经代表而实际在场，议决时他还须以公共事务为重。他带到会上的，是对本行业的切身了解。行业提出的要求能否成立，还须经过共同商议。[同一位代表](../PhilosophyLean/HegelSpiritRight.lean#L6542)身上因而兼有熟悉本业的要求和商议公共事务的职责。
+[§311 及附释](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=344>) 又要求代表本人就属于贸易、工场等各大部门，熟知那里的需要和障碍。这样，部门的利益经代表而实际在场，议决时他还须以公共事务为重。他带到会上的，是对本行业的切身了解。行业提出的要求能否成立，还须经过共同商议。[同一位代表](../PhilosophyLean/HegelSpiritRight.lean#L6709)身上因而兼有熟悉本业的要求和商议公共事务的职责。
 
 1831 年[《论英国改革法案》开头](<https://www.hegel-system.de/de/werke/11/11-01.htm#A109>)就有一次检验。人口、财富和地区的重要性改变，保留以往的选举权安排，倒可能远离当初安排所据的理由。[boroughs](arguments/Hegel.lean#L385) 只取其中人口一项，两个地方原先按比例分配代表，人口相对比重变了，席位原封不动，原比例必被破坏。到[讨论威灵顿的发言](<https://www.hegel-system.de/de/werke/11/11-01.htm#A128>)，黑格尔先转述公爵要看最终能组成怎样的下院。到[下一段](<https://www.hegel-system.de/de/werke/11/11-01.htm#A129>)才说，公爵把旧有权利同自己的上院席位、格雷伯爵在约克郡的地产相提并论。黑格尔指出，法案的原则已把选举特权移出财产权的范围，却又保留了一部分旧特权。他承认旧安排有弊，又担心新原则继续贯彻会引起远比法案预想更大的政治变动。把这篇文章归到赞成或反对任何改革的一个立场，都会漏掉他同时给出的理由。
 
-[§§316–319](<https://www.hegel-system.de/de/werke/07/07-01.htm#P317>)由议事的公开转到舆论。黑格尔认为，舆论里既有真实的需要，也有对事态、措施和当事人的种种偶然评断。说到言论的危险，他让读者想象火星落在火药堆上和落在坚实地面上。地面不同，[危险随之改变](../PhilosophyLean/HegelSpiritRight.lean#L6552)。到[§320](<https://www.hegel-system.de/de/werke/07/07-01.htm#P320>)，每个人都能表示自己意见的主体性，又把话题带回君权。他说主体性在同实体性意志相统一时才有它真正的现实，前面说的最后决定正有这层含义。
+[§§316–319](<https://www.hegel-system.de/de/werke/07/07-01.htm#P317>)由议事的公开转到舆论。黑格尔认为，舆论里既有真实的需要，也有对事态、措施和当事人的种种偶然评断。说到言论的危险，他让读者想象火星落在火药堆上和落在坚实地面上。地面不同，[危险随之改变](../PhilosophyLean/HegelSpiritRight.lean#L6719)。到[§320](<https://www.hegel-system.de/de/werke/07/07-01.htm#P320>)，每个人都能表示自己意见的主体性，又把话题带回君权。他说主体性在同实体性意志相统一时才有它真正的现实，前面说的最后决定正有这层含义。
 
 ## 国家之间的关系和世界历史
 
-[§324 及附释](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=357>)谈到公民为了维持国家的独立和主权，负有冒生命和财产危险乃至牺牲两者的义务。若把国家的最终目的只说成保障个人的财产和生命，这笔账就算不通。所要求牺牲的，[恰好也是本来要保全的](../PhilosophyLean/HegelSpiritRight.lean#L6558)。黑格尔自己的理由要用到国家作为一个独立个体的地位。他把国家的独立也看作个人超出偶然、变动的利益所具有的实体性。
+[§324 及附释](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=357>)谈到公民为了维持国家的独立和主权，负有冒生命和财产危险乃至牺牲两者的义务。若把国家的最终目的只说成保障个人的财产和生命，这笔账就算不通。所要求牺牲的，[恰好也是本来要保全的](../PhilosophyLean/HegelSpiritRight.lean#L6725)。黑格尔自己的理由要用到国家作为一个独立个体的地位。他把国家的独立也看作个人超出偶然、变动的利益所具有的实体性。
 
 [§§330–332](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=362>) 从国家对内形成的独立意志转到几个独立意志彼此发生关系。国家要求另一个国家承认自己，也得使对方相信它将尊重对方的独立。承认一国便要看这国家的制度和状况，又取决于他国的判断和意愿。这时黑格尔已经区分国家要求被承认的形式上的权利和实际取得承认的条件。
 
-条约使这种相互关系有了可陈述的内容。[§333 与附释](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=364>) 说条约应当遵守，接着讨论使这一要求兑现的条件。国家之间可以请人调停或仲裁，调停人和仲裁者得到这个位置，本身还靠有关国家的同意。设想用一个联盟把一切争执交付裁断，这个联盟也要靠各国愿意加入。黑格尔对康德永久和平构想的保留，落在同意本身仍有偶然性。[条约应当遵守](../PhilosophyLean/HegelSpiritRight.lean#L994)这条一般原则仍然有效，符合条约的关系却可能中断。
+条约使这种相互关系有了可陈述的内容。[§333 与附释](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=364>) 说条约应当遵守，接着讨论使这一要求兑现的条件。国家之间可以请人调停或仲裁，调停人和仲裁者得到这个位置，本身还靠有关国家的同意。设想用一个联盟把一切争执交付裁断，这个联盟也要靠各国愿意加入。黑格尔对康德永久和平构想的保留，落在同意本身仍有偶然性。[条约应当遵守](../PhilosophyLean/HegelSpiritRight.lean#L998)这条一般原则仍然有效，符合条约的关系却可能中断。
 
-[§334](<https://www.hegel-system.de/de/werke/07/07-01.htm#P334>) 说，各国的特殊意志达不成协议时，争执只能通过战争来裁决。这里的「只能」限定的是[裁决的途径](../PhilosophyLean/HegelSpiritRight.lean#L6566)。争执能否得到裁决，还得另看有哪些可能的结局。黑格尔紧接着就讨论哪些侵害算作破坏条约或伤及承认与荣誉。措辞回到了 §102。私人能感到自己整个儿在一次侵害中受了伤，国家也能把自己的地位和荣誉全系在一件事上。§335 又容许把对他国意图的推测、将来危险的种种可能列入争执的起因。[§§336–337](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=365>) 从眼下这一个国家的利害、处境和条约关系说到战争的正当性。黑格尔在这里提出的判据，是这个国家的福祉确已受损或受到威胁。到 [§338](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=366>)，前面说的相互承认仍有用处。双方在战争中还以国家相认，才谈得到要保留和平的可能，尊重使节，让对方国内的制度、家庭生活、私人生活和私人免于成为战争的对象。[初印本和补证](../notes/Hegel-editions.md#国家之间的争执与和平的可能)把「未能达成协议」和「争执得到决定」的条件分开列出。
+[§334](<https://www.hegel-system.de/de/werke/07/07-01.htm#P334>) 说，各国的特殊意志达不成协议时，争执只能通过战争来裁决。这里的「只能」限定的是[裁决的途径](../PhilosophyLean/HegelSpiritRight.lean#L6733)。争执能否得到裁决，还得另看有哪些可能的结局。黑格尔紧接着就讨论哪些侵害算作破坏条约或伤及承认与荣誉。措辞回到了 §102。私人能感到自己整个儿在一次侵害中受了伤，国家也能把自己的地位和荣誉全系在一件事上。§335 又容许把对他国意图的推测、将来危险的种种可能列入争执的起因。[§§336–337](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=365>) 从眼下这一个国家的利害、处境和条约关系说到战争的正当性。黑格尔在这里提出的判据，是这个国家的福祉确已受损或受到威胁。到 [§338](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=366>)，前面说的相互承认仍有用处。双方在战争中还以国家相认，才谈得到要保留和平的可能，尊重使节，让对方国内的制度、家庭生活、私人生活和私人免于成为战争的对象。[初印本和补证](../notes/Hegel-editions.md#国家之间的争执与和平的可能)把「未能达成协议」和「争执得到决定」的条件分开列出。
 
 [§§339–340](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=367>) 说，战时彼此怎样对待，例如俘获敌军人员，和平时期一国给予他国国民哪些私人交往上的权利，主要都凭各民族的习俗。这些习俗使共同的行为方式在种种处境中保持下来。到 §340，连各国的独立本身也受偶然性支配。每一民族精神凭特定原则取得自己的现实，这种特殊性也给它的活动划了限度。黑格尔从这些有限形态的作为和遭遇写到世界精神在世界历史中所行使的裁判。
 
-[§§342–344](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=369>)把世界历史称作普遍精神的展开和实现。精神的历史是它自己的行动，它把自身当作对象来把握。一次把握完成，精神又把这次把握当作对象。黑格尔用[再把握](../PhilosophyLean/HegelSpiritRight.lean#L1012)说明，何以相对于前一次便有了更高的阶段。国家、民族和个人自觉关心的却是各自生活中一定的原则，实行这些原则时，他们也在不自觉中参与这一运动。
+[§§342–344](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=369>)把世界历史称作普遍精神的展开和实现。精神的历史是它自己的行动，它把自身当作对象来把握。一次把握完成，精神又把这次把握当作对象。黑格尔用[再把握](../PhilosophyLean/HegelSpiritRight.lean#L1016)说明，何以相对于前一次便有了更高的阶段。国家、民族和个人自觉关心的却是各自生活中一定的原则，实行这些原则时，他们也在不自觉中参与这一运动。
 
 [§§346–347](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=371>)把发展阶段安在各民族既有的自然生活、地理和人类学条件里。黑格尔说，一个民族只能在世界历史中开创一次时代。[第 1412 条](../notes/entries/06-GPR.md#1412)把其中的根据拆开。每个民族有自己的原则，这里又把原则相同视为同一时代。紧接着，他把当下发展阶段的承担者称作居支配地位的民族，说相对于它的绝对权利，其他民族的精神是无权的（rechtlos）。这句排他性的判断又被用在[对同一阶段的承担者计数](../notes/entries/06-GPR.md#1437)时。
 
@@ -338,9 +364,9 @@
 
 黑格尔先在[§§352–353](<https://www.hegel-system.de/de/werke/07/07-01.htm#P352>)把世界精神认识自身、摆脱自然的直接性的过程分成四个原则。个别性起初沉在实体性的统一中，还没有自己的权利。第二个原则让个体成为这一内容的活的形式。第三个原则把自为存在深化为抽象的普遍性，使它同失去精神的客观世界分离。第四个原则要求精神在客观性中重新安顿自己，把在内心取得的真理认识为思想，又实现为有法律的世界。到[§354](<https://www.hegel-system.de/de/werke/07/07-01.htm#P354>)，他依次给出东方、希腊、罗马、日耳曼四个历史世界的名称。
 
-[§§355–357](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=376>)写这几种形态时，黑格尔在第一种里把世俗政权与神权、宪制与宗教看作未分。在希腊，他把个人的精神生活说成还保持在伦理统一中。写到罗马，个人退到私人身份，取得形式的平等权利，同他相对的则是抽象的普遍性。这样才接上他所谓[第四种形态中的返回](../PhilosophyLean/HegelSpiritRight.lean#L6583)。这里的和解已经历过他所说的无限对立。
+[§§355–357](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=376>)写这几种形态时，黑格尔在第一种里把世俗政权与神权、宪制与宗教看作未分。在希腊，他把个人的精神生活说成还保持在伦理统一中。写到罗马，个人退到私人身份，取得形式的平等权利，同他相对的则是抽象的普遍性。这样才接上他所谓[第四种形态中的返回](../PhilosophyLean/HegelSpiritRight.lean#L6750)。这里的和解已经历过他所说的无限对立。
 
-[§§358–360](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=378>)把神性与人性的统一列作和解的原则。和解起初还在感情中，以信、爱和希望的形式存在。宗教与世俗的领域在冲突中各自发生变化。前者把天上的存在带到世间，后者从任性中发展出法和法律的合理性。黑格尔在这里说和解取得了客观的形式，国家成为理性的形象和现实。全书末句又把这一现实同宗教中的感受、表象和科学中的概念认识连在一起。三个场合都说到[同一真理](../PhilosophyLean/HegelSpiritRight.lean#L6592)。
+[§§358–360](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=378>)把神性与人性的统一列作和解的原则。和解起初还在感情中，以信、爱和希望的形式存在。宗教与世俗的领域在冲突中各自发生变化。前者把天上的存在带到世间，后者从任性中发展出法和法律的合理性。黑格尔在这里说和解取得了客观的形式，国家成为理性的形象和现实。全书末句又把这一现实同宗教中的感受、表象和科学中的概念认识连在一起。三个场合都说到[同一真理](../PhilosophyLean/HegelSpiritRight.lean#L6759)。
 
 上述历史划分属于黑格尔自己的叙述。他怎样选取史事，在传下来的讲演中看得很清楚。[《全书》§393](<https://www.hegel-system.de/de/werke/10/10-01.htm#enz-393>)已经把地理上的世界各部分同人的所谓种族差异相接。[《历史哲学讲演录》传本](<https://www.hegel-system.de/de/werke/12/12-01.htm#A144>)把迦太基按腓尼基殖民地归给亚洲，把埃及放在人类精神由东向西的过渡中考察，宣称埃及不属于非洲精神。由此划定的范围已经排除了这两段历史。再用剩下的记录断言非洲没有历史发展，就把裁取材料的结果当作这个断言的证据。常见传本由不同年份的讲课材料经身后整理而成。要把这段话逐字归到某一年的课堂，仍须核对相应的讲稿和听课笔记。
 

@@ -90,45 +90,53 @@ theorem oppositeSides :
 
 open SelfConsciousness
 
--- @809 在四个布尔对上可给出成形和消解两种关系，每项在两种关系中都有来路与去向，两种关系都无自环，且任一成形边的反向都不属于消解。|成形只变第一位，消解只变第二位。四项中没有空项或自环，显示第 809 项的量词没有把两种变化的对象配在一起。
-theorem cyclesWithoutReversal :
-    ∃ f g : Bool × Bool → Bool × Bool → Prop,
-      LifeCycle f g ∧ (∀ x, (∃ y, f x y) ∧ (∃ y, g x y)) ∧
-      (∀ x, ¬f x x ∧ ¬g x x) ∧ (∀ x y, f x y → ¬g y x) := by
-  let f := fun x y : Bool × Bool => y = (!x.1,x.2)
-  let g := fun x y : Bool × Bool => y = (x.1,!x.2)
-  have ff : ∀ x, ∃ y, f x y := fun _ => ⟨_,rfl⟩
-  have gg : ∀ x, ∃ y, g x y := fun _ => ⟨_,rfl⟩
-  have bf : ∀ x, ∃ y, f y x := by
-    rintro ⟨a,b⟩
-    exact ⟨(!a,b),by cases a <;> rfl⟩
-  have bg : ∀ x, ∃ y, g y x := by
-    rintro ⟨a,b⟩
-    exact ⟨(a,!b),by cases b <;> rfl⟩
-  refine ⟨f,g,⟨fun x => ⟨fun _ => bg x,fun _ => ff x⟩,
-    fun x => ⟨fun _ => bf x,fun _ => gg x⟩⟩,fun x => ⟨ff x,gg x⟩,
-    fun x => ⟨fun h => same_becomes_unequal x.1 (congrArg Prod.fst h.symm),
-    fun h => same_becomes_unequal x.2 (congrArg Prod.snd h.symm)⟩,?_⟩
-  rintro x _ rfl reverse
-  exact same_becomes_unequal x.1 (congrArg Prod.fst reverse.symm)
+-- @809 若生命在维持个体时消解其赖以自立的对立，又在分化中形成个体，而返回的统一把经历了消解的形态保存为已扬弃的环节，最初直接的统一还没有这种保存，那么两种统一的规定有别。|第 172 段称返回的统一为反思的统一。区别在于它把经历过的环节保存在自身中。这里的相异指两个阶段，黑格尔把经历这些阶段的生命写作同一个整体。
+theorem reflectedUnity {P F U : Type}
+    (maintains consumesOther dissolves takesShape : P → F → Prop)
+    (divides : P → Prop) (p : P)
+    (initial result : U) (asSublated : U → F → Prop)
+    (existsForm : ∃ f, maintains p f)
+    (use : ∀ f, maintains p f → consumesOther p f)
+    (dissolve : ∀ f, consumesOther p f → dissolves p f)
+    (divide : ∀ f, dissolves p f → divides p)
+    (form : ∀ q, divides q → ∃ g, takesShape q g)
+    (retained : ∀ f g, maintains p f → dissolves p f → takesShape p g →
+      asSublated result f)
+    (immediate : ∀ f, ¬ asSublated initial f) :
+    (∃ f, maintains p f ∧ asSublated result f) ∧ initial ≠ result := by
+  obtain ⟨f,g,maintained,dissolved,formed⟩ :=
+    lifeArticulatesItself P F maintains consumesOther dissolves takesShape divides p
+      existsForm use dissolve divide form
+  have kept := retained f g maintained dissolved formed
+  exact ⟨⟨f,maintained,kept⟩,fun eq => immediate f (eq.symm ▸ kept)⟩
 
-/-- 本次是否互相承认，以及承认者是否看见对方同样对待自己。 -/
-def awarePair {A : Type} (r perceives : A → A → Prop) (a b : A) : Prop :=
-  MutualRecognition r a b ∧ perceives a b ∧ perceives b a
+-- @814 甲对乙有所要求，乙对甲也有所要求。承认的运动在两方实现时，两项要求都由双方实行，双方也各自看见对方在做自己所做的事。|第 182 段反复说「每一方」。把两方所提的要求分别记下，既可落在同一项上，也可各有所指。这里只涉及这场行动中的相互看见。
+theorem eachSeesTheOther {A D : Type}
+    (enacted : A → A → Prop) (asks sees : A → A → D → Prop) (does : A → D → Prop)
+    (own : ∀ x y d, enacted x y → asks x y d → does x d)
+    (attends : ∀ x y d, enacted x y → does x d → sees x y d)
+    (fact : ∀ x y d, sees x y d → does y d)
+    {a b : A} (ab : enacted a b) (ba : enacted b a)
+    {d e : D} (first : asks a b d) (second : asks b a e) :
+    (does a d ∧ does b d ∧ sees a b d ∧ sees b a d) ∧
+    (does b e ∧ does a e ∧ sees b a e ∧ sees a b e) := by
+  have shared := actionAskedOfTheOther A D enacted asks sees does own attends fact
+  obtain ⟨ad,bd,sawD⟩ := shared a b d ab first
+  obtain ⟨be,ae,sawE⟩ := shared b a e ba second
+  exact ⟨⟨ad,bd,sawD,attends b a d ba bd⟩,
+    ⟨be,ae,sawE,attends a b e ab ae⟩⟩
 
--- @814 双方确实各承认对方，而且双方对自己看见的回应没有误判，仍能只有一方看见对方的回应。|perceives 仅指见到承认的回报。可靠不等于全能看见。由双向到双方都知道双向还需一项条件。
-theorem mutualUnseen :
-    ∃ r p : Bool → Bool → Prop, MutualRecognition r true false ∧
-      (∀ a b, p a b → r b a) ∧ p true false ∧ ¬p false true ∧ ¬ awarePair r p true false :=
-  ⟨Ne,fun a b => a = true ∧ b = false,⟨Bool.noConfusion,Bool.noConfusion⟩,
-    by rintro _ _ ⟨rfl,rfl⟩; exact Bool.noConfusion,⟨rfl,rfl⟩,fun h => Bool.noConfusion h.1,
-    fun h => Bool.noConfusion h.2.2.1⟩
-
--- @814 只要求对每一对已经双向承认的人都能相互看出回应，恰好等于在每一对中双向承认足以推出一方看见回应。|后一条件仍对所有有序对量化，换位就得到另一方。若只取主人作第一人，换位这一步便不能用。
-theorem noticeEach {A : Type} (r p : A → A → Prop) :
-    (∀ a b, MutualRecognition r a b → awarePair r p a b) ↔
-    (∀ a b, MutualRecognition r a b → p a b) :=
-  ⟨fun h a b m => (h a b m).2.1, fun h a b m => ⟨m,h a b m,h b a ⟨m.2,m.1⟩⟩⟩
+-- @814 若独立的一方须自己对自己做另一方想在它身上做到的事，双方都独立，且各自都在对方身上实现了一项活动，那么双方也都亲自对自己实行了对方针对自己的那项活动。|第 182 段从对方也独立来解释同一件事既是这一方的行动又是对方的行动。把在对方身上实现同单向提出要求分开，后一项不在这里预先算作实现。
+theorem whatEachDoesOnItself {A D : Type}
+    (independent : A → Prop) (accomplishes : A → A → D → Prop)
+    (ownAct : ∀ x y d, independent y → accomplishes x y d → accomplishes y y d)
+    {a b : A} (ia : independent a) (ib : independent b)
+    (ab : ∃ d, accomplishes a b d) (ba : ∃ e, accomplishes b a e) :
+    (∃ d, accomplishes a b d ∧ accomplishes b b d) ∧
+    (∃ e, accomplishes b a e ∧ accomplishes a a e) := by
+  obtain ⟨d,first⟩ := ab
+  obtain ⟨e,second⟩ := ba
+  exact ⟨⟨d,first,ownAct a b d ib first⟩,⟨e,second,ownAct b a e ia second⟩⟩
 
 /-- 在保持其他安排的两个给定情形里，拿去服役者的劳动，主人仍不劳动。 -/
 def throughWork (enjoys : Bool → Prop) := enjoys true ∧ ¬enjoys false
@@ -151,15 +159,15 @@ theorem workedObject (serves lord formed enjoy : Bool → Prop)
   have must := fun w h => (maker w (use w h)).resolve_right (rest w)
   exact ⟨must,must true actual,actual,fun h => noWork (must false h)⟩
 
--- @838 可在两种情形中安排两个当事人与一个形象。只有标为 true 的当事人处于对立中，且唯一的形象确实出现。每种情形中它都只属于一人，在情形 true 中属于当事人 true，在情形 false 中不属于 true 而属于 false。|以归属试读认同，补上排中律没有提供的两份见证。每个安排里恰有一人同这形象相属，对立条件固定且确有不对立者。
-theorem opposedAndIdentified :
-    ∃ (opposed : Bool → Prop) (shape : Unit → Prop)
-      (belongs : Bool → Unit → Bool → Prop),
-      opposed true ∧ ¬opposed false ∧ shape () ∧
-      (∀ w, ∃ a, belongs w () a ∧ ∀ b, belongs w () b → b = a) ∧
-      belongs true () true ∧ ¬belongs false () true ∧ belongs false () false :=
-  ⟨fun x => x = true,fun _ => True,fun w _ a => a = w,rfl,Bool.noConfusion,True.intro,
-    fun w => ⟨w,rfl,fun _ h => h⟩,rfl,Bool.noConfusion,rfl⟩
+-- @838 若虔敬中意识的对象作为所感受到的东西进入意识，却还未被它用概念把握，因而对它仍是异己的，而这个对象自在地正是它自身，那么就有同一对象，对它仍异己，对我们却是它自己。|第 217 段从对象未经概念把握说到它的异己性，第 218 段从纯粹心情返回自身说到自我感受。用两个关系分别记对它和对我们所呈现的东西。
+theorem feelingOnReturn {A O : Type}
+    (felt grasped alienFor selfForUs : A → O → Prop) (a : A)
+    (devotion : ∃ o, felt a o ∧ ¬grasped a o)
+    (foreign : ∀ o, felt a o → ¬grasped a o → alienFor a o)
+    (reflection : ∀ o, felt a o → selfForUs a o) :
+    ∃ o, felt a o ∧ alienFor a o ∧ selfForUs a o := by
+  obtain ⟨o,feeling,noConcept⟩ := devotion
+  exact ⟨o,feeling,foreign o feeling noConcept,reflection o feeling⟩
 
 -- @855 可以有一件自己确信却不真的事，仍有人只说自己相信的，确实说了一件事，而且所说全真。|他没有说出所信的另一件事。去掉“相信的全说”后，原反例前提没有保证说出错误。
 theorem withholdingAnError :
@@ -198,13 +206,23 @@ theorem enoughForEach (need : Bool → Nat) :
   | false => exact Nat.le_add_right _ _
   | true => exact Nat.le_add_left _ _
 
--- @933 可设唯一一个形象确实出现，每种情形给它指定一个所属者。在情形 true 中它属于 true，在情形 false 中不属于 true，因而没有仅凭该形象就能判断它是否属于 true 的读法。|第 838 项补证所用的见证在这里改作对第 933 项合取的非空检验，归属并未由形象自身给出。
-theorem shapeAndOwner :
-    ∃ (shape : Unit → Prop) (owner : Bool → Unit → Bool),
-      shape () ∧ owner true () = true ∧ owner false () ≠ true ∧
-      ¬Expresses (fun _ : Bool => ()) (fun w => owner w () = true) := by
-  refine ⟨fun _ => True,fun w _ => w,True.intro,rfl,Bool.noConfusion,?_⟩
-  exact lost_distinction (a := true) (b := false) rfl rfl Bool.noConfusion
+-- @933 设所寻的个别者曾经出现，已在时间中消逝，仍远在别处，而坟墓本身在眼下可以找到，那么坟墓同所寻的个别者有别。若这种现实不能让人长久占有，那么能见到坟墓也不等于可以保有它。|接读第 212 段与第 217 段。个别者的时间与空间规定沿用第 839 项。坟墓的可见与能否长久保有分开记。
+theorem individualAndGrave {O T : Type}
+    (sought : O → Prop) (appeared vanished remote presentHere presentNow : O → T → Prop)
+    (before : T → T → Prop) (now : T) (actual lasting : O → Prop)
+    (past : ∀ x, sought x → ∃ t, before t now ∧ appeared x t ∧ remote x t)
+    (gone : ∀ x t, sought x → before t now → appeared x t → vanished x now)
+    (persists : ∀ x t, sought x → before t now → remote x t → remote x now)
+    (apart : ∀ x, presentHere x now → ¬remote x now)
+    (current : ∀ x, presentNow x now → ¬vanished x now)
+    {x grave : O} (looksFor : sought x) (found : presentHere grave now)
+    (real : actual grave) (passing : ∀ g, actual g → ¬lasting g) :
+    (∃ t, before t now ∧ appeared x t) ∧
+    ¬presentNow x now ∧ grave ≠ x ∧ presentHere grave now ∧ ¬lasting grave := by
+  obtain ⟨earlier,_,_,away,pastNow⟩ :=
+    distanceOfTheSensibleIndividual O T sought appeared vanished remote presentHere presentNow before now
+      past gone persists apart current x looksFor
+  exact ⟨earlier,pastNow,fun eq => away (eq ▸ found),found,passing grave real⟩
 
 /-- 固定一次工作所涉及的事项。若把恐惧读成触动整个存在，
 单有这个全局条件仍没有保证每一处都经历服役和塑形。 -/
@@ -221,24 +239,22 @@ theorem discipline (shaken : Prop) (service forms : X → Prop)
     fun _ => True,fun i => i = true,⟨True.intro,True.intro,rfl⟩,
     fun h => Bool.noConfusion h.2.2⟩
 
-/-- 记录接受工作、完成与后来再认的三个时点。 -/
-structure Making (Agent Piece : Type) where
-  ready : Piece → Prop
-  shapes : Agent → Piece → Prop
-  survives : Piece → Prop
-  recognizes : Agent → Piece → Prop
-
--- @819 若一人把每件交给他的物都塑形，且至少留下一件，则存在塑形后仍在的物。另有一例，即使规定只能认出留存的成品，实际也未认出自己留下的作品。|后半构造固定一人一物仍未认出的例子。存留是重认的条件，“在所成形的东西中看到自己”还须独立说明。
-theorem enduringAndRecognized {A : Type} (m : Making A X) (a : A)
-    (works : ∀ x, m.ready x → m.shapes a x)
-    (kept : ∃ x, m.ready x ∧ m.survives x) :
-    LastingForm m.survives (m.shapes a) ∧
-    (∃ d : Making Unit Unit, d.ready () ∧ d.shapes () () ∧ d.survives () ∧
-      (∀ i x, d.recognizes i x → d.shapes i x ∧ d.survives x) ∧
-      ¬ d.recognizes () ()) := by
-  obtain ⟨x,there,remains⟩ := kept
-  exact ⟨⟨x,remains,works x there⟩,
-    ⟨fun _ => True,fun _ _ => True,fun _ => True,fun _ _ => False⟩,
-    True.intro,True.intro,True.intro,fun _ _ _ => ⟨True.intro,True.intro⟩,id⟩
+-- @819 若劳动者通过否定给物以持久的形式，能在这形式中认出自己，并且每次赋形也取消原先同他相对的形状，那么能就同一件物说出留下的是何种形式、从中认出谁的活动、取消的又是哪一个形状。|第 195 段通过物对劳动者的独立性说明形式的持存。第 196 段把认出自己的活动同取消对立的形状连起来。两处都以正在加工的这件物为准。
+theorem formAndRemoval {A O F : Type} (a : A)
+    (works negates stands : A → O → Prop) (gives : A → O → F → Prop)
+    (lasts : O → F → Prop) (recognizes removes : A → O → F → Prop)
+    (opposed : O → F → Prop) (labour : ∃ o, works a o)
+    (relation : ∀ o, works a o → negates a o ∧ stands a o)
+    (shapes : ∀ o, negates a o → stands a o → ∃ f, gives a o f)
+    (endures : ∀ o f, stands a o → gives a o f → lasts o f)
+    (own : ∀ o f, gives a o f → lasts o f → recognizes a o f)
+    (removal : ∀ o f, gives a o f → ∃ g, opposed o g ∧ removes a o g) :
+    ∃ o f g, works a o ∧ gives a o f ∧ lasts o f ∧ recognizes a o f ∧
+      opposed o g ∧ removes a o g := by
+  obtain ⟨o,f,worked,_,_,form,remains⟩ :=
+    labourHoldsBackDisappearance A O F works negates stands gives lasts a
+      labour relation shapes endures
+  obtain ⟨g,against,cancelled⟩ := removal o f form
+  exact ⟨o,f,g,worked,form,remains,own o f form remains,against,cancelled⟩
 
 end Recheck.PhG

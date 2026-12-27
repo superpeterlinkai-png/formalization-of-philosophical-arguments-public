@@ -472,7 +472,7 @@ Scope.MacFarlane.altered_delay,
 Scope.MacFarlane.altered_richard,
 Read.Brandom.superposition,
 Read.Brandom.twoAssessors,
-Read.Brandom.obstruction,"Classical.choice, propext, Quot.sound"
+Read.Brandom.obstruction,
 Read.Brandom.window,
 Read.Brandom.provenance,
 Read.Brandom.counsel,
@@ -489,19 +489,19 @@ Read.Brandom.walking,
 Read.Brandom.precedent,
 Read.Brandom.spread,
 Read.Brandom.mixing,
-Read.Brandom.finiteCaveat,"propext, Classical.choice, Quot.sound"
+Read.Brandom.finiteCaveat,"Classical.choice, propext, Quot.sound"
 Read.Brandom.witnessExtension,
 Read.Brandom.collapseBox,"propext, Classical.choice, Quot.sound"
 Read.Brandom.modalT,"propext, Classical.choice, Quot.sound"
 Read.Brandom.necessitate,"propext, Classical.choice, Quot.sound"
 Read.Brandom.roles,"Quot.sound, propext"
-Read.Brandom.pedro,
-Read.Brandom.three,"Classical.choice, propext, Quot.sound"
-Read.Brandom.gap,"Classical.choice, propext, Quot.sound"
+Read.Brandom.pedro,"Quot.sound, propext"
+Read.Brandom.three,
+Read.Brandom.gap,"Quot.sound, propext"
 Read.Brandom.noncontradiction,
 Read.Brandom.foresee,
 Read.Brandom.novel,
-Read.Brandom.barns,"Classical.choice, propext, Quot.sound"
+Read.Brandom.barns,
 Read.Brandom.outside,
 Read.Brandom.selfReport,
 Read.Brandom.cycle,
@@ -554,7 +554,7 @@ Read.Velleman.thirdParty,
 Scope.Velleman.altered_reinforcement,
 Scope.Velleman.altered_invitation,
 Read.Weatherson.caprice,
-Read.Weatherson.exchangeLoss,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.exchangeLoss,propext
 Read.Weatherson.valuation,propext
 Read.Weatherson.fork,
 Read.Weatherson.linearCost,
@@ -564,56 +564,56 @@ Read.Weatherson.conditional,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.fiction,
 Read.Weatherson.inclusion,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.balance,
-Read.Weatherson.particular,
+Read.Weatherson.particular,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.hamburger,
 Read.Weatherson.newEvidence,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.tigers,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.jelly,"propext, Classical.choice, Quot.sound"
 Read.Weatherson.vocabulary,
-Read.Weatherson.runs,
-Read.Weatherson.actualToss,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.runs,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.actualToss,
 Read.Weatherson.cutoff,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.moveTowardTwo,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.units,"propext, Classical.choice, Quot.sound"
-Read.Weatherson.exposure,"Quot.sound, propext"
+Read.Weatherson.exposure,"propext, Classical.choice, Quot.sound"
 Read.Weatherson.roles,
 Read.Weatherson.separate,
 Read.Weatherson.exitAvailable,"propext, Classical.choice, Quot.sound"
 Read.Weatherson.unionMenu,
-Read.Weatherson.score,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.score,
 Read.Weatherson.orderOnly,
 Read.Weatherson.toWhich,propext
 Read.Weatherson.win,propext
 Read.Weatherson.wedding,propext
 Read.Weatherson.nonUnique,"propext, Classical.choice, Quot.sound"
-Read.Weatherson.twoScores,
+Read.Weatherson.twoScores,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.threeScores,"propext, Classical.choice, Quot.sound"
 Read.Weatherson.avoidDominance,"propext, Classical.choice, Quot.sound"
 Read.Weatherson.casesAt,
 Read.Weatherson.morePeople,
-Read.Weatherson.magnets,
-Read.Weatherson.threeMagnets,
+Read.Weatherson.magnets,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.threeMagnets,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.tooThin,
 Read.Weatherson.throughUse,
-Read.Weatherson.twoTravellers,propext
+Read.Weatherson.twoTravellers,
 Read.Weatherson.screening,
-Read.Weatherson.regress,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.regress,
 Read.Weatherson.modelling,
 Read.Weatherson.peter,
 Read.Weatherson.secondGame,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.chicken,"Classical.choice, propext, Quot.sound"
-Read.Weatherson.oneShot,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.oneShot,"propext, Classical.choice, Quot.sound"
 Read.Weatherson.sameFactor,"propext, Classical.choice, Quot.sound"
 Read.Weatherson.mix,"propext, Classical.choice, Quot.sound"
 Read.Weatherson.threeStates,
 Read.Weatherson.lessEvidence,
 Read.Weatherson.endpoints,"propext, Classical.choice, Quot.sound"
 Read.Weatherson.bestThreshold,"propext, Classical.choice, Quot.sound"
-Read.Weatherson.coinBet,"propext, Classical.choice, Quot.sound"
-Read.Weatherson.coinRule,propext
-Read.Weatherson.prefixSum,"propext, Classical.choice, Quot.sound"
-Read.Weatherson.bentham,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.coinBet,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.coinRule,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.prefixSum,"Classical.choice, propext, Quot.sound"
+Read.Weatherson.bentham,"Classical.choice, propext, Quot.sound"
 Read.Weatherson.conditionalBet,"propext, Classical.choice, Quot.sound"
-Read.Weatherson.zeroEvent,"propext, Classical.choice, Quot.sound"
-Scope.Weatherson.altered_caprice,"propext, Classical.choice, Quot.sound"
+Read.Weatherson.zeroEvent,"Classical.choice, propext, Quot.sound"
+Scope.Weatherson.altered_caprice,propext
 Scope.Weatherson.altered_jelly,

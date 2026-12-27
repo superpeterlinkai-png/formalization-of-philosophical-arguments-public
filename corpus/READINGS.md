@@ -320,7 +320,7 @@ In §245 Hegel says that providing work would increase the volume of goods. He a
 
 **范围**　减法最低取零。在原有产出不低于需求时，若增加就业也增加消费，便须比较两个增量。相等时余量不变。原文没有给出一个就业安排能多吸收多少产品。
 
-[Lean · excess_grows](PhilosophyLean/HegelSpiritRight.lean#L5475) · [workAndConsumption](RevisitHegel.lean#L88)
+[Lean · excess_grows](PhilosophyLean/HegelSpiritRight.lean#L5623) · [workAndConsumption](RevisitHegel.lean#L88)
 
 ### C20
 
@@ -336,7 +336,7 @@ Direct provision from the wealthier class or public resources could secure subsi
 
 **范围**　把两种办法合用是另设的检验。每单位劳动所得恰好增加一单位产品，直接给付受上限约束，两项之和至少补足缺口。满足这些数量条件还没有衡量以劳动维生所关涉的独立感和荣誉。
 
-[Lean · relief_condition](PhilosophyLean/HegelSpiritRight.lean#L5486) · [workAtAnyDemand](RevisitHegel.lean#L103)
+[Lean · relief_condition](PhilosophyLean/HegelSpiritRight.lean#L5634) · [workAtAnyDemand](RevisitHegel.lean#L103)
 
 ### C21
 
@@ -352,7 +352,7 @@ The two expedients in §245 respond to the difficulty within civil society. The 
 
 **范围**　后半只给出可行的一种情形。按相同单位计酬和计产，并把直接给付限定为零，附证得到一般条件，即新增吸收量至少达到生计缺口。新增吸收能有多少仍待经济上的说明。
 
-[Lean · work_alone](PhilosophyLean/HegelSpiritRight.lean#L5499) · [workAtAnyDemand](RevisitHegel.lean#L103)
+[Lean · work_alone](PhilosophyLean/HegelSpiritRight.lean#L5647) · [workAtAnyDemand](RevisitHegel.lean#L103)
 
 ## Hegel · Science of Logic
 
@@ -848,7 +848,7 @@ The skilled player acts with the avatar. Beliefs and desires about the virtual w
 
 **范围**　这里取长时间使用同一化身、已经熟练的玩家。两处都指同一项意向。第二项前提采用第 14 页对身体行动的分析。
 
-[Lean · actingWithAvatar](PhilosophyLean/RelativityBooks.lean#L6387)
+[Lean · actingWithAvatar](PhilosophyLean/RelativityBooks.lean#L6047)
 
 ### C52
 
@@ -864,7 +864,7 @@ The musician in the suit gives Velleman his analogy for the acquisition of a tra
 
 **范围**　第 21 页从乐手穿上西装说到玩家，原文用 should。第二项前提写入这个类比所许可的预期。后文玩家说自己害羞，维勒曼用这句话印证推断。这里没有把所有玩家都已养成相应性情写进结论。
 
-[Lean · growingIntoTheSuit](PhilosophyLean/RelativityBooks.lean#L6400)
+[Lean · growingIntoTheSuit](PhilosophyLean/RelativityBooks.lean#L6060)
 
 ### C53
 
@@ -880,7 +880,7 @@ Velleman describes a hybrid of a fictional body and a real mind. This same mind 
 
 **范围**　x、y 在第 21 页分别指虚拟身体与真实心灵结合的生灵、生活在现实中的人。ofCreature 把每项构想的对象记为一个。两项构想即使所述性情相同，也能依对象区分。
 
-[Lean · selvesOfOneMind](PhilosophyLean/RelativityBooks.lean#L6413) · [indexAvowal](Passages.lean#L145)
+[Lean · selvesOfOneMind](PhilosophyLean/RelativityBooks.lean#L6073) · [indexAvowal](Passages.lean#L145)
 
 ## Weatherson · Knowledge: A Human Interest Story
 
@@ -898,7 +898,7 @@ Weatherson takes Γ and Δ to be the same observations within three miles. A con
 
 **范围**　式中用累积覆盖的半径表示原文的环带接在已有观察之后所得的范围。两份材料从同一中心向外而没有空隙，合并便取较大半径。把推得的覆盖也当成新依据，第二步才能再用同样的正余量。
 
-[Lean · marginBreaksCut](PhilosophyLean/RelativityBooks.lean#L1191)
+[Lean · marginBreaksCut](PhilosophyLean/RelativityBooks.lean#L1152)
 
 ### C55
 
@@ -914,7 +914,7 @@ The fixed allowance is an idealisation of a short inductive step in a space of s
 
 **范围**　切规则允许从 Γ 推到 A、再由 A 和 Δ 推到 B 后，直接从 Γ 和 Δ 推到 B。这里只用同心连续覆盖，合并取较大半径，余量固定。余量为零时只能保持或缩小范围。第 235 页注 6 另提到按比例放大距离。
 
-[Lean · cutBoundary](PhilosophyLean/RelativityBooks.lean#L1208)
+[Lean · cutBoundary](PhilosophyLean/RelativityBooks.lean#L1169)
 
 ### C56
 
@@ -930,4 +930,4 @@ Weatherson distinguishes knowing that the four-mile claim holds from being able 
 
 **范围**　当前证据所许可的外推都不得超过原观察的余量。这项前提使刚推得的边界虽已知却不能充作新证据。第一项附证另要求 A、B 中至少一项是基本根据，忘掉 A 后便只剩 B 可作见证。第二项只要求有某个基本根据支持 B，因而只能保证有一个异于 A 的根据。
 
-[Lean · inferredNotBasic](PhilosophyLean/RelativityBooks.lean#L1672) · [rememberedConclusion](Passages.lean#L188) · [openGrounds](Passages.lean#L203)
+[Lean · inferredNotBasic](PhilosophyLean/RelativityBooks.lean#L1602) · [rememberedConclusion](Passages.lean#L188) · [openGrounds](Passages.lean#L203)

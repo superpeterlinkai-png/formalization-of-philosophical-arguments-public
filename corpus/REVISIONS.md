@@ -4,7 +4,9 @@
 
 ## 黑格尔《精神现象学》第四章
 
-第 175 段用满足离不开所取消的对象，说明欲望和对象都会再生。第 190 段说明主人的享用经过服役者的加工。第 191 段把主人和服役者的行动逐项写明，两条附证据此重写。第 194 段说，意识为自己的整个存在而恐惧。动摇的是它里面原来固定的一切，第 196 段由此区分一般的赋形和局部的技能。第 197 段的「对我们」限定了形式和自为存在的同一在何处得以把握。下表沿用通行段号和 GW 第九卷的页码。
+第 167 段回看意谓、知觉和知性所把握的规定。第 172 段说返回的统一保留了所经历的各个环节。欲望要得到满足，还得有它所取消的对象。第 175 段由此说明欲望和对象都会再生。第 182 段要求双方各自看见对方也在做同样的事。第 190 段说明主人的享用经过服役者的加工。第 191 段把主人和服役者的行动逐项写明，两条附证据此重写。第 194 段说，意识为自己的整个存在而恐惧。动摇的是它里面原来固定的一切，第 196 段由此区分一般的赋形和局部的技能。第 197 段的「对我们」限定了形式和自为存在的同一在何处得以把握。
+
+第 205 段把怀疑意识的言说、知觉与行动放在说话的这个意识里。第 211 段限制了下面的叙述所及，说的是不幸意识所经历的不变者。第 217 段寻到坟墓而不能长久占有，接下去在劳动和致谢中，这个意识一再发现自己参与了本想完全归给不变者的活动。下表沿用通行段号和 GW 第九卷的页码。
 
 ## 黑格尔《法哲学原理》
 
@@ -22,9 +24,21 @@
 
 [第 69 页的校记](notes/Inquiry.md)另有三处重写。原书接连写了目光停留、看出对方的反应和对方可能流露过想引人注意的样子。现据此说明注视的方向、注意的时间和解读的条件。
 
+[第三章第 30 页注 19](notes/entries/14-Velleman.md#3963)要求各视角都把全部事实计入。第 36 页论服务员，所说的承诺以这个角色本身为内容。第 49 页有意叫人看不懂的例子说到为此得了解对方会怎样解释。旧式另加了保证每次都能成功隐瞒的条件。第 50–51 页追溯人们从相互解释到成为行动者的过程。
+
+[第六章](systems/Velleman.md)由计划、交谈、共同意向、共同注意和独处说到人们所珍视的能力。第 108 页说意向内容可以不断展开，第 109 页写同伴移开视线时所见的变化。第 117 页末段有自发协调的条件。「不大可能」是维勒曼对这类生活的判断，原来另设的过半门槛已删。
+
 ## 维勒曼的行动论、道德心理学与福祉
 
 [正文所附的四十条证明](systems/parallel/Velleman.md)逐条复看后改写了三十七条。〈怎样分享一个意向〉第 206–208 页，听懂并相信对方的话，才认出对方已经有意向。双方共同定下散步，则还要用到彼此的话怎样一同促成行动。两步在证明中分别写出。〈答批评者〉的部分按发言人列出克拉克的论证和维勒曼的答复。〈理性行动的故事〉第 126 页注 3 的赔率和〈决定怎样决定〉第 212–213 页的刑期见原文，相关三条沿用原式。
+
+## 布兰顿
+
+[三十九条对读](systems/parallel/Brandom.md)中有三十一条改式。〈莱布尼茨与知觉的程度〉原刊第 469 页把产生写成可传递的关系。后来的知觉重新表出先前的内容，便可能使我们后来才觉察先前的知觉。《使之明晰》第四章里，记分人可以在归给报告者的承诺和资格上意见相同，在自己是否认可这句话上却有分别。对知识的归属取决于这三项。
+
+## 韦瑟森
+
+[正文的六十二条证明](systems/parallel/Weatherson.md)依原文重读，三十七条改式。《用不精确概率作决定》第五节改用原书的交换条件。《登普斯特–谢弗函数的新用途》依照作者使用的严格适当性和可加性比较两项报告。《服从与无限框架》在印文、下注条件与实际计算有出入之处，分别列出原句和所取的修读。糖豆一例只在 Lean 中计算有限项，所用的级数估计另见正文。
 
 ## 笛卡尔的著作和通信
 
@@ -104,40 +118,74 @@
 | 0200 | 《纯粹理性批判》A203, B248–249, AA III 176 | [舀水时杯中水面的改变](notes/entries/01-KrV.md#0200) | [`waterInGlass`](PhilosophyLean/KantCritiques.lean#L7731) |
 | 0397 | 《实践理性批判》pp. 122–123, AA V 69 with AA IV 423 | [把拒援准则作为普遍法则时失去的希望](notes/entries/02-KpV.md#0397) | [`universalRefusal`](PhilosophyLean/KantCritiques.lean#L4392) |
 | 0398 | 《实践理性批判》p. 123, AA V 69–70 with AA IV 423 | [意愿普遍拒援和在急难时保留希望](notes/entries/02-KpV.md#0398) | [`willAndHope`](PhilosophyLean/KantCritiques.lean#L4404) |
-| 0810 | 《精神现象学》IV, ¶¶174–175, GW 9, 107–108 | [欲望在满足中对对象的依赖](notes/entries/04-PhG.md#0810) | [`desire_depends_on_its_object`](PhilosophyLean/HegelSpiritRight.lean#L3931) |
-| 0811 | 《精神现象学》IV, ¶175, GW 9, 107–108 | [对象和欲望的再生产](notes/entries/04-PhG.md#0811) | [`independent_object_regenerates`](PhilosophyLean/HegelSpiritRight.lean#L3937) |
-| 0817 | 《精神现象学》IV A, ¶190, GW 9, 112–113 | [主人通过服役者同物发生关系](notes/entries/04-PhG.md#0817) | [`mediated_enjoyment`](PhilosophyLean/HegelSpiritRight.lean#L4031) |
-| 0818 | 《精神现象学》IV A, ¶192, GW 9, 114 | [主人获得确证的来源](notes/entries/04-PhG.md#0818) | [`dependent_confirmation`](PhilosophyLean/HegelSpiritRight.lean#L4041) |
-| 0820 | 《精神现象学》IV A, ¶196, GW 9, 115–116 | [反思中的恐惧、服役和赋形](notes/entries/04-PhG.md#0820) | [`fear_service_formation_are_jointly_required`](PhilosophyLean/HegelSpiritRight.lean#L4061) |
+| 0807 | 《精神现象学》IV, ¶167, GW 9, 104 | [“我就是我”中当即消失的差别](notes/entries/04-PhG.md#0807) | [`returnFromOtherness`](PhilosophyLean/HegelSpiritRight.lean#L3899) |
+| 0808 | 《精神现象学》IV, ¶¶167–168, GW 9, 104–105 | [带着否定标记的对象自在地是有生命的](notes/entries/04-PhG.md#0808) | [`objectOfDesireIsLiving`](PhilosophyLean/HegelSpiritRight.lean#L3925) |
+| 0809 | 《精神现象学》IV, ¶¶169–172, GW 9, 105–107 | [生命过程在消解个体形态中重新分化](notes/entries/04-PhG.md#0809) | [`lifeArticulatesItself`](PhilosophyLean/HegelSpiritRight.lean#L3941) |
+| 0810 | 《精神现象学》IV, ¶¶174–175, GW 9, 107–108 | [欲望在满足中对对象的依赖](notes/entries/04-PhG.md#0810) | [`desire_depends_on_its_object`](PhilosophyLean/HegelSpiritRight.lean#L3957) |
+| 0811 | 《精神现象学》IV, ¶175, GW 9, 107–108 | [对象和欲望的再生产](notes/entries/04-PhG.md#0811) | [`independent_object_regenerates`](PhilosophyLean/HegelSpiritRight.lean#L3963) |
+| 0812 | 《精神现象学》IV, ¶¶175–177, GW 9, 108–109 | [另一个自我意识作为满足的对象](notes/entries/04-PhG.md#0812) | [`satisfactionInAnotherSelf`](PhilosophyLean/HegelSpiritRight.lean#L3989) |
+| 0813 | 《精神现象学》IV, ¶176, GW 9, 108 | [仅仅有生命的形态随其差别而消失](notes/entries/04-PhG.md#0813) | [`disappearanceOfTheLivingShape`](PhilosophyLean/HegelSpiritRight.lean#L3974) |
+| 0814 | 《精神现象学》IV A, ¶¶182–184, GW 9, 110 | [各自履行向对方提出的要求，并看见对方也这样做](notes/entries/04-PhG.md#0814) | [`actionAskedOfTheOther`](PhilosophyLean/HegelSpiritRight.lean#L4002) |
+| 0815 | 《精神现象学》IV A, ¶¶185–186, GW 9, 110–111 | [最初相遇时各自对自己的确定性](notes/entries/04-PhG.md#0815) | [`certaintyBeforeTheTest`](PhilosophyLean/HegelSpiritRight.lean#L4042) |
+| 0816 | 《精神现象学》IV A, ¶¶187–189, GW 9, 111–112 | [死亡使双方无法经由对方回到自身](notes/entries/04-PhG.md#0816) | [`deathEndsTheExchange`](PhilosophyLean/HegelSpiritRight.lean#L4054) |
+| 0817 | 《精神现象学》IV A, ¶190, GW 9, 112–113 | [主人通过服役者同物发生关系](notes/entries/04-PhG.md#0817) | [`mediated_enjoyment`](PhilosophyLean/HegelSpiritRight.lean#L4097) |
+| 0818 | 《精神现象学》IV A, ¶192, GW 9, 114 | [主人获得确证的来源](notes/entries/04-PhG.md#0818) | [`dependent_confirmation`](PhilosophyLean/HegelSpiritRight.lean#L4107) |
+| 0819 | 《精神现象学》IV A, ¶¶190, 195, GW 9, 113–115 | [物对劳动者的独立性使否定成为持久的形式](notes/entries/04-PhG.md#0819) | [`labourHoldsBackDisappearance`](PhilosophyLean/HegelSpiritRight.lean#L4116) |
+| 0820 | 《精神现象学》IV A, ¶196, GW 9, 115–116 | [反思中的恐惧、服役和赋形](notes/entries/04-PhG.md#0820) | [`fear_service_formation_are_jointly_required`](PhilosophyLean/HegelSpiritRight.lean#L4131) |
 | 0824 | 《精神现象学》IV A, ¶¶195–196, GW 9, 114–116 | [在物的形式中认出自己的活动](notes/entries/04-PhG.md#0824) | [`labour_preserves_form`](PhilosophyLean/HegelSpiritRight.lean#L281) |
-| 0825 | 《精神现象学》IV A, ¶196, GW 9, 116 | [技能的作用范围](notes/entries/04-PhG.md#0825) | [`skill_over_some_is_not_universal`](PhilosophyLean/HegelSpiritRight.lean#L5190) |
-| 0826 | 《精神现象学》IV A, ¶¶194, 196, GW 9, 114–116 | [意识中尚未动摇的规定](notes/entries/04-PhG.md#0826) | [`partial_fear`](PhilosophyLean/HegelSpiritRight.lean#L5199) |
-| 0827 | 《精神现象学》IV B, ¶197, GW 9, 116–117 | [形式和自为存在对我们显为同一](notes/entries/04-PhG.md#0827) | [`form_for_us`](PhilosophyLean/HegelSpiritRight.lean#L5210) |
+| 0825 | 《精神现象学》IV A, ¶196, GW 9, 116 | [技能的作用范围](notes/entries/04-PhG.md#0825) | [`skill_over_some_is_not_universal`](PhilosophyLean/HegelSpiritRight.lean#L5260) |
+| 0826 | 《精神现象学》IV A, ¶¶194, 196, GW 9, 114–116 | [意识中尚未动摇的规定](notes/entries/04-PhG.md#0826) | [`partial_fear`](PhilosophyLean/HegelSpiritRight.lean#L5269) |
+| 0827 | 《精神现象学》IV B, ¶197, GW 9, 116–117 | [形式和自为存在对我们显为同一](notes/entries/04-PhG.md#0827) | [`form_for_us`](PhilosophyLean/HegelSpiritRight.lean#L5280) |
+| 0828 | 《精神现象学》IV B, ¶197, GW 9, 116–117 | [把握确定的内容时仍同自身在一起](notes/entries/04-PhG.md#0828) | [`atHomeInTheConcept`](PhilosophyLean/HegelSpiritRight.lean#L5291) |
 | 0829 | 《精神现象学》IV B, ¶199, GW 9, 117–118 | [思维中的自由与依附处境](notes/entries/04-PhG.md#0829) | [`stoic_freedom`](PhilosophyLean/HegelSpiritRight.lean#L289) |
-| 0931 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少服役的约束](notes/entries/04-PhG.md#0931) | [`fear_alone_is_formal`](PhilosophyLean/HegelSpiritRight.lean#L4069) |
-| 0932 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少赋形时的恐惧](notes/entries/04-PhG.md#0932) | [`fear_without_formation`](PhilosophyLean/HegelSpiritRight.lean#L4073) |
-| 1395 | 《法哲学原理》§278, pp. 283–285 | [各项国家职能与对内主权](notes/entries/06-GPR.md#1395) | [`public_functions`](PhilosophyLean/HegelSpiritRight.lean#L5993) |
-| 1396 | 《法哲学原理》§279, p. 285 | [最后决定的主体和它的个人形态](notes/entries/06-GPR.md#1396) | [`decisive_subject`](PhilosophyLean/HegelSpiritRight.lean#L6009) |
-| 1397 | 《法哲学原理》§280, pp. 290–291 | [从直接的个别性到出生](notes/entries/06-GPR.md#1397) | [`birth`](PhilosophyLean/HegelSpiritRight.lean#L6023) |
-| 1398 | 《法哲学原理》§281 and remark, pp. 291–292 | [王位空缺时预定继承次序的作用](notes/entries/06-GPR.md#1398) | [`vacancy`](PhilosophyLean/HegelSpiritRight.lean#L6037) |
-| 1399 | 《法哲学原理》§281 remark, p. 292 | [从人民福祉作推论时所用的中项](notes/entries/06-GPR.md#1399) | [`different_consequences`](PhilosophyLean/HegelSpiritRight.lean#L6052) |
-| 1400 | 《法哲学原理》§282, pp. 293–294 | [主权与赦免权](notes/entries/06-GPR.md#1400) | [`right_of_pardon`](PhilosophyLean/HegelSpiritRight.lean#L6067) |
-| 1401 | 《法哲学原理》§§283–284, pp. 294–295 | [提出客观根据的商议者](notes/entries/06-GPR.md#1401) | [`advice`](PhilosophyLean/HegelSpiritRight.lean#L6083) |
-| 1402 | 《法哲学原理》§284, p. 295 | [最后决断这一职分的责任范围](notes/entries/06-GPR.md#1402) | [`final_capacity`](PhilosophyLean/HegelSpiritRight.lean#L6098) |
-| 1405 | 《法哲学原理》§§291–292, pp. 300–301 | [几位合格者中的任命](notes/entries/06-GPR.md#1405) | [`another_qualified`](PhilosophyLean/HegelSpiritRight.lean#L6510) |
-| 1407 | 《法哲学原理》§295, pp. 303–304 | [地方监督补及的具体行为](notes/entries/06-GPR.md#1407) | [`individual_conduct`](PhilosophyLean/HegelSpiritRight.lean#L6533) |
-| 1408 | 《法哲学原理》§§309–311, pp. 318–320 | [代表对本业的了解和商议公共事务的职责](notes/entries/06-GPR.md#1408) | [`deputy`](PhilosophyLean/HegelSpiritRight.lean#L6542) |
-| 1409 | 《法哲学原理》§319 remark, p. 328 | [言论的危险与火星落下的地方](notes/entries/06-GPR.md#1409) | [`spark`](PhilosophyLean/HegelSpiritRight.lean#L6552) |
-| 1410 | 《法哲学原理》§324 remark, p. 332 | [以保全生命财产为唯一目的的计算](notes/entries/06-GPR.md#1410) | [`sacrifice`](PhilosophyLean/HegelSpiritRight.lean#L6558) |
-| 1411 | 《法哲学原理》§§333–334, p. 339 | [仲裁所需的同意与争执的可能结局](notes/entries/06-GPR.md#1411) | [`means_of_decision`](PhilosophyLean/HegelSpiritRight.lean#L6566) |
-| 1412 | 《法哲学原理》§§346–347, pp. 346–347 | [一个民族在世界历史中开创时代的次数](notes/entries/06-GPR.md#1412) | [`once_in_history`](PhilosophyLean/HegelSpiritRight.lean#L6576) |
-| 1413 | 《法哲学原理》§§352–354, pp. 349–350 | [第四项原则中的返回](notes/entries/06-GPR.md#1413) | [`fourth_principle`](PhilosophyLean/HegelSpiritRight.lean#L6583) |
-| 1414 | 《法哲学原理》§360, pp. 354–355 | [国家、宗教和科学中同一真理的表现](notes/entries/06-GPR.md#1414) | [`forms_of_truth`](PhilosophyLean/HegelSpiritRight.lean#L6592) |
-| 1435 | 《法哲学原理》§320, p. 329, read with §279, p. 285 | [同实体性意志合一的主体性](notes/entries/06-GPR.md#1435) | [`princely_power`](PhilosophyLean/HegelSpiritRight.lean#L6988) |
-| 1436 | 《法哲学原理》§333, pp. 338–339 | [履约原则与国家间关系的变化](notes/entries/06-GPR.md#1436) | [`treaty`](PhilosophyLean/HegelSpiritRight.lean#L994) |
-| 1437 | 《法哲学原理》§347, pp. 346–347 | [特定阶段的承担者和黑格尔所称的权利](notes/entries/06-GPR.md#1437) | [`stage_bearer`](PhilosophyLean/HegelSpiritRight.lean#L1002) |
-| 1438 | 《法哲学原理》§§342–343, pp. 344–345 | [精神再把握先前的把握](notes/entries/06-GPR.md#1438) | [`grasping_anew`](PhilosophyLean/HegelSpiritRight.lean#L1012) |
-| 1440 | 《法哲学原理》§§359–360, pp. 354–355 | [和解取得客观形态](notes/entries/06-GPR.md#1440) | [`reconciliation`](PhilosophyLean/HegelSpiritRight.lean#L1045) |
+| 0830 | 《精神现象学》IV B, ¶200, GW 9, 118 | [行动所需的善与把握世界所需的真](notes/entries/04-PhG.md#0830) | [`contentForActionAndThought`](PhilosophyLean/HegelSpiritRight.lean#L5307) |
+| 0831 | 《精神现象学》IV B, ¶¶200–201, GW 9, 118–119 | [思想消除异己的存在，概念的规定性仍从外而来](notes/entries/04-PhG.md#0831) | [`determinacyOfTheGivenConcept`](PhilosophyLean/HegelSpiritRight.lean#L5326) |
+| 0832 | 《精神现象学》IV B, ¶¶202–204, GW 9, 119–120 | [怀疑的活动也及于自己使对象有效的方式](notes/entries/04-PhG.md#0832) | [`negatingHowTheObjectCounts`](PhilosophyLean/HegelSpiritRight.lean#L5351) |
+| 0833 | 《精神现象学》IV B, ¶205, GW 9, 121 | [宣告绝对消逝时，宣告这件事存在](notes/entries/04-PhG.md#0833) | [`speakingAndSeeing`](PhilosophyLean/HegelSpiritRight.lean#L5363) |
+| 0834 | 《精神现象学》IV B, ¶¶204–205, GW 9, 120–121 | [怀疑者在否定个别规定中保持自己的安静](notes/entries/04-PhG.md#0834) | [`tranquillityInNegation`](PhilosophyLean/HegelSpiritRight.lean#L5383) |
+| 0835 | 《精神现象学》IV B, ¶205, GW 9, 121 | [把怀疑者刚说出的不相等再摆到他面前](notes/entries/04-PhG.md#0835) | [`answeringWhatWasJustSaid`](PhilosophyLean/HegelSpiritRight.lean#L5395) |
+| 0836 | 《精神现象学》IV B, ¶205, GW 9, 121 | [口头宣布虚妄的伦理规定仍在支配行动](notes/entries/04-PhG.md#0836) | [`whatMovesTheSceptic`](PhilosophyLean/HegelSpiritRight.lean#L299) |
+| 0837 | 《精神现象学》IV B, ¶¶207–209, GW 9, 122–123 | [上升到不变者的仍是这个个别意识](notes/entries/04-PhG.md#0837) | [`individualityInTheAscent`](PhilosophyLean/HegelSpiritRight.lean#L5412) |
+| 0838 | 《精神现象学》IV B, ¶¶210–211, GW 9, 123 | [从不变者具有个别形态到在其中找到自己](notes/entries/04-PhG.md#0838) | [`thisIndividualInTheUnchangeable`](PhilosophyLean/HegelSpiritRight.lean#L5428) |
+| 0839 | 《精神现象学》IV B, ¶212, GW 9, 124 | [感性个别者在时间中消逝，在空间中始终遥远](notes/entries/04-PhG.md#0839) | [`distanceOfTheSensibleIndividual`](PhilosophyLean/HegelSpiritRight.lean#L5456) |
+| 0840 | 《精神现象学》IV B, ¶¶216–218, GW 9, 125–126 | [坟墓也不能成为长久的占有](notes/entries/04-PhG.md#0840) | [`relinquishingTheGrave`](PhilosophyLean/HegelSpiritRight.lean#L6774) |
+| 0841 | 《精神现象学》IV B, ¶¶219–221, GW 9, 127–128 | [劳动所改变的世界和所用的力量都被看作赐予](notes/entries/04-PhG.md#0841) | [`powersAndWorldAsGifts`](PhilosophyLean/HegelSpiritRight.lean#L6788) |
+| 0842 | 《精神现象学》IV B, ¶¶224–226, GW 9, 129 | [在对付个别性的努力中仍同不变者相关](notes/entries/04-PhG.md#0842) | [`absorbedInCombatingItself`](PhilosophyLean/HegelSpiritRight.lean#L6802) |
+| 0843 | 《精神现象学》IV B, ¶¶228–229, GW 9, 130 | [交出决定，舍弃财物与享用，从事自己不懂的事](notes/entries/04-PhG.md#0843) | [`renouncingMoreThanDecision`](PhilosophyLean/HegelSpiritRight.lean#L6818) |
+| 0844 | 《精神现象学》IV B–V, ¶¶227, 230–231, GW 9, 129–132 | [中项向两端分别说出的内容](notes/entries/04-PhG.md#0844) | [`whatTheMiddleSaysToEach`](PhilosophyLean/HegelSpiritRight.lean#L6833) |
+| 0870 | 《精神现象学》IV B, ¶¶222–223, GW 9, 128–129 | [把行动归功于彼岸的感谢本身仍是自己的行动](notes/entries/04-PhG.md#0870) | [`givingThanksIsAnAct`](PhilosophyLean/HegelSpiritRight.lean#L6268) |
+| 0871 | 《精神现象学》IV B, ¶¶227–229, GW 9, 129–130 | [听从中介者的指示而交出决定和行动的罪责](notes/entries/04-PhG.md#0871) | [`decisionAndResponsibility`](PhilosophyLean/HegelSpiritRight.lean#L6282) |
+| 0872 | 《精神现象学》IV B–V, ¶¶230–231, GW 9, 131–132 | [通过劝告领受普遍意志](notes/entries/04-PhG.md#0872) | [`universalWillAsCounsel`](PhilosophyLean/HegelSpiritRight.lean#L6297) |
+| 0926 | 《精神现象学》IV, ¶167, GW 9, 103–104 | [感性、知觉与知性的规定留在自我意识中](notes/entries/04-PhG.md#0926) | [`preservedAsMoments`](PhilosophyLean/HegelSpiritRight.lean#L3914) |
+| 0927 | 《精神现象学》IV A, ¶¶182–183, GW 9, 110 | [对方须亲自做出所要求的事](notes/entries/04-PhG.md#0927) | [`onePartyCannotPerformForBoth`](PhilosophyLean/HegelSpiritRight.lean#L4016) |
+| 0928 | 《精神现象学》IV A, ¶¶179–181, 184, GW 9, 109–110 | [取消自己在他者中的存在也使他者重获自由](notes/entries/04-PhG.md#0928) | [`returnAlsoReleasesTheOther`](PhilosophyLean/HegelSpiritRight.lean#L4029) |
+| 0929 | 《精神现象学》IV A, ¶¶186–188, GW 9, 111–112 | [作为人格得到承认与以生命担保独立](notes/entries/04-PhG.md#0929) | [`riskingLifeAndBeingRecognizedAsAPerson`](PhilosophyLean/HegelSpiritRight.lean#L4070) |
+| 0930 | 《精神现象学》IV A, ¶¶190–192, GW 9, 113–114 | [主奴关系中已发生和仍缺少的行动](notes/entries/04-PhG.md#0930) | [`unequalActionInLordship`](PhilosophyLean/HegelSpiritRight.lean#L4084) |
+| 0931 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少服役的约束](notes/entries/04-PhG.md#0931) | [`fear_alone_is_formal`](PhilosophyLean/HegelSpiritRight.lean#L4139) |
+| 0932 | 《精神现象学》IV A, ¶196, GW 9, 115 | [缺少赋形时的恐惧](notes/entries/04-PhG.md#0932) | [`fear_without_formation`](PhilosophyLean/HegelSpiritRight.lean#L4143) |
+| 0933 | 《精神现象学》IV B, ¶¶212–213, GW 9, 123–124 | [同一个别形象既寄托希望又阻隔实现](notes/entries/04-PhG.md#0933) | [`hopeAndDistanceInOneShape`](PhilosophyLean/HegelSpiritRight.lean#L5443) |
+| 1395 | 《法哲学原理》§278, pp. 283–285 | [各项国家职能与对内主权](notes/entries/06-GPR.md#1395) | [`public_functions`](PhilosophyLean/HegelSpiritRight.lean#L6141) |
+| 1396 | 《法哲学原理》§279, p. 285 | [最后决定的主体和它的个人形态](notes/entries/06-GPR.md#1396) | [`decisive_subject`](PhilosophyLean/HegelSpiritRight.lean#L6157) |
+| 1397 | 《法哲学原理》§280, pp. 290–291 | [从直接的个别性到出生](notes/entries/06-GPR.md#1397) | [`birth`](PhilosophyLean/HegelSpiritRight.lean#L6171) |
+| 1398 | 《法哲学原理》§281 and remark, pp. 291–292 | [王位空缺时预定继承次序的作用](notes/entries/06-GPR.md#1398) | [`vacancy`](PhilosophyLean/HegelSpiritRight.lean#L6185) |
+| 1399 | 《法哲学原理》§281 remark, p. 292 | [从人民福祉作推论时所用的中项](notes/entries/06-GPR.md#1399) | [`different_consequences`](PhilosophyLean/HegelSpiritRight.lean#L6200) |
+| 1400 | 《法哲学原理》§282, pp. 293–294 | [主权与赦免权](notes/entries/06-GPR.md#1400) | [`right_of_pardon`](PhilosophyLean/HegelSpiritRight.lean#L6215) |
+| 1401 | 《法哲学原理》§§283–284, pp. 294–295 | [提出客观根据的商议者](notes/entries/06-GPR.md#1401) | [`advice`](PhilosophyLean/HegelSpiritRight.lean#L6231) |
+| 1402 | 《法哲学原理》§284, p. 295 | [最后决断这一职分的责任范围](notes/entries/06-GPR.md#1402) | [`final_capacity`](PhilosophyLean/HegelSpiritRight.lean#L6246) |
+| 1405 | 《法哲学原理》§§291–292, pp. 300–301 | [几位合格者中的任命](notes/entries/06-GPR.md#1405) | [`another_qualified`](PhilosophyLean/HegelSpiritRight.lean#L6677) |
+| 1407 | 《法哲学原理》§295, pp. 303–304 | [地方监督补及的具体行为](notes/entries/06-GPR.md#1407) | [`individual_conduct`](PhilosophyLean/HegelSpiritRight.lean#L6700) |
+| 1408 | 《法哲学原理》§§309–311, pp. 318–320 | [代表对本业的了解和商议公共事务的职责](notes/entries/06-GPR.md#1408) | [`deputy`](PhilosophyLean/HegelSpiritRight.lean#L6709) |
+| 1409 | 《法哲学原理》§319 remark, p. 328 | [言论的危险与火星落下的地方](notes/entries/06-GPR.md#1409) | [`spark`](PhilosophyLean/HegelSpiritRight.lean#L6719) |
+| 1410 | 《法哲学原理》§324 remark, p. 332 | [以保全生命财产为唯一目的的计算](notes/entries/06-GPR.md#1410) | [`sacrifice`](PhilosophyLean/HegelSpiritRight.lean#L6725) |
+| 1411 | 《法哲学原理》§§333–334, p. 339 | [仲裁所需的同意与争执的可能结局](notes/entries/06-GPR.md#1411) | [`means_of_decision`](PhilosophyLean/HegelSpiritRight.lean#L6733) |
+| 1412 | 《法哲学原理》§§346–347, pp. 346–347 | [一个民族在世界历史中开创时代的次数](notes/entries/06-GPR.md#1412) | [`once_in_history`](PhilosophyLean/HegelSpiritRight.lean#L6743) |
+| 1413 | 《法哲学原理》§§352–354, pp. 349–350 | [第四项原则中的返回](notes/entries/06-GPR.md#1413) | [`fourth_principle`](PhilosophyLean/HegelSpiritRight.lean#L6750) |
+| 1414 | 《法哲学原理》§360, pp. 354–355 | [国家、宗教和科学中同一真理的表现](notes/entries/06-GPR.md#1414) | [`forms_of_truth`](PhilosophyLean/HegelSpiritRight.lean#L6759) |
+| 1435 | 《法哲学原理》§320, p. 329, read with §279, p. 285 | [同实体性意志合一的主体性](notes/entries/06-GPR.md#1435) | [`princely_power`](PhilosophyLean/HegelSpiritRight.lean#L7174) |
+| 1436 | 《法哲学原理》§333, pp. 338–339 | [履约原则与国家间关系的变化](notes/entries/06-GPR.md#1436) | [`treaty`](PhilosophyLean/HegelSpiritRight.lean#L998) |
+| 1437 | 《法哲学原理》§347, pp. 346–347 | [特定阶段的承担者和黑格尔所称的权利](notes/entries/06-GPR.md#1437) | [`stage_bearer`](PhilosophyLean/HegelSpiritRight.lean#L1006) |
+| 1438 | 《法哲学原理》§§342–343, pp. 344–345 | [精神再把握先前的把握](notes/entries/06-GPR.md#1438) | [`grasping_anew`](PhilosophyLean/HegelSpiritRight.lean#L1016) |
+| 1440 | 《法哲学原理》§§359–360, pp. 354–355 | [和解取得客观形态](notes/entries/06-GPR.md#1440) | [`reconciliation`](PhilosophyLean/HegelSpiritRight.lean#L1049) |
 | 3611 | 《评估敏感性》§5.4, pp. 108–109 | [仍信所言而撤回承诺](notes/entries/12-MacFarlane.md#3611) | [`withdrawal_while_still_believing`](PhilosophyLean/Assessment.lean#L1265) |
 | 3614 | 《评估敏感性》§5.4, p. 110 | [杰克叔叔来吃午饭的消息](notes/entries/12-MacFarlane.md#3614) | [`lunch_evidence_and_reasonable_assertion`](PhilosophyLean/Assessment.lean#L1244) |
 | 3615 | 《评估敏感性》§5.5, pp. 110–111 | [拒斥的许可与撤回的义务](notes/entries/12-MacFarlane.md#3615) | [`permission_does_not_require_withdrawal`](PhilosophyLean/Assessment.lean#L1286) |
@@ -168,33 +216,112 @@
 | 3754 | 《评估敏感性》§6.4, p. 125 | [三点所说的一小时前](notes/entries/12-MacFarlane.md#3754) | [`earlier_hour_in_the_second_belief`](PhilosophyLean/Assessment.lean#L1528) |
 | 3755 | 《评估敏感性》§6.4, p. 126 n. 11 | [排除的三个性质对合取的限制](notes/entries/12-MacFarlane.md#3755) | [`common_enlargement_of_precluding_attitudes`](PhilosophyLean/Assessment.lean#L1549) |
 | 3952 | 《道德相对主义的基础》I, p. 2 | [从未想到的做法与形成意见的条件](notes/entries/14-Velleman.md#3952) | [`unimagined_option`](PhilosophyLean/RelativityBooks.lean#L27) |
-| 3953 | 《道德相对主义的基础》I, pp. 2–3 | [同一题材下能否对具体事项形成意见](notes/entries/14-Velleman.md#3953) | [`shared_theme_without_clash`](PhilosophyLean/RelativityBooks.lean#L882) |
-| 3954 | 《道德相对主义的基础》II, pp. 7–9 and n. 3 | [扮海盗时伤势何时才算确定](notes/entries/14-Velleman.md#3954) | [`woundNeedsSettlement`](PhilosophyLean/RelativityBooks.lean#L898) |
+| 3953 | 《道德相对主义的基础》I, pp. 2–3 | [同一题材下能否对具体事项形成意见](notes/entries/14-Velleman.md#3953) | [`shared_theme_without_clash`](PhilosophyLean/RelativityBooks.lean#L843) |
+| 3954 | 《道德相对主义的基础》II, pp. 7–9 and n. 3 | [扮海盗时伤势何时才算确定](notes/entries/14-Velleman.md#3954) | [`woundNeedsSettlement`](PhilosophyLean/RelativityBooks.lean#L859) |
 | 3955 | 《道德相对主义的基础》II, pp. 19–20 | [垃圾消息的可懂性](notes/entries/14-Velleman.md#3955) | [`intelligibleSpam`](PhilosophyLean/RelativityBooks.lean#L46) |
-| 3956 | 《道德相对主义的基础》II, pp. 17–18 | [动画中表现出的盘算与自觉](notes/entries/14-Velleman.md#3956) | [`deliberationOnScreen`](PhilosophyLean/RelativityBooks.lean#L911) |
-| 3957 | 《道德相对主义的基础》II, p. 20 | [回信接续对方的解读](notes/entries/14-Velleman.md#3957) | [`adaptingWhatIsSaid`](PhilosophyLean/RelativityBooks.lean#L4924) |
-| 3958 | 《道德相对主义的基础》II, pp. 19–21 | [从合乎外表的举止推到性情的养成](notes/entries/14-Velleman.md#3958) | [`growingIntoTheSuit`](PhilosophyLean/RelativityBooks.lean#L6400) |
-| 3959 | 《道德相对主义的基础》II, pp. 8–9 and 11, nn. 5, 7 | [转过街角所需的动作](notes/entries/14-Velleman.md#3959) | [`lookingAroundCorner`](PhilosophyLean/RelativityBooks.lean#L4883) |
-| 3960 | 《道德相对主义的基础》II, pp. 12–14 and n. 8 | [熟练操作中的意向和手段](notes/entries/14-Velleman.md#3960) | [`skilledManipulation`](PhilosophyLean/RelativityBooks.lean#L4896) |
-| 3961 | 《道德相对主义的基础》II, pp. 14–15 | [玩家指着化身说「那就是我」](notes/entries/14-Velleman.md#3961) | [`firstPersonReference`](PhilosophyLean/RelativityBooks.lean#L4911) |
-| 3982 | 《道德相对主义的基础》III, pp. 49–50 | [预想解释者读法的条件](notes/entries/14-Velleman.md#3982) | [`anticipated_uptake`](PhilosophyLean/RelativityBooks.lean#L1829) |
-| 3986 | 《道德相对主义的基础》III, p. 49 | [有意让他人看不出自己的意图](notes/entries/14-Velleman.md#3986) | [`deliberate_opacity`](PhilosophyLean/RelativityBooks.lean#L5165) |
-| 3994 | 《道德相对主义的基础》IV, pp. 68–69 | [目光的方向与被注意的先后](notes/entries/14-Velleman.md#3994) | [`gaze_needs_context`](PhilosophyLean/RelativityBooks.lean#L1999) |
-| 3996 | 《道德相对主义的基础》IV, pp. 68–69 | [表现的辨识条件](notes/entries/14-Velleman.md#3996) | [`ambiguous_signal`](PhilosophyLean/RelativityBooks.lean#L137) |
-| 4016 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [一项做法尚不可选时的行动描述](notes/entries/14-Velleman.md#4016) | [`missing_alternative`](PhilosophyLean/RelativityBooks.lean#L149) |
-| 4017 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [发明怎样改变可用的行动描述](notes/entries/14-Velleman.md#4017) | [`invention_changes_frame`](PhilosophyLean/RelativityBooks.lean#L156) |
-| 4018 | 《道德相对主义的基础》IV, p. 74 | [理解当地实践与提出异议](notes/entries/14-Velleman.md#4018) | [`understanding_and_local_dispute`](PhilosophyLean/RelativityBooks.lean#L2246) |
-| 4020 | 《道德相对主义的基础》V, pp. 76, 79 | [许可判断中的社群所指](notes/entries/14-Velleman.md#4020) | [`indexed_contents`](PhilosophyLean/RelativityBooks.lean#L3372) |
-| 4053 | 《道德相对主义的基础》VI, p. 105 and n. 8 | [因计划而挂画或卖画](notes/entries/14-Velleman.md#4053) | [`planGuidesFuture`](PhilosophyLean/RelativityBooks.lean#L2283) |
-| 4054 | 《道德相对主义的基础》VI, p. 106 and nn. 12–13 | [告知意向中的说话者](notes/entries/14-Velleman.md#4054) | [`tellingRecognised`](PhilosophyLean/RelativityBooks.lean#L2299) |
-| 4087 | 《道德相对主义的基础》II, pp. 11–14 | [玩家通过化身行动](notes/entries/14-Velleman.md#4087) | [`actingWithAvatar`](PhilosophyLean/RelativityBooks.lean#L6387) |
-| 4088 | 《道德相对主义的基础》II, p. 21 | [同一心灵的两种自我构想](notes/entries/14-Velleman.md#4088) | [`selvesOfOneMind`](PhilosophyLean/RelativityBooks.lean#L6413) |
-| 4099 | 《道德相对主义的基础》VI, pp. 104–105 | [挂画计划里的施事者](notes/entries/14-Velleman.md#4099) | [`hangingTogether`](PhilosophyLean/RelativityBooks.lean#L2270) |
+| 3956 | 《道德相对主义的基础》II, pp. 17–18 | [动画中表现出的盘算与自觉](notes/entries/14-Velleman.md#3956) | [`deliberationOnScreen`](PhilosophyLean/RelativityBooks.lean#L872) |
+| 3957 | 《道德相对主义的基础》II, p. 20 | [回信接续对方的解读](notes/entries/14-Velleman.md#3957) | [`adaptingWhatIsSaid`](PhilosophyLean/RelativityBooks.lean#L4734) |
+| 3958 | 《道德相对主义的基础》II, pp. 19–21 | [从合乎外表的举止推到性情的养成](notes/entries/14-Velleman.md#3958) | [`growingIntoTheSuit`](PhilosophyLean/RelativityBooks.lean#L6060) |
+| 3959 | 《道德相对主义的基础》II, pp. 8–9 and 11, nn. 5, 7 | [转过街角所需的动作](notes/entries/14-Velleman.md#3959) | [`lookingAroundCorner`](PhilosophyLean/RelativityBooks.lean#L4693) |
+| 3960 | 《道德相对主义的基础》II, pp. 12–14 and n. 8 | [熟练操作中的意向和手段](notes/entries/14-Velleman.md#3960) | [`skilledManipulation`](PhilosophyLean/RelativityBooks.lean#L4706) |
+| 3961 | 《道德相对主义的基础》II, pp. 14–15 | [玩家指着化身说「那就是我」](notes/entries/14-Velleman.md#3961) | [`firstPersonReference`](PhilosophyLean/RelativityBooks.lean#L4721) |
+| 3962 | 《道德相对主义的基础》III.1, pp. 23–27, nn. 1–4, 13–15 | [和解以后还得比邻而居](notes/entries/14-Velleman.md#3962) | [`continuingToLiveTogether`](PhilosophyLean/RelativityBooks.lean#L1187) |
+| 3963 | 《道德相对主义的基础》III.1, pp. 28–31 and n. 19 | [相同的全部事实与行动的理由](notes/entries/14-Velleman.md#3963) | [`reasonsWithAllFacts`](PhilosophyLean/RelativityBooks.lean#L1197) |
+| 3964 | 《道德相对主义的基础》III.1, p. 29 and n. 18 | [由「在 A 之北」到从这里往北去](notes/entries/14-Velleman.md#3964) | [`northFromHere`](PhilosophyLean/RelativityBooks.lean#L1209) |
+| 3965 | 《道德相对主义的基础》III.1, p. 31 | [理由能成为行动所据的考虑](notes/entries/14-Velleman.md#3965) | [`potentialBasisOfAnAction`](PhilosophyLean/RelativityBooks.lean#L4757) |
+| 3966 | 《道德相对主义的基础》III.1, p. 32 and n. 20 | [一项欲望能否作为充分的理由提出](notes/entries/14-Velleman.md#3966) | [`proposalForAnyAgent`](PhilosophyLean/RelativityBooks.lean#L4791) |
+| 3967 | 《道德相对主义的基础》III.1, p. 32 and n. 20 | [敬重自主怎样约束欲望的作用](notes/entries/14-Velleman.md#3967) | [`respectBlocksTheDesire`](PhilosophyLean/RelativityBooks.lean#L4816) |
+| 3968 | 《道德相对主义的基础》III.1, pp. 32–33 and n. 20 | [夏尔巴人作为行动者在论证中的位置](notes/entries/14-Velleman.md#3968) | [`agencyWithoutThisConception`](PhilosophyLean/RelativityBooks.lean#L4804) |
+| 3969 | 《道德相对主义的基础》III.1, pp. 29, 34–35 | [用第一人称表述怎样成为行动者](notes/entries/14-Velleman.md#3969) | [`guidanceInFirstPerson`](PhilosophyLean/RelativityBooks.lean#L4826) |
+| 3970 | 《道德相对主义的基础》III.1, pp. 34–35 | [依普遍法则的提议来决定自己的行为](notes/entries/14-Velleman.md#3970) | [`proposingLawAsAnUndertaking`](PhilosophyLean/RelativityBooks.lean#L4838) |
+| 3971 | 《道德相对主义的基础》III.1, p. 35 n. 23 | [「应当」的约束力所从出的立场](notes/entries/14-Velleman.md#3971) | [`perspectiveOfShould`](PhilosophyLean/RelativityBooks.lean#L4850) |
+| 3972 | 《道德相对主义的基础》III.1, p. 33 and n. 21 | [在长屋内外跺脚陈说所受的损失](notes/entries/14-Velleman.md#3972) | [`angerAfterLoss`](PhilosophyLean/RelativityBooks.lean#L85) |
+| 3973 | 《道德相对主义的基础》III.1, pp. 33, 35–36 | [受损者依所承担的角色行事](notes/entries/14-Velleman.md#3973) | [`enactingTheInjuredRole`](PhilosophyLean/RelativityBooks.lean#L1221) |
+| 3974 | 《道德相对主义的基础》III.1, pp. 35–36 | [指回本角色的承诺和规定的举动](notes/entries/14-Velleman.md#3974) | [`commitmentInTheRole`](PhilosophyLean/RelativityBooks.lean#L4860) |
+| 3975 | 《道德相对主义的基础》III.1, p. 36 | [服务员由承担这一角色而成为服务员](notes/entries/14-Velleman.md#3975) | [`beingAWaiterHereby`](PhilosophyLean/RelativityBooks.lean#L4879) |
+| 3976 | 《道德相对主义的基础》III.1, p. 36, cf. III.2, p. 48 | [出于对自主的承诺而自主](notes/entries/14-Velleman.md#3976) | [`autonomyOutOfCommitment`](PhilosophyLean/RelativityBooks.lean#L4869) |
+| 3977 | 《道德相对主义的基础》III.2, pp. 37, 39 | [「在罗马时依当地习俗行事」的适用范围](notes/entries/14-Velleman.md#3977) | [`forceOutsideRome`](PhilosophyLean/RelativityBooks.lean#L1640) |
+| 3978 | 《道德相对主义的基础》III.2, pp. 37–38 | [由地名说到正在交谈的这里](notes/entries/14-Velleman.md#3978) | [`locatingAConversation`](PhilosophyLean/RelativityBooks.lean#L1650) |
+| 3979 | 《道德相对主义的基础》III.2, p. 40 | [从相遇交谈到在语言上趋同](notes/entries/14-Velleman.md#3979) | [`languageAlongEncounters`](PhilosophyLean/RelativityBooks.lean#L1670) |
+| 3980 | 《道德相对主义的基础》III.2, pp. 42–43 and n. 24 | [在球场上想做好的事](notes/entries/14-Velleman.md#3980) | [`entertainingOnCourt`](PhilosophyLean/RelativityBooks.lean#L1684) |
+| 3981 | 《道德相对主义的基础》III.2, pp. 41–42 | [讲课、撰写讲稿和朗读时所下的工夫](notes/entries/14-Velleman.md#3981) | [`readingALectureWell`](PhilosophyLean/RelativityBooks.lean#L1697) |
+| 3982 | 《道德相对主义的基础》III, pp. 49–50 | [预想解释者读法的条件](notes/entries/14-Velleman.md#3982) | [`anticipated_uptake`](PhilosophyLean/RelativityBooks.lean#L1711) |
+| 3983 | 《道德相对主义的基础》III.2, pp. 43, 49–50 | [看懂球场上的举动](notes/entries/14-Velleman.md#3983) | [`tellingWhatIsBeingDone`](PhilosophyLean/RelativityBooks.lean#L4890) |
+| 3984 | 《道德相对主义的基础》III.2, pp. 49–50 | [学来的分寸何以能约束行动](notes/entries/14-Velleman.md#3984) | [`sharedDistinctionAndCommitment`](PhilosophyLean/RelativityBooks.lean#L4900) |
+| 3985 | 《道德相对主义的基础》III.2, pp. 49–50 | [借同一图式理解别人和安排自己的举动](notes/entries/14-Velleman.md#3985) | [`interpretingAndMakingInterpretable`](PhilosophyLean/RelativityBooks.lean#L4912) |
+| 3986 | 《道德相对主义的基础》III.2, p. 49 | [要让举止显得难以理解](notes/entries/14-Velleman.md#3986) | [`intendingToBeUnintelligible`](PhilosophyLean/RelativityBooks.lean#L4926) |
+| 3988 | 《道德相对主义的基础》III.2, p. 50 | [第一次行动以前能否已有明确观念](notes/entries/14-Velleman.md#3988) | [`firstDeedAndIdea`](PhilosophyLean/RelativityBooks.lean#L4982) |
+| 3989 | 《道德相对主义的基础》III.2, pp. 50–51 | [按共有图式来塑造行为](notes/entries/14-Velleman.md#3989) | [`actingByASharedSchema`](PhilosophyLean/RelativityBooks.lean#L4992) |
+| 3990 | 《道德相对主义的基础》III.2, pp. 50–51 | [图式的原初用途与后来成为行动者的理解](notes/entries/14-Velleman.md#3990) | [`purposeOfTheSchema`](PhilosophyLean/RelativityBooks.lean#L5003) |
+| 3994 | 《道德相对主义的基础》IV, pp. 68–69 | [目光的方向与被注意的先后](notes/entries/14-Velleman.md#3994) | [`gaze_needs_context`](PhilosophyLean/RelativityBooks.lean#L1881) |
+| 3996 | 《道德相对主义的基础》IV, pp. 68–69 | [表现的辨识条件](notes/entries/14-Velleman.md#3996) | [`ambiguous_signal`](PhilosophyLean/RelativityBooks.lean#L104) |
+| 4016 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [一项做法尚不可选时的行动描述](notes/entries/14-Velleman.md#4016) | [`missing_alternative`](PhilosophyLean/RelativityBooks.lean#L116) |
+| 4017 | 《道德相对主义的基础》IV, p. 73 and n. 42 | [发明怎样改变可用的行动描述](notes/entries/14-Velleman.md#4017) | [`invention_changes_frame`](PhilosophyLean/RelativityBooks.lean#L123) |
+| 4018 | 《道德相对主义的基础》IV, p. 74 | [理解当地实践与提出异议](notes/entries/14-Velleman.md#4018) | [`understanding_and_local_dispute`](PhilosophyLean/RelativityBooks.lean#L2128) |
+| 4020 | 《道德相对主义的基础》V, pp. 76, 79 | [许可判断中的社群所指](notes/entries/14-Velleman.md#4020) | [`indexed_contents`](PhilosophyLean/RelativityBooks.lean#L3209) |
+| 4050 | 《道德相对主义的基础》VI, p. 103 and n. 4 | [这一思想表象自己的主体也指回这一思想](notes/entries/14-Velleman.md#4050) | [`referenceToThisVeryThought`](PhilosophyLean/RelativityBooks.lean#L5062) |
+| 4051 | 《道德相对主义的基础》VI, pp. 103–104, 111 | [计划、交谈和独处所显出的自我构想](notes/entries/14-Velleman.md#4051) | [`whatFunctionsManifest`](PhilosophyLean/RelativityBooks.lean#L5072) |
+| 4052 | 《道德相对主义的基础》VI, p. 103 and n. 5 | [注五中关于高等猿类的条件](notes/entries/14-Velleman.md#4052) | [`higherApesConditional`](PhilosophyLean/RelativityBooks.lean#L5083) |
+| 4053 | 《道德相对主义的基础》VI, p. 105 and n. 8 | [因计划而挂画或卖画](notes/entries/14-Velleman.md#4053) | [`planGuidesFuture`](PhilosophyLean/RelativityBooks.lean#L2165) |
+| 4054 | 《道德相对主义的基础》VI, p. 106 and nn. 12–13 | [告知意向中的说话者](notes/entries/14-Velleman.md#4054) | [`tellingRecognised`](PhilosophyLean/RelativityBooks.lean#L2181) |
+| 4055 | 《道德相对主义的基础》VI, p. 108 | [共同意向中「也这样打算」的回指](notes/entries/14-Velleman.md#4055) | [`likewiseInJointIntention`](PhilosophyLean/RelativityBooks.lean#L2246) |
+| 4057 | 《道德相对主义的基础》VI, p. 109 | [共同看画时彼此在对方所见之中](notes/entries/14-Velleman.md#4057) | [`sharingTheView`](PhilosophyLean/RelativityBooks.lean#L239) |
+| 4058 | 《道德相对主义的基础》VI, p. 109 | [分不清身旁的人在看画还是读说明](notes/entries/14-Velleman.md#4058) | [`readingTheLabel`](PhilosophyLean/RelativityBooks.lean#L250) |
+| 4059 | 《道德相对主义的基础》VI, p. 108 and n. 15 | [每位后来购买者的条件中仍含传递的规定](notes/entries/14-Velleman.md#4059) | [`passingOnTheCondition`](PhilosophyLean/RelativityBooks.lean#L2235) |
+| 4060 | 《道德相对主义的基础》VI, p. 109 n. 16 | [色形保持时仍能变动的共同观看](notes/entries/14-Velleman.md#4060) | [`coloursAndShapes`](PhilosophyLean/RelativityBooks.lean#L2273) |
+| 4061 | 《道德相对主义的基础》VI, pp. 107, 110–111 | [专注于落日时仍觉察自己在独处](notes/entries/14-Velleman.md#4061) | [`attentionOnTheSunset`](PhilosophyLean/RelativityBooks.lean#L2287) |
+| 4062 | 《道德相对主义的基础》VI, pp. 103–104, 111, 117 | [从珍视相伴等活动说到珍视使之可能的能力](notes/entries/14-Velleman.md#4062) | [`valuingWhatEnables`](PhilosophyLean/RelativityBooks.lean#L2300) |
+| 4063 | 《道德相对主义的基础》VI, pp. 112–115 | [在具体的人身上体会无尽的自我指涉](notes/entries/14-Velleman.md#4063) | [`wonderAtThePerson`](PhilosophyLean/RelativityBooks.lean#L5093) |
+| 4064 | 《道德相对主义的基础》VI, pp. 115–116 | [与素不相识的人一同看画](notes/entries/14-Velleman.md#4064) | [`companyWithAStranger`](PhilosophyLean/RelativityBooks.lean#L5104) |
+| 4065 | 《道德相对主义的基础》VI, pp. 116–117 | [孤寂中所愿扩大的相伴](notes/entries/14-Velleman.md#4065) | [`longingForCompany`](PhilosophyLean/RelativityBooks.lean#L5115) |
+| 4066 | 《道德相对主义的基础》VI, p. 101 | [一种生活中全无可辨认的道德区分](notes/entries/14-Velleman.md#4066) | [`absenceOfMoralDistinctions`](PhilosophyLean/RelativityBooks.lean#L2312) |
+| 4067 | 《道德相对主义的基础》VI, pp. 116–117 | [爱、友谊与相伴中的同一人](notes/entries/14-Velleman.md#4067) | [`friendshipWithTheBeloved`](PhilosophyLean/RelativityBooks.lean#L2327) |
+| 4068 | 《道德相对主义的基础》VI, p. 117, cf. V, p. 96 | [自发协调时偏好的生活](notes/entries/14-Velleman.md#4068) | [`freeConvergence`](PhilosophyLean/RelativityBooks.lean#L3625) |
+| 4069 | 《道德相对主义的基础》VI, p. 101 | [某件令人反感的事仍被道德所许可](notes/entries/14-Velleman.md#4069) | [`permittingAnUnsavoryPractice`](PhilosophyLean/RelativityBooks.lean#L3636) |
+| 4087 | 《道德相对主义的基础》II, pp. 11–14 | [玩家通过化身行动](notes/entries/14-Velleman.md#4087) | [`actingWithAvatar`](PhilosophyLean/RelativityBooks.lean#L6047) |
+| 4088 | 《道德相对主义的基础》II, p. 21 | [同一心灵的两种自我构想](notes/entries/14-Velleman.md#4088) | [`selvesOfOneMind`](PhilosophyLean/RelativityBooks.lean#L6073) |
+| 4089 | 《道德相对主义的基础》III.1, p. 33 n. 21 | [互惠关系中受损者所能期待的补偿](notes/entries/14-Velleman.md#4089) | [`claimInReciprocity`](PhilosophyLean/RelativityBooks.lean#L74) |
+| 4094 | 《道德相对主义的基础》III.2, pp. 37–38 | [「我们这里讲西班牙语」随地点所说的事](notes/entries/14-Velleman.md#4094) | [`languageHereAndThere`](PhilosophyLean/RelativityBooks.lean#L1629) |
+| 4095 | 《道德相对主义的基础》III.2, pp. 37–40 | [要让当地听者听懂时的语言指引](notes/entries/14-Velleman.md#4095) | [`languageOfInterlocutors`](PhilosophyLean/RelativityBooks.lean#L1660) |
+| 4099 | 《道德相对主义的基础》VI, pp. 104–105 | [挂画计划里的施事者](notes/entries/14-Velleman.md#4099) | [`hangingTogether`](PhilosophyLean/RelativityBooks.lean#L2152) |
+| 4100 | 《道德相对主义的基础》VI, p. 108 and n. 15 | [一本书再转手时随之传下的条件](notes/entries/14-Velleman.md#4100) | [`uponResale`](PhilosophyLean/RelativityBooks.lean#L2221) |
+| 4101 | 《道德相对主义的基础》VI, pp. 109–110, n. 16 | [同伴移开目光时观看经验中的变化](notes/entries/14-Velleman.md#4101) | [`lookingAway`](PhilosophyLean/RelativityBooks.lean#L2260) |
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [承认中尚缺的两项行动](systems/VARIANTS.md#v6) | [`missingActs`](systems/Transitions.lean#L99) |
 | 正文附证 | 《精神现象学》IV A, ¶¶182–183, 191 | [各自对自己和对方的行动](systems/VARIANTS.md#v7) | [`requiredActs`](systems/Transitions.lean#L106) |
 | 正文附证 | 《道德相对主义的基础》V, pp. 77–78 | [指明人和时刻的事实如何用于自己](systems/VARIANTS.md#v24) | [`fromNamedFact`](systems/Practice.lean#L101) |
 | 正文附证 | 《道德相对主义的基础》V, pp. 79–80 | [把群体身份写进行动描述的后果](systems/VARIANTS.md#v25) | [`conditionalShelter`](systems/Practice.lean#L114) |
 | 正文附证 | 《单子论》§§53–55 | [独取这一个世界所需要的理由](systems/VARIANTS.md#v38) | [`reasonToPrefer`](chapters/Leibniz.lean#L110) |
+| 逐项对读 | 赫洛比尔、布兰顿《逻辑的理由，理由的逻辑》第一章，布兰顿执笔，第 50 页 | [两项资格不能并存与反向排斥](systems/parallel/Brandom.md#asymmetry) | [`asymmetry`](systems/arguments/Brandom.lean#L150) |
+| 逐项对读 | 〈可靠论的洞见和盲点〉作者存本第 9–13 页，第 11 页的参照类问题与第 13 页答复 | [红谷仓报告与各地的参照类](systems/parallel/Brandom.md#barns) | [`barns`](systems/arguments/Brandom.lean#L686) |
+| 逐项对读 | 布兰顿〈莱布尼茨与知觉的程度〉原刊第 468–469 页，产生与发展 | [知觉的产生与表达范围的包含](systems/parallel/Brandom.md#carried) | [`carried`](systems/arguments/Brandom.lean#L779) |
+| 逐项对读 | 《使之明晰》第八章第 505–507 页，检方的从物归属与同一式 | [检察官在从物归属中采用的描述](systems/parallel/Brandom.md#counsel) | [`counsel`](systems/arguments/Brandom.lean#L108) |
+| 逐项对读 | 〈偏好的表达表达什么？〉2011 年稿第 10–11、35–37、41–43 页 | [循环选择与经审思保留的偏好](systems/parallel/Brandom.md#cycle) | [`cycle`](systems/arguments/Brandom.lean#L731) |
+| 逐项对读 | 同书第四章，赫洛比尔执笔，第 201 页命题 53，参第 177 页假设 39 和第 178–179 页的后承定义 | [可能事态的部分与事态后承的弱化](systems/parallel/Brandom.md#downward) | [`downward`](systems/arguments/Brandom.lean#L265) |
+| 逐项对读 | 《在说与做之间》第五讲技术附录一，第 141–143 页，持续性、后承与弱化 | [有限持续性与单句弱化所需的检验集](systems/parallel/Brandom.md#finitecaveat) | [`finiteCaveat`](systems/arguments/Brandom.lean#L378) |
+| 逐项对读 | 〈真与可断言性〉第 141–145 页，F4、F5 与例 5–8 | [预见结婚与条件句的可断言条件](systems/parallel/Brandom.md#foresee) | [`foresee`](systems/arguments/Brandom.lean#L638) |
+| 逐项对读 | 普芬道夫讲座第三讲第 97–98 页，内部后承、前提与结论角色 | [严格至宽容后承中的切和替换](systems/parallel/Brandom.md#gap) | [`gap`](systems/arguments/Brandom.lean#L580) |
+| 逐项对读 | 〈塞拉斯、康德与独立于心灵的世界的结构〉2026 年 5 月 14 日稿，页 27 | [以英语样本指明德语用例](systems/parallel/Brandom.md#german) | [`german`](systems/arguments/Brandom.lean#L136) |
+| 逐项对读 | 《在说与做之间》第二讲附论页 61–63，开讲 | [钟面上的现在与开讲的现在](systems/parallel/Brandom.md#lecture) | [`lecture`](systems/arguments/Brandom.lean#L119) |
+| 逐项对读 | 普芬道夫讲座页 73、98，对照合著书页 244 | [不矛盾、排中与两种删除规则](systems/parallel/Brandom.md#noncontradiction) | [`noncontradiction`](systems/arguments/Brandom.lean#L610) |
+| 逐项对读 | 〈推论、表达与归纳〉页 275–277，温度概念 | [概念使用带来的新推论](systems/parallel/Brandom.md#novel) | [`novel`](systems/arguments/Brandom.lean#L672) |
+| 逐项对读 | 《使之明晰》第三章页 192，丙援引乙 | [援引他人的话与对方所用的根据](systems/parallel/Brandom.md#obstruction) | [`obstruction`](systems/arguments/Brandom.lean#L57) |
+| 逐项对读 | 《使之明晰》第八章第 604–605 页，条件 iii 与摩尔悖论 | [由 p 推到「我主张 p」的检验](systems/parallel/Brandom.md#outside) | [`outside`](systems/arguments/Brandom.lean#L707) |
+| 逐项对读 | 2025 年普芬道夫讲座第三讲第 97 页及注 50，对读第 73 页和合著书第一章第 50 页 | [佩德罗是驴与佩德罗是哺乳动物](systems/parallel/Brandom.md#pedro) | [`pedro`](systems/arguments/Brandom.lean#L520) |
+| 逐项对读 | 〈法律概念确定的黑格尔式模型〉第 32–36 页，先例的选取与回顾性的重述 | [判决理由须容纳本案和所取先例](systems/parallel/Brandom.md#precedent) | [`precedent`](systems/arguments/Brandom.lean#L309) |
+| 逐项对读 | 《使之明晰》第三章第 175–177 页，转请、辩护与默认资格 | [答辩中转请他人与另举理由](systems/parallel/Brandom.md#provenance) | [`provenance`](systems/arguments/Brandom.lean#L89) |
+| 逐项对读 | 同书第一章页 51，撤回后重说的论证 | [撤回 A 后重说 A](systems/parallel/Brandom.md#reassertion) | [`reassertion`](systems/arguments/Brandom.lean#L161) |
+| 逐项对读 | 同书第一章页 52，检查全部承诺 | [重审整套承诺中的每一项](systems/parallel/Brandom.md#reconsider) | [`reconsider`](systems/arguments/Brandom.lean#L236) |
+| 逐项对读 | 〈莱布尼茨与知觉的程度〉原刊第 468–470 页，桌子与事后记起 | [隔代想起与异人的相同知觉](systems/parallel/Brandom.md#repeated) | [`repeated`](systems/arguments/Brandom.lean#L788) |
+| 逐项对读 | 《使之明晰》第八章页 606，条件 iv | [自述承诺的资格与所述内容的资格](systems/parallel/Brandom.md#selfreport) | [`selfReport`](systems/arguments/Brandom.lean#L717) |
+| 逐项对读 | 雷舍尔、布兰顿《不一致的逻辑》§4 第 10 页，§5 第 18–19 页，肯定前件的两种写法 | [叠加世界里的合取与肯定前件](systems/parallel/Brandom.md#superposition) | [`superposition`](systems/arguments/Brandom.lean#L10) |
+| 逐项对读 | 〈偏好的表达表达什么？〉2011 年稿第 36–37 页，机场与河边 | [明早十点的两个诺言](systems/parallel/Brandom.md#ten) | [`ten`](systems/arguments/Brandom.lean#L743) |
+| 逐项对读 | 《逻辑的理由，理由的逻辑》第五章第 243 页命题 95，参普芬道夫讲座第 97–98 页 | [严格至宽容后承中的三种推论关系](systems/parallel/Brandom.md#three) | [`three`](systems/arguments/Brandom.lean#L545) |
+| 逐项对读 | 同书第五章，赫洛比尔执笔，第 213–215 页，定义 63–65 | [成组推论的反事实稳定范围](systems/parallel/Brandom.md#transport) | [`transport`](systems/arguments/Brandom.lean#L213) |
+| 逐项对读 | 《对象和属性的形而上学三论》第一篇第 IV 节，第 17–18 页 | [回指链中三角与圆的排斥](systems/parallel/Brandom.md#triangle) | [`triangle`](systems/arguments/Brandom.lean#L761) |
+| 逐项对读 | 《使之明晰》第四章第 202–204 页，知识归属的三项与混合态度 | [知识归属中的承诺、资格与本人认同](systems/parallel/Brandom.md#twoassessors) | [`twoAssessors`](systems/arguments/Brandom.lean#L34) |
+| 逐项对读 | 《使之明晰》第六章第 371–372 页，单称词项与谓词的替代推论 | [单称词项的互换与谓词的单向替换](systems/parallel/Brandom.md#walking) | [`walking`](systems/arguments/Brandom.lean#L288) |
+| 逐项对读 | 《使之明晰》第三章第 192 页，布料颜色与玻璃窗 | [隔窗辨色与听者所认定的观察条件](systems/parallel/Brandom.md#window) | [`window`](systems/arguments/Brandom.lean#L64) |
+| 逐项对读 | 《在说与做之间》第 142 页后承定义，参第 141 页持续性公理。有限见证为本项目所加 | [以有限见证延伸不融贯判准](systems/parallel/Brandom.md#witnessextension) | [`witnessExtension`](systems/arguments/Brandom.lean#L408) |
 | 逐项对读 | 1646 年 9 月致伊丽莎白，AT IV 485–494，论盟友 | [履约的损失和守诺的声名](systems/parallel/Descartes.md#allies) | [`allies`](systems/arguments/Descartes.lean#L178) |
 | 逐项对读 | 《论灵魂的激情》II.75，记住所遇新事物 | [惊奇、专注与记忆](systems/parallel/Descartes.md#attention) | [`attention`](systems/arguments/Descartes.lean#L168) |
 | 逐项对读 | 伊丽莎白致笛卡尔，1645 年 8 月 16 日，AT IV 268–270 | [失去推理能力的病况](systems/parallel/Descartes.md#illness) | [`illness`](systems/arguments/Descartes.lean#L53) |
@@ -262,6 +389,43 @@
 | 逐项对读 | 〈别担心，感到内疚吧〉页 211，参页 210、212 | [旁人替死者抱不平的根据](systems/parallel/Velleman.md#thirdparty) | [`thirdParty`](systems/arguments/Velleman.lean#L591) |
 | 逐项对读 | 〈理性行动的故事〉页 127，连续性一段 | [同确定收益等值的赌局](systems/parallel/Velleman.md#tickets) | [`tickets`](systems/arguments/Velleman.lean#L342) |
 | 逐项对读 | 同书第八章页 207–208 | [用两句话共同定下出门散步](systems/parallel/Velleman.md#walks) | [`walks`](systems/arguments/Velleman.lean#L59) |
+| 逐项对读 | 《知识与人的关切》§8.5.1 页 215，回述页 201 的例子 | [第二个正面出现时停止投掷](systems/parallel/Weatherson.md#actualtoss) | [`actualToss`](systems/arguments/Weatherson.lean#L332) |
+| 逐项对读 | 《登普斯特–谢弗函数的新用途》§4，弱支配定义 | [每点不差时合计损失的下界](systems/parallel/Weatherson.md#avoiddominance) | [`avoidDominance`](systems/arguments/Weatherson.lean#L571) |
+| 逐项对读 | 《服从与无限框架》§3，Bentham 的三分之二门槛 | [有限上界下的均值低于三分之二](systems/parallel/Weatherson.md#bentham) | [`bentham`](systems/arguments/Weatherson.lean#L895) |
+| 逐项对读 | 《服从与无限框架》§3，页 11，Coin 的固定赌注 | [固定赌注的胜率和事前期望](systems/parallel/Weatherson.md#coinbet) | [`coinBet`](systems/arguments/Weatherson.lean#L849) |
+| 逐项对读 | 《服从与无限框架》§3，页 11，Coin 的推荐策略 | [并列最优的赌注实际支付为零](systems/parallel/Weatherson.md#coinrule) | [`coinRule`](systems/arguments/Weatherson.lean#L863) |
+| 逐项对读 | 《服从与无限框架》§3，页 11，Coin 的条件收益 | [已知首次反面的下界时怎样算收益](systems/parallel/Weatherson.md#conditionalbet) | [`conditionalBet`](systems/arguments/Weatherson.lean#L902) |
+| 逐项对读 | 《作为不确定性的模糊性》§2，定义域疑难 | [部分函数的定义域与共同输入](systems/parallel/Weatherson.md#domain) | [`domain`](systems/arguments/Weatherson.lean#L105) |
+| 逐项对读 | 《用不精确概率作决定》§5 前段，换回原赌注 | [换回原赌注时净失五元](systems/parallel/Weatherson.md#exchangeloss) | [`exchangeLoss`](systems/arguments/Weatherson.lean#L26) |
+| 逐项对读 | 《答评论者》§2.1，得失比例 | [把 p 当作起点对选择的影响](systems/parallel/Weatherson.md#exposure) | [`exposure`](systems/arguments/Weatherson.lean#L373) |
+| 逐项对读 | 《道德、虚构与可能性》§6，Virtue 与 Fixing a Hole | [故事里电视机外观的未定之处](systems/parallel/Weatherson.md#fiction) | [`fiction`](systems/arguments/Weatherson.lean#L159) |
+| 逐项对读 | 《规范外在论》§§5.6–5.8，进食与无知 | [吃汉堡时无知所起的作用](systems/parallel/Weatherson.md#hamburger) | [`hamburger`](systems/arguments/Weatherson.lean#L211) |
+| 逐项对读 | 《规范外在论》§§12.6.2、12.7，糖豆罐 | [糖豆估计的混合分布在 391 处的峰值](systems/parallel/Weatherson.md#jelly) | [`jelly`](systems/arguments/Weatherson.lean#L262) |
+| 逐项对读 | 《不对称磁铁问题》§6，页 12，夹角余弦 | [磁铁转向时两部分中心的次序](systems/parallel/Weatherson.md#magnets) | [`magnets`](systems/arguments/Weatherson.lean#L624) |
+| 逐项对读 | 《服从与无限框架》§1，得知两项报告以后 | [单份报告的采信和两份报告的合并](systems/parallel/Weatherson.md#mix) | [`mix`](systems/arguments/Weatherson.lean#L761) |
+| 逐项对读 | 《内在性质与组合原则》§3 条款 B、T 及 §4 马歇尔和帕森斯的例子 | [同一世界里有无立方体](systems/parallel/Weatherson.md#mixedworld) | [`mixedWorld`](systems/arguments/Weatherson.lean#L124) |
+| 逐项对读 | 《智力技能与赖尔式倒退》§§2–3，鲍勃的整数对与罗斯的经济学模型 | [鲍勃与罗斯各自运用的技能](systems/parallel/Weatherson.md#modelling) | [`modelling`](systems/arguments/Weatherson.lean#L708) |
+| 逐项对读 | 《亨伯斯通论可能性框架》§3，两人故事、“我们”与关系 I(x,@) | [量词所及的续作与原故事](systems/parallel/Weatherson.md#morepeople) | [`morePeople`](systems/arguments/Weatherson.lean#L604) |
+| 逐项对读 | 《规范外在论》§7.2，Change Evidentialism | [改变原有合理态度所需的证据变化](systems/parallel/Weatherson.md#newevidence) | [`newEvidence`](systems/arguments/Weatherson.lean#L226) |
+| 逐项对读 | 《认识论宽容论与对称博弈》§2，转向概率 | [一次相遇时双方预测的转向概率](systems/parallel/Weatherson.md#oneshot) | [`oneShot`](systems/arguments/Weatherson.lean#L743) |
+| 逐项对读 | 《规范外在论》§1.8，释伊丽莎白 1645 年 8 月 16 日信 | [逐件判断应做的善事](systems/parallel/Weatherson.md#particular) | [`particular`](systems/arguments/Weatherson.lean#L197) |
+| 逐项对读 | 《服从与无限框架》§3，Bentham 的有限前段 | [按首次反面的上界合计概率和收益](systems/parallel/Weatherson.md#prefixsum) | [`prefixSum`](systems/arguments/Weatherson.lean#L885) |
+| 逐项对读 | 《智力技能与赖尔式倒退》§1，意愿的形成 | [先行意愿的逐次回溯](systems/parallel/Weatherson.md#regress) | [`regress`](systems/arguments/Weatherson.lean#L692) |
+| 逐项对读 | 《答评论者》§1.1，手电、档案与同事 | [核查与查明的三种情形](systems/parallel/Weatherson.md#roles) | [`roles`](systems/arguments/Weatherson.lean#L388) |
+| 逐项对读 | 《知识与人的关切》§8.2 页 201–202，B 与 C 的概率 | [全反与首掷以后全反的概率](systems/parallel/Weatherson.md#runs) | [`runs`](systems/arguments/Weatherson.lean#L318) |
+| 逐项对读 | 《猜中较不可能的答案》§1 表 3，六种次序 | [全猜中、成对次序与各队名次](systems/parallel/Weatherson.md#score) | [`score`](systems/arguments/Weatherson.lean#L458) |
+| 逐项对读 | 《记忆、信念与时间》§7，金姆先后形成的两个判断 | [星期三仍在的原根据](systems/parallel/Weatherson.md#screening) | [`screening`](systems/arguments/Weatherson.lean#L677) |
+| 逐项对读 | 《为欲望即信念说回应反驳》§4 表 2，第二次选择 | [固定列比较行动和按消息更新概率](systems/parallel/Weatherson.md#secondgame) | [`secondGame`](systems/arguments/Weatherson.lean#L723) |
+| 逐项对读 | 《答评论者》§1.1 的 KS、KP 和 §2.2 的复核 | [探究的起点和查明的目标](systems/parallel/Weatherson.md#separate) | [`separate`](systems/arguments/Weatherson.lean#L407) |
+| 逐项对读 | 《不对称磁铁问题》§3 三块磁铁，对读 §6 | [三块磁铁的场与尖端](systems/parallel/Weatherson.md#threemagnets) | [`threeMagnets`](systems/arguments/Weatherson.lean#L630) |
+| 逐项对读 | 《登普斯特–谢弗函数的新用途》§4，可能的完全准确预测的加权平均 | [按两句话合计三个点的损失](systems/parallel/Weatherson.md#threescores) | [`threeScores`](systems/arguments/Weatherson.lean#L561) |
+| 逐项对读 | 《服从与无限框架》§2，页 8–9，传递性与三点例 | [三点实验中证据集的包含方向](systems/parallel/Weatherson.md#threestates) | [`threeStates`](systems/arguments/Weatherson.lean#L794) |
+| 逐项对读 | 《自然性在刘易斯意义理论中的作用》§§6–7，听者的行动 | [证言怎样说明听者的行动](systems/parallel/Weatherson.md#toothin) | [`tooThin`](systems/arguments/Weatherson.lean#L644) |
+| 逐项对读 | 《登普斯特–谢弗函数的新用途》§2，三分之一和二分之一 | [三分之一与二分之一在三点的得失](systems/parallel/Weatherson.md#twoscores) | [`twoScores`](systems/arguments/Weatherson.lean#L548) |
+| 逐项对读 | 《记忆、信念与时间》§4，萨蒂和乔的证据 | [萨蒂和乔对山路的确信](systems/parallel/Weatherson.md#twotravellers) | [`twoTravellers`](systems/arguments/Weatherson.lean#L665) |
+| 逐项对读 | 《答评论者》2026 年稿 §2.1，星号式 | [两个方案的期望效用之差](systems/parallel/Weatherson.md#units) | [`units`](systems/arguments/Weatherson.lean#L364) |
+| 逐项对读 | 《哲学期刊史》§1.8 表 1.4–1.6，rational 一行 | [《序言悖论》中 rational 的预测词频](systems/parallel/Weatherson.md#vocabulary) | [`vocabulary`](systems/arguments/Weatherson.lean#L308) |
+| 逐项对读 | 《服从与无限框架》§3，Bentham 中永不出反面的情形 | [达到三分之二的只有永不出反面这一点](systems/parallel/Weatherson.md#zeroevent) | [`zeroEvent`](systems/arguments/Weatherson.lean#L933) |
 | 逐项对读 | 〈伦理学讲演〉英文本，往格兰切斯特的路，电子本 PDF 第 8 页 | [去格兰切斯特的路与赶到那里的用时](systems/parallel/Wittgenstein.md#routes) | [`routes`](systems/arguments/Wittgenstein.lean#L35) |
 | LYU-001 | 《論語》〈學而第一〉一之一 | [所学的事与「時習之」](../catalog/texts/Analects.md#lyu-001) | [`whatWasLearnedAndPractised`](chapters/Analects.lean#L6) |
 | LYU-002 | 《論語》〈學而第一〉一之二 | [有子说孝弟而好犯上者鲜](../catalog/texts/Analects.md#lyu-002) | [`fewWhoFavourDisorder`](chapters/Analects.lean#L15) |
@@ -392,9 +556,9 @@
 | 校记 | 《神义论》第一部 §§8–10、《单子论》§§53–55 | [从上帝已选取这个世界判断](notes/companion/Leibniz.md#s5) | [`fromTheChoice`](notes/checks/Leibniz.lean#L57) |
 | 校记 | 《伦理学》IVp72 附释 | [从临危失信说到合力立约的条件](notes/companion/Spinoza.md#s2) | [`counselAndPact`](notes/checks/Spinoza.lean#L35) |
 | 校记 | 《神学政治论》第十六章 | [许诺后才察觉的损害](notes/companion/Spinoza.md#s3) | [`promiseWithoutFraud`](notes/checks/Spinoza.lean#L49) |
-| 校记 | 《道德相对主义的基础》III.2，第 49 页，IV，第 69 页 | [行动者预期的读法和目光的朝向](notes/companion/Inquiry.md#s2) | [`direction`](notes/checks/Inquiry.lean#L42) |
-| 校记 | 《道德相对主义的基础》IV，第 69 页 | [第一次注意到对方](notes/companion/Inquiry.md#s3) | [`firstNotice`](notes/checks/Inquiry.lean#L56) |
-| 校记 | 《道德相对主义的基础》IV，第 69 页 | [应邀看去](notes/companion/Inquiry.md#s4) | [`invited`](notes/checks/Inquiry.lean#L67) |
+| 校记 | 《道德相对主义的基础》III.2，第 49 页，IV，第 69 页 | [行动者预期的读法和目光的朝向](notes/companion/Inquiry.md#s2) | [`direction`](notes/checks/Inquiry.lean#L41) |
+| 校记 | 《道德相对主义的基础》IV，第 69 页 | [第一次注意到对方](notes/companion/Inquiry.md#s3) | [`firstNotice`](notes/checks/Inquiry.lean#L55) |
+| 校记 | 《道德相对主义的基础》IV，第 69 页 | [应邀看去](notes/companion/Inquiry.md#s4) | [`invited`](notes/checks/Inquiry.lean#L66) |
 | 校记 | 王弼本 · 第十一章 · 「三十輻共一轂」至「無之以為用」经注 | [车、器、室各有所用](notes/companion/DaodejingStudy.md#s1) | [`spaceForEach`](notes/checks/DaodejingStudy.lean#L8) |
 | 校记 | 王弼本 · 第十一章 · 「三十輻共一轂」及王注 | [一毂统三十辐](notes/companion/DaodejingStudy.md#s2) | [`commonHub`](notes/checks/DaodejingStudy.lean#L19) |
 | 校记 | 王弼本 · 第一章 · 「此兩者，同出而異名」王注，参「無名」「有名」注 | [始与母同出于玄](notes/companion/DaodejingStudy.md#s3) | [`originAndNames`](notes/checks/DaodejingStudy.lean#L32) |
@@ -446,3 +610,10 @@
 | 校记 | 王守仁〈大学问〉末问「意所在之事謂之物」，参《传习录》下九川问格物 | [随意所在之事而格之](notes/companion/SongMingStudy.md#s16) | [`scopeOfRectification`](notes/checks/SongMingStudy.lean#L201) |
 | 校记 | 《王文成全书》卷一徐爱录「温凊定省」问答，参「意在於事親」 | [诚孝之心与冬温夏凊](notes/companion/SongMingStudy.md#s17) | [`seasonalCare`](notes/checks/SongMingStudy.lean#L211) |
 | 校记 | 王守仁〈大学问〉末问「今焉於其良知所知之善者」至「而可以謂之誠矣」，参〈答欧阳崇一〉「此之謂自慊」 | [由实为实去到物格、知至与意诚](notes/companion/SongMingStudy.md#s19) | [`fromActsToSincerity`](notes/checks/SongMingStudy.lean#L241) |
+| 校记 | 《精神现象学》第 169–172 段 | [生命返回自身所保存的环节](notes/companion/PhG.md#s6) | [`reflectedUnity`](notes/checks/PhG.lean#L94) |
+| 校记 | 《精神现象学》第 182–184 段 | [看见对方也在行动](notes/companion/PhG.md#s7) | [`eachSeesTheOther`](notes/checks/PhG.lean#L114) |
+| 校记 | 《精神现象学》第 182–184 段 | [双方各自在自己身上实行的活动](notes/companion/PhG.md#s8) | [`whatEachDoesOnItself`](notes/checks/PhG.lean#L130) |
+| 校记 | 《精神现象学》第 215–218 段 | [在虔敬中感受到的对象](notes/companion/PhG.md#s11) | [`feelingOnReturn`](notes/checks/PhG.lean#L163) |
+| 校记 | 《精神现象学》第 212、217 段 | [所寻的个别者和眼前的坟墓](notes/companion/PhG.md#s16) | [`individualAndGrave`](notes/checks/PhG.lean#L210) |
+| 校记 | 《精神现象学》第 195–196 段 | [同一件物上的赋形和取消](notes/companion/PhG.md#s18) | [`formAndRemoval`](notes/checks/PhG.lean#L243) |
+| 校记 | 《道德相对主义的基础》III.2，第 37–40 页 | [在别处报告一地的语言和在当地交谈](notes/companion/Inquiry.md#s1) | [`speakingThere`](notes/checks/Inquiry.lean#L17) |

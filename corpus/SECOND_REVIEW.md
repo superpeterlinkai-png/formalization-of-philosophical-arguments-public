@@ -1315,6 +1315,8 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B18　原样　一致**　包含和双向条件式规则均作前提，同一结论在增添一项后失效，否定的是普遍成立的累积传递。
 
+**现行回译**　若原来能推出 A，添 B 后却推不出 A，同时保留包含和条件句的双向规则，累积传递就不能通用于这套推论。
+
 ### Read.Brandom.superposition
 
 [对读与证明](systems/parallel/Brandom.md#superposition)
@@ -1335,7 +1337,13 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B20　原样　一致**　以正反例兼有为前提，Plus 只需一处满足，正负各可成立，同处合取和恒假均不可成立。
 
-**现行回译**　取两个通常的一致世界，正句在一个世界成立，否定句在另一个世界成立。合取句在两处都不成立，叠加以后正句、负句各自成立，合取句和恒假句仍不成立。
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ (p q : World → Prop), (p .first ∧ ¬ q .first) → (¬ p .second ∧ ¬ q .second) → Plus p ∧ Plus (fun w => ¬ p w) ∧ ¬ Plus (fun w => p w ∧ ¬ p w) ∧ Plus (fun w => p w → q w) ∧ ¬ Plus q ∧ (∀ a b : World → Prop, Plus (fun w => a w ∧ (a w → b w)) → Plus b)
+~~~
+
+**现行回译**　第一世界有 p 而没有 q，第二世界既没有 p 也没有 q。叠加中 p 和非 p 各自成立，合取不成立。p → q 也成立，q 却不成立。若 a 与 a → b 的合取成立，b 一定成立。
 
 ### Read.Brandom.twoAssessors
 
@@ -1357,6 +1365,14 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B71　改式　有差异**　等价式右端是第一位 i 的承接，回译却指第二位 j 本人。按式应说“第二位作知识归属恰当第一位承接该内容”。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {P C : Type} (s : Score P C) (a d b : P) (p : C), (s.commit a b p ∧ s.entitled a b p) → (s.commit d b p ∧ s.entitled d b p) → ((TakesToKnow s a b p ↔ TakesToKnow s d b p) ↔ (s.endorse a p ↔ s.endorse d p))
+~~~
+
+**现行回译**　若两位记分人都把对 p 的承诺和相应资格归给报告者，他们在是否称报告者知道 p 上一致，当且仅当他们在自己是否承认 p 上一致。
+
 ### 4057
 
 [对读与证明](notes/entries/14-Velleman.md#4057)
@@ -1371,6 +1387,14 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B25　原样　一致**　joint 要求两个起点、任意有限层均成立，递归中交替换人，右侧保留了双方看画及各自看见对方回看的条件。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(P X : 𝒰) (joint seesOther seesAnotherSee : P → P → X → Prop) . (∀(p q : P) (x : X) . joint(p,q,x) ⟶ seesOther(p,q,x) ∧ seesAnotherSee(p,q,x)) ⟶ (∀(p q : P) (x : X) . joint(p,q,x) ⟶ joint(q,p,x)) ⟶ ∀(p q : P) (x : X) . joint(p,q,x) ⟶ (seesOther(p,q,x) ∧ seesAnotherSee(p,q,x)) ∧ (seesOther(q,p,x) ∧ seesAnotherSee(q,p,x))
+~~~
+
+**现行回译**　设共同观看时，看画者既看见对方也在看这幅画，又看见对方看着自己在看这幅画。若共同观看的关系是相互的，那么换到每一方的位置上，这两层所见都以同一幅画为对象。
+
 ### 3980
 
 [对读与证明](notes/entries/14-Velleman.md#3980)
@@ -1384,6 +1408,14 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 **A54　原样　一致**　同一次尝试外在为打网球，实际力求做好的是逗孩子开心，且否定把网球当作这一目标。
 
 **B83　原样　一致**　同一次尝试外在进行网球活动，力求做好的项目却是逗孩子开心，明确排除以打好网球为目标。
+
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(A : 𝒰) (triesWell triesPoorly doing : A → Prop) (tennis entertain : A) . (∀(a : A) . doing(a) ↔ triesWell(a)) ⟶ (∀(a : A) . triesPoorly(a) ⟶ ¬triesWell(a)) ⟶ triesPoorly(tennis) ⟶ triesWell(entertain) ⟶ doing(entertain) ∧ ¬doing(tennis) ∧ entertain ≠ tennis
+~~~
+
+**现行回译**　若按这次想做好的事来说明所做的活动，想做差一件事又排除了想把同一件事做好，那么故意把球打差而想把孩子逗好的大人，依此是在逗孩子，打网球并非这样认出的活动，两项所指也不同。
 
 ### Read.Velleman.aim
 
@@ -1524,6 +1556,14 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 **A46　改式　有差异**　公式写小于等于，回译说严格小于。等号会使三点并列，按独峰定义应把 ≤ 改成 <。
 
 **B59　原样　一致**　两组权重严格反序，各自独峰在相反端。相加后两端均为 a+b，中点为 2m，严格大于才是独峰。
+
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ (c : Int), (centered c ↔ c = 391) ∧ (∀ (d : Int), (d - 5) * (d - 5) = d * d + 25 - 10 * d ∧ (d + 5) * (d + 5) = d * d + 25 + 10 * d) ∧ (∀ (d : Int), d ≠ 0 → d * d < 4 * (d * d)) ∧ ∀ (n : Nat), 2 ^ n * factorial n ≤ factorial (2 * n)
+~~~
+
+**现行回译**　平方和的中心恰为 391。两项平方分别是 d²＋25 减去和加上 10d。若偏移非零，d² 严格小于 4d²。另有任意 n 的 (2n)! 至少等于 2ⁿ n!。
 
 ### Read.Weatherson.caprice
 

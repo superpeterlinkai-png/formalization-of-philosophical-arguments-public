@@ -1,13 +1,22 @@
 namespace Read.Brandom
 
-/- Rescher and Brandom, 1979. Positive status at a superposition is
-   witnessed in at least one component, evaluated formula by formula. -/
-def Plus {S : Type} (p : S → Prop) := ∃ s, p s
+/- Rescher and Brandom, pp. 10, 18–19. The two worlds in the example
+   on p. 19 agree on ¬q but disagree on p. The connective is evaluated
+   in each component before its result is lifted to the superposition. -/
+inductive World where | first | second
 
-theorem superposition {S : Type} (p : S → Prop) (y : ∃ s, p s) (n : ∃ s, ¬p s) :
-    Plus p ∧ Plus (fun s => ¬p s) ∧ ¬Plus (fun s => p s ∧ ¬p s) ∧
-    ¬ Plus (fun _ : S => False) :=
-  ⟨y,n,fun ⟨_,a,b⟩ => b a,fun ⟨_,f⟩ => f⟩
+def Plus (p : World → Prop) := p .first ∨ p .second
+
+theorem superposition (p q : World → Prop)
+    (first : p .first ∧ ¬ q .first) (second : ¬ p .second ∧ ¬ q .second) :
+    Plus p ∧ Plus (fun w => ¬ p w) ∧ ¬ Plus (fun w => p w ∧ ¬ p w) ∧
+    Plus (fun w => p w → q w) ∧ ¬ Plus q ∧
+    (∀ a b : World → Prop, Plus (fun w => a w ∧ (a w → b w)) → Plus b) := by
+  refine ⟨.inl first.1, .inr second.1, ?_, .inr (fun h => False.elim (second.1 h)),
+    fun h => h.elim first.2 second.2, ?_⟩
+  · rintro (⟨h,n⟩ | ⟨h,n⟩) <;> exact n h
+  · intro a b h
+    exact h.imp (fun x => x.2 x.1) (fun x => x.2 x.1)
 
 /- Making It Explicit ch. 3. These are *attitudes* recorded by a
    scorekeeper, not an inventory of what really is the case. -/
@@ -19,20 +28,26 @@ structure Score (Person Claim : Type) where
 def TakesToKnow {P C : Type} (s : Score P C) (a b : P) (p : C) :=
   s.commit a b p ∧ s.entitled a b p ∧ s.endorse a p
 
+/- Ch. 4, pp. 202–204. If two assessors both attribute the
+   commitment and the entitlement, agreement about knowledge is
+   equivalent to agreement in undertaking the commitment themselves. -/
 theorem twoAssessors {P C : Type} (s : Score P C) (a d b : P) (p : C)
-    (sameC : s.commit a b p ↔ s.commit d b p)
-    (sameE : s.entitled a b p ↔ s.entitled d b p)
-    (first : TakesToKnow s a b p) :
-    (TakesToKnow s d b p ↔ s.endorse d p) ∧
-      (¬s.endorse d p → a ≠ d) := by
-  exact ⟨⟨fun h => h.2.2,fun h => ⟨sameC.mp first.1,sameE.mp first.2.1,h⟩⟩,
-    fun n e => n (e ▸ first.2.2)⟩
+    (first : s.commit a b p ∧ s.entitled a b p)
+    (second : s.commit d b p ∧ s.entitled d b p) :
+    (TakesToKnow s a b p ↔ TakesToKnow s d b p) ↔ (s.endorse a p ↔ s.endorse d p) := by
+  constructor
+  · intro h
+    exact ⟨fun e => (h.mp ⟨first.1,first.2,e⟩).2.2,
+      fun e => (h.mpr ⟨second.1,second.2,e⟩).2.2⟩
+  · intro h
+    exact ⟨fun k => ⟨second.1,second.2,h.mp k.2.2⟩,
+      fun k => ⟨first.1,first.2,h.mpr k.2.2⟩⟩
 
-/- A assesses C's deferral to B on p. One route: the report needs a
-   specified set of supporting commitments, all acceptable for C.
-   In ch. 3, p can be compatible while a support for p is not. -/
+/- Ch. 3, p. 192. The route is assessed from a's perspective.
+   A condition on b's authority can obstruct c's inheritance even
+   when c has no commitment conflicting with the report itself. -/
 def Clears {P C : Type} (s : Score P C) (conflict : C → C → Prop)
-    (a c : P) (q : C) := ∀ u, s.commit a c u → ¬conflict u q
+    (a c : P) (q : C) := ∀ u, s.commit a c u → ¬ conflict u q
 
 def Route {P C : Type} (s : Score P C) (conflict : C → C → Prop)
     (needs : C → Prop) (a b c : P) (p : C) :=
@@ -40,117 +55,122 @@ def Route {P C : Type} (s : Score P C) (conflict : C → C → Prop)
     ∀ q, needs q → Clears s conflict a c q
 
 theorem obstruction {P C : Type} (s : Score P C) (clash : C → C → Prop)
-    (needs : C → Prop) (a b c : P) (p : C)
-    (reporter : s.entitled a b p) (direct : Clears s clash a c p) :
-    ¬ Route s clash needs a b c p ↔
-      ∃ q u, needs q ∧ s.commit a c u ∧ clash u q := by
-  constructor
-  · intro bad
-    apply Classical.byContradiction
-    intro none
-    exact bad ⟨reporter,direct,fun q req u hu x => none ⟨q,u,req,hu,x⟩⟩
-  · rintro ⟨q,u,need,hu,x⟩ route
-    exact route.2.2 q need u hu x
+    (needs : C → Prop) (a b c : P) (p q u : C)
+    (reporter : s.entitled a b p) (direct : Clears s clash a c p)
+    (needed : needs q) (listener : s.commit a c u) (bar : clash u q) :
+    s.entitled a b p ∧ Clears s clash a c p ∧ ¬ Route s clash needs a b c p := by
+  exact ⟨reporter,direct,fun path => path.2.2 q needed u listener bar⟩
 
-inductive Agent where | judge | source | listener
-  deriving DecidableEq
-inductive Topic where | colour | plain | tinted
-  deriving DecidableEq
+theorem window {P C : Type} (s : Score P C) (clash : C → C → Prop)
+    (needs : C → Prop) (judge source listener : P) (colour plain tinted : C)
+    (report : s.entitled judge source colour) (direct : Clears s clash judge listener colour)
+    (condition : needs plain) (conflict : clash tinted plain)
+    (view : s.endorse judge plain) (clear : Clears s clash judge judge plain)
+    (attributed : s.commit judge listener tinted) :
+    s.endorse judge plain ∧ ¬ s.commit judge judge tinted ∧
+    s.entitled judge source colour ∧ Clears s clash judge listener colour ∧
+    ¬ Route s clash needs judge source listener colour :=
+  ⟨view,fun h => clear tinted h conflict,
+    obstruction s clash needs judge source listener colour plain tinted
+      report direct condition attributed conflict⟩
 
-def glass : Score Agent Topic where
-  commit a c p := a = .judge ∧ ((c = .listener ∧ p = .tinted) ∨
-    (c = .source ∧ (p = .plain ∨ p = .colour)))
-  entitled a b p := a = .judge ∧ b = .source ∧ (p = .plain ∨ p = .colour)
-  endorse a q := a = .judge ∧ q = .plain
+/- Ch. 3, pp. 175–177. A finite vindication may change the
+   interlocutor while keeping the content, or change the content
+   while keeping the interlocutor. A justified challenge defeats
+   the default for the same claim by the same interlocutor. -/
+inductive Credit {P C : Type} (initial challenged : P → C → Prop)
+    (defer : P → P → C → Prop) (infer : P → C → C → Prop) : P → C → Nat → Nat → Prop
+  | standing {a p} : initial a p → ¬ challenged a p → Credit initial challenged defer infer a p 0 0
+  | communication {a b p n m} : Credit initial challenged defer infer a p n m →
+      defer b a p → Credit initial challenged defer infer b p (n+1) m
+  | justification {a p q n m} : Credit initial challenged defer infer a p n m →
+      infer a p q → Credit initial challenged defer infer a q n (m+1)
 
-def conflicts (x y : Topic) := (x = .tinted ∧ y = .plain) ∨ (x = .plain ∧ y = .tinted)
+theorem provenance {P C : Type} (initial challenged : P → C → Prop)
+    (defer : P → P → C → Prop) (infer : P → C → C → Prop)
+    (a : P) (p : C) (n m : Nat) (record : Credit initial challenged defer infer a p n m) :
+    ∃ b q, initial b q ∧ ¬ challenged b q ∧ (n = 0 → a = b) ∧ (m = 0 → p = q) := by
+  induction record with
+  | standing i h => exact ⟨_,_,i,h,fun _ => rfl,fun _ => rfl⟩
+  | communication _ _ ih =>
+    obtain ⟨b,q,i,h,_,same⟩ := ih
+    exact ⟨b,q,i,h,fun z => False.elim (Nat.noConfusion z),same⟩
+  | justification _ _ ih =>
+    obtain ⟨b,q,i,h,same,_⟩ := ih
+    exact ⟨b,q,i,h,same,fun z => False.elim (Nat.noConfusion z)⟩
 
-theorem window :
-    glass.entitled .judge .source .colour ∧ glass.endorse .judge .plain ∧
-    Clears glass conflicts .judge .listener .colour ∧
-    ¬ Route glass conflicts (fun q => q = .plain) .judge .source .listener .colour ∧
-    Route glass conflicts (fun _ => False) .judge .source .listener .colour := by
-  have clean : Clears glass conflicts .judge .listener .colour := by
-    intro u _ h
-    rcases h with ⟨_,e⟩ | ⟨_,e⟩ <;> cases e
-  have t : glass.entitled .judge .source .colour := ⟨rfl,rfl,.inr rfl⟩
-  refine ⟨t,⟨rfl,rfl⟩,clean,?_,t,clean,fun _ n => False.elim n⟩
-  exact fun h => h.2.2 .plain rfl .tinted ⟨rfl,.inl ⟨rfl,rfl⟩⟩ (.inl ⟨rfl,rfl⟩)
+/- Ch. 8, pp. 505–507. One elementary substitution in a report.
+   Both licenses are recorded by the ascriber. The first is
+   undertaken, the second attributed to the target. -/
+def About {T : Type} (trust : T → Prop) (license : T → T → Prop) (name : T) :=
+  ∃ t, trust t ∧ license t name
 
-/- ch. 3 pp. 176–177. A single testimonial chain with no other
-   derivations. Length indexes the number of deferrals. -/
-inductive Credit {A : Type} (origin : A → Prop) (relay : A → A → Prop) : A → Nat → Prop
-  | localCredit {a} : origin a → Credit origin relay a 0
-  | passed {a b n} : Credit origin relay a n → relay a b → Credit origin relay b (n+1)
+theorem counsel {T : Type} (trust : T → Prop) (own attributed : T → T → Prop)
+    (witness liar : T) (report : trust witness) (identification : own witness liar) :
+    About trust own liar ∧
+    (attributed witness liar → About trust attributed liar) ∧
+    (¬ About trust attributed liar ↔ ∀ t, trust t → ¬ attributed t liar) := by
+  refine ⟨⟨witness,report,identification⟩,fun h => ⟨witness,report,h⟩,?_⟩
+  exact ⟨fun no t h e => no ⟨t,h,e⟩,fun block ⟨t,h,e⟩ => block t h e⟩
 
-theorem provenance {P : Type} {origin : P → Prop} {link : P → P → Prop} {p : P} {n : Nat}
-    (h : Credit origin link p n) : ∃ source, origin source := by
-  induction h with
-  | localCredit e => exact ⟨_,e⟩
-  | passed _ _ ih => exact ih
-
-/- ch. 8. In this thin regimentation, the prosecutor is responsible
-   for the description. Nothing attributes that description to counsel. -/
-def About {X : Type} (named trustworthy : X → Prop) := ∃ x, named x ∧ trustworthy x
-
-theorem counsel {X : Type} (liar defenceLabel reportedTrust : X → Prop)
-    (sameMan : ∃ x, liar x ∧ reportedTrust x)
-    (notBoth : ∀ x, defenceLabel x → ¬reportedTrust x) :
-    About liar reportedTrust ∧ ¬ About defenceLabel reportedTrust ∧
-    ∃ x, liar x ∧ ¬ defenceLabel x := by
-  obtain ⟨w,a,b⟩ := sameMan
-  exact ⟨⟨w,a,b⟩,fun ⟨x,l,t⟩ => notBoth x l t,w,a,fun z => notBoth w z b⟩
-
-/- Between Saying and Doing. A rule held in reserve and an occasion
-   on which an observer acknowledges a reported reading. -/
-def Activated (standing : Nat → Prop) (reading : Nat → Nat) (t : Nat) :=
-  standing (reading t)
-
-theorem lecture (reading : Nat → Nat) :
-    (∀ t, Activated (fun n => n = 305) reading t ↔ t = 305) ↔
-    (reading 305 = 305 ∧ ∀ t, reading t = 305 → t = 305) := by
-  constructor
-  · intro h
-    exact ⟨(h 305).mpr rfl,fun t => (h t).mp⟩
-  · rintro ⟨ok,unique⟩ t
-    exact ⟨unique t,fun e => e.symm ▸ ok⟩
+/- Lecture 2, appendix, pp. 61–63. A context records the speaker,
+   time, and place. The referents of the immediate observational
+   and practical indexicals are the corresponding context indices. -/
+theorem lecture {Context : Type} (observed intended : Context → Context)
+    (sameObservation : ∀ c, observed c = c) (sameAction : ∀ c, intended c = c)
+    (plan notice intend act : Context → Prop)
+    (mature : ∀ c, plan c → notice c → intend c)
+    (here : Context) (prior : plan here) :
+    observed here = intended here ∧
+    (notice (observed here) → intend (intended here)) ∧
+    ((intend here → act here) → ¬ act here → ¬ notice (observed here)) ∧
+    (notice (observed here) → ¬ act here →
+      intend (intended here) ∧ ¬ (intend here → act here)) := by
+  rw [sameObservation here,sameAction here]
+  have now := mature here prior
+  exact ⟨rfl,now, fun go miss seen => miss (go (now seen)),
+    fun seen miss => ⟨now seen, fun go => miss (go (now seen))⟩⟩
 
 /- 2026, p. 27. A functional sample can come from the language of
    the describing speaker, outside the domain under discussion. -/
 theorem german {Token Role : Type} (job : Token → Role)
     (inside english : Token → Prop) (sample word : Token)
-    (isEnglish : english sample) (none : ∀ t, inside t → ¬english t)
+    (isEnglish : english sample) (none : ∀ t, inside t → ¬ english t)
     (occurs : inside word) (plays : job word = job sample) :
     ¬ inside sample ∧ (∃ x, inside x ∧ job x = job sample) ∧
-    ¬ (∃ x, inside x ∧ english x) :=
-  ⟨fun h => none sample h isEnglish,⟨word,occurs,plays⟩,fun ⟨x,h,e⟩ => none x h e⟩
+    (∀ x, inside x → (job x = job sample ↔ job x = job word)) := by
+  refine ⟨fun here => none sample here isEnglish,⟨word,occurs,plays⟩,?_⟩
+  intro x _
+  rw [plays]
 
 /- Reasons for Logic, ch. 1: direction of entitlement-preclusion
    versus incompatibility of joint entitlements. -/
 def Bars {S : Type} (holds qualified : S → Prop) := ∀ s, holds s → ¬ qualified s
 
-theorem asymmetry :
-    ∃ a b ea eb : Bool → Prop,
-      (∀ s, ea s → a s) ∧ (∀ s, eb s → b s) ∧
-      (∃ s, ea s) ∧ (∃ s, eb s) ∧
-      Bars a eb ∧ (∀ s, ¬ (ea s ∧ eb s)) ∧ ¬ Bars b ea := by
-  refine ⟨fun s => s = true,fun _ => True,fun s => s = true,fun s => s = false,
-    fun _ h => h,fun _ _ => trivial,⟨true,rfl⟩,⟨false,rfl⟩,?_,?_,?_⟩
-  · exact fun _ h e => Bool.false_ne_true (e.symm.trans h)
-  · exact fun _ h => Bool.false_ne_true (h.2.symm.trans h.1)
-  · exact fun h => h true trivial rfl
+theorem asymmetry {S : Type} (a b ea eb : S → Prop) (forward : Bars a eb) :
+    ((∀ s, ea s → a s) → ∀ s, ¬ (ea s ∧ eb s)) ∧
+    ((∀ s, ¬ (ea s ∧ eb s)) → (Bars b ea ↔ ∀ s, b s → ¬ eb s → ¬ ea s)) := by
+  refine ⟨fun undertakes s h => forward s (undertakes s h.1) h.2,?_⟩
+  intro apart
+  exact ⟨fun rev s hb _ => rev s hb,fun rest s hb ha =>
+    rest s hb (fun e => apart s ⟨ha,e⟩) ha⟩
 
 def Blocks {A : Type} (conflict : A → A → Prop) (prior : A → Prop) (newClaim : A) :=
   ∃ x, prior x ∧ conflict x newClaim
 
-theorem reassertion {A : Type} (conflict : A → A → Prop) :
-    (∀ x y, conflict x y → Blocks conflict (fun z => z = y) x) ↔
-    ∀ x y, conflict x y → conflict y x := by
-  constructor
-  · intro h x y e
-    obtain ⟨_,rfl,p⟩ := h x y e
-    exact p
-  · exact fun h x y e => ⟨y,rfl,h x y e⟩
+theorem reassertion {A : Type} (conflict : A → A → Prop)
+    (x y : A) (bar : conflict x y) :
+    Blocks conflict (fun z => z = x) y ∧
+    (Blocks conflict (fun z => z = y) x ↔ conflict y x) ∧
+    ((∀ u v, Blocks conflict (fun z => z = u) v → Blocks conflict (fun z => z = v) u) ↔
+     ∀ u v, conflict u v → conflict v u) := by
+  have one (u v : A) : Blocks conflict (fun z => z = u) v ↔ conflict u v := by
+    refine ⟨?_,fun h => ⟨u,rfl,h⟩⟩
+    rintro ⟨_,rfl,h⟩
+    exact h
+  refine ⟨(one x y).mpr bar,one y x,?_⟩
+  exact ⟨fun reply u v h => (one v u).mp (reply u v ((one u v).mpr h)),
+    fun symm u v h => (one v u).mpr (symm u v ((one u v).mp h))⟩
 
 /- Reasons for Logic, ch. 2 p. 79. Γ,A ⊩ B coded by a predicate
    updated with one disjunct. CT is the single-cut instance. -/
@@ -181,62 +201,125 @@ def Join {F : Type} (p q : F → Prop) := fun x => p x ∨ q x
 def Robust {F : Type} (ok : (F → Prop) → (F → Prop) → Prop)
     (p c u v : F → Prop) := ok (Join p u) (Join c v)
 
-theorem transport {F : Type} (ok : (F → Prop) → (F → Prop) → Prop)
-    (p c q d : F → Prop)
-    (same : ∀ x y, Robust ok p c x y ↔ Robust ok q d x y) (a b x y : F → Prop) :
-    Robust ok (Join p a) (Join c b) x y ↔ Robust ok (Join q a) (Join d b) x y := by
+/- Definition 63 takes the intersection over a family of candidates.
+   Here we append a fixed pair of contexts to each of its members. -/
+def Range {F : Type} (ok : (F → Prop) → (F → Prop) → Prop)
+    (family : (F → Prop) → (F → Prop) → Prop) (x y : F → Prop) :=
+  ∀ p c, family p c → Robust ok p c x y
+
+def Extend {F : Type} (family : (F → Prop) → (F → Prop) → Prop)
+    (a b p c : F → Prop) := ∃ u v, family u v ∧ p = Join u a ∧ c = Join v b
+
+theorem transport {F : Type} (ok h k : (F → Prop) → (F → Prop) → Prop)
+    (same : ∀ x y, Range ok h x y ↔ Range ok k x y) (a b x y : F → Prop) :
+    Range ok (Extend h a b) x y ↔ Range ok (Extend k a b) x y := by
   have assoc (l m n : F → Prop) : Join (Join l m) n = Join l (Join m n) :=
     funext fun _ => propext or_assoc
-  unfold Robust
-  rw [assoc,assoc,assoc,assoc]
-  exact same (Join a x) (Join b y)
+  have regroup (family : (F → Prop) → (F → Prop) → Prop) :
+      Range ok (Extend family a b) x y ↔ Range ok family (Join a x) (Join b y) := by
+    constructor
+    · intro holds u v mem
+      have r := holds (Join u a) (Join v b) ⟨u,v,mem,rfl,rfl⟩
+      unfold Robust at r
+      rw [assoc,assoc] at r
+      exact r
+    · rintro holds p c ⟨u,v,mem,rfl,rfl⟩
+      unfold Robust
+      rw [assoc,assoc]
+      exact holds u v mem
+  exact (regroup h).trans ((same _ _).trans (regroup k).symm)
 
-/- Test a change of conversational rule: reinspect ALL pairs of
-   commitments after each move, not just objections to the latest move. -/
+/- Ch. 1, p. 52. Reassess the entire set of commitments. -/
 def Objection {X : Type} (bar : X → X → Prop) (g : X → Prop) :=
-  ∃ x y, g x ∧ g y ∧ bar x y
+  ∃ y, g y ∧ Blocks bar g y
 
-theorem reconsider {X : Type} (bar : X → X → Prop) (x y : X) (h : bar x y) :
-    Objection bar (fun a => a = x ∨ a = y) ∧
-    Objection bar (fun a => a = y ∨ a = x) :=
-  ⟨⟨x,y,Or.inl rfl,Or.inr rfl,h⟩,⟨x,y,Or.inr rfl,Or.inl rfl,h⟩⟩
+theorem reconsider {X : Type} (bar : X → X → Prop) (g d : X → Prop)
+    (same : ∀ a, g a ↔ d a) :
+    (∀ a, Blocks bar g a ↔ Blocks bar d a) ∧ (Objection bar g ↔ Objection bar d) ∧
+    (∀ x y, g x → g y → bar x y → Objection bar g ∧ Objection bar d ∧
+      (¬ bar y x → ¬ Blocks bar (fun z => z = y) x)) := by
+  have point (a : X) : Blocks bar g a ↔ Blocks bar d a := by
+    constructor
+    · rintro ⟨x,h,b⟩
+      exact ⟨x,(same x).mp h,b⟩
+    · rintro ⟨x,h,b⟩
+      exact ⟨x,(same x).mpr h,b⟩
+  have all : Objection bar g ↔ Objection bar d := by
+    constructor
+    · rintro ⟨x,h,b⟩
+      exact ⟨x,(same x).mp h,(point x).mp b⟩
+    · rintro ⟨x,h,b⟩
+      exact ⟨x,(same x).mpr h,(point x).mpr b⟩
+  refine ⟨point,all,?_⟩
+  intro x y hx hy blocked
+  have initial : Objection bar g := ⟨y,hy,x,hx,blocked⟩
+  exact ⟨initial,all.mp initial,fun no h => no ((reassertion bar x y blocked).2.1.mp h)⟩
 
-/- Hlobil, ch. 4 Prop. 53. possible(fuse s t) → possible s
-   in the relevant direction. A fully quantified test suite contains
-   the singleton selecting each old fused state. -/
-theorem downward {S : Type} (possible : S → Prop) (fuse : S → S → S) :
+/- Hlobil, ch. 4, pp. 176–179, 201. A presentation is a pair of
+   premise and conclusion sets. The forward direction only requires
+   that each resulting state has an old state as a part. The converse
+   uses Assumption 39 to name states by individual sentences. -/
+def TMValid {S C : Type} (possible : S → Prop) (states : C → S → Prop) (c : C) :=
+  ∀ s, states c s → ¬ possible s
+
+theorem downward {S C : Type} (possible : S → Prop) (fuse : S → S → S)
+    (states : C → S → Prop) (append : C → C → C)
+    (part : ∀ c d v, states (append c d) v → ∃ s t, states c s ∧ v = fuse s t)
+    (express : ∀ s t, ∃ c d, (∀ v, states c v ↔ v = s) ∧
+      (∀ v, states d v ↔ v = t) ∧ states (append c d) (fuse s t)) :
     (∀ s t, possible (fuse s t) → possible s) ↔
-      ∀ group : S → Prop, (∀ s, group s → ¬possible s) →
-        ∀ s t, group s → ¬possible (fuse s t) := by
+    (∀ c d, TMValid possible states c → TMValid possible states (append c d)) := by
   constructor
-  · exact fun sub _ bad s t m allowed => bad s m (sub s t allowed)
-  · intro rule s t st
+  · intro parts c d valid v hv
+    obtain ⟨s,t,hs,rfl⟩ := part c d v hv
+    exact fun ok => valid s hs (parts s t ok)
+  · intro weaken s t ok
+    obtain ⟨c,d,hc,_,both⟩ := express s t
     apply Classical.byContradiction
-    intro n
-    exact rule (fun x => x = s) (by rintro _ rfl; exact n) s t rfl st
+    intro impossible
+    have valid : TMValid possible states c := fun v h => (hc v).mp h ▸ impossible
+    exact weaken c d valid _ both ok
 
-/- Substitution in ordinary extensional sentential frames. -/
-theorem walking {A : Type} (franklin inventor : A) (idProof : franklin = inventor)
-    (walk move : A → Prop) (step : ∀ x, walk x → move x)
-    (fails : ∃ x, move x ∧ ¬ walk x) :
-    (∀ f : A → Prop, f franklin ↔ f inventor) ∧
-    (∀ x, walk x → move x) ∧ ¬ (∀ x, move x → walk x) := by
-  obtain ⟨x,m,n⟩ := fails
-  exact ⟨by rw [idProof]; exact fun _ => Iff.rfl,step,fun h => n (h x m)⟩
+/- Making It Explicit, pp. 371–372. Terms are compared through the
+   authorized two-way inferences, not by postulating identity. -/
+def Interchange {T F : Type} (allowed : F → T → Prop) (a b : T) :=
+  ∀ f, allowed f a ↔ allowed f b
 
-/- A precedent test is answerable to earlier decisions on the part
-   of the record it recognizes as authoritative. -/
-def Answerable {X : Type} (prior verdict newRule : X → Prop) :=
-  ∀ x, prior x → (newRule x ↔ verdict x)
+theorem walking {T F : Type} (allowed : F → T → Prop)
+    (postmaster franklin inventor : T) (walk move : F)
+    (first : Interchange allowed postmaster franklin)
+    (second : Interchange allowed franklin inventor)
+    (step : ∀ t, allowed walk t → allowed move t)
+    (proper : ∃ t, allowed move t ∧ ¬ allowed walk t) :
+    Interchange allowed postmaster inventor ∧
+    (allowed walk inventor → allowed move postmaster) ∧
+    ¬ (∀ t, allowed move t → allowed walk t) := by
+  have same : Interchange allowed postmaster inventor :=
+    fun f => (first f).trans (second f)
+  obtain ⟨t,go,notWalk⟩ := proper
+  exact ⟨same,fun h => step _ ((same walk).mpr h),fun back => notWalk (back t go)⟩
 
-theorem precedent {X : Type} (prior verdict : X → Prop) (fresh : X) (openCase : ¬prior fresh) :
-    ∃ yes no : X → Prop, Answerable prior verdict yes ∧
-      Answerable prior verdict no ∧ yes fresh ∧ ¬ no fresh := by
-  refine ⟨fun x => verdict x ∨ x = fresh,fun x => verdict x ∧ prior x,
-    ?_,?_,Or.inr rfl,fun h => openCase h.2⟩
-  · intro x h
-    exact ⟨fun p => p.elim id (fun e => False.elim (openCase (e ▸ h))), Or.inl⟩
-  · exact fun _ h => ⟨And.left, fun v => ⟨v,h⟩⟩
+/- A Hegelian Model of Legal Concept Determination, pp. 32–36.
+   The judge selects precedents. One rationale must fit each
+   selected case and the decision now being rendered. -/
+def Account {Case Reason : Type} (fits : Reason → Case → Prop)
+    (cited : Case → Prop) (r : Reason) :=
+  ∀ c, cited c → fits r c
+
+theorem precedent {Case Reason : Type} (fits : Reason → Case → Prop)
+    (cited : Case → Prop) (present : Case) (later : Case → Prop)
+    (recognize : later present) :
+    (∀ r, Account fits (Add cited present) r ↔ Account fits cited r ∧ fits r present) ∧
+    (∀ r, Account fits later r → fits r present ∧
+      Account fits (fun c => cited c ∧ later c) r) := by
+  constructor
+  · intro r
+    constructor
+    · exact fun h => ⟨fun c chosen => h c (.inl chosen),h present (.inr rfl)⟩
+    · rintro ⟨prior,now⟩ c (past|rfl)
+      · exact prior c past
+      · exact now
+  · exact fun r h => ⟨h present recognize,fun c chosen => h c chosen.2⟩
 
 /- Between Saying and Doing, Lecture 5, Appendix 1.
    Predicates on sentences represent sets. Use arbitrary test batches;
@@ -282,41 +365,61 @@ theorem mixing {F : Type} (bad : Batch F → Prop) (up : Persists bad)
   · exact .inr (.inr hu)
   · exact .inr (.inl hx)
 
-/- p.141 quantifies over finite pairs. On ℕ, finite subsets are
-   bounded. This atomic test makes the finite restriction substantive
-   (sets containing 0 are already bad), without any logical operators. -/
-def BoundedBatch (x : Batch Nat) := ∃ n, ∀ k, x k → k ≤ n
-def FiniteUp (bad : Batch Nat → Prop) :=
-  ∀ x y, BoundedBatch x → BoundedBatch y → Sub x y → bad x → bad y
-def Unusual (x : Batch Nat) := x 0 ∨ (¬ x 1 ∧ ∀ n, x (n+2))
+/- p. 141. The printed axiom applies only to pairs of finite sets.
+   Finite batches are generated by the empty set, singleton and union. -/
+inductive FiniteBatch {F : Type} : Batch F → Prop
+  | empty : FiniteBatch NoItems
+  | one (p : F) : FiniteBatch (One p)
+  | join {x y : Batch F} : FiniteBatch x → FiniteBatch y → FiniteBatch (Join x y)
 
-theorem finiteCaveat :
-    FiniteUp Unusual ∧ Unusual (One 0) ∧
-    Consequence Unusual (One 2) (One 2) ∧
-    ¬Consequence Unusual (Add (One 2) 1) (One 2) := by
-  refine ⟨?_,.inl rfl,fun z h => h 2 rfl,?_⟩
-  · rintro x y ⟨n,b⟩ _ s (z|beyond)
-    · exact Or.inl (s 0 z)
-    · have contra := b (n+2) (beyond.2 n)
-      omega
-  · intro h
-    let z := fun n : Nat => 2 < n
-    have atTwo : Unusual (Add z 2) := by
-      right
-      refine ⟨by simp only [Add,z]; omega,fun n => by simp only [Add,z]; omega⟩
-    have wrong := h z (by rintro a (rfl : a = 2); exact atTwo)
-    cases wrong with
-    | inl hz => exact (show ¬ (2 < (0:Nat) ∨ 0 = (2:Nat) ∨ 0 = (1:Nat)) by decide) hz
-    | inr other => exact other.1 (Or.inr (Or.inr rfl))
+def FiniteUp {F : Type} (bad : Batch F → Prop) :=
+  ∀ x y, FiniteBatch x → FiniteBatch y → Sub x y → bad x → bad y
 
-/- A possible extra convention for moving from finite to arbitrary
-   sets. It is imposed on neither all reason relations nor all texts. -/
-theorem witnessExtension {F : Type} (small : Batch F → Prop) (bad : Batch F → Prop)
-    (locality : ∀ x, bad x ↔ ∃ y, small y ∧ Sub y x ∧ bad y) :
-    Persists bad := by
-  intro x z xz bx
-  obtain ⟨y,fin,yx,by'⟩ := (locality x).mp bx
-  exact (locality z).mpr ⟨y,fin,fun a e => xz a (yx a e),by'⟩
+theorem finiteCaveat {F : Type} (bad : Batch F → Prop) (up : FiniteUp bad) (p q : F) :
+    Consequence bad (One p) (One p) ∧
+    (¬ Consequence bad (Add (One p) q) (One p) ↔
+      ∃ z, ¬ FiniteBatch z ∧ bad (Add z p) ∧ ¬ bad (Join z (Add (One p) q))) := by
+  have extend (z : Batch F) (fin : FiniteBatch z) :
+      bad (Add z p) → bad (Join z (Add (One p) q)) :=
+    up _ _ (.join fin (.one p)) (.join fin (.join (.one p) (.one q)))
+      (fun _ => Or.imp_right Or.inl)
+  refine ⟨fun z h => h p rfl,?_⟩
+  constructor
+  · intro failed
+    apply Classical.byContradiction
+    intro none
+    apply failed
+    intro z test
+    have conflict := test p rfl
+    apply Classical.byContradiction
+    intro ok
+    exact none ⟨z,fun fin => ok (extend z fin conflict),conflict,ok⟩
+  · rintro ⟨z,_,conflict,ok⟩ good
+    apply ok
+    apply good z
+    rintro a (rfl : a = p)
+    exact conflict
+
+/- A reading added for comparison: extend a finite incoherence
+   relation by finite witnesses, preserving the finite judgements. -/
+def ByWitness {F : Type} (bad : Batch F → Prop) (x : Batch F) :=
+  ∃ y, FiniteBatch y ∧ Sub y x ∧ bad y
+
+theorem witnessExtension {F : Type} (bad : Batch F → Prop) (up : FiniteUp bad) :
+    (∀ x, FiniteBatch x → (ByWitness bad x ↔ bad x)) ∧
+    Persists (ByWitness bad) ∧
+    (∀ other, Persists other → (∀ x, FiniteBatch x → bad x → other x) →
+      ∀ x, ByWitness bad x → other x) := by
+  refine ⟨?_,?_,?_⟩
+  · intro x fin
+    constructor
+    · rintro ⟨y,fy,sub,by'⟩
+      exact up y x fy fin sub by'
+    · exact fun bx => ⟨x,fin,fun _ h => h,bx⟩
+  · rintro x z xz ⟨y,fin,yx,by'⟩
+    exact ⟨y,fin,fun a e => xz a (yx a e),by'⟩
+  · rintro other grows agree x ⟨y,fy,sub,by'⟩
+    exact grows y x sub (agree y fy by')
 
 def Forces {F : Type} (bad : Batch F → Prop) (x : Batch F) (a : F) :=
   ∀ z, bad (Add z a) → bad (Join z x)
@@ -412,61 +515,42 @@ theorem roles {F : Type} (r : Seq F) (refl : ∀ p, Internal r p p)
       have t := cut g d NoItems (Add NoItems b) a s h
       rwa [r0 g,right b d] at t
 
-/- A two-object model. One donkey and one other mammal. -/
-def Animals : Seq (Bool → Prop) := fun g d =>
-    ∀ x, (∀ p, g p → p x) → ∃ p, d p ∧ p x
+/- Pedro might be a capybara: the first chapter supplies a ground
+   for mammal without licensing donkey. Compare lecture 3, note 50. -/
+theorem pedro {F : Type} (r : Seq F) (refl : ∀ p, Internal r p p)
+    (cut : MixCut r) (donkey mammal capybara : F)
+    (forward : Internal r donkey mammal)
+    (other : Internal r capybara mammal) (notDonkey : ¬ Internal r capybara donkey) :
+    PreRole r donkey mammal ∧ EndRole r donkey mammal ∧
+    ¬ PreRole r mammal donkey ∧ ¬ EndRole r mammal donkey := by
+  obtain ⟨pre,post⟩ := roles r refl cut donkey mammal
+  have blocked : ¬ EndRole r mammal donkey :=
+    fun h => notDonkey (h (Add NoItems capybara) NoItems other)
+  have reverse := roles r refl cut mammal donkey
+  exact ⟨pre.mpr forward,post.mpr forward,
+    fun h => blocked (reverse.2.mpr (reverse.1.mp h)),blocked⟩
 
-theorem pedro :
-    let donkey := fun x : Bool => x = true
-    let mammal := fun _ : Bool => True
-    PreRole Animals donkey mammal ∧ EndRole Animals donkey mammal ∧
-    ¬PreRole Animals mammal donkey ∧ ¬EndRole Animals mammal donkey := by
-  intro donkey mammal
-  have self : Internal Animals donkey donkey := fun x h =>
-    ⟨donkey,Or.inr rfl,h donkey (.inr rfl)⟩
-  have all : Internal Animals mammal mammal :=
-    fun _ _ => ⟨mammal,Or.inr rfl,trivial⟩
-  have fails : ¬ Internal Animals mammal donkey := by
-    intro h
-    have ok : ∀ p, Add NoItems mammal p → p false := by
-      rintro p (e|rfl)
-      · contradiction
-      · trivial
-    obtain ⟨p,hp,x⟩ := h false ok
-    cases hp with
-    | inl e => contradiction
-    | inr e => subst p; contradiction
-  refine ⟨?_,?_,fun h => fails (h NoItems (Add NoItems donkey) self),
-    fun h => fails (h (Add NoItems mammal) NoItems all)⟩
-  · intro g d h x holds
-    apply h x
-    rintro p (hp|rfl)
-    · exact holds p (.inl hp)
-    · trivial
-  · intro g d h x holds
-    obtain ⟨p,hp,px⟩ := h x holds
-    cases hp with
-    | inl hd => exact ⟨p,.inl hd,px⟩
-    | inr _ => exact ⟨mammal,.inr rfl,trivial⟩
-
-/- Strict/tolerant truth on strong Kleene values. The tests here
-   concern truth values at ONE valuation, not the conic model theorem. -/
+/- Strong Kleene values. The sequent test is local to a valuation
+   on the given language. No closure of the language under arbitrary
+   truth-value assignments is needed for the two role equivalences. -/
 inductive Val where
   | low | mid | high
   deriving DecidableEq
 def Strict (a : Val) := a = .high
 def Tolerant (a : Val) := a ≠ .low
 
-def ST : Seq Val := fun g d => (∀ p, g p → Strict p) → ∃ q, d q ∧ Tolerant q
-theorem three {a b : Val} :
-    (Internal ST a b ↔ (Strict a → Tolerant b)) ∧
-    (PreRole ST a b ↔ (Strict a → Strict b)) ∧
-    (EndRole ST a b ↔ (Tolerant a → Tolerant b)) := by
-  have solo (p : Val) (s : Strict p) : ∀ q, Add NoItems p q → Strict q := by
+def ST {F : Type} (v : F → Val) : Seq F :=
+  fun g d => (∀ p, g p → Strict (v p)) → ∃ q, d q ∧ Tolerant (v q)
+
+theorem three {F : Type} (v : F → Val) (a b : F) :
+    (Internal (ST v) a b ↔ (Strict (v a) → Tolerant (v b))) ∧
+    (PreRole (ST v) a b ↔ (Strict (v a) → Strict (v b))) ∧
+    (EndRole (ST v) a b ↔ (Tolerant (v a) → Tolerant (v b))) := by
+  have solo (p : F) (s : Strict (v p)) : ∀ q, Add NoItems p q → Strict (v q) := by
     rintro _ (h|rfl)
     · contradiction
     · exact s
-  have out (p : Val) (h : ∃ q, Add NoItems p q ∧ Tolerant q) : Tolerant p := by
+  have out (p : F) (h : ∃ q, Add NoItems p q ∧ Tolerant (v q)) : Tolerant (v p) := by
     obtain ⟨q,hq,t⟩ := h
     cases hq with
     | inl z => contradiction
@@ -474,18 +558,18 @@ theorem three {a b : Val} :
   refine ⟨⟨fun i s => out b (i (solo a s)),fun h s =>
     ⟨b,.inr rfl,h (s a (.inr rfl))⟩⟩,⟨?_,?_⟩,⟨?_,?_⟩⟩
   · intro r sa
-    apply Classical.byContradiction
-    intro n
-    have bad : ST (Add NoItems b) NoItems := fun h => False.elim (n (h b (.inr rfl)))
+    by_cases yes : v b = .high
+    · exact yes
+    have bad : ST v (Add NoItems b) NoItems := fun h => False.elim (yes (h b (.inr rfl)))
     obtain ⟨_,absurdItem,_⟩ := r NoItems NoItems bad (solo a sa)
-    exact absurdItem
+    exact False.elim absurdItem
   · intro h g d r s
     apply r
     rintro x (hg|rfl)
     · exact s x (.inl hg)
     · exact h (s a (.inr rfl))
   · intro r ta
-    have yes : ST NoItems (Add NoItems a) := fun _ => ⟨a,.inr rfl,ta⟩
+    have yes : ST v NoItems (Add NoItems a) := fun _ => ⟨a,.inr rfl,ta⟩
     exact out b (r NoItems NoItems yes (fun _ n => False.elim n))
   · intro h g d r s
     obtain ⟨x,hx,t⟩ := r s
@@ -493,20 +577,24 @@ theorem three {a b : Val} :
     | inl e => exact ⟨x,.inl e,t⟩
     | inr e => exact ⟨b,.inr rfl,h (e ▸ t)⟩
 
-theorem gap :
-    (∀ a, Internal ST a a) ∧ ¬ MixCut ST ∧
-    Internal ST .high .mid ∧ ¬ PreRole ST .high .mid ∧ EndRole ST .high .mid ∧
-    Internal ST .mid .low ∧ PreRole ST .mid .low ∧ ¬ EndRole ST .mid .low := by
-  have refl (a : Val) : Internal ST a a :=
-    three.1.mpr (by rintro rfl; exact by unfold Tolerant; decide)
-  have h : Internal ST .high .mid := three.1.mpr (fun _ => by unfold Tolerant; decide)
-  have n : ¬PreRole ST .high .mid := fun pre =>
-    Val.noConfusion (three.2.1.mp pre rfl)
-  refine ⟨refl,fun cut => n ((roles ST refl cut .high .mid).1.mpr h),h,n,
-    three.2.2.mpr (fun _ => by unfold Tolerant; decide),?_,?_,?_⟩
-  · exact three.1.mpr (fun k => Val.noConfusion k)
-  · exact three.2.1.mpr (fun k => Val.noConfusion k)
-  · exact fun r => three.2.2.mp r (by unfold Tolerant; decide) rfl
+theorem gap {F : Type} (v : F → Val) (a b c : F)
+    (high : v a = .high) (mid : v b = .mid) (low : v c = .low) :
+    (∀ x, Internal (ST v) x x) ∧ ¬ MixCut (ST v) ∧
+    Internal (ST v) a b ∧ ¬ PreRole (ST v) a b ∧ EndRole (ST v) a b ∧
+    Internal (ST v) b c ∧ PreRole (ST v) b c ∧ ¬ EndRole (ST v) b c ∧
+    ¬ Internal (ST v) a c := by
+  have refl (x : F) : Internal (ST v) x x :=
+    (three v x x).1.mpr (fun s f => Val.noConfusion (s.symm.trans f))
+  have notHigh : ¬ Strict (v b) := fun h => Val.noConfusion (mid.symm.trans h)
+  have notLow : Tolerant (v b) := fun h => Val.noConfusion (mid.symm.trans h)
+  have ab := three v a b
+  have bc := three v b c
+  have h : Internal (ST v) a b := ab.1.mpr (fun _ => notLow)
+  have n : ¬ PreRole (ST v) a b := fun pre => notHigh (ab.2.1.mp pre high)
+  exact ⟨refl,fun cut => n ((roles (ST v) refl cut a b).1.mpr h),h,n,
+    ab.2.2.mpr (fun _ => notLow),bc.1.mpr (fun s => False.elim (notHigh s)),
+    bc.2.1.mpr (fun s => False.elim (notHigh s)),fun r => bc.2.2.mp r notLow low,
+    fun ac => (three v a c).1.mp ac high low⟩
 
 def inverse : Val → Val
   | .low => .high
@@ -521,136 +609,219 @@ def eitherV (x y : Val) := inverse (both (inverse x) (inverse y))
 
 theorem noncontradiction :
     (∀ x, Tolerant (inverse (both x (inverse x)))) ∧
-    (∃ x, Tolerant x ∧ Tolerant (inverse x) ∧ ¬ Tolerant .low) ∧
-    ¬ Strict (eitherV .mid (inverse .mid)) := by
-  refine ⟨fun x => ?_,⟨.mid,?_,?_,?_⟩,?_⟩
+    ¬ (∀ x y, Tolerant x → Tolerant (inverse x) → Tolerant y) ∧
+    ¬ (∀ x, Strict (eitherV x (inverse x))) ∧
+    ¬ (∀ x g d, ST id g (Add d (both x (inverse x))) → ST id g d) ∧
+    ¬ (∀ x g d, ST id (Add g (eitherV x (inverse x))) d → ST id g d) := by
+  have middle : Tolerant .mid := by unfold Tolerant; decide
+  refine ⟨fun x => ?_,fun explosion => explosion .mid .low middle middle rfl,?_,?_,?_⟩
   · cases x <;> unfold Tolerant <;> decide
-  all_goals simp only [Tolerant,Strict] <;> decide
+  · intro excluded
+    exact Val.noConfusion (show Val.mid = Val.high from excluded .mid)
+  · intro drop
+    have withMid : ST id NoItems (Add NoItems (both .mid (inverse .mid))) :=
+      fun _ => ⟨.mid,.inr rfl,middle⟩
+    obtain ⟨_,impossible,_⟩ := drop .mid NoItems NoItems withMid (fun _ no => False.elim no)
+    exact impossible
+  · intro drop
+    have withMid : ST id (Add NoItems (eitherV .mid (inverse .mid))) NoItems :=
+      fun h => False.elim (Val.noConfusion (show Val.mid = Val.high from h .mid (.inr rfl)))
+    obtain ⟨_,impossible,_⟩ := drop .mid NoItems NoItems withMid (fun _ no => False.elim no)
+    exact impossible
 
-/- Truth and Assertibility, F4-F5. Old output conditions coincide but
-   embedding separates the two. Test necessity of a distinguishing input. -/
-theorem foresee {S A B : Type} (license : S → A) (aux : S → B)
-    (form : S → S) (x y : S) (same : license x = license y)
-    (diff : license (form x) ≠ license (form y)) :
-    (¬∃ f : A → A, ∀ s, license (form s) = f (license s)) ∧
-    ((∃ g : A → B → A, ∀ s, license (form s) = g (license s) (aux s)) → aux x ≠ aux y) := by
+/- Truth and Assertibility, pp. 142–145. A frame holds all but
+   one argument fixed. An embedded result can itself be embedded. -/
+def Nest {S I : Type} (form : I → S → S) : List I → S → S
+  | [], x => x
+  | i :: is, x => form i (Nest form is x)
+
+theorem foresee {S I A B : Type} (license : S → A) (aux : S → B)
+    (form : I → S → S) (i : I) (x y : S) (same : license x = license y)
+    (diff : license (form i x) ≠ license (form i y)) :
+    (¬ ∃ g : A → A, ∀ s, license (form i s) = g (license s)) ∧
+    ((∀ j, ∃ g : A → B → A, ∀ s, license (form j s) = g (license s) (aux s)) →
+     aux x ≠ aux y ∧
+     ((∀ j, ∃ f : B → A → B, ∀ s, aux (form j s) = f (aux s) (license s)) →
+      ∀ frames u v, license u = license v → aux u = aux v →
+       license (Nest form frames u) = license (Nest form frames v) ∧
+       aux (Nest form frames u) = aux (Nest form frames v))) := by
   constructor
-  · rintro ⟨_,h⟩
+  · rintro ⟨g,h⟩
     exact diff (by rw [h x,h y,same])
-  · rintro ⟨_,h⟩ e
+  intro f4
+  constructor
+  · intro e
+    obtain ⟨g,h⟩ := f4 i
     exact diff (by rw [h x,h y,same,e])
+  · intro f5 frames u v sameA sameB
+    induction frames with
+    | nil => exact ⟨sameA,sameB⟩
+    | cons j rest ih =>
+      obtain ⟨g,h⟩ := f4 j
+      obtain ⟨f,k⟩ := f5 j
+      constructor
+      · rw [Nest,Nest,h,h,ih.1,ih.2]
+      · rw [Nest,Nest,k,k,ih.1,ih.2]
 
-/- Inference, Expression, and Induction. Old inference from input
-   to output gained by introducing a new concept with two transitions.
-   The condition on the right is purely about conservation. -/
-def Conserves {S : Type} (old later : S → S → Prop) := ∀ x y, later x y → old x y
+/- Inference, Expression, and Induction, pp. 275–277.
+   What is at stake is a new transition between two old sentences.
+   Composition is needed only across this particular application. -/
+def Conserves {S : Type} (old : S → Prop) (before after : S → S → Prop) :=
+  ∀ x y, old x → old y → after x y → before x y
 
-theorem novel {S : Type} (old : S → S → Prop) (applyTo follows : S → Prop) :
-    Conserves old (fun x y => old x y ∨ applyTo x ∧ follows y) ↔
-      ∀ x y, applyTo x → follows y → old x y := by
-  constructor
-  · exact fun h a b g c => h a b (Or.inr ⟨g,c⟩)
-  · exact fun h a b v => v.elim id (fun z => h a b z.1 z.2)
+theorem novel {S : Type} (old : S → Prop) (before after : S → S → Prop)
+    (ground use result : S) (start : old ground) (finish : old result)
+    (applyTerm : after ground use) (consequence : after use result)
+    (bridge : after ground use → after use result → after ground result)
+    (newStep : ¬ before ground result) :
+    after ground result ∧ ¬ Conserves old before after := by
+  have step := bridge applyTerm consequence
+  exact ⟨step,fun conserved => newStep (conserved ground result start finish step)⟩
 
-/- Insights and Blindspots of Reliabilism. A numerical realization
-   for the family of success thresholds k over k+1, k positive.
-   Use one real barn, add two groups of facades and one of barns. -/
-def Enough (k real fake : Nat) := k * fake ≤ real
+/- Insights and Blindspots of Reliabilism, pp. 11–13.
+   Fix the report and the claim it would normally license. Compare
+   the actual collateral premises, all true of the same perception. -/
+def Stronger {X : Type} (a b : X → Prop) := ∀ x, a x → b x
 
-theorem barns (k : Nat) (pos : 0 < k) :
-    Enough k 1 0 ∧ ¬ Enough k 1 2 ∧ Enough k (k*2) 2 ∧ ¬Enough k (k*2) 3 ∧
-    1 < k*2 := by
-  unfold Enough
-  omega
+theorem barns {X : Type} (licensed : (X → Prop) → Prop)
+    (county state country : X → Prop) (here : X) (locality : county here)
+    (within : Stronger county state) (national : Stronger state country)
+    (facades : ¬ licensed county) (statewide : licensed state) (abroad : ¬ licensed country) :
+    (county here ∧ state here ∧ country here) ∧
+    ¬ (∀ u v, u here → Stronger u v → licensed v → licensed u) ∧
+    ¬ (∀ u v, u here → Stronger u v → licensed u → licensed v) := by
+  have located := within here locality
+  exact ⟨⟨locality,located,national here located⟩,
+    fun h => facades (h county state locality within statewide),
+    fun h => abroad (h state country located national statewide)⟩
 
-/- Making It Explicit, pp.605-6. In the two tests, distinguish
-   both the agents and the kinds of status. -/
-theorem outside {P C : Type} (s : Score P C) (me witness : P) (p silent : C)
-    (moore : ∀ a, s.entitled a me p → ¬ s.entitled a me silent)
-    (grants : s.entitled me witness p ∧ s.entitled me witness silent) :
-    witness ≠ me ∧ ¬ (∀ a x, s.entitled a x p → ¬ s.entitled a x silent) := by
-  constructor
-  · rintro rfl
-    exact moore _ grants.1 grants.2
-  · exact fun h => h me witness grants.1 grants.2
+/- Making It Explicit, pp. 604–606. A semantic incompatibility
+   precludes entitlement for any subject. A successful entailment
+   must inherit all the incompatibilities of its consequent. -/
+def Excludes {P C : Type} (s : Score P C) (q p : C) :=
+  ∀ a b, s.commit a b q → ¬ s.entitled a b p
+
+def Inherits {P C : Type} (s : Score P C) (p q : C) :=
+  ∀ u, Excludes s u q → Excludes s u p
+
+theorem outside {P C : Type} (s : Score P C) (me witness : P) (p avow silent : C)
+    (denial : Excludes s silent avow)
+    (moore : s.entitled me me p → ¬ s.entitled me me silent)
+    (other : s.commit me witness silent ∧ s.entitled me witness silent ∧ s.entitled me witness p) :
+    witness ≠ me ∧ ¬ Excludes s silent p ∧ ¬ Inherits s p avow := by
+  have compatible : ¬ Excludes s silent p := fun h => h me witness other.1 other.2.2
+  refine ⟨?_,compatible,fun step => compatible (step silent denial)⟩
+  rintro rfl
+  exact moore other.2.2 other.2.1
 
 theorem selfReport {P C : Type} (s : Score P C) (a b : P) (p q avow : C)
     (linked : s.commit a b p ↔ s.commit a b avow)
     (bothHeld : s.commit a b p ∧ s.commit a b q)
-    (blocksP : s.commit a b q → ¬s.entitled a b p)
-    (blocksQ : s.commit a b p → ¬s.entitled a b q)
+    (blocksP : Excludes s q p) (blocksQ : Excludes s p q)
     (accurate : s.entitled a b avow) :
-    s.commit a b avow ∧ ¬s.entitled a b p ∧ ¬s.entitled a b q ∧
-    ¬(s.entitled a b avow → s.entitled a b p) :=
-  ⟨linked.mp bothHeld.1,blocksP bothHeld.2,blocksQ bothHeld.1,
-    fun h => blocksP bothHeld.2 (h accurate)⟩
+    s.commit a b avow ∧ ¬ s.entitled a b p ∧ ¬ s.entitled a b q ∧
+    ¬ Excludes s q avow ∧ ¬ Inherits s avow p := by
+  have compatible : ¬ Excludes s q avow := fun h => h a b bothHeld.2 accurate
+  exact ⟨linked.mp bothHeld.1,blocksP a b bothHeld.2,blocksQ a b bothHeld.1,
+    compatible,fun step => compatible (step q blocksP)⟩
 
-/- Preferences and commitments. Fix time, background, and a single
-   strict scalar ranking of outcomes. No assumption that all commitments
-   made verbally constitute such a ranking. -/
-theorem cycle {X : Type} (a b c : X) :
-    ¬ ∃ u : X → Nat, u b < u a ∧ u c < u b ∧ u a < u c := by
-  rintro ⟨_,h,k,m⟩
-  exact Nat.lt_irrefl _ (Nat.lt_trans k (Nat.lt_trans h m))
+/- What Do Expressions of Preference Express?, pp. 10–11, 36–37.
+   Compare what is preferred prima facie with what can be retained
+   on reflection in a transitive, asymmetric strict ordering. -/
+theorem cycle {X : Type} (raw considered : X → X → Prop) (a b c : X)
+    (ab : raw a b) (bc : raw b c) (ca : raw c a)
+    (trans : ∀ x y z, considered x y → considered y z → considered x z)
+    (strict : ∀ x y, considered x y → ¬ considered y x) :
+    (considered a b → considered b c → ¬ considered c a) ∧
+    ¬ (∀ x y, raw x y → considered x y) := by
+  have clash := fun h k => strict a c (trans a b c h k)
+  exact ⟨clash,fun all => clash (all a b ab) (all b c bc) (all c a ca)⟩
 
-def Performable {S : Type} (p q : S → Prop) := ∃ s, p s ∧ q s
+def Together {X Plan : Type} (fulfil : Plan → X → Prop) (a b : X) :=
+  ∃ p, fulfil p a ∧ fulfil p b
 
-theorem ten {S : Type} (airport river : S → Prop) (x y : S)
-    (fly : airport x) (row : river y) (far : ∀ s, airport s → ¬river s) :
-    x ≠ y ∧ (∃ z, airport z) ∧ (∃ z, river z) ∧ ¬ Performable airport river := by
-  refine ⟨?_,⟨x,fly⟩,⟨y,row⟩,fun ⟨s,u,v⟩ => far s u v⟩
-  rintro rfl
-  exact far _ fly row
+theorem ten {X Plan : Type} (undertaken entitled : X → Prop) (fulfil : Plan → X → Prop)
+    (airport river : X) (first : undertaken airport) (second : undertaken river)
+    (distance : ∀ p, fulfil p airport → ¬ fulfil p river)
+    (requirement : ∀ x y, undertaken x → entitled y → Together fulfil x y) :
+    undertaken airport ∧ undertaken river ∧ ¬ Together fulfil airport river ∧
+    ¬ entitled river ∧ ¬ entitled airport := by
+  have apart : ¬ Together fulfil airport river := fun ⟨p,a,b⟩ => distance p a b
+  refine ⟨first,second,apart,fun h => apart (requirement _ _ first h),?_⟩
+  intro h
+  obtain ⟨p,r,a⟩ := requirement _ _ second h
+  exact distance p a r
 
-/- Units of account for incompatible features. Given different
-   anchors, the opposition rule alone permits both reports. -/
-def TwoFeatures {U : Type} (x y : U) :=
-  ∃ p q : U → Prop, (∀ z, p z → ¬q z) ∧ p x ∧ q y
+/- Anaphoric recollection, pp. 17–18. The incompatibility concerns
+   the same unit through the entire chain of tokenings. -/
+inductive Recollect {T : Type} (refersBack : T → T → Prop) (start : T) : T → Prop
+  | initial : Recollect refersBack start start
+  | again {t u} : Recollect refersBack start t → refersBack u t → Recollect refersBack start u
 
-theorem triangle {T U : Type} (anchor : T → U) (here that : T) :
-    TwoFeatures (anchor here) (anchor that) ↔ anchor here ≠ anchor that := by
-  constructor
-  · rintro ⟨_,_,bar,h,t⟩ eq
-    exact bar _ (eq ▸ h) t
-  · exact fun e => ⟨fun x => x = anchor here,fun x => x = anchor that,
-      fun _ l r => e (l.symm.trans r),rfl,rfl⟩
+theorem triangle {T U : Type} (anchor : T → U) (refersBack : T → T → Prop)
+    (triangular circular : U → Prop)
+    (preserve : ∀ u t, refersBack u t → anchor u = anchor t)
+    (exclude : ∀ x, triangular x → ¬ circular x)
+    (here that : T) (chain : Recollect refersBack here that) (shape : triangular (anchor here)) :
+    anchor that = anchor here ∧ ¬ circular (anchor that) := by
+  have same : anchor that = anchor here := by
+    induction chain with
+    | initial => rfl
+    | again _ back ih => exact (preserve _ _ back).trans ih
+  exact ⟨same,fun roundHere => exclude _ shape (same ▸ roundHere)⟩
 
-/- Leibniz and Degrees of Perception, authorial reconstruction,
-   pp.468-470. Generate is taken here as direct succession. -/
+/- Leibniz and Degrees of Perception, pp. 468–470.
+   Metaphysical production is transitive. Expressive containment
+   may hold between the endpoints even when it fails in between. -/
 def Develops {P C : Type} (gen : P → P → Prop) (content : P → Batch C) (x y : P) :=
   gen x y ∧ Sub (content x) (content y)
 
 theorem carried {P C : Type} (gen : P → P → Prop) (c : P → Batch C)
-    (x y z : P) (xy : Develops gen c x y) (yz : Develops gen c y z) :
-    Sub (c x) (c z) ∧ (Develops gen c x z ↔ gen x z) := by
-  have nested : Sub (c x) (c z) := fun p h => yz.2 p (xy.2 p h)
-  exact ⟨nested,And.left,fun h => ⟨h,nested⟩⟩
+    (trans : ∀ x y z, gen x y → gen y z → gen x z)
+    (x y z : P) (xy : gen x y) (yz : gen y z) :
+    (Develops gen c x z ↔ Sub (c x) (c z)) ∧
+    (Develops gen c x y → Develops gen c y z → Develops gen c x z) := by
+  have produced := trans x y z xy yz
+  exact ⟨⟨And.right,fun h => ⟨produced,h⟩⟩,
+    fun a b => ⟨produced,fun p h => b.2 p (a.2 p h)⟩⟩
 
 theorem repeated {P C : Type} (gen : P → P → Prop) (c : P → Batch C)
-    (x y z : P) (diff : ∃ a, c x a ∧ ¬ c y a) (same : ∀ a, c x a ↔ c z a)
-    (next : gen x y) (apart : ¬gen x z) :
-    gen x y ∧ ¬ Develops gen c x y ∧ Sub (c x) (c z) ∧ ¬ Develops gen c x z := by
-  obtain ⟨a,h,m⟩ := diff
-  exact ⟨next,fun d => m (d.2 a h),fun p t => (same p).mp t,fun d => apart d.1⟩
+    (trans : ∀ x y z, gen x y → gen y z → gen x z)
+    (x y z other : P) (xy : gen x y) (yz : gen y z)
+    (miss : ∃ p, c x p ∧ ¬ c y p) (later : Sub (c x) (c z))
+    (copy : ∀ p, c x p ↔ c other p) (apart : ¬ gen x other) :
+    ¬ Develops gen c x y ∧ Develops gen c x z ∧
+    Sub (c x) (c other) ∧ ¬ Develops gen c x other := by
+  obtain ⟨p,had,lost⟩ := miss
+  exact ⟨fun h => lost (h.2 p had),(carried gen c trans x y z xy yz).1.mpr later,
+    fun q h => (copy q).mp h,fun h => apart h.1⟩
 
 end Read.Brandom
 
 namespace Scope.Brandom
 open Read.Brandom
 
-/-- 两位记分人都把相同的承诺和资格归给报告者，据此把第二位自己的认同换成第一位的认同。 -/
+/-- 在归属承诺和资格已经一致时，把两位记分人本人是否赞同，换成他们是否同意报告者有资格。 -/
 theorem altered_twoAssessors : ¬ (
-    ∀ {A S : Type} (book : Score A S) (i j k : A) (x : S), (book.commit i k x ↔ book.commit j k x) → (book.entitled i k x ↔ book.entitled j k x) → TakesToKnow book i k x → (TakesToKnow book j k x ↔ book.endorse i x) ∧ (¬book.endorse j x → i ≠ j)) := by
+    ∀ {P C : Type} (s : Score P C) (a d b : P) (p : C), (s.commit a b p ∧ s.entitled a b p) → (s.commit d b p ∧ s.entitled d b p) → ((TakesToKnow s a b p ↔ TakesToKnow s d b p) ↔ (s.entitled a b p ↔ s.entitled d b p))) := by
   intro h
-  let s : Score Bool Unit := ⟨fun _ _ _ => True,fun _ _ _ => True,fun i _ => i = true⟩
-  have ex := h s true false true () Iff.rfl Iff.rfl ⟨trivial,trivial,rfl⟩
-  exact Bool.false_ne_true (ex.1.mpr rfl).2.2
+  let status : String → String → String → Prop := fun _ b p => b = "报告者" ∧ p = "p"
+  let s : Score String String := ⟨status,status,fun a p => a = "甲" ∧ p = "p"⟩
+  have agree := h s "甲" "乙" "报告者" "p" ⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩ ⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
+  have a : TakesToKnow s "甲" "报告者" "p" := ⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
+  have b := (agree.mpr Iff.rfl).mp a
+  exact (by decide : "乙" ≠ "甲") b.2.2.1
 
-/-- 保留肯定与否定各有一个成分世界支持，把第三项改成还存在同一成分世界同时支持二者。 -/
+/-- 把前件和条件句在同一个成分世界成立，改为它们分别在叠加世界里成立。 -/
 theorem altered_superposition : ¬ (
-    ∀ {W : Type} (a : W → Prop), (∃ w, a w) → (∃ w, ¬a w) → Plus a ∧ Plus (fun w => ¬a w) ∧ Plus (fun w => a w ∧ ¬a w) ∧ ¬Plus (fun _ : W => False)) := by
+    ∀ (p q : World → Prop), (p .first ∧ ¬ q .first) → (¬ p .second ∧ ¬ q .second) → Plus p ∧ Plus (fun w => ¬ p w) ∧ ¬ Plus (fun w => p w ∧ ¬ p w) ∧ Plus (fun w => p w → q w) ∧ ¬ Plus q ∧ (∀ a b : World → Prop, Plus a → Plus (fun w => a w → b w) → Plus b)) := by
   intro h
-  obtain ⟨_,yes,no⟩ := (h (fun x => x = true) ⟨true,rfl⟩ ⟨false,by decide⟩).2.2.1
-  exact no yes
+  let p : World → Prop := fun w => w = .first
+  let q : World → Prop := fun _ => False
+  have first : p .first ∧ ¬ q .first := ⟨rfl,id⟩
+  have second : ¬ p .second ∧ ¬ q .second := ⟨fun e => World.noConfusion e,id⟩
+  have original := superposition p q first second
+  have altered := (h p q first second).2.2.2.2.2
+  exact original.2.2.2.2.1 (altered p q original.1 original.2.2.2.1)
 
 end Scope.Brandom

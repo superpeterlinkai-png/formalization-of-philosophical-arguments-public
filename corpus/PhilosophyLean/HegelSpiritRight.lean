@@ -293,14 +293,18 @@ theorem stoic_freedom (thinking dependent : A → Prop) (a b : A)
     ¬ (∀ x, thinking x → ¬ dependent x) :=
   ⟨⟨a,thoughtA,inChains⟩,⟨b,thoughtB,onThrone⟩,fun free => free a thoughtA inChains⟩
 
+/-- IV B, ¶205, GW 9, 121. Hegel shifts from speaking, seeing and hearing to ethical powers.
+To reconstruct his verdict of contradiction, the premise about agreement concerns the very
+determination that governs the act and the attitude the same subject takes towards it. -/
+theorem whatMovesTheSceptic :
+    ∀ (A D E : Type) (denies : A → D → Prop) (acts : A → E → Prop) (moves : D → E → Prop)
+      (inAccord : A → Prop) (a : A), (∃ (e : E) (d : D), (acts a e) ∧ (moves d e) ∧ (denies a d))
+      → (∀ (x : A) (e : E) (d : D), (inAccord x) → (acts x e) → (moves d e) → ¬denies x d) →
+      ¬inAccord a := by
+  intro A D E denies acts moves inAccord a instanceOfAction agreement fits
+  obtain ⟨e,d,done,ground,verdict⟩ := instanceOfAction
+  exact agreement a e d fits done ground verdict
 
-
--- IV B, 119–122。怀疑者否认的规定同时支配行动，合在同一意识中无法相符。
-theorem skeptical_split {speech practice : X → Prop} {x : X}
-    (denied : ¬ speech x) (acted : practice x) :
-    ¬ Fits ⟨speech, practice⟩ := fun h => denied ((h x).mpr acted)
-
--- 122–132：分裂如何借中介者被理解为普遍意志，仍缺宗教实践与经验的关系。
 /-! V A. 142–143，169–171，178–179，188–192。观察同一外在条件或体征，
 若能容许不同的行为，观察者就无法从它恢复行为差别。 -/
 
@@ -3879,9 +3883,9 @@ end PhilosophyLean.RightDevelopment.Conscience
 
 namespace PhilosophyLean.Spirit.SelfConsciousness
 
-variable {A O S : Type}
+variable {A O : Type}
 
-/-! Hegel, *Phänomenologie des Geistes*, GW 9, pp. 104–115.
+/-! Hegel, *Phänomenologie des Geistes*, GW 9, pp. 103–116.
 
 The reconstruction separates what the text attributes to consciousness from what is
 available only “for us.”  In particular, the existence of another self-consciousness
@@ -3889,40 +3893,62 @@ does not yet supply recognition.  Reciprocity, survival through negation, and th
 servant's fear/service/formative labour are represented as explicit premises.
 -/
 
-/-- p. 104.  If every apparent difference is immediately identified with the same I,
-the bare tautology supplies no distinct existent object. -/
-theorem tautology_has_no_existing_difference (a : A) :
-    ¬ ∃ x : A, x ≠ a ∧ x = a := by
-  rintro ⟨x,ne,rfl⟩
-  exact ne rfl
+/-- IV, ¶167, GW 9, 104. Hegel describes what is missing if the I merely distinguishes itself
+from itself. Its difference vanishes as soon as it arises. He invokes the movement of return
+from otherness to explain why a difference must also be there for consciousness. -/
+theorem returnFromOtherness :
+    ∀ (S D : Type) (selfAware returns : S → Prop) (distinguishes subsists : S → D → Prop) (s : S),
+      (∀ (x : S), (selfAware x) → (returns x)) → (∀ (x : S), (returns x) → (∃ (d : D),
+      (distinguishes x d) ∧ (subsists x d))) → (∀ (d : D), (distinguishes s d) → ¬subsists s d) →
+      ¬returns s ∧ ¬selfAware s := by
+  intro S D selfAware returns distinguishes subsists s movement needs vanishes
+  have noReturn : ¬returns s := by
+    intro h
+    obtain ⟨d,diff,there⟩ := needs s h
+    exact vanishes d diff there
+  exact ⟨noReturn,fun h => noReturn (movement s h)⟩
 
-/-- p. 104.  The earlier object can be retained as a moment while losing the status
-of an independent essence.  Retention and independence are therefore distinct. -/
-theorem retained_without_independence (o : O) :
-    ∃ retained independent : O → Prop,
-      retained o ∧ ¬ independent o :=
-  ⟨fun _ => True, fun _ => False, trivial, fun h => h⟩
+/-- IV, ¶167, GW 9, 103–104. Hegel names the being of what is meant, the singularity and
+universality of perception, and the empty inner of understanding. They persist in self-
+consciousness as its own distinctions. The change concerns their status for consciousness. -/
+theorem preservedAsMoments :
+    ∀ (D : Type) (earlier retained moment essential : D → Prop), (∀ (d : D), (earlier d) →
+      (retained d)) → (∀ (d : D), (earlier d) → (retained d) → (moment d)) → (∀ (d : D), (moment
+      d) → ¬essential d) → (∀ (d : D), (earlier d) → (retained d) ∧ ¬essential d) := by
+  intro D earlier retained moment essential keep status change d old
+  have present := keep d old
+  exact ⟨present,change d (status d old present)⟩
 
-/-- pp. 104–105.  Desire has two correlated objects: the immediate negative object
-and itself as the essence.  Possessing the latter description alone does not remove
-the former from the model. -/
-theorem two_objects_of_desire (o : O) (a : A) :
-    ∃ immediate : O → Prop, ∃ essence : A → Prop,
-      immediate o ∧ essence a :=
-  ⟨fun _ => True, fun _ => True, trivial, trivial⟩
+/-- IV, ¶¶167–168, GW 9, 104–105. At the end of paragraph 167 the first object is contrasted
+with the self as essence. Paragraph 168 follows that first object. Its reflection into itself
+is initially for us. The subject will experience its independence in satisfaction. -/
+theorem objectOfDesireIsLiving :
+    ∀ (A O : Type) (immediate negativeFor : A → O → Prop) (reflects living independent : O → Prop)
+      (a : A), (∃ (o : O), (immediate a o)) → (∀ (o : O), (immediate a o) → (negativeFor a o) ∧
+      (reflects o)) → (∀ (o : O), (reflects o) → (living o)) → (∀ (o : O), (living o) →
+      (independent o)) → (∃ (o : O), (immediate a o) ∧ (negativeFor a o) ∧ (living o) ∧
+      (independent o)) := by
+  intro A O immediate negativeFor reflects living independent a givenObject account life stands
+  obtain ⟨o,here⟩ := givenObject
+  obtain ⟨marked,reflected⟩ := account o here
+  have alive := life o reflected
+  exact ⟨o,here,marked,alive,stands o alive⟩
 
-/-- pp. 105–107.  A life-process is not just persistence or dissolution, but the
-cycle in which maintained shapes are dissolved and dissolution generates shapes.
-The equivalence is a stated condition of this finite reconstruction. -/
-def LifeCycle (shape dissolves : S → S → Prop) :=
-  (∀ x, (∃ y, shape x y) ↔ ∃ y, dissolves y x) ∧
-  (∀ x, (∃ y, dissolves x y) ↔ ∃ y, shape y x)
-
-theorem life_cycle_reverses {shape dissolves : S → S → Prop}
-    (h : LifeCycle shape dissolves) (x : S) :
-    ((∃ y, shape x y) ↔ ∃ y, dissolves y x) ∧
-      ((∃ y, dissolves x y) ↔ ∃ y, shape y x) :=
-  ⟨h.1 x, h.2 x⟩
+/-- IV, ¶¶169–172, GW 9, 105–107. The individual sustains itself by consuming what it
+excludes. It thereby removes the opposition through which it was for itself. Hegel's further
+step is that dissolution is itself a differentiation of the living substance. Both claims
+concern one life-process. -/
+theorem lifeArticulatesItself :
+    ∀ (P F : Type) (maintains consumesOther dissolves takesShape : P → F → Prop) (divides : P →
+      Prop) (p : P), (∃ (f : F), (maintains p f)) → (∀ (f : F), (maintains p f) → (consumesOther p
+      f)) → (∀ (f : F), (consumesOther p f) → (dissolves p f)) → (∀ (f : F), (dissolves p f) →
+      (divides p)) → (∀ (q : P), (divides q) → (∃ (g : F), (takesShape q g))) → (∃ (f g : F),
+      (maintains p f) ∧ (dissolves p f) ∧ (takesShape p g)) := by
+  intro P F maintains consumesOther dissolves takesShape divides p kept use endOpp divide form
+  obtain ⟨f,here⟩ := kept
+  have dissolved := endOpp f (use f here)
+  obtain ⟨g,shaped⟩ := form p (divide f dissolved)
+  exact ⟨f,g,here,dissolved,shaped⟩
 
 /-- ¶¶174–175. Satisfaction depends on the object it cancels. -/
 def Satisfaction (present cancelled : O → Prop) :=
@@ -3942,89 +3968,129 @@ theorem independent_object_regenerates {present cancelled later : O → Prop}
   obtain ⟨d,y,hy⟩ := renew x c
   exact ⟨d,x,y,h,c,hy⟩
 
-/-- p. 108.  A merely consumed living shape ceases with its difference.  What the
-next step requires is an object that negates its otherness while remaining present. -/
-def SelfNegatingObject (present negatesOtherness : O → Prop) :=
-  ∃ o, present o ∧ negatesOtherness o
+/-- IV, ¶176, GW 9, 108. Hegel grants that even a merely living shape cancels its independence
+in the life-process. What ceases with the difference is the shape as this independent shape.
+His argument turns on what continues in negation. -/
+theorem disappearanceOfTheLivingShape :
+    ∀ (O : Type) (merelyLiving cancels remains adequate : O → Prop), (∀ (x : O), (merelyLiving x)
+      → (cancels x) → ¬remains x) → (∀ (x : O), (adequate x) → (cancels x) ∧ (remains x)) → (∃ (x
+      : O), (merelyLiving x) ∧ (cancels x)) → (∃ (x : O), (cancels x) ∧ ¬remains x) ∧ (∀ (x : O),
+      (adequate x) → ¬merelyLiving x) := by
+  intro O merelyLiving cancels remains adequate lost need actual
+  obtain ⟨x,shape,act⟩ := actual
+  refine ⟨⟨x,act,lost x shape act⟩,?_⟩
+  intro y h live
+  exact lost y live (need y h).1 (need y h).2
 
-theorem consumed_is_not_yet_self_negating {present consumed negates : O → Prop}
-    (gone : ∀ o, consumed o → ¬ present o) :
-    ¬ ∃ o, present o ∧ consumed o ∧ negates o := by
-  rintro ⟨o,hp,hc,_⟩
-  exact gone o hc hp
+/-- IV, ¶¶175–177, GW 9, 108–109. Desire has experienced its dependence on the object. Hegel
+now requires negation by the object itself with independence retained in negation. He calls
+such an object a living self-consciousness. The two have yet to undergo the movement of
+recognition. -/
+theorem satisfactionInAnotherSelf :
+    ∀ (A : Type) (satisfiedIn otherFor : A → A → Prop) (negatesItself independentInNegation
+      selfConscious : A → Prop) (a : A), (∀ (x : A), (satisfiedIn a x) → (otherFor a x) ∧
+      (negatesItself x)) → (∀ (x : A), (satisfiedIn a x) → (negatesItself x) →
+      (independentInNegation x)) → (∀ (x : A), (negatesItself x) → (independentInNegation x) →
+      (selfConscious x)) → (∀ (x : A), (satisfiedIn a x) → (otherFor a x) ∧ (selfConscious x)) := by
+  intro A satisfiedIn otherFor negatesItself independentInNegation selfConscious a need stay account x h
+  obtain ⟨other,neg⟩ := need x h
+  exact ⟨other,account x neg (stay x h neg)⟩
 
-/-- pp. 108–109.  The existence of another self-conscious individual does not yet
-imply that either recognizes the other.  This blocks reading the conclusion into
-the premise at the transition to recognition. -/
-def MutualRecognition (recognizes : A → A → Prop) (a b : A) :=
-  recognizes a b ∧ recognizes b a
+/-- IV A, ¶¶182–184, GW 9, 110. Hegel first narrates the movement as the act of one side. He
+then specifies what each does, what it asks of the other and what it sees the other do. The
+same action description connects these three clauses. -/
+theorem actionAskedOfTheOther :
+    ∀ (A D : Type) (enacted : A → A → Prop) (asks sees : A → A → D → Prop) (does : A → D → Prop),
+      (∀ (x y : A) (d : D), (enacted x y) → (asks x y d) → (does x d)) → (∀ (x y : A) (d : D),
+      (enacted x y) → (does x d) → (sees x y d)) → (∀ (x y : A) (d : D), (sees x y d) → (does y
+      d)) → (∀ (a b : A) (d : D), (enacted a b) → (asks a b d) → (does a d) ∧ (does b d) ∧ (sees a
+      b d)) := by
+  intro A D enacted asks sees does own attends fact a b d joint demand
+  have performed := own a b d joint demand
+  have observed := attends a b d joint performed
+  exact ⟨performed,fact a b d observed,observed⟩
 
-theorem another_is_not_already_recognition {a b : A} (ne : a ≠ b) :
-    ∃ recognizes : A → A → Prop,
-      ¬ MutualRecognition recognizes a b := by
-  refine ⟨(· = ·), ?_⟩
-  rintro ⟨h,_⟩
-  exact ne h
+/-- IV A, ¶¶182–183, GW 9, 110. Hegel calls a unilateral action futile because the other is
+independently for itself. The first side can do what it asks and still lacks the other side's
+act. The conclusion concerns completion of the shared movement. -/
+theorem onePartyCannotPerformForBoth :
+    ∀ (A D : Type) (enacted : A → A → Prop) (asks sees : A → A → D → Prop) (does : A → D → Prop)
+      (a b : A) (d : D), (∀ (x y : A) (u : D), (enacted x y) → (asks x y u) → (does x u)) → (∀ (x
+      y : A) (u : D), (enacted x y) → (does x u) → (sees x y u)) → (∀ (x y : A) (u : D), (sees x y
+      u) → (does y u)) → (asks a b d) → (does a d) → ¬does b d → (does a d) ∧ ¬enacted a b ∧ ¬sees
+      a b d := by
+  intro A D enacted asks sees does a b d own attends fact demand did missing
+  have required := actionAskedOfTheOther A D enacted asks sees does own attends fact
+  exact ⟨did,fun h => missing (required a b d h demand).2.1,fun h => missing (fact a b d h)⟩
 
-/-- 见 GW 9, 110。此处把两个方向写在定义里。下式只展开这个记号。
-双方如何各自领会并回应对方的行动，可对照 RevisitHegel.lean。 -/
-theorem recognition_requires_both (recognizes : A → A → Prop) (a b : A) :
-    MutualRecognition recognizes a b ↔
-      recognizes a b ∧ recognizes b a := Iff.rfl
+/-- IV A, ¶¶179–181, 184, GW 9, 109–110. Hegel explains the double meaning of return before
+redescribing the movement as the action of both. The first gets itself back and gives the
+other self-consciousness back to itself because it cancels its own being in the other. -/
+theorem returnAlsoReleasesTheOther :
+    ∀ (A : Type) (findsSelfIn cancelsOtherness cancelsBeingIn returnsThrough releases : A → A →
+      Prop), (∀ (x y : A), (findsSelfIn x y) → (cancelsOtherness x y) → (cancelsBeingIn x y)) → (∀
+      (x y : A), (cancelsOtherness x y) → (returnsThrough x y)) → (∀ (x y : A), (cancelsBeingIn x
+      y) → (releases x y)) → (∀ (a b : A), (findsSelfIn a b) → (cancelsOtherness a b) →
+      (returnsThrough a b) ∧ (releases a b)) := by
+  intro A findsSelfIn cancelsOtherness cancelsBeingIn returnsThrough releases inOther returns free a b finds act
+  exact ⟨returns a b act,free a b (inOther a b finds act)⟩
 
-theorem one_sided_action_fails {recognizes : A → A → Prop} {a b : A}
-    (ab : recognizes a b) (notBA : ¬ recognizes b a) :
-    recognizes a b ∧ ¬ MutualRecognition recognizes a b :=
-  ⟨ab, fun h => notBA h.2⟩
+/-- IV A, ¶¶185–186, GW 9, 110–111. Paragraph 185 announces the appearance of inequality.
+Hegel begins his account of the encounter with a condition shared by the two individuals. Each
+is sunk in life for the other and has yet to exhibit itself to the other as pure being-for-
+self. -/
+theorem certaintyBeforeTheTest :
+    ∀ (A : Type) (certain : A → Prop) (appearsAsThing showsIndependence verified : A → A → Prop)
+      (a b : A), (certain a) → (certain b) → (appearsAsThing a b) → (appearsAsThing b a) → (∀ (x y
+      : A), (appearsAsThing x y) → ¬showsIndependence x y) → (∀ (x y : A), (verified x y) →
+      (showsIndependence y x)) → ((certain a) ∧ ¬verified a b) ∧ ((certain b) ∧ ¬verified b a) := by
+  intro A certain appearsAsThing showsIndependence verified a b ca cb ab ba immediate needs
+  exact ⟨⟨ca,fun h => immediate b a ba (needs a b h)⟩,
+    ⟨cb,fun h => immediate a b ab (needs b a h)⟩⟩
 
-/-- pp. 109–110.  Each side's return to itself is mediated by the other.  If one
-mediation is absent, there is no reciprocal closure. -/
-def Mediates (m : A → A → Prop) (a b : A) := m a b ∧ m b a
+/-- IV A, ¶¶187–189, GW 9, 111–112. Death is a natural negation. It destroys the independence
+that the negation of consciousness would preserve. Hegel describes the failure as a breakdown
+of the exchange in which each gives the other back to itself. -/
+theorem deathEndsTheExchange :
+    ∀ (A : Type) (falls survives : A → Prop) (returnsThrough achieved : A → A → Prop) (a b : A),
+      (∀ (x : A), (falls x) → ¬survives x) → (∀ (x y : A), (returnsThrough x y) → (survives x) ∧
+      (survives y)) → (∀ (x y : A), (achieved x y) → (returnsThrough x y)) → ((falls a) ∨ (falls
+      b)) → ¬returnsThrough a b ∧ ¬returnsThrough b a ∧ ¬achieved a b ∧ ¬achieved b a := by
+  intro A falls survives returnsThrough achieved a b death needs exchange fatal
+  have lost : ¬(survives a ∧ survives b) :=
+    fun h => fatal.elim (fun f => death a f h.1) (fun f => death b f h.2)
+  have left : ¬returnsThrough a b := fun h => lost (needs a b h)
+  have right : ¬returnsThrough b a := fun h => lost (needs b a h).symm
+  exact ⟨left,right,fun h => left (exchange a b h),fun h => right (exchange b a h)⟩
 
-theorem missing_mediation {m : A → A → Prop} {a b : A}
-    (ab : m a b) (notBA : ¬ m b a) : m a b ∧ ¬ Mediates m a b :=
-  ⟨ab, fun h => notBA h.2⟩
+/-- IV A, ¶¶186–188, GW 9, 111–112. Hegel explicitly allows that an individual who has not
+risked life may be recognized as a person. His qualification concerns the truth of that
+recognition as recognition of an independent self-consciousness. The domain here includes the
+case he allows. -/
+theorem riskingLifeAndBeingRecognizedAsAPerson :
+    ∀ (A : Type) (asPerson asIndependent provedFreedom risked : A → Prop), (∀ (x : A),
+      (asIndependent x) → (provedFreedom x)) → (∀ (x : A), (provedFreedom x) → (risked x)) → (∃ (x
+      : A), (asPerson x) ∧ ¬risked x) → (∃ (x : A), (asPerson x) ∧ ¬asIndependent x) ∧ (∀ (x : A),
+      (asIndependent x) → (risked x)) := by
+  intro A asPerson asIndependent provedFreedom risked recognition test possible
+  obtain ⟨x,person,safe⟩ := possible
+  have must := fun y h => test y (recognition y h)
+  exact ⟨⟨x,person,fun h => safe (must x h)⟩,must⟩
 
-/-- p. 110.  The concept of recognition is reciprocal; the first appearance can
-instead split into a recognizing side and a merely recognized side. -/
-theorem unequal_appearance {a b : A} (ne : a ≠ b) :
-    ∃ recognizes : A → A → Prop,
-      recognizes a b ∧ ¬ recognizes b a ∧
-        ¬ MutualRecognition recognizes a b := by
-  let r := fun x y => x = a ∧ y = b
-  refine ⟨r,⟨rfl,rfl⟩,?_,?_⟩
-  · rintro ⟨_,ab⟩
-    exact ne ab
-  · rintro ⟨_,ba⟩
-    exact ne ba.2
-
-/-- pp. 111–112.  The life-and-death test destroys the very pair whose reciprocal
-recognition it was meant to establish.  Survival is an explicit condition here. -/
-def RecognitionAvailable (alive : A → Prop) (recognizes : A → A → Prop)
-    (a b : A) := alive a ∧ alive b ∧ MutualRecognition recognizes a b
-
-theorem death_defeats_recognition {alive : A → Prop}
-    {recognizes : A → A → Prop} {a b : A}
-    (dead : ¬ alive b) :
-    ¬ RecognitionAvailable alive recognizes a b :=
-  fun h => dead h.2.1
-
-/-- p. 112.  Risking life can display independence from a determinate existence,
-but risk alone does not yield mutual recognition. -/
-theorem risk_is_not_recognition {a b : A} (ne : a ≠ b) :
-    ∃ risked : A → Prop, ∃ recognizes : A → A → Prop,
-      risked a ∧ risked b ∧ ¬ MutualRecognition recognizes a b := by
-  refine ⟨fun _ => True, (· = ·), trivial, trivial, ?_⟩
-  rintro ⟨h,_⟩
-  exact ne h
-
-/-- pp. 112–114.  The lord is recognized by a dependent consciousness, but the
-required reverse act is absent; this is unequal, not proper, recognition. -/
-theorem lordship_is_one_sided {recognizes : A → A → Prop} {lord servant : A}
-    (servantToLord : recognizes servant lord)
-    (notLordToServant : ¬ recognizes lord servant) :
-    recognizes servant lord ∧ ¬ MutualRecognition recognizes lord servant :=
-  ⟨servantToLord, fun h => notLordToServant h.1⟩
+/-- IV A, ¶¶190–192, GW 9, 113–114. Hegel finds a moment of recognition in the servant's own
+action on himself. The missing moment concerns what the lord does to himself and what the
+servant does to the lord. The action here is the setting aside of a claim to independent
+being-for-self. -/
+theorem unequalActionInLordship :
+    ∀ (A : Type) (setsAside proper : A → A → Prop) (lord servant : A), (setsAside lord servant) →
+      (setsAside servant servant) → (∀ (x y : A), (proper x y) → (setsAside x y) → (setsAside x
+      x)) → (∀ (x y : A), (proper x y) → (setsAside y y) → (setsAside y x)) → ((proper lord
+      servant) → (setsAside lord lord) ∧ (setsAside servant lord)) ∧ (¬setsAside lord lord ∨
+      ¬setsAside servant lord → ¬proper lord servant) := by
+  intro A setsAside proper lord servant ls ss first second
+  have both : proper lord servant → setsAside lord lord ∧ setsAside servant lord :=
+    fun h => ⟨first lord servant h ls,second lord servant h ss⟩
+  exact ⟨both,fun missing h => missing.elim (fun no => no (both h).1) (fun no => no (both h).2)⟩
 
 /-- ¶190. In enjoyment mediated by service, the servant works on what
     still has independence for him. The mediating relation is explicit. -/
@@ -4044,16 +4110,20 @@ theorem dependent_confirmation (confirms independent : A → Prop)
   obtain ⟨s,h⟩ := actual
   exact ⟨⟨s,h,bound s h⟩,fun ⟨t,q,i⟩ => bound t q i⟩
 
-/-- pp. 114–115.  Desire consumes the object; formative labour preserves a lasting
-form.  Pure consumption cannot provide such a stable objective form. -/
-def LastingForm (present formed : O → Prop) := ∃ o, present o ∧ formed o
-
-theorem consumption_cannot_leave_form {present consumed formed : O → Prop}
-    (gone : ∀ o, consumed o → ¬ present o)
-    (allFormingConsumes : ∀ o, formed o → consumed o) :
-    ¬ LastingForm present formed := by
-  rintro ⟨o,hp,hf⟩
-  exact gone o (allFormingConsumes o hf) hp
+/-- IV A, ¶¶190, 195, GW 9, 113–115. The side of the thing's independence fell to the servant
+in the account of enjoyment. Hegel now appeals to this very independence to explain why the
+negative relation takes objective form and persists. -/
+theorem labourHoldsBackDisappearance :
+    ∀ (A O F : Type) (works negates stands : A → O → Prop) (gives : A → O → F → Prop) (lasts : O →
+      F → Prop) (a : A), (∃ (o : O), (works a o)) → (∀ (o : O), (works a o) → (negates a o) ∧
+      (stands a o)) → (∀ (o : O), (negates a o) → (stands a o) → (∃ (f : F), (gives a o f))) → (∀
+      (o : O) (f : F), (stands a o) → (gives a o f) → (lasts o f)) → (∃ (o : O) (f : F), (works a
+      o) ∧ (negates a o) ∧ (stands a o) ∧ (gives a o f) ∧ (lasts o f)) := by
+  intro A O F works negates stands gives lasts a labour relation shapes endures
+  obtain ⟨o,worked⟩ := labour
+  obtain ⟨negative,independent⟩ := relation o worked
+  obtain ⟨f,form⟩ := shapes o negative independent
+  exact ⟨o,f,worked,negative,independent,form,endures o f independent form⟩
 
 /-- ¶¶194–196. Fear concerns the whole being of this consciousness.
     In service its attachments are worked through. In shaping the thing
@@ -5215,110 +5285,188 @@ theorem form_for_us (form self : C) (inThing inLord : C → Prop)
   cases forUs
   exact ⟨⟨_,labour,lordship⟩,fun _ => Iff.rfl⟩
 
+/-- IV B, ¶197, GW 9, 116–117. A concept has determinate content. Hegel locates freedom in
+being immediately at one with the content as grasped. In the case of a representation one
+would still need to recall separately that it is one's representation. -/
+theorem atHomeInTheConcept :
+    ∀ (A O C : Type) (thinks atHome freeIn : A → O → Prop) (content : O → C → Prop) (grasps
+      immediatelyOwn : A → C → Prop), (∀ (a : A) (o : O), (thinks a o) → (∃ (c : C), (content o c)
+      ∧ (grasps a c))) → (∀ (a : A) (c : C), (grasps a c) → (immediatelyOwn a c)) → (∀ (a : A) (o
+      : O) (c : C), (content o c) → (immediatelyOwn a c) → (atHome a o)) → (∀ (a : A) (o : O),
+      (thinks a o) → (atHome a o) → (freeIn a o)) → (∀ (a : A) (o : O), (thinks a o) → (freeIn a
+      o) ∧ (∃ (c : C), (content o c) ∧ (grasps a c) ∧ (immediatelyOwn a c))) := by
+  intro A O C thinks atHome freeIn content grasps immediatelyOwn thinking mine together free a o h
+  obtain ⟨c,specific,known⟩ := thinking a o h
+  have own := mine a c known
+  exact ⟨free a o h (together a o c specific own),c,specific,known,own⟩
 
+/-- IV B, ¶200, GW 9, 118. Hegel distinguishes the tasks of the acting and the thinking
+individual. When asked for a criterion the Stoic appeals to rationality. Thought abstracted
+from the manifold has its determinacy given to it. This is the premise on which Hegel
+criticizes the reply. -/
+theorem contentForActionAndThought :
+    ∀ (C : Type) (suppliedByThought givenFromOutside good trueContent : C → Prop) (guidesAction
+      graspsWorld : Prop), (guidesAction → (∃ (c : C), (good c) ∧ (suppliedByThought c))) →
+      (graspsWorld → (∃ (c : C), (trueContent c) ∧ (suppliedByThought c))) → (∀ (c : C), (good c)
+      ∨ (trueContent c) → (givenFromOutside c)) → (∀ (c : C), (givenFromOutside c) →
+      ¬suppliedByThought c) → ¬guidesAction ∧ ¬graspsWorld := by
+  intro C suppliedByThought givenFromOutside good trueContent guidesAction graspsWorld action world givenContent external
+  constructor
+  · intro h
+    obtain ⟨c,worth,origin⟩ := action h
+    exact external c (givenContent c (Or.inl worth)) origin
+  · intro h
+    obtain ⟨c,truth,origin⟩ := world h
+    exact external c (givenContent c (Or.inr truth)) origin
 
+/-- IV B, ¶¶200–201, GW 9, 118–119. The expression “alien” shifts its application in paragraph
+200. A content ceases to stand over against consciousness as an alien being when thought. The
+determinate concept retains as alien the very determinacy that it receives. This supplies the
+premise about the source of content in the preceding argument. -/
+theorem determinacyOfTheGivenConcept :
+    ∀ (C D : Type) (thought alienBeing good trueContent suppliedByThought : C → Prop)
+      (determinedBy : C → D → Prop) (given : D → Prop) (guidesAction graspsWorld : Prop), (∀ (c :
+      C), (good c) ∨ (trueContent c) → (thought c)) → (∀ (c : C), (thought c) → ¬alienBeing c) →
+      (∀ (c : C), (thought c) → (∃ (d : D), (determinedBy c d))) → (∀ (c : C) (d : D), (thought c)
+      → (determinedBy c d) → (given d)) → (∀ (c : C) (d : D), (determinedBy c d) → (given d) →
+      ¬suppliedByThought c) → (guidesAction → (∃ (c : C), (good c) ∧ (suppliedByThought c))) →
+      (graspsWorld → (∃ (c : C), (trueContent c) ∧ (suppliedByThought c))) → (∀ (c : C), (thought
+      c) → ¬alienBeing c ∧ (∃ (d : D), (determinedBy c d) ∧ (given d))) ∧ ¬guidesAction ∧
+      ¬graspsWorld := by
+  intro C D thought alienBeing good trueContent suppliedByThought determinedBy given guidesAction graspsWorld considers remove determinate source external action world
+  have receives : ∀ c, thought c → ¬alienBeing c ∧ ∃ d, determinedBy c d ∧ given d := by
+    intro c h
+    obtain ⟨d,specific⟩ := determinate c h
+    exact ⟨remove c h,d,specific,source c d h specific⟩
+  refine ⟨receives,contentForActionAndThought C suppliedByThought
+    (fun c => ∃ d, determinedBy c d ∧ given d) good trueContent guidesAction graspsWorld
+    action world (fun c h => (receives c (considers c h)).2) ?_⟩
+  intro c h
+  obtain ⟨d,specific,received⟩ := h
+  exact external c d specific received
 
+/-- IV B, ¶¶202–204, GW 9, 119–120. Hegel names perception and the attempts to hold fast to a
+truth in danger of being lost. In scepticism consciousness itself carries out the negative
+movement. That movement concerns its own comportment towards what passes for real. -/
+theorem negatingHowTheObjectCounts :
+    ∀ (A O R : Type) (questions : A → O → Prop) (takesAsReal : A → O → R → Prop) (setsAside : A →
+      R → Prop) (a : A), (∀ (o : O), (questions a o) → (∃ (r : R), (takesAsReal a o r))) → (∀ (o :
+      O) (r : R), (questions a o) → (takesAsReal a o r) → (setsAside a r)) → (∀ (o : O),
+      (questions a o) → (∃ (r : R), (takesAsReal a o r) ∧ (setsAside a r))) := by
+  intro A O R questions takesAsReal setsAside a attitude scope o h
+  obtain ⟨r,how⟩ := attitude o h
+  exact ⟨r,how,scope o r h how⟩
 
+/-- IV B, ¶205, GW 9, 121. Hegel begins with the existence of the utterance that pronounces
+absolute vanishing. In the examples that follow, seeing and hearing are activities the speaker
+actually engages in. Declaring them null is a judgment of the subject concerning them. -/
+theorem speakingAndSeeing :
+    ∀ (A E K : Type) (proclaimsVanishing : A → E → Prop) (declaresNull : A → K → Prop) (engages :
+      A → K → Prop) (does : A → E → Prop) (occurs : E → Prop) (a : A) (seeing hearing : K), (∃ (e
+      : E), (proclaimsVanishing a e)) → (∀ (e : E), (proclaimsVanishing a e) → (does a e)) → (∀ (e
+      : E), (does a e) → (occurs e)) → ((declaresNull a seeing) ∧ (declaresNull a hearing)) →
+      ((engages a seeing) ∧ (engages a hearing)) → (∃ (e : E), (proclaimsVanishing a e) ∧ (does a
+      e) ∧ (occurs e)) ∧ (∀ (k : K), k = seeing ∨ k = hearing → (declaresNull a k) ∧ (engages a
+      k)) := by
+  intro A E K proclaimsVanishing declaresNull engages does occurs a seeing hearing saying deed actual denial practice
+  obtain ⟨e,says⟩ := saying
+  have speaks := deed e says
+  refine ⟨⟨e,says,speaks,actual e speaks⟩,?_⟩
+  intro k casesOf
+  rcases casesOf with rfl | rfl
+  · exact ⟨denial.1,practice.1⟩
+  · exact ⟨denial.2,practice.2⟩
 
-/-- p. 117.  On the reconstructed conceptual reading, an object counts as alien
-exactly when its content is not owned as the subject's concept. -/
-def ConceptualFreedom (owns : A → C → Prop) (alien : A → C → Prop) (a : A) :=
-  ∀ c, alien a c ↔ ¬ owns a c
+/-- IV B, ¶¶204–205, GW 9, 120–121. The sceptic's tranquillity is sustained in the movement
+that makes fixed determinations vanish. Hegel traces the return to contingency to the fact
+that this activity of negating always has particular things to deal with. -/
+theorem tranquillityInNegation :
+    ∀ (A D : Type) (assured : A → Prop) (negates occupiedWith : A → D → Prop) (contingent : D →
+      Prop), (∀ (a : A), (assured a) → (∃ (d : D), (contingent d) ∧ (negates a d))) → (∀ (a : A)
+      (d : D), (negates a d) → (occupiedWith a d)) → (∀ (a : A), (assured a) → (∃ (d : D),
+      (contingent d) ∧ (negates a d) ∧ (occupiedWith a d))) := by
+  intro A D assured negates occupiedWith contingent movement concerns a calm
+  obtain ⟨d,detail,act⟩ := movement a calm
+  exact ⟨d,detail,act,concerns a d act⟩
 
-theorem owned_concept_is_not_alien {owns alien : A → C → Prop} {a : A} {c : C}
-    (free : ConceptualFreedom owns alien a) (owned : owns a c) :
-    ¬ alien a c := by
-  intro h
-  exact (free c).1 h owned
+/-- IV B, ¶205, GW 9, 121. Hegel's second turn is prompted by confronting the sceptic with the
+inequality just asserted. The connection between the turns is the particular assertion taken
+up again. What returns is the assertion of equality. -/
+theorem answeringWhatWasJustSaid :
+    ∀ (U : Type) (equalClaim unequalClaim putToSceptic : U → Prop) (answer : U → U → Prop) (u :
+      U), (equalClaim u) → (putToSceptic u) → (∀ (x : U), (equalClaim x) → (putToSceptic x) → (∃
+      (y : U), (answer y x) ∧ (unequalClaim y))) → (∀ (y : U), (answer y u) → (unequalClaim y) →
+      (putToSceptic y)) → (∀ (y : U), (unequalClaim y) → (putToSceptic y) → (∃ (z : U), (answer z
+      y) ∧ (equalClaim z))) → (∃ (v w : U), (answer v u) ∧ (unequalClaim v) ∧ (putToSceptic v) ∧
+      (answer w v) ∧ (equalClaim w)) := by
+  intro U equalClaim unequalClaim putToSceptic answer u given shown first confront second
+  obtain ⟨v,vu,inequality⟩ := first u given shown
+  have challenge := confront v vu inequality
+  obtain ⟨w,wv,equality⟩ := second v inequality challenge
+  exact ⟨v,w,vu,inequality,challenge,wv,equality⟩
 
-/-- pp. 117–118.  A criterion that is nothing but one constant form cannot
-accept one content and reject another.  This formalizes the text's complaint
-about Stoicism's contentless criterion without assuming which content is true. -/
-theorem constant_criterion_has_no_determinate_contrast
-    (criterion : C → Bool) (constant : ∀ x y, criterion x = criterion y)
-    (x y : C) :
-    ¬ (criterion x = true ∧ criterion y = false) := by
-  rintro ⟨hx,hy⟩
-  have := constant x y
-  simp [hx,hy] at this
+/-- IV B, ¶¶207–209, GW 9, 122–123. Victory turns into defeat because the ascent is itself the
+act of this consciousness. The individual it seeks to be rid of reappears in its very
+consciousness of the unchangeable. The quantifiers range over the experience Hegel is
+describing. -/
+theorem individualityInTheAscent :
+    ∀ (A E : Type) (rises consciousOfSelf : A → E → Prop) (presentTo asIndividual : A → E → Prop)
+      (a : A), (∀ (e : E), (rises a e) → (consciousOfSelf a e)) → (∀ (e : E), (rises a e) →
+      (consciousOfSelf a e) → (asIndividual a e)) → (∀ (e : E), (presentTo a e) → (rises a e)) →
+      (∃ (e : E), (presentTo a e)) → (∃ (e : E), (presentTo a e) ∧ (asIndividual a e)) ∧ ¬(∃ (e :
+      E), (presentTo a e) ∧ ¬asIndividual a e) := by
+  intro A E rises consciousOfSelf presentTo asIndividual a own individual ascent experienced
+  have both : ∀ e, presentTo a e → asIndividual a e :=
+    fun e h => individual e (ascent e h) (own e (ascent e h))
+  obtain ⟨e,h⟩ := experienced
+  exact ⟨⟨e,h,both e h⟩,fun ⟨f,p,missing⟩ => missing (both f p)⟩
 
-/-- p. 118.  Abstract withdrawal can leave the supplied content untouched.
-Hence declaring all content “thought” does not itself select good from bad. -/
-theorem abstraction_can_preserve_arbitrary_content (content : C → Prop) :
-    ∃ thought : C → Prop, ∀ c, thought c ↔ content c :=
-  ⟨content, fun _ => Iff.rfl⟩
+/-- IV B, ¶¶210–211, GW 9, 123. In the second of Hegel's three descriptions the unchangeable
+appears as an individual like the one seeking it. The third says that this individual finds
+itself in the unchangeable. Paragraph 211 explicitly limits what has so far emerged to
+appearances for the divided consciousness. -/
+theorem thisIndividualInTheUnchangeable :
+    ∀ (A E : Type) (appearsIn : E → A → Prop) (findsSelf reconciled : A → E → Prop) (a : A) (u v :
+      E), (∃ (b : A), (appearsIn u b)) → ¬appearsIn u a → (findsSelf a v) → (∀ (x : A) (e : E),
+      (findsSelf x e) → (appearsIn e x) ∧ (reconciled x e)) → (∃ (b : A), b ≠ a ∧ (appearsIn u b))
+      ∧ ¬findsSelf a u ∧ u ≠ v ∧ (appearsIn v a) ∧ (reconciled a v) := by
+  intro A E appearsIn findsSelf reconciled a u v embodied other found meaning
+  obtain ⟨b,there⟩ := embodied
+  obtain ⟨own,peace⟩ := meaning a v found
+  have notYet : ¬findsSelf a u := fun h => other (meaning a u h).1
+  exact ⟨⟨b,fun eq => other (eq ▸ there),there⟩,notYet,fun eq => other (eq.symm ▸ own),own,peace⟩
 
-/-- pp. 119–120.  Scepticism differs from an external disappearance: it treats
-negation as the subject's own act.  The equivalence is a reconstruction of that
-ownership condition, not a derivation of universal falsity. -/
-def SelfNegation (denies : A → C → Prop) (fixed : C → Prop) (a : A) :=
-  ∀ c, denies a c ↔ fixed c
+/-- IV B, ¶¶212–213, GW 9, 123–124. In paragraph 212 taking a sensible individual shape seems
+to bring the unchangeable nearer. Hegel locates the obstacle to present union in the very
+shape that gave rise to the hope. The restriction concerns the attempt to possess this
+sensible individual. -/
+theorem hopeAndDistanceInOneShape :
+    ∀ (F : Type) (shape groundsHope contingent fulfils : F → Prop), (∃ (f : F), (shape f)) → (∀ (f
+      : F), (shape f) → (groundsHope f) ∧ (contingent f)) → (∀ (f : F), (contingent f) → ¬fulfils
+      f) → (∃ (f : F), (shape f) ∧ (groundsHope f) ∧ ¬fulfils f) ∧ ¬(∃ (f : F), (shape f) ∧
+      (fulfils f)) := by
+  intro F shape groundsHope contingent fulfils appears twoSides barrier
+  obtain ⟨f,shown⟩ := appears
+  obtain ⟨hope,actual⟩ := twoSides f shown
+  exact ⟨⟨f,shown,hope,barrier f actual⟩,fun ⟨g,h,done⟩ => barrier g (twoSides g h).2 done⟩
 
-theorem self_negation_supplies_the_act {denies : A → C → Prop}
-    {fixed : C → Prop} {a : A} (h : SelfNegation denies fixed a)
-    {c : C} (hc : fixed c) : denies a c :=
-  (h c).2 hc
-
-/-- pp. 120–121.  The speech act “seeing is null” is still performed by a
-seeing subject.  If the thesis applies to every present act, it contradicts the
-present performance; the contradiction is not hidden in a premise asserting
-the conclusion. -/
-theorem nullity_of_every_present_act_conflicts_with_performance
-    {present null : A → Prop} {a : A}
-    (performs : present a) (nullifies : ∀ x, present x → null x)
-    (exclusive : ∀ x, null x → ¬ present x) : False :=
-  exclusive a (nullifies a performs) performs
-
-/-- p. 121.  A description as unchanging and a witnessed change cannot both
-hold under the same state function. -/
-def Unchanging (state : A → C) := ∀ x y, state x = state y
-
-theorem unchanging_and_changed_are_incompatible {state : A → C} {x y : A}
-    (same : Unchanging state) (changed : state x ≠ state y) : False :=
-  changed (same x y)
-
-/-- pp. 121–122.  The oscillation between the equal and the contingent can be
-represented by an involution with no fixed point.  Returning after two steps
-does not amount to reconciliation at either step. -/
-theorem oscillation_can_return_without_rest {turn : C → C}
-    (returns : ∀ c, turn (turn c) = c)
-    (noRest : ∀ c, turn c ≠ c) (c : C) :
-    turn (turn c) = c ∧ turn c ≠ c :=
-  ⟨returns c, noRest c⟩
-
-/-- p. 122.  When victory means eliminating the mutable side on which the
-victor stands, success destroys the condition under which success is possessed. -/
-theorem victory_can_be_defeat {mutable wins : A → Prop} {a : A}
-    (side : mutable a) (victoryEliminates : ∀ x, wins x → ¬ mutable x)
-    (winsNow : wins a) : False :=
-  victoryEliminates a winsNow side
-
-/-- p. 123.  Opposition to an immutable essence does not yet identify this
-individual with it.  The third relation therefore needs more than the first. -/
-theorem opposition_does_not_supply_identification {opposed identified : A → Prop}
-    {a : A} (h : opposed a) :
-    opposed a ∧ (identified a ∨ ¬ identified a) :=
-  ⟨h, Classical.em (identified a)⟩
-
-/-- pp. 123–124.  Taking the immutable to have an individual shape can leave
-the present subject outside that shape.  Incarnation alone is not the requested
-identity. -/
-theorem shaped_immutable_can_remain_other {isShape : O → Prop}
-    {belongs : A → O → Prop} {a : A} {o : O}
-    (shape : isShape o) (apart : ¬ belongs a o) :
-    isShape o ∧ ¬ belongs a o :=
-  ⟨shape,apart⟩
-
-/-- p. 124.  A sensible individual located only at a past time is not thereby
-present now.  The temporal distance is preserved rather than cancelled by the
-mere claim that this individual bears the immutable. -/
-theorem past_location_does_not_make_present {atTime : O → Nat → Prop}
-    {o : O} {past now : Nat} (different : past ≠ now)
-    (located : atTime o past) (unique : ∀ t, atTime o t → t = past) :
-    atTime o past ∧ ¬ atTime o now := by
-  refine ⟨located, ?_⟩
-  intro h
-  exact different (unique now h).symm
+/-- IV B, ¶212, GW 9, 124. Hegel specifies a temporal loss and a continuing spatial distance.
+The domain is restricted to the individual manifestation sought by this consciousness. Both
+determinations are taken from his account of that relation. -/
+theorem distanceOfTheSensibleIndividual :
+    ∀ (O T : Type) (sensible : O → Prop) (appeared vanished remote presentHere presentNow : O → T
+      → Prop) (before : T → T → Prop) (now : T), (∀ (x : O), (sensible x) → (∃ (t : T), (before t
+      now) ∧ (appeared x t) ∧ (remote x t))) → (∀ (x : O) (t : T), (sensible x) → (before t now) →
+      (appeared x t) → (vanished x now)) → (∀ (x : O) (t : T), (sensible x) → (before t now) →
+      (remote x t) → (remote x now)) → (∀ (x : O), (presentHere x now) → ¬remote x now) → (∀ (x :
+      O), (presentNow x now) → ¬vanished x now) → (∀ (x : O), (sensible x) → (∃ (t : T), (before t
+      now) ∧ (appeared x t)) ∧ (vanished x now) ∧ (remote x now) ∧ ¬presentHere x now ∧
+      ¬presentNow x now) := by
+  intro O T sensible appeared vanished remote presentHere presentNow before now past gone persists here current x actual
+  obtain ⟨t,earlier,was,far⟩ := past x actual
+  have lost := gone x t actual earlier was
+  have still := persists x t actual earlier far
+  exact ⟨⟨t,earlier,was⟩,lost,still,fun h => here x h still,fun h => current x h lost⟩
 
 end PhilosophyLean.Spirit.SelfConsciousness
 
@@ -6114,28 +6262,47 @@ namespace PhilosophyLean.Spirit.Passage
 
 variable {X Y A : Type}
 
-/- GW 9, 125–132. Three assessments of one act. A report can transmit
-a general rule without making the actor see it as his own. -/
-theorem gratitude_retains_agency {actor : X → A} {a : A} {thanks : X}
-    (own : actor thanks = a) (renounce : X → Prop) (h : renounce thanks) :
-    ¬ ∀ x, renounce x → actor x ≠ a := fun k => k thanks h own
+/-- IV B, ¶¶222–223, GW 9, 128–129. Paragraph 222 calls giving thanks the individual's own
+doing. The two occurrences of agency belong to the deed and to the act of thanking for it. The
+movement thus returns to individuality even in the acknowledgment meant to set it aside. -/
+theorem givingThanksIsAnAct :
+    ∀ (A E : Type) (thanksFor : A → A → E → E → Prop) (performed credited feelsOwnActivity : A → E
+      → Prop) (a u : A), (∀ (e t : E), (thanksFor a u e t) → (credited u e) ∧ (performed a t)) →
+      (∀ (e : E), (performed a e) → (feelsOwnActivity a e)) → (∃ (e t : E), (performed a e) ∧
+      (thanksFor a u e t)) → (∃ (e t : E), (performed a e) ∧ (credited u e) ∧ (thanksFor a u e t)
+      ∧ (performed a t) ∧ (feelsOwnActivity a t)) := by
+  intro A E thanksFor performed credited feelsOwnActivity a u meaning feels offered
+  obtain ⟨e,t,done,gives⟩ := offered
+  obtain ⟨credit,act⟩ := meaning e t gives
+  exact ⟨e,t,done,credit,gives,act,feels t act⟩
 
-def Enacts (rule : X → Y) (deed : X → Y) := ∀ x, deed x = rule x
+/-- IV B, ¶¶227–229, GW 9, 129–130. Hegel speaks of relinquishing the freedom of decision and
+with it the guilt of the action. The inference records the standpoint of this consciousness.
+The objective side of action is discussed separately. -/
+theorem decisionAndResponsibility :
+    ∀ (A E : Type) (follows entrusts shiftsGuilt : A → A → E → Prop) (decidesForItself : A → E →
+      Prop) (i : A), (∀ (m : A) (e : E), (follows i m e) → (entrusts i m e)) → (∀ (m : A) (e : E),
+      (entrusts i m e) → ¬decidesForItself i e ∧ (shiftsGuilt i m e)) → (∀ (e : E), (∃ (m : A),
+      (follows i m e)) → ¬decidesForItself i e ∧ (∃ (m : A), (follows i m e) ∧ (shiftsGuilt i m
+      e))) := by
+  intro A E follows entrusts shiftsGuilt decidesForItself i obeys decision e counsel
+  obtain ⟨m,acts⟩ := counsel
+  obtain ⟨notOwn,responsible⟩ := decision m e (obeys m e acts)
+  exact ⟨notOwn,m,acts,responsible⟩
 
-theorem counsel_transfer {rule advice deed : X → Y} (obey : Enacts advice deed) :
-    Enacts rule deed ↔ Enacts rule advice := by
-  constructor
-  · exact fun h x => (obey x).symm.trans (h x)
-  · exact fun h x => (obey x).trans (h x)
-
-theorem borrowed_rule (rule : X → Bool) (x : X) :
-    ∃ advice deed privateRule : X → Bool, Enacts advice deed ∧ Enacts rule advice ∧
-      Enacts rule deed ∧ ¬ Enacts privateRule deed := by
-  have follow : Enacts rule rule := fun _ => rfl
-  refine ⟨rule,rule,fun t => !(rule t),follow,follow,(counsel_transfer follow).mpr follow,?_⟩
-  intro h
-  have bad : rule x = !(rule x) := h x
-  cases eq : rule x <;> rw [eq] at bad <;> contradiction
+/-- IV B–V, ¶¶230–231, GW 9, 131–132. In paragraph 230 the positive significance of
+relinquishing the individual will is explicit at the level of the concept. For this
+consciousness it is the will of the other extreme conveyed as counsel. Universal here concerns
+the will posited in the act of renunciation. -/
+theorem universalWillAsCounsel :
+    ∀ (E M : Type) (sacrifices givesUpWill universalInItself takenAsAnothers seesAsOwn : E → Prop)
+      (advises : M → E → Prop), (∀ (e : E), (sacrifices e) → (givesUpWill e)) → (∀ (e : E),
+      (givesUpWill e) → (universalInItself e) ∧ (takenAsAnothers e)) → (∀ (e : E),
+      (takenAsAnothers e) → ¬seesAsOwn e ∧ (∃ (m : M), (advises m e))) → (∀ (e : E), (sacrifices
+      e) → (universalInItself e) ∧ ¬seesAsOwn e ∧ (∃ (m : M), (advises m e))) := by
+  intro E M sacrifices givesUpWill universalInItself takenAsAnothers seesAsOwn advises sacrifice meaning mediation e act
+  obtain ⟨positive,other⟩ := meaning e (sacrifice e act)
+  exact ⟨positive,mediation e other⟩
 
 /- V. Observations as maps. Interventions may separate inputs
 previously assigned the same material description. -/
@@ -6601,61 +6768,79 @@ namespace PhilosophyLean.Spirit.Devotion
 open SelfConsciousness
 variable {A X Y Z : Type}
 
-/- GW 9, 125–126. Shared predicates of individuality do not locate the
-speaker in the object. The past bearer and the current trace are distinct. -/
-theorem traceToday {located : X → Nat → Prop} {past now : Nat} {x grave : X}
-    (earlier : past < now) (was : located x past) (only : ∀ t, located x t → t = past)
-    (trace : located grave now) :
-    grave ≠ x ∧ ¬ ∃ y, y = x ∧ located y now := by
-  have absent := (past_location_does_not_make_present (now := now)
-    (Nat.ne_of_lt earlier) was only).2
-  exact ⟨fun e => absent (e ▸ trace), fun ⟨_,e,h⟩ => absent (e ▸ h)⟩
+/-- IV B, ¶¶216–218, GW 9, 125–126. Hegel extends the difficulty to the grave itself. What is
+given up is seeking the individual as an actual sensible object or holding on to it as
+vanished. Only then is consciousness capable of finding individuality as universal. -/
+theorem relinquishingTheGrave :
+    ∀ (O : Type) (present sensible lasting : O → Prop) (grave : O) (relinquishes canFindUniversal
+      : Prop), (present grave) → (sensible grave) → (∀ (x : O), (sensible x) → ¬lasting x) →
+      ((present grave) → ¬lasting grave → relinquishes) → (relinquishes → canFindUniversal) →
+      ((present grave) ∧ ¬lasting grave) ∧ relinquishes ∧ canFindUniversal := by
+  intro O present sensible lasting grave relinquishes canFindUniversal here actual passing learns capable
+  have loss := passing grave actual
+  have letsGo := learns here loss
+  exact ⟨⟨here,loss⟩,letsGo,capable letsGo⟩
 
-/- 127–130. A work, and a new act crediting its efficacy to the giver.
-Retaining the act distinguishes the agent even after the credit
-is reassigned. The adviser can replace the decision without taking the fruit. -/
-def following (advice : X) (state : X × Y) := (advice, state.2)
+/-- IV B, ¶¶219–221, GW 9, 127–128. The world is sacred to this consciousness as a shape of
+the unchangeable. On the active side the change is the individual's doing, but the powers at
+work count for it as a gift. This prepares the attribution of the whole movement to the other
+extreme. -/
+theorem powersAndWorldAsGifts :
+    ∀ (A O K : Type) (changes : A → O → Prop) (uses : A → O → K → Prop) (relinquished : O → Prop)
+      (granted : A → K → Prop) (a : A), (∀ (x : O), (changes a x) → (relinquished x)) → (∀ (x :
+      O), (changes a x) → (∃ (k : K), (uses a x k))) → (∀ (x : O) (k : K), (uses a x k) → (granted
+      a k)) → (∀ (x : O), (changes a x) → (relinquished x) ∧ (∃ (k : K), (uses a x k) ∧ (granted a
+      k))) := by
+  intro A O K changes uses relinquished granted a world power gift x act
+  obtain ⟨k,employed⟩ := power x act
+  exact ⟨world x act,k,employed,gift x k employed⟩
 
-theorem thanksAndCounsel {work : A → Y} {mark : Y → A}
-    (read : ∀ a, mark (work a) = a) {a b : A} (different : a ≠ b)
-    (advice : X) (choose : A → X) (donor : A) :
-    (a, donor) ≠ (b, donor) ∧
-    following advice (choose a, work a) ≠ following advice (choose b, work b) ∧
-    following advice (choose a, work b) = following advice (choose b, work b) := by
-  have h : work a ≠ work b := fun e => different ((read a).symm.trans ((congrArg mark e).trans (read b)))
-  exact ⟨fun e => different (congrArg Prod.fst e), fun e => h (congrArg Prod.snd e), rfl⟩
+/-- IV B, ¶¶224–226, GW 9, 129. In paragraph 225 the struggle itself gives the animal
+functions a central place in the individual's concern. Paragraph 226 takes up this very effort
+to annihilate its actual existence and specifies what mediates it. The relation thus
+established is positive in itself. -/
+theorem absorbedInCombatingItself :
+    ∀ (F : Type) (bodily seesEnemy combats dwellsOn important thinksOfUnchangeable related : F →
+      Prop), (∃ (f : F), (bodily f) ∧ (seesEnemy f)) → (∀ (f : F), (bodily f) → (seesEnemy f) →
+      (combats f)) → (∀ (f : F), (combats f) → (dwellsOn f) ∧ (thinksOfUnchangeable f)) → (∀ (f :
+      F), (dwellsOn f) → (important f)) → (∀ (f : F), (thinksOfUnchangeable f) → (related f)) → (∃
+      (f : F), (bodily f) ∧ (combats f) ∧ (dwellsOn f) ∧ (important f) ∧ (related f)) := by
+  intro F bodily seesEnemy combats dwellsOn important thinksOfUnchangeable related encounter fight effort matters relation
+  obtain ⟨f,physical,enemy⟩ := encounter
+  have struggle := fight f physical enemy
+  obtain ⟨attention,thought⟩ := effort f struggle
+  exact ⟨f,physical,struggle,attention,matters f attention,relation f thought⟩
 
-/- 129. Monitoring a function whenever one sets out to suppress it.
-The recurrence concerns attention, not recurrence of the bodily event. -/
-theorem fixation (attend oppose : Nat → Prop)
-    (initial : attend 0) (strive : ∀ t, attend t → oppose t)
-    (review : ∀ t, oppose t → attend (t+1)) :
-    ¬ ∃ n, ∀ t, n ≤ t → ¬ attend t := by
-  have always : ∀ t, attend t := by
-    intro t
-    induction t with
-    | zero => exact initial
-    | succ t ih => exact review t (strive t ih)
-  rintro ⟨n,off⟩
-  exact off n (Nat.le_refl n) (always n)
+/-- IV B, ¶¶228–229, GW 9, 130. Paragraph 228 follows the deed from the willing of the agent
+to what is still the agent's own on the side of the object. Paragraph 229 lists a positive
+undertaking along with the three renunciations and says that only actual sacrifice verifies
+self-renunciation. -/
+theorem renouncingMoreThanDecision :
+    ∀ (E : Type) (obeys yieldsDecision keepsFruit yieldsPossession forgoesEnjoyment unfamiliarWork
+      complete relinquished : E → Prop), (∀ (e : E), (obeys e) → (yieldsDecision e)) → (∀ (e : E),
+      (keepsFruit e) → ¬yieldsPossession e) → (∀ (e : E), (complete e) → (yieldsDecision e) ∧
+      (yieldsPossession e) ∧ (forgoesEnjoyment e) ∧ (unfamiliarWork e)) → (∀ (e : E),
+      (relinquished e) → (complete e)) → (∀ (e : E), (obeys e) → (keepsFruit e) → (yieldsDecision
+      e) ∧ ¬relinquished e) ∧ (∀ (e : E), (relinquished e) → (yieldsDecision e) ∧
+      (yieldsPossession e) ∧ (forgoesEnjoyment e) ∧ (unfamiliarWork e)) := by
+  intro E obeys yieldsDecision keepsFruit yieldsPossession forgoesEnjoyment unfamiliarWork complete relinquished follow retain moments requiresSacrifice
+  have allMoments := fun e h => moments e (requiresSacrifice e h)
+  exact ⟨fun e h k => ⟨follow e h,fun r => retain e k (allMoments e r).2.1⟩,allMoments⟩
 
-/- 130–132. Universality is tested only as independence from a private
-standpoint. Where each party has an adviser, agreement is needed on the
-advisers actually heard, not on every possible adviser. -/
-theorem adviceRange (hear : A → X) (counsel : X → Y) :
-    (∀ a b, counsel (hear a) = counsel (hear b)) ↔
-    ∀ x y, (∃ a, hear a = x) → (∃ b, hear b = y) → counsel x = counsel y := by
-  constructor
-  · rintro all _ _ ⟨a,rfl⟩ ⟨b,rfl⟩
-    exact all a b
-  · exact fun h a b => h _ _ ⟨a,rfl⟩ ⟨b,rfl⟩
-
-theorem distinctAdviser :
-    ∃ hear : Bool → Bool, (∀ a, hear a ≠ a) ∧ ¬ ∀ a b, id (hear a) = id (hear b) := by
-  refine ⟨Bool.not, by decide, ?_⟩
-  intro all
-  have h : true = false := all false true
-  cases h
+/-- IV B–V, ¶¶227, 230–231, GW 9, 129–132. At the opening of chapter V the middle that knows
+both extremes relates them. The content it expresses differs with the addressee. Hegel
+identifies the unity conscious of both in the middle of the syllogism. -/
+theorem whatTheMiddleSaysToEach :
+    ∀ (A C : Type) (speaksTo : A → A → C → Prop) (knows : A → A → Prop) (mediates : A → A → A →
+      Prop) (i u : A) (renunciation reconciliation : C), (∃ (m : A), (mediates m i u)) → (∀ (m :
+      A), (mediates m i u) → (speaksTo m u renunciation) ∧ (speaksTo m i reconciliation)) → (∀ (m
+      a : A) (c : C), (mediates m i u) → (speaksTo m a c) → (knows m a)) → (∃ (m : A), (mediates m
+      i u) ∧ (speaksTo m u renunciation) ∧ (speaksTo m i reconciliation) ∧ (knows m i) ∧ (knows m
+      u)) := by
+  intro A C speaksTo knows mediates i u renunciation reconciliation middle message insight
+  obtain ⟨m,h⟩ := middle
+  obtain ⟨toU,toI⟩ := message m h
+  exact ⟨m,h,toU,toI,insight m i reconciliation h toI,insight m u renunciation h toU⟩
 
 /- 132–134. Instantaneous assurances and the path they leave behind. -/
 theorem twoCertainties {p : X → Prop} {first last : X} (old : p first) (new : ¬ p last) :
@@ -6664,8 +6849,9 @@ theorem twoCertainties {p : X → Prop} {first last : X} (old : p first) (new : 
       (∀ x, ¬ p x → verdict x = false) ∧ (∀ x y, verdict x = verdict y) := by
   refine ⟨result_without_becoming old new, ?_⟩
   rintro ⟨rule,h,k,c⟩
-  exact SelfConsciousness.constant_criterion_has_no_determinate_contrast
-    rule c first last ⟨h _ old,k _ new⟩
+  have clash : true = false :=
+    (h first old).symm.trans ((c first last).trans (k last new))
+  exact Bool.noConfusion clash
 
 /- 135–138. Fixed ownership cannot supply the missing differences. -/
 theorem abstractMine (mine : X → Y) (same : ∀ x y, mine x = mine y)

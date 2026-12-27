@@ -6,11 +6,11 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 375 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 378 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 375 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 378 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 30 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 18 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -27,7 +27,7 @@
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KpV](notes/companion/KpV.md) | 8 | 4（50.0%） | 2 | 0 | 2 | 6/8（75.0%） | 4 |
 | [康德的版本异文、转录与推理条件](notes/Kant-editions.md) · [KU](notes/companion/KU.md) | 13 | 7（53.8%） | 4 | 0 | 2 | 11/13（84.6%） | 6 |
 | [黑格尔　次切线的作图与按序背诵](notes/HegelStudy.md) · [HegelStudy](notes/companion/HegelStudy.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
-| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 6 |
+| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 9 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [Enz](notes/companion/Enz.md) | 23 | 16（69.6%） | 5 | 0 | 2 | 21/23（91.3%） | 7 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [GPR](notes/companion/GPR.md) | 17 | 14（82.4%） | 3 | 0 | 0 | 17/17（100.0%） | 4 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [WdL](notes/companion/WdL.md) | 47 | 31（66.0%） | 14 | 0 | 2 | 45/47（95.7%） | 16 |
@@ -1899,19 +1899,7 @@ C20-112　有差异　任意两个情形相等确实允许空集，但公式在�
 
 ### Inquiry
 
-**[Recheck.Inquiry.Scope.localUse](notes/companion/Inquiry.md#s1)**
-
-~~~text
-Recheck.Inquiry.Scope.here Recheck.Inquiry.Scope.standing = Recheck.Inquiry.Scope.here PhilosophyLean.Velleman.AristotleInBali.inForceAt ∧ Recheck.Inquiry.Scope.standing PhilosophyLean.Velleman.AristotleInBali.Place.podunk PhilosophyLean.Velleman.AristotleInBali.Place.quintopino PhilosophyLean.Velleman.AristotleInBali.Language.spanish ∧ ¬PhilosophyLean.Velleman.AristotleInBali.inForceAt PhilosophyLean.Velleman.AristotleInBali.Place.podunk PhilosophyLean.Velleman.AristotleInBali.Place.quintopino PhilosophyLean.Velleman.AristotleInBali.Language.spanish
-~~~
-
-所读回译　只看在当地说当地话，两条规则的判定完全相同。身在 Podunk 讲到 Quintopino 的西班牙语，按目的地给出的规则成立，要求当下就在那个地方的规则不成立。
-
-C10-066　有差异　here 只令发言地等于目标地，所谈语言仍可任取。中文的「说当地话」把比较缩到了当地语言。
-
-C19-027　一致　同地时两规则都检验所说语言是否为当地话。异地时，目的地规则认可西班牙语，在场规则不认可。
-
-现行回译　当发言地点和所谈的地点相同时，两条规则在任意地点、任意语言上的判定函数相等。身在 Podunk 谈 Quintopino 的西班牙语时，standing 成立，inForceAt 不成立。
+原题 `Recheck.Inquiry.Scope.localUse` 的命题已更换。见[对照表](REVISIONS.md)。
 
 原题 `Recheck.Inquiry.Translation.back` 的命题已更换。见[对照表](REVISIONS.md)。
 
@@ -2929,19 +2917,9 @@ C11-032　有差异　前提指定人法肯定而神法否定，中文泛称判�
 
 现行回译　若人法对这次行动作肯定判断而神法否定，就没有与这两法逐项都等值的判准。另可在两个布尔项上安排两法，使它们对 true 分别肯定和否定，对 false 则都肯定。
 
-**[Recheck.PhG.cyclesWithoutReversal](notes/companion/PhG.md#s6)**
+原题 `Recheck.PhG.cyclesWithoutReversal` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (f : Bool × Bool → Bool × Bool → Prop), ∃ (g : Bool × Bool → Bool × Bool → Prop), PhilosophyLean.Spirit.SelfConsciousness.LifeCycle f g ∧ (∀ (x : Bool × Bool), (∃ (y : Bool × Bool), f x y) ∧ ∃ (y : Bool × Bool), g x y) ∧ (∀ (x : Bool × Bool), ¬f x x ∧ ¬g x x) ∧ ∀ (x y : Bool × Bool), f x y → ¬g y x
-~~~
-
-所读回译　每项都有成形的来路与去向，也都有消解的来路与去向，仍可让每条成形边的反向都不是消解。
-
-C03-047　有差异　生命周期和每项都有去向合起来给出双向来去，原式还排除两种关系各自的自环，中文漏掉此项。
-
-C12-066　有差异　循环条件结合出边确能给出两类入边，但公式还要求四个位置上两类边均无自环。中文只排除反向的异类边。
-
-现行回译　在四个布尔对上可给出成形和消解两种关系，每项在两种关系中都有来路与去向，两种关系都无自环，且任一成形边的反向都不属于消解。
+原题 `Recheck.PhG.enduringAndRecognized` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.PhG.enoughForEach](notes/companion/PhG.md#s15)**
 
@@ -2957,33 +2935,13 @@ C12-086　有差异　中文说等分仍能覆盖不同需求，只译出存在�
 
 现行回译　任给两人的自然数需求量，都有一项分配使两人所得相等且各自所得不少于所需。两人所需不同时，按各自所需原数分配就不构成等分。
 
-**[Recheck.PhG.opposedAndIdentified](notes/companion/PhG.md#s11)**
+原题 `Recheck.PhG.mutualUnseen` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (opposed : Bool → Prop), ∃ (shape : Unit → Prop), ∃ (belongs : Bool → Unit → Bool → Prop), opposed true ∧ ¬opposed false ∧ shape () ∧ (∀ (w : Bool), ∃ (a : Bool), belongs w () a ∧ ∀ (b : Bool), belongs w () b → b = a) ∧ belongs true () true ∧ ¬belongs false () true ∧ belongs false () false
-~~~
+原题 `Recheck.PhG.noticeEach` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　在对立的一方已有不变者的个别形象、形象且确实属于某人的两个安排中，仍可让对立中的这个人一处认出自己的形象，另一处只见到别人的形象。
+原题 `Recheck.PhG.opposedAndIdentified` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C07-072　有差异　公式只规定每个安排中形象唯一属于谁，中文又写当事人认出自己或看见别人，添了识认关系。
-
-C17-054　有差异　公式只指定一个形象在两种安排中各自唯一的归属。中文把归属进一步说成当事人看见和认出形象。
-
-现行回译　可在两种情形中安排两个当事人与一个形象。只有标为 true 的当事人处于对立中，且唯一的形象确实出现。每种情形中它都只属于一人，在情形 true 中属于当事人 true，在情形 false 中不属于 true 而属于 false。
-
-**[Recheck.PhG.shapeAndOwner](notes/companion/PhG.md#s16)**
-
-~~~text
-∃ (shape : Unit → Prop), ∃ (owner : Bool → Unit → Bool), shape () ∧ owner true () = true ∧ owner false () ≠ true ∧ ¬PhilosophyLean.Spirit.Expresses (fun (x : Bool) => ()) fun (w : Bool) => owner w () = true
-~~~
-
-所读回译　即使每一形象都唯一属于某个人，仍可给出同一人面对同一形象时相属与不相属的两种安排。
-
-C04-102　一致　每种安排用函数给唯一形象指定一个主人。固定同一人，归属在两安排中一真一假，故无法单凭形象读出归属。
-
-C11-041　有差异　两种安排使同一形象对指定人一属一不属，公式还明说不存在仅凭形象判定相属的读法，中文漏了这一项。
-
-现行回译　可设唯一一个形象确实出现，每种情形给它指定一个所属者。在情形 true 中它属于 true，在情形 false 中不属于 true，因而没有仅凭该形象就能判断它是否属于 true 的读法。
+原题 `Recheck.PhG.shapeAndOwner` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.PhG.unreachable](notes/companion/PhG.md#s3)**
 

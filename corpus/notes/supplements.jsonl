@@ -184,7 +184,7 @@
 {"name": "Recheck.Inquiry.Questions.survives", "back": "若事件有实例且都使 p 成立，甲又在当前表上弱支配乙，则把两者的弱支配比较作为当前答复时，p 满足 Given。p 满足 RCQ 恰在原表有一列满足 p 且甲严格胜乙时。", "limit": "第一道题给出 Given，当前这道题的答复能否保持取决于保留的列。"}
 {"name": "Recheck.Inquiry.Questions.twoQuestions", "back": "若事件有实例且成立时总有 p，则在这套双题安排里，第一题的原答复成立，p 满足 Given。p 满足 RCQ 恰在当前题原表的答复与将它限于 p 后的答复等价时。", "limit": "用第一张表提供 Given 的见证，当前关心的题另有自己的表。"}
 {"name": "Recheck.Inquiry.Questions.whenTied", "back": "若当前表既有 p 列又有非 q 列，表中 p 蕴涵 q，所有 q 列上甲乙同奖，其余列上甲严格胜乙，那么以 p 限定原表作给定题，以原表比较弱支配作当前题，p 满足 Given 却不满足 RCQ。", "limit": "p 无须取遍所有 q 列。只要留下的是同奖的列，严格占优的见证便失去。"}
-{"name": "Recheck.Inquiry.Scope.localUse", "back": "当发言地点和所谈的地点相同时，两条规则在任意地点、任意语言上的判定函数相等。身在 Podunk 谈 Quintopino 的西班牙语时，standing 成立，inForceAt 不成立。", "limit": "说话处所与所谈地点分列，判断沿用两处各有一种当地语言的例子。"}
+{"name": "Recheck.Inquiry.Scope.speakingThere", "back": "设说准某地说哪种语言与报告地点无关，而在金托皮诺说西班牙语的要求只在金托皮诺生效。当地只说西班牙语，交谈又须按听者的语言才让人听懂。于是在波登克能如实说出金托皮诺的语言，却不受这项要求约束。到了当地，为让听者听懂便须讲西班牙语。", "limit": "报告中的地名与要求的适用地点分别入式。最后一项以让当地听者听懂为目的，采用第 40 页简化的交谈条件。"}
 {"name": "Recheck.Inquiry.Speech.after", "back": "得知后还有发言，恰在得知的时刻严格早于末句时。", "limit": "只把严格在得知以后说出的话记作继续。"}
 {"name": "Recheck.Inquiry.Speech.lastWord", "back": "若得知消息与末句同一时刻，发言和已知消息有重叠，得知后却没有继续发言。", "limit": "两个条件在共同端点处分开。"}
 {"name": "Recheck.Inquiry.Speech.overlap", "back": "发言同已知消息的时间有重叠，恰在得知时刻不晚于末句时刻时。", "limit": "从零开始一直发言，得知后消息一直有效。"}

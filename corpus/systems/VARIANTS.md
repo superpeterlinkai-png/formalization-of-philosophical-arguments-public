@@ -68,7 +68,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V4
 
-`SystemTransitions.Desire.renewedKind`　[黑格尔正文第 45 行](Hegel.md#L45) · [Lean 声明与证明](../systems/Transitions.lean#L72)
+`SystemTransitions.Desire.renewedKind`　[黑格尔正文第 49 行](Hegel.md#L49) · [Lean 声明与证明](../systems/Transitions.lean#L72)
 
 若有一个在场的对象被消去，每个被消去者都有同类对象随后在场，且被消去者自身都不再在场，则存在原先在场而被消去的 x 和后来在场的 y，二者同类且相异。
 
@@ -88,7 +88,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V5
 
-`SystemTransitions.Desire.renewalWithoutSurvival`　[黑格尔正文第 45 行](Hegel.md#L45) · [Lean 声明与证明](../systems/Transitions.lean#L81)
+`SystemTransitions.Desire.renewalWithoutSurvival`　[黑格尔正文第 49 行](Hegel.md#L49) · [Lean 声明与证明](../systems/Transitions.lean#L81)
 
 在两个对象、一个种类的安排中，可有在场对象被消去，每个被消去者都有同类后来在场，自己则后来不在场，而且没有任何原先在场者后来还在场。
 
@@ -108,7 +108,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V6
 
-`SystemTransitions.Desire.missingActs`　[黑格尔正文第 53 行](Hegel.md#L53) · [Lean 声明与证明](../systems/Transitions.lean#L99)
+`SystemTransitions.Desire.missingActs`　[黑格尔正文第 61 行](Hegel.md#L61) · [Lean 声明与证明](../systems/Transitions.lean#L99)
 
 设主人对仆人、仆人对自己都作了所说的行动，主人对自己、仆人对主人却都没有做。则两项回应要求合在一起不成立，分开来看也各不成立。
 
@@ -128,7 +128,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V7
 
-`SystemTransitions.Desire.requiredActs`　[黑格尔正文第 53 行](Hegel.md#L53) · [Lean 声明与证明](../systems/Transitions.lean#L106)
+`SystemTransitions.Desire.requiredActs`　[黑格尔正文第 61 行](Hegel.md#L61) · [Lean 声明与证明](../systems/Transitions.lean#L106)
 
 若主人对仆人、仆人对自己已经作了这种行动，两项回应要求同时满足，恰当主人也向自己、仆人也向主人作了这种行动。
 
@@ -148,7 +148,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V8
 
-`SystemTransitions.Tools.selection`　[黑格尔正文第 185 行](Hegel.md#L185) · [Lean 声明与证明](../systems/Transitions.lean#L122)
+`SystemTransitions.Tools.selection`　[黑格尔正文第 211 行](Hegel.md#L211) · [Lean 声明与证明](../systems/Transitions.lean#L122)
 
 给定备选关系、使用关系、起点和目标。每个起点都能选到一个可用且凡使用都达到目标的备选项，当且仅当备选关系中有一个子关系与某一工具条件一起满足手段的各项要求。
 
@@ -168,7 +168,7 @@ And (@PhilosophyLean.KantCritiques.KU.Organized (Prod Bool Bool) PhilosophyLean.
 
 ## V9
 
-`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 185 行](Hegel.md#L185) · [Lean 声明与证明](../systems/Transitions.lean#L138)
+`SystemTransitions.Tools.oneSuitable`　[黑格尔正文第 211 行](Hegel.md#L211) · [Lean 声明与证明](../systems/Transitions.lean#L138)
 
 在两项的域中，可让每个起点都有合用的备选项，且每项都至少有一种使用结果，却找不到一个工具条件，能以整个备选关系作为准备关系而满足手段的全部要求。
 
@@ -428,7 +428,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V22
 
-`SystemPractice.Reporting.lightMatters`　[布兰顿正文第 161 行](Brandom.md#L161) · [Lean 声明与证明](../systems/Practice.lean#L74)
+`SystemPractice.Reporting.lightMatters`　[布兰顿正文第 199 行](Brandom.md#L199) · [Lean 声明与证明](../systems/Practice.lean#L74)
 
 若日光下的回答与是否绿色逐项相符，且有一次在日光之外回答绿色而实际并非绿色，则这套以回答为反应及认可、处于理由关系中的报告记录，限在日光下是可靠的，通看全部情形却不可靠。
 
@@ -448,7 +448,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V23
 
-`SystemPractice.Reporting.shopRestriction`　[布兰顿正文第 161 行](Brandom.md#L161) · [Lean 声明与证明](../systems/Practice.lean#L84)
+`SystemPractice.Reporting.shopRestriction`　[布兰顿正文第 199 行](Brandom.md#L199) · [Lean 声明与证明](../systems/Practice.lean#L84)
 
 在四个布尔对表示的情形中，可安排日光、绿色和回答，使日光下既有答绿又有不答绿的例子。以回答为反应及认可、处于理由关系中的报告记录，对绿色的识别限于日光就可靠，考察全部情形就不可靠。
 
@@ -468,7 +468,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V24
 
-`SystemPractice.Perspective.fromNamedFact`　[维勒曼正文第 335 行](Velleman.md#L335) · [Lean 声明与证明](../systems/Practice.lean#L101)
+`SystemPractice.Perspective.fromNamedFact`　[维勒曼正文第 349 行](Velleman.md#L349) · [Lean 声明与证明](../systems/Practice.lean#L101)
 
 给定一个指明的人与时刻，以及听者认为自己可能所在的各个人与时刻。对任意性质，若它在指明处成立就能推出它在每个可能处成立，这一条件等价于每个可能处都等于指明处。
 
@@ -488,7 +488,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V25
 
-`SystemPractice.Perspective.conditionalShelter`　[维勒曼正文第 337 行](Velleman.md#L337) · [Lean 声明与证明](../systems/Practice.lean#L114)
+`SystemPractice.Perspective.conditionalShelter`　[维勒曼正文第 351 行](Velleman.md#L351) · [Lean 声明与证明](../systems/Practice.lean#L114)
 
 设行动者不属于所说的共同体，且至少有一种做法没有搭建所说的住处。每种做法都满足「若属该共同体，就搭建」。有的做法满足这句话而没有搭建。因而不能对每种做法都从这句话推出已经搭建。
 
@@ -508,7 +508,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V26
 
-`SystemPractice.Inquiry.extraQuestion`　[韦瑟森正文第 267 行](Weatherson.md#L267) · [Lean 声明与证明](../systems/Practice.lean#L132)
+`SystemPractice.Inquiry.extraQuestion`　[韦瑟森正文第 277 行](Weatherson.md#L277) · [Lean 声明与证明](../systems/Practice.lean#L132)
 
 把 q 也列为必问的问题后，p 对所有当前或必问的问题免于风险，当且仅当 p 在原来免于这类风险，且 q 对 p 不构成风险。
 
@@ -528,7 +528,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V27
 
-`SystemPractice.Inquiry.neglectedQuestion`　[韦瑟森正文第 267 行](Weatherson.md#L267) · [Lean 声明与证明](../systems/Practice.lean#L148)
+`SystemPractice.Inquiry.neglectedQuestion`　[韦瑟森正文第 277 行](Weatherson.md#L277) · [Lean 声明与证明](../systems/Practice.lean#L148)
 
 可以用自然数标问题，只给一个命题。零号问题在当前或必问之列，一号问题未被实际考虑。这个命题原先免于风险，增列一号为必问后失去这种豁免。
 
@@ -548,7 +548,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V28
 
-`SystemPractice.Inquiry.forgetReasons`　[韦瑟森正文第 249 行](Weatherson.md#L249) · [Lean 声明与证明](../systems/Practice.lean#L191)
+`SystemPractice.Inquiry.forgetReasons`　[韦瑟森正文第 257 行](Weatherson.md#L257) · [Lean 声明与证明](../systems/Practice.lean#L191)
 
 若对每个感兴趣的问题，直接回答与假定 p 后回答的结果相同，除了给定的那项理由，其他理由在辩护和实际促成回答两方面也逐项相符，那么只取回答结果时，所有感兴趣的问题在两种问法下答案相同。
 
@@ -568,7 +568,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V29
 
-`SystemPractice.Inquiry.sameNumeral`　[韦瑟森正文第 249 行](Weatherson.md#L249) · [Lean 声明与证明](../systems/Practice.lean#L197)
+`SystemPractice.Inquiry.sameNumeral`　[韦瑟森正文第 257 行](Weatherson.md#L257) · [Lean 声明与证明](../systems/Practice.lean#L197)
 
 可以只有一个问题、一个情形，报告以自然数为结果，用两个布尔值标记理由。问题受关注，p 满足 Given 条件，两种问法结果相同。日期 false 在直接回答中既是辩护又是动机，在假定 p 后均不再充当这两种理由。其余辩护相符，但除日期外还要求动机也相符的 SameAnswers 不成立。
 
@@ -588,7 +588,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V30
 
-`SystemPractice.Inquiry.dateSupplied`　[韦瑟森正文第 249 行](Weatherson.md#L249) · [Lean 声明与证明](../systems/Practice.lean#L213)
+`SystemPractice.Inquiry.dateSupplied`　[韦瑟森正文第 257 行](Weatherson.md#L257) · [Lean 声明与证明](../systems/Practice.lean#L213)
 
 在只有一个问题和一个情形的模型中，可以有一个受关注的问题，使日期 false 在直接回答中既作辩护又作动机，在假定 p 后均不再作理由。回答的自然数结果相同，其余各项辩护和动机仍相符，比较整份报告时 RCQ 却不成立。
 

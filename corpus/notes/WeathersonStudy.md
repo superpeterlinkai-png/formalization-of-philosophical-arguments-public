@@ -41,4 +41,4 @@
 
 [fromFirst](checks/WeathersonStudy.lean#L189) 只取第一行和 A1。让第一行的 C 依次是 A、B，得 J ≥ A 和 J ≥ B。于是任取 C，若 C ≥ J，必有 C ≥ A 且 C ≥ B。反过来，第一行的 C 取 J，凭 J ≥ J 可知所有共同上界都不低于 J，特取眼前这个 C 即得 C ≥ J。这样复原的末项是 C ≥ B。
 
-[twoLines](checks/WeathersonStudy.lean#L206) 在任意一组点上，把「A 至少和 B 一样真」读作「B 成立的每一点 A 也成立」，析取逐点取或。这样就满足第一行和按第一行复原的第二行。[incomparable](checks/WeathersonStudy.lean#L229) 只取两点，A 恰在第一点真，否定恰在第二点真，两句便不可比。这个例子只检验上界条件能否容纳这样的比较，未重建 §4 的整个模态语义。正文章节所用 [orderOnly](../systems/arguments/Weatherson.lean#L457) 根本不取 A3。
+[twoLines](checks/WeathersonStudy.lean#L206) 在任意一组点上，把「A 至少和 B 一样真」读作「B 成立的每一点 A 也成立」，析取逐点取或。这样就满足第一行和按第一行复原的第二行。[incomparable](checks/WeathersonStudy.lean#L229) 只取两点，A 恰在第一点真，否定恰在第二点真，两句便不可比。这个例子只检验上界条件能否容纳这样的比较，未重建 §4 的整个模态语义。正文章节所用 [orderOnly](../systems/arguments/Weatherson.lean#L469) 根本不取 A3。

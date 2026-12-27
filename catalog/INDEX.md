@@ -64,9 +64,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C19 | [When additional work increases the surplus](texts/Corpus.md#c19) | §245, first printing, p. 233 | [`excess_grows`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5475) |
-| C20 | [How far transfers and work can cover a shortfall](texts/Corpus.md#c20) | §245, first printing, pp. 232–233 | [`relief_condition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5486) |
-| C21 | [Two outcomes when work is the only remedy](texts/Corpus.md#c21) | §245 and remark, first printing, p. 233 | [`work_alone`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5499) |
+| C19 | [When additional work increases the surplus](texts/Corpus.md#c19) | §245, first printing, p. 233 | [`excess_grows`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5623) |
+| C20 | [How far transfers and work can cover a shortfall](texts/Corpus.md#c20) | §245, first printing, pp. 232–233 | [`relief_condition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5634) |
+| C21 | [Two outcomes when work is the only remedy](texts/Corpus.md#c21) | §245 and remark, first printing, p. 233 | [`work_alone`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5647) |
 
 ## Hegel · Science of Logic
 
@@ -136,17 +136,17 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C51 | [Acting with an avatar](texts/Corpus.md#c51) | II, pp. 11–14 | [`actingWithAvatar`](../corpus/PhilosophyLean/RelativityBooks.lean#L6387) |
-| C52 | [Growing into the part](texts/Corpus.md#c52) | II, pp. 19–21 | [`growingIntoTheSuit`](../corpus/PhilosophyLean/RelativityBooks.lean#L6400) |
-| C53 | [One mind and two conceptions of self](texts/Corpus.md#c53) | II, p. 21 | [`selvesOfOneMind`](../corpus/PhilosophyLean/RelativityBooks.lean#L6413) |
+| C51 | [Acting with an avatar](texts/Corpus.md#c51) | II, pp. 11–14 | [`actingWithAvatar`](../corpus/PhilosophyLean/RelativityBooks.lean#L6047) |
+| C52 | [Growing into the part](texts/Corpus.md#c52) | II, pp. 19–21 | [`growingIntoTheSuit`](../corpus/PhilosophyLean/RelativityBooks.lean#L6060) |
+| C53 | [One mind and two conceptions of self](texts/Corpus.md#c53) | II, p. 21 | [`selvesOfOneMind`](../corpus/PhilosophyLean/RelativityBooks.lean#L6073) |
 
 ## Weatherson · Knowledge: A Human Interest Story
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C54 | [From three miles to five in two extrapolations](texts/Corpus.md#c54) | §9.6, pp. 234–237, especially the third inference on p. 236 | [`marginBreaksCut`](../corpus/PhilosophyLean/RelativityBooks.lean#L1191) |
-| C55 | [When cut holds for a fixed extrapolation margin](texts/Corpus.md#c55) | §9.6, the limit of the margin model | [`cutBoundary`](../corpus/PhilosophyLean/RelativityBooks.lean#L1208) |
-| C56 | [Inferred knowledge as fresh evidence](texts/Corpus.md#c56) | §§9.6–9.7, pp. 237–241, reusing a conclusion and forgetting its source | [`inferredNotBasic`](../corpus/PhilosophyLean/RelativityBooks.lean#L1672) |
+| C54 | [From three miles to five in two extrapolations](texts/Corpus.md#c54) | §9.6, pp. 234–237, especially the third inference on p. 236 | [`marginBreaksCut`](../corpus/PhilosophyLean/RelativityBooks.lean#L1152) |
+| C55 | [When cut holds for a fixed extrapolation margin](texts/Corpus.md#c55) | §9.6, the limit of the margin model | [`cutBoundary`](../corpus/PhilosophyLean/RelativityBooks.lean#L1169) |
+| C56 | [Inferred knowledge as fresh evidence](texts/Corpus.md#c56) | §§9.6–9.7, pp. 237–241, reusing a conclusion and forgetting its source | [`inferredNotBasic`](../corpus/PhilosophyLean/RelativityBooks.lean#L1602) |
 
 ## G. W. Leibniz · Discours de métaphysique
 

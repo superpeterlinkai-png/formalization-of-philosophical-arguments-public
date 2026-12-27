@@ -104,67 +104,67 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S6
 
-`Recheck.PhG.cyclesWithoutReversal`　[Lean 声明与证明](../checks/PhG.lean#L94) · [原条 0809](../entries/04-PhG.md#0809)
+`Recheck.PhG.reflectedUnity`　[Lean 声明与证明](../checks/PhG.lean#L94) · [原条 0809](../entries/04-PhG.md#0809)
 
-在四个布尔对上可给出成形和消解两种关系，每项在两种关系中都有来路与去向，两种关系都无自环，且任一成形边的反向都不属于消解。
+若生命在维持个体时消解其赖以自立的对立，又在分化中形成个体，而返回的统一把经历了消解的形态保存为已扬弃的环节，最初直接的统一还没有这种保存，那么两种统一的规定有别。
 
-**范围**　成形只变第一位，消解只变第二位。四项中没有空项或自环，显示第 809 项的量词没有把两种变化的对象配在一起。
+**范围**　第 172 段称返回的统一为反思的统一。区别在于它把经历过的环节保存在自身中。这里的相异指两个阶段，黑格尔把经历这些阶段的生命写作同一个整体。
 
 ~~~text
-∃ (f : Bool × Bool → Bool × Bool → Prop), ∃ (g : Bool × Bool → Bool × Bool → Prop), PhilosophyLean.Spirit.SelfConsciousness.LifeCycle f g ∧ (∀ (x : Bool × Bool), (∃ (y : Bool × Bool), f x y) ∧ ∃ (y : Bool × Bool), g x y) ∧ (∀ (x : Bool × Bool), ¬f x x ∧ ¬g x x) ∧ ∀ (x y : Bool × Bool), f x y → ¬g y x
+∀ {P F U : Type} (maintains consumesOther dissolves takesShape : P → F → Prop) (divides : P → Prop) (p : P) (initial result : U) (asSublated : U → F → Prop), (∃ (f : F), maintains p f) → (∀ (f : F), maintains p f → consumesOther p f) → (∀ (f : F), consumesOther p f → dissolves p f) → (∀ (f : F), dissolves p f → divides p) → (∀ (q : P), divides q → ∃ (g : F), takesShape q g) → (∀ (f g : F), maintains p f → dissolves p f → takesShape p g → asSublated result f) → (∀ (f : F), ¬asSublated initial f) → (∃ (f : F), maintains p f ∧ asSublated result f) ∧ initial ≠ result
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Prod Bool Bool → Prod Bool Bool → Prop) fun (f : Prod Bool Bool → Prod Bool Bool → Prop) => @Exists (Prod Bool Bool → Prod Bool Bool → Prop) fun (g : Prod Bool Bool → Prod Bool Bool → Prop) => And (@PhilosophyLean.Spirit.SelfConsciousness.LifeCycle (Prod Bool Bool) f g) (And (∀ (x : Prod Bool Bool), And (@Exists (Prod Bool Bool) fun (y : Prod Bool Bool) => f x y) (@Exists (Prod Bool Bool) fun (y : Prod Bool Bool) => g x y)) (And (∀ (x : Prod Bool Bool), And (Not (f x x)) (Not (g x x))) (∀ (x y : Prod Bool Bool), f x y → Not (g y x))))
+∀ {P F U : Type} (maintains consumesOther dissolves takesShape : P → F → Prop) (divides : P → Prop) (p : P) (initial result : U) (asSublated : U → F → Prop), (@Exists F fun (f : F) => maintains p f) → (∀ (f : F), maintains p f → consumesOther p f) → (∀ (f : F), consumesOther p f → dissolves p f) → (∀ (f : F), dissolves p f → divides p) → (∀ (q : P), divides q → @Exists F fun (g : F) => takesShape q g) → (∀ (f g : F), maintains p f → dissolves p f → takesShape p g → asSublated result f) → (∀ (f : F), Not (asSublated initial f)) → And (@Exists F fun (f : F) => And (maintains p f) (asSublated result f)) (@Ne U initial result)
 ~~~
 
 </details>
 
 ## S7
 
-`Recheck.PhG.mutualUnseen`　[Lean 声明与证明](../checks/PhG.lean#L120) · [原条 0814](../entries/04-PhG.md#0814)
+`Recheck.PhG.eachSeesTheOther`　[Lean 声明与证明](../checks/PhG.lean#L114) · [原条 0814](../entries/04-PhG.md#0814)
 
-双方确实各承认对方，而且双方对自己看见的回应没有误判，仍能只有一方看见对方的回应。
+甲对乙有所要求，乙对甲也有所要求。承认的运动在两方实现时，两项要求都由双方实行，双方也各自看见对方在做自己所做的事。
 
-**范围**　perceives 仅指见到承认的回报。可靠不等于全能看见。由双向到双方都知道双向还需一项条件。
+**范围**　第 182 段反复说「每一方」。把两方所提的要求分别记下，既可落在同一项上，也可各有所指。这里只涉及这场行动中的相互看见。
 
 ~~~text
-∃ (r : Bool → Bool → Prop), ∃ (p : Bool → Bool → Prop), PhilosophyLean.Spirit.SelfConsciousness.MutualRecognition r true false ∧ (∀ (a b : Bool), p a b → r b a) ∧ p true false ∧ ¬p false true ∧ ¬Recheck.PhG.awarePair r p true false
+∀ {A D : Type} (enacted : A → A → Prop) (asks sees : A → A → D → Prop) (does : A → D → Prop), (∀ (x y : A) (d : D), enacted x y → asks x y d → does x d) → (∀ (x y : A) (d : D), enacted x y → does x d → sees x y d) → (∀ (x y : A) (d : D), sees x y d → does y d) → ∀ {a b : A}, enacted a b → enacted b a → ∀ {d e : D}, asks a b d → asks b a e → (does a d ∧ does b d ∧ sees a b d ∧ sees b a d) ∧ does b e ∧ does a e ∧ sees b a e ∧ sees a b e
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Bool → Prop) fun (r : Bool → Bool → Prop) => @Exists (Bool → Bool → Prop) fun (p : Bool → Bool → Prop) => And (@PhilosophyLean.Spirit.SelfConsciousness.MutualRecognition Bool r true false) (And (∀ (a b : Bool), p a b → r b a) (And (p true false) (And (Not (p false true)) (Not (@Recheck.PhG.awarePair Bool r p true false)))))
+∀ {A D : Type} (enacted : A → A → Prop) (asks sees : A → A → D → Prop) (does : A → D → Prop), (∀ (x y : A) (d : D), enacted x y → asks x y d → does x d) → (∀ (x y : A) (d : D), enacted x y → does x d → sees x y d) → (∀ (x y : A) (d : D), sees x y d → does y d) → ∀ {a b : A}, enacted a b → enacted b a → ∀ {d e : D}, asks a b d → asks b a e → And (And (does a d) (And (does b d) (And (sees a b d) (sees b a d)))) (And (does b e) (And (does a e) (And (sees b a e) (sees a b e))))
 ~~~
 
 </details>
 
 ## S8
 
-`Recheck.PhG.noticeEach`　[Lean 声明与证明](../checks/PhG.lean#L128) · [原条 0814](../entries/04-PhG.md#0814)
+`Recheck.PhG.whatEachDoesOnItself`　[Lean 声明与证明](../checks/PhG.lean#L130) · [原条 0814](../entries/04-PhG.md#0814)
 
-只要求对每一对已经双向承认的人都能相互看出回应，恰好等于在每一对中双向承认足以推出一方看见回应。
+若独立的一方须自己对自己做另一方想在它身上做到的事，双方都独立，且各自都在对方身上实现了一项活动，那么双方也都亲自对自己实行了对方针对自己的那项活动。
 
-**范围**　后一条件仍对所有有序对量化，换位就得到另一方。若只取主人作第一人，换位这一步便不能用。
+**范围**　第 182 段从对方也独立来解释同一件事既是这一方的行动又是对方的行动。把在对方身上实现同单向提出要求分开，后一项不在这里预先算作实现。
 
 ~~~text
-∀ {A : Type} (r p : A → A → Prop), (∀ (a b : A), PhilosophyLean.Spirit.SelfConsciousness.MutualRecognition r a b → Recheck.PhG.awarePair r p a b) ↔ ∀ (a b : A), PhilosophyLean.Spirit.SelfConsciousness.MutualRecognition r a b → p a b
+∀ {A D : Type} (independent : A → Prop) (accomplishes : A → A → D → Prop), (∀ (x y : A) (d : D), independent y → accomplishes x y d → accomplishes y y d) → ∀ {a b : A}, independent a → independent b → (∃ (d : D), accomplishes a b d) → (∃ (e : D), accomplishes b a e) → (∃ (d : D), accomplishes a b d ∧ accomplishes b b d) ∧ ∃ (e : D), accomplishes b a e ∧ accomplishes a a e
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {A : Type} (r p : A → A → Prop), Iff (∀ (a b : A), @PhilosophyLean.Spirit.SelfConsciousness.MutualRecognition A r a b → @Recheck.PhG.awarePair A r p a b) (∀ (a b : A), @PhilosophyLean.Spirit.SelfConsciousness.MutualRecognition A r a b → p a b)
+∀ {A D : Type} (independent : A → Prop) (accomplishes : A → A → D → Prop), (∀ (x y : A) (d : D), independent y → accomplishes x y d → accomplishes y y d) → ∀ {a b : A}, independent a → independent b → (@Exists D fun (d : D) => accomplishes a b d) → (@Exists D fun (e : D) => accomplishes b a e) → And (@Exists D fun (d : D) => And (accomplishes a b d) (accomplishes b b d)) (@Exists D fun (e : D) => And (accomplishes b a e) (accomplishes a a e))
 ~~~
 
 </details>
 
 ## S9
 
-`Recheck.PhG.workAsMiddle`　[Lean 声明与证明](../checks/PhG.lean#L137) · [原条 0817](../entries/04-PhG.md#0817)
+`Recheck.PhG.workAsMiddle`　[Lean 声明与证明](../checks/PhG.lean#L145) · [原条 0817](../entries/04-PhG.md#0817)
 
 只看服役者加工而主人不加工时的享用，两种解释都符合记录。若拿掉服役者的加工，只有一种会失去主人享用这一结果。
 
@@ -184,7 +184,7 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S10
 
-`Recheck.PhG.workedObject`　[Lean 声明与证明](../checks/PhG.lean#L146) · [原条 0817](../entries/04-PhG.md#0817)
+`Recheck.PhG.workedObject`　[Lean 声明与证明](../checks/PhG.lean#L154) · [原条 0817](../entries/04-PhG.md#0817)
 
 若主人享用须有已经加工的物，加工只能出于二者之一，而主人不加工，那么每次享用都以服役者加工为条件。两场合只在第一场有劳动且第一场有享用，便满足依赖检验。
 
@@ -204,27 +204,27 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S11
 
-`Recheck.PhG.opposedAndIdentified`　[Lean 声明与证明](../checks/PhG.lean#L155) · [原条 0838](../entries/04-PhG.md#0838)
+`Recheck.PhG.feelingOnReturn`　[Lean 声明与证明](../checks/PhG.lean#L163) · [原条 0838](../entries/04-PhG.md#0838)
 
-可在两种情形中安排两个当事人与一个形象。只有标为 true 的当事人处于对立中，且唯一的形象确实出现。每种情形中它都只属于一人，在情形 true 中属于当事人 true，在情形 false 中不属于 true 而属于 false。
+若虔敬中意识的对象作为所感受到的东西进入意识，却还未被它用概念把握，因而对它仍是异己的，而这个对象自在地正是它自身，那么就有同一对象，对它仍异己，对我们却是它自己。
 
-**范围**　以归属试读认同，补上排中律没有提供的两份见证。每个安排里恰有一人同这形象相属，对立条件固定且确有不对立者。
+**范围**　第 217 段从对象未经概念把握说到它的异己性，第 218 段从纯粹心情返回自身说到自我感受。用两个关系分别记对它和对我们所呈现的东西。
 
 ~~~text
-∃ (opposed : Bool → Prop), ∃ (shape : Unit → Prop), ∃ (belongs : Bool → Unit → Bool → Prop), opposed true ∧ ¬opposed false ∧ shape () ∧ (∀ (w : Bool), ∃ (a : Bool), belongs w () a ∧ ∀ (b : Bool), belongs w () b → b = a) ∧ belongs true () true ∧ ¬belongs false () true ∧ belongs false () false
+∀ {A O : Type} (felt grasped alienFor selfForUs : A → O → Prop) (a : A), (∃ (o : O), felt a o ∧ ¬grasped a o) → (∀ (o : O), felt a o → ¬grasped a o → alienFor a o) → (∀ (o : O), felt a o → selfForUs a o) → ∃ (o : O), felt a o ∧ alienFor a o ∧ selfForUs a o
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Bool → Prop) fun (opposed : Bool → Prop) => @Exists (Unit → Prop) fun (shape : Unit → Prop) => @Exists (Bool → Unit → Bool → Prop) fun (belongs : Bool → Unit → Bool → Prop) => And (opposed true) (And (Not (opposed false)) (And (shape Unit.unit) (And (∀ (w : Bool), @Exists Bool fun (a : Bool) => And (belongs w Unit.unit a) (∀ (b : Bool), belongs w Unit.unit b → @Eq Bool b a)) (And (belongs true Unit.unit true) (And (Not (belongs false Unit.unit true)) (belongs false Unit.unit false))))))
+∀ {A O : Type} (felt grasped alienFor selfForUs : A → O → Prop) (a : A), (@Exists O fun (o : O) => And (felt a o) (Not (grasped a o))) → (∀ (o : O), felt a o → Not (grasped a o) → alienFor a o) → (∀ (o : O), felt a o → selfForUs a o) → @Exists O fun (o : O) => And (felt a o) (And (alienFor a o) (selfForUs a o))
 ~~~
 
 </details>
 
 ## S12
 
-`Recheck.PhG.withholdingAnError`　[Lean 声明与证明](../checks/PhG.lean#L165) · [原条 0855](../entries/04-PhG.md#0855)
+`Recheck.PhG.withholdingAnError`　[Lean 声明与证明](../checks/PhG.lean#L173) · [原条 0855](../entries/04-PhG.md#0855)
 
 可以有一件自己确信却不真的事，仍有人只说自己相信的，确实说了一件事，而且所说全真。
 
@@ -244,7 +244,7 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S13
 
-`Recheck.PhG.errorsKeptBack`　[Lean 声明与证明](../checks/PhG.lean#L173) · [原条 0855](../entries/04-PhG.md#0855)
+`Recheck.PhG.errorsKeptBack`　[Lean 声明与证明](../checks/PhG.lean#L181) · [原条 0855](../entries/04-PhG.md#0855)
 
 只说自己相信的话时，说出的全是真的，当且仅当一切误信之事都没有说出。
 
@@ -264,7 +264,7 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S14
 
-`Recheck.PhG.conflictInOneAct`　[Lean 声明与证明](../checks/PhG.lean#L180) · [原条 0857](../entries/04-PhG.md#0857)
+`Recheck.PhG.conflictInOneAct`　[Lean 声明与证明](../checks/PhG.lean#L188) · [原条 0857](../entries/04-PhG.md#0857)
 
 若人法对这次行动作肯定判断而神法否定，就没有与这两法逐项都等值的判准。另可在两个布尔项上安排两法，使它们对 true 分别肯定和否定，对 false 则都肯定。
 
@@ -284,7 +284,7 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S15
 
-`Recheck.PhG.enoughForEach`　[Lean 声明与证明](../checks/PhG.lean#L190) · [原条 0879](../entries/04-PhG.md#0879)
+`Recheck.PhG.enoughForEach`　[Lean 声明与证明](../checks/PhG.lean#L198) · [原条 0879](../entries/04-PhG.md#0879)
 
 任给两人的自然数需求量，都有一项分配使两人所得相等且各自所得不少于所需。两人所需不同时，按各自所需原数分配就不构成等分。
 
@@ -304,27 +304,27 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S16
 
-`Recheck.PhG.shapeAndOwner`　[Lean 声明与证明](../checks/PhG.lean#L202) · [原条 0933](../entries/04-PhG.md#0933)
+`Recheck.PhG.individualAndGrave`　[Lean 声明与证明](../checks/PhG.lean#L210) · [原条 0933](../entries/04-PhG.md#0933)
 
-可设唯一一个形象确实出现，每种情形给它指定一个所属者。在情形 true 中它属于 true，在情形 false 中不属于 true，因而没有仅凭该形象就能判断它是否属于 true 的读法。
+设所寻的个别者曾经出现，已在时间中消逝，仍远在别处，而坟墓本身在眼下可以找到，那么坟墓同所寻的个别者有别。若这种现实不能让人长久占有，那么能见到坟墓也不等于可以保有它。
 
-**范围**　第 838 项补证所用的见证在这里改作对第 933 项合取的非空检验，归属并未由形象自身给出。
+**范围**　接读第 212 段与第 217 段。个别者的时间与空间规定沿用第 839 项。坟墓的可见与能否长久保有分开记。
 
 ~~~text
-∃ (shape : Unit → Prop), ∃ (owner : Bool → Unit → Bool), shape () ∧ owner true () = true ∧ owner false () ≠ true ∧ ¬PhilosophyLean.Spirit.Expresses (fun (x : Bool) => ()) fun (w : Bool) => owner w () = true
+∀ {O T : Type} (sought : O → Prop) (appeared vanished remote presentHere presentNow : O → T → Prop) (before : T → T → Prop) (now : T) (actual lasting : O → Prop), (∀ (x : O), sought x → ∃ (t : T), before t now ∧ appeared x t ∧ remote x t) → (∀ (x : O) (t : T), sought x → before t now → appeared x t → vanished x now) → (∀ (x : O) (t : T), sought x → before t now → remote x t → remote x now) → (∀ (x : O), presentHere x now → ¬remote x now) → (∀ (x : O), presentNow x now → ¬vanished x now) → ∀ {x grave : O}, sought x → presentHere grave now → actual grave → (∀ (g : O), actual g → ¬lasting g) → (∃ (t : T), before t now ∧ appeared x t) ∧ ¬presentNow x now ∧ grave ≠ x ∧ presentHere grave now ∧ ¬lasting grave
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Unit → Prop) fun (shape : Unit → Prop) => @Exists (Bool → Unit → Bool) fun (owner : Bool → Unit → Bool) => And (shape Unit.unit) (And (@Eq Bool (owner true Unit.unit) true) (And (@Ne Bool (owner false Unit.unit) true) (Not (@PhilosophyLean.Spirit.Expresses Bool Unit (fun (x : Bool) => Unit.unit) fun (w : Bool) => @Eq Bool (owner w Unit.unit) true))))
+∀ {O T : Type} (sought : O → Prop) (appeared vanished remote presentHere presentNow : O → T → Prop) (before : T → T → Prop) (now : T) (actual lasting : O → Prop), (∀ (x : O), sought x → @Exists T fun (t : T) => And (before t now) (And (appeared x t) (remote x t))) → (∀ (x : O) (t : T), sought x → before t now → appeared x t → vanished x now) → (∀ (x : O) (t : T), sought x → before t now → remote x t → remote x now) → (∀ (x : O), presentHere x now → Not (remote x now)) → (∀ (x : O), presentNow x now → Not (vanished x now)) → ∀ {x grave : O}, sought x → presentHere grave now → actual grave → (∀ (g : O), actual g → Not (lasting g)) → And (@Exists T fun (t : T) => And (before t now) (appeared x t)) (And (Not (presentNow x now)) (And (@Ne O grave x) (And (presentHere grave now) (Not (lasting grave)))))
 ~~~
 
 </details>
 
 ## S17
 
-`Recheck.PhG.discipline`　[Lean 声明与证明](../checks/PhG.lean#L215) · [原条 0820](../entries/04-PhG.md#0820)
+`Recheck.PhG.discipline`　[Lean 声明与证明](../checks/PhG.lean#L233) · [原条 0820](../entries/04-PhG.md#0820)
 
 在已经同时服役和塑形的范围，至少有一项真正做成时，每一项都达到三者结合的标准，恰好要求全局的震动。若只取局部成功，仍不能推出所有范围都已受这种训练。
 
@@ -344,20 +344,20 @@ And (@Exists (Bool → Bool) fun (p : Bool → Bool) => @Exists (Bool → Bool) 
 
 ## S18
 
-`Recheck.PhG.enduringAndRecognized`　[Lean 声明与证明](../checks/PhG.lean#L232) · [原条 0819](../entries/04-PhG.md#0819)
+`Recheck.PhG.formAndRemoval`　[Lean 声明与证明](../checks/PhG.lean#L243) · [原条 0819](../entries/04-PhG.md#0819)
 
-若一人把每件交给他的物都塑形，且至少留下一件，则存在塑形后仍在的物。另有一例，即使规定只能认出留存的成品，实际也未认出自己留下的作品。
+若劳动者通过否定给物以持久的形式，能在这形式中认出自己，并且每次赋形也取消原先同他相对的形状，那么能就同一件物说出留下的是何种形式、从中认出谁的活动、取消的又是哪一个形状。
 
-**范围**　后半构造固定一人一物仍未认出的例子。存留是重认的条件，“在所成形的东西中看到自己”还须独立说明。
+**范围**　第 195 段通过物对劳动者的独立性说明形式的持存。第 196 段把认出自己的活动同取消对立的形状连起来。两处都以正在加工的这件物为准。
 
 ~~~text
-∀ {X A : Type} (m : Recheck.PhG.Making A X) (a : A), (∀ (x : X), m.ready x → m.shapes a x) → (∃ (x : X), m.ready x ∧ m.survives x) → PhilosophyLean.Spirit.SelfConsciousness.LastingForm m.survives (m.shapes a) ∧ ∃ (d : Recheck.PhG.Making Unit Unit), d.ready () ∧ d.shapes () () ∧ d.survives () ∧ (∀ (i x : Unit), d.recognizes i x → d.shapes i x ∧ d.survives x) ∧ ¬d.recognizes () ()
+∀ {A O F : Type} (a : A) (works negates stands : A → O → Prop) (gives : A → O → F → Prop) (lasts : O → F → Prop) (recognizes removes : A → O → F → Prop) (opposed : O → F → Prop), (∃ (o : O), works a o) → (∀ (o : O), works a o → negates a o ∧ stands a o) → (∀ (o : O), negates a o → stands a o → ∃ (f : F), gives a o f) → (∀ (o : O) (f : F), stands a o → gives a o f → lasts o f) → (∀ (o : O) (f : F), gives a o f → lasts o f → recognizes a o f) → (∀ (o : O) (f : F), gives a o f → ∃ (g : F), opposed o g ∧ removes a o g) → ∃ (o : O), ∃ (f : F), ∃ (g : F), works a o ∧ gives a o f ∧ lasts o f ∧ recognizes a o f ∧ opposed o g ∧ removes a o g
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X A : Type} (m : Recheck.PhG.Making A X) (a : A), (∀ (x : X), @Recheck.PhG.Making.ready A X m x → @Recheck.PhG.Making.shapes A X m a x) → (@Exists X fun (x : X) => And (@Recheck.PhG.Making.ready A X m x) (@Recheck.PhG.Making.survives A X m x)) → And (@PhilosophyLean.Spirit.SelfConsciousness.LastingForm X (@Recheck.PhG.Making.survives A X m) (@Recheck.PhG.Making.shapes A X m a)) (@Exists (Recheck.PhG.Making Unit Unit) fun (d : Recheck.PhG.Making Unit Unit) => And (@Recheck.PhG.Making.ready Unit Unit d Unit.unit) (And (@Recheck.PhG.Making.shapes Unit Unit d Unit.unit Unit.unit) (And (@Recheck.PhG.Making.survives Unit Unit d Unit.unit) (And (∀ (i x : Unit), @Recheck.PhG.Making.recognizes Unit Unit d i x → And (@Recheck.PhG.Making.shapes Unit Unit d i x) (@Recheck.PhG.Making.survives Unit Unit d x)) (Not (@Recheck.PhG.Making.recognizes Unit Unit d Unit.unit Unit.unit))))))
+∀ {A O F : Type} (a : A) (works negates stands : A → O → Prop) (gives : A → O → F → Prop) (lasts : O → F → Prop) (recognizes removes : A → O → F → Prop) (opposed : O → F → Prop), (@Exists O fun (o : O) => works a o) → (∀ (o : O), works a o → And (negates a o) (stands a o)) → (∀ (o : O), negates a o → stands a o → @Exists F fun (f : F) => gives a o f) → (∀ (o : O) (f : F), stands a o → gives a o f → lasts o f) → (∀ (o : O) (f : F), gives a o f → lasts o f → recognizes a o f) → (∀ (o : O) (f : F), gives a o f → @Exists F fun (g : F) => And (opposed o g) (removes a o g)) → @Exists O fun (o : O) => @Exists F fun (f : F) => @Exists F fun (g : F) => And (works a o) (And (gives a o f) (And (lasts o f) (And (recognizes a o f) (And (opposed o g) (removes a o g)))))
 ~~~
 
 </details>
