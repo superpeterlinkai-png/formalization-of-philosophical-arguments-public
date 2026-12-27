@@ -154,7 +154,7 @@
 
 ### 3553
 
-概念与条件　[`hyperstate_tests`](../../PhilosophyLean/Assessment.lean#L1536)
+概念与条件　[`hyperstate_tests`](../../PhilosophyLean/Assessment.lean#L1669)
 
 两个条件同每一个测试相容与否完全一致，当且仅当两者在每一点同真同假。
 
@@ -326,7 +326,7 @@
 
 ### 3563
 
-概念与条件　[`change_not_challenge`](../../PhilosophyLean/Assessment.lean#L1491)
+概念与条件　[`change_not_challenge`](../../PhilosophyLean/Assessment.lean#L1624)
 
 Yum 喜欢、Yuk 不喜欢。按 Yuk 评估，Yum 的肯定不成立，按 Yum 原立场无需撤回。旧话仍有效时，现时须撤回当且仅当现时不再喜欢。
 
@@ -982,7 +982,7 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 ∃(content : 𝔹 → 𝟙) (value : 𝔹 → 𝔹 → 𝔹) . (∀(u, v : 𝔹) . content(u) = content(v)) ∧ (∀(u, a, b : 𝔹) . value(u, a) = value(u, b)) ∧ value(false, false) ≠ value(true, false)
 ~~~
 
-**范围**　非索引语境论的两点实例。值表直接读取使用项。
+**范围**　非指示语境主义的两点实例。值表直接读取使用项。
 
 ### 3601
 
@@ -1238,31 +1238,31 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3747
 
-例证　[`past_reliance_is_not_undone`](../../PhilosophyLean/Assessment.lean#L1250)
+推论　[`reliance_before_notice`](../../PhilosophyLean/Assessment.lean#L1255)
 
-可把过去曾据以行事记真，把现在仍须答辩和仍有权凭此行事都记假。
+若听者在得知撤回以前曾凭这次断言行事，凭此行事的资格又以那次承诺仍在为条件，现时承诺一经解除，听者就失去这份资格，此前确有过的援引仍在。
 
 ~~~text
-∃(pastRelied, answerableNow, authorityNow : 𝔹) . pastRelied = true ∧ answerableNow = false ∧ authorityNow = false
+∀(T : 𝒰) (before : T → T → Prop) (relied, entitled, standing : T → Prop) (heard, now : T) . (∃(t : T) . before(t, heard) ∧ relied(t)) ⟶ (∀(t : T) . entitled(t) ⟶ standing(t)) ⟶ ¬standing(now) ⟶ ¬entitled(now) ∧ (∃(t : T) . before(t, heard) ∧ relied(t))
 ~~~
 
-**范围**　三个独立标记只见证相容。第 108 页还保留对先前后果负道德责任的可能。
+**范围**　麦克法兰把界线放在听者得知撤回的时候。这里保留此前的行动，是否还须负道德责任另论。
 
 ### 3611
 
-例证　[`voluntary_retraction_is_compatible_with_truth`](../../PhilosophyLean/Assessment.lean#L1257)
+推论　[`withdrawal_while_still_believing`](../../PhilosophyLean/Assessment.lean#L1265)
 
-可以同时标记内容仍真与现已收回。
+若撤回解除那次断言的承诺，由那次断言而来的答辩义务又以承诺仍在为条件，在发言人收回某次断言而仍信其内容时，就有一项他仍信其内容、却已解除承诺和答辩义务的发言。
 
 ~~~text
-∃(trueNow, retracts : 𝔹) . trueNow = true ∧ retracts = true
+∀(I : 𝒰) (believes, withdrew, committed, owesReply : I → Prop) . (∀(i : I) . withdrew(i) ⟶ ¬committed(i)) ⟶ (∀(i : I) . owesReply(i) ⟶ committed(i)) ⟶ (∃(i : I) . believes(i) ∧ withdrew(i)) ⟶ (∃(i : I) . believes(i) ∧ ¬committed(i) ∧ ¬owesReply(i))
 ~~~
 
-**范围**　两个布尔标记没有刻画诚意。第 109 页举不愿再让人依靠自己的话等理由。
+**范围**　第 109 页说的是仍以为真。不愿再负答辩义务是这里给出的一个理由。证明以实际撤回为条件。
 
 ### 3612
 
-推论　[`two_contexts_are_needed`](../../PhilosophyLean/Assessment.lean#L1264)
+推论　[`two_contexts_are_needed`](../../PhilosophyLean/Assessment.lean#L1277)
 
 同一使用原处真，另一个评估处不真，则不能把所有重评都等同于原处自评。
 
@@ -1278,7 +1278,7 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 > Joey
 
-乔伊十岁作断言，二十岁已不喜欢。非索引语境论也能让他现在不接受「鱼条可口」，但给旧发言定值时仍按当时标准。两种读法对那一次发言的撤回有不同预判。
+乔伊十岁作断言，二十岁已不喜欢。非指示语境主义也能让他现在不接受「鱼条可口」，但给旧发言定值时仍按当时标准。两种读法对那一次发言的撤回有不同预判。
 
 ### 3613
 
@@ -1306,15 +1306,15 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3614
 
-例证　[`retraction_does_not_imply_original_fault`](../../PhilosophyLean/Assessment.lean#L1243)
+推论　[`lunch_evidence_and_reasonable_assertion`](../../PhilosophyLean/Assessment.lean#L1244)
 
-起初许可与后来要求撤回可以都标为真。
+若当时的充分根据使这次断言合理，作出合理的断言便无可指摘，起初有这样的根据，后来已失去，并且确实收回了原话，那么在有别于撤回时的一个时刻，有过一次无可指摘而现已撤回的断言。
 
 ~~~text
-∃(permittedAtFirst, requiredLater : 𝔹) . permittedAtFirst = true ∧ requiredLater = true
+∀(C : 𝒰) (goodGrounds, reasonable, atFault : C → Prop) (withdraw : C → C → Prop) (early, late : C) . (∀(u : C) . goodGrounds(u) ⟶ reasonable(u)) ⟶ (∀(u : C) . reasonable(u) ⟶ ¬atFault(u)) ⟶ goodGrounds(early) ⟶ ¬goodGrounds(late) ⟶ withdraw(early, late) ⟶ (∃(u : C) . u ≠ late ∧ withdraw(u, late) ∧ ¬atFault(u))
 ~~~
 
-**范围**　该条只给一组标记。3613 给具体语义来源。第 110 页杰克叔叔午餐一例还单独讲证据后来改变。
+**范围**　姨妈来电说杰克叔叔摔断了腿，他来吃午饭已不大可能。失去原有根据和实际收回是例中给出的两件事。这里没有推算来不来的真值。
 
 ## 拒斥萨曼莎昨天的发言
 
@@ -1326,27 +1326,27 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3615
 
-例证　[`rejection_rule_does_not_entail_retraction_rule`](../../PhilosophyLean/Assessment.lean#L1272)
+反例　[`permission_does_not_require_withdrawal`](../../PhilosophyLean/Assessment.lean#L1286)
 
-可以把准许拒斥记为真，必须撤回记为假。
+旧断言尚未撤回，按原使用处从现在评估不真。即使每项义务都伴有许可，仍可安排一套许可和义务，在每个评估处满足所提的拒斥规则，现在也准许拒斥，却不满足撤回规则。
 
 ~~~text
-∃(permittedToReject, obligedToRetract : 𝔹) . permittedToReject = true ∧ obligedToRetract = false
+∀(C : 𝒰) (p : Claim(C)) (u, a : C) (live : Prop) . live ⟶ ¬p(u, a) ⟶ (∃(may, owe : C → Prop) . (∀(c : C) . ¬p(u, c) ⟶ may(c)) ∧ (∀(c : C) . owe(c) ⟶ may(c)) ∧ may(a) ∧ ¬(∀(c : C) . Required(p, live, u, c) ⟶ owe(c)))
 ~~~
 
-**范围**　两标记自由赋值。要核对拒斥规则的前提还须另给旧话和重评，见 Assess.lean。
+**范围**　按第 111 页的设想，撤回是拒斥自己的旧话。让不真时准许拒斥，处处都不强制，就在原话仍有效的这个评估处违反了撤回规则。作者在本书中未另采拒斥规则。
 
 ### 3616
 
-反例　[`content_does_not_identify_the_speaker`](../../PhilosophyLean/Assessment.lean#L1279)
+概念与条件　[`same_act_in_rejection_and_retraction`](../../PhilosophyLean/Assessment.lean#L1297)
 
-任给两名不同发言者，可用同一内容值记两人的话，二人仍有别。
+若按书中的提议把撤回看成拒斥自己先前作出的断言，那么对已经拒斥了某次旧断言的人，这一拒斥算作撤回，恰在那次断言出自他本人时。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ a ≠ b ∧ (∃(content : A → 𝟙) . content(a) = content(b))
+∀(I, A : 𝒰) (speaker : I → A) (reject : A → I → Prop) (retract : A → I → Prop) . (∀(x : A) (i : I) . retract(x, i) ↔ reject(x, i) ∧ speaker(i) = x) ⟶ (∀(i : I) (x : A) . reject(x, i) ⟶ (retract(x, i) ↔ speaker(i) = x))
 ~~~
 
-**范围**　只用单项内容域，显示不能总凭内容识别发言者。要识别哪次发言还得更多资料。
+**范围**　第 110 页所指的是萨曼莎昨天作断言这件事。这里的每一项都表示一次先前的发言。第 111 页的解释是有条件采用的。
 
 ## 彩票和「你怎么知道」
 
@@ -1358,51 +1358,51 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3748
 
-例证　[`lottery_norm_blocks_entitlement_without_falsity`](../../PhilosophyLean/Assessment.lean#L1285)
+例证　[`lottery_and_belief_about_permission`](../../PhilosophyLean/Assessment.lean#L1308)
 
-可以把内容真记为真，把实际相信、有资格相信两项都记假。
+若彩票实际落空，而证据尚未排除中奖，便有一套符合真规则的许可，在实际结果下准许断言不中，却没有在证据尚容许的每个结果下都准许。
 
 ~~~text
-∃(trueContent, believes, entitled : 𝔹) . trueContent = true ∧ believes = false ∧ entitled = false
+∀(W : 𝒰) (openOnEvidence, loses : W → Prop) (actual : W) . loses(actual) ⟶ (∃(w : W) . openOnEvidence(w) ∧ ¬loses(w)) ⟶ (∃(permit : W → Prop) . (∀(w : W) . permit(w) ⟶ loses(w)) ∧ permit(actual) ∧ ¬(∀(w : W) . openOnEvidence(w) ⟶ permit(w)))
 ~~~
 
-**范围**　这里只见证一组可能的标记。书中对信念的规范约束不能推出事实上没人这样信。
+**范围**　第 112 页式 6 讲凭这些根据该相信什么。这里以所有未排除的结果都许可来检验断言许可有无保证，例中取真规则容许的最大许可。未把这一检验当作「相信」的定义。
 
 ### 3617
 
-推论　[`challenge_can_use_a_belief_norm`](../../PhilosophyLean/Assessment.lean#L1293)
+推论　[`second_conjunct_and_entitlement`](../../PhilosophyLean/Assessment.lean#L1319)
 
-若相信分别蕴含真与知道，则从相信推出真且知道。
+若相信而且有资格这样信就须知道，说话人承认自己不知道 p，便排除了有资格地相信 p。倘若他确实信 p，就没有资格这样信。
 
 ~~~text
-∀(truth, knowledge, belief : Prop) . (belief ⟶ truth) ⟶ (belief ⟶ knowledge) ⟶ belief ⟶ truth ∧ knowledge
+∀(believes, entitled, knows : Prop) . (believes ⟶ entitled ⟶ knows) ⟶ ¬knows ⟶ ¬(believes ∧ entitled) ∧ (believes ⟶ ¬entitled)
 ~~~
 
-**范围**　须将前提限于符合相应规范的相信才有该读法。裸信念并无这两种保证。彩票与猜测没有进入此式。
+**范围**　式 7 的后半句是「但我不知道 p」。麦克法兰在信念的知识规范下考察这项让步对前半句的影响。实际相信仍是一项独立条件。
 
 ### 3618
 
-例证　[`factivity_can_be_assessment_sensitive`](../../PhilosophyLean/Assessment.lean#L1304)
+推论　[`factivity_across_assessments`](../../PhilosophyLean/Assessment.lean#L1328)
 
-以内容本身的真作最简知识判定。对于可口命题，改换口味相反的评估者，知识判定由真转为不真。
+固定同一次使用，若每处评估都要求知道 p 就有 p，在甲处评为知道，在乙处 p 不真，则甲处 p 真，乙处评为不知道，知识归属不能处处保持甲处的值。
 
 ~~~text
-∀(C : 𝒰) (likes : C → Prop) (yes, no : C) . likes(yes) ⟶ ¬likes(no) ⟶ KnowsAt(assessed(likes), yes, yes) ∧ ¬KnowsAt(assessed(likes), yes, no)
+∀(C : 𝒰) (knows, p : Claim(C)) (u, a, b : C) . (∀(c : C) . knows(u, c) ⟶ p(u, c)) ⟶ knows(u, a) ⟶ ¬p(u, b) ⟶ p(u, a) ∧ ¬knows(u, b) ∧ ¬(∀(c : C) . knows(u, c) ↔ knows(u, a))
 ~~~
 
-**范围**　把知道与真取成同值，强于知道蕴含真。用来显示事实性容得下评估敏感。
+**范围**　原段借事实性说明「知道」也可随评估而变。推导用到至少有一处知道。单给 p 随评估而变，知识归属还可能处处不成立。
 
 ### 3619
 
-概念与条件　[`reflexive_knowledge_rule_is_diagonal`](../../PhilosophyLean/Assessment.lean#L1315)
+推论　[`reflexive_knowledge_requires_reflexive_truth`](../../PhilosophyLean/Assessment.lean#L1338)
 
-把知识许可定义为使用处自评知道，许可便恰好取对角值。
+若获准作断言要求在使用处自评为知道，知道在每对语境下又都要求其内容为真，就只有在使用处自评为真时才获准作断言。
 
 ~~~text
-∀(C : 𝒰) (knows : Claim(C)) (c : C) . reflexiveKnowledgePermission(knows, c) ↔ knows(c, c)
+∀(C : 𝒰) (permit : C → Prop) (knows, p : Claim(C)) . (∀(c : C) . permit(c) ⟶ knows(c, c)) ⟶ (∀(u, a : C) . knows(u, a) ⟶ p(u, a)) ⟶ (∀(c : C) . permit(c) ⟶ p(c, c))
 ~~~
 
-**范围**　第 114 页的规则只要求必要条件。这里同样取该项条件所容许的最大许可。
+**范围**　第 114 页给出知识规则的反身形式，供采用这条规则的读者沿用。书中随后采用反身的真规则与撤回规则。
 
 ## 沿路留下的旗子与手中的旗子
 
@@ -1414,51 +1414,51 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3749
 
-反例　[`belief_state_does_not_recover_target`](../../PhilosophyLean/Assessment.lean#L1320)
+例证　[`jim_refuses_a_fresh_assertion`](../../PhilosophyLean/Assessment.lean#L1347)
 
-给定两次有别的旧行为，可让现时状态对它们给同一布尔值。
+若吉姆那次断言仍在案，这次已不愿再说，便有两种可能的行动。可以让旧承诺继续有效，也可以另行收回。两者都保留他眼下不愿再说这一点。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ a ≠ b ∧ (∃(current : A → 𝔹) . current(a) = current(b))
+∀(I : 𝒰) (live : I → Prop) (i : I) (willing : Prop) . live(i) ⟶ ¬willing ⟶ (∃(takesBack : I → Prop) . ¬willing ∧ (live(i) ∧ ¬takesBack(i))) ∧ (∃(takesBack : I → Prop) . ¬willing ∧ ¬(live(i) ∧ ¬takesBack(i)))
 ~~~
 
-**范围**　用常值状态举例。若另有发言记录，仍能从记录辨认目标。
+**范围**　第 115 页说吉姆再次被问到番茄。更新后仍在案指更新前在案且这次没有收回。麦克法兰还说到保持融贯的要求，这里只记录行动。
 
 ### 3620
 
-例证　[`archive_preserves_what_current_state_loses`](../../PhilosophyLean/Assessment.lean#L1326)
+概念与条件　[`flags_after_the_change`](../../PhilosophyLean/Assessment.lean#L1358)
 
-归档保留新旧两项，手持记录只保留新项，这四个读数能同时取到。
+若一面旧旗只在没有取回时仍留原地，那么写着薇奥拉的旧旗一面也没留下，恰在每一面这样的旗都已取回时。
 
 ~~~text
-∃(archivedOld, archivedNew, currentOld, currentNew : 𝔹) . archivedOld = true ∧ archivedNew = true ∧ currentOld = false ∧ currentNew = true
+∀(I : 𝒰) (viola, picked : I → Prop) . (∀(i : I) . ¬(viola(i) ∧ ¬picked(i))) ↔ (∀(i : I) . viola(i) ⟶ picked(i))
 ~~~
 
-**范围**　四个标记给出改写后的一刻。原文还说得把旧旗取回，需另给变动规则。
+**范围**　阿尔贝托沿路插了许多面旗。这里逐面记取回，正向用经典反证。贝尔纳多手里只有一面，改写了就够了。
 
 ### 3750
 
-推论　[`belief_norm_cannot_see_off_diagonal`](../../PhilosophyLean/Assessment.lean#L1335)
+概念与条件　[`belief_rule_on_the_projection`](../../PhilosophyLean/Assessment.lean#L1371)
 
-若只在同一点考察信念，把评估一律退回使用处，前后判定都相同。
+给定一套相信许可。若只要求获准相信的内容在当处使用、当处评估为真，那么这套许可符合原表的要求，恰在它符合一律按使用处自评的表的要求时。
 
 ~~~text
-∀(C : 𝒰) (p : Claim(C)) (c : C) . reflexiveProjection(p, c, c) ↔ p(c, c)
+∀(C : 𝒰) (p : Claim(C)) (mayBelieve : C → Prop) . (∀(c : C) . mayBelieve(c) ⟶ p(c, c)) ↔ (∀(c : C) . mayBelieve(c) ⟶ TruthNorms.reflexiveProjection(p, c, c))
 ~~~
 
-**范围**　重复使用 3744 的等值。要套入信念规范须接受书中只读现时自评的解释。
+**范围**　式中两项规范所读的值由定义相同。把信念看作持续的状态以及为什么没有另一次收回行为，见此前第 115 页。
 
 ### 3621
 
-概念与条件　[`conservative_on_invariant_content`](../../PhilosophyLean/Assessment.lean#L1341)
+推论　[`retraction_for_invariant_contents`](../../PhilosophyLean/Assessment.lean#L1380)
 
-若每次使用从哪里评都等同原处自评，就处处有这一等值。
+若每项内容从任何地方评估都与原处自评同值，给定的撤回义务安排满足按现处重评的规则，恰在它满足只按原处自评的规则时。两条规则都限于尚未撤回的断言。
 
 ~~~text
-∀(C : 𝒰) (p : Claim(C)) . (∀(u, a : C) . p(u, a) ↔ p(u, u)) ⟶ (∀(u, a : C) . p(u, a) ↔ p(u, u))
+∀(I, C : 𝒰) (p : I → Claim(C)) (use : I → C) (live : I → Prop) (owe : I → C → Prop) . (∀(i : I) (u, a : C) . p(i, u, a) ↔ p(i, u, u)) ⟶ ((∀(i : I) (a : C) . Required(p(i), live(i), use(i), a) ⟶ owe(i, a)) ↔ (∀(i : I) (a : C) . live(i) ∧ ¬p(i, use(i), use(i)) ⟶ owe(i, a)))
 ~~~
 
-**范围**　现式把前提原样返回。将等值带入断言、撤回等规范后是否同效，另在 Assess.lean 推算。
+**范围**　第 117 页把结论说到全部规范预测。这里只证撤回规则。对断言规则和假设另加的拒斥规则，见 Assess.lean。
 
 ## 持有异议和当面争论
 
@@ -1470,27 +1470,27 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3623
 
-例证　[`state_and_activity_are_independent`](../../PhilosophyLean/Assessment.lean#L1351)
+推论　[`disagreement_before_contact`](../../PhilosophyLean/Assessment.lean#L1397)
 
-有异议而无争论、有争论而无异议两组标记都可填出。
+若同对方争论须知道有对方，按书中叙述，古希腊人和古印度人在还不相知时对死者的处置已有不同态度，就有态度相左而没有在争论的情形。
 
 ~~~text
-(∃(state, activity : 𝔹) . state = true ∧ activity = false) ∧ (∃(state, activity : 𝔹) . state = false ∧ activity = true)
+∀(A : 𝒰) (differs, disputes, aware : A → A → Prop) (greeks, indians : A) . (∀(x, y : A) . disputes(x, y) ⟶ aware(x, y)) ⟶ differs(greeks, indians) ⟶ ¬aware(greeks, indians) ⟶ (∃(x, y : A) . differs(x, y) ∧ ¬disputes(x, y))
 ~~~
 
-**范围**　标记分开给定。误会怎样使双方以为彼此意见相左，须读第 119 页。
+**范围**　式中沿用原例的叙述，未另作史实考证。第 119 页另举因误会而争论的情形，论证只取前一项。
 
 ### 3624
 
-反例　[`attitude_type_does_not_recover_context`](../../PhilosophyLean/Assessment.lean#L1358)
+概念与条件　[`context_supplies_the_agent`](../../PhilosophyLean/Assessment.lean#L1407)
 
-任给两个不同项，若只记录一个共同的态度类型，就不能由此认回原来是哪一项。
+固定态度描述和语境。若所说的持有者就是该语境中的行动者，指明有这样一位持有者而同其态度有分歧，等同于直接把语境给出的人代入。
 
 ~~~text
-∀(A : 𝒰) (a, b : A) . a ≠ b ⟶ a ≠ b ∧ (∃(attitudeType : A → 𝟙) . attitudeType(a) = attitudeType(b))
+∀(A, H, C : 𝒰) (agent : C → A) (d : A → A → H → C → Prop) (x : A) (h : H) (c : C) . (∃(y : A) . y = agent(c) ∧ d(x, y, h, c)) ↔ d(x, agent(c), h, c)
 ~~~
 
-**范围**　用单项类型说明遗漏语境的可能。未把所有态度化为同一类。
+**范围**　从式 3 到式 4，省去的是对持有者的另一次指称。语境仍在，态度一项也可代入对葡萄果冻味道的厌恶。
 
 ## 两种态度的兼持与原有冲突
 
@@ -1502,51 +1502,51 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3751
 
-反例　[`prior_incoherence_overgenerates`](../../PhilosophyLean/Assessment.lean#L1366)
+推论　[`incoherence_already_present`](../../PhilosophyLean/Assessment.lean#L1419)
 
-可以让新增任一态度后的整体都不协调。
+若融贯的态度集合不能同时包含互相冲突的两项，而现有态度中已有这样一对，那么在保留原有各项时，添入任何态度所得的整体都不融贯。
 
 ~~~text
-∃(coherentAfter : 𝔹 → Prop) . ∀(attitude : 𝔹) . ¬coherentAfter(attitude)
+∀(H : 𝒰) (holds : H → Prop) (conflict : H → H → Prop) (coherent : (H → Prop) → Prop) . (∀(s : H → Prop) (a, b : H) . coherent(s) ⟶ s(a) ⟶ s(b) ⟶ ¬conflict(a, b)) ⟶ (∃(a, b : H) . holds(a) ∧ holds(b) ∧ conflict(a, b)) ⟶ (∀(h : H) . ¬coherent(λ(t : H) . holds(t) ∨ t = h))
 ~~~
 
-**范围**　注 4 明说原有的不协调可能与新态度无关。此式只给全否定的结果表，未追溯冲突来源。
+**范围**　第 121 页注 4 指出，按增添后的整体判定，会连同旧冲突无关的新态度也算进去。证明取已有一对冲突的情形。
 
 ### 3625
 
-例证　[`conflicting_claims_without_conflicting_beliefs`](../../PhilosophyLean/Assessment.lean#L1373)
+例证　[`counsel_and_their_beliefs`](../../PhilosophyLean/Assessment.lean#L1431)
 
-两方陈词值相反，私下信念值仍可以相同。
+若当事人有罪这一判断有可能成立，两位律师各主张无罪和有罪，两项陈词不能同真。若二人私下都相信有罪，这两项信念的内容可以同真。
 
 ~~~text
-∃(claimA, claimB, beliefA, beliefB : 𝔹) . claimA ≠ claimB ∧ beliefA = beliefB
+∀(W : 𝒰) (guilty : W → Prop) . (∃(w : W) . guilty(w)) ⟶ ¬(∃(w : W) . ¬guilty(w) ∧ guilty(w)) ∧ (∃(w : W) . guilty(w) ∧ guilty(w))
 ~~~
 
-**范围**　如两名律师都认为当事人有罪。这里各以一位记录立场，没有推断说话者必然诚实。
+**范围**　第 121 页注 5 把针对态度的考察引到陈词上。这里只把无罪读作有罪的否定，检查所列内容能否同时成立。
 
 ### 3752
 
-例证　[`unequal_credences_without_opposite_full_beliefs`](../../PhilosophyLean/Assessment.lean#L1380)
+例证　[`adopting_a_precise_credence`](../../PhilosophyLean/Assessment.lean#L1444)
 
-7 与 8 有别，两个肯定标记相同。
+若内德和特德对明天下雨的信度分别为十分之七和十分之八，并且两者在这里都算很有可能，那么二人都判断很有可能，却没有一个精确信度能同时等于两人的数值。
 
 ~~~text
-7 ≠ 8 ∧ true = true
+∀(A : 𝒰) (tenths : A → ℕ) (likely : ℕ → Prop) (ned, ted : A) . tenths(ned) = 7 ⟶ tenths(ted) = 8 ⟶ likely(7) ⟶ likely(8) ⟶ likely(tenths(ned)) ∧ likely(tenths(ted)) ∧ ¬(∃(n : ℕ) . n = tenths(ned) ∧ n = tenths(ted))
 ~~~
 
-**范围**　按十分位才对应内德和特德的 0.7、0.8。书中说两人都觉得很可能下雨，两个标记没有给出转成全信的阈值。
+**范围**　第 122 页的两项数值都用十分位记。这里只要求同一时刻对同一件事给出一个信度，没有设定从多大数值起就应全信。
 
 ### 3626
 
-例证　[`nondoxastic_disagreement_with_shared_beliefs`](../../PhilosophyLean/Assessment.lean#L1385)
+推论　[`attitudes_toward_bob`](../../PhilosophyLean/Assessment.lean#L1457)
 
-喜恶标记能相反，信念标记仍相同。
+若简喜欢鲍勃，萨拉厌恶鲍勃，两人关于他的信念逐项一致，而且在所考察的融贯立场中不能兼有这两种态度，那么没有一项关于他的信念是简有而萨拉没有的，喜爱与厌恶却分属不同的持有者。
 
 ~~~text
-∃(likesA, likesB, beliefA, beliefB : 𝔹) . likesA ≠ likesB ∧ beliefA = beliefB
+∀(A, P : 𝒰) (likes, hates : A → Prop) (believes : A → P → Prop) (jane, sarah : A) . likes(jane) ⟶ hates(sarah) ⟶ (∀(p : P) . believes(jane, p) ↔ believes(sarah, p)) ⟶ (∀(x : A) . ¬(likes(x) ∧ hates(x))) ⟶ ¬(∃(p : P) . believes(jane, p) ∧ ¬believes(sarah, p)) ∧ (∃(x, y : A) . likes(x) ∧ hates(y) ∧ x ≠ y)
 ~~~
 
-**范围**　简喜欢、萨拉厌恶鲍勃。这里只取一个共同信念值，所有关于鲍勃的信念都一致是原例设定。
+**范围**　把原段所说的实践上的不融贯列为兼持的限制。信念所及的范围限于关于鲍勃的命题。
 
 ## 分吃纸杯蛋糕，兼持愿望与分别如愿
 
@@ -1558,39 +1558,39 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3627
 
-例证　[`same_content_can_preclude_joint_satisfaction`](../../PhilosophyLean/Assessment.lean#L1392)
+概念与条件　[`whole_cupcake`](../../PhilosophyLean/Assessment.lean#L1474)
 
-可把「方式相同」和「内容相同」两个标记都取为真，把「共同满足」标记取为假。
+若糖霜和糕体各给一位食客，能让两项吃整只的要求都得到满足，恰在两项要求所指的是同一位食客时。
 
 ~~~text
-∃(sameForce, sameContent, jointlySatisfied : 𝔹) . sameForce = true ∧ sameContent = true ∧ jointlySatisfied = false
+∀(A : 𝒰) (x, y : A) . (∃(f, c : A) . Whole(x, f, c) ∧ Whole(y, f, c)) ↔ x = y
 ~~~
 
-**范围**　按各自都想自己吃整个蛋糕读。原式没给出一块不能由两人各吃一整块的资源约束。
+**范围**　第 124 页先按「吃掉那只蛋糕」来写阿尔文和梅尔文的欲望。糖霜和糕体各一份，吃整只就得两份都归自己。
 
 ### 3753
 
-例证　[`different_contents_can_be_jointly_satisfied`](../../PhilosophyLean/Assessment.lean#L1399)
+概念与条件　[`frosting_only_and_cake_only`](../../PhilosophyLean/Assessment.lean#L1488)
 
-可把「内容相同」标记取为假，把「共同满足」标记取为真。
+若糖霜和糕体各给一位食客，能让前一位只吃糖霜、后一位只吃糕体，恰在两人有别时。
 
 ~~~text
-∃(sameContent, jointlySatisfied : 𝔹) . sameContent = false ∧ jointlySatisfied = true
+∀(A : 𝒰) (x, y : A) . (∃(f, c : A) . FrostingOnly(x, f, c) ∧ CakeOnly(y, f, c)) ↔ x ≠ y
 ~~~
 
-**范围**　糖霜与糕体可分别给两人。此式只记录结果。
+**范围**　梅格只要糖霜，佩格只要糕体。「只」还排除了另一份。把两项都放到同一位食客身上时，这个限制就会起作用。
 
 ### 3628
 
-例证　[`cotenability_and_satisfaction_are_independent`](../../PhilosophyLean/Assessment.lean#L1406)
+推论　[`shifting_the_eaters`](../../PhilosophyLean/Assessment.lean#L1503)
 
-可兼持却不能都如愿、不能兼持却可都如愿，两组标记都能赋值。
+取两位不同的食客。两次要整只，放在同一位身上便可满足，分属两位就不能都满足。只要糖霜与只要糕体，放在同一位身上无法满足，分属两位就可以都满足。
 
 ~~~text
-(∃(cotenable, jointlySatisfied : 𝔹) . cotenable = true ∧ jointlySatisfied = false) ∧ (∃(cotenable, jointlySatisfied : 𝔹) . cotenable = false ∧ jointlySatisfied = true)
+∀(A : 𝒰) (x, y : A) . x ≠ y ⟶ Together(Whole, Whole, x, x) ∧ ¬Together(Whole, Whole, x, y) ∧ ¬Together(FrostingOnly, CakeOnly, x, x) ∧ Together(FrostingOnly, CakeOnly, x, y)
 ~~~
 
-**范围**　第 124 页改把姓名写进欲望内容时，兼持的判断会变。实际的分配与视角条件另见 Assess.lean。
+**范围**　按这一段用不定式表达的欲望内容，这里借同一位能否同时如愿来检验能否兼持。第 124 页另有把姓名写进内容的读法，换中心时谁吃就不跟着变了。
 
 ## 三明治例中的信念主体和时间
 
@@ -1602,55 +1602,55 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3629
 
-例证　[`noncotenable_beliefs_can_both_be_accurate`](../../PhilosophyLean/Assessment.lean#L1417)
+推论　[`sandwiches_at_two_centers`](../../PhilosophyLean/Assessment.lean#L1516)
 
-把能兼持记假，两处准确各记真，可以同时赋值。
+若当时安迪在吃三明治，大卫没吃，就有两个不同的中心分别使「我正在吃」和「我没在吃」成立，却没有一个中心能使两项同时成立。
 
 ~~~text
-∃(cotenable, accurateA, accurateB : 𝔹) . cotenable = false ∧ accurateA = true ∧ accurateB = true
+∀(A : 𝒰) (eats : A → Prop) (andy, david : A) . eats(andy) ⟶ ¬eats(david) ⟶ (∃(x, y : A) . x ≠ y ∧ eats(x) ∧ ¬eats(y)) ∧ ¬(∃(z : A) . eats(z) ∧ ¬eats(z))
 ~~~
 
-**范围**　第一例要分别代入安迪与大卫才见两者为何都能准确。此式只给最终读数。
+**范围**　时间和世界固定，所换的是「我」所指的人。两项信念的准确性分别取各自语境的行动者。
 
 ### 3754
 
-例证　[`cotenable_beliefs_can_preclude_joint_accuracy`](../../PhilosophyLean/Assessment.lean#L1424)
+例证　[`earlier_hour_in_the_second_belief`](../../PhilosophyLean/Assessment.lean#L1528)
 
-可以同时标记能兼持与不能共同准确。
+有一种安排，安迪三点在吃，两点没人吃。没有一种安排，安迪两点在吃，两点又没人吃。
 
 ~~~text
-∃(cotenable, jointlyAccurate : 𝔹) . cotenable = true ∧ jointlyAccurate = false
+∀(A : 𝒰) (andy : A) . (∃(eats : A → ℕ → Prop) . eats(andy, 3) ∧ (∀(x : A) . ¬eats(x, 2))) ∧ ¬(∃(eats : A → ℕ → Prop) . eats(andy, 2) ∧ (∀(x : A) . ¬eats(x, 2)))
 ~~~
 
-**范围**　「我正在吃」与「一小时前没人在吃」可以同处成立。回到两点和三点这两个不同的语境才有冲突。
+**范围**　大卫三点相信「一小时前没人在吃」，说到的正是两点。把「我正在吃」也放在三点，两项可以同真。把第一项放回安迪原来的两点，结果便改变了。
 
 ### 3631
 
-例证　[`same_content_different_accuracy`](../../PhilosophyLean/Assessment.lean#L1446)
+推论　[`davids_belief_yesterday`](../../PhilosophyLean/Assessment.lean#L1562)
 
-两处给同一内容标签，准确性可取不同值。
+若大卫昨天当时在吃，评估者现在没吃，那么「我正在吃」不能对所有人和时间都取同一真值。两处中心也不能在人和时间上都相同。
 
 ~~~text
-∃(content : 𝔹 → 𝟙) (accurate : 𝔹 → 𝔹) . content(false) = content(true) ∧ accurate(false) ≠ accurate(true)
+∀(A, T : 𝒰) (eats : A → T → Prop) (david, assessor : A) (thenTime, now : T) . eats(david, thenTime) ⟶ ¬eats(assessor, now) ⟶ ¬(∀(x, y : A) (t, s : T) . eats(x, t) ↔ eats(y, s)) ∧ ¬(david = assessor ∧ thenTime = now)
 ~~~
 
-**范围**　以单一内容配独立判定表。有关中心怎样进入准确判断的说明由原文提供。
+**范围**　第 126–127 页以昨天的大卫为中心判断那次信念是否准确。重用同一内容说眼下的自己，所取中心已经改变。
 
 ### 3632
 
-例证　[`two_disagreement_tests_can_diverge`](../../PhilosophyLean/Assessment.lean#L1453)
+例证　[`mars_in_two_circumstances`](../../PhilosophyLean/Assessment.lean#L1575)
 
-不能兼持与排除共同准确这两个标记，可以各有一真一假的组合。
+按第 128 页的设想，这个世界里火星有两颗卫星，另一个世界里有一颗。两个数目可分别在不同的世界算对，放在同一世界就不能都对。
 
 ~~~text
-(∃(noncotenable, precludesAccuracy : 𝔹) . noncotenable = true ∧ precludesAccuracy = false) ∧ (∃(noncotenable, precludesAccuracy : 𝔹) . noncotenable = false ∧ precludesAccuracy = true)
+∀(W : 𝒰) (moons : W → ℕ) (here, there : W) . moons(here) = 2 ⟶ moons(there) = 1 ⟶ (∃(w, v : W) . w ≠ v ∧ moons(w) = 2 ∧ moons(v) = 1) ∧ ¬(∃(w : W) . moons(w) = 2 ∧ moons(w) = 1)
 ~~~
 
-**范围**　书中还举简和另一世界的琼谈火星卫星，承认直觉未必稳定。标记本身未定义排除关系。
+**范围**　简和琼各自的信念关涉不同世界。作者说这段直觉很难稳定。这里仅核对计数和求值的世界。
 
 ## 本来就不可能准确的信念
 
-[§6.4，第 126 页及注 10](<https://www.johnmacfarlane.net/reltruth.pdf#page=140>)
+[§6.4，第 126 页及注 11](<https://www.johnmacfarlane.net/reltruth.pdf#page=140>)
 
 > anti-reflexive
 
@@ -1658,27 +1658,27 @@ sameContext(fragment, λ(x : Phrase) . x = toMe, tasty) ∧ sameContext(fragment
 
 ### 3630
 
-推论　[`impossible_consequent_trivializes_material_test`](../../PhilosophyLean/Assessment.lean#L1431)
+推论　[`impossible_accuracy_in_every_circumstance`](../../PhilosophyLean/Assessment.lean#L1539)
 
-已知 b 不成立，则任给 a 都有从 a 推出非 b。
+若没有一种可能情形使后一项准确，任给前一项，就没有让两者都准确的可能情形。
 
 ~~~text
-∀(a, b : Prop) . ¬b ⟶ a ⟶ ¬b
+∀(W : 𝒰) (b : W → Prop) . ¬(∃(w : W) . b(w)) ⟶ (∀(a : W → Prop) . ¬(∃(w : W) . a(w) ∧ b(w)))
 ~~~
 
-**范围**　本式只有一次命题蕴涵。推广到每个可能情形才得到原文针对模态判据的异议。
+**范围**　给定后一项本来就不可能准确，结果便与前一项无关。因此，第 126 页没有用这种模态条件来定义排除。
 
 ### 3755
 
-推论　[`symmetric_irreflexive_preclusion`](../../PhilosophyLean/Assessment.lean#L1438)
+推论　[`common_enlargement_of_precluding_attitudes`](../../PhilosophyLean/Assessment.lean#L1549)
 
-假设排除关系对称且不自反，则每一对相排除者反向也成立，两端都不自排。
+若排除关系对称、不自反，并且在第一项增添别项后仍保持，那么原来彼此排除的两项不能同有一项，既算作前者的扩充，又算作后者的扩充。
 
 ~~~text
-∀(A : 𝒰) (P : A → A → Prop) . (∀(x, y : A) . P(x, y) ⟶ P(y, x)) ⟶ (∀(x : A) . ¬P(x, x)) ⟶ (∀(x, y : A) . P(x, y) ⟶ P(y, x) ∧ ¬P(x, x) ∧ ¬P(y, y))
+∀(A : 𝒰) (precludes, extendsByAdding : A → A → Prop) . (∀(x, y : A) . precludes(x, y) ⟶ precludes(y, x)) ⟶ (∀(x : A) . ¬precludes(x, x)) ⟶ (∀(x, y, z : A) . precludes(x, y) ⟶ extendsByAdding(z, x) ⟶ precludes(z, y)) ⟶ (∀(x, y : A) . precludes(x, y) ⟶ ¬(∃(z : A) . extendsByAdding(z, x) ∧ extendsByAdding(z, y)))
 ~~~
 
-**范围**　只调用两项假设。注中关于合取的单调性和题材相关性尚未给出定义。
+**范围**　这是据第 126 页注 11 所列性质作的推论。若同一组合对两端都算扩充，先扩充一端，再用对称性扩充另一端，就得到自我排除。哪些组合可以这样使用，须看所选的论域。
 
 ## 共同评估与各自按自己的口味评估
 
@@ -1702,7 +1702,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3633
 
-推论　[`joint_and_reflexive_accuracy_come_apart`](../../PhilosophyLean/Assessment.lean#L1463)
+推论　[`joint_and_reflexive_accuracy_come_apart`](../../PhilosophyLean/Assessment.lean#L1590)
 
 第一处喜欢、第二处不喜欢。按评估者的口味定值，给两次使用同一评估时，不能前一次为真而后一次不真。各在原处自评时，前一次为真，后一次为假。
 
@@ -1722,19 +1722,19 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3634
 
-例证　[`practical_conflict_does_not_choose_semantics`](../../PhilosophyLean/Assessment.lean#L1472)
+推论　[`avowals_about_licorice`](../../PhilosophyLean/Assessment.lean#L1600)
 
-语境论与相对论各可给出和同一实践冲突标记相同的值。
+若 Yum 喜爱甘草糖，Yuk 厌恶它，同一融贯立场又不能兼有这两种态度，那么有人喜欢、有人厌恶可以同属一个情形，两种态度却不能由同一立场兼持。
 
 ~~~text
-∃(contextualist, relativist, practicalConflict : 𝔹) . contextualist = practicalConflict ∧ relativist = practicalConflict
+∀(A : 𝒰) (likes, hates : A → Prop) (yum, yuk : A) . likes(yum) ⟶ hates(yuk) ⟶ (∀(x : A) . ¬(likes(x) ∧ hates(x))) ⟶ (∃(x, y : A) . likes(x) ∧ hates(y)) ∧ ¬(∃(x : A) . likes(x) ∧ hates(x))
 ~~~
 
-**范围**　两项都取真可作例，命题还容许都取假。没有给出两理论的推导过程。
+**范围**　作者说明语境论也能容纳这一点。式 6 用「不」应答是否自然，式 7 怎样回指对方所说的内容，都还要另外解释。
 
 ### 3637
 
-推论　[`sharedSupposition`](../../PhilosophyLean/Assessment.lean#L2057)
+推论　[`sharedSupposition`](../../PhilosophyLean/Assessment.lean#L2190)
 
 两处有别时，若预设喜恶相同，一喜欢一不喜欢就不可能。去掉预设，可以给出这样的分布。
 
@@ -1746,7 +1746,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3635
 
-推论　[`disagreement_quantifiers`](../../PhilosophyLean/Assessment.lean#L1483)
+推论　[`disagreement_quantifiers`](../../PhilosophyLean/Assessment.lean#L1616)
 
 按使用处口味，异议双方的判断从哪里评都各自准确。按评估处口味，同一评估下不能同时准确，各自自评却都准确。
 
@@ -1758,7 +1758,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3638
 
-推论　[`sharedContent`](../../PhilosophyLean/Assessment.lean#L2067)
+推论　[`sharedContent`](../../PhilosophyLean/Assessment.lean#L2200)
 
 设 u 处喜欢，v 处不喜欢。没有哪一种口味能使喜欢和不喜欢同真。各随使用处取口味时，无论从何处评，u 的肯定和 v 的否定都准确。随评估处取口味时，没有一个评估处让两个答复都准确，各在原处自评却都准确。
 
@@ -1778,7 +1778,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3639
 
-推论　[`standing`](../../PhilosophyLean/Assessment.lean#L2079)
+推论　[`standing`](../../PhilosophyLean/Assessment.lean#L2212)
 
 旧话仍在，按评估处口味，触发撤回恰在不喜欢时。原处不触发，在口味相反处触发。按使用处口味则后者也不触发。
 
@@ -1790,7 +1790,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3640
 
-推论　[`invarianceTest`](../../PhilosophyLean/Assessment.lean#L2090)
+推论　[`invarianceTest`](../../PhilosophyLean/Assessment.lean#L2223)
 
 若两判断都不随评估改变，则有一个评估点可兼使两者准确，当且仅当各自自评都准确。
 
@@ -1810,7 +1810,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3641
 
-推论　[`pairing`](../../PhilosophyLean/Assessment.lean#L2106)
+推论　[`pairing`](../../PhilosophyLean/Assessment.lean#L2239)
 
 标准相同而一项喜欢一项不喜欢，两次拿来评的就不是同一项。
 
@@ -1830,7 +1830,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3642
 
-例证　[`pasta`](../../PhilosophyLean/Assessment.lean#L2113)
+例证　[`pasta`](../../PhilosophyLean/Assessment.lean#L2246)
 
 原先喜欢，口味未改，如今不喜欢这盘面的现味，则旧话现在仍真、新的肯定不真，旧话尚在也未触发撤回。
 
@@ -1842,7 +1842,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3684
 
-推论　[`pasta`](../../PhilosophyLean/Assessment.lean#L1501)
+推论　[`pasta`](../../PhilosophyLean/Assessment.lean#L1634)
 
 只要现时标准接受原味而拒绝现味，旧话就未触发撤回，新的肯定不真，且两个风味有别。
 
@@ -1854,7 +1854,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3643
 
-推论　[`sameFlavor`](../../PhilosophyLean/Assessment.lean#L2123)
+推论　[`sameFlavor`](../../PhilosophyLean/Assessment.lean#L2256)
 
 两次指着同一风味，前一处喜欢后一处不喜欢。任何共同评估都不能让一肯定一否定同时准确。若在前种口味下重评后者仍有效的否定，便须收回。
 
@@ -1886,7 +1886,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3645
 
-推论　[`closedNegation`](../../PhilosophyLean/Assessment.lean#L2141)
+推论　[`closedNegation`](../../PhilosophyLean/Assessment.lean#L2274)
 
 若式子在每组世界、时间、口味下对所有赋值都同指定赋值等值，逐点否定再遍查赋值，等同遍查后否定。
 
@@ -1898,7 +1898,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3646
 
-反例　[`openFailure`](../../PhilosophyLean/Assessment.lean#L2148)
+反例　[`openFailure`](../../PhilosophyLean/Assessment.lean#L2281)
 
 让变量遍取两个真值。并非每次都等于真，也并非每次都不等于真。
 
@@ -1918,7 +1918,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3647
 
-例证　[`judge`](../../PhilosophyLean/Assessment.lean#L2154)
+例证　[`judge`](../../PhilosophyLean/Assessment.lean#L2287)
 
 若我喜欢而狗不喜欢，个人读法与裸谓词自评同值，跨全部配对却无保真保证。按我评的肯定与「对狗可口」有不同结果，两项内容表也不同。
 
@@ -1930,7 +1930,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3648
 
-例证　[`twoContents`](../../PhilosophyLean/Assessment.lean#L2165)
+例证　[`twoContents`](../../PhilosophyLean/Assessment.lean#L2298)
 
 若琼喜欢这种食物而狗不喜欢，就能给出一种信念关系，使琼相信食物对狗可口，却不相信裸谓词「可口」所表达的内容。
 
@@ -1950,7 +1950,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3756
 
-概念与条件　[`tracking`](../../PhilosophyLean/Assessment.lean#L2171)
+概念与条件　[`tracking`](../../PhilosophyLean/Assessment.lean#L2304)
 
 指定范围内凡约翰肯定者发言者也肯定，等价于没有约翰肯定而发言者不肯定的例子。
 
@@ -1962,7 +1962,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3649
 
-反例　[`trueButUntracked`](../../PhilosophyLean/Assessment.lean#L2178)
+反例　[`trueButUntracked`](../../PhilosophyLean/Assessment.lean#L2311)
 
 可以让两人在实际点都肯定，另有一点只约翰肯定，因而未必逐项跟随。
 
@@ -1974,7 +1974,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3685
 
-反例　[`same_verdict_not_tracking`](../../PhilosophyLean/Assessment.lean#L1508)
+反例　[`same_verdict_not_tracking`](../../PhilosophyLean/Assessment.lean#L1641)
 
 在两点上安排约翰处处肯定、我只肯定一点，实际点一致却不能保证约翰每次肯定我都肯定。
 
@@ -1994,7 +1994,7 @@ Yum 和 Yuk 对甘草糖作相反判断。同一评估处只用一种口味，�
 
 ### 3686
 
-例证　[`distributed_cookies`](../../PhilosophyLean/Assessment.lean#L1516)
+例证　[`distributed_cookies`](../../PhilosophyLean/Assessment.lean#L1649)
 
 按各领用者的标准，每组都拿到合口味的饼干。固定用任一组的标准则无法都满足。
 
@@ -2006,7 +2006,7 @@ cookies(Eq[α:=𝔹], Eq[α:=𝔹], id) ∧ ¬(∃(j : 𝔹) . cookies(Eq[α:=�
 
 ### 3650
 
-反例　[`cookies`](../../PhilosophyLean/Assessment.lean#L2188)
+反例　[`cookies`](../../PhilosophyLean/Assessment.lean#L2321)
 
 按组分色时，变标准成功，固定标准都失败。若两色都分给每组，固定一种也能使每组至少有一块合意，却仍有发出去的饼干不合意。
 
@@ -2026,7 +2026,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3651
 
-推论　[`shifted`](../../PhilosophyLean/Assessment.lean#L2202)
+推论　[`shifted`](../../PhilosophyLean/Assessment.lean#L2335)
 
 若风味相同而两地各自评一喜一厌，则从任一共同标准看两地同值。先前的肯定原处真，移到不喜欢处重评便不真，仍在的话触发撤回。
 
@@ -2038,7 +2038,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3687
 
-推论　[`constant_flavor`](../../PhilosophyLean/Assessment.lean#L1525)
+推论　[`constant_flavor`](../../PhilosophyLean/Assessment.lean#L1658)
 
 风味不变，原先喜欢，现时不喜欢，则原处肯定真，按现时标准重评旧肯定不真，原话仍有效就满足撤回条件。
 
@@ -2050,7 +2050,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3652
 
-推论　[`uninhabited`](../../PhilosophyLean/Assessment.lean#L2213)
+推论　[`uninhabited`](../../PhilosophyLean/Assessment.lean#L2346)
 
 若喜欢者必须活着，彼处无居民，就不会有人在那里喜欢。若风味仍同此处，且此处标准肯定它，彼处的可口按此评却成立。
 
@@ -2070,7 +2070,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3653
 
-概念与条件　[`recover`](../../PhilosophyLean/Assessment.lean#L2226)
+概念与条件　[`recover`](../../PhilosophyLean/Assessment.lean#L2359)
 
 两个内容同任意测试能否在一点共存的答案全相同，等价于逐点同值。
 
@@ -2082,7 +2082,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3654
 
-反例　[`pureTests`](../../PhilosophyLean/Assessment.lean#L2245)
+反例　[`pureTests`](../../PhilosophyLean/Assessment.lean#L2378)
 
 两维各两值，取两坐标相等的一组和不等的一组。两组互不相容，却对只查第一维或只查第二维的任意测试给同样答案。
 
@@ -2102,7 +2102,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3688
 
-例证　[`alex`](../../PhilosophyLean/Assessment.lean#L1555)
+例证　[`alex`](../../PhilosophyLean/Assessment.lean#L1688)
 
 可让一切理性点上相信都与喜欢等值，确有理性点，另有一点喜欢却不相信。
 
@@ -2114,7 +2114,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3655
 
-推论　[`disagreementGap`](../../PhilosophyLean/Assessment.lean#L2260)
+推论　[`disagreementGap`](../../PhilosophyLean/Assessment.lean#L2393)
 
 喜欢与不喜欢两内容不能同处成立。按各自使用处评，两方可各自准确。肯定仍有效而转到相反口味时，只有按评估处重评才触发撤回。
 
@@ -2134,7 +2134,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3656
 
-推论　[`closure`](../../PhilosophyLean/Assessment.lean#L2271)
+推论　[`closure`](../../PhilosophyLean/Assessment.lean#L2404)
 
 固定相关可能和排除能力，已知 p 且每个可能点上 p 蕴涵 q，把相信 q 设为成立，就满足 q 的知识条件。
 
@@ -2146,7 +2146,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3689
 
-推论　[`closure_capacity`](../../PhilosophyLean/Assessment.lean#L1563)
+推论　[`closure_capacity`](../../PhilosophyLean/Assessment.lean#L1696)
 
 在同一限制下，给定任何针对 q 的信念条件，只要它满足，就可从已知 p 与逐点蕴涵得到知道 q。
 
@@ -2158,7 +2158,7 @@ ration(λ(x, y : 𝔹) . x = y, id) ∧ (∀(g : 𝔹) . ¬ration(λ(x, y : 𝔹
 
 ### 3657
 
-例证　[`pockets`](../../PhilosophyLean/Assessment.lean#L2286)
+例证　[`pockets`](../../PhilosophyLean/Assessment.lean#L2419)
 
 只考虑已花掉时知道有钱。把失窃列入就还不知道没被偷。摸过口袋后又知道有钱，再加入假钞就不知道。
 
@@ -2170,7 +2170,7 @@ knows(money, genuine, ⊤, beforeCheck, beforeCheck) ∧ ¬knows(λ(w : Pocket) 
 
 ### 3690
 
-推论　[`standards_shift`](../../PhilosophyLean/Assessment.lean#L1569)
+推论　[`standards_shift`](../../PhilosophyLean/Assessment.lean#L1702)
 
 设两项信念都已具备。按原标准知道 p，p 逐点蕴涵 q，另一个标准收入了尚未排除的非 q 情形。则按原标准也知道 q，改用后一标准，两项都不知道。
 
@@ -2190,7 +2190,7 @@ knows(money, genuine, ⊤, beforeCheck, beforeCheck) ∧ ¬knows(λ(w : Pocket) 
 
 ### 3658
 
-推论　[`restraint`](../../PhilosophyLean/Assessment.lean#L2316)
+推论　[`restraint`](../../PhilosophyLean/Assessment.lean#L2449)
 
 若自评为真却有误导风险，就不满足真且无风险的联合检验，反面断言也不通过自评真条件。
 
@@ -2202,7 +2202,7 @@ knows(money, genuine, ⊤, beforeCheck, beforeCheck) ∧ ¬knows(λ(w : Pocket) 
 
 ### 3659
 
-概念与条件　[`probe`](../../PhilosophyLean/Assessment.lean#L2543)
+概念与条件　[`probe`](../../PhilosophyLean/Assessment.lean#L2676)
 
 取非实际点 z，给定相信实际情形有别于 z。说不知道这一点，当且仅当 z 相关且未被排除。
 
@@ -2214,7 +2214,7 @@ knows(money, genuine, ⊤, beforeCheck, beforeCheck) ∧ ¬knows(λ(w : Pocket) 
 
 ### 3660
 
-概念与条件　[`recoverRange`](../../PhilosophyLean/Assessment.lean#L2555)
+概念与条件　[`recoverRange`](../../PhilosophyLean/Assessment.lean#L2688)
 
 固定实际点和排除的范围，并把两张表的相信条件都设为真。对每个补语 p，两表对 p 的知识判定相同，当且仅当两表各自相关、未排除且非实际的点恰好相同。
 
@@ -2234,7 +2234,7 @@ knows(money, genuine, ⊤, beforeCheck, beforeCheck) ∧ ¬knows(λ(w : Pocket) 
 
 ### 3661
 
-例证　[`splitDecision`](../../PhilosophyLean/Assessment.lean#L2328)
+例证　[`splitDecision`](../../PhilosophyLean/Assessment.lean#L2461)
 
 宽处满足、严处不满足，按两处都认可的条件，肯定和否定各自失败。各按使用处则都可得相应值，同一评估处不能同时得二相反值。
 
@@ -2254,7 +2254,7 @@ knows(money, genuine, ⊤, beforeCheck, beforeCheck) ∧ ¬knows(λ(w : Pocket) 
 
 ### 3662
 
-概念与条件　[`firstPerson`](../../PhilosophyLean/Assessment.lean#L2342)
+概念与条件　[`firstPerson`](../../PhilosophyLean/Assessment.lean#L2475)
 
 主体、说话者和评估者的情境重合时，三种规则同答。若任由主体与使用处分开仍要求前两规则同答，恰好要求各标准下结论不变。
 
@@ -2266,7 +2266,7 @@ knows(money, genuine, ⊤, beforeCheck, beforeCheck) ∧ ¬knows(λ(w : Pocket) 
 
 ### 3663
 
-例证　[`fredTable`](../../PhilosophyLean/Assessment.lean#L2355)
+例证　[`fredTable`](../../PhilosophyLean/Assessment.lean#L2488)
 
 宽标准下弗雷德知道有钱，严标准下不知道。
 
@@ -2278,7 +2278,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3664
 
-例证　[`fredCrossings`](../../PhilosophyLean/Assessment.lean#L2370)
+例证　[`fredCrossings`](../../PhilosophyLean/Assessment.lean#L2503)
 
 主体宽、发言者严，按主体肯定，按发言者否定。两人对换便反过来，两处都严则两者都否定。
 
@@ -2298,7 +2298,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3665
 
-推论　[`embedding`](../../PhilosophyLean/Assessment.lean#L2389)
+推论　[`embedding`](../../PhilosophyLean/Assessment.lean#L2522)
 
 两种主体标准给相反值时，只换主体处境，按主体的规则跟着改变。使用和评估处各自固定的规则都保持原值。
 
@@ -2310,7 +2310,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3666
 
-反例　[`substitutionCost`](../../PhilosophyLean/Assessment.lean#L2379)
+反例　[`substitutionCost`](../../PhilosophyLean/Assessment.lean#L2512)
 
 若回答一律按发言者本人的处境取值，就不能同时在主体宽而我严、主体严而我宽两种情形都否定知道。
 
@@ -2330,7 +2330,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3667
 
-例证　[`locationInTime`](../../PhilosophyLean/Assessment.lean#L2397)
+例证　[`locationInTime`](../../PhilosophyLean/Assessment.lean#L2530)
 
 一个世界有两时。排除另一时，就能知道正处指定时刻，且未排除整条历史。若哪时都不排除便不知道。
 
@@ -2342,7 +2342,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3668
 
-概念与条件　[`closedReport`](../../PhilosophyLean/Assessment.lean#L2421)
+概念与条件　[`closedReport`](../../PhilosophyLean/Assessment.lean#L2554)
 
 给定一个可用的赋值 d。把世界与时间合成一点，对任一使用语境和评估语境，闭合的知识报告遍取赋值，与在使用处取实际点、评估处取相关范围直接检验等价。
 
@@ -2354,7 +2354,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3669
 
-推论　[`indexedClosure`](../../PhilosophyLean/Assessment.lean#L2432)
+推论　[`indexedClosure`](../../PhilosophyLean/Assessment.lean#L2565)
 
 同一 s 下若知道 p，且在所有点 p 蕴涵 q，则假定已相信 q 就满足知道 q 的条件。
 
@@ -2366,7 +2366,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3670
 
-推论　[`fixedStandard`](../../PhilosophyLean/Assessment.lean#L2441)
+推论　[`fixedStandard`](../../PhilosophyLean/Assessment.lean#L2574)
 
 固定 s，两处实际真与否、相信与否分别相同，且在 s 内使补语不真的各点排除能力相同，则两处知道与否相同。
 
@@ -2378,7 +2378,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3671
 
-例证　[`evidenceShift`](../../PhilosophyLean/Assessment.lean#L2453)
+例证　[`evidenceShift`](../../PhilosophyLean/Assessment.lean#L2586)
 
 失窃已经相关。查看口袋前不满足知道有钱的条件，查看后满足。
 
@@ -2422,7 +2422,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3673
 
-概念与条件　[`exactLoss`](../../PhilosophyLean/Assessment.lean#L2466)
+概念与条件　[`exactLoss`](../../PhilosophyLean/Assessment.lean#L2599)
 
 原本知道，后来不再满足条件，当且仅当至少有一点后来相关、以前无关、补语在那里不真又尚未被排除。
 
@@ -2434,7 +2434,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3674
 
-例证　[`harmlessAddition`](../../PhilosophyLean/Assessment.lean#L2484)
+例证　[`harmlessAddition`](../../PhilosophyLean/Assessment.lean#L2617)
 
 查过口袋，相关范围从花掉扩大到还考虑失窃。确有新增项，但两种标准下都知道有钱。
 
@@ -2454,7 +2454,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3675
 
-概念与条件　[`indexedLoss`](../../PhilosophyLean/Assessment.lean#L2579)
+概念与条件　[`indexedLoss`](../../PhilosophyLean/Assessment.lean#L2712)
 
 旧处知道，新处失效当且仅当实际补语不真、信念条件不再成立，或新表有未排除反例且该点旧时无关或旧时满足补语，三项至少有一。
 
@@ -2466,7 +2466,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3676
 
-反例　[`nestedReversal`](../../PhilosophyLean/Assessment.lean#L2499)
+反例　[`nestedReversal`](../../PhilosophyLean/Assessment.lean#L2632)
 
 严表严格扩大宽表，旁观者在宽处不知道弗雷德无知，在严处反倒知道。
 
@@ -2482,11 +2482,11 @@ fred(false) ∧ ¬fred(true)
 
 > Sam said
 
-沿用同一知识关系，换成按使用处定相关范围，就得到非索引语境论。今天可以不承认山姆昨天所说的内容为真，对昨天那次发言需要收回与否仍会有不同判断。
+沿用同一知识关系，换成按使用处定相关范围，就得到非指示语境主义。今天可以不承认山姆昨天所说的内容为真，对昨天那次发言需要收回与否仍会有不同判断。
 
 ### 3677
 
-概念与条件　[`useProjection`](../../PhilosophyLean/Assessment.lean#L2529)
+概念与条件　[`useProjection`](../../PhilosophyLean/Assessment.lean#L2662)
 
 把评估换回使用处，知识报告就只按使用处选实际点和相关范围。固定使用后值不再随评估变。
 
@@ -2498,7 +2498,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3691
 
-推论　[`sam`](../../PhilosophyLean/Assessment.lean#L1578)
+推论　[`sam`](../../PhilosophyLean/Assessment.lean#L1711)
 
 山姆在旧标准合格，新标准收入未排除反例。按新处自评的投影不真，未撤的旧话按评估处读触发撤回，按原处读却不触发。
 
@@ -2510,7 +2510,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3672
 
-推论　[`fredRetraction`](../../PhilosophyLean/Assessment.lean#L2516)
+推论　[`fredRetraction`](../../PhilosophyLean/Assessment.lean#L2649)
 
 弗雷德例中两表自评同值。两处都肯定和两处都否定均失败，同一评估也不能兼取相反判断。升到严处，只有重评表触发撤回。
 
@@ -2530,7 +2530,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3692
 
-反例　[`three_attributors`](../../PhilosophyLean/Assessment.lean#L1588)
+反例　[`three_attributors`](../../PhilosophyLean/Assessment.lean#L1721)
 
 用自然数给人编号，只有 0 号采用严格标准，只有 1 号作肯定回答。无法给出一个只读双方是否严格的关系，使它对任意两人都恰在两人实际回答一肯定一否定时成立。
 
@@ -2550,7 +2550,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3693
 
-推论　[`factivity_all_pairs`](../../PhilosophyLean/Assessment.lean#L1605)
+推论　[`factivity_all_pairs`](../../PhilosophyLean/Assessment.lean#L1738)
 
 任一使用和评估对上，知识归属成立就推出同一评估范围、同一实际点下补语成立。
 
@@ -2562,7 +2562,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3694
 
-推论　[`no_neutral_observer`](../../PhilosophyLean/Assessment.lean#L1611)
+推论　[`no_neutral_observer`](../../PhilosophyLean/Assessment.lean#L1744)
 
 若每一处约翰一方的高阶判断推出 p，汉娜一方的高阶判断推出非 p，就没有一处能同时认可两者。
 
@@ -2574,7 +2574,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3695
 
-推论　[`bob_report`](../../PhilosophyLean/Assessment.lean#L1618)
+推论　[`bob_report`](../../PhilosophyLean/Assessment.lean#L1751)
 
 原处自评真、重评不真时，一元真谓词随重评变成不真。明说固定原评估的报告仍真。
 
@@ -2594,7 +2594,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3696
 
-推论　[`history_equivalence`](../../PhilosophyLean/Assessment.lean#L1626)
+推论　[`history_equivalence`](../../PhilosophyLean/Assessment.lean#L1759)
 
 到时刻 t 为止记录相同是等价关系。s 不晚于 t 时，直到 t 仍相同的记录直到 s 也相同。
 
@@ -2614,7 +2614,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3697
 
-推论　[`peirce_scope`](../../PhilosophyLean/Assessment.lean#L1636)
+推论　[`peirce_scope`](../../PhilosophyLean/Assessment.lean#L1769)
 
 晴与不晴各有延续时，不能说各支都晴，也不能说各支都不晴。逐支看，晴或不晴却处处成立。
 
@@ -2626,7 +2626,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3698
 
-反例　[`truth_table_limit`](../../PhilosophyLean/Assessment.lean#L1643)
+反例　[`truth_table_limit`](../../PhilosophyLean/Assessment.lean#L1776)
 
 风、晴、不晴同取未定值，任何只读两输入的表都无法把「风或不晴」判作未定又把「晴或不晴」判作真。
 
@@ -2658,7 +2658,7 @@ fred(false) ∧ ¬fred(true)
 
 ### 3699
 
-例证　[`jake_branches`](../../PhilosophyLean/Assessment.lean#L1658)
+例证　[`jake_branches`](../../PhilosophyLean/Assessment.lean#L1791)
 
 周一三条历史在一起，周二晴侧保留两条，雨侧一条。晴侧判周一预报准确，雨侧判其否定成立。周一还没有全晴，也选不出一个世界兼顾两次评估。
 
@@ -2670,7 +2670,7 @@ allAt(horizons(monday, sunnyCase), sunnyCase) ∧ allAt(horizons(monday, rainyCa
 
 ### 3700
 
-反例　[`disjoint_not_intersection`](../../PhilosophyLean/Assessment.lean#L1676)
+反例　[`disjoint_not_intersection`](../../PhilosophyLean/Assessment.lean#L1809)
 
 两处的世界集非空且不相交时，交集上连荒谬式也处处成立，书中规则下却做不到。
 
@@ -2690,7 +2690,7 @@ allAt(horizons(monday, sunnyCase), sunnyCase) ∧ allAt(horizons(monday, rainyCa
 
 ### 3701
 
-反例　[`cases_rule_limit`](../../PhilosophyLean/Assessment.lean#L1687)
+反例　[`cases_rule_limit`](../../PhilosophyLean/Assessment.lean#L1820)
 
 固定一个有正反分支的节点，任意命题遍及该节点当且仅当它的必然式也遍及。排中遍及节点，「必然 p 或必然非 p」却不遍及。
 
@@ -2710,7 +2710,7 @@ allAt(horizons(monday, sunnyCase), sunnyCase) ∧ allAt(horizons(monday, rainyCa
 
 ### 3702
 
-例证　[`fair_coin`](../../PhilosophyLean/Assessment.lean#L1697)
+例证　[`fair_coin`](../../PhilosophyLean/Assessment.lean#L1830)
 
 两条历史一正一反，两种结果都没有遍及。按各一份权重，一百加零大于两份赌金之和。
 
@@ -2730,7 +2730,7 @@ allAt(horizons(monday, sunnyCase), sunnyCase) ∧ allAt(horizons(monday, rainyCa
 
 ### 3703
 
-推论　[`eavesdropper`](../../PhilosophyLean/Assessment.lean#L1704)
+推论　[`eavesdropper`](../../PhilosophyLean/Assessment.lean#L1837)
 
 把两方信息取交后仍保留说话者对每个普通命题的可能性判断，当且仅当旁听者没有排除原来任何一处可能世界。
 
@@ -2762,7 +2762,7 @@ allAt(horizons(monday, sunnyCase), sunnyCase) ∧ allAt(horizons(monday, rainyCa
 
 ### 3704
 
-推论　[`keys`](../../PhilosophyLean/Assessment.lean#L1714)
+推论　[`keys`](../../PhilosophyLean/Assessment.lean#L1847)
 
 原先里外都可能，不能否定在内的可能性。补入不在内后，尚未撤回的「可能在内」满足撤回条件，固定在原信息上的报告不满足。
 
@@ -2782,7 +2782,7 @@ allAt(horizons(monday, sunnyCase), sunnyCase) ∧ allAt(horizons(monday, rainyCa
 
 ### 3705
 
-推论　[`forgotten`](../../PhilosophyLean/Assessment.lean#L1722)
+推论　[`forgotten`](../../PhilosophyLean/Assessment.lean#L1855)
 
 旧信息全支持 X，今有非 X 的可能，今已不能说处处有 X，且至少新增一处旧信息排除的可能。
 
@@ -2802,7 +2802,7 @@ allAt(horizons(monday, sunnyCase), sunnyCase) ∧ allAt(horizons(monday, rainyCa
 
 ### 3706
 
-推论　[`modal_duals`](../../PhilosophyLean/Assessment.lean#L1736)
+推论　[`modal_duals`](../../PhilosophyLean/Assessment.lean#L1869)
 
 不可能 p 等价于必须非 p，并非必须 p 等价于可能非 p。
 
@@ -2822,7 +2822,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3707
 
-推论　[`fak_absorbs_might`](../../PhilosophyLean/Assessment.lean#L1749)
+推论　[`fak_absorbs_might`](../../PhilosophyLean/Assessment.lean#L1882)
 
 依存在式，先切到指定者的信息，再看 p 还是可能 p，FAK 的结果相同。
 
@@ -2834,7 +2834,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3708
 
-校读　[`fak_readings`](../../PhilosophyLean/Assessment.lean#L1758)
+校读　[`fak_readings`](../../PhilosophyLean/Assessment.lean#L1891)
 
 两个世界仅一处有雨。存在读法给真，全称读法给假，而「可能下雨」在两处都真。
 
@@ -2854,7 +2854,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3709
 
-推论　[`factual_update`](../../PhilosophyLean/Assessment.lean#L1771)
+推论　[`factual_update`](../../PhilosophyLean/Assessment.lean#L1904)
 
 若前件只看世界，条件句在某点为真当且仅当后件在原信息与前件外延之交上被接受。
 
@@ -2866,7 +2866,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3710
 
-例证　[`boston_china`](../../PhilosophyLean/Assessment.lean#L1786)
+例证　[`boston_china`](../../PhilosophyLean/Assessment.lean#L1919)
 
 两地都可能且不能同在，原集不接受「不可能在波士顿」，却接受「若在中国就不可能在波士顿」。
 
@@ -2878,7 +2878,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3711
 
-推论　[`yalcin`](../../PhilosophyLean/Assessment.lean#L1798)
+推论　[`yalcin`](../../PhilosophyLean/Assessment.lean#L1931)
 
 接受「在波士顿，同时可能不在波士顿」当且仅当信息集为空。
 
@@ -2898,7 +2898,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3712
 
-推论　[`dry_streets`](../../PhilosophyLean/Assessment.lean#L1807)
+推论　[`dry_streets`](../../PhilosophyLean/Assessment.lean#L1940)
 
 若原集接受下雨则不干，且每处都干，原集每处都不下雨。
 
@@ -2910,7 +2910,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3713
 
-校读　[`modal_tollens_fails`](../../PhilosophyLean/Assessment.lean#L1814)
+校读　[`modal_tollens_fails`](../../PhilosophyLean/Assessment.lean#L1947)
 
 一处无雨且街面干，一处有雨且街面不干。这个信息集接受例 20 的两项前提「若下雨，街面就不可能干」和「街面可能干」，却不接受「没有下雨」。
 
@@ -2930,7 +2930,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3714
 
-推论　[`shifted_informant`](../../PhilosophyLean/Assessment.lean#L1825)
+推论　[`shifted_informant`](../../PhilosophyLean/Assessment.lean#L1958)
 
 指定者未排除 p，当前已排除 p。固定世界后带 FAK 的普通报告在任意外层信息下都真，按当前信息直接说可能 p 却不真。
 
@@ -2950,7 +2950,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3715
 
-推论　[`something_true`](../../PhilosophyLean/Assessment.lean#L1831)
+推论　[`something_true`](../../PhilosophyLean/Assessment.lean#L1964)
 
 若下雨在所给信息下可能，乔又相信这个可能命题，则有一项乔相信的内容在当前信息和世界下真。
 
@@ -2970,7 +2970,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3716
 
-推论　[`decisive_change`](../../PhilosophyLean/Assessment.lean#L1836)
+推论　[`decisive_change`](../../PhilosophyLean/Assessment.lean#L1969)
 
 若同一策略在两处对估计值一取一舍，按评估处估计的判断随之改变，两估计值也必不同。
 
@@ -2982,7 +2982,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3717
 
-推论　[`advice`](../../PhilosophyLean/Assessment.lean#L1842)
+推论　[`advice`](../../PhilosophyLean/Assessment.lean#L1975)
 
 两处对押这匹马给出相反判断，统一评估时没法一同准确。按知情处评估，押注人未撤的旧话满足撤回条件。
 
@@ -3002,7 +3002,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3718
 
-推论　[`inherited_duty`](../../PhilosophyLean/Assessment.lean#L1860)
+推论　[`inherited_duty`](../../PhilosophyLean/Assessment.lean#L1993)
 
 如果行动之间的要求关系传递，该做甲且做甲须做乙，便也该做乙。
 
@@ -3014,7 +3014,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3719
 
-推论　[`rescue`](../../PhilosophyLean/Assessment.lean#L1866)
+推论　[`rescue`](../../PhilosophyLean/Assessment.lean#L1999)
 
 若救甲、救乙各为最优行动，彼此互不要求，且每一种最优行动都要求救人，则救人是义务，指定救甲和指定救乙这两项都不构成义务。
 
@@ -3026,7 +3026,7 @@ FAK 先取指定者在求值世界与时刻掌握的信息。第 265 页公式�
 
 ### 3720
 
-反例　[`empty_optima`](../../PhilosophyLean/Assessment.lean#L1874)
+反例　[`empty_optima`](../../PhilosophyLean/Assessment.lean#L2007)
 
 让每个自然数都可选，数越大越好。没有最优项，于是即使每项只要求自身，也会推出项项都该做。
 
@@ -3070,7 +3070,7 @@ ought(inA, a) ∧ ought(inB, b) ∧ ought(unknown, neither) ∧ ¬(ought(unknown
 
 ### 3721
 
-推论　[`old_ranking_exact`](../../PhilosophyLean/Assessment.lean#L1885)
+推论　[`old_ranking_exact`](../../PhilosophyLean/Assessment.lean#L2018)
 
 在三案全可选且每项只要求自身时，通用义务定义与上述保底模型对每个方案给出的结果相同。
 
@@ -3082,7 +3082,7 @@ ought(inA, a) ∧ ought(inB, b) ∧ ought(unknown, neither) ∧ ¬(ought(unknown
 
 ### 3722
 
-例证　[`miners_whole`](../../PhilosophyLean/Assessment.lean#L1890)
+例证　[`miners_whole`](../../PhilosophyLean/Assessment.lean#L2023)
 
 位置未明时可同时接受两个条件句、位置析取和两边都不堵的义务，仍不接受「应堵 A 或应堵 B」。
 
@@ -3102,7 +3102,7 @@ accept(indicative(fact(λ(b′ : 𝔹) . b′ = true), moveDuty(a)), unknown) �
 
 ### 3723
 
-推论　[`ought_conditional`](../../PhilosophyLean/Assessment.lean#L1906)
+推论　[`ought_conditional`](../../PhilosophyLean/Assessment.lean#L2039)
 
 设凡信息集全支持 p 就接受该相信 p，则「若 p 就该相信 p」逐点成立，各集上接受 p 也推出接受该相信 p。
 
@@ -3114,7 +3114,7 @@ accept(indicative(fact(λ(b′ : 𝔹) . b′ = true), moveDuty(a)), unknown) �
 
 ### 3724
 
-反例　[`rain_not_duty`](../../PhilosophyLean/Assessment.lean#L1914)
+反例　[`rain_not_duty`](../../PhilosophyLean/Assessment.lean#L2047)
 
 实际下雨，无雨仍开放，把全支持规定为相信义务的充要条件。下雨与条件句在实际点都真，后件却不真。
 
@@ -3134,7 +3134,7 @@ accept(indicative(fact(λ(b′ : 𝔹) . b′ = true), moveDuty(a)), unknown) �
 
 ### 3725
 
-反例　[`jane`](../../PhilosophyLean/Assessment.lean#L1923)
+反例　[`jane`](../../PhilosophyLean/Assessment.lean#L2056)
 
 阴性和患病各自可能，接受「若为阴性就不可能患病」，仍不接受报告非阴性。
 
@@ -3154,7 +3154,7 @@ accept(indicative(fact(λ(b′ : 𝔹) . b′ = true), moveDuty(a)), unknown) �
 
 ### 3726
 
-反例　[`E_fails`](../../PhilosophyLean/Assessment.lean#L1932)
+反例　[`E_fails`](../../PhilosophyLean/Assessment.lean#L2065)
 
 在 A 仍可能，且接受若在 A 就应堵 A。按眼前信息，没有一处可能世界要求堵 A。
 
@@ -3166,7 +3166,7 @@ might(unknown, λ(w : 𝔹) . w = true) ∧ accept(indicative(fact(λ(w : 𝔹) 
 
 ### 3727
 
-推论　[`F_valid`](../../PhilosophyLean/Assessment.lean#L1941)
+推论　[`F_valid`](../../PhilosophyLean/Assessment.lean#L2074)
 
 位置和工具都只随世界变。位置可能且接受若在该处便有工具，则有工具也可能。
 
@@ -3178,7 +3178,7 @@ might(unknown, λ(w : 𝔹) . w = true) ∧ accept(indicative(fact(λ(w : 𝔹) 
 
 ### 3728
 
-例证　[`changing_capacity`](../../PhilosophyLean/Assessment.lean#L1947)
+例证　[`changing_capacity`](../../PhilosophyLean/Assessment.lean#L2080)
 
 固定救全体优于救九人，先只能选后者，再可选两者，救全体的义务由无变有。
 
@@ -3198,7 +3198,7 @@ might(unknown, λ(w : 𝔹) . w = true) ∧ accept(indicative(fact(λ(w : 𝔹) 
 
 ### 3729
 
-例证　[`foreseen_retraction`](../../PhilosophyLean/Assessment.lean#L1964)
+例证　[`foreseen_retraction`](../../PhilosophyLean/Assessment.lean#L2097)
 
 「两种结果都可能」在原处自评成立，后来无论得知哪一种结果，仍在案的断言都满足撤回条件。
 
@@ -3218,7 +3218,7 @@ might(unknown, λ(w : 𝔹) . w = true) ∧ accept(indicative(fact(λ(w : 𝔹) 
 
 ### 3730
 
-概念与条件　[`gaps_suffice`](../../PhilosophyLean/Assessment.lean#L1979)
+概念与条件　[`gaps_suffice`](../../PhilosophyLean/Assessment.lean#L2112)
 
 知道 p 当且仅当 p 实际为真、相信 p，且当前相关的世界中没有尚未排除的反例。
 
@@ -3254,7 +3254,7 @@ might(unknown, λ(w : 𝔹) . w = true) ∧ accept(indicative(fact(λ(w : 𝔹) 
 
 ### 3683
 
-推论　[`exact_summary`](../../PhilosophyLean/Assessment.lean#L1988)
+推论　[`exact_summary`](../../PhilosophyLean/Assessment.lean#L2121)
 
 固定真信念，两份记录对所有标准给出同一知识判断，当且仅当它们尚未排除的反例逐个相同。
 
@@ -3266,7 +3266,7 @@ might(unknown, λ(w : 𝔹) . w = true) ∧ accept(indicative(fact(λ(w : 𝔹) 
 
 ### 3731
 
-推论　[`transfer_exact`](../../PhilosophyLean/Assessment.lean#L2005)
+推论　[`transfer_exact`](../../PhilosophyLean/Assessment.lean#L2138)
 
 固定真信念，无论排除能力怎样，从第一标准下知道总能推出第二标准下知道，当且仅当第二标准所含的反例都在第一标准中。
 
@@ -3278,7 +3278,7 @@ might(unknown, λ(w : 𝔹) . w = true) ∧ accept(indicative(fact(λ(w : 𝔹) 
 
 ### 3732
 
-反例　[`lost_on_deletion`](../../PhilosophyLean/Assessment.lean#L2014)
+反例　[`lost_on_deletion`](../../PhilosophyLean/Assessment.lean#L2147)
 
 严标准删掉两条记录后，单凭保留结果无法在标准放宽时还原谁能上榜。
 
@@ -3298,7 +3298,7 @@ might(unknown, λ(w : 𝔹) . w = true) ∧ accept(indicative(fact(λ(w : 𝔹) 
 
 ### 3733
 
-例证　[`origin_not_determined`](../../PhilosophyLean/Assessment.lean#L2030)
+例证　[`origin_not_determined`](../../PhilosophyLean/Assessment.lean#L2163)
 
 两张不同起表可以分别与目标表共享当下自评，或共享固定评估时新旧说法一同取值这个性质。
 

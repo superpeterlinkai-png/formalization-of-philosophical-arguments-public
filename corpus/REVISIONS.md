@@ -50,6 +50,14 @@
 
 [《形式逻辑与先验逻辑》](systems/Husserl.md)第 85 页列出三问。旧式把确定性归结为只剩一个容许的解释。现取胡塞尔列出的第二问，在明列的充分条件下考察借虚概念推出的结论如何回到原系统。《几何学的起源》第 375–377 页讨论怎样重新取得明见。有关例证现在保留同样的推导规则，让读者看出书面前提虽保存下来，能重新取得明见的起点却可能不齐。
 
+## 麦克法兰《评估敏感性》第五、六章
+
+[第 109 页](https://www.johnmacfarlane.net/reltruth.pdf#page=123)说的是发言人仍认为先前所说的是真的。原式把内容为真与撤回各记一项。现在写出原信念仍在时，撤回怎样解除了由那次发言而来的答辩义务。第 110 页先谈来吃午饭的消息，继而试论拒斥他人的言语行为。本书采用的撤回规则见第 108 页。
+
+[第 113 页](notes/entries/12-MacFarlane.md#3618)由知道的事实性谈到知识归属的评估敏感性。若知识归属处处不成立，内容仍可随评估改变。证明列出至少一处知道的条件。第 117 页在一切内容都不随评估改变的条件下谈到整套规范预测。新式分别核了相信和撤回。
+
+[第 124–126 页](systems/MacFarlane.md)论欲望满足的主体和信念准确的中心。原先分开赋值的几个判断现在要按食物的分配、相信的人和相信的时间算出。第 126 页注 11 所举的三项性质还给组合的范围带来一项限制，表中第 3755 条为这次据原注所作的推论。
+
 ## 对照表
 
 旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。附证的原位置用于追溯版本。
@@ -90,6 +98,35 @@
 | 1437 | 《法哲学原理》§347, pp. 346–347 | [特定阶段的承担者和黑格尔所称的权利](notes/entries/06-GPR.md#1437) | [`stage_bearer`](PhilosophyLean/HegelSpiritRight.lean#L1002) |
 | 1438 | 《法哲学原理》§§342–343, pp. 344–345 | [精神再把握先前的把握](notes/entries/06-GPR.md#1438) | [`grasping_anew`](PhilosophyLean/HegelSpiritRight.lean#L1012) |
 | 1440 | 《法哲学原理》§§359–360, pp. 354–355 | [和解取得客观形态](notes/entries/06-GPR.md#1440) | [`reconciliation`](PhilosophyLean/HegelSpiritRight.lean#L1045) |
+| 3611 | 《评估敏感性》§5.4, pp. 108–109 | [仍信所言而撤回承诺](notes/entries/12-MacFarlane.md#3611) | [`withdrawal_while_still_believing`](PhilosophyLean/Assessment.lean#L1265) |
+| 3614 | 《评估敏感性》§5.4, p. 110 | [杰克叔叔来吃午饭的消息](notes/entries/12-MacFarlane.md#3614) | [`lunch_evidence_and_reasonable_assertion`](PhilosophyLean/Assessment.lean#L1244) |
+| 3615 | 《评估敏感性》§5.5, pp. 110–111 | [拒斥的许可与撤回的义务](notes/entries/12-MacFarlane.md#3615) | [`permission_does_not_require_withdrawal`](PhilosophyLean/Assessment.lean#L1286) |
+| 3616 | 《评估敏感性》§5.5, pp. 110–111 | [萨曼莎昨天作出的断言](notes/entries/12-MacFarlane.md#3616) | [`same_act_in_rejection_and_retraction`](PhilosophyLean/Assessment.lean#L1297) |
+| 3617 | 《评估敏感性》§5.6, pp. 112–113, (7) | [「我不知道」对前半句的影响](notes/entries/12-MacFarlane.md#3617) | [`second_conjunct_and_entitlement`](PhilosophyLean/Assessment.lean#L1319) |
+| 3618 | 《评估敏感性》§5.6, p. 113 | [事实性和知识归属的评估处](notes/entries/12-MacFarlane.md#3618) | [`factivity_across_assessments`](PhilosophyLean/Assessment.lean#L1328) |
+| 3619 | 《评估敏感性》§5.6, pp. 113–114 | [反身知识规则所要求的真](notes/entries/12-MacFarlane.md#3619) | [`reflexive_knowledge_requires_reflexive_truth`](PhilosophyLean/Assessment.lean#L1338) |
+| 3620 | 《评估敏感性》§5.7, pp. 115–116 | [旧旗须逐一取回](notes/entries/12-MacFarlane.md#3620) | [`flags_after_the_change`](PhilosophyLean/Assessment.lean#L1358) |
+| 3621 | 《评估敏感性》§5.8, p. 117, with §5.4 | [评估不变时的撤回要求](notes/entries/12-MacFarlane.md#3621) | [`retraction_for_invariant_contents`](PhilosophyLean/Assessment.lean#L1380) |
+| 3623 | 《评估敏感性》§6.1, pp. 119–120 | [意见相左而双方尚未相识](notes/entries/12-MacFarlane.md#3623) | [`disagreement_before_contact`](PhilosophyLean/Assessment.lean#L1397) |
+| 3624 | 《评估敏感性》§6.1, p. 120, (3)–(4) | [语境给出所谈态度的持有者](notes/entries/12-MacFarlane.md#3624) | [`context_supplies_the_agent`](PhilosophyLean/Assessment.lean#L1407) |
+| 3625 | 《评估敏感性》§6.2, p. 121 n. 5 | [律师的陈词和私下信念](notes/entries/12-MacFarlane.md#3625) | [`counsel_and_their_beliefs`](PhilosophyLean/Assessment.lean#L1431) |
+| 3626 | 《评估敏感性》§6.2, p. 122 | [对鲍勃的喜恶与关于他的信念](notes/entries/12-MacFarlane.md#3626) | [`attitudes_toward_bob`](PhilosophyLean/Assessment.lean#L1457) |
+| 3627 | 《评估敏感性》§6.3, p. 124 | [整只蛋糕在谁那里](notes/entries/12-MacFarlane.md#3627) | [`whole_cupcake`](PhilosophyLean/Assessment.lean#L1474) |
+| 3628 | 《评估敏感性》§6.3, pp. 124–125 | [各自在场与把两项欲望放在同一主体上](notes/entries/12-MacFarlane.md#3628) | [`shifting_the_eaters`](PhilosophyLean/Assessment.lean#L1503) |
+| 3629 | 《评估敏感性》§6.4, p. 125 | [安迪在吃，大卫没吃](notes/entries/12-MacFarlane.md#3629) | [`sandwiches_at_two_centers`](PhilosophyLean/Assessment.lean#L1516) |
+| 3630 | 《评估敏感性》§6.4, p. 126 | [本来就不可能准确的后一项](notes/entries/12-MacFarlane.md#3630) | [`impossible_accuracy_in_every_circumstance`](PhilosophyLean/Assessment.lean#L1539) |
+| 3631 | 《评估敏感性》§6.4, pp. 126–127 | [大卫昨天相信的内容和信念的准确性](notes/entries/12-MacFarlane.md#3631) | [`davids_belief_yesterday`](PhilosophyLean/Assessment.lean#L1562) |
+| 3632 | 《评估敏感性》§6.4, p. 128 | [简和琼谈火星卫星数](notes/entries/12-MacFarlane.md#3632) | [`mars_in_two_circumstances`](PhilosophyLean/Assessment.lean#L1575) |
+| 3634 | 《评估敏感性》§6.6, pp. 130–131, (6)–(7) | [各自说出对甘草糖的喜恶](notes/entries/12-MacFarlane.md#3634) | [`avowals_about_licorice`](PhilosophyLean/Assessment.lean#L1600) |
+| 3747 | 《评估敏感性》§5.4, p. 108 | [听者得知撤回以前所做的事](notes/entries/12-MacFarlane.md#3747) | [`reliance_before_notice`](PhilosophyLean/Assessment.lean#L1255) |
+| 3748 | 《评估敏感性》§5.6, p. 112, (6) | [彩票例中对断言许可的信念](notes/entries/12-MacFarlane.md#3748) | [`lottery_and_belief_about_permission`](PhilosophyLean/Assessment.lean#L1308) |
+| 3749 | 《评估敏感性》§5.7, p. 115 | [吉姆再次被问到番茄](notes/entries/12-MacFarlane.md#3749) | [`jim_refuses_a_fresh_assertion`](PhilosophyLean/Assessment.lean#L1347) |
+| 3750 | 《评估敏感性》§5.7, p. 116 | [反身相信规范给出的判断](notes/entries/12-MacFarlane.md#3750) | [`belief_rule_on_the_projection`](PhilosophyLean/Assessment.lean#L1371) |
+| 3751 | 《评估敏感性》§6.2, p. 121 n. 4 | [把原有冲突算到了新态度上](notes/entries/12-MacFarlane.md#3751) | [`incoherence_already_present`](PhilosophyLean/Assessment.lean#L1419) |
+| 3752 | 《评估敏感性》§6.2, p. 122 | [保留原信度时能否接受新的信度](notes/entries/12-MacFarlane.md#3752) | [`adopting_a_precise_credence`](PhilosophyLean/Assessment.lean#L1444) |
+| 3753 | 《评估敏感性》§6.3, p. 124 | [「只吃」对另一份的限制](notes/entries/12-MacFarlane.md#3753) | [`frosting_only_and_cake_only`](PhilosophyLean/Assessment.lean#L1488) |
+| 3754 | 《评估敏感性》§6.4, p. 125 | [三点所说的一小时前](notes/entries/12-MacFarlane.md#3754) | [`earlier_hour_in_the_second_belief`](PhilosophyLean/Assessment.lean#L1528) |
+| 3755 | 《评估敏感性》§6.4, p. 126 n. 11 | [排除的三个性质对合取的限制](notes/entries/12-MacFarlane.md#3755) | [`common_enlargement_of_precluding_attitudes`](PhilosophyLean/Assessment.lean#L1549) |
 | 3952 | 《道德相对主义的基础》I, p. 2 | [从未想到的做法与形成意见的条件](notes/entries/14-Velleman.md#3952) | [`unimagined_option`](PhilosophyLean/RelativityBooks.lean#L27) |
 | 3953 | 《道德相对主义的基础》I, pp. 2–3 | [同一题材下能否对具体事项形成意见](notes/entries/14-Velleman.md#3953) | [`shared_theme_without_clash`](PhilosophyLean/RelativityBooks.lean#L878) |
 | 3982 | 《道德相对主义的基础》III, pp. 49–50 | [预想解释者读法的条件](notes/entries/14-Velleman.md#3982) | [`anticipated_uptake`](PhilosophyLean/RelativityBooks.lean#L1829) |

@@ -1238,25 +1238,38 @@ theorem diagonal_agreement_off_diagonal_retraction
       ¬ Required (personal likes) True early late := by
   exact ⟨yes, yes, ⟨trivial, no⟩, fun h => h.2 yes⟩
 
-/-- The two flags for initial permission and later obligation can both be
-true. The taste example in diagonal_agreement_off_diagonal_retraction supplies a semantic setting for this combination. -/
-theorem retraction_does_not_imply_original_fault :
-    ∃ permittedAtFirst requiredLater : Bool,
-      permittedAtFirst = true ∧ requiredLater = true :=
-  ⟨true, true, rfl, rfl⟩
+/-- §5.4, p. 110. The original evidence strongly supports Uncle Jack’s coming to lunch. Aunt
+Sally’s call makes his coming unlikely. MacFarlane describes an actual withdrawal and judges
+the original assertion reasonable. The loss of good grounds is here specific to this case. -/
+theorem lunch_evidence_and_reasonable_assertion :
+    ∀ (C : Type) (goodGrounds reasonable atFault : C → Prop) (withdraw : C → C → Prop) (early late
+      : C), (∀ (u : C), (goodGrounds u) → (reasonable u)) → (∀ (u : C), (reasonable u) → ¬atFault
+      u) → (goodGrounds early) → ¬goodGrounds late → (withdraw early late) → (∃ (u : C), u ≠ late
+      ∧ (withdraw u late) ∧ ¬atFault u) := by
+  intro C grounds reasonable fault withdraw early late adequate blameless thenYes nowNo tookBack
+  exact ⟨early, fun eq => nowNo (eq ▸ thenYes), tookBack, blameless early (adequate early thenYes)⟩
 
-/-- The former audience's actual reliance can remain a past fact even when
-present answerability and authority have been undone. -/
-theorem past_reliance_is_not_undone :
-    ∃ pastRelied answerableNow authorityNow : Bool,
-      pastRelied = true ∧ answerableNow = false ∧ authorityNow = false :=
-  ⟨true, false, false, rfl, rfl, rfl⟩
+/-- §5.4, p. 108. A hearer may have acted on the word of the speaker before learning of a
+retraction. The qualification concerns the time of learning. Whether the speaker bears moral
+responsibility remains open. -/
+theorem reliance_before_notice :
+    ∀ (T : Type) (before : T → T → Prop) (relied entitled standing : T → Prop) (heard now : T), (∃
+      (t : T), (before t heard) ∧ (relied t)) → (∀ (t : T), (entitled t) → (standing t)) →
+      ¬standing now → ¬entitled now ∧ (∃ (t : T), (before t heard) ∧ (relied t)) := by
+  intro T before relied entitled standing heard now earlier restsOn ended
+  exact ⟨fun h => ended (restsOn now h), earlier⟩
 
-/-- §5.4. Two independent flags can record a true content and an actual withdrawal
-together. The example does not represent the agent’s sincerity or reasons for withdrawal. -/
-theorem voluntary_retraction_is_compatible_with_truth :
-    ∃ trueNow retracts : Bool, trueNow = true ∧ retracts = true :=
-  ⟨true, true, rfl, rfl⟩
+/-- §5.4, pp. 108–109. MacFarlane allows a speaker who still takes the content to be true to
+withdraw the assertion, for instance to end the obligation to defend it. Continuing belief and
+withdrawal are the circumstance under discussion. The content’s truth is left open. -/
+theorem withdrawal_while_still_believing :
+    ∀ (I : Type) (believes withdrew committed owesReply : I → Prop), (∀ (i : I), (withdrew i) →
+      ¬committed i) → (∀ (i : I), (owesReply i) → (committed i)) → (∃ (i : I), (believes i) ∧
+      (withdrew i)) → (∃ (i : I), (believes i) ∧ ¬committed i ∧ ¬owesReply i) := by
+  intro I believes withdrew committed owesReply release defense h
+  obtain ⟨i, belief, act⟩ := h
+  have gone := release i act
+  exact ⟨i, belief, gone, fun reply => gone (defense i reply)⟩
 
 /-- The original use and the later assessment have independent roles.  If the
 table really changes across assessments, no rule using the use context twice
@@ -1267,195 +1280,309 @@ theorem two_contexts_are_needed {p : Claim C} {u a : C}
   intro fixed
   exact offDiagonal ((fixed a).mpr onDiagonal)
 
-/-- §5.5. Permission to reject and absence of a duty to retract are jointly assignable to two
-independent flags. A countermodel to an inference between rules also needs the conditions for their application. -/
-theorem rejection_rule_does_not_entail_retraction_rule :
-    ∃ permittedToReject obligedToRetract : Bool,
-      permittedToReject = true ∧ obligedToRetract = false :=
-  ⟨true, false, rfl, rfl⟩
+/-- §5.5, pp. 110–111. Take the proposed rule of rejection even for a speaker dealing with a
+previous assertion of her own. Permission can satisfy this rule without imposing the
+obligation in §5.4. MacFarlane does not adopt the additional rule. -/
+theorem permission_does_not_require_withdrawal :
+    ∀ (C : Type) (p : (Claim C)) (u a : C) (live : Prop), live → ¬p u a → (∃ (may owe : C → Prop),
+      (∀ (c : C), ¬p u c → (may c)) ∧ (∀ (c : C), (owe c) → (may c)) ∧ (may a) ∧ ¬(∀ (c : C),
+      (Required p live u c) → (owe c))) := by
+  intro C p u a live still no
+  refine ⟨fun c => ¬ p u c, fun _ => False, fun _ h => h, fun _ h => h.elim, no, ?_⟩
+  exact fun rule => rule a ⟨still, no⟩
 
-/-- Retraction is the self-directed special case only after the agent of the
-target assertion has been identified.  Content alone does not identify it. -/
-theorem content_does_not_identify_the_speaker {a b : A} (ne : a ≠ b) :
-    a ≠ b ∧ ∃ content : A → Unit, content a = content b :=
-  ⟨ne, fun _ => (), rfl⟩
+/-- §5.5, pp. 110–111. The object of rejection is Samantha’s earlier act of assertion. The
+proposal on p. 111 treats retraction as rejection of one’s own act. The domain here consists
+of prior assertions. -/
+theorem same_act_in_rejection_and_retraction :
+    ∀ (I A : Type) (speaker : I → A) (reject : A → I → Prop) (retract : A → I → Prop), (∀ (x : A)
+      (i : I), (retract x i) ↔ (reject x i) ∧ (speaker i) = x) → (∀ (i : I) (x : A), (reject x i)
+      → ((retract x i) ↔ (speaker i) = x)) := by
+  intro I A speaker reject retract proposal i x act
+  exact ⟨fun tookBack => ((proposal x i).mp tookBack).2,
+    fun own => (proposal x i).mpr ⟨act, own⟩⟩
 
-/-- §5.6. Three independent flags permit truth, absence of belief, and lack of entitlement together. The discussion
-on p. 112 distinguishes not being entitled to believe assertion is permissible from being prohibited from asserting. -/
-theorem lottery_norm_blocks_entitlement_without_falsity :
-    ∃ trueContent believes entitled : Bool,
-      trueContent = true ∧ believes = false ∧ entitled = false :=
-  ⟨true, false, false, rfl, rfl, rfl⟩
+/-- §5.6, p. 112, (6). Principle (6) concerns what one should believe on merely statistical
+grounds. In this test, security throughout the open outcomes models the assurance one would
+satisfy the Truth Rule. The example takes truth itself as the largest possible permission. -/
+theorem lottery_and_belief_about_permission :
+    ∀ (W : Type) (openOnEvidence loses : W → Prop) (actual : W), (loses actual) → (∃ (w : W),
+      (openOnEvidence w) ∧ ¬loses w) → (∃ (permit : W → Prop), (∀ (w : W), (permit w) → (loses w))
+      ∧ (permit actual) ∧ ¬(∀ (w : W), (openOnEvidence w) → (permit w))) := by
+  intro W possible loses actual loss chance
+  obtain ⟨w, openW, win⟩ := chance
+  exact ⟨loses, fun _ h => h, loss, fun all => win (all w openW)⟩
 
-/-- If belief implies truth and belief implies knowledge, then belief
-implies both. These assumptions require a restriction to compliant belief. The
-theorem does not model a lottery, a conjecture, or a challenge. -/
-theorem challenge_can_use_a_belief_norm
-    (truth knowledge belief : Prop)
-    (truthRule : belief → truth) (beliefNorm : belief → knowledge) :
-    belief → truth ∧ knowledge := by
-  intro hb
-  exact ⟨truthRule hb, beliefNorm hb⟩
+/-- §5.6, pp. 112–113, (7). In (7) the second conjunct concedes ignorance of the first.
+MacFarlane uses a proposed norm for belief to explain the challenge to the assertion. This
+argument does not presuppose that all actual beliefs conform to that norm. -/
+theorem second_conjunct_and_entitlement :
+    ∀ (believes entitled knows : Prop), (believes → entitled → knows) → ¬knows → ¬(believes ∧
+      entitled) ∧ (believes → ¬entitled) := by
+  intro believes entitled knows norm ignorant
+  exact ⟨fun h => ignorant (norm h.1 h.2), fun b e => ignorant (norm b e)⟩
 
-/-- Factivity does not force assessment invariance.  A knowledge attribution
-can inherit the same assessment parameter as its complement. -/
-def KnowsAt (p : Claim C) : Claim C := p
+/-- §5.6, p. 113. MacFarlane invokes factivity while varying the assessment of a fixed use.
+This inference needs a positive attribution of knowledge at one assessment. Variation of the
+complement alone would also allow knowledge to fail throughout. -/
+theorem factivity_across_assessments :
+    ∀ (C : Type) (knows p : (Claim C)) (u a b : C), (∀ (c : C), (knows u c) → (p u c)) → (knows u
+      a) → ¬p u b → (p u a) ∧ ¬knows u b ∧ ¬(∀ (c : C), (knows u c) ↔ (knows u a)) := by
+  intro C knows p u a b factive atA failB
+  have notB : ¬knows u b := fun k => failB (factive b k)
+  exact ⟨factive a atA, notB, fun invariant => notB ((invariant b).mpr atA)⟩
 
-theorem factivity_can_be_assessment_sensitive
-    (likes : C → Prop) {yes no : C}
-    (hy : likes yes) (hn : ¬ likes no) :
-    KnowsAt (assessed likes) yes yes ∧
-      ¬ KnowsAt (assessed likes) yes no :=
-  ⟨hy, hn⟩
+/-- §5.6, pp. 113–114. Page 114 states the Reflexive Knowledge Rule as a necessary condition
+on permission. MacFarlane allows readers to use it in place of the Reflexive Truth Rule. He
+proceeds with the latter and the Retraction Rule. -/
+theorem reflexive_knowledge_requires_reflexive_truth :
+    ∀ (C : Type) (permit : C → Prop) (knows p : (Claim C)), (∀ (c : C), (permit c) → (knows c c))
+      → (∀ (u a : C), (knows u a) → (p u a)) → (∀ (c : C), (permit c) → (p c c)) := by
+  intro C permit knows p rule factive c ok
+  exact factive c c (rule c ok)
 
-/-- The reflexive knowledge rule, like the reflexive truth rule, inspects only
-the use/assessment diagonal. -/
-def reflexiveKnowledgePermission (knows : Claim C) (c : C) := knows c c
+/-- §5.7, p. 115. Jim declines to assert again that tomatoes are vegetables. To withdraw the
+old assertion he would have to perform a further act. This test of transitions leaves the
+demand for coherence out of the update. -/
+theorem jim_refuses_a_fresh_assertion :
+    ∀ (I : Type) (live : I → Prop) (i : I) (willing : Prop), (live i) → ¬willing → (∃ (takesBack :
+      I → Prop), ¬willing ∧ ((live i) ∧ ¬takesBack i)) ∧ (∃ (takesBack : I → Prop), ¬willing ∧
+      ¬((live i) ∧ ¬takesBack i)) := by
+  intro I live i willing initial declines
+  exact ⟨⟨fun _ => False, declines, initial, fun h => h⟩,
+    ⟨fun j => j = i, declines, fun h => h.2 rfl⟩⟩
 
-theorem reflexive_knowledge_rule_is_diagonal (knows : Claim C) (c : C) :
-    reflexiveKnowledgePermission knows c ↔ knows c c := Iff.rfl
+/-- §5.7, pp. 115–116. Alberto must go back for every earlier flag after he starts planting
+new ones. Bernardo has only one flag to repaint. Here each earlier flag remains in place until
+picked up. The forward implication uses classical reasoning. -/
+theorem flags_after_the_change :
+    ∀ (I : Type) (viola picked : I → Prop), (∀ (i : I), ¬((viola i) ∧ ¬picked i)) ↔ (∀ (i : I),
+      (viola i) → (picked i)) := by
+  intro I viola picked
+  constructor
+  · intro noneLeft i old
+    exact Classical.byContradiction (fun h => noneLeft i ⟨old, h⟩)
+  · intro collected i h
+    exact h.2 (collected i h.1)
 
-/-- §5.7.  Merely changing the present belief state supplies no historical
-speech-act target.  Two different prior assertions may end in the same state. -/
-theorem belief_state_does_not_recover_target {a b : A} (ne : a ≠ b) :
-    a ≠ b ∧ ∃ current : A → Bool, current a = current b :=
-  ⟨ne, fun _ => false, rfl⟩
+/-- §5.7, p. 116. In MacFarlane’s formulation a belief at a context should be true as used and
+assessed there. Replacing the truth at every later assessment with truth at the use leaves the
+norm’s verdict unchanged. -/
+theorem belief_rule_on_the_projection :
+    ∀ (C : Type) (p : (Claim C)) (mayBelieve : C → Prop), (∀ (c : C), (mayBelieve c) → (p c c)) ↔
+      (∀ (c : C), (mayBelieve c) → (TruthNorms.reflexiveProjection p c c)) := by
+  intro C p mayBelieve
+  exact Iff.rfl
 
-/-- Four flags can represent both an old and a new inscription in the archive, with only
-the new one on the current flag. This snapshot does not implement a rule for removing inscriptions. -/
-theorem archive_preserves_what_current_state_loses :
-    ∃ archivedOld archivedNew currentOld currentNew : Bool,
-      archivedOld = true ∧ archivedNew = true ∧
-      currentOld = false ∧ currentNew = true :=
-  ⟨true, true, false, true, rfl, rfl, rfl, rfl⟩
-
-/-- Any norm that inspects belief only at its current diagonal assigns the same
-verdict to an assessment-sensitive table and its assessment-insensitive
-projection. -/
-theorem belief_norm_cannot_see_off_diagonal (p : Claim C) :
-    ∀ c, TruthNorms.reflexiveProjection p c c ↔ p c c :=
-  fun _ => Iff.rfl
-
-/-- §5.8. Assuming agreement throughout with the diagonal projection, this lemma returns that very agreement for
-the given content. Consequences for particular normative rules require applying them to the two tables. -/
-theorem conservative_on_invariant_content {p : Claim C}
-    (invariant : ∀ u a, p u a ↔ p u u) :
-    ∀ u a, p u a ↔ p u u :=
-  invariant
+/-- §5.8, p. 117, with §5.4. The conclusion of Chapter 5 concerns all normative predictions if
+every content is invariant. The proof specializes this to the retraction rule. Both forms give
+sufficient conditions for duties. -/
+theorem retraction_for_invariant_contents :
+    ∀ (I C : Type) (p : I → (Claim C)) (use : I → C) (live : I → Prop) (owe : I → C → Prop), (∀ (i
+      : I) (u a : C), (p i u a) ↔ (p i u u)) → ((∀ (i : I) (a : C), (Required ((p i)) ((live i))
+      ((use i)) a) → (owe i a)) ↔ (∀ (i : I) (a : C), (live i) ∧ ¬(p i ((use i)) ((use i))) → (owe
+      i a))) := by
+  intro I C p use live owe inv
+  constructor
+  · intro reassess i a h
+    exact reassess i a ⟨h.1, fun atA => h.2 ((inv i (use i) a).mp atA)⟩
+  · intro original i a h
+    exact original i a ⟨h.1, fun self => h.2 ((inv i (use i) a).mpr self)⟩
 
 /-! Chapter 6, §§6.1–6.3, book pp. 118–124 (PDF 132–138). -/
 
-/-- Two independent Boolean flags allow either disagreement as a
-state or disagreement as an activity to occur without the
-other. Ignorance and misunderstanding motivate those combinations in the text. -/
-theorem state_and_activity_are_independent :
-    (∃ state activity : Bool, state = true ∧ activity = false) ∧
-    (∃ state activity : Bool, state = false ∧ activity = true) :=
-  ⟨⟨true, false, rfl, rfl⟩, ⟨false, true, rfl, rfl⟩⟩
+/-- §6.1, pp. 119–120. MacFarlane invokes Greek and Indian attitudes to the treatment of the
+dead before each learned of the other. The inference takes his narrative as given. The
+converse possibility involving misunderstanding is a separate passage. -/
+theorem disagreement_before_contact :
+    ∀ (A : Type) (differs disputes aware : A → A → Prop) (greeks indians : A), (∀ (x y : A),
+      (disputes x y) → (aware x y)) → (differs greeks indians) → ¬aware greeks indians → (∃ (x y :
+      A), (differs x y) ∧ ¬disputes x y) := by
+  intro A differs disputes aware greeks indians contact different unknown
+  exact ⟨greeks, indians, different, fun h => unknown (contact _ _ h)⟩
 
-/-- Two distinct contextualized attitudes can receive the same type label.
-Recovering the context from that label alone is not guaranteed. -/
-theorem attitude_type_does_not_recover_context {a b : A} (ne : a ≠ b) :
-    a ≠ b ∧ ∃ attitudeType : A → Unit,
-      attitudeType a = attitudeType b :=
-  ⟨ne, fun _ => (), rfl⟩
+/-- §6.1, p. 120, (3)–(4). MacFarlane moves from (3) to (4) because a context already
+specifies an agent. The relation still takes an attitude or act in context. It need not always
+involve a proposition. -/
+theorem context_supplies_the_agent :
+    ∀ (A H C : Type) (agent : C → A) (d : A → A → H → C → Prop) (x : A) (h : H) (c : C), (∃ (y :
+      A), y = (agent c) ∧ (d x y h c)) ↔ (d x ((agent c)) h c) := by
+  intro A H C agent d x h c
+  constructor
+  · rintro ⟨y, rfl, diff⟩
+    exact diff
+  · exact fun diff => ⟨agent c, rfl, diff⟩
 
-/-- §6.2 n. 4.  If the prior state is already classified as incoherent, a
-test requiring the enlarged state to be coherent makes every adoption fail.
-This overgenerates disagreement. -/
-theorem prior_incoherence_overgenerates :
-    ∃ coherentAfter : Bool → Prop,
-      (∀ attitude, ¬ coherentAfter attitude) :=
-  ⟨fun _ => False, fun _ h => h⟩
+/-- §6.2, p. 121 n. 4. Note 4 observes that a requirement of overall coherence after adoption
+may count every new attitude as an object of disagreement. The proof traces the failure to a
+pre-existing pair. Other forms of incoherence are left open. -/
+theorem incoherence_already_present :
+    ∀ (H : Type) (holds : H → Prop) (conflict : H → H → Prop) (coherent : (H → Prop) → Prop), (∀
+      (s : H → Prop) (a b : H), (coherent s) → (s a) → (s b) → ¬conflict a b) → (∃ (a b : H),
+      (holds a) ∧ (holds b) ∧ (conflict a b)) → (∀ (h : H), ¬(coherent (fun (t : H) => (holds t) ∨
+      t = h))) := by
+  intro H holds conflict coherent excludes old h after
+  obtain ⟨a, b, ha, hb, clash⟩ := old
+  exact excludes _ a b after (Or.inl ha) (Or.inl hb) clash
 
-/-- The two claim values can differ while the two private belief values coincide,
-as in the lawyers’ case in note 5. Preexisting incoherence is tested separately. -/
-theorem conflicting_claims_without_conflicting_beliefs :
-    ∃ claimA claimB beliefA beliefB : Bool,
-      claimA ≠ claimB ∧ beliefA = beliefB :=
-  ⟨true, false, true, true, by decide, rfl⟩
+/-- §6.2, p. 121 n. 5. Note 5 takes one lawyer to plead innocence, the other guilt. Both may
+privately believe the client guilty. Here innocence is the negation of guilt and compatibility
+is tested on just those contents. -/
+theorem counsel_and_their_beliefs :
+    ∀ (W : Type) (guilty : W → Prop), (∃ (w : W), (guilty w)) → ¬(∃ (w : W), ¬guilty w ∧ (guilty
+      w)) ∧ (∃ (w : W), (guilty w) ∧ (guilty w)) := by
+  intro W guilty possible
+  obtain ⟨w, hw⟩ := possible
+  constructor
+  · rintro ⟨_, innocent, guiltyHere⟩
+    exact innocent guiltyHere
+  · exact ⟨w, hw, hw⟩
 
-/-- Seven and eight, used as tenths for the credences on p. 122, differ, while
-the two affirmative flags coincide. No rule converting credence into full belief is specified. -/
-theorem unequal_credences_without_opposite_full_beliefs :
-    (7 : Nat) ≠ 8 ∧ true = true :=
-  ⟨by decide, rfl⟩
+/-- §6.2, p. 122. Ned and Ted take rain to be pretty likely. MacFarlane fixes their credences
+at 0.7 and 0.8. The reconstruction uses tenths and requires a single value for that
+proposition at a time. -/
+theorem adopting_a_precise_credence :
+    ∀ (A : Type) (tenths : A → Nat) (likely : Nat → Prop) (ned ted : A), (tenths ned) = 7 →
+      (tenths ted) = 8 → (likely 7) → (likely 8) → (likely ((tenths ned))) ∧ (likely ((tenths
+      ted))) ∧ ¬(∃ (n : Nat), n = (tenths ned) ∧ n = (tenths ted)) := by
+  intro A tenths likely ned ted seven eight l7 l8
+  rw [seven, eight]
+  refine ⟨l7, l8, ?_⟩
+  rintro ⟨_, h, k⟩
+  exact (by decide : (7 : Nat) ≠ 8) (h.symm.trans k)
 
-/-- Two liking flags can differ while two belief flags coincide, modeling one aspect of Jane and Sarah’s attitudes toward Bob. -/
-theorem nondoxastic_disagreement_with_shared_beliefs :
-    ∃ likesA likesB beliefA beliefB : Bool,
-      likesA ≠ likesB ∧ beliefA = beliefB :=
-  ⟨true, false, false, false, by decide, rfl⟩
+/-- §6.2, p. 122. The prohibition on combining liking and hatred is MacFarlane’s description
+of practical incoherence here. It is restricted to coherent positions on Bob. Beliefs range
+over all the propositions under consideration about him. -/
+theorem attitudes_toward_bob :
+    ∀ (A P : Type) (likes hates : A → Prop) (believes : A → P → Prop) (jane sarah : A), (likes
+      jane) → (hates sarah) → (∀ (p : P), (believes jane p) ↔ (believes sarah p)) → (∀ (x : A),
+      ¬((likes x) ∧ (hates x))) → ¬(∃ (p : P), (believes jane p) ∧ ¬believes sarah p) ∧ (∃ (x y :
+      A), (likes x) ∧ (hates y) ∧ x ≠ y) := by
+  intro A P likes hates believes jane sarah like hate shared coherent
+  constructor
+  · rintro ⟨p, j, s⟩
+    exact s ((shared p).mp j)
+  · exact ⟨jane, sarah, like, hate, fun eq => coherent sarah ⟨eq ▸ like, hate⟩⟩
 
-/-- §6.3. Three flags register matching force, matching content and failure of joint satisfaction. The
-single cupcake and the allocation constraint are supplied by the example on p. 124. -/
-theorem same_content_can_preclude_joint_satisfaction :
-    ∃ sameForce sameContent jointlySatisfied : Bool,
-      sameForce = true ∧ sameContent = true ∧ jointlySatisfied = false :=
-  ⟨true, true, false, rfl, rfl, rfl⟩
+/-- The first recipient gets the frosting and the second the cake. -/
+def Whole (x f c : A) : Prop := f = x ∧ c = x
 
-/-- Meg's frosting-only desire and Peg's cake-only desire are different
-attitudes, yet both can be satisfied. -/
-theorem different_contents_can_be_jointly_satisfied :
-    ∃ sameContent jointlySatisfied : Bool,
-      sameContent = false ∧ jointlySatisfied = true :=
-  ⟨false, true, rfl, rfl⟩
+/-- §6.3, p. 124. Alvin and Melvin each desire to eat the cupcake. The equality on the right
+records the exclusivity of a portion. Taking the same eater twice tests repeating the same
+centered desire. -/
+theorem whole_cupcake :
+    ∀ (A : Type) (x y : A), (∃ (f c : A), (Whole x f c) ∧ (Whole y f c)) ↔ x = y := by
+  intro A x y
+  constructor
+  · rintro ⟨_, _, hx, hy⟩
+    exact hx.1.symm.trans hy.1
+  · rintro rfl
+    exact ⟨x, x, ⟨rfl, rfl⟩, rfl, rfl⟩
 
-/-- Two flags can be assigned in either direction of divergence. Whether the cupcake cases
-actually instantiate these assignments depends on the individuation of desires and the available portions. -/
-theorem cotenability_and_satisfaction_are_independent :
-    (∃ cotenable jointlySatisfied : Bool,
-      cotenable = true ∧ jointlySatisfied = false) ∧
-    (∃ cotenable jointlySatisfied : Bool,
-      cotenable = false ∧ jointlySatisfied = true) :=
-  ⟨⟨true, false, rfl, rfl⟩, ⟨false, true, rfl, rfl⟩⟩
+def FrostingOnly (x f c : A) : Prop := f = x ∧ c ≠ x
+def CakeOnly (x f c : A) : Prop := c = x ∧ f ≠ x
+
+/-- §6.3, p. 124. Meg’s desire excludes the cake and Peg’s excludes the frosting. Keeping both
+exclusions is what blocks simultaneous satisfaction at a single center. -/
+theorem frosting_only_and_cake_only :
+    ∀ (A : Type) (x y : A), (∃ (f c : A), (FrostingOnly x f c) ∧ (CakeOnly y f c)) ↔ x ≠ y := by
+  intro A x y
+  constructor
+  · rintro ⟨_, _, hx, hy⟩ eq
+    exact hy.2 (hx.1.trans eq)
+  · intro diff
+    exact ⟨x, y, ⟨rfl, Ne.symm diff⟩, rfl, diff⟩
+
+def Together (p q : A → A → A → Prop) (x y : A) :=
+  ∃ f c, p x f c ∧ q y f c
+
+/-- §6.3, pp. 124–125. The inference uses the centered reading of desires to act. The
+alternative on p. 124 incorporates the names into the contents themselves. On that reading
+moving the center need not change the eater. -/
+theorem shifting_the_eaters :
+    ∀ (A : Type) (x y : A), x ≠ y → (Together Whole Whole x x) ∧ ¬Together Whole Whole x y ∧
+      ¬Together FrostingOnly CakeOnly x x ∧ (Together FrostingOnly CakeOnly x y) := by
+  intro A x y diff
+  exact ⟨(whole_cupcake A x x).mpr rfl,
+    fun fit => diff ((whole_cupcake A x y).mp fit),
+    fun fit => (frosting_only_and_cake_only A x x).mp fit rfl,
+    (frosting_only_and_cake_only A x y).mpr diff⟩
 
 /-! Chapter 6, §§6.4–6.6, book pp. 125–131 (PDF 139–145). -/
 
-/-- The flags record noncotenability and accuracy at both centers, the outcome of the
-first sandwich case. The agents and their positions are not represented in this statement. -/
-theorem noncotenable_beliefs_can_both_be_accurate :
-    ∃ cotenable accurateA accurateB : Bool,
-      cotenable = false ∧ accurateA = true ∧ accurateB = true :=
-  ⟨false, true, true, rfl, rfl, rfl⟩
+/-- §6.4, p. 125. The two centered contents concern the agent at the point of evaluation. At
+the same time Andy can be eating a sandwich and David can be doing something else. -/
+theorem sandwiches_at_two_centers :
+    ∀ (A : Type) (eats : A → Prop) (andy david : A), (eats andy) → ¬eats david → (∃ (x y : A), x ≠
+      y ∧ (eats x) ∧ ¬eats y) ∧ ¬(∃ (z : A), (eats z) ∧ ¬eats z) := by
+  intro A eats andy david yes no
+  constructor
+  · exact ⟨andy, david, fun eq => no (eq ▸ yes), yes, no⟩
+  · rintro ⟨_, h, k⟩
+    exact k h
 
-/-- Beliefs that can coherently be held together can nevertheless have
-accuracy conditions that exclude one another at their respective times. -/
-theorem cotenable_beliefs_can_preclude_joint_accuracy :
-    ∃ cotenable jointlyAccurate : Bool,
-      cotenable = true ∧ jointlyAccurate = false :=
-  ⟨true, false, rfl, rfl⟩
+/-- §6.4, p. 125. At three, the content that nobody was eating an hour ago concerns two.
+Moving the first content to three permits joint truth. Returning it to Andy’s actual belief at
+two makes joint accuracy impossible. -/
+theorem earlier_hour_in_the_second_belief :
+    ∀ (A : Type) (andy : A), (∃ (eats : A → Nat → Prop), (eats andy 3) ∧ (∀ (x : A), ¬eats x 2)) ∧
+      ¬(∃ (eats : A → Nat → Prop), (eats andy 2) ∧ (∀ (x : A), ¬eats x 2)) := by
+  intro A andy
+  constructor
+  · exact ⟨fun i t => i = andy ∧ t = 3, ⟨rfl, rfl⟩, fun _ h => (by decide : (2 : Nat) ≠ 3) h.2⟩
+  · rintro ⟨_, yes, noneAtTwo⟩
+    exact noneAtTwo andy yes
 
-/-- If b fails, then a implies not-b regardless of a. The
-modal point on p. 126 requires this test across possible circumstances. -/
-theorem impossible_consequent_trivializes_material_test (a b : Prop)
-    (impossibleB : ¬ b) : a → ¬ b :=
-  fun _ => impossibleB
+/-- §6.4, p. 126. On the proposed modal analysis any first attitude would preclude an
+impossible second one. MacFarlane takes this as a reason to leave preclusion primitive. -/
+theorem impossible_accuracy_in_every_circumstance :
+    ∀ (W : Type) (b : W → Prop), ¬(∃ (w : W), (b w)) → (∀ (a : W → Prop), ¬(∃ (w : W), (a w) ∧ (b
+      w))) := by
+  intro W b impossible a joint
+  obtain ⟨w, _, hb⟩ := joint
+  exact impossible ⟨w, hb⟩
 
-/-- MacFarlane records anti-reflexivity, symmetry, and monotonicity as proposed
-formal constraints on a primitive preclusion relation.  Symmetry and
-anti-reflexivity together rule out self-preclusion in either direction. -/
-theorem symmetric_irreflexive_preclusion {P : A → A → Prop}
-    (symmetric : ∀ {x y}, P x y → P y x)
-    (irreflexive : ∀ x, ¬ P x x) {x y : A} (h : P x y) :
-    P y x ∧ ¬ P x x ∧ ¬ P y y :=
-  ⟨symmetric h, irreflexive x, irreflexive y⟩
+/-- §6.4, p. 126 n. 11. This is a consequence we draw from the properties suggested in note
+11. Its force depends on what counts as a combination in the domain. The note does not say
+that every combination is itself an eligible item for each rule. -/
+theorem common_enlargement_of_precluding_attitudes :
+    ∀ (A : Type) (precludes extendsByAdding : A → A → Prop), (∀ (x y : A), (precludes x y) →
+      (precludes y x)) → (∀ (x : A), ¬precludes x x) → (∀ (x y z : A), (precludes x y) →
+      (extendsByAdding z x) → (precludes z y)) → (∀ (x y : A), (precludes x y) → ¬(∃ (z : A),
+      (extendsByAdding z x) ∧ (extendsByAdding z y))) := by
+  intro A precludes enlarges symm irrefl mono x y apart h
+  obtain ⟨z, left, right⟩ := h
+  have zy := mono x y z apart left
+  exact irrefl z (mono y z z (symm z y zy) right)
 
-/-- A constant content label can coexist with an accuracy test that
-distinguishes two centers. The relation of preclusion is not defined here. -/
-theorem same_content_different_accuracy :
-    ∃ content : Bool → Unit, ∃ accurate : Bool → Bool,
-      content false = content true ∧ accurate false ≠ accurate true :=
-  ⟨fun _ => (), id, rfl, Bool.false_ne_true⟩
+/-- §6.4, pp. 126–127. The belief that David had yesterday can be accurate even though its
+content, evaluated with the current assessor as center, is false. The change can involve
+person or time or both. -/
+theorem davids_belief_yesterday :
+    ∀ (A T : Type) (eats : A → T → Prop) (david assessor : A) (thenTime now : T), (eats david
+      thenTime) → ¬eats assessor now → ¬(∀ (x y : A) (t s : T), (eats x t) ↔ (eats y s)) ∧ ¬(david
+      = assessor ∧ thenTime = now) := by
+  intro A T eats david assessor t now yes no
+  constructor
+  · exact fun fixed => no ((fixed david assessor t now).mp yes)
+  · rintro ⟨rfl, rfl⟩
+    exact no yes
 
-/-- The two flags for noncotenability and preclusion of joint accuracy can differ in
-either direction. The interpretation of these assignments is discussed through cases on pp. 125–128. -/
-theorem two_disagreement_tests_can_diverge :
-    (∃ noncotenable precludesAccuracy : Bool,
-      noncotenable = true ∧ precludesAccuracy = false) ∧
-    (∃ noncotenable precludesAccuracy : Bool,
-      noncotenable = false ∧ precludesAccuracy = true) :=
-  ⟨⟨true, false, rfl, rfl⟩, ⟨false, true, rfl, rfl⟩⟩
+/-- §6.4, p. 128. Jane’s belief concerns this world and June’s concerns the imagined world.
+The proof checks the counts. MacFarlane is cautious about intuitions of disagreement between
+the two. -/
+theorem mars_in_two_circumstances :
+    ∀ (W : Type) (moons : W → Nat) (here there : W), (moons here) = 2 → (moons there) = 1 → (∃ (w
+      v : W), w ≠ v ∧ (moons w) = 2 ∧ (moons v) = 1) ∧ ¬(∃ (w : W), (moons w) = 2 ∧ (moons w) = 1) := by
+  intro W moons here there two one
+  have diff : (2 : Nat) ≠ 1 := by decide
+  constructor
+  · refine ⟨here, there, ?_, two, one⟩
+    intro eq
+    exact diff (two.symm.trans ((congrArg moons eq).trans one))
+  · rintro ⟨w, a, b⟩
+    exact diff (a.symm.trans b)
 
 /-- Under a relativist taste table, two opposed verdicts cannot both be
 accurate at one common assessment, while each can be reflexively accurate at
@@ -1467,12 +1594,18 @@ theorem joint_and_reflexive_accuracy_come_apart
       assessed likes yum yum ∧ ¬ assessed likes yuk yuk :=
   ⟨fun _ h => h.2 h.1, hy, hk⟩
 
-/-- It is possible to set the contextualist and relativist flags equal to the practical-conflict flag.
-Even assigning all three false satisfies the statement. The substantive discussion is on pp. 130–131. -/
-theorem practical_conflict_does_not_choose_semantics :
-    ∃ contextualist relativist practicalConflict : Bool,
-      contextualist = practicalConflict ∧ relativist = practicalConflict :=
-  ⟨true, true, true, rfl, rfl⟩
+/-- §6.6, pp. 130–131, (6)–(7). MacFarlane considers avowals of liking and hating licorice.
+Even the contextualist can invoke practical noncotenability. A reply beginning with “No” and
+the anaphoric expressions in (7) motivate the next step. -/
+theorem avowals_about_licorice :
+    ∀ (A : Type) (likes hates : A → Prop) (yum yuk : A), (likes yum) → (hates yuk) → (∀ (x : A),
+      ¬((likes x) ∧ (hates x))) → (∃ (x y : A), (likes x) ∧ (hates y)) ∧ ¬(∃ (x : A), (likes x) ∧
+      (hates x)) := by
+  intro A likes hates yum yuk yes hate incompatible
+  constructor
+  · exact ⟨yum, yuk, yes, hate⟩
+  · rintro ⟨x, h⟩
+    exact incompatible x h
 
 end PhilosophyLean.Assessment.Retraction
 

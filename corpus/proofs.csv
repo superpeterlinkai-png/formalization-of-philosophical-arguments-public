@@ -86,37 +86,37 @@ Assessment,PhilosophyLean.Assessment.TruthNorms.offDiagonalDifference,,,,Philoso
 Assessment,PhilosophyLean.Assessment.Retraction.retracting_disavows_commitment,,,,PhilosophyLean.Assessment.Retraction.EffectsUndone,
 Assessment,PhilosophyLean.Assessment.Retraction.permitted_then_required,,,,PhilosophyLean.Assessment.Retraction.Required | PhilosophyLean.Assessment.assessed,PhilosophyLean.Assessment.Retraction.Required | PhilosophyLean.Assessment.assessed
 Assessment,PhilosophyLean.Assessment.Retraction.diagonal_agreement_off_diagonal_retraction,,,PhilosophyLean.Assessment.TasteCases.standing,PhilosophyLean.Assessment.Retraction.Required | PhilosophyLean.Assessment.assessed | PhilosophyLean.Assessment.personal,PhilosophyLean.Assessment.Retraction.Required | PhilosophyLean.Assessment.assessed | PhilosophyLean.Assessment.personal
-Assessment,PhilosophyLean.Assessment.Retraction.retraction_does_not_imply_original_fault,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.past_reliance_is_not_undone,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.voluntary_retraction_is_compatible_with_truth,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.lunch_evidence_and_reasonable_assertion,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.reliance_before_notice,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.withdrawal_while_still_believing,,,,,
 Assessment,PhilosophyLean.Assessment.Retraction.two_contexts_are_needed,,,,PhilosophyLean.Assessment.Claim,PhilosophyLean.Assessment.Claim
-Assessment,PhilosophyLean.Assessment.Retraction.rejection_rule_does_not_entail_retraction_rule,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.content_does_not_identify_the_speaker,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.lottery_norm_blocks_entitlement_without_falsity,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.challenge_can_use_a_belief_norm,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.factivity_can_be_assessment_sensitive,,,,PhilosophyLean.Assessment.Retraction.KnowsAt | PhilosophyLean.Assessment.assessed,PhilosophyLean.Assessment.Retraction.KnowsAt | PhilosophyLean.Assessment.assessed
-Assessment,PhilosophyLean.Assessment.Retraction.reflexive_knowledge_rule_is_diagonal,,,,PhilosophyLean.Assessment.Claim | PhilosophyLean.Assessment.Retraction.reflexiveKnowledgePermission,PhilosophyLean.Assessment.Claim | PhilosophyLean.Assessment.Retraction.reflexiveKnowledgePermission
-Assessment,PhilosophyLean.Assessment.Retraction.belief_state_does_not_recover_target,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.archive_preserves_what_current_state_loses,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.belief_norm_cannot_see_off_diagonal,,,,PhilosophyLean.Assessment.Claim | PhilosophyLean.Assessment.TruthNorms.reflexiveProjection,PhilosophyLean.Assessment.Claim | PhilosophyLean.Assessment.TruthNorms.reflexiveProjection
-Assessment,PhilosophyLean.Assessment.Retraction.conservative_on_invariant_content,,,,PhilosophyLean.Assessment.Claim,PhilosophyLean.Assessment.Claim
-Assessment,PhilosophyLean.Assessment.Retraction.state_and_activity_are_independent,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.attitude_type_does_not_recover_context,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.prior_incoherence_overgenerates,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.conflicting_claims_without_conflicting_beliefs,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.unequal_credences_without_opposite_full_beliefs,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.nondoxastic_disagreement_with_shared_beliefs,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.same_content_can_preclude_joint_satisfaction,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.different_contents_can_be_jointly_satisfied,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.cotenability_and_satisfaction_are_independent,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.noncotenable_beliefs_can_both_be_accurate,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.cotenable_beliefs_can_preclude_joint_accuracy,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.impossible_consequent_trivializes_material_test,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.symmetric_irreflexive_preclusion,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.same_content_different_accuracy,,,,,
-Assessment,PhilosophyLean.Assessment.Retraction.two_disagreement_tests_can_diverge,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.permission_does_not_require_withdrawal,,,,PhilosophyLean.Assessment.Claim | PhilosophyLean.Assessment.Retraction.Required,PhilosophyLean.Assessment.Claim | PhilosophyLean.Assessment.Retraction.Required
+Assessment,PhilosophyLean.Assessment.Retraction.same_act_in_rejection_and_retraction,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.lottery_and_belief_about_permission,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.second_conjunct_and_entitlement,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.factivity_across_assessments,,,,PhilosophyLean.Assessment.Claim,PhilosophyLean.Assessment.Claim
+Assessment,PhilosophyLean.Assessment.Retraction.reflexive_knowledge_requires_reflexive_truth,,,,PhilosophyLean.Assessment.Claim,PhilosophyLean.Assessment.Claim
+Assessment,PhilosophyLean.Assessment.Retraction.jim_refuses_a_fresh_assertion,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.flags_after_the_change,"Classical.choice, Quot.sound, propext",,,,
+Assessment,PhilosophyLean.Assessment.Retraction.belief_rule_on_the_projection,,,,PhilosophyLean.Assessment.Claim | PhilosophyLean.Assessment.TruthNorms.reflexiveProjection,PhilosophyLean.Assessment.Claim
+Assessment,PhilosophyLean.Assessment.Retraction.retraction_for_invariant_contents,,,,PhilosophyLean.Assessment.Claim | PhilosophyLean.Assessment.Retraction.Required,PhilosophyLean.Assessment.Claim | PhilosophyLean.Assessment.Retraction.Required
+Assessment,PhilosophyLean.Assessment.Retraction.disagreement_before_contact,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.context_supplies_the_agent,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.incoherence_already_present,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.counsel_and_their_beliefs,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.adopting_a_precise_credence,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.attitudes_toward_bob,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.whole_cupcake,,,PhilosophyLean.Assessment.Retraction.shifting_the_eaters,PhilosophyLean.Assessment.Retraction.Whole,PhilosophyLean.Assessment.Retraction.Whole
+Assessment,PhilosophyLean.Assessment.Retraction.frosting_only_and_cake_only,,,PhilosophyLean.Assessment.Retraction.shifting_the_eaters,PhilosophyLean.Assessment.Retraction.CakeOnly | PhilosophyLean.Assessment.Retraction.FrostingOnly,PhilosophyLean.Assessment.Retraction.CakeOnly | PhilosophyLean.Assessment.Retraction.FrostingOnly
+Assessment,PhilosophyLean.Assessment.Retraction.shifting_the_eaters,,PhilosophyLean.Assessment.Retraction.frosting_only_and_cake_only | PhilosophyLean.Assessment.Retraction.whole_cupcake,,PhilosophyLean.Assessment.Retraction.CakeOnly | PhilosophyLean.Assessment.Retraction.FrostingOnly | PhilosophyLean.Assessment.Retraction.Together | PhilosophyLean.Assessment.Retraction.Whole,PhilosophyLean.Assessment.Retraction.CakeOnly | PhilosophyLean.Assessment.Retraction.FrostingOnly | PhilosophyLean.Assessment.Retraction.Together | PhilosophyLean.Assessment.Retraction.Whole | PhilosophyLean.Assessment.Retraction.frosting_only_and_cake_only | PhilosophyLean.Assessment.Retraction.whole_cupcake
+Assessment,PhilosophyLean.Assessment.Retraction.sandwiches_at_two_centers,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.earlier_hour_in_the_second_belief,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.impossible_accuracy_in_every_circumstance,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.common_enlargement_of_precluding_attitudes,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.davids_belief_yesterday,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.mars_in_two_circumstances,,,,,
 Assessment,PhilosophyLean.Assessment.Retraction.joint_and_reflexive_accuracy_come_apart,,,,PhilosophyLean.Assessment.assessed,PhilosophyLean.Assessment.assessed
-Assessment,PhilosophyLean.Assessment.Retraction.practical_conflict_does_not_choose_semantics,,,,,
+Assessment,PhilosophyLean.Assessment.Retraction.avowals_about_licorice,,,,,
 Assessment,PhilosophyLean.Assessment.Applications.disagreement_quantifiers,,PhilosophyLean.Assessment.divergent_accuracy,,PhilosophyLean.Assessment.assessed | PhilosophyLean.Assessment.personal,PhilosophyLean.Assessment.assessed | PhilosophyLean.Assessment.divergent_accuracy | PhilosophyLean.Assessment.personal
 Assessment,PhilosophyLean.Assessment.Applications.change_not_challenge,,,,PhilosophyLean.Assessment.Retraction.Required | PhilosophyLean.Assessment.assessed,PhilosophyLean.Assessment.Retraction.Required | PhilosophyLean.Assessment.assessed
 Assessment,PhilosophyLean.Assessment.Applications.pasta,,,,PhilosophyLean.Assessment.Applications.flavorVerdict | PhilosophyLean.Assessment.Retraction.Required,PhilosophyLean.Assessment.Applications.flavorVerdict | PhilosophyLean.Assessment.Retraction.Required

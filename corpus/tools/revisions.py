@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "340c3cddd93231727e2cc10794b6d7da5ac924716219dab551b83453c16eec40", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "6c6d74372c0e093452fccbe0365dd49065cd4dff1f816be72ff08c6bf07d8f2a", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -124,6 +124,16 @@ def report():
            "现取胡塞尔列出的第二问，在明列的充分条件下考察借虚概念推出的结论如何回到原系统。"
            "《几何学的起源》第 375–377 页讨论怎样重新取得明见。有关例证现在保留同样的推导规则，"
            "让读者看出书面前提虽保存下来，能重新取得明见的起点却可能不齐。", "",
+           "## 麦克法兰《评估敏感性》第五、六章", "",
+           "[第 109 页](https://www.johnmacfarlane.net/reltruth.pdf#page=123)说的是发言人仍认为先前所说的是真的。"
+           "原式把内容为真与撤回各记一项。现在写出原信念仍在时，撤回怎样解除了由那次发言而来的答辩义务。"
+           "第 110 页先谈来吃午饭的消息，继而试论拒斥他人的言语行为。本书采用的撤回规则见第 108 页。", "",
+           "[第 113 页](notes/entries/12-MacFarlane.md#3618)由知道的事实性谈到知识归属的评估敏感性。"
+           "若知识归属处处不成立，内容仍可随评估改变。证明列出至少一处知道的条件。"
+           "第 117 页在一切内容都不随评估改变的条件下谈到整套规范预测。新式分别核了相信和撤回。", "",
+           "[第 124–126 页](systems/MacFarlane.md)论欲望满足的主体和信念准确的中心。"
+           "原先分开赋值的几个判断现在要按食物的分配、相信的人和相信的时间算出。"
+           "第 126 页注 11 所举的三项性质还给组合的范围带来一项限制，表中第 3755 条为这次据原注所作的推论。", "",
            "## 对照表", "",
            "旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。"
            "附证的原位置用于追溯版本。", "",
