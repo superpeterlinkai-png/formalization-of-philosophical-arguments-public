@@ -377,6 +377,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B76　原样　一致**　两城在威胁下均遵行且不拿武器，威胁解除后仅第二城不遵行且仍不拿武器，与各合取项相符。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {C : Type} (W P F : C → Prop), (∀ c, P c → F c) → (∃ c, W c ∧ ¬ F c) → (∃ c, W c ∧ ¬ P c) ∧ ¬ (∀ c, W c → P c)
+~~~
+
+**现行回译**　若和平须出于心灵的坚毅，且有一城虽无战争却缺少这种坚毅，就有无战争而未得和平的城，也就不能从无战争一概推出和平。
+
 ### Read.Spinoza.fire
 
 [对读与证明](systems/parallel/Spinoza.md#fire)
@@ -416,6 +424,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 **A31　原样　一致**　每时有物与每物初在、各自最终永缺并存，且否定有同一物始终存在，三项量词均对应。
 
 **B11　改式　有差异**　首项要求同一物在所有时刻都在，回译只说每时刻各有一物。应改为“有一物始终在”，这会和末项直接冲突。
+
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ A D : Nat → Prop, A 0 → (∀ t, A t → ¬ D t → A (t + 1)) → ∀ n, (∀ t, t < n → ¬ D t) → A n
+~~~
+
+**现行回译**　固定同一物。若它起初存在，在任一步存在而未遭外因毁灭就能延续到下一步，那么任给一步，只要在此以前没有一次遭外因毁灭，它在这一步就仍存在。
 
 ### LBN-018
 

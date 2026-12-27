@@ -28,38 +28,33 @@ theorem firstInterruption (alive hit : Nat → Prop) (initial : alive 0)
           next (persist t (before t (Nat.le_refl _)) noHit))
     · exact Or.inr ⟨n,by omega,prior,external,stop⟩
 
-/-- 《伦理学》IVp72 附释。P 是人，C 是缔约场合，party 记谁参加。
-    urgent p c 表示 p 在 c 面临眼前的死险且可借失信脱险。
-    advise p c 只记一条准则是否在此劝 p 行诈，不记他实际上怎样做。
-    允许一切遵守该条件的准则。检验从“各人在这个条件下”到
-    “每次可缔约时至少有一位当事人被劝行诈”另需什么。 -/
-theorem adviceAtEveryPact {P C : Type} (possible : C → Prop)
-    (party urgent : P → C → Prop) :
-    (∀ advise : P → C → Prop,
-      (∀ p c, party p c → urgent p c → advise p c) →
-        ∀ c, possible c → ∃ p, party p c ∧ advise p c) ↔
-    (∀ c, possible c → ∃ p, party p c ∧ urgent p c) := by
-  constructor
-  · intro all
-    exact all urgent (fun _ _ _ h => h)
-  · intro covered advise rule c hc
-    obtain ⟨p,member,need⟩ := covered c hc
-    exact ⟨p,member,rule p c member need⟩
+/-- IVp72 附释。counsel p 指向一种有条件的劝告，即一旦眼前有死险且
+    可借失信脱险，便宜失信。atPact p 记另一项劝告，即在为合力、共有权利
+    而立约时只可怀诈立约。两项劝告之间的过渡明列为前提。
+    forbidRights 是理性劝人不要有共同权利，附释以此为荒谬。 -/
+theorem counselAndPact {P : Type} (counsel atPact : P → Prop)
+    (forbidRights : Prop)
+    (general : ∀ p, counsel p → ∀ q, counsel q)
+    (toPact : (∀ p, counsel p) → ∀ p, atPact p)
+    (consequence : (∀ p, atPact p) → forbidRights)
+    (absurd : ¬ forbidRights) :
+    ∀ p, ¬ counsel p := by
+  intro p advice
+  have every := general p advice
+  have formation := toPact every
+  exact absurd (consequence formation)
 
-/-- 同一批人、两种场合。危急时每位都受劝，另一次没有一位受劝。
-    以此单查全称命题的范围。它不评断危急时的劝告是否合乎理性。 -/
-theorem distinctOccasions {P : Type} (witness : P) :
-    ∃ urgent advise : P → Bool → Prop,
-      (∀ p c, urgent p c → advise p c) ∧
-      (∀ p, urgent p true ∧ advise p true) ∧
-      (∀ p, ¬ urgent p false ∧ ¬ advise p false) ∧
-      (∃ p c, advise p c) ∧ ¬ (∀ c, ∃ p, advise p c) := by
-  refine ⟨fun _ c => c = true, fun _ c => c = true, fun _ _ => id,
-    fun _ => ⟨rfl,rfl⟩, fun _ => ⟨Bool.false_ne_true,Bool.false_ne_true⟩,
-    ⟨witness,true,rfl⟩, ?_⟩
-  intro all
-  obtain ⟨_,h⟩ := all false
-  exact Bool.false_ne_true h
+/-- 《神学政治论》第十六章。absque fraude 和 postea 分列。
+    可凭自然权利毁约只是一项许可。此处用的是本人后来认为有重大损害。 -/
+theorem promiseWithoutFraud {I : Type} (fraud : I → Prop)
+    (sawHarm mayBreak : I → Nat → Prop) (made : I → Nat)
+    (naturalRight : ∀ i t, made i < t → sawHarm i t → mayBreak i t)
+    (exampleGiven : ∃ i t, ¬ fraud i ∧ made i < t ∧ sawHarm i t) :
+    (∃ i t, ¬ fraud i ∧ made i < t ∧ mayBreak i t) ∧
+      ¬ (∀ i t, made i < t → mayBreak i t → fraud i) := by
+  obtain ⟨i, t, honest, later, risk⟩ := exampleGiven
+  have permitted := naturalRight i t later risk
+  exact ⟨⟨i, t, honest, later, permitted⟩, fun all => honest (all i t later permitted)⟩
 
 /-- 《政治论》VI.25。一族中取一位顾问另列，其余人为 rest。
     只数投给指定一案的票，异议时弃权和全体支持别案都计零。 -/

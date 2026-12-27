@@ -1038,27 +1038,27 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-071
 
-推论　[`p2Volition`](../../chapters/Spinoza.lean#L797) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-071)
+推论　[`p2EssenceOfIdea`](../../chapters/Spinoza.lean#L798) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-071)
 
-若每项肯定都同某个观念相互需要，且相互需要者相同，那么每项肯定都是观念。
+若两项互相离开便都不能存在也不能被理解，就说前一项属于后一项的本质。若三角形内角和的这一肯定和三角形的观念在这两方面都互相依存，那么这个肯定属于该观念的本质。
 
 ~~~text
-∀ (X : 𝒰) (idea assent : X ⟶ Prop) (needs : X ⟶ X ⟶ Prop), (∀ x, assent x ⟶ ∃ y, idea y ∧ needs x y ∧ needs y x) ⟶ (∀ x y, needs x y ⟶ needs y x ⟶ x = y) ⟶ ∀ x, assent x ⟶ idea x
+∀ (X : 𝒰) (being thought essential : X ⟶ X ⟶ Prop) (a i : X), (∀ x y, being x y ⟶ thought x y ⟶ being y x ⟶ thought y x ⟶ essential x y) ⟶ being a i ⟶ thought a i ⟶ being i a ⟶ thought i a ⟶ essential a i
 ~~~
 
-**范围**　判同规则在程序里适用于任意两项。这里从肯定归到观念，未逐一处理否定或反方向。
+**范围**　这里取第二部定义 2 后一说法的一个方向。证明先说这一肯定离开观念不能被理解，再借公理 3 说不能存在。反向也要有这两个条件。
 
 ### SPN-072
 
-反例　[`p2VolitionGap`](../../chapters/Spinoza.lean#L805) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-072)
+推论　[`p2ThisAffirmation`](../../chapters/Spinoza.lean#L808) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-072)
 
-在两个对象中，分别用一个作肯定、另一个作观念，规定不同对象相互需要，每项肯定仍有相应观念，却有肯定不属观念。
+沿用前条的本质条件和这项肯定与观念之间的四项依存。若再将这项属于该观念本质的肯定视为该观念自身，就同时得到本质归属和二者的同一。
 
 ~~~text
-∃ idea assent : 𝔹 ⟶ Prop, ∃ needs : 𝔹 ⟶ 𝔹 ⟶ Prop, (∀ x, assent x ⟶ ∃ y, idea y ∧ needs x y ∧ needs y x) ∧ ∃ x, assent x ∧ ¬ idea x
+∀ (X : 𝒰) (being thought essential : X ⟶ X ⟶ Prop) (a i : X), (∀ x y, being x y ⟶ thought x y ⟶ being y x ⟶ thought y x ⟶ essential x y) ⟶ being a i ⟶ thought a i ⟶ being i a ⟶ thought i a ⟶ (essential a i ⟶ a = i) ⟶ essential a i ∧ a = i
 ~~~
 
-**范围**　移去相互需要即可判同的规则后出现这个见证，正好定位原证诉诸本质定义的作用。
+**范围**　末项只解释这里的 nec aliud praeter ipsam est。命题 49 随后以这项意愿可任取为由推及一切意愿。式中没有对一切相互依存的事物立判同规则。
 
 ## 观念的充分性与心灵的行动和受动
 
@@ -1070,7 +1070,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-073
 
-推论　[`p3Effects`](../../chapters/Spinoza.lean#L817) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-073)
+推论　[`p3Effects`](../../chapters/Spinoza.lean#L820) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-073)
 
 设每个观念都有后果，心灵是充分观念每一后果的充分原因，又是不充分观念每一后果的部分原因。那么对每个观念都能取一个后果，使两项判断同时成立。若这一观念充分，心灵就是该后果的充分原因，若这一观念不充分，心灵就是该后果的部分原因。
 
@@ -1082,7 +1082,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-074
 
-推论　[`p3Distinct`](../../chapters/Spinoza.lean#L827) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-074)
+推论　[`p3Distinct`](../../chapters/Spinoza.lean#L830) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-074)
 
 若结果在概念上依赖原因，所依赖者又须与它同属一个属性，属性有别的思维和身体变化就都不能决定对方。
 
@@ -1094,7 +1094,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-075
 
-推论　[`p3source`](../../chapters/Spinoza.lean#L837) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-075)
+推论　[`p3source`](../../chapters/Spinoza.lean#L840) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-075)
 
 就同一项规定，若行动或受动必有充分或不充分的来源，充分来源产生行动，不充分来源产生受动，且行动排除受动，那么发生行动当且仅当来源充分，发生受动当且仅当来源不充分。
 
@@ -1106,7 +1106,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-076
 
-推论　[`p3CommonAction`](../../chapters/Spinoza.lean#L845) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-076)
+推论　[`p3CommonAction`](../../chapters/Spinoza.lean#L848) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-076)
 
 假定凡是共通而且同样存在于部分和整体中的规定，关于它的观念都充分，且每一步推论都保持充分性。又设每个观念都有后果，心灵是充分观念每一后果的充分原因，是不充分观念每一后果的部分原因。那么从这样的共通规定的观念出发，每条有限推理链的末项都至少有一个能全由心灵解释的后果。
 
@@ -1126,7 +1126,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-077
 
-推论　[`p3External`](../../chapters/Spinoza.lean#L860) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-077)
+推论　[`p3External`](../../chapters/Spinoza.lean#L863) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-077)
 
 若一物的本质已获肯定，而任何内在的毁灭原因都会否定这一肯定，则凡能毁灭这物的原因都不是它的内因。
 
@@ -1138,7 +1138,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-078
 
-推论　[`p3Contrary`](../../chapters/Spinoza.lean#L865) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-078)
+推论　[`p3Contrary`](../../chapters/Spinoza.lean#L868) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-078)
 
 设一物的本质已获肯定，内在的毁灭原因会否定这一肯定。若凡能与该物同在一个主体中的东西都属内部，则凡能毁灭它的都不能与它同在这一主体中。
 
@@ -1150,7 +1150,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-079
 
-推论　[`p3Conatus`](../../chapters/Spinoza.lean#L872) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-079)
+推论　[`p3Conatus`](../../chapters/Spinoza.lean#L875) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-079)
 
 设一物的本质已获肯定，内在的毁灭原因会否定这一肯定，凡能与该物同在一个主体中的东西都属内部。若该物有力量，而有力量就会抵抗凡不能与它共处的毁灭者，那么该物有力量且抵抗一切毁灭者。
 
@@ -1162,7 +1162,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-080
 
-反例　[`p3ConatusGap`](../../chapters/Spinoza.lean#L879) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-080)
+反例　[`p3ConatusGap`](../../chapters/Spinoza.lean#L882) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-080)
 
 只取两个候选者。可以有这样的情形，事物有力量，至少一项能与它共处，凡能与它共处者都属内部。所有毁灭者既不属内部，也不能与它共处，却有一个毁灭者未遭抵抗。
 
@@ -1174,7 +1174,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-081
 
-推论　[`p3Essence`](../../chapters/Spinoza.lean#L889) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-081)
+推论　[`p3Essence`](../../chapters/Spinoza.lean#L892) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-081)
 
 设一物的本质已获肯定，内在的毁灭原因会否定这一肯定，凡能与它共处于同一主体的都属内部。该物有力量，这力量使它抵抗一切不能与它共处的毁灭者。再设只要该物有力量并抵抗所有毁灭者，本质的全部后果就都从努力产生。若努力的后果也全从本质产生，且后果完全相同的力量就是同一力量，则努力就是现实本质。
 
@@ -1194,7 +1194,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-082
 
-推论　[`p3Indefinite`](../../chapters/Spinoza.lean#L902) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-082)
+推论　[`p3Indefinite`](../../chapters/Spinoza.lean#L905) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-082)
 
 设一物的本质已获肯定，内在的毁灭原因会否定这一肯定。若每个由事物自身限定的终期都要求有内在的毁灭原因，那么没有任何自然数时刻是这样的终期。
 
@@ -1206,7 +1206,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-083
 
-例证　[`p3FiniteLife`](../../chapters/Spinoza.lean#L911) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-083)
+例证　[`p3FiniteLife`](../../chapters/Spinoza.lean#L914) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-083)
 
 可以有这样的经历，事物在第零时刻存活，在第一时刻已死。它没有内在的终期，凡能毁灭它的都在它之外，且每逢它在某一时刻存活、下一时刻不再存活，就有一个外在的毁灭者。
 
@@ -1218,7 +1218,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-084
 
-推论　[`p3Awareness`](../../chapters/Spinoza.lean#L924) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-084)
+推论　[`p3Awareness`](../../chapters/Spinoza.lean#L927) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-084)
 
 设一物的本质已获肯定，内在的毁灭原因会否定这一肯定，凡与它共处于同一主体的都属内部。该物有力量，凭此抵抗不能共处的毁灭者。若它有力量且抵抗一切毁灭者，本质的全部后果就都从努力产生。努力的后果也全从本质产生，后果相同的力量又必相同。再设确有变状，每个变状都被感知，感知引起反观，对变状的反观又使心灵意识到自身本质。那么心灵就意识到它的努力。
 
@@ -1238,7 +1238,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-085
 
-推论　[`p3Transition`](../../chapters/Spinoza.lean#L943) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-085)
+推论　[`p3Transition`](../../chapters/Spinoza.lean#L946) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-085)
 
 设身体受一物作用后的状态在心灵中的对应项，等于心灵原先的状态对该物观念所作的反应。若身体能力的严格增加总伴随心灵能力的严格增加，且心灵状态相同时不算增加，那么对任一事物和起始状态，身体能力增则心灵能力增，身体能力减则心灵能力减。心灵状态不变时，身体能力既未严格增加，也未严格减少。
 
@@ -1250,7 +1250,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-086
 
-推论　[`p3Association`](../../chapters/Spinoza.lean#L965) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-086)
+推论　[`p3Association`](../../chapters/Spinoza.lean#L968) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-086)
 
 已知两项曾相联、第一项再被触发，若触发留下痕迹、痕迹沿联系传递并引出回忆，回忆又唤起情感，第二项的情感就发生。
 
@@ -1262,7 +1262,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-087
 
-推论　[`p3Accident`](../../chapters/Spinoza.lean#L972) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-087)
+推论　[`p3Accident`](../../chapters/Spinoza.lean#L975) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-087)
 
 设第一项受到提示，且与第二项相联。若提示恢复痕迹，痕迹沿联结传递并引出回忆，回忆又唤起情感，而第一项不改变能力、第二项改变能力，则两项有别，第一项不改变能力，且至少有一项既唤起情感又改变能力。
 
@@ -1282,7 +1282,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-088
 
-推论　[`p3Imitation`](../../chapters/Spinoza.lean#L985) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-088)
+推论　[`p3Imitation`](../../chapters/Spinoza.lean#L988) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-088)
 
 设此形象由我们和对方的身体共同产生，凡形象都涉及产生它的每一个身体。对方与我们相似，我们先前对他没有情感，此刻借这个形象想象他有某种情感。若在这种情况下，任何涉及双方身体且呈现对方某种情感的形象都表达一种与之相似的情感，我们又感受到眼下这个形象表达的每一种情感，那么我们感受到的情感中至少有一种与想象中对方的情感相似。
 
@@ -1302,7 +1302,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-089
 
-推论　[`p3ActiveJoy`](../../chapters/Spinoza.lean#L1000) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-089)
+推论　[`p3ActiveJoy`](../../chapters/Spinoza.lean#L1003) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-089)
 
 设一个观念若在此心灵中充分，那么就神构成此心灵而言，它在神中也充分。后一种充分性既保证这个观念真，又保证关于它的观念充分。若心灵确有充分观念，观念充分便引出活动，关于一个观念的观念为真又会带来喜悦，那么至少有一次心灵的活动伴随喜悦。
 
@@ -1314,7 +1314,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-090
 
-推论　[`p3ActiveKinds`](../../chapters/Spinoza.lean#L1008) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-090)
+推论　[`p3ActiveKinds`](../../chapters/Spinoza.lean#L1011) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-090)
 
 若情感尽属喜悦、欲求或悲伤，悲伤蕴含能力减损，行动排除减损，主动情感就属喜悦或欲求。
 
@@ -1334,7 +1334,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-091
 
-推论　[`p4outside`](../../chapters/Spinoza.lean#L1028) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-091)
+推论　[`p4outside`](../../chapters/Spinoza.lean#L1031) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-091)
 
 若每物在给定关系下都有后继，则从每物出发，任给一个自然数都有一条相应长度的链。
 
@@ -1346,7 +1346,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-092
 
-推论　[`p4check`](../../chapters/Spinoza.lean#L1038) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-092)
+推论　[`p4check`](../../chapters/Spinoza.lean#L1041) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-092)
 
 若抑制者自身是情感，抑制要求相应身体变状既相反又更强，这两种关系又传到情感，抑制者便是更强的相反情感。
 
@@ -1358,7 +1358,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-093
 
-推论　[`p4truth`](../../chapters/Spinoza.lean#L1049) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-093)
+推论　[`p4truth`](../../chapters/Spinoza.lean#L1052) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-093)
 
 设凡抑制者都是情感，其身体变状与被抑制者的身体变状相反且更强，这两种关系又都传到相应的情感。若认识单就其真而言不算情感，则对于任一对象，认识单就其真而言不能抑制它，力量不比它更强时也不能抑制它。
 
@@ -1370,7 +1370,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-094
 
-推论　[`p4overcome`](../../chapters/Spinoza.lean#L1061) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-094)
+推论　[`p4overcome`](../../chapters/Spinoza.lean#L1064) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-094)
 
 若欲求强度有上界且有相反项超过此界，再给定较强的相反项能抑制较弱项，就有强于该欲求且抑制它的项。
 
@@ -1382,7 +1382,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-095
 
-反例　[`p4forceGap`](../../chapters/Spinoza.lean#L1070) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-095)
+反例　[`p4forceGap`](../../chapters/Spinoza.lean#L1073) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-095)
 
 以自然数表示强度。可以有一组相反与抑制关系，抑制总来自较强的相反项，也确有抑制发生，却有较强的相反项未能抑制较弱项。
 
@@ -1402,7 +1402,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-096
 
-推论　[`p4virtue`](../../chapters/Spinoza.lean#L1093) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-096)
+推论　[`p4virtue`](../../chapters/Spinoza.lean#L1096) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-096)
 
 就一项规定而言，设行动与受动都须有充分或不充分的来源，充分的来源带来行动，不充分的来源带来受动，行动排除受动。若出于德性等同于行动，则出于德性当且仅当来源充分，来源不充分就排除德性。
 
@@ -1414,7 +1414,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-097
 
-推论　[`p4reason`](../../chapters/Spinoza.lean#L1099) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-097)
+推论　[`p4reason`](../../chapters/Spinoza.lean#L1102) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-097)
 
 在行动与受动按来源的充分与否分别确定、出于德性等同于行动的条件下，若循理性当且仅当出于充分观念，且凡出于德性都追求自身之利，则出于德性当且仅当既循理性又追求自身之利。
 
@@ -1434,7 +1434,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-098
 
-推论　[`p4highest`](../../chapters/Spinoza.lean#L1107) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-098)
+推论　[`p4highest`](../../chapters/Spinoza.lean#L1110) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-098)
 
 按第一部的基本假设，再设实体的任一属性都规定其本质。若神可被构想，且凡可被构想的事物在认识价值上都不高于构想它所凭借者，则神可被构想，所有可被构想的事物在认识价值上都不高于神。
 
@@ -1446,7 +1446,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-099
 
-推论　[`p4shared`](../../chapters/Spinoza.lean#L1113) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-099)
+推论　[`p4shared`](../../chapters/Spinoza.lean#L1116) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-099)
 
 按第一部的基本假设，再设实体的任一属性都规定其本质。若神可被构想，人人都能认识神，且凡可被构想的事物在认识价值上都不高于构想它所凭借者，那么就有同一个人人都能认识的可构想对象，所有可构想者的认识价值都不高于它。
 
@@ -1466,7 +1466,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-100
 
-推论　[`p4agreement`](../../chapters/Spinoza.lean#L1121) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-100)
+推论　[`p4agreement`](../../chapters/Spinoza.lean#L1124) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-100)
 
 若循理性者判断自己的行为为善，所判断的善合乎人之善，而人之善惠及每个人，则循理性者的每项行为都惠及每个人。
 
@@ -1478,7 +1478,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-101
 
-推论　[`p4others`](../../chapters/Spinoza.lean#L1129) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-101)
+推论　[`p4others`](../../chapters/Spinoza.lean#L1132) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-101)
 
 设行动和受动分别由充分与不充分的来源决定，出于德性等同于行动，循理性等同于出于充分观念，且德性使人追求自身之利。再设每个人依理性生活都有益于我们。若我们循理性，就愿每一个这样有益于我们的人依理性生活，而愿他这样生活就会愿他获得理解。于是出于德性就会愿人人获得理解。
 
@@ -1490,7 +1490,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-102
 
-反例　[`p4shareGap`](../../chapters/Spinoza.lean#L1139) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-102)
+反例　[`p4shareGap`](../../chapters/Spinoza.lean#L1142) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-102)
 
 在两人的例子中，双方都能认识同一对象，也都为自己求善，却至少有一人不为另一人求善。
 
@@ -1510,7 +1510,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-103
 
-推论　[`p4citizen`](../../chapters/Spinoza.lean#L1145) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-103)
+推论　[`p4citizen`](../../chapters/Spinoza.lean#L1148) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-103)
 
 设行动和受动分别由充分与不充分的来源决定，出于德性等同于行动，循理性等同于出于充分观念，德性使人追求自身之利。再设每个人依理性生活都有益于我们。若我们循理性，就愿每一个这样有益于我们的人依理性生活，而愿他这样生活就会愿他获得理解。若出于恐惧便不属循理性，愿人人获得理解又使人愿依共同法律生活，那么出于德性者就愿依共同法律生活，且不受恐惧驱使。
 
@@ -1522,7 +1522,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-104
 
-概念与条件　[`p4civilPower`](../../chapters/Spinoza.lean#L1161) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-104)
+概念与条件　[`p4civilPower`](../../chapters/Spinoza.lean#L1164) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-104)
 
 若独处能做的事在城邦中全都能做，且有些在城邦中能做的事独处不能做，则独处可行的活动都在城邦可行的范围内，反向包含却不成立。
 
@@ -1542,7 +1542,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-105
 
-推论　[`p5clear`](../../chapters/Spinoza.lean#L1169) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-105)
+推论　[`p5clear`](../../chapters/Spinoza.lean#L1172) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-105)
 
 设充分的观念引出行动，而行动排除同一方面的受动。若对情感形成清楚分明的认识便有充分观念，那么有此认识时，心灵在该方面行动而不受动。
 
@@ -1554,7 +1554,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-106
 
-推论　[`p5aspects`](../../chapters/Spinoza.lean#L1179) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-106)
+推论　[`p5aspects`](../../chapters/Spinoza.lean#L1182) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-106)
 
 设每种情感都有一个方面能在该情感容许的某种情形中得到清楚分明的认识。若无论在哪一方面和情形下，清楚分明的认识都带来充分性，充分性引出行动，行动又排除同一方面的受动，那么每种情感都至少有一个方面能在它容许的某种情形中免于受动。
 
@@ -1566,7 +1566,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-107
 
-例证　[`p5partial`](../../chapters/Spinoza.lean#L1188) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-107)
+例证　[`p5partial`](../../chapters/Spinoza.lean#L1191) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-107)
 
 让两种情感各有两个方面。可以使每种情感各有一个方面得到清楚分明的认识，凡得到这种认识的方面都免于受动，同时每种情感仍各有一个方面受动。
 
@@ -1586,7 +1586,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-108
 
-推论　[`p5towards`](../../chapters/Spinoza.lean#L1194) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-108)
+推论　[`p5towards`](../../chapters/Spinoza.lean#L1197) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-108)
 
 按第一部的基本假设，再设实体的任一属性都规定其本质。若每个形象都可被构想，也能联系到构想它所凭借的事物，那么每个形象都能联系到神。
 
@@ -1598,7 +1598,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-109
 
-推论　[`p5self`](../../chapters/Spinoza.lean#L1201) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-109)
+推论　[`p5self`](../../chapters/Spinoza.lean#L1204) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-109)
 
 按第一部的基本假设，再设实体的任一属性都规定其本质。每个形象都可被构想，也能联系到构想它所凭借者。清楚分明地理解自身和自己的情感会带来喜悦，还给出一个形象，只要能把这个形象联系到神，就会有神作原因的观念。若爱神恰是喜悦伴有神作原因的观念，那么清楚分明地理解自身和自己的情感就会引向爱神。
 
@@ -1610,7 +1610,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-110
 
-推论　[`p5transition`](../../chapters/Spinoza.lean#L1212) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-110)
+推论　[`p5transition`](../../chapters/Spinoza.lean#L1215) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-110)
 
 给定神无完善性的增减，喜悦须有增加、悲伤须有减损，普通的爱恨分别要求喜悦和悲伤，则神没有这种爱和恨。
 
@@ -1630,7 +1630,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-111
 
-推论　[`p5memory`](../../chapters/Spinoza.lean#L1219) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-111)
+推论　[`p5memory`](../../chapters/Spinoza.lean#L1222) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-111)
 
 若想象要求身体在该时刻持续，回忆又要求同时有想象，则在身体持续以外的任一时刻，想象和回忆都不发生。
 
@@ -1642,7 +1642,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-112
 
-推论　[`p5remains`](../../chapters/Spinoza.lean#L1224) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-112)
+推论　[`p5remains`](../../chapters/Spinoza.lean#L1227) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-112)
 
 若有一个凭永恒的必然性来理解的观念表达这个身体的本质，凡表达这一本质的观念都属于此心灵的本质，且凡凭这种必然性来理解的观念都永恒，那么至少有一个属于此心灵本质的观念是永恒的。
 
@@ -1654,7 +1654,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-113
 
-推论　[`p5duration`](../../chapters/Spinoza.lean#L1232) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-113)
+推论　[`p5duration`](../../chapters/Spinoza.lean#L1235) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-113)
 
 设有一个凭永恒的必然性来理解的观念表达这个身体的本质，凡表达这一本质的观念都属于此心灵的本质，凡凭这种必然性来理解的观念都永恒。若每一时刻回忆都须有同时的想象，想象又须有身体在该时刻持续，那么至少有一个属于此心灵本质的观念是永恒的，且在身体持续以外的任一时刻都无回忆。
 
@@ -1674,7 +1674,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-114
 
-推论　[`p5third`](../../chapters/Spinoza.lean#L1262) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-114)
+推论　[`p5third`](../../chapters/Spinoza.lean#L1265) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-114)
 
 给定第一部的基本假设和单个属性规定实体本质的条件。再设神可被构想，可构想者的认识价值不高于构想它所凭借者，第三种认识能通达神。若有第三种认识，则它通达神，一切可构想者的认识价值都不高于神。
 
@@ -1686,7 +1686,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-115
 
-推论　[`p5joy`](../../chapters/Spinoza.lean#L1266) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-115)
+推论　[`p5joy`](../../chapters/Spinoza.lean#L1269) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-115)
 
 在第三种认识通达神、可构想者的认识价值都不高于神的条件下，若通达这样一个最高对象就会生出喜悦，第三种认识又使人意识到自身的能力，那么第三种认识带来喜悦和对自身能力的意识。
 
@@ -1698,7 +1698,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-116
 
-推论　[`p5origin`](../../chapters/Spinoza.lean#L1275) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-116)
+推论　[`p5origin`](../../chapters/Spinoza.lean#L1278) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-116)
 
 若充分观念都属第二种或第三种认识，第一种认识的观念都不充分，且引起直观认识欲求的观念都充分，则任何这样的来源都不属第一种，而属第二种或第三种。若它不属第三种，就属第二种。
 
@@ -1718,7 +1718,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-117
 
-推论　[`p5intellectual`](../../chapters/Spinoza.lean#L1284) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-117)
+推论　[`p5intellectual`](../../chapters/Spinoza.lean#L1287) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-117)
 
 在第三种认识使人喜悦并意识到自身能力的条件下，若这种认识中的自知使人有神作永恒原因的观念，而理智之爱恰是伴有这一观念的喜悦，则第三种认识既带来理智之爱，也带来神作永恒原因的观念。
 
@@ -1730,7 +1730,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-118
 
-推论　[`p5ever`](../../chapters/Spinoza.lean#L1293) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-118)
+推论　[`p5ever`](../../chapters/Spinoza.lean#L1296) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-118)
 
 设第三种认识带来理智之爱，认识活动本身永恒。若在第三种认识和理智之爱兼有时，爱必从认识产生，且凡从永恒者这样产生的也永恒，那么有第三种认识就有理智之爱，且这一爱永恒。
 
@@ -1750,7 +1750,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-119
 
-推论　[`p5selfLove`](../../chapters/Spinoza.lean#L1303) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-119)
+推论　[`p5selfLove`](../../chapters/Spinoza.lean#L1306) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-119)
 
 设神的完善性既不增加也不减少。喜悦要求完善性增加，悲伤要求完善性减少，普通的爱要求喜悦，普通的恨要求悲伤。若神具有圆满的完善性和自身作原因的观念，二者兼具又是理智之爱的充要条件，则神有理智之爱，既没有普通的爱，也没有普通的恨。
 
@@ -1762,7 +1762,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-120
 
-推论　[`p5part`](../../chapters/Spinoza.lean#L1312) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-120)
+推论　[`p5part`](../../chapters/Spinoza.lean#L1315) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-120)
 
 设第三种认识带来理智之爱和神作永恒原因的观念。若二者兼有时，人心对神的爱就等于神的自爱通过此心灵所作的表达，并且凡通过此心灵表达的爱都是原来整体的一部分，那么在第三种认识下，人心对神的爱既等于神的自爱通过此心灵所作的表达，也是神的自爱的一部分。
 
@@ -1774,7 +1774,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-121
 
-例证　[`p5wholeGap`](../../chapters/Spinoza.lean#L1322) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-121)
+例证　[`p5wholeGap`](../../chapters/Spinoza.lean#L1325) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-121)
 
 在仅有两项的例子里，可以让每一项通过心灵所作的表达都成为该项的一部分，并使第一项恰是第二项通过心灵所作的表达，既是它的一部分，又与它有别。
 
@@ -1794,7 +1794,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-122
 
-推论　[`p5exposure`](../../chapters/Spinoza.lean#L1329) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-122)
+推论　[`p5exposure`](../../chapters/Spinoza.lean#L1332) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-122)
 
 若理解越多，留存的部分越大，留存越多，受有害情感的影响越少，受这种影响越少，便越少畏惧死亡，那么任意比较两种情形，理解较多的一方便较少受有害情感影响，也较少畏惧死亡。
 
@@ -1806,7 +1806,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-123
 
-推论　[`p5priority`](../../chapters/Spinoza.lean#L1339) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-123)
+推论　[`p5priority`](../../chapters/Spinoza.lean#L1342) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-123)
 
 设行动和受动分别由充分与不充分的来源决定，出于德性等同于行动，循理性等同于出于充分观念，德性使人追求自身之利。再设每个人依理性生活都有益于我们。若我们循理性，就愿每一个这样有益于我们的人依理性生活，而愿他这样生活就会愿他获得理解。于是即使不知道心灵永恒，出于德性也会愿人人获得理解。
 
@@ -1826,7 +1826,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-124
 
-推论　[`p5blessed`](../../chapters/Spinoza.lean#L1350) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-124)
+推论　[`p5blessed`](../../chapters/Spinoza.lean#L1353) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-124)
 
 设第三种认识通向理智之爱，充分观念使心灵行动，行动即德性。若至福等同于理智之爱，这种爱要求第三种认识，而这种认识又有充分性，那么有至福当且仅当有第三种认识，且有至福就能断定这项活动出于德性。
 
@@ -1838,7 +1838,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-125
 
-推论　[`p5control`](../../chapters/Spinoza.lean#L1358) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-125)
+推论　[`p5control`](../../chapters/Spinoza.lean#L1361) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-125)
 
 设至福等同于理智之爱，理智之爱要求第三种认识，第三种认识有充分性，充分观念使心灵行动，行动即德性。若第三种认识还带来理解，而理解带来节制欲望的能力，那么有至福便有德性，也有节制欲望的能力。
 
@@ -1850,15 +1850,15 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-126
 
-推论　[`p5direction`](../../chapters/Spinoza.lean#L1368) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-126)
+推论　[`p5comparisons`](../../chapters/Spinoza.lean#L1372) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-126)
 
-若作为根据的关系可传递且不自反，喜悦是理解的根据，理解是节制能力的根据，则喜悦是这项能力的根据，能力不能反过来成为喜悦的根据。
+若心灵越享有对神的理智之爱便理解得越多，理解越多便越能支配情感、越少受有害情感左右，那么凡较多享有这种爱的情形，理解也较多，对情感的力量较大，受有害情感左右较少。
 
 ~~~text
-∀ (D : 𝒰) (grounds : D ⟶ D ⟶ Prop), (∀ x y z, grounds x y ⟶ grounds y z ⟶ grounds x z) ⟶ (∀ x, ¬ grounds x x) ⟶ ∀ (joy insight restraint : D), (grounds joy insight) ⟶ (grounds insight restraint) ⟶ grounds joy restraint ∧ ¬ grounds restraint joy
+∀ (S : 𝒰) (enjoy understand command sufferLess : S ⟶ S ⟶ Prop), (∀ x y, enjoy x y ⟶ understand x y) ⟶ (∀ x y, understand x y ⟶ command x y) ⟶ (∀ x y, understand x y ⟶ sufferLess x y) ⟶ ∀ x y, enjoy x y ⟶ understand x y ∧ command x y ∧ sufferLess x y
 ~~~
 
-**范围**　排除逆向解释用到了严格的根据关系，所论仍是能力。
+**范围**　三项比较依次见第五部命题 42 证明后半。命题 32 由第三种认识说到喜悦。命题 42 在这里用的「越享有这种爱便理解得越多」另列为前提。
 
 ## 对某一情感理解得更深时
 
@@ -1870,7 +1870,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-127
 
-推论　[`p5localPower`](../../chapters/Spinoza.lean#L1382) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-127)
+推论　[`p5localPower`](../../chapters/Spinoza.lean#L1388) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-127)
 
 若对每项情感知道得更多就更能掌握它、也更少受它支配，两种情形间至少一项理解加深，指定范围以外均无加深，则有一项指定情感同时出现掌握力增强和受动减少。
 
@@ -1882,7 +1882,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-128
 
-推论　[`p5measured`](../../chapters/Spinoza.lean#L1395) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-128)
+推论　[`p5measured`](../../chapters/Spinoza.lean#L1401) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-128)
 
 设至福等同于理智之爱，理智之爱要求第三种认识，第三种认识有充分性，充分观念使心灵行动，行动即德性。对任何一种情感，理解得越深，就越能掌握它，也越少受它支配。若在所比较的两种情形间，指定的欲望以外都没有理解上的增进，第三种认识又保证至少有一种情感得到更深的理解，那么至福就带来德性，且对指定范围内至少一种欲望，掌握力增强，受动减少。
 
@@ -1894,7 +1894,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-129
 
-反例　[`p5scopeGap`](../../chapters/Spinoza.lean#L1408) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-129)
+反例　[`p5scopeGap`](../../chapters/Spinoza.lean#L1414) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-129)
 
 取两种情形、两种情感，可以使对任一情感的理解加深都伴随对它的掌握力增强、受动减少。从前一情形到后一情形，两项理解都未减退，且至少一项加深。指定范围虽非空，其中却无一项掌握力增强。
 
@@ -1914,7 +1914,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-130
 
-推论　[`p5finitePower`](../../chapters/Spinoza.lean#L1427) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-130)
+推论　[`p5finitePower`](../../chapters/Spinoza.lean#L1433) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-130)
 
 若抑制成功要求力量严格大于情感强度，并且给定任何界限都有情感至少这么强，那么每个情形下都有未被抑制的情感，没有同一情形能抑制所有情感。
 
@@ -1926,7 +1926,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-131
 
-例证　[`p5exerciseGap`](../../chapters/Spinoza.lean#L1443) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-131)
+例证　[`p5exerciseGap`](../../chapters/Spinoza.lean#L1449) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-131)
 
 可以在自然数级别上规定一种抑制关系，抑制须有严格高于情感强度的力量。力量每升一级就保留已有的抑制，并至少新增一项。每种强度都能在某一级受到抑制，却没有一级能抑制全部。
 
@@ -1946,7 +1946,7 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 ### SPN-132
 
-反例　[`p5abstention`](../../chapters/Spinoza.lean#L1457) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-132)
+反例　[`p5abstention`](../../chapters/Spinoza.lean#L1463) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-132)
 
 在两人的例子里，凡能自制者，无论是否指望保密都克制。无望保密时两人都克制，有望保密时却有人放纵。单看无望保密时的举动，没有办法对两人都判准是否自制。
 
@@ -1956,34 +1956,34 @@ P1Base (p1Sample false) ∧ (p1Sample false).Key ∧ ∃ R : 𝔹 ⟶ 𝔹 ⟶ P
 
 **范围**　例中给两人不同的自制状况，并加入自制者在两种场合都克制的规则。材料中的变量是当事人对能否保密的预期。
 
-## 节制能力和已经作出的节制
+## 能节制情欲和已经作出的节制
 
 [第五部命题 42，正文与证明末句](<https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html#sit8576>)
 
 > quia affectus coërcuit
 
-原文在说明喜悦之后用的是能够节制，在排除一种关于喜悦的解释时用的则是已经节制。为使这一语法差别留在推理中，下面把能力和一次运用各放在根据关系的一个位置上。
+说到享有至福时，斯宾诺莎先写能够节制情欲，随后否认已经节制了情感可以解释享有至福。第 133 项追到这份能力，第 134 项另写一份关于解释次序的推论。
 
 ### SPN-133
 
-推论　[`p5priorityOfJoy`](../../chapters/Spinoza.lean#L1472) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-133)
+推论　[`p5powerOverAppetites`](../../chapters/Spinoza.lean#L1477) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-133)
 
-若根据关系可传递且不自反，喜悦是理解的根据，理解是节制能力的根据，节制能力又是此次节制举动的根据，则喜悦是节制能力的根据，而节制能力和此次节制举动都不能成为喜悦的根据。
+沿用第 126 项的三项比较。若在这里较能支配情感且较少受有害情感左右就足以节制情欲，则心灵较多享有对神的理智之爱时，既有较多理解，也有节制情欲的能力。
 
 ~~~text
-∀ (D : 𝒰) (grounds : D ⟶ D ⟶ Prop), (∀ x y z, grounds x y ⟶ grounds y z ⟶ grounds x z) ⟶ (∀ x, ¬ grounds x x) ⟶ ∀ (joy insight power act : D), (grounds joy insight) ⟶ (grounds insight power) ⟶ (grounds power act) ⟶ grounds joy power ∧ ¬ grounds power joy ∧ ¬ grounds act joy
+∀ (S : 𝒰) (enjoy understand command sufferLess : S ⟶ S ⟶ Prop) (canRestrain : S ⟶ Prop), (∀ x y, enjoy x y ⟶ understand x y) ⟶ (∀ x y, understand x y ⟶ command x y) ⟶ (∀ x y, understand x y ⟶ sufferLess x y) ⟶ (∀ x y, command x y ⟶ sufferLess x y ⟶ canRestrain x) ⟶ ∀ x y, enjoy x y ⟶ understand x y ∧ canRestrain x
 ~~~
 
-**范围**　新增的一步把具体举动接到所论的节制能力上，才足以排除据这次举动解释喜悦。
+**范围**　由程度的比较到足以节制，须用到针对所论情欲的条件。这个条件把证明中 atque adeo 接出的推断明列出来。结论只到能力。
 
 ### SPN-134
 
-反例　[`p5actGap`](../../chapters/Spinoza.lean#L1482) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-134)
+推论　[`p5exerciseAndBlessedness`](../../chapters/Spinoza.lean#L1490) · [分章原文与回译](../../../catalog/texts/Spinoza.md#spn-134)
 
-可以在自然数上取一种可传递且不自反的根据关系，使喜悦成为理解的根据，理解成为节制能力的根据，喜悦也是节制能力的根据，逆向却不成立。同时，节制的举动可以是喜悦的根据，节制能力却并非这次举动的根据。
+若享有至福说明节制情欲的能力从何而来，这份能力又说明这一次节制，且这种解释可以传递，而享有至福不能如此解释自身，那么这一次节制可以从享有至福得到说明，反向的解释则不成立。
 
 ~~~text
-∃ grounds : ℕ ⟶ ℕ ⟶ Prop, (∀ x y z, grounds x y ⟶ grounds y z ⟶ grounds x z) ∧ (∀ x, ¬ grounds x x) ∧ ∃ joy insight power act, grounds joy insight ∧ grounds insight power ∧ grounds joy power ∧ ¬ grounds power joy ∧ grounds act joy ∧ ¬ grounds power act
+∀ (D : 𝒰) (explains : D ⟶ D ⟶ Prop) (enjoyment capacity act : D), explains enjoyment capacity ⟶ explains capacity act ⟶ (∀ x y z, explains x y ⟶ explains y z ⟶ explains x z) ⟶ ¬ explains enjoyment enjoyment ⟶ explains enjoyment act ∧ ¬ explains act enjoyment
 ~~~
 
-**范围**　例中把节制举动、喜悦、理解、节制能力依次置于零至三级，取数值小者为大者的根据。这次撤去了节制能力是此次举动根据的条件，数值只表示解释的先后。
+**范围**　把这一次节制看成该能力的运用，指定解释的传递和不循环，是本项重建所加。斯宾诺莎原句在这里诉诸人节制情感的力量只在于知性。

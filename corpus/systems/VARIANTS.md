@@ -608,7 +608,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V31
 
-`SystemChapters.respectsOfKnowledge`　[斯宾诺莎正文第 83 行](Spinoza.md#L83) · [Lean 声明与证明](../systems/ChapterTests.lean#L12)
+`SystemChapters.respectsOfKnowledge`　[斯宾诺莎正文第 111 行](Spinoza.md#L111) · [Lean 声明与证明](../systems/ChapterTests.lean#L12)
 
 设情感都有肯定内容，单就真实不能消除肯定内容，若单就真实能制约就须能消除，且凭力量制约须自身是情感、与所制约者相反且更强。则对任何认识 k 和情感 f，单就真实 k 不能制约 f。若凭力量能制约 f，两种考察方面必有别，且 k 是与 f 相反而更强的情感。
 
@@ -628,7 +628,7 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V32
 
-`SystemChapters.oneCognition`　[斯宾诺莎正文第 83 行](Spinoza.md#L83) · [Lean 声明与证明](../systems/ChapterTests.lean#L35)
+`SystemChapters.oneCognition`　[斯宾诺莎正文第 111 行](Spinoza.md#L111) · [Lean 声明与证明](../systems/ChapterTests.lean#L35)
 
 以自然数标各项，可以让情感都有肯定内容，真实不能消除肯定内容，凭真实制约须能消除，凭力量制约须自身是相反且数值更大的情感。同时存在正确的 k 和情感 f，k 自身也是情感，单就真实不能制约 f，凭力量却能制约 f。
 

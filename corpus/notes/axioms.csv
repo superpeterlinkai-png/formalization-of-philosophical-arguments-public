@@ -1066,8 +1066,8 @@ checks/SongMingStudy.lean,Recheck.SongMingStudy.oneIntention,
 checks/SongMingStudy.lean,Recheck.SongMingStudy.everyMatter,
 checks/SongMingStudy.lean,Recheck.SongMingStudy.moreThanOneMatter,
 checks/Spinoza.lean,Recheck.SpinozaStudy.firstInterruption,"propext, Classical.choice, Quot.sound"
-checks/Spinoza.lean,Recheck.SpinozaStudy.adviceAtEveryPact,
-checks/Spinoza.lean,Recheck.SpinozaStudy.distinctOccasions,
+checks/Spinoza.lean,Recheck.SpinozaStudy.counselAndPact,
+checks/Spinoza.lean,Recheck.SpinozaStudy.promiseWithoutFraud,
 checks/Spinoza.lean,Recheck.SpinozaStudy.oneCouncillor,"propext, Quot.sound, Classical.choice"
 checks/Spinoza.lean,Recheck.SpinozaStudy.togetherOnList,"Quot.sound, propext"
 checks/Spinoza.lean,Recheck.SpinozaStudy.withoutLastImage,"propext, Classical.choice, Quot.sound"

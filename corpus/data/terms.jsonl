@@ -7276,7 +7276,7 @@
 {"calls": [], "kind": "theorem", "line": 64, "name": "Read.Spinoza.deeds", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"kind": "def", "line": 183, "name": "Read.Spinoza.deprived", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 241, "name": "Read.Spinoza.exclusion", "path": "systems/arguments/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 7, "name": "Read.Spinoza.externalLimit", "path": "systems/arguments/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 6, "name": "Read.Spinoza.externalLimit", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 222, "name": "Read.Spinoza.fifty", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 53, "name": "Read.Spinoza.fire", "path": "systems/arguments/Spinoza.lean", "terms": ["Read.Spinoza.Decision", "Read.Spinoza.compareTexts"]}
 {"calls": [], "kind": "theorem", "line": 215, "name": "Read.Spinoza.infinitive", "path": "systems/arguments/Spinoza.lean", "terms": []}
@@ -7286,7 +7286,7 @@
 {"calls": [], "kind": "theorem", "line": 167, "name": "Read.Spinoza.priorAffect", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 186, "name": "Read.Spinoza.privation", "path": "systems/arguments/Spinoza.lean", "terms": ["Read.Spinoza.deprived"]}
 {"calls": [], "kind": "theorem", "line": 333, "name": "Read.Spinoza.propheticSigns", "path": "systems/arguments/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 85, "name": "Read.Spinoza.quiet", "path": "systems/arguments/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 84, "name": "Read.Spinoza.quiet", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 107, "name": "Read.Spinoza.rebound", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 74, "name": "Read.Spinoza.repeal", "path": "systems/arguments/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 21, "name": "Read.Spinoza.replacement", "path": "systems/arguments/Spinoza.lean", "terms": []}
@@ -9201,22 +9201,22 @@
 {"calls": [], "kind": "theorem", "line": 193, "name": "Recheck.SongMingStudy.twice", "path": "notes/checks/SongMingStudy.lean", "terms": ["Recheck.SongMingStudy.Side", "Recheck.SongMingStudy.across"]}
 {"calls": [], "kind": "theorem", "line": 5, "name": "Recheck.SongMingStudy.twoWordings", "path": "notes/checks/SongMingStudy.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 21, "name": "Recheck.SongMingStudy.withoutBridge", "path": "notes/checks/SongMingStudy.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 183, "name": "Recheck.SpinozaStudy.activeDesire", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 36, "name": "Recheck.SpinozaStudy.adviceAtEveryPact", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 212, "name": "Recheck.SpinozaStudy.consequencesInView", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 130, "name": "Recheck.SpinozaStudy.degreesOfLove", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 51, "name": "Recheck.SpinozaStudy.distinctOccasions", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 157, "name": "Recheck.SpinozaStudy.equalSupports", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"kind": "def", "line": 66, "name": "Recheck.SpinozaStudy.familyVote", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 178, "name": "Recheck.SpinozaStudy.activeDesire", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 207, "name": "Recheck.SpinozaStudy.consequencesInView", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 35, "name": "Recheck.SpinozaStudy.counselAndPact", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 125, "name": "Recheck.SpinozaStudy.degreesOfLove", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 152, "name": "Recheck.SpinozaStudy.equalSupports", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"kind": "def", "line": 61, "name": "Recheck.SpinozaStudy.familyVote", "path": "notes/checks/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 7, "name": "Recheck.SpinozaStudy.firstInterruption", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 229, "name": "Recheck.SpinozaStudy.fixedInadequate", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 147, "name": "Recheck.SpinozaStudy.fullSupport", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 72, "name": "Recheck.SpinozaStudy.oneCouncillor", "path": "notes/checks/Spinoza.lean", "terms": ["Recheck.SpinozaStudy.familyVote"]}
-{"calls": [], "kind": "theorem", "line": 198, "name": "Recheck.SpinozaStudy.reciprocalAim", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 171, "name": "Recheck.SpinozaStudy.sadnessAsUnderstood", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 240, "name": "Recheck.SpinozaStudy.smallShare", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 92, "name": "Recheck.SpinozaStudy.togetherOnList", "path": "notes/checks/Spinoza.lean", "terms": []}
-{"calls": ["Recheck.SpinozaStudy.togetherOnList"], "kind": "theorem", "line": 110, "name": "Recheck.SpinozaStudy.withoutLastImage", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 224, "name": "Recheck.SpinozaStudy.fixedInadequate", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 142, "name": "Recheck.SpinozaStudy.fullSupport", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 67, "name": "Recheck.SpinozaStudy.oneCouncillor", "path": "notes/checks/Spinoza.lean", "terms": ["Recheck.SpinozaStudy.familyVote"]}
+{"calls": [], "kind": "theorem", "line": 49, "name": "Recheck.SpinozaStudy.promiseWithoutFraud", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 193, "name": "Recheck.SpinozaStudy.reciprocalAim", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 166, "name": "Recheck.SpinozaStudy.sadnessAsUnderstood", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 235, "name": "Recheck.SpinozaStudy.smallShare", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 87, "name": "Recheck.SpinozaStudy.togetherOnList", "path": "notes/checks/Spinoza.lean", "terms": []}
+{"calls": ["Recheck.SpinozaStudy.togetherOnList"], "kind": "theorem", "line": 105, "name": "Recheck.SpinozaStudy.withoutLastImage", "path": "notes/checks/Spinoza.lean", "terms": []}
 {"kind": "def", "line": 342, "name": "Recheck.Tractatus.agree", "path": "notes/checks/Tractatus.lean", "terms": ["PhilosophyLean.Tractatus.recode", "PhilosophyLean.Wittgenstein.Formula", "PhilosophyLean.Wittgenstein.eval"]}
 {"calls": [], "kind": "theorem", "line": 378, "name": "Recheck.Tractatus.bareParenthesis", "path": "notes/checks/Tractatus.lean", "terms": ["Recheck.Tractatus.soleLanguage", "Recheck.Tractatus.soleSpeaker"]}
 {"calls": [], "kind": "theorem", "line": 59, "name": "Recheck.Tractatus.bitCheck", "path": "notes/checks/Tractatus.lean", "terms": ["PhilosophyLean.Wittgenstein.Ground", "Recheck.Tractatus.matchAt"]}
@@ -9898,9 +9898,9 @@
 {"kind": "structure", "line": 458, "name": "Roundtrip.Spinoza.P1Order", "path": "chapters/Spinoza.lean", "terms": []}
 {"kind": "def", "line": 485, "name": "Roundtrip.Spinoza.P1Order.depth", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Order"]}
 {"kind": "def", "line": 765, "name": "Roundtrip.Spinoza.P2Path", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Order.depth"]}
-{"kind": "def", "line": 1024, "name": "Roundtrip.Spinoza.P4Chain", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Order.depth"]}
-{"kind": "structure", "line": 1081, "name": "Roundtrip.Spinoza.P4Motive", "path": "chapters/Spinoza.lean", "terms": []}
-{"kind": "structure", "line": 1244, "name": "Roundtrip.Spinoza.P5Path", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang"]}
+{"kind": "def", "line": 1027, "name": "Roundtrip.Spinoza.P4Chain", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Order.depth"]}
+{"kind": "structure", "line": 1084, "name": "Roundtrip.Spinoza.P4Motive", "path": "chapters/Spinoza.lean", "terms": []}
+{"kind": "structure", "line": 1247, "name": "Roundtrip.Spinoza.P5Path", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang"]}
 {"calls": ["Roundtrip.Spinoza.p1God", "Roundtrip.Spinoza.p1Shared"], "kind": "theorem", "line": 203, "name": "Roundtrip.Spinoza.p1Actual", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key", "Roundtrip.Spinoza.P1Lang.Sub"]}
 {"calls": [], "kind": "theorem", "line": 62, "name": "Roundtrip.Spinoza.p1Apart", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Sub"]}
 {"calls": [], "kind": "theorem", "line": 165, "name": "Roundtrip.Spinoza.p1Attribute", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Sub"]}
@@ -9960,6 +9960,7 @@
 {"calls": ["Roundtrip.Spinoza.p2Object"], "kind": "theorem", "line": 702, "name": "Roundtrip.Spinoza.p2Body", "path": "chapters/Spinoza.lean", "terms": []}
 {"calls": ["Roundtrip.Spinoza.p2True"], "kind": "theorem", "line": 789, "name": "Roundtrip.Spinoza.p2Certainty", "path": "chapters/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 769, "name": "Roundtrip.Spinoza.p2Common", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P2Path"]}
+{"calls": [], "kind": "theorem", "line": 798, "name": "Roundtrip.Spinoza.p2EssenceOfIdea", "path": "chapters/Spinoza.lean", "terms": []}
 {"calls": ["Roundtrip.Spinoza.p2True"], "kind": "theorem", "line": 783, "name": "Roundtrip.Spinoza.p2Higher", "path": "chapters/Spinoza.lean", "terms": []}
 {"calls": ["Roundtrip.Spinoza.p1Being"], "kind": "theorem", "line": 682, "name": "Roundtrip.Spinoza.p2Human", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Sub"]}
 {"calls": ["Roundtrip.Spinoza.p1Dependence", "Roundtrip.Spinoza.p2Human"], "kind": "theorem", "line": 686, "name": "Roundtrip.Spinoza.p2HumanMode", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key", "Roundtrip.Spinoza.P1Lang.Mode"]}
@@ -9970,73 +9971,72 @@
 {"calls": [], "kind": "theorem", "line": 667, "name": "Roundtrip.Spinoza.p2Order", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang"]}
 {"calls": [], "kind": "theorem", "line": 673, "name": "Roundtrip.Spinoza.p2OrderGap", "path": "chapters/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 736, "name": "Roundtrip.Spinoza.p2Reflexive", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p2EssenceOfIdea"], "kind": "theorem", "line": 808, "name": "Roundtrip.Spinoza.p2ThisAffirmation", "path": "chapters/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 746, "name": "Roundtrip.Spinoza.p2True", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 797, "name": "Roundtrip.Spinoza.p2Volition", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 805, "name": "Roundtrip.Spinoza.p2VolitionGap", "path": "chapters/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 659, "name": "Roundtrip.Spinoza.p2Within", "path": "chapters/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 750, "name": "Roundtrip.Spinoza.p2sun", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p3Association"], "kind": "theorem", "line": 972, "name": "Roundtrip.Spinoza.p3Accident", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p2Certainty"], "kind": "theorem", "line": 1000, "name": "Roundtrip.Spinoza.p3ActiveJoy", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1008, "name": "Roundtrip.Spinoza.p3ActiveKinds", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p2Memory"], "kind": "theorem", "line": 965, "name": "Roundtrip.Spinoza.p3Association", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p2Reflexive", "Roundtrip.Spinoza.p3Essence"], "kind": "theorem", "line": 924, "name": "Roundtrip.Spinoza.p3Awareness", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p2Common", "Roundtrip.Spinoza.p3Effects"], "kind": "theorem", "line": 845, "name": "Roundtrip.Spinoza.p3CommonAction", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P2Path"]}
-{"calls": ["Roundtrip.Spinoza.p3Contrary"], "kind": "theorem", "line": 872, "name": "Roundtrip.Spinoza.p3Conatus", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 879, "name": "Roundtrip.Spinoza.p3ConatusGap", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p3External"], "kind": "theorem", "line": 865, "name": "Roundtrip.Spinoza.p3Contrary", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p2Within"], "kind": "theorem", "line": 827, "name": "Roundtrip.Spinoza.p3Distinct", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 817, "name": "Roundtrip.Spinoza.p3Effects", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p3Conatus"], "kind": "theorem", "line": 889, "name": "Roundtrip.Spinoza.p3Essence", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 860, "name": "Roundtrip.Spinoza.p3External", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p3External", "Roundtrip.Spinoza.p3Indefinite"], "kind": "theorem", "line": 911, "name": "Roundtrip.Spinoza.p3FiniteLife", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p2Joint"], "kind": "theorem", "line": 985, "name": "Roundtrip.Spinoza.p3Imitation", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p3External"], "kind": "theorem", "line": 902, "name": "Roundtrip.Spinoza.p3Indefinite", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 943, "name": "Roundtrip.Spinoza.p3Transition", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 837, "name": "Roundtrip.Spinoza.p3source", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1121, "name": "Roundtrip.Spinoza.p4agreement", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1038, "name": "Roundtrip.Spinoza.p4check", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p4others", "Roundtrip.Spinoza.p4reason"], "kind": "theorem", "line": 1145, "name": "Roundtrip.Spinoza.p4citizen", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
-{"calls": [], "kind": "theorem", "line": 1161, "name": "Roundtrip.Spinoza.p4civilPower", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1070, "name": "Roundtrip.Spinoza.p4forceGap", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p1Clauses"], "kind": "theorem", "line": 1107, "name": "Roundtrip.Spinoza.p4highest", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key"]}
-{"calls": ["Roundtrip.Spinoza.p4reason"], "kind": "theorem", "line": 1129, "name": "Roundtrip.Spinoza.p4others", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
-{"calls": [], "kind": "theorem", "line": 1028, "name": "Roundtrip.Spinoza.p4outside", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Chain"]}
-{"calls": [], "kind": "theorem", "line": 1061, "name": "Roundtrip.Spinoza.p4overcome", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p4virtue"], "kind": "theorem", "line": 1099, "name": "Roundtrip.Spinoza.p4reason", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
-{"calls": [], "kind": "theorem", "line": 1139, "name": "Roundtrip.Spinoza.p4shareGap", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p4highest"], "kind": "theorem", "line": 1113, "name": "Roundtrip.Spinoza.p4shared", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key"]}
-{"calls": ["Roundtrip.Spinoza.p4check"], "kind": "theorem", "line": 1049, "name": "Roundtrip.Spinoza.p4truth", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p3source"], "kind": "theorem", "line": 1093, "name": "Roundtrip.Spinoza.p4virtue", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
-{"calls": [], "kind": "theorem", "line": 1457, "name": "Roundtrip.Spinoza.p5abstention", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p5direction"], "kind": "theorem", "line": 1482, "name": "Roundtrip.Spinoza.p5actGap", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p5clear"], "kind": "theorem", "line": 1179, "name": "Roundtrip.Spinoza.p5aspects", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
-{"calls": ["Roundtrip.Spinoza.p4virtue", "Roundtrip.Spinoza.p5intellectual"], "kind": "theorem", "line": 1350, "name": "Roundtrip.Spinoza.p5blessed", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P4Motive", "Roundtrip.Spinoza.P5Path"]}
-{"calls": ["Roundtrip.Spinoza.p3source"], "kind": "theorem", "line": 1169, "name": "Roundtrip.Spinoza.p5clear", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
-{"calls": ["Roundtrip.Spinoza.p5blessed"], "kind": "theorem", "line": 1358, "name": "Roundtrip.Spinoza.p5control", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P4Motive", "Roundtrip.Spinoza.P5Path"]}
-{"calls": [], "kind": "theorem", "line": 1368, "name": "Roundtrip.Spinoza.p5direction", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p5memory", "Roundtrip.Spinoza.p5remains"], "kind": "theorem", "line": 1232, "name": "Roundtrip.Spinoza.p5duration", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p5intellectual"], "kind": "theorem", "line": 1293, "name": "Roundtrip.Spinoza.p5ever", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
-{"calls": ["Roundtrip.Spinoza.p5finitePower"], "kind": "theorem", "line": 1443, "name": "Roundtrip.Spinoza.p5exerciseGap", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1329, "name": "Roundtrip.Spinoza.p5exposure", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1427, "name": "Roundtrip.Spinoza.p5finitePower", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p5joy"], "kind": "theorem", "line": 1284, "name": "Roundtrip.Spinoza.p5intellectual", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
-{"calls": ["Roundtrip.Spinoza.p5third"], "kind": "theorem", "line": 1266, "name": "Roundtrip.Spinoza.p5joy", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
-{"calls": [], "kind": "theorem", "line": 1382, "name": "Roundtrip.Spinoza.p5localPower", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p5control", "Roundtrip.Spinoza.p5localPower"], "kind": "theorem", "line": 1395, "name": "Roundtrip.Spinoza.p5measured", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P4Motive", "Roundtrip.Spinoza.P5Path"]}
-{"calls": [], "kind": "theorem", "line": 1219, "name": "Roundtrip.Spinoza.p5memory", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1275, "name": "Roundtrip.Spinoza.p5origin", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p5intellectual"], "kind": "theorem", "line": 1312, "name": "Roundtrip.Spinoza.p5part", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
-{"calls": [], "kind": "theorem", "line": 1188, "name": "Roundtrip.Spinoza.p5partial", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p4others"], "kind": "theorem", "line": 1339, "name": "Roundtrip.Spinoza.p5priority", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
-{"calls": ["Roundtrip.Spinoza.p5direction"], "kind": "theorem", "line": 1472, "name": "Roundtrip.Spinoza.p5priorityOfJoy", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1224, "name": "Roundtrip.Spinoza.p5remains", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1408, "name": "Roundtrip.Spinoza.p5scopeGap", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p5towards"], "kind": "theorem", "line": 1201, "name": "Roundtrip.Spinoza.p5self", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key"]}
-{"calls": ["Roundtrip.Spinoza.p5transition"], "kind": "theorem", "line": 1303, "name": "Roundtrip.Spinoza.p5selfLove", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": ["Roundtrip.Spinoza.p4highest"], "kind": "theorem", "line": 1262, "name": "Roundtrip.Spinoza.p5third", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
-{"calls": ["Roundtrip.Spinoza.p1Clauses"], "kind": "theorem", "line": 1194, "name": "Roundtrip.Spinoza.p5towards", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key"]}
-{"calls": [], "kind": "theorem", "line": 1212, "name": "Roundtrip.Spinoza.p5transition", "path": "chapters/Spinoza.lean", "terms": []}
-{"calls": [], "kind": "theorem", "line": 1322, "name": "Roundtrip.Spinoza.p5wholeGap", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p3Association"], "kind": "theorem", "line": 975, "name": "Roundtrip.Spinoza.p3Accident", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p2Certainty"], "kind": "theorem", "line": 1003, "name": "Roundtrip.Spinoza.p3ActiveJoy", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 1011, "name": "Roundtrip.Spinoza.p3ActiveKinds", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p2Memory"], "kind": "theorem", "line": 968, "name": "Roundtrip.Spinoza.p3Association", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p2Reflexive", "Roundtrip.Spinoza.p3Essence"], "kind": "theorem", "line": 927, "name": "Roundtrip.Spinoza.p3Awareness", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p2Common", "Roundtrip.Spinoza.p3Effects"], "kind": "theorem", "line": 848, "name": "Roundtrip.Spinoza.p3CommonAction", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P2Path"]}
+{"calls": ["Roundtrip.Spinoza.p3Contrary"], "kind": "theorem", "line": 875, "name": "Roundtrip.Spinoza.p3Conatus", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 882, "name": "Roundtrip.Spinoza.p3ConatusGap", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p3External"], "kind": "theorem", "line": 868, "name": "Roundtrip.Spinoza.p3Contrary", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p2Within"], "kind": "theorem", "line": 830, "name": "Roundtrip.Spinoza.p3Distinct", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 820, "name": "Roundtrip.Spinoza.p3Effects", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p3Conatus"], "kind": "theorem", "line": 892, "name": "Roundtrip.Spinoza.p3Essence", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 863, "name": "Roundtrip.Spinoza.p3External", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p3External", "Roundtrip.Spinoza.p3Indefinite"], "kind": "theorem", "line": 914, "name": "Roundtrip.Spinoza.p3FiniteLife", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p2Joint"], "kind": "theorem", "line": 988, "name": "Roundtrip.Spinoza.p3Imitation", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p3External"], "kind": "theorem", "line": 905, "name": "Roundtrip.Spinoza.p3Indefinite", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 946, "name": "Roundtrip.Spinoza.p3Transition", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 840, "name": "Roundtrip.Spinoza.p3source", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 1124, "name": "Roundtrip.Spinoza.p4agreement", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 1041, "name": "Roundtrip.Spinoza.p4check", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p4others", "Roundtrip.Spinoza.p4reason"], "kind": "theorem", "line": 1148, "name": "Roundtrip.Spinoza.p4citizen", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
+{"calls": [], "kind": "theorem", "line": 1164, "name": "Roundtrip.Spinoza.p4civilPower", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 1073, "name": "Roundtrip.Spinoza.p4forceGap", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p1Clauses"], "kind": "theorem", "line": 1110, "name": "Roundtrip.Spinoza.p4highest", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key"]}
+{"calls": ["Roundtrip.Spinoza.p4reason"], "kind": "theorem", "line": 1132, "name": "Roundtrip.Spinoza.p4others", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
+{"calls": [], "kind": "theorem", "line": 1031, "name": "Roundtrip.Spinoza.p4outside", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Chain"]}
+{"calls": [], "kind": "theorem", "line": 1064, "name": "Roundtrip.Spinoza.p4overcome", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p4virtue"], "kind": "theorem", "line": 1102, "name": "Roundtrip.Spinoza.p4reason", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
+{"calls": [], "kind": "theorem", "line": 1142, "name": "Roundtrip.Spinoza.p4shareGap", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p4highest"], "kind": "theorem", "line": 1116, "name": "Roundtrip.Spinoza.p4shared", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key"]}
+{"calls": ["Roundtrip.Spinoza.p4check"], "kind": "theorem", "line": 1052, "name": "Roundtrip.Spinoza.p4truth", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p3source"], "kind": "theorem", "line": 1096, "name": "Roundtrip.Spinoza.p4virtue", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
+{"calls": [], "kind": "theorem", "line": 1463, "name": "Roundtrip.Spinoza.p5abstention", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p5clear"], "kind": "theorem", "line": 1182, "name": "Roundtrip.Spinoza.p5aspects", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
+{"calls": ["Roundtrip.Spinoza.p4virtue", "Roundtrip.Spinoza.p5intellectual"], "kind": "theorem", "line": 1353, "name": "Roundtrip.Spinoza.p5blessed", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P4Motive", "Roundtrip.Spinoza.P5Path"]}
+{"calls": ["Roundtrip.Spinoza.p3source"], "kind": "theorem", "line": 1172, "name": "Roundtrip.Spinoza.p5clear", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
+{"calls": [], "kind": "theorem", "line": 1372, "name": "Roundtrip.Spinoza.p5comparisons", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p5blessed"], "kind": "theorem", "line": 1361, "name": "Roundtrip.Spinoza.p5control", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P4Motive", "Roundtrip.Spinoza.P5Path"]}
+{"calls": ["Roundtrip.Spinoza.p5memory", "Roundtrip.Spinoza.p5remains"], "kind": "theorem", "line": 1235, "name": "Roundtrip.Spinoza.p5duration", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p5intellectual"], "kind": "theorem", "line": 1296, "name": "Roundtrip.Spinoza.p5ever", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
+{"calls": [], "kind": "theorem", "line": 1490, "name": "Roundtrip.Spinoza.p5exerciseAndBlessedness", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p5finitePower"], "kind": "theorem", "line": 1449, "name": "Roundtrip.Spinoza.p5exerciseGap", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 1332, "name": "Roundtrip.Spinoza.p5exposure", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 1433, "name": "Roundtrip.Spinoza.p5finitePower", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p5joy"], "kind": "theorem", "line": 1287, "name": "Roundtrip.Spinoza.p5intellectual", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
+{"calls": ["Roundtrip.Spinoza.p5third"], "kind": "theorem", "line": 1269, "name": "Roundtrip.Spinoza.p5joy", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
+{"calls": [], "kind": "theorem", "line": 1388, "name": "Roundtrip.Spinoza.p5localPower", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p5control", "Roundtrip.Spinoza.p5localPower"], "kind": "theorem", "line": 1401, "name": "Roundtrip.Spinoza.p5measured", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P4Motive", "Roundtrip.Spinoza.P5Path"]}
+{"calls": [], "kind": "theorem", "line": 1222, "name": "Roundtrip.Spinoza.p5memory", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 1278, "name": "Roundtrip.Spinoza.p5origin", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p5intellectual"], "kind": "theorem", "line": 1315, "name": "Roundtrip.Spinoza.p5part", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
+{"calls": [], "kind": "theorem", "line": 1191, "name": "Roundtrip.Spinoza.p5partial", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p5comparisons"], "kind": "theorem", "line": 1477, "name": "Roundtrip.Spinoza.p5powerOverAppetites", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p4others"], "kind": "theorem", "line": 1342, "name": "Roundtrip.Spinoza.p5priority", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P4Motive"]}
+{"calls": [], "kind": "theorem", "line": 1227, "name": "Roundtrip.Spinoza.p5remains", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 1414, "name": "Roundtrip.Spinoza.p5scopeGap", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p5towards"], "kind": "theorem", "line": 1204, "name": "Roundtrip.Spinoza.p5self", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key"]}
+{"calls": ["Roundtrip.Spinoza.p5transition"], "kind": "theorem", "line": 1306, "name": "Roundtrip.Spinoza.p5selfLove", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": ["Roundtrip.Spinoza.p4highest"], "kind": "theorem", "line": 1265, "name": "Roundtrip.Spinoza.p5third", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P5Path"]}
+{"calls": ["Roundtrip.Spinoza.p1Clauses"], "kind": "theorem", "line": 1197, "name": "Roundtrip.Spinoza.p5towards", "path": "chapters/Spinoza.lean", "terms": ["Roundtrip.Spinoza.P1Base", "Roundtrip.Spinoza.P1Lang", "Roundtrip.Spinoza.P1Lang.Key"]}
+{"calls": [], "kind": "theorem", "line": 1215, "name": "Roundtrip.Spinoza.p5transition", "path": "chapters/Spinoza.lean", "terms": []}
+{"calls": [], "kind": "theorem", "line": 1325, "name": "Roundtrip.Spinoza.p5wholeGap", "path": "chapters/Spinoza.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 330, "name": "Scope.Aristotle.altered_jettison", "path": "systems/arguments/Aristotle.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 324, "name": "Scope.Aristotle.altered_seaBattle", "path": "systems/arguments/Aristotle.lean", "terms": []}
 {"calls": [], "kind": "theorem", "line": 650, "name": "Scope.Brandom.altered_superposition", "path": "systems/arguments/Brandom.lean", "terms": ["Read.Brandom.Plus"]}

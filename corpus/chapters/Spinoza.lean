@@ -794,23 +794,26 @@ theorem p2Certainty {I : Type} (A G T : I → Prop) (again : I → I)
   exact ⟨p2True _ _ _ (mind i) (divine i) a, b,
     p2True _ _ _ (mind _) (divine _) b⟩
 
-theorem p2Volition {X : Type} (idea assent : X → Prop) (needs : X → X → Prop)
-    (paired : ∀ x, assent x → ∃ y, idea y ∧ needs x y ∧ needs y x)
-    (identify : ∀ x y, needs x y → needs y x → x = y) :
-    ∀ x, assent x → idea x := by
-  intro x a
-  obtain ⟨y, i, xy, yx⟩ := paired x a
-  exact (identify x y xy yx).symm ▸ i
+-- IIp49, with the second formulation of IId2.
+theorem p2EssenceOfIdea {X : Type} (being thought essential : X → X → Prop)
+    (a i : X)
+    (criterion : ∀ x y, being x y → thought x y → being y x → thought y x → essential x y)
+    (ab : being a i) (atIdea : thought a i)
+    (ib : being i a) (it : thought i a) :
+    essential a i :=
+  criterion a i ab atIdea ib it
 
-theorem p2VolitionGap :
-    ∃ idea assent : Bool → Prop, ∃ needs : Bool → Bool → Prop,
-      (∀ x, assent x → ∃ y, idea y ∧ needs x y ∧ needs y x) ∧
-      ∃ x, assent x ∧ ¬ idea x := by
-  refine ⟨fun x => x = false, fun x => x = true, fun x y => x ≠ y, ?_,
-    true, rfl, fun h => Bool.false_ne_true h.symm⟩
-  intro x hx
-  exact ⟨false, rfl, fun eq => Bool.false_ne_true (eq.symm.trans hx),
-    fun eq => Bool.false_ne_true (eq.trans hx)⟩
+-- IIp49. The last premise is restricted to this affirmation
+-- and its idea. It expresses the reading of nec aliud praeter ipsam.
+theorem p2ThisAffirmation {X : Type} (being thought essential : X → X → Prop)
+    (a i : X)
+    (criterion : ∀ x y, being x y → thought x y → being y x → thought y x → essential x y)
+    (ab : being a i) (atIdea : thought a i)
+    (ib : being i a) (it : thought i a)
+    (nothingFurther : essential a i → a = i) :
+    essential a i ∧ a = i := by
+  have belongs := p2EssenceOfIdea being thought essential a i criterion ab atIdea ib it
+  exact ⟨belongs, nothingFurther belongs⟩
 
 /- Part III. Each active or passive determination is evaluated
    in one respect. The distinction does not partition persons. -/
@@ -1364,14 +1367,17 @@ theorem p5control {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive
   obtain ⟨iffThird, virtue⟩ := p5blessed p a blessed identity throughThird active
   exact fun b => ⟨virtue b, capacity (insight (iffThird.mp b))⟩
 
--- Vp42. To exclude the reverse explanation, this test assumes strict grounds.
-theorem p5direction {D : Type} (grounds : D → D → Prop)
-    (compose : ∀ x y z, grounds x y → grounds y z → grounds x z)
-    (strict : ∀ x, ¬ grounds x x) (joy insight restraint : D)
-    (understanding : grounds joy insight) (power : grounds insight restraint) :
-    grounds joy restraint ∧ ¬ grounds restraint joy := by
-  have g := compose joy insight restraint understanding power
-  exact ⟨g, fun rev => strict joy (compose joy restraint joy g rev)⟩
+-- Vp42, second step. Each relation compares the first case with
+-- the second. More enjoyment concerns this intellectual love of God.
+theorem p5comparisons {S : Type}
+    (enjoy understand command sufferLess : S → S → Prop)
+    (insight : ∀ x y, enjoy x y → understand x y)
+    (power : ∀ x y, understand x y → command x y)
+    (less : ∀ x y, understand x y → sufferLess x y) :
+    ∀ x y, enjoy x y → understand x y ∧ command x y ∧ sufferLess x y := by
+  intro x y h
+  have better := insight x y h
+  exact ⟨better, power x y better, less x y better⟩
 
 end Roundtrip.Spinoza
 
@@ -1467,27 +1473,28 @@ theorem p5abstention :
   · rintro ⟨judge, hj⟩
     exact Bool.false_ne_true ((hj false).mp ((hj true).mpr rfl))
 
--- The positive clause concerns a power. The rejected explanation names
--- an exercise of restraint. Identifying the power exercised is a further step.
-theorem p5priorityOfJoy {D : Type} (grounds : D → D → Prop)
-    (compose : ∀ x y z, grounds x y → grounds y z → grounds x z)
-    (strict : ∀ x, ¬ grounds x x) (joy insight power act : D)
-    (understanding : grounds joy insight) (source : grounds insight power)
-    (exercise : grounds power act) :
-    grounds joy power ∧ ¬ grounds power joy ∧ ¬ grounds act joy := by
-  obtain ⟨forward, reverse⟩ := p5direction grounds compose strict joy insight power
-    understanding source
-  exact ⟨forward, reverse, fun h => reverse (compose power act joy exercise h)⟩
+-- Vp42. The final application to appetites has its own premise.
+theorem p5powerOverAppetites {S : Type}
+    (enjoy understand command sufferLess : S → S → Prop) (canRestrain : S → Prop)
+    (insight : ∀ x y, enjoy x y → understand x y)
+    (power : ∀ x y, understand x y → command x y)
+    (less : ∀ x y, understand x y → sufferLess x y)
+    (application : ∀ x y, command x y → sufferLess x y → canRestrain x) :
+    ∀ x y, enjoy x y → understand x y ∧ canRestrain x := by
+  intro x y h
+  obtain ⟨u, p, l⟩ := p5comparisons enjoy understand command sufferLess insight power less x y h
+  exact ⟨u, application x y p l⟩
 
-theorem p5actGap :
-    ∃ grounds : Nat → Nat → Prop,
-      (∀ x y z, grounds x y → grounds y z → grounds x z) ∧
-      (∀ x, ¬ grounds x x) ∧
-      ∃ joy insight power act, grounds joy insight ∧ grounds insight power ∧
-        grounds joy power ∧ ¬ grounds power joy ∧ grounds act joy ∧ ¬ grounds power act := by
-  obtain ⟨forward, reverse⟩ := p5direction (fun x y : Nat => x < y)
-    (fun _ _ _ => Nat.lt_trans) Nat.lt_irrefl 1 2 3 (by decide) (by decide)
-  exact ⟨fun x y => x < y, fun _ _ _ => Nat.lt_trans, Nat.lt_irrefl, 1, 2, 3, 0,
-    by decide, by decide, forward, reverse, by decide, by decide⟩
+-- Vp42. A conditional account of the final rejection of a reward.
+-- source, exercise and noCycle are separate interpretive commitments.
+theorem p5exerciseAndBlessedness {D : Type} (explains : D → D → Prop)
+    (enjoyment capacity act : D)
+    (source : explains enjoyment capacity)
+    (exercise : explains capacity act)
+    (through : ∀ x y z, explains x y → explains y z → explains x z)
+    (noCycle : ¬ explains enjoyment enjoyment) :
+    explains enjoyment act ∧ ¬ explains act enjoyment := by
+  have forward := through _ _ _ source exercise
+  exact ⟨forward, fun back => noCycle (through _ _ _ forward back)⟩
 
 end Roundtrip.Spinoza

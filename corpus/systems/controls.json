@@ -253,10 +253,10 @@
   },
   {
     "theorem": "Read.Spinoza.externalLimit",
-    "old": "∀ n, ∃ x, L x n",
-    "new": "∃ x, ∀ n, L x n",
-    "note": "把每个时刻都有一物在，改成有一物在所有时刻都在。",
-    "counter": "每一物都有一个时刻，从那时起它就不在。若选同一物贯穿全部时刻，取它不再存在的起始时刻便得到矛盾。",
+    "old": "(∀ t, t < n → ¬ D t) → ",
+    "new": "",
+    "note": "去掉在所考察的时段内没有外因毁灭此物这一项。",
+    "counter": "起初此物在，从起初到第一步之间有外因将它毁灭，此后一直不在。它仍满足每步的条件，删改后的结论到第一步就已不成立。",
     "test": "Scope.Spinoza.altered_externalLimit",
     "line": 365
   },

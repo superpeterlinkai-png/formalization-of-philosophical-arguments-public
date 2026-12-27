@@ -3179,87 +3179,97 @@ theorem p2Certainty {I : Type} (A G T : I → Prop) (again : I → I)
 
 ## SPN-071
 
-**Particular affirmations and ideas**
+**The affirmation belonging to the essence of the idea**
 
-Benedictus de Spinoza · Ethica · [IIp49, demonstration with IId2](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=This%20affirmation%20involves%20the%20conception%20or%20idea%20of%20a%20triangle%2C%20that%20is%2C%20without%20the%20idea%20of%20a%20triangle%20it%20cannot%20be%20conceived.>)
+Benedictus de Spinoza · Ethica · [IIp49, demonstration with IId2 and IIa3](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=This%20affirmation%20involves%20the%20conception%20or%20idea%20of%20a%20triangle%2C%20that%20is%2C%20without%20the%20idea%20of%20a%20triangle%20it%20cannot%20be%20conceived.>)
 
 [逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-071) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp49](../ETHICA.md#iip49)
 
-Affirming the angle sum involves the idea of a triangle, which itself involves that affirmation. The identification of what depends reciprocally uses a further reading of the definition of essence.
+Spinoza first argues that this affirmation cannot be conceived without the idea of a triangle, then that it cannot exist without it. He gives both claims also in the converse direction and invokes IId2.
 
 > This affirmation involves the conception or idea of a triangle, that is, without the idea of a triangle it cannot be conceived.
 
-*Conditional inference*
+*Conditional reading of the definition*
 
-assent singular affirmation · needs cannot be or be conceived without · identify mutual dependence as identity
+a this affirmation · i the idea of a triangle · being x y means that x cannot exist without y · thought x y means that x cannot be conceived without y · essential x y means that x belongs to the essence of y
+
+Used by [SPN-072](#spn-072)
 
 **Formal logic**
 
 ```text
-∀ (X : 𝒰) (idea assent : X ⟶ Prop) (needs : X ⟶ X ⟶ Prop), (∀ x, assent x ⟶ ∃ y,
-idea y ∧ needs x y ∧ needs y x) ⟶ (∀ x y, needs x y ⟶ needs y x ⟶ x = y) ⟶ ∀ x,
-assent x ⟶ idea x
+∀ (X : 𝒰) (being thought essential : X ⟶ X ⟶ Prop) (a i : X), (∀ x y, being x y ⟶
+thought x y ⟶ being y x ⟶ thought y x ⟶ essential x y) ⟶ being a i ⟶ thought a i ⟶
+being i a ⟶ thought i a ⟶ essential a i
 ```
 
 **Back-translation**
 
-Suppose that for each assent there is an idea such that the two require each other. If mutually dependent items are identical, every assent is an idea.
+If reciprocal dependence in being and in conception is sufficient for belonging to the essence, and this affirmation and this idea meet all four conditions, the affirmation belongs to the essence of the idea.
 
 **Scope of the reconstruction**
 
-The identity principle applies to any pair of items here. The conclusion classifies assents and leaves the converse open.
+This uses the second formulation of IId2 in one direction. Identity is a further step in IIp49.
 
-[Lean 4 · p2Volition](../../corpus/chapters/Spinoza.lean#L797)
+[Lean 4 · p2EssenceOfIdea](../../corpus/chapters/Spinoza.lean#L798)
 
 ```lean
-theorem p2Volition {X : Type} (idea assent : X → Prop) (needs : X → X → Prop)
-    (paired : ∀ x, assent x → ∃ y, idea y ∧ needs x y ∧ needs y x)
-    (identify : ∀ x y, needs x y → needs y x → x = y) :
-    ∀ x, assent x → idea x
+theorem p2EssenceOfIdea {X : Type} (being thought essential : X → X → Prop)
+    (a i : X)
+    (criterion : ∀ x y, being x y → thought x y → being y x → thought y x → essential x y)
+    (ab : being a i) (atIdea : thought a i)
+    (ib : being i a) (it : thought i a) :
+    essential a i
 ```
 
 ## SPN-072
 
-**Mutual dependence without identity**
+**This particular affirmation and its idea**
 
-Benedictus de Spinoza · Ethica · [IIp49, test of the identity step](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=Again%2C%20this%20idea%20of%20a%20triangle%20must%20involve%20this%20same%20affirmation%2C%20namely%2C%20that%20its%20three%20interior%20angles%20are%20equal%20to%20two%20right%20angles.>)
+Benedictus de Spinoza · Ethica · [IIp49, end of the demonstration and corollary](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap02:~:text=Again%2C%20this%20idea%20of%20a%20triangle%20must%20involve%20this%20same%20affirmation%2C%20namely%2C%20that%20its%20three%20interior%20angles%20are%20equal%20to%20two%20right%20angles.>)
 
 [逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-072) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · IIp49](../ETHICA.md#iip49)
 
-A pair of distinct elements can depend on each other. The example tests how much the appeal to reciprocal dependence contributes to identifying affirmation and idea.
+The demonstration continues from belonging to the essence to the claim that this affirmation is nothing apart from the idea. The corollary explicitly uses the identity of a particular volition and idea.
 
 > Again, this idea of a triangle must involve this same affirmation, namely, that its three interior angles are equal to two right angles.
 
-*Countermodel*
+*Conditional reading of the identity step*
 
-idea and assent distinct singleton classes · needs reciprocal dependence between them
+a the affirmation about the angles · i the idea of the triangle · being and thought dependence in existence and conception · essential belonging to the essence
+
+Uses [SPN-071](#spn-071)
 
 **Formal logic**
 
 ```text
-∃ idea assent : 𝔹 ⟶ Prop, ∃ needs : 𝔹 ⟶ 𝔹 ⟶ Prop, (∀ x, assent x ⟶ ∃ y, idea y ∧
-needs x y ∧ needs y x) ∧ ∃ x, assent x ∧ ¬ idea x
+∀ (X : 𝒰) (being thought essential : X ⟶ X ⟶ Prop) (a i : X), (∀ x y, being x y ⟶
+thought x y ⟶ being y x ⟶ thought y x ⟶ essential x y) ⟶ being a i ⟶ thought a i ⟶
+being i a ⟶ thought i a ⟶ (essential a i ⟶ a = i) ⟶ essential a i ∧ a = i
 ```
 
 **Back-translation**
 
-In a two-item domain each assent can require some idea and be required by it while one assent fails to be an idea.
+Under the four dependence conditions and the stated criterion of essence, add that if this affirmation belongs to the essence of this idea, the two are identical. Then the affirmation belongs to that essence and is identical with that idea.
 
 **Scope of the reconstruction**
 
-The example drops the premise identifying mutually dependent items. It tests that premise in isolation.
+The last premise interprets the words nec aliud praeter ipsam est for this case. Spinoza goes on to justify generalization by saying he chose the volition arbitrarily.
 
-[Lean 4 · p2VolitionGap](../../corpus/chapters/Spinoza.lean#L805)
+[Lean 4 · p2ThisAffirmation](../../corpus/chapters/Spinoza.lean#L808)
 
 ```lean
-theorem p2VolitionGap :
-    ∃ idea assent : Bool → Prop, ∃ needs : Bool → Bool → Prop,
-      (∀ x, assent x → ∃ y, idea y ∧ needs x y ∧ needs y x) ∧
-      ∃ x, assent x ∧ ¬ idea x
+theorem p2ThisAffirmation {X : Type} (being thought essential : X → X → Prop)
+    (a i : X)
+    (criterion : ∀ x y, being x y → thought x y → being y x → thought y x → essential x y)
+    (ab : being a i) (atIdea : thought a i)
+    (ib : being i a) (it : thought i a)
+    (nothingFurther : essential a i → a = i) :
+    essential a i ∧ a = i
 ```
 
 ## SPN-073
@@ -3298,7 +3308,7 @@ Suppose each idea has an effect and every effect of an adequate idea is wholly e
 
 The causal classifications are already given for all effects. The inference selects a witness without requiring the two classifications to be exclusive.
 
-[Lean 4 · p3Effects](../../corpus/chapters/Spinoza.lean#L817)
+[Lean 4 · p3Effects](../../corpus/chapters/Spinoza.lean#L820)
 
 ```lean
 theorem p3Effects {I J : Type} (A : I → Prop) (follows : I → J → Prop)
@@ -3346,7 +3356,7 @@ Suppose an effect depends conceptually on each cause and such dependence require
 
 The quantifiers include bodily motion and rest as instances of determination. The attribute assigned to each mode is held fixed throughout the comparison.
 
-[Lean 4 · p3Distinct](../../corpus/chapters/Spinoza.lean#L827)
+[Lean 4 · p3Distinct](../../corpus/chapters/Spinoza.lean#L830)
 
 ```lean
 theorem p3Distinct {M A : Type} (tag : M → A) (cause needs : M → M → Prop)
@@ -3391,7 +3401,7 @@ For a given determination, suppose each action or passion has an adequate or ina
 
 The classification concerns the source of this determination. It leaves the same mind free to have other ideas of either kind.
 
-[Lean 4 · p3source](../../corpus/chapters/Spinoza.lean#L837)
+[Lean 4 · p3source](../../corpus/chapters/Spinoza.lean#L840)
 
 ```lean
 theorem p3source (A I Act Pass : Prop) (origin : Act ∨ Pass → A ∨ I)
@@ -3438,7 +3448,7 @@ Suppose adequacy starts from what is common and equal in part and whole and pass
 
 The proof uses the sufficient route from adequacy to activity. The assumption about effects of inadequate ideas is carried along from IIIp1.
 
-[Lean 4 · p3CommonAction](../../corpus/chapters/Spinoza.lean#L845)
+[Lean 4 · p3CommonAction](../../corpus/chapters/Spinoza.lean#L848)
 
 ```lean
 theorem p3CommonAction {I J : Type} (common equalPart adequate : I → Prop) (R : I → I → Prop)
@@ -3487,7 +3497,7 @@ Given affirmation of a thing’s essence, suppose any internal cause of its dest
 
 To call the remaining causes external one must specify how the boundary of this thing is drawn.
 
-[Lean 4 · p3External](../../corpus/chapters/Spinoza.lean#L860)
+[Lean 4 · p3External](../../corpus/chapters/Spinoza.lean#L863)
 
 ```lean
 theorem p3External {C : Type} (inside kills : C → Prop) (E : Prop)
@@ -3532,7 +3542,7 @@ Given the affirmation of essence and its incompatibility with an internal destro
 
 The rule relating coexistence to internality gives the sense of sharing a subject used in the proof.
 
-[Lean 4 · p3Contrary](../../corpus/chapters/Spinoza.lean#L865)
+[Lean 4 · p3Contrary](../../corpus/chapters/Spinoza.lean#L868)
 
 ```lean
 theorem p3Contrary {C : Type} (inside kills together : C → Prop) (E : Prop)
@@ -3579,7 +3589,7 @@ Suppose essence is affirmed, internal destruction would cancel that affirmation 
 
 Resistance requires the positive response rule. The incompatibility argument by itself only excludes coexistence.
 
-[Lean 4 · p3Conatus](../../corpus/chapters/Spinoza.lean#L872)
+[Lean 4 · p3Conatus](../../corpus/chapters/Spinoza.lean#L875)
 
 ```lean
 theorem p3Conatus {C : Type} (inside kills together resists : C → Prop) (E power : Prop)
@@ -3623,7 +3633,7 @@ In a model with two candidates, a thing can have power and coexist with at least
 
 The predicates permit power without a specified response. The example tests the inference to active striving with that connection removed.
 
-[Lean 4 · p3ConatusGap](../../corpus/chapters/Spinoza.lean#L879)
+[Lean 4 · p3ConatusGap](../../corpus/chapters/Spinoza.lean#L882)
 
 ```lean
 theorem p3ConatusGap :
@@ -3674,7 +3684,7 @@ Suppose the thing’s essence is affirmed, an internal destroyer would negate th
 
 Both the transfer of consequences and the criterion of identity are substantive premises in this reading of IIIp7.
 
-[Lean 4 · p3Essence](../../corpus/chapters/Spinoza.lean#L889)
+[Lean 4 · p3Essence](../../corpus/chapters/Spinoza.lean#L892)
 
 ```lean
 theorem p3Essence {P F C : Type} (essence effort : P) (gives : P → F → Prop)
@@ -3726,7 +3736,7 @@ Given affirmation of essence and exclusion of an internal destroyer by that affi
 
 The formula only excludes expiry fixed by the thing itself. Actual survival also depends on external causes.
 
-[Lean 4 · p3Indefinite](../../corpus/chapters/Spinoza.lean#L902)
+[Lean 4 · p3Indefinite](../../corpus/chapters/Spinoza.lean#L905)
 
 ```lean
 theorem p3Indefinite {C : Type} (inside kills : C → Prop) (E : Prop)
@@ -3772,7 +3782,7 @@ There can be no internal deadline and no internal destroyer, with every transiti
 
 An example over discrete time distinguishes indefinite striving from guaranteed survival at the next instant.
 
-[Lean 4 · p3FiniteLife](../../corpus/chapters/Spinoza.lean#L911)
+[Lean 4 · p3FiniteLife](../../corpus/chapters/Spinoza.lean#L914)
 
 ```lean
 theorem p3FiniteLife :
@@ -3822,7 +3832,7 @@ Suppose the thing’s essence is affirmed, internal destruction would negate tha
 
 The transfer uses identity of the two powers. The cases of clear and confused ideas are left implicit.
 
-[Lean 4 · p3Awareness](../../corpus/chapters/Spinoza.lean#L924)
+[Lean 4 · p3Awareness](../../corpus/chapters/Spinoza.lean#L927)
 
 ```lean
 theorem p3Awareness {P F J C : Type} (essence effort : P) (gives : P → F → Prop)
@@ -3877,7 +3887,7 @@ Suppose the mental counterpart of each bodily outcome is the response to the ide
 
 The correspondence of outcomes alone does not order their powers. The second premise supplies that ordering. The model treats helping and hindering only insofar as they appear in these comparisons.
 
-[Lean 4 · p3Transition](../../corpus/chapters/Spinoza.lean#L943)
+[Lean 4 · p3Transition](../../corpus/chapters/Spinoza.lean#L946)
 
 ```lean
 theorem p3Transition {C I B M : Type} (idea : C → I) (image : B → M)
@@ -3929,7 +3939,7 @@ Given a cue and an earlier link to another item, suppose cues leave traces, trac
 
 Reviving an affect requires a premise in addition to the return of an image.
 
-[Lean 4 · p3Association](../../corpus/chapters/Spinoza.lean#L965)
+[Lean 4 · p3Association](../../corpus/chapters/Spinoza.lean#L968)
 
 ```lean
 theorem p3Association {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
@@ -3976,7 +3986,7 @@ Under the same cue, link, trace, recall and renewal conditions, let the cue itse
 
 The linked item witnesses the existential conclusion. The theorem stops short of classifying every possible occasion as an accidental cause.
 
-[Lean 4 · p3Accident](../../corpus/chapters/Spinoza.lean#L972)
+[Lean 4 · p3Accident](../../corpus/chapters/Spinoza.lean#L975)
 
 ```lean
 theorem p3Accident {T : Type} (link : T → T → Prop) (cue trace recall : T → Prop)
@@ -4028,7 +4038,7 @@ This image arises from our body and another body. Assume every image involves ea
 
 The bodily correspondence and the passage from expression to feeling are separate assumptions. The other’s affect need only be imagined. Resemblance leaves open whether the two affects are identical.
 
-[Lean 4 · p3Imitation](../../corpus/chapters/Spinoza.lean#L985)
+[Lean 4 · p3Imitation](../../corpus/chapters/Spinoza.lean#L988)
 
 ```lean
 theorem p3Imitation {X J F : Type} (b x : X) (j : J)
@@ -4080,7 +4090,7 @@ Suppose adequacy leads through God’s idea in this mind to truth and to adequac
 
 The proof uses joy in recognizing one’s activity as a premise. The accompanying claim about desire is outside this instance.
 
-[Lean 4 · p3ActiveJoy](../../corpus/chapters/Spinoza.lean#L1000)
+[Lean 4 · p3ActiveJoy](../../corpus/chapters/Spinoza.lean#L1003)
 
 ```lean
 theorem p3ActiveJoy {I : Type} (A G T : I → Prop) (again : I → I)
@@ -4124,7 +4134,7 @@ If every affect falls under joy, desire or sadness, sadness entails loss of powe
 
 The initial classification supplies the list. The conclusion permits joy and desire to apply together.
 
-[Lean 4 · p3ActiveKinds](../../corpus/chapters/Spinoza.lean#L1008)
+[Lean 4 · p3ActiveKinds](../../corpus/chapters/Spinoza.lean#L1011)
 
 ```lean
 theorem p3ActiveKinds {F : Type} (act joy desire pain loss : F → Prop)
@@ -4167,7 +4177,7 @@ If each thing has a successor in the given relation, every starting thing has a 
 
 Interpreting a step as an increase in power requires more than existence of a successor. Cyclic relations also pass this test.
 
-[Lean 4 · p4outside](../../corpus/chapters/Spinoza.lean#L1028)
+[Lean 4 · p4outside](../../corpus/chapters/Spinoza.lean#L1031)
 
 ```lean
 theorem p4outside {X : Type} (R : X → X → Prop) (next : ∀ x, ∃ y, R x y)
@@ -4211,7 +4221,7 @@ Suppose checking requires the checking item to be an affect and its bodily corre
 
 These are necessary conditions on successful checks. How a particular stronger affect would remove another remains open.
 
-[Lean 4 · p4check](../../corpus/chapters/Spinoza.lean#L1038)
+[Lean 4 · p4check](../../corpus/chapters/Spinoza.lean#L1041)
 
 ```lean
 theorem p4check {B F : Type} (body : F → B) (affect : F → Prop)
@@ -4261,7 +4271,7 @@ Under these conditions on checking, suppose truth considered alone lacks affecti
 
 The predicate for bare truth deliberately excludes the causal force that the same knowledge may have as an affect.
 
-[Lean 4 · p4truth](../../corpus/chapters/Spinoza.lean#L1049)
+[Lean 4 · p4truth](../../corpus/chapters/Spinoza.lean#L1052)
 
 ```lean
 theorem p4truth {B F : Type} (body : F → B) (affect : F → Prop)
@@ -4309,7 +4319,7 @@ Let a desire’s intensity be bounded above, and suppose some opponent exceeds t
 
 The final implication makes superior opposing force sufficient. It needs an argument beyond the necessary condition of IVp7.
 
-[Lean 4 · p4overcome](../../corpus/chapters/Spinoza.lean#L1061)
+[Lean 4 · p4overcome](../../corpus/chapters/Spinoza.lean#L1064)
 
 ```lean
 theorem p4overcome {F : Type} (intensity : F → Nat) (opposes checks : F → F → Prop)
@@ -4352,7 +4362,7 @@ There are opposition and checking relations on numerical strengths such that eve
 
 This example tests the extra sufficiency premise in SPN-094. Numerical force is an illustrative ordering.
 
-[Lean 4 · p4forceGap](../../corpus/chapters/Spinoza.lean#L1070)
+[Lean 4 · p4forceGap](../../corpus/chapters/Spinoza.lean#L1073)
 
 ```lean
 theorem p4forceGap :
@@ -4396,7 +4406,7 @@ Consider a single determination. Suppose action or passion in this respect requi
 
 The motive structure identifies virtue with acting in this respect. The claim concerns the given determination rather than every aspect of the person.
 
-[Lean 4 · p4virtue](../../corpus/chapters/Spinoza.lean#L1093)
+[Lean 4 · p4virtue](../../corpus/chapters/Spinoza.lean#L1096)
 
 ```lean
 theorem p4virtue (m : P4Motive) :
@@ -4440,7 +4450,7 @@ Under the motive conditions, suppose acting by reason is equivalent to adequacy 
 
 The derivation from reason to virtue uses adequacy. Interest is required as an additional consequence in the other direction.
 
-[Lean 4 · p4reason](../../corpus/chapters/Spinoza.lean#L1099)
+[Lean 4 · p4reason](../../corpus/chapters/Spinoza.lean#L1102)
 
 ```lean
 theorem p4reason (m : P4Motive) (reason interest : Prop)
@@ -4486,7 +4496,7 @@ Under the Part I rules and attribute key, assume God is conceivable and every co
 
 The ranking rule bears the move from dependence to value. It does not imply uniqueness of a highest good.
 
-[Lean 4 · p4highest](../../corpus/chapters/Spinoza.lean#L1107)
+[Lean 4 · p4highest](../../corpus/chapters/Spinoza.lean#L1110)
 
 ```lean
 theorem p4highest {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -4532,7 +4542,7 @@ Under the Part I rules and attribute key, suppose God is conceivable and everyon
 
 One object serves all persons. Common knowability is an input, and the conclusion measures no one’s enjoyment.
 
-[Lean 4 · p4shared](../../corpus/chapters/Spinoza.lean#L1113)
+[Lean 4 · p4shared](../../corpus/chapters/Spinoza.lean#L1116)
 
 ```lean
 theorem p4shared {X A E H : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -4577,7 +4587,7 @@ Assume rational agents judge their own deeds good, their judgments track human g
 
 The final premise provides the universal distribution of benefit. The result applies only to deeds performed under the assumed guidance of reason.
 
-[Lean 4 · p4agreement](../../corpus/chapters/Spinoza.lean#L1121)
+[Lean 4 · p4agreement](../../corpus/chapters/Spinoza.lean#L1124)
 
 ```lean
 theorem p4agreement {H D : Type} (reason : H → Prop) (does : H → D → Prop)
@@ -4627,7 +4637,7 @@ Under the motive conditions, suppose acting by reason is equivalent to having an
 
 The step from usefulness to what one seeks for another is assumed separately for each person.
 
-[Lean 4 · p4others](../../corpus/chapters/Spinoza.lean#L1129)
+[Lean 4 · p4others](../../corpus/chapters/Spinoza.lean#L1132)
 
 ```lean
 theorem p4others {H : Type} (m : P4Motive) (reason interest : Prop)
@@ -4671,7 +4681,7 @@ In a two-person example everyone can know one designated object and everyone see
 
 The model distinguishes universal access from universal concern. The proof’s particular witness restricts concern to oneself, a stronger feature than the conclusion requires.
 
-[Lean 4 · p4shareGap](../../corpus/chapters/Spinoza.lean#L1139)
+[Lean 4 · p4shareGap](../../corpus/chapters/Spinoza.lean#L1142)
 
 ```lean
 theorem p4shareGap :
@@ -4717,7 +4727,7 @@ Under the motive and usefulness assumptions leading the virtuous agent to seek e
 
 The implication to a common legal order is an institutional premise. No measure of greater freedom occurs here.
 
-[Lean 4 · p4citizen](../../corpus/chapters/Spinoza.lean#L1145)
+[Lean 4 · p4citizen](../../corpus/chapters/Spinoza.lean#L1148)
 
 ```lean
 theorem p4citizen {H : Type} (m : P4Motive) (reason interest : Prop)
@@ -4763,7 +4773,7 @@ If every solitary activity remains available in society and at least one civic a
 
 Counting opportunities by inclusion is one interpretation of freedom. Preservation of every solitary option is a strong additional requirement.
 
-[Lean 4 · p4civilPower](../../corpus/chapters/Spinoza.lean#L1161)
+[Lean 4 · p4civilPower](../../corpus/chapters/Spinoza.lean#L1164)
 
 ```lean
 theorem p4civilPower {D : Type} (alone civic : D → Prop)
@@ -4809,7 +4819,7 @@ For each determination under the motive conditions, if clarity gives adequacy, c
 
 The inference is local to the respect in which clear understanding is present. Recording the prior passion and the instant of change would require an additional time index.
 
-[Lean 4 · p5clear](../../corpus/chapters/Spinoza.lean#L1169)
+[Lean 4 · p5clear](../../corpus/chapters/Spinoza.lean#L1172)
 
 ```lean
 theorem p5clear (m : P4Motive) (clear : Prop) (identify : clear → m.adequate) :
@@ -4853,7 +4863,7 @@ Suppose that for each affect there is an admissible circumstance in which some a
 
 The chosen aspect and circumstance may vary with the affect. This preserves the possibility of clear conception without assuming that everyone has already attained it.
 
-[Lean 4 · p5aspects](../../corpus/chapters/Spinoza.lean#L1179)
+[Lean 4 · p5aspects](../../corpus/chapters/Spinoza.lean#L1182)
 
 ```lean
 theorem p5aspects {F D W : Type} (aspect : F → D → Prop) (possible : F → W → Prop)
@@ -4896,7 +4906,7 @@ On two affects with two aspects there can be a clear aspect of each and no passi
 
 The two indices keep clarity in one respect from ruling out remaining passivity in another.
 
-[Lean 4 · p5partial](../../corpus/chapters/Spinoza.lean#L1188)
+[Lean 4 · p5partial](../../corpus/chapters/Spinoza.lean#L1191)
 
 ```lean
 theorem p5partial :
@@ -4942,7 +4952,7 @@ Given the Part I rules and key, suppose each image is conceivable and can be ref
 
 The ability to make the reference requires its own premise. Actual accompanying thought of God is left open.
 
-[Lean 4 · p5towards](../../corpus/chapters/Spinoza.lean#L1194)
+[Lean 4 · p5towards](../../corpus/chapters/Spinoza.lean#L1197)
 
 ```lean
 theorem p5towards {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -4989,7 +4999,7 @@ Assume the Part I rules and the key condition on attributes. Each image can be c
 
 The premise about an occasion connects possible reference with actual awareness of the cause. Degrees of love are outside the formula.
 
-[Lean 4 · p5self](../../corpus/chapters/Spinoza.lean#L1201)
+[Lean 4 · p5self](../../corpus/chapters/Spinoza.lean#L1204)
 
 ```lean
 theorem p5self {X A E : Type} {m : P1Lang X A E} (h : P1Base m) (key : m.Key)
@@ -5037,7 +5047,7 @@ Suppose neither increase nor decrease in perfection occurs, joy requires increas
 
 These implications exclude forms of love and hatred defined through change in perfection. Intellectual love has a different condition.
 
-[Lean 4 · p5transition](../../corpus/chapters/Spinoza.lean#L1212)
+[Lean 4 · p5transition](../../corpus/chapters/Spinoza.lean#L1215)
 
 ```lean
 theorem p5transition (rise fall joy pain ordinaryLove ordinaryHate : Prop)
@@ -5081,7 +5091,7 @@ Suppose imagination requires bodily duration and recollection requires imaginati
 
 This temporal result addresses the two operations of Vp21. It leaves the eternal aspect of mind untouched.
 
-[Lean 4 · p5memory](../../corpus/chapters/Spinoza.lean#L1219)
+[Lean 4 · p5memory](../../corpus/chapters/Spinoza.lean#L1222)
 
 ```lean
 theorem p5memory {T : Type} (body images recalls : T → Prop)
@@ -5125,7 +5135,7 @@ Suppose some idea conceived with eternal necessity expresses the essence of this
 
 The two general implications are premises. Spinoza applies the reasoning to this particular idea. Duration measured by time enters separately in the proof.
 
-[Lean 4 · p5remains](../../corpus/chapters/Spinoza.lean#L1224)
+[Lean 4 · p5remains](../../corpus/chapters/Spinoza.lean#L1227)
 
 ```lean
 theorem p5remains {I : Type} (expresses inMind necessary eternal : I → Prop)
@@ -5172,7 +5182,7 @@ Suppose some idea conceived with eternal necessity expresses the essence of this
 
 The existential claim concerns ideas. The universal claim concerns times and uses just the recollection clause of Vp21.
 
-[Lean 4 · p5duration](../../corpus/chapters/Spinoza.lean#L1232)
+[Lean 4 · p5duration](../../corpus/chapters/Spinoza.lean#L1235)
 
 ```lean
 theorem p5duration {I T : Type} (expresses inMind necessary eternal : I → Prop)
@@ -5221,7 +5231,7 @@ Assume the Part I rules and the attribute key. Suppose God is conceivable and ea
 
 The path assumes that this knowledge reaches God. Its ranking of objects leaves open the comparison of different activities of mind.
 
-[Lean 4 · p5third](../../corpus/chapters/Spinoza.lean#L1262)
+[Lean 4 · p5third](../../corpus/chapters/Spinoza.lean#L1265)
 
 ```lean
 theorem p5third {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
@@ -5264,7 +5274,7 @@ Assume the Part I rules and the attribute key. God is conceivable. Each conceiva
 
 Joy at attaining a highest object and awareness of one’s own power are premises. The comparison of degrees of contentment remains open.
 
-[Lean 4 · p5joy](../../corpus/chapters/Spinoza.lean#L1266)
+[Lean 4 · p5joy](../../corpus/chapters/Spinoza.lean#L1269)
 
 ```lean
 theorem p5joy {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
@@ -5305,7 +5315,7 @@ Suppose adequate ideas belong to the second or third kind, the first kind exclud
 
 The demonstration admits an intuitive source. Isolating the second kind for an initial desire needs an additional exclusion, and the proof does not make every rational idea generate desire.
 
-[Lean 4 · p5origin](../../corpus/chapters/Spinoza.lean#L1275)
+[Lean 4 · p5origin](../../corpus/chapters/Spinoza.lean#L1278)
 
 ```lean
 theorem p5origin {I : Type} (first second third adequate leads : I → Prop)
@@ -5351,7 +5361,7 @@ Assume the Part I rules and the attribute key. God is conceivable. Each conceiva
 
 The inference assumes that awareness under intuitive knowledge supplies this idea of the cause. The definition of love then applies to the resulting joy.
 
-[Lean 4 · p5intellectual](../../corpus/chapters/Spinoza.lean#L1284)
+[Lean 4 · p5intellectual](../../corpus/chapters/Spinoza.lean#L1287)
 
 ```lean
 theorem p5intellectual {X A E : Type} {m : P1Lang X A E} (p : P5Path m) :
@@ -5395,7 +5405,7 @@ Given that path, suppose the knowing is eternal, the loving follows from the kno
 
 The rule of transfer applies to the stipulated relation of necessary production. It assumes the eternity of the source.
 
-[Lean 4 · p5ever](../../corpus/chapters/Spinoza.lean#L1293)
+[Lean 4 · p5ever](../../corpus/chapters/Spinoza.lean#L1296)
 
 ```lean
 theorem p5ever {X A E D : Type} {m : P1Lang X A E} (p : P5Path m)
@@ -5443,7 +5453,7 @@ Suppose perfection cannot rise or fall, joy and pain require the respective tran
 
 The model treats perfection and reflexive awareness as given. It has no separate measure of the infinity attributed to divine love.
 
-[Lean 4 · p5selfLove](../../corpus/chapters/Spinoza.lean#L1303)
+[Lean 4 · p5selfLove](../../corpus/chapters/Spinoza.lean#L1306)
 
 ```lean
 theorem p5selfLove (rise fall joy pain affection hatred : Prop)
@@ -5491,7 +5501,7 @@ Under the path assumptions, suppose intellectual love with awareness of God as e
 
 The interpretation of the qualification concerning this mind enters through a restriction function. The part relation need not be proper.
 
-[Lean 4 · p5part](../../corpus/chapters/Spinoza.lean#L1312)
+[Lean 4 · p5part](../../corpus/chapters/Spinoza.lean#L1315)
 
 ```lean
 theorem p5part {X A E D : Type} {m : P1Lang X A E} (p : P5Path m)
@@ -5534,7 +5544,7 @@ On a two-item domain there can be a restriction whose value is always part of th
 
 The sample allows a proper part. It does not require every restriction to change its object.
 
-[Lean 4 · p5wholeGap](../../corpus/chapters/Spinoza.lean#L1322)
+[Lean 4 · p5wholeGap](../../corpus/chapters/Spinoza.lean#L1325)
 
 ```lean
 theorem p5wholeGap :
@@ -5578,7 +5588,7 @@ If greater knowledge brings a larger enduring share, that share reduces exposure
 
 These are strict comparisons of numerical ranks. The separate premise connecting vulnerability and fear does essential work.
 
-[Lean 4 · p5exposure](../../corpus/chapters/Spinoza.lean#L1329)
+[Lean 4 · p5exposure](../../corpus/chapters/Spinoza.lean#L1332)
 
 ```lean
 theorem p5exposure {D : Type} (knows persists exposed afraid : D → Nat)
@@ -5625,7 +5635,7 @@ Assume the motive and usefulness conditions of the argument for seeking understa
 
 The proof derives this practical consequence without using the premise about ignorance of eternity. The wider claims of Vp41 require further treatment.
 
-[Lean 4 · p5priority](../../corpus/chapters/Spinoza.lean#L1339)
+[Lean 4 · p5priority](../../corpus/chapters/Spinoza.lean#L1342)
 
 ```lean
 theorem p5priority {H : Type} (m : P4Motive) (reason interest : Prop)
@@ -5674,7 +5684,7 @@ Given the path and motive conditions, suppose blessedness coincides with intelle
 
 The specific exercise is virtuous. Equality of blessedness with every possible exercise of virtue would require a converse.
 
-[Lean 4 · p5blessed](../../corpus/chapters/Spinoza.lean#L1350)
+[Lean 4 · p5blessed](../../corpus/chapters/Spinoza.lean#L1353)
 
 ```lean
 theorem p5blessed {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive)
@@ -5722,7 +5732,7 @@ Under the same conditions on blessedness, intellectual love and adequacy, suppos
 
 The passage to restraint is a premise about ability. Whether restraint is exercised on an occasion remains open.
 
-[Lean 4 · p5control](../../corpus/chapters/Spinoza.lean#L1358)
+[Lean 4 · p5control](../../corpus/chapters/Spinoza.lean#L1361)
 
 ```lean
 theorem p5control {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive)
@@ -5735,48 +5745,49 @@ theorem p5control {X A E : Type} {m : P1Lang X A E} (p : P5Path m) (a : P4Motive
 
 ## SPN-126
 
-**Why the order of explanation matters**
+**Enjoyment of intellectual love and command of the affects**
 
-Benedictus de Spinoza · Ethica · [Vp42, second step of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=his%20power%20of%20controlling%20his%20lusts%20arises%20from%20this%20blessedness%20itself.>)
+Benedictus de Spinoza · Ethica · [Vp42, second part of the demonstration, citing Vp32, Vp3c and Vp38](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=his%20power%20of%20controlling%20his%20lusts%20arises%20from%20this%20blessedness%20itself.>)
 
 [逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-126) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-The demonstration gives a direction of explanation. Its formal asymmetry here depends on transitivity and exclusion of self-grounding.
+Spinoza compares degrees of enjoyment of this divine love. A greater understanding goes with greater power over the affects and less subjection to harmful affects.
 
 > his power of controlling his lusts arises from this blessedness itself.
 
-*Interpretive model*
+*Comparative inference*
 
-D explanatory terms · grounds explanatory priority · joy delight in blessedness · restraint power to control appetite
+enjoy greater enjoyment of intellectual love · understand greater understanding · command greater power over affects · sufferLess less subjection to harmful affects
 
-Used by [SPN-133](#spn-133) · [SPN-134](#spn-134)
+Used by [SPN-133](#spn-133)
 
 **Formal logic**
 
 ```text
-∀ (D : 𝒰) (grounds : D ⟶ D ⟶ Prop), (∀ x y z, grounds x y ⟶ grounds y z ⟶ grounds x
-z) ⟶ (∀ x, ¬ grounds x x) ⟶ ∀ (joy insight restraint : D), (grounds joy insight) ⟶
-(grounds insight restraint) ⟶ grounds joy restraint ∧ ¬ grounds restraint joy
+∀ (S : 𝒰) (enjoy understand command sufferLess : S ⟶ S ⟶ Prop), (∀ x y, enjoy x y ⟶
+understand x y) ⟶ (∀ x y, understand x y ⟶ command x y) ⟶ (∀ x y, understand x y ⟶
+sufferLess x y) ⟶ ∀ x y, enjoy x y ⟶ understand x y ∧ command x y ∧ sufferLess x y
 ```
 
 **Back-translation**
 
-Suppose grounding is transitive and irreflexive. If delight grounds insight and insight grounds the capacity for restraint, delight grounds that capacity and the capacity cannot ground delight.
+Suppose greater enjoyment of intellectual love implies greater understanding, and the latter implies both greater command of affects and less subjection to harmful affects. Wherever enjoyment is greater all three comparisons hold.
 
 **Scope of the reconstruction**
 
-The asymmetry uses strict explanatory priority. The conclusion addresses the capacity named in the premises.
+The first comparison is explicit in Vp42. Vp32 describes delight in what we understand by the third kind of knowledge. Reversing a general implication about joy would not supply the comparison.
 
-[Lean 4 · p5direction](../../corpus/chapters/Spinoza.lean#L1368)
+[Lean 4 · p5comparisons](../../corpus/chapters/Spinoza.lean#L1372)
 
 ```lean
-theorem p5direction {D : Type} (grounds : D → D → Prop)
-    (compose : ∀ x y z, grounds x y → grounds y z → grounds x z)
-    (strict : ∀ x, ¬ grounds x x) (joy insight restraint : D)
-    (understanding : grounds joy insight) (power : grounds insight restraint) :
-    grounds joy restraint ∧ ¬ grounds restraint joy
+theorem p5comparisons {S : Type}
+    (enjoy understand command sufferLess : S → S → Prop)
+    (insight : ∀ x y, enjoy x y → understand x y)
+    (power : ∀ x y, understand x y → command x y)
+    (less : ∀ x y, understand x y → sufferLess x y) :
+    ∀ x y, enjoy x y → understand x y ∧ command x y ∧ sufferLess x y
 ```
 
 ## SPN-127
@@ -5816,7 +5827,7 @@ Suppose that for every affect, understanding it better gives us more power over 
 
 Confining every gain to the target class is a sufficient condition added to the local comparison in Vp3c.
 
-[Lean 4 · p5localPower](../../corpus/chapters/Spinoza.lean#L1382)
+[Lean 4 · p5localPower](../../corpus/chapters/Spinoza.lean#L1388)
 
 ```lean
 theorem p5localPower {S F : Type} (know power suffer : S → F → Nat)
@@ -5867,7 +5878,7 @@ Under the path and motive conditions, suppose blessedness holds exactly when int
 
 The conclusion locates a gain for at least one appetite. It leaves the exercise of restraint and other appetites open.
 
-[Lean 4 · p5measured](../../corpus/chapters/Spinoza.lean#L1395)
+[Lean 4 · p5measured](../../corpus/chapters/Spinoza.lean#L1401)
 
 ```lean
 theorem p5measured {X A E S F : Type} {m : P1Lang X A E} (p : P5Path m)
@@ -5917,7 +5928,7 @@ There is a model with two cases and two affects in which every gain in understan
 
 The gain occurs outside the chosen class. An unrestricted increase in knowledge fails to locate a particular target.
 
-[Lean 4 · p5scopeGap](../../corpus/chapters/Spinoza.lean#L1408)
+[Lean 4 · p5scopeGap](../../corpus/chapters/Spinoza.lean#L1414)
 
 ```lean
 theorem p5scopeGap :
@@ -5965,7 +5976,7 @@ If a successful check requires power strictly exceeding the affect’s force, an
 
 The unboundedness premise allows a different affect for each bound. It leaves room for different cases to check different affects.
 
-[Lean 4 · p5finitePower](../../corpus/chapters/Spinoza.lean#L1427)
+[Lean 4 · p5finitePower](../../corpus/chapters/Spinoza.lean#L1433)
 
 ```lean
 theorem p5finitePower {S F : Type} (power : S → Nat) (force : F → Nat)
@@ -6011,7 +6022,7 @@ Some relation on numerical powers and forces requires superior power for a check
 
 The level witnessing a successful check may depend on the force. This tests the order of the two quantifiers.
 
-[Lean 4 · p5exerciseGap](../../corpus/chapters/Spinoza.lean#L1443)
+[Lean 4 · p5exerciseGap](../../corpus/chapters/Spinoza.lean#L1449)
 
 ```lean
 theorem p5exerciseGap :
@@ -6054,7 +6065,7 @@ There is a two-person model in which self-command requires abstention whether or
 
 The example of ambition and expected secrecy occurs in the explanation following Definition 48 of the Affects. A link from self-command to behaviour in each circumstance is added to interpret it.
 
-[Lean 4 · p5abstention](../../corpus/chapters/Spinoza.lean#L1457)
+[Lean 4 · p5abstention](../../corpus/chapters/Spinoza.lean#L1463)
 
 ```lean
 theorem p5abstention :
@@ -6066,96 +6077,96 @@ theorem p5abstention :
 
 ## SPN-133
 
-**The exercise of a power and the order of explanation**
+**From comparative power to a capacity for restraint**
 
-Benedictus de Spinoza · Ethica · [Vp42, proposition and conclusion of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=the%20power%20of%20controlling%20lusts.>)
+Benedictus de Spinoza · Ethica · [Vp42, demonstration, atque adeo](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=the%20power%20of%20controlling%20lusts.>)
 
 [逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-133) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-The proposition mentions the power to restrain appetites and rejects an explanation invoking completed restraint. The proof connects the exercise to that power before excluding the reversed explanation.
+Spinoza moves from power over the affects and diminished passivity to a capacity to restrain appetites. The proof records this application separately.
 
 > the power of controlling lusts.
 
 *Conditional inference*
 
-grounds explanatory priority · joy enjoyment of blessedness · insight understanding · power capacity to restrain · act its exercise
+enjoy understand command sufferLess as in SPN-126 · canRestrain ability to restrain the appetites in question
 
 Uses [SPN-126](#spn-126)
 
 **Formal logic**
 
 ```text
-∀ (D : 𝒰) (grounds : D ⟶ D ⟶ Prop), (∀ x y z, grounds x y ⟶ grounds y z ⟶ grounds x
-z) ⟶ (∀ x, ¬ grounds x x) ⟶ ∀ (joy insight power act : D), (grounds joy insight) ⟶
-(grounds insight power) ⟶ (grounds power act) ⟶ grounds joy power ∧ ¬ grounds power
-joy ∧ ¬ grounds act joy
+∀ (S : 𝒰) (enjoy understand command sufferLess : S ⟶ S ⟶ Prop) (canRestrain : S ⟶
+Prop), (∀ x y, enjoy x y ⟶ understand x y) ⟶ (∀ x y, understand x y ⟶ command x y) ⟶
+(∀ x y, understand x y ⟶ sufferLess x y) ⟶ (∀ x y, command x y ⟶ sufferLess x y ⟶
+canRestrain x) ⟶ ∀ x y, enjoy x y ⟶ understand x y ∧ canRestrain x
 ```
 
 **Back-translation**
 
-With transitive and irreflexive grounding, suppose delight grounds insight, insight grounds the capacity for restraint and the capacity grounds its exercise. Delight grounds the capacity, and neither capacity nor exercise grounds delight.
+Under the three comparisons in SPN-126, suppose greater command and diminished passivity suffice for restraint in the case under consideration. Greater enjoyment of this love then implies greater understanding and a capacity to restrain appetites.
 
 **Scope of the reconstruction**
 
-The additional link between the power and its exercise is needed to reach the claim about an act of restraint.
+The application premise is an interpretation of the step to sufficiency. No actual exercise of restraint follows from a capacity alone.
 
-[Lean 4 · p5priorityOfJoy](../../corpus/chapters/Spinoza.lean#L1472)
+[Lean 4 · p5powerOverAppetites](../../corpus/chapters/Spinoza.lean#L1477)
 
 ```lean
-theorem p5priorityOfJoy {D : Type} (grounds : D → D → Prop)
-    (compose : ∀ x y z, grounds x y → grounds y z → grounds x z)
-    (strict : ∀ x, ¬ grounds x x) (joy insight power act : D)
-    (understanding : grounds joy insight) (source : grounds insight power)
-    (exercise : grounds power act) :
-    grounds joy power ∧ ¬ grounds power joy ∧ ¬ grounds act joy
+theorem p5powerOverAppetites {S : Type}
+    (enjoy understand command sufferLess : S → S → Prop) (canRestrain : S → Prop)
+    (insight : ∀ x y, enjoy x y → understand x y)
+    (power : ∀ x y, understand x y → command x y)
+    (less : ∀ x y, understand x y → sufferLess x y)
+    (application : ∀ x y, command x y → sufferLess x y → canRestrain x) :
+    ∀ x y, enjoy x y → understand x y ∧ canRestrain x
 ```
 
 ## SPN-134
 
-**Why the act must be related to the power in question**
+**The act of restraint and enjoyment of blessedness**
 
-Benedictus de Spinoza · Ethica · [Vp42, final inference of the proof](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=human%20power%20in%20controlling%20the%20emotions%20consists%20solely%20in%20the%20understanding>)
+Benedictus de Spinoza · Ethica · [Vp42, proposition and last sentence of the demonstration](<https://www.gutenberg.org/files/3800/3800-h/3800-h.htm#chap05:~:text=human%20power%20in%20controlling%20the%20emotions%20consists%20solely%20in%20the%20understanding>)
 
 [逐条核读](../../corpus/notes/entries/18-Spinoza.md#spn-134) · [本章](../../corpus/systems/Spinoza.md)
 
 [Proposition schema · Vp42](../ETHICA.md#vp42)
 
-Removing the connection between exercise and power permits an earlier act to figure in an explanation of joy. The numerical order tests the role of that premise alone.
+Spinoza denies that we enjoy blessedness because we have restrained our appetites. He adds that our power to control affects consists solely in the understanding. This conditional reading separates an exercise from its capacity.
 
 > human power in controlling the emotions consists solely in the understanding
 
-*Countermodel*
+*Interpretation of explanatory priority*
 
-grounds order of explanation · joy enjoyment of blessedness · insight understanding · power capacity · act a distinct act of restraint
-
-Uses [SPN-126](#spn-126)
+enjoyment enjoying blessedness · capacity power of restraint · act its particular exercise · explains the explanatory order tested here
 
 **Formal logic**
 
 ```text
-∃ grounds : ℕ ⟶ ℕ ⟶ Prop, (∀ x y z, grounds x y ⟶ grounds y z ⟶ grounds x z) ∧ (∀ x,
-¬ grounds x x) ∧ ∃ joy insight power act, grounds joy insight ∧ grounds insight
-power ∧ grounds joy power ∧ ¬ grounds power joy ∧ grounds act joy ∧ ¬ grounds power
-act
+∀ (D : 𝒰) (explains : D ⟶ D ⟶ Prop) (enjoyment capacity act : D), explains enjoyment
+capacity ⟶ explains capacity act ⟶ (∀ x y z, explains x y ⟶ explains y z ⟶ explains
+x z) ⟶ ¬ explains enjoyment enjoyment ⟶ explains enjoyment act ∧ ¬ explains act
+enjoyment
 ```
 
 **Back-translation**
 
-Some transitive, irreflexive grounding relation on natural numbers links delight to insight and insight to power. Delight grounds power without the reverse link, yet an act grounds delight and power does not ground that act.
+Suppose enjoyment explains the power, and the power explains this exercise. Given transitivity and no self-explanation of enjoyment, enjoyment explains this exercise and the exercise does not explain enjoyment.
 
 **Scope of the reconstruction**
 
-The numerical order isolates the effect of dropping the premise connecting the power with that particular exercise.
+Linking this exercise to this power and imposing the two conditions on explanation are interpretive moves. This is not a definition of Spinoza’s causal order.
 
-[Lean 4 · p5actGap](../../corpus/chapters/Spinoza.lean#L1482)
+[Lean 4 · p5exerciseAndBlessedness](../../corpus/chapters/Spinoza.lean#L1490)
 
 ```lean
-theorem p5actGap :
-    ∃ grounds : Nat → Nat → Prop,
-      (∀ x y z, grounds x y → grounds y z → grounds x z) ∧
-      (∀ x, ¬ grounds x x) ∧
-      ∃ joy insight power act, grounds joy insight ∧ grounds insight power ∧
-        grounds joy power ∧ ¬ grounds power joy ∧ grounds act joy ∧ ¬ grounds power act
+theorem p5exerciseAndBlessedness {D : Type} (explains : D → D → Prop)
+    (enjoyment capacity act : D)
+    (source : explains enjoyment capacity)
+    (exercise : explains capacity act)
+    (through : ∀ x y z, explains x y → explains y z → explains x z)
+    (noCycle : ¬ explains enjoyment enjoyment) :
+    explains enjoyment act ∧ ¬ explains act enjoyment
 ```

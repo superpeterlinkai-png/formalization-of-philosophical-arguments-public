@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "6c6d74372c0e093452fccbe0365dd49065cd4dff1f816be72ff08c6bf07d8f2a", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "0fc600afc3dba12789155408ecfb1b1c64c0a92628576431b04177f0149a8930", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -134,6 +134,14 @@ def report():
            "[第 124–126 页](systems/MacFarlane.md)论欲望满足的主体和信念准确的中心。"
            "原先分开赋值的几个判断现在要按食物的分配、相信的人和相信的时间算出。"
            "第 126 页注 11 所举的三项性质还给组合的范围带来一项限制，表中第 3755 条为这次据原注所作的推论。", "",
+           "## 斯宾诺莎《伦理学》和两部政治著作", "",
+           "[第二部命题 49](../catalog/texts/Spinoza.md#spn-071)从存在和被理解两方面说明肯定同观念的关系。"
+           "依定义 2，先得出这一肯定属于三角形观念的本质，证明随即说两者是一回事。这里把后一步限制在所论的肯定和观念上。"
+           "[第三部命题 8](systems/parallel/Spinoza.md#externallimit)从头到尾考察同一物的持续。第五部命题 42 的程度比较限于享有对神的理智之爱。"
+           "由享有至福说明节制的能力和对已经做到的节制所作的解释，现分条列明。", "",
+           "[第四部命题 72 附释和《神学政治论》第十六章](notes/Spinoza.md#立约时的诈意和后来解除承诺的许可)论及立约时有无诈意，"
+           "前者谈合力、共有权利的约定，后者举许诺不进食的情形。旧式用一个谓词同时表示两项劝告，现取附释的反证逐步回推。"
+           "《神学政治论》第二十章没有说公民建议废除的法律后来怎样裁决。《政治论》V.4 以心灵的坚毅说明和平，原稿另设的两城已经撤去。", "",
            "## 对照表", "",
            "旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。"
            "附证的原位置用于追溯版本。", "",

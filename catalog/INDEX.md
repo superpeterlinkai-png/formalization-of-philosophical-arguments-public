@@ -456,70 +456,70 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | SPN-068 | [Finite consequences of a common notion](texts/Spinoza.md#spn-068) | IIp40, with IIp38 and IIp40s1 | [`p2Common`](../corpus/chapters/Spinoza.lean#L769) |
 | SPN-069 | [The three kinds of knowledge and the source of error](texts/Spinoza.md#spn-069) | IIp41, with IIp40s2 and IIp34 | [`p2Higher`](../corpus/chapters/Spinoza.lean#L783) |
 | SPN-070 | [Knowing that one knows](texts/Spinoza.md#spn-070) | IIp43, demonstration via IIp34 | [`p2Certainty`](../corpus/chapters/Spinoza.lean#L789) |
-| SPN-071 | [Particular affirmations and ideas](texts/Spinoza.md#spn-071) | IIp49, demonstration with IId2 | [`p2Volition`](../corpus/chapters/Spinoza.lean#L797) |
-| SPN-072 | [Mutual dependence without identity](texts/Spinoza.md#spn-072) | IIp49, test of the identity step | [`p2VolitionGap`](../corpus/chapters/Spinoza.lean#L805) |
-| SPN-073 | [What an idea produces through a mind](texts/Spinoza.md#spn-073) | IIIp1, with IIId1–2 and Ip36 | [`p3Effects`](../corpus/chapters/Spinoza.lean#L817) |
-| SPN-074 | [Neither body nor mind determines the other across attributes](texts/Spinoza.md#spn-074) | IIIp2, with IIp6 | [`p3Distinct`](../corpus/chapters/Spinoza.lean#L827) |
-| SPN-075 | [Adequate and inadequate sources of a determination](texts/Spinoza.md#spn-075) | IIIp3, with IIIp1 | [`p3source`](../corpus/chapters/Spinoza.lean#L837) |
-| SPN-076 | [From a common notion to an adequately caused effect](texts/Spinoza.md#spn-076) | IIIp1, application of IIp38 and IIp40 | [`p3CommonAction`](../corpus/chapters/Spinoza.lean#L845) |
-| SPN-077 | [An internal principle cannot destroy what it affirms](texts/Spinoza.md#spn-077) | IIIp4, demonstration | [`p3External`](../corpus/chapters/Spinoza.lean#L860) |
-| SPN-078 | [Destructive opposition and coexistence](texts/Spinoza.md#spn-078) | IIIp5, with IIIp4 | [`p3Contrary`](../corpus/chapters/Spinoza.lean#L865) |
-| SPN-079 | [The positive step to striving](texts/Spinoza.md#spn-079) | IIIp6, with IIIp4–5 and Ip25c, Ip34 | [`p3Conatus`](../corpus/chapters/Spinoza.lean#L872) |
-| SPN-080 | [Incompatibility does not entail active resistance](texts/Spinoza.md#spn-080) | IIIp6, test of the positive step | [`p3ConatusGap`](../corpus/chapters/Spinoza.lean#L879) |
-| SPN-081 | [Striving and actual essence under an identity condition](texts/Spinoza.md#spn-081) | IIIp7, with IIIp6 and Ip29, Ip36 | [`p3Essence`](../corpus/chapters/Spinoza.lean#L889) |
-| SPN-082 | [No expiry fixed by the thing itself](texts/Spinoza.md#spn-082) | IIIp8, with IIIp4 | [`p3Indefinite`](../corpus/chapters/Spinoza.lean#L902) |
-| SPN-083 | [Indefinite striving with a finite lifetime](texts/Spinoza.md#spn-083) | IIIp8, test of duration | [`p3FiniteLife`](../corpus/chapters/Spinoza.lean#L911) |
-| SPN-084 | [Awareness of one's striving](texts/Spinoza.md#spn-084) | IIIp9, via IIIp7 and IIp23 | [`p3Awareness`](../corpus/chapters/Spinoza.lean#L924) |
-| SPN-085 | [Directions of change in bodily and mental power](texts/Spinoza.md#spn-085) | IIIp11 and scholium, with IIp7 | [`p3Transition`](../corpus/chapters/Spinoza.lean#L943) |
-| SPN-086 | [Co-affection and the return of an affect](texts/Spinoza.md#spn-086) | IIIp14, with IIp18 | [`p3Association`](../corpus/chapters/Spinoza.lean#L965) |
-| SPN-087 | [A neutral cue and an accidental affective cause](texts/Spinoza.md#spn-087) | IIIp15, with IIIp14 | [`p3Accident`](../corpus/chapters/Spinoza.lean#L972) |
-| SPN-088 | [Imitation of affects and prior neutrality](texts/Spinoza.md#spn-088) | IIIp27, with IIp16–17 | [`p3Imitation`](../corpus/chapters/Spinoza.lean#L985) |
-| SPN-089 | [Joy in contemplating one's activity](texts/Spinoza.md#spn-089) | IIIp58, with IIIp53 and IIp43 | [`p3ActiveJoy`](../corpus/chapters/Spinoza.lean#L1000) |
-| SPN-090 | [Which primary affects can be active](texts/Spinoza.md#spn-090) | IIIp59, with IIIp11s | [`p3ActiveKinds`](../corpus/chapters/Spinoza.lean#L1008) |
-| SPN-091 | [A stronger thing at each finite step](texts/Spinoza.md#spn-091) | IVp3, IVa1 | [`p4outside`](../corpus/chapters/Spinoza.lean#L1028) |
-| SPN-092 | [Bodily opposition and the force of a checking affect](texts/Spinoza.md#spn-092) | IVp7 and corollary, IIp12, IIIp5 | [`p4check`](../corpus/chapters/Spinoza.lean#L1038) |
-| SPN-093 | [Truth considered apart from affective force](texts/Spinoza.md#spn-093) | IVp14, IVp7–8 | [`p4truth`](../corpus/chapters/Spinoza.lean#L1049) |
-| SPN-094 | [A rational desire can be overpowered](texts/Spinoza.md#spn-094) | IVp15, IVp3 and IVp7 | [`p4overcome`](../corpus/chapters/Spinoza.lean#L1061) |
-| SPN-095 | [Testing the converse of the restraint condition](texts/Spinoza.md#spn-095) | IVp7, IVp15 | [`p4forceGap`](../corpus/chapters/Spinoza.lean#L1070) |
-| SPN-096 | [Virtue and an adequate determination](texts/Spinoza.md#spn-096) | IVp23, IVd8, IIIp1 and IIIp3 | [`p4virtue`](../corpus/chapters/Spinoza.lean#L1093) |
-| SPN-097 | [Reason and the pursuit of one's true interest](texts/Spinoza.md#spn-097) | IVp24, IVp22c, IIIp3 | [`p4reason`](../corpus/chapters/Spinoza.lean#L1099) |
-| SPN-098 | [Knowing God as the highest cognitive good](texts/Spinoza.md#spn-098) | IVp28, IVp26–27, Ip15 | [`p4highest`](../corpus/chapters/Spinoza.lean#L1107) |
-| SPN-099 | [One highest good available to all](texts/Spinoza.md#spn-099) | IVp36, IVp28, IIp47 | [`p4shared`](../corpus/chapters/Spinoza.lean#L1113) |
-| SPN-100 | [The shared benefit of rational action](texts/Spinoza.md#spn-100) | IVp35, IVp19 and IVp31c | [`p4agreement`](../corpus/chapters/Spinoza.lean#L1121) |
-| SPN-101 | [Seeking understanding for others](texts/Spinoza.md#spn-101) | IVp37, IVp35c1 and IVp26 | [`p4others`](../corpus/chapters/Spinoza.lean#L1129) |
-| SPN-102 | [Common access without mutual concern](texts/Spinoza.md#spn-102) | IVp36–37 | [`p4shareGap`](../corpus/chapters/Spinoza.lean#L1139) |
-| SPN-103 | [Common law without fear as motive](texts/Spinoza.md#spn-103) | IVp73, IVp37s2 and IVp63 | [`p4citizen`](../corpus/chapters/Spinoza.lean#L1145) |
-| SPN-104 | [Civil freedom under an additional opportunity criterion](texts/Spinoza.md#spn-104) | IVp73 | [`p4civilPower`](../corpus/chapters/Spinoza.lean#L1161) |
-| SPN-105 | [What clarity excludes in a given determination](texts/Spinoza.md#spn-105) | Vp3, IIp21s, IIIp3 | [`p5clear`](../corpus/chapters/Spinoza.lean#L1169) |
-| SPN-106 | [Some understanding of each affect](texts/Spinoza.md#spn-106) | Vp4c and scholium, Vp3 | [`p5aspects`](../corpus/chapters/Spinoza.lean#L1179) |
-| SPN-107 | [Partial understanding and a residual passion](texts/Spinoza.md#spn-107) | Vp4s, Vp3 | [`p5partial`](../corpus/chapters/Spinoza.lean#L1188) |
-| SPN-108 | [Referring images to the idea of God](texts/Spinoza.md#spn-108) | Vp14, Vp4 and Ip15 | [`p5towards`](../corpus/chapters/Spinoza.lean#L1194) |
-| SPN-109 | [Self-understanding and love toward God](texts/Spinoza.md#spn-109) | Vp15, Vp14, IIIp53 and III Definitions of the Affects 6 | [`p5self`](../corpus/chapters/Spinoza.lean#L1201) |
-| SPN-110 | [No love or hatred requiring a transition](texts/Spinoza.md#spn-110) | Vp17c, Ip20c2 and III Definitions of the Affects 2–3 | [`p5transition`](../corpus/chapters/Spinoza.lean#L1212) |
-| SPN-111 | [Imagination and memory depend on bodily duration](texts/Spinoza.md#spn-111) | Vp21, IIp17s and IIp18s | [`p5memory`](../corpus/chapters/Spinoza.lean#L1219) |
-| SPN-112 | [An eternal aspect of mind](texts/Spinoza.md#spn-112) | Vp23, Vp22 and IIp13 | [`p5remains`](../corpus/chapters/Spinoza.lean#L1224) |
-| SPN-113 | [Eternity distinguished from persistence of memory](texts/Spinoza.md#spn-113) | Vp23s, Vp21 and Vp34s | [`p5duration`](../corpus/chapters/Spinoza.lean#L1232) |
-| SPN-114 | [Intuition and the highest object](texts/Spinoza.md#spn-114) | Vp25, Vp24, IVp28 and IIp40s2 | [`p5third`](../corpus/chapters/Spinoza.lean#L1262) |
-| SPN-115 | [Acquiescence in the exercise of understanding](texts/Spinoza.md#spn-115) | Vp27, Vp25 and III Definitions of the Affects 25 | [`p5joy`](../corpus/chapters/Spinoza.lean#L1266) |
-| SPN-116 | [Sources of the desire for intuitive knowledge](texts/Spinoza.md#spn-116) | Vp28, IIp40s2 | [`p5origin`](../corpus/chapters/Spinoza.lean#L1275) |
-| SPN-117 | [Delight accompanied by the idea of an eternal cause](texts/Spinoza.md#spn-117) | Vp32 and corollary, Vp27 and Vp30 | [`p5intellectual`](../corpus/chapters/Spinoza.lean#L1284) |
-| SPN-118 | [Eternity along a necessary dependence](texts/Spinoza.md#spn-118) | Vp33, Vp31 and Ia3 | [`p5ever`](../corpus/chapters/Spinoza.lean#L1293) |
-| SPN-119 | [Divine self-love without an increase in perfection](texts/Spinoza.md#spn-119) | Vp35, Vp33s and Vp17c | [`p5selfLove`](../corpus/chapters/Spinoza.lean#L1303) |
-| SPN-120 | [The mind's love as divine self-love under a restriction](texts/Spinoza.md#spn-120) | Vp36, Vp32c, Ip25c and IIp11c | [`p5part`](../corpus/chapters/Spinoza.lean#L1312) |
-| SPN-121 | [Restriction need not be identity with the whole](texts/Spinoza.md#spn-121) | Vp36 | [`p5wholeGap`](../corpus/chapters/Spinoza.lean#L1322) |
-| SPN-122 | [Understanding, vulnerability and fear of death](texts/Spinoza.md#spn-122) | Vp38, Vp37, Vp29 and Vp23 | [`p5exposure`](../corpus/chapters/Spinoza.lean#L1329) |
-| SPN-123 | [A practical conclusion without knowledge of eternity](texts/Spinoza.md#spn-123) | Vp41, IVp22c, IVp24 and IVp37 | [`p5priority`](../corpus/chapters/Spinoza.lean#L1339) |
-| SPN-124 | [Blessedness as a virtuous activity](texts/Spinoza.md#spn-124) | Vp42, Vp36s, Vp32c, IIIp3 and IVd8 | [`p5blessed`](../corpus/chapters/Spinoza.lean#L1350) |
-| SPN-125 | [From blessedness to the power of restraint](texts/Spinoza.md#spn-125) | Vp42, Vp3c, Vp32 and Vp38 | [`p5control`](../corpus/chapters/Spinoza.lean#L1358) |
-| SPN-126 | [Why the order of explanation matters](texts/Spinoza.md#spn-126) | Vp42, second step of the proof | [`p5direction`](../corpus/chapters/Spinoza.lean#L1368) |
-| SPN-127 | [Changes in the understanding of a particular affect](texts/Spinoza.md#spn-127) | Vp3c in the proof of Vp42 | [`p5localPower`](../corpus/chapters/Spinoza.lean#L1382) |
-| SPN-128 | [Blessedness and a gain in power over a particular appetite](texts/Spinoza.md#spn-128) | Vp42, second step of the proof, Vp32 and Vp3c | [`p5measured`](../corpus/chapters/Spinoza.lean#L1395) |
-| SPN-129 | [A gain in understanding outside the relevant class](texts/Spinoza.md#spn-129) | Vp42, Vp3c and Vp38 | [`p5scopeGap`](../corpus/chapters/Spinoza.lean#L1408) |
-| SPN-130 | [What a finite checking force can overcome](texts/Spinoza.md#spn-130) | IVp7, IVp3 and the scope of Vp42 | [`p5finitePower`](../corpus/chapters/Spinoza.lean#L1427) |
-| SPN-131 | [A wider range of successful restraint without universal mastery](texts/Spinoza.md#spn-131) | Vp42 read with IVp7 and IVp15 | [`p5exerciseGap`](../corpus/chapters/Spinoza.lean#L1443) |
-| SPN-132 | [Expected secrecy, abstention and self-command](texts/Spinoza.md#spn-132) | III Definitions of the Affects 48, explanation, IIIp56s and Vp42 | [`p5abstention`](../corpus/chapters/Spinoza.lean#L1457) |
-| SPN-133 | [The exercise of a power and the order of explanation](texts/Spinoza.md#spn-133) | Vp42, proposition and conclusion of the proof | [`p5priorityOfJoy`](../corpus/chapters/Spinoza.lean#L1472) |
-| SPN-134 | [Why the act must be related to the power in question](texts/Spinoza.md#spn-134) | Vp42, final inference of the proof | [`p5actGap`](../corpus/chapters/Spinoza.lean#L1482) |
+| SPN-071 | [The affirmation belonging to the essence of the idea](texts/Spinoza.md#spn-071) | IIp49, demonstration with IId2 and IIa3 | [`p2EssenceOfIdea`](../corpus/chapters/Spinoza.lean#L798) |
+| SPN-072 | [This particular affirmation and its idea](texts/Spinoza.md#spn-072) | IIp49, end of the demonstration and corollary | [`p2ThisAffirmation`](../corpus/chapters/Spinoza.lean#L808) |
+| SPN-073 | [What an idea produces through a mind](texts/Spinoza.md#spn-073) | IIIp1, with IIId1–2 and Ip36 | [`p3Effects`](../corpus/chapters/Spinoza.lean#L820) |
+| SPN-074 | [Neither body nor mind determines the other across attributes](texts/Spinoza.md#spn-074) | IIIp2, with IIp6 | [`p3Distinct`](../corpus/chapters/Spinoza.lean#L830) |
+| SPN-075 | [Adequate and inadequate sources of a determination](texts/Spinoza.md#spn-075) | IIIp3, with IIIp1 | [`p3source`](../corpus/chapters/Spinoza.lean#L840) |
+| SPN-076 | [From a common notion to an adequately caused effect](texts/Spinoza.md#spn-076) | IIIp1, application of IIp38 and IIp40 | [`p3CommonAction`](../corpus/chapters/Spinoza.lean#L848) |
+| SPN-077 | [An internal principle cannot destroy what it affirms](texts/Spinoza.md#spn-077) | IIIp4, demonstration | [`p3External`](../corpus/chapters/Spinoza.lean#L863) |
+| SPN-078 | [Destructive opposition and coexistence](texts/Spinoza.md#spn-078) | IIIp5, with IIIp4 | [`p3Contrary`](../corpus/chapters/Spinoza.lean#L868) |
+| SPN-079 | [The positive step to striving](texts/Spinoza.md#spn-079) | IIIp6, with IIIp4–5 and Ip25c, Ip34 | [`p3Conatus`](../corpus/chapters/Spinoza.lean#L875) |
+| SPN-080 | [Incompatibility does not entail active resistance](texts/Spinoza.md#spn-080) | IIIp6, test of the positive step | [`p3ConatusGap`](../corpus/chapters/Spinoza.lean#L882) |
+| SPN-081 | [Striving and actual essence under an identity condition](texts/Spinoza.md#spn-081) | IIIp7, with IIIp6 and Ip29, Ip36 | [`p3Essence`](../corpus/chapters/Spinoza.lean#L892) |
+| SPN-082 | [No expiry fixed by the thing itself](texts/Spinoza.md#spn-082) | IIIp8, with IIIp4 | [`p3Indefinite`](../corpus/chapters/Spinoza.lean#L905) |
+| SPN-083 | [Indefinite striving with a finite lifetime](texts/Spinoza.md#spn-083) | IIIp8, test of duration | [`p3FiniteLife`](../corpus/chapters/Spinoza.lean#L914) |
+| SPN-084 | [Awareness of one's striving](texts/Spinoza.md#spn-084) | IIIp9, via IIIp7 and IIp23 | [`p3Awareness`](../corpus/chapters/Spinoza.lean#L927) |
+| SPN-085 | [Directions of change in bodily and mental power](texts/Spinoza.md#spn-085) | IIIp11 and scholium, with IIp7 | [`p3Transition`](../corpus/chapters/Spinoza.lean#L946) |
+| SPN-086 | [Co-affection and the return of an affect](texts/Spinoza.md#spn-086) | IIIp14, with IIp18 | [`p3Association`](../corpus/chapters/Spinoza.lean#L968) |
+| SPN-087 | [A neutral cue and an accidental affective cause](texts/Spinoza.md#spn-087) | IIIp15, with IIIp14 | [`p3Accident`](../corpus/chapters/Spinoza.lean#L975) |
+| SPN-088 | [Imitation of affects and prior neutrality](texts/Spinoza.md#spn-088) | IIIp27, with IIp16–17 | [`p3Imitation`](../corpus/chapters/Spinoza.lean#L988) |
+| SPN-089 | [Joy in contemplating one's activity](texts/Spinoza.md#spn-089) | IIIp58, with IIIp53 and IIp43 | [`p3ActiveJoy`](../corpus/chapters/Spinoza.lean#L1003) |
+| SPN-090 | [Which primary affects can be active](texts/Spinoza.md#spn-090) | IIIp59, with IIIp11s | [`p3ActiveKinds`](../corpus/chapters/Spinoza.lean#L1011) |
+| SPN-091 | [A stronger thing at each finite step](texts/Spinoza.md#spn-091) | IVp3, IVa1 | [`p4outside`](../corpus/chapters/Spinoza.lean#L1031) |
+| SPN-092 | [Bodily opposition and the force of a checking affect](texts/Spinoza.md#spn-092) | IVp7 and corollary, IIp12, IIIp5 | [`p4check`](../corpus/chapters/Spinoza.lean#L1041) |
+| SPN-093 | [Truth considered apart from affective force](texts/Spinoza.md#spn-093) | IVp14, IVp7–8 | [`p4truth`](../corpus/chapters/Spinoza.lean#L1052) |
+| SPN-094 | [A rational desire can be overpowered](texts/Spinoza.md#spn-094) | IVp15, IVp3 and IVp7 | [`p4overcome`](../corpus/chapters/Spinoza.lean#L1064) |
+| SPN-095 | [Testing the converse of the restraint condition](texts/Spinoza.md#spn-095) | IVp7, IVp15 | [`p4forceGap`](../corpus/chapters/Spinoza.lean#L1073) |
+| SPN-096 | [Virtue and an adequate determination](texts/Spinoza.md#spn-096) | IVp23, IVd8, IIIp1 and IIIp3 | [`p4virtue`](../corpus/chapters/Spinoza.lean#L1096) |
+| SPN-097 | [Reason and the pursuit of one's true interest](texts/Spinoza.md#spn-097) | IVp24, IVp22c, IIIp3 | [`p4reason`](../corpus/chapters/Spinoza.lean#L1102) |
+| SPN-098 | [Knowing God as the highest cognitive good](texts/Spinoza.md#spn-098) | IVp28, IVp26–27, Ip15 | [`p4highest`](../corpus/chapters/Spinoza.lean#L1110) |
+| SPN-099 | [One highest good available to all](texts/Spinoza.md#spn-099) | IVp36, IVp28, IIp47 | [`p4shared`](../corpus/chapters/Spinoza.lean#L1116) |
+| SPN-100 | [The shared benefit of rational action](texts/Spinoza.md#spn-100) | IVp35, IVp19 and IVp31c | [`p4agreement`](../corpus/chapters/Spinoza.lean#L1124) |
+| SPN-101 | [Seeking understanding for others](texts/Spinoza.md#spn-101) | IVp37, IVp35c1 and IVp26 | [`p4others`](../corpus/chapters/Spinoza.lean#L1132) |
+| SPN-102 | [Common access without mutual concern](texts/Spinoza.md#spn-102) | IVp36–37 | [`p4shareGap`](../corpus/chapters/Spinoza.lean#L1142) |
+| SPN-103 | [Common law without fear as motive](texts/Spinoza.md#spn-103) | IVp73, IVp37s2 and IVp63 | [`p4citizen`](../corpus/chapters/Spinoza.lean#L1148) |
+| SPN-104 | [Civil freedom under an additional opportunity criterion](texts/Spinoza.md#spn-104) | IVp73 | [`p4civilPower`](../corpus/chapters/Spinoza.lean#L1164) |
+| SPN-105 | [What clarity excludes in a given determination](texts/Spinoza.md#spn-105) | Vp3, IIp21s, IIIp3 | [`p5clear`](../corpus/chapters/Spinoza.lean#L1172) |
+| SPN-106 | [Some understanding of each affect](texts/Spinoza.md#spn-106) | Vp4c and scholium, Vp3 | [`p5aspects`](../corpus/chapters/Spinoza.lean#L1182) |
+| SPN-107 | [Partial understanding and a residual passion](texts/Spinoza.md#spn-107) | Vp4s, Vp3 | [`p5partial`](../corpus/chapters/Spinoza.lean#L1191) |
+| SPN-108 | [Referring images to the idea of God](texts/Spinoza.md#spn-108) | Vp14, Vp4 and Ip15 | [`p5towards`](../corpus/chapters/Spinoza.lean#L1197) |
+| SPN-109 | [Self-understanding and love toward God](texts/Spinoza.md#spn-109) | Vp15, Vp14, IIIp53 and III Definitions of the Affects 6 | [`p5self`](../corpus/chapters/Spinoza.lean#L1204) |
+| SPN-110 | [No love or hatred requiring a transition](texts/Spinoza.md#spn-110) | Vp17c, Ip20c2 and III Definitions of the Affects 2–3 | [`p5transition`](../corpus/chapters/Spinoza.lean#L1215) |
+| SPN-111 | [Imagination and memory depend on bodily duration](texts/Spinoza.md#spn-111) | Vp21, IIp17s and IIp18s | [`p5memory`](../corpus/chapters/Spinoza.lean#L1222) |
+| SPN-112 | [An eternal aspect of mind](texts/Spinoza.md#spn-112) | Vp23, Vp22 and IIp13 | [`p5remains`](../corpus/chapters/Spinoza.lean#L1227) |
+| SPN-113 | [Eternity distinguished from persistence of memory](texts/Spinoza.md#spn-113) | Vp23s, Vp21 and Vp34s | [`p5duration`](../corpus/chapters/Spinoza.lean#L1235) |
+| SPN-114 | [Intuition and the highest object](texts/Spinoza.md#spn-114) | Vp25, Vp24, IVp28 and IIp40s2 | [`p5third`](../corpus/chapters/Spinoza.lean#L1265) |
+| SPN-115 | [Acquiescence in the exercise of understanding](texts/Spinoza.md#spn-115) | Vp27, Vp25 and III Definitions of the Affects 25 | [`p5joy`](../corpus/chapters/Spinoza.lean#L1269) |
+| SPN-116 | [Sources of the desire for intuitive knowledge](texts/Spinoza.md#spn-116) | Vp28, IIp40s2 | [`p5origin`](../corpus/chapters/Spinoza.lean#L1278) |
+| SPN-117 | [Delight accompanied by the idea of an eternal cause](texts/Spinoza.md#spn-117) | Vp32 and corollary, Vp27 and Vp30 | [`p5intellectual`](../corpus/chapters/Spinoza.lean#L1287) |
+| SPN-118 | [Eternity along a necessary dependence](texts/Spinoza.md#spn-118) | Vp33, Vp31 and Ia3 | [`p5ever`](../corpus/chapters/Spinoza.lean#L1296) |
+| SPN-119 | [Divine self-love without an increase in perfection](texts/Spinoza.md#spn-119) | Vp35, Vp33s and Vp17c | [`p5selfLove`](../corpus/chapters/Spinoza.lean#L1306) |
+| SPN-120 | [The mind's love as divine self-love under a restriction](texts/Spinoza.md#spn-120) | Vp36, Vp32c, Ip25c and IIp11c | [`p5part`](../corpus/chapters/Spinoza.lean#L1315) |
+| SPN-121 | [Restriction need not be identity with the whole](texts/Spinoza.md#spn-121) | Vp36 | [`p5wholeGap`](../corpus/chapters/Spinoza.lean#L1325) |
+| SPN-122 | [Understanding, vulnerability and fear of death](texts/Spinoza.md#spn-122) | Vp38, Vp37, Vp29 and Vp23 | [`p5exposure`](../corpus/chapters/Spinoza.lean#L1332) |
+| SPN-123 | [A practical conclusion without knowledge of eternity](texts/Spinoza.md#spn-123) | Vp41, IVp22c, IVp24 and IVp37 | [`p5priority`](../corpus/chapters/Spinoza.lean#L1342) |
+| SPN-124 | [Blessedness as a virtuous activity](texts/Spinoza.md#spn-124) | Vp42, Vp36s, Vp32c, IIIp3 and IVd8 | [`p5blessed`](../corpus/chapters/Spinoza.lean#L1353) |
+| SPN-125 | [From blessedness to the power of restraint](texts/Spinoza.md#spn-125) | Vp42, Vp3c, Vp32 and Vp38 | [`p5control`](../corpus/chapters/Spinoza.lean#L1361) |
+| SPN-126 | [Enjoyment of intellectual love and command of the affects](texts/Spinoza.md#spn-126) | Vp42, second part of the demonstration, citing Vp32, Vp3c and Vp38 | [`p5comparisons`](../corpus/chapters/Spinoza.lean#L1372) |
+| SPN-127 | [Changes in the understanding of a particular affect](texts/Spinoza.md#spn-127) | Vp3c in the proof of Vp42 | [`p5localPower`](../corpus/chapters/Spinoza.lean#L1388) |
+| SPN-128 | [Blessedness and a gain in power over a particular appetite](texts/Spinoza.md#spn-128) | Vp42, second step of the proof, Vp32 and Vp3c | [`p5measured`](../corpus/chapters/Spinoza.lean#L1401) |
+| SPN-129 | [A gain in understanding outside the relevant class](texts/Spinoza.md#spn-129) | Vp42, Vp3c and Vp38 | [`p5scopeGap`](../corpus/chapters/Spinoza.lean#L1414) |
+| SPN-130 | [What a finite checking force can overcome](texts/Spinoza.md#spn-130) | IVp7, IVp3 and the scope of Vp42 | [`p5finitePower`](../corpus/chapters/Spinoza.lean#L1433) |
+| SPN-131 | [A wider range of successful restraint without universal mastery](texts/Spinoza.md#spn-131) | Vp42 read with IVp7 and IVp15 | [`p5exerciseGap`](../corpus/chapters/Spinoza.lean#L1449) |
+| SPN-132 | [Expected secrecy, abstention and self-command](texts/Spinoza.md#spn-132) | III Definitions of the Affects 48, explanation, IIIp56s and Vp42 | [`p5abstention`](../corpus/chapters/Spinoza.lean#L1463) |
+| SPN-133 | [From comparative power to a capacity for restraint](texts/Spinoza.md#spn-133) | Vp42, demonstration, atque adeo | [`p5powerOverAppetites`](../corpus/chapters/Spinoza.lean#L1477) |
+| SPN-134 | [The act of restraint and enjoyment of blessedness](texts/Spinoza.md#spn-134) | Vp42, proposition and last sentence of the demonstration | [`p5exerciseAndBlessedness`](../corpus/chapters/Spinoza.lean#L1490) |
 
 ## René Descartes · Discours de la méthode
 

@@ -2,7 +2,7 @@
 
 [Chinese philosophy · 中國哲學](CHINESE.md) · [Index](INDEX.md) · [Earlier selections](texts/Corpus.md) · [Editions](SOURCES.md) · [Notation](../corpus/chapters/README.md)
 
-Each row groups readings by question. Arrows and the tables headed “Directly uses” record proof dependencies. Branch order follows the questions addressed by the selections. The selections cover parts of each author’s work.
+Each row groups passages from the selected texts. Arrows and the tables headed “Directly uses” record dependencies between proofs.
 
 [Spinoza](#spinoza) · [Descartes](#descartes) · [Marx](#marx) · [Aristotle](#aristotle) · [Leibniz](#leibniz) · [Hume](#hume) · [Husserl](#husserl)
 
@@ -52,7 +52,7 @@ flowchart TD
   SPN124["SPN-124 · p5blessed"] --> SPN125["SPN-125 · p5control"]
   SPN125["SPN-125 · p5control"] --> SPN128["SPN-128 · p5measured"]
   SPN127["SPN-127 · p5localPower"] --> SPN128["SPN-128 · p5measured"]
-  SPN126["SPN-126 · p5direction"] --> SPN133["SPN-133 · p5priorityOfJoy"]
+  SPN126["SPN-126 · p5comparisons"] --> SPN133["SPN-133 · p5powerOverAppetites"]
 ~~~
 
 <details>
@@ -106,43 +106,43 @@ flowchart TD
 | [SPN-067](texts/Spinoza.md#spn-067) | [SPN-066](texts/Spinoza.md#spn-066) | [p2ImageTest](../corpus/chapters/Spinoza.lean#L755) |
 | [SPN-069](texts/Spinoza.md#spn-069) | [SPN-065](texts/Spinoza.md#spn-065) | [p2Higher](../corpus/chapters/Spinoza.lean#L783) |
 | [SPN-070](texts/Spinoza.md#spn-070) | [SPN-065](texts/Spinoza.md#spn-065) | [p2Certainty](../corpus/chapters/Spinoza.lean#L789) |
-| [SPN-074](texts/Spinoza.md#spn-074) | [SPN-055](texts/Spinoza.md#spn-055) | [p3Distinct](../corpus/chapters/Spinoza.lean#L827) |
-| [SPN-076](texts/Spinoza.md#spn-076) | [SPN-068](texts/Spinoza.md#spn-068) · [SPN-073](texts/Spinoza.md#spn-073) | [p3CommonAction](../corpus/chapters/Spinoza.lean#L845) |
-| [SPN-078](texts/Spinoza.md#spn-078) | [SPN-077](texts/Spinoza.md#spn-077) | [p3Contrary](../corpus/chapters/Spinoza.lean#L865) |
-| [SPN-079](texts/Spinoza.md#spn-079) | [SPN-078](texts/Spinoza.md#spn-078) | [p3Conatus](../corpus/chapters/Spinoza.lean#L872) |
-| [SPN-081](texts/Spinoza.md#spn-081) | [SPN-079](texts/Spinoza.md#spn-079) | [p3Essence](../corpus/chapters/Spinoza.lean#L889) |
-| [SPN-082](texts/Spinoza.md#spn-082) | [SPN-077](texts/Spinoza.md#spn-077) | [p3Indefinite](../corpus/chapters/Spinoza.lean#L902) |
-| [SPN-083](texts/Spinoza.md#spn-083) | [SPN-077](texts/Spinoza.md#spn-077) · [SPN-082](texts/Spinoza.md#spn-082) | [p3FiniteLife](../corpus/chapters/Spinoza.lean#L911) |
-| [SPN-084](texts/Spinoza.md#spn-084) | [SPN-064](texts/Spinoza.md#spn-064) · [SPN-081](texts/Spinoza.md#spn-081) | [p3Awareness](../corpus/chapters/Spinoza.lean#L924) |
-| [SPN-086](texts/Spinoza.md#spn-086) | [SPN-063](texts/Spinoza.md#spn-063) | [p3Association](../corpus/chapters/Spinoza.lean#L965) |
-| [SPN-087](texts/Spinoza.md#spn-087) | [SPN-086](texts/Spinoza.md#spn-086) | [p3Accident](../corpus/chapters/Spinoza.lean#L972) |
-| [SPN-088](texts/Spinoza.md#spn-088) | [SPN-062](texts/Spinoza.md#spn-062) | [p3Imitation](../corpus/chapters/Spinoza.lean#L985) |
-| [SPN-089](texts/Spinoza.md#spn-089) | [SPN-070](texts/Spinoza.md#spn-070) | [p3ActiveJoy](../corpus/chapters/Spinoza.lean#L1000) |
-| [SPN-093](texts/Spinoza.md#spn-093) | [SPN-092](texts/Spinoza.md#spn-092) | [p4truth](../corpus/chapters/Spinoza.lean#L1049) |
-| [SPN-096](texts/Spinoza.md#spn-096) | [SPN-075](texts/Spinoza.md#spn-075) | [p4virtue](../corpus/chapters/Spinoza.lean#L1093) |
-| [SPN-097](texts/Spinoza.md#spn-097) | [SPN-096](texts/Spinoza.md#spn-096) | [p4reason](../corpus/chapters/Spinoza.lean#L1099) |
-| [SPN-098](texts/Spinoza.md#spn-098) | [SPN-020](texts/Spinoza.md#spn-020) | [p4highest](../corpus/chapters/Spinoza.lean#L1107) |
-| [SPN-099](texts/Spinoza.md#spn-099) | [SPN-098](texts/Spinoza.md#spn-098) | [p4shared](../corpus/chapters/Spinoza.lean#L1113) |
-| [SPN-101](texts/Spinoza.md#spn-101) | [SPN-097](texts/Spinoza.md#spn-097) | [p4others](../corpus/chapters/Spinoza.lean#L1129) |
-| [SPN-103](texts/Spinoza.md#spn-103) | [SPN-097](texts/Spinoza.md#spn-097) · [SPN-101](texts/Spinoza.md#spn-101) | [p4citizen](../corpus/chapters/Spinoza.lean#L1145) |
-| [SPN-105](texts/Spinoza.md#spn-105) | [SPN-075](texts/Spinoza.md#spn-075) | [p5clear](../corpus/chapters/Spinoza.lean#L1169) |
-| [SPN-106](texts/Spinoza.md#spn-106) | [SPN-105](texts/Spinoza.md#spn-105) | [p5aspects](../corpus/chapters/Spinoza.lean#L1179) |
-| [SPN-108](texts/Spinoza.md#spn-108) | [SPN-020](texts/Spinoza.md#spn-020) | [p5towards](../corpus/chapters/Spinoza.lean#L1194) |
-| [SPN-109](texts/Spinoza.md#spn-109) | [SPN-108](texts/Spinoza.md#spn-108) | [p5self](../corpus/chapters/Spinoza.lean#L1201) |
-| [SPN-113](texts/Spinoza.md#spn-113) | [SPN-111](texts/Spinoza.md#spn-111) · [SPN-112](texts/Spinoza.md#spn-112) | [p5duration](../corpus/chapters/Spinoza.lean#L1232) |
-| [SPN-114](texts/Spinoza.md#spn-114) | [SPN-098](texts/Spinoza.md#spn-098) | [p5third](../corpus/chapters/Spinoza.lean#L1262) |
-| [SPN-115](texts/Spinoza.md#spn-115) | [SPN-114](texts/Spinoza.md#spn-114) | [p5joy](../corpus/chapters/Spinoza.lean#L1266) |
-| [SPN-117](texts/Spinoza.md#spn-117) | [SPN-115](texts/Spinoza.md#spn-115) | [p5intellectual](../corpus/chapters/Spinoza.lean#L1284) |
-| [SPN-118](texts/Spinoza.md#spn-118) | [SPN-117](texts/Spinoza.md#spn-117) | [p5ever](../corpus/chapters/Spinoza.lean#L1293) |
-| [SPN-119](texts/Spinoza.md#spn-119) | [SPN-110](texts/Spinoza.md#spn-110) | [p5selfLove](../corpus/chapters/Spinoza.lean#L1303) |
-| [SPN-120](texts/Spinoza.md#spn-120) | [SPN-117](texts/Spinoza.md#spn-117) | [p5part](../corpus/chapters/Spinoza.lean#L1312) |
-| [SPN-123](texts/Spinoza.md#spn-123) | [SPN-101](texts/Spinoza.md#spn-101) | [p5priority](../corpus/chapters/Spinoza.lean#L1339) |
-| [SPN-124](texts/Spinoza.md#spn-124) | [SPN-096](texts/Spinoza.md#spn-096) · [SPN-117](texts/Spinoza.md#spn-117) | [p5blessed](../corpus/chapters/Spinoza.lean#L1350) |
-| [SPN-125](texts/Spinoza.md#spn-125) | [SPN-124](texts/Spinoza.md#spn-124) | [p5control](../corpus/chapters/Spinoza.lean#L1358) |
-| [SPN-128](texts/Spinoza.md#spn-128) | [SPN-125](texts/Spinoza.md#spn-125) · [SPN-127](texts/Spinoza.md#spn-127) | [p5measured](../corpus/chapters/Spinoza.lean#L1395) |
-| [SPN-131](texts/Spinoza.md#spn-131) | [SPN-130](texts/Spinoza.md#spn-130) | [p5exerciseGap](../corpus/chapters/Spinoza.lean#L1443) |
-| [SPN-133](texts/Spinoza.md#spn-133) | [SPN-126](texts/Spinoza.md#spn-126) | [p5priorityOfJoy](../corpus/chapters/Spinoza.lean#L1472) |
-| [SPN-134](texts/Spinoza.md#spn-134) | [SPN-126](texts/Spinoza.md#spn-126) | [p5actGap](../corpus/chapters/Spinoza.lean#L1482) |
+| [SPN-072](texts/Spinoza.md#spn-072) | [SPN-071](texts/Spinoza.md#spn-071) | [p2ThisAffirmation](../corpus/chapters/Spinoza.lean#L808) |
+| [SPN-074](texts/Spinoza.md#spn-074) | [SPN-055](texts/Spinoza.md#spn-055) | [p3Distinct](../corpus/chapters/Spinoza.lean#L830) |
+| [SPN-076](texts/Spinoza.md#spn-076) | [SPN-068](texts/Spinoza.md#spn-068) · [SPN-073](texts/Spinoza.md#spn-073) | [p3CommonAction](../corpus/chapters/Spinoza.lean#L848) |
+| [SPN-078](texts/Spinoza.md#spn-078) | [SPN-077](texts/Spinoza.md#spn-077) | [p3Contrary](../corpus/chapters/Spinoza.lean#L868) |
+| [SPN-079](texts/Spinoza.md#spn-079) | [SPN-078](texts/Spinoza.md#spn-078) | [p3Conatus](../corpus/chapters/Spinoza.lean#L875) |
+| [SPN-081](texts/Spinoza.md#spn-081) | [SPN-079](texts/Spinoza.md#spn-079) | [p3Essence](../corpus/chapters/Spinoza.lean#L892) |
+| [SPN-082](texts/Spinoza.md#spn-082) | [SPN-077](texts/Spinoza.md#spn-077) | [p3Indefinite](../corpus/chapters/Spinoza.lean#L905) |
+| [SPN-083](texts/Spinoza.md#spn-083) | [SPN-077](texts/Spinoza.md#spn-077) · [SPN-082](texts/Spinoza.md#spn-082) | [p3FiniteLife](../corpus/chapters/Spinoza.lean#L914) |
+| [SPN-084](texts/Spinoza.md#spn-084) | [SPN-064](texts/Spinoza.md#spn-064) · [SPN-081](texts/Spinoza.md#spn-081) | [p3Awareness](../corpus/chapters/Spinoza.lean#L927) |
+| [SPN-086](texts/Spinoza.md#spn-086) | [SPN-063](texts/Spinoza.md#spn-063) | [p3Association](../corpus/chapters/Spinoza.lean#L968) |
+| [SPN-087](texts/Spinoza.md#spn-087) | [SPN-086](texts/Spinoza.md#spn-086) | [p3Accident](../corpus/chapters/Spinoza.lean#L975) |
+| [SPN-088](texts/Spinoza.md#spn-088) | [SPN-062](texts/Spinoza.md#spn-062) | [p3Imitation](../corpus/chapters/Spinoza.lean#L988) |
+| [SPN-089](texts/Spinoza.md#spn-089) | [SPN-070](texts/Spinoza.md#spn-070) | [p3ActiveJoy](../corpus/chapters/Spinoza.lean#L1003) |
+| [SPN-093](texts/Spinoza.md#spn-093) | [SPN-092](texts/Spinoza.md#spn-092) | [p4truth](../corpus/chapters/Spinoza.lean#L1052) |
+| [SPN-096](texts/Spinoza.md#spn-096) | [SPN-075](texts/Spinoza.md#spn-075) | [p4virtue](../corpus/chapters/Spinoza.lean#L1096) |
+| [SPN-097](texts/Spinoza.md#spn-097) | [SPN-096](texts/Spinoza.md#spn-096) | [p4reason](../corpus/chapters/Spinoza.lean#L1102) |
+| [SPN-098](texts/Spinoza.md#spn-098) | [SPN-020](texts/Spinoza.md#spn-020) | [p4highest](../corpus/chapters/Spinoza.lean#L1110) |
+| [SPN-099](texts/Spinoza.md#spn-099) | [SPN-098](texts/Spinoza.md#spn-098) | [p4shared](../corpus/chapters/Spinoza.lean#L1116) |
+| [SPN-101](texts/Spinoza.md#spn-101) | [SPN-097](texts/Spinoza.md#spn-097) | [p4others](../corpus/chapters/Spinoza.lean#L1132) |
+| [SPN-103](texts/Spinoza.md#spn-103) | [SPN-097](texts/Spinoza.md#spn-097) · [SPN-101](texts/Spinoza.md#spn-101) | [p4citizen](../corpus/chapters/Spinoza.lean#L1148) |
+| [SPN-105](texts/Spinoza.md#spn-105) | [SPN-075](texts/Spinoza.md#spn-075) | [p5clear](../corpus/chapters/Spinoza.lean#L1172) |
+| [SPN-106](texts/Spinoza.md#spn-106) | [SPN-105](texts/Spinoza.md#spn-105) | [p5aspects](../corpus/chapters/Spinoza.lean#L1182) |
+| [SPN-108](texts/Spinoza.md#spn-108) | [SPN-020](texts/Spinoza.md#spn-020) | [p5towards](../corpus/chapters/Spinoza.lean#L1197) |
+| [SPN-109](texts/Spinoza.md#spn-109) | [SPN-108](texts/Spinoza.md#spn-108) | [p5self](../corpus/chapters/Spinoza.lean#L1204) |
+| [SPN-113](texts/Spinoza.md#spn-113) | [SPN-111](texts/Spinoza.md#spn-111) · [SPN-112](texts/Spinoza.md#spn-112) | [p5duration](../corpus/chapters/Spinoza.lean#L1235) |
+| [SPN-114](texts/Spinoza.md#spn-114) | [SPN-098](texts/Spinoza.md#spn-098) | [p5third](../corpus/chapters/Spinoza.lean#L1265) |
+| [SPN-115](texts/Spinoza.md#spn-115) | [SPN-114](texts/Spinoza.md#spn-114) | [p5joy](../corpus/chapters/Spinoza.lean#L1269) |
+| [SPN-117](texts/Spinoza.md#spn-117) | [SPN-115](texts/Spinoza.md#spn-115) | [p5intellectual](../corpus/chapters/Spinoza.lean#L1287) |
+| [SPN-118](texts/Spinoza.md#spn-118) | [SPN-117](texts/Spinoza.md#spn-117) | [p5ever](../corpus/chapters/Spinoza.lean#L1296) |
+| [SPN-119](texts/Spinoza.md#spn-119) | [SPN-110](texts/Spinoza.md#spn-110) | [p5selfLove](../corpus/chapters/Spinoza.lean#L1306) |
+| [SPN-120](texts/Spinoza.md#spn-120) | [SPN-117](texts/Spinoza.md#spn-117) | [p5part](../corpus/chapters/Spinoza.lean#L1315) |
+| [SPN-123](texts/Spinoza.md#spn-123) | [SPN-101](texts/Spinoza.md#spn-101) | [p5priority](../corpus/chapters/Spinoza.lean#L1342) |
+| [SPN-124](texts/Spinoza.md#spn-124) | [SPN-096](texts/Spinoza.md#spn-096) · [SPN-117](texts/Spinoza.md#spn-117) | [p5blessed](../corpus/chapters/Spinoza.lean#L1353) |
+| [SPN-125](texts/Spinoza.md#spn-125) | [SPN-124](texts/Spinoza.md#spn-124) | [p5control](../corpus/chapters/Spinoza.lean#L1361) |
+| [SPN-128](texts/Spinoza.md#spn-128) | [SPN-125](texts/Spinoza.md#spn-125) · [SPN-127](texts/Spinoza.md#spn-127) | [p5measured](../corpus/chapters/Spinoza.lean#L1401) |
+| [SPN-131](texts/Spinoza.md#spn-131) | [SPN-130](texts/Spinoza.md#spn-130) | [p5exerciseGap](../corpus/chapters/Spinoza.lean#L1449) |
+| [SPN-133](texts/Spinoza.md#spn-133) | [SPN-126](texts/Spinoza.md#spn-126) | [p5powerOverAppetites](../corpus/chapters/Spinoza.lean#L1477) |
 
 </details>
 

@@ -24,47 +24,47 @@
 
 ## S2
 
-`Recheck.SpinozaStudy.adviceAtEveryPact`　[Lean 声明与证明](../checks/Spinoza.lean#L36)
+`Recheck.SpinozaStudy.counselAndPact`　[Lean 声明与证明](../checks/Spinoza.lean#L35)
 
-对一切在当事人遇险时劝其行诈的准则，每次可能的缔约都至少有一位当事人被劝行诈，恰在每次可能的缔约都有一位当事人遇险时成立。
+设理性若劝任何人在可借失信免去眼前死险时失信，就如此劝所有人。若这样劝所有人就会劝所有人在约定合力、共有权利时只以诈意立约，后者又等于劝人们不要有共同权利，而理性不会给出这最后的劝告，那么理性不会给任何人最初那项劝告。
 
-**范围**　所有符合条件的劝告都列入。遇险包括可借失信脱险这一条件。
+**范围**　把附释由临危失信转到怀诈立约的一步作为条件。这里所论都是劝告，未断定人实际怎样立约。
 
 ~~~text
-∀ {P C : Type} (possible : C → Prop) (party urgent : P → C → Prop), (∀ (advise : P → C → Prop), (∀ (p : P) (c : C), party p c → urgent p c → advise p c) → ∀ (c : C), possible c → ∃ (p : P), party p c ∧ advise p c) ↔ ∀ (c : C), possible c → ∃ (p : P), party p c ∧ urgent p c
+∀ {P : Type} (counsel atPact : P → Prop) (forbidRights : Prop), (∀ (p : P), counsel p → ∀ (q : P), counsel q) → ((∀ (p : P), counsel p) → ∀ (p : P), atPact p) → ((∀ (p : P), atPact p) → forbidRights) → ¬forbidRights → ∀ (p : P), ¬counsel p
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {P C : Type} (possible : C → Prop) (party urgent : P → C → Prop), Iff (∀ (advise : P → C → Prop), (∀ (p : P) (c : C), party p c → urgent p c → advise p c) → ∀ (c : C), possible c → @Exists P fun (p : P) => And (party p c) (advise p c)) (∀ (c : C), possible c → @Exists P fun (p : P) => And (party p c) (urgent p c))
+∀ {P : Type} (counsel atPact : P → Prop) (forbidRights : Prop), (∀ (p : P), counsel p → ∀ (q : P), counsel q) → ((∀ (p : P), counsel p) → ∀ (p : P), atPact p) → ((∀ (p : P), atPact p) → forbidRights) → Not forbidRights → ∀ (p : P), Not (counsel p)
 ~~~
 
 </details>
 
 ## S3
 
-`Recheck.SpinozaStudy.distinctOccasions`　[Lean 声明与证明](../checks/Spinoza.lean#L51)
+`Recheck.SpinozaStudy.promiseWithoutFraud`　[Lean 声明与证明](../checks/Spinoza.lean#L49)
 
-给定非空的一群人，可以安排两个场合，使遇险者总受劝行诈。在一处人人遇险且受劝，另一处人人都既未遇险也未受劝。于是确实有人受过劝，却并非每次都有人受劝。
+若一项许诺作出后察觉履约会遭受重大损害，便可以解除它。若有一项许诺原无诈意，事后才察觉此害，就有一项许诺原无诈意而事后可解除。由事后可以解除便一概倒推出最初有诈意的说法也随之不成立。
 
-**范围**　同一批人参加两次，按场合分别记录危险和劝告。
+**范围**　限《神学政治论》第十六章二十天不进食的例子，所说损害按许诺者后来所见，所说许可按自然权利。
 
 ~~~text
-∀ {P : Type}, P → ∃ (urgent : P → Bool → Prop), ∃ (advise : P → Bool → Prop), (∀ (p : P) (c : Bool), urgent p c → advise p c) ∧ (∀ (p : P), urgent p true ∧ advise p true) ∧ (∀ (p : P), ¬urgent p false ∧ ¬advise p false) ∧ (∃ (p : P), ∃ (c : Bool), advise p c) ∧ ¬∀ (c : Bool), ∃ (p : P), advise p c
+∀ {I : Type} (fraud : I → Prop) (sawHarm mayBreak : I → Nat → Prop) (made : I → Nat), (∀ (i : I) (t : Nat), made i < t → sawHarm i t → mayBreak i t) → (∃ (i : I), ∃ (t : Nat), ¬fraud i ∧ made i < t ∧ sawHarm i t) → (∃ (i : I), ∃ (t : Nat), ¬fraud i ∧ made i < t ∧ mayBreak i t) ∧ ¬∀ (i : I) (t : Nat), made i < t → mayBreak i t → fraud i
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {P : Type}, P → @Exists (P → Bool → Prop) fun (urgent : P → Bool → Prop) => @Exists (P → Bool → Prop) fun (advise : P → Bool → Prop) => And (∀ (p : P) (c : Bool), urgent p c → advise p c) (And (∀ (p : P), And (urgent p true) (advise p true)) (And (∀ (p : P), And (Not (urgent p false)) (Not (advise p false))) (And (@Exists P fun (p : P) => @Exists Bool fun (c : Bool) => advise p c) (Not (∀ (c : Bool), @Exists P fun (p : P) => advise p c)))))
+∀ {I : Type} (fraud : I → Prop) (sawHarm mayBreak : I → Nat → Prop) (made : I → Nat), (∀ (i : I) (t : Nat), @LT.lt Nat instLTNat (made i) t → sawHarm i t → mayBreak i t) → (@Exists I fun (i : I) => @Exists Nat fun (t : Nat) => And (Not (fraud i)) (And (@LT.lt Nat instLTNat (made i) t) (sawHarm i t))) → And (@Exists I fun (i : I) => @Exists Nat fun (t : Nat) => And (Not (fraud i)) (And (@LT.lt Nat instLTNat (made i) t) (mayBreak i t))) (Not (∀ (i : I) (t : Nat), @LT.lt Nat instLTNat (made i) t → mayBreak i t → fraud i))
 ~~~
 
 </details>
 
 ## S4
 
-`Recheck.SpinozaStudy.oneCouncillor`　[Lean 声明与证明](../checks/Spinoza.lean#L72)
+`Recheck.SpinozaStudy.oneCouncillor`　[Lean 声明与证明](../checks/Spinoza.lean#L67)
 
 一位顾问把反对改为赞成，票数从不足一百变为至少一百，当且仅当其他各族已给九十九票，本族其余顾问全都赞成。
 
@@ -84,7 +84,7 @@
 
 ## S5
 
-`Recheck.SpinozaStudy.togetherOnList`　[Lean 声明与证明](../checks/Spinoza.lean#L92)
+`Recheck.SpinozaStudy.togetherOnList`　[Lean 声明与证明](../checks/Spinoza.lean#L87)
 
 若可达到的场合非空，每个形象都有可建立联系的场合，又能将任意两个场合已建立的联系一同保留到某个场合，则任意给定的有限形象清单都可在一个场合中全部建立联系。
 
@@ -104,7 +104,7 @@
 
 ## S6
 
-`Recheck.SpinozaStudy.withoutLastImage`　[Lean 声明与证明](../checks/Spinoza.lean#L110)
+`Recheck.SpinozaStudy.withoutLastImage`　[Lean 声明与证明](../checks/Spinoza.lean#L105)
 
 可用自然数编号场合和形象，使每个形象都能建立联系，任意两场合的联系也都能在一个场合里保留。任意有限清单都能在一次思考中全部建立联系，却没有一次思考能把所有形象都联系起来。
 
@@ -124,7 +124,7 @@
 
 ## S7
 
-`Recheck.SpinozaStudy.degreesOfLove`　[Lean 声明与证明](../checks/Spinoza.lean#L130)
+`Recheck.SpinozaStudy.degreesOfLove`　[Lean 声明与证明](../checks/Spinoza.lean#L125)
 
 设理解自己和情感会使人喜悦并伴有神作原因的观念，二者合起来恰是爱神的条件。又设两次都有此理解时，理解更多则喜悦更大，两次都伴有神作原因的观念时，喜悦更大则爱更深。若两次都理解而后一次理解更多，则两次都爱神且后一次爱得更深。
 
@@ -144,7 +144,7 @@
 
 ## S8
 
-`Recheck.SpinozaStudy.fullSupport`　[Lean 声明与证明](../checks/Spinoza.lean#L147)
+`Recheck.SpinozaStudy.fullSupport`　[Lean 声明与证明](../checks/Spinoza.lean#L142)
 
 若凡能滋养乙的形象都能滋养甲，另有形象能滋养甲却不能滋养乙时，甲就比乙更占据心灵，那么由所有形象都能滋养爱神，可知它比任何一种漏掉至少一个形象的情感都更占据心灵。
 
@@ -164,7 +164,7 @@
 
 ## S9
 
-`Recheck.SpinozaStudy.equalSupports`　[Lean 声明与证明](../checks/Spinoza.lean#L157)
+`Recheck.SpinozaStudy.equalSupports`　[Lean 声明与证明](../checks/Spinoza.lean#L152)
 
 可使两种情感都受全部两个形象滋养，满足“所受滋养的形象范围严格包含另一种时就占据心灵更多”，同时没有任何一种比其余所有情感都更占据心灵。
 
@@ -184,7 +184,7 @@
 
 ## S10
 
-`Recheck.SpinozaStudy.sadnessAsUnderstood`　[Lean 声明与证明](../checks/Spinoza.lean#L171)
+`Recheck.SpinozaStudy.sadnessAsUnderstood`　[Lean 声明与证明](../checks/Spinoza.lean#L166)
 
 设某一面已被理解就不再受动，悲哀须是被动的，恨须有悲哀，而且理解带来喜悦。于是就每一已理解的方面都没有悲哀，也都没有恨且有喜悦。
 
@@ -204,7 +204,7 @@
 
 ## S11
 
-`Recheck.SpinozaStudy.activeDesire`　[Lean 声明与证明](../checks/Spinoza.lean#L183)
+`Recheck.SpinozaStudy.activeDesire`　[Lean 声明与证明](../checks/Spinoza.lean#L178)
 
 可以让理解排除受动，悲哀必为受动，凡不受动必有喜悦或欲望。在标为真的一面已理解，不再悲哀，有欲望却没有喜悦，标为假的另一面仍有悲哀。
 
@@ -224,7 +224,7 @@
 
 ## S12
 
-`Recheck.SpinozaStudy.reciprocalAim`　[Lean 声明与证明](../checks/Spinoza.lean#L198)
+`Recheck.SpinozaStudy.reciprocalAim`　[Lean 声明与证明](../checks/Spinoza.lean#L193)
 
 若求神回爱就至少设想一种实现，每种设想的实现都有回爱，且在这些设想中回爱会使所爱者毁灭，毁灭又带来悲哀。再设只要有设想的实现而每一种都带来悲哀，就不会去求，则不会求神回爱。
 
@@ -244,7 +244,7 @@
 
 ## S13
 
-`Recheck.SpinozaStudy.consequencesInView`　[Lean 声明与证明](../checks/Spinoza.lean#L212)
+`Recheck.SpinozaStudy.consequencesInView`　[Lean 声明与证明](../checks/Spinoza.lean#L207)
 
 可使可能情形都没有回爱，求回爱须设想至少一种实现，设想的实现都有回爱，毁灭都引致悲哀，有设想的实现且每种都引致悲哀便不会去求。仍可以既有可能情形，又有毁灭的情形，且确实求回爱。
 
@@ -264,7 +264,7 @@
 
 ## S14
 
-`Recheck.SpinozaStudy.fixedInadequate`　[Lean 声明与证明](../checks/Spinoza.lean#L229)
+`Recheck.SpinozaStudy.fixedInadequate`　[Lean 声明与证明](../checks/Spinoza.lean#L224)
 
 设两边各有 a、b 个充分观念，同有 n 个不充分观念且 n 为正。第一边充分观念的份额小于第二边，恰好在 a 小于 b 时。第二边不充分观念的份额小于第一边，也恰好在 a 小于 b 时。
 
@@ -284,7 +284,7 @@
 
 ## S15
 
-`Recheck.SpinozaStudy.smallShare`　[Lean 声明与证明](../checks/Spinoza.lean#L240)
+`Recheck.SpinozaStudy.smallShare`　[Lean 声明与证明](../checks/Spinoza.lean#L235)
 
 任取正整数 n 和 k，都有正数 a 等于 kn，并且 kn 严格小于总数 a 加 n。
 

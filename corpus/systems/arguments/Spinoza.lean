@@ -1,19 +1,19 @@
 namespace Read.Spinoza
 
-/-- IIIp8, IV ax. To test the step to immortality, vary the moment
-    of an external interruption. No duration of its own is built into
-    the striving. The family is an editorial comparison, not a possible
-    worlds semantics for Spinoza's system. -/
-theorem externalLimit :
-    ∃ alive : Nat → Nat → Prop,
-      (∀ n, ∃ x, alive x n) ∧ (∀ x, alive x 0 ∧ ∃ t, ∀ n, t ≤ n → ¬ alive x n) ∧
-      ¬ ∃ x, ∀ n, alive x n := by
-  refine ⟨fun x n => n ≤ x, fun n => ⟨n, Nat.le_refl _⟩,
-    fun x => ⟨Nat.zero_le _, x+1, ?_⟩, ?_⟩
-  · intro n h live
-    omega
-  · rintro ⟨x, all⟩
-    exact Nat.not_succ_le_self x (all (x+1))
+/-- Ethics IIIp4, IIIp8. Follow one thing throughout. At a step with
+    no external destruction, the power by which it exists suffices
+    for its continued existence. Discrete steps are a reconstruction. -/
+theorem externalLimit (present destroyed : Nat → Prop)
+    (start : present 0)
+    (continueAt : ∀ t, present t → ¬ destroyed t → present (t + 1)) :
+    ∀ n, (∀ t, t < n → ¬ destroyed t) → present n := by
+  intro n
+  induction n with
+  | zero => exact fun _ => start
+  | succ n ih =>
+    intro clear
+    exact continueAt n (ih (fun t h => clear t (Nat.lt.step h)))
+      (clear n (Nat.lt_succ_self _))
 
 /-- IIp13, physical interlude, lemma 4. Preserving the pattern of
     communication is a premise of the toy model; sharing the original
@@ -68,27 +68,27 @@ theorem deeds {P : Type} (works faithful agrees : P → Prop)
   ⟨sufficient a wa, sufficient b wb, fun all =>
     no ((all a b (sufficient a wa) (sufficient b wb)).mp yes)⟩
 
-/-- TTP XX. Reasons for repeal can be offered before the decision.
-    An enacted change ends the interval during which this particular
-    law binds. The interval and its end are editorial assumptions. -/
-theorem repeal (asks complies : Nat → Prop) (request decision : Nat)
-    (early : request < decision) (proposes : asks request)
-    (obeys : ∀ n, n < decision → complies n) (after : ¬ complies decision) :
-    (∃ n, asks n ∧ complies n) ∧
-    (∀ n, ¬ complies n → decision ≤ n) ∧ ¬ (∀ n, complies n) := by
-  refine ⟨⟨request,proposes,obeys _ early⟩,?_,fun all => after (all _)⟩
-  intro n h
-  exact Nat.le_of_not_gt (fun e => h (obeys _ e))
+/-- TTP XX. The citizen submits a proposal to repeal a law and
+    observes it in the interim. No outcome or date of decision is
+    assumed. Pending includes the submission itself. -/
+theorem repeal {T : Type} (proposes pending observes : T → Prop)
+    (submitted : ∃ t, proposes t ∧ pending t)
+    (interim : ∀ t, pending t → observes t) :
+    ∃ t, proposes t ∧ pending t ∧ observes t := by
+  obtain ⟨t, request, beforeDecision⟩ := submitted
+  exact ⟨t, request, beforeDecision, interim t beforeDecision⟩
 
-/-- TP V.4. Standing willingness is tested here by removing a threat.
-    This operationalization is stronger than observing no armed revolt. -/
-theorem quiet :
-    ∃ (arms complies : Bool → Bool → Prop),
-      (∀ c, ¬ arms c true ∧ complies c true) ∧
-      (∀ t, complies true t) ∧ ¬ complies false false ∧ ¬ arms false false := by
-  exact ⟨fun _ _ => False, fun c t => c = true ∨ t = true,
-    fun _ => ⟨id, Or.inr rfl⟩, fun _ => Or.inl rfl,
-    fun h => h.elim Bool.false_ne_true Bool.false_ne_true, id⟩
+/-- TP V.4. Spinoza describes peace as a virtue arising from
+    strength of mind. Absence of this ground is a distinct premise.
+    The text does not infer its absence from fear alone. -/
+theorem quiet {C : Type} (withoutWar peace fortitude : C → Prop)
+    (ground : ∀ c, peace c → fortitude c)
+    (caseGiven : ∃ c, withoutWar c ∧ ¬ fortitude c) :
+    (∃ c, withoutWar c ∧ ¬ peace c) ∧
+      ¬ (∀ c, withoutWar c → peace c) := by
+  obtain ⟨c, calm, missing⟩ := caseGiven
+  have absent : ¬ peace c := fun h => missing (ground c h)
+  exact ⟨⟨c, calm, absent⟩, fun all => absent (all c calm)⟩
 
 /-- Short Treatise II.23. Suppressing 'only' would exclude the
     survivor posited by the other conditional. -/
@@ -361,11 +361,12 @@ theorem altered_fire : ¬ (
   have bad := (h.2.2 true true false).mpr ⟨rfl,Or.inr rfl⟩
   cases bad
 
-/-- 把每个时刻都有一物在，改成有一物在所有时刻都在。 -/
+/-- 去掉在所考察的时段内没有外因毁灭此物这一项。 -/
 theorem altered_externalLimit : ¬ (
-    ∃ L : Nat → Nat → Prop, (∃ x, ∀ n, L x n) ∧ (∀ x, L x 0 ∧ ∃ t, ∀ n, t ≤ n → ¬ L x n) ∧ ¬ ∃ x, ∀ n, L x n) := by
-  rintro ⟨_,⟨x,h⟩,all,_⟩
-  obtain ⟨t,stop⟩ := (all x).2
-  exact stop t (Nat.le_refl t) (h t)
+    ∀ A D : Nat → Prop, A 0 → (∀ t, A t → ¬ D t → A (t + 1)) → ∀ n, A n) := by
+  intro h
+  have atOne := h (fun t => t = 0) (fun t => t = 0) rfl
+    (fun _ alive no => (no alive).elim) 1
+  exact Nat.noConfusion atOne
 
 end Scope.Spinoza

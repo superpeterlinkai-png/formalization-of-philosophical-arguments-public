@@ -58,6 +58,12 @@
 
 [第 124–126 页](systems/MacFarlane.md)论欲望满足的主体和信念准确的中心。原先分开赋值的几个判断现在要按食物的分配、相信的人和相信的时间算出。第 126 页注 11 所举的三项性质还给组合的范围带来一项限制，表中第 3755 条为这次据原注所作的推论。
 
+## 斯宾诺莎《伦理学》和两部政治著作
+
+[第二部命题 49](../catalog/texts/Spinoza.md#spn-071)从存在和被理解两方面说明肯定同观念的关系。依定义 2，先得出这一肯定属于三角形观念的本质，证明随即说两者是一回事。这里把后一步限制在所论的肯定和观念上。[第三部命题 8](systems/parallel/Spinoza.md#externallimit)从头到尾考察同一物的持续。第五部命题 42 的程度比较限于享有对神的理智之爱。由享有至福说明节制的能力和对已经做到的节制所作的解释，现分条列明。
+
+[第四部命题 72 附释和《神学政治论》第十六章](notes/Spinoza.md#立约时的诈意和后来解除承诺的许可)论及立约时有无诈意，前者谈合力、共有权利的约定，后者举许诺不进食的情形。旧式用一个谓词同时表示两项劝告，现取附释的反证逐步回推。《神学政治论》第二十章没有说公民建议废除的法律后来怎样裁决。《政治论》V.4 以心灵的坚毅说明和平，原稿另设的两城已经撤去。
+
 ## 对照表
 
 旧题本与判词原样保留。下列新式都须按新的前提和结论单独阅读，旧式上的一致判断不能移用。附证的原位置用于追溯版本。
@@ -153,9 +159,19 @@
 | 逐项对读 | 《形式逻辑与先验逻辑》§31，1929 年，第 83–85 页 | [用虚概念作中间演算的条件](systems/parallel/Husserl.md#definite) | [`definite`](systems/arguments/Husserl.lean#L391) |
 | 逐项对读 | 《危机》附文三《几何学的起源》，Hua VI，第 375–377 页 | [传下的书面前提与重新取得明见](systems/parallel/Husserl.md#recover) | [`recover`](systems/arguments/Husserl.lean#L132) |
 | 逐项对读 | 1881 年 3 月 8 日致维·伊·查苏利奇，法文复信，参见 MEW 19，242–243 | [西欧的转变与俄国村社的土地共有](systems/parallel/Marx.md#commune) | [`commune`](systems/arguments/Marx.lean#L105) |
+| 逐项对读 | 《伦理学》IIIp8，Gebhardt II 147 | [使同一物持续存在的力量与外因](systems/parallel/Spinoza.md#externallimit) | [`externalLimit`](systems/arguments/Spinoza.lean#L6) |
+| 逐项对读 | 《政治论》V.4，拉丁电子本 | [没有战争和出于坚毅的和平](systems/parallel/Spinoza.md#quiet) | [`quiet`](systems/arguments/Spinoza.lean#L84) |
+| 逐项对读 | 《神学政治论》第二十章，提请废法的公民 | [公民提请废法时仍然守法](systems/parallel/Spinoza.md#repeal) | [`repeal`](systems/arguments/Spinoza.lean#L74) |
 | 逐项对读 | 〈伦理学讲演〉英文本，往格兰切斯特的路，电子本 PDF 第 8 页 | [去格兰切斯特的路与赶到那里的用时](systems/parallel/Wittgenstein.md#routes) | [`routes`](systems/arguments/Wittgenstein.lean#L35) |
 | HUM-011 | 《自然宗教对话录》II.7–9 | [克里安西斯对斐罗的答话](notes/entries/20-Hume.md#hum-011) | [`limitsOfTransfer`](chapters/Hume.lean#L131) |
 | HUM-023 | 《道德原则研究》附录一，第 3 段 | [由有用而追溯至人类幸福](notes/entries/20-Hume.md#hum-023) | [`concernForHumanHappiness`](chapters/Hume.lean#L271) |
+| SPN-071 | 《伦理学》IIp49、IId2、IIa3 | [存在和被理解两方面的依存](notes/entries/18-Spinoza.md#spn-071) | [`p2EssenceOfIdea`](chapters/Spinoza.lean#L798) |
+| SPN-072 | 《伦理学》IIp49 证明末尾及绎理 | [这项肯定与三角形的观念](notes/entries/18-Spinoza.md#spn-072) | [`p2ThisAffirmation`](chapters/Spinoza.lean#L808) |
+| SPN-126 | 《伦理学》Vp42 证明，参 Vp32、Vp3 绎理、Vp38 | [享有理智之爱与心灵对情感的力量](notes/entries/18-Spinoza.md#spn-126) | [`p5comparisons`](chapters/Spinoza.lean#L1372) |
+| SPN-133 | 《伦理学》Vp42 证明后半 | [从程度的比较到节制情欲的能力](notes/entries/18-Spinoza.md#spn-133) | [`p5powerOverAppetites`](chapters/Spinoza.lean#L1477) |
+| SPN-134 | 《伦理学》Vp42 命题及证明末句 | [享有至福与已经作出的节制](notes/entries/18-Spinoza.md#spn-134) | [`p5exerciseAndBlessedness`](chapters/Spinoza.lean#L1490) |
+| 校记 | 《伦理学》IVp72 附释 | [从临危失信说到合力立约的条件](notes/companion/Spinoza.md#s2) | [`counselAndPact`](notes/checks/Spinoza.lean#L35) |
+| 校记 | 《神学政治论》第十六章 | [许诺后才察觉的损害](notes/companion/Spinoza.md#s3) | [`promiseWithoutFraud`](notes/checks/Spinoza.lean#L49) |
 | 校记 | 《道德相对主义的基础》III.2，第 49 页，IV，第 69 页 | [行动者预期的读法和目光的朝向](notes/companion/Inquiry.md#s2) | [`direction`](notes/checks/Inquiry.lean#L42) |
 | 校记 | 《道德相对主义的基础》IV，第 69 页 | [第一次注意到对方](notes/companion/Inquiry.md#s3) | [`firstNotice`](notes/checks/Inquiry.lean#L56) |
 | 校记 | 《道德相对主义的基础》IV，第 69 页 | [应邀看去](notes/companion/Inquiry.md#s4) | [`invited`](notes/checks/Inquiry.lean#L67) |
