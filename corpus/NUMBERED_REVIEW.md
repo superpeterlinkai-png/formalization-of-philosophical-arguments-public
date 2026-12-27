@@ -23,14 +23,14 @@
 | [康德《判断力批判》](notes/entries/03-KU.md) | 224 | 219 | 5 | 0 | 8 |
 | [黑格尔《精神现象学》](notes/entries/04-PhG.md) | 193 | 192 | 1 | 0 | 188 |
 | [黑格尔《哲学科学全书》](notes/entries/05-Enz.md) | 222 | 214 | 8 | 0 | 10 |
-| [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 50 |
+| [黑格尔《法哲学原理》](notes/entries/06-GPR.md) | 288 | 280 | 8 | 0 | 281 |
 | [黑格尔《逻辑学》](notes/entries/07-WdL.md) | 344 | 334 | 10 | 0 | 22 |
 | [弗雷格](notes/entries/08-Frege.md) | 571 | 557 | 11 | 3 | 148 |
 | [罗素](notes/entries/09-Russell.md) | 528 | 507 | 19 | 2 | 50 |
 | [维特根斯坦《逻辑哲学论》](notes/entries/10-Wittgenstein.md) | 309 | 305 | 2 | 2 | 6 |
 | [卡尔纳普](notes/entries/11-Carnap.md) | 348 | 344 | 4 | 0 | 15 |
 | [麦克法兰](notes/entries/12-MacFarlane.md) | 216 | 211 | 4 | 1 | 43 |
-| [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 33 |
+| [布兰顿](notes/entries/13-Brandom.md) | 191 | 184 | 7 | 0 | 191 |
 | [维勒曼](notes/entries/14-Velleman.md) | 159 | 157 | 2 | 0 | 150 |
 | [韦瑟森](notes/entries/15-Weatherson.md) | 282 | 277 | 5 | 0 | 66 |
 | [亚里士多德](notes/entries/16-Aristotle.md) | 50 | 50 | 0 | 0 | 0 |
@@ -41,7 +41,7 @@
 | [胡塞尔](notes/entries/21-Husserl.md) | 23 | 23 | 0 | 0 | 0 |
 | [马克思](notes/entries/22-Marx.md) | 49 | 49 | 0 | 0 | 1 |
 
-与评阅当时相比，现有 837 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
+与评阅当时相比，现有 1,226 条回译改过。另见[命题修订](REVISIONS.md)，相关旧评语只适用于旧命题。
 
 ## 有差异与存疑的各条
 
@@ -533,7 +533,13 @@
 
 **G07-132　有差异**　前两项相合，但保留某规定包含末态本身就是该规定。“原先是否出现”只问较早记录，应改为“整个历程含末态是否出现过”。
 
-**现行回译**　若一项内容可自设，则凡从空位起并随意志活动封闭的每个范围都包含的状态，恰是从已设该项可达者。空位还可到达不同状态，且单看末态判不出含末态在内的整个历程中是否出现过该规定。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(W, C : 𝒰) (will : W → Prop) (posits, sublates, returnsThrough : W → C → Prop) . (∀(w : W) . will(w) ⟶ (∃(c : C) . posits(w,c) ∧ sublates(w,c))) ⟶ (∀(w : W) (c : C) . will(w) ⟶ posits(w,c) ⟶ sublates(w,c) ⟶ returnsThrough(w,c)) ⟶ ∀(w : W) . will(w) ⟶ ¬(∀(c : C) . posits(w,c) ⟶ ¬returnsThrough(w,c))
+~~~
+
+**现行回译**　若意志必有设下规定又扬弃这项规定的活动，并通过这种活动返回自身，那么对任何意志，都不能说它没有通过任何一项所设的规定返回自身。
 
 ### 1198
 
@@ -547,7 +553,13 @@
 
 **G07-047　有差异**　原式只规定乙有名义权属、甲没有，未排除第三人也有。若要表达“只给乙”，应另要求所有有权属者都等于乙。
 
-**现行回译**　任取相异的甲乙。可使使用权排他，甲享有唯一一项使用权而没有名义权属，乙有名义权属却无一项使用权。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(A, X : 𝒰) (allUse, abstractTitle, objectivelyPresent : A → X → Prop) (a, b : A) (x : X) . a ≠ b ⟶ allUse(a,x) ⟶ (∀(i : A) (y : X) . allUse(i,y) ⟶ objectivelyPresent(i,y)) ⟶ (∀(i, j : A) (y : X) . i ≠ j ⟶ allUse(i,y) ⟶ abstractTitle(j,y) ⟶ ¬objectivelyPresent(i,y)) ⟶ objectivelyPresent(a,x) ∧ ¬abstractTitle(b,x)
+~~~
+
+**现行回译**　设这件物的全部用途归甲，甲乙有别。若全部用途使甲的意志在物中得到客观存在，而此时还给乙保留一项空名所有权便要否定甲的意志在物中的客观存在，那么甲的意志在物中得到客观存在，乙不能保有这项空名权属。
 
 ### 1200
 
@@ -561,7 +573,13 @@
 
 **G07-091　有差异**　公式规定标记只在前一刻出现。回译只说前一刻有标记、后一刻无使用，若后一刻也有标记，则单看后一刻仍有表现。
 
-**现行回译**　任取相邻的 n 与 n 加一两个时刻。设始终没有使用，只有 n 时刻有标记。含两刻的时段能见意志表现，单看后一刻却见不到。另把标记全部撤去，让使用情况变化，也无法只凭后一刻的使用判定整段是否有使用。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X, T : 𝒰) (marked, abandoned, ownerless : X → Prop) (expression : X → T → Prop) . (∀(x : X) . ¬(∃(t : T) . expression(x,t)) ⟶ abandoned(x)) ⟶ (∀(x : X) . abandoned(x) ⟶ ownerless(x)) ⟶ ∀(x : X) . marked(x) ⟶ ¬(∃(t : T) . expression(x,t)) ⟶ marked(x) ∧ ownerless(x)
+~~~
+
+**现行回译**　标记还在，意志在所论期间却已全无表现。若这表示意志和占有实际上已离开了物，而这样被遗弃的东西成为无主物，那么这件物还留有标记，却已无主。
 
 ### 1208
 
@@ -575,7 +593,13 @@
 
 **G07-032　有差异**　原式要求甲乙相异且相互承认，并对每种满足该条件的承认关系构造给取意愿。回译漏了互认，缺少互认时第三物也不能说定转让。
 
-**现行回译**　甲乙相异，且彼此承认。任给满足这一条件的承认关系，三物起初均由甲占有、归甲所有，都可以安排如下意愿。甲有愿给而乙不取的物，乙有愿取而甲不给的物。恰是第三物可以完成把权属从甲转给乙的手续。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(W, X : 𝒰) (relates : W → W → X → Prop) (intends : W → X → Prop) (a, b : W) (x : X) . relates(a,b,x) ⟶ (∀(i, j : W) (e : X) . relates(i,j,e) ⟶ intends(i,e) ∧ intends(j,e)) ⟶ (∀(i, j : W) (e : X) . relates(i,j,e) ⟶ i ≠ j) ⟶ (∃(e : X) . intends(a,e) ∧ intends(b,e)) ∧ a ≠ b
+~~~
+
+**现行回译**　双方就这次转让订约。若订约双方共同意愿这一转让，又各自仍是有别的意志，就能指出双方所共同意愿的内容，同时两意志有别。
 
 ### 1209
 
@@ -589,7 +613,13 @@
 
 **G07-111　有差异**　原式以双方互认为前提，并对任一互认的双方给出构造。仅说两段可分别说定漏了互认，欠缺它时连单段也不能说定。
 
-**现行回译**　任取彼此承认的甲乙，起初由甲占有并享有权属。可安排两段服务，各自都能说定，合起来人人都同意且已表达合意，却没有任何有效转让的结果。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(X : 𝒰) (mayBeContracted, alienable, externalByNature, constitutesPerson : X → Prop) . (∀(x : X) . mayBeContracted(x) ⟶ alienable(x)) ⟶ (∀(x : X) . alienable(x) ⟶ externalByNature(x)) ⟶ (∀(x : X) . constitutesPerson(x) ⟶ ¬externalByNature(x)) ⟶ ∀(x : X) . constitutesPerson(x) ⟶ ¬mayBeContracted(x)
+~~~
+
+**现行回译**　契约的对象须是当事人可以让出的东西。若能让出的限于依本性外在的东西，而构成人格的规定不属于这样的外在者，那么构成人格的规定不能是契约的对象。
 
 ### 1211
 
@@ -617,7 +647,13 @@
 
 **G07-051　有差异**　公式只保证可达等级至少比起点高任给数。“多任给数都办得到”易读成差额可恰取任给数，每步升两级即无此保证。
 
-**现行回译**　若从给定目的可达的每一目的都可通向下一目的，且每走一步某个自然数等级都严格上升，则任给自然数 n，都有可达目的的等级比起点至少高 n 级，因而可达等级没有共同上界。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(P : 𝒰) (finiteEnd : P → Prop) (canServe : P → P → Prop) (p : P) . finiteEnd(p) ⟶ (∀(q : P) . finiteEnd(q) ⟶ (∃(r : P) . finiteEnd(r) ∧ canServe(q,r))) ⟶ ∀(n : ℕ) . ∃(f : ℕ → P) . f(0) = p ∧ finiteEnd(f(n)) ∧ (∀(i : ℕ) . i < n ⟶ canServe(f(i),f(i + 1)))
+~~~
+
+**现行回译**　若每个有限目的都能再成为一个有限目的的手段，则从给定的有限目的出发，任取一个有限步数，都可逐步把目的用作下一目的的手段，末项仍是有限目的。
 
 ### 1254
 
@@ -631,7 +667,13 @@
 
 **G07-099　有差异**　例子中两人有回报时次次都做，但末项判准只在有回报会做的时刻要求无回报便不做。回译末句把它扩大到所有时刻。
 
-**现行回译**　可有两套行动方式。有回报时两者每次都做，撤去回报后第一种每次仍做，第二种每次都不做。仅凭有回报时的全部行动，判不出是否每逢有回报会做，无回报就不做。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(A, E : 𝒰) (valid : E → Prop) (executes, satisfiedIn : A → E → Prop) . (∀(a : A) (e : E) . executes(a,e) ⟶ valid(e) ⟶ satisfiedIn(a,e)) ⟶ ∀(a : A) . (∃(e : E) . executes(a,e) ∧ valid(e)) ⟶ ¬(∀(e : E) . executes(a,e) ⟶ satisfiedIn(a,e) ⟶ ¬valid(e))
+~~~
+
+**现行回译**　若在实行自在自为有效的目的时，行动者也有自己的满足，那么只要他实行过这种目的，就不能说他实行的目的凡有自己的满足在内便都失去这种效力。
 
 ## 黑格尔《逻辑学》
 
@@ -1471,7 +1513,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G21-168　有差异**　公式限定可还原的候选关系至少有一步且无自环。回译漏了这两项，只说一般不能还原，丢失了这些限制下仍不能还原的结论。
 
-**现行回译**　两个词各有应用入口，也都可以追问。即使限定推论关系至少有一步且没有从一个词回到自身的单步，仍不存在一种办法能只凭入口和追问资料还原每一种这样的推论关系。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(O, C : 𝒰) (applies : C → O → Prop) (follows : C → C → Prop) (description : C → Prop) (p : C) (x : O) . description(p) ⟶ applies(p,x) ⟶ (∀(c : C) . description(c) ⟶ (∃(d : C) . d ≠ c ∧ description(d) ∧ follows(c,d))) ⟶ (∀(c, d : C) . follows(c,d) ⟶ applies(c,x) ⟶ applies(d,x)) ⟶ (∃(q : C) . q ≠ p ∧ description(q) ∧ follows(p,q) ∧ applies(q,x))
+~~~
+
+**现行回译**　设用某个概念描述眼前的对象是合宜的。若描述总有通向别的描述的推论后果，这一次又能实行那步推论，就有另一个描述也合于这同一对象。
 
 ### 3802
 
@@ -1485,7 +1533,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G21-132　有差异**　“由一项对象性质分开”也包括只有科学所指具备该性质的情形。公式要求对每个候选都有日常所指具备而科学所指不具备的性质，未假定性质集对取补封闭。
 
-**现行回译**　给定一个日常词。若对每个科学候选词，都有一项性质为这个日常词的所指具有、其候选词的所指不具有，就无法给所有日常词配出同指的科学词。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(M, S, O, C : 𝒰) (manifest : M → O → Prop) (science : S → O → Prop) (remains : O → C → Prop) (violin : M) (v : O) . manifest(violin,v) ⟶ (∀(s : S) (x : O) . science(s,x) ⟶ ¬(∀(c : C) . remains(x,c) ↔ remains(v,c))) ⟶ (∀(s : S) (x : O) . science(s,x) ⟶ x ≠ v) ∧ ¬(∀(x : O) . (∃(m : M) . manifest(m,x)) ⟶ (∃(s : S) . science(s,x)))
+~~~
+
+**现行回译**　若用科学词项能指明的候选者没有一个与这把小提琴的持存条件全都相合，每个候选者便都同琴有别。既然日常的「这把琴」确有所指，科学图景就未能包括日常用语的全部所指。
 
 ### 3826
 
@@ -1499,7 +1553,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G21-052　有差异**　“别处”要求另一场合。公式只要求有一次同内容且不暂缓的应答，原本未暂缓时允许这一次本身作证。
 
-**现行回译**　若每次应答都有一次同内容且未暂缓判断的应答，又有一次「看似如此」的用法，就有同一内容既能说「看似如此」，又能直陈「确是如此」。可作出的言语动作不会全属前一种。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(A : 𝒰) (discriminates, reasonsWithGreen, observesGreen : A → Prop) (parrot, colorBlind : A) . (∀(a : A) . observesGreen(a) ⟶ discriminates(a) ∧ reasonsWithGreen(a)) ⟶ discriminates(parrot) ⟶ ¬reasonsWithGreen(parrot) ⟶ reasonsWithGreen(colorBlind) ⟶ ¬discriminates(colorBlind) ⟶ ¬observesGreen(parrot) ∧ ¬observesGreen(colorBlind) ∧ ¬(∀(a : A) . discriminates(a) ⟶ observesGreen(a)) ∧ ¬(∀(a : A) . reasonsWithGreen(a) ⟶ observesGreen(a))
+~~~
+
+**现行回译**　若观察报告绿色要求既能看出绿又会用这个词推论，能辨绿却不会推论的鹦鹉和会作推论却不能这样辨绿的色盲说话者，都还不能作这种观察报告。两项本领各自都不足以成事。
 
 ### 3833
 
@@ -1513,7 +1573,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G21-086　有差异**　distinguishes 只要求三项中某处肯定、某处否定，未要求被读取的头两项本身分出保持和失效。第三项也可以提供其中一种回答。
 
-**现行回译**　在对三项的回答中至少有一项肯定、一项否定，允许有空白。不存在一种读法，总能只凭指定的前两项回答判定第三项是否获肯定。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(A, C, I, H : 𝒰) (grasps : A → C → Prop) (uses : I → C → Prop) (takesAsGood : A → I → Prop) (retains, retracts : A → I → H → Prop) . (∀(a : A) (c : C) . grasps(a,c) ⟶ (∃(i : I) . uses(i,c) ∧ takesAsGood(a,i))) ⟶ (∀(a : A) (i : I) . takesAsGood(a,i) ⟶ (∃(h : H) . retains(a,i,h) ∨ retracts(a,i,h))) ⟶ (∀(a : A) (c : C) . (∀(i : I) (h : H) . uses(i,c) ⟶ ¬retains(a,i,h) ∧ ¬retracts(a,i,h)) ⟶ ¬grasps(a,c))
+~~~
+
+**现行回译**　若掌握描述概念就要认可某项用到它的推论，而认可推论本来就包括能就某些附加前提判断该保留还是撤回推论，那么连一次这种判断也不会作，就谈不上掌握这个概念。
 
 ### 3900
 
@@ -1527,7 +1593,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G21-190　有差异**　“在一项倾向上有别”未限定方向。公式要求逐个科学候选找到日常词具有而该候选不具有的倾向，只有反向差异时不满足这个前提。
 
-**现行回译**　设同指保证普通描述一致，且每次倾向适用都有足以保证该倾向的普通描述。给定一个日常词，若对每个科学候选词，都有一项倾向适用于这个日常词却不适用于该候选词，就不存在覆盖所有日常词的同指对应。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(N, O, H : 𝒰) (manifest, scientific : N → Prop) (ref : N → O) (remains : N → H → Prop) (admitted : H → Prop) (m : N) . manifest(m) ⟶ (∀(h : H) (u, v : N) . admitted(h) ⟶ ref(u) = ref(v) ⟶ remains(u,h) ⟶ remains(v,h)) ⟶ (∀(s : N) . scientific(s) ⟶ (∃(h : H) . dividesOnSurvival(remains,m,s,h))) ⟶ ((∀(v : N) . manifest(v) ⟶ (∃(s : N) . scientific(s) ∧ ref(v) = ref(s))) ⟶ (∃(s : N) . scientific(s) ∧ ref(m) = ref(s) ∧ (∃(h : H) . dividesOnSurvival(remains,m,s,h) ∧ ¬admitted(h)) ∧ (∀(h : H) . dividesOnSurvival(remains,m,s,h) ⟶ ¬admitted(h)))) ∧ ((∀(s : N) . scientific(s) ⟶ (∃(h : H) . dividesOnSurvival(remains,m,s,h) ∧ admitted(h))) ⟶ ¬(∀(v : N) . manifest(v) ⟶ (∃(s : N) . scientific(s) ∧ ref(v) = ref(s))))
+~~~
+
+**现行回译**　取一个日常词项，假定它和每一个科学词项在持存条件上都有差别。在准许同指替换的情形中，同指项所说的东西必须同存同亡。要保住同指要求，就得为这个日常词找到一个同指的科学词，二者的每一项持存差异都在准许替换的范围之外。若每个科学词和这个日常词之间都还有一项持存差异落在准许替换的范围内，同指要求就不能成立。
 
 ### 3908
 
@@ -1541,7 +1613,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G21-001　有差异**　同职约束的是可达历史中实际使用的项 t，与样本 s 比较。使用者 i 只须存在，公式没有给使用者分配职能。
 
-**现行回译**　假定有项在某段历史中实际使用，该历史就有使用者。设样本 s 属于所论类别，同职项的归类一致。在每段从无使用者的历史中，实际域上的分配判断都失败。虚拟域上的判断在所有这类历史中都成立，当且仅当从每段这样的历史都能到达一段有使用者且实际用到与 s 同职的表达式的历史。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(L, E : 𝒰) (possible, actual, hasUsers : L → Prop) (belongs : E → L → Prop) (asTriangular, adjective : E → Prop) . (∀(l : L) . actual(l) ⟶ hasUsers(l)) ⟶ (∀(l : L) . ¬hasUsers(l)) ⟶ (∃(l : L) (e : E) . possible(l) ∧ belongs(e,l) ∧ asTriangular(e)) ⟶ (∀(l : L) (e : E) . possible(l) ⟶ belongs(e,l) ⟶ asTriangular(e) ⟶ adjective(e)) ⟶ (∃(e : E) . asTriangular(e) ∧ adjective(e) ∧ (∃(l : L) . possible(l) ∧ belongs(e,l)) ∧ ¬(∃(l : L) . actual(l) ∧ belongs(e,l)))
+~~~
+
+**现行回译**　设从来没有说话者，而现实语言总得有人使用。若有一种可能的语言含有与 triangular 同职的表达式，这些同职项又都算形容词，就能指出这样一个形容词的型，虽属某种可能语言，却不属于那一世界的任何现实语言。
 
 ### 3913
 
@@ -1555,7 +1633,13 @@ Nonempty(Correlator(twiceOmega, oddBlock))
 
 **G21-038　有差异**　漏了同职项语法类别相同的前提。若同职另有非形容词，第一层的分配式形容词判断就失败。
 
-**现行回译**　设同职项的文法类别相同，原样本为形容词。第一层是形容词而非分配式单称词，第二层是分配式单称词而非形容词。
+[命题已更换](REVISIONS.md)，上述评语仅对原题。现行命题为
+
+~~~text
+∀(E : 𝒰) (predicative, dst : E → Prop) (dot, formThe : E → E) (role : E → E → Prop) (triangular : E) . predicative(triangular) ⟶ (∀(x : E) . dst(formThe(dot(x)))) ⟶ (∀(x : E) . predicative(x) ⟶ ¬dst(x)) ⟶ (∀(x, y : E) . role(x,y) ⟶ ((predicative(x) ↔ predicative(y)) ∧ (dst(x) ↔ dst(y)))) ⟶ (∀(x : E) . role(x,triangular) ⟶ predicative(x) ∧ ¬dst(x)) ∧ (∀(x : E) . role(x,formThe(dot(triangular))) ⟶ dst(x) ∧ ¬predicative(x)) ∧ ¬role(triangular,formThe(dot(triangular)))
+~~~
+
+**现行回译**　拿 triangular 来举例，同职项都是谓词，不是分配式单称词。先加点引号再冠以 the，用所得表达来举例，同职项都是分配式单称词，不是谓词。依这两类语法作用互斥的条件，两种样本就不能同职。
 
 ## 维勒曼
 

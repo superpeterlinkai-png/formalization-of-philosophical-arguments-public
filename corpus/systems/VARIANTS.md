@@ -428,40 +428,40 @@ Not (∀ (a r : Prop), PhilosophyLean.Assessment.Retraction.EffectsUndone a r)
 
 ## V22
 
-`SystemPractice.Reporting.lightMatters`　[布兰顿正文第 199 行](Brandom.md#L199) · [Lean 声明与证明](../systems/Practice.lean#L74)
+`SystemPractice.Reporting.correctingJohn`　[布兰顿正文第 211 行](Brandom.md#L211) · [Lean 声明与证明](../systems/Practice.lean#L74)
 
-若日光下的回答与是否绿色逐项相符，且有一次在日光之外回答绿色而实际并非绿色，则这套以回答为反应及认可、处于理由关系中的报告记录，限在日光下是可靠的，通看全部情形却不可靠。
+约翰在电灯下说绿，日光下复查确认为蓝。若蓝色不随这次移动改变，蓝又排除绿，就有一条领带在电灯下被说成绿的，实为蓝色，不能一概在店内凭这种反应断定领带是绿的。
 
-**范围**　布兰顿转述塞拉斯的领带店例。这里只检验反应与颜色符合的范围。
+**范围**　第 107 至 108 页。只取独立复查过的这一条领带。
 
 ~~~text
-∀ {X : Type} (day green answer : X → Prop), (∀ (x : X), day x → (answer x ↔ green x)) → (∃ (x : X), ¬day x ∧ answer x ∧ ¬green x) → (PhilosophyLean.Brandom.reliable { soundsRed := fun (x : { x : X // day x }) => answer x.val, inReasons := True, endorses := fun (x : { x : X // day x }) => answer x.val } fun (x : { x : X // day x }) => green x.val) ∧ ¬PhilosophyLean.Brandom.reliable { soundsRed := answer, inReasons := True, endorses := answer } green
+∀ {T L : Type} (callsGreen blue green : T → L → Prop) (tie : T) (lamp day : L), callsGreen tie lamp → blue tie day → (blue tie day → blue tie lamp) → (∀ (t : T) (l : L), blue t l → ¬green t l) → (∃ (t : T), callsGreen t lamp ∧ blue t day ∧ ¬green t lamp) ∧ ¬∀ (t : T), callsGreen t lamp → green t lamp
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-∀ {X : Type} (day green answer : X → Prop), (∀ (x : X), day x → Iff (answer x) (green x)) → (@Exists X fun (x : X) => And (Not (day x)) (And (answer x) (Not (green x)))) → And (@PhilosophyLean.Brandom.reliable (@Subtype X fun (x : X) => day x) (@PhilosophyLean.Brandom.Reporter.mk (@Subtype X fun (x : X) => day x) (fun (x : @Subtype X fun (x : X) => day x) => answer (@Subtype.val X (fun (x : X) => day x) x)) True fun (x : @Subtype X fun (x : X) => day x) => answer (@Subtype.val X (fun (x : X) => day x) x)) fun (x : @Subtype X fun (x : X) => day x) => green (@Subtype.val X (fun (x : X) => day x) x)) (Not (@PhilosophyLean.Brandom.reliable X (@PhilosophyLean.Brandom.Reporter.mk X answer True answer) green))
+∀ {T L : Type} (callsGreen blue green : T → L → Prop) (tie : T) (lamp day : L), callsGreen tie lamp → blue tie day → (blue tie day → blue tie lamp) → (∀ (t : T) (l : L), blue t l → Not (green t l)) → And (@Exists T fun (t : T) => And (callsGreen t lamp) (And (blue t day) (Not (green t lamp)))) (Not (∀ (t : T), callsGreen t lamp → green t lamp))
 ~~~
 
 </details>
 
 ## V23
 
-`SystemPractice.Reporting.shopRestriction`　[布兰顿正文第 199 行](Brandom.md#L199) · [Lean 声明与证明](../systems/Practice.lean#L84)
+`SystemPractice.Reporting.looksAfterCorrection`　[布兰顿正文第 213 行](Brandom.md#L213) · [Lean 声明与证明](../systems/Practice.lean#L84)
 
-在四个布尔对表示的情形中，可安排日光、绿色和回答，使日光下既有答绿又有不答绿的例子。以回答为反应及认可、处于理由关系中的报告记录，对绿色的识别限于日光就可靠，考察全部情形就不可靠。
+若报告就要认可所报内容，而「看起来绿」表露说绿的倾向，却不认可颜色判断或自述倾向的判断，那么先前报告绿的发言有别于后来说「看起来绿」的发言。后者表露了倾向，却没有报告领带绿或自己有此倾向。
 
-**范围**　给日光范围内的正反反应各留一个见证。
+**范围**　先后两次发言分别记下。第 107 至 108 页说的是后一发言本身表露什么、承担什么。
 
 ~~~text
-∃ (day : Bool × Bool → Prop), ∃ (green : Bool × Bool → Prop), ∃ (answer : Bool × Bool → Prop), (∃ (x : Bool × Bool), day x ∧ answer x) ∧ (∃ (y : Bool × Bool), day y ∧ ¬answer y) ∧ (PhilosophyLean.Brandom.reliable { soundsRed := fun (x : { x : Bool × Bool // day x }) => answer x.val, inReasons := True, endorses := fun (x : { x : Bool × Bool // day x }) => answer x.val } fun (x : { x : Bool × Bool // day x }) => green x.val) ∧ ¬PhilosophyLean.Brandom.reliable { soundsRed := answer, inReasons := True, endorses := answer } green
+∀ {U C : Type} (endorses reports evinces : U → C → Prop) (looks : U → Prop) (disposedTo : C → C) (green : C) (first later : U), (∀ (u : U) (p : C), reports u p → endorses u p) → (∀ (u : U), looks u → evinces u green ∧ ¬endorses u green ∧ ¬endorses u (disposedTo green)) → reports first green → looks later → first ≠ later ∧ evinces later green ∧ ¬reports later green ∧ ¬reports later (disposedTo green)
 ~~~
 
 <details><summary>显示 Lean 隐含的参数与实例</summary>
 
 ~~~text
-@Exists (Prod Bool Bool → Prop) fun (day : Prod Bool Bool → Prop) => @Exists (Prod Bool Bool → Prop) fun (green : Prod Bool Bool → Prop) => @Exists (Prod Bool Bool → Prop) fun (answer : Prod Bool Bool → Prop) => And (@Exists (Prod Bool Bool) fun (x : Prod Bool Bool) => And (day x) (answer x)) (And (@Exists (Prod Bool Bool) fun (y : Prod Bool Bool) => And (day y) (Not (answer y))) (And (@PhilosophyLean.Brandom.reliable (@Subtype (Prod Bool Bool) fun (x : Prod Bool Bool) => day x) (@PhilosophyLean.Brandom.Reporter.mk (@Subtype (Prod Bool Bool) fun (x : Prod Bool Bool) => day x) (fun (x : @Subtype (Prod Bool Bool) fun (x : Prod Bool Bool) => day x) => answer (@Subtype.val (Prod Bool Bool) (fun (x : Prod Bool Bool) => day x) x)) True fun (x : @Subtype (Prod Bool Bool) fun (x : Prod Bool Bool) => day x) => answer (@Subtype.val (Prod Bool Bool) (fun (x : Prod Bool Bool) => day x) x)) fun (x : @Subtype (Prod Bool Bool) fun (x : Prod Bool Bool) => day x) => green (@Subtype.val (Prod Bool Bool) (fun (x : Prod Bool Bool) => day x) x)) (Not (@PhilosophyLean.Brandom.reliable (Prod Bool Bool) (@PhilosophyLean.Brandom.Reporter.mk (Prod Bool Bool) answer True answer) green))))
+∀ {U C : Type} (endorses reports evinces : U → C → Prop) (looks : U → Prop) (disposedTo : C → C) (green : C) (first later : U), (∀ (u : U) (p : C), reports u p → endorses u p) → (∀ (u : U), looks u → And (evinces u green) (And (Not (endorses u green)) (Not (endorses u (disposedTo green))))) → reports first green → looks later → And (@Ne U first later) (And (evinces later green) (And (Not (reports later green)) (Not (reports later (disposedTo green)))))
 ~~~
 
 </details>

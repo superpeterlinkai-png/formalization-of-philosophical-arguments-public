@@ -9,7 +9,7 @@ from check_corpus import ROOT, require
 @lru_cache(None)
 def revisions():
     raw = (ROOT / "data/revisions.jsonl").read_bytes()
-    require(sha256(raw).hexdigest() == "b649fc6cc4a5ee981adfc89a0f38b6ebf2039d0a43020da28d19164b5de87ef4", "Revision crosswalk")
+    require(sha256(raw).hexdigest() == "c1c9517cd8626ea08a96d61a78dfa3d34d18bf48c70b5dca922b630fb94173d8", "Revision crosswalk")
     rows = list(map(json.loads, raw.splitlines()))
     indexed = {row["target"]: row for row in rows}
     require(len({row["current"] for row in rows}) == len(indexed) == len(rows), "Revision identifiers")
@@ -88,6 +88,9 @@ def report():
            "第 452 段先说亲属使死者免受毁坏，随即改说由亲属接手形体不可免的毁坏。第 468–471 段写行动履行一项法，又唤起受侵犯的另一项法，行动者有时在事后才认出自己做了什么。宗教章重读悲剧，证明回用精神章关于两项法的推演。第 793 段从宽恕中读出对象的几项规定。要在这种自我活动中认出宗教所表象的内容，另须第 797 段的说明。", "",
            "## 黑格尔《法哲学原理》", "",
            "[第 57 节附释](notes/Hegel-editions.md#57-附释所引的两处承认论述)把承认的斗争指回《精神现象学》和《哲学全书》。校记并列初印本所见的节号和按内容校读的节号，又查了第 71 节契约段的回指，以及第 135 节末「应当」的两处出处。", "",
+           "[第 245 节](notes/Hegel-editions.md#245-以增加工作来救济贫困时的产品过剩)分别说直接供养和提供工作。"
+           "C20 依原文读生计得到保障时可能遇到的两处困难。原式另设救济金上限，还把一单位劳动所得算作一单位新产品。"
+           "C21 回到下一节，追踪这一市民社会到哪些地方去寻找消费者。", "",
            "[§§278–284](systems/Hegel.md)从国家职能在整体中的地位转入主权、君主的个人形态、出生和世袭，继而谈赦免、商议与责任。"
            "早先的命题把这段论证换成了三人投票、数列排序和报告的编码。"
            "现行证明在由人格说到具体的人、由直接性说到自然性之处标明各自要用的前提。", "",
@@ -133,6 +136,12 @@ def report():
            "[正文的三十四项证明](systems/parallel/Frege.md)中三十项改式。《概念文字》初版第 7 页末式的下支是 B → A，全式因而读作 (B → A) → Γ。按同节的定义，B 真而 A 和 Γ 假时下支为假，全式为真。初版的随文说明却说排除这一情形。证明按图逐层计算，正文保留了这处出入。", "",
            "《算术基本规律》第一卷第 10 节注一从两个已给外延的概念逐点比较。第二卷后记的修订式据第 262 页图文分述。把第 263 页保留的真值约定代入而得的冲突，标为本项目的推论。", "",
            "## 布兰顿", "",
+           "[《从经验主义到表达主义》](notes/entries/13-Brandom.md)的 191 条基础命题逐一重写。"
+           "第 61 页布兰顿讨论怎样反驳他所说的工具主义。只须有一个确实有所指而当下没有观察用法的理论词，"
+           "就足以反驳那项限制。布兰顿继而写出的逆向限制会把一切可观察者排除在实在之外，他明说塞拉斯没有这样主张。", "",
+           "[第 107–108 页](notes/entries/13-Brandom.md#3815)的论证用到约翰把领带拿到日光下复查。"
+           "要把日光下确认的蓝色用来纠正先前的报告，必须保留移动没有改变领带颜色的条件。"
+           "后来所谓「看起来绿」，表露了说绿的倾向。布兰顿在这里还区分了表露倾向和报告倾向。", "",
            "[三十九条对读](systems/parallel/Brandom.md)中有三十一条改式。〈莱布尼茨与知觉的程度〉原刊第 469 页"
            "把产生写成可传递的关系。后来的知觉重新表出先前的内容，便可能使我们后来才觉察先前的知觉。"
            "《使之明晰》第四章里，记分人可以在归给报告者的承诺和资格上意见相同，"
@@ -259,7 +268,9 @@ def report():
             link = "systems/parallel/" + r["author"] + ".md#" + n.split(".")[-1].lower()
             title = "逐项对读"
         elif row["chapter"] == "supplement":
-            prior = records["supplement"][k]
+            prior = records["supplement"][k] if k in records["supplement"] else later[k]
+            if k not in records["supplement"] or "symbols" in prior:
+                require((prior.get("symbols") or prior["formula"]) == row["old_explicit"], k)
             formula, _, link, _, path = extras[n]
             name, line = n, companion()[n]["line"]
             require(row["explicit"] == companion()[n]["expanded"], name)

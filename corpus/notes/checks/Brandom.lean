@@ -3,7 +3,7 @@ import PhilosophyLean.Brandom
 /-!
 # Belief revision and the continued use of a material inference
 Brandom, From Empiricism to Expressivism, pp. 164–166 and n. 18.
-The table operations are those of the original library. The update
+The tables use changesByInference from the base proofs. The update
 semantics and its six edits are a reconstruction for this passage.
 -/
 
@@ -119,11 +119,11 @@ def cleared (s : Background) (e : Edit) :=
   e ∈ retain (candidates s) edits ()
 
 /-- For the six allowed edits the table is exact where the inference
-    is in use. The proof first invokes the original transpose theorem. -/
+    is in use. The proof uses the retention clause in changesByInference. -/
 theorem listCriterion (s : Background) (e : Edit) (already : usable s) :
     cleared s e ↔ usable (change s e) := by
   unfold cleared
-  rw [(reviewCorrect _ _ _ _).2]
+  rw [(changesByInference Unit Edit inferInstance (candidates s) edits () e).2.1]
   obtain ⟨f,c,o⟩ := s
   cases f <;> cases c <;> cases o <;> cases e <;>
     simp [usable,edits,candidates,change] at already ⊢

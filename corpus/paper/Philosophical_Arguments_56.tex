@@ -348,53 +348,54 @@ The criterion for three returns makes $f$ and $g$ surjective. For any $a$, the e
 For comparison, take a determination $u$ and let $(u,k)$ range over its presentations in Nature. The triples $(u,(u,k),u)$ include every position and preserve $u$. As soon as two presentations differ, no function of $u$ alone can give both of them. This is the weaker condition tested by \texttt{severalPresentations} in \texttt{RevisitHegel.lean}. The choice of what counts as the same content does real work here.
 
 \work{Hegel}{Elements of the Philosophy of Right}
-Direct support could secure subsistence. Hegel asks what would become of the recipient’s sense of independence and honor in living through their own activity (§§244–245). Providing work raises a further difficulty. The consumers whose numbers are inadequate in proportion to the products are themselves producers. The three calculations below follow the consequences of this second difficulty for a proposed remedy.
+In §243 the spread of industry goes with a narrowing of each person's work. The class tied to this work becomes more dependent and more exposed to want. In §244 a mass of people falls below the standard of subsistence that the society itself has come to require of a member. Hegel connects this fall with a loss of the sense of right and of honour in supporting oneself by one's own work. In §245 both the source of support and the conditions of production therefore matter.
 
 \claim{19}{When additional work increases the surplus}{§245, first printing, p. 233.}
-An employment scheme can change both output and purchases. Record the two changes in a common unit. Given initial production at least as large as the quantity absorbed, when does the remaining surplus grow?
+Hegel says that providing work would increase production. What he calls the evil already consists in an excess of products and a relative shortage of consumers who are themselves producers. We can give the increase in the surplus a quantitative reading if we record the added production and the added consumption of the same arrangement in a common unit.
 
-All quantities are nonnegative integers. Here $p$ is initial output and $d$ the amount absorbed. The quantities $e$ and $a$ are additional output and absorption, respectively. Truncated subtraction $x\mathbin{∸}y=\max(x-y,0)$ keeps the surplus nonnegative.
+Let $p$ be initial output and $d$ the amount absorbed. Write $e$ for additional output and $a$ for additional absorption. The calculation uses natural numbers and $x\mathbin{∸}y=\max(x-y,0)$.
 
 \begin{equation}
 \forall p\,\forall d\,\forall e\,\forall a\,\Bigl[d\le p\longrightarrow \bigl((p\mathbin{∸}d<(p+e)\mathbin{∸}(d+a))\leftrightarrow a<e\bigr)\Bigr]
 \end{equation}
 \begin{proof}
-Since $d\le p$, the initial surplus is $s=p\mathbin{∸}d=p-d\ge 0$. The new surplus is $\max(s+e-a,0)$. If the new surplus exceeds $s$, the maximum must come from $s+e-a$. The inequality $s+e-a>s$ gives $e>a$. Conversely, if $e>a$, then $s+e-a>s\ge 0$. No truncation occurs, and the surplus strictly increases.
+Since $d\le p$, the initial surplus is $s=p-d\ge 0$. The new surplus is $\max(s+e-a,0)$. An increase thus requires $s+e-a>s$, which gives $e>a$. Conversely, if $e>a$, then $s+e-a>s\ge 0$, so truncation leaves the strict increase intact.
 \end{proof}
-The inequality can be checked for any given scheme. To conclude that every scheme aggravates the difficulty would require grounds for the inequality in each case.
+The text gives no values for $a$ and $e$. In \texttt{workAndConsumption} each way of securing subsistence by work determines both quantities. Each such arrangement makes the surplus grow precisely if in each one the increase in production exceeds the increase in absorption.
 
-\claim{20}{How far transfers and work can cover a shortfall}{§245, first printing, pp. 232–233.}
-For a comparison of our own, allow a mixture of direct support and employment. Suppose each unit earned adds one unit of output. Given an upper bound on direct support, which shortfalls can be covered without increasing the surplus?
-
-All quantities are nonnegative integers. Here $p$ and $d$ denote initial output and absorption, $k$ a subsistence shortfall, $a$ additional absorption and $c$ the ceiling on outright transfers. A plan pays $u$ directly and counts $w$ both as new earnings and as extra output. Here $x\mathbin{∸}y=\max(x-y,0)$.
+\claim{20}{Subsistence and the consequences of each expedient}{§245, first printing, pp. 232–233.}
+Hegel first considers charging the wealthier class or drawing on public property to maintain the poor at their usual standard of living. He then considers securing subsistence by providing an opportunity for work. Let $D$ and $W$ mark the respective expedients, $S$ security of subsistence and $U$ its provision without the mediation of work. $C$ marks a conflict with the principle of civil society and the individual's sense of independence and honour. $G$ records growth in production and $A$ an aggravation of the existing difficulty. All predicates apply to measures $m$.
 
 \begin{equation}
 \begin{aligned}
-&\forall p\,\forall d\,\forall k\,\forall a\,\forall c\,\Bigl[d\le p\longrightarrow \\
-&\hspace{1.26em}\bigl(\bigl(\exists u\,\exists w\,\bigl(u\le c\land k\le u+w\land (p+w)\mathbin{∸}(d+a)\le p\mathbin{∸}d\bigr)\bigr) \\
-&\hspace{2.52em}{}\leftrightarrow k\mathbin{∸}a\le c\bigr)\Bigr]
+ &\forall m\,[D(m)\to S(m)\land U(m)],\qquad
+ \forall m\,[S(m)\to U(m)\to C(m)],\\
+ &\forall m\,[W(m)\to G(m)],\qquad
+ \forall m\,[W(m)\to G(m)\to A(m)]\\
+ &\quad\vdash\ \forall m\,\big[(D(m)\lor W(m))\to\\
+ &\hspace{5em} (D(m)\land S(m)\land C(m))\lor(W(m)\land G(m)\land A(m))\big].
 \end{aligned}
 \end{equation}
 \begin{proof}
-With $d\le p$, keeping the surplus from growing requires $w\le a$. Otherwise extra output would exceed additional absorption. Together $k\le u+w$, $u\le c$ and $w\le a$ give $k\le c+a$, equivalently $k\mathbin{∸}a\le c$. Conversely, if $k\mathbin{∸}a\le c$, the choice $u=k\mathbin{∸}a$ and $w=a$ respects the ceiling, and $(k\mathbin{∸}a)+a\ge k$. Substitution gives $(p+a)\mathbin{∸}(d+a)=p\mathbin{∸}d$. The plan satisfies all three constraints.
+Given $D(m)$, use $S(m)$ and $U(m)$ together to infer $C(m)$, retaining the security of subsistence in the conclusion. Given $W(m)$, use the growth in production with the last premise to infer $A(m)$ for that same measure.
 \end{proof}
-For §245 the source of subsistence matters even when two plans pay the same total. The calculation gives a budget constraint. It leaves the question of independence and honor in the opening paragraph unresolved.
+The last premise expresses Hegel's judgment in these circumstances. Case 19 spells out a condition for one quantitative reading of it. The proof concerns the measures described. Hegel's conclusion about the resources peculiar to civil society extends further. Even amid excess wealth, he says, those resources are insufficient to check excessive poverty and the formation of the \emph{Pöbel}.
 
-\claim{21}{Two outcomes when work is the only remedy}{§245 and remark, first printing, p. 233.}
-Set the transfer ceiling to zero and vary the amount bought. At one end nobody buys the additional products. A useful second test is the first level at which new purchases can cover the shortfall. Both levels are choices in the calculation.
-
-The quantities $p$, $d$ and $k$ are initial output, absorption and shortfall. The formula $P(a,c,u,w)$ means $u\le c\land k\le u+w\land (p+w)\mathbin{∸}(d+a)\le p\mathbin{∸}d$. Here $a$ is additional absorption, $c$ a transfer ceiling, $u$ the transfer, and $w$ both earnings and extra output. All quantities are natural numbers. Subtraction $\mathbin{∸}$ stops at zero.
+\claim{21}{The destinations of the search for consumers}{§246, first printing, pp. 233–234.}
+The subject is now this particular civil society. Write $L(p)$ for its seeking consumers among another people $p$, $E(g)$ for its having an excess of a means $g$, $F(p,g)$ for $p$ having less of that means, and $I(p)$ for $p$ being less advanced in industrial skill in Hegel's account. In the first description, the relative clause \emph{woran sie Überfluß hat} identifies the means on both sides of the comparison. The second description concerns industry in general.
 
 \begin{equation}
 \begin{aligned}
-&\forall p\,\forall d\,\forall k\,\Bigl[\bigl(d\le p\land k>0\bigr) \\
-&\hspace{3.15em}{}\longrightarrow \bigl(\neg \bigl(\exists u\,\exists w\,P(0,0,u,w)\bigr)\land \bigl(\exists w\,P(k,0,0,w)\bigr)\bigr)\Bigr]
+ &\exists p\,\big[L(p)\land\big((\exists g\,[E(g)\land F(p,g)])\lor I(p)\big)\big]\\
+ &\quad\longleftrightarrow
+ \big(\exists p\,\exists g\,[L(p)\land E(g)\land F(p,g)]\big)\lor
+ \big(\exists p\,[L(p)\land I(p)]\big).
 \end{aligned}
 \end{equation}
 \begin{proof}
-Given $d\le p$, if extra absorption and the transfer ceiling are both zero, a feasible plan would require $k\mathbin{∸}0\le 0$ by the preceding criterion. Since $k\mathbin{∸}0=k$, this contradicts $k>0$. No plan works in this case. If extra absorption alone changes to $k$, the choice $w=k$ with no transfer covers the shortfall exactly. Since $(p+k)\mathbin{∸}(d+k)=p\mathbin{∸}d$, the surplus remains unchanged. This $w$ supplies the witness.
+Keep the witness $p$ to the search. For the first description take the same $g$ that occurs in both predicates. For the second keep $p$ with $I(p)$. Conversely, the first disjunct supplies both witnesses and the second supplies $p$ together with the second description.
 \end{proof}
-In fact any additional absorption $a$ works exactly when $k\le a$ (\texttt{workAtAnyDemand}). If employment itself changes purchases, take a feasible employment arrangement $w$, with its own pay, output and purchases. Relief through work fails precisely when every available arrangement that pays enough adds more output than purchases (\texttt{workAndConsumption} in \texttt{RevisitHegel.lean}). Hegel’s next step in §246 is to look for consumers outside the particular civil society.
+Both descriptions can apply to one people. Hegel's final verb, \emph{suchen}, applies to consumers and, through them, to the necessary means of subsistence. A search can be under way before it yields either.
 
 \work{Hegel}{Science of Logic}
 When Hegel asks how to begin, he considers analyzing what we already understand by a beginning. We can say that something is still absent and is to come to be. What has entered the account through our prior understanding of this expression?
@@ -828,61 +829,65 @@ The proof proceeds by induction on the construction of $\varphi$. For “tasty�
 The induction covers the specified fragment. Attitude reports, quantifiers and operators that shift assessment contexts lie outside the proof.
 
 \work{Brandom}{From Empiricism to Expressivism}
-Possible histories of linguistic practice supply a domain over which to vary a classification. The force of a shared role depends both on which histories are admitted and on how finely the role is specified.
+To classify triangularity as a property, Sellars proposes using an expression such as “is triangular” to illustrate a role. The German translation can illustrate the same role with a different expression. Brandom goes on to consider the case in which no language has ever been spoken.
 
-\claim{48}{Extending the range of accessible linguistic histories}{Chapter 7, pp. 243–244, 264 n. 39 and 269.}
-Brandom treats the relevant respects of functional similarity as a parameter of dot quotation. The displayed token illustrates a role governed by norms. We enlarge the range of languages to see whether a proposed specification of that role survives the change.
+\claim{48}{A German illustration of the same role}{Chapter 7, pp. 239, 242–244 and 262.}
+An ordinary quotation mentioning the English word \emph{triangular} behaves differently from the claim that triangularity is a property. Sellars's dot quotes turn the displayed example into a common noun applying to expressions that play the same functional role in their respective languages. The sample can travel with the rest of the translation.
 
-Old examples still count when we widen the range of possible languages. A newly admitted language could have a word playing the sample’s role in a different grammatical category. To preserve the classification we must check all words sharing that role. The old example guarantees only that we have an instance.
-
-The history $w$, sample word $s$, occurrence relation $E(v,t)$, role function $r$ and grammatical category $C$ are fixed. For accessibility $X$, write $V(X,t)\equiv\exists v\,(X(w,v)\land E(v,t))$ and $F(t)\equiv r(t)=r(s)$. The condition $D(X)$ says at least one accessible word type shares the sample’s role and all such types belong to $C$.
-
+Write $t$ for \emph{triangular}, $d$ for \emph{dreieckig}, $R$ for having the same role, $U$ for being in use in the situation described and $A$ for being an adjective. Assume $R$ is an equivalence relation. Let $C(a)$ abbreviate $\forall e\,(R(e,a)\to A(e))$.
 \begin{equation}
 \begin{aligned}
-&\forall A\,\forall B\,\Bigl[\bigl(\bigl(\forall v\,\bigl(A(w,v)\longrightarrow B(w,v)\bigr)\bigr)\land D(A)\bigr) \\
-&\hspace{1.89em}{}\longrightarrow \bigl(D(B)\leftrightarrow \forall v\,\forall t\,\bigl(\bigl(B(w,v)\land E(v,t)\land F(t)\bigr)\longrightarrow C(t)\bigr)\bigr)\Bigr]
+ &R(t,d)\to\neg U(t)\to U(d)\to C(d)\\
+ &\quad\to\bigl[C(t)\land\exists e\,(U(e)\land R(e,t)\land e\ne t\land A(e))\bigr].
 \end{aligned}
 \end{equation}
 \begin{proof}
-Given $B(w,v)$ and $E(v,t)$, the history $v$ witnesses $V(B,t)$. Together with $F(t)$, the universal part of $D(B)$ then yields $C(t)$. Conversely, $D(A)$ supplies a matching type $t_0$ and a history $v_0$ in which it occurs. Since $A(w,v_0)$ gives $B(w,v_0)$, we have $V(B,t_0)\land F(t_0)$. For any $t$ with $V(B,t)\land F(t)$, the definition of $V$ supplies a history $v$ in which $t$ occurs. The right side of the equivalence yields $C(t)$. This universal result and the witness $t_0$ together establish $D(B)$.
+If $R(e,t)$, transitivity with $R(t,d)$ gives $R(e,d)$, so $C(d)$ gives $A(e)$. This proves $C(t)$. Take $d$ for the witness. Symmetry gives $R(d,t)$. Since $U(d)$ and $\neg U(t)$, the expressions are distinct. Reflexivity and $C(d)$ give $A(d)$.
 \end{proof}
-Only the histories accessible from $w$ change. If the criteria for function or grammar changed too, an old example might no longer qualify.
+The role relation and the use of the German expression are separate premises. Page 243 describes the norms of use relevant to specifying such a role.
 
-\claim{49}{Classification under every extension}{Chapter 7, pp. 243–244 and 269, read alongside chapter 5.}
-The challenge on page 269 concerns a world without discursive beings. Quantifying over histories in which an expression occurs is one interpretation of the modal force of the reply. A universal conditional can hold in an empty history without explaining its truth there.
+\claim{49}{An expression type in a merely possible language}{Chapter 7, pp. 244, 249–250 and 269.}
+With no speakers at all, there is no actual German use to serve as the example. Page 244 explicitly extends the application of the common noun to types in merely possible languages. At issue on page 269 is how such types figure in the world understood in a narrow sense.
 
-If every history can enter the comparison, stability under arbitrary extension requires the category to fit every matching word type that could actually occur somewhere. A merely imagined word type that occurs in no history supplies neither an instance nor a counterexample.
-
-The history $w$, sample $s$, role $r$, category $C$ and occurrence relation $E$ are fixed. The condition $F(t)\equiv r(t)=r(s)$ expresses agreement in role. The condition $D(X)$ says that some type playing the sample’s role occurs in a history $X$-accessible from $w$, and that every such type belongs to $C$. The variables $A$ and $B$ range over binary relations on histories.
-
+Let $V(e)$ abbreviate $\exists l\,(P(l)\land B(e,l))$, where $P$ means that the language is possible and $B(e,l)$ that $e$ belongs to $l$. Write $T(e)$ for sharing the illustrated role, $Q(e)$ for being a predicate, and $N(e)$ for being in the narrow world. Put
+\[
+ J\equiv\forall e\,(V(e)\to T(e)\to N(e)).
+\]
+The second premise applies the classification to the virtual types.
 \begin{equation}
 \begin{aligned}
-&\forall A\,\Bigl[D(A)\longrightarrow \bigl(\bigl(\forall B\,\bigl(\bigl(\forall v\,\bigl(A(w,v)\longrightarrow B(w,v)\bigr)\bigr)\longrightarrow D(B)\bigr)\bigr) \\
-&\hspace{2.52em}{}\leftrightarrow \forall t\,\bigl(\bigl((\exists v\,E(v,t))\land F(t)\bigr)\longrightarrow C(t)\bigr)\bigr)\Bigr]
+ &(\exists e\,(V(e)\land T(e)))\to(\forall e\,(V(e)\to T(e)\to Q(e)))\\
+ &\quad\to\bigl[(J\to\exists e\,(N(e)\land T(e)\land Q(e)))\\
+ &\qquad\land(\neg\exists e\,(N(e)\land T(e))\to
+       \exists e\,(V(e)\land T(e)\land Q(e)\land\neg N(e)))\bigr].
 \end{aligned}
 \end{equation}
 \begin{proof}
-If every extension of $A$ preserves the classification, this holds in particular for the universal relation $B$, under which every history is accessible. If $t$ occurs in any $v$, that $v$ is accessible under $B$. Thus $F(t)$ and the universal part of $D(B)$ give $C(t)$. Conversely, suppose every matching type occurring in any history belongs to $C$. For any extension $B$, each occurrence $E(v,t)$ witnesses $\exists v\,E(v,t)$, so every accessible matching use qualifies. The preceding extension criterion now applies. The condition $D(A)$ supplies the instance and the argument just given establishes the universal condition, yielding $D(B)$.
+Choose a language and a type $a$ giving $V(a)$ and $T(a)$. The classification gives $Q(a)$. If $J$ holds, the same type has $N(a)$ and supplies the first witness. If no type in the narrow world shares the role, $N(a)$ would contradict $T(a)$ together with that exclusion. The same language and type give $V(a)$ in the second conclusion.
 \end{proof}
-The forward proof admits the universal relation as an extension. Restrictions imposed by linguistic history or practice would require a defense of that step.
+The admission principle $J$ is an explicit further condition. A possible language supplies an instance of the classification. Whether that instance belongs to the narrow world requires a separate account.
 
-\claim{50}{A criterion of shared role that reaches too far}{Chapter 7, pp. 236–244, two objections and the role of the illustrating expression.}
-The early objections ask how the paraphrase travels between languages and how it can hold without actual speakers. On page 243 Brandom returns to the role of the illustrating expression. The example below tests a proposed respect of similarity that ignores a relevant difference in use.
+\claim{50}{Triangularity in a world without speakers}{Chapter 7, pp. 244 and 269.}
+Brandom takes Sellars's response to commit him to the truth of the predicate classification even if there had never been any discursive beings. This follows from the force of the paraphrase. We can now locate the additional conditions needed to draw an existential conclusion.
 
-A classification can be accidentally right when only one example is available. A second linguistic history exposes how a coarse account of function groups grammatically different words together. A finer division repairs this example. Linguistic analysis must explain which differences in use warrant that division.
-
-The histories are $\{w,h_0,h_1\}$, the word types $\{0,1\}$, the sample $1$ and the category $C(t)\equiv t=1$. The function $r_0$ is constant and $r_1(t)=t$. The relation $E$ records occurrences. The condition $D(X,r)$ says that some type matching the sample’s role occurs in an $X$-accessible history from $w$, and every such type belongs to $C$.
-
+Write $S(w)$ for the absence of speakers throughout a history, $H(w)$ for “Triangularity is a property” there and $C(w)$ for the corresponding claim about predicates. In the preceding notation index possibility and narrow existence by $w$, giving $V_w$, $N_w$ and $J_w$. Let $M_w$ abbreviate $\exists e\,(V_w(e)\land T(e))$. Assume
+\[
+\begin{aligned}
+ &\forall w\,(S(w)\to H(w)),\qquad \forall w\,(H(w)\to C(w)),\\
+ &\forall w\,\bigl(C(w)\to\forall e\,(V_w(e)\to T(e)\to Q(e))\bigr).
+\end{aligned}
+\]
+Then
 \begin{equation}
 \begin{aligned}
-&\exists E\,\exists A\,\exists B\,\Bigl[(\forall t\,\neg E(w,t))\land \bigl(\forall v\,\bigl(A(w,v)\longrightarrow B(w,v)\bigr)\bigr) \\
-&\hspace{3.78em}{}\land D(A,r_{0})\land \neg D(B,r_{0})\land D(B,r_{1})\Bigr]
+ \forall w\,\bigl[S(w)\to\bigl(C(w)\land
+ (M_w\to J_w\to\exists e\,(N_w(e)\land T(e)\land Q(e)))\bigr)\bigr].
 \end{aligned}
 \end{equation}
 \begin{proof}
-The construction uses $E(v,t)\leftrightarrow v=h_t$ and $A(u,v)\leftrightarrow v=h_1$, with $B$ holding everywhere. No type occurs at $w$, and $B$ includes all histories accessible under $A$. Under $A$ only $1$ provides an instance, and $C(1)$ holds. Even with the indiscriminate function $r_0$, we have $D(A,r_0)$. Under $B$ the history $h_0$ brings $0$ into consideration. Since $r_0(0)=r_0(1)$ but $\neg C(0)$, we obtain $\neg D(B,r_0)$. With $r_1$, agreement in role forces $t=1$. The history $h_1$ still supplies a witness, establishing $D(B,r_1)$.
+Fix $w$ satisfying $S$. The first two premises give $H(w)$ and then $C(w)$. The third yields the classification required in case 49. If $M_w$ supplies an example, the first implication of that case, applied to $J_w$, gives the desired predicate.
 \end{proof}
-The finer model labels each role by the word type itself. An independent criterion of function still has to come from linguistic practice.
+Brandom tentatively suggests how Sellars might reconcile such a result with excluding universals from the narrow world. Expressions can fall under a common noun. This need not be the exemplification of a universal.
 
 \work{Velleman}{Foundations for Moral Relativism}
 The first page of “Virtual Selves” reports how a student describes walking up to the professor after class. The student remained seated at a computer. The encounter took place in Second Life. The first-person report sets Velleman on a path from the means of acting to the character of the agent. His account concerns a player deeply involved in a graphical world with a continuing avatar (p.~7, n.~3).
@@ -1087,21 +1092,21 @@ PhilosophyLean.\allowbreak{}KantCritiques.\allowbreak{}KU.\allowbreak{}Dispute.\
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:13]{\textbf{13.}}\quad\textit{Where mutual recognition lies within recognition}\phantomsection\label{type:13}\par}
-{\footnotesize HegelSpiritRight.lean, line 351\par}
+{\footnotesize HegelSpiritRight.lean, line 343\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}mutual\_maximal\par\smallskip
 ∀ \{A : Type\} \{r d : A → A → Prop\}, (∀ (a b : A), d a b → r a b) → (∀ (a b : A), d a b → d b a) → ∀ (a b : A), d a b → Mutual r a b\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:14]{\textbf{14.}}\quad\textit{The roles in one-sided recognition}\phantomsection\label{type:14}\par}
-{\footnotesize HegelSpiritRight.lean, line 359\par}
+{\footnotesize HegelSpiritRight.lean, line 351\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}one\_sided\par\smallskip
 ∀ \{A : Type\} \{r : A → A → Prop\} \{a b : A\}, r a b → ¬r b a → ¬Mutual r a b ∧ ¬Expresses UnorderedView fun q => r q.\allowbreak{}fst q.\allowbreak{}snd\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:15]{\textbf{15.}}\quad\textit{How a struggle to the death defeats recognition}\phantomsection\label{type:15}\par}
-{\footnotesize HegelSpiritRight.lean, line 366\par}
+{\footnotesize HegelSpiritRight.lean, line 358\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}Spirit.\allowbreak{}death\_breaks\_recognition\par\smallskip
 ∀ \{A : Type\} \{alive : A → Prop\} \{r : A → A → Prop\}, (∀ (a b : A), r a b → alive a) → ∀ \{a b : A\}, ¬alive b → ¬Mutual r a b\par}
@@ -1129,24 +1134,24 @@ PhilosophyLean.\allowbreak{}HegelEncyclopedia.\allowbreak{}allLegsFaithful\par\s
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:19]{\textbf{19.}}\quad\textit{When additional work increases the surplus}\phantomsection\label{type:19}\par}
-{\footnotesize HegelSpiritRight.lean, line 5930\par}
+{\footnotesize HegelSpiritRight.lean, line 5074\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
 PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}excess\_grows\par\smallskip
 ∀ \{output demand : Nat\}, demand ≤ output → ∀ (extra absorbed : Nat), output - demand < output + extra - (demand + absorbed) ↔ absorbed < extra\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:20]{\textbf{20.}}\quad\textit{How far transfers and work can cover a shortfall}\phantomsection\label{type:20}\par}
-{\footnotesize HegelSpiritRight.lean, line 5941\par}
+{\small\hyperref[case:20]{\textbf{20.}}\quad\textit{Subsistence and the consequences of each expedient}\phantomsection\label{type:20}\par}
+{\footnotesize HegelSpiritRight.lean, line 5083\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}relief\_condition\par\smallskip
-∀ \{output demand : Nat\}, demand ≤ output → ∀ (gap absorbed cap : Nat), (∃ gift earned, Plan gap output demand absorbed cap gift earned) ↔ gap - absorbed ≤ cap\par}
+PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}provisionAndItsConsequences\par\smallskip
+∀ (M : Type) (direct byWork secured withoutWork conflicts moreGoods worsens : M → Prop), (∀ (m : M), direct m → secured m ∧ withoutWork m) → (∀ (m : M), secured m → withoutWork m → conflicts m) → (∀ (m : M), byWork m → moreGoods m) → (∀ (m : M), byWork m → moreGoods m → worsens m) → ∀ (m : M), direct m ∨ byWork m → direct m ∧ secured m ∧ conflicts m ∨ byWork m ∧ moreGoods m ∧ worsens m\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:21]{\textbf{21.}}\quad\textit{Two outcomes when work is the only remedy}\phantomsection\label{type:21}\par}
-{\footnotesize HegelSpiritRight.lean, line 5954\par}
+{\small\hyperref[case:21]{\textbf{21.}}\quad\textit{The destinations of the search for consumers}\phantomsection\label{type:21}\par}
+{\footnotesize HegelSpiritRight.lean, line 5100\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}work\_alone\par\smallskip
-∀ \{output demand gap : Nat\}, demand ≤ output → 0 < gap → (¬∃ gift earned, Plan gap output demand 0 0 gift earned) ∧ ∃ earned, Plan gap output demand gap 0 0 earned\par}
+PhilosophyLean.\allowbreak{}RightDevelopment.\allowbreak{}PublicCare.\allowbreak{}thePeoplesAmongWhomConsumersAreSought\par\smallskip
+∀ (P G : Type) (seeksAmong lessIndustry : P → Prop) (inSurplus : G → Prop) (lessOf : P → G → Prop), (∃ p, seeksAmong p ∧ ((∃ g, inSurplus g ∧ lessOf p g) ∨ lessIndustry p)) ↔ (∃ p g, seeksAmong p ∧ inSurplus g ∧ lessOf p g) ∨ ∃ p, seeksAmong p ∧ lessIndustry p\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:22]{\textbf{22.}}\quad\textit{Why an absolute beginning cannot already be determinate}\phantomsection\label{type:22}\par}
@@ -1331,25 +1336,25 @@ PhilosophyLean.\allowbreak{}Assessment.\allowbreak{}diagonal\_fragment\par\small
 ∀ \{C : Type\} (likes : C → Prop) (rest : Nat → Claim C) (q : TasteForm) (u : C), interpret (personal likes) rest q u u ↔ interpret (assessed likes) rest q u u\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:48]{\textbf{48.}}\quad\textit{Extending the range of accessible linguistic histories}\phantomsection\label{type:48}\par}
-{\footnotesize Brandom.lean, line 3010\par}
+{\small\hyperref[case:48]{\textbf{48.}}\quad\textit{A German illustration of the same role}\phantomsection\label{type:48}\par}
+{\footnotesize Brandom.lean, line 2647\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histories.\allowbreak{}extend\par\smallskip
-∀ \{W T R : Type\} (A B : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop), (∀ (v : W), A w v → B w v) → distributed (virtualAt A actual w) role s cat → (distributed (virtualAt B actual w) role s cat ↔ ∀ (v : W), B w v → ∀ (t : T), actual v t → role t = role s → cat t)\par}
+PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histories.\allowbreak{}usingTheGermanIllustration\par\smallskip
+∀ (E : Type) (role : E → E → Prop) (used adjective : E → Prop) (triangular dreieckig : E), (∀ (e : E), role e e) → (∀ (e f : E), role e f → role f e) → (∀ (e f g : E), role e f → role f g → role e g) → role triangular dreieckig → ¬used triangular → used dreieckig → (∀ (e : E), role e dreieckig → adjective e) → (∀ (e : E), role e triangular → adjective e) ∧ ∃ e, used e ∧ role e triangular ∧ e ≠ triangular ∧ adjective e\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:49]{\textbf{49.}}\quad\textit{Classification under every extension}\phantomsection\label{type:49}\par}
-{\footnotesize Brandom.lean, line 3023\par}
+{\small\hyperref[case:49]{\textbf{49.}}\quad\textit{An expression type in a merely possible language}\phantomsection\label{type:49}\par}
+{\footnotesize Brandom.lean, line 2661\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histories.\allowbreak{}stable\par\smallskip
-∀ \{W T R : Type\} (A : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop), distributed (virtualAt A actual w) role s cat → ((∀ (B : W → W → Prop), (∀ (v : W), A w v → B w v) → distributed (virtualAt B actual w) role s cat) ↔ ∀ (t : T), (∃ v, actual v t) → role t = role s → cat t)\par}
+PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histories.\allowbreak{}narrowStandingOfVirtualTypes\par\smallskip
+∀ (E L : Type) (possible : L → Prop) (belongs : E → L → Prop) (asTriangular predicate narrow : E → Prop), (∃ l e, possible l ∧ belongs e l ∧ asTriangular e) → (∀ (l : L) (e : E), possible l → belongs e l → asTriangular e → predicate e) → ((∀ (e : E), (∃ l, possible l ∧ belongs e l) → asTriangular e → narrow e) → ∃ e, narrow e ∧ asTriangular e ∧ predicate e) ∧ ((¬∃ e, narrow e ∧ asTriangular e) → ∃ l e, possible l ∧ belongs e l ∧ asTriangular e ∧ predicate e ∧ ¬narrow e)\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
-{\small\hyperref[case:50]{\textbf{50.}}\quad\textit{A criterion of shared role that reaches too far}\phantomsection\label{type:50}\par}
-{\footnotesize Brandom.lean, line 3036\par}
+{\small\hyperref[case:50]{\textbf{50.}}\quad\textit{Triangularity in a world without speakers}\phantomsection\label{type:50}\par}
+{\footnotesize Brandom.lean, line 2677\par}
 \smallskip{\small\leanfont\raggedright\hyphenpenalty=10000
-PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histories.\allowbreak{}widening\par\smallskip
-∃ actual A B, (∀ (t : Bool), ¬actual none t) ∧ (∀ (v : Option Bool), A none v → B none v) ∧ (distributed (virtualAt A actual none) (fun x => ()) true fun t => t = true) ∧ (¬distributed (virtualAt B actual none) (fun x => ()) true fun t => t = true) ∧ distributed (virtualAt B actual none) id true fun t => t = true\par}
+PhilosophyLean.\allowbreak{}Brandom.\allowbreak{}Nominalism.\allowbreak{}Histories.\allowbreak{}predicationWithoutSpeech\par\smallskip
+∀ (W L E : Type) (silent propertyClaim predicateClaim : W → Prop) (possible : W → L → Prop) (belongs : E → L → Prop) (asTriangular predicate : E → Prop) (narrow : W → E → Prop), (∀ (w : W), silent w → propertyClaim w) → (∀ (w : W), propertyClaim w → predicateClaim w) → (∀ (w : W), predicateClaim w → ∀ (l : L) (e : E), possible w l → belongs e l → asTriangular e → predicate e) → ∀ (w : W), silent w → predicateClaim w ∧ ((∃ l e, possible w l ∧ belongs e l ∧ asTriangular e) → (∀ (e : E), (∃ l, possible w l ∧ belongs e l) → asTriangular e → narrow w e) → ∃ e, narrow w e ∧ asTriangular e ∧ predicate e)\par}
 \end{minipage}
 \par\addvspace{.9em}\noindent\begin{minipage}{\linewidth}
 {\small\hyperref[case:51]{\textbf{51.}}\quad\textit{Acting with an avatar}\phantomsection\label{type:51}\par}

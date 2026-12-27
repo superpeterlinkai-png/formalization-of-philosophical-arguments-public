@@ -4,2886 +4,3078 @@
 
 每组先列原典位置和本段的论证。编号下是按公式所作的中文回译，末段交代取值、所加的假设或被省略的步骤。编号沿用主库行号或分章号，按段落关系排列。同组条目可合读。原文短语用来定位，释义中的符号和条件可从 Lean 声明回查。
 
-## 从作判断到有责任给出理由
+## 判断与随判断承担的责任
 
-[导言第 2–4 页，参看第四章第 171–173 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=15>)
+[导言第 2–4 页，参看第四章第 171–172 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=15>)
 
-> standing obligation
+> standing obligation to have reasons
 
-布兰顿从塞拉斯读康德讲起。把一段情形算作知道了某事，涉及说出理由并能回答追问。判断连带承担的后果，稍后要用承诺和资格分别说明。
+布兰顿从塞拉斯读康德说起。判断和有意行动是主体行使自己的权威，也使他负有说出理由的责任。第四章谈断言时进一步说，提出断言就承认，在某些情形下别人可以要求自己举出根据。
 
 ### 3760
 
-推论　[`derivativeChallenge`](../../PhilosophyLean/Brandom.lean#L203)
+推论　[`liabilityInAssertion`](../../PhilosophyLean/Brandom.lean#L241)
 
-已承诺起点，沿有限条各自传递承诺和资格的步骤走到终点。若对承诺的内容都要答复追问，终点也须答复。
+断言某事就承担相应的承诺。若承担这样的承诺就有某种场合可以正当地向断言者索取理由，他既已断言，便不能说在任何场合都不应问他有什么根据。
 
 ~~~text
-∀(C : 𝒰) (s : Score(C)) (liable : C → Prop) . (∀(x : C) . committed(s, x) ⟶ liable(x)) ⟶ (∀(step : C → C → Prop) . (∀(x, y : C) . step(x, y) ⟶ licenses(s, x, y)) ⟶ (∀(p, q : C) . committed(s, p) ⟶ Chain(step, p, q) ⟶ liable(q)))
+∀(A, C, S : 𝒰) (asserts, undertakes : A → C → Prop) (proper : S → A → C → Prop) . (∀(a : A) (p : C) . asserts(a,p) ⟶ undertakes(a,p)) ⟶ (∀(a : A) (p : C) . undertakes(a,p) ⟶ (∃(s : S) . proper(s,a,p))) ⟶ (∀(a : A) (p : C) . asserts(a,p) ⟶ undertakes(a,p) ∧ (∃(s : S) . proper(s,a,p)) ∧ ¬(∀(s : S) . ¬proper(s,a,p)))
 ~~~
 
-**范围**　只用到承诺的传递。该链是一项起步再逐步接续，没有把新的反驳纳入条件。
+**范围**　第 171 页说至少在某些场合。这里记提出要求是否合宜，是否已给出足以支持断言的理由还要另查。
 
-## 观察报告的内容与推论联系
+## 观察报告赖以取得内容的推论联系
 
 [导言第 6–7、22–23 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=18>)
 
-> functional role
+> as the conclusion of inferences
 
-一项信念可以直接因感官刺激而生，内容却涉及它同其他信念的推论联系。第 23 页至少要求经验之间有这种联系。第 6 页还提到经推论取得、在该处未起报告作用的信念。
+布兰顿沿罗蒂的读法，先从知觉经验和推论规则各自要怎样止住理由的后退讲起。塞拉斯考察非推论地取得的报告何以能给别的信念作证。第 6 页明说有通过推论得到的信念参与这种联系。第 23 页括号内说经验至少须彼此有推论联系。
 
 ### 3761
 
-推论　[`reportFragment`](../../PhilosophyLean/Brandom.lean#L219)
+推论　[`reportDependsOnConclusion`](../../PhilosophyLean/Brandom.lean#L253)
 
-片段内有一起点，沿构成内容的步骤到达片段外，就不能在片段内保全每一步。
+已有一项有内容的报告。若每一这样的报告都须同某次通过推论取得、当时未起报告作用的信念相联，便能找到该报告所依赖的一项推论结论。把所须联系的信念都限在报告之内就做不到。
 
 ~~~text
-∀(C : 𝒰) (part : C → Prop) (essential : C → C → Prop) (x, y : C) . part(x) ⟶ ¬part(y) ⟶ Chain(essential, x, y) ⟶ ¬closedUnder(part, essential)
+∀(B : 𝒰) (report, contentful, inferred : B → Prop) (depends : B → B → Prop) (r : B) . report(r) ⟶ contentful(r) ⟶ (∀(b : B) . report(b) ⟶ contentful(b) ⟶ (∃(c : B) . inferred(c) ∧ ¬report(c) ∧ depends(b,c))) ⟶ (∃(c : B) . inferred(c) ∧ depends(r,c) ∧ ¬report(c)) ∧ ¬(∀(b, c : B) . report(b) ⟶ depends(b,c) ⟶ report(c))
 ~~~
 
-**范围**　这里用按指定步骤封闭解释保全。要应用到全部报告上，须说明哪条必需的联系越出了报告范围。
+**范围**　这里按一次次实际取得的信念来分。通过推论取得的那个信念，其内容在别的场合仍可有人直接报告。
 
 ### 3762
 
-反例　[`internalLinks`](../../PhilosophyLean/Brandom.lean#L231)
+推论　[`roleOfEvidence`](../../PhilosophyLean/Brandom.lean#L264)
 
-两个报告互相连接，另有一项留在外面。每一报告都连到别项，整体仍然封闭。
+能给别的信念作证的经验须有概念内容，有这种内容的经验又须和别的内容有推论联系。完全没有这种联系的经验因而既没有这里所需的内容，也不能给任何判断作证。
 
 ~~~text
-∃(part : Option(𝔹) → Prop) (edge : Option(𝔹) → Option(𝔹) → Prop) . part(some(true)) ∧ ¬part(none) ∧ closedUnder(part, edge) ∧ (∀(x : Option(𝔹)) . part(x) ⟶ (∃(y : Option(𝔹)) . y ≠ x ∧ edge(x, y)))
+∀(B : 𝒰) (experience, content : B → Prop) (evidence, inferential : B → B → Prop) . (∀(x, y : B) . evidence(x,y) ⟶ content(x)) ⟶ (∀(x : B) . experience(x) ⟶ content(x) ⟶ (∃(z : B) . z ≠ x ∧ inferential(x,z))) ⟶ (∀(x : B) . experience(x) ⟶ (∀(z : B) . z ≠ x ⟶ ¬inferential(x,z)) ⟶ ¬content(x) ∧ (∀(y : B) . ¬evidence(x,y)))
 ~~~
 
-**范围**　第三项没有成为任何报告必需的终点。给出的是关系结构。
+**范围**　这一步只用到至少须与别的内容相联。第 6 页再说明其中有信念在该处起推论结论的作用。
 
 ### 3767
 
-推论　[`autonomous_layer`](../../PhilosophyLean/Brandom.lean#L525)
+推论　[`givenCannotProvideBasis`](../../PhilosophyLean/Brandom.lean#L567)
 
-有一片仅含报告、包住所需起点且封闭的范围，当且仅当起点和由它们沿有限步可达的内容全是报告。
+设所取的基础全由报告组成，其中有一项有概念内容。按报告所需的推论联系，它就要依赖某次以推论取得的信念，而这一信念不在这个基础之内。
 
 ~~~text
-∀(C : 𝒰) (seed, report : C → Prop) (link : C → C → Prop) . (∃(layer : C → Prop) . (∀(x : C) . seed(x) ⟶ layer(x)) ∧ (∀(x : C) . layer(x) ⟶ report(x)) ∧ closedUnder(layer, link)) ↔ (∀(x : C) . seed(x) ⟶ report(x)) ∧ (∀(x, y : C) . seed(x) ⟶ Chain(link, x, y) ⟶ report(y))
+∀(B : 𝒰) (report, content, basis, inferred : B → Prop) (depends : B → B → Prop) . (∃(r : B) . basis(r) ∧ content(r)) ⟶ (∀(r : B) . basis(r) ⟶ report(r)) ⟶ (∀(r : B) . report(r) ⟶ content(r) ⟶ (∃(c : B) . inferred(c) ∧ ¬report(c) ∧ depends(r,c))) ⟶ (∃(r, c : B) . basis(r) ∧ depends(r,c) ∧ inferred(c) ∧ ¬basis(c))
 ~~~
 
-**范围**　构造时保留起点，因为链定义至少走一步。闭合并不自行给予作证据的资格。
+**范围**　第 22 页所说的自主性要求不用所要解释的东西就能理解基础。这里指明使报告有内容所需的信念何处越出了基础。
+
+## 罗蒂并读塞拉斯与蒯因
+
+[导言第 6–7 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=18>)
+
+> Rorty saw Sellars and Quine
+
+布兰顿先说报告。要有能作证据的内容，报告就已同推论所得的信念发生联系。第 7 页再说分析判断所依赖的意义。蒯因认为连这些意义也依赖极一般的事实。面对经验变化而暂时保住某一句，还得看它在整套信念中起什么作用。
 
 ### 3768
 
-反例　[`dependence_among_reports`](../../PhilosophyLean/Brandom.lean#L546)
+推论　[`analyticClaimsAndFact`](../../PhilosophyLean/Brandom.lean#L580)
 
-三项中可让 some(true) 是报告，none 不是报告，使每项报告都依赖另一项，而从报告出发的任意有限依赖链只到达报告。
+报告若要有内容就得有推论所得的信念同它相联，故不能把报告的这种依赖限于报告之间。若分析判断的意义又要依赖所说的分析判断以外的事实判断，也就不能把它的依赖限于分析判断之间。
 
 ~~~text
-∃(report : Option(𝔹) → Prop) (link : Option(𝔹) → Option(𝔹) → Prop) . report(some(true)) ∧ ¬report(none) ∧ (∀(x : Option(𝔹)) . report(x) ⟶ (∃(y : Option(𝔹)) . y ≠ x ∧ link(x, y))) ∧ (∀(x, y : Option(𝔹)) . report(x) ⟶ Chain(link, x, y) ⟶ report(y))
+∀(B : 𝒰) (report, contentful, inferred, analytic, factual : B → Prop) (depends : B → B → Prop) (r, a : B) . report(r) ⟶ contentful(r) ⟶ analytic(a) ⟶ (∀(b : B) . report(b) ⟶ contentful(b) ⟶ (∃(c : B) . inferred(c) ∧ ¬report(c) ∧ depends(b,c))) ⟶ (∀(b : B) . analytic(b) ⟶ (∃(c : B) . factual(c) ∧ ¬analytic(c) ∧ depends(b,c))) ⟶ ¬(∀(x, y : B) . report(x) ⟶ depends(x,y) ⟶ report(y)) ∧ ¬(∀(x, y : B) . analytic(x) ⟶ depends(x,y) ⟶ analytic(y))
 ~~~
 
-**范围**　把两报告相联的例子推广到任意链长，标明第 23 页括号内条件本身的力度。
+**范围**　罗蒂并读两个论证，感官所予原要止住前提的后退，分析联系原要止住为推论辩护的后退。前一项依赖承接塞拉斯关于报告的论证，后一项取布兰顿所述蒯因关于意义的主张。
 
-## 塞拉斯的三种饮料与两两相容
+## 三项合在一起才显出的不相容
 
-[导言第 11–12 页，参看第 14 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=24>)
+[导言第 11–12 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=23>)
 
-> boilermaker
+> a McIntosh apple
 
-塞拉斯把三命题可两两相容却不能合取的结构搬到口味上。布兰顿答啤酒、威士忌、七喜，逐一指认两两配出的饮料，三样全混则令他反感。
+塞拉斯先说命题。把「青色的苹果」「成熟的苹果」「麦金托什品种的苹果」说在同一个 A 身上，每次只取两项都说得通。他请人到味觉里找类似情形。布兰顿接着说了自己认为最好的答案。
 
 ### 3763
 
-例证　[`paired_but_not_joint`](../../PhilosophyLean/Brandom.lean#L308)
+例证　[`appleTriad`](../../PhilosophyLean/Brandom.lean#L357)
 
-三个候选物各缺一种标记，任两项都有共同见证，三项没有。
+照苹果例，三项可以两两合说，不能三项同说。青而熟的就不是麦金托什，青的麦金托什尚未熟，熟的麦金托什已非青色。分头满足三对的苹果必定彼此有别。
 
 ~~~text
-(∀(x, y : Mark) . ∃(a : Mark) . fits(a, x) ∧ fits(a, y)) ∧ ¬(∃(a : Mark) . ∀(x : Mark) . fits(a, x))
+∀(A : 𝒰) (green, ripe, mc : A → Prop) . (∃(x : A) . green(x) ∧ ripe(x)) ⟶ (∃(x : A) . green(x) ∧ mc(x)) ⟶ (∃(x : A) . ripe(x) ∧ mc(x)) ⟶ ¬(∃(x : A) . green(x) ∧ ripe(x) ∧ mc(x)) ⟶ (∃(a, b, c : A) . green(a) ∧ ripe(a) ∧ ¬mc(a) ∧ green(b) ∧ mc(b) ∧ ¬ripe(b) ∧ ripe(c) ∧ mc(c) ∧ ¬green(c) ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c)
 ~~~
 
-**范围**　绿、熟、品种只是标记名。有关饮料的判断是布兰顿的举例。
+**范围**　A 收可供这番述谓的苹果。相容按同一对性质有共同实例来读。品种和颜色的关系按所举例子给定。
 
 ### 3764
 
-反例　[`joint_not_recoverable`](../../PhilosophyLean/Brandom.lean#L318)
+例证　[`drinksInPairs`](../../PhilosophyLean/Brandom.lean#L373)
 
-不存在只靠两两可共同满足的表就对每种实现关系判准三项能否合取的办法。
+啤酒配威士忌是 boilermaker，威士忌配七喜是 Seven and Seven，啤酒配七喜是 Shandy。按布兰顿的口味，三种配法都行。给第一种再加七喜，就是他嫌难喝的三样合调。这样就找到了塞拉斯要的三样东西。
 
 ~~~text
-¬(∃(decode : (Mark → Mark → Prop) → Prop) . ∀(realizes : Option(Mark) → Mark → Prop) . decode(λ(x, y : Mark) . ∃(a : Option(Mark)) . realizes(a, x) ∧ realizes(a, y)) ↔ (∃(a : Option(Mark)) . ∀(x : Mark) . realizes(a, x)))
+∀(D : 𝒰) (mix : D → D → D) (likes : D → Prop) (beer, whiskey, sevenUp, boilermaker, sevenAndSeven, shandy : D) . mix(beer,whiskey) = boilermaker ⟶ mix(whiskey,sevenUp) = sevenAndSeven ⟶ mix(beer,sevenUp) = shandy ⟶ likes(boilermaker) ⟶ likes(sevenAndSeven) ⟶ likes(shandy) ⟶ ¬likes(mix(boilermaker,sevenUp)) ⟶ (∃(a, b, c : D) . likes(mix(a,b)) ∧ likes(mix(b,c)) ∧ likes(mix(a,c)) ∧ ¬likes(mix(mix(a,b),c)))
 ~~~
 
-**范围**　同一候选域中让一个空位改成全满足者，改变三项结果而不改变成对的表。
+**范围**　混合写作先调前两样再加第三样。是否合口味取自他的回答，苹果例只提供寻找类似情形的线索。
 
-## 用理论说明行为
+## 哲学行为主义中的理论说明
 
-[导言第 16–17 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=28>)
+[导言第 16–17 页，参看第一章第 59–60 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=28>)
 
-> behavioral vocabulary
+> theoretical vocabulary : observational vocabulary
 
-布兰顿回忆与塞拉斯谈理论实体时，把心灵和意向词汇同科学理论词汇相比。说明行为是提出这类理论的目的，能在行为词汇中定义理论词又是另一项要求。
+布兰顿回忆自己和塞拉斯赞同理论实体的实在论。谈心灵和意向的词可以用来解释可观察的行为。是否能用行为词定义这些理论词，是他接着讨论赖尔与达米特时才加进来的要求。
 
 ### 3765
 
-概念与条件　[`definedByConduct`](../../PhilosophyLean/Brandom.lean#L501)
+推论　[`inferenceOnlyAccess`](../../PhilosophyLean/Brandom.lean#L539)
 
-理论归属能写成行为记录的某个谓词，当且仅当记录相同的候选者在此归属上总是一致。
+照琼斯的故事，设想出思想是为了说明可以观察到的行为。取当时一项有理由接受的关于这种思想的判断。若当时只能凭推论为这类判断取得根据，便有一项关于思想的判断虽有根据，却还不是直接报告。这项思想也已有可用来解释的行为。
 
 ~~~text
-∀(X, D : 𝒰) (record : X → D) (theory : X → Prop) . (∃(p : D → Prop) . ∀(x : X) . theory(x) ↔ p(record(x))) ↔ (∀(x, y : X) . record(x) = record(y) ⟶ (theory(x) ↔ theory(y)))
+∀(M, B, C : 𝒰) (postulated : M → Prop) (explains : M → B → Prop) (about : C → M → Prop) (entitled, inferred, direct : C → Prop) (thought : M) . postulated(thought) ⟶ (∀(m : M) . postulated(m) ⟶ (∃(b : B) . explains(m,b))) ⟶ (∃(c : C) . about(c,thought) ∧ entitled(c)) ⟶ (∀(c : C) . about(c,thought) ⟶ entitled(c) ⟶ inferred(c)) ⟶ (∀(c : C) . inferred(c) ⟶ ¬direct(c)) ⟶ (∃(b : B) (c : C) . explains(thought,b) ∧ about(c,thought) ∧ entitled(c) ∧ inferred(c) ∧ ¬direct(c))
 ~~~
 
-**范围**　逆向取所有实际有正例的记录。这个集合未必能用手头的行为语言定义。
+**范围**　B 收行为词汇说得出的事实。推论所得和直接报告指这次判断的取得方式。第 60 页明说，思想和感觉印象后来都可观察。
 
 ### 3766
 
-例证　[`predicts_not_defines`](../../PhilosophyLean/Brandom.lean#L513)
+概念与条件　[`manifestabilityRequirement`](../../PhilosophyLean/Brandom.lean#L555)
 
-把状态第一位记为行为反应，两种记录都有来源。第二位取真却无法仅用记录定义。
+若理论所设的每一项意义，都能用行为词汇写出掌握它的充分必要条件，那么在这套词汇能说出的本领上没有差别的两位说话者，所掌握的这些意义也就一一相同。
 
 ~~~text
-[recd : 𝔹 × 𝔹 → 𝔹 ≔ λ(s : 𝔹 × 𝔹) . π₁(s)] [latent : 𝔹 × 𝔹 → Prop ≔ λ(s : 𝔹 × 𝔹) . π₂(s) = true] (∀(b : 𝔹) . ∃(s : 𝔹 × 𝔹) . recd(s) = b) ∧ ¬(∃(p : 𝔹 → Prop) . ∀(s : 𝔹 × 𝔹) . latent(s) ↔ p(recd(s)))
+∀(M, A, B : 𝒰) (postulated : M → Prop) (grasps : A → M → Prop) (canDo : A → B → Prop) . (∀(m : M) . postulated(m) ⟶ (∃(b : B) . ∀(a : A) . grasps(a,m) ↔ canDo(a,b))) ⟶ (∀(a, c : A) . (∀(b : B) . canDo(a,b) ↔ canDo(c,b)) ⟶ (∀(m : M) . postulated(m) ⟶ (grasps(a,m) ↔ grasps(c,m))))
 ~~~
 
-**范围**　从状态到记录的映射是预设。例子没有量过某一理论对行为的预测表现。
+**范围**　B 指达米特所准用的那套行为词汇能写出的条件，包括组合条件。这一步正反两向都用了定义。布兰顿接受用意义说明语言行为这一目的，对另加的可定义性有异议。
 
-## 类别词和持续条件
+## 类别词与同一性条件
 
-[导言第 27–28 页，参看第六章第 221–235 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=39>)
+[导言第 27 页，参看第六章第 221–223、226–228、234–235 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=39>)
 
-> criteria of identity
+> criteria of identity and individuation
 
-第六章将借物体在改变后是否仍然存在，检查以不同类别词认定的东西能否同一。导言指出这会影响将日常物体认作科学所说对象的方案。
+布兰顿预告第六章的论证。两个类别词若各按不同的条件定出还是不是原来那个东西，就要把这些条件中涉及可能变化的部分也列入同一判断。这个论证影响把日常所说的东西认作科学图景中的东西的方案。
 
 ### 3769
 
-推论　[`distinct_by_persistence`](../../PhilosophyLean/Brandom.lean#L557)
+推论　[`survivingTheChange`](../../PhilosophyLean/Brandom.lean#L594)
 
-在同一个变化下，若甲保存而乙不保存，两者有别。
+若在同一变化下甲会继续存在、乙会消失，则两者有别。它们对可能变化的持存条件也没有逐项重合。
 
 ~~~text
-∀(X, C : 𝒰) (keep : C → X → Prop) (x, y : X) . (∃(c : C) . keep(c, x) ∧ ¬keep(c, y)) ⟶ x ≠ y
+∀(O, C : 𝒰) (survives : O → C → Prop) (a, b : O) . (∃(c : C) . survives(a,c) ∧ ¬survives(b,c)) ⟶ a ≠ b ∧ ¬(∀(c : C) . survives(a,c) ↔ survives(b,c))
 ~~~
 
-**范围**　以同一个外延谓词检验两物。模态表述能否作这种替换须另查。
+**范围**　将「经此变化仍在」作为同一者可以相互替换的属性。两套类别词须在所说这对对象上真能给出这样的差别。
 
 ### 3770
 
-反例　[`sortal_scope`](../../PhilosophyLean/Brandom.lean#L565)
+推论　[`referentsOfTheTwoImages`](../../PhilosophyLean/Brandom.lean#L604)
 
-按两个坐标认同对象，各有成对输入会被一种判准归并而被另一种分开，但对角输入仍有相同输出，任何外延谓词都分不开。
+若一项普通描述确实适用于甲，而且由它能推出甲在某种改变后仍然存在，乙却经不起这个改变，那就既能按持存的差别区分两物，也能指出一项适用于甲而不适用于乙的普通描述。
 
 ~~~text
-[a : 𝔹 × 𝔹 → 𝔹 ≔ λ(z : 𝔹 × 𝔹) . π₁(z)] [b : 𝔹 × 𝔹 → 𝔹 ≔ λ(z : 𝔹 × 𝔹) . π₂(z)] (∃(x, y : 𝔹 × 𝔹) . a(x) = a(y) ∧ b(x) ≠ b(y)) ∧ (∃(x, y : 𝔹 × 𝔹) . b(x) = b(y) ∧ a(x) ≠ a(y)) ∧ (∃(x : 𝔹 × 𝔹) . a(x) = b(x) ∧ ¬(∃(p : 𝔹 → Prop) . p(a(x)) ∧ ¬p(b(x))))
+∀(O, D, C : 𝒰) (applies : O → D → Prop) (entails : D → C → Prop) (survives : O → C → Prop) (x, y : O) . (∀(o : O) (d : D) (c : C) . applies(o,d) ⟶ entails(d,c) ⟶ survives(o,c)) ⟶ (∃(d : D) (c : C) . applies(x,d) ∧ entails(d,c) ∧ ¬survives(y,c)) ⟶ x ≠ y ∧ (∃(d : D) . applies(x,d) ∧ ¬applies(y,d))
 ~~~
 
-**范围**　输出域特意取成同一类型。从两套判准有别推到每次都异指，需要补逐项论证。
+**范围**　导言预告第六章反对把同一者不可分辨限于非模态性质的理由。此处用到的是一个已经适用的描述及其后果。至于每一种持存差异能否都这样找回去，要看第 228 页的进一步条件。
 
-## 描述世界与明说概念用法
+## 科学是尺度的限定与布兰顿对所指的解释
 
-[第一章第 30–32、96–98 页，参看导言第 3 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=42>)
+[第一章第 30–31、56–59、62 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=42>)
 
-> measure of all things
+> In the dimension of describing and explaining the world
 
-布兰顿把塞拉斯关于科学在描述和解释中充当尺度的命题，放到知识在理由空间中的地位旁边读。以下分开记录描述的适用范围与明说用法的功能，考察前一命题覆盖哪些话。
+第一章开头并读塞拉斯《经验主义与心灵哲学》两段。第 36 节把认作知识放在能给出理由的关系中。第 41 节说科学是尺度，明限于描述和解释世界。第 59–62 页谈到的最终权威，专指最终自然科学在断言何物实在这一点上的地位。布兰顿把它译成对日常描述词所指的要求，接着要考察这种要求能否成立。
 
 ### 3944
 
-推论　[`limited_authority`](../../PhilosophyLean/Brandom.lean#L24)
+概念与条件　[`referenceInTheScientificImage`](../../PhilosophyLean/Brandom.lean#L14)
 
-若明说用法与描述互斥，给定一项明说用法，可以找一个覆盖所有描述却不含这一项的范围。
+在布兰顿的解释下，若限定在单称用法，日常图景的词每指到一样东西，最终的自然科学都须能指明它。这就等于说，每个确有所指的日常词都能找到一个科学词同它指向同一对象。若日常词没有所指，就不要求另找一个科学词同它相配。
 
 ~~~text
-∀(T : 𝒰) (p : Use(T)) (explicitTerm : T) . makesExplicit(p, explicitTerm) ⟶ exclusive(p) ⟶ (∃(scientific : T → Prop) . scientificScope(p, scientific) ∧ ¬scientific(explicitTerm))
+∀(M, S, O : 𝒰) (manifest : M → O → Prop) (scientific : S → O → Prop) . (∀(m : M) (x, y : O) . manifest(m,x) ⟶ manifest(m,y) ⟶ x = y) ⟶ (∀(s : S) (x, y : O) . scientific(s,x) ⟶ scientific(s,y) ⟶ x = y) ⟶ ((∀(m : M) (x : O) . manifest(m,x) ⟶ (∃(s : S) . scientific(s,x))) ↔ (∀(m : M) . (∃(x : O) . manifest(m,x)) ⟶ (∃(s : S) . ∀(x : O) . manifest(m,x) ↔ scientific(s,x))))
 ~~~
 
-**范围**　直接取描述本身作见证。互斥是另加限制，科学尺度命题这里只取描述部分。
+**范围**　两套描述词都限定在单称的用法，科学词项可以是复合的。第 62 页布兰顿把科学在判断何物实在一事上的最终权威解释成这样的同指要求，随即表明自己有异议。
+
+## 理论实体的实在论与「科学是尺度」
+
+[第一章第 59–62 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=73>)
+
+> the converse of instrumentalism
+
+第 59 页所说的工具主义把真正的指称限制在有观察用法的词上。布兰顿赞同塞拉斯，能否直接观察到，关乎认识对象的途径。第 61 页又辨明，承认纯理论词也能指称，还没有许诺把本体论上最后的判断交给科学图景。科学自己的描述中就有不少观察用语。
 
 ### 3771
 
-例证　[`independent_axes`](../../PhilosophyLean/Brandom.lean#L31)
+推论　[`realityOfObservables`](../../PhilosophyLean/Brandom.lean#L36)
 
-同一组两种互斥用法，均略去明说用法时，有一种范围覆盖描述，另一种没有。
+纯理论词眼下没有观察报告的用法。若凡指到实物的都得是纯理论词，那么没有一件实物能由有观察用法的词指到。若只举出一个真有所指的纯理论词，就已能否定工具主义者的限制，即只有具观察用法的词才有所指。
 
 ~~~text
-∃(p : Use(𝔹)) . exclusive(p) ∧ makesExplicit(p, true) ∧ describes(p, false) ∧ (∃(s : 𝔹 → Prop) . scientificScope(p, s) ∧ ¬s(true)) ∧ (∃(s : 𝔹 → Prop) . ¬scientificScope(p, s) ∧ ¬s(true))
+∀(T, O : 𝒰) (refers : T → O → Prop) (reporting, purelyTheoretical : T → Prop) . (∀(t : T) . purelyTheoretical(t) ⟶ ¬reporting(t)) ⟶ ((∀(t : T) (x : O) . refers(t,x) ⟶ purelyTheoretical(t)) ⟶ (∀(x : O) . ¬(∃(t : T) . reporting(t) ∧ refers(t,x)))) ∧ ((∃(t : T) (x : O) . purelyTheoretical(t) ∧ refers(t,x)) ⟶ ¬(∀(t : T) (x : O) . refers(t,x) ⟶ reporting(t)))
 ~~~
 
-**范围**　后一个范围为空。这里只说明互斥条件留出的选择，科学如何解释具体描述仍待论证。
+**范围**　第 61 页的前一种限制是布兰顿试举的工具主义的逆命题，他明说塞拉斯不会接受。纯理论词和科学词的范围也不同，科学中自有观察用语。
 
-## 用法分得开，概念可以相同
+## 范畴词的主要用途与派生的描述作用
 
-[第一章第 35 页注 5，参看第 94 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=47>)
+[第一章第 35、57、94 页，参看第五章第 174–175、205–206、215 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=47>)
 
-> corresponding kinds
+> corresponding kinds of concepts
 
-作者列举模态、规范和语义词汇可明说描述活动中的结构。注 5 要求分清按用途分类和按概念分类，后文还会谈派生的描述功能。
+第一章第 35 页注 5 说，从用途之分还推不出概念也分成相应的两种。第 94 页点出第五章要论的情形。模态词把推论的规则明说出来，还能在这一用法的基础上描述世界。
 
 ### 3772
 
-反例　[`oneConceptTwoUses`](../../PhilosophyLean/Brandom.lean#L589)
+推论　[`derivativeModalDescription`](../../PhilosophyLean/Brandom.lean#L621)
 
-把两次用途分给同一概念，一次描述，一次明说规则，逐次互斥。任何只看概念的判准都分不出哪一次是描述。
+取一次断言规律的发言。按模态表达主义的解释，发言者认可了从一个描述概念到另一个的推论。按模态实在论的解释，他说的是事物有一种性质便有另一种性质。两种解释若都成立，同一次发言便兼有这两种作用。
 
 ~~~text
-∃(p : Use(𝔹)) (concept : 𝔹 → 𝟙) . exclusive(p) ∧ makesExplicit(p, true) ∧ describes(p, false) ∧ ¬(∃(kind : 𝟙 → Prop) . ∀(t : 𝔹) . describes(p, t) ↔ kind(concept(t)))
+∀(U, C, F : 𝒰) (assertsLaw, endorses : U → C → C → Prop) (propertyOf : C → F) (saysConsequence : U → F → F → Prop) . (∃(u : U) (p, q : C) . assertsLaw(u,p,q)) ⟶ (∀(u : U) (p, q : C) . assertsLaw(u,p,q) ⟶ endorses(u,p,q)) ⟶ (∀(u : U) (p, q : C) . assertsLaw(u,p,q) ⟶ saysConsequence(u,propertyOf(p),propertyOf(q))) ⟶ (∃(u : U) (p, q : C) . assertsLaw(u,p,q) ∧ endorses(u,p,q) ∧ saysConsequence(u,propertyOf(p),propertyOf(q))) ∧ ¬(∀(u : U) (p, q : C) . endorses(u,p,q) ⟶ ¬saysConsequence(u,propertyOf(p),propertyOf(q)))
 ~~~
 
-**范围**　单一概念是构造的输入，起到检验分类推论的作用。
+**范围**　第 35 页注 5 说用法之分还不能直接用来划分概念。第 94 页说的派生描述作用，在第 205 至 206 页落实到了这次发言所说的客观联系上。认可推论和断言性质间的后承分别列作前提。
 
-## 力、质量和加速度之间的规律联系
+## 牛顿的定律与力、质量两个概念的内容
 
 [第一章第 37–38 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=49>)
 
 > force and mass
 
-若先把力和质量的全部规律性联系撤掉，很难交代凭什么说已经有了这两个牛顿力学概念。布兰顿借此说明概念同可在假设下使用的规则的关系。
+布兰顿叙述康德怎样读牛顿。伽利略用几何表达的加速度此前已可理解。力和质量是新引入的概念，离开把它们与加速度联系起来的定律，就不能照旧理解它们。
 
 ### 3773
 
-例证　[`accelerationRule`](../../PhilosophyLean/Brandom.lean#L601)
+推论　[`givingUpTheNewtonianLaw`](../../PhilosophyLean/Brandom.lean#L637)
 
-若一切情形的合力都等于质量乘加速度，则任取两种情形，只要合力相同，质量相同且为正，加速度也相同。
+若仍按牛顿的意思使用力和质量就得保留 F＝ma 这条定律，放弃定律以后，两词便不能都保留原义。若力的含义依旧，质量的含义就得变，反过来也一样。
 
 ~~~text
-∀(W : 𝒰) (force, mass, accel : W → ℕ) . (∀(w : W) . force(w) = mass(w) · accel(w)) ⟶ (∀(s, t : W) . 0 < mass(s) ⟶ force(s) = force(t) ⟶ mass(s) = mass(t) ⟶ accel(s) = accel(t))
+∀(V : 𝒰) (force, mass, law : V → Prop) (v : V) . (∀(w : V) . force(w) ⟶ mass(w) ⟶ law(w)) ⟶ ¬law(v) ⟶ ¬(force(v) ∧ mass(v)) ∧ (force(v) ⟶ ¬mass(v)) ∧ (mass(v) ⟶ ¬force(v))
 ~~~
 
-**范围**　量取自然数，固定方向。先承认方程才能这样计算，计算本身没有规定概念同一的条件。
+**范围**　force 与 mass 记在一套用法中保留原义。定律参与规定概念内容这一步来自布兰顿对康德的解释，不能靠解方程得出。
 
 ### 3948
 
-辅助引理　[`degenerateEquation`](../../PhilosophyLean/Brandom.lean#L609)
+推论　[`explainingAnAcceleration`](../../PhilosophyLean/Brandom.lean#L646)
 
-两个不同数同乘零可以相等。
+给定质量，若质量与两个加速度的乘积相同便有加速度相同，而施力又等于这份质量和所见加速度的乘积，那么这个加速度满足方程，凡满足方程的加速度也都与它相同。
 
 ~~~text
-∃(a, b : ℕ) . a ≠ b ∧ 0 · a = 0 · b
+∀(F, M, A : 𝒰) (product : M → A → F) (m : M) (f : F) (a : A) . (∀(x, y : A) . product(m,x) = product(m,y) ⟶ x = y) ⟶ f = product(m,a) ⟶ (∃(x : A) . f = product(m,x)) ∧ (∀(y : A) . f = product(m,y) ⟶ y = a)
 ~~~
 
-**范围**　说明上一项的消去步骤用了正质量。没有给零质量物体作物理解释。
+**范围**　第 38 页以此说明定律怎样支持解释。可消去给定质量是演算所需的条件。力、质量与加速度分开取值。
 
-## 贴标签的合宜性与描述的推论后果
+## 从贴标签的条件到描述的推论后果
 
-[第一章第 41–43 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=53>)
+[第一章第 40–45 页，参看第四章第 166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=53>)
 
 > mislabeling
 
-布兰顿列出实际引发、倾向引发、理当引发标签的情形。到第三种才有条件讲错贴。描述还在于用了这一说法，接着哪些说法随之可用，改变假设又能保留哪些后果。
+塞拉斯说，描述一个对象也把它放进了蕴涵关系中。布兰顿先细分实际会贴上什么标签、在某种刺激下倾向于贴什么、照用法应当贴什么。再从描述某物时还须会作哪些推论，说明最后一种条件何以仍只讲到了应用的来路。
 
 ### 3775
 
-推论　[`disposition_test`](../../PhilosophyLean/Brandom.lean#L344)
+推论　[`errorInLabelling`](../../PhilosophyLean/Brandom.lean#L387)
 
-若每次实际反应都体现倾向，以倾向作准便找不到错贴。只要有过一次反应，就能构造使之算错的另一判准。
+设实际贴标签的反应表现了相应的倾向。按这份倾向作准，就没有哪次实际反应会算贴错了。若按合宜的用法有过一次误贴，那一次就表明有此倾向仍可能不合宜。
 
 ~~~text
-∀(S : 𝒰) (react, prone : S → Prop) . (∀(s : S) . react(s) ⟶ prone(s)) ⟶ (∃(s : S) . react(s)) ⟶ ¬mislabels(react, prone) ∧ (∃(proper : S → Prop) . mislabels(react, proper))
+∀(S : 𝒰) (applied, disposed, proper : S → Prop) . (∀(x : S) . applied(x) ⟶ disposed(x)) ⟶ (¬(∃(x : S) . applied(x) ∧ ¬disposed(x))) ∧ ((∃(x : S) . applied(x) ∧ ¬proper(x)) ⟶ (∃(x : S) . disposed(x) ∧ ¬proper(x)) ∧ ¬(∀(x : S) . disposed(x) ⟶ proper(x)))
 ~~~
 
-**范围**　新判准直接排除那个实例，未说明实际规范怎么选。
+**范围**　第 41 页分别说实际反应、反应倾向和合宜应用。这里把已经发生的一次误贴作为后半的条件。
 
 ### 3776
 
-反例　[`upstreamGap`](../../PhilosophyLean/Brandom.lean#L246)
+推论　[`whatAnObjectIsDescribedAs`](../../PhilosophyLean/Brandom.lean#L278)
 
-两个词各有应用入口，也都可以追问。即使限定推论关系至少有一步且没有从一个词回到自身的单步，仍不存在一种办法能只凭入口和追问资料还原每一种这样的推论关系。
+设用某个概念描述眼前的对象是合宜的。若描述总有通向别的描述的推论后果，这一次又能实行那步推论，就有另一个描述也合于这同一对象。
 
 ~~~text
-¬(∃(decode : (𝔹 → 𝔹 → Prop) → (𝔹 → Prop) → 𝔹 → 𝔹 → Prop) . ∀(input : 𝔹 → 𝔹 → Prop) (due : 𝔹 → Prop) (step : 𝔹 → 𝔹 → Prop) . (∀(a : 𝔹) . ∃(x : 𝔹) . input(x, a)) ⟶ (∀(a : 𝔹) . due(a)) ⟶ (∀(a, b : 𝔹) . step(a, b) ⟶ a ≠ b) ⟶ (∃(a, b : 𝔹) . step(a, b)) ⟶ (∀(a, b : 𝔹) . decode(input, due, a, b) ↔ step(a, b)))
+∀(O, C : 𝒰) (applies : C → O → Prop) (follows : C → C → Prop) (description : C → Prop) (p : C) (x : O) . description(p) ⟶ applies(p,x) ⟶ (∀(c : C) . description(c) ⟶ (∃(d : C) . d ≠ c ∧ description(d) ∧ follows(c,d))) ⟶ (∀(c, d : C) . follows(c,d) ⟶ applies(c,x) ⟶ applies(d,x)) ⟶ (∃(q : C) . q ≠ p ∧ description(q) ∧ follows(p,q) ∧ applies(q,x))
 ~~~
 
-**范围**　把唯一一步反过来，入口与追问表保持原样。模型允许这样单独变更推论。
+**范围**　取在本次背景下适用的后果。第 42 页特意说明，推出的那个描述本身也可以有观察用法。
 
 ### 3777
 
-反例　[`robustness_extra`](../../PhilosophyLean/Brandom.lean#L352)
+推论　[`robustnessInExplanation`](../../PhilosophyLean/Brandom.lean#L401)
 
-当下能从甲推到乙，未必有一条各步在所有指定条件下都获准的路径。
+若每个描述都有据它能够说明的另一个描述，而这一步推论经得起有关的假设，那么在这些假设下能同头一个描述一起成立的判断，也能同后一个描述一起成立。仍取前两项一起成立的那个场合就够了。
 
 ~~~text
-∃(good : 𝔹 → 𝔹 → 𝔹 → Prop) . Chain(good(true), true, false) ∧ ¬Chain(λ(x, y : 𝔹) . ∀(c : 𝔹) . good(c, x, y), true, false)
+∀(C, W : 𝒰) (descriptive : C → Prop) (explains : C → C → Prop) (holds : W → C → Prop) (relevant : C → C → W → Prop) . (∀(p : C) . descriptive(p) ⟶ (∃(q : C) . descriptive(q) ∧ explains(p,q))) ⟶ (∀(p, q : C) . explains(p,q) ⟶ (∀(w : W) . relevant(p,q,w) ⟶ holds(w,p) ⟶ holds(w,q))) ⟶ (∀(p : C) . descriptive(p) ⟶ (∃(q : C) . descriptive(q) ∧ explains(p,q) ∧ (∀(r : C) . (∃(w : W) . relevant(p,q,w) ∧ holds(w,p) ∧ holds(w,r)) ⟶ (∃(w : W) . relevant(p,q,w) ∧ holds(w,q) ∧ holds(w,r)))))
 ~~~
 
-**范围**　另一条件下连第一步都走不出。检验哪些改变须另行指定。
+**范围**　第 42 页把「总有经得起虚拟假设的推论」标作塞拉斯另外走的一步。这里联系第 166 页用不相容关系说明后承的办法，考察哪些相容关系可以随之传递，范围限于这一步推论经得起的假设。
+
+## 懂一个概念与会用它作推论
+
+[第一章第 42 页，参看第二章第 113 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=54>)
+
+> The ornithologist
+
+布兰顿说，鸟类学家比自己更熟悉 icterid 和 passerine 这些词所涉及的推论。由此说明实际理解可以有深浅，又从会用这些联系说明为什么不能孤立地掌握一个概念。第二章第 113 页把后一点说回概念的学习。
 
 ### 3778
 
-推论　[`widerMastery`](../../PhilosophyLean/Brandom.lean#L429)
+例证　[`ornithologicalUnderstanding`](../../PhilosophyLean/Brandom.lean#L473)
 
-老手包含新手的每一步，又能从新手封闭的范围内走出去，则老手保留新手的全部有限路径，并多出至少一对可连通的起终点。
+取涉及 icterid 或 passerine 的一项推论，假定鸟类学家会用，布兰顿还不会用。若这类推论总要联系到另一个描述概念，会把这些概念用在推论中又须懂得它们，就能从这一步找出鸟类学家一道掌握的两个不同概念。
 
 ~~~text
-∀(C : 𝒰) (novice, expert : C → C → Prop) (a, b : C) . (∀(x, y : C) . novice(x, y) ⟶ expert(x, y)) ⟶ (∀(field : C → Prop) . closedUnder(field, novice) ⟶ field(a) ⟶ ¬field(b) ⟶ expert(a, b) ⟶ (∀(x, y : C) . Chain(novice, x, y) ⟶ Chain(expert, x, y)) ∧ (∃(x, y : C) . Chain(expert, x, y) ∧ ¬Chain(novice, x, y)))
+∀(A, C, I : 𝒰) (involves : C → I → Prop) (canUse : A → I → Prop) (grasps : A → C → Prop) (ornithologist, brandom : A) (icterid, passerine : C) . (∃(p : C) (i : I) . (p = icterid ∨ p = passerine) ∧ involves(p,i) ∧ canUse(ornithologist,i) ∧ ¬canUse(brandom,i)) ⟶ (∀(p : C) (i : I) . involves(p,i) ⟶ (∃(q : C) . q ≠ p ∧ involves(q,i))) ⟶ (∀(a : A) (p : C) (i : I) . involves(p,i) ⟶ canUse(a,i) ⟶ grasps(a,p)) ⟶ (∃(p, q : C) (i : I) . (p = icterid ∨ p = passerine) ∧ q ≠ p ∧ grasps(ornithologist,p) ∧ grasps(ornithologist,q) ∧ involves(p,i) ∧ involves(q,i) ∧ canUse(ornithologist,i) ∧ ¬canUse(brandom,i))
 ~~~
 
-**范围**　模型按能推出哪些结论来比较掌握程度。给旧结论加条捷径未必增加可达点。
+**范围**　第 42 页说鸟类学家远比布兰顿熟悉这一带的推论。这里用一步推论上的差别来说明掌握概念可以有深浅。
 
-## 用一套词汇说明另一套词汇的实践
+## 用词汇说明运用另一套词汇所须会的事
 
-[第一章第 48–50 页，图 1.1](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=61>)
+[第一章第 48–54 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=61>)
 
-> Figure 1.1
+> pragmatic metavocabulary
 
-若明说实践的词汇能充分规定一组能力，而具备这些能力就足以使用另一套词汇，二者有了经实践连起来的语义关系。下列重构只取单前提推论，将前后内容配成有序对。
+图 1.1 把两条箭头画到实践 P 的两端。用 V′ 能说明 P，实行 P 足以按原义用 V。图 1.2 再从已有本领说到能怎样把它们组合起来。长除法就要把乘法、减法依次接起来做。两项关系在图 1.3 中用到经验描述不可缺少的部分。
 
 ### 3947
 
-辅助引理　[`translate`](../../PhilosophyLean/Brandom.lean#L265)
+概念与条件　[`mediatedByPractices`](../../PhilosophyLean/Brandom.lean#L290)
 
-第一种实践许可的每一步在第二种都可走，则任何有限推论链也可逐步照走。
+若 V′ 能说明某套实践 P，实行 P 又足以按相应意义使用 V，那么掌握 V′ 中这些说法的人都能说明怎样做足以使用 V。他们所能说明的是同一套足以使用 V 的实践。
 
 ~~~text
-∀(C : 𝒰) (s, t : C → C → Prop) . (∀(x, y : C) . s(x, y) ⟶ t(x, y)) ⟶ (∀(x, y : C) . Chain(s, x, y) ⟶ Chain(t, x, y))
+∀(V, P, A : 𝒰) (specifies : V → P → Prop) (equips : P → V → Prop) (canState : A → P → Prop) (uses : A → V → Prop) (meta, base : V) . (∀(a : A) (p : P) . uses(a,meta) ⟶ specifies(meta,p) ⟶ canState(a,p)) ⟶ (∃(p : P) . specifies(meta,p) ∧ equips(p,base)) ⟶ (∃(p : P) . equips(p,base) ∧ (∀(a : A) . uses(a,meta) ⟶ canState(a,p)))
 ~~~
 
-**范围**　不要求第二种的步骤反过来都有对应项。
+**范围**　图 1.1 的虚线把两条实线在 P 处接起来。这里的掌握限于有能力作出有关说明。第 50 页再看照说明实行有什么结果。
 
 ### 3780
 
-推论　[`explicate`](../../PhilosophyLean/Brandom.lean#L273)
+推论　[`usingWordsAsSpecified`](../../PhilosophyLean/Brandom.lean#L302)
 
-表中各对都有实际许可，每步许可也都入表，循表与实际推论能连通的起终点完全相同。
+若 V′ 对实践 P 的说明属实，照说明做就是在实行 P，而实行 P 又足以按相应意义使用 V，那么凡照这份说明实行的人，便是在按这个意义使用 V。
 
 ~~~text
-∀(C : 𝒰) (step : C → C → Prop) (text : C × C → Prop) . (∀(x, y : C) . text(⟨x, y⟩) ⟶ step(x, y)) ⟶ (∀(x, y : C) . step(x, y) ⟶ text(⟨x, y⟩)) ⟶ (∀(x, y : C) . Chain(says(text), x, y) ↔ Chain(step, x, y))
+∀(A, P, V : 𝒰) (specifies, trueOf : V → P → Prop) (enough : P → V → Prop) (follows : A → V → Prop) (exercises : A → P → Prop) (uses : A → V → Prop) (meta, base : V) . (∃(p : P) . specifies(meta,p) ∧ trueOf(meta,p) ∧ enough(p,base)) ⟶ (∀(p : P) (a : A) . specifies(meta,p) ⟶ trueOf(meta,p) ⟶ follows(a,meta) ⟶ exercises(a,p)) ⟶ (∀(p : P) (a : A) . enough(p,base) ⟶ exercises(a,p) ⟶ uses(a,base)) ⟶ (∀(a : A) . follows(a,meta) ⟶ uses(a,base))
 ~~~
 
-**范围**　比较正长度有限链，单步双向符合已当前提。
+**范围**　trueOf 限定 V′ 中用来说明 P 的那些句子都符合 P。follows 记照所说的做，懂得这些句子本身还没有实行这项实践。
 
 ### 3781
 
-推论　[`ruleBook`](../../PhilosophyLean/Brandom.lean#L281)
+例证　[`recombiningAbilities`](../../PhilosophyLean/Brandom.lean#L320)
 
-任给许可关系，都有一张表使有限链的起终点同原来完全相符。
+照给定的长除法步骤，看上一步留下的记录决定下一步做乘法、减法还是写下结果。若每到一步都能实行这三种操作，就可以把给定安排中任意有限的一段接续做下去。
 
 ~~~text
-∀(C : 𝒰) (step : C → C → Prop) . ∃(text : C × C → Prop) . ∀(x, y : C) . Chain(says(text), x, y) ↔ Chain(step, x, y)
+∀(S, A : 𝒰) (multiply, subtract, record : A) (next : S → A) (perform : S → A → S) (can : S → A → Prop) . (∀(s : S) . next(s) = multiply ∨ next(s) = subtract ∨ next(s) = record) ⟶ (∀(s : S) . can(s,multiply) ∧ can(s,subtract) ∧ can(s,record)) ⟶ (∀(n : ℕ) (s : S) . canFollow(next,perform,can,n,s))
 ~~~
 
-**范围**　直接以关系自身定义表。容许任意集合，表可能写不完。
+**范围**　第 50 页举长除法说明怎样组织已有本领。《在说与做之间》第一讲第 26 页还列出记录结果和依条件选取下一步。这里以安排已给定为前提，证明能够执行其中有限步。
 
 ### 3782
 
-推论　[`statedChallenge`](../../PhilosophyLean/Brandom.lean#L286)
+推论　[`essentialPartInFigureThree`](../../PhilosophyLean/Brandom.lean#L339)
 
-若各步传递承诺与资格，承诺都须应答，可取一张保留路径的表，使从承诺起步查出的间接结论也须应答。
+凡能自立的话语实践都有足以运用经验描述词的本领。若这些本领都包含不可少的一项 r，例如在反事实假设下推论，那么每种自立实践都有 r。若 r 可以展开成使用模态词的本领，模态词又恰能说明 r，这两项关系就在每种自立实践中都找得到。
 
 ~~~text
-∀(C : 𝒰) (s : Score(C)) (due : C → Prop) . (∀(x : C) . committed(s, x) ⟶ due(x)) ⟶ (∀(step : C → C → Prop) . (∀(x, y : C) . step(x, y) ⟶ licenses(s, x, y)) ⟶ (∃(text : C × C → Prop) . (∀(x, y : C) . Chain(says(text), x, y) ↔ Chain(step, x, y)) ∧ (∀(x, y : C) . committed(s, x) ⟶ Chain(says(text), x, y) ⟶ due(y))))
+∀(A, P, V : 𝒰) (autonomous : A → Prop) (contains : A → P → Prop) (deploys : P → V → Prop) (necessary, elaborates : P → P → Prop) (specifies : V → P → Prop) (ordinary, modal : V) (r : P) . (∀(a : A) . autonomous(a) ⟶ (∃(p : P) . contains(a,p) ∧ deploys(p,ordinary))) ⟶ (∀(p : P) . deploys(p,ordinary) ⟶ necessary(r,p)) ⟶ (∀(a : A) (p : P) . contains(a,p) ⟶ necessary(r,p) ⟶ contains(a,r)) ⟶ (∃(q : P) . elaborates(r,q) ∧ deploys(q,modal)) ⟶ specifies(modal,r) ⟶ (∀(a : A) . autonomous(a) ⟶ (∃(p, q : P) . contains(a,p) ∧ deploys(p,ordinary) ∧ necessary(r,p) ∧ contains(a,r) ∧ elaborates(r,q) ∧ deploys(q,modal) ∧ specifies(modal,r)))
 ~~~
 
-**范围**　接用导言的责任条件。生成表之前就已指定各步的许可。
+**范围**　依第 53–54 页所分的五项关系来写。自立指这一语言游戏可以单独进行。不可少的是作为出发点的那部分本领，并未要求每种实践都已有模态词。
 
-## 从判断实质推论到说出条件句
+## 从认可一项推论到承诺相应的条件句
 
-[第一章第 50–53 页，图 1.2–3](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=63>)
+[第一章第 51–53 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=63>)
 
-> Figure 1.2
+> materially good inferences
 
-布兰顿建议，已经能够分辨实质推论好坏，就可按此承担相应条件句。第 52 页还说明承担条件句的后果。以下先查把判断写成条件句这一步。
+布兰顿说明怎样引入条件句。一面从平时怎样推论取得断言这种句子的条件，一面从承认这样的句子回到推论时应持的态度。使用者对哪些推论好仍可能看错，也可能有所不知。
 
 ### 3783
 
-概念与条件　[`conditional_entry`](../../PhilosophyLean/Brandom.lean#L377)
+概念与条件　[`acknowledgingAConditional`](../../PhilosophyLean/Brandom.lean#L417)
 
-条件句入表当且仅当其前后项在待查清单内，且主体明确认可这条推论。
+从条件句读回前件 p 和后件 q，照说话人是否认可从 p 到 q 的推论来定是否承诺这句话。这样安排，认可推论便须承诺条件句，承诺条件句也就须认可推论。
 
 ~~~text
-∀(C : 𝒰) (judge : C → C → Option(𝔹)) (work : List(C × C)) (x, y : C) . ⟨x, y⟩ ∈ writeConditionals(judge, work) ↔ ⟨x, y⟩ ∈ work ∧ judge(x, y) = some(true)
+∀(C, S : 𝒰) (takes : C → C → Prop) (conditional : C → C → S) (antecedent, consequent : S → C) . (∀(p, q : C) . antecedent(conditional(p,q)) = p) ⟶ (∀(p, q : C) . consequent(conditional(p,q)) = q) ⟶ (∃(acknowledge : S → Prop) . (∀(s : S) . acknowledge(s) ↔ takes(antecedent(s),consequent(s))) ∧ (∀(p, q : C) . takes(p,q) ⟶ acknowledge(conditional(p,q))) ∧ (∀(p, q : C) . acknowledge(conditional(p,q)) ⟶ takes(p,q)))
 ~~~
 
-**范围**　清单、逐条读写和三种答复由模型提供。拒绝与未判断都不入表。
+**范围**　这个做法用到能从新构成的条件句认出原来两个分句。takes 记使用者实际认可的推论，布兰顿明说这种辨别仍可能出错。
 
 ### 3784
 
-推论　[`elaborated_paths`](../../PhilosophyLean/Brandom.lean#L403)
+推论　[`whatTheConditionalExplicates`](../../PhilosophyLean/Brandom.lean#L433)
 
-按写出的条件句接成路径，恰好能还原清单内获认可的步骤接成的路径。
+若遵守条件句的使用规则，每一步认可的推论都能在所承诺的条件句中找到，前件和后件正是这一步所用的两个分句。反过来，从这些条件句读出的每一步也都是所认可的推论。
 
 ~~~text
-∀(C : 𝒰) (judge : C → C → Option(𝔹)) (work : List(C × C)) (x, y : C) . Chain(says(λ(p : C × C) . p ∈ writeConditionals(judge, work)), x, y) ↔ Chain(λ(a, b : C) . ⟨a, b⟩ ∈ work ∧ judge(a, b) = some(true), x, y)
+∀(C, S : 𝒰) (takes : C → C → Prop) (conditional : C → C → S) (acknowledge : S → Prop) (antecedent, consequent : S → C) . (∀(p, q : C) . antecedent(conditional(p,q)) = p) ⟶ (∀(p, q : C) . consequent(conditional(p,q)) = q) ⟶ (∀(p, q : C) . takes(p,q) ⟶ acknowledge(conditional(p,q))) ⟶ (∀(p, q : C) . acknowledge(conditional(p,q)) ⟶ takes(p,q)) ⟶ (∀(p, q : C) . takes(p,q) ↔ (∃(s : S) . acknowledge(s) ∧ s = conditional(antecedent(s),consequent(s)) ∧ antecedent(s) = p ∧ consequent(s) = q))
 ~~~
 
-**范围**　逐步都有清单限制。观察报告等其他经验能力不在此路径里。
+**范围**　这里只从按条件句的构成方式写出的句子读回分句。第 51 至 53 页用此例说明条件句怎样明说实践中作出的区分。
 
 ### 3785
 
-例证　[`fallible_articulation`](../../PhilosophyLean/Brandom.lean#L411)
+推论　[`errorsInEndorsement`](../../PhilosophyLean/Brandom.lean#L451)
 
-主体把不合格的推论判好，对合格的那条未表态，写出的表收了前者却漏掉后者。
+若条件句恰好说出使用者所认可的推论，那么承诺的句子中有推不通的一项，正好对应他认可了不当的推论。应当认可而未见于所承诺的句子中的，也正好对应推得通而他尚未认可的那些步骤。
 
 ~~~text
-[j : 𝔹 → 𝔹 → Option(𝔹) ≔ λ(a, x : 𝔹) . if a = true then some(true) else none] [w : List(𝔹 × 𝔹) ≔ ⟨true, false⟩ ∷ ⟨false, true⟩ ∷ []] [good : 𝔹 → 𝔹 → Prop ≔ λ(a, b : 𝔹) . a = false ∧ b = true] (⟨true, false⟩ ∈ writeConditionals(j, w) ∧ ¬good(true, false)) ∧ good(false, true) ∧ ¬(⟨false, true⟩ ∈ writeConditionals(j, w))
+∀(C : 𝒰) (takes, correct : C → C → Prop) (conditional : C → C → C) (acknowledge : C → Prop) . (∀(p, q : C) . acknowledge(conditional(p,q)) ↔ takes(p,q)) ⟶ ((∃(p, q : C) . acknowledge(conditional(p,q)) ∧ ¬correct(p,q)) ↔ (∃(p, q : C) . takes(p,q) ∧ ¬correct(p,q))) ∧ ((∃(p, q : C) . correct(p,q) ∧ ¬acknowledge(conditional(p,q))) ↔ (∃(p, q : C) . correct(p,q) ∧ ¬takes(p,q)))
 ~~~
 
-**范围**　另外给定合格标准，才看出照实记录主体所认与记录正确规则的距离。
+**范围**　第 51 页说不要求无误或无所不知。式中另列正确性，分别追查两种偏差，并未断言已经出了这两种错。
 
-## 在不同假设下复查推论
+## 实质规则对描述概念意义的约束
 
-[第一章第 42–45、51–55 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=57>)
+[第一章第 43–45 页，参看第三章第 143 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=57>)
 
-> subjunctive robustness
+> constrain
 
-能支持解释的推论还得经得住有关的反事实变化。下列模型把需要复查的场合列出来，检验从有限次答复说到所有场合所需的条件。
+布兰顿在第 45 页辨析塞拉斯所说的 determine。规则可以约束哪些解释合适，也可以强到足以定下唯一的内容。下文又区分懂得这些规则在推论中所起的作用和查明具体有哪些规律。
 
 ### 3779
 
-概念与条件　[`tested_correct`](../../PhilosophyLean/Brandom.lean#L445)
+概念与条件　[`constrainingAndSettling`](../../PhilosophyLean/Brandom.lean#L488)
 
-一项推论通过清单检验当且仅当每个列入场合都明确认可。
+若至少有一种意义可取，且可取的意义都得合于逻辑框架并遵守有关实质规则，违背一条规则就足以排除一种意义。说这些规则还足以在框架内定下意义，恰好等于说，框架内容许的两种解释只要都遵守这些规则，就必定是同一种解释。
 
 ~~~text
-∀(C, S : 𝒰) (judge : S → C → C → Option(𝔹)) (sample : List(S)) (p, q : C) . tested(judge, sample, p, q) = true ↔ (∀(s : S) . s ∈ sample ⟶ judge(s, p, q) = some(true))
+∀(M, R : 𝒰) (withinLogic, assignable : M → Prop) (required : R → Prop) (respects : M → R → Prop) . (∃(m : M) . assignable(m)) ⟶ (∀(m : M) . assignable(m) ⟶ withinLogic(m) ∧ (∀(r : R) . required(r) ⟶ respects(m,r))) ⟶ (∀(m : M) . (∃(r : R) . required(r) ∧ ¬respects(m,r)) ⟶ ¬assignable(m)) ∧ ((∃(m : M) . assignable(m) ∧ (∀(n : M) . withinLogic(n) ⟶ (∀(r : R) . required(r) ⟶ respects(n,r)) ⟶ n = m)) ↔ (∀(x, y : M) . withinLogic(x) ⟶ withinLogic(y) ⟶ (∀(r : R) . required(r) ⟶ respects(x,r)) ⟶ (∀(r : R) . required(r) ⟶ respects(y,r)) ⟶ x = y))
 ~~~
 
-**范围**　空清单也返回通过，有待判断则不能通过。
+**范围**　第 44 页塞拉斯用 determine 说实质规则与描述意义的关系。布兰顿在第 45 页分出「约束」和「定下」两义。前一项排除违反规则的解释，后一项还要求符合规则的解释只剩一个。
 
 ### 3786
 
-推论　[`write_tests`](../../PhilosophyLean/Brandom.lean#L452)
+推论　[`learningWhatFollows`](../../PhilosophyLean/Brandom.lean#L511)
 
-先合并各场合答复再写条件句，一条入表当且仅当它在候选清单且每个测试场合都认可。
+若探究查明一条涉及铜的、先前尚不懂的规律性推论，依塞拉斯把这类推论看作参与规定概念内容的主张，探究后就懂得了一项参与规定「铜」的内容而从前并不懂的联系。
 
 ~~~text
-∀(C, S : 𝒰) (judge : S → C → C → Option(𝔹)) (sample : List(S)) (work : List(C × C)) (p, q : C) . ⟨p, q⟩ ∈ writeConditionals(λ(a, b : C) . some(tested(judge, sample, a, b)), work) ↔ ⟨p, q⟩ ∈ work ∧ (∀(s : S) . s ∈ sample ⟶ judge(s, p, q) = some(true))
+∀(C, I : 𝒰) (involves : C → I → Prop) (learned, lawful, before, after : I → Prop) (articulates : I → C → Prop) (copper : C) . (∃(i : I) . involves(copper,i) ∧ learned(i) ∧ ¬before(i)) ⟶ (∀(i : I) . learned(i) ⟶ lawful(i) ∧ after(i)) ⟶ (∀(c : C) (i : I) . involves(c,i) ⟶ lawful(i) ⟶ articulates(i,c)) ⟶ (∃(i : I) . articulates(i,copper) ∧ after(i) ∧ ¬before(i)) ∧ ¬(∀(i : I) . articulates(i,copper) ⟶ (after(i) ⟶ before(i)))
 ~~~
 
-**范围**　取合取作为合并办法。它不会给出未过关的原因。
+**范围**　第 45 页举铜、温度和质量。这里取的是在解释中起作用的推论，且以查明规律为条件。所学到的是对这个概念多懂得一项推论后果。
+
+## 掌握范畴概念所需的本领
+
+[第一章第 38–39、45、54–55 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=67>)
+
+> empirical descriptive vocabularies
+
+第 39 页讨论康德所说的先天性，第 55 页用条件句和模态词重说这一点。随便会用哪套经验描述，已经会做运用这些词所须做的事，欠缺的可能只是字眼。这一说法还容许说话人从未作过某个特定的判断。
 
 ### 3787
 
-推论　[`robust_readout`](../../PhilosophyLean/Brandom.lean#L461)
+推论　[`whatIsAlreadyImplicit`](../../PhilosophyLean/Brandom.lean#L526)
 
-若答复可以任意分布，有办法只看记录就总能判定全域认可，当且仅当清单覆盖所有场合。
+模态词的使用规则若只调用任何一套经验描述都离不开的本领，那么说话者无论会用的是哪一套经验描述词，都已具备这些规则要调用的本领。
 
 ~~~text
-∀(S : 𝒰) (sample : List(S)) . (∃(read : List(Option(𝔹)) → Prop) . ∀(j : S → Option(𝔹)) . read(map(j, sample)) ↔ (∀(s : S) . j(s) = some(true))) ↔ (∀(s : S) . s ∈ sample)
+∀(A, V, P : 𝒰) (uses : A → V → Prop) (empirical : V → Prop) (essential, required : V → P → Prop) (has : A → P → Prop) (modal : V) . (∀(a : A) (v : V) (p : P) . uses(a,v) ⟶ essential(v,p) ⟶ has(a,p)) ⟶ (∀(v : V) (p : P) . empirical(v) ⟶ required(modal,p) ⟶ essential(v,p)) ⟶ (∀(a : A) . (∃(v : V) . empirical(v) ∧ uses(a,v)) ⟶ (∀(p : P) . required(modal,p) ⟶ has(a,p)))
 ~~~
 
-**范围**　任一漏项都可单独改成拒绝而保持记录不变。
+**范围**　这里逐项看模态词的应用条件和后果所需的本领。第 55 页还容许这位说话者并没有学会那些模态词本身。
 
 ### 3774
 
-推论　[`representativeTests`](../../PhilosophyLean/Brandom.lean#L615)
+推论　[`noParticularJudgment`](../../PhilosophyLean/Brandom.lean#L656)
 
-若每类都有样本且同类对每条推论判断相同，则入表当且仅当列为候选且所有场合都认可。
+假定作经验判断就具有掌握范畴概念所需的本领。对于某个指定的判断，若有人作了经验判断而没有作这一个，就能指出他虽有这份本领却没作这个判断。因此这个判断并非取得本领必经的一步。
 
 ~~~text
-∀(X, W, C : 𝒰) (kind : W → X) (judge : W → C → C → Option(𝔹)) (sample : List(W)) (work : List(C × C)) . (∀(w : W) . ∃(v : W) . v ∈ sample ∧ kind(w) = kind(v)) ⟶ (∀(w, v : W) . kind(w) = kind(v) ⟶ (∀(p, q : C) . judge(w, p, q) = judge(v, p, q))) ⟶ (∀(p, q : C) . ⟨p, q⟩ ∈ writeConditionals(λ(a, b : C) . some(tested(judge, sample, a, b)), work) ↔ ⟨p, q⟩ ∈ work ∧ (∀(w : W) . judge(w, p, q) = some(true)))
+∀(A, J : 𝒰) (judges : A → J → Prop) (prepared : A → Prop) (j : J) . (∀(a : A) . (∃(p : J) . judges(a,p)) ⟶ prepared(a)) ⟶ (∃(a : A) (k : J) . judges(a,k) ∧ ¬judges(a,j)) ⟶ (∃(a : A) . prepared(a) ∧ ¬judges(a,j)) ∧ ¬(∀(a : A) . prepared(a) ⟶ judges(a,j))
 ~~~
 
-**范围**　只测代表就够用，靠的是对未测者也成立的类内一致条件。
+**范围**　第 39、55 页说不必预先断定任何特定的经验命题。这里把存在作其他判断而未作这一判断的人单列出来。
 
-## 科学图景与规范词汇的规定用途
+## 说明科学图景的语言依靠哪些实践
 
-[第一章第 56–58 页、第 91 页注 57 及第 94 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=70>)
+[第一章第 57–58、91 页，参看第四章第 171 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=70>)
 
-> prescriptively
+> autonomous discursive practice
 
-第 58 页从规范词汇的规定用途讨论只陈述科学图景的一套词汇能否构成自立的言说实践。第 91 页注 57 说有描述词汇就得有规范词能明说的现象，明用这些词还须另讲。
+第 58 页指出，科学图景本身只用描述和解释，自立的话语实践还须有规范性的成分。第 91 页注 57 再限定，非有不可的是规范词所明说的那些现象，未必已有人把它们说成规范句。
 
 ### 3788
 
-推论　[`scienceNeedsMore`](../../PhilosophyLean/Brandom.lean#L633)
+推论　[`practicalNormsOfScience`](../../PhilosophyLean/Brandom.lean#L669)
 
-假定自立实践都实际使用某个规定性表达，且这类用途在狭义描述之外，则仅含描述的科学词汇不能自立，每个自立实践都另有用法。
+能自立的话语实践总有描述性的断言。发言者既有承诺，就有可以正当向他索取理由的场合。若只取科学图景明说的描述和解释，不把这样索取理由何以合宜也当作规范说出来，就没有哪种自立实践的这些规范能全在科学图景中明说。
 
 ~~~text
-∀(T : 𝒰) (p : Use(T)) (prescribes, sci : T → Prop) . (∀(t : T) . sci(t) ⟶ describes(p, t)) ⟶ (∀(t : T) . prescribes(t) ⟶ ¬describes(p, t)) ⟶ (∀(adp : (T → Prop) → Prop) . (∀(v : T → Prop) . adp(v) ⟶ (∃(t : T) . v(t) ∧ prescribes(t))) ⟶ ¬adp(sci) ∧ (∀(v : T → Prop) . adp(v) ⟶ (∃(t : T) . v(t) ∧ ¬sci(t))))
+∀(P, A, C, S : 𝒰) (autonomous : P → Prop) (descriptive : C → Prop) (asserts, undertakes : P → A → C → Prop) (proper, explicitInScientificImage : P → S → A → C → Prop) . (∀(d : P) . autonomous(d) ⟶ (∃(a : A) (p : C) . descriptive(p) ∧ asserts(d,a,p))) ⟶ (∀(d : P) (a : A) (p : C) . asserts(d,a,p) ⟶ undertakes(d,a,p)) ⟶ (∀(d : P) (a : A) (p : C) . undertakes(d,a,p) ⟶ (∃(s : S) . proper(d,s,a,p))) ⟶ (∀(d : P) (s : S) (a : A) (p : C) . proper(d,s,a,p) ⟶ ¬explicitInScientificImage(d,s,a,p)) ⟶ (∀(d : P) . autonomous(d) ⟶ (∃(a : A) (p : C) (s : S) . descriptive(p) ∧ asserts(d,a,p) ∧ undertakes(d,a,p) ∧ proper(d,s,a,p) ∧ ¬explicitInScientificImage(d,s,a,p))) ∧ ¬(∃(d : P) . autonomous(d) ∧ (∀(s : S) (a : A) (p : C) . proper(d,s,a,p) ⟶ explicitInScientificImage(d,s,a,p)))
 ~~~
 
-**范围**　实际使用规定性表达这个前提强于注 57 的条件。狭义描述也只限定所述图景。
+**范围**　将第 171 页的断言责任用于第 58 页的论点。科学家在实践中一样可以追问和辩护。第 91 页注 57 限定，自立实践必有规范词所明说的现象，未必已有明说它们的词。
 
-## 从理论推定到直接观察
+## 从轨道扰动到望远镜中的冥王星
 
-[第一章第 59–62 页，冥王星例](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=72>)
+[第一章第 59–61 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=72>)
 
-> Pluto
+> perturbations in the orbit of Neptune
 
-望远镜的进步改变了认识冥王星的途径。能在直接观察到以前就指称它，给理论项留下位置。要把日常词的所指一一安放进科学图景，还得检查这张对应表。
+布兰顿以冥王星说明塞拉斯所说的理论对象和可观察对象之分。按他叙述的发现经过，起初凭海王星轨道的扰动推断，后来可以把望远镜对准算出的位置去看。变化的是认识这颗星的途径。
 
 ### 3789
 
-例证　[`changingAccess`](../../PhilosophyLean/Brandom.lean#L652)
+例证　[`observingPluto`](../../PhilosophyLean/Brandom.lean#L694)
 
-一个理论词在可观察前后所指不变，另一个始终可观察的日常对象却始终没有与之同指的科学词。
+按布兰顿的叙述，起初从海王星轨道的扰动推知冥王星，当时已经能够指称它。后来有了观察报告的用法，所指仍是同一颗星。前一次指称不符合工具主义所加的限制，后一次指称也不符合第 61 页试举的逆命题。
 
 ~~~text
-∃(refer : 𝔹 → 𝟙 → 𝔹) (observable : 𝔹 → 𝔹 → Prop) . (∀(t : 𝔹) . refer(t, ⋆) = true) ∧ ¬observable(false, refer(false, ⋆)) ∧ observable(true, refer(true, ⋆)) ∧ (∀(t : 𝔹) . observable(t, false)) ∧ (∀(t : 𝔹) . ¬imageCoverage(λ(b : 𝔹) . b, refer(t)))
+∀(T, O : 𝒰) (refers : T → O → Prop) (inferredFromOrbitOf : T → O → O → Prop) (reportingUse : T → Prop) (early, later : T) (pluto, neptune : O) . refers(early,pluto) ⟶ inferredFromOrbitOf(early,pluto,neptune) ⟶ ¬reportingUse(early) ⟶ reportingUse(later) ⟶ refers(later,pluto) ⟶ (∃(x : O) . refers(early,x) ∧ inferredFromOrbitOf(early,x,neptune) ∧ ¬reportingUse(early) ∧ reportingUse(later) ∧ refers(later,x)) ∧ early ≠ later ∧ ¬(∀(t : T) (x : O) . refers(t,x) ⟶ reportingUse(t)) ∧ ¬(∀(t : T) (x : O) . refers(t,x) ⟶ ¬reportingUse(t))
 ~~~
 
-**范围**　科学词只给了一个，日常词给了两个。考察的是两个主张之间的推论。
+**范围**　t 记处在某个认识阶段的词项，reportingUse 记当时已经有观察用法。所指相同按原例给出。这里没有独立考证天文学上的发现经过。
 
-## 鲍勃·迪伦和鲍勃·齐默尔曼
+## 迪伦和齐默尔曼两个名字在句子里的位置
 
-[第一章第 63–64 页，例 1–5](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=75>)
+[第一章第 63–64 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=76>)
 
-> Zimmerman
+> referentially opaque
 
-身高陈述容许换用这两个名字。若把歌曲作者的说法嵌进关于相信和怀疑的长句，认得一个名字未必认得另一个。
+第 63 页例 1 把两名同指写成同一式。例 2 与例 3 都说从来没人怀疑一件事，所说的事又关涉人们对一首歌的作者的信念。只把第二处作者的名字换掉，原来的推论就有了问题。第 64 页例 5 给出可以换名的场合。
 
 ### 3790
 
-概念与条件　[`transparentFrame`](../../PhilosophyLean/Brandom.lean#L666)
+例证　[`dylanBelowSixFeet`](../../PhilosophyLean/Brandom.lean#L709)
 
-同指词换入句框总保真，当且仅当句框真值可由所指对象的某个谓词给出。
+若「鲍勃·迪伦」与「鲍勃·齐默尔曼」同指，「身高不到六英尺」用于前者为真当且仅当用于后者为真。凡已经分析为关于所指对象的谓词也都容许这样的代换。
 
 ~~~text
-∀(T, O : 𝒰) (ref : T → O) (frame : T → Prop) . (∀(a, b : T) . ref(a) = ref(b) ⟶ (frame(a) ↔ frame(b))) ↔ (∃(property : O → Prop) . ∀(t : T) . frame(t) ↔ property(ref(t)))
+∀(N, O : 𝒰) (denotes : N → O) (belowSixFeet : O → Prop) (dylan, zimmerman : N) . denotes(dylan) = denotes(zimmerman) ⟶ ((belowSixFeet(denotes(dylan)) ↔ belowSixFeet(denotes(zimmerman))) ∧ (∀(p : O → Prop) . p(denotes(dylan)) ⟶ p(denotes(zimmerman))))
 ~~~
 
-**范围**　谓词可直接取使句框成立的词的所指集合，未必有现成语词表达它。
+**范围**　例 5 用来说明透明的语境。并不需要知道迪伦实际有多高。把句框写成关于所指对象的谓词，已经作了一项语义判断。
 
 ### 3791
 
-反例　[`nameSensitiveFrame`](../../PhilosophyLean/Brandom.lean#L673)
+概念与条件　[`doubtsAboutTheSongwriter`](../../PhilosophyLean/Brandom.lean#L720)
 
-两名同指，唯一信念情形只认第一个名字。相信前者可推出相信前者，换掉后一个位置便失败，整个测试无法只靠所指判定。
+用 doubts 记录某人在某时怀疑「凡相信前一名下的人写了《Blowing in the Wind》的，也相信后一名下的人写了它」。若两名同指，例 2 又成立，只要曾有人怀疑例 3 内的概括，整个例 4 就不能单靠第二个名字的所指决定真假。
 
 ~~~text
-∃(ref : 𝔹 → 𝟙) (believes : 𝟙 → 𝔹 → Prop) . ref(true) = ref(false) ∧ (∀(i : 𝟙) . believes(i, true) ⟶ believes(i, true)) ∧ ¬(∀(i : 𝟙) . believes(i, true) ⟶ believes(i, false)) ∧ ¬(∃(p : 𝟙 → Prop) . ∀(t : 𝔹) . (∀(i : 𝟙) . believes(i, true) ⟶ believes(i, t)) ↔ p(ref(t)))
+∀(N, O, A, T : 𝒰) (denotes : N → O) (doubts : A → T → N → N → Prop) (dylan, zimmerman : N) . denotes(dylan) = denotes(zimmerman) ⟶ (∀(a : A) (t : T) . ¬doubts(a,t,dylan,dylan)) ⟶ ((∃(a : A) (t : T) . doubts(a,t,dylan,zimmerman)) ⟶ ¬(∃(p : O → Prop) . ∀(n : N) . p(denotes(n)) ↔ (∀(a : A) (t : T) . ¬doubts(a,t,dylan,n))))
 ~~~
 
-**范围**　只取嵌入句中的信念蕴含，没有解释外一层「从未有人怀疑」。
+**范围**　原文断定例 3 不从例 1、2 推出。这里说明怀疑如何使换名失效，把发生过这一次怀疑列为条件。
 
-## 铁块的质量带来的推论
+## 说铁块重一公斤、影子正圆和狮子睡得浅
 
-[第一章第 65–68 页，例 6–9，参看第六章第 226–228 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=79>)
+[第一章第 66–68 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=79>)
 
-> 1 Newton
+> Some moderate stimulus
 
-把铁块说成一千克，就连带说到施加一牛顿的力会产生怎样的加速度。要由这种承诺反查一处资料够不够判定质量，关键在于固定资料后还容许什么变化。
+布兰顿把第 66 页例 6 至 9 逐一展开为虚拟条件。说铁块质量一公斤，就要承认一牛顿的力会使它产生一米每二次方秒的加速度。说影子正圆，同它相交的直线就只能在边界上交出一点或两点。浅睡的狮子经不起某种适度的刺激。第二块漆是红的，在标准条件下显红，在绿光下却会显棕色。用这些词描述当前情形，也就对情形变了会怎样作了承诺。
 
 ### 3792
 
-反例　[`consequenceGap`](../../PhilosophyLean/Brandom.lean#L693)
+例证　[`boundaryOfTheShadow`](../../PhilosophyLean/Brandom.lean#L734)
 
-令第一事实就是适用条件，两项事实的析取是必要后果。后果有时随第二项变，适用性却完全由第一项决定。
+若影子正圆，便没有一条同它相交的直线会在边界上交出三点。反过来，只要能作出一条同影子相交的直线，它与边界相交的点既不是一个也不是两个，就足以否定原来的描述。
 
 ~~~text
-∃(p, q : 𝔹 × 𝔹 → Prop) . (∀(w : 𝔹 × 𝔹) . p(w) ⟶ q(w)) ∧ (∃(w : 𝔹 × 𝔹) . p(w)) ∧ (∃(w : 𝔹 × 𝔹) . ¬q(w)) ∧ localAt(π₁, p) ∧ ¬localAt(π₁, q)
+∀(O, L : 𝒰) (circular : O → Prop) (cuts : L → O → Prop) (intersections : L → O → ℕ) (shadow : O) . (∀(x : O) (l : L) . circular(x) ⟶ cuts(l,x) ⟶ intersections(l,x) = 1 ∨ intersections(l,x) = 2) ⟶ (circular(shadow) ⟶ ¬(∃(l : L) . cuts(l,shadow) ∧ intersections(l,shadow) = 3)) ∧ ((∃(l : L) . cuts(l,shadow) ∧ intersections(l,shadow) ≠ 1 ∧ intersections(l,shadow) ≠ 2) ⟶ ¬circular(shadow))
 ~~~
 
-**范围**　第二项能改变析取真值的地方恰是第一项不成立的地方。
+**范围**　例 7′ 把作出这条直线会怎样列作正圆的必要条件。交点数指假如作出相应直线所会有的数目。
 
 ### 3793
 
-推论　[`lossOfLocality`](../../PhilosophyLean/Brandom.lean#L706)
+推论　[`wakingTheLion`](../../PhilosophyLean/Brandom.lean#L751)
 
-若适用必有某后果，却能从一次实际适用出发，固定所给资料而使后果失效，就无法只凭这些资料判定适用。
+若所有适度的刺激都唤不醒狮子，就不能说它睡得浅。若仍说它睡得浅，又知道强光不会唤醒它，就得承认还有别的适度刺激会奏效。
 
 ~~~text
-∀(X, W : 𝒰) (data : W → X) (p, q : W → Prop) . (∀(s : W) . p(s) ⟶ q(s)) ⟶ (∃(s, t : W) . p(s) ∧ data(s) = data(t) ∧ ¬q(t)) ⟶ ¬(∃(d : X → Prop) . ∀(s : W) . p(s) ↔ d(data(s)))
+∀(O, S : 𝒰) (lightSleep : O → Prop) (moderate : S → Prop) (wouldWake : S → O → Prop) (lion : O) (brightLight : S) . (∀(x : O) . lightSleep(x) ⟶ (∃(s : S) . moderate(s) ∧ wouldWake(s,x))) ⟶ ((∀(s : S) . moderate(s) ⟶ ¬wouldWake(s,lion)) ⟶ ¬lightSleep(lion)) ∧ (lightSleep(lion) ⟶ ¬wouldWake(brightLight,lion) ⟶ (∃(s : S) . s ≠ brightLight ∧ moderate(s) ∧ wouldWake(s,lion)))
 ~~~
 
-**范围**　反例必须从适用处起步。物理规律是否允许这对变化仍待逐例说明。
+**范围**　例 8′ 举出响声、强光和摇晃。它只要求有某种适度的刺激能唤醒狮子。强光无效是用来说明这个量词的假设。
 
-## 恰有原物所缺全部性质的对象
+## 非红与具有原物所缺全部性质的对象
 
 [第一章第 68–70 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=81>)
 
-> converse of an object
+> nonred is the converse of red
 
-一千克的物体既没有五千克的质量，也没有十千克的质量。若让反项具有原物所缺的一切性质，它就得同时有这两个互斥的质量。布兰顿借此说明确定性质之间的排斥。
+第 69 页以非红说明可以取性质的矛盾项。若照样为一个对象取反项，就须把原物缺少的性质集于同一个对象。质量和同一性的例子都显示这组性质本身可以互相抵触。
 
 ### 3794
 
-推论　[`excludedPair`](../../PhilosophyLean/Brandom.lean#L719)
+推论　[`incompatibleOmissions`](../../PhilosophyLean/Brandom.lean#L768)
 
-某物同时缺少两项彼此排斥的性质，就不存在恰好具有它所缺全部性质的对象。
+原物既没有某性质，又没有另一与它不相容的性质，就没有对象能恰具原物所缺的全部性质。
 
 ~~~text
-∀(T, O : 𝒰) (has : O → T → Prop) (a : O) (r, s : T) . ¬has(a, r) ⟶ ¬has(a, s) ⟶ (∀(x : O) . has(x, r) ⟶ ¬has(x, s)) ⟶ ¬(∃(b : O) . converseOf(has, a, b))
+∀(O, P : 𝒰) (has : O → P → Prop) (a : O) (p, q : P) . ¬has(a,p) ⟶ ¬has(a,q) ⟶ (∀(x : O) . has(x,p) ⟶ ¬has(x,q)) ⟶ ¬(∃(b : O) . ∀(r : P) . has(b,r) ↔ ¬has(a,r))
 ~~~
 
-**范围**　反证只用到补入缺项，连不得保留原性质这一半都不必用。
+**范围**　反证用的是每项缺失都要补齐这一向。能否兼具两种性质，关系到它们能否归给同一个对象。
 
 ### 3795
 
-例证　[`twoAlternatives`](../../PhilosophyLean/Brandom.lean#L728)
+例证　[`fiveAndTenKilograms`](../../PhilosophyLean/Brandom.lean#L777)
 
-只有两种互斥取值时，各对象都有反项。
+同一物在同一场合的质量取值唯一。一公斤的物体既非五公斤又非十公斤，若有反项，它就得同时重五公斤和十公斤。仅看以整公斤标出的质量就已排除反项。
 
 ~~~text
-(∀(x : 𝔹) . x = true ⟶ ¬(x = false)) ∧ (∀(a : 𝔹) . ∃(b : 𝔹) . converseOf(λ(x, k : 𝔹) . x = k, a, b))
+∀(O : 𝒰) (weighs : O → ℕ → Prop) (a : O) . (∀(x : O) (n, m : ℕ) . weighs(x,n) ⟶ weighs(x,m) ⟶ n = m) ⟶ weighs(a,1) ⟶ ¬(∃(b : O) . ∀(n : ℕ) . weighs(b,n) ↔ ¬weighs(a,n))
 ~~~
 
-**范围**　性质只是取这个值或那个值。原物至多缺一项，质量例所用的成对缺失没有出现。
+**范围**　第 69 页从一族性质里抽出三种。质量关系允许有些对象的质量没有整公斤的读数。
 
 ### 3949
 
-推论　[`freeCombinations`](../../PhilosophyLean/Brandom.lean#L737)
+例证　[`identicalWithBoth`](../../PhilosophyLean/Brandom.lean#L788)
 
-给每种性质组合都配一个恰好实现它的对象，即可为任意对象找到反项。
+甲、乙、丙两两不同。若另有一物恰好同甲所不同的一切对象相同，它就要同乙也同丙相同，从而推出乙丙相同。
 
 ~~~text
-∀(T, O : 𝒰) (has : O → T → Prop) . (∀(p : T → Prop) . ∃(x : O) . ∀(k : T) . has(x, k) ↔ p(k)) ⟶ (∀(a : O) . ∃(b : O) . converseOf(has, a, b))
+∀(O : 𝒰) (a, b, c : O) . a ≠ b ⟶ a ≠ c ⟶ b ≠ c ⟶ ¬(∃(d : O) . ∀(x : O) . d = x ↔ a ≠ x)
 ~~~
 
-**范围**　取其全部性质的补集。这个充分条件涉及整组实现，两两可实现仍不足。
+**范围**　这里的性质只取「与某物相同」。有这三物便足以使反项的要求落空。
 
-## 中毒前已服解毒剂
+## 事先服过解毒剂这一附加前提
 
-[第一章第 71–73 页，例 10–11，参看第 97–98 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=84>)
+[第一章第 71–73 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=84>)
 
-> antidote
+> an antidote to that substance
 
-摄入毒物会受害，添上已给解毒剂后就可能得出别的结果。用「其他条件相同」标出可被推翻的性质，尚未列出所有干预。以下另按给定次序选取最常规的前件实例。
+例 10 说吃下有毒物质会受害。例 11 把已用相应解毒剂写进前件，后件改为不会受害。布兰顿用这两句说明实质推论的非单调性，并说明「其他条件相同」可以用来承认这种限制。
 
 ### 3796
 
-例证　[`defeater`](../../PhilosophyLean/Brandom.lean#L767)
+推论　[`takingAnAntidote`](../../PhilosophyLean/Brandom.lean#L810)
 
-原先入选的情形都支持后件，增添前提再选则都支持其否定，并且不能保留原后件。
+接受例 10、11，又要求在已经服过相应解毒剂的情形下不能同时推出受害与不受害。若一概准许给前件添条件，就会在已用解毒剂的前件下仍推出受害，撞上例 11。
 
 ~~~text
-∃(rank : 𝔹 → ℕ) (a, e, q : 𝔹 → Prop) . (∃(w : 𝔹) . selected(rank, a, w)) ∧ (∃(w : 𝔹) . selected(rank, λ(z : 𝔹) . a(z) ∧ e(z), w)) ∧ ordinarily(rank, a, q) ∧ ordinarily(rank, λ(z : 𝔹) . a(z) ∧ e(z), λ(w : 𝔹) . ¬q(w)) ∧ ¬ordinarily(rank, λ(z : 𝔹) . a(z) ∧ e(z), q)
+∀(W : 𝒰) (ingests, antidote, harmed : W → Prop) (would : (W → Prop) → (W → Prop) → Prop) . would(ingests,harmed) ⟶ would((λ(w : W) . ingests(w) ∧ antidote(w)),(λ(w : W) . ¬harmed(w))) ⟶ (would((λ(w : W) . ingests(w) ∧ antidote(w)),harmed) ⟶ ¬would((λ(w : W) . ingests(w) ∧ antidote(w)),(λ(w : W) . ¬harmed(w)))) ⟶ ¬(∀(p, q, r : W → Prop) . would(p,q) ⟶ would((λ(w : W) . p(w) ∧ r(w)),q))
 ~~~
 
-**范围**　两次都确有入选者。取正常程度最高者是重构的求值办法。
+**范围**　这里把 would 当作认可相应虚拟条件句。第 72 页明说可同时接受 10 和 11。两句前件不同。
+
+## 倾向和通常可观察的性质
+
+[第一章第 71、73–74 页，参看第二章第 101–103 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=85>)
+
+> I can see that the cup is fragile
+
+例 12 至 14 举了杯子易碎、对方生气、水果尝来有毒。说一项性质涉及假如条件改变会怎样，仍可以说眼下就看得出这种性质。布兰顿在下一页又提到受过训练的考古学家能直接辨认陶片属于哪种文化。
 
 ### 3797
 
-推论　[`strengtheningCriterion`](../../PhilosophyLean/Brandom.lean#L760)
+例证　[`seeingThatTheCupIsFragile`](../../PhilosophyLean/Brandom.lean#L797)
 
-次序固定时，添加前提能保持任意后件，当且仅当新入选的场合全是旧入选者。
+若懂得「易碎」的人能够凭眼看可靠地报告杯子易碎，照布兰顿提出的观察条件，易碎便可以观察到。一个说倾向的概念由此也有了观察的用法。
 
 ~~~text
-∀(W : 𝒰) (rank : W → ℕ) (a, e : W → Prop) . (∀(q : W → Prop) . ordinarily(rank, a, q) ⟶ ordinarily(rank, λ(w : W) . a(w) ∧ e(w), q)) ↔ (∀(w : W) . selected(rank, λ(z : W) . a(z) ∧ e(z), w) ⟶ selected(rank, a, w))
+∀(A, C : 𝒰) (canReport, reliable, understands : A → C → Prop) (observable, dispositional : C → Prop) (fragile : C) . dispositional(fragile) ⟶ (∃(a : A) . canReport(a,fragile) ∧ reliable(a,fragile) ∧ understands(a,fragile)) ⟶ (∀(a : A) (p : C) . canReport(a,p) ⟶ reliable(a,p) ⟶ understands(a,p) ⟶ observable(p)) ⟶ observable(fragile) ∧ (∃(p : C) . dispositional(p) ∧ observable(p)) ∧ ¬(∀(p : C) . observable(p) ⟶ ¬dispositional(p))
 ~~~
 
-**范围**　必要性把原入选范围本身当后件，故需能表达它。
+**范围**　例 12 的报告仍可能出错。canReport 记无需先作推论的反应，understands 记使用这项概念所须掌握的推论。这里以已有这种报告本领为条件。
 
-## 往返的旅客与当选总统的人
+## 一人乘机往返与按任期指称某人
 
-[第一章第 74–77 页，例 15–23](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=87>)
+[第一章第 74–76 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=87>)
 
-> round-trip
+> between Pittsburgh and Boston
 
-布兰顿去程回程各计一名旅客，若根本没有乘机，这个人仍在。以当选职务描述奥巴马时，换一种选举结果又可能换掉描述所指的人。两例要分别查计数方法和模态语句的读法。
+布兰顿从匹兹堡飞去波士顿再飞回来，航空公司把他算作两名旅客。他又设想自己从未坐过飞机。例 20 至 22 换用奥巴马的名字和第 44 任美国总统这个摹状词，两者按人计数，职衔随情形选出不同的人。
 
 ### 3798
 
-推论　[`twoPassengers`](../../PhilosophyLean/Brandom.lean#L791)
+例证　[`bobWithoutAFlight`](../../PhilosophyLean/Brandom.lean#L821)
 
-去程与回程旅客既然算作两个，就不能都严格同一于那位乘机人。
+按从未乘机的假设，鲍勃还在，去程和回程的旅客都不在。由此可分别排除两名旅客同鲍勃的严格同一。再依航空公司的计数，这两名旅客也不能同时与任何同一物相等。
 
 ~~~text
-∀(O : 𝒰) (out, back, person : O) . out ≠ back ⟶ ¬(out = person ∧ back = person)
+∀(O, C : 𝒰) (remains : O → C → Prop) (bob, outward, homeward : O) (neverFlew : C) . remains(bob,neverFlew) ⟶ ¬remains(outward,neverFlew) ⟶ ¬remains(homeward,neverFlew) ⟶ outward ≠ homeward ⟶ bob ≠ outward ∧ bob ≠ homeward ∧ ¬(∃(x : O) . outward = x ∧ homeward = x)
 ~~~
 
-**范围**　由传递性只排除两式合取。逐一排除还用到未乘机时的持续条件。
+**范围**　末一步只用了例 19 的两名旅客有别。分别判断例 17 和 18 要用到布兰顿所说的模态性质。
 
 ### 3799
 
-例证　[`officeDeDicto`](../../PhilosophyLean/Brandom.lean#L797)
+例证　[`obamaAndThePresident`](../../PhilosophyLean/Brandom.lean#L833)
 
-现实中姓名与职务同指。让职务逐情形选出胜选者，姓名总指原人，则每次任职者都胜选，原人却可能落选。固定实际所指后两说重新一致。
+采用例 20 至 22 的条件，实际的第 44 任总统奥巴马赢过选举。若有一种情形奥巴马一次选举也没赢，而该情形下的第 44 任总统赢过，那么那里的职衔就指向别人。固定实际任职者来谈，他在那里没有赢过。
 
 ~~~text
-∃(person, office : 𝔹 → 𝔹) (won : 𝔹 → 𝔹 → Prop) . person(true) = office(true) ∧ (∀(w : 𝔹) . person(w) = person(true)) ∧ (∀(w : 𝔹) . won(w, office(w))) ∧ (∃(w : 𝔹) . ¬won(w, person(w))) ∧ (∀(w : 𝔹) . won(w, office(true)) ↔ won(w, person(true)))
+∀(W, P : 𝒰) (president : W → P) (won : W → P → Prop) (actual : W) (obama : P) . president(actual) = obama ⟶ (∀(w : W) . won(w,president(w))) ⟶ (∃(w : W) . ¬won(w,obama)) ⟶ won(actual,obama) ∧ (∃(w : W) . president(w) ≠ obama ∧ ¬won(w,president(actual)))
 ~~~
 
-**范围**　检验例 20–22。第 76 页例 23 前后的任次标注不参与模型。
+**范围**　president 随情形取值。这里依原文把「第 44 任总统赢过选举」作为考察范围内的条件。例 23 对克利夫兰的任次标注有误，本式只用此前三个例子。
+
+## 类别词的同一性判准和换名许可
+
+[第一章第 74–77、85 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=89>)
+
+> criteria of identity and individuation
+
+小猫和猫有不同的适用条件，却能沿用同一只猫的判准。人和按航段计的旅客还会在持存条件上分开。第 77 页保留一种可能的异议，即把有模态含义的谓词再分，考察哪些落在同一式准许替换的范围内。
 
 ### 3800
 
-推论　[`localCriterion`](../../PhilosophyLean/Brandom.lean#L808)
+例证　[`kittenAsTheSameCat`](../../PhilosophyLean/Brandom.lean#L846)
 
-若两种判准确实都在检查各自所指是否延续，在当前个案上对同一后续候选一肯定一否定，就能断定两所指不同。
+对还幼小的两次所见，「同一只小猫」沿用「同一只猫」的判准。若第二次所见同后来所见又是同一只猫，就可从第一次一直认到后来。
 
 ~~~text
-∀(W, O, X : 𝒰) (a, b : X → O) (continues : W → O → Prop) (sameA, sameB : X → W → Prop) . (∀(x : X) (w : W) . sameA(x, w) ↔ continues(w, a(x))) ⟶ (∀(x : X) (w : W) . sameB(x, w) ↔ continues(w, b(x))) ⟶ (∀(x : X) . (∃(w : W) . sameA(x, w) ∧ ¬sameB(x, w)) ⟶ a(x) ≠ b(x))
+∀(A : 𝒰) (kitten : A → Prop) (sameKitten, sameCat : A → A → Prop) . (∀(x, y : A) . kitten(x) ⟶ kitten(y) ⟶ (sameKitten(x,y) ↔ sameCat(x,y))) ⟶ (∀(x, y, z : A) . sameCat(x,y) ⟶ sameCat(y,z) ⟶ sameCat(x,z)) ⟶ (∀(x, y, z : A) . kitten(x) ⟶ kitten(y) ⟶ sameKitten(x,y) ⟶ sameCat(y,z) ⟶ sameCat(x,z))
 ~~~
 
-**范围**　借同一个延续关系连接判准。全局上分类不同未必给每个个案提供这个见证。
+**范围**　最后一次所见未必仍是小猫。把跨时的同一只猫关系写为可传递，沿用第 74 页例 15 的读法。
 
 ### 3801
 
-例证　[`mixedTransparency`](../../PhilosophyLean/Brandom.lean#L820)
+概念与条件　[`whichModalPredicatesPermitSubstitution`](../../PhilosophyLean/Brandom.lean#L856)
 
-两套句框都不能只看当前所记事实。一套读所指与别处事实，能分辨对象且容许同指替换。另一套读名称的另一位，替换失败。
+若某谓词用于前一项成立、用于后一项不成立，且这种用法容许同指代换，便可否定同指。坚持同指者就得把每个这样的谓词排在可替换的范围以外。
 
 ~~~text
-∃(ref : 𝔹 × 𝔹 → 𝔹) (frame : 𝔹 → 𝔹 × 𝔹 → 𝔹 × 𝔹 → Prop) . (∀(k : 𝔹) (t : 𝔹 × 𝔹) . ¬localAt(π₁, frame(k, t))) ∧ (∀(w, a, b : 𝔹 × 𝔹) . ref(a) = ref(b) ⟶ (frame(true, a, w) ↔ frame(true, b, w))) ∧ (∃(w, a, b : 𝔹 × 𝔹) . ref(a) = ref(b) ∧ frame(false, a, w) ∧ ¬frame(false, b, w)) ∧ (∃(w, a, b : 𝔹 × 𝔹) . frame(true, a, w) ∧ ¬frame(true, b, w))
+∀(N, O, P : 𝒰) (ref : N → O) (applies : P → N → Prop) (transparent : P → Prop) (a, b : N) . (∀(p : P) (s, t : N) . transparent(p) ⟶ ref(s) = ref(t) ⟶ applies(p,s) ⟶ applies(p,t)) ⟶ (∀(p : P) . applies(p,a) ⟶ ¬applies(p,b) ⟶ (transparent(p) ⟶ ref(a) ≠ ref(b)) ∧ (ref(a) = ref(b) ⟶ ¬transparent(p)))
 ~~~
 
-**范围**　把语词和场合各用两个坐标表示。区分对象性质和词项用法仍需语义根据。
+**范围**　第 77 页提出的一种异议恰在这范围上。模态性质普遍参与描述以后，还得为进一步的划分给出根据。
 
-## 部件换位以后
+## 小提琴与部件之和
 
-[第一章第 77–80 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=90>)
+[第一章第 62、77–80 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=90>)
 
-> rearrangement
+> spatial rearrangement of their parts
 
-部件还在，换一换排列，原物的功能就可能守不住。要说清股灾、抵押权在什么条件下仍成立，还会涉及其他社会规范。布兰顿据此考察日常描述与科学描述的同指要求。
+说某物仍是一把小提琴，需要说乐器的使用和它在音乐实践中的功能。各部分原封不动地换了位置，部分之和照旧，小提琴却可能不复存在。布兰顿随后把这一论证同更广的主张分开，后者还涉及用物理词汇详述排列能否保全相应的虚拟条件。
 
 ### 3802
 
-推论　[`brokenCoverage`](../../PhilosophyLean/Brandom.lean#L839)
+推论　[`violinAndScientificCandidates`](../../PhilosophyLean/Brandom.lean#L868)
 
-给定一个日常词。若对每个科学候选词，都有一项性质为这个日常词的所指具有、其候选词的所指不具有，就无法给所有日常词配出同指的科学词。
+若用科学词项能指明的候选者没有一个与这把小提琴的持存条件全都相合，每个候选者便都同琴有别。既然日常的「这把琴」确有所指，科学图景就未能包括日常用语的全部所指。
 
 ~~~text
-∀(O, K, M, S : 𝒰) (ordinary : M → O) (science : S → O) (feature : K → O → Prop) (m : M) . (∀(s : S) . ∃(k : K) . feature(k, ordinary(m)) ∧ ¬feature(k, science(s))) ⟶ ¬imageCoverage(ordinary, science)
+∀(M, S, O, C : 𝒰) (manifest : M → O → Prop) (science : S → O → Prop) (remains : O → C → Prop) (violin : M) (v : O) . manifest(violin,v) ⟶ (∀(s : S) (x : O) . science(s,x) ⟶ ¬(∀(c : C) . remains(x,c) ↔ remains(v,c))) ⟶ (∀(s : S) (x : O) . science(s,x) ⟶ x ≠ v) ∧ ¬(∀(x : O) . (∃(m : M) . manifest(m,x)) ⟶ (∃(s : S) . science(s,x)))
 ~~~
 
-**范围**　性质可以随候选变，但全部候选都必须检查到。
+**范围**　第 62 页的同指解释在这里受检验。把小提琴同部件之和分开，只处理了其中一个候选者。须另证为何穷尽科学词汇仍得不出相同的持存条件。
 
 ### 3803
 
-推论　[`rearrangement`](../../PhilosophyLean/Brandom.lean#L849)
+例证　[`movingTheViolinParts`](../../PhilosophyLean/Brandom.lean#L886)
 
-若换位总保留部件记录，至少一次却使功能丧失，功能就无法从这份记录中读出。
+部件之和不因换位而变。若有一种换位会毁掉小提琴，部件之和就与琴有别，还能指出两者持存有别的那个变化。
 
 ~~~text
-∀(X, T : 𝒰) (parts : X → T) (reorder : X → X) (works : X → Prop) . (∀(x : X) . parts(reorder(x)) = parts(x)) ⟶ (∃(x : X) . works(x) ∧ ¬works(reorder(x))) ⟶ ¬(∃(q : T → Prop) . ∀(x : X) . works(x) ↔ q(parts(x)))
+∀(O, C : 𝒰) (remains : O → C → Prop) (rearranges : C → Prop) (violin, sum : O) . (∀(c : C) . rearranges(c) ⟶ remains(sum,c)) ⟶ (∃(c : C) . rearranges(c) ∧ ¬remains(violin,c)) ⟶ sum ≠ violin ∧ (∃(c : C) . remains(sum,c) ∧ ¬remains(violin,c))
 ~~~
 
-**范围**　记录若已包含排列和环境，换位未必还能保全记录。
+**范围**　用第 77 页列举的乐器落实第 78 页的论证。这里保留下来的是同一批部分之和，不能照搬到规定了各部分排列的构造上。
 
-## 隔壁桌上的番茄
+## 想象自己走进隔壁房间
 
-[第一章第 82–83 页，例 25–26，参看第 84–87 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=94>)
+[第一章第 82–83 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=95>)
 
-> tomato
+> I can imagine almost any result
 
-真走进屋看桌面，和只仿佛走进去看，后者还包括想象，未必都出现预期的红橙色表面。把条件句前件改成现象语言，可能连带改变它筛出的情形。
+第 82 页例 24 说隔壁桌上有个暂时没人看的番茄。例 25 描写我若走去看会见到什么。布兰顿接续塞拉斯《现象主义》的论证，把前件也改成「仿佛走进去看」。光靠想象就可满足这样的前件，想象到的结果却未必有那个橙红色的圆凸面。
 
 ### 3805
 
-反例　[`tomato`](../../PhilosophyLean/Brandom.lean#L906)
+例证　[`seeingTheTomato`](../../PhilosophyLean/Brandom.lean#L927)
 
-可以安排四种场合中的表象、察看和结果，使至少有一次实际察看，凡实际察看都有预期结果，却无法只凭是否似乎在看来选出一批场合，既收入所有实际察看又保证所选场合都有预期结果。
+就番茄仍在、观察条件正常的场合说，走进去看会见到橙红色的圆凸面。若可以想象自己在看而没见到它，就有了仿佛在看却没有走去看的情形。改写后的前件也保不住后件了。
 
 ~~~text
-∃(appearance : 𝔹 × 𝔹 → 𝔹) (visit, result : 𝔹 × 𝔹 → Prop) . (∀(x : 𝔹 × 𝔹) . visit(x) ⟶ result(x)) ∧ (∃(x : 𝔹 × 𝔹) . visit(x)) ∧ ¬(∃(choose : 𝔹 → Prop) . (∀(x : 𝔹 × 𝔹) . visit(x) ⟶ choose(appearance(x))) ∧ (∀(x : 𝔹 × 𝔹) . choose(appearance(x)) ⟶ result(x)))
+∀(C : 𝒰) (goAndLook, seemsToLook, imagines, orangeBulge : C → Prop) . (∀(c : C) . goAndLook(c) ⟶ orangeBulge(c)) ⟶ (∃(c : C) . imagines(c) ∧ seemsToLook(c) ∧ ¬orangeBulge(c)) ⟶ (∃(c : C) . seemsToLook(c) ∧ ¬goAndLook(c)) ∧ ¬(∀(c : C) . seemsToLook(c) ⟶ orangeBulge(c))
 ~~~
 
-**范围**　第一位相同、第二位有别的两个场合已够。存在实际察看一项也可由末项反推。若一次都没人察看，什么都不选就能同时满足两个全称条件。
+**范围**　量词的范围纳入第 83 页所说的想象情形。例 25 仍是有条件的预期，实际没人去看也可以谈这一预期。
 
 ### 3807
 
-推论　[`antecedentCriterion`](../../PhilosophyLean/Brandom.lean#L919)
+概念与条件　[`selectingBySenseContents`](../../PhilosophyLean/Brandom.lean#L938)
 
-只按记录筛选，既须收入指定情形又须保证后件，当且仅当凡与指定情形记录相同的场合都满足后件。
+在过去按例 25 所说的条件走去看番茄的经验中挑出感觉样式。对每个入选的样式，都找得到一次随即见到橙红色圆凸面的观察。要给「有这种感觉样式就会见到圆凸面」举出反例，恰好要能把其中一次观察同另一场合配起来。两次前件的感觉样式相同，另一次却没有在规定的条件下看番茄，也没见到圆凸面。
 
 ~~~text
-∀(W, X : 𝒰) (record : W → X) (mustInclude, acceptable : W → Prop) . (∃(select : X → Prop) . (∀(w : W) . mustInclude(w) ⟶ select(record(w))) ∧ (∀(w : W) . select(record(w)) ⟶ acceptable(w))) ↔ (∀(u, v : W) . mustInclude(u) ⟶ record(u) = record(v) ⟶ acceptable(v))
+∀(C, F : 𝒰) (pattern : C → F) (past, looksAtTomato, orangeBulge : C → Prop) (selected : F → Prop) . (∀(f : F) . selected(f) ↔ (∃(a : C) . past(a) ∧ looksAtTomato(a) ∧ pattern(a) = f)) ⟶ (∀(a : C) . looksAtTomato(a) ⟶ orangeBulge(a)) ⟶ (∀(f : F) . selected(f) ⟶ (∃(a : C) . past(a) ∧ pattern(a) = f ∧ orangeBulge(a))) ∧ ((∃(c : C) . selected(pattern(c)) ∧ ¬orangeBulge(c)) ↔ (∃(a, c : C) . past(a) ∧ looksAtTomato(a) ∧ orangeBulge(a) ∧ pattern(a) = pattern(c) ∧ ¬looksAtTomato(c) ∧ ¬orangeBulge(c)))
 ~~~
 
-**范围**　直接收入各指定情形的记录就行。能在保留的词汇中说出这个筛选办法另有要求。
+**范围**　塞拉斯说，挑选时已经用到观察者和特定物体之间的知觉关系。这里把布兰顿的番茄例代入，分清以往用来挑选的场合和把入选样式用作前件后要涵盖的场合。给定一组样式，还得查它们能否在别的场合重现。
 
-## 拉姆齐化以后的候选实现
+## 日常描述词换成变项后留下的多种实现
 
-[第一章第 80–85 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=96>)
+[第一章第 80–81、84–87 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=96>)
 
-> best realizers
+> purely numerical realizers
 
-把日常理论中待说明的项换成变量，再到科学词汇中找最合适的实现。只保留结构可能出现一批同样合格的赋值。这里按满足的要求比较候选者。
+第 80 至 81 页借戴维·刘易斯的办法，试将「人」所起的功能同发挥这一功能的神经系统联系起来。第 84 页指出，若消去全部日常描述词，纯形式的结构常有多重实现。保留因果角色，又会在规定条件时用回日常的类别词。
 
 ### 3804
 
-推论　[`tiedRealizers`](../../PhilosophyLean/Brandom.lean#L864)
+概念与条件　[`multipleExactRealizers`](../../PhilosophyLean/Brandom.lean#L898)
 
-变换保留每项已满足的要求，又总能改动赋值，则任一最佳赋值都有另一个并列者。
+把各处已经填入的值一齐照某种办法改动。若这样的改动能保全每条留下的形式要求，又确实改动了至少一处的值，便构造出了另一个实现。这些要求定不下唯一的实现者。
 
 ~~~text
-∀(X, K : 𝒰) (req : X → K → Prop) (shift : X → X) . (∀(x : X) (k : K) . req(x, k) ⟶ req(shift(x), k)) ⟶ (∀(x : X) . shift(x) ≠ x) ⟶ (∀(x : X) . best(req, x) ⟶ (∃(y : X) . y ≠ x ∧ best(req, y)))
+∀(V, O, R : 𝒰) (holds : (V → O) → R → Prop) (a : V → O) (move : O → O) . (∀(r : R) . holds(a,r)) ⟶ (∀(b : V → O) (r : R) . holds(b,r) ⟶ holds((λ(v : V) . move(b(v))),r)) ⟶ (∃(v : V) . move(a(v)) ≠ a(v)) ⟶ (∃(b : V → O) . (∀(r : R) . holds(b,r)) ∧ (∃(v : V) . b(v) ≠ a(v))) ∧ ¬(∃(x : V → O) . ∀(y : V → O) . (∀(r : R) . holds(y,r)) ↔ y = x)
 ~~~
 
-**范围**　最佳指凡有候选满足的要求它全满足。前提没有保证最佳者存在。
+**范围**　第 84 页举数值模型和对物理对象另作拼凑的模型。这里取原有实现完全满足形式要求的情形。究竟存在哪些保全结构的改动，还须依具体的结构来说明。
 
 ### 3806
 
-例证　[`ramsifiedPair`](../../PhilosophyLean/Brandom.lean#L873)
+推论　[`antecedentsStillUseSortals`](../../PhilosophyLean/Brandom.lean#L913)
 
-两个位置只要求取值不同，原序、互换都最佳。再给第一位指定真值，便只有原序最佳。
+只要有一条解释所需的条件句，怎样充分表述它都得在前件中用到日常类别词，便不能既保全所需条件句，又从前件中消尽这些词。
 
 ~~~text
-[req : (𝔹 → 𝔹) → 𝟙 → Prop ≔ λ(f : 𝔹 → 𝔹) (x : 𝟙) . f(true) ≠ f(false)] [fixed : (𝔹 → 𝔹) → 𝔹 → Prop ≔ λ(f : 𝔹 → 𝔹) (k : 𝔹) . if k = true then f(true) ≠ f(false) else f(true) = true] (best(req, id) ∧ (∃(f : 𝔹 → 𝔹) . f ≠ id ∧ best(req, f))) ∧ best(fixed, id) ∧ (∀(f : 𝔹 → 𝔹) . best(fixed, f) ⟶ (∀(x : 𝔹) . f(x) = x))
+∀(T, C, V : 𝒰) (needed : C → Prop) (covers : T → C → Prop) (antecedent : T → C → V → Prop) (ordinary : V → Prop) . (∃(c : C) . needed(c) ∧ (∀(t : T) . covers(t,c) ⟶ (∃(v : V) . ordinary(v) ∧ antecedent(t,c,v)))) ⟶ ¬(∃(t : T) . (∀(c : C) . needed(c) ⟶ covers(t,c)) ∧ (∀(c : C) (v : V) . antecedent(t,c,v) ⟶ ¬ordinary(v)))
 ~~~
 
-**范围**　额外指定一位打破了对称。保留的科学词汇中如何确定这一位是应用时的条件。
+**范围**　布兰顿用类别词的个体化作用支持这一前提。第 86 页借普特南的方榫和威尔逊的工程实例说明，相似的依赖也见于不同科学层次之间。
 
-## 从描述活动逐步说明其他用法
+## 用语用元词汇说明另一套词的用法
 
-[第一章第 88–98 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=105>)
+[第一章第 49–50、89–91、93–96 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=106>)
 
-> pragmatics
+> hierarchy of pragmatic metavocabularies
 
-布兰顿回到塞拉斯早年的纯语用学，考察能否从描述实践说明说话者怎样用范畴词。到结尾，他仍保留关于科学图景和日常图景关系的论证可被新理由修正这一点。
+布兰顿以塞拉斯早期的纯粹语用学来说明自己的表达主义自然主义。模态词和规范词的用法可以从经验描述活动中发展出来，又能把这种活动所需的本领明说出来。他还容许再用它们说明别的词怎样使用。
 
 ### 3808
 
-推论　[`groundedUse`](../../PhilosophyLean/Brandom.lean#L936)
+推论　[`explicatingFurtherUses`](../../PhilosophyLean/Brandom.lean#L960)
 
-若每相邻层的用法资料都是前层资料的函数，那么沿任一有限链，末层也是起始层的函数。
+从经验描述活动发展出来、又明说其中所含本领的词汇，可以进入语用元语言。若用它说明一项实践，而这项实践足以运用下一套词汇，依布兰顿的建议，那套词汇也可以取用。给出多少步这样的说明，就可以逐步取用沿途的每一套词汇。
 
 ~~~text
-∀(W, X, T : 𝒰) (use : T → W → X) (step : T → T → Prop) . (∀(a, b : T) . step(a, b) ⟶ determines(use, a, b)) ⟶ (∀(a, b : T) . Chain(step, a, b) ⟶ determines(use, a, b))
+∀(V, P : 𝒰) (descriptive, admissible : V → Prop) (elaborated, explicates : V → V → Prop) (specifies : V → P → Prop) (enough : P → V → Prop) (base : V) (levels : ℕ → V) (n : ℕ) . descriptive(base) ⟶ elaborated(levels(0),base) ⟶ explicates(levels(0),base) ⟶ (∀(v, b : V) . descriptive(b) ⟶ elaborated(v,b) ⟶ explicates(v,b) ⟶ admissible(v)) ⟶ (∀(u, v : V) (p : P) . admissible(u) ⟶ specifies(u,p) ⟶ enough(p,v) ⟶ admissible(v)) ⟶ (∀(k : ℕ) . k < n ⟶ (∃(p : P) . specifies(levels(k),p) ∧ enough(p,levels(k + 1)))) ⟶ (∀(k : ℕ) . k ≤ n ⟶ admissible(levels(k)))
 ~~~
 
-**范围**　将各层资料编码到同一类型。怎样从经验实践展开每项能力须分别构造。
+**范围**　每一步都得像图 1.1 那样指出实践，说明这套实践怎样得到说明，又足以运用哪套词。归纳只走到实际给出了这两项关系的那一层。
+
+## 罗蒂设想的疼痛自陈与脑部检查
+
+[第一章第 91–93 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=105>)
+
+> sincere first-person avowals
+
+布兰顿先用数词说明主体自然主义关心怎样教人计数、计算，继而转述罗蒂关于疼痛的设想。社群可以赋予某些诚实的第一人称自陈以特殊权威，后来也可能在某些场合准许用脑部检查结果推翻自陈。
 
 ### 3809
 
-反例　[`useWithoutCoverage`](../../PhilosophyLean/Brandom.lean#L949)
+例证　[`defeasibilityOfPainAvowals`](../../PhilosophyLean/Brandom.lean#L981)
 
-两层用法都随情形变，且上层完全取决于下层，仍能有日常所指没有相应的科学词。
+原先有一类诚实的疼痛自陈享有特殊权威，社群不许用其他证据推翻。后来若有一次获准以脑部检查结果推翻这类自陈，就能指出前后处理不同的同一项证据，也就不能再说这些自陈一律不可纠正。
 
 ~~~text
-∃(use : 𝔹 → 𝔹 → 𝔹) (ordinary : 𝔹 → 𝔹) (science : 𝟙 → 𝔹) . determines(use, false, true) ∧ use(false, true) ≠ use(false, false) ∧ use(true, true) ≠ use(true, false) ∧ ¬imageCoverage(ordinary, science)
+∀(A, E : 𝒰) (sincerePain, privileged : A → Prop) (cerebralEvidence, formerlyOverrides, nowOverrides : A → E → Prop) . (∀(a : A) (e : E) . sincerePain(a) ⟶ privileged(a) ⟶ ¬formerlyOverrides(a,e)) ⟶ (∃(a : A) (e : E) . sincerePain(a) ∧ privileged(a) ∧ cerebralEvidence(a,e) ∧ nowOverrides(a,e)) ⟶ (∃(a : A) (e : E) . sincerePain(a) ∧ privileged(a) ∧ cerebralEvidence(a,e) ∧ ¬formerlyOverrides(a,e) ∧ nowOverrides(a,e)) ∧ ¬(∀(a : A) (e : E) . sincerePain(a) ⟶ privileged(a) ⟶ ¬nowOverrides(a,e))
 ~~~
 
-**范围**　例中用法关系和指称表可分别指定。由前者推出后者须给出连接两者的条件。
+**范围**　privileged 指原先获此权威的那类自陈。罗蒂设想改变的是可用什么作反证的做法，这里没有据检查结果判定自陈者究竟疼不疼。
 
-## 鹦鹉喊「红」与观察报告的条件
+## 鹦鹉喊「这是红的」和观察者报告颜色
 
-[第二章第 99–103 页，参看第 107 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=113>)
+[第二章第 100–103、107、116 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=113>)
 
-> parrot
+> red-discriminating parrot
 
-鹦鹉也能在红物面前可靠地发出声音。观察者还把猩红当成说红的根据，把有色当成说红的后果，并承担据此作出报告的责任。布兰顿借此展开塞拉斯关于观察的两项条件。
+布兰顿从两者共有的可靠辨别反应说起。鹦鹉的叫声可以给旁人作证。观察者还懂得从猩红可说到红，从红可说到有颜色，同一处的红又同绿相斥。第 102 至 103 页接着区分认可一项内容和这项内容在推论中的位置。
 
 ### 3810
 
-概念与条件　[`ascription_requires_reasons`](../../PhilosophyLean/Brandom.lean#L61)
+推论　[`answerableForTheRedClaim`](../../PhilosophyLean/Brandom.lean#L52)
 
-模型中报告红，刺激就是红，发话者参与理由实践且认可此次所说的内容。
+观察者直接报告「这是红的」，就认可了这项内容。凭他所掌握的推论，「这是红的」现在可以用来支持「这有颜色」。别人也可以要求他为红色判断举证，从猩红到红的推论就给出了一种可能的辩护。
 
 ~~~text
-∀(Stimulus : 𝒰) (r : Reporter(Stimulus)) (red : Stimulus → Prop) (x : Stimulus) . report(r, red, x) ⟶ red(x) ∧ inReasons(r) ∧ endorses(r, x)
+∀(A, C : 𝒰) (reports, endorses, answerable : A → C → Prop) (supports, offersReason : A → C → C → Prop) (red, scarlet, colored : C) (observer : A) . (∀(a : A) (p : C) . reports(a,p) ⟶ endorses(a,p)) ⟶ (∀(a : A) (p : C) . endorses(a,p) ⟶ answerable(a,p)) ⟶ (∀(a : A) (p, q : C) . endorses(a,p) ⟶ supports(a,p,q) ⟶ offersReason(a,p,q)) ⟶ reports(observer,red) ⟶ supports(observer,scarlet,red) ⟶ supports(observer,red,colored) ⟶ endorses(observer,red) ∧ offersReason(observer,red,colored) ∧ (answerable(observer,red) ∧ (∃(r : C) . supports(observer,r,red)))
 ~~~
 
-**范围**　首项靠对所有刺激都恰好辨准的强定义。书中第 107 页只说一般可靠，现实报告可以失误。
+**范围**　offersReason 记这次报告已可为另一判断提供理由。能认出猩红可作理由，尚未断定眼前的红东西就是猩红的。第 116 页还举了援引自己的可靠性的辩护。
 
 ### 3811
 
-反例　[`no_acoustic_test`](../../PhilosophyLean/Brandom.lean#L67)
+例证　[`parrotAndRedObserver`](../../PhilosophyLean/Brandom.lean#L66)
 
-在红物前，即使已限于可靠辨别者，也没有只凭逐项声音反应就能判准谁作了红色报告的办法。
+依这里对「红」的说明，能报告红色就须会从红推到有颜色。观察者掌握了这一步，鹦鹉却没有。即使鹦鹉发出「这是红的」的条件同观察者相同，鹦鹉也还不会报告红色。
 
 ~~~text
-∀(Stimulus : 𝒰) (red : Stimulus → Prop) (x : Stimulus) . red(x) ⟶ ¬(∃(test : (Stimulus → Prop) → Prop) . ∀(r : Reporter(Stimulus)) . reliable(r, red) ⟶ (test(soundsRed(r)) ↔ report(r, red, x)))
+∀(A, S, C : 𝒰) (uttersRed : A → S → Prop) (takesToFollow : A → C → C → Prop) (canReport : A → C → Prop) (red, colored : C) (parrot, observer : A) . (∀(s : S) . uttersRed(parrot,s) ↔ uttersRed(observer,s)) ⟶ (∀(a : A) . canReport(a,red) ⟶ takesToFollow(a,red,colored)) ⟶ canReport(observer,red) ⟶ ¬takesToFollow(parrot,red,colored) ⟶ takesToFollow(observer,red,colored) ∧ ¬canReport(parrot,red) ∧ (∃(a, b : A) . (∀(s : S) . uttersRed(a,s) ↔ uttersRed(b,s)) ∧ canReport(a,red) ∧ ¬canReport(b,red))
 ~~~
 
-**范围**　观察者与鹦鹉反应表完全一样，参与理由实践和认可内容两项同时改变。
+**范围**　取第 102 页列举的一项推论为这类报告所需的本领。旁人是否凭鹦鹉的叫声判断有红物在场，另须看旁人怎样使用这项证据。
+
+## 「看起来绿」所表露的倾向
+
+[第二章第 102–103、107–108 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=120>)
+
+> they are not ways of saying
+
+第 107 页讲约翰发现自己在电灯下容易认错。他先说自己有心把领带叫作绿的，又交代为什么没有这样说。后来他学会了说「看起来绿」。第 108 页指出，这样仍然表露出说绿的倾向，可是已经没有作出关于这个倾向的报告。
 
 ### 3945
 
-推论　[`withheld_endorsement`](../../PhilosophyLean/Brandom.lean#L78)
+概念与条件　[`evincingWithoutReporting`](../../PhilosophyLean/Brandom.lean#L79)
 
-给定可靠反应和红色刺激，发出红的声音却暂不认可这次判断，便没有作出此处定义的报告。
+报告一项内容就要认可这项内容。「看起来绿」表露了说绿的倾向，既未认可绿，也未就「我有这样说的倾向」作出承诺。照这个用法，这一句虽表露了倾向，却没有报告颜色，也没有报告这种倾向。
 
 ~~~text
-∀(Stimulus : 𝒰) (r : Reporter(Stimulus)) (red : Stimulus → Prop) (x : Stimulus) . reliable(r, red) ⟶ red(x) ⟶ ¬endorses(r, x) ⟶ soundsRed(r, x) ∧ ¬report(r, red, x)
+∀(U, C : 𝒰) (endorses, reports, evincesDispositionTo : U → C → Prop) (looksGreen : U → Prop) (disposedTo : C → C) (green : C) . (∀(u : U) (p : C) . reports(u,p) ⟶ endorses(u,p)) ⟶ (∀(u : U) . looksGreen(u) ⟶ evincesDispositionTo(u,green) ∧ ¬endorses(u,green) ∧ ¬endorses(u,disposedTo(green))) ⟶ (∀(u : U) . looksGreen(u) ⟶ evincesDispositionTo(u,green) ∧ ¬reports(u,green) ∧ ¬reports(u,disposedTo(green)))
 ~~~
 
-**范围**　保留了第一项能力。说「看起来红」还有说明发话姿态的作用。
+**范围**　u 只取这次发言。disposedTo(green) 是说话者把说绿的倾向归给自己的判断。第 107 页先出现过这样的自述，第 108 页说「看起来绿」这句话本身已经省去了它。
 
-## 报告的动作与报告的内容
+## 作出报告的经过与报告内容的推论用法
 
-[第二章第 103–105 页，第三章第 124–125 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=116>)
+[第二章第 103–105、114 页，参看第三章第 124–125 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=116>)
 
-> Noninferential reports
+> the particular acts
 
-观察报告可以直接作出，又能拿去作推论的前提。第 105 页甚至容许一个语言游戏中所有概念都有非推论用法。到了第三章，不能独立成局的是只作报告的那些活动。
+一次报告可以直接由所见引起。使它成为报告的，又包括其中概念可用为推论的前提和结论。布兰顿指出，塞拉斯甚至容许语言里每个概念都可用于观察。这样仍少不了推论。
 
 ### 3812
 
-推论　[`noBareReporting`](../../PhilosophyLean/Brandom.lean#L981)
+推论　[`directlyElicitedJudgments`](../../PhilosophyLean/Brandom.lean#L998)
 
-若许可的每项报告都可用作获准推论的前提，且至少允许一次报告，则许可的动作中必有推论。
+取一次观察报告。若它直接受引发，内容又能作结论也能作前提，这项判断便虽非推得，却既能受其他判断支持，也能给其他判断作证。这种实践至少容许推论。
 
 ~~~text
-∀(C : 𝒰) (permitted : Move(C) → Prop) . hasConsequences(permitted) ⟶ (∃(p : C) . permitted(entry(p))) ⟶ ¬(∀(a : Move(C)) . permitted(a) ⟶ onlyEntries(a))
+∀(A, C : 𝒰) (content : A → C) (observation, derived : A → Prop) (follows : C → C → Prop) . (∃(a : A) . observation(a)) ⟶ (∀(a : A) . observation(a) ⟶ ¬derived(a)) ⟶ (∀(a : A) . observation(a) ⟶ (∃(p, q : C) . follows(p,content(a)) ∧ follows(content(a),q))) ⟶ (∃(a : A) (p, q : C) . observation(a) ∧ ¬derived(a) ∧ follows(p,content(a)) ∧ follows(content(a),q)) ∧ ¬(∀(p, q : C) . ¬follows(p,q))
 ~~~
 
-**范围**　有这种用法就够了，无须每次报告完马上推论。
+**范围**　derived 说发言怎样发生，follows 说内容之间的联系。没有接着往下推，也可以具有后一种联系。
 
 ### 3813
 
-例证　[`reportableLanguage`](../../PhilosophyLean/Brandom.lean#L990)
+推论　[`conceptsWithBothUses`](../../PhilosophyLean/Brandom.lean#L1011)
 
-两项内容都能直接报告，又可彼此推出。由这些内容组成的范围封闭，许可的动作却超出了直接报告。
+设这门语言已有概念用例。若每个概念都有合宜的非推论用法，这种用法又要求同一概念也有推论用法，便没有只靠推论才能应用的概念，却能取出同一概念的两次不同运用，分别由观察和推论得来。
 
 ~~~text
-∃(permitted : Move(𝔹) → Prop) (step′ : 𝔹 → 𝔹 → Prop) . (∀(p : 𝔹) . permitted(entry(p))) ∧ (∀(p, q : 𝔹) . permitted(step(p, q)) ↔ step′(p, q)) ∧ (∀(p : 𝔹) . ∃(q : 𝔹) . q ≠ p ∧ step′(p, q) ∧ step′(q, p)) ∧ (∃(layer : 𝔹 → Prop) . (∀(p : 𝔹) . layer(p)) ∧ (∀(p : 𝔹) . layer(p) ⟶ permitted(entry(p))) ∧ closedUnder(layer, step′)) ∧ ¬(∀(a : Move(𝔹)) . permitted(a) ⟶ onlyEntries(a))
+∀(C, U : 𝒰) (applies, direct, inferred : C → U → Prop) . (∃(c : C) . ∃(u : U) . applies(c,u)) ⟶ (∀(c : C) . ∃(u : U) . applies(c,u) ∧ direct(c,u) ∧ ¬inferred(c,u)) ⟶ (∀(c : C) (u : U) . applies(c,u) ⟶ direct(c,u) ⟶ (∃(v : U) . applies(c,v) ∧ inferred(c,v))) ⟶ ¬(∃(c : C) . ∀(u : U) . applies(c,u) ⟶ inferred(c,u)) ∧ (∃(c : C) (u, v : U) . applies(c,u) ∧ direct(c,u) ∧ applies(c,v) ∧ inferred(c,v) ∧ u ≠ v)
 ~~~
 
-**范围**　区分每项都可报告和每次运用都在报告，后者会丢掉推论活动。
+**范围**　applies 只收合宜用法。这里沿用第 104 至 105 页容许的一种语言情形，区分牵涉推论和牵涉纯理论词。
 
-## 约翰在领带店学说「看着绿」
+## 领带从店里的电灯下拿到日光下
 
-[第二章第 105–108 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=119>)
+[第二章第 105–109 页，参看第三章第 126 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=119>)
 
-> electric lights
+> John in the tie shop
 
-约翰在店内遇到平时会叫绿的领带，拿到日光下却认出是蓝的。他保留那种反应，暂缓断定它是绿色的。「看着绿」在此表露了反应倾向，布兰顿没有把它解释成报告一种内在倾向。
+领带店的约翰平时会用「绿」和「蓝」。装了电灯以后，他在店里看着绿的领带，拿到室外再看却往往是蓝的。他可以借助日光下的复查、旁人的判断以及对变色条件的了解，辨认店内照明造成的偏差。
 
 ### 3814
 
-反例　[`learningOrderGap`](../../PhilosophyLean/Brandom.lean#L1089)
+概念与条件　[`withholdingAnAvailableClaim`](../../PhilosophyLean/Brandom.lean#L1109)
 
-可以排出两份时间表，一份先学实色再学显色，另一份顺序相反。单凭前一份无法确定学习必经的顺序。
+若会说「看起来绿」包含能暂缓认可「是绿的」，而能作这种保留又要求会作原来的判断，那么会用「看起来绿」的人，既会作「是绿的」的判断，也能暂缓认可它。这层依赖对每一项放进「看起来」的判断都成立。
 
 ~~~text
-∃(learn : 𝔹 → 𝔹 → ℕ) . (∀(plan, c : 𝔹) . learn(plan, c) ≤ 1) ∧ learn(true, false) < learn(true, true) ∧ ¬(∀(plan : 𝔹) . learn(plan, false) ≤ learn(plan, true))
+∀(A, C : 𝒰) (usesLooks, canJudge, canWithhold : A → C → Prop) . (∀(a : A) (p : C) . usesLooks(a,p) ⟶ canWithhold(a,p)) ⟶ (∀(a : A) (p : C) . canWithhold(a,p) ⟶ canJudge(a,p)) ⟶ (∀(a : A) (p : C) . usesLooks(a,p) ⟶ canJudge(a,p) ∧ canWithhold(a,p)) ∧ (∀(a : A) . (∃(p : C) . usesLooks(a,p)) ⟶ (∃(p : C) . usesLooks(a,p) ∧ canJudge(a,p)))
 ~~~
 
-**范围**　日程表可写出，不保证反向学习在生活中行得通。第 106 页保留了进一步论证的任务。
+**范围**　用到塞拉斯对这套实践的分析。第 106 页明说，领带店的故事本身没有证明所有人都只能按这一次序学会两种说法。
 
 ### 3815
 
-例证　[`shop`](../../PhilosophyLean/Brandom.lean#L1033)
+例证　[`blueTieInElectricLight`](../../PhilosophyLean/Brandom.lean#L1047)
 
-可以在两种光照、两条领带的记录上作如下安排。日光下的肯定答复恰好对应绿色，既有肯定也有否定。一条领带在非日光下并不绿，却引出肯定，在日光下则得到否定。合看各次报告便不满足逐次可靠。
+约翰在电灯下说绿，日光下复查确认为蓝。若从这两处中的一处移到另一处，领带的蓝色没有改变，而在同一处呈单一蓝色就不属绿色，便能认出它在电灯下也还是蓝的。不能一概由约翰说绿便断定实物是绿的。
 
 ~~~text
-∃(daylight, green, answer : 𝔹 × 𝔹 → Prop) . (∀(x : 𝔹 × 𝔹) . daylight(x) ⟶ (answer(x) ↔ green(x))) ∧ (∃(x : 𝔹 × 𝔹) . daylight(x) ∧ answer(x)) ∧ (∃(x : 𝔹 × 𝔹) . daylight(x) ∧ ¬answer(x)) ∧ (∃(x, y : 𝔹 × 𝔹) . ¬daylight(x) ∧ daylight(y) ∧ π₂(x) = π₂(y) ∧ answer(x) ∧ ¬green(x) ∧ ¬answer(y)) ∧ ¬reliable(mk(answer, ⊤, answer), green)
+∀(T, L : 𝒰) (callsGreen, blue, green : T → L → Prop) (tie : T) (lamp, daylight : L) . callsGreen(tie,lamp) ⟶ blue(tie,daylight) ⟶ (blue(tie,daylight) ⟶ blue(tie,lamp)) ⟶ (∀(t : T) (l : L) . blue(t,l) ⟶ ¬green(t,l)) ⟶ blue(tie,lamp) ∧ ¬green(tie,lamp) ∧ ¬(∀(t : T) (l : L) . callsGreen(t,l) ⟶ green(t,l))
 ~~~
 
-**范围**　用第二坐标固定实色。日光下的双向无误是例子的加强条件。
+**范围**　blue、green 说领带的实色，callsGreen 记约翰最初的反应。只采信这一次复查，保留原文对平常可靠性的限定。
 
 ### 3816
 
-推论　[`looksTwice`](../../PhilosophyLean/Brandom.lean#L1025)
+概念与条件　[`noFurtherEndorsementToWithhold`](../../PhilosophyLean/Brandom.lean#L1029)
 
-在给定范围内暂缓认可，反应倾向不变。对同一范围再做一遍，所承担内容也不再变。
+先从原判断承担的内容中撤下辖域内的部分。原已承担而在辖域外的留下，辖域内的撤去。再照原范围做一次，留下的逐项不变。
 
 ~~~text
-∀(C : 𝒰) (a : Performance(C)) (scope : C → Prop) . inclination(holdsBack(a, scope)) = inclination(a) ∧ (∀(c : C) . undertakes(holdsBack(holdsBack(a, scope), scope), c) ↔ undertakes(holdsBack(a, scope), c))
+∀(U, C : 𝒰) (committed : U → C → Prop) (looks : U → (C → Prop) → U) (u : U) (scope : C → Prop) . (∀(v : U) (s : C → Prop) (p : C) . committed(looks(v,s),p) ↔ committed(v,p) ∧ ¬s(p)) ⟶ (∀(p : C) . committed(looks(looks(u,scope),scope),p) ↔ committed(looks(u,scope),p)) ∧ (∀(p : C) . scope(p) ⟶ ¬committed(looks(u,scope),p)) ∧ (∀(p : C) . ¬scope(p) ⟶ (committed(looks(u,scope),p) ↔ committed(u,p)))
 ~~~
 
-**范围**　只计算剩余的承诺，暂不认可没有转成承诺相反判断。
+**范围**　looks 表把「看起来」加在所给的范围内。第 108 页用已经没有余下的承诺可撤来说明重复这层话的效果。这里比较说话者还承担什么，下一组苹果例再改变辖域。
 
 ## 红苹果三句话中「看起来」的辖域
 
-[第二章第 108–110 页，例 i–iii](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=121>)
+[第二章第 108–110 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=121>)
 
-> apple
+> The apple over there looks red
 
-「那苹果是红的」「那苹果看起来红」「仿佛那里有个红苹果」可以发自同一反应。否认有苹果便与前两句相冲突，否认红则只与第一句的承诺相冲突。这样取得的免错性也影响把话拿去当理由的可能。
+第 109 页三句可以表露同一种反应倾向。说「那边的苹果是红的」，苹果的存在和红色都承担了。说「那边的苹果看起来红」，只保留存在。说「看起来那边有个红苹果」，保留意见的范围越过了整句。看三句各与哪一种否认冲突，就可辨出差别。
 
 ### 3817
 
-推论　[`noFoundation`](../../PhilosophyLean/Brandom.lean#L1053)
+推论　[`noEvidenceFromAnEmptyCommitment`](../../PhilosophyLean/Brandom.lean#L1060)
 
-把所有内容的认可都悬置，便既无承担而错误的内容，也无可作推论链起点的已承担内容。
+若原判断每一项内容都在暂缓认可的范围内，这次发话就没有留下被错误认可的内容，也没有留下可拿来支持其他判断的前提。
 
 ~~~text
-∀(C : 𝒰) (a : Performance(C)) (actual : C → Prop) (infer : C → C → Prop) . [b : Performance(C) ≔ holdsBack(a, λ(x : C) . ⊤)] ¬(∃(p : C) . undertakes(b, p) ∧ ¬actual(p)) ∧ ¬(∃(p, q : C) . undertakes(b, p) ∧ Chain(infer, p, q))
+∀(C : 𝒰) (claim, withheld, falsehood : C → Prop) (supports : C → C → Prop) . (∀(p : C) . claim(p) ⟶ withheld(p)) ⟶ ¬(∃(p : C) . claim(p) ∧ ¬withheld(p) ∧ falsehood(p)) ∧ ¬(∃(p, q : C) . claim(p) ∧ ¬withheld(p) ∧ supports(p,q))
 ~~~
 
-**范围**　只论这一次发话保留下来的承诺。部分悬置还须另看作用域。
+**范围**　第 109 页谈到的无误和不能奠基来自同一步。须留意整句都在辖域内这一条件。
 
 ### 3818
 
-例证　[`appleScopes`](../../PhilosophyLean/Brandom.lean#L1062)
+例证　[`denyingTheAppleAndDenyingRed`](../../PhilosophyLean/Brandom.lean#L1074)
 
-三句保持相同倾向。第一句承担苹果存在和红，第二句只承担苹果存在，第三句两项都未承担。
+「那苹果是红的」承担了有苹果和有红物两项。把「看起来」只加在红上，再把它放宽到包括有苹果，两次都暂缓认可辖域内的内容。否认有苹果便同前两句冲突，否认有红东西只同第一句冲突。
 
 ~~~text
-[full : Performance(𝔹) ≔ mk(λ(x : 𝔹) . ⊤, λ(x : 𝔹) . ⊤)] [quality : Performance(𝔹) ≔ holdsBack(full, λ(c : 𝔹) . c = true)] [whole : Performance(𝔹) ≔ holdsBack(full, λ(x : 𝔹) . ⊤)] (inclination(full) = inclination(quality) ∧ inclination(quality) = inclination(whole)) ∧ (undertakes(full, false) ∧ undertakes(quality, false) ∧ ¬undertakes(whole, false)) ∧ undertakes(full, true) ∧ ¬undertakes(quality, true) ∧ ¬undertakes(whole, true)
+∀(U, C : 𝒰) (committed, conflicts : U → C → Prop) (looks : U → (C → Prop) → U) (deny : C → C) (apple, red : C) (plain : U) . apple ≠ red ⟶ committed(plain,apple) ⟶ committed(plain,red) ⟶ (∀(u : U) (s : C → Prop) (p : C) . committed(looks(u,s),p) ↔ committed(u,p) ∧ ¬s(p)) ⟶ (∀(u : U) (p : C) . conflicts(u,deny(p)) ↔ committed(u,p)) ⟶ (∃(second, third : U) . second = looks(plain,(λ(p : C) . p = red)) ∧ third = looks(plain,(λ(p : C) . p = red ∨ p = apple)) ∧ (conflicts(plain,deny(apple)) ∧ conflicts(second,deny(apple)) ∧ ¬conflicts(third,deny(apple))) ∧ (conflicts(plain,deny(red)) ∧ ¬conflicts(second,deny(red)) ∧ ¬conflicts(third,deny(red))))
 ~~~
 
-**范围**　只对照存在、颜色两个承诺。未承担存在仍可与真实有苹果相容。
+**范围**　apple 记那边有苹果，red 记那边有红东西。这里只检查第 110 页的两项否认。否认一句话同发言冲突，按该发言承担这句话来算。
+
+## 苹果看起来红，却说不上是哪一种红
+
+[第二章第 110 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=122>)
+
+> any specific shade of red
+
+谈一个确定的有色个体，可以追问它是哪种色调。谈看起来怎样，判断可以停在红这一级。多边形的例子也一样，轮廓看起来有许多边，观察者未必肯说它看起来有一百一十九条边。
 
 ### 3819
 
-例证　[`genericLook`](../../PhilosophyLean/Brandom.lean#L1076)
+概念与条件　[`redWithoutAShade`](../../PhilosophyLean/Brandom.lean#L1096)
 
-每种候选情形都有唯一的具体色调，且总属给定二色之一，却没有一个色调通用于全部情形。
+苹果看起来红，却不显任何一种特定的红。若据此引入一个红的内在个体，而凡红的个体都有特定色调，就有一种色调为这个体所有，却没有在苹果看起来怎样这件事上显出来。
 
 ~~~text
-∃(shade : 𝔹 → 𝔹 → Prop) . (∀(w : 𝔹) . ∃(s : 𝔹) . shade(w, s) ∧ (∀(t : 𝔹) . shade(w, t) ⟶ t = s)) ∧ (∀(w : 𝔹) . shade(w, true) ∨ shade(w, false)) ∧ ¬(∃(s : 𝔹) . ∀(w : 𝔹) . shade(w, s))
+∀(O, S : 𝒰) (redParticular : O → Prop) (hasShade : O → S → Prop) (looksShade : S → Prop) (looksRed : Prop) . looksRed ⟶ (∀(s : S) . ¬looksShade(s)) ⟶ (∀(x : O) . redParticular(x) ⟶ (∃(s : S) . hasShade(x,s))) ⟶ (looksRed ⟶ (∃(x : O) . redParticular(x))) ⟶ (∃(x : O) (s : S) . redParticular(x) ∧ hasShade(x,s) ∧ ¬looksShade(s))
 ~~~
 
-**范围**　把泛称当作两个细类的析取。每处有定色与发话时指定哪一色所需的量词次序不同。
+**范围**　从显红推到心里有个红的个体，只用到了感觉材料说给出的推论方向。第 110 页要求这种学说说明个体所具有的确定性何以没有在外观上显出来。
 
-## 概念的掌握与承担推论后果的能力
+## 从学会说「绿」到承担发言的后果
 
 [第二章第 111–113 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=125>)
 
-> bank
+> grasping just one concept
 
-从训练声响到用词，要学会许多应用前提和后果。布兰顿又借在银行签字说明社群如何把足够的能力算作可以承担责任，特地注明塞拉斯在《经验主义与心灵哲学》中未明说自己的这个解读。
+孩子要学会从绿说到有颜色，还得懂得不能就此说红。布兰顿把推论本领同社群对这项本领的承认联系起来。他明说塞拉斯在《经验主义与心灵哲学》里没有直接回答掌握到何种程度才算数，继而借签字还贷作比。
 
 ### 3820
 
-推论　[`oneWordInsufficient`](../../PhilosophyLean/Brandom.lean#L1100)
+推论　[`otherConceptsNeeded`](../../PhilosophyLean/Brandom.lean#L1122)
 
-若每个已掌握概念都另需一项不同概念，且这些必要项也都掌握了，便没有只掌握一个概念的情形。
+若概念的推论用法总要牵涉另一概念，而且掌握前者也得掌握这一步所需的后者，便不可能只掌握孤零零的一个概念。
 
 ~~~text
-∀(C : 𝒰) (mastered : C → Prop) (needs : C → C → Prop) . (∀(p : C) . mastered(p) ⟶ (∃(q : C) . q ≠ p ∧ needs(p, q))) ⟶ closedUnder(mastered, needs) ⟶ ¬(∃(p : C) . mastered(p) ∧ (∀(q : C) . mastered(q) ⟶ q = p))
+∀(C : 𝒰) (grasp : C → Prop) (needs : C → C → Prop) . (∀(p : C) . grasp(p) ⟶ (∃(q : C) . needs(p,q) ∧ p ≠ q)) ⟶ (∀(p, q : C) . grasp(p) ⟶ needs(p,q) ⟶ grasp(q)) ⟶ ¬(∃(p : C) . ∀(q : C) . grasp(q) ↔ q = p)
 ~~~
 
-**范围**　推断的是掌握范围，取得这些能力的先后仍开放。
+**范围**　从第 113 页「许多概念」的主张里只取出至少另有一项。第 112 页用从绿到有颜色说明这种联系怎样训练得来。
 
 ### 3821
 
-例证　[`recognitionNotSkill`](../../PhilosophyLean/Brandom.lean#L1110)
+例证　[`signingForThirtyYears`](../../PhilosophyLean/Brandom.lean#L1135)
 
-理解较深者未获承认，较浅者获承认时，任何仅按理解程度设置的统一下限都不能重现这个分配。
+照布兰顿所举的银行惯例，签字者须被承认为能够承担这项义务，签字才使他按月欠下约定的钱。让十七岁和二十二岁的两位依相同条款签字，只有后者被这样承认。于是每一期都只有他因此负有还款义务，即使前者更懂这三十年的承诺。
 
 ~~~text
-∃(skill : 𝔹 → ℕ) (trusted : 𝔹 → Prop) . skill(false) < skill(true) ∧ trusted(false) ∧ ¬trusted(true) ∧ ¬(∃(k : ℕ) . ∀(x : 𝔹) . trusted(x) ↔ k ≤ skill(x))
+∀(A, P : 𝒰) (understandsBetter : A → A → Prop) (signs, recognized : A → Prop) (scheduled : P → Prop) (liable : A → P → Prop) (seventeen, twentyTwo : A) . (∃(p : P) . scheduled(p)) ⟶ (∀(a : A) (p : P) . scheduled(p) ⟶ (liable(a,p) ↔ signs(a) ∧ recognized(a))) ⟶ signs(seventeen) ⟶ signs(twentyTwo) ⟶ understandsBetter(seventeen,twentyTwo) ⟶ ¬recognized(seventeen) ⟶ recognized(twentyTwo) ⟶ (∀(p : P) . scheduled(p) ⟶ liable(twentyTwo,p) ∧ ¬liable(seventeen,p)) ∧ (∃(a, b : A) (p : P) . signs(a) ∧ signs(b) ∧ understandsBetter(a,b) ∧ scheduled(p) ∧ liable(b,p) ∧ ¬liable(a,p))
 ~~~
 
-**范围**　类比十七岁和二十二岁的签署者。社群怎样判断能力是否足够还未形式化。
+**范围**　liable 只记这次签字带来的还款义务。布兰顿借此类比社群把发言当作可据以要求说话者负责的承诺。两份约定取同样的还款日程，年龄只取原文两人。
 
-## 云室里的粒子和弯钩形雾迹
+## 物理学家看见粒子，受追问时指出弯钩形雾迹
 
 [第二章第 114–116 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=127>)
 
-> mu meson
+> hooked vapor trails
 
-受过训练的物理学家可以直接报告 μ 子，受到质疑时再指出雾迹。比手指小得多是报告粒子的推论后果，单说有这种雾迹则不带来这个后果。
+按书中例子，粒子、云室中的雾迹和视网膜像相继出现。受过训练的物理学家可以直接报出 μ 介子（原文称 mu meson）。要替报告辩护，又能指给别人看雾迹。判断说的是粒子还是雾迹，关系到从中能推出什么。
 
 ### 3822
 
-反例　[`trailAndParticle`](../../PhilosophyLean/Brandom.lean#L1148)
+例证　[`muMesonAndHookedTrail`](../../PhilosophyLean/Brandom.lean#L1169)
 
-可使雾迹与粒子两种报告都在 true 情形触发、在 false 情形不触发。雾迹能给粒子报告提供理由，大小推论却只跟粒子走。因而光看触发表不能分出哪项有这个后果。
+物理学家直接报告有 μ 介子。由「这是 μ 介子」可推得「它远比手指小」，由「这是弯钩形雾迹」却推不出这一点。因此报告的内容同雾迹报告有别。虽能引雾迹作理由，原来的报告仍是直接引起的。
 
 ~~~text
-∃(hit : 𝔹 → 𝔹 → Prop) (marksSmall : 𝔹 → Prop) (canDefend : 𝔹 → 𝔹 → Prop) . (∀(s : 𝔹) . hit(s, true) ↔ hit(s, false)) ∧ hit(true, true) ∧ ¬hit(false, true) ∧ canDefend(false, true) ∧ marksSmall(true) ∧ ¬marksSmall(false) ∧ ¬(∃(d : (𝔹 → Prop) → Prop) . ∀(c : 𝔹) . marksSmall(c) ↔ d(λ(s : 𝔹) . hit(s, c)))
+∀(C, A : 𝒰) (content : A → C) (derived : A → Prop) (justifies : C → C → Prop) (entailsMuchSmallerThanFinger : C → Prop) (meson, trail : C) (report : A) . content(report) = meson ⟶ ¬derived(report) ⟶ justifies(trail,meson) ⟶ entailsMuchSmallerThanFinger(meson) ⟶ ¬entailsMuchSmallerThanFinger(trail) ⟶ content(report) ≠ trail ∧ (∃(p : C) . justifies(p,content(report)) ∧ ¬derived(report)) ∧ ¬(∀(a : A) . (∃(p : C) . justifies(p,content(a))) ⟶ derived(a))
 ~~~
 
-**范围**　辩护关系单独给定。事后可辩护与报告当时是否经过推论各有条件。
+**范围**　大小谓词说从采用的概念能推出什么。用雾迹为粒子报告作辩护须有合适的观察条件，原报告的取得方式则由例子给出。
 
-## 单个概念取得观察用法
+## 学用颜色词、学看云室与听懂别人的话
 
-[第二章第 116–119 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=129>)
+[第二章第 112、115–118 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=129>)
 
-> RDRDs
+> local independence of the two components
 
-有了理论概念以后可以再练习直接辨别。把这种分开掌握的可能推广到整套语言时，布兰顿转而检查交谈者怎样回应别人的话，继而考察推论上隔开的领域和陶片分类的训练。
+学说颜色时可以先有可靠辨别，再学会其推论用法。学看云室时也能先懂推论，后来练成直接报告。布兰顿把这种分别取得限于特定概念。交谈本身就得能够当场听懂对方的一些话。
 
 ### 3823
 
-例证　[`localIndependence`](../../PhilosophyLean/Brandom.lean#L1131)
+例证　[`learningGreenAndSeeingMesons`](../../PhilosophyLean/Brandom.lean#L1153)
 
-可给两个概念安排四种情形，每种都有某个概念可观察到。目标概念的直接反应和推论地位可分别有无。两项俱备时观察到它，只具其中任一项时都没有观察到它。
+初学者先会见绿说绿，后来懂得「绿」的推论用法。物理学家先会用 μ 介子的概念作推论，后来学会直接观察到这种粒子。若各自原有的本领也保留下来，就有两种取得观察本领的经过，两项能力中的任何一项都可以先有。
 
 ~~~text
-∃(a : 𝔹 → 𝔹 → Ability(𝔹)) . (∀(i, j : 𝔹) . anchored(a(i, j))) ∧ (∀(i, j : 𝔹) . direct(a(i, j), true) ↔ i = true) ∧ (∀(i, j : 𝔹) . reasons(a(i, j), true) ↔ j = true) ∧ observes(a(true, true), true) ∧ ¬observes(a(true, false), true) ∧ ¬observes(a(false, true), true)
+∀(L, C, T : 𝒰) (responds, grasps : T → L → C → Prop) (novice, physicist : L) (green, meson : C) (early, trained : T) . responds(early,novice,green) ⟶ ¬grasps(early,novice,green) ⟶ grasps(early,physicist,meson) ⟶ ¬responds(early,physicist,meson) ⟶ (responds(early,novice,green) ⟶ responds(trained,novice,green)) ⟶ (grasps(early,physicist,meson) ⟶ grasps(trained,physicist,meson)) ⟶ grasps(trained,novice,green) ⟶ responds(trained,physicist,meson) ⟶ (∃(l : L) (c : C) . responds(early,l,c) ∧ ¬grasps(early,l,c) ∧ responds(trained,l,c) ∧ grasps(trained,l,c)) ∧ (∃(l : L) (c : C) . grasps(early,l,c) ∧ ¬responds(early,l,c) ∧ grasps(trained,l,c) ∧ responds(trained,l,c))
 ~~~
 
-**范围**　四种能力分配是静态组合，未证明每种学习顺序都能实际实现。
+**范围**　responds 专指有关的非推论辨别反应。第 117 页说这种分别取得限于个别概念。两次学习不必同时进行，early、trained 分别说各人自己受训前后。
 
 ### 3824
 
-推论　[`conversationalAnchor`](../../PhilosophyLean/Brandom.lean#L1162)
+推论　[`hearingAnInterlocutor`](../../PhilosophyLean/Brandom.lean#L1184)
 
-若交谈至少有一项领会对方发话的反应，这些反应都直接发生又能进入理由实践，就有可观察概念，整套语言不会全由纯理论概念组成。
+若交谈要求至少能听懂对方说的某句话，这样的听懂又是直接引发而有概念内容的，交谈者就有至少一个可以直接运用的概念。他会用的概念不会全是纯理论的。
 
 ~~~text
-∀(C : 𝒰) (a : Ability(C)) (uptake : C → Prop) . (∃(c : C) . uptake(c)) ⟶ (∀(c : C) . uptake(c) ⟶ reasons(a, c)) ⟶ (∀(c : C) . uptake(c) ⟶ direct(a, c)) ⟶ anchored(a) ∧ ¬(∀(c : C) . reasons(a, c) ⟶ ¬direct(a, c))
+∀(L, C : 𝒰) (converses : L → Prop) (hearsAsSaid, direct, grasps : L → C → Prop) . (∀(l : L) . converses(l) ⟶ (∃(p : C) . hearsAsSaid(l,p))) ⟶ (∀(l : L) (p : C) . hearsAsSaid(l,p) ⟶ direct(l,p) ∧ grasps(l,p)) ⟶ (∀(l : L) . converses(l) ⟶ (∃(p : C) . direct(l,p) ∧ grasps(l,p)) ∧ ¬(∀(p : C) . grasps(l,p) ⟶ ¬direct(l,p)))
 ~~~
 
-**范围**　从参与对话到具有非推论入口用的是显式前提。
+**范围**　第 118 页还容许某一局部如纯数学在推论上相对隔离。整体需要非推论入口，尚未给每个概念找出通向这个入口的推论链。
+
+## 陶片贴上托尔特克和阿兹特克的标签
+
+[第二章第 118–119 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=131>)
+
+> terms ‘ping’ and ‘pong’
+
+章末换成布兰顿自己的设想。他或许能受训，把托尔特克陶片一律归进叫 ping 的那堆，把阿兹特克陶片归进叫 pong 的那堆。若两个声音同别的表达式毫无推论联系，按吩咐改喊原来的族名，也还缺少概念的用法。
 
 ### 3825
 
-例证　[`insulatedRegion`](../../PhilosophyLean/Brandom.lean#L1173)
+例证　[`sortingThePotsherds`](../../PhilosophyLean/Brandom.lean#L1196)
 
-可安排四项内容，每项都能进入理由实践，也各有另一项同它互推。其中有的可作观察报告，有的不能直接辨别，任何不能直接辨别的项都没有通到可直接辨别项的有限推论链。
+若分堆准确，改叫「托尔特克」和「阿兹特克」后仍按原堆分，改称后的两项分类依旧准确。若这些叫法仍未进入推论，而掌握概念必须会用它作推论，两个概念就仍未掌握。
 
 ~~~text
-∃(a : Ability(𝔹 × 𝔹)) (edge : 𝔹 × 𝔹 → 𝔹 × 𝔹 → Prop) . anchored(a) ∧ (∀(x : 𝔹 × 𝔹) . reasons(a, x)) ∧ (∀(x : 𝔹 × 𝔹) . ∃(y : 𝔹 × 𝔹) . y ≠ x ∧ edge(x, y) ∧ edge(y, x)) ∧ (∃(x : 𝔹 × 𝔹) . ¬direct(a, x)) ∧ (∀(x, y : 𝔹 × 𝔹) . ¬direct(a, x) ⟶ direct(a, y) ⟶ ¬Chain(edge, x, y))
+∀(S, N : 𝒰) (pile, renamed : S → N → Prop) (toltec, aztec : S → Prop) (engages, grasp : N → Prop) (ping, pong, toltecName, aztecName : N) . (∀(s : S) . (pile(s,ping) ↔ toltec(s)) ∧ (pile(s,pong) ↔ aztec(s))) ⟶ (∀(s : S) . (renamed(s,toltecName) ↔ pile(s,ping)) ∧ (renamed(s,aztecName) ↔ pile(s,pong))) ⟶ (∀(n : N) . grasp(n) ⟶ engages(n)) ⟶ ¬engages(toltecName) ⟶ ¬engages(aztecName) ⟶ (∀(s : S) . (renamed(s,toltecName) ↔ toltec(s)) ∧ (renamed(s,aztecName) ↔ aztec(s))) ∧ ¬grasp(toltecName) ∧ ¬grasp(aztecName)
 ~~~
 
-**范围**　给的是推论隔离的可能结构。第 118 页布兰顿认为纯数学原则上仍可应用于经验对象。
+**范围**　逐片分对是第 119 页设想的训练结果。布兰顿对是否也能照此辨认勇敢、残酷等情形表示疑虑。
 
-## 把显色词或第二性质词当作基础
+## 把观察、显相或第二性质的词汇选作经验主义的基础
 
 [第三章第 123–126、131 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=138>)
 
-> looks-green
+> secondary-quality empiricism
 
-从约翰学会暂缓原有判断，可以说明为何只用「看起来」说不完这种实践。布兰顿接着考虑第二性质，明确列出把这个论证移过去还得做的工作。
+第三章先从说话者能做什么看候选词汇能否自立。鹦鹉和能使用颜色词的色盲者各能说明观察报告的一项条件。布兰顿继而试把对显相语言的批评移到第二性质上，亲自指出还须补证的步骤。
 
 ### 3826
 
-推论　[`appearanceDependence`](../../PhilosophyLean/Brandom.lean#L1212)
+例证　[`greenForColorBlindSpeakers`](../../PhilosophyLean/Brandom.lean#L1214)
 
-若每次应答都有一次同内容且未暂缓判断的应答，又有一次「看似如此」的用法，就有同一内容既能说「看似如此」，又能直陈「确是如此」。可作出的言语动作不会全属前一种。
+若观察报告绿色要求既能看出绿又会用这个词推论，能辨绿却不会推论的鹦鹉和会作推论却不能这样辨绿的色盲说话者，都还不能作这种观察报告。两项本领各自都不足以成事。
 
 ~~~text
-∀(W, C : 𝒰) (answer : W → C → Prop) (withhold : W → Prop) . (∀(w : W) (c : C) . answer(w, c) ⟶ (∃(v : W) . answer(v, c) ∧ ¬withhold(v))) ⟶ (∃(c : C) . shopMoves(answer, withhold, seems(c))) ⟶ (∃(c : C) . shopMoves(answer, withhold, seems(c)) ∧ shopMoves(answer, withhold, actual(c))) ∧ ¬(∀(m : Idiom(C)) . shopMoves(answer, withhold, m) ⟶ (∃(c : C) . m = seems(c)))
+∀(A : 𝒰) (discriminates, reasonsWithGreen, observesGreen : A → Prop) (parrot, colorBlind : A) . (∀(a : A) . observesGreen(a) ⟶ discriminates(a) ∧ reasonsWithGreen(a)) ⟶ discriminates(parrot) ⟶ ¬reasonsWithGreen(parrot) ⟶ reasonsWithGreen(colorBlind) ⟶ ¬discriminates(colorBlind) ⟶ ¬observesGreen(parrot) ∧ ¬observesGreen(colorBlind) ∧ ¬(∀(a : A) . discriminates(a) ⟶ observesGreen(a)) ∧ ¬(∀(a : A) . reasonsWithGreen(a) ⟶ observesGreen(a))
 ~~~
 
-**范围**　未暂缓时，原应答自身即可作证。领带店例里，改用「看着绿」的那次应答暂缓了断定，同一内容的直陈便需另一个场合。
+**范围**　专取第 125 页给的两种情形，限于对绿的这种视觉辨别。后一位已经能在别的场合运用概念。
 
 ### 3827
 
-反例　[`secondaryLimit`](../../PhilosophyLean/Brandom.lean#L1228)
+概念与条件　[`dependenceOnPrimaryQualities`](../../PhilosophyLean/Brandom.lean#L1228)
 
-在 none、some(false)、some(true) 三项中可令 some(true) 属于第二性质而 none 不属于。第二性质词与配有显相说法的词逐项重合，每个第二性质词都需要某个别项，且从它沿需要关系成链所达的各项都属第二性质。
+若掌握一个概念也须掌握运用它所必需的概念，而且凡会用第二性质词的实践里都有一条必要的推论联系牵涉第一性质，就没有只凭第二性质词就能自立的非空实践。
 
 ~~~text
-∃(quality, look : Option(𝔹) → Prop) (needs : Option(𝔹) → Option(𝔹) → Prop) . quality(some(true)) ∧ ¬quality(none) ∧ (∀(x : Option(𝔹)) . quality(x) ↔ look(x)) ∧ (∀(x : Option(𝔹)) . quality(x) ⟶ (∃(y : Option(𝔹)) . y ≠ x ∧ needs(x, y))) ∧ (∀(x, y : Option(𝔹)) . quality(x) ⟶ Chain(needs, x, y) ⟶ quality(y))
+∀(V, C : 𝒰) (masters : V → C → Prop) (primary, secondary : C → Prop) (requires : C → C → Prop) . (∀(p : C) . primary(p) ⟶ ¬secondary(p)) ⟶ (∀(v : V) (p, q : C) . masters(v,p) ⟶ requires(p,q) ⟶ masters(v,q)) ⟶ (∀(v : V) . (∃(p : C) . masters(v,p) ∧ secondary(p)) ⟶ (∃(r, q : C) . masters(v,r) ∧ requires(r,q) ∧ primary(q))) ⟶ ¬(∃(v : V) . (∃(p : C) . masters(v,p)) ∧ (∀(p : C) . masters(v,p) ⟶ secondary(p)))
 ~~~
 
-**范围**　还需找出掌握这种词汇所不可少、通到第一性质的联系。范围外的点本身不带这种联系。
+**范围**　按这里考察的分类，第一性质不属第二性质。最要紧的前提是确有不可少的跨类联系。第 126 页把这一步列为待证，第 131 页也只作推测。
 
-## 苹果没有转过来的背面
+## 苹果的背面和白色果肉
 
-[第三章第 127–131 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=140>)
+[第三章第 127–129 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=139>)
 
-> turn the apple
+> an apple that has parts
 
-若把苹果转过来，切开，或者重新走进厨房，还会看到什么，参与说明眼前看到的是个持续存在的物体。换到仪表指针的例子，读数能看见，保证出现读数的条件还会用到装置的功能与材料。
+布兰顿重读塞拉斯《现象主义》。若要用实际经验说明眼前这片弯曲的红表面属于一个苹果，还得说明把苹果转过来、切开，或离开厨房再折回去会看到什么。他先挑出虚拟语气，再转到塞拉斯着重追究的前件。
 
 ### 3950
 
-辅助引理　[`missingObservation`](../../PhilosophyLean/Brandom.lean#L1240)
+辅助引理　[`turningAndCuttingNotPerformed`](../../PhilosophyLean/Brandom.lean#L1241)
 
-两种情形留下相同记录，假如察看会见到什么却分开，记录先经任何编码再解读都无法判准两处。
+若所记各次经验里既没有把苹果转过来，也没有切开它，限于这些经验的「转过来就会见红背面」和「转过来也见不到红背面」两个实质条件句都会成立。切开与白果肉的两句也是如此。
 
 ~~~text
-∀(W, X, Y : 𝒰) (record : W → X) (wouldSee : W → Prop) . (∃(u, v : W) . record(u) = record(v) ∧ wouldSee(u) ∧ ¬wouldSee(v)) ⟶ ¬(∃(encode : X → Y) (read : Y → Prop) . ∀(w : W) . wouldSee(w) ↔ read(encode(record(w))))
+∀(T : 𝒰) (turn, cut, redBack, whiteInside : T → Prop) . (∀(t : T) . ¬turn(t) ∧ ¬cut(t)) ⟶ (∀(t : T) . turn(t) ⟶ redBack(t)) ∧ (∀(t : T) . turn(t) ⟶ ¬redBack(t)) ∧ (∀(t : T) . cut(t) ⟶ whiteInside(t)) ∧ (∀(t : T) . cut(t) ⟶ ¬whiteInside(t))
 ~~~
 
-**范围**　反例须在记录完全相同处成立，增加资料后要重新检验。
+**范围**　只对实际发生的事量化。相反的后件在这里同样容易满足，恰好说明这批实质条件句没有选出真的去做会有的经验。
 
 ### 3828
 
-反例　[`unseenSide`](../../PhilosophyLean/Brandom.lean#L1251)
+推论　[`appleBackAndCounterfactuals`](../../PhilosophyLean/Brandom.lean#L1250)
 
-两条实际经验序列可以在每个自然数时刻都相符，而对未进行的观察给出不同结果。先把序列压到一个布尔值再判断也无济于事。
+在尚未翻转、切开这只苹果的场合，若转过来会看见红背面，切开会见到白果肉，各自排除相反的预期，那么这两类虚拟条件句都不能照实际记录上的实质条件句来读。
 
 ~~~text
-∃(record : 𝔹 → ℕ → 𝔹) (wouldSee : 𝔹 → Prop) . (∀(n : ℕ) . record(true, n) = record(false, n)) ∧ ¬(∃(f : (ℕ → 𝔹) → 𝔹) (p : 𝔹 → Prop) . ∀(w : 𝔹) . wouldSee(w) ↔ p(f(record(w))))
+∀(T : 𝒰) (turn, cut, redBack, whiteInside : T → Prop) (would : (T → Prop) → (T → Prop) → Prop) . (∀(t : T) . ¬turn(t) ∧ ¬cut(t)) ⟶ would(turn,redBack) ⟶ would(cut,whiteInside) ⟶ (would(turn,redBack) ⟶ ¬would(turn,(λ(t : T) . ¬redBack(t)))) ⟶ (would(cut,whiteInside) ⟶ ¬would(cut,(λ(t : T) . ¬whiteInside(t)))) ⟶ ¬(∀(r : T → Prop) . would(turn,r) ↔ (∀(t : T) . turn(t) ⟶ r(t))) ∧ ¬(∀(r : T → Prop) . would(cut,r) ↔ (∀(t : T) . cut(t) ⟶ r(t)))
 ~~~
 
-**范围**　假设结果可独立指定。代码取无限序列，排除了仅因记录太短才有差别的解释。
+**范围**　承认这两种操作可以实行，并在这一假设下排除相反预期。布兰顿借此指出现象主义的解释方案本身已经需要可理解的模态用法。
+
+## 接上伏欧表和看到表针偏转
+
+[第三章第 128–131 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=142>)
+
+> terminals of a volt-ohmeter
+
+梦中也可以仿佛在转苹果，实际动作却没有发生。布兰顿把检查前件的办法转用于工具主义。表针偏转可以看见。说明怎样才算把伏欧表接上导线，又会用到仪表的功能、铜和绝缘等概念。
 
 ### 3829
 
-反例　[`antecedentStillNeeded`](../../PhilosophyLean/Brandom.lean#L1264)
+例证　[`specifyingTheMeter`](../../PhilosophyLean/Brandom.lean#L1265)
 
-后来的记录足以表示结果，准备条件又保证该结果，仍可能无法只用先前记录选中所有准备充分的场合并保证结果。
+取一条说明伏欧表测试的条件句，后件只说表针偏转等观察结果。若凡能说明这种测试的句子都须在前件用到理论词，那么这句的理论词就留在前件里，另换一种说法也没法将前后件里的理论词一并消去。
 
 ~~~text
-∃(before, after : 𝔹 × 𝔹 → 𝔹) (ready, result : 𝔹 × 𝔹 → Prop) . (∃(q : 𝔹 → Prop) . ∀(w : 𝔹 × 𝔹) . result(w) ↔ q(after(w))) ∧ (∀(w : 𝔹 × 𝔹) . ready(w) ⟶ result(w)) ∧ ¬(∃(sel : 𝔹 → Prop) . (∀(w : 𝔹 × 𝔹) . ready(w) ⟶ sel(before(w))) ∧ (∀(w : 𝔹 × 𝔹) . sel(before(w)) ⟶ result(w)))
+∀(V, C : 𝒰) (theoretical : V → Prop) (usesBefore, usesAfter : C → V → Prop) (meterTest : C → Prop) . (∃(c : C) . meterTest(c) ∧ (∀(v : V) . usesAfter(c,v) ⟶ ¬theoretical(v))) ⟶ (∀(c : C) . meterTest(c) ⟶ (∃(v : V) . usesBefore(c,v) ∧ theoretical(v))) ⟶ (∃(c : C) . meterTest(c) ∧ (∀(v : V) . usesAfter(c,v) ⟶ ¬theoretical(v)) ∧ (∃(v : V) . usesBefore(c,v) ∧ theoretical(v))) ∧ ¬(∃(c : C) . meterTest(c) ∧ (∀(v : V) . usesBefore(c,v) ∨ usesAfter(c,v) ⟶ ¬theoretical(v)))
 ~~~
 
-**范围**　把前后记录分作两个映射，检验还原后件可否顺带还原前件。
+**范围**　第 130 页给出仪器构造和功能的理由。断定一切合用的前件都不能只用观察词，是需要这些理由支持的实质前提。
 
-## 明说纯铜必然导电
+## 「纯铜必然导电」所认可的推论
 
-[第三章第 134–140 页，参看第四章第 152–155 页、第五章第 186–190 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=148>)
+[第三章第 134–136、140–142 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=148>)
 
-> Pure copper
+> Pure copper necessarily conducts electricity
 
-断言纯铜必然导电，实际认可从纯铜到导电的推论。布兰顿以晴空句作嵌入检验，指出说话时表现出的承诺与句子本身在条件句中带来的后果各有用途。
+第 136 页提出两个困难。能作推论未必已经把它说成模态判断。说「纯铜必然导电」所认可的推论，也要同这句话说到的事分开。布兰顿据塞拉斯的晴空例解释语境所传达的东西。
 
 ### 3830
 
-反例　[`sharedAct`](../../PhilosophyLean/Brandom.lean#L1279)
+概念与条件　[`endorsingCopperInferences`](../../PhilosophyLean/Brandom.lean#L1282)
 
-描述和明说模态判断都要求认可推论，有时也确有明说，但仍可能有一次只作描述。
+断言「纯铜必然导电」便承担这项规律的承诺，依所给规则也就认可了从纯铜到导电的推论。反过来，设说话者在实践中已认可这种推论却还不会用相应的模态词，他就已受这条规律约束，却没有把它说出来。
 
 ~~~text
-∃(describe, modal, endorse : 𝔹 → Prop) . (∀(w : 𝔹) . describe(w) ⟶ endorse(w)) ∧ (∀(w : 𝔹) . modal(w) ⟶ endorse(w)) ∧ (∃(w : 𝔹) . modal(w)) ∧ (∃(w : 𝔹) . describe(w) ∧ ¬modal(w))
+∀(A, C : 𝒰) (practices : A → C → C → Prop) (committed, says, canFormulate : A → C → Prop) (pureCopper, conducts, law : C) . (∀(a : A) . practices(a,pureCopper,conducts) ↔ committed(a,law)) ⟶ (∀(a : A) (p : C) . says(a,p) ⟶ committed(a,p) ∧ canFormulate(a,p)) ⟶ (∃(a : A) . practices(a,pureCopper,conducts) ∧ ¬canFormulate(a,law)) ⟶ (∀(a : A) . says(a,law) ⟶ practices(a,pureCopper,conducts)) ∧ (∃(a : A) . practices(a,pureCopper,conducts) ∧ committed(a,law) ∧ ¬says(a,law))
 ~~~
 
-**范围**　模型让各处都认可该推论。共有一项要求不决定是否已经说出了模态句。
+**范围**　practices 记在反事实假设下也认可这项推论。第 136 页说还有别的认可方式，第 141 页把已承担的承诺同所能使用的字眼分开。
+
+## 天晴和相信天晴
+
+[第三章第 138–140 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=151>)
+
+> The sky is clear
+
+塞拉斯用天晴说明断言所传达的东西。布兰顿接着考察，哪些推论在把这句话移到条件句前件以后还站得住。天气照旧，原来有人作出断言这件事却没有跟进去。
 
 ### 3831
 
-例证　[`embedding`](../../PhilosophyLean/Brandom.lean#L1289)
+例证　[`clearSkyInAnAntecedent`](../../PhilosophyLean/Brandom.lean#L1296)
 
-可以使晴空排除下雨、诚实断言晴空者相信天晴。有一次确实天晴且说者这样断言，也确有下雨的时候，还可有一次天晴而说者并不相信天晴。
+在例中通常的天气情形下，由晴可推不下雨。由布兰顿诚实断言天晴可推他相信天晴。取天晴而他并不相信的场合，当时仍可判不下雨，却没有他的诚实断言。「若晴，布兰顿就相信晴」因此不能普遍成立。
 
 ~~~text
-∃(clear, raining, asserts, believes : 𝔹 × 𝔹 → Prop) . (∀(w : 𝔹 × 𝔹) . clear(w) ⟶ ¬raining(w)) ∧ (∀(w : 𝔹 × 𝔹) . asserts(w) ⟶ believes(w)) ∧ (∃(w : 𝔹 × 𝔹) . asserts(w) ∧ clear(w)) ∧ (∃(w : 𝔹 × 𝔹) . raining(w)) ∧ ¬(∀(w : 𝔹 × 𝔹) . clear(w) ⟶ believes(w))
+∀(W : 𝒰) (clear, raining, assertsClear, believesClear : W → Prop) . (∀(w : W) . clear(w) ⟶ ¬raining(w)) ⟶ (∀(w : W) . assertsClear(w) ⟶ believesClear(w)) ⟶ (∃(w : W) . clear(w) ∧ ¬believesClear(w)) ⟶ (∃(w : W) . clear(w) ∧ ¬raining(w) ∧ ¬assertsClear(w)) ∧ ¬(∀(w : W) . clear(w) ⟶ believesClear(w))
 ~~~
 
-**范围**　两个前件是天气状况与说话行为。此检验只取语境蕴涵的例子，没把模态句翻成对说话人的报告。
+**范围**　第 139 页先引塞拉斯谈断言时所传达的东西，再由布兰顿提出嵌入检验。把天气放在前件里，没有就此作出断言。
 
-## 母狮还会追逐羚羊的条件
+## 母狮追羚羊的推论在哪些附带条件下还成立
 
-[第三章第 141–144 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=154>)
+[第三章第 141–143 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=154>)
 
-> antelope
+> The hungry lioness
 
-改成星期二或远处甲虫多爬一点，不妨碍饥饿母狮追逐羚羊。心脏停跳就不同。布兰顿要求能作某些这类分辨，保留人会迟疑、会判错及究竟有哪些规律须经探究的余地。
+添上「今天星期二」或「远处树上的甲虫又往上爬了些」，饥饿的母狮仍会去追羚羊。若改成心跳停止，便推不下去。布兰顿由这些例子说明，作描述就已要会辨别某些影响推论的条件，尽管判断会出错，也常常不全。
 
 ### 3832
 
-例证　[`partialJudgment`](../../PhilosophyLean/Brandom.lean#L1307)
+例证　[`tuesdayAndTheDistantBeetle`](../../PhilosophyLean/Brandom.lean#L1307)
 
-三种变化分别获肯定、否定、暂未判断。只考第一和第三项并未通过，却没有一道明确判为否定。
+依第 142 页的判断，添上星期二或甲虫往上爬都不妨碍原推论，添上母狮心跳停止却会妨碍。因而原推论经得住某些添加，又经不住任意添加。
 
 ~~~text
-∃(j : Option(𝔹) → Option(𝔹)) . distinguishes(j) ∧ j(none) = none ∧ tested(λ(s : Option(𝔹)) (x, x′ : 𝟙) . j(s), some(true) ∷ none ∷ [], ⋆, ⋆) = false ∧ ¬(∃(s : Option(𝔹)) . s ∈ some(true) ∷ none ∷ [] ∧ j(s) = some(false))
+∀(C : 𝒰) (follows : (C → Prop) → C → Prop) (base : C → Prop) (chase, tuesday, beetleMoves, heartStops : C) . follows(base,chase) ⟶ follows((λ(p : C) . base(p) ∨ p = tuesday),chase) ⟶ follows((λ(p : C) . base(p) ∨ p = beetleMoves),chase) ⟶ ¬follows((λ(p : C) . base(p) ∨ p = heartStops),chase) ⟶ (∃(p : C) . follows((λ(q : C) . base(q) ∨ q = p),chase)) ∧ (∃(p : C) . ¬follows((λ(q : C) . base(q) ∨ q = p),chase)) ∧ ¬(∀(s, t : C → Prop) (q : C) . follows(s,q) ⟶ (∀(p : C) . s(p) ⟶ t(p)) ⟶ follows(t,q)) ∧ (∀(p : C) . p = tuesday ∨ p = beetleMoves ⟶ follows((λ(q : C) . base(q) ∨ q = p),chase))
 ~~~
 
-**范围**　检验要求全部肯定，故一次空白已足以使它失败。
+**范围**　base 收进母狮饥饿等原有前提。这里把两项无妨的增补逐项考察，依第 142 页分别判断，未把两项一起添入。
 
 ### 3833
 
-反例　[`someDiscrimination`](../../PhilosophyLean/Brandom.lean#L1355)
+推论　[`somePracticalAssessment`](../../PhilosophyLean/Brandom.lean#L1353)
 
-在对三项的回答中至少有一项肯定、一项否定，允许有空白。不存在一种读法，总能只凭指定的前两项回答判定第三项是否获肯定。
+若掌握描述概念就要认可某项用到它的推论，而认可推论本来就包括能就某些附加前提判断该保留还是撤回推论，那么连一次这种判断也不会作，就谈不上掌握这个概念。
 
 ~~~text
-¬(∃(read : List(Option(𝔹)) → Prop) . ∀(j : Option(𝔹) → Option(𝔹)) . distinguishes(j) ⟶ (read(map(j, some(true) ∷ some(false) ∷ [])) ↔ j(none) = some(true)))
+∀(A, C, I, H : 𝒰) (grasps : A → C → Prop) (uses : I → C → Prop) (takesAsGood : A → I → Prop) (retains, retracts : A → I → H → Prop) . (∀(a : A) (c : C) . grasps(a,c) ⟶ (∃(i : I) . uses(i,c) ∧ takesAsGood(a,i))) ⟶ (∀(a : A) (i : I) . takesAsGood(a,i) ⟶ (∃(h : H) . retains(a,i,h) ∨ retracts(a,i,h))) ⟶ (∀(a : A) (c : C) . (∀(i : I) (h : H) . uses(i,c) ⟶ ¬retains(a,i,h) ∧ ¬retracts(a,i,h)) ⟶ ¬grasps(a,c))
 ~~~
 
-**范围**　反例取两位判断者在头两项一同肯定第一项、否定第二项，在第三项分别认可与拒绝。条件本身允许第三项提供那一次肯定或否定。
+**范围**　retains、retracts 分别记运用者的判断。第 141 页容许判断不全或有误，第 142 页没有指定非得会判哪一项。
+
+## 规律陈述与实质推论的承诺和根据
+
+[第三章第 141–142 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=154>)
+
+> committed or entitled
+
+布兰顿按自己的读法复述塞拉斯。对一类能经得起反事实考察的推论有承诺或有根据，就相应地对规律陈述有承诺或有根据，反过来也一样。至于在什么条件下仍可以照推，还能回到同页的栗树例来说明。
 
 ### 3834
 
-推论　[`twoRegisters`](../../PhilosophyLean/Brandom.lean#L1323)
+推论　[`statusOfALawAndOfAnInference`](../../PhilosophyLean/Brandom.lean#L1327)
 
-若承诺和资格关系各可判定，分开列表就能在候选清单上各自还原这两种判断。
+若承担一项经得住反事实变化的推论，同承担明说它的规律陈述相应，对二者有无根据也分别相应，那么出现已承担却缺少根据的推论，恰与出现这种规律承诺相应。
 
 ~~~text
-∀(C : 𝒰) (promise, warrant : C → C → Prop) (inst : DecidableRel(promise)) (inst′ : DecidableRel(warrant)) (work : List(C × C)) (p, q : C) . ⟨p, q⟩ ∈ work ⟶ (⟨p, q⟩ ∈ recordScore(promise, work) ↔ promise(p, q)) ∧ (⟨p, q⟩ ∈ recordScore(warrant, work) ↔ warrant(p, q))
+∀(I, L : 𝒰) (law : I → L) (committed, entitled : I → Prop) (committedToLaw, entitledToLaw : L → Prop) . (∀(i : I) . committed(i) ↔ committedToLaw(law(i))) ⟶ (∀(i : I) . entitled(i) ↔ entitledToLaw(law(i))) ⟶ ((∃(i : I) . committed(i) ∧ ¬entitled(i)) ↔ (∃(i : I) . committedToLaw(law(i)) ∧ ¬entitledToLaw(law(i))))
 ~~~
 
-**范围**　用的是两个现成关系和第一章的记录程序。清单外的推论未作判断。
+**范围**　第 142 页分别说到承诺和资格的来回对应。结论保留这两种地位的差别，是否真有这种个案还须另查。
 
 ### 3836
 
-辅助引理　[`restrict_scope`](../../PhilosophyLean/Brandom.lean#L88)
+例证　[`chestnutsAndImmatureTrees`](../../PhilosophyLean/Brandom.lean#L91)
 
-假如在大范围每个前提成立处结论也成立，缩到其任一子范围仍然成立。
+原例把栗树还幼小和遭了病害都列为不能照常推断结栗子的情形。凡要把某些附带条件一并列为仍可照推的范围，就得把这两种妨碍都留在范围之外。
 
 ~~~text
-∀(W : 𝒰) (small, large, p, q : W → Prop) . (∀(w : W) . small(w) ⟶ large(w)) ⟶ stable(large, p, q) ⟶ stable(small, p, q)
+∀(H : 𝒰) (immature, blighted, bearsStillFollows : H → Prop) . (∀(h : H) . immature(h) ⟶ ¬bearsStillFollows(h)) ⟶ (∀(h : H) . blighted(h) ⟶ ¬bearsStillFollows(h)) ⟶ (∀(h : H) . bearsStillFollows(h) ⟶ ¬immature(h) ∧ ¬blighted(h)) ∧ (∀(keep : H → Prop) . (∀(h : H) . keep(h) ⟶ bearsStillFollows(h)) ⟶ ¬(∃(h : H) . keep(h) ∧ (immature(h) ∨ blighted(h))))
 ~~~
 
-**范围**　保持同一前后件，直接缩小检验范围。重新挑选最常规实例另有条件。
+**范围**　bearsStillFollows 说这一步推论仍成立。这两项是第 142 页列举的例外。其余一切条件是否都不妨碍这一步，还得另作考察。
+
+## 经验探究查明哪些规律，描述活动本身需要哪些联系
+
+[第三章第 133–136、141–144 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=155>)
+
+> framework of empirical description
+
+布兰顿把康德和塞拉斯的模态命题落在实践能力上。哪些规律真成立要靠经验，能够作经验描述本身已要求懂得某些支持反事实推论的联系。由此他回到休谟式的模态疑虑。
 
 ### 3835
 
-反例　[`noFixedLaw`](../../PhilosophyLean/Brandom.lean#L1332)
+推论　[`noDescriptionWithoutLawlikeInferences`](../../PhilosophyLean/Brandom.lean#L1341)
 
-每种实践都有一条候选规律处处成立，也有一条会失效，却没有同一条规律在所有实践都处处成立。
+若运用描述概念已会作某些规律性的推论，这些本领又正是用模态词明说相应联系所需的，那么不存在会作描述却全无这种实践根据的说话者。
 
 ~~~text
-∃(holds : 𝔹 → 𝔹 → 𝔹 → Prop) . (∀(practice : 𝔹) . ∃(law : 𝔹) . ∀(w : 𝔹) . holds(practice, law, w)) ∧ (∀(practice : 𝔹) . ∃(law, w : 𝔹) . ¬holds(practice, law, w)) ∧ ¬(∃(law : 𝔹) . ∀(practice, w : 𝔹) . holds(practice, law, w))
+∀(A, C, I : 𝒰) (describes : A → C → Prop) (usesLaw : A → C → I → Prop) (canExplicate : A → I → Prop) . (∀(a : A) (c : C) . describes(a,c) ⟶ (∃(i : I) . usesLaw(a,c,i))) ⟶ (∀(a : A) (c : C) (i : I) . usesLaw(a,c,i) ⟶ canExplicate(a,i)) ⟶ ¬(∃(a : A) . (∃(c : C) . describes(a,c)) ∧ (∀(i : I) . ¬canExplicate(a,i)))
 ~~~
 
-**范围**　区分框架中须有规律与具体是哪一条。布尔表只检验量词次序。
+**范围**　canExplicate 指已具备所需本领，尚可缺少相应的词。量词位置容许随描述活动取出不同的推论。
 
-## 可能世界的可及关系
+## 用外延的元语言说明模态词
 
 [第四章第 145–149 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=159>)
 
-> accessibility
+> accessibility relations
 
-可能世界语义学可把模态运算写成对世界的量化。布兰顿指出，答复休谟的疑虑还涉及这些可能情形及其可及关系从何而来。
+第 147 页承认克里普克的办法回答了有关逻辑表达力的疑虑。写出真值条件时仍得谈可能世界和可及关系。布兰顿认为，经验主义者关于我们怎样认识、怎样想到这些东西的疑虑还会留在这里。
 
 ### 3837
 
-例证　[`accessibilityMatters`](../../PhilosophyLean/Brandom.lean#L1376)
+概念与条件　[`necessityOverAccessibleWorlds`](../../PhilosophyLean/Brandom.lean#L1371)
 
-固定两处的事实。只可及自身时，从真前提到指定事实的推论在第一处稳定。两处互通时则不稳定。
+若必然性按在所有可及世界为真来读，而且世界的任一集合都可充当命题，那么从此处可及的世界恰好是满足此处全部必然命题的世界。
 
 ~~~text
-∃(base : 𝔹 → Prop) (r, s : 𝔹 → 𝔹 → Prop) . (∀(w : 𝔹) . r(w, w) ∧ s(w, w)) ∧ stable(r(true), λ(x : 𝔹) . ⊤, base) ∧ ¬stable(s(true), λ(x : 𝔹) . ⊤, base)
+∀(W : 𝒰) (accessible : W → W → Prop) (necessary : W → (W → Prop) → Prop) . (∀(u : W) (p : W → Prop) . necessary(u,p) ↔ (∀(v : W) . accessible(u,v) ⟶ p(v))) ⟶ (∀(u, v : W) . accessible(u,v) ↔ (∀(p : W → Prop) . necessary(u,p) ⟶ p(v)))
 ~~~
 
-**范围**　两种可及关系都自反，另一处恰有反例。运算开始前已须给出可及范围。
+**范围**　倒过来推要把「从此处可及」本身选作一个关于世界的谓词。第 147 至 148 页指出外延元语言的说明里仍用到了可及关系，并追问我们怎样认识、怎样说到它。
 
-## 概念的内容与经验判断中的使用
+## 概念的内容与它在经验判断中的运用
 
-[第四章第 150 页注 4 及第 150–153 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=162>)
+[第四章第 149–153 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=162>)
 
-> empirical judgments
+> implicit in their empirical use
 
-按布兰顿的读法，塞拉斯把决定相关反事实句真值的规律放在特定概念的内容里，康德则从在经验判断中使用概念会承担什么讲起。把前者读成概念独自确定每一项实际判断，条件就更强。
+第 150 页注 4 说明布兰顿为何把康德和塞拉斯的口号略作区别。按他的读法，塞拉斯把规律计入概念的内容，康德着眼于运用概念作经验判断时已经承担的联系。这一点可借「猫在垫上」见出。
 
 ### 3838
 
-概念与条件　[`contentCriterion`](../../PhilosophyLean/Brandom.lean#L1556)
+概念与条件　[`lawInContentAndInUse`](../../PhilosophyLean/Brandom.lean#L1604)
 
-所有判断模式能按概念和假设查出，当且仅当使用同一概念的任意两次在每个假设上判断一致。
+若用某概念作判断就承担参与规定该概念内容的联系，那么只要有规律参与规定这个概念，就能取出一条在有关判断中共同承担的规律。
 
 ~~~text
-∀(U, C, H : 𝒰) (term : U → C) (pattern : U → H → Prop) . (∃(law : C → H → Prop) . ∀(u : U) (h : H) . pattern(u, h) ↔ law(term(u), h)) ↔ (∀(u, v : U) . term(u) = term(v) ⟶ (∀(h : H) . pattern(u, h) ↔ pattern(v, h)))
+∀(C, L, J : 𝒰) (uses : J → C → Prop) (constitutive : C → L → Prop) (incurs : J → L → Prop) . (∀(j : J) (c : C) (l : L) . uses(j,c) ⟶ constitutive(c,l) ⟶ incurs(j,l)) ⟶ (∀(c : C) . (∃(l : L) . constitutive(c,l)) ⟶ (∃(l : L) . ∀(j : J) . uses(j,c) ⟶ incurs(j,l)))
 ~~~
 
-**范围**　可以把实际肯定过的概念与假设组合收成一张表。判断者误判或另用辅助前提都会影响这项加强条件。
+**范围**　把从内容到运用这一步写成前提。按第 150 页注 4，康德着眼于运用本身，未必接受塞拉斯把规律算进特定概念的内容中这一步。
 
 ### 3839
 
-反例　[`empiricalUse`](../../PhilosophyLean/Brandom.lean#L1568)
+例证　[`catOnTheMat`](../../PhilosophyLean/Brandom.lean#L1614)
 
-同一概念两次运用都保留一种变化，排除另一种，仍能在第三种上分歧，使概念本身无法确定全表。
+若照明略有变化，猫仍可能在垫上。这样的情形还有生命。若小行星撞击已使地球上所有生命灭绝，那里便不可能仍有活猫在垫上。
 
 ~~~text
-∃(term : 𝔹 → 𝟙) (pat : 𝔹 → Option(𝔹) → Prop) . (∀(u : 𝔹) . pat(u, some(true)) ∧ ¬pat(u, some(false))) ∧ ¬(∃(law : 𝟙 → Option(𝔹) → Prop) . ∀(u : 𝔹) (a : Option(𝔹)) . pat(u, a) ↔ law(term(u), a))
+∀(W : 𝒰) (lightChange, lifeExtinct, livingCatOnMat, lifePresent : W → Prop) . (∃(w : W) . lightChange(w) ∧ livingCatOnMat(w)) ⟶ (∀(w : W) . livingCatOnMat(w) ⟶ lifePresent(w)) ⟶ (∀(w : W) . lifeExtinct(w) ⟶ ¬lifePresent(w)) ⟶ (∃(w : W) . lightChange(w) ∧ lifePresent(w)) ∧ ¬(∃(w : W) . lifeExtinct(w) ∧ livingCatOnMat(w))
 ~~~
 
-**范围**　分歧只用一个附加位置，前两处的共同规则保持不变。
+**范围**　「猫在垫上」按地球上有只活猫来读。例子说的是在某项假设下是否还可能，并未要求每次改变照明都不惊动猫。
 
-## 从实践依赖到词汇预设
+## 从暂不认可到能作判断，从观察报告到能推论
 
-[第四章第 156–158 页，图 4.2–3](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=169>)
+[第二章第 104 页，参看第四章第 155–158 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=168>)
 
-> Figure 4.2
+> PP-necessary for the practices
 
-图 4.2 从说看起来怎样的实践追到说事物怎样的能力。图 4.3 换用观察与推论。沿图推到词汇间的必要关系时，要留意箭头说的是足以使用还是缺之不可。
+图 4.2、4.3 的实线标明实践之间的需要和实践足以支持的用法。第 156 页先说明，为何能暂不认可就须能承担相应判断。另一图调用的是报告内容已经参与推论的论证。两图都从所需的实践指向依赖它的实践。
 
 ### 3840
 
-反例　[`sufficientRoute`](../../PhilosophyLean/Brandom.lean#L1386)
+推论　[`presuppositionOfLooksTalk`](../../PhilosophyLean/Brandom.lean#L1385)
 
-一种训练路径足以教会说「看起来」，又要求足以说「是」的承担能力。即便确有受训者，还可给出会用前者却不用后者的配置。
+按图 4.2 和前页的说明，掌握「看起来」要能暂不承担原判断，能这样保留又要能承担原判断。若后一能力足以用「是」，便没有会前一用法却不会后一用法的个案。
 
 ~~~text
-∃(looks, isClaim, trained, canCommit : 𝔹 → Prop) . (∀(x : 𝔹) . trained(x) ⟶ looks(x)) ∧ (∀(x : 𝔹) . trained(x) ⟶ canCommit(x)) ∧ (∀(x : 𝔹) . canCommit(x) ⟶ isClaim(x)) ∧ (∃(x : 𝔹) . trained(x)) ∧ ¬(∀(x : 𝔹) . looks(x) ⟶ isClaim(x))
+∀(A, C : 𝒰) (usesLooks, usesIs, withholds, undertakes : A → C → Prop) . (∀(a : A) (p : C) . usesLooks(a,p) ⟶ withholds(a,p)) ⟶ (∀(a : A) (p : C) . withholds(a,p) ⟶ undertakes(a,p)) ⟶ (∀(a : A) (p : C) . undertakes(a,p) ⟶ usesIs(a,p)) ⟶ (∀(a : A) (p : C) . usesLooks(a,p) ⟶ usesIs(a,p)) ∧ ¬(∃(a : A) (p : C) . usesLooks(a,p) ∧ ¬usesIs(a,p))
 ~~~
 
-**范围**　多出的一点未参加这套训练，只检验给定充分条件的推力，没有展示另一种可行教学法。
+**范围**　诸谓词都说会做什么。第一步来自对「看起来」用法的分析，单靠某套实践足以教会这种说法的箭头，推不出每个使用者都具有这项本领。
 
 ### 3841
 
-推论　[`allRoutes`](../../PhilosophyLean/Brandom.lean#L1397)
+推论　[`presuppositionOfReportTalk`](../../PhilosophyLean/Brandom.lean#L1397)
 
-若每个使用甲词汇者都经某条路径，每条路径又都需要足以使用乙的能力，则使用甲须能用乙。
+若能报告某事就能把它作为推出另一判断的理由，而会走这一步就会在推论中使用两项内容，那么凡能报告的内容都可用于推论，还可指出一项能由它支持的判断。
 
 ~~~text
-∀(W, P : 𝒰) (useA, useB : W → Prop) (route : P → W → Prop) (required : W → Prop) . (∀(w : W) . useA(w) ⟶ (∃(p : P) . route(p, w))) ⟶ (∀(p : P) (w : W) . route(p, w) ⟶ required(w)) ⟶ (∀(w : W) . required(w) ⟶ useB(w)) ⟶ (∀(w : W) . useA(w) ⟶ useB(w))
+∀(A, C : 𝒰) (observes, canReasonWith : A → C → Prop) (usesAsReason : A → C → C → Prop) . (∀(a : A) (p : C) . observes(a,p) ⟶ (∃(q : C) . usesAsReason(a,p,q))) ⟶ (∀(a : A) (p, q : C) . usesAsReason(a,p,q) ⟶ canReasonWith(a,p) ∧ canReasonWith(a,q)) ⟶ (∀(a : A) (p : C) . observes(a,p) ⟶ canReasonWith(a,p) ∧ (∃(q : C) . usesAsReason(a,p,q) ∧ canReasonWith(a,q)))
 ~~~
 
-**范围**　从使用者找到一条路径需要覆盖条件。图上的必要性箭头从所需能力指向依赖它的实践。
+**范围**　图 4.3 所需的理由在第 104 页已经说明。观察所得的判断即使没从别的判断推来，也能往下推。
 
-## 口袋里的铜币
+## 从莱尔的条件句到口袋里的铜币
 
-[第四章第 161–163 页，参看第 166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=174>)
+[第四章第 161–163、166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=173>)
 
-> pocket
+> inference tickets or licenses
 
-口袋中硬币恰好都是铜的，随手从中取一枚也会是铜的。把一枚银币先放进去再问就变了。即使偶然概括，也要看它支持的假设变化到哪里为止。
+第 161 页引莱尔说，从梯下走过未必倒霉，便是反驳那条迷信的办法。布兰顿把条件句同排除可能反例相联，再用口袋里的硬币说明，偶然概括也能支持有一定范围的反事实推论。
 
 ### 3842
 
-推论　[`conditionalRange`](../../PhilosophyLean/Brandom.lean#L1407)
+例证　[`underALadder`](../../PhilosophyLean/Brandom.lean#L1409)
 
-固定容许范围，前提为真处后件总真，当且仅当没有前真后假的容许情形。
+在同一批可能情形中，「从梯下走过就会倒霉」等于「不可能从梯下走过而当天没有倒霉」。莱尔反驳这句迷信，只须承认可能从梯下走过而当天无事。
 
 ~~~text
-∀(W : 𝒰) (scope, p, q : W → Prop) (inst : DecidablePred(q)) . stable(scope, p, q) ↔ ¬(∃(w : W) . scope(w) ∧ p(w) ∧ ¬q(w))
+∀(W : 𝒰) (possible, underLadder, grief : W → Prop) . (∀(w : W) . grief(w) ∨ ¬grief(w)) ⟶ ((∀(w : W) . possible(w) ⟶ underLadder(w) ⟶ grief(w)) ↔ ¬(∃(w : W) . possible(w) ∧ underLadder(w) ∧ ¬grief(w))) ∧ ((∃(w : W) . possible(w) ∧ underLadder(w) ∧ ¬grief(w)) ⟶ ¬(∀(w : W) . possible(w) ⟶ underLadder(w) ⟶ grief(w)))
 ~~~
 
-**范围**　逆向从不可能有反例回到后件成立，使用后件可判定的条件。
+**范围**　取莱尔说的当日为限，逐个情形承认倒霉与否有定。这里把第 161 页的例子接到第 166 页对虚拟条件句的建议读法上。
 
 ### 3843
 
-例证　[`coinRange`](../../PhilosophyLean/Brandom.lean#L1418)
+例证　[`drawingFromThePocket`](../../PhilosophyLean/Brandom.lean#L1425)
 
-口袋中两项都属铜，第三项不在袋中。限于袋内取样总得铜，扩大到全域就失败。
+口袋里现有的硬币全是铜的。若所考虑的每次抽取都从这些硬币中取，随手取到哪枚都会是铜币。若确可抽取，还能取出一枚袋里的铜币作证。
 
 ~~~text
-∃(pocket, copper : Option(𝔹) → Prop) . pocket(some(true)) ∧ pocket(some(false)) ∧ ¬pocket(none) ∧ stable(pocket, λ(x : Option(𝔹)) . ⊤, copper) ∧ ¬stable(λ(x : Option(𝔹)) . ⊤, λ(x : Option(𝔹)) . ⊤, copper)
+∀(C, D : 𝒰) (inPocket, copper : C → Prop) (allowed : D → Prop) (picked : D → C) . (∀(c : C) . inPocket(c) ⟶ copper(c)) ⟶ (∀(d : D) . allowed(d) ⟶ inPocket(picked(d))) ⟶ ((∃(d : D) . allowed(d)) ⟶ (∃(c : C) . inPocket(c) ∧ copper(c))) ∧ (∀(d : D) . allowed(d) ⟶ copper(picked(d)))
 ~~~
 
-**范围**　给第三项指定非铜即可，没规定必须用银。
+**范围**　抽取的范围是原先的口袋。布兰顿借此展示偶然概括也支持某些虚拟条件句。
 
 ### 3844
 
-例证　[`scope_matters`](../../PhilosophyLean/Brandom.lean#L92)
+例证　[`addingTheSilverCoin`](../../PhilosophyLean/Brandom.lean#L106)
 
-小范围内前提确有实例且稳定地带来后件，大范围含小范围却失去稳定性。
+原袋中全是铜币。这枚银币若放进去，仍是银币，依例中两种材质的排斥就仍非铜币。它原先不在袋内，放进去后却成了「袋内全是铜币」的反例。
 
 ~~~text
-∃(small, large, p, q : 𝔹 → Prop) . (∀(w : 𝔹) . small(w) ⟶ large(w)) ∧ (∃(w : 𝔹) . small(w) ∧ p(w)) ∧ stable(small, p, q) ∧ ¬stable(large, p, q)
+∀(C : 𝒰) (before, after, copper, silver : C → Prop) (coin : C) . (∀(c : C) . before(c) ⟶ copper(c)) ⟶ (∀(c : C) . after(c) ↔ before(c) ∨ c = coin) ⟶ silver(coin) ⟶ (∀(c : C) . silver(c) ⟶ ¬copper(c)) ⟶ ¬before(coin) ∧ (∃(c : C) . after(c) ∧ ¬copper(c)) ∧ ¬(∀(c : C) . after(c) ⟶ copper(c))
 ~~~
 
-**范围**　大小范围共用同一前提、后件。小范围中的成立有实例支撑。
+**范围**　前后两批硬币只相差放进去的那一枚。布兰顿让放进袋里的动作保留材质。
 
-## 火柴划着时的附带条件
+## 划火柴时的强磁场、法拉第笼与氧气
 
 [第四章第 163–165 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=176>)
 
-> well-made match
+> inside a Faraday cage
 
-划一根干燥完好的火柴，通常就会点燃。把「其他条件相同」补在话里，提醒还有使推论落空的干预。要拿这句话作检验，还得能独立辨认哪些变化要紧。
+第 164 页把三个附带条件接在「划这根干燥、制作良好的火柴会点着」后面。第 165 页说，放弃有关法拉第笼的信念，就可能丢掉原来足以让磁场不再妨碍推论的理由。
 
 ### 3845
 
-反例　[`circularProviso`](../../PhilosophyLean/Brandom.lean#L1578)
+反例　[`unlessItDoesNotLight`](../../PhilosophyLean/Brandom.lean#L1625)
 
-把所有前真后假处排除在范围之外，任何推论都能通过。若确有反例，撤掉该限制便失败。
+若在「一划就着」后面加一条保留，笼统排除划了却没点着的全部情形，那么在已经划了的场合，满足这条保留条件就等于点着了。合上这条保留再推出点着，便成了第 164 页说的平凡推论。
 
 ~~~text
-∀(U : 𝒰) (a, b : U → Prop) (inst : DecidablePred(b)) . stable(λ(u : U) . ¬(a(u) ∧ ¬b(u)), a, b) ∧ ((∃(u : U) . a(u) ∧ ¬b(u)) ⟶ ¬stable(λ(x : U) . ⊤, a, b))
+∀(C : 𝒰) (strike, lights, proviso : C → Prop) . (∀(c : C) . lights(c) ∨ ¬lights(c)) ⟶ (∀(c : C) . proviso(c) ↔ ¬(strike(c) ∧ ¬lights(c))) ⟶ (∀(c : C) . strike(c) ⟶ (proviso(c) ↔ lights(c))) ∧ (∀(c : C) . proviso(c) ∧ strike(c) ⟶ lights(c))
 ~~~
 
-**范围**　按待检结论筛选场合，就失去了判别力。逆推后件用到可判定性。
+**范围**　火柴是否点着依例有定。这里只考察布兰顿批评的那种总括读法。他主张通常所说的「其他条件相同」是在承认还会有未指明的妨碍。
 
 ### 3846
 
-例证　[`localDefeat`](../../PhilosophyLean/Brandom.lean#L1471)
+例证　[`matchInMagneticField`](../../PhilosophyLean/Brandom.lean#L1536)
 
-一条推论初始可用，添一项便失效，再添一项又恢复。另一条在任意增补清单下都保持。
+原可从划推到点燃，添强磁场便不可，添笼子又可以，再添缺氧又不可。由此既能指出推论失效的一步，也能指出它恢复的一步，最后还能指出笼子并未抵消缺氧。
 
 ~~~text
-∃(good : 𝔹 → List(𝔹) → Prop) . good(true, []) ∧ ¬good(true, true ∷ []) ∧ good(true, false ∷ true ∷ []) ∧ (∀(changes : List(𝔹)) . good(false, changes))
+∀(H : 𝒰) (licensed : List(H) → Prop) (field, cage, lowOxygen : H) . licensed([]) ⟶ ¬licensed([field]) ⟶ licensed([field,cage]) ⟶ ¬licensed([field,cage,lowOxygen]) ⟶ ¬(∀(hs : List(H)) (h : H) . licensed(hs) ⟶ licensed(hs ++ [h])) ∧ ¬(∀(hs : List(H)) (h : H) . ¬licensed(hs) ⟶ ¬licensed(hs ++ [h])) ∧ (∃(hs : List(H)) . licensed(hs) ∧ ¬licensed(hs ++ [lowOxygen]))
 ~~~
 
-**范围**　回到只有第一项的清单就再次失效。例子把改动列成清单，没有另设动态修订规则。
+**范围**　序列记录背景信念依次增加。沿用第 164 页的假定来检查推论根据，不据此判断实际屏蔽磁场的物理效果。
 
-## 信念修订与推论的重查
+## 从新信念查推论，再从推论查会妨碍它的新信念
 
-[第四章第 165–166 页及第 166 页注 18，参看第五章第 191–193 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=178>)
+[第四章第 165–166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=178>)
 
-> complementation
+> a potential defeasor
 
-按每条新信念列出可能受损的推论，倒过来查每条推论有哪些可能使它失效的增补，再取补集，就得到实践中承认的稳定范围。注 18 用句长限制保证有限。以下直接给两份有限清单。
+第 165 页把信念变化同举证责任联系起来。添一条信念可能削弱已有理由，撤掉一条信念也可能让原已挡住的妨碍再起作用。第 166 页注 18 限制句长以保证非复合句的范围有限，在这个范围内可以倒过来查，再取补集。
 
 ### 3847
 
-概念与条件　[`reviewCorrect`](../../PhilosophyLean/Brandom.lean#L1434)
+概念与条件　[`changesByInference`](../../PhilosophyLean/Brandom.lean#L1456)
 
-给定推论，待查表恰收录列出的、把它列作待查项的变化。保留表收录其余已列变化。
+给每种变化列出可能受影响的推论，逐条推论倒查，收进列它为待查项的那些变化。其余已列变化归入保留表。两表互不重叠，合起来恰好收全所列变化。
 
 ~~~text
-∀(I, B : 𝒰) (inst : DecidableEq(I)) (candidates : B → List(I)) (changes : List(B)) (i : I) (b : B) . (b ∈ review(candidates, changes, i) ↔ b ∈ changes ∧ i ∈ candidates(b)) ∧ (b ∈ retain(candidates, changes, i) ↔ b ∈ changes ∧ ¬(i ∈ candidates(b)))
+∀(I, B : 𝒰) (eqI : DecidableEq(I)) (candidates : B → List(I)) (changes : List(B)) (i : I) (b : B) . (b ∈ review(candidates,changes,i) ↔ b ∈ changes ∧ i ∈ candidates(b)) ∧ (b ∈ retain(candidates,changes,i) ↔ b ∈ changes ∧ ¬(i ∈ candidates(b))) ∧ (b ∈ changes ↔ b ∈ review(candidates,changes,i) ∨ b ∈ retain(candidates,changes,i)) ∧ ¬(b ∈ review(candidates,changes,i) ∧ b ∈ retain(candidates,changes,i))
 ~~~
 
-**范围**　检验的是成员资格，变化漏列时两表都不会出现。
+**范围**　凡未列出的变化，两表都没有。这里得到实践者据以复查的范围，是否真的受影响还要另查。
 
 ### 3848
 
-推论　[`transposeTwice`](../../PhilosophyLean/Brandom.lean#L1585)
+辅助引理　[`recoveringTheReviewLists`](../../PhilosophyLean/Brandom.lean#L1640)
 
-在两份清单之间两次倒查取补，在每个列出的行上恢复原成员与给定列集的交集。
+先按推论倒查、取补，得到保留表。对它再按变化倒查，找到的就是原来不用重查的项。再取一次补，原来须重查的项就逐一还原了。
 
 ~~~text
-∀(U, H : 𝒰) (inst : DecidableEq(U)) (inst′ : DecidableEq(H)) (t : U → List(H)) (us : List(U)) (hs : List(H)) (u : U) (h : H) . u ∈ us ⟶ (h ∈ retain(retain(t, us), hs, u) ↔ h ∈ hs ∧ h ∈ t(u))
+∀(I, B : 𝒰) (eqI : DecidableEq(I)) (eqB : DecidableEq(B)) (candidates : B → List(I)) (changes : List(B)) (inferences : List(I)) (b : B) (i : I) . b ∈ changes ⟶ i ∈ inferences ⟶ ((i ∈ retain(retain(candidates,changes),inferences,b) ↔ i ∈ candidates(b)) ∧ (i ∈ review(retain(candidates,changes),inferences,b) ↔ ¬(i ∈ candidates(b))))
 ~~~
 
-**范围**　要求能判等。恢复的是限定范围内的成员，重复次数及顺序未在结论中。
+**范围**　注 18 提出第一次倒查取补。这里用第二次倒查来核对，只对列出的变化和推论说成员资格，原先列了几次以及所列顺序不在内。
 
 ### 3849
 
-推论　[`safeRetention`](../../PhilosophyLean/Brandom.lean#L1442)
+推论　[`retentionAlongJustifiedInferences`](../../PhilosophyLean/Brandom.lean#L1501)
 
-列出的变化中，所有实际失效都触发重查，当且仅当留在保留表内的组合无一失效。
+只看正在拿来作根据的推论和已列变化。若真正失效的推论一概会被列为待查，则保留表中每项都不使相应推论失效。反过来，若表中项项安全，便没有真正失效的推论被漏查。
 
 ~~~text
-∀(I, B : 𝒰) (inst : DecidableEq(I)) (candidates : B → List(I)) (changes : List(B)) (fails : B → I → Prop) . (∀(b : B) . b ∈ changes ⟶ (∀(i : I) . fails(b, i) ⟶ i ∈ candidates(b))) ↔ (∀(i : I) (b : B) . b ∈ retain(candidates, changes, i) ⟶ ¬fails(b, i))
+∀(I, B : 𝒰) (eqI : DecidableEq(I)) (candidates : B → List(I)) (changes : List(B)) (reliedOn : I → Prop) (defeats : B → I → Prop) . (∀(b : B) (i : I) . b ∈ changes ⟶ reliedOn(i) ⟶ defeats(b,i) ⟶ i ∈ candidates(b)) ↔ (∀(i : I) (b : B) . reliedOn(i) ⟶ b ∈ retain(candidates,changes,i) ⟶ ¬defeats(b,i))
 ~~~
 
-**范围**　实际失效由独立关系给出。表格换向本身不保证安全。
+**范围**　defeats 另记推论的确失效。第 166 页的倒查给的是实践中承认的范围，这个条件说明它何时可放心沿用。
 
 ### 3850
 
-例证　[`overcautious`](../../PhilosophyLean/Brandom.lean#L1455)
+辅助引理　[`smallerRangeWithMoreReviews`](../../PhilosophyLean/Brandom.lean#L1521)
 
-有真正失效的组合和获保留的组合，保留全都安全，仍有一项原可保持的组合被列入重查。
+对这条推论，若需重查的变化一个不减又添了一项，则后来能照旧沿用的范围完全包含在原范围中，而且有原可沿用、后来要查的变化。
 
 ~~~text
-∃(candidates : 𝔹 → List(𝔹)) (fails : 𝔹 → 𝔹 → Prop) . (∀(i, b : 𝔹) . b ∈ retain(candidates, true ∷ false ∷ [], i) ⟶ ¬fails(b, i)) ∧ (∃(b, i : 𝔹) . fails(b, i)) ∧ (∃(b, i : 𝔹) . b ∈ retain(candidates, true ∷ false ∷ [], i)) ∧ (∃(b, i : 𝔹) . b ∈ review(candidates, true ∷ false ∷ [], i) ∧ ¬fails(b, i))
+∀(I, B : 𝒰) (eqI : DecidableEq(I)) (first, more : B → List(I)) (changes : List(B)) (i : I) . (∀(b : B) . b ∈ changes ⟶ i ∈ first(b) ⟶ i ∈ more(b)) ⟶ (∃(b : B) . b ∈ changes ∧ i ∈ more(b) ∧ ¬(i ∈ first(b))) ⟶ (∀(b : B) . b ∈ retain(more,changes,i) ⟶ b ∈ retain(first,changes,i)) ∧ (∃(b : B) . b ∈ retain(first,changes,i) ∧ ¬(b ∈ retain(more,changes,i)))
 ~~~
 
-**范围**　例中只有两条推论，两次变化。待查多于真正失效的是推论与变化组成的配对。
+**范围**　从注 18 的取补方法推出这一结果，比较的是两次复查安排。列为待查并没有断言推论已经错了。
+
+## 撤掉原先足以抵御干扰的一项信念
+
+[第四章第 160–166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=177>)
+
+> a Faraday cage inside the field
+
+第 165 页说，收回一项信念可能连带失去一项用来挡住干扰的理由。例如不再相信火柴在法拉第笼内，就得重看强磁场会不会使原推论失效。第 166 页再把应当复查的范围同可以保留的范围联系起来。
 
 ### 3851
 
-反例　[`jointUpdate`](../../PhilosophyLean/Brandom.lean#L1593)
+例证　[`droppingTheCagePremise`](../../PhilosophyLean/Brandom.lean#L1660)
 
-可以有两种判断，空背景下都成立，单独加入任一项也都成立，依次列入 true、false 两项后，第一种仍成立，第二种不成立。
+同时相信有磁场和笼子时，依原例仍能从划火柴推到点燃。只相信有磁场时不能如此推。于是能指出只撤掉笼子这一项、仍保有磁场这一项，却使推论失去原有根据的变动。
 
 ~~~text
-∃(a, b : List(𝔹) → Prop) . a([]) ∧ b([]) ∧ (∀(x : 𝔹) . a(x ∷ []) ∧ b(x ∷ [])) ∧ a(true ∷ false ∷ []) ∧ ¬b(true ∷ false ∷ [])
+∀(H : 𝒰) (canRely : (H → Prop) → Prop) (field, cage : H) . field ≠ cage ⟶ canRely((λ(h : H) . h = field ∨ h = cage)) ⟶ ¬canRely((λ(h : H) . h = field)) ⟶ (∃(s, t : H → Prop) . canRely(s) ∧ ¬canRely(t) ∧ (∀(h : H) . t(h) ↔ s(h) ∧ h ≠ cage) ∧ t(field))
 ~~~
 
-**范围**　要反映联合作用，可把组合另列或在已改变的背景下重查。
+**范围**　撤掉的是抵御妨碍的前提。停止凭这一理由下判断，还没有断定火柴一定没点着。
 
 ### 3852
 
-推论　[`writeRetention`](../../PhilosophyLean/Brandom.lean#L1481)
+推论　[`expressingTheRetainedRange`](../../PhilosophyLean/Brandom.lean#L1548)
 
-将保留表接到条件句写入程序，一对前后项获写入当且仅当它和给定变化均已列出，且该变化没把这对列入待查。
+指定一批列过的假设。把这条推论看成经得住其中每一项，按表来说，恰好就是这批假设里没有一项是要为它复查的。
 
 ~~~text
-∀(B, C : 𝒰) (inst : DecidableEq(C)) (inst′ : DecidableEq(B)) (candidates : B → List(C × C)) (changes : List(B)) (work : List(C × C)) (b : B) (p, q : C) . ⟨p, q⟩ ∈ writeConditionals(λ(x, y : C) . some(decide(b ∈ retain(candidates, changes, ⟨x, y⟩))), work) ↔ ⟨p, q⟩ ∈ work ∧ b ∈ changes ∧ ¬(⟨p, q⟩ ∈ candidates(b))
+∀(I, B : 𝒰) (eqI : DecidableEq(I)) (candidates : B → List(I)) (changes : List(B)) (i : I) (scope : B → Prop) . (∀(b : B) . scope(b) ⟶ b ∈ changes) ⟶ ((∀(b : B) . scope(b) ⟶ b ∈ retain(candidates,changes,i)) ↔ ¬(∃(b : B) . scope(b) ∧ b ∈ review(candidates,changes,i)))
 ~~~
 
-**范围**　写出的是实践者所作区分。没列作潜在反例不保证客观上无反例。
+**范围**　这里仿第 166 页从反面表述范围，只把原有实践区分明说出来。用它作客观的模态判断，还须说明这些区分为何正确。
 
-## 从科达是狗推出科达是哺乳动物
+## 科达是狗所排除的情形
 
 [第四章第 166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=178>)
 
-> Coda
+> Coda is a mammal
 
-从科达是狗推出它是哺乳动物，可用排斥关系来讲。凡与它是哺乳动物相冲突的，也与它是狗相冲突。检验能否从排斥反推后承，取决于拿哪些内容来试。
+第 166 页从不相容关系说后承。凡与科达是哺乳动物不相容的，也与科达是狗不相容。所以即使只从后件说起，也学到了一项有关前件的事。
 
 ### 3853
 
-推论　[`incompatibilityInclusion`](../../PhilosophyLean/Brandom.lean#L1495)
+推论　[`codaIsADog`](../../PhilosophyLean/Brandom.lean#L1562)
 
-把不相容读成无共同实例，p 的实例全属 q，当且仅当与 q 不相容的每项也都与 p 不相容。
+若同科达是哺乳动物不相容的都同它是狗不相容，那么凡能同它是狗相容的，也同它是哺乳动物相容。按同一办法从哺乳动物再推出别的判断，这个判断也从是狗推出。
 
 ~~~text
-∀(W : 𝒰) (p, q : W → Prop) (inst : DecidablePred(q)) . (∀(w : W) . p(w) ⟶ q(w)) ↔ (∀(t : W → Prop) . incompatible(q, t) ⟶ incompatible(p, t))
+∀(C : 𝒰) (excludes : C → C → Prop) (dog, mammal : C) . (∀(q : C) . excludes(mammal,q) ⟶ excludes(dog,q)) ⟶ (∀(q : C) . ¬excludes(dog,q) ⟶ ¬excludes(mammal,q)) ∧ (∀(r : C) . (∀(q : C) . excludes(r,q) ⟶ excludes(mammal,q)) ⟶ (∀(q : C) . excludes(r,q) ⟶ excludes(dog,q)))
 ~~~
 
-**范围**　逆向能专取有 p 无 q 作为测试项，且 q 可判定。
+**范围**　把实质不相容直接当作关系来用。后承中的排斥从后件传回前件。
+
+## 用不相容关系再看口袋里的硬币
+
+[第四章第 162、166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=174>)
+
+> which in fact is silver
+
+第 162 页设想把手里一枚银币放进口袋。银币与铜币相斥，银币却可以在袋中。把这个例子用到第 166 页的不相容关系上，就能看出为什么「在袋中」推不出「是铜币」。在《在说与做之间》第五讲第 125 页，布兰顿明说了这层关系。
 
 ### 3854
 
-反例　[`restrictedTests`](../../PhilosophyLean/Brandom.lean#L1603)
+例证　[`silverCompatibleWithPocket`](../../PhilosophyLean/Brandom.lean#L1674)
 
-可只取一个本身有实例的测试项，q 同它相斥，且只要 q 同它相斥，p 也同它相斥。与此同时，p 和 q 有共同实例，却并非每个 p 的实例都是 q 的实例。
+就实际情形说，这枚钱若在袋中就是铜的。银和铜不相容，银同在袋中却相容。因此实际的条件句可以成立，按不相容关系给出的后承却不成立。
 
 ~~~text
-∃(p, q, test : Option(𝔹) → Prop) . (∃(w : Option(𝔹)) . p(w) ∧ q(w)) ∧ (∃(w : Option(𝔹)) . test(w)) ∧ incompatible(q, test) ∧ (incompatible(q, test) ⟶ incompatible(p, test)) ∧ ¬(∀(w : Option(𝔹)) . p(w) ⟶ q(w))
+∀(C : 𝒰) (excludes : C → C → Prop) (actual : C → Prop) (inPocket, copper, silver : C) . (actual(inPocket) ⟶ actual(copper)) ⟶ excludes(copper,silver) ⟶ ¬excludes(inPocket,silver) ⟶ (actual(inPocket) ⟶ actual(copper)) ∧ ¬(∀(q : C) . excludes(copper,q) ⟶ excludes(inPocket,q))
 ~~~
 
-**范围**　那项测试本身有实例，问题在于它没有检出多出的这一处。
+**范围**　把第 162 页的银币放进第 166 页的判准里。《在说与做之间》第五讲第 125 页说明，检验排斥所用的判断不必本身在眼下为真。
 
-## 断言色样为红后承担的内容
+## 从断言色样红到承担它有颜色、不绿
 
 [第四章第 169–172 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=181>)
 
-> swatch
+> The swatch is red
 
-说色样是红的，就也该把有色记在承诺一边，即使说话者还没准备好这样答。追问凭什么这样说时，又要记他对哪项有资格。下面分别检验两种地位沿推论保留的条件。
+布兰顿从玩记分游戏的例子谈断言。说了色样红，按规则还应准备说它有颜色，也要承担它不绿。说话人未必总按应有的方式行动。第 171 页进而考察被要求为原判断给出理由时所要表明的根据。
 
 ### 3855
 
-例证　[`scoreAndConduct`](../../PhilosophyLean/Brandom.lean#L1506)
+例证　[`redSwatchAndColoredSwatch`](../../PhilosophyLean/Brandom.lean#L1571)
 
-只准备说前项，两项却都已承担。让前项有资格、后项没有，承诺虽传递，同时传递两项地位的条件就失败。
+断言色样红就承担了这个判断，依其推论后果还承担色样有颜色和不绿。若没有准备好说它有颜色，就能指出一项已承担却还没准备说出的内容。
 
 ~~~text
-∃(s : Score(𝔹)) (prepared : 𝔹 → Prop) . prepared(true) ∧ ¬prepared(false) ∧ committed(s, true) ∧ (committed(s, true) ⟶ committed(s, false)) ∧ ¬entitled(s, false) ∧ entitled(s, true) ∧ ¬licenses(s, true, false)
+∀(C : 𝒰) (asserts, committed, prepared : C → Prop) (red, colored, notGreen : C) . (∀(p : C) . asserts(p) ⟶ committed(p)) ⟶ (committed(red) ⟶ committed(colored) ∧ committed(notGreen)) ⟶ asserts(red) ⟶ committed(colored) ∧ committed(notGreen) ∧ (¬prepared(colored) ⟶ (∃(p : C) . committed(p) ∧ ¬prepared(p)))
 ~~~
 
-**范围**　未准备说有色取自原例，资格中断是另设的测试。
+**范围**　第 169 页说明说话者可能没有相应的反应倾向。第 170 页补出同绿色相斥这一后果。
 
 ### 3946
 
-辅助引理　[`successive_licenses`](../../PhilosophyLean/Brandom.lean#L109)
+推论　[`consequencesOfAnAssertion`](../../PhilosophyLean/Brandom.lean#L118)
 
-同一次记分中，甲至乙和乙至丙各自保留承诺与资格，甲至丙也各自保留。
+若断言使说话者承担原判断，每一步有关的后承又把承诺传到下一项，那么直接后果以及从它再得的后果也都已承担。
 
 ~~~text
-∀(P : 𝒰) (s : Score(P)) (p, q, r : P) . licenses(s, p, q) ⟶ licenses(s, q, r) ⟶ licenses(s, p, r)
+∀(C : 𝒰) (asserts, committed : C → Prop) (consequence : C → C → Prop) (p : C) . asserts(p) ⟶ (∀(x : C) . asserts(x) ⟶ committed(x)) ⟶ (∀(x, y : C) . consequence(x,y) ⟶ committed(x) ⟶ committed(y)) ⟶ (∀(q : C) . consequence(p,q) ⟶ committed(q) ∧ (∀(r : C) . consequence(q,r) ⟶ committed(r)))
 ~~~
 
-**范围**　两个保留条件都是单向蕴涵，没有中途改记背景。
+**范围**　在同一次评定中沿用同一组承诺规则。说话人未必已经把每项后果逐句说出来。
 
 ### 3856
 
-例证　[`commitment_without_entitlement`](../../PhilosophyLean/Brandom.lean#L113)
+概念与条件　[`demandForAReason`](../../PhilosophyLean/Brandom.lean#L129)
 
-即使两项保留条件都成立，起点和终点都已承担，仍可对终点没有资格。
+断言使说话者承担判断，也承认至少在某些场合可以被索取理由。若以推论答得了这次追问，就能举出他有根据接受、又能支持原判断的前提。若能支持原判断的前提他一概无据接受，就还不能这样作答。
 
 ~~~text
-∃(s : Score(𝔹)) . licenses(s, true, false) ∧ committed(s, true) ∧ committed(s, false) ∧ ¬entitled(s, false)
+∀(A, C, S : 𝒰) (asserts, committed, entitled : A → C → Prop) (mayAsk : S → A → C → Prop) (answers : S → A → C → C → Prop) (warrants : C → C → Prop) . (∀(a : A) (p : C) . asserts(a,p) ⟶ committed(a,p) ∧ (∃(s : S) . mayAsk(s,a,p))) ⟶ (∀(s : S) (a : A) (p, q : C) . answers(s,a,p,q) ⟶ entitled(a,q) ∧ warrants(q,p)) ⟶ (∀(a : A) (p : C) . asserts(a,p) ⟶ (∃(s : S) . mayAsk(s,a,p) ∧ committed(a,p) ∧ ((∃(q : C) . answers(s,a,p,q)) ⟶ (∃(q : C) . entitled(a,q) ∧ warrants(q,p))) ∧ ((∀(q : C) . warrants(q,p) ⟶ ¬entitled(a,q)) ⟶ ¬(∃(q : C) . answers(s,a,p,q)))))
 ~~~
 
-**范围**　例中起点也没有资格，相应蕴涵无须提供任何正面根据。
+**范围**　answers 只记成功给出推论根据的答复。一个前提可以合记一组理由。是否能给出这样的答复，得在承担判断以后再看他能援用哪些前提。
 
 ### 3857
 
-推论　[`breakInWarrant`](../../PhilosophyLean/Brandom.lean#L1615)
+推论　[`warrantUpstreamCommitmentDownstream`](../../PhilosophyLean/Brandom.lean#L1684)
 
-若每个许可步骤都保留承诺，各项有无资格可判，且有有限链由已有承诺和资格的起点通到无资格的终点，则终点仍有承诺，且至少有一个许可步骤从既有承诺又有资格的项通到无资格的项。
+若说话者对一项前提有根据，且据此可为原判断辩护，就有根据作原判断。由已承担这项判断，又须承担从它传下的每一项承诺。
 
 ~~~text
-∀(C : 𝒰) (s : Score(C)) (step : C → C → Prop) . (∀(a, b : C) . step(a, b) ⟶ committed(s, a) ⟶ committed(s, b)) ⟶ (∀(inst : DecidablePred(entitled(s))) (p, q : C) . Chain(step, p, q) ⟶ committed(s, p) ⟶ entitled(s, p) ⟶ ¬entitled(s, q) ⟶ committed(s, q) ∧ (∃(a, b : C) . step(a, b) ∧ committed(s, a) ∧ entitled(s, a) ∧ ¬entitled(s, b)))
+∀(C : 𝒰) (committed, entitled : C → Prop) (transmitsWarrant, transmitsCommitment : C → C → Prop) (claim : C) . committed(claim) ⟶ (∀(p, q : C) . transmitsWarrant(p,q) ⟶ entitled(p) ⟶ entitled(q)) ⟶ (∀(p, q : C) . transmitsCommitment(p,q) ⟶ committed(p) ⟶ committed(q)) ⟶ (∃(r : C) . transmitsWarrant(r,claim) ∧ entitled(r)) ⟶ entitled(claim) ∧ (∀(s : C) . transmitsCommitment(claim,s) ⟶ committed(s))
 ~~~
 
-**范围**　逐点须能判定资格。找出一步不保证那是唯一断处。
+**范围**　第 171 至 172 页说到从上游继承资格和向下游承担后果。两步各用自己的推论关系。
 
-## 将对说话人的实际态度说出来
+## 用规范句明说原来在实践中对说话人的态度
 
-[第四章第 172–173 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=184>)
+[第四章第 168–173 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=184>)
 
-> scorekeeping
+> response substitution
 
-规范词汇让实践者直说某人承诺了什么，对什么有资格。布兰顿同时说明使用这种归属句时应怎样在实践中对待说话人。下列模型先查归属句须保留哪些资料。
+在交谈中会把某判断记作对方的承诺，也会区别他是否有理由作这项判断。第 172 页说明怎样引入「某人承担这一判断」和「某人有资格作这一判断」。原有的实际态度给出可以怎样说，作出这种断言又有相应的实践要求。
 
 ### 3858
 
-概念与条件　[`scoreSentence`](../../PhilosophyLean/Brandom.lean#L1525)
+概念与条件　[`sayingWhatOneAttributes`](../../PhilosophyLean/Brandom.lean#L1583)
 
-得到一条肯定归属句，当且仅当说话人、内容、地位三项对应，原来的实践答复为肯定。
+每遇到实际把一项判断算作某人的承诺，就配上「他承担这项判断」。把他当作有资格作这判断的，也配上相应的资格句。这样得到的每一句都能追溯到一项实际态度，凡接受这两条引入规则的，都须准许这些句子。
 
 ~~~text
-∀(P, I : 𝒰) (answer : P → I → Status → 𝔹) (w, x : P) (p, q : I) (k, l : Status) . verbalize(answer, w, p, k) = some(⟨x, ⟨q, l⟩⟩) ↔ w = x ∧ p = q ∧ k = l ∧ answer(x, q, l) = true
+∀(A, C, S : 𝒰) (asCommitted, asEntitled : A → C → Prop) (commitmentSentence, entitlementSentence : A → C → S) . (∃(licensed : S → Prop) . (∀(a : A) (p : C) . asCommitted(a,p) ⟶ licensed(commitmentSentence(a,p))) ∧ (∀(a : A) (p : C) . asEntitled(a,p) ⟶ licensed(entitlementSentence(a,p))) ∧ (∀(s : S) . licensed(s) ⟶ (∃(a : A) (p : C) . (asCommitted(a,p) ∧ s = commitmentSentence(a,p)) ∨ (asEntitled(a,p) ∧ s = entitlementSentence(a,p)))) ∧ (∀(other : S → Prop) . (∀(a : A) (p : C) . asCommitted(a,p) ⟶ other(commitmentSentence(a,p))) ⟶ (∀(a : A) (p : C) . asEntitled(a,p) ⟶ other(entitlementSentence(a,p))) ⟶ (∀(s : S) . licensed(s) ⟶ other(s))))
 ~~~
 
-**范围**　把句子编码为三项全可识别的记录。没有分别编码拒绝和未表态。
+**范围**　构造的只是由两条规则直接准许断言的句子。布兰顿在第 172 页说这里用到了反应替换。得到断言许可，尚未说已作出了断言。
 
 ### 3859
 
-推论　[`eraseStatus`](../../PhilosophyLean/Brandom.lean#L1636)
+推论　[`practicalConsequencesOfAttribution`](../../PhilosophyLean/Brandom.lean#L1697)
 
-去掉地位一栏后还能完全恢复两种归属，当且仅当对每人每项内容承诺和资格都同值。
+乙断言甲承担了「色样红」这个判断，便须在实践中把这项承诺算在甲名下。依照书中的记分办法，乙还须把有颜色和不绿也算进去。若乙又断言甲有资格判它红，就还须在实践中这样看待甲。
 
 ~~~text
-∀(U, C : 𝒰) (j : U → C → Status → Prop) . (∃(r : U → C → Prop) . ∀(u : U) (c : C) (k : Status) . j(u, c, k) ↔ r(u, c)) ↔ (∀(u : U) (c : C) . j(u, c, commitment) ↔ j(u, c, entitlement))
+∀(A, C, S : 𝒰) (commitmentSentence, entitlementSentence : A → C → S) (asserted : A → S → Prop) (mustAttributeCommitment, mustAttributeEntitlement : A → A → C → Prop) (red, colored, notGreen : C) . (∀(b, a : A) (p : C) . asserted(b,commitmentSentence(a,p)) ⟶ mustAttributeCommitment(b,a,p)) ⟶ (∀(b, a : A) (p : C) . asserted(b,entitlementSentence(a,p)) ⟶ mustAttributeEntitlement(b,a,p)) ⟶ (∀(b, a : A) . mustAttributeCommitment(b,a,red) ⟶ mustAttributeCommitment(b,a,colored) ∧ mustAttributeCommitment(b,a,notGreen)) ⟶ (∀(b, a : A) . asserted(b,commitmentSentence(a,red)) ⟶ mustAttributeCommitment(b,a,red) ∧ mustAttributeCommitment(b,a,colored) ∧ mustAttributeCommitment(b,a,notGreen) ∧ (asserted(b,entitlementSentence(a,red)) ⟶ mustAttributeEntitlement(b,a,red)))
 ~~~
 
-**范围**　只要有一次承担却无资格，同一行就需要给出两种答案。
+**范围**　第 172 页的 must 约束乙。由说红到承担有颜色和不绿，依第 169 至 170 页。作出资格归属是另一个条件。乙后来是否照办还须另看。
 
-## 相同辅助前提下的后果
+## 弗雷格以推论后果比较两个判断的内容
 
-[第五章第 174–178 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=189>)
+[第五章第 175–178 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=189>)
 
-> derivable
+> The Greeks defeated the Persians at Plataea
 
-布兰顿采用麦克白对弗雷格概念文字的解读，把一般性记号同表达概念之间的必然联系放在一起。比较判断的推论后果时，可以逐组固定辅助前提，也可查某个范围内始终保留什么。
+布兰顿引《概念文字》第三节的普拉提亚战例。希腊人打败波斯人，换作波斯人被希腊人打败，配上同样的其他判断，仍能作出同样的推论。布兰顿还从弗雷格的一般性记号读出规律的力量。
 
 ### 3860
 
-推论　[`sameConsequences`](../../PhilosophyLean/Brandom.lean#L1659)
+概念与条件　[`plataeaInActiveAndPassive`](../../PhilosophyLean/Brandom.lean#L1719)
 
-两判断在每组相同辅助前提下都有相同后果，当且仅当在任意范围内始终保留的后果都相同。
+在普拉提亚一役的主动、被动两句话后面添上同样的辅助判断。若每次都得到相同的后果，那么把辅助判断限定在某个范围内，始终能推出的结论也相同。反过来，将范围收窄到只剩原来的一组，就又得到原来的逐组判准。
 
 ~~~text
-∀(P, A, C : 𝒰) (out : C → A → P → Prop) (a, b : C) . (∀(h : A) (p : P) . out(a, h, p) ↔ out(b, h, p)) ↔ (∀(scope : A → Prop) (p : P) . (∀(h : A) . scope(h) ⟶ out(a, h, p)) ↔ (∀(h : A) . scope(h) ⟶ out(b, h, p)))
+∀(C, A : 𝒰) (derives : C → A → C → Prop) (greeksDefeatedPersians, persiansDefeatedByGreeks : C) . (∀(a : A) (q : C) . derives(greeksDefeatedPersians,a,q) ↔ derives(persiansDefeatedByGreeks,a,q)) ↔ (∀(scope : A → Prop) (q : C) . (∀(a : A) . scope(a) ⟶ derives(greeksDefeatedPersians,a,q)) ↔ (∀(a : A) . scope(a) ⟶ derives(persiansDefeatedByGreeks,a,q)))
 ~~~
 
-**范围**　逆向把每组辅助前提单独列成范围。这里重构推论判准，未解释弗雷格的全部记号。
+**范围**　第 177 页引弗雷格的战例。这里按给定同一组辅助判断后双向换句来读，并借布兰顿对一般性的解释再考察一个范围内都适用的推论。
 
-## 长尾猴的警报
+## 长尾猴的三种警报和相应的行动
 
-[第五章第 178–182 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=193>)
+[第五章第 179–182 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=193>)
 
-> vervet
+> three vervet cries
 
-蛇、鹰、豹引起不同叫声。布兰顿借猴群听到叫声后的反应说明，理解信号还要看它引向什么。把这一点用于描述概念，又涉及它在推论中的作用。
+蛇、鹰和豹分别引起不同的叫声。幼猴还学会听到哪一种该跳起、隐蔽或爬高。布兰顿由此说明，理解这些叫声为什么有了从下方或上方来袭的意味，还须看叫声之后适宜怎样行动。
 
 ### 3861
 
-例证　[`twoComponents`](../../PhilosophyLean/Brandom.lean#L1673)
+例证　[`responsesToVervetAlarms`](../../PhilosophyLean/Brandom.lean#L1737)
 
-每项都有适用场合和后果，仍可有两项适用条件相同而后果不同，也可后果相同而适用条件不同。
+按原例，蛇、鹰和豹引起的警报分别要求跳起、躲避、爬高。若对一种叫声有相应的一种合宜行动，这三种行动又各不相同，便可从行动反推三种警报的叫法有别。
 
 ~~~text
-∃(whenUse, thenDo : 𝔹 × 𝔹 → 𝔹 → Prop) . (∀(x : 𝔹 × 𝔹) . (∃(u : 𝔹) . whenUse(x, u)) ∧ (∃(v : 𝔹) . thenDo(x, v))) ∧ (∃(x, y : 𝔹 × 𝔹) (a : 𝔹) . whenUse(x) = whenUse(y) ∧ thenDo(x, a) ∧ ¬thenDo(y, a)) ∧ (∃(x, y : 𝔹 × 𝔹) (a : 𝔹) . thenDo(x) = thenDo(y) ∧ whenUse(x, a) ∧ ¬whenUse(y, a))
+∀(T, C, A : 𝒰) (elicits : T → C → Prop) (response : C → A) (snake, eagle, leopard : T) (jump, cover, climb : A) . (∃(c : C) . elicits(snake,c)) ⟶ (∃(c : C) . elicits(eagle,c)) ⟶ (∃(c : C) . elicits(leopard,c)) ⟶ (∀(c : C) . elicits(snake,c) ⟶ response(c) = jump) ⟶ (∀(c : C) . elicits(eagle,c) ⟶ response(c) = cover) ⟶ (∀(c : C) . elicits(leopard,c) ⟶ response(c) = climb) ⟶ jump ≠ cover ⟶ jump ≠ climb ⟶ cover ≠ climb ⟶ (∃(s, e, l : C) . elicits(snake,s) ∧ elicits(eagle,e) ∧ elicits(leopard,l) ∧ response(s) = jump ∧ response(e) = cover ∧ response(l) = climb ∧ s ≠ e ∧ s ≠ l ∧ e ≠ l)
 ~~~
 
-**范围**　以两位各记一面，容许自由组合。猴群例用来说明考察反应的意义。
+**范围**　把训练中一种叫声所要求的合宜反应写成函数。布兰顿明确把例子放在非推论的层次。辨别警报还要从响起叫声后应该怎么做来看。
 
-## 物理必然性和先天根据
+## 物理规律、概念联系和先天可知性的冲突
 
-[第五章第 183–186 页，三命题](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=197>)
+[第五章第 184–186 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=197>)
 
-> triad
+> an inconsistent triad
 
-若物理必然性属于概念必然性，又必须靠经验确立，就不能再说概念必然性全都可以先天确立。布兰顿将放弃第三项同塞拉斯允许在探究中修订概念的立场联系起来。
+塞拉斯把物理规律表达的联系算作概念联系，又承认自然规律要由经验确立。第 185 页把「概念上的必然和可能能先天地确立」并列为第三条。按布兰顿的解释，塞拉斯舍去的正是第三条。
 
 ### 3862
 
-推论　[`triad`](../../PhilosophyLean/Brandom.lean#L1684)
+推论　[`physicalModalitiesAndAPrioriKnowledge`](../../PhilosophyLean/Brandom.lean#L1759)
 
-只要有一项物理必然事实，且这类事实都是概念的又无法仅凭先天根据确立，就有一项概念必然事实不具这种先天性。
+取一项物理上的必然或可能。若它属于概念模态，又必须经过经验才能确立，就有了概念上的必然或可能却不能先天地确立的事例，第三条的全称说法遂不能成立。
 
 ~~~text
-∀(P : 𝒰) (physical, conceptual, prior : P → Prop) . (∃(p : P) . physical(p)) ⟶ (∀(p : P) . physical(p) ⟶ conceptual(p)) ⟶ (∀(p : P) . physical(p) ⟶ ¬prior(p)) ⟶ (∃(p : P) . conceptual(p) ∧ ¬prior(p)) ∧ ¬(∀(p : P) . conceptual(p) ⟶ prior(p))
+∀(C : 𝒰) (physicalNecessity, physicalPossibility, conceptual, needsExperience, aPriori : C → Prop) . (∃(p : C) . physicalNecessity(p) ∨ physicalPossibility(p)) ⟶ (∀(p : C) . physicalNecessity(p) ∨ physicalPossibility(p) ⟶ conceptual(p)) ⟶ (∀(p : C) . physicalNecessity(p) ∨ physicalPossibility(p) ⟶ needsExperience(p)) ⟶ (∀(p : C) . needsExperience(p) ⟶ ¬aPriori(p)) ⟶ (∃(p : C) . conceptual(p) ∧ needsExperience(p) ∧ ¬aPriori(p)) ∧ ¬(∀(p : C) . conceptual(p) ⟶ aPriori(p))
 ~~~
 
-**范围**　存在前提防止前两项空真。此处只取原列举中的必然性一支。
+**范围**　把「必须经验地确立」明读为不能只凭先天根据确立。还须真有一项这样的物理模态，原文接着说到自然规律的发现。
 
-## 把认可的推论说成模态句
+## 用条件句明说推论，再说明它经得住的附加假设
 
-[第五章第 190–194 页，注 24](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=205>)
+[第五章第 189–194 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=203>)
 
-> subjunctive mood
+> conditional claim
 
-第 191 页谨慎地区分已有足够的实践能力与原来的规范决定新增词汇的规范。普通条件句可表达对实质推论的认可。模态说法还涉及增添什么条件后仍能认可。
+布兰顿先用条件句说明，认可推论所需的本领怎样转成说一句话的本领。模态词还把经得住哪些附加假设说出来。第 193 页注 24 提醒，不要从前提实际成立和推论必然可作，直接走到后件本身必然成立。
 
 ### 3863
 
-反例　[`elaborationVsRules`](../../PhilosophyLean/Brandom.lean#L1694)
+推论　[`conditionalForAnEndorsedInference`](../../PhilosophyLean/Brandom.lean#L1774)
 
-有两人的旧表和新表，每人的新表都保留旧表的各项取值，增加一项后表中既有真也有假。没有一个函数能只取各自的旧表便同时复现两人的新表。
+若认可一项推论就承担相应的条件句，承担条件句又须认可所表达的推论，那么用同一个条件句去明说两项推论，就不能对一项认可而对另一项不认可。
 
 ~~~text
-∃(ordinary : 𝔹 → 𝔹 → 𝔹) (modal : 𝔹 → Option(𝔹) → 𝔹) . (∀(p : 𝔹) . ∃(f : Option(𝔹) → 𝔹) . (∀(x : 𝔹) . f(some(x)) = ordinary(p, x)) ∧ (∃(x : Option(𝔹)) . f(x) = true) ∧ (∃(x : Option(𝔹)) . f(x) = false) ∧ modal(p) = f) ∧ ¬(∃(f : (𝔹 → 𝔹) → Option(𝔹) → 𝔹) . ∀(p : 𝔹) . modal(p) = f(ordinary(p)))
+∀(C, S : 𝒰) (sentence : C → C → S) (endorses : C → C → Prop) (committed : S → Prop) . (∀(p, q : C) . endorses(p,q) ⟶ committed(sentence(p,q))) ⟶ (∀(p, q : C) . committed(sentence(p,q)) ⟶ endorses(p,q)) ⟶ (∀(p, q, r, s : C) . sentence(p,q) = sentence(r,s) ⟶ (endorses(p,q) ↔ endorses(r,s)))
 ~~~
 
-**范围**　只要求延长表格，未给出一个共同的实际展开程序。原文对能力的分析还包括怎样使用新句。
+**范围**　第 191 页的两条使用规则共同限制了怎样把实作区分写成句子。要说明模态词还须把推论经得住的变化说出来。
 
 ### 3864
 
-反例　[`modalFallacy`](../../PhilosophyLean/Brandom.lean#L1706)
+概念与条件　[`suppressingTheAntecedent`](../../PhilosophyLean/Brandom.lean#L1786)
 
-实际前件和后件都真，前件又在各处推出后件，仍不能说后件各处都真。
+若由前件真和条件句必然成立总可推出后件必然真，令后件就是前件，所有实际成立的命题就都成了必然真。反过来，若实际真全都必然，前件在每个可及处也成立，那一步才可普遍作出。
 
 ~~~text
-∃(p, q : 𝔹 → Prop) . p(true) ∧ q(true) ∧ stable(λ(x : 𝔹) . ⊤, p, q) ∧ ¬(∀(w : 𝔹) . q(w))
+∀(W : 𝒰) (accessible : W → Prop) (actual : W) . (∀(p, q : W → Prop) . p(actual) ⟶ (∀(w : W) . accessible(w) ⟶ p(w) ⟶ q(w)) ⟶ (∀(w : W) . accessible(w) ⟶ q(w))) ↔ (∀(p : W → Prop) . p(actual) ⟶ (∀(w : W) . accessible(w) ⟶ p(w)))
 ~~~
 
-**范围**　补入一个前后件都不成立的情形。注 24 提醒，省去所依的条件可能掩盖这一误推。
+**范围**　第 193 页注 24 指出这项模态谬误。这里把它当作一条对任意命题可用的规则，查出通用所需的条件。
 
 ### 3865
 
-例证　[`localExplanations`](../../PhilosophyLean/Brandom.lean#L1714)
+例证　[`releasingTheBook`](../../PhilosophyLean/Brandom.lean#L1798)
 
-三条推论各经得住两种不同变化，没有一条经得住所有变化。
+依布兰顿给的判断，星期二或天气略凉还可推书会落地，桌子移到下方或有人接住便不可。前两项界定出原推论照旧可用的一段范围，后两项不在其中，推论也不能任意扩张。
 
 ~~~text
-∃(good : Mark → Mark → Prop) . (∀(i : Mark) . ∃(x, y : Mark) . x ≠ y ∧ good(i, x) ∧ good(i, y)) ∧ ¬(∃(i : Mark) . ∀(x : Mark) . good(i, x))
+∀(H : 𝒰) (stillFollows : H → Prop) (tuesday, cooler, tableMoved, caught : H) . stillFollows(tuesday) ⟶ stillFollows(cooler) ⟶ ¬stillFollows(tableMoved) ⟶ ¬stillFollows(caught) ⟶ (∃(range : H → Prop) . range(tuesday) ∧ range(cooler) ∧ (∀(h : H) . range(h) ⟶ stillFollows(h)) ∧ ¬range(tableMoved) ∧ ¬range(caught)) ∧ ¬(∀(h : H) . stillFollows(h))
 ~~~
 
-**范围**　说明局部保持与不受限制的普遍律有别。各候选是否能提供解释还需要内容。
+**范围**　第 193 页承认这些判断可能有误。第 194 页以此说明个别解释要能经受某些反事实变化，未必都有一条无所限制的规律作根据。
 
-## 概念使用者出现以前的定律
+## 物理规律、没有概念使用者的历史与真理
 
-[第五章第 195–197 页，MR1–3 及注 30](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=208>)
+[第五章第 195–198 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=207>)
 
-> Noether
+> “modal realism” I mean the conjunction
 
-承认某些模态断言为真，承认它们陈述事实，再到即使从无概念使用者这些事实也会成立，最后一步引入了另一段可能历史。作者援引自然律的时间对称性和早期光子的例子。
+布兰顿将模态实在论分为 MR1 至 MR3。某些模态判断为真，它们陈述事实，其中有些事实即使从未有过概念使用者也会成立。第 196 页的物理学论证和次页注 30 的光子论证都涉及时间，所须说明的依赖关系却有不同的范围。
 
 ### 3867
 
-反例　[`prehistoryGap`](../../PhilosophyLean/Brandom.lean#L1732)
+概念与条件　[`unchangedBeforeConceptUsers`](../../PhilosophyLean/Brandom.lean#L1815)
 
-定律在每段历史内恒定。在有使用者的历史里，它早于使用者就成立。在从无使用者的另一段历史里，它可以始终不成立。
+若规律在同一段历史里不随时间改变，今天成立，就在还没有概念使用者的早期已经成立。对从来没有概念使用者的各段历史，要说每一时刻都成立，恰须先能在每段历史的指定时刻确立这条规律。
 
 ~~~text
-∃(law, users : 𝔹 → 𝔹 → Prop) . constantInTime(law) ∧ law(true, false) ∧ ¬users(true, false) ∧ users(true, true) ∧ neverUsers(users, false) ∧ (∀(t : 𝔹) . ¬law(false, t))
+∀(H, T : 𝒰) (law, users : H → T → Prop) (ours : H) (early, now : T) . law(ours,now) ⟶ ¬users(ours,early) ⟶ (∀(h : H) (s, t : T) . law(h,s) ⟶ law(h,t)) ⟶ law(ours,early) ∧ ¬users(ours,early) ∧ ((∀(h : H) . (∀(t : T) . ¬users(h,t)) ⟶ law(h,early)) ↔ (∀(h : H) . (∀(t : T) . ¬users(h,t)) ⟶ (∀(s : T) . law(h,s))))
 ~~~
 
-**范围**　只检查时间不变性这项前提。两段历史之间还没加入任何物理制约。
+**范围**　布兰顿认为物理学也支持在无人历史中保留规律。跨历史的判断在此单列，时间不变性只作各段内部的推演。这里没有证明诺特定理。
 
 ### 3868
 
-推论　[`oneAnchor`](../../PhilosophyLean/Brandom.lean#L1742)
+概念与条件　[`factsIndependentOfConceptUsers`](../../PhilosophyLean/Brandom.lean#L1828)
 
-逐段时间恒定时，定律在每段无人历史的每个时刻都真，当且仅当在所取同一时刻对每段无人历史都真。
+一条眼下成立的物理规律给出一个为真的模态内容。按布兰顿取自弗雷格的说法，真的可思内容就是事实。若这条规律有时间对称性，而且在每段始终没有概念使用者的历史里也都已知有一时成立，便能同时说它在人类出现以前已经成立，在那些历史里也一直成立。
 
 ~~~text
-∀(W, T : 𝒰) (law, users : W → T → Prop) . constantInTime(law) ⟶ (∀(t : T) . (∀(w : W) . neverUsers(users, w) ⟶ (∀(u : T) . law(w, u))) ↔ (∀(w : W) . neverUsers(users, w) ⟶ law(w, t)))
+∀(C, H, T : 𝒰) (modal, trueHere, fact : C → Prop) (users : H → T → Prop) (holds : C → H → T → Prop) (law : C) (ours : H) (early, now : T) . (∀(c : C) . fact(c) ↔ trueHere(c)) ⟶ (∀(c : C) . trueHere(c) ↔ holds(c,ours,now)) ⟶ modal(law) ⟶ holds(law,ours,now) ⟶ ¬users(ours,early) ⟶ (∀(h : H) (s, t : T) . holds(law,h,s) ⟶ holds(law,h,t)) ⟶ (∀(h : H) . (∀(t : T) . ¬users(h,t)) ⟶ holds(law,h,early)) ⟶ (∃(c : C) . modal(c) ∧ trueHere(c)) ∧ (∀(c : C) . modal(c) ⟶ trueHere(c) ⟶ fact(c)) ∧ (∃(c : C) . modal(c) ∧ fact(c) ∧ holds(c,ours,early) ∧ (∀(h : H) . (∀(t : T) . ¬users(h,t)) ⟶ (∀(t : T) . holds(c,h,t))))
 ~~~
 
-**范围**　恒定性能在一段历史内部延伸，跨历史成立须另给。这里未形式化诺特定理。
+**范围**　依第 195 页分列 MR1 至 MR3。时间对称这一步沿用前式。关于无人历史的前提另取第 196 页布兰顿对物理学承诺的判断。第 208 至 212 页还要说明陈述怎样才算描述了客观事实。
 
 ### 3869
 
-推论　[`timeAndTruth`](../../PhilosophyLean/Brandom.lean#L1749)
+推论　[`photonsAndTense`](../../PhilosophyLean/Brandom.lean#L1844)
 
-若逐时可去掉真谓词，过去已有光子而无人发话，则今天说过去有光子为真与当时有光子为真相合。当时没有真的发话事件。
+依逐时的真谓词消去规则，今天说「那时有光子」为真，同「有光子」在那时为真相合。若那时已有光子却还没有断言活动，就有当时为真的内容而无当时作出的断言。
 
 ~~~text
-∀(T : 𝒰) (truth : T → (T → Prop) → Prop) . (∀(t : T) (p : T → Prop) . truth(t, p) ↔ p(t)) ⟶ (∀(photons : T → Prop) (before, now : T) (says : T → (T → Prop) → Prop) . photons(before) ⟶ (∀(p : T → Prop) . ¬says(before, p)) ⟶ (truth(now, λ(x : T) . photons(before)) ↔ truth(before, photons)) ∧ truth(before, photons) ∧ ¬(∃(p : T → Prop) . says(before, p) ∧ truth(before, p)))
+∀(T, A : 𝒰) (photons : T → Prop) (claiming : T → A → Prop) (trueAt : T → Prop → Prop) (early, now : T) . (∀(t : T) (p : Prop) . trueAt(t,p) ↔ p) ⟶ photons(early) ⟶ (∀(a : A) . ¬claiming(early,a)) ⟶ (trueAt(now,photons(early)) ↔ trueAt(early,photons(early))) ∧ trueAt(early,photons(early)) ∧ ¬(∃(a : A) . claiming(early,a))
 ~~~
 
-**范围**　把可真的内容和说出的事件分别量化。过去某时无人尚未触及整段历史无人。
+**范围**　第 196 页注 30 续至次页。用指定时间求值来处理「那时」，保留可断言的内容同作出断言的事件之别。
 
-## 方、圆与绿之间的排斥
+## 方和圆相斥，方和绿只是不同
 
-[第五章第 198–200 页，注 33](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=212>)
+[第五章第 199–202 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=212>)
 
-> Square and green
+> Square and circular
 
-方与圆相斥，绿与方可以同在，但它们所排斥的性质有别。注 33 先给性质贴标签，再用所排斥的标签集合把它们归类。这使「有别」的输入究竟是名称还是已经分清的性质变得重要。
+第 200 页说，方形与绿色可以同属一物，两者依然有别，因为圆形同方形不相容，却可以同绿色并存。注 33 再说明怎样从标记所连的排斥范围开始，辨认异名、差别和排斥。
 
 ### 3870
 
-推论　[`exchangeLabels`](../../PhilosophyLean/Brandom.lean#L1763)
+例证　[`squareAndGreenDiffer`](../../PhilosophyLean/Brandom.lean#L1857)
 
-若排斥对称，两端分别换成排斥范围相同的标签，排斥关系保持。
+方形与圆形不相容，绿色与圆形相容。即使方形与绿色可以同属一物，拿圆形作证也足以判明两者有别。
 
 ~~~text
-∀(P : 𝒰) (conflict : P → P → Prop) . (∀(a, b : P) . conflict(a, b) ⟶ conflict(b, a)) ⟶ (∀(x, y, a, b : P) . sameProfile(conflict, x, y) ⟶ sameProfile(conflict, a, b) ⟶ (conflict(x, a) ↔ conflict(y, b)))
+∀(P : 𝒰) (excludes : P → P → Prop) (square, circular, green : P) . excludes(square,circular) ⟶ ¬excludes(green,circular) ⟶ ¬excludes(square,green) ⟶ square ≠ green ∧ ¬excludes(square,green) ∧ (∃(p : P) . excludes(square,p) ∧ ¬excludes(green,p))
 ~~~
 
-**范围**　一次换一端，换第二端用到对称性。把同范围标签认作一个性质另有约定。
+**范围**　布兰顿借第三项性质说明所谓单纯差别。排斥在这里说同一图形不能兼有，兼有绿色与方形本身并无妨碍。
 
 ### 3871
 
-反例　[`differenceOnly`](../../PhilosophyLean/Brandom.lean#L1776)
+推论　[`differenceDoesNotPickTheExcludedPair`](../../PhilosophyLean/Brandom.lean#L1866)
 
-三个标签可排成两两相斥，也可只让一对相斥。两表内部都能靠各自排斥范围区分全部标签，具体排斥对却不同。
+方形异于圆形，也异于绿色。前一对相斥，后一对相容。单知两项相异，便既不能一概判作相斥，也不能一概判作相容。
 
 ~~~text
-∃(r, s : Option(𝔹) → Option(𝔹) → Prop) . (∀(x : Option(𝔹)) . ¬r(x, x) ∧ ¬s(x, x)) ∧ (∀(x, y : Option(𝔹)) . (r(x, y) ↔ r(y, x)) ∧ (s(x, y) ↔ s(y, x))) ∧ separated(r) ∧ separated(s) ∧ (∃(x, y : Option(𝔹)) . r(x, y) ∧ ¬s(x, y))
+∀(P : 𝒰) (excludes : P → P → Prop) (square, circular, green : P) . (∀(p : P) . ¬excludes(p,p)) ⟶ excludes(square,circular) ⟶ ¬excludes(green,circular) ⟶ ¬excludes(square,green) ⟶ (square ≠ circular ∧ square ≠ green) ∧ ¬(∀(p, q : P) . p ≠ q ⟶ excludes(p,q)) ∧ ¬(∀(p, q : P) . p ≠ q ⟶ ¬excludes(p,q))
 ~~~
 
-**范围**　两表都对称且没有自斥。单看标签互异还看不出哪对互斥。
+**范围**　依原例取不会同自身相斥的性质。这里考察「相异」这个判断本身能推出什么。
 
 ### 3872
 
-概念与条件　[`indifferentTable`](../../PhilosophyLean/Brandom.lean#L1991)
+概念与条件　[`equivalenceByExcludedLabels`](../../PhilosophyLean/Brandom.lean#L2021)
 
-四个标签的两套表里，「互不排斥但排斥范围有别」都恰好发生在孤立点与任一非孤立点之间。
+只要两个标记排斥的各个标记相同，就归在一类。这一关系满足自反、对称、传递，所以能据以分出等价类。
 
 ~~~text
-∀(d : 𝔹) (x, y : 𝔹 × 𝔹) . indifferent(link(d), x, y) ↔ x = ⟨false, false⟩ ∧ y ≠ ⟨false, false⟩ ∨ y = ⟨false, false⟩ ∧ x ≠ ⟨false, false⟩
+∀(L : 𝒰) (excludes : L → L → Prop) . (∀(x : L) . sameExclusions(excludes,x,x)) ∧ (∀(x, y : L) . sameExclusions(excludes,x,y) ⟶ sameExclusions(excludes,y,x)) ∧ (∀(x, y, z : L) . sameExclusions(excludes,x,y) ⟶ sameExclusions(excludes,y,z) ⟶ sameExclusions(excludes,x,z))
 ~~~
 
-**范围**　其余三个点或首尾相连成一条链，或彼此相连。链的两个端点排斥范围相同。
+**范围**　按注 33，先在标记层次归类，随后才把同类的标记看作同一性质的标记。
 
 ### 3873
 
-反例　[`hiddenAlias`](../../PhilosophyLean/Brandom.lean#L2028)
+推论　[`substitutionOfPropertyLabels`](../../PhilosophyLean/Brandom.lean#L2031)
 
-两套表的上述差别关系相同且非空，仍有一对在一表内相斥、在另一表内不相斥。
+若排斥相互成立，给定两对各自同类的标记，原来两个标记相斥，恰好等同于把两端都换成同类标记后仍相斥。
 
 ~~~text
-(∀(x, y : 𝔹 × 𝔹) . indifferent(link(false), x, y) ↔ indifferent(link(true), x, y)) ∧ (∃(x, y : 𝔹 × 𝔹) . indifferent(link(false), x, y)) ∧ (∃(x, y : 𝔹 × 𝔹) . ¬link(false, x, y) ∧ link(true, x, y))
+∀(L : 𝒰) (excludes : L → L → Prop) (a, b, c, d : L) . (∀(x, y : L) . excludes(x,y) ⟶ excludes(y,x)) ⟶ sameExclusions(excludes,a,b) ⟶ sameExclusions(excludes,c,d) ⟶ (excludes(a,c) ↔ excludes(b,d))
 ~~~
 
-**范围**　链的两个端点换到三角形里成为直接相斥者。是否先合并同一排斥范围的标签会影响复原。
+**范围**　换第一端直接查排斥范围。换第二端须借助相互排斥，把它转到第一端来查。
 
 ### 3874
 
-推论　[`knownIdentity`](../../PhilosophyLean/Brandom.lean#L1976)
+推论　[`exclusiveDifferenceSeparatesClasses`](../../PhilosophyLean/Brandom.lean#L2011)
 
-若排斥范围已足以认定同一，且排斥可判定，对已知有别的两项，前者排斥后者当且仅当二者不属上述单纯差别关系。
+若没有标记与自身相斥，甲又排斥乙，两者排斥的范围就有别。凡与乙同类的标记也都不会与甲同类。
 
 ~~~text
-∀(P : 𝒰) (r : P → P → Prop) . separated(r) ⟶ (∀(inst : DecidableRel(r)) (x, y : P) . x ≠ y ⟶ (r(x, y) ↔ ¬indifferent(r, x, y)))
+∀(L : 𝒰) (excludes : L → L → Prop) (a, b : L) . (∀(x : L) . ¬excludes(x,x)) ⟶ excludes(a,b) ⟶ ¬sameExclusions(excludes,a,b) ∧ (∀(c : L) . sameExclusions(excludes,c,b) ⟶ ¬sameExclusions(excludes,a,c))
 ~~~
 
-**范围**　已排除同范围异名。定理只写给定方向，按互斥解读还用到排斥对称。
+**范围**　乙本身就是区别两份排斥范围的一项。这一步从排斥推出不同类，反向仍要看两者是否真的相斥。
 
-## 左腿没有的性质
+## 性质有反项，布兰顿的左腿却没有
 
-[第五章第 201–204 页，参看第一章第 69 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=213>)
+[第一章第 69 页，参看第五章第 201–202 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=213>)
 
-> left leg
+> my left leg
 
-布兰顿的左腿既非巴赫第二勃兰登堡协奏曲也非弗雷格。若有一个对象恰有它所缺的全部性质，就要同时与这两者同一。作者借此考察确定性所需的排斥结构。
+第 201 页先取「质量大于五克」，再取自己的左腿。腿既不同于巴赫的第二首《勃兰登堡协奏曲》，也不同于弗雷格。对象的反项却得同时与两者相同。布兰顿用这种不对称说明为何个体所能有的性质不能任意组合。
 
 ### 3875
 
-推论　[`asymmetry`](../../PhilosophyLean/Brandom.lean#L1827)
+例证　[`leftLegConcertoAndFrege`](../../PhilosophyLean/Brandom.lean#L1888)
 
-若每种性质的补性质都在域内，且对每个对象都能取 p、q，使对象两者皆缺、没有对象能同时有 p 和 q（不要求 p≠q），则性质都有反项，对象却都没有。
+若有对象恰具布兰顿左腿没有的全部性质，它便有与巴赫那首协奏曲相同、与弗雷格相同这两项性质。由此会推出协奏曲与弗雷格相同，反项的要求遂不能成立。
 
 ~~~text
-∀(P, A : 𝒰) (has : A → P → Prop) . (∀(p : P) . ∃(q : P) . ∀(x : A) . has(x, q) ↔ ¬has(x, p)) ⟶ (∀(x : A) . ∃(p, q : P) . ¬has(x, p) ∧ ¬has(x, q) ∧ (∀(z : A) . has(z, p) ⟶ ¬has(z, q))) ⟶ (∀(p : P) . ∃(q : P) . converseOf(λ(k : P) (x : A) . has(x, k), p, q)) ∧ (∀(x : A) . ¬(∃(y : A) . converseOf(has, x, y)))
+∀(O : 𝒰) (leg, concerto, frege : O) . leg ≠ concerto ⟶ leg ≠ frege ⟶ concerto ≠ frege ⟶ ¬(∃(other : O) . ∀(p : O → Prop) . p(other) ↔ ¬p(leg))
 ~~~
 
-**范围**　补性质闭合单独设定。要逐物排除反项，还须为每物找到缺失的一对。
+**范围**　把第一章第 69 页的同一性论证用于第 201 页的实物和人。反证从全体性质中只取了与指定对象相同的性质。
 
 ### 3876
 
-反例　[`noPairConflict`](../../PhilosophyLean/Brandom.lean#L1808)
+概念与条件　[`overFiveGramsAndItsConverse`](../../PhilosophyLean/Brandom.lean#L1878)
 
-三个对象各缺一项，任两性质都有共同实例，仍无一对象有反项。
+在可谈质量的对象上，取「质量不大于五克」就得到原性质的反项。任何两个恰用于大于五克这一性质所不适用的全部对象的谓词，逐物看都有相同的适用范围。
 
 ~~~text
-(∀(p, q : Mark) . ∃(a : Mark) . fits(a, p) ∧ fits(a, q)) ∧ (∀(a : Mark) . ¬(∃(b : Mark) . converseOf(fits, a, b)))
+∀(O : 𝒰) (overFiveGrams : O → Prop) . (∃(q : O → Prop) . ∀(x : O) . q(x) ↔ ¬overFiveGrams(x)) ∧ (∀(q, r : O → Prop) . (∀(x : O) . q(x) ↔ ¬overFiveGrams(x)) ⟶ (∀(x : O) . r(x) ↔ ¬overFiveGrams(x)) ⟶ (∀(x : O) . q(x) ↔ r(x)))
 ~~~
 
-**范围**　原物具有两项，反项只能有一项，候选中没有。两两相容弱于所有组合都可实现。
+**范围**　这里容许对谓词取否定，唯一性只说逐物同真同假。
+
+## 绿色属于颜色而排斥红色
+
+[第五章第 201–204 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=215>)
+
+> No monochromatic patch can be both red and green
+
+第 202 页用绿色和有颜色说明，一项较确定的性质同较宽的那一类之间有后承关系，同类中较确定的性质彼此间又有排斥关系。下一页举出同一单色色块不会既红且绿。
 
 ### 3877
 
-反例　[`noLiveRival`](../../PhilosophyLean/Brandom.lean#L1840)
+例证　[`determinateGreenAndColor`](../../PhilosophyLean/Brandom.lean#L1898)
 
-容许任意谓词时，有实际例子的普遍性质找不到同样有例子且与之相斥的对手，对象仍然都没有反项。
+取一块绿色的单色色样。绿色使它有颜色，同时排斥红色。因此有色并不一概是红，绿和红却不能同属这块色样。
 
 ~~~text
-∃(p : Mark → Prop) . (∃(x : Mark) . p(x)) ∧ (∀(q : Mark → Prop) . (∃(x : Mark) . q(x)) ⟶ ¬incompatible(p, q)) ∧ (∀(x : Mark) . ¬(∃(y : Mark) . converseOf(λ(a : Mark) (k : Mark → Prop) . k(a), x, y)))
+∀(O : 𝒰) (green, red, colored : O → Prop) . (∀(x : O) . green(x) ⟶ colored(x)) ⟶ (∀(x : O) . green(x) ⟶ ¬red(x)) ⟶ (∃(x : O) . green(x)) ⟶ (∃(x : O) . colored(x) ∧ ¬red(x)) ∧ ¬(∃(x : O) . green(x) ∧ red(x)) ∧ ¬(∀(x : O) . colored(x) ⟶ red(x))
 ~~~
 
-**范围**　普遍性质与任何有例子的性质共享实例。要谈每个确定性质的对立面，须先划定这些性质。
+**范围**　第 202 至 203 页用从较确定的性质到其所属大类的后承，以及同类各项的排斥，说明确定性所带的模态联系。这里只按同处同一条件下的单色读。
 
-## 未有人类时的日落
+## 词汇未能说出的事实和人类出现以前的日落
 
 [第五章第 208–210 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=221>)
 
-> sunsets
+> there were sunsets
 
-理解令人愉悦的美要懂得愉悦。无人看过的日落也可能使当时若在场的人愉悦。布兰顿用它说明，理解事实与规律要懂得断言和推论，这层依赖怎样仍容许无人实际断言的事实。
+布兰顿先举昨天股市下跌的事实，认为仅靠物理学的词汇说不出来。接着用日落说明，解释「对人有愉悦之美」须提到人的感受，判定很久以前的一次日落具有这种性质却不要求当时真有人感到愉悦。
 
 ### 3878
 
-反例　[`noFinalLexicon`](../../PhilosophyLean/Brandom.lean#L1851)
+概念与条件　[`factsBeyondAGivenVocabulary`](../../PhilosophyLean/Brandom.lean#L1909)
 
-每套有限词汇都能漏掉事实，而每个事实又都能在某套里说出，因此没有一个事实必定为所有词汇遗漏。
+若每套给出的词汇都有它说不出的事实，便没有一套能把事实全说尽。依布兰顿的例子，昨天股市下跌、共和党在司法提名表决上的策略失误都不能只用物理学的词说出。凡能说出其中一件的词汇，就都不能把所说的事实全译入物理学语言。
 
 ~~~text
-∃(saysFact : ℕ → ℕ → Prop) . (∀(v : ℕ) . ∃(f : ℕ) . ¬saysFact(v, f)) ∧ (∀(f : ℕ) . ∃(v : ℕ) . saysFact(v, f)) ∧ ¬(∃(f : ℕ) . ∀(v : ℕ) . ¬saysFact(v, f))
+∀(V, F : 𝒰) (states : V → F → Prop) (physics : V) (marketFall, politicalBlunder : F) . (∀(v : V) . ∃(f : F) . ¬states(v,f)) ⟶ ¬states(physics,marketFall) ⟶ ¬states(physics,politicalBlunder) ⟶ ¬(∃(v : V) . ∀(f : F) . states(v,f)) ∧ (∀(u : V) . states(u,marketFall) ∨ states(u,politicalBlunder) ⟶ ¬(∀(f : F) . states(u,f) ⟶ states(physics,f)))
 ~~~
 
-**范围**　用逐步扩大的自然数初段示例。没有假定现实中所有可能词汇可枚举。
+**范围**　具体哪一件事实说不出，可以随给出的词汇而变。第 208 页还指出，要把量词倒过来，说有一件事实在任何可能词汇中都说不出，得先交代怎样对所有可能词汇量化。
 
 ### 3879
 
-例证　[`sunset`](../../PhilosophyLean/Brandom.lean#L1862)
+例证　[`beautyBeforeHumanObservers`](../../PhilosophyLean/Brandom.lean#L1924)
 
-可使每件对象在任一处被判为美，恰好当它在所有有人之处都引起愉悦。确有人理解这个判准，凡理解它的都懂得愉悦反应。第一件对象在某个有人之处引起愉悦。在另一个无人且没有任何愉悦的地方，第一件对象仍美，第二件却不美。
+按布兰顿的定义，理解「对人有愉悦之美」就须懂得愉悦。取人类出现以前的一次日落，若有人观看就会感到愉悦，依定义它就有这种美。那时尚无人类，当然没有人真在当时感到愉悦。
 
 ~~~text
-∃(human : 𝔹 → Prop) (pleasure, beauty : 𝔹 → 𝔹 → Prop) (graspsRule, graspsResponse : 𝔹 → Prop) . (∀(w, x : 𝔹) . beauty(w, x) ↔ (∀(v : 𝔹) . human(v) ⟶ pleasure(v, x))) ∧ (∀(a : 𝔹) . graspsRule(a) ⟶ graspsResponse(a)) ∧ (∃(a : 𝔹) . graspsRule(a)) ∧ (∃(w : 𝔹) . human(w) ∧ pleasure(w, true)) ∧ beauty(false, true) ∧ ¬beauty(false, false) ∧ ¬human(false) ∧ ¬(∃(x : 𝔹) . pleasure(false, x))
+∀(S, A, T : 𝒰) (atTime : S → T) (beautiful, wouldPlease : S → Prop) (human, feelsHumanPleasure : A → T → Prop) (graspsBeauty, graspsPleasure : A → Prop) (sunset : S) . (∀(s : S) . beautiful(s) ↔ wouldPlease(s)) ⟶ (∀(a : A) . graspsBeauty(a) ⟶ graspsPleasure(a)) ⟶ (∀(a : A) (t : T) . feelsHumanPleasure(a,t) ⟶ human(a,t)) ⟶ wouldPlease(sunset) ⟶ (∀(a : A) . ¬human(a,atTime(sunset))) ⟶ ¬(∃(a : A) . graspsBeauty(a) ∧ ¬graspsPleasure(a)) ∧ (∃(s : S) . beautiful(s) ∧ ¬(∃(a : A) . feelsHumanPleasure(a,atTime(s))))
 ~~~
 
-**范围**　把有关反应按所有有人情形量化，另保留一处实际愉悦。这只解释类比的相容性。
+**范围**　前一项依赖说理解概念所需的本领。后一项只看这次日落以及当时有没有人感到愉悦。wouldPlease 已包含假如有人观看这一条件。
 
-## 陈述受事实约束并随事实改变
+## 陈述应合于事实，事实变化时陈述也要相应变化
 
 [第五章第 210–212 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=223>)
 
-> epistemic tracking
+> epistemic tracking of facts by claimings
 
-一项陈述应承担哪些后果、排除哪些资格，要跟有关事实的后承和排斥相配。若事实不同，陈述也应相应不同。布兰顿指出，说明陈述指向什么时，不能只看实际伴随变化。
+第 210 至 211 页把两种要求连起来。陈述是否恰当，要看它承担的推论后果、排斥的内容，能否同所说事实的后果和排斥相应。可靠地追踪还须看，假如事实有别，陈述会怎样跟着改变。
 
 ### 3880
 
-推论　[`uniqueFact`](../../PhilosophyLean/Brandom.lean#L1890)
+概念与条件　[`agreementAboutConsequencesAndExclusions`](../../PhilosophyLean/Brandom.lean#L1944)
 
-若相关事实全有表达，且排斥范围能分辨事实，则与一项陈述的后承和排斥同时匹配的事实至多一个。
+把各判断所要说的可能事实配定。两项陈述若说同一事实，又各自符合后承与排斥相应的要求，就在对其余各项承担哪些后果、排除哪些资格上相合。
 
 ~~~text
-∀(F, C : 𝒰) (claims : Profile(C)) (facts : Profile(F)) (about : C → F) . (∀(f : F) . ∃(c : C) . about(c) = f) ⟶ separated(rulesOut(facts)) ⟶ (∀(c : C) (f, g : F) . matchesAt(claims, facts, about, c, f) ⟶ matchesAt(claims, facts, about, c, g) ⟶ f = g)
+∀(C, F : 𝒰) (expresses : C → F) (commits, precludes : C → C → Prop) (requires, excludes : F → F → Prop) (p, q : C) . linesUp(expresses,commits,precludes,requires,excludes,p) ⟶ linesUp(expresses,commits,precludes,requires,excludes,q) ⟶ expresses(p) = expresses(q) ⟶ (∀(r : C) . (commits(p,r) ↔ commits(q,r)) ∧ (precludes(p,r) ↔ precludes(q,r)))
 ~~~
 
-**范围**　证明实际只用排斥半边。对应表已给定，唯一性没有保证存在匹配或遵守规范。
+**范围**　linesUp 分别对齐陈述所引出的承诺与事实的必然后果、陈述所排除的资格与事实的排斥。第 211 页把这种符合当作要求，本式只考察要求得到满足时的后果。
 
 ### 3881
 
-推论　[`trackingFromFit`](../../PhilosophyLean/Brandom.lean#L1904)
+推论　[`followingAChangeInTheFact`](../../PhilosophyLean/Brandom.lean#L1956)
 
-沿用覆盖和可分辨条件，若逐处匹配，则事实有别的两处陈述内容也不同。
+设实际和所作假设下的陈述都合于各自的事实，且用于观察差别的第三项内容固定。若一项必然后果原先有而后来没有，相应的承诺也须原先有而后来没有，两次所作陈述遂有别。
 
 ~~~text
-∀(W, F, C : 𝒰) (claims : Profile(C)) (facts : Profile(F)) (about : C → F) . (∀(f : F) . ∃(c : C) . about(c) = f) ⟶ separated(rulesOut(facts)) ⟶ (∀(fact : W → F) (claim : W → C) . (∀(w : W) . matchesAt(claims, facts, about, claim(w), fact(w))) ⟶ tracksDifference(fact, claim))
+∀(C, F : 𝒰) (expresses : C → F) (commits, precludes : C → C → Prop) (requires, excludes : F → F → Prop) (p, q, r : C) . linesUp(expresses,commits,precludes,requires,excludes,p) ⟶ linesUp(expresses,commits,precludes,requires,excludes,q) ⟶ requires(expresses(p),expresses(r)) ⟶ ¬requires(expresses(q),expresses(r)) ⟶ commits(p,r) ∧ ¬commits(q,r) ∧ p ≠ q
 ~~~
 
-**范围**　同一句若对应两事实就违反上一条。结论只记相异，省下了朝哪个方向改。
+**范围**　追踪关心陈述怎样随着事实改变。两个场合都能符合是所用条件，单凭眼前说对了还得不到这项保证。
 
 ### 3882
 
-反例　[`trackingIsNotFit`](../../PhilosophyLean/Brandom.lean#L1916)
+推论　[`failureToTrackAnExclusion`](../../PhilosophyLean/Brandom.lean#L1968)
 
-总说反话也能随每个事实差异改变，却处处不合。始终只说一句又可恰在眼前符合，换一处便跟不上。
+若原陈述同事实对得上，后来事实已容许同某项并存，陈述却沿用原来对这一项的排斥，后来那次陈述就不再符合其事实。
 
 ~~~text
-∃(p : Profile(𝔹)) (fact, inverted, fixed : 𝔹 → 𝔹) . (∀(w : 𝔹) . matchesAt(p, p, id, fact(w), fact(w))) ∧ tracksDifference(fact, inverted) ∧ (∀(w : 𝔹) . ¬matchesAt(p, p, id, inverted(w), fact(w))) ∧ matchesAt(p, p, id, fixed(true), fact(true)) ∧ ¬tracksDifference(fact, fixed)
+∀(C, F : 𝒰) (expresses : C → F) (commits, precludes : C → C → Prop) (requires, excludes : F → F → Prop) (p, q, r : C) . linesUp(expresses,commits,precludes,requires,excludes,p) ⟶ excludes(expresses(p),expresses(r)) ⟶ ¬excludes(expresses(q),expresses(r)) ⟶ (precludes(p,r) ⟶ precludes(q,r)) ⟶ ¬linesUp(expresses,commits,precludes,requires,excludes,q)
 ~~~
 
-**范围**　故只看一处符合或只看会随之改变，都遗漏了第 211 页所说的相应变化。
+**范围**　着眼于具体一项排斥有没有相应改变，照第 211 页解释「相应地不同」的要求。
 
-## 探究同时修订概念和事实判断
+## 说样品是纯铜时承诺的和不能同时承认的判断
 
-[第五章第 213–215 页，参看第 198 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=225>)
+[第五章第 198、203–204、210–214 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=210>)
 
-> three-stage
+> denser than water
 
-布兰顿追问，在普通经验判断接受检验的过程中，所表达的模态关系怎样也受事实约束。模型先列出一种足以使两边后承和排斥一致的严格要求，再看漏掉一处可能情形会怎样。
+第 198 页以纯铜为例，说到样品的密度，也说到样品不能同时是电绝缘体。按第 211 页的要求，要是陈述切合事实，陈述在推论中所承诺和排除的内容，就要同这些可能和不可能相应。
 
 ### 3883
 
-推论　[`rangeTransfer`](../../PhilosophyLean/Brandom.lean#L1935)
+例证　[`copperDenserThanWater`](../../PhilosophyLean/Brandom.lean#L1979)
 
-若每一客观可能都有相应的判断场合，且两项判断逐处符合所指性质，实践侧的后承及不相容各与事实侧等值。
+依第 198 页例 2，若样品是纯铜，它的密度就会比水大。若有关样品的陈述恰与事实的后果相应，承担「这是纯铜」的承诺就还得承担「它的密度比水大」。
 
 ~~~text
-∀(W, S : 𝒰) (realize : S → W) . (∀(w : W) . ∃(s : S) . realize(s) = w) ⟶ (∀(p, q : W → Prop) (u, v : S → Prop) . (∀(s : S) . u(s) ↔ p(realize(s))) ⟶ (∀(s : S) . v(s) ↔ q(realize(s))) ⟶ ((∀(s : S) . u(s) ⟶ v(s)) ↔ (∀(w : W) . p(w) ⟶ q(w))) ∧ (incompatible(u, v) ↔ incompatible(p, q)))
+∀(C, W : 𝒰) (expresses : C → W → Prop) (commits, precludes : C → C → Prop) (requires, excludes : (W → Prop) → (W → Prop) → Prop) (undertakes : C → Prop) (pureCopper, denserThanWater : C) . linesUp(expresses,commits,precludes,requires,excludes,pureCopper) ⟶ (∀(f, g : W → Prop) . requires(f,g) ↔ (∀(w : W) . f(w) ⟶ g(w))) ⟶ (∀(w : W) . expresses(pureCopper,w) ⟶ expresses(denserThanWater,w)) ⟶ (∀(p, q : C) . undertakes(p) ⟶ commits(p,q) ⟶ undertakes(q)) ⟶ commits(pureCopper,denserThanWater) ∧ (undertakes(pureCopper) ⟶ undertakes(denserThanWater))
 ~~~
 
-**范围**　逐处符合和覆盖是前提。探究如何做到这两点尚未用定理解释。
+**范围**　用同一样品的可能情形来说明后果。由物质的性质到判断的承诺，另用到第 211 页的符合要求和承担判断要承担其后果这一条。
 
 ### 3884
 
-反例　[`missedPossibility`](../../PhilosophyLean/Brandom.lean#L1955)
+概念与条件　[`copperAndInsulation`](../../PhilosophyLean/Brandom.lean#L1994)
 
-可使前件 p 与候选后件 q、r 在 some(true) 处同真，在 some(false) 处同假。遍看全域，p 总能保证 q，却不总能保证 r。
+依第 198 页例 3，同一样品不可能既是纯铜又是电绝缘体。若「这是纯铜」这个判断所排除的资格同事实所排除的可能性相应，承担这一判断便排除了把同一样品判作电绝缘体的资格。
 
 ~~~text
-∃(p, q, r : Option(𝔹) → Prop) . (∀(w : Option(𝔹)) . p(w) ⟶ q(w)) ∧ (∀(b : 𝔹) . p(some(b)) ↔ b = true) ∧ (∀(b : 𝔹) . (q(some(b)) ↔ b = true) ∧ (r(some(b)) ↔ b = true)) ∧ ¬(∀(w : Option(𝔹)) . p(w) ⟶ r(w))
+∀(C, W : 𝒰) (expresses : C → W → Prop) (commits, precludes : C → C → Prop) (requires, excludes : (W → Prop) → (W → Prop) → Prop) (undertakes, entitled : C → Prop) (pureCopper, insulator : C) . linesUp(expresses,commits,precludes,requires,excludes,pureCopper) ⟶ (∀(f, g : W → Prop) . excludes(f,g) ↔ ¬(∃(w : W) . f(w) ∧ g(w))) ⟶ (∀(w : W) . expresses(pureCopper,w) ⟶ ¬expresses(insulator,w)) ⟶ (∀(p, q : C) . undertakes(p) ⟶ precludes(p,q) ⟶ ¬entitled(q)) ⟶ precludes(pureCopper,insulator) ∧ (undertakes(pureCopper) ⟶ ¬entitled(insulator))
 ~~~
 
-**范围**　第三处漏检，恰是另一个后件的反例。
+**范围**　把第 211 页客观的不相容与对说话者所作的规范评定接起来。后一项说他没有资格同时作出什么判断，至于后来实际上怎样说，还要另看。
+
+## 由坩埚的热度说到说明推论与查明规律
+
+[第五章第 198、205–206、210–215 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=226>)
+
+> Rectifying concepts
+
+第 198 页例 1 说，够熔铜的温度也够熔铝。说出这项联系，既有说话人所认可的推论，也有他所说的客观联系。章末说，经验探究所得的证据同时关系到怎样订正概念、判定事实和确立规律。
 
 ### 3866
 
-例证　[`modal_coexistence`](../../PhilosophyLean/Brandom.lean#L121)
+例证　[`modalUtteranceAndObjectiveConsequence`](../../PhilosophyLean/Brandom.lean#L150)
 
-给定某范围内稳定的推论，可设同一项既作描述又明说用法，从而不满足功能互斥。
+说坩埚中足以熔铜的温度也足以熔铝，按表达主义的读法便认可了相应的推论。再依原例的化学规律，就没有热度足以熔铜而不足以熔铝的情形。凡与热度足以熔铝不相容的条件，也同热度足以熔铜不相容。
 
 ~~~text
-∀(W : 𝒰) (p, q, region : W → Prop) . stable(region, p, q) ⟶ (∃(practice : Use(𝟙)) . makesExplicit(practice, ⋆) ∧ describes(practice, ⋆) ∧ ¬exclusive(practice))
+∀(U, C, H : 𝒰) (asserts : U → C → Prop) (endorses : U → C → C → Prop) (holds : C → H → Prop) (law, heatForCopper, heatForAluminum : C) (u : U) . asserts(u,law) ⟶ (∀(v : U) . asserts(v,law) ⟶ endorses(v,heatForCopper,heatForAluminum)) ⟶ (∀(h : H) . holds(heatForCopper,h) ⟶ holds(heatForAluminum,h)) ⟶ endorses(u,heatForCopper,heatForAluminum) ∧ ¬(∃(h : H) . holds(heatForCopper,h) ∧ ¬holds(heatForAluminum,h)) ∧ (∀(p : C) . ¬(∃(h : H) . holds(p,h) ∧ holds(heatForAluminum,h)) ⟶ ¬(∃(h : H) . holds(p,h) ∧ holds(heatForCopper,h)))
 ~~~
 
-**范围**　直接把稳定性记为描述条件，把明说条件设为真。这是可并存的赋值，尚未给出上面所查的语义对应。
+**范围**　第 205 至 206 页分开语用和语义说明。客观后承取自第 198 页例 1，另作前提。第 214 页还要求说明经验探究怎样做到可靠追踪。
 
-## 计数单位与同一性判准
+## 以肉眼辨不出色差为判准时的传递性问题
 
-[第六章第 216–221 页，注 1、例 1–7](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=228>)
+[第六章第 216–217 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=229>)
 
-> liters
+> transitivity notoriously fails
 
-杯里的水可按升计，金子可按克计。计数单位要给出何时算同一份的条件。把几只幼猫算作几只猫，和把几名旅客算作几个人，因而要分别核对计数判准。
+要说出有几只狗、几个电子，得先懂得怎样再认同一只狗、同一个电子。第 216 至 217 页注 1 用色调说明，把肉眼辨不出来当作色调相同的判准，会遇到传递性的问题。
 
 ### 3885
 
-反例　[`indistinguishableSteps`](../../PhilosophyLean/Brandom.lean#L2069)
+推论　[`indistinguishableShades`](../../PhilosophyLean/Brandom.lean#L2073)
 
-若相邻及重合处算辨不出，隔两步便可分辨，就不能以单个编号相同表示这种辨不出。
+若甲乙之间、乙丙之间各自辨不出色差，甲丙之间却能辨出，就不能给各色样配定色调，把辨不出差别恰好解释为色调相同。
 
 ~~~text
-∀(K : 𝒰) . ¬(∃(shade : ℕ → K) . ∀(x, y : ℕ) . shade(x) = shade(y) ↔ x ≤ y + 1 ∧ y ≤ x + 1)
+∀(P, S : 𝒰) (indistinct : P → P → Prop) (a, b, c : P) . indistinct(a,b) ⟶ indistinct(b,c) ⟶ ¬indistinct(a,c) ⟶ ¬(∃(shade : P → S) . ∀(x, y : P) . indistinct(x,y) ↔ shade(x) = shade(y))
 ~~~
 
-**范围**　零与一、一与二两次相等会强迫零与二相等。此处定的是示意级距。
+**范围**　颜色的同一若按相等来读，就服从传递性。这里从注 1 所说的传递失败直接推演。
+
+## 一千万只小猫与一次乘机往返
+
+[第六章第 218–221 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=232>)
+
+> All kittens are cats
+
+例 1 至 3 从美国至少有一千万只小猫推出至少有一千万只猫。例 4 至 7 换到航空公司的客运数，鲍勃从匹兹堡飞到旧金山再返回，按航段算两名旅客。这里的目的地同第一章不同。
 
 ### 3886
 
-推论　[`preserveCount`](../../PhilosophyLean/Brandom.lean#L2051)
+推论　[`countingKittensAsCats`](../../PhilosophyLean/Brandom.lean#L2046)
 
-若幼类都属大类，且任两幼类实例在大类算同一就也在幼类算同一，则幼类至少 n 个推出大类至少 n 个。
+若小猫都属猫，两只小猫按猫判作同一只时也算同一只小猫，原来选出的 n 只不同小猫就可原数作 n 只不同的猫。
 
 ~~~text
-∀(X, K, Y : 𝒰) (n : ℕ) (young, adultKind : X → Prop) (a : X → K) (b : X → Y) . (∀(x : X) . young(x) ⟶ adultKind(x)) ⟶ (∀(x, y : X) . young(x) ⟶ young(y) ⟶ b(x) = b(y) ⟶ a(x) = a(y)) ⟶ atLeast(n, young, a) ⟶ atLeast(n, adultKind, b)
+∀(O : 𝒰) (kitten, cat : O → Prop) (sameKitten, sameCat : O → O → Prop) (n : ℕ) . (∀(x : O) . kitten(x) ⟶ cat(x)) ⟶ (∀(x, y : O) . kitten(x) ⟶ kitten(y) ⟶ sameCat(x,y) ⟶ sameKitten(x,y)) ⟶ (∃(pick : Fin(n) → O) . (∀(i : Fin(n)) . kitten(pick(i))) ∧ (∀(i, j : Fin(n)) . sameKitten(pick(i),pick(j)) ⟶ i = j)) ⟶ (∃(pick : Fin(n) → O) . (∀(i : Fin(n)) . cat(pick(i))) ∧ (∀(i, j : Fin(n)) . sameCat(pick(i),pick(j)) ⟶ i = j))
 ~~~
 
-**范围**　从 n 个不同见证出发，只用保持其互异的这一个方向。大类在例中指所有猫。
+**范围**　令 n 为一千万即第 220 页例 1 至 3。保住数目还用到猫的判准不会把两只不同的小猫并为一只。
 
 ### 3887
 
-例证　[`twoTrips`](../../PhilosophyLean/Brandom.lean#L2061)
+例证　[`procyonAndLotor`](../../PhilosophyLean/Brandom.lean#L2060)
 
-往返两段按旅客可数出至少两名，按乘机人却数不出两位。
+去程的 Procyon 与回程的 Lotor 是不同的旅客，乘机人却同是鲍勃。由旅客查人会有两项落在同一人身上，单凭人也就无法一一查回原来的旅客。
 
 ~~~text
-∃(passenger : Fin(2) → Fin(2)) (person : Fin(2) → 𝟙) . atLeast(2, λ(x : Fin(2)) . ⊤, passenger) ∧ ¬atLeast(2, λ(x : Fin(2)) . ⊤, person)
+∀(J, P : 𝒰) (traveler : J → P) (procyon, lotor : J) (bob : P) . procyon ≠ lotor ⟶ traveler(procyon) = bob ⟶ traveler(lotor) = bob ⟶ ¬(∀(x, y : J) . traveler(x) = traveler(y) ⟶ x = y) ∧ ¬(∃(passenger : P → J) . ∀(j : J) . passenger(traveler(j)) = j)
 ~~~
 
-**范围**　两套编号各自都用普通相等。仅凭计数结果还选不出吉奇的相对同一方案。
+**范围**　这里用不到吉奇关于同一性表达式不完整的主张。对人数下限的推断少了上一例保住互异的条件。
 
-## 猫长大，黏土改塑
+## 给小猫取名和给雕像、黏土取名
 
-[第六章第 221–224 页，P1–4，参看第 228–229 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=234>)
+[第六章第 221–224、228–229 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=234>)
 
-> Paws
+> we have named Paws
 
-用幼猫和猫分别固定同一只猫的名字，过了一岁仍可用原名指它。把雕像戈利亚改塑成球却会毁掉像而留下那团黏土。布兰顿借这些例子查对同一者替换要放进哪些性质。
+当初叫作 Paws 的小猫长大了，还是那只叫 Archie 的猫。第 222 页又把吉巴德的例子改写为，黏土和雕像在模具里一起成形，后来一起焚毁。重塑成球的假设才显出两者存续条件有别。
 
 ### 3888
 
-推论　[`laterCat`](../../PhilosophyLean/Brandom.lean#L2077)
+例证　[`pawsAndArchie`](../../PhilosophyLean/Brandom.lean#L2083)
 
-两名一直各指原物，眼前同指。以一名称说幼，另一名在后来已不幼，换名后各时判断照旧，任一对象谓词也可逐处互换。
+给幼猫取的名字 Paws 和 Archie 若指同一只猫，幼年时称它为小猫，后来 Archie 已过幼龄而仍活着，那么幼年时的 Archie 也是小猫，后来的 Paws 也仍活着而不再是小猫。
 
 ~~~text
-∀(O, W : 𝒰) (kitten, cat : W → O) (now, later : W) (young : W → O → Prop) . (∀(w : W) . kitten(w) = kitten(now)) ⟶ (∀(w : W) . cat(w) = cat(now)) ⟶ kitten(now) = cat(now) ⟶ young(now, kitten(now)) ⟶ ¬young(later, cat(later)) ⟶ young(now, cat(now)) ∧ ¬young(later, kitten(later)) ∧ (∀(w : W) (p : O → Prop) . p(kitten(w)) ↔ p(cat(w)))
+∀(N, O, T : 𝒰) (ref : N → O) (kitten, alive : O → T → Prop) (paws, archie : N) (young, later : T) . ref(paws) = ref(archie) ⟶ kitten(ref(paws),young) ⟶ ¬kitten(ref(archie),later) ⟶ alive(ref(archie),later) ⟶ kitten(ref(archie),young) ∧ ¬kitten(ref(paws),later) ∧ alive(ref(paws),later) ∧ young ≠ later
 ~~~
 
-**范围**　把两词当作固定的名字。「幼」是随时间变的谓词，不能据它失效就说原物消失。
+**范围**　第 222 页把取名时用来固定所指的描述同固定下来的所指分开。名字的所指在这里保持不变。
 
 ### 3889
 
-例证　[`statueAndClay`](../../PhilosophyLean/Brandom.lean#L2088)
+例证　[`lumplAndGoliath`](../../PhilosophyLean/Brandom.lean#L2095)
 
-实际两时刻，同处再一同消失。另看两种改变，一种都保存，一种只留下黏土。这两项在模型内不同。
+黏土 Lumpl 与雕像 Goliath 的实际时空历程逐处重合。若重塑成球仍在是一项可按严格同一替换的性质，黏土有它而雕像没有，便可据此区分两者。实际历程重合也就不足以判作同一。
 
 ~~~text
-∃(place : 𝔹 → 𝔹 → Option(ℕ)) (survive : 𝔹 → 𝔹 → Prop) . (∀(t : 𝔹) . place(t, true) = place(t, false)) ∧ place(true, true) = some(0) ∧ place(false, false) = none ∧ survive(true, true) ∧ survive(true, false) ∧ survive(false, true) ∧ ¬survive(false, false) ∧ true ≠ false
+∀(O, T, L : 𝒰) (position : O → T → L → Prop) (survivesBall : O → Prop) (lumpl, goliath : O) . (∀(t : T) (l : L) . position(lumpl,t,l) ↔ position(goliath,t,l)) ⟶ survivesBall(lumpl) ⟶ ¬survivesBall(goliath) ⟶ lumpl ≠ goliath ∧ ¬(∀(a, b : O) . (∀(t : T) (l : L) . position(a,t,l) ↔ position(b,t,l)) ⟶ a = b)
 ~~~
 
-**范围**　实际位置和假设下持续分用两张表。模型一开始就用两个不同对象，说明相合而有别的可能。
+**范围**　实际位置关系也记下焚毁以后两者都不在。将 P4 写成对象的性质，已经采纳了布兰顿用来反驳强跨类同一的一步。
 
 ### 3890
 
-推论　[`divergent_persistence`](../../PhilosophyLean/Brandom.lean#L130)
+概念与条件　[`substitutionForPersistenceClaims`](../../PhilosophyLean/Brandom.lean#L166)
 
-若同一改变保留甲而不保留乙，两者不同。
+若同指代换在某些假设下适用于「仍会存在」，又能从其中指出一个假设，使前一名称下的对象会存续而后一名称下的不会，就可以排除两名同指。
 
 ~~~text
-∀(Obj, W : 𝒰) (survives : Obj → W → Prop) (a, b : Obj) (w : W) . survives(a, w) ⟶ ¬survives(b, w) ⟶ a ≠ b
+∀(N, O, H : 𝒰) (ref : N → O) (wouldRemain : N → H → Prop) (admitted : H → Prop) (a, b : N) . (∀(h : H) (x, y : N) . admitted(h) ⟶ ref(x) = ref(y) ⟶ wouldRemain(x,h) ⟶ wouldRemain(y,h)) ⟶ (∃(h : H) . admitted(h) ∧ wouldRemain(a,h) ∧ ¬wouldRemain(b,h)) ⟶ ref(a) ≠ ref(b)
 ~~~
 
-**范围**　此处直接按对象相等作谓词替换。应用到 P1 或 P4 前，还得准许相应的模态谓词这样替换。
+**范围**　wouldRemain 先放在名称层面。要分别用于未乘机的 P1、改塑成球的 P4，须先把那个假设放在准许替换的范围内。
 
-## 合取不断增多时的替换许可
+## 给辨认同一对象的性质再加一项
 
-[第六章第 224–225 页，LL1](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=237>)
+[第六章第 224–225 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=237>)
 
-> LL1
+> a never-ending oscillating
 
-一项性质许可同指替换，添上另一项后的合取可能不再许可。第 225 页进一步提出交替的长序列。以下把每个编号分作两种呈现。
+LL1 许可从一有某性质而另一没有，判为并非同一个 K。第 225 页说，原性质适用 LL1，合取一项后可能不再适用，再合取又可能恢复。不能凭一次失效就说这个性质对同一性一概无关。
 
 ### 3891
 
-例证　[`alternating`](../../PhilosophyLean/Brandom.lean#L2107)
+概念与条件　[`conjoiningFurtherProperties`](../../PhilosophyLean/Brandom.lean#L2106)
 
-从编号 n 起两种呈现都算，先在 n 处只留一种，再把这处全删。每步真缩小范围，替换由可行到失败，下一轮起点又可行。
+照第 225 页设想，LL1 对 p 成立，对 p 与 q 的合取失效，再合取 r 后又成立。在中间失效的一例里，甲乙按 K 的标准算作同一个，甲兼有 p 和 q，乙却没有兼具。由头一步知乙缺 q。由末一步知甲一定缺 r，否则原来的反例就会照样使末一步失效。
 
 ~~~text
-∀(n : ℕ) . respects(π₁, cut(n)) ∧ ¬respects(π₁, finer(n)) ∧ (∀(x : ℕ × 𝔹) . finer(n, x) ↔ cut(n, x) ∧ (n ≠ π₁(x) ∨ π₂(x) = true)) ∧ (∀(x : ℕ × 𝔹) . cut(n + 1, x) ↔ finer(n, x) ∧ n ≠ π₁(x)) ∧ (∃(x : ℕ × 𝔹) . cut(n, x) ∧ ¬finer(n, x)) ∧ (∃(x : ℕ × 𝔹) . finer(n, x) ∧ ¬cut(n + 1, x))
+∀(A : 𝒰) (sameK : A → A → Prop) (p, q, r : A → Prop) . (∀(a, b : A) . p(a) ⟶ ¬p(b) ⟶ ¬sameK(a,b)) ⟶ (∃(a, b : A) . sameK(a,b) ∧ p(a) ∧ q(a) ∧ ¬(p(b) ∧ q(b))) ⟶ (∀(a, b : A) . p(a) ∧ q(a) ∧ r(a) ⟶ ¬(p(b) ∧ q(b) ∧ r(b)) ⟶ ¬sameK(a,b)) ⟶ ¬(∀(a, b : A) . p(a) ∧ q(a) ⟶ ¬(p(b) ∧ q(b)) ⟶ ¬sameK(a,b)) ∧ (∃(a, b : A) . sameK(a,b) ∧ p(a) ∧ q(a) ∧ ¬q(b) ∧ ¬r(a))
 ~~~
 
-**范围**　只按编号认同对象。对任意 n 给出同样两步，所以可以一直重复。
+**范围**　沿用第 224 页 LL1 的方向。甲有而乙没有相应性质，才据此否定是同一个 K。这里只查所设想的一轮变化对原来反例的要求。
 
-## 每项倾向都有根据与这件东西具备该根据
+## 第 228 页注 14 的普通描述和倾向谓词
 
-[第六章第 228 页正文及注 14](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=240>)
+[第六章第 226–228 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=240>)
 
-> nondispositional
+> For any particular SD predicate
 
-注 14 对任一倾向谓词，都说可构造某个适用时保证该倾向的普通描述。要从两个对象的所有普通描述相同进一步推出它们的倾向相同，还得看具备倾向的这个对象是否恰好满足相应描述。
+说硬币是铜的，已承担它受热、被金刚石刮擦时会怎样。正文由普通描述上的不可分辨，推向它们所蕴涵的倾向上的不可分辨。注 14 说每项倾向都能配到一项足以推出它的普通描述。用这一办法逐物作推论，还须看该物究竟符合哪项描述。
 
 ### 3892
 
-反例　[`footnoteFourteen`](../../PhilosophyLean/Brandom.lean#L2142)
+概念与条件　[`sufficientPredicateForADisposition`](../../PhilosophyLean/Brandom.lean#L2119)
 
-可安排两项普通描述和两项倾向，使每项普通描述各有实例且能推出同编号的倾向，每项倾向各有不满足它的对象，也都能由有实例的普通描述推出。仍有两物的普通描述全同，倾向有别。
+注 14 许诺每项倾向都有某个普通描述足以推出它。若乙没有这项倾向，凡足以推出它的普通描述就都不适用于乙。若甲乙在普通描述上相合，这些描述也都不适用于甲。
 
 ~~~text
-∃(o, s : 𝔹 → 𝔹 × 𝔹 → Prop) . (∀(c : 𝔹) . (∃(x : 𝔹 × 𝔹) . o(c, x)) ∧ (∃(x : 𝔹 × 𝔹) . ¬s(c, x)) ∧ (∀(x : 𝔹 × 𝔹) . o(c, x) ⟶ s(c, x))) ∧ (∀(d : 𝔹) . supported(o, s(d))) ∧ (∃(a, b : 𝔹 × 𝔹) . agrees(o, a, b) ∧ ¬agrees(s, a, b))
+∀(O, P, D : 𝒰) (ordinary : O → P → Prop) (disposed : O → D → Prop) (x, y : O) (d : D) . (∀(e : D) . ∃(p : P) . ∀(z : O) . ordinary(z,p) ⟶ disposed(z,e)) ⟶ (∀(p : P) . ordinary(x,p) ↔ ordinary(y,p)) ⟶ ¬disposed(y,d) ⟶ (∃(p : P) . ∀(z : O) . ordinary(z,p) ⟶ disposed(z,d)) ∧ (∀(p : P) . (∀(z : O) . ordinary(z,p) ⟶ disposed(z,d)) ⟶ ¬ordinary(x,p) ∧ ¬ordinary(y,p))
 ~~~
 
-**范围**　普通描述只查第一位，一项倾向还可因第二位成立。两个对象都不满足原先足以保证这一倾向的描述。
+**范围**　能取到一个充分的描述，还须看它合不合于眼前这件东西。要从甲有某倾向推到乙也有，沿这条路走，就得找到一项确实合于甲的充分描述。
 
 ### 3893
 
-推论　[`pointwiseCover`](../../PhilosophyLean/Brandom.lean#L2160)
+推论　[`sufficientDescriptionAtEachInstance`](../../PhilosophyLean/Brandom.lean#L2132)
 
-若每当对象有某倾向，都有该对象满足的一项普通描述足以推出此倾向，则普通描述全同推出倾向全同。
+若每当一件东西具有某项倾向，总有一项它确实符合的普通描述足以推出这项倾向，那么普通描述逐项一致的两物，所具有的倾向也逐项一致。
 
 ~~~text
-∀(X, C, D : 𝒰) (o : C → X → Prop) (s : D → X → Prop) . (∀(d : D) (x : X) . s(d, x) ⟶ (∃(c : C) . o(c, x) ∧ (∀(y : X) . o(c, y) ⟶ s(d, y)))) ⟶ (∀(a, b : X) . agrees(o, a, b) ⟶ agrees(s, a, b))
+∀(O, P, D : 𝒰) (ordinary : O → P → Prop) (disposed : O → D → Prop) (x, y : O) . (∀(z : O) (d : D) . disposed(z,d) ⟶ (∃(p : P) . ordinary(z,p) ∧ (∀(u : O) . ordinary(u,p) ⟶ disposed(u,d)))) ⟶ (∀(p : P) . ordinary(x,p) ↔ ordinary(y,p)) ⟶ (∀(d : D) . disposed(x,d) ↔ disposed(y,d))
 ~~~
 
-**范围**　把见证放在每次适用之下。不同对象可以凭不同描述获得同一倾向。
+**范围**　演算先取对象和它已有的倾向，再取这件东西符合的充分描述。把这一步补进来，才可沿着原来相合的描述作双向移用。
 
 ### 3894
 
-概念与条件　[`exactTransfer`](../../PhilosophyLean/Brandom.lean#L2174)
+例证　[`heatingAndScratchingCopper`](../../PhilosophyLean/Brandom.lean#L2148)
 
-对所有对象，普通描述全同必有相同倾向，当且仅当每项倾向可按完整普通描述真值表判定。
+若甲是铜币，乙与甲在是铜的这一点上相同，就可把铜的两项后果同时用于两物。按原例，二者加热到摄氏 1085 度都会熔，用锋利的金刚石刮擦都会留痕。
 
 ~~~text
-∀(X, C, D : 𝒰) (o : C → X → Prop) (s : D → X → Prop) . (∀(a, b : X) . agrees(o, a, b) ⟶ agrees(s, a, b)) ↔ (∀(d : D) . ∃(decode : (C → Prop) → Prop) . ∀(x : X) . s(d, x) ↔ decode(λ(c : C) . o(c, x)))
+∀(O : 𝒰) (copper, scratchedByDiamond : O → Prop) (meltsAtCelsius : O → ℕ → Prop) (coin, other : O) . (∀(z : O) . copper(z) ⟶ meltsAtCelsius(z,1085) ∧ scratchedByDiamond(z)) ⟶ copper(coin) ⟶ (copper(coin) ↔ copper(other)) ⟶ (meltsAtCelsius(coin,1085) ∧ meltsAtCelsius(other,1085)) ∧ (scratchedByDiamond(coin) ∧ scratchedByDiamond(other))
 ~~~
 
-**范围**　判定用任意集合上的谓词，不要求有可执行算法或原语言中的定义。
+**范围**　这里已有适用的普通描述，直接使用第 227 页列出的后果。1085 度是这一例子的加热条件。
 
-## 给可替换谓词划定范围
+## 错过航班、改掉姓氏和更换部分
 
-[第六章第 228 页注 15 至第 230 页，参看第 77 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=241>)
+[第六章第 218、221、228–231 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=241>)
 
-> Leibniz’s Law
+> loss of surname
 
-布兰顿在注 15 留下把涉及模态的谓词再分组的可能。若以不曾乘机来分开鲍勃和某次行程的旅客，就须承认这项区别属于同一者应当共有的性质。
+第 228 页注 15 仍容许讨论哪些模态谓词可以据同指互换。下一页从乘机和改姓看两种计数的条件，再把这一步用于以部分之和规定「对象」的方案。第 231 页讨论特定材料可能构成什么时，保留了构成与同一的区别。
 
 ### 3895
 
-推论　[`partitionCheck`](../../PhilosophyLean/Brandom.lean#L2189)
+例证　[`missingTheFlight`](../../PhilosophyLean/Brandom.lean#L2160)
 
-若保留的句框都容许同指替换，那么在已当成同指的两个词间作出区分的句框都得剔除。
+若错过航班，鲍勃还在，该趟旅客 Procyon 却不在了。只晚起飞十分钟，Procyon 仍在。若准许在错过航班的假设下据同指换名，便能判两者不同指。若仍坚持同指，就得限制这种换名。
 
 ~~~text
-∀(X, K, O : 𝒰) (name : X → O) (frame : K → X → Prop) (keep : K → Prop) . (∀(k : K) . keep(k) ⟶ respects(name, frame(k))) ⟶ (∀(a, b : X) . name(a) = name(b) ⟶ (∀(k : K) . frame(k, a) ⟶ ¬frame(k, b) ⟶ ¬keep(k)))
+∀(N, O, H : 𝒰) (ref : N → O) (remains : N → H → Prop) (allowed : H → Prop) (bob, procyon : N) (miss, delay : H) . (∀(h : H) (x, y : N) . allowed(h) ⟶ ref(x) = ref(y) ⟶ remains(x,h) ⟶ remains(y,h)) ⟶ remains(bob,miss) ⟶ ¬remains(procyon,miss) ⟶ remains(procyon,delay) ⟶ miss ≠ delay ∧ (allowed(miss) ⟶ ref(bob) ≠ ref(procyon)) ∧ (ref(bob) = ref(procyon) ⟶ ¬allowed(miss))
 ~~~
 
-**范围**　若同指本身正待检验，须另有分组理由，才不会按待证结论分组。
+**范围**　第 221 页 P1 说鲍勃从未乘机从匹兹堡到旧金山，注 8 另举晚起飞十分钟。这里从第 229 页取错过航班的说法，并依第 228 页注 15 交代换名所需的条件。
 
 ### 3896
 
-反例　[`globalNotEach`](../../PhilosophyLean/Brandom.lean#L2198)
+例证　[`bobAndTheSurnameCriterion`](../../PhilosophyLean/Brandom.lean#L2172)
 
-两表对每位候选都有成立处，某处给出相反判断，仍可对另一候选在全部情形下一致。
+若鲍勃改用单名而不再有姓，他仍是原来那个人，却不再落在按姓氏归并的单位之下。承认这种持存条件可以同指代换，就可判明两项所指有别。
 
 ~~~text
-∃(a, b : 𝔹 → 𝔹 → Prop) . (∀(x : 𝔹) . ∃(w : 𝔹) . a(x, w)) ∧ (∀(x : 𝔹) . ∃(w : 𝔹) . b(x, w)) ∧ (∃(x, w : 𝔹) . a(x, w) ∧ ¬b(x, w)) ∧ (∃(y : 𝔹) . ∀(w : 𝔹) . a(y, w) ↔ b(y, w))
+∀(N, O, H : 𝒰) (ref : N → O) (remains : N → H → Prop) (allowed : H → Prop) (hasSurname : H → Prop) (person, surperson : N) (losesSurname : H) . (∀(h : H) (x, y : N) . allowed(h) ⟶ ref(x) = ref(y) ⟶ remains(x,h) ⟶ remains(y,h)) ⟶ (∀(h : H) . remains(surperson,h) ⟶ hasSurname(h)) ⟶ allowed(losesSurname) ⟶ remains(person,losesSurname) ⟶ ¬hasSurname(losesSurname) ⟶ ¬remains(surperson,losesSurname) ∧ ref(person) ≠ ref(surperson)
 ~~~
 
-**范围**　要对所有跨类别词的个案排除同一，须把差异落实到每对所指。
+**范围**　按第 218 页的设定，同姓者同算一个 surperson。第 229 页先谈改姓，再谈完全不用姓。本式取后一种假设。
 
 ### 3897
 
-例证　[`partsAndStructure`](../../PhilosophyLean/Brandom.lean#L2215)
+例证　[`dispersalAndReplacementOfParts`](../../PhilosophyLean/Brandom.lean#L2185)
 
-可以保留部件清单而改变结构，也能保留结构而替换部件。用一种记录总不能单独恢复另一种。
+把各部分分散，部分之和照旧，原来的物件却可能毁掉。换入同种的一个部分，物件可以照旧，原来那些部分的和却变了。两种持存条件各有另一种保不住的情形，物件同部分之和也有别。
 
 ~~~text
-∃(sumKey, objectKey : 𝔹 × 𝔹 → 𝔹) . (∀(x : 𝔹 × 𝔹) . ∃(y : 𝔹 × 𝔹) . sumKey(y) = sumKey(x) ∧ objectKey(y) ≠ objectKey(x)) ∧ (∀(x : 𝔹 × 𝔹) . ∃(z : 𝔹 × 𝔹) . objectKey(z) = objectKey(x) ∧ sumKey(z) ≠ sumKey(x)) ∧ ¬(∃(f : 𝔹 → 𝔹) . ∀(x : 𝔹 × 𝔹) . objectKey(x) = f(sumKey(x))) ∧ ¬(∃(g : 𝔹 → 𝔹) . ∀(x : 𝔹 × 𝔹) . sumKey(x) = g(objectKey(x)))
+∀(O, H : 𝒰) (remains : O → H → Prop) (whole, sum : O) (disperse, replace : H) . remains(sum,disperse) ⟶ ¬remains(whole,disperse) ⟶ remains(whole,replace) ⟶ ¬remains(sum,replace) ⟶ whole ≠ sum ∧ ¬(∀(h : H) . remains(sum,h) ⟶ remains(whole,h)) ∧ ¬(∀(h : H) . remains(whole,h) ⟶ remains(sum,h))
 ~~~
 
-**范围**　用结构模拟持续判准的一项。重排与换件分别作用在两个独立坐标上。
+**范围**　取第 231 页所说能经受这种替换的物件。布兰顿对分子换掉一个电子后是否仍为同一分子特意有所保留。
 
-## 外延性的两种要求
+## 外延性的两种要求和倾向词的用法
 
-[第六章第 232–233 页，EXT1、EXT2](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=245>)
+[第一章第 71–73 页，参看第六章第 226、232–233 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=244>)
 
-> EXT1
+> fragile or water-soluble
 
-一项检验换入同指词是否保真，另一项检验说法在此世界是否成立只需看这里的事实。作者要说明，诉诸其他可能情形的倾向谓词仍可容许同指替换。
+第 232 至 233 页区分两种外延性。按第一种要求，换同指名称不改变判断。按第二种要求，当前世界的事实已经决定适用与否。布兰顿用易碎、溶于水等倾向词说明可以接受前一要求而仍须考虑别的可能情形。
 
 ### 3898
 
-例证　[`substitution_not_locality`](../../PhilosophyLean/Brandom.lean#L140)
+例证　[`fragilityAndCoreference`](../../PhilosophyLean/Brandom.lean#L177)
 
-处处成立这一性质可对相同对象替换，但两套表在当前世界逐物一致，全域结果仍可能不同。
+在相同的考察范围内，换同指名称说「若轻击便会碎」，判断照旧。若有轻击而未碎的容许情形，换名以后也仍是反例。
 
 ~~~text
-(∀(h : 𝔹 → 𝔹 → Prop) (x, y : 𝔹) . x = y ⟶ throughout(h, x) ⟶ throughout(h, y)) ∧ (∃(h, k : 𝔹 → 𝔹 → Prop) . (∀(x : 𝔹) . h(true, x) ↔ k(true, x)) ∧ throughout(h, true) ∧ ¬throughout(k, true))
+∀(N, O, W : 𝒰) (ref : N → O) (lightlyStruck, breaks : O → W → Prop) (a, b : N) . ref(a) = ref(b) ⟶ ((∀(w : W) . lightlyStruck(ref(a),w) ⟶ breaks(ref(a),w)) ↔ (∀(w : W) . lightlyStruck(ref(b),w) ⟶ breaks(ref(b),w))) ∧ ((∃(w : W) . lightlyStruck(ref(a),w) ∧ ¬breaks(ref(a),w)) ⟶ ¬(∀(w : W) . lightlyStruck(ref(b),w) ⟶ breaks(ref(b),w)))
 ~~~
 
-**范围**　改动另一世界的记录即可。取全称只是依赖别处资料的一种做法。
+**范围**　用第 226 页对易碎的说明举例。这里把轻击、破碎当作同一对象在有关情形下的性质，承认第一种外延性。
 
 ### 3899
 
-例证　[`localOpaque`](../../PhilosophyLean/Brandom.lean#L2233)
+概念与条件　[`fragilityBeyondThePresentWorld`](../../PhilosophyLean/Brandom.lean#L2196)
 
-反过来，句框只读本地记录，也可在某处区分同指词。
+若对同一物的两份说明在指定的本地事实上相合，一份里轻击总会碎，另一份里却有轻击未碎的可能，便不能仅凭这些本地事实判定这一倾向。
 
 ~~~text
-∃(reference : 𝔹 × 𝔹 → 𝔹) (sentence : 𝔹 × 𝔹 → 𝔹 × 𝔹 → Prop) . (∀(x : 𝔹 × 𝔹) . localAt(π₁, sentence(x))) ∧ (∃(w, x, y : 𝔹 × 𝔹) . reference(x) = reference(y) ∧ sentence(x, w) ∧ ¬sentence(y, w))
+∀(M, W : 𝒰) (sameLocalFacts : M → M → Prop) (hit, breaks : M → W → Prop) (a, b : M) . sameLocalFacts(a,b) ⟶ (∀(w : W) . hit(a,w) ⟶ breaks(a,w)) ⟶ (∃(w : W) . hit(b,w) ∧ ¬breaks(b,w)) ⟶ ¬(∀(m, n : M) . sameLocalFacts(m,n) ⟶ ((∀(w : W) . hit(m,w) ⟶ breaks(m,w)) ↔ (∀(w : W) . hit(n,w) ⟶ breaks(n,w))))
 ~~~
 
-**范围**　额外读取词的写法。例子适用于这样的句框，不直接归类为普通对象性质。
+**范围**　第 233 页的第二种外延性要求只由此世界的事实决定。这里把能保全所说的本地事实而改变虚拟条件的情形作为前提，须另外说明怎样划出这些事实。
 
-## 日常词的所指与科学图景
+## 回到两种图景的同指解释
 
-[第六章第 234–235 页，参看第 228 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=246>)
+[第一章第 62、77–80 页，参看第六章第 228–229、234–235 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=246>)
 
-> auxiliary hypotheses
+> manifest image
 
-本章最后回到塞拉斯的两项主张。若描述带有这些模态后果，能否仍把日常对象一一认作科学图景里的对象，取决于前面说明的替换和持续条件。
+第六章末尾把持存判准接回第一章。若日常图景的所指在科学图景中也都可指明，至少有些同一式看来就要跨过不同的个体化条件。两边在同一假设下对事物能否存续说法有别，还须回到第 228 页注 15 对替换范围的限定。两种主张若相冲突，布兰顿选择保留塞拉斯对范畴的解释。
 
 ### 3900
 
-推论　[`clash`](../../PhilosophyLean/Brandom.lean#L2245)
+推论　[`collisionOfTheTwoKantianThemes`](../../PhilosophyLean/Brandom.lean#L2211)
 
-设同指保证普通描述一致，且每次倾向适用都有足以保证该倾向的普通描述。给定一个日常词，若对每个科学候选词，都有一项倾向适用于这个日常词却不适用于该候选词，就不存在覆盖所有日常词的同指对应。
+取一个日常词项，假定它和每一个科学词项在持存条件上都有差别。在准许同指替换的情形中，同指项所说的东西必须同存同亡。要保住同指要求，就得为这个日常词找到一个同指的科学词，二者的每一项持存差异都在准许替换的范围之外。若每个科学词和这个日常词之间都还有一项持存差异落在准许替换的范围内，同指要求就不能成立。
 
 ~~~text
-∀(X, C, D, M, S, O : 𝒰) (ordinary : M → X) (science : S → X) (ref : X → O) (o : C → X → Prop) (s : D → X → Prop) . (∀(a, b : X) . ref(a) = ref(b) ⟶ agrees(o, a, b)) ⟶ (∀(d : D) (x : X) . s(d, x) ⟶ (∃(c : C) . o(c, x) ∧ (∀(y : X) . o(c, y) ⟶ s(d, y)))) ⟶ (∀(m : M) . (∀(t : S) . ∃(d : D) . s(d, ordinary(m)) ∧ ¬s(d, science(t))) ⟶ ¬imageCoverage(λ(u : M) . ref(ordinary(u)), λ(t : S) . ref(science(t))))
+∀(N, O, H : 𝒰) (manifest, scientific : N → Prop) (ref : N → O) (remains : N → H → Prop) (admitted : H → Prop) (m : N) . manifest(m) ⟶ (∀(h : H) (u, v : N) . admitted(h) ⟶ ref(u) = ref(v) ⟶ remains(u,h) ⟶ remains(v,h)) ⟶ (∀(s : N) . scientific(s) ⟶ (∃(h : H) . dividesOnSurvival(remains,m,s,h))) ⟶ ((∀(v : N) . manifest(v) ⟶ (∃(s : N) . scientific(s) ∧ ref(v) = ref(s))) ⟶ (∃(s : N) . scientific(s) ∧ ref(m) = ref(s) ∧ (∃(h : H) . dividesOnSurvival(remains,m,s,h) ∧ ¬admitted(h)) ∧ (∀(h : H) . dividesOnSurvival(remains,m,s,h) ⟶ ¬admitted(h)))) ∧ ((∀(s : N) . scientific(s) ⟶ (∃(h : H) . dividesOnSurvival(remains,m,s,h) ∧ admitted(h))) ⟶ ¬(∀(v : N) . manifest(v) ⟶ (∃(s : N) . scientific(s) ∧ ref(v) = ref(s))))
 ~~~
 
-**范围**　须对每一候选提供差异，且第 228 页注 14 需加强到逐实例覆盖。
+**范围**　N 只收确有所指的词项。两项在同一假设下说到的东西一存一亡，就记为一处持存差异。布兰顿在第 234 页把这种反证用回第一章。第 228 页注 15 所留的余地，正在于同指替换的范围应划在哪里。
 
-## 先会说「例示三角性」
+## 用「例示三角性」给三角形的东西分类
 
 [第七章第 238–239、263–264 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=251>)
 
-> Dreieckigkeit
+> ground-level classifications
 
-学习者也可以先把长串「例示三角性」当作辨认图形的整句来用。等到真的会把性质与例示分开来讲，已有的谓词用法才显出它在解释中的先后地位。
+布兰顿引塞拉斯谈从形容词构成抽象名词，接着设想按伯格曼的意思，先学会对三角形的东西说「例示三角性」。若初学者就这样给东西分类，这一整串话已经在起谓词的作用。第 264 页重提此例，转而考察懂得「三角性」的构词和用法需要什么。
 
 ### 3902
 
-例证　[`surfaceOrder`](../../PhilosophyLean/Brandom.lean#L2642)
+例证　[`bergmannianClassification`](../../PhilosophyLean/Brandom.lean#L2454)
 
-可使长说法在时刻 0 已出现，短说法在 0 未出现而在 1 出现。规定分析性用法要求基本分类，两套安排中每一时刻所掌握的用法都连同所要求的用法一起掌握，有长说法时都掌握基本分类。两套安排下基本分类都从 0 首次掌握，分析性用法一套在 1 首次掌握，另一套在 0 首次掌握。
+初学者会对三角形的东西说「例示三角性」，还不会说「是三角形的」。若前一说法同后一说法等值，以这种方式正确应用它就已在作基本分类，那么他已经有一个起这作用的表达，尽管用的字眼不同。
 
 ~~~text
-∃(longForm, shortForm : ℕ → Prop) (master : 𝔹 → ℕ → 𝔹 → Prop) (requires : 𝔹 → 𝔹 → Prop) . longForm(0) ∧ ¬shortForm(0) ∧ shortForm(1) ∧ requires(true, false) ∧ (∀(route : 𝔹) (t : ℕ) . closedUnder(master(route, t), requires)) ∧ (∀(route : 𝔹) (t : ℕ) . longForm(t) ⟶ master(route, t, false)) ∧ earliest(master(true), false, 0) ∧ earliest(master(true), true, 1) ∧ earliest(master(false), false, 0) ∧ earliest(master(false), true, 0)
+∀(A, E : 𝒰) (responds, classifies : A → E → Prop) (equivalent : E → E → Prop) (a : A) (long, short : E) . responds(a,long) ⟶ ¬responds(a,short) ⟶ equivalent(long,short) ⟶ (∀(e : E) . responds(a,e) ⟶ equivalent(e,short) ⟶ classifies(a,e)) ⟶ (∃(e : E) . e ≠ short ∧ classifies(a,e) ∧ equivalent(e,short))
 ~~~
 
-**范围**　把能说某个词串与理解内部作用分开记录。所给时间表只说明先后可以怎样安排。
+**范围**　第 239 页把「例示三角性」整个看作起谓词作用的表达。要懂得其中的抽象名词还得会做下条所说的事。
 
 ### 3918
 
-推论　[`firstMastery`](../../PhilosophyLean/Brandom.lean#L2629)
+推论　[`dependenceOfPropertyTalk`](../../PhilosophyLean/Brandom.lean#L2441)
 
-若每个时刻已掌握的能力都包含各自先决条件，沿有限依赖链追溯，条件初次具备的时间不晚于依赖它的能力。
+说到例示关系而懂得其中的「三角性」，就得会用相应谓词分类。若可以学会分类而还没有学会用这个名词，便可见懂得例示说法有所依赖，反过来的依赖不成立。
 
 ~~~text
-∀(X : 𝒰) (master : ℕ → X → Prop) (required : X → X → Prop) . (∀(t : ℕ) . closedUnder(master(t), required)) ⟶ (∀(a, b : X) . Chain(required, a, b) ⟶ (∀(m, n : ℕ) . earliest(master, a, m) ⟶ earliest(master, b, n) ⟶ n ≤ m))
+∀(A : 𝒰) (classifies, understandsNominalization, usesExemplification : A → Prop) . (∀(a : A) . usesExemplification(a) ⟶ understandsNominalization(a)) ⟶ (∀(a : A) . understandsNominalization(a) ⟶ classifies(a)) ⟶ (∃(a : A) . classifies(a) ∧ ¬understandsNominalization(a)) ⟶ (∀(a : A) . usesExemplification(a) ⟶ classifies(a)) ∧ ¬(∀(a : A) . classifies(a) ⟶ usesExemplification(a))
 ~~~
 
-**范围**　允许同时具备。并未由两种说法真值相同推定学习顺序。
+**范围**　这里把可能的学习阶段纳入考察。两句话用来断定的内容相同，是布兰顿同意伯格曼的地方。
 
-## 英语从未出现也能谈三角性
+## 从提到英语词到用英语词举例
 
-[第七章第 239–244 页，点引号及举例的符号设计原则](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=256>)
+[第七章第 239、242、244 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=251>)
 
-> English speakers
+> even if the English language had
 
-直接引述英语字样会在翻译和反事实里碰壁。塞拉斯用点引号把眼前的表达拿作样本，归在一起的是起相同作用的表达。第 243 页还涉及语言入口、语言内转移和语言出口各自的规范。
+布兰顿复述塞拉斯给卡尔纳普提出的翻译困难。若英语从未出现，「三角性是一种性质」仍旧为真，提到英语词 triangular 的那句却受影响。塞拉斯给表达式加点引号，用它示范一类用法。「•triangular•」是个普通名词，可以说德语的 dreieckig 是其中一员。
 
 ### 3903
 
-例证　[`absentEnglish`](../../PhilosophyLean/Brandom.lean#L2270)
+例证　[`triangularWithoutEnglish`](../../PhilosophyLean/Brandom.lean#L2244)
 
-可使一处英德两词都在场，另一处只有德语词在场。被算作谓词的词都在场，后一处德语词是谓词、英语词不是。两处各取任一词作样本，都有与之同职的词在场，且在场的同职词都是谓词。
+在没有英语的情形下，只要德语 dreieckig 在用，起着英语 triangular 所示的作用，又凡起这作用的在用表达都是形容词，就有这样的形容词，却找不到那一个在用的英语词。
 
 ~~~text
-∃(present : 𝔹 → 𝔹 → Prop) (role : 𝔹 → 𝟙) (predicate : 𝔹 → 𝔹 → Prop) . present(true, true) ∧ present(true, false) ∧ ¬present(false, true) ∧ present(false, false) ∧ (∀(w, t : 𝔹) . predicate(w, t) ⟶ present(w, t)) ∧ ¬predicate(false, true) ∧ predicate(false, false) ∧ (∀(w, s : 𝔹) . (∃(t : 𝔹) . present(w, t) ∧ sameRole(role, s, t)) ∧ (∀(t : 𝔹) . present(w, t) ⟶ sameRole(role, s, t) ⟶ predicate(w, t)))
+∀(E : 𝒰) (inUse, adjective : E → Prop) (sameRole : E → E → Prop) (triangular, dreieckig : E) . ¬inUse(triangular) ⟶ inUse(dreieckig) ⟶ sameRole(dreieckig,triangular) ⟶ (∀(e : E) . inUse(e) ⟶ sameRole(e,triangular) ⟶ adjective(e)) ⟶ (∃(e : E) . inUse(e) ∧ sameRole(e,triangular) ∧ adjective(e)) ∧ ¬(∃(e : E) . inUse(e) ∧ e = triangular ∧ adjective(e))
 ~~~
 
-**范围**　由评估者提供英语样本，同职已假定。样本本身无须在被谈的场合出现。
+**范围**　英语样本由作说明时的语言提供。第 244 页还提到另一种情形，连一个现实的语言社群也没有，这时要另谈可能的语言。
+
+## 以点引号里的语词作分类的样本
+
+[第七章第 242–244、250 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=255>)
+
+> the conceptual role e plays in its home language
+
+点引号里出现的是一个具体语词。知道这个词在本来语言中怎么用，才知道哪些表达式同它起一样的作用。布兰顿依塞拉斯的脚注举出进入语言、在语言内推论和由语言转入行动三种过渡，说明这里比较的是支配用法的规范。
 
 ### 3904
 
-概念与条件　[`quotationTest`](../../PhilosophyLean/Brandom.lean#L2290)
+概念与条件　[`exampleAndExpressionType`](../../PhilosophyLean/Brandom.lean#L2255)
 
-两样本在选定检验上相合，当且仅当以任一样本分类后，对类中所有成员所作的每种全称判断都相同。
+点引号里的语词用它所属的型来示范一种作用。换写一次，若样本所属的型没变，原来的型本身仍受这个普通名词统摄，其他型归不归它管也照旧。
 
 ~~~text
-∀(T, I : 𝒰) (test : I → T → Prop) (keep : I → Prop) (x, y : T) . similar(test, keep, x, y) ↔ (∀(p : T → Prop) . (∀(t : T) . similar(test, keep, x, t) ⟶ p(t)) ↔ (∀(t : T) . similar(test, keep, y, t) ⟶ p(t)))
+∀(T, E : 𝒰) (typeOf : T → E) (sameRole : E → E → Prop) (fallsUnder : E → T → Prop) . (∀(e : E) (t : T) . fallsUnder(e,t) ↔ sameRole(e,typeOf(t))) ⟶ (∀(e : E) . sameRole(e,e)) ⟶ (∀(t, u : T) . typeOf(t) = typeOf(u) ⟶ fallsUnder(typeOf(t),u) ∧ (∀(e : E) . fallsUnder(e,t) ↔ fallsUnder(e,u)))
 ~~~
 
-**范围**　逆向能取原分类本身作谓词。相似在此按所选检验逐项等值处理。
+**范围**　第 250 页注 19 说明，严格依塞拉斯的术语，所说的型是符号设计型。这里沿用布兰顿行文中较宽的说法。
 
 ### 3905
 
-例证　[`choiceOfTests`](../../PhilosophyLean/Brandom.lean#L2303)
+概念与条件　[`respectsOfFunctionalSimilarity`](../../PhilosophyLean/Brandom.lean#L2272)
 
-可取两组检验，细检包含粗检的所有项目。形容词样本与一项非形容词在粗检下相合，在细检下不合。同这个样本在细检下相合的都是形容词，在粗检下相合的却并非全是形容词。
+若两词的推论规则相合，在什么情况下可以应用它们，或从应用它们到行动的规则却有一处不同，只看推论会把两词归在一起，同时看三种过渡就分开了。
 
 ~~~text
-∃(test : 𝔹 → 𝔹 × 𝔹 → Prop) (coarse, fine : 𝔹 → Prop) (adjective : 𝔹 × 𝔹 → Prop) (a, b : 𝔹 × 𝔹) . (∀(i : 𝔹) . coarse(i) ⟶ fine(i)) ∧ similar(test, coarse, a, b) ∧ ¬similar(test, fine, a, b) ∧ adjective(a) ∧ ¬adjective(b) ∧ (∀(t : 𝔹 × 𝔹) . similar(test, fine, a, t) ⟶ adjective(t)) ∧ ¬(∀(t : 𝔹 × 𝔹) . similar(test, coarse, a, t) ⟶ adjective(t))
+∀(E, N : 𝒰) (entry, inference, exitRule : E → N → Prop) (e, f : E) . (∀(n : N) . inference(e,n) ↔ inference(f,n)) ⟶ ((∃(n : N) . ¬(entry(e,n) ↔ entry(f,n))) ∨ (∃(n : N) . ¬(exitRule(e,n) ↔ exitRule(f,n)))) ⟶ ¬((∀(n : N) . inference(e,n) ↔ inference(f,n)) ⟶ (∀(n : N) . (entry(e,n) ↔ entry(f,n)) ∧ (inference(e,n) ↔ inference(f,n)) ∧ (exitRule(e,n) ↔ exitRule(f,n))))
 ~~~
 
-**范围**　检验项目直接决定归类。用哪些实践规范分开它们需要具体说明。
+**范围**　布兰顿说，同职要看在哪些方面比较。这里把脚注提到的三种过渡分别写出，结论以确有这种差别为条件。
 
 ### 3906
 
-推论　[`interchangeable_samples`](../../PhilosophyLean/Brandom.lean#L157)
+推论　[`roleEquivalenceAndClassification`](../../PhilosophyLean/Brandom.lean#L190)
 
-若两样本作用相同，拿第三个表达来比，归入第一类当且仅当也归入第二类。
+起同样的作用若是等价关系，两种表达式同职，拿任何一种来示范都划出同一类。反过来，若所分的一类相同，第一种表达式本身就在第二种所示的一类里。
 
 ~~~text
-∀(T, R : 𝒰) (role : T → R) (x, y : T) . sameRole(role, x, y) ⟶ (∀(z : T) . sameRole(role, x, z) ↔ sameRole(role, y, z))
+∀(E : 𝒰) (sameRole : E → E → Prop) . (∀(e : E) . sameRole(e,e)) ⟶ (∀(e, f : E) . sameRole(e,f) ⟶ sameRole(f,e)) ⟶ (∀(e, f, g : E) . sameRole(e,f) ⟶ sameRole(f,g) ⟶ sameRole(e,g)) ⟶ (∀(e, f : E) . sameRole(e,f) ↔ (∀(g : E) . sameRole(g,e) ↔ sameRole(g,f)))
 ~~~
 
-**范围**　同职直接定义为角色值相等，可作对称、传递替换。
+**范围**　归类只须用到表达式之间的关系。第 242 页另说可以借这个关系引进抽象单称词。
 
 ### 3907
 
-推论　[`changeIllustration`](../../PhilosophyLean/Brandom.lean#L2326)
+推论　[`translatingTheIllustration`](../../PhilosophyLean/Brandom.lean#L2286)
 
-在固定范围内换用同职样本，既有同类实例又全都满足谓词的判断不变。
+若英语 triangular 与德语 dreieckig 同职，两边用点引号各自举例，说这一类表达式都是形容词，所得的判断彼此可推。
 
 ~~~text
-∀(T, R : 𝒰) (domain : T → Prop) (role : T → R) (a, b : T) . sameRole(role, a, b) ⟶ (∀(p : T → Prop) . distributed(domain, role, a, p) ↔ distributed(domain, role, b, p))
+∀(E : 𝒰) (role : E → E → Prop) (adjective : E → Prop) (triangular, dreieckig : E) . (∀(e : E) . role(e,e)) ⟶ (∀(e, f : E) . role(e,f) ⟶ role(f,e)) ⟶ (∀(e, f, g : E) . role(e,f) ⟶ role(f,g) ⟶ role(e,g)) ⟶ role(triangular,dreieckig) ⟶ ((∀(e : E) . role(e,triangular) ⟶ adjective(e)) ↔ (∀(e : E) . role(e,dreieckig) ⟶ adjective(e)))
 ~~~
 
-**范围**　分配式读法在此另求至少一例，故同类缺席时不会空真。
+**范围**　这里以两词同职为翻译条件。第 239 页提到的普通引号指明的是英语的那个词。
 
-## 狮子的毛色和棋兵的走法
+## 分配式单称词「狮子」和「兵」
 
-[第七章第 245–251 页，尤见第 248 页注 16](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=260>)
+[第七章第 247–250 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=260>)
 
-> non-tawny
+> The pawn cannot castle
 
-把「狮子呈黄褐色」改成复数说法，仍须解释为什么偶见不同毛色不推翻它。棋兵不能参加王车易位取决于棋规，木料与走过哪些棋步都不足以说明。塞拉斯按后一例解释语言表达的分配式单称词。
+塞拉斯从 the lion 谈到 the pawn。把用这类单称词说的话换成复数说法，是为了说明它们怎样分指狮子和棋兵。布兰顿特意停下来区别两种复数说法。「狮子的毛色黄褐」容有例外，「兵不能参加王车易位」则要查什么样的棋步合乎规则。
 
 ### 3909
 
-例证　[`genericExceptions`](../../PhilosophyLean/Brandom.lean#L2394)
+例证　[`tawnyLionsAndExceptions`](../../PhilosophyLean/Brandom.lean#L2321)
 
-任给例外数 n，令最常规的一例满足谓词，另外 n 例都不满足，按最高常规程度选取仍得到肯定。
+按「the lion 是黄褐色的」同「狮子是黄褐色的」互释的办法，若前句为真而有一头狮子并非黄褐色，复数说法仍成立，「每头狮子都是黄褐色的」却不成立。
 
 ~~~text
-∀(n : ℕ) . ∃(k, f : ℕ → Prop) . ordinarily(id, k, f) ∧ selected(id, k, 0) ∧ f(0) ∧ (∀(i : ℕ) . i < n ⟶ k(i + 1) ∧ ¬f(i + 1)) ∧ (∀(i : ℕ) . k(i) ⟶ i ≤ n) ∧ (∀(i : ℕ) . k(i) ⟶ f(i) ⟶ i = 0)
+∀(A : 𝒰) (lion, tawny : A → Prop) (generic : (A → Prop) → (A → Prop) → Prop) (theLionTawny : Prop) . (theLionTawny ↔ generic(lion,tawny)) ⟶ theLionTawny ⟶ (∃(x : A) . lion(x) ∧ ¬tawny(x)) ⟶ generic(lion,tawny) ∧ ¬(∀(x : A) . lion(x) ⟶ tawny(x))
 ~~~
 
-**范围**　这是第一章选择办法的应用，非自然类通称的完整语义。允许例外多过正例。
+**范围**　第 248 页及第 249 页注 17 只指明通称可容例外。布兰顿还举蜉蝣为例，提醒读者不能径按多数解释。
 
 ### 3910
 
-反例　[`pawnRecord`](../../PhilosophyLean/Brandom.lean#L2405)
+例证　[`castlingAndWoodenPawns`](../../PhilosophyLean/Brandom.lean#L2331)
 
-有两枚木制的棋子，每枚都走过标为 false 的一步。两套棋规都容许所有已走的步，标为 true 的一步在第一套中一律禁止，在第二套中一律允许。只凭材质和棋谱，没有一种判法能对两套规则都判准这一步是否一律禁止。
+棋规规定兵不能参加王车易位，却没有规定棋兵得用木料做。在分配式单称词 the pawn 的用法里，便可以说兵不能参加王车易位，不能照样说兵是木制的。实有的一枚木兵倒兼有这两项性质。
 
 ~~~text
-∃(wood : 𝔹 → Prop) (played, a, b : 𝔹 → 𝔹 → Prop) . (∀(pawn : 𝔹) . wood(pawn)) ∧ (∀(pawn : 𝔹) . played(pawn, false)) ∧ (∀(p, m : 𝔹) . played(p, m) ⟶ a(p, m) ∧ b(p, m)) ∧ (∀(p : 𝔹) . ¬a(p, true)) ∧ (∀(p : 𝔹) . b(p, true)) ∧ ¬(∃(test : (𝔹 → Prop) → (𝔹 → 𝔹 → Prop) → Prop) . (test(wood, played) ↔ (∀(p : 𝔹) . ¬a(p, true))) ∧ (test(wood, played) ↔ (∀(p : 𝔹) . ¬b(p, true))))
+∀(P : 𝒰) (pawn, mayCastle, wooden : P → Prop) (determinedByRole, supportsDST : (P → Prop) → Prop) . (∀(f : P → Prop) . supportsDST(f) ↔ determinedByRole(f)) ⟶ (∀(f : P → Prop) (p : P) . determinedByRole(f) ⟶ pawn(p) ⟶ f(p)) ⟶ determinedByRole((λ(p : P) . ¬mayCastle(p))) ⟶ ¬determinedByRole(wooden) ⟶ (∃(p : P) . pawn(p) ∧ wooden(p)) ⟶ supportsDST((λ(p : P) . ¬mayCastle(p))) ∧ ¬supportsDST(wooden) ∧ (∃(p : P) . pawn(p) ∧ wooden(p) ∧ ¬mayCastle(p))
 ~~~
 
-**范围**　变动的是规则。棋兵的现实走法用来给这项区分以内容。
+**范围**　supportsDST 记哪项性质能按兵在棋局里的作用归给 the pawn。第 249 页还举了棋子不到一英寸高这种偶然的特征。
 
 ### 3911
 
-推论　[`distributedOrOne`](../../PhilosophyLean/Brandom.lean#L2421)
+推论　[`distributiveReferenceToPawns`](../../PhilosophyLean/Brandom.lean#L2346)
 
-对每种测试，分配判断同单独测试某一件东西等值，当且仅当该件在范围内、与样本同职而且是唯一这样的实例。
+若「兵」分指的正是普通名词 pawn 所适用的棋子，两枚不同的兵已足以排除它只指某一枚棋子。若各兵的部分之和自身并非一枚兵，所分指的也不包括这个和。
 
 ~~~text
-∀(T, R : 𝒰) (domain : T → Prop) (role : T → R) (s, d : T) . (∀(p : T → Prop) . distributed(domain, role, s, p) ↔ p(d)) ↔ domain(d) ∧ sameRole(role, s, d) ∧ (∀(t : T) . domain(t) ⟶ sameRole(role, s, t) ⟶ t = d)
+∀(O : 𝒰) (pawn, distributiveRef : O → Prop) (a, b, sum : O) . (∀(x : O) . distributiveRef(x) ↔ pawn(x)) ⟶ pawn(a) ⟶ pawn(b) ⟶ a ≠ b ⟶ ¬pawn(sum) ⟶ ¬distributiveRef(sum) ∧ ¬(∃(p : O) . ∀(x : O) . distributiveRef(x) ↔ x = p)
 ~~~
 
-**范围**　允许专测是否就是该件。把诸项合成一个部分之和会另改所指。
+**范围**　第 249 至 250 页把分指同另取部分之和相比。这里写所指范围，至于怎样对它们作通称判断，要看所说的性质。
 
-## 用点引号构成的表达再做样本
+## 再以分配式单称词为样本
 
-[第七章第 250 页注 19、第 252–254 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=266>)
+[第七章第 242、250–254 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=266>)
 
-> meta-metalinguistic
+> Triangularity is a quality
 
-第 254 页的两种「三角性」须看排印层次。一处用 triangular 示范形容词，另一处把以它组成的分配式单称词整体拿来示范。于是两句肯定与否定落在不同层上。
+第 253 至 254 页转引塞拉斯《抽象实体》。用 lion 做样本，所分的是普通名词。把整个 the lion 放入点引号，所分的就是分配式单称词。「三角性」的两个读法也要看里面举的是什么例子。
 
 ### 3912
 
-推论　[`nestedQuotation`](../../PhilosophyLean/Brandom.lean#L2454)
+概念与条件　[`lionAndTheLion`](../../PhilosophyLean/Brandom.lean#L2358)
 
-若同职保持文法类别，原样本归类等同于读出自身类别。拿分配式单称词再作样本，就归到这种单称词一类。
+lion 是普通名词，从它可构成分配式单称词 the lion。若同职表达保有这两种相应的语法地位，同 lion 同职的都是普通名词，同 the lion 同职的都是分配式单称词。
 
 ~~~text
-∀(T, R : 𝒰) (role : T → R) (c : T → Category) . (∀(t, u : T) . role(t) = role(u) ⟶ c(t) = c(u)) ⟶ (∀(s : T) (k : Category) . (asCategory(role, c, inl(s), k) ↔ c(s) = k) ∧ (asCategory(role, c, inr(s), k) ↔ k = dst))
+∀(E : 𝒰) (commonNoun, distributiveTerm : E → Prop) (formDST : E → E) (role : E → E → Prop) (lion : E) . commonNoun(lion) ⟶ (∀(x : E) . commonNoun(x) ⟶ distributiveTerm(formDST(x))) ⟶ (∀(x, y : E) . role(x,y) ⟶ ((commonNoun(x) ↔ commonNoun(y)) ∧ (distributiveTerm(x) ↔ distributiveTerm(y)))) ⟶ (∀(x : E) . role(x,lion) ⟶ commonNoun(x)) ∧ (∀(x : E) . role(x,formDST(lion)) ⟶ distributiveTerm(x))
 ~~~
 
-**范围**　用两种带标记的输入保存层次，第二层的文法类别由构造指定。注 19 还区分词型和符号设计型。
+**范围**　先从普通名词构成 the lion，才把所成的整个单称词拿来另作样本。第 253 页将这个步骤同解释「狮性是一种类」的步骤分开。
 
 ### 3913
 
-推论　[`twoTriangularities`](../../PhilosophyLean/Brandom.lean#L2476)
+概念与条件　[`triangularityAtTwoLevels`](../../PhilosophyLean/Brandom.lean#L2370)
 
-设同职项的文法类别相同，原样本为形容词。第一层是形容词而非分配式单称词，第二层是分配式单称词而非形容词。
+拿 triangular 来举例，同职项都是谓词，不是分配式单称词。先加点引号再冠以 the，用所得表达来举例，同职项都是分配式单称词，不是谓词。依这两类语法作用互斥的条件，两种样本就不能同职。
 
 ~~~text
-∀(T, R : 𝒰) (role : T → R) (c : T → Category) . (∀(t, u : T) . role(t) = role(u) ⟶ c(t) = c(u)) ⟶ (∀(s : T) . c(s) = adjective ⟶ asCategory(role, c, inl(s), adjective) ∧ ¬asCategory(role, c, inl(s), dst) ∧ asCategory(role, c, inr(s), dst) ∧ ¬asCategory(role, c, inr(s), adjective))
+∀(E : 𝒰) (predicative, dst : E → Prop) (dot, formThe : E → E) (role : E → E → Prop) (triangular : E) . predicative(triangular) ⟶ (∀(x : E) . dst(formThe(dot(x)))) ⟶ (∀(x : E) . predicative(x) ⟶ ¬dst(x)) ⟶ (∀(x, y : E) . role(x,y) ⟶ ((predicative(x) ↔ predicative(y)) ∧ (dst(x) ↔ dst(y)))) ⟶ (∀(x : E) . role(x,triangular) ⟶ predicative(x) ∧ ¬dst(x)) ∧ (∀(x : E) . role(x,formThe(dot(triangular))) ⟶ dst(x) ∧ ¬predicative(x)) ∧ ¬role(triangular,formThe(dot(triangular)))
 ~~~
 
-**范围**　证明依赖两类标记确实不同。第 254 页关于函数和对象的解释还需进一步论证。
+**范围**　第 254 页的「三角性」第二义多了一层元语言。塞拉斯还把两义分配给函数和对象，布兰顿认为这一步仍难说明。
 
-## 再给例示关系起个名字
+## 把「例示」另行命名和把「摹画」另行陈述
 
 [第七章第 255–257 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=267>)
 
-> Bradleyan
+> Bradleyan regress
 
-若谓述还须靠另一个名为例示的关系把名称接到一起，这个关系与其余项又待接合。若用已经会理解图示关系来说明怎样理解图示，则回到了起点。
+塞拉斯把伯格曼的主张同他所读的《逻辑哲学论》相比。说路德维希比古斯塔夫敏锐，伯格曼要提到两位当事者和他们所例示的关系。给「例示」再添一个名称，连接这些项仍需例示。另一种说法靠名字的排列摹画事实，若又用一句话陈述这种摹画关系，听者要懂这句话已得会把陈述同事实联系起来。
 
 ### 3914
 
-推论　[`deferredGround`](../../PhilosophyLean/Brandom.lean#L2504)
+推论　[`namingExemplificationAgain`](../../PhilosophyLean/Brandom.lean#L2394)
 
-若一批待解任务没有一项已直接解决，且每项都还需要其中某一项，那么没有有限深度足够完成其中任一项。
+把路德维希、古斯塔夫和「比……敏锐」列在一起，还要说明这几项怎样联结。若把「例示」添到所列各项中又须说明它们怎样联结，添多少次都还要用这种关系。
 
 ~~~text
-∀(X : 𝒰) (given, pending : X → Prop) (requires : X → X → Prop) . (∀(x : X) . pending(x) ⟶ ¬given(x)) ⟶ (∀(x : X) . pending(x) ⟶ (∃(y : X) . requires(x, y) ∧ pending(y))) ⟶ (∀(n : ℕ) (x : X) . pending(x) ⟶ ¬grounded(given, requires, n, x))
+∀(T : 𝒰) (ludwig, gustav, subtler, exemplification : T) (needsTie : List(T) → Prop) . needsTie([ludwig,gustav,subtler]) ⟶ (∀(ts : List(T)) . needsTie(ts) ⟶ needsTie([exemplification] ++ ts)) ⟶ (∀(n : ℕ) . needsTie(nameNexus(exemplification,[ludwig,gustav,subtler],n)))
 ~~~
 
-**范围**　每一步都要求其依赖任务全解。即使其他辅助任务已完成，仍留下这一项。
+**范围**　有限次添名是对第 255 页后退论证的展开。反复添入的是同一个关系名。
 
 ### 3915
 
-例证　[`regressAndCircle`](../../PhilosophyLean/Brandom.lean#L2519)
+推论　[`picturingPresupposed`](../../PhilosophyLean/Brandom.lean#L2406)
 
-依次从 n 要求 n 加一和始终要求自身，两者都不能从空白基础有限完成。前者没有回路，后者一步就回到自身。
+若听懂那句明说摹画关系的话就得先领会陈述怎样摹画事实，而解释要生效又得先让听者懂得解释所用的话，便不能用这一句给还没有这种领会的听者奠定最初的理解。
 
 ~~~text
-[fresh : ℕ → ℕ → Prop ≔ λ(x, y : ℕ) . y = x + 1] [loop : 𝟙 → 𝟙 → Prop ≔ λ(x, y : 𝟙) . y = x] (∀(n : ℕ) . ¬grounded(λ(x : ℕ) . ⊥, fresh, n, 0)) ∧ (∀(x : ℕ) . ¬Chain(fresh, x, x)) ∧ (∀(n : ℕ) . ¬grounded(λ(x : 𝟙) . ⊥, loop, n, ⋆)) ∧ Chain(loop, ⋆, ⋆)
+∀(A, S : 𝒰) (understands : A → S → Prop) (graspsPicturing : A → Prop) (explicit : S) (teaches : S → A → Prop) . (∀(a : A) . understands(a,explicit) ⟶ graspsPicturing(a)) ⟶ (∀(s : S) (a : A) . teaches(s,a) ⟶ understands(a,s)) ⟶ ¬(∃(a : A) . ¬graspsPicturing(a) ∧ teaches(explicit,a))
 ~~~
 
-**范围**　两种依赖图分别刻画增添关系与借原关系自解的结构。
+**范围**　第 256 页所说的循环牵涉先行理解。只考察依赖这项理解的那一种解说办法。
 
-## 从「这是真的」回到原来的话
+## 从「a 是绿的这件事是真的」推出「a 是绿的」
 
 [第七章第 257–259 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=269>)
 
-> truth-talk
+> that green a is true
 
-塞拉斯把话与世界相接的一步落在实际推论上。由「a 是绿的」为真走到 a 是绿的，布兰顿沿此说明为什么真、断言和对性质的谈论会在此相遇。
+布兰顿引塞拉斯《命名与言说》，先把「a 是绿的是个事实」换成「a 是绿的是真的」，随即要读者看我们由后一句作什么推论。作出这个推论才把论真同世界连起来。布兰顿说明这一诊断如何引出塞拉斯对述谓的解释。
 
 ### 3916
 
-推论　[`truthElimination`](../../PhilosophyLean/Brandom.lean#L2539)
+推论　[`fromAFactToGreen`](../../PhilosophyLean/Brandom.lean#L2418)
 
-若许可每次去掉一层真谓词，就能去掉任意有限层。即使相邻各层真值一致且只接受真的内容，接受零层和一层也可不接受二层。
+从说「a 是绿的」是个事实，先转到说它是真的，再推出「a 是绿的」。若这些推论可以接续，凭后一断言能推出的结论，也就能由最初的事实说法推出。
 
 ~~~text
-(∀(accept : ℕ → Prop) . (∀(n : ℕ) . accept(n + 1) ⟶ accept(n)) ⟶ (∀(n, m : ℕ) . m ≤ n ⟶ accept(n) ⟶ accept(m))) ∧ (∃(accept, holds : ℕ → Prop) . (∀(n : ℕ) . holds(n + 1) ↔ holds(n)) ∧ (∀(n : ℕ) . accept(n) ⟶ holds(n)) ∧ (∀(n : ℕ) . accept(n + 1) ⟶ accept(n)) ∧ accept(1) ∧ accept(0) ∧ ¬accept(2))
+∀(C : 𝒰) (statesFact, statesTrue : C → C) (mayInfer : C → C → Prop) (greenA : C) . (∀(p, q, r : C) . mayInfer(p,q) ⟶ mayInfer(q,r) ⟶ mayInfer(p,r)) ⟶ (∀(p : C) . mayInfer(statesFact(p),statesTrue(p))) ⟶ (∀(p : C) . mayInfer(statesTrue(p),p)) ⟶ mayInfer(statesFact(greenA),greenA) ∧ (∀(q : C) . mayInfer(greenA,q) ⟶ mayInfer(statesFact(greenA),q))
 ~~~
 
-**范围**　前段是反复消去，后段另给接受表。要反向增加承诺还需引入规则。
+**范围**　塞拉斯把由说它真到说出原句这一步看作关键。这里在所取的推论范围内准许接续。
 
-## 把姓名的字体和大小也读进去
+## Jumblese 中古斯塔夫姓名的字体和字号
 
-[第七章第 259–262 页，Jumblese](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=273>)
+[第七章第 259–262 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=273>)
 
-> Jumblese
+> Script-MT-Bold
 
-写古斯塔夫的名字时用特定字体表示他是奥地利人，拿两个姓名的字号大小表示谁比谁细腻。姓名怎样写和怎样排列在这里做了通常由谓词做的事。
+在布兰顿举的写法中，威尔弗里德和古斯塔夫两个名字排在一起，前者写得大，表示前者比后者敏锐。古斯塔夫的名字用特定字体书写，表示他是奥地利人。要再谈这字体，可以把字体名写成另一种字体，明说第一个字体在语言中的作用。
 
 ### 3917
 
-例证　[`layoutMatters`](../../PhilosophyLean/Brandom.lean#L2581)
+例证　[`scriptAndItsName`](../../PhilosophyLean/Brandom.lean#L2429)
 
-按约定写姓名再读回可恢复原陈述，真值也保留。姓名次序不变而字号互换却能翻转真值，故只读姓名序列无法判准。
+照第一种书写约定，以 Script-MT-Bold 写 Gustav，所说的是古斯塔夫为奥地利人。照第二种约定，以 Berlin Sans FB 写 Script-MT-Bold 这个名称，所说的是前一种字体有标示谓词的作用。两项读法合起来还原这两处书写所说的内容。
 
 ~~~text
-∀(N : 𝒰) . (∀(c : Claim(N)) . readNames(writeNames(c)) = some(c)) ∧ (∀(a : N → Prop) (r : N → N → Prop) (c : Claim(N)) . trueLayout(a, r, writeNames(c)) ↔ stated(a, r, c)) ∧ (∃(a : 𝔹 → Prop) (r : 𝔹 → 𝔹 → Prop) (u, v : List(𝔹 × Style)) . map(π₁, u) = map(π₁, v) ∧ readNames(v) = some(subtler(false, true)) ∧ trueLayout(a, r, u) ∧ ¬trueLayout(a, r, v) ∧ ¬(∃(interpret : List(𝔹) → Prop) . ∀(l : List(𝔹 × Style)) . (∃(c : Claim(𝔹)) . readNames(l) = some(c)) ⟶ (interpret(map(π₁, l)) ↔ trueLayout(a, r, l))))
+∀(N, O, F : 𝒰) (ref : N → O) (fontName : F → N) (says : N → F → Prop) (austrian : O → Prop) (marksPredicate : F → Prop) (gustav : N) (scriptMTBold, berlinSansFB : F) . (∀(n : N) . says(n,scriptMTBold) ↔ austrian(ref(n))) ⟶ (∀(f : F) . says(fontName(f),berlinSansFB) ↔ marksPredicate(f)) ⟶ ((says(gustav,scriptMTBold) ∧ says(fontName(scriptMTBold),berlinSansFB)) ↔ (austrian(ref(gustav)) ∧ marksPredicate(scriptMTBold)))
 ~~~
 
-**范围**　只编码一种一元判断和一种有方向的比较。字体本身作为谈论对象另需名称。
+**范围**　公式里的书写判断取所说内容的真值。第 261 页后一处所写的名字属于明说语言用法的元语言。
 
-## 从样本到句法分类
+## 从形容词的用法学会谈性质
 
-[第七章第 264 页、注 39，参看第 244 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=276>)
+[第七章第 238、242–244、250、263–265 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=276>)
 
-> predicate-adjectives
+> PP-sufficiency claim
 
-第 264 页赞成可以从会使用形容词的能力展开对名词化表达的使用。要把展开办法落实成逐项比对，还须知道同职项有哪些，或知道为什么同职会保留要查的类别。
+布兰顿赞同塞拉斯给出的学习途径。先学会用形容词，再用点引号举例，构成普通名词，再构成分配式单称词，便可以学会谈相应的性质。第 264 页所谓实践对实践的充分性，指已有的能力可以这样逐步扩展。
 
 ### 3919
 
-推论　[`rosterCriterion`](../../PhilosophyLean/Brandom.lean#L2672)
+概念与条件　[`elaboratingAPredicateUse`](../../PhilosophyLean/Brandom.lean#L2465)
 
-角色和词项可判等时，名册对每个测试都能算对全域的分配判断，当且仅当它列齐了与样本同职的项。
+若会用谓词就能拿它示范而用相应的普通名词，继而会用相应的分配式单称词，又能在归类时换用谈性质的说法，便可以把这三个步骤接成从用谓词到谈性质的同一套做法。
 
 ~~~text
-∀(T, R : 𝒰) (inst : DecidableEq(R)) (inst′ : DecidableEq(T)) (entries : List(T)) (role : T → R) (s : T) . (∀(check : T → 𝔹) . elaborate(entries, role, s, check) = true ↔ distributed(λ(x : T) . ⊤, role, s, λ(t : T) . check(t) = true)) ↔ (∀(t : T) . sameRole(role, s, t) ⟶ t ∈ entries)
+∀(A, B, C, D : 𝒰) (illustrate : A → B) (distribute : B → C) (paraphrase : C → D) (predicateUse : A → Prop) (sortalUse : B → Prop) (dstUse : C → Prop) (propertyTalk : D → Prop) . (∀(a : A) . predicateUse(a) ⟶ sortalUse(illustrate(a))) ⟶ (∀(b : B) . sortalUse(b) ⟶ dstUse(distribute(b))) ⟶ (∀(c : C) . dstUse(c) ⟶ propertyTalk(paraphrase(c))) ⟶ (∃(elaborate : A → D) . ∀(a : A) . predicateUse(a) ⟶ elaborate(a) = paraphrase(distribute(illustrate(a))) ∧ propertyTalk(elaborate(a)))
 ~~~
 
-**范围**　用是否在名册内作一次测试便能检出漏列。其他角色可以漏列。
+**范围**　每个步骤都假定能从前一种做法学会后一种做法。第 250 页的两项等值说明该换成什么话，能实行这些步骤是第 264 页的主张。
+
+## 从「雪是白的」造出名词和从 lion 造出名词
+
+[第七章第 246、251–253、262、270 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=264>)
+
+> That snow is white is a proposition
+
+塞拉斯把「雪是白的是个命题」读成「和 Snow is white 同职的都是句子」。由普通名词构成的名词化项还有别的可能。说 the lion 可以分指一头头狮子，说 lionhood 又用到了「是狮子」所起的分类作用。
 
 ### 3920
 
-推论　[`sampleAlone`](../../PhilosophyLean/Brandom.lean#L2693)
+例证　[`snowIsWhiteAsExample`](../../PhilosophyLean/Brandom.lean#L2478)
 
-若测试对同职替换保持，单列样本就足以算出全域同职项是否都通过。
+按塞拉斯对「雪是白的是个命题」的两步改说，先归到相应的分配式单称词，再说同「雪是白的」起同样作用的都是陈述句。若样本属于自己所示的一类且同职保有陈述句的资格，就可以由归类推出样本为陈述句，反过来也可推。
 
 ~~~text
-∀(T, R : 𝒰) (inst : DecidableEq(R)) (role : T → R) (s : T) (check : T → 𝔹) . respects(role, λ(t : T) . check(t) = true) ⟶ (elaborate(s ∷ [], role, s, check) = true ↔ distributed(λ(x : T) . ⊤, role, s, λ(t : T) . check(t) = true))
+∀(E : 𝒰) (role : E → E → Prop) (sentence, proposition, dstSentence : E → Prop) (snow : E) . (proposition(snow) ↔ dstSentence(snow)) ⟶ (dstSentence(snow) ↔ (∀(e : E) . role(e,snow) ⟶ sentence(e))) ⟶ role(snow,snow) ⟶ (∀(e : E) . role(e,snow) ⟶ sentence(snow) ⟶ sentence(e)) ⟶ (proposition(snow) ↔ sentence(snow))
 ~~~
 
-**范围**　样本自己提供存在见证。难点移到为何这项检验在同职范围内保持。
+**范围**　第 252 页写作句子，第 270 页明说陈述句。这项归类用的是样本的语法作用。
 
 ### 3921
 
-推论　[`categoryFromUses`](../../PhilosophyLean/Brandom.lean#L3069)
+推论　[`doubleUseOfLion`](../../PhilosophyLean/Brandom.lean#L2713)
 
-若每个句法位置能否容纳某词都只看它的角色，那么满足全部必需位置的条件也容许同职替换。
+「狮子」给出怎样数出一头头狮子的条件，据此可分指这些狮子。它又有应用条件，能用作「是狮子」来分类，由此还可以构成「狮性」一类的种名。
 
 ~~~text
-∀(T, R, I : 𝒰) (role : T → R) (fits : T → I → Prop) (required : I → Prop) . (∃(table : R → I → Prop) . ∀(t : T) (i : I) . fits(t, i) ↔ table(role(t), i)) ⟶ respects(role, λ(t : T) . ∀(i : I) . required(i) ⟶ fits(t, i))
+∀(E : 𝒰) (individuates, applies, permitsDST, permitsKindName : E → Prop) (associatedPredicate : E → E) (lion : E) . individuates(lion) ⟶ applies(lion) ⟶ (∀(e : E) . individuates(e) ⟶ permitsDST(e)) ⟶ (∀(e : E) . applies(e) ⟶ applies(associatedPredicate(e))) ⟶ (∀(e : E) . applies(associatedPredicate(e)) ⟶ permitsKindName(e)) ⟶ permitsDST(lion) ∧ permitsKindName(lion) ∧ applies(associatedPredicate(lion))
 ~~~
 
-**范围**　要解释形容词分类，还须指定哪些位置共同刻画该类别。
+**范围**　这里考察兼有这两种条件的普通名词。第 270 页重提应用条件在这里担负的作用，布兰顿对怎样由此避开共相仍有疑虑。
 
-## 把分类作用解释为指称的依据
+## 由同职关系再引进抽象项
 
-[第七章第 265–268 页，注 45](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=280>)
+[第七章第 239、242–244、264–268 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=280>)
 
-> permissive
+> the equivalence relation that is the abstractor
 
-承认跨范畴名词化表达能给语言表达分类以后，还要说明为什么这种作用能穷尽语义。第 268 页注 45 提到用等价关系确定抽象原则。以下保留普通名称原有的所指或指称失败，试作容许抽象指称的解释。
+第 242 页明说可以用同职关系作抽象的根据，同时强调点引号本身只形成普通名词。布兰顿在第 268 页注 45 又提这个办法，考虑一种容许名词化的词既给表达式分类、又有所指的解释。以下沿这一提示展开，区分已有的归类和另加的指称条件。
 
 ### 3922
 
-概念与条件　[`commonReferent`](../../PhilosophyLean/Brandom.lean#L2724)
+概念与条件　[`referenceByAnAbstractor`](../../PhilosophyLean/Brandom.lean#L2490)
 
-两种解释对所有普通名称的指称完全一致。在准许名词化项指称角色的解释下，两项有所指相同当且仅当样本同职。
+若给每项表达式配一个抽象项，规定抽象项相同恰好就是原表达式同职，再规定名词化所得的词恰指这个抽象项，那么原来的表达式同职，当且仅当名词化的两项有共同的所指。
 
 ~~~text
-∀(N, X, T, R : 𝒰) (ordinary : N → Option(X)) (role : T → R) . (∀(n : N) (o : X ⊎ R) . refers(ordinary, role, false, inl(n), o) ↔ refers(ordinary, role, true, inl(n), o)) ∧ (∀(s, t : T) . (∃(o : X ⊎ R) . refers(ordinary, role, true, inr(s), o) ∧ refers(ordinary, role, true, inr(t), o)) ↔ sameRole(role, s, t))
+∀(E, N, O : 𝒰) (role : E → E → Prop) (nominal : E → N) (ref : N → O → Prop) (abstract : E → O) . (∀(e, f : E) . abstract(e) = abstract(f) ↔ role(e,f)) ⟶ (∀(e : E) (x : O) . ref(nominal(e),x) ↔ x = abstract(e)) ⟶ (∀(e, f : E) . role(e,f) ↔ (∃(x : O) . ref(nominal(e),x) ∧ ref(nominal(f),x)))
 ~~~
 
-**范围**　把通常对象和角色置于不同分支。另一解释直接不给名词化项指称。
+**范围**　第 268 页注 45 提供用等价关系作抽象根据的方向。两项关于所指的规定是这里加上的。
 
 ### 3923
 
-推论　[`abstractorFromTests`](../../PhilosophyLean/Brandom.lean#L2744)
+推论　[`roleClassAbstraction`](../../PhilosophyLean/Brandom.lean#L2505)
 
-以样本在选定规范检验中的表现作所指，两名词化项同指当且仅当各自分类所得的全部分配判断一致。
+用「同样本起一样的作用」划出一类表达式。若同职是等价关系，按成员相等就算同一类，两个这样构成的类相同，恰好就是两个样本同职。
 
 ~~~text
-∀(N, X, T, I : 𝒰) (ordinary : N → Option(X)) (test : I → T → Prop) (keep : I → Prop) (a, b : T) . (∃(o : X ⊎ (I → Prop)) . refers(ordinary, signature(test, keep), true, inr(a), o) ∧ refers(ordinary, signature(test, keep), true, inr(b), o)) ↔ (∀(p : T → Prop) . (∀(t : T) . similar(test, keep, a, t) ⟶ p(t)) ↔ (∀(t : T) . similar(test, keep, b, t) ⟶ p(t)))
+∀(E : 𝒰) (role : E → E → Prop) . (∀(e : E) . role(e,e)) ⟶ (∀(e, f : E) . role(e,f) ⟶ role(f,e)) ⟶ (∀(e, f, g : E) . role(e,f) ⟶ role(f,g) ⟶ role(e,g)) ⟶ (∃(classOf : E → E → Prop) . (∀(e, g : E) . classOf(e,g) ↔ role(g,e)) ∧ (∀(e, f : E) . classOf(e) = classOf(f) ↔ role(e,f)))
 ~~~
 
-**范围**　可对分类范围作任意谓词检验。把检验结果当成所指采用了注 45 提示的一种扩展办法。
+**范围**　第 242 页把等价类列为可以采用的读法之一。此处用谓词表示类，按外延判同。是否拿这一类作所指仍取决于解释。
 
 ### 3924
 
-推论　[`agreementCriterion`](../../PhilosophyLean/Brandom.lean#L2782)
+概念与条件　[`applyingAPredicateViaItsClass`](../../PhilosophyLean/Brandom.lean#L2523)
 
-对普通谓述、性质归类和例示三种原子句，两解释真值全同，当且仅当同职词在形容词资格及对每个对象的适用上全同。
+把「例示三角性」解释成同职一类中有个谓词适用于此物。这样解释能逐项保住它同「是三角形的」的等值，恰须同职项的适用性可以传给样本。
 
 ~~~text
-∀(N, X, T, R : 𝒰) (ordinary : N → Option(X)) (role : T → R) (adj : T → Prop) (applies : T → X → Prop) . (∀(q : Atom(X, T)) . content(ordinary, role, adj, applies, false, q) ↔ content(ordinary, role, adj, applies, true, q)) ↔ respects(role, adj) ∧ (∀(x : X) . respects(role, λ(t : T) . applies(t, x)))
+∀(E, O : 𝒰) (role : E → E → Prop) (applies : E → O → Prop) . (∀(e : E) . role(e,e)) ⟶ ((∀(e, f : E) (x : O) . role(f,e) ⟶ applies(f,x) ⟶ applies(e,x)) ↔ (∀(e : E) (x : O) . applies(e,x) ↔ (∃(f : E) . role(f,e) ∧ applies(f,x))))
 ~~~
 
-**范围**　一路按原谓述及全体同职项判定，另一路经角色寻找某个相应实例。后者有见证未必保证全体合格。
+**范围**　第 264 页肯定两种说法等值。这里从第 242 页的备选解释出发，查清按这一路解释等值需要的条件。
 
 ### 3925
 
-反例　[`pragmaticGap`](../../PhilosophyLean/Brandom.lean#L2811)
+例证　[`classifyingWithAnAdditionalReferent`](../../PhilosophyLean/Brandom.lean#L2536)
 
-若同职保持这两项判断，又给有一个样本，便有解释禁止名词化项指称，有解释准许并实现它，凭三类句子的整张真值表无法分辨。
+若同职是等价关系，同 triangular 同职的都是形容词，就能拿同职的类给相应名词化项配所指。按这个配法，「三角性」所配的一类包括样本本身，其中都是形容词，两项所配的是同一类也正好以同职为准。
 
 ~~~text
-∀(N, X, T, R : 𝒰) (ordinary : N → Option(X)) (role : T → R) (s : T) (adj : T → Prop) (applies : T → X → Prop) . respects(role, adj) ⟶ (∀(x : X) . respects(role, λ(t : T) . applies(t, x))) ⟶ semanticRestriction(refers(ordinary, role, false), isNominal) ∧ ¬semanticRestriction(refers(ordinary, role, true), isNominal) ∧ ¬(∃(test : (Atom(X, T) → Prop) → Prop) . ∀(b : 𝔹) . test(content(ordinary, role, adj, applies, b)) ↔ semanticRestriction(refers(ordinary, role, b), isNominal))
+∀(E : 𝒰) (role : E → E → Prop) (adjective : E → Prop) (triangular : E) . (∀(e : E) . role(e,e)) ⟶ (∀(e, f : E) . role(e,f) ⟶ role(f,e)) ⟶ (∀(e, f, g : E) . role(e,f) ⟶ role(f,g) ⟶ role(e,g)) ⟶ (∀(e : E) . role(e,triangular) ⟶ adjective(e)) ⟶ (∃(ref : E → E → Prop) . (∀(e, f : E) . ref(e) = ref(f) ↔ role(e,f)) ∧ ref(triangular,triangular) ∧ (∀(e : E) . ref(triangular,e) ⟶ adjective(e)))
 ~~~
 
-**范围**　词汇及角色表固定。若增加直接谈指称的句子，须重新检查可区分性。
+**范围**　这里顺着布兰顿所说的容许性读法，给出可以和归类并存的一种指称解释。性质究竟是不是表达式的类，原文没有作此认定。
 
 ### 3926
 
-例证　[`twoLanguages`](../../PhilosophyLean/Brandom.lean#L2839)
+例证　[`germanExampleAndAbstraction`](../../PhilosophyLean/Brandom.lean#L2548)
 
-两路解释的原子句表逐项相同。两路都把 (真,假) 判为性质，(假,真) 不判为性质，真对象例示 (真,真)，假对象则不例示。普通名真指真对象，假无所指。第一路的所有名词化项都无所指。第二路中来自两种语言的 (真,假) 与 (真,真) 名词化后指到同一项。
+若 triangular 与 dreieckig 同职，按同职判抽象项相同，并将名词化所得的词解释为指这个项，那么同英语样本同职的都是形容词，就有同德语样本同职的也都是形容词，两个抽象名词还指到同一项。
 
 ~~~text
-[ordinary : 𝔹 → Option(𝔹) ≔ λ(n : 𝔹) . if n = true then some(true) else none] [role : 𝔹 × 𝔹 → 𝔹 ≔ λ(t : 𝔹 × 𝔹) . π₁(t)] [adj : 𝔹 × 𝔹 → Prop ≔ λ(t : 𝔹 × 𝔹) . π₁(t) = true] [applies : 𝔹 × 𝔹 → 𝔹 → Prop ≔ λ(t : 𝔹 × 𝔹) (x : 𝔹) . π₁(t) = x] [table : 𝔹 → Atom(𝔹, 𝔹 × 𝔹) → Prop ≔ content(ordinary, role, adj, applies)] (∀(q : Atom(𝔹, 𝔹 × 𝔹)) . table(false, q) ↔ table(true, q)) ∧ (∀(b : 𝔹) . table(b, property(⟨true, false⟩)) ∧ ¬table(b, property(⟨false, true⟩)) ∧ table(b, exemplifies(true, ⟨true, true⟩)) ∧ ¬table(b, exemplifies(false, ⟨true, true⟩)) ∧ refers(ordinary, role, b, inl(true), inl(true)) ∧ (∀(o : 𝔹 ⊎ 𝔹) . ¬refers(ordinary, role, b, inl(false), o))) ∧ semanticRestriction(refers(ordinary, role, false), isNominal) ∧ (∃(o : 𝔹 ⊎ 𝔹) . refers(ordinary, role, true, inr(⟨true, false⟩), o) ∧ refers(ordinary, role, true, inr(⟨true, true⟩), o))
+∀(E, N, O : 𝒰) (role : E → E → Prop) (nominal : E → N) (ref : N → O → Prop) (abstract : E → O) (adjective : E → Prop) (triangular, dreieckig : E) . (∀(e, f : E) . abstract(e) = abstract(f) ↔ role(e,f)) ⟶ (∀(e : E) (x : O) . ref(nominal(e),x) ↔ x = abstract(e)) ⟶ role(triangular,dreieckig) ⟶ (∀(e : E) . role(e,triangular) ⟶ adjective(e)) ⟶ (∀(e : E) . role(e,dreieckig) ⟶ adjective(e)) ∧ (∃(x : O) . ref(nominal(triangular),x) ∧ ref(nominal(dreieckig),x))
 ~~~
 
-**范围**　第一位记录作用，第二位区分语言，适用性只看第一位和对象。
+**范围**　第 239 至 244 页的翻译用例只需前一项归类。后一项同指用到了第 268 页注 45 所提示的补充解释。
 
-## 从未有过语言的世界与虚拟表达式类型
+## 设想从未有过语言
 
-[第七章第 244、269 页，参看第五章第 195–197 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=281>)
+[第五章第 196–197 页，参看第七章第 243–245、250、269 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=256>)
 
-> narrow sense
+> expression-types in merely possible languages
 
-没有英语还可举德语例。连说话者都没有时，塞拉斯把仅在可能语言里出现的表达式类型也算入。布兰顿在第 269 页进一步追问，这些项要怎样算在狭义世界之内。以下用可及历史中的实际使用代表虚拟类型。
+第 244 页括号里说，连语言都未曾有过时，要容许点引号形成的普通名词也适用于仅仅可能的语言中的表达式类型。第 269 页把这个办法同塞拉斯讲的「狭义的世界」对读。先分清可用来归类的型、现实用过的型和一次使用。
 
 ### 3908
 
-推论　[`virtualLanguages`](../../PhilosophyLean/Brandom.lean#L2344)
+推论　[`virtualTypesWithoutSpeakers`](../../PhilosophyLean/Brandom.lean#L2298)
 
-假定有项在某段历史中实际使用，该历史就有使用者。设样本 s 属于所论类别，同职项的归类一致。在每段从无使用者的历史中，实际域上的分配判断都失败。虚拟域上的判断在所有这类历史中都成立，当且仅当从每段这样的历史都能到达一段有使用者且实际用到与 s 同职的表达式的历史。
+设从来没有说话者，而现实语言总得有人使用。若有一种可能的语言含有与 triangular 同职的表达式，这些同职项又都算形容词，就能指出这样一个形容词的型，虽属某种可能语言，却不属于那一世界的任何现实语言。
 
 ~~~text
-∀(T, R, I, W : 𝒰) (users : W → I → Prop) (actual : W → T → Prop) . (∀(w : W) (t : T) . actual(w, t) ⟶ (∃(i : I) . users(w, i))) ⟶ (∀(access : W → W → Prop) (role : T → R) (s : T) (category : T → Prop) . category(s) ⟶ respects(role, category) ⟶ (∀(w : W) . neverUsers(users, w) ⟶ ¬distributed(actual(w), role, s, category)) ∧ ((∀(w : W) . neverUsers(users, w) ⟶ distributed(virtualAt(access, actual, w), role, s, category)) ↔ (∀(w : W) . neverUsers(users, w) ⟶ (∃(v : W) . access(w, v) ∧ (∃(i : I) . users(v, i)) ∧ (∃(t : T) . actual(v, t) ∧ role(t) = role(s))))))
+∀(L, E : 𝒰) (possible, actual, hasUsers : L → Prop) (belongs : E → L → Prop) (asTriangular, adjective : E → Prop) . (∀(l : L) . actual(l) ⟶ hasUsers(l)) ⟶ (∀(l : L) . ¬hasUsers(l)) ⟶ (∃(l : L) (e : E) . possible(l) ∧ belongs(e,l) ∧ asTriangular(e)) ⟶ (∀(l : L) (e : E) . possible(l) ⟶ belongs(e,l) ⟶ asTriangular(e) ⟶ adjective(e)) ⟶ (∃(e : E) . asTriangular(e) ∧ adjective(e) ∧ (∃(l : L) . possible(l) ∧ belongs(e,l)) ∧ ¬(∃(l : L) . actual(l) ∧ belongs(e,l)))
 ~~~
 
-**范围**　分类要求非空。可及性须另给，不能从一段历史的前后关系直接读出。
+**范围**　第 244 页容纳虚拟的型。这里把有合适的可能语言当作条件，借它才取得一个样本。
 
 ### 3928
 
-概念与条件　[`localVirtual`](../../PhilosophyLean/Brandom.lean#L3078)
+概念与条件　[`typesAndTheirTokens`](../../PhilosophyLean/Brandom.lean#L2726)
 
-给定样本，虚拟分配判断成立当且仅当可及处有同职实例，且每个可及处的同职实例都属所说类别。
+现实中一次说出的话给出它所属的型和语言。既然现实语言也可能，这个型总归属于某种可能语言。若一个型只属于没有实现的语言，就不能指望在当地找出一次实际说话来作它的样本。
 
 ~~~text
-∀(W, T, R : 𝒰) (access : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop) . distributed(virtualAt(access, actual, w), role, s, cat) ↔ (∃(v : W) (t : T) . access(w, v) ∧ actual(v, t) ∧ role(t) = role(s)) ∧ (∀(v : W) (t : T) . access(w, v) ⟶ actual(v, t) ⟶ role(t) = role(s) ⟶ cat(t))
+∀(T, E, L : 𝒰) (typeOf : T → E) (languageOf : T → L) (belongs : E → L → Prop) (actual, possible : L → Prop) (uttered : T → Prop) . (∀(t : T) . uttered(t) ⟶ actual(languageOf(t)) ∧ belongs(typeOf(t),languageOf(t))) ⟶ (∀(l : L) . actual(l) ⟶ possible(l)) ⟶ (∀(t : T) . uttered(t) ⟶ (∃(l : L) . possible(l) ∧ belongs(typeOf(t),l))) ∧ (∀(e : E) . (∀(l : L) . belongs(e,l) ⟶ ¬actual(l)) ⟶ ¬(∃(t : T) . uttered(t) ∧ typeOf(t) = e))
 ~~~
 
-**范围**　只检查这个样本所在的一组，不预设全语言每一角色都固定语法类别。
+**范围**　这里分别量化一次说话、表达式的型和语言。第 243 页用语词举例，第 244 页把所举一类的范围扩展到虚拟的型。
 
 ### 3927
 
-例证　[`virtualScope`](../../PhilosophyLean/Brandom.lean#L2367)
+概念与条件　[`beforeSpeechAndNeverSpeaking`](../../PhilosophyLean/Brandom.lean#L2312)
 
-本地没有实际用例，虚拟分类却成立。两个候选对象域保留同一个普通对象，仅较大的域含与样本同职的表达式类型。
+在我们的历史里，说话者一度还没有出现，如今已有。在从来没有说话者的另一段历史里，同一早期也没有说话者。两段历史有这一点相同，后一段的全时判断却用不到前一段上。
 
 ~~~text
-∃(actual : 𝔹 → 𝔹 → Prop) (narrow, wide : Option(𝔹) → Prop) (role : 𝔹 → 𝔹) (s : 𝔹) . (∀(t : 𝔹) . ¬actual(false, t)) ∧ distributed(virtualAt(λ(x, x′ : 𝔹) . ⊤, actual, false), role, s, λ(t : 𝔹) . t = true) ∧ narrow(none) ∧ wide(none) ∧ (∀(t : Option(𝔹)) . narrow(t) ⟶ wide(t)) ∧ ¬(∃(t : 𝔹) . narrow(some(t)) ∧ sameRole(role, s, t)) ∧ (∃(t : 𝔹) . wide(some(t)) ∧ sameRole(role, s, t))
+∀(W, T : 𝒰) (discursive : W → T → Prop) (ours, silent : W) (early, now : T) . ¬discursive(ours,early) ⟶ discursive(ours,now) ⟶ (∀(t : T) . ¬discursive(silent,t)) ⟶ ¬discursive(silent,early) ∧ ours ≠ silent ∧ ¬(∀(w : W) . ¬discursive(w,early) ⟶ (∀(t : T) . ¬discursive(w,t)))
 ~~~
 
-**范围**　可及记录和对象域分别设置，跨域的存在承诺尚待说明。
+**范围**　第 269 页并举两种情形。第五章第 197 页的光子例用的是我们这段历史中的早期。
 
 ### 3943
 
-推论　[`localDemand`](../../PhilosophyLean/Brandom.lean#L3050)
+推论　[`anUninstantiatedType`](../../PhilosophyLean/Brandom.lean#L2695)
 
-若本地无一实际用例，又要求每个本地类型都实际用过，则不能把已成立的虚拟分类中所有同职项都算成本地类型。
+若有同 triangular 同职的虚拟类型，而且把这种类型收入狭义世界，即使没有任何现实语词，也已有一种属于这世界的型。它在当地没有一次实例，于是不能要求这里每一种型都在当地用过。
 
 ~~~text
-∀(W, T, R : 𝒰) (A : W → W → Prop) (actual : W → T → Prop) (w : W) . (∀(t : T) . ¬actual(w, t)) ⟶ (∀(role : T → R) (s : T) (cat, localType : T → Prop) . distributed(virtualAt(A, actual, w), role, s, cat) ⟶ (∀(t : T) . localType(t) ⟶ actual(w, t)) ⟶ ¬(∀(t : T) . virtualAt(A, actual, w, t) ⟶ role(t) = role(s) ⟶ localType(t)))
+∀(E, T : 𝒰) (virtual, narrow, asTriangular : E → Prop) (token : T → E → Prop) . (∃(e : E) . virtual(e) ∧ asTriangular(e)) ⟶ (∀(e : E) . virtual(e) ⟶ asTriangular(e) ⟶ narrow(e)) ⟶ (∀(t : T) (e : E) . ¬token(t,e)) ⟶ (∃(e : E) . asTriangular(e) ∧ narrow(e) ∧ ¬(∃(t : T) . token(t,e))) ∧ ¬(∀(e : E) . narrow(e) ⟶ (∃(t : T) . token(t,e)))
 ~~~
 
-**范围**　已成立的分类提供至少一个见证，冲突用到了必须在本地实现的要求。
+**范围**　把这类虚拟的型收入狭义世界是这一步另加的条件。第 269 页恰在考虑怎样说明这个条件。
+
+## 狭义的世界和点引号所分的一类
+
+[第七章第 245–247、249–251、269 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=281>)
+
+> the nondiscursive world
+
+布兰顿引《命名与言说》说，例示和共相只在广义上属于世界，这个意义把参与者所见的语言规范与作用也包括在内。若狭义的世界指没有言说者的世界，给可能的语言留出位置以后，还有一层要说明。布兰顿推测塞拉斯会把点引号所分的「多中之一」同共相区别开来。
 
 ### 3932
 
-推论　[`narrowTransfer`](../../PhilosophyLean/Brandom.lean#L3156)
+推论　[`classifiedNotExemplified`](../../PhilosophyLean/Brandom.lean#L2780)
 
-每次虚拟分类成立都能在狭义域找到同职项，当且仅当可能域里每种实际占用的角色在狭义域都有代表。
+若把这「多中之一」收入狭义世界，又排除共相，例示所及限于共相，它就不能是共相。归它管的表达式可以由它分类，却不以例示方式与它相联。
 
 ~~~text
-∀(T, R : 𝒰) (possible, narrow : T → Prop) (role : T → R) . (∀(s : T) (p : T → Prop) . distributed(possible, role, s, p) ⟶ (∃(t : T) . narrow(t) ∧ sameRole(role, s, t))) ↔ (∀(u : T) . possible(u) ⟶ (∃(t : T) . narrow(t) ∧ role(t) = role(u)))
+∀(K, E : 𝒰) (narrow, universal : K → Prop) (classifies, exemplified : K → E → Prop) (k : K) . narrow(k) ⟶ (∀(u : K) . universal(u) ⟶ ¬narrow(u)) ⟶ (∀(u : K) (e : E) . exemplified(u,e) ⟶ universal(u)) ⟶ (∃(e : E) . classifies(k,e)) ⟶ ¬universal(k) ∧ (∃(e : E) . classifies(k,e) ∧ ¬exemplified(k,e))
 ~~~
 
-**范围**　必要性可取恒真测试。这只要求代表，不必逐个接纳所有可能类型。
+**范围**　第 269 页布兰顿用推测语气替塞拉斯考虑这项答复。是否把这种「多中之一」收入狭义世界，正是需要说明的前提。
 
-## 扩大所考虑的语言范围
+## 随译文一起更换样本
 
-[第七章第 239–244、264、269 页，参看第五章第 196–197 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=256>)
+[第七章第 239、242–244、262、269 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=256>)
 
-> virtual ones
+> they can be translated into other languages
 
-点引号是为了保留跨语言的分类。扩大所考虑的可能语言时，若按原先的作用分类会纳入文法类别不同的表达，旧判断就要复查。这是项目对可能语言方案的进一步检验。
+德语中说「三角性是一种性质」，用普通引号提及英语词 triangular，和改用德语词 dreieckig 举例，得到的是两种不同的说法。第 244 页让点引号里的样本也随整句翻译。第 269 页则把设想再推进到从没有任何说话者的情形。
 
 ### 3941
 
-推论　[`extend`](../../PhilosophyLean/Brandom.lean#L3010) · [C48](../../READINGS.md#c48)
+推论　[`usingTheGermanIllustration`](../../PhilosophyLean/Brandom.lean#L2647) · [C48](../../READINGS.md#c48)
 
-在起点扩大可及范围，原分类已成立，则新分类成立当且仅当扩展范围中每项实际同职者都合格。
+若同职是等价关系，德语与英语样本同职，以德语样本示范的一类都是形容词，换英语样本作同样的归类也成立。若当地用德语词而未用英语词，德语词本身就是一个不同于英语词的在用实例。
 
 ~~~text
-∀(W, T, R : 𝒰) (A, B : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop) . (∀(v : W) . A(w, v) ⟶ B(w, v)) ⟶ distributed(virtualAt(A, actual, w), role, s, cat) ⟶ (distributed(virtualAt(B, actual, w), role, s, cat) ↔ (∀(v : W) . B(w, v) ⟶ (∀(t : T) . actual(v, t) ⟶ role(t) = role(s) ⟶ cat(t))))
+∀(E : 𝒰) (role : E → E → Prop) (used, adjective : E → Prop) (triangular, dreieckig : E) . (∀(e : E) . role(e,e)) ⟶ (∀(e, f : E) . role(e,f) ⟶ role(f,e)) ⟶ (∀(e, f, g : E) . role(e,f) ⟶ role(f,g) ⟶ role(e,g)) ⟶ role(triangular,dreieckig) ⟶ ¬used(triangular) ⟶ used(dreieckig) ⟶ (∀(e : E) . role(e,dreieckig) ⟶ adjective(e)) ⟶ (∀(e : E) . role(e,triangular) ⟶ adjective(e)) ∧ (∃(e : E) . used(e) ∧ role(e,triangular) ∧ e ≠ triangular ∧ adjective(e))
 ~~~
 
-**范围**　存在见证由旧范围带过来，剩下的全称条件仍遍历整个新范围。
+**范围**　第 239 页的困难在于提到哪一种语言里的哪个词。第 244 页让样本随译文更换，实际用例由这里的德语条件提供。
 
 ### 3929
 
-推论　[`extensionTest`](../../PhilosophyLean/Brandom.lean#L3094)
+推论　[`aVirtualRoleInTranslation`](../../PhilosophyLean/Brandom.lean#L2743)
 
-在同样的扩大条件下，保留分类当且仅当新增历史中没有同职而不合格者。
+两个样本同职，用任一个来划分可能语言中的表达式类型，得到的仍是同一类。某个型若在一种可能语言中符合头一个样本，就可以用原来那种语言、原来那个型来满足换过的归类。
 
 ~~~text
-∀(W, T, R : 𝒰) (a, b : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop) . (∀(v : W) . a(w, v) ⟶ b(w, v)) ⟶ distributed(virtualAt(a, actual, w), role, s, cat) ⟶ (distributed(virtualAt(b, actual, w), role, s, cat) ↔ (∀(v : W) (t : T) . b(w, v) ⟶ ¬a(w, v) ⟶ actual(v, t) ⟶ role(t) = role(s) ⟶ cat(t)))
+∀(E, L : 𝒰) (possible : L → Prop) (belongs : E → L → Prop) (role : E → E → Prop) (a, b : E) . (∀(e : E) . role(e,e)) ⟶ (∀(e, f : E) . role(e,f) ⟶ role(f,e)) ⟶ (∀(e, f, g : E) . role(e,f) ⟶ role(f,g) ⟶ role(e,g)) ⟶ role(a,b) ⟶ (∀(e : E) . (∃(l : L) . possible(l) ∧ belongs(e,l) ∧ role(e,a)) ↔ (∃(l : L) . possible(l) ∧ belongs(e,l) ∧ role(e,b)))
 ~~~
 
-**范围**　把旧范围内已经通过的部分扣掉，就只须检验新增处。
+**范围**　这里把第 244 页连续两步接起来。更换样本时，所考虑的可能语言范围不变。
+
+## 从未有过说话者时的三角性
+
+[第七章第 244、249–250、269 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=281>)
+
+> Triangularity is a property
+
+即使没有任何说话者，「三角性是一种性质」仍为真。布兰顿追问，若按塞拉斯的办法换成对同职项的归类，怎样既保住这句话，又交代这些项属于哪种意义上的世界。第 244 页的可能语言在这里关系到能否给出一个同职项。
 
 ### 3901
 
-反例　[`widening`](../../PhilosophyLean/Brandom.lean#L3036) · [C50](../../READINGS.md#c50)
+推论　[`predicationWithoutSpeech`](../../PhilosophyLean/Brandom.lean#L2677) · [C50](../../READINGS.md#c50)
 
-起点无用例，先只纳入合格项，扩展后加入同职而异类的一项，分类便失败。细分角色可以恢复分类。
+即使从未有过说话者，「三角性是一种性质」仍然为真。若照塞拉斯的释义，「•triangular• 这一类是谓词」也要为真。若再有一种可能语言提供同职的型，又把这样的型收入狭义世界，就可在狭义世界里找到一个同职的谓词。
 
 ~~~text
-∃(actual : Option(𝔹) → 𝔹 → Prop) (A, B : Option(𝔹) → Option(𝔹) → Prop) . (∀(t : 𝔹) . ¬actual(none, t)) ∧ (∀(v : Option(𝔹)) . A(none, v) ⟶ B(none, v)) ∧ distributed(virtualAt(A, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ ¬distributed(virtualAt(B, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ distributed(virtualAt(B, actual, none), id, true, λ(t : 𝔹) . t = true)
+∀(W, L, E : 𝒰) (silent, propertyClaim, predicateClaim : W → Prop) (possible : W → L → Prop) (belongs : E → L → Prop) (asTriangular, predicate : E → Prop) (narrow : W → E → Prop) . (∀(w : W) . silent(w) ⟶ propertyClaim(w)) ⟶ (∀(w : W) . propertyClaim(w) ⟶ predicateClaim(w)) ⟶ (∀(w : W) . predicateClaim(w) ⟶ (∀(l : L) (e : E) . possible(w,l) ⟶ belongs(e,l) ⟶ asTriangular(e) ⟶ predicate(e))) ⟶ (∀(w : W) . silent(w) ⟶ predicateClaim(w) ∧ ((∃(l : L) (e : E) . possible(w,l) ∧ belongs(e,l) ∧ asTriangular(e)) ⟶ (∀(e : E) . (∃(l : L) . possible(w,l) ∧ belongs(e,l)) ⟶ asTriangular(e) ⟶ narrow(w,e)) ⟶ (∃(e : E) . narrow(w,e) ∧ asTriangular(e) ∧ predicate(e))))
 ~~~
 
-**范围**　新角色直接按两项本身区分。语言分析还须说明为何这种区分确实关乎用途。
+**范围**　第 269 页布兰顿把前一项承诺归给塞拉斯，又指出后一项存在要求还需说明。这里把可能的实例和把有关的型算入狭义世界分别写成条件。
 
 ### 3942
 
-推论　[`stable`](../../PhilosophyLean/Brandom.lean#L3023) · [C49](../../READINGS.md#c49)
+概念与条件　[`narrowStandingOfVirtualTypes`](../../PhilosophyLean/Brandom.lean#L2661) · [C49](../../READINGS.md#c49)
 
-已有非空分类能经受任意可及范围扩展，当且仅当凡在某处实际出现且与样本同职的项全数合格。
+若一种可能语言中确有同职项，且这些项都算谓词，那么再把这些型收入狭义世界，那里就有这样一个谓词。若狭义世界里没有同职项，便有一个属于可能语言却不在狭义世界之内的同职谓词。
 
 ~~~text
-∀(W, T, R : 𝒰) (A : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop) . distributed(virtualAt(A, actual, w), role, s, cat) ⟶ ((∀(B : W → W → Prop) . (∀(v : W) . A(w, v) ⟶ B(w, v)) ⟶ distributed(virtualAt(B, actual, w), role, s, cat)) ↔ (∀(t : T) . (∃(v : W) . actual(v, t)) ⟶ role(t) = role(s) ⟶ cat(t)))
+∀(E, L : 𝒰) (possible : L → Prop) (belongs : E → L → Prop) (asTriangular, predicate, narrow : E → Prop) . (∃(l : L) (e : E) . possible(l) ∧ belongs(e,l) ∧ asTriangular(e)) ⟶ (∀(l : L) (e : E) . possible(l) ⟶ belongs(e,l) ⟶ asTriangular(e) ⟶ predicate(e)) ⟶ ((∀(e : E) . (∃(l : L) . possible(l) ∧ belongs(e,l)) ⟶ asTriangular(e) ⟶ narrow(e)) ⟶ (∃(e : E) . narrow(e) ∧ asTriangular(e) ∧ predicate(e))) ∧ (¬(∃(e : E) . narrow(e) ∧ asTriangular(e)) ⟶ (∃(l : L) (e : E) . possible(l) ∧ belongs(e,l) ∧ asTriangular(e) ∧ predicate(e) ∧ ¬narrow(e)))
 ~~~
 
-**范围**　允许把所有历史都纳入一次扩展。若只允许部分扩展，必要条件会减弱。
+**范围**　第 269 页没有解决怎样说明狭义世界。这里写明由所谈的型到那个世界里的存在还用到了哪一步。
+
+## 真正的单称词与指称的成败
+
+[第七章第 265–268 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=279>)
+
+> Genuine singular terms in this sense can fail to refer
+
+布兰顿把塞拉斯对名词化的限制分成语用和语义两层。语用的一层指出说话时在给表达式分类。语义的一层主张，某些名词化的单称词只在表面上像指称的词。即使接受这种划分，一个真正的单称词也可能未能指到东西。
 
 ### 3930
 
-例证　[`twoExtensions`](../../PhilosophyLean/Brandom.lean#L3113)
+概念与条件　[`failedAndExcludedReference`](../../PhilosophyLean/Brandom.lean#L2754)
 
-可让定律在所有历史中恒真，指定历史从无使用者，每段历史只要有实际实例就有使用者。从指定处看可及历史中的实际实例，以 true 为样本并只认可 true，粗分两项为同职时，起初有同职实例且全合格，扩大可及范围后这一判断失效。改为逐项分职，扩大后这一判断又成立。
+一个真正的单称词在这里没有指到任何东西。若它在某种可能的使用中能指到一物，那次使用必同这次有别。这次失败也已足见真正的单称词未必在这里都有所指。
 
 ~~~text
-∃(users : Option(𝔹) → 𝟙 → Prop) (actual : Option(𝔹) → 𝔹 → Prop) (a, b : Option(𝔹) → Option(𝔹) → Prop) (law : Option(𝔹) → 𝟙 → Prop) . neverUsers(users, none) ∧ (∀(v : Option(𝔹)) (t : 𝔹) . actual(v, t) ⟶ users(v, ⋆)) ∧ constantInTime(law) ∧ (∀(w : Option(𝔹)) (i : 𝟙) . law(w, i)) ∧ (∀(v : Option(𝔹)) . a(none, v) ⟶ b(none, v)) ∧ distributed(virtualAt(a, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ ¬distributed(virtualAt(b, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧ distributed(virtualAt(b, actual, none), id, true, λ(t : 𝔹) . t = true)
+∀(N, O, S : 𝒰) (genuine : N → Prop) (ref : S → N → O → Prop) (name : N) (here : S) . genuine(name) ⟶ (∀(x : O) . ¬ref(here,name,x)) ⟶ (∃(s : S) (x : O) . ref(s,name,x)) ⟶ (∃(s : S) (x : O) . s ≠ here ∧ ref(s,name,x)) ∧ ¬(∀(n : N) . genuine(n) ⟶ (∃(x : O) . ref(here,n,x)))
 ~~~
 
-**范围**　时间只给一点，定律恒真。定律在无人世界成立不提供语法归类信息。
+**范围**　第 267 页说这类词也有指称失败的情形。这里另取其中有可能指称成功的情形来说明。
 
 ### 3931
 
-推论　[`silentTests`](../../PhilosophyLean/Brandom.lean#L3138)
+推论　[`functionalClassificationAndExclusion`](../../PhilosophyLean/Brandom.lean#L2764)
 
-若时间内恒定、使用须有人，且同职保持样本所属类别，要在每段无人历史里同时有全时定律和虚拟分类，恰需各段在所取时刻有该定律并各有一条通到同职使用的路径。
+若指称算归类以外的另一种作用，再取「归类穷尽这类名词化项的作用」这一限制，就可排除这种指称。若其中有一项确有所指，便有一项虽作归类却还有别的作用。
 
 ~~~text
-∀(W, T, R, I : 𝒰) (users, law : W → I → Prop) . constantInTime(law) ⟶ (∀(i : I) (actual : W → T → Prop) . (∀(w : W) (t : T) . actual(w, t) ⟶ (∃(j : I) . users(w, j))) ⟶ (∀(a : W → W → Prop) (role : T → R) (s : T) (cat : T → Prop) . cat(s) ⟶ respects(role, cat) ⟶ ((∀(w : W) . neverUsers(users, w) ⟶ (∀(j : I) . law(w, j)) ∧ distributed(virtualAt(a, actual, w), role, s, cat)) ↔ (∀(w : W) . neverUsers(users, w) ⟶ law(w, i)) ∧ (∀(w : W) . neverUsers(users, w) ⟶ (∃(v : W) . a(w, v) ∧ (∃(j : I) . users(v, j)) ∧ (∃(t : T) . actual(v, t) ∧ role(t) = role(s)))))))
+∀(N, O : 𝒰) (nominalized, classifies, exhaustedByClassification : N → Prop) (ref : N → O → Prop) . (∀(n : N) . nominalized(n) ⟶ classifies(n)) ⟶ (∀(n : N) (x : O) . classifies(n) ⟶ ref(n,x) ⟶ ¬exhaustedByClassification(n)) ⟶ ((∀(n : N) . nominalized(n) ⟶ exhaustedByClassification(n)) ⟶ (∀(n : N) (x : O) . nominalized(n) ⟶ ¬ref(n,x))) ∧ ((∃(n : N) (x : O) . nominalized(n) ∧ ref(n,x)) ⟶ (∃(n : N) . classifies(n) ∧ ¬exhaustedByClassification(n)))
 ~~~
 
-**范围**　前一部分用时间恒定，后一部分用跨历史见证。第 197 页注 30 的去真运算只涉及前者所用的时间。
+**范围**　第 268 页区别排斥性和容许性的读法，说明主张任何一种都须提出理由。这里列出按前一种走时用到的补充判断。
 
-## 可用真正单称词命名的范围
+## 由语义唯名论到本体论唯名论
 
-[第七章第 267、269–272 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=282>)
+[第七章第 267–272 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=282>)
 
-> nameables
+> the real to what is nameable
 
-某词有资格用来指称，实际使用时仍可指称失败。布兰顿把实物论的要求写成真实存在者能由真正单称词指称。由一类表达没有指称过渡到相应对象根本不存在，须检查还有哪些命名途径。
+在布兰顿的重构中，语义主张划分真正和表面的单称词，本体论主张把实在限在真正的单称词所能指的范围。科塔宾斯基把两项联系明说出来。布兰顿认为塞拉斯也有此意，末页却指出，先一项主张本身给不出后一项。
 
 ### 3939
 
-反例　[`semantic_gap`](../../PhilosophyLean/Brandom.lean#L167)
+概念与条件　[`semanticRestrictionAndReality`](../../PhilosophyLean/Brandom.lean#L200)
 
-令争议中的名词化项全无指称，一个对象有普通名称，仍可另有一个没有名称的对象。
+假定跨范畴名词化得来的词都不是真正的单称词。这样一来，说每一实在者都能由真正的单称词指到，就等于说每一实在者都能由这一类以外的真正单称词指到。
 
 ~~~text
-∃(refers : 𝔹 → 𝔹 → Prop) . semanticRestriction(refers, λ(n : 𝔹) . n = true) ∧ refers(false, false) ∧ (∃(o : 𝔹) . ∀(n : 𝔹) . ¬refers(n, o))
+∀(N, O, S : 𝒰) (crossCategory, genuine : N → Prop) (ref : S → N → O → Prop) (real : O → Prop) . (∀(n : N) . crossCategory(n) ⟶ ¬genuine(n)) ⟶ ((∀(x : O) . real(x) ⟶ (∃(s : S) (n : N) . genuine(n) ∧ ref(s,n,x))) ↔ (∀(x : O) . real(x) ⟶ (∃(s : S) (n : N) . ¬crossCategory(n) ∧ genuine(n) ∧ ref(s,n,x))))
 ~~~
 
-**范围**　只查固定名表。表中缺名还没有排除可能的命名。
+**范围**　第 272 页指出后一项存在要求还得另立。两边都说可能有这种使用，未要求眼下已有名字。
 
 ### 3940
 
-推论　[`extra_reference_premises`](../../PhilosophyLean/Brandom.lean#L176)
+推论　[`genuineNamesForProcesses`](../../PhilosophyLean/Brandom.lean#L217)
 
-若每个对象都已有名称，能指抽象对象的又只能是无指称的那类名词化项，就不存在抽象对象。
+若承认确有实在的过程，实在者又一概可用真正的单称词指到，便须说明怎样指称这些过程。把跨范畴的名词化项排除在真名以外，连动词所成的这类名词也在其内，就得能给这些过程另找真名。
 
 ~~~text
-∀(Name, Obj : 𝒰) (refers : Name → Obj → Prop) (nominal : Name → Prop) (abstractObject : Obj → Prop) . semanticRestriction(refers, nominal) ⟶ (∀(o : Obj) . ∃(n : Name) . refers(n, o)) ⟶ (∀(n : Name) (o : Obj) . refers(n, o) ⟶ abstractObject(o) ⟶ nominal(n)) ⟶ (∀(o : Obj) . ¬abstractObject(o))
+∀(N, O, S : 𝒰) (fromVerb, crossCategory, genuine : N → Prop) (ref : S → N → O → Prop) (real, process : O → Prop) . (∀(n : N) . fromVerb(n) ⟶ crossCategory(n)) ⟶ (∀(n : N) . crossCategory(n) ⟶ ¬genuine(n)) ⟶ (∀(x : O) . real(x) ⟶ (∃(s : S) (n : N) . genuine(n) ∧ ref(s,n,x))) ⟶ (∃(x : O) . real(x) ∧ process(x)) ⟶ (∃(x : O) (s : S) (n : N) . real(x) ∧ process(x) ∧ genuine(n) ∧ ¬fromVerb(n) ∧ ref(s,n,x)) ∧ (∀(x : O) . real(x) ⟶ process(x) ⟶ (∃(s : S) (n : N) . genuine(n) ∧ ¬crossCategory(n) ∧ ref(s,n,x)))
 ~~~
 
-**范围**　要求现成名称强于可命名。还把通向抽象对象的其他命名途径全排除了。
+**范围**　第 271 页布兰顿想到塞拉斯晚期的过程，动名词或现在分词本来很适合指称它们。这里同时取了可命名性要求和语义限制，未替塞拉斯断定要怎么处理这类词。
 
 ### 3933
 
-推论　[`exclusionCriterion`](../../PhilosophyLean/Brandom.lean#L2892)
+推论　[`apparentNamesAndRealSubjects`](../../PhilosophyLean/Brandom.lean#L2563)
 
-凡真正名称在任何场合都指不到的类别均无真实成员，当且仅当每个真实对象都可由真正名称指到。
+若真正和表面的单称词互斥，实在的东西又一概可用真正的单称词指到，就没有一件实在的东西，凡可能指到它的词都只是表面的单称词。
 
 ~~~text
-∀(N, W, O : 𝒰) (real : O → Prop) (genuine : N → Prop) (ref : W → N → O → Prop) (inst : DecidablePred(nameable(genuine, ref))) . (∀(kind : O → Prop) . outsideRange(genuine, ref, kind) ⟶ (∀(x : O) . real(x) ⟶ ¬kind(x))) ↔ reism(real, genuine, ref)
+∀(N, O, S : 𝒰) (ostensible, genuine : N → Prop) (ref : S → N → O → Prop) (real : O → Prop) . (∀(n : N) . ostensible(n) ⟶ ¬genuine(n)) ⟶ (∀(x : O) . real(x) ⟶ (∃(s : S) (n : N) . genuine(n) ∧ ref(s,n,x))) ⟶ ¬(∃(x : O) . real(x) ∧ (∀(s : S) (n : N) . ref(s,n,x) ⟶ ostensible(n)))
 ~~~
 
-**范围**　取只含待查对象的类别，另用可命名性可判定把双重否定还原为肯定。
+**范围**　第 269 至 270 页把排除共相同这种可命名性要求相联。这里按各种可能的指称方式考察同一对象。
 
 ### 3934
 
-推论　[`limitedBridge`](../../PhilosophyLean/Brandom.lean#L2911)
+推论　[`whenExcludingNamesExcludesObjects`](../../PhilosophyLean/Brandom.lean#L2576)
 
-若目标类真实成员都应可由真正名称指到，然而指到该类者必是被排除的跨范畴名词化项，就没有该类真实成员。
+若所谈一类事物中的实在者都可用真名指到，而可能指到这类对象的真名又只会出自跨范畴的名词化，那么一旦把这些词排除在真名之外，这一类里就不能有实在者。
 
 ~~~text
-∀(N, W, O : 𝒰) (real, kind : O → Prop) (cross, genuine : N → Prop) (ref : W → N → O → Prop) . (∀(n : N) . cross(n) ⟶ ¬genuine(n)) ⟶ (∀(w : W) (n : N) (x : O) . ref(w, n, x) ⟶ kind(x) ⟶ cross(n)) ⟶ (∀(x : O) . real(x) ⟶ kind(x) ⟶ nameable(genuine, ref, x)) ⟶ (∀(x : O) . real(x) ⟶ ¬kind(x))
+∀(N, O, S : 𝒰) (crossCategory, genuine : N → Prop) (ref : S → N → O → Prop) (real, subject : O → Prop) . (∀(n : N) . crossCategory(n) ⟶ ¬genuine(n)) ⟶ (∀(x : O) . real(x) ⟶ subject(x) ⟶ (∃(s : S) (n : N) . genuine(n) ∧ ref(s,n,x))) ⟶ (∀(x : O) (s : S) (n : N) . subject(x) ⟶ genuine(n) ⟶ ref(s,n,x) ⟶ crossCategory(n)) ⟶ ¬(∃(x : O) . subject(x) ∧ real(x))
 ~~~
 
-**范围**　把可命名要求限在目标类已足够，仍须封住通向该类的其他名称。
+**范围**　这里另须排除由其他真名指到这些对象的可能。这也是第 272 页分开语义与本体论主张时要留意的条件。
 
-## 一次游泳的名字
+## 一次游泳和一次加热
 
-[第七章第 271 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=283>)
+[第七章第 245–247、267–271 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=283>)
 
-> particular swimming
+> particular swimmings and heatings
 
-游泳、加热等动名词可能用来谈个别事件。布兰顿指出，塞拉斯没有专论此例，而晚期关于过程的看法又使这类用法格外值得检查。
+布兰顿自述，塞拉斯没有谈到动名词这一例。swimming 从动词而来，却像 dog 一样可以用来分出一个个事例。若塞拉斯晚期谈的过程是延续的事件，把所有动词名词化所得的词都排除在真正的单称词之外，就可能错过这些用法。
 
 ### 3935
 
-例证　[`gerundFork`](../../PhilosophyLean/Brandom.lean#L2924)
+例证　[`swimmingAsAParticular`](../../PhilosophyLean/Brandom.lean#L2591)
 
-可给两种解释，共用一套真名资格。指定的动名词 some true 不是真名，some false 是真名。两种解释都在一切场合禁止前一词指称，当下都用 none 指首个对象，且没有词指这次游泳。把二者都算作真实对象时，二者都能在某处由真名指到恰好在模式 true 成立。
+按布兰顿的类比，一次游泳归入「游泳」这个普通名词，正如一条狗归入「狗」。若这里依分指的读法区分归类和例示，两例都可用普通名词来分出个别者，关系也就都不作例示解。
 
 ~~~text
-∃(ref : 𝔹 → 𝔹 → Option(𝔹) → 𝔹 → Prop) (genuine : Option(𝔹) → Prop) . ¬genuine(some(true)) ∧ genuine(some(false)) ∧ (∀(mode, w : 𝔹) . semanticRestriction(ref(mode, w), λ(n : Option(𝔹)) . n = some(true))) ∧ (∀(mode : 𝔹) . ref(mode, false, none, false) ∧ (∀(n : Option(𝔹)) . ¬ref(mode, false, n, true))) ∧ (∀(mode : 𝔹) . reism(λ(x : 𝔹) . ⊤, genuine, ref(mode)) ↔ mode = true)
+∀(O, K : 𝒰) (fallsUnder, exemplifies : O → K → Prop) (sortal : K → Prop) (swim, dog : O) (swimming, dogKind : K) . fallsUnder(swim,swimming) ⟶ fallsUnder(dog,dogKind) ⟶ sortal(swimming) ⟶ sortal(dogKind) ⟶ (∀(x : O) (k : K) . sortal(k) ⟶ fallsUnder(x,k) ⟶ ¬exemplifies(x,k)) ⟶ ¬exemplifies(swim,swimming) ∧ ¬exemplifies(dog,dogKind) ∧ (∃(k : K) . sortal(k) ∧ fallsUnder(swim,k) ∧ ¬exemplifies(swim,k))
 ~~~
 
-**范围**　禁令只落在标出的一个词上。以别名称事件是一种备选安排。
+**范围**　公式第二项指按分指方式理解的「多中之一」。第 271 页是布兰顿用这个例子反查自己对塞拉斯的概括。
 
 ### 3936
 
-推论　[`eventDilemma`](../../PhilosophyLean/Brandom.lean#L3168)
+推论　[`aGerundNamingAnEvent`](../../PhilosophyLean/Brandom.lean#L2793)
 
-若一切真实者都可由真正的名称指到，则对每一真实对象，或有某处的真正名称指到它而该名非动名词，或有某处的真正名称指到它而该名是动名词。
+动名词是跨范畴名词化的一种。若真能用动名词指称这一次游泳，便得放宽「凡跨范畴名词化项均非真名」的限制。若维持这条限制，又准许这一次游泳能有真名，就须有别的指称方式。
 
 ~~~text
-∀(W, O, N : 𝒰) (real : O → Prop) (genuine, gerund : N → Prop) (ref : W → N → O → Prop) . reism(real, genuine, ref) ⟶ (∀(x : O) . real(x) ⟶ (∃(w : W) (n : N) . genuine(n) ∧ ref(w, n, x) ∧ ¬gerund(n)) ∨ (∃(w : W) (n : N) . genuine(n) ∧ ref(w, n, x) ∧ gerund(n)))
+∀(N, O, S : 𝒰) (gerund, crossCategory, genuine : N → Prop) (ref : S → N → O → Prop) (swim : O) . (∀(n : N) . gerund(n) ⟶ crossCategory(n)) ⟶ ((∃(s : S) (n : N) . gerund(n) ∧ genuine(n) ∧ ref(s,n,swim)) ⟶ ¬(∀(n : N) . crossCategory(n) ⟶ ¬genuine(n))) ∧ ((∀(n : N) . crossCategory(n) ⟶ ¬genuine(n)) ⟶ (∃(s : S) (n : N) . genuine(n) ∧ ref(s,n,swim)) ⟶ (∃(s : S) (n : N) . genuine(n) ∧ ¬gerund(n) ∧ ref(s,n,swim)))
 ~~~
 
-**范围**　两种途径可以兼有。该分类没有预断哪个具体用例算真正名称。
+**范围**　第 271 页布兰顿考虑过自己是否把限制说得太宽。后一推论特意保留这一次游泳确实能有真名的条件。
 
-## 科学描述和无名对象
+## 科学作尺度和实在者都可用真名指称
 
-[第七章第 272 页，参看第一章第 30–32 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=284>)
+[第一章第 30–32 页，参看第七章第 269–272 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=284>)
 
-> reistic
+> The descriptive language of science
 
-末页回到「科学是尺度」在描述和解释中的限定。布兰顿认为即使只算可描述的东西，如何解释描述所用的语言依然有余地，实物论的可命名承诺需要独立承担。
+末页再次引出「在描述和解释世界这一方面，科学是万物的尺度」。即使限于能描述的东西，科学的描述语言仍可有不同的语义解释。布兰顿由此说明，把实在限于真正单称词所能指的个别者，在塞拉斯那里另有其地位。
 
 ### 3937
 
-推论　[`descriptionCriterion`](../../PhilosophyLean/Brandom.lean#L2951)
+概念与条件　[`interpretingScientificDescriptions`](../../PhilosophyLean/Brandom.lean#L2604)
 
-扩大对象域后，所有仅据一元描述资料作的存在判断不变，当且仅当大域各对象在小域里都有描述资料相同的对应者。
+要对所取的任一实在范围都能从「其中的东西科学可以描述」走到「其中的东西都有真名可指」，恰须科学所能描述的每个对象都能用真名指到。
 
 ~~~text
-∀(O, C : 𝒰) (profile : O → C) (small, large : O → Prop) . (∀(x : O) . small(x) ⟶ large(x)) ⟶ ((∀(p : C → Prop) . (∃(x : O) . small(x) ∧ p(profile(x))) ↔ (∃(x : O) . large(x) ∧ p(profile(x)))) ↔ (∀(x : O) . large(x) ⟶ (∃(y : O) . small(y) ∧ profile(y) = profile(x))))
+∀(D, N, O, S : 𝒰) (describes : D → O → Prop) (scientific : D → Prop) (genuine : N → Prop) (ref : S → N → O → Prop) . ((∀(real : O → Prop) . (∀(x : O) . real(x) ⟶ (∃(d : D) . scientific(d) ∧ describes(d,x))) ⟶ (∀(x : O) . real(x) ⟶ (∃(s : S) (n : N) . genuine(n) ∧ ref(s,n,x)))) ↔ (∀(d : D) (x : O) . scientific(d) ⟶ describes(d,x) ⟶ (∃(s : S) (n : N) . genuine(n) ∧ ref(s,n,x))))
 ~~~
 
-**范围**　可以直接测是否具有某份完整资料。带同一号数出有几个对象的句子超出了范围。
+**范围**　反向核查时，可以只取一项科学描述所及的那个对象。这里考察普遍可行的推论，因而对所取范围量化。
 
 ### 3938
 
-反例　[`scienceAndNames`](../../PhilosophyLean/Brandom.lean#L2970)
+概念与条件　[`scienceUnderDifferentInterpretations`](../../PhilosophyLean/Brandom.lean#L2623)
 
-在三项的域上，可以使凡描述用语都在科学范围内，起明示作用的用语都不作描述，指定词 none 负责明示且在两种情形中都无指称。每个对象配有两种科学描述之一。小域已有描述不同的两项，且每项在某种情形下都能由真正名称指到。扩大到全域，一切仅按描述值判断的存在句都不变，普遍可命名性却不再成立。
+即使每种解释都让科学能描述一切实在者，也都排除了跨范畴名词化项作真名，要让实在者在各种解释下都可命名，仍须在每种解释下为科学所描述的每一实在者找到一个这类名词化项以外的真名。找得到也就够了。
 
 ~~~text
-∃(practice : Use(Option(𝔹))) (sci : Option(𝔹) → Prop) (profile : Option(𝔹) → 𝔹) (small, genuine : Option(𝔹) → Prop) (ref : 𝔹 → Option(𝔹) → Option(𝔹) → Prop) . scientificScope(practice, sci) ∧ exclusive(practice) ∧ makesExplicit(practice, none) ∧ (∀(x : Option(𝔹)) . describes(practice, some(profile(x))) ∧ sci(some(profile(x)))) ∧ (∃(x, y : Option(𝔹)) . small(x) ∧ small(y) ∧ profile(x) ≠ profile(y)) ∧ (∀(w : 𝔹) . semanticRestriction(ref(w), λ(n : Option(𝔹)) . n = none)) ∧ (∀(p : 𝔹 → Prop) . (∃(x : Option(𝔹)) . small(x) ∧ p(profile(x))) ↔ (∃(x : Option(𝔹)) . ⊤ ∧ p(profile(x)))) ∧ reism(small, genuine, ref) ∧ ¬reism(λ(x : Option(𝔹)) . ⊤, genuine, ref)
+∀(I, D, N, O, S : 𝒰) (scientific : D → Prop) (describes : I → D → O → Prop) (genuine : I → N → Prop) (crossCategory : N → Prop) (ref : I → S → N → O → Prop) (real : O → Prop) . (∀(i : I) (x : O) . real(x) ⟶ (∃(d : D) . scientific(d) ∧ describes(i,d,x))) ⟶ (∀(i : I) (n : N) . crossCategory(n) ⟶ ¬genuine(i,n)) ⟶ ((∀(i : I) (x : O) . real(x) ⟶ (∃(s : S) (n : N) . genuine(i,n) ∧ ref(i,s,n,x))) ↔ (∀(i : I) (d : D) (x : O) . scientific(d) ⟶ describes(i,d,x) ⟶ real(x) ⟶ (∃(s : S) (n : N) . ¬crossCategory(n) ∧ genuine(i,n) ∧ ref(i,s,n,x))))
 ~~~
 
-**范围**　新对象同某个旧对象共用描述值。这检验描述与命名的推论关系，未给出真实科学对象的分类。
+**范围**　第 272 页提醒，科学的描述语言本身也容有不同解释。这里甚至一概接受语义上的排除。容许解释不同，能用来作描述的词、可采用的真名都可以跟着变。

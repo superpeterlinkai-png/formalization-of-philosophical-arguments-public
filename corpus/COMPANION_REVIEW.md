@@ -6,11 +6,11 @@
 
 首批 1,188 项各给两个分开的同模型会话，共 20 个会话，每个会话只读一组。题面给出回译、Lean 报告的命题类型和定义摘录索引，不附原书、证明过程和范围注。同一段文字有时引出多项辅助计算或条件检验。某些公式给出的内容很具体，只说它有何用处或指出该看书中哪一页，仍然可能漏掉公式的一部分。
 
-最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 391 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
+最初的回译中，880 项（74.1%）两次均判与公式相符。308 项至少一次有差异或存疑，其中 73 项的两份判词不同。目前有 404 项的中文与当时不同，在曾有疑点的条目中有 0 项仍沿用旧句。下表按原来所评的句子计数，另列现行文字变动的项数。两次都评为有差异或都存疑也算同判。后增的证明未放进旧题本。
 
 | 所评材料 | 项数 | 均判一致 | 均判有差异 | 均存疑 | 异判 | 两次同判 | 后来改过 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 391 |
+| 全部 | 1188 | 880（74.1%） | 227 | 8 | 73 | 1115/1188（93.9%） | 404 |
 | [《道德经》　万物的生成、百姓的生活与王弼的读法](notes/DaodejingStudy.md) · [DaodejingStudy](notes/companion/DaodejingStudy.md) | 30 | 30（100.0%） | 0 | 0 | 0 | 30/30（100.0%） | 30 |
 | [宋明理学　周敦颐、张载、朱熹、王守仁的著述与讲学](notes/SongMingStudy.md) · [SongMingStudy](notes/companion/SongMingStudy.md) | 19 | 18（94.7%） | 0 | 0 | 1 | 18/19（94.7%） | 18 |
 | [韦瑟森　内在性质的组合与真度的次序](notes/WeathersonStudy.md) · [WeathersonStudy](notes/companion/WeathersonStudy.md) | 12 | 12（100.0%） | 0 | 0 | 0 | 12/12（100.0%） | 0 |
@@ -29,7 +29,7 @@
 | [黑格尔　次切线的作图与按序背诵](notes/HegelStudy.md) · [HegelStudy](notes/companion/HegelStudy.md) | 7 | 7（100.0%） | 0 | 0 | 0 | 7/7（100.0%） | 0 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [PhG](notes/companion/PhG.md) | 18 | 12（66.7%） | 3 | 0 | 3 | 15/18（83.3%） | 15 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [Enz](notes/companion/Enz.md) | 23 | 16（69.6%） | 5 | 0 | 2 | 21/23（91.3%） | 7 |
-| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [GPR](notes/companion/GPR.md) | 17 | 14（82.4%） | 3 | 0 | 0 | 17/17（100.0%） | 4 |
+| [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [GPR](notes/companion/GPR.md) | 17 | 14（82.4%） | 3 | 0 | 0 | 17/17（100.0%） | 17 |
 | [黑格尔《逻辑学》《哲学全书》和《法哲学原理》校记](notes/Hegel-editions.md) · [WdL](notes/companion/WdL.md) | 47 | 31（66.0%） | 14 | 0 | 2 | 45/47（95.7%） | 16 |
 | [弗雷格　概念的外延、证明的转写与反射构图](notes/FregeStudy.md) · [FregeStudy](notes/companion/FregeStudy.md) | 14 | 14（100.0%） | 0 | 0 | 0 | 14/14（100.0%） | 0 |
 | [《算术基础》引文校读　加法、数列和复数的相等](notes/Frege-editions.md) · [Frege](notes/companion/Frege.md) | 51 | 36（70.6%） | 10 | 2 | 3 | 48/51（94.1%） | 15 |
@@ -1543,47 +1543,37 @@ C20-053　有差异　公式另以全域有成员或没有成员的析取为前�
 
 ### GPR
 
-**[Recheck.GPR.delayed](notes/companion/GPR.md#s8)**
+原题 `Recheck.GPR.Grounds.excludes` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-PhilosophyLean.RightDevelopment.PublicFaith.Recognition false (false, false) (true, false) ∧ PhilosophyLean.RightDevelopment.PublicFaith.Recognition false (true, false) (true, true) ∧ ∃ (h : Nat → Bool × Bool), h 0 = (true, false) ∧ ∀ (t : Nat), PhilosophyLean.RightDevelopment.PublicFaith.Recognition false (h t) (h (t + 1)) ∧ (h t).fst = true ∧ (h t).snd = false
-~~~
+原题 `Recheck.GPR.Grounds.incompatible` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　授权以后存在取得自觉的下一步，也存在无限延续且始终未取得自觉的历程。
+原题 `Recheck.GPR.Grounds.selection` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C01-020　有差异　公式还写出无前置要求时能从两项皆假走到已授权未自觉。中文从授权后说起，略去了这一步的可行性。
+原题 `Recheck.GPR.correlated` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C20-096　有差异　公式还肯定从未授权且未自觉到已授权且未自觉这一步可行。中文从授权以后说起，仅保留两种后续可能。
+原题 `Recheck.GPR.defensibleAndSound` 的命题已更换。见[对照表](REVISIONS.md)。
 
-现行回译　不要求事先自觉时，从既无授权又无自觉可走到已获授权而尚无自觉，再走到两者俱全。从已获授权而尚无自觉出发，也有逐步合规、无限延续且始终保持该状态的历程。
+原题 `Recheck.GPR.delayed` 的命题已更换。见[对照表](REVISIONS.md)。
 
-**[Recheck.GPR.oneAnswerWrong](notes/companion/GPR.md#s4)**
+原题 `Recheck.GPR.independentView` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (h : PhilosophyLean.RightDevelopment.Holding Bool), ∃ (d : PhilosophyLean.RightDevelopment.Pact Bool), ∃ (k : PhilosophyLean.RightDevelopment.Holding Bool), ∃ (cite : Bool → Bool → Prop), PhilosophyLean.RightDevelopment.Transfer h d k ∧ (∀ (i b : Bool), cite i b ↔ k.hands = some b) ∧ (∀ (i : Bool), cite i false) ∧ (∀ (j : Bool), PhilosophyLean.RightDevelopment.Conscience.Defensible cite j ↔ j = false) ∧ k.title = some true ∧ ¬PhilosophyLean.RightDevelopment.Resolves k (PhilosophyLean.RightDevelopment.Conscience.Defensible cite)
-~~~
+原题 `Recheck.GPR.lostBill` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　人人援引同一份持有记载且只支持一个答案，仍可一致判错权利人。
+原题 `Recheck.GPR.misplacedBlame` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C06-082　有差异　见证还要求持有状态来自有效契约的权利转移，中文只说大家依持有记载判错，省去了转移这一条件。
+原题 `Recheck.GPR.oneAnswerWrong` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C20-051　有差异　公式还要求这份持有记载来自一次有效契约转让。单说援引同一记载却判错权利人，漏掉了转让这一条件。
+原题 `Recheck.GPR.openDispute` 的命题已更换。见[对照表](REVISIONS.md)。
 
-现行回译　在两人之间可有一次依契约的转让，各证据来源都按同一规则作判断。每一来源支持某人恰好因为转让后持有栏记着此人。各来源都支持 false，唯一有证据支持的也是 false，产权栏却记 true，故据此判的权利人同产权记载不合。
+原题 `Recheck.GPR.otherWay` 的命题已更换。见[对照表](REVISIONS.md)。
 
-**[Recheck.GPR.openDispute](notes/companion/GPR.md#s10)**
+原题 `Recheck.GPR.serialGrants` 的命题已更换。见[对照表](REVISIONS.md)。
 
-~~~text
-∃ (agree : Bool → Prop), ∃ (decide : Bool → Prop), ∃ (war : Bool → Prop), (∀ (d : Bool), ¬agree d → decide d → war d) ∧ (∀ (d : Bool), ¬agree d) ∧ (∃ (d : Bool), decide d ∧ war d) ∧ ∃ (d : Bool), ¬decide d ∧ ¬war d
-~~~
+原题 `Recheck.GPR.threeWays` 的命题已更换。见[对照表](REVISIONS.md)。
 
-所读回译　两桩争执同样都没有协议，一桩经战争裁决，一桩始终悬置。每次在没有协议时得到的裁决都经过战争，仍不能推出每桩都走向战争。
+原题 `Recheck.GPR.twoCompletePaths` 的命题已更换。见[对照表](REVISIONS.md)。
 
-C03-036　一致　两桩皆无协议，分别有裁决兼战争与无裁决亦无战争的见证，保留了无协议时裁决须经战争的条件。
-
-C11-113　一致　两桩都无协议，一桩同时有裁决和战争，另一桩两者都无，符合条件并给出全都战争的反例。
-
-现行回译　可以安排两桩争执都未达协议。任何一桩若未达协议却得到裁决，必经战争。其中有一桩得到裁决且经过战争，另有一桩既未裁决也未经过战争。
+原题 `Recheck.GPR.twoDecisions` 的命题已更换。见[对照表](REVISIONS.md)。
 
 **[Recheck.GPR.warIfDecided](notes/companion/GPR.md#s9)**
 

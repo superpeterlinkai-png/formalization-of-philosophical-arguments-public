@@ -20,8 +20,8 @@ SystemPractice.Speech.oldRuleImpossible,
 SystemPractice.Speech.oneAct,
 SystemPractice.Speech.stillStanding,
 SystemPractice.Speech.twoLiveActs,
-SystemPractice.Reporting.lightMatters,
-SystemPractice.Reporting.shopRestriction,
+SystemPractice.Reporting.correctingJohn,
+SystemPractice.Reporting.looksAfterCorrection,
 SystemPractice.Perspective.fromNamedFact,
 SystemPractice.Perspective.conditionalShelter,
 SystemPractice.Inquiry.extraQuestion,
@@ -205,10 +205,10 @@ Read.Hegel.rose,
 Read.Hegel.practical,"Classical.choice, propext, Quot.sound"
 Read.Hegel.ellipse,"propext, Quot.sound, Classical.choice"
 Read.Hegel.hours,
-Read.Hegel.tools,"propext, Classical.choice, Quot.sound"
+Read.Hegel.tools,
 Read.Hegel.divided,
 Read.Hegel.sentence,"propext, Classical.choice, Quot.sound"
-Read.Hegel.boroughs,"propext, Quot.sound, Classical.choice"
+Read.Hegel.boroughs,"propext, Classical.choice, Quot.sound"
 Scope.Hegel.altered_doubled,
 Scope.Hegel.altered_relief,
 Read.Marx.timber,

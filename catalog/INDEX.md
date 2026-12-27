@@ -48,9 +48,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C13 | [Where mutual recognition lies within recognition](texts/Corpus.md#c13) | IV.A, GW 9, 109–114 | [`mutual_maximal`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L351) |
-| C14 | [The roles in one-sided recognition](texts/Corpus.md#c14) | IV.A, GW 9, 110–114 | [`one_sided`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L359) |
-| C15 | [How a struggle to the death defeats recognition](texts/Corpus.md#c15) | IV.A, GW 9, 112 | [`death_breaks_recognition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L366) |
+| C13 | [Where mutual recognition lies within recognition](texts/Corpus.md#c13) | IV.A, GW 9, 109–114 | [`mutual_maximal`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L343) |
+| C14 | [The roles in one-sided recognition](texts/Corpus.md#c14) | IV.A, GW 9, 110–114 | [`one_sided`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L351) |
+| C15 | [How a struggle to the death defeats recognition](texts/Corpus.md#c15) | IV.A, GW 9, 112 | [`death_breaks_recognition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L358) |
 
 ## Hegel · Encyclopedia of the Philosophical Sciences
 
@@ -64,9 +64,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C19 | [When additional work increases the surplus](texts/Corpus.md#c19) | §245, first printing, p. 233 | [`excess_grows`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5930) |
-| C20 | [How far transfers and work can cover a shortfall](texts/Corpus.md#c20) | §245, first printing, pp. 232–233 | [`relief_condition`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5941) |
-| C21 | [Two outcomes when work is the only remedy](texts/Corpus.md#c21) | §245 and remark, first printing, p. 233 | [`work_alone`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5954) |
+| C19 | [When additional work increases the surplus](texts/Corpus.md#c19) | §245, first printing, p. 233 | [`excess_grows`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5074) |
+| C20 | [Subsistence and the consequences of each expedient](texts/Corpus.md#c20) | §245, first printing, pp. 232–233 | [`provisionAndItsConsequences`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5083) |
+| C21 | [The destinations of the search for consumers](texts/Corpus.md#c21) | §246, first printing, pp. 233–234 | [`thePeoplesAmongWhomConsumersAreSought`](../corpus/PhilosophyLean/HegelSpiritRight.lean#L5100) |
 
 ## Hegel · Science of Logic
 
@@ -128,9 +128,9 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 
 | ID | Argument | Reference | Proof |
 | --- | --- | --- | --- |
-| C48 | [Extending the range of accessible linguistic histories](texts/Corpus.md#c48) | Chapter 7, pp. 243–244, 264 n. 39 and 269 | [`extend`](../corpus/PhilosophyLean/Brandom.lean#L3010) |
-| C49 | [Classification under every extension](texts/Corpus.md#c49) | Chapter 7, pp. 243–244 and 269, read alongside chapter 5 | [`stable`](../corpus/PhilosophyLean/Brandom.lean#L3023) |
-| C50 | [A criterion of shared role that reaches too far](texts/Corpus.md#c50) | Ch. 7, pp. 236–241 and 243–244, author’s first proofs | [`widening`](../corpus/PhilosophyLean/Brandom.lean#L3036) |
+| C48 | [A German illustration of the same role](texts/Corpus.md#c48) | Chapter 7, pp. 239, 242–244 and 262 | [`usingTheGermanIllustration`](../corpus/PhilosophyLean/Brandom.lean#L2647) |
+| C49 | [An expression type in a merely possible language](texts/Corpus.md#c49) | Chapter 7, pp. 244, 249–250 and 269 | [`narrowStandingOfVirtualTypes`](../corpus/PhilosophyLean/Brandom.lean#L2661) |
+| C50 | [Triangularity in a world without speakers](texts/Corpus.md#c50) | Chapter 7, pp. 244 and 269 | [`predicationWithoutSpeech`](../corpus/PhilosophyLean/Brandom.lean#L2677) |
 
 ## Velleman · Foundations for Moral Relativism
 

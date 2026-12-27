@@ -11,30 +11,6 @@
     "original": "∀(J : 𝒰) . [f : 𝔹 → 𝔹 × 𝔹 ≔ λ(x : 𝔹) . ⟨x, false⟩] [g : 𝔹 × 𝔹 → 𝔹 ≔ π₁] ThreeInferences(id, id, id) ∧ ¬ThreeInferences(f, g, id) ∧ (∀(q : 𝔹 × 𝔹 → J) . Preserves(g, id, f, q) ↔ (∀(x : 𝔹) . q(⟨x, false⟩) = q(⟨x, true⟩)))",
     "formula": "∀(J : 𝒰) . [f : 𝔹 → 𝔹 × 𝔹 ≔ λ(x : 𝔹) . ⟨x, false⟩] [g : 𝔹 × 𝔹 → 𝔹 ≔ π₁] ThreeInferences((id : 𝔹 → 𝔹), id, id) ∧ ¬ThreeInferences(f, g, id) ∧ (∀(q : 𝔹 × 𝔹 → J) . Preserves(g, id, f, q) ↔ (∀(x : 𝔹) . q(⟨x, false⟩) = q(⟨x, true⟩)))"
   },
-  "PhilosophyLean.RightDevelopment.Personality.greatest_permission": {
-    "original": "∀(A : 𝒰) (inst : DecidableEq(A)) . ((∀(a : A) . Protected(Unharmed, a, a)) ∧ Impartial(Unharmed)) ∧ (∀(rule : A → (A → Prop) → Prop) . (∀(a : A) . Protected(rule, a, a)) ⟶ Impartial(rule) ⟶ (∀(a : A) (h : A → Prop) . rule(a, h) ⟶ Unharmed(a, h)) ∧ (∀(a, b : A) . Mutual(Protected(rule), a, b)))",
-    "formula": "∀(A : 𝒰) (inst : DecidableEq(A)) . ((∀(a : A) . Protected(Unharmed, a, a)) ∧ Impartial(Unharmed[A:=A])) ∧ (∀(rule : A → (A → Prop) → Prop) . (∀(a : A) . Protected(rule, a, a)) ⟶ Impartial(rule) ⟶ (∀(a : A) (h : A → Prop) . rule(a, h) ⟶ Unharmed(a, h)) ∧ (∀(a, b : A) . Mutual(Protected(rule), a, b)))"
-  },
-  "PhilosophyLean.RightDevelopment.Family.declaration_and_confirmation": {
-    "original": "∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ title(k) = some(buyer(d)) ∧ hands(k) ≠ title(k) ∧ (∃(c : Ceremony(A)) . pair(c) = d ∧ Solemn(c)) ∧ ¬Expresses(pair, Solemn)",
-    "formula": "∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ title(k) = some(buyer(d)) ∧ hands(k) ≠ title(k) ∧ (∃(c : Ceremony(A)) . pair(c) = d ∧ Solemn(c)) ∧ ¬Expresses(pair, Solemn[A:=A])"
-  },
-  "PhilosophyLean.RightDevelopment.possession_insufficient": {
-    "original": "∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ ¬PublicTitle(hands)",
-    "formula": "∀(A : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ ¬PublicTitle(hands[A:=A])"
-  },
-  "PhilosophyLean.RightDevelopment.Justice.judgment_and_need": {
-    "original": "∀(A, X : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(x : X) . [need : A → X → Prop ≔ λ(i : A) (y : X) . i = a ∧ y = x] [make : A → X → Prop ≔ λ(i : A) (y : X) . i = b ∧ y = x] [h : Holding(A) ≔ mk(some(b), some(b))] [permitted : A → A → X → Prop ≔ λ(i, x′ : A) (x′′ : X) . title(h) = some(i)] Adjudicates(title) ∧ Supplied(need, make, a) ∧ ¬Accessible(need, make, permitted, a))",
-    "formula": "∀(A, X : 𝒰) (a, b : A) . a ≠ b ⟶ (∀(x : X) . [need : A → X → Prop ≔ λ(i : A) (y : X) . i = a ∧ y = x] [make : A → X → Prop ≔ λ(i : A) (y : X) . i = b ∧ y = x] [h : Holding(A) ≔ mk(some(b), some(b))] [permitted : A → A → X → Prop ≔ λ(i, x′ : A) (x′′ : X) . title(h) = some(i)] Adjudicates(title[A:=A]) ∧ Supplied(need, make, a) ∧ ¬Accessible(need, make, permitted, a))"
-  },
-  "PhilosophyLean.RightDevelopment.acquired_then_contracted": {
-    "original": "∀(A, X : 𝒰) (start : Holding(A)) . title(start) = none ⟶ (∀(w : Will(A, X)) (thing : X) (visible : Prop) . visible ⟶ (∀(d : Pact(A)) . self(w) = seller(d) ⟶ Agreed(d) ⟶ alienable(d) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(h, k : Holding(A)) . Acquisition(start, determine(abstractFrom(w), thing), thing, visible, h) ∧ Transfer(h, d, k) ∧ Claim(k, seller(d)) ∧ Claim(k, buyer(d)) ∧ ¬Adjudicates(hands) ∧ Adjudicates(title))))",
-    "formula": "∀(A, X : 𝒰) (start : Holding(A)) . title(start) = none ⟶ (∀(w : Will(A, X)) (thing : X) (visible : Prop) . visible ⟶ (∀(d : Pact(A)) . self(w) = seller(d) ⟶ Agreed(d) ⟶ alienable(d) ⟶ seller(d) ≠ buyer(d) ⟶ (∃(h, k : Holding(A)) . Acquisition(start, determine(abstractFrom(w), thing), thing, visible, h) ∧ Transfer(h, d, k) ∧ Claim(k, seller(d)) ∧ Claim(k, buyer(d)) ∧ ¬Adjudicates(hands[A:=A]) ∧ Adjudicates(title[A:=A]))))"
-  },
-  "PhilosophyLean.RightDevelopment.constitutional_case": {
-    "original": "∀(A, Z : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∀(decideCase : Option(A) → Z) . (Claim(k, seller(d)) ∧ Claim(k, buyer(d))) ∧ ¬(∀(a : A) . Governs(hands, decideCase, λ(j : Holding(A)) . title(j) = some(a))) ∧ Adjudicates(title))",
-    "formula": "∀(A, Z : 𝒰) (h, k : Holding(A)) (d : Pact(A)) . Transfer(h, d, k) ⟶ hands(h) = some(seller(d)) ⟶ seller(d) ≠ buyer(d) ⟶ (∀(decideCase : Option(A) → Z) . (Claim(k, seller(d)) ∧ Claim(k, buyer(d))) ∧ ¬(∀(a : A) . Governs(hands, decideCase, λ(j : Holding(A)) . title(j) = some(a))) ∧ Adjudicates(title[A:=A]))"
-  },
   "PhilosophyLean.HegelLogic.Mediation.twoMovements": {
     "original": "continueBy(id, id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ id ≠ notᵦ",
     "formula": "continueBy((id : 𝔹 → 𝔹), id, id) ∧ continueBy(id, notᵦ, notᵦ) ∧ id ≠ notᵦ"

@@ -69,25 +69,25 @@ end Speech
 namespace Reporting
 open PhilosophyLean.Brandom
 
-/-- Daylight defines the situations on which the classification is calibrated.
-    A witness outside it prevents unrestricted use of 'reliable'. -/
-theorem lightMatters {X : Type} (day green answer : X → Prop)
-    (calibrated : ∀ x, day x → (answer x ↔ green x))
-    (misled : ∃ x, ¬ day x ∧ answer x ∧ ¬ green x) :
-    reliable (Stimulus := {x // day x}) ⟨fun x => answer x.val, True, fun x => answer x.val⟩
-      (fun x => green x.val) ∧ ¬ reliable ⟨answer, True, answer⟩ green := by
-  obtain ⟨x, _, says, wrong⟩ := misled
-  exact ⟨fun i => calibrated i.val i.property, fun all => wrong ((all x).mp says)⟩
+/-- Pages 107–108. A daylight finding about the same tie, accepted on independent
+    grounds, makes a general rule vindicating every initial green response untenable. -/
+theorem correctingJohn {T L : Type} (callsGreen blue green : T → L → Prop) (tie : T) (lamp day : L)
+    (first : callsGreen tie lamp) (checked : blue tie day)
+    (unchanged : blue tie day → blue tie lamp) (exclusive : ∀ t l, blue t l → ¬green t l) :
+    (∃ t, callsGreen t lamp ∧ blue t day ∧ ¬green t lamp) ∧
+    ¬(∀ t, callsGreen t lamp → green t lamp) := by
+  have h := Observation.blueTieInElectricLight T L callsGreen blue green tie lamp day first checked unchanged exclusive
+  exact ⟨⟨tie,first,checked,h.2.1⟩,fun all => h.2.1 (all tie first)⟩
 
-/-- The shop in chapter 2 supplies an actual instance of the restriction.
-    Its daytime sample contains both an affirmative and a negative answer. -/
-theorem shopRestriction :
-    ∃ day green answer : Bool × Bool → Prop,
-      (∃ x, day x ∧ answer x) ∧ (∃ y, day y ∧ ¬ answer y) ∧
-      reliable (Stimulus := {x // day x}) ⟨fun x => answer x.val, True, fun x => answer x.val⟩
-        (fun x => green x.val) ∧ ¬ reliable ⟨answer, True, answer⟩ green := by
-  obtain ⟨d, g, a, cal, yes, no, ⟨x, _, dark, _, _, says, wrong, _⟩, _⟩ := Observation.shop
-  exact ⟨d, g, a, yes, no, lightMatters d g a cal ⟨x, dark, says, wrong⟩⟩
+/-- The later utterance evinces the disposition without endorsing the initial
+    color judgment or making a report about the disposition itself. -/
+theorem looksAfterCorrection {U C : Type} (endorses reports evinces : U → C → Prop)
+    (looks : U → Prop) (disposedTo : C → C) (green : C) (first later : U) (report : ∀ u p, reports u p → endorses u p)
+    (sense : ∀ u, looks u → evinces u green ∧ ¬endorses u green ∧ ¬endorses u (disposedTo green))
+    (initial : reports first green) (now : looks later) :
+    first ≠ later ∧ evinces later green ∧ ¬reports later green ∧ ¬reports later (disposedTo green) := by
+  have h := evincingWithoutReporting U C endorses reports evinces looks disposedTo green report sense later now
+  exact ⟨fun e => h.2.1 (e ▸ initial),h⟩
 end Reporting
 
 

@@ -84,6 +84,8 @@ def guide(notes, examples):
             links[name] = f"[{short}]({file}#L{n})"
     text = ["# Reading the 56 cases in context", "",
             "Each entry starts with the problem in the text. The Chinese rendering states the premises and conclusion of the formula. The following note marks what the reconstruction assumes or leaves open. The source links lead to the edition or its catalogue entry.", "",
+            "For C20–C21 the archived assessments concerned a transfer ceiling and assumed the same units for earnings and output. The [current readings](HEGEL.md#法哲学原理) follow §§245–246 on the consequences of each expedient and the search for consumers.", "",
+            "For C48–C50 the archived assessments concerned changes in the range of accessible histories. The [revised readings](REVISIONS.md) take up translation of an illustration, expression types in possible languages, and the status of triangularity in the absence of speakers.", "",
             "For C51–C53 the original assessment concerned an earlier set of sampling exercises. The [current readings](REVISIONS.md) use Velleman’s argument in chapter II.", "",
             "[How the translations were tested](SEMANTICS.md) · [Search all declarations](REVIEW.md)", ""]
     works = {}

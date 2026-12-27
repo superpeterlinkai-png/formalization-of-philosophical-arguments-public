@@ -94,7 +94,7 @@
 
 ### novel
 
-[〈推论、表达与归纳〉页 275–277，温度概念](<https://sites.pitt.edu/~rbrandom/Texts/Inference%20Expression%20and%20Induction.pdf#page=22>) · [正文第 63 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L63) · [Lean 第 672 行](../arguments/Brandom.lean#L672)
+[〈推论、表达与归纳〉页 275–277，温度概念](<https://sites.pitt.edu/~rbrandom/Texts/Inference%20Expression%20and%20Induction.pdf#page=22>) · [正文第 65 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L65) · [Lean 第 672 行](../arguments/Brandom.lean#L672)
 
 > As new ways of measuring temperature are introduced
 
@@ -114,7 +114,7 @@
 
 ### window
 
-[《使之明晰》第三章第 192 页，布料颜色与玻璃窗](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216>) · [正文第 77 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L77) · [Lean 第 64 行](../arguments/Brandom.lean#L64)
+[《使之明晰》第三章第 192 页，布料颜色与玻璃窗](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216>) · [正文第 79 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L79) · [Lean 第 64 行](../arguments/Brandom.lean#L64)
 
 > looking through a tinted window
 
@@ -132,7 +132,7 @@
 
 ### obstruction
 
-[《使之明晰》第三章页 192，丙援引乙](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216>) · [正文第 79 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L79) · [Lean 第 57 行](../arguments/Brandom.lean#L57)
+[《使之明晰》第三章页 192，丙援引乙](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=216>) · [正文第 81 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L81) · [Lean 第 57 行](../arguments/Brandom.lean#L57)
 
 > some claim incompatible with q
 
@@ -150,7 +150,7 @@
 
 ### provenance
 
-[《使之明晰》第三章第 175–177 页，转请、辩护与默认资格](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=199>) · [正文第 85 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L85) · [Lean 第 89 行](../arguments/Brandom.lean#L89)
+[《使之明晰》第三章第 175–177 页，转请、辩护与默认资格](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=199>) · [正文第 87 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L87) · [Lean 第 89 行](../arguments/Brandom.lean#L89)
 
 > inheritance of entitlement by communication
 
@@ -168,7 +168,7 @@
 
 ### twoAssessors
 
-[《使之明晰》第四章第 202–204 页，知识归属的三项与混合态度](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=226>) · [正文第 87 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L87) · [Lean 第 34 行](../arguments/Brandom.lean#L34)
+[《使之明晰》第四章第 202–204 页，知识归属的三项与混合态度](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=226>) · [正文第 89 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L89) · [Lean 第 34 行](../arguments/Brandom.lean#L34)
 
 > acknowledges commitment to the same content oneself
 
@@ -196,7 +196,7 @@
 
 ### barns
 
-[〈可靠论的洞见和盲点〉作者存本第 9–13 页，第 11 页的参照类问题与第 13 页答复](<https://sites.pitt.edu/~rbrandom/Texts/Insights%20and%20Blindspots%20of%20Reliabilism.pdf#page=11>) · [正文第 121 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L121) · [Lean 第 686 行](../arguments/Brandom.lean#L686)
+[〈可靠论的洞见和盲点〉作者存本第 9–13 页，第 11 页的参照类问题与第 13 页答复](<https://sites.pitt.edu/~rbrandom/Texts/Insights%20and%20Blindspots%20of%20Reliabilism.pdf#page=11>) · [正文第 123 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L123) · [Lean 第 686 行](../arguments/Brandom.lean#L686)
 
 > Which is the correct reference class?
 
@@ -216,7 +216,7 @@
 
 ### counsel
 
-[《使之明晰》第八章第 505–507 页，检方的从物归属与同一式](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=241>) · [正文第 127 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L127) · [Lean 第 108 行](../arguments/Brandom.lean#L108)
+[《使之明晰》第八章第 505–507 页，检方的从物归属与同一式](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=241>) · [正文第 129 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L129) · [Lean 第 108 行](../arguments/Brandom.lean#L108)
 
 > a trustworthy witness
 
@@ -234,7 +234,7 @@
 
 ### walking
 
-[《使之明晰》第六章第 371–372 页，单称词项与谓词的替代推论](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=107>) · [正文第 131 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L131) · [Lean 第 288 行](../arguments/Brandom.lean#L288)
+[《使之明晰》第六章第 371–372 页，单称词项与谓词的替代推论](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=107>) · [正文第 133 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L133) · [Lean 第 288 行](../arguments/Brandom.lean#L288)
 
 > Benjamin Franklin walked
 
@@ -254,7 +254,7 @@
 
 ### outside
 
-[《使之明晰》第八章第 604–605 页，条件 iii 与摩尔悖论](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=341>) · [正文第 149 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L149) · [Lean 第 707 行](../arguments/Brandom.lean#L707)
+[《使之明晰》第八章第 604–605 页，条件 iii 与摩尔悖论](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=341>) · [正文第 151 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L151) · [Lean 第 707 行](../arguments/Brandom.lean#L707)
 
 > Moore's paradox
 
@@ -272,7 +272,7 @@
 
 ### selfReport
 
-[《使之明晰》第八章页 606，条件 iv](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=342>) · [正文第 153 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L153) · [Lean 第 717 行](../arguments/Brandom.lean#L717)
+[《使之明晰》第八章页 606，条件 iv](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20Two.pdf#page=342>) · [正文第 155 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L155) · [Lean 第 717 行](../arguments/Brandom.lean#L717)
 
 > the same does not go for entitlements
 
@@ -292,7 +292,7 @@
 
 ### lecture
 
-[《在说与做之间》第二讲附论页 61–63，开讲](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=89>) · [正文第 167 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L167) · [Lean 第 119 行](../arguments/Brandom.lean#L119)
+[《在说与做之间》第二讲附论页 61–63，开讲](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=89>) · [正文第 169 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L169) · [Lean 第 119 行](../arguments/Brandom.lean#L119)
 
 > The clock reads 5:05 now
 
@@ -310,7 +310,7 @@
 
 ### cycle
 
-[〈偏好的表达表达什么？〉2011 年稿第 10–11、35–37、41–43 页](<https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=10>) · [正文第 173 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L173) · [Lean 第 731 行](../arguments/Brandom.lean#L731)
+[〈偏好的表达表达什么？〉2011 年稿第 10–11、35–37、41–43 页](<https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=10>) · [正文第 175 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L175) · [Lean 第 731 行](../arguments/Brandom.lean#L731)
 
 > cyclical, intransitive choices
 
@@ -328,7 +328,7 @@
 
 ### ten
 
-[〈偏好的表达表达什么？〉2011 年稿第 36–37 页，机场与河边](<https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=36>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L177) · [Lean 第 743 行](../arguments/Brandom.lean#L743)
+[〈偏好的表达表达什么？〉2011 年稿第 36–37 页，机场与河边](<https://sites.pitt.edu/~rbrandom/Texts/What_Do_Expressions_of_Preference_Expres.pdf#page=36>) · [正文第 179 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L179) · [Lean 第 743 行](../arguments/Brandom.lean#L743)
 
 > the airport tomorrow morning at ten
 
@@ -348,7 +348,7 @@
 
 ### german
 
-[〈塞拉斯、康德与独立于心灵的世界的结构〉2026 年 5 月 14 日稿，页 27](<https://sites.pitt.edu/~rbrandom/Texts/SKSMIW%2026-5-14%20d.pdf#page=27>) · [正文第 283 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L283) · [Lean 第 136 行](../arguments/Brandom.lean#L136)
+[〈塞拉斯、康德与独立于心灵的世界的结构〉2026 年 5 月 14 日稿，页 27](<https://sites.pitt.edu/~rbrandom/Texts/SKSMIW%2026-5-14%20d.pdf#page=27>) · [正文第 299 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L299) · [Lean 第 136 行](../arguments/Brandom.lean#L136)
 
 > obligate monoglot German speakers
 
@@ -368,7 +368,7 @@
 
 ### triangle
 
-[《对象和属性的形而上学三论》第一篇第 IV 节，第 17–18 页](<https://sites.pitt.edu/~rbrandom/Texts/Three_Essays_on_the_Metaphysics_of_Objec%20(1).pdf#page=18>) · [正文第 295 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L295) · [Lean 第 761 行](../arguments/Brandom.lean#L761)
+[《对象和属性的形而上学三论》第一篇第 IV 节，第 17–18 页](<https://sites.pitt.edu/~rbrandom/Texts/Three_Essays_on_the_Metaphysics_of_Objec%20(1).pdf#page=18>) · [正文第 311 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L311) · [Lean 第 761 行](../arguments/Brandom.lean#L761)
 
 > an anaphoric dependent recollecting the original tokening
 
@@ -388,7 +388,7 @@
 
 ### precedent
 
-[〈法律概念确定的黑格尔式模型〉第 32–36 页，先例的选取与回顾性的重述](<https://sites.pitt.edu/~rbrandom/Texts/A_Hegelian_Model_of_Legal_Concept_Determ.pdf#page=17>) · [正文第 305 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L305) · [Lean 第 309 行](../arguments/Brandom.lean#L309)
+[〈法律概念确定的黑格尔式模型〉第 32–36 页，先例的选取与回顾性的重述](<https://sites.pitt.edu/~rbrandom/Texts/A_Hegelian_Model_of_Legal_Concept_Determ.pdf#page=17>) · [正文第 321 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L321) · [Lean 第 309 行](../arguments/Brandom.lean#L309)
 
 > a retrospective notion of rationally reconstructing
 
@@ -408,7 +408,7 @@
 
 ### spread
 
-[《在说与做之间》第五讲，附录一 2.1，页 143](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=170>) · [正文第 317 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L317) · [Lean 第 337 行](../arguments/Brandom.lean#L337)
+[《在说与做之间》第五讲，附录一 2.1，页 143](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=170>) · [正文第 333 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L333) · [Lean 第 337 行](../arguments/Brandom.lean#L337)
 
 > Weakening
 
@@ -426,7 +426,7 @@
 
 ### mixing
 
-[《在说与做之间》第五讲，附录一 2.2，页 143](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=170>) · [正文第 319 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L319) · [Lean 第 344 行](../arguments/Brandom.lean#L344)
+[《在说与做之间》第五讲，附录一 2.2，页 143](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=170>) · [正文第 335 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L335) · [Lean 第 344 行](../arguments/Brandom.lean#L344)
 
 > Cut
 
@@ -444,7 +444,7 @@
 
 ### finiteCaveat
 
-[《在说与做之间》第五讲技术附录一，第 141–143 页，持续性、后承与弱化](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=168>) · [正文第 323 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L323) · [Lean 第 378 行](../arguments/Brandom.lean#L378)
+[《在说与做之间》第五讲技术附录一，第 141–143 页，持续性、后承与弱化](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=168>) · [正文第 339 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L339) · [Lean 第 378 行](../arguments/Brandom.lean#L378)
 
 > For ﬁnite X, Y
 
@@ -462,7 +462,7 @@
 
 ### witnessExtension
 
-[《在说与做之间》第 142 页后承定义，参第 141 页持续性公理。有限见证为本项目所加](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169>) · [正文第 325 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L325) · [Lean 第 408 行](../arguments/Brandom.lean#L408)
+[《在说与做之间》第 142 页后承定义，参第 141 页持续性公理。有限见证为本项目所加](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169>) · [正文第 341 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L341) · [Lean 第 408 行](../arguments/Brandom.lean#L408)
 
 > X can be an inﬁnite set
 
@@ -480,7 +480,7 @@ X 可以是无限集
 
 ### collapseBox
 
-[《在说与做之间》页 142–144，LI 与 3.1–3.3](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169>) · [正文第 329 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L329) · [Lean 第 431 行](../arguments/Brandom.lean#L431)
+[《在说与做之间》页 142–144，LI 与 3.1–3.3](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169>) · [正文第 345 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L345) · [Lean 第 431 行](../arguments/Brandom.lean#L431)
 
 > L Introduction
 
@@ -498,7 +498,7 @@ X 可以是无限集
 
 ### modalT
 
-[《在说与做之间》第五讲，附录一 3.5，页 144](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=171>) · [正文第 331 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L331) · [Lean 第 456 行](../arguments/Brandom.lean#L456)
+[《在说与做之间》第五讲，附录一 3.5，页 144](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=171>) · [正文第 347 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L347) · [Lean 第 456 行](../arguments/Brandom.lean#L456)
 
 > T axiom
 
@@ -516,7 +516,7 @@ X 可以是无限集
 
 ### necessitate
 
-[《在说与做之间》第五讲，附录一 3.4，页 144](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=171>) · [正文第 331 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L331) · [Lean 第 469 行](../arguments/Brandom.lean#L469)
+[《在说与做之间》第五讲，附录一 3.4，页 144](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=171>) · [正文第 347 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L347) · [Lean 第 469 行](../arguments/Brandom.lean#L469)
 
 > Necessitation
 
@@ -536,7 +536,7 @@ X 可以是无限集
 
 ### asymmetry
 
-[赫洛比尔、布兰顿《逻辑的理由，理由的逻辑》第一章，布兰顿执笔，第 50 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=22>) · [正文第 339 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L339) · [Lean 第 150 行](../arguments/Brandom.lean#L150)
+[赫洛比尔、布兰顿《逻辑的理由，理由的逻辑》第一章，布兰顿执笔，第 50 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=22>) · [正文第 355 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L355) · [Lean 第 150 行](../arguments/Brandom.lean#L150)
 
 > mere commitment to B precludes entitlement to A
 
@@ -554,7 +554,7 @@ X 可以是无限集
 
 ### reassertion
 
-[同书第一章页 51，撤回后重说的论证](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=23>) · [正文第 341 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L341) · [Lean 第 161 行](../arguments/Brandom.lean#L161)
+[同书第一章页 51，撤回后重说的论证](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=23>) · [正文第 357 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L357) · [Lean 第 161 行](../arguments/Brandom.lean#L161)
 
 > immediately reassert A
 
@@ -572,7 +572,7 @@ X 可以是无限集
 
 ### reconsider
 
-[同书第一章页 52，检查全部承诺](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=24>) · [正文第 345 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L345) · [Lean 第 236 行](../arguments/Brandom.lean#L236)
+[同书第一章页 52，检查全部承诺](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%201.pdf#page=24>) · [正文第 361 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L361) · [Lean 第 236 行](../arguments/Brandom.lean#L236)
 
 > whole set of commitments
 
@@ -590,7 +590,7 @@ X 可以是无限集
 
 ### weakening
 
-[同书第二章布兰顿执笔，页 79，转引 Hlobil 2016 的推演](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=25>) · [正文第 351 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L351) · [Lean 第 186 行](../arguments/Brandom.lean#L186)
+[同书第二章布兰顿执笔，页 79，转引 Hlobil 2016 的推演](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=25>) · [正文第 367 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L367) · [Lean 第 186 行](../arguments/Brandom.lean#L186)
 
 > forces MO (Hlobil, 2016)
 
@@ -608,7 +608,7 @@ X 可以是无限集
 
 ### definiteCost
 
-[同书第二章页 80，保守扩充的代价](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=26>) · [正文第 353 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L353) · [Lean 第 194 行](../arguments/Brandom.lean#L194)
+[同书第二章页 80，保守扩充的代价](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=26>) · [正文第 369 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L369) · [Lean 第 194 行](../arguments/Brandom.lean#L194)
 
 > forego CT as a global principle
 
@@ -626,7 +626,7 @@ X 可以是无限集
 
 ### downward
 
-[同书第四章，赫洛比尔执笔，第 201 页命题 53，参第 177 页假设 39 和第 178–179 页的后承定义](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%204.pdf#page=44>) · [正文第 359 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L359) · [Lean 第 265 行](../arguments/Brandom.lean#L265)
+[同书第四章，赫洛比尔执笔，第 201 页命题 53，参第 177 页假设 39 和第 178–179 页的后承定义](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%204.pdf#page=44>) · [正文第 375 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L375) · [Lean 第 265 行](../arguments/Brandom.lean#L265)
 
 > Downward-Closure
 
@@ -644,7 +644,7 @@ X 可以是无限集
 
 ### transport
 
-[同书第五章，赫洛比尔执笔，第 213–215 页，定义 63–65](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=6>) · [正文第 363 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L363) · [Lean 第 213 行](../arguments/Brandom.lean#L213)
+[同书第五章，赫洛比尔执笔，第 213–215 页，定义 63–65](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=6>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L379) · [Lean 第 213 行](../arguments/Brandom.lean#L213)
 
 > parallel additions of premises or conclusions
 
@@ -664,7 +664,7 @@ X 可以是无限集
 
 ### roles
 
-[《逻辑的理由，理由的逻辑》第五章，赫洛比尔主笔，第 278 页注 16，参布兰顿 2025 年讲稿第 97 页注 50](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=69>) · [正文第 369 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L369) · [Lean 第 491 行](../arguments/Brandom.lean#L491)
+[《逻辑的理由，理由的逻辑》第五章，赫洛比尔主笔，第 278 页注 16，参布兰顿 2025 年讲稿第 97 页注 50](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=69>) · [正文第 385 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L385) · [Lean 第 491 行](../arguments/Brandom.lean#L491)
 
 > context-mixing Cut
 
@@ -682,7 +682,7 @@ X 可以是无限集
 
 ### pedro
 
-[2025 年普芬道夫讲座第三讲第 97 页及注 50，对读第 73 页和合著书第一章第 50 页](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97>) · [正文第 373 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L373) · [Lean 第 520 行](../arguments/Brandom.lean#L520)
+[2025 年普芬道夫讲座第三讲第 97 页及注 50，对读第 73 页和合著书第一章第 50 页](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97>) · [正文第 389 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L389) · [Lean 第 520 行](../arguments/Brandom.lean#L520)
 
 > ‘Pedro is a donkey’ implies ‘Pedro is a mammal,’
 
@@ -700,7 +700,7 @@ X 可以是无限集
 
 ### three
 
-[《逻辑的理由，理由的逻辑》第五章第 243 页命题 95，参普芬道夫讲座第 97–98 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=34>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L379) · [Lean 第 545 行](../arguments/Brandom.lean#L545)
+[《逻辑的理由，理由的逻辑》第五章第 243 页命题 95，参普芬道夫讲座第 97–98 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%205.pdf#page=34>) · [正文第 395 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L395) · [Lean 第 545 行](../arguments/Brandom.lean#L545)
 
 > all conic implication-space models
 
@@ -718,7 +718,7 @@ X 可以是无限集
 
 ### gap
 
-[普芬道夫讲座第三讲第 97–98 页，内部后承、前提与结论角色](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97>) · [正文第 379 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L379) · [Lean 第 580 行](../arguments/Brandom.lean#L580)
+[普芬道夫讲座第三讲第 97–98 页，内部后承、前提与结论角色](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=97>) · [正文第 395 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L395) · [Lean 第 580 行](../arguments/Brandom.lean#L580)
 
 > where transitivity fails, these notions can come apart
 
@@ -736,7 +736,7 @@ X 可以是无限集
 
 ### noncontradiction
 
-[普芬道夫讲座页 73、98，对照合著书页 244](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=73>) · [正文第 383 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L383) · [Lean 第 610 行](../arguments/Brandom.lean#L610)
+[普芬道夫讲座页 73、98，对照合著书页 244](<https://sites.pitt.edu/~rbrandom/Texts/Vocabularies%20of%20Reason%2025-5-23%20b.pdf#page=73>) · [正文第 399 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Brandom.md?plain=1#L399) · [Lean 第 610 行](../arguments/Brandom.lean#L610)
 
 > LP invalidates Noncontradiction
 

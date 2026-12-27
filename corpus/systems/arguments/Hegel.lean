@@ -76,23 +76,18 @@ theorem sign :
   · intro s t
     cases s <;> cases t <;> decide
 
-/-- Right §102. Given one injury and a further injurious response to every injury,
-    no natural-valued rank decreases along all such responses. -/
-theorem reprisal {E : Type} (injury : E → Prop) (answers : E → E → Prop)
-    (first : ∃ x, injury x)
-    (again : ∀ x, injury x → ∃ y, answers x y ∧ injury y) :
-    ¬ ∃ r : E → Nat, ∀ x y, injury x → answers x y → injury y → r y < r x := by
-  rintro ⟨r,fall⟩
-  have lower : ∀ k x, injury x → k ≤ r x := by
-    intro k
-    induction k with
-    | zero => exact fun _ _ => Nat.zero_le _
-    | succ k ih =>
-      intro x hx
-      obtain ⟨y,h,hy⟩ := again x hx
-      exact Nat.lt_of_le_of_lt (ih y hy) (fall x y hx h hy)
-  obtain ⟨x,h⟩ := first
-  exact (Nat.lt_irrefl (r x)) (lower (r x + 1) x h)
+/- §102. Keep the act which answers the first injury as the object of the next response. -/
+theorem reprisal {E : Type} (injury revenge justContent privateAct : E → Prop)
+    (answers : E → E → Prop)
+    (retaliation : ∀ x y, injury x → answers x y → revenge y → justContent y ∧ privateAct y)
+    (renewed : ∀ y, revenge y → privateAct y → injury y)
+    (x y z : E) (hx : injury x) (xy : answers x y) (ry : revenge y)
+    (yz : answers y z) (rz : revenge z) :
+    (justContent y ∧ injury y) ∧ (justContent z ∧ injury z) := by
+  obtain ⟨jy,py⟩ := retaliation x y hx xy ry
+  have hy := renewed y ry py
+  obtain ⟨jz,pz⟩ := retaliation y z hy yz rz
+  exact ⟨⟨jy,hy⟩,jz,renewed z rz pz⟩
 
 /-- Right §245. For existing excess supply, calculate exactly when
     making work available increases the gap. No law about demand is assumed. -/
@@ -338,36 +333,43 @@ theorem ellipse :
     have b : f 4 8 * 36 = 36 := h 6 (Or.inr rfl)
     omega
 
-/- Rph §67. Test the scope of "limited use", allowing a fresh grant each time. -/
-theorem hours :
-    ∃ grant : Nat → Nat → Prop, (∀ i, ∃ k, ∀ t, grant i t → t < k) ∧
-      (∀ i j t, grant i t → grant j t → i = j) ∧
-      (∀ t, ∃ i, grant i t) ∧ ¬ (∃ i, ∀ t, grant i t) := by
-  refine ⟨Eq,fun i => ⟨i+1,?_⟩,fun _ _ _ a b => a.trans b.symm,fun t => ⟨t,rfl⟩,?_⟩
-  · rintro _ rfl
-    exact Nat.lt_succ_self _
-  · rintro ⟨i,h⟩
-    exact (Nat.ne_of_lt (Nat.lt_succ_self i)) (h (i+1))
+/- §§66–67. Reading the totality of work and production with the remark on the
+   manifestations of a power requires a premise connecting the two ranges. -/
+theorem hours {G T P E : Type} (time : T → Prop) (product : P → Prop) (expression : E → Prop)
+    (givesTime : G → T → Prop) (givesProduct : G → P → Prop) (givesExpression : G → E → Prop)
+    (activity personality lawful : G → Prop)
+    (allUses : ∀ g, (∀ t, time t → givesTime g t) → (∀ p, product p → givesProduct g p) →
+      ∀ e, expression e → givesExpression g e)
+    (power : ∀ g, (∀ e, expression e → givesExpression g e) → activity g)
+    (self : ∀ g, activity g → personality g) (limit : ∀ g, lawful g → ¬personality g)
+    (g : G) (t : ∀ u, time u → givesTime g u) (p : ∀ v, product v → givesProduct g v) :
+    activity g ∧ personality g ∧ ¬lawful g := by
+  have a := power g (allUses g t p)
+  have b := self g a
+  exact ⟨a,b,fun h => limit g h b⟩
 
-/- §127 Anm. An illustrative debtor's reserve and divisible proceeds. -/
-theorem tools (wealth reserve debt : Nat) (need : reserve ≤ wealth) :
-    (∀ p, p ≤ debt ∧ p + reserve ≤ wealth ↔ p ≤ min debt (wealth-reserve)) ∧
-    (debt ≤ wealth - reserve ↔ debt + reserve ≤ wealth) ∧
-    (reserve > 0 → ¬ (wealth + reserve ≤ wealth)) := by
-  refine ⟨?_,by omega,by omega⟩
-  intro p
-  rw [Nat.le_min]
-  omega
+/- §127 Anm. Test the requirement on a whole collection of articles left with the debtor. -/
+theorem tools {X : Type} (belongToCreditors : X → Prop)
+    (sustains : (X → Prop) → Prop) (kept : X → Prop)
+    (fromEstate : ∀ x, kept x → belongToCreditors x) (enough : sustains kept)
+    (x : X) (indispensable : ∀ r : X → Prop, (∀ y, r y → belongToCreditors y) → sustains r → r x) :
+    kept x ∧ belongToCreditors x := by
+  have k := indispensable kept fromEstate enough
+  exact ⟨k,fromEstate x k⟩
 
-/- §198. Two simplified production sites. -/
-def made (i g : Bool) : Nat := if i = g then 3 else 0
-theorem divided :
-    (∀ i, 1+1 < made i true + made i false) ∧
-    (∀ g, 1+1 < made true g + made false g) ∧
-    (∀ i, (∃ g, made i g = 0) ∧ ¬ (∀ g, 0 < made i g)) ∧
-    (∀ i g, made i g = 0 → made (!i) g = 3) := by
-  simp only [made]
-  decide
+/- §§198–199. The worker's output and the producer of an article needed by that worker. -/
+theorem divided {W G : Type} (needs produces : W → G → Prop)
+    (before after : W → Nat) (w : W) (growth : before w < after w)
+    (specialized : ∃ g, needs w g ∧ ¬produces w g)
+    (supplied : ∀ g, needs w g → ∃ v, produces v g) :
+    before w < after w ∧ ∃ g, needs w g ∧ (∃ v, v ≠ w ∧ produces v g) ∧
+      ∀ v, produces v g → v ≠ w := by
+  obtain ⟨g,n,p⟩ := specialized
+  obtain ⟨v,h⟩ := supplied g n
+  have other : ∀ u, produces u g → u ≠ w := by
+    rintro u t rfl
+    exact p t
+  exact ⟨growth,g,n,⟨v,other v h,h⟩,other⟩
 
 /- §214 Anm. Distinguish a range of defensible choices and a fixed legal limit. -/
 theorem sentence (minDays maxDays : Nat)
@@ -381,19 +383,14 @@ theorem sentence (minDays maxDays : Nat)
   · exact ⟨365, by omega,hi,by omega⟩
   · exact ⟨364,lo,by omega,h⟩
 
-/- Reformbill. Retaining fixed seats after a change in relative populations. -/
-theorem boroughs (a b c d m n : Nat) (pos : 0 < m)
-    (old : a*n = b*m) (shift : a*d ≠ b*c) :
-    c*n ≠ d*m := by
-  intro h
-  apply shift
-  apply Nat.eq_of_mul_eq_mul_left pos
-  calc
-    m * (a*d) = (d*m)*a := by ac_rfl
-    _ = (c*n)*a := by rw [h]
-    _ = c*(a*n) := by ac_rfl
-    _ = c*(b*m) := by rw [old]
-    _ = m*(b*c) := by ac_rfl
+/- Reformbill, TWA 11, pp. 84–85. Two reported classes of places and their electoral rights. -/
+theorem boroughs {B : Type} (population : B → Nat) (canReturn : B → Prop)
+    (small : ∃ b, (population b = 2 ∨ population b = 3) ∧ canReturn b)
+    (large : ∃ b, 100000 ≤ population b ∧ ¬canReturn b) :
+    ∃ b c, population b < population c ∧ canReturn b ∧ ¬canReturn c ∧ b ≠ c := by
+  obtain ⟨b,n,hb⟩ := small
+  obtain ⟨c,m,hc⟩ := large
+  exact ⟨b,c,by omega,hb,hc,by rintro rfl; exact hc hb⟩
 
 end Read.Hegel
 

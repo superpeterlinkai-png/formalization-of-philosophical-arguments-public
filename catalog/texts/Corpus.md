@@ -499,7 +499,7 @@ d(a, b) ⟶ d(b, a)) ⟶ (∀(a, b : A) . d(a, b) ⟶ Mutual(r, a, b))
 
 候选关系中的每个行动都须是实际行动。凭对称性把方向换一次，便得到反向行动。若要说这是最大的对称子关系，还须看到双向关系本身符合这两个条件。附证再考察一方能否辨别对方没有回应的场合。
 
-[Lean 4 · mutual_maximal](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L351)
+[Lean 4 · mutual_maximal](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L343)
 
 ```lean
 ∀ {A : Type} {r d : A → A → Prop},
@@ -533,7 +533,7 @@ In ¶191 Hegel specifies what is missing. The lord would have to do to himself w
 
 换位以后两人仍是同一对，承认的方向却变了。只记录成员便分辨不出谁承认谁。由二人各自对待自己和对方的方式形成的不平等，在这里已经简化成单向关系。
 
-[Lean 4 · one_sided](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L359)
+[Lean 4 · one_sided](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L351)
 
 ```lean
 ∀ {A : Type} {r : A → A → Prop} {a b : A},
@@ -570,7 +570,7 @@ Each risks life to demonstrate independence from it. Death would leave the negat
 
 前提只要求实施承认的一方活着。乙已死就排除乙对甲的行动，这已足以排除当下的互认。甲对乙的态度与过去发生过的行动仍可另作说明。
 
-[Lean 4 · death_breaks_recognition](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L366)
+[Lean 4 · death_breaks_recognition](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L358)
 
 ```lean
 ∀ {A : Type} {alive : A → Prop} {r : A → A → Prop},
@@ -710,7 +710,7 @@ In §245 Hegel says that providing work would increase the volume of goods. He a
 
 减法最低取零。在原有产出不低于需求时，若增加就业也增加消费，便须比较两个增量。相等时余量不变。原文没有给出一个就业安排能多吸收多少产品。
 
-[Lean 4 · excess_grows](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L5930)
+[Lean 4 · excess_grows](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L5074)
 
 ```lean
 ∀ {output demand : Nat},
@@ -719,78 +719,81 @@ In §245 Hegel says that providing work would increase the volume of goods. He a
 
 ## C20
 
-**How far transfers and work can cover a shortfall**
+**Subsistence and the consequences of each expedient**
 
 Hegel · Elements of the Philosophy of Right · [§245, first printing, pp. 232–233](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf>)
 
 [逐条核读](../../corpus/notes/entries/06-GPR.md#1362) · [本章](../../corpus/systems/Hegel.md)
 
-Direct provision from the wealthier class or public resources could secure subsistence. Hegel objects that it bypasses work and conflicts with the sense of independence and honour. The model tests a mixed plan that supplements earned income with a capped transfer.
+Hegel considers direct maintenance at the usual standard of living and subsistence mediated by work. He connects the former with a cost to independence and honour and the latter with a growth of output where productive consumers are already relatively scarce. The last inference depends on the circumstances in §245.
 
 [Further reading and proofs](../../corpus/READINGS.md#c20)
 
 **Formal logic**
 
 ```text
-∀(output, demand : ℕ) . demand ≤ output ⟶ (∀(gap, absorbed, cap : ℕ) . (∃(gift,
-earned : ℕ) . Plan(gap, output, demand, absorbed, cap, gift, earned)) ↔ gap ∸
-absorbed ≤ cap)
+∀(M : 𝒰) (direct, byWork, secured, withoutWork, conflicts, moreGoods, worsens : M →
+Prop) . (∀(m : M) . direct(m) ⟶ secured(m) ∧ withoutWork(m)) ⟶ (∀(m : M) .
+secured(m) ⟶ withoutWork(m) ⟶ conflicts(m)) ⟶ (∀(m : M) . byWork(m) ⟶ moreGoods(m))
+⟶ (∀(m : M) . byWork(m) ⟶ moreGoods(m) ⟶ worsens(m)) ⟶ ∀(m : M) . direct(m) ∨
+byWork(m) ⟶ (direct(m) ∧ secured(m) ∧ conflicts(m)) ∨ (byWork(m) ∧ moreGoods(m) ∧
+worsens(m))
 ```
 
 **Back-translation**
 
-产量起初不低于需求。存在不超过上限的供养和一份劳动收入，足以补足缺口且不增加剩余产品，当且仅当扣除新增吸收量后还剩的缺口不超过供养上限。
+按第 245 节的两种设想，足额直接供养能保障生计，生计未经劳动中介就同自立与荣誉的感受相冲突。靠提供工作来维持生计会使产量增加，在这里所说的情形下增产又会加重困难。于是，凡属这两种办法的，就有直接供养保住生计而有上述冲突，或由工作增产而加重困难。
 
 **Scope of the reconstruction**
 
-把两种办法合用是另设的检验。每单位劳动所得恰好增加一单位产品，直接给付受上限约束，两项之和至少补足缺口。满足这些数量条件还没有衡量以劳动维生所关涉的独立感和荣誉。
+每一项后果都跟同一种办法相连。由增产到困难加重，用到黑格尔对既有产品过剩而自己也生产的消费者相对不足的判断。量词只及这里所谈的办法。
 
-[Lean 4 · relief_condition](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L5941)
+[Lean 4 · provisionAndItsConsequences](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L5083)
 
 ```lean
-∀ {output demand : Nat},
-  demand ≤ output →
-    ∀ (gap absorbed cap : Nat),
-      (∃ gift earned, PhilosophyLean.RightDevelopment.PublicCare.Plan gap output demand absorbed cap gift earned) ↔
-        gap - absorbed ≤ cap
+∀ (M : Type) (direct byWork secured withoutWork conflicts moreGoods worsens : M → Prop),
+  (∀ (m : M), direct m → secured m ∧ withoutWork m) →
+    (∀ (m : M), secured m → withoutWork m → conflicts m) →
+      (∀ (m : M), byWork m → moreGoods m) →
+        (∀ (m : M), byWork m → moreGoods m → worsens m) →
+          ∀ (m : M), direct m ∨ byWork m → direct m ∧ secured m ∧ conflicts m ∨ byWork m ∧ moreGoods m ∧ worsens m
 ```
 
 ## C21
 
-**Two outcomes when work is the only remedy**
+**The destinations of the search for consumers**
 
-Hegel · Elements of the Philosophy of Right · [§245 and remark, first printing, p. 233](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf>)
+Hegel · Elements of the Philosophy of Right · [§246, first printing, pp. 233–234](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf>)
 
 [逐条核读](../../corpus/notes/entries/06-GPR.md#1363) · [本章](../../corpus/systems/Hegel.md)
 
-The two expedients in §245 respond to the difficulty within civil society. The following paragraphs turn to markets outside it. Keeping demand fixed for a calculation restricts the scope of the proposed remedy.
+Section 246 describes the peoples among whom this particular civil society seeks consumers. The relative clause links their lesser supply to the very means that the society has in excess. Hegel also mentions a difference in industrial skill. The verb at the end is to seek.
 
 [Further reading and proofs](../../corpus/READINGS.md#c21)
 
 **Formal logic**
 
 ```text
-∀(output, demand, gap : ℕ) . demand ≤ output ⟶ 0 < gap ⟶ ¬(∃(gift, earned : ℕ) .
-Plan(gap, output, demand, 0, 0, gift, earned)) ∧ (∃(earned : ℕ) . Plan(gap, output,
-demand, gap, 0, 0, earned))
+∀(P, G : 𝒰) (seeksAmong, lessIndustry : P → Prop) (inSurplus : G → Prop) (lessOf : P
+→ G → Prop) . (∃(p : P) . seeksAmong(p) ∧ ((∃(g : G) . inSurplus(g) ∧ lessOf(p,g)) ∨
+lessIndustry(p))) ↔ (∃(p : P) (g : G) . seeksAmong(p) ∧ inSurplus(g) ∧ lessOf(p,g))
+∨ (∃(p : P) . seeksAmong(p) ∧ lessIndustry(p))
 ```
 
 **Back-translation**
 
-在产量不低于需求且缺口为正时，若禁止直接供养且没有新增吸收，就无可行方案。新增吸收量恰等于缺口时，存在只靠劳动收入的方案。
+就这一市民社会而言，它到别的民族中去寻找消费者，所往之处或在本地过剩的某种资料上较为缺乏，或工艺一般地较为落后。等价地说，或有一个所往的民族和一种这里过剩而那里较少的资料，或有所往的民族在工艺上较为落后。
 
 **Scope of the reconstruction**
 
-后半只给出可行的一种情形。按相同单位计酬和计产，并把直接给付限定为零，附证得到一般条件，即新增吸收量至少达到生计缺口。新增吸收能有多少仍待经济上的说明。
+黑格尔在这里所作的比较限定了寻找的去向。两地说的是同一种资料。后一个分句改说一般的工艺，未指明一件特定产品。两种描述可以同时适用。句末用的是 suchen。
 
-[Lean 4 · work_alone](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L5954)
+[Lean 4 · thePeoplesAmongWhomConsumersAreSought](../../corpus/PhilosophyLean/HegelSpiritRight.lean#L5100)
 
 ```lean
-∀ {output demand gap : Nat},
-  demand ≤ output →
-    0 < gap →
-      (¬∃ gift earned, PhilosophyLean.RightDevelopment.PublicCare.Plan gap output demand 0 0 gift earned) ∧
-        ∃ earned, PhilosophyLean.RightDevelopment.PublicCare.Plan gap output demand gap 0 0 earned
+∀ (P G : Type) (seeksAmong lessIndustry : P → Prop) (inSurplus : G → Prop) (lessOf : P → G → Prop),
+  (∃ p, seeksAmong p ∧ ((∃ g, inSurplus g ∧ lessOf p g) ∨ lessIndustry p)) ↔
+    (∃ p g, seeksAmong p ∧ inSurplus g ∧ lessOf p g) ∨ ∃ p, seeksAmong p ∧ lessIndustry p
 ```
 
 ## C22
@@ -1729,126 +1732,141 @@ u)
 
 ## C48
 
-**Extending the range of accessible linguistic histories**
+**A German illustration of the same role**
 
-Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Chapter 7, pp. 243–244, 264 n. 39 and 269](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
+Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Chapter 7, pp. 239, 242–244 and 262](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
 
 [逐条核读](../../corpus/notes/entries/13-Brandom.md#3941) · [本章](../../corpus/systems/Brandom.md)
 
-Brandom explains how Sellars uses a displayed token to illustrate an expression type. The relevant norms of use determine which other types count with it, even in another language. For the case of a world without language, p. 244 brings in types from merely possible languages. We model this proposal by varying the histories accessible from one starting point.
+In an account phrased with dot quotation, the German illustration can be translated along with the rest of the sentence. Role equivalence preserves the adjectival classification. The use of the German expression supplies an example even in a world that lacks English.
 
 [Further reading and proofs](../../corpus/READINGS.md#c48)
 
 **Formal logic**
 
 ```text
-∀(W, T, R : 𝒰) (A, B : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R)
-(s : T) (cat : T → Prop) . (∀(v : W) . A(w, v) ⟶ B(w, v)) ⟶ distributed(virtualAt(A,
-actual, w), role, s, cat) ⟶ (distributed(virtualAt(B, actual, w), role, s, cat) ↔
-(∀(v : W) . B(w, v) ⟶ (∀(t : T) . actual(v, t) ⟶ role(t) = role(s) ⟶ cat(t))))
+∀(E : 𝒰) (role : E → E → Prop) (used, adjective : E → Prop) (triangular, dreieckig :
+E) . (∀(e : E) . role(e,e)) ⟶ (∀(e, f : E) . role(e,f) ⟶ role(f,e)) ⟶ (∀(e, f, g :
+E) . role(e,f) ⟶ role(f,g) ⟶ role(e,g)) ⟶ role(triangular,dreieckig) ⟶
+¬used(triangular) ⟶ used(dreieckig) ⟶ (∀(e : E) . role(e,dreieckig) ⟶ adjective(e))
+⟶ (∀(e : E) . role(e,triangular) ⟶ adjective(e)) ∧ (∃(e : E) . used(e) ∧
+role(e,triangular) ∧ e ≠ triangular ∧ adjective(e))
 ```
 
 **Back-translation**
 
-原可及范围中已有同职实例并且全都符合指定类别。扩大可及范围后，该分类仍成立，恰在扩大后各段历史里每个实际出现的同职实例都符合该类别时。
+若同职是等价关系，德语与英语样本同职，以德语样本示范的一类都是形容词，换英语样本作同样的归类也成立。若当地用德语词而未用英语词，德语词本身就是一个不同于英语词的在用实例。
 
 **Scope of the reconstruction**
 
-同职的标准先给定。原范围中至少有一个实际出现的同职实例，这一见证在扩展后仍在。因此只需再验扩展后的每段可及历史中，所有实际出现的同职实例都合格。这里允许起点本地没有实例。
+第 239 页的困难在于提到哪一种语言里的哪个词。第 244 页让样本随译文更换，实际用例由这里的德语条件提供。
 
-[Lean 4 · extend](../../corpus/PhilosophyLean/Brandom.lean#L3010)
+[Lean 4 · usingTheGermanIllustration](../../corpus/PhilosophyLean/Brandom.lean#L2647)
 
 ```lean
-∀ {W T R : Type} (A B : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop),
-  (∀ (v : W), A w v → B w v) →
-    PhilosophyLean.Brandom.Nominalism.distributed (PhilosophyLean.Brandom.Nominalism.virtualAt A actual w) role s cat →
-      (PhilosophyLean.Brandom.Nominalism.distributed (PhilosophyLean.Brandom.Nominalism.virtualAt B actual w) role s cat ↔
-        ∀ (v : W), B w v → ∀ (t : T), actual v t → role t = role s → cat t)
+∀ (E : Type) (role : E → E → Prop) (used adjective : E → Prop) (triangular dreieckig : E),
+  (∀ (e : E), role e e) →
+    (∀ (e f : E), role e f → role f e) →
+      (∀ (e f g : E), role e f → role f g → role e g) →
+        role triangular dreieckig →
+          ¬used triangular →
+            used dreieckig →
+              (∀ (e : E), role e dreieckig → adjective e) →
+                (∀ (e : E), role e triangular → adjective e) ∧
+                  ∃ e, used e ∧ role e triangular ∧ e ≠ triangular ∧ adjective e
 ```
 
 ## C49
 
-**Classification under every extension**
+**An expression type in a merely possible language**
 
-Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Chapter 7, pp. 243–244 and 269, read alongside chapter 5](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
+Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Chapter 7, pp. 244, 249–250 and 269](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
 
 [逐条核读](../../corpus/notes/entries/13-Brandom.md#3942) · [本章](../../corpus/systems/Brandom.md)
 
-On p. 269 Brandom returns to the tension between a metalinguistic reading of “Triangularity is a property” and its truth even if there had never been discursive beings. The model requires an instance somewhere in the accessible histories. An empty history considered alone would satisfy the universal condition but supply no such instance.
+Brandom includes expression types from merely possible languages. The type in the premise can witness the classification even in the absence of speakers. Counting it in the narrow world calls for a further step. If all matching types are excluded from that world, a possible language supplies an example outside it. Brandom raises this difficulty on page 269.
 
 [Further reading and proofs](../../corpus/READINGS.md#c49)
 
 **Formal logic**
 
 ```text
-∀(W, T, R : 𝒰) (A : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s
-: T) (cat : T → Prop) . distributed(virtualAt(A, actual, w), role, s, cat) ⟶ ((∀(B :
-W → W → Prop) . (∀(v : W) . A(w, v) ⟶ B(w, v)) ⟶ distributed(virtualAt(B, actual,
-w), role, s, cat)) ↔ (∀(t : T) . (∃(v : W) . actual(v, t)) ⟶ role(t) = role(s) ⟶
-cat(t)))
+∀(E, L : 𝒰) (possible : L → Prop) (belongs : E → L → Prop) (asTriangular, predicate,
+narrow : E → Prop) . (∃(l : L) (e : E) . possible(l) ∧ belongs(e,l) ∧
+asTriangular(e)) ⟶ (∀(l : L) (e : E) . possible(l) ⟶ belongs(e,l) ⟶ asTriangular(e)
+⟶ predicate(e)) ⟶ ((∀(e : E) . (∃(l : L) . possible(l) ∧ belongs(e,l)) ⟶
+asTriangular(e) ⟶ narrow(e)) ⟶ (∃(e : E) . narrow(e) ∧ asTriangular(e) ∧
+predicate(e))) ∧ (¬(∃(e : E) . narrow(e) ∧ asTriangular(e)) ⟶ (∃(l : L) (e : E) .
+possible(l) ∧ belongs(e,l) ∧ asTriangular(e) ∧ predicate(e) ∧ ¬narrow(e)))
 ```
 
 **Back-translation**
 
-假定原分类已经成立。对可及范围作任何扩大都能维持它，恰在每一个曾在任一候选历史中出现的同职实例都符合所要求的类别时。
+若一种可能语言中确有同职项，且这些项都算谓词，那么再把这些型收入狭义世界，那里就有这样一个谓词。若狭义世界里没有同职项，便有一个属于可能语言却不在狭义世界之内的同职谓词。
 
 **Scope of the reconstruction**
 
-证明取了一次把所有候选历史都纳入的扩展，因而能检查每一个在某处出现的同职实例。是否把这些词型算在布兰顿所说狭义的世界中，未由可及关系规定。
+第 269 页没有解决怎样说明狭义世界。这里写明由所谈的型到那个世界里的存在还用到了哪一步。
 
-[Lean 4 · stable](../../corpus/PhilosophyLean/Brandom.lean#L3023)
+[Lean 4 · narrowStandingOfVirtualTypes](../../corpus/PhilosophyLean/Brandom.lean#L2661)
 
 ```lean
-∀ {W T R : Type} (A : W → W → Prop) (actual : W → T → Prop) (w : W) (role : T → R) (s : T) (cat : T → Prop),
-  PhilosophyLean.Brandom.Nominalism.distributed (PhilosophyLean.Brandom.Nominalism.virtualAt A actual w) role s cat →
-    ((∀ (B : W → W → Prop),
-        (∀ (v : W), A w v → B w v) →
-          PhilosophyLean.Brandom.Nominalism.distributed (PhilosophyLean.Brandom.Nominalism.virtualAt B actual w) role s cat) ↔
-      ∀ (t : T), (∃ v, actual v t) → role t = role s → cat t)
+∀ (E L : Type) (possible : L → Prop) (belongs : E → L → Prop) (asTriangular predicate narrow : E → Prop),
+  (∃ l e, possible l ∧ belongs e l ∧ asTriangular e) →
+    (∀ (l : L) (e : E), possible l → belongs e l → asTriangular e → predicate e) →
+      ((∀ (e : E), (∃ l, possible l ∧ belongs e l) → asTriangular e → narrow e) →
+          ∃ e, narrow e ∧ asTriangular e ∧ predicate e) ∧
+        ((¬∃ e, narrow e ∧ asTriangular e) → ∃ l e, possible l ∧ belongs e l ∧ asTriangular e ∧ predicate e ∧ ¬narrow e)
 ```
 
 ## C50
 
-**A criterion of shared role that reaches too far**
+**Triangularity in a world without speakers**
 
-Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Ch. 7, pp. 236–241 and 243–244, author’s first proofs](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
+Brandom · From Empiricism to Expressivism: Brandom Reads Sellars · [Chapter 7, pp. 244 and 269](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf>)
 
 [逐条核读](../../corpus/notes/entries/13-Brandom.md#3901) · [本章](../../corpus/systems/Brandom.md)
 
-Dot quotation is intended to let the illustrating expression travel with the translation of the whole sentence. Our example admits two types into different histories. Treating them as alike in every relevant respect admits a type outside the proposed grammatical category. Taking type identity as the test then restores the classification.
+Sellars’s paraphrase must preserve the claim that triangularity is a property even in the absence of language. Brandom takes this to commit him to the corresponding predicate classification. The inference to narrow existence here adds a possible illustration and the admission principle isolated in case 49.
 
 [Further reading and proofs](../../corpus/READINGS.md#c50)
 
 **Formal logic**
 
 ```text
-∃(actual : Option(𝔹) → 𝔹 → Prop) (A, B : Option(𝔹) → Option(𝔹) → Prop) . (∀(t : 𝔹) .
-¬actual(none, t)) ∧ (∀(v : Option(𝔹)) . A(none, v) ⟶ B(none, v)) ∧
-distributed(virtualAt(A, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧
-¬distributed(virtualAt(B, actual, none), λ(x : 𝔹) . ⋆, true, λ(t : 𝔹) . t = true) ∧
-distributed(virtualAt(B, actual, none), id, true, λ(t : 𝔹) . t = true)
+∀(W, L, E : 𝒰) (silent, propertyClaim, predicateClaim : W → Prop) (possible : W → L
+→ Prop) (belongs : E → L → Prop) (asTriangular, predicate : E → Prop) (narrow : W →
+E → Prop) . (∀(w : W) . silent(w) ⟶ propertyClaim(w)) ⟶ (∀(w : W) . propertyClaim(w)
+⟶ predicateClaim(w)) ⟶ (∀(w : W) . predicateClaim(w) ⟶ (∀(l : L) (e : E) .
+possible(w,l) ⟶ belongs(e,l) ⟶ asTriangular(e) ⟶ predicate(e))) ⟶ (∀(w : W) .
+silent(w) ⟶ predicateClaim(w) ∧ ((∃(l : L) (e : E) . possible(w,l) ∧ belongs(e,l) ∧
+asTriangular(e)) ⟶ (∀(e : E) . (∃(l : L) . possible(w,l) ∧ belongs(e,l)) ⟶
+asTriangular(e) ⟶ narrow(w,e)) ⟶ (∃(e : E) . narrow(w,e) ∧ asTriangular(e) ∧
+predicate(e))))
 ```
 
 **Back-translation**
 
-有一个当地没有表达式的场合。按粗略角色分类时，从较小的可及范围扩大后，原来成立的分类会失败。改用区分两个词型的角色后，扩大范围内的分类又成立。
+即使从未有过说话者，「三角性是一种性质」仍然为真。若照塞拉斯的释义，「•triangular• 这一类是谓词」也要为真。若再有一种可能语言提供同职的型，又把这样的型收入狭义世界，就可在狭义世界里找到一个同职的谓词。
 
 **Scope of the reconstruction**
 
-例中起点没有当地用例。扩大后失效的分类把两种词型一概算作同职，恢复分类则直接用词型自身区分。后者确实能筛掉反例，跨语言分析仍须给出有关的用法差别。
+第 269 页布兰顿把前一项承诺归给塞拉斯，又指出后一项存在要求还需说明。这里把可能的实例和把有关的型算入狭义世界分别写成条件。
 
-[Lean 4 · widening](../../corpus/PhilosophyLean/Brandom.lean#L3036)
+[Lean 4 · predicationWithoutSpeech](../../corpus/PhilosophyLean/Brandom.lean#L2677)
 
 ```lean
-∃ actual A B,
-  (∀ (t : Bool), ¬actual none t) ∧
-    (∀ (v : Option Bool), A none v → B none v) ∧
-      (PhilosophyLean.Brandom.Nominalism.distributed (PhilosophyLean.Brandom.Nominalism.virtualAt A actual none) (fun x => ())
-          true fun t => t = true) ∧
-        (¬PhilosophyLean.Brandom.Nominalism.distributed (PhilosophyLean.Brandom.Nominalism.virtualAt B actual none) (fun x => ())
-              true fun t => t = true) ∧
-          PhilosophyLean.Brandom.Nominalism.distributed (PhilosophyLean.Brandom.Nominalism.virtualAt B actual none) id true
-            fun t => t = true
+∀ (W L E : Type) (silent propertyClaim predicateClaim : W → Prop) (possible : W → L → Prop) (belongs : E → L → Prop)
+  (asTriangular predicate : E → Prop) (narrow : W → E → Prop),
+  (∀ (w : W), silent w → propertyClaim w) →
+    (∀ (w : W), propertyClaim w → predicateClaim w) →
+      (∀ (w : W), predicateClaim w → ∀ (l : L) (e : E), possible w l → belongs e l → asTriangular e → predicate e) →
+        ∀ (w : W),
+          silent w →
+            predicateClaim w ∧
+              ((∃ l e, possible w l ∧ belongs e l ∧ asTriangular e) →
+                (∀ (e : E), (∃ l, possible w l ∧ belongs e l) → asTriangular e → narrow w e) →
+                  ∃ e, narrow w e ∧ asTriangular e ∧ predicate e)
 ```
 
 ## C51

@@ -6,7 +6,7 @@
 
 翻到 [1812 年本第 25 页](https://hegel.net/hegelwerke/Hegel1812-Wissenschaft_der_Logik-Bd1-ohne_suche.pdf#page=67)「C. Werden」。在说纯有与纯无相同之后，黑格尔立即收回一句容易误解的话中的动词时态。读「nicht übergeht, – sondern übergegangen ist」时，要把两个方向都带入这个完成式。他接着还说，两者绝对有别，每一个都立即在其对方中消逝。[GW 11，44 页](https://hegel.idealismedition.com/text?work=gw-11#page-58)和[第二版 GW 21，69 页](https://hegel.idealismedition.com/text?work=gw-21#page-77)都能核到这一处。不能据这处相同，把早本往下的段落号和例证全套移到后本。
 
-[noCriterion](../PhilosophyLean/HegelLogicSystem.lean#L115)只比较两处的内容。为使问题具体，假定每处恰有一个去向且全部所列规定都保留，[twoCompletions](checks/WdL.lean#L31)仍给出两种图，一种两处互换，一种各留原处。若把只能有两个位置、一定有去处、不能留原处都写入条件，[twoPositions](../RevisitHegel.lean#L159)连内容也不用就给出两向。[survives](checks/WdL.lean#L54)又核对了忘掉方向还能说什么。这几步把由图自身设定的结果标出，原句中的自行消逝仍须在文本中追问。
+[noCriterion](../PhilosophyLean/HegelLogicSystem.lean#L115)只比较两处的内容。为使问题具体，假定每处恰有一个去向且全部所列规定都保留，[twoCompletions](checks/WdL.lean#L31)仍给出两种图，一种两处互换，一种各留原处。若把只能有两个位置、一定有去处、不能留原处都写入条件，[twoPositions](../RevisitHegel.lean#L161)连内容也不用就给出两向。[survives](checks/WdL.lean#L54)又核对了忘掉方向还能说什么。这几步把由图自身设定的结果标出，纯有和纯无各自消逝的根据仍须从黑格尔对两者的规定读出。
 
 ## 七分之二的循环小数与有限截断的余数
 
@@ -152,6 +152,18 @@
 
 [第 71 节附释末句](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=101)回指第 35 节和第 57 节附释。这里论契约。需要、善意、利益都能使人愿意缔约。至于他们能够通过共同意志处分外物，这已以彼此承认为人格和所有权人为前提。第 35 节给出人格的规定，第 57 节附释又把这一出发点在精神中的来历交代出来。
 
+[第 67 节](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=94)已把全部劳动时间与生产的总体放在同一个让与行为中。[下一页的附释](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=95)回引第 61 节。就外物而言，全部使用及于整个物。就我的力量而言，黑格尔说它的全部表现就是这力量本身。因此，若全部交出，一并让出的还会有我的普遍活动、现实性和人格。第 66 节把人格列为不可让与的规定。把这层限制放回第 71 节，[契约的双方](checks/GPR.lean#L21)各以对方为人格和所有人，契约所能让出的也有这个界限。
+
+### §95 所引《逻辑学》的无限判断
+
+[《法哲学原理》初印本第 93 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=118)称犯罪为充分意义上的「否定的无限判断」。括号里开列的是《逻辑学》第二卷第 99 页。
+
+在 1816 年本[第 98 页](https://hegel.net/hegelwerke/Hegel1816-Wissenschaft_der_Logik-Bd3.pdf#page=108)，黑格尔写「玫瑰不是象」。断句要接到[第 99 页](https://hegel.net/hegelwerke/Hegel1816-Wissenschaft_der_Logik-Bd3.pdf#page=109)。据他说，这样的话尽管正确，却荒唐乏味，毋宁说已算不上判断。判断的形式要求主词和谓词有关系，这里的否定连可以把两者联系起来的一般领域也取消了。接下来，他说恶的行为提供了更切实的例子。参 [GW 12，第 70 页](https://hegel.idealismedition.com/text?work=gw-12#page-75)。
+
+在民事争执里，我否认这件物是对方的财产，仍承认对方若有这项权利，东西便应当归他。我也以法权为根据要求这件物。这里保留着一般的领域，即法。黑格尔随即说犯罪否定了特殊的权利，也否定了这个一般领域，否定法之为法。这时「否定」说的是实际行动。
+
+第 95 节在同一句中回指[第 85 节](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=114)，把前一种争执说成关于物归在我的意志之下的判断，又把犯罪所否定的普遍者明确称作 *Rechtsfähigkeit*，即权利能力。[第 1217 条](../PhilosophyLean/HegelSpiritRight.lean#L2739)保留了双方对有权者应得此物的承认。[第 1221 条](../PhilosophyLean/HegelSpiritRight.lean#L2803)将犯罪否定权利能力列作第 95 节自己的规定。只从当事人否认某件财物的归属还推不到这一步。
+
 ### §135 附释所引的道德世界观和《哲学全书》初版
 
 [第 131 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=156)从单说没有矛盾，转到一项行动与什么相矛盾。以盗窃为例，先得有一条确定的原则，财产应当存在且应受尊重。换到杀人，作同样用途的规定就是人的生命应当存在且应受尊重。行末又说到持续不断的应当，[第 132 页页首](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=157)写明《精神现象学》第 550 页以下、《哲学全书》第 420 节以下。
@@ -170,9 +182,9 @@
 
 再往下读到[第 141 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=166)，理由很多又互相反对，到底采哪一条便落在主体自身。关键在下一句。此时并没有把由自己决定明说为原则，依然把一条理由说成起决定作用的东西。黑格尔因此还把这种做法归在伪善之内。到 d，写成「意欲善」就够，抽象的善本身不能把行动的内容规定下来，那一项内容又得由特殊的主体性给出。
 
-[1267](entries/06-GPR.md#1267)只问两个相反的答复中有几个能找出根据。为读跨页的这一步，另以 K 记已知理由，C 记实际采用的理由。要说按 C 作了决定，要求 C 非空，且所取每一条都在 K 中并支持这次答复。[selection](checks/GPR.lean#L181) 证明，一项答复能从 K 中找到支持，恰好足以从中单取一条为它作根据。[excludes](checks/GPR.lean#L202) 保留了黑格尔所说的那一丝限制。若全无已知的支持，怎样挑也得不到该答复。[incompatible](checks/GPR.lean#L191) 则令每条理由只支持一项答复，已知的理由保持不变，换一条作为根据便能作出另一个决定。答复可以有任意多个。这个计算分开了理由是否可得和采了哪一条，尚未表达行为人怎样理解自己所作的决定。
+[第 1267 条](entries/06-GPR.md#1267)从黑格尔转述的规则出发，保留主体同时知道其他相反理由的情形。在这一套说法中，理由只给出或然性，良心却可以安稳。[两处谓述](checks/GPR.lean#L53)各有其主语。第 141 页黑格尔自己的判断又多了一步。[实际作决断的是主体](checks/GPR.lean#L65)，它对这一决定所作的说明却把决定作用归给取出的那个理由。
 
-[oneAnswerWrong](checks/GPR.lean#L49) 和 [defensibleAndSound](checks/GPR.lean#L71) 是编者另作的检验。用书中较早讨论的契约，卖者还拿着东西，权属已归买者。若记录只有在手一项，照它裁断会有唯一答复，仍会误断权属。要保证凡有支持的答复都合于所定判准，恰须每一项实际支持都符合该判准。这个例子说明唯一性检验的限度。
+三个附证细读「能找到」和「提出」的关联。[能找到](checks/GPR.lean#L192)只要求有一个已知的好理由。[说出所取的一项](checks/GPR.lean#L201)时还可能知道有跟它相反的好理由。这里仍然要求[有所根据](checks/GPR.lean#L211)，所取的理由须为主体所知，而且足以在所转述的意义下支持这次行动。这就能读出黑格尔何以在刚批评过的做法中还认出一点客观性。
 
 ### §140 附释末尾的悲剧、良心与美的灵魂
 
@@ -182,19 +194,41 @@
 
 照他的指引翻到[第 605 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=708)，可以读到几乎相同的措辞。这里先说良心把自己知道和意欲的东西作为普遍的东西说出来，别人因这番话承认了说话者，也让他的行动有效。彼此保证自己有良心、怀着好意，在这段文字里有使自我确信取得共同存在的作用。[第 608 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=711)再写到自我意识所造成的世界只成了自己的言语，响声又回到自身。它害怕行动会玷污内心的纯洁，避开现实。[第 609 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=712)把这样的意识称为不幸的美的灵魂。紧接的一段转回行动中的良心，从原来相互承认的语言中展开行动者与旁人之间的差异。
 
+### §166 读《安提戈涅》时的两处页码
+
+在[初印本第 173 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=198)，黑格尔把国家、科学、面向外部世界的劳动等写在男子一边，把家庭写成妇女在其中有其实体性规定的地方。*Pietät* 是他在这个位置上归给妇女的伦理心境。附释说，索福克勒斯的《安提戈涅》把这种敬爱表现为妇女的法、古老诸神的法、地下的法。说到它同国家公开的法的对立，[下一页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=199)标了《精神现象学》383 页以下、417 页以下。
+
+翻到 1807 年本[第 383 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=486)，页中是「伦理世界，人的法和神的法，男人和女人」的标题。上半页已经预叙，行动者归于其中一种力量，自己以为知道所做的事，却要在行为中经历自己的知识同这件事伦理上所是的冲突。
+
+另一处要从[第 416 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=519)末段读起。城邦以为战胜了家庭。这个胜利已经冒犯了地下的法。到[第 417 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=520)，未葬者的遗体经犬鸟玷污其他城邦的祭坛，死者的权利就在那些现实的力量中找到了复仇的凭借。[第 418 页](https://hegel.net/hegelwerke/Hegel1807-Phaenomenologie.pdf#page=521)把前面在个别人物身上呈现的运动写到城邦同各家庭的关系中。家庭不断给城邦提供成员，城邦又须使家庭独立自存的生活归入它的普遍活动。回看第 417 页的 *Pietät der Familie*，这里说的正是被城邦毁伤的、维持城邦本身的力量。
+
+### §241 所引的家族纽带
+
+[初印本第 230 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=255)连续有三处回指。第 200 节说到获得技能和财产所受的偶然条件。第 217 节附释说，直接占有的原始取得方式到了市民社会一般只在有限情形下起作用。第三处紧接 *das weitere Band der Familie als eines Stammes aufhebt*，说市民社会解除了作为家族的家庭的较广纽带。
+
+这第三处印作 §. 281.。另核 [bsb11273164](https://archive.org/download/11273164/11273164_text.pdf#page=262)、[bsb11706824](https://archive.org/download/11706824/11706824_text.pdf#page=262)、[bsb11706823](https://archive.org/download/11706823/11706823_text.pdf#page=264)、[bsb10926984](https://archive.org/download/10926984/10926984_text.pdf#page=262) 的同页，四处也都印作 281。[卷末勘误](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=380)未列此条。[第 281 节](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=316)跨到[下一页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=317)，说君主的威严、出生与继承。
+
+[通行电子文本](https://www.hegel-system.de/de/werke/07/07-01.htm#P241)在这里作 181。[原书第 185 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=210)上半页还在第 180 节附释，讲一场婚姻如何建立了一个现实的家庭，家族作为抽象的 *stirps, gens* 随着世代更替越发疏远。下半页第 181 节就从各家成为彼此独立的具体人格写到向市民社会过渡。因而正文取 181，连同上一节末尾来读。再看第 241 节，被贫困所困的人还保有市民社会中的需要，原先有的谋生手段和家族照料却已改变。[第 231 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=256)第一句就把接替家庭的位置交给了公共力量。
+
 ### §245 以增加工作来救济贫困时的产品过剩
 
-[初印本第 232 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=257)的 §244 把生计下坠同权利感和靠劳动维生的荣誉联系起来。§245 在本页起头，[第 233 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=258)才展开两种救济。直接供养关系到自立。给工作又增加产量，原来已经有了产品过剩和相应的、自己也生产的消费者不足。若就业又使同一批人有收入，就还得问他们能吸收多少新增产品。
+[初印本第 232 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=257)的第 243 节写到，劳动随着财富积累愈来愈局限于片面的一种活动，许多人的依赖和困苦也随之加深。第 244 节说，社会中自行形成了成员维持生活所必需的一定水准。大批人跌到这一水准以下，随之失去权利感、正直感和靠自己劳动维持生计的荣誉感。黑格尔在此处用 *Pöbel* 一词。[第 1359 条](../PhilosophyLean/HegelSpiritRight.lean#L5062)把这些规定留在同一个社会状况中，又保留黑格尔接下去说的后果，财富更加容易积聚到少数人手里。
 
-[workAndConsumption](../RevisitHegel.lean#L88)让同一安排同时决定工资、产量、吸收量。若起初供给量不低于需求量，没有一种可行工作既足以补收入缺口又不加重过剩，恰在每一种足以补缺的可行工作都使吸收量增得比产量少。若连一种足以补缺的工作都没有，全称条件照样满足。要说问题确由生产过剩造成，还须给出满足收入要求的安排。[honour_and_income](../PhilosophyLean/HegelSpiritRight.lean#L5920)则另外检查收入记载并未给出荣誉感的事实。
+第 245 节在本页起头，[第 233 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=258)才展开两种救济。直接供养能维持生活，却使生计失去劳动的中介。给工作又会增加产量，原来已有产品过剩和相应的、自己也生产的消费者不足。这里黑格尔把生产的增加作为加重过剩的理由。
+
+[关于劳动和消费的证明](../RevisitHegel.lean#L86)把同一项工作供给和吸收的产品计入同一笔计算。起初产出不低于需求时，无论提供哪一种能让人维生的工作都会加重过剩，恰好等于说，对每一种这样的工作，新吸收的产品都比新产的少。有无这种工作、两项数量多少，均须另外查明。
+
+[第 1362 条](entries/06-GPR.md#1362)依次写出两种救济和各自所遇的困难。接受黑格尔关于增产后果的判断，就能说明在所列的两种办法中，[没有一种能同时免于两项困难](../RevisitHegel.lean#L102)。接下来 *nicht reich genug* 一句说到的则是市民社会特有的全部财力和能力。黑格尔以他刚才的论述说明这一点。证明的量词只及本节分述的办法。
+
+[第 246 节](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=258)由第 233 页跨入[第 234 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=259)。第 233 页最末一行的 *ihr* 回指这一特定的市民社会。下一页首行插入 *woran sie Ueberfluß hat*，把比较限定在同一种资料上。[第 1363 条](entries/06-GPR.md#1363)保留同一个变量。句尾的 *zu suchen* 统摄消费者和必要的生活资料。
 
 ### §270 同一条长注中的两件事
 
-从[第 263 页末](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=288)的星号读到[第 264 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=289)。贵格会、再洗礼派等与国家直接义务的关系牵涉宣誓、服役及以别的给付相抵。[substitutions](../PhilosophyLean/HegelSpiritRight.lean#L6261)按人手等量替补作了一个额外假设，得到的数目界限没有规定国家应当宽容谁。
+从[第 263 页末](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=288)的星号读到[第 264 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=289)。黑格尔先说贵格会、再洗礼派等在市民社会里活动，私人交往中的宣誓已给他们免除。接着才说到保卫国家这项他们直接拒绝的义务。此处的 *etwa zugegeben* 说的是有时容许他们以另一种给付来履行。[第 1384 条](../PhilosophyLean/HegelSpiritRight.lean#L5376)取的正是这项容许之下替代给付同原有义务的关系。下文将国家对这些团体的态度称为严格意义上的宽容。
 
-再从第 264 页下半页读至[第 265 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=290)。黑格尔反对以犹太人的分离状态为由拒绝给予市民权利。先说他们首先是人，再说在市民社会中自觉地作为法权人格，这种自觉可以由已经给予的权利促成。他又期待从这种自觉中生长出思想方式和意向的调和。若以排斥延续这种分离，国家自身就须为此受责。[转写参看](https://grundlinien.de/270/)。
+再从第 264 页下半页读至[第 265 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=290)。这里换到了给予犹太人市民权利的争论。黑格尔从他们首先是人说起，明引[第 209 节附释](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=232)。第 209 节说的是人因其为人而受到看待。第 270 节的脚注接着写 *durch die zugestandenen bürgerlichen Rechte*。他所说的在市民社会中自觉地作为法权人格而有效，恰可由已经给予的市民权利促成。他又期待从这种自觉中生长出思想方式和心志的调和。[第 1385 条](../PhilosophyLean/HegelSpiritRight.lean#L5389)只取后两步。[与第 209 节合读](checks/GPR.lean#L92)，可以同时看到人作为普遍人格受到看待的根据、给予权利在心志上所起的作用。
 
-[conditions_of_inclusion](../PhilosophyLean/HegelSpiritRight.lean#L6280)只给先获权再形成自觉这一条发展路，另可等待。若再让自觉成为授予的先决条件，两个都没有的人会停在原地。[otherWay](checks/GPR.lean#L95)添上先形成自觉的独立途径，原必要条件随即失效。[delayed](checks/GPR.lean#L101)保留原规则，表明获权之后允许形成自觉与必定形成自觉仍有区别。这些公式都不能把形成某种态度变成一个人有资格取得权利的理由。
+脚注接下去改用虚拟式。照主张排斥者的办法去做，犹太人所受指责的分离状态反倒会延续。黑格尔说，是这个国家误解了自己的原则，误解了客观制度及其力量，因而它自己应受责备。[这条反事实判断](checks/GPR.lean#L105)的主词正是实行排斥的国家。见[本节转写](https://grundlinien.de/270/)。
 
 ### §270 附释第 267 页的一字勘误
 
@@ -204,15 +238,13 @@
 
 [初印本第 339 页](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=364>)上半页是 §333 及附释。条约应当遵守，黑格尔随即说，国家之间没有一位 *Prätor*，至多有仲裁者和调停人，且要看有关国家的具体意愿。下半页接 §334，「insofern die besondern Willen keine Uebereinkunft finden」限定了后面的「nur durch Krieg entschieden werden」。按初印本的措辞转写，合并断行，长 s 改写为 s。前一处是特殊意志未能达成协议，后一处把解决争执的途径限定为战争。
 
-[第 1411 条](entries/06-GPR.md#1411)把两项同意分开。各国不肯请人仲裁，便不能据此取得一位仲裁者。至于同一桩争执，若在未达协议时也有可能得到裁决，那么依 §334，这一可能结局就须经由战争。按实际已决的案件来读，另有一条[带条件的命题](checks/GPR.lean#L109)，就能在各桩争执都未达协议时，从有一桩得到决断，推出有同一桩得到决断且诉诸战争。是否件件已决仍有分别。[另一种安排](checks/GPR.lean#L117)让两桩都未达协议，一桩经战争决定，另一桩未定也未开战。这是检验「只有」的作用时取的例子。原句的 *kann* 还涉及可能的解决途径，以上两项只记各案中的实际判定。
+[第 1411 条](entries/06-GPR.md#1411)把各国同意仲裁和就争执取得协议分别记下。[关于同一桩争执的证明](checks/GPR.lean#L124)以两个条件各自限定仲裁人能否介入、裁决能循哪些途径。若只看已经发生的事，未能协议的争执中确有一桩已决，依这项限定便有[一桩经战争裁决的争执](checks/GPR.lean#L116)。
 
-再取同一桩争执的不同可能结局，先说明哪些结局还在考虑范围内。只要在这些结局中都谈不拢，若有一种结局能了结争执，就有一种可考虑的结局是经战争了结的，见[可能达成的结果](checks/GPR.lean#L291)。若逐一都可判断是否经战争，「只有」在这里也可以写成[排除一种结局](checks/GPR.lean#L298)，即在允许的结局里找不到既未达协议又已了结、却未经战争的情形。至于哪些事算作侵害，又该把多大危险计入争执的起因，要接着看第 340 页。
+原句中还有 *kann*。把它读成对这桩争执[可能结局](checks/GPR.lean#L276)的规定，未能协议时，有一种可行结局能了结争执，便有一种可行结局是经战争了结的。若逐项都能判定是否经战争，「只有」在这里也可以写成[排除一种结局](checks/GPR.lean#L283)，即找不到既可行又未达协议且已了结、却未经战争的情形。接着看[第 340 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=365)，第 334 节还说到哪些行为算违约或损害荣誉，第 335 节又加上另一国可能带来危险的表象，包括对其意图的推测。
 
-到[第 341 页最末两行](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=366>)，§338 又用上相互承认。翻到[第 342 页](<https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=367>)才读完这一句。战争被规定为暂时状态，随之而来的国际法规定要求「die Möglichkeit des Friedens erhalten」。为了把「可能」留下来，这里给每一情形列出还可以有的后续，其中至少有一种能达成和平。[两种去向](checks/GPR.lean#L267)中有一种延续当前状态，另一种达成和平。这个构造只处理可能性，不能拿来预报战争的期限。
+到[第 341 页最末两行](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=366)，第 338 节重新说到国家相互承认。翻到[第 342 页](https://hegel.net/hegelwerke/Hegel1821-Grundlinien_der_Philosophie_des_Rechts.pdf#page=367)才读完这一句。即使在战争中，彼此的承认仍维持了一种纽带。*Vorübergehensollendes* 把战争规定为应当过去的状态，因而国际法要求交战中仍[保留和平的可能](checks/GPR.lean#L228)。把「可能」理解为仍有一种可达的和平后续，只有加入要求确实得到履行这一前提，才据此说[还有通往和平的途径](checks/GPR.lean#L250)。
 
-书中接着说 *somit z. B.*，举使节应获尊重为例，随后又列内部制度、和平的家庭生活和私人生活、私人均不应成为战争针对的对象。[逐项检验](checks/GPR.lean#L236)先把这些都列为行为须满足的条件。若要沿 *somit* 从保留和平的可能推出对使节的要求，有一种读法是再说明每一条可行的谈和途径都以当下尊重使节为条件。[这项推理](checks/GPR.lean#L247)明写了这个前提。它来自对手段与目的的解释。原文没有逐一讨论谈和的途径。
-
-可以在同一幅后续关系中只改[使节是否受尊重](checks/GPR.lean#L276)。通往和平的路仍在，行为却已不合第 342 页所列规定。这里把行为是否合规同后来可能发生的事分开，才能分别考察这段文字明说的要求和连接两句话所用的理由。同页 §339 举了战时俘获敌军人员的例子。紧接的 im Frieden 把叙述转到和平时期，私人交往这句讲一国给予他国国民的权利。两例同用 vornehmlich 限定，行为的共同之处主要靠各民族的习俗来维系。
+黑格尔写 *somit z. B.*，把[尊重使节](checks/GPR.lean#L239)列作例子，接着列出内部制度、和平的家庭生活和私人生活以及私人，都不应成为战争针对的对象。第 339 节举了战时俘获敌军人员的例子。紧接的 *im Frieden* 把叙述移到和平时期，私人交往这句讲一国给予他国国民的权利。两处同用 *vornehmlich* 限定，交往行为所共有的方式主要靠[各民族的习俗](checks/GPR.lean#L260)维系。
 
 ## 椭圆的尺度和出发时的速度
 

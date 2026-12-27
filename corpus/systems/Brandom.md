@@ -1,6 +1,6 @@
 # 布兰顿　断言、推论与概念内容的社会实践
 
-[《从经验主义到表达主义》作者校样](https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf) · [第七章的点引号检验](../READINGS.md#c48) · [逐项对读与反例](parallel/Brandom.md)
+[《从经验主义到表达主义》作者校样](https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf) · [第七章的点引号和翻译](../READINGS.md#c48) · [逐项对读与反例](parallel/Brandom.md)
 
 检察官说，辩护律师相信一个说谎成性的人是可信的证人。律师抗议这种转述。他相信的是刚才作证的那位是可信的证人。检察官回答，自己提出的证据已足以让大家信服，刚才作证的那位说谎成性。
 
@@ -54,9 +54,11 @@
 
 ## 规范的应用与实质推论
 
-[《使之明晰》第一章第 18–29 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=42>)从人们实际怎样区别做对和做错入手。让一条明文规则替每次应用作主，还可以追问把这句话用在这件事上的做法怎样算对。再写下一条解释，下一次仍须会用。若把眼光移到人一向怎么做，以往那些做法又符合好多种规律。下一次他大可继续符合其中一种，同时犯错。布兰顿在[第 29–30 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=53>)把前一困难称作解释的回退，后一困难在于总能另划一条规律来容纳已有的做法。要在实践中辨认隐含的规范，须把改正、应答、默认和责难也一道看。人能用这些举动表示他把某种做法算作合适。连他的这个评定也能受到评定。说话人对一项要求采取的态度同他所处的地位因而可以错开。
+[《使之明晰》第一章第 18–29 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=42>)从人们实际怎样区别做对和做错入手。一条规则写出来，拿它用于某个场合同样有用得恰当和不恰当的分别。再写下一条解释，下一次仍须会用。若把眼光移到人一向怎么做，以往那些做法又符合好多种规律。下一次他大可继续符合其中一种，同时犯错。布兰顿在[第 29–30 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=53>)把前一困难称作解释的回退，后一困难在于总能另划一条规律来容纳已有的做法。要在实践中辨认隐含的规范，须把改正、应答、默认和责难也一道看。人能用这些举动表示他把某种做法算作合适。连他的这个评定也能受到评定。说话人对一项要求采取的态度同他所处的地位因而可以错开。
 
-[第二章第 98 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=122>)由匹兹堡在费城以西推得费城在匹兹堡以东。东、西的意思就在这样的推移中显出来。称推论为「实质的」，说的是把这对词换掉，单凭留下来的逻辑形式未必还能走这一步。说话人也许从未说过「若一城在另一城以西，后一城就在前城以东」。给他补上这一句，仍须解释他凭什么接受它，以及学会条件式以前怎样已经能用好方向词。把原来走的那一步做成一句能赞成也能驳斥的话，倒能说明引进条件式的一项用途。
+[第二章第 98 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=122>)由匹兹堡在费城以西推得费城在匹兹堡以东。能认可这一步，是掌握「西」「东」这两个概念的一部分。布兰顿把推论的恰当性这样依赖所用概念的内容叫作实质推论。
+
+同页引塞拉斯说到一种通行的解释。从「正在下雨」推到「街道会湿」，被说成省略了一项前提。补上「如果正在下雨，街道就会湿」这句，就可以用肯定前件的形式把结论推出来。于是具体内容只管前提的真假，推论本身的好坏全由形式决定。[第 99 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=123>)接着讨论这种解释归给推理者的逻辑能力。观察这种能力，靠的还是推理者能把恰当和不恰当的实质推论分开。他可以既不会运用逻辑词，又说不出相应的逻辑真理。布兰顿怀疑，替这种表现另立一项隐含的逻辑能力，究竟增加了多少解释。
 
 [《阐明理由》第 63–66 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Brandom%20Articulating%20Reasons%20An%20Introduction%20to%20Inferentialism.pdf#page=73>)分别看一个说法的应用场合和应用后果。掌握一个词的用法，既要懂得有哪些理由或经验可以使人据以开口，又要知道说出口后随之承认了什么。人还可以把适用条件同这些后果连起来，评议用这个词便默认了的推论。[第 69–71 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Brandom%20Articulating%20Reasons%20An%20Introduction%20to%20Inferentialism.pdf#page=79>)引达米特论贬称 Boche。依这段话的约定，适用条件是有德国国籍，用了这个词便说他野蛮，比其他欧洲人更容易做出残忍的事。布兰顿接着解释，若说世上没有一个 Boche，就连有德国人也否认了。若先这样称呼别人，接着否认他残暴，又同自己刚承担的后果相抵触。在这种用法下，不肯认这一步推论就只好拒用这个词。把一步推论摆出来供人评论，才有可能从会用一个概念走到有理由改动、甚至放弃这个概念。布兰顿还提醒人留意，若只说新词带来了旧词之间原来没有的推论，科学发现带来的新概念也会有这一点。该审查的是具体添进来的联系。
 
@@ -68,7 +70,7 @@
 
 在[《使之明晰》第三章第 168–170 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=192>)，作断言就是把一句话拿出来，使它可供别人当作理由。说话人说匹兹堡在费城以西，自己便承担了这项承诺。听者可以把这项承诺归给他，也可以相信他的话，自己承担同一承诺。后一种情形才有布兰顿所说的承诺在人与人之间的传递。
 
-[第 186、194 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=210>)所说的记分，还要算进已经承担的承诺有哪些后果。即使你没有接着说费城在匹兹堡以东，我也可以把这一项记在你名下。[derivativeChallenge](../PhilosophyLean/Brandom.lean#L203) 约定每一步都传递承诺和资格，且凡所承担都要答复追问。这样，沿有限步走到最后一项，也要为它答复。这个证明用到的是承诺的传递。
+[第 186、194 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=210>)所说的记分，还要算进已经承担的承诺有哪些后果。即使你没有接着说费城在匹兹堡以东，我也可以把这一项记在你名下。[《从经验主义到表达主义》第 171–172 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=183>)又从发言人这边说，断言某事，也就承认至少在某些场合别人可以要求自己说出根据。[断言者答复要求的义务](../PhilosophyLean/Brandom.lean#L241)把这个「至少」保留下来。能从先前的承诺推出一项新承诺，跟说话者眼下有没有足够的理由承担它，还须分别查考。
 
 [第 168–169 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/MIE%20Part%20One.pdf#page=192>)的干火柴说明了另一种传递。若无相反证据，说一根火柴干燥、制作良好，就有理由说它一划便会着。火柴的温度却可能低到摩擦不足以使它点燃。即使坚持原来的两项判断，仍可能有理由否认这根火柴一划便着。这种推论传给说话人的是承担结论的资格。至于两项主张在内容上不相容，布兰顿用这两种地位之间的联系来说明。承担一项承诺，就失去了另一项的资格。
 
@@ -184,107 +186,121 @@
 
 [《从经验主义到表达主义》第一章第 48–52 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=60>)把这种分析用来重述塞拉斯从康德那里接过的范畴学说。布兰顿提出两项相连的要求。能用一套经验词汇，便已掌握某些本领，可以在此基础上学会使用范畴词。反过来，范畴词能把这些本领所包含的做法明说出来。例如，认可从 p 到 q 的实质推论，就可以说「如果 p，那么 q」。已经作了这项断言，也就要照样对待从 p 到 q 的推论。
 
-给定一批认可的推论，若写下来的句子逐条都能还原为其中一项，原有推论也一项没漏，[explicate](../PhilosophyLean/Brandom.lean#L273) 说明两边沿有限步可到达的结论一样。若清单来自一位有时判断错误、有时没作判断的人，[fallible_articulation](../PhilosophyLean/Brandom.lean#L411) 让照单明写的结果既有错收又有漏收。要核对的东西多了一层，得去看他认可的推论同站得住的推论差在哪里。
+[第 49–50 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=61>)给这两种词汇的联系加了一道切实的条件。若用元词汇写下的说明确实切合这套实践，照它做又足以实行这套实践，那么照着做的人便能按相应的意义使用原词汇，见[从实践说明到词的用法](../PhilosophyLean/Brandom.lean#L302)。会这样明说推论以后，原来的错误也可以跟着显出来。[认可推论时的错误](../PhilosophyLean/Brandom.lean#L451)取条件句恰好表达说话者所认可的推论的情形。他若认错一步，就会把一个站不住的条件句认下来。若有一步本来推得通而他没认出来，写下他认可的全部条件句，仍会少这一条。
 
-[第一章第 30–35 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=42>)还援引塞拉斯所说的「科学是尺度」，特意保留句首「在描述和解释世界的维度上」这一限定。说某件事算得上知识，是把它放进能举出理由、能答复追问的规范关系里。这样谈论一项观察，同描述观察者眼前的东西，用途不同。[第 35 页注 5](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=47>)把用途上的区分同概念的分类分开。[oneConceptTwoUses](../PhilosophyLean/Brandom.lean#L589) 让同一个概念有两种用途。到第五章，布兰顿还会论证模态词在使用中明说了一种推论，同时也能陈述事实。
+[第一章第 30–35 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=42>)援引塞拉斯说「科学是尺度」，句首限定「在描述和解释世界这一方面」。称某一状态为知识，是把它放在能够举出理由、接受追问的关系里。[第 35 页注 5](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=47>)提醒，划分词的用法，还推不出概念本身也按此分成彼此排斥的两类。[第五章第 205–206 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=217>)把这层区别用在模态词上。断言一条规律时，说话者认可了一项推论。他用这句话说出，事物有一种性质便有另一种性质。布兰顿在这里给模态词也保留了一种派生的描述用途，见[模态词的描述用途](../PhilosophyLean/Brandom.lean#L621)。
+
+[第 57–58 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=69>)进一步限定了这里所说的「科学图景」。要把这幅图景说出来，所用的是描述和解释。可是一旦有人断言事情如此，就已经有了他承担的责任，也有适于向他索取理由的场合。[科学描述的实践条件](../PhilosophyLean/Brandom.lean#L669)就此指出，只留下这幅图景本身所明说的内容，还有一项断言实践所必需的规范没有说出。依[第 91 页注 57](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=103>)，这种实践中一定有规范词所要说明的现象，未必已经有人明说了这些规范。
+
+[第 59–61 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=71>)先论纯理论词能否有所指。布兰顿赞同塞拉斯，某个词即使暂时只能靠推论应用，也可以真有所指。他举的例子是[冥王星的指称](../PhilosophyLean/Brandom.lean#L694)。按他的叙述，天文学家起初从海王星轨道的扰动推知它的存在，后来能以望远镜直接观察到它。前一个阶段已经能指称它，足以反驳只有能用于观察报告的词才真有所指的主张。
+
+布兰顿接着说，即使承认这一点，也还没有理由独尊自然科学的描述词汇。科学本身就用到观察词。[第 61 页的括号](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=73>)里他试将工具主义的限制倒过来，说凡指到实在东西的都得是纯理论词。照此说，[任何实在的东西都无法观察](../PhilosophyLean/Brandom.lean#L36)。布兰顿随即说明，这个说法离塞拉斯愿意接受的论点很远。
+
+[第 62 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=74>)再回到塞拉斯称科学为尺度的话。布兰顿以「我把这理解为」引出他所说的本体论上最后的权威。日常图景中的描述词真指到什么，最终的自然科学就应当也能指明这一对象，必要时可以用复合的说法。[同指要求的证明](../PhilosophyLean/Brandom.lean#L14)取日常词与科学词各自至多有一个所指的用法。这样，科学图景能指明日常词所指的每个对象，正好等于每个确有所指的日常词都能找到一个与它同指的科学词。
+
+同页下一段，布兰顿说他不赞同这个主张，也不认为自然主义就得承担这项义务。他在这里要略述形成这一判断的理由。接下去讨论同一性时，推论就会用到日常说法中关于事物经过怎样的变化还算原物的判断。
 
 ## 布兰顿读塞拉斯的观察论
 
 布兰顿在[第二章第 99–100 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=111>)提出，用塞拉斯对观察的两项要求来解释《经验主义与心灵哲学》中关于「看起来」的用法、经验概念的取得和理论概念的观察用法的三段论证。例中的鹦鹉受过训练，见到红的东西就发出「那是红的」这一串声音。它在这方面的反应可以同观察者一样可靠。[第 102–104 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=114>)把观察者所作的报告放回推论中。说红得承认有颜色，也排除了同一处通体为绿，还可以从猩红推到红。听者当然也能从鹦鹉的声音推想眼前有什么颜色，鹦鹉自身的反应却还没有进入这套给出和索取理由的活动。
 
-在布兰顿所读的塞拉斯那里，观察报告的取得可以无须推论，这个报告作为判断仍须能在推论中使用。[ascription_requires_reasons](../PhilosophyLean/Brandom.lean#L61) 按模型的定义，从一次红色报告中取出三项条件。刺激确实是红的，报告者参与给出和索取理由的活动，并且认可这一次所说的内容。第一项来自模型把可靠性理想化为每次都辨对。[no_acoustic_test](../PhilosophyLean/Brandom.lean#L67) 让两种发言者的声音反应逐项相同，再让他们在是否参与推论、是否承认所说内容上有别。单听声音的分类器必会错判其一。
+在布兰顿所读的塞拉斯那里，观察报告的取得可以无须推论，这个报告作为判断仍须能在推论中使用。[红色报告的推论作用](../PhilosophyLean/Brandom.lean#L52)把红色报告放在两步推论之间。由猩红可以支持说它红，由红又可以支持说它有颜色。要是有人问起根据，观察者可以援用第一步，并不表示他本来就靠这一步才作出报告。[对鹦鹉例的检验](../PhilosophyLean/Brandom.lean#L66)用从红推到有颜色这一步来区分观察者和鹦鹉。鹦鹉受过训练，也能在这样的场合喊出同样的话，却不会据此说出后一句。
 
-若每一项准许作出的报告都可在至少一步推论中充当前提，一门有报告的语言就还得容许推论这种动作。[noBareReporting](../PhilosophyLean/Brandom.lean#L981) 说的是在这种语言中能做什么。[第 104–105 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=116>)甚至容许一种语言里每个概念都有非推论的用法。[reportableLanguage](../PhilosophyLean/Brandom.lean#L990) 中两项内容都能直接报告，又能互相作为推论的前提。到[第三章第 124–125 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=136>)，单凭报告活动建不起独立的语言实践，原因就在于保证报告有内容的推论能力也已在其中。
+[这次发言的分析](../PhilosophyLean/Brandom.lean#L998)将这次直接引发的观察报告和内容在推论中的用法放在一起。以这样的报告为起点，一门语言已经容有推论。[第 104–105 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=116>)甚至容许一种语言里每个概念都有非推论的用法。照 [第 104–105 页的设想](../PhilosophyLean/Brandom.lean#L1011)，那就没有只能用推论来应用的概念，同一个概念却仍可分别用于观察和推论。到[第三章第 124–125 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=136>)，单凭报告活动建不起独立的语言实践，原因就在于保证报告有内容的推论能力也已在其中。
 
-[领带店的约翰](https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=119)在日光下通常能分清蓝绿。店里装了电灯，原有的反应却会让他把蓝领带说成绿的。[塞拉斯《经验主义与心灵哲学》第三节 §§14–16](<https://www.ditext.com/sellars/epm3.html#sec14>)写吉姆带他到室外查验。约翰起初说，领带在店里是绿的，现在变成蓝的了。吉姆提醒他，单把领带从一处拿到另一处，颜色不会改变。后来在店里，他压下说「绿」的冲动，依据先前的经验推断「这条领带是蓝的」。再过一阵，他才答「看起来是绿的，拿到外面去看看」。[shop](../PhilosophyLean/Brandom.lean#L1033) 给出一个日光下答对、换灯后答错的实例。[限制到日光的证明](Practice.lean#L74) 沿用原谓词，把适用域缩到日光情形，再用[店内实例](Practice.lean#L84) 检查其中既有肯定也有否定的回答。日光下逐项答对依然比通常可靠更强。
+[领带店的约翰](https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=119)在日光下通常能分清蓝绿。店里装了电灯，原有的反应却会让他把蓝领带说成绿的。[塞拉斯《经验主义与心灵哲学》第三节 §§14–16](<https://www.ditext.com/sellars/epm3.html#sec14>)写吉姆带他到室外查验。约翰起初说，领带在店里是绿的，现在变成蓝的了。吉姆提醒他，单把领带从一处拿到另一处，颜色不会改变。[领带颜色的复查](../PhilosophyLean/Brandom.lean#L1047)保留了这句话在论证中的作用。相信日光下的复查结果，还得认定这次移动没有改动领带的颜色，才能回过头来说，店里的那一声「绿」就错了。[复查过的这条领带](Practice.lean#L74)已经足以排除在电灯下光凭原有反应就一定能说准颜色。
 
-[第 107–108 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=119>)把「看起来是绿的」解释成表露原有的反应倾向，同时暂不承认领带是绿的。说这句话时约翰表露了倾向，若要断言自己有这种倾向，他还得承担一项关于自己的判断。[looksTwice](../PhilosophyLean/Brandom.lean#L1025) 把同一范围的承诺挡掉两遍，倾向不变，第二遍也没有再减去别的承诺。这给出了布兰顿解释「看起来」何以不能在同一范围上反复起作用的理由。
+约翰下次在店里看同一条领带，压下说「绿」的冲动，依据先前的经验推断「这条领带是蓝的」。再过一阵，他才答「看起来是绿的，拿到外面去看看」。[第 107–108 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=119>)把这句「看起来是绿的」解释成表露原有的反应倾向，同时暂不承认领带是绿的。[前后两次发言](Practice.lean#L84)承担的判断已有变化。若要断言自己有这种倾向，约翰还得另作一项关于自己的判断，见[表露倾向与报告倾向](../PhilosophyLean/Brandom.lean#L79)。这也说明把「看起来」再叠一层有什么效果。原先那一层已经将同一范围内的认可撤去，再来一次，留下的承诺逐项照旧，见[再说一层「看起来」的后果](../PhilosophyLean/Brandom.lean#L1029)。
 
-悬置到哪一步会改变一句话能拿来做什么。按第 109–110 页的区分，「那苹果是红的」既承认有苹果又承认它是红色的。「那苹果看起来红」仍承认有苹果。「看起来那里有个红苹果」连这里有苹果也可以暂不承认。[appleScopes](../PhilosophyLean/Brandom.lean#L1062) 列出两种说法分别会同哪项否认相冲突。若把本次发言的一切承诺都撤掉，[noFoundation](../PhilosophyLean/Brandom.lean#L1053) 中说话人固然不会因作出这些承诺而犯错，别人也无法从这些承诺出发作推论。这样取得的无误性同时抽掉了据以支持其他判断的内容。
+暂缓认可到哪一步，会改变一句话能拿来做什么。按第 109–110 页的区分，「那苹果是红的」既承认有苹果又承认它是红色的。「那苹果看起来红」仍承认有苹果。「看起来那里有个红苹果」连那里有苹果也可以暂不承认。[苹果和红色的例子](../PhilosophyLean/Brandom.lean#L1074)逐句核对。说那里没有苹果，同前两句冲突。说那里没有红东西，只同第一句冲突。若把本次发言在这一范围内的一切承诺都撤掉，[对撤回范围的检验](../PhilosophyLean/Brandom.lean#L1060)中说话人固然不会因作出这些承诺而犯错，别人也无法从这些承诺出发作推论。这样取得的无误性同时抽掉了据以支持其他判断的内容。
 
-[第 110 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=122>)又讨论了看起来红却说不准是哪种红的情形。苹果在每一种可能情形中都有某个确定色调，观察者信得过自己的辨别却可能只到红色为止。[genericLook](../PhilosophyLean/Brandom.lean#L1076) 给两种候选情形各配一种确定色调。两种都在红色之内，保留这两种可能时，就没有哪一个具体色调是能一并断定的。
+[第 110 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=122>)又讨论了苹果看起来红，却并不显出哪一种特定的红。若说东西看起来红，便是在心眼前出现一个红的个体，还要解释一处差别。红的个体该有一种确定的色调，苹果却可以既不显绯红，也不显猩红，连任何一种特定的红都不显。[关于特定色调的推论](../PhilosophyLean/Brandom.lean#L1096)由这种解释本身推出，所引进的个体有一项色调并未在外观中显出。塞拉斯从说话人敢于把判断承担到哪一步来讲此例。肯信自己的辨别足以说多边，还未必肯认定有一百一十九边。
 
-依[第 105–109 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=117>)和[第三章第 126 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=138>)，掌握「看起来绿」依赖于掌握「绿」。约翰得会作那项可能出错的颜色判断，才谈得上在可疑的灯光下暂缓认可它。[learningOrderGap](../PhilosophyLean/Brandom.lean#L1089) 另取两张学习时间表，说明单举出约翰这种先学其一再学其二的经历，还推不出学习次序的通则。
+依[第 105–109 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=117>)和[第三章第 126 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=138>)，掌握「看起来绿」依赖于掌握「绿」。[「看起来绿」的学习条件](../PhilosophyLean/Brandom.lean#L1109)取的是布兰顿从领带店故事读出的实际依赖。要能在可疑的灯光下暂缓认可，得先会作那项可能出错的颜色判断。第 106 页也明说，塞拉斯在这里说明「看起来」的用法可以怎样学会，尚未论证所有可能的学习过程都必须这样先后展开。
 
 [第 111–112 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=123>)讨论儿童怎样取得经验概念。两岁的孩子和五岁的孩子都能说「房子着火了」。大人听到后一个孩子这样说，可能就会问她看到了什么、接下来该怎么办。肯这样追问，是因为大人认为她已懂得拿什么作证，又得为哪些后果负责。
 
-布兰顿在[第 113 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=125>)问，「对使用一个词的恰当前提和后果，要能分辨到什么程度，才算掌握了它所表达的概念？」他说塞拉斯在《经验主义与心灵哲学》里没有明答这个问题。他自己的解释要看同伴是否把发言当作承担了一项承诺。接着他举了银行签字的例子。十七岁的人可能比二十二岁的人更明白每月还款三十年意味着什么，只有后者的签字才在这种制度中算作承诺。[recognitionNotSkill](../PhilosophyLean/Brandom.lean#L1110) 由此说明，单按熟练程度划线，无法重现这种责任分配。
+布兰顿在[第 113 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=125>)问，「对使用一个词的恰当前提和后果，要能分辨到什么程度，才算掌握了它所表达的概念？」他说塞拉斯在《经验主义与心灵哲学》里没有明答这个问题。他自己的解释还要看同伴怎样对待这次发言，是否据此要求说话者承担责任，并把发言当成可以援用的前提。他接着举了银行签字的例子。十七岁的人可能比二十二岁的人更明白每月还款三十年意味着什么，在所举的制度中却只有后者的签字算作承诺。[签字和还款的推演](../PhilosophyLean/Brandom.lean#L1135)把这个例子里签字和债务的关系写了出来。理解较浅者的签字已经生效，理解更深者也未必就能这样承担债务。
 
-在[第 114–116 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=126>)，理论概念取得观察用法的次序恰好能从推论这一端讲起。[云室里的物理学家](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=127>)可以从弯钩形雾迹推断有 μ 子。若受过相应的训练，在适当的仪器条件下，他也能直接报告有 μ 子。受到质疑时，他还能退回到雾迹来辩护。辨认这种雾迹更可靠，所需的训练也少。这里须分清报告怎么得来，和报告受到质疑后怎么辩护。[trailAndParticle](../PhilosophyLean/Brandom.lean#L1148) 让两种报告在一组场合中有完全相同的命中记录。μ 子远比手指小，单说有弯钩形雾迹却推不出这样的大小判断。推论后果使我们能分清这两种报告的内容。
+在[第 114–116 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=126>)，理论概念取得观察用法的次序可以从推论这一端讲起。[云室里的物理学家](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=127>)可以从弯钩形雾迹推断有 μ 介子（原文称 mu meson）。经过训练，在仪器和观察条件适合的时候，他也可以直接报告有 μ 介子。受到质疑时，他还能退回到雾迹来辩护。辨认这种雾迹更可靠，所需的训练也少。物理学家说的是哪一样东西，可以从他肯接着断定什么看出来。由 μ 介子可推出远比手指小，单说有弯钩形雾迹却没有这项后果。[从粒子大小所作的推论](../PhilosophyLean/Brandom.lean#L1169)依这一步区分两项报告的内容，也把报告怎样得来和受到质疑以后怎样辩护分开。
 
-[章末第 117–119 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=129>)把这两条学习途径放在一起。就某一个概念，可以先能可靠辨别，也可以先会推论，再取得另一项能力。[localIndependence](../PhilosophyLean/Brandom.lean#L1131) 始终在别处保留一项两种能力都齐备的观察。布兰顿之所以在这里限制结论的范围，是因为交谈者至少得能对别人的话作出有概念内容的回应。[conversationalAnchor](../PhilosophyLean/Brandom.lean#L1162) 把这一步中所需的假定列出来。若这种回应有直接的、无须推论的入口，交谈中就已经有某些概念能这样使用。
+[章末第 117–119 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=129>)把两条学习途径合起来。[两项能力的习得次序](../PhilosophyLean/Brandom.lean#L1153)用初学说「绿」和学看云室的例子说明，就某一个概念，可以先能可靠辨别，也可以先会推论，再取得另一项能力。结论要限于个别概念，还因为交谈本身就得有直接的回应。若能同对方交谈，至少得听得懂他的一些话，而听懂又是直接引发、有概念内容的回应，交谈者便已有某些概念可作非推论的运用。[听懂话语的条件](../PhilosophyLean/Brandom.lean#L1184)将这一层依赖单列出来。
 
 ## 反事实条件与推论的可撤销性
 
-[第一章第 37–38 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=49>)引入牛顿力学，想说明牵涉规律的说法怎样参与形成经验概念。在布兰顿对康德的重述中，牛顿引入的力和质量靠定律规定彼此的关系。放弃 F = ma，就已经把这两个概念的意思多少改动了一些。[accelerationRule](../PhilosophyLean/Brandom.lean#L601) 刻意只取自然数，在质量相同且大于零、力相同、两次都服从该乘法式时，约去质量得加速度相同。这个算式说明承认这条规律便承认了哪一步推论。布兰顿对康德的解释还涉及学习一种经验概念时必须学会哪些推论。
+[第一章第 37–38 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=49>)引入牛顿力学。在布兰顿对康德的重述中，牛顿所用的力和质量，由定律规定了彼此的关系。若按牛顿的意思使用这两个概念就须承认 F = ma，放弃定律以后，便不能说两者的含义都原封未动。[放弃定律时的推论](../PhilosophyLean/Brandom.lean#L637)保留了这层「或」的关系。定律又使我们能给观测到的加速度作解释。给定质量和所施的力，若从两个相等的乘积中可以约去这份质量，满足方程的加速度便只有一个，见[给定质量和施力时的加速度](../PhilosophyLean/Brandom.lean#L646)。
 
-[第三章第 127–129 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=139>)回到塞拉斯的〈现象主义〉。现象主义者若要把谈论物体的话译成谈论感觉经验的话，就连眼下没看见的东西也得译出来。眼前是弯曲的红色表面。说这是个苹果，还有同样鼓起的背面和白色的果肉，就涉及把它转过来或切开时会看到什么。[unseenSide](../PhilosophyLean/Brandom.lean#L1251) 让两份实际印象的记录完全一样，对未做的观察却给出不同结果。用感觉经验来说明苹果，已经要用到反事实条件句。布兰顿特别指出，采用这条解释路线的经验主义者也须承认模态词有可理解的内容。
+[第三章第 127–129 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=139>)回到塞拉斯的〈现象主义〉。现象主义者要将谈论物体的话译成谈论感觉经验的话，就连眼下没看见的东西也得译出来。眼前是弯曲的红色表面。说这是个苹果，还有同样鼓起的背面和白色的果肉，就涉及把它转过来或切开时会看到什么。[苹果翻转和切开时的判断](../PhilosophyLean/Brandom.lean#L1250)对每种操作分别考虑了看得见和看不见所预期的东西这两种后件。眼下没有切开苹果，单看实际前件为假，便会让「若切开，就看见白果肉」和「若切开，就看不见白果肉」一同成立。在设想的操作下要说准会看到什么，这两个后件就得分开。布兰顿据此说，采用这条解释路线的经验主义者已经需要听得懂反事实条件句。
 
-塞拉斯着力追究的是这些条件句的前件。若只说「我仿佛把苹果转过来了」，梦里、幻觉里也能满足，未必接着出现应有的经验。若说「我真把苹果转过来了」，前件里就已经谈到苹果和实际动作。[antecedentStillNeeded](../PhilosophyLean/Brandom.lean#L1264) 让两种场合在事前记录上无从分辨。即使事后能凭经验说清看到了什么，单靠事前记录仍未必能挑出适用这条推论的场合。
+塞拉斯着力追究的是这些条件句的前件。若只说「我仿佛把苹果转过来了」，梦里、幻觉里也能满足，未必接着出现应有的经验。若说「我真把苹果转过来了」，前件里就已经谈到苹果和实际动作。布兰顿在[第 130–131 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=142>)把论证移到工具主义的仪表例上。说接上伏欧表，表针便会偏转，后件可以只记看得见的变化，前件却得说清接的是伏欧表。讲到仪表的构造，铜、绝缘体之类的概念又会进来。[关于表针偏转的推论](../PhilosophyLean/Brandom.lean#L1265)用到的前提正在这里，凡能把这种测试条件交代清楚的说法都须动用理论词。
 
 布兰顿在[第一章第 82–85 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=94>)反过来用这段论证考察塞拉斯自己对科学图景的理解。若要在科学语言中找到最能实现日常概念各项作用的东西，得先说明这些作用。把日常描述一概换成待定项，剩下的形式结构有许多不同的实现。保留能鉴别它们的反事实条件，前件里又会用到日常描述，例如要认准发生某种改变的还是原来那只猫。
 
-[第三章第 136–140 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=148>)借塞拉斯的晴空例分出两种推论。由天晴通常可以推到没有下雨。由布兰顿断言天晴，还可以推到布兰顿相信天晴。把「天晴」放进条件句的前件，第一步还能用，第二步所需的断言行为已经不在了。[embedding](../PhilosophyLean/Brandom.lean#L1289) 按诚实断言来构造这个例子，其中有一天天晴，布兰顿却没有这样相信。同样，断言「纯铜必然导电」是在认可从纯铜到导电的推论。要说明这句话说出了怎样的事实，仍得从铜和导电的关系讲起。
+[第三章第 136–140 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=148>)借塞拉斯的晴空例分出两种推论。在通常情形下，由天晴可以推到没有下雨。由布兰顿诚实断言天晴，还可以推到布兰顿相信天晴。把「天晴」放进条件句的前件，第一步还能用，第二步所需的断言行为已经不在了。[含「天晴」的条件句](../PhilosophyLean/Brandom.lean#L1296)把所需的情形写明。天晴而布兰顿并不相信天晴，在这种情形下依旧可以说没下雨，却不能说他作出了相应的诚实断言。同样，断言「纯铜必然导电」是在认可从纯铜到导电的推论。要说明这句话说出了怎样的事实，仍得从铜和导电的关系讲起。
 
 掌握一项实质推论，还要能判断改变哪些条件会影响它。[第三章第 142 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=154>)和[第四章第 162–163 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=174>)都用饥饿的母狮作例子。从饥饿推到近旁看得见、够得着的猎物有危险，今天碰上星期二，推论照旧。母狮刚中了麻醉镖，就该重新考虑。布兰顿容许判断者在列出的例子上都可能出错。他所要求的是，能在某些场合分辨哪些附带前提会损害推论、哪些无妨。
 
-[第 164–166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=176>)顺着干燥火柴的例子追到信念的修订。按书中假设，火柴处在强磁场中，从划火柴推到点燃的理由便失效。再加一项「火柴在法拉第笼里」，这一步推论又恢复效力，如 [localDefeat](../PhilosophyLean/Brandom.lean#L1471) 所示。若此时不再确信有笼子，原来足以搁下的干扰便又要考虑。只在话里添上「除非有反例」，[circularProviso](../PhilosophyLean/Brandom.lean#L1578) 就能让任何推论通过检验。实践中需要的是，面对新取得或放弃的信念，能挑出哪些原有推论值得再查。第 166 页注 18 用句长限制把涉及的非复合句限在有限范围内。把每次加入一句话可能推翻哪些推论列出来，便能倒过来按每条推论列出哪些新前提可能使它失效。取后一份名单的补集，得到的就是实践者承认这条推论经得起哪些变化。
+[第 164–166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=176>)顺着干燥火柴的例子追到信念的修订。按书中假设，火柴处在强磁场中，从划火柴推到点燃的理由便失效。再加一项「火柴在法拉第笼里」，这一步推论又恢复效力。再添氧气不足，理由又失效了，见[火柴点燃的条件](../PhilosophyLean/Brandom.lean#L1536)。若回到有笼子的那一步，只撤掉关于笼子的信念，磁场带来的干扰也得重新考虑，见[撤去法拉第笼的情形](../PhilosophyLean/Brandom.lean#L1660)。把「其他条件相同」笼统解作「除非因某种缘故没有点着」帮不上忙。[这个「除非」的推演](../PhilosophyLean/Brandom.lean#L1625)表明，已经划了火柴时，要知道这个保留条件满足，已经得知道点着了。
 
-[第四章第 162 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=174>)特意给一项偶然的概括找出它能支持的反事实。口袋里的硬币恰好全是铜币，假如随手从中取一枚，取出的就会是铜币。但把手头的一枚银币先放进口袋，它的材质不会因此改变。[coinRange](../PhilosophyLean/Brandom.lean#L1418) 和 [scope_matters](../PhilosophyLean/Brandom.lean#L92) 把这两种假设分开。只在原范围里检验，确有前件成立的实例，推论也处处成立。扩大范围，便有了使前件真而后件假的实例。
+实践中需要的是，面对新取得或放弃的信念，能挑出哪些原有推论值得再查。第 166 页注 18 用句长限制把涉及的非复合句限在有限范围内。把每次加入一句话可能推翻哪些推论列出来，便能倒过来按每条推论列出哪些新前提可能使它失效。取后一份名单的补集，得到的就是实践者承认这条推论经得起哪些变化。[第 166 页注 18 的算法](../PhilosophyLean/Brandom.lean#L1456)将倒查所得的两份名单逐项对上。
+
+[第四章第 162 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=174>)特意给一项偶然的概括找出它能支持的反事实。口袋里的硬币恰好全是铜币，假如随手从中取一枚，取出的就会是铜币。[从袋中抽取的证明](../PhilosophyLean/Brandom.lean#L1425)保留了抽取时硬币已在袋中的条件。把手头的一枚银币先放进口袋，它的材质不会因此改变。[先放入再抽取的证明](../PhilosophyLean/Brandom.lean#L106)说明先放进去的这枚银币为什么恰是一个反例。原先的概括只说到放入以前袋里的钱。
 
 [第 166 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=178>)接着用不相容来表述后承。科达是狗，就必是哺乳动物。凡同科达是哺乳动物冲突的，也同它是狗冲突。[《在说与做之间》第五讲第 125 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=152>)用这一办法再看口袋里的钱。「这枚钱是银的」排斥它是铜的，却容得下它在我口袋里，因而足以挡住从「在我口袋里」到「是铜的」的必然后承。
 
-[incompatibilityInclusion](../PhilosophyLean/Brandom.lean#L1495) 用情形集合来解释排斥。若容许任取情形谓词作检验，后件在各情形下是否成立也可判定，就能从排斥关系倒推前件的范围包含在后件的范围内。取后件的补集来试，便挑出了全部后件不成立的场合。[restrictedTests](../PhilosophyLean/Brandom.lean#L1603) 只容许拿一个同前后件都冲突的非空集合来试，一处前件真而后件假的场合就漏掉了。
+[对不相容关系的推演](../PhilosophyLean/Brandom.lean#L1562)把科达的例子沿推论再走一步。若再有一个判断是从「科达是哺乳动物」得出的，凡与这项判断冲突的，也会与「科达是哺乳动物」冲突，因而还与「科达是狗」冲突。[银币与口袋](../PhilosophyLean/Brandom.lean#L1674)用相同的办法看这枚钱。袋里这次恰好都是铜币，已经足以满足关于实际情形的条件句。若要从在袋中必然推到是铜的，银同铜的冲突也须能传回到在袋中。这一步恰好走不通。
 
 ## 《从经验主义到表达主义》中的规范词与模态词
 
 [第四章第 170–172 页](https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=182)又说到「那是红的」。说话人也就承认那块色样有颜色。若有人要求他说出辨色的根据，受检验的是他有没有资格承担关于红色的那项承诺。日常交谈中，人们已会这样对待彼此的发言。学会说「他承担了对 p 的承诺」「他有资格承担这项承诺」，便能把原来见于应答的态度明说出来。反过来，若已明说「他承担了对 p 的承诺」，在实践中也得把他当作承担了这一项的人。布兰顿用这两个方向说明新增规范语句在什么场合可用，用过以后又要怎样记分。
 
-[commitment_without_entitlement](../PhilosophyLean/Brandom.lean#L113) 安排了一份极端记录，两个内容都承担了，两个都没取得资格。此时「若对第一项有资格，对第二项也有资格」成立，原因仅在于前提落空。[breakInWarrant](../PhilosophyLean/Brandom.lean#L1615) 则要求起点确有资格，终点没有，承诺沿整条链传下去。在资格能够逐项判定的条件下，链中必有一步，前一项有资格，后一项没有。把这一步找出来，就能回头核查，说话人为前一项所举的理由够不够他承接后一项。
+[为断言举出理由的分析](../PhilosophyLean/Brandom.lean#L129)将承担答复的责任和成功答复所需的理由分开。要为「这是红的」辩护，说话人还须有根据接受自己所举的前提，所用的推论也确能支持这项判断。由这些前提继承下来的是作判断的资格。既然已经断言红，接着必须承认有颜色，这一步传下来的则是承诺。[推论中的根据与承诺](../PhilosophyLean/Brandom.lean#L1684)依推论的方向分别写出两种后果。
 
-[第五章第 184–186 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=196>)提到塞拉斯对物理必然性的两项主张。物理必然性属于概念必然性，具体的物理规律又得通过经验确立。若再承认一切概念必然性都能先天地确立，三者就合不到一起。[triad](../PhilosophyLean/Brandom.lean#L1684) 取至少一条必须凭经验确立的物理规律，它本身便是不能单凭先天根据确立的概念联系。按布兰顿的读法，塞拉斯放弃第三项。使用「铜」已有推论上的承诺，究竟有哪些后果，却还要靠探究才能弄清。
+[第五章第 184–186 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=196>)提到塞拉斯对物理必然性的两项主张。物理必然性属于概念必然性，具体的物理规律又得通过经验确立。若再承认一切概念必然性都能先天地确立，三者就合不到一起。[关于第三项的检验](../PhilosophyLean/Brandom.lean#L1759)取至少一条必须凭经验确立的物理规律，它本身便是不能单凭先天根据确立的概念联系。按布兰顿的读法，塞拉斯放弃第三项。使用「铜」已有推论上的承诺，究竟有哪些后果，却还要靠探究才能弄清。
 
 [第 195–198 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=207>)分开模态实在论的三项主张。有些模态断言为真。真的断言所说的内容就是事实。其中有些事实即使从未有过使用概念的生物也会成立。例如，只要把坩埚加热到足以熔铜，也就足以熔铝。布兰顿认为物理学给我们理由承认这种联系独立于人的出现。他在第 196 页诉诸许多定律的时间对称性，还引到诺特定理和能量守恒。
 
-[第 197 页注 30](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=209>)另从「在人类出现前就已有光子」说起。把「『那时有光子』为真」改写成「那时『有光子』就已为真」，要用到真谓词与时态算子可以互换次序。[timeAndTruth](../PhilosophyLean/Brandom.lean#L1749) 在每个时刻采用「p 为真」与 p 等值的条件，便能说明有内容在当时为真，虽然当时没有任何人作出断言。
+[第 197 页注 30](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=209>)另从「在人类出现前就已有光子」说起。把「『那时有光子』为真」改写成「那时『有光子』就已为真」，要用到真谓词与时态算子可以互换次序。[对光子例的推演](../PhilosophyLean/Brandom.lean#L1844)在每个时刻采用「p 为真」与 p 等值的条件，便能说明有内容在当时为真，虽然当时没有任何人作出断言。
 
-第三项还要比较两段不同的可能历史。单把时间对称简化为同一规律在每段历史中始终保持一个真值，[prehistoryGap](../PhilosophyLean/Brandom.lean#L1732) 就可以让规律在后来出现了概念使用者的历史中始终成立，在从来没有概念使用者的另一段历史中始终不成立。这个差别标出了诉诸物理学时要用到的判断。布兰顿认为，删去这种生物出现的事件，仍应保留有关的物理规律。
+第三项还要说到从来没有概念使用者的情形。[定律与概念使用者的先后](../PhilosophyLean/Brandom.lean#L1815)把时间对称在这段论证中所做的事单列出来。若一段历史里某条规律在各时刻一概成立或一概不成立，就能从今天成立推到概念使用者出现以前已经成立。把同一步推论用到从来没有概念使用者的历史上，还得有这条规律在那段历史中成立的根据。布兰顿认为，我们接受的物理学本身已使我们承担这个反事实判断。
 
 [第 210–214 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=222>)说明这些判断怎样接受经验检验。比如我们认定样本是纯铜，就承担了关于它的导电性的推论。一项正确描述应当承认的这些后果和排斥关系，得同样本实际能怎样、不能怎样相合。事实若有变化，判断也应能随之改变。探究中，判断某一样本是否纯铜、修订所用的概念和确立规律会互相牵动。正因为模态词明说了经验描述中已在运用的推论规则，检验描述的证据也能影响模态判断。
 
-[第 215 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=227>)把这项主张概括为语用上的模态表达主义和语义上的模态实在论。前者说明用模态词在做什么，后者说明这样说陈述了什么事实。[modal_coexistence](../PhilosophyLean/Brandom.lean#L121) 只取这两种作用的相容性，设某个范围中的联系稳定，便能为一项用法同时赋予明说推论和描述这种联系的作用。
+[第 215 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=227>)把这项主张概括为语用上的模态表达主义和语义上的模态实在论。[模态实在论的两层意思](../PhilosophyLean/Brandom.lean#L150)回到坩埚的例子。说热度既够熔铜，就也够熔铝，说话者在认可从前者推到后者的推论。他所说的那项联系还须看材料本身。在例中给定的物理条件下，热度足以熔铜而不足以熔铝的情形确实被排除了，所认可的推论才同这项联系相合。
 
 ### 跨种类的同一与倾向性质
 
 [第六章第 219–222 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=231>)区分两种跨种类的同一。给眼前这只幼猫取名 Paws，长大以后「幼猫」不再适用，Paws 仍是这只猫。「幼猫」和「猫」的适用条件有别，数有几只、认定是不是同一只，所用的标准却相同。鲍勃从匹兹堡飞到旧金山，次日飞回，按航程可算两名旅客，按人头只算一人。布兰顿问，同一个东西能否真属两个采用不同同一性标准的种类。他把这一类同一称作强的跨种类同一。
 
-[第 222–224 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=234>)沿用吉巴德的设定。雕像 Goliath 和泥块 Lumpl 同时成形，后来一同烧毁。把泥块揉成球是一次反事实考察。那样做，泥块会留下来，雕像会毁掉。[statueAndClay](../PhilosophyLean/Brandom.lean#L2088) 分别记录实际的位置和在另一种处置下能否存续。用严格相等解释同一性，[divergent_persistence](../PhilosophyLean/Brandom.lean#L130) 从后一项差异即可推出两者不等。主张两者碰巧同一的一方，则得说明在「同一者具有相同性质」中，哪些性质可从一个名称下转到另一个名称下。
+[第 222–224 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=234>)沿用吉巴德的设定。雕像 Goliath 和泥块 Lumpl 同时成形，后来一同烧毁。把泥块揉成球是一次反事实考察。那样做，泥块会留下来，雕像会毁掉。[重塑泥块时的推演](../PhilosophyLean/Brandom.lean#L2095)把实际时空历程的重合同这一次变化下的存续分开。[替换的条件](../PhilosophyLean/Brandom.lean#L166)写出用存续差别排除同指所依据的替换原则。主张两者碰巧同一的一方，得说明在「同一者具有相同性质」中，哪些性质可从一个名称下转到另一个名称下。
 
 布兰顿在[第 226–228 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=238>)诉诸上一章的模态论点。只说这枚硬币是铜的，就已承诺在一定条件下把它加热到 1085 摄氏度会熔化，用锋利的金刚石划会留下痕迹。连「猫」也有这类后果。要求两个东西在通常的经验描述上不可分辨，已经要求它们在这些描述蕴含的倾向性质上不可分辨。布兰顿据此反对把区分雕像和泥块的存续条件一概排除在同一性检验之外，因而反对承认强的跨种类同一。
 
-这里要留心「这些描述蕴含的」能涵盖多大范围。第 228 页注 14 说，对任一倾向谓词，都能构造出一个通常意义上非倾向的谓词，适用后者就足以适用前者。[footnoteFourteen](../PhilosophyLean/Brandom.lean#L2142) 给每个倾向谓词都配了这样的充分条件，仍有个别对象具备那种倾向却不满足对应条件。若能就每一个具有该倾向的对象找出它满足的一项充分描述，[pointwiseCover](../PhilosophyLean/Brandom.lean#L2160) 便可从普通描述的一致推出倾向判断的一致。注 15 还留下一种可能，按能否在同一者之间替换来划分含模态后果的谓词，论证区分有关种类的恰好都属不可替换的一类。
+这里要留心「这些描述蕴含的」能涵盖多大范围。第 228 页注 14 说，对任一倾向谓词，都能构造出一个通常意义上非倾向的谓词，适用后者就足以适用前者。[倾向词的适用条件](../PhilosophyLean/Brandom.lean#L2119)从一个缺少该倾向的对象读这个条件。它当然不满足那项充分描述，凡在普通描述上和它相同的对象也都不满足。单有这项描述，还没说明如何就另一个对象判定这一倾向。若能就每一个具有该倾向的对象找出它满足的一项充分描述，[这项逐物的推演](../PhilosophyLean/Brandom.lean#L2132)便可从普通描述的一致推出倾向判断的一致。注 15 还留下一种可能，按能否在同一者之间替换来划分含模态后果的谓词，再论证用来区分有关种类的谓词恰好都属不可替换的一类。见 [谓词所及的对象](../PhilosophyLean/Brandom.lean#L856)。
 
-[第 234–235 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=246>)把这个结果用回塞拉斯。若把常识的显明图景中的对象与科学图景中的对象认作同一个，却又让两套种类词规定不同的存续条件，就得承担强的跨种类同一。布兰顿的取舍很明确。两条思路若在这里冲突，他主张保留塞拉斯对康德范畴的理解，其中就包括模态概念对经验描述和解释的作用。
+[第 234–235 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=246>)把这个结果用回塞拉斯。第一章[第 62 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=74>)说的同指要求，按[同指要求的证明](../PhilosophyLean/Brandom.lean#L14)的写法，意味着日常描述只要有所指，就能找到一个指向同一对象的科学词。这里的麻烦在于，两边的类别词往往对事物在什么变化下还能存续有不同的规定。[对同指要求的检验](../PhilosophyLean/Brandom.lean#L2211)只取一个日常词，假定它和每个科学候选者都能找出这种分歧。若有一项同指的说法要成立，这一对词项间所有的分歧都得落在准许替换的范围之外。若每个候选者都还有一处持存分歧落在准许替换的范围内，同指要求便落空了。两条思路若在这里冲突，布兰顿主张保留塞拉斯对康德范畴的理解，其中就包括模态概念对经验描述和解释的作用。
 
 ## 三角性、点引号和表达式的功能
 
 [第七章第 239–243 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=251>)从卡尔纳普对「三角性是一种属性」的改述谈起。若把它改述成「英语的 ‘triangular’ 是个谓词」，一个会谈三角形的德语使用者就得懂得某个英语词，才能断定改述后的话。塞拉斯改用说话人自己语言中的词作样本。[第 242 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=254>)给 triangular 加点引号，所得的 •triangular• 是个普通名词，德语 dreieckig 也可归入这一类。归类要看两种表达式在各自语言里怎样同知觉、行动和别的表达式相联系。再加定冠词形成 the •triangular•，就得到一个分配式单称词。这样可以借一个样本说及同类各项，避开另给某个抽象角色取名的做法。
 
-为看清「同类各项」和「一个样本」的关系，[quotationTest](../PhilosophyLean/Brandom.lean#L2290) 固定一批角色检验，另许对类中各项作任意全称述谓。两个样本在角色检验下一致，恰好意味着对各自同类作的全称述谓全都一致。仍让谓词任取时，[distributedOrOne](../PhilosophyLean/Brandom.lean#L2421) 证明只查一个代表就够的条件是该类只有这一个成员。
+[点引号的用法](../PhilosophyLean/Brandom.lean#L2255)说明具体写下的这个语词怎样用来举例。另写一次，样本所属的型相同，点引号所分的一类就保持不变。把这类用法同「兵」相比，还能看出分指的特点。[「兵」的分指](../PhilosophyLean/Brandom.lean#L2346)取棋盘上两枚不同的兵，「兵」可以分指这两枚以及别的兵。若把所有兵取作一个部分之和，这个和自身并非一枚兵，也就不在所分指的那些棋子之内。
 
-塞拉斯的分配式单称词有更细的用法。[第 248–249 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=260>)说「狮子是黄褐色的」，毛色例外的狮子无损这个概括。说「兵不能参加王车易位」，根据却在棋规。即使棋盘上的兵碰巧全是木制的，木制也不因此成为兵的规定。点引号的情形近于后者。归入一类所凭的是规定这种用法的规范。[pawnRecord](../PhilosophyLean/Brandom.lean#L2405) 让两套规则在有记录的走法上完全吻合，到一步尚未走过的棋才分开。
+[第 248–249 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=260>)又比较「狮子是黄褐色的」和「兵不能参加王车易位」。毛色例外的狮子无损前一个概括。后一项的根据在棋规，见[棋规与棋子的材质](../PhilosophyLean/Brandom.lean#L2331)。不论木制与否，充当兵的棋子都受同一条规则约束。点引号的情形近于后者。归入一类所凭的是规定这种用法的规范。
 
-[第 260–262 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=272>)用塞拉斯设想的 Jumblese 说明述谓怎样依附于命名和断言。用一种特定的字体写下 Gustav，就说了古斯塔夫是奥地利人。名字指人，写法说出这个人怎样。句中找不到一个写在名字旁边的谓词，因而也无从照英语由 triangular 造出 triangularity 的办法，给它造一个名词。
+[第 260–262 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=272>)用塞拉斯设想的 Jumblese 说明述谓怎样依附于命名和断言。以 Script-MT-Bold 写 Gustav，就说了古斯塔夫是奥地利人。名字指人，写法说出这个人怎样。句中找不到一个写在名字旁边的谓词，也无从照英语由 triangular 造出 triangularity 的办法给它造一个名词。要再说这种字体的作用，可以把字体名写成 Berlin Sans FB。[字体在两层语言中的用法](../PhilosophyLean/Brandom.lean#L2429)逐次读出这两处书写所说的内容，第二处明说了语言本身的用法。
 
-布兰顿在[第 263–266 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=275>)赞成从运用「三角的」的本领来说明人怎样学会使用「三角性」，也看重借名词化表达式给语词作功能分类的发现。从说话者正在作这种分类，到判定相应的单称词没有指称，还得说明语用分析怎样限制语义解释。[pragmaticGap](../PhilosophyLean/Brandom.lean#L2811) 固定普通名字的指称，要求角色相同的表达式在语法分类和对各对象的适用上相同。两种解释对所考察的每句话给出一样的真值，却只在一种解释里容许名词化表达式有所指。
+布兰顿在[第 263–266 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=275>)赞成从运用「三角形的」的本领来说明人怎样学会使用「三角性」，也看重借名词化表达式给语词作功能分类的发现。从说话者正在作这种分类，到判定相应的单称词没有指称，还得说明语用分析怎样限制语义解释。[第 268 页注 45](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=280>)提示一种思路，拿同职的等价关系作抽象的根据。[对这条注的重建](../PhilosophyLean/Brandom.lean#L2536)沿这条思路，借同职的一类表达式给名词化项配所指。用它们示范的仍是一类形容词。这个例子只说明有一个配法能保留原来的分类，用不用这种指称解释仍要另给理由。
 
-[第 269–272 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=281>)再考察由语义到本体论的一步。「游泳」由动词而来，一次游泳却很像一件个别的事。即便某个动名词不能真正指称它，也还得考虑能否另给这件事一个名字。[gerundFork](../PhilosophyLean/Brandom.lean#L2924) 让两种解释都排除动名词作真名，只在一边容许可用的别名。[limitedBridge](../PhilosophyLean/Brandom.lean#L2911) 把推出某类东西不存在所需的一组前提列明。若这类东西实在就必有真正的单称词能指称它，任何可能的指称又都得靠跨语法范畴的名词化表达式，排除这些表达式作真名才会有相应的本体论后果。
+[第 269–272 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=281>)再考察由语义到本体论的一步。布兰顿说塞拉斯没有讨论动名词。他举 swimming 来查自己的概括是不是太宽。一次游泳归入 swimming 这个普通名词，正如一条狗归入 dog，见[例中的归类](../PhilosophyLean/Brandom.lean#L2591)。若「跨范畴名词化得来的词都不是真正的单称词」这条限制照样用于动名词，又承认一次游泳是可以命名的个别事件，就须有别的办法指称它，见[指称这次游泳的条件](../PhilosophyLean/Brandom.lean#L2793)。[从名称到对象的推演](../PhilosophyLean/Brandom.lean#L2576)把排除某类事物所需的前提列明。若这类东西实在就必有真正的单称词能指称它，任何可能指到这一类的真名又都得靠跨语法范畴的名词化，排除这些表达式作真名才会有相应的本体论后果。
 
-[2026 年 5 月稿〈塞拉斯、康德与独立于心灵的世界的结构〉第 27–30 页](<https://sites.pitt.edu/~rbrandom/Texts/SKSMIW%2026-5-14%20d.pdf#page=27>)请读者设想一个人人只会说德语的世界。描述那个世界时，我们仍可以把英语的「……是三角形的」放在点引号内，指明那里担当这种推论作用的表达式的一次次使用。[absentEnglish](../PhilosophyLean/Brandom.lean#L2270) 分别记下说话人所在的世界和被谈论的世界。[german](arguments/Brandom.lean#L136) 从被谈论的世界里取出担当相同作用的一次德语用例。若以这个德语用例示范，按作用在当地挑出的还是同一批用例。英语样本本身却不在其中。
+章末[第 272 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=284>)回到塞拉斯说的「科学是尺度」。即使限定实在者一概能用科学语言描述，从能描述再到能用真正单称词指称，还得说明科学语言里的什么词算真名。[描述与命名](../PhilosophyLean/Brandom.lean#L2604)单独写出这一要求。布兰顿的理由是，跟日常语言一样，科学用来作描述的语言也容有不同的语义解释。沿着 [各项解释中的命名条件](../PhilosophyLean/Brandom.lean#L2623)查下去，即使同意跨范畴的名词化项都不算真名，仍得在每种解释下替科学所描写的实在者找出别的真名。
+
+[2026 年 5 月稿〈塞拉斯、康德与独立于心灵的世界的结构〉第 27–30 页](<https://sites.pitt.edu/~rbrandom/Texts/SKSMIW%2026-5-14%20d.pdf#page=27>)请读者设想一个人人只会说德语的世界。描述那个世界时，我们仍可以把英语的「……是三角形的」放在点引号内，指明那里担当这种推论作用的表达式的一次次使用。[德语例的第一项判断](../PhilosophyLean/Brandom.lean#L2244)先按《从经验主义到表达主义》第 244 页的说法区分英语样本和当地在用的德语表达式。[替换样本的证明](../PhilosophyLean/Brandom.lean#L2647)用两词同职来说明样本可以随译文更换。到了这篇新稿，布兰顿特别强调分配式单称词所分指的是语词的一次次使用。[german](arguments/Brandom.lean#L136) 从被谈论的世界里取出担当相同作用的一次德语用例。若以这个德语用例示范，按作用在当地挑出的还是同一批用例。英语样本本身却不在其中。
 
 这一区分保住了塞拉斯对点引号所成的分配式单称词的解释。即使在我们所用的那个英语表达式从未出现过的世界里，这样的词仍可有所指，所指的也还是些语言用例。若所说的世界从来没有言语活动，按这篇稿子的解释，狭义世界里就没有这样的用例。
 
-较早的[《从经验主义到表达主义》第 244 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=256>)讨论相应的反事实判断，还容许算入仅仅可能的语言中的表达式类型。[第 269 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=281>)布兰顿已指出，这些类型在什么意义上属于狭义世界有待交代。[virtualLanguages](../PhilosophyLean/Brandom.lean#L2344) 试作一种解释。若分配式判断要求有实例，同一角色保障语法分类相同，又把可能的用例解释为可及世界中的实际用例，那么每个无人说话的世界都得有一个可及世界，在那里有人用过起该作用的表达式。
+较早的[《从经验主义到表达主义》第 244 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=256>)讨论相应的反事实判断，还容许算入仅仅可能的语言中的表达式类型。[关于可能语言的推演](../PhilosophyLean/Brandom.lean#L2298)按这层意思读。若根本没有说话者，就没有当地实际使用的语言。若有一种可能的语言含有同职的形容词，归类仍然有实例。[第 269 页](<https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf#page=281>)布兰顿也已指出，这样的类型在什么意义上属于狭义世界还有待交代。[对这句释义的检验](../PhilosophyLean/Brandom.lean#L2677)写由「三角性是一种性质」到同职项都是谓词的那项要求。若再由这种归类走到狭义世界里有一个这样的谓词，[从可能语言到狭义世界的推论](../PhilosophyLean/Brandom.lean#L2661)须另取把有关的型算入狭义世界的条件。
 
 [2026 年稿第 28–30 页](<https://sites.pitt.edu/~rbrandom/Texts/SKSMIW%2026-5-14%20d.pdf#page=28>)用加速度说明塞拉斯怎样把科学实在论同康德的先验观念论结合起来。就理想的自然科学要承认什么而言，加速度有经验的实在性。就抽去一切话语实践后还会有什么而言，依上述对属性、关系和事实的解释，留在狭义世界里的是个体。说这些个体怎样相互关联，已经用到话语实践赋予的概念结构。在这个意义上，加速度又是先验地观念的。布兰顿在末页注 23 指回自己的旧作。他对剥去一切关于个体的事实之后还能否理解这样一个个体世界，早已表示怀疑。
 
@@ -306,7 +322,7 @@
 
 [第 36 页](<https://sites.pitt.edu/~rbrandom/Texts/A_Hegelian_Model_of_Legal_Concept_Determ.pdf#page=18>)从这两个时刻解释黑格尔所谓概念的确定性。回顾旧案，所追认的是一路约束着各次判决、由一次次合宜的应用才逐渐认清的规范。面临新案，旧例容得下好几种继续判下去的办法。法官从多种相似与差异中选出相关的几项，判某一概念在这里适用或不适用。这样作出判决，便给原来还不分明的界限加了一层规定，也给以后的人立了可以继续援引的先例。后任究竟承不承认它在这方面的约束力，又关系到这个法律概念到底得到了怎样的进一步规定。
 
-这种重述还关系到行动过后谁来承当后果。[维也纳讲演第 106–108 页](<https://sites.pitt.edu/~rbrandom/Texts/Recollection_and_Recognition_Semantic_an.pdf#page=106>)把悲剧英雄连未曾预见的后果也认在自己名下，同现代行动者诉诸自己的意图来限定责任范围相比较。在彼此信任的承认关系中，布兰顿要保留行动者可以诉诸自己意图和知识的权利，同时让整件事情的后果都有人承担。能把责任范围扩到这么远，靠的是愿意宽恕的共同体成员也来分担责任。[《信任的精神》第 745–748 页](<https://sites.pitt.edu/~rbrandom/Courses/Hegel%20(2021)/Texts/ST%20Conclusion.pdf#page=110>)又把事后评价别人的人带进来。想宽恕别人的评判者也有了两项责任。他要参与补救造成的伤害，还得从当事人走过的路中辨出自己也愿承接的规范。布兰顿明说，许多情形下人甚至不知怎样开始后一项工作，有的事在反复想过以后仍显得不可宽恕。于是想宽恕别人的人也得承认自己做不到的地方。他对后人的信任里，包含了盼他们有办法修正自己这次重述的成分。
+布兰顿接着从重述过去的行动谈到分担行动的后果。[维也纳讲演第 106–108 页](<https://sites.pitt.edu/~rbrandom/Texts/Recollection_and_Recognition_Semantic_an.pdf#page=106>)把悲剧英雄连未曾预见的后果也认在自己名下，同现代行动者诉诸自己的意图来限定责任范围相比较。在彼此信任的承认关系中，布兰顿要保留行动者可以诉诸自己意图和知识的权利，同时让整件事情的后果都有人承担。能把责任范围扩到这么远，靠的是愿意宽恕的共同体成员也来分担责任。[《信任的精神》第 745–748 页](<https://sites.pitt.edu/~rbrandom/Courses/Hegel%20(2021)/Texts/ST%20Conclusion.pdf#page=110>)又把事后评价别人的人带进来。想宽恕别人的评判者也有了两项责任。他要参与补救造成的伤害，还得从当事人走过的路中辨出自己也愿承接的规范。布兰顿明说，许多情形下人甚至不知怎样开始后一项工作，有的事在反复想过以后仍显得不可宽恕。于是想宽恕别人的人也得承认自己做不到的地方。他对后人的信任里，包含了盼他们有办法修正自己这次重述的成分。
 
 ## 不相容语义学中的持续性与切规则
 
@@ -328,7 +344,7 @@
 
 [第 142 页 LI](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Between%20Saying%20and%20Doing%20Towards%20an%20Analytic%20Pragmatism%20by%20Robert%20B.%20Brandom.pdf#page=169>)给出「必然 p」添进去会冲突的条件。原来已经冲突，或还有一组同原来放在一起不冲突的材料，而由那组材料推不出 p。后一处的后承号上有斜划。若从空前提就能推出 p，加什么材料都能推出 p。若空前提还推不出，当前又未冲突，选空前提就已满足后一项。[collapseBox](arguments/Brandom.lean#L431) 据此在一般持续性下把条件写成「原来已冲突，或 p 在该框架内并非有效」。
 
-取一组添 p 后会冲突的材料。若它本来就冲突，添「必然 p」还冲突。若原来融贯，它就是空前提推不出 p 的见证，添「必然 p」照样冲突。这就从必然 p 得到 p，见 [modalT](arguments/Brandom.lean#L456)。必然化规则则从空前提能推出 p 说起。添「必然 p」后冲突，这时便只剩下原本已经冲突一种可能。所以从空前提也能推出「必然 p」，见 [necessitate](arguments/Brandom.lean#L469)。
+取一组添 p 后会冲突的材料。若它本来就冲突，添「必然 p」还冲突。若原来融贯，它就是空前提推不出 p 的见证，添「必然 p」照样冲突。这就从必然 p 得到 p，见[modalT](arguments/Brandom.lean#L456)。必然化规则则从空前提能推出 p 说起。添「必然 p」后冲突，这时便只剩下原本已经冲突一种可能。所以从空前提也能推出「必然 p」，见[necessitate](arguments/Brandom.lean#L469)。
 
 ## 可撤销的理由、不相容的对称性与弱化
 
@@ -350,7 +366,7 @@
 
 从 Γ 已能推出 A。由包含，在 Γ、A、B 中可取出 A。把 B 移入条件句前件，便有 Γ、A ∼ (B → A)。再用累积传递，凭 Γ ∼ A 去掉后一次用的 A，得到 Γ ∼ (B → A)。把 B 放回前提，得到 Γ、B ∼ A。因为 B 可以随便取，原来的推论便能容许任添一句。[weakening](arguments/Brandom.lean#L186) 逐步复原了这段引自赫洛比尔的推演。
 
-[第 80 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=26>)把结果用在给原有语言添条件句这件事上。若引入条件句后仍要保留添企鹅就不能推出会飞的这个例子，包含和双向换写也都要保留，那么累积传递就不能到处通用，见 [definiteCost](arguments/Brandom.lean#L194)。上面的推演一次添一句，可以重复有限次。若要一次添无穷多句，还须另给依据。
+[第 80 页](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%202.pdf#page=26>)把结果用在给原有语言添条件句这件事上。若引入条件句后仍要保留添企鹅就不能推出会飞的这个例子，包含和双向换写也都要保留，那么累积传递就不能到处通用，见[definiteCost](arguments/Brandom.lean#L194)。上面的推演一次添一句，可以重复有限次。若要一次添无穷多句，还须另给依据。
 
 [第三章第 114–115 页事实 3](<https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/RLLR%20Chapter%203.pdf#page=12>)指出，按演算 NMMS 扩充旧语言以后，只含旧句子的推论仍然照原来那样成立或失败。新引入的条件句则可以双向换写。这让「崔弟是鸟」仍能推出「崔弟会飞」，添上「崔弟是企鹅」仍能阻断这一步，也就说明了给累积传递加上限制的用意。
 

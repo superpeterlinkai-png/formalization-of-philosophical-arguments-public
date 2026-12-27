@@ -1,3178 +1,2806 @@
 /-!
-# Robert B. Brandom, From Empiricism to Expressivism (Harvard, 2014)
+# Robert B. Brandom, From Empiricism to Expressivism
+Harvard University Press, 2014. Author’s first pages. Add twelve to the printed page number.
 https://sites.pitt.edu/~rbrandom/Texts/From_Empiricism_to_Expressivism.pdf
-PDF 页比书页多 12。导言 pp. 1–4、29 把模态表达和抽象名词的用法相提并论。
-全书对 Sellars 的重建、Brandom 对它的批评，以及下面检验解释的模型须分别辨认。
+Brandom reconstructs Sellars, develops some of his views and argues against others.
+In the arguments below the hypotheses include any further conditions used in the derivations.
 -/
+
 namespace PhilosophyLean.Brandom
 
-/-- 第一章，pp. 30–32、96–98。将一次话语实践中某种表达的两种作用分别记录。
-断言某物的性质与把使用概念时的规则明说出来可以分开检验。 -/
-structure Use (Token : Type) where
-  describes : Token → Prop
-  makesExplicit : Token → Prop
-
-def exclusive {T : Type} (practice : Use T) :=
-  ∀ t, practice.makesExplicit t → ¬practice.describes t
-
-/-- 第一章 pp. 31、96–97。只把“科学是尺度”中涉及描述的部分写成
-全称条件。这里的 scientific 表示处在其裁决权限内。它和算作某种
-描述的表达究竟是否可被神经生理学词项取代，是两个不同判断。 -/
-def scientificScope {T : Type} (p : Use T) (scientific : T → Prop) :=
-  ∀ t, p.describes t → scientific t
-
-theorem limited_authority {T : Type} (p : Use T) (explicitTerm : T)
-    (h : p.makesExplicit explicitTerm) (sep : exclusive p) :
-    ∃ scientific, scientificScope p scientific ∧ ¬scientific explicitTerm := by
-  exact ⟨p.describes, fun _ x => x, sep explicitTerm h⟩
-
-/-- 在同一组使用角色上，比较两个对普通描述的裁决。
-普通描述的地位还要靠模态推论角色和种类词的分析来决定。 -/
-theorem independent_axes :
-    ∃ p : Use Bool, exclusive p ∧ p.makesExplicit true ∧ p.describes false ∧
-      (∃ s, scientificScope p s ∧ ¬s true) ∧
-      (∃ s, ¬ scientificScope p s ∧ ¬s true) := by
-  let p : Use Bool := ⟨fun t => t = false, fun t => t = true⟩
-  have sep : exclusive p := by
-    intro t h
-    change t = true at h
-    subst t
-    exact Bool.noConfusion
-  exact ⟨p, sep, rfl, rfl, limited_authority p true rfl sep,
-    fun _ => False, fun s => s false rfl, id⟩
-
-/-- 第二章，pp. 99–107。这里专取“从刺激作出报告”的非推论入口。
-RDRD 只取能判别这里的颜色这一维，概念把握用在理由实践中的地位表示。 -/
-structure Reporter (Stimulus : Type) where
-  soundsRed : Stimulus → Prop
-  inReasons : Prop
-  endorses : Stimulus → Prop
-
-variable {Stimulus : Type}
-
-def reliable (r : Reporter Stimulus) (red : Stimulus → Prop) :=
-  ∀ x, r.soundsRed x ↔ red x
-
-def report (r : Reporter Stimulus) (red : Stimulus → Prop) (x : Stimulus) :=
-  reliable r red ∧ r.inReasons ∧ r.soundsRed x ∧ r.endorses x
-
-/-- 第二章第 99–103 页，参看第 107 页。模型中报告红，刺激就是红，发话者参与理由实践且认可此
-次所说的内容。首项靠对所有刺激都恰好辨准的强定义。书中第 107 页只说一般可靠，现实报告可以失误。 -/
-theorem ascription_requires_reasons (r : Reporter Stimulus) (red : Stimulus → Prop)
-    (x : Stimulus) (h : report r red x) : red x ∧ r.inReasons ∧ r.endorses x :=
-  ⟨(h.1 x).mp h.2.2.1, h.2.1, h.2.2.2⟩
-
-/-- 第二章第 99–103 页，参看第 107 页。在红物前，即使已限于可靠辨别者，也没有只凭逐项声音
-反应就能判准谁作了红色报告的办法。观察者与鹦鹉反应表完全一样，参与理由实践和认可内容两项同时改变。 -/
-theorem no_acoustic_test (red : Stimulus → Prop) (x : Stimulus) (hx : red x) :
-    ¬∃ test : (Stimulus → Prop) → Prop,
-      ∀ r : Reporter Stimulus, reliable r red → (test r.soundsRed ↔ report r red x) := by
-  rintro ⟨test, correct⟩
-  let person : Reporter Stimulus := ⟨red, True, fun _ => True⟩
-  let parrot : Reporter Stimulus := ⟨red, False, fun _ => False⟩
-  have classified : test red := (correct person (fun _ => Iff.rfl)).mpr
-    ⟨fun _ => Iff.rfl, trivial, hx, trivial⟩
-  exact ((correct parrot (fun _ => Iff.rfl)).mp classified).2.1
-
-/-- 领带店的 John 仍能发出相同反应，在特定灯光下暂缓承诺。 -/
-theorem withheld_endorsement (r : Reporter Stimulus) (red : Stimulus → Prop)
-    {x : Stimulus} (reliableR : reliable r red) (hx : red x) (hold : ¬r.endorses x) :
-    r.soundsRed x ∧ ¬report r red x :=
-  ⟨(reliableR x).mpr hx, fun h => hold h.2.2.2⟩
-
-/-- 第三章 pp. 140–144 与第四章 pp. 160–163。用允许哪些背景变动来刻画
-一个实质推论的反事实稳定范围。背景变化的选取留在参数中。 -/
-def stable {W : Type} (scope antecedent consequent : W → Prop) :=
-  ∀ w, scope w → antecedent w → consequent w
-
-theorem restrict_scope {W : Type} {small large p q : W → Prop}
-    (sub : ∀ w, small w → large w) (h : stable large p q) : stable small p q :=
-  fun w hw => h w (sub w hw)
-
-theorem scope_matters :
-    ∃ small large p q : Bool → Prop, (∀ w, small w → large w) ∧
-      (∃ w, small w ∧ p w) ∧ stable small p q ∧ ¬stable large p q := by
-  refine ⟨fun w => w = true, fun _ => True, fun _ => True, fun w => w = true,
-    fun _ _ => trivial, ⟨true, rfl, trivial⟩, fun _ hw _ => hw, ?_⟩
-  intro h
-  cases h false trivial trivial
-
-/-- 第四章 pp. 171–173。承诺与资格在实质推论中向不同方向追溯。
-两条闭包条件为重建作的理想化，尤其第二条要求没有击败理由。 -/
-structure Score (Content : Type) where
-  committed : Content → Prop
-  entitled : Content → Prop
-
-def licenses {P : Type} (s : Score P) (p q : P) :=
-  (s.committed p → s.committed q) ∧ (s.entitled p → s.entitled q)
-
-theorem successive_licenses {P : Type} {s : Score P} {p q r : P}
-    (pq : licenses s p q) (qr : licenses s q r) : licenses s p r :=
-  ⟨fun h => qr.1 (pq.1 h), fun h => qr.2 (pq.2 h)⟩
-
-theorem commitment_without_entitlement :
-    ∃ s : Score Bool, licenses s true false ∧ s.committed true ∧
-    s.committed false ∧ ¬s.entitled false :=
-  ⟨⟨fun _ => True, fun _ => False⟩, ⟨id, id⟩, trivial, trivial, id⟩
-
-/-- 第五章 pp. 174–176、198、215。明说某种推论习惯是一项语用功能。
-即使两个社群都赞同同一模式，允许考察的情形仍会决定这个模式何时有效。
-下式用一个有双重作用的表达检验“功能上排他”这一额外条件。 -/
-theorem modal_coexistence {W : Type} {p q region : W → Prop}
-    (holds : stable region p q) :
-    ∃ practice : Use Unit, practice.makesExplicit () ∧ practice.describes () ∧
-      ¬exclusive practice := by
-  let practice : Use Unit := ⟨fun _ => stable region p q, fun _ => True⟩
-  exact ⟨practice, trivial, holds, fun h => h () trivial holds⟩
-
-/-- 第六章 pp. 219–223、230–234。个体在不同条件下是否延续可作为模态谓词。
-把同一性解释成严格相等，就须接受这种谓词的可替换性。 -/
-theorem divergent_persistence {Obj W : Type} (survives : Obj → W → Prop)
-    {a b : Obj} {w : W} (ha : survives a w) (hb : ¬survives b w) : a ≠ b := by
-  intro h
-  cases h
-  exact hb ha
-
-/-- 第六章 pp. 232–233。每个索引内满足同一者可替换，在实际点以外
-取值不同的两个模型里，一个模态谓词仍可异值。这里可及域包含全部两个点。 -/
-def throughout (history : Bool → Bool → Prop) (x : Bool) := ∀ w, history w x
-
-theorem substitution_not_locality :
-    (∀ (h : Bool → Bool → Prop) (x y : Bool), x = y → throughout h x → throughout h y) ∧
-    (∃ h k : Bool → Bool → Prop, (∀ x, h true x ↔ k true x) ∧
-      throughout h true ∧ ¬throughout k true) := by
+/-- Ch. 1, pp. 30–31, 56–59, 62. Sellars qualifies the maxim in EPM §41. On page 62 Brandom
+interprets final ontological authority in terms of reference, allowing complex scientific
+designations. The proof restricts both vocabularies to singular designations. -/
+theorem referenceInTheScientificImage :
+    ∀ (M S O : Type) (manifest : M → O → Prop) (scientific : S → O → Prop), (∀ (m : M) (x y : O),
+      (manifest m x) → (manifest m y) → x = y) → (∀ (s : S) (x y : O), (scientific s x) →
+      (scientific s y) → x = y) → ((∀ (m : M) (x : O), (manifest m x) → (∃ (s : S), (scientific s
+      x))) ↔ (∀ (m : M), (∃ (x : O), (manifest m x)) → (∃ (s : S), ∀ (x : O), (manifest m x) ↔
+      (scientific s x)))) := by
+  intro M S O manifest scientific uniqueM uniqueS
   constructor
-  · intro _ _ _ eq h
-    cases eq
-    exact h
-  · refine ⟨fun _ _ => True, fun w _ => w = true,
-      fun _ => ⟨fun _ => rfl, fun _ => trivial⟩, fun _ => trivial, ?_⟩
-    intro h
-    cases h false
+  · rintro cover m ⟨x,mx⟩
+    obtain ⟨s,sx⟩ := cover m x mx
+    refine ⟨s,fun y => ⟨?_,?_⟩⟩
+    · intro my
+      exact (uniqueM m x y mx my) ▸ sx
+    · intro sy
+      exact (uniqueS s x y sx sy) ▸ mx
+  · intro same m x mx
+    obtain ⟨s,e⟩ := same m ⟨x,mx⟩
+    exact ⟨s,(e x).mp mx⟩
 
-/-- 第七章 p. 244、265。点引号按表达在实践里所扮演的角色分类，
-同一角色可以由不同语言里的词形体现。 -/
-def sameRole {T R : Type} (role : T → R) (sample term : T) := role term = role sample
+/-- Ch. 1, pp. 59–62. Brandom endorses realism about theoretical entities. He considers the
+converse of instrumentalism on page 61 precisely to show why it would be a disastrous addition
+to that realism. -/
+theorem realityOfObservables :
+    ∀ (T O : Type) (refers : T → O → Prop) (reporting purelyTheoretical : T → Prop), (∀ (t : T),
+      (purelyTheoretical t) → ¬reporting t) → ((∀ (t : T) (x : O), (refers t x) →
+      (purelyTheoretical t)) → (∀ (x : O), ¬(∃ (t : T), (reporting t) ∧ (refers t x)))) ∧ ((∃ (t :
+      T) (x : O), (purelyTheoretical t) ∧ (refers t x)) → ¬(∀ (t : T) (x : O), (refers t x) →
+      (reporting t))) := by
+  intro T O refers reporting theoretical only
+  constructor
+  · rintro restrict x ⟨t,report,ref⟩
+    exact only t (restrict t x ref) report
+  · rintro ⟨t,x,indirect,ref⟩ restrict
+    exact only t indirect (restrict t x ref)
 
-theorem interchangeable_samples {T R : Type} {role : T → R} {x y : T}
-    (h : sameRole role x y) (z : T) : sameRole role x z ↔ sameRole role y z :=
-  ⟨fun hx => hx.trans h.symm, fun hy => hy.trans h⟩
+/-- Ch. 2, pp. 100–103, 107, 116. The inferential roles are those on page 102. Taking up a
+commitment makes the observer answerable for it. Being able to cite a reason is compatible
+with the immediate elicitation of the report. -/
+theorem answerableForTheRedClaim :
+    ∀ (A C : Type) (reports endorses answerable : A → C → Prop) (supports offersReason : A → C → C
+      → Prop) (red scarlet colored : C) (observer : A), (∀ (a : A) (p : C), (reports a p) →
+      (endorses a p)) → (∀ (a : A) (p : C), (endorses a p) → (answerable a p)) → (∀ (a : A) (p q :
+      C), (endorses a p) → (supports a p q) → (offersReason a p q)) → (reports observer red) →
+      (supports observer scarlet red) → (supports observer red colored) → (endorses observer red)
+      ∧ (offersReason observer red colored) ∧ ((answerable observer red) ∧ (∃ (r : C), (supports
+      observer r red))) := by
+  intro A C reports endorses answerable supports offers red scarlet colored observer report force use r incoming outgoing
+  have e := report observer red r
+  exact ⟨e,use observer red colored e outgoing,force observer red e,scarlet,incoming⟩
 
-/-- 结尾 pp. 271–272。语义条件只限制何种词项能指称。要借此排除
-某类存在者，还须保证每个存在者都能由这类词项指称。
-为使反例具有内容，域中另有一个被普通名称指称的对象。 -/
-def semanticRestriction {Name Obj : Type} (refers : Name → Obj → Prop)
-    (nominal : Name → Prop) := ∀ n, nominal n → ∀ o, ¬refers n o
+/-- Ch. 2, pp. 100–103. The reporting capacity here requires the speaker’s own mastery of a
+specified consequence of “red”. Bystanders can still rely on what the parrot does. -/
+theorem parrotAndRedObserver :
+    ∀ (A S C : Type) (uttersRed : A → S → Prop) (takesToFollow : A → C → C → Prop) (canReport : A
+      → C → Prop) (red colored : C) (parrot observer : A), (∀ (s : S), (uttersRed parrot s) ↔
+      (uttersRed observer s)) → (∀ (a : A), (canReport a red) → (takesToFollow a red colored)) →
+      (canReport observer red) → ¬takesToFollow parrot red colored → (takesToFollow observer red
+      colored) ∧ ¬canReport parrot red ∧ (∃ (a b : A), (∀ (s : S), (uttersRed a s) ↔ (uttersRed b
+      s)) ∧ (canReport a red) ∧ ¬canReport b red) := by
+  intro A S C utters follows reports red colored parrot observer same requires obs bird
+  have lacks : ¬reports parrot red := fun h => bird (requires parrot h)
+  exact ⟨requires observer obs,lacks,observer,parrot,fun s => (same s).symm,obs,lacks⟩
 
-theorem semantic_gap :
-    ∃ refers : Bool → Bool → Prop, semanticRestriction refers (fun n => n = true) ∧
-      refers false false ∧ ∃ o, ∀ n, ¬refers n o := by
-  refine ⟨fun n o => n = false ∧ o = false, ?_, ⟨rfl, rfl⟩, true, ?_⟩
-  · rintro _ rfl _ ⟨e,_⟩
-    cases e
-  · rintro _ ⟨_,e⟩
-    cases e
+/-- Ch. 2, pp. 102–103, 107–108. Brandom explicitly distinguishes evincing from reporting the
+disposition. Only commitments of this very utterance are being counted. -/
+theorem evincingWithoutReporting :
+    ∀ (U C : Type) (endorses reports evincesDispositionTo : U → C → Prop) (looksGreen : U → Prop)
+      (disposedTo : C → C) (green : C), (∀ (u : U) (p : C), (reports u p) → (endorses u p)) → (∀
+      (u : U), (looksGreen u) → (evincesDispositionTo u green) ∧ ¬endorses u green ∧ ¬(endorses u
+      ((disposedTo green)))) → (∀ (u : U), (looksGreen u) → (evincesDispositionTo u green) ∧
+      ¬reports u green ∧ ¬(reports u ((disposedTo green)))) := by
+  intro U C endorses reports evinces looks disposedTo green force expression u l
+  obtain ⟨ev,g,d⟩ := expression u l
+  exact ⟨ev,fun r => g (force u green r),fun r => d (force u (disposedTo green) r)⟩
 
-theorem extra_reference_premises {Name Obj : Type} {refers : Name → Obj → Prop}
-    {nominal : Name → Prop} {abstractObject : Obj → Prop}
-    (restriction : semanticRestriction refers nominal)
-    (coverage : ∀ o, ∃ n, refers n o)
-    (onlyNominal : ∀ n o, refers n o → abstractObject o → nominal n) :
-    ∀ o, ¬abstractObject o := by
-  intro o abstractO
-  obtain ⟨n, names⟩ := coverage o
-  exact restriction n (onlyNominal n o names abstractO) o names
+/-- Ch. 3, pp. 141–142. Brandom’s exception list supplies obstructions. It is left open
+whether some other added circumstance could also undermine the inference. -/
+theorem chestnutsAndImmatureTrees :
+    ∀ (H : Type) (immature blighted bearsStillFollows : H → Prop), (∀ (h : H), (immature h) →
+      ¬bearsStillFollows h) → (∀ (h : H), (blighted h) → ¬bearsStillFollows h) → (∀ (h : H),
+      (bearsStillFollows h) → ¬immature h ∧ ¬blighted h) ∧ (∀ (keep : H → Prop), (∀ (h : H), (keep
+      h) → (bearsStillFollows h)) → ¬(∃ (h : H), (keep h) ∧ ((immature h) ∨ (blighted h)))) := by
+  intro H immature blighted bears young sick
+  have safe : ∀ h, bears h → ¬immature h ∧ ¬blighted h :=
+    fun h b => ⟨fun y => young h y b,fun s => sick h s b⟩
+  refine ⟨safe,?_⟩
+  rintro keep good ⟨h,k,blocked⟩
+  have pair := safe h (good h k)
+  exact blocked.elim pair.1 pair.2
+
+/-- Ch. 4, pp. 162–163. The material of the coin is fixed through the change of location. This
+is the counterfactual that the accidental pocket generalization does not support. -/
+theorem addingTheSilverCoin :
+    ∀ (C : Type) (before after copper silver : C → Prop) (coin : C), (∀ (c : C), (before c) →
+      (copper c)) → (∀ (c : C), (after c) ↔ (before c) ∨ c = coin) → (silver coin) → (∀ (c : C),
+      (silver c) → ¬copper c) → ¬before coin ∧ (∃ (c : C), (after c) ∧ ¬copper c) ∧ ¬(∀ (c : C),
+      (after c) → (copper c)) := by
+  intro C before after copper silver coin all add s excludes
+  have n := excludes coin s
+  have h := (add coin).mpr (.inr rfl)
+  exact ⟨fun b => n (all coin b),⟨coin,h,n⟩,fun every => n (every coin h)⟩
+
+/-- Ch. 4, pp. 169–171. This spells out the reach of a rule of consequential commitment within
+one assessment. The speaker need not have uttered each consequence. -/
+theorem consequencesOfAnAssertion :
+    ∀ (C : Type) (asserts committed : C → Prop) (consequence : C → C → Prop) (p : C), (asserts p)
+      → (∀ (x : C), (asserts x) → (committed x)) → (∀ (x y : C), (consequence x y) → (committed x)
+      → (committed y)) → (∀ (q : C), (consequence p q) → (committed q) ∧ (∀ (r : C), (consequence
+      q r) → (committed r))) := by
+  intro C asserts committed consequence p a force carries q pq
+  have b := carries p q pq (force p a)
+  exact ⟨b,fun r qr => carries q r qr b⟩
+
+/-- Ch. 4, pp. 171–172. The reply is represented by one premise or a package of premises.
+Brandom distinguishes responsibility for answering from possession of a justification. -/
+theorem demandForAReason :
+    ∀ (A C S : Type) (asserts committed entitled : A → C → Prop) (mayAsk : S → A → C → Prop)
+      (answers : S → A → C → C → Prop) (warrants : C → C → Prop), (∀ (a : A) (p : C), (asserts a
+      p) → (committed a p) ∧ (∃ (s : S), (mayAsk s a p))) → (∀ (s : S) (a : A) (p q : C), (answers
+      s a p q) → (entitled a q) ∧ (warrants q p)) → (∀ (a : A) (p : C), (asserts a p) → (∃ (s :
+      S), (mayAsk s a p) ∧ (committed a p) ∧ ((∃ (q : C), (answers s a p q)) → (∃ (q : C),
+      (entitled a q) ∧ (warrants q p))) ∧ ((∀ (q : C), (warrants q p) → ¬entitled a q) → ¬(∃ (q :
+      C), (answers s a p q))))) := by
+  intro A C S asserts committed entitled ask answers warrants responsibility giving a p h
+  obtain ⟨c,s,m⟩ := responsibility a p h
+  have needed : (∃ q, answers s a p q) → ∃ q, entitled a q ∧ warrants q p := by
+    rintro ⟨q,r⟩
+    exact ⟨q,giving s a p q r⟩
+  refine ⟨s,m,c,needed,?_⟩
+  intro none response
+  obtain ⟨q,e,w⟩ := needed response
+  exact none q w e
+
+/-- Ch. 5, pp. 198, 205–206, 210–215. The modal fact in (1) on page 198 supplies a premise
+distinct from the pragmatic account of endorsement. The last clause makes explicit how
+material consequence constrains incompatibilities. -/
+theorem modalUtteranceAndObjectiveConsequence :
+    ∀ (U C H : Type) (asserts : U → C → Prop) (endorses : U → C → C → Prop) (holds : C → H → Prop)
+      (law heatForCopper heatForAluminum : C) (u : U), (asserts u law) → (∀ (v : U), (asserts v
+      law) → (endorses v heatForCopper heatForAluminum)) → (∀ (h : H), (holds heatForCopper h) →
+      (holds heatForAluminum h)) → (endorses u heatForCopper heatForAluminum) ∧ ¬(∃ (h : H),
+      (holds heatForCopper h) ∧ ¬holds heatForAluminum h) ∧ (∀ (p : C), ¬(∃ (h : H), (holds p h) ∧
+      (holds heatForAluminum h)) → ¬(∃ (h : H), (holds p h) ∧ (holds heatForCopper h))) := by
+  intro U C H asserts endorses holds law copper aluminum u spoken use chemical
+  refine ⟨use u spoken,?_,?_⟩
+  · rintro ⟨h,c,n⟩
+    exact n (chemical h c)
+  · rintro p excludes ⟨h,a,c⟩
+    exact excludes ⟨h,a,chemical h c⟩
+
+/-- Ch. 6, pp. 221–224, 228–229. The argument is designed to display the condition on P1 or P4
+discussed in Brandom’s reply to the restriction of Leibniz’s Law. -/
+theorem substitutionForPersistenceClaims :
+    ∀ (N O H : Type) (ref : N → O) (wouldRemain : N → H → Prop) (admitted : H → Prop) (a b : N),
+      (∀ (h : H) (x y : N), (admitted h) → (ref x) = (ref y) → (wouldRemain x h) → (wouldRemain y
+      h)) → (∃ (h : H), (admitted h) ∧ (wouldRemain a h) ∧ ¬wouldRemain b h) → (ref a) ≠ (ref b) := by
+  intro N O H ref remains admitted a b substitution witness same
+  obtain ⟨h,d,l,n⟩ := witness
+  exact n (substitution h a b d same l)
+
+/-- Ch. 6, pp. 226, 232–233. Chapter 6 glosses fragile with a subjunctive. The range of test
+circumstances is fixed, consistently with the qualifications about dispositions on pages
+71–73. -/
+theorem fragilityAndCoreference :
+    ∀ (N O W : Type) (ref : N → O) (lightlyStruck breaks : O → W → Prop) (a b : N), (ref a) = (ref
+      b) → ((∀ (w : W), (lightlyStruck ((ref a)) w) → (breaks ((ref a)) w)) ↔ (∀ (w : W),
+      (lightlyStruck ((ref b)) w) → (breaks ((ref b)) w))) ∧ ((∃ (w : W), (lightlyStruck ((ref a))
+      w) ∧ ¬(breaks ((ref a)) w)) → ¬(∀ (w : W), (lightlyStruck ((ref b)) w) → (breaks ((ref b))
+      w))) := by
+  intro N O W ref hit breaks a b e
+  rw [e]
+  exact ⟨Iff.rfl,fun ⟨w,h,n⟩ every => n (every w h)⟩
+
+/-- Ch. 7, pp. 242–244. The argument compares expressions by the role relation itself. Forming
+a singular term by abstraction would be a further operation, explicitly distinguished on page
+242. -/
+theorem roleEquivalenceAndClassification :
+    ∀ (E : Type) (sameRole : E → E → Prop), (∀ (e : E), (sameRole e e)) → (∀ (e f : E), (sameRole
+      e f) → (sameRole f e)) → (∀ (e f g : E), (sameRole e f) → (sameRole f g) → (sameRole e g)) →
+      (∀ (e f : E), (sameRole e f) ↔ (∀ (g : E), (sameRole g e) ↔ (sameRole g f))) := by
+  intro E role refl sym trans e f
+  exact ⟨fun h g => ⟨fun a => trans g e f a h,fun b => trans g f e b (sym e f h)⟩,fun h => (h e).mp (refl e)⟩
+
+/-- Ch. 7, pp. 267–270, 272. The semantic premise rules out one route of reference. The
+quantified demand for names is still present on both sides. This formulates the remaining
+commitment identified on page 272. -/
+theorem semanticRestrictionAndReality :
+    ∀ (N O S : Type) (crossCategory genuine : N → Prop) (ref : S → N → O → Prop) (real : O →
+      Prop), (∀ (n : N), (crossCategory n) → ¬genuine n) → ((∀ (x : O), (real x) → (∃ (s : S) (n :
+      N), (genuine n) ∧ (ref s n x))) ↔ (∀ (x : O), (real x) → (∃ (s : S) (n : N), ¬crossCategory
+      n ∧ (genuine n) ∧ (ref s n x)))) := by
+  intro N O S cross genuine ref real exclude
+  constructor
+  · intro cover x h
+    obtain ⟨s,n,g,r⟩ := cover x h
+    exact ⟨s,n,fun c => exclude n c g,g,r⟩
+  · intro cover x h
+    obtain ⟨s,n,_,g,r⟩ := cover x h
+    exact ⟨s,n,g,r⟩
+
+/-- Ch. 7, pp. 269–272. Brandom asks on page 271 how his reconstruction of Sellars would
+handle the extended events of the later ontology. The scope of the exclusion and the demand
+for genuine names are both conditional here. -/
+theorem genuineNamesForProcesses :
+    ∀ (N O S : Type) (fromVerb crossCategory genuine : N → Prop) (ref : S → N → O → Prop) (real
+      process : O → Prop), (∀ (n : N), (fromVerb n) → (crossCategory n)) → (∀ (n : N),
+      (crossCategory n) → ¬genuine n) → (∀ (x : O), (real x) → (∃ (s : S) (n : N), (genuine n) ∧
+      (ref s n x))) → (∃ (x : O), (real x) ∧ (process x)) → (∃ (x : O) (s : S) (n : N), (real x) ∧
+      (process x) ∧ (genuine n) ∧ ¬fromVerb n ∧ (ref s n x)) ∧ (∀ (x : O), (real x) → (process x)
+      → (∃ (s : S) (n : N), (genuine n) ∧ ¬crossCategory n ∧ (ref s n x))) := by
+  intro N O S fromVerb cross genuine ref real process formed excluded nameable existsProcess
+  have other : ∀ x, real x → process x → ∃ s n, genuine n ∧ ¬cross n ∧ ref s n x := by
+    intro x r _
+    obtain ⟨s,n,c,g,t⟩ := (semanticRestrictionAndReality N O S cross genuine ref real excluded).mp nameable x r
+    exact ⟨s,n,g,c,t⟩
+  obtain ⟨x,r,p⟩ := existsProcess
+  obtain ⟨s,n,g,c,t⟩ := other x r p
+  exact ⟨⟨x,s,n,r,p,g,fun v => c (formed n v),t⟩,other⟩
 
 end PhilosophyLean.Brandom
 
-
 namespace PhilosophyLean.Brandom.Practice
 
-/- 导言 pp. 2–8；第一章 pp. 41–45、48–50。p 是话语中一次承担的内容。
-把问责限于承诺这一分量，资格不由问责产生。下面的箭头是实践中认可的
-推论步骤，并非恰好有相同真值。在这个片段内只取单前提、无击败的情况。
--/
-variable {C : Type}
+/-- Introduction, pp. 2–4, cf. Ch. 4, pp. 171–172. Brandom follows Sellars in treating
+judgment as an exercise of the subject’s authority for which the subject is responsible.
+Chapter 4 spells out this liability in terms of the circumstances in which a request for
+reasons is in order. -/
+theorem liabilityInAssertion :
+    ∀ (A C S : Type) (asserts undertakes : A → C → Prop) (proper : S → A → C → Prop), (∀ (a : A)
+      (p : C), (asserts a p) → (undertakes a p)) → (∀ (a : A) (p : C), (undertakes a p) → (∃ (s :
+      S), (proper s a p))) → (∀ (a : A) (p : C), (asserts a p) → (undertakes a p) ∧ (∃ (s : S),
+      (proper s a p)) ∧ ¬(∀ (s : S), ¬proper s a p)) := by
+  intro A C S asserts undertakes proper force liability a p h
+  have c := force a p h
+  obtain ⟨s,ok⟩ := liability a p c
+  exact ⟨c,⟨s,ok⟩,fun never => never s ok⟩
 
-inductive Chain (step : C → C → Prop) : C → C → Prop where
-  | one {p q} : step p q → Chain step p q
-  | more {p q r} : Chain step p q → step q r → Chain step p r
+/-- Introduction, pp. 6–7. The units on page 6 are belief tokens. Whether a token functions as
+a report on this occasion is different from whether beliefs of that type can occur as reports. -/
+theorem reportDependsOnConclusion :
+    ∀ (B : Type) (report contentful inferred : B → Prop) (depends : B → B → Prop) (r : B), (report
+      r) → (contentful r) → (∀ (b : B), (report b) → (contentful b) → (∃ (c : B), (inferred c) ∧
+      ¬report c ∧ (depends b c))) → (∃ (c : B), (inferred c) ∧ (depends r c) ∧ ¬report c) ∧ ¬(∀ (b
+      c : B), (report b) → (depends b c) → (report c)) := by
+  intro B report contentful inferred depends r hr hc need
+  obtain ⟨c,inf,out,link⟩ := need r hr hc
+  exact ⟨⟨c,inf,link,out⟩,fun closed => out (closed r c hr link)⟩
 
-/-- 导言 pp. 2–4。谁承担哪项内容，谁便可被要求为它给出理由。
-沿第 4 章既有的双重许可模型，推出间接结论也可受追问。 -/
-theorem derivativeChallenge (s : Score C) (liable : C → Prop)
-    (answer : ∀ x, s.committed x → liable x) {step : C → C → Prop}
-    (respects : ∀ x y, step x y → licenses s x y) {p q : C}
-    (start : s.committed p) (path : Chain step p q) : liable q := by
-  have closed : licenses s p q := by
-    clear start
-    induction path with
-    | one h => exact respects _ _ h
-    | more _ h ih => exact successive_licenses ih (respects _ _ h)
-  exact answer q (closed.1 start)
+/-- Introduction, pp. 6, 22–23. The parenthesis on page 23 allows relations among experiences
+themselves. Complete independence from inference already fails the content condition. -/
+theorem roleOfEvidence :
+    ∀ (B : Type) (experience content : B → Prop) (evidence inferential : B → B → Prop), (∀ (x y :
+      B), (evidence x y) → (content x)) → (∀ (x : B), (experience x) → (content x) → (∃ (z : B), z
+      ≠ x ∧ (inferential x z))) → (∀ (x : B), (experience x) → (∀ (z : B), z ≠ x → ¬inferential x
+      z) → ¬content x ∧ (∀ (y : B), ¬evidence x y)) := by
+  intro B experience content evidence inferential reason needs x hx alone
+  have lacks : ¬content x := by
+    intro h
+    obtain ⟨z,d,r⟩ := needs x hx h
+    exact alone z d r
+  exact ⟨lacks,fun y h => lacks (reason x y h)⟩
 
-/-- 导言 pp. 6–7。把保留内容解释为仍可走完原有的构成性推论路径。
-足以保留这些步骤的片段，须容纳每个步骤的终点。 -/
-def closedUnder (part : C → Prop) (essential : C → C → Prop) :=
-  ∀ x y, part x → essential x y → part y
+/-- Ch. 1, pp. 40–42. The circumstances of application identify what is being described. Its
+further correct descriptions help determine what it is described as. -/
+theorem whatAnObjectIsDescribedAs :
+    ∀ (O C : Type) (applies : C → O → Prop) (follows : C → C → Prop) (description : C → Prop) (p :
+      C) (x : O), (description p) → (applies p x) → (∀ (c : C), (description c) → (∃ (d : C), d ≠
+      c ∧ (description d) ∧ (follows c d))) → (∀ (c d : C), (follows c d) → (applies c x) →
+      (applies d x)) → (∃ (q : C), q ≠ p ∧ (description q) ∧ (follows p q) ∧ (applies q x)) := by
+  intro O C applies follows description p x d h next good
+  obtain ⟨q,diff,desc,link⟩ := next p d
+  exact ⟨q,diff,desc,link,good p q link h⟩
 
-theorem reportFragment {part : C → Prop} {essential : C → C → Prop}
-    {x y : C} (entry : part x) (exitPoint : ¬ part y)
-    (path : Chain essential x y) : ¬ closedUnder part essential := by
-  intro cl
-  apply exitPoint
-  clear exitPoint
-  induction path with
-  | one h => exact cl _ _ entry h
-  | more _ step ih => exact cl _ _ ih step
+/-- Ch. 1, pp. 48–50. Figure 1.1 links VP-sufficiency and PV-sufficiency. The first premise
+explicates command of the relevant part of the metavocabulary in terms of the ability to state
+the practice. -/
+theorem mediatedByPractices :
+    ∀ (V P A : Type) (specifies : V → P → Prop) (equips : P → V → Prop) (canState : A → P → Prop)
+      (uses : A → V → Prop) (meta base : V), (∀ (a : A) (p : P), (uses a meta) → (specifies meta
+      p) → (canState a p)) → (∃ (p : P), (specifies meta p) ∧ (equips p base)) → (∃ (p : P),
+      (equips p base) ∧ (∀ (a : A), (uses a meta) → (canState a p))) := by
+  intro V P A specifies equips canState uses meta base command bridge
+  obtain ⟨p,s,e⟩ := bridge
+  exact ⟨p,e,fun a h => command a p h s⟩
 
-/-- 两个报告彼此相联，第三项在报告之外。仅有跨项联系不够。
-导言所用强条件是有通向非报告的内容构成性联系。 -/
-theorem internalLinks :
-    ∃ part : Option Bool → Prop, ∃ edge : Option Bool → Option Bool → Prop,
-      part (some true) ∧ ¬part none ∧ closedUnder part edge ∧
-      ∀ x, part x → ∃ y, y ≠ x ∧ edge x y := by
-  refine ⟨fun x => x ≠ none, fun x y => y ≠ none ∧ y ≠ x,
-    by decide, fun h => h rfl, fun _ _ _ h => h.1, ?_⟩
-  intro x hx
-  cases x with
-  | none => exact False.elim (hx rfl)
-  | some b => cases b
-              · exact ⟨some true, by decide, by decide, by decide⟩
-              · exact ⟨some false, by decide, by decide, by decide⟩
+/-- Ch. 1, pp. 49–50. Page 50 makes the truth of the specifying sentences a condition. Their
+truth about P matters because the claim concerns what someone who does as specified can say in
+V. -/
+theorem usingWordsAsSpecified :
+    ∀ (A P V : Type) (specifies trueOf : V → P → Prop) (enough : P → V → Prop) (follows : A → V →
+      Prop) (exercises : A → P → Prop) (uses : A → V → Prop) (meta base : V), (∃ (p : P),
+      (specifies meta p) ∧ (trueOf meta p) ∧ (enough p base)) → (∀ (p : P) (a : A), (specifies
+      meta p) → (trueOf meta p) → (follows a meta) → (exercises a p)) → (∀ (p : P) (a : A),
+      (enough p base) → (exercises a p) → (uses a base)) → (∀ (a : A), (follows a meta) → (uses a
+      base)) := by
+  intro A P V specifies trueOf enough follows exercises uses meta base joint realise deploy a act
+  obtain ⟨p,s,t,e⟩ := joint
+  exact deploy p a e (realise p a s t act)
 
-/-- 第一章 pp. 41–42。两个有相同应用条件的词可有不同后果。
-两个内容都可受追问。无法用入口和责任的资料统一读出后果。 -/
-theorem upstreamGap :
-    ¬ ∃ decode : (Bool → Bool → Prop) → (Bool → Prop) → Bool → Bool → Prop,
-      ∀ (input : Bool → Bool → Prop) (due : Bool → Prop) (step : Bool → Bool → Prop),
-        (∀ a, ∃ x, input x a) → (∀ a, due a) →
-        (∀ a b, step a b → a ≠ b) → (∃ a b, step a b) →
-        ∀ a b, decode input due a b ↔ step a b := by
-  rintro ⟨d, ok⟩
-  have gen := ok (· = ·) (fun _ => True)
-  have f := gen (fun a b => a = true ∧ b = false) (fun a => ⟨a, rfl⟩)
-    (fun _ => trivial) (by rintro _ _ ⟨rfl,rfl⟩; decide) ⟨true,false,rfl,rfl⟩
-  have g := gen (fun a b => a = false ∧ b = true) (fun a => ⟨a, rfl⟩)
-    (fun _ => trivial) (by rintro _ _ ⟨rfl,rfl⟩; decide) ⟨false,true,rfl,rfl⟩
-  have bad := (g true false).mp ((f true false).mpr ⟨rfl,rfl⟩)
-  cases bad.1
+def canFollow {S A : Type} (next : S → A) (perform : S → A → S) (can : S → A → Prop) : Nat → S → Prop
+  | 0, _ => True
+  | n + 1, s => can s (next s) ∧ canFollow next perform can n (perform s (next s))
 
-/-- 第一章图 1.1。补设元语言能逐一命名每个原子步骤。
-用有次序的语对编码规则，成串使用由 Chain 给出。 -/
-def says (text : C × C → Prop) (x y : C) := text (x, y)
+/-- Ch. 1, pp. 50–51. Page 50 invokes long division as algorithmic elaboration. Between Saying
+and Doing, Lecture 1, p. 26 adds recording the results and a conditional schedule. Only the
+execution of a supplied schedule is at issue. -/
+theorem recombiningAbilities :
+    ∀ (S A : Type) (multiply subtract record : A) (next : S → A) (perform : S → A → S) (can : S →
+      A → Prop), (∀ (s : S), (next s) = multiply ∨ (next s) = subtract ∨ (next s) = record) → (∀
+      (s : S), (can s multiply) ∧ (can s subtract) ∧ (can s record)) → (∀ (n : Nat) (s : S),
+      (canFollow next perform can n s)) := by
+  intro S A mul sub record next perform can branch skills n
+  induction n with
+  | zero => exact fun _ => trivial
+  | succ n ih =>
+    intro s
+    refine ⟨?_,ih _⟩
+    rcases branch s with eq | eq | eq
+    · exact eq.symm ▸ (skills s).1
+    · exact eq.symm ▸ (skills s).2.1
+    · exact eq.symm ▸ (skills s).2.2
 
-theorem translate {s t : C → C → Prop} (h : ∀ x y, s x y → t x y)
-    {x y : C} (path : Chain s x y) : Chain t x y := by
-  induction path with
-  | one step => exact .one (h _ _ step)
-  | more _ step ih => exact .more ih (h _ _ step)
+/-- Ch. 1, pp. 52–54. The small region inside the ordinary practice in Figure 1.3 denotes a
+necessary component. In the modal case the component is reasoning under counterfactual
+suppositions. -/
+theorem essentialPartInFigureThree :
+    ∀ (A P V : Type) (autonomous : A → Prop) (contains : A → P → Prop) (deploys : P → V → Prop)
+      (necessary elaborates : P → P → Prop) (specifies : V → P → Prop) (ordinary modal : V) (r :
+      P), (∀ (a : A), (autonomous a) → (∃ (p : P), (contains a p) ∧ (deploys p ordinary))) → (∀ (p
+      : P), (deploys p ordinary) → (necessary r p)) → (∀ (a : A) (p : P), (contains a p) →
+      (necessary r p) → (contains a r)) → (∃ (q : P), (elaborates r q) ∧ (deploys q modal)) →
+      (specifies modal r) → (∀ (a : A), (autonomous a) → (∃ (p q : P), (contains a p) ∧ (deploys p
+      ordinary) ∧ (necessary r p) ∧ (contains a r) ∧ (elaborates r q) ∧ (deploys q modal) ∧
+      (specifies modal r))) := by
+  intro A P V autonomous contains deploys necessary elaborates specifies ordinary modal r background need includePart expand explicit a free
+  obtain ⟨p,c,s⟩ := background a free
+  obtain ⟨q,e,d⟩ := expand
+  have h := need p s
+  exact ⟨p,q,c,s,h,includePart a p c h,e,d,explicit⟩
 
-/-- 把每条认可的实质推论写为一对名字。检验一部规则表的充分性只需
-检验基本步是否可表述、被表述的步骤是否确有许可。 -/
-theorem explicate (step : C → C → Prop) (text : C × C → Prop)
-    (sound : ∀ x y, text (x,y) → step x y)
-    (covers : ∀ x y, step x y → text (x,y)) (x y : C) :
-    Chain (says text) x y ↔ Chain step x y :=
-  ⟨translate sound, translate covers⟩
+/-- Introduction, pp. 11–12. Sellars starts with green, ripe and McIntosh. The argument uses
+the proposed pattern of compatibility without treating the varietal description as a botanical
+finding. -/
+theorem appleTriad :
+    ∀ (A : Type) (green ripe mc : A → Prop), (∃ (x : A), (green x) ∧ (ripe x)) → (∃ (x : A),
+      (green x) ∧ (mc x)) → (∃ (x : A), (ripe x) ∧ (mc x)) → ¬(∃ (x : A), (green x) ∧ (ripe x) ∧
+      (mc x)) → (∃ (a b c : A), (green a) ∧ (ripe a) ∧ ¬mc a ∧ (green b) ∧ (mc b) ∧ ¬ripe b ∧
+      (ripe c) ∧ (mc c) ∧ ¬green c ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c) := by
+  intro A green ripe mc gr gm rm none
+  obtain ⟨a,ga,ra⟩ := gr
+  obtain ⟨b,gb,mb⟩ := gm
+  obtain ⟨c,rc,mcg⟩ := rm
+  have ma := fun h => none ⟨a,ga,ra,h⟩
+  have rb := fun h => none ⟨b,gb,h,mb⟩
+  have gc := fun h => none ⟨c,h,rc,mcg⟩
+  exact ⟨a,b,c,ga,ra,ma,gb,mb,rb,rc,mcg,gc,fun e => ma (e.symm ▸ mb),fun e => gc (e ▸ gb),fun e => gc (e ▸ ga)⟩
 
-/-- 在补设的语对语言内构造一部规则表。该构造没有保证表是有限的，
-也没有把规则表从刺激记录中读出。 -/
-theorem ruleBook (step : C → C → Prop) :
-    ∃ text : C × C → Prop, ∀ x y, Chain (says text) x y ↔ Chain step x y :=
-  ⟨fun pair => step pair.1 pair.2, explicate step _ (fun _ _ h => h) (fun _ _ h => h)⟩
+/-- Introduction, pp. 11–12. Brandom answers Sellars’s challenge with a boilermaker, a Seven
+and Seven and a Shandy. The judgment about mixing all three is Brandom’s own. -/
+theorem drinksInPairs :
+    ∀ (D : Type) (mix : D → D → D) (likes : D → Prop) (beer whiskey sevenUp boilermaker
+      sevenAndSeven shandy : D), (mix beer whiskey) = boilermaker → (mix whiskey sevenUp) =
+      sevenAndSeven → (mix beer sevenUp) = shandy → (likes boilermaker) → (likes sevenAndSeven) →
+      (likes shandy) → ¬(likes ((mix boilermaker sevenUp))) → (∃ (a b c : D), (likes ((mix a b)))
+      ∧ (likes ((mix b c))) ∧ (likes ((mix a c))) ∧ ¬(likes ((mix ((mix a b)) c)))) := by
+  intro D mix likes beer whiskey sevenUp boilermaker sevenAndSeven shandy bw ws bs first second third all
+  refine ⟨beer,whiskey,sevenUp,?_⟩
+  rw [bw,ws,bs]
+  exact ⟨first,second,third,all⟩
 
-/-- 把图 1.1 的明说结果接回导言的追问。 -/
-theorem statedChallenge (s : Score C) (due : C → Prop)
-    (answer : ∀ x, s.committed x → due x) (step : C → C → Prop)
-    (h : ∀ x y, step x y → licenses s x y) :
-    ∃ text : C × C → Prop, (∀ x y, Chain (says text) x y ↔ Chain step x y) ∧
-      ∀ x y, s.committed x → Chain (says text) x y → due y := by
-  obtain ⟨text, exactRules⟩ := ruleBook step
-  exact ⟨text, exactRules, fun x y start path =>
-    derivativeChallenge s due answer h start ((exactRules x y).mp path)⟩
-
-end PhilosophyLean.Brandom.Practice
-
-namespace PhilosophyLean.Brandom.Practice
-
-/- 导言 pp. 11–14。把三个描述的可共同满足性放在同一对象上检验。
-每个候选对象遗漏恰一项。两两可满足，且不存在满足三项的对象。
-这是逻辑形式的模型。苹果的品种知识、饮料的可口性没有被作成定理。 -/
-inductive Mark where
-  | green | ripe | cultivar
-  deriving DecidableEq
-
-abbrev fits (omitted mark : Mark) : Prop := mark ≠ omitted
-
-theorem paired_but_not_joint :
-    (∀ x y, ∃ a, fits a x ∧ fits a y) ∧ ¬ ∃ a, ∀ x, fits a x := by
+/-- Ch. 1, p. 41. Brandom’s second account makes the application proper however the user is
+disposed to respond. His third introduces the proprieties needed to make sense of
+mislabelling. -/
+theorem errorInLabelling :
+    ∀ (S : Type) (applied disposed proper : S → Prop), (∀ (x : S), (applied x) → (disposed x)) →
+      (¬(∃ (x : S), (applied x) ∧ ¬disposed x)) ∧ ((∃ (x : S), (applied x) ∧ ¬proper x) → (∃ (x :
+      S), (disposed x) ∧ ¬proper x) ∧ ¬(∀ (x : S), (disposed x) → (proper x))) := by
+  intro S applied disposed proper exercise
   constructor
-  · intro x y
-    cases x <;> cases y <;>
-      first | exact ⟨.green, by decide⟩ | exact ⟨.ripe, by decide⟩ | exact ⟨.cultivar, by decide⟩
-  · exact fun ⟨a,h⟩ => h a rfl
+  · rintro ⟨x,h,n⟩
+    exact n (exercise x h)
+  · rintro ⟨x,h,n⟩
+    exact ⟨⟨x,exercise x h,n⟩,fun all => n (all x (exercise x h))⟩
 
-/-- 两个论域的所有二项相容判断一致，一个增添了全满足者。
-任取仅接收二项表的判定器，不可能对两域都正确。 -/
-theorem joint_not_recoverable :
-    ¬ ∃ decode : (Mark → Mark → Prop) → Prop,
-      ∀ (realizes : Option Mark → Mark → Prop),
-        (decode (fun x y => ∃ a, realizes a x ∧ realizes a y) ↔
-          ∃ a, ∀ x, realizes a x) := by
-  rintro ⟨d,works⟩
-  let model (extra : Prop) (a : Option Mark) (x : Mark) :=
-    match a with
-    | some m => fits m x
-    | none => extra
-  have table (extra : Prop) :
-      (fun x y => ∃ a, model extra a x ∧ model extra a y) = (fun _ _ => True) := by
-    funext x y
-    obtain ⟨a,h⟩ := paired_but_not_joint.1 x y
-    exact propext ⟨fun _ => trivial, fun _ => ⟨some a,h⟩⟩
-  have yes := (works (model True)).mpr ⟨none,fun _ => trivial⟩
-  rw [table True, ← table False] at yes
-  obtain ⟨a,ha⟩ := (works (model False)).mp yes
-  cases a with
-  | none => exact ha .green
-  | some m => exact ha m rfl
+/-- Ch. 1, pp. 42–45, cf. Ch. 4, p. 166. Sellars takes the space of implications to include
+subjunctively robust transitions. Brandom flags this further step on page 42. The inference
+preserves the given joint possibility within its specified range. -/
+theorem robustnessInExplanation :
+    ∀ (C W : Type) (descriptive : C → Prop) (explains : C → C → Prop) (holds : W → C → Prop)
+      (relevant : C → C → W → Prop), (∀ (p : C), (descriptive p) → (∃ (q : C), (descriptive q) ∧
+      (explains p q))) → (∀ (p q : C), (explains p q) → (∀ (w : W), (relevant p q w) → (holds w p)
+      → (holds w q))) → (∀ (p : C), (descriptive p) → (∃ (q : C), (descriptive q) ∧ (explains p q)
+      ∧ (∀ (r : C), (∃ (w : W), (relevant p q w) ∧ (holds w p) ∧ (holds w r)) → (∃ (w : W),
+      (relevant p q w) ∧ (holds w q) ∧ (holds w r))))) := by
+  intro C W descriptive explains holds relevant use robust p d
+  obtain ⟨q,e,h⟩ := use p d
+  refine ⟨q,e,h,?_⟩
+  rintro r ⟨w,a,b,c⟩
+  exact ⟨w,a,robust p q h w a b,c⟩
 
-/-- p. 41。误贴指实际反应不适当。在反应确实体现倾向的那部分，
-若直接以倾向裁决适当，误贴无处出现。改用独立规范后同一反应可误贴。 -/
-def mislabels {S : Type} (react proper : S → Prop) := ∃ s, react s ∧ ¬ proper s
+/-- Ch. 1, pp. 51–52. The two operations presuppose ordinary parsing of a newly formed
+conditional. They let the user recruit a practical assessment of an inference, which may
+itself be fallible. -/
+theorem acknowledgingAConditional :
+    ∀ (C S : Type) (takes : C → C → Prop) (conditional : C → C → S) (antecedent consequent : S →
+      C), (∀ (p q : C), (antecedent ((conditional p q))) = p) → (∀ (p q : C), (consequent
+      ((conditional p q))) = q) → (∃ (acknowledge : S → Prop), (∀ (s : S), (acknowledge s) ↔
+      (takes ((antecedent s)) ((consequent s)))) ∧ (∀ (p q : C), (takes p q) → (acknowledge
+      ((conditional p q)))) ∧ (∀ (p q : C), (acknowledge ((conditional p q))) → (takes p q))) := by
+  intro C S takes conditional left right readLeft readRight
+  let useSentence := fun s => takes (left s) (right s)
+  have e : ∀ p q, useSentence (conditional p q) ↔ takes p q := by
+    intro p q
+    dsimp only [useSentence]
+    rw [readLeft,readRight]
+  exact ⟨useSentence,fun _ => Iff.rfl,fun p q => (e p q).mpr,fun p q => (e p q).mp⟩
 
-theorem disposition_test {S : Type} (react prone : S → Prop)
-    (manifests : ∀ s, react s → prone s) (observed : ∃ s, react s) :
-    ¬mislabels react prone ∧ ∃ proper, mislabels react proper := by
-  obtain ⟨s,hs⟩ := observed
-  exact ⟨fun ⟨x,r,n⟩ => n (manifests x r), fun x => x ≠ s, s,hs,fun n => n rfl⟩
-
-/-- pp. 42–43。固定在实际条件下认可的推论，变更非实际条件下的许可。
-即使实际链非空，也无法直接读出在全部测试条件下都稳健的步骤。 -/
-theorem robustness_extra :
-    ∃ good : Bool → Bool → Bool → Prop,
-      Chain (good true) true false ∧
-      ¬Chain (fun x y => ∀ c, good c x y) true false := by
-  let good := fun c x y : Bool => c = true ∧ x ≠ y
-  refine ⟨good, .one ⟨rfl,by decide⟩, ?_⟩
-  intro path
-  have bad := translate (t := fun _ _ => False)
-    (fun _ _ h => Bool.false_ne_true (h false).1) path
-  cases bad with
-  | one h => exact h
-  | more _ h => exact h
-
-/- pp. 50–54，图 1.2–1.3。以一个可重复调用的、不完备的实践判别能力为起点。
-some true 表主体认可推论，some false 表拒绝，none 表尚无判断。
-解释者补入有限的待表述语对清单、读写及顺序操作。只生成肯定的条件句承诺。
-没有写进表内的语对并不自动成为主体拒斥的推论。 -/
-variable {C : Type}
-
-def writeConditionals (judge : C → C → Option Bool) : List (C × C) → List (C × C)
-  | [] => []
-  | (x,y) :: more =>
-    if judge x y = some true then (x,y) :: writeConditionals judge more
-    else writeConditionals judge more
-
-theorem conditional_entry (judge : C → C → Option Bool) (work : List (C × C)) (x y : C) :
-    (x,y) ∈ writeConditionals judge work ↔ (x,y) ∈ work ∧ judge x y = some true := by
-  induction work with
-  | nil => simp [writeConditionals]
-  | cons pair rest ih =>
-    rcases pair with ⟨a,b⟩
-    rw [writeConditionals]
-    by_cases h : judge a b = some true
-    · rw [if_pos h, List.mem_cons, ih, List.mem_cons]
-      constructor
-      · rintro (e|⟨m,t⟩)
-        · cases e
-          exact ⟨Or.inl rfl,h⟩
-        · exact ⟨Or.inr m,t⟩
-      · rintro ⟨e|m,t⟩
-        · exact Or.inl e
-        · exact Or.inr ⟨m,t⟩
-    · rw [if_neg h,ih,List.mem_cons]
-      refine ⟨fun ⟨m,t⟩ => ⟨Or.inr m,t⟩, ?_⟩
-      rintro ⟨e|m,t⟩
-      · cases e
-        exact (h t).elim
-      · exact ⟨m,t⟩
-
-/-- 先实际编出表，再用图 1.1 的 explicate 往返传递任意长的推论链。
-完整性只涉及待表述清单中的实践认可，不预设判别者全知或无误。 -/
-theorem elaborated_paths (judge : C → C → Option Bool) (work : List (C × C)) (x y : C) :
-    Chain (says (fun p => p ∈ writeConditionals judge work)) x y ↔
-    Chain (fun a b => (a,b) ∈ work ∧ judge a b = some true) x y :=
-  explicate _ _ (fun a b => (conditional_entry judge work a b).mp)
-    (fun a b => (conditional_entry judge work a b).mpr) x y
-
-/-- 误判会随明说保留下来。原本的认可与推论是否正确需分开。
-缺失第二项判断不会被编译过程填满。 -/
-theorem fallible_articulation :
-    let j : Bool → Bool → Option Bool := fun a _ => if a then some true else none
-    let w := [(true,false),(false,true)]
-    let good : Bool → Bool → Prop := fun a b => a = false ∧ b = true
-    ((true,false) ∈ writeConditionals j w ∧ ¬good true false) ∧
-    (good false true ∧ (false,true) ∉ writeConditionals j w) := by
-  decide
-
-end PhilosophyLean.Brandom.Practice
-
-namespace PhilosophyLean.Brandom.Practice
-open Classical
-
-variable {C : Type}
-
-/-- 书页 42，鸟类学家例。把掌握的程度暂按能运用的推论路径比较。
-专家与初学者可以同意旧的每个步骤，差别在于一项能越出旧范围的新后果。
-仅添一步还不够，因为已有多步路径可能已达该处。 -/
-theorem widerMastery {novice expert : C → C → Prop} {a b : C}
-    (sub : ∀ x y, novice x y → expert x y)
-    (field : C → Prop) (closed : closedUnder field novice)
-    (starts : field a) (outside : ¬field b) (newStep : expert a b) :
-    (∀ x y, Chain novice x y → Chain expert x y) ∧
-    ∃ x y, Chain expert x y ∧ ¬ Chain novice x y :=
-  ⟨fun _ _ p => translate sub p,
-    a,b,.one newStep, fun p => reportFragment starts outside p closed⟩
-
-/- 书页 43–45、50–55。重建者把某一步在规定变化下的稳健性
-读作每种测试情形中都获认可。范围和判断来源须先给定。
-下列程序的结果只报告“通过各项测试”，不把未判定当成已否定。 -/
-def tested {S : Type} (judge : S → C → C → Option Bool)
-    (sample : List S) (p q : C) : Bool :=
-  sample.all (fun s => judge s p q == some true)
-
-theorem tested_correct {S : Type} (judge : S → C → C → Option Bool)
-    (sample : List S) (p q : C) :
-    tested judge sample p q = true ↔ ∀ s, s ∈ sample → judge s p q = some true := by
-  simp [tested, List.all_eq_true]
-
-/-- 将前文条件句编写程序应用于多次测试的合取。对任意待写清单，
-写入一个条件句恰好需要每个指定场合都认可相应推论。 -/
-theorem write_tests {S : Type} (judge : S → C → C → Option Bool)
-    (sample : List S) (work : List (C × C)) (p q : C) :
-    (p,q) ∈ writeConditionals (fun a b => some (tested judge sample a b)) work ↔
-      (p,q) ∈ work ∧ ∀ s, s ∈ sample → judge s p q = some true := by
-  rw [conditional_entry]
-  simp only [Option.some.injEq, tested_correct]
-
-/-- 在允许任意判断分布的模型里，要由清单上所有回答一概判定
-全域稳健性，清单必须覆盖测试域。缺失情形处改成拒绝即可分离。 -/
-theorem robust_readout {S : Type} (sample : List S) :
-    (∃ read : List (Option Bool) → Prop, ∀ j : S → Option Bool,
-      read (sample.map j) ↔ ∀ s, j s = some true) ↔ ∀ s, s ∈ sample := by
+/-- Ch. 1, pp. 51–53. This is the explicative side of the example. Each inference has an
+expression, and reading back an acknowledged conditional recovers a practical endorsement. -/
+theorem whatTheConditionalExplicates :
+    ∀ (C S : Type) (takes : C → C → Prop) (conditional : C → C → S) (acknowledge : S → Prop)
+      (antecedent consequent : S → C), (∀ (p q : C), (antecedent ((conditional p q))) = p) → (∀ (p
+      q : C), (consequent ((conditional p q))) = q) → (∀ (p q : C), (takes p q) → (acknowledge
+      ((conditional p q)))) → (∀ (p q : C), (acknowledge ((conditional p q))) → (takes p q)) → (∀
+      (p q : C), (takes p q) ↔ (∃ (s : S), (acknowledge s) ∧ s = (conditional ((antecedent s))
+      ((consequent s))) ∧ (antecedent s) = p ∧ (consequent s) = q)) := by
+  intro C S takes conditional endorse left right readLeft readRight express recover p q
   constructor
-  · rintro ⟨read,ok⟩ s
-    apply Classical.byContradiction
-    intro missing
-    let yes := fun _ : S => some true
-    let no := fun t : S => if t = s then some false else some true
-    have agree (xs : List S) (absent : s ∉ xs) : xs.map yes = xs.map no := by
-      induction xs with
-      | nil => rfl
-      | cons t xs ih =>
-        have ne : t ≠ s := fun e => absent (List.mem_cons.mpr (Or.inl e.symm))
-        have rest : s ∉ xs := fun mem => absent (List.mem_cons.mpr (Or.inr mem))
-        have sameHead : yes t = no t := (if_neg ne).symm
-        rw [List.map_cons,List.map_cons,sameHead,ih rest]
-    have same := agree sample missing
-    have pos := (ok yes).mpr (fun _ => rfl)
-    rw [same] at pos
-    have wrong := (ok no).mp pos s
-    simp [no] at wrong
-  · intro covers
-    refine ⟨fun xs => ∀ v, v ∈ xs → v = some true, ?_⟩
-    intro j
-    constructor
-    · intro h s
-      exact h _ (List.mem_map.mpr ⟨s,covers s,rfl⟩)
-    · intro h v hv
-      obtain ⟨s,_,rfl⟩ := List.mem_map.mp hv
-      exact h s
-
-end PhilosophyLean.Brandom.Practice
-
-namespace PhilosophyLean.Brandom.Practice
-
-variable {X C : Type}
-
-/- 导言第 16–17 页。若理论状态能从行为记录中读出，记录相同的候选者
-一定不能在该状态上有别。反向在谓词层构造定义，并不保证原语言可表达。 -/
-theorem definedByConduct {D : Type} (record : X → D) (theory : X → Prop) :
-    (∃ p : D → Prop, ∀ x, theory x ↔ p (record x)) ↔
-    ∀ x y, record x = record y → (theory x ↔ theory y) := by
-  constructor
-  · rintro ⟨p,h⟩ x y e
-    rw [h x,h y,e]
   · intro h
-    exact ⟨fun d => ∃ x, record x = d ∧ theory x, fun x =>
-      ⟨fun t => ⟨x,rfl,t⟩, fun ⟨y,eq,t⟩ => (h _ _ eq).mp t⟩⟩
+    refine ⟨conditional p q,express p q h,?_,readLeft p q,readRight p q⟩
+    rw [readLeft,readRight]
+  · rintro ⟨s,h,shape,l,r⟩
+    rw [l,r] at shape
+    exact recover p q (shape ▸ h)
 
-/-- 导言第 16–17 页。把状态第一位记为行为反应，两种记录都有来源。第二位取真却
-无法仅用记录定义。从状态到记录的映射是预设。例子没有量过某一理论对行为的预测表现。 -/
-theorem predicts_not_defines :
-    let recd := fun s : Bool × Bool => s.1
-    let latent := fun s : Bool × Bool => s.2 = true
-    (∀ b, ∃ s, recd s = b) ∧
-    ¬∃ p : Bool → Prop, ∀ s, latent s ↔ p (recd s) := by
-  intro recd latent
-  refine ⟨fun b => ⟨(b,false),rfl⟩,?_⟩
-  intro h
-  exact Bool.false_ne_true (((definedByConduct recd latent).mp h (true,true) (true,false) rfl).mp rfl)
-
-/-- pp. 21–23。仅检验保留内容所不可缺的推论联系。所要保留的体验报告
-是 seed，report 为全部候选体验报告。闭合性不等于知识资格。 -/
-theorem autonomous_layer (seed report : C → Prop) (link : C → C → Prop) :
-    (∃ layer : C → Prop, (∀ x, seed x → layer x) ∧
-        (∀ x, layer x → report x) ∧ closedUnder layer link) ↔
-    (∀ x, seed x → report x) ∧ (∀ x y, seed x → Chain link x y → report y) := by
+/-- Ch. 1, pp. 51–52. One can use descriptive vocabulary without being infallible or
+omniscient. Explicating the endorsements does not correct them. -/
+theorem errorsInEndorsement :
+    ∀ (C : Type) (takes correct : C → C → Prop) (conditional : C → C → C) (acknowledge : C →
+      Prop), (∀ (p q : C), (acknowledge ((conditional p q))) ↔ (takes p q)) → ((∃ (p q : C),
+      (acknowledge ((conditional p q))) ∧ ¬correct p q) ↔ (∃ (p q : C), (takes p q) ∧ ¬correct p
+      q)) ∧ ((∃ (p q : C), (correct p q) ∧ ¬(acknowledge ((conditional p q)))) ↔ (∃ (p q : C),
+      (correct p q) ∧ ¬takes p q)) := by
+  intro C takes correct conditional acknowledge rule
   constructor
-  · rintro ⟨p,inside,sub,cl⟩
-    refine ⟨fun x hx => sub x (inside x hx), ?_⟩
-    intro x y hx chain
-    by_cases hy : p y
-    · exact sub _ hy
-    · exact (reportFragment (inside x hx) hy chain cl).elim
-  · rintro ⟨start,paths⟩
-    refine ⟨fun y => seed y ∨ ∃ x, seed x ∧ Chain link x y, fun _ h => Or.inl h, ?_, ?_⟩
-    · rintro y (s | ⟨x,h,e⟩)
-      · exact start y s
-      · exact paths x y h e
-    · rintro y z (s | ⟨x,h,e⟩) k
-      · exact Or.inr ⟨y,s,.one k⟩
-      · exact Or.inr ⟨x,h,.more e k⟩
+  · constructor
+    · rintro ⟨p,q,h,n⟩
+      exact ⟨p,q,(rule p q).mp h,n⟩
+    · rintro ⟨p,q,h,n⟩
+      exact ⟨p,q,(rule p q).mpr h,n⟩
+  · constructor
+    · rintro ⟨p,q,h,n⟩
+      exact ⟨p,q,h,fun t => n ((rule p q).mpr t)⟩
+    · rintro ⟨p,q,h,n⟩
+      exact ⟨p,q,h,fun t => n ((rule p q).mp t)⟩
 
-/-- 仍允许报告之间相互构成。每项都有别项参与，未排除整体自足。 -/
-theorem dependence_among_reports :
-    ∃ report : Option Bool → Prop, ∃ link : Option Bool → Option Bool → Prop,
-      report (some true) ∧ ¬report none ∧
-      (∀ x, report x → ∃ y, y ≠ x ∧ link x y) ∧
-      (∀ x y, report x → Chain link x y → report y) := by
-  obtain ⟨p,l,h,k,c,t⟩ := internalLinks
-  exact ⟨p,l,h,k,t,((autonomous_layer p p l).mp
-    ⟨p,fun _ v => v,fun _ v => v,c⟩).2⟩
+/-- Ch. 1, p. 42, cf. Ch. 2, p. 113. Page 42 compares practical familiarity with these terms.
+The premise represents the difference by one inferential move. No claim is made that Brandom
+fails to grasp the concepts themselves. -/
+theorem ornithologicalUnderstanding :
+    ∀ (A C I : Type) (involves : C → I → Prop) (canUse : A → I → Prop) (grasps : A → C → Prop)
+      (ornithologist brandom : A) (icterid passerine : C), (∃ (p : C) (i : I), (p = icterid ∨ p =
+      passerine) ∧ (involves p i) ∧ (canUse ornithologist i) ∧ ¬canUse brandom i) → (∀ (p : C) (i
+      : I), (involves p i) → (∃ (q : C), q ≠ p ∧ (involves q i))) → (∀ (a : A) (p : C) (i : I),
+      (involves p i) → (canUse a i) → (grasps a p)) → (∃ (p q : C) (i : I), (p = icterid ∨ p =
+      passerine) ∧ q ≠ p ∧ (grasps ornithologist p) ∧ (grasps ornithologist q) ∧ (involves p i) ∧
+      (involves q i) ∧ (canUse ornithologist i) ∧ ¬canUse brandom i) := by
+  intro A C I involves canUse grasps expert brandom icterid passerine extra other understanding
+  obtain ⟨p,i,which,h,works,lacks⟩ := extra
+  obtain ⟨q,dist,g⟩ := other p i h
+  exact ⟨p,q,i,which,dist,understanding expert p i h works,understanding expert q i g works,h,g,works,lacks⟩
 
-/-- p. 27 预告第六章。若同一个可能变化能区分这两个被指称物的持续条件，
-替换就会失败。这里要求检验性质对两词都适用。 -/
-theorem distinct_by_persistence (keep : C → X → Prop) (x y : X)
-    (test : ∃ c, keep c x ∧ ¬ keep c y) : x ≠ y := by
-  rintro rfl
-  obtain ⟨_,h,n⟩ := test
-  exact n h
+/-- Ch. 1, pp. 43–45. Brandom distinguishes two senses of “determine” on page 45. The stronger
+reading needs uniqueness among all meanings meeting the specified constraints. -/
+theorem constrainingAndSettling :
+    ∀ (M R : Type) (withinLogic assignable : M → Prop) (required : R → Prop) (respects : M → R →
+      Prop), (∃ (m : M), (assignable m)) → (∀ (m : M), (assignable m) → (withinLogic m) ∧ (∀ (r :
+      R), (required r) → (respects m r))) → (∀ (m : M), (∃ (r : R), (required r) ∧ ¬respects m r)
+      → ¬assignable m) ∧ ((∃ (m : M), (assignable m) ∧ (∀ (n : M), (withinLogic n) → (∀ (r : R),
+      (required r) → (respects n r)) → n = m)) ↔ (∀ (x y : M), (withinLogic x) → (withinLogic y) →
+      (∀ (r : R), (required r) → (respects x r)) → (∀ (r : R), (required r) → (respects y r)) → x
+      = y)) := by
+  intro M R framework assignable required respects existing constraint
+  constructor
+  · rintro m ⟨r,needed,breaks⟩ a
+    exact breaks ((constraint m a).2 r needed)
+  · constructor
+    · rintro ⟨m,_,settles⟩ x y f g a b
+      exact (settles x f a).trans (settles y g b).symm
+    · intro unique
+      obtain ⟨m,h⟩ := existing
+      obtain ⟨f,a⟩ := constraint m h
+      exact ⟨m,h,fun n g b => unique n m g f b a⟩
 
-/-- 以两个分类函数的核为各自的同一判准。对某一对输入，两个判准的
-答案不同，却仍可能在另一个输入上同指。这里只检验由全局差异到逐项差异的一步。 -/
-theorem sortal_scope :
-    let a := fun z : Bool × Bool => z.1
-    let b := fun z : Bool × Bool => z.2
-    (∃ x y, a x = a y ∧ b x ≠ b y) ∧
-    (∃ x y, b x = b y ∧ a x ≠ a y) ∧
-    (∃ x, a x = b x ∧ ¬∃ p : Bool → Prop, p (a x) ∧ ¬p (b x)) := by
-  intro a b
-  refine ⟨⟨(false,false),(false,true),rfl,Bool.false_ne_true⟩,
-    ⟨(false,false),(true,false),rfl,Bool.false_ne_true⟩,
-    (false,false),rfl,?_⟩
-  rintro ⟨_,h,n⟩
-  exact n h
+/-- Ch. 1, p. 45, cf. Ch. 3, p. 143. The condition is a discovery of a law in the stipulated
+domain of explanatory inferences. Learning what follows from the use of “copper” need not
+settle every other question about that concept. -/
+theorem learningWhatFollows :
+    ∀ (C I : Type) (involves : C → I → Prop) (learned lawful before after : I → Prop) (articulates
+      : I → C → Prop) (copper : C), (∃ (i : I), (involves copper i) ∧ (learned i) ∧ ¬before i) →
+      (∀ (i : I), (learned i) → (lawful i) ∧ (after i)) → (∀ (c : C) (i : I), (involves c i) →
+      (lawful i) → (articulates i c)) → (∃ (i : I), (articulates i copper) ∧ (after i) ∧ ¬before
+      i) ∧ ¬(∀ (i : I), (articulates i copper) → ((after i) → (before i))) := by
+  intro C I involves learned lawful before after articulates copper discovery gain rule
+  obtain ⟨i,uses,l,n⟩ := discovery
+  obtain ⟨law,now⟩ := gain i l
+  have content := rule copper i uses law
+  exact ⟨⟨i,content,now,n⟩,fun old => n (old i content now)⟩
+
+/-- Ch. 1, pp. 45, 54–55. Page 55 allows that a speaker has yet to acquire the modal words.
+The conclusion concerns only the abilities to which their circumstances and consequences of
+application appeal. -/
+theorem whatIsAlreadyImplicit :
+    ∀ (A V P : Type) (uses : A → V → Prop) (empirical : V → Prop) (essential required : V → P →
+      Prop) (has : A → P → Prop) (modal : V), (∀ (a : A) (v : V) (p : P), (uses a v) → (essential
+      v p) → (has a p)) → (∀ (v : V) (p : P), (empirical v) → (required modal p) → (essential v
+      p)) → (∀ (a : A), (∃ (v : V), (empirical v) ∧ (uses a v)) → (∀ (p : P), (required modal p) →
+      (has a p))) := by
+  intro A V P uses empirical essential required has modal possession implicitUse a someUse p need
+  obtain ⟨v,e,u⟩ := someUse
+  exact possession a v p u (implicitUse v p e need)
+
+/-- Introduction, pp. 16–17, cf. Ch. 1, pp. 59–60. Brandom compares mental vocabulary with
+theoretical vocabulary. The restrictions on warrant are indexed to the stage at which Jones’s
+community has no direct way of reporting these thoughts. -/
+theorem inferenceOnlyAccess :
+    ∀ (M B C : Type) (postulated : M → Prop) (explains : M → B → Prop) (about : C → M → Prop)
+      (entitled inferred direct : C → Prop) (thought : M), (postulated thought) → (∀ (m : M),
+      (postulated m) → (∃ (b : B), (explains m b))) → (∃ (c : C), (about c thought) ∧ (entitled
+      c)) → (∀ (c : C), (about c thought) → (entitled c) → (inferred c)) → (∀ (c : C), (inferred
+      c) → ¬direct c) → (∃ (b : B) (c : C), (explains thought b) ∧ (about c thought) ∧ (entitled
+      c) ∧ (inferred c) ∧ ¬direct c) := by
+  intro M B C postulated explains about entitled inferred direct thought pos purpose instanceOf only excludes
+  obtain ⟨b,h⟩ := purpose thought pos
+  obtain ⟨c,a,w⟩ := instanceOf
+  have i := only c a w
+  exact ⟨b,c,h,a,w,i,excludes c i⟩
+
+/-- Introduction, pp. 16–17, cf. Ch. 1, p. 60. Brandom reads Dummett’s manifestability
+requirement as demanding definability in a restricted behavioural vocabulary. This consequence
+uses the definition in both directions. The explanatory aim alone supplies no such clause. -/
+theorem manifestabilityRequirement :
+    ∀ (M A B : Type) (postulated : M → Prop) (grasps : A → M → Prop) (canDo : A → B → Prop), (∀ (m
+      : M), (postulated m) → (∃ (b : B), ∀ (a : A), (grasps a m) ↔ (canDo a b))) → (∀ (a c : A),
+      (∀ (b : B), (canDo a b) ↔ (canDo c b)) → (∀ (m : M), (postulated m) → ((grasps a m) ↔
+      (grasps c m)))) := by
+  intro M A B postulated grasps canDo define a c same m pos
+  obtain ⟨b,iff⟩ := define m pos
+  exact (iff a).trans ((same b).trans (iff c).symm)
+
+/-- Introduction, pp. 6–7, 22–23. An empiricist basis would have to be intelligible
+independently of what it is meant to explain. Brandom traces the difficulty to the dependence
+of content on use. -/
+theorem givenCannotProvideBasis :
+    ∀ (B : Type) (report content basis inferred : B → Prop) (depends : B → B → Prop), (∃ (r : B),
+      (basis r) ∧ (content r)) → (∀ (r : B), (basis r) → (report r)) → (∀ (r : B), (report r) →
+      (content r) → (∃ (c : B), (inferred c) ∧ ¬report c ∧ (depends r c))) → (∃ (r c : B), (basis
+      r) ∧ (depends r c) ∧ (inferred c) ∧ ¬basis c) := by
+  intro B report content basis inferred depends someReport only need
+  obtain ⟨r,b,c⟩ := someReport
+  obtain ⟨⟨x,inf,h,out⟩,_⟩ := reportDependsOnConclusion B report content inferred depends r (only r b) c need
+  exact ⟨r,x,b,h,inf,fun inside => out (only x inside)⟩
+
+/-- Introduction, pp. 6–7. Rorty pairs regress-stopping premises with regress-stopping
+justifications of inference. In Brandom’s account Sellars points to the inferential role of
+reports and Quine to the dependence of meanings on matters of fact. -/
+theorem analyticClaimsAndFact :
+    ∀ (B : Type) (report contentful inferred analytic factual : B → Prop) (depends : B → B → Prop)
+      (r a : B), (report r) → (contentful r) → (analytic a) → (∀ (b : B), (report b) → (contentful
+      b) → (∃ (c : B), (inferred c) ∧ ¬report c ∧ (depends b c))) → (∀ (b : B), (analytic b) → (∃
+      (c : B), (factual c) ∧ ¬analytic c ∧ (depends b c))) → ¬(∀ (x y : B), (report x) → (depends
+      x y) → (report y)) ∧ ¬(∀ (x y : B), (analytic x) → (depends x y) → (analytic y)) := by
+  intro B report contentful inferred analytic factual depends r a hr c ha role meaning
+  have left := (reportDependsOnConclusion B report contentful inferred depends r hr c role).2
+  obtain ⟨x,_,out,uses⟩ := meaning a ha
+  exact ⟨left,fun closed => out (closed a x ha uses)⟩
+
+/-- Introduction, p. 27, cf. Ch. 6, pp. 221–223. Brandom uses the different conditions under
+which an item would remain the same K. The witness is a particular change on which those
+conditions differ. -/
+theorem survivingTheChange :
+    ∀ (O C : Type) (survives : O → C → Prop) (a b : O), (∃ (c : C), (survives a c) ∧ ¬survives b
+      c) → a ≠ b ∧ ¬(∀ (c : C), (survives a c) ↔ (survives b c)) := by
+  intro O C survives a b h
+  obtain ⟨c,yes,no⟩ := h
+  exact ⟨fun e => no (e ▸ yes),fun same => no ((same c).mp yes)⟩
+
+/-- Introduction, p. 27, cf. Ch. 6, pp. 226–228, 234–235. The Introduction anticipates the
+objection to restricting indiscernibility to nonmodal properties. One needs a description the
+first object actually satisfies and a particular modal consequence of it. -/
+theorem referentsOfTheTwoImages :
+    ∀ (O D C : Type) (applies : O → D → Prop) (entails : D → C → Prop) (survives : O → C → Prop)
+      (x y : O), (∀ (o : O) (d : D) (c : C), (applies o d) → (entails d c) → (survives o c)) → (∃
+      (d : D) (c : C), (applies x d) ∧ (entails d c) ∧ ¬survives y c) → x ≠ y ∧ (∃ (d : D),
+      (applies x d) ∧ ¬applies y d) := by
+  intro O D C applies entails survives x y sound witness
+  obtain ⟨d,c,h,r,n⟩ := witness
+  have different := (survivingTheChange O C survives x y ⟨c,sound x d c h r,n⟩).1
+  exact ⟨different,d,h,fun k => n (sound y d c k r)⟩
 
 end PhilosophyLean.Brandom.Practice
 
 namespace PhilosophyLean.Brandom.Categories
 
-open Practice
+/-- Ch. 1, pp. 35, 57, 94, cf. Ch. 5, pp. 174–175, 205–206, 215. Sellars’s distinction of uses
+does not itself establish such an overlap. Brandom defends it for alethic modal claims on
+pages 205–206, distinguishing what the speaker does from what the speaker says. -/
+theorem derivativeModalDescription :
+    ∀ (U C F : Type) (assertsLaw endorses : U → C → C → Prop) (propertyOf : C → F)
+      (saysConsequence : U → F → F → Prop), (∃ (u : U) (p q : C), (assertsLaw u p q)) → (∀ (u : U)
+      (p q : C), (assertsLaw u p q) → (endorses u p q)) → (∀ (u : U) (p q : C), (assertsLaw u p q)
+      → (saysConsequence u ((propertyOf p)) ((propertyOf q)))) → (∃ (u : U) (p q : C), (assertsLaw
+      u p q) ∧ (endorses u p q) ∧ (saysConsequence u ((propertyOf p)) ((propertyOf q)))) ∧ ¬(∀ (u
+      : U) (p q : C), (endorses u p q) → ¬(saysConsequence u ((propertyOf p)) ((propertyOf q)))) := by
+  intro U C F law endorses propertyOf says assertion pragmatics semantics
+  obtain ⟨u,p,q,h⟩ := assertion
+  have action := pragmatics u p q h
+  have claim := semantics u p q h
+  exact ⟨⟨u,p,q,h,action,claim⟩,fun separate => separate u p q action claim⟩
 
-variable {X T W O C : Type}
+/-- Ch. 1, pp. 37–38. For Brandom’s Kant, giving up the rule expressed by F = m*a affects the
+content of the concepts introduced together. The earlier geometrical understanding of
+acceleration is held fixed. -/
+theorem givingUpTheNewtonianLaw :
+    ∀ (V : Type) (force mass law : V → Prop) (v : V), (∀ (w : V), (force w) → (mass w) → (law w))
+      → ¬law v → ¬((force v) ∧ (mass v)) ∧ ((force v) → ¬mass v) ∧ ((mass v) → ¬force v) := by
+  intro V force mass law v content abandon
+  have conflict := fun f m => abandon (content v f m)
+  exact ⟨fun both => conflict both.1 both.2,conflict,fun m f => conflict f m⟩
 
-/-! 第一章书页 30–40。以使用场合为判定单位。一个词在两处的用途
-可以不同。把用途直接当作概念所属的种类，须另查同一概念各次使用有无差别。 -/
+/-- Ch. 1, pp. 37–38. Page 38 uses the law to explain a particular acceleration. The
+cancellation condition states the piece of mathematical reasoning used in this application. -/
+theorem explainingAnAcceleration :
+    ∀ (F M A : Type) (product : M → A → F) (m : M) (f : F) (a : A), (∀ (x y : A), (product m x) =
+      (product m y) → x = y) → f = (product m a) → (∃ (x : A), f = (product m x)) ∧ (∀ (y : A), f
+      = (product m y) → y = a) := by
+  intro F M A product m f a cancel law
+  exact ⟨⟨a,law⟩,fun y h => cancel y a (h.symm.trans law)⟩
 
-theorem oneConceptTwoUses :
-    ∃ (p : Use Bool) (concept : Bool → Unit),
-      exclusive p ∧ p.makesExplicit true ∧ p.describes false ∧
-      ¬∃ kind : Unit → Prop, ∀ t, p.describes t ↔ kind (concept t) := by
-  obtain ⟨p,sep,m,d,_⟩ := independent_axes
-  refine ⟨p,fun _ => (),sep,m,d,?_⟩
-  intro classify
-  exact sep true m (((definedByConduct _ _).mp classify false true rfl).mp d)
+/-- Ch. 1, pp. 38–39, 54–55. What is implicit in judging is common to deployments of different
+descriptive concepts. A witness for the optionality of a particular judgment must still be
+provided. -/
+theorem noParticularJudgment :
+    ∀ (A J : Type) (judges : A → J → Prop) (prepared : A → Prop) (j : J), (∀ (a : A), (∃ (p : J),
+      (judges a p)) → (prepared a)) → (∃ (a : A) (k : J), (judges a k) ∧ ¬judges a j) → (∃ (a :
+      A), (prepared a) ∧ ¬judges a j) ∧ ¬(∀ (a : A), (prepared a) → (judges a j)) := by
+  intro A J judges prepared j grasp someone
+  obtain ⟨a,k,h,n⟩ := someone
+  have p := grasp a ⟨k,h⟩
+  exact ⟨⟨a,p,n⟩,fun necessary => n (necessary a p)⟩
 
-/-- pp. 37–38。只取固定方向上用自然数计量、质量为正、给定合力的
-简化片段。用方程排除两次相同输入有相异加速度。方程的物理地位、
-它对“力”和“质量”概念的构成作用，都不是算术的后果。 -/
-theorem accelerationRule (force mass accel : W → Nat)
-    (law : ∀ w, force w = mass w * accel w) {s t : W}
-    (positive : 0 < mass s) (f : force s = force t) (m : mass s = mass t) :
-    accel s = accel t := by
-  apply Nat.mul_left_cancel positive
-  rw [← law s,f,law t,m]
+/-- Ch. 1, pp. 57–58, 91, cf. Ch. 4, p. 171. This applies the account of assertion on page
+171. The footnote on page 91 requires what normative vocabulary makes explicit even when that
+vocabulary is absent. The restricted image must be distinguished from the practices of
+scientists. -/
+theorem practicalNormsOfScience :
+    ∀ (P A C S : Type) (autonomous : P → Prop) (descriptive : C → Prop) (asserts undertakes : P →
+      A → C → Prop) (proper explicitInScientificImage : P → S → A → C → Prop), (∀ (d : P),
+      (autonomous d) → (∃ (a : A) (p : C), (descriptive p) ∧ (asserts d a p))) → (∀ (d : P) (a :
+      A) (p : C), (asserts d a p) → (undertakes d a p)) → (∀ (d : P) (a : A) (p : C), (undertakes
+      d a p) → (∃ (s : S), (proper d s a p))) → (∀ (d : P) (s : S) (a : A) (p : C), (proper d s a
+      p) → ¬explicitInScientificImage d s a p) → (∀ (d : P), (autonomous d) → (∃ (a : A) (p : C)
+      (s : S), (descriptive p) ∧ (asserts d a p) ∧ (undertakes d a p) ∧ (proper d s a p) ∧
+      ¬explicitInScientificImage d s a p)) ∧ ¬(∃ (d : P), (autonomous d) ∧ (∀ (s : S) (a : A) (p :
+      C), (proper d s a p) → (explicitInScientificImage d s a p))) := by
+  intro P A C S autonomous descriptive asserts undertakes proper explicitImage required force liability scope
+  have witness : ∀ d, autonomous d → ∃ a p s, descriptive p ∧ asserts d a p ∧
+      undertakes d a p ∧ proper d s a p ∧ ¬explicitImage d s a p := by
+    intro d free
+    obtain ⟨a,p,desc,h⟩ := required d free
+    obtain ⟨c,⟨s,k⟩,_⟩ := Practice.liabilityInAssertion A C S (asserts d) (undertakes d) (proper d) (force d) (liability d) a p h
+    exact ⟨a,p,s,desc,h,c,k,scope d s a p k⟩
+  refine ⟨witness,?_⟩
+  rintro ⟨d,free,all⟩
+  obtain ⟨a,p,s,_,_,_,k,out⟩ := witness d free
+  exact out (all s a p k)
 
-/-- 把此处的补设拿掉，零质量方程不再选出唯一结果。 -/
-theorem degenerateEquation :
-    ∃ a b : Nat, a ≠ b ∧ 0 * a = 0 * b := ⟨0,1,by decide,rfl⟩
+/-- Ch. 1, pp. 59–61. Brandom takes the continuity of reference as a premise. Each t is a term
+as used at a stage of the account. This use of the example does not independently assess the
+astronomical history. -/
+theorem observingPluto :
+    ∀ (T O : Type) (refers : T → O → Prop) (inferredFromOrbitOf : T → O → O → Prop) (reportingUse
+      : T → Prop) (early later : T) (pluto neptune : O), (refers early pluto) →
+      (inferredFromOrbitOf early pluto neptune) → ¬reportingUse early → (reportingUse later) →
+      (refers later pluto) → (∃ (x : O), (refers early x) ∧ (inferredFromOrbitOf early x neptune)
+      ∧ ¬reportingUse early ∧ (reportingUse later) ∧ (refers later x)) ∧ early ≠ later ∧ ¬(∀ (t :
+      T) (x : O), (refers t x) → (reportingUse t)) ∧ ¬(∀ (t : T) (x : O), (refers t x) →
+      ¬reportingUse t) := by
+  intro T O refers orbit reporting early later pluto neptune ref inf unseen seen again
+  have restriction := realityOfObservables T O refers reporting (fun t => ¬reporting t) (fun _ h => h)
+  exact ⟨⟨pluto,ref,inf,unseen,seen,again⟩,fun e => unseen (e.symm ▸ seen),
+    restriction.2 ⟨early,pluto,unseen,ref⟩,fun only => restriction.1 only pluto ⟨later,seen,again⟩⟩
 
-/-- pp. 38–40，回接 pp. 51–55。若各项推论在同类情形下有相同判断，
-则每类取一个代表就足够。所用分类、代表、判断不变性及清单均须另给。
-算法并没有要求先会使用一个模态词。 -/
-theorem representativeTests (kind : W → X) (judge : W → C → C → Option Bool)
-    (sample : List W) (work : List (C × C))
-    (rep : ∀ w, ∃ v, v ∈ sample ∧ kind w = kind v)
-    (uniform : ∀ w v, kind w = kind v → ∀ p q, judge w p q = judge v p q) (p q : C) :
-    (p,q) ∈ writeConditionals (fun a b => some (tested judge sample a b)) work ↔
-      (p,q) ∈ work ∧ ∀ w, judge w p q = some true := by
-  rw [write_tests]
+/-- Ch. 1, pp. 63–64. The height frame in (5) is construed as a property of the man. Applying
+that construal to a different frame requires justification. -/
+theorem dylanBelowSixFeet :
+    ∀ (N O : Type) (denotes : N → O) (belowSixFeet : O → Prop) (dylan zimmerman : N), (denotes
+      dylan) = (denotes zimmerman) → (((belowSixFeet ((denotes dylan))) ↔ (belowSixFeet ((denotes
+      zimmerman)))) ∧ (∀ (p : O → Prop), (p ((denotes dylan))) → (p ((denotes zimmerman))))) := by
+  intro N O denotes below dylan zimmerman e
+  rw [e]
+  exact ⟨Iff.rfl,fun _ h => h⟩
+
+/-- Ch. 1, pp. 63–64. The last two places of doubts record the names in the belief
+generalization about who wrote Blowing in the Wind. The possible doubt is a condition of the
+argument, not a biographical assertion. -/
+theorem doubtsAboutTheSongwriter :
+    ∀ (N O A T : Type) (denotes : N → O) (doubts : A → T → N → N → Prop) (dylan zimmerman : N),
+      (denotes dylan) = (denotes zimmerman) → (∀ (a : A) (t : T), ¬doubts a t dylan dylan) → ((∃
+      (a : A) (t : T), (doubts a t dylan zimmerman)) → ¬(∃ (p : O → Prop), ∀ (n : N), (p ((denotes
+      n))) ↔ (∀ (a : A) (t : T), ¬doubts a t dylan n))) := by
+  intro N O A T denotes doubts dylan zimmerman e original witness analysis
+  obtain ⟨a,t,d⟩ := witness
+  obtain ⟨p,h⟩ := analysis
+  have hd := (h dylan).mpr original
+  rw [e] at hd
+  exact (h zimmerman).mp hd a t d
+
+/-- Ch. 1, pp. 66–68. Brandom states (7′) as a necessary condition of the description in (7).
+The number is the number of points of intersection should the line be drawn. -/
+theorem boundaryOfTheShadow :
+    ∀ (O L : Type) (circular : O → Prop) (cuts : L → O → Prop) (intersections : L → O → Nat)
+      (shadow : O), (∀ (x : O) (l : L), (circular x) → (cuts l x) → (intersections l x) = 1 ∨
+      (intersections l x) = 2) → ((circular shadow) → ¬(∃ (l : L), (cuts l shadow) ∧
+      (intersections l shadow) = 3)) ∧ ((∃ (l : L), (cuts l shadow) ∧ (intersections l shadow) ≠ 1
+      ∧ (intersections l shadow) ≠ 2) → ¬circular shadow) := by
+  intro O L circular cuts hits shadow condition
+  have reject : (∃ l, cuts l shadow ∧ hits l shadow ≠ 1 ∧ hits l shadow ≠ 2) → ¬circular shadow := by
+    rintro ⟨l,h,n,m⟩ c
+    exact (condition shadow l c h).elim n m
+  refine ⟨?_,reject⟩
+  rintro c ⟨l,h,t⟩
+  refine reject ?_ c
+  exact ⟨l,h,fun e => (by decide : (3 : Nat) ≠ 1) (t.symm.trans e),fun e => (by decide : (3 : Nat) ≠ 2) (t.symm.trans e)⟩
+
+/-- Ch. 1, pp. 66–68. Brandom offers light, noise and jostling as examples in (8′). The
+existential condition leaves open which stimulus would work. -/
+theorem wakingTheLion :
+    ∀ (O S : Type) (lightSleep : O → Prop) (moderate : S → Prop) (wouldWake : S → O → Prop) (lion
+      : O) (brightLight : S), (∀ (x : O), (lightSleep x) → (∃ (s : S), (moderate s) ∧ (wouldWake s
+      x))) → ((∀ (s : S), (moderate s) → ¬wouldWake s lion) → ¬lightSleep lion) ∧ ((lightSleep
+      lion) → ¬wouldWake brightLight lion → (∃ (s : S), s ≠ brightLight ∧ (moderate s) ∧
+      (wouldWake s lion))) := by
+  intro O S light moderate wake lion bright condition
   constructor
-  · rintro ⟨incl,h⟩
-    refine ⟨incl,fun w => ?_⟩
-    obtain ⟨v,hv,e⟩ := rep w
-    rw [uniform w v e p q]
-    exact h v hv
-  · exact fun ⟨incl,h⟩ => ⟨incl,fun w _ => h w⟩
+  · intro none h
+    obtain ⟨s,m,w⟩ := condition lion h
+    exact none s m w
+  · intro h fails
+    obtain ⟨s,m,w⟩ := condition lion h
+    exact ⟨s,fun e => fails (e ▸ w),m,w⟩
 
-/-! pp. 56–62。科学图景中的描述、说明不穷尽科学工作者的活动。
-作者在 p. 58 暂取狭义描述。p. 94 特别允许范畴词另有派生的描述作用。 -/
-
-theorem scienceNeedsMore (p : Use T) (prescribes sci : T → Prop)
-    (narrow : ∀ t, sci t → p.describes t)
-    (demands : ∀ t, prescribes t → ¬p.describes t)
-    (adp : (T → Prop) → Prop)
-    (norm : ∀ v, adp v → ∃ t, v t ∧ prescribes t) :
-    (¬adp sci) ∧ ∀ v, adp v → ∃ t, v t ∧ ¬sci t := by
-  have outside (v) (a : adp v) : ∃ t, v t ∧ ¬sci t := by
-    obtain ⟨t,h,n⟩ := norm v a
-    exact ⟨t,h,fun s => demands t n (narrow t s)⟩
-  exact ⟨fun a => let ⟨_,yes,no⟩ := outside sci a; no yes, outside⟩
-
-/-- pp. 59–62。只取有指称的日常词项。科学词的量化域可含复杂描述。
-这个版本仅要求逐项有同指词，不要求有可计算的统一翻译。 -/
-def imageCoverage {M S : Type} (ordinary : M → O) (science : S → O) :=
-  ∀ m, ∃ s, ordinary m = science s
-
-/-- 观察渠道出现前后，理论词仍指同一对象。再放入一个日常对象，
-使科学词所指保持不变，借此检验反工具主义能否保证指称覆盖。
-前段的反工具主义只取“无直接观察亦能指称”这一点。 -/
-theorem changingAccess :
-    ∃ (refer : Bool → Unit → Bool) (observable : Bool → Bool → Prop),
-      (∀ t, refer t () = true) ∧
-      ¬observable false (refer false ()) ∧ observable true (refer true ()) ∧
-      (∀ t, observable t false) ∧
-      ∀ t, ¬imageCoverage (fun b : Bool => b) (refer t) := by
-  refine ⟨fun _ _ => true, fun t o => t = true ∨ o = false,
-    fun _ => rfl, by decide, Or.inl rfl, fun _ => Or.inr rfl, ?_⟩
-  intro _ h
-  obtain ⟨_,e⟩ := h false
-  exact Bool.false_ne_true e
-
-/-- pp. 63–64。若仅由所指就能算出句框真假，同指替换在该句框中保真。
-反向在全部谓词可用的理想化下成立。 -/
-theorem transparentFrame (ref : T → O) (frame : T → Prop) :
-    (∀ a b, ref a = ref b → (frame a ↔ frame b)) ↔
-      ∃ property : O → Prop, ∀ t, frame t ↔ property (ref t) :=
-  (definedByConduct ref frame).symm
-
-/-- (1)–(4) 的最小反例。一个候选信念状态只按第一名称归属作者。
-以所有候选状态均满足来模拟嵌套语境中无人提出反例，未将怀疑等同于假。 -/
-theorem nameSensitiveFrame :
-    ∃ (ref : Bool → Unit) (believes : Unit → Bool → Prop),
-      ref true = ref false ∧
-      (∀ i, believes i true → believes i true) ∧
-      ¬(∀ i, believes i true → believes i false) ∧
-      ¬∃ p : Unit → Prop, ∀ t, (∀ i, believes i true → believes i t) ↔ p (ref t) := by
-  let b := fun (_ : Unit) (t : Bool) => t = true
-  have fails : ¬∀ i, b i true → b i false := fun h => Bool.false_ne_true (h () rfl)
-  refine ⟨fun _ => (),b,rfl,fun _ h => h,fails,?_⟩
-  intro h
-  exact fails (((transparentFrame _ _).mpr h true false rfl).mp (fun _ h => h))
-
-/-! pp. 65–70。固定一组容许的跨情形事实安排，记录实际点的非模态资料。
-能否用这些资料决定某项适用性，和该项会不会带来反事实承诺分开表示。 -/
-def localAt (data : W → X) (app : W → Prop) :=
-  ∀ s t, data s = data t → (app s ↔ app t)
-
-/-- 应用有某个必要条件，且该条件本身不能由本地资料决定，
-尚不足以推出应用也不能由本地资料决定。令 p 由第一项决定，
-q 在第一项为假时还看第二项。两个谓词都有正反实例。 -/
-theorem consequenceGap :
-    ∃ (p q : Bool × Bool → Prop),
-      (∀ w, p w → q w) ∧ (∃ w, p w) ∧ (∃ w, ¬q w) ∧
-      localAt Prod.fst p ∧ ¬localAt Prod.fst q := by
-  refine ⟨fun w => w.1 = true,fun w => w.1 = true ∨ w.2 = true,
-    fun _ h => Or.inl h,⟨(true,false),rfl⟩,⟨(false,false),by decide⟩,
-    fun _ _ e => ⟨fun h => e.symm.trans h,fun h => e.trans h⟩,?_⟩
-  intro h
-  have bad := (h (false,true) (false,false) rfl).mp (Or.inr rfl)
-  exact bad.elim Bool.false_ne_true Bool.false_ne_true
-
-/-- 补足的变化必须从一个确实适用该词的情形出发，保留局部资料，
-又破坏其必要的反事实后果。哪些成对安排是容许的须另证。 -/
-theorem lossOfLocality (data : W → X) (p q : W → Prop)
-    (necessary : ∀ s, p s → q s)
-    (variant : ∃ s t, p s ∧ data s = data t ∧ ¬q t) :
-    ¬∃ d : X → Prop, ∀ s, p s ↔ d (data s) := by
-  rintro h
-  obtain ⟨s,t,a,e,n⟩ := variant
-  exact n (necessary t (((definedByConduct _ _).mp h s t e).mp a))
-
-/-- pp. 68–70。对象的反项将恰好具有原对象缺少的一切性质。
-原对象缺少的性质中有两项相斥，已经足够排除这种反项。 -/
-def converseOf (has : O → T → Prop) (a b : O) :=
-  ∀ k, has b k ↔ ¬has a k
-
-theorem excludedPair (has : O → T → Prop) (a : O) {r s : T}
-    (nr : ¬has a r) (ns : ¬has a s)
-    (incompatible : ∀ x, has x r → ¬has x s) :
-    ¬∃ b, converseOf has a b := by
+/-- Ch. 1, pp. 68–70. The Aristotelian argument uses incompatibility, not mere difference. The
+prohibition already follows from requiring every missing property. -/
+theorem incompatibleOmissions :
+    ∀ (O P : Type) (has : O → P → Prop) (a : O) (p q : P), ¬has a p → ¬has a q → (∀ (x : O), (has
+      x p) → ¬has x q) → ¬(∃ (b : O), ∀ (r : P), (has b r) ↔ ¬has a r) := by
+  intro O P has a p q hp hq incompatible
   rintro ⟨b,h⟩
-  exact incompatible b ((h r).mpr nr) ((h s).mpr ns)
+  exact incompatible b ((h p).mpr hp) ((h q).mpr hq)
 
-/-- 原文的质量例需要至少两个不取的互斥值。仅有两个可能的互斥值，
-每一项仍可有恰好占另一值的反项。 -/
-theorem twoAlternatives :
-    (∀ x : Bool, x = true → ¬x = false) ∧
-      ∀ a : Bool, ∃ b, converseOf (fun x k => x = k) a b := by
-  refine ⟨by rintro _ rfl; decide, fun a => ⟨!a,?_⟩⟩
-  intro k
-  cases a <;> cases k <;> decide
+/-- Ch. 1, p. 69. The conflicting demands on the proposed object are five and ten kilograms.
+No assumption that every mass is integral is used. -/
+theorem fiveAndTenKilograms :
+    ∀ (O : Type) (weighs : O → Nat → Prop) (a : O), (∀ (x : O) (n m : Nat), (weighs x n) → (weighs
+      x m) → n = m) → (weighs a 1) → ¬(∃ (b : O), ∀ (n : Nat), (weighs b n) ↔ ¬weighs a n) := by
+  intro O mass a single one
+  apply incompatibleOmissions O Nat mass a 5 10
+  · exact fun five => (by decide : (1 : Nat) ≠ 5) (single a 1 5 one five)
+  · exact fun ten => (by decide : (1 : Nat) ≠ 10) (single a 1 10 one ten)
+  · exact fun x five ten => (by decide : (5 : Nat) ≠ 10) (single x 5 10 five ten)
 
-/-- 只在每一个性质组合都有对象实现这一强读法下，直接取补集。
-单有成对相容不能保证全体同时可实现，见导言 paired_but_not_joint。 -/
-theorem freeCombinations (has : O → T → Prop)
-    (allPatterns : ∀ p : T → Prop, ∃ x, ∀ k, has x k ↔ p k) (a : O) :
-    ∃ b, converseOf has a b :=
-  allPatterns (fun k => ¬has a k)
+/-- Ch. 1, p. 69. The second argument on page 69 uses identity with b and identity with c.
+Transitivity and symmetry make the conflict explicit. -/
+theorem identicalWithBoth :
+    ∀ (O : Type) (a b c : O), a ≠ b → a ≠ c → b ≠ c → ¬(∃ (d : O), ∀ (x : O), d = x ↔ a ≠ x) := by
+  intro O a b c ab ac bc
+  apply incompatibleOmissions O O (fun x y => x = y) a b c ab ac
+  exact fun _ hb hc => bc (hb.symm.trans hc)
 
-end PhilosophyLean.Brandom.Categories
+/-- Ch. 1, pp. 71, 73–74, cf. Ch. 2, pp. 101–103. Page 73 explicitly allows mistakes in
+reports such as (12). The second chapter explains the inferential abilities needed for a
+differential response to count as a report. -/
+theorem seeingThatTheCupIsFragile :
+    ∀ (A C : Type) (canReport reliable understands : A → C → Prop) (observable dispositional : C →
+      Prop) (fragile : C), (dispositional fragile) → (∃ (a : A), (canReport a fragile) ∧ (reliable
+      a fragile) ∧ (understands a fragile)) → (∀ (a : A) (p : C), (canReport a p) → (reliable a p)
+      → (understands a p) → (observable p)) → (observable fragile) ∧ (∃ (p : C), (dispositional p)
+      ∧ (observable p)) ∧ ¬(∀ (p : C), (observable p) → ¬dispositional p) := by
+  intro A C direct reliable understands observable dispositional fragile d possible rule
+  obtain ⟨a,r,t,c⟩ := possible
+  have o := rule a fragile r t c
+  exact ⟨o,⟨fragile,d,o⟩,fun all => all fragile o d⟩
 
-namespace PhilosophyLean.Brandom.Categories
+/-- Ch. 1, pp. 71–73. Brandom treats (10) and (11) as compatible. Consistency is required here
+only of the inferences licensed under one and the same antecedent. -/
+theorem takingAnAntidote :
+    ∀ (W : Type) (ingests antidote harmed : W → Prop) (would : (W → Prop) → (W → Prop) → Prop),
+      (would ingests harmed) → (would ((fun (w : W) => (ingests w) ∧ (antidote w))) ((fun (w : W)
+      => ¬harmed w))) → ((would ((fun (w : W) => (ingests w) ∧ (antidote w))) harmed) → ¬(would
+      ((fun (w : W) => (ingests w) ∧ (antidote w))) ((fun (w : W) => ¬harmed w)))) → ¬(∀ (p q r :
+      W → Prop), (would p q) → (would ((fun (w : W) => (p w) ∧ (r w))) q)) := by
+  intro W ingests antidote harmed would danger safe consistent monotone
+  exact consistent (monotone ingests harmed antidote danger) safe
 
-open Practice
+/-- Ch. 1, pp. 74–76. The last conclusion uses only the different passenger counts of (19).
+Brandom invokes the no-flight supposition to argue against each proposed identity. -/
+theorem bobWithoutAFlight :
+    ∀ (O C : Type) (remains : O → C → Prop) (bob outward homeward : O) (neverFlew : C), (remains
+      bob neverFlew) → ¬remains outward neverFlew → ¬remains homeward neverFlew → outward ≠
+      homeward → bob ≠ outward ∧ bob ≠ homeward ∧ ¬(∃ (x : O), outward = x ∧ homeward = x) := by
+  intro O C remains bob outward homeward never b o h diff
+  refine ⟨(Practice.survivingTheChange O C remains bob outward ⟨never,b,o⟩).1,(Practice.survivingTheChange O C remains bob homeward ⟨never,b,h⟩).1,?_⟩
+  rintro ⟨x,xo,xh⟩
+  exact diff (xo.trans xh.symm)
 
-variable {W O X K T : Type}
+/-- Ch. 1, p. 76. In (20)–(22) Brandom varies the person answering to a description. He counts
+officeholders as persons, treating President of the United States as a phase sortal. The
+numbering for Cleveland in (23) is not used. -/
+theorem obamaAndThePresident :
+    ∀ (W P : Type) (president : W → P) (won : W → P → Prop) (actual : W) (obama : P), (president
+      actual) = obama → (∀ (w : W), (won w ((president w)))) → (∃ (w : W), ¬won w obama) → (won
+      actual obama) ∧ (∃ (w : W), (president w) ≠ obama ∧ ¬(won w ((president actual)))) := by
+  intro W P president won actual obama who election possible
+  obtain ⟨w,no⟩ := possible
+  refine ⟨who ▸ election actual,w,?_,?_⟩
+  · exact fun h => no (h ▸ election w)
+  · rw [who]
+    exact no
 
-/-! pp. 71–73、97–98。解释者以在满足前件的候选中取最常规者，重建
-非单调推论。“更常规”由外部给定。以入选域非空单独保证例子不真空。 -/
-def selected (rank : W → Nat) (a : W → Prop) (w : W) :=
-  a w ∧ ∀ v, a v → rank w ≤ rank v
+/-- Ch. 1, pp. 74–75, 85. Brandom calls kitten a phase-sortal of cat. The cross-age inference
+uses transitivity for the continuing cat. -/
+theorem kittenAsTheSameCat :
+    ∀ (A : Type) (kitten : A → Prop) (sameKitten sameCat : A → A → Prop), (∀ (x y : A), (kitten x)
+      → (kitten y) → ((sameKitten x y) ↔ (sameCat x y))) → (∀ (x y z : A), (sameCat x y) →
+      (sameCat y z) → (sameCat x z)) → (∀ (x y z : A), (kitten x) → (kitten y) → (sameKitten x y)
+      → (sameCat y z) → (sameCat x z)) := by
+  intro A kitten sameKitten sameCat phase trans x y z kx ky xy yz
+  exact trans x y z ((phase x y kx ky).mp xy) yz
 
-def ordinarily (rank : W → Nat) (a b : W → Prop) :=
-  ∀ w, selected rank a w → b w
+/-- Ch. 1, pp. 76–77. Brandom leaves open a way to resist his argument. The proposed partition
+has to remove every relevant separating predicate from the scope of substitution. -/
+theorem whichModalPredicatesPermitSubstitution :
+    ∀ (N O P : Type) (ref : N → O) (applies : P → N → Prop) (transparent : P → Prop) (a b : N), (∀
+      (p : P) (s t : N), (transparent p) → (ref s) = (ref t) → (applies p s) → (applies p t)) → (∀
+      (p : P), (applies p a) → ¬applies p b → ((transparent p) → (ref a) ≠ (ref b)) ∧ ((ref a) =
+      (ref b) → ¬transparent p)) := by
+  intro N O P ref applies transparent a b subst p pa pb
+  have clash := fun t e => pb (subst p a b t e pa)
+  exact ⟨clash,fun e t => clash t e⟩
 
-/-- 若要对任意后件都能添入前提，恰须加强后入选的每个情形也曾在原来入选。
-反向检验时直接取原来的入选域作后件。 -/
-theorem strengtheningCriterion (rank : W → Nat) (a e : W → Prop) :
-    (∀ q, ordinarily rank a q → ordinarily rank (fun w => a w ∧ e w) q) ↔
-      ∀ w, selected rank (fun z => a z ∧ e z) w → selected rank a w :=
-  ⟨fun h => h (selected rank a) (fun _ m => m),fun sub _ h w m => h w (sub w m)⟩
-
-/-- (10)–(11)。固定前件，第二个场合有额外的干预。新增前提将原先
-次优的情形选出，结论反转。并非两项无条件的事实断言。 -/
-theorem defeater :
-    ∃ (rank : Bool → Nat) (a e q : Bool → Prop),
-      (∃ w, selected rank a w) ∧ (∃ w, selected rank (fun z => a z ∧ e z) w) ∧
-      ordinarily rank a q ∧ ordinarily rank (fun z => a z ∧ e z) (fun w => ¬q w) ∧
-      ¬ordinarily rank (fun z => a z ∧ e z) q := by
-  let rank := fun w : Bool => if w then 1 else 0
-  let a := fun _ : Bool => True
-  let e := fun w : Bool => w = true
-  have pick : selected rank (fun w => a w ∧ e w) true := by
-    refine ⟨⟨trivial,rfl⟩,?_⟩
-    rintro _ ⟨_,rfl⟩
-    exact Nat.le_refl _
-  refine ⟨rank,a,e,fun w => w = false, ⟨false,trivial,fun _ _ => Nat.zero_le _⟩,
-    ⟨true,pick⟩,?_,fun _ h f => (Ne.symm Bool.false_ne_true) (h.1.2.symm.trans f),
-    fun h => (Ne.symm Bool.false_ne_true) (h _ pick)⟩
-  intro w h
-  cases w with
-  | false => rfl
-  | true => exact False.elim (Nat.not_succ_le_zero _ (h.2 false trivial))
-
-/-! pp. 74–80。同一对象的持续与一个名称在各世界选到谁分开。 -/
-
-/-- (17)–(19)。无须借模态前提就能排除这三个断言合取。
-要分别排除两个旅客中的任一个与某人的同一，尚须别的论证。 -/
-theorem twoPassengers (out back person : O) (count : out ≠ back) :
-    ¬(out = person ∧ back = person) :=
-  fun h => count (h.1.trans h.2.symm)
-
-/-- (20)–(23)。指定职务在每个情形选一人。实际指称相同，
-另一情形却换人。依描述读出的当选性质因而不包含同一人的必然当选。 -/
-theorem officeDeDicto :
-    ∃ (person office : Bool → Bool) (won : Bool → Bool → Prop),
-      person true = office true ∧ (∀ w, person w = person true) ∧
-      (∀ w, won w (office w)) ∧ (∃ w, ¬won w (person w)) ∧
-      (∀ w, won w (office true) ↔ won w (person true)) := by
-  exact ⟨fun _ => true,id,fun w x => x = w,rfl,fun _ => rfl,fun _ => rfl,
-    ⟨false,(Ne.symm Bool.false_ne_true)⟩,fun _ => Iff.rfl⟩
-
-/-- 设两种识别方法面对同一个后续候选，都可由同一个对象延续关系说明。
-若它们恰在当前个案上对同一候选判定不同，当前指称便不同。
-要求两个判准都能还原到同一个关系正是补设。 -/
-theorem localCriterion (a b : X → O) (continues : W → O → Prop)
-    (sameA sameB : X → W → Prop)
-    (fa : ∀ x w, sameA x w ↔ continues w (a x))
-    (fb : ∀ x w, sameB x w ↔ continues w (b x))
-    {x : X} (witness : ∃ w, sameA x w ∧ ¬sameB x w) : a x ≠ b x := by
-  obtain ⟨w,yes,no⟩ := witness
-  exact distinct_by_persistence continues _ _
-    ⟨w,(fa x w).mp yes,fun h => no ((fb x w).mpr h)⟩
-
-/-- p. 77。把所有谓词都做成受另一坐标影响的句框。其中一类只看所指
-与另一坐标，一类还看用哪个词。两类都非局部，只有前者保留同指替换。
-此处展示划分的逻辑空间，未给出选出有关对象性质的哲学标准。 -/
-theorem mixedTransparency :
-    ∃ (ref : Bool × Bool → Bool)
-      (frame : Bool → (Bool × Bool) → Bool × Bool → Prop),
-      (∀ k t, ¬localAt Prod.fst (frame k t)) ∧
-      (∀ w a b, ref a = ref b → (frame true a w ↔ frame true b w)) ∧
-      (∃ w a b, ref a = ref b ∧ frame false a w ∧ ¬frame false b w) ∧
-      ∃ w a b, frame true a w ∧ ¬frame true b w := by
-  let frame := fun (k : Bool) (t w : Bool × Bool) => (if k then t.1 else t.2) = w.2
-  refine ⟨Prod.fst,frame,?_,fun _ _ _ e =>
-    ⟨fun h => e.symm.trans h,fun h => e.trans h⟩,
-    ⟨(false,true),(true,true),(true,false),rfl,rfl,Bool.false_ne_true⟩,
-    (false,true),(true,true),(false,true),rfl,Bool.false_ne_true⟩
-  intro k t h
-  let c := if k then t.1 else t.2
-  have bad : c = !c := (h (false,c) (false,!c) rfl).mp rfl
-  cases e : c <;> rw [e] at bad <;> cases bad
-
-/-- pp. 77–80。驳倒逐项覆盖只需一个有指称的日常词，其每个科学候选
-都在某个可代换的判准上分离。性质和见证可随候选而变。 -/
-theorem brokenCoverage {M S : Type} (ordinary : M → O) (science : S → O)
-    (feature : K → O → Prop) (m : M)
-    (separates : ∀ s, ∃ k, feature k (ordinary m) ∧ ¬feature k (science s)) :
-    ¬imageCoverage ordinary science := by
+/-- Ch. 1, pp. 62, 77–80. The premise must reach every candidate. The rearrangement argument
+supplies a particular case for the mereological sum, not a proof about every physical
+specification. -/
+theorem violinAndScientificCandidates :
+    ∀ (M S O C : Type) (manifest : M → O → Prop) (science : S → O → Prop) (remains : O → C → Prop)
+      (violin : M) (v : O), (manifest violin v) → (∀ (s : S) (x : O), (science s x) → ¬(∀ (c : C),
+      (remains x c) ↔ (remains v c))) → (∀ (s : S) (x : O), (science s x) → x ≠ v) ∧ ¬(∀ (x : O),
+      (∃ (m : M), (manifest m x)) → (∃ (s : S), (science s x))) := by
+  intro M S O C manifest science remains violin v names gap
+  have diff : ∀ s x, science s x → x ≠ v := by
+    intro s x h equal
+    apply gap s x h
+    intro c
+    rw [equal]
+  refine ⟨diff,?_⟩
   intro cover
-  obtain ⟨s,e⟩ := cover m
-  exact distinct_by_persistence feature _ _ (separates s) e
+  obtain ⟨s,identifies⟩ := cover v ⟨violin,names⟩
+  exact diff s v identifies rfl
 
-/-- p. 78。对组成部分的排列取两种次序。若科学描述只取保持排列变换
-不变的总和，则不能恢复在此变换下改变的功能判定。添加结构后须另查。 -/
-theorem rearrangement (parts : X → T) (reorder : X → X) (works : X → Prop)
-    (invariant : ∀ x, parts (reorder x) = parts x)
-    (loss : ∃ x, works x ∧ ¬works (reorder x)) :
-    ¬∃ q : T → Prop, ∀ x, works x ↔ q (parts x) := by
-  rintro h
-  obtain ⟨x,yes,no⟩ := loss
-  exact no (((definedByConduct _ _).mp h _ _ (invariant x).symm).mp yes)
+/-- Ch. 1, pp. 77–78. The existential premise applies Brandom’s point about the artifacts on
+his list to the violin. Only the sum as such is indifferent to the order of its parts. -/
+theorem movingTheViolinParts :
+    ∀ (O C : Type) (remains : O → C → Prop) (rearranges : C → Prop) (violin sum : O), (∀ (c : C),
+      (rearranges c) → (remains sum c)) → (∃ (c : C), (rearranges c) ∧ ¬remains violin c) → sum ≠
+      violin ∧ (∃ (c : C), (remains sum c) ∧ ¬remains violin c) := by
+  intro O C remains rearranges violin sum preserved breaks
+  obtain ⟨c,r,v⟩ := breaks
+  have gap : ∃ d, remains sum d ∧ ¬remains violin d := ⟨c,preserved c r,v⟩
+  exact ⟨(Practice.survivingTheChange O C remains sum violin gap).1,gap⟩
 
-/-! pp. 80–87。拉姆齐化后将整组变量的一个赋值当作一个候选实现。
-以满足的要求为比较项。以下证明只谈这组要求能否唯一选定实现。 -/
-def best (req : X → K → Prop) (x : X) :=
-  ∀ y k, req y k → req x k
+/-- Ch. 1, pp. 80–81, 84. Page 84 mentions numerical and gerrymandered realizers. This
+reconstruction isolates a sufficient condition for multiple exact realizations of a purely
+formal structure. -/
+theorem multipleExactRealizers :
+    ∀ (V O R : Type) (holds : (V → O) → R → Prop) (a : V → O) (move : O → O), (∀ (r : R), (holds a
+      r)) → (∀ (b : V → O) (r : R), (holds b r) → (holds ((fun (v : V) => (move ((b v))))) r)) →
+      (∃ (v : V), (move ((a v))) ≠ (a v)) → (∃ (b : V → O), (∀ (r : R), (holds b r)) ∧ (∃ (v : V),
+      (b v) ≠ (a v))) ∧ ¬(∃ (x : V → O), ∀ (y : V → O), (∀ (r : R), (holds y r)) ↔ y = x) := by
+  intro V O R holds a move original preserve diff
+  let b := fun v => move (a v)
+  have hb : ∀ r, holds b r := fun r => preserve a r (original r)
+  obtain ⟨v,d⟩ := diff
+  refine ⟨⟨b,hb,v,d⟩,?_⟩
+  rintro ⟨x,h⟩
+  exact d (congrFun (((h b).mp hb).trans ((h a).mp original).symm) v)
 
-/-- 对任一最优者，保留全部要求又不固定该实现的变换产生另一最优者。
-没有唯一最优者不同于不存在达到最优的实现。 -/
-theorem tiedRealizers (req : X → K → Prop) (shift : X → X)
-    (preserve : ∀ x k, req x k → req (shift x) k)
-    (move : ∀ x, shift x ≠ x) {x : X} (b : best req x) :
-    ∃ y, y ≠ x ∧ best req y :=
-  ⟨shift x,move x,fun z k h => preserve x k (b z k h)⟩
+/-- Ch. 1, pp. 84–87. Brandom argues for the indispensability premise by appealing to criteria
+of individuation. His discussion of rigidity and the square peg draws on Putnam and Wilson. -/
+theorem antecedentsStillUseSortals :
+    ∀ (T C V : Type) (needed : C → Prop) (covers : T → C → Prop) (antecedent : T → C → V → Prop)
+      (ordinary : V → Prop), (∃ (c : C), (needed c) ∧ (∀ (t : T), (covers t c) → (∃ (v : V),
+      (ordinary v) ∧ (antecedent t c v)))) → ¬(∃ (t : T), (∀ (c : C), (needed c) → (covers t c)) ∧
+      (∀ (c : C) (v : V), (antecedent t c v) → ¬ordinary v)) := by
+  intro T C V needed covers ante ordinary required
+  obtain ⟨c,n,requires⟩ := required
+  rintro ⟨t,all,gone⟩
+  obtain ⟨v,o,a⟩ := requires t (all c n)
+  exact gone c v a o
 
-/-- p. 84。把两个位置填入两个不同对象，唯一要求是两个位置不等。
-全局交换对象保持要求，另加一条锚定第一位置的要求才解除此对称。
-这一条是否可用指定科学词汇独立陈述，模型没有预断。 -/
-theorem ramsifiedPair :
-    let req := fun (f : Bool → Bool) (_ : Unit) => f true ≠ f false
-    let fixed := fun (f : Bool → Bool) (k : Bool) =>
-      if k then f true ≠ f false else f true = true
-    (best req id ∧ ∃ f, f ≠ id ∧ best req f) ∧
-      best fixed id ∧ (∀ f, best fixed f → ∀ x, f x = x) := by
-  intro req fixed
-  have b : best req id := fun _ _ _ => (Ne.symm Bool.false_ne_true)
-  have d : best fixed id := by
-    intro _ k _
-    cases k <;> decide
-  refine ⟨⟨b,tiedRealizers req (fun f x => !f x) ?_ ?_ b⟩,d,?_⟩
-  · intro f k h e
-    have v := congrArg Bool.not e
-    simp only [Bool.not_not] at v
-    exact h v
-  · intro f h
-    have e := congrFun h true
-    change (!f true) = f true at e
-    cases v : f true <;> rw [v] at e <;> cases e
-  · intro f h x
-    have a : f true = true := h id false rfl
-    have n : f true ≠ f false := h id true (Ne.symm Bool.false_ne_true)
-    cases x with
-    | true => exact a
-    | false =>
-      cases e : f false with
-      | false => rfl
-      | true => exact (n (a.trans e.symm)).elim
+/-- Ch. 1, pp. 82–83. The quantifiers range over circumstances relevant to (25), including the
+imagined case on page 83. Holding the tomato and ordinary viewing conditions fixed is part of
+the first premise. -/
+theorem seeingTheTomato :
+    ∀ (C : Type) (goAndLook seemsToLook imagines orangeBulge : C → Prop), (∀ (c : C), (goAndLook
+      c) → (orangeBulge c)) → (∃ (c : C), (imagines c) ∧ (seemsToLook c) ∧ ¬orangeBulge c) → (∃ (c
+      : C), (seemsToLook c) ∧ ¬goAndLook c) ∧ ¬(∀ (c : C), (seemsToLook c) → (orangeBulge c)) := by
+  intro C look seems imagines bulge would witness
+  obtain ⟨c,_,s,n⟩ := witness
+  exact ⟨⟨c,s,fun l => n (would c l)⟩,fun general => n (general c s)⟩
 
-/-- pp. 82–83。第一坐标记似乎走进房间看桌子，第二坐标记实际处于
-相应观察关系。在“似乎如此”相同的两个场合，想象与察看允许后件分歧。
-仅保留这份现象记录，就没有既纳入真实察看又保证该后件的选择方法。 -/
-theorem tomato :
-    ∃ (appearance : Bool × Bool → Bool) (visit result : Bool × Bool → Prop),
-      (∀ x, visit x → result x) ∧ (∃ x, visit x) ∧
-      ¬∃ choose : Bool → Prop, (∀ x, visit x → choose (appearance x)) ∧
-        ∀ x, choose (appearance x) → result x := by
-  refine ⟨Prod.fst,fun x => x.1 = true ∧ x.2 = true,fun x => x.2 = true,
-    fun _ h => h.2,⟨(true,true),rfl,rfl⟩,?_⟩
-  rintro ⟨_,incl,safe⟩
-  exact Bool.false_ne_true (safe (true,false) (incl (true,true) ⟨rfl,rfl⟩))
-
-/-- pp. 84–87。对任意指定集合的基本情形，逐一检验是否能用其记录
-来选出前件。必须纳入与必须排除的实例在同一记录上碰撞，恰好阻止
-任何只用这种记录的筛选。不会先验排除更丰富的基础资料。 -/
-theorem antecedentCriterion (record : W → X) (mustInclude acceptable : W → Prop) :
-    (∃ select : X → Prop, (∀ w, mustInclude w → select (record w)) ∧
-      (∀ w, select (record w) → acceptable w)) ↔
-      ∀ u v, mustInclude u → record u = record v → acceptable v := by
+/-- Ch. 1, pp. 82–83. Sellars describes selection by a physical relation to an object of a
+given quality. Here that relation is filled in from Brandom’s example (25). The second clause
+specifies what would witness failure for a given selection. -/
+theorem selectingBySenseContents :
+    ∀ (C F : Type) (pattern : C → F) (past looksAtTomato orangeBulge : C → Prop) (selected : F →
+      Prop), (∀ (f : F), (selected f) ↔ (∃ (a : C), (past a) ∧ (looksAtTomato a) ∧ (pattern a) =
+      f)) → (∀ (a : C), (looksAtTomato a) → (orangeBulge a)) → (∀ (f : F), (selected f) → (∃ (a :
+      C), (past a) ∧ (pattern a) = f ∧ (orangeBulge a))) ∧ ((∃ (c : C), (selected ((pattern c))) ∧
+      ¬orangeBulge c) ↔ (∃ (a c : C), (past a) ∧ (looksAtTomato a) ∧ (orangeBulge a) ∧ (pattern a)
+      = (pattern c) ∧ ¬looksAtTomato c ∧ ¬orangeBulge c)) := by
+  intro C F pattern past looks bulge selected selection normal
   constructor
-  · rintro ⟨p,h,k⟩ u v incl eq
-    exact k v (eq ▸ h u incl : p (record v))
-  · intro h
-    exact ⟨fun d => ∃ u, mustInclude u ∧ record u = d, fun u m => ⟨u,m,rfl⟩,
-      fun v ⟨u,m,e⟩ => h u v m e⟩
+  · intro f hf
+    obtain ⟨a,prior,look,e⟩ := (selection f).mp hf
+    exact ⟨a,prior,e,normal a look⟩
+  · constructor
+    · rintro ⟨c,chosen,miss⟩
+      obtain ⟨a,prior,look,e⟩ := (selection _).mp chosen
+      exact ⟨a,c,prior,look,normal a look,e,fun l => miss (normal c l),miss⟩
+    · rintro ⟨a,c,prior,look,_,e,_,miss⟩
+      exact ⟨c,(selection _).mpr ⟨a,prior,look,e⟩,miss⟩
 
-/-- pp. 88–96。以可在语言实践中给出说明的步骤串联各层。
-每步给出的是用法资料的构造。以单一资料域表示各层，是解释者的编码。
-允许重组一层后再重组，仍可由最初资料算出结果。 -/
-def determines (use : T → W → X) (a b : T) :=
-  ∃ f : X → X, ∀ w, use b w = f (use a w)
+/-- Ch. 1, pp. 49–50, 89–91, 93–96. The induction unpacks each specification of use by means
+of the two relations of Figure 1.1. It presupposes only the exhibited finite family of
+specifications. -/
+theorem explicatingFurtherUses :
+    ∀ (V P : Type) (descriptive admissible : V → Prop) (elaborated explicates : V → V → Prop)
+      (specifies : V → P → Prop) (enough : P → V → Prop) (base : V) (levels : Nat → V) (n : Nat),
+      (descriptive base) → (elaborated ((levels 0)) base) → (explicates ((levels 0)) base) → (∀ (v
+      b : V), (descriptive b) → (elaborated v b) → (explicates v b) → (admissible v)) → (∀ (u v :
+      V) (p : P), (admissible u) → (specifies u p) → (enough p v) → (admissible v)) → (∀ (k :
+      Nat), k < n → (∃ (p : P), (specifies ((levels k)) p) ∧ (enough p ((levels (k + 1)))))) → (∀
+      (k : Nat), k ≤ n → (admissible ((levels k)))) := by
+  intro V P descriptive admissible elaborated explicates specifies enough base levels n d l x initial closure step k
+  induction k with
+  | zero =>
+    intro _
+    exact initial _ _ d l x
+  | succ k ih =>
+    intro bound
+    obtain ⟨p,h,g⟩ := step k bound
+    exact closure _ _ p (ih (Nat.le_of_succ_le bound)) h g
 
-theorem groundedUse (use : T → W → X) (step : T → T → Prop)
-    (build : ∀ a b, step a b → determines use a b) {a b : T}
-    (path : Chain step a b) : determines use a b := by
-  induction path with
-  | one e => exact build _ _ e
-  | more _ e ih =>
-    obtain ⟨f,hf⟩ := ih
-    obtain ⟨g,hg⟩ := build _ _ e
-    exact ⟨fun x => g (f x),fun w => (hg w).trans (congrArg g (hf w))⟩
-
-/-- 以本章区分回读第七章的指称问题。上层使用从底层确定，且两层都
-实际变化，仍能让一个日常所指不在科学候选中。尚未说明现实中的用法
-究竟如何生成，亦未从这里推出何物存在。 -/
-theorem useWithoutCoverage :
-    ∃ (use : Bool → Bool → Bool) (ordinary : Bool → Bool) (science : Unit → Bool),
-      determines use false true ∧ use false true ≠ use false false ∧
-      use true true ≠ use true false ∧ ¬imageCoverage ordinary science := by
-  obtain ⟨r,_,_,_,_,_,fail⟩ := changingAccess
-  exact ⟨fun t w => if t then !w else w,id,r true,⟨Bool.not,fun _ => rfl⟩,
-    (Ne.symm Bool.false_ne_true),Bool.false_ne_true,fail true⟩
+/-- Ch. 1, pp. 91–93. Brandom reports Rorty’s proposal about authority accorded to certain
+sincere first-person avowals. Overriding here concerns what the community lets count as
+contrary evidence. -/
+theorem defeasibilityOfPainAvowals :
+    ∀ (A E : Type) (sincerePain privileged : A → Prop) (cerebralEvidence formerlyOverrides
+      nowOverrides : A → E → Prop), (∀ (a : A) (e : E), (sincerePain a) → (privileged a) →
+      ¬formerlyOverrides a e) → (∃ (a : A) (e : E), (sincerePain a) ∧ (privileged a) ∧
+      (cerebralEvidence a e) ∧ (nowOverrides a e)) → (∃ (a : A) (e : E), (sincerePain a) ∧
+      (privileged a) ∧ (cerebralEvidence a e) ∧ ¬formerlyOverrides a e ∧ (nowOverrides a e)) ∧ ¬(∀
+      (a : A) (e : E), (sincerePain a) → (privileged a) → ¬nowOverrides a e) := by
+  intro A E sincere protectedFinding cerebral before after immunity change
+  obtain ⟨a,e,s,p,scan,o⟩ := change
+  exact ⟨⟨a,e,s,p,scan,immunity a e s p,o⟩,fun all => all a e s p o⟩
 
 end PhilosophyLean.Brandom.Categories
 
 namespace PhilosophyLean.Brandom.Observation
 
-open Practice
+/-- Ch. 2, pp. 103–105, cf. Ch. 3, pp. 124–125. The event is not inferred. Its content stands
+in inferential relations even if the occasion ends without further reasoning. -/
+theorem directlyElicitedJudgments :
+    ∀ (A C : Type) (content : A → C) (observation derived : A → Prop) (follows : C → C → Prop), (∃
+      (a : A), (observation a)) → (∀ (a : A), (observation a) → ¬derived a) → (∀ (a : A),
+      (observation a) → (∃ (p q : C), (follows p ((content a))) ∧ (follows ((content a)) q))) → (∃
+      (a : A) (p q : C), (observation a) ∧ ¬derived a ∧ (follows p ((content a))) ∧ (follows
+      ((content a)) q)) ∧ ¬(∀ (p q : C), ¬follows p q) := by
+  intro A C content observation derived follows h direct role
+  obtain ⟨a,report⟩ := h
+  obtain ⟨p,q,incoming,outgoing⟩ := role a report
+  exact ⟨⟨a,p,q,report,direct a report,incoming,outgoing⟩,fun none => none p _ incoming⟩
 
-variable {C S : Type}
+/-- Ch. 2, pp. 104–105, 114. Brandom separates inference ladenness from theory ladenness. The
+first premise ensures that the language has a concept in use. -/
+theorem conceptsWithBothUses :
+    ∀ (C U : Type) (applies direct inferred : C → U → Prop), (∃ (c : C), ∃ (u : U), (applies c u))
+      → (∀ (c : C), ∃ (u : U), (applies c u) ∧ (direct c u) ∧ ¬inferred c u) → (∀ (c : C) (u : U),
+      (applies c u) → (direct c u) → (∃ (v : U), (applies c v) ∧ (inferred c v))) → ¬(∃ (c : C), ∀
+      (u : U), (applies c u) → (inferred c u)) ∧ (∃ (c : C) (u v : U), (applies c u) ∧ (direct c
+      u) ∧ (applies c v) ∧ (inferred c v) ∧ u ≠ v) := by
+  intro C U applies direct inferred used every role
+  constructor
+  · rintro ⟨c,only⟩
+    obtain ⟨u,a,_,n⟩ := every c
+    exact n (only u a)
+  · obtain ⟨c,_⟩ := used
+    obtain ⟨u,a,d,n⟩ := every c
+    obtain ⟨v,b,i⟩ := role c u a d
+    exact ⟨c,u,v,a,d,b,i,fun e => n (e.symm ▸ i)⟩
 
-/-! 第二章 pp. 99–105。观察所得的判断可以没有推论发生史，同时有
-可作前提和结论的内容。把发生方式加在动作上，不把它加在内容上。 -/
-inductive Move (C : Type) where
-  | entry (p : C)
-  | step (p q : C)
+/-- Ch. 2, pp. 106–109. Brandom explains the collapse of iterated looks by the work already
+done on the first application. The comparison keeps scope fixed. -/
+theorem noFurtherEndorsementToWithhold :
+    ∀ (U C : Type) (committed : U → C → Prop) (looks : U → (C → Prop) → U) (u : U) (scope : C →
+      Prop), (∀ (v : U) (s : C → Prop) (p : C), (committed ((looks v s)) p) ↔ (committed v p) ∧ ¬s
+      p) → (∀ (p : C), (committed ((looks ((looks u scope)) scope)) p) ↔ (committed ((looks u
+      scope)) p)) ∧ (∀ (p : C), (scope p) → ¬(committed ((looks u scope)) p)) ∧ (∀ (p : C), ¬scope
+      p → ((committed ((looks u scope)) p) ↔ (committed u p))) := by
+  intro U C committed looks u scope rule
+  have cancel : ∀ p, scope p → ¬committed (looks u scope) p :=
+    fun p s h => ((rule u scope p).mp h).2 s
+  refine ⟨?_,cancel,?_⟩
+  · intro p
+    have outer := rule (looks u scope) scope p
+    exact ⟨fun h => (outer.mp h).1,fun h => outer.mpr ⟨h,((rule u scope p).mp h).2⟩⟩
+  · intro p n
+    exact ⟨fun h => ((rule u scope p).mp h).1,fun h => (rule u scope p).mpr ⟨h,n⟩⟩
 
-def onlyEntries (a : Move C) : Prop :=
-  match a with
-  | .entry _ => True
-  | .step _ _ => False
+/-- Ch. 2, pp. 107–108. The daylight judgment is accepted for this tie. Brandom describes the
+disposition as usually reliable and allows correction by independent evidence. -/
+theorem blueTieInElectricLight :
+    ∀ (T L : Type) (callsGreen blue green : T → L → Prop) (tie : T) (lamp daylight : L),
+      (callsGreen tie lamp) → (blue tie daylight) → ((blue tie daylight) → (blue tie lamp)) → (∀
+      (t : T) (l : L), (blue t l) → ¬green t l) → (blue tie lamp) ∧ ¬green tie lamp ∧ ¬(∀ (t : T)
+      (l : L), (callsGreen t l) → (green t l)) := by
+  intro T L calls blue green tie lamp day initial checked unchanged excludes
+  have b := unchanged checked
+  have n := excludes tie lamp b
+  exact ⟨b,n,fun all => n (all tie lamp initial)⟩
 
-/-- 取出前提作用这一项必要条件，解释者把“可用”记为可能的动作
-也在这个实践的动作库中。这里没有要求每次报告后当真作了推论。 -/
-def hasConsequences (permitted : Move C → Prop) :=
-  ∀ p, permitted (.entry p) → ∃ q, permitted (.step p q)
+/-- Ch. 2, pp. 108–110. This is the source of immunity to error that Brandom takes to make an
+appearance avowal unsuitable as an epistemic foundation. Partial scope requires a separate
+account. -/
+theorem noEvidenceFromAnEmptyCommitment :
+    ∀ (C : Type) (claim withheld falsehood : C → Prop) (supports : C → C → Prop), (∀ (p : C),
+      (claim p) → (withheld p)) → ¬(∃ (p : C), (claim p) ∧ ¬withheld p ∧ (falsehood p)) ∧ ¬(∃ (p q
+      : C), (claim p) ∧ ¬withheld p ∧ (supports p q)) := by
+  intro C claim withheld falsehood supports all
+  constructor
+  · rintro ⟨p,c,n,_⟩
+    exact n (all p c)
+  · rintro ⟨p,_,c,n,_⟩
+    exact n (all p c)
 
-theorem noBareReporting (permitted : Move C → Prop)
-    (role : hasConsequences permitted) (someReport : ∃ p, permitted (.entry p)) :
-    ¬∀ a, permitted a → onlyEntries a := by
-  obtain ⟨p,present⟩ := someReport
-  obtain ⟨q,h⟩ := role p present
-  exact fun all => all (.step p q) h
+/-- Ch. 2, pp. 109–110. The same withholding rule applies with the scope restricted to redness
+in (ii) and extended to existence in (iii). Conflict here records the effect of denying one of
+the two relevant commitments. -/
+theorem denyingTheAppleAndDenyingRed :
+    ∀ (U C : Type) (committed conflicts : U → C → Prop) (looks : U → (C → Prop) → U) (deny : C →
+      C) (apple red : C) (plain : U), apple ≠ red → (committed plain apple) → (committed plain
+      red) → (∀ (u : U) (s : C → Prop) (p : C), (committed ((looks u s)) p) ↔ (committed u p) ∧ ¬s
+      p) → (∀ (u : U) (p : C), (conflicts u ((deny p))) ↔ (committed u p)) → (∃ (second third :
+      U), second = (looks plain ((fun (p : C) => p = red))) ∧ third = (looks plain ((fun (p : C)
+      => p = red ∨ p = apple))) ∧ ((conflicts plain ((deny apple))) ∧ (conflicts second ((deny
+      apple))) ∧ ¬(conflicts third ((deny apple)))) ∧ ((conflicts plain ((deny red))) ∧
+      ¬(conflicts second ((deny red))) ∧ ¬(conflicts third ((deny red))))) := by
+  intro U C committed conflicts looks deny apple red plain distinct a r rule test
+  let quality := fun p => p = red
+  let both := fun p => p = red ∨ p = apple
+  have suspend : ∀ (s : C → Prop) p, s p → ¬conflicts (looks plain s) (deny p) := by
+    intro s p h c
+    exact ((rule plain s p).mp ((test _ p).mp c)).2 h
+  have survives : committed (looks plain quality) apple := (rule plain quality apple).mpr ⟨a,distinct⟩
+  exact ⟨looks plain quality,looks plain both,rfl,rfl,
+    ⟨(test _ _).mpr a,(test _ _).mpr survives,suspend both apple (Or.inr rfl)⟩,
+    (test _ _).mpr r,suspend quality red rfl,suspend both red (Or.inl rfl)⟩
 
-/-- pp. 104–105。同一批内容都既有非推论入口，又可充当前提或结论。
-借导言 autonomous_layer 验证内容集自足，同一模型的动作却不限于报告。 -/
-theorem reportableLanguage :
-    ∃ (permitted : Move Bool → Prop) (step : Bool → Bool → Prop),
-      (∀ p, permitted (.entry p)) ∧
-      (∀ p q, permitted (.step p q) ↔ step p q) ∧
-      (∀ p, ∃ q, q ≠ p ∧ step p q ∧ step q p) ∧
-      (∃ layer, (∀ p, layer p) ∧ (∀ p, layer p → permitted (.entry p)) ∧
-        closedUnder layer step) ∧
-      ¬∀ a, permitted a → onlyEntries a := by
-  let moves : Move Bool → Prop
-    | .entry _ => True
-    | .step p q => p ≠ q
-  let edge := fun p q : Bool => p ≠ q
-  have reverse (p : Bool) : ∃ q, q ≠ p ∧ edge p q ∧ edge q p := by
-    cases p
-    · exact ⟨true,by decide⟩
-    · exact ⟨false,by decide⟩
-  have ok : hasConsequences moves := by
-    intro p _
-    obtain ⟨q,_,pq,_⟩ := reverse p
-    exact ⟨q,pq⟩
-  obtain ⟨layer,all,sub,cl⟩ := (autonomous_layer (fun _ => True)
-    (fun p => moves (.entry p)) edge).mpr ⟨fun _ _ => trivial,fun _ _ _ _ => trivial⟩
-  exact ⟨moves,edge,fun _ => trivial,fun _ _ => Iff.rfl,reverse,
-    ⟨layer,fun p => all p trivial,sub,cl⟩,noBareReporting moves ok ⟨true,trivial⟩⟩
+/-- Ch. 2, p. 110. The sense-datum proposal licenses the move from a red look to an inner red
+particular. Brandom presses for an explanation of the resulting disparity in determinacy. -/
+theorem redWithoutAShade :
+    ∀ (O S : Type) (redParticular : O → Prop) (hasShade : O → S → Prop) (looksShade : S → Prop)
+      (looksRed : Prop), looksRed → (∀ (s : S), ¬looksShade s) → (∀ (x : O), (redParticular x) →
+      (∃ (s : S), (hasShade x s))) → (looksRed → (∃ (x : O), (redParticular x))) → (∃ (x : O) (s :
+      S), (redParticular x) ∧ (hasShade x s) ∧ ¬looksShade s) := by
+  intro O S red shade looks looksRed generic none definite datum
+  obtain ⟨x,r⟩ := datum generic
+  obtain ⟨s,h⟩ := definite x r
+  exact ⟨x,s,r,h,none s⟩
 
-/-! pp. 105–110。把诱发的反应和由这次发言承担的内容分开。掩去一个
-承诺不等于承诺其否定。用法的部分分析不声称排除其他可能的学习路线。 -/
-structure Performance (C : Type) where
-  inclination : C → Prop
-  undertakes : C → Prop
+/-- Ch. 2, pp. 105–109, cf. Ch. 3, p. 126. The dependence is conditional on Sellars’s account
+of the practice. Brandom notes on page 106 that the parable is not a proof about every
+possible route of acquisition. -/
+theorem withholdingAnAvailableClaim :
+    ∀ (A C : Type) (usesLooks canJudge canWithhold : A → C → Prop), (∀ (a : A) (p : C), (usesLooks
+      a p) → (canWithhold a p)) → (∀ (a : A) (p : C), (canWithhold a p) → (canJudge a p)) → (∀ (a
+      : A) (p : C), (usesLooks a p) → (canJudge a p) ∧ (canWithhold a p)) ∧ (∀ (a : A), (∃ (p :
+      C), (usesLooks a p)) → (∃ (p : C), (usesLooks a p) ∧ (canJudge a p))) := by
+  intro A C uses canJudge canWithhold account needs
+  have corresponding : ∀ a p, uses a p → canJudge a p := fun a p u => needs a p (account a p u)
+  refine ⟨fun a p u => ⟨corresponding a p u,account a p u⟩,?_⟩
+  rintro a ⟨p,u⟩
+  exact ⟨p,u,corresponding a p u⟩
 
-def holdsBack (a : Performance C) (scope : C → Prop) : Performance C :=
-  ⟨a.inclination,fun c => a.undertakes c ∧ ¬scope c⟩
+/-- Ch. 2, pp. 111–113. The proof extracts the minimal consequence of Brandom’s holism. It
+says nothing about whether all the required concepts are acquired at once. -/
+theorem otherConceptsNeeded :
+    ∀ (C : Type) (grasp : C → Prop) (needs : C → C → Prop), (∀ (p : C), (grasp p) → (∃ (q : C),
+      (needs p q) ∧ p ≠ q)) → (∀ (p q : C), (grasp p) → (needs p q) → (grasp q)) → ¬(∃ (p : C), ∀
+      (q : C), (grasp q) ↔ q = p) := by
+  intro C grasp needs further mastery
+  rintro ⟨p,only⟩
+  have g := (only p).mpr rfl
+  obtain ⟨q,n,d⟩ := further p g
+  exact d ((only q).mp (mastery p q g n)).symm
 
-/-- 同一作用域再用一次，承诺没有进一步变化。 -/
-theorem looksTwice (a : Performance C) (scope : C → Prop) :
-    (holdsBack a scope).inclination = a.inclination ∧
-    ∀ c, (holdsBack (holdsBack a scope) scope).undertakes c ↔
-      (holdsBack a scope).undertakes c :=
-  ⟨rfl,fun _ => ⟨fun h => h.1,fun h => ⟨h,h.2⟩⟩⟩
+/-- Ch. 2, pp. 112–113. Recognition concerns capacity to undertake this obligation. The
+supposition that the two sign the same repayment schedule makes the effect of the banking
+example explicit. It supplies no general rule of law. -/
+theorem signingForThirtyYears :
+    ∀ (A P : Type) (understandsBetter : A → A → Prop) (signs recognized : A → Prop) (scheduled : P
+      → Prop) (liable : A → P → Prop) (seventeen twentyTwo : A), (∃ (p : P), (scheduled p)) → (∀
+      (a : A) (p : P), (scheduled p) → ((liable a p) ↔ (signs a) ∧ (recognized a))) → (signs
+      seventeen) → (signs twentyTwo) → (understandsBetter seventeen twentyTwo) → ¬recognized
+      seventeen → (recognized twentyTwo) → (∀ (p : P), (scheduled p) → (liable twentyTwo p) ∧
+      ¬liable seventeen p) ∧ (∃ (a b : A) (p : P), (signs a) ∧ (signs b) ∧ (understandsBetter a b)
+      ∧ (scheduled p) ∧ (liable b p) ∧ ¬liable a p) := by
+  intro A P better signs recognized scheduled liable young older due rule y o understands notYet yes
+  have terms : ∀ p, scheduled p → liable older p ∧ ¬liable young p := by
+    intro p h
+    exact ⟨(rule older p h).mpr ⟨o,yes⟩,fun l => notYet ((rule young p h).mp l).2⟩
+  obtain ⟨p,h⟩ := due
+  exact ⟨terms,young,older,p,y,o,understands,h,terms p h⟩
 
-/-- pp. 107–108。把在日光下的可靠性与在店内的出错分开。
-借此回看第一批模型 reliable 的全域双条件，那一强条件不适用于本例。 -/
-theorem shop :
-    ∃ (daylight green answer : Bool × Bool → Prop),
-      (∀ x, daylight x → (answer x ↔ green x)) ∧
-      (∃ x, daylight x ∧ answer x) ∧ (∃ x, daylight x ∧ ¬answer x) ∧
-      (∃ x y, ¬daylight x ∧ daylight y ∧ x.2 = y.2 ∧
-         answer x ∧ ¬green x ∧ ¬answer y) ∧
-      ¬reliable ⟨answer,True,answer⟩ green := by
-  let d := fun s : Bool × Bool => s.1 = true
-  let g := fun s : Bool × Bool => s.2 = true
-  let a := fun s : Bool × Bool => g s ∨ s.1 = false
-  refine ⟨d,g,a,?_,⟨(true,true),rfl,Or.inl rfl⟩,⟨(true,false),rfl,by decide⟩,
-    ⟨(false,false),(true,false),Bool.false_ne_true,rfl,rfl,Or.inr rfl,
-      Bool.false_ne_true,by decide⟩,?_⟩
-  · intro s h
-    exact ⟨fun w => w.elim id (fun e => (Bool.false_ne_true (e.symm.trans h)).elim),
-      Or.inl⟩
-  · exact fun h => Bool.false_ne_true ((h (false,false)).mp (Or.inr rfl))
+/-- Ch. 2, pp. 112, 115–118. Page 117 restricts independence to the two components involved in
+particular concepts. The preservation assumptions concern the earlier skills of the two
+learners. -/
+theorem learningGreenAndSeeingMesons :
+    ∀ (L C T : Type) (responds grasps : T → L → C → Prop) (novice physicist : L) (green meson : C)
+      (early trained : T), (responds early novice green) → ¬grasps early novice green → (grasps
+      early physicist meson) → ¬responds early physicist meson → ((responds early novice green) →
+      (responds trained novice green)) → ((grasps early physicist meson) → (grasps trained
+      physicist meson)) → (grasps trained novice green) → (responds trained physicist meson) → (∃
+      (l : L) (c : C), (responds early l c) ∧ ¬grasps early l c ∧ (responds trained l c) ∧ (grasps
+      trained l c)) ∧ (∃ (l : L) (c : C), (grasps early l c) ∧ ¬responds early l c ∧ (grasps
+      trained l c) ∧ (responds trained l c)) := by
+  intro L C T responds grasps novice physicist green meson early trained says lacks knows unable keepR keepG learnt trainedEye
+  exact ⟨⟨novice,green,says,lacks,keepR says,learnt⟩,
+    physicist,meson,knows,unable,keepG knows,trainedEye⟩
 
-/-- 不能因这一承诺出错，只因没有作它。由此也就失去了由这一承诺
-出发的推论路径。这里排除空前提推演，只追踪取自本次发言的前提。 -/
-theorem noFoundation (a : Performance C) (actual : C → Prop) (infer : C → C → Prop) :
-    let b := holdsBack a (fun _ => True)
-    (¬∃ p, b.undertakes p ∧ ¬actual p) ∧
-      ¬∃ p q, b.undertakes p ∧ Chain infer p q := by
-  intro b
-  exact ⟨fun ⟨_,h,_⟩ => h.2 trivial,fun ⟨_,_,h,_⟩ => h.2 trivial⟩
+/-- Ch. 2, pp. 114–116. The size predicate records an inferential consequence of applying the
+concept. Citing the trail as a reason does not reconstruct the causal history of the original
+utterance. -/
+theorem muMesonAndHookedTrail :
+    ∀ (C A : Type) (content : A → C) (derived : A → Prop) (justifies : C → C → Prop)
+      (entailsMuchSmallerThanFinger : C → Prop) (meson trail : C) (report : A), (content report) =
+      meson → ¬derived report → (justifies trail meson) → (entailsMuchSmallerThanFinger meson) →
+      ¬entailsMuchSmallerThanFinger trail → (content report) ≠ trail ∧ (∃ (p : C), (justifies p
+      ((content report))) ∧ ¬derived report) ∧ ¬(∀ (a : A), (∃ (p : C), (justifies p ((content
+      a)))) → (derived a)) := by
+  intro C A content derived justifies size meson trail report what direct reason small no
+  have r : justifies trail (content report) := what.symm ▸ reason
+  have d : content report ≠ trail := fun h => no ((what.symm.trans h) ▸ small)
+  exact ⟨d,⟨trail,r,direct⟩,fun all => direct (all report ⟨trail,r⟩)⟩
 
-/-- pp. 109–110。false 表“有苹果”，true 表“是红的”。
-用哪个否定可同当前承诺冲突，逐项检查三种句式。 -/
-theorem appleScopes :
-    let full : Performance Bool := ⟨fun _ => True,fun _ => True⟩
-    let quality := holdsBack full (fun c => c = true)
-    let whole := holdsBack full (fun _ => True)
-    (full.inclination = quality.inclination ∧ quality.inclination = whole.inclination) ∧
-    (full.undertakes false ∧ quality.undertakes false ∧ ¬whole.undertakes false) ∧
-    (full.undertakes true ∧ ¬quality.undertakes true ∧ ¬whole.undertakes true) := by
-  intro full quality whole
-  exact ⟨⟨rfl,rfl⟩,⟨trivial,⟨trivial,Bool.false_ne_true⟩,fun h => h.2 trivial⟩,
-    trivial,fun h => h.2 rfl,fun h => h.2 trivial⟩
+/-- Ch. 2, pp. 115, 117–118. Brandom argues against a self-sufficient game with only
+theoretical concepts. On page 118 he leaves open whether an isolated region such as pure
+mathematics could be inferentially insulated. -/
+theorem hearingAnInterlocutor :
+    ∀ (L C : Type) (converses : L → Prop) (hearsAsSaid direct grasps : L → C → Prop), (∀ (l : L),
+      (converses l) → (∃ (p : C), (hearsAsSaid l p))) → (∀ (l : L) (p : C), (hearsAsSaid l p) →
+      (direct l p) ∧ (grasps l p)) → (∀ (l : L), (converses l) → (∃ (p : C), (direct l p) ∧
+      (grasps l p)) ∧ ¬(∀ (p : C), (grasps l p) → ¬direct l p)) := by
+  intro L C converses hears direct grasps uptake role l talk
+  obtain ⟨p,h⟩ := uptake l talk
+  obtain ⟨d,g⟩ := role l p h
+  exact ⟨⟨p,d,g⟩,fun all => all p g d⟩
 
-/-- p. 110。对象在每个候选状况都有确定色调，两种色调的析取在所有
-候选状况成立，仍没有单一色调在所有状况成立。以共同保留项模拟可
-负责的报告精度；实际对象有确定色调不意味着观察者可一一分辨。 -/
-theorem genericLook :
-    ∃ shade : Bool → Bool → Prop,
-      (∀ w, ∃ s, shade w s ∧ ∀ t, shade w t → t = s) ∧
-      (∀ w, shade w true ∨ shade w false) ∧ ¬∃ s, ∀ w, shade w s := by
-  refine ⟨fun w s => s = w,fun w => ⟨w,rfl,fun _ h => h⟩,?_,?_⟩
-  · intro w
-    cases w <;> decide
-  · rintro ⟨s,h⟩
-    exact Bool.false_ne_true ((h false).symm.trans (h true))
-
-/-- pp. 106–109。一次可行的学习次序不决定所有学习次序。
-两种假想训练都在末尾具备两项能力。第二种只检验逻辑蕴涵，
-并没有给出现实中独立习得“看似”的解释。 -/
-theorem learningOrderGap :
-    ∃ (learn : Bool → Bool → Nat), (∀ plan c, learn plan c ≤ 1) ∧
-      learn true false < learn true true ∧ ¬∀ plan, learn plan false ≤ learn plan true := by
-  let learn : Bool → Bool → Nat := fun plan c : Bool => if plan == c then 1 else 0
-  refine ⟨learn,?_,by decide,fun h => Nat.not_succ_le_zero _ (h false)⟩
-  intro a b
-  simp only [learn]
-  cases a <;> cases b <;> decide
-
-/-! pp. 111–113。把掌握的推论联系与共同体是否据此赋予权威分开。
-社群识别阈值的读法由布兰顿提出。年龄及熟练程度并非逻辑充分条件。 -/
-theorem oneWordInsufficient (mastered : C → Prop) (needs : C → C → Prop)
-    (links : ∀ p, mastered p → ∃ q, q ≠ p ∧ needs p q)
-    (practice : closedUnder mastered needs) :
-    ¬∃ p, mastered p ∧ ∀ q, mastered q → q = p := by
-  rintro ⟨p,h,alone⟩
-  obtain ⟨q,ne,edge⟩ := links p h
-  exact ne (alone q (practice _ _ h edge))
-
-/-- 同一责任分配可以承认较不熟练者而不承认较熟练者。
-这种分配就无法由单一熟练度下界恢复。这里只检验签约类比的形式。 -/
-theorem recognitionNotSkill :
-    ∃ (skill : Bool → Nat) (trusted : Bool → Prop),
-      skill false < skill true ∧ trusted false ∧ ¬trusted true ∧
-      ¬∃ k, ∀ x, trusted x ↔ k ≤ skill x := by
-  let s := fun x : Bool => if x then 2 else 1
-  refine ⟨s,fun x => x = false, by decide,rfl,Ne.symm Bool.false_ne_true,?_⟩
-  rintro ⟨k,h⟩
-  have le : s false ≤ s true := by decide
-  exact Bool.false_ne_true (((h true).mpr (Nat.le_trans ((h false).mp rfl) le)).symm)
-
-/-! pp. 114–119。理论项既有的推论地位不随增加观察入口而消失。
-把单个概念的两项能力放在更大的语言实践中检验。 -/
-structure Ability (C : Type) where
-  direct : C → Prop
-  reasons : C → Prop
-
-def observes (a : Ability C) (c : C) := a.direct c ∧ a.reasons c
-
-/-- 这里只规定在某处已有进入理由活动的观察。没有把每一项都规定为可观察。 -/
-def anchored (a : Ability C) := ∃ c, observes a c
-
-theorem localIndependence :
-    ∃ a : Bool → Bool → Ability Bool,
-      (∀ i j, anchored (a i j)) ∧
-      (∀ i j, (a i j).direct true ↔ i = true) ∧
-      (∀ i j, (a i j).reasons true ↔ j = true) ∧
-      observes (a true true) true ∧
-      ¬observes (a true false) true ∧ ¬observes (a false true) true := by
-  let a := fun i j : Bool => Ability.mk
-    (fun c : Bool => if c then i = true else True)
-    (fun c : Bool => if c then j = true else True)
-  exact ⟨a,fun _ _ => ⟨false,trivial,trivial⟩,fun _ _ => Iff.rfl,
-    fun _ _ => Iff.rfl,⟨rfl,rfl⟩,fun h => Bool.false_ne_true h.2,
-    fun h => Bool.false_ne_true h.1⟩
-
-/-- pp. 115–116。云室例只模拟一个受限场合。相同的命中记录可伴随
-不同的后果。举证时的回退关系另列，未把这一关系写成一切时候有效的
-传递链。下游差别取词项的一步后果而非任意长的证明。 -/
-theorem trailAndParticle :
-    ∃ (hit : Bool → Bool → Prop) (marksSmall : Bool → Prop)
-      (canDefend : Bool → Bool → Prop),
-      (∀ s, hit s true ↔ hit s false) ∧ hit true true ∧ ¬hit false true ∧
-      canDefend false true ∧ marksSmall true ∧ ¬marksSmall false ∧
-      ¬∃ d : (Bool → Prop) → Prop, ∀ c, marksSmall c ↔ d (fun s => hit s c) := by
-  refine ⟨fun s _ => s = true,fun c => c = true,
-    fun c d => c = false ∧ d = true,fun _ => Iff.rfl,rfl,Bool.false_ne_true,
-    ⟨rfl,rfl⟩,rfl,Bool.false_ne_true,?_⟩
-  rintro ⟨d,h⟩
-  exact Bool.false_ne_true ((h false).mpr ((h true).mp rfl))
-
-/-- pp. 117–118。若交谈要求能对别人的发话作概念性回应，且那类
-回应有直接入口，便不能整个实践都只靠推论。第二个条件并非逻辑真理。 -/
-theorem conversationalAnchor (a : Ability C) (uptake : C → Prop)
-    (conversation : ∃ c, uptake c) (conceptual : ∀ c, uptake c → a.reasons c)
-    (immediate : ∀ c, uptake c → a.direct c) :
-    anchored a ∧ ¬∀ c, a.reasons c → ¬a.direct c := by
-  obtain ⟨c,h⟩ := conversation
-  exact ⟨⟨c,immediate c h,conceptual c h⟩,
-    fun bad => bad c (conceptual c h) (immediate c h)⟩
-
-/-- 让两组各含两个互相有推论联系的概念，取一组为理论项。
-全局有非推论入口仍不保证每个分区都能沿推论连回观察。
-这里对称地记录相联关系，排除任意有限长度的跨组路径。 -/
-theorem insulatedRegion :
-    ∃ (a : Ability (Bool × Bool)) (edge : Bool × Bool → Bool × Bool → Prop),
-      anchored a ∧ (∀ x, a.reasons x) ∧
-      (∀ x, ∃ y, y ≠ x ∧ edge x y ∧ edge y x) ∧
-      (∃ x, ¬a.direct x) ∧
-      ∀ x y, ¬a.direct x → a.direct y → ¬Chain edge x y := by
-  let a : Ability (Bool × Bool) := ⟨fun x => x.1 = true,fun _ => True⟩
-  let edge := fun x y : Bool × Bool => x.1 = y.1 ∧ x.2 ≠ y.2
-  refine ⟨a,edge,⟨(true,true),rfl,trivial⟩,fun _ => trivial,?_,
-    ⟨(false,true),Bool.false_ne_true⟩,?_⟩
-  · rintro ⟨c,b⟩
-    have ne : (!b) ≠ b := by cases b <;> decide
-    exact ⟨(c,!b),fun h => ne (congrArg Prod.snd h),
-      ⟨rfl,Ne.symm ne⟩,rfl,ne⟩
-  · intro x y n obs path
-    have closed : closedUnder (fun z => z.1 = x.1) edge :=
-      fun _ _ h e => e.1.symm.trans h
-    exact reportFragment (x := x) (y := y) (part := fun z => z.1 = x.1) rfl
-      (fun h => n (h.symm.trans obs)) path closed
+/-- Ch. 2, pp. 118–119. The exact sorting is a supposition Brandom makes about his possible
+training. He raises doubts about extending it to concepts such as courage and cruelty. -/
+theorem sortingThePotsherds :
+    ∀ (S N : Type) (pile renamed : S → N → Prop) (toltec aztec : S → Prop) (engages grasp : N →
+      Prop) (ping pong toltecName aztecName : N), (∀ (s : S), ((pile s ping) ↔ (toltec s)) ∧
+      ((pile s pong) ↔ (aztec s))) → (∀ (s : S), ((renamed s toltecName) ↔ (pile s ping)) ∧
+      ((renamed s aztecName) ↔ (pile s pong))) → (∀ (n : N), (grasp n) → (engages n)) → ¬engages
+      toltecName → ¬engages aztecName → (∀ (s : S), ((renamed s toltecName) ↔ (toltec s)) ∧
+      ((renamed s aztecName) ↔ (aztec s))) ∧ ¬grasp toltecName ∧ ¬grasp aztecName := by
+  intro S N pile renamed toltec aztec engages grasp ping pong t a correct relabel need nt na
+  refine ⟨fun s => ?_,fun g => nt (need t g),fun g => na (need a g)⟩
+  exact ⟨(relabel s).1.trans (correct s).1,(relabel s).2.trans (correct s).2⟩
 
 end PhilosophyLean.Brandom.Observation
 
 namespace PhilosophyLean.Brandom.Empiricism
 
-open Practice Categories Observation
+/-- Ch. 3, pp. 123–126. The color-blind speaker in Brandom’s example can reason with green but
+lacks this visual discrimination. The parrot has the discrimination without the inferential
+ability. -/
+theorem greenForColorBlindSpeakers :
+    ∀ (A : Type) (discriminates reasonsWithGreen observesGreen : A → Prop) (parrot colorBlind :
+      A), (∀ (a : A), (observesGreen a) → (discriminates a) ∧ (reasonsWithGreen a)) →
+      (discriminates parrot) → ¬reasonsWithGreen parrot → (reasonsWithGreen colorBlind) →
+      ¬discriminates colorBlind → ¬observesGreen parrot ∧ ¬observesGreen colorBlind ∧ ¬(∀ (a : A),
+      (discriminates a) → (observesGreen a)) ∧ ¬(∀ (a : A), (reasonsWithGreen a) → (observesGreen
+      a)) := by
+  intro A discr reasons reports parrot speaker both p nr r nd
+  have np : ¬reports parrot := fun h => nr (both parrot h).2
+  have ns : ¬reports speaker := fun h => nd (both speaker h).1
+  exact ⟨np,ns,fun sufficient => np (sufficient _ p),fun sufficient => ns (sufficient _ r)⟩
 
-variable {W X C : Type}
+/-- Ch. 3, pp. 123, 126, 131. The existence of such a connection is the missing premise
+Brandom identifies. He does not attribute this extended argument to Sellars. -/
+theorem dependenceOnPrimaryQualities :
+    ∀ (V C : Type) (masters : V → C → Prop) (primary secondary : C → Prop) (requires : C → C →
+      Prop), (∀ (p : C), (primary p) → ¬secondary p) → (∀ (v : V) (p q : C), (masters v p) →
+      (requires p q) → (masters v q)) → (∀ (v : V), (∃ (p : C), (masters v p) ∧ (secondary p)) →
+      (∃ (r q : C), (masters v r) ∧ (requires r q) ∧ (primary q))) → ¬(∃ (v : V), (∃ (p : C),
+      (masters v p)) ∧ (∀ (p : C), (masters v p) → (secondary p))) := by
+  intro V C masters primary secondary requires apart closure bridge
+  rintro ⟨v,⟨p,m⟩,only⟩
+  obtain ⟨r,q,mr,need,first⟩ := bridge v ⟨p,m,only p m⟩
+  exact apart q first (only q (closure v r q mr need))
 
-/-- 第三章 pp. 124–126。将一项“看似”的用法追到一项确曾可作的
-客观报告。两次动作不必发生在同一场合。依赖规则取自本书对约翰的解释。
-若这一规则只对有些人有效，结论也只能涉及这些人的实践。 -/
-inductive Idiom (C : Type) where
-  | seems (c : C)
-  | actual (c : C)
+/-- Ch. 3, pp. 127–128. This is a logical illustration of Brandom’s point about the expressive
+limits of extensional conditionals on actual experiences. -/
+theorem turningAndCuttingNotPerformed :
+    ∀ (T : Type) (turn cut redBack whiteInside : T → Prop), (∀ (t : T), ¬turn t ∧ ¬cut t) → (∀ (t
+      : T), (turn t) → (redBack t)) ∧ (∀ (t : T), (turn t) → ¬redBack t) ∧ (∀ (t : T), (cut t) →
+      (whiteInside t)) ∧ (∀ (t : T), (cut t) → ¬whiteInside t) := by
+  intro T turn cut red white absent
+  exact ⟨fun t h => ((absent t).1 h).elim,fun t h => ((absent t).1 h).elim,fun t h => ((absent t).2 h).elim,fun t h => ((absent t).2 h).elim⟩
 
-def shopMoves (answer : W → C → Prop) (withhold : W → Prop) : Idiom C → Prop
-  | .seems c => ∃ w, answer w c ∧ withhold w
-  | .actual c => ∃ w, answer w c ∧ ¬withhold w
+/-- Ch. 3, pp. 127–129. The consistency assumption concerns a feasible intervention. Chapter 3
+emphasizes this modal demand before taking up Sellars’s point about specifying the antecedent. -/
+theorem appleBackAndCounterfactuals :
+    ∀ (T : Type) (turn cut redBack whiteInside : T → Prop) (would : (T → Prop) → (T → Prop) →
+      Prop), (∀ (t : T), ¬turn t ∧ ¬cut t) → (would turn redBack) → (would cut whiteInside) →
+      ((would turn redBack) → ¬(would turn ((fun (t : T) => ¬redBack t)))) → ((would cut
+      whiteInside) → ¬(would cut ((fun (t : T) => ¬whiteInside t)))) → ¬(∀ (r : T → Prop), (would
+      turn r) ↔ (∀ (t : T), (turn t) → (r t))) ∧ ¬(∀ (r : T → Prop), (would cut r) ↔ (∀ (t : T),
+      (cut t) → (r t))) := by
+  intro T turn cut red white would absent yes whiteFlesh onTurning onCutting
+  obtain ⟨_,no,_,dark⟩ := turningAndCuttingNotPerformed T turn cut red white absent
+  constructor
+  · exact fun translate => onTurning yes ((translate (fun t => ¬red t)).mpr no)
+  · exact fun translate => onCutting whiteFlesh ((translate (fun t => ¬white t)).mpr dark)
 
-theorem appearanceDependence (answer : W → C → Prop) (withhold : W → Prop)
-    (training : ∀ w c, answer w c → ∃ v, answer v c ∧ ¬withhold v)
-    (exampleUse : ∃ c, shopMoves answer withhold (.seems c)) :
-    (∃ c, shopMoves answer withhold (.seems c) ∧ shopMoves answer withhold (.actual c)) ∧
-    ¬∀ m, shopMoves answer withhold m → ∃ c, m = .seems c := by
-  obtain ⟨c,h⟩ := exampleUse
-  have a : shopMoves answer withhold (.actual c) := by
-    obtain ⟨w,yes,_⟩ := h
-    exact training w c yes
-  refine ⟨⟨c,h,a⟩,?_⟩
-  intro only
-  obtain ⟨_,e⟩ := only (.actual c) a
-  cases e
+/-- Ch. 3, pp. 128–131. The meter example targets an instrumentalist reconstruction. The claim
+about all adequate specifications is Brandom’s substantive premise. -/
+theorem specifyingTheMeter :
+    ∀ (V C : Type) (theoretical : V → Prop) (usesBefore usesAfter : C → V → Prop) (meterTest : C →
+      Prop), (∃ (c : C), (meterTest c) ∧ (∀ (v : V), (usesAfter c v) → ¬theoretical v)) → (∀ (c :
+      C), (meterTest c) → (∃ (v : V), (usesBefore c v) ∧ (theoretical v))) → (∃ (c : C),
+      (meterTest c) ∧ (∀ (v : V), (usesAfter c v) → ¬theoretical v) ∧ (∃ (v : V), (usesBefore c v)
+      ∧ (theoretical v))) ∧ ¬(∃ (c : C), (meterTest c) ∧ (∀ (v : V), (usesBefore c v) ∨ (usesAfter
+      c v) → ¬theoretical v)) := by
+  intro V C theoretical before after meter witness need
+  obtain ⟨c,m,obs⟩ := witness
+  refine ⟨⟨c,m,obs,need c m⟩,?_⟩
+  rintro ⟨d,h,gone⟩
+  obtain ⟨v,b,t⟩ := need d h
+  exact gone v (.inl b) t
 
-/-- pp. 126、131。给每项第二性质概念配上“看似”用法，还不保证跨向
-第一性质。沿用导言的内部依赖模型，检查这里欠缺的跨界条件。 -/
-theorem secondaryLimit :
-    ∃ (quality look : Option Bool → Prop) (needs : Option Bool → Option Bool → Prop),
-      quality (some true) ∧ ¬quality none ∧
-      (∀ x, quality x ↔ look x) ∧
-      (∀ x, quality x → ∃ y, y ≠ x ∧ needs x y) ∧
-      ∀ x y, quality x → Chain needs x y → quality y := by
-  obtain ⟨p,e,a,b,c,d⟩ := dependence_among_reports
-  exact ⟨p,p,e,a,b,fun _ => Iff.rfl,c,d⟩
+/-- Ch. 3, pp. 134–136, 140–142. Page 136 distinguishes doing something from making a
+statement. The commitment rule and the possibility of lacking the words come from Brandom’s
+reconstruction on page 141. -/
+theorem endorsingCopperInferences :
+    ∀ (A C : Type) (practices : A → C → C → Prop) (committed says canFormulate : A → C → Prop)
+      (pureCopper conducts law : C), (∀ (a : A), (practices a pureCopper conducts) ↔ (committed a
+      law)) → (∀ (a : A) (p : C), (says a p) → (committed a p) ∧ (canFormulate a p)) → (∃ (a : A),
+      (practices a pureCopper conducts) ∧ ¬canFormulate a law) → (∀ (a : A), (says a law) →
+      (practices a pureCopper conducts)) ∧ (∃ (a : A), (practices a pureCopper conducts) ∧
+      (committed a law) ∧ ¬says a law) := by
+  intro A C practices committed says canFormulate pureCopper conducts law joint asserts witness
+  obtain ⟨a,h,absent⟩ := witness
+  exact ⟨fun b s => (joint b).mpr (asserts b law s).1,
+    a,h,(joint a).mp h,fun s => absent (asserts a law s).2⟩
 
-/-- pp. 127–130。输入可包括任意长的实际记录。只要两个安排在
-这些记录上一致、在未实行的观察上不同，就连经任意中间编码也无法
-恢复该反事实。这比只排除某种外延连接词强，但有赖于成对见证。 -/
-theorem missingObservation {Y : Type} (record : W → X) (wouldSee : W → Prop)
-    (gap : ∃ u v, record u = record v ∧ wouldSee u ∧ ¬wouldSee v) :
-    ¬∃ (encode : X → Y) (read : Y → Prop), ∀ w, wouldSee w ↔ read (encode (record w)) := by
-  rintro ⟨f,p,h⟩
-  obtain ⟨u,v,e,y,n⟩ := gap
-  have yes := (h u).mp y
-  rw [e] at yes
-  exact n ((h v).mpr yes)
+/-- Ch. 3, pp. 138–140. The weather connection is taken for the ordinary cases of the example.
+Sellars’s point about what is conveyed is interpreted through the embedding test by Brandom. -/
+theorem clearSkyInAnAntecedent :
+    ∀ (W : Type) (clear raining assertsClear believesClear : W → Prop), (∀ (w : W), (clear w) →
+      ¬raining w) → (∀ (w : W), (assertsClear w) → (believesClear w)) → (∃ (w : W), (clear w) ∧
+      ¬believesClear w) → (∃ (w : W), (clear w) ∧ ¬raining w ∧ ¬assertsClear w) ∧ ¬(∀ (w : W),
+      (clear w) → (believesClear w)) := by
+  intro W clear rain asserts believes weather sincerity witness
+  obtain ⟨w,c,n⟩ := witness
+  exact ⟨⟨w,c,weather w c,fun a => n (sincerity w a)⟩,fun all => n (all w c)⟩
 
-/-- pp. 127–128。苹果只见正面的两条历史。未看的背面是一个额外索引，
-不能据此反过来判定现实中任何两种此类历史都允许。 -/
-theorem unseenSide :
-    ∃ (record : Bool → Nat → Bool) (wouldSee : Bool → Prop),
-      (∀ n, record true n = record false n) ∧
-      ¬∃ (f : (Nat → Bool) → Bool) (p : Bool → Prop),
-        ∀ w, wouldSee w ↔ p (f (record w)) := by
-  let log := fun (_ : Bool) (n : Nat) => n == 0
-  let back := fun w : Bool => w = true
-  exact ⟨log,back,fun _ => rfl,missingObservation log back
-    ⟨true,false,rfl,rfl,Bool.false_ne_true⟩⟩
+/-- Ch. 3, pp. 141–142. The predicate records continued support for the inference under an
+extra hypothesis, not whether a date or a beetle causes a chase. -/
+theorem tuesdayAndTheDistantBeetle :
+    ∀ (C : Type) (follows : (C → Prop) → C → Prop) (base : C → Prop) (chase tuesday beetleMoves
+      heartStops : C), (follows base chase) → (follows ((fun (p : C) => (base p) ∨ p = tuesday))
+      chase) → (follows ((fun (p : C) => (base p) ∨ p = beetleMoves)) chase) → ¬(follows ((fun (p
+      : C) => (base p) ∨ p = heartStops)) chase) → (∃ (p : C), (follows ((fun (q : C) => (base q)
+      ∨ q = p)) chase)) ∧ (∃ (p : C), ¬(follows ((fun (q : C) => (base q) ∨ q = p)) chase)) ∧ ¬(∀
+      (s t : C → Prop) (q : C), (follows s q) → (∀ (p : C), (s p) → (t p)) → (follows t q)) ∧ (∀
+      (p : C), p = tuesday ∨ p = beetleMoves → (follows ((fun (q : C) => (base q) ∨ q = p))
+      chase)) := by
+  intro C follows base chase tuesday beetle heart ordinary day move stopped
+  refine ⟨⟨tuesday,day⟩,⟨heart,stopped⟩,?_,?_⟩
+  · intro monotone
+    exact stopped (monotone base _ chase ordinary (fun _ h => .inl h))
+  · intro p which
+    rcases which with rfl|rfl
+    · exact day
+    · exact move
 
-/-- pp. 128–131。右边的后件已经可用观察记录说出，不代表条件句所需
-的适用场合也由观察资料决定。用不同的“此前”与“此后”记录，避免
-以所求结果倒选前件。 -/
-theorem antecedentStillNeeded :
-    ∃ (before after : Bool × Bool → Bool) (ready result : Bool × Bool → Prop),
-      (∃ q : Bool → Prop, ∀ w, result w ↔ q (after w)) ∧
-      (∀ w, ready w → result w) ∧
-      ¬∃ sel : Bool → Prop, (∀ w, ready w → sel (before w)) ∧
-        ∀ w, sel (before w) → result w := by
-  let a := fun w : Bool × Bool => w.1 = true ∧ w.2 = true
-  let b := fun w : Bool × Bool => w.2 = true
-  refine ⟨Prod.fst,Prod.snd,a,b,⟨fun v => v = true,fun _ => Iff.rfl⟩,fun _ h => h.2,?_⟩
-  intro h
-  exact Bool.false_ne_true ((antecedentCriterion Prod.fst a b).mp h
-    (true,true) (true,false) ⟨rfl,rfl⟩ rfl)
+/-- Ch. 3, pp. 141–142. The two correspondences are taken separately from page 142. They let
+one follow through the same combination of statuses. -/
+theorem statusOfALawAndOfAnInference :
+    ∀ (I L : Type) (law : I → L) (committed entitled : I → Prop) (committedToLaw entitledToLaw : L
+      → Prop), (∀ (i : I), (committed i) ↔ (committedToLaw ((law i)))) → (∀ (i : I), (entitled i)
+      ↔ (entitledToLaw ((law i)))) → ((∃ (i : I), (committed i) ∧ ¬entitled i) ↔ (∃ (i : I),
+      (committedToLaw ((law i))) ∧ ¬(entitledToLaw ((law i))))) := by
+  intro I L law c e lc le comm ent
+  constructor
+  · rintro ⟨i,h,n⟩
+    exact ⟨i,(comm i).mp h,fun t => n ((ent i).mpr t)⟩
+  · rintro ⟨i,h,n⟩
+    exact ⟨i,(comm i).mpr h,fun t => n ((ent i).mp t)⟩
 
-/-- pp. 132–136。因描述须认可某推论，明说模态判断也须认可该推论，
-不能推出描述活动必须已经说出模态判断。另设确有明说的情形。 -/
-theorem sharedAct :
-    ∃ describe modal endorse : Bool → Prop,
-      (∀ w, describe w → endorse w) ∧ (∀ w, modal w → endorse w) ∧
-      (∃ w, modal w) ∧ (∃ w, describe w ∧ ¬modal w) :=
-  ⟨fun _ => True,fun w => w = true,fun _ => True,fun _ _ => trivial,
-    fun _ _ => trivial,⟨true,rfl⟩,false,trivial,Bool.false_ne_true⟩
+/-- Ch. 3, pp. 133–136, 141–144. This is Brandom’s reply to the alleged Humean predicament.
+The argument gives no particular empirical law in advance. -/
+theorem noDescriptionWithoutLawlikeInferences :
+    ∀ (A C I : Type) (describes : A → C → Prop) (usesLaw : A → C → I → Prop) (canExplicate : A → I
+      → Prop), (∀ (a : A) (c : C), (describes a c) → (∃ (i : I), (usesLaw a c i))) → (∀ (a : A) (c
+      : C) (i : I), (usesLaw a c i) → (canExplicate a i)) → ¬(∃ (a : A), (∃ (c : C), (describes a
+      c)) ∧ (∀ (i : I), ¬canExplicate a i)) := by
+  intro A C I describes uses canExplicate needs ready
+  rintro ⟨a,⟨c,d⟩,none⟩
+  obtain ⟨i,h⟩ := needs a c d
+  exact none i (ready a c i h)
 
-/-- pp. 138–140。将“说了 p”与“p”分别放在前件。模型限于诚实断言、
-晴朗排除降雨的情形。假设无人作这项断言时天气照旧可以晴朗。
-原文认为嵌入检验通常适用，未断定它无例外。 -/
-theorem embedding :
-    ∃ (clear raining asserts believes : Bool × Bool → Prop),
-      (∀ w, clear w → ¬raining w) ∧ (∀ w, asserts w → believes w) ∧
-      (∃ w, asserts w ∧ clear w) ∧ (∃ w, raining w) ∧
-      ¬∀ w, clear w → believes w := by
-  refine ⟨fun w => w.1 = true,fun w => w.1 = false,
-    fun w => w.1 = true ∧ w.2 = true,fun w => w.2 = true,
-    fun _ a b => Bool.false_ne_true (b.symm.trans a),fun _ h => h.2,
-    ⟨(true,true),⟨rfl,rfl⟩,rfl⟩,⟨(false,true),rfl⟩,?_⟩
-  exact fun h => Bool.false_ne_true (h (true,false) rfl)
-
-/-! pp. 141–143。把同一推论在不同增补前提下的判断记录作实作资料。
-区分能否判断至少一些变化、能否知道指定全域，以及是否已经说出规律。 -/
-def distinguishes (j : W → Option Bool) :=
-  (∃ u, j u = some true) ∧ ∃ v, j v = some false
-
-/-- 判断者能区分保持和击败，对第三项
-可以仍然没有看法。取全体肯定项才算通过的先前测试，不能把空白看作反驳。 -/
-theorem partialJudgment :
-    ∃ j : Option Bool → Option Bool,
-      distinguishes j ∧ j none = none ∧
-      tested (fun s (_ _ : Unit) => j s) [some true,none] () () = false ∧
-      ¬∃ s, s ∈ [some true,none] ∧ j s = some false := by
-  refine ⟨id,⟨⟨some true,rfl⟩,some false,rfl⟩,rfl,rfl,?_⟩
-  rintro ⟨s,m,e⟩
-  change s = some false at e
-  subst s
-  simp at m
-
-/-- 解释者用有限的语对表分记两种规范地位。每次调用判断仅记录相应
-地位，不由承诺自动生成资格。由前章算法推出明说和还原都保留原有地位。 -/
-def recordScore (j : C → C → Prop) [DecidableRel j] (work : List (C × C)) :=
-  writeConditionals (fun p q => some (decide (j p q))) work
-
-theorem twoRegisters (promise warrant : C → C → Prop)
-    [DecidableRel promise] [DecidableRel warrant] (work : List (C × C))
-    {p q : C} (m : (p,q) ∈ work) :
-    ((p,q) ∈ recordScore promise work ↔ promise p q) ∧
-    ((p,q) ∈ recordScore warrant work ↔ warrant p q) := by
-  simp only [recordScore,conditional_entry,Option.some.injEq,decide_eq_true_eq,m,true_and]
-
-/-- p. 143。每个描述都有某项跨情形保持的规则，不能推出有任何一项
-确定规则必须在各种合格实践中保持。两项候选的判定轮换。 -/
-theorem noFixedLaw :
-    ∃ (holds : Bool → Bool → Bool → Prop),
-      (∀ practice, ∃ law, ∀ w, holds practice law w) ∧
-      (∀ practice, ∃ law w, ¬holds practice law w) ∧
-      ¬∃ law, ∀ practice w, holds practice law w := by
-  refine ⟨fun p l w => p = l ∨ w = true,fun p => ⟨p,fun _ => Or.inl rfl⟩,?_,?_⟩
-  · intro p
-    cases p
-    · exact ⟨true,false,by decide⟩
-    · exact ⟨false,false,by decide⟩
-  · rintro ⟨l,h⟩
-    have e : (!l) = l := (h (!l) false).resolve_right Bool.false_ne_true
-    cases l <;> cases e
-
-end PhilosophyLean.Brandom.Empiricism
-
-namespace PhilosophyLean.Brandom.Empiricism
-
-open Practice
-
-/-- 读 p. 142 的“没有特定的一套区分”时，兼查其量词。
-在给定的两项上能辨认保持和击败，不保证仅据两项就会判断另一项。
-两种完整判断都合格，给同样的已查答案，第三个场合却分离。 -/
-theorem someDiscrimination :
-    ¬∃ read : List (Option Bool) → Prop, ∀ j : Option Bool → Option Bool,
-      distinguishes j → (read ([some true,some false].map j) ↔ j none = some true) := by
-  rintro ⟨read,h⟩
-  let j := fun (v : Bool) (x : Option Bool) => some (x.getD v)
-  have d (v : Bool) : distinguishes (j v) :=
-    ⟨⟨some true,rfl⟩,some false,rfl⟩
-  have yes := (h (j true) (d true)).mpr rfl
-  have bad := (h (j false) (d false)).mp yes
-  exact Bool.false_ne_true (Option.some.inj bad)
+/-- Ch. 3, pp. 141–143. Retaining or retracting an inference records the learner’s practical
+assessment. On page 141 Brandom allows this assessment to be mistaken and incomplete. -/
+theorem somePracticalAssessment :
+    ∀ (A C I H : Type) (grasps : A → C → Prop) (uses : I → C → Prop) (takesAsGood : A → I → Prop)
+      (retains retracts : A → I → H → Prop), (∀ (a : A) (c : C), (grasps a c) → (∃ (i : I), (uses
+      i c) ∧ (takesAsGood a i))) → (∀ (a : A) (i : I), (takesAsGood a i) → (∃ (h : H), (retains a
+      i h) ∨ (retracts a i h))) → (∀ (a : A) (c : C), (∀ (i : I) (h : H), (uses i c) → ¬retains a
+      i h ∧ ¬retracts a i h) → ¬grasps a c) := by
+  intro A C I H grasps uses good retains retracts role assess a c none g
+  obtain ⟨i,u,h⟩ := role a c g
+  obtain ⟨k,decided⟩ := assess a i h
+  exact decided.elim (none i k u).1 (none i k u).2
 
 end PhilosophyLean.Brandom.Empiricism
 
 namespace PhilosophyLean.Brandom.Updating
 
-open Practice
-
-variable {W P I B : Type}
-
-/-- pp. 145–148。将可及关系作为真值条件的输入。固定各点全部
-基础事实，改变可及关系。允许的两种关系都自反，仍可分开模态判断。 -/
-theorem accessibilityMatters :
-    ∃ (base : Bool → Prop) (r s : Bool → Bool → Prop),
-      (∀ w, r w w ∧ s w w) ∧ stable (r true) (fun _ => True) base ∧
-      ¬stable (s true) (fun _ => True) base := by
-  refine ⟨fun w => w = true,fun a b => b = a,fun _ _ => True,
-    fun _ => ⟨rfl,trivial⟩,fun _ h _ => h,?_⟩
-  exact fun h => Bool.false_ne_true (h false trivial trivial)
-
-/-- 图 4.2、4.3。先查量词。若只指定能实现“看似”用法的一种实践，
-即使这种实践的确以另一能力为条件，也可能有第二种实现。 -/
-theorem sufficientRoute :
-    ∃ (looks isClaim trained canCommit : Bool → Prop),
-      (∀ x, trained x → looks x) ∧ (∀ x, trained x → canCommit x) ∧
-      (∀ x, canCommit x → isClaim x) ∧ (∃ x, trained x) ∧
-      ¬∀ x, looks x → isClaim x := by
-  let known := fun x : Bool => x = true
-  exact ⟨fun _ => True,known,known,known,fun _ _ => trivial,fun _ h => h,
-    fun _ h => h,⟨true,rfl⟩,fun h => Bool.false_ne_true (h false trivial)⟩
-
-/-- 若各种实现都具备所需能力，语用依赖就能传到词汇使用。
-可以由不同实践实现，不必预设唯一的学习史。 -/
-theorem allRoutes (useA useB : W → Prop) (route : P → W → Prop)
-    (required : W → Prop) (cover : ∀ w, useA w → ∃ p, route p w)
-    (need : ∀ p w, route p w → required w) (enough : ∀ w, required w → useB w) :
-    ∀ w, useA w → useB w := by
-  intro w h
-  obtain ⟨p,r⟩ := cover w h
-  exact enough w (need p w r)
-
-/-- pp. 161–162。用同一范围解释可能反例与条件必然性，才有此处
-莱尔式的排斥。反方向只在后件可判定时构造性地给出。 -/
-theorem conditionalRange (scope p q : W → Prop) [DecidablePred q] :
-    stable scope p q ↔ ¬∃ w, scope w ∧ p w ∧ ¬q w := by
+/-- Ch. 4, pp. 145–149. Brandom identifies the possible worlds and their accessibility
+relation among the modal primitives. The reverse implication in this reconstruction uses the
+class of accessible worlds itself as an admissible proposition. -/
+theorem necessityOverAccessibleWorlds :
+    ∀ (W : Type) (accessible : W → W → Prop) (necessary : W → (W → Prop) → Prop), (∀ (u : W) (p :
+      W → Prop), (necessary u p) ↔ (∀ (v : W), (accessible u v) → (p v))) → (∀ (u v : W),
+      (accessible u v) ↔ (∀ (p : W → Prop), (necessary u p) → (p v))) := by
+  intro W accessible necessary semantics u v
   constructor
-  · exact fun h ⟨w,a,b,c⟩ => c (h w a b)
-  · intro n w a b
-    by_cases c : q w
-    · exact c
-    · exact (n ⟨w,a,b,c⟩).elim
+  · intro a p n
+    exact (semantics u p).mp n v a
+  · intro all
+    have own : necessary u (accessible u) := (semantics u _).mpr (fun _ h => h)
+    exact all _ own
 
-/-- pp. 162–163。口袋中的硬币。原来任挑一枚都成立，加入新币后
-有一个失败例。原先的范围包含不同候选，不能只从扩大后的失败说毫无稳健性。 -/
-theorem coinRange :
-    ∃ pocket copper : Option Bool → Prop,
-      pocket (some true) ∧ pocket (some false) ∧ ¬pocket none ∧
-      stable pocket (fun _ => True) copper ∧ ¬stable (fun _ => True) (fun _ => True) copper := by
-  let old := fun x : Option Bool => x ≠ none
-  exact ⟨old,old,by decide,by decide,fun h => h rfl,
-    fun _ a _ => a,fun h => h none trivial trivial rfl⟩
+/-- Ch. 4, pp. 155–157. In Figure 4.2 the PP-necessity arrow runs from the required practice
+to the dependent practice. The first premise comes from the account of what looks users do. -/
+theorem presuppositionOfLooksTalk :
+    ∀ (A C : Type) (usesLooks usesIs withholds undertakes : A → C → Prop), (∀ (a : A) (p : C),
+      (usesLooks a p) → (withholds a p)) → (∀ (a : A) (p : C), (withholds a p) → (undertakes a p))
+      → (∀ (a : A) (p : C), (undertakes a p) → (usesIs a p)) → (∀ (a : A) (p : C), (usesLooks a p)
+      → (usesIs a p)) ∧ ¬(∃ (a : A) (p : C), (usesLooks a p) ∧ ¬usesIs a p) := by
+  intro A C looks isUse withholds undertakes analysis need enough
+  have h := fun a p u => enough a p (need a p (analysis a p u))
+  exact ⟨h,fun ⟨a,p,u,n⟩ => n (h a p u)⟩
 
-/-! pp. 163–166。将“收到新信念后哪些原推论应复核”按行给出。
-注 18 的有限化使逐列反查可执行。保留候选与实际失效的区别。 -/
-def review [DecidableEq I] (candidates : B → List I) (changes : List B) (i : I) :=
+/-- Ch. 2, p. 104, cf. Ch. 4, pp. 155–158. Figure 4.3 applies the same form of practical
+dependence to another case. The first premise concerns the potential use of the content, not
+derivation of the report. -/
+theorem presuppositionOfReportTalk :
+    ∀ (A C : Type) (observes canReasonWith : A → C → Prop) (usesAsReason : A → C → C → Prop), (∀
+      (a : A) (p : C), (observes a p) → (∃ (q : C), (usesAsReason a p q))) → (∀ (a : A) (p q : C),
+      (usesAsReason a p q) → (canReasonWith a p) ∧ (canReasonWith a q)) → (∀ (a : A) (p : C),
+      (observes a p) → (canReasonWith a p) ∧ (∃ (q : C), (usesAsReason a p q) ∧ (canReasonWith a
+      q))) := by
+  intro A C observes reason uses premise infer a p o
+  obtain ⟨q,r⟩ := premise a p o
+  exact ⟨(infer a p q r).1,q,r,(infer a p q r).2⟩
+
+/-- Ch. 4, pp. 161–162, 166. Ryle’s example connects the colloquial denial of a hypothetical
+with a modal claim. The two formulations use the same range of possibilities. -/
+theorem underALadder :
+    ∀ (W : Type) (possible underLadder grief : W → Prop), (∀ (w : W), (grief w) ∨ ¬grief w) → ((∀
+      (w : W), (possible w) → (underLadder w) → (grief w)) ↔ ¬(∃ (w : W), (possible w) ∧
+      (underLadder w) ∧ ¬grief w)) ∧ ((∃ (w : W), (possible w) ∧ (underLadder w) ∧ ¬grief w) → ¬(∀
+      (w : W), (possible w) → (underLadder w) → (grief w))) := by
+  intro W possible under grief cases
+  have refute : (∃ w, possible w ∧ under w ∧ ¬grief w) → ¬(∀ w, possible w → under w → grief w) := by
+    rintro ⟨w,p,u,n⟩ all
+    exact n (all w p u)
+  refine ⟨⟨fun all h => refute h all,?_⟩,refute⟩
+  intro none w p u
+  exact (cases w).resolve_right (fun n => none ⟨w,p,u,n⟩)
+
+/-- Ch. 4, pp. 162–163. Brandom uses a random draw to show that an accidental generalization
+can support a counterfactual within a specific range. No probability distribution is needed
+for the universal claim. -/
+theorem drawingFromThePocket :
+    ∀ (C D : Type) (inPocket copper : C → Prop) (allowed : D → Prop) (picked : D → C), (∀ (c : C),
+      (inPocket c) → (copper c)) → (∀ (d : D), (allowed d) → (inPocket ((picked d)))) → ((∃ (d :
+      D), (allowed d)) → (∃ (c : C), (inPocket c) ∧ (copper c))) ∧ (∀ (d : D), (allowed d) →
+      (copper ((picked d)))) := by
+  intro C D pocket copper allowed picked all draw
+  constructor
+  · rintro ⟨d,a⟩
+    exact ⟨picked d,draw d a,all _ (draw d a)⟩
+  · exact fun d a => all _ (draw d a)
+
+def checkEntry {I : Type} [DecidableEq I] (i : I) : (xs : List I) → Decidable (i ∈ xs)
+  | [] => .isFalse fun h => nomatch h
+  | x :: xs =>
+    if e : i = x then .isTrue (e ▸ List.Mem.head _)
+    else
+      match checkEntry i xs with
+      | .isTrue h => .isTrue (.tail _ h)
+      | .isFalse h => .isFalse fun m => by
+        cases m with
+        | head => exact e rfl
+        | tail _ t => exact h t
+def review {I B : Type} [DecidableEq I] (candidates : B → List I) (changes : List B) (i : I) :=
+  letI : (xs : List I) → Decidable (i ∈ xs) := checkEntry i
   changes.filter (fun b => decide (i ∈ candidates b))
-
-def retain [DecidableEq I] (candidates : B → List I) (changes : List B) (i : I) :=
+def retain {I B : Type} [DecidableEq I] (candidates : B → List I) (changes : List B) (i : I) :=
+  letI : (xs : List I) → Decidable (i ∈ xs) := checkEntry i
   changes.filter (fun b => decide (i ∉ candidates b))
 
-theorem reviewCorrect [DecidableEq I] (candidates : B → List I) (changes : List B)
-    (i : I) (b : B) :
-    (b ∈ review candidates changes i ↔ b ∈ changes ∧ i ∈ candidates b) ∧
-    (b ∈ retain candidates changes i ↔ b ∈ changes ∧ i ∉ candidates b) := by
-  simp [review,retain,List.mem_filter]
-
-/-- 候选表只要没有漏掉实际失效，就足以保证补集里全部安全。
-若把补集当作实际稳健性的完整范围，还须排除误报。 -/
-theorem safeRetention [DecidableEq I] (candidates : B → List I) (changes : List B)
-    (fails : B → I → Prop) :
-    (∀ b, b ∈ changes → ∀ i, fails b i → i ∈ candidates b) ↔
-      (∀ i b, b ∈ retain candidates changes i → ¬fails b i) := by
-  constructor
-  · intro sound i b m fail
-    obtain ⟨inList,n⟩ := (reviewCorrect _ _ i b).2.mp m
-    exact n (sound b inList i fail)
-  · intro safe b h i fail
-    by_cases m : i ∈ candidates b
-    · exact m
-    · exact (safe i b ((reviewCorrect _ _ i b).2.mpr ⟨h,m⟩) fail).elim
-
-theorem overcautious :
-    ∃ (candidates : Bool → List Bool) (fails : Bool → Bool → Prop),
-      (∀ i b, b ∈ retain candidates [true,false] i → ¬fails b i) ∧
-      (∃ b i, fails b i) ∧ (∃ b i, b ∈ retain candidates [true,false] i) ∧
-      (∃ b i, b ∈ review candidates [true,false] i ∧ ¬fails b i) := by
-  let table := fun b : Bool => if b then [true,false] else []
-  let fails := fun b i : Bool => b = true ∧ i = true
-  refine ⟨table,fails,(safeRetention _ _ _).mp ?_,⟨true,true,rfl,rfl⟩,
-    ⟨false,true,by decide⟩,⟨true,false,by decide,by decide⟩⟩
-  rintro _ _ _ ⟨rfl,rfl⟩
-  simp [table]
-
-/-- pp. 165–166。三步修订的模型。新增条件可能击败理由，再加一个
-条件又可恢复。撤去后者便使原来恢复的许可再次失效。
-另有一项推论从不受这一组变动影响，因此不能把某些推论的
-非单调性直接量化到每个信念与每次修订的组合。 -/
-theorem localDefeat :
-    ∃ (good : Bool → List Bool → Prop),
-      good true [] ∧ ¬good true [true] ∧ good true [false,true] ∧
-      ∀ changes, good false changes := by
-  let good := fun (i : Bool) (xs : List Bool) => i = false ∨ true ∉ xs ∨ false ∈ xs
-  exact ⟨good,by decide,by decide,by decide,fun _ => Or.inl rfl⟩
-
-/-- 图 4.5。以语对作推论，反查得到的补集作为许可情形表。
-把重组出的判断交给第一章的条件句算法。只解释列入清单的情形。
-这里不能把“在实作中未被列为潜在击败项”换成客观必然性。 -/
-theorem writeRetention {C : Type} [DecidableEq C] [DecidableEq B]
-    (candidates : B → List (C × C)) (changes : List B)
-    (work : List (C × C)) (b : B) (p q : C) :
-    (p,q) ∈ writeConditionals
-      (fun x y => some (decide (b ∈ retain candidates changes (x,y)))) work ↔
-       (p,q) ∈ work ∧ b ∈ changes ∧ (p,q) ∉ candidates b := by
-  rw [conditional_entry]
-  simp only [Option.some.injEq,decide_eq_true_eq,(reviewCorrect candidates changes (p,q) b).2]
-
-/-- p. 166。把不相容理解为没有一个允许情形能同时实现两者。
-若测试性质不受限制，反向可直接选择“是 p 而非 q”。
-若语言里无此类分离测试，不能直接套用。 -/
-def incompatible (p q : W → Prop) := ¬∃ w, p w ∧ q w
-
-theorem incompatibilityInclusion (p q : W → Prop) [DecidablePred q] :
-    (∀ w, p w → q w) ↔ ∀ t, incompatible q t → incompatible p t := by
-  constructor
-  · exact fun h _ n ⟨w,a,b⟩ => n ⟨w,h _ a,b⟩
-  · intro h w a
-    by_cases b : q w
-    · exact b
-    · exact (h (fun v => p v ∧ ¬q v) (fun ⟨_,qv,_,n⟩ => n qv) ⟨w,a,a,b⟩).elim
-
-/-- pp. 169–172。区分对说话人的记分和其发话倾向。承诺的后果与现有资格不同，
-且共同体记下的承诺可以多于当事人会实际说出的内容。 -/
-theorem scoreAndConduct :
-    ∃ (s : Score Bool) (prepared : Bool → Prop),
-      prepared true ∧ ¬prepared false ∧ s.committed true ∧
-      (s.committed true → s.committed false) ∧ ¬s.entitled false ∧
-      s.entitled true ∧ ¬licenses s true false := by
-  let s : Score Bool := ⟨fun _ => True,fun x => x = true⟩
-  exact ⟨s,fun x => x = true,rfl,Bool.false_ne_true,trivial,id,
-    Bool.false_ne_true,rfl,fun h => Bool.false_ne_true (h.2 rfl)⟩
-
-/-- 图 4.7 与 p. 172。以二值实作答复编成归属句，直接以内容、
-说话者和地位为索引。解码方向只恢复归属者的实际态度。 -/
-inductive Status where
-  | commitment
-  | entitlement
-
-def verbalize (answer : P → I → Status → Bool) (who : P) (what : I)
-    (kind : Status) : Option (P × I × Status) :=
-  if answer who what kind then some (who,what,kind) else none
-
-theorem scoreSentence (answer : P → I → Status → Bool)
-    (w x : P) (p q : I) (k l : Status) :
-    verbalize answer w p k = some (x,q,l) ↔
-      w = x ∧ p = q ∧ k = l ∧ answer x q l = true := by
-  unfold verbalize
-  split
-  · rename_i yes
-    constructor
-    · intro h
-      cases h
-      exact ⟨rfl,rfl,rfl,yes⟩
-    · rintro ⟨rfl,rfl,rfl,_⟩
-      rfl
-  · rename_i no
-    constructor
-    · intro h
-      cases h
-    · rintro ⟨rfl,rfl,rfl,h⟩
-      exact (no h).elim
-
-end PhilosophyLean.Brandom.Updating
-
-namespace PhilosophyLean.Brandom.Updating
-
-open Practice
-
-variable {U C H : Type}
-
-/-- p. 150 注 4。给出每次概念运用在各种补充假设下的判定。
-若要求整份判定都由概念单独给出，这恰好要求同一概念的各次运用逐项相同。
-这个强条件只是检验两种读法的差别，不把一切背景差异算入塞拉斯的“内容”。 -/
-theorem contentCriterion (term : U → C) (pattern : U → H → Prop) :
-    (∃ law : C → H → Prop, ∀ u h, pattern u h ↔ law (term u) h) ↔
-    ∀ u v, term u = term v → ∀ h, pattern u h ↔ pattern v h := by
-  constructor
-  · rintro ⟨law,m⟩ u v e h
-    rw [m u,m v,e]
-  · intro h
-    exact ⟨fun c a => ∃ v, term v = c ∧ pattern v a,fun u a =>
-      ⟨fun p => ⟨u,rfl,p⟩, fun ⟨v,e,p⟩ => (h v u e a).mp p⟩⟩
-
-/-- 每次经验运用都认可一项、排除一项。两项共同的反事实约束以外，
-第三项由场合决定。例子保留了内容层面存在共同约束的可能。 -/
-theorem empiricalUse :
-    ∃ (term : Bool → Unit) (pat : Bool → Option Bool → Prop),
-      (∀ u, pat u (some true) ∧ ¬pat u (some false)) ∧
-      ¬∃ law : Unit → Option Bool → Prop, ∀ u a, pat u a ↔ law (term u) a := by
-  let f := fun (u : Bool) (a : Option Bool) => a.getD u = true
-  refine ⟨fun _ => (),f,fun _ => ⟨rfl,Bool.false_ne_true⟩,?_⟩
-  exact fun h => Bool.false_ne_true (((contentCriterion _ _).mp h true false rfl none).mp rfl)
-
-/-- pp. 163–165。若用“其他条件不变”把不合后件的情形统统
-排除，得到的式子对任何推论都成立，连有实际反例的推论也能通过。 -/
-theorem circularProviso (a b : U → Prop) [DecidablePred b] :
-    stable (fun u => ¬(a u ∧ ¬b u)) a b ∧
-    ((∃ u, a u ∧ ¬b u) → ¬stable (fun _ => True) a b) :=
-  ⟨fun u h p => by by_cases q : b u; exact q; exact (h ⟨p,q⟩).elim,fun ⟨u,p,n⟩ h => n (h u trivial p)⟩
-
-/-- p. 166 注 18。把行表转为列补表再转回。新表中的断言不超出原清单，
-在册者恰好还原。两次互换都不需要给非在册的信念指定判断。 -/
-theorem transposeTwice [DecidableEq U] [DecidableEq H]
-    (t : U → List H) (us : List U) (hs : List H) (u : U) (h : H) (seen : u ∈ us) :
-    h ∈ retain (retain t us) hs u ↔ h ∈ hs ∧ h ∈ t u := by
-  rw [(reviewCorrect _ _ _ _).2,(reviewCorrect _ _ _ _).2]
-  simp [seen]
-
-/-- 单个新前提都允许保留的推论，可能在两项一起变动时被击败。
-单项表的完整性不保证它可以替代对增补后再增补的重新评估。 -/
-theorem jointUpdate :
-    ∃ a b : List Bool → Prop, a [] ∧ b [] ∧ (∀ x, a [x] ∧ b [x]) ∧
-      a [true,false] ∧ ¬b [true,false] := by
-  refine ⟨fun _ => True,fun l => ¬(true ∈ l ∧ false ∈ l),trivial,by decide,?_,
-    trivial,by decide⟩
-  intro x
-  cases x <;> decide
-
-/-- 第 166 页。词汇中有哪些测试项会影响由不相容集反推后承的结论。
-只准许两项都排斥的非空测试，仍可漏掉一个使 p 真而 q 假的情形。 -/
-theorem restrictedTests :
-    ∃ (p q test : Option Bool → Prop),
-      (∃ w, p w ∧ q w) ∧ (∃ w, test w) ∧ incompatible q test ∧
-      (incompatible q test → incompatible p test) ∧ ¬∀ w, p w → q w := by
-  refine ⟨fun w => w ≠ none,fun w => w = some true,fun w => w = none,
-    ⟨some true,by decide,rfl⟩,⟨none,rfl⟩,?_,fun _ ⟨_,n,e⟩ => n e,?_⟩
-  · rintro ⟨_,rfl,e⟩
-    cases e
-  · exact fun h => Bool.false_ne_true (Option.some.inj (h (some false) (by decide)))
-
-/-- pp. 169–172。把每一步只要求传递承诺的路径接回前面追责模型。
-从起点有资格、终点无资格，找到路径中的一步，在该步资格没有传下去。 -/
-theorem breakInWarrant (s : Score C) (step : C → C → Prop)
-    (carry : ∀ a b, step a b → s.committed a → s.committed b)
-    [DecidablePred s.entitled] {p q : C}
-    (path : Chain step p q) (start : s.committed p) (ok : s.entitled p)
-    (lost : ¬s.entitled q) :
-    s.committed q ∧ ∃ a b, step a b ∧ s.committed a ∧ s.entitled a ∧ ¬s.entitled b := by
-  have forward : ∀ {x y}, Chain step x y → s.committed x → s.committed y := by
-    intro x y route c
-    induction route with
-    | one e => exact carry _ _ e c
-    | more _ e ih => exact carry _ _ e ih
-  refine ⟨forward path start,?_⟩
-  induction path with
-  | one e => exact ⟨_,_,e,start,ok,lost⟩
-  | @more b c t e ih =>
-    by_cases mid : s.entitled b
-    · exact ⟨b,c,e,forward t start,mid,lost⟩
-    · exact ih mid
-
-/-- p. 172。两个地位共用一个词形时，能够把实作回答从词形
-无损读回，恰须两项总是一致。故地位若可分，两种句子须有区分手段。 -/
-theorem eraseStatus (j : U → C → Status → Prop) :
-    (∃ r : U → C → Prop, ∀ u c k, j u c k ↔ r u c) ↔
-      ∀ u c, j u c .commitment ↔ j u c .entitlement := by
-  constructor
-  · rintro ⟨r,h⟩ u c
-    exact (h u c _).trans (h u c _).symm
-  · intro h
-    refine ⟨fun u c => j u c .entitlement,fun u c k => ?_⟩
-    cases k
-    · exact h _ _
-    · exact Iff.rfl
-
-end PhilosophyLean.Brandom.Updating
-
-namespace PhilosophyLean.Brandom.Modal
-
-open Practice Updating Categories
-
-variable {W P A T F C : Type}
-
-/-- 第五章第 174–177 页。把一个概念运用的后果放回同一组辅助判断。
-对每个辅助判断都能替换，等于在任意给定范围中保持所有稳健后果。
-反向证明需要能单查任何一组辅助判断。 -/
-theorem sameConsequences (out : C → A → P → Prop) (a b : C) :
-    (∀ h p, out a h p ↔ out b h p) ↔
-      ∀ scope : A → Prop, ∀ p, (∀ h, scope h → out a h p) ↔
-        (∀ h, scope h → out b h p) := by
-  constructor
-  · intro h _ _
-    exact ⟨fun f x y => (h _ _).mp (f x y),fun f x y => (h _ _).mpr (f x y)⟩
-  · intro e h p
-    have k := e (fun x => x = h) p
-    exact ⟨fun x => k.mp (fun _ eq => eq.symm ▸ x) h rfl,
-      fun x => k.mpr (fun _ eq => eq.symm ▸ x) h rfl⟩
-
-/-- pp. 180–182。两个分类都非空，也都有后果。
-应用条件相同而后果不同，以及后果相同而应用条件不同，出现在同一模型。 -/
-theorem twoComponents :
-    ∃ (whenUse thenDo : Bool × Bool → Bool → Prop),
-      (∀ x, (∃ u, whenUse x u) ∧ (∃ v, thenDo x v)) ∧
-      (∃ x y a, whenUse x = whenUse y ∧ thenDo x a ∧ ¬thenDo y a) ∧
-      (∃ x y a, thenDo x = thenDo y ∧ whenUse x a ∧ ¬whenUse y a) :=
-  ⟨fun x y => x.1 = y,fun x y => x.2 = y,fun x => ⟨⟨x.1,rfl⟩,x.2,rfl⟩,
-    ⟨(true,true),(true,false),true,rfl,rfl,Bool.false_ne_true⟩,
-    (true,true),(false,true),true,rfl,rfl,Bool.false_ne_true⟩
-
-/-- pp. 184–186。把“必须经验确立”读成“不能仅凭先天根据确立”。
-由非空的物理实例找出否定第三项全称命题的见证。 -/
-theorem triad (physical conceptual prior : P → Prop)
-    (instanceLaw : ∃ p, physical p) (kind : ∀ p, physical p → conceptual p)
-    (empirical : ∀ p, physical p → ¬prior p) :
-    (∃ p, conceptual p ∧ ¬prior p) ∧ ¬∀ p, conceptual p → prior p := by
-  obtain ⟨p,h⟩ := instanceLaw
-  exact ⟨⟨p,kind p h,empirical p h⟩,fun k => empirical p h (k p (kind p h))⟩
-
-/-- 第 190–191 页。每人都能给原有判定表增添一项，
-不能由此推出同一套经验规范唯一决定了模态规范。两套记录都包含
-认可和不认可。这里把能力简化成能给出延伸原表的函数。 -/
-theorem elaborationVsRules :
-    ∃ (ordinary : Bool → Bool → Bool) (modal : Bool → Option Bool → Bool),
-      (∀ p, ∃ f : Option Bool → Bool, (∀ x, f (some x) = ordinary p x) ∧
-        (∃ x, f x = true) ∧ (∃ x, f x = false) ∧ modal p = f) ∧
-      ¬∃ f : (Bool → Bool) → Option Bool → Bool, ∀ p, modal p = f (ordinary p) := by
-  refine ⟨fun _ => id,fun u a => a.getD u,fun u =>
-    ⟨fun a => a.getD u,fun _ => rfl,⟨some true,rfl⟩,⟨some false,rfl⟩,rfl⟩,?_⟩
-  rintro ⟨f,h⟩
-  exact Bool.false_ne_true (congrFun ((h false).trans (h true).symm) none)
-
-/-- p. 193 注 24。两个情形的前件和后件都同进同退。
-条件式在整个范围成立，实际有前件仍推不出后件在整个范围成立。 -/
-theorem modalFallacy :
-    ∃ p q : Bool → Prop, p true ∧ q true ∧ stable (fun _ => True) p q ∧
-      ¬∀ w, q w :=
-  ⟨fun w => w = true,fun w => w ≠ false,rfl,by decide,
-    fun _ _ e => by rw [e]; decide,fun h => h false rfl⟩
-
-/-- pp. 193–194。每条推论可以分别找到至少两个保持的变化，
-却可能没有任何一条推论在所有变化下保持。 -/
-theorem localExplanations :
-    ∃ good : Mark → Mark → Prop,
-      (∀ i, ∃ x y, x ≠ y ∧ good i x ∧ good i y) ∧ ¬∃ i, ∀ x, good i x := by
-  refine ⟨fits,?_,paired_but_not_joint.2⟩
-  intro i
-  cases i
-  · exact ⟨.ripe,.cultivar,by decide⟩
-  · exact ⟨.cultivar,.green,by decide⟩
-  · exact ⟨.green,.ripe,by decide⟩
-
-/-! pp. 195–198。区分“实际历程中早于概念使用”和“另一历程从无概念使用”。
-模型取一个候选规律，区分它的真值与对该规律作断言的事件。时间恒定只是
-给相关论证的一个简化条件。以下不重建物理学上的诺特定理。 -/
-def constantInTime (law : W → T → Prop) :=
-  ∀ w t u, law w t ↔ law w u
-
-def neverUsers (users : W → T → Prop) (w : W) := ∀ t, ¬users w t
-
-theorem prehistoryGap :
-    ∃ law users : Bool → Bool → Prop,
-      constantInTime law ∧ law true false ∧ ¬users true false ∧ users true true ∧
-      neverUsers users false ∧ (∀ t, ¬law false t) :=
-  ⟨fun w _ => w = true,fun w t => w = true ∧ t = true,fun _ _ _ => Iff.rfl,
-    rfl,fun h => Bool.false_ne_true h.2,⟨rfl,rfl⟩,
-    fun _ h => Bool.false_ne_true h.1,fun _ => Bool.false_ne_true⟩
-
-/-- 给定各历程中的恒定性，跨历程比较只需一个共同参照时刻。
-这条额外的跨历程条件不能从同一路径上的时间对称取得。 -/
-theorem oneAnchor (law users : W → T → Prop) (fixed : constantInTime law)
-    (t : T) : (∀ w, neverUsers users w → ∀ u, law w u) ↔
-      ∀ w, neverUsers users w → law w t :=
-  ⟨fun h w n => h w n t,fun h w n u => (fixed w t u).mp (h w n)⟩
-
-/-- 第 197 页注 30。对每个时间点都有真谓词的冗余律。拒绝以
-“发生了一个真的断言”代入这一步，因其另有发话事件条件。 -/
-theorem timeAndTruth (truth : T → (T → Prop) → Prop)
-    (redundant : ∀ t p, truth t p ↔ p t) (photons : T → Prop) (before now : T)
-    (says : T → (T → Prop) → Prop) (light : photons before)
-    (silent : ∀ p, ¬says before p) :
-    (truth now (fun _ => photons before) ↔ truth before photons) ∧
-      truth before photons ∧ ¬∃ p, says before p ∧ truth before p :=
-  ⟨(redundant _ _).trans (redundant _ _).symm,
-    (redundant _ _).mpr light,fun ⟨_,s,_⟩ => silent _ s⟩
-
-/-! 第 200 页注 33。先在标签上给出对称的不相容表。
-如要等同两列相同的标签，必须证明两端的代表都可换。 -/
-def sameProfile (conflict : P → P → Prop) (x y : P) :=
-  ∀ z, conflict x z ↔ conflict y z
-
-theorem exchangeLabels (conflict : P → P → Prop)
-    (symm : ∀ a b, conflict a b → conflict b a)
-    {x y a b : P} (h : sameProfile conflict x y) (k : sameProfile conflict a b) :
-    conflict x a ↔ conflict y b :=
-  ⟨fun e => symm _ _ ((k _).mp (symm _ _ ((h _).mp e))),
-    fun e => symm _ _ ((k _).mpr (symm _ _ ((h _).mpr e)))⟩
-
-/-- 比较两个对称且无自环的表。两表均能从不相容轮廓区分三个标签，
-任意两不同项的判定也相同，排斥的边却不同。这里给还原者的信息是
-任意项是否相异，未另给“相异而且相容”的判定。 -/
-def separated (conflict : P → P → Prop) :=
-  ∀ x y, sameProfile conflict x y → x = y
-
-theorem differenceOnly :
-    ∃ r s : Option Bool → Option Bool → Prop,
-      (∀ x, ¬r x x ∧ ¬s x x) ∧ (∀ x y, (r x y ↔ r y x) ∧ (s x y ↔ s y x)) ∧
-      separated r ∧ separated s ∧ ∃ x y, r x y ∧ ¬s x y := by
-  let edge (x y : Option Bool) := x = some true ∧ y = some false ∨
-    x = some false ∧ y = some true
-  refine ⟨(· ≠ ·),edge,?_,?_,?_,?_,none,some true,by decide,by decide⟩
-  · intro x
-    cases x with
-    | none => simp [edge]
-    | some b => cases b <;> simp [edge]
-  · intro x y
-    refine ⟨ne_comm,?_⟩
-    simp only [edge, and_comm,or_comm]
-  · intro x y h
-    by_cases e : x = y
-    · exact e
-    · exact ((h y).mp e rfl).elim
-  · intro x y h
-    have a := h (some true)
-    have b := h (some false)
-    cases x with
-    | none => cases y with
-      | none => rfl
-      | some c => cases c <;> simp [edge] at a b
-    | some c =>
-      cases y with
-      | none => cases c <;> simp [edge] at a b
-      | some d => cases c <;> cases d <;> first | rfl | simp [edge] at a b
-
-/-- pp. 201–202。补足第一章的检验。三个对象各自只遗漏一项，
-各对都共现，任一对象的反项却须只取一项，不在对象域。 -/
-theorem noPairConflict :
-    (∀ p q : Mark, ∃ a, fits a p ∧ fits a q) ∧
-      (∀ a : Mark, ¬∃ b, converseOf fits a b) := by
-  refine ⟨paired_but_not_joint.1,?_⟩
-  rintro a ⟨b,h⟩
-  obtain ⟨x,i,j⟩ := paired_but_not_joint.1 a b
-  exact (h x).mp (Ne.symm j) (Ne.symm i)
-
-end PhilosophyLean.Brandom.Modal
-
-namespace PhilosophyLean.Brandom.Modal
-
-open Practice Categories Updating
-
-variable {W V F P C A : Type}
-
-/-- 第 201–203 页。若每个对象至少漏掉两个相斥项，则没有对象反项。
-若每一性质在性质表内有补，则得到所说的不对称。两条要求都须核。
-例如，以所有谓词为性质时，补性质可由逐点否定构造。 -/
-theorem asymmetry (has : A → P → Prop)
-    (closed : ∀ p, ∃ q, ∀ x, has x q ↔ ¬has x p)
-    (omits : ∀ x, ∃ p q, ¬has x p ∧ ¬has x q ∧ ∀ z, has z p → ¬has z q) :
-    (∀ p, ∃ q, converseOf (fun k x => has x k) p q) ∧
-    (∀ x, ¬∃ y, converseOf has x y) := by
-  refine ⟨closed,?_⟩
-  intro x
-  obtain ⟨_,_,p,q,r⟩ := omits x
-  exact excludedPair has x p q r
-
-/-- 独立检验对象与性质的不对称能否保证给定的性质族。
-若把任意谓词都算作性质，取总真谓词为例。即使对补运算封闭，
-它也没有可实现的排斥项。因此须另指明哪些性质算作族中的规定项。 -/
-theorem noLiveRival :
-    ∃ p : Mark → Prop, (∃ x, p x) ∧
-      (∀ q : Mark → Prop, (∃ x, q x) → ¬incompatible p q) ∧
-      ∀ x, ¬∃ y, converseOf (fun a (k : Mark → Prop) => k a) x y := by
-  refine ⟨fun _ => True,⟨.green,trivial⟩,
-    fun _ ⟨x,h⟩ n => n ⟨x,trivial,h⟩,?_⟩
-  rintro a ⟨b,h⟩
-  exact (h (fun _ => True)).mp trivial trivial
-
-/-- 第 208 页。对任何有限词汇都有未收入的真内容，每个真内容
-又有某部词汇可以表达。用自然数标识真内容，以严格上界标识词汇。 -/
-theorem noFinalLexicon :
-    ∃ saysFact : Nat → Nat → Prop,
-      (∀ v, ∃ f, ¬saysFact v f) ∧ (∀ f, ∃ v, saysFact v f) ∧
-      ¬∃ f, ∀ v, ¬saysFact v f := by
-  refine ⟨fun v f => f < v,fun v => ⟨v,Nat.lt_irrefl _⟩,
-    fun f => ⟨f+1,Nat.lt_succ_self _⟩,?_⟩
-  exact fun ⟨f,h⟩ => h (f+1) (Nat.lt_succ_self _)
-
-/-- 第 209 页。保持景色不变，比较有观察者和没有观察者的两个情形。
-用“若有人在场则有愉快反应”界定美。掌握此项规定须掌握反应概念，
-但满足此项规定不要求在本情形有任何反应。另给一个不满足规定的景色。 -/
-theorem sunset :
-    ∃ (human : Bool → Prop) (pleasure beauty : Bool → Bool → Prop)
-      (graspsRule graspsResponse : Bool → Prop),
-      (∀ w x, beauty w x ↔ ∀ v, human v → pleasure v x) ∧
-      (∀ a, graspsRule a → graspsResponse a) ∧
-      (∃ a, graspsRule a) ∧ (∃ w, human w ∧ pleasure w true) ∧
-      beauty false true ∧ ¬beauty false false ∧ ¬human false ∧
-      ¬∃ x, pleasure false x :=
-  ⟨fun w => w = true,fun w x => w = true ∧ x = true,fun _ x => x = true,
-    fun a => a = true,fun a => a = true,fun _ _ =>
-    ⟨fun h _ v => ⟨v,h⟩, fun h => (h true rfl).2⟩,fun _ h => h,
-    ⟨true,rfl⟩,⟨true,rfl,rfl,rfl⟩,rfl,Bool.false_ne_true,Bool.false_ne_true,
-    fun ⟨_,h,_⟩ => Bool.false_ne_true h⟩
-
-/-! pp. 210–214。接下来规定两种内容关系必须怎样对应。
-以正后承和排斥分别表示两个方向的要求。把是否服从规范和有无该项规范
-分开。对准关系只描述符合规范的内容，不凭它推导规范已设立。 -/
-structure Profile (P : Type) where
-  follows : P → P → Prop
-  rulesOut : P → P → Prop
-
-def matchesAt (claims : Profile C) (facts : Profile F) (about : C → F)
-    (c : C) (f : F) :=
-  (∀ d, claims.follows c d ↔ facts.follows f (about d)) ∧
-    (∀ d, claims.rulesOut c d ↔ facts.rulesOut f (about d))
-
-/-- 同一批后承和排斥关系同时符合两项事实，它们对能说出的各项有同样的后承和排斥关系。
-当有关事实全有表达、且排斥表分离事实时，至多有一个解。 -/
-theorem uniqueFact (claims : Profile C) (facts : Profile F) (about : C → F)
-    (cover : ∀ f, ∃ c, about c = f) (sep : separated facts.rulesOut)
-    {c : C} {f g : F} (h : matchesAt claims facts about c f)
-    (k : matchesAt claims facts about c g) : f = g := by
-  apply sep
-  intro x
-  obtain ⟨d,rfl⟩ := cover x
-  exact (h.2 d).symm.trans (k.2 d)
-
-/-- 在所查范围中，事实变则发话内容变。只记录变化的这一面，
-未规定变化后的内容与事实对准。 -/
-def tracksDifference (fact : W → F) (claim : W → C) :=
-  ∀ u v, fact u ≠ fact v → claim u ≠ claim v
-
-theorem trackingFromFit (claims : Profile C) (facts : Profile F) (about : C → F)
-    (cover : ∀ f, ∃ c, about c = f) (sep : separated facts.rulesOut)
-    (fact : W → F) (claim : W → C)
-    (fit : ∀ w, matchesAt claims facts about (claim w) (fact w)) :
-    tracksDifference fact claim := by
-  intro u v e same
-  have b := fit v
-  rw [← same] at b
-  exact e (uniqueFact claims facts about cover sep (fit u) b)
-
-/-- 可完全同步追踪，且每个事实上都有内容恰当的说法，仍可能
-当事人用了错误说法。另一例只在实际点对准，在变化后未跟上。 -/
-theorem trackingIsNotFit :
-    ∃ (p : Profile Bool) (fact inverted fixed : Bool → Bool),
-      (∀ w, matchesAt p p id (fact w) (fact w)) ∧
-      tracksDifference fact inverted ∧
-      (∀ w, ¬matchesAt p p id (inverted w) (fact w)) ∧
-      matchesAt p p id (fixed true) (fact true) ∧ ¬tracksDifference fact fixed := by
-  let p : Profile Bool := ⟨(· = ·),(· ≠ ·)⟩
-  have ok (w : Bool) : matchesAt p p id w w := ⟨fun _ => Iff.rfl,fun _ => Iff.rfl⟩
-  refine ⟨p,id,(!·),fun _ => true,ok,?_,?_,ok true,?_⟩
-  · intro u v d
-    cases u <;> cases v <;> first | decide | exact (d rfl).elim
-  · intro w fit
-    have bad : w = !w := (fit.1 (!w)).mp rfl
-    cases w <;> cases bad
-  · exact fun h => h false true Bool.false_ne_true rfl
-
-/-- 在容许情形上比较两个性质的后承和冲突。第 213–214 页的过渡，
-若再加上情形覆盖和每个候选情形都判准两项，就可把判断端的
-范围关系送到事实端并反向送回。 -/
-theorem rangeTransfer {S : Type} (realize : S → W)
-    (onto : ∀ w, ∃ s, realize s = w) (p q : W → Prop) (u v : S → Prop)
-    (first : ∀ s, u s ↔ p (realize s)) (second : ∀ s, v s ↔ q (realize s)) :
-    ((∀ s, u s → v s) ↔ ∀ w, p w → q w) ∧
-    (incompatible u v ↔ incompatible p q) := by
-  constructor
-  · constructor
-    · intro h w
-      obtain ⟨s,rfl⟩ := onto w
-      exact fun a => (second s).mp (h s ((first s).mpr a))
-    · exact fun h s a => (second s).mpr (h _ ((first s).mp a))
-  · constructor
-    · rintro h ⟨w,a,b⟩
-      obtain ⟨s,rfl⟩ := onto w
-      exact h ⟨s,(first s).mpr a,(second s).mpr b⟩
-    · exact fun h ⟨s,a,b⟩ => h ⟨_,(first s).mp a,(second s).mp b⟩
-
-/-- 实际点的完整资料加上另一种变化中完全正确的跟踪，仍可能
-漏掉表外的模态反例。两套模型中把“有某性质”及“伴随后果”
-分别记录。两套观察都覆盖正、负两种值。 -/
-theorem missedPossibility :
-    ∃ p q r : Option Bool → Prop, (∀ w, p w → q w) ∧
-      (∀ b, p (some b) ↔ b = true) ∧
-      (∀ b, (q (some b) ↔ b = true) ∧ (r (some b) ↔ b = true)) ∧
-      ¬∀ w, p w → r w :=
-  ⟨fun w => w ≠ some false,fun w => w ≠ some false,fun w => w = some true,
-    fun _ => id,by intro b; cases b <;> decide,by intro b; cases b <;> decide,
-    fun h => Option.noConfusion (h none (by decide))⟩
-
-end PhilosophyLean.Brandom.Modal
-
-namespace PhilosophyLean.Brandom.Modal
-
-variable {P : Type}
-
-/-- 第 200 页。“仅仅相异”还有比通常的不等更窄的含义，
-即不排斥且排斥表不同。如果外加标签已按性质去重的条件，
-对不同标签来说仅仅相异便是未排斥。 -/
-def indifferent (r : P → P → Prop) (x y : P) :=
-  ¬r x y ∧ ¬sameProfile r x y
-
-theorem knownIdentity (r : P → P → Prop) (sep : separated r)
-    [DecidableRel r] (x y : P) (d : x ≠ y) : r x y ↔ ¬indifferent r x y := by
-  constructor
-  · exact fun h i => i.1 h
-  · intro n
-    by_cases yes : r x y
-    · exact yes
-    · exact (n ⟨yes,fun eq => d (sep _ _ eq)⟩).elim
-
-/-- 同一张“仅仅相异”表在标签上可以来自两个不相容表。
-一个表不排斥两个标签，因为二者同轮廓。另一个表直接排斥二者。
-另设一个与两者仅仅相异的标签，排除空例。 -/
-def link (dense : Bool) (x y : Bool × Bool) :=
-  x ≠ (false,false) ∧ y ≠ (false,false) ∧ x ≠ y ∧ (dense = true ∨ x.1 ≠ y.1)
-
-theorem indifferentTable (d : Bool) (x y : Bool × Bool) :
-    indifferent (link d) x y ↔
-      (x = (false,false) ∧ y ≠ (false,false)) ∨
-      (y = (false,false) ∧ x ≠ (false,false)) := by
-  have nonzero (u : Bool × Bool) (h : u ≠ (false,false)) : ∃ v, link d u v := by
-    rcases u with ⟨a,b⟩
-    cases a
-    · exact ⟨(true,false),h,by decide,by simp,Or.inr Bool.false_ne_true⟩
-    · exact ⟨(false,true),h,by decide,by simp,Or.inr (Ne.symm Bool.false_ne_true)⟩
-  constructor
-  · rintro ⟨n,k⟩
-    by_cases a : x = (false,false)
-    · exact Or.inl ⟨a,fun b => k (by rw [a,b]; exact fun _ => Iff.rfl)⟩
-    by_cases b : y = (false,false)
-    · exact Or.inr ⟨b,a⟩
-    have ne : x ≠ y := fun e => k (by rw [e]; exact fun _ => Iff.rfl)
-    have sparse : d ≠ true := fun e => n ⟨a,b,ne,Or.inl e⟩
-    have same : x.1 = y.1 := by
-      by_cases e : x.1 = y.1
-      · exact e
-      · exact (n ⟨a,b,ne,Or.inr e⟩).elim
-    exfalso
-    apply k
-    intro z
-    constructor
-    · rintro ⟨_,h,_,m⟩
-      have r : y.1 ≠ z.1 := same ▸ m.resolve_left sparse
-      exact ⟨b,h,fun e => r (congrArg Prod.fst e),Or.inr r⟩
-    · rintro ⟨_,h,_,m⟩
-      have r : x.1 ≠ z.1 := same.symm ▸ m.resolve_left sparse
-      exact ⟨a,h,fun e => r (congrArg Prod.fst e),Or.inr r⟩
-  · rintro (⟨e,h⟩ | ⟨e,h⟩)
-    · obtain ⟨v,m⟩ := nonzero y h
-      exact ⟨fun r => r.1 e,fun j => ((j v).mpr m).1 e⟩
-    · obtain ⟨v,m⟩ := nonzero x h
-      exact ⟨fun r => r.2.1 e,fun j => ((j v).mp m).1 e⟩
-
-theorem hiddenAlias :
-    (∀ x y, indifferent (link false) x y ↔ indifferent (link true) x y) ∧
-    (∃ x y, indifferent (link false) x y) ∧
-    (∃ x y, ¬link false x y ∧ link true x y) := by
-  refine ⟨fun x y => (indifferentTable _ x y).trans (indifferentTable _ x y).symm,
-    ⟨(false,false),(true,false),(indifferentTable _ _ _).mpr (Or.inl ⟨rfl,by decide⟩)⟩,
-    (true,false),(true,true),?_⟩
-  simp [link]
-
-end PhilosophyLean.Brandom.Modal
-
-namespace PhilosophyLean.Brandom.Sortals
-
-open Practice Categories
-
-variable {X K Y O C D W : Type}
-
-/-- 第六章 pp. 216–220。判准以分类函数的核表示。“至少 n 个”
-用 n 个相互可区别的见证表达，不假设整个论域有限。 -/
-def atLeast (n : Nat) (applies : X → Prop) (key : X → K) :=
-  ∃ witness : Fin n → X,
-    (∀ i, applies (witness i)) ∧ ∀ i j, key (witness i) = key (witness j) → i = j
-
-theorem preserveCount (n : Nat) (young adultKind : X → Prop) (a : X → K) (b : X → Y)
-    (includeAll : ∀ x, young x → adultKind x)
-    (reflects : ∀ x y, young x → young y → b x = b y → a x = a y) :
-    atLeast n young a → atLeast n adultKind b := by
-  rintro ⟨w,inList,d⟩
-  exact ⟨w,fun i => includeAll _ (inList i),
-    fun i j e => d i j (reflects _ _ (inList i) (inList j) e)⟩
-
-/-- 一人去、回两次。乘客记录按行程分开，人按共同的旅客号识别。
-两个键都用普通等号，无须先相对化等号本身。 -/
-theorem twoTrips :
-    ∃ (passenger : Fin 2 → Fin 2) (person : Fin 2 → Unit),
-      atLeast 2 (fun _ => True) passenger ∧ ¬atLeast 2 (fun _ => True) person :=
-  ⟨id,fun _ => (),⟨id,fun _ => trivial,fun _ _ h => h⟩,
-    fun ⟨_,_,d⟩ => (show (0 : Fin 2) ≠ 1 by decide) (d 0 1 rfl)⟩
-
-/-- p. 217 注 1。若甲乙、乙丙各差一个单位即视作分辨不出，
-这不是从某个单一的色调标识函数得到的同一判准。 -/
-theorem indistinguishableSteps :
-    ¬∃ shade : Nat → K, ∀ x y, shade x = shade y ↔ x ≤ y + 1 ∧ y ≤ x + 1 := by
-  rintro ⟨s,h⟩
-  have e := ((h 0 1).mpr (by decide)).trans ((h 1 2).mpr (by decide))
-  exact (show ¬(2 ≤ 0+1) by decide) ((h 0 2).mp e).2
-
-/-- pp. 221–223。名称固定同一对象后，命名时的阶段描述可以失效。
-年龄跨过阈值本身并不使两个固定指称在后期分离。 -/
-theorem laterCat (kitten cat : W → O) (now later : W) (young : W → O → Prop)
-    (fixedA : ∀ w, kitten w = kitten now) (fixedB : ∀ w, cat w = cat now)
-    (same : kitten now = cat now) (atFirst : young now (kitten now))
-    (past : ¬young later (cat later)) :
-    young now (cat now) ∧ ¬young later (kitten later) ∧
-      ∀ w, ∀ p : O → Prop, p (kitten w) ↔ p (cat w) := by
-  have eq (w : W) := (fixedA w).trans (same.trans (fixedB w).symm)
-  exact ⟨same ▸ atFirst,fun h => past (eq later ▸ h),fun w p => by rw [eq w]⟩
-
-/-- 新模型只在实际历程中同地且同时存亡，未预设同一。
-把黏土改制为球的反事实分开两者。 -/
-theorem statueAndClay :
-    ∃ (place : Bool → Bool → Option Nat) (survive : Bool → Bool → Prop),
-      (∀ t, place t true = place t false) ∧ place true true = some 0 ∧
-      place false false = none ∧ survive true true ∧ survive true false ∧
-      survive false true ∧ ¬survive false false ∧ (true : Bool) ≠ false :=
-  ⟨fun t _ => if t then some 0 else none,fun w item => w = true ∨ item = true,
-    fun _ => rfl,rfl,rfl,Or.inl rfl,Or.inl rfl,Or.inr rfl,by decide,by decide⟩
-
-/-- pp. 224–225。按同一键归并呈现。检验 LL1 对给定性质是否总成立。 -/
-def respects (key : X → K) (p : X → Prop) :=
-  ∀ x y, key x = key y → p x → p y
-
-def cut (n : Nat) (x : Nat × Bool) := n ≤ x.1
-
-def finer (n : Nat) (x : Nat × Bool) :=
-  n < x.1 ∨ (n = x.1 ∧ x.2 = true)
-
-/-- 每次加入条件都缩小适用范围。先在当前边界拆开一对同键的呈现，
-再删去这一整对，余者又可代换。任取 n 均有下一步。 -/
-theorem alternating (n : Nat) :
-    respects Prod.fst (cut n) ∧ ¬respects Prod.fst (finer n) ∧
-    (∀ x, finer n x ↔ cut n x ∧ (n ≠ x.1 ∨ x.2 = true)) ∧
-    (∀ x, cut (n+1) x ↔ finer n x ∧ n ≠ x.1) ∧
-    (∃ x, cut n x ∧ ¬finer n x) ∧ (∃ x, finer n x ∧ ¬cut (n+1) x) := by
-  refine ⟨fun _ _ eq h => by unfold cut at *; rw [← eq]; exact h,?_,?_,?_,
-    ⟨(n,false),Nat.le_refl _,?_⟩,⟨(n,true),Or.inr ⟨rfl,rfl⟩,Nat.not_succ_le_self _⟩⟩
-  · intro h
-    have no := h (n,true) (n,false) rfl (Or.inr ⟨rfl,rfl⟩)
-    exact no.elim (Nat.lt_irrefl _) (fun e => Bool.false_ne_true e.2)
-  · intro x
-    constructor
-    · rintro (lt | ⟨eq,t⟩)
-      · exact ⟨Nat.le_of_lt lt,Or.inl (Nat.ne_of_lt lt)⟩
-      · exact ⟨Nat.le_of_eq eq,Or.inr t⟩
-    · rintro ⟨le,d⟩
-      by_cases e : n = x.1
-      · exact Or.inr ⟨e,d.resolve_left (fun h => h e)⟩
-      · exact Or.inl (Nat.lt_of_le_of_ne le e)
-  · intro x
-    exact ⟨fun h => ⟨Or.inl h,Nat.ne_of_lt h⟩,
-      fun ⟨h,d⟩ => h.elim id (fun p => (d p.1).elim)⟩
-  · exact fun h => h.elim (Nat.lt_irrefl _) (fun e => Bool.false_ne_true e.2)
-
-/-! 第 228 页正文与注 14、15。有一项通常描述足以推出给定的倾向性质，
-与每个具有该倾向的对象都可由这样的描述覆盖，是两种量词。 -/
-def agrees (p : C → X → Prop) (a b : X) :=
-  ∀ c, p c a ↔ p c b
-
-def supported (o : C → X → Prop) (s : X → Prop) :=
-  ∃ c, (∃ x, o c x) ∧ ∀ x, o c x → s x
-
-/-- 每一普通描述都带有非平凡倾向后果，每个倾向也确有
-非空的普通描述足以推出。两个候选的全部普通描述相同，
-但其中一个在另一路径上也表现出这个倾向。 -/
-theorem footnoteFourteen :
-    ∃ (o s : Bool → Bool × Bool → Prop),
-      (∀ c, (∃ x, o c x) ∧ (∃ x, ¬s c x) ∧ (∀ x, o c x → s c x)) ∧
-      (∀ d, supported o (s d)) ∧
-      ∃ a b, agrees o a b ∧ ¬agrees s a b := by
-  let o := fun (c : Bool) (x : Bool × Bool) => x.1 = c
-  let s := fun (d : Bool) (x : Bool × Bool) => x.1 = d ∨ (d = true ∧ x.2 = true)
-  have k (d : Bool) : supported o (s d) :=
-    ⟨d,⟨(d,false),rfl⟩,fun _ e => Or.inl e⟩
-  refine ⟨o,s,fun c => ⟨⟨(c,false),rfl⟩,⟨(!c,false),?_⟩,fun _ e => Or.inl e⟩,
-    k,(false,true),(false,false),fun _ => Iff.rfl,?_⟩
-  · cases c <;> simp [s]
-  · intro h
-    exact ((h true).mp (Or.inr ⟨rfl,rfl⟩)).elim Bool.false_ne_true
-      (fun h => Bool.false_ne_true h.2)
-
-/-- 一种较强但可检验的补充条件。每次有 s，都有某个同一对象
-具有的普通描述足以使之有 s。无需一个反向定义对所有对象都适用。 -/
-theorem pointwiseCover (o : C → X → Prop) (s : D → X → Prop)
-    (cover : ∀ d x, s d x → ∃ c, o c x ∧ ∀ y, o c y → s d y)
-    {a b : X} (h : agrees o a b) : agrees s a b := by
-  intro d
+/-- Ch. 4, pp. 165–166. This implements the finite procedure in note 18. Being outside the
+review list is assessed relative to the supplied list of changes. -/
+theorem changesByInference :
+    ∀ (I B : Type) (eqI : (DecidableEq I)) (candidates : B → (List I)) (changes : (List B)) (i :
+      I) (b : B), (b ∈ (review candidates changes i) ↔ b ∈ changes ∧ i ∈ (candidates b)) ∧ (b ∈
+      (retain candidates changes i) ↔ b ∈ changes ∧ ¬(i ∈ (candidates b))) ∧ (b ∈ changes ↔ b ∈
+      (review candidates changes i) ∨ b ∈ (retain candidates changes i)) ∧ ¬(b ∈ (review
+      candidates changes i) ∧ b ∈ (retain candidates changes i)) := by
+  intro I B eqI candidates changes i b
+  letI : (xs : List I) → Decidable (i ∈ xs) := checkEntry i
+  have filtering (P : B → Prop) [dec : DecidablePred P] (xs : List B) :
+      b ∈ xs.filter (fun y => decide (P y)) ↔ b ∈ xs ∧ P b := by
+    induction xs with
+    | nil => exact ⟨fun h => (nomatch h),fun h => (nomatch h.1)⟩
+    | cons x ys ih =>
+      by_cases hx : P x
+      · rw [List.filter_cons_of_pos ys (decide_eq_true hx)]
+        constructor
+        · intro occ
+          cases occ with
+          | head => exact ⟨.head _,hx⟩
+          | tail _ h => exact ⟨.tail _ (ih.mp h).1,(ih.mp h).2⟩
+        · rintro ⟨occ,p⟩
+          cases occ with
+          | head => exact .head _
+          | tail _ h => exact .tail _ (ih.mpr ⟨h,p⟩)
+      · have h : ¬decide (P x) = true := fun y => hx (of_decide_eq_true y)
+        rw [List.filter_cons_of_neg ys h]
+        refine ⟨fun a => ⟨.tail _ (ih.mp a).1,(ih.mp a).2⟩,?_⟩
+        rintro ⟨occ,p⟩
+        cases occ with
+        | head => exact (hx p).elim
+        | tail _ m => exact ih.mpr ⟨m,p⟩
+  have r : b ∈ review candidates changes i ↔ b ∈ changes ∧ i ∈ candidates b := by
+    exact filtering (fun y => i ∈ candidates y) changes
+  have t : b ∈ retain candidates changes i ↔ b ∈ changes ∧ ¬i ∈ candidates b := by
+    exact filtering (fun y => i ∉ candidates y) changes
+  refine ⟨r,t,?_,fun ⟨a,d⟩ => (t.mp d).2 (r.mp a).2⟩
   constructor
   · intro m
-    obtain ⟨c,u,k⟩ := cover d a m
-    exact k b ((h c).mp u)
-  · intro m
-    obtain ⟨c,u,k⟩ := cover d b m
-    exact k a ((h c).mpr u)
+    by_cases h : i ∈ candidates b
+    · exact .inl (r.mpr ⟨m,h⟩)
+    · exact .inr (t.mpr ⟨m,h⟩)
+  · exact fun h => h.elim (fun p => (r.mp p).1) (fun p => (t.mp p).1)
 
-/-- 允许以全部普通描述的真值轮廓作输入时，能否推出所有倾向性质同判，
-恰好等于各倾向性质可由这些轮廓决定。未保证所构造的函数可在对象语言中表达。 -/
-theorem exactTransfer (o : C → X → Prop) (s : D → X → Prop) :
-    (∀ a b, agrees o a b → agrees s a b) ↔
-      ∀ d, ∃ decode : (C → Prop) → Prop, ∀ x, s d x ↔ decode (fun c => o c x) := by
+/-- Ch. 4, pp. 165–166. Brandom’s procedure supplies a practical range of robustness. The
+criterion compares this range with a separate assessment of actual defeat. -/
+theorem retentionAlongJustifiedInferences :
+    ∀ (I B : Type) (eqI : (DecidableEq I)) (candidates : B → (List I)) (changes : (List B))
+      (reliedOn : I → Prop) (defeats : B → I → Prop), (∀ (b : B) (i : I), b ∈ changes → (reliedOn
+      i) → (defeats b i) → i ∈ (candidates b)) ↔ (∀ (i : I) (b : B), (reliedOn i) → b ∈ (retain
+      candidates changes i) → ¬defeats b i) := by
+  intro I B eqI candidates changes used defeats
   constructor
-  · intro h d
-    apply (definedByConduct _ _).mpr
-    intro x y e
-    exact h x y (fun c => by rw [show o c x = o c y from congrFun e c]) d
-  · intro k a b h d
-    obtain ⟨r,e⟩ := k d
-    rw [e a,e b,show (fun c => o c a) = (fun c => o c b) from
-      funext (fun c => propext (h c))]
-
-/-- 注 15 的 X、Y 策略。X 保持同指代换，补助假设可参与两类谓词。
-Y 在一对同指的词上有别。不能把 Y 的差别当作对象的不同。 -/
-theorem partitionCheck (name : X → O) (frame : K → X → Prop) (keep : K → Prop)
-    (safe : ∀ k, keep k → respects name (frame k)) {a b : X}
-    (eq : name a = name b) :
-    ∀ k, frame k a → ¬frame k b → ¬keep k :=
-  fun k yes no wanted => no (safe k wanted a b eq yes)
-
-/-- 把不同种类词的判准理解成跨情形的识别表。
-存在某处全局差别，即使每个位置有各自的延续候选，
-仍不保证对每个当前候选都能找到一项分歧。 -/
-theorem globalNotEach :
-    ∃ a b : Bool → Bool → Prop,
-      (∀ x, ∃ w, a x w) ∧ (∀ x, ∃ w, b x w) ∧
-      (∃ x w, a x w ∧ ¬b x w) ∧ (∃ y, ∀ w, a y w ↔ b y w) :=
-  ⟨fun x w => w = x,fun _ w => w = true,fun x => ⟨x,rfl⟩,
-    fun _ => ⟨true,rfl⟩,⟨false,false,rfl,Bool.false_ne_true⟩,true,fun _ => Iff.rfl⟩
-
-end PhilosophyLean.Brandom.Sortals
-
-namespace PhilosophyLean.Brandom.Sortals
-
-open Practice Categories
-
-variable {X C D M S O : Type}
-
-/-- pp. 230–231。以两个坐标分别表示部件清单和保持功能的结构。
-固定清单而破坏结构，以及更换部件而保留结构，两种改变方向相反。 -/
-theorem partsAndStructure :
-    ∃ (sumKey objectKey : Bool × Bool → Bool),
-      (∀ x, ∃ y, sumKey y = sumKey x ∧ objectKey y ≠ objectKey x) ∧
-      (∀ x, ∃ z, objectKey z = objectKey x ∧ sumKey z ≠ sumKey x) ∧
-      (¬∃ f : Bool → Bool, ∀ x, objectKey x = f (sumKey x)) ∧ ¬∃ g : Bool → Bool, ∀ x, sumKey x = g (objectKey x) := by
-  refine ⟨Prod.fst,Prod.snd,?_,?_,?_,?_⟩
-  · rintro ⟨a,b⟩
-    exact ⟨(a,!b),rfl,by cases b <;> simp⟩
-  · rintro ⟨a,b⟩
-    exact ⟨(!a,b),rfl,by cases a <;> simp⟩
-  · rintro ⟨_,h⟩
-    exact Bool.false_ne_true ((h (true,false)).trans (h (true,true)).symm)
-  · rintro ⟨_,h⟩
-    exact Bool.false_ne_true ((h (false,true)).trans (h (true,true)).symm)
-
-/-- pp. 232–233。反向也须检验。把使用哪一个同指词形纳入条件，
-只查当前事实也可能不容许同指替换。它首先是一个关于句框的例子，
-不能没有论证就归入经验性质。 -/
-theorem localOpaque :
-    ∃ (reference : Bool × Bool → Bool)
-      (sentence : Bool × Bool → Bool × Bool → Prop),
-      (∀ x, localAt Prod.fst (sentence x)) ∧
-      (∃ w x y, reference x = reference y ∧ sentence x w ∧ ¬sentence y w) :=
-  ⟨Prod.fst,fun x w => x.2 = w.1,fun x u v h => by change x.2 = u.1 ↔ x.2 = v.1; rw [h],
-    (true,false),(true,true),(true,false),rfl,rfl,Bool.false_ne_true⟩
-
-/-- pp. 228、234–235。日常词与科学词可取不同名字。
-若同指只保证普通描述同判，逐实例覆盖把这项保证传给倾向性质。
-只须有一个日常项能逐一同所有科学候选分开，就会破坏全面同指覆盖。
-没有从“几乎所有都是强跨类”直接推出这个逐项见证。 -/
-theorem clash (ordinary : M → X) (science : S → X) (ref : X → O)
-    (o : C → X → Prop) (s : D → X → Prop)
-    (transparent : ∀ a b, ref a = ref b → agrees o a b)
-    (cover : ∀ d x, s d x → ∃ c, o c x ∧ ∀ y, o c y → s d y)
-    (m : M) (diverge : ∀ t, ∃ d, s d (ordinary m) ∧ ¬s d (science t)) :
-    ¬imageCoverage (fun u => ref (ordinary u)) (fun t => ref (science t)) := by
-  intro complete
-  obtain ⟨t,eq⟩ := complete m
-  obtain ⟨d,h,n⟩ := diverge t
-  exact n ((pointwiseCover o s cover (transparent _ _ eq) d).mp h)
-
-end PhilosophyLean.Brandom.Sortals
-
-namespace PhilosophyLean.Brandom.Nominalism
-
-open Categories Modal Practice
-
-variable {T R X I W : Type}
-
-/-! 第七章 §§1–2。T 是用作样本和被分类的表达式类型，R 是选定方面的
-功能记录。元理论给出这样的记录，不等于断定点引号在对象语言中命名它。
-第 250 页注 19 若区分词型和符号设计型，T 取后者。 -/
-
-/-- 普通引号保留原来的词形。点引号换用译语的样本。
-这里先给两个语言各自的谓词分类，检验无英语而有德语的情形。 -/
-theorem absentEnglish :
-    ∃ (present : Bool → Bool → Prop) (role : Bool → Unit)
-      (predicate : Bool → Bool → Prop),
-      present true true ∧ present true false ∧ ¬present false true ∧
-      present false false ∧ (∀ w t, predicate w t → present w t) ∧
-      ¬predicate false true ∧ predicate false false ∧
-      (∀ w s, (∃ t, present w t ∧ sameRole role s t) ∧
-        ∀ t, present w t → sameRole role s t → predicate w t) := by
-  let live := fun w t : Bool => w = true ∨ t = false
-  exact ⟨live,fun _ => (),live,Or.inl rfl,Or.inr rfl,by decide,Or.inr rfl,
-    fun _ _ h => h,by decide,Or.inr rfl,
-    fun _ _ => ⟨⟨false,Or.inr rfl,rfl⟩,fun _ h _ => h⟩⟩
-
-/-- pp. 242–243。先不选取角色标识。只按指定的规范测试逐项比对。 -/
-def similar (test : I → T → Prop) (keep : I → Prop) (x y : T) :=
-  ∀ i, keep i → (test i x ↔ test i y)
-
-/-- 所有判语在换样词后都保持，恰须两样词通过同一批测试。
-右侧只量化分类所得诸项，未引入等价类名称。
-普遍量化仅作同域分类的外延检验，不能据此把所有复数句读成全称句。 -/
-theorem quotationTest (test : I → T → Prop) (keep : I → Prop) (x y : T) :
-    similar test keep x y ↔
-      ∀ p : T → Prop, (∀ t, similar test keep x t → p t) ↔
-        (∀ t, similar test keep y t → p t) := by
-  constructor
-  · intro e p
-    exact ⟨fun h t k => h t (fun i a => (e i a).trans (k i a)),
-      fun h t k => h t (fun i a => (e i a).symm.trans (k i a))⟩
-  · intro h
-    exact (h (similar test keep x)).mp (fun _ d => d) y (fun _ _ => Iff.rfl)
-
-/-- 广义的同职与作为形容词的同职未必重合。加入一项规范测试可能
-缩小分类范围，原有两项表达在较粗测试下仍然不可区分。 -/
-theorem choiceOfTests :
-    ∃ (test : Bool → Bool × Bool → Prop) (coarse fine : Bool → Prop)
-      (adjective : Bool × Bool → Prop) (a b : Bool × Bool),
-      (∀ i, coarse i → fine i) ∧ similar test coarse a b ∧
-      ¬similar test fine a b ∧ adjective a ∧ ¬adjective b ∧
-      (∀ t, similar test fine a t → adjective t) ∧
-      ¬(∀ t, similar test coarse a t → adjective t) := by
-  let test := fun i : Bool => fun t : Bool × Bool =>
-    (if i then t.2 else t.1) = true
-  have coarse : similar test (fun i => i = false) (true,true) (true,false) := by
-    rintro _ rfl
-    exact Iff.rfl
-  refine ⟨test,fun i => i = false,fun _ => True,fun t => t.2 = true,
-    (true,true),(true,false),fun _ _ => trivial,coarse,?_,rfl,Bool.false_ne_true,
-    fun _ h => (h true trivial).mp rfl,fun h => Bool.false_ne_true (h _ coarse)⟩
-  exact fun h => Bool.false_ne_true ((h true trivial).mp rfl)
-
-/-- p. 244 与 p. 269。在计入的可能语言中，先要有一个同职表达，
-再检验每个同职表达的规范资格。实际使用者和可能语言的域分列。 -/
-def distributed (domain : T → Prop) (role : T → R) (sample : T) (p : T → Prop) :=
-  (∃ t, domain t ∧ sameRole role sample t) ∧
-  ∀ t, domain t → sameRole role sample t → p t
-
-theorem changeIllustration (domain : T → Prop) (role : T → R) {a b : T}
-    (eq : sameRole role a b) (p : T → Prop) :
-    distributed domain role a p ↔ distributed domain role b p := by
-  let e := interchangeable_samples eq
-  constructor
-  · rintro ⟨⟨t,l,r⟩,all⟩
-    exact ⟨⟨t,l,(e t).mp r⟩,fun u d h => all u d ((e u).mpr h)⟩
-  · rintro ⟨⟨t,l,r⟩,all⟩
-    exact ⟨⟨t,l,(e t).mpr r⟩,fun u d h => all u d ((e u).mp h)⟩
-
-/-- 令可进入的虚拟表达式来自某个可及历程中确有的用法。
-这一种重建比单纯给定可能表达式的域更强。 -/
-def virtualAt (access : W → W → Prop) (actual : W → T → Prop) (w : W) (t : T) :=
-  ∃ v, access w v ∧ actual v t
-
-/-- 没有人使用过语言的历程中，实际域的非空读法失败。若规范测试
-足以固定所断言的语法类别，则虚拟读法成功恰须可以通向至少一段
-有相应样本的历史。光有某种语言可用仍不够。 -/
-theorem virtualLanguages (users : W → I → Prop) (actual : W → T → Prop)
-    (used : ∀ w t, actual w t → ∃ i, users w i) (access : W → W → Prop)
-    (role : T → R) (s : T) (category : T → Prop) (base : category s)
-    (respects : Sortals.respects role category) :
-    (∀ w, neverUsers users w → ¬distributed (actual w) role s category) ∧
-    ((∀ w, neverUsers users w → distributed (virtualAt access actual w) role s category) ↔
-      ∀ w, neverUsers users w →
-        ∃ v, access w v ∧ (∃ i, users v i) ∧ ∃ t, actual v t ∧ role t = role s) := by
-  constructor
-  · rintro w none ⟨⟨t,l,_⟩,_⟩
-    obtain ⟨i,h⟩ := used w t l
-    exact none i h
-  · constructor
-    · intro h w n
-      obtain ⟨t,⟨v,a,l⟩,e⟩ := (h w n).1
-      exact ⟨v,a,used v t l,t,l,e⟩
-    · intro h w n
-      obtain ⟨v,a,_,t,d,e⟩ := h w n
-      exact ⟨⟨t,⟨v,a,d⟩,e⟩,fun u _ k => respects s u k.symm base⟩
-
-/-- 在无实际表达的历程，可能域的非空分类可真。即便如此，
-将同职者也放入这个历程的狭义本体仍需一条另行规定的存在条件。
-两个候选域都承认一个普通殊相，只有第二个还收表达式类型。 -/
-theorem virtualScope :
-    ∃ (actual : Bool → Bool → Prop) (narrow wide : Option Bool → Prop)
-      (role : Bool → Bool) (s : Bool),
-      (∀ t, ¬actual false t) ∧
-      distributed (virtualAt (fun _ _ => True) actual false) role s (fun t => t = true) ∧
-      narrow none ∧ wide none ∧ (∀ t, narrow t → wide t) ∧
-      ¬(∃ t, narrow (some t) ∧ sameRole role s t) ∧
-      (∃ t, wide (some t) ∧ sameRole role s t) :=
-  ⟨fun w _ => w = true,fun t => t = none,fun _ => True,id,true,
-    fun _ => Bool.false_ne_true,⟨⟨true,⟨true,trivial,rfl⟩,rfl⟩,fun _ _ h => h⟩,
-    rfl,trivial,fun _ _ => trivial,
-    fun ⟨_,h,_⟩ => Option.noConfusion h,⟨true,trivial,rfl⟩⟩
-
-end PhilosophyLean.Brandom.Nominalism
-
-namespace PhilosophyLean.Brandom.Nominalism
-
-open Categories
-
-variable {T R X : Type}
-
-/-! §§3–4。分配式单称词（DST）保留复数用法。对自然种类的一般断言、
-棋子的规则和点引号分类分别检验，不设一个量词统摄三者。 -/
-
-/-- 第 248 页注 16、249 页注 17。借用第一章模型，把最常规的个体选作
-自然种类泛称的检验点。任取 n，域内第一项合格，其余 n 项都可例外。
-这只是测试“多数”“全部”两种量词，不给出狮子或蜉蝣的完整语义。 -/
-theorem genericExceptions (n : Nat) :
-    ∃ k f : Nat → Prop, ordinarily id k f ∧ selected id k 0 ∧ f 0 ∧
-      (∀ i, i < n → k (i+1) ∧ ¬f (i+1)) ∧ (∀ i, k i → i ≤ n) ∧
-      ∀ i, k i → f i → i = 0 := by
-  refine ⟨fun i => i ≤ n,fun i => i = 0,?_,⟨Nat.zero_le _,fun _ _ => Nat.zero_le _⟩,
-    rfl,fun i h => ⟨h,Nat.succ_ne_zero i⟩,fun _ h => h,fun _ _ h => h⟩
-  exact fun i h => Nat.eq_zero_of_le_zero (h.2 0 (Nat.zero_le _))
-
-/-- 不能易位的规则约束可允许的走法。即使对每个实物都记录其材料，
-并恰好看遍它的实际走法，所有观察仍可与两套给出不同许可的规则相容。
-这里检验从记录到规范的一步，不是把第二套规则也说成国际象棋规则。 -/
-theorem pawnRecord :
-    ∃ (wood : Bool → Prop) (played a b : Bool → Bool → Prop),
-      (∀ pawn, wood pawn) ∧ (∀ pawn, played pawn false) ∧
-      (∀ p m, played p m → a p m ∧ b p m) ∧
-      (∀ p, ¬a p true) ∧ (∀ p, b p true) ∧
-      ¬∃ test : (Bool → Prop) → (Bool → Bool → Prop) → Prop,
-        (test wood played ↔ ∀ p, ¬a p true) ∧ (test wood played ↔ ∀ p, ¬b p true) := by
-  refine ⟨fun _ => True,fun _ m => m = false,fun _ m => m = false,
-    fun _ _ => True,fun _ => trivial,fun _ => rfl,fun _ _ h => ⟨h,trivial⟩,
-    fun _ => (Ne.symm Bool.false_ne_true),fun _ => trivial,?_⟩
-  rintro ⟨_,h,k⟩
-  exact k.mp (h.mpr (fun _ => (Ne.symm Bool.false_ne_true))) false trivial
-
-/-- 对逐项适用的判语，何时能用指一个个体取代分配式指称？
-只允许在原域中选这个个体。判语可区分个体时，必须且只须
-合格的表达式恰有一个。这个检验不涉及额外引入的部分之和。 -/
-theorem distributedOrOne (domain : T → Prop) (role : T → R) (s : T) (d : T) :
-    (∀ p : T → Prop, distributed domain role s p ↔ p d) ↔
-      domain d ∧ sameRole role s d ∧
-        ∀ t, domain t → sameRole role s t → t = d := by
-  constructor
-  · intro h
-    obtain ⟨⟨t,l,e⟩,unique⟩ := (h (fun u => u = d)).mpr rfl
-    have eq := unique t l e
-    exact ⟨eq ▸ l,eq ▸ e,unique⟩
-  · rintro ⟨l,e,unique⟩ p
-    exact ⟨fun h => h.2 d l e,fun pd =>
-      ⟨⟨d,l,e⟩,fun t dl de => (unique t dl de).symm ▸ pd⟩⟩
-
-/-- pp. 250–254。把语法分类限制在四个有关的范畴。Sum.inl t 是原样本，
-Sum.inr t 是以它构成的 the •t•。右支本身又能作为下一层点引号的样本。
-两个层次的标记是重建的句法约定，不把角色记录当作被指称的对象。 -/
-inductive Category where
-  | adjective | common | sentence | dst
-  deriving DecidableEq
-
-def levelRole (role : T → R) : Sum T T → Sum R R
-  | .inl t => .inl (role t)
-  | .inr t => .inr (role t)
-
-def grammar (c : T → Category) : Sum T T → Category
-  | .inl t => c t
-  | .inr _ => .dst
-
-def asCategory (role : T → R) (c : T → Category) (s : Sum T T) (k : Category) :=
-  distributed (fun _ => True) (levelRole role) s (fun t => grammar c t = k)
-
-/-- 只要同职关系细到足以保持语法类别，两层分类的全部结果如下。
-检验包括普通名词、陈述句两例。第一层没有从等价关系单独推出语法同类。 -/
-theorem nestedQuotation (role : T → R) (c : T → Category)
-    (fine : ∀ t u, role t = role u → c t = c u) (s : T) (k : Category) :
-    (asCategory role c (.inl s) k ↔ c s = k) ∧
-    (asCategory role c (.inr s) k ↔ k = .dst) := by
-  constructor
-  · constructor
-    · exact fun h => h.2 (.inl s) trivial rfl
-    · intro e
-      refine ⟨⟨.inl s,trivial,rfl⟩,?_⟩
-      rintro (t | t) _ eq
-      · exact (fine t s (Sum.inl.inj eq)).trans e
-      · exact Sum.noConfusion eq
-  · constructor
-    · exact fun h => (h.2 (.inr s) trivial rfl).symm
-    · rintro rfl
-      refine ⟨⟨.inr s,trivial,rfl⟩,?_⟩
-      rintro (t | t) _ eq
-      · exact Sum.noConfusion eq
-      · exact rfl
-
-/-- 第 254 页的正斜体两句。外层谈已经构成的 DST，
-两处肯定和两处否定在同一个模型中同时成立。 -/
-theorem twoTriangularities (role : T → R) (c : T → Category)
-    (fine : ∀ t u, role t = role u → c t = c u) (s : T) (adj : c s = .adjective) :
-    asCategory role c (.inl s) .adjective ∧ ¬asCategory role c (.inl s) .dst ∧
-      asCategory role c (.inr s) .dst ∧ ¬asCategory role c (.inr s) .adjective := by
-  have p := nestedQuotation role c fine s .adjective
-  have q := nestedQuotation role c fine s .dst
-  have ne : Category.adjective ≠ .dst := by decide
-  exact ⟨p.1.mpr adj,fun h => ne (adj.symm.trans (q.1.mp h)),
-    q.2.mpr rfl,fun h => ne (p.2.mp h)⟩
-
-end PhilosophyLean.Brandom.Nominalism
-
-namespace PhilosophyLean.Brandom.Nominalism
-
-open Practice
-
-variable {X N : Type}
-
-/-! §5。布兰顿按塞拉斯的讲法对照贝格曼和《逻辑哲学论》。
-要求凭有限次、逐项有根据的解释来奠基，是以下模型另加的成功标准。
-可能另有非奠基式的说明。 -/
-
-def grounded (given : X → Prop) (requires : X → X → Prop) : Nat → X → Prop
-  | 0, x => given x
-  | n+1, x => given x ∨ ∀ y, requires x y → grounded given requires n y
-
-/-- 在一批尚未取得根据的任务中，每次至少留下一项同类任务，
-任何有限深度的展开都不足以完成。这里不要求剩余任务是全新的。 -/
-theorem deferredGround (given pending : X → Prop) (requires : X → X → Prop)
-    (openTask : ∀ x, pending x → ¬given x)
-    (next : ∀ x, pending x → ∃ y, requires x y ∧ pending y) :
-    ∀ n x, pending x → ¬grounded given requires n x := by
-  intro n
-  induction n with
-  | zero => exact openTask
-  | succ n ih =>
-    intro x p h
-    obtain ⟨y,edge,q⟩ := next x p
-    exact ih y q ((Or.resolve_left h (openTask x p)) y edge)
-
-/-- 将例示本身重新命名，再要求说明它与原来两项如何相接，形成逐层新任务。
-若须先掌握图示关系才能理解它的说明，便回到同一任务。
-两者都不能从空白奠基，只有后一图有环。 -/
-theorem regressAndCircle :
-    let fresh := fun x y : Nat => y = x+1
-    let loop := fun x y : Unit => y = x
-    (∀ n, ¬grounded (fun _ => False) fresh n 0) ∧
-    (∀ x, ¬Chain fresh x x) ∧
-    (∀ n, ¬grounded (fun _ => False) loop n ()) ∧ Chain loop () () := by
-  intro fresh loop
-  have advances {a b : Nat} (h : Chain fresh a b) : a < b := by
-    induction h with
-    | one h => exact Nat.le_of_eq h.symm
-    | more _ e ih => exact Nat.lt_trans ih (Nat.le_of_eq e.symm)
-  exact ⟨fun n => deferredGround _ (fun _ => True) fresh (fun _ _ h => h)
-      (fun x _ => ⟨x+1,rfl,trivial⟩) n 0 trivial,
-    fun x h => Nat.lt_irrefl x (advances h),
-    fun n => deferredGround _ (fun _ => True) loop (fun _ _ h => h)
-      (fun x _ => ⟨x,rfl,trivial⟩) n () trivial,.one rfl⟩
-
-/-- pp. 257–258。一个内容加 n 层“为真”。把引文单向的推论许可
-放在承诺记录上。即使语义真值处处相同，仍需另外的承诺规则
-才能从原句的断言回到真谓词的断言。 -/
-theorem truthElimination :
-    (∀ accept : Nat → Prop, (∀ n, accept (n+1) → accept n) →
-      ∀ n m, m ≤ n → accept n → accept m) ∧
-    (∃ (accept holds : Nat → Prop),
-      (∀ n, holds (n+1) ↔ holds n) ∧ (∀ n, accept n → holds n) ∧
-      (∀ n, accept (n+1) → accept n) ∧ accept 1 ∧ accept 0 ∧ ¬accept 2) := by
-  constructor
-  · intro accept step n m le
-    induction le with
-    | refl => exact id
-    | step _ ih => exact fun h => ih (step _ h)
-  · exact ⟨fun n => n ≤ 1,fun _ => True,fun _ => Iff.rfl,fun _ _ => trivial,
-      fun _ h => Nat.le_trans (Nat.le_succ _) h,by decide,by decide,by decide⟩
-
-/-! pp. 259–262。Jumblese 的两个例子。断言的内容和写出的名字序列
-分开编码。字体名称、口语和约束变量不在本片段内。 -/
-inductive Claim (N : Type) where
-  | austrian (name : N)
-  | subtler (first second : N)
-
-inductive Style where
-  | script | large | small
-
-def writeNames : Claim N → List (N × Style)
-  | .austrian a => [(a,.script)]
-  | .subtler a b => [(a,.large),(b,.small)]
-
-def readNames : List (N × Style) → Option (Claim N)
-  | [(a,.script)] => some (.austrian a)
-  | [(a,.large),(b,.small)] => some (.subtler a b)
-  | [(a,.small),(b,.large)] => some (.subtler b a)
-  | _ => none
-
-def stated (austrian : N → Prop) (subtler : N → N → Prop) : Claim N → Prop
-  | .austrian a => austrian a
-  | .subtler a b => subtler a b
-
-def trueLayout (austrian : N → Prop) (subtler : N → N → Prop) (l : List (N × Style)) :=
-  ∃ c, readNames l = some c ∧ stated austrian subtler c
-
-/-- 正向编码在片段内无损。按次序留下名字、抹去样式就不能恢复真值。
-反例用两种合式排法，给“较为精细”一个有方向的解释，未断言史实。 -/
-theorem layoutMatters :
-    (∀ (c : Claim N), readNames (writeNames c) = some c) ∧
-    (∀ (a : N → Prop) (r : N → N → Prop) (c : Claim N),
-      trueLayout a r (writeNames c) ↔ stated a r c) ∧
-    (∃ (a : Bool → Prop) (r : Bool → Bool → Prop) (u v : List (Bool × Style)),
-      u.map Prod.fst = v.map Prod.fst ∧ readNames v = some (.subtler false true) ∧
-      trueLayout a r u ∧ ¬trueLayout a r v ∧
-      ¬∃ interpret : List Bool → Prop,
-        ∀ l, (∃ c, readNames l = some c) →
-          (interpret (l.map Prod.fst) ↔ trueLayout a r l)) := by
-  have roundtrip (c : Claim N) : readNames (writeNames c) = some c := by cases c <;> rfl
-  refine ⟨roundtrip,?_,?_⟩
-  · intro a r c
-    constructor
-    · rintro ⟨d,e,p⟩
-      have same := Option.some.inj ((roundtrip c).symm.trans e)
-      exact same.symm ▸ p
-    · exact fun p => ⟨c,roundtrip c,p⟩
-  · let a := fun _ : Bool => False
-    let r := fun i j : Bool => i = true ∧ j = false
-    let u : List (Bool × Style) := [(true,.large),(false,.small)]
-    let v : List (Bool × Style) := [(true,.small),(false,.large)]
-    have yes : trueLayout a r u := ⟨.subtler true false,rfl,⟨rfl,rfl⟩⟩
-    have no : ¬trueLayout a r v := by
-      rintro ⟨c,e,p⟩
-      have k : Claim.subtler false true = c := Option.some.inj e
-      subst c
-      exact Bool.false_ne_true p.1
-    refine ⟨a,r,u,v,rfl,rfl,yes,no,?_⟩
-    rintro ⟨_,h⟩
-    exact no ((h v ⟨_,rfl⟩).mp ((h u ⟨_,rfl⟩).mpr yes))
-
-end PhilosophyLean.Brandom.Nominalism
-
-namespace PhilosophyLean.Brandom.Nominalism
-
-open Practice
-
-variable {X T R : Type}
-
-/-! §§1、6。第 238–239 页允许先学会以“例示三角性”这串字作初阶分类。
-第 263–264 页否认能在不会初阶分类时先掌握分析意义上的例示和性质谈论。
-区分发话的字面形式、在某时已经掌握的能力和可经重组获得的能力。 -/
-def earliest (master : Nat → X → Prop) (x : X) (n : Nat) :=
-  master n x ∧ ∀ m, master m x → n ≤ m
-
-/-- 把 PP 必要性按照在每一时点都成立的实践依赖来读。
-沿任意依赖链可恢复最迟何时必须已经掌握所需能力，不能推出严格早于。 -/
-theorem firstMastery (master : Nat → X → Prop) (required : X → X → Prop)
-    (dependencies : ∀ t, closedUnder (master t) required) {a b : X}
-    (path : Chain required a b) {m n : Nat}
-    (aFirst : earliest master a m) (bFirst : earliest master b n) : n ≤ m := by
-  apply bFirst.2
-  have prior {x y : X} (h : Chain required x y) : master m x → master m y := by
-    induction h with
-    | one e => exact fun x => dependencies m _ _ x e
-    | more _ e ih => exact fun x => dependencies m _ _ (ih x) e
-  exact prior path aFirst.1
-
-/-- 长式在第 0 时已经用来作初阶报告。第 1 时才掌握短式与分析用法。
-将分析用法也放在第 0 时，仍可遵守同一依赖。例子只检验相容性。 -/
-theorem surfaceOrder :
-    ∃ (longForm shortForm : Nat → Prop) (master : Bool → Nat → Bool → Prop)
-      (requires : Bool → Bool → Prop),
-      longForm 0 ∧ ¬shortForm 0 ∧ shortForm 1 ∧
-      requires true false ∧ (∀ route t, closedUnder (master route t) requires) ∧
-      (∀ route t, longForm t → master route t false) ∧
-      earliest (master true) false 0 ∧ earliest (master true) true 1 ∧
-      earliest (master false) false 0 ∧ earliest (master false) true 0 := by
-  let master := fun (route : Bool) (t : Nat) (high : Bool) =>
-    high = false ∨ route = false ∨ 1 ≤ t
-  refine ⟨fun _ => True,fun t => 1 ≤ t,master,fun a b => a = true ∧ b = false,
-    trivial,by decide,by decide,⟨rfl,rfl⟩,fun _ _ _ _ _ l => Or.inl l.2,
-    fun _ _ _ => Or.inl rfl,⟨Or.inl rfl,fun _ _ => Nat.zero_le _⟩,
-    ⟨Or.inr (Or.inr (Nat.le_refl _)),?_⟩,⟨Or.inl rfl,fun _ _ => Nat.zero_le _⟩,
-    ⟨Or.inr (Or.inl rfl),fun _ _ => Nat.zero_le _⟩⟩
-  rintro m (h | h | h)
-  · cases h
-  · cases h
-  · exact h
-
-/-- p. 264。输入有穷名册、可比较的功能记录及语法判据。
-输出“所有与所示样本同职的表达式均合格”的检查结果。能提供这些输入
-是解释者加的实现条件，不是从会作一次三角形报告中推得的。 -/
-def elaborate [DecidableEq R] (entries : List T) (role : T → R)
-    (s : T) (check : T → Bool) : Bool :=
-  entries.all (fun t => decide (role t = role s → check t = true))
-
-/-- 对固定样本，算法若要对任一判据都与全域上的分配式检查等效，
-恰须名册无遗漏地收齐这一职能的所有实现。无需收齐全词表。
-必要性用“在这份名册里”作反向测试，该测试未必是语法范畴。 -/
-theorem rosterCriterion [DecidableEq R] [DecidableEq T]
-    (entries : List T) (role : T → R) (s : T) :
-    (∀ check : T → Bool, elaborate entries role s check = true ↔
-      distributed (fun _ => True) role s (fun t => check t = true)) ↔
-      ∀ t, sameRole role s t → t ∈ entries := by
-  have eq (check : T → Bool) : elaborate entries role s check = true ↔
-      ∀ t, t ∈ entries → sameRole role s t → check t = true := by
-    simp only [elaborate,List.all_eq_true,sameRole,decide_eq_true_eq]
-  constructor
-  · intro h t e
-    let member := fun u => decide (u ∈ entries)
-    have yes : elaborate entries role s member = true :=
-      (eq member).mpr (fun _ present _ => decide_eq_true present)
-    exact of_decide_eq_true (((h member).mp yes).2 t trivial e)
-  · intro all check
-    exact (eq check).trans
-      ⟨fun h => ⟨⟨s,trivial,rfl⟩,fun t _ e => h t (all t e) e⟩,
-       fun h t _ e => h.2 t trivial e⟩
-
-/-- 若比较的角色已经决定了要检查的语法类别，一件样本就够。
-这说明上一结果中的“任一判据”不能不加限制地移用到第 264 页。 -/
-theorem sampleAlone [DecidableEq R] (role : T → R) (s : T) (check : T → Bool)
-    (fine : Sortals.respects role (fun t => check t = true)) :
-    elaborate [s] role s check = true ↔
-      distributed (fun _ => True) role s (fun t => check t = true) := by
-  have eq : elaborate [s] role s check = true ↔ check s = true := by
-    simp [elaborate]
-  exact eq.trans ⟨fun h => ⟨⟨s,trivial,rfl⟩,fun t _ e => fine _ _ e.symm h⟩,
-    fun h => h.2 s trivial rfl⟩
-
-end PhilosophyLean.Brandom.Nominalism
-
-namespace PhilosophyLean.Brandom.Nominalism
-
-variable {N X T R : Type}
-
-/-! 第 265–268 页。合用同一套点引号分类方法和同一份基层报告。
-给名物化词项安排两种语义。右支 R 在宽容读法中充当抽象对象的候选域，
-由同一角色决定同指（注 45 的一种试拟），没有把这当作塞拉斯的主张。
-左支普通单称词可以指称失败。 -/
-def isNominal : Sum N T → Prop
-  | .inl _ => False
-  | .inr _ => True
-
-def refers (ordinary : N → Option X) (role : T → R) (allow : Bool) :
-    Sum N T → Sum X R → Prop
-  | .inl n, .inl x => ordinary n = some x
-  | .inr s, .inr r => allow = true ∧ role s = r
-  | _, _ => False
-
-/-- 两种读法对每个普通名称连同空名都判断相同。在宽容读法中，
-两名物化词共指的充要条件恰是两样词同职。 -/
-theorem commonReferent (ordinary : N → Option X) (role : T → R) :
-    (∀ n o, refers ordinary role false (.inl n) o ↔ refers ordinary role true (.inl n) o) ∧
-    (∀ s t, (∃ o, refers ordinary role true (.inr s) o ∧
-        refers ordinary role true (.inr t) o) ↔ sameRole role s t) := by
-  constructor
-  · rintro _ (_ | _) <;> exact Iff.rfl
-  · intro s t
-    constructor
-    · rintro ⟨(_ | _),h,k⟩
-      · exact False.elim h
-      · exact k.2.trans h.2.symm
-    · exact fun e => ⟨.inr (role s),⟨rfl,rfl⟩,⟨rfl,e⟩⟩
-
-/-- 第 242 页和第 268 页注 45。取规范测试结果本身作抽象候选的同一判准。
-在这一个可选择的语义扩张中，名物化词同指，恰好等于不用提及抽象对象
-也能给出的条件，即两样词的分类范围接受一切相同的逐项判语。
-这表明分类可以为扩张提供根据，分类规则本身并不要求作此扩张。 -/
-def signature {I : Type} (test : I → T → Prop) (keep : I → Prop) (t : T) (i : I) :=
-  keep i ∧ test i t
-
-theorem abstractorFromTests {I : Type} (ordinary : N → Option X)
-    (test : I → T → Prop) (keep : I → Prop) (a b : T) :
-    (∃ o, refers ordinary (signature test keep) true (.inr a) o ∧
-          refers ordinary (signature test keep) true (.inr b) o) ↔
-    ∀ p : T → Prop, (∀ t, similar test keep a t → p t) ↔
-        (∀ t, similar test keep b t → p t) := by
-  refine ((commonReferent ordinary (signature test keep)).2 a b).trans
-    (Iff.trans ?_ (quotationTest test keep a b))
-  constructor
-  · intro e i k
-    have h : (keep i ∧ test i b) = (keep i ∧ test i a) := congrFun e i
-    exact ⟨fun u => (show keep i ∧ test i b from h.symm ▸ And.intro k u).2,
-      fun u => (show keep i ∧ test i a from h ▸ And.intro k u).2⟩
-  · intro h
-    exact funext (fun i => propext
-      ⟨fun p => ⟨p.1,(h i p.1).mpr p.2⟩,fun p => ⟨p.1,(h i p.1).mp p.2⟩⟩)
-
-/-- 片段中的三类原子句依次为“x 是三角的”“三角性是一项性质”
-和“x 例示三角性”。每个 s 都可放到样词位置。 -/
-inductive Atom (X T : Type) where
-  | plain (x : X) (s : T)
-  | property (s : T)
-  | exemplifies (x : X) (s : T)
-
-/-- 第一种解释按分配式规则和基层述谓读取。第二种解释通过所指查找
-相应角色的一个实现。两个查询偶然同值不足以建立下面的全称等价。 -/
-def content (ordinary : N → Option X) (role : T → R)
-    (adj : T → Prop) (applies : T → X → Prop) : Bool → Atom X T → Prop
-  | _, .plain x s => applies s x
-  | false, .property s => distributed (fun _ => True) role s adj
-  | false, .exemplifies x s => applies s x
-  | true, .property s =>
-      ∃ r, refers ordinary role true (.inr s) (.inr r) ∧ ∃ t, role t = r ∧ adj t
-  | true, .exemplifies x s =>
-      ∃ r, refers ordinary role true (.inr s) (.inr r) ∧ ∃ t, role t = r ∧ applies t x
-
-/-- 两种解释对片段中每个句子都同判，恰须语法资格及在各个对象上的
-适用性都容许同职替换。若同职关系太粗，两种解释确会分歧。 -/
-theorem agreementCriterion (ordinary : N → Option X) (role : T → R)
-    (adj : T → Prop) (applies : T → X → Prop) :
-    (∀ q, content ordinary role adj applies false q ↔
-          content ordinary role adj applies true q) ↔
-      Sortals.respects role adj ∧ ∀ x, Sortals.respects role (fun t => applies t x) := by
-  constructor
-  · intro h
-    constructor
-    · intro a b e p
-      have d := (h (.property b)).mpr ⟨role b,⟨rfl,rfl⟩,a,e,p⟩
-      exact d.2 b trivial rfl
-    · intro x a b e p
-      exact (h (.exemplifies x b)).mpr ⟨role b,⟨rfl,rfl⟩,a,e,p⟩
-  · rintro ⟨gram,use⟩ (⟨x,s⟩ | ⟨s⟩ | ⟨x,s⟩)
-    · exact Iff.rfl
-    · constructor
-      · intro d
-        exact ⟨role s,⟨rfl,rfl⟩,s,rfl,d.2 s trivial rfl⟩
-      · rintro ⟨r,ref,t,e,p⟩
-        have a := gram t s (e.trans ref.2.symm) p
-        exact ⟨⟨s,trivial,rfl⟩,fun u _ eq => gram _ _ eq.symm a⟩
-    · constructor
-      · exact fun p => ⟨role s,⟨rfl,rfl⟩,s,rfl,p⟩
-      · rintro ⟨_,ref,t,e,p⟩
-        exact use x t s (e.trans ref.2.symm) p
-
-/-- 第一步的反模型族。即便把上述片段的整张真值表附加给同一份
-语用分类，仍不能据此判定名物化词是否完全不指称。
-这里仅限制判据能看到的材料，没有假定所有语义主张都由真值表决定。 -/
-theorem pragmaticGap (ordinary : N → Option X) (role : T → R) (s : T)
-    (adj : T → Prop) (applies : T → X → Prop)
-    (gram : Sortals.respects role adj)
-    (use : ∀ x, Sortals.respects role (fun t => applies t x)) :
-    semanticRestriction (refers ordinary role false) isNominal ∧
-    ¬semanticRestriction (refers ordinary role true) isNominal ∧
-    ¬∃ test : (Atom X T → Prop) → Prop, ∀ b,
-      test (content ordinary role adj applies b) ↔
-        semanticRestriction (refers ordinary role b) isNominal := by
-  have noRef : semanticRestriction (refers ordinary role false) isNominal := by
-    rintro (n | t) m o h
-    · exact m
-    · cases o with
-      | inl _ => exact h
-      | inr _ => exact Bool.false_ne_true h.1
-  have someRef : ¬semanticRestriction (refers ordinary role true) isNominal :=
-    fun h => h (.inr s) trivial (.inr (role s)) ⟨rfl,rfl⟩
-  refine ⟨noRef,someRef,?_⟩
-  rintro ⟨test,h⟩
-  have eq : content ordinary role adj applies false = content ordinary role adj applies true :=
-    funext (fun q => propext ((agreementCriterion ordinary role adj applies).mpr ⟨gram,use⟩ q))
-  have opinion := (h false).mpr noRef
-  rw [eq] at opinion
-  exact someRef ((h true).mp opinion)
-
-/-- 检查上面的条件确有非平凡的共同实现。两个语言各有一个形容词
-和一种非形容词。取不同对象时同一谓词可真可假，普通名称有成功也有
-失败。两张表完全同判，且两种语义都有真和假的性质句及例示句。 -/
-theorem twoLanguages :
-    let ordinary := fun n : Bool => if n then some true else none
-    let role := fun t : Bool × Bool => t.1
-    let adj := fun t : Bool × Bool => t.1 = true
-    let applies := fun (t : Bool × Bool) (x : Bool) => t.1 = x
-    let table := content ordinary role adj applies
-    (∀ q, table false q ↔ table true q) ∧
-    (∀ b, table b (.property (true,false)) ∧ ¬table b (.property (false,true)) ∧
-      table b (.exemplifies true (true,true)) ∧ ¬table b (.exemplifies false (true,true)) ∧
-      refers ordinary role b (.inl true) (.inl true) ∧
-      ∀ o, ¬refers ordinary role b (.inl false) o) ∧
-    semanticRestriction (refers ordinary role false) isNominal ∧
-    (∃ o, refers ordinary role true (.inr (true,false)) o ∧
-          refers ordinary role true (.inr (true,true)) o) := by
-  intro ordinary role adj applies table
-  have gram : Sortals.respects role adj := fun _ _ e h => e.symm.trans h
-  have use (x) : Sortals.respects role (fun t => applies t x) := fun _ _ e h => e.symm.trans h
-  have eq := (agreementCriterion ordinary role adj applies).mpr ⟨gram,use⟩
-  refine ⟨eq,?_,(pragmaticGap ordinary role (true,false) adj applies gram use).1,
-    ((commonReferent ordinary role).2 _ _).mpr rfl⟩
-  intro b
-  have convert (q) : table false q ↔ table b q := by
-    cases b with
-    | false => exact Iff.rfl
-    | true => exact eq q
-  refine ⟨(convert _).mp ⟨⟨(true,false),trivial,rfl⟩,fun _ _ e => e⟩,
-    fun h => Bool.false_ne_true (((convert _).mpr h).2 (false,true) trivial rfl),
-    (convert _).mp rfl,fun h => Ne.symm Bool.false_ne_true ((convert _).mpr h),rfl,?_⟩
-  rintro (_ | _) h
-  · exact Option.noConfusion h
-  · exact h
-
-end PhilosophyLean.Brandom.Nominalism
-
-namespace PhilosophyLean.Brandom.Nominalism
-
-variable {N W O C : Type}
-
-/-! pp. 246、257、267、269–272。W 是可容许的命名情境，N 是候选单称词。
-先问一个词是否真正按指称评判，再问它在某次使用中有没有所指。
-real 只圈定狭义世界中的候选者，不把 Lean 的变量域直接当作狭义世界。 -/
-def nameable (genuine : N → Prop) (ref : W → N → O → Prop) (x : O) :=
-  ∃ w n, genuine n ∧ ref w n x
-
-def reism (real : O → Prop) (genuine : N → Prop) (ref : W → N → O → Prop) :=
-  ∀ x, real x → nameable genuine ref x
-
-def outsideRange (genuine : N → Prop) (ref : W → N → O → Prop) (kind : O → Prop) :=
-  ∀ w n x, genuine n → ref w n x → ¬kind x
-
-/-- 若任一真正名称都无法达到的一类候选者都可以一概排除，
-就已经接受了可命名性的要求。反方向取任意这类候选者。
-为从非不可命名回到正面见证，显式要求可判定，正向反证只测试单元素类。 -/
-theorem exclusionCriterion (real : O → Prop) (genuine : N → Prop) (ref : W → N → O → Prop)
-    [DecidablePred (nameable genuine ref)] :
-    (∀ kind, outsideRange genuine ref kind → ∀ x, real x → ¬kind x) ↔
-    reism real genuine ref := by
-  constructor
-  · intro rule x isReal
-    by_cases h : nameable genuine ref x
+  · intro catches i b u kept loss
+    obtain ⟨listed,n⟩ := (changesByInference I B eqI candidates changes i b).2.1.mp kept
+    exact n (catches b i listed u loss)
+  · intro safe b i listed u loss
+    letI : (xs : List I) → Decidable (i ∈ xs) := checkEntry i
+    by_cases h : i ∈ candidates b
     · exact h
-    · apply False.elim
-      apply rule (fun z => z = x) _ x isReal rfl
-      rintro w n _ g r rfl
-      exact h ⟨w,n,g,r⟩
-  · rintro cover kind off x h k
-    obtain ⟨w,n,g,r⟩ := cover x h
-    exact off w n x g r k
+    · have k := (changesByInference I B eqI candidates changes i b).2.1.mpr ⟨listed,h⟩
+      exact (safe i b u k loss).elim
 
-/-- 原有 extra_reference_premises 的模态化与限域化。将“有名称”
-改成在某个容许情境中可用真正单称词指称。语法分类本身并未穷尽
-一类对象能够有哪些名称，故单列 only，且只对目标类别要求覆盖。 -/
-theorem limitedBridge (real kind : O → Prop) (cross genuine : N → Prop)
-    (ref : W → N → O → Prop) (grammar : ∀ n, cross n → ¬genuine n)
-    (only : ∀ w n x, ref w n x → kind x → cross n)
-    (cover : ∀ x, real x → kind x → nameable genuine ref x) :
-    ∀ x, real x → ¬kind x := by
-  intro x h k
-  obtain ⟨w,n,g,r⟩ := cover x h k
-  exact grammar n (only w n x r k) g
+/-- Ch. 4, pp. 165–166. Complementation in note 18 reverses inclusion within the listed
+domain. The result concerns the practitioner’s discriminations rather than the actual quality
+of the inference. -/
+theorem smallerRangeWithMoreReviews :
+    ∀ (I B : Type) (eqI : (DecidableEq I)) (first more : B → (List I)) (changes : (List B)) (i :
+      I), (∀ (b : B), b ∈ changes → i ∈ (first b) → i ∈ (more b)) → (∃ (b : B), b ∈ changes ∧ i ∈
+      (more b) ∧ ¬(i ∈ (first b))) → (∀ (b : B), b ∈ (retain more changes i) → b ∈ (retain first
+      changes i)) ∧ (∃ (b : B), b ∈ (retain first changes i) ∧ ¬(b ∈ (retain more changes i))) := by
+  intro I B eqI first more changes i incl extra
+  constructor
+  · intro b m
+    obtain ⟨c,n⟩ := (changesByInference I B eqI more changes i b).2.1.mp m
+    exact (changesByInference I B eqI first changes i b).2.1.mpr ⟨c,fun h => n (incl b c h)⟩
+  · obtain ⟨b,c,y,n⟩ := extra
+    exact ⟨b,(changesByInference I B eqI first changes i b).2.1.mpr ⟨c,n⟩,fun k => ((changesByInference I B eqI more changes i b).2.1.mp k).2 y⟩
 
-/-- 第 271 页。some true 是由动词形成的名物化词，some false 是给
-一场游泳另立的普通事件名，none 是另一殊相的名字。第一个参数控制
-普通事件名能否成功，第二个参数为命名情境。两种方案都拒绝动名词作真名，
-都没有当下的事件指称，只有可用别名的方案满足对这两个殊相的覆盖。 -/
-theorem gerundFork :
-    ∃ (ref : Bool → Bool → Option Bool → Bool → Prop) (genuine : Option Bool → Prop),
-      ¬genuine (some true) ∧ genuine (some false) ∧
-      (∀ mode w, semanticRestriction (ref mode w) (fun n => n = some true)) ∧
-      (∀ mode, ref mode false none false ∧ ∀ n, ¬ref mode false n true) ∧
-      (∀ mode, reism (fun _ => True) genuine (ref mode) ↔ mode = true) := by
-  let ref := fun mode w n x =>
-    (n = none ∧ x = false) ∨
-      (mode = true ∧ w = true ∧ n = some false ∧ x = true)
-  refine ⟨ref,fun n => n ≠ some true,fun h => h rfl,by decide,?_,?_,?_⟩
-  · rintro mode w _ rfl x (⟨h,_⟩ | ⟨_,_,h,_⟩) <;> cases h
-  · intro mode
-    refine ⟨Or.inl ⟨rfl,rfl⟩,?_⟩
-    rintro _ (⟨_,h⟩ | ⟨_,h,_⟩) <;> cases h
-  · intro mode
+/-- Ch. 4, pp. 163–165. These judgments are Brandom’s successive suppositions about reliance
+on the match inference. They do not purport to establish a physical shielding law. -/
+theorem matchInMagneticField :
+    ∀ (H : Type) (licensed : (List H) → Prop) (field cage lowOxygen : H), (licensed ([])) →
+      ¬(licensed ([field])) → (licensed ([field , cage])) → ¬(licensed ([field , cage ,
+      lowOxygen])) → ¬(∀ (hs : (List H)) (h : H), (licensed hs) → (licensed (hs ++ [h]))) ∧ ¬(∀
+      (hs : (List H)) (h : H), ¬licensed hs → ¬(licensed (hs ++ [h]))) ∧ (∃ (hs : (List H)),
+      (licensed hs) ∧ ¬(licensed (hs ++ [lowOxygen]))) := by
+  intro H licensed field cage low initial defeated restored oxygen
+  exact ⟨fun mono => defeated (mono [] field initial),fun permanent => permanent [field] cage defeated restored,⟨[field,cage],restored,oxygen⟩⟩
+
+/-- Ch. 4, pp. 160–166. Brandom moves from updating to the modal expression of a practical
+discrimination. This is the exclusion form only for the range the practitioner treats as
+robust. -/
+theorem expressingTheRetainedRange :
+    ∀ (I B : Type) (eqI : (DecidableEq I)) (candidates : B → (List I)) (changes : (List B)) (i :
+      I) (scope : B → Prop), (∀ (b : B), (scope b) → b ∈ changes) → ((∀ (b : B), (scope b) → b ∈
+      (retain candidates changes i)) ↔ ¬(∃ (b : B), (scope b) ∧ b ∈ (review candidates changes
+      i))) := by
+  intro I B eqI candidates changes i scope listed
+  constructor
+  · rintro all ⟨b,s,r⟩
+    exact (changesByInference I B eqI candidates changes i b).2.2.2 ⟨r,all b s⟩
+  · intro n b s
+    exact ((changesByInference I B eqI candidates changes i b).2.2.1.mp (listed b s)).resolve_left (fun r => n ⟨b,s,r⟩)
+
+/-- Ch. 4, p. 166. Brandom uses inclusion of material incompatibilities to express
+consequence. The proof stays with that relation as primitive. -/
+theorem codaIsADog :
+    ∀ (C : Type) (excludes : C → C → Prop) (dog mammal : C), (∀ (q : C), (excludes mammal q) →
+      (excludes dog q)) → (∀ (q : C), ¬excludes dog q → ¬excludes mammal q) ∧ (∀ (r : C), (∀ (q :
+      C), (excludes r q) → (excludes mammal q)) → (∀ (q : C), (excludes r q) → (excludes dog q))) := by
+  intro C excludes dog mammal inclusion
+  exact ⟨fun q d m => d (inclusion q m),fun r next q h => inclusion q (next q h)⟩
+
+/-- Ch. 4, pp. 169–170. Brandom distinguishes the speaker’s readiness from what the assertion
+requires. The mismatch is possible, not asserted of all speakers. -/
+theorem redSwatchAndColoredSwatch :
+    ∀ (C : Type) (asserts committed prepared : C → Prop) (red colored notGreen : C), (∀ (p : C),
+      (asserts p) → (committed p)) → ((committed red) → (committed colored) ∧ (committed
+      notGreen)) → (asserts red) → (committed colored) ∧ (committed notGreen) ∧ (¬prepared colored
+      → (∃ (p : C), (committed p) ∧ ¬prepared p)) := by
+  intro C asserts committed prepared red colored notGreen force consequences statement
+  obtain ⟨c,n⟩ := consequences (force red statement)
+  exact ⟨c,n,fun absent => ⟨colored,c,absent⟩⟩
+
+/-- Ch. 4, pp. 168–169, 172. This constructs just the permissions generated by Brandom’s two
+circumstances of application. It does not assert that every licensed sentence has been
+uttered, or exclude other ways to acquire permission. -/
+theorem sayingWhatOneAttributes :
+    ∀ (A C S : Type) (asCommitted asEntitled : A → C → Prop) (commitmentSentence
+      entitlementSentence : A → C → S), (∃ (licensed : S → Prop), (∀ (a : A) (p : C), (asCommitted
+      a p) → (licensed ((commitmentSentence a p)))) ∧ (∀ (a : A) (p : C), (asEntitled a p) →
+      (licensed ((entitlementSentence a p)))) ∧ (∀ (s : S), (licensed s) → (∃ (a : A) (p : C),
+      ((asCommitted a p) ∧ s = (commitmentSentence a p)) ∨ ((asEntitled a p) ∧ s =
+      (entitlementSentence a p)))) ∧ (∀ (other : S → Prop), (∀ (a : A) (p : C), (asCommitted a p)
+      → (other ((commitmentSentence a p)))) → (∀ (a : A) (p : C), (asEntitled a p) → (other
+      ((entitlementSentence a p)))) → (∀ (s : S), (licensed s) → (other s)))) := by
+  intro A C S asC asE cs es
+  let licensed := fun s => ∃ a p, (asC a p ∧ s = cs a p) ∨ (asE a p ∧ s = es a p)
+  refine ⟨licensed,fun a p h => ⟨a,p,.inl ⟨h,rfl⟩⟩,fun a p h => ⟨a,p,.inr ⟨h,rfl⟩⟩,fun _ h => h,?_⟩
+  intro other fromC fromE s h
+  obtain ⟨a,p,which⟩ := h
+  rcases which with ⟨c,rfl⟩|⟨e,rfl⟩
+  · exact fromC a p c
+  · exact fromE a p e
+
+/-- Ch. 4, pp. 150–153. This gives a route from the claim about content to a claim about use.
+In note 4 Brandom places Kant’s emphasis on empirical judging, Sellars’s on the content of
+determinate concepts. -/
+theorem lawInContentAndInUse :
+    ∀ (C L J : Type) (uses : J → C → Prop) (constitutive : C → L → Prop) (incurs : J → L → Prop),
+      (∀ (j : J) (c : C) (l : L), (uses j c) → (constitutive c l) → (incurs j l)) → (∀ (c : C), (∃
+      (l : L), (constitutive c l)) → (∃ (l : L), ∀ (j : J), (uses j c) → (incurs j l))) := by
+  intro C L J uses constitutive incurs application c existsLaw
+  obtain ⟨l,h⟩ := existsLaw
+  exact ⟨l,fun j u => application j c l u h⟩
+
+/-- Ch. 4, pp. 149–150. Brandom’s contrast uses the lighting and asteroid hypotheses. The
+living animal and the mat are understood to be on Earth. -/
+theorem catOnTheMat :
+    ∀ (W : Type) (lightChange lifeExtinct livingCatOnMat lifePresent : W → Prop), (∃ (w : W),
+      (lightChange w) ∧ (livingCatOnMat w)) → (∀ (w : W), (livingCatOnMat w) → (lifePresent w)) →
+      (∀ (w : W), (lifeExtinct w) → ¬lifePresent w) → (∃ (w : W), (lightChange w) ∧ (lifePresent
+      w)) ∧ ¬(∃ (w : W), (lifeExtinct w) ∧ (livingCatOnMat w)) := by
+  intro W light extinct cat life possible animal extinction
+  obtain ⟨w,l,c⟩ := possible
+  exact ⟨⟨w,l,animal w c⟩,fun ⟨v,e,k⟩ => extinction v e (animal v k)⟩
+
+/-- Ch. 4, pp. 163–165. Page 164 calls this reading trivial. In ordinary uses Brandom sees the
+clause as acknowledging that there are potential defeaters the speaker has left unspecified. -/
+theorem unlessItDoesNotLight :
+    ∀ (C : Type) (strike lights proviso : C → Prop), (∀ (c : C), (lights c) ∨ ¬lights c) → (∀ (c :
+      C), (proviso c) ↔ ¬((strike c) ∧ ¬lights c)) → (∀ (c : C), (strike c) → ((proviso c) ↔
+      (lights c))) ∧ (∀ (c : C), (proviso c) ∧ (strike c) → (lights c)) := by
+  intro C strike lights proviso definite meaning
+  have same : ∀ c, strike c → (proviso c ↔ lights c) := by
+    intro c struck
     constructor
     · intro h
-      obtain ⟨_,_,_,r⟩ := h true trivial
-      exact r.elim (fun a => (Ne.symm Bool.false_ne_true a.2).elim) (fun a => a.1)
-    · rintro rfl x _
-      cases x with
-      | false => exact ⟨false,none,by decide,Or.inl ⟨rfl,rfl⟩⟩
-      | true => exact ⟨true,some false,by decide,Or.inr ⟨rfl,rfl,rfl,rfl⟩⟩
+      exact (definite c).resolve_right (fun n => (meaning c).mp h ⟨struck,n⟩)
+    · exact fun l => (meaning c).mpr (fun h => h.2 l)
+  exact ⟨same,fun c h => (same c h.2).mp h.1⟩
 
-/-- 第 272 页。限定一元科学描述片段。profile 保留所有纳入的描述结果。
-两个候选域对任意由结果决定的存在判断都同判，恰好是每个新增候选都能
-在旧域找到同一描述的代表。数目、带等号的多元断言不属此片段。 -/
-theorem descriptionCriterion (profile : O → C) (small large : O → Prop)
-    (incl : ∀ x, small x → large x) :
-    (∀ p : C → Prop, (∃ x, small x ∧ p (profile x)) ↔
-      (∃ x, large x ∧ p (profile x))) ↔
-      ∀ x, large x → ∃ y, small y ∧ profile y = profile x := by
+/-- Ch. 4, pp. 165–166. The second application checks the finite procedure of note 18. Only
+membership, not order or repeated entries, is recovered. -/
+theorem recoveringTheReviewLists :
+    ∀ (I B : Type) (eqI : (DecidableEq I)) (eqB : (DecidableEq B)) (candidates : B → (List I))
+      (changes : (List B)) (inferences : (List I)) (b : B) (i : I), b ∈ changes → i ∈ inferences →
+      ((i ∈ (retain ((retain candidates changes)) inferences b) ↔ i ∈ (candidates b)) ∧ (i ∈
+      (review ((retain candidates changes)) inferences b) ↔ ¬(i ∈ (candidates b)))) := by
+  intro I B eqI eqB candidates changes inferences b i mb mi
+  obtain ⟨_,first,_⟩ := changesByInference I B eqI candidates changes i b
+  obtain ⟨r,t,_⟩ := changesByInference B I eqB (retain candidates changes) inferences b i
   constructor
-  · intro h x l
-    exact (h (fun z => z = profile x)).mpr ⟨x,l,rfl⟩
-  · intro rep p
-    constructor
-    · exact fun ⟨x,s,t⟩ => ⟨x,incl _ s,t⟩
-    · rintro ⟨x,l,t⟩
-      obtain ⟨y,s,e⟩ := rep _ l
-      exact ⟨y,s,e.symm ▸ t⟩
+  · constructor
+    · intro h
+      letI : (xs : List I) → Decidable (i ∈ xs) := checkEntry i
+      by_cases known : i ∈ candidates b
+      · exact known
+      · exact ((t.mp h).2 (first.mpr ⟨mb,known⟩)).elim
+    · exact fun h => t.mpr ⟨mi,fun m => (first.mp m).2 h⟩
+  · exact ⟨fun h => (first.mp (r.mp h).2).2,fun n => r.mpr ⟨mi,first.mpr ⟨mb,n⟩⟩⟩
 
-/-- “科学是尺度”加上每个候选都可被某一项科学描述正确分类，
-仍允许相同的语义限制及相同的科学存在判断配合不同的本体承诺。
-none、some true 有可用的普通名字，some false 与后者同类却无名。
-这里把可命名途径固定在模型给出的全部情境中，未假设人类实际词库封闭。 -/
-theorem scienceAndNames :
-    ∃ (practice : Use (Option Bool)) (sci : Option Bool → Prop)
-      (profile : Option Bool → Bool) (small : Option Bool → Prop)
-      (genuine : Option Bool → Prop) (ref : Bool → Option Bool → Option Bool → Prop),
-      scientificScope practice sci ∧ exclusive practice ∧ practice.makesExplicit none ∧
-      (∀ x, practice.describes (some (profile x)) ∧ sci (some (profile x))) ∧
-      (∃ x y, small x ∧ small y ∧ profile x ≠ profile y) ∧
-      (∀ w, semanticRestriction (ref w) (fun n => n = none)) ∧
-      (∀ p : Bool → Prop, (∃ x, small x ∧ p (profile x)) ↔
-        (∃ x, True ∧ p (profile x))) ∧
-      reism small genuine ref ∧ ¬reism (fun _ => True) genuine ref := by
-  let desc := fun t : Option Bool => t ≠ none
-  let profile : Option Bool → Bool := Option.isSome
-  let small := fun x : Option Bool => x ≠ some false
-  let ref := fun (w : Bool) (n x : Option Bool) =>
-    w = true ∧ ((n = some false ∧ x = none) ∨ (n = some true ∧ x = some true))
-  refine ⟨⟨desc,fun t => t = none⟩,desc,profile,small,desc,ref,
-    fun _ h => h,fun _ e h => h e,rfl,
-    fun _ => ⟨fun h => Option.noConfusion h,fun h => Option.noConfusion h⟩,
-    ⟨none,some true,by decide,by decide,by decide⟩,?_,?_,?_,?_⟩
-  · rintro w _ rfl x ⟨_,⟨e,_⟩ | ⟨e,_⟩⟩ <;> cases e
-  · apply (descriptionCriterion profile small (fun _ => True) (fun _ _ => trivial)).mpr
-    rintro (_ | b) _
-    · exact ⟨none,by decide,rfl⟩
-    · exact ⟨some true,by decide,rfl⟩
-  · rintro (_ | b) h
-    · exact ⟨true,some false,by decide,rfl,Or.inl ⟨rfl,rfl⟩⟩
-    · cases b with
-      | false => exact (h rfl).elim
-      | true => exact ⟨true,some true,by decide,rfl,Or.inr ⟨rfl,rfl⟩⟩
-  · intro cover
-    obtain ⟨_,_,_,_,(⟨_,e⟩ | ⟨_,e⟩)⟩ := cover (some false) trivial <;> cases e
+/-- Ch. 4, pp. 164–166. A dropped premise was functioning as a counter-defeater. The
+conclusion concerns continued reliance on this particular inference. -/
+theorem droppingTheCagePremise :
+    ∀ (H : Type) (canRely : (H → Prop) → Prop) (field cage : H), field ≠ cage → (canRely ((fun (h
+      : H) => h = field ∨ h = cage))) → ¬(canRely ((fun (h : H) => h = field))) → (∃ (s t : H →
+      Prop), (canRely s) ∧ ¬canRely t ∧ (∀ (h : H), (t h) ↔ (s h) ∧ h ≠ cage) ∧ (t field)) := by
+  intro H canRely field cage diff withCage alone
+  refine ⟨fun h => h = field ∨ h = cage,fun h => h = field,withCage,alone,?_,rfl⟩
+  intro h
+  constructor
+  · intro e
+    exact ⟨Or.inl e,fun f => diff (e.symm.trans f)⟩
+  · exact fun a => a.1.resolve_right a.2
+
+/-- Ch. 4, pp. 162, 166. Chapter 4 supplies the pocket example and the criterion. Brandom
+explicitly applies the criterion to silver in Between Saying and Doing, Lecture 5, p. 125. -/
+theorem silverCompatibleWithPocket :
+    ∀ (C : Type) (excludes : C → C → Prop) (actual : C → Prop) (inPocket copper silver : C),
+      ((actual inPocket) → (actual copper)) → (excludes copper silver) → ¬excludes inPocket silver
+      → ((actual inPocket) → (actual copper)) ∧ ¬(∀ (q : C), (excludes copper q) → (excludes
+      inPocket q)) := by
+  intro C excludes actual pocket copper silver fact clash possible
+  exact ⟨fact,fun inclusion => possible (inclusion silver clash)⟩
+
+/-- Ch. 4, pp. 171–172. The two directions in Brandom’s closing paragraph of section 5 concern
+distinct statuses and may use different relations. -/
+theorem warrantUpstreamCommitmentDownstream :
+    ∀ (C : Type) (committed entitled : C → Prop) (transmitsWarrant transmitsCommitment : C → C →
+      Prop) (claim : C), (committed claim) → (∀ (p q : C), (transmitsWarrant p q) → (entitled p) →
+      (entitled q)) → (∀ (p q : C), (transmitsCommitment p q) → (committed p) → (committed q)) →
+      (∃ (r : C), (transmitsWarrant r claim) ∧ (entitled r)) → (entitled claim) ∧ (∀ (s : C),
+      (transmitsCommitment claim s) → (committed s)) := by
+  intro C committed entitled warrants binds claim c justify carry witness
+  obtain ⟨r,w,e⟩ := witness
+  exact ⟨justify r claim w e,fun s step => carry claim s step c⟩
+
+/-- Ch. 4, pp. 169–173. The example combines the swatch commitments of pages 169–170 with the
+consequences of normative ascriptions on page 172. The requirement falls on the attributor.
+Actual compliance is a separate matter. -/
+theorem practicalConsequencesOfAttribution :
+    ∀ (A C S : Type) (commitmentSentence entitlementSentence : A → C → S) (asserted : A → S →
+      Prop) (mustAttributeCommitment mustAttributeEntitlement : A → A → C → Prop) (red colored
+      notGreen : C), (∀ (b a : A) (p : C), (asserted b ((commitmentSentence a p))) →
+      (mustAttributeCommitment b a p)) → (∀ (b a : A) (p : C), (asserted b ((entitlementSentence a
+      p))) → (mustAttributeEntitlement b a p)) → (∀ (b a : A), (mustAttributeCommitment b a red) →
+      (mustAttributeCommitment b a colored) ∧ (mustAttributeCommitment b a notGreen)) → (∀ (b a :
+      A), (asserted b ((commitmentSentence a red))) → (mustAttributeCommitment b a red) ∧
+      (mustAttributeCommitment b a colored) ∧ (mustAttributeCommitment b a notGreen) ∧ ((asserted
+      b ((entitlementSentence a red))) → (mustAttributeEntitlement b a red))) := by
+  intro A C S cs es asserted owesC owesE red colored notGreen commitment entitlement score b a h
+  have c := commitment b a red h
+  obtain ⟨d,n⟩ := score b a c
+  exact ⟨c,d,n,entitlement b a red⟩
+
+end PhilosophyLean.Brandom.Updating
+
+namespace PhilosophyLean.Brandom.Modal
+
+/-- Ch. 5, pp. 175–178. The sentences about the Greeks and Persians at Plataea come from
+Frege. The range formulation draws on Brandom’s discussion of generality. Its converse takes a
+range containing just one group of auxiliary judgments. -/
+theorem plataeaInActiveAndPassive :
+    ∀ (C A : Type) (derives : C → A → C → Prop) (greeksDefeatedPersians persiansDefeatedByGreeks :
+      C), (∀ (a : A) (q : C), (derives greeksDefeatedPersians a q) ↔ (derives
+      persiansDefeatedByGreeks a q)) ↔ (∀ (scope : A → Prop) (q : C), (∀ (a : A), (scope a) →
+      (derives greeksDefeatedPersians a q)) ↔ (∀ (a : A), (scope a) → (derives
+      persiansDefeatedByGreeks a q))) := by
+  intro C A derives active passive
+  constructor
+  · intro same scope q
+    exact ⟨fun h a s => (same a q).mp (h a s),fun h a s => (same a q).mpr (h a s)⟩
+  · intro ranges a q
+    have pair := ranges (fun x => x = a) q
+    exact ⟨fun h => pair.mp (fun _ e => e.symm ▸ h) a rfl,
+      fun h => pair.mpr (fun _ e => e.symm ▸ h) a rfl⟩
+
+/-- Ch. 5, pp. 179–182. The example concerns a noninferential practice. Brandom appeals to
+what the young monkeys do on hearing a call to explain why a classification of threats becomes
+intelligible. -/
+theorem responsesToVervetAlarms :
+    ∀ (T C A : Type) (elicits : T → C → Prop) (response : C → A) (snake eagle leopard : T) (jump
+      cover climb : A), (∃ (c : C), (elicits snake c)) → (∃ (c : C), (elicits eagle c)) → (∃ (c :
+      C), (elicits leopard c)) → (∀ (c : C), (elicits snake c) → (response c) = jump) → (∀ (c :
+      C), (elicits eagle c) → (response c) = cover) → (∀ (c : C), (elicits leopard c) → (response
+      c) = climb) → jump ≠ cover → jump ≠ climb → cover ≠ climb → (∃ (s e l : C), (elicits snake
+      s) ∧ (elicits eagle e) ∧ (elicits leopard l) ∧ (response s) = jump ∧ (response e) = cover ∧
+      (response l) = climb ∧ s ≠ e ∧ s ≠ l ∧ e ≠ l) := by
+  intro T C A elicits response snake eagle leopard jump cover climb s e l fromS fromE fromL jc jl cl
+  obtain ⟨x,sx⟩ := s
+  obtain ⟨y,ey⟩ := e
+  obtain ⟨z,lz⟩ := l
+  have a := fromS x sx
+  have b := fromE y ey
+  have c := fromL z lz
+  exact ⟨x,y,z,sx,ey,lz,a,b,c,
+    fun eq => jc (a.symm.trans ((congrArg response eq).trans b)),
+    fun eq => jl (a.symm.trans ((congrArg response eq).trans c)),
+    fun eq => cl (b.symm.trans ((congrArg response eq).trans c))⟩
+
+/-- Ch. 5, pp. 184–186. The argument makes the empirical requirement exclusive of a wholly a
+priori justification. Sellars keeps the first two theses on Brandom’s reading. -/
+theorem physicalModalitiesAndAPrioriKnowledge :
+    ∀ (C : Type) (physicalNecessity physicalPossibility conceptual needsExperience aPriori : C →
+      Prop), (∃ (p : C), (physicalNecessity p) ∨ (physicalPossibility p)) → (∀ (p : C),
+      (physicalNecessity p) ∨ (physicalPossibility p) → (conceptual p)) → (∀ (p : C),
+      (physicalNecessity p) ∨ (physicalPossibility p) → (needsExperience p)) → (∀ (p : C),
+      (needsExperience p) → ¬aPriori p) → (∃ (p : C), (conceptual p) ∧ (needsExperience p) ∧
+      ¬aPriori p) ∧ ¬(∀ (p : C), (conceptual p) → (aPriori p)) := by
+  intro C necessary possible concept empirical prior witness kind basis need
+  obtain ⟨p,h⟩ := witness
+  have c := kind p h
+  have e := basis p h
+  exact ⟨⟨p,c,e,need p e⟩,fun third => need p e (third p c)⟩
+
+/-- Ch. 5, pp. 189–192. This derives a constraint on how conditionals can make the endorsement
+explicit. The modal extension will also have to convey the range of robustness. -/
+theorem conditionalForAnEndorsedInference :
+    ∀ (C S : Type) (sentence : C → C → S) (endorses : C → C → Prop) (committed : S → Prop), (∀ (p
+      q : C), (endorses p q) → (committed ((sentence p q)))) → (∀ (p q : C), (committed ((sentence
+      p q))) → (endorses p q)) → (∀ (p q r s : C), (sentence p q) = (sentence r s) → ((endorses p
+      q) ↔ (endorses r s))) := by
+  intro C S sentence endorses committed introduce use p q r s e
+  constructor
+  · exact fun h => use r s (e ▸ introduce p q h)
+  · exact fun h => use p q (e.symm ▸ introduce r s h)
+
+/-- Ch. 5, p. 193. This diagnoses the modal fallacy in note 24 by setting q equal to p. In the
+reverse direction, necessity of the premise supplies what the original move lacked. -/
+theorem suppressingTheAntecedent :
+    ∀ (W : Type) (accessible : W → Prop) (actual : W), (∀ (p q : W → Prop), (p actual) → (∀ (w :
+      W), (accessible w) → (p w) → (q w)) → (∀ (w : W), (accessible w) → (q w))) ↔ (∀ (p : W →
+      Prop), (p actual) → (∀ (w : W), (accessible w) → (p w))) := by
+  intro W accessible actual
+  constructor
+  · exact fun rule p h => rule p p h (fun _ _ t => t)
+  · exact fun all p q hp implication w a => implication w a (all p hp w a)
+
+/-- Ch. 5, pp. 192–194. The examples are Brandom’s own tentative assessments. On page 194 a
+singular explanation needs some range of robustness but need not cite an unrestricted covering
+law. -/
+theorem releasingTheBook :
+    ∀ (H : Type) (stillFollows : H → Prop) (tuesday cooler tableMoved caught : H), (stillFollows
+      tuesday) → (stillFollows cooler) → ¬stillFollows tableMoved → ¬stillFollows caught → (∃
+      (range : H → Prop), (range tuesday) ∧ (range cooler) ∧ (∀ (h : H), (range h) → (stillFollows
+      h)) ∧ ¬range tableMoved ∧ ¬range caught) ∧ ¬(∀ (h : H), (stillFollows h)) := by
+  intro H still day cooler table caught d t blocks takes
+  let range : H → Prop := fun h => h = day ∨ h = cooler
+  have good : ∀ h, range h → still h := by
+    intro h test
+    rcases test with rfl|rfl
+    · exact d
+    · exact t
+  exact ⟨⟨range,Or.inl rfl,Or.inr rfl,good,fun h => blocks (good _ h),fun h => takes (good _ h)⟩,fun all => takes (all caught)⟩
+
+/-- Ch. 5, pp. 195–197. Brandom appeals to physical reasons for holding the laws fixed in the
+counterfactual absence of concept users. Invariance within a history supplies the temporal
+step only. -/
+theorem unchangedBeforeConceptUsers :
+    ∀ (H T : Type) (law users : H → T → Prop) (ours : H) (early now : T), (law ours now) → ¬users
+      ours early → (∀ (h : H) (s t : T), (law h s) → (law h t)) → (law ours early) ∧ ¬users ours
+      early ∧ ((∀ (h : H), (∀ (t : T), ¬users h t) → (law h early)) ↔ (∀ (h : H), (∀ (t : T),
+      ¬users h t) → (∀ (s : T), (law h s)))) := by
+  intro H T law users ours early now present absent invariant
+  refine ⟨invariant ours now early present,absent,?_,?_⟩
+  · exact fun atTime h n s => invariant h early s (atTime h n)
+  · exact fun all h n => all h n early
+
+/-- Ch. 5, pp. 195–198. This reads MR1–MR3 together. The case of the crucible on page 198 is
+Brandom’s own example of a modal fact he regards as independent of concept users. Chapter 5
+returns to the requirements on descriptive claims on pages 208–212. -/
+theorem factsIndependentOfConceptUsers :
+    ∀ (C H T : Type) (modal trueHere fact : C → Prop) (users : H → T → Prop) (holds : C → H → T →
+      Prop) (law : C) (ours : H) (early now : T), (∀ (c : C), (fact c) ↔ (trueHere c)) → (∀ (c :
+      C), (trueHere c) ↔ (holds c ours now)) → (modal law) → (holds law ours now) → ¬users ours
+      early → (∀ (h : H) (s t : T), (holds law h s) → (holds law h t)) → (∀ (h : H), (∀ (t : T),
+      ¬users h t) → (holds law h early)) → (∃ (c : C), (modal c) ∧ (trueHere c)) ∧ (∀ (c : C),
+      (modal c) → (trueHere c) → (fact c)) ∧ (∃ (c : C), (modal c) ∧ (fact c) ∧ (holds c ours
+      early) ∧ (∀ (h : H), (∀ (t : T), ¬users h t) → (∀ (t : T), (holds c h t)))) := by
+  intro C H T modal trueHere fact users holds law ours early now definition evaluation m t absent invariant cross
+  have trueLaw := (evaluation law).mpr t
+  obtain ⟨past,_,across⟩ := unchangedBeforeConceptUsers H T (holds law) users ours early now t absent invariant
+  exact ⟨⟨law,m,trueLaw⟩,fun c _ h => (definition c).mpr h,
+    law,m,(definition law).mpr trueLaw,past,across.mp cross⟩
+
+/-- Ch. 5, pp. 196–197. Note 30 distinguishes true claimables from acts of claiming.
+Evaluating at the specified earlier time implements the dated tense operator used there. -/
+theorem photonsAndTense :
+    ∀ (T A : Type) (photons : T → Prop) (claiming : T → A → Prop) (trueAt : T → Prop → Prop)
+      (early now : T), (∀ (t : T) (p : Prop), (trueAt t p) ↔ p) → (photons early) → (∀ (a : A),
+      ¬claiming early a) → ((trueAt now ((photons early))) ↔ (trueAt early ((photons early)))) ∧
+      (trueAt early ((photons early))) ∧ ¬(∃ (a : A), (claiming early a)) := by
+  intro T A photons claiming trueAt early now redundant physics noClaims
+  exact ⟨(redundant now _).trans (redundant early _).symm,(redundant early _).mpr physics,fun ⟨a,h⟩ => noClaims a h⟩
+
+def sameExclusions {L : Type} (excludes : L → L → Prop) (x y : L) : Prop :=
+  ∀ z, excludes x z ↔ excludes y z
+
+/-- Ch. 5, pp. 199–200. Brandom uses a third property to distinguish mere difference from
+material incompatibility in his reconstruction of Hegel. -/
+theorem squareAndGreenDiffer :
+    ∀ (P : Type) (excludes : P → P → Prop) (square circular green : P), (excludes square circular)
+      → ¬excludes green circular → ¬excludes square green → square ≠ green ∧ ¬excludes square
+      green ∧ (∃ (p : P), (excludes square p) ∧ ¬excludes green p) := by
+  intro P excludes square circle green no yes together
+  exact ⟨fun e => yes (e ▸ no),together,circle,no,yes⟩
+
+/-- Ch. 5, pp. 199–202. The example shows why a verdict of distinctness alone leaves the issue
+open. It does not purport to prove a general theorem about definability. -/
+theorem differenceDoesNotPickTheExcludedPair :
+    ∀ (P : Type) (excludes : P → P → Prop) (square circular green : P), (∀ (p : P), ¬excludes p p)
+      → (excludes square circular) → ¬excludes green circular → ¬excludes square green → (square ≠
+      circular ∧ square ≠ green) ∧ ¬(∀ (p q : P), p ≠ q → (excludes p q)) ∧ ¬(∀ (p q : P), p ≠ q →
+      ¬excludes p q) := by
+  intro P excludes square circle green irreflexive no yes together
+  have sc : square ≠ circle := fun e => irreflexive circle (e ▸ no)
+  have sg := (squareAndGreenDiffer P excludes square circle green no yes together).1
+  exact ⟨⟨sc,sg⟩,fun all => together (all _ _ sg),fun none => none _ _ sc no⟩
+
+/-- Ch. 5, p. 201. Predicate negation is available in the formal language. The uniqueness
+proved is only agreement in application, not identity in every sense of property. -/
+theorem overFiveGramsAndItsConverse :
+    ∀ (O : Type) (overFiveGrams : O → Prop), (∃ (q : O → Prop), ∀ (x : O), (q x) ↔ ¬overFiveGrams
+      x) ∧ (∀ (q r : O → Prop), (∀ (x : O), (q x) ↔ ¬overFiveGrams x) → (∀ (x : O), (r x) ↔
+      ¬overFiveGrams x) → (∀ (x : O), (q x) ↔ (r x))) := by
+  intro O over
+  refine ⟨⟨fun x => ¬over x,fun _ => Iff.rfl⟩,?_⟩
+  exact fun _ _ h g x => (h x).trans (g x).symm
+
+/-- Ch. 1, p. 69, cf. Ch. 5, pp. 201–202. This instantiates the argument of chapter 1. Only
+identity predicates from the putative complete complement are needed. -/
+theorem leftLegConcertoAndFrege :
+    ∀ (O : Type) (leg concerto frege : O), leg ≠ concerto → leg ≠ frege → concerto ≠ frege → ¬(∃
+      (other : O), ∀ (p : O → Prop), (p other) ↔ ¬p leg) := by
+  intro O leg concerto frege lc lf cf
+  rintro ⟨other,h⟩
+  exact Categories.identicalWithBoth O leg concerto frege lc lf cf ⟨other,fun x => h (fun y => y = x)⟩
+
+/-- Ch. 5, pp. 201–204. Brandom relates the structure of determinables to material consequence
+and incompatibility. The comparison is made for a single monochromatic patch in fixed
+circumstances. -/
+theorem determinateGreenAndColor :
+    ∀ (O : Type) (green red colored : O → Prop), (∀ (x : O), (green x) → (colored x)) → (∀ (x :
+      O), (green x) → ¬red x) → (∃ (x : O), (green x)) → (∃ (x : O), (colored x) ∧ ¬red x) ∧ ¬(∃
+      (x : O), (green x) ∧ (red x)) ∧ ¬(∀ (x : O), (colored x) → (red x)) := by
+  intro O green red colored kind rival witness
+  obtain ⟨x,g⟩ := witness
+  exact ⟨⟨x,kind x g,rival x g⟩,fun ⟨y,h,r⟩ => rival y h r,fun all => rival x g (all x (kind x g))⟩
+
+/-- Ch. 5, p. 208. The examples are Brandom’s judgments on page 208. He questions the
+intelligibility of quantifying over all possible vocabularies to find a single fact
+expressible in none of them. -/
+theorem factsBeyondAGivenVocabulary :
+    ∀ (V F : Type) (states : V → F → Prop) (physics : V) (marketFall politicalBlunder : F), (∀ (v
+      : V), ∃ (f : F), ¬states v f) → ¬states physics marketFall → ¬states physics
+      politicalBlunder → ¬(∃ (v : V), ∀ (f : F), (states v f)) ∧ (∀ (u : V), (states u marketFall)
+      ∨ (states u politicalBlunder) → ¬(∀ (f : F), (states u f) → (states physics f))) := by
+  intro V F states physics market politics beyond fall blunder
+  constructor
+  · rintro ⟨v,all⟩
+    obtain ⟨f,n⟩ := beyond v
+    exact n (all f)
+  · intro u exampleCase translate
+    exact exampleCase.elim (fun h => fall (translate market h)) (fun h => blunder (translate politics h))
+
+/-- Ch. 5, pp. 208–210. The would-be response is a dispositional condition. This example
+distinguishes dependence in understanding from dependence on an actual human response. -/
+theorem beautyBeforeHumanObservers :
+    ∀ (S A T : Type) (atTime : S → T) (beautiful wouldPlease : S → Prop) (human feelsHumanPleasure
+      : A → T → Prop) (graspsBeauty graspsPleasure : A → Prop) (sunset : S), (∀ (s : S),
+      (beautiful s) ↔ (wouldPlease s)) → (∀ (a : A), (graspsBeauty a) → (graspsPleasure a)) → (∀
+      (a : A) (t : T), (feelsHumanPleasure a t) → (human a t)) → (wouldPlease sunset) → (∀ (a :
+      A), ¬(human a ((atTime sunset)))) → ¬(∃ (a : A), (graspsBeauty a) ∧ ¬graspsPleasure a) ∧ (∃
+      (s : S), (beautiful s) ∧ ¬(∃ (a : A), (feelsHumanPleasure a ((atTime s))))) := by
+  intro S A T atTime beautiful wouldPlease human feels knows understands sunset meaning dependence embodied response absent
+  refine ⟨fun ⟨a,g,n⟩ => n (dependence a g),sunset,(meaning sunset).mpr response,?_⟩
+  rintro ⟨a,p⟩
+  exact absent a (embodied a _ p)
+
+def linesUp {C F : Type} (expresses : C → F) (commits precludes : C → C → Prop)
+    (requires excludes : F → F → Prop) (p : C) : Prop :=
+  ∀ q, (commits p q ↔ requires (expresses p) (expresses q)) ∧
+       (precludes p q ↔ excludes (expresses p) (expresses q))
+
+/-- Ch. 5, pp. 210–212. The correspondence is a normative standard for descriptive claims.
+This implication asks what follows if it is met, using a specified association of contents
+with possible facts. -/
+theorem agreementAboutConsequencesAndExclusions :
+    ∀ (C F : Type) (expresses : C → F) (commits precludes : C → C → Prop) (requires excludes : F →
+      F → Prop) (p q : C), (linesUp expresses commits precludes requires excludes p) → (linesUp
+      expresses commits precludes requires excludes q) → (expresses p) = (expresses q) → (∀ (r :
+      C), ((commits p r) ↔ (commits q r)) ∧ ((precludes p r) ↔ (precludes q r))) := by
+  intro C F expresses commits precludes requires excludes p q hp hq same r
+  obtain ⟨pr,pe⟩ := hp r
+  rw [same] at pr pe
+  exact ⟨pr.trans (hq r).1.symm,pe.trans (hq r).2.symm⟩
+
+/-- Ch. 5, pp. 210–212. The changed claim differs in a specified respect. Reliable
+correspondence across the two circumstances is required as a premise. -/
+theorem followingAChangeInTheFact :
+    ∀ (C F : Type) (expresses : C → F) (commits precludes : C → C → Prop) (requires excludes : F →
+      F → Prop) (p q r : C), (linesUp expresses commits precludes requires excludes p) → (linesUp
+      expresses commits precludes requires excludes q) → (requires ((expresses p)) ((expresses
+      r))) → ¬(requires ((expresses q)) ((expresses r))) → (commits p r) ∧ ¬commits q r ∧ p ≠ q := by
+  intro C F expresses commits precludes requires excludes p q r hp hq present gone
+  have yes := (hp r).1.mpr present
+  have no : ¬commits q r := fun c => gone ((hq r).1.mp c)
+  exact ⟨yes,no,fun e => no (e ▸ yes)⟩
+
+/-- Ch. 5, pp. 210–212. The tracking condition concerns corresponding variation in the
+contents. Merely changing which sentence is uttered would leave this failure in place. -/
+theorem failureToTrackAnExclusion :
+    ∀ (C F : Type) (expresses : C → F) (commits precludes : C → C → Prop) (requires excludes : F →
+      F → Prop) (p q r : C), (linesUp expresses commits precludes requires excludes p) → (excludes
+      ((expresses p)) ((expresses r))) → ¬(excludes ((expresses q)) ((expresses r))) → ((precludes
+      p r) → (precludes q r)) → ¬linesUp expresses commits precludes requires excludes q := by
+  intro C F expresses commits precludes requires excludes p q r hp before after retains hq
+  exact after ((hq r).2.mp (retains ((hp r).2.mpr before)))
+
+/-- Ch. 5, pp. 198, 203–204, 210–214. The claim in (2) is counterfactual. Material consequence
+is read over the relevant possible cases of this sample. The rule for keeping commitments
+carries the objective consequence across to an assessment of a speaker. -/
+theorem copperDenserThanWater :
+    ∀ (C W : Type) (expresses : C → W → Prop) (commits precludes : C → C → Prop) (requires
+      excludes : (W → Prop) → (W → Prop) → Prop) (undertakes : C → Prop) (pureCopper
+      denserThanWater : C), (linesUp expresses commits precludes requires excludes pureCopper) →
+      (∀ (f g : W → Prop), (requires f g) ↔ (∀ (w : W), (f w) → (g w))) → (∀ (w : W), (expresses
+      pureCopper w) → (expresses denserThanWater w)) → (∀ (p q : C), (undertakes p) → (commits p
+      q) → (undertakes q)) → (commits pureCopper denserThanWater) ∧ ((undertakes pureCopper) →
+      (undertakes denserThanWater)) := by
+  intro C W expresses commits precludes requires excludes undertakes copper denser aligned necessity law carry
+  have role := (aligned denser).1.mpr ((necessity _ _).mpr law)
+  exact ⟨role,fun h => carry copper denser h role⟩
+
+/-- Ch. 5, pp. 198, 203–204, 210–214. The objective incompatibility in (3) and the norm on
+page 211 play distinct roles. The normative result concerns entitlement, not what speakers
+actually go on to say. -/
+theorem copperAndInsulation :
+    ∀ (C W : Type) (expresses : C → W → Prop) (commits precludes : C → C → Prop) (requires
+      excludes : (W → Prop) → (W → Prop) → Prop) (undertakes entitled : C → Prop) (pureCopper
+      insulator : C), (linesUp expresses commits precludes requires excludes pureCopper) → (∀ (f g
+      : W → Prop), (excludes f g) ↔ ¬(∃ (w : W), (f w) ∧ (g w))) → (∀ (w : W), (expresses
+      pureCopper w) → ¬expresses insulator w) → (∀ (p q : C), (undertakes p) → (precludes p q) →
+      ¬entitled q) → (precludes pureCopper insulator) ∧ ((undertakes pureCopper) → ¬entitled
+      insulator) := by
+  intro C W expresses commits precludes requires excludes undertakes entitled copper insulator aligned impossible law bar
+  have n : ¬∃ w, expresses copper w ∧ expresses insulator w := by
+    rintro ⟨w,c,i⟩
+    exact law w c i
+  have role := (aligned insulator).2.mpr ((impossible _ _).mpr n)
+  exact ⟨role,fun h => bar copper insulator h role⟩
+
+/-- Ch. 5, pp. 200–202. In note 33, being in different classes leaves open whether two labels
+exclude one another. Actual exclusion suffices to place them in different classes. -/
+theorem exclusiveDifferenceSeparatesClasses :
+    ∀ (L : Type) (excludes : L → L → Prop) (a b : L), (∀ (x : L), ¬excludes x x) → (excludes a b)
+      → ¬sameExclusions excludes a b ∧ (∀ (c : L), (sameExclusions excludes c b) → ¬sameExclusions
+      excludes a c) := by
+  intro L excludes a b self clash
+  have ne : ¬sameExclusions excludes a b := fun h => self b ((h b).mp clash)
+  exact ⟨ne,fun c cb ac => ne (fun t => (ac t).trans (cb t))⟩
+
+/-- Ch. 5, p. 200. The first step of note 33 works on labels alone. Taking the classes to
+individuate properties is Brandom’s further proposal. -/
+theorem equivalenceByExcludedLabels :
+    ∀ (L : Type) (excludes : L → L → Prop), (∀ (x : L), (sameExclusions excludes x x)) ∧ (∀ (x y :
+      L), (sameExclusions excludes x y) → (sameExclusions excludes y x)) ∧ (∀ (x y z : L),
+      (sameExclusions excludes x y) → (sameExclusions excludes y z) → (sameExclusions excludes x
+      z)) := by
+  intro L excludes
+  exact ⟨fun _ _ => Iff.rfl,fun _ _ h z => (h z).symm,fun _ _ _ xy yz t => (xy t).trans (yz t)⟩
+
+/-- Ch. 5, p. 200. The symmetry premise is needed to pass from equal outgoing lists to
+invariance in the second position as well. -/
+theorem substitutionOfPropertyLabels :
+    ∀ (L : Type) (excludes : L → L → Prop) (a b c d : L), (∀ (x y : L), (excludes x y) → (excludes
+      y x)) → (sameExclusions excludes a b) → (sameExclusions excludes c d) → ((excludes a c) ↔
+      (excludes b d)) := by
+  intro L excludes a b c d sym ab cd
+  constructor
+  · exact fun h => sym d b ((cd b).mp (sym b c ((ab c).mp h)))
+  · exact fun h => sym c a ((cd a).mpr (sym a d ((ab d).mpr h)))
+
+end PhilosophyLean.Brandom.Modal
+
+namespace PhilosophyLean.Brandom.Sortals
+
+/-- Ch. 6, pp. 218–220. Set n to ten million for (1)–(3). The proof uses both inclusion in the
+range of application and preservation of distinctness. -/
+theorem countingKittensAsCats :
+    ∀ (O : Type) (kitten cat : O → Prop) (sameKitten sameCat : O → O → Prop) (n : Nat), (∀ (x :
+      O), (kitten x) → (cat x)) → (∀ (x y : O), (kitten x) → (kitten y) → (sameCat x y) →
+      (sameKitten x y)) → (∃ (pick : (Fin n) → O), (∀ (i : (Fin n)), (kitten ((pick i)))) ∧ (∀ (i
+      j : (Fin n)), (sameKitten ((pick i)) ((pick j))) → i = j)) → (∃ (pick : (Fin n) → O), (∀ (i
+      : (Fin n)), (cat ((pick i)))) ∧ (∀ (i j : (Fin n)), (sameCat ((pick i)) ((pick j))) → i =
+      j)) := by
+  intro O kitten cat sameKitten sameCat n included counts witness
+  obtain ⟨pick,k,d⟩ := witness
+  exact ⟨pick,fun i => included _ (k i),fun i j h => d i j (counts _ _ (k i) (k j) h)⟩
+
+/-- Ch. 6, pp. 218–221. The names in chapter 6 designate the passengers on the two legs. This
+is the obstruction to repeating the kitten count, prior to any diagnosis in terms of relative
+identity. -/
+theorem procyonAndLotor :
+    ∀ (J P : Type) (traveler : J → P) (procyon lotor : J) (bob : P), procyon ≠ lotor → (traveler
+      procyon) = bob → (traveler lotor) = bob → ¬(∀ (x y : J), (traveler x) = (traveler y) → x =
+      y) ∧ ¬(∃ (passenger : P → J), ∀ (j : J), (passenger ((traveler j))) = j) := by
+  intro J P traveler outward back bob separate out home
+  have shared := out.trans home.symm
+  constructor
+  · exact fun injective => separate (injective _ _ shared)
+  · rintro ⟨passenger,left⟩
+    exact separate (((left outward).symm.trans (congrArg passenger shared)).trans (left back))
+
+/-- Ch. 6, pp. 216–217. Note 1 contrasts this proposed equivalence with measured dimensions of
+color. No numerical discrimination threshold is assumed. -/
+theorem indistinguishableShades :
+    ∀ (P S : Type) (indistinct : P → P → Prop) (a b c : P), (indistinct a b) → (indistinct b c) →
+      ¬indistinct a c → ¬(∃ (shade : P → S), ∀ (x y : P), (indistinct x y) ↔ (shade x) = (shade
+      y)) := by
+  intro P S indistinct a b c ab bc ac
+  rintro ⟨shade,h⟩
+  exact ac ((h a c).mpr (((h a b).mp ab).trans ((h b c).mp bc)))
+
+/-- Ch. 6, pp. 221–223. The name Paws is fixed by a phase-sortal. The initial identity of
+reference and the cat’s survival are assumptions of the example. -/
+theorem pawsAndArchie :
+    ∀ (N O T : Type) (ref : N → O) (kitten alive : O → T → Prop) (paws archie : N) (young later :
+      T), (ref paws) = (ref archie) → (kitten ((ref paws)) young) → ¬(kitten ((ref archie)) later)
+      → (alive ((ref archie)) later) → (kitten ((ref archie)) young) ∧ ¬(kitten ((ref paws))
+      later) ∧ (alive ((ref paws)) later) ∧ young ≠ later := by
+  intro N O T ref kitten alive paws archie young later e k n a
+  rw [e] at k ⊢
+  exact ⟨k,n,a,fun t => n (t ▸ k)⟩
+
+/-- Ch. 6, pp. 222–224, 228. Position records occupancy throughout actual history, including
+the common absence after destruction. Survival under reshaping is assumed substitutable for
+identicals. -/
+theorem lumplAndGoliath :
+    ∀ (O T L : Type) (position : O → T → L → Prop) (survivesBall : O → Prop) (lumpl goliath : O),
+      (∀ (t : T) (l : L), (position lumpl t l) ↔ (position goliath t l)) → (survivesBall lumpl) →
+      ¬survivesBall goliath → lumpl ≠ goliath ∧ ¬(∀ (a b : O), (∀ (t : T) (l : L), (position a t
+      l) ↔ (position b t l)) → a = b) := by
+  intro O T L position survives lumpl goliath together clay statue
+  have diff : lumpl ≠ goliath := fun e => statue (e ▸ clay)
+  exact ⟨diff,fun all => diff (all _ _ together)⟩
+
+/-- Ch. 6, pp. 224–225. The reconstruction keeps LL1 in the direction printed on page 224. It
+traces what happens to a witness of failure in one of the oscillations envisaged on page 225. -/
+theorem conjoiningFurtherProperties :
+    ∀ (A : Type) (sameK : A → A → Prop) (p q r : A → Prop), (∀ (a b : A), (p a) → ¬p b → ¬sameK a
+      b) → (∃ (a b : A), (sameK a b) ∧ (p a) ∧ (q a) ∧ ¬((p b) ∧ (q b))) → (∀ (a b : A), (p a) ∧
+      (q a) ∧ (r a) → ¬((p b) ∧ (q b) ∧ (r b)) → ¬sameK a b) → ¬(∀ (a b : A), (p a) ∧ (q a) → ¬((p
+      b) ∧ (q b)) → ¬sameK a b) ∧ (∃ (a b : A), (sameK a b) ∧ (p a) ∧ (q a) ∧ ¬q b ∧ ¬r a) := by
+  intro A sameK p q r first witness last
+  obtain ⟨a,b,s,pa,qa,n⟩ := witness
+  have absent : ¬q b := fun qb => first a b pa (fun pb => n ⟨pb,qb⟩) s
+  have missing : ¬r a := fun ra => last a b ⟨pa,qa,ra⟩ (fun h => absent h.2.1) s
+  exact ⟨fun middle => middle a b ⟨pa,qa⟩ n s,a,b,s,pa,qa,absent,missing⟩
+
+/-- Ch. 6, pp. 226–228. The note supplies a sufficient predicate for each disposition. Its
+applicability to a particular object has to be supplied to use it in the forward inference. -/
+theorem sufficientPredicateForADisposition :
+    ∀ (O P D : Type) (ordinary : O → P → Prop) (disposed : O → D → Prop) (x y : O) (d : D), (∀ (e
+      : D), ∃ (p : P), ∀ (z : O), (ordinary z p) → (disposed z e)) → (∀ (p : P), (ordinary x p) ↔
+      (ordinary y p)) → ¬disposed y d → (∃ (p : P), ∀ (z : O), (ordinary z p) → (disposed z d)) ∧
+      (∀ (p : P), (∀ (z : O), (ordinary z p) → (disposed z d)) → ¬ordinary x p ∧ ¬ordinary y p) := by
+  intro O P D ordinary disposed x y d each same lacks
+  refine ⟨each d,?_⟩
+  intro p h
+  have n := fun a => lacks (h y a)
+  exact ⟨fun a => n ((same p).mp a),n⟩
+
+/-- Ch. 6, pp. 227–228. The sufficient-description witness here is selected after the object.
+This additional pointwise condition reconstructs a step needed for unrestricted transfer. -/
+theorem sufficientDescriptionAtEachInstance :
+    ∀ (O P D : Type) (ordinary : O → P → Prop) (disposed : O → D → Prop) (x y : O), (∀ (z : O) (d
+      : D), (disposed z d) → (∃ (p : P), (ordinary z p) ∧ (∀ (u : O), (ordinary u p) → (disposed u
+      d)))) → (∀ (p : P), (ordinary x p) ↔ (ordinary y p)) → (∀ (d : D), (disposed x d) ↔
+      (disposed y d)) := by
+  intro O P D ordinary disposed x y source same d
+  constructor
+  · intro h
+    obtain ⟨p,xp,rule⟩ := source x d h
+    exact rule y ((same p).mp xp)
+  · intro h
+    obtain ⟨p,yp,rule⟩ := source y d h
+    exact rule x ((same p).mpr yp)
+
+/-- Ch. 6, pp. 226–228. Brandom’s stated heating condition here is 1085 degrees Celsius. The
+comparison is limited to consequences actually supplied by the shared description. -/
+theorem heatingAndScratchingCopper :
+    ∀ (O : Type) (copper scratchedByDiamond : O → Prop) (meltsAtCelsius : O → Nat → Prop) (coin
+      other : O), (∀ (z : O), (copper z) → (meltsAtCelsius z 1085) ∧ (scratchedByDiamond z)) →
+      (copper coin) → ((copper coin) ↔ (copper other)) → ((meltsAtCelsius coin 1085) ∧
+      (meltsAtCelsius other 1085)) ∧ ((scratchedByDiamond coin) ∧ (scratchedByDiamond other)) := by
+  intro O copper scratch melts coin other rule given same
+  obtain ⟨m,s⟩ := rule coin given
+  obtain ⟨n,t⟩ := rule other (same.mp given)
+  exact ⟨⟨m,n⟩,s,t⟩
+
+/-- Ch. 6, pp. 221, 228–229. Note 8 qualifies the example with a ten-minute delay. Note 15
+asks which modal differences must count for identity. -/
+theorem missingTheFlight :
+    ∀ (N O H : Type) (ref : N → O) (remains : N → H → Prop) (allowed : H → Prop) (bob procyon : N)
+      (miss delay : H), (∀ (h : H) (x y : N), (allowed h) → (ref x) = (ref y) → (remains x h) →
+      (remains y h)) → (remains bob miss) → ¬remains procyon miss → (remains procyon delay) → miss
+      ≠ delay ∧ ((allowed miss) → (ref bob) ≠ (ref procyon)) ∧ ((ref bob) = (ref procyon) →
+      ¬allowed miss) := by
+  intro N O H ref remains allowed bob procyon miss delay subst yes no late
+  have distinct := fun a => substitutionForPersistenceClaims N O H ref remains allowed bob procyon subst ⟨miss,a,yes,no⟩
+  exact ⟨fun e => no (e.symm ▸ late),distinct,fun same a => distinct a same⟩
+
+/-- Ch. 6, pp. 218, 228–229. Brandom distinguishes adopting another surname from dispensing
+with a surname entirely. The proof uses the latter supposition. -/
+theorem bobAndTheSurnameCriterion :
+    ∀ (N O H : Type) (ref : N → O) (remains : N → H → Prop) (allowed : H → Prop) (hasSurname : H →
+      Prop) (person surperson : N) (losesSurname : H), (∀ (h : H) (x y : N), (allowed h) → (ref x)
+      = (ref y) → (remains x h) → (remains y h)) → (∀ (h : H), (remains surperson h) → (hasSurname
+      h)) → (allowed losesSurname) → (remains person losesSurname) → ¬hasSurname losesSurname →
+      ¬remains surperson losesSurname ∧ (ref person) ≠ (ref surperson) := by
+  intro N O H ref remains allowed hasSurname bob surname loses subst need permitted yes lost
+  have no : ¬remains surname loses := fun h => lost (need loses h)
+  exact ⟨no,substitutionForPersistenceClaims N O H ref remains allowed bob surname subst ⟨loses,permitted,yes,no⟩⟩
+
+/-- Ch. 6, pp. 230–231. Brandom limits his replacement claim to suitable substitutions in the
+kinds of things at issue, and hesitates over identifying a molecule across exchange of an
+electron. -/
+theorem dispersalAndReplacementOfParts :
+    ∀ (O H : Type) (remains : O → H → Prop) (whole sum : O) (disperse replace : H), (remains sum
+      disperse) → ¬remains whole disperse → (remains whole replace) → ¬remains sum replace → whole
+      ≠ sum ∧ ¬(∀ (h : H), (remains sum h) → (remains whole h)) ∧ ¬(∀ (h : H), (remains whole h) →
+      (remains sum h)) := by
+  intro O H remains whole sum disperse replace yes no still changed
+  exact ⟨fun e => changed (e ▸ still),fun all => no (all disperse yes),fun all => changed (all replace still)⟩
+
+/-- Ch. 1, pp. 71–73, cf. Ch. 6, pp. 226, 232–233. This isolates the extra witness needed for
+failure of EXT2. The argument does not construct two physically admissible worlds with
+identical complete local facts. -/
+theorem fragilityBeyondThePresentWorld :
+    ∀ (M W : Type) (sameLocalFacts : M → M → Prop) (hit breaks : M → W → Prop) (a b : M),
+      (sameLocalFacts a b) → (∀ (w : W), (hit a w) → (breaks a w)) → (∃ (w : W), (hit b w) ∧
+      ¬breaks b w) → ¬(∀ (m n : M), (sameLocalFacts m n) → ((∀ (w : W), (hit m w) → (breaks m w))
+      ↔ (∀ (w : W), (hit n w) → (breaks n w)))) := by
+  intro M W same hit breaks a b localFacts holds witness entirelyLocal
+  obtain ⟨w,h,n⟩ := witness
+  exact n (((entirelyLocal a b localFacts).mp holds) w h)
+
+def dividesOnSurvival {N H : Type} (remains : N → H → Prop) (a b : N) (h : H) :=
+  (remains a h ∧ ¬remains b h) ∨ (remains b h ∧ ¬remains a h)
+
+/-- Ch. 1, pp. 62, 77–80, cf. Ch. 6, pp. 228–229, 234–235. The names here are restricted to
+referring terms. One continuing to apply when the other would cease to apply is a difference
+in survival. The proviso in note 15 on page 228 matters to the conclusion on pages 234–235. -/
+theorem collisionOfTheTwoKantianThemes :
+    ∀ (N O H : Type) (manifest scientific : N → Prop) (ref : N → O) (remains : N → H → Prop)
+      (admitted : H → Prop) (m : N), (manifest m) → (∀ (h : H) (u v : N), (admitted h) → (ref u) =
+      (ref v) → (remains u h) → (remains v h)) → (∀ (s : N), (scientific s) → (∃ (h : H),
+      (dividesOnSurvival remains m s h))) → ((∀ (v : N), (manifest v) → (∃ (s : N), (scientific s)
+      ∧ (ref v) = (ref s))) → (∃ (s : N), (scientific s) ∧ (ref m) = (ref s) ∧ (∃ (h : H),
+      (dividesOnSurvival remains m s h) ∧ ¬admitted h) ∧ (∀ (h : H), (dividesOnSurvival remains m
+      s h) → ¬admitted h))) ∧ ((∀ (s : N), (scientific s) → (∃ (h : H), (dividesOnSurvival remains
+      m s h) ∧ (admitted h))) → ¬(∀ (v : N), (manifest v) → (∃ (s : N), (scientific s) ∧ (ref v) =
+      (ref s)))) := by
+  intro N O H manifest sci ref remains admitted m stated subst cross
+  have outside : ∀ s, ref m = ref s → ∀ h, dividesOnSurvival remains m s h → ¬admitted h := by
+    intro s same h gap allowed
+    rcases gap with ⟨a,b⟩ | ⟨b,a⟩
+    · exact substitutionForPersistenceClaims N O H ref remains admitted m s subst ⟨h,allowed,a,b⟩ same
+    · exact substitutionForPersistenceClaims N O H ref remains admitted s m subst ⟨h,allowed,b,a⟩ same.symm
+  constructor
+  · intro coverage
+    obtain ⟨s,science,same⟩ := coverage m stated
+    obtain ⟨h,gap⟩ := cross s science
+    exact ⟨s,science,same,⟨h,gap,outside s same h gap⟩,outside s same⟩
+  · intro admittedGap coverage
+    obtain ⟨s,science,same⟩ := coverage m stated
+    obtain ⟨h,gap,allowed⟩ := admittedGap s science
+    exact outside s same h gap allowed
+
+end PhilosophyLean.Brandom.Sortals
+
+namespace PhilosophyLean.Brandom.Nominalism
+
+/-- Ch. 7, pp. 239, 242, 244. The role classification is stipulated across the languages. The
+English example belongs to the language of the assessment. On page 244 Brandom separately
+considers the absence of language altogether. -/
+theorem triangularWithoutEnglish :
+    ∀ (E : Type) (inUse adjective : E → Prop) (sameRole : E → E → Prop) (triangular dreieckig :
+      E), ¬inUse triangular → (inUse dreieckig) → (sameRole dreieckig triangular) → (∀ (e : E),
+      (inUse e) → (sameRole e triangular) → (adjective e)) → (∃ (e : E), (inUse e) ∧ (sameRole e
+      triangular) ∧ (adjective e)) ∧ ¬(∃ (e : E), (inUse e) ∧ e = triangular ∧ (adjective e)) := by
+  intro E present adjective role triangular dreieckig absent here same rule
+  exact ⟨⟨dreieckig,here,same,rule dreieckig here same⟩,fun ⟨_,h,eq,_⟩ => absent (eq ▸ h)⟩
+
+/-- Ch. 7, pp. 242–243, 250. The role relation is reflexive. Brandom generally speaks of
+expression-types and notes Sellars’s finer distinction between word types and sign-design
+types in note 19. -/
+theorem exampleAndExpressionType :
+    ∀ (T E : Type) (typeOf : T → E) (sameRole : E → E → Prop) (fallsUnder : E → T → Prop), (∀ (e :
+      E) (t : T), (fallsUnder e t) ↔ (sameRole e ((typeOf t)))) → (∀ (e : E), (sameRole e e)) → (∀
+      (t u : T), (typeOf t) = (typeOf u) → (fallsUnder ((typeOf t)) u) ∧ (∀ (e : E), (fallsUnder e
+      t) ↔ (fallsUnder e u))) := by
+  intro T E typeOf role falls formation refl t u e
+  constructor
+  · apply (formation _ _).mpr
+    rw [e]
+    exact refl _
+  · intro v
+    have same : role v (typeOf t) ↔ role v (typeOf u) := by rw [e]
+    exact ((formation v t).trans same).trans (formation v u).symm
+
+/-- Ch. 7, p. 243. This is an application of Brandom’s suggestion that the respects of
+functional similarity be treated as a parameter. No pair of actual synonyms is claimed to
+differ in this way. -/
+theorem respectsOfFunctionalSimilarity :
+    ∀ (E N : Type) (entry inference exitRule : E → N → Prop) (e f : E), (∀ (n : N), (inference e
+      n) ↔ (inference f n)) → ((∃ (n : N), ¬((entry e n) ↔ (entry f n))) ∨ (∃ (n : N), ¬((exitRule
+      e n) ↔ (exitRule f n)))) → ¬((∀ (n : N), (inference e n) ↔ (inference f n)) → (∀ (n : N),
+      ((entry e n) ↔ (entry f n)) ∧ ((inference e n) ↔ (inference f n)) ∧ ((exitRule e n) ↔
+      (exitRule f n)))) := by
+  intro E N entry infer exitRule e f same diff broad
+  have all := broad same
+  rcases diff with ⟨n,bad⟩ | ⟨n,bad⟩
+  · exact bad (all n).1
+  · exact bad (all n).2.2
+
+/-- Ch. 7, pp. 242–244. The paraphrase uses dot quotation. Ordinary quotation referring to an
+English expression behaves differently under translation, as Brandom explains on page 239. -/
+theorem translatingTheIllustration :
+    ∀ (E : Type) (role : E → E → Prop) (adjective : E → Prop) (triangular dreieckig : E), (∀ (e :
+      E), (role e e)) → (∀ (e f : E), (role e f) → (role f e)) → (∀ (e f g : E), (role e f) →
+      (role f g) → (role e g)) → (role triangular dreieckig) → ((∀ (e : E), (role e triangular) →
+      (adjective e)) ↔ (∀ (e : E), (role e dreieckig) → (adjective e))) := by
+  intro E role adjective en de refl sym trans same
+  have eqv := (roleEquivalenceAndClassification E role refl sym trans en de).mp same
+  exact ⟨fun h e k => h e ((eqv e).mpr k),fun h e k => h e ((eqv e).mp k)⟩
+
+/-- Ch. 7, pp. 243–244, 269. Brandom explicitly allows virtual expression-types. The
+possibility of a language containing an example is a premise in this reading, not an
+existential consequence of universal predication. -/
+theorem virtualTypesWithoutSpeakers :
+    ∀ (L E : Type) (possible actual hasUsers : L → Prop) (belongs : E → L → Prop) (asTriangular
+      adjective : E → Prop), (∀ (l : L), (actual l) → (hasUsers l)) → (∀ (l : L), ¬hasUsers l) →
+      (∃ (l : L) (e : E), (possible l) ∧ (belongs e l) ∧ (asTriangular e)) → (∀ (l : L) (e : E),
+      (possible l) → (belongs e l) → (asTriangular e) → (adjective e)) → (∃ (e : E), (asTriangular
+      e) ∧ (adjective e) ∧ (∃ (l : L), (possible l) ∧ (belongs e l)) ∧ ¬(∃ (l : L), (actual l) ∧
+      (belongs e l))) := by
+  intro L E possible actual users inLang role adj need silent witness rule
+  obtain ⟨l,e,p,s,r⟩ := witness
+  exact ⟨e,r,rule l e p s r,⟨l,p,s⟩,fun ⟨k,h,_⟩ => silent k (need k h)⟩
+
+/-- Ch. 5, pp. 196–197, cf. Ch. 7, p. 269. These are Brandom’s two ways of presenting a
+nondiscursive world on page 269. The temporal argument of Chapter 5 uses the early period of
+our own history. -/
+theorem beforeSpeechAndNeverSpeaking :
+    ∀ (W T : Type) (discursive : W → T → Prop) (ours silent : W) (early now : T), ¬discursive ours
+      early → (discursive ours now) → (∀ (t : T), ¬discursive silent t) → ¬discursive silent early
+      ∧ ours ≠ silent ∧ ¬(∀ (w : W), ¬discursive w early → (∀ (t : T), ¬discursive w t)) := by
+  intro W T discursive ours silent early now before current never
+  exact ⟨never early,fun e => never now (e ▸ current),fun all => all ours before now current⟩
+
+/-- Ch. 7, pp. 247–249. Brandom accepts this possibility without identifying a generic with a
+majority claim. He cites Michael Thompson and mentions the mayfly in notes 16 and 17. -/
+theorem tawnyLionsAndExceptions :
+    ∀ (A : Type) (lion tawny : A → Prop) (generic : (A → Prop) → (A → Prop) → Prop) (theLionTawny
+      : Prop), (theLionTawny ↔ (generic lion tawny)) → theLionTawny → (∃ (x : A), (lion x) ∧
+      ¬tawny x) → (generic lion tawny) ∧ ¬(∀ (x : A), (lion x) → (tawny x)) := by
+  intro A lion tawny generic theLion paraphrase holds exception
+  obtain ⟨x,h,n⟩ := exception
+  exact ⟨paraphrase.mp holds,fun all => n (all x h)⟩
+
+/-- Ch. 7, pp. 247–249. Brandom contrasts prescriptive features of the role with contingent
+features of its realizers. The case of a wooden chess piece is taken from page 249. -/
+theorem castlingAndWoodenPawns :
+    ∀ (P : Type) (pawn mayCastle wooden : P → Prop) (determinedByRole supportsDST : (P → Prop) →
+      Prop), (∀ (f : P → Prop), (supportsDST f) ↔ (determinedByRole f)) → (∀ (f : P → Prop) (p :
+      P), (determinedByRole f) → (pawn p) → (f p)) → (determinedByRole ((fun (p : P) => ¬mayCastle
+      p))) → ¬determinedByRole wooden → (∃ (p : P), (pawn p) ∧ (wooden p)) → (supportsDST ((fun (p
+      : P) => ¬mayCastle p))) ∧ ¬supportsDST wooden ∧ (∃ (p : P), (pawn p) ∧ (wooden p) ∧
+      ¬mayCastle p) := by
+  intro P pawn castle wooden role supports rule applies ban material piece
+  obtain ⟨p,h,w⟩ := piece
+  exact ⟨(rule _).mpr ban,fun given => material ((rule wooden).mp given),
+    p,h,w,applies _ p ban h⟩
+
+/-- Ch. 7, pp. 247, 249–250. The comparison with mereological nominalism concerns the
+referents of a distributive singular term. It does not reduce every generic predication to
+unrestricted quantification. -/
+theorem distributiveReferenceToPawns :
+    ∀ (O : Type) (pawn distributiveRef : O → Prop) (a b sum : O), (∀ (x : O), (distributiveRef x)
+      ↔ (pawn x)) → (pawn a) → (pawn b) → a ≠ b → ¬pawn sum → ¬distributiveRef sum ∧ ¬(∃ (p : O),
+      ∀ (x : O), (distributiveRef x) ↔ x = p) := by
+  intro O pawn refers a b total scope p q ne other
+  constructor
+  · exact fun h => other ((scope total).mp h)
+  · rintro ⟨x,unique⟩
+    exact ne (((unique a).mp ((scope a).mpr p)).trans ((unique b).mp ((scope b).mpr q)).symm)
+
+/-- Ch. 7, pp. 251–254. Both expressions can serve as illustrations. Forming the distributive
+singular term is distinct from putting either example in dot quotes. -/
+theorem lionAndTheLion :
+    ∀ (E : Type) (commonNoun distributiveTerm : E → Prop) (formDST : E → E) (role : E → E → Prop)
+      (lion : E), (commonNoun lion) → (∀ (x : E), (commonNoun x) → (distributiveTerm ((formDST
+      x)))) → (∀ (x y : E), (role x y) → (((commonNoun x) ↔ (commonNoun y)) ∧ ((distributiveTerm
+      x) ↔ (distributiveTerm y)))) → (∀ (x : E), (role x lion) → (commonNoun x)) ∧ (∀ (x : E),
+      (role x ((formDST lion))) → (distributiveTerm x)) := by
+  intro E noun dst form role lion n make same
+  exact ⟨fun x h => (same x lion h).1.mpr n,fun x h => (same x _ h).2.mpr (make lion n)⟩
+
+/-- Ch. 7, pp. 242, 250, 253–254. Brandom explains Sellars’s second example as a meta-
+metalinguistic distributive singular term. He is cautious about the further analogy to the
+distinction between functions and objects. -/
+theorem triangularityAtTwoLevels :
+    ∀ (E : Type) (predicative dst : E → Prop) (dot formThe : E → E) (role : E → E → Prop)
+      (triangular : E), (predicative triangular) → (∀ (x : E), (dst ((formThe ((dot x)))))) → (∀
+      (x : E), (predicative x) → ¬dst x) → (∀ (x y : E), (role x y) → (((predicative x) ↔
+      (predicative y)) ∧ ((dst x) ↔ (dst y)))) → (∀ (x : E), (role x triangular) → (predicative x)
+      ∧ ¬dst x) ∧ (∀ (x : E), (role x ((formThe ((dot triangular))))) → (dst x) ∧ ¬predicative x)
+      ∧ ¬(role triangular ((formThe ((dot triangular))))) := by
+  intro E pred dst dot formThe role triangular p form disjoint same
+  constructor
+  · intro x h
+    have q := (same _ _ h).1.mpr p
+    exact ⟨q,disjoint x q⟩
+  constructor
+  · intro x h
+    have d := (same _ _ h).2.mpr (form triangular)
+    exact ⟨d,fun q => disjoint x q d⟩
+  · exact fun h => disjoint _ p ((same _ _ h).2.mpr (form triangular))
+
+def nameNexus {T : Type} (name : T) (ts : List T) : Nat → List T
+  | 0 => ts
+  | n + 1 => name :: nameNexus name ts n
+
+/-- Ch. 7, pp. 255–256. The iteration models the regress described on page 255. The same
+expression is added at each step because the proposed nexus is always exemplification. -/
+theorem namingExemplificationAgain :
+    ∀ (T : Type) (ludwig gustav subtler exemplification : T) (needsTie : (List T) → Prop),
+      (needsTie ([ludwig , gustav , subtler])) → (∀ (ts : (List T)), (needsTie ts) → (needsTie
+      ([exemplification] ++ ts))) → (∀ (n : Nat), (needsTie ((nameNexus exemplification ([ludwig ,
+      gustav , subtler]) n)))) := by
+  intro T ludwig gustav subtler exemplification needs first step n
+  induction n with
+  | zero => exact first
+  | succ n ih => exact step _ ih
+
+/-- Ch. 7, pp. 255–257. Brandom describes the difficulty for Sellars’s Tractarian interlocutor
+as circularity. The claim concerns a particular explanatory order. -/
+theorem picturingPresupposed :
+    ∀ (A S : Type) (understands : A → S → Prop) (graspsPicturing : A → Prop) (explicit : S)
+      (teaches : S → A → Prop), (∀ (a : A), (understands a explicit) → (graspsPicturing a)) → (∀
+      (s : S) (a : A), (teaches s a) → (understands a s)) → ¬(∃ (a : A), ¬graspsPicturing a ∧
+      (teaches explicit a)) := by
+  intro A S understands grasps explicit teaches prior demand
+  rintro ⟨a,n,h⟩
+  exact n (prior a (demand explicit a h))
+
+/-- Ch. 7, pp. 257–259. The move from the attribution of truth to the sentence itself is
+Sellars’s example in Naming and Saying. The local composition assumption here is confined to
+these inferential steps. -/
+theorem fromAFactToGreen :
+    ∀ (C : Type) (statesFact statesTrue : C → C) (mayInfer : C → C → Prop) (greenA : C), (∀ (p q r
+      : C), (mayInfer p q) → (mayInfer q r) → (mayInfer p r)) → (∀ (p : C), (mayInfer ((statesFact
+      p)) ((statesTrue p)))) → (∀ (p : C), (mayInfer ((statesTrue p)) p)) → (mayInfer ((statesFact
+      greenA)) greenA) ∧ (∀ (q : C), (mayInfer greenA q) → (mayInfer ((statesFact greenA)) q)) := by
+  intro C fact truth infer green compose toTrue drop
+  have step := compose _ _ _ (toTrue green) (drop green)
+  exact ⟨step,fun q h => compose _ _ q step h⟩
+
+/-- Ch. 7, pp. 259–262. The variable for an inscription gives its asserted content. The second
+occurrence of the first font in the formula supplies a name of a style in the metalanguage. -/
+theorem scriptAndItsName :
+    ∀ (N O F : Type) (ref : N → O) (fontName : F → N) (says : N → F → Prop) (austrian : O → Prop)
+      (marksPredicate : F → Prop) (gustav : N) (scriptMTBold berlinSansFB : F), (∀ (n : N), (says
+      n scriptMTBold) ↔ (austrian ((ref n)))) → (∀ (f : F), (says ((fontName f)) berlinSansFB) ↔
+      (marksPredicate f)) → (((says gustav scriptMTBold) ∧ (says ((fontName scriptMTBold))
+      berlinSansFB)) ↔ ((austrian ((ref gustav))) ∧ (marksPredicate scriptMTBold))) := by
+  intro N O F ref name says austrian marks gustav script berlin primary meta
+  exact and_congr (primary gustav) (meta script)
+
+/-- Ch. 7, pp. 238–239, 263–264. Brandom accepts Bergmann’s equivalence in what is said while
+disputing his claim of pragmatic priority. The existential premise takes learners at stages at
+which these capacities can be exercised. -/
+theorem dependenceOfPropertyTalk :
+    ∀ (A : Type) (classifies understandsNominalization usesExemplification : A → Prop), (∀ (a :
+      A), (usesExemplification a) → (understandsNominalization a)) → (∀ (a : A),
+      (understandsNominalization a) → (classifies a)) → (∃ (a : A), (classifies a) ∧
+      ¬understandsNominalization a) → (∀ (a : A), (usesExemplification a) → (classifies a)) ∧ ¬(∀
+      (a : A), (classifies a) → (usesExemplification a)) := by
+  intro A base nominal exemplifies needs uses earlier
+  obtain ⟨a,ok,notYet⟩ := earlier
+  exact ⟨fun b h => uses b (needs b h),fun reverse => notYet (needs a (reverse a ok))⟩
+
+/-- Ch. 7, pp. 238–239, 264. Here responding means correctly applying the expression to
+triangular things. The account of what the longer expression does as a whole leaves open the
+learner’s grasp of the nominalization. -/
+theorem bergmannianClassification :
+    ∀ (A E : Type) (responds classifies : A → E → Prop) (equivalent : E → E → Prop) (a : A) (long
+      short : E), (responds a long) → ¬responds a short → (equivalent long short) → (∀ (e : E),
+      (responds a e) → (equivalent e short) → (classifies a e)) → (∃ (e : E), e ≠ short ∧
+      (classifies a e) ∧ (equivalent e short)) := by
+  intro A E responds classifies same a long short knows later eqv rule
+  exact ⟨long,fun e => later (e ▸ knows),rule long knows eqv,eqv⟩
+
+/-- Ch. 7, pp. 238, 242–244, 250, 263–265. These operations stand for capacities to
+illustrate, use a distributive term and employ the paraphrase in a classifying context. Their
+availability is assumed, not derived from a truth equivalence. -/
+theorem elaboratingAPredicateUse :
+    ∀ (A B C D : Type) (illustrate : A → B) (distribute : B → C) (paraphrase : C → D)
+      (predicateUse : A → Prop) (sortalUse : B → Prop) (dstUse : C → Prop) (propertyTalk : D →
+      Prop), (∀ (a : A), (predicateUse a) → (sortalUse ((illustrate a)))) → (∀ (b : B), (sortalUse
+      b) → (dstUse ((distribute b)))) → (∀ (c : C), (dstUse c) → (propertyTalk ((paraphrase c))))
+      → (∃ (elaborate : A → D), ∀ (a : A), (predicateUse a) → (elaborate a) = (paraphrase
+      ((distribute ((illustrate a))))) ∧ (propertyTalk ((elaborate a)))) := by
+  intro A B C D illustrate distribute paraphrase pred noun dst prop first second third
+  exact ⟨fun a => paraphrase (distribute (illustrate a)),fun a h => ⟨rfl,third _ (second _ (first _ h))⟩⟩
+
+/-- Ch. 7, pp. 252, 262, 270. The expression variable is the illustration “Snow is white”.
+Being a declarative sentence is the relevant category. No premise about the colour of snow
+enters the classification. -/
+theorem snowIsWhiteAsExample :
+    ∀ (E : Type) (role : E → E → Prop) (sentence proposition dstSentence : E → Prop) (snow : E),
+      ((proposition snow) ↔ (dstSentence snow)) → ((dstSentence snow) ↔ (∀ (e : E), (role e snow)
+      → (sentence e))) → (role snow snow) → (∀ (e : E), (role e snow) → (sentence snow) →
+      (sentence e)) → ((proposition snow) ↔ (sentence snow)) := by
+  intro E role sentence proposition dst snow first second refl same
+  have eqv := first.trans second
+  exact ⟨fun p => eqv.mp p snow refl,fun s => eqv.mpr (fun e h => same e h s)⟩
+
+/-- Ch. 7, pp. 242, 265–268. This makes explicit the additional interpretation suggested by
+note 45. Dot quotation alone supplies neither an abstraction principle nor this clause on
+reference. -/
+theorem referenceByAnAbstractor :
+    ∀ (E N O : Type) (role : E → E → Prop) (nominal : E → N) (ref : N → O → Prop) (abstract : E →
+      O), (∀ (e f : E), (abstract e) = (abstract f) ↔ (role e f)) → (∀ (e : E) (x : O), (ref
+      ((nominal e)) x) ↔ x = (abstract e)) → (∀ (e f : E), (role e f) ↔ (∃ (x : O), (ref ((nominal
+      e)) x) ∧ (ref ((nominal f)) x))) := by
+  intro E N O role nominal ref abstract criterion naming e f
+  constructor
+  · intro h
+    exact ⟨abstract e,(naming e _).mpr rfl,(naming f _).mpr ((criterion e f).mpr h)⟩
+  · rintro ⟨x,a,b⟩
+    exact (criterion e f).mp (((naming e x).mp a).symm.trans ((naming f x).mp b))
+
+/-- Ch. 7, pp. 242, 268. Brandom explicitly offers equivalence classes as an optional
+construal on page 242. The construction realizes the identity requirement, leaving the
+semantic decision to introduce such referents open. -/
+theorem roleClassAbstraction :
+    ∀ (E : Type) (role : E → E → Prop), (∀ (e : E), (role e e)) → (∀ (e f : E), (role e f) → (role
+      f e)) → (∀ (e f g : E), (role e f) → (role f g) → (role e g)) → (∃ (classOf : E → E → Prop),
+      (∀ (e g : E), (classOf e g) ↔ (role g e)) ∧ (∀ (e f : E), (classOf e) = (classOf f) ↔ (role
+      e f))) := by
+  intro E role refl sym trans
+  refine ⟨fun e g => role g e,fun _ _ => Iff.rfl,?_⟩
+  intro e f
+  have same := roleEquivalenceAndClassification E role refl sym trans e f
+  constructor
+  · intro h
+    exact same.mpr (fun g => Iff.of_eq (congrFun h g))
+  · intro h
+    exact funext (fun g => propext (same.mp h g))
+
+/-- Ch. 7, pp. 242, 264–265, 268. This is a condition for preserving Bergmann’s equivalence
+under the optional class interpretation. It is a semantic assumption about the chosen role
+relation. -/
+theorem applyingAPredicateViaItsClass :
+    ∀ (E O : Type) (role : E → E → Prop) (applies : E → O → Prop), (∀ (e : E), (role e e)) → ((∀
+      (e f : E) (x : O), (role f e) → (applies f x) → (applies e x)) ↔ (∀ (e : E) (x : O),
+      (applies e x) ↔ (∃ (f : E), (role f e) ∧ (applies f x)))) := by
+  intro E O role applies refl
+  constructor
+  · intro transfer e x
+    exact ⟨fun a => ⟨e,refl e,a⟩,fun ⟨f,r,a⟩ => transfer e f x r a⟩
+  · exact fun same e f x r a => (same e x).mpr ⟨f,r,a⟩
+
+/-- Ch. 7, pp. 242, 265–268. This gives one limited realization of Brandom’s permissive
+reading. The referent assigned to the nominalization of e is the class ref(e). No claim is
+made that properties must be classes of expressions. -/
+theorem classifyingWithAnAdditionalReferent :
+    ∀ (E : Type) (role : E → E → Prop) (adjective : E → Prop) (triangular : E), (∀ (e : E), (role
+      e e)) → (∀ (e f : E), (role e f) → (role f e)) → (∀ (e f g : E), (role e f) → (role f g) →
+      (role e g)) → (∀ (e : E), (role e triangular) → (adjective e)) → (∃ (ref : E → E → Prop), (∀
+      (e f : E), (ref e) = (ref f) ↔ (role e f)) ∧ (ref triangular triangular) ∧ (∀ (e : E), (ref
+      triangular e) → (adjective e))) := by
+  intro E role adjective triangular refl sym trans category
+  obtain ⟨f,members,identity⟩ := roleClassAbstraction E role refl sym trans
+  exact ⟨f,identity,(members _ _).mpr (refl triangular),fun e h => category e ((members _ _).mp h)⟩
+
+/-- Ch. 7, pp. 239, 242–244, 265, 268. The German and English illustrations come from pages
+239–244. Only the classification is needed in Sellars’s solution to the translation objection. -/
+theorem germanExampleAndAbstraction :
+    ∀ (E N O : Type) (role : E → E → Prop) (nominal : E → N) (ref : N → O → Prop) (abstract : E →
+      O) (adjective : E → Prop) (triangular dreieckig : E), (∀ (e f : E), (abstract e) = (abstract
+      f) ↔ (role e f)) → (∀ (e : E) (x : O), (ref ((nominal e)) x) ↔ x = (abstract e)) → (role
+      triangular dreieckig) → (∀ (e : E), (role e triangular) → (adjective e)) → (∀ (e : E), (role
+      e dreieckig) → (adjective e)) ∧ (∃ (x : O), (ref ((nominal triangular)) x) ∧ (ref ((nominal
+      dreieckig)) x)) := by
+  intro E N O role nominal ref abs adjective en de same naming eqv cat
+  refine ⟨?_,(referenceByAnAbstractor E N O role nominal ref abs same naming en de).mp eqv⟩
+  intro e h
+  exact cat e ((same e en).mp (((same e de).mpr h).trans ((same en de).mpr eqv).symm))
+
+/-- Ch. 7, pp. 267–270, 272. The result uses the ontological premise about nameability in
+addition to the semantic distinction. Reference ranges over proposed ways of picking out the
+same object in possible situations. -/
+theorem apparentNamesAndRealSubjects :
+    ∀ (N O S : Type) (ostensible genuine : N → Prop) (ref : S → N → O → Prop) (real : O → Prop),
+      (∀ (n : N), (ostensible n) → ¬genuine n) → (∀ (x : O), (real x) → (∃ (s : S) (n : N),
+      (genuine n) ∧ (ref s n x))) → ¬(∃ (x : O), (real x) ∧ (∀ (s : S) (n : N), (ref s n x) →
+      (ostensible n))) := by
+  intro N O S apparent genuine ref real exclude nameable
+  rintro ⟨x,r,only⟩
+  obtain ⟨s,n,g,h⟩ := nameable x r
+  exact exclude n (only s n h) g
+
+/-- Ch. 7, pp. 269–272. The last requirement is a substantive further restriction on possible
+reference. It is not part of the thesis that certain nominalizations are merely ostensible
+names. -/
+theorem whenExcludingNamesExcludesObjects :
+    ∀ (N O S : Type) (crossCategory genuine : N → Prop) (ref : S → N → O → Prop) (real subject : O
+      → Prop), (∀ (n : N), (crossCategory n) → ¬genuine n) → (∀ (x : O), (real x) → (subject x) →
+      (∃ (s : S) (n : N), (genuine n) ∧ (ref s n x))) → (∀ (x : O) (s : S) (n : N), (subject x) →
+      (genuine n) → (ref s n x) → (crossCategory n)) → ¬(∃ (x : O), (subject x) ∧ (real x)) := by
+  intro N O S cross genuine ref real subject exclude names only
+  rintro ⟨x,h,r⟩
+  have usable := (semanticRestrictionAndReality N O S cross genuine ref (fun o => real o ∧ subject o) exclude).mp
+    (fun o both => names o both.1 both.2)
+  obtain ⟨s,n,out,g,t⟩ := usable x ⟨r,h⟩
+  exact out (only x s n h g t)
+
+/-- Ch. 7, pp. 245–247, 271. The second argument of each relation is the proposed one-in-many,
+here construed distributively. Brandom offers the swimming as a difficulty for his own
+reconstruction, not as a settled example in Sellars. -/
+theorem swimmingAsAParticular :
+    ∀ (O K : Type) (fallsUnder exemplifies : O → K → Prop) (sortal : K → Prop) (swim dog : O)
+      (swimming dogKind : K), (fallsUnder swim swimming) → (fallsUnder dog dogKind) → (sortal
+      swimming) → (sortal dogKind) → (∀ (x : O) (k : K), (sortal k) → (fallsUnder x k) →
+      ¬exemplifies x k) → ¬exemplifies swim swimming ∧ ¬exemplifies dog dogKind ∧ (∃ (k : K),
+      (sortal k) ∧ (fallsUnder swim k) ∧ ¬exemplifies swim k) := by
+  intro O K falls exemplifies sortal swim dog swimming dogs a b s d apart
+  have h := apart swim swimming s a
+  exact ⟨h,apart dog dogs d b,swimming,s,a,h⟩
+
+/-- Ch. 1, pp. 30–32, cf. Ch. 7, pp. 269–272. The test ranges over candidate domains to
+isolate what a uniform inference would require. On page 272 Brandom stresses the scope for
+alternative interpretations of the descriptive language itself. -/
+theorem interpretingScientificDescriptions :
+    ∀ (D N O S : Type) (describes : D → O → Prop) (scientific : D → Prop) (genuine : N → Prop)
+      (ref : S → N → O → Prop), ((∀ (real : O → Prop), (∀ (x : O), (real x) → (∃ (d : D),
+      (scientific d) ∧ (describes d x))) → (∀ (x : O), (real x) → (∃ (s : S) (n : N), (genuine n)
+      ∧ (ref s n x)))) ↔ (∀ (d : D) (x : O), (scientific d) → (describes d x) → (∃ (s : S) (n :
+      N), (genuine n) ∧ (ref s n x)))) := by
+  intro D N O S describes science genuine ref
+  constructor
+  · intro all d x sc desc
+    apply all (fun y => y = x) _ x rfl
+    rintro y rfl
+    exact ⟨d,sc,desc⟩
+  · intro names real covered x h
+    obtain ⟨d,s,r⟩ := covered x h
+    exact names d x s r
+
+/-- Ch. 1, pp. 30–32, cf. Ch. 7, pp. 269–272. Chapter 7 closes by considering interpretations
+of scientific language. The proof takes even the semantic restriction for granted and spells
+out the remaining demand on each interpretation. The names and descriptions may vary with it. -/
+theorem scienceUnderDifferentInterpretations :
+    ∀ (I D N O S : Type) (scientific : D → Prop) (describes : I → D → O → Prop) (genuine : I → N →
+      Prop) (crossCategory : N → Prop) (ref : I → S → N → O → Prop) (real : O → Prop), (∀ (i : I)
+      (x : O), (real x) → (∃ (d : D), (scientific d) ∧ (describes i d x))) → (∀ (i : I) (n : N),
+      (crossCategory n) → ¬genuine i n) → ((∀ (i : I) (x : O), (real x) → (∃ (s : S) (n : N),
+      (genuine i n) ∧ (ref i s n x))) ↔ (∀ (i : I) (d : D) (x : O), (scientific d) → (describes i
+      d x) → (real x) → (∃ (s : S) (n : N), ¬crossCategory n ∧ (genuine i n) ∧ (ref i s n x)))) := by
+  intro I D N O S science describes genuine cross ref real covers exclude
+  constructor
+  · intro naming i _ x _ _ r
+    exact (semanticRestrictionAndReality N O S cross (genuine i) (ref i) real (exclude i)).mp (naming i) x r
+  · intro other i
+    apply (semanticRestrictionAndReality N O S cross (genuine i) (ref i) real (exclude i)).mpr
+    intro x r
+    obtain ⟨d,sc,dx⟩ := covers i x r
+    exact other i d x sc dx r
 
 end PhilosophyLean.Brandom.Nominalism
 
 namespace PhilosophyLean.Brandom.Nominalism.Histories
-variable {W T R : Type}
 
-/- 第七章，244、264、268–271。以例词显示表达式在实践中的作用，见 Passages.SellarsReading。以下另设可及历史来规定虚拟词型的范围，
-增添可及历史可能带来新反例。假定语法类别不变会遮住这一步。 -/
-theorem extend (A B : W → W → Prop) (actual : W → T → Prop) (w : W)
-    (role : T → R) (s : T) (cat : T → Prop)
-    (inc : ∀ v, A w v → B w v)
-    (base : distributed (virtualAt A actual w) role s cat) :
-    distributed (virtualAt B actual w) role s cat ↔
-    ∀ v, B w v → ∀ t, actual v t → role t = role s → cat t := by
-  constructor
-  · exact fun h v a t b e => h.2 t ⟨v,a,b⟩ e
-  · obtain ⟨t,⟨v,a,b⟩,e⟩ := base.1
-    exact fun h => ⟨⟨t,⟨v,inc v a,b⟩,e⟩,fun u ⟨z,c,d⟩ r => h z c u d r⟩
+/-- Ch. 7, pp. 239, 242–244, 262. The actual use of the German expression supplies the
+witness, independently of the universal classification. An expression appearing in dot quotes
+need not belong to the language under discussion. -/
+theorem usingTheGermanIllustration :
+    ∀ (E : Type) (role : E → E → Prop) (used adjective : E → Prop) (triangular dreieckig : E), (∀
+      (e : E), (role e e)) → (∀ (e f : E), (role e f) → (role f e)) → (∀ (e f g : E), (role e f) →
+      (role f g) → (role e g)) → (role triangular dreieckig) → ¬used triangular → (used dreieckig)
+      → (∀ (e : E), (role e dreieckig) → (adjective e)) → (∀ (e : E), (role e triangular) →
+      (adjective e)) ∧ (∃ (e : E), (used e) ∧ (role e triangular) ∧ e ≠ triangular ∧ (adjective
+      e)) := by
+  intro E role used adj en de refl sym trans same absent here german
+  have english := (translatingTheIllustration E role adj en de refl sym trans same).mpr german
+  exact ⟨english,de,here,sym _ _ same,fun eq => absent (eq ▸ here),german de (refl de)⟩
 
-/-- 在保留原见证的任意扩张中分类不变，等价于每个可能出现的同职
-实例都有该类别。量词只及能出现的表达式，不及任意设想的词型。 -/
-theorem stable (A : W → W → Prop) (actual : W → T → Prop) (w : W)
-    (role : T → R) (s : T) (cat : T → Prop)
-    (base : distributed (virtualAt A actual w) role s cat) :
-    (∀ B : W → W → Prop, (∀ v, A w v → B w v) →
-        distributed (virtualAt B actual w) role s cat) ↔
-    ∀ t, (∃ v, actual v t) → role t = role s → cat t := by
-  constructor
-  · exact fun h t ⟨v,a⟩ e => (h (fun _ _ => True) (fun _ _ => trivial)).2 t ⟨v,trivial,a⟩ e
-  · exact fun h B inc => (extend A B actual w role s cat inc base).mpr
-      (fun v _ t a e => h t ⟨v,a⟩ e)
+/-- Ch. 7, pp. 244, 249–250, 269. The passage from possible-language membership to narrow
+existence is displayed as a conditional. On page 269 Brandom leaves open what would justify
+that passage. -/
+theorem narrowStandingOfVirtualTypes :
+    ∀ (E L : Type) (possible : L → Prop) (belongs : E → L → Prop) (asTriangular predicate narrow :
+      E → Prop), (∃ (l : L) (e : E), (possible l) ∧ (belongs e l) ∧ (asTriangular e)) → (∀ (l : L)
+      (e : E), (possible l) → (belongs e l) → (asTriangular e) → (predicate e)) → ((∀ (e : E), (∃
+      (l : L), (possible l) ∧ (belongs e l)) → (asTriangular e) → (narrow e)) → (∃ (e : E),
+      (narrow e) ∧ (asTriangular e) ∧ (predicate e))) ∧ (¬(∃ (e : E), (narrow e) ∧ (asTriangular
+      e)) → (∃ (l : L) (e : E), (possible l) ∧ (belongs e l) ∧ (asTriangular e) ∧ (predicate e) ∧
+      ¬narrow e)) := by
+  intro E L possible belongs role pred narrow exampleOf classify
+  obtain ⟨l,e,p,b,r⟩ := exampleOf
+  have c := classify l e p b r
+  exact ⟨fun takeIn => ⟨e,takeIn e ⟨l,p,b⟩ r,r,c⟩,fun no => ⟨l,e,p,b,r,c,fun h => no ⟨e,h,r⟩⟩⟩
 
-/-- 两种词分处两段有语言的历史。只测粗略的作用会误收第二种词。
-给作用记录补上可观测差异可以恢复分类，差异本身仍须由语言分析给出。 -/
-theorem widening :
-    ∃ (actual : Option Bool → Bool → Prop) (A B : Option Bool → Option Bool → Prop),
-      (∀ t, ¬actual none t) ∧ (∀ v, A none v → B none v) ∧
-      distributed (virtualAt A actual none) (fun _ => ()) true (fun t => t = true) ∧
-      ¬distributed (virtualAt B actual none) (fun _ => ()) true (fun t => t = true) ∧
-      distributed (virtualAt B actual none) id true (fun t => t = true) := by
-  refine ⟨fun v t => v = some t,fun _ v => v = some true,fun _ _ => True,
-    fun _ h => Option.noConfusion h,fun _ _ => trivial,?_,?_,?_⟩
-  · exact ⟨⟨true,⟨some true,rfl,rfl⟩,rfl⟩,fun _ ⟨_,e,d⟩ _ => Option.some.inj (d.symm.trans e)⟩
-  · exact fun h => Bool.false_ne_true (h.2 false ⟨some false,trivial,rfl⟩ rfl)
-  · exact ⟨⟨true,⟨some true,trivial,rfl⟩,rfl⟩,fun _ _ e => e⟩
+/-- Ch. 7, pp. 244, 269. Brandom attributes the first commitment to Sellars. The proof appeals
+separately to a possible example and an admission principle to make the further ontological
+step on page 269 explicit. -/
+theorem predicationWithoutSpeech :
+    ∀ (W L E : Type) (silent propertyClaim predicateClaim : W → Prop) (possible : W → L → Prop)
+      (belongs : E → L → Prop) (asTriangular predicate : E → Prop) (narrow : W → E → Prop), (∀ (w
+      : W), (silent w) → (propertyClaim w)) → (∀ (w : W), (propertyClaim w) → (predicateClaim w))
+      → (∀ (w : W), (predicateClaim w) → (∀ (l : L) (e : E), (possible w l) → (belongs e l) →
+      (asTriangular e) → (predicate e))) → (∀ (w : W), (silent w) → (predicateClaim w) ∧ ((∃ (l :
+      L) (e : E), (possible w l) ∧ (belongs e l) ∧ (asTriangular e)) → (∀ (e : E), (∃ (l : L),
+      (possible w l) ∧ (belongs e l)) → (asTriangular e) → (narrow w e)) → (∃ (e : E), (narrow w
+      e) ∧ (asTriangular e) ∧ (predicate e)))) := by
+  intro W L E silent propertyClaim predicateClaim possible belongs role predicate narrow persists paraphrase scope w none
+  have h := paraphrase w (persists w none)
+  refine ⟨h,?_⟩
+  intro exampleOf includeTypes
+  exact (narrowStandingOfVirtualTypes E L (possible w) belongs role predicate (narrow w) exampleOf (scope w h)).1 includeTypes
 
-/-- 对任何狭义域，冲突来自把某个虚拟见证搬回本地且要求本地实例化。
-单凭跨历史可用性并没有这条存在承诺。 -/
-theorem localDemand (A : W → W → Prop) (actual : W → T → Prop) (w : W)
-    (empty : ∀ t, ¬actual w t) (role : T → R) (s : T) (cat localType : T → Prop)
-    (base : distributed (virtualAt A actual w) role s cat)
-    (realised : ∀ t, localType t → actual w t) :
-    ¬ (∀ t, virtualAt A actual w t → role t = role s → localType t) := by
-  obtain ⟨t,a,e⟩ := base.1
-  exact fun h => empty t (realised t (h t a e))
+/-- Ch. 7, pp. 244–245, 269. Counting those types in the narrow world is a further assumption.
+Brandom raises the difficulty on page 269 and leaves the understanding of the narrow sense
+unsettled. -/
+theorem anUninstantiatedType :
+    ∀ (E T : Type) (virtual narrow asTriangular : E → Prop) (token : T → E → Prop), (∃ (e : E),
+      (virtual e) ∧ (asTriangular e)) → (∀ (e : E), (virtual e) → (asTriangular e) → (narrow e)) →
+      (∀ (t : T) (e : E), ¬token t e) → (∃ (e : E), (asTriangular e) ∧ (narrow e) ∧ ¬(∃ (t : T),
+      (token t e))) ∧ ¬(∀ (e : E), (narrow e) → (∃ (t : T), (token t e))) := by
+  intro E T virtual narrow role token witness bridge absent
+  obtain ⟨e,v,r⟩ := witness
+  have n := bridge e v r
+  have no : ¬∃ t, token t e := fun ⟨t,h⟩ => absent t e h
+  exact ⟨⟨e,r,n,no⟩,fun all => no (all e n)⟩
 
 end PhilosophyLean.Brandom.Nominalism.Histories
 
 namespace PhilosophyLean.Brandom.Nominalism
 
-open Modal
+/-- Ch. 7, pp. 246, 251–253, 270. The clauses are restricted to the relevant class of common
+nouns. Page 270 returns to the difficulty of preventing the application criteria from doing
+the work attributed to universals. -/
+theorem doubleUseOfLion :
+    ∀ (E : Type) (individuates applies permitsDST permitsKindName : E → Prop) (associatedPredicate
+      : E → E) (lion : E), (individuates lion) → (applies lion) → (∀ (e : E), (individuates e) →
+      (permitsDST e)) → (∀ (e : E), (applies e) → (applies ((associatedPredicate e)))) → (∀ (e :
+      E), (applies ((associatedPredicate e))) → (permitsKindName e)) → (permitsDST lion) ∧
+      (permitsKindName lion) ∧ (applies ((associatedPredicate lion))) := by
+  intro E individ applies dst kind pred lion idn app makeDST classify makeKind
+  have p := classify lion app
+  exact ⟨makeDST lion idn,makeKind lion p,p⟩
 
-variable {W T R I O N : Type}
-
-/-- pp. 150, 244, 264. A syntactic diagnostic need not be part of the
-definition of role. If category membership consists in passing every
-required diagnostic, a predictable pattern of tests is sufficient. -/
-theorem categoryFromUses (role : T → R) (fits : T → I → Prop) (required : I → Prop)
-    (law : ∃ table : R → I → Prop, ∀ t i, fits t i ↔ table (role t) i) :
-    Sortals.respects role (fun t => ∀ i, required i → fits t i) := by
-  have h := (Updating.contentCriterion role fits).mp law
-  exact fun x y e ok i k => (h x y e i).mp (ok i k)
-
-/-- pp. 244, 269. State the exact local requirements without first
-assuming that all terms of like role must have the same grammatical status.
-The witness need not be a token in the silent history. -/
-theorem localVirtual (access : W → W → Prop) (actual : W → T → Prop)
-    (w : W) (role : T → R) (s : T) (cat : T → Prop) :
-    distributed (virtualAt access actual w) role s cat ↔
-    (∃ v t, access w v ∧ actual v t ∧ role t = role s) ∧
-    (∀ v t, access w v → actual v t → role t = role s → cat t) := by
+/-- Ch. 7, pp. 243–245, 250. A token serves as an illustration on page 243. Page 244 admits
+types from merely possible languages. The two existential claims range over different kinds of
+items. -/
+theorem typesAndTheirTokens :
+    ∀ (T E L : Type) (typeOf : T → E) (languageOf : T → L) (belongs : E → L → Prop) (actual
+      possible : L → Prop) (uttered : T → Prop), (∀ (t : T), (uttered t) → (actual ((languageOf
+      t))) ∧ (belongs ((typeOf t)) ((languageOf t)))) → (∀ (l : L), (actual l) → (possible l)) →
+      (∀ (t : T), (uttered t) → (∃ (l : L), (possible l) ∧ (belongs ((typeOf t)) l))) ∧ (∀ (e :
+      E), (∀ (l : L), (belongs e l) → ¬actual l) → ¬(∃ (t : T), (uttered t) ∧ (typeOf t) = e)) := by
+  intro T E L typeOf languageOf inLang actual possible spoken occur includeActual
   constructor
-  · rintro ⟨⟨t,⟨v,a,b⟩,e⟩,k⟩
-    exact ⟨⟨v,t,a,b,e⟩,fun i x j y z => k x ⟨i,j,y⟩ z⟩
-  · rintro ⟨⟨v,t,a,b,e⟩,k⟩
-    refine ⟨⟨t,⟨v,a,b⟩,e⟩,?_⟩
-    rintro x ⟨i,j,y⟩ z
-    exact k i x j y z
+  · intro t u
+    have h := occur t u
+    exact ⟨languageOf t,includeActual _ h.1,h.2⟩
+  · rintro e only ⟨t,u,rfl⟩
+    have h := occur t u
+    exact only _ h.2 h.1
 
-/-- Given one successful reading, expanding the accessible histories
-preserves the verdict precisely if the new histories add no failure
-among terms of that role. -/
-theorem extensionTest (a b : W → W → Prop) (actual : W → T → Prop) (w : W)
-    (role : T → R) (s : T) (cat : T → Prop)
-    (inc : ∀ v, a w v → b w v)
-    (old : distributed (virtualAt a actual w) role s cat) :
-    distributed (virtualAt b actual w) role s cat ↔
-      ∀ v t, b w v → ¬a w v → actual v t → role t = role s → cat t := by
-  obtain ⟨⟨v,t,ok,useV,e⟩,past⟩ := (localVirtual a actual w role s cat).mp old
-  rw [localVirtual]
+/-- Ch. 7, pp. 242–244, 269. This applies the translation principle to virtual expression-
+types without assuming that any witness occurs in the actual world. -/
+theorem aVirtualRoleInTranslation :
+    ∀ (E L : Type) (possible : L → Prop) (belongs : E → L → Prop) (role : E → E → Prop) (a b : E),
+      (∀ (e : E), (role e e)) → (∀ (e f : E), (role e f) → (role f e)) → (∀ (e f g : E), (role e
+      f) → (role f g) → (role e g)) → (role a b) → (∀ (e : E), (∃ (l : L), (possible l) ∧ (belongs
+      e l) ∧ (role e a)) ↔ (∃ (l : L), (possible l) ∧ (belongs e l) ∧ (role e b))) := by
+  intro E L possible belongs role a b refl sym trans same e
+  have eqv := (roleEquivalenceAndClassification E role refl sym trans a b).mp same e
+  exact ⟨fun ⟨l,p,h,r⟩ => ⟨l,p,h,eqv.mp r⟩,fun ⟨l,p,h,r⟩ => ⟨l,p,h,eqv.mpr r⟩⟩
+
+/-- Ch. 7, pp. 267–268. Brandom allows failure of reference for genuine singular terms. The
+premise about another possible successful use specifies the case further. -/
+theorem failedAndExcludedReference :
+    ∀ (N O S : Type) (genuine : N → Prop) (ref : S → N → O → Prop) (name : N) (here : S), (genuine
+      name) → (∀ (x : O), ¬ref here name x) → (∃ (s : S) (x : O), (ref s name x)) → (∃ (s : S) (x
+      : O), s ≠ here ∧ (ref s name x)) ∧ ¬(∀ (n : N), (genuine n) → (∃ (x : O), (ref here n x))) := by
+  intro N O S genuine ref name here g fails possible
+  obtain ⟨s,x,h⟩ := possible
+  exact ⟨⟨s,x,fun e => fails x (e ▸ h),h⟩,fun all => (all name g).elim (fun y r => fails y r)⟩
+
+/-- Ch. 7, pp. 265–268. Brandom distinguishes exclusionary and permissive approaches on page
+268. He asks proponents of either approach to argue for it. -/
+theorem functionalClassificationAndExclusion :
+    ∀ (N O : Type) (nominalized classifies exhaustedByClassification : N → Prop) (ref : N → O →
+      Prop), (∀ (n : N), (nominalized n) → (classifies n)) → (∀ (n : N) (x : O), (classifies n) →
+      (ref n x) → ¬exhaustedByClassification n) → ((∀ (n : N), (nominalized n) →
+      (exhaustedByClassification n)) → (∀ (n : N) (x : O), (nominalized n) → ¬ref n x)) ∧ ((∃ (n :
+      N) (x : O), (nominalized n) ∧ (ref n x)) → (∃ (n : N), (classifies n) ∧
+      ¬exhaustedByClassification n)) := by
+  intro N O nominal classify exhausted ref insight extra
   constructor
-  · exact fun k i x f _ => k.2 i x f
-  · refine fun k => ⟨⟨v,t,inc _ ok,useV,e⟩,?_⟩
-    intro i x f
-    by_cases h : a w i
-    · exact past i x h
-    · exact k i x f h
+  · exact fun all n x h r => extra n x (insight n h) r (all n h)
+  · rintro ⟨n,x,h,r⟩
+    exact ⟨n,insight n h,extra n x (insight n h) r⟩
 
-/-- A silent history (none), one good language, and a second reachable
-language matching a coarse role but failing the grammatical diagnostic.
-A law can still hold at every time of every history. -/
-theorem twoExtensions :
-    ∃ (users : Option Bool → Unit → Prop) (actual : Option Bool → Bool → Prop)
-      (a b : Option Bool → Option Bool → Prop) (law : Option Bool → Unit → Prop),
-      neverUsers users none ∧ (∀ v t, actual v t → users v ()) ∧
-      constantInTime law ∧ (∀ w i, law w i) ∧
-      (∀ v, a none v → b none v) ∧
-      distributed (virtualAt a actual none) (fun _ => ()) true (fun t => t = true) ∧
-      ¬distributed (virtualAt b actual none) (fun _ => ()) true (fun t => t = true) ∧
-      distributed (virtualAt b actual none) id true (fun t => t = true) := by
-  let actual := fun (v : Option Bool) (t : Bool) => v = some t
-  let a := fun (_ v : Option Bool) => v = some true
-  let b := fun (_ _ : Option Bool) => True
-  refine ⟨fun w _ => w ≠ none,actual,a,b,fun _ _ => True,fun _ h => h rfl,
-    ?_,fun _ _ _ => Iff.rfl,fun _ _ => trivial,fun _ _ => trivial,?_,?_,?_⟩
-  · rintro _ _ rfl h
-    cases h
-  · refine ⟨⟨true,⟨some true,rfl,rfl⟩,rfl⟩,?_⟩
-    rintro t ⟨v,e,f⟩ _
-    exact Option.some.inj (Eq.trans (Eq.symm f) e)
-  · exact fun h => Bool.false_ne_true (h.2 false ⟨some false,trivial,rfl⟩ rfl)
-  · exact ⟨⟨true,⟨some true,trivial,rfl⟩,rfl⟩,fun _ _ h => h⟩
+/-- Ch. 7, pp. 245–247, 249–251, 269. The conditional follows the reply Brandom tentatively
+attributes to Sellars. It starts from the admission of this one-in-many, the very point
+Brandom says calls for clarification. -/
+theorem classifiedNotExemplified :
+    ∀ (K E : Type) (narrow universal : K → Prop) (classifies exemplified : K → E → Prop) (k : K),
+      (narrow k) → (∀ (u : K), (universal u) → ¬narrow u) → (∀ (u : K) (e : E), (exemplified u e)
+      → (universal u)) → (∃ (e : E), (classifies k e)) → ¬universal k ∧ (∃ (e : E), (classifies k
+      e) ∧ ¬exemplified k e) := by
+  intro K E narrow universal classifies exemplified k includeK exclude only instanceOf
+  have no : ¬universal k := fun u => exclude k u includeK
+  obtain ⟨e,h⟩ := instanceOf
+  exact ⟨no,e,h,fun ex => no (only k e ex)⟩
 
-/-- Combine the chapter 5 silent-history test and chapter 7 virtual
-classification. No assumption correlating a law and a language is needed
-for the two requirements to be tested separately. -/
-theorem silentTests (users : W → I → Prop) (law : W → I → Prop)
-    (fixed : constantInTime law) (i : I) (actual : W → T → Prop)
-    (used : ∀ w t, actual w t → ∃ j, users w j) (a : W → W → Prop)
-    (role : T → R) (s : T) (cat : T → Prop) (base : cat s)
-    (fine : Sortals.respects role cat) :
-    (∀ w, neverUsers users w →
-       (∀ j, law w j) ∧ distributed (virtualAt a actual w) role s cat) ↔
-    (∀ w, neverUsers users w → law w i) ∧
-    (∀ w, neverUsers users w →
-      ∃ v, a w v ∧ (∃ j, users v j) ∧ ∃ t, actual v t ∧ role t = role s) := by
-  rw [← oneAnchor law users fixed i,
-      ← (virtualLanguages users actual used a role s cat base fine).2]
-  exact ⟨fun h => ⟨fun w k => (h w k).1,fun w k => (h w k).2⟩,
-    fun h w k => ⟨h.1 w k,h.2 w k⟩⟩
-
-/-- Transferring nonempty classifications into narrow existence, for
-every role, needs only a representative of each accessible role. Test the
-necessity with a predicate true of every expression. -/
-theorem narrowTransfer (possible narrow : T → Prop) (role : T → R) :
-    (∀ s p, distributed possible role s p → ∃ t, narrow t ∧ sameRole role s t) ↔
-    ∀ u, possible u → ∃ t, narrow t ∧ role t = role u := by
+/-- Ch. 7, pp. 267–271. These are consequences for the scope of Brandom’s reconstruction. He
+leaves open how Sellars would understand gerunds and whether the formulation of the
+restriction is too wide. -/
+theorem aGerundNamingAnEvent :
+    ∀ (N O S : Type) (gerund crossCategory genuine : N → Prop) (ref : S → N → O → Prop) (swim :
+      O), (∀ (n : N), (gerund n) → (crossCategory n)) → ((∃ (s : S) (n : N), (gerund n) ∧ (genuine
+      n) ∧ (ref s n swim)) → ¬(∀ (n : N), (crossCategory n) → ¬genuine n)) ∧ ((∀ (n : N),
+      (crossCategory n) → ¬genuine n) → (∃ (s : S) (n : N), (genuine n) ∧ (ref s n swim)) → (∃ (s
+      : S) (n : N), (genuine n) ∧ ¬gerund n ∧ (ref s n swim))) := by
+  intro N O S gerund cross genuine ref swim fromVerb
   constructor
-  · exact fun h u hu => h u (fun _ => True) ⟨⟨u,hu,rfl⟩,fun _ _ _ => trivial⟩
-  · rintro h _ _ ⟨⟨u,hu,e⟩,_⟩
-    obtain ⟨t,ht,k⟩ := h u hu
-    exact ⟨t,ht,k.trans e⟩
-
-/-- pp. 267–271. If genuine names cannot be transcategorial gerunds
-and every real event is nameable, each event has a possible non-gerund
-name. Failure of all such alternatives forces a local exception. -/
-theorem eventDilemma (real : O → Prop) (genuine gerund : N → Prop)
-    (ref : W → N → O → Prop) (cover : reism real genuine ref)
-    {x : O} (event : real x) :
-    (∃ w n, genuine n ∧ ref w n x ∧ ¬gerund n) ∨
-    (∃ w n, genuine n ∧ ref w n x ∧ gerund n) := by
-  obtain ⟨w,n,g,r⟩ := cover x event
-  by_cases k : gerund n
-  · exact .inr ⟨w,n,g,r,k⟩
-  · exact .inl ⟨w,n,g,r,k⟩
+  · rintro ⟨_,n,h,g,_⟩ exclude
+    exact exclude n (fromVerb n h) g
+  · rintro exclude ⟨s,n,g,h⟩
+    exact ⟨s,n,g,fun v => exclude n (fromVerb n v) g,h⟩
 
 end PhilosophyLean.Brandom.Nominalism

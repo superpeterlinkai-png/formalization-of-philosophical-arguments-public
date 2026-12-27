@@ -749,6 +749,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 
 **B37　原样　一致**　权属未受尊重且损害有限时，析取的第一支失效，第二支只取决于生命是否有险，双方等价。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(S, L : 𝒰) (particularWill : S → Prop) (lifeOf, totalityOfInterests : L → S → Prop) (existenceOfFreedom : L → Prop) . (∀(l : L) (s : S) . lifeOf(l,s) ⟶ totalityOfInterests(l,s)) ⟶ (∀(l : L) (s : S) . particularWill(s) ⟶ totalityOfInterests(l,s) ⟶ existenceOfFreedom(l)) ⟶ ∀(s : S) . particularWill(s) ⟶ (∃(l : L) . lifeOf(l,s)) ⟶ (∃(l : L) . lifeOf(l,s) ∧ totalityOfInterests(l,s) ∧ existenceOfFreedom(l))
+~~~
+
+**现行回译**　若个人生命总括自然意志的特殊利益，主观性在这一总括的特殊性中又是自由的定在，那么就一个具有这样生命的特殊意志而言，这一生命既总括其利益，又是自由的定在。
+
 ### 0966
 
 [对读与证明](notes/entries/05-Enz.md#0966)
@@ -776,6 +784,14 @@ openQuestion (fun _ => theAuthor (wroteIn true) (fun a => true = a)) ∧ ¬ theA
 **A71　原样　一致**　两个方向的总量都超过原来的一加一，每人都有一种产量为零，此种由另一人生产三件。
 
 **B17　原样　一致**　两项各一是两组求和的比较基准，新表的行列总数均过二，每人缺一类而对方在该类做三件。
+
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀ {W G : Type} (needs produces : W → G → Prop) (before after : W → Nat) (w : W), before w < after w → (∃ g, needs w g ∧ ¬produces w g) → (∀ g, needs w g → ∃ v, produces v g) → before w < after w ∧ ∃ g, needs w g ∧ (∃ v, v ≠ w ∧ produces v g) ∧ ∀ v, produces v g → v ≠ w
+~~~
+
+**现行回译**　若一位劳动者的产量提高，所需之物都有人生产，其中有一种他自己不生产，那么在产量提高的同时，他有一项需要对应的生产者确实存在，且任何生产这种物品的都是别人。
 
 ### Read.Hegel.doubled
 
@@ -1353,6 +1369,14 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 
 **B52　原样　一致**　两条候选中，不合格者判好而写入，合格者未表态而落选，正合给定判断函数和筛选规则。
 
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(C : 𝒰) (takes, correct : C → C → Prop) (conditional : C → C → C) (acknowledge : C → Prop) . (∀(p, q : C) . acknowledge(conditional(p,q)) ↔ takes(p,q)) ⟶ ((∃(p, q : C) . acknowledge(conditional(p,q)) ∧ ¬correct(p,q)) ↔ (∃(p, q : C) . takes(p,q) ∧ ¬correct(p,q))) ∧ ((∃(p, q : C) . correct(p,q) ∧ ¬acknowledge(conditional(p,q))) ↔ (∃(p, q : C) . correct(p,q) ∧ ¬takes(p,q)))
+~~~
+
+**现行回译**　若条件句恰好说出使用者所认可的推论，那么承诺的句子中有推不通的一项，正好对应他认可了不当的推论。应当认可而未见于所承诺的句子中的，也正好对应推得通而他尚未认可的那些步骤。
+
 ### 3947
 
 [对读与证明](notes/entries/13-Brandom.md#3947)
@@ -1366,6 +1390,14 @@ Reports(3, 2, 4) ∧ ¬(∃(x, y, z : ℕ) . Reports(x, y, z) ∧ z = x + y)
 **A70　原样　一致**　每一步都获第二种实践许可，第一种实践可连接的任意两端也可由第二种实践的有限链连接。
 
 **B65　原样　一致**　每条单步推论由第一种实践转入第二种，任意由这些步接成的有限链的起点和终点都保持可达。
+
+[命题已更换](REVISIONS.md)。以上判词只指原题。现行命题为
+
+~~~text
+∀(V, P, A : 𝒰) (specifies : V → P → Prop) (equips : P → V → Prop) (canState : A → P → Prop) (uses : A → V → Prop) (meta, base : V) . (∀(a : A) (p : P) . uses(a,meta) ⟶ specifies(meta,p) ⟶ canState(a,p)) ⟶ (∃(p : P) . specifies(meta,p) ∧ equips(p,base)) ⟶ (∃(p : P) . equips(p,base) ∧ (∀(a : A) . uses(a,meta) ⟶ canState(a,p)))
+~~~
+
+**现行回译**　若 V′ 能说明某套实践 P，实行 P 又足以按相应意义使用 V，那么掌握 V′ 中这些说法的人都能说明怎样做足以使用 V。他们所能说明的是同一套足以使用 V 的实践。
 
 ### Read.Brandom.definiteCost
 

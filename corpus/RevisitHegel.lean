@@ -74,43 +74,45 @@ end Syllogisms
 
 section Subsistence
 
-/- 《法哲学原理》§§244–246。§245 要求考虑消费者本人也在生产。
-C19–C21 分别给定追加生产和消费。这里允许每种就业安排 w 同时改变报酬、
-产量和吸收量。若讨论独立感与荣誉，需另外说明它们怎样限制允许的安排。
-在这里它们没有以报酬数额定义。 -/
+/- 《法哲学原理》§§244–246。C19 取第 245 节中有关产品过剩的一句。
+同一种使人能以劳动维生的安排 w，可以同时改变产量和吸收量。
+C20 的两种救济依第 245 节限定。C21 取第 246 节寻求消费者的去向。 -/
 variable {W : Type}
 
-def ByWork (p d gap : Nat) (possible : W → Prop) (pay output absorbed : W → Nat) :=
-  ∃ w, possible w ∧ gap ≤ pay w ∧ p + output w - (d + absorbed w) ≤ p - d
+def ByWork (p d : Nat) (subsistenceByWork : W → Prop) (output absorbed : W → Nat) :=
+  ∃ w, subsistenceByWork w ∧ p + output w - (d + absorbed w) ≤ p - d
 
-/-- 若新增消费来自同一就业安排，就要在那一安排上比较消费与产量。
-先有过剩或供需相平时，§245 的算术困难恰好需要下列逐案条件。 -/
-theorem workAndConsumption {p d : Nat} (prior : d ≤ p) (gap : Nat)
-    (possible : W → Prop) (pay output absorbed : W → Nat) :
-    ¬ ByWork p d gap possible pay output absorbed ↔
-      ∀ w, possible w → gap ≤ pay w → absorbed w < output w := by
+/-- 用各项工作的产出与吸收量说明过剩如何加重时，两项量要同属一项安排。 -/
+theorem workAndConsumption {p d : Nat} (prior : d ≤ p)
+    (subsistenceByWork : W → Prop) (output absorbed : W → Nat) :
+    ¬ ByWork p d subsistenceByWork output absorbed ↔
+      ∀ w, subsistenceByWork w → absorbed w < output w := by
   constructor
-  · intro none w can sufficient
+  · intro none w livelihood
     apply (RightDevelopment.PublicCare.excess_grows prior (output w) (absorbed w)).mp
-    exact Nat.lt_of_not_ge fun bound => none ⟨w, can, sufficient, bound⟩
-  · rintro short ⟨w, can, sufficient, bound⟩
+    exact Nat.lt_of_not_ge fun bound => none ⟨w, livelihood, bound⟩
+  · rintro short ⟨w, livelihood, bound⟩
     have worse := (RightDevelopment.PublicCare.excess_grows prior (output w)
-      (absorbed w)).mpr (short w can sufficient)
+      (absorbed w)).mpr (short w livelihood)
     exact Nat.not_lt_of_ge bound worse
 
-/-- C21 只取了两个购买量。保持按同一单位计酬和计产的假设，
-可用 C20 的结论对每个新增购买量作判断。 -/
-theorem workAtAnyDemand {p d : Nat} (prior : d ≤ p) (gap extra : Nat) :
-    (∃ w, RightDevelopment.PublicCare.Plan gap p d extra 0 0 w) ↔ gap ≤ extra := by
-  have criterion := RightDevelopment.PublicCare.relief_condition prior gap extra 0
-  constructor
-  · rintro ⟨w, ok⟩
-    have bound := criterion.mp ⟨0,w,ok⟩
-    omega
-  · intro bound
-    obtain ⟨gift,w,ok⟩ := criterion.mpr (by omega)
-    have zero := Nat.eq_zero_of_le_zero ok.1
-    exact ⟨w, zero ▸ ok⟩
+/-- §245。要在所说的两种办法中保持靠劳动维生的独立与荣誉，又不加重
+生产上的困难，还得有一种办法免于该节所说的后果。这里逐项使用 C20，
+量词不扩大到市民社会所特有的财力和能力的全部运用。 -/
+theorem consequencesForTheExpedients
+    (direct byWork secured withoutWork conflicts moreGoods worsens : W → Prop)
+    (support : ∀ m, direct m → secured m ∧ withoutWork m)
+    (honour : ∀ m, secured m → withoutWork m → conflicts m)
+    (production : ∀ m, byWork m → moreGoods m)
+    (aggravation : ∀ m, byWork m → moreGoods m → worsens m) :
+    ¬ ∃ m, (direct m ∨ byWork m) ∧ ¬ conflicts m ∧ ¬ worsens m := by
+  rintro ⟨m, proposal, independent, noWorse⟩
+  have consequence := RightDevelopment.PublicCare.provisionAndItsConsequences
+    W direct byWork secured withoutWork conflicts moreGoods worsens
+    support honour production aggravation m proposal
+  rcases consequence with s | w
+  · exact independent s.2.2
+  · exact noWorse w.2.2
 end Subsistence
 
 section Opening

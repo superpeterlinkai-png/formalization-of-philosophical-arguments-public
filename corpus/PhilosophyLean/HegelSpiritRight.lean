@@ -2,8 +2,8 @@
 # 黑格尔《精神现象学》《法哲学原理》
 
 《精神现象学》用 GW 9 印刷页，《法哲学原理》用题名页署 1821 年的初印本节号。
-复核承认与贫困两段时，以正文和作者附释为限。工作用的 XML 未随库分发。
-正文的论据和模型加入的假设写在各段。关系对称性、恢复条件和算术约束来自模型。
+《法哲学原理》以正文和作者附释为据。第 57、135、140、166、241、270 节的引文、
+节号与版本参看 notes/Hegel-editions.md。第 245 节的算式另列收入、产量和消费的假设。
 RevisitHegel.lean 对照了行动者各自所见、当下承认的时点与就业改变消费的情形。
 -/
 
@@ -12,7 +12,7 @@ namespace PhilosophyLean.Spirit
 variable {X Y Z A : Type}
 
 /-! 项目辅助引理。Expresses 表示存在一个谓词，能由给出的值判定原命题。
-本文件中的法哲学证明和 Recoverability.lean 用到这一条件。 -/
+下文借此说明只记无序的一对会丢掉哪一方向的行动。 -/
 
 def Expresses (showing : X → Y) (content : X → Prop) : Prop :=
   ∃ read : Y → Prop, ∀ x, read (showing x) ↔ content x
@@ -32,14 +32,6 @@ theorem expresses_iff {s : X → Y} {p : X → Prop} :
 theorem lost_distinction {s : X → Y} {p : X → Prop} {a b : X}
     (same : s a = s b) (yes : p a) (no : ¬ p b) : ¬ Expresses s p :=
   fun e => no (expresses_iff.mp e a b same yes)
-
--- History 与 Retains 供意志及其内容等证明使用。历程分先前各项和末项。
-structure History (X : Type) where
-  earlier : List X
-  result : X
-
-def Retains (p : X → Prop) (h : History X) : Prop :=
-  p h.result ∨ ∃ x, x ∈ h.earlier ∧ p x
 
 /-- Preface, ¶¶1–3, GW 9, 9–11. Hegel distinguishes the initial announcement of a purpose or
 result from the exposition of the matter. The premise follows the phrase about the result
@@ -61,7 +53,7 @@ theorem theResultTogetherWithItsBecoming :
 
 /-! 项目辅助引理。Develops 是给定关系的自反传递闭包。
 ImpliedByPurpose 沿用模型中的名称，指属于每个包含起点又对该关系封闭的集合。
-下列引理还用于法哲学部分的意志、占有等证明。 -/
+两条引理给出可达性与封闭条件之间的关系。 -/
 
 inductive Develops (n : X → X → Prop) (a : X) : X → Prop where
   | start : Develops n a a
@@ -438,7 +430,6 @@ theorem oppositionOfTheOtherHearts :
   have alien : ¬ findsOwn b l := fun h => distinct (only b act h).symm
   exact ⟨alien,reaction b alien,fun all => alien (requirement all b)⟩
 
-
 -- V B，211–213。若普遍善只有通过个体活动才现实，以去除一切个体活动为手段
 -- 会连目标的现实性一起取消。
 theorem virtue_and_world {active : A → Prop} {good : Prop}
@@ -569,9 +560,6 @@ theorem theWordOfReconciliation :
   have deed := confession a b avow
   have judgment := forgiveness b a pardon
   exact ⟨deed,judgment,reconciliation a b deed judgment⟩
-
-/-- 登记关系的直接像，供下文《法哲学原理》中的登记证明使用。 -/
-def Presented (s : X → Y) (p : X → Prop) (y : Y) := ∃ x, s x = y ∧ p x
 
 /-- VII, ¶¶678–679, GW 9, 364–366. Hegel distinguishes spirit in its actual world and spirit
 conscious of itself as spirit. He says that for us they are one. Their equality for spirit
@@ -708,354 +696,324 @@ theorem historyAndTheScienceOfAppearingKnowledge :
 
 end PhilosophyLean.Spirit
 
-
 namespace PhilosophyLean.RightDevelopment
 
-open PhilosophyLean.Spirit
-variable {A X Y Z : Type}
+variable {A X : Type}
 
-/-! 序言 XXIII–XXIV，§§1–3、32。哲学把握已经成熟的形态。将完成一次
-形成过程的时间与理解它的时间列为不同函数。概念先后也不等于历时先后。 -/
-def Retrospective (formed grasped : X → Nat) := ∀ x, formed x ≤ grasped x
+/-- Preface, XXIII–XXIV. Hegel speaks of the same world grasped in its substance and built up
+in thought. The final lines add that painting grey in grey cannot rejuvenate a form of life.
+The latter claim is required in addition to the temporal order. -/
+theorem thoughtOfTheMatureWorld :
+    ∀ (W T : Type) (completed comprehended rejuvenatedByThought : W → T → Prop) (earlier : T → T →
+      Prop) (world : W) (t : T), (comprehended world t) → (∀ (x : W) (v : T), (comprehended x v) →
+      (∃ (u : T), (earlier u v) ∧ (completed x u))) → (∀ (x : W) (u v : T), (earlier u v) →
+      (completed x u) → (comprehended x v) → ¬rejuvenatedByThought x v) → (∃ (u : T), (earlier u
+      t) ∧ (completed world u)) ∧ ¬rejuvenatedByThought world t := by
+  intro W T completed comprehended rejuvenatedByThought earlier world t thought maturity grey
+  obtain ⟨u,before,done⟩ := maturity world t thought
+  exact ⟨⟨u,before,done⟩,grey world u t before done thought⟩
 
-theorem later_understanding {formed grasped : X → Nat}
-    (after : Retrospective formed grasped) {a b : X}
-    (reversed : grasped a < formed b) :
-    formed a < formed b ∧ grasped a < grasped b :=
-  ⟨Nat.lt_of_le_of_lt (after a) reversed, Nat.lt_of_lt_of_le reversed (after b)⟩
+/-- §§1–2 and §1 remark, first printing, pp. 3–4. The last sentence of the remark to §1 calls
+the shape the concept gives itself essential to cognition of the concept itself. Section 2
+goes on to say where the deduction of the concept of right belongs. -/
+theorem shapeOfTheRealizedConcept :
+    ∀ (F K : Type) (asConcept : F) (takesShape : F → Prop) (takesAccount : K → F → Prop)
+      (knowsConcept : K → Prop), (∃ (f : F), (takesShape f) ∧ f ≠ asConcept) → (∀ (k : K) (f : F),
+      (knowsConcept k) → (takesShape f) → (takesAccount k f)) → ∀ (k : K), (knowsConcept k) → (∃
+      (f : F), (takesShape f) ∧ (takesAccount k f) ∧ f ≠ asConcept) ∧ ¬(∀ (f : F), (takesAccount k
+      f) → f = asConcept) := by
+  intro F K asConcept takesShape takesAccount knowsConcept shape need k knows
+  obtain ⟨f,realized,other⟩ := shape
+  have seen := need k f knows realized
+  exact ⟨⟨f,realized,seen,other⟩,fun only => other (only f seen)⟩
 
--- §§3、212 在公开法律处重返。理念的对象包括概念与实现，§2 明列法概念的演绎为先决。
--- §§5–7：抽去规定和重新规定。保存主体只表达自我规定的一个约束。
-structure Will (A X : Type) where
-  self : A
-  content : Option X
+/-- §5 and remark, first printing, pp. 16–17. The remark to §5 expressly includes a
+determination I have posited myself. The universal capacity for abstraction is one moment.
+Holding to this alone as freedom is the move examined in the rest of the remark. -/
+theorem abstractingFromAPositedEnd :
+    ∀ (C : Type) (found posited canAbstract : C → Prop), (∀ (x : C), (found x) ∨ (posited x) →
+      (canAbstract x)) → (∃ (x : C), (posited x)) → (∀ (x : C), (found x) → (canAbstract x)) ∧ (∃
+      (x : C), (posited x) ∧ (canAbstract x)) := by
+  intro C found posited canAbstract capacity made
+  obtain ⟨x,hx⟩ := made
+  exact ⟨fun c h => capacity c (.inl h),x,hx,capacity x (.inr hx)⟩
 
-def abstractFrom (w : Will A X) : Will A X := ⟨w.self, none⟩
-def determine (w : Will A X) (x : X) : Will A X := ⟨w.self, some x⟩
+/-- §6 remark, first printing, pp. 17–18. Hegel does not add a new object of desire to the
+list that has been set aside. Being abstract and one-sided is itself the determination of the
+first moment when it is held apart. -/
+theorem abstractionTakenByItself :
+    ∀ (M D : Type) (abstractsAlone oneSided finiteMoment : M → Prop) (determination : M → D →
+      Prop) (beingAbstract : D) (m : M), (abstractsAlone m) → (∀ (x : M), (abstractsAlone x) →
+      (oneSided x)) → (∀ (x : M), (oneSided x) → (abstractsAlone x) → (determination x
+      beingAbstract)) → (∀ (x : M), (oneSided x) → (finiteMoment x)) → (finiteMoment m) ∧ (∃ (d :
+      D), (determination m d)) ∧ ¬(∀ (d : D), ¬determination m d) := by
+  intro M D abstractsAlone oneSided finiteMoment determination beingAbstract m alone side characterize limit
+  have h := side m alone
+  have d := characterize m h alone
+  exact ⟨limit m h,⟨beingAbstract,d⟩,fun none => none beingAbstract d⟩
 
-theorem remains_itself (w : Will A X) (x : X) :
-    let u := determine (abstractFrom w) x
-    u.self = w.self ∧ u.content ≠ (abstractFrom w).content ∧
-    abstractFrom u = abstractFrom w := by
-  exact ⟨rfl, (fun h => nomatch h), rfl⟩
+/-- §§6–7, first printing, pp. 17–19. In §7 the particular determination is known as mine and
+as a possibility. The existential witness keeps the positing, this knowledge and the absence
+of bondage together in respect of the very same determination. -/
+theorem stayingWithOneselfInThisDetermination :
+    ∀ (A C : Type) (posits knowsAsOwn tied canAbstract : A → C → Prop) (selfDetermines : A → Prop)
+      (a : A), (selfDetermines a) → (∀ (i : A), (selfDetermines i) → (∃ (c : C), (posits i c))) →
+      (∀ (i : A) (c : C), (selfDetermines i) → (posits i c) → (knowsAsOwn i c) ∧ (canAbstract i
+      c)) → (∀ (i : A) (c : C), (canAbstract i c) → ¬tied i c) → (∃ (c : C), (posits a c) ∧
+      (knowsAsOwn a c) ∧ ¬tied a c) := by
+  intro A C posits knowsAsOwn tied canAbstract selfDetermines a self given returns unbound
+  obtain ⟨c,chosen⟩ := given a self
+  obtain ⟨mine,can⟩ := returns a c self chosen
+  exact ⟨c,chosen,mine,unbound a c can⟩
 
+/-- §7 remark, first printing, pp. 19–20. The end of the remark puts the grammatical subject
+of the sentence about willing in question. Hegel characterizes the will itself as activity
+mediating itself and returning into itself. The predicates refer to moments of one activity. -/
+theorem willAsMediatingActivity :
+    ∀ (W C : Type) (will : W → Prop) (posits sublates returnsThrough : W → C → Prop), (∀ (w : W),
+      (will w) → (∃ (c : C), (posits w c) ∧ (sublates w c))) → (∀ (w : W) (c : C), (will w) →
+      (posits w c) → (sublates w c) → (returnsThrough w c)) → ∀ (w : W), (will w) → ¬(∀ (c : C),
+      (posits w c) → ¬returnsThrough w c) := by
+  intro W C will posits sublates returnsThrough activity returns w hw no
+  obtain ⟨c,h,k⟩ := activity w hw
+  exact no c h (returns w c hw h k)
 
-/-! §§5–7，特别是 §7 附释，初印本 19–20 页。
-为避免把同一主体标签误当作意志的现实统一，另考察能否通过意志活动再取回
-已经扬弃的规定。给定哪些内容可由这个人自己设定。允许撤回，即使该内容当初
-来自外部。只有能重新设定的内容，撤回后才有可能由自身活动取回。 -/
-inductive Volition (canSet : A → X → Prop) : Will A X → Will A X → Prop where
-  | withdraw (w : Will A X) : Volition canSet w (abstractFrom w)
-  | posit (a : A) (x : X) : canSet a x → Volition canSet ⟨a,none⟩ ⟨a,some x⟩
+/-- §15 remark, first printing, pp. 25–26. In the remark Hegel calls reflection the abstract
+certainty of the will's freedom and gives a reason for withholding the further determination.
+Freedom has not yet become its own content and end. Section 21 returns to this condition. -/
+theorem abstractCertaintyOfFreedom :
+    ∀ (W : Type) (arbitraryChoice certainOfFreedom freedomAsEnd freedomInTruth : W → Prop) (w :
+      W), (arbitraryChoice w) → (∀ (u : W), (arbitraryChoice u) → (certainOfFreedom u) ∧
+      ¬freedomAsEnd u) → (∀ (u : W), (freedomInTruth u) → (freedomAsEnd u)) → (certainOfFreedom w)
+      ∧ ¬freedomInTruth w ∧ ¬(∀ (u : W), (certainOfFreedom u) → (freedomInTruth u)) := by
+  intro W arbitraryChoice certainOfFreedom freedomAsEnd freedomInTruth w arbitrary reflect need
+  obtain ⟨certain,absent⟩ := reflect w arbitrary
+  have lack : ¬ freedomInTruth w := fun h => absent (need w h)
+  exact ⟨certain,lack,fun enough => lack (enough w certain)⟩
 
-def Ownable (canSet : A → X → Prop) (w : Will A X) :=
-  ∀ x, w.content = some x → canSet w.self x
+/-- §§50–51, first printing, p. 55. Section 50 explains why priority in time adds little once
+someone already owns the thing. Section 51 calls absence of an owner a negative condition of
+taking possession. -/
+theorem priorOwnershipExcludesATaking :
+    ∀ (A X : Type) (owner openToFirstTaking : A → X → Prop) (ownerless : X → Prop), (∀ (i : A) (x
+      : X), (openToFirstTaking i x) → (ownerless x)) → (∀ (x : X), (ownerless x) → ¬(∃ (j : A),
+      (owner j x))) → ∀ (x : X), (∃ (a : A), (owner a x)) → ¬(∃ (b : A), (openToFirstTaking b x)) := by
+  intro A X owner openToFirstTaking ownerless needed none x hasOwner another
+  obtain ⟨b,h⟩ := another
+  exact none x (needed b x h) hasOwner
 
--- 从无规定状态出发，能到达的恰是仍属同一人、且其内容可以由此人设定的状态。
-theorem free_determinations {canSet : A → X → Prop} {a : A} {u : Will A X} :
-    Develops (Volition canSet) ⟨a,none⟩ u ↔ u.self = a ∧ Ownable canSet u := by
-  constructor
-  · intro path
-    induction path with
-    | start => exact ⟨rfl, fun _ eq => nomatch eq⟩
-    | advance _ step ih =>
-      cases step with
-      | withdraw w => exact ⟨ih.1, fun _ eq => nomatch eq⟩
-      | posit i x h =>
-        refine ⟨ih.1, ?_⟩
-        intro y same
-        exact Option.some.inj same ▸ h
-  · rintro ⟨eq,h⟩
-    cases u with
-    | mk i content =>
-      change i = a at eq
-      subst i
-      cases content with
-      | none => exact .start
-      | some x => exact .advance .start (.posit a x (h x rfl))
+/-- §62. For an exclusive use, the user of the whole and a user of a part coincide. -/
 
--- 若初始规定只能由别的力量施加，主体标签虽保持，回复自身的强条件仍失败。
-theorem freely_recovered {canSet : A → X → Prop} {w : Will A X} :
-    (∀ v, Develops (Volition canSet) w v ↔
-      Develops (Volition canSet) (abstractFrom w) v) ↔ Ownable canSet w := by
-  have cut : Develops (Volition canSet) w (abstractFrom w) :=
-    .advance .start (.withdraw w)
-  refine (reflection_iff cut).trans ?_
-  exact ⟨fun h => (free_determinations.mp h).2,
-    fun h => free_determinations.mpr ⟨rfl,h⟩⟩
-
-
-theorem imposed_content {canSet : A → X → Prop} {a : A} {x : X}
-    (external : ¬ canSet a x) :
-    let w : Will A X := ⟨a,some x⟩
-    (abstractFrom w).self = w.self ∧
-    ¬ Develops (Volition canSet) (abstractFrom w) w := by
-  exact ⟨rfl, fun h => external ((free_determinations.mp h).2 x rfl)⟩
-
--- 有可自设的内容时，抽象与特殊化真正产生相异规定，且每一可达状态都能返回。
-theorem willing_as_mediation {canSet : A → X → Prop} {a : A} {x : X}
-    (may : canSet a x) :
-    (∀ v, ImpliedByPurpose (Volition canSet) ⟨a,none⟩ v ↔
-      Develops (Volition canSet) ⟨a,some x⟩ v) ∧
-    (∃ v, Develops (Volition canSet) ⟨a,none⟩ v ∧ v ≠ ⟨a,none⟩) ∧
-    (¬ Expresses History.result (Retains (fun v : Will A X => v = ⟨a,some x⟩))) := by
-  let start : Will A X := ⟨a,none⟩
-  let particular : Will A X := ⟨a,some x⟩
-  have step : Develops (Volition canSet) start particular := .advance .start (.posit a x may)
-  have back : Develops (Volition canSet) particular start := .advance .start (.withdraw particular)
-  have different : particular ≠ start := fun eq => nomatch (congrArg Will.content eq : some x = none)
-  refine ⟨fun v => execution_and_purpose.symm.trans ((reflection_iff step).mpr back v),
-    ⟨particular,step,different⟩,?_⟩
-  apply lost_distinction (s := History.result) (p := Retains (fun v : Will A X => v = particular))
-    (a := (⟨[particular],start⟩ : History (Will A X))) (b := ⟨[],start⟩) rfl
-  · exact Or.inr ⟨particular,List.Mem.head [],rfl⟩
-  · rintro (h | ⟨_,mem,_⟩)
-    · exact different h.symm
-    · cases mem
-
--- §7 附释把自我相关的否定性的证明交给逻辑学。本模型从可自设的条件出发，
--- 不把 canSet 当作已经从无规定性推出的能力。
-
--- §§15、21、27、29–33。任意选择虽可替换内容，若给定素材排除自由这个目的，
--- 只在其间选择便不能以自由本身为对象。未从选择演绎意志以自身为内容。
-theorem arbitrary_choice_limit (given : X → Prop) (freedom : X)
-    (excluded : ¬ given freedom) (w : Will A X) :
-    ¬ ∃ x, given x ∧ determine w x = determine w freedom := by
-  rintro ⟨x, available, eq⟩
-  have h : some x = some freedom := congrArg Will.content eq
-  exact excluded (Option.some.inj h ▸ available)
-
-/-! I. 抽象法。§§34–41、45–46、50–54。只追踪一件可分离的外物。
-title 是承认的所有权，hands 是实际占有。无主、将意志置于此物和可辨识的占有行动
-是此处原始取得的条件。人的能力本身不能进入物品交易。 -/
-structure Holding (A : Type) where
-  title : Option A
-  hands : Option A
-
-def FreeToTake (h : Holding A) (w : Will A X) (thing : X) (visible : Prop) :=
-  h.title = none ∧ w.content = some thing ∧ visible
-
-def possess (w : Will A X) : Holding A := ⟨some w.self, some w.self⟩
-
-inductive Acquisition (h : Holding A) (w : Will A X) (x : X) (visible : Prop) :
-    Holding A → Prop where
-  | take : FreeToTake h w x visible → Acquisition h w x visible (possess w)
-
-theorem initial_acquisition (h : Holding A) (w : Will A X) (x : X)
-    {visible : Prop} (vacant : h.title = none) (publicAct : visible) :
-    let u := determine (abstractFrom w) x
-    Acquisition h u x visible (possess u) ∧
-    (possess u).title = some w.self ∧
-    ∀ v : Will A X, ¬ FreeToTake (possess u) v x visible := by
-  refine ⟨.take ⟨vacant, rfl, publicAct⟩, congrArg some (remains_itself w x).1, ?_⟩
-  intro _ next
-  exact nomatch next.1
-
--- §§59–62：全体用途若归甲，而乙仍享有其中一项排他的用途，就有冲突。
 theorem all_use {entitled : A → X → Prop} {a b : A}
     (exclusive : ∀ i j x, entitled i x → entitled j x → i = j)
     (all : ∀ x, entitled a x) (part : ∃ x, entitled b x) : a = b := by
   obtain ⟨x, h⟩ := part
   exact exclusive a b x (all x) h
 
--- §§65–67。若限期只让出若干产品或服务，期限外仍有可自行支配的活动。
+/-- §67. Retaining some personal activity rules out alienation of the whole. -/
+
 theorem limited_service {sold : X → Prop} {person : X → Prop}
     (outside : ∃ x, person x ∧ ¬ sold x) : ¬ ∀ x, person x → sold x := by
   obtain ⟨x, mine, free⟩ := outside
   exact fun h => free (h x mine)
 
-/-! §§71、74–75、78–81。共同意思只及缔约双方。以双方同意、意思已经表示、
-物可让渡、让与人有权为此模型的订约条件。初印本 §79 印刷页 82（PDF 107）。 -/
-structure Pact (A : Type) where
-  seller : A
-  buyer : A
-  consents : A → Prop
-  declared : Prop
-  alienable : Prop
+/-- §§75–76, first printing, pp. 78–79. In §76 the two consents that constitute the common
+will in a gift are distributed over the parties. In exchange each will includes both moments.
+The variables for the things allow us to follow the same thing from alienation to acceptance.
+Value is taken up in §77. -/
+theorem alienatingAndReceivingInExchange :
+    ∀ (A X : Type) (cedes receives : A → X → Prop) (passesTo : A → A → X → Prop) (a b : A), (∀ (i
+      j : A) (x : X), (passesTo i j x) → (cedes i x) ∧ (receives j x)) → (∃ (x : X), (passesTo a b
+      x)) → (∃ (y : X), (passesTo b a y)) → ∃ (x y : X), ((cedes a x) ∧ (receives a y)) ∧ ((cedes
+      b y) ∧ (receives b x)) := by
+  intro A X cedes receives passesTo a b moments ab ba
+  obtain ⟨x,hx⟩ := ab
+  obtain ⟨y,hy⟩ := ba
+  obtain ⟨outA,inB⟩ := moments a b x hx
+  obtain ⟨outB,inA⟩ := moments b a y hy
+  exact ⟨x,y,⟨outA,inA⟩,outB,inB⟩
 
-def Agreed (d : Pact A) := d.consents d.seller ∧ d.consents d.buyer ∧ d.declared
-def Valid (h : Holding A) (d : Pact A) :=
-  h.title = some d.seller ∧ Agreed d ∧ d.alienable
+/-- §§78–79, first printing, pp. 81–83. In §79 the possession still remaining until
+performance is external in comparison to the common will. The premise is for a stipulation
+that transfers this property, not an arbitrary expression of an intention. -/
+theorem ownershipWhilePossessionRemainsWithTheOther :
+    ∀ (A X : Type) (stipulated : A → A → X → Prop) (holds owns : A → X → Prop), (∀ (a b : A) (x :
+      X), (stipulated a b x) → ¬owns a x ∧ (owns b x)) → ∀ (a b : A) (x : X), (stipulated a b x) →
+      (holds a x) → (owns b x) ∧ a ≠ b ∧ (∃ (i : A), (holds i x) ∧ ¬owns i x) := by
+  intro A X stipulated holds owns effect a b x done kept
+  obtain ⟨no,yes⟩ := effect a b x done
+  exact ⟨yes,fun eq => no (eq.symm ▸ yes),a,kept,no⟩
 
-def stipulate (h : Holding A) (d : Pact A) : Holding A := ⟨some d.buyer, h.hands⟩
-def deliver (h : Holding A) : Holding A := ⟨h.title, h.title⟩
+/-- §86, first printing, pp. 89–90. Hegel gives the absence of such a will as a reason in §86.
+The second condition on the dispute states the absence of the combination of the two features.
+The paragraph also mentions an acknowledged actuality before which the parties would have to
+yield. -/
+theorem rightAsAnOughtForTheParties :
+    ∀ (D W : Type) (presentIn : W → D → Prop) (freeOfImmediateInterest aimsAtUniversalWill : W →
+      Prop) (rightDemanded rightBeyondOught : D → Prop), (∀ (d : D), (rightBeyondOught d) → (∃ (w
+      : W), (presentIn w d) ∧ (freeOfImmediateInterest w) ∧ (aimsAtUniversalWill w))) → ∀ (d : D),
+      (rightDemanded d) → (∀ (w : W), (presentIn w d) → (freeOfImmediateInterest w) →
+      ¬aimsAtUniversalWill w) → (rightDemanded d) ∧ ¬rightBeyondOught d := by
+  intro D W presentIn freeOfImmediateInterest aimsAtUniversalWill rightDemanded rightBeyondOught requires d demand absent
+  refine ⟨demand,?_⟩
+  intro beyond
+  obtain ⟨w,here,free,aim⟩ := requires d beyond
+  exact absent w here free aim
 
-inductive Transfer (h : Holding A) (d : Pact A) : Holding A → Prop where
-  | contract : Valid h d → Transfer h d (stipulate h d)
+/-- §§88–89, first printing, pp. 90–91. Section 89 introduces a demand. The predicates here
+are all requirements concerning the exchange. Their actual fulfilment does not follow from
+their being demanded. -/
+theorem recognizableValueAndEffectiveRight :
+    ∀ (X : Type) (fraud demandForRecognizableValue demandForEffectiveRight
+      demandToRemoveArbitrariness : X → Prop), (∀ (x : X), (fraud x) → (demandForRecognizableValue
+      x) ∧ (demandForEffectiveRight x)) → (∀ (x : X), (fraud x) → (demandToRemoveArbitrariness x))
+      → (∃ (x : X), (fraud x)) → (∃ (x : X), (fraud x) ∧ (demandForRecognizableValue x) ∧
+      (demandForEffectiveRight x) ∧ (demandToRemoveArbitrariness x)) := by
+  intro X fraud demandForRecognizableValue demandForEffectiveRight demandToRemoveArbitrariness valueAndRight arbitrary one
+  obtain ⟨x,h⟩ := one
+  obtain ⟨v,r⟩ := valueAndRight x h
+  exact ⟨x,h,v,r,arbitrary x h⟩
 
-theorem agreement_is_particular {d : Pact A} {third : A}
-    (yes : Agreed d) (no : ¬ d.consents third) :
-    third ≠ d.seller ∧ third ≠ d.buyer ∧ ¬ ∀ a, d.consents a := by
-  exact ⟨fun e => no (e.symm ▸ yes.1), fun e => no (e.symm ▸ yes.2.1), fun h => no (h third)⟩
+/-- §96, first printing, pp. 93–95. Hegel considers injury to the whole of such an existence
+or to a part and asks which qualitative determination is affected. His examples of the whole
+include murder, slavery and religious coercion. Here extent and kind concern the affected
+existence. They are not units on a scale of punishments. -/
+theorem extentAndKindOfInjury :
+    ∀ (A E Q O : Type) (extent : A → E) (kind : A → Q) (objectiveDetermination : A → O), (∀ (x y :
+      A), (objectiveDetermination x) = (objectiveDetermination y) → (extent x) = (extent y) ∧
+      (kind x) = (kind y)) → ∀ (x y : A), ((extent x) ≠ (extent y) ∨ (kind x) ≠ (kind y)) →
+      (objectiveDetermination x) ≠ (objectiveDetermination y) := by
+  intro A E Q O extent kind objectiveDetermination relevant x y difference equal
+  obtain ⟨e,q⟩ := relevant x y equal
+  exact difference.elim (fun h => h e) (fun h => h q)
 
-theorem title_before_delivery {h k : Holding A} {d : Pact A} (tr : Transfer h d k)
-    (held : h.hands = some d.seller) (two : d.seller ≠ d.buyer) :
-    k.title = some d.buyer ∧ k.hands ≠ k.title ∧
-    (deliver k).title = k.title ∧ (deliver k).hands = some d.buyer := by
-  cases tr
-  refine ⟨rfl, ?_, rfl, rfl⟩
-  intro eq
-  exact two (Option.some.inj (held.symm.trans eq))
-
--- §§84–86。旧占有与新权原可同时被主张。两人无法同为该物唯一的权利人。
-def Claim (h : Holding A) (a : A) := h.hands = some a ∨ h.title = some a
-def Resolves (h : Holding A) (verdict : A → Prop) :=
-  ∀ a, verdict a ↔ h.title = some a
-
-theorem competing_grounds {h k : Holding A} {d : Pact A} (tr : Transfer h d k)
-    (held : h.hands = some d.seller) (two : d.seller ≠ d.buyer) :
-    Claim k d.seller ∧ Claim k d.buyer ∧ ¬ Resolves k (Claim k) := by
-  obtain ⟨buyer, split, _⟩ := title_before_delivery tr held two
-  have still : k.hands = some d.seller := by cases tr; exact held
-  exact ⟨Or.inl still, Or.inr buyer,
-    fun h => split (still.trans ((h _).mp (Or.inl still)).symm)⟩
-
--- §§87–89。让与人以他人物品冒充自己的。双方合意仍不足以成立这里的转移。
-theorem apparent_title {h : Holding A} {d : Pact A} {other : A}
-    (assent : Agreed d) (actual : h.title = some other) (falseClaim : other ≠ d.seller) :
-    Agreed d ∧ ¬ ∃ k, Transfer h d k := by
-  refine ⟨assent, ?_⟩
-  rintro ⟨k,tr⟩
-  cases tr with
-  | contract valid => exact falseClaim (Option.some.inj (actual.symm.trans valid.1))
-
--- §§90–99。只讨论恢复外在占有，§98 的民事补偿与 §99 的犯罪扬弃分开。
-def dispossess (h : Holding A) (a : A) : Holding A := ⟨h.title, some a⟩
-
-theorem civil_repair (h : Holding A) (a : A) (held : h.hands = h.title) :
-    deliver (dispossess h a) = h := by
-  cases h with
-  | mk title hands =>
-    change hands = title at held
-    cases held
-    rfl
-
--- §§102–104。若双方把对方的报复都当作新的侵害，每一轮之后还有下一轮。
-def grievance (pair : A × A) : Nat → A × A
-  | 0 => pair
-  | n+1 => flip (grievance pair n)
-
-theorem repeated_revenge {injury : A → A → Prop} {a b : A}
-    (first : injury a b) (returning : ∀ i j, injury i j → injury j i) :
-    ∀ n, injury (grievance (a,b) n).1 (grievance (a,b) n).2 := by
-  intro n
+/-- §102, first printing, pp. 101–102. Hegel writes that revenge can descend from generation
+to generation. For the induction we explicitly supply a succession of acts, each avenging the
+previous injury. The source of the next grievance is what the avenger does. -/
+theorem continuationOfRevenge :
+    ∀ (A : Type) (injury privateAct : A → Prop) (revengeFor : A → A → Prop) (act : Nat → A),
+      (injury ((act 0))) → (∀ (a b : A), (revengeFor b a) → (privateAct b)) → (∀ (a b : A),
+      (injury a) → (revengeFor b a) → (privateAct b) → (injury b)) → (∀ (n : Nat), (injury ((act
+      n))) → (revengeFor ((act (n + 1))) ((act n)))) → ∀ (n : Nat), (injury ((act n))) ∧
+      (revengeFor ((act (n + 1))) ((act n))) := by
+  intro A injury privateAct revengeFor act start personal renewed persists n
   induction n with
-  | zero => exact first
-  | succ _ ih => exact returning _ _ ih
+  | zero => exact ⟨start,persists 0 start⟩
+  | succ n prev =>
+    have nextInjury := renewed _ _ prev.1 prev.2 (personal _ _ prev.2)
+    exact ⟨nextInjury,persists (n + 1) nextInjury⟩
 
--- 缺口：外在恢复或循环都没有演绎惩罚的正当性，也未推出 §104 的主观意志。
-/-! II. 道德，§§105、113、115–120。Tat 的改变、所知的情况、内在的后果。
-本模型先作归责的最低筛选。对有思维能力的行动者应当归知哪些普遍性质，另列条件。 -/
-structure Deed (X : Type) where
-  changed : X → Prop
-  inherent : X → Prop
-  knew : X → Prop
+/-- §118 remark, first printing, pp. 114–115. The remark says that lesser severity of what
+follows may count in the criminal's favour and that more fully developed consequences count
+against the crime. Reading the latter clause with the earlier limit on imputation constrains
+the sense of development here. -/
+theorem theEffectOfWhatActuallyFollows :
+    ∀ (A C : Type) (crime : A → Prop) (developed merelyAttached ownEffect fallsTo : A → C → Prop),
+      (∀ (a : A) (c : C), (crime a) → (developed a c) → (fallsTo a c)) → (∀ (a : A) (c : C),
+      (fallsTo a c) → (ownEffect a c)) → (∀ (a : A) (c : C), (merelyAttached a c) → ¬ownEffect a
+      c) → ∀ (a : A), (crime a) → ∀ (c : C), (developed a c) → (fallsTo a c) ∧ ¬merelyAttached a c := by
+  intro A C crime developed merelyAttached ownEffect fallsTo charge limit foreignCause a offense c h
+  have counted := charge a c offense h
+  exact ⟨counted,fun alien => foreignCause a c alien (limit a c counted)⟩
 
-def Imputed (d : Deed X) (x : X) := d.changed x ∧ d.inherent x ∧ d.knew x
+/-- §§119–120 and §120 remark, first printing, pp. 116–118. Hegel states the right of
+intention and the right of the objectivity of the action together. The attribution is
+restricted to the agent as thinking. His remark discusses the diminished or absent capacity
+for imputation in childhood and other conditions. -/
+theorem theGeneralQualityInTheAgentsWill :
+    ∀ (A D Q : Type) (actsAsThinking : A → D → Prop) (quality : D → Q → Prop) (knownAndWilled
+      alreadyInWill : A → D → Q → Prop), (∀ (a : A) (d : D) (q : Q), (actsAsThinking a d) →
+      (quality d q) → (knownAndWilled a d q)) → (∀ (a : A) (d : D) (q : Q), (knownAndWilled a d q)
+      → (alreadyInWill a d q)) → ∀ (a : A) (d : D), (actsAsThinking a d) → ∀ (q : Q), (quality d
+      q) → (knownAndWilled a d q) ∧ (alreadyInWill a d q) := by
+  intro A D Q actsAsThinking quality knownAndWilled alreadyInWill objective subjective a d thinking q nature
+  have attribution := objective a d q thinking nature
+  exact ⟨attribution,subjective a d q attribution⟩
 
-theorem imputability_limits (d : Deed X)
-    (accidental : ∃ x, d.changed x ∧ ¬ d.inherent x)
-    (own : ∃ x, Imputed d x) :
-    (¬ ∀ x, d.changed x → Imputed d x) ∧ ¬ ∀ x, ¬ Imputed d x := by
-  obtain ⟨i,act,other⟩ := accidental
-  obtain ⟨j,h⟩ := own
-  exact ⟨fun all => other (all i act).2.1, fun none => none j h⟩
+/-- §§106, 127–128, first printing, pp. 105–106, 123–124. Section 128 refers back to §§106 and
+127. What came into view in necessity as the totality of particular interests also enters the
+account of the existence of freedom. This is one of the steps leading to the good and
+conscience. -/
+theorem theExistenceOfFreedomInThePerson :
+    ∀ (S L : Type) (particularWill : S → Prop) (lifeOf totalityOfInterests : L → S → Prop)
+      (existenceOfFreedom : L → Prop), (∀ (l : L) (s : S), (lifeOf l s) → (totalityOfInterests l
+      s)) → (∀ (l : L) (s : S), (particularWill s) → (totalityOfInterests l s) →
+      (existenceOfFreedom l)) → ∀ (s : S), (particularWill s) → (∃ (l : L), (lifeOf l s)) → (∃ (l
+      : L), (lifeOf l s) ∧ (totalityOfInterests l s) ∧ (existenceOfFreedom l)) := by
+  intro S L particularWill lifeOf totalityOfInterests existenceOfFreedom whole freedom s w living
+  obtain ⟨l,life⟩ := living
+  have t := whole l s life
+  exact ⟨l,life,t,freedom l s w t⟩
 
-theorem intentional_kind (d : Deed X) (kind : X → Y) (understood : Y → Prop)
-    (reflective : ∀ x, d.changed x → d.inherent x → understood (kind x) → d.knew x)
-    {x y : X} (same : kind x = kind y) (intent : understood (kind x))
-    (real : d.changed y) (own : d.inherent y) : Imputed d y :=
-  ⟨real, own, reflective y real own (same ▸ intent)⟩
+/-- §135 remark, first printing, pp. 130–132. In his criticism in §135 Hegel takes the
+existence and respect of property as something already posited when theft is judged
+contradictory. The proof makes that content an explicit premise. This is Hegel's account of
+the step in his criticism. -/
+theorem contradictionWithAPresupposedContent :
+    ∀ (A P : Type) (theft : A → Prop) (respectForProperty : P) (violates conflictsWith : A → P →
+      Prop) (presupposed : P → Prop), (∀ (a : A), (theft a) → (violates a respectForProperty)) →
+      (∀ (a : A) (p : P), (presupposed p) → (violates a p) → (conflictsWith a p)) → (presupposed
+      respectForProperty) → ∀ (a : A), (theft a) → (∃ (p : P), (presupposed p) ∧ (conflictsWith a
+      p)) := by
+  intro A P theft respectForProperty violates conflictsWith presupposed offense conflict fixed a stolen
+  exact ⟨respectForProperty,fixed,conflict a respectForProperty fixed (offense a stolen)⟩
 
--- §§124–129。福利动机与危及整个生命时的紧急权利分开。
--- 此处只比较所有权异议，没有概括一切正当理由。
-def PropertyDefence (titleRespected lifeAtStake limitedLoss : Prop) :=
-  titleRespected ∨ (lifeAtStake ∧ limitedLoss)
+/-- §§142–143, first printing, p. 156. In the second movement of §142 Hegel speaks from the
+side of self-consciousness. The ethical being in which it has its ground is also what moves it
+as an end. The two sides are known in their unity in §143. -/
+theorem ethicalBeingAsGroundAndEnd :
+    ∀ (S E : Type) (ethicalBeing : E → Prop) (livesIn groundedIn movedBy : S → E → Prop), (∀ (s :
+      S) (e : E), (ethicalBeing e) → (livesIn s e) → (groundedIn s e)) → (∀ (s : S) (e : E),
+      (ethicalBeing e) → (livesIn s e) → (movedBy s e)) → ∀ (s : S), (∃ (e : E), (ethicalBeing e)
+      ∧ (livesIn s e)) → (∃ (e : E), (ethicalBeing e) ∧ (groundedIn s e) ∧ (movedBy s e)) := by
+  intro S E ethicalBeing livesIn groundedIn movedBy ground aim s inhabits
+  obtain ⟨e,h,here⟩ := inhabits
+  exact ⟨e,h,ground s e h here,aim s e h here⟩
 
-theorem necessity_boundary {title life loss : Prop} (infringed : ¬ title)
-    (partialLoss : loss) : PropertyDefence title life loss ↔ life := by
-  constructor
-  · intro h
-    exact (h.resolve_left infringed).1
-  · exact fun h => Or.inr ⟨h, partialLoss⟩
+/-- §§153–154, first printing, p. 163. Hegel has just related individuals' subjective freedom
+to their belonging to ethical actuality. The reason he gives in §154 for the right to
+particularity refers to the way ethical life itself appears. -/
+theorem individualityInEthicalSubstance :
+    ∀ (I E : Type) (belongsTo appearsInParticularityOf rightToParticularityIn : I → E → Prop), (∀
+      (i : I) (e : E), (belongsTo i e) → (appearsInParticularityOf i e)) → (∀ (i : I) (e : E),
+      (belongsTo i e) → (appearsInParticularityOf i e) → (rightToParticularityIn i e)) → ∀ (i :
+      I), (∃ (e : E), (belongsTo i e)) → (∃ (e : E), (belongsTo i e) ∧ (rightToParticularityIn i
+      e)) := by
+  intro I E belongsTo appearsInParticularityOf rightToParticularityIn form right i member
+  obtain ⟨e,h⟩ := member
+  exact ⟨e,h,right i e h (form i e h)⟩
 
+/-- §171, first printing, p. 176. In §171 Hegel assigns representation of the family and
+principally the administration of its estate to the husband. The rule about common property
+extends to every member. He adds that exercise of the power of disposal can come into conflict
+with these rights. -/
+theorem administrationOfTheCommonEstate :
+    ∀ (F I G : Type) (head member : I → F → Prop) (estate : F → G → Prop) (administers
+      rightInCommon personalProperty : I → G → Prop), (∀ (i : I) (f : F), (head i f) → (member i
+      f)) → (∀ (i : I) (f : F) (g : G), (head i f) → (estate f g) → (administers i g)) → (∀ (i :
+      I) (f : F) (g : G), (member i f) → (estate f g) → (rightInCommon i g) ∧ ¬personalProperty i
+      g) → ∀ (i : I) (f : F) (g : G), (head i f) → (estate f g) → (administers i g) ∧
+      (rightInCommon i g) ∧ ¬personalProperty i g := by
+  intro F I G head member estate administers rightInCommon personalProperty belongs manages common i f g h home
+  exact ⟨manages i f g h home,common i f g (belongs i f h) home⟩
 
--- §§134–135、137、139。形式检验孤立地容许无主制。若先规定对他人既有私产的尊重，
--- 未经同意把他人之物转为己有就发生具体冲突。沿用 V C 的两种分配。
-def RespectsOthers (a : A) (before after : X → Option A) (consent : X → Prop) :=
-  ∀ x b, before x = some b → b ≠ a → ¬ consent x → after x = some b
+/-- §§172, 177, first printing, pp. 177, 180–181. Section 172 gave the new family's
+independence. Section 177 returns to it from the side of children reaching majority. Here the
+new family is actually founded. The former family recedes to being the first ground and point
+of departure. -/
+theorem theFirstFamilyAsPointOfDeparture :
+    ∀ (I F : Type) (firstFamily foundsNew substantialVocationIn pointOfDeparture : I → F → Prop)
+      (independentOf : F → F → Prop), (∀ (i : I) (f g : F), (firstFamily i f) → (foundsNew i g) →
+      (independentOf g f)) → (∀ (i : I) (f g : F), (firstFamily i f) → (foundsNew i g) →
+      (substantialVocationIn i g) ∧ (pointOfDeparture i f)) → ∀ (i : I) (f : F), (firstFamily i f)
+      → (∃ (g : F), (foundsNew i g)) → (pointOfDeparture i f) ∧ (∃ (g : F), (independentOf g f) ∧
+      (substantialVocationIn i g)) := by
+  intro I F firstFamily foundsNew substantialVocationIn pointOfDeparture independentOf newHome relations i f h founded
+  obtain ⟨g,k⟩ := founded
+  obtain ⟨v,p⟩ := relations i f g h k
+  exact ⟨p,g,newHome i f g h k,v⟩
 
-theorem formal_duty {before after : X → Option A} {a b : A} {x : X}
-    {consent : X → Prop} (owned : before x = some b) (other : b ≠ a)
-    (without : ¬ consent x) (taken : after x = some a) :
-    (∃ title : X → Option A, Ownerless title) ∧
-    (∃ title : X → Option A, Private title) ∧
-    ¬ RespectsOthers a before after consent := by
-  obtain ⟨yes,no,_⟩ := law_test_underdetermines a x
-  exact ⟨no, yes, fun h => other (Option.some.inj
-    ((h x b owned other without).symm.trans taken))⟩
-
--- §§141–142。主观确信与客观善的一致还要在行动中实现。
-def Realised (d : Deed X) (good : X → Prop) := ∀ x, Imputed d x ↔ good x
-
-theorem practice_required {d : Deed X} {good : X → Prop}
-    (agrees : ∀ x, d.knew x ↔ good x) :
-    Realised d good ↔ ∀ x, good x → d.changed x ∧ d.inherent x := by
-  constructor
-  · intro h x hx
-    exact ⟨((h x).mpr hx).1, ((h x).mpr hx).2.1⟩
-  · intro h x
-    exact ⟨fun imp => (agrees x).mp imp.2.2, fun hx =>
-      ⟨(h x hx).1, (h x hx).2, (agrees x).mpr hx⟩⟩
-
--- 未从善或良心演绎制度。以下改问：哪些制度安排能使相互依赖的权利与义务落实？
-/-! III. 伦理，§§148–155。以受益者与履行者间的一项关系记录特定义务。
-有权要求别人做什么与有义务为别人做什么，只有在附加条件下才有同一主体范围。 -/
-def HasRight (owes : A → A → Prop) (a : A) := ∃ b, owes b a
-def HasDuty (owes : A → A → Prop) (a : A) := ∃ b, owes a b
-
-theorem common_membership {owes : A → A → Prop} {member : A → Prop}
-    (parties : ∀ a b, owes a b → member a ∧ member b)
-    (claims : ∀ a, member a → HasRight owes a)
-    (serves : ∀ a, member a → HasDuty owes a) :
-    ∀ a, HasRight owes a ↔ HasDuty owes a := by
-  intro a
-  constructor
-  · rintro ⟨b,h⟩
-    exact serves a (parties b a h).2
-  · rintro ⟨b,h⟩
-    exact claims a (parties a b h).1
-
--- A. §§158、161–163、170–175。以家庭这一法人与个别成员分别作为所有权主体。
--- 共同财产可对所有成员产生请求权，无人因此取得其私人所有权。
-inductive Owner (A : Type) where
-  | person (a : A)
-  | household (members : A → Prop)
-
-def Share (h : Holding (Owner A)) (a : A) :=
-  ∃ m, h.title = some (.household m) ∧ m a
-
-theorem family_estate {m : A → Prop} {h : Holding (Owner A)}
-    (shared : h.title = some (.household m)) {a : A} (kin : m a) :
-    Share h a ∧ h.title ≠ some (.person a) := by
-  refine ⟨⟨m,shared,kin⟩, ?_⟩
-  intro mine
-  have e := Option.some.inj (shared.symm.trans mine)
-  cases e
-
--- §§175–181。成年成员能够另行取得私产，家庭原有财产并不因这一能力而分割。
-theorem emancipation {m : A → Prop} {h : Holding (Owner A)}
-    (shared : h.title = some (.household m)) {a : A} (kin : m a)
-    (w : Will (Owner A) X) (independent : w.self = .person a)
-    (newThing : Holding (Owner A)) (vacant : newThing.title = none) (x : X) :
-    Share h a ∧ h.title ≠ some (.person a) ∧
-    ∃ k, Acquisition newThing (determine (abstractFrom w) x) x True k ∧
-      k.title = some (.person a) := by
-  obtain ⟨share,notMine⟩ := family_estate shared kin
-  obtain ⟨takes,title,_⟩ := initial_acquisition newThing w x vacant True.intro
-  exact ⟨share, notMine, _, takes, title.trans (congrArg some independent)⟩
-
--- B. §§182–183、198–199。分工下某需要只有别人能供应。由满足条件推出他人劳动。
+/-- §198. Production of what a particular person needs. -/
 def Supplied (needs makes : A → X → Prop) (a : A) :=
   ∀ x, needs a x → ∃ b, makes b x
 
@@ -1067,135 +1025,127 @@ theorem division_of_labour {needs makes : A → X → Prop} {a : A}
   obtain ⟨b,hb⟩ := met x hx
   exact ⟨b, fun eq => notOwn (eq ▸ hb), x, hx, hb⟩
 
--- §§209–212、215、217、219–221、228。将可公开判定的权原与当事人眼见的占有区别。
-def PublicTitle (register : Holding A → Y) :=
-  ∀ a : A, Expresses register (fun k => k.title = some a)
+/-- §212, first printing, p. 210. The existential quantifier ranges over possibilities, not
+over documented enactments. The second sentence of §212 permits this divergence because
+contingency can enter in the positing of law. The first sentence makes being law necessary for
+legal binding force here. -/
+theorem anEnactedRuleCanDifferInContent :
+    ∀ (L S : Type) (possible : S → Prop) (isLaw rightInItself : S → L → Prop), (∃ (s : S) (l : L),
+      (possible s) ∧ (isLaw s l) ∧ ¬rightInItself s l) → ¬(∀ (s : S) (l : L), (possible s) →
+      (isLaw s l) → (rightInItself s l)) := by
+  intro L S possible isLaw rightInItself mayDiffer entails
+  obtain ⟨s,l,can,law,diff⟩ := mayDiffer
+  exact diff (entails s l can law)
 
-theorem possession_insufficient {h k : Holding A} {d : Pact A}
-    (tr : Transfer h d k) (held : h.hands = some d.seller) (two : d.seller ≠ d.buyer) :
-    ¬ PublicTitle (Holding.hands : Holding A → Option A) := by
-  have buyer := (title_before_delivery tr held two).1
-  cases tr with
-  | contract valid =>
-    intro public
-    apply lost_distinction (a := h) (b := stipulate h d)
-      (s := Holding.hands) (p := fun t => t.title = some d.seller) rfl valid.1 _ (public d.seller)
-    exact fun eq => two (Option.some.inj (eq.symm.trans buyer))
+/-- §220, first printing, pp. 218–219. The antecedents state the objective and subjective
+bearings Hegel gives to the reconciliation. The terms for knowledge and protection belong to
+his description of the offender's relation to the law. The proof establishes this identity of
+reference. -/
+theorem theLawOfTheOffender :
+    ∀ (I L : Type) (executesAgainst knownTo protects bindingFor restoredInApplication : L → I →
+      Prop), (∀ (l : L) (i : I), (executesAgainst l i) → (restoredInApplication l i)) → (∀ (l : L)
+      (i : I), (executesAgainst l i) → (knownTo l i) ∧ (bindingFor l i) ∧ (protects l i)) → ∀ (i :
+      I), (∃ (l : L), (executesAgainst l i)) → (∃ (l : L), (restoredInApplication l i) ∧ (knownTo
+      l i) ∧ (bindingFor l i) ∧ (protects l i)) := by
+  intro I L executesAgainst knownTo protects bindingFor restoredInApplication objective subjective i judgment
+  obtain ⟨l,h⟩ := judgment
+  exact ⟨l,objective l i h,subjective l i h⟩
 
-def Adjudicates (register : Holding A → Y) :=
-  ∃ court : Y → A → Prop, ∀ h, Resolves h (court (register h))
+/-- §§212, 215 and §215 remark, first printing, pp. 210, 213–214. Section 215 refers to the
+right of self-consciousness in §132. In the remark Hegel cites laws hung beyond reading height
+and law buried in a mass of specialist material in a foreign language. The inference bears on
+the fulfilment of the requirement of publicity. -/
+theorem thePublicKnowledgeRequiredByObligation :
+    ∀ (L : Type) (legallyBinding enacted mustBeMadeKnown dutyOfPublicationMet accessibleToCitizens
+      : L → Prop), (∀ (l : L), (legallyBinding l) → (enacted l)) → (∀ (l : L), (legallyBinding l)
+      → (mustBeMadeKnown l)) → (∀ (l : L), (mustBeMadeKnown l) → (dutyOfPublicationMet l) →
+      (accessibleToCitizens l)) → ∀ (l : L), (legallyBinding l) → ¬accessibleToCitizens l →
+      (enacted l) ∧ (mustBeMadeKnown l) ∧ ¬dutyOfPublicationMet l := by
+  intro L legallyBinding enacted mustBeMadeKnown dutyOfPublicationMet accessibleToCitizens positive required access l force cannot
+  have duty := required l force
+  exact ⟨positive l force,duty,fun met => cannot (access l duty met)⟩
 
-theorem public_adjudication {register : Holding A → Y} :
-    Adjudicates register ↔ PublicTitle register := by
-  constructor
-  · rintro ⟨court,h⟩ a
-    exact ⟨fun y => court y a, fun k => h k a⟩
-  · intro public
-    refine ⟨fun y a => Presented register (fun k => k.title = some a) y, ?_⟩
-    intro k a
-    constructor
-    · rintro ⟨j,same,hj⟩
-      exact expresses_iff.mp (public a) j k same hj
-    · exact fun hk => ⟨k,rfl,hk⟩
+/-- §245, first printing, pp. 232–233. This is the first branch of §245. Hegel names wealthy
+hospitals, foundations and monasteries as possible sources. The second premise is his
+assessment of a mode of provision in relation to the independence and honour of members of
+civil society. -/
+theorem provisionWithoutWork :
+    ∀ (P : Type) (directChargeOnWealthy publicFunds adequate subsistenceSecured mediatedByWork
+      conflictsWithIndependence : P → Prop), (∀ (p : P), ((directChargeOnWealthy p) ∨ (publicFunds
+      p)) → (adequate p) → (subsistenceSecured p) ∧ ¬mediatedByWork p) → (∀ (p : P),
+      (subsistenceSecured p) → ¬mediatedByWork p → (conflictsWithIndependence p)) → ∀ (p : P),
+      ((directChargeOnWealthy p) ∨ (publicFunds p)) → (adequate p) → (subsistenceSecured p) ∧
+      (conflictsWithIndependence p) := by
+  intro P directChargeOnWealthy publicFunds adequate subsistenceSecured mediatedByWork conflictsWithIndependence direct assessment p source enough
+  obtain ⟨secured,without⟩ := direct p source enough
+  exact ⟨secured,assessment p secured without⟩
 
+/-- §§252–253 and §253 remark, first printing, pp. 236–238. Hegel calls the corporation a
+second family in §252. Section 253 refers back to §170 on a secure estate. Recognition of the
+member's ability and way of getting on is what removes the need to demonstrate standing by
+outward signs. -/
+theorem aSecondFamilyAndRecognition :
+    ∀ (C I : Type) (member protectedInContingency recognizedStanding needsFurtherDisplay : I → C →
+      Prop), (∀ (i : I) (c : C), (member i c) → (protectedInContingency i c) ∧ (recognizedStanding
+      i c)) → (∀ (i : I) (c : C), (recognizedStanding i c) → ¬needsFurtherDisplay i c) → ∀ (i : I)
+      (c : C), (member i c) → (protectedInContingency i c) ∧ ¬needsFurtherDisplay i c := by
+  intro C I member protectedInContingency recognizedStanding needsFurtherDisplay standing enough i c h
+  obtain ⟨care,r⟩ := standing i c h
+  exact ⟨care,enough i c r⟩
 
--- §212。制定程序能使一条规则以实在法形式出现；它的内容可能偏离自在的法。
--- 若前一节的占有证据被当作判决准则，给出具体可执行而误判的案件。
-theorem positive_rule_can_err {h k : Holding A} {d : Pact A}
-    (tr : Transfer h d k) (held : h.hands = some d.seller) (two : d.seller ≠ d.buyer) :
-    ∃ decideTitle : Option A → A → Prop,
-    Resolves h (decideTitle h.hands) ∧ ¬ Resolves k (decideTitle k.hands) := by
-  obtain ⟨buyer,split,_⟩ := title_before_delivery tr held two
-  cases tr with
-  | contract v =>
-    refine ⟨fun observed a => observed = some a, ?_, ?_⟩
-    · intro a
-      rw [held, v.1]
-    · intro h
-      exact split (held.trans ((h d.seller).mp held).symm)
+/-- §§155, 261 and §261 remark, first printing, pp. 164, 251–253. Hegel refers back to §155.
+The remark to §261 distinguishes unity in the same relation from sameness of content. The
+first two arguments are shared. The variables for what is owed and for the content of the
+right can vary separately. -/
+theorem theSameRelationOfDutyAndRight :
+    ∀ (I R D : Type) (dutyIn rightIn : I → R → D → Prop), (∀ (i : I) (r : R) (d : D), (dutyIn i r
+      d) → (∃ (e : D), (rightIn i r e))) → ∀ (i : I) (r : R), (∃ (d : D), (dutyIn i r d)) → (∃ (d
+      e : D), (dutyIn i r d) ∧ (rightIn i r e)) := by
+  intro I R D dutyIn rightIn together i r given
+  obtain ⟨d,h⟩ := given
+  obtain ⟨e,k⟩ := together i r d h
+  exact ⟨d,e,h,k⟩
 
--- §245。只看原文对工作的第二种设想。需求吸收量不变且已有过剩时，
--- 再增加正产出会严格增加未被吸收的部分。
-theorem poverty_by_more_output {output demand extra : Nat}
-    (surplus : demand ≤ output) (newWork : 0 < extra) :
-    output - demand < output + extra - demand := by
-  apply Nat.lt_of_add_lt_add_right (n := demand)
-  have enlarged := Nat.le_trans surplus (Nat.le_add_right output extra)
-  rw [Nat.sub_add_cancel surplus, Nat.sub_add_cancel enlarged]
-  exact Nat.lt_add_of_pos_right newWork
+/-- §§273, 275, first printing, pp. 276–277, 282. Section 273 differentiates legislation,
+government and princely power. In §275 the last decision distinguishes princely power but is
+also one of three moments set out within it. The proof keeps this second attribution within
+the same power. -/
+theorem theThreeMomentsOfPrincelyPower :
+    ∀ (P S : Type) (princelyPowerOf containsUniversalLaw containsDeliberation
+      containsFinalDecision : P → S → Prop), (∀ (p : P) (s : S), (princelyPowerOf p s) →
+      (containsUniversalLaw p s) ∧ (containsDeliberation p s)) → (∀ (p : P) (s : S),
+      (princelyPowerOf p s) → (containsFinalDecision p s)) → ∀ (s : S), (∃ (p : P),
+      (princelyPowerOf p s)) → (∃ (p : P), (princelyPowerOf p s) ∧ (containsUniversalLaw p s) ∧
+      (containsDeliberation p s) ∧ (containsFinalDecision p s)) := by
+  intro P S princelyPowerOf containsUniversalLaw containsDeliberation containsFinalDecision moments finalDecision s given
+  obtain ⟨p,h⟩ := given
+  obtain ⟨a,b⟩ := moments p s h
+  exact ⟨p,h,a,b,finalDecision p s h⟩
 
--- §§230、241–245、252、255–256。法人团体关照成员仍可能留下无保障的外人。
-def ProtectedBy (belongs : A → X → Prop) (helps : X → A → Prop) (a : A) :=
-  ∃ guild, belongs a guild ∧ helps guild a
+/-- §§273, 287, first printing, pp. 276–277, 298. Section 273 named the subsumption of
+particular spheres and cases. Section 287 includes continuing what is already decided and
+names the judicial and police powers under government. Its account of execution presupposes a
+decision. -/
+theorem carryingOutWhatHasBeenDecided :
+    ∀ (A : Type) (executesDecision maintainsLawOrInstitution subsumption workOfGovernment : A →
+      Prop), (∀ (a : A), (executesDecision a) → (subsumption a)) → (∀ (a : A),
+      (maintainsLawOrInstitution a) → (subsumption a)) → (∀ (a : A), (subsumption a) →
+      (workOfGovernment a)) → ∀ (a : A), ((executesDecision a) ∨ (maintainsLawOrInstitution a)) →
+      (workOfGovernment a) := by
+  intro A executesDecision maintainsLawOrInstitution subsumption workOfGovernment execute preserve government a h
+  exact government a (h.elim (execute a) (preserve a))
 
-theorem corporate_limit {belongs : A → X → Prop} {helps : X → A → Prop}
-    (care : ∀ a g, belongs a g → helps g a)
-    (outside : ∃ a, ∀ g, ¬ belongs a g) :
-    (∀ a, (∃ g, belongs a g) → ProtectedBy belongs helps a) ∧
-    ¬ ∀ a, ProtectedBy belongs helps a := by
-  constructor
-  · rintro a ⟨g,h⟩
-    exact ⟨g,h,care a g h⟩
-  · intro all
-    obtain ⟨a,absent⟩ := outside
-    obtain ⟨g,h,_⟩ := all a
-    exact absent g h
-
--- C. §§257–261、268。普遍目的与特殊权利。以人人都能请求和承担义务为成员条件，
--- 再以机构的实际履行衔接 §§141–142。这里未推出服从国家的义务。
-theorem enacted_rights {owes : A → A → Prop} {members : A → Prop} {d : Deed A}
-    (parties : ∀ a b, owes a b → members a ∧ members b)
-    (claims : ∀ a, members a → HasRight owes a)
-    (serves : ∀ a, members a → HasDuty owes a)
-    (knows : ∀ a, d.knew a ↔ HasDuty owes a)
-    (acts : ∀ a, HasDuty owes a → d.changed a ∧ d.inherent a) :
-    Realised d (HasRight owes) := by
-  have h := (practice_required knows).mpr acts
-  exact fun a => (h a).trans ((common_membership parties claims serves a).symm)
-
--- §§272–275、287、298–299。立法、归摄、最后决定须彼此配合。模型只考察
--- 一种权限配置：若原始案情被归类时漏掉有法律意义的差别，最后决定无法补回。
-def Governs (classify : X → Y) (decideCase : Y → Z) (law : X → Prop) :=
-  Expresses (fun x => decideCase (classify x)) law
-
-theorem powers_coordinate {classify : X → Y} {decideCase : Y → Z} {law : X → Prop}
-    (effective : Governs classify decideCase law) : Expresses classify law := by
-  apply expresses_iff.mpr
-  intro a b eq
-  exact expresses_iff.mp effective a b (congrArg decideCase eq)
-
--- 将 §§50–51、79、85 的具体案件带入 §219 的法院和 §287 的归摄。
-theorem constitutional_case {h k : Holding A} {d : Pact A}
-    (tr : Transfer h d k) (held : h.hands = some d.seller) (two : d.seller ≠ d.buyer)
-    (decideCase : Option A → Z) :
-    (Claim k d.seller ∧ Claim k d.buyer) ∧
-    (¬ ∀ a : A, Governs Holding.hands decideCase (fun j => j.title = some a)) ∧
-    Adjudicates (Holding.title : Holding A → Option A) := by
-  obtain ⟨s,b,_⟩ := competing_grounds tr held two
-  refine ⟨⟨s,b⟩, fun all => possession_insufficient tr held two
-    (fun a => powers_coordinate (all a)), ?_⟩
-  exact public_adjudication.mpr fun a => ⟨fun y => y = some a, fun _ => Iff.rfl⟩
-
-
--- 贯通意志、取得、合意、占有与法院。买方尚未收物时，
--- 旧占有仍能构成主张，法院若只看旧占有则不可能在两次审理中都判对。
-theorem acquired_then_contracted {start : Holding A} (vacant : start.title = none)
-    (w : Will A X) (thing : X) {visible : Prop} (publicAct : visible)
-    (d : Pact A) (owner : w.self = d.seller) (consent : Agreed d)
-    (external : d.alienable) (different : d.seller ≠ d.buyer) :
-    ∃ h k, Acquisition start (determine (abstractFrom w) thing) thing visible h ∧
-      Transfer h d k ∧ Claim k d.seller ∧ Claim k d.buyer ∧
-      (¬ Adjudicates (Holding.hands : Holding A → Option A)) ∧
-      Adjudicates (Holding.title : Holding A → Option A) := by
-  obtain ⟨get,title,_⟩ := initial_acquisition start w thing vacant publicAct
-  have sell := title.trans (congrArg some owner)
-  have valid : Valid (possess (determine (abstractFrom w) thing)) d :=
-    ⟨sell,consent,external⟩
-  have tr := Transfer.contract valid
-  have caseLaw := constitutional_case tr sell different id
-  exact ⟨_, _, get, tr, caseLaw.1.1, caseLaw.1.2,
-    fun known => possession_insufficient tr sell different (public_adjudication.mp known),
-    caseLaw.2.2⟩
+/-- §298, first printing, p. 306. In §298 the qualification insofern belongs to the statement
+about direct determination. The paragraph mentions both further development of laws and the
+progressive character of general governmental affairs. -/
+theorem theConstitutionPresupposedByLegislation :
+    ∀ (L C : Type) (partOf presupposes directlyDetermines developsThroughLegislation : L → C →
+      Prop), (∀ (l : L) (c : C), (partOf l c) → (presupposes l c) ∧ (developsThroughLegislation l
+      c)) → (∀ (l : L) (c : C), (presupposes l c) → ¬directlyDetermines l c) → ∀ (l : L) (c : C),
+      (partOf l c) → ¬directlyDetermines l c ∧ (developsThroughLegislation l c) := by
+  intro L C partOf presupposes directlyDetermines developsThroughLegislation constitution limit l c h
+  obtain ⟨p,d⟩ := constitution l c h
+  exact ⟨limit l c p,d⟩
 
 /-- §333. The general prescription can remain in force while
     the relation conforming to the treaties gives way. -/
@@ -1225,27 +1175,19 @@ theorem grasping_anew (completed : X → Prop) (grasps higher : X → X → Prop
   obtain ⟨y,k⟩ := again x h
   exact ⟨y,k,advance y x k⟩
 
--- §360。以下分别检验国家和宗教的呈现能否保留同一内容。
--- §360（初印本 354–355，PDF 379–380）。若国家与宗教各自呈现同一内容，
--- 沿各自呈现交替连接的事例，不能改变该内容。给出反向构造以检验这一强假设。
-inductive Connected (state : X → Y) (faith : X → Z) : X → X → Prop where
-  | civil {a b : X} : state a = state b → Connected state faith a b
-  | religious {a b : X} : faith a = faith b → Connected state faith a b
-  | chain {a b c : X} : Connected state faith a b → Connected state faith b c →
-      Connected state faith a c
-
-theorem common_truth {state : X → Y} {faith : X → Z} {truth : X → Prop} :
-    (Expresses state truth ∧ Expresses faith truth) ↔
-    ∀ a b, Connected state faith a b → truth a → truth b := by
-  constructor
-  · rintro ⟨s,f⟩ a b e
-    induction e with
-    | civil eq => exact expresses_iff.mp s _ _ eq
-    | religious eq => exact expresses_iff.mp f _ _ eq
-    | chain _ _ ih jh => exact fun h => jh (ih h)
-  · intro h
-    exact ⟨expresses_iff.mpr fun a b eq => h a b (.civil eq),
-           expresses_iff.mpr fun a b eq => h a b (.religious eq)⟩
+/-- §360, first printing, pp. 354–355. The final dative list specifies the complementary
+manifestations of one and the same truth. It follows a different series in which Hegel speaks
+of what self-consciousness finds in the state, in religion and in science. The proof records
+shared reference within the final list. -/
+theorem complementaryManifestationsInScience :
+    ∀ (T M : Type) (comprehendedInScience : T → Prop) (manifestationOf : M → T → Prop) (state
+      nature idealWorld : M), (∀ (t : T), (comprehendedInScience t) → (manifestationOf state t) ∧
+      (manifestationOf nature t) ∧ (manifestationOf idealWorld t)) → (∃ (t : T),
+      (comprehendedInScience t)) → (∃ (t : T), (manifestationOf state t) ∧ (manifestationOf nature
+      t) ∧ (manifestationOf idealWorld t)) := by
+  intro T M comprehendedInScience manifestationOf state nature idealWorld finalList science
+  obtain ⟨t,h⟩ := science
+  exact ⟨t,finalList t h⟩
 
 /-- §§359–360. The temporal realm comes to rational law, the spiritual
     realm moves into worldly existence. Hegel takes this process to
@@ -1260,9 +1202,6 @@ theorem reconciliation (worldly lawful reconciled actual : X → Prop)
   exact ⟨r,a⟩
 
 end PhilosophyLean.RightDevelopment
-
-
-
 
 namespace PhilosophyLean.Spirit.Immanent
 
@@ -1489,136 +1428,87 @@ theorem carryingOutTheBeginning :
 
 end PhilosophyLean.Spirit.Immanent
 
-
 namespace PhilosophyLean.RightDevelopment.Execution
 
-open PhilosophyLean.Spirit
-variable {A X W M : Type}
+/-- §3 remark, first printing, pp. 8–9. The remark recalls the cultivation and settlement of
+waste land and the preservation of learning. Hegel limits the inference from changed
+circumstances to those very respects. The claim concerns the need for the institution to
+render the services. -/
+theorem serviceInChangedConditions :
+    ∀ (S : Type) (served neededThen neededNow supportsContinuance : S → Prop), (∃ (s : S), (served
+      s) ∧ (neededThen s)) → (∀ (s : S), (served s) → ¬neededNow s) → (∀ (s : S),
+      (supportsContinuance s) → (neededNow s)) → (∃ (s : S), (served s) ∧ (neededThen s) ∧
+      ¬neededNow s) ∧ ¬(∃ (s : S), (served s) ∧ (supportsContinuance s)) := by
+  intro S served neededThen neededNow supportsContinuance service change ground
+  obtain ⟨s,performed,once⟩ := service
+  refine ⟨⟨s,performed,once,change s performed⟩,?_⟩
+  rintro ⟨x,did,reason⟩
+  exact change x did (ground x reason)
 
-/-! 初印本 §3 附释，第 8–9 页（PDF 33–34）。修院开垦、传抄等旧日功用
-若充当继续维持制度的全部根据，今天须仍有某项功用有待它承担。把每一功用
-是否仍需该制度分别记录。这里检验把旧根据当成充足根据的推理，其他理由另计。 -/
-def HistoricalGround (served needed : X → Prop) : Prop :=
-  ∃ x, served x ∧ needed x
+/-- §5 remark, first printing, p. 17. Hegel takes general equality and a universal religious
+life as examples. The passage turns on the particularization of institutions and individuals
+that a positive actuality would immediately bring with it. The practical implication about
+willing the conditions is made explicit here. -/
+theorem negativeFreedomAndInstitutions :
+    ∀ (O : Type) (required differentiated willed : O → Prop) (willsEqualityAsActual : Prop), (∃ (o
+      : O), (required o) ∧ (differentiated o)) → (willsEqualityAsActual → ∀ (o : O), (required o)
+      → (willed o)) → (∀ (o : O), (differentiated o) → ¬willed o) → (∃ (o : O), (required o) ∧
+      ¬willed o) ∧ ¬willsEqualityAsActual := by
+  intro O required differentiated willed actual instanceOfOrder means rejects
+  obtain ⟨o,needed,diff⟩ := instanceOfOrder
+  have no := rejects o diff
+  exact ⟨⟨o,needed,no⟩,fun h => no (means h o needed)⟩
 
-theorem changed_circumstances {served thenNeeded nowNeeded : X → Prop}
-    (past : HistoricalGround served thenNeeded)
-    (expired : ∀ x, served x → ¬ nowNeeded x) :
-    ¬ Expresses (fun _ : X → Prop => served) (HistoricalGround served) := by
-  apply lost_distinction (s := fun _ : X → Prop => served) (a := thenNeeded) (b := nowNeeded) rfl past
-  rintro ⟨x,h,n⟩
-  exact expired x h n
+/-- §8, first printing, pp. 20–21. The standpoint in §8 is the formal will as self-
+consciousness, which finds an external world before it. The reformulation keeps the activity
+and its particular means together. The existence of mediation is a premise. -/
+theorem mediationOfASubjectiveEnd :
+    ∀ (E A M : Type) (translated : E → Prop) (activity : E → A → Prop) (uses : A → M → Prop)
+      (serves : M → E → Prop), (∀ (e : E), (translated e) → (∃ (a : A) (m : M), (activity e a) ∧
+      (uses a m) ∧ (serves m e))) → ∀ (e : E), (translated e) → (∃ (m : M), (serves m e) ∧ (∃ (a :
+      A), (activity e a) ∧ (uses a m))) := by
+  intro E A M translated activity uses serves mediation e done
+  obtain ⟨a,m,aim,use,means⟩ := mediation e done
+  exact ⟨m,means,a,aim,use⟩
 
-/-! §5 附释，第 16–17 页（PDF 41–42）。设某个积极目的的每一实现
-都产生至少一种有规定的组织。若对一切此类组织一概排斥，目的就没有
-同时符合这项排斥的实现。政治、宗教史上的例证并未由此前提演绎。 -/
-theorem empty_freedom {aim : W → Prop} {organized : W → X → Prop}
-    (needsOrder : ∀ w, aim w → ∃ x, organized w x) :
-    ¬ ∃ w, aim w ∧ ∀ x, ¬ organized w x := by
-  rintro ⟨w,h,reject⟩
-  obtain ⟨x,hx⟩ := needsOrder w h
-  exact reject x hx
+/-- §10 remark, first printing, pp. 21–22. The remark makes both points expressly. It
+anticipates the natural will and formal right as cases in which what something is in itself
+has a shape of its own. -/
+theorem existenceOfTheFirstShape :
+    ∀ (F K : Type) (firstShape existsAsShape : F → Prop) (stopsAt : K → F → Prop) (knowsInTruth :
+      K → Prop) (k : K), (∃ (f : F), (firstShape f) ∧ (stopsAt k f)) → (∀ (f : F), (firstShape f)
+      → (existsAsShape f)) → (∀ (j : K) (f : F), (firstShape f) → (stopsAt j f) → ¬knowsInTruth j)
+      → (∃ (f : F), (existsAsShape f) ∧ (stopsAt k f)) ∧ ¬knowsInTruth k := by
+  intro F K firstShape existsAsShape stopsAt knowsInTruth k stage existsShape shortOfTruth
+  obtain ⟨f,initial,stops⟩ := stage
+  exact ⟨⟨f,existsShape f initial,stops⟩,shortOfTruth k f initial stops⟩
 
-/-! §§7–9，第 19–21 页（PDF 44–46）。已有意志模型说明目的如何由主体
-设定。§8 的形式意志面对既有外界，所需手段及其效果不能由设定活动代填。
-§9 的同一内容先是表象中的目的，后是已执行的目的。补设内容可分为有限多项
-要求。操作 use a g w m v 表示主体 a 为 g 在 w 实际使用手段 m 得到 v，
-容许失败。这里只问是否存在一次成功历程，不预言主体将采用它。 -/
-def Act (use : A → List X → W → M → W → Prop)
-    (a : A) (goal : List X) (w v : W) : Prop :=
-  ∃ m, use a goal w m v
+/-- §§8–9, first printing, pp. 20–21. Section 9 expressly refers to the form in §8. Here the
+argument runs from the executed end to the activity and means involved in its execution,
+without any assumption that every represented end can be realized. -/
+theorem meansUsedToExecuteThisEnd :
+    ∀ (C A M : Type) (inner executed : C → Prop) (act : C → A → Prop) (uses : A → M → Prop)
+      (serves : M → C → Prop) (c : C), (inner c) → (executed c) → (∀ (e : C), (executed e) → (∃ (a
+      : A) (m : M), (act e a) ∧ (uses a m) ∧ (serves m e))) → (∃ (m : M), (serves m c) ∧ (inner c)
+      ∧ (∃ (a : A), (act c a) ∧ (uses a m))) := by
+  intro C A M inner executed act uses serves c thought done mediation
+  obtain ⟨m,servesThis,work⟩ := mediationOfASubjectiveEnd C A M executed act uses serves mediation c done
+  exact ⟨m,servesThis,thought,work⟩
 
-def Meets (holds : W → X → Prop) (goal : List X) (w : W) : Prop :=
-  ∀ x, x ∈ goal → holds w x
-
--- 起点已有目标状态时，零步可达不算执行，故第一步单列。
-def Executable (use : A → List X → W → M → W → Prop)
-    (holds : W → X → Prop) (a : A) (goal : List X) (w : W) : Prop :=
-  ∃ m u v, use a goal w m u ∧ Develops (Act use a goal) u v ∧ Meets holds goal v
-
-theorem first_means {step : W → W → Prop} {w v : W}
-    (path : Develops step w v) :
-    w = v ∨ ∃ u, step w u ∧ Develops step u v := by
-  induction path with
-  | start => exact .inl rfl
-  | advance _ last ih =>
-    rcases ih with eq | ⟨u,first,rest⟩
-    · subst w
-      exact .inr ⟨_,last,.start⟩
-    · exact .inr ⟨u,first,.advance rest last⟩
-
--- 局部手段条件只述一次操作，且只须保留目标内已成立的项目。归纳时，
--- 对子清单操作仍须服务于原先设定的整个目的，不能暗中更换目的。
-theorem assemble {step : W → W → Prop} {holds : W → X → Prop} {goal : List X}
-    (localMeans : ∀ w x, x ∈ goal → ∃ v, step w v ∧ holds v x ∧
-      ∀ y, y ∈ goal → holds w y → holds v y)
-    (w : W) (part : List X) (incl : ∀ x, x ∈ part → x ∈ goal) :
-    ∃ v, Develops step w v ∧ Meets holds part v := by
-  induction part with
-  | nil => exact ⟨w,.start,fun _ h => nomatch h⟩
-  | cons x xs ih =>
-    have sub : ∀ y, y ∈ xs → y ∈ goal := fun y h => incl y (.tail _ h)
-    obtain ⟨u,path,done⟩ := ih sub
-    obtain ⟨v,act,hit,keep⟩ := localMeans u x (incl x (.head _))
-    refine ⟨v,.advance path act,?_⟩
-    intro y hy
-    cases hy with
-    | head => exact hit
-    | tail _ h => exact keep y (sub y h) (done y h)
-
-theorem subjective_to_objective
-    {canSet : A → List X → Prop} {use : A → List X → W → M → W → Prop}
-    {holds : W → X → Prop} {a : A} {goal : List X} {w : W}
-    (chosen : Develops (Volition canSet) ⟨a,none⟩ ⟨a,some goal⟩)
-    (openTask : ¬ Meets holds goal w)
-    (tools : ∀ g, canSet a g → ∀ u x, x ∈ g → ∃ v, Act use a g u v ∧ holds v x ∧
-      ∀ y, y ∈ g → holds u y → holds v y) :
-    Executable use holds a goal w := by
-  have own : canSet a goal := (free_determinations.mp chosen).2 goal rfl
-  obtain ⟨v,path,done⟩ := assemble (tools goal own) w goal (fun _ h => h)
-  rcases first_means path with eq | ⟨u,⟨m,act⟩,rest⟩
-  · exact False.elim (openTask (eq.symm ▸ done))
-  · exact ⟨m,u,v,act,rest,done⟩
-
--- 反例（补设）。两个灯位的要求可分别做到。
--- 世界允许两灯齐亮，但装置每次只能点亮一灯，同时熄灭另一灯。
-def switchLamp (_ : Unit) (_ : List Bool) (_ : Bool × Bool)
-    (m : Bool) (v : Bool × Bool) : Prop := v = (m, !m)
-
-def lit (w : Bool × Bool) (x : Bool) : Prop :=
-  (if x then w.1 else w.2) = true
-
-theorem separate_means_fail :
-    let g := [true,false]
-    let w := (false,false)
-    Develops (Volition (fun (_ : Unit) (_ : List Bool) => True)) ⟨(),none⟩ ⟨(),some g⟩ ∧
-    Meets lit g (true,true) ∧
-    (∀ u x, ∃ v, Act switchLamp () g u v ∧ lit v x) ∧
-    ¬ Executable switchLamp lit () g w := by
-  intro g w
-  refine ⟨.advance .start (.posit () g trivial),?_,?_,?_⟩
-  · intro x _
-    cases x <;> rfl
-  · intro u x
-    refine ⟨(x,!x),⟨x,rfl⟩,?_⟩
-    cases x <;> rfl
-  · rintro ⟨m,u,v,first,rest,done⟩
-    have inv : ClosedUnder (Act switchLamp () g) (fun z => z.1 ≠ z.2) := by
-      rintro s t _ ⟨k,h⟩
-      change t = (k,!k) at h
-      subst t
-      cases k <;> decide
-    have start : u.1 ≠ u.2 := by
-      change u = (m,!m) at first
-      subst u
-      cases m <;> decide
-    have different := execution_and_purpose.mp rest _ start inv
-    have l : v.1 = true := done true (.head _)
-    have r : v.2 = true := done false (.tail _ (.head _))
-    exact different (l.trans r.symm)
+/-- §§10–11, first printing, pp. 21–22. The immediate content in §11 includes drives, desires
+and inclinations. Hegel traces the content to the rationality of the will while describing its
+present form as immediacy. The contrast is indexed to this stage. -/
+theorem immediacyOfNaturalWill :
+    ∀ (C : Type) (naturalDrive rationalInItself rationalInForm : C → Prop), (∃ (x : C),
+      (naturalDrive x)) → (∀ (x : C), (naturalDrive x) → (rationalInItself x) ∧ ¬rationalInForm x)
+      → (∃ (x : C), (rationalInItself x) ∧ ¬rationalInForm x) ∧ ¬(∀ (x : C), (rationalInItself x)
+      → (rationalInForm x)) := by
+  intro C naturalDrive rationalInItself rationalInForm present content
+  obtain ⟨x,hx⟩ := present
+  obtain ⟨r,n⟩ := content x hx
+  exact ⟨⟨x,r,n⟩,fun all => n (all x r)⟩
 
 end PhilosophyLean.RightDevelopment.Execution
-
 
 namespace PhilosophyLean.Spirit.Exposition
 
@@ -2102,538 +1992,382 @@ end PhilosophyLean.Spirit.Force
 
 namespace PhilosophyLean.RightDevelopment.Choice
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.Execution
-variable {A X : Type}
+/-- §§12–13, first printing, pp. 23–24. Section 12 locates indeterminacy both in the
+multiplicity of drives and in the many objects and modes of satisfaction of each. The relation
+to a possible satisfaction leaves its achievement open. -/
+theorem resolvingTheDoubleIndeterminacy :
+    ∀ (W D O M : Type) (actualWill resolves : W → Prop) (takesUp : W → D → Prop) (settles : W → D
+      → O → M → Prop) (satisfies : D → O → M → Prop), (∀ (w : W), (actualWill w) → (resolves w)) →
+      (∀ (w : W), (resolves w) → (∃ (d : D), (takesUp w d) ∧ (∃ (o : O) (m : M), (settles w d o
+      m)))) → (∀ (w : W) (d : D) (o : O) (m : M), (settles w d o m) → (satisfies d o m)) → ∀ (w :
+      W), (actualWill w) → (∃ (d : D) (o : O) (m : M), (takesUp w d) ∧ (satisfies d o m) ∧
+      (settles w d o m)) := by
+  intro W D O M actualWill resolves takesUp settles satisfies decide specify fitting w actual
+  obtain ⟨d,drive,o,m,chosen⟩ := specify w (decide w actual)
+  exact ⟨d,o,m,drive,fitting w d o m chosen,chosen⟩
 
-/-! 初印本 21–26 页（PDF 46–51），§§10–16。
-§12 的对象和满足方式可作为同一 X 的不同坐标。第 n 次可选的内容用
-offer n 表示。为了给任性以尽可能大的余地，甚至容许在任何一步
-选取任何一次给出的内容。这里的 Volition 只表示撤回和选定的形式能力。
-它不担保被选的内容来自自由本身。 -/
-def Pool (offer : Nat → A → X → Prop) (a : A) (x : X) : Prop :=
-  ∃ n, offer n a x
+/-- §16, first printing, p. 26. In §16 the will may relinquish a choice and go beyond any
+substitute indefinitely. The induction concerns each replacement in the sequence. The premise
+about replacement records why Hegel still calls every such content finite. -/
+theorem replacingAnyChosenContent :
+    ∀ (C : Type) (given finiteContent : C → Prop) (replaces : C → C → Prop) (chosen : Nat → C),
+      (given ((chosen 0))) → (∀ (n : Nat), (replaces ((chosen n)) ((chosen (n + 1))))) → (∀ (x y :
+      C), (given x) → (replaces x y) → (given y)) → (∀ (x : C), (given x) → (finiteContent x)) → ∀
+      (n : Nat), (given ((chosen n))) ∧ (finiteContent ((chosen n))) := by
+  intro C given finiteContent replaces chosen first steps stays limit n
+  have each : ∀ k, given (chosen k) := by
+    intro k
+    induction k with
+    | zero => exact first
+    | succ k ih => exact stays _ _ ih (steps k)
+  exact ⟨each n,limit _ (each n)⟩
 
--- 允许任意多次撤回、更换和跨次取用，仍不能获得从未给出的规定。
--- 反过来，末项若是一项决断，单次给出的某个范围就足够。
-theorem one_offer_suffices (offer : Nat → A → X → Prop) (a : A) (x : X) :
-    Develops (Volition (Pool offer)) ⟨a,none⟩ ⟨a,some x⟩ ↔
-    ∃ n, Develops (Volition (offer n)) ⟨a,none⟩ ⟨a,some x⟩ := by
-  constructor
-  · intro path
-    obtain ⟨n,h⟩ := (free_determinations.mp path).2 x rfl
-    exact ⟨n,.advance .start (.posit a x h)⟩
-  · rintro ⟨n,path⟩
-    exact .advance .start (.posit a x ⟨n,(free_determinations.mp path).2 x rfl⟩)
+/-- §§14–15, first printing, pp. 24–25. Section 14 says that the I is bound to content, though
+not to this or that particular one. The dependence and the freedom to abstract belong equally
+to arbitrary choice in §15. -/
+theorem dependenceInChoosing :
+    ∀ (D C : Type) (decision : D → Prop) (chooses : D → C → Prop) (given mayRelinquish : C →
+      Prop), (∀ (d : D), (decision d) → (∃ (x : C), (chooses d x) ∧ (given x))) → (∀ (x : C),
+      (given x) → (mayRelinquish x)) → ∀ (d : D), (decision d) → (∃ (x : C), (chooses d x) ∧
+      (given x) ∧ (mayRelinquish x)) ∧ ¬(∀ (x : C), (chooses d x) → ¬given x) := by
+  intro D C decision chooses given mayRelinquish depends withdraw d choice
+  obtain ⟨x,taken,material⟩ := depends d choice
+  exact ⟨⟨x,taken,material,withdraw x material⟩,fun none => none x taken material⟩
 
--- “未决”用外层 none。“以自身为对象”暂以另一个类型中的 selfAim
--- 标出，避免把它等同于没有内容。这个区分还没有给出自由的概念。
-inductive End where
-  | offered : Nat → End
-  | selfAim : End
+/-- §17, first printing, pp. 26–27. Hegel writes of subordination or sacrifice and then of the
+drive's lack of a measure within itself. The argument uses the case of sacrifice. No weights
+are assigned to the drives. -/
+theorem interferenceOfDrives :
+    ∀ (D S : Type) (satisfied yields : D → S → Prop) (x y : D), (∀ (s : S), (satisfied x s) →
+      (yields y s)) → (∀ (s : S), (yields y s) → ¬satisfied y s) → ¬(∃ (s : S), (satisfied x s) ∧
+      (satisfied y s)) := by
+  intro D S satisfied yields x y cost sacrifice
+  rintro ⟨s,one,other⟩
+  exact sacrifice s (cost s one) other
 
-def More (n : Nat) (_ : Unit) (x : End) : Prop :=
-  ∃ k, k ≤ n ∧ x = .offered k
+/-- §§19–20, first printing, pp. 27–28. Section 19 states the demand that drives be grasped as
+a rational system. Section 20 describes reflection on drives, means and consequences in
+relation to happiness. Refined here denotes only what this external comparison accomplishes. -/
+theorem reflectionAndPurification :
+    ∀ (D H : Type) (reflected formallyUniversal refined : D → Prop) (comparesWith : D → H → Prop)
+      (happiness : H), (∀ (d : D), (reflected d) → (comparesWith d happiness)) → (∀ (d : D),
+      (reflected d) → (comparesWith d happiness) → (formallyUniversal d)) → (∀ (d : D),
+      (formallyUniversal d) → (refined d)) → ∀ (d : D), (reflected d) → (comparesWith d happiness)
+      ∧ (formallyUniversal d) ∧ (refined d) := by
+  intro D H reflected formallyUniversal refined comparesWith happiness compare form educate d h
+  have related := compare d h
+  have universal := form d h related
+  exact ⟨related,universal,educate d universal⟩
 
--- §16。每次增添一个此前不能决定的新内容。对每个给定对象，
--- 可以由任何决断撤回再取到它，但全部选项合起来也到不了另一种目的。
-theorem unbounded_replacement :
-    (∀ n, (∀ x, More n () x → More (n+1) () x) ∧
-      ¬ Develops (Volition (More n)) ⟨(),none⟩ ⟨(),some (.offered (n+1))⟩ ∧
-      ∀ w : Will Unit End, Develops (Volition (More (n+1))) w
-        ⟨(),some (.offered (n+1))⟩) ∧
-    ¬ Develops (Volition (Pool More)) ⟨(),none⟩ ⟨(),some .selfAim⟩ := by
-  constructor
-  · intro n
-    refine ⟨fun _ ⟨k,h,e⟩ => ⟨k,Nat.le.step h,e⟩,?_,?_⟩
-    · intro path
-      obtain ⟨k,h,e⟩ := (free_determinations.mp path).2 (.offered (n+1)) rfl
-      cases e
-      exact Nat.not_succ_le_self n h
-    · rintro ⟨⟨⟩,old⟩
-      exact .advance (.advance .start (.withdraw _)) (.posit () _ ⟨_,Nat.le_refl _,rfl⟩)
-  · intro path
-    obtain ⟨n,p⟩ := (one_offer_suffices More () .selfAim).mp path
-    obtain ⟨k,_,bad⟩ := (free_determinations.mp p).2 .selfAim rfl
-    cases bad
+/-- §§21, 27–29, first printing, pp. 28–29, 33–34. Hegel connects the will's having itself for
+its end with the two senses of objectivity in §27. The antecedent about existence is retained
+when applying §29. A purpose alone does not supply its fulfillment. -/
+theorem rightAsExistenceOfFreeWill :
+    ∀ (W S : Type) (free : W → Prop) (systemOf aimsAtActuality existenceOf rightOf : W → S → Prop)
+      (w : W) (s : S), (free w) → (systemOf w s) → (∀ (u : W) (x : S), (free u) → (systemOf u x) →
+      (aimsAtActuality u x)) → (∀ (u : W) (x : S), (free u) → (existenceOf u x) → (rightOf u x)) →
+      (aimsAtActuality w s) ∧ ((existenceOf w s) → (rightOf w s)) := by
+  intro W S free systemOf aimsAtActuality existenceOf rightOf w s hw hs purpose right
+  exact ⟨purpose w s hw hs,fun actual => right w s hw actual⟩
 
--- §§13–15、21。把一句“我要自由”也列入选项仍有问题。补设两个情境
--- 的选择范围和主体相同，但这项内容可否从主体的原则得到有别。
--- 这里用 own 表示后一来源，不能仅由选择的整个可达范围倒推出它。
-def Reach (menu : A → X → Prop) (a : A) (w : Will A X) : Prop :=
-  Develops (Volition menu) ⟨a,none⟩ w
-
-theorem origin_not_read_off_choice (menu : A → X → Prop) (a : A) (x : X)
-    (listed : menu a x) :
-    Reach menu a ⟨a,some x⟩ ∧
-    ¬ Expresses (fun _ : A → X → Prop => Reach menu a)
-      (fun own => Develops (Volition own) ⟨a,none⟩ ⟨a,some x⟩) := by
-  have h : Reach menu a ⟨a,some x⟩ := .advance .start (.posit a x listed)
-  refine ⟨h,?_⟩
-  apply lost_distinction (s := fun _ : A → X → Prop => Reach menu a)
-    (p := fun own => Develops (Volition own) ⟨a,none⟩ ⟨a,some x⟩) (a := menu) (b := fun _ _ => False) rfl h
-  intro p
-  exact (free_determinations.mp p).2 x rfl
-
-/-! §§17–20，初印本 26–28 页。两种冲动各有能充分满足它的选项，
-但不能同时充分满足。补设评分只取满足或未满足，给优先者两分、次者一分。
-两种权重都正，计算都把双方计入，差别在计算所凭的尺度。 -/
-def Score (p q : X → Bool) (x : X) : Nat :=
-  (if p x then 2 else 0) + (if q x then 1 else 0)
-
-def Best (allowed : X → Prop) (s : X → Nat) (x : X) : Prop :=
-  allowed x ∧ ∀ y, allowed y → s y ≤ s x
-
-theorem rival_measures {p q : X → Bool} {allowed : X → Prop} {x y : X}
-    (hx : allowed x) (hy : allowed y) (px : p x = true) (qy : q y = true)
-    (conflict : ∀ z, allowed z → p z = true → q z = false) :
-    Best allowed (Score p q) x ∧ Best allowed (Score q p) y ∧
-      ¬ ∃ z, Best allowed (Score p q) z ∧ Best allowed (Score q p) z := by
-  have qx := conflict x hx px
-  have py : p y = false := by
-    cases h : p y with
-    | false => rfl
-    | true => exact False.elim (Bool.noConfusion (qy.symm.trans (conflict y hy h)))
-  have bound : ∀ z, allowed z → Score p q z ≤ 2 ∧ Score q p z ≤ 2 ∧
-      ¬ (2 ≤ Score p q z ∧ 2 ≤ Score q p z) := by
-    intro z hz
-    have c : p z = true → q z = false := conflict z hz
-    unfold Score
-    revert c
-    cases p z <;> cases q z <;> decide
-  have a : Score p q x = 2 := by simp [Score,px,qx]
-  have b : Score q p y = 2 := by simp [Score,py,qy]
-  refine ⟨⟨hx,fun z hz => a.symm ▸ (bound z hz).1⟩,
-    ⟨hy,fun z hz => b.symm ▸ (bound z hz).2.1⟩,?_⟩
-  rintro ⟨z,first,second⟩
-  exact (bound z first.1).2.2 ⟨a ▸ first.2 x hx,b ▸ second.2 y hy⟩
-
-/-! §§25–27，初印本 32–33 页。§26 的 γ 指目的是经执行才有外在存在。
-沿用 §§8–9 的两灯装置。增加一种能同时点亮的手段，全部形式决断保持原样，
-而同一要求的可执行性已变。可执行性只是执行所需的可能条件。
-这并未把 §26 的 α（意志符合其概念）还原为世界中的成功。 -/
-def Both (_ : Unit) (_ : List Bool) (_ : Bool × Bool)
-    (_ : Bool) (v : Bool × Bool) : Prop := v = (true,true)
-
-theorem execution_varies :
-    let g := [true,false]
-    let w := (false,false)
-    Develops (Volition (fun (_ : Unit) (_ : List Bool) => True)) ⟨(),none⟩ ⟨(),some g⟩ ∧
-    Executable Both lit () g w ∧ ¬ Executable switchLamp lit () g w := by
-  intro g w
-  exact ⟨separate_means_fail.1,⟨false,(true,true),(true,true),rfl,.start,
-    separate_means_fail.2.1⟩,separate_means_fail.2.2.2⟩
-
-/-! §§21–24、27–29，第 28–35 页。把维护自我规定的条件本身作为目的。
-补设有限清单 g 列尽一个人依原则能设定的内容，世界 w 中的能力由 can w 给出。
-只检验从无规定状态出发，目的实现后是否仍能实际选定每一项。不给原则清单
-赋予规范上的自明性，也不把能力集合当作具体普遍性的完整规定。 -/
-theorem preserve_self_determination {W : Type} {a : A} {principle : A → X → Prop}
-    {can : W → A → X → Prop} {step : W → W → Prop} {g : List X}
-    (inventory : ∀ x, principle a x ↔ x ∈ g)
-    (enable : ∀ w x, x ∈ g → ∃ v, step w v ∧ can v a x ∧
-      ∀ y, y ∈ g → can w a y → can v a y)
-    (w : W) :
-    ∃ v, Develops step w v ∧ ∀ u, Reach principle a u → Reach (can v) a u := by
-  obtain ⟨v,path,done⟩ := assemble (holds := fun z => can z a) (goal := g)
-    enable w g (fun _ h => h)
-  refine ⟨v,path,?_⟩
-  intro u h
-  obtain ⟨e,own⟩ := free_determinations.mp h
-  refine free_determinations.mpr ⟨e,?_⟩
-  intro x hx
-  have h1 := own x hx
-  rw [e] at h1 ⊢
-  exact done x ((inventory x).mp h1)
-
--- §§31–33，第 36–40 页。将一项概念前提和以它为前提的形态各取一项。
--- 即使对每一项都只能在其形成后把握它，也不保证把握次序复制形成次序。
--- 这组自然数是反例，不是家庭及契约的历史年表。
-theorem formation_order :
-    ∃ formed grasped : Bool → Nat, Retrospective formed grasped ∧
-      grasped false < grasped true ∧ formed true < formed false ∧
-      ¬ grasped false < formed true := by
-  let f : Bool → Nat := fun b => if b then 0 else 1
-  let g : Bool → Nat := fun b => if b then 3 else 2
-  have after : Retrospective f g := by intro b; cases b <;> decide
-  have early : f true < f false := by decide
-  exact ⟨f,g,after,by decide,early,fun h => Nat.lt_asymm early (later_understanding after h).1⟩
+/-- §32 and remark, first printing, pp. 37–38. In the remark Hegel names property right,
+contract and morality. He distinguishes their status in the development of the concept from
+the appearance of the moments as shapes in their own right. The historical assertion is his
+premise. -/
+theorem familyAndItsPresuppositions :
+    ∀ (F : Type) (presupposes : F → F → Prop) (priorInConcept earlierAsShape : F → F → Prop)
+      (family : F), (∃ (x : F), (presupposes family x) ∧ ¬earlierAsShape x family) → (∀ (x : F),
+      (presupposes family x) → (priorInConcept x family)) → (∃ (x : F), (priorInConcept x family)
+      ∧ ¬earlierAsShape x family) ∧ ¬(∀ (x : F), (priorInConcept x family) → (earlierAsShape x
+      family)) := by
+  intro F presupposes priorInConcept earlierAsShape family relation order
+  obtain ⟨x,h,n⟩ := relation
+  have prior := order x h
+  exact ⟨⟨x,prior,n⟩,fun all => n (all x prior)⟩
 
 end PhilosophyLean.RightDevelopment.Choice
 
 namespace PhilosophyLean.RightDevelopment.Personality
 
-open PhilosophyLean.Spirit
-variable {A X : Type}
+/-- §§34–35, 37, first printing, pp. 41–43. Section 34 supplies the determinate purposes of
+the particular will. Section 37 keeps particularity in the consciousness of the will as a
+whole and explains the scope of formal right with reference to its absence from abstract
+personality. -/
+theorem particularityOfTheIndividual :
+    ∀ (A C : Type) (purpose inConsciousness inAbstractPersonality : A → C → Prop) (a : A), (∃ (x :
+      C), (purpose a x)) → (∀ (i : A) (x : C), (purpose i x) → (inConsciousness i x)) → (∀ (i : A)
+      (x : C), (purpose i x) → ¬inAbstractPersonality i x) → (∃ (x : C), (inConsciousness a x) ∧
+      ¬inAbstractPersonality a x) ∧ ¬(∀ (x : C), (inConsciousness a x) → (inAbstractPersonality a
+      x)) := by
+  intro A C purpose inConsciousness inAbstractPersonality a actual within outside
+  obtain ⟨x,h⟩ := actual
+  have here := within a x h
+  have beyond := outside a x h
+  exact ⟨⟨x,here,beyond⟩,fun all => beyond (all x here)⟩
 
-/-! 初印本第41–43页（PDF 66–68），§§34–37。以行动者的同一性
-追踪跨越不同决断的判断。J 是关于意志状态的一个判断，暂按 §37
-抽去个别利益、目的等内容。只检验能由主体自设的那些状态。
-这不把主体标记当作 §35 所说的自知，亦没有认定谁已经是人。 -/
-def FormalOn (can : A → X → Prop) (J : Will A X → Prop) : Prop :=
-  ∀ w u, Develops (Volition can) w u → Develops (Volition can) u w → (J w ↔ J u)
+/-- §§35–36, first printing, pp. 41–42. In §35 the subject knows itself in its finitude as
+infinite, universal and free. The remark specifies the self-consciousness in question. The
+final step uses the opening of §36. -/
+theorem personInFinitude :
+    ∀ (A : Type) (finiteIndividual knowsAsFreeI person capacityForRight : A → Prop) (a : A),
+      (finiteIndividual a) → (knowsAsFreeI a) → (∀ (i : A), (knowsAsFreeI i) → (person i)) → (∀ (i
+      : A), (person i) → (capacityForRight i)) → (finiteIndividual a) ∧ (person a) ∧
+      (capacityForRight a) := by
+  intro A finiteIndividual knowsAsFreeI person capacityForRight a finite knows subject right
+  have p := subject a knows
+  exact ⟨finite,p,right a p⟩
 
-theorem remove_particular_purposes (can : A → X → Prop) (J : Will A X → Prop) :
-    FormalOn can J ↔
-      ∃ status : A → Prop, ∀ w, Ownable can w → (J w ↔ status w.self) := by
-  constructor
-  · intro inv
-    refine ⟨fun a => J ⟨a,none⟩,?_⟩
-    intro w hw
-    exact inv w (abstractFrom w) (.advance .start (.withdraw w))
-      (free_determinations.mpr ⟨rfl,hw⟩)
-  · rintro ⟨status,h⟩ w u path back
-    have same : u.self = w.self := by
-      apply execution_and_purpose.mp path (fun v => v.self = w.self) rfl
-      intro i j e step
-      cases step <;> exact e
-    by_cases yes : Ownable can w
-    · have start : Develops (Volition can) (abstractFrom w) w :=
-        free_determinations.mpr ⟨rfl,yes⟩
-      have hu := (free_determinations.mp (follow_path start path)).2
-      exact (h _ yes).trans ((iff_of_eq (congrArg status same.symm)).trans (h _ hu).symm)
-    · have fixed : u = w := by
-        cases back with
-        | start => rfl
-        | advance _ step =>
-          exfalso
-          apply yes
-          cases step with
-          | withdraw => exact fun _ e => nomatch e
-          | posit a x hx => exact fun _ e => Option.some.inj e ▸ hx
-      rw [fixed]
+/-- §36, first printing, p. 42. Hegel states the command in the singular. To obtain the two
+directed relations one applies it to each addressee with the other's personality supplied by
+the first clause in the other's case. -/
+theorem respectForOtherPersons :
+    ∀ (A : Type) (person complies : A → Prop) (respectsAsPerson : A → A → Prop), (∀ (x : A),
+      (complies x) → (person x) ∧ (∀ (y : A), (person y) → y ≠ x → (respectsAsPerson x y))) → ∀ (a
+      b : A), a ≠ b → (complies a) → (complies b) → (respectsAsPerson a b) ∧ (respectsAsPerson b
+      a) := by
+  intro A person complies respectsAsPerson command a b different ca cb
+  obtain ⟨pa,ra⟩ := command a ca
+  obtain ⟨pb,rb⟩ := command b cb
+  exact ⟨ra b pb (Ne.symm different),rb a pa different⟩
 
--- §§35–37。抽掉目的不等于抽掉主体。即使双方有相同且非空的
--- 决断范围，对主体区别待遇的规则仍可以满足上面的形式条件。
-theorem status_difference (x : X) :
-    let can := fun (_ : Bool) (_ : X) => True
-    let status := fun w : Will Bool X => w.self = true
-    (∀ a, Develops (Volition can) ⟨a,none⟩ ⟨a,some x⟩) ∧
-    FormalOn can status ∧ status ⟨true,some x⟩ ∧ ¬ status ⟨false,some x⟩ := by
-  intro can status
-  exact ⟨fun a => .advance .start (.posit a x trivial),
-    (remove_particular_purposes can status).mpr ⟨fun a => a = true,fun _ _ => Iff.rfl⟩,
-    rfl,fun e => Bool.noConfusion e⟩
+/-- §38, first printing, p. 43. The last sentence of §38 relates the positive form of a
+command to its ultimate content. One prohibition is chosen for the command before considering
+the various actions. A violation concerns personality or what follows from it. -/
+theorem prohibitionUnderlyingACommand :
+    ∀ (C P A : Type) (command : C → Prop) (grounds : P → C → Prop) (requires violates : P → A →
+      Prop) (follows : C → A → Prop), (∀ (c : C), (command c) → (∃ (p : P), (grounds p c) ∧ (∀ (a
+      : A), (follows c a) → (requires p a)))) → (∀ (p : P) (a : A), (requires p a) → ¬violates p
+      a) → ∀ (c : C), (command c) → (∃ (p : P), (grounds p c) ∧ (∀ (a : A), (violates p a) →
+      ¬follows c a)) := by
+  intro C P A command grounds requires violates follows basis excludes c positive
+  obtain ⟨p,ground,content⟩ := basis c positive
+  exact ⟨p,ground,fun a offense kept => excludes p a (content a kept) offense⟩
 
-/-! §§36、38，第42–43页。A 的取值已限定为具有同等权利能力的人。
-一次行为只记录哪些人作为权利主体受到侵害，记录 h 不表示损益大小。
-rule a h 表示在行为人 a 的位置上容许这一记录。将“不侵害”用作规范
-约束来自 §38，不能从一个人能作多少种决断直接读出。 -/
-def Protected (rule : A → (A → Prop) → Prop) (a b : A) : Prop :=
-  ∀ h, rule a h → ¬ h b
+/-- §§37–38, first printing, p. 43. In relation to the richer content of concrete action Hegel
+calls this legal determination a permission or authorization. Positive action here denotes
+that further determinate content. The constraint of nonviolation is taken from the next
+sentence. -/
+theorem permissionInRelationToConcreteAction :
+    ∀ (A : Type) (positiveAction permitted violatesPersonality requiredByAbstractRight : A →
+      Prop), (∀ (a : A), (requiredByAbstractRight a) → ¬positiveAction a) → (∀ (a : A), (permitted
+      a) → ¬violatesPersonality a) → ∀ (a : A), (positiveAction a) → (permitted a) →
+      ¬requiredByAbstractRight a ∧ ¬violatesPersonality a := by
+  intro A positiveAction permitted violatesPersonality requiredByAbstractRight limit safe a positive may
+  exact ⟨fun must => limit a must positive,safe a may⟩
 
-def SelfOnly (a : A) (h : A → Prop) : Prop := ¬ h a
-def Unharmed (_ : A) (h : A → Prop) : Prop := ∀ b, ¬ h b
+/-- §§39, 41–42, first printing, pp. 43–44, 47. Section 39 describes personality giving itself
+reality. Section 41 specifies why what makes up the sphere is separable at this stage. The
+argument presupposes that the sphere in question is the one proper to immediate personality. -/
+theorem externalRealityOfPersonality :
+    ∀ (A X : Type) (realized : A → Prop) (sphere separable : A → X → Prop) (external : X → Prop),
+      (∀ (a : A), (realized a) → (∃ (x : X), (sphere a x))) → (∀ (a : A) (x : X), (sphere a x) →
+      (separable a x) ∧ (external x)) → ∀ (a : A), (realized a) → (∃ (x : X), (sphere a x) ∧
+      (separable a x) ∧ (external x)) := by
+  intro A X realized sphere separable external need form a actual
+  obtain ⟨x,h⟩ := need a actual
+  exact ⟨x,h,form a x h⟩
 
--- 一起改换行动者和受影响人的名字，规则完全不变。仍容许每个人
--- 侵害别人。连反向的尊重也失败，故“正好对称”仍不足够。
-theorem simultaneous_renaming {a b : A} (different : a ≠ b) :
-    (∀ i : A, Protected SelfOnly i i) ∧
-    (∀ (f : A → A) (i : A) h, SelfOnly (f i) h ↔ SelfOnly i (fun j => h (f j))) ∧
-    (∀ i j : A, Protected SelfOnly i j ↔ Protected SelfOnly j i) ∧
-    ¬ Mutual (Protected SelfOnly) a b := by
-  have diag : ∀ i j : A, Protected SelfOnly i j ↔ i = j := by
-    intro i j
-    constructor
-    · intro protect
-      exact Classical.byContradiction fun ne => protect (fun k => k = j) ne rfl
-    · rintro rfl h safe
-      exact safe
-  refine ⟨fun i => (diag i i).mpr rfl,fun _ _ _ => Iff.rfl,?_,?_⟩
-  · intro i j
-    rw [diag,diag,eq_comm]
-  · exact fun pair => different ((diag a b).mp pair.1)
+/-- §§40, 71, 74, first printing, pp. 44, 75–76, 78. Section 40 introduces the common will.
+Section 74 says one willing comes to decision only insofar as the other is present. The
+relinquishing in this argument is confined to this contractual relation. -/
+theorem theCommonWillInTransfer :
+    ∀ (A X : Type) (transfer givesUp accepts : A → A → X → Prop), (∀ (a b : A) (x : X), (transfer
+      a b x) → (givesUp a b x)) → (∀ (a b : A) (x : X), (givesUp a b x) → (accepts b a x)) → ∀ (a
+      b : A), (∃ (x : X), (transfer a b x)) → (∃ (x : X), (transfer a b x) ∧ (givesUp a b x) ∧
+      (accepts b a x)) := by
+  intro A X transfer givesUp accepts alienation together a b existsTransfer
+  obtain ⟨x,moved⟩ := existsTransfer
+  have relinquish := alienation a b x moved
+  exact ⟨x,moved,relinquish,together a b x relinquish⟩
 
--- 更强的补设。固定行动者，交换受侵害位置的记录，许可仍须有效。
--- 以下先构造交换，再证明两条局部要求相容，并找出满足要求的最大许可。
-def Exchange [DecidableEq A] (i j k : A) : A :=
-  if k = i then j else if k = j then i else k
+/-- §§40, 75, 81, first printing, pp. 44, 78, 86–87. Hegel's outline in §40 passes from the
+common will in contract to the difference within the will. Sections 75 and 81 spell out how
+particularity persists in the parties who have jointly posited an identical will. -/
+theorem commonWillAndParticularWill :
+    ∀ (W : Type) (contractual positedTogether universalInItself particular : W → Prop), (∃ (w :
+      W), (contractual w)) → (∀ (w : W), (contractual w) → (positedTogether w) ∧ (particular w)) →
+      (∀ (w : W), (contractual w) → ¬universalInItself w) → (∃ (w : W), (positedTogether w) ∧
+      (particular w) ∧ ¬universalInItself w) ∧ ¬(∀ (w : W), (positedTogether w) →
+      (universalInItself w)) := by
+  intro W contractual positedTogether universalInItself particular existsWill form scope
+  obtain ⟨w,h⟩ := existsWill
+  obtain ⟨both,p⟩ := form w h
+  have n := scope w h
+  exact ⟨⟨w,both,p,n⟩,fun all => n (all w both)⟩
 
-def Impartial [DecidableEq A] (rule : A → (A → Prop) → Prop) : Prop :=
-  ∀ a i j h, rule a h → rule a (fun k => h (Exchange i j k))
-
-theorem greatest_permission [DecidableEq A] :
-    ((∀ a : A, Protected Unharmed a a) ∧ Impartial (Unharmed (A := A))) ∧
-    ∀ rule : A → (A → Prop) → Prop,
-      (∀ a, Protected rule a a) → Impartial rule →
-      (∀ a h, rule a h → Unharmed a h) ∧ ∀ a b, Mutual (Protected rule) a b := by
-  refine ⟨⟨fun a _ safe => safe a,fun _ i j _ safe k => safe (Exchange i j k)⟩,?_⟩
-  intro rule own exchange
-  have protect : ∀ a b, Protected rule a b := by
-    intro a b h ok
-    have forbidden := own a _ (exchange a a b h ok)
-    simpa [Exchange] using forbidden
-  exact ⟨fun a h ok b => protect a b h ok,fun a b => ⟨protect a b,protect b a⟩⟩
-
-/-! §§37–40，第43–46页。以下限制到单件外物，借后文的取占和契约
-模型检验禁止与许可。权原的变动不等于权利能力本身消失。补设未经同意
-变更他人权原属于 §38 所谓由人格而来的权利受侵害的一种情形。 -/
-def Injury (a : A) (before after : X → Option A) (consent : X → Prop) (b : A) : Prop :=
-  ∃ x, before x = some b ∧ b ≠ a ∧ ¬ consent x ∧ after x ≠ some b
-
-theorem noninjury_of_title (a : A) (before after : X → Option A) (consent : X → Prop) :
-    Unharmed a (Injury a before after consent) ↔ RespectsOthers a before after consent := by
-  constructor
-  · intro safe x b owned other no
-    exact Classical.byContradiction fun changed => safe b ⟨x,owned,other,no,changed⟩
-  · rintro respect b ⟨x,owned,other,no,changed⟩
-    exact changed (respect x b owned other no)
-
--- 同一空缺和公示条件下，甲、乙分别有取得的可能。两个结果
--- 都合乎不侵害的要求，维持原状也是如此。不能把两种可能合成各自独占同物的现实。
-theorem distinct_possibilities {a b : A} (different : a ≠ b) (thing : X)
-    {visible : Prop} (showing : visible) :
-    let vacant : Holding A := ⟨none,none⟩
-    let ok := fun i h => Unharmed i (Injury i (fun _ : Unit => vacant.title)
-      (fun _ => Holding.title h) (fun _ => False))
-    (∀ i : A, ok i vacant ∧
-      ∃ h, Acquisition vacant ⟨i,some thing⟩ thing visible h ∧ ok i h ∧ h.title = some i) ∧
-    ¬ ∃ h : Holding A, h.title = some a ∧ h.title = some b := by
-  intro vacant ok
-  have safe : ∀ i h, ok i h := by
-    intro i h
-    apply (noninjury_of_title _ _ _ _).mpr
-    intro x j e
-    exact nomatch e
-  refine ⟨?_,?_⟩
-  · intro i
-    obtain ⟨act,title,_⟩ := initial_acquisition vacant ⟨i,none⟩ thing rfl showing
-    exact ⟨safe i _,_,act,safe i _,title⟩
-  · rintro ⟨_,ha,hb⟩
-    exact different (Option.some.inj (ha.symm.trans hb))
-
--- §40 b、c。转移给买受人，旧权原人是与他不同的人。就这一种
--- 侵害而言，是否避开禁令恰取决于让与人同意。此事仍不够成立契约。
-theorem owner_consent {h : Holding A} {d : Pact A}
-    (owns : h.title = some d.seller) (different : d.seller ≠ d.buyer) :
-    let safe := Unharmed d.buyer (Injury d.buyer (fun _ : Unit => h.title)
-      (fun _ => (stipulate h d).title) (fun _ => d.consents d.seller))
-    (safe ↔ d.consents d.seller) ∧ (Valid h d → safe) := by
-  intro safe
-  have iff : safe ↔ d.consents d.seller := by
-    refine (noninjury_of_title d.buyer (fun _ : Unit => h.title)
-      (fun _ => (stipulate h d).title) (fun _ => d.consents d.seller)).trans ?_
-    constructor
-    · intro protectedTitle
-      apply Classical.byContradiction
-      intro no
-      exact (formal_duty (before := fun _ : Unit => h.title)
-        (after := fun _ => (stipulate h d).title) (consent := fun _ => d.consents d.seller)
-        (x := ()) owns different no rfl).2.2 protectedTitle
-    · exact fun yes _ _ _ _ no => False.elim (no yes)
-  exact ⟨iff,fun valid => iff.mpr valid.2.1.1⟩
-
--- §40 b、附释，第44–46页。在双方仍为同两个人时，原权原、标的可让渡、
--- 意思已表示和让与人同意都不变。单改买受人同意与否，前项消极检验
--- 仍通过，按后文的共同意思要求却只有一项能转移权原。
-theorem common_will_needed {a b : A} (different : a ≠ b) :
-    let h : Holding A := ⟨some a,some a⟩
-    let unilateral : Pact A := ⟨a,b,fun i => i = a,True,True⟩
-    let joint : Pact A := ⟨a,b,fun i => i = a ∨ i = b,True,True⟩
-    Unharmed b (Injury b (fun _ : Unit => h.title) (fun _ => (stipulate h unilateral).title)
-      (fun _ => unilateral.consents a)) ∧
-    stipulate h unilateral = stipulate h joint ∧
-    ¬ (∃ k, Transfer h unilateral k) ∧ Transfer h joint (stipulate h joint) := by
-  intro h unilateral joint
-  refine ⟨(owner_consent (h := h) (d := unilateral) rfl different).1.mpr rfl,rfl,?_,
-    .contract ⟨rfl,⟨Or.inl rfl,Or.inr rfl,trivial⟩,trivial⟩⟩
-  rintro ⟨k,t⟩
-  cases t with
-  | contract valid => exact different (Eq.symm valid.2.1.2.1)
-
--- 第45–46页 §40 附释。同一给付人能够履行不同的给付。对约定内容的
--- 请求可以区分，单独指出给付人却无法决定究竟是哪一项外在行为。
--- 这里只考察一次指定一项给付的契约，未从主体同一推出整个人可以让渡。
-theorem same_debtor {x y : X} (different : x ≠ y) (a : A) :
-    ¬ Expresses (Prod.fst : A × X → A) (fun e => e.2 = x) ∧
-    ¬ ∀ z, (z = x ∨ z = y) → z = x := by
-  constructor
-  · exact lost_distinction (s := Prod.fst) (p := fun e : A × X => e.2 = x)
-      (a := (a,x)) (b := (a,y)) rfl rfl (Ne.symm different)
-  · exact limited_service (sold := fun z => z = x) (person := fun z => z = x ∨ z = y)
-      ⟨y,Or.inr rfl,Ne.symm different⟩
+/-- §40 remark, first printing, pp. 45–46. In criticizing the division of rights Hegel asks
+what follows from only a person owing and acquiring a contractual right to performance. He
+specifies the object as something external that the person can alienate. -/
+theorem performanceDueUnderAContract :
+    ∀ (A X : Type) (owes : A → A → X → Prop) (objectOfClaim : A → X → Prop) (alienableBy : X → A →
+      Prop) (personOf : X → A → Prop), (∀ (a b : A) (x : X), (owes a b x) → (objectOfClaim b x) ∧
+      (alienableBy x a)) → (∀ (x : X) (a : A), (alienableBy x a) → ¬personOf x a) → ∀ (a b : A),
+      (∃ (x : X), (owes a b x)) → (∃ (x : X), (owes a b x) ∧ (objectOfClaim b x) ∧ ¬personOf x a) := by
+  intro A X owes objectOfClaim alienableBy personOf contract limit a b debt
+  obtain ⟨x,h⟩ := debt
+  obtain ⟨claim,alienable⟩ := contract a b x h
+  exact ⟨x,h,claim,limit x a alienable⟩
 
 end PhilosophyLean.RightDevelopment.Personality
 
 namespace PhilosophyLean.RightDevelopment.Property
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.Personality
-variable {A X Y S : Type}
+variable {A X : Type}
 
-/-! 初印本第47–49页（PDF 72–74），§§41–43，回接 §§34–39。
-以“同一人的一个目的已获得可辨认的定在”为检验。补设它在外部情况中
-能够与撤回后的情形区分。记录只是外在领域的一个弱模型。 -/
-def Embodied (outward : Will A X → Y → Prop) (x : X) : Prop :=
-  Expresses outward (fun w => w.content = some x)
+/-- §§41–43, first printing, pp. 47–48. Section 42 calls the immediately external a thing,
+unfree, impersonal and without right. The scope of immediate externality comes from §41.
+Section 43 considers the further case of something that can become external through the will. -/
+theorem thingsAsExternalToThePerson :
+    ∀ (X : Type) (immediatelyExternal thing personal bearerOfRight : X → Prop), (∀ (x : X),
+      (immediatelyExternal x) → (thing x)) → (∀ (x : X), (thing x) → ¬personal x ∧ ¬bearerOfRight
+      x) → ∀ (x : X), (personal x) ∨ (bearerOfRight x) → ¬immediatelyExternal x := by
+  intro X immediatelyExternal thing personal bearerOfRight external scope x status h
+  obtain ⟨impersonal,without⟩ := scope x (external x h)
+  exact status.elim impersonal without
 
--- 不事先指定是哪件东西。若差别真的可以在外面读到，必有一项记录改变。
-theorem outward_difference {outward : Will A X → Y → Prop} {x : X}
-    (readable : Embodied outward x) (w : Will A X) :
-    let u := determine (abstractFrom w) x
-    u.self = w.self ∧ ∃ y, ¬ (outward u y ↔ outward (abstractFrom w) y) := by
-  intro u
-  refine ⟨(remains_itself w x).1,?_⟩
-  apply Classical.byContradiction
-  intro no
-  have eq : outward u = outward (abstractFrom w) := by
-    funext y
-    exact propext (Classical.byContradiction fun ne => no ⟨y,ne⟩)
-  have bad := expresses_iff.mp readable u (abstractFrom w) eq rfl
-  exact nomatch bad
+/-- §43 remark, first printing, pp. 48–49. Hegel mentions arts, sciences, sermons and
+inventions. Using distinct variables for the ability and its expression records the mediation
+through which something inward enters contractual dealings. -/
+theorem externalExpressionOfAnAbility :
+    ∀ (C X : Type) (inner : C → Prop) (expression : C → X → Prop) (external alienable
+      treatedAsThing : X → Prop) (c : C), (inner c) → (∃ (x : X), (expression c x) ∧ (alienable
+      x)) → (∀ (a : C) (x : X), (inner a) → (expression a x) → (external x)) → (∀ (x : X),
+      (external x) → (alienable x) → (treatedAsThing x)) → (∃ (x : X), (expression c x) ∧
+      (external x) ∧ (alienable x) ∧ (treatedAsThing x)) := by
+  intro C X inner expression external alienable treatedAsThing c skill work expressed juridical
+  obtain ⟨x,h,transfer⟩ := work
+  have ext := expressed c x skill h
+  exact ⟨x,h,ext,transfer,juridical x ext transfer⟩
 
--- 即使一切决断均能公开辨认，仍可没有任何排他权原。
--- record 取为公开表达，标题栏完全空白。它不是 §41 要求的完整现实性。
-theorem public_without_property (A X : Type) :
-    ∃ record : Will A X → X → Prop, (∀ x, Embodied record x) ∧
-      ∃ title : Will A X → X → Option A,
-        (∀ w, Ownerless (title w)) ∧ ∀ a w u, RespectsOthers a (title w) (title u) (fun _ => False) := by
-  refine ⟨fun w x => w.content = some x,fun x => ⟨fun r => r x,fun _ => Iff.rfl⟩,
-    fun _ _ => none,fun _ _ => rfl,?_⟩
-  exact fun _ _ _ _ _ e => nomatch e
+/-- §§40, 43, 67, first printing, pp. 46, 48–49, 69–70. The remark to §43 refers the passage
+of intellectual property into externality to the treatment of alienation. Section 67 expressly
+includes individual productions. The inference to the object of a contractual claim also uses
+the close of the remark to §40. -/
+theorem particularProductOfSkill :
+    ∀ (A X : Type) (product objectOfClaim : A → X → Prop) (alienable personOf : X → A → Prop)
+      (owes : A → A → X → Prop) (a b : A), (∃ (x : X), (product a x) ∧ (owes a b x)) → (∀ (i j :
+      A) (x : X), (owes i j x) → (objectOfClaim j x) ∧ (alienable x i)) → (∀ (x : X) (i : A),
+      (alienable x i) → ¬personOf x i) → (∃ (x : X), (product a x) ∧ (objectOfClaim b x) ∧
+      ¬personOf x a) := by
+  intro A X product objectOfClaim alienable personOf owes a b work claim keep
+  obtain ⟨x,made,owesIt⟩ := work
+  obtain ⟨right,give⟩ := claim a b x owesIt
+  exact ⟨x,made,right,keep x a give⟩
 
--- §43附释，第48–49页。可约定的是一次外化的给付。一个人同一能力
--- 可有不同运用，约定一次不意味着以后每一次都已给出。
--- 此处只用两次相异的给付，不承诺一切精神活动都可合法出售。
-theorem one_performance {x y : X} (diff : x ≠ y) (a : A) :
-    let delivered := fun pair : A × X => pair.2 = x
-    Expresses Prod.snd delivered ∧ ¬ Expresses Prod.fst delivered ∧
-      ¬ ∀ z, (z = x ∨ z = y) → z = x := by
-  exact ⟨⟨fun e => e = x,fun _ => Iff.rfl⟩,same_debtor diff a⟩
+/-- §§43 remark, 175, first printing, pp. 49, 179. Hegel's statement about Roman law in §43 is
+taken as his report. He condemns the assignment there. Section 175 explains his judgment by
+the child's freedom in itself. -/
+theorem childrenAndTheFathersPossession :
+    ∀ (A : Type) (childOf treatedAsOwned : A → A → Prop) (freeInItself : A → Prop) (mayBeOwned : A
+      → A → Prop) (c f : A), (childOf c f) → (treatedAsOwned c f) → (∀ (x y : A), (childOf x y) →
+      (freeInItself x)) → (∀ (x y : A), (childOf x y) → (freeInItself x) → ¬mayBeOwned x y) →
+      (treatedAsOwned c f) ∧ (freeInItself c) ∧ ¬mayBeOwned c f := by
+  intro A childOf treatedAsOwned freeInItself mayBeOwned c f child practice freedom right
+  have h := freedom c f child
+  exact ⟨practice,h,right c f child h⟩
 
--- §§42–43、47–48、57。罗马法下儿童的例子与精神产品不同。
--- 将某人置于可任意处置的物的地位，若含有损害该人人格的许可，
--- 则同 §36 的保护冲突。把这项后果列作补设，不将历史称谓当成证据。
-theorem protected_even_without_command [DecidableEq A]
-    {rule : A → (A → Prop) → Prop} (own : ∀ a, Protected rule a a)
-    (fixed : Impartial rule) {a b : A} {mayDispose : Prop}
-    (exposure : mayDispose → ∃ h, rule a h ∧ h b) : ¬ mayDispose := by
-  intro granted
-  obtain ⟨h,allowed,hurt⟩ := exposure granted
-  exact (greatest_permission.2 rule own fixed).2 a b |>.1 h allowed hurt
+/-- §§45, 49, first printing, pp. 50–51, 54–55. Section 49 lists particular purposes, needs,
+choice, talents and external circumstances. The conditional makes explicit how the
+reconstruction moves from the place of these particulars to legal contingency at this stage. -/
+theorem whatAndHowMuchIsPossessed :
+    ∀ (D : Type) (determinesHolding includedInPersonality : D → Prop) (fixedByAbstractRight :
+      Prop), (∃ (d : D), (determinesHolding d) ∧ ¬includedInPersonality d) → (fixedByAbstractRight
+      → ∀ (d : D), (determinesHolding d) → (includedInPersonality d)) → ¬fixedByAbstractRight := by
+  intro D determinesHolding includedInPersonality fixedByAbstractRight dependence needs fixed
+  obtain ⟨d,h,outside⟩ := dependence
+  exact outside (needs fixed d h)
 
-/-! §§44–46、49–51，第50–55页。区分逐物有取得可能、实际分配和当下控制。
-每件无主物均可由任何人依同一公示条件原始取得。例中每人最后都有
-某种财产，数量却有差别。第一坐标和第二坐标只用来编号四件物。 -/
-def Allocation (x : Bool × Bool) : Bool := x.1 && x.2
+/-- §46 and remark, first printing, pp. 51–52. The qualification in §46 concerns the nature of
+the object. The opening of the remark gives a limit by mentioning uses of elemental objects
+that cannot be individualized as private possessions. -/
+theorem dissolubleCommunityOfProperty :
+    ∀ (A X : Type) (common canBeHeldSeparately dissoluble : X → Prop) (hasShare
+      freeToLeaveShareInCommon : A → X → Prop), (∀ (x : X), (common x) → (canBeHeldSeparately x) →
+      (dissoluble x)) → (∀ (i : A) (x : X), (dissoluble x) → (hasShare i x) →
+      (freeToLeaveShareInCommon i x)) → ∀ (x : X), (common x) → (canBeHeldSeparately x) →
+      (dissoluble x) ∧ (∀ (i : A), (hasShare i x) → (freeToLeaveShareInCommon i x)) := by
+  intro A X common canBeHeldSeparately dissoluble hasShare freeToLeaveShareInCommon condition choice x shared several
+  have can := condition x shared several
+  exact ⟨can,fun i part => choice i x can part⟩
 
-theorem equal_capacity_unequal_shares :
-    let start : Holding Bool := ⟨none,none⟩
-    let claim := fun i x => Acquisition start ⟨i,some x⟩ x True ⟨some i,some i⟩
-    (∀ i (x : Bool × Bool), claim i x) ∧
-    (∀ x, claim (Allocation x) x) ∧ (∀ a, ∃ x, Allocation x = a) ∧
-    (∀ x y, Allocation x = true → Allocation y = true → x = y) ∧
-    (∃ x y, Allocation x = false ∧ Allocation y = false ∧ x ≠ y) := by
-  intro start claim
-  have available : ∀ i (x : Bool × Bool), claim i x :=
-    fun i x => (initial_acquisition start ⟨i,none⟩ x rfl trivial).1
-  refine ⟨available,fun x => available _ x,?_,?_,⟨(false,false),(true,false),rfl,rfl,by decide⟩⟩
-  · intro a
-    exact ⟨(a,a),by cases a <;> rfl⟩
-  · rintro ⟨i,j⟩ ⟨k,l⟩
-    cases i <;> cases j <;> cases k <;> cases l <;> decide
+/-- §§47–48 and §48 remark, first printing, pp. 52–53. In the remark to §48 Hegel says that
+withdrawing is my will and that for another I am present in my body. The qualification about
+chains concerns the first claim. -/
+theorem violenceDoneToTheBody :
+    ∀ (A B : Type) (embodiedIn : A → B → Prop) (canWithdrawInChains : A → Prop) (violenceToBody :
+      A → B → Prop) (violenceToPerson : A → A → Prop) (a b : A) (body : B), (embodiedIn a body) →
+      (canWithdrawInChains a) → (violenceToBody b body) → (∀ (x y : A) (z : B), (embodiedIn x z) →
+      (violenceToBody y z) → (violenceToPerson y x)) → (canWithdrawInChains a) ∧ (violenceToPerson
+      b a) := by
+  intro A B embodiedIn canWithdrawInChains violenceToBody violenceToPerson a b body here capacity attack person
+  exact ⟨capacity,person a b body here attack⟩
 
--- §46及附释，第51–52页。家庭共同财产与个人另得私产可以并存。
--- 这里只排除个人有私产能力就必须分割这件共同财产的推断。
-theorem private_and_shared {a : A} {kin : A → Prop} (member : kin a) (x : X) :
-    ∃ family privateHolding : Holding (Owner A),
-      Share family a ∧ family.title ≠ some (.person a) ∧
-      privateHolding.title = some (.person a) := by
-  let f : Holding (Owner A) := ⟨some (.household kin),none⟩
-  obtain ⟨shared,notMine,h,_,mine⟩ := emancipation (h := f) rfl member
-    (⟨.person a,none⟩ : Will (Owner A) X) rfl ⟨none,none⟩ rfl x
-  exact ⟨f,h,shared,notMine,mine⟩
+/-- §§50–51, first printing, p. 55. Section 50 gives the reason for priority in time. In §51
+Hegel calls the absence of an owner a negative condition and also requires that the will take
+a recognizable form. The taking here is appropriation by first possession. -/
+theorem outwardActOfTakingPossession :
+    ∀ (A X : Type) (takes acquires recognizable alreadyOwnedBy : A → X → Prop), (∀ (a : A) (x :
+      X), (acquires a x) → (takes a x)) → (∀ (a : A) (x : X), (takes a x) → (recognizable a x) ∧
+      ¬(∃ (b : A), (alreadyOwnedBy b x))) → ∀ (a : A) (x : X), (acquires a x) → (recognizable a x)
+      ∧ (∀ (b : A), ¬alreadyOwnedBy b x) := by
+  intro A X takes acquires recognizable alreadyOwnedBy necessary condition a x acquired
+  obtain ⟨seen,none⟩ := condition a x (necessary a x acquired)
+  exact ⟨seen,fun b old => none ⟨b,old⟩⟩
 
--- §§47–48、57、70，第52–53、59–61、74–75页。补设身体作为
--- 全部进一步活动的实际条件。以某项原先可行的活动说明，即使内在决断
--- 在前后相同，丧失这一条件仍改变实际可能。没有从身体的训练推出人格资格。
-theorem bodily_condition {can : S → X → Prop} {embodied : S → Prop}
-    {intent : S → Y} {before after : S} {x : X}
-    (requiresBody : ∀ s y, can s y → embodied s)
-    (was : can before x) (loss : ¬ embodied after)
-    (inward : intent before = intent after) :
-    (∀ y, ¬ can after y) ∧ ¬ Expresses intent (fun s => can s x) := by
-  have noneLeft := fun y (h : can after y) => loss (requiresBody after y h)
-  exact ⟨noneLeft,lost_distinction (p := fun s => can s x) inward was (noneLeft x)⟩
+/-- §§54–56, first printing, pp. 57–59. Section 56 says formation makes this determination
+externally self-subsistent. An occasion of absence makes the temporal implication explicit.
+Hegel mentions cultivation and the care of animals as forms of the activity. -/
+theorem givingFormToAnObject :
+    ∀ (X T : Type) (formed : X → Prop) (persists present : X → T → Prop) (x : X), (formed x) → (∀
+      (y : X), (formed y) → (∃ (t : T), (persists y t) ∧ ¬present y t)) → ¬(∀ (t : T), (persists x
+      t) → (present x t)) := by
+  intro X T formed persists present x work enduring always
+  obtain ⟨t,here,away⟩ := enduring x work
+  exact away (always t here)
 
-/-! §§45、50–52，第50、55–57页。一个尚无约定转让、放弃和时效的
-取占过程。每步是一次原始取得或事实占有的变动。先取占后，另一个人
-能把物拿到手，但只靠这些步骤无法使它重新满足无主条件。 -/
-inductive Occupy (thing : X) : Holding A → Holding A → Prop where
-  | take {h k : Holding A} {w : Will A X} {visible : Prop} :
-      Acquisition h w thing visible k → Occupy thing h k
-  | move (h : Holding A) (a : A) : Occupy thing h (dispossess h a)
+/-- §§48, 57, first printing, pp. 53, 59–60. Section 48 anticipates §57 when it says the body
+has to be taken into possession to be a willing organ. In §57 the same process is also
+considered as actualizing what the person is in concept. -/
+theorem takingPossessionOfOneself :
+    ∀ (A C : Type) (cultivated knowsAsFree selfPossession : A → Prop) (potential actualized : A →
+      C → Prop) (a : A), (cultivated a) → (knowsAsFree a) → (∀ (i : A), (cultivated i) →
+      (knowsAsFree i) → (selfPossession i)) → (∀ (i : A), (selfPossession i) → (∃ (c : C),
+      (potential i c) ∧ (actualized i c))) → (selfPossession a) ∧ (∃ (c : C), (potential a c) ∧
+      (actualized a c)) := by
+  intro A C cultivated knowsAsFree selfPossession potential actualized a practice knows take realize
+  have owns := take a practice knows
+  exact ⟨owns,realize a owns⟩
 
-theorem first_possession {thing : X} {h k : Holding A} {a : A} (old : h.title = some a)
-    (path : Develops (Occupy thing) h k) :
-    k.title = some a ∧ ∀ (w : Will A X) (p : Prop), ¬ FreeToTake k w thing p := by
-  have keep : ClosedUnder (Occupy thing) (fun z : Holding A => z.title = some a) := by
-    intro u v current step
-    cases step with
-    | move => exact current
-    | take act =>
-      cases act with
-      | take free => exact nomatch current.symm.trans free.1
-  have held := execution_and_purpose.mp path _ old keep
-  exact ⟨held,fun _ _ free => nomatch held.symm.trans free.1⟩
+/-- §57 remark, first printing, pp. 60–61. The remark expressly includes arbitrary choice in
+the standpoint under criticism. It locates the struggle for recognition and subjection in an
+earlier appearance of spirit, referring the reader to the Phenomenology and the Encyclopaedia. -/
+theorem theStandpointOfClaimsForSlavery :
+    ∀ (R : Type) (plea treatsAsNaturalOnly givesGroundInRight : R → Prop) (consent : R), (plea
+      consent) → (∀ (r : R), (plea r) → (treatsAsNaturalOnly r)) → (∀ (r : R),
+      (treatsAsNaturalOnly r) → ¬givesGroundInRight r) → ¬givesGroundInRight consent ∧ ¬(∃ (r :
+      R), (plea r) ∧ (givesGroundInRight r)) := by
+  intro R plea treatsAsNaturalOnly givesGroundInRight consent included standpoint excludes
+  have none : ∀ r, plea r → ¬ givesGroundInRight r := fun r p => excludes r (standpoint r p)
+  exact ⟨none consent included,fun ⟨r,p,h⟩ => none r p h⟩
 
-theorem control_can_change {a b : A} (ne : a ≠ b) (thing : X) :
-    let empty : Holding A := ⟨none,none⟩
-    ∃ k, Develops (Occupy thing) empty k ∧ k.hands = some b ∧ k.title = some a ∧
-      k.hands ≠ k.title ∧ ∀ (w : Will A X) (p : Prop), ¬ FreeToTake k w thing p := by
-  intro empty
-  obtain ⟨first,owned,_⟩ := initial_acquisition empty ⟨a,none⟩ thing rfl trivial
-  let h : Holding A := ⟨some a,some a⟩
-  have move : Develops (Occupy thing) h (dispossess h b) := .advance .start (.move h b)
-  obtain ⟨title,blocked⟩ := first_possession (h := h) owned move
-  exact ⟨_,follow_path (.advance .start (.take first)) move,rfl,title,
-    fun eq => ne (Option.some.inj eq.symm),blocked⟩
+/-- §§58–60, first printing, pp. 61–63. The act in §60 has a significance that extends beyond
+the particular product. Hegel mentions restraint to preserve renewal as a possible
+circumstance. The formula concerns what the seizure signifies. -/
+theorem aSignOfTakingTheUnderlyingSource :
+    ∀ (U X : Type) (continuingNeed repeatedUse circumstances signOfGeneralTaking : U → Prop)
+      (source signifiesTaking : U → X → Prop) (u : U), (continuingNeed u) → (repeatedUse u) →
+      (circumstances u) → (∀ (v : U), (continuingNeed v) → (repeatedUse v) → (circumstances v) →
+      (signOfGeneralTaking v)) → (∀ (v : U) (x : X), (signOfGeneralTaking v) → (source v x) →
+      (signifiesTaking v x)) → (∃ (x : X), (source u x)) → (signOfGeneralTaking u) ∧ (∃ (x : X),
+      (source u x) ∧ (signifiesTaking u x)) := by
+  intro U X continuingNeed repeatedUse circumstances signOfGeneralTaking source signifiesTaking u need repeated context scope reach basis
+  have sign := scope u need repeated context
+  obtain ⟨x,origin⟩ := basis
+  exact ⟨sign,x,origin,reach u x sign origin⟩
 
--- §§51、54–56、58，第55、57–59、61页。公示行为要能区分主体与范围。
--- 外在标记可延续到人离开以后，是否足以独自判定权原则另须检验。
-def Notice (mark : S → Y) (who : S → A) (scope : S → X → Prop) : Prop :=
-  (∀ a, Expresses mark (fun s => who s = a)) ∧ (∀ x, Expresses mark (fun s => scope s x))
+/-- §62. A holder of title has some use. Exclusiveness and the existence of a holder
+    are express hypotheses for the inference to title from the entirety of use. -/
 
-theorem notice_test (mark : S → Y) (who : S → A) (scope : S → X → Prop) :
-    Notice mark who scope ↔
-      ∀ s t, mark s = mark t → who s = who t ∧ ∀ x, scope s x ↔ scope t x := by
-  constructor
-  · rintro ⟨person,land⟩ s t eq
-    refine ⟨(expresses_iff.mp (person (who s)) s t eq rfl).symm,?_⟩
-    intro x
-    exact ⟨expresses_iff.mp (land x) s t eq,expresses_iff.mp (land x) t s eq.symm⟩
-  · intro test
-    exact ⟨fun _ => expresses_iff.mpr (fun s t eq yes => (test s t eq).1.symm.trans yes),
-      fun x => expresses_iff.mpr (fun s t eq => ((test s t eq).2 x).mp)⟩
-
--- 取相同的界标，甲地范围是否还及于相邻的乙地有两种理解。
--- 即使都能辨认放置者，标记本身仍不能代替关于归属范围的判断。
-theorem disputed_extent (a : A) :
-    let mark := fun _ : Bool => a
-    let who := fun _ : Bool => a
-    let extent := fun beyond lot : Bool => lot = false ∨ beyond = true
-    (∀ i, Expresses mark (fun s => who s = i)) ∧ ¬ Notice mark who extent := by
-  intro mark who extent
-  refine ⟨fun i => ⟨fun y => y = i,fun _ => Iff.rfl⟩,?_⟩
-  intro n
-  have out := ((notice_test mark who extent).mp n true false rfl).2 true
-  rcases out.mp (Or.inr rfl) with bad | bad <;> cases bad
-
-/-! §§59–62，第62–65页。对用途另标时段。占有人的一次使用可以
-不及于其他用途，也可以仅及于某一期。即使暂时支配了每种用途，
-只要届满后另有人能使用，就不构成涵盖整个期间的全部用益。 -/
-theorem reversion {right : A → (Nat × X) → Prop} {a b : A} (different : a ≠ b)
-    (exclusive : ∀ i j x, right i x → right j x → i = j)
-    {limitTime : Nat} (temporary : ∀ t, t < limitTime → ∀ x, right a (t,x))
-    {t : Nat} {x : X} (returns : right b (t,x)) :
-    limitTime ≤ t ∧ ¬ ∀ u, right a u := by
-  constructor
-  · exact Nat.le_of_not_lt (fun early =>
-      different (exclusive _ _ _ (temporary t early x) returns))
-  · exact fun all => different (all_use exclusive all ⟨_,returns⟩)
-
--- §61 对“所有权人”的进一步要求。若每位有权原者至少有一项实际权能，
--- 则全用益人排除另一权原人。还要有权原人存在，才能断定他本人有权原。
 theorem entire_use {right : A → X → Prop} {title : A → Prop} {a : A}
     (exclusive : ∀ i j x, right i x → right j x → i = j)
     (all : ∀ x, right a x) (substantial : ∀ i, title i → ∃ x, right i x)
@@ -2644,145 +2378,111 @@ theorem entire_use {right : A → X → Prop} {title : A → Prop} {a : A}
   have ha : title a := unique i hi ▸ hi
   exact fun b => ⟨unique b,fun eq => eq.symm ▸ ha⟩
 
--- 仅有排他使用制度，可以另挂一个没有任何用益的名义权原。
--- 这正是 §62 所批评的空支配。形式上一致不等于符合黑格尔的所有权概念。
-theorem empty_title {a b : A} (different : a ≠ b) :
-    ∃ (right : A → Unit → Prop) (title : A → Prop),
-      (∀ i j x, right i x → right j x → i = j) ∧ (∀ x, right a x) ∧
-      title b ∧ ¬ title a ∧ ¬ ∃ x, right b x := by
-  exact ⟨fun i _ => i = a,fun i => i = b,fun _ _ _ h k => h.trans k.symm,
-    fun _ => rfl,rfl,different,fun ⟨_,e⟩ => different e.symm⟩
+/-- §§61–62, first printing, pp. 63–64. Hegel describes an impenetrable but empty will left in
+a thing wholly penetrated by my own will. The second conditional specifies how he reaches the
+negative side of his formulation of the contradiction. -/
+theorem theEmptyWillOfAnother :
+    ∀ (A X : Type) (allUse abstractTitle objectivelyPresent : A → X → Prop) (a b : A) (x : X), a ≠
+      b → (allUse a x) → (∀ (i : A) (y : X), (allUse i y) → (objectivelyPresent i y)) → (∀ (i j :
+      A) (y : X), i ≠ j → (allUse i y) → (abstractTitle j y) → ¬objectivelyPresent i y) →
+      (objectivelyPresent a x) ∧ ¬abstractTitle b x := by
+  intro A X allUse abstractTitle objectivelyPresent a b x different entirety positive negative
+  have here := positive a x entirety
+  exact ⟨here,fun title => negative a b x different entirety title here⟩
 
--- §63，第66页。不同需要项下的数量次序，即使全都保留，
--- 也不能唯一规定跨需要的价值比较。补设两种需要及自然数计量。
-def Scale (preferred : Bool) (good : Bool × Nat) : Nat :=
-  if good.1 = preferred then good.2 + good.2 else good.2
+/-- §63, first printing, p. 66. In §63 Hegel moves from quantitatively determinate utility in
+meeting a specific need to need in general. He calls the universality of the thing in which
+one abstracts from the specific quality its value. No price or unit of account is given here. -/
+theorem comparingThingsThroughNeeds :
+    ∀ (X N : Type) (useful : X → N → Prop) (needsComparable : N → N → Prop) (thingsComparable : X
+      → X → Prop) (x y : X) (m n : N), (useful x m) → (useful y n) → m ≠ n → (needsComparable m n)
+      → (∀ (a b : X) (i j : N), (useful a i) → (useful b j) → (needsComparable i j) →
+      (thingsComparable a b)) → (∃ (i j : N), i ≠ j ∧ (useful x i) ∧ (useful y j) ∧
+      (needsComparable i j)) ∧ (thingsComparable x y) := by
+  intro X N useful needsComparable thingsComparable x y m n hx hy different comparable move
+  exact ⟨⟨m,n,different,hx,hy,comparable⟩,move x y m n hx hy comparable⟩
 
-theorem comparison_needs_scale :
-    (∀ p k m n, m ≤ n → Scale p (k,m) ≤ Scale p (k,n)) ∧
-    Scale true (false,1) < Scale true (true,1) ∧
-    Scale false (true,1) < Scale false (false,1) := by
-  refine ⟨?_,by decide,by decide⟩
-  intro p k m n h
-  by_cases eq : k = p
-  · simpa [Scale,eq] using Nat.add_le_add h h
-  · simpa [Scale,eq] using h
+/-- §64 and remark, first printing, pp. 66–67. Section 64 treats marks as external
+circumstances, and makes their significance depend on the continued presence of the will. The
+duration sufficient for prescription is not specified. The time domain stands for the relevant
+period. -/
+theorem continuedExpressionOfTheWill :
+    ∀ (X T : Type) (marked abandoned ownerless : X → Prop) (expression : X → T → Prop), (∀ (x :
+      X), ¬(∃ (t : T), (expression x t)) → (abandoned x)) → (∀ (x : X), (abandoned x) → (ownerless
+      x)) → ∀ (x : X), (marked x) → ¬(∃ (t : T), (expression x t)) → (marked x) ∧ (ownerless x) := by
+  intro X T marked abandoned ownerless expression absent vacated x sign no
+  exact ⟨sign,vacated x (absent x no)⟩
 
-/-! §§59、64–66，第62、66–69页。所有者的使用只是意志表现的一种。
-这里只为区分“一次不用”和“持续没有表现”设观察窗口，绝不是初印本给出
-任何具体期限。人格本身不进入仅凭时间决定的处分项目。 -/
-def Evidence (use sign : Nat → Prop) (since now : Nat) : Prop :=
-  ∃ t, since ≤ t ∧ t ≤ now ∧ (use t ∨ sign t)
+/-- §§65–66, first printing, pp. 67–69. Section 65 covers abandoning a thing and yielding it
+to another will. The move to §66 depends on what constitutes one's very person and the
+universal essence of self-consciousness. Its nonexternality is explicit as a premise. -/
+theorem whatCanBeAlienated :
+    ∀ (X : Type) (alienable externalByNature constitutesPerson : X → Prop), (∀ (x : X), (alienable
+      x) → (externalByNature x)) → (∀ (x : X), (constitutesPerson x) → ¬externalByNature x) → ∀ (x
+      : X), (constitutesPerson x) → ¬alienable x := by
+  intro X alienable externalByNature constitutesPerson only outside x essential may
+  exact outside x essential (only x may)
 
-theorem disuse (n : Nat) :
-    let never := fun _ : Nat => False
-    let atN := fun t => t = n
-    ¬ never (n+1) ∧ Evidence never atN n (n+1) ∧
-      ¬ Evidence never atN (n+1) (n+1) ∧
-      ¬ Expresses (fun u : Nat → Prop => u (n+1))
-        (fun u => Evidence u never n (n+1)) := by
-  intro never atN
-  refine ⟨fun h => h,⟨n,Nat.le_refl _,Nat.le_succ _,.inr rfl⟩,?_,?_⟩
-  · rintro ⟨t,lo,_,h | h⟩
-    · exact h
-    · exact Nat.not_succ_le_self n (h ▸ lo)
-  · have eq : atN (n+1) = never (n+1) :=
-      propext ⟨Nat.succ_ne_self n,fun f => False.elim f⟩
-    intro read
-    obtain ⟨_,_,_,bad⟩ := expresses_iff.mp read atN never eq
-      ⟨n,Nat.le_refl _,Nat.le_succ _,.inl rfl⟩
-    exact bad.elim id id
+/-- §§66–67, first printing, pp. 68–70. The conjunction follows §67. Hegel calls general
+activity and actuality the substance of those manifestations. The condition excluding the
+alienation of personality is drawn from §66. -/
+theorem allOfOnesWorkingTime :
+    ∀ (G : Type) (allWorkingTime allProducts conveysPersonality rightfulGrant : G → Prop), (∀ (g :
+      G), (allWorkingTime g) → (allProducts g) → (conveysPersonality g)) → (∀ (g : G),
+      (rightfulGrant g) → ¬conveysPersonality g) → ∀ (g : G), (allWorkingTime g) → (allProducts g)
+      → (conveysPersonality g) ∧ ¬rightfulGrant g := by
+  intro G allWorkingTime allProducts conveysPersonality rightfulGrant substance limit g time production
+  have gives := substance g time production
+  exact ⟨gives,fun valid => limit g valid gives⟩
 
--- §§43、65–67，第48–49、67–70页。对若干有限期的约定求共同上界。
--- 若人在界外仍有可支配的时段，则这些约定合在一起仍未转移其全部活动。
-def Bound (grants : List (Nat → Prop)) (t : Nat) : Prop :=
-  ∃ c, c ∈ grants ∧ c t
+/-- §67 and remark, first printing, pp. 69–70. The remark expressly recalls §61 on the
+relation of the substance of a thing to its use. In the present argument it is my ability
+whose use is in view. The totality of a power's manifestations is the power itself. -/
+theorem aLimitedUseOfMyPowers :
+    ∀ (U : Type) (alienableUse distinctFromPower quantitativelyLimited : U → Prop), (∀ (x : U),
+      (alienableUse x) → (distinctFromPower x)) → (∀ (x : U), (distinctFromPower x) →
+      (quantitativelyLimited x)) → ∀ (x : U), ¬quantitativelyLimited x → ¬alienableUse x := by
+  intro U alienableUse distinctFromPower quantitativelyLimited outside bound x unlimited allowed
+  exact unlimited (bound x (outside x allowed))
 
-theorem finite_terms (grants : List (Nat → Prop))
-    (limited : ∀ c, c ∈ grants → ∃ n, ∀ t, n ≤ t → ¬ c t) :
-    ∃ n, ∀ t, n ≤ t → ¬ Bound grants t := by
-  induction grants with
-  | nil =>
-    exact ⟨0,fun _ _ ⟨_,h,_⟩ => nomatch h⟩
-  | cons c rest ih =>
-    obtain ⟨p,stop⟩ := limited c (.head _)
-    obtain ⟨q,later⟩ := ih (fun d h => limited d (.tail _ h))
-    refine ⟨max p q,?_⟩
-    rintro t le ⟨d,mem,sold⟩
-    cases mem with
-    | head => exact stop t (Nat.le_trans (Nat.le_max_left _ _) le) sold
-    | tail _ h => exact later t (Nat.le_trans (Nat.le_max_right _ _) le) ⟨d,h,sold⟩
+/-- §§68–69, first printing, pp. 70–72. Section 68 describes acquisition of the means of
+producing further copies along with a copy of the appropriate kind. Section 69 distinguishes
+ownership of this copy from ownership of the general way of reproducing such things.
+Reservation by the author is possible and is assumed here. -/
+theorem copyAndModeOfReproduction :
+    ∀ (A X M : Type) (fullUseAndValue ownsCopy : A → X → Prop) (modeOf : M → X → Prop)
+      (possessesMode reserves ownsMode : A → M → Prop) (reader author : A) (copy : X) (mode : M),
+      (modeOf mode copy) → (fullUseAndValue reader copy) → (reserves author mode) → (∀ (i : A) (x
+      : X), (fullUseAndValue i x) → (ownsCopy i x)) → (∀ (i : A) (x : X) (m : M), (fullUseAndValue
+      i x) → (modeOf m x) → (possessesMode i m)) → (∀ (i : A) (m : M), (reserves i m) → (ownsMode
+      i m)) → (ownsCopy reader copy) ∧ (possessesMode reader mode) ∧ (ownsMode author mode) := by
+  intro A X M fullUseAndValue ownsCopy modeOf possessesMode reserves ownsMode reader author copy mode ofCopy use keep ownership acquisition retained
+  exact ⟨ownership reader copy use,acquisition reader copy mode use ofCopy,retained author mode keep⟩
 
-theorem finite_and_total :
-    (∀ grants : List (Nat → Prop),
-      (∀ c, c ∈ grants → ∃ n, ∀ t, n ≤ t → ¬ c t) →
-      ∀ work : Nat → Prop, (∀ n, ∃ t, n ≤ t ∧ work t) →
-        ¬ ∀ t, work t → Bound grants t) ∧
-    (∃ grant : Nat → Nat → Prop,
-      (∀ i, ∃ n, ∀ t, n ≤ t → ¬ grant i t) ∧ ∀ t, ∃ i, grant i t) := by
-  constructor
-  · intro grants limits work openTime
-    obtain ⟨n,free⟩ := finite_terms grants limits
-    obtain ⟨t,le,active⟩ := openTime n
-    exact limited_service ⟨t,active,free t le⟩
-  · refine ⟨fun i t => t = i,fun i => ⟨i+1,?_⟩,fun t => ⟨t,rfl⟩⟩
-    rintro t le rfl
-    exact Nat.not_succ_le_self _ le
+/-- §69 remark, first printing, pp. 72–74. The parenthesis in the remark explains why the
+communication of a work of thought involves intellectual activity by the recipient. Hegel goes
+on to the variations that can occur when what was learned is expressed again. -/
+theorem thinkingThroughWhatOneLearns :
+    ∀ (A T : Type) (graspsAnothersThought thinksItThrough learns : A → T → Prop), (∀ (a : A) (t :
+      T), (graspsAnothersThought a t) → (thinksItThrough a t)) → (∀ (a : A) (t : T),
+      (thinksItThrough a t) → (learns a t)) → ∀ (a : A) (t : T), (graspsAnothersThought a t) →
+      (thinksItThrough a t) ∧ (learns a t) := by
+  intro A T graspsAnothersThought thinksItThrough learns grasp study a t h
+  have thought := grasp a t h
+  exact ⟨thought,study a t thought⟩
 
--- 人的实际劳动时间可以有限。若只有两个可支配时段，各让出一个，
--- 每次都保留一项，合起来仍会让出全部。有限约定本身也不是充分条件。
-theorem bounded_life :
-    ∃ x y : Bool → Prop, (∃ t, ¬ x t) ∧ (∃ t, ¬ y t) ∧ ∀ t, x t ∨ y t := by
-  exact ⟨fun t => t = true,fun t => t = false,⟨false,by decide⟩,
-    ⟨true,by decide⟩,by decide⟩
-
-/-! §§68–69，第70–74页，接 §§61–62。把一本书的直接使用同复制能力
-的运用区别开来。use 是对某个单本的用益范围，copy 是另保留的复制行为。
-以排他权作检验。若一项行为属于两个范围，就无法把这两个范围各自全部
-排他地给两个人。反向构造只给范围内的行为授权，不预设复制本应归谁。 -/
-theorem specimen_and_reproduction {reader author : A} (diff : reader ≠ author)
-    (use copy : X → Prop) :
-    (∃ grant : A → X → Prop,
-      (∀ i j x, grant i x → grant j x → i = j) ∧
-      (∀ x, use x → grant reader x) ∧ (∀ x, copy x → grant author x)) ↔
-    ∀ x, use x → ¬ copy x := by
-  constructor
-  · rintro ⟨_,exclusive,read,reproduce⟩ x u c
-    exact diff (exclusive _ _ x (read x u) (reproduce x c))
-  · intro separate
-    refine ⟨fun i x => (i = reader ∧ use x) ∨ (i = author ∧ copy x),?_,
-      fun _ u => Or.inl ⟨rfl,u⟩,fun _ c => Or.inr ⟨rfl,c⟩⟩
-    rintro i j x (⟨rfl,u⟩ | ⟨rfl,c⟩) (⟨eq,v⟩ | ⟨eq,d⟩)
-    · exact eq.symm
-    · exact False.elim (separate x u d)
-    · exact False.elim (separate x v c)
-    · exact eq.symm
-
--- §69附释，第72–74页。教材中保留同样的内容可能另有教学上的根据。
--- 若获准的重复和冒称己有使用同一措辞，单看措辞便不可能恢复归属判断。
-theorem repetition {words : S → Y} {claimed : S → Prop} {lesson imitation : S}
-    (same : words lesson = words imitation)
-    (attributed : ¬ claimed lesson) (appropriated : claimed imitation) :
-    ¬ Expresses words claimed :=
-  lost_distinction same.symm appropriated attributed
-
-/-! §§57、71，第59–61、75–76页。契约预设互认为人和所有权人。
-旧 Valid 模型只记权原、同意、声明和标的可让渡。保持这些因素不变，
-在一方拒绝承认另一方时，这些因素仍可能成立。故另列原文的前提。 -/
-def ContractWithRecognition (ack : A → A → Prop) (h : Holding A) (d : Pact A) : Prop :=
-  Valid h d ∧ Mutual ack d.seller d.buyer
-
-theorem consent_and_recognition {h : Holding A} {d : Pact A}
-    (valid : Valid h d) (different : d.seller ≠ d.buyer) :
-    Transfer h d (stipulate h d) ∧
-    (∃ ack, ContractWithRecognition ack h d) ∧
-    (∃ ack, ack d.seller d.buyer ∧ ¬ ack d.buyer d.seller ∧
-      ¬ ContractWithRecognition ack h d) := by
-  have no : ¬ Mutual (fun i _ => i = d.seller) d.seller d.buyer :=
-    (one_sided (r := fun i _ => i = d.seller) (a := d.seller) (b := d.buyer)
-      rfl (Ne.symm different)).1
-  exact ⟨.contract valid,⟨fun _ _ => True,valid,trivial,trivial⟩,
-    ⟨fun i _ => i = d.seller,rfl,Ne.symm different,fun c => no c.2⟩⟩
+/-- §71 remark, first printing, pp. 75–76. The last lines of the remark speak of what is
+already presupposed in contract. Hegel points back to §35 and the remark to §57. The two
+directions of recognition here belong to the parties to one contract. -/
+theorem recognitionPriorToTheContract :
+    ∀ (P : Type) (contract asPerson asOwner : P → P → Prop), (∀ (a b : P), (contract a b) →
+      (asPerson a b) ∧ (asPerson b a)) → (∀ (a b : P), (contract a b) → (asOwner a b) ∧ (asOwner b
+      a)) → ∀ (a b : P), (contract a b) → ((asPerson a b) ∧ (asOwner a b)) ∧ ((asPerson b a) ∧
+      (asOwner b a)) := by
+  intro P contract asPerson asOwner persons owners a b done
+  obtain ⟨ab,ba⟩ := persons a b done
+  obtain ⟨one,two⟩ := owners a b done
+  exact ⟨⟨ab,one⟩,ba,two⟩
 
 end PhilosophyLean.RightDevelopment.Property
 
@@ -2907,121 +2607,58 @@ end PhilosophyLean.Spirit.ForceLaw
 
 namespace PhilosophyLean.RightDevelopment.Contract
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.Property
-open PhilosophyLean.RightDevelopment.Personality
+open Property
 
-variable {A X T : Type}
+/-- §§71–72, first printing, pp. 75–77. Section 71 looks at property as the existence of a
+will for another will. The other person involved in the mediation remains the same through the
+determination of the common will. -/
+theorem mediationThroughTheWillOfAnother :
+    ∀ (A X : Type) (propertyByContract : A → X → Prop) (mediatedBy willInCommon : A → X → A →
+      Prop), (∀ (a : A) (x : X), (propertyByContract a x) → (∃ (b : A), b ≠ a ∧ (mediatedBy a x
+      b))) → (∀ (a b : A) (x : X), (propertyByContract a x) → (mediatedBy a x b) → (willInCommon a
+      x b)) → ∀ (a : A) (x : X), (propertyByContract a x) → (∃ (b : A), b ≠ a ∧ (mediatedBy a x b)
+      ∧ (willInCommon a x b)) := by
+  intro A X propertyByContract mediatedBy willInCommon other common a x h
+  obtain ⟨b,diff,m⟩ := other a x h
+  exact ⟨b,diff,m,common a b x h m⟩
 
-/-! 初印本 §§40 b、71–74，第44、75–78页。只在特定的外物上考察相合。
-give、take 分别列出愿意让与和愿意受领的对象。旧 Pact 的 seller、buyer
-在赠与中也仅指这两个位置。这里只说契约上的决断，未把意向本身
-说成须由对方产生。沿用 §71 的双向承认，不从两项意向中推得它。 -/
-def proposal (a b : A) (give take : X → Prop) (x : X) : Pact A :=
-  ⟨a,b,fun i => (i = a ∧ give x) ∨ (i = b ∧ take x),True,True⟩
+/-- §§72–75, first printing, pp. 77–78. Section 73 expressly holds together the identity of
+the will in this respect and the distinct will of each party. The shared term denotes the
+transfer, which §74 describes as a relinquishing and accepting. -/
+theorem theTwoWillsInTheAgreement :
+    ∀ (W X : Type) (relates : W → W → X → Prop) (intends : W → X → Prop) (a b : W) (x : X),
+      (relates a b x) → (∀ (i j : W) (e : X), (relates i j e) → (intends i e) ∧ (intends j e)) →
+      (∀ (i j : W) (e : X), (relates i j e) → i ≠ j) → (∃ (e : X), (intends a e) ∧ (intends b e))
+      ∧ a ≠ b := by
+  intro W X relates intends a b x agreement common distinct
+  exact ⟨⟨x,common a b x agreement⟩,distinct a b x agreement⟩
 
-def Settled (ack : A → A → Prop) (h : Holding A) (d : Pact A) (k : Holding A) :=
-  ContractWithRecognition ack h d ∧ Transfer h d k
+/-- §§65–67, 75, first printing, pp. 67–70, 78. Section 75 refers back to the discussion of
+alienation beginning at §65. Applying that earlier result here supplies the limitation on the
+object of the contract. -/
+theorem alienabilityOfTheContractualObject :
+    ∀ (X : Type) (mayBeContracted alienable externalByNature constitutesPerson : X → Prop), (∀ (x
+      : X), (mayBeContracted x) → (alienable x)) → (∀ (x : X), (alienable x) → (externalByNature
+      x)) → (∀ (x : X), (constitutesPerson x) → ¬externalByNature x) → ∀ (x : X),
+      (constitutesPerson x) → ¬mayBeContracted x := by
+  intro X mayBeContracted alienable externalByNature constitutesPerson contract outside internal x self can
+  exact whatCanBeAlienated X alienable externalByNature constitutesPerson outside internal x self (contract x can)
 
-theorem range_of_settlement {a b : A} (different : a ≠ b)
-    {ack : A → A → Prop} (recognition : Mutual ack a b)
-    (h : X → Holding A) (give take : X → Prop) (x : X) :
-    (∃ k, Settled ack (h x) (proposal a b give take x) k ∧
-      k.title = some b ∧ k.title ≠ (h x).title) ↔
-    (h x).title = some a ∧ give x ∧ take x := by
+/-- §§76–77, first printing, pp. 79–80. Hegel calls value what remains identical in the
+exchange despite the external difference of the things. In this arithmetic reading v and w
+measure the goods, a and b the respective unchanged remainders. The equality concerns the
+exchange as characterized in §77. -/
+theorem theValueRetainedInExchange :
+    ∀ (v w a b : Nat), (a + v = a + w ∧ b + w = b + v) ↔ v = w := by
+  intro v w a b
   constructor
-  · rintro ⟨_,⟨⟨⟨own,⟨left,right,_⟩,_⟩,_⟩,_⟩,_,_⟩
-    exact ⟨own,left.elim And.right (fun r => (different r.1).elim),
-      right.elim (fun l => (different l.1.symm).elim) And.right⟩
-  · rintro ⟨own,g,t⟩
-    have ok : Valid (h x) (proposal a b give take x) :=
-      ⟨own,⟨Or.inl ⟨rfl,g⟩,Or.inr ⟨rfl,t⟩,trivial⟩,trivial⟩
-    exact ⟨_,⟨⟨ok,recognition⟩,.contract ok⟩,rfl,
-      fun eq => different (Option.some.inj (own.symm.trans eq.symm))⟩
+  · intro h
+    exact Nat.add_left_cancel h.1
+  · intro eq
+    subst w
+    exact ⟨rfl,rfl⟩
 
--- 同意的范围各有对方不取的项目，仍只有一项能成约。
-theorem distinct_wills {a b : A} (different : a ≠ b)
-    {ack : A → A → Prop} (recognition : Mutual ack a b) :
-    let h := fun _ : Option Bool => (⟨some a,some a⟩ : Holding A)
-    ∃ give take : Option Bool → Prop, (∃ x, give x ∧ ¬ take x) ∧
-      (∃ y, take y ∧ ¬ give y) ∧ ∀ x,
-      ((∃ k, Settled ack (h x) (proposal a b give take x) k ∧
-        k.title = some b ∧ k.title ≠ (h x).title) ↔ x = none) := by
-  intro h
-  refine ⟨fun x => x ≠ some false,fun x => x ≠ some true,
-    ⟨some true,by decide,fun n => n rfl⟩,⟨some false,by decide,fun n => n rfl⟩,?_⟩
-  intro x
-  rw [range_of_settlement different recognition]
-  cases x with
-  | none => exact ⟨fun _ => rfl,fun _ => ⟨rfl,by decide,by decide⟩⟩
-  | some v => cases v <;> simp
-
-/-! §§67、71、75，第69–70、75–79页。外物的界限是对同意内容的检验。
-借 §67 两个时段的例子。补设其余条件均满足，保留一个时段就允许
-单项让与。每次从原状独立审查，并不许把两次审查当作合并后的许可。
-让所有人都同意，排除“只因还有人没同意”的解释。 -/
-def service (a b : A) (part : Bool → Prop) : Pact A :=
-  ⟨a,b,fun _ => True,True,∃ t, ¬ part t⟩
-
-theorem unanimity_and_scope {a b : A} {ack : A → A → Prop}
-    (recognition : Mutual ack a b) :
-    let h : Holding A := ⟨some a,some a⟩
-    ∃ u v : Bool → Prop,
-      (∃ k, Settled ack h (service a b u) k) ∧
-      (∃ k, Settled ack h (service a b v) k) ∧
-      let both := service a b (fun t => u t ∨ v t)
-      (∀ i, both.consents i) ∧ Agreed both ∧ ¬ ∃ k, Transfer h both k := by
-  intro h
-  obtain ⟨u,v,left,right,total⟩ := bounded_life
-  have single : ∀ w : Bool → Prop, (∃ t, ¬ w t) →
-      ∃ k, Settled ack h (service a b w) k := by
-    intro w part
-    have ok : Valid h (service a b w) := ⟨rfl,⟨trivial,trivial,trivial⟩,part⟩
-    exact ⟨_,⟨ok,recognition⟩,.contract ok⟩
-  refine ⟨u,v,single u left,single v right,fun _ => trivial,⟨trivial,trivial,trivial⟩,?_⟩
-  rintro ⟨_,tr⟩
-  cases tr with
-  | contract valid =>
-    obtain ⟨t,no⟩ := valid.2.2
-    exact no (total t)
-
-/-! §§72、74、76–77，第77–80页。一次交换含两个方向。反向的标的也须
-归该让与人所有且可让渡，不能仅从正向的有效性推出。以下按已成立的两个
-给付环节检验所有者身份及价值，不主张两份独立赠与就构成一个交换。 -/
-def balance [DecidableEq A] (a : A) (h k : Holding A) (v w : Nat) : Nat :=
-  (if h.title = some a then v else 0) + (if k.title = some a then w else 0)
-
-theorem barter [DecidableEq A] {d e : Pact A} {ack : A → A → Prop}
-    {before after : X → Holding A} {x y : X}
-    (forward : Settled ack (before x) d (after x))
-    (back : Settled ack (before y) e (after y))
-    (two : d.seller ≠ d.buyer) (fromB : e.seller = d.buyer) (toA : e.buyer = d.seller)
-    (value : X → Nat) (rest : A → Nat) :
-    x ≠ y ∧ (after x).title ≠ some d.seller ∧ (after y).title = some d.seller ∧
-    (after y).title ≠ some d.buyer ∧ (after x).title = some d.buyer ∧
-    ((∀ i, rest i + balance i (before x) (before y) (value x) (value y) =
-           rest i + balance i (after x) (after y) (value x) (value y)) ↔ value x = value y) := by
-  have bx := forward.1.1.1
-  have by' := back.1.1.1.trans (congrArg some fromB)
-  have changed : ∀ {h k : Holding A} {p : Pact A},
-      Transfer h p k → k.title = some p.buyer := by
-    intro h k p tr
-    cases tr
-    rfl
-  have ax := changed forward.2
-  have ay := (changed back.2).trans (congrArg some toA)
-  refine ⟨?_,fun eq => two (Option.some.inj (eq.symm.trans ax)),ay,
-    fun eq => two (Option.some.inj (ay.symm.trans eq)),ax,?_⟩
-  · rintro rfl
-    exact two (Option.some.inj (bx.symm.trans by'))
-  · constructor
-    · intro preserve
-      have same := Nat.add_left_cancel (preserve d.seller)
-      simpa [balance,bx,by',ax,ay,Ne.symm two] using same
-    · intro eq i
-      simp only [balance,bx,by',ax,ay,eq,Nat.add_comm]
-
--- §77附释。以让出的价值为基数。损失严格超过一半和不等价并不等价。
+/-- §77 remark. The loss beyond half in whole units, including the strict boundary. -/
 def BeyondHalf (outgoing incoming : Nat) := 2 * (outgoing - incoming) > outgoing
 
 theorem loss_boundary (v w n : Nat) :
@@ -3031,338 +2668,225 @@ theorem loss_boundary (v w n : Nat) :
   unfold BeyondHalf
   omega
 
-/-! §§78–79，第81–83页。订约时已让出的处分权。以 §40 所用的不侵害
-原则检验反悔。还未交付时，让与人已经不能独自把权原改回自己名下。
-买受人另行同意只消除这一种侵害，不保证解除契约的全部条件。 -/
-theorem reversal_requires_recipient {h k : Holding A} {d : Pact A}
-    {ack : A → A → Prop} (done : Settled ack h d k)
-    (held : h.hands = some d.seller) (different : d.seller ≠ d.buyer)
-    (agrees : Prop) :
-    k.hands = some d.seller ∧ k.hands ≠ k.title ∧
-    ∀ s, s = k ∨ s = deliver k →
-      (Unharmed d.seller (Injury d.seller (fun _ : Unit => s.title)
-         (fun _ => h.title) (fun _ => agrees)) ↔ agrees) := by
-  obtain ⟨newTitle,gap,stable,_⟩ := title_before_delivery done.2 held different
-  have same : k.hands = h.hands := by cases done.2; rfl
-  refine ⟨same.trans held,gap,?_⟩
-  intro s stage
-  have recipient : s.title = some d.buyer := by
-    rcases stage with rfl | rfl
-    · exact newTitle
-    · exact stable.trans newTitle
-  rw [noninjury_of_title]
-  constructor
-  · intro safe
-    apply Classical.byContradiction
-    intro no
-    exact different (Option.some.inj (done.1.1.1.symm.trans
-      (safe () d.buyer recipient (Ne.symm different) no)))
-  · exact fun yes _ _ _ _ no => (no yes).elim
+/-- §§78–79 and §79 remark, first printing, pp. 81–83. Hegel distinguishes a still alterable
+promise from the expression of a common will already formed. The case is the transfer in §79
+before the special arrangements discussed at the end of its remark. -/
+theorem obligationUponStipulation :
+    ∀ (C T : Type) (stipulated completed bound noDiscretion : C → T → Prop) (c : C) (t : T),
+      (stipulated c t) → ¬completed c t → (∀ (k : C) (s : T), (stipulated k s) → (bound k s) ∧
+      (noDiscretion k s)) → (bound c t) ∧ (noDiscretion c t) ∧ ¬(∀ (s : T), (bound c s) →
+      (completed c s)) := by
+  intro C T stipulated completed bound noDiscretion c t said pending force
+  obtain ⟨must,gone⟩ := force c t said
+  exact ⟨must,gone,fun prior => pending (prior t must)⟩
 
-/-! §79附释。黑格尔以无限可分批评把约束置于开始给付之说。检验一种
-较强答辩。若开始后的每个时点前还有更早的已开始时点，就没有第一个
-这样的时点。仍可以规定一项一经开始就持续成立的条件。它能否作为
-法律约束的根据另须说明。before 为时间先后，start 为边界。 -/
-theorem no_first_installment (before : T → T → Prop) (start : T)
-    (strict : ¬ before start start)
-    (trans : ∀ i j k, before i j → before j k → before i k)
-    (later : ∃ t, before start t)
-    (divide : ∀ t, before start t → ∃ u, before start u ∧ before u t) :
-    ∃ due : T → Prop, ¬ due start ∧ (∃ t, due t) ∧
-      (∀ t, due t ↔ before start t) ∧ (∀ i j, due i → before i j → due j) ∧
-      ¬ ∃ t, due t ∧ ∀ u, before u t → ¬ due u := by
-  refine ⟨before start,strict,later,fun _ => Iff.rfl,trans start,?_⟩
-  rintro ⟨t,ht,first⟩
-  obtain ⟨u,hu,early⟩ := divide t ht
-  exact first u early hu
+/-- §79 remark, first printing, pp. 82–83. Hegel attributes the condition about the beginning
+of performance to Fichte. He answers by pointing to the common will that has already acquired
+existence in stipulation. The proof uses a contract in which the interval between stipulation
+and performance occurs. -/
+theorem theBeginningOfPerformance :
+    ∀ (C : Type) (stipulated otherHasBegun legallyBound : C → Prop), (∀ (c : C), (stipulated c) →
+      (legallyBound c)) → (∃ (c : C), (stipulated c) ∧ ¬otherHasBegun c) → ¬(∀ (c : C),
+      (legallyBound c) → (otherHasBegun c)) := by
+  intro C stipulated otherHasBegun legallyBound immediate one required
+  obtain ⟨c,done,notYet⟩ := one
+  exact notYet (required c (immediate c done))
 
-/-! §80 C，第86页。质物的特性仍属出质人。这里只算价值。补设双方
-所得恰好分完质值，受质人不能取得超过债额的价值，出质人只能在足额
-担保后保有余额。给定债额和质值，得出可担保的限额及余额。 -/
-def Pledged (debt asset cover rest : Nat) :=
-  cover + rest = asset ∧ cover ≤ debt ∧ (0 < rest → debt ≤ cover)
-
-theorem security_and_surplus (debt asset : Nat) :
-    (∃ c r, Pledged debt asset c r) ∧
-    (∀ c r, Pledged debt asset c r →
-      c = min debt asset ∧ (c = debt ↔ debt ≤ asset) ∧
-      r = asset - debt ∧ (0 < r ↔ debt < asset)) := by
-  unfold Pledged
-  constructor
-  · exact ⟨min debt asset,asset-debt,by omega⟩
-  · rintro c r ⟨eq,lo,hi⟩
-    omega
+/-- §80 C, first printing, p. 86. Hegel distinguishes the value of the property due from both
+the specific character of the thing pledged and any excess value. The reconstruction concerns
+the latter. It makes no assumption about sale or realization of the pledge. -/
+theorem valueSecuredByAPledge :
+    ∀ (V : Type) (partOfPledge withinDebt secured retained : V → Prop), (∀ (v : V), (partOfPledge
+      v) → ((secured v) ↔ (withinDebt v))) → (∀ (v : V), (partOfPledge v) → ¬withinDebt v →
+      (retained v)) → (∃ (v : V), (partOfPledge v) ∧ ¬withinDebt v) → (∃ (v : V), (partOfPledge v)
+      ∧ (retained v) ∧ ¬secured v) := by
+  intro V partOfPledge withinDebt secured retained extent reserve excess
+  obtain ⟨v,h,outside⟩ := excess
+  exact ⟨v,h,reserve v h outside,fun right => outside ((extent v h).mp right)⟩
 
 end PhilosophyLean.RightDevelopment.Contract
 
 namespace PhilosophyLean.RightDevelopment.Wrong
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.Contract
-open PhilosophyLean.RightDevelopment.Property
-open PhilosophyLean.RightDevelopment.Personality
+/-- §§81–82, first printing, pp. 86–88. Section 81 calls the agreement of the particular will
+with the will in itself contingent. Section 82 describes the opposition as the passage to
+wrong. The possibility of opposition is taken as the content of the contingency here. -/
+theorem aParticularWillInConflictWithRight :
+    ∀ (W S : Type) (positedInContract : W → Prop) (possible : W → S → Prop) (opposesRight wrong :
+      W → S → Prop) (w : W), (positedInContract w) → (∀ (v : W), (positedInContract v) → (∃ (s :
+      S), (possible v s) ∧ (opposesRight v s))) → (∀ (v : W) (s : S), (opposesRight v s) → (wrong
+      v s)) → (∃ (s : S), (possible w s) ∧ (wrong w s)) ∧ ¬(∀ (s : S), (possible w s) →
+      ¬opposesRight w s) := by
+  intro W S positedInContract possible opposesRight wrong w joined contingent opposition
+  obtain ⟨s,h,clash⟩ := contingent w joined
+  exact ⟨⟨s,h,opposition w s clash⟩,fun rulesOut => rulesOut s h clash⟩
 
-variable {A X : Type}
+/-- §§84–85, first printing, p. 89. Hegel identifies taking possession and contract as grounds
+of right. In the collision envisaged in §84 the parties regard the very same thing as their
+own. The grounds are retained separately when the claims are stated. -/
+theorem differentGroundsForOneThing :
+    ∀ (A X G : Type) (ground claimsOn : A → X → G → Prop) (a b : A) (x : X), a ≠ b → (∃ (g h : G),
+      g ≠ h ∧ (ground a x g) ∧ (ground b x h)) → (∀ (i : A) (y : X) (g : G), (ground i y g) →
+      (claimsOn i y g)) → ∃ (i j : A) (g h : G), i ≠ j ∧ g ≠ h ∧ (claimsOn i x g) ∧ (claimsOn j x
+      h) := by
+  intro A X G ground claimsOn a b x two support asserts
+  obtain ⟨g,h,diff,ga,hb⟩ := support
+  exact ⟨a,b,g,h,two,diff,asserts a x g ga,asserts b x h hb⟩
 
-/-! §§79、81–82，初印本82–83、86–88页。限定为已到期且能一次交付的情形。
-补设选择交付就交付成功，暂不作为则维持现状。检验成约后特殊意志的
-活动范围。§7 的撤回只作用于当前决断，不随之撤销已经成立的权原。 -/
-def outcome (k : Holding A) (w : Will A Bool) :=
-  if w.content = some true then deliver k else k
+/-- §§85–86, first printing, pp. 89–90. The dispute in §85 concerns subsumption under the
+property of one party or the other. The assumption of exclusive entitlement is limited to the
+case of these competing claims. The parties' recognition of right persists in the dispute. -/
+theorem whatIsContestedInACivilDispute :
+    ∀ (A X : Type) (claims entitled : A → X → Prop) (acceptsCriterion : A → Prop) (a b : A) (x :
+      X), a ≠ b → (claims a x) → (claims b x) → (acceptsCriterion a) → (acceptsCriterion b) → (∀
+      (i j : A), (entitled i x) → (entitled j x) → i = j) → (acceptsCriterion a) ∧
+      (acceptsCriterion b) ∧ ¬(∀ (i : A), (claims i x) → (entitled i x)) := by
+  intro A X claims entitled acceptsCriterion a b x two ca cb ra rb one
+  exact ⟨ra,rb,fun all => two (one a b (all a ca) (all b cb))⟩
 
-theorem compliance_after_stipulation {h k : Holding A} {d : Pact A}
-    {ack : A → A → Prop} (done : Settled ack h d k) (held : h.hands = some d.seller)
-    (diff : d.seller ≠ d.buyer) (can : A → Bool → Prop) :
-    let w : Will A Bool := ⟨d.seller,none⟩
-    let acts := fun s => Develops (Volition can) w s
-    ((∃ s, acts s ∧ (outcome k s).hands = some d.buyer) ↔ can d.seller true) ∧
-    (∀ s, (outcome k s).title = some d.buyer) ∧
-    (∀ s, acts s → acts (abstractFrom s) ∧
-      (outcome k (abstractFrom s)).hands ≠ (outcome k (abstractFrom s)).title) := by
-  intro w acts
-  dsimp only [acts,w]
-  obtain ⟨title,gap,stable,delivered⟩ := title_before_delivery done.2 held diff
-  refine ⟨⟨?_,fun yes => ⟨_,.advance .start (.posit _ _ yes),delivered⟩⟩,?_,?_⟩
-  · rintro ⟨s,path,receipt⟩
-    obtain ⟨owner,possible⟩ := free_determinations.mp path
-    unfold outcome at receipt
-    split at receipt
-    · next chosen => exact owner ▸ possible _ chosen
-    · exact (gap (receipt.trans title.symm)).elim
-  · intro s
-    unfold outcome
-    split
-    · exact stable.trans title
-    · exact title
-  · exact fun s path => ⟨.advance path (.withdraw _),gap⟩
+/-- §§87–89, first printing, pp. 90–91. In §88 misleading the recipient about value and about
+ownership are possibilities. The variables concern the truth of the appearances in this
+exchange. The construction does not define every legal element of fraud. -/
+theorem theFalseAppearanceInExchange :
+    ∀ (C : Type) (consent apparentValue apparentTitle fairValue validTitle fullRight : C → Prop)
+      (c : C), (consent c) → (((apparentValue c) ∧ ¬fairValue c) ∨ ((apparentTitle c) ∧
+      ¬validTitle c)) → (∀ (k : C), (fullRight k) → (fairValue k) ∧ (validTitle k)) → (consent c)
+      ∧ ¬fullRight c := by
+  intro C consent apparentValue apparentTitle fairValue validTitle fullRight c agrees deception need
+  refine ⟨agrees,fun holds => ?_⟩
+  obtain ⟨v,t⟩ := need c holds
+  rcases deception with ⟨_,falseValue⟩ | ⟨_,falseTitle⟩
+  · exact falseValue v
+  · exact falseTitle t
 
-/-! §§81–86，初印本86–90页，回接 §§40、50–54、71、79。甲公然取占，
-在相互承认下让给乙，尚未交付。保留两个权利根据的先后，避免把裸的
-占有直接当作有权原。这里考察双方尚各据一项理由主张权利的可能，
-不从资料冲突中推断当事人是否善意。 -/
-def HistoryOfClaim (a b : A) (x : X) (k : Holding A) :=
-  ∃ (h : Holding A) (d : Pact A) (ack : A → A → Prop),
-    Acquisition ⟨none,none⟩ ⟨a,some x⟩ x True h ∧
-    d.seller = a ∧ d.buyer = b ∧ Settled ack h d k
+/-- §§90–91, first printing, pp. 91–92. Section 91 draws on §§5 and 7. It treats the
+withdrawal of the will as a condition. The judgment in §48 about violence by another to my
+body still applies. -/
+theorem coercionAndWithdrawal :
+    ∀ (C : Type) (physicalSubjection withdraws willCoerced : C → Prop) (c : C),
+      (physicalSubjection c) → (withdraws c) → (∀ (s : C), (willCoerced s) → ¬withdraws s) →
+      (physicalSubjection c) ∧ ¬willCoerced c := by
+  intro C physicalSubjection withdraws willCoerced c under retreat condition
+  exact ⟨under,fun forced => condition c forced retreat⟩
 
-theorem two_grounds {a b : A} (two : a ≠ b) (x : X) :
-    ∃ k, HistoryOfClaim a b x k ∧ k.hands = some a ∧ k.title = some b ∧
-      Claim k a ∧ Claim k b ∧ ¬ Resolves k (Claim k) := by
-  let d : Pact A := ⟨a,b,fun _ => True,True,True⟩
-  let h : Holding A := ⟨some a,some a⟩
-  obtain ⟨took,owns,_⟩ := initial_acquisition ⟨none,none⟩ (⟨a,none⟩ : Will A X) x rfl trivial
-  have ok : Valid h d := ⟨owns,⟨trivial,trivial,trivial⟩,trivial⟩
-  have tr := Transfer.contract ok
-  exact ⟨_,⟨h,d,fun _ _ => True,took,rfl,rfl,⟨ok,trivial,trivial⟩,tr⟩,
-    rfl,rfl,competing_grounds tr rfl two⟩
+/-- §§92–94, first printing, pp. 92–93. Section 92 treats coercion in the abstract. Section 93
+calls it necessary in the determinate role of cancelling an initial coercion. Section 94
+describes the preservation of freedom in a thing, giving the application here. The object and
+original act stay fixed. -/
+theorem theSecondCoercion :
+    ∀ (A X : Type) (first : A → X → Prop) (preserves : A → X → A → Prop) (force external : A →
+      Prop) (cancels necessaryAgainst : A → A → Prop), (∀ (b : A) (x : X) (a : A), (first a x) →
+      (preserves b x a) → (external b) ∧ (force b) ∧ (cancels b a)) → (∀ (b a : A) (x : X), (first
+      a x) → (force b) → (cancels b a) → (necessaryAgainst b a)) → ∀ (a b : A) (x : X), (first a
+      x) → (preserves b x a) → (external b) ∧ (cancels b a) ∧ (necessaryAgainst b a) := by
+  intro A X first preserves force external cancels necessaryAgainst form second a b x h protects
+  obtain ⟨act,used,ends⟩ := form b x a h protects
+  exact ⟨act,ends,second b a x h used ends⟩
 
--- 连所有主张人的名单也不能代替理由的审查。交换取占和受让两人的
--- 位置，名单逐项相同，所有者不同。只要保留有效转移的方向便能区别。
-theorem parties_alone_inconclusive {a b : A} (two : a ≠ b) (x : X) :
-    ∃ h k, HistoryOfClaim a b x h ∧ HistoryOfClaim b a x k ∧
-      Claim h = Claim k ∧ h.title ≠ k.title ∧
-      ¬ Expresses (Claim : Holding A → A → Prop) (fun s => s.title = some b) := by
-  obtain ⟨h,one,ha,hb,_⟩ := two_grounds two x
-  obtain ⟨k,other,kb,ka,_⟩ := two_grounds (Ne.symm two) x
-  have same : Claim h = Claim k := by
-    funext i
-    apply propext
-    simp only [Claim,ha,hb,ka,kb,or_comm]
-  have different : h.title ≠ k.title :=
-    fun e => two (Option.some.inj (ka.symm.trans (e.symm.trans hb)))
-  exact ⟨h,k,one,other,same,different,
-    lost_distinction (p := fun s => s.title = some b) same hb (fun e => different (hb.trans e.symm))⟩
+/-- §97, first printing, p. 95. Section 97 distinguishes the positive external existence of a
+violation from its nullity in itself. To speak of an actual restoration requires an act of
+removal, here given explicitly. -/
+theorem manifestationOfTheNullityOfAnInjury :
+    ∀ (I A : Type) (actualInjury nullInItself : I → Prop) (removes manifestsNullity restoresRight
+      : A → I → Prop) (i : I), (actualInjury i) → (nullInItself i) → (∃ (a : A), (removes a i)) →
+      (∀ (a : A) (j : I), (actualInjury j) → (nullInItself j) → (removes a j) → (manifestsNullity
+      a j)) → (∀ (a : A) (j : I), (manifestsNullity a j) → (restoresRight a j)) → (∃ (a : A),
+      (removes a i) ∧ (manifestsNullity a i) ∧ (restoresRight a i)) := by
+  intro I A actualInjury nullInItself removes manifestsNullity restoresRight i outward nullity redress showNull restore
+  obtain ⟨a,h⟩ := redress
+  have manifest := showNull a i outward nullity h
+  exact ⟨a,h,manifest,restore a i manifest⟩
 
-/-! §§87–89，第90–91页。即使对这一个对象的表示及出价一致，仍须分辨
-它是否属于让与人、所称的价值是否相符。沿用单物的旧 Valid。后者没有
-估值字段，所以通过它不保证关于价值的陈述是真的。 -/
-theorem two_defects {d : Pact A} (yes : Agreed d) (free : d.alienable)
-    (diff : d.seller ≠ d.buyer) (v : Nat) :
-    let own : Holding A := ⟨some d.seller,some d.seller⟩
-    let other : Holding A := ⟨some d.buyer,some d.seller⟩
-    own.hands = other.hands ∧ Transfer own d (stipulate own d) ∧
-    (¬ ∃ k, Transfer other d k) ∧
-    ¬ Expresses (fun s : Holding A × Nat => (s.1,d,v)) (fun s => Valid s.1 d ∧ s.2 = v) := by
-  intro own other
-  have ok : Valid own d := ⟨rfl,yes,free⟩
-  exact ⟨rfl,.contract ok,(apparent_title (h := other) yes rfl (Ne.symm diff)).2,
-    lost_distinction (s := fun s : Holding A × Nat => (s.1,d,v))
-      (p := fun s => Valid s.1 d ∧ s.2 = v) (a := (own,v)) (b := (own,v+1))
-      rfl ⟨ok,rfl⟩ (fun h => Nat.succ_ne_self _ h.2)⟩
+/-- §§85, 95–96, first printing, pp. 89, 93–95. Hegel refers to §85 in §95. The scope of what
+is negated differs. The following paragraph adds the quantitative and qualitative extent of
+the injury to the will in its existence. -/
+theorem denialOfCapacityInCrime :
+    ∀ (A : Type) (crime civilDispute contestsParticular deniesCapacity : A → Prop), (∀ (x : A),
+      (crime x) → (contestsParticular x) ∧ (deniesCapacity x)) → (∀ (x : A), (civilDispute x) →
+      ¬deniesCapacity x) → ∀ (x : A), (crime x) → (contestsParticular x) ∧ (deniesCapacity x) ∧
+      ¬civilDispute x := by
+  intro A crime civilDispute contestsParticular deniesCapacity violation dispute x committed
+  obtain ⟨part,capacity⟩ := violation x committed
+  exact ⟨part,capacity,fun civil => dispute x civil capacity⟩
 
-/-! §§90–92，第91–92页，参 §§5、7、48。形式上的撤回和重新决定与
-从外部处境中恢复原有行动能力分开。前者始终可行，后者在本例中失败。
-这里不从可撤回一个决断推出受强制者自愿承受其处境。 -/
-theorem withdrawal_and_action (a : A) (x : X) :
-    let w : Will A X := ⟨a,some x⟩
-    let canSet := fun (_ : A) (_ : X) => True
-    let act := fun (s : Bool) (_ : X) => s = true
-    Develops (Volition canSet) w (abstractFrom w) ∧
-    Develops (Volition canSet) (abstractFrom w) w ∧
-    (∀ y, ¬ act false y) ∧
-    ¬ Expresses (fun _ : Bool => w) (fun s => act s x) := by
-  intro w canSet act
-  exact ⟨.advance .start (.withdraw _),.advance .start (.posit a x trivial),
-    bodily_condition (can := act) (embodied := fun s => s = true)
-      (intent := fun _ : Bool => w) (before := true) (after := false) (x := x)
-      (fun _ _ h => h) rfl (by decide) rfl⟩
+/-- §98 and remark, first printing, pp. 95–96. Section 98 qualifies compensation by its
+possibility. In the remark Hegel considers destruction and other irreparable injuries. The
+argument keeps the existence of civil redress conditional. -/
+theorem replacementByValue :
+    ∀ (D R : Type) (irreparableInKind : D → Prop) (civilRedress compensates replacesByValue : R →
+      D → Prop), (∀ (r : R) (d : D), (civilRedress r d) → (compensates r d)) → (∀ (r : R) (d : D),
+      (compensates r d) → (irreparableInKind d) → (replacesByValue r d)) → ∀ (d : D),
+      (irreparableInKind d) → (∃ (r : R), (civilRedress r d)) → (∃ (r : R), (civilRedress r d) ∧
+      (replacesByValue r d)) := by
+  intro D R irreparableInKind civilRedress compensates replacesByValue form value d lost redressed
+  obtain ⟨r,h⟩ := redressed
+  exact ⟨r,h,value r d (form r d h) lost⟩
 
--- §§79、93–94。未履行时权原与占有已经分离。任何达到交付结果的
--- 有限程序至少要有一步实际改变占有。不指定这一步是否出于强制。
-theorem external_step {h k : Holding A} {d : Pact A} {ack : A → A → Prop}
-    (done : Settled ack h d k) (held : h.hands = some d.seller)
-    (diff : d.seller ≠ d.buyer) {step : Holding A → Holding A → Prop}
-    {z : Holding A} (run : Develops step k z) (received : z.hands = some d.buyer) :
-    ∃ u v, Develops step k u ∧ step u v ∧ u.hands ≠ v.hands ∧ Develops step v z := by
-  obtain ⟨title,gap,_⟩ := title_before_delivery done.2 held diff
-  have change : k.hands ≠ z.hands := fun eq => gap (eq.trans (received.trans title.symm))
-  clear received
-  induction run with
-  | start => exact (change rfl).elim
-  | @advance u v path last ih =>
-    by_cases same : u.hands = v.hands
-    · obtain ⟨i,j,early,act,changed,rest⟩ := ih (fun e => change (e.trans same))
-      exact ⟨i,j,early,act,changed,.advance rest last⟩
-    · exact ⟨u,v,path,last,same,.start⟩
+/-- §99, first printing, p. 96. Hegel distinguishes the will in itself, the negative effect
+for others and the positive existence of the infringement. Removal here means the cancellation
+he describes in relation to the offending will as existent. -/
+theorem existenceOfTheWrongInTheOffendersWill :
+    ∀ (C W : Type) (infringementHasExistence offendersParticularWill : C → W → Prop) (removal
+      rightRestored : C → Prop) (c : C), (∃ (w : W), (infringementHasExistence c w)) → (∀ (w : W),
+      (infringementHasExistence c w) → (offendersParticularWill c w)) → (∀ (w : W),
+      (infringementHasExistence c w) → (offendersParticularWill c w) → (removal c) →
+      (rightRestored c)) → (∃ (w : W), (offendersParticularWill c w) ∧ (infringementHasExistence c
+      w)) ∧ ((removal c) → (rightRestored c)) := by
+  intro C W infringementHasExistence offendersParticularWill removal rightRestored c positive only restoration
+  obtain ⟨w,h⟩ := positive
+  have offender := only w h
+  exact ⟨⟨w,offender,h⟩,restoration w h offender⟩
 
-/-! §§81–82、93–94、97–98，第86–88、92–96页。针对单纯占有的改变，
-在保留权原且最终占有须符合权原的条件下，结果唯一。该结果可能只
-是第一次完成给付，未必回到事发前的状态。未说明谁有实施恢复的权力。 -/
-theorem adjustment_or_return (h : Holding A) (a : A) :
-    (∀ k, k.title = (dispossess h a).title → k.hands = k.title →
-      k = deliver (dispossess h a)) ∧
-    (deliver (dispossess h a) = h ↔ h.hands = h.title) := by
-  constructor
-  · rintro ⟨t,o⟩ title hands
-    change t = h.title at title
-    change o = t at hands
-    subst o t
-    rfl
-  · exact ⟨fun eq => (congrArg Holding.hands eq).symm,civil_repair h a⟩
+/-- §100, first printing, p. 98. Hegel says the law is acknowledged in the action itself. The
+normative passage from this recognition to permissible subsumption is an explicit premise. No
+subsequent assent by the offender is assumed. -/
+theorem lawAcknowledgedInTheDeed :
+    ∀ (A D L : Type) (deedAsRational : A → D → Prop) (laysDown : D → L → Prop)
+      (acknowledgesForSelf mayBeSubsumed : A → L → Prop) (a : A) (d : D), (deedAsRational a d) →
+      (∀ (i : A) (x : D), (deedAsRational i x) → (∃ (l : L), (laysDown x l) ∧ (acknowledgesForSelf
+      i l))) → (∀ (i : A) (l : L), (acknowledgesForSelf i l) → (mayBeSubsumed i l)) → (∃ (l : L),
+      (laysDown d l) ∧ (acknowledgesForSelf a l) ∧ (mayBeSubsumed a l)) := by
+  intro A D L deedAsRational laysDown acknowledgesForSelf mayBeSubsumed a d act general subsume
+  obtain ⟨l,given,ack⟩ := general a d act
+  exact ⟨l,given,ack,subsume a l ack⟩
 
--- §§95–96。对于同一物，两项判断都排除甲的特定主张。一项仍使甲有
--- 可能取得另一物，另一项在本模型的所有分配中一概排除甲。此处只给
--- 权利能力一个可检验的必要条件，拒绝一次主张不能决定这一条件。
-def CanHold (permitted : (X → Option A) → Prop) (a : A) :=
-  ∃ f, permitted f ∧ ∃ x, f x = some a
+/-- §101 and remark, first printing, pp. 99–101. Hegel mentions theft, robbery, fines and
+imprisonment. What they have in common makes comparison possible. Finding an approximation to
+equal value is the further task he assigns to the understanding. -/
+theorem comparabilityInRespectOfInjury :
+    ∀ (A : Type) (injury : A → Prop) (sameSpecificForm comparableInValue : A → A → Prop) (theft
+      fine : A), (injury theft) → (injury fine) → ¬sameSpecificForm theft fine → (∀ (a b : A),
+      (injury a) → (injury b) → (comparableInValue a b)) → (comparableInValue theft fine) ∧
+      ¬sameSpecificForm theft fine := by
+  intro A injury sameSpecificForm comparableInValue theft fine taken penalty unlike compare
+  exact ⟨compare theft fine taken penalty,unlike⟩
 
-theorem denial_and_capacity {a b : A} (diff : a ≠ b) :
-    ∃ narrow wide : (Bool → Option A) → Prop,
-      (∀ f, narrow f → f false ≠ some a) ∧ (∀ f, wide f → f false ≠ some a) ∧
-      CanHold narrow a ∧ ¬ CanHold wide a ∧ CanHold wide b := by
-  refine ⟨fun f => f false = some b,fun f => ∀ i, f i = some b,
-    fun f e h => diff (Option.some.inj (h.symm.trans e)),
-    fun f e h => diff (Option.some.inj (h.symm.trans (e false))),
-    ⟨fun i => if i then some a else some b,rfl,true,rfl⟩,?_,
-    ⟨fun _ => some b,fun _ => rfl,true,rfl⟩⟩
-  rintro ⟨f,all,i,mine⟩
-  exact diff (Option.some.inj (mine.symm.trans (all i)))
+/-- §102, first printing, pp. 101–102. Section 102 locates the contradiction in the way the
+wrong is undone. The expression newInjury records the injury made by that very act. Whether
+another party goes on to avenge it is a further matter. -/
+theorem revengeAsANewInjury :
+    ∀ (I A : Type) (revengeFor : A → I → Prop) (retributive justInContent privateAct : A → Prop)
+      (newInjury : A → I → Prop), (∀ (a : A), (retributive a) → (justInContent a)) → (∀ (a : A) (i
+      : I), (revengeFor a i) → (privateAct a)) → (∀ (a : A) (i : I), (revengeFor a i) →
+      (privateAct a) → (∃ (j : I), (newInjury a j))) → ∀ (a : A) (i : I), (revengeFor a i) →
+      (retributive a) → (justInContent a) ∧ (∃ (j : I), (newInjury a j)) := by
+  intro I A revengeFor retributive justInContent privateAct newInjury content privateWill injury a i h pays
+  exact ⟨content a pays,injury a i h (privateWill a i h)⟩
 
-/-! §§63、77、98。所毁之物不复存在。同类量的顺序在两种尺度下相同，
-替代物是否足值仍会变化。这里赋两类物以不同权重，不从可计价推出
-一切损失都有等值替代品。 -/
-theorem value_replacement :
-    let destroyed := (true,1)
-    let stock := fun x : Bool × Nat => x = (false,2)
-    (¬ stock destroyed) ∧
-    (∀ p k m n, m ≤ n → Scale p (k,m) ≤ Scale p (k,n)) ∧
-    (∃ x, stock x ∧ Scale true x = Scale true destroyed) ∧
-    ¬ ∃ x, stock x ∧ Scale false x = Scale false destroyed := by
-  intro destroyed stock
-  refine ⟨by decide,comparison_needs_scale.1,⟨_,rfl,by decide⟩,?_⟩
-  rintro ⟨_,rfl,eq⟩
-  exact (by decide : Scale false (false,2) ≠ Scale false (true,1)) eq
-
-/-! §§99–100。设两种处置的预防效果完全一样，只问承受者是否做过
-该行为。效果不能挑出负责者。这是按本人的行为归责的必要检验，
-不表明对做过该行为的人施加某项处分就正当。 -/
-theorem effects_and_attribution {effect : A → X} {actor other : A}
-    (different : actor ≠ other) (same : effect actor = effect other) :
-    ¬ Expresses effect (fun i => i = actor) ∧
-    ¬ ∃ choose : X → A, ∀ i, choose (effect i) = i := by
-  refine ⟨lost_distinction (p := fun i => i = actor) same rfl (Ne.symm different),?_⟩
-  rintro ⟨choose,correct⟩
-  exact different ((correct actor).symm.trans ((congrArg choose same).trans (correct other)))
-
-/-! §100。把行为中所立的法则暂读成一条经互换人名仍适用的关系。
-这项补设能把行为人也置于对象位置，却决定不了法则的全部适用范围。
-更未证明行为人本人承认这种法则或特定刑罚。 -/
-def NameIndependent [DecidableEq A] (law : A → A → Prop) :=
-  ∀ a b i j, law i j → law (Exchange a b i) (Exchange a b j)
-
-theorem inverse_application [DecidableEq A] {a b : A} (diff : a ≠ b) :
-    (∀ law : A → A → Prop, NameIndependent law → law a b → law b a) ∧
-    (∃ r s : A → A → Prop, NameIndependent r ∧ NameIndependent s ∧
-      r a b ∧ s a b ∧ ¬ r a a ∧ s a a) := by
-  constructor
-  · intro law rename act
-    simpa [Exchange,Ne.symm diff] using rename a b a b act
-  · refine ⟨fun i j => i ≠ j,fun _ _ => True,?_,fun _ _ _ _ _ => trivial,
-      diff,trivial,fun h => h rfl,trivial⟩
-    intro u v i j different equal
-    have twice : ∀ z, Exchange u v (Exchange u v z) = z := by
-      intro z
-      unfold Exchange
-      split <;> split <;> simp_all
-    exact different ((twice i).symm.trans ((congrArg (Exchange u v) equal).trans (twice j)))
-
--- §101附释。用离散尺度检验“逼近”能否确定唯一结果。可选量限于非负偶数。
--- 任意正奇数都有两个不同的最近项，连采取最近项的补设也不能唯一选定。
-def distance (x y : Nat) := (x - y) + (y - x)
-
-theorem two_best_approximations (n : Nat) :
-    let target := 2*n + 1
-    (∀ i, 2*i ≠ target) ∧ 2*n ≠ 2*(n+1) ∧
-      ∀ i, distance target (2*n) ≤ distance target (2*i) ∧
-        distance target (2*(n+1)) ≤ distance target (2*i) := by
-  intro target
-  unfold distance
-  refine ⟨fun i => ?_,?_,fun i => ?_⟩ <;> omega
-
--- §§102–103。旧结论只说每一轮都有侵害主张。两方的位置互换
--- 两次就返回原状，故若只按双方位置评价，不可能每次报复都严格减少未结事项。
-theorem retaliation_cycle {a b : A} (diff : a ≠ b)
-    {injury : A → A → Prop} (first : injury a b)
-    (recurs : ∀ i j, injury i j → injury j i) :
-    (∀ n, injury (grievance (a,b) n).1 (grievance (a,b) n).2) ∧
-    (∀ n, grievance (a,b) (n+2) = grievance (a,b) n) ∧
-    grievance (a,b) 0 ≠ grievance (a,b) 1 ∧
-    ¬ ∃ rank : A × A → Nat, ∀ n, rank (grievance (a,b) (n+1)) < rank (grievance (a,b) n) := by
-  refine ⟨repeated_revenge first recurs,fun _ => rfl,
-    fun eq => diff (congrArg Prod.fst eq),?_⟩
-  rintro ⟨rank,lower⟩
-  exact Nat.lt_irrefl _ (Nat.lt_trans (lower 1) (lower 0))
-
-/-! §§103–104，第102–104页，回读 §§7、21、35。把“使自己的人格成为
-对象”暂写成可对自己的人格作一项决断，与在个案中恢复某人权原区别。
-两种可设定范围在每项恢复行动上完全相同，连从撤回到重作这项决断
-的历程也都有。只观察此类决断仍不能确认前一种能力。 -/
-inductive Aim (A : Type) where
-  | restore (owner : A)
-  | personality (person : A)
-
-def Available (can : A → Aim A → Prop) (i : A) (x : Aim A) :=
-  Develops (Volition can) ⟨i,none⟩ ⟨i,some x⟩
-
-theorem judgment_and_self_relation (a : A) :
-    ∃ broad narrow : A → Aim A → Prop,
-      (∀ i j, Available broad i (.restore j) ∧ Available narrow i (.restore j)) ∧
-      Available broad a (.personality a) ∧ ¬ Available narrow a (.personality a) ∧
-      ¬ Expresses (fun rule : A → Aim A → Prop => fun i j => Available rule i (.restore j))
-        (fun rule => Available rule a (.personality a)) := by
-  let broad := fun (_ : A) (_ : Aim A) => True
-  let narrow := fun (_ : A) (x : Aim A) => ∃ j, x = Aim.restore j
-  have both : ∀ i j, Available broad i (.restore j) ∧ Available narrow i (.restore j) :=
-    fun i j => ⟨.advance .start (.posit i _ trivial),.advance .start (.posit i _ ⟨j,rfl⟩)⟩
-  have pos : Available broad a (.personality a) := .advance .start (.posit a _ trivial)
-  have neg : ¬ Available narrow a (.personality a) := by
-    intro path
-    obtain ⟨_,eq⟩ := (free_determinations.mp path).2 _ rfl
-    cases eq
-  refine ⟨broad,narrow,both,pos,neg,lost_distinction
-    (p := fun rule => Available rule a (.personality a)) ?_ pos neg⟩
-  funext i j
-  exact propext ⟨fun _ => (both i j).2,fun _ => (both i j).1⟩
+/-- §§103–105, first printing, pp. 102–105. In §104 personality, which the will simply is in
+abstract right, becomes its object. Section 105 calls the determination of the person as
+subject a result of this reflection. The proof records that the same will and personality
+occur throughout. -/
+theorem thePersonalityOfTheWillAsItsObject :
+    ∀ (W P : Type) (personalityOf takesAsObject : W → P → Prop) (reflected subject : W → Prop), (∀
+      (w : W), (reflected w) → (∃ (p : P), (personalityOf w p))) → (∀ (w : W) (p : P), (reflected
+      w) → (personalityOf w p) → (takesAsObject w p)) → (∀ (w : W) (p : P), (reflected w) →
+      (personalityOf w p) → (takesAsObject w p) → (subject w)) → ∀ (w : W), (reflected w) →
+      (subject w) ∧ (∃ (p : P), (personalityOf w p) ∧ (takesAsObject w p)) := by
+  intro W P personalityOf takesAsObject reflected subject has own principle w back
+  obtain ⟨p,h⟩ := has w back
+  have relates := own w p back h
+  exact ⟨principle w p back h relates,p,h,relates⟩
 
 end PhilosophyLean.RightDevelopment.Wrong
 
@@ -3540,651 +3064,467 @@ end PhilosophyLean.Spirit.InvertedWorld
 
 namespace PhilosophyLean.RightDevelopment.Morality
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.Wrong
-open PhilosophyLean.RightDevelopment.Contract
-open PhilosophyLean.RightDevelopment.Personality
-open PhilosophyLean.RightDevelopment.Execution
+/-- §§105–106, first printing, pp. 105–106. In §105 the will reflects into itself and the
+person is determined as a subject. The last sentence of §106 states a necessary condition of
+actuality. The existential quantifier carries along the will in which freedom has its
+existence. -/
+theorem actualityInSubjectiveWill :
+    ∀ (F W : Type) (actual : F → Prop) (inWill : F → W → Prop) (subjective selfRelated : W →
+      Prop), (∀ (f : F), (actual f) → (∃ (w : W), (inWill f w) ∧ (subjective w))) → (∀ (w : W),
+      (subjective w) → (selfRelated w)) → ∀ (f : F), (actual f) → (∃ (w : W), (inWill f w) ∧
+      (selfRelated w)) := by
+  intro F W actual inWill subjective selfRelated onlyIn reflects f h
+  obtain ⟨w,there,subj⟩ := onlyIn f h
+  exact ⟨w,there,reflects w subj⟩
 
-variable {A X Y W M : Type}
+/-- §§107–108, first printing, pp. 106–107. The two predicates for what is the will's own and
+how it is present to itself there unfold the final clause of §107. Acknowledgement here is
+construed under this right. Section 108 leaves conformity with the concept of will as a
+demand. -/
+theorem whatTheWillAcknowledgesAsItsOwn :
+    ∀ (W C : Type) (acknowledges itsOwn findsItselfIn : W → C → Prop), (∀ (w : W) (c : C),
+      (acknowledges w c) → (itsOwn w c)) → (∀ (w : W) (c : C), (itsOwn w c) → (findsItselfIn w c))
+      → ∀ (w : W) (c : C), ¬findsItselfIn w c → ¬acknowledges w c := by
+  intro W C acknowledges itsOwn findsItselfIn right present w c absent ack
+  exact absent (present w c (right w c ack))
 
-/-! 题名页署 1821 的初印本。§§105–108，第105–107页。回读 §§21、75、
-81、86、89、103–104。先限定在一物的归属。把 §104 的自我关系沿用为
-本人能将自己的人格作为决断对象。另要求同一判断办法在每个案件中
-都按权原给出裁决，且每项肯定裁决都能成为本人的决断。两项是解释
-所加的检验，仍弱于以普遍者本身为目的，更不把读到权原等同于承认法。 -/
-def Adjudicable (can : A → Aim A → Prop) (i : A) (view : Holding A → Y) :=
-  Available can i (.personality i) ∧
-    ∃ judge : Y → A → Prop, ∀ h b,
-      (judge (view h) b ↔ h.title = some b) ∧
-      (judge (view h) b → Available can i (.restore b))
+/-- §§109–110, first printing, pp. 107–108. The content that stays the same through the change
+of form is called the purpose in §109. Section 110 adds that I am present to myself in it even
+insofar as it has acquired external objectivity. Only what counts as execution of that purpose
+is included. -/
+theorem theSameContentAsInnerAndExecutedPurpose :
+    ∀ (W I E C : Type) (inner : I → C) (outer : E → C) (purposeOf : W → I → Prop) (executes : E →
+      I → Prop) (mineInExecution : W → E → Prop), (∀ (e : E) (i : I), (executes e i) → (outer e) =
+      (inner i)) → (∀ (w : W) (i : I) (e : E), (purposeOf w i) → (executes e i) → (mineInExecution
+      w e)) → ∀ (w : W) (i : I), (purposeOf w i) → (∃ (e : E), (executes e i)) → (∃ (e : E),
+      (executes e i) ∧ (mineInExecution w e) ∧ (inner i) = (outer e)) := by
+  intro W I E C inner outer purposeOf executes mineInExecution retained mine w i aim realized
+  obtain ⟨e,done⟩ := realized
+  exact ⟨e,done,mine w i e aim done,(retained e i done).symm⟩
 
-theorem adjudication_conditions (can : A → Aim A → Prop) (i : A)
-    (view : Holding A → Y) :
-    Adjudicable can i view ↔ Available can i (.personality i) ∧
-      (∀ b, Available can i (.restore b)) ∧
-      ∀ h k, view h = view k → h.title = k.title := by
-  constructor
-  · rintro ⟨self,judge,ok⟩
-    have exactOwner : ∀ h k, view h = view k → ∀ b, h.title = some b → k.title = some b := by
-      intro h k same b own
-      apply (ok k b).1.mp
-      rw [← same]
-      exact (ok h b).1.mpr own
-    refine ⟨self,fun b => (ok ⟨some b,none⟩ b).2 ((ok _ _).1.mpr rfl),?_⟩
-    intro h k eq
-    cases e : h.title with
-    | some b => exact (exactOwner h k eq b e).symm
-    | none =>
-      cases f : k.title with
-      | none => rfl
-      | some b => exact e.symm.trans (exactOwner k h eq.symm b f)
-  · rintro ⟨self,canRestore,info⟩
-    refine ⟨self,fun v b => ∃ h, view h = v ∧ h.title = some b,?_⟩
-    intro h b
-    exact ⟨⟨fun ⟨k,eq,has⟩ => (info h k eq.symm).trans has,
-      fun has => ⟨h,rfl,has⟩⟩,fun _ => canRestore b⟩
+/-- §§108, 111, first printing, pp. 107, 108–109. Hegel places both clauses in §111, linking
+the second to the still formal character of subjective will. A possibility is registered by a
+case left open for this content. The argument makes no claim of actual failure. -/
+theorem adequacyAsADemand :
+    ∀ (C S : Type) (contentOfFormalWill oughtToConform : C → Prop) (possible conforms : C → S →
+      Prop), (∀ (c : C), (contentOfFormalWill c) → (oughtToConform c)) → (∀ (c : C),
+      (contentOfFormalWill c) → (∃ (s : S), (possible c s) ∧ ¬conforms c s)) → ∀ (c : C),
+      (contentOfFormalWill c) → (oughtToConform c) ∧ ¬(∀ (s : S), (possible c s) → (conforms c s)) := by
+  intro C S contentOfFormalWill oughtToConform possible conforms demand mayFail c h
+  obtain ⟨s,p,n⟩ := mayFail c h
+  exact ⟨demand c h,fun all => n (all s p)⟩
 
--- §86 的争讼例。两个失败各自成立。主体的范围再广也不能让主张名单
--- 补足信息。把权原直接给他也不能从所有个案裁决推出自我关系。
-theorem two_limits {a b : A} (diff : a ≠ b) (x : X) :
-    ∃ u v : A → Aim A → Prop, (∀ j, Available v a (.restore j)) ∧
-      Adjudicable u a Holding.title ∧ ¬ Adjudicable v a Holding.title ∧
-      ¬ Adjudicable u a Claim := by
-  obtain ⟨u,v,both,self,no,_⟩ := judgment_and_self_relation a
-  obtain ⟨h,k,_,_,same,ne,_⟩ := parties_alone_inconclusive diff x
-  exact ⟨u,v,fun j => (both a j).2,(adjudication_conditions _ _ _).mpr
-    ⟨self,fun j => (both a j).1,fun _ _ e => e⟩,fun trial => no trial.1,
-    fun trial => ne (((adjudication_conditions _ _ _).mp trial).2.2 h k same)⟩
+/-- §§110–113, first printing, pp. 108–110. The relation to others in §112 arises in giving
+the purpose an existence beyond my immediate individuality. Section 113 collects the three
+determinations of action. The proof preserves their common bearer and leaves the content of
+the relation to others open. -/
+theorem actionKnownAsMineAndRelatedToOtherWills :
+    ∀ (W A : Type) (actionOf knownAsMine relatedToOthers : W → A → Prop) (hasOught : A → Prop), (∀
+      (w : W) (a : A), (actionOf w a) → (knownAsMine w a) ∧ (hasOught a)) → (∀ (w : W) (a : A),
+      (actionOf w a) → (relatedToOthers w a)) → ∀ (w : W), (∃ (a : A), (actionOf w a)) → (∃ (a :
+      A), (actionOf w a) ∧ (knownAsMine w a) ∧ (hasOught a) ∧ (relatedToOthers w a)) := by
+  intro W A actionOf knownAsMine relatedToOthers hasOught first other w someAct
+  obtain ⟨a,act⟩ := someAct
+  exact ⟨a,act,(first w a act).1,(first w a act).2,other w a act⟩
 
-/-! §§109–110，第107–108页。回接 §§8–9。原有执行关系固定同一张
-目标清单。增列历史记录 h，记录行动者通过手段达到该目的，与只读出
-终局是否符合清单区分。知道它出自自己这项要求，此处仅检验能否区分
-两种来历。发生过的事件能否被行动者本人所知还待 §117。 -/
-def DoneBy (use : A → List X → W → M → W → Prop) (holds : W → X → Prop)
-    (a : A) (g : List X) (w : W) (h : History W) : Prop :=
-  ∃ u m, u ∈ h.earlier ∧ use a g w m u ∧ Develops (Act use a g) u h.result ∧
-    Meets holds g h.result
+/-- §115 and remark, first printing, pp. 112–113. In the remark the French Revolution is the
+example of a rich event. Hegel allows a condition, ground or cause of one circumstance to
+count as having contributed. This is the broad use of Schuld at the start of the discussion. -/
+theorem circumstancesOfAnEvent :
+    ∀ (E C M : Type) (circumstanceOf : C → E → Prop) (contributesTo : M → C → Prop) (hasAShare : M
+      → E → Prop) (e : E), (∀ (m : M) (c : C), (circumstanceOf c e) → (contributesTo m c) →
+      (hasAShare m e)) → (∃ (m n : M) (c d : C), m ≠ n ∧ (circumstanceOf c e) ∧ (circumstanceOf d
+      e) ∧ (contributesTo m c) ∧ (contributesTo n d)) → ¬(∃ (m : M), ∀ (n : M), (hasAShare n e) →
+      n = m) := by
+  intro E C M circumstanceOf contributesTo hasAShare e share several unique
+  obtain ⟨m,n,c,d,diff,ce,de,mc,nd⟩ := several
+  obtain ⟨one,only⟩ := unique
+  exact diff ((only m (share m c ce mc)).trans (only n (share n d de nd)).symm)
 
-theorem purpose_and_origin {can : A → List X → Prop}
-    {use : A → List X → W → M → W → Prop} {holds : W → X → Prop}
-    {a : A} {g : List X} {w : W}
-    (decision : Develops (Volition can) ⟨a,none⟩ ⟨a,some g⟩)
-    (openTask : ¬ Meets holds g w)
-    (means : ∀ goal, can a goal → ∀ u x, x ∈ goal →
-      ∃ v, Act use a goal u v ∧ holds v x ∧ ∀ y, y ∈ goal → holds u y → holds v y) :
-    (∃ h, DoneBy use holds a g w h ∧ Meets holds g h.result) ∧
-    ¬ Expresses History.result (DoneBy use holds a g w) := by
-  obtain ⟨m,u,v,first,rest,hit⟩ := subjective_to_objective decision openTask means
-  have done : DoneBy use holds a g w ⟨[u],v⟩ :=
-    ⟨u,m,.head _,first,rest,hit⟩
-  refine ⟨⟨_,done,hit⟩,lost_distinction (a := ⟨[u],v⟩) (b := ⟨[],v⟩) rfl done ?_⟩
-  rintro ⟨_,_,mem,_⟩
-  cases mem
+/-- §116, first printing, p. 113. The first premise restricts the case to the operation of the
+thing itself. The degree to which it is subject to my control and attention matters for the
+burden that falls on me. No formula for calculating the burden is given. -/
+theorem harmCausedByMyThings :
+    ∀ (A X H D : Type) (owner : A → X → Prop) (causedBy : H → X → Prop) (myOwnDeed : A → H → Prop)
+      (scopeOfControl : A → X → D) (chargedInViewOf : A → H → D → Prop), (∀ (a : A) (x : X) (h :
+      H), (owner a x) → (causedBy h x) → ¬myOwnDeed a h) → (∀ (a : A) (x : X) (h : H), (owner a x)
+      → (causedBy h x) → (chargedInViewOf a h ((scopeOfControl a x)))) → ∀ (a : A) (h : H), (∃ (x
+      : X), (owner a x) ∧ (causedBy h x)) → ¬myOwnDeed a h ∧ (∃ (x : X), (owner a x) ∧ (causedBy h
+      x) ∧ (chargedInViewOf a h ((scopeOfControl a x)))) := by
+  intro A X H D owner causedBy myOwnDeed scopeOfControl chargedInViewOf external charge a h arose
+  obtain ⟨x,own,cause⟩ := arose
+  exact ⟨external a x h own cause,x,own,cause,charge a x h own cause⟩
 
-/-! §§111–113，第108–111页。§112 附释的三义。以让渡活动检验前两义
-和合意的限度。按 §75 的限制，即使每个人都同意且实际交付，连能否
-让渡也还有待审查。只比较§67两项服务。勿把普遍主体性解成人人签字。 -/
-theorem delivery_and_approval {a b : A} {ack : A → A → Prop}
-    (recognition : Mutual ack a b) :
-    let h : Holding A := ⟨some a,some a⟩
-    ∃ u v : Bool → Prop, (∃ k, Settled ack h (service a b u) k) ∧
-      (∃ k, Settled ack h (service a b v) k) ∧
-      let d := service a b (fun t => u t ∨ v t)
-      let seen := dispossess h b
-      (∀ i, d.consents i) ∧ seen.hands = some b ∧
-      ¬ ∃ k, Transfer h d k ∧ (deliver k).hands = seen.hands := by
-  intro h
-  obtain ⟨u,v,l,r,all,_,no⟩ := unanimity_and_scope recognition
-  exact ⟨u,v,l,r,all,rfl,fun ⟨k,t,_⟩ => no ⟨k,t⟩⟩
+/-- §117, first printing, p. 113. Hegel allows the circumstances to contain more than the
+agent represented. Here d picks out what in the deed is at issue, and presupposes relates just
+this aspect to what must be known for it. The conclusion is limited to this aspect. -/
+theorem knowledgeOfThePresuppositions :
+    ∀ (A D C : Type) (imputed withinPurpose : A → D → Prop) (presupposes : D → C → Prop)
+      (knownInPurpose : A → C → Prop), (∀ (a : A) (d : D), (imputed a d) → (withinPurpose a d)) →
+      (∀ (a : A) (d : D) (c : C), (withinPurpose a d) → (presupposes d c) → (knownInPurpose a c))
+      → ∀ (a : A) (d : D), (∃ (c : C), (presupposes d c) ∧ ¬knownInPurpose a c) → ¬imputed a d := by
+  intro A D C imputed withinPurpose presupposes knownInPurpose right knows a d missing h
+  obtain ⟨c,required,unknown⟩ := missing
+  exact unknown (knows a d c (right a d h) required)
 
--- 从 §38 的禁止到 §113 的积极关系。合约已成立，§81 的让与人
--- 仍能撤回交付的决断。取对方实际取得占有为此例中的积极目的。
--- 所有决断都满足只管权原的消极限制，只有一部分使人得到物。
-theorem abstention_and_performance {h k : Holding A} {d : Pact A}
-    {ack : A → A → Prop} (done : Settled ack h d k) (held : h.hands = some d.seller)
-    (diff : d.seller ≠ d.buyer) (can : A → Bool → Prop) (able : can d.seller true) :
-    let acts := fun s => Develops (Volition can) ⟨d.seller,none⟩ s
-    let respects := fun s => RespectsOthers d.seller (fun _ : Unit => k.title)
-      (fun _ => (outcome k s).title) (fun _ => False)
-    (∀ s, respects s) ∧ ∃ s, acts s ∧ (outcome k s).hands = some d.buyer ∧
-      acts (abstractFrom s) ∧ (outcome k (abstractFrom s)).hands ≠ some d.buyer := by
-  intro acts respects
-  obtain ⟨reach,secure,revocable⟩ := compliance_after_stipulation done held diff can
-  obtain ⟨s,path,got⟩ := reach.mpr able
-  obtain ⟨back,missing⟩ := revocable s path
-  have owner := (title_before_delivery done.2 held diff).1
-  exact ⟨fun t _ _ eq _ _ => ((secure t).trans owner.symm).trans eq,
-    s,path,got,back,fun eq => missing (eq.trans (secure _).symm)⟩
+/-- §§117–118 and §118 remark, first printing, pp. 113–115. Oedipus appears at the end of the
+remark. Hegel says that heroic self-consciousness has not yet reflected on the distinction
+between the entire deed and action in relation to purpose and knowledge. The second premise
+comes from §117. The comparison is conditional on an aspect that exceeds the purpose. -/
+theorem theWholeDeedInHeroicSelfConsciousness :
+    ∀ (A D C : Type) (heroic : A → Prop) (deedOf : D → A → Prop) (belongsTo : C → D → Prop)
+      (takesOn withinPurpose imputedUnderRightOfKnowledge : A → C → Prop), (∀ (a : A) (d : D),
+      (heroic a) → (deedOf d a) → (∀ (c : C), (belongsTo c d) → (takesOn a c))) → (∀ (a : A) (c :
+      C), (imputedUnderRightOfKnowledge a c) → (withinPurpose a c)) → ∀ (a : A) (d : D), (heroic
+      a) → (deedOf d a) → (∃ (c : C), (belongsTo c d) ∧ ¬withinPurpose a c) → (∃ (c : C), (takesOn
+      a c) ∧ ¬imputedUnderRightOfKnowledge a c) := by
+  intro A D C heroic deedOf belongsTo takesOn withinPurpose imputedUnderRightOfKnowledge whole limit a d h mine part
+  obtain ⟨c,hd,outside⟩ := part
+  exact ⟨c,whole a d h mine c hd,fun charged => outside (limit a c charged)⟩
 
-/-! §§115–117，第112–113页。§115 的抽象 Schuld 可说到每个有贡献的
-条件。用一组共同必要的条件作例，不从中选定意志主体。§116 物致损
-的负担另论。以可支配或可留意的方面的包含次序读“较多或较少”，
-不用它定赔偿量，也不把所有者本人列为直接行事者。 -/
-def Needed (event : (X → Prop) → Prop) (x : X) :=
-  event (fun _ => True) ∧ ¬ event (fun y => y ≠ x)
+/-- §118 and remark, first printing, pp. 113–114. The premise concerns what Hegel calls
+remote, foreign consequences. He immediately discusses the indeterminacy in distinguishing
+necessary and contingent effects in the finite world. The proof presumes a consequence has
+already been identified as foreign. -/
+theorem consequencesAndExternalForces :
+    ∀ (A C : Type) (consequence itsOwn addedFromOutside chargeable : A → C → Prop), (∀ (a : A) (c
+      : C), (addedFromOutside a c) → (consequence a c) ∧ ¬itsOwn a c) → (∀ (a : A) (c : C),
+      (chargeable a c) → (itsOwn a c)) → ∀ (a : A), (∃ (c : C), (addedFromOutside a c)) → (∃ (c :
+      C), (consequence a c) ∧ ¬chargeable a c) := by
+  intro A C consequence itsOwn addedFromOutside chargeable foreignEffect limit a extra
+  obtain ⟨c,e⟩ := extra
+  obtain ⟨effect,alien⟩ := foreignEffect a c e
+  exact ⟨c,effect,fun attributed => alien (limit a c attributed)⟩
 
-theorem plural_conditions {i j : X} (diff : i ≠ j) :
-    ∃ event : (X → Prop) → Prop, (∀ x, Needed event x) ∧
-      ¬ ∃ unique, ∀ x, Needed event x → x = unique := by
-  let event := fun p : X → Prop => ∀ y, p y
-  have all : ∀ x, Needed event x := fun x => ⟨fun _ => trivial,fun h => h x rfl⟩
-  exact ⟨event,all,fun ⟨_,only⟩ => diff ((only _ (all i)).trans (only _ (all j)).symm)⟩
-
-def Burden (h : Holding A) (a : A) (control damage : X → Prop) (x : X) :=
-  h.title = some a ∧ control x ∧ damage x
-
-theorem liability_for_things {h : Holding A} {a : A} (owns : h.title = some a)
-    (u v : X → Prop) :
-    (∀ damage x, Burden h a u damage x → Burden h a v damage x) ↔ ∀ x, u x → v x := by
-  constructor
-  · intro incl x ux
-    exact (incl (fun _ => True) x ⟨owns,ux,trivial⟩).2.1
-  · rintro incl _ x ⟨owner,ctrl,loss⟩
-    exact ⟨owner,incl x ctrl,loss⟩
-
-/-! §§117–118，第113–115页。用一批未被当事人的表象排除的处境刻画
-知其前提。真实处境须在内。requires x c 记录把改变 x 按某一描述归给
-意志所需的事实。不同的可能处境可以让同一实际结果取得不同描述。
-不将“凡事先预见的都该归责”放进定义，仍需 §118 的内在联系。 -/
-def FactsKnown (possible : W → Prop) (fact : W → X → Prop) (requires : Y → X → Prop)
-    (y : Y) := ∀ w, possible w → ∀ x, requires y x → fact w x
-
-def AsDeed (change intrinsic : Y → Prop) (possible : W → Prop)
-    (fact : W → X → Prop) (requires : Y → X → Prop) : Deed Y :=
-  ⟨change,intrinsic,FactsKnown possible fact requires⟩
-
-theorem what_was_known {change intrinsic : Y → Prop} {possible : W → Prop}
-    {fact : W → X → Prop} {requires : Y → X → Prop} {w : W} (actual : possible w)
-    {y : Y} (occurs : change y) (own : intrinsic y) :
-    (Imputed (AsDeed change intrinsic possible fact requires) y →
-      ∀ x, requires y x → fact w x) ∧
-    (¬ Imputed (AsDeed change intrinsic possible fact requires) y ↔
-      ∃ v x, possible v ∧ requires y x ∧ ¬ fact v x) := by
-  refine ⟨fun attributed => attributed.2.2 w actual, ?_⟩
-  constructor
-  · intro no
-    apply Classical.byContradiction
-    intro none
-    exact no ⟨occurs,own,fun v hv x hx =>
-      Classical.byContradiction fun missing => none ⟨v,x,hv,hx,missing⟩⟩
-  · rintro ⟨v,x,hv,hx,missing⟩ h
-    exact missing (h.2.2 v hv x hx)
-
--- §89 与 §117。出让人有权与否不见于物在谁手上。把真实的权原
--- 连同占有纳入受让人所知的范围，才会排除这里的另一种处境。
-theorem circumstances_of_purchase {d : Pact A} (yes : Agreed d) (free : d.alienable)
-    (diff : d.seller ≠ d.buyer) :
-    let h : Holding A := ⟨some d.seller,some d.seller⟩
-    let fact := fun k (_ : Unit) => ∃ v, Transfer k d v
-    let act := fun view : Holding A → Prop =>
-      AsDeed (fun _ : Unit => True) (fun _ => True) view fact (fun _ _ => True)
-    (∃ v, Transfer h d v) ∧ Imputed (act (fun k => k.title = h.title)) () ∧
-      ¬ Imputed (act (fun k => k.hands = h.hands)) () := by
-  intro h fact act
-  obtain ⟨same,ok,defect,_⟩ := two_defects yes free diff 0
-  exact ⟨⟨_,ok⟩,⟨trivial,trivial,fun _ eq _ _ => ⟨_,.contract ⟨eq,yes,free⟩⟩⟩,
-    fun attr => defect (attr.2.2 _ same.symm () trivial)⟩
-
-/-! §118及附释。后果的“内在”与“外加”无法仅按时间先后划分。
-补设内在展开只能沿 r，外来干预另由 s 给出。凡自起点可经 r 或 s
-到达的改变，若非内在展开，则途中一定有一次外来干预越出内在范围。
-反向不要求有过干预就不能由行动本身达到。 -/
-def Consequences (r s : X → X → Prop) (x : X) (knew : X → Prop) : Deed X :=
-  ⟨Develops (fun u v => r u v ∨ s u v) x, Develops r x, knew⟩
-
-theorem external_intervention {r s : X → X → Prop} {x y : X} {knew : X → Prop}
-    (occurs : (Consequences r s x knew).changed y)
-    (outside : ¬ (Consequences r s x knew).inherent y) :
-    ∃ u v, Develops r x u ∧ s u v ∧ ¬ Develops r x v ∧
-      Develops (fun a b => r a b ∨ s a b) v y := by
-  change Develops (fun a b => r a b ∨ s a b) x y at occurs
-  change ¬ Develops r x y at outside
-  induction occurs with
-  | start => exact (outside .start).elim
-  | @advance u v _path step ih =>
-    by_cases inside : Develops r x u
-    · rcases step with origin | extra
-      · exact (outside (.advance inside origin)).elim
-      · exact ⟨u,v,inside,extra,outside,.start⟩
-    · obtain ⟨a,b,h,k,d,rest⟩ := ih inside
-      exact ⟨a,b,h,k,d,.advance rest step⟩
-
--- 同一切已发生且所知的改变，两种内在联系各自保留一项不可拒认的
--- 直接改变，却对另一项给出相反判定。此处不从“内在”推出“发生”。
-theorem consequences_alone :
-    ∃ d e : Deed Bool, d.changed = e.changed ∧ d.knew = e.knew ∧
-      Imputed d false ∧ Imputed e false ∧ Imputed d true ∧ ¬ Imputed e true ∧
-      ¬ Expresses (fun a : Deed Bool => (a.changed,a.knew)) (fun a => Imputed a true) := by
-  let d : Deed Bool := ⟨fun _ => True,fun _ => True,fun _ => True⟩
-  let e : Deed Bool := ⟨d.changed,fun i => i = false,d.knew⟩
-  have yes : Imputed d true := ⟨trivial,trivial,trivial⟩
-  have no : ¬ Imputed e true := fun h => nomatch h.2.1
-  exact ⟨d,e,rfl,rfl,⟨trivial,trivial,trivial⟩,⟨trivial,rfl,trivial⟩,yes,no,
-    lost_distinction (a := d) (b := e) rfl yes no⟩
+/-- §118 remark, first printing, p. 114. The remark objects to a principle of disregarding
+consequences. The ground for this objection is that in its immanent consequences the action
+displays its own nature. -/
+theorem consequencesManifestingTheAction :
+    ∀ (A C : Type) (unfolds manifests mayDisregard : A → C → Prop), (∀ (a : A) (c : C), (unfolds a
+      c) → (manifests a c)) → (∀ (a : A) (c : C), (manifests a c) → ¬mayDisregard a c) → ∀ (a :
+      A), (∃ (c : C), (unfolds a c)) → ¬(∀ (c : C), (unfolds a c) → (mayDisregard a c)) := by
+  intro A C unfolds manifests mayDisregard shows matters a one all
+  obtain ⟨c,h⟩ := one
+  exact matters a c (shows a c h) (all c h)
 
 end PhilosophyLean.RightDevelopment.Morality
 
 namespace PhilosophyLean.RightDevelopment.Intention
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.Morality
-open PhilosophyLean.RightDevelopment.Wrong
+/-- §119 remark, first printing, pp. 116–117. Hegel contrasts a bare report of contact with
+one small point and the judgment giving the deed its general predicate. The capacity for
+extension is attributed to the wood in his example. The formalization concerns the character
+of the action, leaving the actual extent of a fire undetermined. -/
+theorem thePointOfWoodOnFire :
+    ∀ (A X : Type) (arson : A → Prop) (ignites includesSpread : A → X → Prop) (wood
+      capableOfSpreading : X → Prop), (∀ (a : A), (arson a) → (∃ (x : X), (wood x) ∧ (ignites a
+      x))) → (∀ (x : X), (wood x) → (capableOfSpreading x)) → (∀ (a : A) (x : X), (arson a) →
+      (ignites a x) → (capableOfSpreading x) → (includesSpread a x)) → ∀ (a : A), (arson a) → (∃
+      (x : X), (ignites a x) ∧ (includesSpread a x)) := by
+  intro A X arson ignites includesSpread wood capableOfSpreading point material nature a act
+  obtain ⟨x,w,fire⟩ := point a act
+  exact ⟨x,fire,nature a x act fire (material x w)⟩
 
-variable {X Y A C : Type}
+/-- §119 remark, first printing, p. 117. The example immediately after the point of wood
+concerns what individuality means in a living being. The restriction to murder is retained in
+the premise connecting the injury to the organ with the injury to life. -/
+theorem injuryToLifeInTheOrgan :
+    ∀ (A X L : Type) (murder : A → Prop) (injures : A → X → Prop) (organOf lifePresentIn : X → L →
+      Prop) (injuresLife : A → L → Prop), (∀ (a : A), (murder a) → (∃ (x : X) (l : L), (injures a
+      x) ∧ (organOf x l))) → (∀ (x : X) (l : L), (organOf x l) → (lifePresentIn x l)) → (∀ (a : A)
+      (x : X) (l : L), (murder a) → (injures a x) → (lifePresentIn x l) → (injuresLife a l)) → ∀
+      (a : A), (murder a) → (∃ (x : X) (l : L), (injures a x) ∧ (organOf x l) ∧ (injuresLife a l)) := by
+  intro A X L murder injures organOf lifePresentIn injuresLife point present harm a h
+  obtain ⟨x,l,wound,organ⟩ := point a h
+  exact ⟨x,l,wound,organ,harm a x l h wound (present x l organ)⟩
 
-/-! §§119–120，第116–118页。Vorsatz 中一般的一面为 Absicht。
-原先的 intentional_kind 假定凡理解某一性质，就知道该性质下全部
-已经出现的内在改变。现在只在实际且内在的改变上检验这个假定。
-当且仅当认识在同类中不随个别项而变，才可按此强读法归责。
-防止以一个过粗的分类或事后所知代替行动者的认识。 -/
-def Core (d : Deed X) (x : X) := d.changed x ∧ d.inherent x
-def Understood (d : Deed X) (kind : X → Y) (k : Y) :=
-  ∃ x, Imputed d x ∧ kind x = k
+/-- §§121–123, first printing, pp. 118–119. Section 122 says a finite end can in turn be
+reduced to a means, and so on without end. The induction constructs a segment of any specified
+length. It assigns no rank to the purposes. Section 123 goes on to the particular content of
+the ends. -/
+theorem finitePurposesAsMeans :
+    ∀ (P : Type) (finiteEnd : P → Prop) (canServe : P → P → Prop) (p : P), (finiteEnd p) → (∀ (q :
+      P), (finiteEnd q) → (∃ (r : P), (finiteEnd r) ∧ (canServe q r))) → ∀ (n : Nat), ∃ (f : Nat →
+      P), (f 0) = p ∧ (finiteEnd ((f n))) ∧ (∀ (i : Nat), i < n → (canServe ((f i)) ((f (i +
+      1))))) := by
+  intro P finiteEnd canServe p hp more n
+  induction n with
+  | zero => exact ⟨fun _ => p,rfl,hp,fun i h => False.elim (Nat.not_lt_zero i h)⟩
+  | succ n ih =>
+    obtain ⟨f,start,last,steps⟩ := ih
+    obtain ⟨r,fin,next⟩ := more (f n) last
+    let g := fun i => if i = n + 1 then r else f i
+    refine ⟨g,?_,?_,?_⟩
+    · simpa [g] using start
+    · simpa [g] using fin
+    · intro i h
+      by_cases eq : i = n
+      · subst i
+        have ne : n ≠ n + 1 := by omega
+        simpa [g,ne] using next
+      · have lt : i < n := by omega
+        have ne : i ≠ n + 1 := by omega
+        have ne' : i + 1 ≠ n + 1 := by omega
+        simpa only [g,if_neg ne,if_neg ne'] using steps i lt
 
-theorem scope_of_kind (d : Deed X) (kind : X → Y) :
-    (∀ y, d.changed y → d.inherent y → Understood d kind (kind y) → d.knew y) ↔
-      ∀ x y, Core d x → Core d y → kind x = kind y → (d.knew x ↔ d.knew y) := by
-  constructor
-  · intro reflect x y hx hy same
-    have forward : ∀ u v, Core d u → Core d v → kind u = kind v → d.knew u → d.knew v := by
-      intro u v hu hv e knew
-      exact (intentional_kind d kind (Understood d kind) reflect e
-        ⟨u,⟨hu.1,hu.2,knew⟩,rfl⟩ hv.1 hv.2).2.2
-    exact ⟨forward x y hx hy same,forward y x hy hx same.symm⟩
-  · rintro all y real own ⟨x,known,e⟩
-    exact (all x y ⟨known.1,known.2.1⟩ ⟨real,own⟩ e).mp known.2.2
+/-- §124 and remark, first printing, pp. 119–121. Hegel expressly rejects the mutual exclusion
+of objective and subjective purposes. He also criticizes the further inference that an
+objective end was merely a means to the satisfaction that accompanied its achievement. The
+proof concerns the first claim. -/
+theorem satisfactionInAValidPurpose :
+    ∀ (A E : Type) (valid : E → Prop) (executes satisfiedIn : A → E → Prop), (∀ (a : A) (e : E),
+      (executes a e) → (valid e) → (satisfiedIn a e)) → ∀ (a : A), (∃ (e : E), (executes a e) ∧
+      (valid e)) → ¬(∀ (e : E), (executes a e) → (satisfiedIn a e) → ¬valid e) := by
+  intro A E valid executes satisfiedIn both a done excludes
+  obtain ⟨e,act,good⟩ := done
+  exact excludes e act (both a e act good) good
 
--- §117 与 §120。凡仍被考虑的处境都有同一行动种类，某项个别前提
--- 却在两者间变动。知道一般性质不意味着已知其下每个细节。
-theorem known_kind_variable_detail :
-    ∃ (d : Deed Bool) (kind : Bool → Unit), (∀ x, Core d x) ∧
-      (∀ k, Understood d kind k) ∧ ¬ Imputed d true ∧
-      ¬ (∀ y, d.changed y → d.inherent y → Understood d kind (kind y) → d.knew y) := by
-  let d := AsDeed (fun _ : Bool => True) (fun _ => True) (fun _ : Bool => True)
-    (fun w x => x = false ∨ w = true) (fun y x => x = y)
-  let kind := fun _ : Bool => ()
-  have known : Imputed d false :=
-    ⟨trivial,trivial,fun _ _ _ e => Or.inl e⟩
-  have unknown : ¬ d.knew true := by
-    intro h
-    rcases h false trivial true rfl with wrong | wrong <;> cases wrong
-  have core : ∀ x, Core d x := fun _ => ⟨trivial,trivial⟩
-  exact ⟨d,kind,core,fun _ => ⟨false,known,rfl⟩,fun h => unknown h.2.2,
-    fun h => unknown (((scope_of_kind d kind).mp h false true (core _) (core _) rfl).mp known.2.2)⟩
+/-- §§125–126, first printing, pp. 121–123. Section 125 expands the particular purpose to the
+welfare of others. Section 126 expressly applies the limit to both. The remark specifies the
+standpoint of formal right and particular welfare from which this claim is made. -/
+theorem welfareAsAnIntention :
+    ∀ (A I : Type) (intentionOf : I → A → Prop) (ownWelfare othersWelfare welfare : I → Prop)
+      (wrong : A → Prop) (justifies : I → A → Prop), (∀ (i : I), (ownWelfare i) ∨ (othersWelfare
+      i) → (welfare i)) → (∀ (a : A) (i : I), (wrong a) → (intentionOf i a) → (welfare i) →
+      ¬justifies i a) → ∀ (a : A), (wrong a) → ¬(∃ (i : I), (intentionOf i a) ∧ ((ownWelfare i) ∨
+      (othersWelfare i)) ∧ (justifies i a)) := by
+  intro A I intentionOf ownWelfare othersWelfare welfare wrong justifies includes limit a h one
+  obtain ⟨i,aim,good,defense⟩ := one
+  exact limit a i h aim (includes i good) defense
 
-/-! §§121–123，第118–119页。若每个有限目的又供下一项意图使用，
-证明每个有限次序都可继续。另加严格层次标记才排除循环。
-可无限继续并未选出福利作目的。 -/
-theorem further_ends {means : X → X → Prop} {x : X}
-    (further : ∀ y, Develops means x y → ∃ z, means y z)
-    {level : X → Nat} (higher : ∀ y z, means y z → level y < level z) :
-    (∀ n : Nat, ∃ y, Develops means x y ∧ level x + n ≤ level y) ∧
-      ¬ ∃ bound, ∀ y, Develops means x y → level y ≤ bound := by
-  have extend : ∀ n : Nat, ∃ y, Develops means x y ∧ level x + n ≤ level y := by
-    intro n
-    induction n with
-    | zero => exact ⟨x,.start,Nat.le_refl _⟩
-    | succ n ih =>
-      obtain ⟨y,path,h⟩ := ih
-      obtain ⟨z,advance⟩ := further _ path
-      exact ⟨z,.advance path advance,Nat.succ_le_of_lt (Nat.lt_of_le_of_lt h (higher _ _ advance))⟩
-  refine ⟨extend,?_⟩
-  rintro ⟨b,upper⟩
-  obtain ⟨y,path,h⟩ := extend (b+1)
-  have limit := upper y path
-  omega
+/-- §127, first printing, p. 123. Hegel gathers the particular interests of natural will into
+personal existence as life. What is at stake for life is the entire loss of right. The second
+premise formulates his judgment of right in that situation. It gives no decision procedure for
+ranking possible remedies. -/
+theorem theClaimOfLifeInExtremeDanger :
+    ∀ (L P : Type) (inExtremity totalLoss : L → Prop) (propertyOfAnother limitedInjury : P → Prop)
+      (collision rightOfNecessity : L → P → Prop), (∀ (l : L), (inExtremity l) → (totalLoss l)) →
+      (∀ (l : L) (p : P), (inExtremity l) → (propertyOfAnother p) → (collision l p) → (totalLoss
+      l) → (limitedInjury p) → (rightOfNecessity l p)) → ∀ (l : L), (inExtremity l) → (∃ (p : P),
+      (propertyOfAnother p) ∧ (collision l p) ∧ (limitedInjury p)) → (∃ (p : P), (collision l p) ∧
+      (rightOfNecessity l p)) := by
+  intro L P inExtremity totalLoss propertyOfAnother limitedInjury collision rightOfNecessity life claim l danger one
+  obtain ⟨p,other,clash,limited⟩ := one
+  exact ⟨p,clash,claim l p danger other clash (life l danger) limited⟩
 
-/-! §124及附释，第119–121页。用“若无名誉回报还会不会做”试读
-“唯一目的”，只作必要反事实检验。保留一整系列有回报时所做的事，
-让两种取舍仅在撤去回报后有别。以下不是由反事实直接断定内心价值。 -/
-def Mercenary (wouldAct : Nat → Bool → Prop) :=
-  ∀ t, wouldAct t true → ¬ wouldAct t false
+/-- §§95, 127, first printing, pp. 93–94, 123. The end of §127 expressly preserves the
+capacity for right of the person injured in this property. This allows a precise comparison
+with the denial of that capacity in the account of crime in §95. -/
+theorem recognitionOfTheInjuredOwner :
+    ∀ (C A : Type) (necessity : C → Prop) (ownerInjured capacityRecognized capacityDenied : C → A
+      → Prop), (∀ (c : C) (a : A), (necessity c) → (ownerInjured c a) → (capacityRecognized c a))
+      → (∀ (c : C) (a : A), (capacityRecognized c a) → ¬capacityDenied c a) → ∀ (c : C),
+      (necessity c) → (∃ (a : A), (ownerInjured c a)) → (∃ (a : A), (ownerInjured c a) ∧
+      (capacityRecognized c a) ∧ ¬capacityDenied c a) := by
+  intro C A necessity ownerInjured capacityRecognized capacityDenied limited excludes c need someOwner
+  obtain ⟨a,injured⟩ := someOwner
+  have recognized := limited c a need injured
+  exact ⟨a,injured,recognized,excludes c a recognized⟩
 
-theorem series_and_motive :
-    let history := fun p : Nat → Bool → Prop => fun t => p t true
-    (∃ p q, (∀ n, history p n ∧ history q n) ∧
-       (∀ n, p n false ∧ ¬ q n false)) ∧ ¬ Expresses history Mercenary := by
-  intro history
-  let p := fun (_ : Nat) (_ : Bool) => True
-  let q := fun (_ : Nat) (reward : Bool) => reward = true
-  refine ⟨⟨p,q,fun _ => ⟨trivial,rfl⟩,fun _ => ⟨trivial,fun z => nomatch z⟩⟩,?_⟩
-  apply lost_distinction (a := q) (b := p)
-  · funext t
-    exact propext ⟨fun _ => trivial,fun _ => rfl⟩
-  · exact fun _ _ h => nomatch h
-  · exact fun h => h 0 trivial trivial
-
-/-! §§125–126，第121–123页。把为任意多个别人谋福利和保住他人既有
-权原放在一起检验。这里没有国家整体的利益，也没有 §127 的生命危急。
-用两种转移结果，固定受益范围，连实际受益也相同。 -/
-theorem benefit_and_right {a b : A} (other : b ≠ a)
-    (benefit : A → Prop) (x : X) :
-    let before := fun _ : X => some b
-    let ok := fun after => RespectsOthers a before after (fun _ => False)
-    ∃ keep take : X → Option A, ok keep ∧ ¬ ok take ∧
-      ¬ Expresses (fun _ : X → Option A => benefit) ok := by
-  intro before ok
-  let take := fun _ : X => some a
-  have yes : ok before := fun _ _ same _ _ => same
-  have no : ¬ ok take :=
-    (formal_duty (before := before) (after := take) (x := x)
-      (consent := fun _ => False) rfl other (fun h => h) rfl).2.2
-  exact ⟨before,take,yes,no,lost_distinction (a := before) (b := take) rfl yes no⟩
-
-/-! §127，第123–124页。旧 PropertyDefence 的 lifeAtStake 太简略。
-把真实冲突补写成一切能保全生命的可行办法都碰到同一权原。另需
-确有保全生命的办法。以 CanHold 作被侵害者仍有权利能力的弱检验，
-不把“有限”换算成损失的具体金额。 -/
-def Collision (feasible saves respects : C → Prop) :=
-  ∀ c, feasible c → saves c → ¬ respects c
-
-def Relief (feasible saves respects limited : C → Prop) (danger : Prop) (c : C) :=
-  feasible c ∧ saves c ∧ PropertyDefence (respects c)
-    (danger ∧ Collision feasible saves respects) (limited c)
-
-theorem last_resort {feasible saves respects limited : C → Prop} {danger : Prop}
-    {c : C} (can : feasible c) (rescue : saves c) (injury : ¬ respects c) :
-    Relief feasible saves respects limited danger c ↔ danger ∧ limited c ∧
-      ¬ ∃ alternative, feasible alternative ∧ saves alternative ∧ respects alternative := by
-  have collision : Collision feasible saves respects ↔
-      ¬ ∃ v, feasible v ∧ saves v ∧ respects v :=
-    ⟨fun h ⟨v,f,s,r⟩ => h v f s r,fun h v f s r => h ⟨v,f,s,r⟩⟩
-  constructor
-  · rintro ⟨_,_,ok⟩
-    have small := (ok.resolve_left injury).2
-    obtain ⟨dangerous,clash⟩ := (necessity_boundary injury small).mp ok
-    exact ⟨dangerous,small,collision.mp clash⟩
-  · rintro ⟨dangerous,small,sole⟩
-    exact ⟨can,rescue,(necessity_boundary injury small).mpr ⟨dangerous,collision.mpr sole⟩⟩
-
-theorem limited_injury {a b : A} (diff : a ≠ b) :
-    ∃ u v : (Bool → Option A) → Prop,
-      (∀ f, u f → f false ≠ some a) ∧ (∀ f, v f → f false ≠ some a) ∧
-      let permitted := fun rule => Relief (fun _ : Unit => True) (fun _ => True)
-        (fun _ => False) (fun _ => CanHold rule a) True ()
-      permitted u ∧ ¬ permitted v := by
-  obtain ⟨u,v,l,r,yes,no,_⟩ := denial_and_capacity diff
-  exact ⟨u,v,l,r,⟨trivial,trivial,.inr ⟨⟨trivial,fun _ _ _ h => h⟩,yes⟩⟩,
-    fun relief => no ((relief.2.2.resolve_left (fun h => h)).2)⟩
-
--- §127附释。以同质财产、最低生计与债额的数量作补设。保留至少所需
--- 时，给付的最大量为债额同扣除生计后余量之较小者。若财产不足，
--- 没有一项给付能使债务人仍保有最低生计，包括零给付。
-def Collectible (assets need debt paid : Nat) :=
-  paid ≤ debt ∧ need + paid ≤ assets
-
-theorem debtor_reserve (assets need debt : Nat) :
-    ((∃ paid, Collectible assets need debt paid) ↔ need ≤ assets) ∧
-    (need ≤ assets →
-      let most := min debt (assets - need)
-      Collectible assets need debt most ∧
-      (∀ paid, Collectible assets need debt paid → paid ≤ most) ∧
-      (most = debt ↔ need + debt ≤ assets)) := by
-  unfold Collectible
-  constructor
-  · exact ⟨fun ⟨_,_,h⟩ => Nat.le_trans (Nat.le_add_right _ _) h,fun h => ⟨0,Nat.zero_le _,h⟩⟩
-  · intro h most
-    dsimp only [most]
-    refine ⟨⟨?_,?_⟩,fun paid ok => ?_,?_⟩ <;> omega
+/-- §127 remark, first printing, pp. 123–124. Hegel lists tools of a trade, agricultural
+implements and clothing. He includes provision for subsistence even in accordance with the
+debtor's station. The proof takes the identification of the means to be retained as given. -/
+theorem retainingTheMeansOfLivelihood :
+    ∀ (D X : Type) (inEstate neededForLivelihood leftToDebtor collected : D → X → Prop), (∀ (d :
+      D) (x : X), (inEstate d x) → (neededForLivelihood d x) → (leftToDebtor d x)) → (∀ (d : D) (x
+      : X), (leftToDebtor d x) → ¬collected d x) → ∀ (d : D), (∃ (x : X), (inEstate d x) ∧
+      (neededForLivelihood d x)) → ¬(∀ (x : X), (inEstate d x) → (collected d x)) := by
+  intro D X inEstate neededForLivelihood leftToDebtor collected reserve exclude d need full
+  obtain ⟨x,asset,necessary⟩ := need
+  exact exclude d x (reserve d x asset necessary) (full x asset)
 
 end PhilosophyLean.RightDevelopment.Intention
 
 namespace PhilosophyLean.RightDevelopment.Conscience
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.Morality
-open PhilosophyLean.RightDevelopment.Intention
-open PhilosophyLean.RightDevelopment.Wrong
-open PhilosophyLean.RightDevelopment.Personality
-open PhilosophyLean.RightDevelopment.Contract
+/-- §§128–130, first printing, pp. 124–126. Section 129 says the moments are preserved in
+their essence as their independent standing is sublated. Section 130 explicitly states both
+exclusions and qualifies welfare as universal in accordance with freedom. The proof uses these
+as necessary conditions. -/
+theorem whatIsPreservedInTheGood :
+    ∀ (G : Type) (good includesRight includesWelfare : G → Prop), (∀ (g : G), (good g) →
+      (includesRight g)) → (∀ (g : G), (good g) → (includesWelfare g)) → ∀ (g : G),
+      ((includesWelfare g) ∧ ¬includesRight g) ∨ ((includesRight g) ∧ ¬includesWelfare g) → ¬good
+      g := by
+  intro G good includesRight includesWelfare right welfare g lacks h
+  cases lacks with
+  | inl first => exact first.2 (right g h)
+  | inr second => exact second.2 (welfare g h)
 
-variable {A X Y I : Type}
+/-- §§129–131, first printing, pp. 125–126. The final clause of §131 makes subjective will the
+mediation of the good. The demands that precede it bear on what this will ought to do. The
+premises keep actuality and obligation distinct. -/
+theorem theWillThroughWhichTheGoodIsActual :
+    ∀ (G W : Type) (actualGood : G → Prop) (mediatedBy : G → W → Prop) (subjective : W → Prop)
+      (oughtToAimAt oughtToAccomplish : W → G → Prop), (∀ (g : G), (actualGood g) → (∃ (w : W),
+      (subjective w) ∧ (mediatedBy g w))) → (∀ (g : G) (w : W), (subjective w) → (mediatedBy g w)
+      → (oughtToAimAt w g) ∧ (oughtToAccomplish w g)) → ∀ (g : G), (actualGood g) → (∃ (w : W),
+      (mediatedBy g w) ∧ (oughtToAimAt w g) ∧ (oughtToAccomplish w g)) := by
+  intro G W actualGood mediatedBy subjective oughtToAimAt oughtToAccomplish through demand g real
+  obtain ⟨w,subj,mediates⟩ := through g real
+  exact ⟨w,mediates,demand g w subj mediates⟩
 
-/-! §§128–131，第124–126页。若机械地令两项独立要求都绝对有效，
-生活必需额和足额清偿就可能无解。以受限执行给出一个具体替代。
-保留生计并尽量清偿的判准取自对 §127 附释的一种解释，不是
-从“善”的概念推出。第130节的一般福利也不能等同于这项保留额。 -/
-theorem collision_and_priority {assets need debt : Nat} (enough : need ≤ assets)
-    (shortage : assets < need + debt) :
-    (¬ ∃ paid, Collectible assets need debt paid ∧ paid = debt) ∧
-    ∃ maxPay, Collectible assets need debt maxPay ∧ maxPay < debt ∧
-      ∀ paid, Collectible assets need debt paid →
-        ((∀ other, Collectible assets need debt other → other ≤ paid) ↔ paid = maxPay) := by
-  obtain ⟨ok,largest,full⟩ := (debtor_reserve assets need debt).2 enough
-  refine ⟨fun ⟨_,ok,rfl⟩ => Nat.not_le_of_gt shortage ok.2,_,ok,
-    Nat.lt_of_le_of_ne ok.1 (fun e => Nat.not_le_of_gt shortage (full.mp e)),?_⟩
-  intro paid feasible
-  exact ⟨fun maxed => Nat.le_antisymm (largest _ feasible) (maxed _ ok),
-    fun eq => eq.symm ▸ largest⟩
+/-- §132 and remark, first printing, pp. 126–129. Hegel distinguishes insight into the good
+from the knowledge considered in §117. In the judicial context he introduces acquaintance with
+the binding law, then discusses publicity of laws and common customs. The proof states what
+knowledge is in question, leaving actual knowledge open. -/
+theorem knowledgeOfLawInJudicialImputation :
+    ∀ (A D L : Type) (judicial : A → D → Prop) (lawInForceFor : L → D → Prop) (knowledgeAtIssue
+      familiarityAtIssue : A → L → Prop), (∀ (a : A) (d : D) (l : L), (judicial a d) →
+      (lawInForceFor l d) → (knowledgeAtIssue a l)) → (∀ (a : A) (l : L), (knowledgeAtIssue a l) →
+      (familiarityAtIssue a l)) → ∀ (a : A) (d : D), (judicial a d) → (∃ (l : L), (lawInForceFor l
+      d)) → (∃ (l : L), (lawInForceFor l d) ∧ (familiarityAtIssue a l)) := by
+  intro A D L judicial lawInForceFor knowledgeAtIssue familiarityAtIssue law sense a d context existsLaw
+  obtain ⟨l,applies⟩ := existsLaw
+  exact ⟨l,applies,sense a l (law a d l context applies)⟩
 
-/-! §132及附释，第126–129页。预读 §§209–212、215、219。
-以同一信息既要供本人决断，又要支持公开裁判。以下的许可只指
-按权原作出判断，不代表获得公职。判准正确也不等于本人已知此判准。 -/
-theorem judgment_and_publicity (i : A) (can : A → Aim A → Prop)
-    (view : Holding A → Y) :
-    Adjudicable can i view ↔
-    Available can i (.personality i) ∧ (∀ b, Available can i (.restore b)) ∧
-    PublicTitle view := by
-  constructor
-  · intro h
-    obtain ⟨own,each,_⟩ := (adjudication_conditions _ _ _).mp h
-    obtain ⟨_,judge,ok⟩ := h
-    exact ⟨own,each,public_adjudication.mp ⟨judge,fun k b => (ok k b).1⟩⟩
-  · rintro ⟨own,each,public⟩
-    obtain ⟨judge,ok⟩ := public_adjudication.mpr public
-    exact ⟨own,judge,fun k b => ⟨ok k b,fun _ => each b⟩⟩
+/-- §§133–135, first printing, pp. 129–131. In §134 Hegel explicitly asks what duty is. Doing
+right and taking care for one's own welfare and that of others are the first determinations
+mentioned. The opening sentence of §135 says these determinations are not contained in duty
+itself. -/
+theorem theDeterminatePurposeOfAnAct :
+    ∀ (A C : Type) (action : A → Prop) (specificContent : A → C → Prop) (givenByDutyAlone : C →
+      Prop), (∀ (a : A), (action a) → (∃ (c : C), (specificContent a c))) → (∀ (a : A) (c : C),
+      (action a) → (specificContent a c) → ¬givenByDutyAlone c) → ∀ (a : A), (action a) → ¬(∀ (c :
+      C), (specificContent a c) → (givenByDutyAlone c)) := by
+  intro A C action specificContent givenByDutyAlone has lacks a act all
+  obtain ⟨c,required⟩ := has a act
+  exact lacks a c act required (all c required)
 
--- 先公布“归当前占有人”，每人也都知道这条公开规则，仍可在有效
--- 合同前后一次判对一次判错。对规则的熟知不能裁定内容是否合理。
-theorem familiarity_and_validity {h k : Holding A} {d : Pact A}
-    (tr : Transfer h d k) (held : h.hands = some d.seller) (diff : d.seller ≠ d.buyer) :
-    ∃ rule : Option A → A → Prop,
-      (∀ f b, rule f b ↔ f = some b) ∧
-      Resolves h (rule h.hands) ∧ ¬ Resolves k (rule k.hands) ∧
-      ¬ Expresses Holding.hands (fun v : Holding A => Resolves v (rule v.hands)) := by
-  let rule := fun f (b : A) => f = some b
-  have same : k.hands = h.hands := by cases tr; rfl
-  have correct : Resolves h (rule h.hands) := by
-    cases tr with
-    | contract valid =>
-      intro a
-      dsimp only [rule]
-      rw [held,valid.1]
-  have incorrect : ¬ Resolves k (rule k.hands) := fun accurate =>
-    (title_before_delivery tr held diff).2.1
-      ((same.trans held).trans ((accurate _) |>.mp (same.trans held)).symm)
-  exact ⟨rule,fun _ _ => Iff.rfl,correct,incorrect,
-    lost_distinction (a := h) (b := k) same.symm correct incorrect⟩
+/-- §§136–139, first printing, pp. 132–135. In §137 true conscience is the disposition to will
+what is good in and for itself. The determination of its content matters here. Hegel locates
+the system of these principles and its unity with subjective knowledge in ethical life. -/
+theorem conscienceAndDeterminatePrinciples :
+    ∀ (S P : Type) (trueConscience : S → Prop) (fixedPrincipleOf : P → S → Prop) (objective : P →
+      Prop), (∀ (s : S), (trueConscience s) → (∃ (p : P), (fixedPrincipleOf p s))) → (∀ (s : S) (p
+      : P), (trueConscience s) → (fixedPrincipleOf p s) → (objective p)) → ∀ (s : S), ¬(∃ (p : P),
+      (fixedPrincipleOf p s) ∧ (objective p)) → ¬trueConscience s := by
+  intro S P trueConscience fixedPrincipleOf objective principles determinate s absent trueOf
+  obtain ⟨p,h⟩ := principles s trueOf
+  exact absent ⟨p,h,determinate s p trueOf h⟩
 
-/-! §§133–135，第129–132页。在批评形式检验前加强异议。若一项
-普遍化的要求真是任意两人都唯一拥有同一物，它本身不可满足。
-若行动形式只说“无论谁都不擅改他人的既有权原”，则两种相斥
-制度都能满足。后者的欠决定不能扩大为一切形式检验都无所排除。
-这里单独提出的检验不代表康德全部论证。 -/
-def ForAllActors (before after : X → Option A) :=
-  ∀ a, RespectsOthers a before after (fun _ => False)
+/-- §140 and remark a–b, first printing, pp. 137–140. Hegel distinguishes the knowledge of the
+universal, the contrary particular willing, and the comparison by which the subject knows its
+own willing as evil. The formula reads these as a joint characterization in this passage. The
+final predicate includes the untruthfulness of the appearance presented to others. -/
+theorem badConscienceAndTheAppearanceOfGoodness :
+    ∀ (A D : Type) (knowsTheUniversal willsWhatOpposesIt compares badConscience
+      presentsAsGoodToOthers hypocrisy : A → D → Prop), (∀ (a : A) (d : D), (badConscience a d) ↔
+      (knowsTheUniversal a d) ∧ (willsWhatOpposesIt a d) ∧ (compares a d)) → (∀ (a : A) (d : D),
+      (hypocrisy a d) ↔ (badConscience a d) ∧ (presentsAsGoodToOthers a d)) → ∀ (a : A) (d : D),
+      (hypocrisy a d) ↔ ((knowsTheUniversal a d) ∧ (willsWhatOpposesIt a d) ∧ (compares a d)) ∧
+      (presentsAsGoodToOthers a d) := by
+  intro A D knowsTheUniversal willsWhatOpposesIt compares badConscience presentsAsGoodToOthers hypocrisy elements appearance a d
+  rw [appearance a d, elements a d]
 
-theorem two_tests {a b : A} (diff : a ≠ b) (x : X) :
-    (¬ ∃ f : X → Option A, ∀ i, f x = some i) ∧
-    (∃ f : X → Option A, Private f ∧ ForAllActors f f) ∧
-    (∃ f : X → Option A, Ownerless f ∧ ForAllActors f f) ∧
-    ∀ f g : X → Option A, ForAllActors f g ↔ ∀ y i, f y = some i → g y = some i := by
-  obtain ⟨⟨f,p⟩,⟨g,o⟩,_⟩ := law_test_underdetermines a x
-  have universal : ∀ v : X → Option A, ForAllActors v v := fun _ _ _ _ e _ _ => e
-  refine ⟨fun ⟨_,all⟩ => diff (Option.some.inj ((all a).symm.trans (all b))),
-    ⟨f,p,universal _⟩,⟨g,o,universal _⟩,?_⟩
-  intro before after
-  constructor
-  · intro respect y i own
-    by_cases ia : i = a
-    · exact respect b y i own (fun e => diff (ia.symm.trans e)) (fun e => e)
-    · exact respect a y i own ia (fun e => e)
-  · exact fun same _ y i own _ _ => same y i own
+/-- §140 remark c, first printing, pp. 140–141. The first premise reports the position under
+discussion. Hegel illustrates it with the opinion of a theologian and other judgments that are
+known to diverge from it. He then notes the choice involved in taking a particular reason as
+decisive. -/
+theorem aGroundInTheAccountOfProbabilism :
+    ∀ (A G : Type) (available inFavour : A → G → Prop) (atOdds : G → G → Prop) (permitted
+      conscienceAtRest : A → Prop), (∀ (a : A), (∃ (g : G), (available a g) ∧ (inFavour a g)) →
+      (permitted a) ∧ (conscienceAtRest a)) → ∀ (a : A), (∃ (g h : G), (available a g) ∧ (inFavour
+      a g) ∧ (available a h) ∧ (atOdds g h)) → (permitted a) ∧ (conscienceAtRest a) ∧ (∃ (g h :
+      G), (available a g) ∧ (available a h) ∧ (atOdds g h)) := by
+  intro A G available inFavour atOdds permitted conscienceAtRest rule a grounds
+  obtain ⟨g,h,haveG,forG,haveH,differ⟩ := grounds
+  obtain ⟨allowed,rest⟩ := rule a ⟨g,haveG,forG⟩
+  exact ⟨allowed,rest,g,h,haveG,haveH,differ⟩
 
-/-! §§136–139，第132–137页。给主观确信以相当强的解释：面对每一
-请求都明确答复，而且每项所承认的内容都可由本人设定。若把它当作
-真正良心的充分条件，结论不成立。以 §86 的两个主张作例。 -/
-def Endorsable (can : A → Aim A → Prop) (a : A) (j : A → Prop) :=
-  ∀ i, j i → Available can a (.restore i)
+/-- §140 remark d, first printing, pp. 141–143. Hegel himself gives this example. The second
+premise is the step he criticizes, from a positive aspect that the subject takes as its
+intention to the determination of the action as good. -/
+theorem stealingToGiveToThePoor :
+    ∀ (A : Type) (steals intendsAlms positiveIntention countedAsGood : A → Prop), (∀ (a : A),
+      (intendsAlms a) → (positiveIntention a)) → (∀ (a : A), (positiveIntention a) →
+      (countedAsGood a)) → (∃ (a : A), (steals a) ∧ (intendsAlms a)) → (∃ (a : A), (steals a) ∧
+      (countedAsGood a)) := by
+  intro A steals intendsAlms positiveIntention countedAsGood alms test fact
+  obtain ⟨a,theft,aim⟩ := fact
+  exact ⟨a,theft,test a (alms a aim)⟩
 
-theorem shared_capacity {a b : A} (diff : a ≠ b) (x : X) :
-    ∃ (h : Holding A) (can : A → Aim A → Prop) (u v : A → Prop),
-      HistoryOfClaim a b x h ∧ Available can a (.personality a) ∧
-      Endorsable can a u ∧ Endorsable can a v ∧
-      (∀ j, u j → Claim h j) ∧ (∀ j, v j → Claim h j) ∧
-      Resolves h u ∧ ¬ Resolves h v ∧ v a ∧ ¬ u a := by
-  obtain ⟨h,hist,_,own,l,_,_⟩ := two_grounds diff x
-  obtain ⟨can,_,both,self,_⟩ := judgment_and_self_relation a
-  let u := fun j => h.title = some j
-  let v := fun j => j = a
-  have no : ¬ u a := fun h' => diff (Option.some.inj (h'.symm.trans own))
-  exact ⟨h,can,u,v,hist,self,fun j _ => (both a j).1,fun j _ => (both a j).1,
-    fun _ h' => .inr h',fun _ e => e.symm ▸ l,fun _ => Iff.rfl,
-    fun ok => no ((ok a).mp rfl),rfl,no⟩
+/-- §140 remark d, first printing, pp. 143–145. Hegel first specifies the sense in which the
+value of a means is given in its end. The maxim under discussion is then applied to what would
+injure something sacred in itself. The second premise interprets his reference to the
+determinate objective boundary of crime. -/
+theorem aCrimeAsAMeans :
+    ∀ (A E : Type) (crime : A → Prop) (usedFor mereMeansTo hasItsValueOnlyFrom : A → E → Prop), (∀
+      (a : A) (e : E), (mereMeansTo a e) → (hasItsValueOnlyFrom a e)) → (∀ (a : A) (e : E), (crime
+      a) → ¬hasItsValueOnlyFrom a e) → ∀ (e : E), (∃ (a : A), (crime a) ∧ (usedFor a e)) → ¬(∀ (a
+      : A), (usedFor a e) → (mereMeansTo a e)) := by
+  intro A E crime usedFor mereMeansTo hasItsValueOnlyFrom means bound e one all
+  obtain ⟨a,offense,use⟩ := one
+  exact bound a e offense (means a e (all a use))
 
-/-! §140正文及附释 a、b，第137–140页。取已知的禁止与特定行为
-作比较，区别按所知仍选择去做、明知而向别人自称正当、诚实误认。
-心中知其不合先用一个明确判断表示，未把这种明白程度当作归责前提。 -/
-structure Avowal where
-  acts : Prop
-  prohibited : Prop
-  knowsRule : Prop
-  compares : Prop
-  praises : Prop
+/-- §140 remark e, first printing, pp. 145–148. Hegel refers to the law presupposed in
+speaking of error. He goes on to consider how a law could still be a measure if its binding
+character depended entirely on its being taken into my conviction. -/
+theorem lawAndThePossibilityOfError :
+    ∀ (C L : Type) (canErr : C → Prop) (standardFor : L → C → Prop) (independent : L → Prop), (∀
+      (c : C), (canErr c) → (∃ (l : L), (standardFor l c) ∧ (independent l))) → (∃ (c : C),
+      (canErr c)) → ¬(∀ (l : L) (c : C), (standardFor l c) → ¬independent l) := by
+  intro C L canErr standardFor independent needs one denies
+  obtain ⟨c,h⟩ := one
+  obtain ⟨l,measure,valid⟩ := needs c h
+  exact denies l c measure valid
 
-def BadConscience (d : Avowal) := d.acts ∧ d.prohibited ∧ d.knowsRule ∧ d.compares
-def Hypocrisy (d : Avowal) := BadConscience d ∧ d.praises
+/-- §140 remark e, first printing, p. 149. At the end of e Hegel applies the proposed
+principle to what others do in response to my act. What they regard as criminal is the very
+act in question. He then describes how justice would appear to me as someone else's conviction
+and as external force. -/
+theorem applyingTheAppealToConvictionToOthers :
+    ∀ (A D : Type) (actOf : D → A → Prop) (convincedOfCrime treatsAsCrime justifiedInTreatment : A
+      → D → Prop), (∀ (i : A) (d : D), (convincedOfCrime i d) → (treatsAsCrime i d) →
+      (justifiedInTreatment i d)) → ∀ (a : A) (d : D), (actOf d a) → (∃ (b : A), b ≠ a ∧
+      (convincedOfCrime b d) ∧ (treatsAsCrime b d)) → (∃ (b : A), b ≠ a ∧ (actOf d a) ∧
+      (treatsAsCrime b d) ∧ (justifiedInTreatment b d)) := by
+  intro A D actOf convincedOfCrime treatsAsCrime justifiedInTreatment rule a d mine others
+  obtain ⟨b,other,believes,treats⟩ := others
+  exact ⟨b,other,mine,treats,rule b d believes treats⟩
 
-theorem pretense_limits :
-    (∀ d, Hypocrisy d → BadConscience d) ∧
-    (∃ d, BadConscience d ∧ ¬ Hypocrisy d) ∧
-    ¬ Expresses (fun d : Avowal => (d.acts,d.prohibited,d.praises)) Hypocrisy := by
-  let openWrong : Avowal := ⟨True,True,True,True,False⟩
-  let mask : Avowal := ⟨True,True,True,True,True⟩
-  let unclear : Avowal := ⟨True,True,True,False,True⟩
-  exact ⟨fun _ h => h.1,⟨openWrong,⟨trivial,trivial,trivial,trivial⟩,fun h => h.2⟩,
-    lost_distinction (a := mask) (b := unclear) rfl
-      ⟨⟨trivial,trivial,trivial,trivial⟩,trivial⟩ (fun h => h.1.2.2.2)⟩
+/-- §140 remark f, first printing, pp. 149–153. The opening lines of f distinguish the
+conversational practice Hegel attributes to Socrates. The stance described on p. 152 includes
+the subject's enjoyment of its own superiority to the law. The formula is limited to how the
+subject understands its power to decide. -/
+theorem knowingTheLawAndHoldingItAtADistance :
+    ∀ (S L D : Type) (ironicStance knowsLaw : S → L → Prop) (decides : S → L → D → Prop)
+      (takesItselfFreeToDecide : S → L → D → Prop), (∀ (s : S) (l : L), (ironicStance s l) →
+      (knowsLaw s l)) → (∀ (s : S) (l : L) (d : D), (ironicStance s l) → (decides s l d) → (∃ (e :
+      D), d ≠ e ∧ (takesItselfFreeToDecide s l e))) → ∀ (s : S) (l : L), (ironicStance s l) → (∃
+      (d : D), (decides s l d)) → (knowsLaw s l) ∧ (∃ (d e : D), (decides s l d) ∧ d ≠ e ∧
+      (takesItselfFreeToDecide s l e)) := by
+  intro S L D ironicStance knowsLaw decides takesItselfFreeToDecide knows canVary s l stance given
+  obtain ⟨d,act⟩ := given
+  obtain ⟨e,diff,possibility⟩ := canVary s l d stance act
+  exact ⟨knows s l stance,d,e,act,diff,possibility⟩
 
--- §140 c。容有一个理由就算有根据。给任一主张与其相反项各找一项
--- 可援引的理由，两者都能得到辩护。能给出唯一裁断的确切条件是
--- 至少有一项答复，且没有两项可援引的理由赞成相反答复。
-def Defensible (evidence : I → Bool → Prop) (answer : Bool) :=
-  ∃ i, evidence i answer
+/-- §141 and remark, first printing, pp. 153–155. Section 141 then identifies ethical life as
+the concrete identity of the good and subjective will. The formula takes a determination
+common to the two as a premise. Hegel refers the fuller account of the transition to the
+Logic. -/
+theorem determinationsOfTheGoodAndOfConscience :
+    ∀ (D : Type) (determinationOfGood fromTheGoodItself determinationOfConscience universallyValid
+      objective : D → Prop), (∀ (d : D), (determinationOfGood d) → (fromTheGoodItself d)) → (∀ (d
+      : D), (determinationOfConscience d) → (universallyValid d) ∧ (objective d)) → (∃ (d : D),
+      (determinationOfGood d) ∧ (determinationOfConscience d)) → (∃ (d : D), (fromTheGoodItself d)
+      ∧ (universallyValid d) ∧ (objective d)) := by
+  intro D determinationOfGood fromTheGoodItself determinationOfConscience universallyValid objective good conscience shared
+  obtain ⟨d,g,c⟩ := shared
+  exact ⟨d,good d g,conscience d c⟩
 
-theorem rival_authorities (evidence : I → Bool → Prop) :
-    (∃ b, Defensible evidence b ∧ ∀ c, Defensible evidence c → c = b) ↔
-      (∃ i b, evidence i b) ∧ ¬ ∃ i j, evidence i true ∧ evidence j false := by
-  constructor
-  · rintro ⟨b,⟨i,yes⟩,only⟩
-    refine ⟨⟨i,b,yes⟩,?_⟩
-    rintro ⟨u,v,p,q⟩
-    exact Bool.noConfusion ((only _ ⟨u,p⟩).trans (only _ ⟨v,q⟩).symm)
-  · rintro ⟨⟨i,b,yes⟩,no⟩
-    refine ⟨b,⟨i,yes⟩,?_⟩
-    rintro c ⟨j,other⟩
-    cases b <;> cases c
-    · rfl
-    · exact (no ⟨j,i,other,yes⟩).elim
-    · exact (no ⟨i,j,yes,other⟩).elim
-    · rfl
-
--- §140 d。把找到正面一项当成充足条件。若每件具体行动都包含这样的
--- 一面，按此条件宣布“善”就不排除任何行动。若另有客观禁止，挑出
--- 一个可辩护方面也不能使这项调整与原来的一概许可等价。
-theorem favorable_aspect {aspect : X → Y → Prop} {positive : Y → Prop}
-    {forbidden : X → Prop} (each : ∀ x, ∃ y, aspect x y ∧ positive y)
-    (limit : ∃ x, forbidden x) :
-    let passes := fun x => ∃ y, aspect x y ∧ positive y
-    (∀ x, passes x) ∧ ¬ (∀ x, passes x → ¬ forbidden x) ∧
-      ∀ restriction : X → Prop, (∀ x, (passes x ∧ restriction x) ↔ restriction x) := by
-  intro passes
-  obtain ⟨x,no⟩ := limit
-  exact ⟨each,fun all => all x (each x) no,fun _ y => ⟨And.right,fun h => ⟨each y,h⟩⟩⟩
-
--- §140 d 末，第143–145页。与 §127 对读。让同一救命目的保持相同，
--- 只改变是否还有不侵害该物的办法。目的成立不能代替手段条件。
-theorem same_end_different_means :
-    let available := fun spare (c : Bool) => c = false ∨ spare = true
-    let assessment := fun spare => Relief (available spare) (fun _ => True)
-      (fun b => b = true) (fun _ => True) True false
-    assessment false ∧ ¬ assessment true := by
-  intro available assessment
-  have iff : ∀ spare, assessment spare ↔ True ∧ True ∧
-      ¬ ∃ c, available spare c ∧ True ∧ c = true := fun spare =>
-    last_resort (feasible := available spare) (saves := fun _ => True)
-      (respects := fun c => c = true) (limited := fun _ => True) (c := false)
-      (Or.inl rfl) trivial (by decide)
-  refine ⟨(iff false).mpr ⟨trivial,trivial,?_⟩,
-    fun h => ((iff true).mp h).2.2 ⟨true,Or.inr rfl,trivial,rfl⟩⟩
-  rintro ⟨c,h,_,rfl⟩
-  rcases h with e | e <;> cases e
-
-/-! §140 e，第145–149页。把每个人的确信对他所论的行为都看成
-唯一裁判。若既要保留每个人的裁断，又要一条独立于人名的共同裁断，
-要求恰为逐案相合。即使逐案相合，共同确信仍可能错。 -/
-theorem conviction_and_error (a : A) (opinion : A → X → Prop) :
-    (∃ standard : X → Prop, ∀ i x, opinion i x ↔ standard x) ↔
-      ∀ i j x, opinion i x → opinion j x := by
-  constructor
-  · rintro ⟨_,h⟩ i j x yes
-    exact (h j x).mpr ((h i x).mp yes)
-  · intro shared
-    exact ⟨opinion a,fun i x => ⟨shared i a x,shared a i x⟩⟩
-
-theorem unanimous_mistake {a b : A} (diff : a ≠ b) (x : X) :
-    ∃ (h : Holding A) (opinion : A → A → Prop),
-      HistoryOfClaim a b x h ∧
-      (∃ common : A → Prop, ∀ i j, opinion i j ↔ common j) ∧
-      ∀ i, ¬ Resolves h (opinion i) := by
-  obtain ⟨h,way,held,owner,_⟩ := two_grounds diff x
-  let opinion := fun (_ : A) j => h.hands = some j
-  exact ⟨h,opinion,way,(conviction_and_error a opinion).mpr (fun _ _ _ p => p),
-    fun i valid => diff (Option.some.inj (((valid a).mp held).symm.trans owner))⟩
-
--- §140 f，第149–153页。若主体声称任何决断均可自行撤回并另作相反
--- 决断，则没有一项既始终约束其后续选择又能排除其中一个可选项的
--- 规则。区分做得到和自认有权做。只有另行把一切可做当成许可才有
--- 这个归谬。它不否定 §§5–7 的形式撤回能力。
-theorem reversal_and_authority {can : A → X → Prop} {a : A} {x y : X}
-    (possible : can a y) (rule : X → Prop) (excluded : ¬ rule y) :
-    let start : Will A X := ⟨a,some x⟩
-    (∃ w, Develops (Volition can) start w ∧ w.content = some y) ∧
-      ¬ ∀ w, Develops (Volition can) start w → ∀ z, w.content = some z → rule z := by
-  intro start
-  have path : Develops (Volition can) start ⟨a,some y⟩ :=
-    .advance (.advance .start (.withdraw _)) (.posit _ _ possible)
-  exact ⟨⟨_,path,rfl⟩,fun all => excluded (all _ path y rfl)⟩
-
-/-! §141，第153–155页。给定双方能提出的具体规定。把“未规定”先
-弱读成各自不排除任何内容。即使同时要求善与良心，也不能从同样
-的空缺选出唯一解。反向检验一种较强读法：同一内容需由主观意志
-实际执行，执行中又能独立判断其正当归属，见下条。 -/
-theorem empty_agreement {a b : A} (diff : a ≠ b) :
-    ∃ good certainty : A → Prop, (∀ i, good i ↔ certainty i) ∧
-      good a ∧ certainty a ∧ good b ∧ certainty b ∧
-      ¬ ∃ only, ∀ i, good i → certainty i → i = only :=
-  ⟨fun _ => True,fun _ => True,fun _ => Iff.rfl,trivial,trivial,trivial,trivial,
-    fun ⟨_,unique⟩ => diff ((unique a trivial trivial).trans (unique b trivial trivial).symm)⟩
-
--- 所知与权原在每件事上一致，且每一项正当内容都能实现。若有两件
--- 终局占有相同而权原不同的事，只据占有就不能识别所有已实现内容。
--- 权原是对“善”的局部替身，不是伦理的完整概念。
-theorem realized_and_public {act : Holding A → Deed A} {view : Holding A → Y}
-    (rightlyKnown : ∀ h b, (act h).knew b ↔ h.title = some b)
-    (enacted : ∀ h b, h.title = some b → (act h).changed b ∧ (act h).inherent b) :
-    (∀ b, Expresses view (fun h => Imputed (act h) b)) ↔ Adjudicates view := by
-  have completed : ∀ h, Realised (act h) (fun b => h.title = some b) :=
-    fun h => (practice_required (rightlyKnown h)).mpr (enacted h)
-  rw [public_adjudication]
-  constructor
-  · intro all b
-    obtain ⟨read,correct⟩ := all b
-    exact ⟨read,fun h => (correct h).trans (completed h b)⟩
-  · intro all b
-    obtain ⟨read,correct⟩ := all b
-    exact ⟨read,fun h => (correct h).trans (completed h b).symm⟩
+/-- §142, first printing, p. 156. The possessive in the reference to action in §142 points
+back to the self-consciousness in which the good is known and willed. The common witness
+records that connection. -/
+theorem theLivingGoodInSelfConsciousness :
+    ∀ (G S : Type) (livingGood : G → Prop) (activeIn knows wills realizes : S → G → Prop), (∀ (g :
+      G), (livingGood g) → (∃ (s : S), (activeIn s g))) → (∀ (s : S) (g : G), (activeIn s g) →
+      (knows s g) ∧ (wills s g)) → (∀ (s : S) (g : G), (activeIn s g) → (realizes s g)) → ∀ (g :
+      G), (livingGood g) → (∃ (s : S), (knows s g) ∧ (wills s g) ∧ (realizes s g)) := by
+  intro G S livingGood activeIn knows wills realizes place conscious acts g h
+  obtain ⟨s,active⟩ := place g h
+  obtain ⟨k,w⟩ := conscious s g active
+  exact ⟨s,k,w,acts s g active⟩
 
 end PhilosophyLean.RightDevelopment.Conscience
 
@@ -4455,1102 +3795,892 @@ end PhilosophyLean.Spirit.SelfConsciousness
 
 namespace PhilosophyLean.RightDevelopment.EthicalLife
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.Choice
-open PhilosophyLean.RightDevelopment.Conscience
+/-- §§144–145, first printing, pp. 156–157. The premise speaks of the distinctions of ethical
+substance determined by the concept. The next paragraph calls the system of these
+determinations its rationality. Existing enactments are not used to define that system. -/
+theorem theDeterminateContentOfEthicalLife :
+    ∀ (S D : Type) (concrete : S → Prop) (distinguishes lawOrInstitution : S → D → Prop)
+      (determinedByConcept fixedContent : D → Prop), (∀ (s : S), (concrete s) → (∃ (d : D),
+      (distinguishes s d) ∧ (determinedByConcept d))) → (∀ (s : S) (d : D), (distinguishes s d) →
+      (determinedByConcept d) → (fixedContent d) ∧ (lawOrInstitution s d)) → ∀ (s : S), (concrete
+      s) → (∃ (d : D), (determinedByConcept d) ∧ (fixedContent d) ∧ (lawOrInstitution s d)) := by
+  intro S D concrete distinguishes lawOrInstitution determinedByConcept fixedContent differences form s h
+  obtain ⟨d,part,determined⟩ := differences s h
+  exact ⟨d,determined,form s d part determined⟩
 
-variable {A X W : Type}
+/-- §145, first printing, p. 157. In §145 Hegel calls the powers moments of a sphere of
+necessity. The individuals in whom these powers appear are the individuals just named in his
+account of their operation. -/
+theorem ethicalPowersInTheLivesOfIndividuals :
+    ∀ (E I : Type) (ethicalPower : E → Prop) (governs appearsIn actualIn : E → I → Prop), (∀ (e :
+      E) (i : I), (ethicalPower e) → (governs e i) → (appearsIn e i) ∧ (actualIn e i)) → ∀ (e :
+      E), (ethicalPower e) → (∃ (i : I), (governs e i)) → (∃ (i : I), (governs e i) ∧ (appearsIn e
+      i) ∧ (actualIn e i)) := by
+  intro E I ethicalPower governs appearsIn actualIn presence e h someLife
+  obtain ⟨i,life⟩ := someLife
+  exact ⟨i,life,presence e i h life⟩
 
-/-! 第三篇，初印本第156–165页。§§141–145 的“活的善”。
-前篇的 Deed 只列所知和可归责的改变，故另列意愿。不同人可分担
-不同内容。“有人做成”要求同一人在该项上兼有三个条件，不能凑数。 -/
-def Practised (d : A → Deed X) (wills : A → X → Prop) (x : X) :=
-  ∃ i, wills i x ∧ Imputed (d i) x
+/-- §§146–147, first printing, pp. 157–158. The pronoun at the start of §147 refers to the
+substance, laws and powers of §146. Hegel describes the relation in terms of the subject's
+feeling of itself and calls it even more immediate than trust. -/
+theorem theSubjectsOwnEthicalBeing :
+    ∀ (S D : Type) (knownAsEthical selfStandingFor ownEssenceFor atHomeIn : S → D → Prop), (∀ (s :
+      S) (d : D), (knownAsEthical s d) → (selfStandingFor s d) ∧ (ownEssenceFor s d)) → (∀ (s : S)
+      (d : D), (knownAsEthical s d) → (ownEssenceFor s d) → (atHomeIn s d)) → ∀ (s : S) (d : D),
+      (knownAsEthical s d) → (selfStandingFor s d) ∧ (atHomeIn s d) := by
+  intro S D knownAsEthical selfStandingFor ownEssenceFor atHomeIn object lives s d h
+  obtain ⟨standing,own⟩ := object s d h
+  exact ⟨standing,lives s d h own⟩
 
-theorem shared_actuality {d : A → Deed X} {wills : A → X → Prop} {good : X → Prop}
-    (agreement : ∀ i x, wills i x → ((d i).knew x ↔ good x)) :
-    (∀ x, Practised d wills x ↔ good x) ↔
-    ∀ x, good x → ∃ i, wills i x ∧ (d i).changed x ∧ (d i).inherent x := by
+/-- §148 and remark, first printing, pp. 158–159. The remark explains why the ensuing
+development of ethical relations does not append a separate sentence to each relation saying
+that this determination is a duty. The first premise expresses the connection used in this
+explanation. -/
+theorem dutiesOfEthicalRelations :
+    ∀ (I R D : Type) (standsIn : I → R → Prop) (determines : R → D → Prop) (substantialFor
+      bindingDuty : I → D → Prop), (∀ (i : I) (r : R) (d : D), (standsIn i r) → (determines r d) →
+      (substantialFor i d)) → (∀ (i : I) (d : D), (substantialFor i d) → (bindingDuty i d)) → ∀ (i
+      : I) (d : D), (∃ (r : R), (standsIn i r) ∧ (determines r d)) → (bindingDuty i d) := by
+  intro I R D standsIn determines substantialFor bindingDuty relation duty i d inContext
+  obtain ⟨r,member,content⟩ := inContext
+  exact duty i d (relation i r d member content)
+
+/-- §149, first printing, pp. 159–160. Hegel explains in what respect binding duty may appear
+as a limitation. He then names dependence on mere impulse, the burden of reflecting on what
+ought to be or may be done, and indeterminacy that never reaches action. Two of these are
+represented in the premises. -/
+theorem freedomInDuty :
+    ∀ (I D : Type) (actsInDuty freedFromDependence freedFromIndeterminacy substantiveFreedom : I →
+      D → Prop), (∀ (i : I) (d : D), (actsInDuty i d) → (freedFromDependence i d) ∧
+      (freedFromIndeterminacy i d)) → (∀ (i : I) (d : D), (actsInDuty i d) → (freedFromDependence
+      i d) → (freedFromIndeterminacy i d) → (substantiveFreedom i d)) → ∀ (i : I), (∃ (d : D),
+      (actsInDuty i d)) → (∃ (d : D), (actsInDuty i d) ∧ (substantiveFreedom i d)) := by
+  intro I D actsInDuty freedFromDependence freedFromIndeterminacy substantiveFreedom release freedom i one
+  obtain ⟨d,act⟩ := one
+  obtain ⟨first,second⟩ := release i d act
+  exact ⟨d,act,freedom i d act first second⟩
+
+/-- §150 and remark, first printing, pp. 160–162. Section 150 calls this simple conformity
+Rechtschaffenheit. The restriction to the person's own relations matters in both formulations.
+Hegel then treats virtue in exceptional circumstances and actual collisions. -/
+theorem rectitudeInOnesRelations :
+    ∀ (I R D : Type) (belongs : I → R → Prop) (dutyOf : R → D → Prop) (meets : I → D → Prop)
+      (rectitude : I → Prop), (∀ (i : I), (rectitude i) ↔ (∀ (r : R) (d : D), (belongs i r) →
+      (dutyOf r d) → (meets i d))) → ∀ (i : I), (rectitude i) ↔ (∀ (d : D), (∃ (r : R), (belongs i
+      r) ∧ (dutyOf r d)) → (meets i d)) := by
+  intro I R D belongs dutyOf meets rectitude reading i
+  rw [reading i]
   constructor
-  · intro all x hx
-    obtain ⟨i,w,c,u,_⟩ := (all x).mpr hx
-    exact ⟨i,w,c,u⟩
-  · intro acts x
-    constructor
-    · rintro ⟨i,wi,_,_,k⟩
-      exact (agreement i x wi).mp k
-    · intro hx
-      obtain ⟨i,w,c,u⟩ := acts x hx
-      exact ⟨i,w,c,u,(agreement i x w).mpr hx⟩
+  · intro each d someRelation
+    obtain ⟨r,h,k⟩ := someRelation
+    exact each r d h k
+  · intro all r d h k
+    exact all d ⟨r,h,k⟩
 
-theorem separate_witnesses_fail (x : X) :
-    ∃ (d : Bool → Deed X) (wills : Bool → X → Prop),
-      (∀ i, (d i).knew x) ∧ (∃ i, wills i x) ∧ (∃ i, Imputed (d i) x) ∧
-      ¬ Practised d wills x := by
-  refine ⟨fun i => ⟨fun _ => i = true,fun _ => True,fun _ => True⟩,
-    fun i _ => i = false,fun _ => trivial,⟨false,rfl⟩,⟨true,rfl,trivial,trivial⟩,?_⟩
-  rintro ⟨i,rfl,h,_⟩
-  cases h
+/-- §151, first printing, p. 162. The order of the sentence matters. The common mode of action
+is called Sitte, and its Gewohnheit is a second nature. The proof uses habituation as a
+condition. The passage supplies no numerical threshold of repetitions. -/
+theorem customAndSecondNature :
+    ∀ (I M : Type) (ethical commonWayOfActing custom : M → Prop) (habitualFor secondNatureFor : M
+      → I → Prop), (∀ (m : M), (ethical m) → (commonWayOfActing m) → (custom m)) → (∀ (m : M) (i :
+      I), (custom m) → (habitualFor m i) → (secondNatureFor m i)) → ∀ (i : I), (∃ (m : M),
+      (ethical m) ∧ (commonWayOfActing m) ∧ (habitualFor m i)) → (∃ (m : M), (custom m) ∧
+      (secondNatureFor m i)) := by
+  intro I M ethical commonWayOfActing custom habitualFor secondNatureFor form nature i one
+  obtain ⟨m,ethic,shared,habit⟩ := one
+  have practice := form m ethic shared
+  exact ⟨m,practice,nature m i practice habit⟩
 
--- §§144–147。区分规范的效力与事实上的持续。固定一项实践，
--- 即使任一人退出，余者仍有实行者，恰有至少两个相异的实行者。
--- 这只是固定分工下的强检验。没有把可替代性当成权威的根据。
-theorem survives_one_absence [DecidableEq A] (i₀ : A)
-    (d : A → Deed X) (wills : A → X → Prop) (x : X) :
-    (∀ absent, Practised d (fun i y => wills i y ∧ i ≠ absent) x) ↔
-      ∃ i j, i ≠ j ∧ (wills i x ∧ Imputed (d i) x) ∧
-                        (wills j x ∧ Imputed (d j) x) := by
+/-- §152, first printing, pp. 162–163. The scope of the universal is the point of this
+inference. Hegel speaks of the subsistence of all the particular ends. The premise supplies
+one universal for them together. -/
+theorem theEndsOfEthicalCharacter :
+    ∀ (S P U : Type) (ethicalCharacter : S → Prop) (particularEnd : S → P → Prop)
+      (knowsAsMovingEnd : S → U → Prop) (grounded : P → U → Prop), (∀ (s : S), (ethicalCharacter
+      s) → (∃ (u : U), (knowsAsMovingEnd s u) ∧ (∀ (p : P), (particularEnd s p) → (grounded p
+      u)))) → ∀ (s : S), (ethicalCharacter s) → ∀ (p q : P), (particularEnd s p) → (particularEnd
+      s q) → (∃ (u : U), (knowsAsMovingEnd s u) ∧ (grounded p u) ∧ (grounded q u)) := by
+  intro S P U ethicalCharacter particularEnd knowsAsMovingEnd grounded content s h p q one other
+  obtain ⟨u,knows,all⟩ := content s h
+  exact ⟨u,knows,all p one,all q other⟩
+
+/-- §153 and remark, first printing, p. 163. The remark recounts a father's question about his
+son's education. Hegel attributes the reply to a Pythagorean and notes other attributions. The
+first premise is the reading that connects this reply to the preceding paragraph. -/
+theorem citizenshipAndEthicalEducation :
+    ∀ (I S : Type) (citizenOf : I → S → Prop) (goodLaws : S → Prop) (belongsToEthicalActuality
+      freedomFulfilled : I → Prop), (∀ (i : I) (s : S), (citizenOf i s) → (goodLaws s) →
+      (belongsToEthicalActuality i)) → (∀ (i : I), (belongsToEthicalActuality i) →
+      (freedomFulfilled i)) → ∀ (i : I), (∃ (s : S), (citizenOf i s) ∧ (goodLaws s)) →
+      (freedomFulfilled i) := by
+  intro I S citizenOf goodLaws belongsToEthicalActuality freedomFulfilled membership right i place
+  obtain ⟨s,citizen,law⟩ := place
+  exact right i (membership i s citizen law)
+
+/-- §155, first printing, p. 164. The two clauses in §155 keep the person fixed. This reading
+preserves the subject of attribution and leaves open which rights and which duties the person
+has. No matching of particular claims to particular duties is assumed. -/
+theorem rightsAndDutiesInEthicalLife :
+    ∀ (I R D : Type) (ethicalMember : I → Prop) (hasRight : I → R → Prop) (hasDuty : I → D →
+      Prop), (∀ (i : I) (d : D), (ethicalMember i) → (hasDuty i d) → (∃ (r : R), (hasRight i r)))
+      → (∀ (i : I) (r : R), (ethicalMember i) → (hasRight i r) → (∃ (d : D), (hasDuty i d))) → ∀
+      (i : I), (ethicalMember i) → ((∃ (r : R), (hasRight i r)) ↔ (∃ (d : D), (hasDuty i d))) := by
+  intro I R D ethicalMember hasRight hasDuty fromDuty fromRight i member
   constructor
-  · intro all
-    obtain ⟨i,⟨wi,_⟩,di⟩ := all i₀
-    obtain ⟨j,⟨wj,ne⟩,dj⟩ := all i
-    exact ⟨i,j,Ne.symm ne,⟨wi,di⟩,wj,dj⟩
-  · rintro ⟨i,j,diff,⟨wi,di⟩,wj,dj⟩ a
-    by_cases h : i = a
-    · exact ⟨j,⟨wj,h ▸ Ne.symm diff⟩,dj⟩
-    · exact ⟨i,⟨wi,h⟩,di⟩
+  · intro right
+    obtain ⟨r,h⟩ := right
+    exact fromRight i r member h
+  · intro duty
+    obtain ⟨d,h⟩ := duty
+    exact fromDuty i d member h
 
-/-! §§148–149。限于彼此排他的使用。每人有一件相应的物，允许的
-行为可分别选定。可保障的使用，要求能由自己选取且不会被别人的
-任何许可行为阻断。法秩序若不能实际限制行为，此解释即不适用。 -/
-def Secure (allowed : A → A → Prop) (a : A) :=
-  Reach allowed a ⟨a,some a⟩ ∧ ∀ b, b ≠ a → ¬ Reach allowed b ⟨b,some a⟩
+/-- §155, first printing, p. 164. The phrase gegen dasselbe refers back to the very right I
+have. The variables preserve both this reference and the change from I to another in the
+sentence on abstract right. -/
+theorem theOtherPersonsDutyInAbstractRight :
+    ∀ (I R : Type) (abstractRightOf owesRespectFor : I → R → Prop), (∀ (i : I) (r : R),
+      (abstractRightOf i r) → (∃ (j : I), j ≠ i ∧ (owesRespectFor j r))) → ∀ (i : I), (∃ (r : R),
+      (abstractRightOf i r)) → (∃ (j : I) (r : R), j ≠ i ∧ (abstractRightOf i r) ∧ (owesRespectFor
+      j r)) := by
+  intro I R abstractRightOf owesRespectFor other i mine
+  obtain ⟨r,belongs⟩ := mine
+  obtain ⟨j,diff,respect⟩ := other i r belongs
+  exact ⟨j,r,diff,belongs,respect⟩
 
-theorem secure_uses [DecidableEq A] (allowed : A → A → Prop) :
-    (∀ a, Secure allowed a) ↔ ∀ i x, allowed i x ↔ i = x := by
-  have choose : ∀ a x, Reach allowed a ⟨a,some x⟩ ↔ allowed a x :=
-    fun a x => ⟨fun p => (free_determinations.mp p).2 x rfl,
-      fun h => .advance .start (.posit a x h)⟩
-  constructor
-  · intro free i x
-    constructor
-    · intro h
-      by_cases eq : i = x
-      · exact eq
-      · exact ((free x).2 i eq ((choose i x).mpr h)).elim
-    · rintro rfl
-      exact (choose i i).mp (free i).1
-  · intro rule a
-    exact ⟨(choose a a).mpr ((rule a a).mpr rfl),
-      fun b diff p => diff ((rule b a).mp ((choose b a).mp p))⟩
-
-theorem restriction_and_freedom [DecidableEq A] {a b : A} (diff : a ≠ b) :
-    let openUse := fun (_ _ : A) => True
-    let restricted := fun (i x : A) => i = x
-    (∀ i v, Reach restricted i v → Reach openUse i v) ∧
-    (Reach openUse b ⟨b,some a⟩ ∧ ¬ Reach restricted b ⟨b,some a⟩) ∧
-    (∀ i, Secure restricted i) ∧ ¬ Secure openUse a := by
-  intro openUse restricted
-  have take : Reach openUse b ⟨b,some a⟩ := .advance .start (.posit b a trivial)
-  have free := (secure_uses restricted).mpr (fun _ _ => Iff.rfl)
-  exact ⟨fun _ _ path => free_determinations.mpr
-    ⟨(free_determinations.mp path).1,fun _ _ => trivial⟩,
-    ⟨take,(free a).2 b (Ne.symm diff)⟩,free,fun h => h.2 b (Ne.symm diff) take⟩
-
--- §150。一个人能分别履行所处关系的两项要求，仍须检查它们能否同时履行。
--- 沿用 §§8–9 的两个目标。
-theorem ordinary_collision :
-    let goals := [true,false]
-    let start := (false,false)
-    (∀ x, x ∈ goals → Execution.Executable Execution.switchLamp Execution.lit
-      () [x] start) ∧
-    ¬ Execution.Executable Execution.switchLamp Execution.lit () goals start ∧
-      Execution.Executable Both Execution.lit () goals start := by
-  intro goals start
-  refine ⟨?_,execution_varies.2.2,execution_varies.2.1⟩
-  intro x _
-  refine ⟨x,(x,!x),(x,!x),rfl,.start,?_⟩
-  intro y mem
-  cases mem with
-  | head => cases x <;> rfl
-  | tail _ h => cases h
-
-/-! §§151–154。以经过若干次行为后能在继续的实践中维持合规为
-“习惯”的一个弱检验。过去的次数与下一步的稳定性不是同一条件。 -/
-def After (step : W → W → Prop) (proper : W → Prop) (w : W) :=
-  ∀ v, Develops step w v → proper v
-
-theorem stable_practice (step : W → W → Prop) (proper : W → Prop) (w : W) :
-    After step proper w ↔ ∃ disposition : W → Prop,
-      disposition w ∧ ClosedUnder step disposition ∧ ∀ v, disposition v → proper v := by
-  constructor
-  · intro good
-    exact ⟨Develops step w,.start,fun _ _ old next => .advance old next,good⟩
-  · rintro ⟨p,first,closed,sound⟩ v path
-    exact sound v (execution_and_purpose.mp path p first closed)
-
-theorem no_finite_test (n : Nat) :
-    let advance := fun i j : Nat => j = i + 1
-    ∃ p q : Nat → Prop, (∀ t, t ≤ n → p t ∧ q t) ∧
-      After advance p n ∧ ¬ After advance q n := by
-  intro advance
-  exact ⟨fun _ => True,fun t => t ≤ n,fun _ h => ⟨trivial,h⟩,fun _ _ => trivial,
-    fun h => Nat.not_succ_le_self n (h _ (.advance .start rfl))⟩
-
--- §§151–154。外在行为始终合乎要求，也不足以只据以往或未来的
--- 行为认定行为人把该要求当作自己的目的。这个反例把动机留作变量。
-theorem conformity_not_endorsement (x : X) :
-    let d := fun (_ : Unit) => Deed.mk (fun y => y = x) (fun _ => True) (fun y => y = x)
-    let series := fun (_ : Unit → X → Prop) (_ : Nat) => d
-    (∀ w t, Realised (series w t ()) (fun y => y = x)) ∧
-    ¬ Expresses series (fun w => Practised d w x) := by
-  intro d series
-  have known : ∀ y, (d ()).knew y ↔ y = x := fun _ => Iff.rfl
-  refine ⟨fun _ _ => (practice_required known).mpr (fun _ e => ⟨e,trivial⟩),?_⟩
-  apply lost_distinction (s := series) (a := fun _ _ => True) (b := fun _ _ => False) rfl
-  · exact ⟨(),trivial,rfl,trivial,rfl⟩
-  · exact fun ⟨_,no,_⟩ => no
-
-/-! §155。把义务取为有向关系。先检验一个较强的充分条件，
-即每一项都有通过任意多个中介的返回路径。由此得到同一主体范围，
-不必逐笔对称。随后检验这个充分条件的逆。 -/
-def Returnable (r : A → A → Prop) := ∀ i j, r i j → Develops r j i
-
-theorem circulation {r : A → A → Prop} (returns : Returnable r) :
-    ∀ a, HasRight r a ↔ HasDuty r a := by
-  have benefits : ∀ a, HasDuty r a → HasRight r a := by
-    rintro a ⟨b,ab⟩
-    have path := returns a b ab
-    have keep : ClosedUnder r (HasRight r) := fun i _ _ ij => ⟨i,ij⟩
-    exact execution_and_purpose.mp path _ ⟨a,ab⟩ keep
-  have serves : ∀ a, HasRight r a → HasDuty r a := by
-    rintro a ⟨b,ba⟩
-    rcases Execution.first_means (returns b a ba) with e | ⟨u,s,_⟩
-    · exact ⟨a,e.symm ▸ ba⟩
-    · exact ⟨u,s⟩
-  exact common_membership (member := HasDuty r)
-    (fun i j ij => ⟨⟨j,ij⟩,serves j ⟨i,ij⟩⟩) benefits (fun _ h => h)
-
-inductive Three where | first | second | third
-
-def next : Three → Three
-  | .first => .second
-  | .second => .third
-  | .third => .first
-
-theorem indirect_return :
-    let r := fun i j => next i = j
-    Returnable r ∧ (∀ i, HasRight r i ↔ HasDuty r i) ∧
-      ∀ i j, r i j → ¬ r j i := by
-  intro r
-  have ret : Returnable r := by
-    rintro i j h
-    change next i = j at h
-    subst j
-    exact .advance (.advance .start (show r (next i) (next (next i)) from rfl))
-      (show next (next (next i)) = i by cases i <;> rfl)
-  refine ⟨ret,circulation ret,?_⟩
-  intro i j h
-  change next i = j at h
-  subst j
-  cases i <;> intro eq <;> cases eq
-
-theorem scope_without_return :
-    let r := fun (i j : Bool × Bool) => j = (i.1,!i.2) ∨ (i.1 = false ∧ j.1 = true)
-    (∀ i, HasRight r i ↔ HasDuty r i) ∧ ¬ Returnable r := by
-  intro r
-  constructor
-  · rintro ⟨i,b⟩
-    exact ⟨fun _ => ⟨(i,!b),Or.inl rfl⟩,
-      fun _ => ⟨(i,!b),Or.inl (by cases b <;> rfl)⟩⟩
-  · intro back
-    have path := back (false,false) (true,false) (Or.inr ⟨rfl,rfl⟩)
-    have keep : ClosedUnder r (fun i => i.1 = true) := by
-      rintro i j hi (eq | pair)
-      · exact eq.symm ▸ hi
-      · exact pair.2
-    exact Bool.noConfusion (execution_and_purpose.mp path (fun i => i.1 = true) rfl keep)
+/-- §§156–157, first printing, pp. 164–165. After naming the actual spirit of a family and a
+people, §157 sets out the movement through family, civil society and state. The formula
+expands the description of civil society. The text also mentions an external order for
+particular and common interests. -/
+theorem needsAndLegalRelationsInCivilSociety :
+    ∀ (S I : Type) (civilSociety : S → Prop) (memberOf independent joinedByNeeds joinedByLaw : I →
+      S → Prop), (∀ (s : S) (i : I), (civilSociety s) → (memberOf i s) → (independent i s)) → (∀
+      (s : S) (i : I), (civilSociety s) → (memberOf i s) → (joinedByNeeds i s) ∧ (joinedByLaw i
+      s)) → ∀ (s : S), (civilSociety s) → (∃ (i : I), (memberOf i s)) → (∃ (i : I), (memberOf i s)
+      ∧ (independent i s) ∧ (joinedByNeeds i s) ∧ (joinedByLaw i s)) := by
+  intro S I civilSociety memberOf independent joinedByNeeds joinedByLaw individual joined s civil one
+  obtain ⟨i,h⟩ := one
+  exact ⟨i,h,individual s i civil h,joined s i civil h⟩
 
 end PhilosophyLean.RightDevelopment.EthicalLife
 
 namespace PhilosophyLean.RightDevelopment.Family
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.EthicalLife
+/-- §§158–160, first printing, pp. 166–167. Section 158 speaks of the member's life in a unity
+felt as love. Section 159 names assets, maintenance and costs of education when it turns to
+what can be received separately. The movement into dissolution matters here, before any
+completed division. -/
+theorem theOutwardClaimOfASeparatingMember :
+    ∀ (F I R : Type) (familyRight separateClaim : I → F → R → Prop) (enteringDissolution : F →
+      Prop) (independentPerson : I → F → Prop) (outward : R → Prop), (∀ (i : I) (f : F) (r : R),
+      (familyRight i f r) → (separateClaim i f r) → (enteringDissolution f) ∧ (independentPerson i
+      f) ∧ (outward r)) → ∀ (i : I) (f : F), (∃ (r : R), (familyRight i f r) ∧ (separateClaim i f
+      r)) → (enteringDissolution f) ∧ (independentPerson i f) ∧ (∃ (r : R), (familyRight i f r) ∧
+      (outward r)) := by
+  intro F I R familyRight separateClaim enteringDissolution independentPerson outward form i f claim
+  obtain ⟨r,h,k⟩ := claim
+  obtain ⟨d,p,o⟩ := form i f r h k
+  exact ⟨d,p,r,h,o⟩
 
-variable {A X F : Type}
+/-- §§161–163, first printing, pp. 168–170. The free consent of §162 has a content, to
+constitute one person. The attribution of an end belongs to §163, where Hegel sets out love,
+trust and a sharing of the whole of individual existence. It concerns the ethical relation
+described there. -/
+theorem theContentOfConsentInMarriage :
+    ∀ (M I : Type) (marriage : M → Prop) (spouse consentsFreelyToUnity treatsUnityAsEnd sharesLife
+      : I → M → Prop), (∀ (m : M) (i : I), (marriage m) → (spouse i m) → (consentsFreelyToUnity i
+      m) ∧ (treatsUnityAsEnd i m)) → (∀ (m : M) (i : I), (spouse i m) → (treatsUnityAsEnd i m) →
+      (sharesLife i m)) → ∀ (m : M), (marriage m) → (∃ (i : I), (spouse i m)) → (∃ (i : I),
+      (spouse i m) ∧ (consentsFreelyToUnity i m) ∧ (sharesLife i m)) := by
+  intro M I marriage spouse consentsFreelyToUnity treatsUnityAsEnd sharesLife beginning shared m bond pair
+  obtain ⟨i,h⟩ := pair
+  obtain ⟨c,e⟩ := beginning m i bond h
+  exact ⟨i,h,c,shared m i h e⟩
 
-/-! §§158–160，第166–167页。将共同生活中已经有的地位与可分离
-地提出的请求分开。用一项有数额的给付代替 §159 举的生活费等。 -/
-def SeparateClaim (h : Holding (Owner A)) (a : A) (separating : Prop)
-    (due : Nat) := Share h a ∧ separating ∧ 0 < due
+/-- §164, first printing, pp. 170–171. Hegel invokes §§78–79 to explain what the sign,
+language, accomplishes. It is in the declaration and its recognition that marriage is formally
+concluded. The use of a contract to explain a function of language is limited by the remark to
+§163. -/
+theorem theDeclarationInTheMarriageCeremony :
+    ∀ (M C : Type) (constituted : M → Prop) (priorCeremony solemnDeclaration confirmedByFamily
+      confirmedByCommunity : C → M → Prop), (∀ (m : M), (constituted m) → (∃ (c : C),
+      (priorCeremony c m))) → (∀ (c : C) (m : M), (priorCeremony c m) → (solemnDeclaration c m) ∧
+      (confirmedByFamily c m) ∧ (confirmedByCommunity c m)) → ∀ (m : M), (constituted m) → (∃ (c :
+      C), (solemnDeclaration c m) ∧ (confirmedByFamily c m) ∧ (confirmedByCommunity c m)) := by
+  intro M C constituted priorCeremony solemnDeclaration confirmedByFamily confirmedByCommunity prior content m given
+  obtain ⟨c,h⟩ := prior m given
+  exact ⟨c,content c m h⟩
 
-theorem member_and_claim {h : Holding (Owner A)} {kin : A → Prop} {a : A}
-    (whole : h.title = some (.household kin)) (yes : kin a) {due : Nat} (pos : 0 < due) :
-    Share h a ∧ h.title ≠ some (.person a) ∧
-    ¬ SeparateClaim h a False due ∧ SeparateClaim h a True due := by
-  obtain ⟨share,other⟩ := family_estate whole yes
-  exact ⟨share,other,fun x => x.2.1,share,trivial,pos⟩
+/-- §§165–166 and §166 remark, first printing, pp. 172–174. AssignedToFamily refers to the
+role Hegel assigns to the woman in §166. He assigns life in the state, science and work in the
+external world to the man. He interprets the piety of Sophocles' Antigone in the remark. The
+attribution belongs to his account throughout. -/
+theorem theWomanAndPietyInHegelsAccount :
+    ∀ (I F : Type) (assignedToFamily dispositionOfPiety feelingOfEthicalUnity : I → F → Prop), (∀
+      (i : I) (f : F), (assignedToFamily i f) → (dispositionOfPiety i f)) → (∀ (i : I) (f : F),
+      (dispositionOfPiety i f) → (feelingOfEthicalUnity i f)) → ∀ (i : I), (∃ (f : F),
+      (assignedToFamily i f)) → (∃ (f : F), (assignedToFamily i f) ∧ (feelingOfEthicalUnity i f)) := by
+  intro I F assignedToFamily dispositionOfPiety feelingOfEthicalUnity vocation felt i bond
+  obtain ⟨f,h⟩ := bond
+  exact ⟨f,h,felt i f (vocation i f h)⟩
 
-/-! §§161–164。用一个可观察的结果检验契约类比。若原有财物均
-归个人，且每步只在以个人为受领人的契约内让与，即使经历任意多步
-也造不出作为新权利主体的家庭。没有说家庭一旦成立就不能受赠。 -/
-def BetweenPersons (h k : Holding (Owner A)) :=
-  ∃ d : Pact (Owner A), (∃ s b, d.seller = .person s ∧ d.buyer = .person b) ∧
-    Transfer h d k
+/-- §167, first printing, p. 174. The time is fixed. The second premise unpacks the work done
+by ausschließende Einzelheit in Hegel's argument. He calls the personality that gives itself
+an excluding individuality. Exclusiveness is needed in addition to the reciprocal form. -/
+theorem undividedDevotionOfThePerson :
+    ∀ (I : Type) (marriedTo givesSelfUndividedlyTo : I → I → Prop), (∀ (i j : I), (marriedTo i j)
+      → (givesSelfUndividedlyTo i j) ∧ (givesSelfUndividedlyTo j i)) → (∀ (i j k : I),
+      (givesSelfUndividedlyTo i j) → (givesSelfUndividedlyTo i k) → j = k) → ∀ (i j k : I),
+      (marriedTo i j) → ((marriedTo i k) ∨ (marriedTo k i)) → j = k := by
+  intro I marriedTo givesSelfUndividedlyTo reciprocal exclusive i j k ij other
+  apply exclusive i j k (reciprocal i j ij).1
+  exact other.elim (fun h => (reciprocal i k h).1) (fun h => (reciprocal k i h).2)
 
-def PersonallyOwned (h : Holding (Owner A)) := ∃ i, h.title = some (.person i)
+/-- §168, first printing, pp. 174–175. The first premise conveys his characterization of a
+naturally united circle familiar in all particulars. It carries the burden of the application
+to blood relatives. The passage supplies no calculation of degrees of kinship. -/
+theorem theFamiliarCircleAndFreeDevotion :
+    ∀ (I : Type) (alreadyOneCircle ownPersonBefore marriageAsFreeAct : I → I → Prop), (∀ (i j :
+      I), (alreadyOneCircle i j) → ¬ownPersonBefore i j) → (∀ (i j : I), (marriageAsFreeAct i j) →
+      (ownPersonBefore i j) ∧ (ownPersonBefore j i)) → ∀ (i j : I), (alreadyOneCircle i j) →
+      ¬marriageAsFreeAct i j ∧ ¬marriageAsFreeAct j i := by
+  intro I alreadyOneCircle ownPersonBefore marriageAsFreeAct familiar requires i j circle
+  exact ⟨fun m => familiar i j circle (requires i j m).1,fun m => familiar i j circle (requires j i m).2⟩
 
-theorem no_household_by_exchange {h k : Holding (Owner A)} (start : PersonallyOwned h)
-    (path : Develops BetweenPersons h k) :
-    PersonallyOwned k ∧ ∀ i, ¬ Share k i := by
-  have keep : ClosedUnder BetweenPersons (PersonallyOwned (A := A)) := by
-    rintro _ _ _ ⟨d,⟨_,b,_,bought⟩,tr⟩
-    cases tr
-    exact ⟨b,congrArg some bought⟩
-  have own := execution_and_purpose.mp path PersonallyOwned start keep
-  refine ⟨own,?_⟩
-  rintro i ⟨m,whole,_⟩
-  obtain ⟨j,personal⟩ := own
-  cases Option.some.inj (personal.symm.trans whole)
+/-- §§169–170, first printing, pp. 175–176. Section 169 specifies in what sense property can
+give the family external reality. Section 170 introduces the need for lasting possession and
+the change of acquisition into concern for something common. The existence of adequate
+provision remains conditional. -/
+theorem theContinuingPersonAndItsMeans :
+    ∀ (F G : Type) (family continuingPerson : F → Prop) (externalRealityIn estateOf
+      securedForCommonUse : F → G → Prop), (∀ (f : F), (family f) → (continuingPerson f)) → (∀ (f
+      : F) (g : G), (continuingPerson f) → (externalRealityIn f g) → (estateOf f g)) → (∀ (f : F)
+      (g : G), (estateOf f g) → (securedForCommonUse f g)) → ∀ (f : F), (family f) → (∃ (g : G),
+      (externalRealityIn f g)) → (∃ (g : G), (externalRealityIn f g) ∧ (securedForCommonUse f g)) := by
+  intro F G family continuingPerson externalRealityIn estateOf securedForCommonUse continuing reality safe f h provision
+  obtain ⟨g,k⟩ := provision
+  exact ⟨g,k,safe f g (reality f g (continuing f h) k)⟩
 
--- §164 以 §79 的 Stipulation 为比照。把两人自由同意且已郑重
--- 宣告压入 Agreed，仅借其形式。亲属及共同体的承认条件分别保留。
-structure Ceremony (A : Type) where
-  pair : Pact A
-  family : Prop
-  community : Prop
+/-- §172, first printing, p. 177. In §172 the connection with the earlier houses rests on
+blood relationship. Hegel gives ethical love as the basis of the new family and goes on to
+discuss how a person's property is connected with the marriage. -/
+theorem theNewFamilyAndTheHousesOfOrigin :
+    ∀ (F M : Type) (foundedBy : F → M → Prop) (houseOfOrigin independentOf bloodTie : F → F →
+      Prop), (∀ (f h : F) (m : M), (foundedBy f m) → (houseOfOrigin h f) → (independentOf f h)) →
+      (∀ (f h : F), (houseOfOrigin h f) → (bloodTie f h)) → ∀ (f : F) (m : M), (foundedBy f m) →
+      (∃ (h : F), (houseOfOrigin h f)) → (∃ (h : F), (independentOf f h) ∧ (bloodTie f h)) := by
+  intro F M foundedBy houseOfOrigin independentOf bloodTie free kin f m marriage home
+  obtain ⟨h,orig⟩ := home
+  exact ⟨h,free f h m marriage orig,kin f h orig⟩
 
-def Solemn (c : Ceremony A) := Agreed c.pair ∧ c.family ∧ c.community
+/-- §173, first printing, p. 178. The unity that is inward disposition and exists separately
+in the spouses becomes an object for them. The variable for this unity is indexed to the
+marriage. The last sentence of §173 looks at the generation of parents and children from the
+natural side. -/
+theorem theUnityOfMarriageAsAnObjectOfLove :
+    ∀ (M C U : Type) (childOf : C → M → Prop) (unity : M → U) (embodies : C → U → Prop)
+      (lovedAsTheirUnity : M → C → Prop), (∀ (c : C) (m : M), (childOf c m) → (embodies c ((unity
+      m)))) → (∀ (c : C) (m : M), (childOf c m) → (embodies c ((unity m))) → (lovedAsTheirUnity m
+      c)) → ∀ (m : M), (∃ (c : C), (childOf c m)) → (∃ (c : C), (childOf c m) ∧ (embodies c
+      ((unity m))) ∧ (lovedAsTheirUnity m c)) := by
+  intro M C U childOf unity embodies lovedAsTheirUnity existsIn love m family
+  obtain ⟨c,h⟩ := family
+  have e := existsIn c m h
+  exact ⟨c,h,e,love c m h e⟩
 
-theorem declaration_and_confirmation {h k : Holding A} {d : Pact A}
-    (tr : Transfer h d k) (holds : h.hands = some d.seller) (two : d.seller ≠ d.buyer) :
-    k.title = some d.buyer ∧ k.hands ≠ k.title ∧
-      (∃ c : Ceremony A, c.pair = d ∧ Solemn c) ∧
-      ¬ Expresses Ceremony.pair (Solemn (A := A)) := by
-  obtain ⟨title,split,_⟩ := title_before_delivery tr holds two
-  have yes : Agreed d := by cases tr with | contract ok => exact ok.2.1
-  have bound : Solemn ⟨d,True,True⟩ := ⟨yes,trivial,trivial⟩
-  exact ⟨title,split,⟨⟨d,True,True⟩,rfl,bound⟩,
-    lost_distinction (a := ⟨d,True,True⟩) (b := ⟨d,True,False⟩)
-      (s := Ceremony.pair) rfl bound (fun s => s.2.2)⟩
+/-- §§171, 174, first printing, pp. 176, 178. Entitlement is distinguished from actual
+receipt. Hegel refers back to the common family estate. He gives neither an allocation to each
+child nor a monetary test of adequate provision. -/
+theorem aChildsClaimOnTheCommonEstate :
+    ∀ (I F G : Type) (child member : I → F → Prop) (commonEstate : F → G → Prop)
+      (entitledToSupport entitledToEducation individuallyOwns : I → G → Prop), (∀ (c : I) (f : F),
+      (child c f) → (member c f)) → (∀ (i : I) (f : F) (g : G), (member i f) → (commonEstate f g)
+      → ¬individuallyOwns i g) → (∀ (c : I) (f : F) (g : G), (child c f) → (commonEstate f g) →
+      (entitledToSupport c g) ∧ (entitledToEducation c g)) → ∀ (c : I) (f : F), (child c f) → (∃
+      (g : G), (commonEstate f g)) → (∃ (g : G), (commonEstate f g) ∧ (entitledToSupport c g) ∧
+      (entitledToEducation c g) ∧ ¬individuallyOwns c g) := by
+  intro I F G child member commonEstate entitledToSupport entitledToEducation individuallyOwns kin share rights c f h goods
+  obtain ⟨g,e⟩ := goods
+  obtain ⟨u,v⟩ := rights c f g h e
+  exact ⟨g,e,u,v,share c f g (kin c f h) e⟩
 
--- §§165–166、171、177。检验从两个相异职分配给两个性别的推论。
--- 固定两性标签及两职分互补的要求，交换承担者。互补本身不选取方向。
-def Complementary (role : Bool → Bool) := role false ≠ role true
+/-- §174, first printing, p. 178. The restriction is specific to the parents' right to
+services. The next sentences refer their direction of the child's choice to discipline and
+education, and distinguish the purpose of punishment here from justice as such. -/
+theorem theLimitOnChildrensServices :
+    ∀ (I F S : Type) (childOf : I → F → Prop) (owedBy : S → I → F → Prop) (commonCare : S → F →
+      Prop), (∀ (s : S) (i : I) (f : F), (childOf i f) → (owedBy s i f) → (commonCare s f)) → ∀ (s
+      : S) (f : F), ¬commonCare s f → ¬(∃ (i : I), (childOf i f) ∧ (owedBy s i f)) := by
+  intro I F S childOf owedBy commonCare limited s f outside existsChild
+  obtain ⟨i,h,work⟩ := existsChild
+  exact outside (limited s i f h work)
 
-theorem roles_not_assigned :
-    (∀ r : Bool → Bool, Complementary r →
-      (∀ b, r b = b) ∨ (∀ b, r b = !b)) ∧
-    (∃ r, Complementary r ∧ r false = false) ∧
-    ∃ r, Complementary r ∧ r false = true := by
-  refine ⟨?_,⟨id,by unfold Complementary; decide,rfl⟩,⟨Bool.not,by unfold Complementary; decide,rfl⟩⟩
-  intro r ne
-  unfold Complementary at ne
-  cases f : r false <;> cases t : r true <;> rw [f,t] at ne
-  · exact (ne rfl).elim
-  · exact Or.inl (fun b => by cases b <;> assumption)
-  · exact Or.inr (fun b => by cases b <;> assumption)
-  · exact (ne rfl).elim
+/-- §175 and remark, first printing, pp. 179–180. Section 175 takes the life of children to be
+the immediate existence of their freedom. It describes an early life of love, trust and
+obedience and then the end of raising them to independence. The conclusion about leaving
+concerns a capacity. -/
+theorem childhoodAndTheEndOfEducation :
+    ∀ (I : Type) (child freeInItself ownedAsThing educatedToFreedom independent ableToLeave : I →
+      Prop), (∀ (i : I), (child i) → (freeInItself i)) → (∀ (i : I), (freeInItself i) →
+      ¬ownedAsThing i) → (∀ (i : I), (educatedToFreedom i) → (independent i)) → (∀ (i : I),
+      (independent i) → (ableToLeave i)) → ∀ (i : I), (child i) → ¬ownedAsThing i ∧
+      ((educatedToFreedom i) → (ableToLeave i)) := by
+  intro I child freeInItself ownedAsThing educatedToFreedom independent ableToLeave free noProperty grown can i h
+  exact ⟨noProperty i (free i h),fun e => can i (grown i e)⟩
 
-/-! §167。onePart 是一个不可同时向多人给出的环节，entire 表示
-对方在该关系取得全部环节。借 §§59–62 的排他证明，仅检验这个
-形式推断。人的献身不作财物转让。 -/
-def Entire (gives : A → A → X → Prop) (a b : A) := ∀ x, gives a b x
+/-- §176, first printing, p. 180. Hegel calls this party a dritte sittliche Autorität and
+explicitly distinguishes passing moods from total estrangement. EstablishesEstrangement means
+an actual ascertainment of the latter. The passage specifies no length of observation. -/
+theorem findingOfCompleteEstrangement :
+    ∀ (M T : Type) (mayDissolve : M → Prop) (temporaryOnly : M → Prop) (thirdEthicalParty : T →
+      Prop) (establishesEstrangement : T → M → Prop), (∀ (m : M), (mayDissolve m) → (∃ (t : T),
+      (thirdEthicalParty t) ∧ (establishesEstrangement t m))) → (∀ (m : M) (t : T),
+      (thirdEthicalParty t) → (establishesEstrangement t m) → ¬temporaryOnly m) → ∀ (m : M),
+      (temporaryOnly m) → ¬mayDissolve m := by
+  intro M T mayDissolve temporaryOnly thirdEthicalParty establishesEstrangement prior distinguishes m mood allowed
+  obtain ⟨t,third,h⟩ := prior m allowed
+  exact distinguishes m t third h mood
 
-theorem exclusive_moment {gives : A → A → X → Prop} {a b c : A}
-    (onePart : ∃ x, ∀ i j, gives a i x → gives a j x → i = j)
-    (ab : Entire gives a b) (ac : Entire gives a c) : b = c := by
-  obtain ⟨x,sole⟩ := onePart
-  exact all_use (entitled := fun i (_ : Unit) => gives a i x)
-    (fun i j _ => sole i j) (fun _ => ab x) ⟨(),ac x⟩
+/-- §§175, 177, first printing, pp. 179–181. Hegel places this recognition within what he
+calls the ethical dissolution of the family. He describes the new family with sons as heads
+and daughters as wives. The formula takes only the capacities he names for both and makes
+recognition at majority an explicit further condition. -/
+theorem majorityAndTheCapacityToFoundAFamily :
+    ∀ (I : Type) (raisedToFreedom ableToLeave majorityRecognized legalPerson capableOfProperty
+      capableOfFoundingFamily : I → Prop), (∀ (i : I), (raisedToFreedom i) → (ableToLeave i)) → (∀
+      (i : I), (raisedToFreedom i) → (majorityRecognized i) → (legalPerson i) ∧ (capableOfProperty
+      i) ∧ (capableOfFoundingFamily i)) → ∀ (i : I), (raisedToFreedom i) → (ableToLeave i) ∧
+      ((majorityRecognized i) → (legalPerson i) ∧ (capableOfProperty i) ∧ (capableOfFoundingFamily
+      i)) := by
+  intro I raisedToFreedom ableToLeave majorityRecognized legalPerson capableOfProperty capableOfFoundingFamily leaves recognition i educated
+  exact ⟨leaves i educated,recognition i educated⟩
 
-theorem reciprocity_without_exclusivity {a b c : A} (ab : a ≠ b) (ac : a ≠ c)
-    (bc : b ≠ c) (x : X) :
-    ∃ gives : A → A → X → Prop,
-      (∀ i j, Entire gives i j → Entire gives j i) ∧
-      Entire gives a b ∧ Entire gives a c ∧
-      (∀ i, ¬ Entire gives i i) ∧
-      ¬ ∃ y, ∀ i j, gives a i y → gives a j y → i = j := by
-  let gives := fun (i j : A) (_ : X) => i ≠ j
-  have left : Entire gives a b := fun _ => ab
-  have right : Entire gives a c := fun _ => ac
-  exact ⟨gives,fun _ _ h y => Ne.symm (h y),left,right,fun _ h => h x rfl,
-    fun only => bc (exclusive_moment only left right)⟩
+/-- §178 and remark, first printing, p. 181. The remark considers the suggestion that death
+leaves the goods without an owner and that relatives are simply the people most likely to take
+them first. The premise linking common status to the absence of a vacancy spells out the force
+of Hegel's objection. -/
+theorem inheritanceOfAnEstateAlreadyCommon :
+    ∀ (I G : Type) (entersByInheritance alreadyCommonTo takesAsOwnerless : I → G → Prop)
+      (ownerless : G → Prop), (∀ (i : I) (g : G), (entersByInheritance i g) → (alreadyCommonTo i
+      g)) → (∀ (i : I) (g : G), (alreadyCommonTo i g) → ¬ownerless g) → (∀ (i : I) (g : G),
+      (takesAsOwnerless i g) → (ownerless g)) → ∀ (g : G), (∃ (i : I), (entersByInheritance i g))
+      → ¬(∃ (j : I), (takesAsOwnerless j g)) := by
+  intro I G entersByInheritance alreadyCommonTo takesAsOwnerless ownerless shared held vacant g inheritance taking
+  obtain ⟨i,heir⟩ := inheritance
+  obtain ⟨j,first⟩ := taking
+  exact held i g (shared i g heir) (vacant j g first)
 
--- §§168、172。把“出自不同的家庭”和“非血亲”分列。
--- 何种亲等落在同一家庭范围，不能从家庭标签本身推出。
-theorem origins_and_kinship (home : A → F) (kin : A → A → Prop) [DecidableEq F] :
-    (∀ i j, home i ≠ home j →
-      ¬ ∃ z, Develops kin i z ∧ Develops kin j z) ↔
-    ∀ i j, kin i j → home i = home j := by
-  constructor
-  · intro apart i j ij
-    by_cases same : home i = home j
-    · exact same
-    · exact (apart i j same ⟨j,.advance .start ij,.start⟩).elim
-  · intro linked i j apart
-    have preserve : ∀ a b, Develops kin a b → home a = home b := by
-      intro a b path
-      induction path with
-      | start => rfl
-      | advance _ edge ih => exact ih.trans (linked _ _ edge)
-    rintro ⟨z,iz,jz⟩
-    exact apart ((preserve i z iz).trans (preserve j z jz).symm)
+/-- §§178–179 and §179 remark, first printing, pp. 181–182. The declaration is the particular
+one Hegel describes, involving friends and acquaintances in a testament. The formula concerns
+the disposition in the instrument. In the remark he discusses how the prospect of such a
+disposition may influence the very formation of the circle. -/
+theorem friendsNamedInAWill :
+    ∀ (I C T : Type) (treatsAsFamily : I → C → Prop) (makesDeclaration designates : T → I → C →
+      Prop) (providesForSuccession : T → C → Prop), (∀ (t : T) (i : I) (c : C), (makesDeclaration
+      t i c) → (treatsAsFamily i c) ∧ (designates t i c)) → (∀ (t : T) (i : I) (c : C),
+      (designates t i c) → (providesForSuccession t c)) → ∀ (i : I) (c : C), (∃ (t : T),
+      (makesDeclaration t i c)) → (treatsAsFamily i c) ∧ (∃ (t : T), (designates t i c) ∧
+      (providesForSuccession t c)) := by
+  intro I C T treatsAsFamily makesDeclaration designates providesForSuccession declares effect i c instrument
+  obtain ⟨t,h⟩ := instrument
+  obtain ⟨f,d⟩ := declares t i c h
+  exact ⟨f,t,d,effect t i c d⟩
 
-theorem separate_but_related {f g : F} (diff : f ≠ g) :
-    ∃ (home : Bool → F) (parent : Bool → Nat),
-      home false ≠ home true ∧ parent false = parent true ∧
-      ¬ ∀ i j, home i ≠ home j → ¬ parent i = parent j := by
-  let home := fun i : Bool => if i then g else f
-  exact ⟨home,fun _ => 0,diff,rfl,fun rule => rule false true diff rfl⟩
+/-- §180 and remark, first printing, p. 182. Section 180 allows some discretion in view of the
+legal independence of the members of a family, referring back to §177. It limits such
+distinctions. The formula takes preserving the relation as necessary for their admissibility. -/
+theorem discretionWithinTheFamily :
+    ∀ (W F : Type) (distinguishesHeirs admissible impairsFamilyRelation : W → F → Prop), (∀ (w :
+      W) (f : F), (distinguishesHeirs w f) → (admissible w f) → ¬impairsFamilyRelation w f) → ∀ (f
+      : F), (∃ (w : W), (distinguishesHeirs w f) ∧ (impairsFamilyRelation w f)) → (∃ (w : W),
+      (distinguishesHeirs w f) ∧ ¬admissible w f) := by
+  intro W F distinguishesHeirs admissible impairsFamilyRelation limit f given
+  obtain ⟨w,d,harm⟩ := given
+  exact ⟨w,d,fun ok => limit w f d ok harm⟩
 
-/-! §§169–174。成员对共同物有权，管理人未成为私人所有者。
-补设以自然数计算同一收支期内抚养、教育和其余支出。所需额是外给的。
-§174 明列的两种给付在此用来检验 §171 的冲突。 -/
-def Provides (estate support schooling spent : Nat) :=
-  ∃ food tuition, support ≤ food ∧ schooling ≤ tuition ∧ food + tuition + spent ≤ estate
+/-- §180 remark, first printing, pp. 184–185. The proof collects the two applications of §62
+made here. Hegel also invokes §§172 and 177 on founding an actual family, then refers the
+reader to §306 for a political determination of primogeniture. -/
+theorem theHouseAndTheExistingFamily :
+    ∀ (W : Type) (excludesDaughtersForSons excludesOthersForEldest preservesHouse
+      injuresFreedomOfProperty : W → Prop), (∀ (w : W), (preservesHouse w) →
+      (excludesDaughtersForSons w) → (injuresFreedomOfProperty w)) → (∀ (w : W), (preservesHouse
+      w) → (excludesOthersForEldest w) → (injuresFreedomOfProperty w)) → ∀ (w : W),
+      (preservesHouse w) → ((excludesDaughtersForSons w) ∨ (excludesOthersForEldest w)) →
+      (injuresFreedomOfProperty w) := by
+  intro W excludesDaughtersForSons excludesOthersForEldest preservesHouse injuresFreedomOfProperty sons eldest w house exclusion
+  exact exclusion.elim (sons w house) (eldest w house)
 
-theorem provision_boundary (estate support schooling spent : Nat) :
-    Provides estate support schooling spent ↔
-    support + schooling ≤ estate ∧ spent ≤ estate - (support + schooling) := by
-  unfold Provides
-  constructor
-  · rintro ⟨food,tuition,_,_,_⟩
-    omega
-  · intro limits
-    exact ⟨support,schooling,by omega⟩
+/-- §180 remark and §§305–306, first printing, pp. 185, 314–315. The last sentence of the
+remark to §180 directs the reader to §306. Hegel seeks independence even from these members'
+own discretion. He restricts both disposition and succession for the members called to this
+particular position. -/
+theorem thePoliticalQualificationOfPrimogeniture :
+    ∀ (I G : Type) (calledToPoliticalPosition : I → Prop) (estate freelyDisposableInFull
+      boundByPrimogeniture : I → G → Prop), (∀ (i : I) (g : G), (calledToPoliticalPosition i) →
+      (estate i g) → (boundByPrimogeniture i g)) → (∀ (i : I) (g : G), (boundByPrimogeniture i g)
+      → ¬freelyDisposableInFull i g) → ∀ (i : I), (calledToPoliticalPosition i) → (∃ (g : G),
+      (estate i g)) → (∃ (g : G), (estate i g) ∧ (boundByPrimogeniture i g) ∧
+      ¬freelyDisposableInFull i g) := by
+  intro I G calledToPoliticalPosition estate freelyDisposableInFull boundByPrimogeniture law limit i political landed
+  obtain ⟨g,h⟩ := landed
+  have p := law i g political h
+  exact ⟨g,h,p,limit i g p⟩
 
-theorem power_and_claim {h : Holding (Owner A)} {kin : A → Prop} {head child : A}
-    (whole : h.title = some (.household kin)) (heads : kin head) (dependent : kin child)
-    {estate support schooling : Nat} (enough : support + schooling ≤ estate)
-    (need : 0 < support + schooling) :
-    Share h child ∧ h.title ≠ some (.person head) ∧
-    (∃ paid, paid ≤ estate ∧ Provides estate support schooling paid) ∧
-    (∃ paid, paid ≤ estate ∧ ¬ Provides estate support schooling paid) := by
-  have bound := provision_boundary estate support schooling
-  exact ⟨(family_estate whole dependent).1,(family_estate whole heads).2,
-    ⟨0,Nat.zero_le _,(bound 0).mpr ⟨enough,Nat.zero_le _⟩⟩,
-    ⟨estate,Nat.le_refl _,fun h => by have lim := (bound estate).mp h; omega⟩⟩
-
--- §§172–175。服务只为共同照料而有根据。对某一项服务的授权
--- 最多许可一个子范围。并不因设有此限制就能证明教育目的正当。
-theorem care_limited {due common : X → Prop} (limit : ∀ x, due x → common x)
-    {able : X → Prop} (outside : ∃ x, able x ∧ ¬ common x) :
-    ¬ ∀ x, able x → due x := by
-  obtain ⟨x,possible,no⟩ := outside
-  exact limited_service ⟨x,possible,fun demand => no (limit x demand)⟩
-
--- §175。比较在家庭中形成一种可持续的实践与获得独立行动的能力。
--- 即使保留原有习惯，成长可以扩展独立者自己能决定的内容。
-theorem formation_and_departure {step : X → X → Prop} {ready : X → Prop}
-    {a : A} {x y : X} (care : After step ready x) (grown : Develops step x y)
-    {can : X → A → F → Prop} {goal : F}
-    (early : ¬ can x a goal) (late : can y a goal) :
-    After step ready y ∧
-    ¬ Develops (Volition (can x)) ⟨a,none⟩ ⟨a,some goal⟩ ∧
-    Develops (Volition (can y)) ⟨a,none⟩ ⟨a,some goal⟩ :=
-  ⟨fun _ onwards => care _ (follow_path grown onwards),
-    fun path => early ((free_determinations.mp path).2 _ rfl),
-    .advance .start (.posit a goal late)⟩
-
-/-! §§163、176。原文不按天数规定完全疏离。故意采用更强的解释，
-假定从现在起敌意一直持续才算，测试任意固定长度的观察是否够用。
-这也不允许从模型推出经验上不能裁断离婚。 -/
-def Complete (upset : Nat → Prop) := ∀ t, upset t
-def Temporary (upset : Nat → Prop) := ∃ n, ∀ t, n < t → ¬ upset t
-
-theorem estrangement_test (n : Nat) :
-    ∃ p q, (∀ t, t ≤ n → p t ∧ q t) ∧ Complete p ∧ Temporary q ∧
-      ¬ ∃ judge : (Nat → Prop) → Prop,
-        (∀ u v, (∀ t, t ≤ n → (u t ↔ v t)) → judge u → judge v) ∧
-        (∀ u, Complete u → judge u) ∧ (∀ v, Temporary v → ¬ judge v) := by
-  let p := fun (_ : Nat) => True
-  let q := fun t => t ≤ n
-  have again : Temporary q := ⟨n,fun _ lt le => Nat.not_le_of_gt lt le⟩
-  have endures : Complete p := fun _ => trivial
-  refine ⟨p,q,fun _ le => ⟨trivial,le⟩,endures,again,?_⟩
-  rintro ⟨judge,same,yes,no⟩
-  exact no q again (same p q (fun _ le => ⟨fun _ => le,fun _ => trivial⟩) (yes p endures))
-
--- §177。成年是一种获得承认的能力，允许在同一初始条件下分别有
--- 保持原状或取得新物的历程。没有把能力写成必然已有的财产。
-theorem possible_new_estate {h : Holding (Owner A)} {kin : A → Prop} {a : A}
-    (whole : h.title = some (.household kin)) (member : kin a) (x : X) :
-    let free : Holding (Owner A) := ⟨none,none⟩
-    let step := Acquisition free ⟨.person a,some x⟩ x True
-    Share h a ∧ (∃ k, step k ∧ k.title = some (.person a)) ∧
-    (∃ k, Develops (fun u v => u = free ∧ step v) free k ∧ k.title = none) := by
-  intro free step
-  obtain ⟨share,_,k,act,mine⟩ := emancipation whole member
-    (⟨.person a,none⟩ : Will (Owner A) X) rfl free rfl x
-  exact ⟨share,⟨k,act,mine⟩,free,.start,rfl⟩
-
-/-! §§178–180。所有人死亡与财物成为无主不是同一命题。直到
-共同权原被消灭，不论谁到得最早，无主物的先占规则均不能适用。 -/
-theorem shared_or_vacant {h : Holding (Owner A)} {a : A} (claim : Share h a)
-    (stranger : A) (x : X) :
-    (¬ ∃ k, Acquisition h ⟨.person stranger,some x⟩ x True k) ∧
-    (∃ k, Acquisition ⟨none,h.hands⟩ ⟨.person stranger,some x⟩ x True k ∧
-      k.title = some (.person stranger)) := by
-  obtain ⟨m,whole,_⟩ := claim
-  constructor
-  · rintro ⟨k,take⟩
-    cases take with
-    | take free => cases whole.symm.trans free.1
-  · obtain ⟨take,mine,_⟩ := initial_acquisition ⟨none,h.hands⟩
-      (⟨.person stranger,none⟩ : Will (Owner A) X) x rfl trivial
-    exact ⟨_,take,mine⟩
-
--- 以两个自然继承人、每人保留相同最低份额，检验遗嘱的任性
--- 还能有多大范围。这个数量化的下限不见于原文，也不等于平等继承。
-def PermittedDivision (estate floor left : Nat) :=
-  ∃ right, left + right = estate ∧ floor ≤ left ∧ floor ≤ right
-
-theorem room_for_discretion (estate floor : Nat) :
-    (∃ x, PermittedDivision estate floor x) ↔ 2 * floor ≤ estate := by
-  unfold PermittedDivision
-  constructor
-  · rintro ⟨x,y,_,_,_⟩
-    omega
-  · intro enough
-    exact ⟨floor,estate-floor,by omega⟩
-
-theorem different_bequests (estate floor : Nat) :
-    (∃ x y, PermittedDivision estate floor x ∧ PermittedDivision estate floor y ∧ x ≠ y)
-      ↔ 2 * floor < estate := by
-  unfold PermittedDivision
-  constructor
-  · rintro ⟨x,y,⟨r,_,_,_⟩,⟨s,_,_,_⟩,_⟩
-    omega
-  · intro room
-    exact ⟨floor,estate-floor,⟨estate-floor,by omega⟩,⟨floor,by omega⟩,by omega⟩
-
-theorem excluded_heir {floor : Nat} (positive : 0 < floor) (estate : Nat) :
-    ¬ PermittedDivision estate floor estate ∧ ¬ PermittedDivision estate floor 0 := by
-  unfold PermittedDivision
-  constructor <;> rintro ⟨r,_,_,_⟩ <;> omega
-
--- §180。有两人地位相同，交换姓名不改变准许的分法，仍可同时
--- 准许两项不均分的方案。要由这个对称性推出均分，须例外地只有
--- 一个方案获准。原文的平等继承权也不直接给出数额。
-theorem equality_and_unique_choice (estate : Nat) (allowed : Nat → Nat → Prop)
-    (balanced : ∀ x y, allowed x y → x + y = estate)
-    (symmetric : ∀ x y, allowed x y → allowed y x) :
-    (∀ x y u v, allowed x y → allowed u v → x = u ∧ y = v) ↔
-    ∀ x y, allowed x y → x = y := by
-  constructor
-  · exact fun only x y xy => (only x y y x xy (symmetric x y xy)).1
-  · intro equal x y u v xy uv
-    have one := balanced x y xy
-    have two := balanced u v uv
-    have e := equal x y xy
-    have f := equal u v uv
-    omega
-
--- §§177、181。个人独立与另组家庭的能力尚未造出多个家庭。
--- 要有两个家庭，还得有两次实际成立，且两者至少有一个成员不同。
-theorem distinct_households {first second : A → Prop} {a : A}
-    (member : first a) (left : ¬ second a) (old new : Holding (Owner A))
-    (one : old.title = some (.household first)) (two : new.title = some (.household second)) :
-    old.title ≠ new.title ∧ Share old a ∧ ¬ Share new a := by
-  have no : ¬ Share new a := by
-    rintro ⟨m,other,yes⟩
-    have e := Option.some.inj (two.symm.trans other)
-    cases e
-    exact left yes
-  exact ⟨fun e => no ⟨first,e.symm.trans one,member⟩,(family_estate one member).1,no⟩
+/-- §§172, 181, first printing, pp. 177, 185–186. The domain is the plurality that emerges
+from the family by the principle of personality. Hegel then describes how particularity
+relates to a universality that is still inward and calls this the world of appearance of
+ethical life, civil society. -/
+theorem theMultiplicityOfIndependentFamilies :
+    ∀ (F : Type) (family independentPerson : F → Prop) (externalTo : F → F → Prop), (∀ (f : F),
+      (family f) → (independentPerson f)) → (∀ (f g : F), (independentPerson f) →
+      (independentPerson g) → f ≠ g → (externalTo f g)) → (∃ (f g : F), (family f) ∧ (family g) ∧
+      f ≠ g) → (∃ (f g : F), (family f) ∧ (family g) ∧ (externalTo f g) ∧ (externalTo g f)) := by
+  intro F family independentPerson externalTo separate outside many
+  obtain ⟨f,g,a,b,diff⟩ := many
+  exact ⟨f,g,a,b,outside f g (separate f a) (separate g b) diff,outside g f (separate g b) (separate f a) (Ne.symm diff)⟩
 
 end PhilosophyLean.RightDevelopment.Family
 
 namespace PhilosophyLean.RightDevelopment.CivilSociety
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.EthicalLife
+/-- §§182–183, first printing, pp. 187–188. The predicates concern the three terms of §183
+together. Section 182 describes the particular person pursuing a particular end through others
+and through the form of universality. The relation in §183 is to the system as a whole. -/
+theorem subsistenceWithinTheSystemOfDependence :
+    ∀ (I : Type) (securedInCivilSociety boundUpWithAll mediatedByOthers : I → Prop), (∀ (i : I),
+      (securedInCivilSociety i) → (boundUpWithAll i)) → (∀ (i : I), (boundUpWithAll i) →
+      (mediatedByOthers i)) → ∀ (i : I), (securedInCivilSociety i) → (boundUpWithAll i) ∧
+      (mediatedByOthers i) := by
+  intro I securedInCivilSociety boundUpWithAll mediatedByOthers needs through i holds
+  have link := needs i holds
+  exact ⟨link,through i link⟩
 
-variable {A X : Type}
+/-- §§184–185, first printing, p. 188. Section 185 calls the satisfaction of necessary as well
+as contingent needs contingent. The second premise takes one implication of this expression.
+It introduces possible circumstances without asserting actual deprivation in a given case. -/
+theorem contingencyEvenOfNecessaryNeeds :
+    ∀ (N C : Type) (necessaryNeed dependentOnContingency : N → Prop) (possibleFor satisfied : N →
+      C → Prop), (∀ (n : N), (necessaryNeed n) → (dependentOnContingency n)) → (∀ (n : N),
+      (dependentOnContingency n) → (∃ (c : C), (possibleFor n c) ∧ ¬satisfied n c)) → ∀ (n : N),
+      (necessaryNeed n) → ¬(∀ (c : C), (possibleFor n c) → (satisfied n c)) := by
+  intro N C necessaryNeed dependentOnContingency possibleFor satisfied exposed mayFail n h guaranteed
+  obtain ⟨c,can,unmet⟩ := mayFail n (exposed n h)
+  exact unmet (guaranteed c can)
 
-/-! 第二章，初印本第187–193页。先给“全面依赖”一个偏强的读法。
-从需者到可能的供者画边，暂且略去价格和权利。封闭的一群人把其成员
-的所有外部供者都包括在内。人人都能间接到达每位他人，当且仅当不存在
-较小的非空封闭群。这项连通性也还不保证任何单个供者不可替代。 -/
-def Source (need make : A → X → Prop) (i j : A) :=
-  ∃ x, need i x ∧ ¬ make i x ∧ make j x
+/-- §§186–187, first printing, pp. 190–191. The two sentences of §187 give a further account
+of the same process from the side of the Idea. The private persons see the universal as a
+means. Hegel expressly says that the interest of the Idea in this process need not be in their
+consciousness as such members. -/
+theorem theEducationOfPrivatePersons :
+    ∀ (I : Type) (attainsInterest memberOfChain universalKnowing universalWilling universalActing
+      formallyEducated : I → Prop), (∀ (i : I), (attainsInterest i) → (memberOfChain i) ∧
+      (universalKnowing i) ∧ (universalWilling i) ∧ (universalActing i)) → (∀ (i : I),
+      (universalKnowing i) → (universalWilling i) → (formallyEducated i)) → ∀ (i : I),
+      (attainsInterest i) → (formallyEducated i) ∧ (memberOfChain i) ∧ (universalActing i) := by
+  intro I attainsInterest memberOfChain universalKnowing universalWilling universalActing formallyEducated conditions formation i attained
+  obtain ⟨part,k,w,a⟩ := conditions i attained
+  exact ⟨formation i k w,part,a⟩
 
-theorem extent_of_dependence (need make : A → X → Prop) :
-    (∀ i j, Develops (Source need make) i j) ↔
-    ∀ s, (∃ i, s i) → ClosedUnder (Source need make) s → ∀ j, s j := by
-  constructor
-  · rintro paths s ⟨i,hi⟩ closed j
-    exact execution_and_purpose.mp (paths i j) s hi closed
-  · intro whole i
-    exact whole (Develops (Source need make) i) ⟨i,.start⟩
-      (fun _ _ prev step => .advance prev step)
+/-- §§192–193, first printing, p. 196. Section 192 first describes recognition in relations
+among individuals. Section 193 relates it to means, possession and modes of satisfaction.
+Seeking equality and seeking distinction are each called a source. No exclusive division of
+motives is assumed. -/
+theorem socialNeedsAndTheirDiffusion :
+    ∀ (N : Type) (imitation distinction sourceOfMultiplication sourceOfDiffusion : N → Prop), (∀
+      (n : N), (imitation n) → (sourceOfMultiplication n) ∧ (sourceOfDiffusion n)) → (∀ (n : N),
+      (distinction n) → (sourceOfMultiplication n) ∧ (sourceOfDiffusion n)) → ∀ (n : N),
+      ((imitation n) ∨ (distinction n)) → (sourceOfMultiplication n) ∧ (sourceOfDiffusion n) := by
+  intro N imitation distinction sourceOfMultiplication sourceOfDiffusion copy differ n motive
+  exact motive.elim (copy n) (differ n)
 
-def partner (a : Bool × Bool) := (a.1,!a.2)
+/-- §§190–191, first printing, pp. 195–196. Section 190 describes the articulation of a
+concrete need into aspects. In §191 the means and ways of satisfying these particularized
+needs themselves become ends and needs. The proof records one such turn, retaining the same
+means throughout. -/
+theorem meansThatBecomeFurtherNeeds :
+    ∀ (N : Type) (particularNeed relativeEnd abstractNeed : N → Prop) (meansFor : N → N → Prop),
+      (∀ (n m : N), (particularNeed n) → (meansFor m n) → (relativeEnd m) ∧ (abstractNeed m)) → ∀
+      (n : N), (particularNeed n) → (∃ (m : N), (meansFor m n)) → (∃ (m : N), (meansFor m n) ∧
+      (relativeEnd m) ∧ (abstractNeed m)) := by
+  intro N particularNeed relativeEnd abstractNeed meansFor turn n part given
+  obtain ⟨m,h⟩ := given
+  exact ⟨m,h,turn n m part h⟩
 
-theorem two_markets :
-    let need := fun i x => partner i = x
-    let make := fun i x : Bool × Bool => i = x
-    (∀ i, Supplied need make i ∧ ∃ x, need i x ∧ ¬ make i x) ∧
-    Returnable (Source need make) ∧ ¬ ∀ i j, Develops (Source need make) i j := by
-  intro need make
-  have diff : ∀ i, i ≠ partner i := by
-    rintro ⟨_,b⟩ eq
-    have e : b = !b := congrArg Prod.snd eq
-    cases b <;> cases e
-  have one : ∀ i j, Source need make i j → j = partner i :=
-    fun _ _ ⟨_,hx,_,hy⟩ => hy.trans hx.symm
-  refine ⟨fun i => ⟨fun x _ => ⟨x,rfl⟩,_,rfl,diff i⟩,?_,?_⟩
-  · intro i j ij
-    have rev : partner j = i := by
-      rw [one i j ij]
-      rcases i with ⟨a,b⟩
-      cases b <;> rfl
-    exact .advance .start ⟨_,rfl,diff j,rev.symm⟩
-  · intro paths
-    have closed : ClosedUnder (Source need make) (fun i => i.1 = false) := by
-      intro i j hi ij
-      rw [one i j ij]
-      exact hi
-    exact Bool.noConfusion ((extent_of_dependence need make).mp paths (fun i => i.1 = false)
-      ⟨(false,false),rfl⟩ closed (true,false))
+/-- §§189, 196–197, first printing, pp. 194, 198. Section 196 describes the processing of what
+nature immediately provides. The value and fitness here are those of the resulting means.
+Section 197 then describes practical education through attention to the material and
+especially to the choices of others. -/
+theorem theMeansFashionedByLabour :
+    ∀ (N M W : Type) (forNeed : M → N → Prop) (formedBy : M → W → Prop) (valueByLabour : M → W →
+      Prop) (suited : M → N → Prop), (∀ (m : M) (w : W) (n : N), (formedBy m w) → (forNeed m n) →
+      (valueByLabour m w) ∧ (suited m n)) → ∀ (n : N), (∃ (m : M) (w : W), (formedBy m w) ∧
+      (forNeed m n)) → (∃ (m : M), (suited m n) ∧ (∃ (w : W), (formedBy m w) ∧ (valueByLabour m
+      w))) := by
+  intro N M W forNeed formedBy valueByLabour suited formation n made
+  obtain ⟨m,w,h,purpose⟩ := made
+  obtain ⟨value,fit⟩ := formation m w n h purpose
+  exact ⟨m,fit,w,h,value⟩
 
--- §§185–187。若需要被限于已生产的种类，就把匮乏排除在模型之外。
--- 以零代表一种必需品，其余代表可接连得到的奢侈品。
-theorem plenty_with_want (n : Nat) :
-    ∃ need make : Bool → Nat → Prop,
-      Supplied need make true ∧ (∀ k, k < n → need true (k+1) ∧ make false (k+1)) ∧
-      need false 0 ∧ ¬ Supplied need make false := by
-  refine ⟨fun i k => (i = false ∧ k = 0) ∨ (i = true ∧ 0 < k ∧ k ≤ n),
-    fun i k => i = false ∧ 0 < k ∧ k ≤ n, ?_,
-    fun k h => ⟨Or.inr ⟨rfl,Nat.succ_pos _,h⟩,rfl,Nat.succ_pos _,h⟩, Or.inl ⟨rfl,rfl⟩,?_⟩
-  · rintro k (⟨e,_⟩ | ⟨_,h⟩)
-    · cases e
-    · exact ⟨false,rfl,h⟩
-  · intro h
-    obtain ⟨_,_,lt,_⟩ := h 0 (Or.inl ⟨rfl,rfl⟩)
-    exact Nat.lt_irrefl _ lt
+/-- §198, first printing, p. 199. The last sentence of §198 concerns what the work becomes
+capable of in the course of this development. The modal predicate records the possibility of
+the worker withdrawing. No machine or actual displacement is posited. -/
+theorem thePossibilityOfMachineWork :
+    ∀ (W : Type) (abstractedProduction increasinglyMechanical replaceableByMachine : W → Prop), (∀
+      (w : W), (abstractedProduction w) → (increasinglyMechanical w)) → (∀ (w : W),
+      (increasinglyMechanical w) → (replaceableByMachine w)) → ∀ (w : W), (abstractedProduction w)
+      → (increasinglyMechanical w) ∧ (replaceableByMachine w) := by
+  intro W abstractedProduction increasinglyMechanical replaceableByMachine mechanical possible w h
+  have m := mechanical w h
+  exact ⟨m,possible w m⟩
 
-/-! §§189–195，第194–198页。用一对“谁需要什么”区分两种生成。
-仿效只改人，手段被追求时可改物。仅有仿效，不会多出新种类。
-新旧需要可由不同的人提出，保留任意多次转变。 -/
-inductive Demand (copies : A → A → Prop) (means : X → X → Prop) :
-    A × X → A × X → Prop where
-  | imitate {a b x} : copies b a → Demand copies means (a,x) (b,x)
-  | refine {a x y} : means x y → Demand copies means (a,x) (a,y)
+/-- §199, first printing, pp. 199–200. The first sentence describes contribution to others as
+taking place precisely in the pursuit of one's own ends. The second refers to §170 in speaking
+of a general and continuing stock of resources and relates its maintenance to acquisition by
+work. -/
+theorem privateAcquisitionAndCommonResources :
+    ∀ (I W : Type) (acquiresByWork contributesToOthers maintainsAndIncreasesResources : I → W →
+      Prop) (inReciprocalDependence : I → Prop), (∀ (i : I) (w : W), (inReciprocalDependence i) →
+      (acquiresByWork i w) → (contributesToOthers i w)) → (∀ (i : I) (w : W),
+      (inReciprocalDependence i) → (acquiresByWork i w) → (maintainsAndIncreasesResources i w)) →
+      ∀ (i : I), (inReciprocalDependence i) → (∃ (w : W), (acquiresByWork i w)) → (∃ (w : W),
+      (acquiresByWork i w) ∧ (contributesToOthers i w) ∧ (maintainsAndIncreasesResources i w)) := by
+  intro I W acquiresByWork contributesToOthers maintainsAndIncreasesResources inReciprocalDependence others general i system paid
+  obtain ⟨w,h⟩ := paid
+  exact ⟨w,h,others i w system h,general i w system h⟩
 
-theorem need_and_imitation {copies : A → A → Prop} {means : X → X → Prop}
-    (a b : A) (x y : X) :
-    Develops (Demand copies means) (a,x) (b,y) ↔
-      Develops (fun i j => copies j i) a b ∧ Develops means x y := by
-  constructor
-  · intro path
-    have closed : ClosedUnder (Demand copies means) (fun z =>
-        Develops (fun i j => copies j i) a z.1 ∧ Develops means x z.2) := by
-      rintro _ _ ⟨pe,ob⟩ step
-      cases step with
-      | imitate h => exact ⟨.advance pe h,ob⟩
-      | refine h => exact ⟨pe,.advance ob h⟩
-    exact execution_and_purpose.mp path _ ⟨.start,.start⟩ closed
-  · rintro ⟨people,things⟩
-    have first := execution_and_purpose.mp people
-      (fun i => Develops (Demand copies means) (a,x) (i,x)) Develops.start
-      (fun _ _ prior step => Develops.advance prior (Demand.imitate step))
-    exact execution_and_purpose.mp things
-      (fun z => Develops (Demand copies means) (a,x) (b,z)) first
-      (fun _ _ prior step => Develops.advance prior (Demand.refine step))
+/-- §§199–200, first printing, pp. 199–200. The two occurrences of capital are connected by
+jenes in §200. The predicates report dependencies. The text mentions differences in natural
+dispositions as well as in the development of those dispositions. -/
+theorem theConditionsOfParticipation :
+    ∀ (I : Type) (capitalConditionsParticipation skillConditionsParticipation
+      capitalConditionsSkill circumstancesConditionSkill participatesInSystem : I → Prop), (∀ (i :
+      I), (participatesInSystem i) → (capitalConditionsParticipation i) ∧
+      (skillConditionsParticipation i)) → (∀ (i : I), (participatesInSystem i) →
+      (capitalConditionsSkill i) ∧ (circumstancesConditionSkill i)) → ∀ (i : I),
+      (participatesInSystem i) → ((capitalConditionsParticipation i) ∧ (capitalConditionsSkill i))
+      ∧ ((skillConditionsParticipation i) ∧ (circumstancesConditionSkill i)) := by
+  intro I capitalConditionsParticipation skillConditionsParticipation capitalConditionsSkill circumstancesConditionSkill participatesInSystem share skills i h
+  obtain ⟨capital,skill⟩ := share i h
+  obtain ⟨means,chance⟩ := skills i h
+  exact ⟨⟨capital,means⟩,skill,chance⟩
 
-theorem new_kinds (copies : A → A → Prop) (a : A) (n : Nat) :
-    Develops (Demand copies (fun x y : Nat => y = x+1)) (a,0) (a,n+1) ∧
-    ¬ ∃ b, Develops (Demand copies (fun _ _ : Nat => False)) (a,0) (b,n+1) := by
-  have all : ∀ k, Develops (fun x y : Nat => y = x+1) 0 k := by
-    intro k
-    induction k with
-    | zero => exact .start
-    | succ _ ih => exact .advance ih rfl
-  refine ⟨(need_and_imitation _ _ _ _).mpr ⟨.start,all _⟩,?_⟩
-  rintro ⟨b,chain⟩
-  have path := ((need_and_imitation _ _ _ _).mp chain).2
-  exact Nat.succ_ne_zero _ (execution_and_purpose.mp path (fun k => k = 0) rfl
-    (fun _ _ _ h => False.elim h))
+/-- §§201–204, first printing, pp. 201–203. After grouping needs, means, work and forms of
+education in §201, Hegel distinguishes the estates. In §204 he mentions work on individual
+request, production for a wider demand and exchange chiefly through money. -/
+theorem theSubsistenceOfTheCommercialEstate :
+    ∀ (I : Type) (craft manufacture trade industrialEstate livelihoodMediatedByOthers : I → Prop),
+      (∀ (i : I), (craft i) → (industrialEstate i)) → (∀ (i : I), (manufacture i) →
+      (industrialEstate i)) → (∀ (i : I), (trade i) → (industrialEstate i)) → (∀ (i : I),
+      (industrialEstate i) → (livelihoodMediatedByOthers i)) → ∀ (i : I), ((craft i) ∨
+      (manufacture i) ∨ (trade i)) → (livelihoodMediatedByOthers i) := by
+  intro I craft manufacture trade industrialEstate livelihoodMediatedByOthers artisans factories merchants mediated i job
+  apply mediated i
+  exact job.elim (artisans i) (fun h => h.elim (factories i) (merchants i))
 
--- §§189、195。把有此物与有权取得此物分列。release i j x 意指
--- 供者 j 处的 x 可合法供 i 使用。阻绝某一物要挡住所有备选供者。
-def Accessible (need make : A → X → Prop) (release : A → A → X → Prop) (i : A) :=
-  ∀ x, need i x → ∃ j, make j x ∧ release i j x
+/-- §205, first printing, p. 203. The disjunction occurs in §205 itself. It names the means by
+which those attending to the general interests of society are to be relieved. The conclusion
+concerns an obligation of the state that calls for their activity. -/
+theorem provisionForTheUniversalEstate :
+    ∀ (I : Type) (universalEstate toBeReleasedFromDirectWork privateMeans stateCompensationDue : I
+      → Prop), (∀ (i : I), (universalEstate i) → (toBeReleasedFromDirectWork i)) → (∀ (i : I),
+      (toBeReleasedFromDirectWork i) → ((privateMeans i) ∨ (stateCompensationDue i))) → ∀ (i : I),
+      (universalEstate i) → ¬privateMeans i → (stateCompensationDue i) := by
+  intro I universalEstate toBeReleasedFromDirectWork privateMeans stateCompensationDue free means i member without
+  exact (means i (free i member)).elim (fun h => False.elim (without h)) (fun h => h)
 
-theorem blocked_item {need make : A → X → Prop} {i : A} (met : Supplied need make i)
-    (release : A → A → X → Prop) :
-    ¬ Accessible need make release i ↔
-    ∃ x, need i x ∧ (∃ j, make j x) ∧ ∀ j, make j x → ¬ release i j x := by
-  constructor
-  · intro absent
-    apply Classical.byContradiction
-    intro no
-    apply absent
-    intro x hx
-    apply Classical.byContradiction
-    intro none
-    exact no ⟨x,hx,met x hx,fun j hj ok => none ⟨j,hj,ok⟩⟩
-  · rintro ⟨x,hx,_,none⟩ all
-    obtain ⟨j,hj,ok⟩ := all x hx
-    exact none j hj ok
+/-- §§201–202, 206, first printing, pp. 201, 204–205. Section 206 distinguishes the division
+into estates from an individual's coming to belong to one. Nature, birth and circumstances
+also have an influence. The expression appearsAsOwnWork reports the form membership takes for
+subjective consciousness. -/
+theorem anIndividualsMembershipOfAnEstate :
+    ∀ (I S : Type) (belongs mediatedByChoice appearsAsOwnWork : I → S → Prop), (∀ (i : I) (s : S),
+      (belongs i s) → (mediatedByChoice i s)) → (∀ (i : I) (s : S), (belongs i s) →
+      (mediatedByChoice i s) → (appearsAsOwnWork i s)) → ∀ (i : I), (∃ (s : S), (belongs i s)) →
+      (∃ (s : S), (belongs i s) ∧ (mediatedByChoice i s) ∧ (appearsAsOwnWork i s)) := by
+  intro I S belongs mediatedByChoice appearsAsOwnWork choice appears i membership
+  obtain ⟨s,h⟩ := membership
+  have c := choice i s h
+  exact ⟨s,h,c,appears i s h c⟩
 
+/-- §207, first printing, p. 205. Here occupationalHonour refers to the full description of
+rectitude and the honour of one's estate in §207. Recognition refers to the individual as a
+member in this activity. The formula is a reading of that description. -/
+theorem standingThroughOnesOccupation :
+    ∀ (I S : Type) (occupationalHonour sustainsMembership recognizedBySelf recognizedByOthers : I
+      → S → Prop), (∀ (i : I) (s : S), (occupationalHonour i s) → (sustainsMembership i s) ∧
+      (recognizedBySelf i s) ∧ (recognizedByOthers i s)) → ∀ (i : I), (∃ (s : S),
+      (occupationalHonour i s)) → (∃ (s : S), (sustainsMembership i s) ∧ (recognizedBySelf i s) ∧
+      (recognizedByOthers i s)) := by
+  intro I S occupationalHonour sustainsMembership recognizedBySelf recognizedByOthers account i honour
+  obtain ⟨s,h⟩ := honour
+  exact ⟨s,account i s h⟩
 
-/-! §§196–199，第198–200页。以产出能否由别人取得检验机器替代。
-保留原有供者集中的其余各人，替代者只须补上原来没有第二来源之处。
-将机器归入原供者名下，所以这里还没有计算被替下的工人的生计。 -/
-def Substitute [DecidableEq A] (make : A → X → Prop) (i : A) (machine : X → Prop)
-    (j : A) (x : X) := if j = i then machine x else make j x
-
-theorem machine_and_access [DecidableEq A] {need make : A → X → Prop}
-    {release : A → A → X → Prop} {a : A} (was : Accessible need make release a)
-    (i : A) (machine : X → Prop) :
-    Accessible need (Substitute make i machine) release a ↔
-      ∀ x, need a x → (∀ j, make j x → release a j x → j = i) → machine x := by
-  constructor
-  · intro now x hx only
-    obtain ⟨j,hj,ok⟩ := now x hx
-    by_cases eq : j = i
-    · simpa only [Substitute,if_pos eq] using hj
-    · exact False.elim (eq (only j (by simpa only [Substitute,if_neg eq] using hj) ok))
-  · intro fills x hx
-    by_cases another : ∃ j, j ≠ i ∧ make j x ∧ release a j x
-    · obtain ⟨j,diff,hj,ok⟩ := another
-      exact ⟨j,by simpa only [Substitute,if_neg diff] using hj,ok⟩
-    · have only : ∀ j, make j x → release a j x → j = i := by
-        intro j hj ok
-        by_cases eq : j = i
-        · exact eq
-        · exact False.elim (another ⟨j,eq,hj,ok⟩)
-      obtain ⟨j,hj,ok⟩ := was x hx
-      have eq := only j hj ok
-      exact ⟨i,by simpa only [Substitute,if_pos rfl] using fills x hx only,eq ▸ ok⟩
-
--- §199。若由每一需者通向其供者的边都能沿别的需要绕回，
--- 分工的需者也有一种别人需要而不能自产的产品。沿用§155的关系定理，
--- 这里只借用它的有向关系结构，未把买卖需要当成义务。
-theorem contribution {need make : A → X → Prop} {i : A}
-    (met : Supplied need make i) (depends : ∃ x, need i x ∧ ¬ make i x)
-    (back : Returnable (Source need make)) :
-    ∃ j, j ≠ i ∧ ∃ x, need j x ∧ ¬ make j x ∧ make i x := by
-  obtain ⟨x,hx,absent⟩ := depends
-  obtain ⟨j,hj⟩ := met x hx
-  obtain ⟨k,y,hy,none,mine⟩ := (circulation back i).mpr ⟨j,x,hx,absent,hj⟩
-  exact ⟨k,fun e => none (e.symm ▸ mine),y,hy,none,mine⟩
-
--- §200。把部分享有总资财的可能性简化为两道门槛。
--- 比较两人的全部可能事业，只要一项门槛能分开他们，可能性才严格不同。
-def OpenTo (capital skill : Nat) (cost training : X → Nat) (x : X) :=
-  cost x ≤ capital ∧ training x ≤ skill
-
-theorem unequal_opportunities {c d s t : Nat} (funds : c ≤ d) (trained : s ≤ t)
-    (cost training : X → Nat) :
-    (∀ x, OpenTo c s cost training x → OpenTo d t cost training x) ∧
-    ((∃ x, OpenTo d t cost training x ∧ ¬ OpenTo c s cost training x) ↔
-      ∃ x, cost x ≤ d ∧ training x ≤ t ∧ (c < cost x ∨ s < training x)) := by
-  refine ⟨fun _ h => ⟨Nat.le_trans h.1 funds,Nat.le_trans h.2 trained⟩,?_⟩
-  constructor
-  · rintro ⟨x,⟨paid,ready⟩,no⟩
-    refine ⟨x,paid,ready,?_⟩
-    by_cases h : cost x ≤ c
-    · exact Or.inr (Nat.lt_of_not_ge (fun y => no ⟨h,y⟩))
-    · exact Or.inl (Nat.lt_of_not_ge h)
-  · rintro ⟨x,paid,ready,h⟩
-    exact ⟨x,⟨paid,ready⟩,fun low => h.elim
-      (fun z => Nat.not_le_of_lt z low.1) (fun z => Nat.not_le_of_lt z low.2)⟩
-
-theorem unequal_means_equal_access :
-    let cost := fun x : Bool => if x then 5 else 1
-    (∀ x, OpenTo 1 1 cost cost x ↔ OpenTo 4 4 cost cost x) ∧
-      OpenTo 4 4 cost cost false ∧ ¬ OpenTo 4 4 cost cost true := by
-  intro cost
-  unfold OpenTo
-  refine ⟨?_,by decide,by decide⟩
-  intro x
-  cases x <;> decide
-
-/-! §§201–207，第201–206页。把职业领域分组，暂不从职业本身
-推导三分。对普遍等级单问哪一种供养可令其免于另谋生计。 -/
-inductive Estate where | landed | trades | general
-
-def FreedForOffice (need own salary : Nat) := need ≤ own + salary
-
-theorem supplement (need own salary : Nat) :
-    (FreedForOffice need own salary ↔ need - own ≤ salary) ∧
-    ((FreedForOffice need own salary ∧ own < need ∧ salary < need) ↔
-      0 < need - own ∧ need - own ≤ salary ∧ salary < need) := by
-  unfold FreedForOffice
-  omega
-
--- 自愿、能力和位置相容这一弱条件不要求每一等级只有一人。
--- 一个愿意加入两个等级的人，仍不能同时填补二者。
-def Placement (willing : A → Estate → Prop) :=
-  ∃ assign : A → Estate, (∀ i, willing i (assign i)) ∧ ∀ e, ∃ i, assign i = e
-
-def options (i : Three) (e : Estate) := e = .landed ∨ i = .third
-
-theorem no_joint_placement :
-    (∀ i, ∃ e, options i e) ∧ (∀ e, ∃ i, options i e) ∧ ¬ Placement options := by
-  refine ⟨fun i => ⟨.landed,Or.inl rfl⟩,fun _ => ⟨.third,Or.inr rfl⟩,?_⟩
-  rintro ⟨assign,ok,covers⟩
-  obtain ⟨i,hi⟩ := covers .trades
-  obtain ⟨j,hj⟩ := covers .general
-  have one := ok i
-  have two := ok j
-  rw [hi] at one
-  rw [hj] at two
-  rcases one with h | rfl
-  · cases h
-  rcases two with h | rfl
-  · cases h
-  cases hi.symm.trans hj
-
-theorem opening_a_choice {willing : Three → Estate → Prop}
-    (old : ∀ i e, options i e → willing i e) :
-    Placement willing ↔ ∃ i, i ≠ .third ∧ (willing i .trades ∨ willing i .general) := by
-  constructor
-  · rintro ⟨assign,ok,covers⟩
-    obtain ⟨i,hi⟩ := covers .trades
-    obtain ⟨j,hj⟩ := covers .general
-    have one : willing i .trades := hi ▸ ok i
-    have two : willing j .general := hj ▸ ok j
-    cases i with
-    | first => exact ⟨.first,(by intro e; cases e),Or.inl one⟩
-    | second => exact ⟨.second,(by intro e; cases e),Or.inl one⟩
-    | third =>
-      refine ⟨j,?_,Or.inr two⟩
-      intro h
-      subst j
-      cases hi.symm.trans hj
-  · rintro ⟨i,diff,offer⟩
-    have land := fun i => old i .landed (Or.inl rfl)
-    have any := fun e => old .third e (Or.inr rfl)
-    let fill := fun x y z : Estate => fun i : Three => match i with
-      | .first => x | .second => y | .third => z
-    have plan : ∀ x y z, willing .first x → willing .second y →
-        (∀ e : Estate, x = e ∨ y = e ∨ z = e) → Placement willing := by
-      intro x y z hx hy all
-      refine ⟨fill x y z,?_,?_⟩
-      · intro j
-        cases j
-        · exact hx
-        · exact hy
-        · exact any z
-      · intro e
-        rcases all e with h | h | h
-        · exact ⟨.first,h⟩
-        · exact ⟨.second,h⟩
-        · exact ⟨.third,h⟩
-    cases i with
-    | third => exact False.elim (diff rfl)
-    | first =>
-      rcases offer with h | h
-      · exact plan _ _ .general h (land _) (by intro e; cases e <;> simp)
-      · exact plan _ _ .trades h (land _) (by intro e; cases e <;> simp)
-    | second =>
-      rcases offer with h | h
-      · exact plan _ _ .general (land _) h (by intro e; cases e <;> simp)
-      · exact plan _ _ .trades (land _) h (by intro e; cases e <;> simp)
-
-
--- §208。若只问供需双方是否自愿供给，权原甚至不是问题的一个参数。
--- 固定同一产品、同一供者、同一占有者，只让有效契约改变权原。
-theorem supply_and_title {h k : Holding A} {d : Pact A}
-    (tr : Transfer h d k) (held : h.hands = some d.seller) (two : d.seller ≠ d.buyer)
-    (x : X) :
-    let need := fun i y => i = d.buyer ∧ y = x
-    let make := fun (u : Holding A) i y => u.hands = some i ∧ y = x
-    Source need (make h) d.buyer d.seller ∧ Source need (make k) d.buyer d.seller ∧
-      ¬ Expresses (fun u => (u.hands, make u)) (fun u => u.title = some d.buyer) := by
-  intro need make
-  have still : k.hands = h.hands := by cases tr; rfl
-  have witness : ∀ u : Holding A, u.hands = some d.seller → Source need (make u) d.buyer d.seller :=
-    fun _ e => ⟨x,⟨rfl,rfl⟩,fun eq => two (Option.some.inj (e.symm.trans eq.1)),e,rfl⟩
-  have no : h.title ≠ some d.buyer := by
-    cases tr with
-    | contract valid => exact fun eq => two (Option.some.inj (valid.1.symm.trans eq))
-  refine ⟨witness h held,witness k (still.trans held),
-    lost_distinction (a := k) (b := h) ?_ (title_before_delivery tr held two).1 no⟩
-  exact congrArg (fun o => (o,fun i y => o = some i ∧ y = x)) still
+/-- §§188, 208–210, first printing, pp. 192–193, 206–207. Section 188 introduced the
+administration of justice after the system of needs. Section 208 resumes the transition.
+Sections 209–210 connect the actuality of right with its being known, willed and effective as
+universally valid. -/
+theorem theProtectionOfProperty :
+    ∀ (R : Type) (propertyRightHere protectedByJustice objectivelyActual knownAsValid : R → Prop),
+      (∀ (r : R), (propertyRightHere r) → (protectedByJustice r) ∧ (objectivelyActual r)) → (∀ (r
+      : R), (objectivelyActual r) → (knownAsValid r)) → ∀ (r : R), (propertyRightHere r) →
+      (protectedByJustice r) ∧ (knownAsValid r) := by
+  intro R propertyRightHere protectedByJustice objectivelyActual knownAsValid property actuality r h
+  obtain ⟨p,a⟩ := property r h
+  exact ⟨p,actuality r a⟩
 
 end PhilosophyLean.RightDevelopment.CivilSociety
 
-
 namespace PhilosophyLean.RightDevelopment.Justice
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.Family
-open PhilosophyLean.RightDevelopment.CivilSociety
+/-- §209 and remark, first printing, p. 207. Hegel names Jews, Catholics, Protestants, Germans
+and Italians. The proof uses no information about which description applies. The final lines
+of the remark qualify a fixation on this consciousness when set against concrete political
+life. -/
+theorem regardedAsAPersonInVirtueOfBeingHuman :
+    ∀ (I : Type) (human regardedAsPerson jewish catholic protestant german italian : I → Prop), (∀
+      (i : I), (human i) → (regardedAsPerson i)) → ∀ (p : I → Prop), (p = jewish ∨ p = catholic ∨
+      p = protestant ∨ p = german ∨ p = italian) → ∀ (i : I), (human i) ∧ (p i) →
+      (regardedAsPerson i) := by
+  intro I human regardedAsPerson jewish catholic protestant german italian rule p _ i h
+  exact rule i h.1
 
-variable {A X Y Z : Type}
+/-- §211 remark, first printing, pp. 208–209. Hegel contests a supposed advantage of custom as
+having entered into life. He goes on to distinguish a mere collection of customs from a code
+that grasps and expresses principles in their universality and determinacy. -/
+theorem customaryRightAndItsWrittenCollection :
+    ∀ (L P : Type) (lawInForce isCustomOf writtenAndCollected : L → P → Prop), (∀ (l : L) (p : P),
+      (lawInForce l p) → (writtenAndCollected l p) → (isCustomOf l p)) → ∀ (p : P), (∃ (l : L),
+      (lawInForce l p) ∧ (writtenAndCollected l p)) → (∃ (l : L), (writtenAndCollected l p) ∧
+      (isCustomOf l p)) := by
+  intro L P lawInForce isCustomOf writtenAndCollected persists p given
+  obtain ⟨l,h,c⟩ := given
+  exact ⟨l,c,persists l p h c⟩
 
-/-! §§209–212，第207–211页。先把不因信仰或籍贯而剥夺人格
-限于持有权利的资格。允许更名，要求合法分配经更名仍合法。 -/
-def Relabel (swap : A → A) (f : X → Option A) (x : X) := (f x).map swap
+/-- §§159, 213, first printing, pp. 166–167, 211. In §213 Hegel refers to §159, where a family
+member's right takes a separate form in such matters as maintenance and the costs of
+education. The limitation is on aspects of the relation. It does not classify the family as a
+whole. -/
+theorem theLegalSideOfFamilyRelations :
+    ∀ (R D : Type) (foundedOnLove : R → Prop) (aspectOf subjectToLegislation abstractRightIn
+      purelyMoral : D → R → Prop), (∀ (r : R) (d : D), (foundedOnLove r) → (aspectOf d r) →
+      (subjectToLegislation d r) → (abstractRightIn d r)) → (∀ (r : R) (d : D), (purelyMoral d r)
+      → ¬subjectToLegislation d r) → ∀ (r : R), (foundedOnLove r) → (∃ (d : D), (aspectOf d r) ∧
+      (subjectToLegislation d r)) → (∃ (d : D), (aspectOf d r) ∧ (abstractRightIn d r) ∧
+      ¬purelyMoral d r) := by
+  intro R D foundedOnLove aspectOf subjectToLegislation abstractRightIn purelyMoral limited outside r family law
+  obtain ⟨d,h,k⟩ := law
+  exact ⟨d,h,limited r d family h k,fun moral => outside r d moral k⟩
 
-theorem equal_capacity {permitted : (X → Option A) → Prop}
-    (closed : ∀ swap : A → A, (∀ i, swap (swap i) = i) →
-      ∀ f, permitted f → permitted (Relabel swap f))
-    [DecidableEq A] {a : A} (somebody : Wrong.CanHold permitted a) (b : A) :
-    Wrong.CanHold permitted b := by
-  let swap := fun i => if i = a then b else if i = b then a else i
-  have twice : ∀ i, swap (swap i) = i := by
-    intro i
-    by_cases ea : i = a
-    · subst i
-      by_cases e : b = a <;> simp [swap,e]
-    · by_cases eb : i = b
-      · subst i
-        simp [swap,ea]
-      · simp [swap,ea,eb]
-  obtain ⟨f,h,x,fx⟩ := somebody
-  exact ⟨_,closed swap twice _ h,x,by simp [Relabel,fx,swap]⟩
+/-- §214 and remark, first printing, pp. 211–213. The alternatives in the remark include
+thirty-nine and forty strokes and a year or three hundred and sixty-four days of imprisonment.
+The proof concerns the gap between lying within a range and fixing the quantity. The demand to
+bring deliberation to an end is a premise. -/
+theorem theLastQuantitativeDecision :
+    ∀ (Q : Type) (withinLimit decided : Q → Prop), (∃ (x y : Q), (withinLimit x) ∧ (withinLimit y)
+      ∧ x ≠ y) → (∀ (x y : Q), (decided x) → (decided y) → x = y) → ∀ (x : Q), (decided x) → (∃ (y
+      : Q), (withinLimit y) ∧ y ≠ x ∧ ¬decided y) := by
+  intro Q withinLimit decided openRange unique x chosen
+  obtain ⟨a,b,ha,hb,diff⟩ := openRange
+  have other : ∃ y, withinLimit y ∧ y ≠ x := by
+    by_cases h : a = x
+    · exact ⟨b,hb,fun e => diff (h.trans e.symm)⟩
+    · exact ⟨a,ha,h⟩
+  obtain ⟨y,h,ne⟩ := other
+  exact ⟨y,h,ne,fun fixed => ne (unique y x fixed chosen)⟩
 
--- §§211–212。记载过往判例与给出一条普遍规则之别。
--- 以一种已知规则 r 为准，能由旧记录排除所有与它不合的规则，
--- 恰须每个尚缺的个案被其他限制排除。这里容许任意规则，故须全覆盖。
-def Matches (record r s : X → Prop) :=
-  ∀ x, record x → (r x ↔ s x)
+/-- §216 and remark, first printing, pp. 214–215. Section 216 locates the continuing need for
+new determinations in the specialization of principles. The further detail quantified here is
+possible. The right to have a complete public code remains in place. -/
+theorem generalPrinciplesAndFurtherSpecification :
+    ∀ (C P D : Type) (code admitsFurtherSpecification : C → Prop) (principleIn : P → C → Prop)
+      (furtherDetail : D → C → Prop) (specifiesWithoutReplacing : D → P → Prop), (∀ (c : C), (code
+      c) → (admitsFurtherSpecification c)) → (∀ (c : C), (admitsFurtherSpecification c) → (∃ (p :
+      P) (d : D), (principleIn p c) ∧ (furtherDetail d c) ∧ (specifiesWithoutReplacing d p))) → ∀
+      (c : C), (code c) → (∃ (p : P), (principleIn p c) ∧ (∃ (d : D), (furtherDetail d c) ∧
+      (specifiesWithoutReplacing d p))) := by
+  intro C P D code admitsFurtherSpecification principleIn furtherDetail specifiesWithoutReplacing openTo detail c h
+  obtain ⟨p,d,hp,hd,s⟩ := detail c (openTo c h)
+  exact ⟨p,hp,d,hd,s⟩
 
-theorem precedents (record r : X → Prop) :
-    (∀ s, Matches record r s → ∀ x, r x ↔ s x) ↔ ∀ x, record x := by
-  constructor
-  · intro force x
-    have h := force (fun y => record y ∧ r y) (fun _ seen =>
-      ⟨fun yes => ⟨seen,yes⟩,And.right⟩) x
-    have k := force (fun y => r y ∨ ¬ record y) (fun _ seen =>
-      ⟨Or.inl,fun q => q.elim id (fun no => False.elim (no seen))⟩) x
-    exact Classical.byContradiction (fun absent => absent (h.mp (k.mpr (Or.inr absent))).1)
-  · exact fun full _ known x => known x (full x)
+/-- §217 and remark, first printing, pp. 215–216. The variable for the formalities ranges over
+the set required for the acquisition taken as a whole. Hegel names contract alongside them. He
+explains the form of the right by its existence in the general will and knowledge. -/
+theorem proofAndLegalEfficacyOfAcquisition :
+    ∀ (A F : Type) (acquisitionInDueForm : A → Prop) (formalityOf makesProvable givesLegalForce :
+      F → A → Prop), (∀ (a : A), (acquisitionInDueForm a) → (∃ (f : F), (formalityOf f a))) → (∀
+      (f : F) (a : A), (formalityOf f a) → (makesProvable f a) ∧ (givesLegalForce f a)) → ∀ (a :
+      A), (acquisitionInDueForm a) → (∃ (f : F), (formalityOf f a) ∧ (makesProvable f a) ∧
+      (givesLegalForce f a)) := by
+  intro A F acquisitionInDueForm formalityOf makesProvable givesLegalForce present functions a h
+  obtain ⟨f,k⟩ := present a h
+  exact ⟨f,k,functions f a k⟩
 
--- §213。只保留家庭财产权、是否已经分立以及生活费数额。再给
--- 一个不可由上述项目读出的情感参数。判定请求不等于判定爱。
-theorem limits_of_legislation (h : Holding (Owner A)) (a : A) :
-    let outward := fun z : (Prop × Nat) × Bool => z.1
-    Expresses outward (fun z => SeparateClaim h a z.1.1 z.1.2) ∧
-    ¬ Expresses outward (fun z => z.2 = true) := by
-  intro outward
-  exact ⟨⟨fun data => SeparateClaim h a data.1 data.2,fun _ => Iff.rfl⟩,
-    lost_distinction (a := ((True,1),true)) (b := ((True,1),false)) rfl rfl
-      (fun e => Bool.noConfusion e)⟩
+/-- §218 and remark, first printing, pp. 216–217. The remark refers back to §96 on measuring
+an injury in its existence. The quality or magnitude of danger for civil society varies with
+the condition of society. The predicate for mitigation records the comparative direction
+stated in the text. -/
+theorem thePublicAspectOfAnOffence :
+    ∀ (A S : Type) (crimeIn injuresGeneralConcern reducedExternalWeight mitigatedPunishment : A →
+      S → Prop) (secureInItself : S → Prop), (∀ (a : A) (s : S), (crimeIn a s) →
+      (injuresGeneralConcern a s)) → (∀ (a : A) (s : S), (crimeIn a s) → (secureInItself s) →
+      (reducedExternalWeight a s)) → (∀ (a : A) (s : S), (reducedExternalWeight a s) →
+      (mitigatedPunishment a s)) → ∀ (a : A) (s : S), (crimeIn a s) → (secureInItself s) →
+      (injuresGeneralConcern a s) ∧ (mitigatedPunishment a s) := by
+  intro A S crimeIn injuresGeneralConcern reducedExternalWeight mitigatedPunishment secureInItself publicAspect secure milder a s act enough
+  exact ⟨publicAspect a s act,milder a s (secure a s act enough)⟩
 
--- §214。即便上下界均已定，给每个个案选出唯一量仍是另一回事。
-def Between (lo hi : X → Nat) (choice : X → Nat) :=
-  ∀ x, lo x ≤ choice x ∧ choice x ≤ hi x
+/-- §§102, 219–220, first printing, pp. 101–102, 217–219. The response includes pursuit and
+sanction. Hegel refers directly to revenge in §102. The premise concerns what assumes
+actuality in the court in his account. He proceeds to explain the reconciliation of right with
+itself from the side of law and of the offender. -/
+theorem prosecutionByTheInjuredUniversal :
+    ∀ (A : Type) (pursuedByCourt pursuedByInjuredUniversal punishment privateRevenge : A → Prop),
+      (∀ (a : A), (pursuedByCourt a) → (pursuedByInjuredUniversal a)) → (∀ (a : A),
+      (pursuedByInjuredUniversal a) → (punishment a) ∧ ¬privateRevenge a) → ∀ (a : A),
+      (pursuedByCourt a) → (punishment a) ∧ ¬privateRevenge a := by
+  intro A pursuedByCourt pursuedByInjuredUniversal punishment privateRevenge court response a h
+  exact response a (court a h)
 
-theorem bounds_and_decision {lo hi : X → Nat} (consistent : ∀ x, lo x ≤ hi x) :
-    (∃ choice, Between lo hi choice) ∧
-    ((∀ f g, Between lo hi f → Between lo hi g → ∀ x, f x = g x) ↔
-      ∀ x, lo x = hi x) := by
-  have low : Between lo hi lo := fun x => ⟨Nat.le_refl _,consistent x⟩
-  have high : Between lo hi hi := fun x => ⟨consistent x,Nat.le_refl _⟩
-  refine ⟨⟨_,low⟩,fun unique => unique lo hi low high,?_⟩
-  intro collapse f g hf hg x
-  have upper : hi x ≤ lo x := Nat.le_of_eq (collapse x).symm
-  exact Nat.le_antisymm (Nat.le_trans (hf x).2 (Nat.le_trans upper (hg x).1))
-    (Nat.le_trans (hg x).2 (Nat.le_trans upper (hf x).1))
+/-- §221, first printing, p. 219. The scope of nur in §221 is given by the member's disputed
+right. The formula keeps the requirement about that right distinct from the member's right and
+duty of appearing. -/
+theorem rightAndDutyToAppear :
+    ∀ (I R : Type) (member rightToAppear dutyToAppear : I → Prop) (inDispute toObtainOnlyFromCourt
+      : I → R → Prop), (∀ (i : I), (member i) → (rightToAppear i) ∧ (dutyToAppear i)) → (∀ (i : I)
+      (r : R), (member i) → (inDispute i r) → (toObtainOnlyFromCourt i r)) → ∀ (i : I), (member i)
+      → (rightToAppear i) ∧ (dutyToAppear i) ∧ (∀ (r : R), (inDispute i r) →
+      (toObtainOnlyFromCourt i r)) := by
+  intro I R member rightToAppear dutyToAppear inDispute toObtainOnlyFromCourt standing court i h
+  obtain ⟨r,d⟩ := standing i h
+  exact ⟨r,d,fun x => court i x h⟩
 
--- §§215–216。一部法典在给定范围内完备，既可以处理新事项，
--- 又可保持既有裁定。应用领域用逐次纳入的编号示意。
-theorem continuing_code (n : Nat) (r : Nat → Prop) :
-    ∃ s t : Nat → Prop, Matches (fun x => x ≤ n) s r ∧
-      Matches (fun x => x ≤ n) t r ∧ s (n+1) ∧ ¬ t (n+1) := by
-  refine ⟨fun x => r x ∨ n < x,fun x => r x ∧ x ≤ n,?_,?_,
-    Or.inr (Nat.lt_succ_self _),fun h => Nat.not_succ_le_self n h.2⟩
-  · intro x old
-    exact ⟨fun h => h.elim id (fun e => False.elim (Nat.not_lt_of_ge old e)),Or.inl⟩
-  · exact fun x old => ⟨And.left,fun yes => ⟨yes,old⟩⟩
+/-- §§222, 226, first printing, pp. 219, 221. The steps of §222 enable the parties to bring
+their evidence and reasons to bear and the judge to learn the case. Section 226 refers back to
+these rights when assigning direction of the proceedings to the legally trained judge. -/
+theorem proceduralActsAsRights :
+    ∀ (A : Type) (presentingEvidence givingLegalGrounds proceduralRight mustBeRegulated : A →
+      Prop), (∀ (a : A), (presentingEvidence a) → (proceduralRight a)) → (∀ (a : A),
+      (givingLegalGrounds a) → (proceduralRight a)) → (∀ (a : A), (proceduralRight a) →
+      (mustBeRegulated a)) → ∀ (a : A), ((presentingEvidence a) ∨ (givingLegalGrounds a)) →
+      (proceduralRight a) ∧ (mustBeRegulated a) := by
+  intro A presentingEvidence givingLegalGrounds proceduralRight mustBeRegulated evidence grounds rule a act
+  have h := act.elim (evidence a) (grounds a)
+  exact ⟨h,rule a h⟩
 
--- §217。将“足资证明”限制为按人辨别权原。要增订何种形式，
--- 恰看旧手续尚不能区别的案件。无需把全部私人细节公之于世。
-theorem adequate_form (old : Holding A → Y) (extra : Holding A → Z) :
-    Adjudicates (fun h => (old h,extra h)) ↔
-    ∀ h k, old h = old k → h.title ≠ k.title → extra h ≠ extra k := by
-  rw [public_adjudication]
-  constructor
-  · intro public h k same diff added
-    have eq : (old h,extra h) = (old k,extra k) := Prod.ext same added
-    apply diff
-    cases a : h.title with
-    | some i => exact (expresses_iff.mp (public i) h k eq a).symm
-    | none =>
-      cases b : k.title with
-      | none => rfl
-      | some i =>
-        have e := expresses_iff.mp (public i) k h eq.symm b
-        rw [a] at e
-        cases e
-  · intro separates a
-    apply expresses_iff.mpr
-    intro h k eq yes
-    have same : h.title = k.title := Classical.byContradiction
-      (fun diff => separates h k (congrArg Prod.fst eq) diff (congrArg Prod.snd eq))
-    exact same.symm.trans yes
+/-- §§222–223, first printing, pp. 219–220. The subdivision is that of procedural acts and
+their corresponding rights. The phrase liableToAbuse retains Hegel's qualification that the
+formalism can be made an instrument of wrong. The next sentence of the paragraph introduces a
+required preliminary step. -/
+theorem theFragmentationOfProcedure :
+    ∀ (P : Type) (fragmentedCourse meansExternalToEnd liableToAbuse : P → Prop), (∀ (p : P),
+      (fragmentedCourse p) → (meansExternalToEnd p)) → (∀ (p : P), (fragmentedCourse p) →
+      (liableToAbuse p)) → (∃ (p : P), (fragmentedCourse p)) → (∃ (p : P), (meansExternalToEnd p)
+      ∧ (liableToAbuse p)) := by
+  intro P fragmentedCourse meansExternalToEnd liableToAbuse external misuse given
+  obtain ⟨p,h⟩ := given
+  exact ⟨p,external p h,misuse p h⟩
 
--- §218。保持行为外观不变，允许它造成的公共风险随社会的自保能力变化。
--- 若依据只记行为，何时仍能判定某行为在特定处境中有公共风险？
-theorem danger_in_context (base : Y) (danger : X → Y → Prop) :
-    Expresses (Prod.fst : X × Y → X) (fun z => danger z.1 z.2) ↔
-      ∀ x context, danger x context ↔ danger x base := by
-  constructor
-  · intro known x context
-    exact ⟨expresses_iff.mp known (x,context) (x,base) rfl,
-      expresses_iff.mp known (x,base) (x,context) rfl⟩
-  · exact fun stable => ⟨fun x => danger x base,fun z => (stable z.1 z.2).symm⟩
+/-- §223, first printing, pp. 219–220. The time variable for the preliminary stage takes
+submission to the tribunal and the attempt together. Hegel mentions arbitration and a court of
+conciliation. What he requires at this point is the attempt. -/
+theorem theAttemptAtSettlement :
+    ∀ (P T : Type) (mayProceed : P → T → Prop) (submitsToSimpleCourt attemptsSettlement : P → T →
+      Prop) (earlier : T → T → Prop), (∀ (p : P) (t : T), (mayProceed p t) → (∃ (s : T), (earlier
+      s t) ∧ (submitsToSimpleCourt p s) ∧ (attemptsSettlement p s))) → ∀ (p : P) (t : T), (∀ (s :
+      T), (earlier s t) → ¬attemptsSettlement p s) → ¬mayProceed p t := by
+  intro P T mayProceed submitsToSimpleCourt attemptsSettlement earlier prior p t none advance
+  obtain ⟨s,h,_,k⟩ := prior p t advance
+  exact none s h k
 
--- §§219–220。仅将报复中的同一决定改由新的主体署名，
--- 私人报复的反复结构仍可完整照搬。
-def Official (court : Z) (p : A × A) := (court,p)
+/-- §§215, 224, first printing, pp. 213, 220. Section 224 explicitly refers to the publicity
+of laws in §215. The particular content interests the parties. The universal content, the
+right in the case and its determination, concerns everyone. Publicity is the possibility of
+knowing the course of the proceedings. -/
+theorem publicityOfTheParticularProceeding :
+    ∀ (C : Type) (applicationOfLaw generalInterest rightToKnowCourse rightToKnowGrounds : C →
+      Prop), (∀ (c : C), (applicationOfLaw c) → (generalInterest c)) → (∀ (c : C),
+      (applicationOfLaw c) → (generalInterest c) → (rightToKnowCourse c) ∧ (rightToKnowGrounds c))
+      → ∀ (c : C), (applicationOfLaw c) → (rightToKnowCourse c) ∧ (rightToKnowGrounds c) := by
+  intro C applicationOfLaw generalInterest rightToKnowCourse rightToKnowGrounds concernsAll access c h
+  exact access c h (concernsAll c h)
 
-theorem office_alone {a b : A} (diff : a ≠ b) (court : Z)
-    {injury : A → A → Prop} (first : injury a b)
-    (recurs : ∀ i j, injury i j → injury j i) :
-    ¬ ∃ rank : Z × (A × A) → Nat, ∀ n,
-      rank (Official court (grievance (a,b) (n+1))) <
-      rank (Official court (grievance (a,b) n)) := by
-  rintro ⟨rank,h⟩
-  exact (Wrong.retaliation_cycle diff first recurs).2.2.2
-    ⟨fun p => rank (Official court p),h⟩
+/-- §225, first printing, pp. 220–221. The variables f and g range over functions in the
+process of judgment. Hegel speaks of different functions, including qualification in the first
+aspect. The remark discusses how functions were distributed in Roman proceedings. -/
+theorem factsAndSubsumptionInTheJudgment :
+    ∀ (C F : Type) (judged qualified : C → Prop) (establishesFacts subsumes : F → C → Prop), (∀ (c
+      : C), (judged c) → (∃ (f : F), (establishesFacts f c) ∧ (qualified c)) ∧ (∃ (g : F),
+      (subsumes g c))) → (∀ (c : C) (f g : F), (establishesFacts f c) → (subsumes g c) → f ≠ g) →
+      ∀ (c : C), (judged c) → (qualified c) ∧ (∃ (f g : F), f ≠ g ∧ (establishesFacts f c) ∧
+      (subsumes g c)) := by
+  intro C F judged qualified establishesFacts subsumes aspects different c finished
+  obtain ⟨⟨f,h,q⟩,g,k⟩ := aspects c finished
+  exact ⟨q,f,g,different c f g h k,h,k⟩
 
--- §§219–221。仅限于返还财物。固定法院裁判后的下一步为依判决交付，
--- 在先前的权原规则下，它消除占有争议，并且重复执行不再改变归属。
-theorem executed_order {h k : Holding A} {d : Pact A}
-    (tr : Transfer h d k) (held : h.hands = some d.seller) (two : d.seller ≠ d.buyer)
-    {view : Holding A → Y} (public : PublicTitle view) :
-    ∃ court : Y → A → Prop, (∀ u, Resolves u (court (view u))) ∧
-      court (view k) d.buyer ∧ ¬ court (view k) d.seller ∧
-      ¬ Resolves k (Claim k) ∧ Resolves (deliver k) (Claim (deliver k)) ∧
-      deliver (deliver k) = deliver k := by
-  obtain ⟨court,right⟩ := public_adjudication.mpr public
-  have buyer := (title_before_delivery tr held two).1
-  refine ⟨court,right,(right k d.buyer).mpr buyer,
-    fun says => two (Option.some.inj (((right k _).mp says).symm.trans buyer)),
-    (competing_grounds tr held two).2.2,?_,rfl⟩
-  exact fun _ => ⟨fun claimed => claimed.elim id id,Or.inr⟩
+/-- §§225–226, first printing, p. 221. Section 226 identifies the second function of §225 as a
+special task of the legally trained judge. It specifies what has to have happened to the
+empirical appearance of the case by the time it is ready for that task. -/
+theorem preparingTheCaseForSubsumption :
+    ∀ (C J : Type) (subsumptionBy : J → C → Prop) (readyForApplication establishedFact
+      generallyQualified : C → Prop), (∀ (j : J) (c : C), (subsumptionBy j c) →
+      (readyForApplication c)) → (∀ (c : C), (readyForApplication c) → (establishedFact c) ∧
+      (generallyQualified c)) → ∀ (c : C), (∃ (j : J), (subsumptionBy j c)) → (establishedFact c)
+      ∧ (generallyQualified c) := by
+  intro C J subsumptionBy readyForApplication establishedFact generallyQualified prior prepared c judged
+  obtain ⟨j,h⟩ := judged
+  exact prepared c (prior j c h)
 
--- §§221–223。程序可以提交证据，仍可无限延期。用严格递减的
--- 期限限制延期的次数。若每次未结都还可继续，终将到达可结案处。
-theorem procedural_end {move : X → X → Prop} {done : X → Prop}
-    (nextStep : ∀ x, done x ∨ ∃ y, move x y)
-    (limit : X → Nat) (decreases : ∀ x y, move x y → limit y < limit x)
-    (x : X) : ∃ y, Develops move x y ∧ done y := by
-  suffices h : ∀ n z, limit z ≤ n → ∃ y, Develops move z y ∧ done y from
-    h _ x (Nat.le_refl _)
-  intro n
-  induction n with
-  | zero =>
-    intro z le
-    rcases nextStep z with ok | ⟨v,step⟩
-    · exact ⟨z,.start,ok⟩
-    · exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le (decreases _ _ step) le))
-  | succ n ih =>
-    intro z le
-    rcases nextStep z with ok | ⟨v,step⟩
-    · exact ⟨z,.start,ok⟩
-    · obtain ⟨y,steps,ok⟩ := ih v
-        (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (decreases _ _ step) le))
-      exact ⟨y,follow_path (.advance .start step) steps,ok⟩
+/-- §225 remark, first printing, p. 221. Hegel illustrates the distinction of functions by the
+praetor's determination in case the matter is thus and so and the appointment of a judex to
+examine that matter. The conclusion needs the result of the examination. -/
+theorem aConditionalDecisionByThePraetor :
+    ∀ (C J : Type) (decisionApplies factsAsSpecified : C → Prop) (investigates
+      establishesCondition : J → C → Prop), (∀ (c : C), (factsAsSpecified c) → (decisionApplies
+      c)) → (∀ (j : J) (c : C), (investigates j c) → (establishesCondition j c) →
+      (factsAsSpecified c)) → ∀ (c : C), (∃ (j : J), (investigates j c) ∧ (establishesCondition j
+      c)) → (factsAsSpecified c) ∧ (decisionApplies c) := by
+  intro C J decisionApplies factsAsSpecified investigates establishesCondition determination finds c investigation
+  obtain ⟨j,h,k⟩ := investigation
+  have fact := finds j c h k
+  exact ⟨fact,determination c fact⟩
 
-theorem no_endless_process {move : X → X → Prop}
-    (limit : X → Nat) (decreases : ∀ x y, move x y → limit y < limit x) :
-    ¬ ∃ path : Nat → X, ∀ i, move (path i) (path (i+1)) := by
-  rintro ⟨path,next⟩
-  have bound : ∀ n, limit (path n) + n ≤ limit (path 0) := by
-    intro n
-    induction n with
-    | zero => exact Nat.le_refl _
-    | succ n ih =>
-      have step := decreases _ _ (next n)
-      omega
-  have bad := bound (limit (path 0) + 1)
-  omega
+/-- §227 and remark, first printing, pp. 222–223. The remark includes drawing inferences and
+combining statements, testimony and circumstances. Hegel's conclusion that conviction and
+conscience are final here is stated in the second premise. The reference to the oath concerns
+evidence resting on the assurances of others. -/
+theorem empiricalEvidenceAndConviction :
+    ∀ (C E : Type) (factualDecision : C → Prop) (basedOn empiricalMaterialOf : E → C → Prop)
+      (involvesConviction : C → Prop), (∀ (c : C), (factualDecision c) → (∃ (e : E), (basedOn e c)
+      ∧ (empiricalMaterialOf e c))) → (∀ (c : C) (e : E), (factualDecision c) → (basedOn e c) →
+      (empiricalMaterialOf e c) → (involvesConviction c)) → ∀ (c : C), (factualDecision c) → (∃ (e
+      : E), (basedOn e c)) ∧ (involvesConviction c) := by
+  intro C E factualDecision basedOn empiricalMaterialOf involvesConviction evidence conviction c h
+  obtain ⟨e,k,m⟩ := evidence c h
+  exact ⟨⟨e,k⟩,conviction c e h k m⟩
 
--- 将未结程序记为 some n，将调解成功记为 none。每一阶段都能
--- 尝试成功，仍不排除每次拖到下一阶段。
-def Hearing (x y : Option Nat) :=
-  ∃ n, x = some n ∧ (y = none ∨ y = some (n+1))
+/-- §228 and remark, first printing, pp. 223–224. The first two connections concern
+subsumption of the qualified case. The third refers back to the first aspect in §225. Hegel
+relates this trust especially to similarity of standing between the party and those deciding. -/
+theorem thePartysRightInTheJudgment :
+    ∀ (C : Type) (lawKnown proceedingPublic trustInDeciders rightAsToLaw rightAsToApplication
+      rightAsToFacts : C → Prop), (∀ (c : C), (lawKnown c) → (rightAsToLaw c)) → (∀ (c : C),
+      (proceedingPublic c) → (rightAsToApplication c)) → (∀ (c : C), (trustInDeciders c) →
+      (rightAsToFacts c)) → ∀ (c : C), (lawKnown c) → (proceedingPublic c) → (trustInDeciders c) →
+      (rightAsToLaw c) ∧ (rightAsToApplication c) ∧ (rightAsToFacts c) := by
+  intro C lawKnown proceedingPublic trustInDeciders rightAsToLaw rightAsToApplication rightAsToFacts law hearing trust c k p t
+  exact ⟨law c k,hearing c p,trust c t⟩
 
-theorem possible_settlement :
-    (∀ n, Develops Hearing (some n) none) ∧
-    (∃ path : Nat → Option Nat, ∀ i, Hearing (path i) (path (i+1))) ∧
-    ¬ ∃ limit : Option Nat → Nat, ∀ x y, Hearing x y → limit y < limit x := by
-  have path : ∀ i, Hearing (some i) (some (i+1)) :=
-    fun i => ⟨i,rfl,Or.inr rfl⟩
-  exact ⟨fun n => .advance .start ⟨n,rfl,Or.inl rfl⟩,⟨some,path⟩,
-    fun ⟨limit,dec⟩ => no_endless_process limit dec ⟨some,path⟩⟩
-
-theorem preliminary_hearing :
-    let move := fun x y : Nat => y = x+1
-    (∀ x, ∃ y, move x y) ∧
-      (∀ y, Develops move 0 y) ∧
-      ¬ ∃ y, Develops move 0 y ∧ ¬ ∃ z, move y z := by
-  intro move
-  refine ⟨fun x => ⟨x+1,rfl⟩,?_,fun ⟨y,_,h⟩ => h ⟨y+1,rfl⟩⟩
-  intro y
-  induction y with
-  | zero => exact .start
-  | succ _ ih => exact .advance ih rfl
-
-/-! §§224–228。案件 x 通过证据 view 被认定为一种事实和性质 fact，
-再由 law 给出法的结果。公开结果弱于看得出事实认定的过程。
-一般函数的可辨别性以判别各值的命题表达，不要求逆推所见的一切。 -/
-def Discerns (view : X → Y) (fact : X → Z) :=
-  ∀ z, Expresses view (fun x => fact x = z)
-
-theorem discerning_iff (view : X → Y) (fact : X → Z) :
-    Discerns view fact ↔ ∀ x y, view x = view y → fact x = fact y := by
-  constructor
-  · intro see x y same
-    exact (expresses_iff.mp (see (fact x)) x y same rfl).symm
-  · intro separate z
-    exact expresses_iff.mpr (fun x y same ok => (separate x y same).symm.trans ok)
-
-theorem subsumption {view : X → Y} {fact : X → Z} (law : Z → Prop)
-    (enough : Discerns view fact) : Expresses view (fun x => law (fact x)) := by
-  apply expresses_iff.mpr
-  intro x y same yes
-  rw [← (discerning_iff view fact).mp enough x y same]
-  exact yes
-
-theorem same_result_different_facts :
-    let fact := fun x : Bool × Bool => x
-    let law := fun z : Bool × Bool => z.1 = true
-    Expresses Prod.fst (fun x => law (fact x)) ∧ ¬ Discerns Prod.fst fact := by
-  intro fact law
-  refine ⟨⟨fun b => b = true,fun _ => Iff.rfl⟩,?_⟩
-  intro seen
-  have e := (discerning_iff _ _).mp seen (true,true) (true,false) rfl
-  exact Bool.noConfusion (congrArg Prod.snd e)
-
--- §227。案件的报告可完全一致而所据行为不同。若取共同报告为依据，
--- 法律适用仍可能一致，分别认定行为则不可能。
-theorem testimony {fact : X → Z} {report : X → A → Y} {x y : X}
-    (agree : ∀ i, report x i = report y i) (diff : fact x ≠ fact y) :
-    ¬ Discerns report fact ∧ ∀ rule : (A → Y) → Z,
-      ¬ (rule (report x) = fact x ∧ rule (report y) = fact y) := by
-  have same := funext agree
-  exact ⟨fun seen => diff ((discerning_iff _ _).mp seen x y same),fun rule h =>
-    diff (h.1.symm.trans ((congrArg rule same).trans h.2))⟩
-
--- §§224、228。若局外人只看到记录的一种译写，是否仍能知道据以
--- 裁判的事实，恰须译写过程不再合并造成不同认定的记录。
-theorem public_understanding {W : Type} {view : X → Y} {fact : X → Z}
-    (read : Y → W) (enough : Discerns view fact) :
-    Discerns (fun x => read (view x)) fact ↔
-    ∀ x y, view x ≠ view y → fact x ≠ fact y → read (view x) ≠ read (view y) := by
-  rw [discerning_iff]
-  constructor
-  · exact fun all x y _ diff eq => diff (all x y eq)
-  · intro noLoss x y same
-    apply Classical.byContradiction
-    intro diff
-    exact noLoss x y (fun eq => diff ((discerning_iff _ _).mp enough x y eq)) diff same
-
--- §229。即使每个权原争议都有正确裁判，仍可能有一件确有生产的
--- 必需品无法合法取得。将§195的抗拒与此处个案司法放在同一物上。
-theorem judgment_and_need {a b : A} (diff : a ≠ b) (x : X) :
-    let need := fun i y => i = a ∧ y = x
-    let make := fun i y => i = b ∧ y = x
-    let h : Holding A := ⟨some b,some b⟩
-    let permitted := fun (i _ : A) (_ : X) => h.title = some i
-    Adjudicates (Holding.title : Holding A → Option A) ∧ Supplied need make a ∧
-      ¬ Accessible need make permitted a := by
-  intro need make h permitted
-  have met : Supplied need make a := fun _ hx => ⟨b,rfl,hx.2⟩
-  refine ⟨⟨fun o i => o = some i,fun _ _ => Iff.rfl⟩,met,(blocked_item met permitted).mpr ?_⟩
-  exact ⟨x,⟨rfl,rfl⟩,⟨b,rfl,rfl⟩,fun _ _ eq => diff (Option.some.inj eq.symm)⟩
+/-- §§229–230, first printing, pp. 225–226. Section 229 restricts the unity achieved in
+adjudication to the particular case and abstract right. Section 230 turns to what right actual
+in particularity contains, including the security of livelihood. The conclusion is relative to
+that description. -/
+theorem securityOfPersonAndOfSubsistence :
+    ∀ (I : Type) (rightActualInParticularLife personAndPropertySecure livelihoodSecure
+      welfareTreatedAsRight : I → Prop), (∀ (i : I), (rightActualInParticularLife i) →
+      (personAndPropertySecure i) ∧ (livelihoodSecure i) ∧ (welfareTreatedAsRight i)) → ∀ (i : I),
+      ¬livelihoodSecure i → ¬rightActualInParticularLife i := by
+  intro I rightActualInParticularLife personAndPropertySecure livelihoodSecure welfareTreatedAsRight includes i insecure actual
+  exact insecure (includes i actual).2.1
 
 end PhilosophyLean.RightDevelopment.Justice
 
@@ -5779,663 +4909,626 @@ end PhilosophyLean.Spirit.SelfConsciousness
 
 namespace PhilosophyLean.RightDevelopment.PublicCare
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.CivilSociety
-open PhilosophyLean.RightDevelopment.EthicalLife
-open PhilosophyLean.RightDevelopment.Family
+/-- §§231–232, first printing, pp. 226–227. Hegel includes both relations to other individuals
+and relations to public arrangements serving a common end. The formula concerns the former,
+and the class of relations in which the effect has become contingent for the agent. -/
+theorem theExternalRelationsOfPrivateActs :
+    ∀ (A I : Type) (permittedInItself : A → Prop) (hasExternalRelationTo possiblyHarms : A → I →
+      Prop) (effectBeyondControl : A → Prop), (∀ (a : A) (i : I), (permittedInItself a) →
+      (hasExternalRelationTo a i) → (effectBeyondControl a) ∧ (possiblyHarms a i)) → ∀ (a : A),
+      (permittedInItself a) → (∃ (i : I), (hasExternalRelationTo a i)) → (effectBeyondControl a) ∧
+      (∃ (i : I), (hasExternalRelationTo a i) ∧ (possiblyHarms a i)) := by
+  intro A I permittedInItself hasExternalRelationTo possiblyHarms effectBeyondControl outward a h link
+  obtain ⟨i,k⟩ := link
+  obtain ⟨b,m⟩ := outward a i h k
+  exact ⟨b,i,k,m⟩
 
-variable {A X W Y : Type}
+/-- §§232–233, first printing, pp. 226–227. In §233 Hegel says that causing no harm is equally
+a contingency. The proof makes the scope of the two occurrences of possibility explicit. He
+goes on to connect this with the ground of penal regulation by the police. -/
+theorem theContingencyOfAbsenceOfHarm :
+    ∀ (A C : Type) (possibleFor harmful : C → A → Prop), ∀ (a : A), (∃ (c : C), (possibleFor c a)
+      ∧ (harmful c a)) → (∃ (c : C), (possibleFor c a) ∧ ¬harmful c a) → ¬(∀ (c : C), (possibleFor
+      c a) → ¬harmful c a) ∧ ¬(∀ (c : C), (possibleFor c a) → (harmful c a)) := by
+  intro A C possibleFor harmful a harm safe
+  obtain ⟨c,h,k⟩ := harm
+  obtain ⟨d,u,v⟩ := safe
+  exact ⟨fun never => never c h k,fun always => v (always d u)⟩
 
-/-! §230，第226页。承 §229 的 Accessible。把偶然性暂限为任意
-一位供者退出。留给需者的另一路供应必须既能生产又准予取得。
-题设未计存货、总量、价格，也未把这一条件等同于福利作为权利。 -/
-theorem spare_source [DecidableEq A] (need make : A → X → Prop)
-    (release : A → A → X → Prop) (a : A) :
-    (∀ out, Accessible need (fun j x => make j x ∧ j ≠ out) release a) ↔
-    ∀ x, need a x → ∃ i j, i ≠ j ∧ (make i x ∧ release a i x) ∧
-                                          make j x ∧ release a j x := by
-  constructor
-  · intro all x hx
-    obtain ⟨i,⟨mi,_⟩,ri⟩ := all a x hx
-    obtain ⟨j,⟨mj,diff⟩,rj⟩ := all i x hx
-    exact ⟨i,j,Ne.symm diff,⟨mi,ri⟩,mj,rj⟩
-  · intro two out x hx
-    obtain ⟨i,j,diff,⟨mi,ri⟩,mj,rj⟩ := two x hx
-    by_cases h : i = out
-    · exact ⟨j,⟨mj,h ▸ Ne.symm diff⟩,rj⟩
-    · exact ⟨i,⟨mi,h⟩,ri⟩
+/-- §234, first printing, p. 227. Hegel names customs, the spirit of the constitution, the
+current state and the present danger. The change in the requirement for the same action is an
+explicit condition of this inference, not an example attributed to him. -/
+theorem theCircumstancesOfSupervision :
+    ∀ (A C : Type) (conditionsApply toSupervise : A → C → Prop), (∃ (a : A) (c d : C),
+      (conditionsApply a c) ∧ (conditionsApply a d) ∧ (toSupervise a c) ∧ ¬toSupervise a d) → ¬(∃
+      (rule : A → Prop), ∀ (a : A) (c : C), (conditionsApply a c) → ((rule a) ↔ (toSupervise a
+      c))) := by
+  intro A C conditionsApply toSupervise varies uniform
+  obtain ⟨a,c,d,h,k,yes,no⟩ := varies
+  obtain ⟨rule,correct⟩ := uniform
+  exact no ((correct a d k).mp ((correct a c h).mpr yes))
 
--- §§231–234。只问在同一可见条件下统一许可，怎样在所有相容情境
--- 中避免伤害。零容许是解释者的强标准，并非黑格尔给定的处罚界限。
-def Cautious (view : W → Y) (harm : W → Prop) (y : Y) :=
-  ∀ w, view w = y → ¬ harm w
+/-- §235, first printing, pp. 227–228. Section 235 refers to procuring and exchanging the
+means of satisfaction and to shortening inquiries and negotiations. In this setting an affair
+for all can be the business of one. Hegel also speaks of facilities for shared use. -/
+theorem sharedProvisionForDailyNeeds :
+    ∀ (B I : Type) (handlesForAll : I → B → Prop) (commonBusiness publicOversightDue
+      publicProvisionDue : B → Prop), (∀ (i : I) (b : B), (handlesForAll i b) → (commonBusiness
+      b)) → (∀ (b : B), (commonBusiness b) → (publicOversightDue b) ∧ (publicProvisionDue b)) → ∀
+      (b : B), (∃ (i : I), (handlesForAll i b)) → (publicOversightDue b) ∧ (publicProvisionDue b) := by
+  intro B I handlesForAll commonBusiness publicOversightDue publicProvisionDue common requires b handled
+  obtain ⟨i,h⟩ := handled
+  exact requires b (common i b h)
 
-theorem greatest_safe_rule (view : W → Y) (harm : W → Prop) (allow : Y → Prop) :
-    (∀ w, allow (view w) → ¬ harm w) ↔ ∀ y, allow y → Cautious view harm y :=
-  ⟨fun safe _ ok w eq => safe w (eq.symm ▸ ok),
-   fun all w ok => all _ ok w rfl⟩
+/-- §236, first printing, p. 228. Hegel speaks of the right of the public not to be cheated
+and the examination of goods as a common affair. He also mentions regulation of prices for
+articles of the most common necessity. The proof concerns permission for inspection. -/
+theorem publiclyOfferedGoodsOfDailyUse :
+    ∀ (G : Type) (dailyUse publiclyDisplayedForSale offeredToPublic mayBeInspectedForPublic : G →
+      Prop), (∀ (g : G), (dailyUse g) → (publiclyDisplayedForSale g) → (offeredToPublic g)) → (∀
+      (g : G), (dailyUse g) → (offeredToPublic g) → (mayBeInspectedForPublic g)) → ∀ (g : G),
+      (dailyUse g) → (publiclyDisplayedForSale g) → (offeredToPublic g) ∧ (mayBeInspectedForPublic
+      g) := by
+  intro G dailyUse publiclyDisplayedForSale offeredToPublic mayBeInspectedForPublic offer inspect g daily displayed
+  have publicOffer := offer g daily displayed
+  exact ⟨publicOffer,inspect g daily publicOffer⟩
 
--- §233。伤害可能发生，也可能不发生。若不查情境，宁可不误放
--- 便不能放过每一无害情形。较细的记录何时恰能弥补，交给下节。
-theorem contingent_effect {view : W → Y} {harm : W → Prop} {u v : W}
-    (same : view u = view v) (bad : harm u) (fine : ¬ harm v) :
-    (¬ Cautious view harm (view v)) ∧
-    ¬ ∃ allow : Y → Prop, (∀ w, allow (view w) → ¬ harm w) ∧
-      (∀ w, ¬ harm w → allow (view w)) := by
-  have blocked : ¬ Cautious view harm (view v) := fun ok => ok u same bad
-  exact ⟨blocked,fun ⟨allow,safe,all⟩ =>
-    blocked ((greatest_safe_rule _ _ allow).mp safe _ (all v fine))⟩
+/-- §§200, 237, first printing, pp. 200, 229. Hegel returns in §237 to the possibility of
+sharing in the general resources. The qualification concerns the individual side and names
+skill, health and capital. He also calls the public security itself incomplete. -/
+theorem generalSecurityAndTheConditionsOfParticipation :
+    ∀ (I : Type) (opportunitySecured subjectToContingency assuredRegardlessOfCircumstances : I →
+      Prop), (∀ (i : I), (opportunitySecured i) → (subjectToContingency i)) → (∀ (i : I),
+      (subjectToContingency i) → ¬assuredRegardlessOfCircumstances i) → ∀ (i : I),
+      (opportunitySecured i) → ¬assuredRegardlessOfCircumstances i := by
+  intro I opportunitySecured subjectToContingency assuredRegardlessOfCircumstances remains limits i h
+  exact limits i (remains i h)
 
--- §§234–236。加上共同调查取得的另一项资料，准确区分有害与
--- 无害恰须它能把原先混在一起的两类情境区分开。
-theorem joint_inquiry {Z : Type} (view : W → Y) (extra : W → Z) (harm : W → Prop) :
-    (∀ w, ¬ harm w → Cautious (fun v => (view v,extra v)) harm (view w,extra w)) ↔
-    ∀ u v, view u = view v → harm u → ¬ harm v → extra u ≠ extra v := by
-  constructor
-  · intro all u v same hu hv eq
-    exact all v hv u (Prod.ext same eq) hu
-  · intro test v hv u eq hu
-    exact test u v (congrArg Prod.fst eq) hu hv (congrArg Prod.snd eq)
+/-- §238, first printing, pp. 229–230. The first premise condenses the account of civil
+society separating members of the family as independent persons, substituting its own
+conditions of subsistence and making the family dependent on them. The subject of both final
+clauses is kept fixed. -/
+theorem theIndividualAsAChildOfCivilSociety :
+    ∀ (I F : Type) (memberOf : I → F → Prop) (familyDepends : F → Prop) (childOfSociety
+      hasRightsAgainstSociety societyHasClaimsOn : I → Prop), (∀ (i : I) (f : F), (memberOf i f) →
+      (familyDepends f) → (childOfSociety i)) → (∀ (i : I), (childOfSociety i) →
+      (hasRightsAgainstSociety i) ∧ (societyHasClaimsOn i)) → ∀ (i : I), (∃ (f : F), (memberOf i
+      f) ∧ (familyDepends f)) → (hasRightsAgainstSociety i) ∧ (societyHasClaimsOn i) := by
+  intro I F memberOf familyDepends childOfSociety hasRightsAgainstSociety societyHasClaimsOn position relations i family
+  obtain ⟨f,h,d⟩ := family
+  exact relations i (position i f h d)
 
--- §236。举同一批货的标示和实情。任一项单独可知都不够。
-theorem label_and_goods :
-    let wrong := fun w : Bool × Bool => w.1 ≠ w.2
-    ¬ Expresses Prod.fst wrong ∧ ¬ Expresses Prod.snd wrong ∧
-      ∀ w, ¬ wrong w → Cautious (fun v : Bool × Bool => (v.1,v.2)) wrong (w.1,w.2) := by
-  intro wrong
-  refine ⟨lost_distinction (a := (true,false)) (b := (true,true)) rfl
-      (by decide) (fun h => h rfl),
-    lost_distinction (a := (true,false)) (b := (false,false)) rfl
-      (by decide) (fun h => h rfl), (joint_inquiry Prod.fst Prod.snd wrong).mpr ?_⟩
-  intro u v eq bad good e
-  exact good (Prod.ext eq e ▸ bad)
+/-- §239, first printing, p. 230. Section 239 describes the right and duty of civil society in
+the character of a universal family. The passage mentions education completed by others than
+the parents as a particularly important occasion for oversight. -/
+theorem theEducationalTaskOfCivilSociety :
+    ∀ (E : Type) (qualifiesForMembership commonProvisionPossible oversightDue commonProvisionDue :
+      E → Prop), (∀ (e : E), (qualifiesForMembership e) → (oversightDue e)) → (∀ (e : E),
+      (qualifiesForMembership e) → (commonProvisionPossible e) → (commonProvisionDue e)) → ∀ (e :
+      E), (qualifiesForMembership e) → (oversightDue e) ∧ ((commonProvisionPossible e) →
+      (commonProvisionDue e)) := by
+  intro E qualifiesForMembership commonProvisionPossible oversightDue commonProvisionDue oversight provide e h
+  exact ⟨oversight e h,provide e h⟩
 
--- §236 附释。最终达致平衡，仍可给出长于任一既定期限的缺口。
--- 假定自行恢复和动用公共储备都足以终止短缺。
-def Lack (recovery reserve t : Nat) := t < recovery ∧ t < reserve
+/-- §240, first printing, p. 230. The triggering condition includes the loss of security
+through dissipation. Hegel specifies that the action taken in the person's stead is to carry
+out both the end of society and that of the person. -/
+theorem dissipationAndGuardianship :
+    ∀ (I F : Type) (member dissipatesSecurityOfBoth : I → F → Prop) (rightToPlaceUnderGuardianship
+      dutyToPlaceUnderGuardianship toActInTheirStead : I → Prop), (∀ (i : I) (f : F), (member i f)
+      → (dissipatesSecurityOfBoth i f) → (rightToPlaceUnderGuardianship i) ∧
+      (dutyToPlaceUnderGuardianship i)) → (∀ (i : I), (dutyToPlaceUnderGuardianship i) →
+      (toActInTheirStead i)) → ∀ (i : I), (∃ (f : F), (member i f) ∧ (dissipatesSecurityOfBoth i
+      f)) → (rightToPlaceUnderGuardianship i) ∧ (dutyToPlaceUnderGuardianship i) ∧
+      (toActInTheirStead i) := by
+  intro I F member dissipatesSecurityOfBoth rightToPlaceUnderGuardianship dutyToPlaceUnderGuardianship toActInTheirStead guard act i given
+  obtain ⟨f,h,d⟩ := given
+  obtain ⟨right,duty⟩ := guard i f h d
+  exact ⟨right,duty,act i duty⟩
 
-theorem duration (deadline : Nat) :
-    ∃ r, (∀ s t, r ≤ t → ¬ Lack r s t) ∧ Lack r r deadline ∧
-      (∀ t, Lack r deadline t → Lack r r t) ∧ ¬ Lack r deadline deadline := by
-  exact ⟨deadline+1,by unfold Lack; omega,by unfold Lack; omega,
-    by unfold Lack; omega,by unfold Lack; omega⟩
+/-- §241, first printing, pp. 230–231. Hegel mentions skill and education, justice, health
+care and often even religious consolation. The existential claim takes a consequence of
+varying degrees of deprivation. On the broader family tie the first printing points to §281,
+read here with the later transcription as §181. -/
+theorem needsThatPersistInPoverty :
+    ∀ (I B : Type) (inPoverty retainsSocialNeeds : I → Prop) (socialBenefit : B → Prop)
+      (accessImpaired : I → B → Prop), (∀ (i : I), (inPoverty i) → (retainsSocialNeeds i)) → (∀ (i
+      : I), (inPoverty i) → (∃ (b : B), (socialBenefit b) ∧ (accessImpaired i b))) → (∃ (i : I),
+      (inPoverty i)) → (∃ (i : I) (b : B), (retainsSocialNeeds i) ∧ (socialBenefit b) ∧
+      (accessImpaired i b)) := by
+  intro I B inPoverty retainsSocialNeeds socialBenefit accessImpaired still deprived poverty
+  obtain ⟨i,h⟩ := poverty
+  obtain ⟨b,k,lack⟩ := deprived i h
+  exact ⟨i,b,still i h,k,lack⟩
 
--- §§237–239。假定资本、训练、健康是全部门槛，
--- 尚须多少培训才有至少一种可行职业。健康另列，无法由培训补足。
-theorem training (capital skill budget : Nat) (cost level : X → Nat)
-    (fit : X → Prop) :
-    (∃ x n, n ≤ budget ∧ fit x ∧ OpenTo capital (skill+n) cost level x) ↔
-    ∃ x, fit x ∧ cost x ≤ capital ∧ level x - skill ≤ budget := by
-  unfold OpenTo
-  constructor
-  · rintro ⟨x,n,h,hx,c,t⟩
-    exact ⟨x,hx,c,by omega⟩
-  · rintro ⟨x,hx,c,h⟩
-    exact ⟨x,level x - skill,h,hx,c,by omega⟩
+/-- §242 and remark, first printing, p. 231. Hegel mentions the circumstances of the person in
+distress and feeling and love. Because aid of this kind depends on contingency, society seeks
+the common element of need and relief. In the remark he mentions public institutions for the
+poor, hospitals and street lighting. -/
+theorem generalProvisionAndPersonalAssistance :
+    ∀ (D : Type) (particularDistress callsForPersonalHelp hasGeneralProvision helpStillHasAPlace :
+      D → Prop), (∀ (d : D), (particularDistress d) → (callsForPersonalHelp d)) → (∀ (d : D),
+      (hasGeneralProvision d) → (callsForPersonalHelp d) → (helpStillHasAPlace d)) → (∃ (d : D),
+      (particularDistress d) ∧ (hasGeneralProvision d)) → (∃ (d : D), (hasGeneralProvision d) ∧
+      (helpStillHasAPlace d)) := by
+  intro D particularDistress callsForPersonalHelp hasGeneralProvision helpStillHasAPlace personal place situation
+  obtain ⟨d,h,p⟩ := situation
+  exact ⟨d,p,place d p (personal d h)⟩
 
--- §§240–241。接 §174。若单凭削减其他开支求得供养，
--- 充要条件是资源本来足够。下一步给出至少须削减的量，保留教育和抚养。
-theorem saving (estate food school spent : Nat) :
-    (∃ cut, cut ≤ spent ∧ Provides estate food school (spent - cut)) ↔
-    food + school ≤ estate := by
-  constructor
-  · rintro ⟨cut,_,ok⟩
-    exact ((provision_boundary _ _ _ _).mp ok).1
-  · intro adequate
-    exact ⟨spent,Nat.le_refl _,(provision_boundary _ _ _ _).mpr ⟨adequate,by omega⟩⟩
+/-- §§243–244, first printing, p. 232. Section 243 relates the narrowing of labour to
+dependence and hardship. In §244 the phrase und damit connects the loss of feeling with the
+fall below a social measure. Both are retained in the antecedent. The variable ranges over
+social situations, not individuals. -/
+theorem theFormationHegelCallsPoebel :
+    ∀ (S : Type) (massBelowUsualSubsistence lossOfSenseOfRightAndHonour formationOfPoebel
+      easierConcentration : S → Prop), (∀ (s : S), (massBelowUsualSubsistence s) →
+      (lossOfSenseOfRightAndHonour s) → (formationOfPoebel s)) → (∀ (s : S), (formationOfPoebel s)
+      → (easierConcentration s)) → ∀ (s : S), (massBelowUsualSubsistence s) →
+      (lossOfSenseOfRightAndHonour s) → (formationOfPoebel s) ∧ (easierConcentration s) := by
+  intro S massBelowUsualSubsistence lossOfSenseOfRightAndHonour formationOfPoebel easierConcentration formation concentration s fall loss
+  have h := formation s fall loss
+  exact ⟨h,concentration s h⟩
 
-theorem least_cut {estate food school spent cut : Nat} (within : cut ≤ spent)
-    (adequate : food + school ≤ estate) :
-    Provides estate food school (spent - cut) ↔ food + school + spent - estate ≤ cut := by
-  rw [provision_boundary]
-  omega
+/-- §245. Accounting for an increase in demand as well as an increase in production. -/
 
--- §242。每个需要分别有可能得不到捐助，无须假定所有人同时停捐。
--- 用同一个缺额衡量救济，未把关爱本身折价。
-theorem common_relief (need grant : A → Nat) (gift : W → A → Nat)
-    (uncertain : ∀ i, ∃ w, gift w i = 0) :
-    (∀ w i, need i ≤ grant i + gift w i) ↔ ∀ i, need i ≤ grant i := by
-  constructor
-  · intro sure i
-    obtain ⟨w,empty⟩ := uncertain i
-    have paid := sure w i
-    rw [empty,Nat.add_zero] at paid
-    exact paid
-  · exact fun all w i => Nat.le_trans (all i) (Nat.le_add_right _ _)
-
--- §§243–244。把新增收益和社会所需的改变分开。用统一的
--- 开始收入考察一群人的共同处境。没有从行业发展演绎工资差额。
-theorem unequal_growth (ordinary gain wage rise : Nat)
-    (lags : wage < rise) (leads : rise < gain) :
-    let earning := fun i : Bool => ordinary + if i then gain else wage
-    earning false < ordinary + rise ∧ ordinary + rise < earning true ∧
-    ordinary + ordinary < earning false + earning true ∧
-    earning true - earning false = gain - wage := by
-  intro earning
-  simp [earning]
-  omega
-
--- §244。即使保留整个收入分布及必要生活水平，同一资料也可伴随
--- 不同的权利感及荣誉感。此例只检验仅凭收入作出的归类。
-theorem honour_and_income (earning : A → Nat) (floor : Nat) (group : A → Prop)
-    (many : ∃ i, group i) (below : ∀ i, group i → earning i < floor) :
-    ¬ Expresses (fun _ : A → Prop => (earning,floor))
-       (fun lost => ∀ i, group i → earning i < floor ∧ lost i) := by
-  obtain ⟨i,hi⟩ := many
-  exact lost_distinction (a := fun _ => True) (b := fun _ => False) rfl
-    (fun j hj => ⟨below j hj,trivial⟩) (fun all => (all i hi).2)
-
--- §245 说消费不足的那些人本身也从事生产。这里先分别给出新增产量和
--- 新增消费，检验两者相差多少才会增加过剩。二者如何随就业而变仍待给定。
 theorem excess_grows {output demand : Nat} (prior : demand ≤ output)
     (extra absorbed : Nat) :
     output - demand < output + extra - (demand + absorbed) ↔ absorbed < extra := by
   omega
 
--- §245 论直接供养时还问以自己的活动维持生活所关涉的独立感与荣誉。
--- Plan 只核算缺口与过剩，另试两法并用。每单位报酬恰增一单位产品是本例的假定。
-def Plan (gap output demand absorbed cap gift earned : Nat) :=
-  gift ≤ cap ∧ gap ≤ gift + earned ∧
-  output + earned - (demand + absorbed) ≤ output - demand
+/-- §245, first printing, pp. 232–233. Hegel considers direct maintenance at the usual
+standard of living and subsistence mediated by work. He connects the former with a cost to
+independence and honour and the latter with a growth of output where productive consumers are
+already relatively scarce. The last inference depends on the circumstances in §245. -/
+theorem provisionAndItsConsequences :
+    ∀ (M : Type) (direct byWork secured withoutWork conflicts moreGoods worsens : M → Prop), (∀ (m
+      : M), (direct m) → (secured m) ∧ (withoutWork m)) → (∀ (m : M), (secured m) → (withoutWork
+      m) → (conflicts m)) → (∀ (m : M), (byWork m) → (moreGoods m)) → (∀ (m : M), (byWork m) →
+      (moreGoods m) → (worsens m)) → ∀ (m : M), (direct m) ∨ (byWork m) → ((direct m) ∧ (secured
+      m) ∧ (conflicts m)) ∨ ((byWork m) ∧ (moreGoods m) ∧ (worsens m)) := by
+  intro M direct byWork secured withoutWork conflicts moreGoods worsens supply independence production aggravation m proposal
+  rcases proposal with d | w
+  · obtain ⟨s,h⟩ := supply m d
+    exact Or.inl ⟨d,s,independence m s h⟩
+  · have more := production m w
+    exact Or.inr ⟨w,more,aggravation m w more⟩
 
-theorem relief_condition {output demand : Nat} (prior : demand ≤ output)
-    (gap absorbed cap : Nat) :
-    (∃ gift earned, Plan gap output demand absorbed cap gift earned) ↔
-      gap - absorbed ≤ cap := by
-  unfold Plan
+/-- §246, first printing, pp. 233–234. Section 246 describes the peoples among whom this
+particular civil society seeks consumers. The relative clause links their lesser supply to the
+very means that the society has in excess. Hegel also mentions a difference in industrial
+skill. The verb at the end is to seek. -/
+theorem thePeoplesAmongWhomConsumersAreSought :
+    ∀ (P G : Type) (seeksAmong lessIndustry : P → Prop) (inSurplus : G → Prop) (lessOf : P → G →
+      Prop), (∃ (p : P), (seeksAmong p) ∧ ((∃ (g : G), (inSurplus g) ∧ (lessOf p g)) ∨
+      (lessIndustry p))) ↔ (∃ (p : P) (g : G), (seeksAmong p) ∧ (inSurplus g) ∧ (lessOf p g)) ∨ (∃
+      (p : P), (seeksAmong p) ∧ (lessIndustry p)) := by
+  intro P G seeksAmong lessIndustry inSurplus lessOf
   constructor
-  · rintro ⟨gift,earned,h,meet,stays⟩
-    omega
-  · intro room
-    exact ⟨gap-absorbed,absorbed,room,by omega⟩
+  · rintro ⟨p,aim,⟨g,many,fewer⟩ | industry⟩
+    · exact Or.inl ⟨p,g,aim,many,fewer⟩
+    · exact Or.inr ⟨p,aim,industry⟩
+  · rintro (⟨p,g,aim,many,fewer⟩ | ⟨p,aim,industry⟩)
+    · exact ⟨p,aim,Or.inl ⟨g,many,fewer⟩⟩
+    · exact ⟨p,aim,Or.inr industry⟩
 
--- §245。把新增吸收设为零或缺口本身，只选两个数作检验。前一例不能补足缺口，
--- 后一例可取报酬等于缺口。其他数值可用 relief_condition 逐一判断。
-theorem work_alone {output demand gap : Nat} (prior : demand ≤ output) (want : 0 < gap) :
-    (¬ ∃ gift earned, Plan gap output demand 0 0 gift earned) ∧
-      ∃ earned, Plan gap output demand gap 0 0 earned := by
-  refine ⟨fun ok => ?_,gap,?_⟩
-  · have h := (relief_condition prior gap 0 0).mp ok
-    omega
-  · unfold Plan
-    omega
-
--- §§246–248。两地各有过剩。若转出量都成为对方的流入量，且
--- 总吸收未变，交互外销不能使双方的未吸收量同时下降。
-theorem reciprocal_exports (s₁ s₂ x y : Nat) :
-    s₁ + y - x < s₁ → s₂ ≤ s₂ + x - y := by
-  omega
+/-- §§246–247, first printing, pp. 233–234. Section 246 speaks of seeking, and specifies
+peoples considered to have less of certain means or industrial skill. Section 247 turns to the
+sea, risk and the intercourse of distant lands through contract. The success of the search
+remains open. -/
+theorem theSearchForConsumersAbroad :
+    ∀ (S P G : Type) (hasSurplus : S → G → Prop) (seeksConsumers seeksSubsistenceByTrade : S → P →
+      G → Prop) (abroad : S → P → Prop), (∀ (s : S) (p : P) (g : G), (hasSurplus s g) → (abroad s
+      p) → (seeksConsumers s p g) → (seeksSubsistenceByTrade s p g)) → ∀ (s : S) (g : G),
+      (hasSurplus s g) → (∃ (p : P), (abroad s p) ∧ (seeksConsumers s p g)) → (∃ (p : P), (abroad
+      s p) ∧ (seeksConsumers s p g) ∧ (seeksSubsistenceByTrade s p g)) := by
+  intro S P G hasSurplus seeksConsumers seeksSubsistenceByTrade abroad aim s g enough search
+  obtain ⟨p,a,c⟩ := search
+  exact ⟨p,a,c,aim s p g enough a c⟩
 
 end PhilosophyLean.RightDevelopment.PublicCare
 
 namespace PhilosophyLean.RightDevelopment.Incorporation
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.EthicalLife
+/-- §248, first printing, p. 235. The population variable ranges over parts of the population.
+The subject of the second effect is the developed civil society of which §248 speaks. These
+effects are attributed to Hegel's account, limited to the parties he describes here. -/
+theorem colonizationAsDescribedInTheText :
+    ∀ (S L I : Type) (colonizes newDemandAndField : S → L → Prop) (partOfPopulation : I → S →
+      Prop) (returnsToFamilyPrinciple : I → L → Prop), (∀ (s : S) (l : L), (colonizes s l) → (∃ (i
+      : I), (partOfPopulation i s) ∧ (returnsToFamilyPrinciple i l))) → (∀ (s : S) (l : L),
+      (colonizes s l) → (newDemandAndField s l)) → ∀ (s : S), (∃ (l : L), (colonizes s l)) → (∃ (l
+      : L) (i : I), (partOfPopulation i s) ∧ (returnsToFamilyPrinciple i l) ∧ (newDemandAndField s
+      l)) := by
+  intro S L I colonizes newDemandAndField partOfPopulation returnsToFamilyPrinciple settlers home s movement
+  obtain ⟨l,h⟩ := movement
+  obtain ⟨i,fromS,back⟩ := settlers s l h
+  exact ⟨l,i,fromS,back,home s l h⟩
 
-variable {A G X : Type}
+/-- §§249–251, first printing, pp. 235–236. Hegel locates the corporation primarily in
+industry and trade. What is alike in a branch of work comes to exist as common in the
+association. The range of its end is stated in the last clause of §251. -/
+theorem theCommonEndWithinABranch :
+    ∀ (I C E : Type) (member : I → C → Prop) (commonEnd : C → E → Prop) (pursues : I → E → Prop)
+      (withinTrade : C → E → Prop), (∀ (i : I) (c : C) (e : E), (member i c) → (commonEnd c e) →
+      (pursues i e)) → (∀ (c : C) (e : E), (commonEnd c e) → (withinTrade c e)) → ∀ (i : I) (c :
+      C), (member i c) → (∃ (e : E), (commonEnd c e)) → (∃ (e : E), (commonEnd c e) ∧ (pursues i
+      e) ∧ (withinTrade c e)) := by
+  intro I C E member commonEnd pursues withinTrade aim limit i c h purpose
+  obtain ⟨e,k⟩ := purpose
+  exact ⟨e,k,aim i c e h k,limit c e k⟩
 
-/-! §§249–251。只在一种共同事务上区分外在结果与置为自己的目的。
-各人各做相同的工作，同时改变的是对所从事事务的意愿。 -/
-theorem outward_order (x : X) :
-    let d := fun (_ : Bool) => Deed.mk (fun y => y = x) (fun _ => True) (fun y => y = x)
-    (∀ i, Realised (d i) (fun y => y = x)) ∧
-      Practised d (fun _ y => y = x) x ∧
-      ¬ Practised d (fun _ y => y ≠ x) x := by
-  intro d
-  exact ⟨fun _ => (practice_required (fun _ => Iff.rfl)).mpr
-    (fun _ eq => ⟨eq,trivial⟩),⟨true,rfl,rfl,trivial,rfl⟩,fun ⟨_,no,_⟩ => no rfl⟩
+/-- §252, first printing, pp. 236–237. Hegel places the corporation under public supervision
+and includes care for its members and education for membership. The predicates refer to
+admission in the exercise of the right as described. They give no formula for fixing how many
+are to be admitted. -/
+theorem theConditionsOfAdmission :
+    ∀ (C I : Type) (admissionUnderRule competent upright : C → I → Prop) (numberWithinLimit : C →
+      Prop), (∀ (c : C) (i : I), (admissionUnderRule c i) → (competent c i) ∧ (upright c i)) → (∀
+      (c : C) (i : I), (admissionUnderRule c i) → (numberWithinLimit c)) → ∀ (c : C), (∃ (i : I),
+      (admissionUnderRule c i)) → (numberWithinLimit c) ∧ (∃ (i : I), (admissionUnderRule c i) ∧
+      (competent c i) ∧ (upright c i)) := by
+  intro C I admissionUnderRule competent upright numberWithinLimit qualities size c admitted
+  obtain ⟨i,h⟩ := admitted
+  exact ⟨size c i h,i,h,qualities c i h⟩
 
--- §252。两人各有合格的行业，各行业仅余一席。只有当两人
--- 合起来能去两个不同的行业，才不必争同一席。未设人人有入会权。
-theorem two_vacancies (fit : Bool → G → Prop) (ready : ∀ a, ∃ g, fit a g) :
-    (∃ choose : Bool → G, (∀ a, fit a (choose a)) ∧ choose false ≠ choose true) ↔
-    ∃ g h, g ≠ h ∧ (∃ i, fit i g) ∧ ∃ j, fit j h := by
-  have assign : ∀ g h, g ≠ h → fit false g → fit true h →
-      ∃ choose : Bool → G, (∀ a, fit a (choose a)) ∧ choose false ≠ choose true := by
-    intro g h ne a b
-    refine ⟨fun i => if i then h else g,?_,ne⟩
-    intro i
-    cases i
-    · exact a
-    · exact b
-  constructor
-  · rintro ⟨choose,ok,diff⟩
-    exact ⟨_,_,diff,⟨_,ok false⟩,_,ok true⟩
-  · rintro ⟨g,h,ne,⟨i,hg⟩,j,hh⟩
-    obtain ⟨a,ha⟩ := ready false
-    obtain ⟨b,hb⟩ := ready true
-    by_cases ab : a = b
-    · subst b
-      have use : ∀ u, u ≠ a → ∀ k, fit k u →
-          ∃ choose : Bool → G, (∀ t, fit t (choose t)) ∧ choose false ≠ choose true := by
-        intro u diff k hu
-        cases k
-        · exact assign u a diff hu hb
-        · exact assign a u (Ne.symm diff) ha hu
-      by_cases ga : g = a
-      · exact use h (fun e => ne (ga.trans e.symm)) j hh
-      · exact use g ga i hg
-    · exact assign a b ab ha hb
+/-- §§254–255, first printing, pp. 238–239. Section 254 describes in what sense exercise of
+skill is restricted. Section 255 calls the corporation the second ethical root of the state
+after the family. It locates the realization of particular welfare as a right in this union. -/
+theorem exercisingSkillForACommonEnd :
+    ∀ (I C : Type) (exerciseInCorporation recognizedAndSecure worksForCommonEnd welfareAsRight : I
+      → C → Prop), (∀ (i : I) (c : C), (exerciseInCorporation i c) → (recognizedAndSecure i c) ∧
+      (worksForCommonEnd i c)) → (∀ (i : I) (c : C), (exerciseInCorporation i c) → (welfareAsRight
+      i c)) → ∀ (i : I), (∃ (c : C), (exerciseInCorporation i c)) → (∃ (c : C),
+      (recognizedAndSecure i c) ∧ (worksForCommonEnd i c) ∧ (welfareAsRight i c)) := by
+  intro I C exerciseInCorporation recognizedAndSecure worksForCommonEnd welfareAsRight work welfare i participation
+  obtain ⟨c,h⟩ := participation
+  obtain ⟨a,b⟩ := work i c h
+  exact ⟨c,a,b,welfare i c h⟩
 
--- §§252–254。固定行业，只看合格者的能力是否可从会籍辨出。
--- 不合格者不能入会。只要还有不合格者，名额限制就可能使落选
--- 不能成为不胜任的证据。入会者的肯定证明仍然有效。
-theorem credential {member fit : A → Prop} (screen : ∀ i, member i → fit i)
-    (untrained : ∃ j, ¬ fit j) :
-    Expresses member fit ↔ ∀ i, fit i → member i := by
-  constructor
-  · intro seen i hi
-    by_cases inGuild : member i
-    · exact inGuild
-    obtain ⟨j,hj⟩ := untrained
-    have eq : member i = member j :=
-      propext ⟨fun h => False.elim (inGuild h),fun h => False.elim (hj (screen j h))⟩
-    exact False.elim (hj (expresses_iff.mp seen i j eq hi))
-  · intro all
-    exact ⟨id,fun i => ⟨screen i,all i⟩⟩
-
--- §§251、255–256。沿行业内部共同关系检验一项局部共识
--- 能否普遍化。行业交叠时，同一人的判断须仍是同一个判断。
-def Fellow (member : A → G → Prop) (i j : A) :=
-  ∃ g, member i g ∧ member j g
-
-theorem purpose_across_branches (member : A → G → Prop) :
-    (∀ p : A → Prop, (∀ g i j, member i g → member j g → p i → p j) →
-      ∀ i j, p i → p j) ↔ ∀ i j, Develops (Fellow member) i j := by
-  constructor
-  · intro all i j
-    exact all (Develops (Fellow member) i)
-      (fun g _ _ ha hb path => .advance path ⟨g,ha,hb⟩) i j .start
-  · intro paths p agrees i j hi
-    exact execution_and_purpose.mp (paths i j) p hi
-      (fun a b ha ⟨g,x,y⟩ => agrees g a b x y ha)
-
--- 没有局外人，且每个团体至少有两人，仍可彼此隔离。
--- 这是对 corporate_limit 的加强，反例不依赖任何一人被遗漏。
-theorem all_assisted :
-    let member := fun (i : Bool × Bool) (g : Bool) => i.1 = g
-    let helps := fun (g : Bool) (i : Bool × Bool) => i.1 = g
-    (∀ i, ProtectedBy member helps i) ∧
-      (∀ g, ∃ i j, i ≠ j ∧ member i g ∧ member j g) ∧
-      ¬ ∀ i j, Develops (Fellow member) i j := by
-  intro member helps
-  refine ⟨fun i => ⟨i.1,rfl,rfl⟩, fun g => ⟨(g,false),(g,true),?_,rfl,rfl⟩,?_⟩
-  · exact fun eq => Bool.noConfusion (congrArg Prod.snd eq)
-  · intro paths
-    have across := (purpose_across_branches member).mpr paths (fun i => i.1 = false)
-      (fun _ _ _ ig jg h => jg.trans (ig.symm.trans h))
-    exact Bool.noConfusion (across (false,false) (true,true) rfl)
+/-- §256 and remark, first printing, pp. 239–240. Hegel speaks of the course of the scientific
+concept and then of actuality. The first premise refers to the specific development described
+in the remark, beginning in immediate ethical life and passing through the differentiation in
+civil society. -/
+theorem theStateAsResultAndGround :
+    ∀ (S F C : Type) (appearsAsResult shownAsGround : S → Prop) (developmentWithin : F → C → S →
+      Prop) (presupposedBy : S → F → C → Prop), (∀ (s : S), (appearsAsResult s) → (shownAsGround
+      s)) → (∀ (s : S) (f : F) (c : C), (shownAsGround s) → (developmentWithin f c s) →
+      (presupposedBy s f c)) → ∀ (s : S), (appearsAsResult s) → (∃ (f : F) (c : C),
+      (developmentWithin f c s)) → (shownAsGround s) ∧ (∃ (f : F) (c : C), (developmentWithin f c
+      s) ∧ (presupposedBy s f c)) := by
+  intro S F C appearsAsResult shownAsGround developmentWithin presupposedBy ground real s result development
+  obtain ⟨f,c,h⟩ := development
+  have g := ground s result
+  exact ⟨g,f,c,h,real s f c g h⟩
 
 end PhilosophyLean.RightDevelopment.Incorporation
 
 namespace PhilosophyLean.RightDevelopment.StateIdea
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.EthicalLife
+/-- §260, first printing, p. 251. The first clause locates the development of personal
+individuality and interests in family and civil society. The subsequent reference to
+knowledge, will and action concerns these very individuals. The formula records the common
+subject of these clauses. -/
+theorem theDevelopmentOfParticularInterests :
+    ∀ (I S : Type) (concreteFreedom : S → Prop) (member particularInterestsDevelop
+      rightAcknowledged knowinglyActsForWhole : I → S → Prop), (∀ (s : S) (i : I),
+      (concreteFreedom s) → (member i s) → (particularInterestsDevelop i s) ∧ (rightAcknowledged i
+      s)) → (∀ (s : S) (i : I), (concreteFreedom s) → (member i s) → (knowinglyActsForWhole i s))
+      → ∀ (s : S), (concreteFreedom s) → (∃ (i : I), (member i s)) → (∃ (i : I),
+      (particularInterestsDevelop i s) ∧ (rightAcknowledged i s) ∧ (knowinglyActsForWhole i s)) := by
+  intro I S concreteFreedom member particularInterestsDevelop rightAcknowledged knowinglyActsForWhole personal common s h population
+  obtain ⟨i,k⟩ := population
+  obtain ⟨d,r⟩ := personal s i h k
+  exact ⟨i,d,r,common s i h k⟩
 
-variable {A X W : Type}
+/-- §260, first printing, p. 251. The formulation takes the necessity expressed in weder das
+Allgemeine ohne das besondere Interesse, Wissen und Wollen. It uses a minimal existential
+reading of participation. Hegel goes on to speak of the strength and depth of the principle of
+modern states. -/
+theorem theParticularInTheActualityOfTheUniversal :
+    ∀ (S I : Type) (universalCarriedOut : S → Prop) (contributes interested knows wills : I → S →
+      Prop), (∀ (s : S), (universalCarriedOut s) → (∃ (i : I), (contributes i s) ∧ (interested i
+      s) ∧ (knows i s) ∧ (wills i s))) → ∀ (s : S), (∀ (i : I), (contributes i s) → (interested i
+      s) → (knows i s) → ¬wills i s) → ¬universalCarriedOut s := by
+  intro S I universalCarriedOut contributes interested knows wills requires s missing realized
+  obtain ⟨i,c,p,k,w⟩ := requires s realized
+  exact missing i c p k w
 
-/-! §§257–258、260。每一共同事务都由某人明知而意愿并实际做成，
-和每一成员都如此参与某项共同事务，量词次序有别。再限制后一项
-须与本人的特殊利益相连。下面两个反例都不靠无人或无事成立。 -/
-def Engaged (d : A → Deed X) (wants interest : A → X → Prop) (common : X → Prop) (a : A) :=
-  ∃ x, common x ∧ interest a x ∧ wants a x ∧ Imputed (d a) x
+/-- §257, first printing, p. 241. The predicates concern Hegel's description of ethical spirit
+here. He calls the state the essence, end and product of the individual's activity. The
+relation of finding substantial freedom includes his reference to the individual's
+disposition. -/
+theorem customAndTheActivityOfIndividuals :
+    ∀ (S I : Type) (ethicalState immediateExistenceInCustom : S → Prop) (memberOf
+      mediatesByKnowingAndActing findsSubstantialFreedomIn : I → S → Prop), (∀ (s : S),
+      (ethicalState s) → (immediateExistenceInCustom s)) → (∀ (s : S) (i : I), (ethicalState s) →
+      (memberOf i s) → (mediatesByKnowingAndActing i s) ∧ (findsSubstantialFreedomIn i s)) → ∀ (s
+      : S), (ethicalState s) → (∃ (i : I), (memberOf i s)) → (immediateExistenceInCustom s) ∧ (∃
+      (i : I), (mediatesByKnowingAndActing i s) ∧ (findsSubstantialFreedomIn i s)) := by
+  intro S I ethicalState immediateExistenceInCustom memberOf mediatesByKnowingAndActing findsSubstantialFreedomIn custom individual s h population
+  obtain ⟨i,k⟩ := population
+  exact ⟨custom s h,i,individual s i h k⟩
 
-theorem projects_without_participation :
-    let act := fun a : Bool => Deed.mk (fun _ : Bool => a = true)
-      (fun _ => True) (fun _ => True)
-    let all := fun (_ _ : Bool) => True
-    let end₁ := fun (_ : Bool) => True
-    (∀ x, Practised act all x ↔ end₁ x) ∧ Engaged act all all end₁ true ∧
-      ¬ Engaged act all all end₁ false := by
-  intro act all end₁
-  exact ⟨fun x => ⟨fun _ => trivial, fun _ => ⟨true,trivial,rfl,trivial,trivial⟩⟩,
-    ⟨true,trivial,trivial,trivial,rfl,trivial,trivial⟩,
-    fun ⟨_,_,_,_,no,_⟩ => Bool.noConfusion no⟩
+/-- §258 and remark, first printing, pp. 241–242. The variables refer to accounts of the
+state. The remark presents this consequence as following from conflating the state with civil
+society. Hegel has just called membership the highest duty of individuals. -/
+theorem theInferenceAboutOptionalMembership :
+    ∀ (S : Type) (reducesStateToProtection privateInterestFinal membershipOptional : S → Prop), (∀
+      (s : S), (reducesStateToProtection s) → (privateInterestFinal s)) → (∀ (s : S),
+      (privateInterestFinal s) → (membershipOptional s)) → ∀ (s : S), (reducesStateToProtection s)
+      → (privateInterestFinal s) ∧ (membershipOptional s) := by
+  intro S reducesStateToProtection privateInterestFinal membershipOptional reduction optional s h
+  have p := reduction s h
+  exact ⟨p,optional s p⟩
 
-theorem participation_without_projects :
-    let act := fun _ : Bool => Deed.mk (fun x : Bool => x = true)
-      (fun _ => True) (fun _ => True)
-    let all := fun (_ _ : Bool) => True
-    let common := fun (_ : Bool) => True
-    (∀ i, Engaged act all all common i) ∧ ¬ Practised act all false := by
-  intro act all common
-  exact ⟨fun _ => ⟨true,trivial,trivial,trivial,rfl,trivial,trivial⟩,
-    fun ⟨_,_,no,_⟩ => Bool.noConfusion no⟩
+/-- §258 remark, first printing, p. 243. Hegel gives Rousseau credit for making will the
+principle and identifies the further determination that draws his criticism. This is Hegel's
+characterization in §258. The proof leaves the accuracy of his reading of Rousseau open. -/
+theorem hegelOnTheGeneralWillInRousseau :
+    ∀ (T : Type) (takesWillAsPrinciple commonElementOfIndividualWills contractualUnion
+      dependsOnConsent : T → Prop), (∀ (t : T), (takesWillAsPrinciple t) →
+      (commonElementOfIndividualWills t) → (contractualUnion t)) → (∀ (t : T), (contractualUnion
+      t) → (dependsOnConsent t)) → ∀ (t : T), (takesWillAsPrinciple t) →
+      (commonElementOfIndividualWills t) → (contractualUnion t) ∧ (dependsOnConsent t) := by
+  intro T takesWillAsPrinciple commonElementOfIndividualWills contractualUnion dependsOnConsent contract consent t will common
+  have c := contract t will common
+  exact ⟨c,consent t c⟩
 
--- §258 附释。对已订约而尚未交付的物，所有人都赞同沿用当前
--- 占有者，且他比买方更强。即使将两项合用，也无法应付订约前后。
--- 对同一权原争议的检验不等同于判定国家的正当性。
-theorem consent_and_force [DecidableEq A] {h k : Holding A} {d : Pact A} (tr : Transfer h d k)
-    (held : h.hands = some d.seller) (two : d.seller ≠ d.buyer) :
-    ∃ (vote : A → Option A) (rank : A → Nat),
-      (∀ a, vote a = some d.seller) ∧ rank d.buyer < rank d.seller ∧
-      ¬ ∃ rule : Option A → (A → Option A) → (A → Nat) → A → Prop,
-        Resolves h (rule h.hands vote rank) ∧ Resolves k (rule k.hands vote rank) := by
-  refine ⟨fun _ => h.hands, fun a => if a = d.seller then 1 else 0,
-    fun _ => held,by simp [Ne.symm two],?_⟩
-  rintro ⟨rule,before,after⟩
-  cases tr with
-  | contract valid =>
-    have now : (stipulate h d).title = some d.seller :=
-      (after d.seller).mp ((before d.seller).mpr valid.1)
-    exact two (Option.some.inj now.symm)
+/-- §261 remark, first printing, p. 253. The first premise reports Hegel's wording in this
+argument on the principle of personal freedom. He expressly excludes religious duties from
+this discussion. Neither premises nor conclusion concerns the work demanded of enslaved people
+as a matter of fact. -/
+theorem theRestrictionOnTheSentenceAboutSlaves :
+    ∀ (I D : Type) (slave enjoysRights : I → Prop) (duty : I → D → Prop) (inScope : D → Prop), (∀
+      (i : I), (slave i) → ¬enjoysRights i) → (∀ (i : I) (d : D), (inScope d) → (duty i d) →
+      (enjoysRights i)) → ∀ (i : I), (slave i) → ¬(∃ (d : D), (inScope d) ∧ (duty i d)) := by
+  intro I D slave enjoysRights duty inScope noRights joined i h obligation
+  obtain ⟨d,r,k⟩ := obligation
+  exact noRights i h (joined i d r k)
 
--- §258 脚注第248页。不得索取他人不欠的东西，究竟可以索取
--- 什么，还须有独立确定的债务。容许范围越窄，满足格言越容易。
-theorem natural_maxim (claim : A → X → Prop) (i : A) (x : X) (spared : ¬ claim i x) :
-    ∃ debt₁ debt₂ : A → X → Prop,
-      (∀ j y, claim j y → debt₁ j y) ∧ (∀ j y, claim j y → debt₂ j y) ∧
-      ¬ debt₁ i x ∧ debt₂ i x := by
-  exact ⟨claim,fun j y => claim j y ∨ (j = i ∧ y = x),
-    fun _ _ => id,fun _ _ => Or.inl,spared,Or.inr ⟨rfl,rfl⟩⟩
+/-- §261 remark, first printing, pp. 252–253. Hegel cites the son's relation to the father and
+the citizen's relation to prince and government. The premise isolates one direction in which
+contents may differ. The conclusion needs no claim about all the other contents in that
+relation. -/
+theorem differentContentsWithinOneRelation :
+    ∀ (I R D : Type) (dutyIn rightIn : I → R → D → Prop), ∀ (i : I) (r : R), (∃ (d : D), (dutyIn i
+      r d) ∧ ¬rightIn i r d) → (∃ (e : D), (rightIn i r e)) → (∃ (d e : D), (dutyIn i r d) ∧
+      (rightIn i r e) ∧ d ≠ e) := by
+  intro I R D dutyIn rightIn i r difference right
+  obtain ⟨d,h,no⟩ := difference
+  obtain ⟨e,k⟩ := right
+  exact ⟨d,e,h,k,fun eq => no (eq.symm ▸ k)⟩
 
--- §258 脚注第249页。以给付额检验只要存在征收权就不再有任何
--- 私产的推论。两种税基，同一应缴额，余额不同。税率不预设。
-theorem same_levy (due : Nat) :
-    ∃ exhausted retained : Nat, due ≤ exhausted ∧ due ≤ retained ∧
-      exhausted - due = 0 ∧ 0 < retained - due ∧
-      ¬ Expresses (fun stock => Nat.min due stock) (fun stock => 0 < stock - due) := by
-  refine ⟨due,due+1,by omega,by omega,by omega,by omega,?_⟩
-  exact lost_distinction (a := due+1) (b := due) (by simp [Nat.min_eq_left (Nat.le_succ due)]) (by omega) (by omega)
+/-- §261 remark, first printing, pp. 253–254. Here performing a duty means performing the
+services and tasks for the state discussed at the end of the remark. Protection includes
+person and property. The text adds attention to the individual's particular welfare. -/
+theorem theCitizenInTheFulfilmentOfDuty :
+    ∀ (I S : Type) (performsDuty protectedAsCitizen awareOfMembership helpsMaintain : I → S →
+      Prop), (∀ (i : I) (s : S), (performsDuty i s) → (protectedAsCitizen i s) ∧
+      (awareOfMembership i s)) → (∀ (i : I) (s : S), (performsDuty i s) → (helpsMaintain i s)) → ∀
+      (s : S), (∃ (i : I), (performsDuty i s)) → (∃ (i : I), (protectedAsCitizen i s) ∧
+      (awareOfMembership i s) ∧ (helpsMaintain i s)) := by
+  intro I S performsDuty protectedAsCitizen awareOfMembership helpsMaintain citizen state s work
+  obtain ⟨i,h⟩ := work
+  obtain ⟨protection,k⟩ := citizen i s h
+  exact ⟨i,protection,k,state i s h⟩
 
--- §§155、261。同一主体总有权利也总有义务，与二者在同一关系
--- 中相合有别。若每一领域的义务链都能在本领域折回，即可得到后者。
-def Within (due : X → A → A → Prop) :=
-  ∀ x i, HasRight (due x) i ↔ HasDuty (due x) i
+/-- §§262–265, first printing, pp. 254–255. The reference is to institutions in the spheres of
+family and civil society in §§262–264. Hegel mentions both the individual's essential self-
+consciousness in these institutions and activity for a common end in the corporation. -/
+theorem institutionsAndPoliticalConfidence :
+    ∀ (S B : Type) (institutionsOf realizeParticularFreedom basisOfTrust pillarsOfPublicFreedom :
+      B → S → Prop), (∀ (b : B) (s : S), (institutionsOf b s) → (realizeParticularFreedom b s)) →
+      (∀ (b : B) (s : S), (institutionsOf b s) → (realizeParticularFreedom b s) → (basisOfTrust b
+      s) ∧ (pillarsOfPublicFreedom b s)) → ∀ (s : S), (∃ (b : B), (institutionsOf b s)) → (∃ (b :
+      B), (realizeParticularFreedom b s) ∧ (basisOfTrust b s) ∧ (pillarsOfPublicFreedom b s)) := by
+  intro S B institutionsOf realizeParticularFreedom basisOfTrust pillarsOfPublicFreedom actual ground s arrangements
+  obtain ⟨b,h⟩ := arrangements
+  have f := actual b s h
+  exact ⟨b,f,ground b s h f⟩
 
-theorem local_reciprocity {due : X → A → A → Prop}
-    (cycles : ∀ x, Returnable (due x)) :
-    Within due ∧
-      ∀ i, HasRight (fun a b => ∃ x, due x a b) i ↔
-           HasDuty (fun a b => ∃ x, due x a b) i := by
-  have same : Within due := fun x => circulation (cycles x)
-  refine ⟨same, fun i => ⟨?_,?_⟩⟩
-  · rintro ⟨j,x,h⟩
-    obtain ⟨k,r⟩ := (same x i).mp ⟨j,h⟩
-    exact ⟨k,x,r⟩
-  · rintro ⟨j,x,h⟩
-    obtain ⟨k,r⟩ := (same x i).mpr ⟨j,h⟩
-    exact ⟨k,x,r⟩
-
-theorem cross_sphere :
-    let due := fun x i j : Bool => i = x ∧ j = !x
-    let total := fun a b => ∃ x, due x a b
-    (∀ i, HasRight total i ∧ HasDuty total i) ∧ ¬ Within due := by
-  intro due total
-  refine ⟨fun i => ⟨⟨!i,!i,rfl,by cases i <;> rfl⟩,⟨!i,i,rfl,rfl⟩⟩,?_⟩
-  intro same
-  obtain ⟨_,_,eq⟩ := (same false false).mpr ⟨true,rfl,rfl⟩
-  exact Bool.noConfusion eq
-
--- 同一关系中的相互义务可有不同内容，例取给付与保护两种事项。
-theorem unlike_performances :
-    let gives := fun i j x : Bool => j = !i ∧ x = i
-    let due := fun i j => ∃ x, gives i j x
-    (∀ i, HasRight due i ∧ HasDuty due i) ∧
-      ∀ i j x, gives i j x → ¬ gives j i x := by
-  intro gives due
-  refine ⟨fun i => ⟨⟨!i,!i,by cases i <;> rfl,rfl⟩,⟨!i,i,rfl,rfl⟩⟩,?_⟩
-  rintro i j x ⟨ji,xi⟩ ⟨_,xj⟩
-  exact (Bool.not_eq_self i).mp (ji.symm.trans (xj.symm.trans xi))
-
--- §§264–268。把可信赖理解为所有正常的后继场合都兼顾两方面
--- 的利益。有限记录里再加一次非日常的表态，仍无法判定此条件。
-def Trustworthy (step : W → W → Prop) (privateEnd common : W → Prop) (w : W) :=
-  After step (fun v => privateEnd v ∧ common v) w
-
-theorem two_interests (step : W → W → Prop) (own publicEnd : W → Prop) (w : W) :
-    Trustworthy step own publicEnd w ↔
-      (∃ keep, keep w ∧ ClosedUnder step keep ∧ ∀ v, keep v → own v) ∧
-      (∃ keep, keep w ∧ ClosedUnder step keep ∧ ∀ v, keep v → publicEnd v) := by
-  rw [← stable_practice,← stable_practice]
-  exact ⟨fun h => ⟨fun v p => (h v p).1, fun v p => (h v p).2⟩,
-    fun h v p => ⟨h.1 v p,h.2 v p⟩⟩
-
-theorem exceptional_pledge (n : Nat) :
-    let nextDay := fun i j : Nat => j = i+1
-    let record := fun (w : Bool × (Nat → Prop)) => (w.1,fun t => t ≤ n ∧ w.2 t)
-    ¬ Expresses record (fun w => Trustworthy nextDay w.2 (fun _ => True) n) := by
-  intro nextDay record
-  obtain ⟨p,q,both,ok,bad⟩ := no_finite_test n
-  apply lost_distinction (a := (true,p)) (b := (true,q))
-  · refine Prod.ext rfl ?_
-    funext t
-    exact propext ⟨fun h => ⟨h.1,(both t h.1).2⟩,fun h => ⟨h.1,(both t h.1).1⟩⟩
-  · exact fun v path => ⟨ok v path,trivial⟩
-  · exact fun h => bad (fun v path => (h v path).1)
+/-- §§267–269 and §268 remark, first printing, pp. 255–257. The confidence concerns one's own
+substantial and particular interest being preserved in the end of the state. In the remark
+Hegel derives willingness for exceptional effort from habitual consciousness in ordinary life.
+What follows is a disposition to act. -/
+theorem patriotismInOrdinaryLife :
+    ∀ (I S : Type) (politicalDisposition groundedInInstitutions habitualTrust
+      readinessForExceptionalEffort : I → S → Prop), (∀ (i : I) (s : S), (politicalDisposition i
+      s) → (groundedInInstitutions i s) ∧ (habitualTrust i s)) → (∀ (i : I) (s : S),
+      (habitualTrust i s) → (readinessForExceptionalEffort i s)) → ∀ (i : I) (s : S),
+      (politicalDisposition i s) → (groundedInInstitutions i s) ∧ (readinessForExceptionalEffort i
+      s) := by
+  intro I S politicalDisposition groundedInInstitutions habitualTrust readinessForExceptionalEffort practice ready i s h
+  obtain ⟨g,t⟩ := practice i s h
+  exact ⟨g,ready i s t⟩
 
 end PhilosophyLean.RightDevelopment.StateIdea
 
 namespace PhilosophyLean.RightDevelopment.PublicFaith
 
-open PhilosophyLean.Spirit
+/-- §§269–270, first printing, pp. 257–258. Section 269 names the different powers and their
+activities. Section 270 returns to the end of the state and to the spirit that knows and wills
+itself. The last qualification concerns the determinate relations to which the act pertains. -/
+theorem theStatesKnowledgeOfCircumstances :
+    ∀ (S A C : Type) (actionOf byKnownEndsAndLaws : A → S → Prop) (concerns : A → C → Prop)
+      (knowsCircumstances : S → C → Prop), (∀ (a : A) (s : S), (actionOf a s) →
+      (byKnownEndsAndLaws a s)) → (∀ (a : A) (s : S) (c : C), (actionOf a s) → (concerns a c) →
+      (knowsCircumstances s c)) → ∀ (a : A) (s : S), (actionOf a s) → (byKnownEndsAndLaws a s) ∧
+      (∀ (c : C), (concerns a c) → (knowsCircumstances s c)) := by
+  intro S A C actionOf byKnownEndsAndLaws concerns knowsCircumstances principles circumstances a s h
+  exact ⟨principles a s h,fun c => circumstances a s c h⟩
 
-variable {C S F A W : Type}
+/-- §270 remark, first printing, pp. 259–261. The formula stays within the relation to God as
+unrestricted ground described in this passage. Hegel goes on to describe what it means to call
+religion a foundation and to discuss the determinate existence of the state and its
+organization. -/
+theorem lawsAndDutiesInReligiousConsciousness :
+    ∀ (X : Type) (law duty relatedToAbsolute highestConfirmation highestBindingForce : X → Prop),
+      (∀ (x : X), ((law x) ∨ (duty x)) → (relatedToAbsolute x)) → (∀ (x : X), ((law x) ∨ (duty x))
+      → (relatedToAbsolute x) → (highestConfirmation x) ∧ (highestBindingForce x)) → ∀ (x : X),
+      ((law x) ∨ (duty x)) → (highestConfirmation x) ∧ (highestBindingForce x) := by
+  intro X law duty relatedToAbsolute highestConfirmation highestBindingForce refers religious x h
+  exact religious x h (refers x h)
 
-/-! §270 附释，第258–273页，对读 §360。假设共同的原则 c
-不随两个领域的特殊事项 s、f 变化，而且这些事项可以独立变化。
-在这项补设下，两种形式都足以表达的恰为只关乎共同原则的内容。
-没有从两个三元组的投影推出原则的真假或两种意识形式的生成。 -/
-def civilView (w : C × S × F) := (w.1,w.2.1)
-def faithView (w : C × S × F) := (w.1,w.2.2)
+/-- §270 remark and footnote, first printing, pp. 263–264. The note on Quakers and Anabaptists
+mentions exemption from the oath in private dealings and substitution of another service for
+defence. The latter case is modeled. What counts as a substitute is an express condition. -/
+theorem substitutionForDirectService :
+    ∀ (I D P : Type) (directDuty : D → Prop) (substitutesFor : P → D → Prop) (renders : I → P →
+      Prop) (fulfilsIndirectly : I → D → Prop), (∀ (i : I) (p : P) (d : D), (directDuty d) →
+      (substitutesFor p d) → (renders i p) → (fulfilsIndirectly i d)) → ∀ (i : I) (d : D),
+      (directDuty d) → (∃ (p : P), (substitutesFor p d) ∧ (renders i p)) → (fulfilsIndirectly i d) := by
+  intro I D P directDuty substitutesFor renders fulfilsIndirectly accepted i d h performed
+  obtain ⟨p,k,r⟩ := performed
+  exact accepted i p d h k r
 
-theorem shared_principle (content : C × S × F → Prop) :
-    (Expresses civilView content ∧ Expresses faithView content) ↔
-      Expresses Prod.fst content := by
-  constructor
-  · intro both
-    apply expresses_iff.mpr
-    rintro ⟨c,s,f⟩ ⟨d,t,g⟩ (eq : c = d) yes
-    subst d
-    have through : Connected civilView faithView (c,s,f) (c,t,g) :=
-      .chain (.civil (b := (c,s,g)) rfl) (.religious rfl)
-    exact common_truth.mp both _ _ through yes
-  · intro one
-    exact ⟨expresses_iff.mpr (fun a b same => expresses_iff.mp one a b
-      (congrArg (Prod.fst : C × S → C) same)), expresses_iff.mpr (fun a b same =>
-      expresses_iff.mp one a b (congrArg (Prod.fst : C × F → C) same))⟩
+/-- §§209, 270 footnote, first printing, pp. 207, 264–265. Hegel invokes §209 on being human
+first of all. He presents accord in thought and disposition as something also asked of every
+other citizen. Both links are his expectation here. The proof states what follows given these
+links, without using accord as a qualification for rights. -/
+theorem civilRightsAndTheSenseOfBeingALegalPerson :
+    ∀ (I : Type) (civilRightsGranted feelsRecognizedAsLegalPerson accordInDisposition : I → Prop),
+      (∀ (i : I), (civilRightsGranted i) → (feelsRecognizedAsLegalPerson i)) → (∀ (i : I),
+      (feelsRecognizedAsLegalPerson i) → (accordInDisposition i)) → ∀ (i : I), (civilRightsGranted
+      i) → (feelsRecognizedAsLegalPerson i) ∧ (accordInDisposition i) := by
+  intro I civilRightsGranted feelsRecognizedAsLegalPerson accordInDisposition recognition accord i rights
+  have h := recognition i rights
+  exact ⟨h,accord i h⟩
 
--- 宗教确信能确认一条共同原则，尚不必能裁定据以执行的个案。
--- 国家可区分个案，未必能据此判断个人内心。取三项能分别变化的情形。
-theorem distinct_matters :
-    let principle := fun w : Bool × Bool × Bool => w.1 = true
-    let order := fun w => principle w ∧ w.2.1 = true
-    let conviction := fun w => principle w ∧ w.2.2 = true
-    (Expresses civilView principle ∧ Expresses faithView principle) ∧
-    Expresses civilView order ∧ ¬ Expresses faithView order ∧
-    Expresses faithView conviction ∧ ¬ Expresses civilView conviction := by
-  intro principle order conviction
-  exact ⟨(shared_principle principle).mpr ⟨fun c => c = true,fun _ => Iff.rfl⟩,
-    ⟨fun z => z.1 = true ∧ z.2 = true,fun _ => Iff.rfl⟩,
-    lost_distinction (a := (true,true,true)) (b := (true,false,true)) rfl
-      ⟨rfl,rfl⟩ (fun h => Bool.noConfusion h.2),
-    ⟨fun z => z.1 = true ∧ z.2 = true,fun _ => Iff.rfl⟩,
-    lost_distinction (a := (true,true,true)) (b := (true,true,false)) rfl
-      ⟨rfl,rfl⟩ (fun h => Bool.noConfusion h.2)⟩
+/-- §270 remark, first printing, pp. 263–265. In the first printing the sentence crosses the
+long footnote on pp. 263–265. The predicates for law and worldly relations refer to this
+outward existence. The restriction on entering into inner representation occurs earlier on p.
+263. -/
+theorem theCommunitysPropertyAndItsOutwardActs :
+    ∀ (C : Type) (holdsProperty conductsWorship hasMinisters worldlyRelations underStateLaw : C →
+      Prop), (∀ (c : C), (holdsProperty c) → (conductsWorship c) → (hasMinisters c) →
+      (worldlyRelations c)) → (∀ (c : C), (worldlyRelations c) → (underStateLaw c)) → ∀ (c : C),
+      (holdsProperty c) → (conductsWorship c) → (hasMinisters c) → (worldlyRelations c) ∧
+      (underStateLaw c) := by
+  intro C holdsProperty conductsWorship hasMinisters worldlyRelations underStateLaw enters law c owns worship staff
+  have e := enters c owns worship staff
+  exact ⟨e,law c e⟩
 
--- 第263–264页。只就给付考察以他项代偿。每人原负担一份，
--- 有 excused 份改以另一方式给付。另有可补位的容量，公共需要
--- 可小于总数。数量界限并未给出成员资格或宽容义务的界限。
-theorem substitutions {total excused need reserve : Nat}
-    (within : excused ≤ total) (feasible : need ≤ total) :
-    (∃ replacements, replacements ≤ reserve ∧ replacements ≤ excused ∧
-      need ≤ total - excused + replacements) ↔ excused ≤ total - need + reserve := by
-  constructor
-  · rintro ⟨n,_,_,_⟩
-    omega
-  · intro bound
-    exact ⟨need - (total-excused),by omega⟩
+/-- §270 remark, first printing, pp. 265–266, 268–269. Hegel expressly mentions churches with
+worship alone or with teaching in a secondary position. The passage on entry into the sphere
+of the state has conditions both on the act of teaching and on what the teaching concerns. -/
+theorem teachingAsAnExpression :
+    ∀ (T : Type) (churchTeaching expression concernsEthicalPrinciples entersSphereOfState : T →
+      Prop), (∀ (t : T), (churchTeaching t) → (expression t)) → (∀ (t : T), (churchTeaching t) →
+      (expression t) → (concernsEthicalPrinciples t) → (entersSphereOfState t)) → ∀ (t : T),
+      (churchTeaching t) → (concernsEthicalPrinciples t) → (expression t) ∧ (entersSphereOfState
+      t) := by
+  intro T churchTeaching expression concernsEthicalPrinciples entersSphereOfState teaches enters t h p
+  have e := teaches t h
+  exact ⟨e,enters t h e p⟩
 
-/-! 第264–265页脚注。分别表示公民权利获承认和形成相应的
-自我理解。只模拟经由前者到后者的一条路径，存在权利之外的
-独立路径时，封闭结论需重查。第二条规则只许转变，未规定必变。 -/
-inductive Recognition (prior : Bool) : Bool × Bool → Bool × Bool → Prop where
-  | grant (b : Bool) : (prior = false ∨ b = true) →
-      Recognition prior (false,b) (true,b)
-  | acquire : Recognition prior (true,false) (true,true)
-  | wait (s) : Recognition prior s s
+/-- §270 remark, first printing, p. 263. The phrase zu irgendeiner qualifies the community.
+Actual affiliation in the conclusion is conditional on the requirement's being met. The next
+passage considers what an organized and strong state can tolerate. -/
+theorem belongingToACommunityAndInnerBelief :
+    ∀ (I C : Type) (memberOfState fulfilsAffiliation : I → Prop) (belongsTo
+      stateMayDetermineInnerContent : I → C → Prop), (∀ (i : I), (memberOfState i) →
+      (fulfilsAffiliation i) → (∃ (c : C), (belongsTo i c))) → (∀ (i : I) (c : C), (memberOfState
+      i) → (belongsTo i c) → ¬stateMayDetermineInnerContent i c) → ∀ (i : I), (memberOfState i) →
+      (fulfilsAffiliation i) → (∃ (c : C), (belongsTo i c) ∧ ¬stateMayDetermineInnerContent i c) := by
+  intro I C memberOfState fulfilsAffiliation belongsTo stateMayDetermineInnerContent requirement limit i h met
+  obtain ⟨c,k⟩ := requirement i h met
+  exact ⟨c,k,limit i c h k⟩
 
-theorem conditions_of_inclusion (prior : Bool) :
-    Develops (Recognition prior) (false,false) (true,true) ↔ prior = false := by
-  constructor
-  · intro path
-    cases prior
-    · rfl
-    · have stuck : ClosedUnder (Recognition true) (fun s => s = (false,false)) := by
-        intro i j start transition
-        subst i
-        cases transition with
-        | grant _ ok => rcases ok with a | b <;> contradiction
-        | wait => rfl
-      have eq := execution_and_purpose.mp path (fun s => s = (false,false)) rfl stuck
-      exact Bool.noConfusion (congrArg Prod.fst eq)
-  · intro ok
-    exact .advance (.advance .start (.grant false (Or.inl ok))) .acquire
-
--- 教义作为内心确信与同一教义的公开宣讲不是同一层次。
--- 将公开事项作为国家规则的全部输入，规则可执行恰在它不因
--- 未进入公开事项的内心差别而改变时。
-theorem inward_limit (rule : S × F → Prop) :
-    Expresses Prod.fst rule ↔ ∀ s f g, rule (s,f) → rule (s,g) := by
-  rw [expresses_iff]
-  constructor
-  · exact fun all s f g => all (s,f) (s,g) rfl
-  · rintro all ⟨s,f⟩ ⟨t,g⟩ (h : s = t)
-    subst t
-    exact all s f g
-
--- 所教内容、是否公开、是否涉及公共规范。此处只借用前述两个投影，
--- 它们各略去一项。课税及司法等管辖权
--- 另论。公开与涉及公共规范缺一时，不把教义本身归为公共争议。
-theorem teaching_is_expression :
-    let dispute := fun w : Bool × Bool × Bool => w.2.1 = true ∧ w.2.2 = true
-    Expresses Prod.snd dispute ∧ ¬ Expresses Prod.fst dispute ∧
-    ¬ Expresses civilView dispute ∧ ¬ Expresses faithView dispute := by
-  intro dispute
-  exact ⟨⟨fun z => z.1 = true ∧ z.2 = true,fun _ => Iff.rfl⟩,
-    lost_distinction (a := (true,true,true)) (b := (true,false,true)) rfl
-      ⟨rfl,rfl⟩ (fun h => Bool.noConfusion h.1),
-    lost_distinction (a := (true,true,true)) (b := (true,true,false)) rfl
-      ⟨rfl,rfl⟩ (fun h => Bool.noConfusion h.2),
-    lost_distinction (a := (true,true,true)) (b := (true,false,true)) rfl
-      ⟨rfl,rfl⟩ (fun h => Bool.noConfusion h.1)⟩
-
--- 第272–273页。若不同教会的人同属一个政治共同体，任一教会
--- 的会籍均不能充当该共同体的充分必要标志。这是共时的判别。
-theorem no_single_church {citizen : A → Prop} {church : A → F} {i j : A}
-    (a : citizen i) (b : citizen j) (different : church i ≠ church j) :
-    ¬ ∃ c, ∀ k, citizen k ↔ church k = c := by
-  rintro ⟨_,all⟩
-  exact different (((all i).mp a).trans ((all j).mp b).symm)
-
--- 另造只有一个教会、法律按公共情形分别处置的例子。职权可区分，
--- 没有写进实现这种分工的历史条件，故不能由此裁断历史必要性。
-theorem one_community :
-    let church := fun _ : Bool => ()
-    let entitled := fun x : Bool => x = true
-    (∀ i j, church i = church j) ∧ Expresses id entitled ∧ ¬ Expresses church entitled :=
-  ⟨fun _ _ => rfl,⟨fun x => x = true,fun _ => Iff.rfl⟩,
-    lost_distinction (a := true) (b := false) rfl rfl (fun h => Bool.noConfusion h)⟩
+/-- §270 remark, first printing, pp. 272–273. These are the necessity claims near the end of
+the remark. The second premise takes the direction of nur ... insofern. Hegel says the state
+gains and gives existence to universality of thought over the particular churches. -/
+theorem theDivisionWithinTheEcclesiasticalSphere :
+    ∀ (S : Type) (stateAsSelfKnowingEthicalActuality distinctFromFormOfBelief
+      ecclesiasticalDivision : S → Prop), (∀ (s : S), (stateAsSelfKnowingEthicalActuality s) →
+      (distinctFromFormOfBelief s)) → (∀ (s : S), (distinctFromFormOfBelief s) →
+      (ecclesiasticalDivision s)) → ∀ (s : S), (stateAsSelfKnowingEthicalActuality s) →
+      (ecclesiasticalDivision s) := by
+  intro S stateAsSelfKnowingEthicalActuality distinctFromFormOfBelief ecclesiasticalDivision form onlyWhen s h
+  exact onlyWhen s (form s h)
 
 end PhilosophyLean.RightDevelopment.PublicFaith
 
 namespace PhilosophyLean.RightDevelopment.Constitution
 
-open PhilosophyLean.Spirit
-open PhilosophyLean.RightDevelopment.EthicalLife
-open PhilosophyLean.RightDevelopment.Justice
+variable {A X : Type}
 
-variable {A I X Y Z : Type}
+/-- §§271–272, 275, first printing, pp. 273–274, 282. Section 272 calls each power in this
+respect itself the totality. Section 275 refers back to it in finding the universality of laws
+and deliberation in the princely power alongside final decision. -/
+theorem theOtherMomentsWithinAPower :
+    ∀ (P M : Type) (power : P → Prop) (constitutionalMoment : M → Prop) (properTo operativeWithin
+      : M → P → Prop), (∀ (p : P) (m : M), (power p) → (constitutionalMoment m) → ¬properTo m p →
+      (operativeWithin m p)) → ∀ (p : P), (power p) → (∃ (m : M), (constitutionalMoment m) ∧
+      ¬properTo m p) → (∃ (m : M), (constitutionalMoment m) ∧ ¬properTo m p ∧ (operativeWithin m
+      p)) := by
+  intro P M power constitutionalMoment properTo operativeWithin whole p h other
+  obtain ⟨m,k,d⟩ := other
+  exact ⟨m,k,d,whole p m h k d⟩
 
-/-! §§269、271–272、285–286。i 依赖 j，意指 i 要继续运作，
-前一轮须有 j 提供的条件。can 仅记录本部门自己的能力。对每个
-有限轮次均能维持，比在某一时刻所有部门恰都存在强。 -/
-def Running (needs : I → I → Prop) (can : I → Prop) : Nat → I → Prop
-  | 0, i => can i
-  | n+1, i => can i ∧ ∀ j, needs i j → Running needs can n j
+/-- §286 and remark, first printing, pp. 295–297. Section 286 applies this to the objective
+guarantee of princely power. The remark contrasts the preservation of a part on its own with
+the activity of a member in its own sphere that sustains the other members as well. -/
+theorem preservationByFulfillingOnesOwnFunction :
+    ∀ (O : Type) (member fulfilsSphere : O → Prop) (preserves : O → O → Prop), (∀ (x y : O),
+      (member x) → (member y) → x ≠ y → (fulfilsSphere x) → (preserves x y)) → ∀ (x y : O),
+      (member x) → (member y) → x ≠ y → (fulfilsSphere x) → (fulfilsSphere y) → (preserves x y) ∧
+      (preserves y x) := by
+  intro O member fulfilsSphere preserves organism x y a b d f g
+  exact ⟨organism x y a b d f,organism y x b a (Ne.symm d) g⟩
 
-def Lasting (needs : I → I → Prop) (can : I → Prop) (i : I) :=
-  ∀ n, Running needs can n i
+/-- §§198, 289–290, first printing, pp. 199, 299–300. Hegel refers to the division of labour
+in §198. In §290 he sets out a task for organizing public offices. The predicates for the two
+levels of overview state the arrangement required by that task. -/
+theorem divisionOfAdministrativeWork :
+    ∀ (B A : Type) (branch : B → Prop) (handles : A → B → Prop) (inLocalOverview inHighestOverview
+      : A → B → Prop), (∀ (b : B), (branch b) → (∃ (a : A), (handles a b))) → (∀ (a : A) (b : B),
+      (handles a b) → (inLocalOverview a b) ∧ (inHighestOverview a b)) → ∀ (b : B), (branch b) →
+      (∃ (a : A), (handles a b) ∧ (inLocalOverview a b) ∧ (inHighestOverview a b)) := by
+  intro B A branch handles inLocalOverview inHighestOverview offices coordination b h
+  obtain ⟨a,k⟩ := offices b h
+  exact ⟨a,k,coordination a b k⟩
 
-theorem continuous_operation (needs : I → I → Prop) (can : I → Prop) (i : I) :
-    Lasting needs can i ↔ ∀ j, Develops needs i j → can j := by
-  constructor
-  · intro alive j path
-    have closed : ClosedUnder needs (Lasting needs can) :=
-      fun _ b h edge n => (h (n+1)).2 b edge
-    exact (execution_and_purpose.mp path _ alive closed) 0
-  · intro all n
-    have inductionStep : ∀ j, Develops needs i j → Running needs can n j := by
-      induction n with
-      | zero => exact all
-      | succ n ih =>
-        exact fun j path => ⟨all j path,fun _ edge => ih _ (.advance path edge)⟩
-    exact inductionStep i .start
+/-- §272 remark, first printing, pp. 275–276. Hegel distinguishes the essential
+differentiation of powers from the interpretation of their independence that he criticizes.
+The first premise reports his account of the consequences, with the executive and legislative
+powers as his example. -/
+theorem absoluteIndependenceOfThePowers :
+    ∀ (S : Type) (powersAbsolutelyIndependent stateDestroyed stateContinues
+      struggleForSubordination : S → Prop), (∀ (s : S), (powersAbsolutelyIndependent s) →
+      ((stateDestroyed s) ∨ (struggleForSubordination s))) → (∀ (s : S), (stateContinues s) →
+      ¬stateDestroyed s) → ∀ (s : S), (powersAbsolutelyIndependent s) → (stateContinues s) →
+      (struggleForSubordination s) := by
+  intro S powersAbsolutelyIndependent stateDestroyed stateContinues struggleForSubordination alternatives remains s split enduring
+  exact (alternatives s split).elim (fun h => False.elim (remains s enduring h)) (fun h => h)
 
--- 检验“一个环节的维持保证另一个环节的维持”。允许各部门的
--- 独立能力任意变化。这一量化是从保证反推依赖路径的关键。
-theorem guarantees (needs : I → I → Prop) (i j : I) :
-    (∀ can, Lasting needs can i → Lasting needs can j) ↔ Develops needs i j := by
-  constructor
-  · intro all
-    have atI := (continuous_operation needs (Develops needs i) i).mpr (fun _ => id)
-    exact all (Develops needs i) atI 0
-  · intro ij can alive
-    exact (continuous_operation _ _ _).mpr fun k jk =>
-      (continuous_operation _ _ _).mp alive k (follow_path ij jk)
+/-- §273 remark and §274, first printing, pp. 280–281. The remark explicitly takes up the
+question of who is to make the constitution. This inference is his treatment of the branch in
+which a constitution is already presupposed. Section 274 relates its actuality to the self-
+consciousness of the people. -/
+theorem constitutionalChangeInAnExistingState :
+    ∀ (P A : Type) (hasConstitution : P → Prop) (makingConstitution altersExisting
+      mustFollowConstitution : A → P → Prop), (∀ (p : P) (a : A), (hasConstitution p) →
+      (makingConstitution a p) → (altersExisting a p)) → (∀ (p : P) (a : A), (hasConstitution p) →
+      (altersExisting a p) → (mustFollowConstitution a p)) → ∀ (p : P) (a : A), (hasConstitution
+      p) → (makingConstitution a p) → (altersExisting a p) ∧ (mustFollowConstitution a p) := by
+  intro P A hasConstitution makingConstitution altersExisting mustFollowConstitution means manner p a existsAlready making
+  have h := means p a existsAlready making
+  exact ⟨h,manner p a existsAlready h⟩
 
--- 三个环节组成循环。各部门没有对称的直接依赖，仍能相互保证。
-theorem circle_of_offices :
-    let r := fun i j => EthicalLife.next i = j
-    (∀ i j, r i j → ¬ r j i) ∧ ∀ can i j, Lasting r can i → Lasting r can j := by
-  intro r
-  refine ⟨indirect_return.2.2,fun can i j => (guarantees r i j).mpr ?_ can⟩
-  have path : j = i ∨ j = EthicalLife.next i ∨ j = EthicalLife.next (EthicalLife.next i) := by
-    cases i <;> cases j <;> first | exact Or.inl rfl | exact Or.inr (Or.inl rfl) |
-      exact Or.inr (Or.inr rfl)
-  rcases path with rfl | rfl | rfl
-  · exact .start
-  · exact .advance .start rfl
-  · exact .advance (.advance .start (show r i (EthicalLife.next i) from rfl)) rfl
-
--- §§272–273。若共同决定必须得到两个方面同意，它们都有阻止
--- 单独决定的能力。仍不能仅凭这种相互否决推断已经停摆或必将停摆。
-theorem mutual_veto :
-    let approve := fun (a b : Bool) (x : Bool) => a = x ∧ b = x
-    (∀ a x, ∃ b, ¬ approve a b x) ∧ (∀ b x, ∃ a, ¬ approve a b x) ∧
-      (∀ a b, (∃ x, approve a b x) ↔ a = b) := by
-  intro approve
-  exact ⟨fun _ x => ⟨!x,fun h => (Bool.not_eq_self x).mp h.2⟩,
-    fun _ x => ⟨!x,fun h => (Bool.not_eq_self x).mp h.1⟩,
-    fun a _ => ⟨fun ⟨_,ax,bx⟩ => ax.trans bx.symm,fun eq => ⟨a,rfl,eq.symm⟩⟩⟩
-
--- §§273–274。修宪程序可使某一安排合法到达，仍可能得不到承认。
--- 从一开始就获承认的安排出发，检验承认能否在每次修宪中保持。
-theorem accepted_revisions (amend : X → X → Prop) (accepted : X → Prop) (x : X)
-    (recognised : accepted x) :
-    (∀ y, Develops amend x y → accepted y) ↔
-    ∀ u v, Develops amend x u → accepted u → amend u v → accepted v := by
-  constructor
-  · exact fun h _ _ path _ step => h _ (.advance path step)
-  · intro extend y path
-    induction path with
-    | start => exact recognised
-    | advance p step ih => exact extend _ _ p ih step
-
--- §§275–277。职权有客观资格条件。若有人不合格，而且任意指定
--- 受让人都能取得职权，就会抵触这一条件。只适用于可任意让渡的
--- 所有权读法，并未穷尽各类私权。
-theorem office_and_sale {h : Holding A} {fit : A → Prop} {a b : A}
-    (holds : h.title = some a) (skilled : fit a) (bar : ¬ fit b) :
-    a ≠ b ∧ ∃ d : Pact A, d.buyer = b ∧ Agreed d ∧ d.alienable ∧
-      (∃ k, Transfer h d k) ∧
-      ¬ ∀ k, Transfer h d k → ∀ i, k.title = some i → fit i := by
-  let d : Pact A := ⟨a,b,fun _ => True,True,True⟩
-  have tr : Transfer h d (stipulate h d) := .contract ⟨holds,⟨trivial,trivial,trivial⟩,trivial⟩
-  exact ⟨fun eq => bar (eq ▸ skilled),d,rfl,⟨trivial,trivial,trivial⟩,trivial,
-    ⟨_,tr⟩,fun all => bar (all _ tr b rfl)⟩
+/-- §§276–278, first printing, pp. 282–283. Hegel assigns the business to the state as an
+essential moment of it. He then distinguishes the individual's objective qualities from
+immediate personality. The exclusion of private ownership is stated in the second premise, as
+it is in the final sentence of §277. -/
+theorem publicBusinessAndTheOfficeHolder :
+    ∀ (I O : Type) (publicBusiness : O → Prop) (conducts linkedByObjectiveQualities privatelyOwns
+      : I → O → Prop), (∀ (i : I) (o : O), (publicBusiness o) → (conducts i o) →
+      (linkedByObjectiveQualities i o)) → (∀ (o : O), (publicBusiness o) → ∀ (i : I),
+      ¬privatelyOwns i o) → ∀ (o : O), (publicBusiness o) → (∃ (i : I), (conducts i o)) → (∃ (i :
+      I), (conducts i o) ∧ (linkedByObjectiveQualities i o) ∧ ¬privatelyOwns i o) := by
+  intro I O publicBusiness conducts linkedByObjectiveQualities privatelyOwns qualities state o h holder
+  obtain ⟨i,k⟩ := holder
+  exact ⟨i,k,qualities i o h k,state o h i⟩
 
 /-- §278. The dependence of an office on the whole is at stake even
     when its concrete exercise has been assigned to an individual.
@@ -7167,37 +6260,44 @@ end PhilosophyLean.Spirit.Passage
 
 namespace PhilosophyLean.RightDevelopment.LastPart
 
-/-- §§291–292. The proof of fitness can qualify more than one candidate
-    for the same office. Fix the person appointed to that office. -/
-theorem another_qualified {A : Type} (fit : A → Prop) (named : A)
-    (several : ∃ x y, fit x ∧ fit y ∧ x ≠ y) : ∃ z, fit z ∧ z ≠ named := by
-  obtain ⟨x,y,h,k,d⟩ := several
-  by_cases e : x = named
-  · exact ⟨y,k,fun f => d (e.trans f.symm)⟩
-  · exact ⟨x,h,e⟩
+/-- §§291–292, first printing, pp. 300–301. Section 291 speaks of knowledge and demonstration
+of the requisite ability as the objective condition opening the general estate to citizens.
+Section 292 takes up the subjective side of joining a particular person to a post. -/
+theorem theProofOfCapacityForOffice :
+    ∀ (I O : Type) (provedCapacity eligible appointed : I → O → Prop), (∀ (i : I) (o : O),
+      (provedCapacity i o) → (eligible i o)) → (∀ (i : I) (o : O), (appointed i o) →
+      (provedCapacity i o)) → ∀ (o : O), (∃ (i : I), (appointed i o)) → (∃ (i : I), (appointed i
+      o) ∧ (provedCapacity i o) ∧ (eligible i o)) := by
+  intro I O provedCapacity eligible appointed opens requires o filled
+  obtain ⟨i,h⟩ := filled
+  have p := requires i o h
+  exact ⟨i,h,p,opens i o p⟩
 
-/-- The information test used below concerns a specified act of an official. -/
-def Determines {W A B : Type} (record : W → A) (fact : W → B) :=
-  ∀ x y, record x = record y → fact x = fact y
+/-- §§293–294, first printing, pp. 301–302. Section 293 speaks first of the authorities to
+which particular business is entrusted. Section 294 turns to individuals bound to an office on
+the condition of fulfilling their duties. Entrusted means a relation of this latter kind in
+force. -/
+theorem theDutiesAndRightsOfOffice :
+    ∀ (I O : Type) (entrusted performanceIsDuty officeIsRight sustenanceSecured : I → O → Prop),
+      (∀ (i : I) (o : O), (entrusted i o) → (performanceIsDuty i o) ∧ (officeIsRight i o)) → (∀ (i
+      : I) (o : O), (entrusted i o) → (sustenanceSecured i o)) → ∀ (i : I), (∃ (o : O), (entrusted
+      i o)) → (∃ (o : O), (performanceIsDuty i o) ∧ (officeIsRight i o) ∧ (sustenanceSecured i o)) := by
+  intro I O entrusted performanceIsDuty officeIsRight sustenanceSecured relation support i given
+  obtain ⟨o,h⟩ := given
+  obtain ⟨d,r⟩ := relation i o h
+  exact ⟨o,d,r,support i o h⟩
 
-/-- §295. Here the question of coverage is restricted to one fact about conduct. -/
-theorem local_check {W A B C : Type} (up : W → A) (localView : W → B) (fact : W → C) :
-    Determines (fun x => (up x, localView x)) fact ↔
-      ∀ x y, up x = up y → fact x ≠ fact y → localView x ≠ localView y := by
-  constructor
-  · intro h x y u n l; exact n (h x y (Prod.ext u l))
-  · intro h x y e
-    apply Classical.byContradiction
-    intro n
-    exact h x y (congrArg Prod.fst e) n (congrArg Prod.snd e)
-
-/-- §295. What a local body must distinguish when supervision misses a detail. -/
-theorem individual_conduct {W A B C : Type} (up : W → A) (town : W → B) (act : W → C)
-    (cover : Determines (fun w => (up w, town w)) act)
-    (gap : ∃ x y, up x = up y ∧ act x ≠ act y) :
-    ∃ x y, up x = up y ∧ act x ≠ act y ∧ town x ≠ town y := by
-  obtain ⟨x,y,e,d⟩ := gap
-  exact ⟨x,y,e,d,(local_check up town act).mp cover x y e d⟩
+/-- §294 remark, first printing, pp. 302–303. Hegel explicitly includes both in dienstwidrige
+Handlung. His explanation concerns the value of public service as such, with references to
+§§75, 77 and 95. The claim about injury to the universal is his assessment of this type of
+breach. -/
+theorem failureToPerformAPublicDuty :
+    ∀ (A : Type) (nonperformance contraryAct breachOfOffice injuresUniversalContent : A → Prop),
+      (∀ (a : A), (nonperformance a) → (breachOfOffice a)) → (∀ (a : A), (contraryAct a) →
+      (breachOfOffice a)) → (∀ (a : A), (breachOfOffice a) → (injuresUniversalContent a)) → ∀ (a :
+      A), ((nonperformance a) ∨ (contraryAct a)) → (injuresUniversalContent a) := by
+  intro A nonperformance contraryAct breachOfOffice injuresUniversalContent omit act harm a h
+  exact harm a (h.elim (omit a) (act a))
 
 /-- §§309–311. The same deputy brings knowledge of the particular sphere
     and is charged with deliberating on the common interest. -/
@@ -7436,259 +6536,258 @@ theorem purposeInWhatIsObserved :
 end PhilosophyLean.Spirit.Devotion
 
 namespace PhilosophyLean.RightDevelopment.Ministry
-open PhilosophyLean.Spirit
-open Constitution
-variable {X A Y Z : Type}
 
-/- §§288–289. Election and confirmation can each have candidates
-yet fail to appoint. This tests a conjunctive reading of Mischung. -/
-theorem localAndHigher (elected approved : A → Prop) :
-    (¬ ∃ a, elected a ∧ approved a) ↔ ∀ a, elected a → ¬ approved a :=
-  ⟨fun h a ha ok => h ⟨a,ha,ok⟩, fun h ⟨a,ha,ok⟩ => h a ha ok⟩
+/-- §§288–289, first printing, pp. 298–299. Hegel refers to the trust of members of the estate
+or municipality and to the place of these bodies in the state. He says im allgemeinen and
+describes a mixture of election and higher confirmation and determination. -/
+theorem fillingOfficesOfLocalBodies :
+    ∀ (O : Type) (concernsParticularInterests subordinateToState electionInvolved
+      higherConfirmationInvolved : O → Prop), (∀ (o : O), (concernsParticularInterests o) →
+      (electionInvolved o)) → (∀ (o : O), (subordinateToState o) → (higherConfirmationInvolved o))
+      → ∀ (o : O), (concernsParticularInterests o) → (subordinateToState o) → (electionInvolved o)
+      ∧ (higherConfirmationInvolved o) := by
+  intro O concernsParticularInterests subordinateToState electionInvolved higherConfirmationInvolved elect higher o a b
+  exact ⟨elect o a,higher o b⟩
 
-/- §§290, 295, 301. Local reports supply precisely those distinctions
-that the upper level lacks for deciding whether an abuse occurred. -/
-theorem complementaryReview (upper : X → Y) (localView : X → Z) (abuse : X → Prop) :
-    Expresses (fun x => (upper x, localView x)) abuse ↔
-    ∀ x y, upper x = upper y → abuse x → ¬ abuse y → localView x ≠ localView y := by
-  rw [expresses_iff]
-  constructor
-  · exact fun h x y eq yes no e => no (h x y (Prod.ext eq e) yes)
-  · intro h x y e yes
-    exact Classical.byContradiction fun no =>
-      h x y (congrArg Prod.fst e) yes no (congrArg Prod.snd e)
+/-- §295, first printing, pp. 303–304. The first premise limits the domain to the conduct for
+which this supplementation operates. Hegel names hierarchy and responsibility on one side and
+the rights of municipalities and corporations on the other. The conclusion is a restraint, not
+a judgment that abuse never occurs. -/
+theorem supplementingSupervisionFromAbove :
+    ∀ (A : Type) (individualAct reachedFromAbove coveredByLocalRights restraintOnArbitrariness : A
+      → Prop), (∀ (a : A), (individualAct a) → ¬reachedFromAbove a → (coveredByLocalRights a)) →
+      (∀ (a : A), (coveredByLocalRights a) → (restraintOnArbitrariness a)) → ∀ (a : A),
+      (individualAct a) → ¬reachedFromAbove a → (restraintOnArbitrariness a) := by
+  intro A individualAct reachedFromAbove coveredByLocalRights restraintOnArbitrariness supplement checks a h gap
+  exact checks a (supplement a h gap)
 
-theorem aloneInsufficient :
-    let bad := fun x : Bool × Bool => x.1 ≠ x.2
-    ¬ Expresses Prod.fst bad ∧ ¬ Expresses Prod.snd bad ∧
-      Expresses (fun x => (x.1,x.2)) bad := by
-  intro bad
-  exact ⟨lost_distinction (p := bad) (a := (false,true)) (b := (false,false))
-      rfl (by decide) (by decide),
-    lost_distinction (p := bad) (a := (false,true)) (b := (true,true))
-      rfl (by decide) (by decide), ⟨bad,fun _ => Iff.rfl⟩⟩
+/-- §§296–297, first printing, pp. 304–305. Section 296 mentions education in thought and
+ethical life alongside the size of the state. Section 297 places government members and
+officials in the middle estate. The institutional check in the second premise is directed at
+the position of that estate as a whole. -/
+theorem theFormationOfOfficialConduct :
+    ∀ (I : Type) (worksOnGeneralConcerns habitOfPublicBusiness belongsToMiddleEstate
+      institutionsInForce checkedAgainstIsolation : I → Prop), (∀ (i : I), (worksOnGeneralConcerns
+      i) → (habitOfPublicBusiness i)) → (∀ (i : I), (belongsToMiddleEstate i) →
+      (institutionsInForce i) → (checkedAgainstIsolation i)) → ∀ (i : I), (worksOnGeneralConcerns
+      i) → (belongsToMiddleEstate i) → (institutionsInForce i) → (habitOfPublicBusiness i) ∧
+      (checkedAgainstIsolation i) := by
+  intro I worksOnGeneralConcerns habitOfPublicBusiness belongsToMiddleEstate institutionsInForce checkedAgainstIsolation habits checks i work estate safeguards
+  exact ⟨habits i work,checks i estate safeguards⟩
 
-/- §§291–294. The office continues to impose the same duties across
-eligible incumbents. Qualification alone cannot identify the appointee. -/
-theorem appointment (able : A → Prop) {a b : A}
-    (ha : able a) (hb : able b) (ne : a ≠ b) (tasks : X → Prop) :
-    ¬ Expresses able (fun c => c = a) ∧
-    ∃ perform : A → X → Prop, (∀ c, able c → ∀ x, perform c x ↔ tasks x) ∧
-      perform a = perform b := by
-  have e : able a = able b := propext ⟨fun _ => hb,fun _ => ha⟩
-  exact ⟨lost_distinction (a := a) (b := b) e rfl (Ne.symm ne),
-    ⟨fun _ => tasks,fun _ _ _ => Iff.rfl,rfl⟩⟩
+/-- §§291–292, first printing, pp. 300–301. In §292 Hegel speaks of one person being chosen
+from several without any absolutely determinate preference among them. The uniqueness
+condition refers to the same appointment at the same time. -/
+theorem appointmentAmongSeveralCapablePeople :
+    ∀ (I O : Type) (capable appointed : I → O → Prop), (∀ (i j : I) (o : O), (appointed i o) →
+      (appointed j o) → i = j) → ∀ (o : O), (∃ (i j : I), (capable i o) ∧ (capable j o) ∧ i ≠ j) →
+      (∃ (i : I), (appointed i o)) → (∃ (j : I), (capable j o) ∧ ¬appointed j o) := by
+  intro I O capable appointed unique o many filled
+  obtain ⟨a,b,u,v,d⟩ := many
+  obtain ⟨i,h⟩ := filled
+  by_cases e : a = i
+  · exact ⟨b,v,fun k => d (e.trans (unique i b o h k))⟩
+  · exact ⟨a,u,fun k => e (unique a i o k h)⟩
 
-/- §299. Under a monetary demand the route to that value can vary
-exactly when two different feasible services realize the same sum. -/
-theorem equalBurden (price : X → Nat) (possible : X → Prop) :
-    (∃ due x y, possible x ∧ possible y ∧ x ≠ y ∧ price x = due ∧ price y = due) ↔
-      ¬ ∀ x y, possible x → possible y → price x = price y → x = y := by
-  constructor
-  · rintro ⟨_,x,y,h,k,ne,u,v⟩ rule
-    exact ne (rule x y h k (u.trans v.symm))
-  · intro fail
-    apply Classical.byContradiction
-    intro no
-    exact fail fun x y h k eq =>
-      Classical.byContradiction fun ne => no ⟨_,x,y,h,k,ne,eq,rfl⟩
+/-- §299 and remark, first printing, pp. 306–308. Section 299 speaks of money as the existing
+general value of things and services. The only-if direction is given by kann nur. The remark
+places the duty of defence in the following division of the book. -/
+theorem reducingPublicContributionsToMoney :
+    ∀ (P : Type) (justlyDetermined mediatedByChoice expressedInMoney : P → Prop), (∀ (p : P),
+      (justlyDetermined p) → (mediatedByChoice p) → (expressedInMoney p)) → ∀ (p : P),
+      ¬expressedInMoney p → ¬((justlyDetermined p) ∧ (mediatedByChoice p)) := by
+  intro P justlyDetermined mediatedByChoice expressedInMoney requires p other both
+  exact other (requires p both.1 both.2)
 
-/- §§302–304. Interdependence does not force direct reciprocal links. -/
-theorem officesAndEstates (need : A → A → Prop) {a m b : A}
-    (am : need a m) (mb : need m b) (ba : need b a) (can : A → Prop) :
-    Lasting need can a ↔ Lasting need can b :=
-  ⟨(guarantees need a b).mpr (.advance (.advance .start am) mb) can,
-   (guarantees need b a).mpr (.advance .start ba) can⟩
+/-- §§300–302 and §302 remark, first printing, pp. 308–312. Section 300 includes the
+monarchical and governmental moments in legislation alongside the estates. Section 301 names
+formal subjective freedom. Section 302 puts the estates between government and the people
+differentiated into particular spheres. -/
+theorem theEstatesAsAMediatingOrgan :
+    ∀ (B : Type) (organInLegislation mediates attendsToGeneralBusiness attendsToSpecialInterests :
+      B → Prop), (∀ (b : B), (organInLegislation b) → (mediates b)) → (∀ (b : B), (mediates b) →
+      (attendsToGeneralBusiness b) ∧ (attendsToSpecialInterests b)) → ∀ (b : B),
+      (organInLegislation b) → (attendsToGeneralBusiness b) ∧ (attendsToSpecialInterests b) := by
+  intro B organInLegislation mediates attendsToGeneralBusiness attendsToSpecialInterests organic requires b h
+  exact requires b (organic b h)
 
 end PhilosophyLean.RightDevelopment.Ministry
 
-
-
 namespace PhilosophyLean.RightDevelopment.Deputation
 
-open PhilosophyLean.Spirit
-open Family Constitution EthicalLife Justice Ministry
-variable {X A B C D : Type}
+open Constitution
 
-/- §§180, 305–307. Require a secure income for one household. Equal
-division can secure it too. We have not taken indivisibility as a premise. -/
-theorem estateAndSupport (income need : Nat) (positive : 0 < need) :
-    ¬ PermittedDivision income need income ∧
-    ((∃ share, share + share = income ∧ need ≤ share) ↔
-      2 * need ≤ income ∧ ∃ k, k + k = income) := by
-  refine ⟨(excluded_heir positive income).1,?_⟩
-  constructor
-  · rintro ⟨k,h,hk⟩
-    exact ⟨by omega,k,h⟩
-  · rintro ⟨_,k,h⟩
-    exact ⟨k,h,by omega⟩
+variable {X A : Type}
 
-/- §§252, 308, 310–311. Two branches. Belonging, tested experience
-and being delegated must meet in the same candidate. No double seat. -/
-def qualified (belongs sent : Bool → A → Prop) (tested : A → Prop)
-    (g : Bool) (a : A) := belongs g a ∧ sent g a ∧ tested a
+/-- §§304–307, first printing, pp. 314–316. In §304 Hegel calls for a moment of mediation on
+the side of the estates. Sections 305–307 take up land, the family and the restrictions
+attached to this political position. The scope is the particular part of an estate designated
+for the task. -/
+theorem theLandedEstateAndItsPoliticalFunction :
+    ∀ (I : Type) (belongsToDesignatedPart estateInalienable calledByBirth providesMediation : I →
+      Prop), (∀ (i : I), (belongsToDesignatedPart i) → (estateInalienable i)) → (∀ (i : I),
+      (belongsToDesignatedPart i) → (calledByBirth i) ∧ (providesMediation i)) → ∀ (i : I),
+      (belongsToDesignatedPart i) → (estateInalienable i) ∧ (calledByBirth i) ∧ (providesMediation
+      i) := by
+  intro I belongsToDesignatedPart estateInalienable calledByBirth providesMediation land position i h
+  exact ⟨land i h,position i h⟩
 
-theorem seats (belongs sent : Bool → A → Prop) (tested : A → Prop)
-    (each : ∀ i, ∃ a, qualified belongs sent tested i a) :
-    (∃ choose : Bool → A, (∀ i, qualified belongs sent tested i (choose i)) ∧
-      choose false ≠ choose true) ↔
-    ∃ a b, a ≠ b ∧ (∃ i, qualified belongs sent tested i a) ∧
-      ∃ j, qualified belongs sent tested j b :=
-  Incorporation.two_vacancies _ each
+/-- §§303, 308, first printing, pp. 312–313, 316–317. Section 303 takes up the political
+significance of the private estate. Section 308 says that the mobile side of civil society
+enters through deputies sent from its already constituted associations, municipalities and
+corporations. -/
+theorem deputationThroughExistingAssociations :
+    ∀ (B R : Type) (constitutedBody gainsPoliticalConnection : B → Prop) (deputedBy : R → B →
+      Prop), (∀ (b : B) (r : R), (constitutedBody b) → (deputedBy r b) → (gainsPoliticalConnection
+      b)) → (∃ (r : R) (b : B), (constitutedBody b) ∧ (deputedBy r b)) → (∃ (b : B),
+      (constitutedBody b) ∧ (gainsPoliticalConnection b) ∧ (∃ (r : R), (deputedBy r b))) := by
+  intro B R constitutedBody gainsPoliticalConnection deputedBy political sending
+  obtain ⟨r,b,h,k⟩ := sending
+  exact ⟨b,h,political b r h k,r,k⟩
 
-theorem oneInsider :
-    ∃ belongs sent : Bool → Bool → Prop, ∃ tested : Bool → Prop,
-      (∀ i, ∃ a, qualified belongs sent tested i a) ∧
-      (∀ a, ∃ i, belongs i a) ∧
-      ¬ (∃ choose : Bool → Bool, (∀ i, qualified belongs sent tested i (choose i)) ∧
-        choose false ≠ choose true) := by
-  refine ⟨fun _ _ => True,fun _ a => a = true,fun _ => True,
-    fun _ => ⟨true,trivial,rfl,trivial⟩, fun _ => ⟨true,trivial⟩,?_⟩
-  rintro ⟨c,h,ne⟩
-  exact ne ((h false).2.1.trans (h true).2.1.symm)
+/-- §311 and remark, first printing, pp. 319–320. Hegel mentions trade and manufacturing. He
+calls representation a right of each major branch and speaks of the presence of the interest
+itself in the representative. The conclusion requires that the branch have this
+representation. -/
+theorem representationOfABranch :
+    ∀ (R B : Type) (represents belongsTo knowsNeedsOf interestPresentIn : R → B → Prop), (∀ (r :
+      R) (b : B), (represents r b) → (belongsTo r b) ∧ (knowsNeedsOf r b)) → (∀ (r : R) (b : B),
+      (represents r b) → (interestPresentIn r b)) → ∀ (b : B), (∃ (r : R), (represents r b)) → (∃
+      (r : R), (belongsTo r b) ∧ (knowsNeedsOf r b) ∧ (interestPresentIn r b)) := by
+  intro R B represents belongsTo knowsNeedsOf interestPresentIn qualification presence b represented
+  obtain ⟨r,h⟩ := represented
+  obtain ⟨m,k⟩ := qualification r b h
+  exact ⟨r,m,k,presence r b h⟩
 
-/- §§309, 311. Authorization selects a speaker. A prior instruction fixes
-a vote with no further input. Conditional rules are a different question. -/
-theorem fixedVote (topic : X → A) (vote : X → Bool) :
-    (∃ prior : A → Bool, ∀ x, prior (topic x) = vote x) ↔
-    ∀ x y, topic x = topic y → vote x = vote y := by
-  constructor
-  · rintro ⟨prior,h⟩ x y eq
-    exact (h x).symm.trans ((congrArg prior eq).trans (h y))
-  · intro h
-    let _ : DecidablePred (fun a => ∃ x, topic x = a ∧ vote x = true) := fun _ => Classical.propDecidable _
-    let prior := fun a => decide (∃ x, topic x = a ∧ vote x = true)
-    refine ⟨prior,?_⟩
-    intro x
-    cases hx : vote x with
-    | true => exact decide_eq_true ⟨x,rfl,hx⟩
-    | false =>
-      apply decide_eq_false
-      rintro ⟨y,eq,yes⟩
-      exact Bool.noConfusion (yes.symm.trans ((h y x eq).trans hx))
+/-- §309, first printing, p. 318. The remark about instructions occurs in §309 itself. The
+assembly is to be a meeting in which members inform and persuade each other. The formula
+concerns the assigned task of a deputy in this account. -/
+theorem deliberationAndInstructions :
+    ∀ (I A : Type) (servesAsDeputy calledToDeliberate merelyCarriesInstructions : I → A → Prop),
+      (∀ (i : I) (a : A), (servesAsDeputy i a) → (calledToDeliberate i a)) → (∀ (i : I) (a : A),
+      (calledToDeliberate i a) → ¬merelyCarriesInstructions i a) → ∀ (a : A), (∃ (i : I),
+      (servesAsDeputy i a)) → (∃ (i : I), (calledToDeliberate i a) ∧ ¬merelyCarriesInstructions i
+      a) := by
+  intro I A servesAsDeputy calledToDeliberate merelyCarriesInstructions attends deliberation a represented
+  obtain ⟨i,h⟩ := represented
+  have k := attends i a h
+  exact ⟨i,k,deliberation i a k⟩
 
-theorem revisedVote :
-    let earlier := Prod.fst (α := Bool) (β := Bool)
-    let after := fun x : Bool × Bool => x.1 && x.2
-    (∀ a, ∃ y z, earlier y = a ∧ earlier z = a ∧ y ≠ z) ∧
-    ¬ (∃ prior : Bool → Bool, ∀ x, prior (earlier x) = after x) ∧
-    ∃ rule : Bool → Bool → Bool, ∀ x, rule (earlier x) x.2 = after x := by
-  intro earlier after
-  refine ⟨fun a => ⟨(a,true),(a,false),rfl,rfl,fun e => Bool.noConfusion (congrArg Prod.snd e)⟩,?_,fun a b => a && b,fun _ => rfl⟩
-  intro prior
-  have bad : true = false := (fixedVote earlier after).mp prior (true,true) (true,false) rfl
-  cases bad
+/-- §§309, 311, first printing, pp. 318–320. Hegel gives the aim of deliberation and decision
+on general affairs before returning to the deputy's place within a branch. The conclusion
+connects these specifications without predicting how anyone votes. -/
+theorem theInterestRepresentedInDeliberation :
+    ∀ (I B : Type) (sentFrom bringsInterestOf : I → B → Prop) (chargedWithCommonAffairs : I →
+      Prop), (∀ (i : I) (b : B), (sentFrom i b) → (bringsInterestOf i b)) → (∀ (i : I) (b : B),
+      (sentFrom i b) → (chargedWithCommonAffairs i)) → ∀ (b : B), (∃ (i : I), (sentFrom i b)) → (∃
+      (i : I), (bringsInterestOf i b) ∧ (chargedWithCommonAffairs i)) := by
+  intro I B sentFrom bringsInterestOf chargedWithCommonAffairs industry publicEnd b body
+  obtain ⟨i,h⟩ := body
+  exact ⟨i,industry i b h,publicEnd i b h⟩
 
-/- §§308–311. A simultaneous test of membership, distinct seats, trust
-and a genuinely revisable vote. The hearing is a stylized binary signal. -/
-theorem authorizedRevision (belongs sent : Bool → A → Prop) (tested : A → Prop)
-    (each : ∀ i, ∃ a, qualified belongs sent tested i a)
-    (pool : ∃ a b, a ≠ b ∧ (∃ i, qualified belongs sent tested i a) ∧
-      ∃ j, qualified belongs sent tested j b) :
-    ∃ choose : Bool → A, (∀ i, belongs i (choose i) ∧ sent i (choose i) ∧ tested (choose i)) ∧
-      choose false ≠ choose true ∧
-      ∃ vote : A → Bool → Bool,
-        (∀ evidence, vote (choose false) evidence = vote (choose true) evidence) ∧
-        ¬ ∃ prior : Bool → Bool, ∀ i evidence, prior i = vote (choose i) evidence := by
-  obtain ⟨choose,h,ne⟩ := (seats belongs sent tested each).mpr pool
-  refine ⟨choose,h,ne,fun _ evidence => evidence,fun _ => rfl,?_⟩
-  rintro ⟨prior,fix⟩
-  exact Bool.noConfusion ((fix false false).symm.trans (fix false true))
+/-- §310 and remark, first printing, pp. 318–319. Hegel names disposition, skill and knowledge
+of the institutions and interests of state and civil society. The scope is the second part of
+the estates. His word vornehmlich identifies a principal source of assurance. -/
+theorem experienceOfActualAdministration :
+    ∀ (I A : Type) (testedInOffice acquiredInBusiness : I → A → Prop) (knowledgeOfInstitutions
+      evidenceOfFitness : I → Prop), (∀ (i : I) (a : A), (testedInOffice i a) →
+      (acquiredInBusiness i a) → (knowledgeOfInstitutions i) ∧ (evidenceOfFitness i)) → ∀ (i : I),
+      (∃ (a : A), (testedInOffice i a) ∧ (acquiredInBusiness i a)) → (knowledgeOfInstitutions i) ∧
+      (evidenceOfFitness i) := by
+  intro I A testedInOffice acquiredInBusiness knowledgeOfInstitutions evidenceOfFitness guarantee i proof
+  obtain ⟨a,h,k⟩ := proof
+  exact guarantee i a h k
 
-/- §311. Winning among those present need not mean winning among
-eligible voters. Restricted to two sides with one side fully mobilized. -/
-theorem turnout (bloc other abstain : Nat) (feasible : abstain ≤ other) :
-    (bloc < other ∧ other - abstain < bloc) ↔
-    bloc < other ∧ other - bloc < abstain := by omega
+/-- §311 remark, first printing, p. 320. The transitions are Hegel's claims in the last
+sentence of the remark, especially about large states. The expression widespreadAbstention
+captures the extent implied in his inference. He gives no turnout threshold. -/
+theorem abstentionInALargeElectorate :
+    ∀ (E : Type) (individualVoteOfLittleEffect indifferenceToVoting widespreadAbstention
+      choiceFallsToFew : E → Prop), (∀ (e : E), (individualVoteOfLittleEffect e) →
+      (indifferenceToVoting e)) → (∀ (e : E), (indifferenceToVoting e) → (widespreadAbstention e))
+      → (∀ (e : E), (widespreadAbstention e) → (choiceFallsToFew e)) → ∀ (e : E),
+      (individualVoteOfLittleEffect e) → (widespreadAbstention e) ∧ (choiceFallsToFew e) := by
+  intro E individualVoteOfLittleEffect indifferenceToVoting widespreadAbstention choiceFallsToFew small absent concentrates e h
+  have a := absent e (small e h)
+  exact ⟨a,concentrates e a⟩
 
-/- §313. Testing unanimity *between* chambers as an extra assumption.
-A second check helps exactly when it catches some first-chamber error. -/
-def Mistake (accept sound : X → Prop) (x : X) := accept x ∧ ¬ sound x
+/-- §§312–313, first printing, p. 321. The domain is the assembly in §312 with the two aspects
+named in §§305 and 308. The last premise is one effect Hegel attributes to separation in §313.
+He places particular weight on the changed relation to the government. -/
+theorem theMediatingMomentAndTheTwoChambers :
+    ∀ (A : Type) (distinctMediatingMoment separateExistence twoChambers
+      greaterSecurityOfDeliberation : A → Prop), (∀ (a : A), (distinctMediatingMoment a) →
+      (separateExistence a)) → (∀ (a : A), (separateExistence a) → (twoChambers a)) → (∀ (a : A),
+      (twoChambers a) → (greaterSecurityOfDeliberation a)) → ∀ (a : A), (distinctMediatingMoment
+      a) → (twoChambers a) ∧ (greaterSecurityOfDeliberation a) := by
+  intro A distinctMediatingMoment separateExistence twoChambers greaterSecurityOfDeliberation organ divide mature a h
+  have two := divide a (organ a h)
+  exact ⟨two,mature a two⟩
 
-theorem secondChamber (first second sound : X → Prop) :
-    (∀ x, Mistake (fun y => first y ∧ second y) sound x → Mistake first sound x) ∧
-    ((∃ x, Mistake first sound x ∧ ¬ Mistake (fun y => first y ∧ second y) sound x) ↔
-      ∃ x, first x ∧ ¬ sound x ∧ ¬ second x) := by
-  refine ⟨fun _ h => ⟨h.1.1,h.2⟩,?_⟩
-  constructor
-  · rintro ⟨x,⟨h,no⟩,stop⟩
-    exact ⟨x,h,no,fun s => stop ⟨⟨h,s⟩,no⟩⟩
-  · rintro ⟨x,h,no,veto⟩
-    exact ⟨x,⟨h,no⟩,fun t => veto t.1.2⟩
+/-- §§301, 314, first printing, pp. 308–309, 321–322. Section 314 returns to §301. The
+involvement at issue is that of members of civil society who do not take part in government.
+The two effects are attached to publicity and to participation respectively. -/
+theorem publicKnowledgeOfTheProceedings :
+    ∀ (A : Type) (publicProceedings extendsKnowledge participationInCommonAffairs
+      givesFormToFreedom : A → Prop), (∀ (a : A), (publicProceedings a) → (extendsKnowledge a)) →
+      (∀ (a : A), (participationInCommonAffairs a) → (givesFormToFreedom a)) → ∀ (a : A),
+      (publicProceedings a) → (participationInCommonAffairs a) → (extendsKnowledge a) ∧
+      (givesFormToFreedom a) := by
+  intro A publicProceedings extendsKnowledge participationInCommonAffairs givesFormToFreedom publicMeeting participation a h k
+  exact ⟨publicMeeting a h,participation a k⟩
 
-/- §§295, 301, 314–315. Public access can add to a final tally. A
-published summary of the proceedings may again collapse distinctions. -/
-theorem publishedProceedings (outcome : X → A) (debate : X → B)
-    (publish : B → C) (issue : X → Prop) :
-    Expresses (fun x => (outcome x,publish (debate x))) issue ↔
-      ∀ x y, outcome x = outcome y → issue x → ¬ issue y →
-        publish (debate x) ≠ publish (debate y) :=
-  complementaryReview outcome (fun x => publish (debate x)) issue
+/-- §§314–315, first printing, pp. 321–322. Hegel attributes these educational effects to
+publicity. The word ability concerns judgment about the state and its affairs. A further
+effect he mentions is the opportunity for officials to develop and display their talents. -/
+theorem learningToJudgePublicAffairs :
+    ∀ (A : Type) (opportunityForKnowledge insightIntoPublicAffairs capacityForJudgment
+      knowledgeOfOfficialsWork : A → Prop), (∀ (a : A), (opportunityForKnowledge a) →
+      (insightIntoPublicAffairs a) ∧ (knowledgeOfOfficialsWork a)) → (∀ (a : A),
+      (insightIntoPublicAffairs a) → (capacityForJudgment a)) → ∀ (a : A),
+      (opportunityForKnowledge a) → (capacityForJudgment a) ∧ (knowledgeOfOfficialsWork a) := by
+  intro A opportunityForKnowledge insightIntoPublicAffairs capacityForJudgment knowledgeOfOfficialsWork education judgment a h
+  obtain ⟨k,f⟩ := education a h
+  exact ⟨judgment a k,f⟩
 
-def Established (view : X → A) (p : X → Prop) (x : X) :=
-  ∀ y, view x = view y → p y
+/-- §§302, 313, first printing, pp. 311–312, 321. Hegel qualifies the case in which the
+intermediary is on the side of the second estate. The predicates preserve erscheint in his
+account of the appearance of impartiality. Weight refers to the standing of an opinion in
+relation to government. -/
+theorem theConditionsOfTheMediatingFunction :
+    ∀ (A : Type) (divisionOfChambers mediatorJoinsSecond appearsLessPartial viewHasGreaterWeight :
+      A → Prop), (∀ (a : A), (divisionOfChambers a) → (mediatorJoinsSecond a) →
+      (appearsLessPartial a)) → (∀ (a : A), (appearsLessPartial a) → (viewHasGreaterWeight a)) → ∀
+      (a : A), (divisionOfChambers a) → (mediatorJoinsSecond a) → (appearsLessPartial a) ∧
+      (viewHasGreaterWeight a) := by
+  intro A divisionOfChambers mediatorJoinsSecond appearsLessPartial viewHasGreaterWeight appearance weight a chambers supports
+  have h := appearance a chambers supports
+  exact ⟨h,weight a h⟩
 
-theorem publicLearning (old : X → A) (debate : X → B)
-    (p : X → Prop) (x : X) :
-    (Established old p x → Established (fun y => (old y,debate y)) p x) ∧
-    ((Established (fun y => (old y,debate y)) p x ∧ ¬ Established old p x) ↔
-      (∃ y, old x = old y ∧ ¬ p y) ∧
-      ∀ y, old x = old y → ¬ p y → debate x ≠ debate y) := by
-  refine ⟨fun h y e => h y (congrArg Prod.fst e),?_⟩
-  constructor
-  · rintro ⟨now,before⟩
-    refine ⟨?_,fun y same no eq => no (now y (Prod.ext same eq))⟩
-    apply Classical.byContradiction
-    intro miss
-    exact before fun y e => Classical.byContradiction (fun no => miss ⟨y,e,no⟩)
-  · rintro ⟨⟨y,e,no⟩,sep⟩
-    exact ⟨fun z both => Classical.byContradiction (fun bad =>
-      sep z (congrArg Prod.fst both) bad (congrArg Prod.snd both)),
-      fun h => no (h y e)⟩
+/-- §§316–318, first printing, pp. 322–325. Section 317 mentions principles of justice and
+real needs, and errors in concrete reasoning about events and arrangements. Section 318
+assigns the two evaluations to the basis and the concrete consciousness and expression
+respectively. Public opinion here is taken together as in §316. -/
+theorem publicOpinionAndItsModesOfExpression :
+    ∀ (P : Type) (publicOpinion hasSubstantialBasis contingentExpression respectedForBasis
+      disdainedForExpression : P → Prop), (∀ (p : P), (publicOpinion p) → (hasSubstantialBasis p)
+      ∧ (contingentExpression p)) → (∀ (p : P), (hasSubstantialBasis p) → (respectedForBasis p)) →
+      (∀ (p : P), (contingentExpression p) → (disdainedForExpression p)) → ∀ (p : P),
+      (publicOpinion p) → (respectedForBasis p) ∧ (disdainedForExpression p) := by
+  intro P publicOpinion hasSubstantialBasis contingentExpression respectedForBasis disdainedForExpression both respect disdain p h
+  obtain ⟨b,e⟩ := both p h
+  exact ⟨respect p b,disdain p e⟩
 
-/- The same variation permits a public check only if publication retains
-it. An edited report of the original request adds nothing in this case. -/
-theorem recordAndMandate :
-    let before := Prod.fst (α := Bool) (β := Bool)
-    let evidence := Prod.snd (α := Bool) (β := Bool)
-    let revise := fun x : Bool × Bool => x.1 = true ∧ x.2 = false
-    Expresses (fun x => (before x,evidence x)) revise ∧
-    ¬ Expresses (fun x => (before x,before x)) revise ∧
-    Established (fun x => (before x,evidence x)) revise (true,false) ∧
-    ¬ Established before revise (true,false) := by
-  intro before evidence revise
-  have learns := (publicLearning before evidence revise (true,false)).2
-  refine ⟨⟨revise, fun _ => Iff.rfl⟩,
-    lost_distinction (a := (true,false)) (b := (true,true)) rfl
-      ⟨rfl,rfl⟩ (by decide),learns.mpr ?_⟩
-  refine ⟨⟨(true,true),rfl,by decide⟩,?_⟩
-  intro y e no eq
-  exact no ⟨e.symm,eq.symm⟩
-
-/- §§314–318. A need is known but an attribution of responsibility may
-still be wrong. Coordinates stand for need and attribution respectively. -/
-theorem publicMixture :
-    let need := fun x : Bool × Bool => x.1 = true
-    let responsible := fun x : Bool × Bool => x.2 = true
-    let view := fun x : Bool × Bool => (x.1,true)
-    (Established view need (true,false) ∧ ¬ Established (fun _ => ()) need (true,false)) ∧
-    ¬ Expresses view responsible ∧
-    (∃ allegation : Bool × Bool → Prop, ∀ x, need x → allegation (view x)) := by
-  intro need responsible view
-  refine ⟨⟨?_,fun all => Bool.noConfusion (all (false,false) rfl)⟩,
-    lost_distinction (a := (true,true)) (b := (true,false)) rfl rfl (by decide),
-    fun v => v.2 = true, fun _ _ => rfl⟩
-  intro y eq
-  exact (congrArg Prod.fst eq).symm
-
-/- §319 explicitly recalls §218. What a speaker says and the audience's
-uptake can vary independently in this test. -/
-theorem reception (message : A) (receptive : B → Prop) {u v : B}
-    (yes : receptive u) (no : ¬ receptive v) :
-    ¬ Expresses (Prod.fst : A × B → A) (fun z => z.1 = message ∧ receptive z.2) := by
-  intro read
-  have h := (danger_in_context v (fun a b => a = message ∧ receptive b)).mp read
-  exact no ((h message u).mp ⟨rfl,yes⟩).2
+/-- §319, first printing, p. 325. The premise includes the specified quality of deliberation.
+Section 319 also gives a direct safeguard in legal and police provisions. In the remark Hegel
+relates the danger of an utterance to the disposition of those among whom it takes effect. -/
+theorem indirectSecurityOfPublicCommunication :
+    ∀ (S : Type) (rationalConstitution governmentFirm informedDeliberationsPublic
+      expressionHarmless indirectSecurity : S → Prop), (∀ (s : S), (rationalConstitution s) →
+      (governmentFirm s) → (informedDeliberationsPublic s) → (expressionHarmless s)) → (∀ (s : S),
+      (expressionHarmless s) → (indirectSecurity s)) → ∀ (s : S), (rationalConstitution s) →
+      (governmentFirm s) → (informedDeliberationsPublic s) → (indirectSecurity s) := by
+  intro S rationalConstitution governmentFirm informedDeliberationsPublic expressionHarmless indirectSecurity harmless security s law stable hearing
+  exact security s (harmless s law stable hearing)
 
 /-- §320 returns to §279. In the moment of final decision, the subjectivity
     identified with the substantial will takes a personal form. -/

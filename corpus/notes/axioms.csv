@@ -196,11 +196,11 @@ checks/Aufbau.lean,Recheck.Aufbau.noLargeCircle,"Classical.choice, propext, Quot
 checks/Brandom.lean,Recheck.Brandom.throughoutCons,
 checks/Brandom.lean,Recheck.Brandom.safePaths,
 checks/Brandom.lean,Recheck.Brandom.exactPaths,
-checks/Brandom.lean,Recheck.Brandom.listCriterion,"propext, Quot.sound"
-checks/Brandom.lean,Recheck.Brandom.pathCriterion,"propext, Quot.sound"
+checks/Brandom.lean,Recheck.Brandom.listCriterion,propext
+checks/Brandom.lean,Recheck.Brandom.pathCriterion,propext
 checks/Brandom.lean,Recheck.Brandom.sequence,propext
-checks/Brandom.lean,Recheck.Brandom.frozen,"propext, Quot.sound"
-checks/Brandom.lean,Recheck.Brandom.order,"propext, Quot.sound"
+checks/Brandom.lean,Recheck.Brandom.frozen,propext
+checks/Brandom.lean,Recheck.Brandom.order,propext
 checks/BrandomStudy.lean,Recheck.BrandomStudy.developmentLaw,
 checks/BrandomStudy.lean,Recheck.BrandomStudy.lateNotice,"propext, Classical.choice, Quot.sound"
 checks/BrandomStudy.lean,Recheck.BrandomStudy.noReturn,
@@ -545,27 +545,27 @@ checks/Functions.lean,Recheck.Functions.firstFails,"propext, Quot.sound"
 checks/Functions.lean,Recheck.Functions.exactRange,"propext, Quot.sound"
 checks/Functions.lean,Recheck.Functions.relay,
 checks/Functions.lean,Recheck.Functions.combined,
-checks/GPR.lean,Recheck.GPR.twoDecisions,propext
-checks/GPR.lean,Recheck.GPR.serialGrants,"propext, Classical.choice, Quot.sound"
-checks/GPR.lean,Recheck.GPR.twoCompletePaths,propext
-checks/GPR.lean,Recheck.GPR.oneAnswerWrong,
-checks/GPR.lean,Recheck.GPR.defensibleAndSound,
-checks/GPR.lean,Recheck.GPR.correlated,
-checks/GPR.lean,Recheck.GPR.otherWay,
-checks/GPR.lean,Recheck.GPR.delayed,
+checks/GPR.lean,Recheck.GPR.theDeterminationThroughWhichWillReturns,
+checks/GPR.lean,Recheck.GPR.thePartyToTheContract,
+checks/GPR.lean,Recheck.GPR.purposeInTheAction,
+checks/GPR.lean,Recheck.GPR.securityOnAProbableGround,
+checks/GPR.lean,Recheck.GPR.whatIsGivenOutAsDecisive,
+checks/GPR.lean,Recheck.GPR.theCommunityAndItsTeaching,
+checks/GPR.lean,Recheck.GPR.humanStandingAndCivilRights,
+checks/GPR.lean,Recheck.GPR.theEffectOfExclusion,
 checks/GPR.lean,Recheck.GPR.warIfDecided,
-checks/GPR.lean,Recheck.GPR.openDispute,
-checks/GPR.lean,Recheck.GPR.lostBill,
-checks/GPR.lean,Recheck.GPR.misplacedBlame,
-checks/GPR.lean,Recheck.GPR.threeWays,propext
-checks/GPR.lean,Recheck.GPR.independentView,
-checks/GPR.lean,Recheck.GPR.Grounds.selection,
-checks/GPR.lean,Recheck.GPR.Grounds.incompatible,
-checks/GPR.lean,Recheck.GPR.Grounds.excludes,
-checks/GPR.lean,Recheck.GPR.Interstate.retained,
-checks/GPR.lean,Recheck.GPR.Interstate.envoys,
-checks/GPR.lean,Recheck.GPR.Interstate.remainsOpen,
-checks/GPR.lean,Recheck.GPR.Interstate.changedConduct,
+checks/GPR.lean,Recheck.GPR.arbitrationAndSettlement,
+checks/GPR.lean,Recheck.GPR.whenTheMediatingPartConcurs,
+checks/GPR.lean,Recheck.GPR.needsAndJudgmentsAboutMeasures,
+checks/GPR.lean,Recheck.GPR.feelingAndRepresentation,
+checks/GPR.lean,Recheck.GPR.manifestationsOfTheVerySameTruth,
+checks/GPR.lean,Recheck.GPR.Grounds.aGoodGround,
+checks/GPR.lean,Recheck.GPR.Grounds.opposedGrounds,
+checks/GPR.lean,Recheck.GPR.Grounds.requirementOfAGround,
+checks/GPR.lean,Recheck.GPR.Interstate.dutyToPreservePeace,
+checks/GPR.lean,Recheck.GPR.Interstate.protectionsInWar,
+checks/GPR.lean,Recheck.GPR.Interstate.aProspectWhenTheRequirementIsMet,
+checks/GPR.lean,Recheck.GPR.Interstate.customsOfTheNations,
 checks/GPR.lean,Recheck.GPR.Interstate.possibility,
 checks/GPR.lean,Recheck.GPR.Interstate.noException,
 checks/Hartogs.lean,Recheck.Hartogs.self,

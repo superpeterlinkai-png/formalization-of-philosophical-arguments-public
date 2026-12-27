@@ -8,7 +8,7 @@
 
 ### bud
 
-[《精神现象学》序言 ¶2](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-2>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L21) · [Lean 第 112 行](../arguments/Hegel.lean#L112)
+[《精神现象学》序言 ¶2](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-2>) · [正文第 21 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L21) · [Lean 第 107 行](../arguments/Hegel.lean#L107)
 
 > Die Knospe verschwindet
 
@@ -48,7 +48,7 @@
 
 ### completed
 
-[《精神现象学》理性，“精神的动物王国” ¶¶413–418](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-417>) · [正文第 145 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L145) · [Lean 第 133 行](../arguments/Hegel.lean#L133)
+[《精神现象学》理性，“精神的动物王国” ¶¶413–418](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-417>) · [正文第 145 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L145) · [Lean 第 128 行](../arguments/Hegel.lean#L128)
 
 > sein Tun und Treiben
 
@@ -68,7 +68,7 @@
 
 ### head
 
-[《精神现象学》精神，绝对自由与恐怖 ¶¶584、588–590](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-589>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L177) · [Lean 第 144 行](../arguments/Hegel.lean#L144)
+[《精神现象学》精神，绝对自由与恐怖 ¶¶584、588–590](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-589>) · [正文第 177 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L177) · [Lean 第 139 行](../arguments/Hegel.lean#L139)
 
 > ein einzelnes Selbstbewußtsein an die Spitze stellen
 
@@ -88,7 +88,7 @@
 
 ### chronicle
 
-[《精神现象学》绝对知识 ¶808](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-808>) · [正文第 219 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L219) · [Lean 第 156 行](../arguments/Hegel.lean#L156)
+[《精神现象学》绝对知识 ¶808](<https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-808>) · [正文第 219 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L219) · [Lean 第 151 行](../arguments/Hegel.lean#L151)
 
 > nach der Seite ihrer begriffenen Organisation
 
@@ -108,7 +108,7 @@
 
 ### ratio
 
-[《逻辑学》存在论重写本，定量的无限性，附注一，TWA 5 286–287、303–304](<https://www.hegel-system.de/de/werke/05/05-01.htm#A573>) · [正文第 235 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L235) · [Lean 第 173 行](../arguments/Hegel.lean#L173)
+[《逻辑学》存在论重写本，定量的无限性，附注一，TWA 5 286–287、303–304](<https://www.hegel-system.de/de/werke/05/05-01.htm#A573>) · [正文第 235 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L235) · [Lean 第 168 行](../arguments/Hegel.lean#L168)
 
 > 4 und 14 oder 6 und 21
 
@@ -126,7 +126,7 @@ sameRatio 2 7 4 14 ∧ sameRatio 2 7 6 21 ∧ (∀ k, sameRatio 2 7 (2*k) (7*k))
 
 ### repeated
 
-[《逻辑学》存在论重写本，微分计算的附注，TWA 5 343–345](<https://www.hegel-system.de/de/werke/05/05-01.htm#A645>) · [正文第 243 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L243) · [Lean 第 201 行](../arguments/Hegel.lean#L201)
+[《逻辑学》存在论重写本，微分计算的附注，TWA 5 343–345](<https://www.hegel-system.de/de/werke/05/05-01.htm#A645>) · [正文第 243 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L243) · [Lean 第 196 行](../arguments/Hegel.lean#L196)
 
 > ob sie gleiche Wurzeln haben
 
@@ -144,7 +144,7 @@ sameRatio 2 7 4 14 ∧ sameRatio 2 7 6 21 ∧ (∀ k, sameRatio 2 7 (2*k) (7*k))
 
 ### feet
 
-[《逻辑学》存在论重写本，定量的无限性，附注三，TWA 5 361](<https://www.hegel-system.de/de/werke/05/05-01.htm#A665>) · [正文第 245 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L245) · [Lean 第 230 行](../arguments/Hegel.lean#L230)
+[《逻辑学》存在论重写本，定量的无限性，附注三，TWA 5 361](<https://www.hegel-system.de/de/werke/05/05-01.htm#A665>) · [正文第 245 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L245) · [Lean 第 225 行](../arguments/Hegel.lean#L225)
 
 > 12 Flächenfuße
 
@@ -162,7 +162,7 @@ times ⟨3,0⟩ ⟨4,1⟩ = ⟨12,1⟩ ∧ times ⟨3,1⟩ ⟨4,1⟩ = ⟨12,2�
 
 ### grains
 
-[《逻辑学》存在论重写本，尺度，TWA 5 397](<https://www.hegel-system.de/de/werke/05/05-01.htm#A729>) · [正文第 253 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L253) · [Lean 第 239 行](../arguments/Hegel.lean#L239)
+[《逻辑学》存在论重写本，尺度，TWA 5 397](<https://www.hegel-system.de/de/werke/05/05-01.htm#A729>) · [正文第 253 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L253) · [Lean 第 234 行](../arguments/Hegel.lean#L234)
 
 > wenn ein Korn weggenommen wird
 
@@ -182,7 +182,7 @@ times ⟨3,0⟩ ⟨4,1⟩ = ⟨12,1⟩ ∧ times ⟨3,1⟩ ⟨4,1⟩ = ⟨12,2�
 
 ### relation
 
-[《逻辑学》本质论，矛盾的附注](<https://www.hegel-system.de/de/werke/06/06-01.htm#A990>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L271) · [Lean 第 260 行](../arguments/Hegel.lean#L260)
+[《逻辑学》本质论，矛盾的附注](<https://www.hegel-system.de/de/werke/06/06-01.htm#A990>) · [正文第 271 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L271) · [Lean 第 255 行](../arguments/Hegel.lean#L255)
 
 > Vater ist das Andere des Sohnes
 
@@ -218,7 +218,7 @@ times ⟨3,0⟩ ⟨4,1⟩ = ⟨12,1⟩ ∧ times ⟨3,1⟩ ⟨4,1⟩ = ⟨12,2�
 
 ### together
 
-[《逻辑学》本质论，事情进入实存，TWA 6 122](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1062>) · [正文第 279 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L279) · [Lean 第 272 行](../arguments/Hegel.lean#L272)
+[《逻辑学》本质论，事情进入实存，TWA 6 122](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1062>) · [正文第 279 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L279) · [Lean 第 267 行](../arguments/Hegel.lean#L267)
 
 > Wenn alle Bedingungen einer Sache vorhanden sind
 
@@ -238,7 +238,7 @@ times ⟨3,0⟩ ⟨4,1⟩ = ⟨12,1⟩ ∧ times ⟨3,1⟩ ⟨4,1⟩ = ⟨12,2�
 
 ### rose
 
-[《逻辑学》概念论，否定判断与无限判断，TWA 6 322–325](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1437>) · [正文第 289 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L289) · [Lean 第 294 行](../arguments/Hegel.lean#L294)
+[《逻辑学》概念论，否定判断与无限判断，TWA 6 322–325](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1437>) · [正文第 289 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L289) · [Lean 第 289 行](../arguments/Hegel.lean#L289)
 
 > die allgemeine Sphäre, die Farbe, ist erhalten
 
@@ -296,13 +296,13 @@ wall true false = Hue.blue ∧ wall false true = Hue.yellow ∧ wall true true =
 ∀ k n : Nat, Demand k n ↔ n = 2 * k
 ~~~
 
-[反例与反证](../arguments/Hegel.lean#L404)　第三轮有八个待证位置。改写为 2k，第三轮只得到六个。
+[反例与反证](../arguments/Hegel.lean#L401)　第三轮有八个待证位置。改写为 2k，第三轮只得到六个。
 
 ## 目的的实现、生命与认识
 
 ### practical
 
-[《逻辑学》概念论，善的理念，TWA 6 545–548](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1817>) · [正文第 319 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L319) · [Lean 第 307 行](../arguments/Hegel.lean#L307)
+[《逻辑学》概念论，善的理念，TWA 6 545–548](<https://www.hegel-system.de/de/werke/06/06-01.htm#A1817>) · [正文第 319 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L319) · [Lean 第 302 行](../arguments/Hegel.lean#L302)
 
 > daß er sich von dem Erkennen trennt
 
@@ -322,7 +322,7 @@ wall true false = Hue.blue ∧ wall false true = Hue.yellow ∧ wall true true =
 
 ### ellipse
 
-[《哲学全书》自然哲学 §270 附释，GW 20 268 起，关于开普勒第三定律的第一点](<https://www.hegel-system.de/de/werke/09/09-01.htm#A620>) · [正文第 329 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L329) · [Lean 第 327 行](../arguments/Hegel.lean#L327)
+[《哲学全书》自然哲学 §270 附释，GW 20 268 起，关于开普勒第三定律的第一点](<https://www.hegel-system.de/de/werke/09/09-01.htm#A620>) · [正文第 329 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L329) · [Lean 第 322 行](../arguments/Hegel.lean#L322)
 
 > A³/T² das Konstante
 
@@ -362,83 +362,87 @@ A³/T² 是那个不变量。
 
 ### hours
 
-[《法哲学原理》§67](<https://www.hegel-system.de/de/werke/07/07-01.htm#P67>) · [正文第 377 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L377) · [Lean 第 342 行](../arguments/Hegel.lean#L342)
+[《法哲学原理》§§66–67，初印本 68–70 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P67>) · [正文第 395 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L395) · [Lean 第 338 行](../arguments/Hegel.lean#L338)
 
-> einen in der Zeit beschränkten Gebrauch
+> ganzen durch die Arbeit konkreten Zeit
 
-在时间上有所限制的使用。
+经由劳动而具体的全部时间。
 
-§67 把有时限的使用同经劳动具体化的全部时间及生产的总体相对照。这里按各项契约和它们合在一起所占的时间分别记账。
+第 67 节从个别产品和有时限的使用写到全部劳动时间与生产的总体。附释给出这一步的理由，一种力量的全部表现就是这力量本身。
 
 ~~~lean
-∃ R : Nat → Nat → Prop, (∀ i, ∃ n, ∀ t, R i t → t < n) ∧ (∀ i j t, R i t → R j t → i = j) ∧ (∀ t, ∃ i, R i t) ∧ ¬ (∃ i, ∀ t, R i t)
+∀ {G T P E : Type} (time : T → Prop) (product : P → Prop) (expression : E → Prop) (givesTime : G → T → Prop) (givesProduct : G → P → Prop) (givesExpression : G → E → Prop) (activity personality lawful : G → Prop), (∀ g, (∀ t, time t → givesTime g t) → (∀ p, product p → givesProduct g p) → ∀ e, expression e → givesExpression g e) → (∀ g, (∀ e, expression e → givesExpression g e) → activity g) → (∀ g, activity g → personality g) → (∀ g, lawful g → ¬personality g) → ∀ g, (∀ t, time t → givesTime g t) → (∀ p, product p → givesProduct g p) → activity g ∧ personality g ∧ ¬lawful g
 ~~~
 
-**回译**　每份约定只占有界时段，各份互不重叠。每个时段都能被占用，却没有一份占去所有时间。
+**回译**　若将全部劳动时间和全部生产一并交出就涵盖活动能力的全部表现，交出全部表现也就交出了普遍活动本身，因而交出人格，而人格不可合法让与，那么这样交出时间和生产的总体，便让出了活动和人格，因而不合乎法。
 
-**范围**　用无尽的逐期约定检查量词。能否拒签、是否预先让渡未来的处置权仍待查。不能由逐期实际劳动推到人格已经被转让。
+**范围**　由劳动时间与生产涵盖活动能力的一切表现，是把第 67 节正文同附释连读时写明的解释。人格不可让与来自第 66 节。
+
+## 不法、损害和刑罚
 
 ### reprisal
 
-[《法哲学原理》§§102–103，TWA 7，196–198](<https://www.hegel-system.de/de/werke/07/07-01.htm#P102>) · [正文第 381 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L381) · [Lean 第 81 行](../arguments/Hegel.lean#L81)
+[《法哲学原理》§§102–103、220](<https://www.hegel-system.de/de/werke/07/07-01.htm#P102>) · [正文第 411 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L411) · [Lean 第 80 行](../arguments/Hegel.lean#L80)
 
 > eine neue Verletzung
 
 一次新的侵害。
 
-私人报复意在取消旧侵害，对方却又在其中遭到一个特殊意志的行动。要解释为什么要求摆脱私人利害和力量偶然性的正义。
+第 102 节说复仇作为报偿有正当的内容。就出自私人意志的行动形式而言，受报复者又把它看成侵害。第 220 节回指这里，说明法院怎样接手追诉和处罚。
 
 ~~~lean
-∀ {X : Type} (I : X → Prop) (R : X → X → Prop), (∃ x, I x) → (∀ x, I x → ∃ y, R x y ∧ I y) → ¬ ∃ n : X → Nat, ∀ x y, I x → R x y → I y → n y < n x
+∀ {E : Type} (injury reprisal justContent privateAct : E → Prop) (answers : E → E → Prop), (∀ x y, injury x → answers x y → reprisal y → justContent y ∧ privateAct y) → (∀ y, reprisal y → privateAct y → injury y) → ∀ x y z, injury x → answers x y → reprisal y → answers y z → reprisal z → (justContent y ∧ injury y) ∧ (justContent z ∧ injury z)
 ~~~
 
-**回译**　有初次侵害，而且每次侵害都至少有一种回应也算侵害，就不可能给事件编自然数，使每当这样从侵害到新的侵害时数字都严格减小。
+**回译**　若对侵害作出的私人复仇在报偿内容上正当，在作为私人行动的形式上又成了侵害，那么当一次复仇再招来复仇，两次行动就各有这两项规定。
 
-**范围**　量化可接续的回应，不说人人事实上必复仇。证明没有排除偶然和解，也没有证明任一公权力的惩罚就能终止争端。
+**范围**　取原段所说相继报复的情形。两次报复之间的联系在前提中写出。内容的正当性按原文限于报偿这一面。
 
 ## 行为、归责和良心
 
 ### tools
 
-[《法哲学原理》§127 附释](<https://www.hegel-system.de/de/werke/07/07-01.htm#A447>) · [正文第 387 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L387) · [Lean 第 353 行](../arguments/Hegel.lean#L353)
+[《法哲学原理》§127 附释，初印本 123–124 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#A447>) · [正文第 429 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L429) · [Lean 第 352 行](../arguments/Hegel.lean#L352)
 
 > daß einem Schuldner Handwerkszeuge
 
-让一位债务人保有手艺工具。
+给债务人留下手工工具。
 
-清偿时须给债务人保留维持生活的手段。重构为两项要求画出能同时满足的数额范围。
+债务人的财物虽已计在债权人名下，仍须给他留下维持生计所需的部分。黑格尔列举手工工具、农具和衣物，补上甚至要使他能按自己的身份维持生活。
 
 ~~~lean
-∀ w r d : Nat, r ≤ w → (∀ p, p ≤ d ∧ p+r ≤ w ↔ p ≤ min d (w-r)) ∧ (d ≤ w-r ↔ d+r ≤ w) ∧ (r > 0 → ¬ (w+r ≤ w))
+∀ {X : Type} (belongToCreditors : X → Prop) (sustains : (X → Prop) → Prop) (kept : X → Prop), (∀ x, kept x → belongToCreditors x) → sustains kept → ∀ x, (∀ r, (∀ y, r y → belongToCreditors y) → sustains r → r x) → kept x ∧ belongToCreditors x
 ~~~
 
-**回译**　财产足够留出预定部分时，能付的款不超过所欠与剩余财产中较小的一项，反向也成立。全额清偿须在留足后仍够用。须留正额就不能全数交出。
+**回译**　在属于债权人的货物中，留给债务人的一组物品须能维持相应的生计。若一件工具在每一种能维持这种生计的保留方案中都不可少，它就在留给债务人的物品中，也属原来计归债权人的那批财物。
 
-**范围**　模型把工具等折成可分的整单位。留多少才够维持与身份相应的生计，以及何以紧急状态能成一项法权，要读正文。
+**范围**　把能否维持相应生活当作对整组物品的判断。「每一种方案都不可少」是这里推出应留下某件特定物品所加的条件。原文列举物品的种类。
 
 ## 市民社会的相互依赖
 
 ### divided
 
-[《法哲学原理》§198](<https://www.hegel-system.de/de/werke/07/07-01.htm#P198>) · [正文第 409 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L409) · [Lean 第 364 行](../arguments/Hegel.lean#L364)
+[《法哲学原理》§§196–199，初印本 198–200 页](<https://www.hegel-system.de/de/werke/07/07-01.htm#P198>) · [正文第 469 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L469) · [Lean 第 361 行](../arguments/Hegel.lean#L361)
 
 > die Abhängigkeit und die Wechselbeziehung
 
-依赖和相互关系。
+依赖与相互联系。
 
-黑格尔把分工伴随的产量增加同劳动者之间日益紧密的依赖联系起来。下表记录每种物品仍须由谁供给。
+劳动专门化使个人从事的工作变得简单，产量和技能又能提高。黑格尔在同一节说到，为了满足其余需要，人们愈来愈依赖彼此的劳动。
 
 ~~~lean
-(∀ i, 1+1 < made i true + made i false) ∧ (∀ g, 1+1 < made true g + made false g) ∧ (∀ i, (∃ g, made i g = 0) ∧ ¬ (∀ g, 0 < made i g)) ∧ (∀ i g, made i g = 0 → made (!i) g = 3)
+∀ {W G : Type} (needs produces : W → G → Prop) (before after : W → Nat) (w : W), before w < after w → (∃ g, needs w g ∧ ¬produces w g) → (∀ g, needs w g → ∃ v, produces v g) → before w < after w ∧ ∃ g, needs w g ∧ (∃ v, v ≠ w ∧ produces v g) ∧ ∀ v, produces v g → v ≠ w
 ~~~
 
-**回译**　原先每人每种各一件。新表里每人总数、每种总数都超过二。每人都少一种，缺的那种全由另一人生产三件。
+**回译**　若一位劳动者的产量提高，所需之物都有人生产，其中有一种他自己不生产，那么在产量提高的同时，他有一项需要对应的生产者确实存在，且任何生产这种物品的都是别人。
 
-**范围**　举例预设产量和仍需两种产品。没有证明分工普遍提高每种产量，也没有把总数当作福利。
+**范围**　产量按同一项产品计，提高作为已知条件。证明展开的是专门化时需要怎样依赖他人的劳动。能否凭自己的收入取得产品，还涉及第 200 节所说的条件。
+
+## 法律、司法与公共照管
 
 ### sentence
 
-[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 411 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L411) · [Lean 第 373 行](../arguments/Hegel.lean#L373)
+[《法哲学原理》§214 附释，TWA 7 366–367](<https://www.hegel-system.de/de/werke/07/07-01.htm#A682>) · [正文第 479 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L479) · [Lean 第 375 行](../arguments/Hegel.lean#L375)
 
 > ein Tag Gefängnis zuviel oder zuwenig
 
@@ -454,9 +458,11 @@ A³/T² 是那个不变量。
 
 **范围**　年按三百六十五天举例。没有断言界内任一数都是正义的，也没有由数字不同直接推出实施了不法。
 
+## 贫困、救济和同业团体
+
 ### relief
 
-[《法哲学原理》§245，TWA 7，390–391](<https://www.hegel-system.de/de/werke/07/07-01.htm#P245>) · [正文第 415 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L415) · [Lean 第 99 行](../arguments/Hegel.lean#L99)
+[《法哲学原理》§245，TWA 7，390–391](<https://www.hegel-system.de/de/werke/07/07-01.htm#P245>) · [正文第 499 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L499) · [Lean 第 94 行](../arguments/Hegel.lean#L94)
 
 > die Menge der Produktionen vermehrt
 
@@ -478,24 +484,24 @@ A³/T² 是那个不变量。
 ∀ s d m b : Nat, d ≤ s → (s - d < (s + m) - (d + b) ↔ b < m) ∧ ((s + m) - (d + b) = 0 ↔ m ≤ b)
 ~~~
 
-[反例与反证](../arguments/Hegel.lean#L410)　原有两件只卖一件，再产一件又卖一件，未售量仍为一件。
+[反例与反证](../arguments/Hegel.lean#L407)　原有两件只卖一件，再产一件又卖一件，未售量仍为一件。
 
-## 国家、行政和等级会议
+## 等级会议与舆论
 
 ### boroughs
 
-[《论英国改革法案》1831，TWA 11 83–88](<https://www.hegel-system.de/de/werke/11/11-01.htm#A112>) · [正文第 439 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L439) · [Lean 第 385 行](../arguments/Hegel.lean#L385)
+[《论英国改革法案》1831，TWA 11，84–85 页](<https://www.hegel-system.de/de/werke/11/11-01.htm#A110>) · [正文第 559 行](https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public/blob/main/corpus/systems/Hegel.md?plain=1#L559) · [Lean 第 387 行](../arguments/Hegel.lean#L387)
 
-> nach der damaligen Bevölkerung
+> auf zwei bis drei Einwohner (und zwar Pächter) herabgekommene Flecken
 
-照当时的人口。
+居民已减至两三人的小镇，这些居民还是佃户。
 
-黑格尔说，各地今日的人口、财富和重要性已同旧选举权的分配不相称。这里另设两地的原有席位严格按原有人口成比例，考察人口变动的后果。
+黑格尔说，这样的小镇还保有推派议员的权利，后来兴盛起来的城市有的已达十万人以上却没有这项权利。下文谈这种选举权分布怎样使议席的支配集中到少数人手中。
 
 ~~~lean
-∀ a b c d m n : Nat, 0 < m → a*n = b*m → a*d ≠ b*c → c*n ≠ d*m
+∀ {B : Type} (population : B → Nat) (canReturn : B → Prop), (∃ b, (population b = 2 ∨ population b = 3) ∧ canReturn b) → (∃ b, 100000 ≤ population b ∧ ¬canReturn b) → ∃ b c, population b < population c ∧ canReturn b ∧ ¬canReturn c ∧ b ≠ c
 ~~~
 
-**回译**　甲地原有正数席位，原人口的交叉乘积同席位配比相合。两地新旧人口交叉相乘不等，则新人口无法继续合于原有席位配比。
+**回译**　如果有仅剩两三个居民仍有推派权的小镇，又有至少十万人的城市缺少这项权利，就存在人口更少的地方有权推派议员，人口更多的另一地反而没有此权。
 
-**范围**　只取人口一项，比例解释另假定两地人口与席位都为正。原文也说地区的重要性、财富和利益，未把人口单独当作正当代表的尺度。
+**范围**　人口与权利均依这篇文章开头的叙述列为前提。证明只说明文中所指的一种不相称。这里没有另查当时各镇的选举人册。
