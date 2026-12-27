@@ -6,13 +6,13 @@
 
 **[中國哲學導讀](catalog/CHINESE.md)** · [原典版本與篇章定位](catalog/SOURCES.md#chinese-texts) · [論證索引](catalog/INDEX.md)
 
-The 157 entries pair passages from the *Daodejing*, the *Analects* and Song and Ming writings with a logical formula and a Lean 4 proof. Each entry explains the reading in Chinese and states the assumptions behind the proof.
+The 233 entries pair passages from the *Daodejing*, the *Analects* and Song and Ming writings with a logical formula and a Lean 4 proof. Each entry explains the reading in Chinese and states the assumptions behind the proof.
 
 | 原典與作者 | 選錄範圍 | Lean 4 |
 | --- | --- | --- |
-| 老子 · [《道德經》](catalog/texts/Daodejing.md) | 王弼本 81 章，每章一例 | [Daodejing.lean](corpus/chapters/Daodejing.lean) |
-| 孔子及弟子 · [《論語》](catalog/texts/Analects.md) | 20 篇，選取 39 章，分為 40 條 | [Analects.lean](corpus/chapters/Analects.lean) |
-| [宋明理學](catalog/texts/SongMing.md) | 36 條 · [周敦頤](catalog/texts/SongMing.md#smr-001) · [張載](catalog/texts/SongMing.md#smr-009) · [朱熹](catalog/texts/SongMing.md#smr-016) · [王守仁（王陽明）](catalog/texts/SongMing.md#smr-026) | [SongMing.lean](corpus/chapters/SongMing.lean) |
+| 老子 · [《道德經》](catalog/texts/Daodejing.md) | 王弼本 81 章，經文與注文共 101 條 | [Daodejing.lean](corpus/chapters/Daodejing.lean) |
+| 孔子及弟子 · [《論語》](catalog/texts/Analects.md) | 20 篇 75 章，共 76 條。〈學而〉與〈為政〉逐章對讀 | [Analects.lean](corpus/chapters/Analects.lean) |
+| [宋明理學](catalog/texts/SongMing.md) | 56 條 · [周敦頤](catalog/texts/SongMing.md#smr-001) · [張載](catalog/texts/SongMing.md#smr-009) · [朱熹](catalog/texts/SongMing.md#smr-016) · [王守仁（王陽明）](catalog/texts/SongMing.md#smr-026) | [SongMing.lean](corpus/chapters/SongMing.lean) |
 
 **選讀**　[萬物生於有，有生於無](catalog/texts/Daodejing.md#ddj-040) · [孔子論正名](catalog/texts/Analects.md#lyu-025) · [朱熹論窮理與豁然貫通](catalog/texts/SongMing.md#smr-022) · [王陽明答徐愛論知孝](catalog/texts/SongMing.md#smr-027)
 
@@ -20,7 +20,7 @@ The 157 entries pair passages from the *Daodejing*, the *Analects* and Song and 
 
 [十七位哲学家的著作与论证](corpus/systems/README.md) · [4,737 条逐条核读](corpus/notes/README.md) · [离线读本](corpus/systems/Reader.zip) · [4,737 条回译评阅](corpus/NUMBERED_REVIEW.md) · [读本回译评阅](corpus/READER_REVIEW.md) · [同题两次判读](corpus/REPEATED_REVIEW.md)
 
-The [seventeen Chinese essays](corpus/systems/README.md) follow the arguments through particular works and stages in each author's writing. For [Frege](corpus/systems/Frege.md), open a numbered formula in the [1879 derivation](corpus/notes/Replay-lines.md) to see which earlier steps it uses. For [Marx](corpus/systems/Marx.md), follow a change in hours, pay or prices through the numerical examples. Each of the 548 [reconstructions](corpus/systems/README.md) links a passage, an interpretation, a formula, a Chinese back-translation and a checked Lean declaration. The [numbered commentary](corpus/notes/README.md) treats the 4,391 base theorems and the original 346 chapter entries individually. The [offline reader](corpus/systems/Reader.zip) also includes the 157 [Chinese philosophy entries](catalog/CHINESE.md). Unzip it and open `Reader.html` to search all 4,894 numbered entries, the essays, their parallel readings and the [supplementary proofs](corpus/notes/README.md#从原段到补充证明).
+The [seventeen Chinese essays](corpus/systems/README.md) follow the arguments through particular works and stages in each author's writing. For [Frege](corpus/systems/Frege.md), open a numbered formula in the [1879 derivation](corpus/notes/Replay-lines.md) to see which earlier steps it uses. For [Marx](corpus/systems/Marx.md), follow a change in hours, pay or prices through the numerical examples. Each of the 548 [reconstructions](corpus/systems/README.md) links a passage, an interpretation, a formula, a Chinese back-translation and a checked Lean declaration. The [numbered commentary](corpus/notes/README.md) treats the 4,391 base theorems and the original 346 chapter entries individually. The [offline reader](corpus/systems/Reader.zip) also includes the 233 [Chinese philosophy entries](catalog/CHINESE.md). Unzip it and open `Reader.html` to search all 4,970 numbered entries, the essays, their parallel readings and the [supplementary proofs](corpus/notes/README.md#从原段到补充证明).
 
 [Back-translations and semantic review](corpus/SEMANTICS.md) · [Four tests of scope](corpus/TranslationTests.lean)
 
@@ -41,7 +41,7 @@ The main project reconstructs arguments from philosophical texts in formal logic
 
 [G. W. Leibniz](catalog/texts/Leibniz.md) · [David Hume](catalog/texts/Hume.md) · [Edmund Husserl](catalog/texts/Husserl.md) · [Earlier selections](catalog/texts/Corpus.md) · [Source editions](catalog/SOURCES.md)
 
-The [argument index](catalog/INDEX.md) links 559 selections to textual references, formal statements and Lean 4. The [argument map](catalog/STRUCTURE.md) separates thematic groupings from direct proof dependencies. Ten chapters contribute 503 of these selections. Lean checks each displayed formula against its declaration type.
+The [argument index](catalog/INDEX.md) links 635 selections to textual references, formal statements and Lean 4. The [argument map](catalog/STRUCTURE.md) separates thematic groupings from direct proof dependencies. Ten chapters contribute 579 of these selections. Lean checks each displayed formula against its declaration type.
 
 The [Ethics concordance](catalog/ETHICA.md) covers 259 numbered propositions and 111 foundational entries. These are definitions of claims to inspect alongside the Latin. The [134 Spinoza results](catalog/texts/Spinoza.md) test selected arguments, assumptions and countermodels. The [register tests](catalog/ETHICA.md#tests-of-the-displayed-formulae) distinguish proofs of the displayed formula under explicit assumptions, consequences and countermodels. These tests are counted separately.
 

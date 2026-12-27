@@ -758,4 +758,197 @@ theorem threeExclusions :
          (knowledgeAndSpeech Y G D).mp good,
          (knowledgeAndSpeech Y K E).mp knowing⟩
 
+-- DDJ-082 · 一章 · 始与母各在何处得名
+theorem oneOriginDifferentOffices :
+    ∀ (R S : Type) (s m : R) (o : S) (C : R → S → Prop) (F : R → Prop),
+    C s o → C m o → F s → ¬ F m → (∃ z, C s z ∧ C m z) ∧ s ≠ m := by
+  intro R S s m o C F start mother first later
+  exact ⟨⟨o, start, mother⟩, fun eq => later (eq ▸ first)⟩
+
+-- DDJ-083 · 一章 · 同出与同名之间
+theorem commonOriginLeavesNamingOpen :
+    ∃ (C : Bool → Bool → Prop) (N : Bool → Bool),
+    (∃ z, ∀ x, C x z) ∧ (∀ x a b, C x a → C x b → a = b) ∧
+    (∃ x y, (∃ z, C x z ∧ C y z) ∧ N x ≠ N y) := by
+  refine ⟨fun _ z => z = false, id, ⟨false, fun _ => rfl⟩,
+    fun _ _ _ a b => a.trans b.symm, ?_⟩
+  exact ⟨false, true, ⟨false,rfl,rfl⟩, Bool.false_ne_true⟩
+
+-- DDJ-084 · 二章 · 功自彼成而不居
+theorem lastingWork :
+    ∀ (E : Type) (A S C L : E → Prop), (∀ e, A e → S e) →
+    (∀ e, S e → ¬ C e) → (∀ e, ¬ C e → L e) →
+    ∀ e, A e → S e ∧ ¬ C e ∧ L e := by
+  intro E A S C L adapt own lasts e h
+  have s := adapt e h
+  have n := own e s
+  exact ⟨s, n, lasts e n⟩
+
+-- DDJ-085 · 五章 · 造立施化与万物具存
+theorem provisionAndContrivance :
+    ∀ (R T I P A : Prop), (R → T ∧ I) → (T → ¬ P) → (I → ¬ A) →
+    (R → ¬ P ∧ ¬ A) ∧ (P ∨ A → ¬ R) := by
+  intro R T I P A define alter select
+  have loss : R → ¬ P ∧ ¬ A := fun r => ⟨alter (define r).1, select (define r).2⟩
+  exact ⟨loss, fun h r => h.elim (loss r).1 (loss r).2⟩
+
+-- DDJ-086 · 五章 · 兽食刍与为兽生刍
+theorem fodderAndPurpose :
+    ∀ (X Y : Type) (U D : X → Y → Prop) (b : X) (g : Y),
+    U b g → ¬ D b g → (∃ y, U b y ∧ ¬ D b y) ∧ ¬ (∀ x y, U x y → D x y) := by
+  intro X Y U D b g eat withoutAim
+  exact ⟨⟨g, eat, withoutAim⟩, fun all => withoutAim (all b g eat)⟩
+
+-- DDJ-087 · 八章 · 「几于道」所留的距离
+theorem waterAndWay :
+    ∀ (X Y : Type) (B C : X → Prop) (L N F : Prop) (w d : Y) (H : Y → Prop),
+    (∀ x, B x ∧ ¬ C x) → L → ((∀ x, B x) → (¬ ∃ x, C x) → L → N) →
+    ((¬ ∃ x, C x) → ¬ F) → H w → ¬ H d → N ∧ ¬ F ∧ w ≠ d := by
+  intro X Y B C L N F w d H water low near blame wet void
+  obtain ⟨close, free⟩ := waterWithoutRivalry X B C L N F water low near blame
+  exact ⟨close, free, fun eq => void (eq ▸ wet)⟩
+
+-- DDJ-088 · 十章 · 不塞其原与不禁其性
+theorem bornAndSustained :
+    ∀ (X : Type) (B I S T : X → Prop), (∀ x, ¬ B x → S x) → (∀ x, ¬ I x → T x) →
+    ∀ x, ¬ (B x ∨ I x) → S x ∧ T x := by
+  intro X B I S T born helped x openWay
+  exact ⟨born x (fun b => openWay (.inl b)), helped x (fun i => openWay (.inr i))⟩
+
+-- DDJ-089 · 十章 · 自生自济与居功凭恃
+theorem noMeritToClaim :
+    ∀ (X : Type) (B I S T C R : X → Prop), (∀ x, ¬ B x → S x) →
+    (∀ x, ¬ I x → T x) → (∀ x, S x → ¬ C x) → (∀ x, T x → ¬ R x) →
+    ∀ x, ¬ (B x ∨ I x) → S x ∧ T x ∧ ¬ C x ∧ ¬ R x := by
+  intro X B I S T C R born helped claim rely x h
+  obtain ⟨s,t⟩ := bornAndSustained X B I S T born helped x h
+  exact ⟨s, t, claim x s, rely x t⟩
+
+-- DDJ-090 · 十一章 · 三十辐共一毂
+theorem sharedHub :
+    ∀ (S H : Type) (R : S → H → Prop) (V A : H → Prop) (T : H → S → Prop),
+    (∃ h, V h ∧ ∀ s, R s h) → (∀ h, V h → A h) →
+    (∀ h s, A h → R s h → T h s) → ∃ h, V h ∧ A h ∧ ∀ s, R s h ∧ T h s := by
+  intro S H R V A T common receive gather
+  obtain ⟨h,v,r⟩ := common
+  have a := receive h v
+  exact ⟨h,v,a,fun s => ⟨r s, gather h s a (r s)⟩⟩
+
+-- DDJ-091 · 十一章 · 逐辐各有所归与共用一毂
+theorem separateHubs :
+    ∃ (R : Bool → Bool → Prop) (V A : Bool → Prop) (T : Bool → Bool → Prop),
+    (∀ s, ∃ h, V h ∧ R s h) ∧ (∀ h, V h → A h) ∧ (∀ h s, A h → R s h → T h s) ∧
+    ¬ (∃ h, V h ∧ A h ∧ ∀ s, R s h ∧ T h s) := by
+  refine ⟨fun s h => s = h, fun _ => True, fun _ => True, fun h s => h = s,
+    fun s => ⟨s, trivial, rfl⟩, fun _ => id, fun _ _ _ hs => hs.symm, ?_⟩
+  rintro ⟨h,_,_,both⟩
+  exact Bool.false_ne_true ((both false).1.trans (both true).1.symm)
+
+-- DDJ-092 · 十六章 · 各自归根而复命
+theorem returningToEachRoot :
+    ∀ (X Y : Type) (R : X → Y → Prop) (S M C : X → Prop),
+    (∀ x, ∃ y, R x y) → (∀ x y, R x y → S x) → (∀ x, S x → M x) →
+    (∀ x, M x → C x) → ∀ x, ∃ y, R x y ∧ S x ∧ M x ∧ C x := by
+  intro X Y R S M C back still restore regular x
+  obtain ⟨y,r⟩ := back x
+  have s := still x y r
+  have m := restore x s
+  exact ⟨y,r,s,m,regular x m⟩
+
+-- DDJ-093 · 十六章 · 观复之人怎样进入知常以下的推论
+theorem seeingReturn :
+    ∀ (X Y : Type) (R : X → Y → Prop) (S M C : X → Prop) (O K I F W H D L : Prop),
+    (∀ x, ∃ y, R x y) → (∀ x y, R x y → S x) → (∀ x, S x → M x) →
+    (∀ x, M x → C x) → (O → (∀ x, C x) → K) → (K → I) → (I → F) →
+    (F → W) → (W → H) → (H → D) → (D → L) → O → K ∧ F ∧ L := by
+  intro X Y R S M C O K I F W H D L back still restore regular understand includeAll
+    impartial whole heaven way lasts see
+  have law : ∀ x, C x := by
+    intro x
+    obtain ⟨_, _, _, _, c⟩ := returningToEachRoot X Y R S M C back still restore regular x
+    exact c
+  have k := understand see law
+  exact ⟨k, knowingConstancy K I F W H D L includeAll impartial whole heaven way lasts k⟩
+
+-- DDJ-094 · 十六章 · 物之常与人之知常
+theorem returnWithoutUnderstanding :
+    ∃ (R : Bool → Bool → Prop) (S M C : Bool → Prop) (O K : Prop),
+    (∀ x, ∃ y, R x y) ∧ (∀ x y, R x y → S x) ∧ (∀ x, S x → M x) ∧
+    (∀ x, M x → C x) ∧ (∀ x, C x) ∧ O ∧ ¬ K := by
+  exact ⟨fun x y => x = y, fun _ => True, fun _ => True, fun _ => True, True, False,
+    fun x => ⟨x,rfl⟩, fun _ _ _ => trivial, fun _ => id, fun _ => id, fun _ => trivial,
+    trivial, id⟩
+
+-- DDJ-095 · 二十七章 · 善闭与关楗
+theorem closureWithoutBar :
+    ∀ (X : Type) (S B O : X → Prop), (∃ x, S x) → (∀ x, S x → ¬ B x) →
+    (∀ x, S x → ¬ O x) → ¬ (∀ x, ¬ O x → B x) ∧ ¬ (∀ x, ¬ B x → O x) := by
+  intro X S B O existsGood unbarred secure
+  obtain ⟨x,h⟩ := existsGood
+  exact ⟨fun all => unbarred x h (all x (secure x h)),
+    fun all => secure x h (all x (unbarred x h))⟩
+
+-- DDJ-096 · 二十七章 · 善人为师，不善人为资
+theorem teacherAndResource :
+    ∀ (P : Type) (G U : P → Prop) (T R : P → P → Prop),
+    (∀ p, G p → ¬ U p) → (∀ p q, G p → U q → T p q) → (∀ p q, G p → U q → R q p) →
+    (∃ p, G p) → (∃ q, U q) → ∃ p q, G p ∧ U q ∧ p ≠ q ∧ T p q ∧ R q p := by
+  intro P G U T R distinct teach take one other
+  obtain ⟨p,g⟩ := one
+  obtain ⟨q,u⟩ := other
+  exact ⟨p,q,g,u,fun eq => distinct q (eq ▸ g) u,teach p q g u,take p q g u⟩
+
+-- DDJ-097 · 三十八章 · 上仁的「为之」与「无以为」
+theorem actionWithoutPartiality :
+    ∀ (X : Type) (D R Y A P : X → Prop),
+    (∀ x, D x → ¬ A x ∧ ¬ P x) → (∀ x, R x → A x ∧ ¬ P x) →
+    (∀ x, Y x → A x ∧ P x) → ∀ x, R x → ¬ D x ∧ ¬ Y x ∧ A x ∧ ¬ P x := by
+  intro X D R Y A P virtue care right x r
+  obtain ⟨a,np⟩ := care x r
+  exact ⟨fun d => (virtue x d).1 a, fun y => np (right x y).2, a, np⟩
+
+-- DDJ-098 · 三十八章 · 校责往来而莫之应
+theorem ceremonyAndResponse :
+    ∀ (P : Type) (L E A F : P → P → Prop),
+    (∀ p q, L p q → ¬ E q p → A p q) → (∀ p q, L p q → A p q → F p q) →
+    ∀ p q, L p q → (¬ E q p → A p q ∧ F p q) ∧ (¬ F p q → ¬ ¬ E q p) := by
+  intro P L E A F angry compel p q demand
+  have path : ¬ E q p → A p q ∧ F p q := by
+    intro silent
+    have a := angry p q demand silent
+    exact ⟨a, compel p q demand a⟩
+  exact ⟨path, fun nf silent => nf (path silent).2⟩
+
+-- DDJ-099 · 五十一章 · 玄德之「有德而不知其主」
+theorem hiddenNurture :
+    ∀ (X : Type) (B I S T C R N V K : X → Prop), (∀ x, ¬ B x → S x) →
+    (∀ x, ¬ I x → T x) → (∀ x, S x → ¬ C x) → (∀ x, T x → ¬ R x) →
+    (∀ x, S x → T x → N x → ¬ C x → ¬ R x → V x ∧ ¬ K x) →
+    ∀ x, ¬ (B x ∨ I x) → N x → V x ∧ ¬ K x := by
+  intro X B I S T C R N V K born helped claim rely hidden x openWay grows
+  obtain ⟨s,t,nc,nr⟩ := noMeritToClaim X B I S T C R born helped claim rely x openWay
+  exact hidden x s t grows nc nr
+
+-- DDJ-100 · 六十三章 · 细易之际仍以为难
+theorem heedAtOutset :
+    ∀ (X T : Type) (D : X → Prop) (O E P H : X → T → Prop),
+    (∀ x, D x → ∃ t, O x t ∧ E x t) → (∀ x t, D x → O x t → E x t → P x t) →
+    (∀ x t, D x → E x t → P x t → H x t) →
+    ∀ x, D x → ∃ t, O x t ∧ E x t ∧ P x t ∧ H x t := by
+  intro X T D O E P H outset plan heed x hard
+  obtain ⟨t,o,e,p⟩ := workAtTheBeginning X T D O E P outset plan x hard
+  exact ⟨t,o,e,p,heed x t hard e p⟩
+
+-- DDJ-101 · 六十四章 · 谋始之慎怎样延续到几成
+theorem cautionUntilCompletion :
+    ∀ (X T : Type) (D : X → Prop) (O E P H A : X → T → Prop) (C F : X → Prop),
+    (∀ x, D x → ∃ t, O x t ∧ E x t) → (∀ x t, D x → O x t → E x t → P x t) →
+    (∀ x t, D x → E x t → P x t → H x t) →
+    (∀ x t, O x t → H x t → A x t) → (∀ x t, O x t → A x t → C x) → (∀ x, C x → ¬ F x) →
+    ∀ x, D x → C x ∧ ¬ F x := by
+  intro X T D O E P H A C F outset plan heed follow keep safe x hard
+  obtain ⟨t,o,_,_,h⟩ := heedAtOutset X T D O E P H outset plan heed x hard
+  have c := keep x t o (follow x t o h)
+  exact ⟨c, safe x c⟩
+
 end Roundtrip.Daodejing

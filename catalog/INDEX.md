@@ -804,6 +804,26 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | DDJ-079 | [和大怨以后，伤未复而有余怨](texts/Daodejing.md#ddj-079) | 王弼本 · 第七十九章 | [`hurtAfterSettlement`](../corpus/chapters/Daodejing.lean#L733) |
 | DDJ-080 | [有舟舆而无所乘](texts/Daodejing.md#ddj-080) | 王弼本 · 第八十章 | [`needForBoatsAndCarriages`](../corpus/chapters/Daodejing.lean#L742) |
 | DDJ-081 | [信言、善者与知者的三组复句](texts/Daodejing.md#ddj-081) | 王弼本 · 第八十一章 | [`threeExclusions`](../corpus/chapters/Daodejing.lean#L752) |
+| DDJ-082 | [始与母各在何处得名](texts/Daodejing.md#ddj-082) | 王弼本 · 第一章 · 王弼注 | [`oneOriginDifferentOffices`](../corpus/chapters/Daodejing.lean#L762) |
+| DDJ-083 | [同出与同名之间](texts/Daodejing.md#ddj-083) | 王弼本 · 第一章 · 经文 | [`commonOriginLeavesNamingOpen`](../corpus/chapters/Daodejing.lean#L769) |
+| DDJ-084 | [功自彼成而不居](texts/Daodejing.md#ddj-084) | 王弼本 · 第二章 · 王弼注 | [`lastingWork`](../corpus/chapters/Daodejing.lean#L778) |
+| DDJ-085 | [造立施化与万物具存](texts/Daodejing.md#ddj-085) | 王弼本 · 第五章 · 王弼注 | [`provisionAndContrivance`](../corpus/chapters/Daodejing.lean#L788) |
+| DDJ-086 | [兽食刍与为兽生刍](texts/Daodejing.md#ddj-086) | 王弼本 · 第五章 · 王弼注 | [`fodderAndPurpose`](../corpus/chapters/Daodejing.lean#L796) |
+| DDJ-087 | [「几于道」所留的距离](texts/Daodejing.md#ddj-087) | 王弼本 · 第八章 · 王弼注 | [`waterAndWay`](../corpus/chapters/Daodejing.lean#L803) |
+| DDJ-088 | [不塞其原与不禁其性](texts/Daodejing.md#ddj-088) | 王弼本 · 第十章 · 王弼注 | [`bornAndSustained`](../corpus/chapters/Daodejing.lean#L812) |
+| DDJ-089 | [自生自济与居功凭恃](texts/Daodejing.md#ddj-089) | 王弼本 · 第十章 · 王弼注 | [`noMeritToClaim`](../corpus/chapters/Daodejing.lean#L819) |
+| DDJ-090 | [三十辐共一毂](texts/Daodejing.md#ddj-090) | 王弼本 · 第十一章 · 王弼注 | [`sharedHub`](../corpus/chapters/Daodejing.lean#L828) |
+| DDJ-091 | [逐辐各有所归与共用一毂](texts/Daodejing.md#ddj-091) | 王弼本 · 第十一章 · 经文 | [`separateHubs`](../corpus/chapters/Daodejing.lean#L838) |
+| DDJ-092 | [各自归根而复命](texts/Daodejing.md#ddj-092) | 王弼本 · 第十六章 · 王弼注 | [`returningToEachRoot`](../corpus/chapters/Daodejing.lean#L848) |
+| DDJ-093 | [观复之人怎样进入知常以下的推论](texts/Daodejing.md#ddj-093) | 王弼本 · 第十六章 · 经文 | [`seeingReturn`](../corpus/chapters/Daodejing.lean#L859) |
+| DDJ-094 | [物之常与人之知常](texts/Daodejing.md#ddj-094) | 王弼本 · 第十六章 · 经文 | [`returnWithoutUnderstanding`](../corpus/chapters/Daodejing.lean#L874) |
+| DDJ-095 | [善闭与关楗](texts/Daodejing.md#ddj-095) | 王弼本 · 第二十七章 · 经文 | [`closureWithoutBar`](../corpus/chapters/Daodejing.lean#L883) |
+| DDJ-096 | [善人为师，不善人为资](texts/Daodejing.md#ddj-096) | 王弼本 · 第二十七章 · 经文 | [`teacherAndResource`](../corpus/chapters/Daodejing.lean#L892) |
+| DDJ-097 | [上仁的「为之」与「无以为」](texts/Daodejing.md#ddj-097) | 王弼本 · 第三十八章 · 经文 | [`actionWithoutPartiality`](../corpus/chapters/Daodejing.lean#L902) |
+| DDJ-098 | [校责往来而莫之应](texts/Daodejing.md#ddj-098) | 王弼本 · 第三十八章 · 王弼注 | [`ceremonyAndResponse`](../corpus/chapters/Daodejing.lean#L911) |
+| DDJ-099 | [玄德之「有德而不知其主」](texts/Daodejing.md#ddj-099) | 王弼本 · 第五十一章 · 王弼注 | [`hiddenNurture`](../corpus/chapters/Daodejing.lean#L923) |
+| DDJ-100 | [细易之际仍以为难](texts/Daodejing.md#ddj-100) | 王弼本 · 第六十三章 · 王弼注 | [`heedAtOutset`](../corpus/chapters/Daodejing.lean#L933) |
+| DDJ-101 | [谋始之慎怎样延续到几成](texts/Daodejing.md#ddj-101) | 王弼本 · 第六十四章 · 经文 | [`cautionUntilCompletion`](../corpus/chapters/Daodejing.lean#L943) |
 
 ## 《論語》
 
@@ -849,6 +869,42 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | LYU-038 | [子夏说信而后劳民、信而后谏](texts/Analects.md#lyu-038) | 维基文库《論語》〈子張第十九〉十九之十（19.10，修订号 1075051） | [`priorTrust`](../corpus/chapters/Analects.lean#L385) |
 | LYU-039 | [子张问从政与「不教而殺」](texts/Analects.md#lyu-039) | 维基文库《論語》〈堯曰第二十〉二十之二（20.2，修订号 2175814） | [`instructionAndPunishment`](../corpus/chapters/Analects.lean#L394) |
 | LYU-040 | [知命、知礼与知言](texts/Analects.md#lyu-040) | 维基文库《論語》〈堯曰第二十〉二十之三（20.3，修订号 2175814） | [`learningAndKnowingRites`](../corpus/chapters/Analects.lean#L402) |
+| LYU-041 | [「鲜矣仁」的分量](texts/Analects.md#lyu-041) | 维基文库《論語》〈學而第一〉一之三（1.3，修订号 12807585） | [`scarcityAndAbsence`](../corpus/chapters/Analects.lean#L413) |
+| LYU-042 | [曾子每日所省的三件事](texts/Analects.md#lyu-042) | 维基文库《論語》〈學而第一〉一之四（1.4，修订号 12807585） | [`dailyReview`](../corpus/chapters/Analects.lean#L419) |
+| LYU-043 | [一次失时的征役](texts/Analects.md#lyu-043) | 维基文库《論語》〈學而第一〉一之五（1.5，修订号 12807585） | [`leviesInSeason`](../corpus/chapters/Analects.lean#L430) |
+| LYU-044 | [行有余力时的学文之责](texts/Analects.md#lyu-044) | 维基文库《論語》〈學而第一〉一之六（1.6，修订号 12807585） | [`spareEnergy`](../corpus/chapters/Analects.lean#L437) |
+| LYU-045 | [子夏据以肯定一个人学过的四项表现](texts/Analects.md#lyu-045) | 维基文库《論語》〈學而第一〉一之七（1.7，修订号 12807585） | [`zixiasAssessment`](../corpus/chapters/Analects.lean#L444) |
+| LYU-046 | [「勿惮改」落在已犯的过失上](texts/Analects.md#lyu-046) | 维基文库《論語》〈學而第一〉一之八（1.8，修订号 12807585） | [`notFearingAmendment`](../corpus/chapters/Analects.lean#L451) |
+| LYU-047 | [慎终与追远合在一起的效力](texts/Analects.md#lyu-047) | 维基文库《論語》〈學而第一〉一之九（1.9，修订号 12807585） | [`careForTheDeparted`](../corpus/chapters/Analects.lean#L457) |
+| LYU-048 | [子贡怎样回答夫子闻政的由来](texts/Analects.md#lyu-048) | 维基文库《論語》〈學而第一〉一之十（1.10，修订号 12807585） | [`hearingAboutGovernment`](../corpus/chapters/Analects.lean#L465) |
+| LYU-049 | [三年之内父道的连续性](texts/Analects.md#lyu-049) | 维基文库《論語》〈學而第一〉一之十一（1.11，修订号 12807585） | [`throughoutThreeYears`](../corpus/chapters/Analects.lean#L471) |
+| LYU-050 | [求和时礼的节制](texts/Analects.md#lyu-050) | 维基文库《論語》〈學而第一〉一之十二（1.12，修订号 12807585） | [`measureInSeekingHarmony`](../corpus/chapters/Analects.lean#L478) |
+| LYU-051 | [许下的这一句话能否践履](texts/Analects.md#lyu-051) | 维基文库《論語》〈學而第一〉一之十三（1.13，修订号 12807585） | [`keepingThisPromise`](../corpus/chapters/Analects.lean#L485) |
+| LYU-052 | [就有道者求正的这一环](texts/Analects.md#lyu-052) | 维基文库《論語》〈學而第一〉一之十四（1.14，修订号 12807585） | [`seekingCorrection`](../corpus/chapters/Analects.lean#L493) |
+| LYU-053 | [子贡从「可也」听出尚可进益](texts/Analects.md#lyu-053) | 维基文库《論語》〈學而第一〉一之十五（1.15，修订号 12807585） | [`acceptableAndSurpassable`](../corpus/chapters/Analects.lean#L500) |
+| LYU-054 | [两次「不知」中谁在知人](texts/Analects.md#lyu-054) | 维基文库《論語》〈學而第一〉一之十六（1.16，修订号 12807585） | [`directionOfConcern`](../corpus/chapters/Analects.lean#L510) |
+| LYU-055 | [众星所拱的同一北辰](texts/Analects.md#lyu-055) | 维基文库《論語》〈爲政第二〉二之一（2.1，修订号 12969979） | [`towardThePole`](../corpus/chapters/Analects.lean#L520) |
+| LYU-056 | [以一言概括一部诗集](texts/Analects.md#lyu-056) | 维基文库《論語》〈爲政第二〉二之二（2.2，修订号 12969979） | [`onePhraseForTheOdes`](../corpus/chapters/Analects.lean#L530) |
+| LYU-057 | [从民知耻辨别两种治效](texts/Analects.md#lyu-057) | 维基文库《論語》〈爲政第二〉二之三（2.3，修订号 12969979） | [`twoOutcomesOfGovernance`](../corpus/chapters/Analects.lean#L541) |
+| LYU-058 | [「吾」所限定的七十岁](texts/Analects.md#lyu-058) | 维基文库《論語》〈爲政第二〉二之四（2.4，修订号 12969979） | [`atSeventy`](../corpus/chapters/Analects.lean#L551) |
+| LYU-059 | [樊迟追问后「无违」所指的礼](texts/Analects.md#lyu-059) | 维基文库《論語》〈爲政第二〉二之五（2.5，修订号 12969979） | [`whatNoViolationCovers`](../corpus/chapters/Analects.lean#L557) |
+| LYU-060 | [父母所忧的「唯」字](texts/Analects.md#lyu-060) | 维基文库《論語》〈爲政第二〉二之六（2.6，修订号 12969979） | [`theParentsWorry`](../corpus/chapters/Analects.lean#L565) |
+| LYU-061 | [子游问孝时「敬」的判别作用](texts/Analects.md#lyu-061) | 维基文库《論語》〈爲政第二〉二之七（2.7，修订号 12969979） | [`respectWhileProviding`](../corpus/chapters/Analects.lean#L576) |
+| LYU-062 | [孔子答子夏时所举的服劳与奉食](texts/Analects.md#lyu-062) | 维基文库《論語》〈爲政第二〉二之八（2.8，修订号 12969979） | [`servingWithAnExpression`](../corpus/chapters/Analects.lean#L585) |
+| LYU-063 | [颜回退下以后的表现](texts/Analects.md#lyu-063) | 维基文库《論語》〈爲政第二〉二之九（2.9，修订号 12969979） | [`yanHuiAfterTheConversation`](../corpus/chapters/Analects.lean#L592) |
+| LYU-064 | [视、观、察都落在同一人身上](texts/Analects.md#lyu-064) | 维基文库《論語》〈爲政第二〉二之十（2.10，修订号 12969979） | [`inspectingOnePerson`](../corpus/chapters/Analects.lean#L601) |
+| LYU-065 | [温故所得的新知](texts/Analects.md#lyu-065) | 维基文库《論語》〈爲政第二〉二之十一（2.11，修订号 12969979） | [`reviewAndDiscovery`](../corpus/chapters/Analects.lean#L611) |
+| LYU-066 | [君子的才用不限于一端](texts/Analects.md#lyu-066) | 维基文库《論語》〈爲政第二〉二之十二（2.12，修订号 12969979） | [`moreThanOneUse`](../corpus/chapters/Analects.lean#L619) |
+| LYU-067 | [所言的那件事先已行过](texts/Analects.md#lyu-067) | 维基文库《論語》〈爲政第二〉二之十三（2.13，修订号 12969979） | [`deedsPrecedeTheSameWords`](../corpus/chapters/Analects.lean#L625) |
+| LYU-068 | [周、比与亲厚的范围](texts/Analects.md#lyu-068) | 维基文库《論語》〈爲政第二〉二之十四（2.14，修订号 12969979） | [`scopeOfZhouAndBi`](../corpus/chapters/Analects.lean#L633) |
+| LYU-069 | [范氏以治木石解「攻」](texts/Analects.md#lyu-069) | 维基文库《論語》〈爲政第二〉二之十六（2.16，修订号 12969979） | [`studyingAndEncountering`](../corpus/chapters/Analects.lean#L643) |
+| LYU-070 | [「慎言其余」与「慎行其余」](texts/Analects.md#lyu-070) | 维基文库《論語》〈爲政第二〉二之十八（2.18，修订号 12969979） | [`whatRemainsOfHearingAndSeeing`](../corpus/chapters/Analects.lean#L651) |
+| LYU-071 | [哀公问民服与举措的对象](texts/Analects.md#lyu-071) | 维基文库《論語》〈爲政第二〉二之十九（2.19，修订号 12969979） | [`appointmentsAndAssent`](../corpus/chapters/Analects.lean#L662) |
+| LYU-072 | [「举善」之后还须读到「教不能」](texts/Analects.md#lyu-072) | 维基文库《論語》〈爲政第二〉二之二十（2.20，修订号 12969979） | [`encouragementIncludesTeaching`](../corpus/chapters/Analects.lean#L669) |
+| LYU-073 | [「是亦为政」容纳的行事](texts/Analects.md#lyu-073) | 维基文库《論語》〈爲政第二〉二之二一（2.21，修订号 12969979） | [`governingBeyondAppointment`](../corpus/chapters/Analects.lean#L676) |
+| LYU-074 | [大车、小车与「不知其可」](texts/Analects.md#lyu-074) | 维基文库《論語》〈爲政第二〉二之二二（2.22，修订号 12969979） | [`missingFastenings`](../corpus/chapters/Analects.lean#L684) |
+| LYU-075 | [「其或继周者」与百世的推度](texts/Analects.md#lyu-075) | 维基文库《論語》〈爲政第二〉二之二三（2.23，修订号 12969979） | [`tracingRitesThroughSuccessions`](../corpus/chapters/Analects.lean#L693) |
+| LYU-076 | [「见义」限定了不为的评断](texts/Analects.md#lyu-076) | 维基文库《論語》〈爲政第二〉二之二四（2.24，修订号 12969979） | [`seeingBeforeJudgingCourage`](../corpus/chapters/Analects.lean#L706) |
 
 ## 周敦頤 · 《周元公集》卷一
 
@@ -920,6 +976,46 @@ The C numbers follow the [56 cases](../corpus/paper/Philosophical_Arguments_56.p
 | SMR-034 | [小人之心仍能显出此仁之时](texts/SongMing.md#smr-034) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 首問 · 小人之心 | [`careWithoutObstruction`](../corpus/chapters/SongMing.lean#L266) |
 | SMR-035 | [意所在之事谓之物](texts/SongMing.md#smr-035) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 格致誠正問 · 意與事 | [`matterOfIntention`](../corpus/chapters/SongMing.lean#L274) |
 | SMR-036 | [就其事为善去恶与物格意诚](texts/SongMing.md#smr-036) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 格致誠正問 · 實為與實去 | [`goodUndoneOrEvilUnremoved`](../corpus/chapters/SongMing.lean#L282) |
+
+## 周敦頤 · 《周元公集》卷一
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-037 | [从通微回看思的功夫](texts/SongMing.md#smr-037) | 《周元公集》卷一 · 通書 · 思第九 · 通微 | [`thoughtAtTheSubtle`](../corpus/chapters/SongMing.lean#L293) |
+| SMR-038 | [睿与通微各在何处成为条件](texts/SongMing.md#smr-038) | 《周元公集》卷一 · 通書 · 思第九 · 睿 | [`discernmentAndThought`](../corpus/chapters/SongMing.lean#L299) |
+| SMR-039 | [动静所得的明与公](texts/SongMing.md#smr-039) | 《周元公集》卷一 · 通書 · 聖學第二十、公明第二十一 · 明與疑 | [`clarityInConduct`](../corpus/chapters/SongMing.lean#L304) |
+| SMR-040 | [文章从动人到流传](texts/SongMing.md#smr-040) | 《周元公集》卷一 · 通書 · 文辭第二十八 · 美与传 | [`writingTravels`](../corpus/chapters/SongMing.lean#L311) |
+| SMR-041 | [文辞传开之后的两位读者](texts/SongMing.md#smr-041) | 《周元公集》卷一 · 通書 · 文辭第二十八 · 贤者与不贤者 | [`readersMayDiffer`](../corpus/chapters/SongMing.lean#L319) |
+
+## 張載 · 《正蒙》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-042 | [无形时离明何以不得施](texts/SongMing.md#smr-042) | 《正蒙》太和篇第一 · 離明段 · 氣聚與不聚 | [`noFormNoSight`](../corpus/chapters/SongMing.lean#L326) |
+| SMR-043 | [气聚复散的历程与离明所及](texts/SongMing.md#smr-043) | 《正蒙》太和篇第一 · 聚散、離明兩段 · 幽明之故 | [`qiBeyondVisibility`](../corpus/chapters/SongMing.lean#L332) |
+| SMR-044 | [由清说到神的中间一步](texts/SongMing.md#smr-044) | 《正蒙》太和篇第一 · 清濁段 · 太虛與神 | [`clarityAndObstruction`](../corpus/chapters/SongMing.lean#L345) |
+| SMR-045 | [从两端的作用回看一的可见](texts/SongMing.md#smr-045) | 《正蒙》太和篇第一 · 兩體段 · 一與兩 | [`unityShownInUse`](../corpus/chapters/SongMing.lean#L355) |
+| SMR-046 | [一的显现与一的存在](texts/SongMing.md#smr-046) | 《正蒙》太和篇第一 · 兩體段、感通段 · 不有兩則無一 | [`hiddenUnity`](../corpus/chapters/SongMing.lean#L361) |
+
+## 朱熹 · 《大學章句》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-047 | [知尽时的意可实与意已实](texts/SongMing.md#smr-047) | 《四書章句集註》維基文庫點校本，大學章句 · 經一章「意既實」句注、傳第六章末注 | [`possibleStepsApart`](../corpus/chapters/SongMing.lean#L366) |
+| SMR-048 | [独知之处的实与不实](texts/SongMing.md#smr-048) | 《四書章句集註》維基文庫點校本，大學章句 · 傳第六章 · 慎獨注 | [`aloneWithAnIntention`](../corpus/chapters/SongMing.lean#L383) |
+| SMR-049 | [掩恶之举透露的所知](texts/SongMing.md#smr-049) | 《四書章句集註》維基文庫點校本，大學章句 · 傳第六章 · 小人閒居句注 | [`concealmentDisclosesKnowledge`](../corpus/chapters/SongMing.lean#L390) |
+| SMR-050 | [朱注在有情与失正之间补入的察](texts/SongMing.md#smr-050) | 《四書章句集註》維基文庫點校本，大學章句 · 傳第七章 · 忿懥等四者注 | [`emotionAndAttention`](../corpus/chapters/SongMing.lean#L398) |
+| SMR-051 | [偏于所亲怎样影响齐家](texts/SongMing.md#smr-051) | 《四書章句集註》維基文庫點校本，大學章句 · 傳第八章 · 親愛等五者注與章末 | [`partialityAtHome`](../corpus/chapters/SongMing.lean#L407) |
+
+## 王守仁 · 《大學問》
+
+| ID | Argument | Reference | Proof |
+| --- | --- | --- | --- |
+| SMR-052 | [从孝之明德回读亲及天下人之父](texts/SongMing.md#smr-052) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 親民問 · 親父與孝 | [`filialConcernExtends`](../corpus/chapters/SongMing.lean#L415) |
+| SMR-053 | [心安以后所虑的每一件事](texts/SongMing.md#smr-053) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 知止問 · 由安至慮 | [`attentionInDailyLife`](../corpus/chapters/SongMing.lean#L423) |
+| SMR-054 | [树干与树梢同属一木](texts/SongMing.md#smr-054) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 本末問 · 榦與梢 | [`oneTree`](../corpus/chapters/SongMing.lean#L434) |
+| SMR-055 | [意已诚时可以指明的那件事](texts/SongMing.md#smr-055) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 格致誠正問 · 物與實為實去 | [`sincereInThisMatter`](../corpus/chapters/SongMing.lean#L444) |
+| SMR-056 | [从实为实去无不尽到意诚](texts/SongMing.md#smr-056) | 《王文成全書》四庫本卷二十六，錢德洪錄 · 格致誠正問 · 無有乎不盡 | [`fulfilledInEveryMatter`](../corpus/chapters/SongMing.lean#L457) |
 
 ## Kant · Systematic Unity in Kant’s Three Critiques
 

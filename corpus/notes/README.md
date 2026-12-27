@@ -2,7 +2,7 @@
 
 [十七篇著述与体系](../systems/README.md) · [编号总表](index.csv) · [原有定理名与定位对照](../data/reading_index.csv) · [校读证明逐条读法](COMPANION.md) · [公理清单](axioms.csv) · [4,737 条回译评阅](../NUMBERED_REVIEW.md) · [校读证明的两轮复核](../COMPANION_REVIEW.md)
 
-本编把 4,737 条命题按上下文排成 1,969 组。四位数字沿用基础库次序，字母开头的分章号按[分章对照表](../../catalog/INDEX.md)查找。[中国哲学三章](../../catalog/CHINESE.md)另收 157 条。C01 至 C56 是基础库的选例。康德专题的 [Q01 至 Q21](../../studies/kant/correspondence/Index.md) 另编。
+本编把 4,737 条命题按上下文排成 1,969 组。四位数字沿用基础库次序，字母开头的分章号按[分章对照表](../../catalog/INDEX.md)查找。[中国哲学三章](../../catalog/CHINESE.md)另收 233 条。C01 至 C56 是基础库的选例。康德专题的 [Q01 至 Q21](../../studies/kant/correspondence/Index.md) 另编。
 
 每组先给版本和定位，接着说明原段中的例子或推理。每条再按公式给出中文读法，并列出该模型的取值、假定或未及之处。短引只供检索。有些地方保留原版的异文或排印错误。《概念文字》的图式可按式号和页图核对。[1150](entries/05-Enz.md#1150) 是本项目的辅助引理，没有另立一段黑格尔原文。
 

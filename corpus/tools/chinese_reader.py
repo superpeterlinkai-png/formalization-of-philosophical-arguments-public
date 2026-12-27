@@ -76,7 +76,7 @@ def add_chinese(articles, cards, index, ids, snippet, web):
                                source=r["source_url"], quote=r["source_words"], context=r["source_reading"],
                                claim=r["back_translation"], limit=r["scope_note"])
                 if name == "Daodejing":
-                    url, label = catalog.print_opening(int(key[-3:]))
+                    url, label = catalog.print_opening(catalog.chapter_number(r))
                     reading["scan"] = dict(url=url, label=label)
                 cards[ref] = dict(id=key, title=proof["name"], author=name, group="分章对照", reading=reading,
                                   href=web + "catalog/texts/" + name + ".md#" + key.lower(),
@@ -85,7 +85,7 @@ def add_chinese(articles, cards, index, ids, snippet, web):
                                   **snippet(path, proof["line"]))
                 index[name].append(ref)
                 ids[key] = ref
-        require(keys == [r["id"] for r in rows], name + " entries")
+        require(sorted(keys) == [r["id"] for r in rows], name + " entries")
         for k in keys:
             for p in cards[ids[k]]["uses"]:
                 cards[ids[p]].setdefault("later", []).append(k)
@@ -95,5 +95,5 @@ def add_chinese(articles, cards, index, ids, snippet, web):
             for ref in re.findall(r'data-key="([^"]+)"', a["body"]):
                 require(ref in cards, ref)
     count = sum(len(index[k]) for k in NAMES)
-    require(count == 157, "Update the Chinese concordance totals")
+    require(count == 233, "Update the Chinese concordance totals")
     print(count, "Chinese chapter entries in the reader")

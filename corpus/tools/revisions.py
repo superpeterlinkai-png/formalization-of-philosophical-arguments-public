@@ -65,7 +65,8 @@ def report():
     han = {q["id"]: (q,f.stem) for f in (ROOT.parent / "catalog/chapters").glob("*.jsonl")
            if f.stem in {"Analects","Daodejing","SongMing"}
            for q in map(json.loads, f.read_text(encoding="utf8").splitlines())}
-    require(set(han) == set(records["chapter"]), "Chinese references")
+    require(len(records["chapter"]) == 157 and records["chapter"].keys() <= han.keys(),
+            "Chinese references in the original review")
     doc = ["# 从原文重读命题与证明", "",
            "[黑格尔篇](systems/Hegel.md) · [《精神现象学》第四章](https://www.hegel-system.de/de/werke/03/03-01.htm#absatz-173) · "
            "[维勒曼篇](systems/Velleman.md) · [2015 年增订第二版](https://doi.org/10.11647/OBP.0086) · "

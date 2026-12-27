@@ -6,13 +6,13 @@
 
 **[中國哲學導讀](catalog/CHINESE.md)** · [原典版本與篇章定位](catalog/SOURCES.md#chinese-texts) · [論證索引](catalog/INDEX.md)
 
-157 條選例逐一對照原典、形式邏輯、中文回譯與 Lean 4 證明。展開每條末尾的完整證明，即可回查所用的前提。
+233 條選例逐一對照原典、形式邏輯、中文回譯與 Lean 4 證明。展開每條末尾的完整證明，即可回查所用的前提。
 
 | 原典與作者 | 選錄範圍 | Lean 4 |
 | --- | --- | --- |
-| 老子 · [《道德經》](catalog/texts/Daodejing.md) | 王弼本 81 章，每章一例 | [Daodejing.lean](corpus/chapters/Daodejing.lean) |
-| 孔子及弟子 · [《論語》](catalog/texts/Analects.md) | 20 篇，選取 39 章，分為 40 條 | [Analects.lean](corpus/chapters/Analects.lean) |
-| [宋明理學](catalog/texts/SongMing.md) | 36 條 · [周敦頤](catalog/texts/SongMing.md#smr-001) · [張載](catalog/texts/SongMing.md#smr-009) · [朱熹](catalog/texts/SongMing.md#smr-016) · [王守仁（王陽明）](catalog/texts/SongMing.md#smr-026) | [SongMing.lean](corpus/chapters/SongMing.lean) |
+| 老子 · [《道德經》](catalog/texts/Daodejing.md) | 王弼本 81 章，經文與注文共 101 條 | [Daodejing.lean](corpus/chapters/Daodejing.lean) |
+| 孔子及弟子 · [《論語》](catalog/texts/Analects.md) | 20 篇 75 章，共 76 條。〈學而〉與〈為政〉逐章對讀 | [Analects.lean](corpus/chapters/Analects.lean) |
+| [宋明理學](catalog/texts/SongMing.md) | 56 條 · [周敦頤](catalog/texts/SongMing.md#smr-001) · [張載](catalog/texts/SongMing.md#smr-009) · [朱熹](catalog/texts/SongMing.md#smr-016) · [王守仁（王陽明）](catalog/texts/SongMing.md#smr-026) | [SongMing.lean](corpus/chapters/SongMing.lean) |
 
 **選讀**　[萬物生於有，有生於無](catalog/texts/Daodejing.md#ddj-040) · [孔子論正名](catalog/texts/Analects.md#lyu-025) · [朱熹論窮理與豁然貫通](catalog/texts/SongMing.md#smr-022) · [王陽明答徐愛論知孝](catalog/texts/SongMing.md#smr-027)
 
@@ -20,7 +20,7 @@
 
 [十七位哲學家的著作與論證](corpus/systems/README.md) · [4,737 條逐條核讀](corpus/notes/README.md) · [離線讀本](corpus/systems/Reader.zip) · [4,737 條回譯評閱](corpus/NUMBERED_REVIEW.md) · [讀本回譯評閱](corpus/READER_REVIEW.md)
 
-十七篇中文長文從著作裡的例子、術語和推理，追索各時期的思想。例如[維根斯坦](corpus/systems/Wittgenstein.md)一篇從早期書評讀到後期筆記，[馬克思](corpus/systems/Marx.md)一篇逐步核算工時、工資與價格。文中的 548 項重構可逐項對讀原典、中文解釋、符號式、回譯和 Lean 證明。另有 4,391 條基礎定理和七章 346 條命題的逐條核讀。離線讀本同收[中國哲學三章](catalog/CHINESE.md)的 157 條。解壓縮後以瀏覽器開啟 `Reader.html`，可按編號、原句或定理名查閱全部 4,894 條、各篇正文與補充證明。
+十七篇中文長文從著作裡的例子、術語和推理，追索各時期的思想。例如[維根斯坦](corpus/systems/Wittgenstein.md)一篇從早期書評讀到後期筆記，[馬克思](corpus/systems/Marx.md)一篇逐步核算工時、工資與價格。文中的 548 項重構可逐項對讀原典、中文解釋、符號式、回譯和 Lean 證明。另有 4,391 條基礎定理和七章 346 條命題的逐條核讀。離線讀本同收[中國哲學三章](catalog/CHINESE.md)的 233 條。解壓縮後以瀏覽器開啟 `Reader.html`，可按編號、原句或定理名查閱全部 4,970 條、各篇正文與補充證明。
 
 [原文、回譯與 Lean 對讀](corpus/SEMANTICS.md) · 56 個案例中，修訂前有 55 個在原樣回譯的評閱中均獲判一致。這項同模型盲測只比較中文回譯和符號式。
 
@@ -41,7 +41,7 @@
 
 [萊布尼茨](catalog/texts/Leibniz.md) · [大衛・休謨](catalog/texts/Hume.md) · [胡塞爾](catalog/texts/Husserl.md) · [原有選例](catalog/texts/Corpus.md) · [原典版本](catalog/SOURCES.md)
 
-[論證索引](catalog/INDEX.md)收錄主專案 559 條選例，可對讀原典、形式邏輯與 Lean 4 聲明。[論證結構圖](catalog/STRUCTURE.md)分列原典中的問題脈絡與證明之間的依賴。其中十個專章共 503 條，逐一比對公式與定理類型。
+[論證索引](catalog/INDEX.md)收錄主專案 635 條選例，可對讀原典、形式邏輯與 Lean 4 聲明。[論證結構圖](catalog/STRUCTURE.md)分列原典中的問題脈絡與證明之間的依賴。其中十個專章共 579 條，逐一比對公式與定理類型。
 
 [《倫理學》逐條對照](catalog/ETHICA.md)收錄五部 259 條命題與 111 條基礎條目，依拉丁文定位，給出形式表達與 Lean 定義。[斯賓諾莎專章](catalog/texts/Spinoza.md)另列 134 項選定的條件推導、模型與反例。[命題檢驗](catalog/ETHICA.md#tests-of-the-displayed-formulae)標出哪些結果在所列前提下推出該條公式，哪些是由此引出的推論，哪些是檢驗前提是否充分的反模型。這些檢驗另計。
 

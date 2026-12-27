@@ -1,12 +1,12 @@
 # Philosophical arguments in Lean 4
 
-[中國哲學 · 157 entries](../catalog/CHINESE.md) · [道德經](../catalog/texts/Daodejing.md) · [論語](../catalog/texts/Analects.md) · [宋明理學](../catalog/texts/SongMing.md)
+[中國哲學 · 233 entries](../catalog/CHINESE.md) · [道德經](../catalog/texts/Daodejing.md) · [論語](../catalog/texts/Analects.md) · [宋明理學](../catalog/texts/SongMing.md)
 
 [十七位哲学家的著作与论证](systems/README.md) · [4,737 条逐条核读](notes/README.md) · [校读证明逐条读法](notes/COMPANION.md) · [校读证明的复核](COMPANION_REVIEW.md) · [按条目合并的两轮判读](FOLLOWUP_REVIEW.md) · [正文检验与附证](systems/VARIANTS.md) · [离线读本](systems/Reader.zip) · [编号命题初读](NUMBERED_REVIEW.md) · [4,737 条回译复核](RETAINED_REVIEW.md) · [读本回译评阅](READER_REVIEW.md) · [同题两次判读](REPEATED_REVIEW.md)
 
 ## Reading the works
 
-The [Chinese essays](systems/README.md) trace the roles of examples and arguments in seventeen bodies of writing. The [commentary](notes/README.md) places each of the 4,737 numbered claims in a passage or a mathematical construction. Its 1,969 groups share local context. The [parallel readings](systems/README.md) give a separate set of 548 tests from the essays. Each distinguishes the words at the cited place, the proposed reading, the symbolic claim, its back-translation and the limits of the model. The linked proof includes its assumptions. The [supplementary notes](notes/README.md#从原段到补充证明) examine further passages and the assumptions of their proofs. Unzip [Reader.zip](systems/Reader.zip) and open `Reader.html` to search the essays and all 4,894 numbered entries, including the [157 Chinese philosophy readings](../catalog/CHINESE.md).
+The [Chinese essays](systems/README.md) trace the roles of examples and arguments in seventeen bodies of writing. The [commentary](notes/README.md) places each of the 4,737 numbered claims in a passage or a mathematical construction. Its 1,969 groups share local context. The [parallel readings](systems/README.md) give a separate set of 548 tests from the essays. Each distinguishes the words at the cited place, the proposed reading, the symbolic claim, its back-translation and the limits of the model. The linked proof includes its assumptions. The [supplementary notes](notes/README.md#从原段到补充证明) examine further passages and the assumptions of their proofs. Unzip [Reader.zip](systems/Reader.zip) and open `Reader.html` to search the essays and all 4,970 numbered entries, including the [233 Chinese philosophy readings](../catalog/CHINESE.md).
 
 Follow the [numbered propositions in the *Tractatus*](notes/Tractatus-lines.md) through the 1921, 1922 and 1933 editions, or compare [Hegel's account of orbital motion](systems/Hegel.md) with Newton's construction. The [editorial note](EDITORIAL.md) describes changes to both text and proof. [Semantic review](SEMANTICS.md) records the denominators and the wording used in each reading exercise.
 
@@ -26,7 +26,7 @@ The article **What a Record Leaves Open** develops one argument. The companion *
 
 [Leibniz](../catalog/texts/Leibniz.md) · [Hume](../catalog/texts/Hume.md) · [Husserl](../catalog/texts/Husserl.md) · [C01–C56](../catalog/texts/Corpus.md)
 
-The [ten chapters](chapters/README.md) extend the main corpus. Each comparison page links the passage to a typed formula and the precise Lean source line. The 503 chapter claims and four additional tests have a [separate audit](chapters/axioms.csv). The counts below describe the original edition and its paper.
+The [ten chapters](chapters/README.md) extend the main corpus. Each comparison page links the passage to a typed formula and the precise Lean source line. The 579 chapter claims and four additional tests have a [separate audit](chapters/axioms.csv). The counts below describe the original edition and its paper.
 
 ## Read a proof
 
@@ -84,7 +84,7 @@ The second command builds the base library. The third re-elaborates the separate
 | --- | ---: | ---: | ---: |
 | Base corpus, 17 modules | 4,391 | 2,690 | 1,701 |
 | Article module, including helper results | 37 | 9 | 28 |
-| [Chapters](chapters/axioms.csv), including four related results | 507 | 377 | 130 |
+| [Chapters](chapters/axioms.csv), including four related results | 583 | 449 | 134 |
 | [Companion proofs and readings](notes/COMPANION.md) | 1,219 | 541 | 678 |
 | [Essay proofs](systems/axioms.csv), including both tests for each of 35 alterations | 618 | 355 | 263 |
 

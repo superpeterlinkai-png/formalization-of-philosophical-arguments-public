@@ -409,4 +409,307 @@ theorem learningAndKnowingRites (M J R T W K L : Prop)
   have second := priorConditions W K L T words study
   exact ⟨first.1,fun t => ⟨second.2 t,first.2 t⟩,second.1⟩
 
+-- LYU-041 · 學而第一 一之三 · 「鲜矣仁」的分量
+theorem scarcityAndAbsence (k : Nat) :
+    ∃ a b : Nat, 0 < a ∧ k * a < b ∧ a ≠ 0 := by
+  refine ⟨1, k+1, by decide, ?_, by decide⟩
+  simpa only [Nat.mul_one] using (Nat.lt_succ_self k)
+
+-- LYU-042 · 學而第一 一之四 · 曾子每日所省的三件事
+theorem dailyReview (D : Type) (Z X L : D → Prop) (Q : D → Prop → Prop)
+    (review : ∀ d, Q d (Z d) ∧ Q d (X d) ∧ Q d (L d)) :
+    ∀ d, Z d ∨ X d ∨ L d → ∃ p : Prop, Q d p ∧ p := by
+  intro d failure
+  obtain ⟨z,x,l⟩ := review d
+  rcases failure with a | b | c
+  · exact ⟨_,z,a⟩
+  · exact ⟨_,x,b⟩
+  · exact ⟨_,l,c⟩
+
+-- LYU-043 · 學而第一 一之五 · 一次失时的征役
+theorem leviesInSeason (E : Type) (U T : E → Prop) (G : Prop)
+    (season : G → ∀ e, U e → T e) :
+    (∃ e, U e ∧ ¬ T e) → ¬ G := by
+  rintro ⟨e,u,n⟩ g
+  exact n (season g e u)
+
+-- LYU-044 · 學而第一 一之六 · 行有余力时的学文之责
+theorem spareEnergy (A S W : Prop)
+    (done : A)
+    (rule : A ∧ S → W) :
+    (¬ W → ¬ S) ∧ ∃ s w : Prop, (A ∧ s → w) ∧ ¬ s ∧ w := by
+  exact ⟨fun n spare => n (rule ⟨done,spare⟩),False,True,fun _ => trivial,id,trivial⟩
+
+-- LYU-045 · 學而第一 一之七 · 子夏据以肯定一个人学过的四项表现
+theorem zixiasAssessment (P : Type) (V F R T N J : P → Prop)
+    (criteria : ∀ p, V p ∧ F p ∧ R p ∧ T p → J p) :
+    (∃ p, (V p ∧ F p ∧ R p ∧ T p) ∧ N p) → ¬ ∀ p, N p → ¬ J p := by
+  rintro ⟨p,acts,report⟩ exclude
+  exact exclude p report (criteria p acts)
+
+-- LYU-046 · 學而第一 一之八 · 「勿惮改」落在已犯的过失上
+theorem notFearingAmendment (X : Type) (M H C : X → Prop)
+    (resolve : ∀ x, M x → ¬ H x) :
+    ((∀ x, M x → ¬ H x → C x) → ∀ x, M x → C x) ∧ ∃ m h c : Prop, (m → ¬ h) ∧ m ∧ ¬ h ∧ ¬ c := by
+  exact ⟨fun act x m => act x m (resolve x m),True,False,False,fun _ => id,trivial,id,id⟩
+
+-- LYU-047 · 學而第一 一之九 · 慎终与追远合在一起的效力
+theorem careForTheDeparted (S R H : Prop)
+    (effect : S ∧ R → H)
+    (lack : ¬ H) :
+    ¬ (S ∧ R) ∧ (S → ¬ R) ∧ (R → ¬ S) := by
+  have missing : ¬ (S ∧ R) := fun both => lack (effect both)
+  exact ⟨missing,fun s r => missing ⟨s,r⟩,fun r s => missing ⟨s,r⟩⟩
+
+-- LYU-048 · 學而第一 一之十 · 子贡怎样回答夫子闻政的由来
+theorem hearingAboutGovernment :
+    ∃ V H Q : Bool → Prop, (∀ x, V x → H x) ∧ (V false ∧ H false ∧ Q false) ∧ (V true ∧ H true ∧ ¬ Q true) := by
+  exact ⟨fun _ => True, fun _ => True, fun x => x = false, fun _ h => h,
+    ⟨trivial, trivial, rfl⟩, trivial, trivial, fun h => Bool.false_ne_true h.symm⟩
+
+-- LYU-049 · 學而第一 一之十一 · 三年之内父道的连续性
+theorem throughoutThreeYears (T : Type) (C : T → Prop) (F : Prop)
+    (criterion : (∀ t, ¬ C t) → F) :
+    (¬ (∃ t, C t) → F) ∧ (¬ F → ∃ t, C t) := by
+  have enough : ¬ (∃ t, C t) → F := fun n => criterion fun t c => n ⟨t,c⟩
+  exact ⟨enough, fun no => Classical.byContradiction fun n => no (enough n)⟩
+
+-- LYU-050 · 學而第一 一之十二 · 求和时礼的节制
+theorem measureInSeekingHarmony (H L P : Prop)
+    (limit : H → ¬ L → ¬ P) :
+    H → P → L := by
+  intro h p
+  exact Classical.byContradiction fun n => limit h n p
+
+-- LYU-051 · 學而第一 一之十三 · 许下的这一句话能否践履
+theorem keepingThisPromise (X : Type) (Y K D : X → Prop)
+    (fit : ∀ x, Y x → K x)
+    (openCase : ∃ x, Y x ∧ ¬ D x) :
+    (∃ x, K x ∧ ¬ D x) ∧ ¬ (∀ x, Y x → D x) := by
+  obtain ⟨x,y,n⟩ := openCase
+  exact ⟨⟨x,fit x y,n⟩,fun all => n (all x y)⟩
+
+-- LYU-052 · 學而第一 一之十四 · 就有道者求正的这一环
+theorem seekingCorrection (P : Type) (D R : P → Prop) (A L : Prop)
+    (mark : A → ∀ p, D p → R p → L) :
+    A → (∃ p, D p ∧ R p) → L := by
+  intro a
+  exact (whatWasLearnedAndPractised P D R L).mp (mark a)
+
+-- LYU-053 · 學而第一 一之十五 · 子贡从「可也」听出尚可进益
+theorem acceptableAndSurpassable (X : Type) (a b : X) (K : X → Prop) (B : X → X → Prop)
+    (accepted : K a)
+    (comparison : B b a)
+    (strict : ∀ x, ¬ B x x) :
+    a ≠ b ∧ ∃ x, K x ∧ ∃ y, B y x := by
+  refine ⟨?_,a,accepted,b,comparison⟩
+  intro eq
+  exact strict b (eq ▸ comparison)
+
+-- LYU-054 · 學而第一 一之十六 · 两次「不知」中谁在知人
+theorem directionOfConcern (P : Type) (i j : P) (W : P → P → Prop)
+    (release : ¬ W j i)
+    (attend : W i j) :
+    i ≠ j ∧ ¬ (∀ x y, W x y → W y x) := by
+  refine ⟨?_,fun symmetric => release (symmetric i j attend)⟩
+  intro eq
+  subst j
+  exact release attend
+
+-- LYU-055 · 爲政第二 二之一 · 众星所拱的同一北辰
+theorem towardThePole (S P : Type) (b : S) (k : P) (f : S → P) (A : S → Prop) (R : S → S → Prop) (H : P → P → Prop)
+    (pole : f b = k)
+    (stars : ∀ x, A x → R x b)
+    (analogy : ∀ x y, R x y → H (f x) (f y)) :
+    ∀ p, (∃ x, A x ∧ f x = p) → H p k := by
+  rintro p ⟨x,a,rfl⟩
+  rw [← pole]
+  exact analogy x b (stars x a)
+
+-- LYU-056 · 爲政第二 二之二 · 以一言概括一部诗集
+theorem onePhraseForTheOdes (X : Type) (G B I W R : X → Prop)
+    (casesOfVerse : ∀ x, G x ∨ B x)
+    (move : ∀ x, G x → I x)
+    (warn : ∀ x, B x → W x)
+    (aim : ∀ x, I x ∨ W x → R x) :
+    ∀ x, R x := by
+  intro x
+  apply aim x
+  exact (casesOfVerse x).elim (fun g => Or.inl (move x g)) (fun b => Or.inr (warn x b))
+
+-- LYU-057 · 爲政第二 二之三 · 从民知耻辨别两种治效
+theorem twoOutcomesOfGovernance (X : Type) (P D M S G : X → Prop)
+    (penalty : ∀ x, P x → M x ∧ ¬ S x)
+    (virtue : ∀ x, D x → S x ∧ G x) :
+    ∀ x y, P x → D y → x ≠ y ∧ M x ∧ G y := by
+  intro x y p d
+  obtain ⟨m,n⟩ := penalty x p
+  obtain ⟨s,g⟩ := virtue y d
+  exact ⟨fun eq => n (eq.symm ▸ s),m,g⟩
+
+-- LYU-058 · 爲政第二 二之四 · 「吾」所限定的七十岁
+theorem atSeventy :
+    ∃ C : Bool → Nat → Prop, C false 70 ∧ ¬ (∀ x, C x 70) := by
+  exact ⟨fun x age => x = false ∧ age = 70,⟨rfl,rfl⟩,
+    fun all => Bool.false_ne_true (all true).1.symm⟩
+
+-- LYU-059 · 爲政第二 二之五 · 樊迟追问后「无违」所指的礼
+theorem whatNoViolationCovers (S B R W O : Prop)
+    (rites : W → S ∧ B ∧ R) :
+    O ∧ ¬ R → ¬ W ∧ ¬ (O → W) := by
+  rintro ⟨obey,lack⟩
+  have no : ¬ W := fun w => lack (rites w).2.2
+  exact ⟨no,fun enough => no (enough obey)⟩
+
+-- LYU-060 · 爲政第二 二之六 · 父母所忧的「唯」字
+theorem theParentsWorry (X : Type) (W D F : X → Prop)
+    (only : ∀ x, W x → D x)
+    (distinguish : ∀ x, F x → ¬ D x) :
+    ¬ (∃ x, F x ∧ W x) ∧ ((∃ x, W x) → ∃ x, D x ∧ W x) := by
+  constructor
+  · rintro ⟨x,f,w⟩
+    exact distinguish x f (only x w)
+  · rintro ⟨x,w⟩
+    exact ⟨x,only x w,w⟩
+
+-- LYU-061 · 爲政第二 二之七 · 子游问孝时「敬」的判别作用
+theorem respectWhileProviding (Y J B F : Prop)
+    (question : Y → ¬ J → ¬ B)
+    (mark : F → B) :
+    Y → (F → J) ∧ (¬ J → ¬ F) := by
+  intro y
+  have need := measureInSeekingHarmony Y J B question y
+  exact ⟨fun f => need (mark f),fun n f => n (need (mark f))⟩
+
+-- LYU-062 · 爲政第二 二之八 · 孔子答子夏时所举的服劳与奉食
+theorem servingWithAnExpression (L M C F : Prop)
+    (expression : L ∧ M → ¬ C → ¬ F) :
+    (L ∧ M → F → C) ∧ ∃ l m c f : Prop, (l ∧ m → ¬ c → ¬ f) ∧ l ∧ m ∧ ¬ c ∧ ¬ f := by
+  refine ⟨measureInSeekingHarmony (L ∧ M) C F expression,True,True,False,False,?_,trivial,trivial,id,id⟩
+  exact fun _ _ => id
+
+-- LYU-063 · 爲政第二 二之九 · 颜回退下以后的表现
+theorem yanHuiAfterTheConversation (P : Type) (h : P) (Q E F : P → Prop)
+    (appearance : Q h)
+    (later : E h)
+    (test : ∀ p, E p → ¬ F p) :
+    ¬ F h ∧ ¬ (∀ p, Q p → F p) := by
+  have result := test h later
+  exact ⟨result,fun rule => result (rule h appearance)⟩
+
+-- LYU-064 · 爲政第二 二之十 · 视、观、察都落在同一人身上
+theorem inspectingOnePerson (P : Type) (A B C H : P → Prop)
+    (expose : ∀ p, A p → B p → C p → ¬ H p) :
+    (∀ p, A p ∧ B p ∧ H p → ¬ C p) ∧ ((∃ p, A p ∧ B p ∧ H p) → ¬ (∀ p, A p → B p → ¬ H p)) := by
+  constructor
+  · rintro p ⟨a,b,h⟩ c
+    exact expose p a b c h
+  · rintro ⟨p,a,b,h⟩ rule
+    exact rule p a b h
+
+-- LYU-065 · 爲政第二 二之十一 · 温故所得的新知
+theorem reviewAndDiscovery (X N : Type) (T : X → Prop) (K : X → N → Prop) (M : Prop)
+    (teacher : ∀ x n, T x → K x n → M) :
+    (∃ n x, T x ∧ K x n) → M := by
+  rintro ⟨n,pair⟩
+  exact (whatWasLearnedAndPractised X T (fun x => K x n) M).mp
+    (fun x => teacher x n) pair
+
+-- LYU-066 · 爲政第二 二之十二 · 君子的才用不限于一端
+theorem moreThanOneUse :
+    ∃ A : Nat → Prop, (∃ x y, x ≠ y ∧ A x ∧ A y) ∧ (∃ z, ¬ A z) ∧ ¬ (∀ x, A x) := by
+  refine ⟨fun x => x < 2,⟨0,1,by decide,by decide,by decide⟩,⟨2,by decide⟩,?_⟩
+  exact fun all => Nat.lt_irrefl 2 (all 2)
+
+-- LYU-067 · 爲政第二 二之十三 · 所言的那件事先已行过
+theorem deedsPrecedeTheSameWords (X : Type) (D S : X → Nat → Prop)
+    (order : ∀ x t, S x t → ∃ s, s < t ∧ D x s) :
+    ∀ x t, (∀ s, D x s → t ≤ s) → ¬ S x t := by
+  intro x t later say
+  obtain ⟨s,lt,d⟩ := order x t say
+  exact (Nat.not_lt_of_ge (later s d)) lt
+
+-- LYU-068 · 爲政第二 二之十四 · 周、比与亲厚的范围
+theorem scopeOfZhouAndBi (X : Type) (J Xr W B : X → Prop)
+    (noble : ∀ x, J x → W x ∧ ¬ B x)
+    (petty : ∀ x, Xr x → B x ∧ ¬ W x) :
+    ∀ x, (J x → ¬ Xr x) ∧ ((¬ W x ∧ ¬ B x) → ¬ (J x ∨ Xr x)) := by
+  intro x
+  constructor
+  · exact fun j p => (noble x j).2 (petty x p).1
+  · exact fun n h => h.elim (fun j => n.1 (noble x j).1) (fun p => n.2 (petty x p).1)
+
+-- LYU-069 · 爲政第二 二之十六 · 范氏以治木石解「攻」
+theorem studyingAndEncountering :
+    ∃ S E H : Bool → Prop, (∃ x, S x) ∧ (∀ x, S x → E x) ∧
+      (∀ x, S x → H x) ∧ ¬ (∀ x, E x → H x) := by
+  exact ⟨fun x => x = false, fun _ => True, fun x => x = false,
+    ⟨false,rfl⟩, fun _ _ => trivial, fun _ h => h,
+    fun all => Bool.false_ne_true (all true trivial).symm⟩
+
+-- LYU-070 · 爲政第二 二之十八 · 「慎言其余」与「慎行其余」
+theorem whatRemainsOfHearingAndSeeing (X : Type) (H D S V R A : X → Prop) (M N U P L : Prop)
+    (speech : M → (∀ x, H x → ¬ D x → S x) → U)
+    (deed : N → (∀ x, V x → ¬ R x → A x) → P)
+    (livelihood : U → P → L) (m : M) (n : N)
+    (say : ∀ x, H x ∧ ¬ D x → S x) (act : ∀ x, V x ∧ ¬ R x → A x) :
+    U ∧ P ∧ L := by
+  have u := speech m (fun x h d => say x ⟨h,d⟩)
+  have p := deed n (fun x v r => act x ⟨v,r⟩)
+  exact ⟨u,p,livelihood u p⟩
+
+-- LYU-071 · 爲政第二 二之十九 · 哀公问民服与举措的对象
+theorem appointmentsAndAssent (J K F : Prop) (straight : J → F) (crooked : K → ¬ F) :
+    (F → ¬ K) ∧ (¬ F → ¬ J) ∧ ((J ∨ K) → (F ↔ J)) := by
+  refine ⟨fun f k => crooked k f, fun n j => n (straight j), ?_⟩
+  intro both
+  exact ⟨fun f => both.elim id (fun k => False.elim (crooked k f)),straight⟩
+
+-- LYU-072 · 爲政第二 二之二十 · 「举善」之后还须读到「教不能」
+theorem encouragementIncludesTeaching (Z C G T R L E : Prop)
+    (respect : Z → R) (loyalty : C → L) (exhort : G ∧ T → E) (z : Z) (c : C) (g : G) :
+    R ∧ L ∧ (T → E) ∧ (¬ E → ¬ T) := by
+  have step : T → E := fun t => exhort ⟨g,t⟩
+  exact ⟨respect z,loyalty c,step,fun n t => n (step t)⟩
+
+-- LYU-073 · 爲政第二 二之二一 · 「是亦为政」容纳的行事
+theorem governingBeyondAppointment (X : Type) (F A P O : X → Prop)
+    (also : ∀ x, F x → A x → P x) (caseAtHand : ∃ x, F x ∧ A x ∧ ¬ O x) :
+    (∃ x, P x ∧ ¬ O x) ∧ ¬ (∀ x, P x → O x) := by
+  obtain ⟨x,f,a,n⟩ := caseAtHand
+  have p := also x f a
+  exact ⟨⟨x,p,n⟩,fun all => n (all x p)⟩
+
+-- LYU-074 · 爲政第二 二之二二 · 大车、小车与「不知其可」
+theorem missingFastenings (D X N Y T K : Prop)
+    (large : D → N) (small : X → Y)
+    (analogy : (¬ N → ¬ D) → (¬ Y → ¬ X) → ¬ T → ¬ K) :
+    (¬ N → ¬ D) ∧ (¬ Y → ¬ X) ∧ (¬ T → ¬ K) := by
+  have a : ¬ N → ¬ D := fun n d => n (large d)
+  have b : ¬ Y → ¬ X := fun y x => y (small x)
+  exact ⟨a,b,analogy a b⟩
+
+-- LYU-075 · 爲政第二 二之二三 · 「其或继周者」与百世的推度
+theorem tracingRitesThroughSuccessions (K I : Nat → Prop) (start : K 0)
+    (step : ∀ n, n < 100 → I n → K n → K (n+1)) :
+    ∀ n, n ≤ 100 → (∀ i, i < n → I i) → K n := by
+  intro n
+  induction n with
+  | zero => exact fun _ _ => start
+  | succ n ih =>
+    intro bound link
+    have before : n ≤ 100 := Nat.le_trans (Nat.le_succ n) bound
+    have known := ih before (fun i h => link i (Nat.lt_succ_of_lt h))
+    exact step n bound (link n (Nat.lt_succ_self n)) known
+
+-- LYU-076 · 爲政第二 二之二四 · 「见义」限定了不为的评断
+theorem seeingBeforeJudgingCourage :
+    ∃ F P V A C : Bool → Prop, (∀ x, F x → P x) ∧
+      (∀ x, V x ∧ ¬ A x → ¬ C x) ∧ (∃ x, F x ∧ V x ∧ ¬ A x) ∧
+      ¬ (∀ x, ¬ A x → ¬ C x) := by
+  refine ⟨fun x => x = false, fun x => x = false, fun x => x = false,
+    fun _ => False, fun x => x = true, fun _ h => h, ?_, ⟨false,rfl,rfl,id⟩, ?_⟩
+  · exact fun _ h c => Bool.false_ne_true (h.1.symm.trans c)
+  · exact fun all => all true id rfl
+
 end Roundtrip.Analects

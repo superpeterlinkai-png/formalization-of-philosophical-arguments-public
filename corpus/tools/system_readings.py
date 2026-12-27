@@ -446,7 +446,7 @@ def dataset():
     supplement = supplementary(cards, index, snippet, WEB, LINK)
     require(chapter_ids.keys().isdisjoint(supplement['ids']), 'Overlapping reading IDs')
     supplement['ids'].update(chapter_ids)
-    require(len(supplement['ids']) == 4894, 'Reading inventory')
+    require(len(supplement['ids']) == 4970, 'Reading inventory')
     from terms import connect
     glossary = connect(cards, snippet)
     from variants import attach

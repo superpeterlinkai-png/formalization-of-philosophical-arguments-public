@@ -2,20 +2,20 @@
 
 [中国哲学导读](../CHINESE.md) · [总索引](../INDEX.md) · [版本](../SOURCES.md) · [形式记号与检查](../../corpus/chapters/README.md) · [Lean 源码](../../corpus/chapters/SongMing.lean)
 
-周敦颐、张载、朱熹、王守仁的八组文本。每条中的量词和符号依本条解释，跨条引用见证明下的链接。
+周敦颐、张载、朱熹、王守仁的八组文本，共 56 条。每条中的量词和符号依本条解释，跨条引用见证明下的链接。
 
 ## 目录
 
 | 章篇 | 条目 |
 | --- | --- |
 | 周敦颐 · 太极图说 | [SMR-001](#smr-001) · [SMR-002](#smr-002) |
-| 周敦颐 · 通书 | [SMR-003](#smr-003) · [SMR-004](#smr-004) · [SMR-005](#smr-005) · [SMR-006](#smr-006) · [SMR-007](#smr-007) · [SMR-008](#smr-008) |
-| 张载 · 正蒙 | [SMR-009](#smr-009) · [SMR-010](#smr-010) · [SMR-011](#smr-011) · [SMR-012](#smr-012) · [SMR-013](#smr-013) |
+| 周敦颐 · 通书 | [SMR-037](#smr-037) · [SMR-038](#smr-038) · [SMR-003](#smr-003) · [SMR-004](#smr-004) · [SMR-005](#smr-005) · [SMR-006](#smr-006) · [SMR-007](#smr-007) · [SMR-039](#smr-039) · [SMR-008](#smr-008) · [SMR-040](#smr-040) · [SMR-041](#smr-041) |
+| 张载 · 正蒙 | [SMR-009](#smr-009) · [SMR-010](#smr-010) · [SMR-042](#smr-042) · [SMR-043](#smr-043) · [SMR-011](#smr-011) · [SMR-012](#smr-012) · [SMR-013](#smr-013) · [SMR-044](#smr-044) · [SMR-045](#smr-045) · [SMR-046](#smr-046) |
 | 张载 · 西铭 | [SMR-014](#smr-014) · [SMR-015](#smr-015) |
 | 朱熹 · 论语集注 | [SMR-016](#smr-016) · [SMR-017](#smr-017) · [SMR-018](#smr-018) · [SMR-019](#smr-019) |
-| 朱熹 · 大学章句 | [SMR-020](#smr-020) · [SMR-021](#smr-021) · [SMR-022](#smr-022) · [SMR-023](#smr-023) · [SMR-024](#smr-024) · [SMR-025](#smr-025) |
+| 朱熹 · 大学章句 | [SMR-024](#smr-024) · [SMR-047](#smr-047) · [SMR-020](#smr-020) · [SMR-021](#smr-021) · [SMR-022](#smr-022) · [SMR-023](#smr-023) · [SMR-025](#smr-025) · [SMR-048](#smr-048) · [SMR-049](#smr-049) · [SMR-050](#smr-050) · [SMR-051](#smr-051) |
 | 王守仁 · 传习录 | [SMR-026](#smr-026) · [SMR-027](#smr-027) · [SMR-028](#smr-028) · [SMR-029](#smr-029) · [SMR-030](#smr-030) · [SMR-031](#smr-031) |
-| 王守仁 · 大学问 | [SMR-032](#smr-032) · [SMR-033](#smr-033) · [SMR-034](#smr-034) · [SMR-035](#smr-035) · [SMR-036](#smr-036) |
+| 王守仁 · 大学问 | [SMR-032](#smr-032) · [SMR-033](#smr-033) · [SMR-034](#smr-034) · [SMR-052](#smr-052) · [SMR-053](#smr-053) · [SMR-054](#smr-054) · [SMR-035](#smr-035) · [SMR-036](#smr-036) · [SMR-055](#smr-055) · [SMR-056](#smr-056) |
 
 表中编号可跳至相应条目。下文各节可展开查看完整证明。
 
@@ -101,6 +101,85 @@ theorem reciprocalRoots {X : Type} (m s : X) (R : X → X → Prop)
   rcases side with rfl | rfl
   · exact ⟨s, Or.inr rfl, distinct, moving, still⟩
   · exact ⟨m, Or.inl rfl, Ne.symm distinct, still, moving⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-037
+
+**从通微回看思的功夫**
+
+周敦頤 · 《周元公集》卷一 · [《周元公集》卷一 · 通書 · 思第九 · 通微](<https://zh.wikisource.org/w/index.php?oldid=1614594>)
+
+> 不思，則不能通微
+
+周敦颐先称“无思”为本，转到学者的功夫时，却把不思列为不能通微的原因。下文从通微追到思，说明学者即便以无不通为期，也得在细微处用心。
+
+**形式逻辑**　必要条件
+
+S 学者用思 · M 能通微 · U 能无不通
+
+~~~text
+∀ S M U : Prop, (¬ S ⟶ ¬ M) ⟶ (U ⟶ M) ⟶ U ⟶ M ∧ ¬ ¬ S
+~~~
+
+**回译**　若不思便不能通微，能无不通又须能通微，则能无不通的学者能通微，也可排除他从未用思。
+
+**范围与前提**　“生于通微”按成就所须的功夫读。S 论学习历程，不能据以要求圣人在每次感通时都先筹算。
+
+用于　[SMR-038 · 睿与通微各在何处成为条件](#smr-038)
+
+[Lean 4 · thoughtAtTheSubtle](../../corpus/chapters/SongMing.lean#L293-L296)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem thoughtAtTheSubtle (S M U : Prop) (loss : ¬ S → ¬ M)
+    (root : U → M) (u : U) : M ∧ ¬ ¬ S := by
+  have m := root u
+  exact ⟨m, fun ns => loss ns m⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-038
+
+**睿与通微各在何处成为条件**
+
+周敦頤 · 《周元公集》卷一 · [《周元公集》卷一 · 通書 · 思第九 · 睿](<https://zh.wikisource.org/w/index.php?oldid=1614594>)
+
+> 不睿，則不能無不通
+
+“不睿”后面跟的是不能无不通。将这句话与“不思”句合读，通微在学习历程中的作用和睿所关涉的通达范围就都保留下来。
+
+**形式逻辑**　条件合读
+
+S 曾用思 · M 能通微 · U 能无不通 · R 睿
+
+~~~text
+∀ S M U R : Prop, (¬ S ⟶ ¬ M) ⟶ (U ⟶ M) ⟶ (¬ R ⟶ ¬ U) ⟶ U ⟶ ¬ ¬ S ∧ ¬ ¬ R
+~~~
+
+**回译**　若不思便不能通微，无不通须通微，不睿便不能无不通，那么已能无不通便可以排除不曾用思，也可以排除不睿。
+
+**范围与前提**　沿用上条对“生于”的读法。用思与睿各取双重否定，所得不包括从一次思虑即可成圣。
+
+调用　[SMR-037 · 从通微回看思的功夫](#smr-037)
+
+[Lean 4 · discernmentAndThought](../../corpus/chapters/SongMing.lean#L299-L301)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem discernmentAndThought (S M U R : Prop) (loss : ¬ S → ¬ M)
+    (root : U → M) (limit : ¬ R → ¬ U) (u : U) : ¬ ¬ S ∧ ¬ ¬ R := by
+  exact ⟨(thoughtAtTheSubtle S M U loss root u).2, fun nr => limit nr u⟩
 ~~~
 
 </details>
@@ -210,7 +289,7 @@ W 无欲 · V 静虚 · D 动直 · M 明 · T 通 · G 公 · P 溥
 
 调用　[SMR-003 · 静虚、明与通](#smr-003) · [SMR-004 · 动直、公与溥](#smr-004)
 
-用于　[SMR-006 · 学圣之要与「庶矣乎」](#smr-006)
+用于　[SMR-006 · 学圣之要与「庶矣乎」](#smr-006) · [SMR-039 · 动静所得的明与公](#smr-039)
 
 [Lean 4 · fourAttainments](../../corpus/chapters/SongMing.lean#L37-L41)　无公理依赖
 
@@ -311,6 +390,48 @@ theorem fairnessAndAbility {X : Type} (A B C : X → Prop)
 
 [篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
 
+## SMR-039
+
+**动静所得的明与公**
+
+周敦頤 · 《周元公集》卷一 · [《周元公集》卷一 · 通書 · 聖學第二十、公明第二十一 · 明與疑](<https://zh.wikisource.org/w/index.php?oldid=1614594>)
+
+> 明不至則疑生。明，無疑也。
+
+〈圣学〉的静虚、动直各有一段推演。紧接的〈公明〉给出两个可辨认的表现。公可以见于待人，明可以从疑惑是否还在看出。
+
+**形式逻辑**　跨章合读
+
+W 无欲 · V 静虚 · D 动直 · M 明 · T 通 · G 公 · P 溥 · B 公于人 · Q 疑
+
+~~~text
+∀ W V D M T G P B Q : Prop, (W ⟶ V ∧ D) ⟶ (V ⟶ M) ⟶ (M ⟶ T) ⟶ (D ⟶ G) ⟶ (G ⟶ P)
+⟶ (G ⟶ B) ⟶ (M ⟶ ¬ Q) ⟶ W ⟶ (T ∧ ¬ Q) ∧ (P ∧ B)
+~~~
+
+**回译**　设无欲使人静虚、动直，静虚而明而通，动直而公而溥。若此公及于他人，此明排除疑惑，无欲者便通而无疑，溥而公于人。
+
+**范围与前提**　把〈圣学〉之公落实为可及人的公，且把两章的明读作同一成就，是合读所用的两项解释。无疑只取作明的后果。
+
+调用　[SMR-005 · 由无欲到明通公溥](#smr-005)
+
+[Lean 4 · clarityInConduct](../../corpus/chapters/SongMing.lean#L304-L308)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem clarityInConduct (W V D M T G P B Q : Prop) (root : W → V ∧ D)
+    (vm : V → M) (mt : M → T) (dg : D → G) (gp : G → P)
+    (others : G → B) (clear : M → ¬ Q) (w : W) : (T ∧ ¬ Q) ∧ (P ∧ B) := by
+  obtain ⟨⟨m,t⟩,g,p⟩ := fourAttainments W V D M T G P root vm mt dg gp w
+  exact ⟨⟨t, clear m⟩, p, others g⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
 ## SMR-008
 
 **颜子见大而忘小**
@@ -347,6 +468,87 @@ theorem yanHuiAtEase (G H E O C : Prop)
   have e := full h
   have o := alike e
   exact ⟨h, e, o, change o⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-040
+
+**文章从动人到流传**
+
+周敦頤 · 《周元公集》卷一 · [《周元公集》卷一 · 通書 · 文辭第二十八 · 美与传](<https://zh.wikisource.org/w/index.php?oldid=1614594>)
+
+> 篤其實，而藝者書之，美則愛，愛則傳焉。
+
+以车喻文时，周敦颐说到轮辕精饰却无人使用的车，接着又提到空车。读到篇中论美，所举的文章已经写下了笃实的德业。爱是从文辞之美到传布的中间一步。
+
+**形式逻辑**　条件推论
+
+X 文章 · D 载有笃实的德业 · B 辞美 · L 为人所爱 · T 流传
+
+~~~text
+∀ (X : 𝒰) (D B L T : X → Prop), (∀ x, D(x) ⟶ B(x) ⟶ L(x)) ⟶ (∀ x, L(x) ⟶ T(x)) ⟶
+∀ x, D(x) ⟶ B(x) ⟶ L(x) ∧ T(x)
+~~~
+
+**回译**　若载有笃实德业的美文为人所爱，受爱又使文章流传，则每篇这样的美文既受喜爱又得流传。
+
+**范围与前提**　D 在首项中限定所谈的文章。“爱”与“传”都按文章记，传者与最初读者可以有别。
+
+[Lean 4 · writingTravels](../../corpus/chapters/SongMing.lean#L311-L316)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem writingTravels {X : Type} (D B L T : X → Prop)
+    (delight : ∀ x, D x → B x → L x) (carry : ∀ x, L x → T x) :
+    ∀ x, D x → B x → L x ∧ T x := by
+  intro x d b
+  have l := delight x d b
+  exact ⟨l, carry x l⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-041
+
+**文辞传开之后的两位读者**
+
+周敦頤 · 《周元公集》卷一 · [《周元公集》卷一 · 通書 · 文辭第二十八 · 贤者与不贤者](<https://zh.wikisource.org/w/index.php?oldid=1614594>)
+
+> 雖父兄臨之，師保勉之，不學也
+
+“贤者得以学而至之”写文章传开后可有的收获。接着写不贤者，即使父兄师保在旁，也可能不肯学。流传所打开的机会要分到具体读者身上。
+
+**形式逻辑**　反模型
+
+固定一篇载道之文 · B 辞美 · L 受爱 · T 流传 · R 接触该文 · A 从中学习 · false、true 分指两位读者
+
+~~~text
+∃ (B L T : Prop) (R A : 𝔹 → Prop), B ∧ (B ⟶ L) ∧ (L ⟶ T) ∧ T ∧ (∀ i, R(i)) ∧
+A(false) ∧ ¬ A(true) ∧ ¬ (∀ i, R(i) ⟶ A(i))
+~~~
+
+**回译**　可以有一篇辞美且由美而爱、由爱而传的文章。两位读者都接触了它，一位学，另一位不学，于是并非凡读者都学。
+
+**范围与前提**　两人读同一篇文字、贤者确已学，是为检验全称推断选定的情形。原句的“得以”仍留有选择余地。
+
+[Lean 4 · readersMayDiffer](../../corpus/chapters/SongMing.lean#L319-L323)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem readersMayDiffer : ∃ (B L T : Prop) (R A : Bool → Prop),
+    B ∧ (B → L) ∧ (L → T) ∧ T ∧ (∀ i, R i) ∧ A false ∧ ¬ A true ∧ ¬ (∀ i, R i → A i) := by
+  have n : ¬ (true = false) := fun h => Bool.false_ne_true h.symm
+  exact ⟨True, True, True, fun _ => True, fun i => i = false, trivial, id, id, trivial,
+    fun _ => trivial, rfl, n, fun h => n (h true trivial)⟩
 ~~~
 
 </details>
@@ -426,6 +628,8 @@ L(w) ⟶ ∀ v, V(w,v) ⟶ Q(w,v)) ⟶ (∀ w, L(w) ⟶ ∀ v, V(w,v) ⟶ ¬ H(w
 
 调用　[SMR-009 · 气聚为万物，万物散为太虚](#smr-009)
 
+用于　[SMR-043 · 气聚复散的历程与离明所及](#smr-043)
+
 [Lean 4 · qiAfterDispersal](../../corpus/chapters/SongMing.lean#L78-L87)　无公理依赖
 
 <details>
@@ -442,6 +646,98 @@ theorem qiAfterDispersal {W : Type} (L : W → Prop) (Q F V H : W → Nat → Pr
   intro w law t q
   obtain ⟨u, v, tu, hu, uv, hv⟩ := courseOfQi L Q F V gather scatter w law t q
   exact ⟨u, v, tu, hu, uv, hv, present w law v hv, formless w law v hv⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-042
+
+**无形时离明何以不得施**
+
+張載 · 《正蒙》 · [《正蒙》太和篇第一 · 離明段 · 氣聚與不聚](<https://zh.wikisource.org/w/index.php?oldid=2589369>)
+
+> 氣聚則離明得施而有形，氣不聚則離明不得施而無形。
+
+“离明”在这里与辨察形象有关。气聚时有形可见。若这时无形，便排除了气聚，接着可用张载对不聚所作的说明解释离明何以不得施。
+
+**形式逻辑**　否定条件
+
+固定一个时段 · G 气聚 · L 离明得施 · H 有形
+
+~~~text
+∀ G L H : Prop, (G ⟶ L ∧ H) ⟶ (¬ G ⟶ ¬ L ∧ ¬ H) ⟶ ¬ H ⟶ ¬ G ∧ ¬ L
+~~~
+
+**回译**　若气聚时离明得施而有形，不聚时离明不得施而无形，那么无形时气并未聚，离明也无从施展。
+
+**范围与前提**　否定的范围落在聚这一状态。这里尚未对气的存亡下判断。
+
+用于　[SMR-043 · 气聚复散的历程与离明所及](#smr-043)
+
+[Lean 4 · noFormNoSight](../../corpus/chapters/SongMing.lean#L326-L329)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem noFormNoSight (G L H : Prop) (seen : G → L ∧ H)
+    (unseen : ¬ G → ¬ L ∧ ¬ H) (hidden : ¬ H) : ¬ G ∧ ¬ L := by
+  have dispersed : ¬ G := fun g => hidden (seen g).2
+  exact ⟨dispersed, (unseen dispersed).1⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-043
+
+**气聚复散的历程与离明所及**
+
+張載 · 《正蒙》 · [《正蒙》太和篇第一 · 聚散、離明兩段 · 幽明之故](<https://zh.wikisource.org/w/index.php?oldid=2589369>)
+
+> 故聖人仰觀俯察，但云「知幽明之故」，不云「知有無之故」。
+
+同一历程中，气聚为物，复散为太虚。前段已说太虚无形，后段说明离明能够施展的条件。将两段接起来，便可以指出哪一刻气仍在，离明却已无形可照。
+
+**形式逻辑**　篇内合读
+
+W 历程 · L 合乎此理 · t、u、v 阶段 · Q 有气 · F 成物 · V 散为太虚 · H 有形 · G 气聚 · S 离明得施
+
+~~~text
+∀ (W : 𝒰) (L : W → Prop) (Q F V H G S : W → ℕ → Prop), (∀ w, L(w) ⟶ ∀ t, Q(w,t)
+⟶ ∃ u, t < u ∧ F(w,u)) ⟶ (∀ w, L(w) ⟶ ∀ u, F(w,u) ⟶ ∃ v, u < v ∧ V(w,v)) ⟶ (∀ w,
+L(w) ⟶ ∀ v, V(w,v) ⟶ Q(w,v)) ⟶ (∀ w, L(w) ⟶ ∀ v, V(w,v) ⟶ ¬ H(w,v)) ⟶ (∀ w v,
+G(w,v) ⟶ S(w,v) ∧ H(w,v)) ⟶ (∀ w v, ¬ G(w,v) ⟶ ¬ S(w,v) ∧ ¬ H(w,v)) ⟶ ∀ w, L(w)
+⟶ ∀ t, Q(w,t) ⟶ ∃ u v, t < u ∧ F(w,u) ∧ u < v ∧ V(w,v) ∧ Q(w,v) ∧ ¬ G(w,v) ∧ ¬
+S(w,v)
+~~~
+
+**回译**　设合规律的历程中有气必继以成物，成物必继以散为太虚，太虚有气却无形，气聚与否又依前条支配离明与形。则从任何这类历程中有气的一刻出发，都可找到其后成物、再散为太虚的两个阶段。后一个阶段气仍在而未聚，离明不得施。
+
+**范围与前提**　把两段的“形”按同一标准读。先由太虚无形排除聚，便可接到离明句，无须另设“散为太虚便不聚”的前提。
+
+调用　[SMR-010 · 复散为太虚，气仍在而无形](#smr-010) · [SMR-042 · 无形时离明何以不得施](#smr-042)
+
+[Lean 4 · qiBeyondVisibility](../../corpus/chapters/SongMing.lean#L332-L342)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem qiBeyondVisibility {W : Type} (L : W → Prop) (Q F V H G S : W → Nat → Prop)
+    (gather : ∀ w, L w → ∀ t, Q w t → ∃ u, t < u ∧ F w u)
+    (scatter : ∀ w, L w → ∀ u, F w u → ∃ v, u < v ∧ V w v)
+    (present : ∀ w, L w → ∀ v, V w v → Q w v)
+    (formless : ∀ w, L w → ∀ v, V w v → ¬ H w v)
+    (seen : ∀ w v, G w v → S w v ∧ H w v)
+    (unseen : ∀ w v, ¬ G w v → ¬ S w v ∧ ¬ H w v) :
+    ∀ w, L w → ∀ t, Q w t → ∃ u v, t < u ∧ F w u ∧ u < v ∧ V w v ∧ Q w v ∧ ¬ G w v ∧ ¬ S w v := by
+  intro w l t q
+  obtain ⟨u,v,tu,f,uv,hv,remains,nh⟩ := qiAfterDispersal L Q F V H gather scatter present formless w l t q
+  exact ⟨u, v, tu, f, uv, hv, remains, noFormNoSight (G w v) (S w v) (H w v) (seen w v) (unseen w v) nh⟩
 ~~~
 
 </details>
@@ -560,6 +856,124 @@ theorem twoUsesOfBeing {X : Type} (W : X → Prop) (B : X → X → Prop) (a n :
     ∀ x, W x → ∃ y, y = a ∧ B x y ∧ B y n := by
   intro x hx
   exact ⟨a, rfl, things x hx, source⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-044
+
+**由清说到神的中间一步**
+
+張載 · 《正蒙》 · [《正蒙》太和篇第一 · 清濁段 · 太虛與神](<https://zh.wikisource.org/w/index.php?oldid=2589369>)
+
+> 太虛為清，清則無礙，無礙故神
+
+张载说太虚为清，继而写“无碍”。同段写浊则碍、碍则形。有碍与无碍使清浊各自通往不同的结果。
+
+**形式逻辑**　条件推论
+
+V 为太虚 · C 清 · B 有碍 · S 神 · D 浊 · H 有形
+
+~~~text
+∀ V C B S D H : Prop, (V ⟶ C) ⟶ (C ⟶ ¬ B) ⟶ (¬ B ⟶ S) ⟶ (D ⟶ B) ⟶ (B ⟶ H) ⟶ (V ⟶
+S ∧ ¬ D) ∧ (D ⟶ H ∧ ¬ C)
+~~~
+
+**回译**　若太虚为清，清便无碍，无碍故神，又若浊便有碍而有碍则有形，那么太虚为神且不浊，浊则有形且不清。
+
+**范围与前提**　“无碍”取有碍的否定，清浊只就同一方面、同一时刻相检。由无碍不能倒推无形，太虚无形另有原句。
+
+[Lean 4 · clarityAndObstruction](../../corpus/chapters/SongMing.lean#L345-L352)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem clarityAndObstruction (V C B S D H : Prop) (clear : V → C) (openWay : C → ¬ B)
+    (subtle : ¬ B → S) (cloudy : D → B) (form : B → H) :
+    (V → S ∧ ¬ D) ∧ (D → H ∧ ¬ C) := by
+  constructor
+  · intro v
+    have unobstructed := openWay (clear v)
+    exact ⟨subtle unobstructed, fun d => unobstructed (cloudy d)⟩
+  · exact fun d => ⟨form (cloudy d), fun c => openWay c (cloudy d)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-045
+
+**从两端的作用回看一的可见**
+
+張載 · 《正蒙》 · [《正蒙》太和篇第一 · 兩體段 · 一與兩](<https://zh.wikisource.org/w/index.php?oldid=2589369>)
+
+> 兩不立則一不可見，一不可見則兩之用息。
+
+张载随即以虚实、动静、聚散、清浊指明“两体”。用聚散作例，若两端的作用仍行，就可依次排除一不可见、聚散两端不立。
+
+**形式逻辑**　必要条件
+
+T 两端成立 · V 一可见 · U 两端之用在运行
+
+~~~text
+∀ T V U : Prop, (¬ T ⟶ ¬ V) ⟶ (¬ V ⟶ ¬ U) ⟶ U ⟶ ¬ ¬ V ∧ ¬ ¬ T
+~~~
+
+**回译**　若两端不立则一不可见，一不可见则两端之用止息，那么两端之用仍在时，可以排除一不可见，也可排除两端不立。
+
+**范围与前提**　用“用不再运行”表达息。“一可见”保留一得以显现的意思，和离明照见有形物分开解释。
+
+[Lean 4 · unityShownInUse](../../corpus/chapters/SongMing.lean#L355-L358)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem unityShownInUse (T V U : Prop) (pair : ¬ T → ¬ V)
+    (use : ¬ V → ¬ U) (active : U) : ¬ ¬ V ∧ ¬ ¬ T := by
+  have shown : ¬ ¬ V := fun nv => use nv active
+  exact ⟨shown, fun nt => shown (pair nt)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-046
+
+**一的显现与一的存在**
+
+張載 · 《正蒙》 · [《正蒙》太和篇第一 · 兩體段、感通段 · 不有兩則無一](<https://zh.wikisource.org/w/index.php?oldid=2589369>)
+
+> 感而後有通，不有兩則無一。
+
+前段两次谈“一”的可见，下一段的“不有两则无一”直接谈一之有无。若省去后一句，前段那两条关系容许一尚在而无从显现。
+
+**形式逻辑**　反模型
+
+T 两端成立 · V 一可见 · U 两端之用在运行 · O 一存在
+
+~~~text
+∃ T V U O : Prop, (¬ T ⟶ ¬ V) ∧ (¬ V ⟶ ¬ U) ∧ (V ⟶ O) ∧ ¬ T ∧ O ∧ ¬ (¬ T ⟶ ¬ O)
+~~~
+
+**回译**　可以同时保留两端不立则一不可见、一不可见则两端之用息，并让一的显现以其存在为条件，而两端不立时一仍存在。“两端不立则无一”在此不成立。
+
+**范围与前提**　只检验前段两项前提，另加可见蕴含存在。张载在下一段明说的“不有两则无一”恰能排除这个模型。
+
+[Lean 4 · hiddenUnity](../../corpus/chapters/SongMing.lean#L361-L363)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem hiddenUnity : ∃ T V U O : Prop, (¬ T → ¬ V) ∧ (¬ V → ¬ U) ∧
+    (V → O) ∧ ¬ T ∧ O ∧ ¬ (¬ T → ¬ O) := by
+  exact ⟨False, False, False, True, id, id, False.elim, id, trivial, fun h => h id trivial⟩
 ~~~
 
 </details>
@@ -811,6 +1225,105 @@ theorem acknowledgeIgnorance {X : Type} (K A N : X → Prop)
 
 [篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
 
+## SMR-024
+
+**从知尽到意可实、心可正**
+
+朱熹 · 《大學章句》 · [《四書章句集註》維基文庫點校本，大學章句 · 經一章 · 知至意誠句注](<https://zh.wikisource.org/w/index.php?oldid=14099991>)
+
+> 知既盡，則意可得而實矣
+
+经文「知至而后意誠」下，朱熹说知既尽则意可得而实。下一句意既实则心可得而正，连用两个可字。《朱子语类》卷十五宇记，有的学者自然能如此，有的当循序做，朱熹概括为知至了，意诚便易。
+
+**形式逻辑**　可能条件
+
+S 修习情形 · A(s,t) 从 s 可以做到 t · K 知尽 · E 意实 · P 心正
+
+~~~text
+∀ (S : 𝒰) (A : S → S → Prop) (K E P : S → Prop), (∀ s, K(s) ⟶ ∃ t, A(s,t) ∧
+E(t)) ⟶ (∀ t, E(t) ⟶ ∃ u, A(t,u) ∧ P(u)) ⟶ ∀ s, K(s) ⟶ ∃ t u, A(s,t) ∧ E(t) ∧
+A(t,u) ∧ P(u)
+~~~
+
+**回译**　若知尽便有使意实的可能，意实便有使心正的可能，则从知尽之处可以说到意实，又可由意实说到心正。
+
+**范围与前提**　两个「可得而」各依能够做到来读。三处所记的情形可以相同。此式只顺次列出条件，未规定要等多久。
+
+用于　[SMR-047 · 知尽时的意可实与意已实](#smr-047)
+
+[Lean 4 · sincerityAndRectification](../../corpus/chapters/SongMing.lean#L183-L190)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem sincerityAndRectification {S : Type} (A : S → S → Prop) (K E P : S → Prop)
+    (sincere : ∀ s, K s → ∃ t, A s t ∧ E t)
+    (upright : ∀ t, E t → ∃ u, A t u ∧ P u) :
+    ∀ s, K s → ∃ t u, A s t ∧ E t ∧ A t u ∧ P u := by
+  intro s k
+  obtain ⟨t, st, e⟩ := sincere s k
+  obtain ⟨u, tu, p⟩ := upright t e
+  exact ⟨t, u, st, e, tu, p⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-047
+
+**知尽时的意可实与意已实**
+
+朱熹 · 《大學章句》 · [《四書章句集註》維基文庫點校本，大學章句 · 經一章「意既實」句注、傳第六章末注](<https://zh.wikisource.org/w/index.php?oldid=14099991>)
+
+> 然或己明而不謹乎此，則其所明又非己有，而無以為進德之基。
+
+经文下两次说“可得而”。朱熹在诚意章末又写已经明白却不在此处谨慎的情形。把每一步能做到什么与起步时已做到什么分开，就能辨明慎独的工夫落在哪里。
+
+**形式逻辑**　可能条件的反模型
+
+修习情形用自然数编号 · R 可由此达到 · K 知尽 · E 意实 · P 心正 · 0 当前
+
+~~~text
+∃ (R : ℕ → ℕ → Prop) (K E P : ℕ → Prop), (∀ s, K(s) ⟶ ∃ t, R(s,t) ∧ E(t)) ∧ (∀
+t, E(t) ⟶ ∃ u, R(t,u) ∧ P(u)) ∧ K(0) ∧ ¬ E(0) ∧ ¬ P(0) ∧ ∃ t u, R(0,t) ∧ E(t) ∧
+R(t,u) ∧ P(u)
+~~~
+
+**回译**　可以使知尽者能使意实、意实者能使心正，同时在当前知尽而意尚未实、心尚未正，且确有一条由当前到意实再到心正的进路。
+
+**范围与前提**　只检验经注两项“可得而”的推论强度。模型选三个不同情形来说明可能性。章末的“己明”提供重读的线索，不径直等同于知尽。
+
+调用　[SMR-024 · 从知尽到意可实、心可正](#smr-024)
+
+[Lean 4 · possibleStepsApart](../../corpus/chapters/SongMing.lean#L366-L380)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem possibleStepsApart : ∃ (R : Nat → Nat → Prop) (K E P : Nat → Prop),
+    (∀ s, K s → ∃ t, R s t ∧ E t) ∧ (∀ t, E t → ∃ u, R t u ∧ P u) ∧
+    K 0 ∧ ¬ E 0 ∧ ¬ P 0 ∧ ∃ t u, R 0 t ∧ E t ∧ R t u ∧ P u := by
+  let R := fun (s t : Nat) => t = s + 1
+  let K := fun s : Nat => s = 0
+  let E := fun s : Nat => s = 1
+  let P := fun s : Nat => s = 2
+  have first : ∀ s, K s → ∃ t, R s t ∧ E t := by
+    intro s h
+    exact ⟨1, congrArg Nat.succ (Eq.symm h), rfl⟩
+  have nextStep : ∀ t, E t → ∃ u, R t u ∧ P u := by
+    intro t h
+    exact ⟨2, congrArg Nat.succ (Eq.symm h), rfl⟩
+  exact ⟨R, K, E, P, first, nextStep, rfl, Nat.zero_ne_add_one 0, Nat.zero_ne_add_one 1,
+    sincerityAndRectification R K E P first nextStep 0 rfl⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
 ## SMR-020
 
 **补传从人心有知、物各有理说起**
@@ -976,50 +1489,6 @@ theorem inquiryAndKnowledge {T : Type} (L : Prop) (B A M G Z : T → Prop)
 
 [篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
 
-## SMR-024
-
-**从知尽到意可实、心可正**
-
-朱熹 · 《大學章句》 · [《四書章句集註》維基文庫點校本，大學章句 · 經一章 · 知至意誠句注](<https://zh.wikisource.org/w/index.php?oldid=14099991>)
-
-> 知既盡，則意可得而實矣
-
-经文「知至而后意誠」下，朱熹说知既尽则意可得而实。下一句意既实则心可得而正，连用两个可字。《朱子语类》卷十五宇记，有的学者自然能如此，有的当循序做，朱熹概括为知至了，意诚便易。
-
-**形式逻辑**　可能条件
-
-S 修习情形 · A(s,t) 从 s 可以做到 t · K 知尽 · E 意实 · P 心正
-
-~~~text
-∀ (S : 𝒰) (A : S → S → Prop) (K E P : S → Prop), (∀ s, K(s) ⟶ ∃ t, A(s,t) ∧
-E(t)) ⟶ (∀ t, E(t) ⟶ ∃ u, A(t,u) ∧ P(u)) ⟶ ∀ s, K(s) ⟶ ∃ t u, A(s,t) ∧ E(t) ∧
-A(t,u) ∧ P(u)
-~~~
-
-**回译**　若知尽便有使意实的可能，意实便有使心正的可能，则从知尽之处可以说到意实，又可由意实说到心正。
-
-**范围与前提**　两个「可得而」各依能够做到来读。三处所记的情形可以相同。此式只顺次列出条件，未规定要等多久。
-
-[Lean 4 · sincerityAndRectification](../../corpus/chapters/SongMing.lean#L183-L190)　无公理依赖
-
-<details>
-<summary>查看完整证明</summary>
-
-~~~lean
-theorem sincerityAndRectification {S : Type} (A : S → S → Prop) (K E P : S → Prop)
-    (sincere : ∀ s, K s → ∃ t, A s t ∧ E t)
-    (upright : ∀ t, E t → ∃ u, A t u ∧ P u) :
-    ∀ s, K s → ∃ t u, A s t ∧ E t ∧ A t u ∧ P u := by
-  intro s k
-  obtain ⟨t, st, e⟩ := sincere s k
-  obtain ⟨u, tu, p⟩ := upright t e
-  exact ⟨t, u, st, e, tu, p⟩
-~~~
-
-</details>
-
-[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
-
 ## SMR-025
 
 **毋自欺与心之所发**
@@ -1043,6 +1512,8 @@ i, ¬ E(i))
 
 **范围与前提**　「毋」是禁止之辞，实际做到不自欺另列为条件。这里的知指知道该为善去恶。推论只用到从知而未实到自欺这一向。
 
+用于　[SMR-048 · 独知之处的实与不实](#smr-048)
+
 [Lean 4 · noUnrealIntention](../../corpus/chapters/SongMing.lean#L193-L195)　无公理依赖
 
 <details>
@@ -1052,6 +1523,173 @@ i, ¬ E(i))
 theorem noUnrealIntention {I : Type} (K D : Prop) (E : I → Prop)
     (deception : K ∧ (∃ i, ¬ E i) → D) : K → ¬ D → ¬ (∃ i, ¬ E i) := by
   exact fun k honest witness => honest (deception ⟨k, witness⟩)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-048
+
+**独知之处的实与不实**
+
+朱熹 · 《大學章句》 · [《四書章句集註》維基文庫點校本，大學章句 · 傳第六章 · 慎獨注](<https://zh.wikisource.org/w/index.php?oldid=14099991>)
+
+> 然其實與不實，蓋有他人所不及知而己獨知之者
+
+朱熹把“独”限定在本人明白而旁人所不及知的地方。“有”保留了这种情形，不必把每一念都说成旁人无从知晓。将毋自欺落实到这里，才能检验外间是否知情对判断有何影响。
+
+**形式逻辑**　范围限定
+
+I 意念 · K 知当为善去恶 · D 自欺 · E 此念实 · S 本人知其实否 · O 旁人知其实否
+
+~~~text
+∀ (I : 𝒰) (K D : Prop) (E S O : I → Prop), (K ∧ (∃ i, ¬ E(i)) ⟶ D) ⟶ K ⟶ ¬ D ⟶
+(∃ i, S(i) ∧ ¬ O(i)) ⟶ ∃ i, S(i) ∧ ¬ O(i) ∧ ¬ ¬ E(i)
+~~~
+
+**回译**　若知当为善去恶却有一念未实即属自欺，本人已有此知且不自欺，又确有自己独知的意念，则可找到这样一念，旁人虽不知其实否，仍可排除这一念未实。
+
+**范围与前提**　独知由当事人知、旁人不知合成。排除未实沿用朱注对自欺的说明，不从知情者的多寡推出。
+
+调用　[SMR-025 · 毋自欺与心之所发](#smr-025)
+
+[Lean 4 · aloneWithAnIntention](../../corpus/chapters/SongMing.lean#L383-L387)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem aloneWithAnIntention {I : Type} (K D : Prop) (E S O : I → Prop)
+    (deception : K ∧ (∃ i, ¬ E i) → D) (k : K) (honest : ¬ D)
+    (privateCase : ∃ i, S i ∧ ¬ O i) : ∃ i, S i ∧ ¬ O i ∧ ¬ ¬ E i := by
+  obtain ⟨i, known, unseen⟩ := privateCase
+  exact ⟨i, known, unseen, fun n => noUnrealIntention K D E deception k honest ⟨i,n⟩⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-049
+
+**掩恶之举透露的所知**
+
+朱熹 · 《大學章句》 · [《四書章句集註》維基文庫點校本，大學章句 · 傳第六章 · 小人閒居句注](<https://zh.wikisource.org/w/index.php?oldid=14099991>)
+
+> 此言小人陰為不善，而陽欲揜之，則是非不知善之當為與惡之當去也
+
+小人见君子而掩其恶，朱熹正从此举读出他知道何者该做、何者该去。转回他原来所做的那件事，还能看出这个判断何以同自欺并存。
+
+**形式逻辑**　释义应用
+
+I 意念 · B 由此念暗中为恶 · C 欲掩此念所发的恶行 · E 此念落实了当为之善与当去之恶 · K 知当为善去恶 · D 自欺
+
+~~~text
+∀ (I : 𝒰) (B C E : I → Prop) (K D : Prop), (∀ i, B(i) ⟶ C(i) ⟶ K) ⟶ (∀ i, B(i) ⟶
+¬ E(i)) ⟶ (K ∧ (∃ i, ¬ E(i)) ⟶ D) ⟶ (∃ i, B(i) ∧ C(i)) ⟶ K ∧ D
+~~~
+
+**回译**　若暗中为恶又欲掩之可见已知当为善去恶，暗中为恶表明这一念未实，知而有未实便属自欺，则只要有一念见于这种恶行和掩饰，便可同时认定此人知当为善去恶而自欺。
+
+**范围与前提**　将“非不知”按朱注的肯定语气读取。原段“不能实用其力”接回首段“所发有未实”，这是两段合读的根据。
+
+[Lean 4 · concealmentDisclosesKnowledge](../../corpus/chapters/SongMing.lean#L390-L395)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem concealmentDisclosesKnowledge {I : Type} (B C E : I → Prop) (K D : Prop)
+    (shows : ∀ i, B i → C i → K) (failure : ∀ i, B i → ¬ E i)
+    (deception : K ∧ (∃ i, ¬ E i) → D) (caseInPoint : ∃ i, B i ∧ C i) : K ∧ D := by
+  obtain ⟨i, b, c⟩ := caseInPoint
+  have known := shows i b c
+  exact ⟨known, deception ⟨known, i, failure i b⟩⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-050
+
+**朱注在有情与失正之间补入的察**
+
+朱熹 · 《大學章句》 · [《四書章句集註》維基文庫點校本，大學章句 · 傳第七章 · 忿懥等四者注](<https://zh.wikisource.org/w/index.php?oldid=14099991>)
+
+> 然一有之而不能察，則欲動情勝，而其用之所行，或不能不失其正矣。
+
+忿懥、恐惧、好乐、忧患都是心之用。朱熹在四者出现以后加上“不能察”的条件，并用“或”说明情胜以后可能有的失正。若在判断风险时略去能否察的条件，就会把每次有情都算作有失正之虞。
+
+**形式逻辑**　情境反例
+
+两次用心 · F 有四者之一 · C 能察 · D 欲动情胜 · M 此次有失正之虞
+
+~~~text
+∃ F C D M : 𝔹 → Prop, (∀ i, F(i) ⟶ ¬ C(i) ⟶ D(i)) ∧ (∀ i, D(i) ⟶ M(i)) ∧
+F(false) ∧ C(false) ∧ ¬ M(false) ∧ F(true) ∧ ¬ C(true) ∧ M(true) ∧ ¬ (∀ i, F(i)
+⟶ M(i))
+~~~
+
+**回译**　有一种解释满足有情而不能察则情胜，情胜则有失正之虞。两次皆有情，一次能察且无此虞，另一次未察且有此虞，故单凭有情推不出必有此虞。
+
+**范围与前提**　把“或”记作风险谓词，未指认实际失正。能察的一次取无此虞是反例的设置，不能推出每次能察都可免失。
+
+[Lean 4 · emotionAndAttention](../../corpus/chapters/SongMing.lean#L398-L404)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem emotionAndAttention : ∃ F C D M : Bool → Prop,
+    (∀ i, F i → ¬ C i → D i) ∧ (∀ i, D i → M i) ∧
+    F false ∧ C false ∧ ¬ M false ∧ F true ∧ ¬ C true ∧ M true ∧ ¬ (∀ i, F i → M i) := by
+  let C := fun i : Bool => i = false
+  have nc : ¬ C true := fun h => Bool.false_ne_true h.symm
+  exact ⟨fun _ => True, C, fun i => ¬ C i, fun i => ¬ C i, fun _ _ h => h,
+    fun _ h => h, trivial, rfl, fun h => h rfl, trivial, nc, nc, fun h => h false trivial rfl⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-051
+
+**偏于所亲怎样影响齐家**
+
+朱熹 · 《大學章句》 · [《四書章句集註》維基文庫點校本，大學章句 · 傳第八章 · 親愛等五者注與章末](<https://zh.wikisource.org/w/index.php?oldid=14099991>)
+
+> 常人之情惟其所向而不加審焉，則必陷於一偏而身不脩矣。
+
+朱熹说五种情感各有当然之则，接着用溺爱者不能察见孩子的过失说明偏。把注中“身不脩”接到传末，才读出家之所以不齐。
+
+**形式逻辑**　释注与传文合读
+
+X 情感所向的人 · F 一味随情之所向 · J 加以审察 · B 在此人上有偏 · S 身修 · H 能齐家
+
+~~~text
+∀ (X : 𝒰) (F J B : X → Prop) (S H : Prop), (∀ x, F(x) ⟶ ¬ J(x) ⟶ B(x) ∧ ¬ S) ⟶
+(¬ S ⟶ ¬ H) ⟶ (∃ x, F(x) ∧ ¬ J(x)) ⟶ (∃ x, F(x) ∧ B(x)) ∧ ¬ H
+~~~
+
+**回译**　若一味随情所向而不审就会在此人上有偏、身未修，身未修便不能齐家，则只要有一处随情而不审，就能指出所偏何人，也可断定尚不能齐家。
+
+**范围与前提**　首项来自朱注，次项取传文“不可以齐其家”。H 表能力，原文的“鲜矣”没有被换成无一例外的判断。
+
+[Lean 4 · partialityAtHome](../../corpus/chapters/SongMing.lean#L407-L412)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem partialityAtHome {X : Type} (F J B : X → Prop) (S H : Prop)
+    (bias : ∀ x, F x → ¬ J x → B x ∧ ¬ S) (home : ¬ S → ¬ H)
+    (unexamined : ∃ x, F x ∧ ¬ J x) : (∃ x, F x ∧ B x) ∧ ¬ H := by
+  obtain ⟨x, f, nj⟩ := unexamined
+  obtain ⟨b, ns⟩ := bias x f nj
+  exact ⟨⟨x, f, b⟩, home ns⟩
 ~~~
 
 </details>
@@ -1436,6 +2074,135 @@ theorem careWithoutObstruction {P T : Type} (S B : P → Prop) (U V C : P → T 
 
 [篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
 
+## SMR-052
+
+**从孝之明德回读亲及天下人之父**
+
+王守仁 · 《大學問》 · [《王文成全書》四庫本卷二十六，錢德洪錄 · 親民問 · 親父與孝](<https://zh.wikisource.org/w/index.php?oldid=818329>)
+
+> 實與之為一體而後孝之明徳始明矣
+
+王守仁从亲自己的父亲写到亲及天下人的父亲。两次“而后”之间插入与之实为一体，把仁所及的具体对象保留到孝之明德显明的一刻。
+
+**形式逻辑**　必要条件
+
+X 人 · f 自己的父亲 · F 天下为父者 · C 实有以亲之 · U 吾仁实与诸父为一体 · H 孝之明德已明
+
+~~~text
+∀ (X : 𝒰) (f : X) (F C : X → Prop) (U H : Prop), F(f) ⟶ (U ⟶ ∀ x, F(x) ⟶ C(x)) ⟶
+(H ⟶ U) ⟶ H ⟶ U ∧ C(f) ∧ ∀ x, F(x) ⟶ C(x)
+~~~
+
+**回译**　若吾父在天下为父者之中，吾仁与诸父实为一体须亲及每一位父亲，孝之明德显明又须实为一体，那么此德显明之时，吾仁实与诸父为一体，所亲既包括吾父，也及于一切为父者。
+
+**范围与前提**　“天下”按所及范围读。两次“而后”取成就的必要条件，未为各次亲爱规定先后时刻，也没有要求亲疏程度相等。
+
+[Lean 4 · filialConcernExtends](../../corpus/chapters/SongMing.lean#L415-L420)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem filialConcernExtends {X : Type} (f : X) (F C : X → Prop) (U H : Prop)
+    (father : F f) (reach : U → ∀ x, F x → C x) (filial : H → U) (h : H) :
+    U ∧ C f ∧ ∀ x, F x → C x := by
+  have u := filial h
+  have allFathers := reach u
+  exact ⟨u, allFathers f father, allFathers⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-053
+
+**心安以后所虑的每一件事**
+
+王守仁 · 《大學問》 · [《王文成全書》四庫本卷二十六，錢德洪錄 · 知止問 · 由安至慮](<https://zh.wikisource.org/w/index.php?oldid=818329>)
+
+> 能安則凡一念之發一事之感其為至善乎其非至善乎吾心之良知自有以詳審精察之而能慮矣
+
+王守仁用“日用之间从容闲暇”解释安。至于虑，句子转向每一次意念发起和每一件外事来感。安所给出的从容，要到这一件事上才显出审察的作用。
+
+**形式逻辑**　条件与量词
+
+X 日用中所遇 · J 心不妄动而能静 · A 能安 · N 念发 · S 事感 · L 能详察是否至善 · C 能虑及此项
+
+~~~text
+∀ (X : 𝒰) (J A : Prop) (N S L C : X → Prop), (J ⟶ A) ⟶ (∀ x, A ⟶ N(x) ∨ S(x) ⟶
+L(x)) ⟶ (∀ x, L(x) ⟶ C(x)) ⟶ J ⟶ A ∧ ∀ x, N(x) ∨ S(x) ⟶ L(x) ∧ C(x)
+~~~
+
+**回译**　若静则能安，安时凡念发或事感都能详察是否至善，能详察便能虑及这一项，则能静者能安，且每遇念发或事感皆能详察、能虑。
+
+**范围与前提**　“凡”只管念发或事感之时。末句“至善于是乎可得”另有择与处的说明，此式保留到能虑为止。
+
+[Lean 4 · attentionInDailyLife](../../corpus/chapters/SongMing.lean#L423-L431)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem attentionInDailyLife {X : Type} (J A : Prop) (N S L C : X → Prop)
+    (settle : J → A) (notice : ∀ x, A → N x ∨ S x → L x)
+    (consider : ∀ x, L x → C x) (still : J) :
+    A ∧ ∀ x, N x ∨ S x → L x ∧ C x := by
+  have peace := settle still
+  refine ⟨peace, ?_⟩
+  intro x event
+  have observed := notice x peace event
+  exact ⟨observed, consider x observed⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-054
+
+**树干与树梢同属一木**
+
+王守仁 · 《大學問》 · [《王文成全書》四庫本卷二十六，錢德洪錄 · 本末問 · 榦與梢](<https://zh.wikisource.org/w/index.php?oldid=818329>)
+
+> 夫木之榦謂之本木之梢謂之末惟其一物也是以謂之本末
+
+答者容许把明德说作本、亲民说作末。他取一棵树的干和梢作比。说干为本，在说它是哪一棵树的干。待说到梢，所指的树仍须是同一棵。
+
+**形式逻辑**　关系的约束
+
+X 方面 · Y 所属之事 · f 各方面所属的事 · B(x,z) 为该事之本 · M(y,z) 为该事之末 · a 明德 · b 亲民
+
+~~~text
+∀ (X Y : 𝒰) (f : X → Y) (B M : X → Y → Prop) (a b : X), (∀ x z, B(x,z) ⟶ f(x) =
+z) ⟶ (∀ y z, M(y,z) ⟶ f(y) = z) ⟶ ((∃ z, B(a,z) ∧ M(b,z)) ⟶ f(a) = f(b)) ∧ (f(a)
+≠ f(b) ⟶ ¬ (∃ z, B(a,z) ∧ M(b,z)))
+~~~
+
+**回译**　若本与末各有所属，明德与亲民一为本一为末，同属某事，便可认定它们各自所属的事相同。倘若分属两事，就找不到同一件事让它们如此构成本末。
+
+**范围与前提**　把当前用法中各方面的归属固定为函数，是依树喻加入的解释。相等的是所属的事，未要求干和梢相同。能否配为本末保留为条件，照应答语“亦未为不可”。
+
+[Lean 4 · oneTree](../../corpus/chapters/SongMing.lean#L434-L441)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem oneTree {X Y : Type} (f : X → Y) (B M : X → Y → Prop) (a b : X)
+    (root : ∀ x z, B x z → f x = z) (tip : ∀ y z, M y z → f y = z) :
+    ((∃ z, B a z ∧ M b z) → f a = f b) ∧
+    (f a ≠ f b → ¬ (∃ z, B a z ∧ M b z)) := by
+  have same : (∃ z, B a z ∧ M b z) → f a = f b := by
+    rintro ⟨z, base, endPoint⟩
+    exact (root a z base).trans (tip b z endPoint).symm
+  exact ⟨same, fun apart pair => apart (same pair)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
 ## SMR-035
 
 **意所在之事谓之物**
@@ -1458,6 +2225,8 @@ I 所发的意念 · X 事 · R(i,x) 意在此事 · W(i,x) 此事就这一念�
 **回译**　若每一念所发都有其事，意所在的事就称为物，那么每一念都能指出它所向的事，这件事正是就此念所说的物。
 
 **范围与前提**　一事在此念上称物，保留意与事的关系。这里的物是格物所就的事，格字的含义和工夫见下文。
+
+用于　[SMR-055 · 意已诚时可以指明的那件事](#smr-055)
 
 [Lean 4 · matterOfIntention](../../corpus/chapters/SongMing.lean#L274-L279)　无公理依赖
 
@@ -1502,6 +2271,8 @@ A(i,x)) ∨ (B(i) ∧ ¬ D(i,x)) ⟶ ¬ W(x) ∧ ¬ E(i)
 
 **范围与前提**　为与去分记，所说的未格与未诚都回到这件事和这一念上。后文再从实为、实去无不尽说到物无不格、良知得致。
 
+用于　[SMR-055 · 意已诚时可以指明的那件事](#smr-055)
+
 [Lean 4 · goodUndoneOrEvilUnremoved](../../corpus/chapters/SongMing.lean#L282-L290)　无公理依赖
 
 <details>
@@ -1517,6 +2288,102 @@ theorem goodUndoneOrEvilUnremoved {I X : Type} (R : I → X → Prop) (G B : I �
   rcases failure with h | h
   · exact undone i x r h.1 h.2
   · exact unremoved i x r h.1 h.2
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-055
+
+**意已诚时可以指明的那件事**
+
+王守仁 · 《大學問》 · [《王文成全書》四庫本卷二十六，錢德洪錄 · 格致誠正問 · 物與實為實去](<https://zh.wikisource.org/w/index.php?oldid=818329>)
+
+> 茍不即其意之所在之物而實有以去之則是物有未格而惡之之意猶為未誠也
+
+以“意所在之事”释物，给每一念留下了可指认的事。用后面的实为、实去两句检查这同一件事，便能辨认哪种缺失会与意已诚相冲突。
+
+**形式逻辑**　篇内合读
+
+I 意念 · X 事 · R 意在此事 · O 此事就此念称物 · G 知善而诚欲好 · B 知恶而诚欲恶 · A 在此实为 · D 在此实去 · W 物已格 · E 意已诚
+
+~~~text
+∀ (I X : 𝒰) (R O : I → X → Prop) (G B : I → Prop) (A D : I → X → Prop) (W : X →
+Prop) (E : I → Prop), (∀ i, ∃ x, R(i,x)) ⟶ (∀ i x, R(i,x) ⟶ O(i,x)) ⟶ (∀ i x,
+R(i,x) ⟶ G(i) ⟶ ¬ A(i,x) ⟶ ¬ W(x) ∧ ¬ E(i)) ⟶ (∀ i x, R(i,x) ⟶ B(i) ⟶ ¬ D(i,x) ⟶
+¬ W(x) ∧ ¬ E(i)) ⟶ ∀ i, E(i) ⟶ ∃ x, R(i,x) ∧ O(i,x) ∧ (G(i) ⟶ ¬ ¬ A(i,x)) ∧
+(B(i) ⟶ ¬ ¬ D(i,x))
+~~~
+
+**回译**　若意发必有事，意所向者称物，且在该事上欲好善而未实为或欲恶恶而未实去都会使物未格、意未诚，则每一已诚的意都有相应的物。就此物说，好善时可排除未实为，恶恶时可排除未实去。
+
+**范围与前提**　这里的好恶指良知已辨善恶而诚欲好恶。两种排除共用同一件事，结论没有另给一件做得好的事来抵销此事的缺失。
+
+调用　[SMR-035 · 意所在之事谓之物](#smr-035) · [SMR-036 · 就其事为善去恶与物格意诚](#smr-036)
+
+[Lean 4 · sincereInThisMatter](../../corpus/chapters/SongMing.lean#L444-L454)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem sincereInThisMatter {I X : Type} (R O : I → X → Prop) (G B : I → Prop)
+    (A D : I → X → Prop) (W : X → Prop) (E : I → Prop)
+    (directed : ∀ i, ∃ x, R i x) (called : ∀ i x, R i x → O i x)
+    (undone : ∀ i x, R i x → G i → ¬ A i x → ¬ W x ∧ ¬ E i)
+    (unremoved : ∀ i x, R i x → B i → ¬ D i x → ¬ W x ∧ ¬ E i) :
+    ∀ i, E i → ∃ x, R i x ∧ O i x ∧ (G i → ¬ ¬ A i x) ∧ (B i → ¬ ¬ D i x) := by
+  intro i e
+  obtain ⟨x, r, o⟩ := matterOfIntention R O directed called i
+  have fails := goodUndoneOrEvilUnremoved R G B A D W E undone unremoved i x r
+  exact ⟨x, r, o, fun g na => (fails (.inl ⟨g, na⟩)).2 e,
+    fun b nd => (fails (.inr ⟨b, nd⟩)).2 e⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## SMR-056
+
+**从实为实去无不尽到意诚**
+
+王守仁 · 《大學問》 · [《王文成全書》四庫本卷二十六，錢德洪錄 · 格致誠正問 · 無有乎不盡](<https://zh.wikisource.org/w/index.php?oldid=818329>)
+
+> 然後物無不格而吾良知之所知者無有虧缺障蔽而得以極其至矣
+
+说过一事未实，王守仁才转到“无有乎不尽”。这时物无不格和良知得致一同出现。下文写到快然无憾、自慊，才说意之所发无自欺而可称诚。
+
+**形式逻辑**　工夫次序
+
+X 良知所及的事 · G 当为之善 · B 当去之恶 · A 实为 · D 实去 · W 此物格 · Z 良知得致 · Q 自慊 · H 无自欺 · E 可称意诚
+
+~~~text
+∀ (X : 𝒰) (G B A D W : X → Prop) (Z Q H E : Prop), ((∀ x, G(x) ⟶ A(x)) ⟶ (∀ x,
+B(x) ⟶ D(x)) ⟶ (∀ x, W(x)) ∧ Z) ⟶ (Z ⟶ Q) ⟶ (Q ⟶ H) ⟶ (H ⟶ E) ⟶ (∀ x, G(x) ⟶
+A(x)) ⟶ (∀ x, B(x) ⟶ D(x)) ⟶ (∀ x, W(x)) ∧ Z ∧ Q ∧ H ∧ E
+~~~
+
+**回译**　若善皆实为、恶皆实去便能使物无不格且良知得致，良知得致则自慊，自慊便无自欺，无自欺便可称意诚，那么善恶两方面的工夫都尽到时，物格、知至、自慊、无自欺和意诚可一并得到。
+
+**范围与前提**　论域只取良知所及当为或当去的事。三次“然后”都限在此处工夫无不尽的语境，依次读出修习者所能达到的成就。这一正面读法另据下文，不能由一事未实的反面后果倒推。
+
+[Lean 4 · fulfilledInEveryMatter](../../corpus/chapters/SongMing.lean#L457-L465)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem fulfilledInEveryMatter {X : Type} (G B A D W : X → Prop) (Z Q H E : Prop)
+    (fulfilled : (∀ x, G x → A x) → (∀ x, B x → D x) → (∀ x, W x) ∧ Z)
+    (content : Z → Q) (honest : Q → H) (sincere : H → E)
+    (good : ∀ x, G x → A x) (bad : ∀ x, B x → D x) :
+    (∀ x, W x) ∧ Z ∧ Q ∧ H ∧ E := by
+  obtain ⟨allDone, z⟩ := fulfilled good bad
+  have q := content z
+  have h := honest q
+  exact ⟨allDone, z, q, h, sincere h⟩
 ~~~
 
 </details>

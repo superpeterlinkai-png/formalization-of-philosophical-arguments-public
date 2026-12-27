@@ -728,6 +728,198 @@
     "occurrences": 1,
     "notes": 2
   },
+  "DDJ-082": {
+    "revision": "14096719",
+    "section": "一章",
+    "excerpt": "0c7ff61e1231cd8d770bb80bf6942286b4857a72ee5e9c9cc71a4ddc56d9f548",
+    "track": "WangBi",
+    "context": "82626e612451a35fe95de3afcefc3aeacfd8fc8d4d51b817e5b589372b1099e4",
+    "start": 209,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-083": {
+    "revision": "14096719",
+    "section": "一章",
+    "excerpt": "fdbe1fa54ec7f008022c7254f3b192f7fff58429aa5eca7daeec5291e4b987c6",
+    "context": "7c529fc1b1c1eb7bbb384e451ecdf46cf2da07cd94fb9c79f9377d59f5df7db9",
+    "start": 51,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-084": {
+    "revision": "14096719",
+    "section": "二章",
+    "excerpt": "61997b158bee64d9410f6853948e166be7c9d529f48e3eb92c93cc08c156e6f0",
+    "track": "WangBi",
+    "context": "f2e6250c8a5d29ac0e751c77b90f33274a5ecc09795832f3c6173d307916ee17",
+    "start": 100,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-085": {
+    "revision": "14096719",
+    "section": "五章",
+    "excerpt": "70cfa12e7faac7f3f1665c318336934b3db92494538af206528da42a4b3ac6d3",
+    "track": "WangBi",
+    "context": "bfcd0971841f9ff76ed5bed105496d66fef34f90dab0929fffa7907c681317c6",
+    "start": 24,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-086": {
+    "revision": "14096719",
+    "section": "五章",
+    "excerpt": "33f846dcf0b9b596018bfc3ccc260bfc6ddef3db1925e51c4fda91de5cb9bb14",
+    "track": "WangBi",
+    "context": "bfcd0971841f9ff76ed5bed105496d66fef34f90dab0929fffa7907c681317c6",
+    "start": 72,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-087": {
+    "revision": "14096719",
+    "section": "八章",
+    "excerpt": "33202c350bcadd0e359a1fed18c42cbbb111de20a406a3216f678bb8a503e4d9",
+    "track": "WangBi",
+    "context": "9db3c3a2cc4afb0a6dbe650efd404cd8f95771583c45a7e60405a3f501ec70bb",
+    "start": 8,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-088": {
+    "revision": "14096719",
+    "section": "十章",
+    "excerpt": "7da3d55fa52932da248c431903604ced848d61eeedd6bd497a990d762774b332",
+    "track": "WangBi",
+    "context": "ed450d7fff252cdcd36225e6932bffe21d38946fc440ae870101d20c1ea78f4b",
+    "start": 324,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-089": {
+    "revision": "14096719",
+    "section": "十章",
+    "excerpt": "66e1624b52053b299785a9e3037185dae33f3cbf6d68b0caf9c576e39ed1a62f",
+    "track": "WangBi",
+    "context": "ed450d7fff252cdcd36225e6932bffe21d38946fc440ae870101d20c1ea78f4b",
+    "start": 354,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-090": {
+    "revision": "14096719",
+    "section": "十一章",
+    "excerpt": "b2a6ced6ae341895dadd3027667198731774b9b43489f301bdc001ac8e3b093d",
+    "track": "WangBi",
+    "context": "6969d0805c798d2756804562db33780f44c7bab861612cae9efbbca8f01d3ff1",
+    "start": 1,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-091": {
+    "revision": "14096719",
+    "section": "十一章",
+    "excerpt": "922d7fbac9a8c2120d9079032410c19c2b5867d8ca8b896d7bac526713fcbf90",
+    "context": "3dcc700edd02ddef09af9bed7ecbcc824db18c13d76b1e91acc3646964acc4fd",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-092": {
+    "revision": "14096719",
+    "section": "十六章",
+    "excerpt": "c6828d0bfec4158555f7cc238e6ec72c9c29c60a562b3774da22c41d3d9d6aad",
+    "track": "WangBi",
+    "context": "140bd68b3cbc2d141dff3eb6dff2ceda15acf2d20b8a5a8c9bb40c124e6d5451",
+    "start": 62,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-093": {
+    "revision": "14096719",
+    "section": "十六章",
+    "excerpt": "90cf188ebc34d350e651fe6eafff36c2988292876041e0b01c65e7304badd99d",
+    "context": "06a553e938803ced19bd63e4b4112083e6a4a440b7a3205ff9872a5662e881fc",
+    "start": 8,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-094": {
+    "revision": "14096719",
+    "section": "十六章",
+    "excerpt": "ef0b41e75639c7536f0c1ed9112e8c8eff6e9efb07b23e60c617da8be8ffbdfd",
+    "context": "06a553e938803ced19bd63e4b4112083e6a4a440b7a3205ff9872a5662e881fc",
+    "start": 29,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-095": {
+    "revision": "14096719",
+    "section": "二十七章",
+    "excerpt": "41b2ad5352d28bc2137067e1b372c5309f334d20160b315b35cc721ae7757e6f",
+    "context": "b7a04b0005066b24b2e87b9bbe46bc7e79bbc7668a1fe08abbcd81ab85b8d3b1",
+    "start": 19,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-096": {
+    "revision": "14096719",
+    "section": "二十七章",
+    "excerpt": "7a7534e6f11e869924d585b5c694f941f8164065ee27e3261130286af808e709",
+    "context": "b7a04b0005066b24b2e87b9bbe46bc7e79bbc7668a1fe08abbcd81ab85b8d3b1",
+    "start": 79,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-097": {
+    "revision": "14096719",
+    "section": "三十八章",
+    "excerpt": "85a2961ff287ec94296c4fce832d71222f148776d4d11dddde9d7a529f1b34df",
+    "context": "766a5dda4ab02c3ec25760e2b4e6e60de95a3acad0cbba676aec0160d71f73cd",
+    "start": 39,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-098": {
+    "revision": "14096719",
+    "section": "三十八章",
+    "excerpt": "308353597e13fcb1b4b07f3851945fe5d59a0ed4e36a24b5b894f578bb239d24",
+    "track": "WangBi",
+    "context": "fe82055c05a59ac4745a98ebb57326827498caf1cfdb0e987992a201729deb5e",
+    "start": 537,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-099": {
+    "revision": "14096719",
+    "section": "五十一章",
+    "excerpt": "2191c4836d4bb179ae891c1f46aa761250cf0586629530e4972b4df690a76629",
+    "track": "WangBi",
+    "context": "a793e60d08763acf8675ad867b54c5c718c50cf657d70953f21b2013fa828a5d",
+    "start": 204,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-100": {
+    "revision": "14096719",
+    "section": "六十三章",
+    "excerpt": "f01b39ab4b7a693ca8b071f8c4631588d9ef90a5ec7278d4edfcddc0de7b066d",
+    "track": "WangBi",
+    "context": "a255ae040086d2ebefa6a9659d63bd2ea8f4504ad213a9609ba05aeff82b7bb9",
+    "start": 57,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "DDJ-101": {
+    "revision": "14096719",
+    "section": "六十四章",
+    "excerpt": "238af79ea2980734fe6771ec28a41835d263b34eff6f0848709c8de4f9a64d2c",
+    "context": "68f28fe579753d79a04285d3181a1894460bc45a1d9044c28402fd33ea6cbe05",
+    "start": 102,
+    "occurrences": 1,
+    "notes": 0
+  },
   "LYU-001": {
     "revision": "12807585",
     "section": "一之一",
@@ -1088,6 +1280,330 @@
     "occurrences": 1,
     "notes": 0
   },
+  "LYU-041": {
+    "revision": "12807585",
+    "section": "一之三",
+    "excerpt": "96e1f5ac4155c12412d9d128d17b3c4f7a1e94337a221444cc6014bded88e89e",
+    "context": "96e1f5ac4155c12412d9d128d17b3c4f7a1e94337a221444cc6014bded88e89e",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-042": {
+    "revision": "12807585",
+    "section": "一之四",
+    "excerpt": "094e8d3f59c82cd0fce942d208a43b236681665e9d3f411c22c175ac21262396",
+    "context": "094e8d3f59c82cd0fce942d208a43b236681665e9d3f411c22c175ac21262396",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-043": {
+    "revision": "12807585",
+    "section": "一之五",
+    "excerpt": "047f3ec2ab58133919c493ad10646a6d2a4c18b764d50e8e13de41419c1195b3",
+    "context": "047f3ec2ab58133919c493ad10646a6d2a4c18b764d50e8e13de41419c1195b3",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-044": {
+    "revision": "12807585",
+    "section": "一之六",
+    "excerpt": "165c6225ab9bd343a3c9da38386015b4d29291983daf0162609156bed75d7ca6",
+    "context": "165c6225ab9bd343a3c9da38386015b4d29291983daf0162609156bed75d7ca6",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-045": {
+    "revision": "12807585",
+    "section": "一之七",
+    "excerpt": "c177b103be6b75f29138ecc9b904f2ead6c51173ba98c3a9d4859b6f8eb7b409",
+    "context": "c177b103be6b75f29138ecc9b904f2ead6c51173ba98c3a9d4859b6f8eb7b409",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-046": {
+    "revision": "12807585",
+    "section": "一之八",
+    "excerpt": "a26c71668b282e70d2dd8bbd1d71b024bb20ca6b97b3375f8bfd2bec063b5fab",
+    "context": "26924806ecb22051fd516f959500faad4d119afd51214980e5fc6d4f9ba143e3",
+    "start": 28,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-047": {
+    "revision": "12807585",
+    "section": "一之九",
+    "excerpt": "58f2604278e114bb6d649cef2fd2c1dd42672d35a34ae29e26783cb466acbfa9",
+    "context": "58f2604278e114bb6d649cef2fd2c1dd42672d35a34ae29e26783cb466acbfa9",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-048": {
+    "revision": "12807585",
+    "section": "一之十",
+    "excerpt": "07b92d1d84d2d9d411a5e2ac91264e1b5fab58bc2b9549f526070bea0c16457e",
+    "context": "07b92d1d84d2d9d411a5e2ac91264e1b5fab58bc2b9549f526070bea0c16457e",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-049": {
+    "revision": "12807585",
+    "section": "一之十一",
+    "excerpt": "6f57f121610fc3878a857d2aa0cc55cedeb19c664026256b150fd9322f8e6ae8",
+    "context": "6f57f121610fc3878a857d2aa0cc55cedeb19c664026256b150fd9322f8e6ae8",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-050": {
+    "revision": "12807585",
+    "section": "一之十二",
+    "excerpt": "1f5437815674d03fcfbb97ed3c52ff563b29f3ed1a91fd04b75eb4a12837ec2a",
+    "context": "1f5437815674d03fcfbb97ed3c52ff563b29f3ed1a91fd04b75eb4a12837ec2a",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-051": {
+    "revision": "12807585",
+    "section": "一之十三",
+    "excerpt": "ba1af01432115f42a5f7be714ee9092f65e0771ef69568b2cf01764222e9d3a6",
+    "context": "892da9928bdc1f47787b306e84b609ecde20c161fe333359644af83a56e04417",
+    "start": 5,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-052": {
+    "revision": "12807585",
+    "section": "一之十四",
+    "excerpt": "e5cd0600c803f6a1244818d7898c55a36676c52edaa12de699faeee88a8eba25",
+    "context": "e5cd0600c803f6a1244818d7898c55a36676c52edaa12de699faeee88a8eba25",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-053": {
+    "revision": "12807585",
+    "section": "一之十五",
+    "excerpt": "61a67527a5f7e6da4db57b93fc79dc629de401e2a39a12fdfc119bcc80bfcc2a",
+    "context": "61a67527a5f7e6da4db57b93fc79dc629de401e2a39a12fdfc119bcc80bfcc2a",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-054": {
+    "revision": "12807585",
+    "section": "一之十六",
+    "excerpt": "44dab3cc312c4bbc16f50441545ab1927be5c288b66b326681bb97dd8b0c9978",
+    "context": "44dab3cc312c4bbc16f50441545ab1927be5c288b66b326681bb97dd8b0c9978",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-055": {
+    "revision": "12969979",
+    "section": "二之一",
+    "excerpt": "c488d8e0469ccaafd5bcf7c837457847ce236764ab982a76c5a4defbc8cebf1e",
+    "context": "c488d8e0469ccaafd5bcf7c837457847ce236764ab982a76c5a4defbc8cebf1e",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-056": {
+    "revision": "12969979",
+    "section": "二之二",
+    "excerpt": "ca4e13316e1cd27dd39b9965da5544700f23bfda4eee7c0f8b42e33b67a12da3",
+    "context": "ca4e13316e1cd27dd39b9965da5544700f23bfda4eee7c0f8b42e33b67a12da3",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-057": {
+    "revision": "12969979",
+    "section": "二之三",
+    "excerpt": "9fd6db8b252cefd73209e616a04e04e0592c8b0672176b44e7b71f89b17fba5d",
+    "context": "9fd6db8b252cefd73209e616a04e04e0592c8b0672176b44e7b71f89b17fba5d",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-058": {
+    "revision": "12969979",
+    "section": "二之四",
+    "excerpt": "6bbabb39cb18bb91e7b5c50839781799f7509f6f78e94dedd78de99145ebccfc",
+    "context": "6bbabb39cb18bb91e7b5c50839781799f7509f6f78e94dedd78de99145ebccfc",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-059": {
+    "revision": "12969979",
+    "section": "二之五",
+    "excerpt": "a7ddf01a0439169a1924c2c7cafddbd6d44cff3168f0adfbc43a4ad83cdc2b22",
+    "context": "a7ddf01a0439169a1924c2c7cafddbd6d44cff3168f0adfbc43a4ad83cdc2b22",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-060": {
+    "revision": "12969979",
+    "section": "二之六",
+    "excerpt": "7348fbb9f65dafa24e980493eda86ed4cd2231277ce79d661e64b8d7ee5b6567",
+    "context": "7348fbb9f65dafa24e980493eda86ed4cd2231277ce79d661e64b8d7ee5b6567",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-061": {
+    "revision": "12969979",
+    "section": "二之七",
+    "excerpt": "b86e6824522a746d0f5a68dac9e92af1482c3e1f4cc7e4f9c43360a307642197",
+    "context": "b86e6824522a746d0f5a68dac9e92af1482c3e1f4cc7e4f9c43360a307642197",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-062": {
+    "revision": "12969979",
+    "section": "二之八",
+    "excerpt": "030c8b7b00e2bb6689772e64c1999c5b09b27b79a31aa1fb313f35270fec52fd",
+    "context": "030c8b7b00e2bb6689772e64c1999c5b09b27b79a31aa1fb313f35270fec52fd",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-063": {
+    "revision": "12969979",
+    "section": "二之九",
+    "excerpt": "be6217392d9ebcf480a0ec8239910dc351e2fa208866c9ce260cc7c1ffb0f0ba",
+    "context": "be6217392d9ebcf480a0ec8239910dc351e2fa208866c9ce260cc7c1ffb0f0ba",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-064": {
+    "revision": "12969979",
+    "section": "二之十",
+    "excerpt": "64a7b5a39fdd5c40d7f44863adbe235c7f6ba50b49fb6a050dc69273d9d2863d",
+    "context": "64a7b5a39fdd5c40d7f44863adbe235c7f6ba50b49fb6a050dc69273d9d2863d",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-065": {
+    "revision": "12969979",
+    "section": "二之十一",
+    "excerpt": "73230c7f9486595cea94f4aa925de5261b45d3239e4495cfa70e73399a425f4a",
+    "context": "73230c7f9486595cea94f4aa925de5261b45d3239e4495cfa70e73399a425f4a",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-066": {
+    "revision": "12969979",
+    "section": "二之十二",
+    "excerpt": "db3581202070c5fde441d6cd4c818f94c2ec3e08063ccf9fb782a59127f49446",
+    "context": "db3581202070c5fde441d6cd4c818f94c2ec3e08063ccf9fb782a59127f49446",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-067": {
+    "revision": "12969979",
+    "section": "二之十三",
+    "excerpt": "bfaa9cd9a1e4db39c664a70f3d82ffd41fb5b7bac06577213e50c2ad86724d5b",
+    "context": "bfaa9cd9a1e4db39c664a70f3d82ffd41fb5b7bac06577213e50c2ad86724d5b",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-068": {
+    "revision": "12969979",
+    "section": "二之十四",
+    "excerpt": "2614cd7f96b4bd26c30eee630dd0f0ccc96da6e00ce729cae0f52cfd821b1b73",
+    "context": "2614cd7f96b4bd26c30eee630dd0f0ccc96da6e00ce729cae0f52cfd821b1b73",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-069": {
+    "revision": "12969979",
+    "section": "二之十六",
+    "excerpt": "4eca1c7eee7eb1591bc4bbea8776ee90aed499aa26fd79089373347d3b9bfc12",
+    "context": "4eca1c7eee7eb1591bc4bbea8776ee90aed499aa26fd79089373347d3b9bfc12",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-070": {
+    "revision": "12969979",
+    "section": "二之十八",
+    "excerpt": "3fb84cc5aa6c485624c2f8a5e8a1958164ef598c37fa33f108c99b7d6d4ac95b",
+    "context": "3fb84cc5aa6c485624c2f8a5e8a1958164ef598c37fa33f108c99b7d6d4ac95b",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-071": {
+    "revision": "12969979",
+    "section": "二之十九",
+    "excerpt": "d967ca5603f99ccd87e1cec7752c213cf64fe160a3dfd545c272bd130ba4b77b",
+    "context": "d967ca5603f99ccd87e1cec7752c213cf64fe160a3dfd545c272bd130ba4b77b",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-072": {
+    "revision": "12969979",
+    "section": "二之二十",
+    "excerpt": "1895560f78651a5085ee4fc97d8543fc9d260df42be7f5a61b992bed262ad0b4",
+    "context": "1895560f78651a5085ee4fc97d8543fc9d260df42be7f5a61b992bed262ad0b4",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-073": {
+    "revision": "12969979",
+    "section": "二之二一",
+    "excerpt": "502a71c95e0b6a3955cf20d042f593ab618fe49336f46247daa4126d8693d395",
+    "context": "502a71c95e0b6a3955cf20d042f593ab618fe49336f46247daa4126d8693d395",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-074": {
+    "revision": "12969979",
+    "section": "二之二二",
+    "excerpt": "b94f4ddece429c238b2c25dcac9b80076c8ae3933b6009abeaf819779744cab2",
+    "context": "b94f4ddece429c238b2c25dcac9b80076c8ae3933b6009abeaf819779744cab2",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-075": {
+    "revision": "12969979",
+    "section": "二之二三",
+    "excerpt": "50c7f4abcc36d088c6517e5759b84dfa5df5adec30cf0b287afa4a10f8a8be10",
+    "context": "50c7f4abcc36d088c6517e5759b84dfa5df5adec30cf0b287afa4a10f8a8be10",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "LYU-076": {
+    "revision": "12969979",
+    "section": "二之二四",
+    "excerpt": "6ba312c3bbd5cc7e4bf11d26391dbafd7fb51e634fe5652e20f864ca40d6a50b",
+    "context": "6ba312c3bbd5cc7e4bf11d26391dbafd7fb51e634fe5652e20f864ca40d6a50b",
+    "start": 0,
+    "occurrences": 1,
+    "notes": 0
+  },
   "SMR-001": {
     "revision": "1614594",
     "section": "",
@@ -1409,6 +1925,186 @@
     "excerpt": "2c86bb529086fcbc95ee5562b7531c1da7db74e10eaf1f353c067bbc09c26517",
     "context": "c5a0ced00f5482f813a1a2b2f084e6d5c7207229a87fffc03e2e7c232f65686b",
     "start": 2903,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-037": {
+    "revision": "1614594",
+    "section": "",
+    "excerpt": "d744505aea38c56ac68d24acbd5e53a492ebb3a99e66fb10a4aa907068ab0c7e",
+    "context": "7950fd2a55c153366371d57a5f69d97a6875deab2e8abd1da54309f22829c9b8",
+    "start": 1024,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-038": {
+    "revision": "1614594",
+    "section": "",
+    "excerpt": "bb6735c75ec319f7764023be89f13c6cfb807fa0d39b5425a569e1e31b245420",
+    "context": "7950fd2a55c153366371d57a5f69d97a6875deab2e8abd1da54309f22829c9b8",
+    "start": 1033,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-039": {
+    "revision": "1614594",
+    "section": "",
+    "excerpt": "8aea082a39c23014ae8287191493df01b365f5c6302f46332ac152cb87637918",
+    "context": "7950fd2a55c153366371d57a5f69d97a6875deab2e8abd1da54309f22829c9b8",
+    "start": 2190,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-040": {
+    "revision": "1614594",
+    "section": "",
+    "excerpt": "75281e8f4d06a6070b1d21279385d39e7dc74a61c91fdf69eacd7fa5b6f51db7",
+    "context": "7950fd2a55c153366371d57a5f69d97a6875deab2e8abd1da54309f22829c9b8",
+    "start": 2665,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-041": {
+    "revision": "1614594",
+    "section": "",
+    "excerpt": "f47b83f7c230bc0d9a6987fef6a543076ac5da67aae45d7a3c34aedc191f4279",
+    "context": "7950fd2a55c153366371d57a5f69d97a6875deab2e8abd1da54309f22829c9b8",
+    "start": 2717,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-042": {
+    "revision": "2589369",
+    "section": "",
+    "excerpt": "30a069da1e6990f0a94f3a9566147b064ab584034d1c039593338564347cf526",
+    "context": "b74b9518819760310631ae83b32e5f413a86941d23a02b64e74d00e6a8adfc95",
+    "start": 802,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-043": {
+    "revision": "2589369",
+    "section": "",
+    "excerpt": "4959a5addb6dd3d5e831db446d6e9d7f02430188ba2d8ab86b64210f71c4a34a",
+    "context": "b74b9518819760310631ae83b32e5f413a86941d23a02b64e74d00e6a8adfc95",
+    "start": 850,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-044": {
+    "revision": "2589369",
+    "section": "",
+    "excerpt": "b0b803c33dee40716e4cb250b2890574ca4dcf9f21e507b16ef5c023d0f064d6",
+    "context": "b74b9518819760310631ae83b32e5f413a86941d23a02b64e74d00e6a8adfc95",
+    "start": 992,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-045": {
+    "revision": "2589369",
+    "section": "",
+    "excerpt": "7136b2abb5998236403a240e933efae0ba08396ea8589bb61edf48a5583de71d",
+    "context": "b74b9518819760310631ae83b32e5f413a86941d23a02b64e74d00e6a8adfc95",
+    "start": 1188,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-046": {
+    "revision": "2589369",
+    "section": "",
+    "excerpt": "2691848c99ebec7a283ae5f6616da093e9172a0daa989968a0a5ba42c24e35a7",
+    "context": "b74b9518819760310631ae83b32e5f413a86941d23a02b64e74d00e6a8adfc95",
+    "start": 1233,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-047": {
+    "revision": "14099991",
+    "section": "",
+    "excerpt": "25c0734314262192212cfc994e88c9772b469b06363f5354cb24ff3bcfc65da8",
+    "context": "d868a3b6ba3fb13fc5a4f23dd5804faa4e069b67c310c1c8a29a10b04ec8db0c",
+    "start": 3583,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-048": {
+    "revision": "14099991",
+    "section": "",
+    "excerpt": "e32d9bfe8eb36006a5df13a94d84d9cc04192f8f0439a6928b7896fb6e26a8a8",
+    "context": "d868a3b6ba3fb13fc5a4f23dd5804faa4e069b67c310c1c8a29a10b04ec8db0c",
+    "start": 3137,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-049": {
+    "revision": "14099991",
+    "section": "",
+    "excerpt": "e8f8505dabb68afc5ca1cefdc97a7be67992230c34ff958558f05a5e79694627",
+    "context": "d868a3b6ba3fb13fc5a4f23dd5804faa4e069b67c310c1c8a29a10b04ec8db0c",
+    "start": 3271,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-050": {
+    "revision": "14099991",
+    "section": "",
+    "excerpt": "2800246edc6eaaf1e03eba615b39eaee5c794f80c6a3f61d204713eafefbe27d",
+    "context": "d868a3b6ba3fb13fc5a4f23dd5804faa4e069b67c310c1c8a29a10b04ec8db0c",
+    "start": 3767,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-051": {
+    "revision": "14099991",
+    "section": "",
+    "excerpt": "2298ff223c10da5bd11960fc3278094673b029e6a5ac553fcdba78a5633734f5",
+    "context": "d868a3b6ba3fb13fc5a4f23dd5804faa4e069b67c310c1c8a29a10b04ec8db0c",
+    "start": 4097,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-052": {
+    "revision": "818329",
+    "section": "",
+    "excerpt": "ae5220fc0a934cb3db28f68f7e3671f32b8fe17e2193c1d4cd637b97559aa291",
+    "context": "c5a0ced00f5482f813a1a2b2f084e6d5c7207229a87fffc03e2e7c232f65686b",
+    "start": 936,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-053": {
+    "revision": "818329",
+    "section": "",
+    "excerpt": "dd427ec3decd5b68282aae584ceb1e3599442e7989b9608decaab7683fd4d7a8",
+    "context": "c5a0ced00f5482f813a1a2b2f084e6d5c7207229a87fffc03e2e7c232f65686b",
+    "start": 1697,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-054": {
+    "revision": "818329",
+    "section": "",
+    "excerpt": "262e4243ad115953bddfee576281fe0204c211f89a141ed02479a0ba8bcdb66a",
+    "context": "c5a0ced00f5482f813a1a2b2f084e6d5c7207229a87fffc03e2e7c232f65686b",
+    "start": 1869,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-055": {
+    "revision": "818329",
+    "section": "",
+    "excerpt": "2ce1bcfa052accd8cea696d1034746fb479b0ba3d0e11beec48969f78726de3a",
+    "context": "c5a0ced00f5482f813a1a2b2f084e6d5c7207229a87fffc03e2e7c232f65686b",
+    "start": 2930,
+    "occurrences": 1,
+    "notes": 0
+  },
+  "SMR-056": {
+    "revision": "818329",
+    "section": "",
+    "excerpt": "650051427b7a6d8d6d0c6088f2c4ecbf6d9483f42c243d84f7aa08eec6c077f2",
+    "context": "c5a0ced00f5482f813a1a2b2f084e6d5c7207229a87fffc03e2e7c232f65686b",
+    "start": 3016,
     "occurrences": 1,
     "notes": 0
   }

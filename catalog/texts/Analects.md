@@ -2,14 +2,17 @@
 
 [中国哲学导读](../CHINESE.md) · [总索引](../INDEX.md) · [版本](../SOURCES.md) · [形式记号与检查](../../corpus/chapters/README.md) · [Lean 源码](../../corpus/chapters/Analects.lean)
 
-从〈学而〉到〈尧曰〉，每篇两条。〈子路〉正名章分两条，合计三十九章。章次依链接所指的电子本。
+〈学而〉十六章和〈为政〉二十四章逐章对读。其余十八篇各选两条，〈子路〉正名章分两条，共七十五章、七十六条。章次依所引电子本。
 
 ## 目录
 
 | 章篇 | 条目 |
 | --- | --- |
-| 學而第一 | [LYU-001 · 所学的事与「時習之」](#lyu-001) · [LYU-002 · 有子说孝弟而好犯上者鲜](#lyu-002) |
-| 爲政第二 | [LYU-003 · 学而不思与思而不学](#lyu-003) · [LYU-004 · 孔子教由认取所知与不知](#lyu-004) |
+| 學而第一 · 1–8 | [LYU-001 · 所学的事与「時習之」](#lyu-001) · [LYU-002 · 有子说孝弟而好犯上者鲜](#lyu-002) · [LYU-041 · 「鲜矣仁」的分量](#lyu-041) · [LYU-042 · 曾子每日所省的三件事](#lyu-042) · [LYU-043 · 一次失时的征役](#lyu-043) · [LYU-044 · 行有余力时的学文之责](#lyu-044) · [LYU-045 · 子夏据以肯定一个人学过的四项表现](#lyu-045) · [LYU-046 · 「勿惮改」落在已犯的过失上](#lyu-046) |
+| 學而第一 · 9–16 | [LYU-047 · 慎终与追远合在一起的效力](#lyu-047) · [LYU-048 · 子贡怎样回答夫子闻政的由来](#lyu-048) · [LYU-049 · 三年之内父道的连续性](#lyu-049) · [LYU-050 · 求和时礼的节制](#lyu-050) · [LYU-051 · 许下的这一句话能否践履](#lyu-051) · [LYU-052 · 就有道者求正的这一环](#lyu-052) · [LYU-053 · 子贡从「可也」听出尚可进益](#lyu-053) · [LYU-054 · 两次「不知」中谁在知人](#lyu-054) |
+| 爲政第二 · 1–8 | [LYU-055 · 众星所拱的同一北辰](#lyu-055) · [LYU-056 · 以一言概括一部诗集](#lyu-056) · [LYU-057 · 从民知耻辨别两种治效](#lyu-057) · [LYU-058 · 「吾」所限定的七十岁](#lyu-058) · [LYU-059 · 樊迟追问后「无违」所指的礼](#lyu-059) · [LYU-060 · 父母所忧的「唯」字](#lyu-060) · [LYU-061 · 子游问孝时「敬」的判别作用](#lyu-061) · [LYU-062 · 孔子答子夏时所举的服劳与奉食](#lyu-062) |
+| 爲政第二 · 9–16 | [LYU-063 · 颜回退下以后的表现](#lyu-063) · [LYU-064 · 视、观、察都落在同一人身上](#lyu-064) · [LYU-065 · 温故所得的新知](#lyu-065) · [LYU-066 · 君子的才用不限于一端](#lyu-066) · [LYU-067 · 所言的那件事先已行过](#lyu-067) · [LYU-068 · 周、比与亲厚的范围](#lyu-068) · [LYU-003 · 学而不思与思而不学](#lyu-003) · [LYU-069 · 范氏以治木石解「攻」](#lyu-069) |
+| 爲政第二 · 17–24 | [LYU-004 · 孔子教由认取所知与不知](#lyu-004) · [LYU-070 · 「慎言其余」与「慎行其余」](#lyu-070) · [LYU-071 · 哀公问民服与举措的对象](#lyu-071) · [LYU-072 · 「举善」之后还须读到「教不能」](#lyu-072) · [LYU-073 · 「是亦为政」容纳的行事](#lyu-073) · [LYU-074 · 大车、小车与「不知其可」](#lyu-074) · [LYU-075 · 「其或继周者」与百世的推度](#lyu-075) · [LYU-076 · 「见义」限定了不为的评断](#lyu-076) |
 | 八佾第三 | [LYU-005 · 「人而不仁」的两问](#lyu-005) · [LYU-006 · 「吾不與祭」与亲自参祭](#lyu-006) |
 | 里仁第四 | [LYU-007 · 所欲的富贵与取得之道](#lyu-007) · [LYU-008 · 见贤思齐与见不贤自省](#lyu-008) |
 | 公冶長第五 | [LYU-009 · 孟武伯问仁与三位弟子所能任的事](#lyu-009) · [LYU-010 · 子贡的「我不欲」与「吾亦欲」](#lyu-010) |
@@ -53,6 +56,8 @@ P(x)) ⟶ Y)
 **回译**　逐项说，学过这一项又时习这一项，便可悦。合起来说，只要有所学而又时习所学，便可悦。两种说法相当。
 
 **范围与前提**　把反问读作肯定其可悦。两处用同一个 x 指所学和所习。「時習」合为一项，尚未分析何时习、怎样习熟。
+
+用于　[LYU-052 · 就有道者求正的这一环](#lyu-052) · [LYU-065 · 温故所得的新知](#lyu-065)
 
 [Lean 4 · whatWasLearnedAndPractised](../../corpus/chapters/Analects.lean#L6-L12)　无公理依赖
 
@@ -119,6 +124,1165 @@ theorem fewWhoFavourDisorder (P : Type) (F U R : P → Prop)
 
 [篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
 
+## LYU-041
+
+**「鲜矣仁」的分量**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之三（1.3，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之三>)
+
+> 子曰：「巧言令色，鮮矣仁。」
+
+孔子说「鲜」。读作人数稀少时，无论把比例压得多低，仍能留下一位有仁者。
+
+**形式逻辑**　数量反例
+
+k 自然数比较倍数 · a 巧言令色者中有仁者的人数 · b 巧言令色者的总人数
+
+~~~text
+∀ (k : ℕ), (∃ a b : ℕ, 0 < a ∧ k * a < b ∧ a ≠ 0)
+~~~
+
+**回译**　任给一个自然数倍数，都能找到一个正人数，使它乘上该倍数仍小于总人数，而它并不等于零。
+
+**范围与前提**　令有仁者为一人，总人数取比较倍数加一。倍数仅用于检验「少」能否推出「无」。朱熹《論語集注》卷一从措辞的委婉读出「绝无」，这一读法另取了说话用意。
+
+[Lean 4 · scarcityAndAbsence](../../corpus/chapters/Analects.lean#L413-L416)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem scarcityAndAbsence (k : Nat) :
+    ∃ a b : Nat, 0 < a ∧ k * a < b ∧ a ≠ 0 := by
+  refine ⟨1, k+1, by decide, ?_, by decide⟩
+  simpa only [Nat.mul_one] using (Nat.lt_succ_self k)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-042
+
+**曾子每日所省的三件事**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之四（1.4，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之四>)
+
+> 曾子曰：「吾日三省吾身：爲人謀而不忠乎？與朋友交而不信乎？傳不習乎？」
+
+曾子把为人谋、与朋友交和传习都放进每天的自省。三句的疑问语气容许某一日确有疏失，也容许当日三事都做到了。
+
+**形式逻辑**　自省范围
+
+D 日子 · Z 谋事不忠 · X 交友不信 · L 所传未习 · Q d p 当日自问命题 p 是否属实
+
+~~~text
+∀ (D : 𝒰) (Z X L : D ⟶ Prop) (Q : D ⟶ Prop ⟶ Prop), (∀ d, Q(d,Z(d)) ∧ Q(d,X(d))
+∧ Q(d,L(d))) ⟶ (∀ d, Z(d) ∨ X(d) ∨ L(d) ⟶ ∃ p : Prop, Q(d,p) ∧ p)
+~~~
+
+**回译**　若每天三项都在所问之列，那么任一天只要有一项疏失，就有一个当天问过而且为真的命题。
+
+**范围与前提**　将「三」依下文读为三项。Q 记录所问，不预设自省总能得出正确回答。「传」取受之于师的读法。
+
+[Lean 4 · dailyReview](../../corpus/chapters/Analects.lean#L419-L427)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem dailyReview (D : Type) (Z X L : D → Prop) (Q : D → Prop → Prop)
+    (review : ∀ d, Q d (Z d) ∧ Q d (X d) ∧ Q d (L d)) :
+    ∀ d, Z d ∨ X d ∨ L d → ∃ p : Prop, Q d p ∧ p := by
+  intro d failure
+  obtain ⟨z,x,l⟩ := review d
+  rcases failure with a | b | c
+  · exact ⟨_,z,a⟩
+  · exact ⟨_,x,b⟩
+  · exact ⟨_,l,c⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-043
+
+**一次失时的征役**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之五（1.5，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之五>)
+
+> 子曰：「道千乘之國，敬事而信，節用而愛人，使民以時。」
+
+孔子从敬事守信、节用爱人说到役使民众的时机。征调发生在何时，提供了一处可查核的根据。
+
+**形式逻辑**　规范应用
+
+E 征役 · U 实际使民 · T 时宜 · G 政事符合本章所列诸项
+
+~~~text
+∀ (E : 𝒰) (U T : E ⟶ Prop) (G : Prop), (G ⟶ ∀ e, U(e) ⟶ T(e)) ⟶ ((∃ e, U(e) ∧ ¬
+T(e)) ⟶ ¬ G)
+~~~
+
+**回译**　若符合这些要求就须每次实际征役都适时，则只要有一次实际征役失时，整套要求便没有同时做到。
+
+**范围与前提**　把「使民以时」列为这一整套要求的必要一项。何时适宜由具体情形判定。
+
+[Lean 4 · leviesInSeason](../../corpus/chapters/Analects.lean#L430-L434)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem leviesInSeason (E : Type) (U T : E → Prop) (G : Prop)
+    (season : G → ∀ e, U e → T e) :
+    (∃ e, U e ∧ ¬ T e) → ¬ G := by
+  rintro ⟨e,u,n⟩ g
+  exact n (season g e u)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-044
+
+**行有余力时的学文之责**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之六（1.6，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之六>)
+
+> 子曰：「弟子入則孝，出則弟，謹而信，汎愛眾，而親仁。行有餘力，則以學文。」
+
+孔子先列弟子在家、在外和交往时的行事，继而说出何时可把余力用来学文。
+
+**形式逻辑**　条件范围
+
+A 已行前述诸事 · S 行后尚有余力 · W 此时应当学文
+
+~~~text
+∀ (A S W : Prop), (A) ⟶ (A ∧ S ⟶ W) ⟶ ((¬ W ⟶ ¬ S) ∧ ∃ s w : Prop, (A ∧ s ⟶ w) ∧
+¬ s ∧ w)
+~~~
+
+**回译**　若已行诸事，且行后有余力便应学文，则在无须学文时可推知已无余力。反过来，可以在已行而无余力时仍有学文之责，同时满足原来的要求。
+
+**范围与前提**　把学文读成给弟子的要求。小写 s、w 为相应条件的另一组取值。模型保留已行诸事，检验无余力时学文之责是否一定解除。
+
+[Lean 4 · spareEnergy](../../corpus/chapters/Analects.lean#L437-L441)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem spareEnergy (A S W : Prop)
+    (done : A)
+    (rule : A ∧ S → W) :
+    (¬ W → ¬ S) ∧ ∃ s w : Prop, (A ∧ s → w) ∧ ¬ s ∧ w := by
+  exact ⟨fun n spare => n (rule ⟨done,spare⟩),False,True,fun _ => trivial,id,trivial⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-045
+
+**子夏据以肯定一个人学过的四项表现**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之七（1.7，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之七>)
+
+> 子夏曰：「賢賢易色；事父母，能竭其力；事君，能致其身；與朋友交，言而有信；雖曰未學，吾必謂之學已矣。」
+
+「虽曰未学」容纳另一个判断。子夏列举这个人怎样事亲、事君、交友，连同开头的「贤贤易色」，说明自己仍愿称他为学。
+
+**形式逻辑**　评价与传闻
+
+P 受评者 · V 贤贤易色 · F 事亲竭力 · R 事君致身 · T 交友言而有信 · N 有未学之说 · J 子夏称之为学
+
+~~~text
+∀ (P : 𝒰) (V F R T N J : P ⟶ Prop), (∀ p, V(p) ∧ F(p) ∧ R(p) ∧ T(p) ⟶ J(p)) ⟶
+((∃ p, (V(p) ∧ F(p) ∧ R(p) ∧ T(p)) ∧ N(p)) ⟶ ¬ ∀ p, N(p) ⟶ ¬ J(p))
+~~~
+
+**回译**　若四项兼备即获子夏肯定，则只要有一人四项兼备又被说成未学，便不能说凡被说成未学者都得不到子夏的肯定。
+
+**范围与前提**　「贤贤易色」整项保留。「未学」所出之口不定。底本「学已矣」有无「已」的异文，不改变说话人。
+
+[Lean 4 · zixiasAssessment](../../corpus/chapters/Analects.lean#L444-L448)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem zixiasAssessment (P : Type) (V F R T N J : P → Prop)
+    (criteria : ∀ p, V p ∧ F p ∧ R p ∧ T p → J p) :
+    (∃ p, (V p ∧ F p ∧ R p ∧ T p) ∧ N p) → ¬ ∀ p, N p → ¬ J p := by
+  rintro ⟨p,acts,report⟩ exclude
+  exact exclude p report (criteria p acts)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-046
+
+**「勿惮改」落在已犯的过失上**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之八（1.8，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之八>)
+
+> 過則勿憚改。
+
+末句劝有过者不要怕改。即使已经克服畏惧，还须实际去改，两个动作各有其时。
+
+**形式逻辑**　规劝与实行
+
+X 行事 · M 确有过失 · H 畏惧改正 · C 已经改正 · m h c 检验用的对应命题
+
+~~~text
+∀ (X : 𝒰) (M H C : X ⟶ Prop), (∀ x, M(x) ⟶ ¬ H(x)) ⟶ (((∀ x, M(x) ⟶ ¬ H(x) ⟶
+C(x)) ⟶ ∀ x, M(x) ⟶ C(x)) ∧ ∃ m h c : Prop, (m ⟶ ¬ h) ∧ m ∧ ¬ h ∧ ¬ c)
+~~~
+
+**回译**　若遇过皆不怕改，则只要每项不怕改的过失都付诸改正，所有过失就都已改正。单凭遇过不怕改，仍容许有过、不怕改而尚未改。
+
+**范围与前提**　第一步假定当事人已照劝告克服畏惧。由不怕改到已经改正所需的践行条件另写，末尾去掉它作检验。
+
+[Lean 4 · notFearingAmendment](../../corpus/chapters/Analects.lean#L451-L454)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem notFearingAmendment (X : Type) (M H C : X → Prop)
+    (resolve : ∀ x, M x → ¬ H x) :
+    ((∀ x, M x → ¬ H x → C x) → ∀ x, M x → C x) ∧ ∃ m h c : Prop, (m → ¬ h) ∧ m ∧ ¬ h ∧ ¬ c := by
+  exact ⟨fun act x m => act x m (resolve x m),True,False,False,fun _ => id,trivial,id,id⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-047
+
+**慎终与追远合在一起的效力**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之九（1.9，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之九>)
+
+> 曾子曰：「愼終追遠，民德歸厚矣。」
+
+曾子连说慎终与追远，所述效果及于民德。合读两项时，民德尚未归厚能支持多强的诊断，取决于对另一项所知多少。
+
+**形式逻辑**　合取条件
+
+S 慎终 · R 追远 · H 民德归厚
+
+~~~text
+∀ (S R H : Prop), (S ∧ R ⟶ H) ⟶ (¬ H) ⟶ (¬ (S ∧ R) ∧ (S ⟶ ¬ R) ∧ (R ⟶ ¬ S))
+~~~
+
+**回译**　若慎终并追远便能使民德归厚，而民德并未归厚，则两项不可能齐备。已知做到慎终就可知未追远，已知做到追远就可知未慎终。
+
+**范围与前提**　把劝勉中的效果按同一群体、同一考察期内的充分条件读。证明不提供实际因果判断。
+
+[Lean 4 · careForTheDeparted](../../corpus/chapters/Analects.lean#L457-L462)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem careForTheDeparted (S R H : Prop)
+    (effect : S ∧ R → H)
+    (lack : ¬ H) :
+    ¬ (S ∧ R) ∧ (S → ¬ R) ∧ (R → ¬ S) := by
+  have missing : ¬ (S ∧ R) := fun both => lack (effect both)
+  exact ⟨missing,fun s r => missing ⟨s,r⟩,fun r s => missing ⟨s,r⟩⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-048
+
+**子贡怎样回答夫子闻政的由来**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之十（1.10，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之十>)
+
+> 子禽問於子貢曰：「夫子至於是邦也，必聞其政，求之與？抑與之與？」子貢曰：「夫子溫、良、恭、儉、讓以得之。夫子之求之也，其諸異乎人之求之與？」
+
+子禽问夫子到一国后是自己求得政事的消息，还是别人主动相告。子贡说到夫子待人的方式，末句还保留了「夫子之求」的说法。
+
+**形式逻辑**　问答检验
+
+𝔹 两个可能的来访情形 · V 有温良恭俭让五项 · H 闻其政 · Q 曾主动请问
+
+~~~text
+∃ V H Q : 𝔹 ⟶ Prop, (∀ x, V(x) ⟶ H(x)) ∧ (V(false) ∧ H(false) ∧ Q(false)) ∧
+(V(true) ∧ H(true) ∧ ¬ Q(true))
+~~~
+
+**回译**　存在两种情形，五项兼备都足以闻政。一种兼备且闻政而主动问过，另一种也兼备且闻政却没有主动问。
+
+**范围与前提**　模型只取五项与闻政的联系。两种来访情形供检验，并非夫子出行的史事。
+
+[Lean 4 · hearingAboutGovernment](../../corpus/chapters/Analects.lean#L465-L468)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem hearingAboutGovernment :
+    ∃ V H Q : Bool → Prop, (∀ x, V x → H x) ∧ (V false ∧ H false ∧ Q false) ∧ (V true ∧ H true ∧ ¬ Q true) := by
+  exact ⟨fun _ => True, fun _ => True, fun x => x = false, fun _ h => h,
+    ⟨trivial, trivial, rfl⟩, trivial, trivial, fun h => Bool.false_ne_true h.symm⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-049
+
+**三年之内父道的连续性**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之十一（1.11，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之十一>)
+
+> 子曰：「父在觀其志，父沒觀其行。三年無改於父之道，可謂孝矣。」
+
+父亲在世时看子女的志向，父亲去世后看子女的行事。末句以三年为考察期，单取期内某一天没有更改，尚未给出这整个时段的行迹。
+
+**形式逻辑**　时段检验
+
+T 父没后三年内各时点 · C 当时改动父道 · F 可据本章称孝
+
+~~~text
+∀ (T : 𝒰) (C : T ⟶ Prop) (F : Prop), ((∀ t, ¬ C(t)) ⟶ F) ⟶ ((¬ (∃ t, C(t)) ⟶ F)
+∧ (¬ F ⟶ ∃ t, C(t)))
+~~~
+
+**回译**　若三年内始终未改便可称孝，那么找不到一次改动就可以称孝。若确实不可称孝，则期间至少有一次改动。
+
+**范围与前提**　只重构末句。C 限在本章所说应予保持的父道。由不可称孝找出改动，使用经典逻辑。
+
+[Lean 4 · throughoutThreeYears](../../corpus/chapters/Analects.lean#L471-L475)　Classical.choice, Quot.sound, propext
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem throughoutThreeYears (T : Type) (C : T → Prop) (F : Prop)
+    (criterion : (∀ t, ¬ C t) → F) :
+    (¬ (∃ t, C t) → F) ∧ (¬ F → ∃ t, C t) := by
+  have enough : ¬ (∃ t, C t) → F := fun n => criterion fun t c => n ⟨t,c⟩
+  exact ⟨enough, fun no => Classical.byContradiction fun n => no (enough n)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-050
+
+**求和时礼的节制**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之十二（1.12，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之十二>)
+
+> 有子曰：「禮之用，和爲貴；先王之道，斯爲美；小大由之。有所不行，知和而和，不以禮節之，亦不可行也。」
+
+有子称许礼在运用中的和，接着说明一味求和会遇到的限度。求和的办法既然可行，就须经得起是否合礼的查问。
+
+**形式逻辑**　必要条件
+
+H 知和而求和 · L 以礼节制 · P 此法可行
+
+~~~text
+∀ (H L P : Prop), (H ⟶ ¬ L ⟶ ¬ P) ⟶ (H ⟶ P ⟶ L)
+~~~
+
+**回译**　若求和而缺少礼的节制便不可行，则每一可行的求和办法都受礼节制。
+
+**范围与前提**　前提限于以和为目标的做法。证明用经典反证，未把合礼当作凡事可行的保证。
+
+用于　[LYU-061 · 子游问孝时「敬」的判别作用](#lyu-061) · [LYU-062 · 孔子答子夏时所举的服劳与奉食](#lyu-062)
+
+[Lean 4 · measureInSeekingHarmony](../../corpus/chapters/Analects.lean#L478-L482)　Classical.choice, Quot.sound, propext
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem measureInSeekingHarmony (H L P : Prop)
+    (limit : H → ¬ L → ¬ P) :
+    H → P → L := by
+  intro h p
+  exact Classical.byContradiction fun n => limit h n p
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-051
+
+**许下的这一句话能否践履**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之十三（1.13，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之十三>)
+
+> 信近於義，言可復也
+
+有子说到立约时所许是否合宜。「言可复」把目光移到这句话日后能否兑现，能做到与届时已经做到之间还有一步。
+
+**形式逻辑**　承诺与履行
+
+X 所许之言 · Y 约信近义 · K 可以践履 · D 已践履
+
+~~~text
+∀ (X : 𝒰) (Y K D : X ⟶ Prop), (∀ x, Y(x) ⟶ K(x)) ⟶ (∃ x, Y(x) ∧ ¬ D(x)) ⟶ ((∃ x,
+K(x) ∧ ¬ D(x)) ∧ ¬ (∀ x, Y(x) ⟶ D(x)))
+~~~
+
+**回译**　若凡近义的承诺都可践履，且有一项近义而尚未践履，则有一项可践履而尚未践履，也不能断定近义者一概已经践履。
+
+**范围与前提**　依朱熹《論語集注》卷一训「复」为践言。只取首句。未践履的例子检验「可」的力度。
+
+[Lean 4 · keepingThisPromise](../../corpus/chapters/Analects.lean#L485-L490)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem keepingThisPromise (X : Type) (Y K D : X → Prop)
+    (fit : ∀ x, Y x → K x)
+    (openCase : ∃ x, Y x ∧ ¬ D x) :
+    (∃ x, K x ∧ ¬ D x) ∧ ¬ (∀ x, Y x → D x) := by
+  obtain ⟨x,y,n⟩ := openCase
+  exact ⟨⟨x,fit x y,n⟩,fun all => n (all x y)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-052
+
+**就有道者求正的这一环**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之十四（1.14，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之十四>)
+
+> 子曰：「君子食無求飽，居無求安，敏於事而愼於言，就有道而正焉：可謂好學也已。」
+
+君子已能敏于事、慎于言，仍要走近有道者求正。「就」与「正」须落实在同一位可请益者身上。
+
+**形式逻辑**　条件检验
+
+P 候选师友 · D 有道 · R 向此人求正 · A 不求饱安且敏事慎言 · L 可称好学
+
+~~~text
+∀ (P : 𝒰) (D R : P ⟶ Prop) (A L : Prop), (A ⟶ ∀ p, D(p) ⟶ R(p) ⟶ L) ⟶ (A ⟶ (∃ p,
+D(p) ∧ R(p)) ⟶ L)
+~~~
+
+**回译**　若行事符合前几项且向任一有道者求正即可称好学，则在前几项已具时，只要有一个有道而本人向他求正的人，就可称好学。
+
+**范围与前提**　沿用 1.1 检查两项描述是否指向同一对象的证明。把前面几项收在 A 中，结论只到「可谓」。
+
+调用　[LYU-001 · 所学的事与「時習之」](#lyu-001)
+
+[Lean 4 · seekingCorrection](../../corpus/chapters/Analects.lean#L493-L497)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem seekingCorrection (P : Type) (D R : P → Prop) (A L : Prop)
+    (mark : A → ∀ p, D p → R p → L) :
+    A → (∃ p, D p ∧ R p) → L := by
+  intro a
+  exact (whatWasLearnedAndPractised P D R L).mp (mark a)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-053
+
+**子贡从「可也」听出尚可进益**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之十五（1.15，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之十五>)
+
+> 子貢曰：「貧而無諂，富而無驕，何如？」子曰：「可也。未若貧而樂，富而好禮者也」。子貢曰：「《詩》云：『如切如磋，如琢如磨。』其斯之謂與？」子曰：「賜也，始可與言《詩》已矣！吿諸往而知來者。」
+
+孔子先说「可也」，随即说「未若」。子贡用《诗》里的切磋琢磨说明已经有所成的人仍可继续用功。
+
+**形式逻辑**　比较判断
+
+X 所评操守 · a 贫无谄富无骄 · b 贫乐富好礼 · K 获肯定 · B x y 是 x 胜过 y
+
+~~~text
+∀ (X : 𝒰) (a b : X) (K : X ⟶ Prop) (B : X ⟶ X ⟶ Prop), (K(a)) ⟶ (B(b,a)) ⟶ (∀ x,
+¬ B(x,x)) ⟶ (a ≠ b ∧ ∃ x, K(x) ∧ ∃ y, B(y,x))
+~~~
+
+**回译**　若第一项获肯定，第二项更胜一筹，且没有一项胜过自身，那么这两项有别，并有一项虽已获肯定仍有胜过它的操守。
+
+**范围与前提**　按问答取两组操守为整项。用胜过自身不成立来解释严格的高下，未把两组安排成必经的时间序列。
+
+[Lean 4 · acceptableAndSurpassable](../../corpus/chapters/Analects.lean#L500-L507)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem acceptableAndSurpassable (X : Type) (a b : X) (K : X → Prop) (B : X → X → Prop)
+    (accepted : K a)
+    (comparison : B b a)
+    (strict : ∀ x, ¬ B x x) :
+    a ≠ b ∧ ∃ x, K x ∧ ∃ y, B y x := by
+  refine ⟨?_,a,accepted,b,comparison⟩
+  intro eq
+  exact strict b (eq ▸ comparison)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-054
+
+**两次「不知」中谁在知人**
+
+《論語》 · [维基文库《論語》〈學而第一〉一之十六（1.16，修订号 12807585）](<https://zh.wikisource.org/w/index.php?oldid=12807585#一之十六>)
+
+> 子曰：「不患人之不己知，患不知人也。」
+
+孔子将「人之不己知」转作「不知人」。知者和被知者的位置互换，相应的劝告也随之改变。
+
+**形式逻辑**　关系方向
+
+P 人 · i 自己 · j 他人 · W x y 应把 x 不了解 y 当作忧患
+
+~~~text
+∀ (P : 𝒰) (i j : P) (W : P ⟶ P ⟶ Prop), (¬ W(j,i)) ⟶ (W(i,j)) ⟶ (i ≠ j ∧ ¬ (∀ x
+y, W(x,y) ⟶ W(y,x)))
+~~~
+
+**回译**　若无须为他人不了解自己而忧，却该为自己不了解他人而忧，那么二人有别，且这项忧患关系不对称。
+
+**范围与前提**　只比较同一对人所涉及的两种忧患。证明针对应当忧虑的理由，不断言实际上谁不了解谁。
+
+[Lean 4 · directionOfConcern](../../corpus/chapters/Analects.lean#L510-L517)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem directionOfConcern (P : Type) (i j : P) (W : P → P → Prop)
+    (release : ¬ W j i)
+    (attend : W i j) :
+    i ≠ j ∧ ¬ (∀ x y, W x y → W y x) := by
+  refine ⟨?_,fun symmetric => release (symmetric i j attend)⟩
+  intro eq
+  subst j
+  exact release attend
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-055
+
+**众星所拱的同一北辰**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之一（2.1，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之一>)
+
+> 子曰：「爲政以德，譬如北辰，居其所，而眾星共之。」
+
+「之」回指居其所的北辰，众星各自运行却有共同的朝向。若把这个关系移到为政，归向同一人的意义应当保留下来。
+
+**形式逻辑**　比喻的对应关系
+
+S 星辰 · P 比喻所及的人 · b 北辰 · k 为政者 · f 星辰所对应的人 · A 旁星 · R 拱向 · H 归向
+
+~~~text
+∀ (S P : 𝒰) (b : S) (k : P) (f : S ⟶ P) (A : S ⟶ Prop) (R : S ⟶ S ⟶ Prop) (H : P
+⟶ P ⟶ Prop), (f(b) = k) ⟶ (∀ x, A(x) ⟶ R(x,b)) ⟶ (∀ x y, R(x,y) ⟶ H(f(x),f(y)))
+⟶ (∀ p, (∃ x, A(x) ∧ f(x) = p) ⟶ H(p,k))
+~~~
+
+**回译**　若北辰对应为政者，旁星皆拱向北辰，且比喻将拱向译作归向，那么凡有旁星与之对应的人都归向这同一位为政者。
+
+**范围与前提**　以映射写明比喻所保留的关系。由星象转到人事的规则是解释者所列，不凭星象证明德政必然生效。
+
+[Lean 4 · towardThePole](../../corpus/chapters/Analects.lean#L520-L527)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem towardThePole (S P : Type) (b : S) (k : P) (f : S → P) (A : S → Prop) (R : S → S → Prop) (H : P → P → Prop)
+    (pole : f b = k)
+    (stars : ∀ x, A x → R x b)
+    (analogy : ∀ x y, R x y → H (f x) (f y)) :
+    ∀ p, (∃ x, A x ∧ f x = p) → H p k := by
+  rintro p ⟨x,a,rfl⟩
+  rw [← pole]
+  exact analogy x b (stars x a)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-056
+
+**以一言概括一部诗集**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之二（2.2，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之二>)
+
+> 子曰：「詩三百，一言以蔽之，曰思無邪。」
+
+孔子以「思无邪」总括诗三百。朱熹读到其中写恶的诗，仍可从警戒读者这一点说明它怎样收入这句总评。
+
+**形式逻辑**　合读《论语集注》
+
+X 所论诸诗 · G 言善 · B 言恶 · I 可感发善心 · W 可警戒逸志 · R 有助于读者性情归正
+
+~~~text
+∀ (X : 𝒰) (G B I W R : X ⟶ Prop), (∀ x, G(x) ∨ B(x)) ⟶ (∀ x, G(x) ⟶ I(x)) ⟶ (∀
+x, B(x) ⟶ W(x)) ⟶ (∀ x, I(x) ∨ W(x) ⟶ R(x)) ⟶ (∀ x, R(x))
+~~~
+
+**回译**　若所论各篇写善或写恶，写善的可感发善心，写恶的可警戒逸志，而任一作用都有助于性情归正，那么每篇都可有归正之用，写恶的篇章也包括在内。
+
+**范围与前提**　依朱熹《論語集注》卷一的解释展开。以两类涵盖所论诸诗是重构前提，两类可有交叠。这里只说读诗可能有的作用。
+
+[Lean 4 · onePhraseForTheOdes](../../corpus/chapters/Analects.lean#L530-L538)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem onePhraseForTheOdes (X : Type) (G B I W R : X → Prop)
+    (casesOfVerse : ∀ x, G x ∨ B x)
+    (move : ∀ x, G x → I x)
+    (warn : ∀ x, B x → W x)
+    (aim : ∀ x, I x ∨ W x → R x) :
+    ∀ x, R x := by
+  intro x
+  apply aim x
+  exact (casesOfVerse x).elim (fun g => Or.inl (move x g)) (fun b => Or.inr (warn x b))
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-057
+
+**从民知耻辨别两种治效**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之三（2.3，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之三>)
+
+> 子曰：「道之以政，齊之以刑，民免而無恥；道之以德，齊之以禮，有恥且格。」
+
+孔子两次说引导与整齐，随后分别指出民众有什么反应。沿有无羞耻这一项，已经能分辨两段描述的结果。
+
+**形式逻辑**　治效比较
+
+X 治政情形 · P 以政令引导并以刑齐之 · D 以德引导并以礼齐之 · M 苟免 · S 知耻 · G 格
+
+~~~text
+∀ (X : 𝒰) (P D M S G : X ⟶ Prop), (∀ x, P(x) ⟶ M(x) ∧ ¬ S(x)) ⟶ (∀ x, D(x) ⟶
+S(x) ∧ G(x)) ⟶ (∀ x y, P(x) ⟶ D(y) ⟶ x ≠ y ∧ M(x) ∧ G(y))
+~~~
+
+**回译**　若第一种治理带来苟免而无耻，第二种带来有耻且格，则凡分别采用这两组办法的治理情形都不同，前一情形民苟免，后一情形民格。
+
+**范围与前提**　各取治理方式的完整组合。「格」保留原字。冲突发生在同一群体同一情形下的治效描述，未断言制度上德刑不能并用。
+
+[Lean 4 · twoOutcomesOfGovernance](../../corpus/chapters/Analects.lean#L541-L548)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem twoOutcomesOfGovernance (X : Type) (P D M S G : X → Prop)
+    (penalty : ∀ x, P x → M x ∧ ¬ S x)
+    (virtue : ∀ x, D x → S x ∧ G x) :
+    ∀ x y, P x → D y → x ≠ y ∧ M x ∧ G y := by
+  intro x y p d
+  obtain ⟨m,n⟩ := penalty x p
+  obtain ⟨s,g⟩ := virtue y d
+  exact ⟨fun eq => n (eq.symm ▸ s),m,g⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-058
+
+**「吾」所限定的七十岁**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之四（2.4，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之四>)
+
+> 子曰：「吾十有五而志于學；三十而立；四十而不惑；五十而知天命；六十而耳順；七十而從心所欲，不踰矩。」
+
+从十五志学到七十从心，各句都承接开头的「吾」。末句把随心所欲与不越界同时述于孔子自己。
+
+**形式逻辑**　自述的量词范围
+
+𝔹 两位主体，false 代表孔子 · ℕ 年龄 · C x t 在 t 岁能从心所欲而不踰矩
+
+~~~text
+∃ C : 𝔹 ⟶ ℕ ⟶ Prop, C(false,70) ∧ ¬ (∀ x, C(x,70))
+~~~
+
+**回译**　有一种解释使孔子在七十岁具此境界，而并非所有人在七十岁都具此境界。
+
+**范围与前提**　只考察最后一项能否推广到所有同龄人。另一个主体是逻辑模型中的取值。
+
+[Lean 4 · atSeventy](../../corpus/chapters/Analects.lean#L551-L554)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem atSeventy :
+    ∃ C : Bool → Nat → Prop, C false 70 ∧ ¬ (∀ x, C x 70) := by
+  exact ⟨fun x age => x = false ∧ age = 70,⟨rfl,rfl⟩,
+    fun all => Bool.false_ne_true (all true).1.symm⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-059
+
+**樊迟追问后「无违」所指的礼**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之五（2.5，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之五>)
+
+> 孟懿子問孝。子曰：「無違。」樊遲御，子吿之曰：「孟孫問孝於我，我對曰：『無違。』」樊遲曰：「何謂也？」子曰：「生，事之以禮；死，葬之以禮，祭之以禮。」
+
+孔子答孟懿子「无违」，樊迟问起这两个字，孔子分别说出生事、死葬和祭祀三件事。葬祭的要求一直延伸到父母身后。
+
+**形式逻辑**　解释与检验
+
+S 生时事亲合礼 · B 死后安葬合礼 · R 祭祀合礼 · W 符合这里所说的无违 · O 凡亲命皆从
+
+~~~text
+∀ (S B R W O : Prop), (W ⟶ S ∧ B ∧ R) ⟶ (O ∧ ¬ R ⟶ ¬ W ∧ ¬ (O ⟶ W))
+~~~
+
+**回译**　若无违要求事、葬、祭皆合礼，则一旦亲命皆从而祭祀失礼，既不能说已无违，也不能凭服从就推出无违。
+
+**范围与前提**　把三事合礼列为无违的必要要求。假设有遵亲命而失祭礼的个案，用来检验仅凭服从判断无违的读法。
+
+[Lean 4 · whatNoViolationCovers](../../corpus/chapters/Analects.lean#L557-L562)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem whatNoViolationCovers (S B R W O : Prop)
+    (rites : W → S ∧ B ∧ R) :
+    O ∧ ¬ R → ¬ W ∧ ¬ (O → W) := by
+  rintro ⟨obey,lack⟩
+  have no : ¬ W := fun w => lack (rites w).2.2
+  exact ⟨no,fun enough => no (enough obey)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-060
+
+**父母所忧的「唯」字**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之六（2.6，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之六>)
+
+> 孟武伯問孝。子曰：「父母，唯其疾之憂。」
+
+孟武伯问孝，孔子答以父母的忧虑。朱熹《論語集注》卷一还录一说，把答语读成子女应使父母所忧只及疾病。
+
+**形式逻辑**　限定范围
+
+X 有所忧之事 · W 父母为之担忧 · D 属于子女疾病 · F 属于子女有失于义
+
+~~~text
+∀ (X : 𝒰) (W D F : X ⟶ Prop), (∀ x, W(x) ⟶ D(x)) ⟶ (∀ x, F(x) ⟶ ¬ D(x)) ⟶ (¬ (∃
+x, F(x) ∧ W(x)) ∧ ((∃ x, W(x)) ⟶ ∃ x, D(x) ∧ W(x)))
+~~~
+
+**回译**　若父母所忧仅限疾病，且失义这类忧因不属于疾病，则没有一项失义正在使父母担忧。若确有忧事，便至少有一项疾病使他们担忧。
+
+**范围与前提**　依《集注》所录旧说。把疾病与失义作为两类忧因分开是重构的约定，不能据此断言父母正在担忧。
+
+[Lean 4 · theParentsWorry](../../corpus/chapters/Analects.lean#L565-L573)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem theParentsWorry (X : Type) (W D F : X → Prop)
+    (only : ∀ x, W x → D x)
+    (distinguish : ∀ x, F x → ¬ D x) :
+    ¬ (∃ x, F x ∧ W x) ∧ ((∃ x, W x) → ∃ x, D x ∧ W x) := by
+  constructor
+  · rintro ⟨x,f,w⟩
+    exact distinguish x f (only x w)
+  · rintro ⟨x,w⟩
+    exact ⟨x,only x w,w⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-061
+
+**子游问孝时「敬」的判别作用**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之七（2.7，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之七>)
+
+> 子游問孝。子曰：「今之孝者，是謂能養。至於犬馬，皆能有養。不敬，何以別乎？」
+
+子游问孝，孔子引入犬马，点出单说供养还看不出事亲的不同。反问要求察看供养时有无敬意。
+
+**形式逻辑**　反问与必要条件
+
+Y 能养亲 · J 敬亲 · B 足以显出事亲的分别 · F 此举可据以称孝
+
+~~~text
+∀ (Y J B F : Prop), (Y ⟶ ¬ J ⟶ ¬ B) ⟶ (F ⟶ B) ⟶ (Y ⟶ (F ⟶ J) ∧ (¬ J ⟶ ¬ F))
+~~~
+
+**回译**　若能养而无敬便无从显出分别，称孝却须有此分别，那么在能养的情形下，足以称孝必有敬，无敬便不足以称孝。
+
+**范围与前提**　取供养犬马的读法，以能养亲为本次讨论的范围。将可称孝须能显出分别列作解释前提。借 1.12 的条件推论保留范围。
+
+调用　[LYU-050 · 求和时礼的节制](#lyu-050)
+
+[Lean 4 · respectWhileProviding](../../corpus/chapters/Analects.lean#L576-L582)　Classical.choice, Quot.sound, propext
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem respectWhileProviding (Y J B F : Prop)
+    (question : Y → ¬ J → ¬ B)
+    (mark : F → B) :
+    Y → (F → J) ∧ (¬ J → ¬ F) := by
+  intro y
+  have need := measureInSeekingHarmony Y J B question y
+  exact ⟨fun f => need (mark f),fun n f => n (need (mark f))⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-062
+
+**孔子答子夏时所举的服劳与奉食**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之八（2.8，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之八>)
+
+> 子夏問孝。子曰：「色難。有事，弟子服其勞；有酒食，先生饌。曾是以爲孝乎？」
+
+孔子答子夏先点出「色难」，再列弟子服劳、先生用饭两件事。将两件事都做到，仍可追问侍奉时面有何色。
+
+**形式逻辑**　充分性检验
+
+L 有事服劳 · M 有酒食先奉长者 · C 事亲时颜色和悦 · F 可称孝 · l m c f 为相应的模型取值
+
+~~~text
+∀ (L M C F : Prop), (L ∧ M ⟶ ¬ C ⟶ ¬ F) ⟶ ((L ∧ M ⟶ F ⟶ C) ∧ ∃ l m c f : Prop,
+(l ∧ m ⟶ ¬ c ⟶ ¬ f) ∧ l ∧ m ∧ ¬ c ∧ ¬ f)
+~~~
+
+**回译**　若两事做齐却无和颜仍不足称孝，则做齐两事且足以称孝便须有和颜。可以让两事都做到而无和颜，满足所列条件却不足称孝。
+
+**范围与前提**　「色」依朱熹《論語集注》卷一所取子女容色解。把和颜列为必要条件是本次解释。借 1.12 的推论检验即使两事俱备，能否略过侍奉时的神色。
+
+调用　[LYU-050 · 求和时礼的节制](#lyu-050)
+
+[Lean 4 · servingWithAnExpression](../../corpus/chapters/Analects.lean#L585-L589)　Classical.choice, Quot.sound, propext
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem servingWithAnExpression (L M C F : Prop)
+    (expression : L ∧ M → ¬ C → ¬ F) :
+    (L ∧ M → F → C) ∧ ∃ l m c f : Prop, (l ∧ m → ¬ c → ¬ f) ∧ l ∧ m ∧ ¬ c ∧ ¬ f := by
+  refine ⟨measureInSeekingHarmony (L ∧ M) C F expression,True,True,False,False,?_,trivial,trivial,id,id⟩
+  exact fun _ _ => id
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-063
+
+**颜回退下以后的表现**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之九（2.9，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之九>)
+
+> 子曰：「吾與回言終日，不違如愚。退而省其私，亦足以發。回也不愚。」
+
+孔子与颜回说了一整天的话。只看听讲时的反应，颜回像是愚钝。等他退下，再看他私下能怎样发挥所闻，起初的印象便有了修正的根据。
+
+**形式逻辑**　原文反例
+
+P 学生 · h 颜回 · Q 听讲时不违如愚 · E 退后足以发挥所闻 · F 愚
+
+~~~text
+∀ (P : 𝒰) (h : P) (Q E F : P ⟶ Prop), (Q(h)) ⟶ (E(h)) ⟶ (∀ p, E(p) ⟶ ¬ F(p)) ⟶
+(¬ F(h) ∧ ¬ (∀ p, Q(p) ⟶ F(p)))
+~~~
+
+**回译**　若颜回听讲时像是愚钝，退后能发挥所闻，且能如此发挥就不愚，那么颜回不愚，凭听讲时的这副样子一概断人为愚便有了反例。
+
+**范围与前提**　「省其私」取孔子观察颜回私下所行为解。把足以发挥与愚钝不相容补作推断理由，结论限于此处的学习表现。
+
+[Lean 4 · yanHuiAfterTheConversation](../../corpus/chapters/Analects.lean#L592-L598)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem yanHuiAfterTheConversation (P : Type) (h : P) (Q E F : P → Prop)
+    (appearance : Q h)
+    (later : E h)
+    (test : ∀ p, E p → ¬ F p) :
+    ¬ F h ∧ ¬ (∀ p, Q p → F p) := by
+  have result := test h later
+  exact ⟨result,fun rule => result (rule h appearance)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-064
+
+**视、观、察都落在同一人身上**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之十（2.10，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十>)
+
+> 子曰：「視其所以，觀其所由，察其所安，人焉廋哉！人焉廋哉！」
+
+三个「其」连续出现。既看他做的事，也看他循何而来、心安何处。末尾两次反问都落在受这番察看的人身上。
+
+**形式逻辑**　指代检验
+
+P 所考察的人 · A 已视其所以 · B 已观其所由 · C 已察其所安 · H 仍能藏匿实情
+
+~~~text
+∀ (P : 𝒰) (A B C H : P ⟶ Prop), (∀ p, A(p) ⟶ B(p) ⟶ C(p) ⟶ ¬ H(p)) ⟶ ((∀ p, A(p)
+∧ B(p) ∧ H(p) ⟶ ¬ C(p)) ∧ ((∃ p, A(p) ∧ B(p) ∧ H(p)) ⟶ ¬ (∀ p, A(p) ⟶ B(p) ⟶ ¬
+H(p))))
+~~~
+
+**回译**　若对同一人三项都察看过便无从隐匿，那么凡已看过其所为、所由却仍能隐匿的人，必尚未察明其所安。若有这样的人，前两项也就不足以排除隐匿。
+
+**范围与前提**　按反问读成三项齐备则不能藏匿，未承诺观察者总能完成这番考察。前三项中若有一项未查，反问的条件便尚未齐备。
+
+[Lean 4 · inspectingOnePerson](../../corpus/chapters/Analects.lean#L601-L608)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem inspectingOnePerson (P : Type) (A B C H : P → Prop)
+    (expose : ∀ p, A p → B p → C p → ¬ H p) :
+    (∀ p, A p ∧ B p ∧ H p → ¬ C p) ∧ ((∃ p, A p ∧ B p ∧ H p) → ¬ (∀ p, A p → B p → ¬ H p)) := by
+  constructor
+  · rintro p ⟨a,b,h⟩ c
+    exact expose p a b c h
+  · rintro ⟨p,a,b,h⟩ rule
+    exact rule p a b h
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-065
+
+**温故所得的新知**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之十一（2.11，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十一>)
+
+> 子曰：「溫故而知新，可以爲師矣。」
+
+把「而」读出承接的意味，重温的正是由以有新得的旧闻。只分别列出读过的旧材料和新知道的事，尚看不到这层联系。
+
+**形式逻辑**　关系与资格
+
+X 旧闻 · N 新知 · T 重温 · K x n 由旧闻 x 得到新知 n · M 可以为师
+
+~~~text
+∀ (X N : 𝒰) (T : X ⟶ Prop) (K : X ⟶ N ⟶ Prop) (M : Prop), (∀ x n, T(x) ⟶ K(x,n)
+⟶ M) ⟶ ((∃ n x, T(x) ∧ K(x,n)) ⟶ M)
+~~~
+
+**回译**　若重温某项旧闻并由此有新得便可以为师，那么只要有一项新得能追溯到某项确曾重温的旧闻，就可以为师。
+
+**范围与前提**　「可以」表示具备为师资格。借 1.1 的共指推论，使新知的来处和所温的旧闻相合。
+
+调用　[LYU-001 · 所学的事与「時習之」](#lyu-001)
+
+[Lean 4 · reviewAndDiscovery](../../corpus/chapters/Analects.lean#L611-L616)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem reviewAndDiscovery (X N : Type) (T : X → Prop) (K : X → N → Prop) (M : Prop)
+    (teacher : ∀ x n, T x → K x n → M) :
+    (∃ n x, T x ∧ K x n) → M := by
+  rintro ⟨n,pair⟩
+  exact (whatWasLearnedAndPractised X T (fun x => K x n) M).mp
+    (fun x => teacher x n) pair
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-066
+
+**君子的才用不限于一端**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之十二（2.12，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十二>)
+
+> 子曰：「君子不器。」
+
+依朱熹《論語集注》卷一说器「各适其用」的解释，先取「不器」中才用不限一端的意思。这一层意思本身能保留多少能力差别，可以用三项事务检验。
+
+**形式逻辑**　范围反例
+
+ℕ 用自然数标记可能的事务 · A 有能力胜任
+
+~~~text
+∃ A : ℕ ⟶ Prop, (∃ x y, x ≠ y ∧ A(x) ∧ A(y)) ∧ (∃ z, ¬ A(z)) ∧ ¬ (∀ x, A(x))
+~~~
+
+**回译**　可以安排一种能力分布，使两件不同的事务都能胜任，同时还有一件不能胜任，因而不能说所有事务无不胜任。
+
+**范围与前提**　以至少能任两项不同事务作为弱读。朱注并有「用無不周」的正面说明。从弱读走到后一层须另有根据。
+
+[Lean 4 · moreThanOneUse](../../corpus/chapters/Analects.lean#L619-L622)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem moreThanOneUse :
+    ∃ A : Nat → Prop, (∃ x y, x ≠ y ∧ A x ∧ A y) ∧ (∃ z, ¬ A z) ∧ ¬ (∀ x, A x) := by
+  refine ⟨fun x => x < 2,⟨0,1,by decide,by decide,by decide⟩,⟨2,by decide⟩,?_⟩
+  exact fun all => Nat.lt_irrefl 2 (all 2)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-067
+
+**所言的那件事先已行过**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之十三（2.13，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十三>)
+
+> 子貢問君子。子曰：「先行其言，而後從之。」
+
+子贡问君子。答语先说「其言」，再说「從之」。朱熹《論語集注》卷一引周氏，行在未言之前，言在既行之后。若先行的是别的事，仍不能以那一次行动来说明这句话。
+
+**形式逻辑**　先后与同一所指
+
+X 言行所及的事 · ℕ 时次 · D 行 · S 言
+
+~~~text
+∀ (X : 𝒰) (D S : X ⟶ ℕ ⟶ Prop), (∀ x t, S(x,t) ⟶ ∃ s, s < t ∧ D(x,s)) ⟶ ∀ x t,
+(∀ s, D(x,s) ⟶ t ≤ s) ⟶ ¬ S(x,t)
+~~~
+
+**回译**　按这条准则，对任一件事，若每一次实行都在这一时刻或其后，此刻便不应先说这件事。
+
+**范围与前提**　取遵守答语的君子为固定主语。时次只表示严格先后。形式上的否定指这番言说不合准则。答语未要求每次行过之后都要发言。
+
+[Lean 4 · deedsPrecedeTheSameWords](../../corpus/chapters/Analects.lean#L625-L630)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem deedsPrecedeTheSameWords (X : Type) (D S : X → Nat → Prop)
+    (order : ∀ x t, S x t → ∃ s, s < t ∧ D x s) :
+    ∀ x t, (∀ s, D x s → t ≤ s) → ¬ S x t := by
+  intro x t later say
+  obtain ⟨s,lt,d⟩ := order x t say
+  exact (Nat.not_lt_of_ge (later s d)) lt
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-068
+
+**周、比与亲厚的范围**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之十四（2.14，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十四>)
+
+> 子曰：「君子周而不比，小人比而不周。」
+
+《集注》说周、比都含亲厚之意。「周」取普遍，「比」取偏党。两句都从称谓说到待人，再由周与不周、比与不比划出两种称谓各自适用的范围。
+
+**形式逻辑**　条件的排斥与分类的范围
+
+X 人 · J 君子 · Xr 小人 · W 周 · B 比
+
+~~~text
+∀ (X : 𝒰) (J Xr W B : X ⟶ Prop), (∀ x, J(x) ⟶ W(x) ∧ ¬ B(x)) ⟶ (∀ x, Xr(x) ⟶
+B(x) ∧ ¬ W(x)) ⟶ ∀ x, (J(x) ⟶ ¬ Xr(x)) ∧ ((¬ W(x) ∧ ¬ B(x)) ⟶ ¬ (J(x) ∨ Xr(x)))
+~~~
+
+**回译**　在同一取义下，君子不能同时算作小人。若某人既不周也不比，照这两句便不能把他列入任何一类。
+
+**范围与前提**　后一项是假设检验。没有为这种情形断定实有其人，也未补入人人必属一类的前提。两个判断都限于同一人、同一考察范围。
+
+[Lean 4 · scopeOfZhouAndBi](../../corpus/chapters/Analects.lean#L633-L640)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem scopeOfZhouAndBi (X : Type) (J Xr W B : X → Prop)
+    (noble : ∀ x, J x → W x ∧ ¬ B x)
+    (petty : ∀ x, Xr x → B x ∧ ¬ W x) :
+    ∀ x, (J x → ¬ Xr x) ∧ ((¬ W x ∧ ¬ B x) → ¬ (J x ∨ Xr x)) := by
+  intro x
+  constructor
+  · exact fun j p => (noble x j).2 (petty x p).1
+  · exact fun n h => h.elim (fun j => n.1 (noble x j).1) (fun p => n.2 (petty x p).1)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
 ## LYU-003
 
 **学而不思与思而不学**
@@ -164,6 +1328,47 @@ theorem twoWarningsAboutLearning (L S W D : Prop) :
 
 [篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
 
+## LYU-069
+
+**范氏以治木石解「攻」**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之十六（2.16，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十六>)
+
+> 子曰：「攻乎異端，斯害也已。」
+
+《集注》引范氏以加工木石金玉解释「攻」，取专治之意。照此读法，所说的用力有一定程度。把「攻」放宽为凡曾接触，原句所断的害便随之扩大了。
+
+**形式逻辑**　注解的取义与反模型
+
+𝔹 两例 · S 专治异端 · E 接触异端 · H 有害
+
+~~~text
+∃ S E H : 𝔹 ⟶ Prop, (∃ x, S(x)) ∧ (∀ x, S(x) ⟶ E(x)) ∧ (∀ x, S(x) ⟶ H(x)) ∧ ¬ (∀
+x, E(x) ⟶ H(x))
+~~~
+
+**回译**　可以有这样两例。一例确实专治，凡专治的都接触且有害，同时仍有接触而无害的一例。
+
+**范围与前提**　把专治算作接触的一个子类是重构的语义约定。两个取值用来检验能否换词。范氏所举杨墨也属于注文。这里未作接触异说的实际利害判断。
+
+[Lean 4 · studyingAndEncountering](../../corpus/chapters/Analects.lean#L643-L648)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem studyingAndEncountering :
+    ∃ S E H : Bool → Prop, (∃ x, S x) ∧ (∀ x, S x → E x) ∧
+      (∀ x, S x → H x) ∧ ¬ (∀ x, E x → H x) := by
+  exact ⟨fun x => x = false, fun _ => True, fun x => x = false,
+    ⟨false,rfl⟩, fun _ _ => trivial, fun _ h => h,
+    fun all => Bool.false_ne_true (all true trivial).symm⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
 ## LYU-004
 
 **孔子教由认取所知与不知**
@@ -201,6 +1406,303 @@ theorem acknowledgingKnowledge (X : Type) (K A N : X → Prop)
   intro x
   exact ⟨⟨fun a => Classical.byContradiction fun n => exclusive x a (no x n), yes x⟩,
          ⟨fun n k => exclusive x (yes x k) n, no x⟩⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-070
+
+**「慎言其余」与「慎行其余」**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之十八（2.18，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十八>)
+
+> 子張學干祿。子曰：「多聞闕疑，愼言其餘，則寡尤；多見闕殆，愼行其餘，則寡悔。言寡尤，行寡悔，祿在其中矣。」
+
+子张学干禄。多闻所得先搁置所疑，其余仍须慎言。多见所得先搁置所殆，其余仍须慎行。两个「其餘」各有来处。答语末尾把寡尤归到言，把寡悔归到行，合起来才讲到禄。
+
+**形式逻辑**　限定余项与合取推理
+
+X 所闻所见的事项 · H 闻 · D 疑 · S 慎言 · V 见 · R 殆 · A 慎行 · M 多闻而阙疑 · N 多见而阙殆 · U 寡尤 · P 寡悔 · L 得禄之道在其中
+
+~~~text
+∀ (X : 𝒰) (H D S V R A : X ⟶ Prop) (M N U P L : Prop), (M ⟶ (∀ x, H(x) ⟶ ¬ D(x)
+⟶ S(x)) ⟶ U) ⟶ (N ⟶ (∀ x, V(x) ⟶ ¬ R(x) ⟶ A(x)) ⟶ P) ⟶ (U ⟶ P ⟶ L) ⟶ M ⟶ N ⟶ (∀
+x, H(x) ∧ ¬ D(x) ⟶ S(x)) ⟶ (∀ x, V(x) ∧ ¬ R(x) ⟶ A(x)) ⟶ U ∧ P ∧ L
+~~~
+
+**回译**　多闻而阙疑、多见而阙殆，凡所闻而不疑的都慎言，凡所见而无殆的都慎行。按三句条件可得言寡尤、行寡悔，得禄之道也就在其中。
+
+**范围与前提**　「慎」指就该事项谨慎处理言或行，含可以暂缓的余地。多、寡各按原句作整体判断。「祿在其中」取《集注》所引程子「得祿之道」义，未断言已有俸禄。
+
+[Lean 4 · whatRemainsOfHearingAndSeeing](../../corpus/chapters/Analects.lean#L651-L659)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem whatRemainsOfHearingAndSeeing (X : Type) (H D S V R A : X → Prop) (M N U P L : Prop)
+    (speech : M → (∀ x, H x → ¬ D x → S x) → U)
+    (deed : N → (∀ x, V x → ¬ R x → A x) → P)
+    (livelihood : U → P → L) (m : M) (n : N)
+    (say : ∀ x, H x ∧ ¬ D x → S x) (act : ∀ x, V x ∧ ¬ R x → A x) :
+    U ∧ P ∧ L := by
+  have u := speech m (fun x h d => say x ⟨h,d⟩)
+  have p := deed n (fun x v r => act x ⟨v,r⟩)
+  exact ⟨u,p,livelihood u p⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-071
+
+**哀公问民服与举措的对象**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之十九（2.19，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之十九>)
+
+> 哀公問曰：「何爲則民服？」孔子對曰：「擧直錯諸枉，則民服；擧枉錯諸直，則民不服。」
+
+哀公问怎样做才使民服。依《集注》「錯，捨置也」读，举直与置枉合为一事。孔子又说举枉置直时民不服。两句都从所举所置说到民心。
+
+**形式逻辑**　充分条件与逆推
+
+J 举直置枉 · K 举枉置直 · F 民服
+
+~~~text
+∀ (J K F : Prop), (J ⟶ F) ⟶ (K ⟶ ¬ F) ⟶ (F ⟶ ¬ K) ∧ (¬ F ⟶ ¬ J) ∧ ((J ∨ K) ⟶ (F
+↔ J))
+~~~
+
+**回译**　民服可排除举枉置直，民不服可排除举直置枉。若另知所行必属所列两策之一，则可在这个范围内以民服反推举直置枉。
+
+**范围与前提**　最后一项显式增列两策穷尽的条件，原章未断言举措只有两种。民服的对象与时段固定。所举的人确实直或枉，与当政者怎样自许有别。
+
+[Lean 4 · appointmentsAndAssent](../../corpus/chapters/Analects.lean#L662-L666)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem appointmentsAndAssent (J K F : Prop) (straight : J → F) (crooked : K → ¬ F) :
+    (F → ¬ K) ∧ (¬ F → ¬ J) ∧ ((J ∨ K) → (F ↔ J)) := by
+  refine ⟨fun f k => crooked k f, fun n j => n (straight j), ?_⟩
+  intro both
+  exact ⟨fun f => both.elim id (fun k => False.elim (crooked k f)),straight⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-072
+
+**「举善」之后还须读到「教不能」**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之二十（2.20，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之二十>)
+
+> 季康子問：「使民敬忠以勸，如之何？」子曰：「臨之以莊，則敬；孝慈，則忠；擧善而教不能，則勸。」
+
+季康子并举敬、忠、劝。孔子说到劝时，一面举用善者，一面教导未能者。前两答已足以交代敬与忠，到第三答还须把两个动作都放进条件里。
+
+**形式逻辑**　合取条件与缺项检验
+
+Z 临之以庄 · C 孝慈 · G 举善 · T 教不能 · R 敬 · L 忠 · E 劝
+
+~~~text
+∀ (Z C G T R L E : Prop), (Z ⟶ R) ⟶ (C ⟶ L) ⟶ (G ∧ T ⟶ E) ⟶ Z ⟶ C ⟶ G ⟶ R ∧ L ∧
+(T ⟶ E) ∧ (¬ E ⟶ ¬ T)
+~~~
+
+**回译**　若已临之以庄、孝慈、举善，按答语可得敬与忠。再有教不能，便得劝。在已举善的条件下，若民众确实未受勉励，按同一规则可排除教不能已做到。
+
+**范围与前提**　孝慈依《集注》取孝亲、慈众。末项是把答语作严格条件句后的推论，只在已举善等前提下成立。
+
+[Lean 4 · encouragementIncludesTeaching](../../corpus/chapters/Analects.lean#L669-L673)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem encouragementIncludesTeaching (Z C G T R L E : Prop)
+    (respect : Z → R) (loyalty : C → L) (exhort : G ∧ T → E) (z : Z) (c : C) (g : G) :
+    R ∧ L ∧ (T → E) ∧ (¬ E → ¬ T) := by
+  have step : T → E := fun t => exhort ⟨g,t⟩
+  exact ⟨respect z,loyalty c,step,fun n t => n (step t)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-073
+
+**「是亦为政」容纳的行事**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之二一（2.21，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之二一>)
+
+> 或謂孔子曰：「子奚不爲政？」子曰：「《書》云：『孝乎惟孝，友於兄弟。』施於有政，是亦爲政，奚其爲爲政？」
+
+问者以孔子未为政为言。孔子引《书》说孝与友，接着以「施於有政」说明孝友行于政事也算为政。「亦」把这种实践收入为政的范围。
+
+**形式逻辑**　引《书》与反例条件
+
+X 行事 · F 孝友 · A 施于政事 · P 为政 · O 身居官位而行
+
+~~~text
+∀ (X : 𝒰) (F A P O : X ⟶ Prop), (∀ x, F(x) ⟶ A(x) ⟶ P(x)) ⟶ (∃ x, F(x) ∧ A(x) ∧
+¬ O(x)) ⟶ (∃ x, P(x) ∧ ¬ O(x)) ∧ ¬ (∀ x, P(x) ⟶ O(x))
+~~~
+
+**回译**　照此读法，若有一件孝友施于政事而行者未居官的事，便有未居官而为政的实例。这样就不能把居官列为一切为政的必要条件。
+
+**范围与前提**　引号依所链接的电子本。《集注》把「施於有政」也放在引《书》的话中。这里用的是答语整体。未居官的实例作为待给的前提，未由「亦」字推出。
+
+[Lean 4 · governingBeyondAppointment](../../corpus/chapters/Analects.lean#L676-L681)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem governingBeyondAppointment (X : Type) (F A P O : X → Prop)
+    (also : ∀ x, F x → A x → P x) (caseAtHand : ∃ x, F x ∧ A x ∧ ¬ O x) :
+    (∃ x, P x ∧ ¬ O x) ∧ ¬ (∀ x, P x → O x) := by
+  obtain ⟨x,f,a,n⟩ := caseAtHand
+  have p := also x f a
+  exact ⟨⟨x,p,n⟩,fun all => n (all x p)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-074
+
+**大车、小车与「不知其可」**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之二二（2.22，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之二二>)
+
+> 子曰：「人而無信，不知其可也。大車無輗，小車無軏，其何以行之哉？」
+
+大车要用輗，小车要用軏。缺了相应的连接件，车便无从行进。两例各自说明所缺为何。孔子以此譬无信，说到人时用的是「不知其可也」。
+
+**形式逻辑**　比喻所需的推论前提
+
+D 大车能行 · X 小车能行 · N 有輗 · Y 有軏 · T 人有信 · K 说话者知其可行
+
+~~~text
+∀ (D X N Y T K : Prop), (D ⟶ N) ⟶ (X ⟶ Y) ⟶ ((¬ N ⟶ ¬ D) ⟶ (¬ Y ⟶ ¬ X) ⟶ ¬ T ⟶ ¬
+K) ⟶ (¬ N ⟶ ¬ D) ∧ (¬ Y ⟶ ¬ X) ∧ (¬ T ⟶ ¬ K)
+~~~
+
+**回译**　由大车能行须有輗、小车能行须有軏，分别得到无輗则大车不能行、无軏则小车不能行。若接受从两车缺件到人失信的类推，便得人无信时说话者不知其可。
+
+**范围与前提**　车的两项必要条件据下文反问及《集注》补出。跨到人的第三项是明列的类推假设，含有人事判断的全部新增内容。K 的否定保留说话者所知的限度。
+
+[Lean 4 · missingFastenings](../../corpus/chapters/Analects.lean#L684-L690)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem missingFastenings (D X N Y T K : Prop)
+    (large : D → N) (small : X → Y)
+    (analogy : (¬ N → ¬ D) → (¬ Y → ¬ X) → ¬ T → ¬ K) :
+    (¬ N → ¬ D) ∧ (¬ Y → ¬ X) ∧ (¬ T → ¬ K) := by
+  have a : ¬ N → ¬ D := fun n d => n (large d)
+  have b : ¬ Y → ¬ X := fun y x => y (small x)
+  exact ⟨a,b,analogy a b⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-075
+
+**「其或继周者」与百世的推度**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之二三（2.23，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之二三>)
+
+> 子張問：「十世可知也？」子曰：「殷因於夏禮，所損益可知也；周因於殷禮，所損益可知也；其或繼周者，雖百世可知也。」
+
+子张问十世。孔子先说殷因夏礼、周因殷礼，两次连说所损益可知。末句把继周放在「或」字之下。《集注》区分所因与所损益，指出可推的是相因与变通之理。
+
+**形式逻辑**　有条件的逐世递推
+
+ℕ 从周起算的世次 · K 该世礼的因革之理可知 · I 该步有后继而相因
+
+~~~text
+∀ (K I : ℕ ⟶ Prop), K(0) ⟶ (∀ n, n < 100 ⟶ I(n) ⟶ K(n) ⟶ K(n+1)) ⟶ ∀ n, n ≤ 100
+⟶ (∀ i, i < n ⟶ I(i)) ⟶ K(n)
+~~~
+
+**回译**　以周礼因革之理可知为起点。若在百世内每逢相承都能把所知推及下一世，那么截至任一世，只要此前步步相承，该世的因革之理就可知。
+
+**范围与前提**　计数起点、百世界限和逐步传递可知性的通则是重构。殷、周两例提供类推的根据，不能仅靠列举得到这条通则。这里未断言继周者必有百世，也未把可知扩到未来的每一件事。
+
+[Lean 4 · tracingRitesThroughSuccessions](../../corpus/chapters/Analects.lean#L693-L703)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem tracingRitesThroughSuccessions (K I : Nat → Prop) (start : K 0)
+    (step : ∀ n, n < 100 → I n → K n → K (n+1)) :
+    ∀ n, n ≤ 100 → (∀ i, i < n → I i) → K n := by
+  intro n
+  induction n with
+  | zero => exact fun _ _ => start
+  | succ n ih =>
+    intro bound link
+    have before : n ≤ 100 := Nat.le_trans (Nat.le_succ n) bound
+    have known := ih before (fun i h => link i (Nat.lt_succ_of_lt h))
+    exact step n bound (link n (Nat.lt_succ_self n)) known
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## LYU-076
+
+**「见义」限定了不为的评断**
+
+《論語》 · [维基文库《論語》〈爲政第二〉二之二四（2.24，修订号 12969979）](<https://zh.wikisource.org/w/index.php?oldid=12969979#二之二四>)
+
+> 子曰：「非其鬼而祭之，諂也。見義不爲，無勇也。」
+
+前句以所祭是否自己所当祭来评断谄。后句评断无勇，先说见到当做的事，再说没有做。若只记录不为，就少了「見」这一层。
+
+**形式逻辑**　前件范围与反模型
+
+𝔹 两个待评情形 · F 祭非所当祭之鬼 · P 谄 · V 见义 · A 为 · C 有勇
+
+~~~text
+∃ F P V A C : 𝔹 ⟶ Prop, (∀ x, F(x) ⟶ P(x)) ∧ (∀ x, V(x) ∧ ¬ A(x) ⟶ ¬ C(x)) ∧ (∃
+x, F(x) ∧ V(x) ∧ ¬ A(x)) ∧ ¬ (∀ x, ¬ A(x) ⟶ ¬ C(x))
+~~~
+
+**回译**　可以在保留两句评断、且有一例同时满足两项前件时，仍使「凡不为者皆无勇」不成立。另一例没有见义，也没有行动，却保留了有勇这一取值。
+
+**范围与前提**　两项前件合落一例只为使反模型在两个条件上都有实际取值。两句间未加因果关系。见义取已看出此事当为，未讨论应当看出却没有看出的责任。
+
+[Lean 4 · seeingBeforeJudgingCourage](../../corpus/chapters/Analects.lean#L706-L713)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem seeingBeforeJudgingCourage :
+    ∃ F P V A C : Bool → Prop, (∀ x, F x → P x) ∧
+      (∀ x, V x ∧ ¬ A x → ¬ C x) ∧ (∃ x, F x ∧ V x ∧ ¬ A x) ∧
+      ¬ (∀ x, ¬ A x → ¬ C x) := by
+  refine ⟨fun x => x = false, fun x => x = false, fun x => x = false,
+    fun _ => False, fun x => x = true, fun _ h => h, ?_, ⟨false,rfl,rfl,id⟩, ?_⟩
+  · exact fun _ h c => Bool.false_ne_true (h.1.symm.trans c)
+  · exact fun all => all true id rfl
 ~~~
 
 </details>

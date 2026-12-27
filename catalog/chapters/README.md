@@ -2,7 +2,7 @@
 
 [Chinese philosophy · 中國哲學](../CHINESE.md) · [Editions](../SOURCES.md) · [Notation and verification](../../corpus/chapters/README.md)
 
-The Chinese records use `DDJ-001` to `DDJ-081`, `LYU-001` to `LYU-040` and `SMR-001` to `SMR-036`. Only the DDJ suffix follows the chapter number of the cited text. For the other two series, use `locator` to recover the passage.
+The Chinese records use `DDJ-001` to `DDJ-101`, `LYU-001` to `LYU-076` and `SMR-001` to `SMR-056`. DDJ-001 to DDJ-081 follow the chapter numbers. DDJ-082 to DDJ-101 use the explicit chapter field. For the other two series, use `locator` to recover the passage.
 
 Keep the existing C and Q identifiers stable. A new chapter may cite an existing proof or introduce new Lean files. Record the work, edition, textual locus, interpretation and inferential assumptions in the study. If the chapter adds proofs, include their build and axiom audit in the root verification target. Check the source passages independently of Lean.
 

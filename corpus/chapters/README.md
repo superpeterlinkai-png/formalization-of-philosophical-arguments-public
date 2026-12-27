@@ -2,7 +2,7 @@
 
 [Chinese philosophy · 中國哲學](../../catalog/CHINESE.md) · [道德經](../../catalog/texts/Daodejing.md) · [論語](../../catalog/texts/Analects.md) · [宋明理學](../../catalog/texts/SongMing.md)
 
-The ten chapters include 346 entries with English back-translations and 157 with Chinese back-translations. The Chinese pages identify direct proof references as “调用” and reverse links as “用于”.
+The ten chapters include 346 entries with English back-translations and 233 with Chinese back-translations. The Chinese pages identify direct proof references as “调用” and reverse links as “用于”.
 
 [Corpus index](../../catalog/INDEX.md) · [Editions](../../catalog/SOURCES.md) · [Leibniz](../../catalog/texts/Leibniz.md) · [Hume](../../catalog/texts/Hume.md) · [Husserl](../../catalog/texts/Husserl.md)
 
@@ -36,4 +36,4 @@ Use the [pinned Lean toolchain](../lean-toolchain) and Python 3.10 or later. Fro
 
 The [checker](check.py) parses the formula field in each [chapter record](../../catalog/chapters/), elaborates it as a proposition and assigns the named proof to that type. It also compares the elaborated type of the declaration with the formula by definitional equality. Bound names may differ. The catalogue independently checks each printed page against the records and source files.
 
-The 503 comparisons cover one principal declaration per passage. Four further proofs bring the [axiom inventory](axioms.csv) to 507 named results. Each row records the output of `#print axioms`. An empty second field means that Lean reports no axioms. The checker permits only `propext`, `Quot.sound` and `Classical.choice` when dependencies occur.
+The 579 comparisons cover one principal declaration per passage. Four further proofs bring the [axiom inventory](axioms.csv) to 583 named results. Each row records the output of `#print axioms`. An empty second field means that Lean reports no axioms. The checker permits only `propext`, `Quot.sound` and `Classical.choice` when dependencies occur.

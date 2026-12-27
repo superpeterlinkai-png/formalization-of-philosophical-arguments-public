@@ -2,19 +2,19 @@
 
 [中国哲学导读](../CHINESE.md) · [总索引](../INDEX.md) · [版本](../SOURCES.md) · [形式记号与检查](../../corpus/chapters/README.md) · [Lean 源码](../../corpus/chapters/Daodejing.lean)
 
-王弼本八十一章，每章选一处。经文与王弼的解释分别标明。章号和条目末三位相应。
+王弼本八十一章，共 101 条。DDJ-001 至 081 依章编号，另有 20 条随所属章排入，分别注明经文与王弼的解释。
 
 ## 目录
 
 | 章篇 | 条目 |
 | --- | --- |
-| 第 1–10 章 | [DDJ-001](#ddj-001) · [DDJ-002](#ddj-002) · [DDJ-003](#ddj-003) · [DDJ-004](#ddj-004) · [DDJ-005](#ddj-005) · [DDJ-006](#ddj-006) · [DDJ-007](#ddj-007) · [DDJ-008](#ddj-008) · [DDJ-009](#ddj-009) · [DDJ-010](#ddj-010) |
-| 第 11–20 章 | [DDJ-011](#ddj-011) · [DDJ-012](#ddj-012) · [DDJ-013](#ddj-013) · [DDJ-014](#ddj-014) · [DDJ-015](#ddj-015) · [DDJ-016](#ddj-016) · [DDJ-017](#ddj-017) · [DDJ-018](#ddj-018) · [DDJ-019](#ddj-019) · [DDJ-020](#ddj-020) |
-| 第 21–30 章 | [DDJ-021](#ddj-021) · [DDJ-022](#ddj-022) · [DDJ-023](#ddj-023) · [DDJ-024](#ddj-024) · [DDJ-025](#ddj-025) · [DDJ-026](#ddj-026) · [DDJ-027](#ddj-027) · [DDJ-028](#ddj-028) · [DDJ-029](#ddj-029) · [DDJ-030](#ddj-030) |
+| 第 1–10 章 | [DDJ-001](#ddj-001) · [DDJ-082](#ddj-082) · [DDJ-083](#ddj-083) · [DDJ-002](#ddj-002) · [DDJ-084](#ddj-084) · [DDJ-003](#ddj-003) · [DDJ-004](#ddj-004) · [DDJ-005](#ddj-005) · [DDJ-085](#ddj-085) · [DDJ-086](#ddj-086) · [DDJ-006](#ddj-006) · [DDJ-007](#ddj-007) · [DDJ-008](#ddj-008) · [DDJ-087](#ddj-087) · [DDJ-009](#ddj-009) · [DDJ-010](#ddj-010) · [DDJ-088](#ddj-088) · [DDJ-089](#ddj-089) |
+| 第 11–20 章 | [DDJ-011](#ddj-011) · [DDJ-090](#ddj-090) · [DDJ-091](#ddj-091) · [DDJ-012](#ddj-012) · [DDJ-013](#ddj-013) · [DDJ-014](#ddj-014) · [DDJ-015](#ddj-015) · [DDJ-016](#ddj-016) · [DDJ-092](#ddj-092) · [DDJ-093](#ddj-093) · [DDJ-094](#ddj-094) · [DDJ-017](#ddj-017) · [DDJ-018](#ddj-018) · [DDJ-019](#ddj-019) · [DDJ-020](#ddj-020) |
+| 第 21–30 章 | [DDJ-021](#ddj-021) · [DDJ-022](#ddj-022) · [DDJ-023](#ddj-023) · [DDJ-024](#ddj-024) · [DDJ-025](#ddj-025) · [DDJ-026](#ddj-026) · [DDJ-027](#ddj-027) · [DDJ-095](#ddj-095) · [DDJ-096](#ddj-096) · [DDJ-028](#ddj-028) · [DDJ-029](#ddj-029) · [DDJ-030](#ddj-030) |
 | 第 31–37 章 | [DDJ-031](#ddj-031) · [DDJ-032](#ddj-032) · [DDJ-033](#ddj-033) · [DDJ-034](#ddj-034) · [DDJ-035](#ddj-035) · [DDJ-036](#ddj-036) · [DDJ-037](#ddj-037) |
-| 第 38–47 章 | [DDJ-038](#ddj-038) · [DDJ-039](#ddj-039) · [DDJ-040](#ddj-040) · [DDJ-041](#ddj-041) · [DDJ-042](#ddj-042) · [DDJ-043](#ddj-043) · [DDJ-044](#ddj-044) · [DDJ-045](#ddj-045) · [DDJ-046](#ddj-046) · [DDJ-047](#ddj-047) |
-| 第 48–57 章 | [DDJ-048](#ddj-048) · [DDJ-049](#ddj-049) · [DDJ-050](#ddj-050) · [DDJ-051](#ddj-051) · [DDJ-052](#ddj-052) · [DDJ-053](#ddj-053) · [DDJ-054](#ddj-054) · [DDJ-055](#ddj-055) · [DDJ-056](#ddj-056) · [DDJ-057](#ddj-057) |
-| 第 58–67 章 | [DDJ-058](#ddj-058) · [DDJ-059](#ddj-059) · [DDJ-060](#ddj-060) · [DDJ-061](#ddj-061) · [DDJ-062](#ddj-062) · [DDJ-063](#ddj-063) · [DDJ-064](#ddj-064) · [DDJ-065](#ddj-065) · [DDJ-066](#ddj-066) · [DDJ-067](#ddj-067) |
+| 第 38–47 章 | [DDJ-038](#ddj-038) · [DDJ-097](#ddj-097) · [DDJ-098](#ddj-098) · [DDJ-039](#ddj-039) · [DDJ-040](#ddj-040) · [DDJ-041](#ddj-041) · [DDJ-042](#ddj-042) · [DDJ-043](#ddj-043) · [DDJ-044](#ddj-044) · [DDJ-045](#ddj-045) · [DDJ-046](#ddj-046) · [DDJ-047](#ddj-047) |
+| 第 48–57 章 | [DDJ-048](#ddj-048) · [DDJ-049](#ddj-049) · [DDJ-050](#ddj-050) · [DDJ-051](#ddj-051) · [DDJ-099](#ddj-099) · [DDJ-052](#ddj-052) · [DDJ-053](#ddj-053) · [DDJ-054](#ddj-054) · [DDJ-055](#ddj-055) · [DDJ-056](#ddj-056) · [DDJ-057](#ddj-057) |
+| 第 58–67 章 | [DDJ-058](#ddj-058) · [DDJ-059](#ddj-059) · [DDJ-060](#ddj-060) · [DDJ-061](#ddj-061) · [DDJ-062](#ddj-062) · [DDJ-063](#ddj-063) · [DDJ-100](#ddj-100) · [DDJ-064](#ddj-064) · [DDJ-101](#ddj-101) · [DDJ-065](#ddj-065) · [DDJ-066](#ddj-066) · [DDJ-067](#ddj-067) |
 | 第 68–77 章 | [DDJ-068](#ddj-068) · [DDJ-069](#ddj-069) · [DDJ-070](#ddj-070) · [DDJ-071](#ddj-071) · [DDJ-072](#ddj-072) · [DDJ-073](#ddj-073) · [DDJ-074](#ddj-074) · [DDJ-075](#ddj-075) · [DDJ-076](#ddj-076) · [DDJ-077](#ddj-077) |
 | 第 78–81 章 | [DDJ-078](#ddj-078) · [DDJ-079](#ddj-079) · [DDJ-080](#ddj-080) · [DDJ-081](#ddj-081) |
 
@@ -52,6 +52,88 @@ theorem constantEscapesFixing (X : Type) (S C : X → Prop)
     (limit : ∀ x, (S x) → ¬ (C x)) :
     ∀ x, (C x) → ¬ (S x) := by
   exact fun x hc hs => limit x hs hc
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-082
+
+**始与母各在何处得名**
+
+《道德經》 · [王弼本 · 第一章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#一章>) · [文求堂本章题 · 原页 1 · PDF 6](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=6>)
+
+> 兩者，始與母也。同出者，同出於玄也。異名，所施不可同也。
+
+王弼回指前面的「始」和「母」。万物还没有形名时说其始，有形名而受长养时说其母。下文「在首」「在終」各点出一个命名的场合。
+
+**形式逻辑**　名义辨析
+
+R 所命名的作用 · S 所自出者 · s 始 · m 母 · o 玄 · C(r,z) 作用 r 出于 z · F 在发端处施用
+
+~~~text
+∀ (R S : 𝒰) (s m : R) (o : S) (C : R ⟶ S ⟶ Prop) (F : R ⟶ Prop), C(s,o) ⟶ C(m,o)
+⟶ F(s) ⟶ ¬ F(m) ⟶ (∃ z, C(s,z) ∧ C(m,z)) ∧ s ≠ m
+~~~
+
+**回译**　若始和母都出于玄，始用在发端处而母不用在发端处，则二者有共同的所出，所指的两种作用却有别。
+
+**范围与前提**　s、m 指两个名目下的作用。把「所施不可同」具体读成在发端处的适用性有别。这项差别不要求承认两种彼此分离的本原。
+
+[Lean 4 · oneOriginDifferentOffices](../../corpus/chapters/Daodejing.lean#L762-L766)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem oneOriginDifferentOffices :
+    ∀ (R S : Type) (s m : R) (o : S) (C : R → S → Prop) (F : R → Prop),
+    C s o → C m o → F s → ¬ F m → (∃ z, C s z ∧ C m z) ∧ s ≠ m := by
+  intro R S s m o C F start mother first later
+  exact ⟨⟨o, start, mother⟩, fun eq => later (eq ▸ first)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-083
+
+**同出与同名之间**
+
+《道德經》 · [王弼本 · 第一章 · 经文](<https://zh.wikisource.org/w/index.php?oldid=14096719#一章>) · [文求堂本章题 · 原页 1 · PDF 6](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=6>)
+
+> 此兩者，同出而異名，同謂之玄。
+
+「同谓之玄」紧随「异名」。王弼特意说「不可言同名曰玄」。若把同出直接译成两个名称相等，始与母各自的用处便无从表示。
+
+**形式逻辑**　反模型
+
+𝔹 两项的模型 · C(x,z) x 出于 z · N(x) x 的名称
+
+~~~text
+∃ (C : 𝔹 ⟶ 𝔹 ⟶ Prop) (N : 𝔹 ⟶ 𝔹), (∃ z, ∀ x, C(x,z)) ∧ (∀ x a b, C(x,a) ⟶ C(x,b)
+⟶ a = b) ∧ (∃ x y, (∃ z, C(x,z) ∧ C(y,z)) ∧ N(x) ≠ N(y))
+~~~
+
+**回译**　存在一个两项的解释。两项都出于同一源，每一项的来源又各自唯一，仍有同源的两项名称不同。
+
+**范围与前提**　作用、来源与名称各用两个值编码。给两项指定同一来源，再给它们不同的名称。这只检验同出能否保证同名。
+
+[Lean 4 · commonOriginLeavesNamingOpen](../../corpus/chapters/Daodejing.lean#L769-L775)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem commonOriginLeavesNamingOpen :
+    ∃ (C : Bool → Bool → Prop) (N : Bool → Bool),
+    (∃ z, ∀ x, C x z) ∧ (∀ x a b, C x a → C x b → a = b) ∧
+    (∃ x y, (∃ z, C x z ∧ C y z) ∧ N x ≠ N y) := by
+  refine ⟨fun _ z => z = false, id, ⟨false, fun _ => rfl⟩,
+    fun _ _ _ a b => a.trans b.symm, ?_⟩
+  exact ⟨false, true, ⟨false,rfl,rfl⟩, Bool.false_ne_true⟩
 ~~~
 
 </details>
@@ -96,6 +178,49 @@ theorem comparativePair (X : Type) (L S : X → X → Prop)
     exact ⟨y, (paired x y).mpr h⟩
   · rintro ⟨y, h⟩
     exact ⟨y, (paired x y).mp h⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-084
+
+**功自彼成而不居**
+
+《道德經》 · [王弼本 · 第二章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#二章>) · [文求堂本章题 · 原页 2 · PDF 7](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=7>)
+
+> 因物而用，功自彼成，故不居也。
+
+经文先说「功成而弗居」，再说「夫唯弗居，是以不去」。注中的「彼」把读者带回万物自身，说明功成之后何以无须由圣人居功。
+
+**形式逻辑**　理由重构
+
+E 成功的事情 · A 因物而用 · S 功由物自己成就 · C 圣人据功为己有 · L 功得以留存
+
+~~~text
+∀ (E : 𝒰) (A S C L : E ⟶ Prop), (∀ e, A(e) ⟶ S(e)) ⟶ (∀ e, S(e) ⟶ ¬ C(e)) ⟶ (∀
+e, ¬ C(e) ⟶ L(e)) ⟶ ∀ e, A(e) ⟶ S(e) ∧ ¬ C(e) ∧ L(e)
+~~~
+
+**回译**　若因物而用便能让物自成功业，物自成其功则圣人不居功，不居功则功得以留存，那么凡因物而用，功便由物自成，圣人不居而功不去。
+
+**范围与前提**　「不去」取功不去，依经文列为第三项前提。王弼另说据功则功不能久，单用这一句不能从没有居功推出功久。
+
+[Lean 4 · lastingWork](../../corpus/chapters/Daodejing.lean#L778-L785)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem lastingWork :
+    ∀ (E : Type) (A S C L : E → Prop), (∀ e, A e → S e) →
+    (∀ e, S e → ¬ C e) → (∀ e, ¬ C e → L e) →
+    ∀ e, A e → S e ∧ ¬ C e ∧ L e := by
+  intro E A S C L adapt own lasts e h
+  have s := adapt e h
+  have n := own e s
+  exact ⟨s, n, lasts e n⟩
 ~~~
 
 </details>
@@ -230,6 +355,87 @@ theorem respondingToThePlayer (T S : Type) (W G : T → S → Prop) (I : Prop)
 
 [篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
 
+## DDJ-085
+
+**造立施化与万物具存**
+
+《道德經》 · [王弼本 · 第五章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#五章>) · [文求堂本章题 · 原页 6 · PDF 11](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=11>)
+
+> 仁者必造立施化，有恩有為；造立施化，則物失其真，有恩有為，則物不具存
+
+王弼以两条理由解释「天地不仁」。造立施化使物失真，特意施恩又有偏向，万物难以具存。后面才用刍与兽解释万物怎样各适其用。
+
+**形式逻辑**　条件推论
+
+R 天地按施恩之义行仁 · T 造立施化 · I 有恩有为 · P 物皆保其真 · A 万物具存
+
+~~~text
+∀ (R T I P A : Prop), (R ⟶ T ∧ I) ⟶ (T ⟶ ¬ P) ⟶ (I ⟶ ¬ A) ⟶ (R ⟶ ¬ P ∧ ¬ A) ∧ (P
+∨ A ⟶ ¬ R)
+~~~
+
+**回译**　若这种行仁兼有造立施化与有恩有为，前一项使物不能全都保真，后一项使万物不能具存，则行仁会带来这两项后果。物皆保真或万物具存，只须其中一项成立便可排除这种行仁。
+
+**范围与前提**　「物失其真」只取不能全都保真的弱读法。推到天地不仁仍须肯定物皆保真或万物具存之一。「仁」取王弼解释本句时的特定义。
+
+[Lean 4 · provisionAndContrivance](../../corpus/chapters/Daodejing.lean#L788-L793)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem provisionAndContrivance :
+    ∀ (R T I P A : Prop), (R → T ∧ I) → (T → ¬ P) → (I → ¬ A) →
+    (R → ¬ P ∧ ¬ A) ∧ (P ∨ A → ¬ R) := by
+  intro R T I P A define alter select
+  have loss : R → ¬ P ∧ ¬ A := fun r => ⟨alter (define r).1, select (define r).2⟩
+  exact ⟨loss, fun h r => h.elim (loss r).1 (loss r).2⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-086
+
+**兽食刍与为兽生刍**
+
+《道德經》 · [王弼本 · 第五章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#五章>) · [文求堂本章题 · 原页 6 · PDF 11](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=11>)
+
+> 地不為獸生芻，而獸食芻
+
+草长出来，兽取来吃。王弼保留了眼前这层用处，又把「为兽」单独放在「生刍」以前，指出地生刍时未专为兽打算。
+
+**形式逻辑**　例证检验
+
+X 取用者 · Y 被取用之物 · U(x,y) x 取用 y · D(x,y) 地专为 x 而生 y · b 兽 · g 刍
+
+~~~text
+∀ (X Y : 𝒰) (U D : X ⟶ Y ⟶ Prop) (b : X) (g : Y), U(b,g) ⟶ ¬ D(b,g) ⟶ (∃ y,
+U(b,y) ∧ ¬ D(b,y)) ∧ ¬ (∀ x y, U(x,y) ⟶ D(x,y))
+~~~
+
+**回译**　若兽吃刍而地并未为兽生刍，就有一种兽所取用之物并非地专为它而生，也就不能从实际取用一概推出相应的预定目的。
+
+**范围与前提**　这里据注中的例子检验由用途反推目的的规则。生刍之地、吃刍之兽和被吃的刍在两句中各守其位。
+
+[Lean 4 · fodderAndPurpose](../../corpus/chapters/Daodejing.lean#L796-L800)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem fodderAndPurpose :
+    ∀ (X Y : Type) (U D : X → Y → Prop) (b : X) (g : Y),
+    U b g → ¬ D b g → (∃ y, U b y ∧ ¬ D b y) ∧ ¬ (∀ x y, U x y → D x y) := by
+  intro X Y U D b g eat withoutAim
+  exact ⟨⟨g, eat, withoutAim⟩, fun all => withoutAim (all b g eat)⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
 ## DDJ-006
 
 **「玄牝之門」的指称**
@@ -338,6 +544,8 @@ B(x)) ⟶ (¬ ∃ x, C(x)) ⟶ L ⟶ N) ⟶ ((¬ ∃ x, C(x)) ⟶ ¬ F) ⟶ N �
 
 **范围与前提**　以水为主语，把末句关于不争的判断用回前例。末句注文又将不争推及人应于治道。
 
+用于　[DDJ-087 · 「几于道」所留的距离](#ddj-087)
+
 [Lean 4 · waterWithoutRivalry](../../corpus/chapters/Daodejing.lean#L70-L77)　无公理依赖
 
 <details>
@@ -352,6 +560,51 @@ theorem waterWithoutRivalry (X : Type) (B C : X → Prop) (L N F : Prop)
     N ∧ ¬ F := by
   have quiet : ¬ ∃ x, C x := fun ⟨x, h⟩ => (water x).2 h
   exact ⟨near (fun x => (water x).1) quiet low, blame quiet⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-087
+
+**「几于道」所留的距离**
+
+《道德經》 · [王弼本 · 第八章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#八章>) · [文求堂本章题 · 原页 9 · PDF 14](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=14>)
+
+> 道無水有，故曰，幾也。
+
+第八章用水利物、不争、处卑来写「几」。王弼把道与水分属无、有当作只说「几」的缘故。善利万物的水仍是可指认的水。
+
+**形式逻辑**　跨句推论
+
+X 所利之物 · Y 水与道所属的论域 · B 水利之 · C 水与之争 · L 水处众人所恶 · N 水近道 · F 水有尤 · w 水 · d 道 · H 属于有
+
+~~~text
+∀ (X Y : 𝒰) (B C : X ⟶ Prop) (L N F : Prop) (w d : Y) (H : Y ⟶ Prop), (∀ x, B(x)
+∧ ¬ C(x)) ⟶ L ⟶ ((∀ x, B(x)) ⟶ (¬ ∃ x, C(x)) ⟶ L ⟶ N) ⟶ ((¬ ∃ x, C(x)) ⟶ ¬ F) ⟶
+H(w) ⟶ ¬ H(d) ⟶ N ∧ ¬ F ∧ w ≠ d
+~~~
+
+**回译**　若水利每一物而不与之争，又处众人所恶，三者足以使水近道，不争又足以免尤，且水属于有而道不属于有，则水近道、无尤，水与道有别。
+
+**范围与前提**　沿用本章前条的近道和无尤两项推论。另用同一谓词 H 检验能否把水和道互换。道无只按不属有来读。
+
+调用　[DDJ-008 · 水近道的根据与不争的作用](#ddj-008)
+
+[Lean 4 · waterAndWay](../../corpus/chapters/Daodejing.lean#L803-L809)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem waterAndWay :
+    ∀ (X Y : Type) (B C : X → Prop) (L N F : Prop) (w d : Y) (H : Y → Prop),
+    (∀ x, B x ∧ ¬ C x) → L → ((∀ x, B x) → (¬ ∃ x, C x) → L → N) →
+    ((¬ ∃ x, C x) → ¬ F) → H w → ¬ H d → N ∧ ¬ F ∧ w ≠ d := by
+  intro X Y B C L N F w d H water low near blame wet void
+  obtain ⟨close, free⟩ := waterWithoutRivalry X B C L N F water low near blame
+  exact ⟨close, free, fun eq => void (eq ▸ wet)⟩
 ~~~
 
 </details>
@@ -446,6 +699,95 @@ theorem nurtureWithoutAppropriation (X : Type) (O F B J G P R M : X → Prop)
 
 [篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
 
+## DDJ-088
+
+**不塞其原与不禁其性**
+
+《道德經》 · [王弼本 · 第十章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#十章>) · [文求堂本章题 · 原页 10 · PDF 15](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=15>)
+
+> 不塞其原，則物自生，何功之有。不禁其性，則物自濟，何為之恃。
+
+经文的「生之」「畜之」各有一个宾语。王弼接着把同一物写成自己生、自己济的主语，保留了生养者在本源与物性上各自须守的条件。
+
+**形式逻辑**　条件推论
+
+X 所生养之物 · B 塞其原 · I 禁其性 · S 物自生 · T 物自济
+
+~~~text
+∀ (X : 𝒰) (B I S T : X ⟶ Prop), (∀ x, ¬ B(x) ⟶ S(x)) ⟶ (∀ x, ¬ I(x) ⟶ T(x)) ⟶ ∀
+x, ¬ (B(x) ∨ I(x)) ⟶ S(x) ∧ T(x)
+~~~
+
+**回译**　若不堵住物的源头则物自生，不禁制物的本性则物自济，那么对每一件物，只要这两种妨碍都没有，它便自生且自济。
+
+**范围与前提**　同一变量贯穿两句。保留王弼所给的两个充分条件，未从自生倒推出源头一定没有受到过妨碍。
+
+用于　[DDJ-089 · 自生自济与居功凭恃](#ddj-089)
+
+[Lean 4 · bornAndSustained](../../corpus/chapters/Daodejing.lean#L812-L816)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem bornAndSustained :
+    ∀ (X : Type) (B I S T : X → Prop), (∀ x, ¬ B x → S x) → (∀ x, ¬ I x → T x) →
+    ∀ x, ¬ (B x ∨ I x) → S x ∧ T x := by
+  intro X B I S T born helped x openWay
+  exact ⟨born x (fun b => openWay (.inl b)), helped x (fun i => openWay (.inr i))⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-089
+
+**自生自济与居功凭恃**
+
+《道德經》 · [王弼本 · 第十章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#十章>) · [文求堂本章题 · 原页 10 · PDF 15](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=15>)
+
+> 物自長足，不吾宰成，有德無主，非玄而何。
+
+「何功之有」「何为之恃」紧承自生、自济。两次反问都落在养物者可以把哪一件事算作自己的功劳上。下句再说物自长足。
+
+**形式逻辑**　理由重构
+
+X 所生养之物 · B 塞其原 · I 禁其性 · S 物自生 · T 物自济 · C 有可据为己有的生物之功 · R 有可凭恃的养物之为
+
+~~~text
+∀ (X : 𝒰) (B I S T C R : X ⟶ Prop), (∀ x, ¬ B(x) ⟶ S(x)) ⟶ (∀ x, ¬ I(x) ⟶ T(x))
+⟶ (∀ x, S(x) ⟶ ¬ C(x)) ⟶ (∀ x, T(x) ⟶ ¬ R(x)) ⟶ ∀ x, ¬ (B(x) ∨ I(x)) ⟶ S(x) ∧
+T(x) ∧ ¬ C(x) ∧ ¬ R(x)
+~~~
+
+**回译**　若不塞其原便能自生，不禁其性便能自济，物自生便没有可独占的生物之功，物自济便没有可凭恃的养物之为，则凡免于两种妨碍的物都自生自济，养物者对它也没有这两种凭据。
+
+**范围与前提**　把两次反问分别解作否定可据之功和可恃之为。结论所及是凭据。生养者是否真的居功，另须考察其所为。
+
+调用　[DDJ-088 · 不塞其原与不禁其性](#ddj-088)
+
+用于　[DDJ-099 · 玄德之「有德而不知其主」](#ddj-099)
+
+[Lean 4 · noMeritToClaim](../../corpus/chapters/Daodejing.lean#L819-L825)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem noMeritToClaim :
+    ∀ (X : Type) (B I S T C R : X → Prop), (∀ x, ¬ B x → S x) →
+    (∀ x, ¬ I x → T x) → (∀ x, S x → ¬ C x) → (∀ x, T x → ¬ R x) →
+    ∀ x, ¬ (B x ∨ I x) → S x ∧ T x ∧ ¬ C x ∧ ¬ R x := by
+  intro X B I S T C R born helped claim rely x h
+  obtain ⟨s,t⟩ := bornAndSustained X B I S T born helped x h
+  exact ⟨s, t, claim x s, rely x t⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
 ## DDJ-011
 
 **成器与器之所用**
@@ -481,6 +823,94 @@ theorem vesselReceives (X : Type) (C U V L : X → Prop)
   intro x clay useful
   have receives := benefit x clay useful
   exact ⟨receives,room x receives⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-090
+
+**三十辐共一毂**
+
+《道德經》 · [王弼本 · 第十一章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#十一章>) · [文求堂本章题 · 原页 13 · PDF 18](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=18>)
+
+> 轂所以能統三十輻者，無也，以其無能受物之故，故能以實統眾也。
+
+经文先点出三十辐共用一毂，再说「当其无」。注从毂中空处能受物说到一毂能统众辐。所归的是这一个毂，统辐的仍是它。
+
+**形式逻辑**　关系重构
+
+S 该轮的三十辐 · H 候选车毂 · R(s,h) 辐 s 归于毂 h · V 毂有空处 · A 毂能受物 · T(h,s) 毂 h 能统辐 s
+
+~~~text
+∀ (S H : 𝒰) (R : S ⟶ H ⟶ Prop) (V A : H ⟶ Prop) (T : H ⟶ S ⟶ Prop), (∃ h, V(h) ∧
+∀ s, R(s,h)) ⟶ (∀ h, V(h) ⟶ A(h)) ⟶ (∀ h s, A(h) ⟶ R(s,h) ⟶ T(h,s)) ⟶ ∃ h, V(h)
+∧ A(h) ∧ ∀ s, R(s,h) ∧ T(h,s)
+~~~
+
+**回译**　若众辐同归于一个有空处的毂，毂有空处便能受物，能受物的毂能统摄归于它的每一辐，则有同一个毂既空且能受物，每一辐都归于它并受它统摄。
+
+**范围与前提**　把三十辐作为给定范围。定理适用于任意数目的辐，未用到三十这个数值。用「能统」区别于已经装到同一毂上的事实。
+
+[Lean 4 · sharedHub](../../corpus/chapters/Daodejing.lean#L828-L835)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem sharedHub :
+    ∀ (S H : Type) (R : S → H → Prop) (V A : H → Prop) (T : H → S → Prop),
+    (∃ h, V h ∧ ∀ s, R s h) → (∀ h, V h → A h) →
+    (∀ h s, A h → R s h → T h s) → ∃ h, V h ∧ A h ∧ ∀ s, R s h ∧ T h s := by
+  intro S H R V A T common receive gather
+  obtain ⟨h,v,r⟩ := common
+  have a := receive h v
+  exact ⟨h,v,a,fun s => ⟨r s, gather h s a (r s)⟩⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-091
+
+**逐辐各有所归与共用一毂**
+
+《道德經》 · [王弼本 · 第十一章 · 经文](<https://zh.wikisource.org/w/index.php?oldid=14096719#十一章>) · [文求堂本章题 · 原页 13 · PDF 18](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=18>)
+
+> 三十輻共一轂，當其無，有車之用。
+
+「共」使三十辐能成为一轮。倘若先看每一辐，再为它找一个毂，轮与轮的界限就从这句话里消失了。
+
+**形式逻辑**　反模型
+
+𝔹 辐与毂各取两项 · R(s,h) 辐 s 归于毂 h · V 毂有空处 · A 毂能受物 · T(h,s) 毂 h 能统辐 s
+
+~~~text
+∃ (R : 𝔹 ⟶ 𝔹 ⟶ Prop) (V A : 𝔹 ⟶ Prop) (T : 𝔹 ⟶ 𝔹 ⟶ Prop), (∀ s, ∃ h, V(h) ∧
+R(s,h)) ∧ (∀ h, V(h) ⟶ A(h)) ∧ (∀ h s, A(h) ⟶ R(s,h) ⟶ T(h,s)) ∧ ¬ (∃ h, V(h) ∧
+A(h) ∧ ∀ s, R(s,h) ∧ T(h,s))
+~~~
+
+**回译**　可以使每一辐都归于一个有空处的毂，有空处的毂能受物，能受物的毂能统归于它的每一辐，却没有同一个有空处、能受物的毂可让两辐都归于它并受它统摄。
+
+**范围与前提**　前条第一项前提改作逐辐各取一毂，保留另两项条件。两辐来自不同轮便足以说明问题，无须假定真有一轮只装两辐。
+
+[Lean 4 · separateHubs](../../corpus/chapters/Daodejing.lean#L838-L845)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem separateHubs :
+    ∃ (R : Bool → Bool → Prop) (V A : Bool → Prop) (T : Bool → Bool → Prop),
+    (∀ s, ∃ h, V h ∧ R s h) ∧ (∀ h, V h → A h) ∧ (∀ h s, A h → R s h → T h s) ∧
+    ¬ (∃ h, V h ∧ A h ∧ ∀ s, R s h ∧ T h s) := by
+  refine ⟨fun s h => s = h, fun _ => True, fun _ => True, fun h s => h = s,
+    fun s => ⟨s, trivial, rfl⟩, fun _ => id, fun _ _ _ hs => hs.symm, ?_⟩
+  rintro ⟨h,_,_,both⟩
+  exact Bool.false_ne_true ((both false).1.trans (both true).1.symm)
 ~~~
 
 </details>
@@ -680,6 +1110,8 @@ L) ⟶ K ⟶ F ∧ L
 
 **范围与前提**　按王注把「天」「道」读作同天、体道。每个「乃」按本段足以引出下一步来处理。前段万物之复与此处人知常仍有主词之别。
 
+用于　[DDJ-093 · 观复之人怎样进入知常以下的推论](#ddj-093)
+
 [Lean 4 · knowingConstancy](../../corpus/chapters/Daodejing.lean#L147-L157)　无公理依赖
 
 <details>
@@ -697,6 +1129,148 @@ theorem knowingConstancy (K R F W H D L : Prop)
   intro h
   have fair := impartial (includeAll h)
   exact ⟨fair, lasts (way (heaven (whole fair)))⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-092
+
+**各自归根而复命**
+
+《道德經》 · [王弼本 · 第十六章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#十六章>) · [文求堂本章题 · 原页 18 · PDF 23](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=23>)
+
+> 歸根則靜，故曰靜。靜則復命，故曰復命也。復命則得性命之常，故曰常也。
+
+「万物并作」写眼前的繁多。到「各复归其根」，王弼接连以三个「则」说明同一物归根时有何所得，直到「性命之常」。
+
+**形式逻辑**　连续推论
+
+X 万物 · Y 根 · R(x,y) 物 x 归于自己的根 y · S 静 · M 复命 · C 得性命之常
+
+~~~text
+∀ (X Y : 𝒰) (R : X ⟶ Y ⟶ Prop) (S M C : X ⟶ Prop), (∀ x, ∃ y, R(x,y)) ⟶ (∀ x y,
+R(x,y) ⟶ S(x)) ⟶ (∀ x, S(x) ⟶ M(x)) ⟶ (∀ x, M(x) ⟶ C(x)) ⟶ ∀ x, ∃ y, R(x,y) ∧
+S(x) ∧ M(x) ∧ C(x)
+~~~
+
+**回译**　若每一物都归于自己的根，归根则静，静则复命，复命则得性命之常，那么逐物都能指出它所归的根，并说这件物静、复命而得常。
+
+**范围与前提**　「各」使根的选择随物而定。公式容许不同的物有共同的根，也容许各有其根。知常的观察者还未进入这几项推论。
+
+用于　[DDJ-093 · 观复之人怎样进入知常以下的推论](#ddj-093)
+
+[Lean 4 · returningToEachRoot](../../corpus/chapters/Daodejing.lean#L848-L856)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem returningToEachRoot :
+    ∀ (X Y : Type) (R : X → Y → Prop) (S M C : X → Prop),
+    (∀ x, ∃ y, R x y) → (∀ x y, R x y → S x) → (∀ x, S x → M x) →
+    (∀ x, M x → C x) → ∀ x, ∃ y, R x y ∧ S x ∧ M x ∧ C x := by
+  intro X Y R S M C back still restore regular x
+  obtain ⟨y,r⟩ := back x
+  have s := still x y r
+  have m := restore x s
+  exact ⟨y,r,s,m,regular x m⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-093
+
+**观复之人怎样进入知常以下的推论**
+
+《道德經》 · [王弼本 · 第十六章 · 经文](<https://zh.wikisource.org/w/index.php?oldid=14096719#十六章>) · [文求堂本章题 · 原页 18 · PDF 23](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=23>)
+
+> 萬物並作，吾以觀復。
+
+先取得每一物复命而得常的判断。等「知常」出现，能知者才接到「吾以观复」的吾。由知常到公与久，仍用本章后半的推论。
+
+**形式逻辑**　跨句推论
+
+X 万物 · Y 根 · R(x,y) 物 x 归于自己的根 y · S 静 · M 复命 · C 得性命之常 · O 吾观复 · K 知常 · I 容 · F 公 · W 全 · H 同乎天 · D 合道 · L 久
+
+~~~text
+∀ (X Y : 𝒰) (R : X ⟶ Y ⟶ Prop) (S M C : X ⟶ Prop) (O K I F W H D L : Prop), (∀
+x, ∃ y, R(x,y)) ⟶ (∀ x y, R(x,y) ⟶ S(x)) ⟶ (∀ x, S(x) ⟶ M(x)) ⟶ (∀ x, M(x) ⟶
+C(x)) ⟶ (O ⟶ (∀ x, C(x)) ⟶ K) ⟶ (K ⟶ I) ⟶ (I ⟶ F) ⟶ (F ⟶ W) ⟶ (W ⟶ H) ⟶ (H ⟶ D)
+⟶ (D ⟶ L) ⟶ O ⟶ K ∧ F ∧ L
+~~~
+
+**回译**　若各物归根，归根则静、静则复命、复命则得常，且观复者能从万物皆得常而知常，知常则容、容则公、公则全、全则同天、同天则合道、合道则久，那么我观复便能知常、能公而久。
+
+**范围与前提**　把「吾」固定为同一观察者。由所观判明其常的条件是本次连读补出的解释。王弼说以虚静观反复，如何从观复识得其常仍有待这一步。
+
+调用　[DDJ-016 · 从知常经容、公、全至久](#ddj-016) · [DDJ-092 · 各自归根而复命](#ddj-092)
+
+[Lean 4 · seeingReturn](../../corpus/chapters/Daodejing.lean#L859-L871)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem seeingReturn :
+    ∀ (X Y : Type) (R : X → Y → Prop) (S M C : X → Prop) (O K I F W H D L : Prop),
+    (∀ x, ∃ y, R x y) → (∀ x y, R x y → S x) → (∀ x, S x → M x) →
+    (∀ x, M x → C x) → (O → (∀ x, C x) → K) → (K → I) → (I → F) →
+    (F → W) → (W → H) → (H → D) → (D → L) → O → K ∧ F ∧ L := by
+  intro X Y R S M C O K I F W H D L back still restore regular understand includeAll
+    impartial whole heaven way lasts see
+  have law : ∀ x, C x := by
+    intro x
+    obtain ⟨_, _, _, _, c⟩ := returningToEachRoot X Y R S M C back still restore regular x
+    exact c
+  have k := understand see law
+  exact ⟨k, knowingConstancy K I F W H D L includeAll impartial whole heaven way lasts k⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-094
+
+**物之常与人之知常**
+
+《道德經》 · [王弼本 · 第十六章 · 经文](<https://zh.wikisource.org/w/index.php?oldid=14096719#十六章>) · [文求堂本章题 · 原页 18 · PDF 23](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=23>)
+
+> 歸根曰靜，是謂復命。復命曰常，
+
+前条把「吾以观复」接到「知常」。若只用归根、静、复命、常这几句，写完万物的情形后，对观者所知还没有作出规定。
+
+**形式逻辑**　反模型
+
+𝔹 两物与两根 · R(x,y) 物 x 归于根 y · S 静 · M 复命 · C 得常 · O 吾观复 · K 吾知常
+
+~~~text
+∃ (R : 𝔹 ⟶ 𝔹 ⟶ Prop) (S M C : 𝔹 ⟶ Prop) (O K : Prop), (∀ x, ∃ y, R(x,y)) ∧ (∀ x
+y, R(x,y) ⟶ S(x)) ∧ (∀ x, S(x) ⟶ M(x)) ∧ (∀ x, M(x) ⟶ C(x)) ∧ (∀ x, C(x)) ∧ O ∧
+¬ K
+~~~
+
+**回译**　有一个两物的解释，其中各物都归根，归根则静、静则复命、复命则得常，每一物确实都得常。我也观复，却还不知常。
+
+**范围与前提**　此处观复只指观察往复，不把已经理解常包含在词义里。若把「观」本身读成洞见，前条补出的认识条件就进入了定义。
+
+[Lean 4 · returnWithoutUnderstanding](../../corpus/chapters/Daodejing.lean#L874-L880)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem returnWithoutUnderstanding :
+    ∃ (R : Bool → Bool → Prop) (S M C : Bool → Prop) (O K : Prop),
+    (∀ x, ∃ y, R x y) ∧ (∀ x y, R x y → S x) ∧ (∀ x, S x → M x) ∧
+    (∀ x, M x → C x) ∧ (∀ x, C x) ∧ O ∧ ¬ K := by
+  exact ⟨fun x y => x = y, fun _ => True, fun _ => True, fun _ => True, True, False,
+    fun x => ⟨x,rfl⟩, fun _ _ _ => trivial, fun _ => id, fun _ => id, fun _ => trivial,
+    trivial, id⟩
 ~~~
 
 </details>
@@ -1159,6 +1733,92 @@ theorem heartsAndConduct (P : Type) (H V D : Prop) (C T L W M A : P → Prop)
     ¬ H → ¬ V → ¬ D → (∀ p, ¬ (W p) ∧ ¬ (M p)) → ¬ (∃ p, (C p) ∨ (T p)) ∧ (∀ p, ¬ (L p)) ∧ ¬ (∃ p, (A p)) := by
   intro h v d heart
   exact ⟨removeTwoOccasions P H V C T fame goods h v, display d, rescue heart⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-095
+
+**善闭与关楗**
+
+《道德經》 · [王弼本 · 第二十七章 · 经文](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>) · [文求堂本章题 · 原页 37 · PDF 42](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=42>)
+
+> 善閉無關楗而不可開，善結無繩約而不可解。
+
+「无关楗」说所用的装置，「不可开」说闭合后的情形。王弼将善闭与善结合在一起解释，指出顺物之性也能达到这样的效果。
+
+**形式逻辑**　例证检验
+
+X 闭合的情形 · S 善闭 · B 设有关楗 · O 可以开启
+
+~~~text
+∀ (X : 𝒰) (S B O : X ⟶ Prop), (∃ x, S(x)) ⟶ (∀ x, S(x) ⟶ ¬ B(x)) ⟶ (∀ x, S(x) ⟶
+¬ O(x)) ⟶ ¬ (∀ x, ¬ O(x) ⟶ B(x)) ∧ ¬ (∀ x, ¬ B(x) ⟶ O(x))
+~~~
+
+**回译**　若有善闭之例，凡善闭都不用关楗而又不可开，那么不能说不可开的必设关楗，也不能说无关楗的都可以开。
+
+**范围与前提**　只取闭合一例。把是否可能开启作为整项谓词。即使眼下无人开门，也未必满足不可开。例证的存在单列为条件。
+
+[Lean 4 · closureWithoutBar](../../corpus/chapters/Daodejing.lean#L883-L889)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem closureWithoutBar :
+    ∀ (X : Type) (S B O : X → Prop), (∃ x, S x) → (∀ x, S x → ¬ B x) →
+    (∀ x, S x → ¬ O x) → ¬ (∀ x, ¬ O x → B x) ∧ ¬ (∀ x, ¬ B x → O x) := by
+  intro X S B O existsGood unbarred secure
+  obtain ⟨x,h⟩ := existsGood
+  exact ⟨fun all => unbarred x h (all x (secure x h)),
+    fun all => secure x h (all x (unbarred x h))⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-096
+
+**善人为师，不善人为资**
+
+《道德經》 · [王弼本 · 第二十七章 · 经文](<https://zh.wikisource.org/w/index.php?oldid=14096719#二十七章>) · [文求堂本章题 · 原页 37 · PDF 42](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=42>)
+
+> 不善人者，善人之資。
+
+先说善人是不善人的师，再说不善人是善人的资。「资」依王弼「取也」，下句「不贵其师，不爱其资」便分别落在这两个人身上。
+
+**形式逻辑**　关系重构
+
+P 人 · G 善 · U 不善 · T(p,q) p 是 q 的师 · R(q,p) q 是 p 的资
+
+~~~text
+∀ (P : 𝒰) (G U : P ⟶ Prop) (T R : P ⟶ P ⟶ Prop), (∀ p, G(p) ⟶ ¬ U(p)) ⟶ (∀ p q,
+G(p) ⟶ U(q) ⟶ T(p,q)) ⟶ (∀ p q, G(p) ⟶ U(q) ⟶ R(q,p)) ⟶ (∃ p, G(p)) ⟶ (∃ q,
+U(q)) ⟶ ∃ p q, G(p) ∧ U(q) ∧ p ≠ q ∧ T(p,q) ∧ R(q,p)
+~~~
+
+**回译**　若善与不善在这里不相兼，任一善人都是每一不善人的师，任一不善人也都是每一善人的资，又确有善人和不善人，就有相异的两人，善人是该不善人的师，该不善人是这位善人的资。
+
+**范围与前提**　在同一场合及同一评价下读善与不善，明列互斥及各有实例的条件。师、资各写成一种关系，交换人名时还须更换关系词。
+
+[Lean 4 · teacherAndResource](../../corpus/chapters/Daodejing.lean#L892-L899)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem teacherAndResource :
+    ∀ (P : Type) (G U : P → Prop) (T R : P → P → Prop),
+    (∀ p, G p → ¬ U p) → (∀ p q, G p → U q → T p q) → (∀ p q, G p → U q → R q p) →
+    (∃ p, G p) → (∃ q, U q) → ∃ p q, G p ∧ U q ∧ p ≠ q ∧ T p q ∧ R q p := by
+  intro P G U T R distinct teach take one other
+  obtain ⟨p,g⟩ := one
+  obtain ⟨q,u⟩ := other
+  exact ⟨p,q,g,u,fun eq => distinct q (eq ▸ g) u,teach p q g u,take p q g u⟩
 ~~~
 
 </details>
@@ -1645,6 +2305,95 @@ theorem upperVirtueWithoutAName (P : Type) (H T V F N : P → Prop)
   have t := free p h
   obtain ⟨v, f⟩ := virtue p h t
   exact ⟨t, v, unnamed p h f⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-097
+
+**上仁的「为之」与「无以为」**
+
+《道德經》 · [王弼本 · 第三十八章 · 经文](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十八章>) · [文求堂本章题 · 原页 51 · PDF 56](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=56>)
+
+> 上仁為之而無以為，上義為之而有以為。
+
+王弼以「無所偏為」释无以为。上仁虽博施，却无所偏私。到上义「忿枉祐直，助彼攻此」，所助所攻各有特定对象。这样读，上仁所做的事及其所向须分开说。
+
+**形式逻辑**　名义辨析
+
+X 行事方式 · D 上德 · R 上仁 · Y 上义 · A 为之 · P 有所偏为
+
+~~~text
+∀ (X : 𝒰) (D R Y A P : X ⟶ Prop), (∀ x, D(x) ⟶ ¬ A(x) ∧ ¬ P(x)) ⟶ (∀ x, R(x) ⟶
+A(x) ∧ ¬ P(x)) ⟶ (∀ x, Y(x) ⟶ A(x) ∧ P(x)) ⟶ ∀ x, R(x) ⟶ ¬ D(x) ∧ ¬ Y(x) ∧ A(x)
+∧ ¬ P(x)
+~~~
+
+**回译**　若上德无为且无所偏为，上仁有所为而无所偏为，上义有所为且有所偏为，则每种上仁的行事方式都区别于上德、上义，它有所为而无所偏为。
+
+**范围与前提**　按同一行事方式取值。用是否有所为区分上仁与上德，用是否有所偏为区分上仁与上义。这里的偏为指有特定取舍，不径指徇私。
+
+[Lean 4 · actionWithoutPartiality](../../corpus/chapters/Daodejing.lean#L902-L908)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem actionWithoutPartiality :
+    ∀ (X : Type) (D R Y A P : X → Prop),
+    (∀ x, D x → ¬ A x ∧ ¬ P x) → (∀ x, R x → A x ∧ ¬ P x) →
+    (∀ x, Y x → A x ∧ P x) → ∀ x, R x → ¬ D x ∧ ¬ Y x ∧ A x ∧ ¬ P x := by
+  intro X D R Y A P virtue care right x r
+  obtain ⟨a,np⟩ := care x r
+  exact ⟨fun d => (virtue x d).1 a, fun y => np (right x y).2, a, np⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-098
+
+**校责往来而莫之应**
+
+《道德經》 · [王弼本 · 第三十八章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#三十八章>) · [文求堂本章题 · 原页 51 · PDF 56](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=56>)
+
+> 校責往來，則不對之閒，忿怒生焉。
+
+「莫之应」以后，经文马上写攘臂。王弼把答礼落空时的忿怒写了出来。起初施礼者盼着别人回答，这时却要自己动手强求了。
+
+**形式逻辑**　理由重构
+
+P 人 · L(p,q) p 对 q 施礼而责其回礼 · E(q,p) q 回应 p · A(p,q) p 对 q 生怒 · F(p,q) p 强求 q 就范
+
+~~~text
+∀ (P : 𝒰) (L E A F : P ⟶ P ⟶ Prop), (∀ p q, L(p,q) ⟶ ¬ E(q,p) ⟶ A(p,q)) ⟶ (∀ p
+q, L(p,q) ⟶ A(p,q) ⟶ F(p,q)) ⟶ ∀ p q, L(p,q) ⟶ (¬ E(q,p) ⟶ A(p,q) ∧ F(p,q)) ∧ (¬
+F(p,q) ⟶ ¬ ¬ E(q,p))
+~~~
+
+**回译**　若责人回礼而得不到回应便生怒，责人回礼而生怒便强求，那么在责人回礼的情形下，未获回应便会生怒而强求。若没有强求，便不能再说对方全无回应。
+
+**范围与前提**　将一次施礼收窄到一个指定的答礼者。把忿怒接到强求是对经、注衔接的解释，限于这里的校责往来。末项保留双重否定。
+
+[Lean 4 · ceremonyAndResponse](../../corpus/chapters/Daodejing.lean#L911-L920)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem ceremonyAndResponse :
+    ∀ (P : Type) (L E A F : P → P → Prop),
+    (∀ p q, L p q → ¬ E q p → A p q) → (∀ p q, L p q → A p q → F p q) →
+    ∀ p q, L p q → (¬ E q p → A p q ∧ F p q) ∧ (¬ F p q → ¬ ¬ E q p) := by
+  intro P L E A F angry compel p q demand
+  have path : ¬ E q p → A p q ∧ F p q := by
+    intro silent
+    have a := angry p q demand silent
+    exact ⟨a, compel p q demand a⟩
+  exact ⟨path, fun nf silent => nf (path silent).2⟩
 ~~~
 
 </details>
@@ -2195,6 +2944,52 @@ theorem causesAndOrderOfGrowth (X T Y : Type) (L : T → T → Prop) (b n f c : 
 
 [篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
 
+## DDJ-099
+
+**玄德之「有德而不知其主」**
+
+《道德經》 · [王弼本 · 第五十一章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#五十一章>) · [文求堂本章题 · 原页 71 · PDF 76](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=76>)
+
+> 有德而不知其主也，出乎幽冥，是以謂之玄德也。
+
+第十章由物自生、自济说到「物自长足」。第五十一章先依生、畜、形、成分说其所由，到「长而不宰」再用不知其主来解释玄德。知道物有所由，仍可不知是谁在主宰它的长成。
+
+**形式逻辑**　跨章合读
+
+X 所生养之物 · B 塞其原 · I 禁其性 · S 物自生 · T 物自济 · C 有可据为己有的生物之功 · R 有可凭恃的养物之为 · N 物自长足而无宰制 · V 其间有德 · K 知其主
+
+~~~text
+∀ (X : 𝒰) (B I S T C R N V K : X ⟶ Prop), (∀ x, ¬ B(x) ⟶ S(x)) ⟶ (∀ x, ¬ I(x) ⟶
+T(x)) ⟶ (∀ x, S(x) ⟶ ¬ C(x)) ⟶ (∀ x, T(x) ⟶ ¬ R(x)) ⟶ (∀ x, S(x) ⟶ T(x) ⟶ N(x) ⟶
+¬ C(x) ⟶ ¬ R(x) ⟶ V(x) ∧ ¬ K(x)) ⟶ ∀ x, ¬ (B(x) ∨ I(x)) ⟶ N(x) ⟶ V(x) ∧ ¬ K(x)
+~~~
+
+**回译**　若不塞其原便能自生，不禁其性便能自济，自生无可据之功，自济无可恃之为，具备这四项又能自长而不受宰制便有德而不知其主，则凡不受两种妨碍且自长而不受宰制的物，都可说其间有德而不知其主。
+
+**范围与前提**　第五项前提合读两章注文，把前四项所得与「长而不宰」一起用作释玄德的条件。K 只表示知其主，否定 K 仍容许有所由。
+
+调用　[DDJ-089 · 自生自济与居功凭恃](#ddj-089)
+
+[Lean 4 · hiddenNurture](../../corpus/chapters/Daodejing.lean#L923-L930)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem hiddenNurture :
+    ∀ (X : Type) (B I S T C R N V K : X → Prop), (∀ x, ¬ B x → S x) →
+    (∀ x, ¬ I x → T x) → (∀ x, S x → ¬ C x) → (∀ x, T x → ¬ R x) →
+    (∀ x, S x → T x → N x → ¬ C x → ¬ R x → V x ∧ ¬ K x) →
+    ∀ x, ¬ (B x ∨ I x) → N x → V x ∧ ¬ K x := by
+  intro X B I S T C R N V K born helped claim rely hidden x openWay grows
+  obtain ⟨s,t,nc,nr⟩ := noMeritToClaim X B I S T C R born helped claim rely x openWay
+  exact hidden x s t grows nc nr
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
 ## DDJ-052
 
 **知子后复守其母**
@@ -2680,6 +3475,8 @@ E(x,t) ∧ P(x,t)
 
 **范围与前提**　分别列出难事始于易的描述与及早筹划的行动要求。只取图难这一支，应当筹划并不保证已经着手或必定办成。
 
+用于　[DDJ-100 · 细易之际仍以为难](#ddj-100)
+
 [Lean 4 · workAtTheBeginning](../../corpus/chapters/Daodejing.lean#L579-L584)　无公理依赖
 
 <details>
@@ -2692,6 +3489,54 @@ theorem workAtTheBeginning :
   intro X T D O E P outset plan x hard
   obtain ⟨t, ho, he⟩ := outset x hard
   exact ⟨t, ho, he, plan x t hard ho he⟩
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-100
+
+**细易之际仍以为难**
+
+《道德經》 · [王弼本 · 第六十三章 · 王弼注](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十三章>) · [文求堂本章题 · 原页 91 · PDF 96](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=96>)
+
+> 以聖人之才猶尚難於細易，況非聖人之才而欲忽於此乎
+
+同一件事就其开端说还容易，就圣人怎样待它说却「犹难之」。注以圣人尚且如此告诫常人。及早筹划的理由也说明为何此时仍不能轻忽。
+
+**形式逻辑**　阶段与规范
+
+X 事务 · T 阶段 · D 事难 · O 是开端 · E 此时尚易 · P 宜在此时筹划 · H 此时宜慎重对待
+
+~~~text
+∀ (X T : 𝒰) (D : X ⟶ Prop) (O E P H : X ⟶ T ⟶ Prop), (∀ x, D(x) ⟶ ∃ t, O(x,t) ∧
+E(x,t)) ⟶ (∀ x t, D(x) ⟶ O(x,t) ⟶ E(x,t) ⟶ P(x,t)) ⟶ (∀ x t, D(x) ⟶ E(x,t) ⟶
+P(x,t) ⟶ H(x,t)) ⟶ ∀ x, D(x) ⟶ ∃ t, O(x,t) ∧ E(x,t) ∧ P(x,t) ∧ H(x,t)
+~~~
+
+**回译**　若难事都有尚易的开端，难事在这样的开端宜筹划，而难事尚易且宜筹划时就宜慎重，则每一难事都有一个尚易、宜筹划又宜慎重的起始阶段。
+
+**范围与前提**　第三项前提将王弼「况非圣人」的告诫读为行动要求。尚易与宜慎所指不同，可以在同一阶段成立。
+
+调用　[DDJ-063 · 筹划一件难事的早期时机](#ddj-063)
+
+用于　[DDJ-101 · 谋始之慎怎样延续到几成](#ddj-101)
+
+[Lean 4 · heedAtOutset](../../corpus/chapters/Daodejing.lean#L933-L940)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem heedAtOutset :
+    ∀ (X T : Type) (D : X → Prop) (O E P H : X → T → Prop),
+    (∀ x, D x → ∃ t, O x t ∧ E x t) → (∀ x t, D x → O x t → E x t → P x t) →
+    (∀ x t, D x → E x t → P x t → H x t) →
+    ∀ x, D x → ∃ t, O x t ∧ E x t ∧ P x t ∧ H x t := by
+  intro X T D O E P H outset plan heed x hard
+  obtain ⟨t,o,e,p⟩ := workAtTheBeginning X T D O E P outset plan x hard
+  exact ⟨t,o,e,p,heed x t hard e p⟩
 ~~~
 
 </details>
@@ -2736,6 +3581,55 @@ theorem careAtTheEnd (T : Type) (S D : T → Prop) (C F : Prop)
   intro f
   obtain ⟨t, s, n⟩ := neglect f
   exact n (watch c t s)
+~~~
+
+</details>
+
+[篇章目录](#目录) · [中国哲学导读](../CHINESE.md)
+
+## DDJ-101
+
+**谋始之慎怎样延续到几成**
+
+《道德經》 · [王弼本 · 第六十四章 · 经文](<https://zh.wikisource.org/w/index.php?oldid=14096719#六十四章>) · [文求堂本章题 · 原页 92 · PDF 97](<https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC416-15jh009726-106882_%E8%80%81%E5%AD%90%E7%8E%8B%E5%BC%BC%E6%B3%A8.pdf#page=97>)
+
+> 慎終如始，則無敗事。
+
+第六十三章把慎重放在细易之时。第六十四章说人常在将成的时候败事，王弼注「不慎终也」。同一件事上，奉行先前的劝告还只做到了慎始。
+
+**形式逻辑**　跨章合读
+
+X 事务 · T 阶段 · D 事难 · O 是开端 · E 此时尚易 · P 此时宜筹划 · H 此时宜慎重 · A 实际慎重对待 · C 慎终如始 · F 事败
+
+~~~text
+∀ (X T : 𝒰) (D : X ⟶ Prop) (O E P H A : X ⟶ T ⟶ Prop) (C F : X ⟶ Prop), (∀ x,
+D(x) ⟶ ∃ t, O(x,t) ∧ E(x,t)) ⟶ (∀ x t, D(x) ⟶ O(x,t) ⟶ E(x,t) ⟶ P(x,t)) ⟶ (∀ x
+t, D(x) ⟶ E(x,t) ⟶ P(x,t) ⟶ H(x,t)) ⟶ (∀ x t, O(x,t) ⟶ H(x,t) ⟶ A(x,t)) ⟶ (∀ x
+t, O(x,t) ⟶ A(x,t) ⟶ C(x)) ⟶ (∀ x, C(x) ⟶ ¬ F(x)) ⟶ ∀ x, D(x) ⟶ C(x) ∧ ¬ F(x)
+~~~
+
+**回译**　若难事始于易，此时宜筹划，凡难事尚易而宜筹划时都宜慎重，又设开端宜慎就实际慎重，起初慎重便保持到最后，慎终如始则不败，那么每件难事都慎终如始而不败。
+
+**范围与前提**　第四、五项前提另设履行与坚持两项条件。经文「几成而败」正说明后一项会落空。此处的无败据本章正面条件推出。
+
+调用　[DDJ-100 · 细易之际仍以为难](#ddj-100)
+
+[Lean 4 · cautionUntilCompletion](../../corpus/chapters/Daodejing.lean#L943-L952)　无公理依赖
+
+<details>
+<summary>查看完整证明</summary>
+
+~~~lean
+theorem cautionUntilCompletion :
+    ∀ (X T : Type) (D : X → Prop) (O E P H A : X → T → Prop) (C F : X → Prop),
+    (∀ x, D x → ∃ t, O x t ∧ E x t) → (∀ x t, D x → O x t → E x t → P x t) →
+    (∀ x t, D x → E x t → P x t → H x t) →
+    (∀ x t, O x t → H x t → A x t) → (∀ x t, O x t → A x t → C x) → (∀ x, C x → ¬ F x) →
+    ∀ x, D x → C x ∧ ¬ F x := by
+  intro X T D O E P H A C F outset plan heed follow keep safe x hard
+  obtain ⟨t,o,_,_,h⟩ := heedAtOutset X T D O E P H outset plan heed x hard
+  have c := keep x t o (follow x t o h)
+  exact ⟨c, safe x c⟩
 ~~~
 
 </details>

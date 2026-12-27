@@ -114,7 +114,10 @@ def paired(dest=None):
     earlier = {r["id"]: r for r in archive("numbered", NUMBERED_HASH)["items"]}
     require(by["before"].keys() == by["after"].keys() and len(by["before"]) == 250, "Paired revisions")
     chinese = dict(chapters())
-    require(by["chapter"].keys() == chinese.keys() and len(chinese) == 157, "Chinese texts")
+    # The paired exercise is a historical snapshot of the original 157 entries.
+    reviewed = {f"{prefix}-{n:03d}" for prefix, last in (("DDJ",81),("LYU",40),("SMR",36))
+                for n in range(1, last+1)}
+    require(by["chapter"].keys() == reviewed and reviewed <= chinese.keys(), "Chinese texts")
     forms, changes = study()
     require(by["reading"].keys() == forms.keys() and len(forms) == 548, "Readings")
     require(by["control"].keys() == changes.keys() and len(changes) == 35, "Changes")

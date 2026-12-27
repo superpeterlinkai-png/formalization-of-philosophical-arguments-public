@@ -68,9 +68,14 @@ class Passage(HTMLParser):
             return
         if not self.started or self.done:
             return
-        if (self.book == "Daodejing" and tag in {"h1", "h2"}) or (
+        if (self.book in {"Daodejing", "WangBi"} and tag in {"h1", "h2"}) or (
                 self.book == "Analects" and tag == "div" and ident):
             self.done = True
+        elif self.book == "WangBi":
+            # Only the glosses in dd. Keep each note a separate unit.
+            if tag == "dd":
+                self.boundaries.append(len(normal("".join(self.content))))
+                self.in_text = True
         elif tag == "p" or (self.book == "SongMing" and tag == "dd"):
             self.in_text = True
         elif tag == "dl" and self.book == "Daodejing":
@@ -127,21 +132,29 @@ def audit(folder=None, record=False):
                 raise ValueError(k)
             anchor, revision = unquote(fragment), match[1]
             record_for_row = dict(revision=revision, section=anchor, excerpt=digest(row["source_words"]))
+            track = book
+            if book == "Daodejing" and row["locator"].endswith(" · 王弼注"):
+                track = "WangBi"
+                record_for_row["track"] = track
+            if not record and saved[k].get("track", book) != track:
+                raise ValueError("Recheck text and gloss " + k)
             if not record and any(saved[k][a] != val for a, val in record_for_row.items()):
                 raise ValueError("Recheck quote, anchor and revision " + k)
             if folder:
-                text, boundaries = extract(folder, book, revision, anchor)
+                text, boundaries = extract(folder, track, revision, anchor)
                 words = normal(row["source_words"])
                 if not words or text.count(words) != 1:
                     raise ValueError((k, row["source_words"], text[:45]))
                 i = text.index(words)
+                if track == "WangBi" and any(i < b < i + len(words) for b in boundaries):
+                    raise ValueError("Quote crosses a commentary boundary " + k)
                 record_for_row.update(context=digest(text), start=i, occurrences=text.count(words),
                                       notes=sum(i < pos < i + len(words) for pos in boundaries))
                 if not record and record_for_row != saved[k]:
                     raise ValueError("Source context has changed " + k)
             counts[book] += 1
             checked[k] = record_for_row
-    if counts != {"Daodejing": 81, "Analects": 40, "SongMing": 36}:
+    if counts != {"Daodejing": 101, "Analects": 76, "SongMing": 56}:
         raise ValueError(counts)
     if record:
         WITNESSES.write_text(json.dumps(checked, ensure_ascii=False, indent=2) + "\n", encoding="utf8")

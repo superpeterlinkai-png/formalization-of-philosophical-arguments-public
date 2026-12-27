@@ -27,7 +27,7 @@ WHERE a.id IN ('C01', 'C24', 'Q07');
 
 [Original 56 selections](texts/Corpus.md) · [Leibniz](texts/Leibniz.md) · [Hume](texts/Hume.md) · [Husserl](texts/Husserl.md) · [Editions](SOURCES.md)
 
-The main corpus contains 559 selections, including the 56 original cases. Its ten chapters contribute 503 statements and 507 named proofs. The separate Kant study has 21 targets. The `source_reading` and `alignment` tables cover all 580 records. The `passage` table supplies the textual fragment and symbol key for each of the 503 chapter entries. The `ethica` table includes the Latin statement, its page, the formal reconstruction and any additional note.
+The main corpus contains 635 selections, including the 56 original cases. Its ten chapters contribute 579 statements and 583 named proofs. The separate Kant study has 21 targets. The `source_reading` and `alignment` tables cover all 656 records. The `passage` table supplies the textual fragment and symbol key for each of the 579 chapter entries. The `ethica` table includes the Latin statement, its page, the formal reconstruction and any additional note.
 
 ~~~sql
 SELECT a.id,a.work,a.locator,s.fragment,s.symbols,a.formula,p.name,p.source,p.line
@@ -38,7 +38,7 @@ WHERE a.id IN ('LBN-016','HUM-003','HUS-006');
 
 ## Chinese philosophy
 
-The three Chinese chapters add 157 reconstructions. The *Daodejing* has one entry for each of its 81 chapters. The *Analects* has two entries per book, covering 39 passages in 20 books. The remaining 36 entries treat Zhou Dunyi, Zhang Zai, Zhu Xi and Wang Shouren. The new entries give Chinese readings and back-translations.
+The three Chinese chapters add 233 reconstructions. The *Daodejing* has 101 entries across 81 chapters, including 12 on Wang Bi’s glosses. The *Analects* has 76 entries on 75 passages across all 20 books, with full coverage of the first two books. The remaining 56 entries treat Zhou Dunyi, Zhang Zai, Zhu Xi and Wang Shouren. The new entries give Chinese readings and back-translations.
 
 To follow the argument about rectifying names, start with the five successive conditions in [LYU-025](texts/Analects.md#lyu-025). [LYU-026](texts/Analects.md#lyu-026) uses that proof to recover a necessary condition and supplies a countermodel to the converse.
 
@@ -115,7 +115,7 @@ ORDER BY s.path, s.line;
 
 | Table or view | What one row records |
 | --- | --- |
-| `commentary` | One numbered reading, its immediate context, back-translation, limits and source. The 4,391 base numbers and 503 chapter IDs have separate links to the theorem and argument inventories. |
+| `commentary` | One numbered reading, its immediate context, back-translation, limits and source. The 4,391 base numbers and 579 chapter IDs have separate links to the theorem and argument inventories. |
 | `parallel_reading` | The same numbered reading with the current symbolic formula resolved through those links. |
 | `essay_paragraph` | One non-blank line from the 17 essays, including headings. Keys are author and Markdown line. |
 | `essay_reference` | A direct reference to a base theorem in an essay paragraph. |
@@ -186,4 +186,4 @@ An absent dependency entry has different meanings for a theorem with no outgoing
 
 ## Chinese readings in the database
 
-The `parallel_reading` view joins 4,894 readings to their formulae. The [seventeen-author edition](../corpus/notes/README.md) accounts for the original 4,737 entries. The 157 [Chinese philosophy entries](CHINESE.md) link directly to the relevant chapter pages. The archived offline reader retains the coverage of the seventeen-author edition.
+The `parallel_reading` view joins 4,970 readings to their formulae. The [seventeen-author edition](../corpus/notes/README.md) accounts for the original 4,737 entries. The 233 [Chinese philosophy entries](CHINESE.md) link directly to the relevant chapter pages. The offline reader includes both sets.
